@@ -4,7 +4,7 @@
 /* ---------------- Tiện ích ---------------- */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const APP_VERSION = '1.7.0'; // tăng cùng VERSION trong sw.js
+const APP_VERSION = '1.7.1'; // tăng cùng VERSION trong sw.js
 const DAY = 864e5;
 const pad = (n) => String(n).padStart(2, '0');
 const dstr = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
@@ -1174,7 +1174,7 @@ const statFull = (r = RANK) => STATS.every((k) => (r.st?.[k] || 0) >= 100);
 const statAvg = (r = RANK) => STATS.reduce((a, k) => a + Math.min(100, r.st?.[k] || 0), 0) / STATS.length;
 const statLow = (r = RANK) => [...STATS].sort((a, b) => (r.st?.[a] || 0) - (r.st?.[b] || 0))[0];
 const promoLocked = (r = RANK) => r.promo?.failDay === dstr(); // trượt thì mai mới thi lại
-async function loadRank() { // lần đầu: tạo bậc 0, chỉ số khởi đầu từ EXP cũ (EXP cũ không bị xoá)
+async function loadRank() { // chưa có meta.rank: tạo bậc 0, chỉ số khởi đầu từ EXP đã có (không xoá EXP)
   if (!(await getMeta('rank', null))) {
     const xp = (await getMeta('hero', {})).xp || {};
     await updateMeta('rank', (r) => r || { tier: 0, st: Object.fromEntries(STATS.map((k) => [k, Math.min(100, (xp[k] || 0) / STAT_COST[0])])), promo: {} }, null);
@@ -1207,12 +1207,12 @@ async function award(skill, n, why = '') {
     else toast(`${S.em} ${S.name} đầy 100! Còn ${STATS.filter((k) => r.st[k] < 100).length} chỉ số nữa`, 3000);
   } else if (why) toast(`${why} · +${n} EXP · ${S.em} +${pts(after - before)}`, 2600);
 }
-// Lần đầu mở bản có bậc: giải thích cách tính mới (EXP cũ giữ nguyên)
+// Giới thiệu hành trình 11 bậc một lần cho người đã có EXP
 async function rankIntro() {
   if (await getMeta('rankSys', 0) >= 3) return; await setMeta('rankSys', 3);
   const h = await hero(); if (!totalXP(h)) return;
-  celebrate({ kind: 'info', title: 'HỆ THỐNG BẬC MỚI', icon: bandBadge(TIERS[RANK.tier].band), head: `Bậc ${RANK.tier} · ${TIERS[RANK.tier].name}`,
-    body: `<p class="small" style="margin:6px 0">11 bậc từ <b>Tân binh (Band 0)</b> tới <b>God (Band 8.5)</b>. Mỗi bậc phải đưa cả 7 chỉ số lên 100 (làm bài kỹ năng nào tăng chỉ số đó), rồi vượt <b>Thử thách thăng bậc</b> có giờ, khó dần như IELTS.</p>${statChips(RANK)}<p class="muted small" style="margin:6px 0 0">Chỉ số khởi đầu tính từ EXP bạn đã có. Không mất dữ liệu.</p>`, btn: 'Đã hiểu', confetti: false });
+  celebrate({ kind: 'info', title: 'HÀNH TRÌNH 11 BẬC', icon: bandBadge(TIERS[RANK.tier].band), head: `Bậc ${RANK.tier} · ${TIERS[RANK.tier].name}`,
+    body: `<p class="small" style="margin:6px 0">11 bậc từ <b>Tân binh (Band 0)</b> tới <b>God (Band 8.5)</b>. Mỗi bậc phải đưa cả 7 chỉ số lên 100 (làm bài kỹ năng nào tăng chỉ số đó), rồi vượt <b>Thử thách thăng bậc</b> có giờ, khó dần như IELTS.</p>${statChips(RANK)}<p class="muted small" style="margin:6px 0 0">Chỉ số trên được tính từ những bài bạn đã làm.</p>`, btn: 'Đã hiểu', confetti: false });
 }
 function heroArt(h, size = 200, i = tierOf()) {
   return `<img class="heroimg ${TIERS[i].aura ? 'aura' : ''}" src="${tierImg(i)}" width="${size}" height="${size}" alt="${esc(TIERS[i].name)}" decoding="async">`;
@@ -1750,7 +1750,6 @@ Nhân vật: ${h.name}, Bậc ${RANK.tier} (Band ${fb(TIERS[RANK.tier].band)}), 
 Mục tiêu: Band ${S2.target || 6.5}
 Chỉ số bậc này (0–100): ${STATS.map((k) => `${SKILLS[k].name} ${pts(RANK.st[k] || 0)}`).join(', ')}${RANK.promo?.tries ? ` · thử thách thăng bậc: ${RANK.promo.tries} lần, tốt nhất ${RANK.promo.best}%` : ''}
 ${pl ? `Kiểm tra đầu vào (${pl.date}): ước tính Band ${pl.overall}; ${Object.entries(pl.bands).map(([k, b]) => `${SKILLS[k].name} ${b}`).join(', ')}; trọng tâm ${pl.focus.map((k) => SKILLS[k].name).join(', ')}` : 'Chưa làm kiểm tra đầu vào'}
-Ải Band (hệ cũ): ${GATES.map((g) => { const r = res['band' + g.lv]; return `${g.band}: ${r?.passed ? 'đã qua' : r ? `tốt nhất ${r.best}%` : 'chưa thi'}`; }).join(' · ')}
 Thi thử: ${(res.mock?.list || []).slice(-5).map((m) => `${m.date} ${m.pct}%`).join(', ') || 'chưa có'}
 Kho: ${cards.filter((c) => c.type === 'vocab').length} từ, ${cards.filter((c) => c.type === 'colloc').length} collocation, ${cards.filter((c) => c.type === 'grammar').length} câu ngữ pháp, ${lessons.length} bài (${lessons.slice(-5).join('; ')})
 Đã nhớ chắc: ${cards.filter((c) => c.seen && c.state !== 'learning' && rungOf(c) >= 3).length} thẻ · nhiệm vụ đã xong: ${tot.quests || 0} · boss đã hạ: ${tot.boss || 0}

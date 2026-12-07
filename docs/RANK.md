@@ -1,6 +1,6 @@
-# Bậc, chỉ số, EXP và vàng (v1.7)
+# Bậc, chỉ số, EXP và vàng
 
-Thay cho "Band hạng" của v1.6. Mục tiêu: lên bậc phải học thật nhiều, đều cả 7 kỹ năng, và vượt một bài thi khó dần giống IELTS.
+Mục tiêu: lên bậc phải học thật nhiều, đều cả 7 kỹ năng, và vượt một bài thi khó dần giống IELTS.
 
 ## 1. Bậc
 
@@ -65,8 +65,7 @@ Ngân hàng đề hiện chỉ có 6 câu mỗi cấp và 1 bài đọc/nghe m�
 - Thi thử: EXP theo số câu đúng từng phần (vào đúng kỹ năng), vàng theo tỉ lệ đúng; lần thứ hai trong ngày thưởng ít.
 - Kiểm tra đầu vào: chỉ đo trình độ để lập lộ trình, không cộng chỉ số.
 
-## 5. Dữ liệu và chuyển đổi
+## 5. Dữ liệu
 
 - `meta.rank = { tier, st: {voc, gra, lis, rea, spe, wri, pro}, promo: {tries, best, failDay, passed: {bậc: ngày}} }`.
-- Lần đầu mở v1.7: tạo `rank` ở bậc 0, chỉ số khởi đầu = EXP cũ của từng kỹ năng ÷ 2 (tối đa 100). EXP cũ, kết quả ải Band cũ và thi thử giữ nguyên.
-- Ải Band (v1.3–1.6) thay bằng Thử thách thăng bậc; kết quả cũ vẫn lưu trong `tests`.
+- Khi chưa có `rank`: tạo ở bậc 0, chỉ số khởi đầu = EXP đã có của từng kỹ năng ÷ 2 (tối đa 100). EXP và kết quả thi trong `tests` giữ nguyên.

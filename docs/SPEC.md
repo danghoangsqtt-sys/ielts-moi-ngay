@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 07/12/2026 · ứng với app v1.7.0 (service worker `ielts-v15`, gói hình `ielts-assets-v1`)
+Phiên bản đặc tả: 1.0 · cập nhật 07/12/2026 · ứng với app v1.7.1 (service worker `ielts-v16`, gói hình `ielts-assets-v1`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -74,13 +74,13 @@ Nghe (TTS hoặc audio), Đọc (tô sáng từ đã học), Phát âm (nhận g
 ### 4.6 Nhân vật và chỉ số
 - 7 kỹ năng: Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết, Phát âm.
 - Chỉ số = điểm khởi đầu từ kiểm tra đầu vào + `1 + floor(sqrt(EXP_kỹ_năng / 6))`.
-- **Bậc và chỉ số (v1.7, thay Band hạng v1.6). Chi tiết: `docs/RANK.md`.**
+- **Bậc và chỉ số. Chi tiết: `docs/RANK.md`.**
   - 11 bậc: bậc 0 Tân binh (Band 0) → bậc 10 God (Band 8.5); Band theo bậc: 0 / 2.0 / 3.0 / 3.5 / 4.0 / 4.5 / 5.0 / 5.5 / 6.5 / 7.5 / 8.5.
   - Mỗi bậc, 7 chỉ số (Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết, Phát âm) đi từ 0 tới 100. Làm xong việc của kỹ năng nào thì chỉ số đó tăng: điểm = EXP ÷ giá bậc (2, 4, 7, 11, 16, 23, 32, 45, 65, 95 EXP/điểm).
   - Đủ 100 cả 7 chỉ số mới được thi **Thử thách thăng bậc**: có giờ, trộn từ vựng, ngữ pháp, đọc, nghe, từ của người học; từ bậc 3 có phần Viết (60 → 280 từ). Cấp đề, số câu, giây/câu và % cần đạt (60% → 88%) tăng theo bậc. Trượt: mai mới thi lại, không mất chỉ số. Đỗ: lên bậc, chỉ số về 0.
   - 10 ảnh nhân vật cho 11 bậc: bậc 9 (Band 7.5) dùng ảnh bậc 8 thêm hào quang, chờ `hero-11.webp`.
-  - Lần đầu mở v1.7: `meta.rank` tạo ở bậc 0, chỉ số khởi đầu = EXP cũ ÷ 2 (tối đa 100). EXP, kết quả ải Band cũ, thi thử giữ nguyên.
-  - Kiểm tra đầu vào chỉ đo trình độ (không cộng chỉ số). Ải Band cũ ẩn khỏi Lộ trình.
+  - Khi chưa có `meta.rank`: tạo ở bậc 0, chỉ số khởi đầu = EXP đã có ÷ 2 (tối đa 100), không xoá dữ liệu.
+  - Kiểm tra đầu vào chỉ đo trình độ (không cộng chỉ số).
 - Biểu tượng app: God of Lang (dạng 10) trên nền xanh đêm.
 
 ### 4.7 Kiểm tra và lộ trình
@@ -111,7 +111,7 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 
 ### 4.11 Hộp chúc mừng (v1.6)
 - Một hộp dùng chung `celebrate()` có hàng đợi (không chồng nhau): khung vàng, tia sáng xoay, hoa giấy; tím khi tiến hoá, xanh khi thông báo.
-- Dùng cho: thăng bậc (ảnh dạng mới + huy hiệu Band), đủ 100 chỉ số (mời đi thi), giới thiệu hệ bậc, mở rương (rương rung rồi bật quà), xong hết nhiệm vụ ngày, nhiệm vụ tuần, thành tích, hạ boss Tháp. Một chỉ số đầy 100 chỉ báo bằng thông báo nhỏ.
+- Dùng cho: thăng bậc (ảnh dạng mới + huy hiệu Band), đủ 100 chỉ số (mời đi thi), giới thiệu hành trình 11 bậc, mở rương (rương rung rồi bật quà), xong hết nhiệm vụ ngày, nhiệm vụ tuần, thành tích, hạ boss Tháp. Một chỉ số đầy 100 chỉ báo bằng thông báo nhỏ.
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
