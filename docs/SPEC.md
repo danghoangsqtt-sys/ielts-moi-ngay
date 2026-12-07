@@ -1,0 +1,101 @@
+# SPEC · IELTS Mỗi Ngày
+
+Phiên bản đặc tả: 1.0 · cập nhật 07/12/2026 · ứng với app v1.3 (service worker `ielts-v6`)
+
+## 1. Vấn đề và mục tiêu
+
+Người học có 1 năm (12/2026 → khoảng 11/2027) để thi IELTS, lâu không dùng tiếng Anh, học theo bài trên lớp và cần một công cụ trên điện thoại để:
+
+1. Nhớ lâu từ vựng, collocation, ngữ pháp từ chính bài học của mình (không phải bộ từ có sẵn).
+2. Luyện đủ 4 kỹ năng mỗi ngày, có người "dẫn đường" để không phải tự nghĩ hôm nay học gì.
+3. Có động lực như chơi game: nhiệm vụ, phần thưởng, chỉ số nhân vật phản ánh đúng năng lực thật.
+4. Đo được tiến bộ (ước tính Band) và gửi dữ liệu cho Claude để điều chỉnh lộ trình.
+
+**Thước đo thành công**
+
+| Chỉ số | Mục tiêu |
+|---|---|
+| Số ngày học / tuần | ≥ 5 |
+| Thẻ "nhớ chắc" (giữ ≥ 14 ngày) | tăng đều mỗi tuần |
+| Ải Band vượt qua | 5.0 trước tháng 4, 5.5 trước tháng 6, 6.5 trước tháng 10/2027 |
+| Báo cáo gửi Claude | 1 lần / tuần |
+
+## 2. Người dùng
+
+Một người học duy nhất, dùng điện thoại (Android hoặc iPhone), giao diện tiếng Việt. Dữ liệu chỉ nằm trên máy người học.
+
+## 3. Ràng buộc bắt buộc
+
+- **Kỹ thuật:** PWA tĩnh, JavaScript thuần (ES module), không có bước build, không framework. Dữ liệu ở IndexedDB. Chạy offline bằng service worker. Host tĩnh trên Vercel.
+- **Không có máy chủ:** không đăng nhập, không đồng bộ đám mây, không gọi API AI từ app.
+- **Thiết kế:** phong cách tối giản kiểu Notion, chỉ chế độ sáng, icon nét mảnh, emoji làm biểu tượng trang.
+- **Bản quyền:** mọi hình ảnh, nhân vật, đề thi đều tự làm. Không dùng tài sản của MapleStory, anime hay đề IELTS thật.
+- **Trung thực:** không hứa thông báo đẩy trên iPhone khi chưa có Web Push server. Mọi điểm Band trong app ghi rõ là "ước tính".
+- **Chỉ số không cộng tay:** EXP, chỉ số, vàng chỉ đến từ việc đã làm xong. Ô nhiệm vụ chỉ tự đánh dấu.
+
+## 4. Chức năng (hiện có ở v1.3)
+
+### 4.1 Nhập bài học
+- Người học chụp ảnh bài → Claude trả JSON → dán vào ⚙︎ "Thêm bài học".
+- Định dạng: `{lesson, vocab[word, ipa, pos, meaning, example, example_vi], collocations[phrase, meaning, example], grammar[title, rule, examples, quiz[q, a, explain]], reading/listening[title, text, audio?, questions[q, options?, answer, explain]], bank?}`.
+- Khoá `bank` (tuỳ chọn) bổ sung câu hỏi cho bộ đề kiểm tra, cùng cấu trúc `data/tests.json`.
+- Sao lưu / khôi phục toàn bộ dữ liệu ra file JSON.
+
+### 4.2 Lặp lại ngắt quãng
+- Bước học [1, 10] phút, sau đó thang [1, 3, 7, 14, 30, 60, 120, 240] ngày.
+- Thẻ mới luôn kèm 1 bài tập ngay sau thẻ.
+- Sai ở bất kỳ đâu (game, kiểm tra, khởi động) → `markWeak` đưa thẻ về ôn hôm nay. Quên 3 lần → tự đánh dấu từ khó.
+- App tự mở phần Ôn tập khi có thẻ đến hạn. Nút "Học tiếp" luôn chỉ bước tiếp theo.
+
+### 4.3 Game từ vựng
+Thẻ ghi nhớ, Trắc nghiệm, Ghép từ, Nghe & viết, Đúng hay Sai 60 giây, Xếp chữ, Lật cặp, Đánh boss, Luyện ngữ pháp. Bài tập liên kết: Điền từ vào đoạn, Ghép collocation, Viết câu nối chủ đề, Xếp từ theo chủ đề. Game ưu tiên từ yếu (`weightedPick`).
+
+### 4.4 Luyện kỹ năng
+Nghe (TTS hoặc audio), Đọc (tô sáng từ đã học), Phát âm (nhận giọng nói của trình duyệt), IPA, Nói 30 giây+, Viết (đếm từ).
+
+### 4.5 Kinh tế game
+| Độ khó | EXP | Vàng | Kim cương |
+|---|---|---|---|
+| Dễ | 10 | 10 | – |
+| Vừa | 20 | 25 | – |
+| Khó | 45 | 60 | – |
+| Thử thách | 90 | 120 | 1 |
+
+- Kỹ năng trọng tâm (2 kỹ năng yếu nhất theo bài kiểm tra) được thưởng x1,5.
+- Nhiệm vụ ngày (10), thử thách ngày (3, chọn theo ngày), nhiệm vụ tuần (6), thành tích nhiều bậc (7 loại).
+- Xong hết nhiệm vụ ngày: +1 rương, +100 vàng.
+- Vật phẩm: Rương, Bùa giữ chuỗi (tự dùng), Bình EXP x2 (30 phút), Thẻ gợi ý, Bình máu. Thú cưng và danh hiệu mua bằng vàng hoặc kim cương.
+
+### 4.6 Nhân vật và chỉ số
+- 7 kỹ năng: Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết, Phát âm.
+- Chỉ số = điểm khởi đầu từ kiểm tra đầu vào + `1 + floor(sqrt(EXP_kỹ_năng / 6))`.
+- Cấp độ theo tổng EXP. Nhân vật SVG thay đổi theo cấp và chỉ số.
+
+### 4.7 Kiểm tra và lộ trình
+- **Kiểm tra đầu vào**: 10 từ vựng, 10 ngữ pháp, 2 bài đọc, 2 bài nghe (cấp 2 và 4), 3 câu tự đánh giá. Ra Band ước tính từng kỹ năng, đặt điểm chỉ số khởi đầu, chọn kỹ năng trọng tâm. Làm lại sau 30 ngày.
+- **Ải thi lên Band**: 5 ải (4.0, 5.0, 5.5, 6.5, 7.5), mỗi ải 22 câu, qua khi đúng 70%, qua ải trước mới mở ải sau.
+- **Thi thử tổng hợp**: trộn mọi cấp và từ của người học.
+- **Lộ trình**: 4 giai đoạn (tháng 1–2, 3–5, 6–9, 10–12), Band mục tiêu chỉnh được.
+- **Báo cáo cho Claude**: nút sao chép báo cáo dạng chữ, gồm chỉ số, kết quả thi, 7 ngày gần nhất và từ hay sai. Người học dán vào dự án Claude.
+
+### 4.8 Nhắc học
+File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android (không đảm bảo). Huy hiệu số thẻ đến hạn.
+
+## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
+
+| Khoá `meta` | Nội dung |
+|---|---|
+| `settings` | newPerDay, remindTime, rate, accent, autoOpen, target |
+| `log` | theo ngày: reviews, games, grammar, linked, listening, reading, pron, ipa, speak, words, tfbest, boss, bossPerfect, mock, allq, frozen |
+| `hero` | name, hair, xp{kỹ năng}, base{kỹ năng} |
+| `wallet`, `inv`, `owned`, `equip`, `boost` | vàng/kim cương, vật phẩm, đồ đã mua, đồ đang dùng, hạn x2 EXP |
+| `questsDone`, `chal`, `weeklyDone`, `achGot`, `totals` | tiến độ nhiệm vụ và thống kê |
+| `placement`, `tests`, `bankExtra` | kết quả kiểm tra, ải Band, thi thử, câu hỏi bổ sung |
+
+## 6. Ngoài phạm vi (hiện tại)
+Đăng nhập, đồng bộ nhiều máy, chấm Nói/Viết bằng AI trong app, Web Push cho iPhone, nhiều người dùng, bảng xếp hạng.
+
+## 7. Câu hỏi còn mở
+1. Band mục tiêu, mục đích thi (Academic hay General), số giờ học mỗi ngày, ngày thi: người học chưa xác nhận (đang giả định 6.5 Academic, 1,5 giờ/ngày, tháng 11/2027).
+2. Có cần máy chủ nhỏ cho Web Push và nhận báo cáo tự động không (có chi phí, cần tài khoản).
+3. Hình nhân vật: giữ SVG hiện tại hay làm bộ hình mới (đã tạm dừng theo yêu cầu "giữ đồ hoạ Notion").

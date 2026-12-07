@@ -1,0 +1,53 @@
+# PLAN phát triển · IELTS Mỗi Ngày
+
+Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
+
+## Quy trình mỗi lần thay đổi
+1. Đọc SPEC, chọn đúng một mục trong PLAN, ghi rõ tiêu chí hoàn thành.
+2. Làm trên nhánh `feat/<tên>`; giữ JavaScript thuần, không thêm bước build.
+3. Tăng `VERSION` trong `sw.js`; thêm file mới vào `ASSETS` nếu cần chạy offline.
+4. Chạy kiểm thử khói (mục v1.4) trên khung điện thoại 390×844: không có lỗi console.
+5. Cập nhật SPEC (nếu đổi hành vi) và đánh dấu mục trong PLAN.
+6. Gộp vào `main`. Vercel tự triển khai.
+
+## Đã xong
+- [x] v1.0 PWA tĩnh, nhập bài JSON, ôn ngắt quãng, game, nghe/đọc, nhắc học .ics
+- [x] v1.1 Giao diện Notion sáng, sửa giọng đọc "IELTS"
+- [x] v1.2 Lặp lại dày, bài tập sau mỗi thẻ, bài tập liên kết, dẫn dắt "Học tiếp", nhân vật và chỉ số, nhiệm vụ tự đánh dấu, luyện phát âm/IPA/nói/viết
+- [x] v1.3 Vàng, kim cương, vật phẩm, rương, cửa hàng; nhiệm vụ ngày/thử thách/tuần/thành tích theo độ khó; kiểm tra đầu vào; 5 ải Band; thi thử; lộ trình; báo cáo cho Claude; 4 game mới
+
+## v1.4 · Ổn định và kiểm thử (ưu tiên cao, ~1 tuần)
+- [ ] Script kiểm thử khói Playwright `tests/smoke.mjs`: mở mọi tab, chạy kiểm tra đầu vào, mỗi game 1 lượt, mở rương, mua đồ. Đạt: 0 lỗi console.
+- [ ] Hàm `migrate()` khi khởi động: đổi tên khoá cũ, đặt giá trị mặc định, ghi `schemaVersion`.
+- [ ] Màn hình "Có bản mới, tải lại" khi service worker cập nhật.
+- [ ] Gom các hằng số cân bằng (DIFF, giá vật phẩm, ngưỡng ải) vào một chỗ để dễ chỉnh.
+- [ ] Tách `app.js` (1.800 dòng) thành các module: `db.js`, `srs.js`, `games.js`, `economy.js`, `tests.js`, `views/*.js`.
+
+## v1.5 · Nội dung kiểm tra (~2 tuần, Claude soạn)
+- [ ] Tăng bộ đề lên ≥ 3 lần: mỗi cấp 18 câu từ vựng, 18 câu ngữ pháp, 3 bài đọc, 3 bài nghe.
+- [ ] Thêm dạng câu IELTS: Matching headings, Sentence completion, Form completion (nghe).
+- [ ] Không lặp câu đã làm đúng trong 14 ngày gần nhất khi thi lại ải.
+- [ ] Mỗi bài học mới Claude gửi kèm `bank` gồm 4–6 câu theo đúng chủ đề.
+
+## v1.6 · Nói và Viết có tiêu chí (~2 tuần)
+- [ ] Writing Task 1/2: đề, dàn ý mẫu, bảng tự chấm theo 4 tiêu chí (TR, CC, LR, GRA) với câu hỏi có/không.
+- [ ] Speaking Part 1/2/3: thẻ đề, đồng hồ 1 phút chuẩn bị + 2 phút nói, ghi âm để nghe lại.
+- [ ] Báo cáo cho Claude kèm bài viết gần nhất để Claude chấm và trả nhận xét.
+
+## v1.7 · Vòng lặp với Claude (~1 tuần)
+- [ ] Claude trả "kế hoạch tuần" dạng JSON `{week, focus[], quests[], lessons[]}`; app nhập để đặt trọng tâm và nhiệm vụ tuần riêng.
+- [ ] Lịch sử báo cáo trong app (xem tiến bộ theo tuần, biểu đồ Band ước tính).
+
+## v2.0 · Tuỳ chọn, cần người học đồng ý (có chi phí)
+- [ ] Máy chủ nhỏ (Vercel Functions) cho Web Push trên iPhone.
+- [ ] Đồng bộ dữ liệu nhiều máy.
+- [ ] Chấm Nói/Viết bằng API Claude.
+- [ ] Bộ hình nhân vật mới (tự vẽ, không dùng tài sản có bản quyền).
+
+## Rủi ro
+| Rủi ro | Cách giảm |
+|---|---|
+| Mất dữ liệu khi xoá trình duyệt | Nhắc sao lưu mỗi tuần; `navigator.storage.persist()` |
+| Học thuộc đáp án ải Band | Mở rộng bộ đề (v1.5), xáo trộn, câu từ bài của người học |
+| Ước tính Band lệch thực tế | Ghi rõ "ước tính"; đối chiếu với đề thi thử thật mỗi 2 tháng |
+| Thưởng quá nhiều làm mất giá trị | Gom hằng số cân bằng (v1.4) và chỉnh theo dữ liệu báo cáo |
