@@ -69,7 +69,8 @@ Nghe (TTS hoặc audio), Đọc (tô sáng từ đã học), Phát âm (nhận g
 ### 4.6 Nhân vật và chỉ số
 - 7 kỹ năng: Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết, Phát âm.
 - Chỉ số = điểm khởi đầu từ kiểm tra đầu vào + `1 + floor(sqrt(EXP_kỹ_năng / 6))`.
-- Cấp độ theo tổng EXP. Nhân vật SVG thay đổi theo cấp và chỉ số.
+- Cấp độ theo tổng EXP. Nhân vật có 10 dạng ảnh pixel (`img/hero/hero-01…10.webp`, do người học tạo bằng AI theo prompt trong `docs/`), từ Tân binh (Newbie) đến Thần ngôn ngữ (God of Lang). Mỗi dạng mở khi đủ cấp; từ dạng 4 cần thêm số ải Band đã vượt: cấp 1/5/10/16/23/31/40/50/62/75, ải 0/0/0/1/2/2/3/3/4/5.
+- Biểu tượng app: God of Lang (dạng 10) trên nền xanh đêm.
 
 ### 4.7 Kiểm tra và lộ trình
 - **Kiểm tra đầu vào**: 10 từ vựng, 10 ngữ pháp, 2 bài đọc, 2 bài nghe (cấp 2 và 4), 3 câu tự đánh giá. Ra Band ước tính từng kỹ năng, đặt điểm chỉ số khởi đầu, chọn kỹ năng trọng tâm. Làm lại sau 30 ngày.

@@ -16,6 +16,8 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] v1.2 Lặp lại dày, bài tập sau mỗi thẻ, bài tập liên kết, dẫn dắt "Học tiếp", nhân vật và chỉ số, nhiệm vụ tự đánh dấu, luyện phát âm/IPA/nói/viết
 - [x] v1.3 Vàng, kim cương, vật phẩm, rương, cửa hàng; nhiệm vụ ngày/thử thách/tuần/thành tích theo độ khó; kiểm tra đầu vào; 5 ải Band; thi thử; lộ trình; báo cáo cho Claude; 4 game mới
 
+- [x] v1.3.1 Nhân vật 10 dạng bằng ảnh pixel (thay SVG), mở theo cấp + ải Band; biểu tượng app God of Lang
+
 ## v1.4 · Ổn định và kiểm thử (ưu tiên cao, ~1 tuần)
 - [ ] Script kiểm thử khói Playwright `tests/smoke.mjs`: mở mọi tab, chạy kiểm tra đầu vào, mỗi game 1 lượt, mở rương, mua đồ. Đạt: 0 lỗi console.
 - [ ] Hàm `migrate()` khi khởi động: đổi tên khoá cũ, đặt giá trị mặc định, ghi `schemaVersion`.
@@ -42,7 +44,7 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [ ] Máy chủ nhỏ (Vercel Functions) cho Web Push trên iPhone.
 - [ ] Đồng bộ dữ liệu nhiều máy.
 - [ ] Chấm Nói/Viết bằng API Claude.
-- [ ] Bộ hình nhân vật mới (tự vẽ, không dùng tài sản có bản quyền).
+- [x] Bộ hình nhân vật mới (xong ở v1.3.1).
 
 ## Rủi ro
 | Rủi ro | Cách giảm |

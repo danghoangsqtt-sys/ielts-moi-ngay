@@ -919,118 +919,73 @@ const SKILLS = {
   spe: { name: 'Nói', em: '💬', color: '#f08a3c' }, wri: { name: 'Viết', em: '✍️', color: '#e0607e' },
   pro: { name: 'Phát âm', em: '🗣️', color: '#d9a42b' },
 };
-const HAIR = ['#4a3426', '#1f1f2e', '#c9793a', '#e8c36a', '#d4697f', '#6b6fd6'];
 const statOf = (xp) => 1 + Math.floor(Math.sqrt((xp || 0) / 6));
 const statK = (h, k) => statOf(h.xp[k]) + ((h.base || {})[k] || 0); // chỉ số = điểm đo đầu vào + EXP từ nhiệm vụ
 function levelOf(total) { let L = 1, into = total, need = 60; while (into >= need) { into -= need; L++; need = 40 + 20 * L; } return { L, into, need }; }
-const titleOf = (L) => L >= 30 ? 'Đại sư IELTS' : L >= 20 ? 'Pháp sư ngôn từ' : L >= 10 ? 'Hiệp sĩ chữ' : L >= 5 ? 'Học giả trẻ' : 'Tập sự';
-async function hero() { const h = await getMeta('hero', {}); return { name: 'Lin', hair: 0, xp: {}, ...h, xp: { ...(h.xp || {}) } }; }
+// 10 dạng nhân vật: mở theo cấp VÀ số ải Band đã vượt, để dạng cao phản ánh năng lực thật
+const TIERS = [
+  { L: 1, g: 0, name: 'Tân binh', en: 'Newbie', d: 'Áo hoodie, ba lô, cuốn sổ và cây bút chì sau tai.' },
+  { L: 5, g: 0, name: 'Học việc từ vựng', en: 'Word Apprentice', d: 'Áo khoác học viện, khăn đỏ, kiếm bút chì, chữ cái bay quanh tay.' },
+  { L: 10, g: 0, name: 'Cận vệ ngữ pháp', en: 'Grammar Squire', d: 'Giáp da khắc rune xanh, khiên hình cuốn sách.' },
+  { L: 16, g: 1, name: 'Kỹ sư ngôn ngữ sơ cấp', en: 'Junior Language Engineer', d: 'Găng cơ khí, kính bảo hộ, bảng chữ ba chiều.' },
+  { L: 23, g: 2, name: 'Hiệp sĩ từ điển', en: 'Lexicon Knight', d: 'Giáp bạc viền vàng, khiên từ điển, kiếm rune.' },
+  { L: 31, g: 2, name: 'Xạ thủ cú pháp', en: 'Syntax Ranger', d: 'Áo choàng xanh rừng, cung ánh sáng, tên đầu chữ.' },
+  { L: 40, g: 3, name: 'Pháp sư hùng biện', en: 'Rhetoric Mage', d: 'Áo pháp sư thêu vàng, sách phép bay, vòng phù chú.' },
+  { L: 50, g: 3, name: 'Kiếm thánh đa ngữ', en: 'Polyglot Blademaster', d: 'Giáp đen đỏ, katana chữ lửa, sóng âm quanh người.' },
+  { L: 62, g: 4, name: 'Đại hiền giả ngôn từ', en: 'Archsage of Words', d: 'Giáp trắng vàng, cánh bằng trang sách, vương miện bút lông.' },
+  { L: 75, g: 5, name: 'Thần ngôn ngữ', en: 'God of Lang', d: 'Giáp thần đen vàng, áo choàng sao, hào quang chữ, kiếm ánh sáng.' },
+];
+const tierOf = (h) => { const L = levelOf(totalXP(h)).L; let t = 0; TIERS.forEach((x, i) => { if (L >= x.L && (h.gates || 0) >= x.g) t = i; }); return t; };
+const titleOf = (h) => TIERS[tierOf(h)].name;
+const tierImg = (i) => `./img/hero/hero-${String(i + 1).padStart(2, '0')}.webp`;
+const tierReq = (x) => `Cấp ${x.L}${x.g ? ` · qua ải Band ${GATES[x.g - 1].band}` : ''}`;
+async function hero() {
+  const h = await getMeta('hero', {}); const tr = await getMeta('tests', {});
+  const out = { name: 'Lin', xp: {}, ...h, xp: { ...(h.xp || {}) } };
+  out.gates = GATES.filter((g) => tr['band' + g.lv]?.passed).length; // tính lại mỗi lần, không lưu
+  return out;
+}
 const totalXP = (h) => Object.values(h.xp).reduce((a, b) => a + b, 0);
 async function award(skill, n, why = '') {
-  if (!n) return; if (await boostOn()) n *= 2; const h = await hero(); const before = levelOf(totalXP(h)).L;
-  h.xp[skill] = (h.xp[skill] || 0) + n; await setMeta('hero', h);
+  if (!n) return; if (await boostOn()) n *= 2; const h = await hero(); const before = levelOf(totalXP(h)).L; const t0 = tierOf(h);
+  h.xp[skill] = (h.xp[skill] || 0) + n; const save = { ...h }; delete save.gates; await setMeta('hero', save);
   const after = levelOf(totalXP(h)).L;
-  if (after > before) showLevelUp(h, after); else if (why) toast(`${why} · +${n} EXP ${SKILLS[skill].em}`, 2600);
+  if (after > before) showLevelUp(h, after, tierOf(h) > t0); else if (why) toast(`${why} · +${n} EXP ${SKILLS[skill].em}`, 2600);
 }
-function showLevelUp(h, L) {
+function heroArt(h, size = 200, i = tierOf(h)) {
+  return `<img class="heroimg" src="${tierImg(i)}" width="${size}" height="${size}" alt="${esc(TIERS[i].name)}" decoding="async">`;
+}
+function showLevelUp(h, L, evolved = false) {
   document.querySelectorAll('.lvup.lv').forEach((x) => x.remove()); // nhiều lần lên cấp liền nhau: chỉ hiện lần mới nhất
+  const t = tierOf(h); const nx = TIERS[t + 1];
   const d = document.createElement('div'); d.className = 'lvup lv';
-  d.innerHTML = `<div class="lvbox"><div class="lvtitle">LEVEL UP!</div><div class="lvhero">${heroSVG(h)}</div><div style="font-size:1.3rem;font-weight:700">Cấp ${L} · ${titleOf(L)}</div>
-    <div class="muted small" style="margin:4px 0 12px">${unlocksAt(L).map((u) => '🎁 ' + u).join('<br>') || 'Nhân vật mạnh hơn rồi!'}</div><button class="btn primary block">Tuyệt!</button></div>`;
+  d.innerHTML = `<div class="lvbox ${evolved ? 'evo' : ''}"><div class="lvtitle">${evolved ? 'TIẾN HOÁ!' : 'LEVEL UP!'}</div><div class="lvhero">${heroArt(h, 200)}</div>
+    <div style="font-size:1.3rem;font-weight:700">Cấp ${L} · ${TIERS[t].name}</div><div class="muted small">${TIERS[t].en}</div>
+    <div class="muted small" style="margin:6px 0 12px">${evolved ? '🎉 Mở khoá dạng mới: ' + TIERS[t].d : nx ? `Dạng tiếp theo: ${nx.name} · ${tierReq(nx)}` : 'Bạn đã đạt dạng cao nhất!'}</div><button class="btn primary block">Tuyệt!</button></div>`;
   document.body.appendChild(d); d.querySelector('button').onclick = () => d.remove(); d.onclick = (e) => { if (e.target === d) d.remove(); };
-}
-const LEVEL_UNLOCKS = [[2, 'Khăn quàng'], [3, 'Kẹp tóc ngôi sao'], [4, 'Thú cưng Bông'], [5, 'Mũ học giả'], [6, 'Kiểu tóc mới'], [7, 'Áo choàng'], [8, 'Bông tiến hoá'], [10, 'Viền áo vàng'], [12, 'Đôi cánh'], [15, 'Hào quang lấp lánh'], [16, 'Bông tiến hoá lần 2'], [20, 'Vương miện'], [25, 'Sân khấu ban đêm']];
-const unlocksAt = (L) => LEVEL_UNLOCKS.filter(([l]) => l === L).map(([, n]) => n);
-const SKILL_ITEMS = { voc: 'Sách phép', gra: 'Khiên ngữ pháp', lis: 'Tai nghe', rea: 'Kính đọc sách', spe: 'Micro', wri: 'Bút lông', pro: 'Huy hiệu âm thanh' };
-
-// Nhân vật chibi vẽ bằng SVG, hoàn toàn tự thiết kế
-function heroSVG(h, size = 200) {
-  const L = levelOf(totalXP(h)).L; const st = Object.fromEntries(Object.keys(SKILLS).map((k) => [k, statK(h, k)]));
-  const top = Object.keys(SKILLS).sort((a, b) => (h.xp[b] || 0) - (h.xp[a] || 0))[0];
-  const outfit = totalXP(h) ? SKILLS[top].color : '#8aa1b8'; const hair = HAIR[h.hair % HAIR.length];
-  const has = (k, t = 3) => st[k] >= t; const gold = (k) => st[k] >= 8 ? '#f2c14e' : null;
-  const tier = L >= 25 ? 3 : L >= 15 ? 2 : L >= 7 ? 1 : 0;
-  const sky = [['#dff1ff', '#f7fbff'], ['#e3f6e8', '#f9fff7'], ['#efe6ff', '#fff7fb'], ['#1f2a4d', '#3d3f7a']][tier];
-  const ground = ['#9fd68a', '#7cc47a', '#b79be6', '#5a5fa8'][tier];
-  const parts = [];
-  parts.push(`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient>
-    <radialGradient id="aura"><stop offset="0" stop-color="#fff6c7" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c7" stop-opacity="0"/></radialGradient></defs>`);
-  parts.push(`<rect width="200" height="220" rx="16" fill="url(#sky)"/>`);
-  if (tier === 3) for (let i = 0; i < 14; i++) parts.push(`<circle cx="${(i * 47) % 190 + 6}" cy="${(i * 29) % 90 + 8}" r="${i % 3 ? 1 : 1.6}" fill="#fff" opacity=".8"/>`);
-  else parts.push(`<ellipse cx="40" cy="38" rx="22" ry="9" fill="#fff" opacity=".9"/><ellipse cx="160" cy="26" rx="18" ry="7" fill="#fff" opacity=".8"/>`);
-  parts.push(`<path d="M0 188 Q100 176 200 188 V220 H0Z" fill="${ground}"/><ellipse cx="100" cy="196" rx="46" ry="7" fill="#000" opacity=".12"/>`);
-  if (L >= 15) parts.push(`<circle cx="100" cy="125" r="88" fill="url(#aura)"/>`);
-  if (L >= 12) parts.push(`<g fill="#ffffff" stroke="#cfd8e6" stroke-width="1.5"><path d="M78 140 Q30 105 22 135 Q38 140 30 152 Q48 150 44 164 Q62 156 78 156Z"/><path d="M122 140 Q170 105 178 135 Q162 140 170 152 Q152 150 156 164 Q138 156 122 156Z"/></g>`);
-  if (L >= 7) parts.push(`<path d="M76 138 Q66 180 72 190 L128 190 Q134 180 124 138Z" fill="${L >= 10 ? '#b3263d' : '#3c5a99'}"/>`);
-  // tóc sau
-  if (L >= 6) parts.push(`<path d="M54 92 Q50 150 70 160 L130 160 Q150 150 146 92Z" fill="${hair}"/>`);
-  // chân, giày
-  parts.push(`<rect x="86" y="170" width="11" height="18" rx="4" fill="#f6d2b8"/><rect x="103" y="170" width="11" height="18" rx="4" fill="#f6d2b8"/>
-    <ellipse cx="91" cy="189" rx="9" ry="5" fill="#5b4636"/><ellipse cx="109" cy="189" rx="9" ry="5" fill="#5b4636"/>`);
-  // thân áo
-  parts.push(`<path d="M78 136 Q100 128 122 136 L128 176 Q100 182 72 176Z" fill="${outfit}"/>`);
-  if (L >= 10) parts.push(`<path d="M73 172 Q100 178 127 172" stroke="#f2c14e" stroke-width="3" fill="none"/><path d="M100 132 V176" stroke="#f2c14e" stroke-width="2"/>`);
-  if (L >= 2) parts.push(`<path d="M80 136 Q100 146 120 136 Q118 130 100 132 Q82 130 80 136Z" fill="#ff6f6f"/><path d="M110 140 l6 16 l-8 -3z" fill="#ff6f6f"/>`);
-  if (has('pro')) parts.push(`<circle cx="91" cy="155" r="5" fill="${gold('pro') || '#ffd66b'}" stroke="#d9a42b"/><path d="M89 155 h4 M91 153 v4" stroke="#fff" stroke-width="1.2"/>`);
-  // tay
-  parts.push(`<rect x="66" y="140" width="12" height="26" rx="6" fill="${outfit}" transform="rotate(14 72 140)"/><rect x="122" y="140" width="12" height="26" rx="6" fill="${outfit}" transform="rotate(-14 128 140)"/>
-    <circle cx="66" cy="166" r="5.5" fill="#f6d2b8"/><circle cx="134" cy="166" r="5.5" fill="#f6d2b8"/>`);
-  if (has('gra')) parts.push(`<path d="M50 150 h20 v12 q0 12 -10 17 q-10 -5 -10 -17z" fill="${gold('gra') || '#8e6ad8'}" stroke="#fff" stroke-width="2"/><path d="M56 160 h8 M60 156 v10" stroke="#fff" stroke-width="2"/>`);
-  if (has('voc')) parts.push(`<g transform="translate(130 156) rotate(-8)"><rect width="20" height="16" rx="2" fill="${gold('voc') || '#4f8fd9'}"/><rect x="2" y="2" width="16" height="12" rx="1" fill="#fff" opacity=".85"/><path d="M10 2v12" stroke="${gold('voc') || '#4f8fd9'}"/></g>`);
-  else if (has('wri')) parts.push(`<path d="M134 168 L150 140 Q156 136 154 144 L138 170Z" fill="${gold('wri') || '#e0607e'}"/>`);
-  if (has('spe')) parts.push(`<g><rect x="60" y="150" width="6" height="14" rx="2" fill="#555"/><circle cx="63" cy="148" r="6" fill="${gold('spe') || '#f08a3c'}"/></g>`);
-  // đầu
-  parts.push(`<circle cx="100" cy="96" r="46" fill="#ffe3cf"/>`);
-  if (has('lis')) parts.push(`<path d="M56 96 Q56 44 100 44 Q144 44 144 96" stroke="${gold('lis') || '#4caf7d'}" stroke-width="6" fill="none"/><rect x="49" y="88" width="13" height="22" rx="6" fill="${gold('lis') || '#4caf7d'}"/><rect x="138" y="88" width="13" height="22" rx="6" fill="${gold('lis') || '#4caf7d'}"/>`);
-  // tóc trước (đổi kiểu theo cấp)
-  parts.push(L >= 6
-    ? `<path d="M54 92 Q52 48 100 46 Q148 48 146 92 Q130 70 112 74 Q104 62 92 72 Q74 66 54 92Z" fill="${hair}"/>`
-    : `<path d="M56 90 Q54 50 100 48 Q146 50 144 90 Q128 74 100 76 Q72 74 56 90Z" fill="${hair}"/><path d="M84 52 Q92 40 98 50" stroke="${hair}" stroke-width="5" fill="none" stroke-linecap="round"/>`);
-  // mặt
-  parts.push(`<ellipse cx="83" cy="102" rx="6.5" ry="8.5" fill="#2d2a3a"/><ellipse cx="117" cy="102" rx="6.5" ry="8.5" fill="#2d2a3a"/>
-    <circle cx="85" cy="99" r="2.4" fill="#fff"/><circle cx="119" cy="99" r="2.4" fill="#fff"/><circle cx="81.5" cy="105" r="1.2" fill="#fff"/><circle cx="115.5" cy="105" r="1.2" fill="#fff"/>
-    <ellipse cx="72" cy="116" rx="7" ry="4" fill="#ff9fb0" opacity=".6"/><ellipse cx="128" cy="116" rx="7" ry="4" fill="#ff9fb0" opacity=".6"/>
-    <path d="M94 118 Q100 124 106 118" stroke="#9a4a4a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`);
-  if (has('rea')) parts.push(`<g fill="none" stroke="${gold('rea') || '#2f6f6f'}" stroke-width="2"><circle cx="83" cy="102" r="11"/><circle cx="117" cy="102" r="11"/><path d="M94 101 h12"/></g>`);
-  if (L >= 3 && L < 5) parts.push(`<path d="M128 62 l3 6 l7 1 l-5 5 l1 7 l-6 -3 l-6 3 l1 -7 l-5 -5 l7 -1z" fill="#ffd34d" stroke="#e2a92b"/>`);
-  if (L >= 20) parts.push(`<path d="M76 52 L82 32 L92 46 L100 28 L108 46 L118 32 L124 52Z" fill="#f2c14e" stroke="#d39b22" stroke-width="1.5"/><circle cx="100" cy="40" r="3" fill="#e0607e"/>`);
-  else if (L >= 5) parts.push(`<path d="M66 56 L100 42 L134 56 L100 68Z" fill="#2d2a3a"/><rect x="88" y="56" width="24" height="8" fill="#2d2a3a"/><path d="M134 56 v14" stroke="#f2c14e" stroke-width="2"/><circle cx="134" cy="72" r="3" fill="#f2c14e"/>`);
-  // thú cưng Bông
-  if (L >= 4) {
-    const pc = L >= 16 ? '#ffd6f0' : L >= 8 ? '#cdeeff' : '#ffffff';
-    parts.push(`<g transform="translate(150 166)"><ellipse cx="0" cy="18" rx="14" ry="3" fill="#000" opacity=".12"/><path d="M-14 14 Q-16 -6 0 -8 Q16 -6 14 14Z" fill="${pc}" stroke="#d7dde6"/>
-      <ellipse cx="-7" cy="-8" rx="3" ry="8" fill="${pc}" stroke="#d7dde6" transform="rotate(-12 -7 -8)"/><ellipse cx="7" cy="-8" rx="3" ry="8" fill="${pc}" stroke="#d7dde6" transform="rotate(12 7 -8)"/>
-      <circle cx="-5" cy="4" r="1.8" fill="#333"/><circle cx="5" cy="4" r="1.8" fill="#333"/><path d="M-2 8 q2 2 4 0" stroke="#333" fill="none"/>
-      ${L >= 16 ? '<path d="M0 -14 q-6 -8 -1 -12 q6 4 1 12z" fill="#7cc47a"/>' : ''}</g>`);
-  }
-  if (L >= 15) for (const [x, y] of [[36, 70], [168, 90], [30, 150], [172, 150], [150, 40]]) parts.push(`<path d="M${x} ${y - 6} L${x + 2} ${y - 2} L${x + 6} ${y} L${x + 2} ${y + 2} L${x} ${y + 6} L${x - 2} ${y + 2} L${x - 6} ${y} L${x - 2} ${y - 2}Z" fill="#ffe27a"/>`);
-  return `<svg viewBox="0 0 200 220" width="${size}" height="${size * 1.1}" role="img" aria-label="Nhân vật cấp ${L}">${parts.join('')}</svg>`;
 }
 
 async function heroCardHTML() {
   const h = await hero(); const lv = levelOf(totalXP(h)); const eq = await getMeta('equip', {});
   const pet = COSMETICS.find((c) => c.id === eq.pet); const ttl = COSMETICS.find((c) => c.id === eq.title);
-  return `<div class="herocard" data-hero><div class="hc-art">${heroSVG(h, 96)}${pet ? `<span class="hc-pet">${pet.em}</span>` : ''}</div><div class="grow">
-    <div style="font-weight:700">${esc(h.name)} <span class="tag yellow">Cấp ${lv.L}</span></div><div class="muted small">${titleOf(lv.L)}${ttl ? ` · <span class="tag purple">${ttl.name}</span>` : ''}</div>
+  return `<div class="herocard" data-hero><div class="hc-art">${heroArt(h, 96)}${pet ? `<span class="hc-pet">${pet.em}</span>` : ''}</div><div class="grow">
+    <div style="font-weight:700">${esc(h.name)} <span class="tag yellow">Cấp ${lv.L}</span></div><div class="muted small">${titleOf(h)}${ttl ? ` · <span class="tag purple">${ttl.name}</span>` : ''}</div>
     <div class="xpbar"><i style="width:${(lv.into / lv.need) * 100}%"></i></div><div class="muted small">${lv.into}/${lv.need} EXP tới cấp ${lv.L + 1}</div></div><span class="muted">›</span></div>`;
 }
 async function viewHero(el) {
-  const h = await hero(); const lv = levelOf(totalXP(h));
-  const next = LEVEL_UNLOCKS.find(([l]) => l > lv.L);
-  el.innerHTML = `<div class="center" style="margin-bottom:8px">${heroSVG(h, 240)}</div>
-  <div class="center"><div style="font-size:1.4rem;font-weight:700">${esc(h.name)}</div><div class="muted">Cấp ${lv.L} · ${titleOf(lv.L)} · ${totalXP(h)} EXP</div></div>
-  <div class="xpbar" style="margin:10px 0 4px"><i style="width:${(lv.into / lv.need) * 100}%"></i></div><div class="muted small center">${lv.into}/${lv.need} EXP tới cấp ${lv.L + 1}${next ? ` · cấp ${next[0]} mở khoá: ${next[1]}` : ''}</div>
+  const h = await hero(); const lv = levelOf(totalXP(h)); const t = tierOf(h); const nx = TIERS[t + 1];
+  el.innerHTML = `<div class="center hero-stage">${heroArt(h, 260)}</div>
+  <div class="center"><div style="font-size:1.4rem;font-weight:700">${esc(h.name)}</div><div class="muted">Cấp ${lv.L} · ${TIERS[t].name} <span class="small">(${TIERS[t].en})</span> · ${totalXP(h)} EXP</div></div>
+  <div class="xpbar" style="margin:10px 0 4px"><i style="width:${(lv.into / lv.need) * 100}%"></i></div><div class="muted small center">${lv.into}/${lv.need} EXP tới cấp ${lv.L + 1}${nx ? ` · dạng tiếp theo: ${nx.name} (${tierReq(nx)})` : ''}</div>
   <div class="section">Chỉ số</div>
   ${Object.entries(SKILLS).map(([k, s]) => { const v = statK(h, k); return `<div class="statrow"><span class="sn">${s.em} ${s.name}</span><span class="sb"><i style="width:${Math.min(100, v * 6)}%;background:${s.color}"></i></span><b>${v}</b></div>`; }).join('')}
-  <p class="muted small">Chỉ số không cộng tay được: điểm khởi đầu lấy từ bài kiểm tra đầu vào, sau đó chỉ tăng khi bạn hoàn thành nhiệm vụ, bài tập và bài thi của đúng kỹ năng đó. Kỹ năng cao nhất quyết định màu áo. Đạt 3 điểm ở một kỹ năng sẽ mở trang bị của kỹ năng đó, 8 điểm thì trang bị hoá vàng.</p>
-  <div class="section">Trang bị</div>
-  <div class="list">${Object.entries(SKILL_ITEMS).map(([k, n]) => { const v = statK(h, k); return `<div class="item row"><span>${v >= 3 ? '✅' : '🔒'}</span><span class="grow">${n}${v >= 8 ? ' <span class="tag yellow">vàng</span>' : ''}</span><span class="muted small">${SKILLS[k].name} ≥ ${v >= 3 ? 8 : 3}</span></div>`; }).join('')}
-  ${LEVEL_UNLOCKS.map(([l, n]) => `<div class="item row"><span>${lv.L >= l ? '✅' : '🔒'}</span><span class="grow">${n}</span><span class="muted small">Cấp ${l}</span></div>`).join('')}</div>
+  <p class="muted small">Chỉ số không cộng tay được: điểm khởi đầu lấy từ bài kiểm tra đầu vào, sau đó chỉ tăng khi bạn hoàn thành nhiệm vụ, bài tập và bài thi của đúng kỹ năng đó.</p>
+  <div class="section">Hành trình 10 dạng</div>
+  <p class="muted small" style="margin-top:0">Mỗi dạng mở khi đủ cấp. Từ dạng 4 trở đi cần vượt thêm ải Band, nên dạng cao chứng minh trình độ thật.</p>
+  <div class="tiergrid">${TIERS.map((x, i) => `<div class="tier ${i <= t ? '' : 'locked'} ${i === t ? 'cur' : ''}"><img src="${tierImg(i)}" alt="" loading="lazy"><b>${i + 1}. ${x.name}</b><span>${i <= t ? x.en : tierReq(x)}</span></div>`).join('')}</div>
   <div class="section">Tuỳ chỉnh</div>
-  <label for="hname" style="margin-top:0">Tên nhân vật</label><input type="text" id="hname" value="${esc(h.name)}" maxlength="16">
-  <label>Màu tóc</label><div class="row">${HAIR.map((c, i) => `<button class="swatch ${i === h.hair ? 'on' : ''}" data-hair="${i}" style="background:${c}" aria-label="Màu tóc ${i + 1}"></button>`).join('')}</div>`;
-  $('#hname').onchange = async (e) => { const x = await hero(); x.name = e.target.value.trim() || 'Lin'; await setMeta('hero', x); viewHero(el); };
-  el.querySelectorAll('[data-hair]').forEach((b) => b.onclick = async () => { const x = await hero(); x.hair = +b.dataset.hair; await setMeta('hero', x); viewHero(el); });
+  <label for="hname" style="margin-top:0">Tên nhân vật</label><input type="text" id="hname" value="${esc(h.name)}" maxlength="16">`;
+  $('#hname').onchange = async (e) => { const x = await hero(); x.name = e.target.value.trim() || 'Lin'; delete x.gates; await setMeta('hero', x); viewHero(el); };
 }
 
 /* ================= Kinh tế game: vàng, kim cương, vật phẩm ================= */
@@ -1392,8 +1347,10 @@ async function finishTest(el) {
     await logAdd('mock');
     t.reward = today ? { sk, exp: Math.round(40 * t.score), gold: Math.round(20 * t.score) } : { sk, exp: Math.round(200 * t.score), gold: Math.round(200 * t.score), gems: t.score >= 0.8 ? 2 : t.score >= 0.6 ? 1 : 0 };
   }
+  const tBefore = tierOf(await hero());
   await setMeta('tests', res);
   await grant(t.reward); await tally('tests');
+  { const h2 = await hero(); if (tierOf(h2) > tBefore) showLevelUp(h2, levelOf(totalXP(h2)).L, true); }
   await checkQuests();
   showTestResult(el, t);
 }
