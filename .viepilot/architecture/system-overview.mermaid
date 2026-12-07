@@ -1,0 +1,11 @@
+flowchart TD
+  Learner[Người học trên điện thoại] --> UI[PWA: index.html + app.js + styles.css]
+  UI --> IDB[(IndexedDB ielts-app: cards, texts, meta)]
+  UI --> SW[Service worker sw.js]
+  SW --> Cache[(Cache Storage ielts-vN)]
+  SW --> Vercel[Vercel static host]
+  UI --> Speech[Web Speech API: TTS + nhận giọng]
+  UI --> Rec[MediaRecorder]
+  UI --> Cal[File .ics / link Google Calendar]
+  Claude[Claude ngoài app] -. JSON bài học, bank, kế hoạch tuần .-> Learner
+  Learner -. báo cáo dạng chữ .-> Claude

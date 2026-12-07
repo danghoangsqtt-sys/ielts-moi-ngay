@@ -1,0 +1,26 @@
+{
+  "crystallize_version": "3.12.2",
+  "crystallized_at": "2026-12-07T12:00:00Z",
+  "source": [
+    "docs/SPEC.md",
+    "docs/PLAN.md",
+    "docs/brainstorm/session-2026-12-07.md"
+  ],
+  "current_phase": 1,
+  "current_task": "1.1",
+  "status": "not_started",
+  "next_action": "Chạy /vp-auto để làm task 1.1 Kiểm thử khói Playwright",
+  "constraints": [
+    "Không đẩy main khi chưa hỏi người học",
+    "Tăng VERSION trong sw.js mỗi thay đổi",
+    "Không cộng điểm khi chưa làm xong việc"
+  ],
+  "open_questions_unconfirmed": [
+    "band_target",
+    "academic_or_general",
+    "daily_hours",
+    "exam_date",
+    "server_phase5",
+    "hero_art"
+  ]
+}

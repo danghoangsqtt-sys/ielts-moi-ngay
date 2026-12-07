@@ -4,6 +4,7 @@
 /* ---------------- Tiện ích ---------------- */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const APP_VERSION = '1.3.2'; // tăng cùng VERSION trong sw.js
 const DAY = 864e5;
 const pad = (n) => String(n).padStart(2, '0');
 const dstr = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
@@ -1712,7 +1713,7 @@ async function viewMore(el) {
   <p class="small muted" style="margin-top:0">Dữ liệu chỉ nằm trên máy này. Xoá app hoặc xoá dữ liệu trình duyệt là mất hết, nên thỉnh thoảng hãy xuất một bản sao lưu.</p>
   <div class="row"><button class="btn grow" id="exp">Xuất dữ liệu</button><label class="btn grow" style="margin:0;color:var(--text)">Khôi phục<input type="file" id="restore" accept=".json" hidden></label></div>
   <button class="btn danger block" style="margin-top:8px" id="wipe">Xoá toàn bộ dữ liệu</button>
-  <p class="muted small center" style="margin-top:28px">IELTS Mỗi Ngày · bản 1.1</p>`;
+  <p class="muted small center" style="margin-top:28px">IELTS Mỗi Ngày · bản ${APP_VERSION}</p>`;
 
   const doImport = async (text) => {
     let obj; try { obj = JSON.parse(text.trim().replace(/^```(?:json)?|```$/g, '')); } catch { return toast('Mã JSON chưa đúng. Hãy sao chép lại toàn bộ đoạn Claude gửi.', 3500); }

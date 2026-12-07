@@ -1,5 +1,5 @@
 // Service worker: chạy offline + nhắc học nền (Android Chrome, nếu máy cho phép).
-const VERSION = 'ielts-v8';
+const VERSION = 'ielts-v9';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icons/favicon-64.png', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './data/sample-lesson.json', './data/tests.json', './img/hero/hero-01.webp', './img/hero/hero-02.webp', './img/hero/hero-03.webp', './img/hero/hero-04.webp', './img/hero/hero-05.webp', './img/hero/hero-06.webp', './img/hero/hero-07.webp', './img/hero/hero-08.webp', './img/hero/hero-09.webp', './img/hero/hero-10.webp'];
 
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });

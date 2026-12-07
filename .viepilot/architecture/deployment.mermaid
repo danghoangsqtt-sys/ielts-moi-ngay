@@ -1,0 +1,5 @@
+flowchart LR
+  Dev[Máy phát triển: python -m http.server 8080 + Playwright] --> Git[GitHub repo, nhánh feat/*]
+  Git -->|gộp vào main, người học đồng ý| Vercel[Vercel static]
+  Vercel --> Phone[Điện thoại: PWA thêm vào màn hình chính]
+  Phone --> SW[Service worker cập nhật theo VERSION]

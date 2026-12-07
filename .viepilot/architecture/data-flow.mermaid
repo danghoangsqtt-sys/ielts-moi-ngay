@@ -1,0 +1,20 @@
+flowchart LR
+  Photo[Ảnh bài học] --> Claude[Claude soạn JSON]
+  Claude --> Import[Dán JSON: importLesson]
+  Import --> Cards[(cards)]
+  Import --> Texts[(texts)]
+  Import --> Bank[(meta.bankExtra)]
+  Cards --> SRS[Ôn ngắt quãng: schedule, markWeak]
+  Cards --> Games[Game + bài tập liên kết]
+  Texts --> Skills[Nghe, Đọc, Nói, Viết, Phát âm]
+  Bank --> Tests[Kiểm tra đầu vào, ải Band, thi thử]
+  SRS --> Log[(meta.log theo ngày)]
+  Games --> Log
+  Skills --> Log
+  Tests --> Results[(meta.placement, meta.tests)]
+  Log --> Reward[award / earn: EXP, vàng, chỉ số]
+  Reward --> Hero[(meta.hero, wallet)]
+  Log --> Report[reportText]
+  Results --> Report
+  Hero --> Report
+  Report --> Claude

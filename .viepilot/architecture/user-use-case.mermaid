@@ -1,0 +1,15 @@
+flowchart TD
+  Learner((Người học))
+  Claude((Claude ngoài app))
+  Learner --> UC1[Nhập bài học JSON]
+  Learner --> UC2[Ôn thẻ đến hạn]
+  Learner --> UC3[Chơi game, làm bài tập liên kết]
+  Learner --> UC4[Luyện Nghe, Đọc, Nói, Viết, Phát âm, IPA]
+  Learner --> UC5[Làm kiểm tra đầu vào, ải Band, thi thử]
+  Learner --> UC6[Nhận thưởng, mở rương, mua đồ]
+  Learner --> UC7[Sao chép báo cáo tuần]
+  Learner --> UC8[Sao lưu, khôi phục dữ liệu]
+  Claude --> UC1
+  UC7 --> Claude
+  Claude --> UC9[Kế hoạch tuần JSON, Phase 4]
+  UC9 --> Learner

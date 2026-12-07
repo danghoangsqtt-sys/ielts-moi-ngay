@@ -1,0 +1,16 @@
+flowchart TD
+  app[app.js: boot, router go/render] --> views[views/*.js]
+  views --> srs[srs.js]
+  views --> games[games.js]
+  views --> tests[tests.js]
+  views --> economy[economy.js]
+  views --> speech[speech.js]
+  games --> srs
+  games --> economy
+  tests --> economy
+  srs --> db[db.js]
+  economy --> db
+  tests --> db
+  economy --> balance[balance.js: hằng số cân bằng]
+  tests --> balance
+  db --> migrate[migrate.js]

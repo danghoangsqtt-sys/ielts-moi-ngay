@@ -6,4 +6,6 @@
 - Mỗi thay đổi: tăng `VERSION` trong `sw.js`, thêm file mới vào `ASSETS`, cập nhật SPEC/PLAN.
 - EXP, chỉ số, vàng chỉ được cộng khi người học làm xong việc. Không thêm nút tự tick hay tự cộng điểm.
 - Dữ liệu người học nằm trong IndexedDB (`cards`, `texts`, `meta`). Khi đổi cấu trúc phải có migration, không xoá dữ liệu cũ.
+- Thư mục này là bản clone của `github.com/danghoangsqtt-sys/Ielts-moi-ngay`. Làm trên nhánh, không chép tệp tay từ GitHub; `git pull` trước khi sửa.
+- Số bản hiện trong app: `APP_VERSION` đầu `app.js`, tăng cùng `VERSION` trong `sw.js`.
 - Đẩy lên `main` sẽ tự triển khai trên Vercel: hỏi người học trước khi đẩy.

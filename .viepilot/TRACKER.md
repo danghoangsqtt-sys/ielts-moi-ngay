@@ -1,0 +1,64 @@
+# IELTS Mỗi Ngày - Tracker
+
+## Current State
+- **Milestone**: Từ v1.3 đến v2.0
+- **Current Phase**: Phase 1 · Ổn định và kiểm thử (chưa bắt đầu)
+- **Current Task**: 1.1 Kiểm thử khói Playwright
+- **Last Activity**: 2026-12-07 · crystallize từ docs/SPEC.md + docs/PLAN.md
+
+## Progress Overview
+```
+Phase 1: Ổn định và kiểm thử          [░░░░░░░░░░] 0%
+Phase 2: Nội dung kiểm tra            [░░░░░░░░░░] 0%
+Phase 3: Nói và Viết có tiêu chí      [░░░░░░░░░░] 0%
+Phase 4: Vòng lặp với Claude          [░░░░░░░░░░] 0%
+Phase 5: Máy chủ tuỳ chọn             [░░░░░░░░░░] 0%
+─────────────────────────────────────────────────────
+Overall (18 tasks):                      [░░░░░░░░░░] 0%
+```
+
+## Version Info
+
+### Current Version
+```
+1.3.2 (service worker ielts-v9, nhánh chore/enh-4-git-sync)
+```
+
+### Version History
+| Version | Date | Milestone | Notes |
+|---------|------|-----------|-------|
+| 1.0–1.3 | 12/2026 | Phase 0 | Xem docs/PLAN.md mục "Đã xong" |
+
+### Next Version
+```
+Suggested next version: 1.4 (Phase 1)
+```
+
+## Decision Log
+
+| Date | Decision | Rationale | Phase |
+|------|----------|-----------|-------|
+| 2026-12-07 | Giữ PWA tĩnh, JS thuần, không build, không máy chủ | Ràng buộc SPEC mục 3 | Tất cả |
+| 2026-12-07 | Kiểm thử khói trước khi tách module | Lưới an toàn cho refactor app.js 1.802 dòng | 1 |
+| 2026-12-07 | Đổi dữ liệu qua migrate() + schemaVersion | Không mất dữ liệu người học | 1 |
+| 2026-12-07 | Phần thưởng chỉ khi làm xong việc | Yêu cầu trực tiếp của người học | Tất cả |
+| 2026-12-07 | Phase 5 bị chặn đến khi người học đồng ý | Có chi phí và cần tài khoản | 5 |
+| 2026-12-07 | BUG-1 auto-logged by vp-audit Tier 3: Bấm đúp nút chấm điểm trong Ôn tập cộng EXP 2 lần và bỏ qua thẻ | `vp-audit` | Backlog |
+| 2026-12-07 | BUG-2 auto-logged by vp-audit Tier 3: Mất cập nhật dữ liệu meta (log, hero, wallet) do đọc-sửa-ghi qua nhiều transaction | `vp-audit` | Backlog |
+| 2026-12-07 | BUG-3 auto-logged by vp-audit Tier 3: Khôi phục sao lưu xoá sạch dữ liệu trước khi ghi, file hỏng là mất hết | `vp-audit` | Backlog |
+| 2026-12-07 | BUG-4 auto-logged by vp-audit Tier 3: Game Lật cặp và Ghép từ hạ bậc thẻ sai; điểm "yếu" không bao giờ giảm | `vp-audit` | Backlog |
+| 2026-12-07 | BUG-5 auto-logged by vp-audit Tier 3: Phần thưởng game và luyện nói không phụ thuộc kết quả, có thể cày vô hạn | `vp-audit` | Backlog |
+| 2026-12-07 | BUG-6 auto-logged by vp-audit Tier 3: Service worker đếm sai số thẻ và sẽ hỏng khi nâng phiên bản IndexedDB | `vp-audit` | Backlog |
+| 2026-12-07 | BUG-7 auto-logged by vp-audit Tier 2: Lệch phiên bản trong tài liệu và giao diện | `vp-audit` | Backlog |
+| 2026-12-07 | ENH-1 auto-logged by vp-audit Tier 3: Hiệu năng: đọc toàn bộ thẻ nhiều lần mỗi thao tác | `vp-audit` | Backlog |
+| 2026-12-07 | ENH-2 auto-logged by vp-audit Tier 3: Thuật toán ôn tập: tính thời gian quá hạn, rải ngày ôn, chọn từ cho game | `vp-audit` | Backlog |
+| 2026-12-07 | ENH-3 auto-logged by vp-audit Tier 3: Giao diện và trợ năng trên điện thoại | `vp-audit` | Backlog |
+| 2026-12-07 | vp-audit lần 2: BUG-1 sửa một phần (78b7f22); thêm BUG-8, ENH-4 (git/docs lệch), ENH-5 (kho bài tự nhận), ENH-6 (kết nối Claude máy tính), ENH-7 (luyện 4 kỹ năng) | `vp-audit` | Backlog |
+| 2026-12-07 | ENH-4 xong: thư mục máy là bản clone git, docs lấy bản GitHub; BUG-7 xong; task 5.4 đã xong từ v1.3.1 | `vp-audit` | 5 |
+
+## Blockers
+- Phase 5: cần người học đồng ý chi phí/tài khoản.
+- Câu hỏi mở chưa xác nhận: Band mục tiêu, Academic/General, giờ/ngày, ngày thi (không chặn Phase 1).
+
+## Next Action
+**Bắt đầu Phase 1**: chạy `/vp-auto` để làm task 1.1.

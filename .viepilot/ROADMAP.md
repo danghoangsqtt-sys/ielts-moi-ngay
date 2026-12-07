@@ -1,0 +1,139 @@
+# IELTS Mỗi Ngày - Roadmap
+
+## Milestone: Từ v1.3 đến v2.0
+
+### Overview
+- **Version**: 1.3 → 2.0 (mỗi phase là một bản theo `docs/PLAN.md`)
+- **Goal**: Ổn định app đang chạy, mở rộng nội dung kiểm tra, thêm tiêu chí Nói/Viết, khép vòng lặp tuần với Claude; máy chủ chỉ khi người học đồng ý.
+- **Phases**: 5
+- **Status**: Not Started
+- **Nguồn**: `docs/PLAN.md`, `docs/SPEC.md`, `docs/brainstorm/session-2026-12-07.md`
+
+> Đã xong trước milestone này (Phase 0): v1.0 → v1.3, xem `docs/PLAN.md` mục "Đã xong".
+
+---
+
+### Phase 1: Ổn định và kiểm thử (v1.4)
+**Goal**: App có lưới kiểm thử, dữ liệu an toàn khi đổi cấu trúc, người học biết khi có bản mới, mã dễ sửa.
+**Estimated Tasks**: 5 · **Thời lượng**: ~1 tuần
+**Dependencies**: Không
+**Phase dir**: `.viepilot/phases/01-on-dinh-kiem-thu/`
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 1.1 | Kiểm thử khói Playwright | Chạy được với `python -m http.server 8080` + `node tests/smoke.mjs`; Đi qua mọi tab, kiểm tra đầu vào, mỗi game 1 lượt, mở rương, mua 1 món; Thoát mã khác 0 khi có lỗi console hoặc lỗi trang; Đạt trên bản hiện tại | M |
+| 1.2 | Hàm migrate() và schemaVersion | Dữ liệu v1.3 (không có schemaVersion) được nâng lên schemaVersion 1, không mất khoá nào; Chạy nhiều lần không đổi kết quả (idempotent); Sao lưu/khôi phục mang theo schemaVersion; Kiểm thử khói có bước khôi phục file sao lưu cũ | M |
+| 1.3 | Thông báo "Có bản mới, tải lại" | Đổi VERSION rồi tải trang: thông báo xuất hiện; Bấm "Tải lại" chạy bản mới, không phải đóng app hai lần; Không hiện ở lần cài đầu | S |
+| 1.4 | Gom hằng số cân bằng | Không còn con số cân bằng rải rác trong logic; Giá trị giữ nguyên như SPEC 4.5; Kiểm thử khói đạt | S |
+| 1.5 | Tách app.js thành module ES | Mọi module mới có trong `ASSETS`, app chạy offline; Không vòng phụ thuộc; Hành vi không đổi: kiểm thử khói đạt; app.js chỉ còn boot + router | L |
+
+**Verification**:
+- [ ] `node tests/smoke.mjs` đạt, 0 lỗi console
+- [ ] Khôi phục một file sao lưu v1.3 rồi mở app: không mất dữ liệu
+- [ ] Chạy offline sau lần mở đầu
+
+---
+
+### Phase 2: Nội dung kiểm tra (v1.5)
+**Goal**: Bộ đề đủ lớn và đa dạng để ải Band đo năng lực thật, không đo trí nhớ đáp án.
+**Estimated Tasks**: 4 · **Thời lượng**: ~2 tuần, Claude soạn
+**Dependencies**: Phase 1
+**Phase dir**: `.viepilot/phases/02-noi-dung-kiem-tra/`
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 2.1 | Mở rộng bộ đề x3 | Đủ số câu mỗi cấp; Mỗi câu có giải thích; JSON hợp lệ, kiểm thử khói đạt | L |
+| 2.2 | Dạng câu IELTS mới | Mỗi dạng có ≥ 3 câu trong bộ đề; Chấm điền từ không phân biệt hoa thường, bỏ khoảng trắng thừa; Kiểm thử khói có 1 câu mỗi dạng | M |
+| 2.3 | Không lặp câu đúng trong 14 ngày | Migration thêm seenCorrect rỗng; Thi lại ngay: không trùng câu đã đúng khi đủ câu; Thiếu câu vẫn đủ 22 câu | S |
+| 2.4 | Quy ước bank theo bài | sample-lesson có bank 4–6 câu; Nhập bài có bank: câu xuất hiện trong thi thử; README có mẫu lời nhắn gửi Claude | S |
+
+**Verification**:
+- [ ] Mỗi cấp có ≥ 18 từ vựng, 18 ngữ pháp, 3 đọc, 3 nghe
+- [ ] Thi lại ải không gặp câu đã đúng trong 14 ngày (khi còn đủ câu)
+- [ ] Kiểm thử khói đạt
+
+---
+
+### Phase 3: Nói và Viết có tiêu chí (v1.6)
+**Goal**: Người học luyện Nói/Viết theo đúng định dạng thi và tự chấm theo tiêu chí, có bài để Claude chấm.
+**Estimated Tasks**: 3 · **Thời lượng**: ~2 tuần
+**Dependencies**: Phase 1
+**Phase dir**: `.viepilot/phases/03-noi-viet-tieu-chi/`
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 3.1 | Writing Task 1/2 có bảng tự chấm | Đếm từ, tối thiểu 150/250 từ mới nộp được; Bảng tự chấm ra điểm ước tính từng tiêu chí; EXP Viết chỉ cộng khi nộp; Bài lưu lại và xem được | L |
+| 3.2 | Speaking Part 1/2/3 có giờ và ghi âm | Đồng hồ chạy đúng, có âm báo; Ghi âm nghe lại được trên Android và iPhone (nếu trình duyệt hỗ trợ); Có nút xoá bản ghi; EXP Nói chỉ khi nói đủ thời gian | M |
+| 3.3 | Báo cáo kèm bài viết gần nhất | Báo cáo có bài viết gần nhất; Độ dài báo cáo hợp lý để dán vào Claude | S |
+
+**Verification**:
+- [ ] Viết bài, tự chấm, thấy trong báo cáo
+- [ ] Ghi âm Part 2 và nghe lại
+- [ ] Kiểm thử khói đạt
+
+---
+
+### Phase 4: Vòng lặp với Claude (v1.7)
+**Goal**: Mỗi tuần Claude đọc báo cáo và trả kế hoạch tuần mà app dùng trực tiếp; người học thấy tiến bộ theo tuần.
+**Estimated Tasks**: 2 · **Thời lượng**: ~1 tuần
+**Dependencies**: Phase 1 (migrate), Phase 3 (báo cáo)
+**Phase dir**: `.viepilot/phases/04-vong-lap-claude/`
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 4.1 | Nhập kế hoạch tuần | Kiểm tra hợp lệ trước khi lưu; Nhiệm vụ từ kế hoạch vẫn chỉ tự đánh dấu; Hết tuần quay về mặc định | M |
+| 4.2 | Lịch sử báo cáo và biểu đồ Band ước tính | Biểu đồ SVG nét mảnh, kiểu Notion; Ghi rõ "ước tính"; Sao lưu mang theo lịch sử | M |
+
+**Verification**:
+- [ ] Dán kế hoạch mẫu: trọng tâm và nhiệm vụ tuần đổi theo
+- [ ] Lịch sử hiện ≥ 2 tuần với dữ liệu mẫu
+
+---
+
+### Phase 5: Máy chủ tuỳ chọn (v2.0)
+**Goal**: Chỉ khi người học đồng ý: thêm phần máy chủ nhỏ để có thông báo trên iPhone, đồng bộ, chấm Nói/Viết bằng Claude, và bộ hình nhân vật mới.
+**Estimated Tasks**: 4 · **Thời lượng**: chưa ước lượng
+**Dependencies**: Phase 1–4; người học đồng ý chi phí và tài khoản
+**Gate**: BLOCKED cho đến khi người học đồng ý rõ ràng (câu hỏi mở số 2 và 3 trong SPEC).
+**Phase dir**: `.viepilot/phases/05-may-chu-tuy-chon/`
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 5.1 | Web Push trên iPhone | iOS ≥ 16.4 nhận thông báo đúng giờ; Tắt được trong cài đặt | L |
+| 5.2 | Đồng bộ nhiều máy | Không mất dữ liệu khi hai máy cùng sửa; Có thể tắt đồng bộ | XL |
+| 5.3 | Chấm Nói/Viết bằng API Claude | Ghi rõ "ước tính"; Giới hạn số lượt mỗi ngày để kiểm soát chi phí | L |
+| 5.4 | Bộ hình nhân vật mới | Không dùng tài sản có bản quyền; Hình đổi rõ khi lên cấp | L |
+
+**Verification**:
+- [ ] Mỗi tính năng có công tắc tắt được
+- [ ] Chi phí tháng được người học duyệt trước
+
+---
+
+## Dependencies giữa các phase
+
+- Phase 2, 3 cần Phase 1 (kiểm thử khói, migrate, module đã tách).
+- Phase 4 cần migrate (Phase 1) và báo cáo mở rộng (Phase 3, task 3.3).
+- Phase 5 cần Phase 1–4 và sự đồng ý của người học.
+
+## Progress Summary
+
+| Phase | Status | Tasks | Completed | Progress |
+|-------|--------|-------|-----------|----------|
+| 1. Ổn định và kiểm thử | Not Started | 5 | 0 | 0% |
+| 2. Nội dung kiểm tra | Not Started | 4 | 0 | 0% |
+| 3. Nói và Viết có tiêu chí | Not Started | 3 | 0 | 0% |
+| 4. Vòng lặp với Claude | Not Started | 2 | 0 | 0% |
+| 5. Máy chủ tuỳ chọn | Blocked (cần đồng ý) | 4 | 1 | 25% (5.4 xong ở v1.3.1) |
+
+---
+
+## Câu hỏi mở (chưa xác nhận)
+- Band mục tiêu (giả định 6.5), Academic hay General (giả định Academic), số giờ/ngày (giả định 1,5), ngày thi (giả định 11/2027).
+- Có làm máy chủ nhỏ không (Phase 5).
+- Hình nhân vật: hướng đã chọn (nam, chibi pixel ngầu, nét mịn, tự vẽ); thời điểm làm (Phase 5 hay sớm hơn) chưa xác nhận.
+
+## Notes
+- Created: 2026-12-07
+- Last Updated: 2026-12-07
+- Mỗi task xong: tăng `VERSION` trong `sw.js`, cập nhật SPEC/PLAN và bảng này.
