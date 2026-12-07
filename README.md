@@ -82,3 +82,10 @@ data/sample-lesson.json            bài mẫu nạp lần đầu
 vercel.json                        cấu hình Vercel
 ```
 Khi sửa mã, đổi `VERSION` trong `sw.js` để điện thoại tải bản mới.
+
+## Nhiệm vụ, vàng, vật phẩm, kiểm tra (v1.3)
+- Vàng 🪙 và kim cương 💎 nhận từ nhiệm vụ ngày (Dễ/Vừa), thử thách (Khó/Thử thách), nhiệm vụ tuần, thành tích, game, ải Band và thi thử. Càng khó thưởng càng cao.
+- Chỉ số = điểm khởi đầu từ bài kiểm tra đầu vào + EXP từ nhiệm vụ của đúng kỹ năng. Không cộng tay.
+- Kiểm tra đầu vào (35 câu), 5 ải thi lên Band (4.0 → 7.5, qua khi đúng 70%), thi thử tổng hợp. Đề gốc ở `data/tests.json`.
+- Thêm câu hỏi cho bộ đề: trong JSON bài học thêm khoá `bank` cùng cấu trúc `data/tests.json` (`vocab`/`grammar`: `{lv, q, options, answer, explain}`; `reading`/`listening`: `{lv, title, text, questions:[...]}`).
+- "Gửi tiến độ cho Claude": nút trong Lộ trình sao chép báo cáo để dán vào dự án Claude (app không có máy chủ nên không tự gửi).

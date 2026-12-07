@@ -1,0 +1,1125 @@
+{
+ "vocab": [
+  {
+   "lv": 1,
+   "q": "I usually ___ breakfast at 7 a.m.",
+   "options": [
+    "have",
+    "do",
+    "make",
+    "take"
+   ],
+   "answer": 0,
+   "explain": "have breakfast = ăn sáng"
+  },
+  {
+   "lv": 1,
+   "q": "The opposite of 'cheap' is ___.",
+   "options": [
+    "expensive",
+    "poor",
+    "small",
+    "easy"
+   ],
+   "answer": 0,
+   "explain": "cheap (rẻ) ↔ expensive (đắt)"
+  },
+  {
+   "lv": 1,
+   "q": "My brother works in a hospital. He is a ___.",
+   "options": [
+    "nurse",
+    "teacher",
+    "farmer",
+    "pilot"
+   ],
+   "answer": 0,
+   "explain": "nurse = y tá, làm ở bệnh viện"
+  },
+  {
+   "lv": 1,
+   "q": "It's raining. Take an ___.",
+   "options": [
+    "umbrella",
+    "ice",
+    "uniform",
+    "envelope"
+   ],
+   "answer": 0,
+   "explain": "umbrella = ô, dù"
+  },
+  {
+   "lv": 1,
+   "q": "Can I ___ your pen? I'll give it back later.",
+   "options": [
+    "borrow",
+    "lend",
+    "steal",
+    "keep"
+   ],
+   "answer": 0,
+   "explain": "borrow = mượn (của ai); lend = cho mượn"
+  },
+  {
+   "lv": 1,
+   "q": "We need to ___ the bus at 8 o'clock.",
+   "options": [
+    "catch",
+    "hold",
+    "carry",
+    "stay"
+   ],
+   "answer": 0,
+   "explain": "catch the bus = bắt xe buýt"
+  },
+  {
+   "lv": 2,
+   "q": "Many students find it hard to ___ attention in long lectures.",
+   "options": [
+    "pay",
+    "give",
+    "make",
+    "take"
+   ],
+   "answer": 0,
+   "explain": "pay attention = chú ý"
+  },
+  {
+   "lv": 2,
+   "q": "The city's population has ___ dramatically over the last decade.",
+   "options": [
+    "increased",
+    "raised",
+    "grown up",
+    "lifted"
+   ],
+   "answer": 0,
+   "explain": "increase (nội động từ) = tăng; raise cần tân ngữ"
+  },
+  {
+   "lv": 2,
+   "q": "'Affordable' means ___.",
+   "options": [
+    "có thể chi trả được",
+    "rất đắt",
+    "khó tìm",
+    "miễn phí"
+   ],
+   "answer": 0,
+   "explain": "affordable = giá phải chăng"
+  },
+  {
+   "lv": 2,
+   "q": "She made a ___ to study abroad next year.",
+   "options": [
+    "decision",
+    "choice of",
+    "mind",
+    "plan of"
+   ],
+   "answer": 0,
+   "explain": "make a decision to do sth = quyết định"
+  },
+  {
+   "lv": 2,
+   "q": "Regular exercise has a positive ___ on mental health.",
+   "options": [
+    "effect",
+    "affect",
+    "result",
+    "cause"
+   ],
+   "answer": 0,
+   "explain": "have an effect on = có tác động tới; affect là động từ"
+  },
+  {
+   "lv": 2,
+   "q": "The museum is ___ for its collection of ancient pottery.",
+   "options": [
+    "famous",
+    "popular",
+    "known as",
+    "well"
+   ],
+   "answer": 0,
+   "explain": "be famous for = nổi tiếng vì"
+  },
+  {
+   "lv": 3,
+   "q": "The government should ___ measures to protect endangered species.",
+   "options": [
+    "take",
+    "do",
+    "make",
+    "put"
+   ],
+   "answer": 0,
+   "explain": "take measures = thực hiện biện pháp"
+  },
+  {
+   "lv": 3,
+   "q": "A ___ majority of people now own a smartphone.",
+   "options": [
+    "vast",
+    "wide",
+    "high",
+    "heavy"
+   ],
+   "answer": 0,
+   "explain": "a vast majority = đại đa số"
+  },
+  {
+   "lv": 3,
+   "q": "'Detrimental' is closest in meaning to ___.",
+   "options": [
+    "harmful",
+    "helpful",
+    "temporary",
+    "essential"
+   ],
+   "answer": 0,
+   "explain": "detrimental = có hại"
+  },
+  {
+   "lv": 3,
+   "q": "The number of tourists ___ a peak in July.",
+   "options": [
+    "reached",
+    "arrived",
+    "got",
+    "made"
+   ],
+   "answer": 0,
+   "explain": "reach a peak = đạt đỉnh (hay dùng trong Writing Task 1)"
+  },
+  {
+   "lv": 3,
+   "q": "Online learning offers greater ___ for working adults.",
+   "options": [
+    "flexibility",
+    "flexible",
+    "flexibly",
+    "flex"
+   ],
+   "answer": 0,
+   "explain": "Sau tính từ greater cần danh từ: flexibility"
+  },
+  {
+   "lv": 3,
+   "q": "Young people are increasingly ___ on social media for news.",
+   "options": [
+    "reliant",
+    "rely",
+    "reliance",
+    "reliable"
+   ],
+   "answer": 0,
+   "explain": "be reliant on = phụ thuộc vào"
+  },
+  {
+   "lv": 4,
+   "q": "Rapid urbanisation has ___ pressure on housing and infrastructure.",
+   "options": [
+    "placed",
+    "made",
+    "given",
+    "done"
+   ],
+   "answer": 0,
+   "explain": "place/put pressure on = gây áp lực lên"
+  },
+  {
+   "lv": 4,
+   "q": "The figures ___ considerably between the two countries.",
+   "options": [
+    "varied",
+    "variety",
+    "various",
+    "variable"
+   ],
+   "answer": 0,
+   "explain": "Cần động từ: vary considerably = khác nhau đáng kể"
+  },
+  {
+   "lv": 4,
+   "q": "'Mitigate' is closest in meaning to ___.",
+   "options": [
+    "make less severe",
+    "make worse",
+    "explain",
+    "ignore"
+   ],
+   "answer": 0,
+   "explain": "mitigate = giảm nhẹ"
+  },
+  {
+   "lv": 4,
+   "q": "There is a growing ___ that climate change requires urgent action.",
+   "options": [
+    "consensus",
+    "consent",
+    "census",
+    "sense"
+   ],
+   "answer": 0,
+   "explain": "consensus = sự đồng thuận"
+  },
+  {
+   "lv": 4,
+   "q": "Governments must strike a ___ between economic growth and environmental protection.",
+   "options": [
+    "balance",
+    "deal",
+    "line",
+    "point"
+   ],
+   "answer": 0,
+   "explain": "strike a balance = cân bằng"
+  },
+  {
+   "lv": 4,
+   "q": "The proportion of graduates who found jobs rose ___ from 60% to 75%.",
+   "options": [
+    "steadily",
+    "steady",
+    "steadiness",
+    "stead"
+   ],
+   "answer": 0,
+   "explain": "Bổ nghĩa cho động từ rose cần trạng từ: steadily"
+  },
+  {
+   "lv": 5,
+   "q": "The policy was criticised for its ___ consequences, which nobody had foreseen.",
+   "options": [
+    "unintended",
+    "unattended",
+    "unintelligent",
+    "uninterested"
+   ],
+   "answer": 0,
+   "explain": "unintended consequences = hệ quả ngoài ý muốn"
+  },
+  {
+   "lv": 5,
+   "q": "'Ubiquitous' means ___.",
+   "options": [
+    "found everywhere",
+    "very rare",
+    "extremely old",
+    "hard to understand"
+   ],
+   "answer": 0,
+   "explain": "ubiquitous = có mặt ở khắp nơi"
+  },
+  {
+   "lv": 5,
+   "q": "Critics argue that the benefits of the scheme are ___ by its costs.",
+   "options": [
+    "outweighed",
+    "overweight",
+    "outgrown",
+    "overcome"
+   ],
+   "answer": 0,
+   "explain": "be outweighed by = bị lấn át bởi"
+  },
+  {
+   "lv": 5,
+   "q": "The data ___ the hypothesis that sleep improves memory.",
+   "options": [
+    "corroborate",
+    "corrode",
+    "collaborate",
+    "contradict with"
+   ],
+   "answer": 0,
+   "explain": "corroborate = củng cố, xác nhận"
+  },
+  {
+   "lv": 5,
+   "q": "His argument was ___: it seemed reasonable but was actually flawed.",
+   "options": [
+    "specious",
+    "spacious",
+    "special",
+    "specific"
+   ],
+   "answer": 0,
+   "explain": "specious = nghe có vẻ hợp lý nhưng sai"
+  },
+  {
+   "lv": 5,
+   "q": "The two theories are not mutually ___.",
+   "options": [
+    "exclusive",
+    "excluded",
+    "exclusion",
+    "excluding"
+   ],
+   "answer": 0,
+   "explain": "mutually exclusive = loại trừ lẫn nhau"
+  }
+ ],
+ "grammar": [
+  {
+   "lv": 1,
+   "q": "She ___ to school every day.",
+   "options": [
+    "goes",
+    "go",
+    "going",
+    "is go"
+   ],
+   "answer": 0,
+   "explain": "Hiện tại đơn, chủ ngữ số ít: goes"
+  },
+  {
+   "lv": 1,
+   "q": "There ___ many people at the party last night.",
+   "options": [
+    "were",
+    "was",
+    "are",
+    "is"
+   ],
+   "answer": 0,
+   "explain": "Quá khứ + danh từ số nhiều: were"
+  },
+  {
+   "lv": 1,
+   "q": "I have lived here ___ 2019.",
+   "options": [
+    "since",
+    "for",
+    "from",
+    "at"
+   ],
+   "answer": 0,
+   "explain": "since + mốc thời gian"
+  },
+  {
+   "lv": 1,
+   "q": "This book is ___ than that one.",
+   "options": [
+    "more interesting",
+    "interestinger",
+    "most interesting",
+    "more interest"
+   ],
+   "answer": 0,
+   "explain": "So sánh hơn tính từ dài: more + adj"
+  },
+  {
+   "lv": 1,
+   "q": "Did you ___ the news yesterday?",
+   "options": [
+    "watch",
+    "watched",
+    "watching",
+    "watches"
+   ],
+   "answer": 0,
+   "explain": "Sau did dùng động từ nguyên mẫu"
+  },
+  {
+   "lv": 1,
+   "q": "He can't come to the phone because he ___ dinner now.",
+   "options": [
+    "is cooking",
+    "cooks",
+    "cooked",
+    "cook"
+   ],
+   "answer": 0,
+   "explain": "now → hiện tại tiếp diễn"
+  },
+  {
+   "lv": 2,
+   "q": "If it rains tomorrow, we ___ at home.",
+   "options": [
+    "will stay",
+    "would stay",
+    "stayed",
+    "stay will"
+   ],
+   "answer": 0,
+   "explain": "Câu điều kiện loại 1: If + hiện tại, will + V"
+  },
+  {
+   "lv": 2,
+   "q": "I've never ___ to Japan.",
+   "options": [
+    "been",
+    "went",
+    "go",
+    "going"
+   ],
+   "answer": 0,
+   "explain": "have been to = đã từng đến"
+  },
+  {
+   "lv": 2,
+   "q": "The report ___ by the manager last week.",
+   "options": [
+    "was written",
+    "wrote",
+    "has written",
+    "is writing"
+   ],
+   "answer": 0,
+   "explain": "Bị động quá khứ: was + V3"
+  },
+  {
+   "lv": 2,
+   "q": "She asked me where ___.",
+   "options": [
+    "I lived",
+    "did I live",
+    "do I live",
+    "lived I"
+   ],
+   "answer": 0,
+   "explain": "Câu hỏi gián tiếp: không đảo ngữ, lùi thì"
+  },
+  {
+   "lv": 2,
+   "q": "Although he was tired, ___ kept working.",
+   "options": [
+    "he",
+    "but he",
+    "so he",
+    "and he"
+   ],
+   "answer": 0,
+   "explain": "Although không đi cùng but/so"
+  },
+  {
+   "lv": 2,
+   "q": "By the time we arrived, the film ___.",
+   "options": [
+    "had started",
+    "has started",
+    "starts",
+    "was start"
+   ],
+   "answer": 0,
+   "explain": "Hành động xảy ra trước một hành động quá khứ: quá khứ hoàn thành"
+  },
+  {
+   "lv": 3,
+   "q": "The number of students ___ increased since 2010.",
+   "options": [
+    "has",
+    "have",
+    "are",
+    "were"
+   ],
+   "answer": 0,
+   "explain": "The number of + N số nhiều → động từ số ít"
+  },
+  {
+   "lv": 3,
+   "q": "People who ___ regularly tend to live longer.",
+   "options": [
+    "exercise",
+    "exercises",
+    "exercising",
+    "to exercise"
+   ],
+   "answer": 0,
+   "explain": "who thay cho people (số nhiều) → exercise"
+  },
+  {
+   "lv": 3,
+   "q": "If I ___ more time, I would learn another language.",
+   "options": [
+    "had",
+    "have",
+    "will have",
+    "would have"
+   ],
+   "answer": 0,
+   "explain": "Câu điều kiện loại 2: If + quá khứ đơn"
+  },
+  {
+   "lv": 3,
+   "q": "She is used to ___ up early.",
+   "options": [
+    "getting",
+    "get",
+    "got",
+    "gets"
+   ],
+   "answer": 0,
+   "explain": "be used to + V-ing = quen với việc"
+  },
+  {
+   "lv": 3,
+   "q": "The chart shows the percentage of households ___ owned a car.",
+   "options": [
+    "that",
+    "what",
+    "whose",
+    "where"
+   ],
+   "answer": 0,
+   "explain": "Mệnh đề quan hệ cho vật/nhóm: that/which"
+  },
+  {
+   "lv": 3,
+   "q": "Despite ___ hard, he failed the exam.",
+   "options": [
+    "studying",
+    "he studied",
+    "study",
+    "to study"
+   ],
+   "answer": 0,
+   "explain": "Despite + V-ing / danh từ"
+  },
+  {
+   "lv": 4,
+   "q": "Not only ___ prices rise, but wages also fell.",
+   "options": [
+    "did",
+    "do",
+    "had",
+    "were"
+   ],
+   "answer": 0,
+   "explain": "Đảo ngữ Not only + trợ động từ + S + V"
+  },
+  {
+   "lv": 4,
+   "q": "Had I known about the traffic, I ___ earlier.",
+   "options": [
+    "would have left",
+    "would leave",
+    "had left",
+    "will leave"
+   ],
+   "answer": 0,
+   "explain": "Đảo ngữ điều kiện loại 3"
+  },
+  {
+   "lv": 4,
+   "q": "The proportion of elderly people is expected ___ by 2050.",
+   "options": [
+    "to double",
+    "doubling",
+    "double",
+    "doubled"
+   ],
+   "answer": 0,
+   "explain": "be expected to + V"
+  },
+  {
+   "lv": 4,
+   "q": "___ the high cost, many families still choose private schools.",
+   "options": [
+    "Despite",
+    "Although",
+    "However",
+    "Because"
+   ],
+   "answer": 0,
+   "explain": "Despite + cụm danh từ"
+  },
+  {
+   "lv": 4,
+   "q": "The project, ___ was funded by the EU, was completed in 2020.",
+   "options": [
+    "which",
+    "that",
+    "what",
+    "who"
+   ],
+   "answer": 0,
+   "explain": "Mệnh đề không xác định (có dấu phẩy): dùng which, không dùng that"
+  },
+  {
+   "lv": 4,
+   "q": "Sales rose sharply, ___ a peak of 500 units in May.",
+   "options": [
+    "reaching",
+    "reached",
+    "reach",
+    "to reached"
+   ],
+   "answer": 0,
+   "explain": "Mệnh đề rút gọn chỉ kết quả: V-ing"
+  },
+  {
+   "lv": 5,
+   "q": "Rarely ___ such a dramatic shift in public opinion.",
+   "options": [
+    "have we seen",
+    "we have seen",
+    "we saw",
+    "did we saw"
+   ],
+   "answer": 0,
+   "explain": "Rarely đầu câu → đảo ngữ"
+  },
+  {
+   "lv": 5,
+   "q": "It is high time the government ___ action.",
+   "options": [
+    "took",
+    "takes",
+    "take",
+    "will take"
+   ],
+   "answer": 0,
+   "explain": "It's high time + S + quá khứ đơn"
+  },
+  {
+   "lv": 5,
+   "q": "Were the policy ___, thousands of jobs would be lost.",
+   "options": [
+    "to be introduced",
+    "introducing",
+    "introduces",
+    "introduce"
+   ],
+   "answer": 0,
+   "explain": "Đảo ngữ Were + S + to V (điều kiện loại 2)"
+  },
+  {
+   "lv": 5,
+   "q": "The findings, ___ in a leading journal, sparked a heated debate.",
+   "options": [
+    "published",
+    "publishing",
+    "were published",
+    "publish"
+   ],
+   "answer": 0,
+   "explain": "Rút gọn mệnh đề bị động: V3"
+  },
+  {
+   "lv": 5,
+   "q": "Little ___ that the decision would backfire.",
+   "options": [
+    "did they realise",
+    "they realised",
+    "they did realise",
+    "realised they"
+   ],
+   "answer": 0,
+   "explain": "Little đầu câu → đảo ngữ"
+  },
+  {
+   "lv": 5,
+   "q": "So severe ___ the drought that crops failed across the region.",
+   "options": [
+    "was",
+    "it was",
+    "were",
+    "had"
+   ],
+   "answer": 0,
+   "explain": "So + adj + be + S + that (đảo ngữ)"
+  }
+ ],
+ "reading": [
+  {
+   "lv": 1,
+   "title": "Minh's weekend",
+   "text": "Last Saturday, Minh went to the market with his mother. They bought vegetables, fish and some fruit. In the afternoon, Minh played football with his friends in the park. On Sunday it rained all day, so he stayed at home and watched films.",
+   "questions": [
+    {
+     "q": "What did Minh do on Saturday afternoon?",
+     "options": [
+      "He played football",
+      "He went to the market",
+      "He watched films",
+      "He stayed at home"
+     ],
+     "answer": 0,
+     "explain": "In the afternoon, Minh played football"
+    },
+    {
+     "q": "Why did Minh stay at home on Sunday?",
+     "options": [
+      "It rained all day",
+      "He was ill",
+      "He had homework",
+      "The park was closed"
+     ],
+     "answer": 0,
+     "explain": "On Sunday it rained all day, so he stayed at home"
+    },
+    {
+     "q": "Minh went to the market alone.",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "answer": 1,
+     "explain": "Sai: Minh went to the market with his mother"
+    }
+   ]
+  },
+  {
+   "lv": 2,
+   "title": "Bike-sharing",
+   "text": "Many cities now offer bike-sharing schemes. Users unlock a bicycle with a phone app, ride it across town and leave it at any station. Supporters say the schemes reduce traffic and encourage people to exercise. However, some residents complain that bikes are often left on pavements, blocking pedestrians. In Hanoi, a pilot scheme was launched with 1,000 bikes.",
+   "questions": [
+    {
+     "q": "How do users unlock a bike?",
+     "options": [
+      "With a phone app",
+      "With a key",
+      "At a ticket office",
+      "With cash"
+     ],
+     "answer": 0,
+     "explain": "Users unlock a bicycle with a phone app"
+    },
+    {
+     "q": "What is one complaint about the schemes?",
+     "options": [
+      "Bikes block pavements",
+      "Bikes are expensive",
+      "The app is slow",
+      "There are too few stations"
+     ],
+     "answer": 0,
+     "explain": "bikes are often left on pavements, blocking pedestrians"
+    },
+    {
+     "q": "The Hanoi scheme has been a great success.",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "answer": 2,
+     "explain": "Bài chỉ nói có chương trình thí điểm, không nói thành công hay không → Not Given"
+    }
+   ]
+  },
+  {
+   "lv": 3,
+   "title": "Sleep and learning",
+   "text": "Scientists have long known that sleep plays an important role in memory. During deep sleep, the brain replays information learned during the day and moves it from short-term to long-term storage. In one study, students who slept for eight hours after learning a list of words remembered 20% more the next morning than those who stayed awake. Researchers therefore advise learners to review new material shortly before going to bed rather than studying late into the night.",
+   "questions": [
+    {
+     "q": "According to the passage, what happens during deep sleep?",
+     "options": [
+      "Information moves into long-term memory",
+      "The brain deletes unimportant information",
+      "Students learn new words",
+      "Short-term memory becomes larger"
+     ],
+     "answer": 0,
+     "explain": "moves it from short-term to long-term storage"
+    },
+    {
+     "q": "How much more did the students who slept remember?",
+     "options": [
+      "20%",
+      "8%",
+      "80%",
+      "Twice as much"
+     ],
+     "answer": 0,
+     "explain": "remembered 20% more"
+    },
+    {
+     "q": "Researchers recommend studying late into the night.",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "answer": 1,
+     "explain": "Sai: rather than studying late into the night"
+    }
+   ]
+  },
+  {
+   "lv": 4,
+   "title": "Urban farming",
+   "text": "Urban farming, the practice of growing food within city limits, has expanded rapidly over the past decade. Rooftop gardens, vertical farms and community plots now supply a small but growing share of fresh produce in cities such as Singapore and Detroit. Advocates argue that local production shortens supply chains, cuts transport emissions and improves residents' access to fresh vegetables. Critics, however, point out that vertical farms consume large amounts of electricity for lighting and climate control, which may offset their environmental benefits unless renewable energy is used. Moreover, high land prices mean that urban farms often struggle to compete commercially with conventional agriculture.",
+   "questions": [
+    {
+     "q": "What concern do critics raise about vertical farms?",
+     "options": [
+      "Their high energy use",
+      "Their poor-quality food",
+      "A lack of workers",
+      "Rooftops are too small"
+     ],
+     "answer": 0,
+     "explain": "consume large amounts of electricity"
+    },
+    {
+     "q": "Urban farms supply most of the fresh produce in Singapore.",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "answer": 1,
+     "explain": "Sai: a small but growing share"
+    },
+    {
+     "q": "The word 'offset' in the passage is closest in meaning to",
+     "options": [
+      "cancel out",
+      "increase",
+      "measure",
+      "describe"
+     ],
+     "answer": 0,
+     "explain": "offset = bù trừ, triệt tiêu"
+    }
+   ]
+  },
+  {
+   "lv": 5,
+   "title": "The paradox of choice",
+   "text": "It is commonly assumed that greater choice leads to greater satisfaction. Yet a body of research in behavioural economics suggests that, beyond a certain point, an abundance of options can be paralysing. In a widely cited experiment, shoppers presented with 24 varieties of jam were more likely to stop and look, but considerably less likely to make a purchase, than those offered just six. Psychologists attribute this to the cognitive cost of comparison and to anticipated regret: the more alternatives one forgoes, the more one fears having chosen badly. Subsequent replications, however, have produced mixed results, suggesting that the effect depends heavily on context, such as how familiar consumers are with the product.",
+   "questions": [
+    {
+     "q": "What is the main idea of the passage?",
+     "options": [
+      "Too many options can make decisions harder",
+      "Shoppers prefer jam to other products",
+      "More choice always increases happiness",
+      "Behavioural economics is unreliable"
+     ],
+     "answer": 0,
+     "explain": "an abundance of options can be paralysing"
+    },
+    {
+     "q": "Shoppers offered 24 jams were…",
+     "options": [
+      "more likely to look but less likely to buy",
+      "more likely to buy",
+      "less likely to stop",
+      "just as likely to buy"
+     ],
+     "answer": 0,
+     "explain": "more likely to stop and look, but considerably less likely to make a purchase"
+    },
+    {
+     "q": "Later studies have consistently confirmed the original findings.",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "answer": 1,
+     "explain": "Sai: replications have produced mixed results"
+    }
+   ]
+  }
+ ],
+ "listening": [
+  {
+   "lv": 1,
+   "title": "A phone message",
+   "text": "Hello, this is Anna from Green Dental Clinic. I'm calling to remind you about your appointment on Thursday at half past three. Please arrive ten minutes early and bring your ID card. If you need to change the time, please call us back.",
+   "questions": [
+    {
+     "q": "Which day is the appointment?",
+     "options": [
+      "Thursday",
+      "Tuesday",
+      "Saturday",
+      "Monday"
+     ],
+     "answer": 0,
+     "explain": "on Thursday"
+    },
+    {
+     "q": "What time is the appointment?",
+     "options": [
+      "3:30",
+      "3:13",
+      "2:30",
+      "10:30"
+     ],
+     "answer": 0,
+     "explain": "half past three = 3:30"
+    },
+    {
+     "q": "What should you bring?",
+     "options": [
+      "Your ID card",
+      "Some money",
+      "A photo",
+      "A letter"
+     ],
+     "answer": 0,
+     "explain": "bring your ID card"
+    }
+   ]
+  },
+  {
+   "lv": 2,
+   "title": "A museum tour",
+   "text": "Welcome to the City Museum tour. The tour lasts about forty-five minutes. We'll start in the history room on the ground floor, then go upstairs to the art gallery. You may take photos, but please don't use flash. The café on the second floor closes at five o'clock.",
+   "questions": [
+    {
+     "q": "How long does the tour last?",
+     "options": [
+      "About 45 minutes",
+      "About 15 minutes",
+      "About an hour",
+      "About 4 hours"
+     ],
+     "answer": 0,
+     "explain": "about forty-five minutes"
+    },
+    {
+     "q": "Where does the tour start?",
+     "options": [
+      "In the history room",
+      "In the art gallery",
+      "In the café",
+      "At the shop"
+     ],
+     "answer": 0,
+     "explain": "We'll start in the history room"
+    },
+    {
+     "q": "What are visitors NOT allowed to do?",
+     "options": [
+      "Use flash",
+      "Take photos",
+      "Visit the café",
+      "Go upstairs"
+     ],
+     "answer": 0,
+     "explain": "please don't use flash"
+    }
+   ]
+  },
+  {
+   "lv": 3,
+   "title": "Finding a room",
+   "text": "Hi, I'm looking for a room near the university. My budget is around one hundred and twenty pounds a week, including bills. I'd prefer to share a flat with other students rather than live with a family, because I want to be independent. I don't mind a small room, but it must have a desk for studying.",
+   "questions": [
+    {
+     "q": "What is the student's budget?",
+     "options": [
+      "£120 a week",
+      "£112 a week",
+      "£120 a month",
+      "£220 a week"
+     ],
+     "answer": 0,
+     "explain": "one hundred and twenty pounds a week"
+    },
+    {
+     "q": "What kind of accommodation does the student prefer?",
+     "options": [
+      "Sharing with other students",
+      "Living with a family",
+      "Living alone",
+      "A university hall"
+     ],
+     "answer": 0,
+     "explain": "share a flat with other students"
+    },
+    {
+     "q": "What is essential for the student?",
+     "options": [
+      "A desk",
+      "A large room",
+      "A garden",
+      "Parking"
+     ],
+     "answer": 0,
+     "explain": "it must have a desk"
+    }
+   ]
+  },
+  {
+   "lv": 4,
+   "title": "Invasive species",
+   "text": "Today we'll look at why some species become invasive. An invasive species is one that is introduced to a new environment and spreads rapidly, often causing harm. Three factors are usually involved: the absence of natural predators, a high reproductive rate, and the ability to tolerate a wide range of conditions. The cane toad in Australia is a classic example. It was introduced in 1935 to control beetles, and it now numbers in the hundreds of millions.",
+   "questions": [
+    {
+     "q": "Which is NOT one of the three factors mentioned?",
+     "options": [
+      "Large body size",
+      "No natural predators",
+      "A high reproductive rate",
+      "Tolerance of many conditions"
+     ],
+     "answer": 0,
+     "explain": "Ba yếu tố: không có thiên địch, sinh sản nhanh, chịu được nhiều điều kiện"
+    },
+    {
+     "q": "Why was the cane toad brought to Australia?",
+     "options": [
+      "To control beetles",
+      "To eat snakes",
+      "As a pet",
+      "For research"
+     ],
+     "answer": 0,
+     "explain": "introduced in 1935 to control beetles"
+    },
+    {
+     "q": "When was the cane toad introduced?",
+     "options": [
+      "1935",
+      "1953",
+      "1925",
+      "1995"
+     ],
+     "answer": 0,
+     "explain": "in 1935"
+    }
+   ]
+  },
+  {
+   "lv": 5,
+   "title": "Remote work",
+   "text": "Good afternoon. In this talk I want to challenge the assumption that remote work inevitably reduces productivity. Early studies during the pandemic were distorted by school closures and poor home equipment. More careful research since then suggests that fully remote arrangements can slightly lower output for junior staff, who benefit from informal mentoring in the office. Hybrid models, with two or three days in the office, show no measurable loss of productivity and substantially reduce staff turnover.",
+   "questions": [
+    {
+     "q": "What is the speaker's main purpose?",
+     "options": [
+      "To question a common belief about remote work",
+      "To promote full-time office work",
+      "To describe school closures",
+      "To sell home equipment"
+     ],
+     "answer": 0,
+     "explain": "challenge the assumption that remote work inevitably reduces productivity"
+    },
+    {
+     "q": "Who may become less productive when working fully remotely?",
+     "options": [
+      "Junior staff",
+      "Senior managers",
+      "All staff equally",
+      "Parents"
+     ],
+     "answer": 0,
+     "explain": "slightly lower output for junior staff"
+    },
+    {
+     "q": "What benefit of hybrid work is mentioned?",
+     "options": [
+      "Lower staff turnover",
+      "Higher salaries",
+      "More mentoring",
+      "Fewer meetings"
+     ],
+     "answer": 0,
+     "explain": "substantially reduce staff turnover"
+    }
+   ]
+  }
+ ]
+}
