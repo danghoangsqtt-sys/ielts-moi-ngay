@@ -58,6 +58,7 @@ Suggested next version: 1.4 (Phase 1)
 | 2026-12-07 | BUG-1/2/3/5/8 xong (v1.3.3). Thử trên trình duyệt: 20 lần cộng song song đủ 20 (cách cũ còn 1); khôi phục tệp hỏng không đổi dữ liệu; nhập bank 2 lần còn 1 câu; Đọc 0 đúng không thưởng, làm lại trong ngày không cộng; Thẻ ghi nhớ bấm nhanh không thưởng; 0 lỗi console | `vp-auto` | Backlog |
 | 2026-12-07 | Game theo phong cách fantasy Âu Mỹ (không tu tiên). Gói hình theo module trong assets/, pixel .px → .svg, VRoid chỉ cho nhân vật/NPC; cache riêng ielts-assets-v1 | người học | v1.4 |
 | 2026-12-07 | Tháp thử thách làm bằng HTML/CSS, không thư viện; hình Kenney Tiny Dungeon (CC0). Kaplay + Tiny Town để dành cho bản đồ làng | người học | v1.5.0 |
+| 2026-12-08 | Cấp độ đổi thành Band hạng 0 → 8.5, theo 4 kỹ năng, chặn bởi ải và thi thử; giảm EXP thưởng lớn để lên Band chậm như thực tế | người học | v1.6.0 |
 
 ## Blockers
 - Phase 5: cần người học đồng ý chi phí/tài khoản.

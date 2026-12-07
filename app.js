@@ -4,7 +4,7 @@
 /* ---------------- Tiện ích ---------------- */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const APP_VERSION = '1.5.1'; // tăng cùng VERSION trong sw.js
+const APP_VERSION = '1.6.0'; // tăng cùng VERSION trong sw.js
 const DAY = 864e5;
 const pad = (n) => String(n).padStart(2, '0');
 const dstr = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
@@ -943,7 +943,7 @@ Object.assign(GAMES, {
         g.best = f; g.gained.floors++;
         await updateMeta('tower', (t) => { t.best = Math.max(t.best || 0, f); t.runs = t.runs || 0; }, {});
         const gold = 4 + Math.ceil(f / 3); g.gained.gold += gold;
-        if (g.mob.boss) { g.gained.bosses++; g.gained.gems++; g.gained.chest++; await grant({ sk: 'voc', exp: 30 + f, gold: 40 + 2 * f + gold, gems: 1, chest: 1 }, `🏆 Hạ boss tầng ${f}`); await bump('boss'); await tally('boss'); }
+        if (g.mob.boss) { g.gained.bosses++; g.gained.gems++; g.gained.chest++; await grant({ sk: 'voc', exp: 10 + Math.ceil(f / 2), gold: 40 + 2 * f + gold, gems: 1, chest: 1 }, `👑 Hạ boss tầng ${f}`, { em: '👑', title: 'HẠ BOSS' }); await bump('boss'); await tally('boss'); }
         else { await earn(gold); await award('voc', 4, `Qua tầng ${f}`); }
       } else toast(`Qua tầng ${f} (đã qua trước đây, không có thưởng)`);
       g.floor++; g.mob = towerMob(g.floor, g.info); g.q = towerQ(g);
@@ -1126,69 +1126,133 @@ const SKILLS = {
 };
 const statOf = (xp) => 1 + Math.floor(Math.sqrt((xp || 0) / 6));
 const statK = (h, k) => statOf(h.xp[k]) + ((h.base || {})[k] || 0); // chỉ số = điểm đo đầu vào + EXP từ nhiệm vụ
-function levelOf(total) { let L = 1, into = total, need = 60; while (into >= need) { into -= need; L++; need = 40 + 20 * L; } return { L, into, need }; }
-// 10 dạng nhân vật: mở theo cấp VÀ số ải Band đã vượt, để dạng cao phản ánh năng lực thật
+/* Band hạng 0 → 8.5: lên Band là lên cấp. Tính từ EXP của 4 kỹ năng thi (Nghe, Đọc, Viết, Nói);
+   Từ vựng và Ngữ pháp góp 1/8 vào mỗi kỹ năng, Phát âm góp 1/4 vào Nói. Band chung = trung bình 4 kỹ năng,
+   bị chặn bởi ải Band chưa qua và điểm thi thử. Người chăm (~100 EXP/kỹ năng/ngày): Band 4.0 sau ~2 tháng,
+   5.5 ~7 tháng, 6.5 ~14 tháng, 7.5 ~2 năm, 8.5 ~3,5 năm. */
+const BAND_EXP = [0, 5, 15, 60, 250, 600, 1400, 2800, 5000, 8300, 13000, 20000, 29000, 41000, 56000, 76000, 100000, 130000]; // chỉ số i ↔ Band i/2
+const CORE = ['lis', 'rea', 'wri', 'spe'];
+const BAND_MAX = 8.5;
+const fb = (b) => b.toFixed(1);
+const effXP = (h, s) => (h.xp[s] || 0) + ((h.xp.voc || 0) + (h.xp.gra || 0)) / 8 + (s === 'spe' ? (h.xp.pro || 0) / 4 : 0);
+function skillBand(e) {
+  let i = 0; while (i + 1 < BAND_EXP.length && e >= BAND_EXP[i + 1]) i++;
+  const top = i + 1 >= BAND_EXP.length; const need = top ? 0 : BAND_EXP[i + 1] - BAND_EXP[i];
+  return { band: i / 2, cont: (top ? i : i + (e - BAND_EXP[i]) / need) / 2, into: Math.floor(e - BAND_EXP[i]), need };
+}
+function bandCap(h) { // ải Band phải vượt theo thứ tự; trên 7.5 cần thêm điểm thi thử
+  const g = GATES[h.gates || 0];
+  if (g) return { cap: +g.band - 0.5, why: `qua ải Band ${g.band}` };
+  if ((h.mockBest || 0) < 80) return { cap: 7.5, why: 'thi thử đạt 80%' };
+  if ((h.mockBest || 0) < 90) return { cap: 8.0, why: 'thi thử đạt 90%' };
+  return { cap: BAND_MAX, why: '' };
+}
+function rankOf(h) {
+  const sk = Object.fromEntries(CORE.map((s) => [s, skillBand(effXP(h, s))]));
+  const mean = CORE.reduce((a, s) => a + sk[s].cont, 0) / 4;
+  const raw = Math.min(BAND_MAX, Math.floor(mean * 2 + 1e-9) / 2); const { cap, why } = bandCap(h); const band = Math.min(raw, cap);
+  const weak = [...CORE].sort((a, b) => sk[a].cont - sk[b].cont)[0];
+  const blocked = raw >= cap && cap < BAND_MAX;
+  return { band, raw, cap, blocked, why: blocked ? why : '', pct: band >= BAND_MAX ? 100 : blocked ? 100 : Math.min(100, Math.max(0, ((mean - band) / 0.5) * 100)), sk, mean, weak };
+}
+const rankLine = (r) => r.band >= BAND_MAX ? 'Đã đạt Band tối đa 8.5' : r.blocked ? `🔒 Cần ${r.why} để lên Band ${fb(r.band + 0.5)}` : `${Math.floor(r.pct)}% tới Band ${fb(r.band + 0.5)} · kéo lên nhất: ${SKILLS[r.weak].em} ${SKILLS[r.weak].name}`;
+// 10 dạng nhân vật mở theo Band (Band đã bị chặn bởi ải nên dạng cao phản ánh năng lực thật)
 const TIERS = [
-  { L: 1, g: 0, name: 'Tân binh', en: 'Newbie', d: 'Áo hoodie, ba lô, cuốn sổ và cây bút chì sau tai.' },
-  { L: 5, g: 0, name: 'Học việc từ vựng', en: 'Word Apprentice', d: 'Áo khoác học viện, khăn đỏ, kiếm bút chì, chữ cái bay quanh tay.' },
-  { L: 10, g: 0, name: 'Cận vệ ngữ pháp', en: 'Grammar Squire', d: 'Giáp da khắc rune xanh, khiên hình cuốn sách.' },
-  { L: 16, g: 1, name: 'Kỹ sư ngôn ngữ sơ cấp', en: 'Junior Language Engineer', d: 'Găng cơ khí, kính bảo hộ, bảng chữ ba chiều.' },
-  { L: 23, g: 2, name: 'Hiệp sĩ từ điển', en: 'Lexicon Knight', d: 'Giáp bạc viền vàng, khiên từ điển, kiếm rune.' },
-  { L: 31, g: 2, name: 'Xạ thủ cú pháp', en: 'Syntax Ranger', d: 'Áo choàng xanh rừng, cung ánh sáng, tên đầu chữ.' },
-  { L: 40, g: 3, name: 'Pháp sư hùng biện', en: 'Rhetoric Mage', d: 'Áo pháp sư thêu vàng, sách phép bay, vòng phù chú.' },
-  { L: 50, g: 3, name: 'Kiếm thánh đa ngữ', en: 'Polyglot Blademaster', d: 'Giáp đen đỏ, katana chữ lửa, sóng âm quanh người.' },
-  { L: 62, g: 4, name: 'Đại hiền giả ngôn từ', en: 'Archsage of Words', d: 'Giáp trắng vàng, cánh bằng trang sách, vương miện bút lông.' },
-  { L: 75, g: 5, name: 'Thần ngôn ngữ', en: 'God of Lang', d: 'Giáp thần đen vàng, áo choàng sao, hào quang chữ, kiếm ánh sáng.' },
+  { b: 0, name: 'Tân binh', en: 'Newbie', d: 'Áo hoodie, ba lô, cuốn sổ và cây bút chì sau tai.' },
+  { b: 1.5, name: 'Học việc từ vựng', en: 'Word Apprentice', d: 'Áo khoác học viện, khăn đỏ, kiếm bút chì, chữ cái bay quanh tay.' },
+  { b: 3, name: 'Cận vệ ngữ pháp', en: 'Grammar Squire', d: 'Giáp da khắc rune xanh, khiên hình cuốn sách.' },
+  { b: 4, name: 'Kỹ sư ngôn ngữ sơ cấp', en: 'Junior Language Engineer', d: 'Găng cơ khí, kính bảo hộ, bảng chữ ba chiều.' },
+  { b: 5, name: 'Hiệp sĩ từ điển', en: 'Lexicon Knight', d: 'Giáp bạc viền vàng, khiên từ điển, kiếm rune.' },
+  { b: 5.5, name: 'Xạ thủ cú pháp', en: 'Syntax Ranger', d: 'Áo choàng xanh rừng, cung ánh sáng, tên đầu chữ.' },
+  { b: 6.5, name: 'Pháp sư hùng biện', en: 'Rhetoric Mage', d: 'Áo pháp sư thêu vàng, sách phép bay, vòng phù chú.' },
+  { b: 7, name: 'Kiếm thánh đa ngữ', en: 'Polyglot Blademaster', d: 'Giáp đen đỏ, katana chữ lửa, sóng âm quanh người.' },
+  { b: 7.5, name: 'Đại hiền giả ngôn từ', en: 'Archsage of Words', d: 'Giáp trắng vàng, cánh bằng trang sách, vương miện bút lông.' },
+  { b: 8.5, name: 'Thần ngôn ngữ', en: 'God of Lang', d: 'Giáp thần đen vàng, áo choàng sao, hào quang chữ, kiếm ánh sáng.' },
 ];
-const tierOf = (h) => { const L = levelOf(totalXP(h)).L; let t = 0; TIERS.forEach((x, i) => { if (L >= x.L && (h.gates || 0) >= x.g) t = i; }); return t; };
+const tierOf = (h) => { const B = rankOf(h).band; let t = 0; TIERS.forEach((x, i) => { if (B >= x.b) t = i; }); return t; };
 const titleOf = (h) => TIERS[tierOf(h)].name;
 const tierImg = (i) => `./img/hero/hero-${String(i + 1).padStart(2, '0')}.webp`;
-const tierReq = (x) => `Cấp ${x.L}${x.g ? ` · qua ải Band ${GATES[x.g - 1].band}` : ''}`;
+const tierReq = (x) => `Band ${fb(x.b)}`;
 async function hero() {
   const h = await getMeta('hero', {}); const tr = await getMeta('tests', {});
   const out = { name: 'Lin', xp: {}, ...h, xp: { ...(h.xp || {}) } };
   out.gates = GATES.filter((g) => tr['band' + g.lv]?.passed).length; // tính lại mỗi lần, không lưu
+  out.mockBest = Math.max(0, ...(tr.mock?.list || []).map((m) => m.pct || 0));
   return out;
 }
 const totalXP = (h) => Object.values(h.xp).reduce((a, b) => a + b, 0);
 async function award(skill, n, why = '') {
-  if (!n) return; if (await boostOn()) n *= 2; const h0 = await hero(); let saved;
-  await updateMeta('hero', (x) => { x.xp = { ...(x.xp || {}) }; x.xp[skill] = (x.xp[skill] || 0) + n; delete x.gates; saved = x; }, {});
-  const h = { name: 'Lin', ...saved, xp: { ...saved.xp }, gates: h0.gates }; // tính cấp từ bản vừa ghi, không từ bản đọc trước
-  const before = levelOf(totalXP(h) - n).L; const t0 = tierOf({ ...h, xp: { ...h.xp, [skill]: h.xp[skill] - n } });
-  const after = levelOf(totalXP(h)).L;
-  if (after > before) showLevelUp(h, after, tierOf(h) > t0); else if (why) toast(`${why} · +${n} EXP ${SKILLS[skill].em}`, 2600);
+  if (!n) return; if (await boostOn()) n = Math.round(n * 1.5); const h0 = await hero(); let saved;
+  await updateMeta('hero', (x) => { x.xp = { ...(x.xp || {}) }; x.xp[skill] = (x.xp[skill] || 0) + n; delete x.gates; delete x.mockBest; saved = x; }, {});
+  const h = { name: 'Lin', ...saved, xp: { ...saved.xp }, gates: h0.gates, mockBest: h0.mockBest }; // tính từ bản vừa ghi, không từ bản đọc trước
+  const prev = { ...h, xp: { ...h.xp, [skill]: h.xp[skill] - n } };
+  const r0 = rankOf(prev); const r1 = rankOf(h);
+  if (r1.band > r0.band) return showBandUp(h, r1, tierOf(h) > tierOf(prev));
+  const up = CORE.find((s) => r1.sk[s].band > r0.sk[s].band);
+  if (up) toast(`${SKILLS[up].em} ${SKILLS[up].name} lên Band ${fb(r1.sk[up].band)}!`, 2800);
+  else if (why) toast(`${why} · +${n} EXP ${SKILLS[skill].em}`, 2600);
+}
+// Lần đầu mở bản có Band hạng: báo cho người học biết cách tính mới (EXP cũ giữ nguyên, chỉ đổi cách quy ra Band)
+async function rankIntro() {
+  if (await getMeta('rankSys', 0) >= 2) return; await setMeta('rankSys', 2);
+  const h = await hero(); if (!totalXP(h)) return;
+  const r = rankOf(h);
+  celebrate({ kind: 'info', title: 'BAND HẠNG MỚI', icon: bandBadge(r.band), head: `Bạn đang ở Band ${fb(r.band)}`,
+    body: `<p class="small" style="margin:6px 0">Cấp độ giờ là <b>Band 0 → 8.5</b>, đi chậm như thi thật. Band chung là trung bình 4 kỹ năng Nghe, Đọc, Viết, Nói; muốn vượt Band 4.0, 5.0, 5.5, 6.5, 7.5 phải qua ải Band tương ứng.</p>${skillChips(r)}<p class="muted small" style="margin:6px 0 0">Toàn bộ EXP cũ vẫn còn, chỉ đổi cách quy ra Band.</p>`, btn: 'Đã hiểu', confetti: false });
 }
 function heroArt(h, size = 200, i = tierOf(h)) {
   return `<img class="heroimg" src="${tierImg(i)}" width="${size}" height="${size}" alt="${esc(TIERS[i].name)}" decoding="async">`;
 }
-function showLevelUp(h, L, evolved = false) {
-  document.querySelectorAll('.lvup.lv').forEach((x) => x.remove()); // nhiều lần lên cấp liền nhau: chỉ hiện lần mới nhất
+const bandBadge = (b, cls = '') => `<div class="bbadge ${cls}"><small>BAND</small><b>${fb(b)}</b></div>`;
+const skillChips = (r) => `<div class="bchips">${CORE.map((s) => `<span class="${s === r.weak ? 'weak' : ''}">${SKILLS[s].em} ${SKILLS[s].name}<b>${fb(r.sk[s].band)}</b></span>`).join('')}</div>`;
+function showBandUp(h, r, evolved = false) {
   const t = tierOf(h); const nx = TIERS[t + 1];
-  const d = document.createElement('div'); d.className = 'lvup lv';
-  d.innerHTML = `<div class="lvbox ${evolved ? 'evo' : ''}"><div class="lvtitle">${evolved ? 'TIẾN HOÁ!' : 'LEVEL UP!'}</div><div class="lvhero">${heroArt(h, 200)}</div>
-    <div style="font-size:1.3rem;font-weight:700">Cấp ${L} · ${TIERS[t].name}</div><div class="muted small">${TIERS[t].en}</div>
-    <div class="muted small" style="margin:6px 0 12px">${evolved ? '🎉 Mở khoá dạng mới: ' + TIERS[t].d : nx ? `Dạng tiếp theo: ${nx.name} · ${tierReq(nx)}` : 'Bạn đã đạt dạng cao nhất!'}</div><button class="btn primary block">Tuyệt!</button></div>`;
-  document.body.appendChild(d); d.querySelector('button').onclick = () => d.remove(); d.onclick = (e) => { if (e.target === d) d.remove(); };
+  celebrate({ kind: evolved ? 'evo' : 'gold', key: 'band', title: evolved ? 'TIẾN HOÁ!' : 'LÊN BAND!',
+    icon: evolved ? `<div class="lvhero">${heroArt(h, 180)}</div>${bandBadge(r.band, 'mini')}` : bandBadge(r.band),
+    head: `Band ${fb(r.band)} · ${TIERS[t].name}`, sub: TIERS[t].en,
+    body: `${skillChips(r)}<div class="muted small" style="margin-top:8px">${evolved ? '🎉 Mở khoá dạng mới: ' + TIERS[t].d : nx ? `Dạng tiếp theo: ${nx.name} · ${tierReq(nx)}` : 'Bạn đã đạt dạng cao nhất!'}</div>` });
 }
-
+// Hộp chúc mừng dùng chung: lên Band, tiến hoá, mở rương, thành tích, xong nhiệm vụ lớn. Có hàng đợi để không chồng nhau.
+const celebQ = [];
+function celebrate(o) {
+  if (o.key) { const i = celebQ.findIndex((x) => x.key === o.key); if (i >= 0) celebQ.splice(i, 1); } // lên Band liền nhau: giữ lần mới nhất
+  celebQ.push(o); if (!document.querySelector('.lvup')) celebNext();
+}
+function celebNext() {
+  const o = celebQ.shift(); if (!o) return;
+  const kind = o.kind || 'gold'; const fx = o.confetti !== false && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const colors = ['#f2c14e', '#e0607e', '#4f8fd9', '#4caf7d', '#8e6ad8', '#f08a3c'];
+  const conf = fx ? Array.from({ length: 22 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${colors[i % 6]};animation-delay:${(i % 7) * 0.09}s;--r:${(i * 53) % 360}deg;--x:${((i * 29) % 60) - 30}px"></i>`).join('') : '';
+  const d = document.createElement('div'); d.className = `lvup cel ${kind}`;
+  d.innerHTML = `<div class="rays"></div><div class="confetti">${conf}</div><div class="lvbox cbox ${kind}">
+    <div class="cframe"></div>${o.title ? `<div class="lvtitle">${o.title}</div>` : ''}<div class="cicon">${o.icon || ''}</div>
+    ${o.head ? `<div class="chead">${o.head}</div>` : ''}${o.sub ? `<div class="muted small">${o.sub}</div>` : ''}${o.body || ''}
+    <button class="btn primary block cbtn">${o.btn || 'Tuyệt!'}</button></div>`;
+  document.body.appendChild(d);
+  const close = () => { d.remove(); o.onclose?.(); setTimeout(celebNext, 120); };
+  d.querySelector('.cbtn').onclick = close; d.onclick = (e) => { if (e.target === d || e.target.classList.contains('rays')) close(); };
+  return d;
+}
 async function heroCardHTML() {
-  const h = await hero(); const lv = levelOf(totalXP(h)); const eq = await getMeta('equip', {});
+  const h = await hero(); const r = rankOf(h); const eq = await getMeta('equip', {});
   const pet = COSMETICS.find((c) => c.id === eq.pet); const ttl = COSMETICS.find((c) => c.id === eq.title);
   return `<div class="herocard" data-hero><div class="hc-art">${heroArt(h, 96)}${pet ? `<span class="hc-pet">${pet.em}</span>` : ''}</div><div class="grow">
-    <div style="font-weight:700">${esc(h.name)} <span class="tag yellow">Cấp ${lv.L}</span></div><div class="muted small">${titleOf(h)}${ttl ? ` · <span class="tag purple">${ttl.name}</span>` : ''}</div>
-    <div class="xpbar"><i style="width:${(lv.into / lv.need) * 100}%"></i></div><div class="muted small">${lv.into}/${lv.need} EXP tới cấp ${lv.L + 1}</div></div><span class="muted">›</span></div>`;
+    <div style="font-weight:700">${esc(h.name)} <span class="tag yellow">Band ${fb(r.band)}</span></div><div class="muted small">${titleOf(h)}${ttl ? ` · <span class="tag purple">${ttl.name}</span>` : ''}</div>
+    <div class="xpbar ${r.blocked ? 'lock' : ''}"><i style="width:${r.pct}%"></i></div><div class="muted small">${rankLine(r)}</div></div><span class="muted">›</span></div>`;
 }
 async function viewHero(el) {
-  const h = await hero(); const lv = levelOf(totalXP(h)); const t = tierOf(h); const nx = TIERS[t + 1];
+  const h = await hero(); const r = rankOf(h); const t = tierOf(h); const nx = TIERS[t + 1];
   el.innerHTML = `<div class="center hero-stage">${heroArt(h, 260)}</div>
-  <div class="center"><div style="font-size:1.4rem;font-weight:700">${esc(h.name)}</div><div class="muted">Cấp ${lv.L} · ${TIERS[t].name} <span class="small">(${TIERS[t].en})</span> · ${totalXP(h)} EXP</div></div>
-  <div class="xpbar" style="margin:10px 0 4px"><i style="width:${(lv.into / lv.need) * 100}%"></i></div><div class="muted small center">${lv.into}/${lv.need} EXP tới cấp ${lv.L + 1}${nx ? ` · dạng tiếp theo: ${nx.name} (${tierReq(nx)})` : ''}</div>
+  <div class="center"><div style="font-size:1.4rem;font-weight:700">${esc(h.name)}</div><div class="muted">Band ${fb(r.band)} · ${TIERS[t].name} <span class="small">(${TIERS[t].en})</span> · ${Math.round(totalXP(h)).toLocaleString('vi-VN')} EXP</div></div>
+  <div class="xpbar ${r.blocked ? 'lock' : ''}" style="margin:10px 0 4px"><i style="width:${r.pct}%"></i></div><div class="muted small center">${rankLine(r)}${nx ? ` · dạng tiếp theo: ${nx.name} (${tierReq(nx)})` : ''}</div>
+  <div class="section">Band từng kỹ năng</div>
+  ${CORE.map((k) => { const x = r.sk[k]; return `<div class="statrow"><span class="sn">${SKILLS[k].em} ${SKILLS[k].name}</span><span class="sb"><i style="width:${(x.cont / BAND_MAX) * 100}%;background:${SKILLS[k].color}"></i></span><b>${fb(x.band)}</b></div><div class="muted small" style="margin:-4px 0 6px 2px">${x.need ? `${x.into.toLocaleString('vi-VN')}/${x.need.toLocaleString('vi-VN')} EXP tới Band ${fb(x.band + 0.5)}` : 'Tối đa'}</div>`; }).join('')}
+  <p class="muted small">Band chung = trung bình 4 kỹ năng (làm tròn xuống 0.5). Từ vựng, Ngữ pháp góp 1/8 vào mỗi kỹ năng; Phát âm góp 1/4 vào Nói. Muốn vượt Band 4.0, 5.0, 5.5, 6.5, 7.5 phải qua ải Band; Band 8.0 cần thi thử ≥ 80%, Band 8.5 cần ≥ 90%.</p>
   <div class="section">Chỉ số</div>
   ${Object.entries(SKILLS).map(([k, s]) => { const v = statK(h, k); return `<div class="statrow"><span class="sn">${s.em} ${s.name}</span><span class="sb"><i style="width:${Math.min(100, v * 6)}%;background:${s.color}"></i></span><b>${v}</b></div>`; }).join('')}
   <p class="muted small">Chỉ số không cộng tay được: điểm khởi đầu lấy từ bài kiểm tra đầu vào, sau đó chỉ tăng khi bạn hoàn thành nhiệm vụ, bài tập và bài thi của đúng kỹ năng đó.</p>
   <div class="section">Hành trình 10 dạng</div>
-  <p class="muted small" style="margin-top:0">Mỗi dạng mở khi đủ cấp. Từ dạng 4 trở đi cần vượt thêm ải Band, nên dạng cao chứng minh trình độ thật.</p>
+  <p class="muted small" style="margin-top:0">Mỗi dạng mở khi đạt Band tương ứng. Band bị chặn bởi ải nên dạng cao chứng minh trình độ thật.</p>
   <div class="tiergrid">${TIERS.map((x, i) => `<div class="tier ${i <= t ? '' : 'locked'} ${i === t ? 'cur' : ''}"><img src="${tierImg(i)}" alt="" loading="lazy"><b>${i + 1}. ${x.name}</b><span>${i <= t ? x.en : tierReq(x)}</span></div>`).join('')}</div>
   <div class="section">Tuỳ chỉnh</div>
   <label for="hname" style="margin-top:0">Tên nhân vật</label><input type="text" id="hname" value="${esc(h.name)}" maxlength="16">`;
@@ -1200,13 +1264,13 @@ async function viewHero(el) {
 const DIFF = {
   de: { name: 'Dễ', cls: 'green', exp: 10, gold: 10 },
   vua: { name: 'Vừa', cls: 'blue', exp: 20, gold: 25 },
-  kho: { name: 'Khó', cls: 'yellow', exp: 45, gold: 60 },
-  tt: { name: 'Thử thách', cls: 'purple', exp: 90, gold: 120, gems: 1 },
+  kho: { name: 'Khó', cls: 'yellow', exp: 35, gold: 60 },
+  tt: { name: 'Thử thách', cls: 'purple', exp: 60, gold: 120, gems: 1 },
 };
 const ITEMS = {
   chest: { em: '🎁', name: 'Rương thưởng', d: 'Mở ra vàng, vật phẩm, đôi khi có kim cương.', price: 80 },
   freeze: { em: '🧊', name: 'Bùa giữ chuỗi', d: 'Tự dùng khi bạn lỡ nghỉ 1 ngày, chuỗi ngày không bị đứt.', price: 120 },
-  potion: { em: '⚗️', name: 'Bình EXP x2', d: 'Gấp đôi EXP nhận được trong 30 phút.', price: 90 },
+  potion: { em: '⚗️', name: 'Bình EXP x1.5', d: 'EXP nhận được tăng 50% trong 30 phút.', price: 200 },
   hint: { em: '💡', name: 'Thẻ gợi ý', d: 'Loại 2 đáp án sai trong Trắc nghiệm và Đánh boss.', price: 20 },
   heart: { em: '❤️', name: 'Bình máu', d: 'Hồi 1 tim khi đánh boss.', price: 35 },
 };
@@ -1231,7 +1295,7 @@ async function tally(k, n = 1) { await updateMeta('totals', (t) => { t[k] = (t[k
 async function logAdd(kind, n = 1, max = false) { const k = dstr(); await updateMeta('log', (log) => { log[k] = log[k] || {}; log[k][kind] = max ? Math.max(log[k][kind] || 0, n) : (log[k][kind] || 0) + n; }, {}); }
 const rewardText = (r) => [r.exp && `+${r.exp} EXP`, r.gold && `+${r.gold} 🪙`, r.gems && `+${r.gems} 💎`, r.chest && `+${r.chest} 🎁`].filter(Boolean).join(' · ');
 // r = { sk: 'voc' | 'all' | {voc: 2, lis: 1}, exp, gold, gems, chest }
-async function grant(r, why = '') {
+async function grant(r, why = '', big = null) {
   if (r.exp) {
     if (typeof r.sk === 'object') { const tot = Object.values(r.sk).reduce((a, b) => a + b, 0) || 1; for (const [k, v] of Object.entries(r.sk)) if (v) await award(k, Math.round((r.exp * v) / tot)); }
     else if (r.sk === 'all') { for (const k of Object.keys(SKILLS)) await award(k, Math.round(r.exp / 7)); }
@@ -1239,7 +1303,8 @@ async function grant(r, why = '') {
   }
   await earn(r.gold || 0, r.gems || 0);
   if (r.chest) await addItem('chest', r.chest);
-  if (why) toast(`${why} · ${rewardText(r)}`, 3200);
+  if (big) celebrate({ kind: big.kind || 'gold', title: big.title, icon: `<div class="cem">${big.em}</div>`, head: why.replace(/^\S+\s/, ''), body: `<div class="rwline big">${rewardText(r)}</div>` });
+  else if (why) toast(`${why} · ${rewardText(r)}`, 3200);
 }
 const boostOn = async () => (await getMeta('boost', 0)) > Date.now();
 function rollChest() {
@@ -1251,19 +1316,14 @@ function rollChest() {
   if (x < 0.91) return { item: 'freeze', n: 1 };
   return { gems: 1 + Math.floor(Math.random() * 3) };
 }
-function modal(html) {
-  const d = document.createElement('div'); d.className = 'lvup';
-  d.innerHTML = `<div class="lvbox">${html}<button class="btn primary block" style="margin-top:12px">Tuyệt!</button></div>`;
-  document.body.appendChild(d); d.querySelector('.lvbox > button:last-child').onclick = () => d.remove(); d.onclick = (e) => { if (e.target === d) d.remove(); };
-  return d;
-}
+function modal(html, o = {}) { return celebrate({ body: html, ...o }); }
 async function openChest() {
   if (!(await useItem('chest'))) return toast('Bạn chưa có rương nào');
   const r = rollChest(); let em, txt;
   if (r.gold) { await earn(r.gold); em = '🪙'; txt = `+${r.gold} vàng`; }
   else if (r.gems) { await earn(0, r.gems); em = '💎'; txt = `+${r.gems} kim cương`; }
   else { await addItem(r.item, r.n); em = ITEMS[r.item].em; txt = `${ITEMS[r.item].name} x${r.n}`; }
-  modal(`<div class="lvtitle">MỞ RƯƠNG</div><div style="font-size:3.4rem;margin:8px 0" class="popin">${em}</div><div style="font-size:1.2rem;font-weight:700">${txt}</div>`);
+  celebrate({ kind: r.gems ? 'evo' : 'gold', title: 'MỞ RƯƠNG', icon: `<div class="chest"><img class="c0" src="./assets/items/kd-chest.png" alt=""><span class="loot">${em}</span></div>`, head: txt });
 }
 // Bùa giữ chuỗi: tự dùng khi mở app sau ngày nghỉ
 async function applyFreeze() {
@@ -1309,12 +1369,12 @@ const weekStart = () => { const d = new Date(sod()); return d.getTime() - ((d.ge
 const studied = (x) => Object.entries(x || {}).some(([k, v]) => k !== 'frozen' && v > 0);
 function weekSum(log, f) { let s = 0; for (let i = 0; i < 7; i++) { const k = dstr(weekStart() + i * DAY + 12 * 3600e3); if (log[k]) s += f(log[k]) || 0; } return s; }
 const WEEKLY = [
-  { id: 'w_days', em: '📅', t: 'Học 5 ngày trong tuần', need: 5, v: (log) => weekSum(log, (x) => (studied(x) ? 1 : 0)), r: { sk: 'all', exp: 120, gold: 150, chest: 1 } },
-  { id: 'w_rev', em: '🗂️', t: 'Ôn 150 lượt thẻ', need: 150, v: (log) => weekSum(log, (x) => x.reviews), r: { sk: 'voc', exp: 100, gold: 150, gems: 1 } },
-  { id: 'w_all', em: '🏆', t: 'Xong hết nhiệm vụ ngày 3 lần', need: 3, v: (log) => weekSum(log, (x) => x.allq), r: { sk: 'all', exp: 150, gold: 200, gems: 2 } },
-  { id: 'w_boss', em: '👹', t: 'Hạ boss 3 lần', need: 3, v: (log) => weekSum(log, (x) => x.boss), r: { sk: 'voc', exp: 100, gold: 180, gems: 1 } },
-  { id: 'w_lr', em: '🎧', t: 'Nghe hoặc đọc 5 bài', need: 5, v: (log) => weekSum(log, (x) => (x.listening || 0) + (x.reading || 0)), r: { sk: { lis: 1, rea: 1 }, exp: 120, gold: 150, gems: 1 } },
-  { id: 'w_out', em: '🗣️', t: 'Nói 5 lượt và viết 300 từ', need: 2, v: (log) => (weekSum(log, (x) => x.speak) >= 5 ? 1 : 0) + (weekSum(log, (x) => x.words) >= 300 ? 1 : 0), r: { sk: { spe: 1, wri: 1 }, exp: 150, gold: 200, gems: 2 } },
+  { id: 'w_days', em: '📅', t: 'Học 5 ngày trong tuần', need: 5, v: (log) => weekSum(log, (x) => (studied(x) ? 1 : 0)), r: { sk: 'all', exp: 60, gold: 150, chest: 1 } },
+  { id: 'w_rev', em: '🗂️', t: 'Ôn 150 lượt thẻ', need: 150, v: (log) => weekSum(log, (x) => x.reviews), r: { sk: 'voc', exp: 50, gold: 150, gems: 1 } },
+  { id: 'w_all', em: '🏆', t: 'Xong hết nhiệm vụ ngày 3 lần', need: 3, v: (log) => weekSum(log, (x) => x.allq), r: { sk: 'all', exp: 75, gold: 200, gems: 2 } },
+  { id: 'w_boss', em: '👹', t: 'Hạ boss 3 lần', need: 3, v: (log) => weekSum(log, (x) => x.boss), r: { sk: 'voc', exp: 50, gold: 180, gems: 1 } },
+  { id: 'w_lr', em: '🎧', t: 'Nghe hoặc đọc 5 bài', need: 5, v: (log) => weekSum(log, (x) => (x.listening || 0) + (x.reading || 0)), r: { sk: { lis: 1, rea: 1 }, exp: 60, gold: 150, gems: 1 } },
+  { id: 'w_out', em: '🗣️', t: 'Nói 5 lượt và viết 300 từ', need: 2, v: (log) => (weekSum(log, (x) => x.speak) >= 5 ? 1 : 0) + (weekSum(log, (x) => x.words) >= 300 ? 1 : 0), r: { sk: { spe: 1, wri: 1 }, exp: 75, gold: 200, gems: 2 } },
 ];
 const ACH = [
   { id: 'streak', em: '🔥', t: 'Chuỗi ngày học', tiers: [3, 7, 14, 30, 60, 100, 200], v: (c) => c.streak },
@@ -1325,7 +1385,7 @@ const ACH = [
   { id: 'band', em: '🎓', t: 'Ải Band đã vượt', tiers: [1, 2, 3, 4, 5], v: (c) => c.gates },
   { id: 'rich', em: '🪙', t: 'Tổng vàng kiếm được', tiers: [500, 2000, 5000, 15000], v: (c) => c.tot.gold || 0 },
 ];
-const achReward = (i) => ({ sk: 'all', exp: 50 * (i + 1), gold: 0, gems: i + 1 });
+const achReward = (i) => ({ sk: 'all', exp: 20 * (i + 1), gold: 0, gems: i + 1 });
 function seededShuffle(arr, seed) { let s = 0; for (const ch of seed) s = (s * 31 + ch.charCodeAt(0)) >>> 0; const r = () => ((s = (Math.imul(s, 1103515245) + 12345) >>> 0) / 4294967296); const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 async function questCtx() { return { texts: await all('texts'), cards: await all('cards') }; }
 async function todayChallenges(ctx) {
@@ -1352,15 +1412,15 @@ async function checkQuests() {
     }
     if (daily.every((q) => qd.ids.includes(q.id)) && !qd.bonus) {
       qd.bonus = true; await setMeta('questsDone', qd); await logAdd('allq');
-      await grant({ sk: 'all', exp: 70, gold: 100, chest: 1 }, '🏆 Xong tất cả nhiệm vụ ngày');
+      await grant({ sk: 'all', exp: 35, gold: 100, chest: 1 }, '🏆 Xong tất cả nhiệm vụ ngày', { em: '🏆', title: 'HOÀN THÀNH NGÀY' });
     }
     await setMeta('questsDone', qd);
     const wd = await getMeta('weeklyDone', { week: '', ids: [] }); const wk = dstr(weekStart()); if (wd.week !== wk) { wd.week = wk; wd.ids = []; }
     const log2 = await getMeta('log', {});
-    for (const q of WEEKLY) if (!wd.ids.includes(q.id) && q.v(log2) >= q.need) { wd.ids.push(q.id); await setMeta('weeklyDone', wd); await grant(q.r, `📅 Nhiệm vụ tuần: ${q.t}`); }
+    for (const q of WEEKLY) if (!wd.ids.includes(q.id) && q.v(log2) >= q.need) { wd.ids.push(q.id); await setMeta('weeklyDone', wd); await grant(q.r, `📅 Nhiệm vụ tuần: ${q.t}`, { em: q.em, title: 'NHIỆM VỤ TUẦN' }); }
     await setMeta('weeklyDone', wd);
     const ac = await achCtx(log2, ctx.cards); const got = await getMeta('achGot', {});
-    for (const a of ACH) { const v = a.v(ac); let i = got[a.id] ?? -1; while (i + 1 < a.tiers.length && v >= a.tiers[i + 1]) { i++; got[a.id] = i; await setMeta('achGot', got); await grant(achReward(i), `🏅 Thành tích: ${a.t} ${a.tiers[i]}`); } }
+    for (const a of ACH) { const v = a.v(ac); let i = got[a.id] ?? -1; while (i + 1 < a.tiers.length && v >= a.tiers[i + 1]) { i++; got[a.id] = i; await setMeta('achGot', got); await grant(achReward(i), `🏅 ${a.t}: ${a.tiers[i]}`, { em: a.em, title: 'THÀNH TÍCH', kind: i >= 3 ? 'evo' : 'gold' }); } }
   } finally { checkQuests.run = false; if (checkQuests.again) { checkQuests.again = false; checkQuests(); } }
 }
 async function achCtx(log, cards) {
@@ -1387,7 +1447,7 @@ async function viewQuests(el) {
   const daily = dailyQuests(ctx); const chal = await todayChallenges(ctx);
   const segs = [['day', 'Hằng ngày'], ['chal', 'Thử thách'], ['week', 'Tuần'], ['ach', 'Thành tích']];
   let body = '';
-  if (tab === 'day') body = `<p class="muted small">Tự đánh dấu khi bạn làm xong. Làm mới lúc 0 giờ mỗi ngày. Xong hết nhận thêm 🎁 rương và 100 🪙.</p>` + daily.map((q) => questRow(q, q.v(L), ids.includes(q.id), questReward(q, focus), 'd:' + q.id)).join('');
+  if (tab === 'day') body = `<p class="muted small">Tự hoàn thành khi bạn làm xong việc. Làm mới lúc 0 giờ mỗi ngày. Xong hết nhận thêm 🎁 rương và 100 🪙.</p>` + daily.map((q) => questRow(q, q.v(L), ids.includes(q.id), questReward(q, focus), 'd:' + q.id)).join('');
   if (tab === 'chal') body = `<p class="muted small">3 thử thách khó mỗi ngày, thưởng gấp 2–4 lần nhiệm vụ thường.</p>` + chal.map((q) => questRow(q, q.v(L), ids.includes(q.id), questReward(q, focus), 'c:' + q.id)).join('');
   if (tab === 'week') body = `<p class="muted small">Tính từ thứ Hai đến Chủ nhật.</p>` + WEEKLY.map((q) => questRow(q, q.v(log), wids.includes(q.id), q.r, '')).join('');
   if (tab === 'ach') {
@@ -1405,7 +1465,7 @@ async function walletBar() {
   const w = await wallet(); const v = await inv(); const b = await boostOn();
   return `<div class="wbar"><button data-sub="shop"><span>🪙</span><b>${w.gold}</b></button><button data-sub="shop"><span>💎</span><b>${w.gems}</b></button>
     <button data-sub="bag"><span>🎒</span>Túi đồ${v.chest ? ` <span class="dot">${v.chest}</span>` : ''}</button><button data-sub="shop"><span>🛒</span>Cửa hàng</button></div>
-    ${b ? `<div class="muted small" style="margin:-6px 0 10px">⚗️ Đang gấp đôi EXP tới ${new Date(await getMeta('boost', 0)).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</div>` : ''}`;
+    ${b ? `<div class="muted small" style="margin:-6px 0 10px">⚗️ Đang tăng 50% EXP tới ${new Date(await getMeta('boost', 0)).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</div>` : ''}`;
 }
 function bindWallet(el) { el.querySelectorAll('.wbar [data-sub]').forEach((b) => b.onclick = () => go('today', b.dataset.sub, b.dataset.sub === 'bag' ? 'Túi đồ' : 'Cửa hàng')); }
 async function viewBag(el) {
@@ -1420,7 +1480,7 @@ async function viewBag(el) {
   bindWallet(el);
   el.querySelectorAll('[data-use]').forEach((b) => b.onclick = async () => {
     if (b.dataset.use === 'chest') await openChest();
-    if (b.dataset.use === 'potion' && (await useItem('potion'))) { await updateMeta('boost', (b) => Math.max(Date.now(), b || 0) + 30 * 60e3, 0); toast('⚗️ Gấp đôi EXP trong 30 phút!'); }
+    if (b.dataset.use === 'potion' && (await useItem('potion'))) { await updateMeta('boost', (b) => Math.max(Date.now(), b || 0) + 30 * 60e3, 0); toast('⚗️ EXP +50% trong 30 phút!'); }
     viewBag(el);
   });
   el.querySelectorAll('[data-eq]').forEach((b) => b.onclick = async () => { const c = COSMETICS.find((x) => x.id === b.dataset.eq); const e = await getMeta('equip', {}); e[c.kind] = e[c.kind] === c.id ? null : c.id; await setMeta('equip', e); viewBag(el); });
@@ -1539,24 +1599,24 @@ async function finishTest(el) {
     await setMeta('placement', { date: dstr(), bands: b, overall, focus, start: (await getMeta('placement', null))?.start || dstr() });
     await updateMeta('hero', (h) => { h.base = Object.fromEntries(Object.entries(b).map(([k, v]) => [k, Math.max(0, Math.round((v - 3) * 2))])); delete h.gates; }, {});
     t.bands = b; t.overall = overall; t.focus = focus;
-    t.reward = first ? { sk: 'all', exp: 150, gold: 150, chest: 1 } : { sk: 'all', exp: 40, gold: 40 };
+    t.reward = first ? { sk: 'all', exp: 60, gold: 150, chest: 1 } : { sk: 'all', exp: 20, gold: 40 };
   } else if (t.kind === 'band') {
     const key = 'band' + t.lv; const r = (res[key] ||= {}); const pass = t.score >= 0.7; const firstPass = pass && !r.passed;
     r.best = Math.max(r.best || 0, Math.round(t.score * 100)); r.tries = (r.tries || 0) + 1; if (pass) r.passed = r.passed || dstr();
     const lvx = t.lv; const today = r.day === dstr(); r.day = dstr();
     t.pass = pass;
-    t.reward = firstPass ? { sk, exp: 150 * lvx, gold: 150 * lvx, gems: lvx + 1, chest: 1 } : today ? { sk, exp: Math.round(10 * lvx * t.score), gold: 0 } : { sk, exp: Math.round(40 * lvx * t.score), gold: Math.round(40 * lvx * t.score) };
+    t.reward = firstPass ? { sk, exp: 60 * lvx, gold: 150 * lvx, gems: lvx + 1, chest: 1 } : today ? { sk, exp: Math.round(5 * lvx * t.score), gold: 0 } : { sk, exp: Math.round(20 * lvx * t.score), gold: Math.round(40 * lvx * t.score) };
     t.firstPass = firstPass;
   } else {
     const r = (res.mock ||= { list: [] }); const today = r.day === dstr(); r.day = dstr();
     r.list = [...(r.list || []), { date: dstr(), pct: Math.round(t.score * 100), band: bandOf(t.score) }].slice(-30);
     await logAdd('mock');
-    t.reward = today ? { sk, exp: Math.round(40 * t.score), gold: Math.round(20 * t.score) } : { sk, exp: Math.round(200 * t.score), gold: Math.round(200 * t.score), gems: t.score >= 0.8 ? 2 : t.score >= 0.6 ? 1 : 0 };
+    t.reward = today ? { sk, exp: Math.round(20 * t.score), gold: Math.round(20 * t.score) } : { sk, exp: Math.round(80 * t.score), gold: Math.round(200 * t.score), gems: t.score >= 0.8 ? 2 : t.score >= 0.6 ? 1 : 0 };
   }
-  const tBefore = tierOf(await hero());
+  const rBefore = rankOf(await hero());
   await setMeta('tests', res);
   await grant(t.reward); await tally('tests');
-  { const h2 = await hero(); if (tierOf(h2) > tBefore) showLevelUp(h2, levelOf(totalXP(h2)).L, true); }
+  { const h2 = await hero(); const r2 = rankOf(h2); if (r2.band > rBefore.band) showBandUp(h2, r2, tierOf(h2) > TIERS.findLastIndex((x) => rBefore.band >= x.b)); } // qua ải mở chặn Band
   await checkQuests();
   showTestResult(el, t);
 }
@@ -1626,13 +1686,13 @@ async function viewRoad(el) {
   $('#tgt').onchange = async (e) => { const s = await settings(); s.target = +e.target.value; await setMeta('settings', s); viewRoad(el); };
 }
 async function reportText() {
-  const h = await hero(); const lv = levelOf(totalXP(h)); const pl = await getMeta('placement', null); const res = await getMeta('tests', {}); const log = await getMeta('log', {});
+  const h = await hero(); const rk = rankOf(h); const pl = await getMeta('placement', null); const res = await getMeta('tests', {}); const log = await getMeta('log', {});
   const cards = await all('cards'); const S2 = await settings(); const w = await wallet(); const tot = await getMeta('totals', {});
   const last7 = Array.from({ length: 7 }, (_, i) => dstr(Date.now() - (6 - i) * DAY)).map((k) => { const x = log[k] || {}; return `- ${k}: ôn ${x.reviews || 0} thẻ, game ${x.games || 0}, ngữ pháp ${x.grammar || 0}, nghe ${x.listening || 0}, đọc ${x.reading || 0}, nói ${x.speak || 0}, viết ${x.words || 0} từ, phát âm ${x.pron || 0}, IPA ${x.ipa || 0}${x.frozen && !studied(x) ? ' (bùa giữ chuỗi)' : ''}`; }).join('\n');
   const weak = cards.filter((c) => c.type !== 'grammar' && (c.hard || (c.lapses || 0) >= 2 || (c.weak || 0) > 0)).sort((a, b) => ((b.lapses || 0) + (b.weak || 0)) - ((a.lapses || 0) + (a.weak || 0))).slice(0, 20).map((c) => `${c.front} (${c.back})`);
   const lessons = [...new Set(cards.map((c) => c.lesson))];
   return `BÁO CÁO HỌC IELTS · ${dstr()}
-Nhân vật: ${h.name}, cấp ${lv.L}, ${totalXP(h)} EXP · vàng ${w.gold}, kim cương ${w.gems} · chuỗi ${streak(log)} ngày
+Nhân vật: ${h.name}, Band hạng ${fb(rk.band)} (${CORE.map((k) => `${SKILLS[k].name} ${fb(rk.sk[k].band)}`).join(', ')}), ${totalXP(h)} EXP · vàng ${w.gold}, kim cương ${w.gems} · chuỗi ${streak(log)} ngày
 Mục tiêu: Band ${S2.target || 6.5}
 Chỉ số: ${Object.entries(SKILLS).map(([k, s]) => `${s.name} ${statK(h, k)}`).join(', ')}
 ${pl ? `Kiểm tra đầu vào (${pl.date}): ước tính Band ${pl.overall}; ${Object.entries(pl.bands).map(([k, b]) => `${SKILLS[k].name} ${b}`).join(', ')}; trọng tâm ${pl.focus.map((k) => SKILLS[k].name).join(', ')}` : 'Chưa làm kiểm tra đầu vào'}
@@ -1997,7 +2057,7 @@ async function boot() {
     const { due } = await queueInfo();
     if (due.length) { state.tab = 'review'; setTimeout(() => toast(`Có ${due.length} thẻ đang chờ, ôn luôn nhé 💪`, 3000), 400); }
   }
-  render();
+  render(); setTimeout(rankIntro, 600);
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !session && !state.sub) render(); });
 boot();

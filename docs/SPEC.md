@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 07/12/2026 · ứng với app v1.5.1 (service worker `ielts-v13`, gói hình `ielts-assets-v1`)
+Phiên bản đặc tả: 1.0 · cập nhật 07/12/2026 · ứng với app v1.6.0 (service worker `ielts-v14`, gói hình `ielts-assets-v1`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -58,21 +58,29 @@ Nghe (TTS hoặc audio), Đọc (tô sáng từ đã học), Phát âm (nhận g
 |---|---|---|---|
 | Dễ | 10 | 10 | – |
 | Vừa | 20 | 25 | – |
-| Khó | 45 | 60 | – |
-| Thử thách | 90 | 120 | 1 |
+| Khó | 35 | 60 | – |
+| Thử thách | 60 | 120 | 1 |
 
 - Kỹ năng trọng tâm (2 kỹ năng yếu nhất theo bài kiểm tra) được thưởng x1,5.
 - Thưởng theo kết quả: game cho vàng/EXP theo tỉ lệ đúng (0 đúng = không thưởng, không tính nhiệm vụ); 8 lượt game đầu mỗi ngày đủ thưởng, 8 lượt sau một nửa, sau đó không thưởng. Thẻ ghi nhớ chỉ có thưởng khi đã ôn lại thẻ "Chưa nhớ".
 - Đọc/Nghe: 4 EXP mỗi câu đúng, mỗi bài được thưởng một lần mỗi ngày. Nói: cần ≥ 30 giây và, khi máy nhận được giọng nói, ≥ 25 từ.
 - Mọi thay đổi số đếm trong `meta` (EXP, vàng, vật phẩm, nhật ký) đi qua `updateMeta` (đọc và ghi trong một transaction).
 - Nhiệm vụ ngày (10), thử thách ngày (3, chọn theo ngày), nhiệm vụ tuần (6), thành tích nhiều bậc (7 loại).
-- Xong hết nhiệm vụ ngày: +1 rương, +100 vàng.
+- Xong hết nhiệm vụ ngày: +35 EXP, +1 rương, +100 vàng. Nhiệm vụ tuần 50–75 EXP, thành tích 20 EXP × bậc, ải Band lần đầu 60 EXP × số ải, thi thử 80 EXP × tỉ lệ đúng (v1.6 giảm khoảng một nửa so với trước).
+- Bình EXP: +50% trong 30 phút, giá 200 vàng.
 - Vật phẩm: Rương, Bùa giữ chuỗi (tự dùng), Bình EXP x2 (30 phút), Thẻ gợi ý, Bình máu. Thú cưng và danh hiệu mua bằng vàng hoặc kim cương.
 
 ### 4.6 Nhân vật và chỉ số
 - 7 kỹ năng: Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết, Phát âm.
 - Chỉ số = điểm khởi đầu từ kiểm tra đầu vào + `1 + floor(sqrt(EXP_kỹ_năng / 6))`.
-- Cấp độ theo tổng EXP. Nhân vật có 10 dạng ảnh pixel (`img/hero/hero-01…10.webp`, do người học tạo bằng AI theo prompt trong `docs/`), từ Tân binh (Newbie) đến Thần ngôn ngữ (God of Lang). Mỗi dạng mở khi đủ cấp; từ dạng 4 cần thêm số ải Band đã vượt: cấp 1/5/10/16/23/31/40/50/62/75, ải 0/0/0/1/2/2/3/3/4/5.
+- **Band hạng 0 → 8.5 (v1.6), thay cho cấp độ.** Lên Band là lên cấp, đi chậm như thi thật.
+  - 4 kỹ năng thi Nghe, Đọc, Viết, Nói mỗi kỹ năng có Band riêng, tính từ EXP hiệu dụng = EXP kỹ năng + (Từ vựng + Ngữ pháp)/8, riêng Nói cộng thêm Phát âm/4.
+  - Mốc EXP cho Band 0.5, 1.0 … 8.5: 5, 15, 60, 250, 600, 1.400, 2.800, 5.000, 8.300, 13.000, 20.000, 29.000, 41.000, 56.000, 76.000, 100.000, 130.000.
+  - Band chung = trung bình phần tiến độ của 4 kỹ năng, làm tròn xuống 0.5, nên bỏ một kỹ năng sẽ kéo Band xuống.
+  - Bị chặn bởi ải: chưa qua ải Band 4.0 thì tối đa 3.5, tương tự 5.0, 5.5, 6.5, 7.5; Band 8.0 cần thi thử ≥ 80%, Band 8.5 cần ≥ 90%.
+  - Ước tính với người học chăm (~100 EXP mỗi kỹ năng mỗi ngày): Band 4.0 ~2 tháng, 5.5 ~7 tháng, 6.5 ~14 tháng, 7.5 ~2 năm, 8.5 ~3,5 năm.
+  - EXP cũ giữ nguyên, chỉ đổi cách quy ra Band; lần đầu mở bản mới có hộp giới thiệu (`meta.rankSys = 2`).
+- Nhân vật có 10 dạng ảnh pixel (`img/hero/hero-01…10.webp`), từ Tân binh (Newbie) đến Thần ngôn ngữ (God of Lang), mở theo Band: 0 / 1.5 / 3.0 / 4.0 / 5.0 / 5.5 / 6.5 / 7.0 / 7.5 / 8.5.
 - Biểu tượng app: God of Lang (dạng 10) trên nền xanh đêm.
 
 ### 4.7 Kiểm tra và lộ trình
@@ -100,6 +108,10 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Thưởng chỉ khi vượt tầng **mới** (cao hơn kỷ lục): `4 + ceil(tầng/3)` vàng và 4 EXP Từ vựng; boss mới: 30+tầng EXP, 40+2·tầng vàng, 1 kim cương, 1 rương. Leo lại tầng cũ không có thưởng. Không cần thư viện game, hình lấy từ `assets/monsters/`.
 - Lưu ở `meta` khoá `tower` `{best, runs, last}`.
 - Đồ hoạ (v1.5.1, chỉ CSS + hình có sẵn, 0 KB thêm): tường gạch, 2 đèn lồng có ánh sáng, cờ, bụi sáng bay; màu nền theo nhóm tầng (1–10 nâu, 11–20 xanh, 21+ tím), boss có viền và bóng đỏ. Đúng: hiệp sĩ lao tới, vệt chém, số sát thương; hạ quái: quái tan, "Hạ gục!", xu bay (chỉ khi tầng mới). Sai: quái lao vào, màn rung, mất tim. Máu quái hiện bằng ô. Tắt chuyển động nếu máy bật "giảm chuyển động".
+
+### 4.11 Hộp chúc mừng (v1.6)
+- Một hộp dùng chung `celebrate()` có hàng đợi (không chồng nhau): khung vàng, tia sáng xoay, hoa giấy; tím khi tiến hoá, xanh khi thông báo.
+- Dùng cho: lên Band (huy hiệu Band + Band 4 kỹ năng, kỹ năng yếu nhất tô đỏ), tiến hoá, mở rương (rương rung rồi bật quà), xong hết nhiệm vụ ngày, nhiệm vụ tuần, thành tích, hạ boss Tháp. Kỹ năng lên Band riêng chỉ báo bằng thông báo nhỏ.
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 

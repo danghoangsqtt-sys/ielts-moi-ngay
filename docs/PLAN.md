@@ -26,6 +26,8 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] Khảo sát thư viện game và kho hình CC0 (`docs/GAME-LIBS.md`); tải Kenney Tiny Dungeon (26 hình)
 - [x] v1.5.0 Tháp thử thách: leo tầng bằng câu hỏi, boss mỗi 10 tầng, điểm lưu mỗi 5 tầng, chỉ thưởng tầng mới (SPEC 4.10)
 - [x] v1.5.1 Đồ hoạ Tháp: tường, đèn, màu theo tầng, hiệu ứng đánh, trúng đòn, hạ gục, xu bay
+- [x] v1.6.0 Band hạng 0 → 8.5 thay cấp độ (khắc nghiệt, theo 4 kỹ năng, chặn bởi ải), giảm EXP thưởng lớn, hộp chúc mừng mới (SPEC 4.6, 4.11)
+- [ ] Theo dõi 2–4 tuần dữ liệu báo cáo để chỉnh mốc `BAND_EXP` nếu quá nhanh hoặc quá chậm
 - [ ] Rèn vũ khí: dùng vàng + làm đúng bài để nâng vũ khí (không cần thư viện)
 - [ ] Bảng nhiệm vụ: nhiệm vụ của NPC gắn với bài học (không cần thư viện)
 - [ ] Bản đồ làng đi lại được: Kaplay (`vendor/kaplay.mjs`, tải khi mở) + Kenney Tiny Town, bản đồ vẽ bằng Tiled
