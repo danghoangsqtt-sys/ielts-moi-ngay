@@ -1,0 +1,46 @@
+// Service worker: chạy offline + nhắc học nền (Android Chrome, nếu máy cho phép).
+const VERSION = 'ielts-v2';
+const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './data/sample-lesson.json'];
+
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS))); self.skipWaiting(); });
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+
+// Lấy từ bộ nhớ đệm trước (nhanh, offline), đồng thời tải bản mới về cho lần mở sau.
+self.addEventListener('fetch', (e) => {
+  const req = e.request; const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin) return;
+  const key = req.mode === 'navigate' ? './index.html' : req;
+  e.respondWith(caches.open(VERSION).then(async (cache) => {
+    const hit = await cache.match(key, { ignoreSearch: req.mode === 'navigate' });
+    const net = fetch(req).then((res) => { if (res.ok) cache.put(key, res.clone()); return res; }).catch(() => hit);
+    return hit || net;
+  }));
+});
+
+// Đếm thẻ cần ôn từ IndexedDB
+function countDue() {
+  return new Promise((resolve) => {
+    const r = indexedDB.open('ielts-app', 1);
+    r.onerror = () => resolve(0);
+    r.onupgradeneeded = () => { r.transaction.abort(); resolve(0); };
+    r.onsuccess = () => {
+      const d = r.result; const q = d.transaction('cards').objectStore('cards').getAll();
+      const end = new Date(); end.setHours(24, 0, 0, 0);
+      q.onsuccess = () => resolve(q.result.filter((c) => !c.seen || c.due < end.getTime()).length);
+      q.onerror = () => resolve(0);
+    };
+  });
+}
+self.addEventListener('periodicsync', (e) => {
+  if (e.tag !== 'daily-reminder') return;
+  e.waitUntil(countDue().then((n) => {
+    if (self.navigator.setAppBadge) n ? self.navigator.setAppBadge(n) : self.navigator.clearAppBadge();
+    return self.registration.showNotification('Học IELTS hôm nay 📚', { body: n ? `Có ${n} thẻ đang chờ bạn ôn.` : 'Luyện nghe hoặc đọc 1 bài nhé!', icon: './icons/icon-192.png', badge: './icons/icon-192.png', tag: 'ielts-daily' });
+  }));
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then((list) => list[0] ? list[0].focus() : self.clients.openWindow('./')));
+});

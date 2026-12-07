@@ -1,0 +1,82 @@
+{
+  "lesson": "Bài mẫu - Family & Daily life",
+  "vocab": [
+    { "word": "sibling", "ipa": "/ˈsɪblɪŋ/", "pos": "n", "meaning": "anh/chị/em ruột", "example": "I have two siblings: an older brother and a younger sister.", "example_vi": "Tôi có hai anh chị em: một anh trai và một em gái." },
+    { "word": "upbringing", "ipa": "/ˈʌpbrɪŋɪŋ/", "pos": "n", "meaning": "sự nuôi dạy, giáo dưỡng", "example": "She had a fairly strict upbringing.", "example_vi": "Cô ấy được nuôi dạy khá nghiêm khắc." },
+    { "word": "household", "ipa": "/ˈhaʊshəʊld/", "pos": "n", "meaning": "hộ gia đình", "example": "Most households in my city own a motorbike.", "example_vi": "Hầu hết các hộ gia đình ở thành phố tôi có xe máy." },
+    { "word": "commute", "ipa": "/kəˈmjuːt/", "pos": "v", "meaning": "đi lại hằng ngày (đi làm, đi học)", "example": "I commute to work by bus every day.", "example_vi": "Tôi đi làm bằng xe buýt mỗi ngày." },
+    { "word": "routine", "ipa": "/ruːˈtiːn/", "pos": "n", "meaning": "thói quen, lịch sinh hoạt hằng ngày", "example": "Exercise is part of my morning routine.", "example_vi": "Tập thể dục là một phần trong lịch buổi sáng của tôi." },
+    { "word": "elderly", "ipa": "/ˈeldəli/", "pos": "adj", "meaning": "cao tuổi, lớn tuổi", "example": "My grandparents are elderly but still very active.", "example_vi": "Ông bà tôi đã lớn tuổi nhưng vẫn rất năng động." },
+    { "word": "generation", "ipa": "/ˌdʒenəˈreɪʃn/", "pos": "n", "meaning": "thế hệ", "example": "Three generations live in the same house.", "example_vi": "Ba thế hệ sống chung một nhà." },
+    { "word": "independent", "ipa": "/ˌɪndɪˈpendənt/", "pos": "adj", "meaning": "độc lập, tự lập", "example": "Young people today want to be financially independent.", "example_vi": "Giới trẻ ngày nay muốn độc lập về tài chính." },
+    { "word": "responsibility", "ipa": "/rɪˌspɒnsəˈbɪləti/", "pos": "n", "meaning": "trách nhiệm", "example": "Looking after younger siblings is a big responsibility.", "example_vi": "Chăm sóc em nhỏ là một trách nhiệm lớn." },
+    { "word": "influence", "ipa": "/ˈɪnfluəns/", "pos": "n, v", "meaning": "(sự) ảnh hưởng", "example": "My parents had a strong influence on my career choice.", "example_vi": "Bố mẹ ảnh hưởng nhiều đến lựa chọn nghề nghiệp của tôi." },
+    { "word": "supportive", "ipa": "/səˈpɔːtɪv/", "pos": "adj", "meaning": "luôn ủng hộ, hỗ trợ", "example": "My family is very supportive of my plan to study abroad.", "example_vi": "Gia đình tôi rất ủng hộ kế hoạch du học của tôi." },
+    { "word": "leisure", "ipa": "/ˈleʒə/", "pos": "n", "meaning": "thời gian rảnh, giải trí", "example": "In my leisure time, I usually read or go jogging.", "example_vi": "Lúc rảnh tôi thường đọc sách hoặc chạy bộ." }
+  ],
+  "collocations": [
+    { "phrase": "make a decision", "meaning": "đưa ra quyết định", "example": "It took me a long time to make a decision about my major." },
+    { "phrase": "do household chores", "meaning": "làm việc nhà", "example": "Everyone in my family helps to do household chores." },
+    { "phrase": "spend quality time with", "meaning": "dành thời gian ý nghĩa bên ai", "example": "I try to spend quality time with my parents at weekends." },
+    { "phrase": "take responsibility for", "meaning": "chịu trách nhiệm về", "example": "Teenagers should take responsibility for their own actions." },
+    { "phrase": "have a close relationship with", "meaning": "có quan hệ thân thiết với", "example": "I have a close relationship with my older sister." },
+    { "phrase": "run in the family", "meaning": "(tính cách, năng khiếu) có tính gia truyền", "example": "Musical talent runs in the family." },
+    { "phrase": "nuclear family", "meaning": "gia đình hạt nhân (bố mẹ và con)", "example": "Nuclear families are becoming more common in big cities." },
+    { "phrase": "extended family", "meaning": "đại gia đình (gồm ông bà, cô chú…)", "example": "We see our extended family during Tet." }
+  ],
+  "grammar": [
+    {
+      "title": "Thì hiện tại đơn cho thói quen",
+      "rule": "Dùng hiện tại đơn để nói về thói quen, lịch sinh hoạt và sự thật.\nI/You/We/They + V\nHe/She/It + V-s/-es\nHay đi với: always, usually, often, sometimes, every day.",
+      "examples": ["My father works in a bank.", "We usually have dinner together."],
+      "quiz": [
+        { "q": "My father ___ (work) in a bank.", "a": "works", "explain": "Chủ ngữ số ít (my father) → thêm -s." },
+        { "q": "My sister ___ (watch) TV every evening.", "a": "watches", "explain": "Động từ tận cùng -ch → thêm -es." },
+        { "q": "We usually ___ (have) dinner together.", "a": "have" }
+      ]
+    },
+    {
+      "title": "Hiện tại hoàn thành với for / since",
+      "rule": "have/has + V3 để nói việc bắt đầu trong quá khứ và còn tiếp diễn.\nfor + khoảng thời gian (for ten years)\nsince + mốc thời gian (since 2015)",
+      "examples": ["I have lived in Hanoi since 2015.", "She has known him for ten years."],
+      "quiz": [
+        { "q": "I ___ (live) in Hanoi since 2015.", "a": "have lived" },
+        { "q": "She ___ (know) him for ten years.", "a": "has known" }
+      ]
+    },
+    {
+      "title": "So sánh hơn",
+      "rule": "Tính từ ngắn: adj-er + than (taller than)\nTính từ dài: more + adj + than (more expensive than)\nBất quy tắc: good → better, bad → worse",
+      "examples": ["My brother is taller than me.", "Life in the city is more expensive than in the countryside."],
+      "quiz": [
+        { "q": "My brother is ___ (tall) than me.", "a": "taller" },
+        { "q": "This city is ___ (expensive) than my hometown.", "a": "more expensive" },
+        { "q": "My English is ___ (good) than last year.", "a": "better" }
+      ]
+    }
+  ],
+  "reading": [
+    {
+      "title": "Changing families in Vietnam",
+      "text": "In the past, it was common for three generations to live under one roof in Vietnam. Grandparents helped to raise the children, while parents worked in the fields or ran small family businesses.\n\nToday, more and more young couples move to big cities such as Hanoi and Ho Chi Minh City for work. As a result, nuclear families are becoming more common. Many young people say they want to be independent and make their own decisions.\n\nHowever, family ties remain strong. Most people still return to their hometowns during Tet to spend quality time with their extended family, and many send money home every month to support their elderly parents.",
+      "questions": [
+        { "q": "In the past, grandparents often helped to raise the children.", "options": ["TRUE", "FALSE", "NOT GIVEN"], "answer": 0, "explain": "Đoạn 1: 'Grandparents helped to raise the children'." },
+        { "q": "Young people move to big cities mainly to study.", "options": ["TRUE", "FALSE", "NOT GIVEN"], "answer": 1, "explain": "Đoạn 2 nói họ chuyển lên thành phố 'for work' (để làm việc), không phải để học." },
+        { "q": "Most young people visit their hometowns more than three times a year.", "options": ["TRUE", "FALSE", "NOT GIVEN"], "answer": 2, "explain": "Bài chỉ nói về dịp Tết, không nói số lần mỗi năm." },
+        { "q": "Which word in paragraph 2 means 'able to live without help from others'?", "answer": "independent", "explain": "'they want to be independent'." }
+      ]
+    }
+  ],
+  "listening": [
+    {
+      "title": "My daily routine",
+      "text": "Hi, my name is Lan. I'm a university student in Da Nang. On weekdays, I get up at six o'clock and have a quick breakfast with my mother. I commute to university by bus, which takes about forty minutes. My classes start at half past seven and finish at around four. In the evening, I help my mother with the household chores, and then I study English for one hour. At the weekend, I usually spend quality time with my family. We often go to the beach on Sunday mornings.",
+      "questions": [
+        { "q": "Where does Lan study?", "options": ["Hanoi", "Da Nang", "Hue"], "answer": 1 },
+        { "q": "How long is her bus journey?", "options": ["About 14 minutes", "About 30 minutes", "About 40 minutes"], "answer": 2 },
+        { "q": "What time do her classes start?", "options": ["6:00", "7:30", "4:00"], "answer": 1 },
+        { "q": "Where does her family often go on Sunday mornings? Write ONE WORD.", "answer": "beach", "explain": "'We often go to the beach on Sunday mornings.'" }
+      ]
+    }
+  ]
+}

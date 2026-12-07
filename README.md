@@ -1,0 +1,78 @@
+# IELTS Mỗi Ngày (web app cài lên điện thoại)
+
+Web app tĩnh (HTML + JS, không cần máy chủ, không cần build). Dữ liệu học lưu trong IndexedDB trên chính điện thoại. Chạy offline sau lần mở đầu tiên.
+
+## Có gì trong bản 1.0
+- **Hôm nay**: số thẻ cần học, chuỗi ngày học, danh sách việc trong ngày (ôn thẻ, 1 trò chơi, 1 bài nghe, 1 bài đọc).
+- **Ôn tập ngắt quãng**: từ vựng, collocation, câu luyện ngữ pháp. Bấm Quên / Khó / Được / Dễ, app tự hẹn ngày ôn lại. Mặc định 15 thẻ mới mỗi ngày (đổi trong Cài đặt).
+- **Trò chơi**: Thẻ ghi nhớ, Trắc nghiệm, Ghép từ, Nghe & viết. Lọc theo từng bài.
+- **Nghe · Đọc**: bài đọc có câu hỏi TRUE/FALSE/NOT GIVEN, trắc nghiệm, điền từ. Bài nghe dùng giọng đọc có sẵn của máy (hoặc tệp âm thanh nếu có link), ẩn lời bài để nghe trước.
+- **Kho bài**: tra cứu từ, xem chủ điểm ngữ pháp, xoá bài.
+- **Nhắc học**: tệp lịch .ics / Google Calendar lặp lại hằng ngày, thông báo nền trên Android (không đảm bảo giờ), số thẻ trên biểu tượng app.
+- **Sao lưu / khôi phục** ra tệp JSON.
+
+## Giới hạn cần biết
+- Web app không có máy chủ thì **không thể báo đúng giờ**. Cách chắc chắn: thêm lịch nhắc vào ứng dụng Lịch (nút trong app).
+- iPhone: thông báo web chỉ có từ iOS 16.4, khi đã "Thêm vào MH chính", và cần máy chủ gửi (Web Push). Bản này chưa có máy chủ.
+- Dữ liệu chỉ nằm trên một máy. Xoá app hoặc xoá dữ liệu Safari/Chrome là mất, nên thỉnh thoảng bấm **Xuất dữ liệu**. iOS có thể xoá dữ liệu của trang web không mở trong nhiều tuần nếu chưa cài vào màn hình chính.
+- Giọng đọc phụ thuộc giọng tiếng Anh có trên máy.
+
+## Đưa lên Vercel (miễn phí)
+Cách A: qua GitHub (dễ nhất, cập nhật về sau tự động)
+1. Đưa thư mục này lên một repo GitHub (Claude có thể làm giúp nếu bạn đồng ý).
+2. Vào https://vercel.com/signup → **Continue with GitHub**.
+3. Bấm **Add New… → Project** → chọn repo → **Import**.
+4. Framework Preset: **Other**. Không cần Build Command. Bấm **Deploy**.
+5. Sau ~30 giây bạn có địa chỉ dạng `https://ten-repo.vercel.app`.
+
+Cách B: dòng lệnh (cần cài Node.js trên máy tính)
+```
+cd ielts-app
+npx vercel        # đăng nhập lần đầu, trả lời mặc định
+npx vercel --prod
+```
+
+## Cài lên điện thoại
+- **iPhone**: mở địa chỉ bằng Safari → nút Chia sẻ → **Thêm vào MH chính**.
+- **Android**: mở bằng Chrome → menu ⋮ → **Cài đặt ứng dụng**.
+
+## Thêm bài học mới
+Gửi ảnh bài học cho Claude trong dự án "Ôn thi Ielts". Claude trả lại JSON theo mẫu dưới; vào ⚙︎ → dán vào ô **Thêm bài học** → **Nhập**. Nhập lại cùng một từ sẽ cập nhật nội dung mà giữ nguyên tiến độ ôn.
+
+```json
+{
+  "lesson": "Unit 2 - Education",
+  "vocab": [
+    { "word": "curriculum", "ipa": "/kəˈrɪkjələm/", "pos": "n", "meaning": "chương trình học",
+      "example": "The school changed its curriculum.", "example_vi": "Trường đã đổi chương trình học." }
+  ],
+  "collocations": [
+    { "phrase": "meet a deadline", "meaning": "kịp hạn chót", "example": "I worked late to meet the deadline." }
+  ],
+  "grammar": [
+    { "title": "Câu bị động", "rule": "be + V3", "examples": ["The test was cancelled."],
+      "quiz": [ { "q": "The report ___ (write) yesterday.", "a": "was written", "explain": "Quá khứ bị động" } ] }
+  ],
+  "reading": [
+    { "title": "Tên bài", "text": "Đoạn văn…",
+      "questions": [ { "q": "Câu hỏi", "options": ["TRUE", "FALSE", "NOT GIVEN"], "answer": 0, "explain": "Giải thích" },
+                     { "q": "Câu điền từ", "answer": "đáp án" } ] }
+  ],
+  "listening": [
+    { "title": "Tên bài", "text": "Lời bài nghe…", "audio": "(tuỳ chọn) link mp3", "questions": [] }
+  ]
+}
+```
+`answer` của câu trắc nghiệm là số thứ tự đáp án, bắt đầu từ 0 (hoặc ghi đúng chữ của đáp án). Có thể dán nhiều bài một lần: `{ "lessons": [ {...}, {...} ] }`.
+
+Gõ nhanh không cần JSON: mỗi dòng `từ | nghĩa | ví dụ`.
+
+## Cấu trúc
+```
+index.html  styles.css  app.js     giao diện và logic
+sw.js                              chạy offline, nhắc nền
+manifest.webmanifest  icons/       thông tin cài đặt
+data/sample-lesson.json            bài mẫu nạp lần đầu
+vercel.json                        cấu hình Vercel
+```
+Khi sửa mã, đổi `VERSION` trong `sw.js` để điện thoại tải bản mới.
