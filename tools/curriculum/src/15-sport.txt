@@ -1,0 +1,66 @@
+# id: sport
+# vi: Thể thao và giải trí
+# en: Sport & Leisure
+# emoji: ⚽
+# color: #e0613a
+@ A2
+v football | /ˈfʊtbɔːl/ | n | bóng đá | Football is popular in Vietnam. | Bóng đá phổ biến ở Việt Nam. | ⚽
+v swim | /swɪm/ | v | bơi | I swim twice a week. | Tôi bơi hai lần một tuần. | 🏊
+v team | /tiːm/ | n | đội | Our team won the match. | Đội chúng tôi thắng trận. | 👕
+v game | /ɡeɪm/ | n | trò chơi, trận đấu | Let's play a game. | Chơi một trò đi. | 🎲
+v hobby | /ˈhɒbi/ | n | sở thích | My hobby is reading. | Sở thích của tôi là đọc sách. | 🧶
+v run | /rʌn/ | v | chạy | I run in the park. | Tôi chạy trong công viên. | 👟
+v win | /wɪn/ | v | thắng | Who won the game? | Ai thắng trận đấu? | 🏅
+v free time | /ˌfriː ˈtaɪm/ | n | thời gian rảnh | What do you do in your free time? | Bạn làm gì lúc rảnh? | 🕰️
+c play football | chơi bóng đá | Boys play football after school. | Con trai chơi bóng đá sau giờ học. | 🥅
+c go swimming | đi bơi | Let's go swimming this weekend. | Cuối tuần đi bơi nhé. | 🩱
+c ride a bike | đạp xe | I ride a bike to school. | Tôi đạp xe đi học. | 🚴
+c watch a match | xem trận đấu | We watched a match on TV. | Chúng tôi xem trận đấu trên TV. | 📺
+c lose a game | thua trận | We lost the game 2–0. | Chúng tôi thua 2–0. | 😞
+@ B1
+v competition | /ˌkɒmpəˈtɪʃn/ | n | cuộc thi | She won a swimming competition. | Cô ấy thắng cuộc thi bơi. | 🏆
+v coach | /kəʊtʃ/ | n | huấn luyện viên | The coach trains us hard. | Huấn luyện viên tập luyện chúng tôi rất kỹ. | 📋
+v athlete | /ˈæθliːt/ | n | vận động viên | Athletes train every day. | Vận động viên tập luyện mỗi ngày. | 🏃‍♀️
+v stadium | /ˈsteɪdiəm/ | n | sân vận động | The stadium holds 40,000 people. | Sân vận động chứa 40.000 người. | 🏟️
+v champion | /ˈtʃæmpiən/ | n | nhà vô địch | He became world champion. | Anh ấy thành nhà vô địch thế giới. | 🥇
+v fan | /fæn/ | n | người hâm mộ | The fans sang all night. | Cổ động viên hát suốt đêm. | 📣
+v outdoor | /ˈaʊtdɔː/ | adj | ngoài trời | I prefer outdoor activities. | Tôi thích hoạt động ngoài trời. | 🏕️
+v gym | /dʒɪm/ | n | phòng tập | I go to the gym after work. | Tôi đi tập gym sau giờ làm. | 🏋️
+c take up a hobby | bắt đầu một sở thích | I took up painting last year. | Năm ngoái tôi bắt đầu vẽ tranh. | 🎨
+c do exercise | tập thể dục | Do exercise for thirty minutes a day. | Tập thể dục ba mươi phút mỗi ngày. | 🤸
+c a team sport | môn thể thao đồng đội | Volleyball is a team sport. | Bóng chuyền là môn đồng đội. | 🏐
+c score a goal | ghi bàn | He scored a goal in the last minute. | Anh ấy ghi bàn ở phút cuối. | 🥅
+c break a record | phá kỷ lục | She broke the national record. | Cô ấy phá kỷ lục quốc gia. | 📏
+L Joining a sports club
+T Staff: Hello, Riverside Sports Club. Caller: Hi, I'd like to join a badminton class. Staff: Sure. We have classes for beginners on Tuesday and Thursday evenings, from seven to nine. Caller: How much does it cost? Staff: It's three hundred thousand dong a month, and you can borrow a racket for free. You only need to bring sports shoes and a bottle of water.
+Q What sport does the caller want to play? | Tennis ; Badminton ; Swimming ; Volleyball | 1
+Q When are the beginner classes? | Monday and Wednesday ; Tuesday and Thursday ; Weekends ; Every morning | 1
+Q What can students borrow for free? | Shoes ; A racket ; A bottle ; A shirt | 1
+@ B2
+v spectator | /spekˈteɪtə/ | n | khán giả (thể thao) | Thousands of spectators filled the stadium. | Hàng nghìn khán giả lấp đầy sân. | 👀
+v endurance | /ɪnˈdjʊərəns/ | n | sức bền | Marathons test your endurance. | Marathon thử thách sức bền. | 🏃
+v sportsmanship | /ˈspɔːtsmənʃɪp/ | n | tinh thần thể thao | Good sportsmanship means respecting rivals. | Tinh thần thể thao là tôn trọng đối thủ. | 🤝
+v amateur | /ˈæmətə/ | adj, n | nghiệp dư | He plays in an amateur league. | Anh ấy chơi ở giải nghiệp dư. | 🙂
+v professional | /prəˈfeʃənl/ | adj | chuyên nghiệp | She turned professional at eighteen. | Cô ấy lên chuyên nghiệp năm mười tám tuổi. | 💼
+v leisure | /ˈleʒə/ | n | giải trí, thư giãn | People have less leisure time today. | Ngày nay người ta ít thời gian giải trí. | 🏖️
+v doping | /ˈdəʊpɪŋ/ | n | doping, dùng chất kích thích | Doping is banned in sport. | Doping bị cấm trong thể thao. | 💊
+v rivalry | /ˈraɪvlri/ | n | sự kình địch | There is a long rivalry between the two clubs. | Hai câu lạc bộ kình địch lâu năm. | ⚔️
+c a competitive spirit | tinh thần cạnh tranh | Sport develops a competitive spirit. | Thể thao phát triển tinh thần cạnh tranh. | 🔥
+c extreme sports | thể thao mạo hiểm | Extreme sports attract young people. | Thể thao mạo hiểm thu hút giới trẻ. | 🪂
+c a sense of achievement | cảm giác thành tựu | Finishing a race gives a sense of achievement. | Về đích mang lại cảm giác thành tựu. | 🏁
+c unwind after work | thư giãn sau giờ làm | I play tennis to unwind after work. | Tôi chơi tennis để thư giãn sau giờ làm. | 🎾
+c host a sporting event | đăng cai sự kiện thể thao | Vietnam hosted the SEA Games. | Việt Nam đăng cai SEA Games. | 🎆
+@ C1
+v performance-enhancing | /pəˈfɔːməns ɪnˌhɑːnsɪŋ/ | adj | tăng cường thành tích (chất cấm) | Performance-enhancing drugs ruin fair play. | Chất tăng cường thành tích phá hỏng sự công bằng. | 🧪
+v commercialisation | /kəˌmɜːʃəlaɪˈzeɪʃn/ | n | thương mại hoá | The commercialisation of football is controversial. | Thương mại hoá bóng đá gây tranh cãi. | 💲
+v grassroots | /ˈɡrɑːsruːts/ | adj | cơ sở, phong trào | Grassroots sport needs more investment. | Thể thao phong trào cần đầu tư hơn. | 🌱
+v resilience | /rɪˈzɪliəns/ | n | sự kiên cường | Athletes need mental resilience. | Vận động viên cần tinh thần kiên cường. | 🪨
+v exorbitant | /ɪɡˈzɔːbɪtənt/ | adj | quá đắt | Players earn exorbitant salaries. | Cầu thủ nhận lương cao ngất ngưởng. | 🤯
+v sedentary | /ˈsedntri/ | adj | ít vận động | Office jobs are mostly sedentary. | Công việc văn phòng chủ yếu ít vận động. | 🪑
+v camaraderie | /ˌkæməˈrɑːdəri/ | n | tình đồng đội | Team sports build camaraderie. | Thể thao đồng đội xây dựng tình đồng đội. | 🫂
+v legacy | /ˈleɡəsi/ | n | di sản, dấu ấn để lại | The Olympics left a lasting legacy. | Thế vận hội để lại dấu ấn lâu dài. | 🏛️
+c a level playing field | sân chơi công bằng | Doping tests ensure a level playing field. | Kiểm tra doping đảm bảo sân chơi công bằng. | ⚖️
+c national pride | niềm tự hào dân tộc | Winning a gold medal boosts national pride. | Huy chương vàng nâng cao niềm tự hào dân tộc. | 🇻🇳
+c a role model for young people | tấm gương cho giới trẻ | Athletes are role models for young people. | Vận động viên là tấm gương cho giới trẻ. | 🌟
+c push yourself to the limit | vượt qua giới hạn bản thân | Marathon runners push themselves to the limit. | Người chạy marathon vượt qua giới hạn bản thân. | 🧗
+c a work-life balance | cân bằng công việc và cuộc sống | Leisure is key to a healthy work-life balance. | Giải trí là chìa khoá cân bằng công việc và cuộc sống. | ☯️

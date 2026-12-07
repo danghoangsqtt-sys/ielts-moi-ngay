@@ -1,0 +1,66 @@
+# id: food
+# vi: Ẩm thực
+# en: Food & Cooking
+# emoji: 🍜
+# color: #d9a42b
+@ A2
+v breakfast | /ˈbrekfəst/ | n | bữa sáng | I have bread for breakfast. | Tôi ăn bánh mì bữa sáng. | 🥖
+v delicious | /dɪˈlɪʃəs/ | adj | ngon | This soup is delicious. | Món súp này ngon. | 😋
+v recipe | /ˈresəpi/ | n | công thức nấu ăn | My mum has a great recipe for spring rolls. | Mẹ tôi có công thức nem rán tuyệt vời. | 📖
+v spicy | /ˈspaɪsi/ | adj | cay | I don't like spicy food. | Tôi không thích đồ cay. | 🌶️
+v menu | /ˈmenjuː/ | n | thực đơn | Can I see the menu, please? | Cho tôi xem thực đơn nhé? | 📃
+v sweet | /swiːt/ | adj | ngọt | This cake is too sweet. | Bánh này ngọt quá. | 🍰
+v vegetable | /ˈvedʒtəbl/ | n | rau củ | Eat more vegetables. | Hãy ăn nhiều rau hơn. | 🥕
+v kitchen | /ˈkɪtʃɪn/ | n | nhà bếp | My dad cooks in the kitchen. | Bố tôi nấu ăn trong bếp. | 🍳
+c cook dinner | nấu bữa tối | I cook dinner for my family. | Tôi nấu bữa tối cho gia đình. | 🍲
+c eat out | ăn ngoài | We eat out on Saturdays. | Thứ Bảy chúng tôi ăn ngoài. | 🍽️
+c order food | gọi món | Let's order food online. | Đặt đồ ăn trên mạng đi. | 📲
+c a cup of tea | một tách trà | Would you like a cup of tea? | Bạn uống một tách trà nhé? | 🍵
+c set the table | bày bàn ăn | Please set the table for dinner. | Hãy bày bàn ăn tối. | 🍴
+R Street food in Hanoi
+T Hanoi is famous for its street food. In the morning, people sit on small plastic chairs on the pavement to eat a bowl of pho. At lunchtime, office workers often choose bun cha, which is grilled pork with noodles. In the evening, you can try banh mi, a crispy bread roll with meat and vegetables. Street food is cheap, fresh and delicious, and many tourists say it is the best part of their trip.
+Q Where do people sit to eat pho? | In restaurants ; On the pavement ; At home ; In offices | 1
+Q What is bun cha? | A bread roll ; Grilled pork with noodles ; A sweet cake ; A soup with fish | 1
+Q What do many tourists say? | Street food is expensive ; Street food is the best part of their trip ; They don't like it ; It is too spicy | 1
+@ B1
+v ingredient | /ɪnˈɡriːdiənt/ | n | nguyên liệu | Fresh ingredients make better food. | Nguyên liệu tươi làm món ăn ngon hơn. | 🧺
+v cuisine | /kwɪˈziːn/ | n | ẩm thực | Vietnamese cuisine is popular worldwide. | Ẩm thực Việt được yêu thích khắp thế giới. | 🥢
+v vegetarian | /ˌvedʒəˈteəriən/ | n, adj | người ăn chay; chay | My sister is a vegetarian. | Chị tôi ăn chay. | 🥬
+v portion | /ˈpɔːʃn/ | n | khẩu phần | The portions in this restaurant are huge. | Khẩu phần ở nhà hàng này rất lớn. | 🍛
+v fast food | /ˌfɑːst ˈfuːd/ | n | đồ ăn nhanh | Fast food is popular among young people. | Đồ ăn nhanh phổ biến với giới trẻ. | 🍔
+v homemade | /ˌhəʊmˈmeɪd/ | adj | nhà làm | Homemade food is healthier. | Đồ nhà làm lành mạnh hơn. | 🏡
+v takeaway | /ˈteɪkəweɪ/ | n | đồ mang đi | We ordered a takeaway last night. | Tối qua chúng tôi gọi đồ mang về. | 🥡
+v flavour | /ˈfleɪvə/ | n | hương vị | Fish sauce adds flavour to the dish. | Nước mắm làm món ăn đậm vị. | 🧂
+c a three-course meal | bữa ăn ba món | We had a three-course meal at the wedding. | Chúng tôi ăn bữa ba món ở đám cưới. | 🥂
+c skip breakfast | bỏ bữa sáng | Students often skip breakfast. | Học sinh hay bỏ bữa sáng. | ⏭️
+c a balanced meal | bữa ăn cân đối | A balanced meal has rice, meat and vegetables. | Bữa ăn cân đối có cơm, thịt và rau. | 🍱
+c follow a recipe | làm theo công thức | Just follow the recipe step by step. | Cứ làm theo công thức từng bước. | 👩‍🍳
+c a sweet tooth | người hảo ngọt | I have a sweet tooth. | Tôi rất hảo ngọt. | 🍭
+@ B2
+v processed food | /ˌprəʊsest ˈfuːd/ | n | thực phẩm chế biến sẵn | Processed food often contains too much salt. | Thực phẩm chế biến sẵn thường nhiều muối. | 🥫
+v organic | /ɔːˈɡænɪk/ | adj | hữu cơ | Organic vegetables are more expensive. | Rau hữu cơ đắt hơn. | 🌾
+v nutritious | /njuˈtrɪʃəs/ | adj | bổ dưỡng | Eggs are cheap and nutritious. | Trứng rẻ và bổ dưỡng. | 🥚
+v food waste | /ˈfuːd weɪst/ | n | lãng phí thực phẩm | Supermarkets create a lot of food waste. | Siêu thị gây lãng phí nhiều thực phẩm. | 🗑️
+v appetising | /ˈæpɪtaɪzɪŋ/ | adj | hấp dẫn, ngon mắt | The dish looks very appetising. | Món ăn trông rất ngon mắt. | 🤤
+v staple food | /ˌsteɪpl ˈfuːd/ | n | lương thực chính | Rice is the staple food in Asia. | Gạo là lương thực chính ở châu Á. | 🍚
+v additive | /ˈædətɪv/ | n | chất phụ gia | Some additives may be harmful. | Một số phụ gia có thể có hại. | 🧪
+v gourmet | /ˈɡʊəmeɪ/ | adj, n | sành ăn; cao cấp | They opened a gourmet restaurant. | Họ mở một nhà hàng cao cấp. | 🧑‍🍳
+c a healthy appetite | ăn khoẻ, ăn ngon miệng | Children who play sport have a healthy appetite. | Trẻ chơi thể thao ăn rất khoẻ. | 🍗
+c whet your appetite | kích thích vị giác | The smell of grilled meat whets my appetite. | Mùi thịt nướng kích thích vị giác tôi. | 👃
+c a fussy eater | người kén ăn | My son is a fussy eater. | Con trai tôi kén ăn. | 🙅
+c eat in moderation | ăn điều độ | You can eat sweets in moderation. | Bạn có thể ăn đồ ngọt điều độ. | ⚖️
+c locally grown produce | nông sản địa phương | Restaurants should use locally grown produce. | Nhà hàng nên dùng nông sản địa phương. | 🧑‍🌾
+@ C1
+v food security | /ˈfuːd sɪˌkjʊərəti/ | n | an ninh lương thực | Climate change threatens food security. | Biến đổi khí hậu đe doạ an ninh lương thực. | 🌽
+v genetically modified | /dʒəˌnetɪkli ˈmɒdɪfaɪd/ | adj | biến đổi gen | Genetically modified crops are controversial. | Cây trồng biến đổi gen gây tranh cãi. | 🧬
+v gastronomy | /ɡæˈstrɒnəmi/ | n | nghệ thuật ẩm thực | French gastronomy is world-famous. | Nghệ thuật ẩm thực Pháp nổi tiếng thế giới. | 🍷
+v palatable | /ˈpælətəbl/ | adj | ngon miệng, dễ chấp nhận | Healthy food can be made more palatable. | Đồ ăn lành mạnh có thể được làm ngon miệng hơn. | 👅
+v provenance | /ˈprɒvənəns/ | n | nguồn gốc xuất xứ | Diners care about the provenance of their food. | Thực khách quan tâm nguồn gốc món ăn. | 🏷️
+v indulgent | /ɪnˈdʌldʒənt/ | adj | (món) xa xỉ, nuông chiều bản thân | Chocolate cake is my indulgent treat. | Bánh sô-cô-la là món tôi tự thưởng. | 🍫
+v malnourished | /ˌmælˈnʌrɪʃt/ | adj | suy dinh dưỡng | Millions of children are malnourished. | Hàng triệu trẻ em bị suy dinh dưỡng. | 🥣
+v culinary | /ˈkʌlɪnəri/ | adj | (thuộc) nấu nướng | She has great culinary skills. | Cô ấy nấu ăn rất giỏi. | 🔪
+c a culinary heritage | di sản ẩm thực | Pho is part of Vietnam's culinary heritage. | Phở là một phần di sản ẩm thực Việt. | 🏮
+c impose a sugar tax | đánh thuế đường | Some countries impose a sugar tax on soft drinks. | Một số nước đánh thuế đường với nước ngọt. | 🥤
+c from farm to table | từ nông trại đến bàn ăn | The restaurant follows a farm-to-table approach. | Nhà hàng theo mô hình từ nông trại đến bàn ăn. | 🚜
+c curb food waste | hạn chế lãng phí thực phẩm | Apps help curb food waste. | Ứng dụng giúp hạn chế lãng phí thực phẩm. | 🧊
+c dietary requirements | yêu cầu ăn uống đặc biệt | Please tell us about any dietary requirements. | Vui lòng báo các yêu cầu ăn uống đặc biệt. | 📋

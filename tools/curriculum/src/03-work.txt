@@ -1,0 +1,71 @@
+# id: work
+# vi: Công việc và nghề nghiệp
+# en: Work & Careers
+# emoji: 💼
+# color: #8e6ad8
+@ A2
+v job | /dʒɒb/ | n | công việc | She has a new job in a bank. | Cô ấy có việc mới ở ngân hàng. | 💼
+v office | /ˈɒfɪs/ | n | văn phòng | My office is on the tenth floor. | Văn phòng tôi ở tầng mười. | 🏢
+v boss | /bɒs/ | n | sếp | My boss is very kind. | Sếp tôi rất tốt bụng. | 🧑‍💼
+v salary | /ˈsæləri/ | n | lương (theo tháng/năm) | He gets a good salary. | Anh ấy có lương khá. | 💰
+v colleague | /ˈkɒliːɡ/ | n | đồng nghiệp | My colleagues are friendly. | Đồng nghiệp tôi thân thiện. | 👥
+v busy | /ˈbɪzi/ | adj | bận rộn | I am very busy at work today. | Hôm nay tôi rất bận ở chỗ làm. | ⏳
+v shift | /ʃɪft/ | n | ca làm việc | I work the night shift at the hospital. | Tôi làm ca đêm ở bệnh viện. | 🧑‍⚕️
+v part-time | /ˌpɑːt ˈtaɪm/ | adj | bán thời gian | I have a part-time job in a café. | Tôi làm bán thời gian ở quán cà phê. | ☕
+c work hard | làm việc chăm chỉ | My father works hard every day. | Bố tôi làm việc chăm chỉ mỗi ngày. | 💪
+c start work | bắt đầu làm việc | I start work at 8 o'clock. | Tôi bắt đầu làm lúc 8 giờ. | 🕗
+c have a day off | được nghỉ một ngày | I have a day off on Friday. | Thứ Sáu tôi được nghỉ. | 🏖️
+c earn money | kiếm tiền | Students earn money by teaching. | Sinh viên kiếm tiền bằng cách đi dạy. | 💵
+c work from home | làm việc tại nhà | Many people work from home now. | Nhiều người giờ làm việc tại nhà. | 🏠
+R A day at the café
+T Minh is a university student, but he also has a part-time job at a small café near his house. He works there three evenings a week, from six to ten. He makes coffee and talks to customers. The pay is not very high, but his boss is friendly and Minh can practise English with tourists. He uses the money to pay for his books.
+Q How many evenings does Minh work each week? | Two ; Three ; Four ; Five | 1
+Q Why does Minh like the job? | The salary is very high ; He can practise English ; It is far from home ; He works in the morning | 1
+Q What does Minh spend his money on? | Travel ; Clothes ; Books ; Food | 2
+@ B1
+v employer | /ɪmˈplɔɪə/ | n | người sử dụng lao động | My employer pays for my training. | Công ty trả tiền đào tạo cho tôi. | 🏭
+v employee | /ɪmˈplɔɪiː/ | n | nhân viên | The company has 200 employees. | Công ty có 200 nhân viên. | 🧑‍🔧
+v promotion | /prəˈməʊʃn/ | n | sự thăng chức | She got a promotion after two years. | Sau hai năm cô ấy được thăng chức. | 📈
+v interview | /ˈɪntəvjuː/ | n | buổi phỏng vấn | I have a job interview on Monday. | Thứ Hai tôi có buổi phỏng vấn xin việc. | 🎤
+v deadline | /ˈdedlaɪn/ | n | hạn chót | We must finish the report before the deadline. | Chúng tôi phải xong báo cáo trước hạn. | ⏰
+v unemployed | /ˌʌnɪmˈplɔɪd/ | adj | thất nghiệp | He has been unemployed for six months. | Anh ấy đã thất nghiệp sáu tháng. | 🪑
+v experience | /ɪkˈspɪəriəns/ | n | kinh nghiệm | This job requires two years of experience. | Việc này cần hai năm kinh nghiệm. | 🧗
+v skill | /skɪl/ | n | kỹ năng | Communication is an important skill. | Giao tiếp là kỹ năng quan trọng. | 🛠️
+c apply for a job | nộp đơn xin việc | I applied for a job in marketing. | Tôi nộp đơn xin việc ngành marketing. | 📨
+c work overtime | làm thêm giờ | Nurses often work overtime. | Y tá thường làm thêm giờ. | 🌙
+c run a business | điều hành doanh nghiệp | My aunt runs a small business. | Dì tôi điều hành một doanh nghiệp nhỏ. | 🏪
+c meet a deadline | kịp hạn | We worked late to meet the deadline. | Chúng tôi làm muộn để kịp hạn. | ✅
+c job satisfaction | sự hài lòng với công việc | Job satisfaction matters more than salary to me. | Với tôi, sự hài lòng trong công việc quan trọng hơn lương. | 😊
+@ B2
+v workload | /ˈwɜːkləʊd/ | n | khối lượng công việc | A heavy workload can lead to burnout. | Khối lượng công việc nặng dẫn tới kiệt sức. | 📚
+v burnout | /ˈbɜːnaʊt/ | n | kiệt sức (vì công việc) | Burnout is common among young professionals. | Kiệt sức phổ biến ở người đi làm trẻ. | 🔥
+v freelance | /ˈfriːlɑːns/ | adj, v | làm tự do | She works freelance as a designer. | Cô ấy làm thiết kế tự do. | 🧑‍🎨
+v flexible working hours | /ˌfleksəbl ˈwɜːkɪŋ aʊəz/ | n | giờ làm linh hoạt | Flexible working hours improve productivity. | Giờ làm linh hoạt tăng năng suất. | 🕰️
+v productivity | /ˌprɒdʌkˈtɪvəti/ | n | năng suất | Short breaks can boost productivity. | Nghỉ ngắn có thể tăng năng suất. | ⚙️
+v redundant | /rɪˈdʌndənt/ | adj | bị cắt giảm (mất việc) | 50 workers were made redundant. | 50 công nhân bị cắt giảm. | 📉
+v entrepreneur | /ˌɒntrəprəˈnɜː/ | n | doanh nhân khởi nghiệp | Young entrepreneurs are changing the economy. | Doanh nhân trẻ đang thay đổi nền kinh tế. | 🚀
+v work-life balance | /ˌwɜːk laɪf ˈbæləns/ | n | cân bằng công việc và cuộc sống | Remote work can improve work-life balance. | Làm từ xa có thể cải thiện cân bằng công việc và cuộc sống. | ⚖️
+c climb the career ladder | thăng tiến trong sự nghiệp | He climbed the career ladder quickly. | Anh ấy thăng tiến rất nhanh. | 🪜
+c a steady income | thu nhập ổn định | A steady income gives people security. | Thu nhập ổn định cho người ta cảm giác an toàn. | 💳
+c job security | sự ổn định của công việc | Government jobs offer job security. | Việc nhà nước mang lại sự ổn định. | 🔒
+c be under pressure | chịu áp lực | Doctors are always under pressure. | Bác sĩ luôn chịu áp lực. | 😰
+c gain hands-on experience | có kinh nghiệm thực tế | Internships help students gain hands-on experience. | Thực tập giúp sinh viên có kinh nghiệm thực tế. | 🤲
+L Changing careers
+T Interviewer: So, why did you leave your job at the bank? Speaker: Well, the salary was good and there was a lot of job security, but the workload was enormous. I was working overtime almost every night and I started to feel burnt out. So, two years ago, I decided to go freelance as a web designer. My income is less steady now, but I have flexible working hours and much better job satisfaction.
+Q Why did the speaker leave the bank? | Low salary ; Heavy workload ; A bad boss ; The bank closed | 1
+Q What does the speaker do now? | Bank manager ; Teacher ; Freelance web designer ; Nurse | 2
+Q What is worse about the new job? | Job satisfaction ; Working hours ; Steady income ; Colleagues | 2
+@ C1
+v gig economy | /ˈɡɪɡ ɪˌkɒnəmi/ | n | kinh tế việc làm tự do ngắn hạn | Delivery drivers are part of the gig economy. | Tài xế giao hàng thuộc nền kinh tế việc làm ngắn hạn. | 🛵
+v automation | /ˌɔːtəˈmeɪʃn/ | n | tự động hoá | Automation threatens many factory jobs. | Tự động hoá đe doạ nhiều việc làm trong nhà máy. | 🤖
+v remuneration | /rɪˌmjuːnəˈreɪʃn/ | n | thù lao | Remuneration should reflect responsibility. | Thù lao nên tương xứng với trách nhiệm. | 💶
+v meritocratic | /ˌmerɪtəˈkrætɪk/ | adj | trọng năng lực | A meritocratic workplace rewards effort. | Nơi làm việc trọng năng lực sẽ thưởng cho nỗ lực. | 🏅
+v upskilling | /ˈʌpskɪlɪŋ/ | n | nâng cao kỹ năng | Upskilling is vital as technology changes. | Nâng cao kỹ năng là thiết yếu khi công nghệ thay đổi. | 📶
+v exploitation | /ˌeksplɔɪˈteɪʃn/ | n | sự bóc lột | Laws protect workers from exploitation. | Luật bảo vệ người lao động khỏi bị bóc lột. | ⛓️
+v glass ceiling | /ˌɡlɑːs ˈsiːlɪŋ/ | n | rào cản vô hình (thăng tiến) | Many women still face a glass ceiling. | Nhiều phụ nữ vẫn gặp rào cản vô hình. | 🪟
+v tenure | /ˈtenjə/ | n | nhiệm kỳ, thời gian giữ chức | During her tenure, profits doubled. | Trong nhiệm kỳ của bà, lợi nhuận tăng gấp đôi. | 📆
+c a sense of fulfilment | cảm giác mãn nguyện | Teaching gives me a sense of fulfilment. | Dạy học cho tôi cảm giác mãn nguyện. | 🌟
+c undergo retraining | được đào tạo lại | Older workers may need to undergo retraining. | Người lao động lớn tuổi có thể cần đào tạo lại. | 🔄
+c a cut-throat industry | ngành cạnh tranh khốc liệt | Advertising is a cut-throat industry. | Quảng cáo là ngành cạnh tranh khốc liệt. | 🗡️
+c reach a consensus | đạt được đồng thuận | The team failed to reach a consensus. | Nhóm không đạt được đồng thuận. | 🤝
+c boost employee morale | nâng tinh thần nhân viên | Recognition can boost employee morale. | Sự ghi nhận có thể nâng tinh thần nhân viên. | 🎉

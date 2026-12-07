@@ -1,0 +1,66 @@
+# id: media
+# vi: Truyền thông và quảng cáo
+# en: Media & Advertising
+# emoji: 📺
+# color: #9065b0
+@ A2
+v news | /njuːz/ | n | tin tức | I watch the news every evening. | Tôi xem thời sự mỗi tối. | 📰
+v newspaper | /ˈnjuːzpeɪpə/ | n | báo giấy | My grandfather reads the newspaper. | Ông tôi đọc báo. | 🗞️
+v channel | /ˈtʃænl/ | n | kênh | Which channel is the football on? | Bóng đá chiếu kênh nào? | 📡
+v programme | /ˈprəʊɡræm/ | n | chương trình | This is my favourite TV programme. | Đây là chương trình TV tôi thích nhất. | 📺
+v advert | /ˈædvɜːt/ | n | quảng cáo | There are too many adverts on TV. | Trên TV quá nhiều quảng cáo. | 📢
+v film | /fɪlm/ | n | bộ phim | We watched a funny film. | Chúng tôi xem một bộ phim hài. | 🎬
+v radio | /ˈreɪdiəʊ/ | n | đài phát thanh | I listen to the radio in the car. | Tôi nghe đài trong xe. | 📻
+v magazine | /ˌmæɡəˈziːn/ | n | tạp chí | She reads a fashion magazine. | Cô ấy đọc tạp chí thời trang. | 📔
+c watch TV | xem tivi | Children watch TV after school. | Trẻ em xem tivi sau giờ học. | 🛋️
+c read the news | đọc tin | I read the news on my phone. | Tôi đọc tin trên điện thoại. | 📱
+c a TV show | chương trình truyền hình | It's a popular TV show. | Đó là chương trình truyền hình nổi tiếng. | 🎤
+c post a photo | đăng ảnh | She posted a photo online. | Cô ấy đăng ảnh lên mạng. | 🖼️
+c send a message | gửi tin nhắn | I sent a message to my friend. | Tôi gửi tin nhắn cho bạn. | 💬
+@ B1
+v journalist | /ˈdʒɜːnəlɪst/ | n | nhà báo | The journalist interviewed the minister. | Nhà báo phỏng vấn bộ trưởng. | 🎙️
+v headline | /ˈhedlaɪn/ | n | tiêu đề bài báo | The headline was about the storm. | Tiêu đề nói về cơn bão. | 🔠
+v celebrity | /səˈlebrəti/ | n | người nổi tiếng | Celebrities often appear in adverts. | Người nổi tiếng thường đóng quảng cáo. | 🌟
+v audience | /ˈɔːdiəns/ | n | khán giả | The show has a young audience. | Chương trình có khán giả trẻ. | 👥
+v influencer | /ˈɪnfluənsə/ | n | người có ảnh hưởng (mạng) | Influencers promote products online. | Người có ảnh hưởng quảng bá sản phẩm trên mạng. | 🤳
+v brand | /brænd/ | n | thương hiệu | Nike is a famous brand. | Nike là thương hiệu nổi tiếng. | 🏷️
+v documentary | /ˌdɒkjuˈmentri/ | n | phim tài liệu | We watched a documentary about whales. | Chúng tôi xem phim tài liệu về cá voi. | 🐋
+v viral | /ˈvaɪrəl/ | adj | lan truyền nhanh | The video went viral overnight. | Video lan truyền chỉ sau một đêm. | 🔥
+c social media | mạng xã hội | Teenagers spend hours on social media. | Thanh thiếu niên dành hàng giờ trên mạng xã hội. | 🌐
+c breaking news | tin nóng | Here is some breaking news. | Đây là một tin nóng. | 🚨
+c go viral | lan truyền chóng mặt | Her song went viral on TikTok. | Bài hát của cô ấy lan truyền chóng mặt. | 🚀
+c a target audience | đối tượng khán giả mục tiêu | Teenagers are the target audience. | Thanh thiếu niên là đối tượng mục tiêu. | 🎯
+c catch someone's eye | thu hút ánh nhìn | Bright colours catch your eye. | Màu sắc tươi thu hút ánh nhìn. | 👀
+R How adverts work
+T Every day we see hundreds of adverts on screens, buses and buildings. Advertisers use simple tricks to make us remember their products. They choose bright colours and short, catchy slogans. They often pay celebrities, because people trust faces they know. Many adverts also tell a small story, so we feel happy or excited when we think about the brand. Experts say that children are especially easy to influence, which is why some countries limit adverts during children's programmes.
+Q Why do advertisers pay celebrities? | They are cheap ; People trust faces they know ; They write slogans ; They make films | 1
+Q What do short, catchy slogans help with? | Remembering products ; Lowering prices ; Saving time ; Making stories | 0
+Q Why do some countries limit adverts in children's programmes? | Children are easy to influence ; Adverts are too long ; Parents don't watch ; TV is expensive | 0
+@ B2
+v misinformation | /ˌmɪsɪnfəˈmeɪʃn/ | n | thông tin sai lệch | Misinformation spreads quickly online. | Thông tin sai lệch lan nhanh trên mạng. | ❌
+v sensationalism | /senˈseɪʃənəlɪzəm/ | n | lối giật gân | Tabloids are known for sensationalism. | Báo lá cải nổi tiếng giật gân. | 💥
+v tabloid | /ˈtæblɔɪd/ | n | báo lá cải | Tabloids focus on celebrity gossip. | Báo lá cải tập trung vào chuyện người nổi tiếng. | 📰
+v censorship | /ˈsensəʃɪp/ | n | sự kiểm duyệt | Internet censorship limits free speech. | Kiểm duyệt Internet hạn chế tự do ngôn luận. | 🚫
+v persuasive | /pəˈsweɪsɪv/ | adj | có sức thuyết phục | The advert was very persuasive. | Quảng cáo rất thuyết phục. | 🗣️
+v consumerism | /kənˈsjuːmərɪzəm/ | n | chủ nghĩa tiêu dùng | Advertising encourages consumerism. | Quảng cáo khuyến khích chủ nghĩa tiêu dùng. | 🛒
+v sponsorship | /ˈspɒnsəʃɪp/ | n | sự tài trợ | The event relies on sponsorship. | Sự kiện dựa vào tài trợ. | 🤝
+v privacy | /ˈprɪvəsi/ | n | sự riêng tư | Celebrities complain about invasion of privacy. | Người nổi tiếng than phiền bị xâm phạm đời tư. | 🔒
+c fake news | tin giả | It's hard to tell fake news from real news. | Khó phân biệt tin giả với tin thật. | 🤥
+c shape public opinion | định hướng dư luận | The media shapes public opinion. | Truyền thông định hướng dư luận. | 🧭
+c an invasion of privacy | sự xâm phạm đời tư | Photographing children is an invasion of privacy. | Chụp ảnh trẻ em là xâm phạm đời tư. | 📸
+c launch an advertising campaign | tung chiến dịch quảng cáo | The company launched an advertising campaign. | Công ty tung chiến dịch quảng cáo. | 🎉
+c freedom of the press | tự do báo chí | Freedom of the press protects democracy. | Tự do báo chí bảo vệ dân chủ. | 🗽
+@ C1
+v echo chamber | /ˈekəʊ ˌtʃeɪmbə/ | n | buồng vang (chỉ nghe ý kiến giống mình) | Social media creates echo chambers. | Mạng xã hội tạo ra buồng vang. | 🔁
+v clickbait | /ˈklɪkbeɪt/ | n | tiêu đề câu view | Clickbait headlines mislead readers. | Tiêu đề câu view đánh lừa người đọc. | 🎣
+v algorithm | /ˈælɡərɪðəm/ | n | thuật toán | Algorithms decide what we see online. | Thuật toán quyết định ta thấy gì trên mạng. | 🧮
+v impartial | /ɪmˈpɑːʃl/ | adj | khách quan, vô tư | Public broadcasters must be impartial. | Đài công phải khách quan. | ⚖️
+v manipulate | /məˈnɪpjuleɪt/ | v | thao túng | Adverts manipulate our emotions. | Quảng cáo thao túng cảm xúc của ta. | 🎭
+v subliminal | /ˌsʌbˈlɪmɪnl/ | adj | (tác động) tiềm thức | Some claim adverts contain subliminal messages. | Có người cho rằng quảng cáo có thông điệp tiềm thức. | 🌀
+v polarisation | /ˌpəʊləraɪˈzeɪʃn/ | n | sự phân cực | Online news increases political polarisation. | Tin tức trực tuyến làm tăng phân cực chính trị. | 🧲
+v gatekeeper | /ˈɡeɪtkiːpə/ | n | người gác cổng (thông tin) | Editors used to be the gatekeepers of news. | Biên tập viên từng là người gác cổng tin tức. | 🚪
+c media literacy | năng lực hiểu biết truyền thông | Schools should teach media literacy. | Trường học nên dạy năng lực truyền thông. | 🎓
+c a barrage of advertising | làn sóng quảng cáo dồn dập | Children face a barrage of advertising. | Trẻ em hứng chịu quảng cáo dồn dập. | 🌧️
+c verify the source | kiểm chứng nguồn tin | Always verify the source before sharing. | Luôn kiểm chứng nguồn trước khi chia sẻ. | ✅
+c pander to the audience | chiều theo thị hiếu khán giả | Some channels pander to the audience. | Một số kênh chiều theo thị hiếu khán giả. | 🍬
+c hold the powerful to account | buộc kẻ có quyền chịu trách nhiệm | Journalism holds the powerful to account. | Báo chí buộc người có quyền lực chịu trách nhiệm. | 🔍

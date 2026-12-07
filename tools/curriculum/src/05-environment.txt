@@ -1,0 +1,66 @@
+# id: environment
+# vi: Môi trường
+# en: Environment
+# emoji: 🌍
+# color: #4caf7d
+@ A2
+v weather | /ˈweðə/ | n | thời tiết | The weather is hot today. | Hôm nay trời nóng. | 🌤️
+v rubbish | /ˈrʌbɪʃ/ | n | rác | Please put your rubbish in the bin. | Hãy bỏ rác vào thùng. | 🗑️
+v tree | /triː/ | n | cây | We planted ten trees at school. | Chúng tôi trồng mười cây ở trường. | 🌳
+v river | /ˈrɪvə/ | n | sông | The river is very dirty. | Dòng sông rất bẩn. | 🏞️
+v plastic | /ˈplæstɪk/ | n, adj | nhựa | Plastic bags are bad for the sea. | Túi nhựa có hại cho biển. | 🛍️
+v clean | /kliːn/ | adj, v | sạch; dọn sạch | Let's clean the beach. | Cùng dọn sạch bãi biển nào. | 🧽
+v animal | /ˈænɪml/ | n | động vật | Many animals live in the forest. | Nhiều loài vật sống trong rừng. | 🦌
+v energy | /ˈenədʒi/ | n | năng lượng | Turn off the lights to save energy. | Tắt đèn để tiết kiệm năng lượng. | ⚡
+c save water | tiết kiệm nước | Take short showers to save water. | Tắm nhanh để tiết kiệm nước. | 💧
+c turn off the lights | tắt đèn | Turn off the lights when you leave. | Tắt đèn khi ra ngoài. | 💡
+c recycle bottles | tái chế chai lọ | We recycle bottles and cans. | Chúng tôi tái chế chai và lon. | ♻️
+c throw away | vứt bỏ | Don't throw away old clothes. | Đừng vứt quần áo cũ. | 🚮
+c plant trees | trồng cây | Students plant trees every spring. | Học sinh trồng cây mỗi mùa xuân. | 🌱
+@ B1
+v pollution | /pəˈluːʃn/ | n | sự ô nhiễm | Air pollution is serious in big cities. | Ô nhiễm không khí nghiêm trọng ở thành phố lớn. | 🏭
+v climate change | /ˈklaɪmət tʃeɪndʒ/ | n | biến đổi khí hậu | Climate change causes more storms. | Biến đổi khí hậu gây nhiều bão hơn. | 🌡️
+v flood | /flʌd/ | n, v | lũ lụt | The flood destroyed many houses. | Lũ phá huỷ nhiều ngôi nhà. | 🌊
+v drought | /draʊt/ | n | hạn hán | The drought killed the crops. | Hạn hán làm chết mùa màng. | 🏜️
+v protect | /prəˈtekt/ | v | bảo vệ | We must protect wild animals. | Chúng ta phải bảo vệ động vật hoang dã. | 🛡️
+v waste | /weɪst/ | n, v | rác thải; lãng phí | Factories produce a lot of waste. | Nhà máy thải ra nhiều rác. | 🛢️
+v solar power | /ˌsəʊlə ˈpaʊə/ | n | năng lượng mặt trời | Solar power is clean and cheap. | Năng lượng mặt trời sạch và rẻ. | ☀️
+v endangered | /ɪnˈdeɪndʒəd/ | adj | có nguy cơ tuyệt chủng | Tigers are an endangered species. | Hổ là loài có nguy cơ tuyệt chủng. | 🐅
+c reduce waste | giảm rác thải | Bring your own bag to reduce waste. | Mang túi riêng để giảm rác. | 📉
+c global warming | sự nóng lên toàn cầu | Global warming is melting the ice. | Trái đất nóng lên làm băng tan. | 🔥
+c cut down trees | chặt cây | People cut down trees to build farms. | Người ta chặt cây để làm trang trại. | 🪓
+c public transport | giao thông công cộng | Use public transport to reduce pollution. | Dùng giao thông công cộng để giảm ô nhiễm. | 🚌
+c natural disaster | thiên tai | Vietnam often suffers from natural disasters. | Việt Nam thường hứng chịu thiên tai. | 🌀
+@ B2
+v renewable energy | /rɪˌnjuːəbl ˈenədʒi/ | n | năng lượng tái tạo | Governments should invest in renewable energy. | Chính phủ nên đầu tư năng lượng tái tạo. | 🌬️
+v deforestation | /ˌdiːˌfɒrɪˈsteɪʃn/ | n | nạn phá rừng | Deforestation destroys wildlife habitats. | Phá rừng huỷ hoại môi trường sống của động vật. | 🌲
+v emissions | /ɪˈmɪʃnz/ | n | khí thải | Cars are a major source of emissions. | Ô tô là nguồn khí thải lớn. | 💨
+v biodiversity | /ˌbaɪəʊdaɪˈvɜːsəti/ | n | đa dạng sinh học | Coral reefs are rich in biodiversity. | Rạn san hô giàu đa dạng sinh học. | 🪸
+v sustainable | /səˈsteɪnəbl/ | adj | bền vững | We need sustainable ways of farming. | Chúng ta cần cách canh tác bền vững. | ♻️
+v habitat | /ˈhæbɪtæt/ | n | môi trường sống | Elephants are losing their habitat. | Voi đang mất môi trường sống. | 🐘
+v fossil fuels | /ˈfɒsl fjuːəlz/ | n | nhiên liệu hoá thạch | Burning fossil fuels warms the planet. | Đốt nhiên liệu hoá thạch làm Trái đất nóng lên. | ⛽
+v conservation | /ˌkɒnsəˈveɪʃn/ | n | sự bảo tồn | Wildlife conservation needs funding. | Bảo tồn động vật hoang dã cần kinh phí. | 🦏
+c reduce our carbon footprint | giảm dấu chân carbon | Cycling helps reduce our carbon footprint. | Đi xe đạp giúp giảm dấu chân carbon. | 👣
+c take drastic measures | có biện pháp quyết liệt | Governments must take drastic measures. | Chính phủ phải có biện pháp quyết liệt. | 🚨
+c raise awareness of | nâng cao nhận thức về | Campaigns raise awareness of plastic waste. | Chiến dịch nâng cao nhận thức về rác nhựa. | 📣
+c be on the verge of extinction | đứng bên bờ tuyệt chủng | Many species are on the verge of extinction. | Nhiều loài đang đứng bên bờ tuyệt chủng. | 🦤
+c single-use plastics | đồ nhựa dùng một lần | Many countries have banned single-use plastics. | Nhiều nước đã cấm đồ nhựa dùng một lần. | 🥤
+L A city clean-up campaign
+T Presenter: Last weekend more than five hundred volunteers joined a campaign to clean the river banks in the city centre. They collected over two tonnes of rubbish, most of it single-use plastics such as bottles and food boxes. The organisers say the aim is to raise awareness of plastic waste. Next month, they plan to work with local schools to teach children how to recycle and reduce their carbon footprint.
+Q How many volunteers joined? | Fifty ; Five hundred ; Five thousand ; Two hundred | 1
+Q What was most of the rubbish? | Paper ; Metal ; Single-use plastics ; Glass | 2
+Q What will they do next month? | Plant trees ; Work with schools ; Clean the beach ; Build a factory | 1
+@ C1
+v carbon neutral | /ˌkɑːbən ˈnjuːtrəl/ | adj | trung hoà carbon | The company aims to be carbon neutral by 2040. | Công ty đặt mục tiêu trung hoà carbon vào 2040. | 🟢
+v ecosystem | /ˈiːkəʊsɪstəm/ | n | hệ sinh thái | Pollution damages fragile ecosystems. | Ô nhiễm làm tổn hại các hệ sinh thái mong manh. | 🌿
+v irreversible | /ˌɪrɪˈvɜːsəbl/ | adj | không thể đảo ngược | Some environmental damage is irreversible. | Một số tổn hại môi trường là không thể đảo ngược. | ⏪
+v mitigate | /ˈmɪtɪɡeɪt/ | v | giảm nhẹ | Trees help mitigate the effects of heat. | Cây xanh giúp giảm nhẹ tác động của nắng nóng. | 🧯
+v depletion | /dɪˈpliːʃn/ | n | sự cạn kiệt | Overfishing leads to the depletion of fish stocks. | Đánh bắt quá mức gây cạn kiệt nguồn cá. | 🐟
+v green tax | /ˌɡriːn ˈtæks/ | n | thuế môi trường | A green tax on fuel could cut emissions. | Thuế môi trường với nhiên liệu có thể giảm khí thải. | 🧾
+v greenwashing | /ˈɡriːnwɒʃɪŋ/ | n | tẩy xanh (quảng cáo xanh giả) | Consumers should beware of greenwashing. | Người tiêu dùng nên cảnh giác với chiêu tẩy xanh. | 🎭
+v adverse | /ˈædvɜːs/ | adj | bất lợi, có hại | Mining has adverse effects on local communities. | Khai mỏ có tác động bất lợi tới cộng đồng địa phương. | 👎
+c have devastating consequences | gây hậu quả tàn khốc | Rising sea levels will have devastating consequences. | Mực nước biển dâng sẽ gây hậu quả tàn khốc. | 🌋
+c strike a balance between growth and protection | cân bằng giữa tăng trưởng và bảo vệ | Developing nations must strike a balance between growth and protection. | Các nước đang phát triển phải cân bằng giữa tăng trưởng và bảo vệ. | ⚖️
+c curb greenhouse gas emissions | kiềm chế khí nhà kính | Every nation must curb greenhouse gas emissions. | Mọi quốc gia phải kiềm chế khí nhà kính. | 🧱
+c phase out coal | loại bỏ dần than đá | The plan is to phase out coal by 2050. | Kế hoạch là loại bỏ dần than đá vào 2050. | 🏚️
+c an ecological footprint | dấu chân sinh thái | Rich countries have a large ecological footprint. | Các nước giàu có dấu chân sinh thái lớn. | 🦶

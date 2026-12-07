@@ -1,0 +1,66 @@
+# id: cities
+# vi: Thành phố và nhà ở
+# en: Cities & Housing
+# emoji: 🏙️
+# color: #566c86
+@ A2
+v flat | /flæt/ | n | căn hộ | We live in a small flat. | Chúng tôi sống trong căn hộ nhỏ. | 🏢
+v neighbour | /ˈneɪbə/ | n | hàng xóm | Our neighbours are very kind. | Hàng xóm chúng tôi rất tốt. | 🏘️
+v noisy | /ˈnɔɪzi/ | adj | ồn ào | The street is noisy at night. | Con phố ồn ào vào ban đêm. | 📢
+v quiet | /ˈkwaɪət/ | adj | yên tĩnh | My village is very quiet. | Làng tôi rất yên tĩnh. | 🤫
+v traffic | /ˈtræfɪk/ | n | giao thông | There is a lot of traffic in the morning. | Buổi sáng xe cộ rất đông. | 🚦
+v park | /pɑːk/ | n | công viên | Children play in the park. | Trẻ em chơi trong công viên. | 🌳
+v market | /ˈmɑːkɪt/ | n | chợ | I buy fruit at the market. | Tôi mua hoa quả ở chợ. | 🧺
+v bedroom | /ˈbedruːm/ | n | phòng ngủ | My bedroom is small but cosy. | Phòng ngủ tôi nhỏ nhưng ấm cúng. | 🛏️
+c move house | chuyển nhà | We moved house last summer. | Hè năm ngoái chúng tôi chuyển nhà. | 🚚
+c live in the city centre | sống ở trung tâm thành phố | I live in the city centre. | Tôi sống ở trung tâm thành phố. | 🏙️
+c a busy street | con phố đông đúc | The shop is on a busy street. | Cửa hàng nằm trên phố đông. | 🛵
+c a traffic jam | tắc đường | I was late because of a traffic jam. | Tôi muộn vì tắc đường. | 🚗
+c get lost | bị lạc | I got lost in the old town. | Tôi bị lạc trong phố cổ. | ❓
+@ B1
+v rent | /rent/ | n, v | tiền thuê; thuê | The rent here is very high. | Tiền thuê nhà ở đây rất cao. | 🔑
+v suburb | /ˈsʌbɜːb/ | n | ngoại ô | Many families live in the suburbs. | Nhiều gia đình sống ở ngoại ô. | 🏡
+v landlord | /ˈlændlɔːd/ | n | chủ nhà (cho thuê) | Our landlord fixed the window. | Chủ nhà đã sửa cửa sổ. | 🧔
+v crowded | /ˈkraʊdɪd/ | adj | đông đúc | Buses are crowded at rush hour. | Xe buýt đông vào giờ cao điểm. | 🚇
+v facilities | /fəˈsɪlətiz/ | n | tiện ích, cơ sở vật chất | The area has good facilities like schools and hospitals. | Khu vực có tiện ích tốt như trường và bệnh viện. | 🏫
+v skyscraper | /ˈskaɪskreɪpə/ | n | nhà chọc trời | New skyscrapers are built every year. | Mỗi năm lại có nhà chọc trời mới. | 🏙️
+v pedestrian | /pəˈdestriən/ | n | người đi bộ | This street is only for pedestrians. | Phố này chỉ dành cho người đi bộ. | 🚶
+v cost of living | /ˌkɒst əv ˈlɪvɪŋ/ | n | chi phí sinh hoạt | The cost of living in Ho Chi Minh City is rising. | Chi phí sinh hoạt ở TP.HCM đang tăng. | 🧾
+c rush hour | giờ cao điểm | Avoid driving at rush hour. | Tránh lái xe giờ cao điểm. | ⏰
+c a residential area | khu dân cư | It's a quiet residential area. | Đó là khu dân cư yên tĩnh. | 🏘️
+c public spaces | không gian công cộng | Cities need more public spaces. | Thành phố cần nhiều không gian công cộng hơn. | ⛲
+c city life | cuộc sống thành thị | City life is exciting but stressful. | Cuộc sống thành thị sôi động nhưng căng thẳng. | 🌃
+c share a flat | ở ghép | I share a flat with two friends. | Tôi ở ghép với hai người bạn. | 👫
+L Looking for a flat
+T Agent: This flat is on the fifth floor and it has two bedrooms. The rent is eight million dong a month, and that includes water but not electricity. Customer: Is there a lift? Agent: Yes, and there is a supermarket and a bus stop just across the road. Customer: It sounds good, but my office is in the suburbs. How long does it take to get there at rush hour? Agent: About forty minutes by bus.
+Q How many bedrooms does the flat have? | One ; Two ; Three ; Five | 1
+Q What is NOT included in the rent? | Water ; The lift ; Electricity ; Furniture | 2
+Q How long is the bus journey at rush hour? | 14 minutes ; 20 minutes ; 40 minutes ; One hour | 2
+@ B2
+v urbanisation | /ˌɜːbənaɪˈzeɪʃn/ | n | đô thị hoá | Rapid urbanisation causes housing shortages. | Đô thị hoá nhanh gây thiếu nhà ở. | 🏗️
+v affordable housing | /əˌfɔːdəbl ˈhaʊzɪŋ/ | n | nhà ở giá rẻ | Young people need affordable housing. | Người trẻ cần nhà ở giá phải chăng. | 🏠
+v congestion | /kənˈdʒestʃən/ | n | sự tắc nghẽn | Traffic congestion wastes millions of hours. | Tắc nghẽn giao thông lãng phí hàng triệu giờ. | 🚙
+v infrastructure | /ˈɪnfrəstrʌktʃə/ | n | cơ sở hạ tầng | The city must improve its infrastructure. | Thành phố phải cải thiện cơ sở hạ tầng. | 🌉
+v high-rise | /ˈhaɪ raɪz/ | adj, n | cao tầng | High-rise apartments save land. | Chung cư cao tầng tiết kiệm đất. | 🏢
+v vibrant | /ˈvaɪbrənt/ | adj | sôi động | Saigon has a vibrant nightlife. | Sài Gòn có đời sống về đêm sôi động. | 🎆
+v rural | /ˈrʊərəl/ | adj | (thuộc) nông thôn | Rural areas lack good hospitals. | Vùng nông thôn thiếu bệnh viện tốt. | 🌾
+v slum | /slʌm/ | n | khu ổ chuột | Millions of people live in slums. | Hàng triệu người sống trong khu ổ chuột. | 🏚️
+c migrate to cities | di cư ra thành phố | Young people migrate to cities to find work. | Người trẻ di cư ra thành phố tìm việc. | 🧳
+c green spaces | không gian xanh | Green spaces improve residents' wellbeing. | Không gian xanh cải thiện sức khoẻ cư dân. | 🌿
+c a sense of community | tinh thần cộng đồng | Villages have a strong sense of community. | Làng quê có tinh thần cộng đồng mạnh. | 🤝
+c get on the property ladder | mua được căn nhà đầu tiên | It is hard for young people to get on the property ladder. | Người trẻ rất khó mua được căn nhà đầu tiên. | 🪜
+c the hustle and bustle | sự hối hả nhộn nhịp | I enjoy the hustle and bustle of the city. | Tôi thích sự nhộn nhịp của thành phố. | 🏃
+@ C1
+v gentrification | /ˌdʒentrɪfɪˈkeɪʃn/ | n | quá trình cải tạo đẩy dân nghèo đi | Gentrification forces long-term residents out. | Cải tạo đô thị đẩy cư dân lâu năm ra đi. | 🏛️
+v urban sprawl | /ˌɜːbən ˈsprɔːl/ | n | đô thị lan rộng (thiếu quy hoạch) | Urban sprawl destroys farmland. | Đô thị lan rộng phá huỷ đất nông nghiệp. | 🗺️
+v densely populated | /ˌdensli ˈpɒpjuleɪtɪd/ | adj | dân cư đông đúc | Hanoi is densely populated. | Hà Nội có dân cư đông đúc. | 👨‍👩‍👧‍👦
+v amenities | /əˈmiːnətiz/ | n | tiện nghi, tiện ích | The flat is close to local amenities. | Căn hộ gần các tiện ích. | 🏪
+v dilapidated | /dɪˈlæpɪdeɪtɪd/ | adj | đổ nát, xuống cấp | Many old buildings are dilapidated. | Nhiều toà nhà cũ đã xuống cấp. | 🧱
+v zoning | /ˈzəʊnɪŋ/ | n | phân vùng quy hoạch | Zoning laws separate homes from factories. | Luật phân vùng tách nhà ở khỏi nhà máy. | 📐
+v pedestrianise | /pəˈdestriənaɪz/ | v | biến thành phố đi bộ | The council pedestrianised the old quarter. | Chính quyền biến phố cổ thành phố đi bộ. | 🚸
+v commuter belt | /kəˈmjuːtə belt/ | n | vùng ven đô (dân đi làm trong phố) | House prices are rising in the commuter belt. | Giá nhà vùng ven đô đang tăng. | 🚆
+c put pressure on public services | gây áp lực lên dịch vụ công | Population growth puts pressure on public services. | Gia tăng dân số gây áp lực lên dịch vụ công. | 🏥
+c a soaring property market | thị trường bất động sản tăng vọt | A soaring property market excludes first-time buyers. | Thị trường nhà đất tăng vọt loại người mua lần đầu ra ngoài. | 📈
+c alleviate traffic congestion | giảm ùn tắc giao thông | A metro line could alleviate traffic congestion. | Tuyến tàu điện có thể giảm ùn tắc. | 🚝
+c an urban heat island | đảo nhiệt đô thị | Concrete creates an urban heat island. | Bê tông tạo ra đảo nhiệt đô thị. | 🌡️
+c regenerate run-down areas | tái thiết khu xuống cấp | The plan aims to regenerate run-down areas. | Kế hoạch nhằm tái thiết các khu xuống cấp. | 🔨

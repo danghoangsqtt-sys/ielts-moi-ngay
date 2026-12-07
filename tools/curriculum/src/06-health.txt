@@ -1,0 +1,66 @@
+# id: health
+# vi: Sức khoẻ
+# en: Health
+# emoji: 🩺
+# color: #d44c47
+@ A2
+v healthy | /ˈhelθi/ | adj | khoẻ mạnh, lành mạnh | Vegetables are healthy food. | Rau là thực phẩm lành mạnh. | 🥦
+v headache | /ˈhedeɪk/ | n | đau đầu | I have a bad headache. | Tôi bị đau đầu nặng. | 🤕
+v doctor | /ˈdɒktə/ | n | bác sĩ | You should see a doctor. | Bạn nên đi khám bác sĩ. | 🧑‍⚕️
+v medicine | /ˈmedsn/ | n | thuốc | Take this medicine twice a day. | Uống thuốc này ngày hai lần. | 💊
+v exercise | /ˈeksəsaɪz/ | n, v | (tập) thể dục | I exercise every morning. | Tôi tập thể dục mỗi sáng. | 🏃
+v sleep | /sliːp/ | n, v | (giấc) ngủ | Children need ten hours of sleep. | Trẻ em cần ngủ mười tiếng. | 😴
+v fever | /ˈfiːvə/ | n | sốt | She has a high fever. | Cô ấy sốt cao. | 🤒
+v hospital | /ˈhɒspɪtl/ | n | bệnh viện | My grandfather is in hospital. | Ông tôi đang nằm viện. | 🏥
+c catch a cold | bị cảm lạnh | I caught a cold in the rain. | Tôi bị cảm vì dầm mưa. | 🤧
+c feel sick | thấy buồn nôn, khó chịu | I feel sick after eating too much. | Tôi thấy khó chịu sau khi ăn quá no. | 🤢
+c stay in bed | nằm nghỉ trên giường | The doctor told me to stay in bed. | Bác sĩ bảo tôi nằm nghỉ. | 🛏️
+c drink enough water | uống đủ nước | Drink enough water every day. | Hãy uống đủ nước mỗi ngày. | 🚰
+c eat fruit and vegetables | ăn rau quả | Eat fruit and vegetables for good health. | Ăn rau quả để khoẻ mạnh. | 🍎
+@ B1
+v diet | /ˈdaɪət/ | n | chế độ ăn | A balanced diet keeps you healthy. | Chế độ ăn cân bằng giúp bạn khoẻ mạnh. | 🥗
+v junk food | /ˈdʒʌŋk fuːd/ | n | đồ ăn vặt không lành mạnh | Junk food is cheap but unhealthy. | Đồ ăn nhanh rẻ nhưng không lành mạnh. | 🍟
+v stress | /stres/ | n | căng thẳng | Exams cause a lot of stress. | Thi cử gây nhiều căng thẳng. | 😫
+v injury | /ˈɪndʒəri/ | n | chấn thương | He has a knee injury. | Anh ấy bị chấn thương đầu gối. | 🩹
+v symptom | /ˈsɪmptəm/ | n | triệu chứng | Coughing is a symptom of flu. | Ho là triệu chứng của cúm. | 🔍
+v treatment | /ˈtriːtmənt/ | n | sự điều trị | The treatment lasted three weeks. | Đợt điều trị kéo dài ba tuần. | 💉
+v overweight | /ˌəʊvəˈweɪt/ | adj | thừa cân | More children are overweight today. | Ngày nay nhiều trẻ thừa cân hơn. | ⚖️
+v fit | /fɪt/ | adj | khoẻ mạnh, cân đối | Swimming keeps me fit. | Bơi giúp tôi giữ dáng khoẻ. | 💪
+c keep fit | giữ dáng, giữ sức khoẻ | I go jogging to keep fit. | Tôi chạy bộ để giữ sức khoẻ. | 🏋️
+c a balanced diet | chế độ ăn cân bằng | A balanced diet includes protein and fibre. | Chế độ ăn cân bằng gồm đạm và chất xơ. | 🍱
+c go on a diet | ăn kiêng | She went on a diet to lose weight. | Cô ấy ăn kiêng để giảm cân. | 🥒
+c get enough sleep | ngủ đủ giấc | Students should get enough sleep before exams. | Học sinh nên ngủ đủ giấc trước kỳ thi. | 🌙
+c see a specialist | khám bác sĩ chuyên khoa | You should see a specialist about your back. | Bạn nên khám chuyên khoa về bệnh lưng. | 🩻
+R Small habits, big changes
+T Doctors say that small daily habits can make a big difference to our health. Walking for thirty minutes a day reduces the risk of heart disease. Drinking water instead of sweet drinks helps people control their weight. Getting enough sleep, at least seven hours for adults, improves memory and mood. Finally, eating dinner earlier, not right before bed, can help people sleep better.
+Q How long should people walk each day? | Ten minutes ; Thirty minutes ; One hour ; Two hours | 1
+Q What does enough sleep improve? | Height ; Memory and mood ; Eyesight ; Hair | 1
+Q Why should people eat dinner earlier? | To lose money ; To sleep better ; To cook more ; To walk faster | 1
+@ B2
+v sedentary lifestyle | /ˌsedntri ˈlaɪfstaɪl/ | n | lối sống ít vận động | A sedentary lifestyle increases the risk of obesity. | Lối sống ít vận động làm tăng nguy cơ béo phì. | 🛋️
+v obesity | /əʊˈbiːsəti/ | n | béo phì | Childhood obesity is a growing problem. | Béo phì ở trẻ em là vấn đề ngày càng lớn. | 🍔
+v life expectancy | /ˈlaɪf ɪkˌspektənsi/ | n | tuổi thọ trung bình | Life expectancy has risen to 75. | Tuổi thọ trung bình đã tăng lên 75. | 📈
+v mental health | /ˌmentl ˈhelθ/ | n | sức khoẻ tinh thần | Social media can harm mental health. | Mạng xã hội có thể hại sức khoẻ tinh thần. | 🧠
+v chronic | /ˈkrɒnɪk/ | adj | mãn tính | Diabetes is a chronic disease. | Tiểu đường là bệnh mãn tính. | ⏳
+v preventive | /prɪˈventɪv/ | adj | phòng ngừa | Preventive medicine saves money. | Y học dự phòng tiết kiệm tiền. | 🧴
+v healthcare system | /ˈhelθkeə ˌsɪstəm/ | n | hệ thống y tế | The healthcare system is under pressure. | Hệ thống y tế đang chịu áp lực. | 🏥
+v nutrition | /njuˈtrɪʃn/ | n | dinh dưỡng | Good nutrition is vital for children. | Dinh dưỡng tốt rất quan trọng với trẻ. | 🥛
+c lead a healthy lifestyle | sống lành mạnh | It is never too late to lead a healthy lifestyle. | Không bao giờ là quá muộn để sống lành mạnh. | 🚴
+c be prone to | dễ mắc | Office workers are prone to back pain. | Dân văn phòng dễ bị đau lưng. | 🪑
+c recover from an illness | hồi phục sau bệnh | It took him a month to recover from the illness. | Anh ấy mất một tháng để hồi phục. | 🌈
+c boost the immune system | tăng cường hệ miễn dịch | Vitamin C may boost the immune system. | Vitamin C có thể tăng cường miễn dịch. | 🛡️
+c cut down on sugar | cắt giảm đường | Doctors advise us to cut down on sugar. | Bác sĩ khuyên ta giảm đường. | 🍬
+@ C1
+v malnutrition | /ˌmælnjuˈtrɪʃn/ | n | suy dinh dưỡng | Malnutrition still affects children in poor regions. | Suy dinh dưỡng vẫn ảnh hưởng tới trẻ em vùng nghèo. | 🍚
+v epidemic | /ˌepɪˈdemɪk/ | n | dịch bệnh | An obesity epidemic is spreading across the world. | Dịch béo phì đang lan khắp thế giới. | 🦠
+v sanitation | /ˌsænɪˈteɪʃn/ | n | vệ sinh môi trường | Poor sanitation spreads disease. | Vệ sinh kém làm lây lan bệnh. | 🚿
+v holistic medicine | /həʊˌlɪstɪk ˈmedsn/ | n | y học toàn diện | Holistic medicine treats the whole person. | Y học toàn diện chữa trị con người như một tổng thể. | 🧘
+v pharmaceutical | /ˌfɑːməˈsuːtɪkl/ | adj | (thuộc) dược phẩm | Pharmaceutical companies earn huge profits. | Các công ty dược thu lợi nhuận khổng lồ. | 🧪
+v contagious | /kənˈteɪdʒəs/ | adj | lây nhiễm | Measles is highly contagious. | Sởi rất dễ lây. | 😷
+v debilitating | /dɪˈbɪlɪteɪtɪŋ/ | adj | làm suy nhược | Depression can be a debilitating condition. | Trầm cảm có thể làm suy nhược nặng nề. | 🥀
+v universal healthcare | /ˌjuːnɪvɜːsl ˈhelθkeə/ | n | y tế toàn dân | Universal healthcare should be a basic right. | Y tế toàn dân nên là quyền cơ bản. | 🌐
+c place a strain on | gây sức ép lên | An ageing population places a strain on hospitals. | Dân số già gây sức ép lên bệnh viện. | 🏋️
+c the root cause of | nguyên nhân gốc rễ của | Poverty is the root cause of many health problems. | Nghèo đói là gốc rễ của nhiều vấn đề sức khoẻ. | 🌳
+c a wake-up call | lời cảnh tỉnh | The pandemic was a wake-up call for health systems. | Đại dịch là lời cảnh tỉnh cho hệ thống y tế. | ⏰
+c take a toll on | gây tổn hại cho | Night shifts take a toll on health. | Làm ca đêm gây hại cho sức khoẻ. | 💸
+c early diagnosis | chẩn đoán sớm | Early diagnosis saves lives. | Chẩn đoán sớm cứu sống nhiều người. | 🔬

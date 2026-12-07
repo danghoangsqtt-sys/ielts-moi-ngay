@@ -1,0 +1,66 @@
+# id: travel
+# vi: Du lịch
+# en: Travel & Tourism
+# emoji: ✈️
+# color: #f08a3c
+@ A2
+v holiday | /ˈhɒlədeɪ/ | n | kỳ nghỉ | We went on holiday to Nha Trang. | Chúng tôi đi nghỉ ở Nha Trang. | 🏖️
+v ticket | /ˈtɪkɪt/ | n | vé | I bought a train ticket online. | Tôi mua vé tàu trên mạng. | 🎫
+v hotel | /həʊˈtel/ | n | khách sạn | The hotel is near the beach. | Khách sạn gần bãi biển. | 🏨
+v passport | /ˈpɑːspɔːt/ | n | hộ chiếu | Don't forget your passport. | Đừng quên hộ chiếu nhé. | 🛂
+v suitcase | /ˈsuːtkeɪs/ | n | va li | My suitcase is too heavy. | Va li của tôi nặng quá. | 🧳
+v map | /mæp/ | n | bản đồ | Look at the map to find the museum. | Xem bản đồ để tìm bảo tàng. | 🗺️
+v beach | /biːtʃ/ | n | bãi biển | We swam at the beach all day. | Chúng tôi bơi ở biển cả ngày. | 🌊
+v souvenir | /ˌsuːvəˈnɪə/ | n | quà lưu niệm | I bought a souvenir for my mum. | Tôi mua quà lưu niệm cho mẹ. | 🎁
+c go sightseeing | đi tham quan | We went sightseeing in Hue. | Chúng tôi đi tham quan Huế. | 📸
+c book a room | đặt phòng | I booked a room for two nights. | Tôi đặt phòng hai đêm. | 🛏️
+c catch a bus | bắt xe buýt | We caught a bus to the airport. | Chúng tôi bắt xe buýt ra sân bay. | 🚌
+c pack your bags | xếp hành lý | Pack your bags the night before. | Xếp hành lý từ tối hôm trước. | 🎒
+c take a trip | đi một chuyến | Let's take a trip to the mountains. | Cùng đi một chuyến lên núi nào. | 🏔️
+@ B1
+v destination | /ˌdestɪˈneɪʃn/ | n | điểm đến | Ha Long Bay is a popular destination. | Vịnh Hạ Long là điểm đến nổi tiếng. | 📍
+v accommodation | /əˌkɒməˈdeɪʃn/ | n | chỗ ở | Accommodation is expensive in summer. | Chỗ ở đắt vào mùa hè. | 🏠
+v journey | /ˈdʒɜːni/ | n | hành trình | The journey took ten hours. | Hành trình mất mười tiếng. | 🛤️
+v tourist attraction | /ˈtʊərɪst əˌtrækʃn/ | n | điểm thu hút khách | The old town is a major tourist attraction. | Phố cổ là điểm thu hút khách lớn. | 🏯
+v itinerary | /aɪˈtɪnərəri/ | n | lịch trình | Our itinerary includes three cities. | Lịch trình có ba thành phố. | 🗒️
+v abroad | /əˈbrɔːd/ | adv | ở nước ngoài | I'd love to travel abroad. | Tôi rất muốn đi nước ngoài. | 🌏
+v delay | /dɪˈleɪ/ | n, v | (sự) trì hoãn | Our flight was delayed by two hours. | Chuyến bay bị hoãn hai tiếng. | ⏱️
+v local | /ˈləʊkl/ | adj | địa phương | Try the local food. | Hãy thử đồ ăn địa phương. | 🍜
+c a package holiday | tour trọn gói | A package holiday is easy to organise. | Tour trọn gói dễ sắp xếp. | 📦
+c off the beaten track | nơi ít người biết | We like places off the beaten track. | Chúng tôi thích những nơi ít người biết. | 🥾
+c travel on a budget | du lịch tiết kiệm | Students usually travel on a budget. | Sinh viên thường du lịch tiết kiệm. | 💸
+c check in | làm thủ tục nhận phòng/lên máy bay | We checked in at the hotel at 2 p.m. | Chúng tôi nhận phòng lúc 2 giờ chiều. | 🛎️
+c broaden your horizons | mở mang tầm mắt | Travelling broadens your horizons. | Du lịch giúp mở mang tầm mắt. | 🔭
+L Booking a homestay
+T Receptionist: Good morning, Green Valley Homestay. Guest: Hi, I'd like to book a room for three nights, from the twelfth of July. Receptionist: Certainly. We have a double room with a mountain view for forty dollars a night, including breakfast. Guest: That sounds great. Is there a bus from the town centre? Receptionist: Yes, but we also offer free pick-up if you tell us your arrival time.
+Q How many nights does the guest want? | Two ; Three ; Four ; Twelve | 1
+Q How much is the room per night? | $14 ; $30 ; $40 ; $400 | 2
+Q What does the homestay offer for free? | Dinner ; Pick-up ; A tour ; Laundry | 1
+@ B2
+v mass tourism | /ˌmæs ˈtʊərɪzəm/ | n | du lịch đại trà | Mass tourism can damage historic sites. | Du lịch đại trà có thể làm hại di tích. | 👥
+v eco-tourism | /ˈiːkəʊ ˌtʊərɪzəm/ | n | du lịch sinh thái | Eco-tourism protects nature and local culture. | Du lịch sinh thái bảo vệ thiên nhiên và văn hoá địa phương. | 🌿
+v breathtaking | /ˈbreθteɪkɪŋ/ | adj | đẹp ngoạn mục | The view from the top was breathtaking. | Cảnh từ đỉnh núi đẹp ngoạn mục. | 🌄
+v hospitality | /ˌhɒspɪˈtæləti/ | n | lòng hiếu khách; ngành khách sạn | Vietnamese people are famous for their hospitality. | Người Việt nổi tiếng hiếu khách. | 🤗
+v overcrowded | /ˌəʊvəˈkraʊdɪd/ | adj | quá đông đúc | The beach was overcrowded in August. | Bãi biển quá đông vào tháng Tám. | 🏝️
+v heritage site | /ˈherɪtɪdʒ saɪt/ | n | di sản | Hoi An is a World Heritage Site. | Hội An là Di sản Thế giới. | 🏛️
+v culture shock | /ˈkʌltʃə ʃɒk/ | n | sốc văn hoá | Many students experience culture shock abroad. | Nhiều du học sinh bị sốc văn hoá. | 😵
+v revenue | /ˈrevənjuː/ | n | doanh thu | Tourism brings in huge revenue. | Du lịch mang lại doanh thu lớn. | 💹
+c a once-in-a-lifetime experience | trải nghiệm có một không hai | Seeing the northern lights was a once-in-a-lifetime experience. | Ngắm cực quang là trải nghiệm có một không hai. | 🌌
+c soak up the atmosphere | tận hưởng không khí | We sat in a café to soak up the atmosphere. | Chúng tôi ngồi quán cà phê tận hưởng không khí. | ☕
+c get away from it all | thoát khỏi mọi bộn bề | I go to the countryside to get away from it all. | Tôi về quê để thoát khỏi mọi bộn bề. | 🏕️
+c boost the local economy | thúc đẩy kinh tế địa phương | Tourism boosts the local economy. | Du lịch thúc đẩy kinh tế địa phương. | 📈
+c experience a different culture | trải nghiệm một nền văn hoá khác | Travel lets us experience a different culture. | Du lịch cho ta trải nghiệm văn hoá khác. | 🎎
+@ C1
+v overtourism | /ˌəʊvəˈtʊərɪzəm/ | n | quá tải du lịch | Venice suffers from overtourism. | Venice chịu cảnh quá tải du lịch. | 🚷
+v commodification | /kəˌmɒdɪfɪˈkeɪʃn/ | n | thương mại hoá (văn hoá) | Tourism can lead to the commodification of culture. | Du lịch có thể dẫn tới thương mại hoá văn hoá. | 🏷️
+v infrastructure | /ˈɪnfrəstrʌktʃə/ | n | cơ sở hạ tầng | Tourism requires investment in infrastructure. | Du lịch cần đầu tư cơ sở hạ tầng. | 🏗️
+v seasonal | /ˈsiːzənl/ | adj | theo mùa | Tourism jobs are often seasonal. | Việc làm du lịch thường theo mùa. | 🍂
+v authentic | /ɔːˈθentɪk/ | adj | đích thực | Travellers look for authentic experiences. | Du khách tìm kiếm trải nghiệm đích thực. | 🪷
+v wanderlust | /ˈwɒndəlʌst/ | n | niềm đam mê xê dịch | Her wanderlust took her to forty countries. | Đam mê xê dịch đưa cô đến bốn mươi nước. | 🧭
+v exploit | /ɪkˈsplɔɪt/ | v | khai thác (quá mức) | Resorts exploit natural resources. | Các khu nghỉ khai thác tài nguyên thiên nhiên. | ⛏️
+v tourist trap | /ˈtʊərɪst træp/ | n | điểm chặt chém du khách | That market is a tourist trap. | Cái chợ đó chuyên chặt chém du khách. | 🪤
+c erode traditional ways of life | làm xói mòn lối sống truyền thống | Tourism can erode traditional ways of life. | Du lịch có thể làm xói mòn lối sống truyền thống. | 🏚️
+c impose a tourist tax | áp thuế du lịch | Some cities impose a tourist tax. | Một số thành phố áp thuế du lịch. | 🧾
+c leave a lasting impression | để lại ấn tượng sâu đậm | The trip left a lasting impression on me. | Chuyến đi để lại ấn tượng sâu đậm. | 💭
+c the influx of visitors | dòng du khách đổ về | The influx of visitors pushes up prices. | Dòng du khách đổ về đẩy giá lên cao. | 🌊
+c tread lightly | đi nhẹ để lại ít dấu vết | Responsible travellers tread lightly. | Du khách có trách nhiệm để lại ít dấu vết. | 👣

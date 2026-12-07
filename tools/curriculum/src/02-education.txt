@@ -1,0 +1,66 @@
+# id: education
+# vi: Giáo dục và học tập
+# en: Education
+# emoji: 🎓
+# color: #4f8fd9
+@ A2
+v subject | /ˈsʌbdʒɪkt/ | n | môn học | My favourite subject is maths. | Môn tôi thích nhất là toán. | 📚
+v homework | /ˈhəʊmwɜːk/ | n | bài tập về nhà | We get a lot of homework every day. | Ngày nào chúng tôi cũng có nhiều bài tập về nhà. | 📝
+v exam | /ɪɡˈzæm/ | n | kỳ thi | I have an English exam tomorrow. | Mai tôi có bài thi tiếng Anh. | 🧾
+v classmate | /ˈklɑːsmeɪt/ | n | bạn cùng lớp | My classmates are very friendly. | Các bạn cùng lớp tôi rất thân thiện. | 🧑‍🤝‍🧑
+v timetable | /ˈtaɪmteɪbl/ | n | thời khoá biểu | Our timetable starts at 7 a.m. | Thời khoá biểu của chúng tôi bắt đầu lúc 7 giờ. | 🗓️
+v uniform | /ˈjuːnɪfɔːm/ | n | đồng phục | Students wear a uniform on Mondays. | Học sinh mặc đồng phục vào thứ Hai. | 👔
+v library | /ˈlaɪbrəri/ | n | thư viện | I borrow books from the school library. | Tôi mượn sách ở thư viện trường. | 🏛️
+v break | /breɪk/ | n | giờ ra chơi | We play football during the break. | Chúng tôi đá bóng giờ ra chơi. | ⚽
+c do homework | làm bài tập về nhà | I do my homework after dinner. | Tôi làm bài tập sau bữa tối. | ✏️
+c pass an exam | thi đỗ | She passed her exam with a high score. | Cô ấy thi đỗ với điểm cao. | ✅
+c fail a test | trượt bài kiểm tra | He failed the test because he didn't study. | Cậu ấy trượt vì không học bài. | ❌
+c take notes | ghi chép | Take notes during the lesson. | Hãy ghi chép trong giờ học. | 🗒️
+c go to university | học đại học | My brother wants to go to university in Hanoi. | Anh tôi muốn học đại học ở Hà Nội. | 🏫
+@ B1
+v curriculum | /kəˈrɪkjələm/ | n | chương trình học | The school curriculum includes art and music. | Chương trình học có cả mỹ thuật và âm nhạc. | 📋
+v tuition fee | /tjuˈɪʃn fiː/ | n | học phí | Tuition fees are rising every year. | Học phí tăng mỗi năm. | 💵
+v scholarship | /ˈskɒləʃɪp/ | n | học bổng | She won a scholarship to study abroad. | Cô ấy giành học bổng du học. | 🏅
+v graduate | /ˈɡrædʒueɪt/ | v, n | tốt nghiệp; người đã tốt nghiệp | He graduated from university in 2024. | Anh ấy tốt nghiệp đại học năm 2024. | 🎓
+v assignment | /əˈsaɪnmənt/ | n | bài tập lớn | The assignment is due on Friday. | Hạn nộp bài tập lớn là thứ Sáu. | 📂
+v strict | /strɪkt/ | adj | nghiêm khắc | Our maths teacher is strict but fair. | Thầy toán nghiêm nhưng công bằng. | 🧑‍🏫
+v revise | /rɪˈvaɪz/ | v | ôn bài | I revise for two hours every evening. | Tối nào tôi cũng ôn bài hai tiếng. | 🔁
+v distance learning | /ˌdɪstəns ˈlɜːnɪŋ/ | n | học từ xa | Distance learning became popular during the pandemic. | Học từ xa trở nên phổ biến trong đại dịch. | 💻
+c attend classes | đi học, dự lớp | Students must attend classes regularly. | Sinh viên phải đi học đều đặn. | 🪑
+c make progress | tiến bộ | You have made great progress in English. | Bạn đã tiến bộ nhiều trong tiếng Anh. | 📈
+c learn by heart | học thuộc lòng | We had to learn the poem by heart. | Chúng tôi phải học thuộc bài thơ. | 🧠
+c sit an exam | dự thi | Thousands of students sit the exam every June. | Hàng nghìn học sinh dự thi mỗi tháng Sáu. | 🪪
+c drop out of school | bỏ học | Some teenagers drop out of school to work. | Một số thiếu niên bỏ học để đi làm. | 🚶
+L A study abroad plan
+T Student: Hi, I'm calling about the scholarship for international students. I'm planning to study business next year. Could you tell me if the scholarship covers tuition fees only, or accommodation as well? Officer: It covers the full tuition fee and half of the accommodation cost. The deadline for applications is the fifteenth of March. You will also need two reference letters from your teachers.
+Q What does the student want to study? | Medicine ; Business ; Engineering ; Art | 1
+Q What does the scholarship pay for? | Only food ; Full tuition and half of accommodation ; Only accommodation ; Travel costs | 1
+Q When is the deadline? | 15th of March ; 5th of March ; 15th of May ; 50th day | 0
+@ B2
+v rote learning | /ˌrəʊt ˈlɜːnɪŋ/ | n | học vẹt | Rote learning does not develop creativity. | Học vẹt không phát triển sự sáng tạo. | 🦜
+v vocational training | /vəʊˌkeɪʃənl ˈtreɪnɪŋ/ | n | đào tạo nghề | Vocational training prepares students for practical jobs. | Đào tạo nghề chuẩn bị cho học sinh những công việc thực tế. | 🔧
+v critical thinking | /ˌkrɪtɪkl ˈθɪŋkɪŋ/ | n | tư duy phản biện | Universities should teach critical thinking. | Đại học nên dạy tư duy phản biện. | 🤔
+v academic performance | /ˌækəˈdemɪk pəˈfɔːməns/ | n | kết quả học tập | Lack of sleep affects academic performance. | Thiếu ngủ ảnh hưởng tới kết quả học tập. | 📊
+v extracurricular | /ˌekstrəkəˈrɪkjələ/ | adj | ngoại khoá | Extracurricular activities build teamwork. | Hoạt động ngoại khoá rèn tinh thần đồng đội. | 🎭
+v literacy | /ˈlɪtərəsi/ | n | khả năng đọc viết | Adult literacy has improved in rural areas. | Tỉ lệ biết chữ ở người lớn vùng nông thôn đã cải thiện. | 🔤
+v compulsory | /kəmˈpʌlsəri/ | adj | bắt buộc | Primary education is compulsory in Vietnam. | Giáo dục tiểu học là bắt buộc ở Việt Nam. | 📌
+v self-study | /ˌself ˈstʌdi/ | n | tự học | Self-study requires strong discipline. | Tự học đòi hỏi kỷ luật cao. | 🧑‍💻
+c acquire knowledge | tiếp thu kiến thức | Children acquire knowledge faster through play. | Trẻ tiếp thu kiến thức nhanh hơn qua trò chơi. | 🧩
+c a well-rounded education | nền giáo dục toàn diện | A well-rounded education includes sport and art. | Giáo dục toàn diện gồm cả thể thao và nghệ thuật. | 🌐
+c bridge the gap between theory and practice | thu hẹp khoảng cách giữa lý thuyết và thực hành | Internships bridge the gap between theory and practice. | Thực tập thu hẹp khoảng cách giữa lý thuyết và thực hành. | 🌉
+c meet the requirements | đáp ứng yêu cầu | Applicants must meet the language requirements. | Ứng viên phải đáp ứng yêu cầu ngoại ngữ. | ☑️
+c gain a qualification | lấy được bằng cấp | She gained a qualification in nursing. | Cô ấy lấy được bằng điều dưỡng. | 📜
+@ C1
+v pedagogy | /ˈpedəɡɒdʒi/ | n | phương pháp sư phạm | Modern pedagogy focuses on the learner. | Phương pháp sư phạm hiện đại lấy người học làm trung tâm. | 🧑‍🏫
+v meritocracy | /ˌmerɪˈtɒkrəsi/ | n | chế độ trọng nhân tài | Exams are meant to support a meritocracy. | Thi cử nhằm hỗ trợ chế độ trọng nhân tài. | 🏆
+v standardised testing | /ˌstændədaɪzd ˈtestɪŋ/ | n | thi chuẩn hoá | Critics say standardised testing narrows the curriculum. | Nhiều người cho rằng thi chuẩn hoá làm hẹp chương trình học. | 🧮
+v lifelong learning | /ˌlaɪflɒŋ ˈlɜːnɪŋ/ | n | học tập suốt đời | Lifelong learning is essential in a changing economy. | Học tập suốt đời là thiết yếu trong nền kinh tế biến động. | ♾️
+v inequality of access | /ˌɪnɪˈkwɒləti əv ˈækses/ | n | bất bình đẳng trong tiếp cận | Inequality of access to education remains a problem. | Bất bình đẳng trong tiếp cận giáo dục vẫn là vấn đề. | 🚧
+v cognitive | /ˈkɒɡnətɪv/ | adj | (thuộc) nhận thức | Reading aloud supports cognitive development. | Đọc to hỗ trợ phát triển nhận thức. | 🧠
+v brain drain | /ˈbreɪn dreɪn/ | n | chảy máu chất xám | Brain drain is a concern for developing countries. | Chảy máu chất xám là mối lo của các nước đang phát triển. | ✈️
+v holistic | /həʊˈlɪstɪk/ | adj | toàn diện, tổng thể | A holistic approach considers students' wellbeing. | Cách tiếp cận toàn diện chú ý tới sức khoẻ tinh thần học sinh. | 🌀
+c foster independent thinking | khuyến khích tư duy độc lập | Teachers should foster independent thinking. | Giáo viên nên khuyến khích tư duy độc lập. | 💡
+c place too much emphasis on | quá chú trọng vào | Schools place too much emphasis on exam results. | Trường học quá chú trọng điểm thi. | 🔦
+c equip students with skills | trang bị kỹ năng cho học sinh | Education should equip students with life skills. | Giáo dục nên trang bị kỹ năng sống cho học sinh. | 🧰
+c widen the achievement gap | nới rộng khoảng cách thành tích | Private tutoring may widen the achievement gap. | Học thêm có thể nới rộng khoảng cách thành tích. | ↔️
+c a heavy academic workload | khối lượng học tập nặng | A heavy academic workload causes stress. | Khối lượng học nặng gây căng thẳng. | 🏋️
