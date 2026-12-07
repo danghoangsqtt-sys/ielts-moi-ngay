@@ -434,6 +434,9 @@ async function viewReview(el) {
   const show = () => { session.shown = true; if (c.type !== 'grammar') speak(c.front); viewReview(el); };
   if (!session.shown) { $('#flash').onclick = show; $('#show').onclick = show; }
   el.querySelectorAll('[data-g]').forEach((b) => b.onclick = async () => {
+    if (session.busy) return; session.busy = true; // chặn bấm đúp: mỗi thẻ chỉ chấm một lần
+    el.querySelectorAll('[data-g]').forEach((x) => { x.disabled = true; });
+    try {
     const g = +b.dataset.g; const n = schedule({ ...(await get('cards', c.id)), ...c }, g);
     if (!c.seen) { const nt = await getMeta('newToday', { date: '', count: 0 }); await setMeta('newToday', { date: dstr(), count: (nt.date === dstr() ? nt.count : 0) + 1 }); }
     await put('cards', n); await bump('reviews');
@@ -444,6 +447,7 @@ async function viewReview(el) {
     if (!c.seen && c.type !== 'grammar') { session.ex = buildExercise(n, session.pool); }
     if (n.state === 'learning') session.queue.splice(Math.min(session.queue.length, n.step === 0 ? 3 : 8), 0, n); // gặp lại ngay trong buổi
     else session.done++;
+    } finally { session.busy = false; }
     viewReview(el);
   });
 }
