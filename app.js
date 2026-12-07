@@ -95,12 +95,15 @@ function loadVoices() { voices = speechSynthesis.getVoices(); }
 if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
 let S = { ...DEFAULTS };
 function pickVoice() { const want = S.accent; return voices.find((v) => v.lang === want) || voices.find((v) => v.lang.replace('_', '-').startsWith(want)) || voices.find((v) => v.lang.startsWith('en')); }
+// Từ viết tắt mà giọng máy hay đánh vần sai: viết lại theo cách đọc
+const SAY_AS = [[/\bIELTS\b/gi, 'eye-elts'], [/\bTOEFL\b/gi, 'toe-full'], [/\bTOEIC\b/gi, 'toe-ick']];
+const sayable = (t) => SAY_AS.reduce((s, [re, r]) => s.replace(re, r), String(t));
 function sentences(text) { return (String(text).match(/[^.!?\n]+[.!?]*["”']?/g) || [text]).map((s) => s.trim()).filter(Boolean); }
 function speak(text, rate) {
   if (!('speechSynthesis' in window)) { toast('Máy này không hỗ trợ đọc to'); return; }
   speechSynthesis.cancel();
   const v = pickVoice();
-  for (const part of sentences(text)) { // chia câu để iOS không cắt giữa chừng
+  for (const part of sentences(sayable(text))) { // chia câu để iOS không cắt giữa chừng
     const u = new SpeechSynthesisUtterance(part); u.lang = v?.lang || S.accent; if (v) u.voice = v; u.rate = rate || S.rate; speechSynthesis.speak(u);
   }
 }
