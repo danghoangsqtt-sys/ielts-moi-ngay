@@ -139,3 +139,17 @@ details.toggle[open]>summary::before{transform:rotate(90deg)}
 .spk{border:0;background:none;border-radius:6px;width:32px;height:32px;cursor:pointer;color:var(--muted);vertical-align:middle;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .spk:active{background:var(--hover)}
 .spk svg.i{width:18px;height:18px}
+
+/* Dẫn dắt & nhắc lại */
+.hero.next{background:var(--bg);border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,15,15,.04)}
+.hero.next:active{background:var(--hover)}
+.week{display:flex;align-items:flex-end;gap:6px;margin:0 0 14px}
+.week>div:not(.streak){display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.68rem;color:var(--faint);width:28px}
+.week i{width:14px;height:14px;border-radius:4px;background:var(--gray-bg);border:1px solid var(--line)}
+.week .on i{background:var(--blue);border-color:var(--blue)}
+.week .today span{color:var(--text);font-weight:600}
+.week .streak{margin-left:auto;font-size:.9rem;color:var(--muted)}
+.meter{display:inline-flex;gap:2px;flex:none;margin-left:8px}
+.meter i{width:5px;height:12px;border-radius:2px;background:var(--line-2)}
+.meter i.on{background:var(--green)}
+mark.w{background:var(--yellow-bg);color:inherit;border-radius:3px;padding:0 2px;cursor:pointer;border-bottom:1px dashed var(--yellow-tx)}
