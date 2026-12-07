@@ -1,0 +1,1030 @@
+{
+ "version": 1,
+ "built": "2026-12-07",
+ "levels": {
+  "A2": {
+   "band": "3.0–3.5",
+   "ranks": [
+    1,
+    3
+   ],
+   "vi": "Sơ cấp"
+  },
+  "B1": {
+   "band": "4.0–5.0",
+   "ranks": [
+    4,
+    6
+   ],
+   "vi": "Trung cấp"
+  },
+  "B2": {
+   "band": "5.5–6.5",
+   "ranks": [
+    7,
+    8
+   ],
+   "vi": "Trung cao cấp"
+  },
+  "C1": {
+   "band": "7.0–8.5",
+   "ranks": [
+    9,
+    10
+   ],
+   "vi": "Cao cấp"
+  }
+ },
+ "topics": [
+  {
+   "id": "family",
+   "vi": "Gia đình và các mối quan hệ",
+   "en": "Family & Relationships",
+   "emoji": "👨‍👩‍👧",
+   "color": "#e0607e",
+   "file": "./data/curriculum/family.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 1,
+     "listening": 0,
+     "preview": [
+      "👪",
+      "🧒",
+      "💍",
+      "👴",
+      "👯",
+      "🧍"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🏡",
+      "👨‍👩‍👦",
+      "🏮",
+      "🥊",
+      "🙌",
+      "🗯️"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 1,
+     "preview": [
+      "💼",
+      "🧑‍🍼",
+      "⭐",
+      "🌱",
+      "📏",
+      "🛡️"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🧬",
+      "🙏",
+      "🚪",
+      "🛋️",
+      "🌪️",
+      "🧓"
+     ]
+    }
+   }
+  },
+  {
+   "id": "education",
+   "vi": "Giáo dục và học tập",
+   "en": "Education",
+   "emoji": "🎓",
+   "color": "#4f8fd9",
+   "file": "./data/curriculum/education.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "📚",
+      "📝",
+      "🧾",
+      "🧑‍🤝‍🧑",
+      "🗓️",
+      "👔"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 1,
+     "preview": [
+      "📋",
+      "💵",
+      "🏅",
+      "🎓",
+      "📂",
+      "🧑‍🏫"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🦜",
+      "🔧",
+      "🤔",
+      "📊",
+      "🎭",
+      "🔤"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🧑‍🏫",
+      "🏆",
+      "🧮",
+      "♾️",
+      "🚧",
+      "🧠"
+     ]
+    }
+   }
+  },
+  {
+   "id": "work",
+   "vi": "Công việc và nghề nghiệp",
+   "en": "Work & Careers",
+   "emoji": "💼",
+   "color": "#8e6ad8",
+   "file": "./data/curriculum/work.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 1,
+     "listening": 0,
+     "preview": [
+      "💼",
+      "🏢",
+      "🧑‍💼",
+      "💰",
+      "👥",
+      "⏳"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🏭",
+      "🧑‍🔧",
+      "📈",
+      "🎤",
+      "⏰",
+      "🪑"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 1,
+     "preview": [
+      "📚",
+      "🔥",
+      "🧑‍🎨",
+      "🕰️",
+      "⚙️",
+      "📉"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🛵",
+      "🤖",
+      "💶",
+      "🏅",
+      "📶",
+      "⛓️"
+     ]
+    }
+   }
+  },
+  {
+   "id": "technology",
+   "vi": "Công nghệ",
+   "en": "Technology",
+   "emoji": "💻",
+   "color": "#2fa3a3",
+   "file": "./data/curriculum/technology.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "💻",
+      "📱",
+      "🌐",
+      "🔑",
+      "🖥️",
+      "💬"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 1,
+     "listening": 0,
+     "preview": [
+      "📟",
+      "📲",
+      "🔄",
+      "💡",
+      "🌀",
+      "👍"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🤖",
+      "🔬",
+      "🗑️",
+      "🔏",
+      "😢",
+      "✨"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🧱",
+      "📹",
+      "🧮",
+      "📰",
+      "🌍",
+      "⚖️"
+     ]
+    }
+   }
+  },
+  {
+   "id": "environment",
+   "vi": "Môi trường",
+   "en": "Environment",
+   "emoji": "🌍",
+   "color": "#4caf7d",
+   "file": "./data/curriculum/environment.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🌤️",
+      "🗑️",
+      "🌳",
+      "🏞️",
+      "🛍️",
+      "🧽"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🏭",
+      "🌡️",
+      "🌊",
+      "🏜️",
+      "🛡️",
+      "🛢️"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 1,
+     "preview": [
+      "🌬️",
+      "🌲",
+      "💨",
+      "🪸",
+      "♻️",
+      "🐘"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🟢",
+      "🌿",
+      "⏪",
+      "🧯",
+      "🐟",
+      "🧾"
+     ]
+    }
+   }
+  },
+  {
+   "id": "health",
+   "vi": "Sức khoẻ",
+   "en": "Health",
+   "emoji": "🩺",
+   "color": "#d44c47",
+   "file": "./data/curriculum/health.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🥦",
+      "🤕",
+      "🧑‍⚕️",
+      "💊",
+      "🏃",
+      "😴"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 1,
+     "listening": 0,
+     "preview": [
+      "🥗",
+      "🍟",
+      "😫",
+      "🩹",
+      "🔍",
+      "💉"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🛋️",
+      "🍔",
+      "📈",
+      "🧠",
+      "⏳",
+      "🧴"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🍚",
+      "🦠",
+      "🚿",
+      "🧘",
+      "🧪",
+      "😷"
+     ]
+    }
+   }
+  },
+  {
+   "id": "travel",
+   "vi": "Du lịch",
+   "en": "Travel & Tourism",
+   "emoji": "✈️",
+   "color": "#f08a3c",
+   "file": "./data/curriculum/travel.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🏖️",
+      "🎫",
+      "🏨",
+      "🛂",
+      "🧳",
+      "🗺️"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 1,
+     "preview": [
+      "📍",
+      "🏠",
+      "🛤️",
+      "🏯",
+      "🗒️",
+      "🌏"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "👥",
+      "🌿",
+      "🌄",
+      "🤗",
+      "🏝️",
+      "🏛️"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🚷",
+      "🏷️",
+      "🏗️",
+      "🍂",
+      "🪷",
+      "🧭"
+     ]
+    }
+   }
+  },
+  {
+   "id": "food",
+   "vi": "Ẩm thực",
+   "en": "Food & Cooking",
+   "emoji": "🍜",
+   "color": "#d9a42b",
+   "file": "./data/curriculum/food.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 1,
+     "listening": 0,
+     "preview": [
+      "🥖",
+      "😋",
+      "📖",
+      "🌶️",
+      "📃",
+      "🍰"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🧺",
+      "🥢",
+      "🥬",
+      "🍛",
+      "🍔",
+      "🏡"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🥫",
+      "🌾",
+      "🥚",
+      "🗑️",
+      "🤤",
+      "🍚"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🌽",
+      "🧬",
+      "🍷",
+      "👅",
+      "🏷️",
+      "🍫"
+     ]
+    }
+   }
+  },
+  {
+   "id": "cities",
+   "vi": "Thành phố và nhà ở",
+   "en": "Cities & Housing",
+   "emoji": "🏙️",
+   "color": "#566c86",
+   "file": "./data/curriculum/cities.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🏢",
+      "🏘️",
+      "📢",
+      "🤫",
+      "🚦",
+      "🌳"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 1,
+     "preview": [
+      "🔑",
+      "🏡",
+      "🧔",
+      "🚇",
+      "🏫",
+      "🏙️"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🏗️",
+      "🏠",
+      "🚙",
+      "🌉",
+      "🏢",
+      "🎆"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🏛️",
+      "🗺️",
+      "👨‍👩‍👧‍👦",
+      "🏪",
+      "🧱",
+      "📐"
+     ]
+    }
+   }
+  },
+  {
+   "id": "media",
+   "vi": "Truyền thông và quảng cáo",
+   "en": "Media & Advertising",
+   "emoji": "📺",
+   "color": "#9065b0",
+   "file": "./data/curriculum/media.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "📰",
+      "🗞️",
+      "📡",
+      "📺",
+      "📢",
+      "🎬"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 1,
+     "listening": 0,
+     "preview": [
+      "🎙️",
+      "🔠",
+      "🌟",
+      "👥",
+      "🤳",
+      "🏷️"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "❌",
+      "💥",
+      "📰",
+      "🚫",
+      "🗣️",
+      "🛒"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🔁",
+      "🎣",
+      "🧮",
+      "⚖️",
+      "🎭",
+      "🌀"
+     ]
+    }
+   }
+  },
+  {
+   "id": "crime",
+   "vi": "Pháp luật và xã hội",
+   "en": "Crime, Law & Society",
+   "emoji": "⚖️",
+   "color": "#4a5568",
+   "file": "./data/curriculum/crime.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "👮",
+      "🦹",
+      "🚲",
+      "📏",
+      "🛡️",
+      "⚠️"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 1,
+     "preview": [
+      "🚔",
+      "🕵️",
+      "⛓️",
+      "💵",
+      "👁️",
+      "👨‍⚖️"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🧑",
+      "📜",
+      "🛑",
+      "🌱",
+      "🧒",
+      "📹"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🔄",
+      "🔒",
+      "💻",
+      "🎭",
+      "🕊️",
+      "🔨"
+     ]
+    }
+   }
+  },
+  {
+   "id": "economy",
+   "vi": "Tiền bạc và mua sắm",
+   "en": "Money & Shopping",
+   "emoji": "💰",
+   "color": "#2f9e8f",
+   "file": "./data/curriculum/economy.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 1,
+     "listening": 0,
+     "preview": [
+      "💵",
+      "🏷️",
+      "👟",
+      "💎",
+      "🏬",
+      "💳"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "📊",
+      "✂️",
+      "🧾",
+      "↩️",
+      "💼",
+      "🏦"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🎈",
+      "⛓️",
+      "💸",
+      "🧑‍🤝‍🧑",
+      "⚡",
+      "👜"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "👛",
+      "🏛️",
+      "🪢",
+      "🏰",
+      "🥄",
+      "👑"
+     ]
+    }
+   }
+  },
+  {
+   "id": "science",
+   "vi": "Khoa học",
+   "en": "Science & Research",
+   "emoji": "🔬",
+   "color": "#3b82c4",
+   "file": "./data/curriculum/science.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🧪",
+      "🧫",
+      "🚀",
+      "🪐",
+      "⭐",
+      "⚙️"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 1,
+     "preview": [
+      "👩‍🔬",
+      "📞",
+      "🏫",
+      "📚",
+      "📊",
+      "🧠"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "💥",
+      "❔",
+      "🛠️",
+      "🧬",
+      "💰",
+      "🤔"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "📐",
+      "👓",
+      "📑",
+      "🔪",
+      "🐑",
+      "🔀"
+     ]
+    }
+   }
+  },
+  {
+   "id": "culture",
+   "vi": "Văn hoá và nghệ thuật",
+   "en": "Culture & the Arts",
+   "emoji": "🎨",
+   "color": "#c2577a",
+   "file": "./data/curriculum/culture.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 1,
+     "listening": 0,
+     "preview": [
+      "🎵",
+      "🎶",
+      "🖼️",
+      "🧧",
+      "🏛️",
+      "💃"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🎎",
+      "🙏",
+      "🖼️",
+      "🎭",
+      "🗿",
+      "📕"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🏯",
+      "🎀",
+      "🏆",
+      "🏺",
+      "🌍",
+      "🔷"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🎐",
+      "🟰",
+      "🫗",
+      "🌀",
+      "👑",
+      "🪶"
+     ]
+    }
+   }
+  },
+  {
+   "id": "sport",
+   "vi": "Thể thao và giải trí",
+   "en": "Sport & Leisure",
+   "emoji": "⚽",
+   "color": "#e0613a",
+   "file": "./data/curriculum/sport.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "⚽",
+      "🏊",
+      "👕",
+      "🎲",
+      "🧶",
+      "👟"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 1,
+     "preview": [
+      "🏆",
+      "📋",
+      "🏃‍♀️",
+      "🏟️",
+      "🥇",
+      "📣"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "👀",
+      "🏃",
+      "🤝",
+      "🙂",
+      "💼",
+      "🏖️"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🧪",
+      "💲",
+      "🌱",
+      "🪨",
+      "🤯",
+      "🪑"
+     ]
+    }
+   }
+  }
+ ]
+}

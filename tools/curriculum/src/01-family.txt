@@ -1,0 +1,71 @@
+# id: family
+# vi: Gia đình và các mối quan hệ
+# en: Family & Relationships
+# emoji: 👨‍👩‍👧
+# color: #e0607e
+@ A2
+v parent | /ˈpeərənt/ | n | bố hoặc mẹ | My parents work in a hospital. | Bố mẹ tôi làm việc ở bệnh viện. | 👪
+v cousin | /ˈkʌzn/ | n | anh chị em họ | My cousin lives in Da Nang. | Anh họ tôi sống ở Đà Nẵng. | 🧒
+v married | /ˈmærid/ | adj | đã kết hôn | My sister got married last year. | Chị tôi đã kết hôn năm ngoái. | 💍
+v grandparent | /ˈɡrænpeərənt/ | n | ông hoặc bà | I visit my grandparents every Sunday. | Tôi thăm ông bà mỗi Chủ nhật. | 👴
+v twin | /twɪn/ | n | anh chị em sinh đôi | Lan and Mai are twins. | Lan và Mai là chị em sinh đôi. | 👯
+v only child | /ˌəʊnli ˈtʃaɪld/ | n | con một | As an only child, I often played alone. | Là con một, tôi hay chơi một mình. | 🧍
+v relative | /ˈrelətɪv/ | n | họ hàng | We have many relatives in the countryside. | Chúng tôi có nhiều họ hàng ở quê. | 👨‍👩‍👦‍👦
+v look like | /lʊk laɪk/ | phr v | trông giống | I look like my father. | Tôi trông giống bố. | 🪞
+c spend time with | dành thời gian với | I spend time with my family at weekends. | Tôi dành thời gian cho gia đình vào cuối tuần. | ⏰
+c have a meal together | ăn cùng nhau | We always have a meal together on Sunday. | Chủ nhật nào chúng tôi cũng ăn cùng nhau. | 🍲
+c a close family | gia đình gắn bó | I come from a close family. | Tôi sinh ra trong một gia đình gắn bó. | 🫂
+c look after | chăm sóc | I look after my little brother after school. | Tôi trông em trai sau giờ học. | 🍼
+c take after | giống (tính cách, ngoại hình người lớn trong nhà) | She takes after her mother. | Cô ấy giống mẹ. | 👩‍👧
+R My big family
+T I live with my parents, my grandmother and my younger brother. My father is a teacher and my mother is a nurse. My grandmother cooks dinner every day, and she makes the best fish soup in the world. On Sundays, my aunt and her two children visit us. My cousins are the same age as me, so we play games together in the afternoon.
+Q Who cooks dinner every day? | The mother ; The grandmother ; The aunt ; The father | 1
+Q What is the writer's mother's job? | Teacher ; Cook ; Nurse ; Doctor | 2
+Q When do the cousins visit? | On Saturdays ; Every day ; On Sundays ; In the evening | 2
+@ B1
+v upbringing | /ˈʌpbrɪŋɪŋ/ | n | sự nuôi dạy | She had a strict upbringing. | Cô ấy được nuôi dạy nghiêm khắc. | 🏡
+v nuclear family | /ˌnjuːkliə ˈfæməli/ | n | gia đình hạt nhân (bố mẹ và con) | The nuclear family is common in cities. | Gia đình hạt nhân phổ biến ở thành phố. | 👨‍👩‍👦
+v extended family | /ɪkˌstendɪd ˈfæməli/ | n | đại gia đình (nhiều thế hệ) | My extended family meets at Tet. | Đại gia đình tôi gặp nhau dịp Tết. | 🏮
+v sibling rivalry | /ˌsɪblɪŋ ˈraɪvlri/ | n | sự ganh đua giữa anh chị em | There was some sibling rivalry between us as kids. | Hồi nhỏ chúng tôi hay ganh đua nhau. | 🥊
+v supportive | /səˈpɔːtɪv/ | adj | luôn ủng hộ, hỗ trợ | My parents are very supportive of my studies. | Bố mẹ rất ủng hộ việc học của tôi. | 🙌
+v argue | /ˈɑːɡjuː/ | v | cãi nhau | Teenagers often argue with their parents. | Tuổi teen hay cãi nhau với bố mẹ. | 🗯️
+v trust | /trʌst/ | n, v | (sự) tin tưởng | Trust is the basis of every relationship. | Niềm tin là nền tảng của mọi mối quan hệ. | 🔐
+v generation gap | /ˌdʒenəˈreɪʃn ɡæp/ | n | khoảng cách thế hệ | The generation gap causes misunderstandings. | Khoảng cách thế hệ gây ra hiểu lầm. | 👵
+c bring up children | nuôi dạy con cái | It is expensive to bring up children in a big city. | Nuôi con ở thành phố lớn rất tốn kém. | 👶
+c get married | kết hôn | People tend to get married later nowadays. | Ngày nay người ta có xu hướng kết hôn muộn hơn. | 💒
+c fall out with | bất hoà, cãi nhau với | He fell out with his brother over money. | Anh ấy bất hoà với em trai vì tiền. | 💔
+c a sense of belonging | cảm giác thuộc về | Family gives children a sense of belonging. | Gia đình cho trẻ cảm giác được thuộc về. | 🏠
+c keep in touch | giữ liên lạc | I keep in touch with my aunt by video call. | Tôi giữ liên lạc với dì qua gọi video. | 📱
+@ B2
+v breadwinner | /ˈbredwɪnə/ | n | trụ cột kinh tế | In many families, both parents are breadwinners. | Ở nhiều gia đình, cả bố lẫn mẹ đều là trụ cột kinh tế. | 💼
+v single-parent family | /ˌsɪŋɡl ˈpeərənt ˈfæməli/ | n | gia đình đơn thân | Single-parent families often face financial pressure. | Gia đình đơn thân thường chịu áp lực tài chính. | 🧑‍🍼
+v role model | /ˈrəʊl mɒdl/ | n | tấm gương | Parents are the first role models for children. | Bố mẹ là tấm gương đầu tiên của con. | ⭐
+v nurture | /ˈnɜːtʃə/ | v | nuôi dưỡng, vun đắp | Schools should nurture children's talents. | Trường học nên nuôi dưỡng tài năng của trẻ. | 🌱
+v discipline | /ˈdɪsəplɪn/ | n, v | kỷ luật, dạy dỗ | Some parents believe in strict discipline. | Một số phụ huynh tin vào kỷ luật nghiêm. | 📏
+v overprotective | /ˌəʊvəprəˈtektɪv/ | adj | bảo bọc quá mức | Overprotective parents may limit a child's independence. | Bố mẹ bảo bọc quá mức có thể hạn chế tính tự lập của con. | 🛡️
+v household chores | /ˌhaʊshəʊld ˈtʃɔːz/ | n | việc nhà | Children should share household chores. | Trẻ nên cùng làm việc nhà. | 🧹
+v dependent | /dɪˈpendənt/ | adj | phụ thuộc | Many young adults remain dependent on their parents. | Nhiều người trẻ vẫn phụ thuộc vào bố mẹ. | 🔗
+c family values | giá trị gia đình | Traditional family values are changing. | Các giá trị gia đình truyền thống đang thay đổi. | 🧭
+c strike a balance between work and family | cân bằng giữa công việc và gia đình | It is hard to strike a balance between work and family. | Thật khó cân bằng giữa công việc và gia đình. | ⚖️
+c pass down traditions | truyền lại truyền thống | Grandparents pass down traditions to the young. | Ông bà truyền lại truyền thống cho con cháu. | 📜
+c a stable home environment | môi trường gia đình ổn định | Children need a stable home environment. | Trẻ cần một môi trường gia đình ổn định. | 🏘️
+c peer pressure | áp lực từ bạn bè đồng trang lứa | Teenagers often give in to peer pressure. | Tuổi teen hay chịu thua áp lực bạn bè. | 👥
+L Living with grandparents
+T Speaker: In my country, it is still common for three generations to live under one roof. I grew up with my grandparents, and I think it gave me a very stable home environment. My grandmother looked after me while my parents were at work, and she passed down many traditions, like how to cook for the Lunar New Year. Of course, there was a generation gap, and we sometimes argued about my clothes or my music. But overall, I believe children benefit from living with older relatives.
+Q How many generations lived in the speaker's home? | Two ; Three ; Four ; One | 1
+Q Who looked after the speaker while the parents worked? | An aunt ; A neighbour ; The grandmother ; A babysitter | 2
+Q What did they sometimes argue about? | Money ; School ; Clothes and music ; Food | 2
+@ C1
+v kinship | /ˈkɪnʃɪp/ | n | quan hệ họ hàng, tình thân | Kinship ties are strong in rural areas. | Quan hệ họ hàng rất bền chặt ở nông thôn. | 🧬
+v filial piety | /ˌfɪliəl ˈpaɪəti/ | n | lòng hiếu thảo | Filial piety is central to Confucian culture. | Lòng hiếu thảo là cốt lõi của văn hoá Nho giáo. | 🙏
+v estranged | /ɪˈstreɪndʒd/ | adj | ghẻ lạnh, không còn qua lại | He has been estranged from his father for years. | Anh ấy đã không qua lại với bố nhiều năm. | 🚪
+v cohabitation | /kəʊˌhæbɪˈteɪʃn/ | n | sống chung (không kết hôn) | Cohabitation before marriage is increasingly accepted. | Sống chung trước hôn nhân ngày càng được chấp nhận. | 🛋️
+v dysfunctional | /dɪsˈfʌŋkʃənl/ | adj | (gia đình) bất ổn, không lành mạnh | A dysfunctional family can affect a child's mental health. | Gia đình bất ổn có thể ảnh hưởng tới sức khoẻ tinh thần của trẻ. | 🌪️
+v ageing population | /ˌeɪdʒɪŋ ˌpɒpjuˈleɪʃn/ | n | dân số già hoá | An ageing population puts pressure on young families. | Dân số già hoá tạo áp lực cho các gia đình trẻ. | 🧓
+v custody | /ˈkʌstədi/ | n | quyền nuôi con | After the divorce, the mother was given custody. | Sau ly hôn, người mẹ được quyền nuôi con. | ⚖️
+v intergenerational | /ˌɪntədʒenəˈreɪʃənl/ | adj | giữa các thế hệ | Intergenerational living has both benefits and drawbacks. | Sống nhiều thế hệ có cả lợi và hại. | 🔄
+c foster a sense of responsibility | bồi đắp tinh thần trách nhiệm | Household chores foster a sense of responsibility. | Việc nhà bồi đắp tinh thần trách nhiệm. | 🌿
+c the breakdown of the traditional family | sự tan rã của gia đình truyền thống | Some blame urbanisation for the breakdown of the traditional family. | Một số người cho rằng đô thị hoá gây ra sự tan rã của gia đình truyền thống. | 🏚️
+c bear the brunt of | gánh chịu phần nặng nhất | Children often bear the brunt of a divorce. | Trẻ con thường gánh chịu nặng nề nhất khi bố mẹ ly hôn. | 🎒
+c have a profound impact on | có ảnh hưởng sâu sắc tới | Early childhood has a profound impact on personality. | Tuổi thơ có ảnh hưởng sâu sắc tới tính cách. | 💫
+c shoulder the burden of caring for | gánh vác việc chăm sóc | Women often shoulder the burden of caring for elderly parents. | Phụ nữ thường gánh vác việc chăm sóc bố mẹ già. | 🏋️

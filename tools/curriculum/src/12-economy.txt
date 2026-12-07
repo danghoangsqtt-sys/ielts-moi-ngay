@@ -1,0 +1,66 @@
+# id: economy
+# vi: Tiền bạc và mua sắm
+# en: Money & Shopping
+# emoji: 💰
+# color: #2f9e8f
+@ A2
+v money | /ˈmʌni/ | n | tiền | I don't have much money. | Tôi không có nhiều tiền. | 💵
+v price | /praɪs/ | n | giá | What's the price of this shirt? | Áo này giá bao nhiêu? | 🏷️
+v cheap | /tʃiːp/ | adj | rẻ | These shoes are cheap. | Đôi giày này rẻ. | 👟
+v expensive | /ɪkˈspensɪv/ | adj | đắt | The phone is too expensive. | Điện thoại đắt quá. | 💎
+v shop | /ʃɒp/ | n, v | cửa hàng; mua sắm | Let's shop at the mall. | Đi mua sắm ở trung tâm thương mại nhé. | 🏬
+v pay | /peɪ/ | v | trả tiền | Can I pay by card? | Tôi trả bằng thẻ được không? | 💳
+v save | /seɪv/ | v | tiết kiệm | I save money for a new laptop. | Tôi tiết kiệm tiền mua laptop mới. | 🐷
+v customer | /ˈkʌstəmə/ | n | khách hàng | The shop has many customers. | Cửa hàng có nhiều khách. | 🧍
+c go shopping | đi mua sắm | We go shopping on Sundays. | Chúng tôi đi mua sắm vào Chủ nhật. | 🛍️
+c pay in cash | trả tiền mặt | Many people still pay in cash. | Nhiều người vẫn trả tiền mặt. | 💴
+c spend money on | tiêu tiền vào | I spend money on books. | Tôi tiêu tiền vào sách. | 📚
+c on sale | đang giảm giá | These jeans are on sale. | Quần jean này đang giảm giá. | 🔖
+c pocket money | tiền tiêu vặt | My parents give me pocket money. | Bố mẹ cho tôi tiền tiêu vặt. | 🪙
+R My first salary
+T Last month Lan got her first salary from a part-time job in a café. She decided to make a plan. First, she put one third of the money in a savings account. Then she gave some money to her parents to thank them. With the rest, she bought a dictionary and a pair of trainers that were on sale. She says it felt great to pay for things with money she earned herself.
+Q Where does Lan work? | In a shop ; In a café ; In a bank ; At a school | 1
+Q How much did she save? | Half ; One third ; All of it ; None | 1
+Q What did she buy? | A phone and a bag ; A dictionary and trainers ; A laptop ; Concert tickets | 1
+@ B1
+v budget | /ˈbʌdʒɪt/ | n | ngân sách | We have a small budget for the trip. | Chúng tôi có ngân sách nhỏ cho chuyến đi. | 📊
+v discount | /ˈdɪskaʊnt/ | n | giảm giá | Students get a ten percent discount. | Sinh viên được giảm mười phần trăm. | ✂️
+v receipt | /rɪˈsiːt/ | n | hoá đơn | Keep the receipt in case you return it. | Giữ hoá đơn phòng khi trả hàng. | 🧾
+v refund | /ˈriːfʌnd/ | n | tiền hoàn lại | I asked for a refund. | Tôi yêu cầu hoàn tiền. | ↩️
+v salary | /ˈsæləri/ | n | lương | Her salary is paid monthly. | Lương của cô ấy trả hàng tháng. | 💼
+v loan | /ləʊn/ | n | khoản vay | He took out a loan to buy a car. | Anh ấy vay tiền mua ô tô. | 🏦
+v bargain | /ˈbɑːɡən/ | n | món hời | This jacket was a real bargain. | Chiếc áo khoác này đúng là món hời. | 🤑
+v afford | /əˈfɔːd/ | v | có đủ tiền | I can't afford a new phone. | Tôi không đủ tiền mua điện thoại mới. | 🤷
+c online shopping | mua sắm trực tuyến | Online shopping is fast and easy. | Mua sắm trực tuyến nhanh và dễ. | 🛒
+c save up for | dành dụm để mua | She is saving up for a holiday. | Cô ấy dành dụm cho kỳ nghỉ. | 🎯
+c a waste of money | phí tiền | That film was a waste of money. | Bộ phim đó thật phí tiền. | 🗑️
+c run out of money | hết tiền | I ran out of money at the end of the month. | Cuối tháng tôi hết tiền. | 🫙
+c shop around | so sánh giá nhiều nơi | It's wise to shop around before buying. | Nên so sánh giá trước khi mua. | 🔎
+@ B2
+v inflation | /ɪnˈfleɪʃn/ | n | lạm phát | Inflation makes food more expensive. | Lạm phát làm đồ ăn đắt hơn. | 🎈
+v debt | /det/ | n | nợ | Many students are in debt. | Nhiều sinh viên đang mắc nợ. | ⛓️
+v income | /ˈɪnkʌm/ | n | thu nhập | Income inequality is growing. | Bất bình đẳng thu nhập ngày càng tăng. | 💸
+v consumer | /kənˈsjuːmə/ | n | người tiêu dùng | Consumers want cheaper products. | Người tiêu dùng muốn sản phẩm rẻ hơn. | 🧑‍🤝‍🧑
+v impulse buying | /ˈɪmpʌls ˌbaɪɪŋ/ | n | mua sắm bốc đồng | Impulse buying is common online. | Mua sắm bốc đồng phổ biến trên mạng. | ⚡
+v materialistic | /məˌtɪəriəˈlɪstɪk/ | adj | thực dụng, trọng vật chất | Society is becoming more materialistic. | Xã hội ngày càng trọng vật chất. | 👜
+v recession | /rɪˈseʃn/ | n | suy thoái kinh tế | Many people lost jobs in the recession. | Nhiều người mất việc trong suy thoái. | 📉
+v investment | /ɪnˈvestmənt/ | n | sự đầu tư | Education is a good investment. | Giáo dục là khoản đầu tư tốt. | 🌱
+c live beyond your means | tiêu xài quá khả năng | Credit cards make people live beyond their means. | Thẻ tín dụng khiến người ta tiêu quá khả năng. | 🎢
+c a cashless society | xã hội không tiền mặt | We are moving towards a cashless society. | Chúng ta đang tiến tới xã hội không tiền mặt. | 📲
+c cost an arm and a leg | đắt cắt cổ | That car cost an arm and a leg. | Chiếc xe đó đắt cắt cổ. | 🦵
+c make ends meet | xoay xở đủ sống | Many families struggle to make ends meet. | Nhiều gia đình chật vật xoay xở. | 🔗
+c value for money | đáng đồng tiền | This phone is good value for money. | Điện thoại này đáng đồng tiền. | 👍
+@ C1
+v disposable income | /dɪˌspəʊzəbl ˈɪnkʌm/ | n | thu nhập khả dụng | Young people have little disposable income. | Người trẻ có ít thu nhập khả dụng. | 👛
+v fiscal | /ˈfɪskl/ | adj | (thuộc) tài khoá | The government announced new fiscal policies. | Chính phủ công bố chính sách tài khoá mới. | 🏛️
+v austerity | /ɒˈsterəti/ | n | thắt lưng buộc bụng | Austerity measures cut public spending. | Biện pháp thắt lưng buộc bụng cắt giảm chi tiêu công. | 🪢
+v affluent | /ˈæfluənt/ | adj | giàu có | Affluent families spend more on education. | Gia đình giàu có chi nhiều hơn cho giáo dục. | 🏰
+v frugal | /ˈfruːɡl/ | adj | tằn tiện | My grandparents lived a frugal life. | Ông bà tôi sống tằn tiện. | 🥄
+v monopoly | /məˈnɒpəli/ | n | độc quyền | One company has a monopoly on the market. | Một công ty độc quyền thị trường. | 👑
+v globalisation | /ˌɡləʊbəlaɪˈzeɪʃn/ | n | toàn cầu hoá | Globalisation creates winners and losers. | Toàn cầu hoá tạo ra kẻ thắng người thua. | 🌐
+v conspicuous consumption | /kənˌspɪkjuəs kənˈsʌmpʃn/ | n | tiêu dùng phô trương | Luxury cars are a form of conspicuous consumption. | Xe sang là một dạng tiêu dùng phô trương. | 💍
+c the gap between rich and poor | khoảng cách giàu nghèo | The gap between rich and poor is widening. | Khoảng cách giàu nghèo đang nới rộng. | ↔️
+c stimulate economic growth | kích thích tăng trưởng kinh tế | Tax cuts can stimulate economic growth. | Giảm thuế có thể kích thích tăng trưởng. | 🚀
+c fuel consumer spending | thúc đẩy chi tiêu tiêu dùng | Low interest rates fuel consumer spending. | Lãi suất thấp thúc đẩy chi tiêu. | ⛽
+c a throwaway culture | văn hoá dùng một lần rồi vứt | Fast fashion creates a throwaway culture. | Thời trang nhanh tạo ra văn hoá dùng rồi vứt. | 🚮
+c financial literacy | hiểu biết tài chính | Schools should teach financial literacy. | Trường học nên dạy hiểu biết tài chính. | 🧠

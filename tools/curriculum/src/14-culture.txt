@@ -1,0 +1,66 @@
+# id: culture
+# vi: Văn hoá và nghệ thuật
+# en: Culture & the Arts
+# emoji: 🎨
+# color: #c2577a
+@ A2
+v music | /ˈmjuːzɪk/ | n | âm nhạc | I listen to music every day. | Tôi nghe nhạc mỗi ngày. | 🎵
+v song | /sɒŋ/ | n | bài hát | This is a beautiful song. | Đây là bài hát hay. | 🎶
+v painting | /ˈpeɪntɪŋ/ | n | bức tranh | There is a painting on the wall. | Có bức tranh trên tường. | 🖼️
+v festival | /ˈfestɪvl/ | n | lễ hội | Tet is the biggest festival in Vietnam. | Tết là lễ hội lớn nhất Việt Nam. | 🧧
+v museum | /mjuˈziːəm/ | n | bảo tàng | We visited the history museum. | Chúng tôi thăm bảo tàng lịch sử. | 🏛️
+v dance | /dɑːns/ | n, v | (điệu) nhảy | She loves to dance. | Cô ấy thích nhảy. | 💃
+v concert | /ˈkɒnsət/ | n | buổi hoà nhạc | We went to a rock concert. | Chúng tôi đi xem hoà nhạc rock. | 🎸
+v artist | /ˈɑːtɪst/ | n | nghệ sĩ, hoạ sĩ | My uncle is an artist. | Chú tôi là hoạ sĩ. | 🧑‍🎨
+c play the guitar | chơi đàn ghi-ta | He plays the guitar well. | Anh ấy chơi ghi-ta giỏi. | 🎸
+c draw a picture | vẽ tranh | The child drew a picture of a cat. | Đứa trẻ vẽ con mèo. | ✏️
+c sing a song | hát một bài | Let's sing a song together. | Cùng hát một bài nào. | 🎤
+c celebrate a festival | đón lễ hội | We celebrate the Mid-Autumn Festival. | Chúng tôi đón Tết Trung thu. | 🏮
+c go to the cinema | đi xem phim rạp | Let's go to the cinema tonight. | Tối nay đi xem phim nhé. | 🍿
+R The Mid-Autumn Festival
+T The Mid-Autumn Festival happens on the fifteenth day of the eighth lunar month, when the moon is at its brightest. In Vietnam it is a festival for children. In the evening, children carry colourful lanterns, often shaped like stars or fish, and walk around their neighbourhood. Families eat mooncakes, which are round cakes filled with beans, nuts or egg yolk. In many places there are also lion dances, with loud drums in the streets.
+Q Who is the festival mainly for in Vietnam? | Old people ; Children ; Tourists ; Farmers | 1
+Q What shapes are lanterns often made in? | Stars or fish ; Cars or houses ; Hearts ; Flowers only | 0
+Q What are mooncakes? | Square sweets ; Round cakes with fillings ; Fried noodles ; Rice soup | 1
+@ B1
+v tradition | /trəˈdɪʃn/ | n | truyền thống | Giving lucky money is a Tet tradition. | Lì xì là truyền thống ngày Tết. | 🎎
+v custom | /ˈkʌstəm/ | n | phong tục | It is a custom to visit relatives at Tet. | Phong tục là thăm họ hàng dịp Tết. | 🙏
+v exhibition | /ˌeksɪˈbɪʃn/ | n | triển lãm | There is a photo exhibition in town. | Có triển lãm ảnh trong thành phố. | 🖼️
+v performance | /pəˈfɔːməns/ | n | buổi biểu diễn | The performance was amazing. | Buổi biểu diễn thật tuyệt. | 🎭
+v sculpture | /ˈskʌlptʃə/ | n | tác phẩm điêu khắc | The garden has many sculptures. | Khu vườn có nhiều tượng điêu khắc. | 🗿
+v novel | /ˈnɒvl/ | n | tiểu thuyết | I'm reading a novel by a Vietnamese writer. | Tôi đang đọc tiểu thuyết của nhà văn Việt. | 📕
+v creative | /kriˈeɪtɪv/ | adj | sáng tạo | Children are very creative. | Trẻ em rất sáng tạo. | 🌈
+v costume | /ˈkɒstjuːm/ | n | trang phục (biểu diễn, truyền thống) | The ao dai is a traditional costume. | Áo dài là trang phục truyền thống. | 👘
+c a work of art | một tác phẩm nghệ thuật | This painting is a real work of art. | Bức tranh này là tác phẩm nghệ thuật thực sự. | 🖌️
+c traditional music | âm nhạc truyền thống | I enjoy traditional music like ca tru. | Tôi thích nhạc truyền thống như ca trù. | 🪕
+c live music | nhạc sống | The café has live music on Fridays. | Quán cà phê có nhạc sống tối thứ Sáu. | 🎷
+c pass down traditions | truyền lại truyền thống | Grandparents pass down traditions to children. | Ông bà truyền lại truyền thống cho con cháu. | 👴
+c cultural identity | bản sắc văn hoá | Language is part of cultural identity. | Ngôn ngữ là một phần bản sắc văn hoá. | 🪪
+@ B2
+v heritage | /ˈherɪtɪdʒ/ | n | di sản | We must protect our cultural heritage. | Ta phải bảo vệ di sản văn hoá. | 🏯
+v aesthetic | /iːsˈθetɪk/ | adj | (thuộc) thẩm mỹ | The building has great aesthetic value. | Toà nhà có giá trị thẩm mỹ cao. | 🎀
+v masterpiece | /ˈmɑːstəpiːs/ | n | kiệt tác | The Tale of Kieu is a masterpiece. | Truyện Kiều là một kiệt tác. | 🏆
+v craftsmanship | /ˈkrɑːftsmənʃɪp/ | n | tay nghề thủ công | The vase shows fine craftsmanship. | Chiếc bình cho thấy tay nghề tinh xảo. | 🏺
+v diversity | /daɪˈvɜːsəti/ | n | sự đa dạng | Vietnam has great cultural diversity. | Việt Nam rất đa dạng văn hoá. | 🌍
+v contemporary | /kənˈtemprəri/ | adj | đương đại | I prefer contemporary art. | Tôi thích nghệ thuật đương đại. | 🔷
+v preserve | /prɪˈzɜːv/ | v | bảo tồn | We should preserve old buildings. | Ta nên bảo tồn công trình cổ. | 🫙
+v subsidy | /ˈsʌbsədi/ | n | trợ cấp | Theatres depend on government subsidies. | Nhà hát phụ thuộc trợ cấp nhà nước. | 💶
+c a sense of belonging | cảm giác thuộc về | Festivals give people a sense of belonging. | Lễ hội cho người ta cảm giác thuộc về. | 🏡
+c cultural exchange | giao lưu văn hoá | Student programmes promote cultural exchange. | Chương trình sinh viên thúc đẩy giao lưu văn hoá. | 🔄
+c die out | mai một | Some traditional crafts are dying out. | Một số nghề thủ công đang mai một. | 🕯️
+c the performing arts | nghệ thuật biểu diễn | The performing arts include music and theatre. | Nghệ thuật biểu diễn gồm nhạc và kịch. | 🎻
+c appreciate art | thưởng thức nghệ thuật | Museums help children appreciate art. | Bảo tàng giúp trẻ thưởng thức nghệ thuật. | 😌
+@ C1
+v intangible | /ɪnˈtændʒəbl/ | adj | phi vật thể | Quan ho singing is intangible cultural heritage. | Quan họ là di sản văn hoá phi vật thể. | 🎐
+v homogenisation | /həˌmɒdʒənaɪˈzeɪʃn/ | n | sự đồng nhất hoá | Globalisation leads to the homogenisation of culture. | Toàn cầu hoá dẫn tới đồng nhất hoá văn hoá. | 🟰
+v assimilation | /əˌsɪməˈleɪʃn/ | n | sự đồng hoá | Assimilation can erase minority languages. | Đồng hoá có thể xoá sổ ngôn ngữ thiểu số. | 🫗
+v avant-garde | /ˌævɒ̃ ˈɡɑːd/ | adj | tiên phong | The gallery shows avant-garde works. | Phòng tranh trưng bày tác phẩm tiên phong. | 🌀
+v patronage | /ˈpætrənɪdʒ/ | n | sự bảo trợ | Artists once relied on royal patronage. | Nghệ sĩ từng dựa vào sự bảo trợ của hoàng gia. | 👑
+v indigenous | /ɪnˈdɪdʒənəs/ | adj | bản địa | Indigenous cultures face many threats. | Văn hoá bản địa đối mặt nhiều nguy cơ. | 🪶
+v provocative | /prəˈvɒkətɪv/ | adj | khiêu khích, gây tranh luận | The film is deliberately provocative. | Bộ phim cố tình gây tranh luận. | 🔥
+v cultural appropriation | /ˈkʌltʃərəl əˌprəʊpriˈeɪʃn/ | n | chiếm dụng văn hoá | Designers are accused of cultural appropriation. | Nhà thiết kế bị cáo buộc chiếm dụng văn hoá. | ⚠️
+c safeguard cultural heritage | gìn giữ di sản văn hoá | UNESCO helps safeguard cultural heritage. | UNESCO giúp gìn giữ di sản văn hoá. | 🛡️
+c a melting pot of cultures | nơi giao thoa các nền văn hoá | Saigon is a melting pot of cultures. | Sài Gòn là nơi giao thoa văn hoá. | 🍲
+c enrich people's lives | làm phong phú đời sống | The arts enrich people's lives. | Nghệ thuật làm phong phú đời sống. | 🌸
+c a cultural landmark | biểu tượng văn hoá | The Opera House is a cultural landmark. | Nhà hát Lớn là biểu tượng văn hoá. | 📍
+c public funding for the arts | ngân sách công cho nghệ thuật | Public funding for the arts is often cut first. | Ngân sách công cho nghệ thuật thường bị cắt trước. | 🏛️

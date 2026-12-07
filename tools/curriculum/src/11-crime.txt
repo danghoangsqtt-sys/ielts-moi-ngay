@@ -1,0 +1,66 @@
+# id: crime
+# vi: Pháp luật và xã hội
+# en: Crime, Law & Society
+# emoji: ⚖️
+# color: #4a5568
+@ A2
+v police | /pəˈliːs/ | n | cảnh sát | Call the police! | Gọi cảnh sát đi! | 👮
+v thief | /θiːf/ | n | kẻ trộm | A thief took my bag. | Kẻ trộm lấy túi của tôi. | 🦹
+v steal | /stiːl/ | v | ăn trộm | Someone stole my bike. | Ai đó trộm xe đạp của tôi. | 🚲
+v rule | /ruːl/ | n | quy định | Follow the school rules. | Hãy tuân theo nội quy trường. | 📏
+v safe | /seɪf/ | adj | an toàn | This area is very safe. | Khu này rất an toàn. | 🛡️
+v danger | /ˈdeɪndʒə/ | n | nguy hiểm | There is danger on the roads. | Trên đường có nhiều nguy hiểm. | ⚠️
+v help | /help/ | n, v | (sự) giúp đỡ | He shouted for help. | Anh ấy kêu cứu. | 🆘
+v wrong | /rɒŋ/ | adj | sai trái | Stealing is wrong. | Ăn trộm là sai trái. | 🙅
+c break the rules | phạm quy | He broke the rules and was punished. | Cậu ấy phạm quy và bị phạt. | 💔
+c call the police | gọi cảnh sát | We called the police after the accident. | Chúng tôi gọi cảnh sát sau tai nạn. | ☎️
+c tell the truth | nói sự thật | Always tell the truth. | Luôn nói sự thật. | 🤞
+c tell a lie | nói dối | He told a lie to his teacher. | Cậu ấy nói dối giáo viên. | 🤥
+c lock the door | khoá cửa | Lock the door when you go out. | Khoá cửa khi ra ngoài. | 🔐
+@ B1
+v crime | /kraɪm/ | n | tội phạm, tội ác | Crime is falling in the city. | Tội phạm đang giảm ở thành phố. | 🚔
+v criminal | /ˈkrɪmɪnl/ | n | kẻ phạm tội | The criminal was caught. | Kẻ phạm tội đã bị bắt. | 🕵️
+v prison | /ˈprɪzn/ | n | nhà tù | He spent five years in prison. | Anh ta ngồi tù năm năm. | ⛓️
+v fine | /faɪn/ | n, v | tiền phạt; phạt tiền | I got a fine for parking. | Tôi bị phạt vì đỗ xe. | 💵
+v witness | /ˈwɪtnəs/ | n | nhân chứng | The witness saw the robbery. | Nhân chứng thấy vụ cướp. | 👁️
+v judge | /dʒʌdʒ/ | n | thẩm phán | The judge gave him a fine. | Thẩm phán phạt tiền anh ta. | 👨‍⚖️
+v arrest | /əˈrest/ | v | bắt giữ | Police arrested two men. | Cảnh sát bắt hai người. | 🚓
+v robbery | /ˈrɒbəri/ | n | vụ cướp | There was a robbery at the bank. | Có vụ cướp ở ngân hàng. | 🏦
+c commit a crime | phạm tội | Young people who commit crimes need support. | Thanh niên phạm tội cần được hỗ trợ. | 📛
+c break the law | phạm pháp | Driving without a licence is breaking the law. | Lái xe không bằng là phạm pháp. | 🚫
+c go to prison | vào tù | He went to prison for theft. | Anh ta vào tù vì trộm cắp. | 🏢
+c pay a fine | nộp phạt | She had to pay a fine. | Cô ấy phải nộp phạt. | 🧾
+c a victim of crime | nạn nhân tội phạm | Victims of crime need help. | Nạn nhân tội phạm cần giúp đỡ. | 💔
+L A report at the police station
+T Officer: Good afternoon. How can I help? Woman: My phone was stolen on the bus this morning, at about eight thirty. Officer: Did you see the thief? Woman: Not clearly. He was tall and he was wearing a black jacket. Officer: Did anyone else see it? Woman: Yes, the bus driver did. Officer: All right. Please fill in this form, and we will check the cameras on the bus.
+Q What was stolen? | A bag ; A phone ; A wallet ; A jacket | 1
+Q What was the thief wearing? | A red hat ; A black jacket ; A uniform ; A blue shirt | 1
+Q What will the police check? | The bus cameras ; The driver's phone ; The woman's house ; The station | 0
+@ B2
+v offender | /əˈfendə/ | n | người phạm tội | Young offenders should get education. | Người phạm tội trẻ nên được giáo dục. | 🧑
+v sentence | /ˈsentəns/ | n, v | bản án; tuyên án | He received a three-year sentence. | Anh ta nhận bản án ba năm. | 📜
+v deterrent | /dɪˈterənt/ | n | biện pháp răn đe | Prison is a deterrent to crime. | Nhà tù là biện pháp răn đe tội phạm. | 🛑
+v rehabilitation | /ˌriːəˌbɪlɪˈteɪʃn/ | n | sự cải tạo | Rehabilitation helps prisoners return to society. | Cải tạo giúp tù nhân tái hoà nhập. | 🌱
+v juvenile | /ˈdʒuːvənaɪl/ | adj | (thuộc) vị thành niên | Juvenile crime is rising. | Tội phạm vị thành niên đang tăng. | 🧒
+v surveillance | /səˈveɪləns/ | n | sự giám sát | CCTV surveillance reduces crime. | Giám sát bằng camera giảm tội phạm. | 📹
+v vandalism | /ˈvændəlɪzəm/ | n | hành vi phá hoại | Vandalism costs the city a lot. | Phá hoại khiến thành phố tốn kém. | 🖌️
+v legislation | /ˌledʒɪsˈleɪʃn/ | n | luật pháp, pháp chế | New legislation bans phone use while driving. | Luật mới cấm dùng điện thoại khi lái xe. | 📘
+c serve a sentence | thụ án | He is serving a sentence for fraud. | Anh ta đang thụ án vì lừa đảo. | ⏳
+c a petty crime | tội nhẹ | Shoplifting is a petty crime. | Ăn cắp vặt là tội nhẹ. | 🍬
+c reoffend after release | tái phạm sau khi ra tù | Many prisoners reoffend after release. | Nhiều tù nhân tái phạm sau khi ra tù. | 🔁
+c community service | lao động công ích | He was given community service. | Anh ta bị phạt lao động công ích. | 🧹
+c law-abiding citizens | công dân tuân thủ pháp luật | Most people are law-abiding citizens. | Hầu hết mọi người là công dân tuân thủ luật. | 🙋
+@ C1
+v recidivism | /rɪˈsɪdɪvɪzəm/ | n | sự tái phạm | Education reduces recidivism. | Giáo dục làm giảm tái phạm. | 🔄
+v incarceration | /ɪnˌkɑːsəˈreɪʃn/ | n | sự giam giữ | Mass incarceration is expensive. | Giam giữ hàng loạt rất tốn kém. | 🔒
+v cybercrime | /ˈsaɪbəkraɪm/ | n | tội phạm mạng | Cybercrime is a global threat. | Tội phạm mạng là mối đe doạ toàn cầu. | 💻
+v fraud | /frɔːd/ | n | sự lừa đảo | Online fraud is increasing. | Lừa đảo trực tuyến đang tăng. | 🎭
+v leniency | /ˈliːniənsi/ | n | sự khoan hồng | Critics accuse judges of leniency. | Người phê bình cho rằng thẩm phán quá khoan hồng. | 🕊️
+v punitive | /ˈpjuːnətɪv/ | adj | mang tính trừng phạt | Punitive measures don't solve the root problem. | Biện pháp trừng phạt không giải quyết gốc rễ. | 🔨
+v corruption | /kəˈrʌpʃn/ | n | tham nhũng | Corruption undermines public trust. | Tham nhũng làm xói mòn niềm tin công chúng. | 💰
+v capital punishment | /ˌkæpɪtl ˈpʌnɪʃmənt/ | n | án tử hình | Capital punishment is a controversial issue. | Án tử hình là vấn đề gây tranh cãi. | ⚰️
+c a custodial sentence | án tù giam | First-time offenders rarely get a custodial sentence. | Người phạm lần đầu hiếm khi bị án tù giam. | 🏛️
+c tackle the root causes of crime | giải quyết gốc rễ tội phạm | We must tackle the root causes of crime such as poverty. | Phải giải quyết gốc rễ tội phạm như nghèo đói. | 🌳
+c reintegrate into society | tái hoà nhập xã hội | Ex-prisoners struggle to reintegrate into society. | Người mãn hạn tù khó tái hoà nhập. | 🤝
+c act as a deterrent | có tác dụng răn đe | Harsh penalties may act as a deterrent. | Hình phạt nặng có thể có tác dụng răn đe. | 🚧
+c the rule of law | nhà nước pháp quyền | The rule of law applies to everyone. | Pháp quyền áp dụng với mọi người. | 🏛️

@@ -4,7 +4,7 @@
 /* ---------------- Tiện ích ---------------- */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const APP_VERSION = '1.7.1'; // tăng cùng VERSION trong sw.js
+const APP_VERSION = '1.8.0'; // tăng cùng VERSION trong sw.js
 const DAY = 864e5;
 const pad = (n) => String(n).padStart(2, '0');
 const dstr = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
@@ -152,6 +152,8 @@ function speak(text, rate) {
     const u = new SpeechSynthesisUtterance(part); u.lang = v?.lang || S.accent; if (v) u.voice = v; u.rate = rate || S.rate; speechSynthesis.speak(u);
   }
 }
+// Hình minh hoạ: emoji, hoặc đường dẫn ảnh (./img/...) nếu sau này thêm ảnh thật
+const pic = (img, cls = 'pic') => !img ? '' : /[/.]/.test(img) ? `<img class="${cls}" src="${esc(img)}" alt="" loading="lazy">` : `<span class="${cls}" aria-hidden="true">${esc(img)}</span>`;
 const spk = (text) => `<button class="spk" data-say="${esc(text)}" aria-label="Nghe"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>`;
 
 /* ---------------- Nhập dữ liệu ---------------- */
@@ -170,8 +172,8 @@ async function importLesson(obj) {
   };
   for (const L of lessons) {
     const lesson = String(L.lesson || L.title || 'Bài ' + dstr()).trim();
-    for (const v of L.vocab || L.vocabulary || []) addCard({ type: 'vocab', lesson, front: v.word || v.term || v.front, back: v.meaning || v.vi || v.back, ipa: v.ipa || '', pos: v.pos || '', example: v.example || '', exampleVi: v.example_vi || v.exampleVi || '', note: v.note || '' });
-    for (const v of L.collocations || L.collocation || []) addCard({ type: 'colloc', lesson, front: v.phrase || v.collocation || v.front, back: v.meaning || v.vi || v.back, example: v.example || '', exampleVi: v.example_vi || v.exampleVi || '', note: v.note || '' });
+    for (const v of L.vocab || L.vocabulary || []) addCard({ type: 'vocab', lesson, front: v.word || v.term || v.front, back: v.meaning || v.vi || v.back, ipa: v.ipa || '', pos: v.pos || '', example: v.example || '', exampleVi: v.example_vi || v.exampleVi || '', note: v.note || '', img: v.img || '' });
+    for (const v of L.collocations || L.collocation || []) addCard({ type: 'colloc', lesson, front: v.phrase || v.collocation || v.front, back: v.meaning || v.vi || v.back, example: v.example || '', exampleVi: v.example_vi || v.exampleVi || '', note: v.note || '', img: v.img || '' });
     for (const g of L.grammar || []) {
       const gid = 'grammar|' + norm(lesson + ' ' + g.title);
       texts.push({ id: gid, kind: 'grammar', lesson, title: g.title, text: g.rule || g.explain || '', examples: g.examples || [] });
@@ -282,7 +284,7 @@ const PAGE_SUB = { review: 'Ôn đúng lúc sắp quên, nhớ lâu hơn.', game
 function go(tab, sub = null, subTitle = '') { window.speechSynthesis?.cancel(); if (tab !== 'review') session = null; state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
 document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => go(b.dataset.tab));
 $('#settingsBtn').onclick = () => go('more');
-$('#backBtn').onclick = () => { if (state.sub === 'test' && test && !test.done && !confirm('Thoát bài kiểm tra? Bài đang làm sẽ không được tính.')) return; if (state.sub === 'test') test = null; go(state.tab); };
+$('#backBtn').onclick = () => { if (state.sub === 'test' && test && !test.done && !confirm('Thoát bài kiểm tra? Bài đang làm sẽ không được tính.')) return; if (state.sub === 'test') test = null; if (state.sub?.startsWith('cur:')) return go('library', 'cur', 'Lộ trình chủ đề'); go(state.tab); };
 document.addEventListener('click', (e) => { const s = e.target.closest('[data-say]'); if (s) { e.stopPropagation(); speak(s.dataset.say); } }, true);
 addEventListener('scroll', () => $('.top').classList.toggle('scrolled', scrollY > 40), { passive: true });
 
@@ -458,7 +460,7 @@ async function viewReview(el) {
   const reverse = c.type !== 'grammar' && c.seen && c.state === 'review' && rungOf(c) % 2 === 1;
   const q = reverse ? c.back : c.front; const a = reverse ? c.front : c.back;
   const pct = Math.round((session.done / Math.max(1, session.total)) * 100);
-  const back = `<div class="back" style="${reverse ? 'font-size:1.5rem;font-weight:700' : ''}">${esc(a)} ${reverse ? spk(c.front) : ''}</div>
+  const back = `${pic(c.img, 'pic big')}<div class="back" style="${reverse ? 'font-size:1.5rem;font-weight:700' : ''}">${esc(a)} ${reverse ? spk(c.front) : ''}</div>
     ${c.ipa || c.pos ? `<div class="muted small">${esc(c.ipa)} ${c.pos ? '· ' + esc(c.pos) : ''}</div>` : ''}
     ${c.example ? `<div class="ex">${esc(c.example)} ${spk(c.example)}</div>` : ''}${c.exampleVi ? `<div class="muted small">${esc(c.exampleVi)}</div>` : ''}
     ${c.explain ? `<div class="explain">${esc(c.explain)}</div>` : ''}${c.type === 'grammar' && c.note ? `<div class="muted small" style="margin-top:6px">Chủ điểm: ${esc(c.note)}</div>` : ''}`;
@@ -1948,6 +1950,8 @@ async function viewWrite(el) {
 
 /* ---------------- Kho bài ---------------- */
 async function viewLibrary(el) {
+  if (state.sub === 'cur') return viewCurriculum(el);
+  if (state.sub?.startsWith('cur:')) return viewTopic(el, state.sub.slice(4));
   const cards = await all('cards'); const texts = await all('texts');
   const f = state.libFilter || 'vocab'; const qv = state.libQuery || '';
   const lessons = [...new Set([...cards.map((c) => c.lesson), ...texts.map((t) => t.lesson)])];
@@ -1962,25 +1966,78 @@ async function viewLibrary(el) {
     body = lessons.map((l) => `<div class="item row"><div class="grow"><b>${esc(l)}</b><div class="muted small">${cards.filter((c) => c.lesson === l).length} thẻ · ${texts.filter((t) => t.lesson === l && t.kind !== 'grammar').length} bài nghe/đọc</div></div><button class="btn danger" data-del="${esc(l)}">Xoá</button></div>`).join('');
   } else {
     const cs = cards.filter((c) => (f === 'hard' ? c.hard : c.type === f) && match(c.front + ' ' + c.back)).sort((a, b) => a.front.localeCompare(b.front));
-    body = cs.map((c) => `<details class="item"><summary class="row" style="flex-wrap:nowrap"><span class="grow"><span style="font-weight:600">${c.hard ? '⭐ ' : ''}${esc(c.front)}</span> <span class="muted">${esc(c.back)}</span></span>${meter(c)}</summary>
+    body = cs.map((c) => `<details class="item"><summary class="row" style="flex-wrap:nowrap">${pic(c.img, 'pic')}<span class="grow"><span style="font-weight:600">${c.hard ? '⭐ ' : ''}${esc(c.front)}</span> <span class="muted">${esc(c.back)}</span></span>${meter(c)}</summary>
       <div class="small" style="margin-top:6px">${spk(c.front)} ${esc(c.ipa)} ${c.pos ? '· ' + esc(c.pos) : ''}</div>
       ${c.example ? `<div class="ex small">${esc(c.example)}</div>` : ''}${c.exampleVi ? `<div class="muted small">${esc(c.exampleVi)}</div>` : ''}
       <div class="muted small" style="margin-top:4px"><span class="tag">${esc(c.lesson)}</span> ${c.seen ? `ôn lại sau ${Math.max(0, Math.ceil((c.due - Date.now()) / DAY))} ngày` : 'chưa học'}${c.lapses ? ` · quên ${c.lapses} lần` : ''}</div>
       <button class="btn" style="margin-top:8px;min-height:32px;padding:4px 10px;font-size:.85rem" data-star="${esc(c.id)}">${c.hard ? '☆ Bỏ đánh dấu từ khó' : '⭐ Đánh dấu từ khó'}</button></details>`).join('');
   }
-  el.innerHTML = `<div class="chips">${[['vocab', 'Từ vựng'], ['colloc', 'Collocation'], ['grammar', 'Ngữ pháp'], ['hard', '⭐ Từ khó'], ['lessons', 'Các bài']].map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
+  el.innerHTML = `<button class="curbanner" id="cur"><span class="cb-em">🗺️</span><span class="grow"><b>Lộ trình chủ đề IELTS</b><span class="small">15 chủ đề · A2 → C1 · từ vựng, collocation có hình minh hoạ</span></span><span class="cb-go">›</span></button>
+  <div class="chips">${[['vocab', 'Từ vựng'], ['colloc', 'Collocation'], ['grammar', 'Ngữ pháp'], ['hard', '⭐ Từ khó'], ['lessons', 'Các bài']].map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
   ${f !== 'lessons' ? `<input type="search" id="q" placeholder="Tìm…" value="${esc(qv)}" style="margin-bottom:6px">` : ''}
   <div class="list">${body || '<p class="muted">Chưa có mục nào.</p>'}</div>
   <button class="btn block" id="add">＋ Thêm bài học</button>`;
   el.querySelectorAll('[data-f]').forEach((b) => b.onclick = () => { state.libFilter = b.dataset.f; viewLibrary(el); });
   $('#q') && ($('#q').oninput = (e) => { state.libQuery = e.target.value; clearTimeout(viewLibrary._t); viewLibrary._t = setTimeout(async () => { await viewLibrary(el); const i = $('#q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250); });
   $('#add').onclick = () => go('more');
+  $('#cur').onclick = () => go('library', 'cur', 'Lộ trình chủ đề');
   el.querySelectorAll('[data-star]').forEach((b) => b.onclick = async () => { await toggleHard(b.dataset.star); viewLibrary(el); });
   el.querySelectorAll('[data-del]').forEach((b) => b.onclick = async () => {
     const l = b.dataset.del; if (!confirm(`Xoá bài "${l}" cùng toàn bộ thẻ và tiến độ của bài này?`)) return;
     await delMany('cards', cards.filter((c) => c.lesson === l).map((c) => c.id)); await delMany('texts', texts.filter((t) => t.lesson === l).map((t) => t.id));
     toast('Đã xoá'); viewLibrary(el);
   });
+}
+
+/* ---------------- Lộ trình chủ đề (data/curriculum, tạo bởi tools/curriculum/build.mjs) ---------------- */
+let CUR = null; const curFiles = {};
+async function curIndex() { if (!CUR) { const r = await fetch('./data/curriculum/index.json'); if (!r.ok) throw new Error(r.status); CUR = await r.json(); } return CUR; }
+async function curTopic(t) { if (!curFiles[t.id]) { const r = await fetch(t.file); if (!r.ok) throw new Error(r.status); curFiles[t.id] = await r.json(); } return curFiles[t.id]; }
+const curSuggest = (idx) => Object.keys(idx.levels).find((k) => (RANK.tier || 0) <= idx.levels[k].ranks[1]) || 'C1';
+const curFail = (el) => { el.innerHTML = '<div class="callout yellow"><div class="ci">📡</div><div class="grow small">Chưa tải được lộ trình. Kiểm tra kết nối mạng rồi mở lại; lần sau app sẽ dùng được khi không có mạng.</div></div>'; };
+const lvTabs = (idx, lv, sug) => `<div class="lvtabs">${Object.entries(idx.levels).map(([k, v]) => `<button class="lvtab ${k === lv ? 'on' : ''}" data-lv="${k}"><b>${k}</b><small>Band ${v.band}</small>${k === sug ? '<i>hợp với bạn</i>' : ''}</button>`).join('')}</div>`;
+async function viewCurriculum(el) {
+  let idx; try { idx = await curIndex(); } catch { return curFail(el); }
+  const sug = curSuggest(idx); const lv = state.curLv || sug; const L = idx.levels[lv];
+  const cnt = {}; for (const c of await all('cards')) cnt[c.lesson] = (cnt[c.lesson] || 0) + 1;
+  const total = idx.topics.reduce((n, t) => n + t.levels[lv].vocab + t.levels[lv].colloc, 0);
+  el.innerHTML = `<div class="callout blue"><div class="ci">🧭</div><div class="grow small">Trình độ chia theo khung CEFR mà các kỳ thi Cambridge dùng, quy đổi sang band IELTS. Bậc ${RANK.tier || 0} của bạn hợp với <b>${sug}</b>. Mở một chủ đề, xem từ, rồi thêm vào bài học để ôn mỗi ngày.</div></div>
+  ${lvTabs(idx, lv, sug)}
+  <div class="muted small" style="margin:2px 2px 10px">${L.vi} · ${idx.topics.length} chủ đề · ${total} từ và cụm từ</div>
+  <div class="topicgrid">${idx.topics.map((t) => {
+    const m = t.levels[lv]; if (!m) return ''; const tot = m.vocab + m.colloc; const have = Math.min(tot, cnt[`${t.en} · ${lv}`] || 0); const pct = Math.round((have / tot) * 100);
+    return `<button class="topic" data-t="${esc(t.id)}" style="--tc:${esc(t.color)}">${pct >= 100 ? '<span class="t-done">✓</span>' : ''}<span class="t-em">${t.emoji}</span>
+      <span class="t-name">${esc(t.vi)}</span><span class="t-en">${esc(t.en)}</span><span class="t-prev">${m.preview.slice(0, 5).join(' ')}</span>
+      <span class="t-meta">${m.vocab} từ · ${m.colloc} cụm${m.reading ? ' · 📖' : ''}${m.listening ? ' · 🎧' : ''}</span>
+      <span class="t-bar"><i style="width:${pct}%"></i></span></button>`;
+  }).join('')}</div>`;
+  el.querySelectorAll('[data-lv]').forEach((b) => b.onclick = () => { state.curLv = b.dataset.lv; viewCurriculum(el); });
+  el.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { const t = idx.topics.find((x) => x.id === b.dataset.t); go('library', 'cur:' + t.id, t.vi); });
+}
+async function viewTopic(el, id) {
+  let idx, t, T; try { idx = await curIndex(); t = idx.topics.find((x) => x.id === id); T = await curTopic(t); } catch { return curFail(el); }
+  const sug = curSuggest(idx); const lv = state.curLv || sug; const L = T.lessons.find((x) => x.level === lv);
+  if (!L) return curFail(el);
+  const have = new Set((await all('cards')).map((c) => c.id));
+  const items = [...L.vocab.map((v) => ({ type: 'vocab', front: v.word, ...v })), ...L.collocations.map((v) => ({ type: 'colloc', front: v.phrase, ...v }))];
+  const isIn = (x) => have.has(cardId(x.type, x.front)); const added = items.filter(isIn).length; const all_ = added >= items.length;
+  const row = (x) => `<details class="item"><summary class="row" style="flex-wrap:nowrap">${pic(x.img, 'pic')}<span class="grow"><b>${esc(x.front)}</b> <span class="muted">${esc(x.meaning)}</span></span>${isIn(x) ? '<span class="tag green">Đã thêm</span>' : ''}</summary>
+    <div class="small" style="margin-top:6px">${spk(x.front)} ${esc(x.ipa || '')} ${x.pos ? '· ' + esc(x.pos) : ''}</div>
+    ${x.example ? `<div class="ex small">${esc(x.example)} ${spk(x.example)}</div>` : ''}${x.example_vi ? `<div class="muted small">${esc(x.example_vi)}</div>` : ''}</details>`;
+  const txt = [...(L.reading || []).map((r) => ['📖 Bài đọc', r]), ...(L.listening || []).map((r) => ['🎧 Bài nghe', r])];
+  el.innerHTML = `<div class="topichero" style="--tc:${esc(t.color)}"><div class="th-em">${t.emoji}</div><div class="grow"><div class="th-name">${esc(t.vi)}</div><div class="small">${esc(t.en)} · ${lv} · Band ${idx.levels[lv].band}</div>
+    <div class="th-prev">${items.slice(0, 8).map((x) => x.img).join(' ')}</div></div></div>
+  ${lvTabs(idx, lv, sug)}
+  <div class="section">Từ vựng · ${L.vocab.length}</div><div class="list">${items.filter((x) => x.type === 'vocab').map(row).join('')}</div>
+  <div class="section">Collocation · ${L.collocations.length}</div><div class="list">${items.filter((x) => x.type === 'colloc').map(row).join('')}</div>
+  ${txt.length ? `<div class="section">Bài luyện kèm theo</div><div class="list">${txt.map(([k, r]) => `<div class="item"><b>${k}:</b> ${esc(r.title)} <span class="muted small">· ${r.questions.length} câu hỏi, mở ở mục Luyện tập sau khi thêm</span></div>`).join('')}</div>` : ''}
+  <button class="btn ${all_ ? '' : 'primary'} block" id="addTopic" style="margin-top:14px">${all_ ? '✓ Đã có trong bài học · Ôn tập ngay' : added ? `＋ Thêm ${items.length - added} mục còn lại` : `＋ Thêm vào bài học của tôi (${items.length} mục)`}</button>
+  <p class="muted small">Thêm vào chỉ tạo thẻ ôn tập. EXP và chỉ số chỉ tăng khi bạn ôn và làm bài.</p>`;
+  el.querySelectorAll('[data-lv]').forEach((b) => b.onclick = () => { state.curLv = b.dataset.lv; viewTopic(el, id); });
+  $('#addTopic').onclick = async () => {
+    if (all_) return go('review');
+    const r = await importLesson(L); toast(`Đã thêm ${r.cards} thẻ${r.texts ? ` và ${r.texts} bài đọc/nghe` : ''}`); updateBadge(); viewTopic(el, id);
+  };
 }
 
 /* ---------------- Thêm bài & Cài đặt ---------------- */

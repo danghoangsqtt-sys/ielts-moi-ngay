@@ -28,6 +28,9 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] v1.5.1 Đồ hoạ Tháp: tường, đèn, màu theo tầng, hiệu ứng đánh, trúng đòn, hạ gục, xu bay
 - [x] v1.6.0 Band hạng 0 → 8.5 thay cấp độ (khắc nghiệt, theo 4 kỹ năng, chặn bởi ải), giảm EXP thưởng lớn, hộp chúc mừng mới (SPEC 4.6, 4.11)
 - [x] v1.7.0 Bậc 0 → 10 (Tân binh → God), 7 chỉ số 0–100 mỗi bậc, Thử thách thăng bậc có giờ + phần Viết, vàng nhân theo bậc (`docs/RANK.md`)
+- [x] v1.8.0 Lộ trình 15 chủ đề × 4 trình độ CEFR (A2–C1), 780 từ và collocation có hình minh hoạ emoji, bài đọc/nghe kèm theo; nhập một chạm, không cộng điểm (SPEC 4.12, `docs/CURRICULUM.md`)
+- [ ] Lộ trình: thêm chủ đề (thời trang, động vật, giao thông, năng lượng, lịch sử, quan hệ quốc tế) và tăng lên 12–15 từ mỗi trình độ
+- [ ] Lộ trình: thay emoji bằng ảnh minh hoạ tự vẽ hoặc CC0 cho các từ trừu tượng
 - [ ] Theo dõi 2–4 tuần dữ liệu báo cáo để chỉnh `STAT_COST` và `PROMO` nếu quá nhanh hoặc quá chậm
 - [ ] Claude soạn thêm đề cấp 4–5 cho thử thách bậc cao (hiện mỗi cấp 6 câu, 1 bài đọc, 1 bài nghe)
 - [ ] Người học tạo ảnh `hero-11.webp` cho bậc 9 (Đại hiền giả thức tỉnh)

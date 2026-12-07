@@ -1,0 +1,66 @@
+# id: science
+# vi: Khoa học
+# en: Science & Research
+# emoji: 🔬
+# color: #3b82c4
+@ A2
+v science | /ˈsaɪəns/ | n | khoa học | Science is my favourite subject. | Khoa học là môn tôi thích nhất. | 🧪
+v test | /test/ | n, v | (sự) thử nghiệm | We did a test in the lab. | Chúng tôi làm thí nghiệm trong phòng lab. | 🧫
+v space | /speɪs/ | n | vũ trụ | I want to travel into space. | Tôi muốn bay vào vũ trụ. | 🚀
+v planet | /ˈplænɪt/ | n | hành tinh | Mars is a red planet. | Sao Hoả là hành tinh đỏ. | 🪐
+v star | /stɑː/ | n | ngôi sao | We can see many stars tonight. | Tối nay thấy nhiều sao. | ⭐
+v machine | /məˈʃiːn/ | n | máy móc | This machine makes coffee. | Máy này pha cà phê. | ⚙️
+v idea | /aɪˈdɪə/ | n | ý tưởng | That's a great idea! | Ý tưởng tuyệt vời! | 💡
+v discover | /dɪˈskʌvə/ | v | phát hiện | Scientists discovered a new fish. | Các nhà khoa học phát hiện loài cá mới. | 🐠
+c do an experiment | làm thí nghiệm | We did an experiment with water. | Chúng tôi làm thí nghiệm với nước. | 🧪
+c find out | tìm ra | Let's find out how it works. | Cùng tìm hiểu nó hoạt động thế nào. | 🔎
+c look through a telescope | nhìn qua kính thiên văn | I looked through a telescope at the moon. | Tôi nhìn mặt trăng qua kính thiên văn. | 🔭
+c solve a problem | giải quyết vấn đề | Science helps us solve problems. | Khoa học giúp ta giải quyết vấn đề. | 🧩
+c take notes | ghi chép | Take notes during the experiment. | Ghi chép trong lúc thí nghiệm. | 📝
+@ B1
+v scientist | /ˈsaɪəntɪst/ | n | nhà khoa học | She wants to be a scientist. | Cô ấy muốn làm nhà khoa học. | 👩‍🔬
+v invention | /ɪnˈvenʃn/ | n | phát minh | The phone is a great invention. | Điện thoại là phát minh vĩ đại. | 📞
+v laboratory | /ləˈbɒrətri/ | n | phòng thí nghiệm | The laboratory is on the third floor. | Phòng thí nghiệm ở tầng ba. | 🏫
+v research | /rɪˈsɜːtʃ/ | n, v | (sự) nghiên cứu | They research new medicines. | Họ nghiên cứu thuốc mới. | 📚
+v result | /rɪˈzʌlt/ | n | kết quả | The results were surprising. | Kết quả thật bất ngờ. | 📊
+v theory | /ˈθɪəri/ | n | học thuyết | Einstein's theory changed physics. | Thuyết của Einstein thay đổi vật lý. | 🧠
+v evidence | /ˈevɪdəns/ | n | bằng chứng | There is no evidence for this idea. | Không có bằng chứng cho ý này. | 🧷
+v microscope | /ˈmaɪkrəskəʊp/ | n | kính hiển vi | Look at the cells under a microscope. | Quan sát tế bào dưới kính hiển vi. | 🔬
+c carry out research | tiến hành nghiên cứu | The team carried out research on bees. | Nhóm tiến hành nghiên cứu về loài ong. | 🐝
+c make a discovery | có phát hiện | He made an important discovery. | Ông ấy có một phát hiện quan trọng. | 🌟
+c scientific progress | tiến bộ khoa học | Scientific progress improves our lives. | Tiến bộ khoa học cải thiện cuộc sống. | 📈
+c space exploration | thám hiểm vũ trụ | Space exploration is very expensive. | Thám hiểm vũ trụ rất tốn kém. | 🛰️
+c test a theory | kiểm chứng học thuyết | Scientists test a theory with experiments. | Nhà khoa học kiểm chứng thuyết bằng thí nghiệm. | ✔️
+L A radio talk about bees
+T Speaker: Today I want to talk about our research on bees. Over two years, my team studied forty hives in three provinces. We found that bees near rice fields produced twenty percent less honey than bees near fruit farms. We think the main reason is pesticides. Next year, we will work with farmers to test natural ways to protect crops, and we hope the results will help both farmers and bees.
+Q How long did the research last? | One year ; Two years ; Three years ; Four years | 1
+Q Where did bees produce less honey? | Near fruit farms ; Near rice fields ; In cities ; In forests | 1
+Q What does the speaker think is the main reason? | Hot weather ; Pesticides ; Small hives ; Old bees | 1
+@ B2
+v breakthrough | /ˈbreɪkθruː/ | n | bước đột phá | Scientists made a breakthrough in cancer research. | Nhà khoa học có đột phá trong nghiên cứu ung thư. | 💥
+v hypothesis | /haɪˈpɒθəsɪs/ | n | giả thuyết | The data supported their hypothesis. | Dữ liệu ủng hộ giả thuyết của họ. | ❔
+v innovation | /ˌɪnəˈveɪʃn/ | n | sự đổi mới | Innovation drives economic growth. | Đổi mới thúc đẩy tăng trưởng kinh tế. | 🛠️
+v genetic | /dʒəˈnetɪk/ | adj | (thuộc) di truyền | Some diseases are genetic. | Một số bệnh có tính di truyền. | 🧬
+v funding | /ˈfʌndɪŋ/ | n | kinh phí | The project lost its funding. | Dự án mất kinh phí. | 💰
+v ethical | /ˈeθɪkl/ | adj | (thuộc) đạo đức | Animal testing raises ethical questions. | Thử nghiệm trên động vật đặt ra câu hỏi đạo đức. | 🤔
+v analyse | /ˈænəlaɪz/ | v | phân tích | We need to analyse the data. | Ta cần phân tích dữ liệu. | 📈
+v satellite | /ˈsætəlaɪt/ | n | vệ tinh | Satellites help forecast the weather. | Vệ tinh giúp dự báo thời tiết. | 📡
+c conduct an experiment | tiến hành thí nghiệm | They conducted an experiment on mice. | Họ tiến hành thí nghiệm trên chuột. | 🐁
+c a major breakthrough | bước đột phá lớn | The vaccine was a major breakthrough. | Vắc-xin là bước đột phá lớn. | 💉
+c animal testing | thử nghiệm trên động vật | Many people oppose animal testing. | Nhiều người phản đối thử nghiệm trên động vật. | 🐇
+c the scientific community | cộng đồng khoa học | The scientific community agrees on climate change. | Cộng đồng khoa học đồng thuận về biến đổi khí hậu. | 🌐
+c push the boundaries of knowledge | mở rộng giới hạn tri thức | Research pushes the boundaries of knowledge. | Nghiên cứu mở rộng giới hạn tri thức. | 🧱
+@ C1
+v empirical | /ɪmˈpɪrɪkl/ | adj | thực nghiệm | There is little empirical evidence for the claim. | Có ít bằng chứng thực nghiệm cho nhận định này. | 📐
+v peer review | /ˌpɪə rɪˈvjuː/ | n | bình duyệt | Papers must pass peer review. | Bài báo phải qua bình duyệt. | 👓
+v replicate | /ˈreplɪkeɪt/ | v | lặp lại (kết quả) | Other labs failed to replicate the results. | Các lab khác không lặp lại được kết quả. | 📑
+v cutting-edge | /ˌkʌtɪŋ ˈedʒ/ | adj | tiên tiến nhất | They use cutting-edge technology. | Họ dùng công nghệ tiên tiến nhất. | 🔪
+v cloning | /ˈkləʊnɪŋ/ | n | nhân bản vô tính | Human cloning is banned in many countries. | Nhân bản người bị cấm ở nhiều nước. | 🐑
+v paradigm | /ˈpærədaɪm/ | n | mô hình tư duy | The discovery caused a paradigm shift. | Phát hiện gây ra sự thay đổi mô hình tư duy. | 🔀
+v rigorous | /ˈrɪɡərəs/ | adj | chặt chẽ, nghiêm ngặt | The study used rigorous methods. | Nghiên cứu dùng phương pháp chặt chẽ. | 🧮
+v unprecedented | /ʌnˈpresɪdentɪd/ | adj | chưa từng có | AI is developing at an unprecedented pace. | AI phát triển với tốc độ chưa từng có. | 🌠
+c allocate funding to | phân bổ kinh phí cho | Governments should allocate more funding to research. | Chính phủ nên phân bổ thêm kinh phí cho nghiên cứu. | 🏦
+c far-reaching implications | hệ quả sâu rộng | Gene editing has far-reaching implications. | Chỉnh sửa gen có hệ quả sâu rộng. | 🌊
+c draw conclusions from | rút ra kết luận từ | We cannot draw conclusions from one study. | Không thể rút kết luận từ một nghiên cứu. | 🖊️
+c a controlled experiment | thí nghiệm có đối chứng | A controlled experiment isolates one variable. | Thí nghiệm đối chứng tách riêng một biến. | 🎛️
+c the pursuit of knowledge | việc theo đuổi tri thức | Pure science is the pursuit of knowledge. | Khoa học thuần tuý là theo đuổi tri thức. | 🏹

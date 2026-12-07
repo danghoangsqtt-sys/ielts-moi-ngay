@@ -1,0 +1,66 @@
+# id: technology
+# vi: Công nghệ
+# en: Technology
+# emoji: 💻
+# color: #2fa3a3
+@ A2
+v computer | /kəmˈpjuːtə/ | n | máy tính | I use my computer for homework. | Tôi dùng máy tính để làm bài tập. | 💻
+v smartphone | /ˈsmɑːtfəʊn/ | n | điện thoại thông minh | Almost everyone has a smartphone. | Hầu như ai cũng có điện thoại thông minh. | 📱
+v website | /ˈwebsaɪt/ | n | trang web | This website has free English lessons. | Trang web này có bài tiếng Anh miễn phí. | 🌐
+v password | /ˈpɑːswɜːd/ | n | mật khẩu | Don't share your password with anyone. | Đừng chia sẻ mật khẩu với ai. | 🔑
+v screen | /skriːn/ | n | màn hình | The screen is too bright at night. | Màn hình quá sáng vào ban đêm. | 🖥️
+v message | /ˈmesɪdʒ/ | n | tin nhắn | I sent her a message. | Tôi đã gửi tin nhắn cho cô ấy. | 💬
+v download | /ˌdaʊnˈləʊd/ | v | tải xuống | You can download the app for free. | Bạn có thể tải ứng dụng miễn phí. | ⬇️
+v battery | /ˈbætri/ | n | pin | My phone battery is almost empty. | Pin điện thoại tôi gần hết. | 🔋
+c go online | lên mạng | I go online to read the news. | Tôi lên mạng để đọc tin tức. | 🛜
+c send an email | gửi email | Please send an email to the teacher. | Hãy gửi email cho giáo viên. | 📧
+c charge your phone | sạc điện thoại | I charge my phone every night. | Tối nào tôi cũng sạc điện thoại. | 🔌
+c play video games | chơi trò chơi điện tử | My brother plays video games too much. | Em trai tôi chơi điện tử quá nhiều. | 🎮
+c take a photo | chụp ảnh | Can you take a photo of us? | Bạn chụp giúp chúng tôi một tấm ảnh nhé? | 📷
+@ B1
+v device | /dɪˈvaɪs/ | n | thiết bị | Children use digital devices from a young age. | Trẻ em dùng thiết bị số từ rất nhỏ. | 📟
+v social media | /ˌsəʊʃl ˈmiːdiə/ | n | mạng xã hội | Social media helps us stay connected. | Mạng xã hội giúp ta kết nối. | 📲
+v update | /ˌʌpˈdeɪt/ | v, n | cập nhật | Update your software regularly. | Hãy cập nhật phần mềm thường xuyên. | 🔄
+v invention | /ɪnˈvenʃn/ | n | phát minh | The internet is the greatest invention of our time. | Internet là phát minh vĩ đại nhất thời đại. | 💡
+v addicted | /əˈdɪktɪd/ | adj | nghiện | Many teenagers are addicted to their phones. | Nhiều thiếu niên nghiện điện thoại. | 🌀
+v convenient | /kənˈviːniənt/ | adj | tiện lợi | Online banking is very convenient. | Ngân hàng trực tuyến rất tiện lợi. | 👍
+v user-friendly | /ˌjuːzə ˈfrendli/ | adj | dễ sử dụng | The app is simple and user-friendly. | Ứng dụng đơn giản và dễ dùng. | 🙂
+v hacker | /ˈhækə/ | n | tin tặc | Hackers stole millions of passwords. | Tin tặc đánh cắp hàng triệu mật khẩu. | 🕵️
+c screen time | thời gian dùng thiết bị | Parents should limit children's screen time. | Bố mẹ nên giới hạn thời gian dùng thiết bị của con. | ⏲️
+c keep up with technology | theo kịp công nghệ | Older people find it hard to keep up with technology. | Người lớn tuổi khó theo kịp công nghệ. | 🏃
+c surf the internet | lướt mạng | I surf the internet for two hours a day. | Tôi lướt mạng hai tiếng mỗi ngày. | 🏄
+c online shopping | mua sắm trực tuyến | Online shopping saves time. | Mua sắm trực tuyến tiết kiệm thời gian. | 🛒
+c a tech-savvy generation | thế hệ thành thạo công nghệ | Today's children are a tech-savvy generation. | Trẻ em ngày nay là thế hệ thành thạo công nghệ. | 🧑‍💻
+R Too much screen time?
+T A recent survey in a city school asked 300 teenagers about their phone habits. Most students said they spent more than five hours a day on their smartphones, mainly on social media and video games. Around half admitted they often felt tired in class because they used their phones late at night. However, many students also said their phones helped them with homework, for example by looking up new words or watching study videos.
+Q How many teenagers took part in the survey? | 30 ; 300 ; 3,000 ; 500 | 1
+Q Why did many students feel tired in class? | They studied too much ; They used phones late at night ; They played sport ; They had no breakfast | 1
+Q How did phones help students? | With homework ; With cooking ; With sleeping ; With travelling | 0
+@ B2
+v artificial intelligence | /ˌɑːtɪfɪʃl ɪnˈtelɪdʒəns/ | n | trí tuệ nhân tạo | Artificial intelligence is changing many industries. | Trí tuệ nhân tạo đang thay đổi nhiều ngành. | 🤖
+v cutting-edge | /ˌkʌtɪŋ ˈedʒ/ | adj | tiên tiến nhất | The lab uses cutting-edge equipment. | Phòng thí nghiệm dùng thiết bị tiên tiến nhất. | 🔬
+v obsolete | /ˈɒbsəliːt/ | adj | lỗi thời | Floppy disks are now obsolete. | Đĩa mềm giờ đã lỗi thời. | 🗑️
+v privacy | /ˈprɪvəsi/ | n | quyền riêng tư | Social media raises concerns about privacy. | Mạng xã hội làm dấy lên lo ngại về quyền riêng tư. | 🔏
+v cyberbullying | /ˈsaɪbəbʊliɪŋ/ | n | bắt nạt trên mạng | Schools must tackle cyberbullying. | Trường học phải xử lý nạn bắt nạt trên mạng. | 😢
+v innovative | /ˈɪnəveɪtɪv/ | adj | đổi mới, sáng tạo | It is an innovative way to learn languages. | Đó là cách học ngôn ngữ sáng tạo. | ✨
+v breakthrough | /ˈbreɪkθruː/ | n | bước đột phá | Scientists made a breakthrough in battery technology. | Các nhà khoa học tạo đột phá về công nghệ pin. | 💥
+v sedentary | /ˈsedntri/ | adj | ít vận động | Technology encourages a sedentary lifestyle. | Công nghệ khuyến khích lối sống ít vận động. | 🛋️
+c have access to the internet | được tiếp cận internet | Not all rural students have access to the internet. | Không phải học sinh nông thôn nào cũng tiếp cận được internet. | 📶
+c rely heavily on | phụ thuộc nhiều vào | We rely heavily on smartphones. | Chúng ta phụ thuộc nhiều vào điện thoại. | 🪝
+c a double-edged sword | con dao hai lưỡi | Technology is a double-edged sword. | Công nghệ là con dao hai lưỡi. | 🗡️
+c face-to-face interaction | giao tiếp trực tiếp | Online chat cannot replace face-to-face interaction. | Trò chuyện trực tuyến không thể thay thế giao tiếp trực tiếp. | 🗣️
+c keep personal data safe | giữ an toàn dữ liệu cá nhân | Companies must keep personal data safe. | Các công ty phải giữ an toàn dữ liệu cá nhân. | 🛡️
+@ C1
+v digital divide | /ˌdɪdʒɪtl dɪˈvaɪd/ | n | khoảng cách số | The digital divide separates rich and poor communities. | Khoảng cách số chia cắt cộng đồng giàu và nghèo. | 🧱
+v surveillance | /səˈveɪləns/ | n | sự giám sát | Mass surveillance threatens civil liberties. | Giám sát đại trà đe doạ quyền tự do dân sự. | 📹
+v algorithm | /ˈælɡərɪðəm/ | n | thuật toán | Algorithms decide what news we see. | Thuật toán quyết định tin tức ta thấy. | 🧮
+v disinformation | /ˌdɪsɪnfəˈmeɪʃn/ | n | thông tin sai lệch (cố ý) | Disinformation spreads quickly online. | Tin sai lệch lan nhanh trên mạng. | 📰
+v ubiquitous | /juːˈbɪkwɪtəs/ | adj | có mặt khắp nơi | Smartphones have become ubiquitous. | Điện thoại thông minh đã có mặt khắp nơi. | 🌍
+v ethical | /ˈeθɪkl/ | adj | (thuộc) đạo đức | AI raises serious ethical questions. | AI đặt ra những câu hỏi đạo đức nghiêm túc. | ⚖️
+v encryption | /ɪnˈkrɪpʃn/ | n | mã hoá | Encryption protects online payments. | Mã hoá bảo vệ thanh toán trực tuyến. | 🔐
+v disruptive | /dɪsˈrʌptɪv/ | adj | mang tính đột phá, gây xáo trộn | Ride-hailing apps were a disruptive innovation. | Ứng dụng gọi xe là đổi mới gây xáo trộn thị trường. | 🌪️
+c pose a threat to | gây mối đe doạ cho | Automation poses a threat to low-skilled jobs. | Tự động hoá đe doạ việc làm kỹ năng thấp. | ⚠️
+c at the forefront of | đi đầu trong | Korea is at the forefront of 5G technology. | Hàn Quốc đi đầu về công nghệ 5G. | 🚩
+c blur the line between | làm mờ ranh giới giữa | Smartphones blur the line between work and leisure. | Điện thoại làm mờ ranh giới giữa làm việc và nghỉ ngơi. | 🌫️
+c harness the power of | khai thác sức mạnh của | Schools should harness the power of AI. | Trường học nên khai thác sức mạnh của AI. | 🔌
+c an echo chamber | buồng vang (chỉ nghe ý kiến giống mình) | Social media can create an echo chamber. | Mạng xã hội có thể tạo ra buồng vang. | 🔊

@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 07/12/2026 · ứng với app v1.7.1 (service worker `ielts-v16`, gói hình `ielts-assets-v1`)
+Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.8.0 (service worker `ielts-v17`, gói hình `ielts-assets-v1`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -112,6 +112,14 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 ### 4.11 Hộp chúc mừng (v1.6)
 - Một hộp dùng chung `celebrate()` có hàng đợi (không chồng nhau): khung vàng, tia sáng xoay, hoa giấy; tím khi tiến hoá, xanh khi thông báo.
 - Dùng cho: thăng bậc (ảnh dạng mới + huy hiệu Band), đủ 100 chỉ số (mời đi thi), giới thiệu hành trình 11 bậc, mở rương (rương rung rồi bật quà), xong hết nhiệm vụ ngày, nhiệm vụ tuần, thành tích, hạ boss Tháp. Một chỉ số đầy 100 chỉ báo bằng thông báo nhỏ.
+
+### 4.12 Lộ trình chủ đề (v1.8)
+- Kho bài → "Lộ trình chủ đề IELTS": 15 chủ đề IELTS hay gặp (gia đình, giáo dục, công việc, công nghệ, môi trường, sức khoẻ, du lịch, ẩm thực, thành phố, truyền thông, pháp luật, tiền bạc, khoa học, văn hoá, thể thao).
+- 4 trình độ theo khung CEFR mà các kỳ thi Cambridge dùng, quy đổi sang band: A2 (3.0–3.5, bậc 0–3), B1 (4.0–5.0, bậc 4–6), B2 (5.5–6.5, bậc 7–8), C1 (7.0–8.5, bậc 9–10). App gợi ý trình độ theo bậc hiện tại.
+- Mỗi chủ đề × trình độ: 8 từ vựng + 5 collocation (IPA, từ loại, nghĩa, ví dụ Anh–Việt, hình minh hoạ), một số có bài đọc hoặc bài nghe ngắn kèm 3 câu hỏi. Tổng 780 mục.
+- Trang chủ đề: thẻ bìa màu theo chủ đề, xem từng từ (bấm nghe), nút "Thêm vào bài học của tôi" nhập đúng định dạng bài học (4.1). Thêm vào không cộng EXP hay vàng; EXP và chỉ số chỉ tăng khi ôn và làm bài.
+- Hình minh hoạ là emoji (không bản quyền, 0 KB). Trường `img` của thẻ cũng nhận đường dẫn ảnh (`./img/...`) để thay bằng ảnh thật sau này.
+- Nội dung soạn mới hoàn toàn, nguồn ở `tools/curriculum/src/*.txt`, chạy `node tools/curriculum/build.mjs` để tạo `data/curriculum/*.json` (xem `docs/CURRICULUM.md`).
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
