@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 07/12/2026 · ứng với app v1.5.0 (service worker `ielts-v12`, gói hình `ielts-assets-v1`)
+Phiên bản đặc tả: 1.0 · cập nhật 07/12/2026 · ứng với app v1.5.1 (service worker `ielts-v13`, gói hình `ielts-assets-v1`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -99,6 +99,7 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Điểm lưu: lượt mới bắt đầu ở tầng đầu của nhóm 5 tầng chứa tầng cao nhất (cao nhất 9 → bắt đầu tầng 6).
 - Thưởng chỉ khi vượt tầng **mới** (cao hơn kỷ lục): `4 + ceil(tầng/3)` vàng và 4 EXP Từ vựng; boss mới: 30+tầng EXP, 40+2·tầng vàng, 1 kim cương, 1 rương. Leo lại tầng cũ không có thưởng. Không cần thư viện game, hình lấy từ `assets/monsters/`.
 - Lưu ở `meta` khoá `tower` `{best, runs, last}`.
+- Đồ hoạ (v1.5.1, chỉ CSS + hình có sẵn, 0 KB thêm): tường gạch, 2 đèn lồng có ánh sáng, cờ, bụi sáng bay; màu nền theo nhóm tầng (1–10 nâu, 11–20 xanh, 21+ tím), boss có viền và bóng đỏ. Đúng: hiệp sĩ lao tới, vệt chém, số sát thương; hạ quái: quái tan, "Hạ gục!", xu bay (chỉ khi tầng mới). Sai: quái lao vào, màn rung, mất tim. Máu quái hiện bằng ô. Tắt chuyển động nếu máy bật "giảm chuyển động".
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 

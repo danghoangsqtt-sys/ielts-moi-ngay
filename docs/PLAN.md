@@ -25,6 +25,7 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [ ] Người học làm 3 nhân vật + 3 NPC bằng VRoid theo `assets/VROID.md`, gửi về để ghép
 - [x] Khảo sát thư viện game và kho hình CC0 (`docs/GAME-LIBS.md`); tải Kenney Tiny Dungeon (26 hình)
 - [x] v1.5.0 Tháp thử thách: leo tầng bằng câu hỏi, boss mỗi 10 tầng, điểm lưu mỗi 5 tầng, chỉ thưởng tầng mới (SPEC 4.10)
+- [x] v1.5.1 Đồ hoạ Tháp: tường, đèn, màu theo tầng, hiệu ứng đánh, trúng đòn, hạ gục, xu bay
 - [ ] Rèn vũ khí: dùng vàng + làm đúng bài để nâng vũ khí (không cần thư viện)
 - [ ] Bảng nhiệm vụ: nhiệm vụ của NPC gắn với bài học (không cần thư viện)
 - [ ] Bản đồ làng đi lại được: Kaplay (`vendor/kaplay.mjs`, tải khi mở) + Kenney Tiny Town, bản đồ vẽ bằng Tiled

@@ -4,7 +4,7 @@
 /* ---------------- Tiện ích ---------------- */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const APP_VERSION = '1.5.0'; // tăng cùng VERSION trong sw.js
+const APP_VERSION = '1.5.1'; // tăng cùng VERSION trong sw.js
 const DAY = 864e5;
 const pad = (n) => String(n).padStart(2, '0');
 const dstr = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
@@ -958,10 +958,16 @@ Object.assign(GAMES, {
         g.info = await monsters(); g.gpool = (await all('cards')).filter((c) => c.type === 'grammar' && c.back);
         g.best = (await getMeta('tower', {})).best || 0;
       }
-      const stage = (inner) => `<div class="tw-stage">${inner}</div>`;
+      // Sân khấu: tường gạch + 2 đèn + cờ, nền đổi màu theo nhóm tầng, viền đỏ khi gặp boss
+      const tier = g.floor > 20 ? 3 : g.floor > 10 ? 2 : 1;
+      const stage = (inner, cls = '') => `<div class="tw-stage t${tier} ${cls}"><div class="tw-wall"></div>
+        <span class="tw-torch l"><img src="./assets/decorations/lantern.svg" alt=""></span><span class="tw-torch r"><img src="./assets/decorations/lantern.svg" alt=""></span>
+        <img class="tw-banner" src="./assets/decorations/banner.svg" alt=""><i class="tw-mote m1"></i><i class="tw-mote m2"></i><i class="tw-mote m3"></i>${inner}<div class="tw-vig"></div></div>`;
+      const unit = (img, cls = '') => `<div class="tw-unit ${cls}">${img}<i class="tw-shadow"></i></div>`;
+      const hero = (cls = '') => unit(`<img class="tw-hero" src="./assets/characters/kd-knight.png" alt="">`, `me ${cls}`);
       if (g.phase === 'intro') {
         const start = towerStart(g.best);
-        el.innerHTML = stage(`<img class="tw-hero" src="./assets/characters/kd-knight.png" alt=""><img class="tw-mob" src="./assets/map-tiles/kd-ladder.png" alt="">`) + `
+        el.innerHTML = stage(`<div class="tw-floor">🗼 Tầng ${start}</div>${hero()}${unit(`<img class="tw-mob door" src="./assets/map-tiles/kd-door.png" alt="">`, 'foe')}`) + `
           <div class="card"><div style="font-weight:700;font-size:1.1rem">🗼 Tháp thử thách</div>
           <p class="small" style="margin:6px 0">Tầng cao nhất đã qua: <b>${g.best}</b>. Lượt này bắt đầu từ tầng <b>${start}</b>.</p>
           <ul class="small muted" style="margin:0;padding-left:18px">
@@ -970,12 +976,12 @@ Object.assign(GAMES, {
             <li>Tầng 11+ hỏi ngược (cho nghĩa, chọn từ); tầng 21+ thêm câu nghe và ngữ pháp.</li>
             <li>Chỉ tầng mới có thưởng. Mốc lưu cứ ${TOWER.checkpoint} tầng.</li></ul></div>
           <button class="btn primary block" id="go">Bắt đầu leo</button>`;
-        $('#go').onclick = () => { g.floor = start; g.mob = towerMob(g.floor, g.info); g.q = towerQ(g); g.phase = 'fight'; g.render(el); };
+        $('#go').onclick = () => { g.floor = start; g.mob = towerMob(g.floor, g.info); g.q = towerQ(g); g.phase = 'fight'; g.fx = 'enter'; g.render(el); };
         return;
       }
       if (g.phase === 'over') {
         const r = g.gained;
-        el.innerHTML = stage(`<img class="tw-hero down" src="./assets/characters/kd-knight.png" alt=""><img class="tw-mob" src="./assets/${esc(g.mob.file)}" alt="">`) + `
+        el.innerHTML = stage(`<div class="tw-floor">Tầng ${g.floor}</div>${hero('down')}${unit(`<img class="tw-mob ${g.mob.boss ? 'boss' : ''}" src="./assets/${esc(g.mob.file)}" alt="">`, 'foe')}`, 'over') + `
           <div class="hero center" style="padding:18px 12px"><div style="font-size:1.2rem;font-weight:700">Dừng ở tầng ${g.floor}</div>
           <p class="muted small">Tầng cao nhất: ${g.best}. Lần sau bắt đầu từ tầng ${towerStart(g.best)}.</p>
           <div class="rwline">${r.floors ? `${r.floors} tầng mới · +${r.gold} 🪙${r.gems ? ` · +${r.gems} 💎` : ''}${r.chest ? ` · +${r.chest} 🎁` : ''}` : 'Chưa lên tầng mới nên chưa có thưởng'}</div>
@@ -988,29 +994,37 @@ Object.assign(GAMES, {
       const { mob, q } = g; const listen = q.kind === 'listen';
       const prompt = { mean: ['Nghĩa của', q.c.front], word: ['Từ tiếng Anh nào nghĩa là', q.c.back], listen: ['Nghe rồi chọn từ đúng', '🔊'], gram: ['Chọn đáp án đúng', q.c.front] }[q.kind];
       const optText = (o) => (q.kind === 'mean' || q.kind === 'gram' ? o.back : o.front);
-      el.innerHTML = stage(`<div class="tw-floor">Tầng ${g.floor}${mob.boss ? ' · BOSS' : ''}</div>
-          <img class="tw-hero" src="./assets/characters/kd-knight.png" alt="">
-          <div class="tw-foe"><img class="tw-mob ${mob.boss ? 'boss' : ''} ${g.hit ? 'hit' : ''}" src="./assets/${esc(mob.file)}" alt="${esc(mob.name)}">
-          <div class="tw-name" data-say="${esc(mob.en)}">${esc(mob.en)} <span>${esc(mob.name)}</span></div>
-          <div class="hpbar"><i style="width:${(mob.hp / mob.max) * 100}%"></i></div></div>`) + `
-        <div class="row small" style="margin:8px 0"><span>${'❤️'.repeat(g.hearts)}${'🤍'.repeat(TOWER.hearts - g.hearts)}</span><span class="grow"></span><span class="muted">Cao nhất: ${g.best}</span>${g.combo > 1 ? `<span class="tag yellow">Combo x${g.combo}</span>` : ''}</div>
+      // Hiệu ứng của lượt vừa trả lời: g.fx = 'hit' | 'kill' | 'miss' | 'enter' (chỉ chạy một lần rồi xoá)
+      const fx = g.fx; g.fx = null;
+      const nextCp = Math.ceil((g.floor + 1) / TOWER.checkpoint) * TOWER.checkpoint;
+      const coins = fx === 'kill' && g.floor > g.best ? [1, 2, 3, 4, 5].map((k) => `<img class="tw-coin c${k}" src="./assets/items/kd-coin.png" alt="">`).join('') : '';
+      const pips = Array.from({ length: mob.max }, (_, k) => `<i class="${k < mob.hp ? 'on' : ''}"></i>`).join('');
+      el.innerHTML = stage(`<div class="tw-floor">Tầng ${g.floor}</div><div class="tw-cp">🚩 ${nextCp}</div>${mob.boss ? '<div class="tw-bosstag">BOSS</div>' : ''}
+          ${hero(fx === 'hit' || fx === 'kill' ? 'atk' : fx === 'miss' ? 'hurt' : '')}
+          <div class="tw-foe ${fx === 'enter' ? 'enter' : ''}">
+            <div class="tw-name" data-say="${esc(mob.en)}">${esc(mob.en)} <span>${esc(mob.name)}</span></div>
+            <div class="tw-hp ${mob.boss ? 'boss' : ''}">${pips}</div>
+            ${unit(`<img class="tw-mob ${mob.boss ? 'boss' : ''}" src="./assets/${esc(mob.file)}" alt="${esc(mob.name)}">`, `foe ${fx === 'hit' ? 'hit' : fx === 'kill' ? 'die' : fx === 'miss' ? 'lunge' : ''}`)}
+            ${fx === 'hit' || fx === 'kill' ? `<i class="tw-slash"></i><b class="tw-dmg">${g.combo >= 3 ? 'Combo!' : '−1'}</b>` : ''}${fx === 'kill' ? '<b class="tw-dmg ko">Hạ gục!</b>' : ''}${coins}
+          </div>${fx === 'miss' ? '<b class="tw-dmg bad">−❤️</b>' : ''}`, `${mob.boss ? 'boss' : ''} ${fx === 'miss' ? 'shake' : ''}`) + `
+        <div class="row small" style="margin:8px 0"><span class="tw-hearts">${'❤️'.repeat(g.hearts)}${fx === 'miss' ? '<span class="lost">💔</span>' : ''}${'🤍'.repeat(Math.max(0, TOWER.hearts - g.hearts - (fx === 'miss' ? 1 : 0)))}</span><span class="grow"></span><span class="muted">Cao nhất: ${g.best}</span>${g.combo > 1 ? `<span class="tag yellow">Combo x${g.combo}</span>` : ''}</div>
         <div class="card flash" style="min-height:96px;cursor:default"><div class="muted small">${prompt[0]}</div>
           <div class="front" style="font-size:${q.kind === 'gram' ? '1.05' : '1.3'}rem">${listen ? `<button class="btn" id="play">🔊 Nghe lại</button>` : `${esc(prompt[1])} ${q.kind === 'mean' ? spk(q.c.front) : ''}`}</div></div>
         <div class="opts">${q.opts.map((o, k) => { const cls = g.ans == null ? '' : o === q.c ? 'right' : k === g.ans ? 'wrong' : ''; return `<button class="btn opt ${cls}" data-k="${k}" ${g.ans != null ? 'disabled' : ''}>${esc(optText(o))}</button>`; }).join('')}</div>
         ${g.ans != null ? '<button class="btn primary block" id="nx" style="margin-top:10px">Tiếp</button>' : ''}`;
       if (listen) { $('#play').onclick = () => speak(q.c.front); if (g.ans == null && !q.played) { q.played = true; setTimeout(() => speak(q.c.front), 250); } }
       el.querySelectorAll('[data-k]').forEach((b) => b.onclick = () => {
-        if (g.ans != null) return; g.ans = +b.dataset.k; g.hit = false;
-        if (q.opts[g.ans] === q.c) { g.combo++; mob.hp = Math.max(0, mob.hp - 1); g.hit = true; if (!listen) speak(q.c.front); }
-        else { g.combo = 0; g.hearts--; markWeak(q.c); }
+        if (g.ans != null) return; g.ans = +b.dataset.k;
+        if (q.opts[g.ans] === q.c) { g.combo++; mob.hp = Math.max(0, mob.hp - 1); g.fx = mob.hp ? 'hit' : 'kill'; if (!listen) speak(q.c.front); }
+        else { g.combo = 0; g.hearts--; g.fx = 'miss'; markWeak(q.c); }
         g.render(el);
       });
       $('#nx') && ($('#nx').onclick = async () => {
         if (g.busy) return; g.busy = true;
         try {
-          g.ans = null; g.hit = false;
+          g.ans = null;
           if (g.hearts <= 0) await endRun();
-          else if (mob.hp <= 0) await clearFloor();
+          else if (mob.hp <= 0) { await clearFloor(); g.fx = 'enter'; }
           else g.q = towerQ(g);
         } finally { g.busy = false; }
         if (game === g) g.render(el);
