@@ -3,7 +3,7 @@
 ## Meta
 - **ID**: BUG-3
 - **Type**: Bug
-- **Status**: new
+- **Status**: done
 - **Priority**: high
 - **Created**: 2026-12-07
 - **Reporter**: vp-audit (auto-logged)
@@ -31,4 +31,4 @@
 - Report: .viepilot/audit-report.md
 
 ## Resolution
-—
+Xong 2026-12-07 trên nhánh `fix/du-lieu-thuong` (v1.3.3, `ielts-v10`). Kiểm tra trên trình duyệt: xem TRACKER.

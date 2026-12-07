@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 07/12/2026 · ứng với app v1.3.2 (service worker `ielts-v9`)
+Phiên bản đặc tả: 1.0 · cập nhật 07/12/2026 · ứng với app v1.3.3 (service worker `ielts-v10`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -38,8 +38,8 @@ Một người học duy nhất, dùng điện thoại (Android hoặc iPhone), 
 ### 4.1 Nhập bài học
 - Người học chụp ảnh bài → Claude trả JSON → dán vào ⚙︎ "Thêm bài học".
 - Định dạng: `{lesson, vocab[word, ipa, pos, meaning, example, example_vi], collocations[phrase, meaning, example], grammar[title, rule, examples, quiz[q, a, explain]], reading/listening[title, text, audio?, questions[q, options?, answer, explain]], bank?}`.
-- Khoá `bank` (tuỳ chọn) bổ sung câu hỏi cho bộ đề kiểm tra, cùng cấu trúc `data/tests.json`.
-- Sao lưu / khôi phục toàn bộ dữ liệu ra file JSON.
+- Khoá `bank` (tuỳ chọn) bổ sung câu hỏi cho bộ đề kiểm tra, cùng cấu trúc `data/tests.json`. Câu được nhận diện theo loại + cấp + nội dung: nhập lại bài đã sửa thì thay câu cũ, không tạo bản trùng.
+- Sao lưu / khôi phục toàn bộ dữ liệu ra file JSON. Khôi phục kiểm tra tệp trước, tự xuất bản hiện tại (`…-truoc-khoi-phuc.json`), rồi thay dữ liệu trong một transaction: tệp hỏng không làm mất gì.
 
 ### 4.2 Lặp lại ngắt quãng
 - Bước học [1, 10] phút, sau đó thang [1, 3, 7, 14, 30, 60, 120, 240] ngày.
@@ -62,6 +62,9 @@ Nghe (TTS hoặc audio), Đọc (tô sáng từ đã học), Phát âm (nhận g
 | Thử thách | 90 | 120 | 1 |
 
 - Kỹ năng trọng tâm (2 kỹ năng yếu nhất theo bài kiểm tra) được thưởng x1,5.
+- Thưởng theo kết quả: game cho vàng/EXP theo tỉ lệ đúng (0 đúng = không thưởng, không tính nhiệm vụ); 8 lượt game đầu mỗi ngày đủ thưởng, 8 lượt sau một nửa, sau đó không thưởng. Thẻ ghi nhớ chỉ có thưởng khi đã ôn lại thẻ "Chưa nhớ".
+- Đọc/Nghe: 4 EXP mỗi câu đúng, mỗi bài được thưởng một lần mỗi ngày. Nói: cần ≥ 30 giây và, khi máy nhận được giọng nói, ≥ 25 từ.
+- Mọi thay đổi số đếm trong `meta` (EXP, vàng, vật phẩm, nhật ký) đi qua `updateMeta` (đọc và ghi trong một transaction).
 - Nhiệm vụ ngày (10), thử thách ngày (3, chọn theo ngày), nhiệm vụ tuần (6), thành tích nhiều bậc (7 loại).
 - Xong hết nhiệm vụ ngày: +1 rương, +100 vàng.
 - Vật phẩm: Rương, Bùa giữ chuỗi (tự dùng), Bình EXP x2 (30 phút), Thẻ gợi ý, Bình máu. Thú cưng và danh hiệu mua bằng vàng hoặc kim cương.

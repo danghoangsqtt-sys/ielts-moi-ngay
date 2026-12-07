@@ -16,6 +16,7 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] v1.2 Lặp lại dày, bài tập sau mỗi thẻ, bài tập liên kết, dẫn dắt "Học tiếp", nhân vật và chỉ số, nhiệm vụ tự đánh dấu, luyện phát âm/IPA/nói/viết
 - [x] v1.3 Vàng, kim cương, vật phẩm, rương, cửa hàng; nhiệm vụ ngày/thử thách/tuần/thành tích theo độ khó; kiểm tra đầu vào; 5 ải Band; thi thử; lộ trình; báo cáo cho Claude; 4 game mới
 
+- [x] v1.3.3 Sửa mất dữ liệu và phần thưởng: `updateMeta` (BUG-2), khôi phục an toàn (BUG-3), thưởng theo kết quả (BUG-5), `bank` không trùng + Đọc/Nghe + `endGame` (BUG-8)
 - [x] v1.3.2 Thư mục máy tính thành bản clone git (`chore/enh-4-git-sync`), `.gitattributes` chuẩn LF, số bản hiện đúng trong Cài đặt (`APP_VERSION`)
 - [x] v1.3.1 Nhân vật 10 dạng bằng ảnh pixel (thay SVG), mở theo cấp + ải Band; biểu tượng app God of Lang
 

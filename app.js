@@ -4,7 +4,7 @@
 /* ---------------- Tiện ích ---------------- */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const APP_VERSION = '1.3.2'; // tăng cùng VERSION trong sw.js
+const APP_VERSION = '1.3.3'; // tăng cùng VERSION trong sw.js
 const DAY = 864e5;
 const pad = (n) => String(n).padStart(2, '0');
 const dstr = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
@@ -42,6 +42,20 @@ const delMany = (s, ids) => tx(s, 'readwrite', (st) => { ids.forEach((id) => st.
 const clearStore = (s) => tx(s, 'readwrite', (st) => st.clear());
 const getMeta = async (id, def) => { const v = await get('meta', id); return v ? v.value : def; };
 const setMeta = (id, value) => put('meta', { id, value });
+// Đọc-sửa-ghi một khoá meta trong CÙNG một transaction: hai thao tác chạy song song không ghi đè nhau.
+// fn nhận giá trị hiện tại (hoặc def), sửa tại chỗ hoặc trả giá trị mới; phải chạy đồng bộ.
+async function updateMeta(id, fn, def) {
+  const d = await db();
+  return new Promise((res, rej) => {
+    const t = d.transaction('meta', 'readwrite'); const st = t.objectStore('meta'); let out;
+    const r = st.get(id);
+    r.onsuccess = () => {
+      const cur = r.result ? r.result.value : (def && typeof def === 'object' ? structuredClone(def) : def);
+      const nv = fn(cur); out = nv === undefined ? cur : nv; st.put({ id, value: out });
+    };
+    t.oncomplete = () => res(out); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('updateMeta bị huỷ'));
+  });
+}
 
 const DEFAULTS = { newPerDay: 15, remindTime: '20:00', rate: 0.9, accent: 'en-GB', autoOpen: true };
 async function settings() { return { ...DEFAULTS, ...(await getMeta('settings', {})) }; }
@@ -170,10 +184,19 @@ async function importLesson(obj) {
     }
   }
   const bk = obj && !Array.isArray(obj) && (obj.bank || obj.tests);
-  if (bk) { const ex = await getMeta('bankExtra', {}); for (const k of ['vocab', 'grammar', 'reading', 'listening']) ex[k] = [...(ex[k] || []), ...(bk[k] || [])]; await setMeta('bankExtra', ex); }
+  if (bk) await updateMeta('bankExtra', (ex) => mergeBank(ex, bk), {});
   if (cards.length) await putMany('cards', cards);
   if (texts.length) await putMany('texts', texts);
   return { cards: cards.length, texts: texts.length };
+}
+// Câu hỏi bổ sung: khoá theo loại + cấp + nội dung, nhập lại bài đã sửa thì thay câu cũ, không thêm bản trùng
+const bankKey = (k, x) => `${k}|${x.lv ?? ''}|${norm(x.q || x.question || x.title || '')}`;
+function mergeBank(ex = {}, add = {}) {
+  for (const k of ['vocab', 'grammar', 'reading', 'listening']) {
+    const m = new Map(); for (const x of [...(ex[k] || []), ...(add[k] || [])]) if (x && typeof x === 'object') m.set(bankKey(k, x), x);
+    ex[k] = [...m.values()];
+  }
+  return ex;
 }
 // Dán nhanh: mỗi dòng "từ | nghĩa | ví dụ"
 function parseQuick(text, type, lesson) {
@@ -181,15 +204,33 @@ function parseQuick(text, type, lesson) {
   const key = type === 'colloc' ? 'collocations' : 'vocab';
   return { lesson, [key]: items.filter((p) => p.length >= 2).map(([a, b, ex]) => type === 'colloc' ? { phrase: a, meaning: b, example: ex || '' } : { word: a, meaning: b, example: ex || '' }) };
 }
-async function exportBackup() {
+async function exportBackup(tag = '') {
   const data = { app: 'ielts-app-backup', version: 1, exported: new Date().toISOString(), cards: await all('cards'), texts: await all('texts'), meta: await all('meta') };
-  download(`ielts-sao-luu-${dstr()}.json`, JSON.stringify(data), 'application/json');
+  download(`ielts-sao-luu-${dstr()}${tag ? '-' + tag : ''}.json`, JSON.stringify(data), 'application/json');
 }
+const STORES = ['cards', 'texts', 'meta'];
+function backupProblem(b) {
+  for (const s of STORES) {
+    if (!Array.isArray(b[s])) return `thiếu mục "${s}"`;
+    const i = b[s].findIndex((x) => !x || typeof x !== 'object' || typeof x.id !== 'string' || !x.id);
+    if (i >= 0) return `${s}[${i}] không có id`;
+  }
+  if (!b.cards.length && !b.meta.length) return 'tệp không có dữ liệu';
+  return '';
+}
+// Kiểm tra trước, tự lưu bản hiện tại, rồi xoá + ghi trong MỘT transaction: lỗi giữa chừng thì dữ liệu cũ còn nguyên.
 async function restoreBackup(b) {
-  if (!confirm('Khôi phục sẽ thay toàn bộ dữ liệu hiện tại bằng bản sao lưu. Tiếp tục?')) return { cards: 0, texts: 0 };
-  for (const s of ['cards', 'texts', 'meta']) await clearStore(s);
-  await putMany('cards', b.cards || []); await putMany('texts', b.texts || []); await putMany('meta', b.meta || []);
-  return { cards: (b.cards || []).length, texts: (b.texts || []).length };
+  const bad = backupProblem(b);
+  if (bad) throw new Error(`Tệp sao lưu không hợp lệ (${bad}). Dữ liệu hiện tại chưa bị thay đổi.`);
+  if (!confirm(`Khôi phục ${b.cards.length} thẻ, ${b.texts.length} bài từ bản sao lưu ngày ${String(b.exported || '').slice(0, 10) || '?'}? Dữ liệu hiện tại sẽ được tự lưu ra tệp trước.`)) return { cards: 0, texts: 0 };
+  await exportBackup('truoc-khoi-phuc');
+  const d = await db();
+  await new Promise((res, rej) => {
+    const t = d.transaction(STORES, 'readwrite');
+    t.oncomplete = res; t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('Khôi phục bị huỷ, dữ liệu cũ còn nguyên'));
+    try { for (const s of STORES) { const st = t.objectStore(s); st.clear(); b[s].forEach((v) => st.put(v)); } } catch (e) { t.abort(); rej(e); }
+  });
+  return { cards: b.cards.length, texts: b.texts.length };
 }
 function download(name, content, type) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([content], { type })); a.download = name;
@@ -439,7 +480,7 @@ async function viewReview(el) {
     el.querySelectorAll('[data-g]').forEach((x) => { x.disabled = true; });
     try {
     const g = +b.dataset.g; const n = schedule({ ...(await get('cards', c.id)), ...c }, g);
-    if (!c.seen) { const nt = await getMeta('newToday', { date: '', count: 0 }); await setMeta('newToday', { date: dstr(), count: (nt.date === dstr() ? nt.count : 0) + 1 }); }
+    if (!c.seen) await updateMeta('newToday', (nt) => ({ date: dstr(), count: (nt.date === dstr() ? nt.count : 0) + 1 }), { date: '', count: 0 });
     await put('cards', n); await bump('reviews');
     if (c.type === 'grammar' && g >= 2) await bump('grammar');
     await award(c.type === 'grammar' ? 'gra' : 'voc', g >= 2 ? 2 : 1);
@@ -534,14 +575,26 @@ async function viewGames(el) {
   el.querySelectorAll('[data-game]').forEach((b) => b.onclick = () => b.dataset.game === 'gquiz' ? startGameAll('gquiz', b.dataset.title) : startGame(b.dataset.game, LINK_GAMES.some((x) => x[0] === b.dataset.game) ? linkPool : pool, b.dataset.title));
 }
 function startGame(kind, pool, title) { game = GAMES[kind](pool); game.kind = kind; state.tab = 'games'; state.sub = kind; state.subTitle = title; render(); window.scrollTo(0, 0); }
-async function endGame(el, title, detail) {
-  const kd = game?.kind; const coins = game?.coins ?? (LINK_GAMES.some((x) => x[0] === kd) ? 15 : 8);
-  await earn(coins); await tally('games'); await bump(LINK_GAMES.some((x) => x[0] === kd) ? 'linked' : 'games');
-  await award(kd === 'gquiz' ? 'gra' : kd === 'write' ? 'wri' : 'voc', LINK_GAMES.some((x) => x[0] === kd) ? 12 : 8, 'Xong bài');
+// Lượt game trong ngày được thưởng đủ; sau đó một nửa; quá gấp đôi thì không thưởng (vẫn tính đã chơi)
+const GAME_FULL_PER_DAY = 8;
+// ratio: tỉ lệ làm đúng 0..1. Không đúng câu nào thì không thưởng, không tính nhiệm vụ.
+async function endGame(el, title, detail, ratio = 1) {
+  const g = game; if (!g || g.ended) return; g.ended = true; // chặn bấm đúp và lần vẽ lại
+  const kd = g.kind; const linked = LINK_GAMES.some((x) => x[0] === kd);
+  const r = Math.max(0, Math.min(1, +ratio || 0));
+  const L = (await getMeta('log', {}))[dstr()] || {}; const played = (L.games || 0) + (L.linked || 0);
+  const dim = played < GAME_FULL_PER_DAY ? 1 : played < 2 * GAME_FULL_PER_DAY ? 0.5 : 0;
+  const coins = Math.round((g.coins ?? (linked ? 15 : 8)) * r * dim);
+  const exp = Math.round((linked ? 12 : 8) * r * dim);
+  if (r > 0 || kd === 'flash') { await tally('games'); await bump(linked ? 'linked' : 'games'); }
+  await earn(coins);
+  await award(kd === 'gquiz' ? 'gra' : kd === 'write' ? 'wri' : 'voc', exp, 'Xong bài');
   const nx = await nextStep();
-  el.innerHTML = `<div class="hero center" style="padding:28px 16px"><div style="font-size:2.4rem">🏁</div><div style="font-size:1.2rem;font-weight:600;margin-top:6px">${title}</div><p class="muted small">${detail}</p><div class="rwline">+${coins} 🪙</div>
+  const rw = coins ? `+${coins} 🪙` : r === 0 ? (kd === 'flash' ? 'Lật thẻ không có thưởng. Ôn lại thẻ “Chưa nhớ” để nhận thưởng.' : 'Chưa có câu đúng nên chưa có thưởng') : 'Hôm nay đã chơi nhiều, lượt này không có thưởng';
+  if (game !== g || !el.isConnected) return; // người học đã rời màn này
+  el.innerHTML = `<div class="hero center" style="padding:28px 16px"><div style="font-size:2.4rem">🏁</div><div style="font-size:1.2rem;font-weight:600;margin-top:6px">${title}</div><p class="muted small">${detail}</p><div class="rwline">${rw}</div>
   <div class="row"><button class="btn grow" id="again">Chơi lại</button><button class="btn grow" id="back">Trò khác</button></div></div>${nextCard(nx)}`;
-  const kind = game.kind, pool = game.pool;
+  const kind = g.kind, pool = g.pool;
   $('#again').onclick = () => { game = GAMES[kind](pool); game.kind = kind; game.render(el); };
   $('#back').onclick = () => go('games');
   bindNext(el, nx);
@@ -549,7 +602,7 @@ async function endGame(el, title, detail) {
 function matchGame(pool, pairs, hint) {
   const g = { pool, left: shuffle(pairs), right: shuffle(pairs), sel: null, done: new Set(), miss: 0, t0: Date.now() };
   g.render = (el) => {
-    if (g.done.size === pairs.length) return endGame(el, `Hoàn thành trong ${Math.round((Date.now() - g.t0) / 1000)} giây`, `Ghép sai ${g.miss} lần`);
+    if (g.done.size === pairs.length) return endGame(el, `Hoàn thành trong ${Math.round((Date.now() - g.t0) / 1000)} giây`, `Ghép sai ${g.miss} lần`, pairs.length / (pairs.length + g.miss));
     el.innerHTML = `<p class="muted small">${hint}</p><div class="match">
     ${g.left.map((p, i) => `<button class="btn ${g.done.has(p.id) ? 'gone' : ''} ${g.sel === p.id ? 'sel' : ''}" data-l="${i}">${esc(p.l)}</button><button class="btn ${g.done.has(g.right[i].id) ? 'gone' : ''}" data-r="${i}">${esc(g.right[i].r)}</button>`).join('')}</div>`;
     el.querySelectorAll('[data-l]').forEach((b) => b.onclick = () => { const p = g.left[+b.dataset.l]; g.sel = p.id; speak(p.say || p.l); g.render(el); });
@@ -566,7 +619,7 @@ const GAMES = {
   gquiz(pool) {
     const g = { pool, list: weightedPick(pool, 8), i: 0, score: 0, res: null, val: '' };
     g.render = (el) => {
-      const c = g.list[g.i]; if (!c) return endGame(el, `Đúng ${g.score}/${g.list.length}`, 'Ngữ pháp vững giúp tăng điểm cả Viết lẫn Nói.');
+      const c = g.list[g.i]; if (!c) return endGame(el, `Đúng ${g.score}/${g.list.length}`, 'Ngữ pháp vững giúp tăng điểm cả Viết lẫn Nói.', g.score / g.list.length);
       el.innerHTML = `<div class="progress"><i style="width:${(g.i / g.list.length) * 100}%"></i></div>
       <div class="card flash" style="cursor:default;min-height:170px"><div class="muted small">${esc(c.note || 'Ngữ pháp')}</div><div class="front" style="font-size:1.3rem">${esc(c.front)}</div>
       <input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ dạng đúng" value="${esc(g.val)}" ${g.res ? 'disabled' : ''} style="margin-top:12px">
@@ -586,7 +639,7 @@ const GAMES = {
     const g = { pool, list: weightedPick(pool, 20), i: 0, flipped: false, know: 0, again: [] };
     g.render = (el) => {
       const c = g.list[g.i];
-      if (!c) { if (g.again.length) { g.list = g.again; g.again = []; g.i = 0; return g.render(el); } return endGame(el, 'Xong bộ thẻ', `Nhớ ngay: ${g.know} thẻ`); }
+      if (!c) { if (g.again.length) { g.list = g.again; g.again = []; g.i = 0; g.round2 = true; return g.render(el); } return endGame(el, 'Xong bộ thẻ', `Nhớ ngay: ${g.know} thẻ`, g.round2 ? 0.5 : 0); }
       el.innerHTML = `<div class="progress"><i style="width:${(g.i / g.list.length) * 100}%"></i></div>
       <div class="card flash" id="f"><div class="front">${esc(g.flipped ? c.back : c.front)} ${g.flipped ? '' : spk(c.front)}</div>
       ${g.flipped && c.example ? `<div class="ex">${esc(c.example)}</div>` : ''}<div class="muted small" style="margin-top:12px">Chạm để lật</div></div>
@@ -605,7 +658,7 @@ const GAMES = {
     });
     const g = { pool, qs, i: 0, score: 0, answered: null };
     g.render = (el) => {
-      const q = g.qs[g.i]; if (!q) return endGame(el, `Đúng ${g.score}/${g.qs.length}`, g.score >= 8 ? 'Rất tốt!' : 'Các từ sai đã được đưa vào phần Ôn tập hôm nay.');
+      const q = g.qs[g.i]; if (!q) return endGame(el, `Đúng ${g.score}/${g.qs.length}`, g.score >= 8 ? 'Rất tốt!' : 'Các từ sai đã được đưa vào phần Ôn tập hôm nay.', g.score / g.qs.length);
       el.innerHTML = `<div class="progress"><i style="width:${(g.i / g.qs.length) * 100}%"></i></div>
       <div class="card flash" style="min-height:150px;cursor:default"><div class="muted small">${q.dir ? 'Nghĩa của' : 'Từ tiếng Anh nào nghĩa là'}</div><div class="front" style="font-size:1.4rem">${esc(q.dir ? q.c.front : q.c.back)} ${q.dir ? spk(q.c.front) : ''}</div></div>
       <div class="opts">${q.opts.map((o, k) => {
@@ -624,7 +677,7 @@ const GAMES = {
   spell(pool) {
     const g = { pool, list: weightedPick(pool, 10), i: 0, score: 0, result: null };
     g.render = (el) => {
-      const c = g.list[g.i]; if (!c) return endGame(el, `Viết đúng ${g.score}/${g.list.length}`, 'Nghe và viết giúp nhớ cả âm lẫn chính tả.');
+      const c = g.list[g.i]; if (!c) return endGame(el, `Viết đúng ${g.score}/${g.list.length}`, 'Nghe và viết giúp nhớ cả âm lẫn chính tả.', g.score / g.list.length);
       el.innerHTML = `<div class="progress"><i style="width:${(g.i / g.list.length) * 100}%"></i></div>
       <div class="card flash" style="cursor:default;min-height:180px"><div><button class="btn primary" id="play">▶ Nghe</button></div>
       <p class="muted small">Gợi ý nghĩa: ${esc(c.back)}</p>
@@ -661,7 +714,7 @@ const GAMES = {
       ${g.done ? `<p style="font-weight:600">Đúng ${score}/${items.length}</p><button class="btn primary block" id="fin">Xong</button>` : '<button class="btn primary block" id="chk">Kiểm tra</button>'}`;
       el.querySelectorAll('select[data-i]').forEach((s) => s.onchange = () => { g.picks[s.dataset.i] = s.value; });
       $('#chk') && ($('#chk').onclick = () => { g.done = true; items.forEach((x, i) => { if (norm(g.picks[i] || '') !== norm(x.c.front)) markWeak(x.c); }); g.render(el); });
-      $('#fin') && ($('#fin').onclick = () => endGame(el, 'Xong bài điền từ', 'Câu từ nhiều bài khác nhau giúp bạn dùng từ trong ngữ cảnh.'));
+      $('#fin') && ($('#fin').onclick = () => endGame(el, 'Xong bài điền từ', 'Câu từ nhiều bài khác nhau giúp bạn dùng từ trong ngữ cảnh.', items.length ? score / items.length : 0));
     };
     return g;
   },
@@ -688,10 +741,14 @@ const GAMES = {
       ${g.checked ? `<div class="callout blue" style="margin-top:12px"><div class="ci">💬</div><div class="grow small">${used.every(Boolean) ? 'Đủ cả 3 từ! ' : 'Còn thiếu từ chưa dùng. '}App chỉ kiểm tra bạn đã dùng từ chưa, không chấm ngữ pháp. Muốn được sửa câu, bấm sao chép rồi dán gửi Claude trong dự án.</div></div>
       <div class="row"><button class="btn grow" id="cp">Sao chép để gửi Claude</button><button class="btn primary grow" id="fin">Xong</button></div>` : ''}`;
       $('#wt').oninput = (e) => { g.text = e.target.value; };
-      $('#chk').onclick = async () => { g.text = $('#wt').value; if (!g.text.trim()) return toast('Hãy viết ít nhất một câu'); g.checked = true; const w = await getMeta('writings', []); w.push({ at: Date.now(), words: g.set.map((c) => c.front), text: g.text }); await setMeta('writings', w.slice(-200)); g.render(el); };
+      $('#chk').onclick = async () => { g.text = $('#wt').value; if (!g.text.trim()) return toast('Hãy viết ít nhất một câu'); g.checked = true; g.render(el); };
       $('#nw').onclick = () => { newSet(); g.render(el); };
       $('#cp') && ($('#cp').onclick = async () => { const t = `Chấm giúp tôi câu IELTS này (từ cần dùng: ${g.set.map((c) => c.front).join(', ')}):\n${g.text}`; try { await navigator.clipboard.writeText(t); toast('Đã sao chép'); } catch { toast('Không sao chép được, hãy bôi đen để copy'); } });
-      $('#fin') && ($('#fin').onclick = () => endGame(el, 'Đã viết xong', 'Dùng từ trong câu của chính mình là cách nhớ sâu nhất.'));
+      $('#fin') && ($('#fin').onclick = async () => {
+        if (g.ended) return; const n = used.filter(Boolean).length;
+        if (n) await updateMeta('writings', (w) => [...w, { at: Date.now(), words: g.set.map((c) => c.front), text: g.text }].slice(-200), []);
+        endGame(el, 'Đã viết xong', 'Dùng từ trong câu của chính mình là cách nhớ sâu nhất.', n / g.set.length);
+      });
     };
     return g;
   },
@@ -708,7 +765,7 @@ const GAMES = {
       ${g.done ? `<p style="font-weight:600">Đúng ${score}/${g.items.length}</p><button class="btn primary block" id="fin">Xong</button>` : '<button class="btn primary block" id="chk" style="margin-top:10px">Kiểm tra</button>'}`;
       el.querySelectorAll('select[data-i]').forEach((s) => s.onchange = () => { g.picks[s.dataset.i] = s.value; });
       $('#chk') && ($('#chk').onclick = () => { g.done = true; g.items.forEach((c, i) => { if (g.picks[i] !== c.lesson) markWeak(c); }); g.render(el); });
-      $('#fin') && ($('#fin').onclick = () => endGame(el, 'Xong phần xếp chủ đề', 'Nhớ từ theo nhóm chủ đề giúp bạn lấy từ nhanh hơn khi nói và viết.'));
+      $('#fin') && ($('#fin').onclick = () => endGame(el, 'Xong phần xếp chủ đề', 'Nhớ từ theo nhóm chủ đề giúp bạn lấy từ nhanh hơn khi nói và viết.', g.items.length ? score / g.items.length : 0));
     };
     return g;
   },
@@ -735,7 +792,7 @@ Object.assign(GAMES, {
         clearInterval(GAMES.tfTimer); GAMES.tfTimer = setInterval(async () => {
           const t = document.getElementById('tfl'); if (!t) return clearInterval(GAMES.tfTimer);
           const l = left(); t.textContent = l + 's'; const bar = document.getElementById('tfb'); if (bar) bar.style.width = (l / 60) * 100 + '%';
-          if (l <= 0 && !g.over) { g.over = true; clearInterval(GAMES.tfTimer); await bump('tfbest', g.score, true); g.coins = Math.min(60, 5 + Math.floor(g.score / 25)); endGame(el, `${g.score} điểm`, `Trả lời ${g.n} câu · combo cao nhất x${g.best}`); }
+          if (l <= 0 && !g.over) { g.over = true; clearInterval(GAMES.tfTimer); await bump('tfbest', g.score, true); g.coins = Math.min(60, 5 + Math.floor(g.score / 25)); endGame(el, `${g.score} điểm`, `Trả lời ${g.n} câu · combo cao nhất x${g.best}`, g.score > 0 ? 1 : 0); }
         }, 250);
       }
       el.innerHTML = `<div class="row" style="margin-bottom:6px"><span class="tag" id="tfl">${left()}s</span><span class="grow"></span><span class="tag ${g.combo >= 5 ? 'purple' : 'yellow'}">Combo x${g.combo}</span><b style="font-size:1.2rem;min-width:52px;text-align:right">${g.score}</b></div>
@@ -758,7 +815,7 @@ Object.assign(GAMES, {
     const g = { pool, list: weightedPick(cands, 8), i: 0, score: 0, picked: [], tiles: null, res: null, hint: false };
     g.render = (el) => {
       const c = g.list[g.i];
-      if (!c) { g.coins = 4 + g.score * 3; return endGame(el, `Xếp đúng ${g.score}/${g.list.length}`, 'Xếp chữ giúp nhớ chính tả từng từ.'); }
+      if (!c) { g.coins = 4 + g.score * 3; return endGame(el, `Xếp đúng ${g.score}/${g.list.length}`, 'Xếp chữ giúp nhớ chính tả từng từ.', g.score ? 1 : 0); }
       const word = c.front.trim().toLowerCase();
       if (!g.tiles) { let t, k = 0; do { t = shuffle([...word]); } while (t.join('') === word && ++k < 10); g.tiles = t; g.picked = []; }
       const cur = g.picked.map((i) => g.tiles[i]).join('');
@@ -813,8 +870,8 @@ Object.assign(GAMES, {
       if (g.hp <= 0 || g.hearts <= 0) {
         const win = g.hp <= 0;
         if (win) { await bump('boss'); await tally('boss'); if (!g.lost) await bump('bossPerfect'); g.coins = 40 + g.hearts * 10; if (Math.random() < 0.35) { await addItem('chest'); g.drop = true; } }
-        else g.coins = 5;
-        return endGame(el, win ? `Hạ ${g.name}!` : `${g.name} đã thắng`, win ? `Còn ${g.hearts} ❤️${g.drop ? ' · rơi ra 1 🎁 rương!' : ''}` : 'Các từ trả lời sai đã vào phần Ôn tập. Thử lại nhé!');
+        else g.coins = 0;
+        return endGame(el, win ? `Hạ ${g.name}!` : `${g.name} đã thắng`, win ? `Còn ${g.hearts} ❤️${g.drop ? ' · rơi ra 1 🎁 rương!' : ''}` : 'Các từ trả lời sai đã vào phần Ôn tập. Thử lại nhé!', win ? 1 : 0);
       }
       const q = g.q;
       el.innerHTML = `<div class="boss"><div class="bem ${g.log === 'hit' ? 'hit' : ''}">${g.em}</div><div class="grow"><div style="font-weight:700">${g.name}</div>
@@ -906,10 +963,13 @@ function viewText(el, t, cards = []) {
     el.querySelectorAll('button[data-o]').forEach((b) => b.onclick = () => { st.picks[b.dataset.q] = +b.dataset.o; draw(); });
     el.querySelectorAll('input[data-q]').forEach((inp) => inp.oninput = () => { st.picks[inp.dataset.q] = inp.value; });
     $('#submit') && ($('#submit').onclick = async () => {
-      st.submitted = true; st.showText = true; draw();
-      await bump(t.kind); const s = st.score;
-      await put('texts', { ...t, best: Math.max(t.best ?? 0, s), lastScore: s, lastDone: Date.now() });
-      await award(listening ? 'lis' : 'rea', 10 + 3 * s, listening ? 'Xong bài nghe' : 'Xong bài đọc');
+      if (st.submitted) return; st.submitted = true; st.showText = true; draw();
+      const s = st.score; const cur = (await get('texts', t.id)) || t;
+      const firstToday = cur.rewardDay !== dstr(); // mỗi bài chỉ được thưởng một lần mỗi ngày
+      const paid = firstToday && s > 0;
+      await put('texts', { ...cur, best: Math.max(cur.best ?? 0, s), lastScore: s, lastDone: Date.now(), ...(paid ? { rewardDay: dstr() } : {}) });
+      if (paid) { await bump(t.kind); await award(listening ? 'lis' : 'rea', 4 * s, listening ? 'Xong bài nghe' : 'Xong bài đọc'); }
+      else toast(s > 0 ? 'Bài này đã tính hôm nay. Làm lại để luyện, không cộng thêm EXP.' : 'Chưa có câu đúng nên chưa có thưởng. Đọc lại đoạn văn rồi thử lại nhé.', 3200);
       st.nx = await nextStep(); draw();
     });
     $('#redo') && ($('#redo').onclick = () => { st.picks = {}; st.submitted = false; st.nx = null; st.showText = !listening; draw(); });
@@ -952,8 +1012,10 @@ async function hero() {
 }
 const totalXP = (h) => Object.values(h.xp).reduce((a, b) => a + b, 0);
 async function award(skill, n, why = '') {
-  if (!n) return; if (await boostOn()) n *= 2; const h = await hero(); const before = levelOf(totalXP(h)).L; const t0 = tierOf(h);
-  h.xp[skill] = (h.xp[skill] || 0) + n; const save = { ...h }; delete save.gates; await setMeta('hero', save);
+  if (!n) return; if (await boostOn()) n *= 2; const h0 = await hero(); let saved;
+  await updateMeta('hero', (x) => { x.xp = { ...(x.xp || {}) }; x.xp[skill] = (x.xp[skill] || 0) + n; delete x.gates; saved = x; }, {});
+  const h = { name: 'Lin', ...saved, xp: { ...saved.xp }, gates: h0.gates }; // tính cấp từ bản vừa ghi, không từ bản đọc trước
+  const before = levelOf(totalXP(h) - n).L; const t0 = tierOf({ ...h, xp: { ...h.xp, [skill]: h.xp[skill] - n } });
   const after = levelOf(totalXP(h)).L;
   if (after > before) showLevelUp(h, after, tierOf(h) > t0); else if (why) toast(`${why} · +${n} EXP ${SKILLS[skill].em}`, 2600);
 }
@@ -990,7 +1052,7 @@ async function viewHero(el) {
   <div class="tiergrid">${TIERS.map((x, i) => `<div class="tier ${i <= t ? '' : 'locked'} ${i === t ? 'cur' : ''}"><img src="${tierImg(i)}" alt="" loading="lazy"><b>${i + 1}. ${x.name}</b><span>${i <= t ? x.en : tierReq(x)}</span></div>`).join('')}</div>
   <div class="section">Tuỳ chỉnh</div>
   <label for="hname" style="margin-top:0">Tên nhân vật</label><input type="text" id="hname" value="${esc(h.name)}" maxlength="16">`;
-  $('#hname').onchange = async (e) => { const x = await hero(); x.name = e.target.value.trim() || 'Lin'; delete x.gates; await setMeta('hero', x); viewHero(el); };
+  $('#hname').onchange = async (e) => { const name = e.target.value.trim() || 'Lin'; await updateMeta('hero', (x) => { x.name = name; delete x.gates; }, {}); viewHero(el); };
 }
 
 /* ================= Kinh tế game: vàng, kim cương, vật phẩm ================= */
@@ -1020,13 +1082,13 @@ const COSMETICS = [
   { id: 't_band7', kind: 'title', name: 'Chiến binh Band 7', price: 25, cur: 'gems' },
 ];
 async function wallet() { return { gold: 0, gems: 0, ...(await getMeta('wallet', {})) }; }
-async function earn(gold = 0, gems = 0) { if (!gold && !gems) return; const w = await wallet(); w.gold += gold; w.gems += gems; await setMeta('wallet', w); if (gold > 0) await tally('gold', gold); }
-async function spend(cur, n) { const w = await wallet(); if (w[cur] < n) return false; w[cur] -= n; await setMeta('wallet', w); return true; }
+async function earn(gold = 0, gems = 0) { if (!gold && !gems) return; await updateMeta('wallet', (w) => { w.gold = (w.gold || 0) + gold; w.gems = (w.gems || 0) + gems; }, {}); if (gold > 0) await tally('gold', gold); }
+async function spend(cur, n) { let ok = false; await updateMeta('wallet', (w) => { if ((w[cur] || 0) >= n) { w[cur] -= n; ok = true; } }, {}); return ok; }
 async function inv() { return { chest: 0, freeze: 0, potion: 0, hint: 0, heart: 0, ...(await getMeta('inv', {})) }; }
-async function addItem(k, n = 1) { const v = await inv(); v[k] = Math.max(0, (v[k] || 0) + n); await setMeta('inv', v); return v[k]; }
-async function useItem(k) { const v = await inv(); if (!v[k]) return false; v[k]--; await setMeta('inv', v); return true; }
-async function tally(k, n = 1) { const t = await getMeta('totals', {}); t[k] = (t[k] || 0) + n; await setMeta('totals', t); }
-async function logAdd(kind, n = 1, max = false) { const log = await getMeta('log', {}); const k = dstr(); log[k] = log[k] || {}; log[k][kind] = max ? Math.max(log[k][kind] || 0, n) : (log[k][kind] || 0) + n; await setMeta('log', log); }
+async function addItem(k, n = 1) { const v = await updateMeta('inv', (v) => { v[k] = Math.max(0, (v[k] || 0) + n); }, {}); return v[k]; }
+async function useItem(k) { let ok = false; await updateMeta('inv', (v) => { if (v[k] > 0) { v[k]--; ok = true; } }, {}); return ok; }
+async function tally(k, n = 1) { await updateMeta('totals', (t) => { t[k] = (t[k] || 0) + n; }, {}); }
+async function logAdd(kind, n = 1, max = false) { const k = dstr(); await updateMeta('log', (log) => { log[k] = log[k] || {}; log[k][kind] = max ? Math.max(log[k][kind] || 0, n) : (log[k][kind] || 0) + n; }, {}); }
 const rewardText = (r) => [r.exp && `+${r.exp} EXP`, r.gold && `+${r.gold} 🪙`, r.gems && `+${r.gems} 💎`, r.chest && `+${r.chest} 🎁`].filter(Boolean).join(' · ');
 // r = { sk: 'voc' | 'all' | {voc: 2, lis: 1}, exp, gold, gems, chest }
 async function grant(r, why = '') {
@@ -1069,9 +1131,8 @@ async function applyFreeze() {
   const gap = []; let t = Date.now() - DAY;
   while (!active(dstr(t)) && gap.length < 7) { gap.push(dstr(t)); t -= DAY; }
   if (!gap.length || !active(dstr(t))) return;
-  const v = await inv(); if (v.freeze < gap.length) return;
-  for (const k of gap) log[k] = { ...(log[k] || {}), frozen: 1 };
-  v.freeze -= gap.length; await setMeta('inv', v); await setMeta('log', log);
+  let ok = false; await updateMeta('inv', (v) => { if ((v.freeze || 0) >= gap.length) { v.freeze -= gap.length; ok = true; } }, {}); if (!ok) return;
+  await updateMeta('log', (lg) => { for (const k of gap) lg[k] = { ...(lg[k] || {}), frozen: 1 }; }, {});
   setTimeout(() => toast(`🧊 Đã dùng ${gap.length} bùa giữ chuỗi. Chuỗi ngày của bạn vẫn còn!`, 3500), 1500);
 }
 
@@ -1219,7 +1280,7 @@ async function viewBag(el) {
   bindWallet(el);
   el.querySelectorAll('[data-use]').forEach((b) => b.onclick = async () => {
     if (b.dataset.use === 'chest') await openChest();
-    if (b.dataset.use === 'potion' && (await useItem('potion'))) { await setMeta('boost', Math.max(Date.now(), await getMeta('boost', 0)) + 30 * 60e3); toast('⚗️ Gấp đôi EXP trong 30 phút!'); }
+    if (b.dataset.use === 'potion' && (await useItem('potion'))) { await updateMeta('boost', (b) => Math.max(Date.now(), b || 0) + 30 * 60e3, 0); toast('⚗️ Gấp đôi EXP trong 30 phút!'); }
     viewBag(el);
   });
   el.querySelectorAll('[data-eq]').forEach((b) => b.onclick = async () => { const c = COSMETICS.find((x) => x.id === b.dataset.eq); const e = await getMeta('equip', {}); e[c.kind] = e[c.kind] === c.id ? null : c.id; await setMeta('equip', e); viewBag(el); });
@@ -1237,7 +1298,7 @@ async function viewShop(el) {
   <p class="muted small">Vàng 🪙 có từ nhiệm vụ, game và bài kiểm tra. Kim cương 💎 có từ thử thách, nhiệm vụ tuần, thành tích và ải Band.</p>`;
   bindWallet(el);
   el.querySelectorAll('[data-buy]').forEach((b) => b.onclick = async () => { const it = ITEMS[b.dataset.buy]; if (!(await spend('gold', it.price))) return toast('Chưa đủ vàng'); await addItem(b.dataset.buy); toast(`Đã mua ${it.em} ${it.name}`); viewShop(el); });
-  el.querySelectorAll('[data-cos]').forEach((b) => b.onclick = async () => { const c = COSMETICS.find((x) => x.id === b.dataset.cos); if (!(await spend(c.cur, c.price))) return toast('Chưa đủ'); const o = await getMeta('owned', []); o.push(c.id); await setMeta('owned', o); const e = await getMeta('equip', {}); e[c.kind] = c.id; await setMeta('equip', e); toast(`Đã có ${c.em || '🏷️'} ${c.name} và trang bị luôn`); viewShop(el); });
+  el.querySelectorAll('[data-cos]').forEach((b) => b.onclick = async () => { const c = COSMETICS.find((x) => x.id === b.dataset.cos); if (!(await spend(c.cur, c.price))) return toast('Chưa đủ'); await updateMeta('owned', (o) => { if (!o.includes(c.id)) o.push(c.id); }, []); const e = await getMeta('equip', {}); e[c.kind] = c.id; await setMeta('equip', e); toast(`Đã có ${c.em || '🏷️'} ${c.name} và trang bị luôn`); viewShop(el); });
 }
 
 /* ================= Kiểm tra đầu vào, ải Band, thi thử ================= */
@@ -1336,7 +1397,7 @@ async function finishTest(el) {
     const focus = Object.entries(b).sort((a, c) => a[1] - c[1]).slice(0, 2).map(([k]) => k);
     const first = !(await getMeta('placement', null));
     await setMeta('placement', { date: dstr(), bands: b, overall, focus, start: (await getMeta('placement', null))?.start || dstr() });
-    const h = await hero(); h.base = Object.fromEntries(Object.entries(b).map(([k, v]) => [k, Math.max(0, Math.round((v - 3) * 2))])); await setMeta('hero', h);
+    await updateMeta('hero', (h) => { h.base = Object.fromEntries(Object.entries(b).map(([k, v]) => [k, Math.max(0, Math.round((v - 3) * 2))])); delete h.gates; }, {});
     t.bands = b; t.overall = overall; t.focus = focus;
     t.reward = first ? { sk: 'all', exp: 150, gold: 150, chest: 1 } : { sk: 'all', exp: 40, gold: 40 };
   } else if (t.kind === 'band') {
@@ -1556,6 +1617,7 @@ const SPEAK_PROMPTS = [
   ['Part 3', 'Should schools teach practical life skills? Why or why not?'], ['Part 3', 'How has technology changed the way people communicate?'],
 ];
 let spk2 = null;
+const SPEAK_MIN_WORDS = 25; // khi có nhận giọng nói: im lặng 30 giây không được tính
 async function viewSpeak(el) {
   const cards = (await all('cards')).filter((c) => c.type !== 'grammar' && c.seen);
   if (!spk2) { const [part, q] = SPEAK_PROMPTS[Math.floor(Math.random() * SPEAK_PROMPTS.length)]; spk2 = { part, q, words: weightedPick(cards, 3), text: '', sec: 0, busy: false, audio: null, done: false }; }
@@ -1588,8 +1650,9 @@ async function viewSpeak(el) {
       clearInterval(spk2.timer); spk2.busy = false;
       if (SR) { spk2.h.stop(); const r = await spk2.h.done; spk2.text = (r.text || spk2.text).trim(); } else spk2.audio = await spk2.h.stop();
       spk2.done = true;
-      if (spk2.sec >= 30) { await bump('speak'); await award('spe', Math.min(40, Math.round(spk2.sec / 3)), 'Luyện nói'); }
-      else toast('Cố nói ít nhất 30 giây để tính nhiệm vụ nhé');
+      const words = spk2.text.split(/\s+/).filter(Boolean).length;
+      if (spk2.sec >= 30 && (!SR || words >= SPEAK_MIN_WORDS)) { await bump('speak'); await award('spe', Math.min(40, Math.round(spk2.sec / 3)), 'Luyện nói'); }
+      else toast(spk2.sec < 30 ? 'Cố nói ít nhất 30 giây để tính nhiệm vụ nhé' : `Máy mới nghe được ${words} từ. Nói to, rõ, ít nhất ${SPEAK_MIN_WORDS} từ để tính nhiệm vụ.`, 3200);
       viewSpeak(el);
     }
   };
@@ -1624,7 +1687,7 @@ async function viewWrite(el) {
   $('#wt').oninput = (e) => { wr.text = e.target.value; const k = wr.text.trim().split(/\s+/).filter(Boolean).length; $('#wc').textContent = `${k} từ`; clearTimeout(wr.t); wr.t = setTimeout(() => setMeta('draft', wr.text), 600); };
   $('#save') && ($('#save').onclick = async () => {
     const k = wr.text.trim().split(/\s+/).filter(Boolean).length; if (k < 20) return toast('Viết ít nhất 20 từ rồi nộp nhé');
-    wr.saved = true; const w = await getMeta('writings', []); w.push({ at: Date.now(), prompt: wr.q, text: wr.text, words: k }); await setMeta('writings', w.slice(-200)); await setMeta('draft', '');
+    wr.saved = true; await updateMeta('writings', (w) => [...w, { at: Date.now(), prompt: wr.q, text: wr.text, words: k }].slice(-200), []); await setMeta('draft', '');
     await bump('words', k); await award('wri', Math.min(40, Math.round(k / 3)), `Viết ${k} từ`); viewWrite(el);
   });
   $('#cp') && ($('#cp').onclick = async () => { try { await navigator.clipboard.writeText(`Chấm và sửa giúp tôi bài viết IELTS (${wr.kind}).\nĐề: ${wr.q}\nBài của tôi:\n${wr.text}`); toast('Đã sao chép'); } catch { toast('Không sao chép được'); } });
@@ -1729,7 +1792,7 @@ async function viewMore(el) {
     const n = (obj.vocab || obj.collocations).length; if (!n) return toast('Mỗi dòng cần dạng: từ | nghĩa');
     const r = await importLesson(obj); toast(`Đã thêm ${r.cards} thẻ`); $('#qtext').value = '';
   };
-  const saveS = async (patch) => { await setMeta('settings', { ...(await getMeta('settings', {})), ...patch }); S = await settings(); };
+  const saveS = async (patch) => { await updateMeta('settings', (x) => ({ ...x, ...patch }), {}); S = await settings(); };
   const setG = () => { $('#gcal').href = gcalLink($('#rtime').value || '20:00'); }; setG();
   $('#rtime').onchange = async (e) => { await saveS({ remindTime: e.target.value }); setG(); };
   $('#ics').onclick = () => download('nhac-hoc-ielts.ics', icsFile($('#rtime').value || '20:00'), 'text/calendar');
@@ -1739,7 +1802,7 @@ async function viewMore(el) {
   $('#npd').onchange = (e) => saveS({ newPerDay: Math.max(0, +e.target.value || 0) });
   $('#acc').onchange = (e) => saveS({ accent: e.target.value });
   $('#rate').oninput = (e) => { $('#rv').textContent = e.target.value; saveS({ rate: +e.target.value }); };
-  $('#exp').onclick = exportBackup;
+  $('#exp').onclick = () => exportBackup();
   $('#wipe').onclick = async () => { if (!confirm('Xoá toàn bộ từ vựng, bài học và tiến độ? Không thể hoàn tác.')) return; for (const s of ['cards', 'texts', 'meta']) await clearStore(s); await setMeta('seeded', true); toast('Đã xoá'); go('today'); };
 }
 
@@ -1750,6 +1813,7 @@ async function boot() {
     try { const r = await fetch('./data/sample-lesson.json'); await importLesson(await r.json()); } catch (e) { console.warn('Không tải được bài mẫu', e); }
     await setMeta('seeded', true);
   }
+  await updateMeta('bankExtra', (ex) => mergeBank(ex), {}); // gỡ câu trùng do các bản trước nhập lại bài
   await applyFreeze(); checkQuests();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('SW', e));
   const p = new URLSearchParams(location.search).get('tab');

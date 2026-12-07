@@ -21,7 +21,7 @@ Overall (18 tasks):                      [░░░░░░░░░░] 0%
 
 ### Current Version
 ```
-1.3.2 (service worker ielts-v9, nhánh chore/enh-4-git-sync)
+1.3.3 (service worker ielts-v10, nhánh fix/du-lieu-thuong)
 ```
 
 ### Version History
@@ -55,6 +55,7 @@ Suggested next version: 1.4 (Phase 1)
 | 2026-12-07 | ENH-3 auto-logged by vp-audit Tier 3: Giao diện và trợ năng trên điện thoại | `vp-audit` | Backlog |
 | 2026-12-07 | vp-audit lần 2: BUG-1 sửa một phần (78b7f22); thêm BUG-8, ENH-4 (git/docs lệch), ENH-5 (kho bài tự nhận), ENH-6 (kết nối Claude máy tính), ENH-7 (luyện 4 kỹ năng) | `vp-audit` | Backlog |
 | 2026-12-07 | ENH-4 xong: thư mục máy là bản clone git, docs lấy bản GitHub; BUG-7 xong; task 5.4 đã xong từ v1.3.1 | `vp-audit` | 5 |
+| 2026-12-07 | BUG-1/2/3/5/8 xong (v1.3.3). Thử trên trình duyệt: 20 lần cộng song song đủ 20 (cách cũ còn 1); khôi phục tệp hỏng không đổi dữ liệu; nhập bank 2 lần còn 1 câu; Đọc 0 đúng không thưởng, làm lại trong ngày không cộng; Thẻ ghi nhớ bấm nhanh không thưởng; 0 lỗi console | `vp-auto` | Backlog |
 
 ## Blockers
 - Phase 5: cần người học đồng ý chi phí/tài khoản.

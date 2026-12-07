@@ -3,7 +3,7 @@
 ## Meta
 - **ID**: BUG-5
 - **Type**: Bug
-- **Status**: new
+- **Status**: done
 - **Priority**: high
 - **Created**: 2026-12-07
 - **Reporter**: vp-audit (auto-logged)
@@ -33,4 +33,4 @@ endGame luôn cho +8/+15 vàng và +8/+12 EXP dù đúng 0/10. Thẻ ghi nhớ: 
 - Report: .viepilot/audit-report.md
 
 ## Resolution
-—
+Xong 2026-12-07 trên nhánh `fix/du-lieu-thuong` (v1.3.3, `ielts-v10`). Kiểm tra trên trình duyệt: xem TRACKER.

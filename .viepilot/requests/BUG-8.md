@@ -3,7 +3,7 @@
 ## Meta
 - **ID**: BUG-8
 - **Type**: Bug
-- **Status**: new
+- **Status**: done
 - **Priority**: high
 - **Created**: 2026-12-07
 - **Reporter**: vp-audit (auto-logged, lần 2)
@@ -24,3 +24,6 @@
 ## Related
 - Files: app.js:144-176, app.js:536-547, app.js:907-914
 - Dependencies: BUG-5 (cùng nhóm thưởng theo kết quả)
+
+## Resolution
+Xong 2026-12-07 trên nhánh `fix/du-lieu-thuong` (v1.3.3, `ielts-v10`). Kiểm tra trên trình duyệt: xem TRACKER.
