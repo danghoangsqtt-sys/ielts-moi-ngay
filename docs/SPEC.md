@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 07/12/2026 · ứng với app v1.4.0 (service worker `ielts-v11`, gói hình `ielts-assets-v1`)
+Phiên bản đặc tả: 1.0 · cập nhật 07/12/2026 · ứng với app v1.5.0 (service worker `ielts-v12`, gói hình `ielts-assets-v1`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -48,7 +48,7 @@ Một người học duy nhất, dùng điện thoại (Android hoặc iPhone), 
 - App tự mở phần Ôn tập khi có thẻ đến hạn. Nút "Học tiếp" luôn chỉ bước tiếp theo.
 
 ### 4.3 Game từ vựng
-Thẻ ghi nhớ, Trắc nghiệm, Ghép từ, Nghe & viết, Đúng hay Sai 60 giây, Xếp chữ, Lật cặp, Đánh boss, Luyện ngữ pháp. Bài tập liên kết: Điền từ vào đoạn, Ghép collocation, Viết câu nối chủ đề, Xếp từ theo chủ đề. Game ưu tiên từ yếu (`weightedPick`).
+Thẻ ghi nhớ, Trắc nghiệm, Ghép từ, Nghe & viết, Đúng hay Sai 60 giây, Xếp chữ, Lật cặp, Đánh boss, Luyện ngữ pháp, Tháp thử thách (mục 4.10). Bài tập liên kết: Điền từ vào đoạn, Ghép collocation, Viết câu nối chủ đề, Xếp từ theo chủ đề. Game ưu tiên từ yếu (`weightedPick`).
 
 ### 4.4 Luyện kỹ năng
 Nghe (TTS hoặc audio), Đọc (tô sáng từ đã học), Phát âm (nhận giọng nói của trình duyệt), IPA, Nói 30 giây+, Viết (đếm từ).
@@ -89,8 +89,16 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Phong cách **fantasy Âu Mỹ**, tự thiết kế; lấy cảm hứng từ game nhập vai pixel nhưng không dùng tên, hệ thống hay hình của game nào.
 - `assets/<module>/`: characters, npcs, monsters, weapons, items, map-tiles, plants, architecture (town, countryside, village, hermitage), quests, decorations. Mô tả ở `assets/README.md`.
 - Hình pixel viết dạng lưới chữ `.px`, dựng ra `.svg` bằng `node tools/pixel/build.mjs` (chỉ khi sửa hình; app vẫn không có bước build). Nhân vật và NPC sẽ thay bằng ảnh làm từ VRoid Studio (`assets/VROID.md`).
-- Ngân sách cả gói ≤ 600 KB (hiện 47 KB). Hình lưu trên máy người học ở kho cache riêng `ielts-assets-v1`, không bị xoá khi app cập nhật mã.
+- Thêm 26 hình CC0 từ Kenney Tiny Dungeon (`kd-*.png`, tệp `.px` cùng tên chỉ giữ tên và nguồn; ghi ở `assets/LICENSES.md`). Thư viện và kho hình đã khảo sát: `docs/GAME-LIBS.md`.
+- Ngân sách cả gói ≤ 600 KB (hiện 72 hình, 52 KB). Hình lưu trên máy người học ở kho cache riêng `ielts-assets-v1`, không bị xoá khi app cập nhật mã.
 - Mỗi hình có tên tiếng Anh làm từ vựng; Cài đặt → "Gói hình game" xem toàn bộ, bấm để nghe đọc, lưu cả gói về máy.
+
+### 4.10 Tháp thử thách (v1.5)
+- Leo tầng bằng câu hỏi: mỗi tầng một quái, đúng 3 câu là hạ (boss tầng 10, 20, 30… cần 6 câu). 3 tim, sai mất 1 tim và từ đó được đánh dấu yếu; hết tim là hết lượt.
+- Dạng câu theo tầng: nghĩa của từ (từ tầng 1), từ của nghĩa (từ tầng 11), nghe chọn từ và ngữ pháp (từ tầng 21).
+- Điểm lưu: lượt mới bắt đầu ở tầng đầu của nhóm 5 tầng chứa tầng cao nhất (cao nhất 9 → bắt đầu tầng 6).
+- Thưởng chỉ khi vượt tầng **mới** (cao hơn kỷ lục): `4 + ceil(tầng/3)` vàng và 4 EXP Từ vựng; boss mới: 30+tầng EXP, 40+2·tầng vàng, 1 kim cương, 1 rương. Leo lại tầng cũ không có thưởng. Không cần thư viện game, hình lấy từ `assets/monsters/`.
+- Lưu ở `meta` khoá `tower` `{best, runs, last}`.
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 

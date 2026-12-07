@@ -1,7 +1,7 @@
 {
   "module": "weapons",
-  "count": 4,
-  "bytes": 3792,
+  "count": 8,
+  "bytes": 4530,
   "items": [
     {
       "id": "bow",
@@ -14,6 +14,58 @@
       ],
       "size": 16,
       "bytes": 886
+    },
+    {
+      "id": "kd-axe",
+      "file": "weapons/kd-axe.png",
+      "name": "Rìu",
+      "en": "axe",
+      "tags": [
+        "weapon",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0118 (CC0)",
+      "size": 16,
+      "bytes": 200
+    },
+    {
+      "id": "kd-hammer",
+      "file": "weapons/kd-hammer.png",
+      "name": "Búa",
+      "en": "hammer",
+      "tags": [
+        "weapon",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0117 (CC0)",
+      "size": 16,
+      "bytes": 191
+    },
+    {
+      "id": "kd-spear",
+      "file": "weapons/kd-spear.png",
+      "name": "Giáo",
+      "en": "spear",
+      "tags": [
+        "weapon",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0131 (CC0)",
+      "size": 16,
+      "bytes": 181
+    },
+    {
+      "id": "kd-sword",
+      "file": "weapons/kd-sword.png",
+      "name": "Kiếm",
+      "en": "sword",
+      "tags": [
+        "weapon",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0104 (CC0)",
+      "size": 16,
+      "bytes": 166
     },
     {
       "id": "shield",

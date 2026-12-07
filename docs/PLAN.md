@@ -23,7 +23,11 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 ## v1.4 · Game fantasy vừa học vừa chơi
 - [x] v1.4.0 Gói hình game theo module (46 hình pixel, 47 KB), công cụ `tools/pixel/build.mjs`, cache riêng trên máy, xem trong Cài đặt; hướng dẫn VRoid
 - [ ] Người học làm 3 nhân vật + 3 NPC bằng VRoid theo `assets/VROID.md`, gửi về để ghép
-- [ ] Chọn tính năng chơi đầu tiên (đề xuất: Tháp thử thách, Rèn vũ khí, Bản đồ làng, Bảng nhiệm vụ) rồi viết đặc tả
+- [x] Khảo sát thư viện game và kho hình CC0 (`docs/GAME-LIBS.md`); tải Kenney Tiny Dungeon (26 hình)
+- [x] v1.5.0 Tháp thử thách: leo tầng bằng câu hỏi, boss mỗi 10 tầng, điểm lưu mỗi 5 tầng, chỉ thưởng tầng mới (SPEC 4.10)
+- [ ] Rèn vũ khí: dùng vàng + làm đúng bài để nâng vũ khí (không cần thư viện)
+- [ ] Bảng nhiệm vụ: nhiệm vụ của NPC gắn với bài học (không cần thư viện)
+- [ ] Bản đồ làng đi lại được: Kaplay (`vendor/kaplay.mjs`, tải khi mở) + Kenney Tiny Town, bản đồ vẽ bằng Tiled
 
 ## v1.4.x · Ổn định và kiểm thử (ưu tiên cao, ~1 tuần)
 - [ ] Script kiểm thử khói Playwright `tests/smoke.mjs`: mở mọi tab, chạy kiểm tra đầu vào, mỗi game 1 lượt, mở rương, mua đồ. Đạt: 0 lỗi console.

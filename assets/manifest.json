@@ -18,10 +18,13 @@
       ]
     },
     "characters": {
-      "count": 3,
-      "bytes": 3668,
+      "count": 6,
+      "bytes": 4344,
       "index": "characters/index.json",
       "files": [
+        "characters/kd-knight.png",
+        "characters/kd-warrior.png",
+        "characters/kd-wizard.png",
         "characters/knight.svg",
         "characters/mage.svg",
         "characters/ranger.svg"
@@ -40,13 +43,17 @@
       ]
     },
     "items": {
-      "count": 7,
-      "bytes": 5328,
+      "count": 11,
+      "bytes": 6055,
       "index": "items/index.json",
       "files": [
         "items/chest.svg",
         "items/coin.svg",
         "items/gem.svg",
+        "items/kd-chest.png",
+        "items/kd-coin.png",
+        "items/kd-potion-blue.png",
+        "items/kd-potion-red.png",
         "items/key.svg",
         "items/potion-health.svg",
         "items/potion-mana.svg",
@@ -54,34 +61,49 @@
       ]
     },
     "map-tiles": {
-      "count": 4,
-      "bytes": 3358,
+      "count": 8,
+      "bytes": 3952,
       "index": "map-tiles/index.json",
       "files": [
         "map-tiles/dirt-path.svg",
         "map-tiles/grass.svg",
+        "map-tiles/kd-door.png",
+        "map-tiles/kd-floor.png",
+        "map-tiles/kd-ladder.png",
+        "map-tiles/kd-wall.png",
         "map-tiles/stone-floor.svg",
         "map-tiles/water.svg"
       ]
     },
     "monsters": {
-      "count": 5,
-      "bytes": 7365,
+      "count": 13,
+      "bytes": 9078,
       "index": "monsters/index.json",
       "files": [
         "monsters/bat.svg",
         "monsters/boss-dragon.svg",
         "monsters/goblin.svg",
+        "monsters/kd-bat.png",
+        "monsters/kd-crab.png",
+        "monsters/kd-cultist.png",
+        "monsters/kd-ghost.png",
+        "monsters/kd-mimic.png",
+        "monsters/kd-ogre.png",
+        "monsters/kd-slime.png",
+        "monsters/kd-spider.png",
         "monsters/skeleton.svg",
         "monsters/slime.svg"
       ]
     },
     "npcs": {
-      "count": 3,
-      "bytes": 3712,
+      "count": 6,
+      "bytes": 4404,
       "index": "npcs/index.json",
       "files": [
         "npcs/blacksmith.svg",
+        "npcs/kd-girl.png",
+        "npcs/kd-old-man.png",
+        "npcs/kd-villager.png",
         "npcs/merchant.svg",
         "npcs/village-elder.svg"
       ]
@@ -108,16 +130,20 @@
       ]
     },
     "weapons": {
-      "count": 4,
-      "bytes": 3792,
+      "count": 8,
+      "bytes": 4530,
       "index": "weapons/index.json",
       "files": [
         "weapons/bow.svg",
+        "weapons/kd-axe.png",
+        "weapons/kd-hammer.png",
+        "weapons/kd-spear.png",
+        "weapons/kd-sword.png",
         "weapons/shield.svg",
         "weapons/staff.svg",
         "weapons/sword.svg"
       ]
     }
   },
-  "totalBytes": 48352
+  "totalBytes": 53492
 }

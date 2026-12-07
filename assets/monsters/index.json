@@ -1,7 +1,7 @@
 {
   "module": "monsters",
-  "count": 5,
-  "bytes": 7365,
+  "count": 13,
+  "bytes": 9078,
   "items": [
     {
       "id": "bat",
@@ -39,6 +39,118 @@
       ],
       "size": 16,
       "bytes": 1417
+    },
+    {
+      "id": "kd-bat",
+      "file": "monsters/kd-bat.png",
+      "name": "Dơi",
+      "en": "bat",
+      "tags": [
+        "monster",
+        "lv1",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0120 (CC0)",
+      "size": 16,
+      "bytes": 195
+    },
+    {
+      "id": "kd-crab",
+      "file": "monsters/kd-crab.png",
+      "name": "Cua đỏ",
+      "en": "crab",
+      "tags": [
+        "monster",
+        "lv2",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0110 (CC0)",
+      "size": 16,
+      "bytes": 217
+    },
+    {
+      "id": "kd-cultist",
+      "file": "monsters/kd-cultist.png",
+      "name": "Kẻ trùm đầu",
+      "en": "cultist",
+      "tags": [
+        "monster",
+        "lv3",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0111 (CC0)",
+      "size": 16,
+      "bytes": 228
+    },
+    {
+      "id": "kd-ghost",
+      "file": "monsters/kd-ghost.png",
+      "name": "Hồn ma",
+      "en": "ghost",
+      "tags": [
+        "monster",
+        "lv3",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0121 (CC0)",
+      "size": 16,
+      "bytes": 189
+    },
+    {
+      "id": "kd-mimic",
+      "file": "monsters/kd-mimic.png",
+      "name": "Rương ăn thịt",
+      "en": "mimic",
+      "tags": [
+        "monster",
+        "boss",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0092 (CC0)",
+      "size": 16,
+      "bytes": 244
+    },
+    {
+      "id": "kd-ogre",
+      "file": "monsters/kd-ogre.png",
+      "name": "Gã khổng lồ",
+      "en": "ogre",
+      "tags": [
+        "monster",
+        "boss",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0109 (CC0)",
+      "size": 16,
+      "bytes": 219
+    },
+    {
+      "id": "kd-slime",
+      "file": "monsters/kd-slime.png",
+      "name": "Slime ma",
+      "en": "slime",
+      "tags": [
+        "monster",
+        "lv1",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0108 (CC0)",
+      "size": 16,
+      "bytes": 189
+    },
+    {
+      "id": "kd-spider",
+      "file": "monsters/kd-spider.png",
+      "name": "Nhện",
+      "en": "spider",
+      "tags": [
+        "monster",
+        "lv2",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0122 (CC0)",
+      "size": 16,
+      "bytes": 232
     },
     {
       "id": "skeleton",

@@ -1,7 +1,7 @@
 {
   "module": "npcs",
-  "count": 3,
-  "bytes": 3712,
+  "count": 6,
+  "bytes": 4404,
   "items": [
     {
       "id": "blacksmith",
@@ -14,6 +14,45 @@
       ],
       "size": 16,
       "bytes": 1384
+    },
+    {
+      "id": "kd-girl",
+      "file": "npcs/kd-girl.png",
+      "name": "Cô gái",
+      "en": "girl",
+      "tags": [
+        "npc",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0099 (CC0)",
+      "size": 16,
+      "bytes": 238
+    },
+    {
+      "id": "kd-old-man",
+      "file": "npcs/kd-old-man.png",
+      "name": "Ông lão",
+      "en": "old man",
+      "tags": [
+        "npc",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0086 (CC0)",
+      "size": 16,
+      "bytes": 224
+    },
+    {
+      "id": "kd-villager",
+      "file": "npcs/kd-villager.png",
+      "name": "Dân làng",
+      "en": "villager",
+      "tags": [
+        "npc",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0085 (CC0)",
+      "size": 16,
+      "bytes": 230
     },
     {
       "id": "merchant",

@@ -1,0 +1,9 @@
+# Nguồn và giấy phép hình
+
+| Tệp | Nguồn | Giấy phép |
+|---|---|---|
+| `**/*.px`, `**/*.svg` không có tiền tố `kd-` | Tự vẽ cho dự án này | Thuộc dự án |
+| `**/kd-*.png` | [Kenney · Tiny Dungeon 1.0](https://kenney.nl/assets/tiny-dungeon), tải từ kenney.nl ngày 07/12/2026 | CC0 1.0 ([LICENSE-kenney-tiny-dungeon.txt](LICENSE-kenney-tiny-dungeon.txt)) |
+
+Ghi công (không bắt buộc với CC0): hình hầm ngục, quái và vật phẩm `kd-*` của Kenney (www.kenney.nl).
+Mỗi tệp `kd-*.px` ghi số ô gốc (`# source: … tile_NNNN`).

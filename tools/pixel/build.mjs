@@ -61,7 +61,14 @@ for (const mod of readdirSync(ASSETS).filter((d) => statSync(join(ASSETS, d)).is
     const p = join(d, f);
     if (statSync(p).isDirectory()) return walk(p);
     if (f.endsWith('.px')) {
-      const sp = parse(p); const svg = toSvg(sp, p); const out = p.replace(/\.px$/, '.svg');
+      const sp = parse(p);
+      if (!sp.rows.length) { // .px chỉ có phần đầu (tên, nguồn): mô tả cho ảnh .png/.webp cùng tên, ví dụ hình Kenney
+        const raster = ['.webp', '.png'].map((e) => p.replace(/\.px$/, e)).find((x) => existsSync(x));
+        if (!raster) throw new Error(`${p}: không có lưới pixel và cũng không có ảnh cùng tên`);
+        items.push({ id: f.replace(/\.px$/, ''), file: relative(ASSETS, raster).replace(/\\/g, '/'), name: sp.meta.name || '', en: sp.meta.en || '', tags: (sp.meta.tags || '').split(',').map((s) => s.trim()).filter(Boolean), source: sp.meta.source || undefined, size: 16, bytes: statSync(raster).size });
+        return;
+      }
+      const svg = toSvg(sp, p); const out = p.replace(/\.px$/, '.svg');
       writeFileSync(out, svg);
       const raster = ['.webp', '.png'].map((e) => p.replace(/\.px$/, e)).find((x) => existsSync(x)); // ảnh VRoid trùng tên thì dùng ảnh, .svg làm dự phòng
       const use = raster || out;

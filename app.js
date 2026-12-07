@@ -4,7 +4,7 @@
 /* ---------------- Tiện ích ---------------- */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const APP_VERSION = '1.4.0'; // tăng cùng VERSION trong sw.js
+const APP_VERSION = '1.5.0'; // tăng cùng VERSION trong sw.js
 const DAY = 864e5;
 const pad = (n) => String(n).padStart(2, '0');
 const dstr = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
@@ -554,6 +554,7 @@ async function viewGames(el) {
     ['scramble', '🔠', 'Xếp chữ', 'Sắp các chữ cái thành từ đúng', 1, (p) => p.filter(singleWord).length],
     ['memory', '🎴', 'Lật cặp', 'Lật thẻ tìm cặp từ và nghĩa, càng ít lượt càng nhiều vàng', 6],
     ['boss', '👹', 'Đánh boss', 'Trả lời đúng để gây sát thương, sai mất tim. Thắng có thể rơi rương', 4],
+    ['tower', '🗼', 'Tháp thử thách', 'Leo từng tầng, mỗi tầng một con quái. Câu khó dần, 10 tầng có boss', 4],
   ];
   const linkPool = cards; const avail = {
     cloze: linkPool.filter((c) => findTerm(c.example, c.front)).length, cmatch: linkPool.filter((c) => c.type === 'colloc' && c.front.includes(' ')).length,
@@ -889,6 +890,131 @@ Object.assign(GAMES, {
       $('#hint') && ($('#hint').onclick = async () => { if (!(await useItem('hint'))) return; g.inv.hint--; g.elim = shuffle(q.opts.map((o, k) => k).filter((k) => q.opts[k] !== q.c)).slice(0, 2); g.render(el); });
       $('#heal') && ($('#heal').onclick = async () => { if (!(await useItem('heart'))) return; g.inv.heart--; g.hearts++; g.render(el); });
       $('#nx') && ($('#nx').onclick = () => { g.q = mcq(pool, weightedPick(pool, 1)[0]); g.ans = null; g.elim = []; g.dmg = ''; g.log = ''; g.render(el); });
+    };
+    return g;
+  },
+});
+
+/* ---------------- Tháp thử thách ---------------- */
+// Mỗi tầng 1 quái: đủ số câu đúng là qua tầng. 3 tim mỗi lượt leo; hết tim thì lần sau leo lại từ mốc gần nhất.
+// Thưởng CHỈ khi lên tầng chưa từng qua (không cày lại tầng cũ). Câu sai đưa từ về phần Ôn tập.
+const TOWER = {
+  hearts: 3, checkpoint: 5, hits: 3, bossHits: 6, bossEvery: 10,
+  mobs: [ // [từ tầng, các con quái] — hình trong assets/monsters
+    [1, ['kd-slime', 'slime', 'kd-bat']],
+    [5, ['kd-spider', 'kd-crab', 'goblin', 'bat']],
+    [11, ['kd-ghost', 'skeleton', 'kd-cultist']],
+  ],
+  bosses: ['kd-mimic', 'kd-ogre', 'boss-dragon'],
+};
+let monsterInfo = null;
+async function monsters() {
+  if (monsterInfo) return monsterInfo;
+  try { const m = await (await fetch('./assets/monsters/index.json')).json(); monsterInfo = Object.fromEntries(m.items.map((x) => [x.id, x])); }
+  catch { monsterInfo = {}; }
+  return monsterInfo;
+}
+const towerStart = (best) => Math.floor(best / TOWER.checkpoint) * TOWER.checkpoint + 1; // mốc gần nhất đã đạt
+function towerMob(f, info) {
+  const boss = f % TOWER.bossEvery === 0;
+  const ids = boss ? TOWER.bosses : TOWER.mobs.filter(([from]) => f >= from).pop()[1];
+  const id = ids[(boss ? f / TOWER.bossEvery - 1 : f * 7) % ids.length];
+  const x = info[id] || { id, file: `monsters/${id}.svg`, en: id, name: id };
+  const hp = boss ? TOWER.bossHits : TOWER.hits;
+  return { id, file: x.file, en: x.en || id, name: x.name || id, boss, hp, max: hp };
+}
+function towerQ(g) {
+  const f = g.floor; const kinds = ['mean'];
+  if (f > 10) kinds.push('word');
+  if (f > 20 && 'speechSynthesis' in window) kinds.push('listen');
+  if (f > 20 && g.gpool.length >= 4) kinds.push('gram');
+  const kind = kinds[Math.floor(Math.random() * kinds.length)];
+  const pool = kind === 'gram' ? g.gpool : g.pool;
+  const c = weightedPick(pool, 1)[0];
+  const others = shuffle(pool.filter((x) => x.id !== c.id && norm(x.back) !== norm(c.back) && norm(x.front) !== norm(c.front))).slice(0, 3);
+  return { kind, c, opts: shuffle([c, ...others]) };
+}
+Object.assign(GAMES, {
+  tower(pool) {
+    const g = { pool, gpool: null, phase: 'intro', floor: 1, best: 0, hearts: TOWER.hearts, combo: 0, mob: null, q: null, ans: null, gained: { gold: 0, gems: 0, chest: 0, floors: 0, bosses: 0 }, busy: false };
+    const clearFloor = async () => {
+      const f = g.floor; const isNew = f > g.best;
+      if (isNew) {
+        g.best = f; g.gained.floors++;
+        await updateMeta('tower', (t) => { t.best = Math.max(t.best || 0, f); t.runs = t.runs || 0; }, {});
+        const gold = 4 + Math.ceil(f / 3); g.gained.gold += gold;
+        if (g.mob.boss) { g.gained.bosses++; g.gained.gems++; g.gained.chest++; await grant({ sk: 'voc', exp: 30 + f, gold: 40 + 2 * f + gold, gems: 1, chest: 1 }, `🏆 Hạ boss tầng ${f}`); await bump('boss'); await tally('boss'); }
+        else { await earn(gold); await award('voc', 4, `Qua tầng ${f}`); }
+      } else toast(`Qua tầng ${f} (đã qua trước đây, không có thưởng)`);
+      g.floor++; g.mob = towerMob(g.floor, g.info); g.q = towerQ(g);
+    };
+    const endRun = async () => {
+      g.phase = 'over';
+      await updateMeta('tower', (t) => { t.runs = (t.runs || 0) + 1; t.last = dstr(); }, {});
+      if (g.gained.floors) { await tally('games'); await bump('games'); }
+    };
+    g.render = async (el) => {
+      if (!g.info) {
+        g.info = await monsters(); g.gpool = (await all('cards')).filter((c) => c.type === 'grammar' && c.back);
+        g.best = (await getMeta('tower', {})).best || 0;
+      }
+      const stage = (inner) => `<div class="tw-stage">${inner}</div>`;
+      if (g.phase === 'intro') {
+        const start = towerStart(g.best);
+        el.innerHTML = stage(`<img class="tw-hero" src="./assets/characters/kd-knight.png" alt=""><img class="tw-mob" src="./assets/map-tiles/kd-ladder.png" alt="">`) + `
+          <div class="card"><div style="font-weight:700;font-size:1.1rem">🗼 Tháp thử thách</div>
+          <p class="small" style="margin:6px 0">Tầng cao nhất đã qua: <b>${g.best}</b>. Lượt này bắt đầu từ tầng <b>${start}</b>.</p>
+          <ul class="small muted" style="margin:0;padding-left:18px">
+            <li>Mỗi tầng một con quái: ${TOWER.hits} câu đúng là hạ. Tầng ${TOWER.bossEvery}, ${TOWER.bossEvery * 2}… là boss (${TOWER.bossHits} câu).</li>
+            <li>Bạn có ${TOWER.hearts} ❤️. Sai mất 1 tim, từ sai quay về phần Ôn tập.</li>
+            <li>Tầng 11+ hỏi ngược (cho nghĩa, chọn từ); tầng 21+ thêm câu nghe và ngữ pháp.</li>
+            <li>Chỉ tầng mới có thưởng. Mốc lưu cứ ${TOWER.checkpoint} tầng.</li></ul></div>
+          <button class="btn primary block" id="go">Bắt đầu leo</button>`;
+        $('#go').onclick = () => { g.floor = start; g.mob = towerMob(g.floor, g.info); g.q = towerQ(g); g.phase = 'fight'; g.render(el); };
+        return;
+      }
+      if (g.phase === 'over') {
+        const r = g.gained;
+        el.innerHTML = stage(`<img class="tw-hero down" src="./assets/characters/kd-knight.png" alt=""><img class="tw-mob" src="./assets/${esc(g.mob.file)}" alt="">`) + `
+          <div class="hero center" style="padding:18px 12px"><div style="font-size:1.2rem;font-weight:700">Dừng ở tầng ${g.floor}</div>
+          <p class="muted small">Tầng cao nhất: ${g.best}. Lần sau bắt đầu từ tầng ${towerStart(g.best)}.</p>
+          <div class="rwline">${r.floors ? `${r.floors} tầng mới · +${r.gold} 🪙${r.gems ? ` · +${r.gems} 💎` : ''}${r.chest ? ` · +${r.chest} 🎁` : ''}` : 'Chưa lên tầng mới nên chưa có thưởng'}</div>
+          <div class="row"><button class="btn grow" id="again">Leo lại</button><button class="btn grow" id="back">Trò khác</button></div></div>
+          <p class="muted small">Các từ trả lời sai đã vào phần Ôn tập hôm nay.</p>`;
+        $('#again').onclick = () => { Object.assign(g, { phase: 'intro', hearts: TOWER.hearts, combo: 0, ans: null, gained: { gold: 0, gems: 0, chest: 0, floors: 0, bosses: 0 } }); g.render(el); };
+        $('#back').onclick = () => go('games');
+        return;
+      }
+      const { mob, q } = g; const listen = q.kind === 'listen';
+      const prompt = { mean: ['Nghĩa của', q.c.front], word: ['Từ tiếng Anh nào nghĩa là', q.c.back], listen: ['Nghe rồi chọn từ đúng', '🔊'], gram: ['Chọn đáp án đúng', q.c.front] }[q.kind];
+      const optText = (o) => (q.kind === 'mean' || q.kind === 'gram' ? o.back : o.front);
+      el.innerHTML = stage(`<div class="tw-floor">Tầng ${g.floor}${mob.boss ? ' · BOSS' : ''}</div>
+          <img class="tw-hero" src="./assets/characters/kd-knight.png" alt="">
+          <div class="tw-foe"><img class="tw-mob ${mob.boss ? 'boss' : ''} ${g.hit ? 'hit' : ''}" src="./assets/${esc(mob.file)}" alt="${esc(mob.name)}">
+          <div class="tw-name" data-say="${esc(mob.en)}">${esc(mob.en)} <span>${esc(mob.name)}</span></div>
+          <div class="hpbar"><i style="width:${(mob.hp / mob.max) * 100}%"></i></div></div>`) + `
+        <div class="row small" style="margin:8px 0"><span>${'❤️'.repeat(g.hearts)}${'🤍'.repeat(TOWER.hearts - g.hearts)}</span><span class="grow"></span><span class="muted">Cao nhất: ${g.best}</span>${g.combo > 1 ? `<span class="tag yellow">Combo x${g.combo}</span>` : ''}</div>
+        <div class="card flash" style="min-height:96px;cursor:default"><div class="muted small">${prompt[0]}</div>
+          <div class="front" style="font-size:${q.kind === 'gram' ? '1.05' : '1.3'}rem">${listen ? `<button class="btn" id="play">🔊 Nghe lại</button>` : `${esc(prompt[1])} ${q.kind === 'mean' ? spk(q.c.front) : ''}`}</div></div>
+        <div class="opts">${q.opts.map((o, k) => { const cls = g.ans == null ? '' : o === q.c ? 'right' : k === g.ans ? 'wrong' : ''; return `<button class="btn opt ${cls}" data-k="${k}" ${g.ans != null ? 'disabled' : ''}>${esc(optText(o))}</button>`; }).join('')}</div>
+        ${g.ans != null ? '<button class="btn primary block" id="nx" style="margin-top:10px">Tiếp</button>' : ''}`;
+      if (listen) { $('#play').onclick = () => speak(q.c.front); if (g.ans == null && !q.played) { q.played = true; setTimeout(() => speak(q.c.front), 250); } }
+      el.querySelectorAll('[data-k]').forEach((b) => b.onclick = () => {
+        if (g.ans != null) return; g.ans = +b.dataset.k; g.hit = false;
+        if (q.opts[g.ans] === q.c) { g.combo++; mob.hp = Math.max(0, mob.hp - 1); g.hit = true; if (!listen) speak(q.c.front); }
+        else { g.combo = 0; g.hearts--; markWeak(q.c); }
+        g.render(el);
+      });
+      $('#nx') && ($('#nx').onclick = async () => {
+        if (g.busy) return; g.busy = true;
+        try {
+          g.ans = null; g.hit = false;
+          if (g.hearts <= 0) await endRun();
+          else if (mob.hp <= 0) await clearFloor();
+          else g.q = towerQ(g);
+        } finally { g.busy = false; }
+        if (game === g) g.render(el);
+      });
     };
     return g;
   },

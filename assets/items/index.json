@@ -1,7 +1,7 @@
 {
   "module": "items",
-  "count": 7,
-  "bytes": 5328,
+  "count": 11,
+  "bytes": 6055,
   "items": [
     {
       "id": "chest",
@@ -38,6 +38,62 @@
       ],
       "size": 16,
       "bytes": 687
+    },
+    {
+      "id": "kd-chest",
+      "file": "items/kd-chest.png",
+      "name": "Rương gỗ",
+      "en": "chest",
+      "tags": [
+        "item",
+        "reward",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0090 (CC0)",
+      "size": 16,
+      "bytes": 209
+    },
+    {
+      "id": "kd-coin",
+      "file": "items/kd-coin.png",
+      "name": "Đồng xu",
+      "en": "coin",
+      "tags": [
+        "item",
+        "currency",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0102 (CC0)",
+      "size": 16,
+      "bytes": 154
+    },
+    {
+      "id": "kd-potion-blue",
+      "file": "items/kd-potion-blue.png",
+      "name": "Bình xanh",
+      "en": "flask",
+      "tags": [
+        "item",
+        "consumable",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0116 (CC0)",
+      "size": 16,
+      "bytes": 182
+    },
+    {
+      "id": "kd-potion-red",
+      "file": "items/kd-potion-red.png",
+      "name": "Bình đỏ",
+      "en": "potion",
+      "tags": [
+        "item",
+        "consumable",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0115 (CC0)",
+      "size": 16,
+      "bytes": 182
     },
     {
       "id": "key",
