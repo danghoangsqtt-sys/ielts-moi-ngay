@@ -1,0 +1,112 @@
+{
+  "module": "map-tiles",
+  "count": 8,
+  "bytes": 3952,
+  "items": [
+    {
+      "id": "dirt-path",
+      "file": "map-tiles/dirt-path.svg",
+      "name": "Đường đất",
+      "en": "path",
+      "tags": [
+        "tile",
+        "walkable"
+      ],
+      "size": 16,
+      "bytes": 748
+    },
+    {
+      "id": "grass",
+      "file": "map-tiles/grass.svg",
+      "name": "Cỏ",
+      "en": "grass",
+      "tags": [
+        "tile",
+        "walkable"
+      ],
+      "size": 16,
+      "bytes": 865
+    },
+    {
+      "id": "kd-door",
+      "file": "map-tiles/kd-door.png",
+      "name": "Cửa gỗ",
+      "en": "door",
+      "tags": [
+        "tile",
+        "dungeon",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0045 (CC0)",
+      "size": 16,
+      "bytes": 191
+    },
+    {
+      "id": "kd-floor",
+      "file": "map-tiles/kd-floor.png",
+      "name": "Nền hầm",
+      "en": "floor",
+      "tags": [
+        "tile",
+        "dungeon",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0048 (CC0)",
+      "size": 16,
+      "bytes": 99
+    },
+    {
+      "id": "kd-ladder",
+      "file": "map-tiles/kd-ladder.png",
+      "name": "Thang leo",
+      "en": "ladder",
+      "tags": [
+        "tile",
+        "dungeon",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0018 (CC0)",
+      "size": 16,
+      "bytes": 176
+    },
+    {
+      "id": "kd-wall",
+      "file": "map-tiles/kd-wall.png",
+      "name": "Tường đá",
+      "en": "wall",
+      "tags": [
+        "tile",
+        "dungeon",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0040 (CC0)",
+      "size": 16,
+      "bytes": 128
+    },
+    {
+      "id": "stone-floor",
+      "file": "map-tiles/stone-floor.svg",
+      "name": "Nền đá",
+      "en": "stone floor",
+      "tags": [
+        "tile",
+        "walkable",
+        "dungeon"
+      ],
+      "size": 16,
+      "bytes": 1185
+    },
+    {
+      "id": "water",
+      "file": "map-tiles/water.svg",
+      "name": "Nước",
+      "en": "water",
+      "tags": [
+        "tile",
+        "blocked"
+      ],
+      "size": 16,
+      "bytes": 560
+    }
+  ]
+}

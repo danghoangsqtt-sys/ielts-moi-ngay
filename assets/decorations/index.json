@@ -1,0 +1,65 @@
+{
+  "module": "decorations",
+  "count": 5,
+  "bytes": 4791,
+  "items": [
+    {
+      "id": "banner",
+      "file": "decorations/banner.svg",
+      "name": "Cờ hiệu",
+      "en": "banner",
+      "tags": [
+        "decor",
+        "town"
+      ],
+      "size": 16,
+      "bytes": 1171
+    },
+    {
+      "id": "barrel",
+      "file": "decorations/barrel.svg",
+      "name": "Thùng gỗ",
+      "en": "barrel",
+      "tags": [
+        "decor"
+      ],
+      "size": 16,
+      "bytes": 857
+    },
+    {
+      "id": "crate",
+      "file": "decorations/crate.svg",
+      "name": "Thùng hàng",
+      "en": "box",
+      "tags": [
+        "decor"
+      ],
+      "size": 16,
+      "bytes": 1102
+    },
+    {
+      "id": "lantern",
+      "file": "decorations/lantern.svg",
+      "name": "Đèn lồng",
+      "en": "lantern",
+      "tags": [
+        "decor",
+        "light"
+      ],
+      "size": 16,
+      "bytes": 684
+    },
+    {
+      "id": "signpost",
+      "file": "decorations/signpost.svg",
+      "name": "Biển chỉ đường",
+      "en": "sign",
+      "tags": [
+        "decor",
+        "map"
+      ],
+      "size": 16,
+      "bytes": 977
+    }
+  ]
+}

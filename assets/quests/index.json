@@ -1,0 +1,44 @@
+{
+  "module": "quests",
+  "count": 3,
+  "bytes": 3464,
+  "items": [
+    {
+      "id": "frame-corner",
+      "file": "quests/frame-corner.svg",
+      "name": "Góc khung bảng nhiệm vụ (9 lát)",
+      "en": "frame",
+      "tags": [
+        "quest",
+        "ui",
+        "9-slice"
+      ],
+      "size": 16,
+      "bytes": 1153
+    },
+    {
+      "id": "quest-board",
+      "file": "quests/quest-board.svg",
+      "name": "Bảng nhiệm vụ",
+      "en": "notice board",
+      "tags": [
+        "quest",
+        "ui"
+      ],
+      "size": 16,
+      "bytes": 1475
+    },
+    {
+      "id": "quest-note",
+      "file": "quests/quest-note.svg",
+      "name": "Tờ nhiệm vụ",
+      "en": "quest",
+      "tags": [
+        "quest",
+        "ui"
+      ],
+      "size": 16,
+      "bytes": 836
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "module": "weapons",
+  "count": 8,
+  "bytes": 4530,
+  "items": [
+    {
+      "id": "bow",
+      "file": "weapons/bow.svg",
+      "name": "Cung gỗ",
+      "en": "bow",
+      "tags": [
+        "weapon",
+        "ranged"
+      ],
+      "size": 16,
+      "bytes": 886
+    },
+    {
+      "id": "kd-axe",
+      "file": "weapons/kd-axe.png",
+      "name": "Rìu",
+      "en": "axe",
+      "tags": [
+        "weapon",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0118 (CC0)",
+      "size": 16,
+      "bytes": 200
+    },
+    {
+      "id": "kd-hammer",
+      "file": "weapons/kd-hammer.png",
+      "name": "Búa",
+      "en": "hammer",
+      "tags": [
+        "weapon",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0117 (CC0)",
+      "size": 16,
+      "bytes": 191
+    },
+    {
+      "id": "kd-spear",
+      "file": "weapons/kd-spear.png",
+      "name": "Giáo",
+      "en": "spear",
+      "tags": [
+        "weapon",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0131 (CC0)",
+      "size": 16,
+      "bytes": 181
+    },
+    {
+      "id": "kd-sword",
+      "file": "weapons/kd-sword.png",
+      "name": "Kiếm",
+      "en": "sword",
+      "tags": [
+        "weapon",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0104 (CC0)",
+      "size": 16,
+      "bytes": 166
+    },
+    {
+      "id": "shield",
+      "file": "weapons/shield.svg",
+      "name": "Khiên hiệp sĩ",
+      "en": "shield",
+      "tags": [
+        "weapon",
+        "armor"
+      ],
+      "size": 16,
+      "bytes": 1099
+    },
+    {
+      "id": "staff",
+      "file": "weapons/staff.svg",
+      "name": "Gậy phép",
+      "en": "staff",
+      "tags": [
+        "weapon",
+        "magic"
+      ],
+      "size": 16,
+      "bytes": 793
+    },
+    {
+      "id": "sword",
+      "file": "weapons/sword.svg",
+      "name": "Kiếm thép",
+      "en": "sword",
+      "tags": [
+        "weapon",
+        "melee"
+      ],
+      "size": 16,
+      "bytes": 1014
+    }
+  ]
+}

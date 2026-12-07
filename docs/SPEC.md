@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 07/12/2026 · ứng với app v1.3.3 (service worker `ielts-v10`)
+Phiên bản đặc tả: 1.0 · cập nhật 07/12/2026 · ứng với app v1.7.1 (service worker `ielts-v16`, gói hình `ielts-assets-v1`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -48,7 +48,7 @@ Một người học duy nhất, dùng điện thoại (Android hoặc iPhone), 
 - App tự mở phần Ôn tập khi có thẻ đến hạn. Nút "Học tiếp" luôn chỉ bước tiếp theo.
 
 ### 4.3 Game từ vựng
-Thẻ ghi nhớ, Trắc nghiệm, Ghép từ, Nghe & viết, Đúng hay Sai 60 giây, Xếp chữ, Lật cặp, Đánh boss, Luyện ngữ pháp. Bài tập liên kết: Điền từ vào đoạn, Ghép collocation, Viết câu nối chủ đề, Xếp từ theo chủ đề. Game ưu tiên từ yếu (`weightedPick`).
+Thẻ ghi nhớ, Trắc nghiệm, Ghép từ, Nghe & viết, Đúng hay Sai 60 giây, Xếp chữ, Lật cặp, Đánh boss, Luyện ngữ pháp, Tháp thử thách (mục 4.10). Bài tập liên kết: Điền từ vào đoạn, Ghép collocation, Viết câu nối chủ đề, Xếp từ theo chủ đề. Game ưu tiên từ yếu (`weightedPick`).
 
 ### 4.4 Luyện kỹ năng
 Nghe (TTS hoặc audio), Đọc (tô sáng từ đã học), Phát âm (nhận giọng nói của trình duyệt), IPA, Nói 30 giây+, Viết (đếm từ).
@@ -58,21 +58,29 @@ Nghe (TTS hoặc audio), Đọc (tô sáng từ đã học), Phát âm (nhận g
 |---|---|---|---|
 | Dễ | 10 | 10 | – |
 | Vừa | 20 | 25 | – |
-| Khó | 45 | 60 | – |
-| Thử thách | 90 | 120 | 1 |
+| Khó | 35 | 60 | – |
+| Thử thách | 60 | 120 | 1 |
 
 - Kỹ năng trọng tâm (2 kỹ năng yếu nhất theo bài kiểm tra) được thưởng x1,5.
 - Thưởng theo kết quả: game cho vàng/EXP theo tỉ lệ đúng (0 đúng = không thưởng, không tính nhiệm vụ); 8 lượt game đầu mỗi ngày đủ thưởng, 8 lượt sau một nửa, sau đó không thưởng. Thẻ ghi nhớ chỉ có thưởng khi đã ôn lại thẻ "Chưa nhớ".
 - Đọc/Nghe: 4 EXP mỗi câu đúng, mỗi bài được thưởng một lần mỗi ngày. Nói: cần ≥ 30 giây và, khi máy nhận được giọng nói, ≥ 25 từ.
 - Mọi thay đổi số đếm trong `meta` (EXP, vàng, vật phẩm, nhật ký) đi qua `updateMeta` (đọc và ghi trong một transaction).
 - Nhiệm vụ ngày (10), thử thách ngày (3, chọn theo ngày), nhiệm vụ tuần (6), thành tích nhiều bậc (7 loại).
-- Xong hết nhiệm vụ ngày: +1 rương, +100 vàng.
+- Xong hết nhiệm vụ ngày: +35 EXP, +1 rương, +100 vàng. Nhiệm vụ tuần 50–75 EXP, thành tích 20 EXP × bậc, ải Band lần đầu 60 EXP × số ải, thi thử 80 EXP × tỉ lệ đúng (v1.6 giảm khoảng một nửa so với trước).
+- Bình EXP: +50% trong 30 phút, giá 200 vàng.
+- Vàng thưởng nhân theo bậc: × (1 + 0,1 × bậc). Thử thách thăng bậc đỗ: 200 × bậc mới vàng (nhân hệ số bậc mới), bậc mới kim cương, 1 rương, không EXP.
 - Vật phẩm: Rương, Bùa giữ chuỗi (tự dùng), Bình EXP x2 (30 phút), Thẻ gợi ý, Bình máu. Thú cưng và danh hiệu mua bằng vàng hoặc kim cương.
 
 ### 4.6 Nhân vật và chỉ số
 - 7 kỹ năng: Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết, Phát âm.
 - Chỉ số = điểm khởi đầu từ kiểm tra đầu vào + `1 + floor(sqrt(EXP_kỹ_năng / 6))`.
-- Cấp độ theo tổng EXP. Nhân vật có 10 dạng ảnh pixel (`img/hero/hero-01…10.webp`, do người học tạo bằng AI theo prompt trong `docs/`), từ Tân binh (Newbie) đến Thần ngôn ngữ (God of Lang). Mỗi dạng mở khi đủ cấp; từ dạng 4 cần thêm số ải Band đã vượt: cấp 1/5/10/16/23/31/40/50/62/75, ải 0/0/0/1/2/2/3/3/4/5.
+- **Bậc và chỉ số. Chi tiết: `docs/RANK.md`.**
+  - 11 bậc: bậc 0 Tân binh (Band 0) → bậc 10 God (Band 8.5); Band theo bậc: 0 / 2.0 / 3.0 / 3.5 / 4.0 / 4.5 / 5.0 / 5.5 / 6.5 / 7.5 / 8.5.
+  - Mỗi bậc, 7 chỉ số (Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết, Phát âm) đi từ 0 tới 100. Làm xong việc của kỹ năng nào thì chỉ số đó tăng: điểm = EXP ÷ giá bậc (2, 4, 7, 11, 16, 23, 32, 45, 65, 95 EXP/điểm).
+  - Đủ 100 cả 7 chỉ số mới được thi **Thử thách thăng bậc**: có giờ, trộn từ vựng, ngữ pháp, đọc, nghe, từ của người học; từ bậc 3 có phần Viết (60 → 280 từ). Cấp đề, số câu, giây/câu và % cần đạt (60% → 88%) tăng theo bậc. Trượt: mai mới thi lại, không mất chỉ số. Đỗ: lên bậc, chỉ số về 0.
+  - 10 ảnh nhân vật cho 11 bậc: bậc 9 (Band 7.5) dùng ảnh bậc 8 thêm hào quang, chờ `hero-11.webp`.
+  - Khi chưa có `meta.rank`: tạo ở bậc 0, chỉ số khởi đầu = EXP đã có ÷ 2 (tối đa 100), không xoá dữ liệu.
+  - Kiểm tra đầu vào chỉ đo trình độ (không cộng chỉ số).
 - Biểu tượng app: God of Lang (dạng 10) trên nền xanh đêm.
 
 ### 4.7 Kiểm tra và lộ trình
@@ -84,6 +92,26 @@ Nghe (TTS hoặc audio), Đọc (tô sáng từ đã học), Phát âm (nhận g
 
 ### 4.8 Nhắc học
 File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android (không đảm bảo). Huy hiệu số thẻ đến hạn.
+
+### 4.9 Gói hình game (v1.4)
+- Phong cách **fantasy Âu Mỹ**, tự thiết kế; lấy cảm hứng từ game nhập vai pixel nhưng không dùng tên, hệ thống hay hình của game nào.
+- `assets/<module>/`: characters, npcs, monsters, weapons, items, map-tiles, plants, architecture (town, countryside, village, hermitage), quests, decorations. Mô tả ở `assets/README.md`.
+- Hình pixel viết dạng lưới chữ `.px`, dựng ra `.svg` bằng `node tools/pixel/build.mjs` (chỉ khi sửa hình; app vẫn không có bước build). Nhân vật và NPC sẽ thay bằng ảnh làm từ VRoid Studio (`assets/VROID.md`).
+- Thêm 26 hình CC0 từ Kenney Tiny Dungeon (`kd-*.png`, tệp `.px` cùng tên chỉ giữ tên và nguồn; ghi ở `assets/LICENSES.md`). Thư viện và kho hình đã khảo sát: `docs/GAME-LIBS.md`.
+- Ngân sách cả gói ≤ 600 KB (hiện 72 hình, 52 KB). Hình lưu trên máy người học ở kho cache riêng `ielts-assets-v1`, không bị xoá khi app cập nhật mã.
+- Mỗi hình có tên tiếng Anh làm từ vựng; Cài đặt → "Gói hình game" xem toàn bộ, bấm để nghe đọc, lưu cả gói về máy.
+
+### 4.10 Tháp thử thách (v1.5)
+- Leo tầng bằng câu hỏi: mỗi tầng một quái, đúng 3 câu là hạ (boss tầng 10, 20, 30… cần 6 câu). 3 tim, sai mất 1 tim và từ đó được đánh dấu yếu; hết tim là hết lượt.
+- Dạng câu theo tầng: nghĩa của từ (từ tầng 1), từ của nghĩa (từ tầng 11), nghe chọn từ và ngữ pháp (từ tầng 21).
+- Điểm lưu: lượt mới bắt đầu ở tầng đầu của nhóm 5 tầng chứa tầng cao nhất (cao nhất 9 → bắt đầu tầng 6).
+- Thưởng chỉ khi vượt tầng **mới** (cao hơn kỷ lục): `4 + ceil(tầng/3)` vàng và 4 EXP Từ vựng; boss mới: 30+tầng EXP, 40+2·tầng vàng, 1 kim cương, 1 rương. Leo lại tầng cũ không có thưởng. Không cần thư viện game, hình lấy từ `assets/monsters/`.
+- Lưu ở `meta` khoá `tower` `{best, runs, last}`.
+- Đồ hoạ (v1.5.1, chỉ CSS + hình có sẵn, 0 KB thêm): tường gạch, 2 đèn lồng có ánh sáng, cờ, bụi sáng bay; màu nền theo nhóm tầng (1–10 nâu, 11–20 xanh, 21+ tím), boss có viền và bóng đỏ. Đúng: hiệp sĩ lao tới, vệt chém, số sát thương; hạ quái: quái tan, "Hạ gục!", xu bay (chỉ khi tầng mới). Sai: quái lao vào, màn rung, mất tim. Máu quái hiện bằng ô. Tắt chuyển động nếu máy bật "giảm chuyển động".
+
+### 4.11 Hộp chúc mừng (v1.6)
+- Một hộp dùng chung `celebrate()` có hàng đợi (không chồng nhau): khung vàng, tia sáng xoay, hoa giấy; tím khi tiến hoá, xanh khi thông báo.
+- Dùng cho: thăng bậc (ảnh dạng mới + huy hiệu Band), đủ 100 chỉ số (mời đi thi), giới thiệu hành trình 11 bậc, mở rương (rương rung rồi bật quà), xong hết nhiệm vụ ngày, nhiệm vụ tuần, thành tích, hạ boss Tháp. Một chỉ số đầy 100 chỉ báo bằng thông báo nhỏ.
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 

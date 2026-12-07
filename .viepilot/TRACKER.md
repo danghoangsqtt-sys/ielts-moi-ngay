@@ -21,7 +21,7 @@ Overall (18 tasks):                      [░░░░░░░░░░] 0%
 
 ### Current Version
 ```
-1.3.3 (service worker ielts-v10, nhánh fix/du-lieu-thuong)
+1.4.0 (service worker ielts-v11, nhánh feat/asset-fantasy; main = 1.3.3)
 ```
 
 ### Version History
@@ -56,6 +56,10 @@ Suggested next version: 1.4 (Phase 1)
 | 2026-12-07 | vp-audit lần 2: BUG-1 sửa một phần (78b7f22); thêm BUG-8, ENH-4 (git/docs lệch), ENH-5 (kho bài tự nhận), ENH-6 (kết nối Claude máy tính), ENH-7 (luyện 4 kỹ năng) | `vp-audit` | Backlog |
 | 2026-12-07 | ENH-4 xong: thư mục máy là bản clone git, docs lấy bản GitHub; BUG-7 xong; task 5.4 đã xong từ v1.3.1 | `vp-audit` | 5 |
 | 2026-12-07 | BUG-1/2/3/5/8 xong (v1.3.3). Thử trên trình duyệt: 20 lần cộng song song đủ 20 (cách cũ còn 1); khôi phục tệp hỏng không đổi dữ liệu; nhập bank 2 lần còn 1 câu; Đọc 0 đúng không thưởng, làm lại trong ngày không cộng; Thẻ ghi nhớ bấm nhanh không thưởng; 0 lỗi console | `vp-auto` | Backlog |
+| 2026-12-07 | Game theo phong cách fantasy Âu Mỹ (không tu tiên). Gói hình theo module trong assets/, pixel .px → .svg, VRoid chỉ cho nhân vật/NPC; cache riêng ielts-assets-v1 | người học | v1.4 |
+| 2026-12-07 | Tháp thử thách làm bằng HTML/CSS, không thư viện; hình Kenney Tiny Dungeon (CC0). Kaplay + Tiny Town để dành cho bản đồ làng | người học | v1.5.0 |
+| 2026-12-08 | Cấp độ đổi thành Band hạng 0 → 8.5, theo 4 kỹ năng, chặn bởi ải và thi thử; giảm EXP thưởng lớn để lên Band chậm như thực tế | người học | v1.6.0 |
+| 2026-12-08 | Thay Band hạng bằng 11 bậc (0 Tân binh → 10 God): 7 chỉ số 0–100 mỗi bậc theo đúng kỹ năng đã làm, đủ 100 thì thi Thử thách thăng bậc có giờ, khó dần; vàng nhân theo bậc | người học | v1.7.0 |
 
 ## Blockers
 - Phase 5: cần người học đồng ý chi phí/tài khoản.

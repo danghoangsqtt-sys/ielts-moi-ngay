@@ -1,0 +1,54 @@
+{
+  "module": "plants",
+  "count": 4,
+  "bytes": 4113,
+  "items": [
+    {
+      "id": "bush",
+      "file": "plants/bush.svg",
+      "name": "Bụi cây",
+      "en": "bush",
+      "tags": [
+        "plant"
+      ],
+      "size": 16,
+      "bytes": 825
+    },
+    {
+      "id": "flowers",
+      "file": "plants/flowers.svg",
+      "name": "Hoa dại",
+      "en": "flower",
+      "tags": [
+        "plant",
+        "decor"
+      ],
+      "size": 16,
+      "bytes": 946
+    },
+    {
+      "id": "oak-tree",
+      "file": "plants/oak-tree.svg",
+      "name": "Cây sồi",
+      "en": "oak tree",
+      "tags": [
+        "plant",
+        "tree"
+      ],
+      "size": 16,
+      "bytes": 1187
+    },
+    {
+      "id": "pine-tree",
+      "file": "plants/pine-tree.svg",
+      "name": "Cây thông",
+      "en": "pine tree",
+      "tags": [
+        "plant",
+        "tree"
+      ],
+      "size": 16,
+      "bytes": 1155
+    }
+  ]
+}

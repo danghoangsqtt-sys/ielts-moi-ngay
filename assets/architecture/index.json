@@ -1,0 +1,103 @@
+{
+  "module": "architecture",
+  "count": 8,
+  "bytes": 8761,
+  "items": [
+    {
+      "id": "farmhouse",
+      "file": "architecture/countryside/farmhouse.svg",
+      "name": "Nhà nông trại",
+      "en": "farm",
+      "tags": [
+        "building",
+        "countryside"
+      ],
+      "size": 16,
+      "bytes": 1240
+    },
+    {
+      "id": "fence",
+      "file": "architecture/countryside/fence.svg",
+      "name": "Hàng rào",
+      "en": "fence",
+      "tags": [
+        "building",
+        "countryside"
+      ],
+      "size": 16,
+      "bytes": 1001
+    },
+    {
+      "id": "hermit-hut",
+      "file": "architecture/hermitage/hermit-hut.svg",
+      "name": "Lều ẩn sĩ",
+      "en": "hut",
+      "tags": [
+        "building",
+        "hermitage"
+      ],
+      "size": 16,
+      "bytes": 1026
+    },
+    {
+      "id": "stone-shrine",
+      "file": "architecture/hermitage/stone-shrine.svg",
+      "name": "Miếu đá cổ",
+      "en": "shrine",
+      "tags": [
+        "building",
+        "hermitage"
+      ],
+      "size": 16,
+      "bytes": 1073
+    },
+    {
+      "id": "townhouse",
+      "file": "architecture/town/townhouse.svg",
+      "name": "Nhà phố",
+      "en": "house",
+      "tags": [
+        "building",
+        "town"
+      ],
+      "size": 16,
+      "bytes": 1127
+    },
+    {
+      "id": "watchtower",
+      "file": "architecture/town/watchtower.svg",
+      "name": "Tháp canh",
+      "en": "tower",
+      "tags": [
+        "building",
+        "town"
+      ],
+      "size": 16,
+      "bytes": 1005
+    },
+    {
+      "id": "cottage",
+      "file": "architecture/village/cottage.svg",
+      "name": "Nhà tranh",
+      "en": "cottage",
+      "tags": [
+        "building",
+        "village"
+      ],
+      "size": 16,
+      "bytes": 1137
+    },
+    {
+      "id": "well",
+      "file": "architecture/village/well.svg",
+      "name": "Giếng làng",
+      "en": "well",
+      "tags": [
+        "building",
+        "village"
+      ],
+      "size": 16,
+      "bytes": 1152
+    }
+  ]
+}

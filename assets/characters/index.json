@@ -1,0 +1,82 @@
+{
+  "module": "characters",
+  "count": 6,
+  "bytes": 4344,
+  "items": [
+    {
+      "id": "kd-knight",
+      "file": "characters/kd-knight.png",
+      "name": "Hiệp sĩ mũ giáp",
+      "en": "knight",
+      "tags": [
+        "hero",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0096 (CC0)",
+      "size": 16,
+      "bytes": 206
+    },
+    {
+      "id": "kd-warrior",
+      "file": "characters/kd-warrior.png",
+      "name": "Chiến binh",
+      "en": "warrior",
+      "tags": [
+        "hero",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0098 (CC0)",
+      "size": 16,
+      "bytes": 238
+    },
+    {
+      "id": "kd-wizard",
+      "file": "characters/kd-wizard.png",
+      "name": "Phù thuỷ",
+      "en": "wizard",
+      "tags": [
+        "hero",
+        "kenney"
+      ],
+      "source": "Kenney Tiny Dungeon, tile_0084 (CC0)",
+      "size": 16,
+      "bytes": 232
+    },
+    {
+      "id": "knight",
+      "file": "characters/knight.svg",
+      "name": "Hiệp sĩ",
+      "en": "knight",
+      "tags": [
+        "hero",
+        "class"
+      ],
+      "size": 16,
+      "bytes": 1266
+    },
+    {
+      "id": "mage",
+      "file": "characters/mage.svg",
+      "name": "Pháp sư",
+      "en": "mage",
+      "tags": [
+        "hero",
+        "class"
+      ],
+      "size": 16,
+      "bytes": 1110
+    },
+    {
+      "id": "ranger",
+      "file": "characters/ranger.svg",
+      "name": "Cung thủ",
+      "en": "ranger",
+      "tags": [
+        "hero",
+        "class"
+      ],
+      "size": 16,
+      "bytes": 1292
+    }
+  ]
+}

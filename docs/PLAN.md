@@ -20,7 +20,23 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] v1.3.2 Thư mục máy tính thành bản clone git (`chore/enh-4-git-sync`), `.gitattributes` chuẩn LF, số bản hiện đúng trong Cài đặt (`APP_VERSION`)
 - [x] v1.3.1 Nhân vật 10 dạng bằng ảnh pixel (thay SVG), mở theo cấp + ải Band; biểu tượng app God of Lang
 
-## v1.4 · Ổn định và kiểm thử (ưu tiên cao, ~1 tuần)
+## v1.4 · Game fantasy vừa học vừa chơi
+- [x] v1.4.0 Gói hình game theo module (46 hình pixel, 47 KB), công cụ `tools/pixel/build.mjs`, cache riêng trên máy, xem trong Cài đặt; hướng dẫn VRoid
+- [ ] Người học làm 3 nhân vật + 3 NPC bằng VRoid theo `assets/VROID.md`, gửi về để ghép
+- [x] Khảo sát thư viện game và kho hình CC0 (`docs/GAME-LIBS.md`); tải Kenney Tiny Dungeon (26 hình)
+- [x] v1.5.0 Tháp thử thách: leo tầng bằng câu hỏi, boss mỗi 10 tầng, điểm lưu mỗi 5 tầng, chỉ thưởng tầng mới (SPEC 4.10)
+- [x] v1.5.1 Đồ hoạ Tháp: tường, đèn, màu theo tầng, hiệu ứng đánh, trúng đòn, hạ gục, xu bay
+- [x] v1.6.0 Band hạng 0 → 8.5 thay cấp độ (khắc nghiệt, theo 4 kỹ năng, chặn bởi ải), giảm EXP thưởng lớn, hộp chúc mừng mới (SPEC 4.6, 4.11)
+- [x] v1.7.0 Bậc 0 → 10 (Tân binh → God), 7 chỉ số 0–100 mỗi bậc, Thử thách thăng bậc có giờ + phần Viết, vàng nhân theo bậc (`docs/RANK.md`)
+- [ ] Theo dõi 2–4 tuần dữ liệu báo cáo để chỉnh `STAT_COST` và `PROMO` nếu quá nhanh hoặc quá chậm
+- [ ] Claude soạn thêm đề cấp 4–5 cho thử thách bậc cao (hiện mỗi cấp 6 câu, 1 bài đọc, 1 bài nghe)
+- [ ] Người học tạo ảnh `hero-11.webp` cho bậc 9 (Đại hiền giả thức tỉnh)
+- [ ] Phần Nói trong thử thách thăng bậc (ghi âm ≥ N giây)
+- [ ] Rèn vũ khí: dùng vàng + làm đúng bài để nâng vũ khí (không cần thư viện)
+- [ ] Bảng nhiệm vụ: nhiệm vụ của NPC gắn với bài học (không cần thư viện)
+- [ ] Bản đồ làng đi lại được: Kaplay (`vendor/kaplay.mjs`, tải khi mở) + Kenney Tiny Town, bản đồ vẽ bằng Tiled
+
+## v1.4.x · Ổn định và kiểm thử (ưu tiên cao, ~1 tuần)
 - [ ] Script kiểm thử khói Playwright `tests/smoke.mjs`: mở mọi tab, chạy kiểm tra đầu vào, mỗi game 1 lượt, mở rương, mua đồ. Đạt: 0 lỗi console.
 - [ ] Hàm `migrate()` khi khởi động: đổi tên khoá cũ, đặt giá trị mặc định, ghi `schemaVersion`.
 - [ ] Màn hình "Có bản mới, tải lại" khi service worker cập nhật.
