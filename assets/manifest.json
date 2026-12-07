@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "built": "2026-12-07",
+  "modules": {
+    "architecture": {
+      "count": 8,
+      "bytes": 8761,
+      "index": "architecture/index.json",
+      "files": [
+        "architecture/countryside/farmhouse.svg",
+        "architecture/countryside/fence.svg",
+        "architecture/hermitage/hermit-hut.svg",
+        "architecture/hermitage/stone-shrine.svg",
+        "architecture/town/townhouse.svg",
+        "architecture/town/watchtower.svg",
+        "architecture/village/cottage.svg",
+        "architecture/village/well.svg"
+      ]
+    },
+    "characters": {
+      "count": 3,
+      "bytes": 3668,
+      "index": "characters/index.json",
+      "files": [
+        "characters/knight.svg",
+        "characters/mage.svg",
+        "characters/ranger.svg"
+      ]
+    },
+    "decorations": {
+      "count": 5,
+      "bytes": 4791,
+      "index": "decorations/index.json",
+      "files": [
+        "decorations/banner.svg",
+        "decorations/barrel.svg",
+        "decorations/crate.svg",
+        "decorations/lantern.svg",
+        "decorations/signpost.svg"
+      ]
+    },
+    "items": {
+      "count": 7,
+      "bytes": 5328,
+      "index": "items/index.json",
+      "files": [
+        "items/chest.svg",
+        "items/coin.svg",
+        "items/gem.svg",
+        "items/key.svg",
+        "items/potion-health.svg",
+        "items/potion-mana.svg",
+        "items/scroll.svg"
+      ]
+    },
+    "map-tiles": {
+      "count": 4,
+      "bytes": 3358,
+      "index": "map-tiles/index.json",
+      "files": [
+        "map-tiles/dirt-path.svg",
+        "map-tiles/grass.svg",
+        "map-tiles/stone-floor.svg",
+        "map-tiles/water.svg"
+      ]
+    },
+    "monsters": {
+      "count": 5,
+      "bytes": 7365,
+      "index": "monsters/index.json",
+      "files": [
+        "monsters/bat.svg",
+        "monsters/boss-dragon.svg",
+        "monsters/goblin.svg",
+        "monsters/skeleton.svg",
+        "monsters/slime.svg"
+      ]
+    },
+    "npcs": {
+      "count": 3,
+      "bytes": 3712,
+      "index": "npcs/index.json",
+      "files": [
+        "npcs/blacksmith.svg",
+        "npcs/merchant.svg",
+        "npcs/village-elder.svg"
+      ]
+    },
+    "plants": {
+      "count": 4,
+      "bytes": 4113,
+      "index": "plants/index.json",
+      "files": [
+        "plants/bush.svg",
+        "plants/flowers.svg",
+        "plants/oak-tree.svg",
+        "plants/pine-tree.svg"
+      ]
+    },
+    "quests": {
+      "count": 3,
+      "bytes": 3464,
+      "index": "quests/index.json",
+      "files": [
+        "quests/frame-corner.svg",
+        "quests/quest-board.svg",
+        "quests/quest-note.svg"
+      ]
+    },
+    "weapons": {
+      "count": 4,
+      "bytes": 3792,
+      "index": "weapons/index.json",
+      "files": [
+        "weapons/bow.svg",
+        "weapons/shield.svg",
+        "weapons/staff.svg",
+        "weapons/sword.svg"
+      ]
+    }
+  },
+  "totalBytes": 48352
+}

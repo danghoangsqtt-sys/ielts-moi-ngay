@@ -1,0 +1,69 @@
+{
+  "module": "monsters",
+  "count": 5,
+  "bytes": 7365,
+  "items": [
+    {
+      "id": "bat",
+      "file": "monsters/bat.svg",
+      "name": "Dơi đêm",
+      "en": "bat",
+      "tags": [
+        "monster",
+        "lv1",
+        "flying"
+      ],
+      "size": 16,
+      "bytes": 954
+    },
+    {
+      "id": "boss-dragon",
+      "file": "monsters/boss-dragon.svg",
+      "name": "Rồng lửa (boss)",
+      "en": "dragon",
+      "tags": [
+        "monster",
+        "boss"
+      ],
+      "size": 32,
+      "bytes": 2825
+    },
+    {
+      "id": "goblin",
+      "file": "monsters/goblin.svg",
+      "name": "Yêu tinh",
+      "en": "goblin",
+      "tags": [
+        "monster",
+        "lv2"
+      ],
+      "size": 16,
+      "bytes": 1417
+    },
+    {
+      "id": "skeleton",
+      "file": "monsters/skeleton.svg",
+      "name": "Bộ xương",
+      "en": "skeleton",
+      "tags": [
+        "monster",
+        "lv3",
+        "undead"
+      ],
+      "size": 16,
+      "bytes": 1241
+    },
+    {
+      "id": "slime",
+      "file": "monsters/slime.svg",
+      "name": "Slime xanh",
+      "en": "slime",
+      "tags": [
+        "monster",
+        "lv1"
+      ],
+      "size": 16,
+      "bytes": 928
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 07/12/2026 · ứng với app v1.3.3 (service worker `ielts-v10`)
+Phiên bản đặc tả: 1.0 · cập nhật 07/12/2026 · ứng với app v1.4.0 (service worker `ielts-v11`, gói hình `ielts-assets-v1`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -84,6 +84,13 @@ Nghe (TTS hoặc audio), Đọc (tô sáng từ đã học), Phát âm (nhận g
 
 ### 4.8 Nhắc học
 File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android (không đảm bảo). Huy hiệu số thẻ đến hạn.
+
+### 4.9 Gói hình game (v1.4)
+- Phong cách **fantasy Âu Mỹ**, tự thiết kế; lấy cảm hứng từ game nhập vai pixel nhưng không dùng tên, hệ thống hay hình của game nào.
+- `assets/<module>/`: characters, npcs, monsters, weapons, items, map-tiles, plants, architecture (town, countryside, village, hermitage), quests, decorations. Mô tả ở `assets/README.md`.
+- Hình pixel viết dạng lưới chữ `.px`, dựng ra `.svg` bằng `node tools/pixel/build.mjs` (chỉ khi sửa hình; app vẫn không có bước build). Nhân vật và NPC sẽ thay bằng ảnh làm từ VRoid Studio (`assets/VROID.md`).
+- Ngân sách cả gói ≤ 600 KB (hiện 47 KB). Hình lưu trên máy người học ở kho cache riêng `ielts-assets-v1`, không bị xoá khi app cập nhật mã.
+- Mỗi hình có tên tiếng Anh làm từ vựng; Cài đặt → "Gói hình game" xem toàn bộ, bấm để nghe đọc, lưu cả gói về máy.
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 

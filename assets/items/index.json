@@ -1,0 +1,91 @@
+{
+  "module": "items",
+  "count": 7,
+  "bytes": 5328,
+  "items": [
+    {
+      "id": "chest",
+      "file": "items/chest.svg",
+      "name": "Rương báu",
+      "en": "treasure chest",
+      "tags": [
+        "item",
+        "reward"
+      ],
+      "size": 16,
+      "bytes": 736
+    },
+    {
+      "id": "coin",
+      "file": "items/coin.svg",
+      "name": "Đồng vàng",
+      "en": "gold coin",
+      "tags": [
+        "item",
+        "currency"
+      ],
+      "size": 16,
+      "bytes": 840
+    },
+    {
+      "id": "gem",
+      "file": "items/gem.svg",
+      "name": "Đá quý",
+      "en": "gem",
+      "tags": [
+        "item",
+        "currency"
+      ],
+      "size": 16,
+      "bytes": 687
+    },
+    {
+      "id": "key",
+      "file": "items/key.svg",
+      "name": "Chìa khoá cổ",
+      "en": "key",
+      "tags": [
+        "item",
+        "quest"
+      ],
+      "size": 16,
+      "bytes": 623
+    },
+    {
+      "id": "potion-health",
+      "file": "items/potion-health.svg",
+      "name": "Bình máu",
+      "en": "health potion",
+      "tags": [
+        "item",
+        "consumable"
+      ],
+      "size": 16,
+      "bytes": 744
+    },
+    {
+      "id": "potion-mana",
+      "file": "items/potion-mana.svg",
+      "name": "Bình năng lượng",
+      "en": "mana potion",
+      "tags": [
+        "item",
+        "consumable"
+      ],
+      "size": 16,
+      "bytes": 742
+    },
+    {
+      "id": "scroll",
+      "file": "items/scroll.svg",
+      "name": "Cuộn giấy phép",
+      "en": "scroll",
+      "tags": [
+        "item",
+        "quest"
+      ],
+      "size": 16,
+      "bytes": 956
+    }
+  ]
+}

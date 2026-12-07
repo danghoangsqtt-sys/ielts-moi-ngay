@@ -20,7 +20,12 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] v1.3.2 Thư mục máy tính thành bản clone git (`chore/enh-4-git-sync`), `.gitattributes` chuẩn LF, số bản hiện đúng trong Cài đặt (`APP_VERSION`)
 - [x] v1.3.1 Nhân vật 10 dạng bằng ảnh pixel (thay SVG), mở theo cấp + ải Band; biểu tượng app God of Lang
 
-## v1.4 · Ổn định và kiểm thử (ưu tiên cao, ~1 tuần)
+## v1.4 · Game fantasy vừa học vừa chơi
+- [x] v1.4.0 Gói hình game theo module (46 hình pixel, 47 KB), công cụ `tools/pixel/build.mjs`, cache riêng trên máy, xem trong Cài đặt; hướng dẫn VRoid
+- [ ] Người học làm 3 nhân vật + 3 NPC bằng VRoid theo `assets/VROID.md`, gửi về để ghép
+- [ ] Chọn tính năng chơi đầu tiên (đề xuất: Tháp thử thách, Rèn vũ khí, Bản đồ làng, Bảng nhiệm vụ) rồi viết đặc tả
+
+## v1.4.x · Ổn định và kiểm thử (ưu tiên cao, ~1 tuần)
 - [ ] Script kiểm thử khói Playwright `tests/smoke.mjs`: mở mọi tab, chạy kiểm tra đầu vào, mỗi game 1 lượt, mở rương, mua đồ. Đạt: 0 lỗi console.
 - [ ] Hàm `migrate()` khi khởi động: đổi tên khoá cũ, đặt giá trị mặc định, ghi `schemaVersion`.
 - [ ] Màn hình "Có bản mới, tải lại" khi service worker cập nhật.

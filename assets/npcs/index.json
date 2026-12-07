@@ -1,0 +1,43 @@
+{
+  "module": "npcs",
+  "count": 3,
+  "bytes": 3712,
+  "items": [
+    {
+      "id": "blacksmith",
+      "file": "npcs/blacksmith.svg",
+      "name": "Thợ rèn",
+      "en": "blacksmith",
+      "tags": [
+        "npc",
+        "shop"
+      ],
+      "size": 16,
+      "bytes": 1384
+    },
+    {
+      "id": "merchant",
+      "file": "npcs/merchant.svg",
+      "name": "Thương nhân",
+      "en": "merchant",
+      "tags": [
+        "npc",
+        "shop"
+      ],
+      "size": 16,
+      "bytes": 1099
+    },
+    {
+      "id": "village-elder",
+      "file": "npcs/village-elder.svg",
+      "name": "Trưởng làng",
+      "en": "village elder",
+      "tags": [
+        "npc",
+        "quest-giver"
+      ],
+      "size": 16,
+      "bytes": 1229
+    }
+  ]
+}

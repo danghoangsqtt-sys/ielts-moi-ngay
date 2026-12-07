@@ -4,7 +4,7 @@
 /* ---------------- Tiện ích ---------------- */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const APP_VERSION = '1.3.3'; // tăng cùng VERSION trong sw.js
+const APP_VERSION = '1.4.0'; // tăng cùng VERSION trong sw.js
 const DAY = 864e5;
 const pad = (n) => String(n).padStart(2, '0');
 const dstr = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
@@ -1772,6 +1772,10 @@ async function viewMore(el) {
   <label for="rate">Tốc độ đọc: <span id="rv">${S.rate}</span>×</label><input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="${S.rate}">
   <button class="btn block" style="margin-top:8px" data-say="Welcome to your daily IELTS practice.">Thử giọng đọc</button>
 
+  <div class="section">🎮 Gói hình game</div>
+  <p class="small muted" style="margin-top:0">Hình nhân vật, quái, vật phẩm, bản đồ cho phần chơi. Lưu một lần trên máy này, chơi được khi không có mạng.</p>
+  <details class="toggle" id="gal"><summary>Xem bộ hình và từ tiếng Anh</summary><div id="galBody" class="muted small">Đang tải…</div></details>
+
   <div class="section">Sao lưu dữ liệu</div>
   <p class="small muted" style="margin-top:0">Dữ liệu chỉ nằm trên máy này. Xoá app hoặc xoá dữ liệu trình duyệt là mất hết, nên thỉnh thoảng hãy xuất một bản sao lưu.</p>
   <div class="row"><button class="btn grow" id="exp">Xuất dữ liệu</button><label class="btn grow" style="margin:0;color:var(--text)">Khôi phục<input type="file" id="restore" accept=".json" hidden></label></div>
@@ -1803,7 +1807,38 @@ async function viewMore(el) {
   $('#acc').onchange = (e) => saveS({ accent: e.target.value });
   $('#rate').oninput = (e) => { $('#rv').textContent = e.target.value; saveS({ rate: +e.target.value }); };
   $('#exp').onclick = () => exportBackup();
+  $('#gal').ontoggle = () => { if ($('#gal').open) viewGallery($('#galBody')); };
   $('#wipe').onclick = async () => { if (!confirm('Xoá toàn bộ từ vựng, bài học và tiến độ? Không thể hoàn tác.')) return; for (const s of ['cards', 'texts', 'meta']) await clearStore(s); await setMeta('seeded', true); toast('Đã xoá'); go('today'); };
+}
+
+/* ---------------- Gói hình game (assets/) ---------------- */
+const ASSET_CACHE = 'ielts-assets-v1'; // trùng tên trong sw.js
+const MODULE_NAMES = { characters: 'Nhân vật', npcs: 'NPC', monsters: 'Quái vật', weapons: 'Vũ khí', items: 'Vật phẩm', 'map-tiles': 'Ô bản đồ', plants: 'Thực vật', architecture: 'Kiến trúc', quests: 'Nhiệm vụ', decorations: 'Trang trí' };
+async function assetIndex() {
+  const man = await (await fetch('./assets/manifest.json')).json();
+  const mods = await Promise.all(Object.keys(man.modules).map(async (m) => (await fetch(`./assets/${man.modules[m].index}`)).json()));
+  return { man, mods };
+}
+async function assetsSaved(files) {
+  if (!('caches' in window)) return 0;
+  const c = await caches.open(ASSET_CACHE); let n = 0;
+  for (const f of files) if (await c.match(new URL('./assets/' + f, location.href).href)) n++;
+  return n;
+}
+async function viewGallery(el) {
+  let data; try { data = await assetIndex(); } catch { el.textContent = 'Chưa tải được gói hình. Cần mạng ở lần mở đầu.'; return; }
+  const { man, mods } = data; const files = mods.flatMap((m) => m.items.map((x) => x.file));
+  const saved = await assetsSaved(files);
+  el.innerHTML = `<p class="small" style="margin:8px 0">${files.length} hình · ${(man.totalBytes / 1024).toFixed(0)} KB · đã lưu trên máy <b>${saved}/${files.length}</b></p>
+    ${saved < files.length ? '<button class="btn block" id="galSave">⬇️ Lưu cả gói hình về máy</button>' : '<p class="small">✅ Đã lưu đủ, chơi được khi không có mạng.</p>'}
+    ${mods.map((m) => `<div class="section" style="margin-top:14px">${MODULE_NAMES[m.module] || m.module} <span class="muted small">${m.count}</span></div>
+    <div class="sprites">${m.items.map((x) => `<button class="sprite" data-say="${esc(x.en)}" title="${esc(x.name)}"><img src="./assets/${esc(x.file)}" alt="${esc(x.name)}" loading="lazy" width="48" height="48"><b>${esc(x.en)}</b><span>${esc(x.name)}</span></button>`).join('')}</div>`).join('')}`;
+  $('#galSave') && ($('#galSave').onclick = async (e) => {
+    e.target.disabled = true; e.target.textContent = 'Đang lưu…';
+    try { await (await caches.open(ASSET_CACHE)).addAll(files.map((f) => './assets/' + f)); toast('Đã lưu gói hình trên máy'); }
+    catch { toast('Lưu chưa xong, kiểm tra mạng rồi thử lại'); }
+    viewGallery(el);
+  });
 }
 
 /* ---------------- Khởi động ---------------- */

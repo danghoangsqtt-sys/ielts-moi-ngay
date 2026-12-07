@@ -1,0 +1,56 @@
+{
+  "module": "map-tiles",
+  "count": 4,
+  "bytes": 3358,
+  "items": [
+    {
+      "id": "dirt-path",
+      "file": "map-tiles/dirt-path.svg",
+      "name": "Đường đất",
+      "en": "path",
+      "tags": [
+        "tile",
+        "walkable"
+      ],
+      "size": 16,
+      "bytes": 748
+    },
+    {
+      "id": "grass",
+      "file": "map-tiles/grass.svg",
+      "name": "Cỏ",
+      "en": "grass",
+      "tags": [
+        "tile",
+        "walkable"
+      ],
+      "size": 16,
+      "bytes": 865
+    },
+    {
+      "id": "stone-floor",
+      "file": "map-tiles/stone-floor.svg",
+      "name": "Nền đá",
+      "en": "stone floor",
+      "tags": [
+        "tile",
+        "walkable",
+        "dungeon"
+      ],
+      "size": 16,
+      "bytes": 1185
+    },
+    {
+      "id": "water",
+      "file": "map-tiles/water.svg",
+      "name": "Nước",
+      "en": "water",
+      "tags": [
+        "tile",
+        "blocked"
+      ],
+      "size": 16,
+      "bytes": 560
+    }
+  ]
+}

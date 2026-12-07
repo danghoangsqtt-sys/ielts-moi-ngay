@@ -1,0 +1,43 @@
+{
+  "module": "characters",
+  "count": 3,
+  "bytes": 3668,
+  "items": [
+    {
+      "id": "knight",
+      "file": "characters/knight.svg",
+      "name": "Hiệp sĩ",
+      "en": "knight",
+      "tags": [
+        "hero",
+        "class"
+      ],
+      "size": 16,
+      "bytes": 1266
+    },
+    {
+      "id": "mage",
+      "file": "characters/mage.svg",
+      "name": "Pháp sư",
+      "en": "mage",
+      "tags": [
+        "hero",
+        "class"
+      ],
+      "size": 16,
+      "bytes": 1110
+    },
+    {
+      "id": "ranger",
+      "file": "characters/ranger.svg",
+      "name": "Cung thủ",
+      "en": "ranger",
+      "tags": [
+        "hero",
+        "class"
+      ],
+      "size": 16,
+      "bytes": 1292
+    }
+  ]
+}

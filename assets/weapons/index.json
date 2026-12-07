@@ -1,0 +1,55 @@
+{
+  "module": "weapons",
+  "count": 4,
+  "bytes": 3792,
+  "items": [
+    {
+      "id": "bow",
+      "file": "weapons/bow.svg",
+      "name": "Cung gỗ",
+      "en": "bow",
+      "tags": [
+        "weapon",
+        "ranged"
+      ],
+      "size": 16,
+      "bytes": 886
+    },
+    {
+      "id": "shield",
+      "file": "weapons/shield.svg",
+      "name": "Khiên hiệp sĩ",
+      "en": "shield",
+      "tags": [
+        "weapon",
+        "armor"
+      ],
+      "size": 16,
+      "bytes": 1099
+    },
+    {
+      "id": "staff",
+      "file": "weapons/staff.svg",
+      "name": "Gậy phép",
+      "en": "staff",
+      "tags": [
+        "weapon",
+        "magic"
+      ],
+      "size": 16,
+      "bytes": 793
+    },
+    {
+      "id": "sword",
+      "file": "weapons/sword.svg",
+      "name": "Kiếm thép",
+      "en": "sword",
+      "tags": [
+        "weapon",
+        "melee"
+      ],
+      "size": 16,
+      "bytes": 1014
+    }
+  ]
+}
