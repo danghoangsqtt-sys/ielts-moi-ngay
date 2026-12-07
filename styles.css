@@ -153,3 +153,26 @@ details.toggle[open]>summary::before{transform:rotate(90deg)}
 .meter i{width:5px;height:12px;border-radius:2px;background:var(--line-2)}
 .meter i.on{background:var(--green)}
 mark.w{background:var(--yellow-bg);color:inherit;border-radius:3px;padding:0 2px;cursor:pointer;border-bottom:1px dashed var(--yellow-tx)}
+
+/* Nhân vật & nhiệm vụ */
+.herocard{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 8px;border:1px solid var(--line);border-radius:12px;margin-bottom:14px;cursor:pointer;background:linear-gradient(180deg,#fffdf6,#fff)}
+.herocard:active{background:var(--hover)}
+.hc-art svg{display:block;border-radius:10px}
+.xpbar{height:8px;background:var(--gray-bg);border-radius:9px;overflow:hidden;margin:6px 0 3px;border:1px solid var(--line)}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#f2c14e,#f08a3c);border-radius:9px;transition:width .3s}
+.statrow{display:flex;align-items:center;gap:10px;padding:6px 0}
+.statrow .sn{width:96px;font-size:.9rem}
+.statrow .sb{flex:1;height:8px;border-radius:9px;background:var(--gray-bg);overflow:hidden}
+.statrow .sb i{display:block;height:100%;border-radius:9px}
+.statrow b{width:24px;text-align:right}
+.swatch{width:32px;height:32px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line-2);cursor:pointer}
+.swatch.on{box-shadow:0 0 0 2px var(--blue)}
+.lvup{position:fixed;inset:0;background:rgba(15,15,15,.45);display:grid;place-items:center;z-index:20;padding:20px;animation:fade .2s}
+.lvbox{background:#fff;border-radius:16px;padding:20px;max-width:320px;width:100%;text-align:center;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+.lvtitle{font-weight:800;font-size:1.6rem;letter-spacing:.04em;background:linear-gradient(90deg,#f08a3c,#e0607e,#8e6ad8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lvhero svg{width:180px;height:auto}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes fade{from{opacity:0}}
+.ipagrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ipa{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.ipa b{font-size:1.1rem;font-weight:600}.ipa span{font-size:.75rem;color:var(--muted)}

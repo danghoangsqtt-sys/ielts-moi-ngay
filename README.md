@@ -11,6 +11,12 @@ Web app tĩnh (HTML + JS, không cần máy chủ, không cần build). Dữ li�
 - **Nhắc học**: tệp lịch .ics / Google Calendar lặp lại hằng ngày, thông báo nền trên Android (không đảm bảo giờ), số thẻ trên biểu tượng app.
 - **Sao lưu / khôi phục** ra tệp JSON.
 
+## Bản 1.2: nhắc lại, liên kết, nhân vật
+- Ôn tập: thẻ mới/thẻ quên được hỏi lại trong buổi (1 và 10 phút), rồi giãn 1-3-7-14-30-60-120-240 ngày. Mỗi thẻ mới kèm 1 bài tập. Từ sai ở bất kỳ đâu quay lại phần ôn. Đánh dấu ⭐ từ khó.
+- Bài tập liên kết: điền từ vào đoạn, ghép collocation, viết câu nối chủ đề, xếp từ theo chủ đề. Luyện ngữ pháp gõ đáp án.
+- Luyện tập: Nghe, Đọc (tô sáng từ đã học), Phát âm (nhận giọng nói của trình duyệt hoặc ghi âm), IPA (bảng 44 âm), Nói (đề Part 1-2-3, đếm giờ), Viết (đề nhật ký và Task 2, đếm từ).
+- Nhân vật: 7 chỉ số kỹ năng, EXP, cấp độ, trang bị mở theo cấp và theo chỉ số. 9 nhiệm vụ hằng ngày chỉ tự tick khi app ghi nhận đã làm.
+
 ## Giới hạn cần biết
 - Web app không có máy chủ thì **không thể báo đúng giờ**. Cách chắc chắn: thêm lịch nhắc vào ứng dụng Lịch (nút trong app).
 - iPhone: thông báo web chỉ có từ iOS 16.4, khi đã "Thêm vào MH chính", và cần máy chủ gửi (Web Push). Bản này chưa có máy chủ.

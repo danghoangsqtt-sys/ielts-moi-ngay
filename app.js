@@ -49,6 +49,7 @@ async function bump(kind, n = 1) {
   log[k] = log[k] || { reviews: 0, games: 0, reading: 0, listening: 0 };
   log[k][kind] = (log[k][kind] || 0) + n;
   await setMeta('log', log);
+  await checkQuests();
 }
 function streak(log) {
   const active = (k) => log[k] && Object.values(log[k]).some((v) => v > 0);
@@ -232,9 +233,9 @@ async function testNotification() {
 
 /* ---------------- Điều hướng ---------------- */
 const state = { tab: 'today', sub: null, subTitle: '' };
-const TITLES = { today: 'Hôm nay', review: 'Ôn tập', games: 'Trò chơi', practice: 'Nghe · Đọc', library: 'Kho bài', more: 'Thêm bài & Cài đặt' };
+const TITLES = { today: 'Hôm nay', review: 'Ôn tập', games: 'Trò chơi', practice: 'Luyện tập', library: 'Kho bài', more: 'Thêm bài & Cài đặt' };
 const PAGE_ICON = { today: '☀️', review: '🗂️', games: '🎲', practice: '🎧', library: '📚', more: '⚙️' };
-const PAGE_SUB = { review: 'Ôn đúng lúc sắp quên, nhớ lâu hơn.', games: 'Học từ mà không thấy chán.', practice: 'Mỗi ngày một bài nghe hoặc một bài đọc.', library: 'Toàn bộ từ vựng, collocation và ngữ pháp của bạn.', more: 'Nhập bài mới, nhắc học, sao lưu.' };
+const PAGE_SUB = { review: 'Ôn đúng lúc sắp quên, nhớ lâu hơn.', games: 'Học từ mà không thấy chán.', practice: 'Nghe, đọc, phát âm, IPA, nói và viết.', library: 'Toàn bộ từ vựng, collocation và ngữ pháp của bạn.', more: 'Nhập bài mới, nhắc học, sao lưu.' };
 function go(tab, sub = null, subTitle = '') { window.speechSynthesis?.cancel(); if (tab !== 'review') session = null; state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
 document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => go(b.dataset.tab));
 $('#settingsBtn').onclick = () => go('more');
@@ -262,6 +263,8 @@ async function nextStep() {
   const words = cards.filter((c) => c.type !== 'grammar');
   const n = due.length + fresh.length;
   if (n) return { em: '🗂️', t: `Ôn ${n} thẻ`, d: `${due.length} thẻ đến hạn · ${fresh.length} thẻ mới, mỗi thẻ mới kèm 1 bài tập`, act: () => go('review') };
+  const q = QUESTS.find((x) => x.id !== 'rev' && (x.v(L) || 0) < x.need && (x.id !== 'lis' || texts.some((t) => t.kind === 'listening')) && (x.id !== 'rea' || texts.some((t) => t.kind === 'reading')) && (x.id !== 'gram' || cards.some((c) => c.type === 'grammar')));
+  if (q) return { em: q.em, t: q.t, d: `Nhiệm vụ hằng ngày · +${QUEST_XP} EXP ${SKILLS[q.sk].name}`, act: q.go };
   const weak = words.filter((c) => c.hard || (c.weak || 0) > 0 || (c.seen && rungOf(c) <= 1));
   if (!L.games && words.length >= 4) return { em: '✅', t: 'Trắc nghiệm nhanh 10 câu', d: weak.length >= 4 ? `Tập trung vào ${weak.length} từ khó và từ vừa học` : 'Ôn lại từ bằng trò chơi', act: () => startGame('quiz', weak.length >= 4 ? weak : words, 'Trắc nghiệm') };
   if (!L.linked && words.filter((c) => findTerm(c.example, c.front)).length >= 3) return { em: '📝', t: 'Điền từ vào đoạn', d: 'Bài tập liên kết: dùng từ của nhiều bài trong ngữ cảnh', act: () => startGame('cloze', words, 'Điền từ vào đoạn') };
@@ -297,7 +300,7 @@ function bindWarm(el) {
     render();
     setTimeout(async () => {
       warm.i++; warm.picked = null;
-      if (warm.i >= warm.qs.length) { await setMeta('warmup', dstr()); await bump('warmup'); toast(`Khởi động xong: đúng ${warm.score}/3${warm.score < 3 ? '. Từ sai đã vào phần ôn.' : ' 🎉'}`, 3000); }
+      if (warm.i >= warm.qs.length) { await setMeta('warmup', dstr()); await bump('warmup'); await award('voc', 5); toast(`Khởi động xong: đúng ${warm.score}/3${warm.score < 3 ? '. Từ sai đã vào phần ôn.' : ' 🎉'}`, 3000); }
       if (state.tab === 'today') render();
     }, 900);
   });
@@ -323,13 +326,8 @@ async function viewToday(el) {
   const hard = cards.filter((c) => c.hard).length;
   const count = (t) => cards.filter((c) => c.type === t).length;
   const n = due.length + fresh.length;
-  const tasks = [
-    [n === 0 && (L.reviews || 0) > 0, `Ôn ${due.length} thẻ đến hạn và ${fresh.length} thẻ mới`, 'review', n === 0 && !(L.reviews) ? 'Không có thẻ nào hôm nay' : `Đã ôn ${L.reviews || 0} lượt`],
-    [(L.games || 0) > 0, 'Chơi 1 trò chơi từ vựng', 'games', `${L.games || 0} lượt hôm nay`],
-    [(L.linked || 0) > 0, 'Làm 1 bài tập liên kết', 'games', 'Điền đoạn, ghép collocation, viết câu, xếp chủ đề'],
-    [(L.listening || 0) > 0, 'Luyện nghe 1 bài', 'practice', `${texts.filter((t) => t.kind === 'listening').length} bài trong kho`],
-    [(L.reading || 0) > 0, 'Luyện đọc 1 bài', 'practice', `${texts.filter((t) => t.kind === 'reading').length} bài trong kho`],
-  ];
+  if (state.sub === 'hero') return viewHero(el);
+  const tasks = QUESTS.map((q) => { const v = Math.min(q.need, q.v(L) || 0); return [v >= q.need, `${q.em} ${q.t}`, q, q.need > 1 ? `${v}/${q.need} · +${QUEST_XP} EXP ${SKILLS[q.sk].name}` : `+${QUEST_XP} EXP ${SKILLS[q.sk].name}`]; });
   const doneN = tasks.filter((t) => t[0]).length;
   // 7 ngày gần nhất
   const active = (k) => log[k] && Object.values(log[k]).some((v) => v > 0);
@@ -340,16 +338,17 @@ async function viewToday(el) {
   const nx = await nextStep();
   el.innerHTML = `
   <div class="muted small" style="margin:-6px 0 12px">${new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+  ${await heroCardHTML()}
   <div class="week">${days.map((d) => `<div class="${d.on ? 'on' : ''} ${d.today ? 'today' : ''}"><i></i><span>${d.lab}</span></div>`).join('')}<div class="streak">🔥 <b>${streak(log)}</b> ngày</div></div>
   ${ms ? `<div class="callout yellow"><div class="ci">🎉</div><div class="grow small">${esc(ms)}</div></div>` : ''}
   ${gap >= 2 ? `<div class="callout"><div class="ci">👋</div><div class="grow small">Bạn đã nghỉ ${gap} ngày. ${n ? `Có ${n} thẻ đang chờ — ôn 5 phút thôi là bắt kịp.` : 'Học một chút để giữ nhịp nhé.'}</div></div>` : ''}
   ${nextCard(nx)}
   ${await warmupHTML()}
-  <div class="row" style="margin:22px 0 6px"><div class="section grow" style="margin:0">Mục tiêu hôm nay</div><span class="muted small">${doneN}/${tasks.length}</span></div>
+  <div class="row" style="margin:22px 0 6px"><div class="section grow" style="margin:0">Nhiệm vụ hằng ngày</div><span class="muted small">${doneN}/${tasks.length}</span></div>
   <div class="progress"><i style="width:${(doneN / tasks.length) * 100}%"></i></div>
-  ${doneN === tasks.length ? '<div class="callout blue"><div class="ci">🌟</div><div class="grow small">Hoàn thành mục tiêu hôm nay. Mai gặp lại!</div></div>' : ''}
+  ${doneN === tasks.length ? '<div class="callout blue"><div class="ci">🏆</div><div class="grow small">Hoàn thành tất cả nhiệm vụ hôm nay, đã nhận rương thưởng. Mai gặp lại!</div></div>' : ''}
   <ul class="tasks">
-    ${tasks.map(([done, t, tab, sub]) => `<li class="${done ? 'done' : ''}" data-go="${tab}"><span class="chk">${done ? '✓' : ''}</span><div class="grow"><div class="t">${t}</div><div class="muted small">${sub}</div></div><span class="arrow">›</span></li>`).join('')}
+    ${tasks.map(([done, t, q, sub], i) => `<li class="${done ? 'done' : ''}" data-q="${i}"><span class="chk">${done ? '✓' : ''}</span><div class="grow"><div class="t">${t}</div><div class="muted small">${sub}</div></div><span class="arrow">›</span></li>`).join('')}
   </ul>
   ${notify?.on ? '' : `<div class="callout yellow" style="margin-top:14px"><div class="ci">⏰</div><div class="grow small">Chưa đặt lời nhắc học mỗi ngày. <a href="#" data-go="more" style="color:inherit;font-weight:600">Đặt lời nhắc</a></div></div>`}
   <div class="section">Kho của bạn</div>
@@ -359,6 +358,8 @@ async function viewToday(el) {
   </div>
   <button class="btn block" style="margin-top:12px" data-go="more">＋ Thêm bài học mới</button>`;
   el.querySelectorAll('[data-go]').forEach((b) => b.onclick = (e) => { e.preventDefault(); go(b.dataset.go); });
+  el.querySelectorAll('[data-q]').forEach((li) => li.onclick = () => QUESTS[+li.dataset.q].go());
+  el.querySelector('[data-hero]').onclick = () => go('today', 'hero', 'Nhân vật');
   el.querySelector('[data-hard]').onclick = () => { state.libFilter = 'hard'; go('library'); };
   bindNext(el, nx); bindWarm(el);
 }
@@ -380,7 +381,8 @@ async function viewReview(el) {
     el.innerHTML = exerciseHTML(ex, ex.picked);
     el.querySelectorAll('[data-x]').forEach((b) => b.onclick = async () => {
       ex.picked = +b.dataset.x; speak(ex.c.front);
-      if (norm(ex.opts[ex.picked]) !== norm(ex.ans)) { session.wrong++; await markWeak(ex.c); const fresh = await get('cards', ex.c.id); const i = session.queue.findIndex((x) => x.id === ex.c.id); if (i >= 0) session.queue.splice(i, 1); else session.done = Math.max(0, session.done - 1); session.queue.splice(Math.min(session.queue.length, 3), 0, fresh); }
+      if (norm(ex.opts[ex.picked]) === norm(ex.ans)) await award('voc', 3);
+      else { session.wrong++; await markWeak(ex.c); const fresh = await get('cards', ex.c.id); const i = session.queue.findIndex((x) => x.id === ex.c.id); if (i >= 0) session.queue.splice(i, 1); else session.done = Math.max(0, session.done - 1); session.queue.splice(Math.min(session.queue.length, 3), 0, fresh); }
       viewReview(el);
     });
     $('#xnext') && ($('#xnext').onclick = () => { session.ex = null; viewReview(el); });
@@ -422,6 +424,8 @@ async function viewReview(el) {
     const g = +b.dataset.g; const n = schedule({ ...(await get('cards', c.id)), ...c }, g);
     if (!c.seen) { const nt = await getMeta('newToday', { date: '', count: 0 }); await setMeta('newToday', { date: dstr(), count: (nt.date === dstr() ? nt.count : 0) + 1 }); }
     await put('cards', n); await bump('reviews');
+    if (c.type === 'grammar' && g >= 2) await bump('grammar');
+    await award(c.type === 'grammar' ? 'gra' : 'voc', g >= 2 ? 2 : 1);
     session.queue.shift(); session.shown = false;
     if (g === 0) session.wrong++;
     if (!c.seen && c.type !== 'grammar') { session.ex = buildExercise(n, session.pool); }
@@ -498,17 +502,19 @@ async function viewGames(el) {
     ${lessons.map((l) => `<option ${l === pick ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
     <div class="list">${G.map(([k, em, t, d, min]) => row(k, em, t, d, pool.length >= min)).join('')}</div>
     ${pool.length < 4 ? '<p class="muted small">Cần ít nhất 4 từ để chơi trắc nghiệm và ghép từ.</p>' : ''}
+    <div class="list" style="border-top:0">${row('gquiz', '📐', 'Luyện ngữ pháp', 'Gõ dạng đúng của động từ, so sánh…', (await all('cards')).some((c) => c.type === 'grammar'))}</div>
     <div class="section">Bài tập liên kết</div>
     <p class="muted small" style="margin-top:0">Trộn từ của nhiều bài và nhiều chủ đề để não tạo liên kết giữa các từ, nhớ lâu hơn học từng từ riêng lẻ.</p>
     <div class="list">${LINK_GAMES.map(([k, em, t, d, min]) => row(k, em, t, d, avail[k] >= min)).join('')}</div>
     ${lessons.length < 2 ? '<p class="muted small">“Xếp từ theo chủ đề” mở khi bạn có từ 2 bài trở lên.</p>' : ''}
     <p class="muted small">Chọn sai từ nào, từ đó sẽ quay lại phần Ôn tập hôm nay.</p>`;
   $('#lsel').onchange = async (e) => { await setMeta('gameLesson', e.target.value); viewGames(el); };
-  el.querySelectorAll('[data-game]').forEach((b) => b.onclick = () => startGame(b.dataset.game, LINK_GAMES.some((x) => x[0] === b.dataset.game) ? linkPool : pool, b.dataset.title));
+  el.querySelectorAll('[data-game]').forEach((b) => b.onclick = () => b.dataset.game === 'gquiz' ? startGameAll('gquiz', b.dataset.title) : startGame(b.dataset.game, LINK_GAMES.some((x) => x[0] === b.dataset.game) ? linkPool : pool, b.dataset.title));
 }
 function startGame(kind, pool, title) { game = GAMES[kind](pool); game.kind = kind; state.tab = 'games'; state.sub = kind; state.subTitle = title; render(); window.scrollTo(0, 0); }
 async function endGame(el, title, detail) {
-  await bump(LINK_GAMES.some((x) => x[0] === game?.kind) ? 'linked' : 'games');
+  const kd = game?.kind; await bump(LINK_GAMES.some((x) => x[0] === kd) ? 'linked' : 'games');
+  await award(kd === 'gquiz' ? 'gra' : kd === 'write' ? 'wri' : 'voc', LINK_GAMES.some((x) => x[0] === kd) ? 12 : 8, 'Xong bài');
   const nx = await nextStep();
   el.innerHTML = `<div class="hero center" style="padding:28px 16px"><div style="font-size:2.4rem">🏁</div><div style="font-size:1.2rem;font-weight:600;margin-top:6px">${title}</div><p class="muted small">${detail}</p>
   <div class="row"><button class="btn grow" id="again">Chơi lại</button><button class="btn grow" id="back">Trò khác</button></div></div>${nextCard(nx)}`;
@@ -534,6 +540,25 @@ function matchGame(pool, pairs, hint) {
   return g;
 }
 const GAMES = {
+  gquiz(pool) {
+    const g = { pool, list: weightedPick(pool, 8), i: 0, score: 0, res: null, val: '' };
+    g.render = (el) => {
+      const c = g.list[g.i]; if (!c) return endGame(el, `Đúng ${g.score}/${g.list.length}`, 'Ngữ pháp vững giúp tăng điểm cả Viết lẫn Nói.');
+      el.innerHTML = `<div class="progress"><i style="width:${(g.i / g.list.length) * 100}%"></i></div>
+      <div class="card flash" style="cursor:default;min-height:170px"><div class="muted small">${esc(c.note || 'Ngữ pháp')}</div><div class="front" style="font-size:1.3rem">${esc(c.front)}</div>
+      <input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ dạng đúng" value="${esc(g.val)}" ${g.res ? 'disabled' : ''} style="margin-top:12px">
+      ${g.res ? `<p style="font-weight:600;color:var(${g.res === 'ok' ? '--green' : '--red'})">${g.res === 'ok' ? '✓ Chính xác' : '✗ Đáp án: ' + esc(c.back)}</p>${c.explain ? `<div class="explain">${esc(c.explain)}</div>` : ''}` : ''}</div>
+      <button class="btn primary block" id="go">${g.res ? 'Tiếp' : 'Kiểm tra'}</button>`;
+      if (!g.res) { $('#ans').focus(); $('#ans').onkeydown = (e) => { if (e.key === 'Enter') $('#go').click(); }; }
+      $('#go').onclick = async () => {
+        if (g.res) { g.i++; g.res = null; g.val = ''; return g.render(el); }
+        g.val = $('#ans').value; const ok = norm(g.val) === norm(c.back);
+        if (ok) { g.score++; await bump('grammar'); await award('gra', 3); } else markWeak(c);
+        g.res = ok ? 'ok' : 'bad'; g.render(el);
+      };
+    };
+    return g;
+  },
   flash(pool) {
     const g = { pool, list: weightedPick(pool, 20), i: 0, flipped: false, know: 0, again: [] };
     g.render = (el) => {
@@ -672,7 +697,15 @@ async function viewPractice(el) {
   if (state.sub) { const t = texts.find((x) => x.id === state.sub); if (t) return viewText(el, t, (await all('cards')).filter((c) => c.type !== 'grammar')); }
   const kind = (await getMeta('practiceKind', 'listening'));
   const list = texts.filter((t) => t.kind === kind);
-  el.innerHTML = `<div class="chips"><button class="chip ${kind === 'listening' ? 'on' : ''}" data-k="listening">Luyện nghe</button><button class="chip ${kind === 'reading' ? 'on' : ''}" data-k="reading">Luyện đọc</button></div>
+  const chips = `<div class="chips">${[['listening', '🎧 Nghe'], ['reading', '📖 Đọc'], ['pron', '🗣️ Phát âm'], ['ipa', '🔤 IPA'], ['speak', '💬 Nói'], ['write', '✍️ Viết']].map(([k, l]) => `<button class="chip ${kind === k ? 'on' : ''}" data-k="${k}">${l}</button>`).join('')}</div>`;
+  const sub = { pron: viewPron, ipa: viewIPA, speak: viewSpeak, write: viewWrite }[kind];
+  if (sub) {
+    el.innerHTML = chips + '<div id="pz"></div>';
+    el.querySelectorAll('[data-k]').forEach((b) => b.onclick = async () => { window.speechSynthesis?.cancel(); await setMeta('practiceKind', b.dataset.k); viewPractice(el); });
+    const ch = el.querySelector('.chip.on'); ch?.scrollIntoView({ inline: 'center', block: 'nearest' });
+    return sub($('#pz'));
+  }
+  el.innerHTML = `${chips}
   ${list.length ? '<div class="list" style="border-top:0">' + list.map((t) => `<div class="link-row" data-open="${esc(t.id)}" data-title="${esc(t.title)}"><span class="em">${kind === 'reading' ? '📄' : '🎙️'}</span><div class="grow"><div class="t">${esc(t.title)}</div><div class="muted small">${esc(t.lesson)} · ${t.questions.length} câu hỏi${t.best != null ? ` · Tốt nhất ${t.best}/${t.questions.length}` : ''}</div></div><span class="muted">›</span></div>`).join('') + '</div>'
     : `<div class="callout"><div class="ci">📭</div><div class="grow small">Chưa có bài ${kind === 'reading' ? 'đọc' : 'nghe'}. Gửi ảnh bài học cho Claude để nhận bài nhập vào đây.</div></div>`}
   ${kind === 'listening' ? '<p class="muted small" style="margin-top:14px">Bài nghe dùng giọng đọc có sẵn trên máy (giọng Anh). Nếu bài có đường link âm thanh thật, app sẽ phát âm thanh đó.</p>' : ''}`;
@@ -731,11 +764,333 @@ function viewText(el, t, cards = []) {
       st.submitted = true; st.showText = true; draw();
       await bump(t.kind); const s = st.score;
       await put('texts', { ...t, best: Math.max(t.best ?? 0, s), lastScore: s, lastDone: Date.now() });
+      await award(listening ? 'lis' : 'rea', 10 + 3 * s, listening ? 'Xong bài nghe' : 'Xong bài đọc');
       st.nx = await nextStep(); draw();
     });
     $('#redo') && ($('#redo').onclick = () => { st.picks = {}; st.submitted = false; st.nx = null; st.showText = !listening; draw(); });
   };
   draw();
+}
+
+/* ---------------- Nhân vật: EXP, cấp độ, chỉ số ---------------- */
+const SKILLS = {
+  voc: { name: 'Từ vựng', em: '📚', color: '#4f8fd9' }, gra: { name: 'Ngữ pháp', em: '📐', color: '#8e6ad8' },
+  lis: { name: 'Nghe', em: '🎧', color: '#4caf7d' }, rea: { name: 'Đọc', em: '📖', color: '#2fa3a3' },
+  spe: { name: 'Nói', em: '💬', color: '#f08a3c' }, wri: { name: 'Viết', em: '✍️', color: '#e0607e' },
+  pro: { name: 'Phát âm', em: '🗣️', color: '#d9a42b' },
+};
+const HAIR = ['#4a3426', '#1f1f2e', '#c9793a', '#e8c36a', '#d4697f', '#6b6fd6'];
+const statOf = (xp) => 1 + Math.floor(Math.sqrt((xp || 0) / 6));
+function levelOf(total) { let L = 1, into = total, need = 60; while (into >= need) { into -= need; L++; need = 40 + 20 * L; } return { L, into, need }; }
+const titleOf = (L) => L >= 30 ? 'Đại sư IELTS' : L >= 20 ? 'Pháp sư ngôn từ' : L >= 10 ? 'Hiệp sĩ chữ' : L >= 5 ? 'Học giả trẻ' : 'Tập sự';
+async function hero() { const h = await getMeta('hero', {}); return { name: 'Lin', hair: 0, xp: {}, ...h, xp: { ...(h.xp || {}) } }; }
+const totalXP = (h) => Object.values(h.xp).reduce((a, b) => a + b, 0);
+async function award(skill, n, why = '') {
+  if (!n) return; const h = await hero(); const before = levelOf(totalXP(h)).L;
+  h.xp[skill] = (h.xp[skill] || 0) + n; await setMeta('hero', h);
+  const after = levelOf(totalXP(h)).L;
+  if (after > before) showLevelUp(h, after); else if (why) toast(`${why} · +${n} EXP ${SKILLS[skill].em}`, 2600);
+}
+function showLevelUp(h, L) {
+  const d = document.createElement('div'); d.className = 'lvup';
+  d.innerHTML = `<div class="lvbox"><div class="lvtitle">LEVEL UP!</div><div class="lvhero">${heroSVG(h)}</div><div style="font-size:1.3rem;font-weight:700">Cấp ${L} · ${titleOf(L)}</div>
+    <div class="muted small" style="margin:4px 0 12px">${unlocksAt(L).map((u) => '🎁 ' + u).join('<br>') || 'Nhân vật mạnh hơn rồi!'}</div><button class="btn primary block">Tuyệt!</button></div>`;
+  document.body.appendChild(d); d.querySelector('button').onclick = () => d.remove(); d.onclick = (e) => { if (e.target === d) d.remove(); };
+}
+const LEVEL_UNLOCKS = [[2, 'Khăn quàng'], [3, 'Kẹp tóc ngôi sao'], [4, 'Thú cưng Bông'], [5, 'Mũ học giả'], [6, 'Kiểu tóc mới'], [7, 'Áo choàng'], [8, 'Bông tiến hoá'], [10, 'Viền áo vàng'], [12, 'Đôi cánh'], [15, 'Hào quang lấp lánh'], [16, 'Bông tiến hoá lần 2'], [20, 'Vương miện'], [25, 'Sân khấu ban đêm']];
+const unlocksAt = (L) => LEVEL_UNLOCKS.filter(([l]) => l === L).map(([, n]) => n);
+const SKILL_ITEMS = { voc: 'Sách phép', gra: 'Khiên ngữ pháp', lis: 'Tai nghe', rea: 'Kính đọc sách', spe: 'Micro', wri: 'Bút lông', pro: 'Huy hiệu âm thanh' };
+
+// Nhân vật chibi vẽ bằng SVG, hoàn toàn tự thiết kế
+function heroSVG(h, size = 200) {
+  const L = levelOf(totalXP(h)).L; const st = Object.fromEntries(Object.keys(SKILLS).map((k) => [k, statOf(h.xp[k])]));
+  const top = Object.keys(SKILLS).sort((a, b) => (h.xp[b] || 0) - (h.xp[a] || 0))[0];
+  const outfit = totalXP(h) ? SKILLS[top].color : '#8aa1b8'; const hair = HAIR[h.hair % HAIR.length];
+  const has = (k, t = 3) => st[k] >= t; const gold = (k) => st[k] >= 8 ? '#f2c14e' : null;
+  const tier = L >= 25 ? 3 : L >= 15 ? 2 : L >= 7 ? 1 : 0;
+  const sky = [['#dff1ff', '#f7fbff'], ['#e3f6e8', '#f9fff7'], ['#efe6ff', '#fff7fb'], ['#1f2a4d', '#3d3f7a']][tier];
+  const ground = ['#9fd68a', '#7cc47a', '#b79be6', '#5a5fa8'][tier];
+  const parts = [];
+  parts.push(`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient>
+    <radialGradient id="aura"><stop offset="0" stop-color="#fff6c7" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c7" stop-opacity="0"/></radialGradient></defs>`);
+  parts.push(`<rect width="200" height="220" rx="16" fill="url(#sky)"/>`);
+  if (tier === 3) for (let i = 0; i < 14; i++) parts.push(`<circle cx="${(i * 47) % 190 + 6}" cy="${(i * 29) % 90 + 8}" r="${i % 3 ? 1 : 1.6}" fill="#fff" opacity=".8"/>`);
+  else parts.push(`<ellipse cx="40" cy="38" rx="22" ry="9" fill="#fff" opacity=".9"/><ellipse cx="160" cy="26" rx="18" ry="7" fill="#fff" opacity=".8"/>`);
+  parts.push(`<path d="M0 188 Q100 176 200 188 V220 H0Z" fill="${ground}"/><ellipse cx="100" cy="196" rx="46" ry="7" fill="#000" opacity=".12"/>`);
+  if (L >= 15) parts.push(`<circle cx="100" cy="125" r="88" fill="url(#aura)"/>`);
+  if (L >= 12) parts.push(`<g fill="#ffffff" stroke="#cfd8e6" stroke-width="1.5"><path d="M78 140 Q30 105 22 135 Q38 140 30 152 Q48 150 44 164 Q62 156 78 156Z"/><path d="M122 140 Q170 105 178 135 Q162 140 170 152 Q152 150 156 164 Q138 156 122 156Z"/></g>`);
+  if (L >= 7) parts.push(`<path d="M76 138 Q66 180 72 190 L128 190 Q134 180 124 138Z" fill="${L >= 10 ? '#b3263d' : '#3c5a99'}"/>`);
+  // tóc sau
+  if (L >= 6) parts.push(`<path d="M54 92 Q50 150 70 160 L130 160 Q150 150 146 92Z" fill="${hair}"/>`);
+  // chân, giày
+  parts.push(`<rect x="86" y="170" width="11" height="18" rx="4" fill="#f6d2b8"/><rect x="103" y="170" width="11" height="18" rx="4" fill="#f6d2b8"/>
+    <ellipse cx="91" cy="189" rx="9" ry="5" fill="#5b4636"/><ellipse cx="109" cy="189" rx="9" ry="5" fill="#5b4636"/>`);
+  // thân áo
+  parts.push(`<path d="M78 136 Q100 128 122 136 L128 176 Q100 182 72 176Z" fill="${outfit}"/>`);
+  if (L >= 10) parts.push(`<path d="M73 172 Q100 178 127 172" stroke="#f2c14e" stroke-width="3" fill="none"/><path d="M100 132 V176" stroke="#f2c14e" stroke-width="2"/>`);
+  if (L >= 2) parts.push(`<path d="M80 136 Q100 146 120 136 Q118 130 100 132 Q82 130 80 136Z" fill="#ff6f6f"/><path d="M110 140 l6 16 l-8 -3z" fill="#ff6f6f"/>`);
+  if (has('pro')) parts.push(`<circle cx="91" cy="155" r="5" fill="${gold('pro') || '#ffd66b'}" stroke="#d9a42b"/><path d="M89 155 h4 M91 153 v4" stroke="#fff" stroke-width="1.2"/>`);
+  // tay
+  parts.push(`<rect x="66" y="140" width="12" height="26" rx="6" fill="${outfit}" transform="rotate(14 72 140)"/><rect x="122" y="140" width="12" height="26" rx="6" fill="${outfit}" transform="rotate(-14 128 140)"/>
+    <circle cx="66" cy="166" r="5.5" fill="#f6d2b8"/><circle cx="134" cy="166" r="5.5" fill="#f6d2b8"/>`);
+  if (has('gra')) parts.push(`<path d="M50 150 h20 v12 q0 12 -10 17 q-10 -5 -10 -17z" fill="${gold('gra') || '#8e6ad8'}" stroke="#fff" stroke-width="2"/><path d="M56 160 h8 M60 156 v10" stroke="#fff" stroke-width="2"/>`);
+  if (has('voc')) parts.push(`<g transform="translate(130 156) rotate(-8)"><rect width="20" height="16" rx="2" fill="${gold('voc') || '#4f8fd9'}"/><rect x="2" y="2" width="16" height="12" rx="1" fill="#fff" opacity=".85"/><path d="M10 2v12" stroke="${gold('voc') || '#4f8fd9'}"/></g>`);
+  else if (has('wri')) parts.push(`<path d="M134 168 L150 140 Q156 136 154 144 L138 170Z" fill="${gold('wri') || '#e0607e'}"/>`);
+  if (has('spe')) parts.push(`<g><rect x="60" y="150" width="6" height="14" rx="2" fill="#555"/><circle cx="63" cy="148" r="6" fill="${gold('spe') || '#f08a3c'}"/></g>`);
+  // đầu
+  parts.push(`<circle cx="100" cy="96" r="46" fill="#ffe3cf"/>`);
+  if (has('lis')) parts.push(`<path d="M56 96 Q56 44 100 44 Q144 44 144 96" stroke="${gold('lis') || '#4caf7d'}" stroke-width="6" fill="none"/><rect x="49" y="88" width="13" height="22" rx="6" fill="${gold('lis') || '#4caf7d'}"/><rect x="138" y="88" width="13" height="22" rx="6" fill="${gold('lis') || '#4caf7d'}"/>`);
+  // tóc trước (đổi kiểu theo cấp)
+  parts.push(L >= 6
+    ? `<path d="M54 92 Q52 48 100 46 Q148 48 146 92 Q130 70 112 74 Q104 62 92 72 Q74 66 54 92Z" fill="${hair}"/>`
+    : `<path d="M56 90 Q54 50 100 48 Q146 50 144 90 Q128 74 100 76 Q72 74 56 90Z" fill="${hair}"/><path d="M84 52 Q92 40 98 50" stroke="${hair}" stroke-width="5" fill="none" stroke-linecap="round"/>`);
+  // mặt
+  parts.push(`<ellipse cx="83" cy="102" rx="6.5" ry="8.5" fill="#2d2a3a"/><ellipse cx="117" cy="102" rx="6.5" ry="8.5" fill="#2d2a3a"/>
+    <circle cx="85" cy="99" r="2.4" fill="#fff"/><circle cx="119" cy="99" r="2.4" fill="#fff"/><circle cx="81.5" cy="105" r="1.2" fill="#fff"/><circle cx="115.5" cy="105" r="1.2" fill="#fff"/>
+    <ellipse cx="72" cy="116" rx="7" ry="4" fill="#ff9fb0" opacity=".6"/><ellipse cx="128" cy="116" rx="7" ry="4" fill="#ff9fb0" opacity=".6"/>
+    <path d="M94 118 Q100 124 106 118" stroke="#9a4a4a" stroke-width="2.2" fill="none" stroke-linecap="round"/>`);
+  if (has('rea')) parts.push(`<g fill="none" stroke="${gold('rea') || '#2f6f6f'}" stroke-width="2"><circle cx="83" cy="102" r="11"/><circle cx="117" cy="102" r="11"/><path d="M94 101 h12"/></g>`);
+  if (L >= 3 && L < 5) parts.push(`<path d="M128 62 l3 6 l7 1 l-5 5 l1 7 l-6 -3 l-6 3 l1 -7 l-5 -5 l7 -1z" fill="#ffd34d" stroke="#e2a92b"/>`);
+  if (L >= 20) parts.push(`<path d="M76 52 L82 32 L92 46 L100 28 L108 46 L118 32 L124 52Z" fill="#f2c14e" stroke="#d39b22" stroke-width="1.5"/><circle cx="100" cy="40" r="3" fill="#e0607e"/>`);
+  else if (L >= 5) parts.push(`<path d="M66 56 L100 42 L134 56 L100 68Z" fill="#2d2a3a"/><rect x="88" y="56" width="24" height="8" fill="#2d2a3a"/><path d="M134 56 v14" stroke="#f2c14e" stroke-width="2"/><circle cx="134" cy="72" r="3" fill="#f2c14e"/>`);
+  // thú cưng Bông
+  if (L >= 4) {
+    const pc = L >= 16 ? '#ffd6f0' : L >= 8 ? '#cdeeff' : '#ffffff';
+    parts.push(`<g transform="translate(150 166)"><ellipse cx="0" cy="18" rx="14" ry="3" fill="#000" opacity=".12"/><path d="M-14 14 Q-16 -6 0 -8 Q16 -6 14 14Z" fill="${pc}" stroke="#d7dde6"/>
+      <ellipse cx="-7" cy="-8" rx="3" ry="8" fill="${pc}" stroke="#d7dde6" transform="rotate(-12 -7 -8)"/><ellipse cx="7" cy="-8" rx="3" ry="8" fill="${pc}" stroke="#d7dde6" transform="rotate(12 7 -8)"/>
+      <circle cx="-5" cy="4" r="1.8" fill="#333"/><circle cx="5" cy="4" r="1.8" fill="#333"/><path d="M-2 8 q2 2 4 0" stroke="#333" fill="none"/>
+      ${L >= 16 ? '<path d="M0 -14 q-6 -8 -1 -12 q6 4 1 12z" fill="#7cc47a"/>' : ''}</g>`);
+  }
+  if (L >= 15) for (const [x, y] of [[36, 70], [168, 90], [30, 150], [172, 150], [150, 40]]) parts.push(`<path d="M${x} ${y - 6} L${x + 2} ${y - 2} L${x + 6} ${y} L${x + 2} ${y + 2} L${x} ${y + 6} L${x - 2} ${y + 2} L${x - 6} ${y} L${x - 2} ${y - 2}Z" fill="#ffe27a"/>`);
+  return `<svg viewBox="0 0 200 220" width="${size}" height="${size * 1.1}" role="img" aria-label="Nhân vật cấp ${L}">${parts.join('')}</svg>`;
+}
+
+async function heroCardHTML() {
+  const h = await hero(); const lv = levelOf(totalXP(h));
+  return `<div class="herocard" data-hero><div class="hc-art">${heroSVG(h, 96)}</div><div class="grow">
+    <div style="font-weight:700">${esc(h.name)} <span class="tag yellow">Cấp ${lv.L}</span></div><div class="muted small">${titleOf(lv.L)}</div>
+    <div class="xpbar"><i style="width:${(lv.into / lv.need) * 100}%"></i></div><div class="muted small">${lv.into}/${lv.need} EXP tới cấp ${lv.L + 1}</div></div><span class="muted">›</span></div>`;
+}
+async function viewHero(el) {
+  const h = await hero(); const lv = levelOf(totalXP(h));
+  const next = LEVEL_UNLOCKS.find(([l]) => l > lv.L);
+  el.innerHTML = `<div class="center" style="margin-bottom:8px">${heroSVG(h, 240)}</div>
+  <div class="center"><div style="font-size:1.4rem;font-weight:700">${esc(h.name)}</div><div class="muted">Cấp ${lv.L} · ${titleOf(lv.L)} · ${totalXP(h)} EXP</div></div>
+  <div class="xpbar" style="margin:10px 0 4px"><i style="width:${(lv.into / lv.need) * 100}%"></i></div><div class="muted small center">${lv.into}/${lv.need} EXP tới cấp ${lv.L + 1}${next ? ` · cấp ${next[0]} mở khoá: ${next[1]}` : ''}</div>
+  <div class="section">Chỉ số</div>
+  ${Object.entries(SKILLS).map(([k, s]) => { const v = statOf(h.xp[k]); return `<div class="statrow"><span class="sn">${s.em} ${s.name}</span><span class="sb"><i style="width:${Math.min(100, v * 6)}%;background:${s.color}"></i></span><b>${v}</b></div>`; }).join('')}
+  <p class="muted small">Chỉ số tăng khi bạn làm bài của kỹ năng đó. Kỹ năng cao nhất quyết định màu áo. Đạt 3 điểm ở một kỹ năng sẽ mở trang bị của kỹ năng đó, 8 điểm thì trang bị hoá vàng.</p>
+  <div class="section">Trang bị</div>
+  <div class="list">${Object.entries(SKILL_ITEMS).map(([k, n]) => { const v = statOf(h.xp[k]); return `<div class="item row"><span>${v >= 3 ? '✅' : '🔒'}</span><span class="grow">${n}${v >= 8 ? ' <span class="tag yellow">vàng</span>' : ''}</span><span class="muted small">${SKILLS[k].name} ≥ ${v >= 3 ? 8 : 3}</span></div>`; }).join('')}
+  ${LEVEL_UNLOCKS.map(([l, n]) => `<div class="item row"><span>${lv.L >= l ? '✅' : '🔒'}</span><span class="grow">${n}</span><span class="muted small">Cấp ${l}</span></div>`).join('')}</div>
+  <div class="section">Tuỳ chỉnh</div>
+  <label for="hname" style="margin-top:0">Tên nhân vật</label><input type="text" id="hname" value="${esc(h.name)}" maxlength="16">
+  <label>Màu tóc</label><div class="row">${HAIR.map((c, i) => `<button class="swatch ${i === h.hair ? 'on' : ''}" data-hair="${i}" style="background:${c}" aria-label="Màu tóc ${i + 1}"></button>`).join('')}</div>`;
+  $('#hname').onchange = async (e) => { const x = await hero(); x.name = e.target.value.trim() || 'Lin'; await setMeta('hero', x); viewHero(el); };
+  el.querySelectorAll('[data-hair]').forEach((b) => b.onclick = async () => { const x = await hero(); x.hair = +b.dataset.hair; await setMeta('hero', x); viewHero(el); });
+}
+
+/* ---------------- Nhiệm vụ hằng ngày ---------------- */
+const QUESTS = [
+  { id: 'rev', em: '🗂️', t: 'Ôn 20 lượt thẻ', sk: 'voc', need: 20, v: (L) => L.reviews, go: () => go('review') },
+  { id: 'gram', em: '📐', t: 'Đúng 5 câu ngữ pháp', sk: 'gra', need: 5, v: (L) => L.grammar, go: () => startGameAll('gquiz', 'Luyện ngữ pháp') },
+  { id: 'link', em: '🔗', t: 'Làm 1 bài tập liên kết', sk: 'voc', need: 1, v: (L) => L.linked, go: () => startGameAll('cloze', 'Điền từ vào đoạn') },
+  { id: 'lis', em: '🎧', t: 'Nghe 1 bài', sk: 'lis', need: 1, v: (L) => L.listening, go: () => goPractice('listening') },
+  { id: 'rea', em: '📖', t: 'Đọc 1 bài', sk: 'rea', need: 1, v: (L) => L.reading, go: () => goPractice('reading') },
+  { id: 'pro', em: '🗣️', t: 'Luyện phát âm 5 từ', sk: 'pro', need: 5, v: (L) => L.pron, go: () => goPractice('pron') },
+  { id: 'ipa', em: '🔤', t: 'Đúng 6 câu IPA', sk: 'pro', need: 6, v: (L) => L.ipa, go: () => goPractice('ipa') },
+  { id: 'spk', em: '💬', t: 'Nói tiếng Anh 30 giây', sk: 'spe', need: 1, v: (L) => L.speak, go: () => goPractice('speak') },
+  { id: 'wri', em: '✍️', t: 'Viết 50 từ', sk: 'wri', need: 50, v: (L) => L.words, go: () => goPractice('write') },
+];
+const QUEST_XP = 20, ALL_BONUS = 60;
+async function goPractice(kind) { await setMeta('practiceKind', kind); go('practice'); }
+async function startGameAll(kind, title) { startGame(kind, (await all('cards')).filter((c) => kind === 'gquiz' ? c.type === 'grammar' : c.type !== 'grammar'), title); }
+async function checkQuests() {
+  const L = (await getMeta('log', {}))[dstr()] || {};
+  const qd = await getMeta('questsDone', { date: '', ids: [] }); if (qd.date !== dstr()) { qd.date = dstr(); qd.ids = []; }
+  for (const q of QUESTS) if (!qd.ids.includes(q.id) && (q.v(L) || 0) >= q.need) { qd.ids.push(q.id); await setMeta('questsDone', qd); await award(q.sk, QUEST_XP, `🎯 Xong nhiệm vụ: ${q.t}`); }
+  if (qd.ids.length === QUESTS.length && !qd.bonus) { qd.bonus = true; await setMeta('questsDone', qd); for (const k of Object.keys(SKILLS)) await award(k, Math.round(ALL_BONUS / 7)); toast('🏆 Hoàn thành tất cả nhiệm vụ hôm nay! Rương thưởng +60 EXP', 3500); }
+  await setMeta('questsDone', qd);
+}
+
+/* ---------------- Luyện phát âm, IPA, nói, viết ---------------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function recognize({ continuous = false, onText } = {}) {
+  // Trả về { stop, done: Promise<string[]> } — các phương án máy nghe được
+  const r = new SR(); r.lang = S.accent; r.continuous = continuous; r.interimResults = continuous; r.maxAlternatives = 5;
+  let finalText = ''; let alts = []; let settled = false; let resolve;
+  const done = new Promise((res) => { resolve = res; });
+  r.onresult = (e) => {
+    if (!continuous) { alts = [...e.results[0]].map((a) => a.transcript); return; }
+    let interim = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) finalText += t + ' '; else interim += t; }
+    onText?.(finalText + interim);
+  };
+  r.onerror = (e) => { if (!settled) { settled = true; resolve({ error: e.error, alts, text: finalText }); } };
+  r.onend = () => { if (!settled) { settled = true; resolve({ alts, text: finalText }); } };
+  r.start();
+  return { stop: () => r.stop(), done };
+}
+async function recorder() {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  const mr = new MediaRecorder(stream); const chunks = [];
+  mr.ondataavailable = (e) => chunks.push(e.data); mr.start();
+  return { stop: () => new Promise((res) => { mr.onstop = () => { stream.getTracks().forEach((t) => t.stop()); res(URL.createObjectURL(new Blob(chunks, { type: mr.mimeType }))); }; mr.stop(); }) };
+}
+const SR_NOTE = SR ? 'Máy dùng tính năng nhận giọng nói của trình duyệt (cần mạng). Nó chỉ cho biết máy có nghe ra đúng từ không, không chấm chi tiết như giám khảo.'
+  : 'Trình duyệt này không có nhận giọng nói, nên app sẽ ghi âm để bạn nghe lại và tự so với giọng mẫu.';
+
+// --- Phát âm ---
+async function viewPron(el) {
+  const cards = (await all('cards')).filter((c) => c.type !== 'grammar');
+  if (!pron || pron.done) pron = { list: weightedPick(cards.filter((c) => c.ipa).length >= 5 ? cards.filter((c) => c.ipa) : cards, 8), i: 0, ok: 0, msg: '', tried: false, audio: null, busy: false };
+  const c = pron.list[pron.i];
+  if (!c) { pron.done = true; el.innerHTML = `<div class="hero center"><div style="font-size:2rem">🗣️</div><b>Xong ${pron.list.length} từ</b><p class="muted small">Máy nghe đúng ${pron.ok} từ.</p><button class="btn primary" id="again">Luyện bộ khác</button></div>`; $('#again').onclick = () => viewPron(el); return; }
+  el.innerHTML = `<div class="progress"><i style="width:${(pron.i / pron.list.length) * 100}%"></i></div>
+  <div class="card flash" style="cursor:default"><div class="front">${esc(c.front)}</div><div class="muted">${esc(c.ipa || '')}</div><div class="muted small">${esc(c.back)}</div>
+    <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="m1">🔊 Nghe mẫu</button><button class="btn" id="m2">🐢 Chậm</button></div></div>
+  <button class="btn primary block" id="rec" ${pron.busy === 'rec' ? '' : ''}>${pron.busy ? '⏹ Dừng' : SR ? '🎙️ Nói thử' : '🎙️ Ghi âm'}</button>
+  ${pron.msg ? `<div class="note">${pron.msg}</div>` : ''}${pron.audio ? `<audio controls src="${pron.audio}" style="width:100%"></audio><div class="row" style="margin-top:6px"><button class="btn grow" id="same">Giống mẫu</button><button class="btn grow" id="diff">Chưa giống</button></div>` : ''}
+  <button class="btn block" style="margin-top:8px" id="nx" ${pron.tried ? '' : 'disabled'}>Từ tiếp theo</button>
+  <p class="muted small">${SR_NOTE}</p>`;
+  $('#m1').onclick = () => speak(c.front); $('#m2').onclick = () => speak(c.front, 0.6);
+  const attempt = async () => { if (!pron.tried) { pron.tried = true; await bump('pron'); } };
+  $('#rec').onclick = async () => {
+    if (SR) {
+      if (pron.busy) return; pron.busy = true; pron.msg = 'Đang nghe… hãy đọc to từ này'; viewPron(el);
+      const r = await recognize().done; pron.busy = false; await attempt();
+      const alts = r.alts || []; const hit = alts.some((a) => norm(a) === norm(c.front) || norm(a).includes(norm(c.front)));
+      if (r.error && !alts.length) pron.msg = r.error === 'not-allowed' ? 'Chưa cho phép dùng micro. Hãy cấp quyền micro cho trang.' : 'Máy chưa nghe rõ, thử lại nhé.';
+      else if (hit) { pron.ok++; pron.msg = `✅ Máy nghe ra: “${esc(alts[0])}”. Chuẩn rồi!`; await award('pro', 3); }
+      else pron.msg = `Máy nghe ra: “${esc(alts[0] || '…')}”. Nghe mẫu chậm rồi thử lại.`;
+      viewPron(el);
+    } else {
+      try {
+        if (!pron.busy) { pron.rec = await recorder(); pron.busy = true; pron.msg = 'Đang ghi âm… bấm Dừng khi đọc xong'; viewPron(el); }
+        else { pron.audio = await pron.rec.stop(); pron.busy = false; pron.msg = 'Nghe lại giọng bạn rồi so với mẫu:'; await attempt(); viewPron(el); }
+      } catch { pron.busy = false; pron.msg = 'Không mở được micro trên máy này.'; viewPron(el); }
+    }
+  };
+  $('#same') && ($('#same').onclick = async () => { pron.ok++; await award('pro', 2); $('#nx').click(); });
+  $('#diff') && ($('#diff').onclick = () => { markWeak(c); speak(c.front, 0.6); });
+  $('#nx').onclick = () => { pron.i++; pron.msg = ''; pron.tried = false; pron.audio = null; viewPron(el); };
+}
+let pron = null;
+
+// --- IPA ---
+const IPA_CHART = [
+  ['iː', 'see', 'v'], ['ɪ', 'sit', 'v'], ['e', 'bed', 'v'], ['æ', 'cat', 'v'], ['ʌ', 'cup', 'v'], ['ɑː', 'car', 'v'], ['ɒ', 'hot', 'v'], ['ɔː', 'saw', 'v'], ['ʊ', 'put', 'v'], ['uː', 'too', 'v'], ['ɜː', 'bird', 'v'], ['ə', 'about', 'v'],
+  ['eɪ', 'day', 'd'], ['aɪ', 'my', 'd'], ['ɔɪ', 'boy', 'd'], ['aʊ', 'now', 'd'], ['əʊ', 'go', 'd'], ['ɪə', 'near', 'd'], ['eə', 'hair', 'd'], ['ʊə', 'pure', 'd'],
+  ['p', 'pen', 'c'], ['b', 'bad', 'c'], ['t', 'tea', 'c'], ['d', 'dog', 'c'], ['k', 'cat', 'c'], ['g', 'get', 'c'], ['f', 'fat', 'c'], ['v', 'van', 'c'], ['θ', 'think', 'c'], ['ð', 'this', 'c'], ['s', 'see', 'c'], ['z', 'zoo', 'c'],
+  ['ʃ', 'she', 'c'], ['ʒ', 'vision', 'c'], ['h', 'hat', 'c'], ['tʃ', 'chair', 'c'], ['dʒ', 'jam', 'c'], ['m', 'man', 'c'], ['n', 'no', 'c'], ['ŋ', 'sing', 'c'], ['l', 'leg', 'c'], ['r', 'red', 'c'], ['j', 'yes', 'c'], ['w', 'wet', 'c'],
+];
+let ipaQ = null;
+async function viewIPA(el) {
+  const cards = (await all('cards')).filter((c) => c.ipa && c.type !== 'grammar');
+  if (!ipaQ || ipaQ.done) {
+    const qs = [];
+    weightedPick(cards, cards.length >= 4 ? 4 : 0).forEach((c) => { const others = shuffle(cards.filter((x) => x.id !== c.id)).slice(0, 3); qs.push(Math.random() < 0.5 ? { p: `<div class="front" style="font-size:1.5rem">${esc(c.ipa)}</div><div class="muted small">Phiên âm này là từ nào?</div>`, opts: shuffle([c, ...others]).map((x) => x.front), a: c.front, say: c.front } : { p: `<div class="front">${esc(c.front)}</div><div class="muted small">Chọn phiên âm đúng</div>`, opts: shuffle([c, ...others]).map((x) => x.ipa), a: c.ipa, say: c.front }); });
+    shuffle(IPA_CHART).slice(0, 8 - qs.length).forEach(([sym, word]) => { const others = shuffle(IPA_CHART.filter((x) => x[0] !== sym && x[1] !== word)).slice(0, 3).map((x) => x[1]); qs.push({ p: `<div class="front" style="font-size:2rem">/${sym}/</div><div class="muted small">Âm này có trong từ nào?</div>`, opts: shuffle([word, ...others]), a: word, say: word }); });
+    ipaQ = { qs: shuffle(qs), i: 0, score: 0, picked: null, chart: false };
+  }
+  const q = ipaQ.qs[ipaQ.i];
+  const chart = `<details class="toggle" style="margin-top:14px" ${ipaQ.chart ? 'open' : ''} id="chartd"><summary>Bảng IPA 44 âm (chạm để nghe từ ví dụ)</summary>
+    ${[['v', 'Nguyên âm đơn'], ['d', 'Nguyên âm đôi'], ['c', 'Phụ âm']].map(([k, n]) => `<div class="muted small" style="margin:8px 0 4px">${n}</div><div class="ipagrid">${IPA_CHART.filter((x) => x[2] === k).map(([s, w]) => `<button class="ipa" data-say="${w}"><b>${s}</b><span>${w}</span></button>`).join('')}</div>`).join('')}</details>`;
+  if (!q) { ipaQ.done = true; el.innerHTML = `<div class="hero center"><div style="font-size:2rem">🔤</div><b>Đúng ${ipaQ.score}/${ipaQ.qs.length}</b><p class="muted small">Đọc được phiên âm giúp bạn tự phát âm đúng từ mới.</p><button class="btn primary" id="again">Làm bộ khác</button></div>${chart}`; $('#again').onclick = () => viewIPA(el); return; }
+  el.innerHTML = `<div class="progress"><i style="width:${(ipaQ.i / ipaQ.qs.length) * 100}%"></i></div>
+  <div class="card flash" style="min-height:140px;cursor:default">${q.p}</div>
+  <div class="opts">${q.opts.map((o, k) => `<button class="btn opt ${ipaQ.picked == null ? '' : o === q.a ? 'right' : k === ipaQ.picked ? 'wrong' : ''}" data-k="${k}" ${ipaQ.picked != null ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
+  ${ipaQ.picked != null ? '<button class="btn primary block" style="margin-top:10px" id="nx">Tiếp</button>' : ''}${chart}`;
+  $('#chartd').ontoggle = (e) => { ipaQ.chart = e.target.open; };
+  el.querySelectorAll('[data-k]').forEach((b) => b.onclick = async () => { ipaQ.picked = +b.dataset.k; speak(q.say); if (q.opts[ipaQ.picked] === q.a) { ipaQ.score++; await bump('ipa'); await award('pro', 2); } viewIPA(el); });
+  $('#nx') && ($('#nx').onclick = () => { ipaQ.i++; ipaQ.picked = null; viewIPA(el); });
+}
+
+// --- Nói ---
+const SPEAK_PROMPTS = [
+  ['Part 1', 'Where is your hometown, and what do you like about it?'], ['Part 1', 'Do you work or are you a student? Tell me about it.'],
+  ['Part 1', 'How do you usually spend your weekends?'], ['Part 1', 'What kind of food do you enjoy eating?'], ['Part 1', 'Do you prefer mornings or evenings? Why?'],
+  ['Part 1', 'How often do you use your phone each day?'], ['Part 1', 'What do you usually do to relax after a long day?'], ['Part 1', 'Tell me about a festival you celebrate with your family.'],
+  ['Part 1', 'Do you prefer studying alone or with other people?'], ['Part 1', 'What kind of weather do you like most?'],
+  ['Part 2', 'Describe a person in your family you admire. You should say: who this person is, what they do, how often you see them, and explain why you admire them.'],
+  ['Part 2', 'Describe a place you would like to visit in the future. You should say: where it is, how you know about it, what you would do there, and explain why you want to go.'],
+  ['Part 2', 'Describe a skill you learned recently. You should say: what it is, how you learned it, how long it took, and explain how you feel about it.'],
+  ['Part 2', 'Describe a time you helped someone. You should say: who you helped, what the problem was, what you did, and explain how you felt afterwards.'],
+  ['Part 3', 'Do you think families today spend less time together than in the past? Why?'], ['Part 3', 'What are the advantages of learning a foreign language as an adult?'],
+  ['Part 3', 'Should schools teach practical life skills? Why or why not?'], ['Part 3', 'How has technology changed the way people communicate?'],
+];
+let spk2 = null;
+async function viewSpeak(el) {
+  const cards = (await all('cards')).filter((c) => c.type !== 'grammar' && c.seen);
+  if (!spk2) { const [part, q] = SPEAK_PROMPTS[Math.floor(Math.random() * SPEAK_PROMPTS.length)]; spk2 = { part, q, words: weightedPick(cards, 3), text: '', sec: 0, busy: false, audio: null, done: false }; }
+  const goal = spk2.part === 'Part 2' ? 90 : 30;
+  const used = spk2.words.filter((c) => findTerm(spk2.text, c.front));
+  el.innerHTML = `<div class="card"><div class="row small muted"><span class="tag ${spk2.part === 'Part 2' ? 'purple' : spk2.part === 'Part 3' ? 'yellow' : 'blue'}">${spk2.part}</span><span class="grow"></span><button class="icon-btn" id="newq" title="Câu khác">↻</button></div>
+    <div style="font-size:1.08rem;font-weight:600;margin:6px 0">${esc(spk2.q)} ${spk(spk2.q)}</div>
+    ${spk2.words.length ? `<div class="small muted">Cố dùng: ${spk2.words.map((c) => `<span class="tag ${used.includes(c) ? 'green' : ''}">${esc(c.front)}</span>`).join(' ')}</div>` : ''}
+    ${spk2.part === 'Part 2' ? '<div class="muted small" style="margin-top:6px">Như thi thật: 1 phút chuẩn bị, rồi nói 1–2 phút.</div>' : ''}</div>
+  <div class="center" style="margin:14px 0"><div class="big" id="clock">${Math.floor(spk2.sec / 60)}:${pad(spk2.sec % 60)}</div><div class="muted small">mục tiêu ${goal} giây</div></div>
+  <button class="btn primary block" id="rec">${spk2.busy ? '⏹ Dừng' : '🎙️ Bắt đầu nói'}</button>
+  ${SR ? `<div class="note" id="live" style="min-height:60px">${esc(spk2.text) || '<span class="muted">Lời bạn nói sẽ hiện ở đây…</span>'}</div>` : ''}
+  ${spk2.audio ? `<audio controls src="${spk2.audio}" style="width:100%;margin-top:8px"></audio>` : ''}
+  ${spk2.done ? `<div class="callout blue" style="margin-top:10px"><div class="ci">💬</div><div class="grow small">Bạn đã nói ${spk2.sec} giây${SR ? `, khoảng ${spk2.text.trim().split(/\s+/).filter(Boolean).length} từ` : ''}. ${SR ? 'Muốn được sửa lỗi và gợi ý câu hay hơn, sao chép rồi gửi Claude.' : 'Nghe lại bản ghi để tự sửa.'}</div></div>
+    <div class="row">${SR ? '<button class="btn grow" id="cp">Sao chép gửi Claude</button>' : ''}<button class="btn primary grow" id="newq2">Câu khác</button></div>` : ''}
+  <p class="muted small">${SR_NOTE}</p>`;
+  const newQ = () => { spk2 = null; viewSpeak(el); };
+  $('#newq').onclick = newQ; $('#newq2') && ($('#newq2').onclick = newQ);
+  $('#cp') && ($('#cp').onclick = async () => { try { await navigator.clipboard.writeText(`Sửa giúp tôi câu trả lời IELTS Speaking (${spk2.part}): "${spk2.q}"\nCâu trả lời của tôi:\n${spk2.text}`); toast('Đã sao chép'); } catch { toast('Không sao chép được'); } });
+  $('#rec').onclick = async () => {
+    if (!spk2.busy) {
+      spk2.busy = true; spk2.done = false; spk2.sec = 0; spk2.text = ''; spk2.audio = null;
+      try {
+        if (SR) spk2.h = recognize({ continuous: true, onText: (t) => { spk2.text = t; const lv = $('#live'); if (lv) lv.textContent = t; } });
+        else spk2.h = await recorder();
+      } catch { spk2.busy = false; toast('Không mở được micro'); return viewSpeak(el); }
+      spk2.timer = setInterval(() => { spk2.sec++; const c = $('#clock'); if (c) c.textContent = `${Math.floor(spk2.sec / 60)}:${pad(spk2.sec % 60)}`; }, 1000);
+      viewSpeak(el);
+    } else {
+      clearInterval(spk2.timer); spk2.busy = false;
+      if (SR) { spk2.h.stop(); const r = await spk2.h.done; spk2.text = (r.text || spk2.text).trim(); } else spk2.audio = await spk2.h.stop();
+      spk2.done = true;
+      if (spk2.sec >= 30) { await bump('speak'); await award('spe', Math.min(40, Math.round(spk2.sec / 3)), 'Luyện nói'); }
+      else toast('Cố nói ít nhất 30 giây để tính nhiệm vụ nhé');
+      viewSpeak(el);
+    }
+  };
+}
+
+// --- Viết ---
+const WRITE_PROMPTS = [
+  ['Nhật ký', 'Write 50–80 words about your day today. What did you do, and how did you feel?'],
+  ['Nhật ký', 'Write about a person you talked to this week and what you talked about.'],
+  ['Task 2', 'Some people think young adults should live with their parents until they get married. To what extent do you agree or disagree? (Write one paragraph.)'],
+  ['Task 2', 'More and more people work from home. What are the advantages and disadvantages of this? (Write one paragraph.)'],
+  ['Task 2', 'Many students choose to study abroad. Why do they do this? Is it a positive development? (Write one paragraph.)'],
+  ['Task 2', 'Some people believe that the best way to learn a language is to live in a country where it is spoken. Do you agree? (Write one paragraph.)'],
+  ['Task 2', 'Families today spend less time together than in the past. What are the causes, and what can be done? (Write one paragraph.)'],
+];
+let wr = null;
+async function viewWrite(el) {
+  const cards = (await all('cards')).filter((c) => c.type !== 'grammar');
+  if (!wr) { const [kind, q] = WRITE_PROMPTS[Math.floor(Math.random() * WRITE_PROMPTS.length)]; wr = { kind, q, words: weightedPick(cards.filter((c) => c.seen).length >= 3 ? cards.filter((c) => c.seen) : cards, 3), text: (await getMeta('draft', '')) || '', saved: false }; }
+  const n = wr.text.trim().split(/\s+/).filter(Boolean).length;
+  const used = wr.words.filter((c) => findTerm(wr.text, c.front));
+  el.innerHTML = `<div class="card"><div class="row small muted"><span class="tag ${wr.kind === 'Task 2' ? 'purple' : 'blue'}">${wr.kind}</span><span class="grow"></span><button class="icon-btn" id="newq" title="Đề khác">↻</button></div>
+    <div style="font-weight:600;margin:6px 0">${esc(wr.q)}</div>
+    <div class="small muted">Dùng ít nhất 2 từ: ${wr.words.map((c) => `<span class="tag ${used.includes(c) ? 'green' : ''}">${esc(c.front)}</span>`).join(' ')}</div></div>
+  <textarea id="wt" style="font-family:var(--serif);font-size:1.02rem;min-height:200px;line-height:1.6" placeholder="Bắt đầu viết…" ${wr.saved ? 'disabled' : ''}>${esc(wr.text)}</textarea>
+  <div class="row small muted" style="margin:6px 0 10px"><span id="wc">${n} từ</span><span class="grow"></span><span>${used.length}/${wr.words.length} từ gợi ý</span></div>
+  ${wr.saved ? `<div class="callout blue"><div class="ci">✅</div><div class="grow small">Đã lưu bài viết ${n} từ. Muốn được sửa lỗi, chấm theo tiêu chí IELTS và gợi ý cách viết hay hơn, sao chép rồi gửi Claude.</div></div>
+    <div class="row"><button class="btn grow" id="cp">Sao chép gửi Claude</button><button class="btn primary grow" id="newq2">Đề khác</button></div>`
+    : '<button class="btn primary block" id="save">Nộp bài</button>'}`;
+  const newQ = async () => { wr = null; await setMeta('draft', ''); viewWrite(el); };
+  $('#newq').onclick = newQ; $('#newq2') && ($('#newq2').onclick = newQ);
+  $('#wt').oninput = (e) => { wr.text = e.target.value; const k = wr.text.trim().split(/\s+/).filter(Boolean).length; $('#wc').textContent = `${k} từ`; clearTimeout(wr.t); wr.t = setTimeout(() => setMeta('draft', wr.text), 600); };
+  $('#save') && ($('#save').onclick = async () => {
+    const k = wr.text.trim().split(/\s+/).filter(Boolean).length; if (k < 20) return toast('Viết ít nhất 20 từ rồi nộp nhé');
+    wr.saved = true; const w = await getMeta('writings', []); w.push({ at: Date.now(), prompt: wr.q, text: wr.text, words: k }); await setMeta('writings', w.slice(-200)); await setMeta('draft', '');
+    await bump('words', k); await award('wri', Math.min(40, Math.round(k / 3)), `Viết ${k} từ`); viewWrite(el);
+  });
+  $('#cp') && ($('#cp').onclick = async () => { try { await navigator.clipboard.writeText(`Chấm và sửa giúp tôi bài viết IELTS (${wr.kind}).\nĐề: ${wr.q}\nBài của tôi:\n${wr.text}`); toast('Đã sao chép'); } catch { toast('Không sao chép được'); } });
 }
 
 /* ---------------- Kho bài ---------------- */
