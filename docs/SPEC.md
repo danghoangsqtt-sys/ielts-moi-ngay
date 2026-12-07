@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 07/12/2026 · ứng với app v1.6.0 (service worker `ielts-v14`, gói hình `ielts-assets-v1`)
+Phiên bản đặc tả: 1.0 · cập nhật 07/12/2026 · ứng với app v1.7.0 (service worker `ielts-v15`, gói hình `ielts-assets-v1`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -68,19 +68,19 @@ Nghe (TTS hoặc audio), Đọc (tô sáng từ đã học), Phát âm (nhận g
 - Nhiệm vụ ngày (10), thử thách ngày (3, chọn theo ngày), nhiệm vụ tuần (6), thành tích nhiều bậc (7 loại).
 - Xong hết nhiệm vụ ngày: +35 EXP, +1 rương, +100 vàng. Nhiệm vụ tuần 50–75 EXP, thành tích 20 EXP × bậc, ải Band lần đầu 60 EXP × số ải, thi thử 80 EXP × tỉ lệ đúng (v1.6 giảm khoảng một nửa so với trước).
 - Bình EXP: +50% trong 30 phút, giá 200 vàng.
+- Vàng thưởng nhân theo bậc: × (1 + 0,1 × bậc). Thử thách thăng bậc đỗ: 200 × bậc mới vàng (nhân hệ số bậc mới), bậc mới kim cương, 1 rương, không EXP.
 - Vật phẩm: Rương, Bùa giữ chuỗi (tự dùng), Bình EXP x2 (30 phút), Thẻ gợi ý, Bình máu. Thú cưng và danh hiệu mua bằng vàng hoặc kim cương.
 
 ### 4.6 Nhân vật và chỉ số
 - 7 kỹ năng: Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết, Phát âm.
 - Chỉ số = điểm khởi đầu từ kiểm tra đầu vào + `1 + floor(sqrt(EXP_kỹ_năng / 6))`.
-- **Band hạng 0 → 8.5 (v1.6), thay cho cấp độ.** Lên Band là lên cấp, đi chậm như thi thật.
-  - 4 kỹ năng thi Nghe, Đọc, Viết, Nói mỗi kỹ năng có Band riêng, tính từ EXP hiệu dụng = EXP kỹ năng + (Từ vựng + Ngữ pháp)/8, riêng Nói cộng thêm Phát âm/4.
-  - Mốc EXP cho Band 0.5, 1.0 … 8.5: 5, 15, 60, 250, 600, 1.400, 2.800, 5.000, 8.300, 13.000, 20.000, 29.000, 41.000, 56.000, 76.000, 100.000, 130.000.
-  - Band chung = trung bình phần tiến độ của 4 kỹ năng, làm tròn xuống 0.5, nên bỏ một kỹ năng sẽ kéo Band xuống.
-  - Bị chặn bởi ải: chưa qua ải Band 4.0 thì tối đa 3.5, tương tự 5.0, 5.5, 6.5, 7.5; Band 8.0 cần thi thử ≥ 80%, Band 8.5 cần ≥ 90%.
-  - Ước tính với người học chăm (~100 EXP mỗi kỹ năng mỗi ngày): Band 4.0 ~2 tháng, 5.5 ~7 tháng, 6.5 ~14 tháng, 7.5 ~2 năm, 8.5 ~3,5 năm.
-  - EXP cũ giữ nguyên, chỉ đổi cách quy ra Band; lần đầu mở bản mới có hộp giới thiệu (`meta.rankSys = 2`).
-- Nhân vật có 10 dạng ảnh pixel (`img/hero/hero-01…10.webp`), từ Tân binh (Newbie) đến Thần ngôn ngữ (God of Lang), mở theo Band: 0 / 1.5 / 3.0 / 4.0 / 5.0 / 5.5 / 6.5 / 7.0 / 7.5 / 8.5.
+- **Bậc và chỉ số (v1.7, thay Band hạng v1.6). Chi tiết: `docs/RANK.md`.**
+  - 11 bậc: bậc 0 Tân binh (Band 0) → bậc 10 God (Band 8.5); Band theo bậc: 0 / 2.0 / 3.0 / 3.5 / 4.0 / 4.5 / 5.0 / 5.5 / 6.5 / 7.5 / 8.5.
+  - Mỗi bậc, 7 chỉ số (Từ vựng, Ngữ pháp, Nghe, Đọc, Nói, Viết, Phát âm) đi từ 0 tới 100. Làm xong việc của kỹ năng nào thì chỉ số đó tăng: điểm = EXP ÷ giá bậc (2, 4, 7, 11, 16, 23, 32, 45, 65, 95 EXP/điểm).
+  - Đủ 100 cả 7 chỉ số mới được thi **Thử thách thăng bậc**: có giờ, trộn từ vựng, ngữ pháp, đọc, nghe, từ của người học; từ bậc 3 có phần Viết (60 → 280 từ). Cấp đề, số câu, giây/câu và % cần đạt (60% → 88%) tăng theo bậc. Trượt: mai mới thi lại, không mất chỉ số. Đỗ: lên bậc, chỉ số về 0.
+  - 10 ảnh nhân vật cho 11 bậc: bậc 9 (Band 7.5) dùng ảnh bậc 8 thêm hào quang, chờ `hero-11.webp`.
+  - Lần đầu mở v1.7: `meta.rank` tạo ở bậc 0, chỉ số khởi đầu = EXP cũ ÷ 2 (tối đa 100). EXP, kết quả ải Band cũ, thi thử giữ nguyên.
+  - Kiểm tra đầu vào chỉ đo trình độ (không cộng chỉ số). Ải Band cũ ẩn khỏi Lộ trình.
 - Biểu tượng app: God of Lang (dạng 10) trên nền xanh đêm.
 
 ### 4.7 Kiểm tra và lộ trình
@@ -111,7 +111,7 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 
 ### 4.11 Hộp chúc mừng (v1.6)
 - Một hộp dùng chung `celebrate()` có hàng đợi (không chồng nhau): khung vàng, tia sáng xoay, hoa giấy; tím khi tiến hoá, xanh khi thông báo.
-- Dùng cho: lên Band (huy hiệu Band + Band 4 kỹ năng, kỹ năng yếu nhất tô đỏ), tiến hoá, mở rương (rương rung rồi bật quà), xong hết nhiệm vụ ngày, nhiệm vụ tuần, thành tích, hạ boss Tháp. Kỹ năng lên Band riêng chỉ báo bằng thông báo nhỏ.
+- Dùng cho: thăng bậc (ảnh dạng mới + huy hiệu Band), đủ 100 chỉ số (mời đi thi), giới thiệu hệ bậc, mở rương (rương rung rồi bật quà), xong hết nhiệm vụ ngày, nhiệm vụ tuần, thành tích, hạ boss Tháp. Một chỉ số đầy 100 chỉ báo bằng thông báo nhỏ.
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
