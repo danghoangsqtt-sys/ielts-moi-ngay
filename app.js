@@ -312,8 +312,8 @@ async function viewGames(el) {
   const rpgSt = await getMeta('rpg', null);
   const petN = Object.keys(rpgSt?.pets || {}).length;
   el.innerHTML = `<button class="rpgbanner" id="openRpg">
-      <span class="cb-em">🗺️</span>
-      <div class="grow"><b>Thế giới Phiêu lưu 2D</b><div class="small">Đi lại, nhảy, leo thang, chiến đấu IELTS &amp; thu phục Linh thú (${petN}/8) · 100% offline</div></div>
+      <span class="cb-em">🍁</span>
+      <div class="grow"><b>Thế giới Phiêu lưu 2D (Maple × Ghost × Pokémon)</b><div class="small">5 vùng A1→C2, Lò rèn vũ khí, 10 Linh thú tiến hoá (${petN}/10) · 100% offline</div></div>
       <span class="cb-go">›</span>
     </button>
     <label for="lsel" style="margin-top:0">Bài học</label><select id="lsel" style="margin-bottom:14px">

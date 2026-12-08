@@ -2,12 +2,13 @@
 
 ## Overview
 - **Started**: 2026-12-08
-- **Status**: in_progress (Chặng 1 hoàn thành · 50%)
-- **Progress**: 1/2 chặng
+- **Completed**: 2026-12-08
+- **Status**: done (100%)
+- **Progress**: 2/2 chặng
 - **Branch**: `feat/rpg-world`
 
 ## Task Status
 | # | Task | Status | Notes |
 |---|------|--------|-------|
-| 7.1 | Chặng 1: Thế giới 2D cuộn ngang (3 bản đồ), chiến đấu IELTS, bắt Linh thú Pokémon & NPC | done | `v1.15.0`, `SCHEMA_VERSION = 5`, `ielts-v24`, 11/11 smoke test PASS |
-| 7.2 | Chặng 2: Thêm 2 vùng đất B2–C2, Boss vùng, Rèn vũ khí & tiến hoá Linh thú | pending | Chờ người học chọn làm tiếp hay đẩy Chặng 1 lên `main` trước |
+| 7.1 | Chặng 1: Thế giới 2D cuộn ngang, chiến đấu IELTS, bắt Linh thú Pokémon & NPC | done | `v1.15.0`, `SCHEMA_VERSION = 5`, `ielts-v24` |
+| 7.2 | Chặng 2 + Đại tu đồ hoạ MapleStory × Ghost Online: 5 vùng A1→C2, Rồng Boss, Lò rèn vũ khí +1→+5, 10 Linh thú tiến hoá 3 bậc, 6 chương nhiệm vụ | done | `v1.16.0`, `ielts-v25`, 11/11 smoke test PASS + kiểm tra ảnh chụp 390×844 |

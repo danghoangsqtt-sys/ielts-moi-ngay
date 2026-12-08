@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 7 · Chặng 1 Hoàn thành (v1.15.0 trên `feat/rpg-world`; `main` đang ở `v1.14.0` đã đẩy Vercel)
-- **Current Task**: 7.1 Thế giới Phiêu lưu 2D Chặng 1 (xong) → chờ duyệt đẩy hoặc làm Chặng 2
-- **Last Activity**: 2026-12-08 · đẩy `v1.14.0` lên `main`, hoàn tất Phase 7 Chặng 1 (`v1.15.0`, `ielts-v24`, 11/11 smoke test PASS)
+- **Current Phase**: Phase 7 · Hoàn thành trọn bộ Chặng 1 + 2 (v1.16.0 trên `feat/rpg-world`; `main` đang ở `v1.14.0`)
+- **Current Task**: Chờ duyệt gộp & đẩy `feat/rpg-world` (`v1.16.0`) lên `main`
+- **Last Activity**: 2026-12-08 · đại tu đồ hoạ 2D MapleStory × Ghost Online + hoàn tất Phase 7 Chặng 2 (`v1.16.0`, `ielts-v25`, 11/11 smoke test PASS + kiểm tra ảnh chụp 390×844)
 
 ## Progress Overview
 ```
@@ -14,7 +14,7 @@ Phase 3: Nói và Viết có tiêu chí      [██████████] 10
 Phase 4: Vòng lặp với Claude          [██████████] 100%
 Phase 5: Máy chủ tuỳ chọn             [CANCELLED ] (100% local, không backend/API)
 Phase 6: Kỷ luật học tập (FEAT-1)     [██████████] 100%
-Phase 7: Thế giới Phiêu lưu 2D (RPG)  [█████░░░░░] 50% (Chặng 1 xong v1.15.0 trên feat/rpg-world)
+Phase 7: Thế giới Phiêu lưu 2D (RPG)  [██████████] 100% (v1.16.0 trên feat/rpg-world, chờ duyệt đẩy main)
 ─────────────────────────────────────────────────────
 Overall (22 tasks):                      [█████████░] 86%
 ```

@@ -365,7 +365,7 @@ try {
   assert(afterRep.meta.reports?.length >= 3, 'Sao chép báo cáo chưa lưu mốc tuần vào meta.reports: ' + afterRep.meta.reports?.length);
   assert(repCheck.hasBandSvg && repCheck.hasEstLabel && repCheck.skillRows === 7, 'Biểu đồ Band ước tính render lỗi: ' + JSON.stringify(repCheck));
 
-  // 10. Kiểm tra Phase 7 Chặng 1: Thế giới Phiêu lưu 2D (Canvas MapleStory x Ghost Online x Pokémon)
+  // 10. Kiểm tra Phase 7 (Chặng 1 + 2): Thế giới Phiêu lưu 2D MapleStory × Ghost Online × Pokémon (5 vùng, 10 Linh thú, Lò rèn)
   await cdp.eval(`document.querySelector('[data-tab="games"]')?.click()`);
   await sleep(500);
   await cdp.eval(`document.querySelector('#openRpg')?.click()`);
@@ -373,33 +373,38 @@ try {
   await checkNoOverflow('Thế giới Phiêu lưu 2D (Làng Khởi Nguyên)');
   const rpg0 = await cdp.eval(`({ hasCanvas: !!document.querySelector('#rpgCanvas'), zone: document.querySelector('#rpgZonePill')?.textContent })`);
   assert(rpg0.hasCanvas && rpg0.zone === 'Làng Khởi Nguyên', 'Thế giới 2D khởi tạo lỗi: ' + JSON.stringify(rpg0));
-  // Mở Sổ Linh Thú (8 loài)
+  // Mở Sổ Linh Thú (10 loài tiến hoá 3 bậc)
   await cdp.eval(`document.querySelector('#rpgBtnPets')?.click()`);
   await sleep(300);
   const petCards = await cdp.eval(`document.querySelectorAll('.rpg-pet').length`);
-  assert(petCards === 8, 'Sổ Linh Thú phải có đủ 8 loài, thực tế: ' + petCards);
+  assert(petCards === 10, 'Sổ Linh Thú phải có đủ 10 loài, thực tế: ' + petCards);
   await cdp.eval(`document.querySelector('#pClose')?.click()`);
   await sleep(200);
-  // Mở Nhiệm vụ làng & nhận 1 nhiệm vụ
+  // Mở Lò rèn vũ khí
+  await cdp.eval(`document.querySelector('#rpgBtnForge')?.click()`);
+  await sleep(300);
+  await checkNoOverflow('Lò rèn vũ khí 2D');
+  const hasForge = await cdp.eval(`!!document.querySelector('#fStart')`);
+  assert(hasForge, 'Lò rèn vũ khí không hiện nút rèn');
+  await cdp.eval(`document.querySelector('#fClose')?.click()`);
+  await sleep(200);
+  // Mở Nhiệm vụ 6 chương & nhận 1 nhiệm vụ
   await cdp.eval(`document.querySelector('#rpgBtnQuests')?.click()`);
   await sleep(300);
   await cdp.eval(`document.querySelector('[data-qacc="q_meadow3"]')?.click()`);
   await sleep(300);
   await cdp.eval(`document.querySelector('#qClose')?.click()`);
   await sleep(200);
-  // Dịch chuyển sang Đồng Cỏ A1–A2 rồi Rừng Sương B1–B2
-  await cdp.eval(`document.querySelector('#rpgBtnMap')?.click()`);
-  await sleep(300);
-  await cdp.eval(`document.querySelector('[data-zone="meadow"]')?.click()`);
-  await sleep(500);
-  await checkNoOverflow('Thế giới 2D (Đồng Cỏ A1–A2)');
-  await cdp.eval(`document.querySelector('#rpgBtnMap')?.click()`);
-  await sleep(300);
-  await cdp.eval(`document.querySelector('[data-zone="mistforest"]')?.click()`);
-  await sleep(500);
-  await checkNoOverflow('Thế giới 2D (Rừng Sương B1–B2)');
+  // Dịch chuyển kiểm tra đủ 5 vùng (Đồng Cỏ → Rừng Sương → Thành Cổ → Đền Bóng Tối)
+  for (const z of ['meadow', 'mistforest', 'oldcastle', 'darktemple']) {
+    await cdp.eval(`document.querySelector('#rpgBtnMap')?.click()`);
+    await sleep(250);
+    await cdp.eval(`document.querySelector('[data-zone="${z}"]')?.click()`);
+    await sleep(400);
+    await checkNoOverflow('Thế giới 2D (' + z + ')');
+  }
   const afterRpg = await idbMeta();
-  assert(afterRpg.meta.rpg?.zone === 'mistforest' && afterRpg.meta.rpg?.npcQuests?.q_meadow3?.accepted === true, 'Trạng thái RPG chưa lưu vào IndexedDB');
+  assert(afterRpg.meta.rpg?.zone === 'darktemple' && afterRpg.meta.rpg?.npcQuests?.q_meadow3?.accepted === true, 'Trạng thái RPG 5 vùng chưa lưu vào IndexedDB');
 
   // 11. Giả lập dữ liệu cũ v1.3 (không có schemaVersion, không có remindTimes, không có rank, không có seenCorrect) -> migrate() nâng cấp an toàn
   await cdp.eval(`(async () => {
