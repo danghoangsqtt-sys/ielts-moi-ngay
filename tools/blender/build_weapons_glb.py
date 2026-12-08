@@ -1,11 +1,11 @@
 # Đóng gói vũ khí/khiên KayKit Adventurers (CC0) thành 1 tệp: mỗi món là 1 nút gốc tên ngắn, giữ trục gốc
 # (gốc = chỗ cầm, khớp xương handslot của nhân vật).
-# Chạy: blender -b --factory-startup -P tools/blender/build_weapons_glb.py -- <thư mục Assets/gltf> <tệp .glb ra>
+# Chạy: blender -b --factory-startup -P tools/blender/build_weapons_glb.py -- <thư mục Assets/gltf> <tệp .glb ra> [tên1,tên2,... nếu khác bộ mặc định]
 import bpy, sys, os
 
 argv = sys.argv[sys.argv.index('--') + 1:]
 SRC, OUT = argv[0], argv[1]
-ITEMS = ['sword_1handed', 'sword_2handed', 'axe_1handed', 'axe_2handed', 'dagger', 'staff', 'wand',
+ITEMS = argv[2].split(',') if len(argv) > 2 else ['sword_1handed', 'sword_2handed', 'axe_1handed', 'axe_2handed', 'dagger', 'staff', 'wand',
          'crossbow_1handed', 'shield_round', 'shield_square', 'shield_spikes', 'shield_badge', 'spellbook_open']
 
 bpy.ops.wm.read_factory_settings(use_empty=True)

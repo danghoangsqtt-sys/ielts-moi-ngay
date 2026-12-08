@@ -49,3 +49,5 @@ Nguồn: github.com/KayKit-Game-Assets. Đã chọn lọc, giảm độ rực m�
 	Follow here for updates:
 	http://twitter.com/KayLousberg
 	https://mastodon.gamedev.place/@Kay
+Từ v1.21.0 thêm KayKit Character Pack: Skeletons 1.0 (CC0, Kay Lousberg): skel_*.glb, mobanims.glb, mobarms.glb.
+Giấy phép gốc: LICENSE-KayKit-Skeletons.txt. creatures.glb (slime, dơi, cua, nhện) do dự án tự dựng bằng Blender.

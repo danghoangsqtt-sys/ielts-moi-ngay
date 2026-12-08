@@ -16,7 +16,8 @@ const BRIDGE_X = pathX(STREAM_Z);
 const rng = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 // Giảm độ rực màu cho hợp phong cách Notion (pastel, dịu mắt)
 const HSL = {};
-export const mute = (c) => { c.getHSL(HSL); return c.setHSL(HSL.h, HSL.s * 0.72, Math.min(0.92, HSL.l + 0.03)); };
+// v1.21: bớt giảm màu (0,72 -> 0,9) để cảnh rõ tương phản hơn
+export const mute = (c) => { c.getHSL(HSL); return c.setHSL(HSL.h, HSL.s * 0.9, Math.min(0.9, HSL.l)); };
 const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const noise = (x, z) => Math.sin(x * 0.35 + 1.3) * Math.cos(z * 0.27) * 0.5 + Math.sin(x * 0.9 + z * 0.6) * 0.25 + Math.sin(z * 1.7 - x * 0.4) * 0.12;
 
@@ -220,7 +221,7 @@ export async function buildWorld(scene, quality = 'high') {
   gg.setAttribute('color', new THREE.BufferAttribute(col, 3));
   gg.computeVertexNormals();
   const ground = new THREE.Mesh(gg, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
-  ground.matrixAutoUpdate = false;
+  ground.matrixAutoUpdate = false; ground.userData.noCast = true;
   scene.add(ground);
 
   // ---------- Sân đá giữa làng ----------
@@ -230,7 +231,7 @@ export async function buildWorld(scene, quality = 'high') {
     tiles.add(ix, 0.03 + R() * 0.015, iz, 1, 1, 1, new THREE.Color(g, g * 0.94, g * 0.84).getStyle());
   }
   for (let iz = -13; iz <= -10; iz++) tiles.add(0, 0.03, iz, 1.6, 1, 1, '#cfc6b2');
-  scene.add(tiles.done());
+  scene.add(tiles.done()); tiles.mesh && (tiles.mesh.userData.noCast = true);
 
   // ---------- Mô hình KayKit (CC0, đóng gói bằng Blender: assets/w3d/world.glb) ----------
   const st = new Statics(kit);
@@ -387,7 +388,7 @@ export async function buildWorld(scene, quality = 'high') {
     flowers.add(x, 0.28, z, 1, 0.8, 1, pick(FL));
   }
   for (const m of trees.meshes()) scene.add(m);
-  for (const I of [grass, flowers, blobs]) scene.add(I.done());
+  for (const I of [grass, flowers, blobs]) { const im = I.done(); im.userData.noCast = true; scene.add(im); }
 
   // ---------- Nước (suối, ao) có gợn chạy ----------
   const ripple = canvasTex(128, (x, s) => {
@@ -398,10 +399,10 @@ export async function buildWorld(scene, quality = 'high') {
   ripple.wrapS = ripple.wrapT = THREE.RepeatWrapping; ripple.repeat.set(10, 1);
   const waterMat = new THREE.MeshLambertMaterial({ color: '#5fb6d8', map: ripple, transparent: true, opacity: 0.86 });
   const stream = new THREE.Mesh(new THREE.PlaneGeometry(70, 3.6).rotateX(-Math.PI / 2), waterMat);
-  stream.position.set(0, -0.12, STREAM_Z); scene.add(stream);
+  stream.position.set(0, -0.12, STREAM_Z); stream.userData.noCast = true; scene.add(stream);
   const ripple2 = ripple.clone(); ripple2.repeat.set(2, 2); ripple2.needsUpdate = true;
   const pondMesh = new THREE.Mesh(new THREE.CircleGeometry(pond.r, 24).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ color: '#5fb6d8', map: ripple2, transparent: true, opacity: 0.9 }));
-  pondMesh.position.set(pond.x, 0.04, pond.z); scene.add(pondMesh);
+  pondMesh.position.set(pond.x, 0.04, pond.z); pondMesh.userData.noCast = true; scene.add(pondMesh);
 
   // ---------- Đèn lồng đỏ + quầng sáng ----------
   const lanterns = new Inst(new THREE.SphereGeometry(0.22, 10, 8), new THREE.MeshLambertMaterial({ color: '#ffffff', emissive: '#ff4a2a', emissiveIntensity: 0.5 }), 40);
@@ -440,10 +441,10 @@ export async function buildWorld(scene, quality = 'high') {
   scene.add(fireflies);
 
   const mistTex = canvasTex(128, (x, s) => { const g = x.createRadialGradient(s / 2, s / 2, 4, s / 2, s / 2, s / 2); g.addColorStop(0, 'rgba(255,255,255,.75)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, s, s); });
-  const mist = new Inst(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: mistTex, transparent: true, depthWrite: false, opacity: 0.55, color: '#eef6f2' }), 14);
+  const mist = new Inst(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: mistTex, transparent: true, depthWrite: false, opacity: 0.38, color: '#eef6f2' }), 14);
   const mistSeed = [];
   for (let i = 0; i < 14; i++) { const m = { x: (R() - 0.5) * 32, z: -44 - R() * 18, s: 6 + R() * 6, v: 0.2 + R() * 0.3 }; mistSeed.push(m); mist.add(m.x, 0.9 + R() * 0.6, m.z, m.s, 1, m.s * 0.6, '#ffffff'); }
-  scene.add(mist.done());
+  { const mm = mist.done(); mm.userData.noCast = true; scene.add(mm); }
   const dummy = new THREE.Object3D();
 
   return {

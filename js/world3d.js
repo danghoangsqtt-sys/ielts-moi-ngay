@@ -5,7 +5,8 @@
 import * as THREE from 'three';
 import { buildWorld, collide, heightAt, zoneAt, PLACES, SPAWN, glowTex, blobTex, pathX } from './w3d/scenery.js';
 import { createJoystick } from './w3d/input.js';
-import { loadActors, makeActor, CLASSES } from './w3d/actors.js';
+import { TALKERS, lineOf } from './w3d/npcs.js';
+import { loadActors, loadMobs, makeActor, makeCreature, CLASSES } from './w3d/actors.js';
 import { SLOTS, RARITY, BASES, BAG_MAX, MAX_PLUS, ensureGear, newItem, itemOf, itemName, itemStats, gearTotals, equip, unequip, isEquipped, upgradeCost, salvageValue, rollMob, rollDrops } from './w3d/gear.js';
 import { RPG_MOBS, RPG_ZONES, RPG_DAILY_FULL_BATTLES, RPG_SHOP } from './rpg-data.js';
 import { drawMobArt, drawNpc, evoStageOf, mobPreviewURL } from './rpg-art.js';
@@ -37,6 +38,31 @@ const NPC_CLS = { elder: 'mage', merchant: 'rogue_hooded', blacksmith: 'barbaria
 const NPC_KEEP = { elder: ['2H_Staff'], merchant: [], blacksmith: ['2H_Axe'] };
 // Đòn đánh theo kỹ năng: chém, phép, xoáy...
 const ATK_ANIM = { read: '1H_Melee_Attack_Chop', vocab: '1H_Melee_Attack_Chop', listen: 'Spellcast_Shoot', write: '1H_Melee_Attack_Slice_Diagonal', colloc: '1H_Melee_Attack_Slice_Diagonal', speak: 'Spellcast_Raise' };
+
+// Quái 3D: mô hình từng loài (id giữ như thế giới 2D để Linh thú, nhiệm vụ, sổ quái dùng chung).
+// cr = sinh vật tự dựng (creatures.glb); cls = nhân vật có xương (KayKit Adventurers/Skeletons); an = tên hoạt ảnh
+const SKA = { idle: 'Idle_Combat', walk: 'Walking_D_Skeletons', attack: '1H_Melee_Attack_Slice_Horizontal', hit: 'Hit_B', die: 'Death_C_Skeletons', spawn: 'Skeletons_Awaken_Standing', taunt: 'Taunt' };
+const HUA = { idle: 'Idle', walk: 'Walking_A', attack: '1H_Melee_Attack_Stab', hit: 'Hit_A', die: 'Death_A', spawn: 'Cheer', taunt: 'Cheer' };
+const MOB3D = {
+  slime: { cr: 'slime', h: 0.7 },
+  bat: { cr: 'bat', h: 1.05 },
+  'kd-crab': { cr: 'crab', h: 0.95 },
+  'kd-spider': { cr: 'spider', h: 1.15 },
+  goblin: { cls: 'rogue', h: 1.45, tint: '#a9d48a', r: 'dagger', an: HUA },
+  skeleton: { cls: 'skel_warrior', h: 2.05, r: 'Skeleton_Axe', l: 'Skeleton_Shield_Large_B', an: SKA },
+  'kd-ghost': { cls: 'skel_mage', h: 2.0, r: 'Skeleton_Staff', tint: '#bfe6ff', ghost: true, glow: '#1d3d5c', float: 0.35, an: { ...SKA, walk: 'Idle_Combat', attack: 'Spellcasting' } },
+  'kd-ogre': { cls: 'barbarian', h: 3.1, tint: '#b5c39a', r: 'axe_2handed', an: { ...HUA, attack: '2H_Melee_Attack_Spin' } },
+  'w-bones': { cls: 'skel_minion', h: 1.8, r: 'Skeleton_Blade', an: SKA },
+  'w-archer': { cls: 'skel_rogue', h: 1.95, r: 'Skeleton_Crossbow', an: { ...SKA, attack: '1H_Ranged_Shoot' } },
+};
+// Quái chỉ có ở thế giới 3D (không thu phục làm Linh thú)
+const EXTRA_MOBS = {
+  'w-bones': { id: 'w-bones', name: 'Lính Xương', en: 'Bone Soldier', hp: 66, atk: 11, exp: 12, gold: 18, lv: 'A2', noCatch: true, em: '💀' },
+  'w-archer': { id: 'w-archer', name: 'Cung Thủ Xương', en: 'Bone Archer', hp: 92, atk: 15, exp: 17, gold: 27, lv: 'B1', noCatch: true, em: '🏹' },
+};
+const specOf = (id) => RPG_MOBS[id] || EXTRA_MOBS[id];
+const EXTRA_SPOTS = { meadow: [[0.5, -26, 'w-bones'], [-10, -33, 'w-bones']], mistforest: [[-8.5, -51, 'w-archer'], [4.2, -52.2, 'w-archer']] };
+const MOB_CLS = [...new Set(Object.values(MOB3D).map((d) => d.cls).filter(Boolean))];
 
 let active = null;
 let mounting = false;
@@ -70,10 +96,11 @@ async function heroArt(n) {
 
 // Bảng màu theo giờ: đêm, bình minh, ngày, hoàng hôn
 const PAL = {
-  night: { sky: '#48598c', gnd: '#1d2433', hi: 1.15, dir: '#9fb2ff', di: 0.9, fog: '#2a3352', n: 1 },
-  dawn: { sky: '#ffd9b8', gnd: '#6d6a4c', hi: 1.6, dir: '#ffb784', di: 2.0, fog: '#f0cdb0', n: 0.25 },
-  day: { sky: '#d6e8ff', gnd: '#5d6b44', hi: 1.3, dir: '#fff0d2', di: 3.1, fog: '#e6eae4', n: 0 },
-  dusk: { sky: '#ffc39a', gnd: '#5b4c45', hi: 1.45, dir: '#ff9a62', di: 1.8, fog: '#e7b79a', n: 0.45 },
+  // v1.21: giảm ánh sáng trời (hi), tăng nắng (di) để mặt sáng/tối rõ hơn; có bóng đổ thật
+  night: { sky: '#4a5f9c', gnd: '#161c2a', hi: 0.95, dir: '#9fb2ff', di: 1.0, fog: '#26304e', n: 1 },
+  dawn: { sky: '#ffd2a8', gnd: '#4f4a34', hi: 1.1, dir: '#ffae72', di: 2.6, fog: '#efc6a6', n: 0.25 },
+  day: { sky: '#cfe5ff', gnd: '#46552f', hi: 0.95, dir: '#fff2d6', di: 3.7, fog: '#d9e8ee', n: 0 },
+  dusk: { sky: '#ffb98c', gnd: '#46393a', hi: 1.0, dir: '#ff9358', di: 2.4, fog: '#e2ae8e', n: 0.45 },
 };
 const KEYS = [[0, 'night'], [5, 'night'], [6.5, 'dawn'], [8, 'day'], [16.5, 'day'], [18, 'dusk'], [19.5, 'night'], [24, 'night']];
 function palAt(h) {
@@ -111,7 +138,7 @@ async function mountInner(el, host) {
   const root = document.createElement('div');
   root.className = 'w3d';
   root.innerHTML = `
-    <canvas class="w3d-cv" aria-label="Thế giới phiêu lưu 3D"></canvas>
+    <canvas class="w3d-cv" aria-label="Thế giới phiêu lưu 3D"></canvas><div class="w3d-vig"></div>
     <div class="w3d-touch"></div>
     <div class="w3d-tags"></div>
     <div class="w3d-hurt"></div>
@@ -173,12 +200,27 @@ async function mountInner(el, host) {
   const hemi = new THREE.HemisphereLight('#d8ecff', '#7c8c58', 1.75);
   const sun = new THREE.DirectionalLight('#fff3dc', 2.6);
   sun.position.set(-6, 10, 4);
-  scene.add(hemi, sun);
+  // đèn hắt phía sau, xanh lạnh: tách viền nhân vật khỏi nền
+  const rim = new THREE.DirectionalLight('#a9c8ff', 0.55);
+  rim.position.set(6, 6, -10);
+  scene.add(hemi, sun, rim, sun.target);
+  // Bóng đổ thật (tắt ở chất lượng thấp): bản đồ bóng đi theo camera
+  const SHADOW = S.quality !== 'low';
+  const SUN_OFF = new THREE.Vector3(-12, 22, 8);
+  if (SHADOW) {
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(S.quality === 'high' ? 2048 : 1024, S.quality === 'high' ? 2048 : 1024);
+    Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 17, bottom: -17, near: 2, far: 60 });
+    sun.shadow.camera.updateProjectionMatrix();
+    sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.04;
+  }
 
   let world;
   try {
     if (!CLASSES[S.cls]) S.cls = 'knight';
-    [world] = await Promise.all([buildWorld(scene, S.quality), loadActors([S.cls, ...Object.values(NPC_CLS)])]);
+    [world] = await Promise.all([buildWorld(scene, S.quality), loadActors([S.cls, ...Object.values(NPC_CLS), ...TALKERS.map((t) => t.cls), ...MOB_CLS.filter((c) => CLASSES[c])]).then(() => loadMobs(MOB_CLS))]);
   } catch (e) {
     console.warn('w3d: không tải được mô hình', e);
     renderer.dispose(); root.remove(); document.body.style.overflow = prevOverflow;
@@ -186,6 +228,7 @@ async function mountInner(el, host) {
     return;
   }
   if (!root.isConnected) { renderer.dispose(); return; } // đã rời đi trong lúc tải
+  if (SHADOW) scene.traverse((o) => { if (!o.isMesh) return; o.receiveShadow = true; if (!o.userData.noCast) o.castShadow = true; });
 
   // ---------- Hoạ tiết dùng chung ----------
   const GLOW = glowTex(), BLOB = blobTex();
@@ -231,20 +274,35 @@ async function mountInner(el, host) {
     return { c, ctx: c.getContext('2d'), tex, mesh };
   }
   const mobs = [];
+  const proxyGeo = new THREE.CylinderGeometry(0.8, 0.8, 1, 8).translate(0, 0.5, 0);
+  const proxyMat = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+  function makeMobView(id) {
+    const d = MOB3D[id] || MOB3D.slime;
+    const v = d.cr ? makeCreature(d.cr, { height: d.h }) : makeActor(d.cls, { height: d.h, keep: [], tint: d.tint, ghost: d.ghost, glow: d.glow });
+    if (!d.cr) v.setGear({ r: d.r || null, l: d.l || null });
+    v.def = d; v.an = d.an || {};
+    v.act = (name, o) => v.play(v.an[name] || name, o);
+    scene.add(v.obj); v.act('idle');
+    return v;
+  }
   const mkMob = (id, x, z, zoneId) => {
-    const spec = RPG_MOBS[id]; if (!spec) return;
-    const big = spec.boss ? 1.45 : 1;
-    const sp = canvasSprite(256, 256, 2.4 * big, 2.4 * big, 0.17);
+    const spec = specOf(id); if (!spec) return;
+    const big = 1;
+    const view = makeMobView(id);
+    const hit = new THREE.Mesh(proxyGeo, proxyMat); scene.add(hit);
+    const sp = { mesh: hit };
     const tag = document.createElement('div'); tag.className = 'w3d-tag mob';
     tag.innerHTML = `<b>${esc(spec.name)}</b> · ${spec.lv}<span class="hpm"><i></i></span>`;
     tagsEl.appendChild(tag);
-    const mob = { id, spec, zoneId, home: { x, z }, x, z, dir: 1, alive: true, respawnAt: 0, sp, tag, shadow: mkBlob(1.4 * big), next: 0, tx: x, tz: z, wait: Math.random() * 2, flash: 0, lunge: 0, cool: 0, big, base: big };
+    const mob = { id, spec, zoneId, home: { x, z }, x, z, dir: 1, alive: true, respawnAt: 0, sp, view, yaw: Math.random() * 6, moving: false, mvx: 0, mvz: 1, tag, shadow: mkBlob(Math.min(2.4, 0.9 + view.def.h * 0.35)), next: 0, tx: x, tz: z, wait: Math.random() * 2, flash: 0, lunge: 0, cool: 0, big, base: big };
     rerollMob(mob); mobs.push(mob);
   };
   function rerollMob(m) {
     Object.assign(m, rollMob(m.spec));
     m.big = m.base * (m.elite ? 1.22 : 1);
-    m.sp.mesh.scale.setScalar(m.big / m.base);
+    m.view.obj.scale.setScalar(m.big);
+    m.sp.mesh.scale.set(m.big, (m.view.def.h + 0.3) * m.big, m.big);
+    m.tagH = (m.view.top || m.view.def.h) * m.big + (m.view.def.float || 0);
     m.tag.classList.toggle('elite', !!m.elite); m.tag.classList.toggle('boss', !!m.spec.boss);
     m.tag.innerHTML = `<b>${m.elite ? '★ ' : ''}${esc(m.spec.name)}</b> · Lv ${m.lv}${m.elite ? ' · Tinh anh' : m.spec.boss ? ' · Boss' : ''}<span class="hpm"><i></i></span>`;
   }
@@ -252,6 +310,7 @@ async function mountInner(el, host) {
   for (const zid of ['meadow', 'mistforest']) {
     const ids = zoneMobs(zid);
     PLACES[zid].forEach(([x, z], i) => ids.length && mkMob(ids[i % ids.length], x, z, zid));
+    for (const [x, z, id] of EXTRA_SPOTS[zid] || []) mkMob(id, x, z, zid);
   }
   const npcData = Object.fromEntries((RPG_ZONES.village?.npcs || []).map((n) => [n.id, n]));
   const npcs = PLACES.npcs.map((p) => {
@@ -260,8 +319,27 @@ async function mountInner(el, host) {
     act.obj.position.set(p.x, 0, p.z); act.obj.rotation.y = 0; scene.add(act.obj); act.play(p.id === 'blacksmith' ? 'Use_Item' : 'Idle', { speed: p.id === 'blacksmith' ? 0.6 : 1 });
     const hit = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 2.4, 8).translate(0, 1.2, 0), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
     hit.position.set(p.x, 0, p.z); scene.add(hit);
-    return { ...p, data: d, act, sp: { mesh: hit }, shadow: mkBlob(1.1), yaw: 0 };
+    return { ...p, data: d, act, sp: { mesh: hit }, shadow: mkBlob(1.1), yaw: 0, idle: p.id === 'blacksmith' ? ['Use_Item', 0.6] : ['Idle', 1] };
   });
+  // Dân làng (js/w3d/npcs.js): đi dạo, mỗi ngày nói một câu tiếng Anh
+  const npcIcon = { elder: '📜', merchant: '🛒', blacksmith: '⚒️' };
+  for (const t of TALKERS) {
+    const line = lineOf(t);
+    const act = makeActor(t.cls, { height: 2.0, keep: t.keep });
+    act.obj.position.set(t.x, 0, t.z); scene.add(act.obj);
+    const idle = [t.idle || 'Idle', t.idleSpeed || 1];
+    act.play(idle[0], { speed: idle[1] });
+    const hit = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 2.4, 8).translate(0, 1.2, 0), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
+    hit.position.set(t.x, 0, t.z); scene.add(hit);
+    npcs.push({ id: t.id, x: t.x, z: t.z, data: { id: t.id, name: t.name, role: 'talk', en: line.en, vi: line.vi }, talker: t, act, sp: { mesh: hit }, shadow: mkBlob(1.1), yaw: Math.random() * 6, idle,
+      path: t.path || null, pi: 0, wait: 1 + Math.random() * 3, moving: false });
+    npcIcon[t.id] = t.em;
+  }
+  for (const n of npcs) {
+    n.tag = document.createElement('div'); n.tag.className = 'w3d-tag npc';
+    n.tag.innerHTML = `${npcIcon[n.id] || '💬'} <b>${esc(n.data.name)}</b>`;
+    tagsEl.appendChild(n.tag);
+  }
   let pet = null;
   const makePet = () => {
     if (pet) { scene.remove(pet.sp.mesh, pet.shadow); pet = null; }
@@ -502,6 +580,7 @@ async function mountInner(el, host) {
     if (cards.length < 1 && (nextMode === 'write' || nextMode === 'speak')) nextMode = 'read';
     m.tx = m.x; m.tz = m.z;
     rpg = await saveRpg((r) => { if (!r.seen.includes(m.spec.id)) r.seen.push(m.spec.id); });
+    m.view.act('taunt', { once: true });
     battle = { m, spec: m.spec, hp: m.hp, maxHp: m.hp, combo: 0, mode: nextMode, q: null, ans: null, msg: '', correct: {}, catching: false, done: null, timer: 0 };
     battle.q = buildQ(battle.mode);
     renderBattle();
@@ -512,7 +591,7 @@ async function mountInner(el, host) {
     const s = b.spec;
     if (b.done) {
       const head = b.done === 'caught' ? `🔮 Thu phục ${esc(s.name)}!` : b.done === 'win' ? `⚔️ Hạ gục ${esc(s.name)}!` : '💫 Hết máu, về làng hồi phục';
-      openSheet(`<div class="w3d-res"><img src="${mobPreviewURL(s.id, evoStageOf(1))}" alt="" width="72" height="72"><div><div class="t">${head}</div><div class="m">${b.msg}</div></div></div>
+      openSheet(`<div class="w3d-res">${s.noCatch ? `<div class="w3d-em">${s.em || '👾'}</div>` : `<img src="${mobPreviewURL(s.id, evoStageOf(1))}" alt="" width="72" height="72">`}<div><div class="t">${head}</div><div class="m">${b.msg}</div></div></div>
         <div class="w3d-row">${b.done === 'caught' ? '<button class="w3d-btn" id="bPet">🐾 Cho đi theo</button>' : ''}<button class="w3d-btn pri" id="bOk">Tiếp tục khám phá</button></div>`, 'battle');
       $('#bOk').onclick = closeSheet;
       $('#bPet')?.addEventListener('click', async () => { rpg = await saveRpg((r) => { r.activePet = s.id; }); makePet(); closeSheet(); });
@@ -520,7 +599,7 @@ async function mountInner(el, host) {
     }
     const q = b.q;
     const hpPct = Math.max(0, (b.hp / b.maxHp) * 100);
-    const prob = Math.round(catchProb({ ...s, hp: b.maxHp }, b.hp) * 100);
+    const prob = s.noCatch ? 0 : Math.round(catchProb({ ...s, hp: b.maxHp }, b.hp) * 100);
     const chips = Object.entries(MODES).filter(([k]) => k !== 'speak' || SR).map(([k, v]) => `<button class="w3c ${b.mode === k ? 'on' : ''}" data-m="${k}" ${b.ans != null ? 'disabled' : ''}>${v.em} ${v.name}</button>`).join('');
     let body;
     const isRight = (o, k) => (q.right != null ? k === q.right : o === q.c);
@@ -538,7 +617,7 @@ async function mountInner(el, host) {
       <div class="w3d-msg">${b.msg || `Đúng thì chém, sai thì ${esc(s.name)} phản đòn và bạn mất máu. Hết máu là thua, mất một ít EXP. Thắng trận cộng EXP và chỉ số ${SKILLS[skOf(b.mode)].em} ${SKILLS[skOf(b.mode)].name}.`}</div>
       <div class="w3d-row">
         <button class="w3d-btn" id="bRun">Chạy</button>
-        <button class="w3d-btn ${hpPct <= 45 && rpg.orbs > 0 ? 'pri' : ''}" id="bCatch" ${!rpg.orbs || b.catching ? 'disabled' : ''}>🔮 Linh Cầu (${rpg.orbs || 0}) · ${prob}%</button>
+        <button class="w3d-btn ${hpPct <= 45 && rpg.orbs > 0 ? 'pri' : ''}" id="bCatch" ${!rpg.orbs || b.catching || s.noCatch ? 'disabled' : ''}>${s.noCatch ? '🔮 Không thu phục được' : `🔮 Linh Cầu (${rpg.orbs || 0}) · ${prob}%`}</button>
         ${b.ans != null ? '<button class="w3d-btn pri" id="bNext">Tiếp →</button>' : ''}
       </div>`, 'battle');
     sheet.querySelectorAll('[data-k]').forEach((btn) => { btn.onclick = () => answer(isRight(q.opts[+btn.dataset.k], +btn.dataset.k), +btn.dataset.k); });
@@ -623,8 +702,9 @@ async function mountInner(el, host) {
       b.hp = Math.max(0, b.hp - dmg);
       P.lunge = 1; m.flash = 1; slashT = 0.001; freeze = 0.07; shake(crit ? 0.45 : 0.25);
       heroAct(crit ? '2H_Melee_Attack_Spin' : (BASES[itemOf(rpg.gear, rpg.gear.eq.weapon)?.base]?.magic && q.mode !== 'speak' ? 'Spellcast_Shoot' : ATK_ANIM[q.mode]), 1.25);
-      slash.position.set(m.x, 1.1 * m.big, m.z + 0.2);
-      dmgPop(crit ? `⚡${dmg}` : `-${dmg}`, m.x, 2.2 * m.big, m.z, crit ? 'crit' : '');
+      slash.position.set(m.x, m.tagH * 0.5, m.z + 0.2);
+      dmgPop(crit ? `⚡${dmg}` : `-${dmg}`, m.x, m.tagH + 0.2, m.z, crit ? 'crit' : '');
+      if (b.hp > 0) setTimeout(() => m.view.act('hit', { once: true }), 180);
       sfx.hit(); sfx.ok();
       b.msg = `${crit ? '⚡ Chí mạng! ' : '✔ Chính xác! '}${shown} · ${SKILLS[sk].em} ${SKILLS[sk].name}`;
       if (b.hp <= 0) { renderBattle(); setTimeout(() => finish(false), 450); return; }
@@ -633,7 +713,7 @@ async function mountInner(el, host) {
       b.combo = 0;
       const hurt = Math.max(1, m.atk - GT().def);
       P.hp = Math.max(0, P.hp - hurt);
-      m.lunge = 1; P.flash = 1; shake(0.4);
+      m.lunge = 1; P.flash = 1; shake(0.4); m.view.act('attack', { once: true, speed: 1.2 });
       setTimeout(() => heroAct('Hit_A', 1.1), 140);
       root.classList.add('hurt'); setTimeout(() => root.classList.remove('hurt'), 260);
       dmgPop(`-${hurt}`, P.x, HERO_H * 0.9, P.z, 'me');
@@ -649,7 +729,7 @@ async function mountInner(el, host) {
   }
 
   async function throwOrb() {
-    const b = battle; if (!b || b.catching || !rpg.orbs) return;
+    const b = battle; if (!b || b.catching || !rpg.orbs || b.spec.noCatch) return;
     clearTimeout(b.timer);
     b.catching = true;
     rpg = await saveRpg((r) => { r.orbs = Math.max(0, (r.orbs || 0) - 1); });
@@ -666,7 +746,8 @@ async function mountInner(el, host) {
   async function finish(caught) {
     const b = battle; if (!b || b.done) return;
     const s = b.spec, m = b.m;
-    m.alive = false; m.respawnAt = performance.now() + 20000;
+    m.alive = false; m.respawnAt = performance.now() + 20000; m.hideAt = performance.now() + 1700;
+    m.view.act('die', { once: true, hold: true });
     for (let i = 0; i < 5; i++) puff(m.x + (Math.random() - 0.5), m.z + (Math.random() - 0.5), 1.2);
     const d = dstr();
     const prev = rpg.battlesToday?.date === d ? rpg.battlesToday.count : 0;
@@ -741,9 +822,45 @@ async function mountInner(el, host) {
   }
 
   // ---------- NPC ----------
+  // Dân làng: chọn đúng nghĩa câu hôm nay (hoặc nói lại câu) -> +5 vàng, +1 EXP Nghe, mỗi người 1 lần/ngày
+  const talkDone = (id) => rpg.npcDay?.date === dstr() && (rpg.npcDay.done || []).includes(id);
+  function talkTo(n, say) {
+    const d = n.data;
+    const others = shuffle(TALKERS.filter((t) => t.id !== n.id).map((t) => lineOf(t).vi)).slice(0, 2);
+    const opts = shuffle([d.vi, ...others]);
+    const done = talkDone(n.id);
+    const head = `<div class="w3d-say"><b>${esc(d.name)}</b><div class="en">${esc(d.en)} <button class="say" data-say="${esc(d.en)}">🔊</button></div></div>`;
+    openSheet(`${head}
+      <div class="w3d-q"><div class="k">${done ? 'Hôm nay bạn đã nhận quà của người này. Vẫn có thể luyện lại:' : 'Câu này nghĩa là gì? Đúng thì nhận 5 🪙 và 1 EXP 🎧 Nghe.'}</div></div>
+      <div class="w3d-opts one">${opts.map((o, k) => `<button data-t="${k}">${esc(o)}</button>`).join('')}</div>
+      <div class="w3d-msg" id="tMsg"></div>
+      <div class="w3d-row"><button class="w3d-btn" id="dClose">Tạm biệt</button>${SR ? '<button class="w3d-btn" id="tMic">🎙️ Nói lại câu</button>' : ''}</div>`);
+    const win = async (how) => {
+      if (talkDone(n.id)) { $('#tMsg').innerHTML = `✔ ${how}. Hôm nay đã nhận quà rồi.`; return; }
+      rpg = await saveRpg((r) => { if (r.npcDay?.date !== dstr()) r.npcDay = { date: dstr(), done: [] }; r.npcDay.done.push(n.id); });
+      await host.rewardBattle({ sk: 'lis', exp: 1, gold: 5, logKind: null });
+      wall = await host.getWallet(); hud(); sfx.win();
+      n.act.play('Cheer', { once: true, then: () => n.act.play(n.idle[0], { speed: n.idle[1] }) });
+      $('#tMsg').innerHTML = `✔ ${how}. +5 🪙 · +1 EXP 🎧 Nghe`;
+      feed(`<span class="s">[Làng]</span> ${esc(d.name)}: “${esc(d.en)}” · +5 🪙`);
+    };
+    sheet.querySelectorAll('[data-t]').forEach((btn) => { btn.onclick = () => {
+      const ok = opts[+btn.dataset.t] === d.vi;
+      sheet.querySelectorAll('[data-t]').forEach((x) => { x.disabled = true; if (opts[+x.dataset.t] === d.vi) x.classList.add('ok'); });
+      if (ok) { sfx.ok(); win('Chính xác'); } else { btn.classList.add('no'); sfx.bad(); $('#tMsg').innerHTML = `✘ Nghĩa đúng: <b>${esc(d.vi)}</b>. Mai nói chuyện lại nhé.`; }
+    }; });
+    $('#tMic')?.addEventListener('click', async () => {
+      const btn = $('#tMic'); btn.disabled = true; btn.textContent = '👂 Đang nghe…';
+      try {
+        const r = await recognize().done;
+        const hit = Math.max(0, ...(r.alts || []).map((a) => wordHit(norm(d.en), norm(a))));
+        if (hit >= 0.7) win('Nói rõ ràng'); else { $('#tMsg').innerHTML = `Máy nghe được: “${esc(r.alts?.[0] || '')}”. Thử lại chậm hơn nhé.`; btn.disabled = false; btn.textContent = '🎙️ Thử lại'; }
+      } catch { btn.disabled = false; btn.textContent = '🎙️ Thử lại'; }
+    });
+  }
   async function openNpc(n) {
     auto = null;
-    n.act.play('Interact', { once: true, then: () => n.act.play(n.id === 'blacksmith' ? 'Use_Item' : 'Idle', { speed: n.id === 'blacksmith' ? 0.6 : 1 }) });
+    n.act.play('Interact', { once: true, then: () => n.act.play(n.idle[0], { speed: n.idle[1] }) });
     const d = n.data;
     dialog = { kind: 'npc', n };
     const say = `<div class="w3d-say"><b>${esc(d.name)}</b><div class="en">${esc(d.en || '')} <button class="say" data-say="${esc(d.en || '')}">🔊</button></div><div class="vi">${esc(d.vi || '')}</div></div>`;
@@ -768,6 +885,8 @@ async function mountInner(el, host) {
         <div class="w3d-row"><button class="w3d-btn" id="dClose">Để sau</button><button class="w3d-btn" id="dBag">🎒 Mở túi đồ</button></div>`);
       sheet.querySelectorAll('[data-up]').forEach((b2) => b2.addEventListener('click', () => openUpgrade(b2.dataset.up, n)));
       $('#dBag').onclick = () => openMenu('bag');
+    } else if (d.role === 'talk') {
+      talkTo(n, say);
     } else {
       const q = await queueInfo().catch(() => ({ due: [], fresh: [] }));
       dueN = q.due.length + q.fresh.length;
@@ -931,24 +1050,15 @@ async function mountInner(el, host) {
     hemi.color.copy(L('sky')); hemi.groundColor.copy(L('gnd'));
     hemi.intensity = a.hi + (b.hi - a.hi) * t;
     sun.color.copy(L('dir')); sun.intensity = a.di + (b.di - a.di) * t;
-    const fog = L('fog').clone().lerp(cB.set('#c5d1c9'), fz * 0.55);
+    const fog = L('fog').clone().lerp(cB.set('#c5d1c9'), fz * 0.38);
     scene.fog.color.copy(fog); scene.background.copy(fog);
-    scene.fog.near = 28 - fz * 9; scene.fog.far = 58 - fz * 16;
+    scene.fog.near = 30 - fz * 6; scene.fog.far = 62 - fz * 12;
     return a.n + (b.n - a.n) * t;
   }
   let night = lighting(0), lightT = 0;
 
   function drawSprites(t) {
     const ms = t * 1000;
-    for (const m of mobs) {
-      if (!m.alive || ms < m.next) continue;
-      if (Math.abs(m.z - P.z) > 30) continue;
-      m.next = ms + 80;
-      const { ctx, c, tex } = m.sp;
-      ctx.clearRect(0, 0, c.width, c.height);
-      drawMobArt(ctx, m.id, 128, 150, 3, m.dir, ms, 1);
-      tex.needsUpdate = true;
-    }
     if (pet && ms >= pet.next) {
       pet.next = ms + 90;
       const { ctx, c, tex } = pet.sp;
@@ -988,18 +1098,30 @@ async function mountInner(el, host) {
     // Quái đi lang thang quanh chỗ của nó
     for (const m of mobs) {
       if (!m.alive) {
-        if (performance.now() > m.respawnAt) { m.alive = true; m.x = m.home.x; m.z = m.home.z; m.sp.mesh.visible = true; m.shadow.visible = true; rerollMob(m); }
-        else { m.sp.mesh.visible = false; m.shadow.visible = false; m.tag.style.display = 'none'; continue; }
+        if (performance.now() > m.respawnAt) { m.alive = true; m.x = m.home.x; m.z = m.home.z; m.sp.mesh.visible = true; m.view.obj.visible = true; m.shadow.visible = true; rerollMob(m); m.view.act('spawn', { once: true }); }
+        else { if (performance.now() > (m.hideAt || 0)) { m.view.obj.visible = false; m.shadow.visible = false; } m.sp.mesh.visible = false; m.tag.style.display = 'none'; continue; }
       }
       if (m.cool > 0) m.cool -= dt;
+      m.moving = false;
       if (battle?.m === m) { m.dir = P.x < m.x ? -1 : 1; }
       else {
         m.wait -= dt;
         if (m.wait <= 0) { m.wait = 2 + Math.random() * 3; const a = Math.random() * Math.PI * 2, r = Math.random() * 2.6; m.tx = m.home.x + Math.cos(a) * r; m.tz = m.home.z + Math.sin(a) * r; }
         const dx = m.tx - m.x, dz = m.tz - m.z, d = Math.hypot(dx, dz);
-        if (d > 0.05) { const s = Math.min(d, 1.1 * dt); m.x += (dx / d) * s; m.z += (dz / d) * s; if (Math.abs(dx) > 0.05) m.dir = dx < 0 ? -1 : 1; }
+        if (d > 0.05 && !m.view.busy()) { const s = Math.min(d, 1.1 * dt); m.x += (dx / d) * s; m.z += (dz / d) * s; m.moving = true; m.mvx = dx; m.mvz = dz; if (Math.abs(dx) > 0.05) m.dir = dx < 0 ? -1 : 1; }
       }
       m.flash = Math.max(0, m.flash - dt * 4); m.lunge = Math.max(0, m.lunge - dt * 3.2);
+    }
+    // Dân làng đi dạo theo các điểm; dừng lại khi người học tới gần hoặc đang nói chuyện
+    for (const n of npcs) {
+      n.moving = false;
+      if (!n.path || dialog?.n === n || Math.hypot(P.x - n.x, P.z - n.z) < 3) continue;
+      n.wait -= dt; if (n.wait > 0) continue;
+      const [tx, tz] = n.path[n.pi];
+      const dx = tx - n.x, dz = tz - n.z, d = Math.hypot(dx, dz);
+      if (d < 0.1) { n.pi = (n.pi + 1) % n.path.length; n.wait = 2 + Math.random() * 4; continue; }
+      const sp = Math.min(d, 1.25 * dt);
+      n.x += (dx / d) * sp; n.z += (dz / d) * sp; n.moving = true; n.mvx = dx; n.mvz = dz;
     }
     // Linh thú đi theo
     if (pet) {
@@ -1038,8 +1160,13 @@ async function mountInner(el, host) {
     }
     hero.update(frameDt);
     for (const n of npcs) {
+      const far = Math.abs(n.z - P.z) > 30 || Math.abs(n.x - P.x) > 24;
+      n.act.obj.visible = !far; n.shadow.visible = !far;
+      if (far) continue;
+      n.act.obj.position.set(n.x, heightAt(n.x, n.z), n.z); n.sp.mesh.position.set(n.x, 0, n.z);
+      if (!n.act.busy()) { if (n.moving) n.act.play('Walking_A', { speed: 0.75 }); else n.act.play(n.idle[0], { speed: n.idle[1] }); }
       const near = Math.hypot(P.x - n.x, P.z - n.z) < 5 || dialog?.n === n;
-      const nw = near ? Math.atan2(P.x - n.x, P.z - n.z) : 0;
+      const nw = n.moving ? Math.atan2(n.mvx, n.mvz) : near ? Math.atan2(P.x - n.x, P.z - n.z) : n.path ? n.yaw : 0;
       const d2 = ((nw - n.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
       n.yaw += d2 * Math.min(1, frameDt * 4);
       n.act.obj.rotation.y = n.yaw;
@@ -1052,13 +1179,26 @@ async function mountInner(el, host) {
       a.needsUpdate = true;
     }
     for (const m of mobs) {
-      if (!m.alive) continue;
+      const v = m.view;
+      if (!m.alive) { if (v.obj.visible) v.update(frameDt); continue; }
+      // xa camera thì ẩn và không tính hoạt ảnh (nhân vật có da tắt cắt khung nên phải tự ẩn)
+      const far = Math.abs(m.z - P.z) > 30 || Math.abs(m.x - P.x) > 24;
+      v.obj.visible = !far; m.shadow.visible = !far;
+      if (far) continue;
       let mx = m.x, mz = m.z;
       if (m.lunge > 0) { const dx = P.x - m.x, dz = P.z - m.z, d = Math.hypot(dx, dz) || 1; const l = Math.sin(m.lunge * Math.PI) * 1.0; mx += (dx / d) * l; mz += (dz / d) * l; }
-      const hop = Math.abs(Math.sin(t * 3 + m.home.x)) * 0.08;
-      m.sp.mesh.position.set(mx, heightAt(mx, mz) + hop, mz);
-      m.sp.mesh.quaternion.copy(camQ);
-      m.sp.mesh.material.color.setScalar(1 + m.flash * 2.2);
+      const gy = heightAt(mx, mz);
+      const fl = v.def.float ? v.def.float + Math.sin(t * 2 + m.home.x) * 0.12 : 0;
+      v.obj.position.set(mx, gy + fl, mz); m.sp.mesh.position.set(mx, gy, mz);
+      let want = m.yaw;
+      if (battle?.m === m) want = Math.atan2(P.x - m.x, P.z - m.z);
+      else if (m.moving) want = Math.atan2(m.mvx, m.mvz);
+      const dy2 = ((want - m.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+      m.yaw += dy2 * Math.min(1, frameDt * 6);
+      v.obj.rotation.y = m.yaw;
+      if (!v.busy()) v.act(m.moving ? 'walk' : 'idle');
+      v.setTint(m.flash);
+      v.update(frameDt);
       m.shadow.position.set(mx, 0.04, mz);
     }
     for (const n of npcs) n.shadow.position.set(n.x, 0.04, n.z);
@@ -1086,9 +1226,15 @@ async function mountInner(el, host) {
   const tagV = new THREE.Vector3();
   function placeTags() {
     const w = root.clientWidth, h = root.clientHeight;
+    for (const n of npcs) {
+      tagV.set(n.x, (n.act.obj.position.y || 0) + 2.35, n.z).project(camera);
+      if (battle || !n.act.obj.visible || tagV.z > 1 || Math.abs(tagV.x) > 1.1 || Math.abs(tagV.y) > 1.1) { n.tag.style.display = 'none'; continue; }
+      n.tag.style.display = '';
+      n.tag.style.transform = `translate(${(tagV.x * 0.5 + 0.5) * w}px, ${(-tagV.y * 0.5 + 0.5) * h}px) translate(-50%, -100%)`;
+    }
     for (const m of mobs) {
-      if (!m.alive) { m.tag.style.display = 'none'; continue; }
-      tagV.set(m.sp.mesh.position.x, m.sp.mesh.position.y + 2.15 * m.big, m.z).project(camera);
+      if (!m.alive || !m.view.obj.visible) { m.tag.style.display = 'none'; continue; }
+      tagV.set(m.view.obj.position.x, m.view.obj.position.y + m.tagH + 0.3, m.view.obj.position.z).project(camera);
       if (tagV.z > 1 || Math.abs(tagV.x) > 1.1 || Math.abs(tagV.y) > 1.1 || (battle && battle.m !== m)) { m.tag.style.display = 'none'; continue; }
       m.tag.style.display = '';
       m.tag.style.transform = `translate(${(tagV.x * 0.5 + 0.5) * w}px, ${(-tagV.y * 0.5 + 0.5) * h}px) translate(-50%, -100%)`;
@@ -1123,6 +1269,12 @@ async function mountInner(el, host) {
     lightT -= dt; if (lightT <= 0) { lightT = 0.5; night = lighting(fz); }
     world.update(dt, t, P, night);
     cameraUpdate(dt);
+    if (SHADOW) {
+      // bám theo tâm nhìn, làm tròn theo ô bóng để bóng không rung khi đi
+      const q = 34 / sun.shadow.mapSize.x;
+      sun.target.position.set(Math.round(focus.x / q) * q, 0, Math.round(focus.z / q) * q);
+      sun.position.copy(sun.target.position).add(SUN_OFF);
+    }
     renderer.render(scene, camera);
     tagT -= dt; if (tagT <= 0 || battle) { tagT = 1 / 30; placeTags(); }
     mapT -= dt; if (mapT <= 0) {

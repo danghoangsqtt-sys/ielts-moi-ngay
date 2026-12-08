@@ -85,15 +85,15 @@ for key, name in MODELS.items():
 for m in list(bpy.data.materials):
     if m != shared and m.users == 0: bpy.data.materials.remove(m)
 
-# Bảng màu: giảm bão hoà ~20%, nâng sáng nhẹ, thu nhỏ 256 px
+# Bảng màu: giảm bão hoà ~5% (v1.21 tăng tương phản), thu nhỏ 256 px
 img = next(n.image for n in shared.node_tree.nodes if n.type == 'TEX_IMAGE')
 w, h = img.size
 px = np.empty(w * h * 4, dtype=np.float32); img.pixels.foreach_get(px)
 px = px.reshape(-1, 4)
 rgb = px[:, :3]
 lum = (rgb @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32))[:, None]
-rgb = lum + (rgb - lum) * 0.8
-rgb = rgb * 0.96 + 0.04
+rgb = lum + (rgb - lum) * 0.95
+rgb = rgb * 0.99 + 0.01
 px[:, :3] = np.clip(rgb, 0, 1)
 img.pixels.foreach_set(px.ravel())
 img.scale(256, 256)
