@@ -12,6 +12,7 @@ import { RPG_MOBS, RPG_ZONES, RPG_DAILY_FULL_BATTLES, RPG_SHOP } from './rpg-dat
 import { drawMobArt, drawNpc, evoStageOf, mobPreviewURL } from './rpg-art.js';
 import { getRpg, saveRpg, catchProb } from './rpg-store.js';
 import { lookOf, makeWings } from './w3d/looks.js';
+import { makeFx, SKILL_FX, SKILL_MAX, SKILL_MUL, HIT_COLOR } from './w3d/fx.js';
 import { TIERS, SKILLS, STATS } from './balance.js';
 import { esc, dstr, shuffle, norm } from './utils.js';
 import { getMeta, setMeta } from './db.js';
@@ -363,10 +364,8 @@ async function mountInner(el, host) {
   makePet();
 
   // Hiệu ứng: vệt chém, bụi bước chân
-  const slashTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.lineCap = 'round'; x.strokeStyle = 'rgba(255,255,255,.95)'; x.lineWidth = 10; x.shadowColor = '#ffd76a'; x.shadowBlur = 14; x.beginPath(); x.arc(64, 64, 44, -2.4, 0.4); x.stroke(); x.lineWidth = 4; x.strokeStyle = 'rgba(255,230,150,.9)'; x.beginPath(); x.arc(64, 64, 34, -2.2, 0.2); x.stroke(); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
-  const slash = new THREE.Sprite(new THREE.SpriteMaterial({ map: slashTex, transparent: true, depthWrite: false, opacity: 0 }));
-  slash.scale.set(2.6, 2.6, 1); scene.add(slash);
-  let slashT = 0;
+  const fx = makeFx(scene, GLOW, { phone: PHONE });
+  const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
   const dusts = Array.from({ length: 10 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: '#e6dbc3', transparent: true, depthWrite: false, opacity: 0 })); s.userData.t = 1; scene.add(s); return s; });
   let dustI = 0;
   const puff = (x, z, s = 0.6) => { const d = dusts[dustI++ % dusts.length]; d.position.set(x, 0.15, z); d.userData.t = 0; d.userData.s = s; };
@@ -389,6 +388,7 @@ async function mountInner(el, host) {
     bad: () => { tone(220, 110, 260, 'sawtooth', 0.07); },
     win: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, f * 1.01, 160, 'triangle', 0.09, i * 0.09)); },
     tap: () => tone(500, 600, 60, 'sine', 0.05),
+    ult: () => { tone(200, 900, 380, 'sawtooth', 0.06); [784, 988, 1319].forEach((f, i) => tone(f, f, 140, 'triangle', 0.08, 0.12 + i * 0.07)); },
   };
 
   // ---------- HUD ----------
@@ -593,7 +593,7 @@ async function mountInner(el, host) {
     m.tx = m.x; m.tz = m.z;
     rpg = await saveRpg((r) => { if (!r.seen.includes(m.spec.id)) r.seen.push(m.spec.id); });
     m.view.act('taunt', { once: true });
-    battle = { m, spec: m.spec, hp: m.hp, maxHp: m.hp, combo: 0, mode: nextMode, q: null, ans: null, msg: '', correct: {}, catching: false, done: null, timer: 0 };
+    battle = { m, spec: m.spec, hp: m.hp, maxHp: m.hp, combo: 0, sp: 0, mode: nextMode, q: null, ans: null, msg: '', correct: {}, catching: false, done: null, timer: 0 };
     battle.q = buildQ(battle.mode);
     renderBattle();
   }
@@ -622,7 +622,7 @@ async function mountInner(el, host) {
     } else {
       body = `<div class="w3d-opts">${q.opts.map((o, k) => { const cls = b.ans == null ? '' : isRight(o, k) ? 'ok' : k === b.ans ? 'no' : ''; return `<button class="${cls}" data-k="${k}" ${b.ans != null ? 'disabled' : ''}>${q.label(o)}</button>`; }).join('')}</div>`;
     }
-    openSheet(`<div class="w3d-brow"><span>⚔️ <b>${b.m.elite ? '★ ' : ''}${esc(s.name)}</b> · Lv ${b.m.lv}${b.m.elite ? ' · Tinh anh' : ''}</span><span class="w3d-hpbar"><i style="width:${hpPct}%"></i></span>${b.combo >= 2 ? `<span class="combo">Combo x${b.combo} 🔥</span>` : ''}</div>
+    openSheet(`<div class="w3d-brow"><span>⚔️ <b>${b.m.elite ? '★ ' : ''}${esc(s.name)}</b> · Lv ${b.m.lv}${b.m.elite ? ' · Tinh anh' : ''}</span><span class="w3d-hpbar"><i style="width:${hpPct}%"></i></span>${b.combo >= 2 ? `<span class="combo">Combo x${b.combo} 🔥</span>` : ''}<span class="w3d-sp ${b.sp >= SKILL_MAX ? 'full' : ''}" title="Tuyệt kỹ: ${SKILL_MAX} câu đúng thì câu đúng tiếp theo tung ${esc((SKILL_FX[b.mode] || SKILL_FX.read).name)}">${'◆'.repeat(b.sp)}${'◇'.repeat(SKILL_MAX - b.sp)}${b.sp >= SKILL_MAX ? ` ${(SKILL_FX[b.mode] || SKILL_FX.read).em} Sẵn sàng` : ''}</span></div>
       <div class="w3d-chips">${chips}</div>
       <div class="w3d-q">${q.head}</div>
       ${body}
@@ -698,6 +698,70 @@ async function mountInner(el, host) {
   let trauma = 0, freeze = 0;
   const shake = (a) => { if (S.shake) trauma = Math.min(1, trauma + a); };
 
+  // Hiệu ứng một đòn đúng: trả về số ms đến lúc trúng (để số sát thương và cú giật của quái khớp với hiệu ứng)
+  function hitFx(mode, ult, crit, wb, rar, m) {
+    const col = HIT_COLOR[rar] || HIT_COLOR[0];
+    const tgt = V3(m.x, m.tagH * 0.5, m.z), foot = V3(m.x, 0, m.z);
+    const from = V3(P.x, HERO_H * 0.55, P.z);
+    if (ult) {
+      const c = SKILL_FX[mode].color;
+      sfx.ult();
+      if (mode === 'read') { // chữ xoáy lại rồi hai vệt chém chéo
+        fx.swirl(tgt, c, 14, 1.5);
+        later(() => { fx.slash(tgt, c, { size: 4.2, spin: 2.4, dur: 0.42 }); fx.slash(tgt, '#ffffff', { size: 3.2, spin: -2, rot: 0.9, dur: 0.36 }); fx.ring(foot, c, { size: 6 }); fx.sparks(tgt, c, 26, 8); }, 230);
+        return 260;
+      }
+      if (mode === 'listen') { // sóng âm loang từ người chơi, quả cầu âm thanh bay tới
+        for (let i = 0; i < 3; i++) later(() => fx.ring(V3(P.x, 0, P.z), c, { size: 7, dur: 0.6 }), i * 120);
+        fx.bolt(from, tgt, c, { dur: 0.36, arc: 0.4, size: 1.1, onHit: () => { fx.sparks(tgt, c, 22, 7); fx.ring(foot, c, { size: 4.5 }); } });
+        return 370;
+      }
+      if (mode === 'write') { // bút lửa bay vòng cao rồi nổ
+        fx.bolt(from, tgt, c, { dur: 0.42, arc: 2, size: 1.2, onHit: () => { fx.sparks(tgt, '#ffd27a', 28, 8); fx.rise(V3(m.x, 0.2, m.z), c, 18, 0.9, 0.6); fx.ring(foot, c, { size: 5 }); } });
+        return 430;
+      }
+      fx.pillar(foot, c, { dur: 0.6 }); // Nói: cột sáng rồi sét đánh xuống
+      later(() => { fx.lightning(foot, '#ffffff'); fx.lightning(V3(m.x + 0.35, 0, m.z - 0.2), c); fx.sparks(tgt, c, 26, 9); fx.ring(foot, c, { size: 6 }); shake(0.35); }, 200);
+      return 220;
+    }
+    if (wb?.magic || wb?.ranged || mode === 'listen') {
+      const c = wb?.ranged ? col : wb?.magic ? '#a8c8ff' : '#8fe0ff', fast = wb?.ranged && mode !== 'listen';
+      fx.bolt(from, tgt, c, { dur: fast ? 0.18 : 0.28, arc: fast ? 0.15 : 0.8, size: fast ? 0.45 : 0.65, onHit: () => { fx.sparks(tgt, c, crit ? 18 : 10, crit ? 7 : 5); if (crit) fx.ring(foot, c, { size: 3.5 }); } });
+      return fast ? 190 : 290;
+    }
+    if (mode === 'speak') { later(() => { fx.lightning(foot, '#d8c8ff', { h: 5 }); fx.sparks(tgt, '#d8c8ff', crit ? 16 : 10, 6); if (crit) fx.ring(foot, '#b48cff', { size: 3.5 }); }, 200); return 210; }
+    later(() => { fx.slash(V3(m.x, tgt.y, m.z + 0.2), col, { size: crit ? 3.3 : 2.5 }); fx.sparks(tgt, col, crit ? 18 : 10, crit ? 7 : 5); if (crit) fx.ring(foot, col, { size: 3.5 }); }, 120);
+    return 130;
+  }
+  function skillBanner(k) {
+    const d = document.createElement('div'); d.className = 'w3d-ult'; d.style.setProperty('--c', k.color);
+    d.innerHTML = `<b>${k.em} ${esc(k.name)}</b><span>Tuyệt kỹ</span>`;
+    root.appendChild(d); later(() => d.remove(), 1300);
+  }
+  // Đồ Sử thi trở lên hoặc cường hoá từ +7: tay cầm lấp lánh; bùa hộ mệnh là viên ngọc bay quanh người
+  const charmGem = new THREE.Mesh(new THREE.OctahedronGeometry(0.14), new THREE.MeshLambertMaterial({ color: '#ffffff', emissive: '#000000' }));
+  const charmGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.8 }));
+  charmGlow.scale.setScalar(0.7); charmGem.add(charmGlow); charmGem.visible = false; scene.add(charmGem);
+  let gearT = 0, sparkT = 0;
+  const HP = new THREE.Vector3();
+  function gearFx(dt) {
+    gearT += dt;
+    const g = rpg.gear, w = itemOf(g, g.eq.weapon), ch = itemOf(g, g.eq.charm);
+    const cc = ch && BASES[ch.base].color;
+    charmGem.visible = !!cc && !heroDead;
+    if (charmGem.visible) {
+      if (charmGem.userData.c !== cc) { charmGem.userData.c = cc; charmGem.material.color.set(cc); charmGem.material.emissive.set(cc).multiplyScalar(0.45); charmGlow.material.color.set(cc); }
+      const a = gearT * 1.8;
+      charmGem.position.set(P.x + Math.cos(a) * 0.85, heightAt(P.x, P.z) + 1.9 + Math.sin(gearT * 3) * 0.12, P.z + Math.sin(a) * 0.85);
+      charmGem.rotation.y = gearT * 3;
+    }
+    if (w && (w.rar >= 3 || w.plus >= 7) && (sparkT -= dt) <= 0) {
+      sparkT = PHONE ? 0.16 : 0.09;
+      hero.hand(HP);
+      fx.rise(HP, w.rar >= 4 ? '#ffb050' : w.rar >= 3 ? '#d6a8ff' : '#8fd0ff', 1, 0.15, 0.22);
+    }
+  }
+
   async function answer(ok, k) {
     const b = battle; if (!b || b.ans != null || b.done) return;
     b.ans = k;
@@ -710,16 +774,22 @@ async function mountInner(el, host) {
       b.correct[sk] = (b.correct[sk] || 0) + 1;
       const T = GT();
       const crit = b.combo >= 3 || Math.random() < T.crit;
+      // Tuyệt kỹ: đủ SKILL_MAX câu đúng thì câu đúng này tung chiêu (vẫn tối đa 40% máu quái mỗi đòn)
+      const uk = SKILL_FX[q.mode] ? q.mode : SKILL_FX[b.mode] ? b.mode : 'read';
+      const ult = b.sp >= SKILL_MAX;
+      b.sp = ult ? 0 : b.sp + 1;
       // mỗi đòn tối đa 40% máu quái: luôn cần ít nhất 3 câu đúng để hạ một con
-      const dmg = Math.min(Math.ceil(b.maxHp * 0.4), Math.round((15 + tierIdx * 2 + T.atk + Math.min(b.combo, 5) * 3) * (crit ? 1.5 : 1)));
+      const dmg = Math.min(Math.ceil(b.maxHp * 0.4), Math.round((15 + tierIdx * 2 + T.atk + Math.min(b.combo, 5) * 3) * (crit ? 1.5 : 1) * (ult ? SKILL_MUL : 1)));
       b.hp = Math.max(0, b.hp - dmg);
-      P.lunge = 1; m.flash = 1; slashT = 0.001; freeze = 0.07; shake(crit ? 0.45 : 0.25);
-      heroAct(crit ? '2H_Melee_Attack_Spin' : (BASES[itemOf(rpg.gear, rpg.gear.eq.weapon)?.base]?.magic && q.mode !== 'speak' ? 'Spellcast_Shoot' : ATK_ANIM[q.mode]), 1.25);
-      slash.position.set(m.x, m.tagH * 0.5, m.z + 0.2);
-      dmgPop(crit ? `⚡${dmg}` : `-${dmg}`, m.x, m.tagH + 0.2, m.z, crit ? 'crit' : '');
-      if (b.hp > 0) later(() => m.view.act('hit', { once: true }), 180);
+      P.lunge = 1; freeze = ult ? 0.12 : 0.07; shake(ult ? 0.6 : crit ? 0.45 : 0.25);
+      const wpn = itemOf(rpg.gear, rpg.gear.eq.weapon), wb = BASES[wpn?.base];
+      const hitAt = hitFx(uk, ult, crit, wb, wpn?.rar || 0, m);
+      heroAct(ult ? SKILL_FX[uk].anim : crit ? '2H_Melee_Attack_Spin' : wb?.magic && q.mode !== 'speak' ? 'Spellcast_Shoot' : wb?.ranged ? 'Spellcast_Shoot' : ATK_ANIM[q.mode], 1.25);
+      later(() => { m.flash = 1; dmgPop(ult ? `${SKILL_FX[uk].em}${dmg}` : crit ? `⚡${dmg}` : `-${dmg}`, m.x, m.tagH + 0.2, m.z, ult ? 'ult' : crit ? 'crit' : ''); }, hitAt);
+      if (ult) skillBanner(SKILL_FX[uk]);
+      if (b.hp > 0) later(() => m.view.act('hit', { once: true }), 180 + hitAt);
       sfx.hit(); sfx.ok();
-      b.msg = `${crit ? '⚡ Chí mạng! ' : '✔ Chính xác! '}${shown} · ${SKILLS[sk].em} ${SKILLS[sk].name}`;
+      b.msg = `${ult ? `${SKILL_FX[uk].em} Tuyệt kỹ ${SKILL_FX[uk].name}! ` : crit ? '⚡ Chí mạng! ' : '✔ Chính xác! '}${shown} · ${SKILLS[sk].em} ${SKILLS[sk].name}`;
       if (b.hp <= 0) { renderBattle(); later(() => finish(false), 450); return; }
       b.timer = later(nextTurn, q.kind === 'mcq' || q.kind === 'gap' ? 1600 : 1150);
     } else {
@@ -730,6 +800,7 @@ async function mountInner(el, host) {
       later(() => heroAct('Hit_A', 1.1), 140);
       root.classList.add('hurt'); later(() => root.classList.remove('hurt'), 260);
       dmgPop(`-${hurt}`, P.x, HERO_H * 0.9, P.z, 'me');
+      later(() => fx.sparks(V3(P.x, 1.2, P.z), '#ff5a4a', 10, 5), 160);
       sfx.bad();
       if (q.c) host.onWrongCard(q.c);
       b.msg = `✘ ${q.c && q.kind !== 'speak' ? 'Đáp án: ' : ''}${shown}${b.typed ? ` · bạn gõ: “${esc(b.typed)}”` : ''}${b.heard ? ` · máy nghe: “${esc(b.heard)}”` : ''}${q.c ? '. Thẻ này đã về Ôn tập.' : ''} · −${hurt} ❤️`;
@@ -749,6 +820,7 @@ async function mountInner(el, host) {
     hud();
     b.msg = '🔮 Linh Cầu bay ra, rung lắc…'; renderBattle();
     shake(0.15);
+    { const m = b.m, tgt = V3(m.x, m.tagH * 0.5, m.z); fx.bolt(V3(P.x, HERO_H * 0.6, P.z), tgt, '#c9a8ff', { dur: 0.45, arc: 1.6, size: 0.8, onHit: () => { fx.ring(V3(m.x, 0, m.z), '#c9a8ff', { size: 3 }); fx.swirl(tgt, '#e2d0ff', 10, 1); } }); }
     await new Promise((r) => later(r, 700));
     if (Math.random() <= catchProb({ ...b.spec, hp: b.maxHp }, b.hp)) return finish(true);
     b.catching = false; b.ans = null; b.q = buildQ(b.mode);
@@ -762,6 +834,7 @@ async function mountInner(el, host) {
     m.alive = false; m.respawnAt = performance.now() + 20000; m.hideAt = performance.now() + 1700;
     m.view.act('die', { once: true, hold: true });
     for (let i = 0; i < 5; i++) puff(m.x + (Math.random() - 0.5), m.z + (Math.random() - 0.5), 1.2);
+    fx.ring(V3(m.x, 0, m.z), caught ? '#c9a8ff' : '#ffe08a', { size: 5, dur: 0.7 }); fx.rise(V3(m.x, 0.3, m.z), caught ? '#c9a8ff' : '#ffe9a8', 16, 0.8);
     const d = dstr();
     const prev = rpg.battlesToday?.date === d ? rpg.battlesToday.count : 0;
     const dim = prev < RPG_DAILY_FULL_BATTLES ? 1 : prev < RPG_DAILY_FULL_BATTLES * 2 ? 0.5 : 0;
@@ -1170,6 +1243,8 @@ async function mountInner(el, host) {
       else hero.play('Idle');
     }
     hero.update(frameDt);
+    fx.update(frameDt);
+    gearFx(frameDt);
     wings?.userData.update(frameDt, spd > 0.35);
     for (const n of npcs) {
       const far = Math.abs(n.z - P.z) > FAR || Math.abs(n.x - P.x) > 24;
@@ -1217,8 +1292,6 @@ async function mountInner(el, host) {
     }
     for (const n of npcs) n.shadow.position.set(n.x, 0.04, n.z);
     if (pet) { const hop = Math.abs(Math.sin(t * 6)) * 0.12; pet.sp.mesh.position.set(pet.x, heightAt(pet.x, pet.z) + hop, pet.z); pet.sp.mesh.quaternion.copy(camQ); pet.shadow.position.set(pet.x, 0.04, pet.z); }
-    // vệt chém
-    if (slashT > 0) { slashT += 1 / 60; const k2 = Math.min(1, slashT / 0.28); slash.material.opacity = 1 - k2; slash.material.rotation = -0.6 + k2 * 1.4; slash.scale.setScalar(2.2 + k2 * 1.2); if (k2 >= 1) slashT = 0; }
     for (const d of dusts) { if (d.userData.t < 1) { d.userData.t += 1 / 30; const k2 = d.userData.t; d.material.opacity = 0.55 * (1 - k2); d.scale.setScalar(d.userData.s * (0.6 + k2 * 1.4)); d.position.y = 0.15 + k2 * 0.3; } }
   }
 
@@ -1336,6 +1409,7 @@ async function mountInner(el, host) {
   root.__tp = (x, z) => { P.x = x; P.z = z; }; // gỡ lỗi: dịch chuyển nhanh
   root.__hero = () => hero; // gỡ lỗi
   root.__mobs = () => mobs.map((m) => ({ x: +m.x.toFixed(1), z: +m.z.toFixed(1), alive: m.alive, lv: m.spec.lv })); // gỡ lỗi
+  root.__dbg = { fx, hitFx, fight: (i) => startBattle(mobs[i]), battle: () => battle, answer }; // gỡ lỗi: thử hiệu ứng đòn đánh
   drawSprites(performance.now() / 1000);
   $('.w3d-load').classList.add('done');
   setTimeout(() => $('.w3d-load')?.remove(), 500);

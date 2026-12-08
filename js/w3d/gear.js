@@ -16,7 +16,8 @@ export const RARITY = [
   { id: 4, name: 'Huyền thoại', color: '#d9730d', bg: '#fbecdd', mul: 3 },
 ];
 
-// Món gốc. model = tên nút trong assets/w3d/weapons.glb; two = cầm hai tay (không dùng tay trái)
+// Món gốc. model = tên nút trong assets/w3d/weapons.glb hoặc mobarms.glb (đồ xương, KayKit Skeletons CC0);
+// two = cầm hai tay (không dùng tay trái); magic = bắn cầu phép; ranged = bắn tên; color = màu viên bùa bay quanh người
 export const BASES = {
   sword: { slot: 'weapon', name: 'Kiếm', em: '🗡️', model: 'sword_1handed', atk: 6, crit: 0.04 },
   greatsword: { slot: 'weapon', name: 'Đại kiếm', em: '⚔️', model: 'sword_2handed', atk: 10, crit: 0.03, two: true },
@@ -25,15 +26,23 @@ export const BASES = {
   dagger: { slot: 'weapon', name: 'Dao găm', em: '🔪', model: 'dagger', atk: 5, crit: 0.1 },
   staff: { slot: 'weapon', name: 'Gậy phép', em: '🪄', model: 'staff', atk: 9, crit: 0.05, two: true, magic: true },
   wand: { slot: 'weapon', name: 'Đũa phép', em: '🪄', model: 'wand', atk: 6, crit: 0.07, magic: true },
-  crossbow: { slot: 'weapon', name: 'Nỏ', em: '🏹', model: 'crossbow_1handed', atk: 7, crit: 0.06 },
+  crossbow: { slot: 'weapon', name: 'Nỏ', em: '🏹', model: 'crossbow_1handed', atk: 7, crit: 0.06, ranged: true },
+  bone_axe: { slot: 'weapon', name: 'Rìu xương', em: '🪓', model: 'Skeleton_Axe', atk: 8, crit: 0.03 },
+  bone_blade: { slot: 'weapon', name: 'Đao xương', em: '🗡️', model: 'Skeleton_Blade', atk: 7, crit: 0.07 },
+  bone_xbow: { slot: 'weapon', name: 'Nỏ xương', em: '🏹', model: 'Skeleton_Crossbow', atk: 8, crit: 0.07, ranged: true },
+  bone_staff: { slot: 'weapon', name: 'Trượng xương', em: '🦴', model: 'Skeleton_Staff', atk: 10, crit: 0.05, two: true, magic: true },
   shield: { slot: 'off', name: 'Khiên tròn', em: '🛡️', model: 'shield_round', def: 2, hp: 10 },
   tower: { slot: 'off', name: 'Khiên tháp', em: '🛡️', model: 'shield_square', def: 3, hp: 6 },
   spiked: { slot: 'off', name: 'Khiên gai', em: '🛡️', model: 'shield_spikes', def: 2, atk: 2 },
   crest: { slot: 'off', name: 'Khiên huy hiệu', em: '🛡️', model: 'shield_badge', def: 2, crit: 0.03 },
   tome: { slot: 'off', name: 'Sách phép', em: '📖', model: 'spellbook_open', atk: 3, crit: 0.04 },
-  jade: { slot: 'charm', name: 'Bùa ngọc bích', em: '🧿', hp: 18 },
-  ruby: { slot: 'charm', name: 'Bùa hồng ngọc', em: '❤️', hp: 10, atk: 2 },
-  owl: { slot: 'charm', name: 'Bùa mắt cú', em: '🦉', crit: 0.06 },
+  bone_tower: { slot: 'off', name: 'Khiên xương lớn', em: '🛡️', model: 'Skeleton_Shield_Large_B', def: 4, hp: 4 },
+  bone_buckler: { slot: 'off', name: 'Khiên xương nhỏ', em: '🛡️', model: 'Skeleton_Shield_Small_A', def: 1, hp: 4, crit: 0.05 },
+  jade: { slot: 'charm', name: 'Bùa ngọc bích', em: '🧿', hp: 18, color: '#4fd49a' },
+  ruby: { slot: 'charm', name: 'Bùa hồng ngọc', em: '❤️', hp: 10, atk: 2, color: '#ff4f6a' },
+  owl: { slot: 'charm', name: 'Bùa mắt cú', em: '🦉', crit: 0.06, color: '#ffc04a' },
+  quill: { slot: 'charm', name: 'Bùa bút lông', em: '🪶', atk: 3, crit: 0.03, color: '#ffe27a' },
+  star: { slot: 'charm', name: 'Bùa tinh tú', em: '⭐', hp: 8, crit: 0.04, color: '#8fb8ff' },
 };
 
 export const MAX_PLUS = 10;

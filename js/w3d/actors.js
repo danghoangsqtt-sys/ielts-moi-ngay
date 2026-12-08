@@ -205,6 +205,8 @@ export function makeActor(classId, { height = 2.1, keep, tint = null, ghost = fa
 
   return {
     obj: root, cls, setGear,
+    // vị trí tay cầm vũ khí trong thế giới (cho hiệu ứng lấp lánh của đồ hiếm)
+    hand(out, side = 'r') { const b = side === 'r' ? slotR : slotL; return b ? b.getWorldPosition(out) : root.getWorldPosition(out).setY(1.2); },
     play,
     get anim() { return curName; },
     busy() { return cur && cur.loop === THREE.LoopOnce && cur.isRunning(); },

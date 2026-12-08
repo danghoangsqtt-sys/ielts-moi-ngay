@@ -154,6 +154,8 @@ Phong cách: **nhân vật pixel 2D trên thế giới 3D** (kiểu HD-2D). Th�
 
 ## 8. Tài sản 3D (CC0, chưa tải)
 
+> **Cập nhật v1.25.0 — Hiệu ứng đòn đánh, tuyệt kỹ, đồ mới:** `makeFx(scene, GLOW, {phone})` trong `js/w3d/fx.js` trả về `sparks / rise / slash / ring / pillar / lightning / bolt / swirl / update(dt)`; mọi đối tượng tạo sẵn trong bể (140 hạt, 70 trên điện thoại). `hitFx()` trong `world3d.js` chọn hiệu ứng theo kiểu đòn và trả về số ms đến lúc trúng để số sát thương khớp. Tuyệt kỹ: `battle.sp` 0→`SKILL_MAX` (3), câu đúng khi đầy thì nhân `SKILL_MUL` (1,8) rồi vẫn cắt ở 40% máu quái. `actor.hand(out)` cho vị trí tay cầm; `gearFx()` vẽ bùa bay quanh người (màu `BASES[x].color`) và hạt sáng ở vũ khí Sử thi/+7. Debug: `root.__dbg = { fx, hitFx, fight(i), battle(), answer }`.
+
 > **Cập nhật v1.24.0 — Giáp theo bậc:** bỏ `stylist.js`. Mọi bậc dùng mẫu `knight` đội mũ giáp; `TIER_LOOK[i].parts` tô màu Helmet/Body/Arm/Leg/Cape trên bản xám của atlas, `glow` + `shine` cho phát quang, `wings` từ bậc 8, `aura` từ bậc 5.
 
 > **(Đã thay ở v1.24.0)** **Cập nhật v1.23.0 — Làm đẹp nhân vật:** `styleHero(actor, { hair, hood })` trong `js/w3d/stylist.js` gắn tóc và mặt vào xương `head` (khung xương đầu KayKit: lên +Y, mặt +Z, đầu rộng ±0,55, cằm y≈-0,08, đỉnh ≈0,95, mắt cũ ở x ±0,17, y 0,30–0,43). Lọn tóc là ống dẹt theo đường Catmull-Rom, bề rộng nằm theo tiếp tuyến × hướng từ tâm đầu; mỗi lọn có nút xoay ở gốc để bay (nhóm `back`, `side`, `bang`, `spike`). Tỉ lệ đầu/chân đặt lại sau `mixer.update` mỗi khung vì hoạt ảnh có thể ghi đè scale. Màu da nằm ở `material.userData.em` để `setTint` không xoá.
