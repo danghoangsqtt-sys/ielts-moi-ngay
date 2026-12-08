@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 7 · Hoàn thành trọn bộ Chặng 1 + 2 (v1.16.0 trên `feat/rpg-world`; `main` đang ở `v1.14.0`)
-- **Current Task**: Chờ duyệt gộp & đẩy `feat/rpg-world` (`v1.16.0`) lên `main`
-- **Last Activity**: 2026-12-08 · đại tu đồ hoạ 2D MapleStory × Ghost Online + hoàn tất Phase 7 Chặng 2 (`v1.16.0`, `ielts-v25`, 11/11 smoke test PASS + kiểm tra ảnh chụp 390×844)
+- **Current Phase**: Ngoài lộ trình phase: nội dung học (4 gói) + sửa lỗi đợt vp-audit 2026-12-09
+- **Current Task**: v1.36.0 (BUG-4, BUG-6, ENH-10, ENH-11, ENH-8, ENH-9) chờ người học duyệt đẩy main
+- **Last Activity**: 2026-12-09 · v1.35.0 (`ielts-v47`) đã lên main/Vercel; v1.36.0 (`ielts-v48`) trên `feat/world3d`
 
 ## Progress Overview
 ```
@@ -14,7 +14,7 @@ Phase 3: Nói và Viết có tiêu chí      [██████████] 10
 Phase 4: Vòng lặp với Claude          [██████████] 100%
 Phase 5: Máy chủ tuỳ chọn             [CANCELLED ] (100% local, không backend/API)
 Phase 6: Kỷ luật học tập (FEAT-1)     [██████████] 100%
-Phase 7: Thế giới Phiêu lưu 2D (RPG)  [██████████] 100% (v1.16.0 trên feat/rpg-world, chờ duyệt đẩy main)
+Phase 7: Thế giới Phiêu lưu 2D (RPG)  [██████████] 100% (đã thay bằng Thế giới 3D ở v1.22.0)
 ─────────────────────────────────────────────────────
 Overall (22 tasks):                      [█████████░] 86%
 ```
@@ -23,7 +23,7 @@ Overall (22 tasks):                      [█████████░] 86%
 
 ### Current Version
 ```
-1.14.0 (service worker ielts-v23, nhánh feat/vocab-bank; main = 1.8.0)
+1.36.0 (service worker ielts-v48, nhánh feat/world3d; main = 1.35.0)
 ```
 
 ### Version History
@@ -33,7 +33,7 @@ Overall (22 tasks):                      [█████████░] 86%
 
 ### Next Version
 ```
-Suggested next version: 1.10.0 (Phase 6 · FEAT-1, sw.js ielts-v19)
+Theo docs/PLAN.md mục Việc tiếp theo; yêu cầu còn mở: ENH-1, 2, 3, 5, 6, 7
 ```
 
 ## Decision Log

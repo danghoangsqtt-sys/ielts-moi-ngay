@@ -3,7 +3,7 @@
 ## Meta
 - **ID**: ENH-10
 - **Type**: Enhancement
-- **Status**: new
+- **Status**: done
 - **Priority**: medium
 - **Created**: 2026-12-09
 - **Reporter**: vp-audit (auto-logged)
@@ -24,3 +24,6 @@ Kiểm tra đầu vào, thi thử, thử thách lên bậc và trận Đọc/Ngh
 - [ ] Thế giới 3D lấy đoạn đọc/nghe từ gói theo vùng
 - [ ] Không đổi cách chấm, không thêm đường cộng EXP mới
 - [ ] Tăng VERSION, cập nhật SPEC/PLAN, thêm test
+
+## Resolution (v1.36.0, 2026-12-09)
+Đã sửa ở v1.36.0 (`ielts-v48`). Kiểm thử: `tests/audit-fixes.mjs`. Chi tiết: docs/PLAN.md, CHANGELOG.md.

@@ -26,6 +26,7 @@ export function schedule(c, g, now = Date.now()) {
     else if (g === 2) { if (step + 1 < STEPS.length) { c.state = 'learning'; c.step = step + 1; c.due = now + STEPS[step + 1] * MIN; } else graduate(c.rung + 1); }
     else graduate(c.rung + 2);
   } else graduate(g === 1 ? Math.max(0, c.rung) : g === 2 ? c.rung + 1 : c.rung + 2);
+  if (g >= 2 && c.weak) c.weak = rungOf(c) >= 3 ? 0 : c.weak - 1; // nhớ tốt thì bớt "yếu"; lên bậc 3 thì xoá
   c.seen = true; c.last = now; c.reps = (c.reps || 0) + 1;
   return c;
 }
@@ -34,11 +35,22 @@ export const ivLabel = (c, g) => { const n = schedule(c, g); return n.state === 
 export const strength = (c) => { const r = rungOf(c); return c.seen ? (c.state === 'learning' ? 0 : r + 1) : -1; };
 export const meter = (c) => { const s = strength(c); return s < 0 ? '<span class="tag">Chưa học</span>' : `<span class="meter" title="Mức nhớ">${Array.from({ length: 8 }, (_, i) => `<i class="${i < s ? 'on' : ''}"></i>`).join('')}</span>`; };
 
+// Trả lời sai trong game/bài tập: thẻ đã học bị ghi "yếu" và hạ bậc, tối đa 1 lần mỗi ngày (v1.36, BUG-4).
+// Thẻ chưa học không bị ghi gì.
 export async function markWeak(c) {
   if (!c || !c.id) return;
-  const cur = await get('cards', c.id); if (!cur) return;
-  cur.weak = (cur.weak || 0) + 1; if (cur.weak >= 3) cur.hard = true;
-  if (cur.seen && cur.state !== 'learning') { cur.state = 'learning'; cur.step = 1; cur.rung = Math.max(-1, rungOf(cur) - 1); cur.due = Date.now(); }
+  const cur = await get('cards', c.id); if (!cur || !cur.seen) return;
+  const today = dstr(); if (cur.weakDay === today) return;
+  cur.weakDay = today; cur.weak = (cur.weak || 0) + 1; if (cur.weak >= 3) cur.hard = true;
+  if (cur.state !== 'learning') { cur.state = 'learning'; cur.step = 1; cur.rung = Math.max(-1, rungOf(cur) - 1); cur.due = Date.now(); }
+  await put('cards', cur);
+}
+// Trả lời đúng: giảm "yếu" 1, tối đa 1 lần mỗi ngày (không đổi lịch ôn)
+export async function markRight(c) {
+  if (!c || !c.id) return;
+  const cur = await get('cards', c.id); if (!cur || !cur.seen || !cur.weak) return;
+  const today = dstr(); if (cur.rightDay === today) return;
+  cur.rightDay = today; cur.weak = Math.max(0, cur.weak - 1);
   await put('cards', cur);
 }
 export async function toggleHard(id) { const c = await get('cards', id); if (!c) return false; c.hard = !c.hard; await put('cards', c); return c.hard; }

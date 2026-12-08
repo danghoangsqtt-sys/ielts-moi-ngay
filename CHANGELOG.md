@@ -1,0 +1,24 @@
+# Nhật ký thay đổi
+
+Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
+
+## 1.36.0 · 2026-12-09
+- Sửa BUG-4: Lật cặp không còn hạ bậc thẻ khi lật sai vị trí; mỗi thẻ chỉ bị ghi "yếu" và hạ bậc tối đa 1 lần/ngày; trả lời đúng giảm "yếu", lên bậc 3 thì xoá; thẻ chưa học không bị ghi.
+- Sửa BUG-6: thông báo nền đếm thẻ theo cùng công thức với app (thẻ đến hạn + thẻ mới còn lại trong ngày); mở IndexedDB không kèm số phiên bản.
+- ENH-10: Gói Đọc/Nghe thành đề cho kiểm tra đầu vào, thi thử, ải Band, thử thách lên bậc và trận Đọc/Nghe ở Thế giới 3D; bài vừa luyện trong 7 ngày không vào đề; thử thách bậc 8–10 dùng đề Task 2 của gói Viết; bài nghe hội thoại đọc 2 giọng.
+- ENH-11: nhiệm vụ Nghe/Đọc mở thẳng bài kế tiếp trong gói, nhiệm vụ Nói mở chủ đề Gói mẫu chưa ✓.
+- Tài liệu: README, TRACKER, HANDOFF cập nhật tới bản hiện tại; thêm tệp này.
+
+## 1.35.0 · Gói Nói 12 chủ đề Part 1/2/3: cụm từ và hội thoại mẫu song ngữ
+## 1.34.0 · Gói Nghe 30 bài A2–B2: hội thoại hai giọng, điền phiếu, chép chính tả
+## 1.33.0 · Viết từng bước: 6 đề Task 1 + 8 đề Task 2, khung câu, cụm từ, đoạn mẫu
+## 1.32.0 · Gói Đọc 30 bài A2–B2
+## 1.31.0 · Ngữ pháp chương 4–6 vào lộ trình
+## 1.30.0 · Lộ trình học liền mạch, xen kẽ ngữ pháp
+## 1.27.0–1.29.0 · Khoá Ngữ pháp nền tảng 20 bài, học bằng hình ghi nhớ và game
+## 1.22.0–1.26.0 · Thế giới 3D thay Thế giới 2D: nhân vật 3D theo 11 bậc, hòm giải đố, hang động, chế độ thư giãn
+## 1.17.0–1.21.2 · Thế giới 3D (tính năng phụ ở thẻ Trò chơi): đánh quái bằng câu hỏi 4 kỹ năng, trang bị, dân làng
+## 1.15.0–1.16.0 · Thế giới 2D (đã bỏ ở 1.22.0)
+## 1.10.0–1.14.0 · Kỷ luật 3 phiên/ngày, bộ đề, Viết/Nói có tiêu chí, kế hoạch tuần từ Claude
+## 1.6.0–1.9.0 · Band 0 → 8.5, bậc 0 → 10, chỉ số theo kỹ năng, lộ trình chủ đề, kho từ A1–C2
+## 1.0.0–1.5.1 · Bản đầu: ôn tập ngắt quãng, trò chơi, nghe/đọc, nhiệm vụ, vàng, Tháp thử thách

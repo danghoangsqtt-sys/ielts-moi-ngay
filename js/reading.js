@@ -39,3 +39,25 @@ export function dialogLines(t) {
 }
 
 export const Q_TYPE = { mcq: 'Chọn đáp án', tfng: 'True / False / Not Given', short: 'Trả lời ngắn', match: 'Đoạn nào?', dict: 'Chép chính tả' };
+
+// Gói Đọc/Nghe dưới dạng ngân hàng đề của kiểm tra, thử thách lên bậc và Thế giới 3D (v1.36, ENH-10).
+// Cấp đề: A2 → 2, B1 → 3, B2 → 4 (5 bài sau của B2 → 5). Chỉ lấy câu chấm tự động được ngoài bài
+// (chọn đáp án, True/False/Not Given, trả lời ngắn), tối đa 5 câu mỗi bài; bỏ "Đoạn nào?" và chép chính tả.
+// `skip`: id bài người học vừa làm ở Luyện tập (không đưa vào đề để tránh trùng).
+const PACK_LV = { A2: 2, B1: 3, B2: 4 };
+export async function packTestBank(skip = new Set()) {
+  const out = { reading: [], listening: [] };
+  for (const kind of ['reading', 'listening']) {
+    const ps = await textPack(kind);
+    ps.forEach((p) => {
+      if (skip.has(p.id)) return;
+      const qs = p.questions.filter((q) => q.type === 'mcq' || q.type === 'tfng' || q.type === 'short').slice(0, 5)
+        .map((q) => (q.type === 'short' ? { type: 'fill', q: q.q, answer: [q.answer, ...(q.accept || [])], explain: q.explain || '' } : { type: q.type, q: q.q, options: q.options, answer: q.answer, explain: q.explain || '' }));
+      if (qs.length < 3) return;
+      const k = ps.filter((x) => x.level === p.level).indexOf(p);
+      const lv = p.level === 'B2' && k >= 5 ? 5 : PACK_LV[p.level] || 3;
+      out[kind].push({ id: p.id, lv, title: p.title, text: p.text, speakers: p.speakers, say: p.speakers ? dialogLines(p).map((l) => l.text).join(' ') : p.text, questions: qs, pack: true });
+    });
+  }
+  return out;
+}

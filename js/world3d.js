@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { buildWorld, collide, heightAt, zoneAt, PLACES, SPAWN, glowTex, blobTex, pathX } from './w3d/scenery.js';
 import { createJoystick } from './w3d/input.js';
 import { TALKERS, lineOf } from './w3d/npcs.js';
+import { packTestBank } from './reading.js';
 import { loadActors, loadMobs, makeActor, makeCreature, CLASSES } from './w3d/actors.js';
 import { SLOTS, RARITY, BASES, BAG_MAX, MAX_PLUS, ensureGear, newItem, itemOf, itemName, itemStats, gearTotals, equip, unequip, isEquipped, upgradeCost, salvageValue, rollMob, rollDrops } from './w3d/gear.js';
 import { RPG_MOBS, RPG_ZONES, RPG_DAILY_FULL_BATTLES, RPG_SHOP } from './rpg-data.js';
@@ -526,6 +527,7 @@ async function mountInner(el, host) {
   async function loadBank() {
     if (bank) return bank;
     try { bank = await (await fetch('./data/tests.json')).json(); } catch { bank = { reading: [], listening: [] }; }
+    try { const pk = await packTestBank(); bank = { ...bank, reading: [...(bank.reading || []), ...pk.reading], listening: [...(bank.listening || []), ...pk.listening] }; } catch { /* gói chưa tải được: chỉ dùng tests.json */ }
     return bank;
   }
   // Đọc/Nghe: một đoạn dùng cho vài lượt liên tiếp, hết câu hỏi thì sang đoạn mới cùng độ khó vùng
@@ -544,19 +546,20 @@ async function mountInner(el, host) {
     }
     const it = st.p.questions[st.left.shift()];
     const fresh = st.fresh; st.fresh = false;
-    if (mode === 'listen' && fresh) later(() => speak(st.p.text), 300);
+    if (mode === 'listen' && fresh) later(() => speak(st.p.say || st.p.text), 300);
     const top = mode === 'read'
       ? `<div class="k">📖 Đọc đoạn văn · ${esc(st.p.title)}</div><div class="w3d-pass">${esc(st.p.text)}</div>`
-      : `<div class="k">🎧 Nghe đoạn hội thoại · ${esc(st.p.title)}</div><div class="w"><button class="say lg" data-say="${esc(st.p.text)}">🔊 ${fresh ? 'Nghe' : 'Nghe lại'}</button></div>`;
+      : `<div class="k">🎧 Nghe đoạn hội thoại · ${esc(st.p.title)}</div><div class="w"><button class="say lg" data-say="${esc(st.p.say || st.p.text)}">🔊 ${fresh ? 'Nghe' : 'Nghe lại'}</button></div>`;
     // Điền từ (sentence/form completion): gõ đáp án
     if (!Array.isArray(it.options)) {
-      return { mode, kind: 'gap', ans: String(it.answer), head: `${top}<div class="w sm">${esc(it.q)}</div>`,
-        reveal: `Đáp án: <b>${esc(String(it.answer))}</b>${it.explain ? ` · ${esc(it.explain)}` : ''}` };
+      const ans0 = String([].concat(it.answer)[0]);
+      return { mode, kind: 'gap', ans: ans0, alt: [].concat(it.answer).map(String), head: `${top}<div class="w sm">${esc(it.q)}</div>`,
+        reveal: `Đáp án: <b>${esc(ans0)}</b>${it.explain ? ` · ${esc(it.explain)}` : ''}` };
     }
     const order = shuffle(it.options.map((_, i) => i));
     const head = mode === 'read'
       ? `<div class="k">📖 Đọc đoạn văn · ${esc(st.p.title)}</div><div class="w3d-pass">${esc(st.p.text)}</div><div class="w sm">${esc(it.q)}</div>`
-      : `<div class="k">🎧 Nghe đoạn hội thoại · ${esc(st.p.title)}</div><div class="w"><button class="say lg" data-say="${esc(st.p.text)}">🔊 ${fresh ? 'Nghe' : 'Nghe lại'}</button></div><div class="w sm">${esc(it.q)}</div>`;
+      : `<div class="k">🎧 Nghe đoạn hội thoại · ${esc(st.p.title)}</div><div class="w"><button class="say lg" data-say="${esc(st.p.say || st.p.text)}">🔊 ${fresh ? 'Nghe' : 'Nghe lại'}</button></div><div class="w sm">${esc(it.q)}</div>`;
     return { mode, kind: 'mcq', opts: order.map((i) => it.options[i]), right: order.indexOf(it.answer), head, label: (o) => esc(o),
       reveal: `Đáp án: <b>${esc(it.options[it.answer])}</b>${it.explain ? ` · ${esc(it.explain)}` : ''}` };
   }
@@ -677,7 +680,7 @@ async function mountInner(el, host) {
         e.preventDefault();
         const v = $('#bIn').value; if (!v.trim()) return;
         b.typed = v;
-        answer(String(q.ans ?? q.c.front).split('/').some((a) => typedOk(v, a)), 0);
+        answer((q.alt || String(q.ans ?? q.c.front).split('/')).some((a) => typedOk(v, a)), 0);
       };
     }
     $('#bRun').onclick = () => { b.m.cool = 3; closeSheet(); feed(`<span class="s">[Trận]</span> Bạn rút lui khỏi ${esc(s.name)}.`); };

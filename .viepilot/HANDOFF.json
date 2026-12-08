@@ -6,10 +6,10 @@
     "docs/PLAN.md",
     "docs/brainstorm/session-2026-12-07.md"
   ],
-  "current_phase": 7,
+  "current_phase": "content-packs",
   "current_task": "done",
-  "status": "phase7_complete_awaiting_deploy_approval",
-  "next_action": "Hoàn tất toàn bộ Phase 7 (v1.16.0, ielts-v25): đại tu đồ hoạ 2D MapleStory x Ghost Online, 5 vùng A1->C2, Rồng Boss, Lò rèn +1->+5, 10 Linh thú tiến hoá 3 bậc, 6 chương nhiệm vụ. Chờ người học duyệt gộp & đẩy feat/rpg-world lên main.",
+  "status": "v1.36.0_awaiting_deploy_approval",
+  "next_action": "v1.36.0 (ielts-v48) trên feat/world3d: sửa BUG-4, BUG-6, ENH-10, ENH-11, cập nhật tài liệu (ENH-8, ENH-9). Chờ người học duyệt đẩy main. Main = v1.35.0 (ielts-v47).",
   "constraints": [
     "100% tài nguyên điện thoại (IndexedDB + Cache Storage), KHÔNG đám mây, KHÔNG backend, KHÔNG API",
     "Kết nối Claude chỉ qua trao đổi báo cáo & nhập JSON",
@@ -25,5 +25,6 @@
     "academic_or_general",
     "daily_hours",
     "exam_date"
-  ]
+  ],
+  "updated_at": "2026-12-09"
 }

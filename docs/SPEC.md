@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 09/12/2026 · ứng với app v1.35.0 (service worker `ielts-v47`, gói hình `ielts-assets-v2`)
+Phiên bản đặc tả: 1.0 · cập nhật 09/12/2026 · ứng với app v1.36.0 (service worker `ielts-v48`, gói hình `ielts-assets-v2`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -44,7 +44,7 @@ Một người học duy nhất, dùng điện thoại (Android hoặc iPhone), 
 ### 4.2 Lặp lại ngắt quãng
 - Bước học [1, 10] phút, sau đó thang [1, 3, 7, 14, 30, 60, 120, 240] ngày.
 - Thẻ mới luôn kèm 1 bài tập ngay sau thẻ.
-- Sai ở bất kỳ đâu (game, kiểm tra, khởi động) → `markWeak` đưa thẻ về ôn hôm nay. Quên 3 lần → tự đánh dấu từ khó.
+- Sai ở bất kỳ đâu (game, kiểm tra, khởi động) → `markWeak` đưa thẻ đã học về ôn hôm nay, tối đa 1 lần mỗi ngày mỗi thẻ (thẻ chưa học không bị ghi). Sai 3 ngày → tự đánh dấu từ khó. Lật cặp không gọi `markWeak` (lật sai là nhớ vị trí). Trả lời đúng (`markRight`, 1 lần/ngày) hoặc ôn Được/Dễ giảm `weak` 1; thẻ lên bậc 3 thì `weak = 0` (v1.36).
 - App tự mở phần Ôn tập khi có thẻ đến hạn. Nút "Học tiếp" luôn chỉ bước tiếp theo.
 
 ### 4.3 Game từ vựng
@@ -177,6 +177,13 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Mỗi chủ đề có câu hỏi (Part 2 kèm gợi ý cue card), 5 cụm từ song ngữ (chạm 🔊 để nghe; cụm đã dùng chuyển xanh khi bật Chuyển chữ) và hội thoại mẫu song ngữ Giám khảo / Thí sinh, nghe được bằng 2 giọng (`speakDialog`).
 - Bài mẫu đóng sẵn, ghi chú "nên tự nói trước"; tự mở sau khi nói xong. Ghi âm, chuẩn bị 1 phút Part 2, thời gian tối thiểu (30 / 60 giây) và EXP Nói dùng chung đường cũ: chỉ cộng khi nói đủ thời gian.
 - Nói đủ thời gian thì chủ đề được ✓, lưu ở meta `spkpack` (`{ id: { sec, date } }`, giữ số giây dài nhất). Nút ↻ chuyển sang chủ đề kế trong gói.
+
+### 4.21 Gói bài trong kiểm tra và Thế giới 3D (v1.36)
+- `packTestBank` (js/reading.js) đổi Gói Đọc/Nghe thành đề cùng dạng `data/tests.json`: A2 → cấp 2, B1 → cấp 3, B2 → cấp 4 (5 bài sau → cấp 5); mỗi bài tối đa 5 câu chọn đáp án / TFNG / trả lời ngắn (bỏ "Đoạn nào?" và chép chính tả).
+- Dùng trong kiểm tra đầu vào (3 câu mỗi bài), thi thử, ải Band, thử thách lên bậc và trận Đọc/Nghe ở Thế giới 3D. Bài đã luyện trong 7 ngày không vào đề kiểm tra. Bài nghe hội thoại đọc 2 giọng.
+- Thử thách lên bậc 8–10 (≥ 200 từ) dùng ngẫu nhiên một đề Task 2 trong `data/writing/build.json`.
+- Nhiệm vụ Nghe/Đọc mở thẳng bài kế tiếp trong gói; nhiệm vụ Nói mở chủ đề Gói mẫu chưa ✓.
+- Thông báo nền (`sw.js`) đếm thẻ đến hạn + thẻ mới còn lại trong ngày (`newPerDay` trừ `newToday`), như màn Hôm nay.
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 

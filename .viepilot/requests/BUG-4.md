@@ -3,7 +3,7 @@
 ## Meta
 - **ID**: BUG-4
 - **Type**: Bug
-- **Status**: new
+- **Status**: done
 - **Priority**: high
 - **Created**: 2026-12-07
 - **Reporter**: vp-audit (auto-logged)
@@ -31,8 +31,9 @@ Lật cặp gọi `markWeak` mỗi lần lật 2 thẻ không khớp, dù đó l
 - Dependencies: —
 - Report: .viepilot/audit-report.md
 
-## Resolution
-—
 
 ## Re-detected (vp-audit 2026-12-09)
 Vẫn còn ở v1.35.0. Lật cặp vẫn gọi markWeak (app.js:631); weak không bao giờ giảm (js/srs.js:37-43).
+
+## Resolution (v1.36.0, 2026-12-09)
+Đã sửa ở v1.36.0 (`ielts-v48`). Kiểm thử: `tests/audit-fixes.mjs`. Chi tiết: docs/PLAN.md, CHANGELOG.md.

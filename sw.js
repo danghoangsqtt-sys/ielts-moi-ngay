@@ -1,5 +1,5 @@
 // Service worker: chạy offline + nhắc học nền (Android Chrome, nếu máy cho phép).
-const VERSION = 'ielts-v47';
+const VERSION = 'ielts-v48';
 // Gói hình game lưu ở kho riêng: đổi mã app (VERSION) không phải tải lại hình. Sửa hình thì tăng số này.
 const ASSET_CACHE = 'ielts-assets-v2';
 // Mô hình 3D: lưu sẵn vào kho hình lúc cài (thiếu mới tải), không tải lại mỗi lần đổi VERSION
@@ -47,17 +47,29 @@ self.addEventListener('fetch', (e) => {
   }));
 });
 
-// Đếm thẻ cần ôn từ IndexedDB
+// Đếm thẻ cần ôn từ IndexedDB, cùng công thức với queueInfo (js/srs.js): thẻ đến hạn hôm nay
+// + thẻ mới còn được học hôm nay (newPerDay trừ số đã học). Mở DB không kèm số phiên bản để không chặn nâng cấp (BUG-6).
+const NEW_PER_DAY = 40; // = DEFAULTS.newPerDay trong js/balance.js
 function countDue() {
   return new Promise((resolve) => {
-    const r = indexedDB.open('ielts-app', 1);
+    const r = indexedDB.open('ielts-app');
     r.onerror = () => resolve(0);
     r.onupgradeneeded = () => { r.transaction.abort(); resolve(0); };
     r.onsuccess = () => {
-      const d = r.result; const q = d.transaction('cards').objectStore('cards').getAll();
-      const end = new Date(); end.setHours(24, 0, 0, 0);
-      q.onsuccess = () => resolve(q.result.filter((c) => !c.seen || c.due < end.getTime()).length);
-      q.onerror = () => resolve(0);
+      const d = r.result;
+      if (!d.objectStoreNames.contains('cards') || !d.objectStoreNames.contains('meta')) { d.close(); return resolve(0); }
+      const tx = d.transaction(['cards', 'meta']);
+      const qc = tx.objectStore('cards').getAll(); const qs = tx.objectStore('meta').get('settings'); const qn = tx.objectStore('meta').get('newToday');
+      tx.oncomplete = () => {
+        const end = new Date(); end.setHours(24, 0, 0, 0);
+        const t = new Date(); const today = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+        const per = qs.result?.value?.newPerDay ?? NEW_PER_DAY; const nt = qn.result?.value || {};
+        const left = Math.max(0, per - (nt.date === today ? nt.count || 0 : 0));
+        const cards = qc.result || [];
+        d.close();
+        resolve(cards.filter((c) => c.seen && c.due < end.getTime()).length + Math.min(left, cards.filter((c) => !c.seen).length));
+      };
+      tx.onerror = () => { d.close(); resolve(0); };
     };
   });
 }

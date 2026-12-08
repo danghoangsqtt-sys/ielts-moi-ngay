@@ -12,12 +12,12 @@ import { migrate, bankKey } from './js/migrate.js';
 import { setSpeechSettings, speak, speakDialog, SR, recognize, recorder, beep, SR_NOTE } from './js/speech.js';
 import { chartSVG, bandChartSVG } from './js/chart.js';
 import { isWeekPlanJson, validateWeekPlan, isPlanActive, buildPlanQuests, mondayOf } from './js/weekplan.js';
-import { cardId, rungOf, schedule, ivLabel, strength, meter, markWeak, toggleHard, weightedPick, queueInfo, updateBadge, importLesson, parseQuick, exportBackup, restoreBackup, findTerm, buildExercise, exerciseHTML } from './js/srs.js';
+import { cardId, rungOf, schedule, ivLabel, strength, meter, markWeak, markRight, toggleHard, weightedPick, queueInfo, updateBadge, importLesson, parseQuick, exportBackup, restoreBackup, findTerm, buildExercise, exerciseHTML } from './js/srs.js';
 import { icsFile, gcalLink, enableNotifications, testNotification, registerSWUpdate } from './js/reminders.js';
 import { autoFeed as feedVocab, feedInfo as vocabFeedInfo } from './js/vocab-feed.js';
 import { viewCourse as gcCourse, viewLesson as gcLesson, courseSummary as gcSummary } from './js/grammar.js';
 import { viewPath, pathFeed, pathNext, pathSummary, curIndex, curTopic, addTopic } from './js/path.js';
-import { textPack, packNext, withProgress, dialogLines, PACK_NAME, Q_TYPE } from './js/reading.js';
+import { textPack, packNext, withProgress, dialogLines, packTestBank, PACK_NAME, Q_TYPE } from './js/reading.js';
 import { viewBuild, resetBuild } from './js/write-build.js';
 
 let S = { ...DEFAULTS };
@@ -115,7 +115,7 @@ async function warmupHTML() {
 function bindWarm(el) {
   el.querySelectorAll('[data-w]').forEach((b) => b.onclick = async () => {
     const q = warm.qs[warm.i]; warm.picked = +b.dataset.w;
-    if (q.opts[warm.picked] === q.c) warm.score++; else markWeak(q.c);
+    if (q.opts[warm.picked] === q.c) { warm.score++; markRight(q.c); } else markWeak(q.c);
     render();
     setTimeout(async () => {
       warm.i++; warm.picked = null;
@@ -438,7 +438,7 @@ const GAMES = {
         return `<button class="btn opt ${cls}" data-k="${k}">${esc(q.dir ? o.back : o.front)}</button>`;
       }).join('')}</div>
       ${g.answered != null ? `${q.c.example ? `<p class="ex small">${esc(q.c.example)}</p>` : ''}<button class="btn primary block" style="margin-top:10px" id="next">Tiếp</button>` : ''}`;
-      if (g.answered == null) el.querySelectorAll('[data-k]').forEach((b) => b.onclick = () => { g.answered = +b.dataset.k; if (q.opts[g.answered] === q.c) g.score++; else markWeak(q.c); speak(q.c.front); g.render(el); });
+      if (g.answered == null) el.querySelectorAll('[data-k]').forEach((b) => b.onclick = () => { g.answered = +b.dataset.k; if (q.opts[g.answered] === q.c) { g.score++; markRight(q.c); } else markWeak(q.c); speak(q.c.front); g.render(el); });
       else $('#next').onclick = () => { g.i++; g.answered = null; g.render(el); };
     };
     return g;
@@ -460,7 +460,7 @@ const GAMES = {
       if (!g.result) { setTimeout(() => speak(c.front, 0.8), 250); $('#ans').focus(); $('#ans').onkeydown = (e) => { if (e.key === 'Enter') $('#go').click(); }; }
       $('#go').onclick = () => {
         if (g.result) { g.i++; g.result = null; return g.render(el); }
-        const ok = norm($('#ans').value) === norm(c.front); if (ok) g.score++; else markWeak(c); g.result = ok ? 'ok' : 'bad'; g.render(el);
+        const ok = norm($('#ans').value) === norm(c.front); if (ok) { g.score++; markRight(c); } else markWeak(c); g.result = ok ? 'ok' : 'bad'; g.render(el);
       };
     };
     return g;
@@ -601,7 +601,7 @@ Object.assign(GAMES, {
       <div class="row" style="margin-top:10px">${g.res ? '<button class="btn primary grow" id="nx">Tiếp</button>' : `<button class="btn grow" id="undo">⌫ Xoá</button><button class="btn grow" id="hn">Gợi ý chữ đầu</button><button class="btn grow" id="sp">🔊</button>`}</div>`;
       el.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => {
         g.picked.push(+b.dataset.t); const w = g.picked.map((i) => g.tiles[i]).join('');
-        if (w.length === word.length) { g.res = w === word ? 'ok' : 'bad'; if (g.res === 'ok') g.score++; else markWeak(c); speak(c.front); }
+        if (w.length === word.length) { g.res = w === word ? 'ok' : 'bad'; if (g.res === 'ok') { g.score++; markRight(c); } else markWeak(c); speak(c.front); }
         g.render(el);
       });
       $('#undo') && ($('#undo').onclick = () => { g.picked.pop(); g.render(el); });
@@ -628,7 +628,7 @@ Object.assign(GAMES, {
         if (g.open.length === 2) {
           g.moves++; const [a, b2] = g.open.map((k) => g.tiles[k]);
           if (a.id === b2.id) { g.done.add(a.id); g.open = []; }
-          else { g.lock = true; markWeak(a.c); setTimeout(() => { g.open = []; g.lock = false; g.render(el); }, 900); }
+          else { g.lock = true; setTimeout(() => { g.open = []; g.lock = false; g.render(el); }, 900); }
         }
         g.render(el);
       });
@@ -1259,11 +1259,11 @@ const QUESTS = [
   { id: 'game', em: '🎲', t: 'Chơi 1 game từ vựng', sk: 'voc', d: 'de', need: 1, v: (L) => L.games, go: () => go('games'), req: hasWords(4) },
   { id: 'gram', em: '📐', t: 'Đúng 5 câu ngữ pháp', sk: 'gra', d: 'de', need: 5, v: (L) => L.grammar, go: () => startGameAll('gquiz', 'Luyện ngữ pháp'), req: hasGram },
   { id: 'link', em: '🔗', t: 'Làm 1 bài tập liên kết', sk: 'voc', d: 'vua', need: 1, v: (L) => L.linked, go: () => startGameAll('cloze', 'Điền từ vào đoạn'), req: hasWords(3) },
-  { id: 'lis', em: '🎧', t: 'Nghe 1 bài', sk: 'lis', d: 'vua', need: 1, v: (L) => L.listening, go: () => goPractice('listening'), req: hasText('listening') },
-  { id: 'rea', em: '📖', t: 'Đọc 1 bài', sk: 'rea', d: 'vua', need: 1, v: (L) => L.reading, go: () => goPractice('reading'), req: hasText('reading') },
+  { id: 'lis', em: '🎧', t: 'Nghe 1 bài', sk: 'lis', d: 'vua', need: 1, v: (L) => L.listening, go: () => goPack('listening'), req: hasText('listening') },
+  { id: 'rea', em: '📖', t: 'Đọc 1 bài', sk: 'rea', d: 'vua', need: 1, v: (L) => L.reading, go: () => goPack('reading'), req: hasText('reading') },
   { id: 'pro', em: '🗣️', t: 'Luyện phát âm 5 từ', sk: 'pro', d: 'de', need: 5, v: (L) => L.pron, go: () => goPractice('pron') },
   { id: 'ipa', em: '🔤', t: 'Đúng 6 câu IPA', sk: 'pro', d: 'de', need: 6, v: (L) => L.ipa, go: () => goPractice('ipa') },
-  { id: 'spk', em: '💬', t: 'Nói tiếng Anh 30 giây', sk: 'spe', d: 'vua', need: 1, v: (L) => L.speak, go: () => goPractice('speak') },
+  { id: 'spk', em: '💬', t: 'Nói tiếng Anh 30 giây', sk: 'spe', d: 'vua', need: 1, v: (L) => L.speak, go: () => goSpeakPack() },
   { id: 'wri', em: '✍️', t: 'Viết 50 từ', sk: 'wri', d: 'vua', need: 50, v: (L) => L.words, go: () => goPractice('write') },
 ];
 const CHALLENGES = [
@@ -1272,11 +1272,11 @@ const CHALLENGES = [
   { id: 'c_boss', em: '👹', t: 'Hạ 1 boss từ vựng', sk: 'voc', d: 'kho', need: 1, v: (L) => L.boss, go: () => startGameAll('boss', 'Đánh boss'), req: hasWords(4) },
   { id: 'c_flaw', em: '🛡️', t: 'Hạ boss không mất tim nào', sk: 'voc', d: 'tt', need: 1, v: (L) => L.bossPerfect, go: () => startGameAll('boss', 'Đánh boss'), req: hasWords(4) },
   { id: 'c_wri', em: '✍️', t: 'Viết 150 từ', sk: 'wri', d: 'kho', need: 150, v: (L) => L.words, go: () => goPractice('write') },
-  { id: 'c_spk', em: '💬', t: 'Luyện nói 3 lượt', sk: 'spe', d: 'kho', need: 3, v: (L) => L.speak, go: () => goPractice('speak') },
+  { id: 'c_spk', em: '💬', t: 'Luyện nói 3 lượt', sk: 'spe', d: 'kho', need: 3, v: (L) => L.speak, go: () => goSpeakPack() },
   { id: 'c_gram', em: '📐', t: 'Đúng 15 câu ngữ pháp', sk: 'gra', d: 'kho', need: 15, v: (L) => L.grammar, go: () => startGameAll('gquiz', 'Luyện ngữ pháp'), req: hasGram },
   { id: 'c_ipa', em: '🔤', t: 'Đúng 20 câu IPA', sk: 'pro', d: 'kho', need: 20, v: (L) => L.ipa, go: () => goPractice('ipa') },
-  { id: 'c_lis', em: '🎧', t: 'Nghe 2 bài', sk: 'lis', d: 'kho', need: 2, v: (L) => L.listening, go: () => goPractice('listening'), req: hasText('listening') },
-  { id: 'c_rea', em: '📖', t: 'Đọc 2 bài', sk: 'rea', d: 'kho', need: 2, v: (L) => L.reading, go: () => goPractice('reading'), req: hasText('reading') },
+  { id: 'c_lis', em: '🎧', t: 'Nghe 2 bài', sk: 'lis', d: 'kho', need: 2, v: (L) => L.listening, go: () => goPack('listening'), req: hasText('listening') },
+  { id: 'c_rea', em: '📖', t: 'Đọc 2 bài', sk: 'rea', d: 'kho', need: 2, v: (L) => L.reading, go: () => goPack('reading'), req: hasText('reading') },
   { id: 'c_mock', em: '📝', t: 'Làm 1 bài thi thử', sk: 'all', d: 'tt', need: 1, v: (L) => L.mock, go: () => startTest('mock') },
 ];
 const weekStart = () => { const d = new Date(sod()); return d.getTime() - ((d.getDay() + 6) % 7) * DAY; };
@@ -1367,6 +1367,15 @@ async function achCtx(log, cards) {
   return { streak: streak(log), learned: cards.filter((c) => c.seen && c.state !== 'learning' && rungOf(c) >= 3).length, tot: await getMeta('totals', {}), tier: RANK.tier || 0 };
 }
 async function goPractice(kind) { await setMeta('practiceKind', kind); go('practice'); }
+// Nhiệm vụ Nghe/Đọc mở thẳng bài kế tiếp trong gói; Nói mở chủ đề Gói mẫu chưa ✓ (ENH-11)
+async function goPack(kind) {
+  const t = await packNext(kind, await all('texts')).catch(() => null);
+  await setMeta('practiceKind', kind); t ? go('practice', t.id, t.title) : go('practice');
+}
+async function goSpeakPack() {
+  const done = (await getMeta('spkpack', {})) || {}; const it = (await loadSpeakPack()).find((x) => !done[x.id]);
+  state.spkPart = it ? 'pack' : state.spkPart; state.spkPackId = it?.id || null; spk2 = null; goPractice('speak');
+}
 async function startGameAll(kind, title) { startGame(kind, (await all('cards')).filter((c) => kind === 'gquiz' ? c.type === 'grammar' : c.type !== 'grammar'), title); }
 
 function questRow(q, val, done, rw, key) {
@@ -1454,7 +1463,10 @@ let bankCache = null;
 async function testBank() {
   if (!bankCache) { try { bankCache = await (await fetch('./data/tests.json')).json(); } catch { bankCache = { vocab: [], grammar: [], reading: [], listening: [] }; } }
   const extra = await getMeta('bankExtra', {}); const out = {};
-  for (const k of ['vocab', 'grammar', 'reading', 'listening']) out[k] = [...(bankCache[k] || []), ...(extra[k] || [])];
+  // Gói Đọc/Nghe cũng là đề (ENH-10); bỏ bài vừa làm ở Luyện tập trong 7 ngày
+  const wk = Date.now() - 7 * DAY; const skip = new Set((await all('texts')).filter((t) => (t.lastDone || 0) > wk).map((t) => t.id));
+  const pk = await packTestBank(skip).catch(() => ({ reading: [], listening: [] }));
+  for (const k of ['vocab', 'grammar', 'reading', 'listening']) out[k] = [...(bankCache[k] || []), ...(pk[k] || []), ...(extra[k] || [])];
   return out;
 }
 const isTF = (o) => o && o[0] === 'True' && o[1] === 'False';
@@ -1488,10 +1500,10 @@ function pickFresh(arr, n, sec, seen = {}) {
   return [...shuffle(fresh).slice(0, n), ...recent.slice(0, Math.max(0, n - fresh.length)).map(([, x]) => x)];
 }
 const pickN = (arr, n) => shuffle(arr).slice(0, n);
-function passageItems(sec, p) {
+function passageItems(sec, p, max = 99) {
   if (!p) return [];
   const pKey = bankKey(sec === 'rea' ? 'reading' : 'listening', p);
-  return p.questions.map((q, i) => mcItem(sec, { ...q, lv: p.lv }, { pas: p, pasKey: pKey, first: i === 0, qid: `${pKey}|${norm(q.q)}` }));
+  return p.questions.slice(0, max).map((q, i) => mcItem(sec, { ...q, lv: p.lv }, { pas: p, pasKey: pKey, first: i === 0, qid: `${pKey}|${norm(q.q)}` }));
 }
 async function ownItems(n) {
   const cards = (await all('cards')).filter((c) => c.type !== 'grammar'); if (cards.length < 4) return [];
@@ -1502,8 +1514,8 @@ async function buildTest(kind, lv) {
   const at = (arr, l) => arr.filter((x) => x.lv === l); let items = [];
   if (kind === 'placement') {
     for (let l = 1; l <= 5; l++) items.push(...pickFresh(at(B.vocab, l), 2, 'vocab', seen).map((x) => mcItem('voc', x, { qid: bankKey('vocab', x) })), ...pickFresh(at(B.grammar, l), 2, 'grammar', seen).map((x) => mcItem('gra', x, { qid: bankKey('grammar', x) })));
-    items.push(...passageItems('rea', pickFresh(at(B.reading, 2), 1, 'reading', seen)[0]), ...passageItems('rea', pickFresh(at(B.reading, 4), 1, 'reading', seen)[0]));
-    items.push(...passageItems('lis', pickFresh(at(B.listening, 2), 1, 'listening', seen)[0]), ...passageItems('lis', pickFresh(at(B.listening, 4), 1, 'listening', seen)[0]));
+    items.push(...passageItems('rea', pickFresh(at(B.reading, 2), 1, 'reading', seen)[0], 3), ...passageItems('rea', pickFresh(at(B.reading, 4), 1, 'reading', seen)[0], 3)); // đầu vào: 3 câu mỗi bài cho gọn
+    items.push(...passageItems('lis', pickFresh(at(B.listening, 2), 1, 'listening', seen)[0], 3), ...passageItems('lis', pickFresh(at(B.listening, 4), 1, 'listening', seen)[0], 3));
     items.push(...SELF.map((s) => ({ sec: 'self', sk: s.sk, q: s.q, opts: s.o.map((x) => x[0]), vals: s.o.map((x) => x[1]), ans: -1 })));
   } else if (kind === 'promo') { // Thử thách thăng bậc: thiếu câu ở cấp cao thì lấy thêm cấp liền dưới
     const P = PROMO[lv]; const top = Math.max(...P.lv); const lvs = [...P.lv, ...[5, 4, 3, 2, 1].filter((l) => l < top && !P.lv.includes(l))];
@@ -1541,7 +1553,10 @@ async function buildTest(kind, lv) {
   }
   // giữ các câu của cùng một bài đọc/nghe đứng liền nhau; còn lại đảo thứ tự
   const loose = shuffle(items.filter((x) => (x.sec === 'voc' || x.sec === 'gra' || x.sec === 'own'))); const rest = items.filter((x) => !loose.includes(x));
-  const essay = kind === 'promo' && PROMO[lv].words ? [{ sec: 'wri', q: ESSAYS[lv - 1] || ESSAYS[ESSAYS.length - 1], min: PROMO[lv].words, ans: -1 }] : [];
+  // Bậc cao (≥ 200 từ): đề Task 2 thật trong gói Viết từng bước, chọn ngẫu nhiên (ENH-10)
+  let eq = ESSAYS[lv - 1] || ESSAYS[ESSAYS.length - 1];
+  if (kind === 'promo' && PROMO[lv].words >= 200) { try { const t2 = (await (await fetch('./data/writing/build.json')).json()).task2 || []; if (t2.length) eq = t2[Math.floor(Math.random() * t2.length)].prompt; } catch { /* giữ đề sẵn */ } }
+  const essay = kind === 'promo' && PROMO[lv].words ? [{ sec: 'wri', q: eq, min: PROMO[lv].words, ans: -1 }] : [];
   return [...loose, ...rest, ...essay];
 }
 const bandOf = (p) => Math.min(8, Math.max(3, Math.round((3.5 + p * 4) * 2) / 2));
@@ -1591,7 +1606,7 @@ async function viewTest(el) {
       ? `<div class="card"><label for="fillAns" style="margin-top:0">${x.field ? esc(x.field) : 'Nhập đáp án (không phân biệt hoa thường)'}</label><input type="text" id="fillAns" autocomplete="off" placeholder="Gõ đáp án ngắn gọn..." value="${esc(test.picks[test.i] || '')}"><button class="btn primary block" id="fillNext" style="margin-top:10px">Tiếp →</button></div>`
       : `<div class="opts">${x.opts.map((o, k) => `<button class="btn opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>`}
   <p class="muted small" style="margin-top:12px">Chế độ thi: chưa hiện đáp án, xem lời giải ở cuối bài.</p>`;
-  if (x.sec === 'lis') { $('#play').onclick = () => speak(x.pas.text, 0.9); if (x.first) setTimeout(() => speak(x.pas.text, 0.9), 300); }
+  if (x.sec === 'lis') { const say = () => (x.pas.speakers ? speakDialog(dialogLines(x.pas), 0.9) : speak(x.pas.text, 0.9)); $('#play').onclick = say; if (x.first) setTimeout(say, 300); }
   if (x.fill) {
     const goNext = () => { window.speechSynthesis?.cancel(); test.picks[test.i] = ($('#fillAns').value || '').trim(); test.i++; viewTest(el); window.scrollTo(0, 0); };
     $('#fillNext').onclick = goNext;

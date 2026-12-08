@@ -3,7 +3,7 @@
 ## Meta
 - **ID**: BUG-6
 - **Type**: Bug
-- **Status**: new
+- **Status**: done
 - **Priority**: low
 - **Created**: 2026-12-07
 - **Reporter**: vp-audit (auto-logged)
@@ -30,8 +30,9 @@
 - Dependencies: —
 - Report: .viepilot/audit-report.md
 
-## Resolution
-—
 
 ## Re-detected (vp-audit 2026-12-09)
 Vẫn còn ở v1.35.0. sw.js:53 vẫn mở ielts-app phiên bản 1 cứng.
+
+## Resolution (v1.36.0, 2026-12-09)
+Đã sửa ở v1.36.0 (`ielts-v48`). Kiểm thử: `tests/audit-fixes.mjs`. Chi tiết: docs/PLAN.md, CHANGELOG.md.

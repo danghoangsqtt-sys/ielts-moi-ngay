@@ -17,6 +17,17 @@ Web app tĩnh (HTML + JS, không cần máy chủ, không cần build). Dữ li�
 - Luyện tập: Nghe, Đọc (tô sáng từ đã học), Phát âm (nhận giọng nói của trình duyệt hoặc ghi âm), IPA (bảng 44 âm), Nói (đề Part 1-2-3, đếm giờ), Viết (đề nhật ký và Task 2, đếm từ).
 - Nhân vật: 7 chỉ số kỹ năng, EXP, cấp độ, trang bị mở theo cấp và theo chỉ số. 9 nhiệm vụ hằng ngày chỉ tự tick khi app ghi nhận đã làm.
 
+## Bản hiện tại (1.36): học theo lộ trình, 4 gói bài, bậc và Thế giới 3D
+- **Lộ trình học**: chủ đề từ vựng theo trình độ, xen kẽ 38 bài ngữ pháp (A2 → C1); thẻ mới tự vào Ôn tập mỗi ngày.
+- **Luyện tập có sẵn bài, không cần nhập**:
+  - Gói Đọc: 30 bài A2–B2 (chọn đáp án, True/False/Not Given, trả lời ngắn, đoạn nào).
+  - Gói Nghe: 30 bài hội thoại/bài nói, đọc bằng 2 giọng, có chép chính tả.
+  - Viết từng bước: 6 đề Task 1 + 8 đề Task 2, khung câu, cụm từ, đoạn mẫu mở sau khi tự viết.
+  - Gói Nói: 12 chủ đề Part 1/2/3, cụm từ và hội thoại mẫu song ngữ, ghi âm có tính giờ.
+- **Bậc 0 → 10 (Band 0 → 8.5)**: làm xong việc mới cộng EXP và chỉ số của kỹ năng đó; đủ 100 cả 7 chỉ số thì thi Thử thách lên bậc. Đề thi lấy từ ngân hàng đề và 4 gói, bậc càng cao càng khó.
+- **Thế giới 3D** (thẻ Trò chơi, tính năng phụ): đánh quái bằng câu hỏi Đọc/Nghe/Viết/Nói, thắng cộng ít EXP.
+- Các bản chi tiết: xem `CHANGELOG.md`.
+
 ## Giới hạn cần biết
 - Web app không có máy chủ thì **không thể báo đúng giờ**. Cách chắc chắn: thêm lịch nhắc vào ứng dụng Lịch (nút trong app).
 - iPhone: thông báo web chỉ có từ iOS 16.4, khi đã "Thêm vào MH chính", và cần máy chủ gửi (Web Push). Bản này chưa có máy chủ.

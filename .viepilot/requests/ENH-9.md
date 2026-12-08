@@ -3,7 +3,7 @@
 ## Meta
 - **ID**: ENH-9
 - **Type**: Enhancement
-- **Status**: new
+- **Status**: done
 - **Priority**: low
 - **Created**: 2026-12-08
 - **Reporter**: vp-audit (auto-logged)
@@ -28,8 +28,9 @@ README dừng ở tính năng v1.14 (nhập kế hoạch tuần), không có m�
 - Dependencies: —
 - Report: .viepilot/audit-report.md
 
-## Resolution
-—
 
 ## Re-detected (vp-audit 2026-12-09)
 Vẫn còn ở v1.35.0. README chưa nhắc 4 gói Đọc/Nghe/Viết/Nói (v1.32–1.35); không có CHANGELOG.md.
+
+## Resolution (v1.36.0, 2026-12-09)
+Đã sửa ở v1.36.0 (`ielts-v48`). Kiểm thử: `tests/audit-fixes.mjs`. Chi tiết: docs/PLAN.md, CHANGELOG.md.
