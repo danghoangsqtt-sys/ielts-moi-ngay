@@ -1,0 +1,51 @@
+Mô hình 3D trong thư mục này lấy từ KayKit của Kay Lousberg (www.kaylousberg.com), giấy phép CC0.
+- KayKit Medieval Hexagon Pack 1.0 -> world.glb (nhà, cây, đá, cầu, đồi núi, đạo cụ)
+- KayKit Character Pack: Adventurers 1.0 -> knight/barbarian/mage/rogue/rogue_hooded.glb + anims.glb
+Nguồn: github.com/KayKit-Game-Assets. Đã chọn lọc, giảm độ rực màu và đóng gói lại bằng Blender 5.3
+(tools/blender/build_world_glb.py, tools/blender/build_chars_glb.py).
+
+	
+
+	KayKit : Medieval Hexagon Pack (1.0)
+
+	Created/distributed by Kay Lousberg (www.kaylousberg.com)
+	Creation date: 26/04/2024 12:00
+
+			------------------------------
+
+	License: (Creative Commons Zero, CC0)
+	http://creativecommons.org/publicdomain/zero/1.0/
+
+	This content is free to use in personal, educational and commercial projects.
+
+	Support me by crediting Kay Lousberg, www.kaylousberg.com (this is not mandatory)
+
+			------------------------------
+
+	This asset pack is here thanks to all the wonderful people who support KayKit on Patreon and those who buy EXTRA or SOURCE packs on itch.io.
+
+	And a big, special thank you to my Super Supporters on Patreon:
+
+	- Brian McBarron
+	- Silva
+	- Eric Allamby
+	- Joseph Preston
+	- Alexander Würfl
+	- Danielle Smith
+	- 7dg2s
+	- Leon Burkhardt
+	- PSYLESS
+	- NickyBHobbying
+	- Emilia
+	- Rudolf Bouzek
+
+
+
+			------------------------------
+
+
+	Patreon:  http://patreon.com/kaylousberg
+
+	Follow here for updates:
+	http://twitter.com/KayLousberg
+	https://mastodon.gamedev.place/@Kay

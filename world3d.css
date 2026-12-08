@@ -143,3 +143,4 @@
 .w3d-setrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #e9e9e7;font-size:14px}
 .w3d-setrow>span:last-child{display:flex;gap:6px}
 @media (prefers-reduced-motion:reduce){.w3d-sheet{transition:none}.w3d-dmg{animation-duration:.5s}}
+.w3d-setrow>span.w3d-cls{flex-wrap:wrap;justify-content:flex-end;max-width:74%}

@@ -154,7 +154,9 @@ Phong cách: **nhân vật pixel 2D trên thế giới 3D** (kiểu HD-2D). Th�
 
 ## 8. Tài sản 3D (CC0, chưa tải)
 
-> **Cập nhật v1.17.0:** không tải bộ CC0 nào. Trang tải của Kenney/itch cần phiên trình duyệt nên không tải tự động được; toàn bộ nhà, cây, đá, cầu, đèn lồng được dựng bằng code trong `js/w3d/scenery.js` (gộp thành một lưới màu theo đỉnh, cây cỏ dùng InstancedMesh có gió). Quái và NPC vẽ bằng `drawMobArt`/`drawNpc` sẵn có lên CanvasTexture. Bảng dưới giữ lại để tham khảo nếu sau này muốn thay bằng mô hình. Giao diện HUD đổi sang màu Notion (thẻ trắng, nút tối #37352f, xanh #2383e2) theo yêu cầu người học; màu thế giới giảm bão hoà ×0,72.
+> **Cập nhật v1.18.0:** theo yêu cầu người học (cảnh dựng bằng code trông xấu), đã tải Blender 5.3 (bản portable) và hai bộ KayKit CC0 từ GitHub: Medieval Hexagon Pack và Character Pack Adventurers. `tools/blender/build_world_glb.py` chọn 57 mô hình, gộp mỗi mô hình thành 1 lưới, dùng chung 1 ảnh bảng màu 256 px đã giảm độ rực 20%, xoay cầu cho thẳng trục, xuất `assets/w3d/world.glb` (2,4 MB). `tools/blender/build_chars_glb.py` xuất 5 nhân vật chỉ lưới + xương (~0,33 MB mỗi tệp) và `anims.glb` 19 hoạt ảnh dùng chung (1,1 MB). Trong game: đồ tĩnh gộp theo khối 16 đơn vị để camera bỏ qua khối ngoài màn hình, cây là InstancedMesh có gió, nhân vật dùng `SkeletonUtils.clone` + `AnimationMixer`.
+>
+> **Cập nhật v1.17.0 (cũ):** không tải bộ CC0 nào. Trang tải của Kenney/itch cần phiên trình duyệt nên không tải tự động được; toàn bộ nhà, cây, đá, cầu, đèn lồng được dựng bằng code trong `js/w3d/scenery.js` (gộp thành một lưới màu theo đỉnh, cây cỏ dùng InstancedMesh có gió). Quái và NPC vẽ bằng `drawMobArt`/`drawNpc` sẵn có lên CanvasTexture. Bảng dưới giữ lại để tham khảo nếu sau này muốn thay bằng mô hình. Giao diện HUD đổi sang màu Notion (thẻ trắng, nút tối #37352f, xanh #2383e2) theo yêu cầu người học; màu thế giới giảm bão hoà ×0,72.
 
 Không có bộ CC0 nào làm sẵn kiến trúc phương Đông, nên chọn bộ chung rồi đổi màu theo bảng wuxia (sơn đỏ, đá xám, ngọc bích, hồng anh đào) và ghép mái ngói:
 

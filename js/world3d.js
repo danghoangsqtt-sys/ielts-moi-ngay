@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { buildWorld, collide, heightAt, zoneAt, PLACES, SPAWN, glowTex, blobTex, pathX } from './w3d/scenery.js';
 import { createJoystick } from './w3d/input.js';
+import { loadActors, makeActor, CLASSES } from './w3d/actors.js';
 import { RPG_MOBS, RPG_ZONES, RPG_DAILY_FULL_BATTLES, RPG_SHOP } from './rpg-data.js';
 import { drawMobArt, drawNpc, evoStageOf, mobPreviewURL } from './rpg-art.js';
 import { getRpg, saveRpg, weaponBonus, catchProb } from './rpg-world.js';
@@ -25,7 +26,12 @@ const MODES = {
   colloc: { name: 'Cụm từ', em: '🔗', sk: 'voc' },
   speak: { name: 'Phát âm', em: '🗣️', sk: 'pro' },
 };
-const DEF_SET = { quality: 'high', shake: true, sound: true, clock: 'real' };
+const DEF_SET = { quality: 'high', shake: true, sound: true, clock: 'real', cls: 'knight' };
+// NPC trong làng dùng mô hình nào
+const NPC_CLS = { elder: 'mage', merchant: 'rogue_hooded', blacksmith: 'barbarian' };
+const NPC_KEEP = { elder: ['2H_Staff'], merchant: [], blacksmith: ['2H_Axe'] };
+// Đòn đánh theo kỹ năng: chém, phép, xoáy...
+const ATK_ANIM = { vocab: '1H_Melee_Attack_Chop', listen: 'Spellcast_Shoot', colloc: '1H_Melee_Attack_Slice_Diagonal', speak: 'Spellcast_Raise' };
 
 let active = null;
 let mounting = false;
@@ -162,7 +168,17 @@ async function mountInner(el, host) {
   sun.position.set(-6, 10, 4);
   scene.add(hemi, sun);
 
-  const world = buildWorld(scene, S.quality);
+  let world;
+  try {
+    if (!CLASSES[S.cls]) S.cls = 'knight';
+    [world] = await Promise.all([buildWorld(scene, S.quality), loadActors([S.cls, ...Object.values(NPC_CLS)])]);
+  } catch (e) {
+    console.warn('w3d: không tải được mô hình', e);
+    renderer.dispose(); root.remove(); document.body.style.overflow = prevOverflow;
+    host.open2D('Chưa tải được mô hình 3D (cần mạng lần đầu), chuyển sang Thế giới 2D.');
+    return;
+  }
+  if (!root.isConnected) { renderer.dispose(); return; } // đã rời đi trong lúc tải
 
   // ---------- Hoạ tiết dùng chung ----------
   const GLOW = glowTex(), BLOB = blobTex();
@@ -176,9 +192,17 @@ async function mountInner(el, host) {
   };
 
   // ---------- Nhân vật ----------
-  const art = await heroArt(tier.img);
-  const heroTex = new THREE.CanvasTexture(art.canvas); heroTex.colorSpace = THREE.SRGBColorSpace; heroTex.anisotropy = 4;
-  const hero = billboard(heroTex, HERO_H * art.aspect, HERO_H);
+  const art = { src: `./img/hero/hero-${String(tier.img).padStart(2, '0')}.webp` };
+  let hero = makeActor(S.cls, { height: 2.15 });
+  scene.add(hero.obj); hero.play('Idle');
+  let heroYaw = 0;
+  async function setHeroClass(id) {
+    if (!CLASSES[id]) return;
+    await loadActors([id]);
+    const old = hero; hero = makeActor(id, { height: 2.15 });
+    scene.remove(old.obj); scene.add(hero.obj); hero.play('Idle');
+    S.cls = id; await setMeta('w3d', S);
+  }
   const heroShadow = mkBlob(1.5);
   const maxHp = 100 + tierIdx * 10;
   const P = { x: SPAWN.x, z: SPAWN.z, vx: 0, vz: 0, dir: 1, walkT: 0, hp: maxHp, maxHp, lunge: 0, knock: 0, flash: 0, dust: 0 };
@@ -214,8 +238,11 @@ async function mountInner(el, host) {
   const npcData = Object.fromEntries((RPG_ZONES.village?.npcs || []).map((n) => [n.id, n]));
   const npcs = PLACES.npcs.map((p) => {
     const d = npcData[p.id] || { id: p.id, name: p.id, role: 'quest' };
-    const sp = canvasSprite(192, 216, 2.75, 3.1, 0.25);
-    return { ...p, data: d, sp, shadow: mkBlob(1.1), next: 0 };
+    const act = makeActor(NPC_CLS[p.id] || 'mage', { height: 2.05, keep: NPC_KEEP[p.id] });
+    act.obj.position.set(p.x, 0, p.z); act.obj.rotation.y = 0; scene.add(act.obj); act.play(p.id === 'blacksmith' ? 'Use_Item' : 'Idle', { speed: p.id === 'blacksmith' ? 0.6 : 1 });
+    const hit = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 2.4, 8).translate(0, 1.2, 0), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
+    hit.position.set(p.x, 0, p.z); scene.add(hit);
+    return { ...p, data: d, act, sp: { mesh: hit }, shadow: mkBlob(1.1), yaw: 0 };
   });
   let pet = null;
   const makePet = () => {
@@ -321,6 +348,7 @@ async function mountInner(el, host) {
   });
   root.querySelectorAll('.w3d-sk').forEach((b) => b.addEventListener('click', () => {
     nextMode = b.dataset.mode;
+    if (!battle) heroAct(b.dataset.mode === 'listen' || b.dataset.mode === 'speak' ? 'Spellcast_Raise' : 'Block', 1.4);
     root.querySelectorAll('.w3d-sk').forEach((x) => x.classList.toggle('sel', x === b));
     const m = nearest('mob', 9);
     if (m) auto = { kind: 'mob', ent: m };
@@ -469,6 +497,7 @@ async function mountInner(el, host) {
       const dmg = Math.round((15 + tierIdx * 2 + weaponBonus(rpg.weaponLv) + Math.min(b.combo, 5) * 3) * (crit ? 1.5 : 1));
       b.hp = Math.max(0, b.hp - dmg);
       P.lunge = 1; m.flash = 1; slashT = 0.001; freeze = 0.07; shake(crit ? 0.45 : 0.25);
+      heroAct(crit ? '2H_Melee_Attack_Spin' : (hero.cls.style === 'magic' && q.mode !== 'speak' ? 'Spellcast_Shoot' : ATK_ANIM[q.mode]), 1.25);
       slash.position.set(m.x, 1.1 * m.big, m.z + 0.2);
       dmgPop(crit ? `⚡${dmg}` : `-${dmg}`, m.x, 2.2 * m.big, m.z, crit ? 'crit' : '');
       sfx.hit(); sfx.ok();
@@ -479,6 +508,7 @@ async function mountInner(el, host) {
       b.combo = 0;
       P.hp = Math.max(0, P.hp - s.atk);
       m.lunge = 1; P.flash = 1; shake(0.4);
+      setTimeout(() => heroAct('Hit_A', 1.1), 140);
       root.classList.add('hurt'); setTimeout(() => root.classList.remove('hurt'), 260);
       dmgPop(`-${s.atk}`, P.x, HERO_H * 0.9, P.z, 'me');
       sfx.bad();
@@ -548,7 +578,7 @@ async function mountInner(el, host) {
       }
     }
     wall = await host.getWallet();
-    sfx.win(); shake(0.3);
+    sfx.win(); shake(0.3); heroAct('Cheer', 1, true);
     b.done = caught ? 'caught' : 'win';
     b.msg = exp || gold ? `+${exp} EXP${gained.length ? ` (${gained.join(' · ')})` : ''} · +${gold} 🪙` : 'Hôm nay đã săn nhiều trận, trận này không thêm thưởng. Thẻ vẫn được tính ôn.';
     if (evolved) b.msg += ` · ✨ Linh thú tiến hoá thành ${esc(evolved)}!`;
@@ -563,6 +593,7 @@ async function mountInner(el, host) {
     const b = battle; if (!b) return;
     b.done = 'lose';
     b.msg = 'Bạn được đưa về Làng Khởi Nguyên và hồi đầy máu. Các từ sai đã vào Ôn tập.';
+    hero.play('Idle');
     P.hp = P.maxHp; P.x = SPAWN.x; P.z = SPAWN.z; snapCam = true;
     hud(); renderBattle();
   }
@@ -570,6 +601,7 @@ async function mountInner(el, host) {
   // ---------- NPC ----------
   async function openNpc(n) {
     auto = null;
+    n.act.play('Interact', { once: true, then: () => n.act.play(n.id === 'blacksmith' ? 'Use_Item' : 'Idle', { speed: n.id === 'blacksmith' ? 0.6 : 1 }) });
     const d = n.data;
     dialog = { kind: 'npc', n };
     const say = `<div class="w3d-say"><b>${esc(d.name)}</b><div class="en">${esc(d.en || '')} <button class="say" data-say="${esc(d.en || '')}">🔊</button></div><div class="vi">${esc(d.vi || '')}</div></div>`;
@@ -611,10 +643,12 @@ async function mountInner(el, host) {
     if (kind === 'hero') {
       const st = rank().st || {};
       const rows = STATS.map((k) => `<div class="w3d-stat"><span>${SKILLS[k].em} ${SKILLS[k].name}</span><span class="bar"><i style="width:${Math.min(100, st[k] || 0)}%;background:${SKILLS[k].color}"></i></span><b>${Math.floor(st[k] || 0)}</b></div>`).join('');
-      openSheet(`<div class="w3d-res"><img src="${art.src}" alt="" width="72" height="72" style="object-fit:contain"><div><div class="t">${esc(tier.name)}</div><div class="m">Bậc ${tierIdx} · Band ${tier.band} · Vũ khí +${rpg.weaponLv || 0} · HP ${P.hp}/${P.maxHp}</div></div></div>
+      const clsBtns = Object.entries(CLASSES).map(([k, c]) => `<button class="w3c ${S.cls === k ? 'on' : ''}" data-cls="${k}">${c.name}</button>`).join('');
+      openSheet(`<div class="w3d-setrow"><span>Hình dạng 3D</span><span class="w3d-cls">${clsBtns}</span></div><div class="w3d-res"><img src="${art.src}" alt="" width="72" height="72" style="object-fit:contain"><div><div class="t">${esc(tier.name)}</div><div class="m">Bậc ${tierIdx} · Band ${tier.band} · Vũ khí +${rpg.weaponLv || 0} · HP ${Math.round(P.hp)}/${P.maxHp}</div></div></div>
         <div class="w3d-stats">${rows}</div>
         <p class="w3d-p">Đánh quái bằng 📖 Từ vựng và 🔗 Cụm từ cộng chỉ số Từ vựng, 🎧 Nghe cộng Nghe, 🗣️ Phát âm cộng Phát âm. Đủ 100 cả 7 chỉ số thì thi lên bậc trong app.</p>
         <div class="w3d-row"><button class="w3d-btn pri" id="dClose">Đóng</button></div>`);
+      sheet.querySelectorAll("[data-cls]").forEach((b) => b.addEventListener("click", async () => { await setHeroClass(b.dataset.cls); openMenu("hero"); }));
     } else if (kind === 'bag') {
       wall = await host.getWallet();
       openSheet(`<div class="w3d-list">
@@ -650,6 +684,8 @@ async function mountInner(el, host) {
   let snapCam = true, zoom = 1, last = performance.now(), running = true, raf = 0;
   let frameAvg = 16, lastZone = '', mapT = 0, tagT = 0;
   const v3 = new THREE.Vector3(), qTilt = new THREE.Quaternion(), zAxis = new THREE.Vector3(0, 0, 1);
+  let frameDt = 0, heroDead = false;
+  function heroAct(name, speed = 1, hold = false) { hero.play(name, { once: true, speed, hold, then: hold ? null : () => hero.play('Idle') }); }
   const cA = new THREE.Color(), cB = new THREE.Color();
 
   function resize() {
@@ -691,14 +727,6 @@ async function mountInner(el, host) {
       const { ctx, c, tex } = m.sp;
       ctx.clearRect(0, 0, c.width, c.height);
       drawMobArt(ctx, m.id, 128, 150, 3, m.dir, ms, 1);
-      tex.needsUpdate = true;
-    }
-    for (const n of npcs) {
-      if (ms < n.next) continue;
-      n.next = ms + 120;
-      const { ctx, c, tex } = n.sp;
-      ctx.clearRect(0, 0, c.width, c.height);
-      ctx.save(); ctx.scale(3, 3); drawNpc(ctx, { ...n.data, x: 12, y: 14 }, ms); ctx.restore();
       tex.needsUpdate = true;
     }
     if (pet && ms >= pet.next) {
@@ -771,11 +799,32 @@ async function mountInner(el, host) {
     if (battle && P.lunge > 0) { const m = battle.m; const l = Math.sin(P.lunge * Math.PI) * 0.9; const dx = m.x - P.x, dz = m.z - P.z, d = Math.hypot(dx, dz) || 1; hx += (dx / d) * l; hz += (dz / d) * l; }
     if (battle && battle.m.lunge > 0) { const m = battle.m; const dx = P.x - m.x, dz = P.z - m.z, d = Math.hypot(dx, dz) || 1; hx += (dx / d) * battle.m.lunge * 0.25; hz += (dz / d) * battle.m.lunge * 0.25; }
     const gy = heightAt(hx, hz);
-    hero.position.set(hx, gy + bob, hz);
-    const tilt = moving ? Math.sin(P.walkT * 1.6) * 0.07 - P.vx * 0.012 : 0;
-    hero.quaternion.copy(camQ).multiply(qTilt.setFromAxisAngle(zAxis, tilt));
-    hero.scale.set(P.dir * (moving ? 1 + bob * 0.25 : 1), (moving ? 1 - bob * 0.3 : breathe), 1);
-    hero.material.color.setRGB(1 + P.flash * 1.2, 1 - P.flash * 0.45, 1 - P.flash * 0.45);
+    hero.obj.position.set(hx, gy, hz);
+    // quay mặt theo hướng đi, trong trận quay về phía quái
+    const spd = Math.hypot(P.vx, P.vz);
+    let want = heroYaw;
+    if (battle) want = Math.atan2(battle.m.x - P.x, battle.m.z - P.z);
+    else if (dialog?.n) want = Math.atan2(dialog.n.x - P.x, dialog.n.z - P.z);
+    else if (spd > 0.3) want = Math.atan2(P.vx, P.vz);
+    let dy = ((want - heroYaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+    heroYaw += dy * Math.min(1, frameDt * 12);
+    hero.obj.rotation.y = heroYaw;
+    hero.setTint(P.flash);
+    if (!hero.busy()) {
+      if (heroDead) { /* giữ tư thế ngã */ }
+      else if (spd > 3.3) hero.play('Running_A', { speed: spd / 4.6 });
+      else if (spd > 0.35) hero.play('Walking_A', { speed: 0.6 + spd / 3 });
+      else hero.play('Idle');
+    }
+    hero.update(frameDt);
+    for (const n of npcs) {
+      const near = Math.hypot(P.x - n.x, P.z - n.z) < 5 || dialog?.n === n;
+      const nw = near ? Math.atan2(P.x - n.x, P.z - n.z) : 0;
+      const d2 = ((nw - n.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+      n.yaw += d2 * Math.min(1, frameDt * 4);
+      n.act.obj.rotation.y = n.yaw;
+      n.act.update(frameDt);
+    }
     heroShadow.position.set(hx, gy + 0.04, hz); heroShadow.scale.set(1.5 - bob, 1, (1.5 - bob) * 0.7);
     if (auraPts) {
       const a = auraPts.geometry.attributes.position;
@@ -792,7 +841,7 @@ async function mountInner(el, host) {
       m.sp.mesh.material.color.setScalar(1 + m.flash * 2.2);
       m.shadow.position.set(mx, 0.04, mz);
     }
-    for (const n of npcs) { n.sp.mesh.position.set(n.x, 0, n.z); n.sp.mesh.quaternion.copy(camQ); n.shadow.position.set(n.x, 0.04, n.z); }
+    for (const n of npcs) n.shadow.position.set(n.x, 0.04, n.z);
     if (pet) { const hop = Math.abs(Math.sin(t * 6)) * 0.12; pet.sp.mesh.position.set(pet.x, heightAt(pet.x, pet.z) + hop, pet.z); pet.sp.mesh.quaternion.copy(camQ); pet.shadow.position.set(pet.x, 0.04, pet.z); }
     // vệt chém
     if (slashT > 0) { slashT += 1 / 60; const k2 = Math.min(1, slashT / 0.28); slash.material.opacity = 1 - k2; slash.material.rotation = -0.6 + k2 * 1.4; slash.scale.setScalar(2.2 + k2 * 1.2); if (k2 >= 1) slashT = 0; }
@@ -845,6 +894,7 @@ async function mountInner(el, host) {
     frameAvg += ((dt * 1000) - frameAvg) * 0.03;
     if (frameAvg > 26 && pr > 1 && now > 4000) { pr = Math.max(1, pr - 0.2); renderer.setPixelRatio(pr); resize(); frameAvg = 16; }
     const t = now / 1000;
+    frameDt = dt;
     if (freeze > 0) { freeze -= dt; dt = 0; }
     step(dt, t);
     place(t);
@@ -878,6 +928,7 @@ async function mountInner(el, host) {
   };
   active = { root, destroy };
   root.__info = () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, fps: Math.round(1000 / frameAvg), pr, P: { x: +P.x.toFixed(1), z: +P.z.toFixed(1) } });
+  root.__tp = (x, z) => { P.x = x; P.z = z; }; // gỡ lỗi: dịch chuyển nhanh
   drawSprites(performance.now() / 1000);
   $('.w3d-load').classList.add('done');
   setTimeout(() => $('.w3d-load')?.remove(), 500);
