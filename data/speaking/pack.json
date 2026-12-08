@@ -1,0 +1,245 @@
+{
+  "note": "Gói Nói v1.35: hội thoại mẫu song ngữ + cụm từ hữu ích. Nội dung tự soạn cho IELTS Mỗi Ngày.",
+  "items": [
+    {
+      "id": "sp-p1-home", "part": "Part 1", "level": "B1", "topic": "Home",
+      "q": "Let's talk about where you live.",
+      "bullets": ["Do you live in a house or an apartment?", "What is your favourite room, and why?", "Would you like to move somewhere else in the future?"],
+      "phrases": [
+        { "en": "I live in a small flat on the fourth floor.", "vi": "Tôi sống trong một căn hộ nhỏ ở tầng bốn." },
+        { "en": "It's quite cosy, but a bit noisy at night.", "vi": "Nó khá ấm cúng, nhưng hơi ồn vào ban đêm." },
+        { "en": "My favourite spot has to be…", "vi": "Chỗ tôi thích nhất chắc chắn là…" },
+        { "en": "It gets plenty of natural light.", "vi": "Nó có nhiều ánh sáng tự nhiên." },
+        { "en": "Sooner or later, I'd like to…", "vi": "Sớm hay muộn thì tôi cũng muốn…" }
+      ],
+      "model": [
+        { "who": "Examiner", "en": "Do you live in a house or an apartment?", "vi": "Bạn sống ở nhà riêng hay căn hộ?" },
+        { "who": "Candidate", "en": "I live in a small flat on the fourth floor of an old building. It's quite cosy, but it can be a bit noisy at night because it faces a busy road.", "vi": "Tôi sống trong một căn hộ nhỏ ở tầng bốn của một toà nhà cũ. Nó khá ấm cúng, nhưng ban đêm hơi ồn vì nhìn ra một con đường đông xe." },
+        { "who": "Examiner", "en": "What is your favourite room, and why?", "vi": "Phòng bạn thích nhất là phòng nào, vì sao?" },
+        { "who": "Candidate", "en": "My favourite spot has to be the balcony. It gets plenty of natural light in the morning, so I usually drink my coffee there and plan my day.", "vi": "Chỗ tôi thích nhất chắc chắn là ban công. Buổi sáng ở đó có nhiều ánh sáng tự nhiên, nên tôi thường uống cà phê ở đó và lên kế hoạch cho ngày mới." },
+        { "who": "Examiner", "en": "Would you like to move somewhere else in the future?", "vi": "Sau này bạn có muốn chuyển đi nơi khác không?" },
+        { "who": "Candidate", "en": "Sooner or later, yes. I'd love a place with a small garden, ideally a bit further from the city centre, where it's quieter.", "vi": "Sớm hay muộn thì có. Tôi rất muốn có một chỗ có khu vườn nhỏ, tốt nhất là xa trung tâm hơn một chút, nơi yên tĩnh hơn." }
+      ]
+    },
+    {
+      "id": "sp-p1-study", "part": "Part 1", "level": "B1", "topic": "Work / Study",
+      "q": "Let's talk about your work or studies.",
+      "bullets": ["Do you work or are you a student?", "What do you enjoy most about it?", "Is there anything you would like to change about it?"],
+      "phrases": [
+        { "en": "At the moment, I'm a second-year student majoring in…", "vi": "Hiện tại tôi là sinh viên năm hai chuyên ngành…" },
+        { "en": "What I enjoy most is…", "vi": "Điều tôi thích nhất là…" },
+        { "en": "It's challenging, but rewarding.", "vi": "Nó khó, nhưng đáng công sức." },
+        { "en": "If I could change one thing, it would be…", "vi": "Nếu được thay đổi một điều, đó sẽ là…" },
+        { "en": "to be honest", "vi": "thành thật mà nói" }
+      ],
+      "model": [
+        { "who": "Examiner", "en": "Do you work or are you a student?", "vi": "Bạn đi làm hay đang là sinh viên?" },
+        { "who": "Candidate", "en": "At the moment, I'm a second-year student majoring in accounting at a university in my city.", "vi": "Hiện tại tôi là sinh viên năm hai chuyên ngành kế toán ở một trường đại học trong thành phố." },
+        { "who": "Examiner", "en": "What do you enjoy most about it?", "vi": "Bạn thích điều gì nhất ở việc học này?" },
+        { "who": "Candidate", "en": "What I enjoy most is solving real problems in group projects. It's challenging, but rewarding, especially when our numbers finally add up.", "vi": "Điều tôi thích nhất là giải quyết các vấn đề thực tế trong dự án nhóm. Nó khó, nhưng đáng công sức, nhất là khi các con số của chúng tôi cuối cùng cũng khớp." },
+        { "who": "Examiner", "en": "Is there anything you would like to change about it?", "vi": "Có điều gì bạn muốn thay đổi không?" },
+        { "who": "Candidate", "en": "To be honest, if I could change one thing, it would be the timetable. Some of my classes start at seven, which is far too early for me.", "vi": "Thành thật mà nói, nếu được thay đổi một điều, đó sẽ là thời khoá biểu. Vài lớp của tôi bắt đầu lúc bảy giờ, quá sớm với tôi." }
+      ]
+    },
+    {
+      "id": "sp-p1-weather", "part": "Part 1", "level": "B1", "topic": "Weather",
+      "q": "Let's talk about the weather.",
+      "bullets": ["What is the weather usually like where you live?", "What kind of weather do you like best?", "Does the weather ever change your plans?"],
+      "phrases": [
+        { "en": "It's hot and humid for most of the year.", "vi": "Phần lớn thời gian trong năm trời nóng và ẩm." },
+        { "en": "The rainy season lasts from May to October.", "vi": "Mùa mưa kéo dài từ tháng Năm đến tháng Mười." },
+        { "en": "I'm a big fan of cool, dry days.", "vi": "Tôi rất thích những ngày mát và khô." },
+        { "en": "It puts me in a good mood.", "vi": "Nó làm tôi thấy vui vẻ." },
+        { "en": "We had to call off…", "vi": "Chúng tôi đã phải huỷ…" }
+      ],
+      "model": [
+        { "who": "Examiner", "en": "What is the weather usually like where you live?", "vi": "Thời tiết nơi bạn sống thường thế nào?" },
+        { "who": "Candidate", "en": "It's hot and humid for most of the year. The rainy season lasts from May to October, and we often get short but heavy storms in the afternoon.", "vi": "Phần lớn thời gian trong năm trời nóng và ẩm. Mùa mưa kéo dài từ tháng Năm đến tháng Mười, và buổi chiều thường có những cơn mưa ngắn nhưng rất to." },
+        { "who": "Examiner", "en": "What kind of weather do you like best?", "vi": "Bạn thích kiểu thời tiết nào nhất?" },
+        { "who": "Candidate", "en": "I'm a big fan of cool, dry days, like the ones we get in December. That kind of weather always puts me in a good mood.", "vi": "Tôi rất thích những ngày mát và khô, như những ngày tháng Mười Hai. Kiểu thời tiết đó luôn làm tôi thấy vui vẻ." },
+        { "who": "Examiner", "en": "Does the weather ever change your plans?", "vi": "Thời tiết có bao giờ làm bạn đổi kế hoạch không?" },
+        { "who": "Candidate", "en": "Quite often, actually. Last month we had to call off a picnic because of a sudden storm, so we watched a film at home instead.", "vi": "Thật ra là khá thường xuyên. Tháng trước chúng tôi phải huỷ buổi dã ngoại vì một cơn bão bất ngờ, nên đã ở nhà xem phim." }
+      ]
+    },
+    {
+      "id": "sp-p1-phone", "part": "Part 1", "level": "B2", "topic": "Mobile phones",
+      "q": "Let's talk about mobile phones.",
+      "bullets": ["How much time do you spend on your phone each day?", "What do you mainly use it for?", "Could you live without your phone for a week?"],
+      "phrases": [
+        { "en": "far more than I'd like to admit", "vi": "nhiều hơn tôi muốn thừa nhận" },
+        { "en": "Mostly for messaging and looking things up.", "vi": "Chủ yếu để nhắn tin và tra cứu." },
+        { "en": "It has become a habit rather than a need.", "vi": "Nó đã thành thói quen hơn là nhu cầu." },
+        { "en": "I'd probably struggle at first.", "vi": "Có lẽ ban đầu tôi sẽ chật vật." },
+        { "en": "In the long run, it might do me good.", "vi": "Về lâu dài, điều đó có thể tốt cho tôi." }
+      ],
+      "model": [
+        { "who": "Examiner", "en": "How much time do you spend on your phone each day?", "vi": "Mỗi ngày bạn dùng điện thoại bao lâu?" },
+        { "who": "Candidate", "en": "Far more than I'd like to admit. My screen-time report says about five hours, although a lot of that is music in the background.", "vi": "Nhiều hơn tôi muốn thừa nhận. Báo cáo thời gian sử dụng nói khoảng năm tiếng, dù phần lớn là bật nhạc nền." },
+        { "who": "Examiner", "en": "What do you mainly use it for?", "vi": "Bạn chủ yếu dùng nó để làm gì?" },
+        { "who": "Candidate", "en": "Mostly for messaging and looking things up. I also check the news, but I've noticed that scrolling has become a habit rather than a need.", "vi": "Chủ yếu để nhắn tin và tra cứu. Tôi cũng đọc tin tức, nhưng tôi nhận ra việc lướt điện thoại đã thành thói quen hơn là nhu cầu." },
+        { "who": "Examiner", "en": "Could you live without your phone for a week?", "vi": "Bạn có thể sống thiếu điện thoại một tuần không?" },
+        { "who": "Candidate", "en": "I'd probably struggle at first, mainly because I use it for maps and payments. But in the long run, I think a break might do me good.", "vi": "Có lẽ ban đầu tôi sẽ chật vật, chủ yếu vì tôi dùng nó để xem bản đồ và thanh toán. Nhưng về lâu dài, tôi nghĩ nghỉ một thời gian có thể tốt cho tôi." }
+      ]
+    },
+    {
+      "id": "sp-p1-reading", "part": "Part 1", "level": "B2", "topic": "Reading",
+      "q": "Let's talk about reading.",
+      "bullets": ["Do you enjoy reading?", "Do you prefer paper books or e-books?", "Did you read much when you were a child?"],
+      "phrases": [
+        { "en": "I'm not a huge reader, but…", "vi": "Tôi không phải người đọc nhiều lắm, nhưng…" },
+        { "en": "I tend to read before bed.", "vi": "Tôi hay đọc trước khi ngủ." },
+        { "en": "There's something special about…", "vi": "Có điều gì đó đặc biệt ở…" },
+        { "en": "far more convenient", "vi": "tiện hơn nhiều" },
+        { "en": "Looking back, …", "vi": "Nhìn lại thì…" }
+      ],
+      "model": [
+        { "who": "Examiner", "en": "Do you enjoy reading?", "vi": "Bạn có thích đọc sách không?" },
+        { "who": "Candidate", "en": "I'm not a huge reader, but I do enjoy it. I tend to read for about twenty minutes before bed, usually short novels or travel stories.", "vi": "Tôi không phải người đọc nhiều lắm, nhưng tôi có thích. Tôi hay đọc khoảng hai mươi phút trước khi ngủ, thường là tiểu thuyết ngắn hoặc truyện du lịch." },
+        { "who": "Examiner", "en": "Do you prefer paper books or e-books?", "vi": "Bạn thích sách giấy hay sách điện tử?" },
+        { "who": "Candidate", "en": "There's something special about holding a paper book, but e-books are far more convenient when I travel, so I use both.", "vi": "Cầm một cuốn sách giấy có điều gì đó đặc biệt, nhưng sách điện tử tiện hơn nhiều khi tôi đi xa, nên tôi dùng cả hai." },
+        { "who": "Examiner", "en": "Did you read much when you were a child?", "vi": "Hồi nhỏ bạn có đọc nhiều không?" },
+        { "who": "Candidate", "en": "Looking back, I read a lot more then. My mother took me to the local library every Sunday, and I would borrow as many comics as I could carry.", "vi": "Nhìn lại thì hồi đó tôi đọc nhiều hơn hẳn. Mẹ đưa tôi đến thư viện gần nhà mỗi Chủ nhật, và tôi mượn nhiều truyện tranh nhất có thể mang về." }
+      ]
+    },
+    {
+      "id": "sp-p2-teacher", "part": "Part 2", "level": "B1", "topic": "A person",
+      "q": "Describe a teacher who influenced you.",
+      "bullets": ["who this teacher was", "what subject they taught", "what they did that was special", "and explain how they influenced you"],
+      "phrases": [
+        { "en": "I'd like to talk about…", "vi": "Tôi muốn kể về…" },
+        { "en": "What made her stand out was…", "vi": "Điều khiến cô ấy nổi bật là…" },
+        { "en": "She never made us feel stupid.", "vi": "Cô không bao giờ làm chúng tôi thấy mình ngốc." },
+        { "en": "It completely changed the way I…", "vi": "Nó đã thay đổi hoàn toàn cách tôi…" },
+        { "en": "To this day, …", "vi": "Cho đến tận bây giờ…" }
+      ],
+      "model": [
+        { "who": "Candidate", "en": "I'd like to talk about Ms Lan, who taught me English in my first year of high school.", "vi": "Tôi muốn kể về cô Lan, người dạy tôi tiếng Anh năm lớp mười." },
+        { "who": "Candidate", "en": "Before her class, I was terrified of speaking English because I was afraid of making mistakes in front of my classmates.", "vi": "Trước khi học cô, tôi rất sợ nói tiếng Anh vì sợ mắc lỗi trước mặt các bạn." },
+        { "who": "Candidate", "en": "What made her stand out was the way she handled errors. She never made us feel stupid; instead, she wrote common mistakes on the board without names, and we fixed them together.", "vi": "Điều khiến cô nổi bật là cách cô xử lý lỗi sai. Cô không bao giờ làm chúng tôi thấy mình ngốc; thay vào đó, cô viết các lỗi hay gặp lên bảng mà không ghi tên, và cả lớp cùng sửa." },
+        { "who": "Candidate", "en": "She also started every lesson with a two-minute chat about our weekend, so speaking slowly became normal for us.", "vi": "Cô cũng mở đầu mỗi tiết bằng hai phút trò chuyện về cuối tuần, nên việc nói dần trở thành chuyện bình thường với chúng tôi." },
+        { "who": "Candidate", "en": "It completely changed the way I see mistakes. I now think of them as information, not failure.", "vi": "Điều đó thay đổi hoàn toàn cách tôi nhìn nhận lỗi sai. Giờ tôi coi chúng là thông tin, chứ không phải thất bại." },
+        { "who": "Candidate", "en": "To this day, whenever I feel nervous before speaking, I remember her saying that a wrong sentence is better than a silent one.", "vi": "Cho đến tận bây giờ, mỗi khi hồi hộp trước khi nói, tôi lại nhớ cô từng bảo rằng một câu sai còn hơn là im lặng." }
+      ]
+    },
+    {
+      "id": "sp-p2-trip", "part": "Part 2", "level": "B1", "topic": "A journey",
+      "q": "Describe a short trip you enjoyed.",
+      "bullets": ["where you went", "who you went with", "what you did there", "and explain why you enjoyed it"],
+      "phrases": [
+        { "en": "The trip I have in mind is…", "vi": "Chuyến đi tôi đang nghĩ đến là…" },
+        { "en": "We set off early in the morning.", "vi": "Chúng tôi khởi hành từ sáng sớm." },
+        { "en": "It was nothing fancy, but…", "vi": "Nó không có gì cầu kỳ, nhưng…" },
+        { "en": "The highlight of the day was…", "vi": "Điểm nhấn của ngày hôm đó là…" },
+        { "en": "What I loved most was…", "vi": "Điều tôi thích nhất là…" }
+      ],
+      "model": [
+        { "who": "Candidate", "en": "The trip I have in mind is a weekend visit to a fishing village about three hours from my city.", "vi": "Chuyến đi tôi đang nghĩ đến là một lần đi cuối tuần tới một làng chài cách thành phố tôi khoảng ba tiếng." },
+        { "who": "Candidate", "en": "I went with two close friends from university, and we set off early on a Saturday morning by bus.", "vi": "Tôi đi cùng hai người bạn thân thời đại học, và chúng tôi khởi hành bằng xe buýt vào sáng sớm thứ Bảy." },
+        { "who": "Candidate", "en": "It was nothing fancy. We stayed in a family guesthouse, rented bicycles, and rode along the coast road.", "vi": "Chuyến đi không có gì cầu kỳ. Chúng tôi ở một nhà nghỉ gia đình, thuê xe đạp và đạp dọc con đường ven biển." },
+        { "who": "Candidate", "en": "The highlight of the day was watching the boats come back at sunset. The fishermen were sorting their catch right on the sand, and one of them let us try some grilled squid.", "vi": "Điểm nhấn của ngày là ngắm thuyền trở về lúc hoàng hôn. Ngư dân phân loại cá ngay trên bãi cát, và một người còn cho chúng tôi nếm mực nướng." },
+        { "who": "Candidate", "en": "What I loved most was how slow everything felt. Nobody was checking their phone, and we talked for hours.", "vi": "Điều tôi thích nhất là mọi thứ trôi chậm rãi. Không ai cắm mặt vào điện thoại, và chúng tôi trò chuyện hàng giờ." },
+        { "who": "Candidate", "en": "It reminded me that a good trip doesn't need to be long or expensive.", "vi": "Nó nhắc tôi rằng một chuyến đi hay không cần phải dài hay tốn kém." }
+      ]
+    },
+    {
+      "id": "sp-p2-skill", "part": "Part 2", "level": "B2", "topic": "A skill",
+      "q": "Describe a skill you learned that took a long time.",
+      "bullets": ["what the skill was", "when and how you learned it", "what difficulties you had", "and explain how you feel about it now"],
+      "phrases": [
+        { "en": "It took me far longer than I expected.", "vi": "Nó tốn thời gian hơn tôi nghĩ nhiều." },
+        { "en": "I almost gave up several times.", "vi": "Tôi suýt bỏ cuộc vài lần." },
+        { "en": "Things finally clicked when…", "vi": "Mọi thứ cuối cùng cũng 'thông' khi…" },
+        { "en": "little by little", "vi": "từng chút một" },
+        { "en": "I'm genuinely proud of…", "vi": "Tôi thật sự tự hào về…" }
+      ],
+      "model": [
+        { "who": "Candidate", "en": "I'd like to describe learning to swim, which, embarrassingly, I only did in my early twenties.", "vi": "Tôi muốn kể về việc học bơi, điều mà khá ngại là tôi chỉ học khi đã ngoài hai mươi." },
+        { "who": "Candidate", "en": "I signed up for evening lessons at a public pool near my office, twice a week after work.", "vi": "Tôi đăng ký các buổi học tối ở một hồ bơi công cộng gần chỗ làm, mỗi tuần hai buổi sau giờ làm." },
+        { "who": "Candidate", "en": "It took me far longer than I expected. The main difficulty was fear: I couldn't put my face in the water without panicking, so I almost gave up several times.", "vi": "Nó tốn thời gian hơn tôi nghĩ nhiều. Khó khăn chính là nỗi sợ: tôi không thể úp mặt xuống nước mà không hoảng, nên tôi suýt bỏ cuộc vài lần." },
+        { "who": "Candidate", "en": "My instructor made me practise breathing out slowly, little by little, for almost a month before we even worked on arm movements.", "vi": "Thầy dạy bắt tôi tập thở ra chậm, từng chút một, gần một tháng trời trước khi chúng tôi tập đến động tác tay." },
+        { "who": "Candidate", "en": "Things finally clicked when I realised I could float if I just relaxed. After that, progress was surprisingly quick.", "vi": "Mọi thứ cuối cùng cũng 'thông' khi tôi nhận ra mình có thể nổi nếu chỉ cần thả lỏng. Sau đó, tôi tiến bộ nhanh đến bất ngờ." },
+        { "who": "Candidate", "en": "Now I swim every weekend, and I'm genuinely proud of it, not because I'm fast, but because I faced something that had scared me since childhood.", "vi": "Giờ tôi bơi mỗi cuối tuần, và tôi thật sự tự hào, không phải vì bơi nhanh, mà vì tôi đã đối mặt với điều làm mình sợ từ nhỏ." }
+      ]
+    },
+    {
+      "id": "sp-p2-place", "part": "Part 2", "level": "B2", "topic": "A place",
+      "q": "Describe a quiet place where you like to spend time.",
+      "bullets": ["where it is", "how often you go there", "what you do there", "and explain why you like it"],
+      "phrases": [
+        { "en": "It's tucked away behind…", "vi": "Nó nằm khuất sau…" },
+        { "en": "It's the kind of place where…", "vi": "Đó là kiểu nơi mà…" },
+        { "en": "I try to go at least once a week.", "vi": "Tôi cố đi ít nhất mỗi tuần một lần." },
+        { "en": "It helps me clear my head.", "vi": "Nó giúp tôi đầu óc thông thoáng." },
+        { "en": "a welcome escape from…", "vi": "một lối thoát dễ chịu khỏi…" }
+      ],
+      "model": [
+        { "who": "Candidate", "en": "The place I'd like to describe is a small café tucked away behind a bookshop in the old quarter of my city.", "vi": "Nơi tôi muốn kể là một quán cà phê nhỏ nằm khuất sau một hiệu sách ở khu phố cổ thành phố tôi." },
+        { "who": "Candidate", "en": "You have to walk through the bookshop to reach it, so hardly any tourists know it exists.", "vi": "Bạn phải đi xuyên qua hiệu sách mới tới được, nên hầu như khách du lịch không biết nó tồn tại." },
+        { "who": "Candidate", "en": "I try to go at least once a week, usually on Sunday afternoons when I need to plan the week ahead.", "vi": "Tôi cố đi ít nhất mỗi tuần một lần, thường vào chiều Chủ nhật khi cần lên kế hoạch cho tuần tới." },
+        { "who": "Candidate", "en": "It's the kind of place where people speak in whispers. There's no music, just the sound of pages turning and the coffee machine now and then.", "vi": "Đó là kiểu nơi mọi người nói thì thầm. Không có nhạc, chỉ có tiếng lật trang sách và thỉnh thoảng tiếng máy pha cà phê." },
+        { "who": "Candidate", "en": "I usually write in my journal or review vocabulary there, because I can focus much better than at home.", "vi": "Tôi thường viết nhật ký hoặc ôn từ vựng ở đó, vì tôi tập trung tốt hơn ở nhà nhiều." },
+        { "who": "Candidate", "en": "I like it because it helps me clear my head. After a busy week, it's a welcome escape from traffic, notifications and noise.", "vi": "Tôi thích nó vì nó giúp đầu óc tôi thông thoáng. Sau một tuần bận rộn, đó là lối thoát dễ chịu khỏi xe cộ, thông báo và tiếng ồn." }
+      ]
+    },
+    {
+      "id": "sp-p3-education", "part": "Part 3", "level": "B2", "topic": "Education",
+      "q": "Let's discuss teachers and learning.",
+      "bullets": ["What makes a good teacher?", "Will online lessons replace classroom teaching?", "Should schools focus more on practical skills?"],
+      "phrases": [
+        { "en": "In my view, the key quality is…", "vi": "Theo tôi, phẩm chất then chốt là…" },
+        { "en": "It depends on the age of the learners.", "vi": "Còn tuỳ vào độ tuổi người học." },
+        { "en": "I doubt that will happen entirely.", "vi": "Tôi nghi là điều đó sẽ không xảy ra hoàn toàn." },
+        { "en": "On the one hand… on the other hand…", "vi": "Một mặt… mặt khác…" },
+        { "en": "a good balance between… and…", "vi": "sự cân bằng hợp lý giữa… và…" }
+      ],
+      "model": [
+        { "who": "Examiner", "en": "What makes a good teacher?", "vi": "Thế nào là một giáo viên giỏi?" },
+        { "who": "Candidate", "en": "In my view, the key quality is patience. Knowledge matters, of course, but a teacher who can explain the same idea in three different ways will reach far more students.", "vi": "Theo tôi, phẩm chất then chốt là sự kiên nhẫn. Kiến thức tất nhiên quan trọng, nhưng người thầy biết giải thích một ý theo ba cách khác nhau sẽ tiếp cận được nhiều học sinh hơn hẳn." },
+        { "who": "Examiner", "en": "Will online lessons replace classroom teaching?", "vi": "Học trực tuyến có thay thế lớp học truyền thống không?" },
+        { "who": "Candidate", "en": "I doubt that will happen entirely. Online lessons are flexible and cheap, which suits adults with jobs. However, it depends on the age of the learners: young children need a teacher in the room to keep them focused and to learn social skills.", "vi": "Tôi nghi là điều đó sẽ không xảy ra hoàn toàn. Học trực tuyến linh hoạt và rẻ, hợp với người đi làm. Tuy nhiên, còn tuỳ độ tuổi người học: trẻ nhỏ cần giáo viên trong lớp để giữ tập trung và học kỹ năng xã hội." },
+        { "who": "Examiner", "en": "Should schools focus more on practical skills?", "vi": "Trường học có nên chú trọng kỹ năng thực tế hơn không?" },
+        { "who": "Candidate", "en": "On the one hand, things like managing money or cooking are clearly useful. On the other hand, academic subjects train us to think. So I'd argue for a good balance between the two, rather than replacing one with the other.", "vi": "Một mặt, những thứ như quản lý tiền hay nấu ăn rõ ràng là hữu ích. Mặt khác, các môn học thuật rèn cho ta cách tư duy. Vì vậy tôi ủng hộ sự cân bằng hợp lý giữa hai bên, thay vì bỏ cái này lấy cái kia." }
+      ]
+    },
+    {
+      "id": "sp-p3-city", "part": "Part 3", "level": "B2", "topic": "Cities",
+      "q": "Let's discuss life in cities.",
+      "bullets": ["Why do so many young people move to big cities?", "What problems does this cause?", "How could life in the countryside be made more attractive?"],
+      "phrases": [
+        { "en": "The main driving force is…", "vi": "Động lực chính là…" },
+        { "en": "This puts pressure on…", "vi": "Điều này tạo áp lực lên…" },
+        { "en": "A knock-on effect is that…", "vi": "Một hệ quả dây chuyền là…" },
+        { "en": "One realistic solution would be…", "vi": "Một giải pháp thực tế sẽ là…" },
+        { "en": "That said, …", "vi": "Dù vậy thì…" }
+      ],
+      "model": [
+        { "who": "Examiner", "en": "Why do so many young people move to big cities?", "vi": "Vì sao nhiều người trẻ chuyển lên thành phố lớn?" },
+        { "who": "Candidate", "en": "The main driving force is jobs. Most well-paid positions, universities and training centres are concentrated in cities, so young people feel they have little choice.", "vi": "Động lực chính là việc làm. Phần lớn công việc lương cao, trường đại học và trung tâm đào tạo tập trung ở thành phố, nên người trẻ cảm thấy mình không có nhiều lựa chọn." },
+        { "who": "Examiner", "en": "What problems does this cause?", "vi": "Điều này gây ra những vấn đề gì?" },
+        { "who": "Candidate", "en": "It puts pressure on housing and transport, so rents rise and traffic gets worse. A knock-on effect is that villages are left with mostly elderly residents, and local schools may even close.", "vi": "Nó tạo áp lực lên nhà ở và giao thông, nên tiền thuê tăng và kẹt xe tệ hơn. Một hệ quả dây chuyền là các làng quê chỉ còn chủ yếu người già, và trường học địa phương thậm chí có thể phải đóng cửa." },
+        { "who": "Examiner", "en": "How could life in the countryside be made more attractive?", "vi": "Làm sao để cuộc sống ở nông thôn hấp dẫn hơn?" },
+        { "who": "Candidate", "en": "One realistic solution would be fast, reliable internet, which allows people to work remotely for city companies. That said, good healthcare and transport links matter just as much, otherwise families won't stay.", "vi": "Một giải pháp thực tế là internet nhanh và ổn định, giúp mọi người làm việc từ xa cho công ty ở thành phố. Dù vậy, y tế tốt và giao thông thuận tiện cũng quan trọng không kém, nếu không các gia đình sẽ không ở lại." }
+      ]
+    },
+    {
+      "id": "sp-p3-tech", "part": "Part 3", "level": "B2", "topic": "Technology",
+      "q": "Let's discuss technology and communication.",
+      "bullets": ["Has technology made people more or less sociable?", "Should children's screen time be limited?", "What technology will change daily life most in the future?"],
+      "phrases": [
+        { "en": "It's a double-edged sword.", "vi": "Nó là con dao hai lưỡi." },
+        { "en": "There's a strong case for…", "vi": "Có lý lẽ thuyết phục để…" },
+        { "en": "Parents should set clear limits.", "vi": "Cha mẹ nên đặt giới hạn rõ ràng." },
+        { "en": "It's hard to predict, but I'd guess…", "vi": "Khó dự đoán, nhưng tôi đoán là…" },
+        { "en": "for better or worse", "vi": "dù tốt hay xấu" }
+      ],
+      "model": [
+        { "who": "Examiner", "en": "Has technology made people more or less sociable?", "vi": "Công nghệ làm con người hoà đồng hơn hay kém hơn?" },
+        { "who": "Candidate", "en": "It's a double-edged sword. We can keep in touch with friends abroad every day, which was impossible before. Yet at family meals, you often see everyone looking at their own screen.", "vi": "Nó là con dao hai lưỡi. Ta có thể liên lạc với bạn ở nước ngoài mỗi ngày, điều trước đây không thể. Nhưng trong bữa cơm gia đình, ta thường thấy ai cũng nhìn màn hình của riêng mình." },
+        { "who": "Examiner", "en": "Should children's screen time be limited?", "vi": "Có nên giới hạn thời gian dùng màn hình của trẻ không?" },
+        { "who": "Candidate", "en": "I think there's a strong case for it, especially for young children who need to play outside and develop their attention span. Parents should set clear limits, but also lead by example.", "vi": "Tôi nghĩ có lý lẽ thuyết phục để làm vậy, nhất là với trẻ nhỏ cần chơi ngoài trời và phát triển khả năng tập trung. Cha mẹ nên đặt giới hạn rõ ràng, nhưng cũng phải làm gương." },
+        { "who": "Examiner", "en": "What technology will change daily life most in the future?", "vi": "Công nghệ nào sẽ thay đổi cuộc sống hằng ngày nhiều nhất trong tương lai?" },
+        { "who": "Candidate", "en": "It's hard to predict, but I'd guess AI assistants. For better or worse, they may soon handle routine tasks like booking appointments or translating conversations in real time.", "vi": "Khó dự đoán, nhưng tôi đoán là trợ lý AI. Dù tốt hay xấu, chúng có thể sớm xử lý các việc thường ngày như đặt lịch hẹn hay dịch hội thoại ngay lập tức." }
+      ]
+    }
+  ]
+}

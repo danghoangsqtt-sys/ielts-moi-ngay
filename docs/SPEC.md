@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.34.0 (service worker `ielts-v46`, gói hình `ielts-assets-v2`)
+Phiên bản đặc tả: 1.0 · cập nhật 09/12/2026 · ứng với app v1.35.0 (service worker `ielts-v47`, gói hình `ielts-assets-v2`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -172,6 +172,12 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Dạng câu: chọn đáp án, trả lời ngắn / điền phiếu (nhận cách viết khác trong `accept`) và **chép chính tả** (`dict`, 2 câu mỗi bài): nút "▶ Nghe câu" đọc riêng câu đó, chấm đúng khi khớp sau khi bỏ dấu câu và hoa thường. Câu chép luôn là câu có thật trong lời bài.
 - Hiện sẵn ở Luyện tập › Nghe theo trình độ; "Bước tiếp theo" gợi ý bài nghe chưa làm đầu tiên; nhiệm vụ "Nghe 1 bài" luôn mở được. Lưu tiến độ và thưởng giống Gói Đọc (4.17).
 
+### 4.20 Gói Nói (v1.35)
+- Luyện tập › Nói có thẻ **📘 Gói mẫu**: 12 chủ đề tự soạn (`data/speaking/pack.json`): 5 Part 1, 4 Part 2, 3 Part 3, mức B1–B2.
+- Mỗi chủ đề có câu hỏi (Part 2 kèm gợi ý cue card), 5 cụm từ song ngữ (chạm 🔊 để nghe; cụm đã dùng chuyển xanh khi bật Chuyển chữ) và hội thoại mẫu song ngữ Giám khảo / Thí sinh, nghe được bằng 2 giọng (`speakDialog`).
+- Bài mẫu đóng sẵn, ghi chú "nên tự nói trước"; tự mở sau khi nói xong. Ghi âm, chuẩn bị 1 phút Part 2, thời gian tối thiểu (30 / 60 giây) và EXP Nói dùng chung đường cũ: chỉ cộng khi nói đủ thời gian.
+- Nói đủ thời gian thì chủ đề được ✓, lưu ở meta `spkpack` (`{ id: { sec, date } }`, giữ số giây dài nhất). Nút ↻ chuyển sang chủ đề kế trong gói.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |
@@ -181,6 +187,7 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 | `seenCorrect` | bản đồ `id câu/bài → YYYY-MM-DD` đã làm đúng, tránh lặp trong 14 ngày |
 | `writings`, `speakings` | danh sách bài viết (kèm bảng tự chấm 4 tiêu chí; bài Viết từng bước có `build`) và bản ghi luyện nói cục bộ |
 | `wbuild` | nháp Viết từng bước theo đề: `{ id: { step, parts[] } }`, xoá khi nộp |
+| `spkpack` | chủ đề Gói Nói đã nói đủ thời gian: `{ id: { sec, date } }` |
 | `weekPlan`, `reports` | kế hoạch tuần từ Claude (`week`, `weekEnd`, `focus[]`, `quests[]`) và lịch sử báo cáo tuần (tối đa 26 tuần) |
 | `rpg` | tiến độ phiêu lưu, đọc/ghi qua `js/rpg-store.js` (giữ nguyên các trường cũ của Thế giới 2D: `zone`, `heroCls`, `orbs`, `pets`, `seen`, `activePet`, `npcQuests`, `chests`, `defeated`) |
 | `log` | theo ngày: reviews, games, grammar, linked, listening, reading, pron, ipa, speak, words, tfbest, boss, bossPerfect, mock, allq, frozen |

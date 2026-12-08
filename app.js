@@ -1951,13 +1951,34 @@ async function loadSpeakBank() {
   }
   return speakBank;
 }
+let speakPack = null;
+async function loadSpeakPack() { // Gói Nói (v1.35): hội thoại mẫu song ngữ + cụm từ
+  if (!speakPack) { try { speakPack = ((await (await fetch('./data/speaking/pack.json')).json()).items || []).map((x) => ({ ...x, pack: true })); } catch { speakPack = []; } }
+  return speakPack;
+}
 let spk2 = null;
 async function viewSpeak(el) {
   const bank = await loadSpeakBank();
   const cards = (await all('cards')).filter((c) => c.type !== 'grammar' && c.seen);
   const partKey = state.spkPart || 'part2';
-  const list = bank[partKey]?.length ? bank[partKey] : bank.part1;
-  if (!spk2 || spk2.partKey !== partKey) {
+  const spPack = await loadSpeakPack();
+  const packDone = (await getMeta('spkpack', {})) || {};
+  const tabBtns = [['part1', 'Part 1'], ['part2', 'Part 2 (1+2 phút)'], ['part3', 'Part 3'], ['pack', '📘 Gói mẫu']].map(([k, lb]) => `<button class="chip ${partKey === k ? 'on' : ''}" data-sp="${k}">${lb}</button>`).join('');
+  const bindTabs = () => el.querySelectorAll('[data-sp]').forEach((b) => b.onclick = () => { clearInterval(spk2?.timer); clearInterval(spk2?.prepTimer); state.spkPart = b.dataset.sp; state.spkPackId = null; spk2 = null; viewSpeak(el); });
+  if (partKey === 'pack' && !state.spkPackId) { // danh sách Gói Nói
+    clearInterval(spk2?.timer); clearInterval(spk2?.prepTimer); spk2 = null;
+    const n = spPack.filter((x) => packDone[x.id]).length;
+    el.innerHTML = `<div class="chips" style="margin-top:-4px">${tabBtns}</div>
+    <div class="callout blue"><div class="ci">📘</div><div class="grow small"><b>Gói Nói</b>: ${spPack.length} chủ đề có hội thoại mẫu song ngữ và cụm từ hay. Học cụm từ, tự nói trước, rồi mở bài mẫu để so sánh. Đã nói đủ thời gian: <b>${n}/${spPack.length}</b>.</div></div>
+    ${['Part 1', 'Part 2', 'Part 3'].map((pt) => { const xs = spPack.filter((x) => x.part === pt); return xs.length ? `<div class="section">${pt}</div><div class="list">${xs.map((x) => `<button class="item row" data-spp="${esc(x.id)}" style="width:100%;text-align:left"><span class="grow"><b>${esc(x.topic)}</b><br><span class="small muted">${esc(x.q)}</span></span><span class="tag">${esc(x.level)}</span>${packDone[x.id] ? '<span class="tag green">✓</span>' : ''}</button>`).join('')}</div>` : ''; }).join('')}`;
+    bindTabs();
+    el.querySelectorAll('[data-spp]').forEach((b) => b.onclick = () => { state.spkPackId = b.dataset.spp; spk2 = null; viewSpeak(el); });
+    return;
+  }
+  const packItem = partKey === 'pack' ? spPack.find((x) => x.id === state.spkPackId) : null;
+  if (partKey === 'pack' && !packItem) { state.spkPackId = null; return viewSpeak(el); }
+  const list = packItem ? [packItem] : bank[partKey]?.length ? bank[partKey] : bank.part1;
+  if (!spk2 || spk2.partKey !== partKey || (packItem && spk2.item.id !== packItem.id)) {
     clearInterval(spk2?.timer); clearInterval(spk2?.prepTimer);
     const item = list[Math.floor(Math.random() * list.length)];
     spk2 = { partKey, item, words: weightedPick(cards, 3), text: '', sec: 0, prepLeft: 60, prepping: false, busy: false, audio: null, audioData: '', done: false, mode: 'rec' };
@@ -1968,15 +1989,19 @@ async function viewSpeak(el) {
   const goalSec = isP2 ? 120 : 45;
   const used = spk2.words.filter((c) => findTerm(spk2.text, c.front));
   const savedList = ((await getMeta('speakings', [])) || []).slice(-6).reverse();
-  const tabBtns = [['part1', 'Part 1'], ['part2', 'Part 2 (1+2 phút)'], ['part3', 'Part 3']].map(([k, lb]) => `<button class="chip ${partKey === k ? 'on' : ''}" data-sp="${k}">${lb}</button>`).join('');
+  const packHTML = it.pack ? `<div class="card"><div class="small" style="margin-bottom:6px"><b>🧩 Cụm từ nên dùng</b> <span class="muted">(chạm 🔊 để nghe)</span></div><div class="list">${it.phrases.map((ph) => `<div class="row small" style="gap:6px;align-items:flex-start">${spk(ph.en)}<span class="grow"><span class="tag ${findTerm(spk2.text, ph.en.replace(/[….]+$/, '')) ? 'green' : ''}" style="white-space:normal">${esc(ph.en)}</span><br><span class="muted">${esc(ph.vi)}</span></span></div>`).join('')}</div></div>
+    <details class="toggle card" id="spModel" ${spk2.done ? 'open' : ''}><summary class="small"><b>📘 Hội thoại mẫu song ngữ</b> <span class="muted">${spk2.done ? '' : '(nên tự nói trước rồi mới mở)'}</span></summary>
+      <button class="btn small" id="spModelPlay" style="margin:8px 0">▶ Nghe bài mẫu</button>
+      <div class="passage">${it.model.map((m) => `<p><b class="who">${m.who === 'Examiner' ? 'Giám khảo' : 'Thí sinh'}:</b> ${esc(m.en)}<br><span class="small muted">${esc(m.vi)}</span></p>`).join('')}</div></details>` : '';
   el.innerHTML = `<div class="chips" style="margin-top:-4px">${tabBtns}</div>
-  <div class="card"><div class="row small muted"><span class="tag ${isP2 ? 'purple' : it.part === 'Part 3' ? 'yellow' : 'blue'}">${esc(it.part)}${it.topic ? ' · ' + esc(it.topic) : ''}</span><span class="grow"></span><button class="icon-btn" id="newq" title="Câu khác">↻</button></div>
+  <div class="card"><div class="row small muted"><span class="tag ${isP2 ? 'purple' : it.part === 'Part 3' ? 'yellow' : 'blue'}">${esc(it.part)}${it.topic ? ' · ' + esc(it.topic) : ''}</span><span class="grow"></span>${it.pack ? '<button class="btn small" id="spBack" style="min-height:28px;padding:2px 10px">← Gói mẫu</button>' : ''}<button class="icon-btn" id="newq" title="Câu khác">↻</button></div>
     <div style="font-size:1.06rem;font-weight:600;margin:6px 0">${esc(it.q)} ${spk(it.q)}</div>
     ${it.bullets?.length ? `<ul class="small" style="margin:6px 0 8px 18px;padding:0">${it.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
     ${spk2.words.length ? `<div class="small muted">Cố dùng: ${spk2.words.map((c) => `<span class="tag ${used.includes(c) ? 'green' : ''}">${esc(c.front)}</span>`).join(' ')}</div>` : ''}
     ${it.tips?.length ? `<details class="toggle" style="margin-top:8px"><summary class="small muted">💡 Gợi ý triển khai</summary><ul class="small muted" style="margin:6px 0 0 18px;padding:0">${it.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></details>` : ''}</div>
   ${isP2 ? `<div class="card center" style="padding:10px 14px"><div class="row" style="justify-content:space-between"><span class="small"><b>⏱️ Chuẩn bị Part 2 (1 phút)</b></span><span class="tag ${spk2.prepping ? 'yellow' : spk2.prepLeft === 0 ? 'green' : ''}" id="prepClock">${Math.floor(spk2.prepLeft / 60)}:${pad(spk2.prepLeft % 60)}</span></div>
     <div class="row" style="margin-top:8px"><button class="btn grow small" id="prepBtn" ${spk2.busy ? 'disabled' : ''}>${spk2.prepping ? '⏹ Dừng chuẩn bị' : '▶ Bắt đầu 1 phút chuẩn bị'}</button><button class="btn small" id="prepReset" ${spk2.busy ? 'disabled' : ''}>Đặt lại</button></div></div>` : ''}
+  ${packHTML}
   <div class="center" style="margin:12px 0"><div class="big" id="clock">${Math.floor(spk2.sec / 60)}:${pad(spk2.sec % 60)}</div><div class="muted small">tối thiểu ${minSec} giây · mục tiêu ${goalSec} giây${isP2 ? ' (báo âm ở 2:00)' : ''}</div></div>
   <div class="row" style="margin-bottom:8px">
     <button class="btn primary grow" id="rec">${spk2.busy ? '⏹ Dừng & lưu' : '🎙️ Ghi âm để nghe lại'}</button>
@@ -1989,8 +2014,14 @@ async function viewSpeak(el) {
   ${savedList.length ? `<details class="toggle" style="margin-top:12px"><summary>🎧 Bản ghi đã lưu (${savedList.length})</summary><div class="list" style="margin-top:6px">${savedList.map((s) => `<div class="item"><div class="row small"><span class="tag">${esc(s.part)}</span><span class="muted grow">${esc(s.date)} · ${s.sec}s</span><button class="btn danger small" style="min-height:28px;padding:2px 8px" data-delspk="${esc(s.id)}">Xoá</button></div><div class="small" style="margin:4px 0">${esc(s.prompt)}</div>${s.audioData ? `<audio controls src="${s.audioData}" style="width:100%"></audio>` : '<div class="muted small">(Chỉ lưu thời lượng/văn bản)</div>'}</div>`).join('')}</div></details>` : ''}
   <p class="muted small">Bản ghi chỉ lưu cục bộ trên máy này, không gửi ra ngoài. ${SR_NOTE}</p>`;
 
-  el.querySelectorAll('[data-sp]').forEach((b) => b.onclick = () => { state.spkPart = b.dataset.sp; spk2 = null; viewSpeak(el); });
-  const newQ = () => { clearInterval(spk2?.timer); clearInterval(spk2?.prepTimer); spk2 = null; viewSpeak(el); };
+  bindTabs();
+  const newQ = () => {
+    clearInterval(spk2?.timer); clearInterval(spk2?.prepTimer); spk2 = null;
+    if (it.pack) { const k = spPack.findIndex((x) => x.id === it.id); state.spkPackId = spPack[(k + 1) % spPack.length].id; }
+    viewSpeak(el);
+  };
+  $('#spBack') && ($('#spBack').onclick = () => { clearInterval(spk2?.timer); clearInterval(spk2?.prepTimer); spk2 = null; state.spkPackId = null; viewSpeak(el); });
+  $('#spModelPlay') && ($('#spModelPlay').onclick = () => speakDialog(it.model.map((m) => ({ who: m.who, text: m.en, g: m.who === 'Examiner' ? 'm' : 'f' }))));
   $('#newq').onclick = newQ; $('#newq2') && ($('#newq2').onclick = newQ);
   $('#prepReset') && ($('#prepReset').onclick = () => { clearInterval(spk2.prepTimer); spk2.prepping = false; spk2.prepLeft = 60; viewSpeak(el); });
   $('#prepBtn') && ($('#prepBtn').onclick = () => {
@@ -2013,7 +2044,10 @@ async function viewSpeak(el) {
     await updateMeta('speakings', (arr) => [...(arr || []), { id, at: Date.now(), date: dstr(), part: it.part, topic: it.topic || '', prompt: it.q, sec: spk2.sec, text: spk2.text, audioData: spk2.audioData }].slice(-12), []);
     const words = wordsOf(spk2.text).length;
     const ok = spk2.sec >= minSec && (spk2.mode !== 'sr' || words >= SPEAK_MIN_WORDS);
-    if (ok) { await bump('speak'); await award('spe', Math.min(40, Math.round(spk2.sec / 3)), `Luyện nói ${it.part}`); }
+    if (ok) {
+      await bump('speak'); await award('spe', Math.min(40, Math.round(spk2.sec / 3)), `Luyện nói ${it.part}`);
+      if (it.pack) await updateMeta('spkpack', (m) => ({ ...(m || {}), [it.id]: { sec: Math.max(spk2.sec, m?.[it.id]?.sec || 0), date: dstr() } }), {});
+    }
     else toast(spk2.sec < minSec ? `Cố nói ít nhất ${minSec} giây để tính EXP Nói` : `Máy mới nghe được ${words} từ (cần ≥ ${SPEAK_MIN_WORDS} từ)`, 3200);
     viewSpeak(el);
   };
