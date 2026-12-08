@@ -77,6 +77,12 @@ class CDP {
     });
   }
   on(fn) { this.listeners.push(fn); }
+  // Tải lại rồi chờ trang mới tải xong (tránh chạy kiểm tra trong trang cũ đang bị huỷ)
+  async reload() {
+    const loaded = new Promise((res) => { const fn = (m) => { if (m === 'Page.loadEventFired') { this.listeners = this.listeners.filter((f) => f !== fn); res(); } }; this.listeners.push(fn); });
+    await this.send('Page.reload', { ignoreCache: true });
+    await Promise.race([loaded, new Promise((r) => setTimeout(r, 8000))]);
+  }
   async eval(expression) {
     const r = await this.send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
     if (r.exceptionDetails) throw new Error(r.exceptionDetails.text + ': ' + (r.exceptionDetails.exception?.description || ''));
@@ -106,7 +112,7 @@ try {
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
 
   const idbMeta = () => cdp.eval(`(async () => {
-    const d = await new Promise((res, rej) => { const r = indexedDB.open('ielts-app', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+    const d = await (async () => { for (let i = 0; i < 40; i++) { if ((await indexedDB.databases()).some((x) => x.name === 'ielts-app')) { const d = await new Promise((res, rej) => { const r = indexedDB.open('ielts-app'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); if (d.objectStoreNames.contains('meta')) return d; d.close(); } await new Promise((r) => setTimeout(r, 150)); } throw new Error('App chưa tạo IndexedDB'); })(); // chờ app tạo bảng, không tự tạo DB rỗng
     const meta = await new Promise((res) => { const q = d.transaction('meta').objectStore('meta').getAll(); q.onsuccess = () => res(q.result); });
     const cards = await new Promise((res) => { const q = d.transaction('cards').objectStore('cards').getAll(); q.onsuccess = () => res(q.result); });
     return { meta: Object.fromEntries(meta.map(m => [m.id, m.value])), cardsCount: cards.length };
@@ -114,7 +120,7 @@ try {
 
   const idbSetMeta = (patch) => cdp.eval(`(async () => {
     const patch = ${JSON.stringify(patch)};
-    const d = await new Promise((res, rej) => { const r = indexedDB.open('ielts-app', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+    const d = await (async () => { for (let i = 0; i < 40; i++) { if ((await indexedDB.databases()).some((x) => x.name === 'ielts-app')) { const d = await new Promise((res, rej) => { const r = indexedDB.open('ielts-app'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); if (d.objectStoreNames.contains('meta')) return d; d.close(); } await new Promise((r) => setTimeout(r, 150)); } throw new Error('App chưa tạo IndexedDB'); })(); // chờ app tạo bảng, không tự tạo DB rỗng
     await new Promise((res, rej) => {
       const t = d.transaction('meta', 'readwrite'); const st = t.objectStore('meta');
       for (const [id, value] of Object.entries(patch)) st.put({ id, value });
@@ -204,7 +210,7 @@ try {
     discipline: { enabledFrom: dM10, lastChecked: dM5, slots: {}, questsByDay: {}, absentStreak: 0, pendingTest: null, history: [] },
     rankSys: 3,
   });
-  await cdp.send('Page.reload', { ignoreCache: true });
+  await cdp.reload();
   await sleep(1500);
   const stDemote = await idbMeta();
   assert(stDemote.meta.rank.tier === 1 && stDemote.meta.rank.st.voc === 57, 'Tụt bậc không khớp (tier=' + stDemote.meta.rank.tier + ', st=' + stDemote.meta.rank.st.voc + ')');
@@ -232,7 +238,7 @@ try {
 
   // Thi thử tổng hợp (Mock test) để kiểm tra điền từ + lưu seenCorrect + thi lại không lặp câu đúng
   await idbSetMeta({ discipline: { enabledFrom: dM10, lastChecked: await relDay(-1), slots: {}, questsByDay: {}, absentStreak: 0, pendingTest: null, history: [] }, seenCorrect: {} });
-  await cdp.send('Page.reload', { ignoreCache: true });
+  await cdp.reload();
   await sleep(1200);
   await cdp.eval(`document.querySelector('[data-tab="today"]')?.click()`);
   await sleep(500);
@@ -375,7 +381,7 @@ try {
 
   // 11. Giả lập dữ liệu cũ v1.3 (không có schemaVersion, không có remindTimes, không có rank, không có seenCorrect) -> migrate() nâng cấp an toàn
   await cdp.eval(`(async () => {
-    const d = await new Promise((res, rej) => { const r = indexedDB.open('ielts-app', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+    const d = await (async () => { for (let i = 0; i < 40; i++) { if ((await indexedDB.databases()).some((x) => x.name === 'ielts-app')) { const d = await new Promise((res, rej) => { const r = indexedDB.open('ielts-app'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); if (d.objectStoreNames.contains('meta')) return d; d.close(); } await new Promise((r) => setTimeout(r, 150)); } throw new Error('App chưa tạo IndexedDB'); })(); // chờ app tạo bảng, không tự tạo DB rỗng
     await new Promise((res, rej) => {
       const t = d.transaction('meta', 'readwrite'); const st = t.objectStore('meta');
       st.clear();
@@ -385,7 +391,7 @@ try {
       t.oncomplete = res; t.onerror = () => rej(t.error);
     });
   })()`);
-  await cdp.send('Page.reload', { ignoreCache: true });
+  await cdp.reload();
   await sleep(1500);
   const stMig = await idbMeta();
   assert(stMig.meta.schemaVersion === 5, 'Migration v1.3 -> schemaVersion 5 thất bại');

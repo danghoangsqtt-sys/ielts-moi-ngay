@@ -101,7 +101,7 @@ function dyeHair(mesh, color) {
   const mul = [tgt.r * 255 / Math.max(30, hair[0]), tgt.g * 255 / Math.max(30, hair[1]), tgt.b * 255 / Math.max(30, hair[2])];
   const col = new Float32Array(pos.count * 3);
   for (let i = 0; i < pos.count; i++) {
-    const c = at(i), same = Math.abs(c[0] - hair[0]) + Math.abs(c[1] - hair[1]) + Math.abs(c[2] - hair[2]) < 40;
+    const c = at(i), same = Math.abs(c[0] - hair[0]) + Math.abs(c[1] - hair[1]) + Math.abs(c[2] - hair[2]) < 70;
     col.set(same ? mul : [1, 1, 1], i * 3);
   }
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));

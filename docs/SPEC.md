@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.22.0 (service worker `ielts-v34`, gói hình `ielts-assets-v2`)
+Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.23.0 (service worker `ielts-v35`, gói hình `ielts-assets-v2`)
 
 ## 1. Vấn đề và mục tiêu
 
