@@ -30,3 +30,6 @@ README dừng ở tính năng v1.14 (nhập kế hoạch tuần), không có m�
 
 ## Resolution
 —
+
+## Re-detected (vp-audit 2026-12-09)
+Vẫn còn ở v1.35.0. README chưa nhắc 4 gói Đọc/Nghe/Viết/Nói (v1.32–1.35); không có CHANGELOG.md.

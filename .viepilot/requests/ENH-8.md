@@ -32,3 +32,6 @@ TRACKER.md (Current Phase 7, Current Version 1.14.0, Next 1.10.0), HANDOFF.json 
 
 ## Resolution
 —
+
+## Re-detected (vp-audit 2026-12-09)
+Vẫn còn ở v1.35.0. TRACKER/HANDOFF vẫn ghi v1.16.0 / ielts-v25, thực tế v1.35.0 / ielts-v47 trên main.

@@ -33,3 +33,6 @@ Lật cặp gọi `markWeak` mỗi lần lật 2 thẻ không khớp, dù đó l
 
 ## Resolution
 —
+
+## Re-detected (vp-audit 2026-12-09)
+Vẫn còn ở v1.35.0. Lật cặp vẫn gọi markWeak (app.js:631); weak không bao giờ giảm (js/srs.js:37-43).

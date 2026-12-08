@@ -32,3 +32,6 @@
 
 ## Resolution
 —
+
+## Re-detected (vp-audit 2026-12-09)
+Vẫn còn ở v1.35.0. sw.js:53 vẫn mở ielts-app phiên bản 1 cứng.
