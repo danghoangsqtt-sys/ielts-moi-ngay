@@ -12,8 +12,9 @@ Phase 1: Ổn định và kiểm thử          [██████████]
 Phase 2: Nội dung kiểm tra            [██████████] 100%
 Phase 3: Nói và Viết có tiêu chí      [██████████] 100%
 Phase 4: Vòng lặp với Claude          [██████████] 100%
-Phase 5: Máy chủ tuỳ chọn             [██░░░░░░░░] 25%
+Phase 5: Máy chủ tuỳ chọn             [CANCELLED ] (100% local, không backend/API)
 Phase 6: Kỷ luật học tập (FEAT-1)     [██████████] 100%
+Phase 7: Thế giới Phiêu lưu 2D (RPG)  [░░░░░░░░░░] 0% (Chặng 1 trên feat/rpg-world)
 ─────────────────────────────────────────────────────
 Overall (22 tasks):                      [█████████░] 86%
 ```

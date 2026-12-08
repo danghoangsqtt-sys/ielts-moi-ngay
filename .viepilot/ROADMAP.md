@@ -143,8 +143,9 @@
 | 2. Nội dung kiểm tra | Done (v1.12.0) | 4 | 4 | 100% |
 | 3. Nói và Viết có tiêu chí | Done (v1.13.0) | 3 | 3 | 100% |
 | 4. Vòng lặp với Claude | Done (v1.14.0) | 2 | 2 | 100% |
-| 5. Máy chủ tuỳ chọn | Blocked (cần đồng ý) | 4 | 1 | 25% (5.4 xong ở v1.3.1) |
-| 6. Kỷ luật học tập (FEAT-1) | Done (v1.10.0, trên feat/vocab-bank) | 4 | 4 | 100% |
+| 5. Máy chủ tuỳ chọn | Cancelled (100% local, không backend/API) | 4 | 1 | 25% (5.4 xong; 5.1–5.3 huỷ) |
+| 6. Kỷ luật học tập (FEAT-1) | Done (v1.10.0) | 4 | 4 | 100% |
+| 7. Thế giới Phiêu lưu 2D (Maple × Pokémon) | Planned (Chặng 1: v1.15.0) | 2 | 0 | 0% |
 
 ---
 

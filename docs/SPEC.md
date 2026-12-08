@@ -151,10 +151,8 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 | `feed`, `npd40` | Kho từ: trình độ bắt đầu và phần đang lấy; cờ đã đặt 40 thẻ mới/ngày một lần |
 | `placement`, `tests`, `bankExtra` | kết quả kiểm tra, ải Band, thi thử, câu hỏi bổ sung |
 
-## 6. Ngoài phạm vi (hiện tại)
-Đăng nhập, đồng bộ nhiều máy, chấm Nói/Viết bằng AI trong app, Web Push cho iPhone, nhiều người dùng, bảng xếp hạng.
+## 6. Ngoài phạm vi (quyết định cố định của người học)
+100% chạy và lưu trữ trên tài nguyên điện thoại của người học (IndexedDB + Cache Storage). **Không dùng máy chủ backend, không lưu trữ đám mây, không kết nối API trả phí (kể cả API Claude).** Việc học cùng Claude thực hiện qua sao chép báo cáo & nhập kế hoạch/bài học JSON trực tiếp trong app.
 
-## 7. Câu hỏi còn mở
-1. Band mục tiêu, mục đích thi (Academic hay General), số giờ học mỗi ngày, ngày thi: người học chưa xác nhận (đang giả định 6.5 Academic, 1,5 giờ/ngày, tháng 11/2027).
-2. Có cần máy chủ nhỏ cho Web Push và nhận báo cáo tự động không (có chi phí, cần tài khoản).
-3. Hình nhân vật: giữ SVG hiện tại hay làm bộ hình mới (đã tạm dừng theo yêu cầu "giữ đồ hoạ Notion").
+## 7. Hướng phát triển kế tiếp
+- **Phase 7 — Thế giới Phiêu lưu 2D (MapleStory × Ghost Online × Pokémon)**: bản đồ cuộn ngang 2D nhiều tầng nền + thang leo + cổng dịch chuyển trên `<canvas>` thuần (chạy offline trên điện thoại), chiến đấu trả lời IELTS, thu phục & nuôi Linh thú đi theo nhân vật, NPC giao nhiệm vụ gắn bài học, rèn vũ khí.

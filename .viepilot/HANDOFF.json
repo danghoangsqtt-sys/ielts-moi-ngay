@@ -6,21 +6,22 @@
     "docs/PLAN.md",
     "docs/brainstorm/session-2026-12-07.md"
   ],
-  "current_phase": 5,
-  "current_task": "5.1",
-  "status": "phase1_2_3_4_6_complete_awaiting_deploy_approval",
-  "next_action": "Hoàn tất Kho từ 100%, Kỷ luật nâng cấp, và toàn bộ Phase 1, 2, 3, 4 & 6 (v1.14.0, ielts-v23). Chờ người học duyệt trước khi gộp/đẩy feat/vocab-bank lên main; Phase 5 bị chặn chờ đồng ý chi phí/máy chủ.",
+  "current_phase": 7,
+  "current_task": "7.1",
+  "status": "deploying_v1_14_and_starting_phase7_rpg_2d",
+  "next_action": "Đẩy v1.14.0 lên main cho Vercel triển khai, sau đó tạo nhánh feat/rpg-world lập trình Phase 7 Chặng 1 (Thế giới Phiêu lưu 2D MapleStory x Ghost Online x Pokémon, 100% offline trên điện thoại)",
   "constraints": [
+    "100% tài nguyên điện thoại (IndexedDB + Cache Storage), KHÔNG đám mây, KHÔNG backend, KHÔNG API",
+    "Kết nối Claude chỉ qua trao đổi báo cáo & nhập JSON",
     "Không đẩy main khi chưa hỏi người học",
     "Tăng VERSION trong sw.js mỗi thay đổi",
     "Không cộng điểm khi chưa làm xong việc"
   ],
+  "cancelled_phases": ["05-may-chu-tuy-chon"],
   "open_questions_unconfirmed": [
     "band_target",
     "academic_or_general",
     "daily_hours",
-    "exam_date",
-    "server_phase5",
-    "hero_art"
+    "exam_date"
   ]
 }

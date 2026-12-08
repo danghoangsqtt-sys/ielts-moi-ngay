@@ -64,11 +64,15 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] Claude trả "kế hoạch tuần" dạng JSON `{week, focus[], quests[], lessons[]}` (`js/weekplan.js`, `data/sample-weekplan.json`): kiểm tra hợp lệ trước khi lưu `meta.weekPlan`, giới hạn thưởng theo `WEEKLY_REWARD`, tự đánh dấu theo hoạt động thật và hết tuần tự quay về mặc định.
 - [x] Lịch sử báo cáo trong app (`meta.reports`, `schemaVersion: 4`, mang theo khi sao lưu) và biểu đồ SVG nét mảnh kiểu Notion cho Band ước tính theo tuần & từng kỹ năng (`js/chart.js` `bandChartSVG`).
 
-## v2.0 · Tuỳ chọn, cần người học đồng ý (có chi phí)
-- [ ] Máy chủ nhỏ (Vercel Functions) cho Web Push trên iPhone.
-- [ ] Đồng bộ dữ liệu nhiều máy.
-- [ ] Chấm Nói/Viết bằng API Claude.
+## v2.0 · Đã huỷ (quyết định cố định: 100% trên điện thoại, không backend / không đám mây / không API)
+- [~] ~~Máy chủ nhỏ (Vercel Functions) cho Web Push trên iPhone~~ (huỷ — không dùng backend)
+- [~] ~~Đồng bộ dữ liệu nhiều máy~~ (huỷ — lưu hoàn toàn trên điện thoại)
+- [~] ~~Chấm Nói/Viết bằng API Claude~~ (huỷ — không dùng API, học cùng Claude qua báo cáo/JSON)
 - [x] Bộ hình nhân vật mới (xong ở v1.3.1).
+
+## v1.15+ · Phase 7: Thế giới Phiêu lưu 2D (MapleStory × Ghost Online × Pokémon, 100% offline)
+- [ ] Chặng 1 (v1.15.0): Thế giới 2D cuộn ngang nhiều tầng nền (`<canvas>` thuần, 0 backend/API): Làng Khởi Nguyên + Đồng Cỏ A1–A2 + Rừng Sương B1–B2, di chuyển/nhảy/leo thang/cổng dịch chuyển, chạm quái mở chiến đấu IELTS ngay trên nền 2D, thu phục Linh thú kiểu Pokémon vào Sổ Linh Thú & đem theo trên bản đồ, NPC đối thoại tiếng Anh + nhiệm vụ săn quái, rương kho báu.
+- [ ] Chặng 2 (v1.16.0): Mở rộng Thành Cổ B2 & Đền Bóng Tối C1–C2, Boss vùng, Rèn & cường hoá vũ khí đổi hình trên nhân vật 2D, tiến hoá Linh thú theo số từ đã ôn đúng & chuỗi cốt truyện NPC.
 
 ## Rủi ro
 | Rủi ro | Cách giảm |
