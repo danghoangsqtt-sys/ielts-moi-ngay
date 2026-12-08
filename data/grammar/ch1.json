@@ -1,1613 +1,273 @@
 {
- "chapter": 1,
- "title": "Câu đơn và các thì hiện tại",
- "lessons": [
-  {
-   "id": "g01",
-   "title": "Câu đơn: chủ ngữ, động từ, tân ngữ",
-   "en": "The simple sentence",
-   "level": "A1",
-   "goal": "Xếp đúng các \"toa\" của một câu tiếng Anh.",
-   "memo": {
-    "em": "🚂",
-    "title": "Câu là một đoàn tàu",
-    "text": "Ai → Làm gì → Cái gì → Ở đâu → Khi nào. Toa nào cũng có chỗ cố định, không chen ngang."
-   },
-   "visual": {
-    "type": "train",
-    "alt": "Đoàn tàu câu: She, reads, books, at home, every night",
-    "cars": [
-     {
-      "t": "She",
-      "r": "S"
-     },
-     {
-      "t": "reads",
-      "r": "V"
-     },
-     {
-      "t": "books",
-      "r": "O"
-     },
-     {
-      "t": "at home",
-      "r": "P"
-     },
-     {
-      "t": "every night",
-      "r": "T"
-     }
-    ]
-   },
-   "theory": [
+  "chapter": 1,
+  "title": "Câu đơn và các thì hiện tại",
+  "lessons": [
     {
-     "h": "Không có đầu tàu thì tàu không chạy",
-     "p": "Tiếng Việt bỏ được chủ ngữ (\"Mưa rồi\"). Tiếng Anh thì không: phải có It, I, They…",
-     "f": "It is raining. ✓   Is raining. ✗",
-     "v": {
-      "type": "train",
-      "cars": [
-       {
-        "t": "It",
-        "r": "S"
-       },
-       {
-        "t": "is raining",
-        "r": "V"
-       }
-      ]
-     }
-    },
-    {
-     "h": "Sau to be là toa Bổ ngữ",
-     "p": "Bổ ngữ mô tả chủ ngữ: nghề, tính chất, trạng thái.",
-     "f": "S + be + C",
-     "v": {
-      "type": "train",
-      "cars": [
-       {
-        "t": "My dad",
-        "r": "S"
-       },
-       {
-        "t": "is",
-        "r": "V"
-       },
-       {
-        "t": "a nurse",
-        "r": "C"
-       }
-      ]
-     }
-    },
-    {
-     "h": "Thời gian đi cuối, không chen giữa",
-     "p": "\"very much\", \"every day\" không đứng giữa động từ và tân ngữ.",
-     "f": "I like football very much. ✓",
-     "v": {
-      "type": "train",
-      "cars": [
-       {
-        "t": "I",
-        "r": "S"
-       },
-       {
-        "t": "like",
-        "r": "V"
-       },
-       {
-        "t": "football",
-        "r": "O"
-       },
-       {
-        "t": "very much",
-        "r": "M"
-       }
-      ]
-     }
-    }
-   ],
-   "examples": [
-    {
-     "en": "[S:Students] [V:learn] [O:English] [P:at school] [T:every day].",
-     "vi": "Học sinh học tiếng Anh ở trường mỗi ngày."
-    },
-    {
-     "en": "[S:It] [V:is] [C:very hot] [T:today].",
-     "vi": "Hôm nay trời rất nóng."
-    },
-    {
-     "en": "[S:The government] [V:built] [O:a new bridge] [T:last year].",
-     "vi": "Chính phủ xây một cây cầu mới năm ngoái."
-    }
-   ],
-   "mistakes": [
-    {
-     "wrong": "Is very important to study.",
-     "right": "It is very important to study.",
-     "why": "Thiếu đầu tàu \"It\"."
-    },
-    {
-     "wrong": "I like very much football.",
-     "right": "I like football very much.",
-     "why": "Toa \"very much\" chen ngang."
-    },
-    {
-     "wrong": "My father a doctor.",
-     "right": "My father is a doctor.",
-     "why": "Thiếu toa động từ \"is\"."
-    }
-   ],
-   "tip": "Câu thiếu chủ ngữ hoặc động từ bị trừ điểm Ngữ pháp nặng nhất trong Writing. Soát mỗi câu: có đủ đầu tàu và toa động từ chưa?",
-   "quiz": [
-    {
-     "type": "sort",
-     "q": "Mỗi phần thuộc toa nào?",
-     "s": "My sister drinks coffee every morning.",
-     "bins": [
-      "Chủ ngữ",
-      "Động từ",
-      "Tân ngữ",
-      "Thời gian"
-     ],
-     "items": [
-      [
-       "My sister",
-       0
+      "id": "g01",
+      "title": "Câu đơn: chủ ngữ, động từ, tân ngữ",
+      "en": "The simple sentence",
+      "level": "A1",
+      "goal": "Xếp đúng các \"toa\" của một câu tiếng Anh.",
+      "memo": { "em": "🚂", "title": "Câu là một đoàn tàu", "text": "Ai → Làm gì → Cái gì → Ở đâu → Khi nào. Toa nào cũng có chỗ cố định, không chen ngang." },
+      "visual": { "type": "train", "alt": "Đoàn tàu câu: She, reads, books, at home, every night", "cars": [{ "t": "She", "r": "S" }, { "t": "reads", "r": "V" }, { "t": "books", "r": "O" }, { "t": "at home", "r": "P" }, { "t": "every night", "r": "T" }] },
+      "theory": [
+        { "h": "Không có đầu tàu thì tàu không chạy", "p": "Tiếng Việt bỏ được chủ ngữ (\"Mưa rồi\"). Tiếng Anh thì không: phải có It, I, They…", "f": "It is raining. ✓   Is raining. ✗", "v": { "type": "train", "cars": [{ "t": "It", "r": "S" }, { "t": "is raining", "r": "V" }] } },
+        { "h": "Sau to be là toa Bổ ngữ", "p": "Bổ ngữ mô tả chủ ngữ: nghề, tính chất, trạng thái.", "f": "S + be + C", "v": { "type": "train", "cars": [{ "t": "My dad", "r": "S" }, { "t": "is", "r": "V" }, { "t": "a nurse", "r": "C" }] } },
+        { "h": "Thời gian đi cuối, không chen giữa", "p": "\"very much\", \"every day\" không đứng giữa động từ và tân ngữ.", "f": "I like football very much. ✓", "v": { "type": "train", "cars": [{ "t": "I", "r": "S" }, { "t": "like", "r": "V" }, { "t": "football", "r": "O" }, { "t": "very much", "r": "M" }] } }
       ],
-      [
-       "drinks",
-       1
+      "examples": [
+        { "en": "[S:Students] [V:learn] [O:English] [P:at school] [T:every day].", "vi": "Học sinh học tiếng Anh ở trường mỗi ngày." },
+        { "en": "[S:It] [V:is] [C:very hot] [T:today].", "vi": "Hôm nay trời rất nóng." },
+        { "en": "[S:The government] [V:built] [O:a new bridge] [T:last year].", "vi": "Chính phủ xây một cây cầu mới năm ngoái." }
       ],
-      [
-       "coffee",
-       2
+      "mistakes": [
+        { "wrong": "Is very important to study.", "right": "It is very important to study.", "why": "Thiếu đầu tàu \"It\"." },
+        { "wrong": "I like very much football.", "right": "I like football very much.", "why": "Toa \"very much\" chen ngang." },
+        { "wrong": "My father a doctor.", "right": "My father is a doctor.", "why": "Thiếu toa động từ \"is\"." }
       ],
-      [
-       "every morning",
-       3
-      ]
-     ],
-     "explain": "Ai (My sister) → làm gì (drinks) → cái gì (coffee) → khi nào (every morning)."
-    },
-    {
-     "type": "spot",
-     "s": "Is very cold in Da Lat.",
-     "w": 0,
-     "fix": [
-      "It is",
-      "There",
-      "Very"
-     ],
-     "a": 0,
-     "explain": "Câu thiếu chủ ngữ giả: It is very cold in Da Lat."
-    },
-    {
-     "type": "spot",
-     "s": "She speaks very well English.",
-     "w": 2,
-     "fix": [
-      "(chuyển ra sau English)",
-      "good",
-      "much"
-     ],
-     "a": 0,
-     "explain": "Không chen \"very well\" giữa động từ và tân ngữ: She speaks English very well."
-    },
-    {
-     "type": "mcq",
-     "q": "Câu nào đúng?",
-     "options": [
-      "Is raining now.",
-      "It is raining now.",
-      "Raining it is now.",
-      "It raining now."
-     ],
-     "a": 1,
-     "explain": "Cần chủ ngữ \"It\" và động từ \"is raining\"."
-    },
-    {
-     "type": "mcq",
-     "q": "Câu nào thiếu toa động từ?",
-     "options": [
-      "Life in the city expensive.",
-      "Life in the city is expensive.",
-      "People in the city work hard.",
-      "The city has many parks."
-     ],
-     "a": 0,
-     "explain": "Thiếu \"is\"."
-    },
-    {
-     "type": "fill",
-     "q": "___ is important to protect the environment.",
-     "a": [
-      "it"
-     ],
-     "explain": "Chủ ngữ giả \"It\" khi chủ ngữ thật là cụm to-V."
-    },
-    {
-     "type": "fill",
-     "q": "My parents ___ farmers in Nam Dinh. (be)",
-     "a": [
-      "are"
-     ],
-     "explain": "Chủ ngữ số nhiều → are."
-    },
-    {
-     "type": "order",
-     "words": [
-      "the city",
-      "many tourists",
-      "visit",
-      "every summer"
-     ],
-     "a": "many tourists visit the city every summer",
-     "explain": "Ai → làm gì → cái gì → khi nào."
-    },
-    {
-     "type": "order",
-     "words": [
-      "at the weekend",
-      "my friends",
-      "football",
-      "play",
-      "in the park"
-     ],
-     "a": "my friends play football in the park at the weekend",
-     "explain": "Nơi chốn đứng trước thời gian."
-    },
-    {
-     "type": "mcq",
-     "q": "Trong \"The children are [happy]\", từ trong ngoặc là toa gì?",
-     "options": [
-      "Chủ ngữ",
-      "Động từ",
-      "Tân ngữ",
-      "Bổ ngữ"
-     ],
-     "a": 3,
-     "explain": "Đứng sau to be, mô tả chủ ngữ → bổ ngữ."
-    }
-   ],
-   "game": {
-    "title": "Toa nào đây?",
-    "how": "Từ tô vàng là toa gì? Chạm thật nhanh!",
-    "bins": [
-     "Chủ ngữ",
-     "Động từ",
-     "Tân ngữ",
-     "Thời gian"
-    ],
-    "items": [
-     [
-      "[Cats] love fish.",
-      0
-     ],
-     [
-      "Cats [love] fish.",
-      1
-     ],
-     [
-      "Cats love [fish].",
-      2
-     ],
-     [
-      "We met [yesterday].",
-      3
-     ],
-     [
-      "[My teacher] gives homework.",
-      0
-     ],
-     [
-      "My teacher [gives] homework.",
-      1
-     ],
-     [
-      "My teacher gives [homework].",
-      2
-     ],
-     [
-      "[The bus] leaves at 7.",
-      0
-     ],
-     [
-      "They [built] a school.",
-      1
-     ],
-     [
-      "They built [a school].",
-      2
-     ],
-     [
-      "I study [every night].",
-      3
-     ],
-     [
-      "[Prices] rose last year.",
-      0
-     ],
-     [
-      "Prices rose [last year].",
-      3
-     ],
-     [
-      "She [writes] emails.",
-      1
-     ],
-     [
-      "She writes [emails].",
-      2
-     ],
-     [
-      "[It] is hot.",
-      0
-     ]
-    ]
-   }
-  },
-  {
-   "id": "g02",
-   "title": "Danh từ đếm được và không đếm được",
-   "en": "Countable and uncountable nouns",
-   "level": "A1",
-   "goal": "Biết khi nào thêm -s và khi nào không bao giờ.",
-   "memo": {
-    "em": "🧺",
-    "title": "Hai cái rổ",
-    "text": "Rổ ĐẾM: có số, có -s, có a/an. Rổ ĐONG: không số, không -s, không a/an, phải đong bằng \"a piece of / a glass of\". Câu thần chú: \"Tin – Tiền – Tư vấn – Thông tin: bốn chữ không thêm s\" (news, money, advice, information)."
-   },
-   "visual": {
-    "type": "bins",
-    "alt": "Rổ đếm được và rổ không đếm được",
-    "bins": [
-     {
-      "label": "ĐẾM ĐƯỢC",
-      "em": "🍎🍎🍎",
-      "items": [
-       "an apple",
-       "two books",
-       "three cities",
-       "children"
-      ]
-     },
-     {
-      "label": "KHÔNG ĐẾM ĐƯỢC",
-      "em": "💧",
-      "items": [
-       "water",
-       "advice",
-       "information",
-       "money"
-      ]
-     }
-    ]
-   },
-   "theory": [
-    {
-     "h": "Rổ đếm được",
-     "p": "Số ít phải có a/an/the/my… đi trước. Số nhiều thêm -s/-es.",
-     "f": "a city → cities · a bus → buses · a child → children",
-     "v": {
-      "type": "bins",
-      "bins": [
-       {
-        "label": "MỘT",
-        "em": "📕",
-        "items": [
-         "a book",
-         "an egg",
-         "my car"
-        ]
-       },
-       {
-        "label": "NHIỀU (+s)",
-        "em": "📚",
-        "items": [
-         "books",
-         "eggs",
-         "cities",
-         "children"
-        ]
-       }
-      ]
-     }
-    },
-    {
-     "h": "Rổ không đếm được: đong chứ không đếm",
-     "p": "Muốn nói số lượng thì thêm \"đồ đong\".",
-     "f": "a piece of advice · a glass of water · a bit of information",
-     "v": {
-      "type": "bins",
-      "bins": [
-       {
-        "label": "✗ SAI",
-        "em": "🚫",
-        "items": [
-         "an advice",
-         "two waters",
-         "informations"
-        ],
-        "color": "#d6453d"
-       },
-       {
-        "label": "✓ ĐÚNG",
-        "em": "✅",
-        "items": [
-         "a piece of advice",
-         "two glasses of water",
-         "some information"
-        ],
-        "color": "#2f9e5b"
-       }
-      ]
-     }
-    },
-    {
-     "h": "Nhóm \"bẫy\" của người Việt",
-     "p": "Tiếng Việt đếm được nhưng tiếng Anh thì không:",
-     "f": "homework · luggage · furniture · traffic · pollution · equipment · research · accommodation"
-    }
-   ],
-   "examples": [
-    {
-     "en": "There are three [universities] in my city.",
-     "vi": "Có ba trường đại học ở thành phố tôi."
-    },
-    {
-     "en": "Can you give me [a piece of advice]?",
-     "vi": "Bạn cho tôi một lời khuyên được không?"
-    },
-    {
-     "en": "The [news] is surprising.",
-     "vi": "Tin tức thật bất ngờ."
-    }
-   ],
-   "mistakes": [
-    {
-     "wrong": "I need some informations.",
-     "right": "I need some information.",
-     "why": "\"information\" ở rổ đong, không thêm -s."
-    },
-    {
-     "wrong": "She gave me an advice.",
-     "right": "She gave me a piece of advice.",
-     "why": "Không dùng \"an\" với rổ đong."
-    },
-    {
-     "wrong": "Student should read more.",
-     "right": "Students should read more.",
-     "why": "Nói chung về một nhóm người → số nhiều."
-    }
-   ],
-   "tip": "Viết về một nhóm nói chung, dùng số nhiều không mạo từ: \"Children need…\", \"Cars cause…\". Đây là cách an toàn nhất trong Writing Task 2.",
-   "quiz": [
-    {
-     "type": "sort",
-     "q": "Bỏ mỗi từ vào đúng rổ.",
-     "bins": [
-      "Đếm được",
-      "Không đếm được"
-     ],
-     "items": [
-      [
-       "chair",
-       0
+      "tip": "Câu thiếu chủ ngữ hoặc động từ bị trừ điểm Ngữ pháp nặng nhất trong Writing. Soát mỗi câu: có đủ đầu tàu và toa động từ chưa?",
+      "quiz": [
+        { "type": "sort", "q": "Mỗi phần thuộc toa nào?", "s": "My sister drinks coffee every morning.", "bins": ["Chủ ngữ", "Động từ", "Tân ngữ", "Thời gian"], "items": [["My sister", 0], ["drinks", 1], ["coffee", 2], ["every morning", 3]], "explain": "Ai (My sister) → làm gì (drinks) → cái gì (coffee) → khi nào (every morning)." },
+        { "type": "spot", "s": "Is very cold in Da Lat.", "w": 0, "fix": ["It is", "There", "Very"], "a": 0, "explain": "Câu thiếu chủ ngữ giả: It is very cold in Da Lat." },
+        { "type": "spot", "s": "She speaks very well English.", "w": 2, "fix": ["(chuyển ra sau English)", "good", "much"], "a": 0, "explain": "Không chen \"very well\" giữa động từ và tân ngữ: She speaks English very well." },
+        { "type": "mcq", "q": "Câu nào đúng?", "options": ["Is raining now.", "It is raining now.", "Raining it is now.", "It raining now."], "a": 1, "explain": "Cần chủ ngữ \"It\" và động từ \"is raining\"." },
+        { "type": "mcq", "q": "Câu nào thiếu toa động từ?", "options": ["Life in the city expensive.", "Life in the city is expensive.", "People in the city work hard.", "The city has many parks."], "a": 0, "explain": "Thiếu \"is\"." },
+        { "type": "fill", "q": "___ is important to protect the environment.", "a": ["it"], "explain": "Chủ ngữ giả \"It\" khi chủ ngữ thật là cụm to-V." },
+        { "type": "fill", "q": "My parents ___ farmers in Nam Dinh. (be)", "a": ["are"], "explain": "Chủ ngữ số nhiều → are." },
+        { "type": "order", "words": ["the city", "many tourists", "visit", "every summer"], "a": "many tourists visit the city every summer", "explain": "Ai → làm gì → cái gì → khi nào." },
+        { "type": "order", "words": ["at the weekend", "my friends", "football", "play", "in the park"], "a": "my friends play football in the park at the weekend", "explain": "Nơi chốn đứng trước thời gian." },
+        { "type": "mcq", "q": "Trong \"The children are [happy]\", từ trong ngoặc là toa gì?", "options": ["Chủ ngữ", "Động từ", "Tân ngữ", "Bổ ngữ"], "a": 3, "explain": "Đứng sau to be, mô tả chủ ngữ → bổ ngữ." }
       ],
-      [
-       "furniture",
-       1
+      "game": { "title": "Toa nào đây?", "how": "Từ tô vàng là toa gì? Chạm thật nhanh!", "bins": ["Chủ ngữ", "Động từ", "Tân ngữ", "Thời gian"], "items": [["[Cats] love fish.", 0], ["Cats [love] fish.", 1], ["Cats love [fish].", 2], ["We met [yesterday].", 3], ["[My teacher] gives homework.", 0], ["My teacher [gives] homework.", 1], ["My teacher gives [homework].", 2], ["[The bus] leaves at 7.", 0], ["They [built] a school.", 1], ["They built [a school].", 2], ["I study [every night].", 3], ["[Prices] rose last year.", 0], ["Prices rose [last year].", 3], ["She [writes] emails.", 1], ["She writes [emails].", 2], ["[It] is hot.", 0]] }
+    },
+    {
+      "id": "g02",
+      "title": "Danh từ đếm được và không đếm được",
+      "en": "Countable and uncountable nouns",
+      "level": "A1",
+      "goal": "Biết khi nào thêm -s và khi nào không bao giờ.",
+      "memo": { "em": "🧺", "title": "Hai cái rổ", "text": "Rổ ĐẾM: có số, có -s, có a/an. Rổ ĐONG: không số, không -s, không a/an, phải đong bằng \"a piece of / a glass of\". Câu thần chú: \"Tin – Tiền – Tư vấn – Thông tin: bốn chữ không thêm s\" (news, money, advice, information)." },
+      "visual": { "type": "bins", "alt": "Rổ đếm được và rổ không đếm được", "bins": [{ "label": "ĐẾM ĐƯỢC", "em": "🍎🍎🍎", "items": ["an apple", "two books", "three cities", "children"] }, { "label": "KHÔNG ĐẾM ĐƯỢC", "em": "💧", "items": ["water", "advice", "information", "money"] }] },
+      "theory": [
+        { "h": "Rổ đếm được", "p": "Số ít phải có a/an/the/my… đi trước. Số nhiều thêm -s/-es.", "f": "a city → cities · a bus → buses · a child → children", "v": { "type": "bins", "bins": [{ "label": "MỘT", "em": "📕", "items": ["a book", "an egg", "my car"] }, { "label": "NHIỀU (+s)", "em": "📚", "items": ["books", "eggs", "cities", "children"] }] } },
+        { "h": "Rổ không đếm được: đong chứ không đếm", "p": "Muốn nói số lượng thì thêm \"đồ đong\".", "f": "a piece of advice · a glass of water · a bit of information", "v": { "type": "bins", "bins": [{ "label": "✗ SAI", "em": "🚫", "items": ["an advice", "two waters", "informations"], "color": "#d6453d" }, { "label": "✓ ĐÚNG", "em": "✅", "items": ["a piece of advice", "two glasses of water", "some information"], "color": "#2f9e5b" }] } },
+        { "h": "Nhóm \"bẫy\" của người Việt", "p": "Tiếng Việt đếm được nhưng tiếng Anh thì không:", "f": "homework · luggage · furniture · traffic · pollution · equipment · research · accommodation" }
       ],
-      [
-       "suitcase",
-       0
+      "examples": [
+        { "en": "There are three [universities] in my city.", "vi": "Có ba trường đại học ở thành phố tôi." },
+        { "en": "Can you give me [a piece of advice]?", "vi": "Bạn cho tôi một lời khuyên được không?" },
+        { "en": "The [news] is surprising.", "vi": "Tin tức thật bất ngờ." }
       ],
-      [
-       "luggage",
-       1
+      "mistakes": [
+        { "wrong": "I need some informations.", "right": "I need some information.", "why": "\"information\" ở rổ đong, không thêm -s." },
+        { "wrong": "She gave me an advice.", "right": "She gave me a piece of advice.", "why": "Không dùng \"an\" với rổ đong." },
+        { "wrong": "Student should read more.", "right": "Students should read more.", "why": "Nói chung về một nhóm người → số nhiều." }
       ],
-      [
-       "job",
-       0
+      "tip": "Viết về một nhóm nói chung, dùng số nhiều không mạo từ: \"Children need…\", \"Cars cause…\". Đây là cách an toàn nhất trong Writing Task 2.",
+      "quiz": [
+        { "type": "sort", "q": "Bỏ mỗi từ vào đúng rổ.", "bins": ["Đếm được", "Không đếm được"], "items": [["chair", 0], ["furniture", 1], ["suitcase", 0], ["luggage", 1], ["job", 0], ["work", 1]], "explain": "furniture, luggage, work (công việc nói chung) là danh từ không đếm được; chair, suitcase, job đếm được." },
+        { "type": "spot", "s": "He gave me some useful advices.", "w": 5, "fix": ["advice", "advise", "an advice"], "a": 0, "explain": "\"advice\" không đếm được, không thêm -s: some useful advice." },
+        { "type": "spot", "s": "The traffic are terrible today.", "w": 2, "fix": ["is", "were", "be"], "a": 0, "explain": "\"traffic\" không đếm được → động từ số ít \"is\"." },
+        { "type": "mcq", "q": "Câu nào đúng?", "options": ["He has many homeworks.", "He has a lot of homework.", "He has a homework.", "He has two homeworks."], "a": 1, "explain": "\"homework\" không đếm được." },
+        { "type": "mcq", "q": "\"The ___ about the exam is good.\"", "options": ["news", "new", "newses", "a news"], "a": 0, "explain": "\"news\" không đếm được dù tận cùng bằng -s." },
+        { "type": "fill", "q": "Many ___ live in big cities today. (person)", "a": ["people"], "explain": "person → people." },
+        { "type": "fill", "q": "Two ___ were damaged in the storm. (bus)", "a": ["buses"], "explain": "Tận cùng -s thì thêm -es." },
+        { "type": "fill", "q": "Can I have two ___ of water, please? (glass)", "a": ["glasses"], "explain": "Đếm cái ly, không đếm nước: two glasses of water." },
+        { "type": "mcq", "q": "Chọn câu viết Task 2 tự nhiên nhất.", "options": ["The child needs the love.", "Children need love.", "A children need love.", "Childrens need loves."], "a": 1, "explain": "Nói chung: số nhiều không mạo từ + danh từ không đếm được không mạo từ." },
+        { "type": "order", "words": ["useful", "is", "this", "information"], "a": "this information is useful", "explain": "information + is (số ít)." }
       ],
-      [
-       "work",
-       1
-      ]
-     ],
-     "explain": "furniture, luggage, work (công việc nói chung) là danh từ không đếm được; chair, suitcase, job đếm được."
+      "game": { "title": "Hai cái rổ", "how": "Từ này vào rổ nào? Chạm thật nhanh!", "bins": ["Đếm được", "Không đếm được"], "items": [["apple", 0], ["water", 1], ["advice", 1], ["information", 1], ["book", 0], ["money", 1], ["coin", 0], ["furniture", 1], ["table", 0], ["traffic", 1], ["car", 0], ["homework", 1], ["exercise book", 0], ["news", 1], ["newspaper", 0], ["luggage", 1], ["bag", 0], ["pollution", 1]] }
     },
     {
-     "type": "spot",
-     "s": "He gave me some useful advices.",
-     "w": 5,
-     "fix": [
-      "advice",
-      "advise",
-      "an advice"
-     ],
-     "a": 0,
-     "explain": "\"advice\" không đếm được, không thêm -s: some useful advice."
-    },
-    {
-     "type": "spot",
-     "s": "The traffic are terrible today.",
-     "w": 2,
-     "fix": [
-      "is",
-      "were",
-      "be"
-     ],
-     "a": 0,
-     "explain": "\"traffic\" không đếm được → động từ số ít \"is\"."
-    },
-    {
-     "type": "mcq",
-     "q": "Câu nào đúng?",
-     "options": [
-      "He has many homeworks.",
-      "He has a lot of homework.",
-      "He has a homework.",
-      "He has two homeworks."
-     ],
-     "a": 1,
-     "explain": "\"homework\" không đếm được."
-    },
-    {
-     "type": "mcq",
-     "q": "\"The ___ about the exam is good.\"",
-     "options": [
-      "news",
-      "new",
-      "newses",
-      "a news"
-     ],
-     "a": 0,
-     "explain": "\"news\" không đếm được dù tận cùng bằng -s."
-    },
-    {
-     "type": "fill",
-     "q": "Many ___ live in big cities today. (person)",
-     "a": [
-      "people"
-     ],
-     "explain": "person → people."
-    },
-    {
-     "type": "fill",
-     "q": "Two ___ were damaged in the storm. (bus)",
-     "a": [
-      "buses"
-     ],
-     "explain": "Tận cùng -s thì thêm -es."
-    },
-    {
-     "type": "fill",
-     "q": "Can I have two ___ of water, please? (glass)",
-     "a": [
-      "glasses"
-     ],
-     "explain": "Đếm cái ly, không đếm nước: two glasses of water."
-    },
-    {
-     "type": "mcq",
-     "q": "Chọn câu viết Task 2 tự nhiên nhất.",
-     "options": [
-      "The child needs the love.",
-      "Children need love.",
-      "A children need love.",
-      "Childrens need loves."
-     ],
-     "a": 1,
-     "explain": "Nói chung: số nhiều không mạo từ + danh từ không đếm được không mạo từ."
-    },
-    {
-     "type": "order",
-     "words": [
-      "useful",
-      "is",
-      "this",
-      "information"
-     ],
-     "a": "this information is useful",
-     "explain": "information + is (số ít)."
-    }
-   ],
-   "game": {
-    "title": "Hai cái rổ",
-    "how": "Từ này vào rổ nào? Chạm thật nhanh!",
-    "bins": [
-     "Đếm được",
-     "Không đếm được"
-    ],
-    "items": [
-     [
-      "apple",
-      0
-     ],
-     [
-      "water",
-      1
-     ],
-     [
-      "advice",
-      1
-     ],
-     [
-      "information",
-      1
-     ],
-     [
-      "book",
-      0
-     ],
-     [
-      "money",
-      1
-     ],
-     [
-      "coin",
-      0
-     ],
-     [
-      "furniture",
-      1
-     ],
-     [
-      "table",
-      0
-     ],
-     [
-      "traffic",
-      1
-     ],
-     [
-      "car",
-      0
-     ],
-     [
-      "homework",
-      1
-     ],
-     [
-      "exercise book",
-      0
-     ],
-     [
-      "news",
-      1
-     ],
-     [
-      "newspaper",
-      0
-     ],
-     [
-      "luggage",
-      1
-     ],
-     [
-      "bag",
-      0
-     ],
-     [
-      "pollution",
-      1
-     ]
-    ]
-   }
-  },
-  {
-   "id": "g03",
-   "title": "Mạo từ a, an, the và không mạo từ",
-   "en": "Articles",
-   "level": "A2",
-   "goal": "Chọn a/an, the hay bỏ trống chỉ bằng 2 câu hỏi.",
-   "memo": {
-    "em": "🔎",
-    "title": "Hai câu hỏi là đủ",
-    "text": "\"Biết rồi THE, mới gặp A, chung chung thì bỏ qua.\" Thêm: AN đứng trước ÂM nguyên âm (an hour, a university)."
-   },
-   "visual": {
-    "type": "tree",
-    "alt": "Cây quyết định chọn mạo từ",
-    "root": {
-     "q": "Người nghe đã biết là cái nào chưa?",
-     "yes": {
-      "a": "THE",
-      "c": "#2f6fd6"
-     },
-     "no": {
-      "q": "Đếm được và số ít?",
-      "yes": {
-       "a": "A / AN",
-       "c": "#2f9e5b"
-      },
-      "no": {
-       "a": "∅ bỏ trống",
-       "c": "#8a4fd6"
-      }
-     }
-    }
-   },
-   "theory": [
-    {
-     "h": "THE: cả hai cùng biết",
-     "p": "Đã nhắc trước đó, chỉ có một, có \"of…\" xác định, hoặc so sánh nhất.",
-     "f": "the sun · the price of houses · the best",
-     "v": {
-      "type": "bins",
-      "bins": [
-       {
-        "label": "Lần 1: A",
-        "em": "📱",
-        "items": [
-         "I bought a phone."
-        ],
-        "color": "#2f9e5b"
-       },
-       {
-        "label": "Lần 2: THE",
-        "em": "📱",
-        "items": [
-         "The phone is new."
-        ],
-        "color": "#2f6fd6"
-       }
-      ]
-     }
-    },
-    {
-     "h": "A hay AN: nghe âm, không nhìn chữ",
-     "p": "Nghe âm đầu: nguyên âm thì AN.",
-     "f": "an hour · an MBA · a university · a European city",
-     "v": {
-      "type": "bins",
-      "bins": [
-       {
-        "label": "A + âm phụ âm",
-        "em": "🚗",
-        "items": [
-         "a car",
-         "a university",
-         "a European"
-        ],
-        "color": "#2f9e5b"
-       },
-       {
-        "label": "AN + âm nguyên âm",
-        "em": "🍎",
-        "items": [
-         "an apple",
-         "an hour",
-         "an MBA"
-        ],
-        "color": "#d97a1f"
-       }
-      ]
-     }
-    },
-    {
-     "h": "Bỏ trống: nói chung chung",
-     "p": "Số nhiều hoặc không đếm được, nói chung.",
-     "f": "Technology changes fast. · Teenagers love games.",
-     "v": {
-      "type": "bins",
-      "bins": [
-       {
-        "label": "Nói chung: ∅",
-        "em": "🐶🐶",
-        "items": [
-         "Dogs are loyal.",
-         "Music relaxes me."
-        ],
-        "color": "#8a4fd6"
-       },
-       {
-        "label": "Cụ thể: THE",
-        "em": "🐕",
-        "items": [
-         "The dog next door",
-         "The music in this café"
-        ],
-        "color": "#2f6fd6"
-       }
-      ]
-     }
-    }
-   ],
-   "examples": [
-    {
-     "en": "I bought [a] laptop. [The] laptop is very light.",
-     "vi": "Tôi mua một chiếc laptop. Chiếc laptop đó rất nhẹ."
-    },
-    {
-     "en": "[The] internet has changed the way we work.",
-     "vi": "Internet đã thay đổi cách chúng ta làm việc."
-    },
-    {
-     "en": "Education is the key to success.",
-     "vi": "Giáo dục là chìa khoá dẫn đến thành công."
-    }
-   ],
-   "mistakes": [
-    {
-     "wrong": "The money cannot buy happiness.",
-     "right": "Money cannot buy happiness.",
-     "why": "Nói chung về tiền → bỏ trống."
-    },
-    {
-     "wrong": "He is engineer.",
-     "right": "He is an engineer.",
-     "why": "Nghề nghiệp số ít cần a/an."
-    },
-    {
-     "wrong": "It takes a hour.",
-     "right": "It takes an hour.",
-     "why": "\"hour\" bắt đầu bằng âm nguyên âm."
-    }
-   ],
-   "tip": "Có \"of…\" xác định phía sau thường cần THE: \"the number of students\", \"the role of parents\".",
-   "quiz": [
-    {
-     "type": "sort",
-     "q": "Chọn mạo từ cho từng chỗ trống.",
-     "bins": [
-      "a",
-      "an",
-      "the",
-      "∅"
-     ],
-     "items": [
-      [
-       "___ hour",
-       1
+      "id": "g03",
+      "title": "Mạo từ a, an, the và không mạo từ",
+      "en": "Articles",
+      "level": "A2",
+      "goal": "Chọn a/an, the hay bỏ trống chỉ bằng 2 câu hỏi.",
+      "memo": { "em": "🔎", "title": "Hai câu hỏi là đủ", "text": "\"Biết rồi THE, mới gặp A, chung chung thì bỏ qua.\" Thêm: AN đứng trước ÂM nguyên âm (an hour, a university)." },
+      "visual": { "type": "tree", "alt": "Cây quyết định chọn mạo từ", "root": { "q": "Người nghe đã biết là cái nào chưa?", "yes": { "a": "THE", "c": "#2f6fd6" }, "no": { "q": "Đếm được và số ít?", "yes": { "a": "A / AN", "c": "#2f9e5b" }, "no": { "a": "∅ bỏ trống", "c": "#8a4fd6" } }} },
+      "theory": [
+        { "h": "THE: cả hai cùng biết", "p": "Đã nhắc trước đó, chỉ có một, có \"of…\" xác định, hoặc so sánh nhất.", "f": "the sun · the price of houses · the best", "v": { "type": "bins", "bins": [{ "label": "Lần 1: A", "em": "📱", "items": ["I bought a phone."], "color": "#2f9e5b" }, { "label": "Lần 2: THE", "em": "📱", "items": ["The phone is new."], "color": "#2f6fd6" }] } },
+        { "h": "A hay AN: nghe âm, không nhìn chữ", "p": "Nghe âm đầu: nguyên âm thì AN.", "f": "an hour · an MBA · a university · a European city", "v": { "type": "bins", "bins": [{ "label": "A + âm phụ âm", "em": "🚗", "items": ["a car", "a university", "a European"], "color": "#2f9e5b" }, { "label": "AN + âm nguyên âm", "em": "🍎", "items": ["an apple", "an hour", "an MBA"], "color": "#d97a1f" }] } },
+        { "h": "Bỏ trống: nói chung chung", "p": "Số nhiều hoặc không đếm được, nói chung.", "f": "Technology changes fast. · Teenagers love games.", "v": { "type": "bins", "bins": [{ "label": "Nói chung: ∅", "em": "🐶🐶", "items": ["Dogs are loyal.", "Music relaxes me."], "color": "#8a4fd6" }, { "label": "Cụ thể: THE", "em": "🐕", "items": ["The dog next door", "The music in this café"], "color": "#2f6fd6" }] } }
       ],
-      [
-       "___ university",
-       0
+      "examples": [
+        { "en": "I bought [a] laptop. [The] laptop is very light.", "vi": "Tôi mua một chiếc laptop. Chiếc laptop đó rất nhẹ." },
+        { "en": "[The] internet has changed the way we work.", "vi": "Internet đã thay đổi cách chúng ta làm việc." },
+        { "en": "Education is the key to success.", "vi": "Giáo dục là chìa khoá dẫn đến thành công." }
       ],
-      [
-       "___ moon",
-       2
+      "mistakes": [
+        { "wrong": "The money cannot buy happiness.", "right": "Money cannot buy happiness.", "why": "Nói chung về tiền → bỏ trống." },
+        { "wrong": "He is engineer.", "right": "He is an engineer.", "why": "Nghề nghiệp số ít cần a/an." },
+        { "wrong": "It takes a hour.", "right": "It takes an hour.", "why": "\"hour\" bắt đầu bằng âm nguyên âm." }
       ],
-      [
-       "___ happiness (nói chung)",
-       3
+      "tip": "Có \"of…\" xác định phía sau thường cần THE: \"the number of students\", \"the role of parents\".",
+      "quiz": [
+        { "type": "sort", "q": "Chọn mạo từ cho từng chỗ trống.", "bins": ["a", "an", "the", "∅"], "items": [["___ hour", 1], ["___ university", 0], ["___ moon", 2], ["___ happiness (nói chung)", 3], ["___ honest man", 1], ["___ best day", 2]], "explain": "an hour, an honest (h câm); a university (âm /j/); the moon (duy nhất), the best (so sánh nhất); happiness nói chung bỏ trống." },
+        { "type": "spot", "s": "The smoking is bad for your health.", "w": 0, "fix": ["(bỏ The)", "A", "An"], "a": 0, "explain": "Nói chung về hút thuốc → không mạo từ: Smoking is bad for your health." },
+        { "type": "spot", "s": "She is a honest person.", "w": 2, "fix": ["an", "the", "(bỏ)"], "a": 0, "explain": "h câm, âm đầu /ɒ/ → an honest person." },
+        { "type": "mcq", "q": "\"I met a man yesterday. ___ man was very kind.\"", "options": ["A", "The", "An", "(bỏ trống)"], "a": 1, "explain": "Nhắc lần hai → THE." },
+        { "type": "mcq", "q": "\"___ price of houses has risen sharply.\"", "options": ["A", "The", "(bỏ trống)", "An"], "a": 1, "explain": "Có \"of houses\" xác định → THE." },
+        { "type": "fill", "q": "He wants to be ___ doctor.", "a": ["a"], "explain": "Nghề nghiệp, số ít." },
+        { "type": "fill", "q": "It is ___ most beautiful beach in Vietnam.", "a": ["the"], "explain": "So sánh nhất → the." },
+        { "type": "fill", "q": "She studies at ___ university in Hue.", "a": ["a"], "explain": "\"university\" đọc /juː/ là phụ âm → a." },
+        { "type": "mcq", "q": "Câu nào đúng?", "options": ["The children need the love.", "Children need love.", "A children need love.", "Children need a love."], "a": 1, "explain": "Nói chung: bỏ trống cả hai." },
+        { "type": "mcq", "q": "Câu nào SAI?", "options": ["The sun is very hot.", "I play the piano.", "She is an university student.", "The internet is useful."], "a": 2, "explain": "\"university\" bắt đầu bằng âm /j/ → a university." }
       ],
-      [
-       "___ honest man",
-       1
+      "game": { "title": "Săn mạo từ", "how": "Điền gì vào chỗ trống? Chạm thật nhanh!", "bins": ["a", "an", "the", "∅"], "items": [["She is ___ engineer.", 1], ["___ sun is hot.", 2], ["I need ___ umbrella.", 1], ["He is ___ teacher.", 0], ["___ water is important for life.", 3], ["It is ___ best film.", 2], ["We waited ___ hour.", 1], ["She has ___ cat.", 0], ["___ children love games.", 3], ["I saw ___ moon.", 2], ["He is ___ honest man.", 1], ["She goes to ___ university.", 0], ["___ price of rice rose.", 2], ["I like ___ music.", 3], ["Give me ___ apple.", 1], ["She is ___ European.", 0]] }
+    },
+    {
+      "id": "g04",
+      "title": "Động từ to be và động từ nối",
+      "en": "Be and linking verbs",
+      "level": "A1",
+      "goal": "Chia đúng am/is/are và dùng các động từ nối như become, seem, look với tính từ.",
+      "theory": [
+        { "h": "Chia to be ở hiện tại", "p": "I am · he/she/it is · you/we/they are. Phủ định thêm not (isn't, aren't). Câu hỏi đảo be lên trước: Are you ready?", "f": "S + am/is/are + N/Adj", "v": { "type": "bins", "bins": [{ "label": "AM", "em": "🙋", "items": ["I"] }, { "label": "IS", "em": "👤", "items": ["he / she / it", "the city", "water"] }, { "label": "ARE", "em": "👥", "items": ["you / we / they", "my parents"] }] } },
+        { "h": "Động từ nối (linking verbs)", "p": "Một số động từ nối chủ ngữ với tính từ, giống như to be: become, seem, look, feel, sound, taste, remain, get. Sau chúng là tính từ, không phải trạng từ.", "f": "S + become/seem/look… + Adj", "v": { "type": "train", "cars": [{ "t": "Online shopping", "r": "S" }, { "t": "has become", "r": "V" }, { "t": "popular", "r": "C" }] } },
+        { "h": "There is / There are", "p": "Dùng để nói có cái gì ở đâu. Động từ chia theo danh từ đứng ngay sau.", "f": "There is + N số ít  ·  There are + N số nhiều", "v": { "type": "bins", "bins": [{ "label": "THERE IS", "em": "🌳", "items": ["a park", "some milk"] }, { "label": "THERE ARE", "em": "🌳🌳", "items": ["two parks", "many cars"] }] } }
       ],
-      [
-       "___ best day",
-       2
-      ]
-     ],
-     "explain": "an hour, an honest (h câm); a university (âm /j/); the moon (duy nhất), the best (so sánh nhất); happiness nói chung bỏ trống."
+      "examples": [
+        { "en": "The city is crowded and noisy.", "vi": "Thành phố đông đúc và ồn ào." },
+        { "en": "Online shopping has become very popular.", "vi": "Mua sắm trực tuyến đã trở nên rất phổ biến." },
+        { "en": "The soup tastes delicious.", "vi": "Món súp có vị rất ngon." },
+        { "en": "There are many parks near my house.", "vi": "Có nhiều công viên gần nhà tôi." }
+      ],
+      "mistakes": [
+        { "wrong": "She looks happily.", "right": "She looks happy.", "why": "Sau động từ nối dùng tính từ." },
+        { "wrong": "There is many problems.", "right": "There are many problems.", "why": "\"problems\" số nhiều nên dùng \"are\"." },
+        { "wrong": "I am agree with you.", "right": "I agree with you.", "why": "\"agree\" là động từ thường, không đi với \"am\"." }
+      ],
+      "tip": "\"I am agree\" là lỗi rất hay gặp của người Việt trong Writing Task 2. Viết \"I agree\" hoặc \"I am in agreement\".",
+      "quiz": [
+        { "type": "fill", "q": "My friends ___ at the library now. (be)", "a": ["are"], "explain": "Chủ ngữ số nhiều." },
+        { "type": "mcq", "q": "\"The plan sounds ___.\"", "options": ["well", "good", "goodly", "better than"], "a": 1, "explain": "Sau động từ nối \"sound\" dùng tính từ \"good\"." },
+        { "type": "fill", "q": "There ___ a big supermarket near here. (is/are)", "a": ["is"], "explain": "\"a big supermarket\" số ít." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["I am agree with this idea.", "I agree with this idea.", "I am agreeing this idea.", "I agreed with this idea now."], "a": 1, "explain": "\"agree\" là động từ thường." },
+        { "type": "fill", "q": "The weather ___ colder in November. (get – hiện tại đơn)", "a": ["gets"], "explain": "\"get\" + tính từ: trở nên; chủ ngữ số ít thêm -s." },
+        { "type": "mcq", "q": "\"She seems ___ today.\"", "options": ["tiredly", "tired", "tire", "tiring"], "a": 1, "explain": "Sau \"seem\" dùng tính từ; \"tired\" mô tả cảm giác của người." },
+        { "type": "order", "words": ["more expensive", "has become", "housing", "recently"], "a": "housing has become more expensive recently", "explain": "S + become + tính từ + thời gian." },
+        { "type": "fill", "q": "___ there any questions? (Is/Are)", "a": ["are"], "explain": "\"questions\" số nhiều, câu hỏi đảo \"Are\"." },
+        { "type": "spot", "s": "She looks happily today.", "w": 2, "fix": ["happy", "happiness", "more happily"], "a": 0, "explain": "Sau động từ nối \"look\" dùng tính từ: She looks happy." },
+        { "type": "sort", "q": "Chọn am, is hay are.", "bins": ["am", "is", "are"], "items": [["I ___", 0], ["The news ___", 1], ["My parents ___", 2], ["Everyone ___", 1], ["You ___", 2], ["The children ___", 2]], "explain": "I am; news, everyone đi với is; you, parents, children đi với are." }
+      ],
+      "memo": { "em": "🟰", "title": "To be là dấu bằng", "text": "She = happy. Động từ nối (become, seem, look, feel, sound, taste) cũng là dấu bằng, nên sau nó là TÍNH TỪ. Thần chú: \"I agree\", không bao giờ \"I am agree\"." },
+      "visual": { "type": "train", "alt": "The soup tastes delicious", "cars": [{ "t": "The soup", "r": "S" }, { "t": "tastes", "r": "V" }, { "t": "delicious", "r": "C" }] },
+      "game": { "title": "Dấu bằng", "how": "Điền am, is hay are? Chạm thật nhanh!", "bins": ["am", "is", "are"], "items": [["I ___ tired.", 0], ["She ___ a nurse.", 1], ["They ___ late.", 2], ["The city ___ crowded.", 1], ["We ___ ready.", 2], ["I ___ from Hue.", 0], ["My shoes ___ new.", 2], ["Water ___ cold.", 1], ["You ___ right.", 2], ["The news ___ good.", 1], ["I ___ hungry.", 0], ["Tom and Anna ___ friends.", 2], ["It ___ sunny.", 1], ["People ___ friendly here.", 2], ["I ___ a student.", 0], ["Information ___ useful.", 1]] }
     },
     {
-     "type": "spot",
-     "s": "The smoking is bad for your health.",
-     "w": 0,
-     "fix": [
-      "(bỏ The)",
-      "A",
-      "An"
-     ],
-     "a": 0,
-     "explain": "Nói chung về hút thuốc → không mạo từ: Smoking is bad for your health."
+      "id": "g05",
+      "title": "Thì hiện tại đơn",
+      "en": "Present simple",
+      "level": "A1",
+      "goal": "Dùng hiện tại đơn cho thói quen, sự thật và mô tả số liệu; chia đúng ngôi thứ ba số ít.",
+      "theory": [
+        { "h": "Khi nào dùng", "p": "Thói quen (I get up at 6), sự thật chung (Water boils at 100°C), lịch trình cố định (The train leaves at 8), mô tả biểu đồ hay quy trình không có thời gian.", "f": "S + V(s/es)" },
+        { "h": "Ngôi thứ ba số ít thêm -s/-es", "p": "he/she/it hoặc danh từ số ít, không đếm được: works, watches, goes, studies (y → ies), has.", "f": "He works · She studies · It has", "v": { "type": "bins", "bins": [{ "label": "I / you / we / they", "em": "👥", "items": ["work", "study", "go", "have"] }, { "label": "he / she / it", "em": "👤", "items": ["works", "studies", "goes", "has"], "color": "#d6453d" }] } },
+        { "h": "Phủ định và câu hỏi dùng do/does", "p": "Sau do/does/doesn't/don't, động từ trở về nguyên mẫu, không thêm -s.", "f": "S + don't/doesn't + V  ·  Do/Does + S + V?", "v": { "type": "train", "cars": [{ "t": "She", "r": "S" }, { "t": "doesn't eat", "r": "V" }, { "t": "meat", "r": "O" }] } }
+      ],
+      "examples": [
+        { "en": "My mother works in a hospital.", "vi": "Mẹ tôi làm việc trong bệnh viện." },
+        { "en": "Most people use smartphones every day.", "vi": "Hầu hết mọi người dùng điện thoại thông minh hằng ngày." },
+        { "en": "He doesn't eat meat.", "vi": "Anh ấy không ăn thịt." },
+        { "en": "The diagram shows how paper is recycled.", "vi": "Sơ đồ cho thấy giấy được tái chế như thế nào." }
+      ],
+      "mistakes": [
+        { "wrong": "She go to school by bus.", "right": "She goes to school by bus.", "why": "Ngôi thứ ba số ít phải thêm -es." },
+        { "wrong": "He doesn't likes tea.", "right": "He doesn't like tea.", "why": "Sau \"doesn't\" dùng động từ nguyên mẫu." },
+        { "wrong": "Technology help people.", "right": "Technology helps people.", "why": "\"Technology\" là danh từ không đếm được, động từ số ít." }
+      ],
+      "tip": "Câu mở bài Writing Task 1 thường dùng hiện tại đơn: \"The chart shows/illustrates/compares…\". Nhớ thêm -s.",
+      "quiz": [
+        { "type": "fill", "q": "She ___ English every evening. (study)", "a": ["studies"], "explain": "Phụ âm + y → ies." },
+        { "type": "fill", "q": "My father ___ coffee. (not drink)", "a": ["doesn't drink", "does not drink"], "explain": "doesn't + động từ nguyên mẫu." },
+        { "type": "mcq", "q": "\"The graph ___ the number of tourists.\"", "options": ["show", "shows", "showing", "is show"], "a": 1, "explain": "Chủ ngữ số ít, hiện tại đơn." },
+        { "type": "fill", "q": "___ your brother live in Da Nang? (Do/Does)", "a": ["does"], "explain": "Chủ ngữ \"your brother\" ngôi ba số ít." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["Water boil at 100 degrees.", "Water boils at 100 degrees.", "Water is boil at 100 degrees.", "Water boiling at 100 degrees."], "a": 1, "explain": "Sự thật khoa học; \"water\" không đếm được → boils." },
+        { "type": "fill", "q": "He ___ a lot of friends. (have)", "a": ["has"], "explain": "have → has với ngôi thứ ba số ít." },
+        { "type": "fill", "q": "The museum ___ at 9 a.m. (open)", "a": ["opens"], "explain": "Lịch trình cố định." },
+        { "type": "order", "words": ["usually", "walk", "to work", "I"], "a": "I usually walk to work", "explain": "Trạng từ tần suất đứng trước động từ thường." },
+        { "type": "spot", "s": "He doesn't likes green tea.", "w": 2, "fix": ["like", "liked", "liking"], "a": 0, "explain": "Sau doesn't động từ \"tháo đuôi\": He doesn't like green tea." },
+        { "type": "sort", "q": "Thêm đuôi gì cho ngôi thứ ba số ít?", "bins": ["+ s", "+ es", "y → ies"], "items": [["work", 0], ["watch", 1], ["study", 2], ["play", 0], ["go", 1], ["fly", 2]], "explain": "works, plays (nguyên âm + y chỉ thêm s); watches, goes; studies, flies." }
+      ],
+      "memo": { "em": "🔁", "title": "Thói quen lặp lại", "text": "Việc lặp lại mỗi ngày dùng hiện tại đơn. He, she, it \"đeo đuôi S\": She works. Gặp do/does thì \"tháo đuôi\": She doesn't work." },
+      "visual": { "type": "timeline", "alt": "Hành động lặp lại đều trên trục thời gian", "marks": [{ "kind": "repeat", "label": "every day · always · usually", "c": "#2f6fd6" }] },
+      "game": { "title": "Đeo đuôi S", "how": "Động từ trong ngoặc cần đuôi s/es không?", "bins": ["V nguyên mẫu", "V + s/es"], "items": [["She ___ (work) here.", 1], ["They ___ (live) in Hanoi.", 0], ["My dog ___ (sleep) a lot.", 1], ["I ___ (drink) tea.", 0], ["He doesn't ___ (eat) meat.", 0], ["Water ___ (boil) at 100°C.", 1], ["We ___ (play) chess.", 0], ["The shop ___ (open) at 8.", 1], ["Does she ___ (like) it?", 0], ["Tom ___ (watch) TV.", 1], ["You ___ (speak) well.", 0], ["It ___ (rain) a lot here.", 1], ["My parents ___ (work) hard.", 0], ["Lan ___ (study) English.", 1], ["People ___ (need) sleep.", 0], ["The graph ___ (show) sales.", 1]] }
     },
     {
-     "type": "spot",
-     "s": "She is a honest person.",
-     "w": 2,
-     "fix": [
-      "an",
-      "the",
-      "(bỏ)"
-     ],
-     "a": 0,
-     "explain": "h câm, âm đầu /ɒ/ → an honest person."
+      "id": "g06",
+      "title": "Hiện tại tiếp diễn và so sánh với hiện tại đơn",
+      "en": "Present continuous",
+      "level": "A2",
+      "goal": "Dùng hiện tại tiếp diễn cho việc đang xảy ra hoặc xu hướng đang thay đổi, và phân biệt với hiện tại đơn.",
+      "theory": [
+        { "h": "Cấu trúc", "p": "am/is/are + V-ing. Phủ định: isn't/aren't + V-ing. Câu hỏi: Are you working?", "f": "S + am/is/are + V-ing", "v": { "type": "train", "cars": [{ "t": "I", "r": "S" }, { "t": "am cooking", "r": "V" }, { "t": "dinner", "r": "O" }, { "t": "now", "r": "T" }] } },
+        { "h": "Khi nào dùng", "p": "Việc đang diễn ra lúc nói (I'm cooking now), việc tạm thời (She is living with her aunt this month), xu hướng đang thay đổi (More people are working from home).", "f": "now · at the moment · these days · increasingly", "v": { "type": "bins", "bins": [{ "label": "Đang xảy ra", "em": "🎬", "items": ["now", "at the moment", "Look! Listen!"] }, { "label": "Xu hướng", "em": "📈", "items": ["these days", "more and more", "increasingly"], "color": "#2f9e5b" }] } },
+        { "h": "Động từ trạng thái không dùng -ing", "p": "know, believe, want, need, like, own, understand, seem thường không chia tiếp diễn: \"I know\" chứ không phải \"I am knowing\".", "f": "know · want · need · believe", "v": { "type": "bins", "bins": [{ "label": "KHÔNG -ing", "em": "🧠", "items": ["know", "want", "need", "believe"], "color": "#d6453d" }, { "label": "Có -ing", "em": "🏃", "items": ["eat", "run", "work", "study"], "color": "#2f9e5b" }] } }
+      ],
+      "examples": [
+        { "en": "Look! It is snowing.", "vi": "Nhìn kìa! Tuyết đang rơi." },
+        { "en": "More and more young people are moving to cities.", "vi": "Ngày càng nhiều người trẻ chuyển lên thành phố." },
+        { "en": "I usually take the bus, but today I am walking.", "vi": "Tôi thường đi xe buýt, nhưng hôm nay tôi đi bộ." },
+        { "en": "She doesn't understand the question.", "vi": "Cô ấy không hiểu câu hỏi." }
+      ],
+      "mistakes": [
+        { "wrong": "I am knowing the answer.", "right": "I know the answer.", "why": "\"know\" là động từ trạng thái." },
+        { "wrong": "She cooking dinner now.", "right": "She is cooking dinner now.", "why": "Thiếu \"is\"." },
+        { "wrong": "Every day I am going to school.", "right": "Every day I go to school.", "why": "Thói quen dùng hiện tại đơn." }
+      ],
+      "tip": "Trong Speaking và Writing, hiện tại tiếp diễn giúp nói về xu hướng: \"Cities are becoming more crowded.\"",
+      "quiz": [
+        { "type": "fill", "q": "Be quiet! The baby ___ . (sleep)", "a": ["is sleeping"], "explain": "Đang xảy ra lúc nói." },
+        { "type": "mcq", "q": "\"I ___ what you mean.\"", "options": ["am understanding", "understand", "understanding", "am understand"], "a": 1, "explain": "\"understand\" là động từ trạng thái." },
+        { "type": "mcq", "q": "\"He ___ to the gym three times a week.\"", "options": ["is going", "goes", "go", "going"], "a": 1, "explain": "Thói quen: hiện tại đơn." },
+        { "type": "fill", "q": "These days, more people ___ online. (shop)", "a": ["are shopping"], "explain": "Xu hướng đang diễn ra." },
+        { "type": "fill", "q": "They ___ TV at the moment. (not watch)", "a": ["aren't watching", "are not watching"], "explain": "Phủ định tiếp diễn." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["She is wanting a new phone.", "She wants a new phone.", "She want a new phone.", "She wanting a new phone."], "a": 1, "explain": "\"want\" là động từ trạng thái, chia hiện tại đơn." },
+        { "type": "order", "words": ["is", "the population", "rapidly", "growing"], "a": "the population is growing rapidly", "explain": "S + is + V-ing + trạng từ." },
+        { "type": "fill", "q": "What ___ you doing now? (be)", "a": ["are"], "explain": "Câu hỏi tiếp diễn: Are/Is + S + V-ing." },
+        { "type": "spot", "s": "I am knowing the answer.", "w": 2, "fix": ["→ I know the answer", "knew", "to know"], "a": 0, "explain": "\"know\" là động từ trạng thái, không chia -ing: I know the answer." },
+        { "type": "sort", "q": "Dấu hiệu này đi với thì nào?", "bins": ["Hiện tại đơn", "Hiện tại tiếp diễn"], "items": [["every Sunday", 0], ["right now", 1], ["usually", 0], ["at the moment", 1], ["these days", 1], ["always", 0]], "explain": "Thói quen: every, usually, always. Đang diễn ra hoặc xu hướng: now, at the moment, these days." }
+      ],
+      "memo": { "em": "🎬", "title": "Máy quay đang chạy", "text": "Hiện tại tiếp diễn như máy quay đang ghi hình: am/is/are + V-ing. Động từ \"trong đầu\" (know, want, like, need, believe) không quay được, nên không thêm -ing." },
+      "visual": { "type": "timeline", "alt": "Hành động đang diễn ra quanh thời điểm hiện tại", "marks": [{ "kind": "wave", "label": "đang diễn ra", "c": "#d6453d" }] },
+      "game": { "title": "Đơn hay tiếp diễn?", "how": "Chọn dạng đúng cho động từ trong ngoặc.", "bins": ["V(s)", "am/is/are V-ing"], "items": [["Look! It ___ (snow).", 1], ["I usually ___ (walk) to school.", 0], ["She ___ (know) the answer.", 0], ["Be quiet! The baby ___ (sleep).", 1], ["Water ___ (freeze) at 0°C.", 0], ["More people ___ (work) from home these days.", 1], ["He ___ (want) a new phone.", 0], ["Listen! Someone ___ (sing).", 1], ["We ___ (go) to church every Sunday.", 0], ["They ___ (watch) TV right now.", 1], ["I ___ (need) help.", 0], ["Prices ___ (rise) at the moment.", 1], ["She always ___ (forget) her keys.", 0], ["What ___ you ___ (do) now?", 1], ["My father ___ (work) in a bank.", 0], ["Cities ___ (become) more crowded.", 1]] }
     },
     {
-     "type": "mcq",
-     "q": "\"I met a man yesterday. ___ man was very kind.\"",
-     "options": [
-      "A",
-      "The",
-      "An",
-      "(bỏ trống)"
-     ],
-     "a": 1,
-     "explain": "Nhắc lần hai → THE."
-    },
-    {
-     "type": "mcq",
-     "q": "\"___ price of houses has risen sharply.\"",
-     "options": [
-      "A",
-      "The",
-      "(bỏ trống)",
-      "An"
-     ],
-     "a": 1,
-     "explain": "Có \"of houses\" xác định → THE."
-    },
-    {
-     "type": "fill",
-     "q": "He wants to be ___ doctor.",
-     "a": [
-      "a"
-     ],
-     "explain": "Nghề nghiệp, số ít."
-    },
-    {
-     "type": "fill",
-     "q": "It is ___ most beautiful beach in Vietnam.",
-     "a": [
-      "the"
-     ],
-     "explain": "So sánh nhất → the."
-    },
-    {
-     "type": "fill",
-     "q": "She studies at ___ university in Hue.",
-     "a": [
-      "a"
-     ],
-     "explain": "\"university\" đọc /juː/ là phụ âm → a."
-    },
-    {
-     "type": "mcq",
-     "q": "Câu nào đúng?",
-     "options": [
-      "The children need the love.",
-      "Children need love.",
-      "A children need love.",
-      "Children need a love."
-     ],
-     "a": 1,
-     "explain": "Nói chung: bỏ trống cả hai."
-    },
-    {
-     "type": "mcq",
-     "q": "Câu nào SAI?",
-     "options": [
-      "The sun is very hot.",
-      "I play the piano.",
-      "She is an university student.",
-      "The internet is useful."
-     ],
-     "a": 2,
-     "explain": "\"university\" bắt đầu bằng âm /j/ → a university."
+      "id": "g07",
+      "title": "Ôn tập chương 1: viết câu đơn chuẩn",
+      "en": "Chapter 1 review",
+      "level": "A2",
+      "goal": "Gộp lại câu đơn, danh từ, mạo từ, to be và hai thì hiện tại; tự sửa các lỗi hay gặp.",
+      "theory": [
+        { "h": "Checklist 5 bước cho mỗi câu", "p": "1) Có chủ ngữ chưa? 2) Có động từ chưa? 3) Động từ đã chia đúng số ít/số nhiều? 4) Danh từ đếm được số ít đã có a/an/the? 5) Thì có hợp với thời gian không?", "f": "S? V? hoà hợp? mạo từ? thì?" },
+        { "h": "Hiện tại đơn hay tiếp diễn", "p": "Thói quen, sự thật → hiện tại đơn. Đang xảy ra, tạm thời, xu hướng → hiện tại tiếp diễn.", "f": "every day → V(s)  ·  now → am/is/are V-ing", "v": { "type": "bins", "bins": [{ "label": "every day → V(s)", "em": "🔁", "items": ["I go", "She goes"] }, { "label": "now → am/is/are V-ing", "em": "🎬", "items": ["I am going", "She is going"], "color": "#d6453d" }] } }
+      ],
+      "examples": [
+        { "en": "Nowadays, many families are buying electric cars.", "vi": "Ngày nay, nhiều gia đình đang mua ô tô điện." },
+        { "en": "An electric car costs more than a petrol car.", "vi": "Ô tô điện đắt hơn ô tô chạy xăng." },
+        { "en": "The information on the website is useful.", "vi": "Thông tin trên trang web rất hữu ích." }
+      ],
+      "mistakes": [
+        { "wrong": "Nowaday, people is busy.", "right": "Nowadays, people are busy.", "why": "\"Nowadays\" có -s; \"people\" số nhiều đi với \"are\"." },
+        { "wrong": "Child need a safe place.", "right": "Children need a safe place.", "why": "Nói chung dùng số nhiều." }
+      ],
+      "tip": "Trước khi nộp bài viết, dành 2 phút soát lại theo checklist 5 bước. Phần lớn lỗi ngữ pháp ở band 4–5 nằm ở năm chỗ này.",
+      "quiz": [
+        { "type": "mcq", "q": "Câu nào đúng hoàn toàn?", "options": ["The people in my town is friendly.", "People in my town are friendly.", "People in my town friendly.", "A people in my town are friendly."], "a": 1, "explain": "Nói chung: People + are." },
+        { "type": "fill", "q": "My sister ___ for a bank. (work – thói quen)", "a": ["works"], "explain": "Hiện tại đơn, ngôi ba số ít." },
+        { "type": "fill", "q": "Right now, we ___ for the bus. (wait)", "a": ["are waiting"], "explain": "\"Right now\" → tiếp diễn." },
+        { "type": "mcq", "q": "\"There ___ some milk in the fridge.\"", "options": ["are", "is", "be", "have"], "a": 1, "explain": "\"milk\" không đếm được." },
+        { "type": "fill", "q": "She is ___ honest person. (a/an)", "a": ["an"], "explain": "\"honest\" có h câm, đọc bằng âm nguyên âm." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["I am disagree.", "I disagree.", "I disagreeing.", "I am not agree."], "a": 1, "explain": "\"disagree\" là động từ thường." },
+        { "type": "order", "words": ["is", "becoming", "more popular", "cycling"], "a": "cycling is becoming more popular", "explain": "Xu hướng: is becoming + tính từ." },
+        { "type": "fill", "q": "He ___ meat. He is a vegetarian. (not eat)", "a": ["doesn't eat", "does not eat"], "explain": "Sự thật về thói quen: doesn't + V." },
+        { "type": "spot", "s": "Nowadays, people is very busy.", "w": 2, "fix": ["are", "be", "was"], "a": 0, "explain": "\"people\" là số nhiều: people are." },
+        { "type": "sort", "q": "Câu nào đúng, câu nào sai?", "bins": ["Đúng", "Sai"], "items": [["I disagree.", 0], ["She are a nurse.", 1], ["There is many cars.", 1], ["It is raining now.", 0], ["He is engineer.", 1], ["Information is useful.", 0]], "explain": "Sửa: She is a nurse; There are many cars; He is an engineer." }
+      ],
+      "memo": { "em": "✋", "title": "Năm ngón tay soát lỗi", "text": "Mỗi câu đếm đủ 5 ngón: 1) Có chủ ngữ? 2) Có động từ? 3) Số ít, số nhiều khớp chưa? 4) Mạo từ đúng chưa? 5) Thì hợp với thời gian chưa?" },
+      "visual": { "type": "bins", "alt": "Năm bước soát lỗi", "bins": [{ "label": "5 NGÓN SOÁT LỖI", "em": "✋", "items": ["1. Chủ ngữ?", "2. Động từ?", "3. Số ít / số nhiều?", "4. Mạo từ?", "5. Thì?"] }] },
+      "game": { "title": "Đúng hay sai?", "how": "Câu này đúng hay sai? Soát bằng 5 ngón tay!", "bins": ["✓ Đúng", "✗ Sai"], "items": [["She is a doctor.", 0], ["He go to work.", 1], ["I am agree.", 1], ["It is hot today.", 0], ["There are many parks.", 0], ["Is raining.", 1], ["She doesn't like tea.", 0], ["I need an advice.", 1], ["They are playing now.", 0], ["The news are bad.", 1], ["He studies hard.", 0], ["I am knowing her.", 1], ["An hour is enough.", 0], ["My father a teacher.", 1], ["Children need love.", 0], ["She looks happily.", 1]] }
     }
-   ],
-   "game": {
-    "title": "Săn mạo từ",
-    "how": "Điền gì vào chỗ trống? Chạm thật nhanh!",
-    "bins": [
-     "a",
-     "an",
-     "the",
-     "∅"
-    ],
-    "items": [
-     [
-      "She is ___ engineer.",
-      1
-     ],
-     [
-      "___ sun is hot.",
-      2
-     ],
-     [
-      "I need ___ umbrella.",
-      1
-     ],
-     [
-      "He is ___ teacher.",
-      0
-     ],
-     [
-      "___ water is important for life.",
-      3
-     ],
-     [
-      "It is ___ best film.",
-      2
-     ],
-     [
-      "We waited ___ hour.",
-      1
-     ],
-     [
-      "She has ___ cat.",
-      0
-     ],
-     [
-      "___ children love games.",
-      3
-     ],
-     [
-      "I saw ___ moon.",
-      2
-     ],
-     [
-      "He is ___ honest man.",
-      1
-     ],
-     [
-      "She goes to ___ university.",
-      0
-     ],
-     [
-      "___ price of rice rose.",
-      2
-     ],
-     [
-      "I like ___ music.",
-      3
-     ],
-     [
-      "Give me ___ apple.",
-      1
-     ],
-     [
-      "She is ___ European.",
-      0
-     ]
-    ]
-   }
-  },
-  {
-   "id": "g04",
-   "title": "Động từ to be và động từ nối",
-   "en": "Be and linking verbs",
-   "level": "A1",
-   "goal": "Chia đúng am/is/are và dùng các động từ nối như become, seem, look với tính từ.",
-   "theory": [
-    {
-     "h": "Chia to be ở hiện tại",
-     "p": "I am · he/she/it is · you/we/they are. Phủ định thêm not (isn't, aren't). Câu hỏi đảo be lên trước: Are you ready?",
-     "f": "S + am/is/are + N/Adj"
-    },
-    {
-     "h": "Động từ nối (linking verbs)",
-     "p": "Một số động từ nối chủ ngữ với tính từ, giống như to be: become, seem, look, feel, sound, taste, remain, get. Sau chúng là tính từ, không phải trạng từ.",
-     "f": "S + become/seem/look… + Adj"
-    },
-    {
-     "h": "There is / There are",
-     "p": "Dùng để nói có cái gì ở đâu. Động từ chia theo danh từ đứng ngay sau.",
-     "f": "There is + N số ít  ·  There are + N số nhiều"
-    }
-   ],
-   "examples": [
-    {
-     "en": "The city is crowded and noisy.",
-     "vi": "Thành phố đông đúc và ồn ào."
-    },
-    {
-     "en": "Online shopping has become very popular.",
-     "vi": "Mua sắm trực tuyến đã trở nên rất phổ biến."
-    },
-    {
-     "en": "The soup tastes delicious.",
-     "vi": "Món súp có vị rất ngon."
-    },
-    {
-     "en": "There are many parks near my house.",
-     "vi": "Có nhiều công viên gần nhà tôi."
-    }
-   ],
-   "mistakes": [
-    {
-     "wrong": "She looks happily.",
-     "right": "She looks happy.",
-     "why": "Sau động từ nối dùng tính từ."
-    },
-    {
-     "wrong": "There is many problems.",
-     "right": "There are many problems.",
-     "why": "\"problems\" số nhiều nên dùng \"are\"."
-    },
-    {
-     "wrong": "I am agree with you.",
-     "right": "I agree with you.",
-     "why": "\"agree\" là động từ thường, không đi với \"am\"."
-    }
-   ],
-   "tip": "\"I am agree\" là lỗi rất hay gặp của người Việt trong Writing Task 2. Viết \"I agree\" hoặc \"I am in agreement\".",
-   "quiz": [
-    {
-     "type": "fill",
-     "q": "My friends ___ at the library now. (be)",
-     "a": [
-      "are"
-     ],
-     "explain": "Chủ ngữ số nhiều."
-    },
-    {
-     "type": "mcq",
-     "q": "\"The plan sounds ___.\"",
-     "options": [
-      "well",
-      "good",
-      "goodly",
-      "better than"
-     ],
-     "a": 1,
-     "explain": "Sau động từ nối \"sound\" dùng tính từ \"good\"."
-    },
-    {
-     "type": "fill",
-     "q": "There ___ a big supermarket near here. (is/are)",
-     "a": [
-      "is"
-     ],
-     "explain": "\"a big supermarket\" số ít."
-    },
-    {
-     "type": "mcq",
-     "q": "Chọn câu đúng.",
-     "options": [
-      "I am agree with this idea.",
-      "I agree with this idea.",
-      "I am agreeing this idea.",
-      "I agreed with this idea now."
-     ],
-     "a": 1,
-     "explain": "\"agree\" là động từ thường."
-    },
-    {
-     "type": "fill",
-     "q": "The weather ___ colder in November. (get – hiện tại đơn)",
-     "a": [
-      "gets"
-     ],
-     "explain": "\"get\" + tính từ: trở nên; chủ ngữ số ít thêm -s."
-    },
-    {
-     "type": "mcq",
-     "q": "\"She seems ___ today.\"",
-     "options": [
-      "tiredly",
-      "tired",
-      "tire",
-      "tiring"
-     ],
-     "a": 1,
-     "explain": "Sau \"seem\" dùng tính từ; \"tired\" mô tả cảm giác của người."
-    },
-    {
-     "type": "order",
-     "words": [
-      "more expensive",
-      "has become",
-      "housing",
-      "recently"
-     ],
-     "a": "housing has become more expensive recently",
-     "explain": "S + become + tính từ + thời gian."
-    },
-    {
-     "type": "fill",
-     "q": "___ there any questions? (Is/Are)",
-     "a": [
-      "are"
-     ],
-     "explain": "\"questions\" số nhiều, câu hỏi đảo \"Are\"."
-    }
-   ]
-  },
-  {
-   "id": "g05",
-   "title": "Thì hiện tại đơn",
-   "en": "Present simple",
-   "level": "A1",
-   "goal": "Dùng hiện tại đơn cho thói quen, sự thật và mô tả số liệu; chia đúng ngôi thứ ba số ít.",
-   "theory": [
-    {
-     "h": "Khi nào dùng",
-     "p": "Thói quen (I get up at 6), sự thật chung (Water boils at 100°C), lịch trình cố định (The train leaves at 8), mô tả biểu đồ hay quy trình không có thời gian.",
-     "f": "S + V(s/es)"
-    },
-    {
-     "h": "Ngôi thứ ba số ít thêm -s/-es",
-     "p": "he/she/it hoặc danh từ số ít, không đếm được: works, watches, goes, studies (y → ies), has.",
-     "f": "He works · She studies · It has"
-    },
-    {
-     "h": "Phủ định và câu hỏi dùng do/does",
-     "p": "Sau do/does/doesn't/don't, động từ trở về nguyên mẫu, không thêm -s.",
-     "f": "S + don't/doesn't + V  ·  Do/Does + S + V?"
-    }
-   ],
-   "examples": [
-    {
-     "en": "My mother works in a hospital.",
-     "vi": "Mẹ tôi làm việc trong bệnh viện."
-    },
-    {
-     "en": "Most people use smartphones every day.",
-     "vi": "Hầu hết mọi người dùng điện thoại thông minh hằng ngày."
-    },
-    {
-     "en": "He doesn't eat meat.",
-     "vi": "Anh ấy không ăn thịt."
-    },
-    {
-     "en": "The diagram shows how paper is recycled.",
-     "vi": "Sơ đồ cho thấy giấy được tái chế như thế nào."
-    }
-   ],
-   "mistakes": [
-    {
-     "wrong": "She go to school by bus.",
-     "right": "She goes to school by bus.",
-     "why": "Ngôi thứ ba số ít phải thêm -es."
-    },
-    {
-     "wrong": "He doesn't likes tea.",
-     "right": "He doesn't like tea.",
-     "why": "Sau \"doesn't\" dùng động từ nguyên mẫu."
-    },
-    {
-     "wrong": "Technology help people.",
-     "right": "Technology helps people.",
-     "why": "\"Technology\" là danh từ không đếm được, động từ số ít."
-    }
-   ],
-   "tip": "Câu mở bài Writing Task 1 thường dùng hiện tại đơn: \"The chart shows/illustrates/compares…\". Nhớ thêm -s.",
-   "quiz": [
-    {
-     "type": "fill",
-     "q": "She ___ English every evening. (study)",
-     "a": [
-      "studies"
-     ],
-     "explain": "Phụ âm + y → ies."
-    },
-    {
-     "type": "fill",
-     "q": "My father ___ coffee. (not drink)",
-     "a": [
-      "doesn't drink",
-      "does not drink"
-     ],
-     "explain": "doesn't + động từ nguyên mẫu."
-    },
-    {
-     "type": "mcq",
-     "q": "\"The graph ___ the number of tourists.\"",
-     "options": [
-      "show",
-      "shows",
-      "showing",
-      "is show"
-     ],
-     "a": 1,
-     "explain": "Chủ ngữ số ít, hiện tại đơn."
-    },
-    {
-     "type": "fill",
-     "q": "___ your brother live in Da Nang? (Do/Does)",
-     "a": [
-      "does"
-     ],
-     "explain": "Chủ ngữ \"your brother\" ngôi ba số ít."
-    },
-    {
-     "type": "mcq",
-     "q": "Chọn câu đúng.",
-     "options": [
-      "Water boil at 100 degrees.",
-      "Water boils at 100 degrees.",
-      "Water is boil at 100 degrees.",
-      "Water boiling at 100 degrees."
-     ],
-     "a": 1,
-     "explain": "Sự thật khoa học; \"water\" không đếm được → boils."
-    },
-    {
-     "type": "fill",
-     "q": "He ___ a lot of friends. (have)",
-     "a": [
-      "has"
-     ],
-     "explain": "have → has với ngôi thứ ba số ít."
-    },
-    {
-     "type": "fill",
-     "q": "The museum ___ at 9 a.m. (open)",
-     "a": [
-      "opens"
-     ],
-     "explain": "Lịch trình cố định."
-    },
-    {
-     "type": "order",
-     "words": [
-      "usually",
-      "walk",
-      "to work",
-      "I"
-     ],
-     "a": "I usually walk to work",
-     "explain": "Trạng từ tần suất đứng trước động từ thường."
-    }
-   ]
-  },
-  {
-   "id": "g06",
-   "title": "Hiện tại tiếp diễn và so sánh với hiện tại đơn",
-   "en": "Present continuous",
-   "level": "A2",
-   "goal": "Dùng hiện tại tiếp diễn cho việc đang xảy ra hoặc xu hướng đang thay đổi, và phân biệt với hiện tại đơn.",
-   "theory": [
-    {
-     "h": "Cấu trúc",
-     "p": "am/is/are + V-ing. Phủ định: isn't/aren't + V-ing. Câu hỏi: Are you working?",
-     "f": "S + am/is/are + V-ing"
-    },
-    {
-     "h": "Khi nào dùng",
-     "p": "Việc đang diễn ra lúc nói (I'm cooking now), việc tạm thời (She is living with her aunt this month), xu hướng đang thay đổi (More people are working from home).",
-     "f": "now · at the moment · these days · increasingly"
-    },
-    {
-     "h": "Động từ trạng thái không dùng -ing",
-     "p": "know, believe, want, need, like, own, understand, seem thường không chia tiếp diễn: \"I know\" chứ không phải \"I am knowing\".",
-     "f": "know · want · need · believe"
-    }
-   ],
-   "examples": [
-    {
-     "en": "Look! It is snowing.",
-     "vi": "Nhìn kìa! Tuyết đang rơi."
-    },
-    {
-     "en": "More and more young people are moving to cities.",
-     "vi": "Ngày càng nhiều người trẻ chuyển lên thành phố."
-    },
-    {
-     "en": "I usually take the bus, but today I am walking.",
-     "vi": "Tôi thường đi xe buýt, nhưng hôm nay tôi đi bộ."
-    },
-    {
-     "en": "She doesn't understand the question.",
-     "vi": "Cô ấy không hiểu câu hỏi."
-    }
-   ],
-   "mistakes": [
-    {
-     "wrong": "I am knowing the answer.",
-     "right": "I know the answer.",
-     "why": "\"know\" là động từ trạng thái."
-    },
-    {
-     "wrong": "She cooking dinner now.",
-     "right": "She is cooking dinner now.",
-     "why": "Thiếu \"is\"."
-    },
-    {
-     "wrong": "Every day I am going to school.",
-     "right": "Every day I go to school.",
-     "why": "Thói quen dùng hiện tại đơn."
-    }
-   ],
-   "tip": "Trong Speaking và Writing, hiện tại tiếp diễn giúp nói về xu hướng: \"Cities are becoming more crowded.\"",
-   "quiz": [
-    {
-     "type": "fill",
-     "q": "Be quiet! The baby ___ . (sleep)",
-     "a": [
-      "is sleeping"
-     ],
-     "explain": "Đang xảy ra lúc nói."
-    },
-    {
-     "type": "mcq",
-     "q": "\"I ___ what you mean.\"",
-     "options": [
-      "am understanding",
-      "understand",
-      "understanding",
-      "am understand"
-     ],
-     "a": 1,
-     "explain": "\"understand\" là động từ trạng thái."
-    },
-    {
-     "type": "mcq",
-     "q": "\"He ___ to the gym three times a week.\"",
-     "options": [
-      "is going",
-      "goes",
-      "go",
-      "going"
-     ],
-     "a": 1,
-     "explain": "Thói quen: hiện tại đơn."
-    },
-    {
-     "type": "fill",
-     "q": "These days, more people ___ online. (shop)",
-     "a": [
-      "are shopping"
-     ],
-     "explain": "Xu hướng đang diễn ra."
-    },
-    {
-     "type": "fill",
-     "q": "They ___ TV at the moment. (not watch)",
-     "a": [
-      "aren't watching",
-      "are not watching"
-     ],
-     "explain": "Phủ định tiếp diễn."
-    },
-    {
-     "type": "mcq",
-     "q": "Chọn câu đúng.",
-     "options": [
-      "She is wanting a new phone.",
-      "She wants a new phone.",
-      "She want a new phone.",
-      "She wanting a new phone."
-     ],
-     "a": 1,
-     "explain": "\"want\" là động từ trạng thái, chia hiện tại đơn."
-    },
-    {
-     "type": "order",
-     "words": [
-      "is",
-      "the population",
-      "rapidly",
-      "growing"
-     ],
-     "a": "the population is growing rapidly",
-     "explain": "S + is + V-ing + trạng từ."
-    },
-    {
-     "type": "fill",
-     "q": "What ___ you doing now? (be)",
-     "a": [
-      "are"
-     ],
-     "explain": "Câu hỏi tiếp diễn: Are/Is + S + V-ing."
-    }
-   ]
-  },
-  {
-   "id": "g07",
-   "title": "Ôn tập chương 1: viết câu đơn chuẩn",
-   "en": "Chapter 1 review",
-   "level": "A2",
-   "goal": "Gộp lại câu đơn, danh từ, mạo từ, to be và hai thì hiện tại; tự sửa các lỗi hay gặp.",
-   "theory": [
-    {
-     "h": "Checklist 5 bước cho mỗi câu",
-     "p": "1) Có chủ ngữ chưa? 2) Có động từ chưa? 3) Động từ đã chia đúng số ít/số nhiều? 4) Danh từ đếm được số ít đã có a/an/the? 5) Thì có hợp với thời gian không?",
-     "f": "S? V? hoà hợp? mạo từ? thì?"
-    },
-    {
-     "h": "Hiện tại đơn hay tiếp diễn",
-     "p": "Thói quen, sự thật → hiện tại đơn. Đang xảy ra, tạm thời, xu hướng → hiện tại tiếp diễn.",
-     "f": "every day → V(s)  ·  now → am/is/are V-ing"
-    }
-   ],
-   "examples": [
-    {
-     "en": "Nowadays, many families are buying electric cars.",
-     "vi": "Ngày nay, nhiều gia đình đang mua ô tô điện."
-    },
-    {
-     "en": "An electric car costs more than a petrol car.",
-     "vi": "Ô tô điện đắt hơn ô tô chạy xăng."
-    },
-    {
-     "en": "The information on the website is useful.",
-     "vi": "Thông tin trên trang web rất hữu ích."
-    }
-   ],
-   "mistakes": [
-    {
-     "wrong": "Nowaday, people is busy.",
-     "right": "Nowadays, people are busy.",
-     "why": "\"Nowadays\" có -s; \"people\" số nhiều đi với \"are\"."
-    },
-    {
-     "wrong": "Child need a safe place.",
-     "right": "Children need a safe place.",
-     "why": "Nói chung dùng số nhiều."
-    }
-   ],
-   "tip": "Trước khi nộp bài viết, dành 2 phút soát lại theo checklist 5 bước. Phần lớn lỗi ngữ pháp ở band 4–5 nằm ở năm chỗ này.",
-   "quiz": [
-    {
-     "type": "mcq",
-     "q": "Câu nào đúng hoàn toàn?",
-     "options": [
-      "The people in my town is friendly.",
-      "People in my town are friendly.",
-      "People in my town friendly.",
-      "A people in my town are friendly."
-     ],
-     "a": 1,
-     "explain": "Nói chung: People + are."
-    },
-    {
-     "type": "fill",
-     "q": "My sister ___ for a bank. (work – thói quen)",
-     "a": [
-      "works"
-     ],
-     "explain": "Hiện tại đơn, ngôi ba số ít."
-    },
-    {
-     "type": "fill",
-     "q": "Right now, we ___ for the bus. (wait)",
-     "a": [
-      "are waiting"
-     ],
-     "explain": "\"Right now\" → tiếp diễn."
-    },
-    {
-     "type": "mcq",
-     "q": "\"There ___ some milk in the fridge.\"",
-     "options": [
-      "are",
-      "is",
-      "be",
-      "have"
-     ],
-     "a": 1,
-     "explain": "\"milk\" không đếm được."
-    },
-    {
-     "type": "fill",
-     "q": "She is ___ honest person. (a/an)",
-     "a": [
-      "an"
-     ],
-     "explain": "\"honest\" có h câm, đọc bằng âm nguyên âm."
-    },
-    {
-     "type": "mcq",
-     "q": "Chọn câu đúng.",
-     "options": [
-      "I am disagree.",
-      "I disagree.",
-      "I disagreeing.",
-      "I am not agree."
-     ],
-     "a": 1,
-     "explain": "\"disagree\" là động từ thường."
-    },
-    {
-     "type": "order",
-     "words": [
-      "is",
-      "becoming",
-      "more popular",
-      "cycling"
-     ],
-     "a": "cycling is becoming more popular",
-     "explain": "Xu hướng: is becoming + tính từ."
-    },
-    {
-     "type": "fill",
-     "q": "He ___ meat. He is a vegetarian. (not eat)",
-     "a": [
-      "doesn't eat",
-      "does not eat"
-     ],
-     "explain": "Sự thật về thói quen: doesn't + V."
-    }
-   ]
-  }
- ]
+  ]
 }

@@ -9,9 +9,9 @@
       "level": "A2",
       "goal": "Phân biệt tính từ với trạng từ và dùng đúng so sánh hơn, so sánh nhất, so sánh bằng.",
       "theory": [
-        { "h": "Tính từ và trạng từ", "p": "Tính từ bổ nghĩa cho danh từ (a quick answer) hoặc đứng sau to be. Trạng từ bổ nghĩa cho động từ (answer quickly), thường thêm -ly. Bất quy tắc: good → well, fast → fast, hard → hard.", "f": "Adj + N  ·  V + Adv" },
-        { "h": "So sánh hơn và nhất", "p": "Tính từ ngắn: cheaper, the cheapest; big → bigger; happy → happier. Tính từ dài: more expensive, the most expensive. Bất quy tắc: good → better → the best; bad → worse → the worst.", "f": "Adj-er than · more Adj than · the Adj-est · the most Adj" },
-        { "h": "So sánh bằng và mức độ", "p": "as + adj + as (bằng), not as … as (không bằng). Nhấn mạnh mức chênh: much/far/slightly + so sánh hơn.", "f": "as cheap as · much higher than · slightly lower than" }
+        { "h": "Tính từ và trạng từ", "p": "Tính từ bổ nghĩa cho danh từ (a quick answer) hoặc đứng sau to be. Trạng từ bổ nghĩa cho động từ (answer quickly), thường thêm -ly. Bất quy tắc: good → well, fast → fast, hard → hard.", "f": "Adj + N  ·  V + Adv", "v": { "type": "train", "cars": [{ "t": "She", "r": "S" }, { "t": "speaks", "r": "V" }, { "t": "English", "r": "O" }, { "t": "fluently", "r": "M" }] } },
+        { "h": "So sánh hơn và nhất", "p": "Tính từ ngắn: cheaper, the cheapest; big → bigger; happy → happier. Tính từ dài: more expensive, the most expensive. Bất quy tắc: good → better → the best; bad → worse → the worst.", "f": "Adj-er than · more Adj than · the Adj-est · the most Adj", "v": { "type": "bins", "bins": [{ "label": "good", "em": "👍", "items": ["better", "the best"], "color": "#2f9e5b" }, { "label": "bad", "em": "👎", "items": ["worse", "the worst"], "color": "#d6453d" }, { "label": "far", "em": "🛣️", "items": ["further", "the furthest"] }] } },
+        { "h": "So sánh bằng và mức độ", "p": "as + adj + as (bằng), not as … as (không bằng). Nhấn mạnh mức chênh: much/far/slightly + so sánh hơn.", "f": "as cheap as · much higher than · slightly lower than", "v": { "type": "train", "cars": [{ "t": "Hue", "r": "S" }, { "t": "is", "r": "V" }, { "t": "as quiet as", "r": "C" }, { "t": "Hoi An", "r": "X" }] } }
       ],
       "examples": [
         { "en": "She speaks English fluently.", "vi": "Cô ấy nói tiếng Anh trôi chảy." },
@@ -33,8 +33,13 @@
         { "type": "mcq", "q": "\"Bus fares are not ___ train fares.\"", "options": ["as expensive than", "as expensive as", "so expensive than", "expensive as"], "a": 1, "explain": "not as + adj + as." },
         { "type": "mcq", "q": "Chọn câu đúng.", "options": ["She works very hardly.", "She works very hard.", "She works very hardy.", "She very hard works."], "a": 1, "explain": "\"hard\" vừa là tính từ vừa là trạng từ; \"hardly\" nghĩa là hầu như không." },
         { "type": "fill", "q": "Japan had the ___ figure of all five countries. (high)", "a": ["highest"], "explain": "So sánh nhất tính từ ngắn: the highest." },
-        { "type": "order", "words": ["much", "is", "faster", "the train"], "a": "the train is much faster", "explain": "much + so sánh hơn để nhấn mạnh." }
-      ]
+        { "type": "order", "words": ["much", "is", "faster", "the train"], "a": "the train is much faster", "explain": "much + so sánh hơn để nhấn mạnh." },
+        { "type": "spot", "s": "This phone is more cheaper than that one.", "w": 3, "fix": ["(bỏ more): is cheaper", "most", "much more"], "a": 0, "explain": "cheap là từ ngắn, chỉ thêm -er: This phone is cheaper." },
+        { "type": "sort", "q": "Thêm -er hay dùng more?", "bins": ["-er", "more"], "items": [["cheap", 0], ["expensive", 1], ["fast", 0], ["important", 1], ["big", 0], ["beautiful", 1]], "explain": "cheaper, faster, bigger; more expensive, more important, more beautiful." }
+      ],
+      "memo": { "em": "📏", "title": "Thước đo ngắn – dài", "text": "Tính từ tả danh từ, trạng từ (-ly) tả động từ. Từ ngắn (1 âm tiết) thêm -er/-est; từ dài dùng more/most. Không bao giờ dùng cả hai: \"more cheaper\" là sai." },
+      "visual": { "type": "bins", "alt": "Từ ngắn thêm -er, từ dài dùng more", "bins": [{ "label": "Ngắn: -er / -est", "em": "📏", "items": ["cheap → cheaper", "big → bigger", "easy → easier"] }, { "label": "Dài: more / most", "em": "📐", "items": ["more expensive", "more important", "most popular"], "color": "#8a4fd6" }] },
+      "game": { "title": "Tính hay trạng?", "how": "Từ tô màu nên là tính từ hay trạng từ?", "bins": ["Tính từ", "Trạng từ"], "items": [["She is a [careful] driver.", 0], ["She drives [carefully].", 1], ["The test was [easy].", 0], ["He passed [easily].", 1], ["It's a [quick] meal.", 0], ["Prices rose [quickly].", 1], ["The soup smells [good].", 0], ["He sings [well].", 1], ["That was a [bad] mistake.", 0], ["She was [badly] hurt.", 1], ["The city is [quiet].", 0], ["Please speak [quietly].", 1], ["Sales increased [sharply].", 1], ["There was a [sharp] increase.", 0], ["He works [hard].", 1], ["It's a [hard] job.", 0]] }
     },
     {
       "id": "g16",
@@ -43,8 +48,8 @@
       "level": "A2",
       "goal": "Dùng much/many, a few/a little, some/any và các giới từ in/on/at đúng chỗ.",
       "theory": [
-        { "h": "Lượng từ theo loại danh từ", "p": "Đếm được số nhiều: many, a few, few, a number of. Không đếm được: much, a little, little, an amount of. Dùng cho cả hai: a lot of, some, any, most, all.", "f": "many people · much time · a lot of both" },
-        { "h": "a few / few, a little / little", "p": "Có \"a\" mang nghĩa tích cực (một vài, đủ dùng). Không có \"a\" mang nghĩa tiêu cực (rất ít, gần như không).", "f": "a few friends (có vài) · few friends (hầu như không)" },
+        { "h": "Lượng từ theo loại danh từ", "p": "Đếm được số nhiều: many, a few, few, a number of. Không đếm được: much, a little, little, an amount of. Dùng cho cả hai: a lot of, some, any, most, all.", "f": "many people · much time · a lot of both", "v": { "type": "bins", "bins": [{ "label": "many / a few", "em": "🍎🍎", "items": ["many cars", "a few books"] }, { "label": "much / a little", "em": "🥛", "items": ["much time", "a little money"], "color": "#2f9e5b" }] } },
+        { "h": "a few / few, a little / little", "p": "Có \"a\" mang nghĩa tích cực (một vài, đủ dùng). Không có \"a\" mang nghĩa tiêu cực (rất ít, gần như không).", "f": "a few friends (có vài) · few friends (hầu như không)", "v": { "type": "bins", "bins": [{ "label": "a few / a little", "em": "🙂", "items": ["một ít, đủ dùng"], "color": "#2f9e5b" }, { "label": "few / little", "em": "😟", "items": ["rất ít, gần như không"], "color": "#d6453d" }] } },
         { "h": "in / on / at cho thời gian và nơi chốn", "p": "at + giờ, địa điểm cụ thể (at 7 p.m., at school). on + ngày, bề mặt (on Monday, on the table). in + tháng/năm/mùa, không gian bao quanh (in 2020, in July, in the city).", "f": "at 7 · on Monday · in 2020" }
       ],
       "examples": [
@@ -67,8 +72,13 @@
         { "type": "fill", "q": "We have a meeting ___ Friday. (in/on/at)", "a": ["on"], "explain": "Thứ trong tuần → on." },
         { "type": "mcq", "q": "\"He is lonely. He has ___ friends.\"", "options": ["a few", "few", "a little", "little"], "a": 1, "explain": "Nghĩa tiêu cực, danh từ đếm được → few." },
         { "type": "fill", "q": "Prices rose ___ 2018 and 2020. (between)", "a": ["between"], "explain": "between … and … cho khoảng thời gian." },
-        { "type": "order", "words": ["a little", "milk", "add", "to the tea"], "a": "add a little milk to the tea", "explain": "a little + danh từ không đếm được." }
-      ]
+        { "type": "order", "words": ["a little", "milk", "add", "to the tea"], "a": "add a little milk to the tea", "explain": "a little + danh từ không đếm được." },
+        { "type": "spot", "s": "I was born on 2001.", "w": 3, "fix": ["in", "at", "(bỏ)"], "a": 0, "explain": "Năm dùng in: I was born in 2001." },
+        { "type": "sort", "q": "Chọn in, on hay at.", "bins": ["in", "on", "at"], "items": [["___ July", 0], ["___ Friday", 1], ["___ 6 o'clock", 2], ["___ 1999", 0], ["___ New Year's Day", 1], ["___ night", 2]], "explain": "in tháng/năm; on thứ/ngày; at giờ, at night." }
+      ],
+      "memo": { "em": "⏰", "title": "Kim tự tháp IN – ON – AT", "text": "IN: khoảng lớn (tháng, năm, mùa, buổi). ON: ngày (thứ, ngày tháng). AT: điểm nhỏ (giờ, at night, at the weekend). Đếm được → many / a few; không đếm được → much / a little." },
+      "visual": { "type": "bins", "alt": "In, on, at cho thời gian", "bins": [{ "label": "IN", "em": "🗓️", "items": ["in 2024", "in May", "in summer", "in the morning"] }, { "label": "ON", "em": "📅", "items": ["on Monday", "on 2 May", "on my birthday"], "color": "#2f9e5b" }, { "label": "AT", "em": "⏰", "items": ["at 7 a.m.", "at night", "at noon"], "color": "#d6453d" }] },
+      "game": { "title": "In – On – At", "how": "Cụm thời gian này đi với giới từ nào?", "bins": ["in", "on", "at"], "items": [["___ 2030", 0], ["___ Sunday", 1], ["___ 9 p.m.", 2], ["___ winter", 0], ["___ 5 June", 1], ["___ midnight", 2], ["___ the evening", 0], ["___ Christmas Day", 1], ["___ the weekend", 2], ["___ March", 0], ["___ Monday morning", 1], ["___ noon", 2], ["___ the 1990s", 0], ["___ my birthday", 1], ["___ the moment", 2], ["___ the 21st century", 0]] }
     },
     {
       "id": "g17",
@@ -78,8 +88,8 @@
       "goal": "Nối hai ý thành câu ghép, câu phức và dùng từ nối giữa hai câu đúng dấu câu.",
       "theory": [
         { "h": "Nối trong một câu", "p": "and (thêm), but (đối lập), so (kết quả), or (lựa chọn) nối hai mệnh đề, thường có dấu phẩy trước. because (lý do), although (nhượng bộ), when, while, if mở đầu mệnh đề phụ.", "f": "S + V, but S + V  ·  Although S + V, S + V" },
-        { "h": "Nối giữa hai câu", "p": "However, Therefore, Moreover, In addition, As a result, For example đứng đầu câu sau, theo sau là dấu phẩy. Không dùng chúng như \"but\" để nối hai mệnh đề bằng dấu phẩy.", "f": "S + V. However, S + V." },
-        { "h": "because và because of", "p": "because + mệnh đề (có S + V). because of / due to + danh từ hoặc V-ing.", "f": "because it rained · because of the rain" }
+        { "h": "Nối giữa hai câu", "p": "However, Therefore, Moreover, In addition, As a result, For example đứng đầu câu sau, theo sau là dấu phẩy. Không dùng chúng như \"but\" để nối hai mệnh đề bằng dấu phẩy.", "f": "S + V. However, S + V.", "v": { "type": "bins", "bins": [{ "label": "Sai", "em": "✗", "items": ["It's cheap, however", "it's slow."], "color": "#d6453d" }, { "label": "Đúng", "em": "✓", "items": ["It's cheap. However,", "it's slow."], "color": "#2f9e5b" }] } },
+        { "h": "because và because of", "p": "because + mệnh đề (có S + V). because of / due to + danh từ hoặc V-ing.", "f": "because it rained · because of the rain", "v": { "type": "bins", "bins": [{ "label": "because + S V", "em": "🧩", "items": ["because it rained"] }, { "label": "because of + N", "em": "📦", "items": ["because of the rain"], "color": "#8a4fd6" }] } }
       ],
       "examples": [
         { "en": "I wanted to go out, but it was raining.", "vi": "Tôi muốn ra ngoài nhưng trời đang mưa." },
@@ -101,8 +111,13 @@
         { "type": "fill", "q": "She stayed home ___ she was ill. (because/because of)", "a": ["because"], "explain": "Theo sau là mệnh đề." },
         { "type": "mcq", "q": "\"Exercise improves health. ___, it reduces stress.\"", "options": ["However", "In addition", "Although", "Because"], "a": 1, "explain": "Thêm ý cùng chiều → In addition." },
         { "type": "mcq", "q": "Chọn câu đúng.", "options": ["Although it was expensive, but I bought it.", "Although it was expensive, I bought it.", "Although it was expensive. I bought it.", "It was expensive, although but I bought it."], "a": 1, "explain": "Bỏ \"but\" khi đã có \"although\"." },
-        { "type": "order", "words": ["As a result,", "prices rose.", "Demand increased."], "a": "Demand increased. As a result, prices rose.", "explain": "Nguyên nhân trước, \"As a result,\" mở đầu câu kết quả." }
-      ]
+        { "type": "order", "words": ["As a result,", "prices rose.", "Demand increased."], "a": "Demand increased. As a result, prices rose.", "explain": "Nguyên nhân trước, \"As a result,\" mở đầu câu kết quả." },
+        { "type": "spot", "s": "Although it was cold, but we went out.", "w": 4, "fix": ["(bỏ but): cold, we went", "so", "and"], "a": 0, "explain": "Although đã mang nghĩa \"mặc dù… nhưng\", không thêm but." },
+        { "type": "sort", "q": "Từ nối này thuộc nhóm nào?", "bins": ["Thêm ý", "Trái ý", "Kết quả"], "items": [["moreover", 0], ["however", 1], ["therefore", 2], ["in addition", 0], ["although", 1], ["as a result", 2]], "explain": "Thêm: moreover, in addition. Trái: however, although. Kết quả: therefore, as a result." }
+      ],
+      "memo": { "em": "🧩", "title": "Mảnh ghép nối câu", "text": "but nối trong câu, However đứng đầu câu mới + dấu phẩy. Although đã đủ nghĩa \"nhưng\", không thêm but. because + câu (S + V), because of + danh từ." },
+      "visual": { "type": "bins", "alt": "Bốn nhóm từ nối", "bins": [{ "label": "Thêm", "em": "➕", "items": ["and", "also", "moreover"] }, { "label": "Trái ý", "em": "↔️", "items": ["but", "however", "although"], "color": "#d6453d" }, { "label": "Lý do", "em": "❓", "items": ["because", "since"], "color": "#2f9e5b" }, { "label": "Kết quả", "em": "➡️", "items": ["so", "therefore"], "color": "#8a4fd6" }] },
+      "game": { "title": "Ghép mảnh", "how": "Chọn từ nối hợp nghĩa cho chỗ trống.", "bins": ["and", "but", "because", "so"], "items": [["I was tired, ___ I went to bed.", 3], ["She is smart ___ kind.", 0], ["He was late ___ he missed the bus.", 2], ["It's cheap ___ it's slow.", 1], ["It rained, ___ we stayed home.", 3], ["I like tea ___ coffee.", 0], ["She passed ___ she studied hard.", 2], ["I called, ___ nobody answered.", 1], ["Prices rose, ___ people bought less.", 3], ["He speaks French ___ German.", 0], ["We left early ___ the traffic was bad.", 2], ["The flat is small ___ comfortable.", 1], ["She was ill, ___ she didn't come.", 3], ["Cities are crowded ___ noisy.", 0], ["I stayed in ___ I felt sick.", 2], ["He tried, ___ he failed.", 1]] }
     },
     {
       "id": "g18",
@@ -111,8 +126,8 @@
       "level": "B1",
       "goal": "Gộp hai câu bằng who, which, that, where, whose để câu văn dài và tự nhiên hơn.",
       "theory": [
-        { "h": "Đại từ quan hệ", "p": "who: thay cho người. which: thay cho vật. that: thay cho người hoặc vật (trong mệnh đề xác định). where: nơi chốn. whose: sở hữu (người/vật có cái gì).", "f": "N + who/which/that/where/whose + …" },
-        { "h": "Xác định và không xác định", "p": "Xác định: cần để biết đang nói ai/cái gì, không có dấu phẩy (The man who called you is my uncle). Không xác định: chỉ thêm thông tin, có dấu phẩy, không dùng \"that\" (Hanoi, which is the capital, is busy).", "f": "không phẩy = cần thiết · có phẩy = thêm thông tin" },
+        { "h": "Đại từ quan hệ", "p": "who: thay cho người. which: thay cho vật. that: thay cho người hoặc vật (trong mệnh đề xác định). where: nơi chốn. whose: sở hữu (người/vật có cái gì).", "f": "N + who/which/that/where/whose + …", "v": { "type": "train", "cars": [{ "t": "The man", "r": "S" }, { "t": "who lives next door", "r": "X" }, { "t": "is", "r": "V" }, { "t": "a doctor", "r": "C" }] } },
+        { "h": "Xác định và không xác định", "p": "Xác định: cần để biết đang nói ai/cái gì, không có dấu phẩy (The man who called you is my uncle). Không xác định: chỉ thêm thông tin, có dấu phẩy, không dùng \"that\" (Hanoi, which is the capital, is busy).", "f": "không phẩy = cần thiết · có phẩy = thêm thông tin", "v": { "type": "bins", "bins": [{ "label": "Không phẩy", "em": "🎯", "items": ["chỉ rõ người/vật nào", "dùng được that"] }, { "label": "Có phẩy", "em": "➕", "items": ["thêm thông tin", "KHÔNG dùng that"], "color": "#d6453d" }] } },
         { "h": "Không lặp lại tân ngữ", "p": "Đại từ quan hệ đã thay cho danh từ, nên không nhắc lại nó trong mệnh đề: \"the book which I bought\" (không phải \"which I bought it\").", "f": "the book which I bought ✓" }
       ],
       "examples": [
@@ -135,8 +150,13 @@
         { "type": "mcq", "q": "\"My laptop, ___ I bought last year, is very fast.\"", "options": ["that", "which", "who", "where"], "a": 1, "explain": "Có dấu phẩy → which, không dùng that." },
         { "type": "fill", "q": "Students ___ study hard usually do well. (who/which)", "a": ["who", "that"], "explain": "Người → who." },
         { "type": "mcq", "q": "Gộp: \"I read a book. It was about space.\"", "options": ["I read a book who was about space.", "I read a book which was about space.", "I read a book which it was about space.", "I read a book where was about space."], "a": 1, "explain": "which thay cho \"It\"." },
-        { "type": "order", "words": ["which", "is polluted", "the river", "flows through the city"], "a": "the river which flows through the city is polluted", "explain": "N + which + mệnh đề + động từ chính." }
-      ]
+        { "type": "order", "words": ["which", "is polluted", "the river", "flows through the city"], "a": "the river which flows through the city is polluted", "explain": "N + which + mệnh đề + động từ chính." },
+        { "type": "spot", "s": "The girl which sits next to me is kind.", "w": 2, "fix": ["who", "where", "whose"], "a": 0, "explain": "\"girl\" là người, dùng who: The girl who sits next to me." },
+        { "type": "sort", "q": "Chọn who, which, where hay whose.", "bins": ["who", "which", "where", "whose"], "items": [["the teacher ___ helped me", 0], ["the book ___ I bought", 1], ["the city ___ I was born", 2], ["the man ___ car was stolen", 3], ["the phone ___ broke", 1], ["the people ___ work here", 0]], "explain": "Người: who; vật: which; nơi: where; sở hữu: whose." }
+      ],
+      "memo": { "em": "🪝", "title": "Cái móc gắn thêm thông tin", "text": "who = người, which = vật, where = nơi chốn, whose = của ai. Sau dấu phẩy không dùng that. Mệnh đề quan hệ đã thay tân ngữ, đừng lặp lại \"it/him\"." },
+      "visual": { "type": "bins", "alt": "Bốn đại từ quan hệ", "bins": [{ "label": "WHO", "em": "👤", "items": ["người"] }, { "label": "WHICH", "em": "📦", "items": ["vật"], "color": "#2f9e5b" }, { "label": "WHERE", "em": "📍", "items": ["nơi chốn"], "color": "#d97a1f" }, { "label": "WHOSE", "em": "🔑", "items": ["của ai"], "color": "#8a4fd6" }] },
+      "game": { "title": "Móc đúng chỗ", "how": "Chọn đại từ quan hệ cho chỗ trống.", "bins": ["who", "which", "where", "whose"], "items": [["The doctor ___ treated me was kind.", 0], ["The car ___ I bought is red.", 1], ["The hotel ___ we stayed was nice.", 2], ["The girl ___ bag was lost cried.", 3], ["People ___ exercise live longer.", 0], ["The film ___ we saw was long.", 1], ["The town ___ I grew up is small.", 2], ["A student ___ score is high wins.", 3], ["The man ___ called you is here.", 0], ["Laws ___ protect nature are vital.", 1], ["The café ___ we met has closed.", 2], ["The writer ___ book I read is famous.", 3], ["Teachers ___ inspire us matter.", 0], ["The data ___ the chart shows is clear.", 1], ["The office ___ she works is new.", 2], ["The family ___ house burned is safe.", 3]] }
     },
     {
       "id": "g19",
@@ -145,9 +165,9 @@
       "level": "B1",
       "goal": "Nói về sự thật, khả năng có thật ở tương lai và tình huống giả định ở hiện tại.",
       "theory": [
-        { "h": "Loại 0: sự thật chung", "p": "Hai vế đều hiện tại đơn: \"If you heat ice, it melts.\"", "f": "If + hiện tại đơn, hiện tại đơn" },
-        { "h": "Loại 1: có thể xảy ra", "p": "Điều kiện thật ở tương lai: \"If it rains tomorrow, we will stay home.\" Vế if dùng hiện tại đơn, không dùng will.", "f": "If + hiện tại đơn, will + V" },
-        { "h": "Loại 2: giả định trái thực tế", "p": "Tình huống tưởng tượng ở hiện tại hoặc ít khả năng: \"If I had more time, I would learn Japanese.\" Với to be, dùng \"were\" cho mọi ngôi trong văn trang trọng.", "f": "If + quá khứ đơn, would + V" }
+        { "h": "Loại 0: sự thật chung", "p": "Hai vế đều hiện tại đơn: \"If you heat ice, it melts.\"", "f": "If + hiện tại đơn, hiện tại đơn", "v": { "type": "train", "cars": [{ "t": "If you heat ice,", "r": "X" }, { "t": "it", "r": "S" }, { "t": "melts", "r": "V" }] } },
+        { "h": "Loại 1: có thể xảy ra", "p": "Điều kiện thật ở tương lai: \"If it rains tomorrow, we will stay home.\" Vế if dùng hiện tại đơn, không dùng will.", "f": "If + hiện tại đơn, will + V", "v": { "type": "train", "cars": [{ "t": "If it rains,", "r": "X" }, { "t": "we", "r": "S" }, { "t": "will stay", "r": "V" }, { "t": "home", "r": "P" }] } },
+        { "h": "Loại 2: giả định trái thực tế", "p": "Tình huống tưởng tượng ở hiện tại hoặc ít khả năng: \"If I had more time, I would learn Japanese.\" Với to be, dùng \"were\" cho mọi ngôi trong văn trang trọng.", "f": "If + quá khứ đơn, would + V", "v": { "type": "train", "cars": [{ "t": "If I were rich,", "r": "X" }, { "t": "I", "r": "S" }, { "t": "would travel", "r": "V" }] } }
       ],
       "examples": [
         { "en": "If people exercise regularly, they feel better.", "vi": "Nếu người ta tập thể dục đều, họ thấy khoẻ hơn." },
@@ -169,8 +189,13 @@
         { "type": "mcq", "q": "\"If it ___ tomorrow, the match will be cancelled.\"", "options": ["will rain", "rains", "rained", "would rain"], "a": 1, "explain": "Loại 1." },
         { "type": "mcq", "q": "\"___ you hurry, you will miss the bus.\"", "options": ["If", "Unless", "When", "Because"], "a": 1, "explain": "Unless = if not." },
         { "type": "fill", "q": "If I ___ you, I would accept the offer. (be)", "a": ["were", "was"], "explain": "Cấu trúc khuyên: If I were you." },
-        { "type": "order", "words": ["if", "people", "would be cleaner", "used public transport,", "the air"], "a": "if people used public transport, the air would be cleaner", "explain": "If + quá khứ đơn, S + would + V." }
-      ]
+        { "type": "order", "words": ["if", "people", "would be cleaner", "used public transport,", "the air"], "a": "if people used public transport, the air would be cleaner", "explain": "If + quá khứ đơn, S + would + V." },
+        { "type": "spot", "s": "If it will rain, we will stay home.", "w": 2, "fix": ["(bỏ will): If it rains", "would", "is"], "a": 0, "explain": "Vế If không dùng will: If it rains, we will stay home." },
+        { "type": "sort", "q": "Câu này là điều kiện loại mấy?", "bins": ["Loại 0", "Loại 1", "Loại 2"], "items": [["If you heat water, it boils.", 0], ["If it rains, I will stay in.", 1], ["If I had wings, I would fly.", 2], ["If you mix red and blue, you get purple.", 0], ["If you study, you will pass.", 1], ["If I were you, I would rest.", 2]], "explain": "Loại 0: sự thật; loại 1: will; loại 2: V2 + would." }
+      ],
+      "memo": { "em": "🎲", "title": "Ba nấc xác suất", "text": "Loại 0: luôn đúng (If + hiện tại, hiện tại). Loại 1: có thể xảy ra (If + hiện tại, will V). Loại 2: tưởng tượng (If + V2, would V). Quy tắc vàng: không có WILL trong vế If." },
+      "visual": { "type": "bins", "alt": "Ba loại câu điều kiện", "bins": [{ "label": "Loại 0", "em": "🔬", "items": ["luôn đúng", "If + V(s),", "V(s)"], "color": "#2f9e5b" }, { "label": "Loại 1", "em": "🎲", "items": ["có thể xảy ra", "If + V(s),", "will V"] }, { "label": "Loại 2", "em": "💭", "items": ["tưởng tượng", "If + V2,", "would V"], "color": "#8a4fd6" }] },
+      "game": { "title": "Ba nấc xác suất", "how": "Câu điều kiện này thuộc loại nào?", "bins": ["Loại 0", "Loại 1", "Loại 2"], "items": [["If you freeze water, it turns to ice.", 0], ["If she calls, I will tell her.", 1], ["If I won the lottery, I would buy a house.", 2], ["If plants get no water, they die.", 0], ["If we hurry, we will catch the bus.", 1], ["If he were taller, he would play basketball.", 2], ["If you press this, the light comes on.", 0], ["If it is sunny, we will go out.", 1], ["If I knew the answer, I would tell you.", 2], ["If people eat too much sugar, they gain weight.", 0], ["If you don't sleep, you will feel tired.", 1], ["If I lived by the sea, I would swim daily.", 2], ["If metal gets hot, it expands.", 0], ["If prices rise, people will buy less.", 1], ["If cars were free, roads would be full.", 2], ["If you mix yellow and blue, you get green.", 0]] }
     },
     {
       "id": "g20",
@@ -180,8 +205,8 @@
       "goal": "Tránh lỗi chia động từ với chủ ngữ dài, giữ cấu trúc song song, và tự sửa bài viết theo checklist.",
       "theory": [
         { "h": "Tìm đúng chủ ngữ chính", "p": "Động từ chia theo danh từ chính, không theo danh từ gần nhất: \"The quality of the products is good.\" Chủ ngữ là V-ing hoặc cụm to-V chia số ít.", "f": "The number of cars is… · A number of cars are…" },
-        { "h": "Một số chủ ngữ đặc biệt", "p": "Each/every + N số ít → động từ số ít. Everyone, nobody, something → số ít. \"The number of\" → số ít; \"a number of\" (nhiều) → số nhiều.", "f": "Everyone is · Each student has" },
-        { "h": "Cấu trúc song song", "p": "Các thành phần nối bằng and/or/but phải cùng dạng: \"reading, writing and speaking\" (không phải \"reading, write and to speak\").", "f": "V-ing, V-ing and V-ing  ·  to V, V and V" },
+        { "h": "Một số chủ ngữ đặc biệt", "p": "Each/every + N số ít → động từ số ít. Everyone, nobody, something → số ít. \"The number of\" → số ít; \"a number of\" (nhiều) → số nhiều.", "f": "Everyone is · Each student has", "v": { "type": "bins", "bins": [{ "label": "Số ít → is", "em": "👤", "items": ["everyone", "each student", "the number of"] }, { "label": "Số nhiều → are", "em": "👥", "items": ["a number of", "both", "people"], "color": "#2f9e5b" }] } },
+        { "h": "Cấu trúc song song", "p": "Các thành phần nối bằng and/or/but phải cùng dạng: \"reading, writing and speaking\" (không phải \"reading, write and to speak\").", "f": "V-ing, V-ing and V-ing  ·  to V, V and V", "v": { "type": "bins", "bins": [{ "label": "Lệch", "em": "✗", "items": ["I like reading,", "to swim and cook."], "color": "#d6453d" }, { "label": "Song song", "em": "✓", "items": ["I like reading,", "swimming and cooking."], "color": "#2f9e5b" }] } },
         { "h": "Checklist sửa bài 6 bước", "p": "1) Mỗi câu có S và V. 2) S–V hoà hợp. 3) Thì đúng mốc thời gian. 4) Danh từ số ít có mạo từ, danh từ không đếm được không thêm -s. 5) Từ nối đúng dấu câu. 6) Các vế song song cùng dạng.", "f": "S·V · hoà hợp · thì · mạo từ · từ nối · song song" }
       ],
       "examples": [
@@ -204,8 +229,13 @@
         { "type": "fill", "q": "Nobody ___ the answer. (know)", "a": ["knows"], "explain": "Nobody → số ít." },
         { "type": "mcq", "q": "Câu nào có lỗi?", "options": ["Students need more practice.", "Although it is hard, she keeps trying.", "The informations are useful.", "The city has changed a lot."], "a": 2, "explain": "\"information\" không đếm được: The information is useful." },
         { "type": "mcq", "q": "Câu nào đúng hoàn toàn?", "options": ["If I will have time, I call you.", "Last year I have visited Hue.", "The number of cars has increased since 2010.", "She is agree with me."], "a": 2, "explain": "Hoà hợp số ít và hiện tại hoàn thành với since." },
-        { "type": "order", "words": ["is", "exercising regularly", "for your health", "good"], "a": "exercising regularly is good for your health", "explain": "Chủ ngữ V-ing chia số ít." }
-      ]
+        { "type": "order", "words": ["is", "exercising regularly", "for your health", "good"], "a": "exercising regularly is good for your health", "explain": "Chủ ngữ V-ing chia số ít." },
+        { "type": "spot", "s": "Everyone have a smartphone now.", "w": 1, "fix": ["has", "having", "are having"], "a": 0, "explain": "everyone là số ít: Everyone has a smartphone." },
+        { "type": "sort", "q": "Chủ ngữ này đi với is hay are?", "bins": ["is", "are"], "items": [["The number of cars ___", 0], ["A number of students ___", 1], ["Each of the rooms ___", 0], ["The people in my town ___", 1], ["The quality of the products ___", 0], ["Both answers ___", 1]], "explain": "the number of, each, the quality of → is; a number of, people, both → are." }
+      ],
+      "memo": { "em": "🎯", "title": "Tìm ông chủ của câu", "text": "Động từ nghe theo chủ ngữ CHÍNH, không nghe cụm đứng giữa. \"The price of vegetables IS\": ông chủ là price. Everyone, each, the number of → số ít." },
+      "visual": { "type": "train", "alt": "The price of vegetables is rising", "cars": [{ "t": "The price", "r": "S" }, { "t": "of vegetables", "r": "X" }, { "t": "is rising", "r": "V" }] },
+      "game": { "title": "Ông chủ của câu", "how": "Tìm chủ ngữ chính rồi chọn is hay are.", "bins": ["is", "are"], "items": [["The price of vegetables ___ rising.", 0], ["The books on the shelf ___ old.", 1], ["Everyone ___ here.", 0], ["My friends ___ kind.", 1], ["The number of tourists ___ growing.", 0], ["A number of tourists ___ lost.", 1], ["Each student ___ a laptop user.", 0], ["People ___ busy today.", 1], ["The quality of the roads ___ poor.", 0], ["The children in the park ___ happy.", 1], ["Nobody ___ perfect.", 0], ["Both cities ___ large.", 1], ["The news ___ shocking.", 0], ["The keys to the door ___ missing.", 1], ["One of my friends ___ a doctor.", 0], ["Cars in the city ___ noisy.", 1]] }
     }
   ]
 }

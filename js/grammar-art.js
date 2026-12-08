@@ -42,9 +42,10 @@ function bins(v) {
   const n = v.bins.length; const W = 340; const bw = (W - 12 * (n + 1)) / n; const H = 40 + 26 + Math.max(...v.bins.map((b) => (b.items || []).length)) * 22 + 16;
   const body = v.bins.map((b, i) => {
     const x = 12 + i * (bw + 12); const c = b.color || BIN_C[i % 4];
+    const fit = (t, max, k) => Math.min(max, (bw - 6) / (String(t).length * k)).toFixed(1); // chữ dài thì thu nhỏ cho vừa rổ
     return `<g><path d="M${x} 52 L${x + bw} 52 L${x + bw - 10} ${H - 6} L${x + 10} ${H - 6} Z" fill="${c}14" stroke="${c}" stroke-width="2"/>
-      ${T(x + bw / 2, 22, b.em || '', 'text-anchor="middle" font-size="20"')}${T(x + bw / 2, 44, b.label, `text-anchor="middle" font-size="13.5" font-weight="700" fill="${c}"`)}
-      ${(b.items || []).map((it, k) => T(x + bw / 2, 76 + k * 22, it, 'text-anchor="middle" font-size="13" fill="#37352f"')).join('')}</g>`;
+      ${T(x + bw / 2, 22, b.em || '', 'text-anchor="middle" font-size="20"')}${T(x + bw / 2, 44, b.label, `text-anchor="middle" font-size="${fit(b.label, 13.5, 0.62)}" font-weight="700" fill="${c}"`)}
+      ${(b.items || []).map((it, k) => T(x + bw / 2, 76 + k * 22, it, `text-anchor="middle" font-size="${fit(it, 13, 0.56)}" fill="#37352f"`)).join('')}</g>`;
   }).join('');
   return { W, H, body };
 }
@@ -86,7 +87,8 @@ function timeline(v) {
     if (m.kind === 'span') { const a = X(m.from), b = X(m.to); return `<rect x="${a}" y="42" width="${b - a}" height="12" rx="6" fill="${c}" opacity=".85"/>${m.label ? T((a + b) / 2, 34, m.label, `text-anchor="middle" font-size="12" font-weight="700" fill="${c}"`) : ''}`; }
     if (m.kind === 'wave') { const a = X(m.from ?? 'now') - 34, b = X(m.to ?? 'now') + 34; let d = `M${a} 48`; for (let x = a; x < b; x += 12) d += ` q6 -9 12 0`; return `<path d="${d}" fill="none" stroke="${c}" stroke-width="3"/>${m.label ? T((a + b) / 2, 30, m.label, `text-anchor="middle" font-size="12" font-weight="700" fill="${c}"`) : ''}`; }
     if (m.kind === 'repeat') return [0, 1, 2, 3, 4].map((k) => `<circle cx="${70 + k * 58}" cy="48" r="6" fill="${c}"/>`).join('') + (m.label ? T(190, 30, m.label, `text-anchor="middle" font-size="12" font-weight="700" fill="${c}"`) : '');
-    const x = X(m.at); return `<circle cx="${x}" cy="48" r="8" fill="${c}"/>${m.label ? T(x, 30, m.label, `text-anchor="middle" font-size="12" font-weight="700" fill="${c}"`) : ''}`;
+    const x = X(m.at); const lx = Math.min(Math.max(x, tw(m.label || '', 6.6) / 2 + 4), W - tw(m.label || '', 6.6) / 2 - 4); // nhãn không tràn khung
+    return `<circle cx="${x}" cy="48" r="8" fill="${c}"/>${m.label ? T(lx, 30, m.label, `text-anchor="middle" font-size="12" font-weight="700" fill="${c}"`) : ''}`;
   }).join('');
   return { W, H, body: `<line x1="14" y1="48" x2="${W - 10}" y2="48" stroke="#9b9a97" stroke-width="2" marker-end="url(#tl)"/>
     <defs><marker id="tl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9b9a97"/></marker></defs>

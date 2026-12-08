@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.28.0 (service worker `ielts-v40`, gói hình `ielts-assets-v2`)
+Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.29.0 (service worker `ielts-v41`, gói hình `ielts-assets-v2`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -142,7 +142,7 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Từ v1.28: bài học là các thẻ trượt ngắn (vuốt hoặc bấm Tiếp): thẻ đầu là **hình ghi nhớ + mẹo nhớ** (`memo`, `visual`), mỗi thẻ lý thuyết có thể có hình riêng (`theory[].v`), ví dụ tô màu theo vai trò trong câu (`[S:…]`, `[V:…]`…), lỗi hay gặp chạm để lật. Hình vẽ bằng SVG từ dữ liệu (`js/grammar-art.js`: đoàn tàu câu, rổ phân loại, cây quyết định, trục thời gian).
 - Dạng bài tập thêm: **Tìm lỗi sai** (`spot`: chạm từ sai rồi chọn cách sửa) và **Phân loại** (`sort`: xếp từng cụm vào nhóm). Qua bài khi đúng từ 75% số câu.
 - **Game phân loại thần tốc** (`game`): mỗi thẻ có đồng hồ đếm ngược, 3 tim, đúng liên tiếp nhân điểm tới x5, lưu kỷ lục ở `gcourse.games`. Lượt đầu trong ngày mỗi bài được +1 EXP Ngữ pháp mỗi thẻ đúng (tối đa 8), ghi `gcourse.gpaid`.
-- Bản mẫu v1.28 áp dụng cho bài 1–3; 17 bài còn lại vẫn dạng cũ (không có hình, mẹo nhớ, game) cho tới khi soạn lại.
+- Từ v1.29 cả 20 bài theo mẫu mới: mỗi bài có hình ghi nhớ + mẹo nhớ, 10 câu luyện (thêm Tìm lỗi sai và Phân loại) và game 16–18 thẻ. Các bài về thì dùng trục thời gian (chấm = một lần, đoạn = kéo dài tới nay, sóng = đang diễn ra, chuỗi chấm = lặp lại). Chữ trong rổ tự thu nhỏ cho vừa, nhãn trục thời gian không tràn khung.
 - Tham khảo cách trình bày của các khoá IELTS nền tảng phổ biến (trình tự ngữ pháp gắn với Writing, lỗi hay gặp, mẹo), toàn bộ câu chữ tự soạn, không chép đề có bản quyền.
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)

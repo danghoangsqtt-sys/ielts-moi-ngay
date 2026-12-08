@@ -9,9 +9,9 @@
       "level": "A2",
       "goal": "Kể việc đã xong trong quá khứ, chia đúng động từ có quy tắc và bất quy tắc.",
       "theory": [
-        { "h": "Khi nào dùng", "p": "Việc đã xảy ra và kết thúc ở một thời điểm xác định trong quá khứ: yesterday, last year, in 2010, ago. Biểu đồ có năm trong quá khứ cũng dùng quá khứ đơn.", "f": "S + V-ed / V2" },
-        { "h": "Động từ có quy tắc và bất quy tắc", "p": "Có quy tắc thêm -ed: worked, studied, stopped. Bất quy tắc phải học thuộc: go → went, buy → bought, rise → rose, fall → fell, see → saw.", "f": "work → worked · go → went" },
-        { "h": "Phủ định và câu hỏi dùng did", "p": "Sau did/didn't, động từ về nguyên mẫu.", "f": "S + didn't + V  ·  Did + S + V?" }
+        { "h": "Khi nào dùng", "p": "Việc đã xảy ra và kết thúc ở một thời điểm xác định trong quá khứ: yesterday, last year, in 2010, ago. Biểu đồ có năm trong quá khứ cũng dùng quá khứ đơn.", "f": "S + V-ed / V2", "v": { "type": "timeline", "marks": [{ "kind": "dot", "at": 0.08, "label": "2008", "c": "#d6453d" }, { "kind": "dot", "at": 0.3, "label": "last year", "c": "#d6453d" }] } },
+        { "h": "Động từ có quy tắc và bất quy tắc", "p": "Có quy tắc thêm -ed: worked, studied, stopped. Bất quy tắc phải học thuộc: go → went, buy → bought, rise → rose, fall → fell, see → saw.", "f": "work → worked · go → went", "v": { "type": "bins", "bins": [{ "label": "Có quy tắc: + ed", "em": "✅", "items": ["worked", "studied", "stopped", "dropped"] }, { "label": "Bất quy tắc", "em": "⚠️", "items": ["go → went", "buy → bought", "rise → rose", "fall → fell"], "color": "#d6453d" }] } },
+        { "h": "Phủ định và câu hỏi dùng did", "p": "Sau did/didn't, động từ về nguyên mẫu.", "f": "S + didn't + V  ·  Did + S + V?", "v": { "type": "train", "cars": [{ "t": "She", "r": "S" }, { "t": "didn't go", "r": "V" }, { "t": "to the party", "r": "P" }] } }
       ],
       "examples": [
         { "en": "I visited my grandparents last weekend.", "vi": "Tôi đã thăm ông bà vào cuối tuần trước." },
@@ -33,8 +33,13 @@
         { "type": "fill", "q": "They ___ in London for two years, then moved back. (live)", "a": ["lived"], "explain": "Việc đã kết thúc trong quá khứ." },
         { "type": "mcq", "q": "Chọn câu đúng.", "options": ["I buyed a new bag.", "I bought a new bag.", "I did bought a new bag.", "I buy a new bag yesterday."], "a": 1, "explain": "buy → bought." },
         { "type": "fill", "q": "The number of visitors ___ to 2,000 in 2019. (drop)", "a": ["dropped"], "explain": "Gấp đôi phụ âm cuối: dropped." },
-        { "type": "order", "words": ["ago", "she", "three years", "graduated"], "a": "she graduated three years ago", "explain": "S + V-ed + khoảng thời gian + ago." }
-      ]
+        { "type": "order", "words": ["ago", "she", "three years", "graduated"], "a": "she graduated three years ago", "explain": "S + V-ed + khoảng thời gian + ago." },
+        { "type": "spot", "s": "He didn't went home last night.", "w": 2, "fix": ["go", "goes", "gone"], "a": 0, "explain": "Sau didn't dùng nguyên mẫu: He didn't go home." },
+        { "type": "sort", "q": "Động từ nào có quy tắc, động từ nào bất quy tắc?", "bins": ["+ ed", "Bất quy tắc"], "items": [["play", 0], ["see", 1], ["stop", 0], ["buy", 1], ["study", 0], ["rise", 1]], "explain": "played, stopped, studied; saw, bought, rose." }
+      ],
+      "memo": { "em": "📸", "title": "Tấm ảnh đã chụp xong", "text": "Quá khứ đơn là tấm ảnh đã chụp: có mốc thời gian đã qua (yesterday, last…, ago, in 2010). Có \"did\" rồi thì động từ về nguyên mẫu: didn't go, Did you go?" },
+      "visual": { "type": "timeline", "alt": "Một điểm trong quá khứ", "marks": [{ "kind": "dot", "at": "past", "label": "yesterday · in 2010", "c": "#d6453d" }] },
+      "game": { "title": "Quá khứ thần tốc", "how": "Động từ này thêm -ed hay bất quy tắc?", "bins": ["+ ed", "Bất quy tắc"], "items": [["walk", 0], ["eat", 1], ["fall", 1], ["drop", 0], ["write", 1], ["visit", 0], ["take", 1], ["start", 0], ["grow", 1], ["increase", 0], ["think", 1], ["decide", 0], ["make", 1], ["try", 0], ["come", 1], ["finish", 0]] }
     },
     {
       "id": "g09",
@@ -43,9 +48,9 @@
       "level": "B1",
       "goal": "Dùng hiện tại hoàn thành cho trải nghiệm và việc kéo dài đến nay; biết khi nào phải đổi sang quá khứ đơn.",
       "theory": [
-        { "h": "Cấu trúc", "p": "have/has + V3 (quá khứ phân từ): worked, gone, seen, been, done.", "f": "S + have/has + V3" },
-        { "h": "Khi nào dùng", "p": "Trải nghiệm không nói thời điểm (I have visited Japan), việc bắt đầu trong quá khứ còn kéo dài đến nay (She has lived here for ten years / since 2015), thay đổi có kết quả ở hiện tại (Prices have increased).", "f": "ever · never · already · yet · for · since" },
-        { "h": "Khác quá khứ đơn", "p": "Có thời điểm cụ thể đã qua (yesterday, in 2010, last week) thì phải dùng quá khứ đơn, không dùng hiện tại hoàn thành.", "f": "I have seen it ✓  ·  I saw it yesterday ✓" }
+        { "h": "Cấu trúc", "p": "have/has + V3 (quá khứ phân từ): worked, gone, seen, been, done.", "f": "S + have/has + V3", "v": { "type": "train", "cars": [{ "t": "She", "r": "S" }, { "t": "has worked", "r": "V" }, { "t": "here", "r": "P" }, { "t": "since 2018", "r": "T" }] } },
+        { "h": "Khi nào dùng", "p": "Trải nghiệm không nói thời điểm (I have visited Japan), việc bắt đầu trong quá khứ còn kéo dài đến nay (She has lived here for ten years / since 2015), thay đổi có kết quả ở hiện tại (Prices have increased).", "f": "ever · never · already · yet · for · since", "v": { "type": "timeline", "marks": [{ "kind": "span", "from": "past", "to": "now", "label": "for 10 years / since 2015", "c": "#2f6fd6" }] } },
+        { "h": "Khác quá khứ đơn", "p": "Có thời điểm cụ thể đã qua (yesterday, in 2010, last week) thì phải dùng quá khứ đơn, không dùng hiện tại hoàn thành.", "f": "I have seen it ✓  ·  I saw it yesterday ✓", "v": { "type": "bins", "bins": [{ "label": "have / has V3", "em": "🌉", "items": ["ever / never", "for / since", "already / yet", "so far"] }, { "label": "V2 (quá khứ)", "em": "📸", "items": ["yesterday", "last year", "in 2010", "… ago"], "color": "#d6453d" }] } }
       ],
       "examples": [
         { "en": "I have never tried sushi.", "vi": "Tôi chưa bao giờ ăn thử sushi." },
@@ -67,8 +72,13 @@
         { "type": "mcq", "q": "\"Since 2000, the population ___ significantly.\"", "options": ["grew", "grows", "has grown", "is grow"], "a": 2, "explain": "\"Since 2000\" kéo dài đến nay." },
         { "type": "fill", "q": "They ___ the project yet. (not finish)", "a": ["haven't finished", "have not finished"], "explain": "\"yet\" trong câu phủ định → hiện tại hoàn thành." },
         { "type": "mcq", "q": "for hay since: \"I have known her ___ 2012.\"", "options": ["for", "since", "ago", "during"], "a": 1, "explain": "\"since\" + mốc thời gian." },
-        { "type": "order", "words": ["has", "increased", "the cost of living", "recently"], "a": "the cost of living has increased recently", "explain": "S + has + V3 + recently." }
-      ]
+        { "type": "order", "words": ["has", "increased", "the cost of living", "recently"], "a": "the cost of living has increased recently", "explain": "S + has + V3 + recently." },
+        { "type": "spot", "s": "She lives here since 2015.", "w": 1, "fix": ["has lived", "lived", "is living"], "a": 0, "explain": "Kéo dài tới nay với since: She has lived here since 2015." },
+        { "type": "sort", "q": "Dùng for hay since?", "bins": ["for", "since"], "items": [["ten years", 0], ["2015", 1], ["Monday", 1], ["a long time", 0], ["I was a child", 1], ["three months", 0]], "explain": "for + khoảng thời gian; since + mốc bắt đầu." }
+      ],
+      "memo": { "em": "🌉", "title": "Cây cầu quá khứ – hiện tại", "text": "Hiện tại hoàn thành (have/has + V3) bắc cầu từ quá khứ tới bây giờ. Gặp mốc đã đóng (yesterday, in 2010, ago) thì cầu gãy, quay về quá khứ đơn." },
+      "visual": { "type": "timeline", "alt": "Một đoạn kéo dài từ quá khứ tới hiện tại", "marks": [{ "kind": "span", "from": "past", "to": "now", "label": "since 2015 → now", "c": "#2f6fd6" }] },
+      "game": { "title": "Cầu hay ảnh?", "how": "Chọn have/has V3 hay V2 cho chỗ trống.", "bins": ["have/has V3", "V2 (quá khứ)"], "items": [["I ___ (visit) Hue last year.", 1], ["She ___ (live) here since 2010.", 0], ["We ___ (meet) yesterday.", 1], ["Have you ever ___ (try) sushi?", 0], ["He ___ (finish) school in 2019.", 1], ["Prices ___ (rise) since 2000.", 0], ["I ___ never ___ (see) snow.", 0], ["They ___ (move) two years ago.", 1], ["I ___ already ___ (eat).", 0], ["She ___ (call) me last night.", 1], ["Technology ___ (change) our lives.", 0], ["The war ___ (end) in 1975.", 1], ["I ___ (know) him for years.", 0], ["We ___ (buy) a car last week.", 1], ["So far, sales ___ (double).", 0], ["He ___ (lose) his keys yesterday.", 1]] }
     },
     {
       "id": "g10",
@@ -77,9 +87,9 @@
       "level": "A2",
       "goal": "Chọn đúng cách nói tương lai cho dự đoán, kế hoạch và lịch hẹn.",
       "theory": [
-        { "h": "will + V", "p": "Quyết định ngay lúc nói (I'll help you), dự đoán theo ý kiến (I think cars will be cheaper), lời hứa. Dùng nhiều trong dự báo số liệu: \"is expected to\", \"will reach\".", "f": "S + will + V" },
-        { "h": "be going to + V", "p": "Kế hoạch đã định trước (I'm going to study abroad), dự đoán có dấu hiệu rõ (Look at the clouds. It's going to rain).", "f": "S + am/is/are going to + V" },
-        { "h": "Hiện tại tiếp diễn cho lịch hẹn", "p": "Việc đã sắp xếp với người khác, có thời gian cụ thể: \"I'm meeting my teacher tomorrow.\"", "f": "S + am/is/are + V-ing + thời gian tương lai" }
+        { "h": "will + V", "p": "Quyết định ngay lúc nói (I'll help you), dự đoán theo ý kiến (I think cars will be cheaper), lời hứa. Dùng nhiều trong dự báo số liệu: \"is expected to\", \"will reach\".", "f": "S + will + V", "v": { "type": "timeline", "marks": [{ "kind": "dot", "at": "now", "label": "quyết định ngay", "c": "#2f6fd6" }, { "kind": "dot", "at": "future", "label": "will V", "c": "#2f6fd6" }] } },
+        { "h": "be going to + V", "p": "Kế hoạch đã định trước (I'm going to study abroad), dự đoán có dấu hiệu rõ (Look at the clouds. It's going to rain).", "f": "S + am/is/are going to + V", "v": { "type": "train", "cars": [{ "t": "We", "r": "S" }, { "t": "are going to buy", "r": "V" }, { "t": "a house", "r": "O" }, { "t": "next year", "r": "T" }] } },
+        { "h": "Hiện tại tiếp diễn cho lịch hẹn", "p": "Việc đã sắp xếp với người khác, có thời gian cụ thể: \"I'm meeting my teacher tomorrow.\"", "f": "S + am/is/are + V-ing + thời gian tương lai", "v": { "type": "timeline", "marks": [{ "kind": "dot", "at": "future", "label": "3 p.m. tomorrow", "c": "#8a4fd6" }] } }
       ],
       "examples": [
         { "en": "The phone is ringing. I'll answer it.", "vi": "Điện thoại đang reo. Để tôi nghe." },
@@ -101,8 +111,13 @@
         { "type": "mcq", "q": "\"Look at those clouds! It ___ rain.\"", "options": ["will", "is going to", "rains", "is raining to"], "a": 1, "explain": "Có dấu hiệu rõ → be going to." },
         { "type": "fill", "q": "I ___ my dentist at 3 p.m. tomorrow. (see – lịch hẹn)", "a": ["am seeing", "'m seeing"], "explain": "Lịch đã hẹn → hiện tại tiếp diễn." },
         { "type": "fill", "q": "She will ___ you tomorrow. (help)", "a": ["help"], "explain": "will + nguyên mẫu." },
-        { "type": "order", "words": ["will", "the population", "by 2050", "double"], "a": "the population will double by 2050", "explain": "S + will + V + by + năm." }
-      ]
+        { "type": "order", "words": ["will", "the population", "by 2050", "double"], "a": "the population will double by 2050", "explain": "S + will + V + by + năm." },
+        { "type": "spot", "s": "When I will finish, I will call you.", "w": 2, "fix": ["(bỏ will): When I finish", "would", "shall"], "a": 0, "explain": "Sau when/if chỉ tương lai dùng hiện tại đơn: When I finish, I will call you." },
+        { "type": "sort", "q": "Tình huống nào dùng will, tình huống nào dùng going to?", "bins": ["will", "be going to"], "items": [["Quyết định ngay: \"Để tôi giúp!\"", 0], ["Kế hoạch đã có từ trước", 1], ["Đoán theo ý kiến: I think…", 0], ["Thấy mây đen: sắp mưa", 1], ["Lời hứa", 0], ["Đã mua vé, sẽ đi Huế", 1]], "explain": "will: quyết định ngay, đoán, hứa. going to: kế hoạch có sẵn, dấu hiệu rõ." }
+      ],
+      "memo": { "em": "🔮", "title": "Ba cánh cửa tương lai", "text": "WILL = quyết định ngay, đoán, hứa. GOING TO = kế hoạch có sẵn hoặc thấy dấu hiệu. V-ING = lịch hẹn đã chốt. Sau if/when: dùng hiện tại, không dùng will." },
+      "visual": { "type": "bins", "alt": "Ba cách nói tương lai", "bins": [{ "label": "WILL", "em": "💡", "items": ["I'll help!", "It'll rise."] }, { "label": "GOING TO", "em": "📅", "items": ["My plan", "Look, rain!"], "color": "#2f9e5b" }, { "label": "AM + V-ING", "em": "🗓️", "items": ["Meeting at 3", "Flight on Friday"], "color": "#8a4fd6" }] },
+      "game": { "title": "Will hay going to?", "how": "Đọc tình huống rồi chọn thật nhanh.", "bins": ["will", "going to"], "items": [["The phone's ringing. I ___ get it.", 0], ["Look at the clouds! It ___ rain.", 1], ["I think robots ___ replace many jobs.", 0], ["We booked a hotel. We ___ visit Hue.", 1], ["I promise I ___ call you.", 0], ["She has saved money. She ___ buy a car.", 1], ["Wait, I ___ help you.", 0], ["He's packing. He ___ travel.", 1], ["Maybe it ___ be sunny tomorrow.", 0], ["I've decided. I ___ study IELTS.", 1], ["Don't worry, I ___ be careful.", 0], ["Watch out! You ___ fall!", 1], ["Experts say prices ___ rise.", 0], ["They bought paint. They ___ paint the house.", 1], ["I'm hungry. I ___ make a sandwich.", 0], ["She's pregnant. She ___ have a baby.", 1]] }
     },
     {
       "id": "g11",
@@ -111,9 +126,9 @@
       "level": "A2",
       "goal": "Dùng can, should, must, have to, may, might để nói khả năng, lời khuyên, bắt buộc và khả năng xảy ra.",
       "theory": [
-        { "h": "Quy tắc chung", "p": "Modal + động từ nguyên mẫu không \"to\". Không thêm -s với ngôi ba. Phủ định thêm not ngay sau: can't, shouldn't, mustn't.", "f": "S + modal + V" },
+        { "h": "Quy tắc chung", "p": "Modal + động từ nguyên mẫu không \"to\". Không thêm -s với ngôi ba. Phủ định thêm not ngay sau: can't, shouldn't, mustn't.", "f": "S + modal + V", "v": { "type": "train", "cars": [{ "t": "She", "r": "S" }, { "t": "can speak", "r": "V" }, { "t": "French", "r": "O" }] } },
         { "h": "Nghĩa thường gặp", "p": "can: có thể, biết. should: nên (lời khuyên, ý kiến). must: phải (bắt buộc từ người nói). have to: phải (do quy định bên ngoài). may/might: có lẽ (khả năng thấp hơn).", "f": "can · should · must · have to · may · might" },
-        { "h": "mustn't khác don't have to", "p": "mustn't = cấm. don't have to = không cần (làm cũng được, không làm cũng được).", "f": "You mustn't smoke here ≠ You don't have to come" }
+        { "h": "mustn't khác don't have to", "p": "mustn't = cấm. don't have to = không cần (làm cũng được, không làm cũng được).", "f": "You mustn't smoke here ≠ You don't have to come", "v": { "type": "bins", "bins": [{ "label": "mustn't", "em": "🚫", "items": ["cấm làm", "You mustn't smoke."], "color": "#d6453d" }, { "label": "don't have to", "em": "🆗", "items": ["không cần", "You don't have to pay."], "color": "#2f9e5b" }] } }
       ],
       "examples": [
         { "en": "The government should invest more in public transport.", "vi": "Chính phủ nên đầu tư nhiều hơn vào giao thông công cộng." },
@@ -135,8 +150,13 @@
         { "type": "fill", "q": "Take an umbrella. It ___ rain later. (có lẽ, khả năng thấp)", "a": ["might", "may"], "explain": "might/may cho khả năng." },
         { "type": "mcq", "q": "Chọn câu đúng.", "options": ["People should to recycle.", "People should recycle.", "People shoulds recycle.", "People should recycling."], "a": 1, "explain": "should + nguyên mẫu." },
         { "type": "fill", "q": "In my country, drivers ___ wear seat belts. It's the law. (have to)", "a": ["have to"], "explain": "Quy định bên ngoài → have to." },
-        { "type": "order", "words": ["lead to", "may", "this", "health problems"], "a": "this may lead to health problems", "explain": "S + may + V + O." }
-      ]
+        { "type": "order", "words": ["lead to", "may", "this", "health problems"], "a": "this may lead to health problems", "explain": "S + may + V + O." },
+        { "type": "spot", "s": "You should to rest more.", "w": 2, "fix": ["(bỏ to): You should rest", "for", "will"], "a": 0, "explain": "Sau modal không có \"to\": You should rest more." },
+        { "type": "sort", "q": "mustn't (cấm) hay don't have to (không cần)?", "bins": ["mustn't", "don't have to"], "items": [["Cấm hút thuốc ở đây", 0], ["Chủ nhật, không cần dậy sớm", 1], ["Cấm dùng điện thoại khi thi", 0], ["Miễn phí, không cần trả tiền", 1], ["Cấm đỗ xe trước cổng", 0], ["Có xe buýt, không cần lái xe", 1]], "explain": "mustn't = cấm; don't have to = không cần thiết." }
+      ],
+      "memo": { "em": "🚦", "title": "Đèn giao thông", "text": "MUST / MUSTN'T = đèn đỏ (bắt buộc, cấm). SHOULD = đèn vàng (lời khuyên). CAN / MAY / MIGHT = đèn xanh (có thể, có lẽ). Sau modal: động từ trơn, không to, không s." },
+      "visual": { "type": "bins", "alt": "Đèn giao thông của động từ khuyết thiếu", "bins": [{ "label": "MUST", "em": "🔴", "items": ["bắt buộc", "mustn't = cấm"], "color": "#d6453d" }, { "label": "SHOULD", "em": "🟡", "items": ["nên", "lời khuyên"], "color": "#b8941a" }, { "label": "CAN / MIGHT", "em": "🟢", "items": ["có thể", "có lẽ"], "color": "#2f9e5b" }] },
+      "game": { "title": "Đèn nào?", "how": "Chọn modal hợp nghĩa nhất.", "bins": ["must", "should", "can", "might"], "items": [["You ___ wear a seat belt. It's the law.", 0], ["You look tired. You ___ rest.", 1], ["She ___ swim very well.", 2], ["Take an umbrella. It ___ rain.", 3], ["Students ___ wear a uniform.", 0], ["I think you ___ see a doctor.", 1], ["___ I open the window?", 2], ["He ___ be at home, I'm not sure.", 3], ["Drivers ___ stop at red lights.", 0], ["The government ___ invest more in schools.", 1], ["My brother ___ speak three languages.", 2], ["This ___ cause problems later.", 3], ["You ___ show your passport here.", 0], ["People ___ eat more vegetables.", 1], ["You ___ use my pen.", 2], ["We ___ go out tonight, maybe.", 3]] }
     },
     {
       "id": "g12",
@@ -146,8 +166,8 @@
       "goal": "Biết động từ nào đi với to-V, động từ nào đi với V-ing, và dùng V-ing làm chủ ngữ.",
       "theory": [
         { "h": "Động từ + to-V", "p": "want, decide, plan, hope, need, agree, refuse, learn, afford, manage, would like + to V.", "f": "decide to study · hope to travel" },
-        { "h": "Động từ + V-ing", "p": "enjoy, avoid, finish, mind, suggest, consider, keep, practise, spend time + V-ing. Sau giới từ (in, of, about, for, at, without) cũng luôn là V-ing.", "f": "enjoy reading · interested in learning" },
-        { "h": "V-ing làm chủ ngữ", "p": "Một hành động làm chủ ngữ thì dùng V-ing, động từ chia số ít: \"Reading books is relaxing.\" Cũng có thể dùng \"It is + adj + to V\".", "f": "V-ing + is…  ·  It is + adj + to V" }
+        { "h": "Động từ + V-ing", "p": "enjoy, avoid, finish, mind, suggest, consider, keep, practise, spend time + V-ing. Sau giới từ (in, of, about, for, at, without) cũng luôn là V-ing.", "f": "enjoy reading · interested in learning", "v": { "type": "train", "cars": [{ "t": "He", "r": "S" }, { "t": "is good at", "r": "V" }, { "t": "solving problems", "r": "O" }] } },
+        { "h": "V-ing làm chủ ngữ", "p": "Một hành động làm chủ ngữ thì dùng V-ing, động từ chia số ít: \"Reading books is relaxing.\" Cũng có thể dùng \"It is + adj + to V\".", "f": "V-ing + is…  ·  It is + adj + to V", "v": { "type": "train", "cars": [{ "t": "Reading books", "r": "S" }, { "t": "is", "r": "V" }, { "t": "relaxing", "r": "C" }] } }
       ],
       "examples": [
         { "en": "I enjoy cooking for my family.", "vi": "Tôi thích nấu ăn cho gia đình." },
@@ -169,8 +189,13 @@
         { "type": "fill", "q": "They agreed ___ the meeting. (cancel)", "a": ["to cancel"], "explain": "agree + to V." },
         { "type": "mcq", "q": "Chọn câu đúng.", "options": ["I avoid to eat fast food.", "I avoid eating fast food.", "I avoid eat fast food.", "I avoid ate fast food."], "a": 1, "explain": "avoid + V-ing." },
         { "type": "fill", "q": "It is important ___ enough sleep. (get)", "a": ["to get"], "explain": "It is + adj + to V." },
-        { "type": "order", "words": ["is", "a good way", "to relax", "listening to music"], "a": "listening to music is a good way to relax", "explain": "V-ing làm chủ ngữ + is." }
-      ]
+        { "type": "order", "words": ["is", "a good way", "to relax", "listening to music"], "a": "listening to music is a good way to relax", "explain": "V-ing làm chủ ngữ + is." },
+        { "type": "spot", "s": "I'm interested in learn English.", "w": 3, "fix": ["learning", "to learn", "learned"], "a": 0, "explain": "Sau giới từ \"in\" dùng V-ing: interested in learning English." },
+        { "type": "sort", "q": "Động từ này đi với to V hay V-ing?", "bins": ["to V", "V-ing"], "items": [["decide", 0], ["enjoy", 1], ["hope", 0], ["avoid", 1], ["afford", 0], ["practise", 1]], "explain": "decide/hope/afford to V; enjoy/avoid/practise V-ing." }
+      ],
+      "memo": { "em": "🎯", "title": "TO nhìn tới trước, ING đang tận hưởng", "text": "Mong muốn, kế hoạch (want, hope, decide, plan, agree) + TO V. Cảm nhận việc đang làm (enjoy, mind, avoid, finish, suggest) + V-ING. Sau giới từ (in, of, at, about): luôn V-ING." },
+      "visual": { "type": "bins", "alt": "Động từ đi với to V và V-ing", "bins": [{ "label": "+ TO V", "em": "🎯", "items": ["want", "hope", "decide", "plan", "agree"] }, { "label": "+ V-ING", "em": "😊", "items": ["enjoy", "avoid", "finish", "mind", "suggest"], "color": "#d6453d" }] },
+      "game": { "title": "TO hay ING?", "how": "Động từ này đi với gì phía sau?", "bins": ["to V", "V-ing"], "items": [["want", 0], ["finish", 1], ["plan", 0], ["mind", 1], ["agree", 0], ["suggest", 1], ["refuse", 0], ["keep", 1], ["learn", 0], ["consider", 1], ["need", 0], ["spend time", 1], ["manage", 0], ["be good at", 1], ["promise", 0], ["look forward to", 1]] }
     },
     {
       "id": "g13",
@@ -180,8 +205,8 @@
       "goal": "Chuyển câu sang bị động và dùng bị động để mô tả quy trình trong Writing Task 1.",
       "theory": [
         { "h": "Cấu trúc", "p": "be (chia theo thì) + V3. Người làm hành động có thể thêm \"by…\" hoặc bỏ đi nếu không quan trọng.", "f": "S + be + V3 (+ by …)" },
-        { "h": "Bị động theo thì", "p": "Hiện tại đơn: is/are made. Quá khứ đơn: was/were built. Hiện tại hoàn thành: has/have been changed. Với modal: can/should be done.", "f": "is made · was built · has been changed · should be done" },
-        { "h": "Khi nào dùng", "p": "Khi đối tượng nhận hành động quan trọng hơn người làm: mô tả quy trình (The leaves are dried), tin tức, văn phong học thuật.", "f": "First, the beans are washed…" }
+        { "h": "Bị động theo thì", "p": "Hiện tại đơn: is/are made. Quá khứ đơn: was/were built. Hiện tại hoàn thành: has/have been changed. Với modal: can/should be done.", "f": "is made · was built · has been changed · should be done", "v": { "type": "bins", "bins": [{ "label": "Chủ động", "em": "👷", "items": ["People speak English.", "They built it."] }, { "label": "Bị động", "em": "🔄", "items": ["English is spoken.", "It was built."], "color": "#8a4fd6" }] } },
+        { "h": "Khi nào dùng", "p": "Khi đối tượng nhận hành động quan trọng hơn người làm: mô tả quy trình (The leaves are dried), tin tức, văn phong học thuật.", "f": "First, the beans are washed…", "v": { "type": "bins", "bins": [{ "label": "Quy trình", "em": "🏭", "items": ["is collected", "are washed", "is heated", "are sent"], "color": "#2f9e5b" }] } }
       ],
       "examples": [
         { "en": "English is spoken in many countries.", "vi": "Tiếng Anh được nói ở nhiều nước." },
@@ -203,8 +228,13 @@
         { "type": "fill", "q": "Many trees ___ down since 2000. (cut – hiện tại hoàn thành, bị động)", "a": ["have been cut"], "explain": "have been + V3." },
         { "type": "mcq", "q": "Câu bị động của \"People speak Spanish in Mexico\" là:", "options": ["Spanish speaks in Mexico.", "Spanish is spoken in Mexico.", "Spanish is speak in Mexico.", "Spanish was spoke in Mexico."], "a": 1, "explain": "is + V3, bỏ \"by people\"." },
         { "type": "fill", "q": "Finally, the products ___ to shops. (send – bị động, hiện tại)", "a": ["are sent"], "explain": "send → sent." },
-        { "type": "order", "words": ["is", "the grass", "cut", "every week"], "a": "the grass is cut every week", "explain": "S + is + V3 + thời gian." }
-      ]
+        { "type": "order", "words": ["is", "the grass", "cut", "every week"], "a": "the grass is cut every week", "explain": "S + is + V3 + thời gian." },
+        { "type": "spot", "s": "The car was repair yesterday.", "w": 3, "fix": ["repaired", "repairing", "repairs"], "a": 0, "explain": "Bị động cần V3: The car was repaired yesterday." },
+        { "type": "sort", "q": "Câu chủ động hay bị động?", "bins": ["Chủ động", "Bị động"], "items": [["They grow rice here.", 0], ["Rice is grown here.", 1], ["The milk is heated.", 1], ["The farmer heats the milk.", 0], ["The road was closed.", 1], ["Police closed the road.", 0]], "explain": "Bị động có BE + V3: is grown, is heated, was closed." }
+      ],
+      "memo": { "em": "🔄", "title": "Lật ngược câu", "text": "Bị động = BE + V3. Đưa thứ chịu tác động lên đầu câu, BE chia theo thì, động từ chính luôn ở V3. Ai làm không quan trọng thì bỏ \"by…\"." },
+      "visual": { "type": "train", "alt": "The bridge was built in 1998", "cars": [{ "t": "The bridge", "r": "S" }, { "t": "was built", "r": "V" }, { "t": "in 1998", "r": "T" }] },
+      "game": { "title": "Lật ngược", "how": "Câu này chủ động hay bị động?", "bins": ["Chủ động", "Bị động"], "items": [["The bridge was built in 1998.", 1], ["Workers built the bridge.", 0], ["English is spoken here.", 1], ["People speak English here.", 0], ["The beans are roasted.", 1], ["She roasts the beans.", 0], ["The letter was sent.", 1], ["He sent the letter.", 0], ["Trees should be planted.", 1], ["We should plant trees.", 0], ["The window is broken.", 1], ["Someone broke the window.", 0], ["Rice is exported.", 1], ["Vietnam exports rice.", 0], ["The house has been sold.", 1], ["They have sold the house.", 0]] }
     },
     {
       "id": "g14",
@@ -232,8 +262,13 @@
         { "type": "fill", "q": "The documents must ___ by Friday. (sign – bị động)", "a": ["be signed"], "explain": "must + be + V3." },
         { "type": "mcq", "q": "Chọn câu đúng.", "options": ["He can drives a truck.", "He can drive a truck.", "He cans drive a truck.", "He can to drive a truck."], "a": 1, "explain": "can + nguyên mẫu." },
         { "type": "fill", "q": "I'm thinking about ___ a new laptop. (buy)", "a": ["buying"], "explain": "Sau giới từ \"about\" → V-ing." },
-        { "type": "order", "words": ["has worked", "since 2015", "at this company", "my uncle"], "a": "my uncle has worked at this company since 2015", "explain": "Hiện tại hoàn thành + since." }
-      ]
+        { "type": "order", "words": ["has worked", "since 2015", "at this company", "my uncle"], "a": "my uncle has worked at this company since 2015", "explain": "Hiện tại hoàn thành + since." },
+        { "type": "spot", "s": "Last year I have started a new job.", "w": 3, "fix": ["(bỏ have): I started", "had", "has"], "a": 0, "explain": "\"Last year\" là mốc đã qua: Last year I started a new job." },
+        { "type": "sort", "q": "Mốc thời gian này đi với thì nào?", "bins": ["V2", "have V3", "will V"], "items": [["in 2010", 0], ["since 2010", 1], ["by 2030", 2], ["two days ago", 0], ["so far", 1], ["next year", 2]], "explain": "Mốc đã qua → V2; kéo tới nay → have V3; tương lai → will." }
+      ],
+      "memo": { "em": "🗺️", "title": "Bản đồ thì", "text": "Mốc đã qua (in 2010) → V2. Từ quá khứ tới nay (since, for, so far) → have/has V3. Tương lai (by 2030) → will V. Một mốc thời gian, một thì." },
+      "visual": { "type": "timeline", "alt": "Ba mốc thời gian và ba thì", "marks": [{ "kind": "dot", "at": 0.1, "label": "2010: V2", "c": "#d6453d" }, { "kind": "span", "from": 0.3, "to": "now", "label": "since: has V3", "c": "#2f6fd6" }, { "kind": "dot", "at": "future", "label": "2030: will", "c": "#2f9e5b" }] },
+      "game": { "title": "Bản đồ thì", "how": "Mốc thời gian này đi với thì nào?", "bins": ["V2", "have/has V3", "will V"], "items": [["yesterday", 0], ["since Monday", 1], ["tomorrow", 2], ["last week", 0], ["for ten years (tới nay)", 1], ["next month", 2], ["in 1999", 0], ["already", 1], ["by 2050", 2], ["three years ago", 0], ["never (trải nghiệm)", 1], ["in the future", 2], ["when I was a child", 0], ["so far", 1], ["soon", 2], ["just (vừa mới)", 1]] }
     }
   ]
 }

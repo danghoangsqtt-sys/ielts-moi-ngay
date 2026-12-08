@@ -1,5 +1,5 @@
 // Chạy thử khoá Ngữ pháp nền tảng trong Chrome headless như người học thật:
-// mở bài 1–3, lướt hết các thẻ, làm toàn bộ câu luyện (trả lời đúng, riêng bài 1 cố ý sai 1 câu), chơi game, kiểm tra mở bài và lỗi JS.
+// mở lần lượt cả 20 bài, lướt hết các thẻ, làm toàn bộ câu luyện (trả lời đúng, riêng bài 1 cố ý sai 1 câu), chơi game, kiểm tra mở bài và lỗi JS.
 // Chạy: python -m http.server 8080 --bind 127.0.0.1, rồi node tests/grammar-play.mjs [--url ...] [--shots thư_mục]
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -64,37 +64,38 @@ try {
   await until(`!!document.querySelector('#gram')`); await click('#gram');
   check(!!(await until(`document.querySelectorAll('[data-l]').length === 20`)), 'Danh sách 20 bài');
   await shot('danh-sach');
-  const data = await c.eval(`fetch('./data/grammar/ch1.json').then((r) => r.json())`);
+  const data = { lessons: (await c.eval(`Promise.all(['ch1','ch2','ch3'].map((f) => fetch('./data/grammar/' + f + '.json').then((r) => r.json())))`)).flatMap((ch) => ch.lessons) };
+  const SHOT_L = new Set(['g01', 'g02', 'g04', 'g09', 'g14', 'g16', 'g19']); const snap = (L, name) => (SHOT_L.has(L.id) ? shot(name) : null);
 
-  for (const [li, L] of data.lessons.slice(0, 3).entries()) {
+  for (const [li, L] of data.lessons.entries()) {
     await c.eval(`document.querySelector('[data-l="${L.id}"]').click()`);
     await until(`!!document.querySelector('.gc-slide')`);
     const nS = await c.eval(`document.querySelectorAll('.gc-dots i').length`);
     const svg = await c.eval(`!!document.querySelector('.gc-slide svg.gc-art')`);
     check(svg, `${L.id}: thẻ đầu có hình ghi nhớ`, `${nS} thẻ`);
-    if (li < 3) await shot(`${L.id}-hinh-ghi-nho`);
+    await snap(L, `${L.id}-hinh-ghi-nho`);
     for (let k = 1; k < nS; k++) {
       await click('#gcNextS'); await sleep(250);
-      if (k === nS - 2) await c.eval(`document.querySelector('[data-flip]')?.click()`); await sleep(250); await shot(`${L.id}-the-${k + 1}`);
+      if (k === nS - 2) await c.eval(`document.querySelector('[data-flip]')?.click()`); await sleep(250); await snap(L, `${L.id}-the-${k + 1}`);
     }
     check(!!(await c.eval(`!!document.querySelector('#gcGo') && !!document.querySelector('#gcGame')`)), `${L.id}: thẻ cuối có nút Luyện tập và Game`);
     await click('#gcGo'); await sleep(200);
     let okN = 0;
     for (const [k, q] of L.quiz.entries()) {
       const right = !(li === 0 && k === 1);
-      if (q.type === 'spot' || q.type === 'sort') { /* chụp trước khi trả lời */ if (li === 0 || li === 2) await shot(`${L.id}-cau-${k + 1}-${q.type}`); }
+      if (q.type === 'spot' || q.type === 'sort') { /* chụp trước khi trả lời */ await snap(L, `${L.id}-cau-${k + 1}-${q.type}`); }
       const res = await c.eval(`(${ANSWER})(${JSON.stringify(q)}, ${right})`);
       if (res.includes('Chính xác') === right) okN++; else console.log('    lệch', L.id, k + 1, q.type, res);
-      if ((q.type === 'spot' || q.type === 'sort') && li === 1) await shot(`${L.id}-cau-${k + 1}-${q.type}-ket-qua`);
+      if ((q.type === 'spot' || q.type === 'sort') && SHOT_L.has(L.id)) await shot(`${L.id}-cau-${k + 1}-${q.type}-ket-qua`);
       await click('#gcNext'); await sleep(150);
     }
     check(okN === L.quiz.length, `${L.id}: chấm đúng cả ${L.quiz.length} câu`, `${okN}/${L.quiz.length}`);
     const endTxt = await until(`document.querySelector('main').innerText.includes('Đúng ') && document.querySelector('main').innerText`);
-    check(/Qua bài/.test(endTxt || ''), `${L.id}: qua bài, mở bài sau`);
+    check(/Qua bài|hoàn thành cả khoá/.test(endTxt || ''), `${L.id}: qua bài, mở bài sau`);
     if (li === 0) await shot(`${L.id}-ket-qua`);
     // Game: chơi hết, trả lời đúng
     await click('#gcGame'); await until(`!!document.querySelector('#gStart')`);
-    if (li === 1) await shot(`${L.id}-game-gioi-thieu`);
+    await snap(L, `${L.id}-game-gioi-thieu`);
     await click('#gStart');
     const deckN = L.game.items.length; let g = 0;
     for (; g < deckN; g++) {
@@ -102,7 +103,7 @@ try {
       const [txt, hl] = await c.eval(`[document.querySelector('.gc-gcard').textContent.trim(), document.querySelector('.gc-gcard .gc-hl')?.textContent || '']`);
       const it = L.game.items.find(([t]) => t.replace(/\[(?:[SVOCPTMX]:)?([^\]]+)\]/g, '$1') === txt && (!hl || t.includes('[' + hl + ']')));
       if (!it) { console.log('    không thấy thẻ', txt); break; }
-      if (g === 3) await shot(`${L.id}-game-dang-choi`);
+      if (g === 3) await snap(L, `${L.id}-game-dang-choi`);
       await c.eval(`document.querySelector('[data-b="${it[1]}"]').click()`); await sleep(450);
     }
     const gEnd = await until(`!!document.querySelector('#gAgain') && document.querySelector('.gc-game').innerText`, 5000);
@@ -111,10 +112,8 @@ try {
     await c.eval(`(async () => { const m = await import('./js/db.js'); return 1; })()`);
     await c.eval(`document.querySelector('#backBtn').click()`); await until(`document.querySelectorAll('[data-l]').length === 20`);
   }
-  const opened = await c.eval(`!document.querySelector('[data-l="g04"]').disabled`);
-  check(opened, 'Bài 4 đã mở sau khi qua bài 3');
   const gs = await c.eval(`import('./js/db.js').then((m) => m.getMeta('gcourse', {}))`);
-  check(Object.keys(gs.done || {}).length === 3 && Object.keys(gs.games || {}).length === 3, 'Lưu tiến độ và điểm game', JSON.stringify(gs.games));
+  check(Object.keys(gs.done || {}).length === 20 && Object.keys(gs.games || {}).length === 20, 'Lưu tiến độ và điểm game', JSON.stringify(gs.games));
   check(errors.length === 0, 'Không có lỗi JavaScript', errors.slice(0, 3).join(' | '));
 } catch (e) { check(false, 'Chạy thử bị dừng', e.message); }
 finally { try { ws?.close(); } catch { } chrome.kill(); }
