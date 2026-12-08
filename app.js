@@ -37,7 +37,8 @@ const state = { tab: 'today', sub: null, subTitle: '' };
 const TITLES = { today: 'Hôm nay', review: 'Ôn tập', games: 'Trò chơi', practice: 'Luyện tập', library: 'Kho bài', more: 'Thêm bài & Cài đặt' };
 const PAGE_ICON = { today: '☀️', review: '🗂️', games: '🎲', practice: '🎧', library: '📚', more: '⚙️' };
 const PAGE_SUB = { review: 'Ôn đúng lúc sắp quên, nhớ lâu hơn.', games: 'Học từ mà không thấy chán.', practice: 'Nghe, đọc, phát âm, IPA, nói và viết.', library: 'Toàn bộ từ vựng, collocation và ngữ pháp của bạn.', more: 'Nhập bài mới, nhắc học, sao lưu.' };
-function go(tab, sub = null, subTitle = '') { window.speechSynthesis?.cancel(); stopRpgWorld(); if (tab !== 'review') session = null; state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
+let W3D = null; // mô-đun Thế giới 3D, chỉ tải khi mở game
+function go(tab, sub = null, subTitle = '') { window.speechSynthesis?.cancel(); stopRpgWorld(); W3D?.stopWorld3d(); if (tab !== 'review') session = null; state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
 document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => go(b.dataset.tab));
 $('#settingsBtn').onclick = () => go('more');
 $('#backBtn').onclick = () => { if (state.sub === 'test' && test && !test.done && !confirm('Thoát bài kiểm tra? Bài đang làm sẽ không được tính.')) return; if (state.sub === 'test') test = null; if (state.sub?.startsWith('cur:')) return go('library', 'cur', 'Lộ trình chủ đề'); go(state.tab); };
@@ -271,6 +272,25 @@ const LINK_GAMES = [
   ['sort', '🗂️', 'Xếp từ theo chủ đề', 'Mỗi từ thuộc bài nào? Gắn từ vào chủ đề', 2],
 ];
 async function viewGames(el) {
+  if (state.sub === 'w3d') {
+    W3D ||= await import('./js/world3d.js');
+    return W3D.mountWorld3d(el, {
+      getCards: async () => (await all('cards')).filter((c) => c.type !== 'grammar'),
+      getRank: () => RANK,
+      getWallet: () => wallet(),
+      spendGold: (n) => spend('gold', n),
+      rewardBattle: async ({ sk, exp, gold, logKind }) => {
+        if (logKind) { await tally('games'); await bump(logKind); }
+        if (gold > 0) await earn(gold);
+        if (exp > 0) await award(sk || 'voc', exp, 'Phiêu lưu 3D');
+      },
+      onWrongCard: (c) => markWeak(c),
+      celebrate: (o) => celebrate(o),
+      goBack: () => go('games'),
+      goTab: (tab) => go(tab),
+      open2D: (msg) => { if (msg) toast(msg, 3000); go('games', 'rpg', 'Thế giới Phiêu lưu 2D'); },
+    });
+  }
   if (state.sub === 'rpg') {
     return mountRpgWorld(el, {
       getCards: async () => (await all('cards')).filter((c) => c.type !== 'grammar'),
@@ -311,11 +331,12 @@ async function viewGames(el) {
   const row = (k, em, t, d, ok) => `<div class="link-row" data-game="${k}" data-title="${t}" style="${ok ? '' : 'opacity:.4;pointer-events:none'}"><span class="em">${em}</span><div class="grow"><div class="t">${t}</div><div class="muted small">${d}</div></div><span class="muted">›</span></div>`;
   const rpgSt = await getMeta('rpg', null);
   const petN = Object.keys(rpgSt?.pets || {}).length;
-  el.innerHTML = `<button class="rpgbanner" id="openRpg">
-      <span class="cb-em">🍁</span>
-      <div class="grow"><b>Thế giới Phiêu lưu 2D (Maple × Ghost × Pokémon)</b><div class="small">5 vùng A1→C2, Lò rèn vũ khí, 10 Linh thú tiến hoá (${petN}/10) · 100% offline</div></div>
+  el.innerHTML = `<button class="rpgbanner" id="openW3d">
+      <span class="cb-em">🏯</span>
+      <div class="grow"><b>Thế giới Phiêu lưu 3D</b><div class="small">Đi khám phá làng, đồng cỏ, rừng trúc · đánh quái bằng câu hỏi, cộng EXP và chỉ số học · Linh thú ${petN}/10</div></div>
       <span class="cb-go">›</span>
     </button>
+    <div class="list" style="margin:-6px 0 14px"><div class="link-row" id="openRpg"><span class="em">🍁</span><div class="grow"><div class="t">Thế giới 2D</div><div class="muted small">Bản cuộn ngang, Lò rèn vũ khí</div></div><span class="muted">›</span></div></div>
     <label for="lsel" style="margin-top:0">Bài học</label><select id="lsel" style="margin-bottom:14px">
     <option value="">Tất cả bài (${cards.length} thẻ)</option><option value="__hard" ${pick === '__hard' ? 'selected' : ''}>⭐ Từ khó (${cards.filter((c) => c.hard || (c.lapses || 0) >= 2).length})</option><option value="__recent" ${pick === '__recent' ? 'selected' : ''}>🕘 Vừa học (${cards.filter((c) => c.seen && rungOf(c) <= 1).length})</option>
     ${lessons.map((l) => `<option ${l === pick ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
@@ -327,6 +348,7 @@ async function viewGames(el) {
     <div class="list">${LINK_GAMES.map(([k, em, t, d, min]) => row(k, em, t, d, avail[k] >= min)).join('')}</div>
     ${lessons.length < 2 ? '<p class="muted small">“Xếp từ theo chủ đề” mở khi bạn có từ 2 bài trở lên.</p>' : ''}
     <p class="muted small">Chọn sai từ nào, từ đó sẽ quay lại phần Ôn tập hôm nay.</p>`;
+  $('#openW3d').onclick = () => go('games', 'w3d', 'Thế giới Phiêu lưu 3D');
   $('#openRpg').onclick = () => go('games', 'rpg', 'Thế giới Phiêu lưu 2D');
   $('#lsel').onchange = async (e) => { await setMeta('gameLesson', e.target.value); viewGames(el); };
   el.querySelectorAll('[data-game]').forEach((b) => b.onclick = () => b.dataset.game === 'gquiz' ? startGameAll('gquiz', b.dataset.title) : startGame(b.dataset.game, LINK_GAMES.some((x) => x[0] === b.dataset.game) ? linkPool : pool, b.dataset.title));

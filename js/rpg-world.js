@@ -39,11 +39,11 @@ const BLANK_RPG = () => ({
   battlesToday: { date: '', count: 0 },
 });
 
-async function getRpg() {
+export async function getRpg() {
   const r = await getMeta('rpg', null);
   return { ...BLANK_RPG(), ...(r || {}) };
 }
-async function saveRpg(fn) {
+export async function saveRpg(fn) {
   return updateMeta('rpg', (cur) => {
     const next = { ...BLANK_RPG(), ...(cur || {}) };
     const out = fn(next);
@@ -51,11 +51,11 @@ async function saveRpg(fn) {
   }, BLANK_RPG());
 }
 
-function weaponBonus(lv = 0) {
+export function weaponBonus(lv = 0) {
   return RPG_FORGE.find((f) => f.lv === lv)?.bonus || 0;
 }
 
-function buildQuestion(cards, modeIdx = 0) {
+export function buildQuestion(cards, modeIdx = 0) {
   const pool = cards.length >= 4 ? cards : [];
   if (pool.length < 4) return null;
   const c = weightedPick(pool, 1)[0] || pool[0];
@@ -65,7 +65,7 @@ function buildQuestion(cards, modeIdx = 0) {
   return { c, opts, mode: modes[modeIdx % modes.length] };
 }
 
-function catchProb(mob, hp) {
+export function catchProb(mob, hp) {
   const ratio = Math.max(0, Math.min(1, hp / mob.hp));
   const p = mob.catchBase * (0.45 + (1 - ratio) * 1.15) + (ratio <= 0.4 ? 0.15 : 0);
   return Math.max(0.12, Math.min(0.95, p));

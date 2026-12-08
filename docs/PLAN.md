@@ -74,6 +74,12 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] Chặng 1 (v1.15.0): Thế giới 2D cuộn ngang nhiều tầng nền (`<canvas>` thuần, `js/rpg-data.js` + `js/rpg-world.js`, 0 backend/API): Làng Khởi Nguyên + Đồng Cỏ A1–A2 + Rừng Sương B1–B2, di chuyển/nhảy/leo thang/cổng dịch chuyển, chạm quái mở chiến đấu IELTS ngay trên nền 2D, thu phục 8 loài Linh thú kiểu Pokémon vào Sổ Linh Thú & đem theo đi dạo, 3 NPC đối thoại tiếng Anh + 4 nhiệm vụ làng + cửa hàng Linh Cầu + rương kho báu trên bệ cao (`SCHEMA_VERSION = 5`, `ielts-v24`).
 - [x] Chặng 2 (v1.16.0): Đại tu đồ hoạ 2D chuẩn MapleStory × Ghost Online (`js/rpg-art.js`: nhà nấm Henesys, cổng Torii bùa vàng, cây phong cam/xanh, nền cỏ uốn lượn, 3 lớp parallax, minimap, HUD MapleStory, nhân vật chibi chớp mắt áo choàng bay + vũ khí phát sáng), mở rộng đủ 5 vùng đất A1→C2 (**Thành Cổ B2**, **Đền Bóng Tối C1–C2**, **Rồng Cổ Đại Boss**), **Lò rèn vũ khí +1→+5**, **10 loài Linh thú tiến hoá 3 bậc** & **6 chương nhiệm vụ NPC** (`ielts-v25`).
 
+
+## v1.17 · Phase 9: Thế giới Phiêu lưu 3D (chức năng phụ, nhánh `feat/world3d`)
+- [x] Chặng 1 (v1.17.0, `ielts-v26`): cảnh 3D nhìn từ trên cao bằng three.js r187 nhúng sẵn, 3 vùng (Làng, Đồng Cỏ A1–A2, Rừng Trúc Sương B1–B2) dựng bằng code, ngày/đêm theo giờ thật, cần điều khiển trôi, chiến đấu IELTS 4 dạng, EXP chia theo kỹ năng, NPC trưởng làng (dẫn đi ôn thẻ), thương nhân, thợ rèn; menu Nhân vật/Túi/Linh thú/Cài đặt; màu và nút theo Notion. Khoảng 42 lệnh vẽ, 75 nghìn tam giác.
+- [ ] Kiểm tra trên điện thoại thật (Android tầm trung, iPhone): FPS, nhiệt, pin.
+- [ ] Thử hết NPC, menu, chế độ Nói, vùng rừng, ban đêm.
+- [ ] Chặng 2: Thành Cổ B2, Đền Bóng Tối C1–C2, boss; Linh thú đi theo trong 3D.
 ## Rủi ro
 | Rủi ro | Cách giảm |
 |---|---|
