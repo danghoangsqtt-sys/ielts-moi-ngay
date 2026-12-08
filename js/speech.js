@@ -23,6 +23,32 @@ export function speak(text, rate) {
   }
 }
 
+// Đọc hội thoại: mỗi người nói một giọng (khác giọng nếu máy có ≥ 2 giọng Anh, nếu không thì đổi cao độ).
+// lines = [{ who, text, g: 'f' | 'm' }]; trả về Promise xong khi đọc hết hoặc bị dừng.
+export function speakDialog(lines, rate) {
+  if (!('speechSynthesis' in window)) { toast('Máy này không hỗ trợ đọc to'); return Promise.resolve(); }
+  speechSynthesis.cancel();
+  const main = pickVoice(); const lang = main?.lang || speechS.accent;
+  const en = voices.filter((v) => v.lang.startsWith('en'));
+  const same = en.filter((v) => v.lang === lang);
+  const pool = same.length >= 2 ? same : en;
+  const alt = pool.find((v) => v !== main) || null;
+  const who = [...new Set(lines.map((l) => l.who))];
+  return new Promise((res) => {
+    let left = 0;
+    lines.forEach((l) => {
+      const k = who.indexOf(l.who); const v = k % 2 && alt ? alt : main;
+      for (const part of sentences(sayable(l.text))) {
+        const u = new SpeechSynthesisUtterance(part); u.lang = v?.lang || lang; if (v) u.voice = v; u.rate = rate || speechS.rate;
+        if (!alt) u.pitch = l.g === 'm' ? 0.75 : 1.2; else if (k > 1) u.pitch = 0.85;
+        left++; u.onend = u.onerror = () => { if (--left <= 0) res(); };
+        speechSynthesis.speak(u);
+      }
+    });
+    if (!left) res();
+  });
+}
+
 export const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 export function recognize({ continuous = false, onText } = {}) {
   const r = new SR(); r.lang = speechS.accent; r.continuous = continuous; r.interimResults = continuous; r.maxAlternatives = 5;

@@ -1,0 +1,288 @@
+{
+  "level": "B1",
+  "passages": [
+    {
+      "id": "ls-b1-01",
+      "em": "🏠",
+      "min": 7,
+      "title": "Renting a room",
+      "tip": "Giống IELTS Listening Part 1: điền thông tin vào phiếu. Mẹo: người nói hay sửa lại thông tin (\"Sorry, I mean…\"), chọn thông tin cuối cùng.",
+      "speakers": {"Agent": "f", "Duc": "m"},
+      "lines": [
+        "Agent: City Homes, Sarah speaking.",
+        "Duc: Hi, I'm calling about the room on Park Road. Is it still available?",
+        "Agent: Yes, it is. It's a single room in a shared flat with two other students.",
+        "Duc: How much is the rent?",
+        "Agent: It's four hundred and fifty pounds a month. Sorry, I mean four hundred and twenty. The price went down last week.",
+        "Duc: Does that include bills?",
+        "Agent: It includes water and internet, but not electricity.",
+        "Duc: And how far is it from the university?",
+        "Agent: About fifteen minutes by bus. There's a bus stop right outside.",
+        "Duc: Can I see it this week?",
+        "Agent: How about Thursday at five?",
+        "Duc: Thursday's fine. My name is Duc, D-U-C."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "Who lives in the flat now?", "options": ["A family", "Two other students", "Nobody", "The landlord"], "answer": 1, "explain": "\"a shared flat with two other students\""},
+        {"type": "mcq", "q": "Which bill is NOT included in the rent?", "options": ["Water", "Gas and water", "Internet", "Electricity"], "answer": 3, "explain": "\"It includes water and internet, but not electricity.\""},
+        {"type": "mcq", "q": "How will Duc get to university?", "options": ["By bus", "By bike", "By train", "On foot"], "answer": 0, "explain": "\"About fifteen minutes by bus.\""},
+        {"type": "short", "note": "Một số", "q": "Monthly rent: £___", "answer": "420", "accept": ["four hundred and twenty", "four hundred twenty"], "explain": "Người nói sửa lại: \"Sorry, I mean four hundred and twenty.\""},
+        {"type": "short", "note": "Một từ", "q": "Viewing day: ___ at 5 p.m.", "answer": "Thursday", "explain": "\"How about Thursday at five?\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Is it still available?", "explain": "available = còn trống"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "There's a bus stop right outside.", "explain": "right outside = ngay bên ngoài"}
+      ]
+    },
+    {
+      "id": "ls-b1-02",
+      "em": "🧳",
+      "min": 7,
+      "title": "Lost luggage at the airport",
+      "tip": "Mẹo: mô tả đồ vật (màu, kích thước, chất liệu) thường có bẫy: người nói nhắc màu khác rồi phủ định.",
+      "speakers": {"Officer": "m", "Anna": "f"},
+      "lines": [
+        "Officer: Good evening. How can I help you?",
+        "Anna: My suitcase didn't come out. I was on the flight from Singapore.",
+        "Officer: I'm sorry to hear that. Can you describe it?",
+        "Anna: It's a large suitcase. Not black, it's dark green, with a red ribbon on the handle.",
+        "Officer: Is there anything valuable inside?",
+        "Anna: Just clothes and some books. My laptop is in my hand luggage, luckily.",
+        "Officer: Where are you staying in the city?",
+        "Anna: At the Lotus Hotel, near the river.",
+        "Officer: Most bags arrive on the next flight. We'll deliver it to your hotel tomorrow afternoon.",
+        "Anna: Thank you. Will I get a reference number?",
+        "Officer: Yes, here it is: LT58."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "What colour is Anna's suitcase?", "options": ["Black", "Red", "Dark blue", "Dark green"], "answer": 3, "explain": "\"Not black, it's dark green\""},
+        {"type": "mcq", "q": "Where is Anna's laptop?", "options": ["In Singapore", "In the suitcase", "At the hotel", "In her hand luggage"], "answer": 3, "explain": "\"My laptop is in my hand luggage\""},
+        {"type": "mcq", "q": "When will the suitcase be delivered?", "options": ["Tomorrow afternoon", "Tonight", "In two days", "Tomorrow morning"], "answer": 0, "explain": "\"tomorrow afternoon\""},
+        {"type": "short", "note": "Một từ", "q": "There is a red ___ on the handle.", "answer": "ribbon", "explain": "\"with a red ribbon on the handle\""},
+        {"type": "short", "note": "Chữ và số", "q": "Reference number: ___", "answer": "LT58", "accept": ["lt 58", "l t 58", "lt-58"], "explain": "\"here it is: LT58\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "My suitcase didn't come out.", "explain": "didn't come out = không ra (băng chuyền)"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Most bags arrive on the next flight.", "explain": "the next flight = chuyến bay kế tiếp"}
+      ]
+    },
+    {
+      "id": "ls-b1-03",
+      "em": "🎨",
+      "min": 7,
+      "title": "Choosing an evening class",
+      "tip": "Mẹo: khi có nhiều lựa chọn (lớp, ngày, giá), nghe lý do người nói loại bỏ từng lựa chọn.",
+      "speakers": {"Staff": "f", "Peter": "m"},
+      "lines": [
+        "Peter: Hi, I'd like some information about your evening classes.",
+        "Staff: Sure. This term we have photography, cooking and Spanish.",
+        "Peter: Photography sounds interesting. When is it?",
+        "Staff: On Tuesdays from six to eight. But you need your own camera.",
+        "Peter: Oh, I don't have one. What about Spanish?",
+        "Staff: Spanish is on Wednesdays, but that class is already full.",
+        "Peter: That's a pity. And cooking?",
+        "Staff: Cooking is on Thursday evenings. It costs ninety pounds for ten weeks, and all ingredients are included.",
+        "Peter: Perfect, I'll do that. Do I need to bring anything?",
+        "Staff: Just a container to take your food home."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "Why doesn't Peter choose photography?", "options": ["He doesn't have a camera", "It's full", "It's too expensive", "The time is wrong"], "answer": 0, "explain": "\"you need your own camera\" · \"I don't have one\""},
+        {"type": "mcq", "q": "Why doesn't Peter choose Spanish?", "options": ["The class is full", "It's on Tuesdays", "It's too long", "He already speaks Spanish"], "answer": 0, "explain": "\"that class is already full\""},
+        {"type": "mcq", "q": "Which class does Peter choose?", "options": ["Cooking", "Spanish", "None", "Photography"], "answer": 0, "explain": "\"Perfect, I'll do that.\" (lớp nấu ăn)"},
+        {"type": "short", "note": "Một số", "q": "Cost of the course: £___", "answer": "90", "accept": ["ninety"], "explain": "\"ninety pounds for ten weeks\""},
+        {"type": "short", "note": "Một từ", "q": "Peter must bring a ___.", "answer": "container", "accept": ["a container"], "explain": "\"Just a container to take your food home.\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "I'd like some information about your evening classes.", "explain": "evening classes = lớp buổi tối"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "All ingredients are included.", "explain": "ingredients = nguyên liệu"}
+      ]
+    },
+    {
+      "id": "ls-b1-04",
+      "em": "🏕️",
+      "min": 7,
+      "title": "A camping trip",
+      "tip": "Mẹo: hai người lên kế hoạch thường bàn qua nhiều phương án; câu trả lời là phương án họ chốt.",
+      "speakers": {"Jack": "m", "Emma": "f"},
+      "lines": [
+        "Jack: So, are we still going camping next weekend?",
+        "Emma: Yes! I've checked the weather. It'll be dry, but cold at night.",
+        "Jack: Then we need warm sleeping bags. Where shall we go? The lake or the forest?",
+        "Emma: The lake campsite is closed for repairs, so let's go to the forest.",
+        "Jack: OK. How do we get there?",
+        "Emma: There's a bus, but it only runs twice a day. I think we should take my car.",
+        "Jack: Good. I'll bring the tent and the cooking things.",
+        "Emma: And I'll buy the food on Friday. Don't forget a torch.",
+        "Jack: I won't. Shall we invite Sam?",
+        "Emma: I asked him, but he has to work."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "What will the weather be like?", "options": ["Windy all day", "Dry but cold at night", "Hot and sunny", "Rainy"], "answer": 1, "explain": "\"It'll be dry, but cold at night.\""},
+        {"type": "mcq", "q": "Why aren't they going to the lake?", "options": ["The campsite is closed", "It's too far", "It's too expensive", "There's no bus"], "answer": 0, "explain": "\"The lake campsite is closed for repairs\""},
+        {"type": "mcq", "q": "How will they travel?", "options": ["On foot", "By bike", "By car", "By bus"], "answer": 2, "explain": "\"we should take my car\""},
+        {"type": "short", "note": "Một từ", "q": "Jack will bring the ___ and cooking things.", "answer": "tent", "accept": ["the tent"], "explain": "\"I'll bring the tent\""},
+        {"type": "short", "note": "Một từ", "q": "Why can't Sam come? He has to ___.", "answer": "work", "explain": "\"he has to work\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Then we need warm sleeping bags.", "explain": "sleeping bags = túi ngủ"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Don't forget a torch.", "explain": "torch = đèn pin (Anh Anh)"}
+      ]
+    },
+    {
+      "id": "ls-b1-05",
+      "em": "💼",
+      "min": 7,
+      "title": "A part-time job interview",
+      "tip": "Mẹo: nghe kỹ các con số về giờ làm và lương; chú ý \"per hour\" hay \"per week\".",
+      "speakers": {"Manager": "f", "Quang": "m"},
+      "lines": [
+        "Manager: Thanks for coming, Quang. Why do you want to work at our café?",
+        "Quang: I'm a student, and I'd like to earn some money and practise my English with customers.",
+        "Manager: Have you worked in a café before?",
+        "Quang: Not in a café, but I worked in a bookshop last summer, so I know how to use a till.",
+        "Manager: Good. We need someone on Saturdays and Sundays, from eight until two.",
+        "Quang: That's fine. I have classes on weekdays.",
+        "Manager: The pay is five pounds an hour, plus you can keep your tips.",
+        "Quang: When could I start?",
+        "Manager: This weekend, if you like. You'll get a free lunch on every shift too."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "Why does Quang want the job?", "options": ["To get free food", "To meet friends", "To earn money and practise English", "To learn to cook"], "answer": 2, "explain": "\"earn some money and practise my English\""},
+        {"type": "mcq", "q": "Where did Quang work before?", "options": ["In a bookshop", "In a restaurant", "In a café", "In a hotel"], "answer": 0, "explain": "\"I worked in a bookshop last summer\""},
+        {"type": "mcq", "q": "When will Quang work?", "options": ["Weekends, 8 to 2", "Every day", "Saturday evenings", "Weekdays, 8 to 2"], "answer": 0, "explain": "\"Saturdays and Sundays, from eight until two\""},
+        {"type": "short", "note": "Một số", "q": "Pay: £___ an hour", "answer": "5", "accept": ["five"], "explain": "\"five pounds an hour\""},
+        {"type": "short", "note": "Một từ", "q": "Staff get a free ___ on every shift.", "answer": "lunch", "explain": "\"a free lunch on every shift\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Have you worked in a café before?", "explain": "Hiện tại hoàn thành hỏi kinh nghiệm"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "I have classes on weekdays.", "explain": "weekdays = các ngày trong tuần"}
+      ]
+    },
+    {
+      "id": "ls-b1-06",
+      "em": "🐘",
+      "min": 7,
+      "title": "A guided tour of the zoo",
+      "tip": "Giống IELTS Part 2: một người hướng dẫn nói về địa điểm. Mẹo: theo dõi thứ tự các khu và thời gian sự kiện.",
+      "speakers": {"Guide": "f"},
+      "lines": [
+        "Guide: Welcome to Green Valley Zoo! Before we start, here is some information about today.",
+        "Guide: Our tour begins at the elephant house, which opened only last year. The elephants are fed at ten thirty, so we'll get there just in time.",
+        "Guide: After that, we'll walk to the bird garden. Please don't feed the birds, as some food can make them ill.",
+        "Guide: Lunch is at the Jungle Café, next to the playground. If you have a family ticket, you get a free drink.",
+        "Guide: In the afternoon, there's a talk about saving tigers at two o'clock in the education centre.",
+        "Guide: The zoo closes at five, and the gift shop closes fifteen minutes earlier."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "What is new at the zoo?", "options": ["The bird garden", "The elephant house", "The Jungle Café", "The gift shop"], "answer": 1, "explain": "\"the elephant house, which opened only last year\""},
+        {"type": "mcq", "q": "Why shouldn't visitors feed the birds?", "options": ["Some food can make them ill", "The birds are dangerous", "The keepers feed them", "It's too expensive"], "answer": 0, "explain": "\"some food can make them ill\""},
+        {"type": "mcq", "q": "Who gets a free drink?", "options": ["Students", "People with a family ticket", "Children under five", "Everyone"], "answer": 1, "explain": "\"If you have a family ticket, you get a free drink.\""},
+        {"type": "short", "note": "Giờ", "q": "Elephant feeding time: ___", "answer": "10.30", "accept": ["10:30", "ten thirty", "10 30"], "explain": "\"fed at ten thirty\""},
+        {"type": "short", "note": "Giờ", "q": "The gift shop closes at ___.", "answer": "4.45", "accept": ["4:45", "quarter to five", "4 45"], "explain": "Sở thú đóng 5 giờ, cửa hàng đóng sớm hơn 15 phút = 4.45."},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "After that, we'll walk to the bird garden.", "explain": "After that = sau đó"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "The zoo closes at five.", "explain": "closes = đóng cửa"}
+      ]
+    },
+    {
+      "id": "ls-b1-07",
+      "em": "📚",
+      "min": 7,
+      "title": "Library membership",
+      "tip": "Mẹo: số lượng (sách được mượn, số ngày) dễ nhầm; nghe từ \"up to\", \"maximum\".",
+      "speakers": {"Librarian": "m", "Ha": "f"},
+      "lines": [
+        "Ha: Hello. I've just moved here and I'd like to join the library.",
+        "Librarian: Welcome. Do you have proof of your address, like a bill?",
+        "Ha: Yes, here's my electricity bill.",
+        "Librarian: Thank you. Membership is free. You can borrow up to eight books at a time.",
+        "Ha: For how long?",
+        "Librarian: Three weeks. You can renew them online if nobody else is waiting for them.",
+        "Ha: Do you have English learning materials?",
+        "Librarian: Yes, on the first floor. There's also a conversation club every Wednesday evening.",
+        "Ha: That's great. Is there a fee if I return books late?",
+        "Librarian: Twenty pence per book per day."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "What does Ha show as proof of address?", "options": ["Her passport", "An electricity bill", "A bank card", "A letter from work"], "answer": 1, "explain": "\"here's my electricity bill\""},
+        {"type": "mcq", "q": "How much is membership?", "options": ["Eight pounds", "It's free", "Three pounds a week", "Twenty pence"], "answer": 1, "explain": "\"Membership is free.\""},
+        {"type": "mcq", "q": "When is the conversation club?", "options": ["Wednesday mornings", "Weekends", "Wednesday evenings", "Every evening"], "answer": 2, "explain": "\"every Wednesday evening\""},
+        {"type": "short", "note": "Một số", "q": "Maximum number of books: ___", "answer": "8", "accept": ["eight"], "explain": "\"up to eight books at a time\""},
+        {"type": "short", "note": "Hai từ hoặc số", "q": "Loan period: ___", "answer": "three weeks", "accept": ["3 weeks"], "explain": "\"Three weeks.\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "I've just moved here and I'd like to join the library.", "explain": "just moved = vừa mới chuyển tới"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "You can renew them online.", "explain": "renew = gia hạn"}
+      ]
+    },
+    {
+      "id": "ls-b1-08",
+      "em": "🚴",
+      "min": 7,
+      "title": "A charity bike ride",
+      "tip": "Mẹo: khi nghe thông báo sự kiện, ghi theo khung: ngày, giờ, nơi bắt đầu, phí, cần mang gì.",
+      "speakers": {"Organiser": "m"},
+      "lines": [
+        "Organiser: Thank you all for coming to this meeting about our charity bike ride.",
+        "Organiser: The ride takes place on the twelfth of May. We'll start at the town hall at eight a.m. and finish at the beach, which is forty kilometres away.",
+        "Organiser: The entry fee is fifteen pounds, and all the money goes to the children's hospital.",
+        "Organiser: Everyone must wear a helmet. If you don't have one, you can borrow one from us.",
+        "Organiser: There will be a rest stop at Mill Farm, halfway along the route, with free fruit and water.",
+        "Organiser: Buses will bring riders and their bikes back to town in the afternoon."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "Where does the ride finish?", "options": ["At the beach", "At the town hall", "At Mill Farm", "At the hospital"], "answer": 0, "explain": "\"finish at the beach\""},
+        {"type": "mcq", "q": "What will riders get at Mill Farm?", "options": ["Free fruit and water", "A medal", "A bike check", "A free lunch"], "answer": 0, "explain": "\"free fruit and water\""},
+        {"type": "mcq", "q": "How will riders get back to town?", "options": ["By bus", "By car", "By train", "By bike"], "answer": 0, "explain": "\"Buses will bring riders ... back to town\""},
+        {"type": "short", "note": "Một số", "q": "Length of the ride: ___ km", "answer": "40", "accept": ["forty"], "explain": "\"forty kilometres away\""},
+        {"type": "short", "note": "Một số", "q": "Entry fee: £___", "answer": "15", "accept": ["fifteen"], "explain": "\"The entry fee is fifteen pounds\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Everyone must wear a helmet.", "explain": "must = bắt buộc"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "All the money goes to the children's hospital.", "explain": "children's hospital = bệnh viện nhi"}
+      ]
+    },
+    {
+      "id": "ls-b1-09",
+      "em": "🔧",
+      "min": 7,
+      "title": "Phone repair",
+      "tip": "Mẹo: chú ý thời gian sửa và giá, người nói có thể đưa hai phương án (nhanh và đắt / chậm và rẻ).",
+      "speakers": {"Technician": "m", "Lien": "f"},
+      "lines": [
+        "Lien: Hi, my phone screen is broken. I dropped it on the stairs.",
+        "Technician: Let me see. Yes, the screen needs replacing, but the phone itself still works.",
+        "Lien: How much will it cost?",
+        "Technician: An original screen is one point two million dong. A cheaper copy is seven hundred thousand.",
+        "Lien: What's the difference?",
+        "Technician: The original is brighter and has a one-year guarantee. The copy only has three months.",
+        "Lien: I'll have the original. How long will it take?",
+        "Technician: About two hours. You can collect it after lunch, around two o'clock.",
+        "Lien: Should I back up my photos first?",
+        "Technician: Yes, that's always a good idea."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "How did Lien break her phone?", "options": ["She dropped it on the stairs", "She dropped it in water", "Her child broke it", "She sat on it"], "answer": 0, "explain": "\"I dropped it on the stairs.\""},
+        {"type": "mcq", "q": "Which screen does Lien choose?", "options": ["The cheaper copy", "A second-hand one", "The original", "Neither"], "answer": 2, "explain": "\"I'll have the original.\""},
+        {"type": "mcq", "q": "When can she collect the phone?", "options": ["In one hour", "Tomorrow", "This evening", "Around 2 o'clock"], "answer": 3, "explain": "\"around two o'clock\""},
+        {"type": "short", "note": "Hai từ hoặc số", "q": "Guarantee for the original screen: ___", "answer": "one year", "accept": ["1 year", "a year"], "explain": "\"a one-year guarantee\""},
+        {"type": "short", "note": "Một từ", "q": "Lien should back up her ___ first.", "answer": "photos", "accept": ["photo", "pictures"], "explain": "\"back up my photos\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "The screen needs replacing.", "explain": "needs replacing = cần được thay"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "The original is brighter and has a one-year guarantee.", "explain": "guarantee = bảo hành"}
+      ]
+    },
+    {
+      "id": "ls-b1-10",
+      "em": "🎓",
+      "min": 7,
+      "title": "Choosing a university course",
+      "tip": "Mẹo: nghe ý kiến của từng người; câu hỏi có thể hỏi ai nghĩ gì.",
+      "speakers": {"Advisor": "f", "Bao": "m"},
+      "lines": [
+        "Advisor: So, Bao, you're choosing between business and computer science?",
+        "Bao: Yes. My parents want me to study business, but I really enjoy programming.",
+        "Advisor: What are your best subjects at school?",
+        "Bao: Maths and physics. I'm not very good at writing long essays.",
+        "Advisor: Business courses involve a lot of essays and presentations. Computer science has more maths.",
+        "Bao: Then computer science suits me better.",
+        "Advisor: You could also take a business module in your second year. Many students do that.",
+        "Bao: That's a good idea. My parents might be happier.",
+        "Advisor: The application deadline is the fifteenth of January, so don't wait too long."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "What do Bao's parents want him to study?", "options": ["Computer science", "Physics", "Business", "Maths"], "answer": 2, "explain": "\"My parents want me to study business\""},
+        {"type": "mcq", "q": "What is Bao not good at?", "options": ["Maths", "Physics", "Writing long essays", "Programming"], "answer": 2, "explain": "\"I'm not very good at writing long essays.\""},
+        {"type": "mcq", "q": "What does the advisor suggest?", "options": ["Waiting one year", "Changing schools", "Studying business first", "Taking a business module in year two"], "answer": 3, "explain": "\"take a business module in your second year\""},
+        {"type": "short", "note": "Hai từ", "q": "Bao decides that ___ suits him better.", "answer": "computer science", "explain": "\"Then computer science suits me better.\""},
+        {"type": "short", "note": "Ngày", "q": "Application deadline: ___ January", "answer": "15", "accept": ["15th", "fifteenth", "the fifteenth"], "explain": "\"the fifteenth of January\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "I really enjoy programming.", "explain": "enjoy + V-ing"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Many students do that.", "explain": "Câu ngắn, chú ý \"do that\"."}
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.33.0 (service worker `ielts-v45`, gói hình `ielts-assets-v2`)
+Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.34.0 (service worker `ielts-v46`, gói hình `ielts-assets-v2`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -165,6 +165,12 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Mỗi đề đi qua 4 bước (Task 1: Mở bài, Tổng quan, Thân bài 1, Thân bài 2; Task 2: Mở bài, Thân bài 1, Thân bài 2, Kết bài) rồi bước Nộp bài. Mỗi bước có mục tiêu, ý gợi ý riêng cho đề, khung câu và cụm từ hay (chạm để chèn vào ô viết), số từ tối thiểu của bước.
 - **Đoạn mẫu khoá** tới khi người học tự viết đủ số từ của bước; không nhảy tới bước sau khi bước trước chưa đủ. Bước Nộp bài ghép 4 đoạn để sửa lại; chỉ nộp được khi đủ 150 từ (Task 1) / 250 từ (Task 2). Sau khi nộp mới hiện bài mẫu đầy đủ (mọi bài mẫu đạt tối thiểu số từ của IELTS) và nút sao chép gửi Claude.
 - Nháp lưu ở meta `wbuild` (`{ id: { step, parts[] } }`), xoá khi nộp. Bài nộp vào `writings` với trường `build` (id đề), tính số từ vào nhật ký và cộng EXP Viết như viết tự do: `min(45, số từ / 4)`.
+
+### 4.19 Gói Nghe (v1.34)
+- 30 bài nghe tự soạn (`data/listening/a2.json`, `b1.json`, `b2.json`, cùng module `js/reading.js`): 10 bài A2 (hội thoại đời sống ~80 từ, 6 câu), 10 bài B1 (điền phiếu, thông báo, ~100 từ, 7 câu), 10 bài B2 (bài giảng, phỏng vấn, thảo luận 2–3 người, ~140 từ, 8 câu). Lời bài ở `lines` dạng `Tên: câu nói`, `speakers` ghi giọng nữ/nam.
+- Nút ▶ Nghe đọc hội thoại từng câu bằng `speakDialog` (`js/speech.js`): mỗi người nói một giọng nếu máy có ≥ 2 giọng tiếng Anh, nếu không thì đổi cao độ; không đọc tên người nói. Lời bài ẩn khi mới mở, hiện sau khi nộp hoặc khi người học bấm "Hiện lời"; tên người nói in đậm.
+- Dạng câu: chọn đáp án, trả lời ngắn / điền phiếu (nhận cách viết khác trong `accept`) và **chép chính tả** (`dict`, 2 câu mỗi bài): nút "▶ Nghe câu" đọc riêng câu đó, chấm đúng khi khớp sau khi bỏ dấu câu và hoa thường. Câu chép luôn là câu có thật trong lời bài.
+- Hiện sẵn ở Luyện tập › Nghe theo trình độ; "Bước tiếp theo" gợi ý bài nghe chưa làm đầu tiên; nhiệm vụ "Nghe 1 bài" luôn mở được. Lưu tiến độ và thưởng giống Gói Đọc (4.17).
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 

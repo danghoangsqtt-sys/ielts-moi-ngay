@@ -1,0 +1,278 @@
+{
+  "level": "B2",
+  "passages": [
+    {
+      "id": "ls-b2-01",
+      "em": "🌋",
+      "min": 9,
+      "title": "Lecture: How volcanoes help farmers",
+      "tip": "Giống IELTS Part 4: bài giảng một người nói. Mẹo: nghe các từ báo hiệu ý mới (First, However, Finally) để theo dõi ghi chú.",
+      "speakers": {"Lecturer": "m"},
+      "lines": [
+        "Lecturer: Today I want to look at a surprising relationship: the one between volcanoes and farming.",
+        "Lecturer: Most people think of volcanoes only as dangerous. However, around eight hundred million people live within a hundred kilometres of an active volcano, and many of them are farmers.",
+        "Lecturer: The main reason is the soil. Volcanic ash contains minerals such as potassium and phosphorus, which plants need to grow. Over time, the ash breaks down into some of the most fertile soil on Earth.",
+        "Lecturer: In Indonesia, for example, farmers on the slopes of active volcanoes can harvest rice three times a year.",
+        "Lecturer: Of course, the benefits take time. Fresh ash can damage crops and make water unsafe to drink, and it may take several years before the land becomes productive again.",
+        "Lecturer: For this reason, scientists now use satellites to monitor volcanoes, giving farmers time to move their animals and protect their seeds."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "Why do many farmers live near volcanoes?", "options": ["Land is cheap", "There is more water", "The soil is very fertile", "The weather is warmer"], "answer": 2, "explain": "\"The main reason is the soil.\" … \"most fertile soil on Earth\""},
+        {"type": "mcq", "q": "What is a short-term problem of fresh ash?", "options": ["It can damage crops", "It makes soil too hard forever", "It adds too many minerals", "It attracts insects"], "answer": 0, "explain": "\"Fresh ash can damage crops and make water unsafe\""},
+        {"type": "mcq", "q": "How do scientists help farmers?", "options": ["By giving them new seeds", "By monitoring volcanoes with satellites", "By cleaning the ash", "By moving farms away"], "answer": 1, "explain": "\"scientists now use satellites to monitor volcanoes\""},
+        {"type": "short", "note": "Một số", "q": "About ___ million people live near an active volcano.", "answer": "800", "accept": ["eight hundred"], "explain": "\"around eight hundred million people\""},
+        {"type": "short", "note": "Một từ", "q": "Ash contains potassium and ___.", "answer": "phosphorus", "explain": "\"minerals such as potassium and phosphorus\""},
+        {"type": "short", "note": "Một từ hoặc số", "q": "In Indonesia, rice can be harvested ___ times a year.", "answer": "three", "accept": ["3"], "explain": "\"harvest rice three times a year\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Most people think of volcanoes only as dangerous.", "explain": "think of … as … = coi … là …"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Of course, the benefits take time.", "explain": "take time = cần thời gian"}
+      ]
+    },
+    {
+      "id": "ls-b2-02",
+      "em": "🧑‍🎓",
+      "min": 9,
+      "title": "Discussion: a group project on recycling",
+      "tip": "Giống IELTS Part 3: sinh viên bàn bài tập nhóm. Mẹo: chú ý khi họ đồng ý hay phản đối (\"I'm not sure…\", \"Exactly\").",
+      "speakers": {"Tutor": "f", "Ken": "m", "Mia": "f"},
+      "lines": [
+        "Tutor: So, how is your project on recycling going?",
+        "Ken: Quite well. We've done a survey of a hundred and twenty students about how they recycle on campus.",
+        "Mia: The main finding was that most students want to recycle, but they find the bins confusing.",
+        "Tutor: Interesting. What do you mean by confusing?",
+        "Ken: There are five different bins with small labels. Many people just give up and use the general waste bin.",
+        "Mia: We want to suggest using colour-coded bins with pictures instead of text.",
+        "Tutor: That sounds sensible. Have you thought about the cost?",
+        "Ken: Not yet. I think we should contact the facilities office this week.",
+        "Mia: I'm not sure they'll answer quickly. Maybe we should look for examples from other universities first.",
+        "Tutor: Do both. And remember, the presentation is in three weeks."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "What was the main finding of the survey?", "options": ["Students find the bins confusing", "There are too few bins", "Recycling is too expensive", "Students don't want to recycle"], "answer": 0, "explain": "\"most students want to recycle, but they find the bins confusing\""},
+        {"type": "mcq", "q": "What do Ken and Mia suggest?", "options": ["Fewer bins", "Bigger labels", "Fines for students", "Colour-coded bins with pictures"], "answer": 3, "explain": "\"colour-coded bins with pictures instead of text\""},
+        {"type": "mcq", "q": "What does the tutor advise?", "options": ["Wait until after the presentation", "Only look for examples", "Do both: contact the office and find examples", "Only contact the office"], "answer": 2, "explain": "\"Do both.\""},
+        {"type": "short", "note": "Một số", "q": "Number of students surveyed: ___", "answer": "120", "accept": ["a hundred and twenty", "one hundred and twenty"], "explain": "\"a hundred and twenty students\""},
+        {"type": "short", "note": "Một số hoặc từ", "q": "Number of different bins: ___", "answer": "five", "accept": ["5"], "explain": "\"There are five different bins\""},
+        {"type": "short", "note": "Hai từ hoặc số", "q": "The presentation is in ___.", "answer": "three weeks", "accept": ["3 weeks"], "explain": "\"the presentation is in three weeks\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Many people just give up and use the general waste bin.", "explain": "give up = bỏ cuộc; general waste = rác thường"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Have you thought about the cost?", "explain": "Hiện tại hoàn thành, hỏi đã cân nhắc chưa"}
+      ]
+    },
+    {
+      "id": "ls-b2-03",
+      "em": "🐋",
+      "min": 9,
+      "title": "Talk: The language of whales",
+      "tip": "Mẹo: bài giảng khoa học hay có số liệu và tên riêng. Viết tắt khi ghi chú (km, yr, %).",
+      "speakers": {"Speaker": "f"},
+      "lines": [
+        "Speaker: Humpback whales are famous for their songs, which can last up to twenty minutes and be repeated for hours.",
+        "Speaker: Only the males sing, and scientists believe the songs are mainly used to attract females during the breeding season.",
+        "Speaker: What is remarkable is that all the males in one population sing the same song, and the song gradually changes from year to year.",
+        "Speaker: Researchers in Australia discovered that new songs can spread from one population to another, travelling across the Pacific Ocean like a fashion.",
+        "Speaker: Sound travels well underwater, so whale calls can be heard many kilometres away. Unfortunately, noise from ships is making it harder for whales to communicate.",
+        "Speaker: Some ports now ask ships to slow down, which reduces noise and also lowers the risk of collisions with whales."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "Why do male humpback whales sing?", "options": ["To guide their young", "Mainly to attract females", "To find food", "To warn of danger"], "answer": 1, "explain": "\"mainly used to attract females\""},
+        {"type": "mcq", "q": "What did researchers in Australia discover?", "options": ["Females also sing", "Songs spread between populations", "Whales copy ship noises", "Songs never change"], "answer": 1, "explain": "\"new songs can spread from one population to another\""},
+        {"type": "mcq", "q": "Why do some ports ask ships to slow down?", "options": ["To reduce noise and collisions", "To save fuel", "To protect fish", "To follow speed laws for tourists"], "answer": 0, "explain": "\"reduces noise and also lowers the risk of collisions\""},
+        {"type": "short", "note": "Một số", "q": "A song can last up to ___ minutes.", "answer": "20", "accept": ["twenty"], "explain": "\"up to twenty minutes\""},
+        {"type": "short", "note": "Một từ", "q": "Songs spread across the Pacific like a ___.", "answer": "fashion", "explain": "\"like a fashion\""},
+        {"type": "short", "note": "Một từ", "q": "Noise from ___ makes communication harder.", "answer": "ships", "accept": ["ship"], "explain": "\"noise from ships\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Only the males sing.", "explain": "males = con đực"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Sound travels well underwater.", "explain": "underwater = dưới nước"}
+      ]
+    },
+    {
+      "id": "ls-b2-04",
+      "em": "🏛️",
+      "min": 9,
+      "title": "Museum audio guide: the history of money",
+      "tip": "Mẹo: bài theo dòng thời gian, ghi năm/thế kỷ kèm sự kiện.",
+      "speakers": {"Guide": "m"},
+      "lines": [
+        "Guide: Welcome to Room Four, where we trace the history of money.",
+        "Guide: Before coins existed, people exchanged goods directly, a system known as barter. The problem was that both people had to want what the other offered.",
+        "Guide: In many places, objects such as shells, salt and even large stones were used as money. In the case on your left you can see cowrie shells, which were used in parts of Africa and Asia for centuries.",
+        "Guide: The first coins appeared in Lydia, in what is now Turkey, around two thousand six hundred years ago. They were made from a natural mix of gold and silver.",
+        "Guide: Paper money came later, first in China, because coins were heavy to carry over long distances.",
+        "Guide: Today, of course, most money exists only as numbers in computers. Please continue to Room Five, where you can design your own banknote."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "What was the main problem with barter?", "options": ["It was illegal", "There were not enough shells", "Goods were too heavy", "Both people had to want what the other offered"], "answer": 3, "explain": "\"both people had to want what the other offered\""},
+        {"type": "mcq", "q": "Why was paper money introduced in China?", "options": ["Coins were heavy to carry far", "Paper was cheap", "Gold ran out", "Shells were lost"], "answer": 0, "explain": "\"coins were heavy to carry over long distances\""},
+        {"type": "mcq", "q": "What can visitors do in Room Five?", "options": ["Watch a film", "Design their own banknote", "See gold bars", "Buy old coins"], "answer": 1, "explain": "\"design your own banknote\""},
+        {"type": "short", "note": "Một từ", "q": "Exchanging goods directly is called ___.", "answer": "barter", "explain": "\"a system known as barter\""},
+        {"type": "short", "note": "Một từ", "q": "The first coins appeared in ___.", "answer": "Lydia", "explain": "\"The first coins appeared in Lydia\""},
+        {"type": "short", "note": "Số", "q": "First coins: about ___ years ago.", "answer": "2600", "accept": ["2,600", "two thousand six hundred"], "explain": "\"around two thousand six hundred years ago\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Paper money came later, first in China.", "explain": "came later = xuất hiện sau"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Most money exists only as numbers in computers.", "explain": "exists = tồn tại"}
+      ]
+    },
+    {
+      "id": "ls-b2-05",
+      "em": "😴",
+      "min": 9,
+      "title": "Radio interview: sleep and memory",
+      "tip": "Mẹo: phỏng vấn có câu hỏi của người dẫn làm \"biển báo\": nghe câu hỏi để biết đáp án sắp tới.",
+      "speakers": {"Host": "f", "Professor": "m"},
+      "lines": [
+        "Host: Professor Lee, why is sleep so important for students?",
+        "Professor: Because sleep is when the brain organises what we learned during the day. In one study, students who slept after learning new words remembered about thirty percent more the next day.",
+        "Host: So staying up all night before an exam is a bad idea?",
+        "Professor: A very bad idea. You may feel you've studied more, but you'll remember less.",
+        "Host: What about naps?",
+        "Professor: Short naps of around twenty minutes can improve concentration. Longer naps can leave you feeling sleepy and confused.",
+        "Host: Any other advice?",
+        "Professor: Keep a regular routine, even at weekends, and avoid screens for an hour before bed. The light from phones tells the brain it's still daytime."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "According to the professor, what does the brain do during sleep?", "options": ["Rests completely", "Organises what we learned", "Creates new words", "Forgets unimportant things only"], "answer": 1, "explain": "\"the brain organises what we learned during the day\""},
+        {"type": "mcq", "q": "What is the effect of studying all night?", "options": ["You sleep better later", "You remember more", "You remember less", "You feel more relaxed"], "answer": 2, "explain": "\"you'll remember less\""},
+        {"type": "mcq", "q": "Why should people avoid screens before bed?", "options": ["Screens cause headaches", "The light tells the brain it's still daytime", "Screens make noise", "It wastes study time"], "answer": 1, "explain": "\"The light from phones tells the brain it's still daytime.\""},
+        {"type": "short", "note": "Một số", "q": "Students who slept remembered about ___% more.", "answer": "30", "accept": ["thirty"], "explain": "\"about thirty percent more\""},
+        {"type": "short", "note": "Một số", "q": "Best nap length: about ___ minutes.", "answer": "20", "accept": ["twenty"], "explain": "\"around twenty minutes\""},
+        {"type": "short", "note": "Một từ", "q": "Keep a regular ___, even at weekends.", "answer": "routine", "explain": "\"Keep a regular routine\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Short naps of around twenty minutes can improve concentration.", "explain": "concentration = sự tập trung"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "You may feel you've studied more, but you'll remember less.", "explain": "may feel = có thể cảm thấy"}
+      ]
+    },
+    {
+      "id": "ls-b2-06",
+      "em": "🌇",
+      "min": 9,
+      "title": "Lecture: Why cities build up, not out",
+      "tip": "Mẹo: bài giảng so sánh hai lựa chọn; ghi chú thành hai cột ưu / nhược.",
+      "speakers": {"Lecturer": "f"},
+      "lines": [
+        "Lecturer: As cities grow, planners face a basic choice: should the city spread outwards, or should it grow upwards with taller buildings?",
+        "Lecturer: Spreading outwards, sometimes called urban sprawl, allows people to have larger homes and gardens. But it also means longer journeys, more cars and the loss of farmland and forests.",
+        "Lecturer: Building upwards, on the other hand, keeps the city compact. Public transport becomes more efficient because more people live close to each station.",
+        "Lecturer: However, high-rise living is not always popular. Some residents complain of feeling isolated, and families with young children often prefer houses with outdoor space.",
+        "Lecturer: Many planners now support a middle path, known as gentle density: buildings of four to six floors, mixed with shops, schools and small parks.",
+        "Lecturer: Paris, for instance, is one of the densest cities in Europe, yet very few of its buildings are skyscrapers."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "What is one disadvantage of urban sprawl?", "options": ["Longer journeys and more cars", "Smaller homes", "Expensive public transport", "Too many parks"], "answer": 0, "explain": "\"longer journeys, more cars and the loss of farmland\""},
+        {"type": "mcq", "q": "Why does public transport work better in compact cities?", "options": ["More people live near each station", "Buildings are taller", "Roads are wider", "Tickets are cheaper"], "answer": 0, "explain": "\"more people live close to each station\""},
+        {"type": "mcq", "q": "Why does the lecturer mention Paris?", "options": ["It banned cars", "It is dense without many skyscrapers", "It has urban sprawl", "It has the most skyscrapers"], "answer": 1, "explain": "\"one of the densest cities … yet very few of its buildings are skyscrapers\""},
+        {"type": "short", "note": "Hai từ", "q": "Spreading outwards is called urban ___.", "answer": "sprawl", "accept": ["urban sprawl"], "explain": "\"sometimes called urban sprawl\""},
+        {"type": "short", "note": "Hai từ", "q": "The middle path is known as ___.", "answer": "gentle density", "explain": "\"known as gentle density\""},
+        {"type": "short", "note": "Số", "q": "Gentle density buildings have ___ to six floors.", "answer": "four", "accept": ["4"], "explain": "\"buildings of four to six floors\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "High-rise living is not always popular.", "explain": "high-rise = nhà cao tầng"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Public transport becomes more efficient.", "explain": "efficient = hiệu quả"}
+      ]
+    },
+    {
+      "id": "ls-b2-07",
+      "em": "🍫",
+      "min": 9,
+      "title": "Talk: From cocoa bean to chocolate",
+      "tip": "Mẹo: bài mô tả quy trình. Ghi theo thứ tự các bước: first, then, after that, finally.",
+      "speakers": {"Speaker": "m"},
+      "lines": [
+        "Speaker: Chocolate begins its life as a bean inside the pod of the cacao tree, which grows only in hot, wet regions near the equator.",
+        "Speaker: First, farmers cut the pods from the trees and remove the beans together with the white pulp around them.",
+        "Speaker: The beans are then left to ferment for about a week. This step is essential, because it develops the chocolate flavour.",
+        "Speaker: After that, the beans are dried in the sun, usually for five to seven days, and packed into sacks for export.",
+        "Speaker: At the factory, the beans are roasted and their shells are removed. The remaining pieces, called nibs, are ground into a thick paste.",
+        "Speaker: Finally, sugar and milk are added, and the mixture is stirred for many hours to make it smooth.",
+        "Speaker: Sadly, most cocoa farmers earn very little, which is why some brands now pay higher prices through fair trade schemes."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "Where do cacao trees grow?", "options": ["Anywhere in Europe", "Cool mountain areas", "Dry deserts", "Hot, wet regions near the equator"], "answer": 3, "explain": "\"hot, wet regions near the equator\""},
+        {"type": "mcq", "q": "Why is fermentation important?", "options": ["It develops the flavour", "It adds sugar", "It kills insects", "It makes beans lighter"], "answer": 0, "explain": "\"it develops the chocolate flavour\""},
+        {"type": "mcq", "q": "Why do some brands use fair trade schemes?", "options": ["Farmers earn very little", "To export faster", "To make chocolate cheaper", "To grow more trees"], "answer": 0, "explain": "\"most cocoa farmers earn very little\""},
+        {"type": "short", "note": "Hai từ", "q": "Beans ferment for about ___.", "answer": "a week", "accept": ["one week", "1 week", "week"], "explain": "\"for about a week\""},
+        {"type": "short", "note": "Một từ", "q": "Roasted bean pieces are called ___.", "answer": "nibs", "explain": "\"called nibs\""},
+        {"type": "short", "note": "Một từ", "q": "Beans are dried in the ___.", "answer": "sun", "accept": ["the sun"], "explain": "\"dried in the sun\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "The beans are then left to ferment for about a week.", "explain": "Bị động: are left = được để"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Finally, sugar and milk are added.", "explain": "Bị động: are added"}
+      ]
+    },
+    {
+      "id": "ls-b2-08",
+      "em": "🧪",
+      "min": 9,
+      "title": "Tutorial: planning an experiment",
+      "tip": "Mẹo: hướng dẫn của giáo viên thường có \"you need to\", \"make sure\": đây là chỗ ra câu hỏi.",
+      "speakers": {"Tutor": "m", "Lucy": "f"},
+      "lines": [
+        "Tutor: So, Lucy, what's your experiment about?",
+        "Lucy: I want to test whether music affects how fast plants grow.",
+        "Tutor: Interesting. How will you do it?",
+        "Lucy: I'll grow twenty bean plants. Ten will hear classical music for three hours a day, and ten will grow in silence.",
+        "Tutor: Make sure everything else is the same: the same soil, the same amount of water and the same light. Otherwise you can't be sure the music caused any difference.",
+        "Lucy: Should I put the two groups in different rooms?",
+        "Tutor: Yes, but check that the temperature is the same in both rooms.",
+        "Lucy: How often should I measure them?",
+        "Tutor: Every two days, for four weeks. And take photos as evidence.",
+        "Lucy: Great. I'll send you my plan by Friday."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "What is Lucy's experiment about?", "options": ["Whether music affects plant growth", "How much water plants need", "How light affects plants", "Which soil is best"], "answer": 0, "explain": "\"whether music affects how fast plants grow\""},
+        {"type": "mcq", "q": "Why must everything else be the same?", "options": ["To be sure music caused any difference", "To make plants grow faster", "To finish sooner", "To save money"], "answer": 0, "explain": "\"Otherwise you can't be sure the music caused any difference.\""},
+        {"type": "mcq", "q": "What should Lucy check in both rooms?", "options": ["The colour of walls", "The noise", "The size", "The temperature"], "answer": 3, "explain": "\"check that the temperature is the same\""},
+        {"type": "short", "note": "Một số", "q": "Total number of plants: ___", "answer": "20", "accept": ["twenty"], "explain": "\"twenty bean plants\""},
+        {"type": "short", "note": "Hai từ hoặc số", "q": "Measure the plants every ___.", "answer": "two days", "accept": ["2 days"], "explain": "\"Every two days\""},
+        {"type": "short", "note": "Một từ", "q": "Lucy will send her plan by ___.", "answer": "Friday", "explain": "\"by Friday\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Ten will grow in silence.", "explain": "in silence = trong im lặng"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Take photos as evidence.", "explain": "evidence = bằng chứng"}
+      ]
+    },
+    {
+      "id": "ls-b2-09",
+      "em": "🛰️",
+      "min": 9,
+      "title": "Lecture: Space junk",
+      "tip": "Mẹo: nghe định nghĩa (\"what we call…\", \"known as…\"), đáp án hay nằm ngay sau.",
+      "speakers": {"Lecturer": "m"},
+      "lines": [
+        "Lecturer: Since the first satellite was launched in 1957, humans have sent thousands of objects into orbit. Many of them are no longer working, and together they form what we call space junk.",
+        "Lecturer: There are now more than thirty thousand pieces larger than ten centimetres being tracked from the ground, and millions of smaller fragments.",
+        "Lecturer: Even tiny pieces are dangerous because they travel at around twenty-eight thousand kilometres per hour, fast enough to damage a spacecraft.",
+        "Lecturer: The biggest fear is a chain reaction, known as the Kessler effect, in which collisions create more fragments, which then cause even more collisions.",
+        "Lecturer: Engineers are testing several ways to clean up orbit, such as nets, magnets and even harpoons.",
+        "Lecturer: But prevention is cheaper than cleaning. New rules require satellites to leave orbit within twenty-five years after their mission ends."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "Why are even tiny pieces of junk dangerous?", "options": ["They are radioactive", "They fall on cities", "They are hard to see", "They travel extremely fast"], "answer": 3, "explain": "\"they travel at around twenty-eight thousand kilometres per hour\""},
+        {"type": "mcq", "q": "What is the Kessler effect?", "options": ["Junk blocking the sun", "Collisions causing more collisions", "Satellites losing power", "Satellites falling to Earth"], "answer": 1, "explain": "\"collisions create more fragments, which then cause even more collisions\""},
+        {"type": "mcq", "q": "What does the lecturer say about prevention?", "options": ["It is only for new countries", "It is impossible", "It is too slow", "It is cheaper than cleaning"], "answer": 3, "explain": "\"prevention is cheaper than cleaning\""},
+        {"type": "short", "note": "Một số", "q": "First satellite launched in ___.", "answer": "1957", "explain": "\"launched in 1957\""},
+        {"type": "short", "note": "Số", "q": "More than ___ large pieces are tracked.", "answer": "30000", "accept": ["30,000", "thirty thousand"], "explain": "\"more than thirty thousand pieces\""},
+        {"type": "short", "note": "Số", "q": "Satellites must leave orbit within ___ years.", "answer": "25", "accept": ["twenty-five", "twenty five"], "explain": "\"within twenty-five years\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Engineers are testing several ways to clean up orbit.", "explain": "clean up = dọn sạch"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Many of them are no longer working.", "explain": "no longer = không còn"}
+      ]
+    },
+    {
+      "id": "ls-b2-10",
+      "em": "🎧",
+      "min": 9,
+      "title": "Seminar: Do podcasts make us smarter?",
+      "tip": "Giống IELTS Part 3: nhiều người nêu ý kiến. Mẹo: câu hỏi \"Who thinks…\" cần nhớ ai nói gì; ghi tên viết tắt.",
+      "speakers": {"Tutor": "f", "Omar": "m", "Grace": "f"},
+      "lines": [
+        "Tutor: Today's question is whether listening to podcasts actually makes us smarter. Omar?",
+        "Omar: I think it does. I listen to science podcasts while I commute, and I've learned more about history and biology than I did at school.",
+        "Grace: But do you remember it? Research suggests we remember less from audio than from reading, because we can't easily go back and check.",
+        "Omar: That's true for complex details. But podcasts make me curious, and then I read more about the topic.",
+        "Tutor: So podcasts work as a starting point rather than a replacement for reading?",
+        "Grace: Exactly. And many people listen at double speed, which probably reduces understanding even more.",
+        "Omar: I disagree there. Studies show people can understand speech at one and a half times normal speed with little loss.",
+        "Tutor: Good discussion. For next week, find one study on this and summarise it in two hundred words."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "When does Omar listen to podcasts?", "options": ["Before sleeping", "During lectures", "While he commutes", "At the gym"], "answer": 2, "explain": "\"I listen to science podcasts while I commute\""},
+        {"type": "mcq", "q": "What is Grace's main concern?", "options": ["Podcasts are boring", "Podcasts are expensive", "Podcasts are too long", "We remember less from audio"], "answer": 3, "explain": "\"we remember less from audio than from reading\""},
+        {"type": "mcq", "q": "What do Omar and Grace disagree about?", "options": ["Reading books", "Whether podcasts are fun", "Science topics", "Listening at faster speeds"], "answer": 3, "explain": "Grace cho rằng nghe tốc độ gấp đôi làm giảm hiểu; Omar \"I disagree there\"."},
+        {"type": "short", "note": "Hai từ", "q": "Podcasts work as a ___ rather than a replacement for reading.", "answer": "starting point", "explain": "\"a starting point rather than a replacement\""},
+        {"type": "short", "note": "Số", "q": "People can understand speech at ___ times normal speed.", "answer": "1.5", "accept": ["one and a half", "1,5"], "explain": "\"one and a half times normal speed\""},
+        {"type": "short", "note": "Số", "q": "Summary length for next week: ___ words", "answer": "200", "accept": ["two hundred"], "explain": "\"in two hundred words\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Podcasts make me curious.", "explain": "curious = tò mò"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "We can't easily go back and check.", "explain": "go back and check = quay lại kiểm tra"}
+      ]
+    }
+  ]
+}

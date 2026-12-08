@@ -1,0 +1,272 @@
+{
+  "level": "A2",
+  "passages": [
+    {
+      "id": "ls-a2-01",
+      "em": "🍽️",
+      "min": 5,
+      "title": "Booking a table",
+      "tip": "Tình huống: gọi điện đặt bàn nhà hàng. Mẹo: nghe kỹ số người, giờ và tên được đánh vần.",
+      "speakers": {"Waiter": "m", "Lan": "f"},
+      "lines": [
+        "Waiter: Good afternoon, Rose Garden Restaurant. How can I help you?",
+        "Lan: Hello. I'd like to book a table for Saturday evening, please.",
+        "Waiter: Of course. For how many people?",
+        "Lan: For six people. Two of them are children.",
+        "Waiter: What time would you like to come?",
+        "Lan: At seven o'clock, if possible.",
+        "Waiter: Sorry, seven is full. We have a table at half past seven.",
+        "Lan: That's fine. My name is Lan, L-A-N, Nguyen.",
+        "Waiter: Thank you. Would you like a table inside or in the garden?",
+        "Lan: In the garden, please. The children love the fish pond."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "How many people will come?", "options": ["Four", "Seven", "Two", "Six"], "answer": 3, "explain": "\"For six people. Two of them are children.\""},
+        {"type": "mcq", "q": "What time is the booking?", "options": ["2.30", "7.00", "6.30", "7.30"], "answer": 3, "explain": "Bảy giờ đã kín, còn bàn lúc \"half past seven\" = 7.30."},
+        {"type": "short", "note": "Một từ", "q": "Which day is the booking for?", "answer": "Saturday", "explain": "\"for Saturday evening\""},
+        {"type": "short", "note": "Một từ", "q": "Where will the family sit?", "answer": "garden", "accept": ["the garden", "in the garden"], "explain": "\"In the garden, please.\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "I'd like to book a table for Saturday evening, please.", "explain": "Chú ý: I'd like to = I would like to."},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "The children love the fish pond.", "explain": "fish pond = ao cá"}
+      ]
+    },
+    {
+      "id": "ls-a2-02",
+      "em": "🏫",
+      "min": 5,
+      "title": "The first day at a new school",
+      "tip": "Tình huống: hai bạn nói chuyện ngày đầu đi học. Mẹo: đọc câu hỏi trước khi nghe để biết cần chú ý gì.",
+      "speakers": {"Mai": "f", "Tom": "m"},
+      "lines": [
+        "Mai: Hi, are you new here? I'm Mai.",
+        "Tom: Hi, Mai. I'm Tom. Yes, it's my first day. We moved from Hue last week.",
+        "Mai: Welcome! Which class are you in?",
+        "Tom: Class 8B. Do you know where Room 12 is?",
+        "Mai: It's on the second floor, next to the library. I'm in 8B too!",
+        "Tom: Great. What's the first lesson today?",
+        "Mai: Maths with Mr Binh. He's strict, but his lessons are interesting.",
+        "Tom: And when is lunch?",
+        "Mai: At half past eleven. You can sit with me and my friends."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "Where did Tom live before?", "options": ["Hanoi", "Hue", "Da Nang", "Can Tho"], "answer": 1, "explain": "\"We moved from Hue last week.\""},
+        {"type": "mcq", "q": "Where is Room 12?", "options": ["Next to the canteen", "On the first floor", "Next to the library", "Near the gate"], "answer": 2, "explain": "\"on the second floor, next to the library\""},
+        {"type": "short", "note": "Một từ", "q": "What is the first lesson?", "answer": "Maths", "accept": ["math", "mathematics"], "explain": "\"Maths with Mr Binh\""},
+        {"type": "short", "note": "Giờ (số)", "q": "What time is lunch?", "answer": "11.30", "accept": ["11:30", "half past eleven", "11 30"], "explain": "\"At half past eleven\" = 11.30"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "We moved from Hue last week.", "explain": "moved = chuyển nhà (quá khứ của move)"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "He's strict, but his lessons are interesting.", "explain": "strict = nghiêm khắc"}
+      ]
+    },
+    {
+      "id": "ls-a2-03",
+      "em": "🛍️",
+      "min": 5,
+      "title": "Buying a jacket",
+      "tip": "Tình huống: mua áo ở cửa hàng. Mẹo: giá tiền thường bị đổi (giảm giá), nghe tới cuối mới chọn.",
+      "speakers": {"Assistant": "f", "Nam": "m"},
+      "lines": [
+        "Assistant: Can I help you?",
+        "Nam: Yes, I'm looking for a warm jacket for my trip to Sa Pa.",
+        "Assistant: How about this black one? It's waterproof.",
+        "Nam: It looks nice. Do you have it in size large?",
+        "Assistant: Let me check. Yes, here you are. The changing room is over there.",
+        "Nam: It fits well. How much is it?",
+        "Assistant: It's eight hundred thousand dong, but today there's a twenty percent discount.",
+        "Nam: So it's six hundred and forty thousand. I'll take it.",
+        "Assistant: Would you like to pay by card or in cash?",
+        "Nam: By card, please."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "Why does Nam need a jacket?", "options": ["For a trip to Sa Pa", "As a gift", "For work", "For school"], "answer": 0, "explain": "\"for my trip to Sa Pa\""},
+        {"type": "mcq", "q": "How much does Nam pay?", "options": ["160,000 dong", "800,000 dong", "200,000 dong", "640,000 dong"], "answer": 3, "explain": "800 nghìn giảm 20% = 640 nghìn."},
+        {"type": "short", "note": "Một từ", "q": "What colour is the jacket?", "answer": "black", "explain": "\"this black one\""},
+        {"type": "short", "note": "Một từ", "q": "How does Nam pay?", "answer": "card", "accept": ["by card", "a card"], "explain": "\"By card, please.\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Do you have it in size large?", "explain": "Câu hỏi về cỡ áo."},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "The changing room is over there.", "explain": "changing room = phòng thử đồ"}
+      ]
+    },
+    {
+      "id": "ls-a2-04",
+      "em": "🩺",
+      "min": 5,
+      "title": "At the doctor's",
+      "tip": "Tình huống: khám bệnh. Mẹo: chú ý từ chỉ thời gian (since, for, twice a day).",
+      "speakers": {"Doctor": "m", "Hoa": "f"},
+      "lines": [
+        "Doctor: Good morning. What's the problem?",
+        "Hoa: I have a sore throat and a headache.",
+        "Doctor: How long have you felt like this?",
+        "Hoa: Since Monday. So, three days.",
+        "Doctor: Do you have a fever?",
+        "Hoa: Yes, a little, especially at night.",
+        "Doctor: I think it's a cold. Take this medicine twice a day, after meals.",
+        "Hoa: Can I go to work tomorrow?",
+        "Doctor: Better stay at home for two days and drink lots of warm water."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "What problems does Hoa have?", "options": ["Toothache", "A stomach ache", "A sore throat and a headache", "A broken arm"], "answer": 2, "explain": "\"I have a sore throat and a headache.\""},
+        {"type": "mcq", "q": "How often should she take the medicine?", "options": ["Only at night", "Twice a day", "Once a day", "Three times a day"], "answer": 1, "explain": "\"twice a day, after meals\""},
+        {"type": "short", "note": "Một từ", "q": "Since which day has Hoa felt ill?", "answer": "Monday", "explain": "\"Since Monday.\""},
+        {"type": "short", "note": "Một số hoặc từ", "q": "How many days should she stay at home?", "answer": "two", "accept": ["2", "two days", "2 days"], "explain": "\"stay at home for two days\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "How long have you felt like this?", "explain": "Hiện tại hoàn thành: have you felt"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Take this medicine twice a day, after meals.", "explain": "after meals = sau bữa ăn"}
+      ]
+    },
+    {
+      "id": "ls-a2-05",
+      "em": "🚉",
+      "min": 5,
+      "title": "Train tickets to Hanoi",
+      "tip": "Tình huống: mua vé tàu. Mẹo: số ghế, số toa và giờ thường được nhắc lại, nghe lần hai để chắc chắn.",
+      "speakers": {"Clerk": "m", "Linh": "f"},
+      "lines": [
+        "Clerk: Next, please.",
+        "Linh: Hello. Two tickets to Hanoi for tomorrow, please.",
+        "Clerk: Morning or evening train?",
+        "Linh: The evening train. Is there a sleeping car?",
+        "Clerk: Yes. The train leaves at eight fifteen and arrives at six in the morning.",
+        "Linh: Perfect. How much is a bed?",
+        "Clerk: One million two hundred thousand dong each.",
+        "Linh: OK. Can we have beds next to each other?",
+        "Clerk: Yes. Car number nine, beds twelve and fourteen."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "When does the train leave?", "options": ["8.15 p.m.", "9.12 p.m.", "8.50 p.m.", "6.00 a.m."], "answer": 0, "explain": "\"leaves at eight fifteen\" (tàu tối)"},
+        {"type": "mcq", "q": "How much does one bed cost?", "options": ["120,000 dong", "2,400,000 dong", "1,200,000 dong", "1,000,000 dong"], "answer": 2, "explain": "\"One million two hundred thousand dong each\""},
+        {"type": "short", "note": "Một số", "q": "What is the car number?", "answer": "nine", "accept": ["9"], "explain": "\"Car number nine\""},
+        {"type": "short", "note": "Một từ", "q": "What time of day do they arrive?", "answer": "morning", "accept": ["in the morning", "6", "6 am", "six"], "explain": "\"arrives at six in the morning\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Two tickets to Hanoi for tomorrow, please.", "explain": "Mẫu câu mua vé."},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Can we have beds next to each other?", "explain": "next to each other = cạnh nhau"}
+      ]
+    },
+    {
+      "id": "ls-a2-06",
+      "em": "🎂",
+      "min": 5,
+      "title": "Planning a birthday party",
+      "tip": "Tình huống: hai anh em bàn sinh nhật mẹ. Mẹo: ý kiến có thể thay đổi giữa chừng (\"Actually…\", \"No, wait…\").",
+      "speakers": {"Minh": "m", "Thu": "f"},
+      "lines": [
+        "Minh: Mum's birthday is next Sunday. What should we do?",
+        "Thu: Let's cook dinner at home. She loves fish soup.",
+        "Minh: Good idea. I can buy a cake from the bakery near the bank.",
+        "Thu: Actually, let's make the cake ourselves. It's cheaper and more special.",
+        "Minh: OK, but I'm not good at baking.",
+        "Thu: Don't worry, I'll help you. What about a present?",
+        "Minh: She needs a new bag. Her old one is broken.",
+        "Thu: Great. Let's invite Grandma and Uncle Tuan too."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "Where will they have the party?", "options": ["At Grandma's house", "At home", "At a restaurant", "At the bakery"], "answer": 1, "explain": "\"Let's cook dinner at home.\""},
+        {"type": "mcq", "q": "What will they do about the cake?", "options": ["Make it themselves", "Ask Grandma", "Buy it near the bank", "Not have a cake"], "answer": 0, "explain": "Thu đổi ý: \"let's make the cake ourselves\"."},
+        {"type": "short", "note": "Hai từ", "q": "What food does Mum love?", "answer": "fish soup", "explain": "\"She loves fish soup.\""},
+        {"type": "short", "note": "Một từ", "q": "What present will they buy?", "answer": "bag", "accept": ["a bag", "a new bag", "new bag"], "explain": "\"She needs a new bag.\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "It's cheaper and more special.", "explain": "So sánh hơn: cheaper, more special"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Let's invite Grandma and Uncle Tuan too.", "explain": "Let's + động từ nguyên mẫu"}
+      ]
+    },
+    {
+      "id": "ls-a2-07",
+      "em": "🏊",
+      "min": 5,
+      "title": "Joining the swimming pool",
+      "tip": "Tình huống: đăng ký bể bơi. Mẹo: khi nghe đánh vần, viết từng chữ cái ra nháp.",
+      "speakers": {"Receptionist": "f", "Khoa": "m"},
+      "lines": [
+        "Receptionist: Hello, Blue Wave Swimming Pool.",
+        "Khoa: Hi. I'd like to join the pool. What are your opening hours?",
+        "Receptionist: We open at five thirty in the morning and close at nine in the evening.",
+        "Khoa: And how much is a monthly card?",
+        "Receptionist: Three hundred thousand for adults and two hundred thousand for students.",
+        "Khoa: I'm a student. What do I need to bring?",
+        "Receptionist: Your student card and one photo. And you must wear a swimming cap.",
+        "Khoa: OK. Can I start on Monday?",
+        "Receptionist: Of course. See you then."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "When does the pool close?", "options": ["5.30 a.m.", "9 a.m.", "5.30 p.m.", "9 p.m."], "answer": 3, "explain": "\"close at nine in the evening\""},
+        {"type": "mcq", "q": "How much will Khoa pay each month?", "options": ["200,000 dong", "100,000 dong", "300,000 dong", "500,000 dong"], "answer": 0, "explain": "Khoa là sinh viên: \"two hundred thousand for students\"."},
+        {"type": "short", "note": "Hai từ", "q": "What must swimmers wear?", "answer": "swimming cap", "accept": ["a swimming cap", "cap"], "explain": "\"you must wear a swimming cap\""},
+        {"type": "short", "note": "Một từ", "q": "Which day will Khoa start?", "answer": "Monday", "explain": "\"Can I start on Monday?\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "What are your opening hours?", "explain": "opening hours = giờ mở cửa"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Your student card and one photo.", "explain": "Giấy tờ cần mang."}
+      ]
+    },
+    {
+      "id": "ls-a2-08",
+      "em": "🗺️",
+      "min": 5,
+      "title": "Asking for directions",
+      "tip": "Tình huống: hỏi đường. Mẹo: ghi nhanh các từ chỉ hướng: turn left, go straight, opposite, next to.",
+      "speakers": {"Tourist": "f", "Man": "m"},
+      "lines": [
+        "Tourist: Excuse me, how do I get to the museum?",
+        "Man: Go straight along this street and turn left at the traffic lights.",
+        "Tourist: Turn left at the traffic lights. OK.",
+        "Man: Then walk past the post office. The museum is opposite the park.",
+        "Tourist: Is it far?",
+        "Man: No, about ten minutes on foot.",
+        "Tourist: Is it open today?",
+        "Man: Yes, but it closes early on Fridays, at four o'clock.",
+        "Tourist: Thank you so much!"
+      ],
+      "questions": [
+        {"type": "mcq", "q": "Where should the tourist turn left?", "options": ["At the bank", "At the park", "At the post office", "At the traffic lights"], "answer": 3, "explain": "\"turn left at the traffic lights\""},
+        {"type": "mcq", "q": "Where is the museum?", "options": ["Next to the post office", "Opposite the park", "Behind the bank", "Inside the park"], "answer": 1, "explain": "\"The museum is opposite the park.\""},
+        {"type": "short", "note": "Hai từ hoặc số", "q": "How long does it take to walk there?", "answer": "ten minutes", "accept": ["10 minutes", "10", "ten"], "explain": "\"about ten minutes on foot\""},
+        {"type": "short", "note": "Giờ", "q": "What time does the museum close on Fridays?", "answer": "four", "accept": ["4", "4 o'clock", "four o'clock", "4.00", "4:00"], "explain": "\"at four o'clock\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Excuse me, how do I get to the museum?", "explain": "Mẫu câu hỏi đường."},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Then walk past the post office.", "explain": "walk past = đi ngang qua"}
+      ]
+    },
+    {
+      "id": "ls-a2-09",
+      "em": "📦",
+      "min": 5,
+      "title": "A missing parcel",
+      "tip": "Tình huống: gọi hỏi đơn hàng chưa tới. Mẹo: mã đơn hàng gồm chữ và số, nghe từng ký tự.",
+      "speakers": {"Agent": "m", "Vy": "f"},
+      "lines": [
+        "Agent: Good morning, Fast Delivery. How can I help?",
+        "Vy: Hi. My parcel hasn't arrived. It was ordered last Tuesday.",
+        "Agent: I'm sorry. What's the order number?",
+        "Vy: It's B, K, four, seven, two.",
+        "Agent: Thank you. I can see the parcel is at our office in District 3.",
+        "Vy: Why wasn't it delivered?",
+        "Agent: The driver came yesterday, but nobody was at home.",
+        "Vy: Oh, I was at work. Can he come again on Saturday?",
+        "Agent: Yes. Between nine and twelve in the morning."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "Why wasn't the parcel delivered?", "options": ["The driver was ill", "Nobody was at home", "It was lost", "The address was wrong"], "answer": 1, "explain": "\"nobody was at home\""},
+        {"type": "mcq", "q": "When will the driver come again?", "options": ["Tomorrow evening", "Saturday afternoon", "Tuesday", "Saturday morning"], "answer": 3, "explain": "\"on Saturday ... Between nine and twelve in the morning\""},
+        {"type": "short", "note": "Chữ và số", "q": "What is the order number?", "answer": "BK472", "accept": ["bk 472", "b k 4 7 2", "bk-472"], "explain": "\"B, K, four, seven, two\""},
+        {"type": "short", "note": "Một từ", "q": "Which day did Vy order the parcel?", "answer": "Tuesday", "accept": ["last tuesday"], "explain": "\"ordered last Tuesday\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "My parcel hasn't arrived.", "explain": "hasn't arrived = chưa tới"},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "The driver came yesterday, but nobody was at home.", "explain": "nobody = không ai"}
+      ]
+    },
+    {
+      "id": "ls-a2-10",
+      "em": "🌦️",
+      "min": 5,
+      "title": "Weekend weather",
+      "tip": "Tình huống: bản tin thời tiết ngắn. Mẹo: nhiệt độ và ngày dễ nhầm, viết ra ngay khi nghe.",
+      "speakers": {"Presenter": "f"},
+      "lines": [
+        "Presenter: Good evening. Here is the weather for the weekend.",
+        "Presenter: On Saturday morning it will be sunny and warm, with a temperature of twenty-eight degrees.",
+        "Presenter: In the afternoon, there will be strong winds near the coast, so please be careful if you go to the beach.",
+        "Presenter: On Sunday, heavy rain will arrive from the north. The temperature will fall to twenty-one degrees.",
+        "Presenter: Remember to take an umbrella if you go out. Next week will be dry again."
+      ],
+      "questions": [
+        {"type": "mcq", "q": "What will the weather be like on Saturday morning?", "options": ["Windy and cold", "Cloudy", "Rainy", "Sunny and warm"], "answer": 3, "explain": "\"sunny and warm\""},
+        {"type": "mcq", "q": "Where will there be strong winds?", "options": ["In the city centre", "In the mountains", "Near the coast", "In the north"], "answer": 2, "explain": "\"strong winds near the coast\""},
+        {"type": "short", "note": "Một số", "q": "What will the temperature be on Sunday?", "answer": "21", "accept": ["twenty-one", "twenty one", "21 degrees"], "explain": "\"fall to twenty-one degrees\""},
+        {"type": "short", "note": "Một từ", "q": "What should people take on Sunday?", "answer": "umbrella", "accept": ["an umbrella"], "explain": "\"take an umbrella\""},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Here is the weather for the weekend.", "explain": "Câu mở đầu bản tin."},
+        {"type": "dict", "q": "Nghe và chép lại câu.", "answer": "Next week will be dry again.", "explain": "dry = khô ráo, không mưa"}
+      ]
+    }
+  ]
+}

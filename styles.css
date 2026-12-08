@@ -127,6 +127,7 @@ label{display:block;font-size:.84rem;margin:10px 0 4px;color:var(--muted)}
 .passage{font-family:var(--serif);font-size:1.05rem;line-height:1.7}
 .passage p{margin:0 0 12px}
 .passage .plet{display:inline-block;min-width:1.4em;font-family:var(--font);color:var(--blue-tx)}
+.passage .who{font-family:var(--font);font-size:.9rem;color:var(--blue-tx);margin-right:2px}
 .q .qtype{display:inline-block;font-size:.75rem;font-weight:600;color:var(--blue-tx);background:var(--blue-bg);border-radius:4px;padding:1px 6px;margin-bottom:6px}
 .q{padding:12px 0;border-top:1px solid var(--line)}
 .q .opts{margin-top:8px}

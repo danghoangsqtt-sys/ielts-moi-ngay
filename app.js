@@ -9,7 +9,7 @@ import {
 import { $, esc, DAY, pad, dstr, sod, parseDay, shuffle, norm, fb, wordsOf, seededShuffle, toast, download, pic, spk } from './js/utils.js';
 import { all, get, put, putMany, delMany, clearStore, getMeta, setMeta, updateMeta, settings, remindTimesOf } from './js/db.js';
 import { migrate, bankKey } from './js/migrate.js';
-import { setSpeechSettings, speak, SR, recognize, recorder, beep, SR_NOTE } from './js/speech.js';
+import { setSpeechSettings, speak, speakDialog, SR, recognize, recorder, beep, SR_NOTE } from './js/speech.js';
 import { chartSVG, bandChartSVG } from './js/chart.js';
 import { isWeekPlanJson, validateWeekPlan, isPlanActive, buildPlanQuests, mondayOf } from './js/weekplan.js';
 import { cardId, rungOf, schedule, ivLabel, strength, meter, markWeak, toggleHard, weightedPick, queueInfo, updateBadge, importLesson, parseQuick, exportBackup, restoreBackup, findTerm, buildExercise, exerciseHTML } from './js/srs.js';
@@ -17,7 +17,7 @@ import { icsFile, gcalLink, enableNotifications, testNotification, registerSWUpd
 import { autoFeed as feedVocab, feedInfo as vocabFeedInfo } from './js/vocab-feed.js';
 import { viewCourse as gcCourse, viewLesson as gcLesson, courseSummary as gcSummary } from './js/grammar.js';
 import { viewPath, pathFeed, pathNext, pathSummary, curIndex, curTopic, addTopic } from './js/path.js';
-import { readingPack, readingNext, withProgress, Q_TYPE } from './js/reading.js';
+import { textPack, packNext, withProgress, dialogLines, PACK_NAME, Q_TYPE } from './js/reading.js';
 import { viewBuild, resetBuild } from './js/write-build.js';
 
 let S = { ...DEFAULTS };
@@ -86,8 +86,8 @@ async function nextStep() {
   if (!L.games && words.length >= 4) return { em: '✅', t: 'Trắc nghiệm nhanh 10 câu', d: weak.length >= 4 ? `Tập trung vào ${weak.length} từ khó và từ vừa học` : 'Ôn lại từ bằng trò chơi', act: () => startGame('quiz', weak.length >= 4 ? weak : words, 'Trắc nghiệm') };
   if (!L.linked && words.filter((c) => findTerm(c.example, c.front)).length >= 3) return { em: '📝', t: 'Điền từ vào đoạn', d: 'Bài tập liên kết: dùng từ của nhiều bài trong ngữ cảnh', act: () => startGame('cloze', words, 'Điền từ vào đoạn') };
   const pickText = (kind) => texts.filter((t) => t.kind === kind).sort((a, b) => (a.lastDone || 0) - (b.lastDone || 0))[0];
-  const lt = pickText('listening'); if (!L.listening && lt) return { em: '🎧', t: `Nghe: ${lt.title}`, d: 'Nghe trước, chưa xem lời bài', act: () => go('practice', lt.id, lt.title) };
-  const rt = (await readingNext(texts)) || pickText('reading'); if (!L.reading && rt) return { em: '📖', t: `Đọc: ${rt.title}`, d: rt.pack ? `${rt.level} · ${rt.questions.length} câu · khoảng ${rt.min || 8} phút` : 'Từ đã học sẽ được tô sáng trong bài', act: () => go('practice', rt.id, rt.title) };
+  const lt = (await packNext('listening', texts)) || pickText('listening'); if (!L.listening && lt) return { em: '🎧', t: `Nghe: ${lt.title}`, d: lt.pack ? `${lt.level} · ${lt.questions.length} câu · nghe trước, chưa xem lời` : 'Nghe trước, chưa xem lời bài', act: () => go('practice', lt.id, lt.title) };
+  const rt = (await packNext('reading', texts)) || pickText('reading'); if (!L.reading && rt) return { em: '📖', t: `Đọc: ${rt.title}`, d: rt.pack ? `${rt.level} · ${rt.questions.length} câu · khoảng ${rt.min || 8} phút` : 'Từ đã học sẽ được tô sáng trong bài', act: () => go('practice', rt.id, rt.title) };
   if (words.length >= 3) return { em: '🌿', t: 'Xong việc hôm nay! Thêm 1 bài viết?', d: 'Viết câu dùng 3 từ từ các chủ đề khác nhau', act: () => startGame('write', words, 'Viết câu nối chủ đề') };
   const ps = await pathSummary(RANK.tier || 0);
   if (ps?.cur) return { em: '🧭', t: 'Xem lộ trình học', d: `Bước ${ps.curN}/${ps.total}: ${ps.cur.title} · chủ đề mới tự vào Ôn tập mỗi ngày`, act: () => go('library', 'path', 'Lộ trình học') };
@@ -809,15 +809,15 @@ Object.assign(GAMES, {
 
 async function viewPractice(el) {
   const texts = (await all('texts')).filter((t) => t.kind === 'reading' || t.kind === 'listening');
-  const pack = (await readingPack()).map((p) => withProgress(p, texts.find((x) => x.id === p.id)));
+  const pack = [...(await textPack('reading')), ...(await textPack('listening'))].map((p) => withProgress(p, texts.find((x) => x.id === p.id)));
   if (state.sub) { const t = pack.find((x) => x.id === state.sub) || texts.find((x) => x.id === state.sub); if (t) return viewText(el, t, (await all('cards')).filter((c) => c.type !== 'grammar')); }
   const kind = (await getMeta('practiceKind', 'listening'));
   const packIds = new Set(pack.map((p) => p.id));
   const list = texts.filter((t) => t.kind === kind && !packIds.has(t.id));
   const row = (t) => `<div class="link-row" data-open="${esc(t.id)}" data-title="${esc(t.title)}"><span class="em">${t.pack ? (t.em || '📄') : kind === 'reading' ? '📄' : '🎙️'}</span><div class="grow"><div class="t">${esc(t.title)}</div><div class="muted small">${t.pack ? `${t.level} · ${t.questions.length} câu · ${t.min || 8} phút` : esc(t.lesson) + ` · ${t.questions.length} câu hỏi`}${t.best != null ? ` · Tốt nhất ${t.best}/${t.questions.length}` : ''}</div></div>${t.best != null ? '<span class="tag green">✓</span>' : '<span class="muted">›</span>'}</div>`;
-  const packHTML = kind !== 'reading' ? '' : ['A2', 'B1', 'B2'].map((lv) => {
-    const ps = pack.filter((p) => p.level === lv); if (!ps.length) return ''; const dn = ps.filter((p) => p.best != null).length;
-    return `<div class="section">📚 Gói Đọc ${lv} <span class="muted small">· ${dn}/${ps.length} bài</span></div><div class="list" style="border-top:0">${ps.map(row).join('')}</div>`;
+  const packHTML = !PACK_NAME[kind] ? '' : ['A2', 'B1', 'B2'].map((lv) => {
+    const ps = pack.filter((p) => p.kind === kind && p.level === lv); if (!ps.length) return ''; const dn = ps.filter((p) => p.best != null).length;
+    return `<div class="section">📚 ${PACK_NAME[kind]} ${lv} <span class="muted small">· ${dn}/${ps.length} bài</span></div><div class="list" style="border-top:0">${ps.map(row).join('')}</div>`;
   }).join('');
   const chips = `<div class="chips">${[['listening', '🎧 Nghe'], ['reading', '📖 Đọc'], ['pron', '🗣️ Phát âm'], ['ipa', '🔤 IPA'], ['speak', '💬 Nói'], ['write', '✍️ Viết']].map(([k, l]) => `<button class="chip ${kind === k ? 'on' : ''}" data-k="${k}">${l}</button>`).join('')}</div>`;
   const sub = { pron: viewPron, ipa: viewIPA, speak: viewSpeak, write: viewWrite }[kind];
@@ -862,7 +862,7 @@ function viewText(el, t, cards = []) {
         const cls = !st.submitted ? (pick === k ? 'sel' : '') : k === ai ? 'right' : pick === k ? 'wrong' : '';
         return `<button class="btn opt ${cls}" data-q="${i}" data-o="${k}" ${st.submitted ? 'disabled' : ''}>${esc(o)}</button>`;
       }).join('')}</div>`
-          : `<input type="text" data-q="${i}" value="${esc(pick || '')}" ${st.submitted ? 'disabled' : ''} placeholder="Câu trả lời">${st.submitted && !ok ? `<div class="small" style="color:var(--red)">Đáp án: ${esc(q.answer)}</div>` : ''}`}
+          : `${q.type === 'dict' ? `<button class="btn" data-dict="${i}" style="margin:6px 0;min-height:32px;padding:2px 12px">▶ Nghe câu</button>` : ''}<input type="text" data-q="${i}" value="${esc(pick || '')}" ${st.submitted ? 'disabled' : ''} placeholder="${q.type === 'dict' ? 'Gõ lại câu bạn nghe được' : 'Câu trả lời'}" autocomplete="off" autocapitalize="off" spellcheck="false">${st.submitted && !ok ? `<div class="small" style="color:var(--red)">Đáp án: ${esc(q.answer)}</div>` : ''}`}
       ${st.submitted && q.explain ? `<div class="explain">${esc(q.explain)}</div>` : ''}</div>`;
     }).join('');
     st.score = score;
@@ -871,13 +871,14 @@ function viewText(el, t, cards = []) {
         : `<div class="row" style="margin-top:10px"><button class="btn primary" id="play">▶ Nghe</button><button class="btn" id="stop">⏹</button>
           <select id="rate" style="width:auto">${[0.7, 0.8, 0.9, 1, 1.1].map((r) => `<option ${r === st.rate ? 'selected' : ''} value="${r}">${r}×</option>`).join('')}</select></div>`)
         + `<button class="btn block" style="margin-top:8px" id="tog">${st.showText ? 'Ẩn lời bài nghe' : 'Hiện lời bài nghe (nghe trước, xem sau)'}</button>` : ''}
-      ${st.showText ? (() => { const found = new Set(); const html = t.text.split(/\n\s*\n|\n/).map((p, k) => `<p>${t.lettered ? `<b class="plet">${String.fromCharCode(65 + k)}</b> ` : ''}${highlight(p, cards, found)}</p>`).join(''); return `<div class="passage" style="margin-top:12px">${html}</div>${found.size ? `<div class="note"><b>${found.size} từ của bạn trong bài</b> (chạm từ tô sáng để xem nghĩa): ${[...found].map((c) => `<span class="tag blue">${esc(c.front)}</span>`).join(' ')}</div>` : ''}`; })() : ''}</div>
+      ${st.showText ? (() => { const found = new Set(); const html = t.text.split(/\n\s*\n|\n/).map((p, k) => { const m = t.speakers && p.match(/^([A-Z][\w .'-]{0,24}):\s+(.*)$/); return `<p>${t.lettered ? `<b class="plet">${String.fromCharCode(65 + k)}</b> ` : ''}${m ? `<b class="who">${esc(m[1])}:</b> ${highlight(m[2], cards, found)}` : highlight(p, cards, found)}</p>`; }).join(''); return `<div class="passage" style="margin-top:12px">${html}</div>${found.size ? `<div class="note"><b>${found.size} từ của bạn trong bài</b> (chạm từ tô sáng để xem nghĩa): ${[...found].map((c) => `<span class="tag blue">${esc(c.front)}</span>`).join(' ')}</div>` : ''}`; })() : ''}</div>
     <div class="card"><h2>Câu hỏi</h2>${qs || '<p class="muted">Bài này chưa có câu hỏi.</p>'}
       ${st.submitted ? `<p style="font-weight:700">Kết quả: ${score}/${t.questions.length}</p><button class="btn block" id="redo">Làm lại</button>${st.nx ? `<div style="margin-top:12px">${nextCard(st.nx)}</div>` : ''}`
         : t.questions.length ? '<button class="btn primary block" style="margin-top:10px" id="submit">Nộp bài</button>' : ''}</div>`;
     el.querySelectorAll('mark.w').forEach((m) => m.onclick = () => { const c = cards.find((x) => x.id === m.dataset.id); if (c) { toast(`${c.front} — ${c.back}`, 3500); speak(c.front); } });
     st.nx && bindNext(el, st.nx);
-    $('#play') && ($('#play').onclick = () => speak(t.text, st.rate));
+    $('#play') && ($('#play').onclick = () => (t.speakers ? speakDialog(dialogLines(t), st.rate) : speak(t.text, st.rate)));
+    el.querySelectorAll('[data-dict]').forEach((b) => b.onclick = () => speak(t.questions[+b.dataset.dict].answer, st.rate));
     $('#stop') && ($('#stop').onclick = () => window.speechSynthesis?.cancel());
     $('#rate') && ($('#rate').onchange = (e) => { st.rate = +e.target.value; });
     $('#tog') && ($('#tog').onclick = () => { st.showText = !st.showText; draw(); });
@@ -1250,7 +1251,7 @@ function slotsCardHTML(disc) {
 }
 
 /* ================= Nhiệm vụ: ngày, thử thách, tuần, thành tích ================= */
-const hasText = (kind) => ({ texts }) => kind === 'reading' || texts.some((t) => t.kind === kind); // Đọc luôn có Gói Đọc
+const hasText = (kind) => ({ texts }) => kind === 'reading' || kind === 'listening' || texts.some((t) => t.kind === kind); // luôn có Gói Đọc / Gói Nghe
 const hasGram = ({ cards }) => cards.some((c) => c.type === 'grammar');
 const hasWords = (n) => ({ cards }) => cards.filter((c) => c.type !== 'grammar').length >= n;
 const QUESTS = [
