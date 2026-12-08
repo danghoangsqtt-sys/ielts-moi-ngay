@@ -1,6 +1,6 @@
 // Toàn bộ hằng số cân bằng và cấu hình cốt lõi của IELTS Mỗi Ngày (Task 1.4).
-export const APP_VERSION = '1.13.0'; // tăng cùng VERSION trong sw.js
-export const SCHEMA_VERSION = 3;
+export const APP_VERSION = '1.14.0'; // tăng cùng VERSION trong sw.js
+export const SCHEMA_VERSION = 4;
 export const SEEN_CORRECT_DAYS = 14;
 export const QTYPE_LABEL = {
   match_heading: 'Matching headings',
@@ -106,6 +106,31 @@ export const DIFF = {
   vua: { name: 'Vừa', cls: 'blue', exp: 20, gold: 25 },
   kho: { name: 'Khó', cls: 'yellow', exp: 35, gold: 60 },
   tt: { name: 'Thử thách', cls: 'purple', exp: 60, gold: 120, gems: 1 },
+};
+
+// Phần thưởng nhiệm vụ tuần cố định theo độ khó (không cho JSON kế hoạch tự đặt EXP/vàng tuỳ ý · Task 4.1)
+export const WEEKLY_REWARD = {
+  de: { exp: 35, gold: 100, gems: 0, chest: 0 },
+  vua: { exp: 50, gold: 150, gems: 1, chest: 0 },
+  kho: { exp: 65, gold: 180, gems: 1, chest: 1 },
+  tt: { exp: 75, gold: 200, gems: 2, chest: 1 },
+};
+
+// Danh sách chỉ số thật từ nhật ký học mà nhiệm vụ tuần từ Claude được phép gắn vào
+export const WEEKLY_METRICS = {
+  days: { label: 'Số ngày học trong tuần', em: '📅', sk: 'all', max: 7 },
+  reviews: { label: 'Lượt ôn thẻ', em: '🗂️', sk: 'voc', max: 500 },
+  games: { label: 'Lượt chơi game', em: '🎲', sk: 'voc', max: 60 },
+  grammar: { label: 'Câu ngữ pháp', em: '📐', sk: 'gra', max: 200 },
+  listening: { label: 'Bài nghe', em: '🎧', sk: 'lis', max: 30 },
+  reading: { label: 'Bài đọc', em: '📖', sk: 'rea', max: 30 },
+  lr: { label: 'Bài nghe hoặc đọc', em: '🎧', sk: { lis: 1, rea: 1 }, max: 40 },
+  speak: { label: 'Lượt luyện nói', em: '💬', sk: 'spe', max: 30 },
+  words: { label: 'Từ luyện viết', em: '✍️', sk: 'wri', max: 3000 },
+  pron: { label: 'Lượt luyện phát âm', em: '🗣️', sk: 'pro', max: 100 },
+  ipa: { label: 'Câu luyện IPA', em: '🔤', sk: 'pro', max: 100 },
+  boss: { label: 'Lần hạ boss', em: '👹', sk: 'voc', max: 14 },
+  allq: { label: 'Ngày xong hết nhiệm vụ ngày', em: '🏆', sk: 'all', max: 7 },
 };
 
 export const ITEMS = {

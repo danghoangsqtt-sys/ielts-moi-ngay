@@ -10,7 +10,8 @@ import { $, esc, DAY, pad, dstr, sod, parseDay, shuffle, norm, fb, wordsOf, seed
 import { all, get, put, putMany, delMany, clearStore, getMeta, setMeta, updateMeta, settings, remindTimesOf } from './js/db.js';
 import { migrate, bankKey } from './js/migrate.js';
 import { setSpeechSettings, speak, SR, recognize, recorder, beep, SR_NOTE } from './js/speech.js';
-import { chartSVG } from './js/chart.js';
+import { chartSVG, bandChartSVG } from './js/chart.js';
+import { isWeekPlanJson, validateWeekPlan, isPlanActive, buildPlanQuests, mondayOf } from './js/weekplan.js';
 import { cardId, rungOf, schedule, ivLabel, strength, meter, markWeak, toggleHard, weightedPick, queueInfo, updateBadge, importLesson, parseQuick, exportBackup, restoreBackup, findTerm, buildExercise, exerciseHTML } from './js/srs.js';
 import { icsFile, gcalLink, enableNotifications, testNotification, registerSWUpdate } from './js/reminders.js';
 import { autoFeed as feedVocab, feedInfo as vocabFeedInfo } from './js/vocab-feed.js';
@@ -1245,7 +1246,32 @@ async function todayChallenges(ctx) {
   return pick;
 }
 const dailyQuests = (ctx) => QUESTS.filter((q) => !q.req || q.req(ctx));
-async function focusSkills() { return (await getMeta('placement', null))?.focus || []; }
+async function activeWeekPlan() {
+  const wp = await getMeta('weekPlan', null);
+  return isPlanActive(wp) ? wp : null;
+}
+async function activeWeekly() {
+  const wp = await activeWeekPlan();
+  return wp?.quests?.length ? buildPlanQuests(wp, weekSum, studied) : WEEKLY;
+}
+async function importWeekPlan(raw) {
+  const res = validateWeekPlan(raw);
+  if (!res.ok) throw new Error(res.error);
+  let cards = 0, texts = 0;
+  for (const ls of res.lessons) {
+    const r = await importLesson(ls);
+    cards += r.cards || 0;
+    texts += r.texts || 0;
+  }
+  await setMeta('weekPlan', res.plan);
+  await checkQuests();
+  return { plan: res.plan, cards, texts };
+}
+async function focusSkills() {
+  const wp = await activeWeekPlan();
+  if (wp?.focus?.length) return wp.focus;
+  return (await getMeta('placement', null))?.focus || [];
+}
 function questReward(q, focus) { const D = DIFF[q.d]; const f = focus.includes(q.sk) ? 1.5 : 1; return { sk: q.sk, exp: Math.round(D.exp * f), gold: Math.round(D.gold * f), gems: D.gems || 0, focus: f > 1 }; }
 async function checkQuests() {
   if (checkQuests.run) { checkQuests.again = true; return; }
@@ -1266,7 +1292,8 @@ async function checkQuests() {
     await setMeta('questsDone', qd);
     const wd = await getMeta('weeklyDone', { week: '', ids: [] }); const wk = dstr(weekStart()); if (wd.week !== wk) { wd.week = wk; wd.ids = []; }
     const log2 = await getMeta('log', {});
-    for (const q of WEEKLY) if (!wd.ids.includes(q.id) && q.v(log2) >= q.need) { wd.ids.push(q.id); await setMeta('weeklyDone', wd); await grant(q.r, `📅 Nhiệm vụ tuần: ${q.t}`, { em: q.em, title: 'NHIỆM VỤ TUẦN' }); }
+    const weeklyList = await activeWeekly();
+    for (const q of weeklyList) if (!wd.ids.includes(q.id) && q.v(log2) >= q.need) { wd.ids.push(q.id); await setMeta('weeklyDone', wd); await grant(q.r, `📅 Nhiệm vụ tuần: ${q.t}`, { em: q.em, title: 'NHIỆM VỤ TUẦN' }); }
     await setMeta('weeklyDone', wd);
     const ac = await achCtx(log2, ctx.cards); const got = await getMeta('achGot', {});
     for (const a of ACH) { const v = a.v(ac); let i = got[a.id] ?? -1; while (i + 1 < a.tiers.length && v >= a.tiers[i + 1]) { i++; got[a.id] = i; await setMeta('achGot', got); await grant(achReward(i), `🏅 ${a.t}: ${a.tiers[i]}`, { em: a.em, title: 'THÀNH TÍCH', kind: i >= 3 ? 'evo' : 'gold' }); } }
@@ -1297,7 +1324,14 @@ async function viewQuests(el) {
   let body = '';
   if (tab === 'day') body = `<p class="muted small">Tự hoàn thành khi bạn làm xong việc. Làm mới lúc 0 giờ mỗi ngày. Xong hết nhận thêm 🎁 rương và 100 🪙.</p>` + daily.map((q) => questRow(q, q.v(L), ids.includes(q.id), questReward(q, focus), 'd:' + q.id)).join('');
   if (tab === 'chal') body = `<p class="muted small">3 thử thách khó mỗi ngày, thưởng gấp 2–4 lần nhiệm vụ thường.</p>` + chal.map((q) => questRow(q, q.v(L), ids.includes(q.id), questReward(q, focus), 'c:' + q.id)).join('');
-  if (tab === 'week') body = `<p class="muted small">Tính từ thứ Hai đến Chủ nhật.</p>` + WEEKLY.map((q) => questRow(q, q.v(log), wids.includes(q.id), q.r, '')).join('');
+  if (tab === 'week') {
+    const wp = await activeWeekPlan();
+    const weeklyList = await activeWeekly();
+    const wpNote = wp?.quests?.length
+      ? `<div class="callout blue" style="margin-bottom:10px"><div class="ci">📅</div><div class="grow small"><b>Kế hoạch tuần từ Claude</b> (${wp.week} → ${wp.weekEnd}).${wp.note ? ` ${esc(wp.note)}` : ''} Hết Chủ nhật sẽ tự quay về bộ nhiệm vụ mặc định.</div></div>`
+      : '<p class="muted small">Tính từ thứ Hai đến Chủ nhật. Tự hoàn thành khi bạn học thật.</p>';
+    body = wpNote + weeklyList.map((q) => questRow(q, q.v(log), wids.includes(q.id), q.r, '')).join('');
+  }
   if (tab === 'ach') {
     const ac = await achCtx(log, ctx.cards); const got = await getMeta('achGot', {});
     body = `<p class="muted small">Mỗi bậc thành tích tặng kim cương 💎.</p>` + ACH.map((a) => { const i = got[a.id] ?? -1; const nxt = a.tiers[i + 1]; const v = a.v(ac);
@@ -1602,8 +1636,55 @@ function showTestResult(el, t) {
 }
 
 /* ================= Lộ trình ================= */
+const round05 = (x) => Math.round(Math.max(0, Math.min(9, x)) * 2) / 2;
+function estimateBands(pl, R = RANK) {
+  const curB = TIERS[R.tier]?.band ?? 0;
+  const nxtB = TIERS[Math.min(TOP, R.tier + 1)]?.band ?? 8.5;
+  const step = Math.max(0.5, nxtB - curB);
+  const skills = {};
+  for (const k of STATS) {
+    const fromTier = round05(curB + ((R.st?.[k] || 0) / 100) * step);
+    skills[k] = pl?.bands?.[k] != null ? round05(pl.bands[k]) : fromTier;
+  }
+  const estBand = pl?.overall != null
+    ? round05(pl.overall)
+    : round05(STATS.reduce((s, k) => s + skills[k], 0) / STATS.length);
+  return { estBand, skills };
+}
+async function saveReportSnapshot() {
+  const h = await hero(); const pl = await getMeta('placement', null); const res = await getMeta('tests', {});
+  const log = await getMeta('log', {}); const disc = await disciplineState();
+  const { estBand, skills } = estimateBands(pl, RANK);
+  const mocks = res.mock?.list || [];
+  const slots7 = Array.from({ length: 7 }, (_, i) => dstr(Date.now() - (6 - i) * DAY))
+    .reduce((n, k) => n + (Array.isArray(disc.slots?.[k]) ? disc.slots[k].filter(Boolean).length : 0), 0);
+  const week = dstr(weekStart());
+  const snap = {
+    date: dstr(),
+    week,
+    tier: RANK.tier,
+    tierBand: TIERS[RANK.tier].band,
+    estBand,
+    skills,
+    mockPct: mocks.length ? mocks[mocks.length - 1].pct : null,
+    exp: Math.round(totalXP(h)),
+    streak: streak(log),
+    slots7,
+  };
+  await updateMeta('reports', (arr) => {
+    const list = Array.isArray(arr) ? arr.filter((x) => x && x.week !== week) : [];
+    list.push(snap);
+    list.sort((a, b) => String(a.week || a.date).localeCompare(String(b.week || b.date)));
+    return list.slice(-26);
+  }, []);
+  return snap;
+}
 async function viewRoad(el) {
   const pl = await getMeta('placement', null); const S2 = await settings(); const target = S2.target || 6.5; const res = await getMeta('tests', {});
+  const rawPlan = await getMeta('weekPlan', null);
+  const activePlan = isPlanActive(rawPlan) ? rawPlan : null;
+  const focus = await focusSkills();
+  const reports = (await getMeta('reports', [])) || [];
   const R = RANK; const nt = R.tier + 1; const P = PROMO[nt]; const canPromo = P && statFull(R) && !promoLocked(R);
   const promoHTML = !P ? '<div class="callout"><div class="ci">👑</div><div class="grow small">Bạn đã ở bậc cao nhất (God, Band 8.5).</div></div>'
     : `<div class="qrow" ${canPromo ? 'data-promo' : ''} style="${canPromo ? '' : 'opacity:.6'}"><div class="qic">${statFull(R) ? (promoLocked(R) ? '⏳' : '⚔️') : '🔒'}</div>
@@ -1619,27 +1700,74 @@ async function viewRoad(el) {
       <div class="xpbar"><i style="width:${Math.min(100, ((pl.overall - 3) / (target - 3)) * 100)}%"></i></div><div class="muted small">Đo lần cuối ${new Date(pl.date + 'T00:00').toLocaleDateString('vi-VN')} · làm lại sau 30 ngày để cập nhật</div></div>
     <div class="section">Kỹ năng</div>
     ${Object.entries(pl.bands).map(([k, b]) => `<div class="statrow"><span class="sn">${SKILLS[k].em} ${SKILLS[k].name}</span><span class="sb"><i style="width:${Math.min(100, ((b - 3) / (target - 3)) * 100)}%;background:${SKILLS[k].color}"></i></span><b style="width:40px">${b}</b></div>`).join('')}
-    <div class="callout blue" style="margin-top:10px"><div class="ci">🎯</div><div class="grow small">Trọng tâm: <b>${pl.focus.map((k) => SKILLS[k].name).join(', ')}</b>. Nhiệm vụ của các kỹ năng này được thưởng x1.5.</div></div>
+    ${focus.length ? `<div class="callout blue" style="margin-top:10px"><div class="ci">🎯</div><div class="grow small">Trọng tâm${activePlan?.focus?.length ? ' tuần này (theo kế hoạch Claude)' : ''}: <b>${focus.map((k) => SKILLS[k].name).join(', ')}</b>. Nhiệm vụ của các kỹ năng này được thưởng x1.5.</div></div>` : ''}
     <div class="section">Các giai đoạn</div>
     <div class="list">${PHASES.map(([a, b, n, d], i) => `<div class="item row" style="${i === cur ? 'background:var(--blue-bg)' : ''}"><span>${i < cur ? '✅' : i === cur ? '📍' : '⬜'}</span><div class="grow"><div style="font-weight:600">Tháng ${a + 1}–${b}: ${n}</div><div class="muted small">${d}</div></div></div>`).join('')}</div>`;
   } else {
     plan = `<div class="callout yellow"><div class="ci">🧭</div><div class="grow small">Làm bài <b>kiểm tra đầu vào</b> (khoảng 15–20 phút, 35 câu) để app đo chỉ số từng kỹ năng, đặt chỉ số khởi điểm cho nhân vật và chọn kỹ năng trọng tâm.</div></div>`;
   }
+  const wpBox = activePlan
+    ? `<div class="wpcard"><div class="row" style="justify-content:space-between"><b>📅 Kế hoạch tuần đang áp dụng</b><span class="tag blue">${activePlan.week} → ${activePlan.weekEnd}</span></div>
+      ${activePlan.note ? `<p class="small muted" style="margin:6px 0">${esc(activePlan.note)}</p>` : ''}
+      <div class="small" style="margin-top:4px">${activePlan.focus?.length ? `Trọng tâm: <b>${activePlan.focus.map((k) => SKILLS[k].name).join(', ')}</b>` : ''}${activePlan.focus?.length && activePlan.quests?.length ? ' · ' : ''}${activePlan.quests?.length ? `${activePlan.quests.length} nhiệm vụ tuần riêng` : ''}</div>
+      <div class="row" style="margin-top:8px"><button class="btn small" id="wpViewQ">Xem nhiệm vụ tuần</button><button class="btn small" id="wpClear">Quay về mặc định</button></div></div>`
+    : rawPlan
+      ? `<p class="muted small">Kế hoạch tuần ${esc(rawPlan.week)} → ${esc(rawPlan.weekEnd)} đã kết thúc — app đã tự quay về trọng tâm và nhiệm vụ mặc định.</p>`
+      : '';
+  const repChart = reports.length >= 2
+    ? bandChartSVG(reports, target, SKILLS)
+    : reports.length === 1
+      ? `<div class="callout"><div class="ci">📈</div><div class="grow small">Đã lưu báo cáo tuần <b>${esc(reports[0].week)}</b> (Band ước tính <b>${fb(reports[0].estBand)}</b>). Lưu thêm ít nhất 1 tuần nữa để vẽ biểu đồ Band ước tính theo tuần.</div></div>`
+      : `<p class="muted small" style="margin-top:0">Mỗi lần bấm <b>Sao chép báo cáo cho Claude</b>, app tự lưu mốc tóm tắt của tuần đó để vẽ biểu đồ Band ước tính (kèm trong bản sao lưu).</p>`;
+  const repHist = reports.length
+    ? `<details class="toggle" style="margin-top:8px"><summary>📊 Lịch sử báo cáo tuần (${reports.length} tuần)</summary>
+        <div class="list" style="margin-top:6px">${[...reports].reverse().map((r) => `<div class="item row small"><div class="grow"><b>Tuần ${esc(r.week || r.date)}</b> <span class="muted">(${esc(r.date)})</span><div class="muted">Bậc ${r.tier} · ${r.exp} EXP · chuỗi ${r.streak} ngày · ${r.slots7 ?? 0}/21 phiên</div></div><span class="tag blue">~${fb(r.estBand)}</span></div>`).join('')}</div></details>`
+    : '';
   el.innerHTML = `${plan}
+  <div class="section">📈 Tiến độ Band ước tính</div>
+  ${repChart}
+  ${repHist}
   <div class="section">Bài kiểm tra</div>
   ${questRow({ em: '🧭', t: pl ? 'Kiểm tra lại đầu vào' : 'Kiểm tra đầu vào', need: 1, d: 'vua' }, pl ? 1 : 0, false, pl ? { gold: 40 } : { gold: 150, chest: 1 }, 'placement')}
   ${questRow({ em: '📝', t: 'Thi thử tổng hợp', need: 1, d: 'tt' }, 0, false, { exp: 80, gold: 200, gems: 2 }, 'mock')}
   ${mocks.length ? `<p class="muted small">Thi thử gần đây: ${mocks.slice(-5).map((m) => `${m.pct}% (~${m.band})`).join(' · ')}</p>` : ''}
   <div class="section">Thăng bậc</div><p class="muted small" style="margin-top:0">Bậc ${R.tier} · ${TIERS[R.tier].name} · Band ${fb(TIERS[R.tier].band)}. Đủ 100 cả 7 chỉ số thì thi; có giờ, khó dần như IELTS. Trượt thì mai thi lại, không mất chỉ số.</p>
   ${promoHTML}
-  <div class="section">Gửi tiến độ cho Claude</div>
-  <p class="muted small" style="margin-top:0">App không tự gửi được dữ liệu (không có máy chủ). Bấm nút dưới để sao chép báo cáo, rồi dán vào cuộc trò chuyện với Claude trong dự án. Claude sẽ chỉnh lộ trình và soạn bài học theo đúng điểm yếu của bạn.</p>
+  <div class="section">Gửi tiến độ & Kế hoạch tuần với Claude</div>
+  <p class="muted small" style="margin-top:0">App không tự gửi được dữ liệu (không có máy chủ). Bấm nút dưới để sao chép báo cáo (đồng thời lưu mốc tuần vào lịch sử), rồi dán cho Claude để nhận kế hoạch tuần JSON.</p>
   <button class="btn block" id="report">📋 Sao chép báo cáo cho Claude</button>
+  ${wpBox}
+  <details class="toggle" style="margin-top:10px" id="wpDetails"><summary>📅 Nhập kế hoạch tuần JSON từ Claude</summary>
+    <p class="muted small" style="margin:6px 0">Dán mã JSON kế hoạch tuần <code>{week, focus, quests, lessons}</code>. Phần thưởng cố định theo độ khó và nhiệm vụ chỉ tự hoàn thành khi bạn học thật.</p>
+    <textarea id="wpJson" placeholder='{"week":"${mondayOf()}","focus":["lis","wri"],"quests":[{"title":"Nghe 4 bài","metric":"listening","need":4,"d":"kho"}]}'></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn primary grow" id="wpApply">Áp dụng kế hoạch tuần</button><button class="btn" id="wpSample">Dùng mẫu</button></div>
+  </details>
   <label for="tgt">Band mục tiêu</label><select id="tgt">${[5.5, 6, 6.5, 7, 7.5, 8].map((b) => `<option ${b === target ? 'selected' : ''}>${b}</option>`).join('')}</select>`;
   const ph = el.querySelector('[data-qk="placement"]'); if (ph) ph.onclick = () => { if (pl && sod() - new Date(pl.date + 'T00:00').getTime() < 30 * DAY && !confirm('Bạn đã kiểm tra trong 30 ngày qua. Làm lại sẽ đặt lại chỉ số khởi điểm. Tiếp tục?')) return; startTest('placement'); };
   const mk = el.querySelector('[data-qk="mock"]'); if (mk) mk.onclick = () => startTest('mock');
   const pr = el.querySelector('[data-promo]'); if (pr) pr.onclick = () => startTest('promo', RANK.tier + 1);
   $('#report').onclick = shareReport;
+  $('#wpViewQ') && ($('#wpViewQ').onclick = () => { state.qtab = 'week'; go('today', 'quests', 'Nhiệm vụ'); });
+  $('#wpClear') && ($('#wpClear').onclick = async () => { await setMeta('weekPlan', null); toast('Đã quay về trọng tâm và nhiệm vụ mặc định'); viewRoad(el); });
+  $('#wpApply').onclick = async () => {
+    let obj;
+    try { obj = JSON.parse($('#wpJson').value.trim().replace(/^```(?:json)?|```$/g, '')); }
+    catch { return toast('Mã JSON kế hoạch tuần chưa đúng cú pháp.', 3500); }
+    try {
+      const r = await importWeekPlan(obj);
+      toast(`Đã áp dụng kế hoạch tuần ${r.plan.week}${r.cards ? ` (+${r.cards} thẻ)` : ''}`, 3500);
+      updateBadge();
+      viewRoad(el);
+    } catch (e) { toast('Kế hoạch chưa hợp lệ: ' + e.message, 4000); }
+  };
+  $('#wpSample').onclick = async () => {
+    try {
+      const sample = await (await fetch('./data/sample-weekplan.json')).json();
+      sample.week = mondayOf();
+      $('#wpJson').value = JSON.stringify(sample, null, 2);
+      toast('Đã điền kế hoạch mẫu cho tuần này — bấm Áp dụng để dùng.');
+    } catch { toast('Không tải được kế hoạch mẫu.'); }
+  };
   $('#tgt').onchange = async (e) => { const s = await settings(); s.target = +e.target.value; await setMeta('settings', s); viewRoad(el); };
 }
 async function reportText() {
@@ -1668,11 +1796,13 @@ Kỷ luật 7 ngày: ${slots7}/21 phiên${disc.pendingTest?.active ? ' · ĐANG 
 7 ngày qua:
 ${last7}
 Từ hay sai: ${weak.join(', ') || 'chưa có'}${wBlock}
-Nhờ Claude: ${latestW ? 'chấm bài viết gần nhất theo 4 tiêu chí IELTS (TR, CC, LR, GRA), sửa lỗi và gợi ý nâng cấp; đồng thời ' : ''}xem điểm yếu, chỉnh lộ trình tuần tới và soạn bài học tiếp theo.`;
+Nhờ Claude: ${latestW ? 'chấm bài viết gần nhất theo 4 tiêu chí IELTS (TR, CC, LR, GRA), sửa lỗi và gợi ý nâng cấp; đồng thời ' : ''}xem điểm yếu và trả về kế hoạch tuần dạng JSON {week, note, focus[], quests[], lessons[]} để tôi dán thẳng vào app.`;
 }
 async function shareReport() {
   const t = await reportText();
-  try { await navigator.clipboard.writeText(t); toast('Đã sao chép. Dán vào cuộc trò chuyện với Claude nhé.', 3500); }
+  await saveReportSnapshot();
+  if (state.sub === 'road') viewRoad($('#view'));
+  try { await navigator.clipboard.writeText(t); toast('Đã sao chép & lưu mốc báo cáo tuần. Dán cho Claude nhé!', 3500); }
   catch { if (navigator.share) { try { await navigator.share({ title: 'Báo cáo IELTS', text: t }); } catch {} } else download(`bao-cao-ielts-${dstr()}.txt`, t, 'text/plain'); }
 }
 
@@ -2039,9 +2169,9 @@ async function viewMore(el) {
   const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   el.innerHTML = `
-  <div class="section" style="margin-top:4px">Thêm bài học</div>
-  <div class="callout blue"><div class="ci">📸</div><div class="grow small">Gửi ảnh bài học cho Claude trong dự án. Claude trả lại một đoạn mã, bạn sao chép rồi dán vào ô dưới và bấm <b>Nhập</b>.</div></div>
-  <textarea id="json" placeholder='{"lesson":"Unit 2","vocab":[{"word":"...","meaning":"..."}]}'></textarea>
+  <div class="section" style="margin-top:4px">Thêm bài học & Kế hoạch tuần</div>
+  <div class="callout blue"><div class="ci">📸</div><div class="grow small">Gửi ảnh bài học hoặc báo cáo tuần cho Claude. Dán đoạn mã JSON bài học hoặc kế hoạch tuần <code>{week, focus, quests, lessons}</code> vào ô dưới và bấm <b>Nhập</b>.</div></div>
+  <textarea id="json" placeholder='{"lesson":"Unit 2","vocab":[...]} hoặc {"week":"${mondayOf()}","focus":["lis","wri"],"quests":[...]}'></textarea>
   <div class="row" style="margin-top:8px"><button class="btn primary grow" id="doImport">Nhập</button>
   <label class="btn grow" style="margin:0;color:var(--text)">Chọn tệp .json<input type="file" id="file" accept=".json,application/json" hidden></label></div>
   <details class="toggle" style="margin-top:10px"><summary>Gõ nhanh từng dòng: <b>từ | nghĩa | ví dụ</b></summary>
@@ -2096,8 +2226,16 @@ async function viewMore(el) {
 
   const doImport = async (text) => {
     let obj; try { obj = JSON.parse(text.trim().replace(/^```(?:json)?|```$/g, '')); } catch { return toast('Mã JSON chưa đúng. Hãy sao chép lại toàn bộ đoạn Claude gửi.', 3500); }
-    try { const r = await importLesson(obj); toast(`Đã nhập ${r.cards} thẻ và ${r.texts} bài`); $('#json').value = ''; updateBadge(); }
-    catch (e) { toast('Lỗi khi nhập: ' + e.message, 3500); }
+    try {
+      if (isWeekPlanJson(obj)) {
+        const r = await importWeekPlan(obj);
+        toast(`Đã nhập kế hoạch tuần ${r.plan.week} (${r.plan.quests.length} nhiệm vụ${r.cards ? `, +${r.cards} thẻ` : ''})`, 3800);
+        $('#json').value = ''; updateBadge();
+        return;
+      }
+      const r = await importLesson(obj); toast(`Đã nhập ${r.cards} thẻ và ${r.texts} bài`); $('#json').value = ''; updateBadge();
+    }
+    catch (e) { toast('Lỗi khi nhập: ' + e.message, 4000); }
   };
   $('#doImport').onclick = () => doImport($('#json').value);
   $('#file').onchange = async (e) => { const f = e.target.files[0]; if (f) doImport(await f.text()); };

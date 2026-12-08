@@ -88,7 +88,8 @@ Nghe (TTS hoặc audio), Đọc (tô sáng từ đã học), Phát âm (nhận g
 - **Ải thi lên Band**: 5 ải (4.0, 5.0, 5.5, 6.5, 7.5), mỗi ải 22 câu, qua khi đúng 70%, qua ải trước mới mở ải sau. Bộ đề gốc `data/tests.json` có ≥ 18 từ vựng, ≥ 18 ngữ pháp, ≥ 3 bài đọc và ≥ 3 bài nghe mỗi cấp; hỗ trợ thêm dạng IELTS **Matching headings**, **Sentence completion** (đọc) và **Form completion** (nghe, chấm điền từ không phân biệt hoa thường/khoảng trắng thừa/mạo từ). Câu/bài đã làm đúng được ghi vào `meta.seenCorrect` và không lặp lại trong 14 ngày nếu còn đủ đề.
 - **Thi thử tổng hợp**: trộn mọi cấp và từ của người học.
 - **Lộ trình**: 4 giai đoạn (tháng 1–2, 3–5, 6–9, 10–12), Band mục tiêu chỉnh được.
-- **Báo cáo cho Claude**: nút sao chép báo cáo dạng chữ, gồm chỉ số, kết quả thi, 7 ngày gần nhất và từ hay sai. Người học dán vào dự án Claude.
+- **Báo cáo cho Claude & Lịch sử tuần (v1.14)**: nút sao chép báo cáo dạng chữ (gồm chỉ số, kết quả thi, 7 ngày gần nhất, từ hay sai, bài viết gần nhất kèm tự chấm) đồng thời tự lưu bản tóm tắt tuần vào `meta.reports` (tối đa 26 tuần, đi kèm bản sao lưu). Trang Lộ trình vẽ biểu đồ đường SVG nét mảnh kiểu Notion hiển thị **Band ước tính** theo tuần và so sánh 7 kỹ năng.
+- **Nhập kế hoạch tuần JSON từ Claude (v1.14)**: dán JSON `{week, note, focus[], quests[], lessons[]}` ở Cài đặt hoặc Lộ trình (mẫu `data/sample-weekplan.json`). App kiểm tra hợp lệ trước khi lưu vào `meta.weekPlan`; trong tuần đó `focus[]` thay thế kỹ năng trọng tâm (thưởng x1,5) và `quests[]` thay thế nhiệm vụ tuần mặc định. Phần thưởng nhiệm vụ tuần lấy cố định theo độ khó (`WEEKLY_REWARD`), không nhận EXP/vàng tuỳ ý, chỉ tự đánh dấu từ nhật ký học thật, và hết tuần tự quay về mặc định.
 
 ### 4.8 Nhắc học
 File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android (không đảm bảo). Huy hiệu số thẻ đến hạn.
@@ -138,9 +139,10 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 | Khoá `meta` | Nội dung |
 |---|---|
 | `settings` | newPerDay, remindTime, remindTimes[3], disciplineMode, rate, accent, autoOpen, target |
-| `schemaVersion` | số phiên bản cấu trúc dữ liệu hiện tại (`3`), quản lý bởi `js/migrate.js` |
+| `schemaVersion` | số phiên bản cấu trúc dữ liệu hiện tại (`4`), quản lý bởi `js/migrate.js` |
 | `seenCorrect` | bản đồ `id câu/bài → YYYY-MM-DD` đã làm đúng, tránh lặp trong 14 ngày |
 | `writings`, `speakings` | danh sách bài viết (kèm bảng tự chấm 4 tiêu chí) và bản ghi luyện nói cục bộ |
+| `weekPlan`, `reports` | kế hoạch tuần từ Claude (`week`, `weekEnd`, `focus[]`, `quests[]`) và lịch sử báo cáo tuần (tối đa 26 tuần) |
 | `log` | theo ngày: reviews, games, grammar, linked, listening, reading, pron, ipa, speak, words, tfbest, boss, bossPerfect, mock, allq, frozen |
 | `hero` | name, hair, xp{kỹ năng}, base{kỹ năng} |
 | `wallet`, `inv`, `owned`, `equip`, `boost` | vàng/kim cương, vật phẩm, đồ đã mua, đồ đang dùng, hạn x2 EXP |

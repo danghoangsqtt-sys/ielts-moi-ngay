@@ -131,9 +131,10 @@ try {
   await cdp.send('Page.navigate', { url: urlArg });
   await sleep(2200);
   const st0 = await idbMeta();
-  assert(st0.meta.schemaVersion === 3, 'schemaVersion phải là 3, thực tế: ' + st0.meta.schemaVersion);
+  assert(st0.meta.schemaVersion === 4, 'schemaVersion phải là 4, thực tế: ' + st0.meta.schemaVersion);
   assert(st0.meta.seenCorrect && typeof st0.meta.seenCorrect === 'object', 'Thiếu meta.seenCorrect sau migrate');
   assert(Array.isArray(st0.meta.writings) && Array.isArray(st0.meta.speakings), 'Thiếu meta.writings / speakings sau migrate');
+  assert(Array.isArray(st0.meta.reports) && 'weekPlan' in st0.meta, 'Thiếu meta.reports / weekPlan sau migrate');
   assert((st0.meta.bankExtra?.vocab?.length || 0) >= 2 && (st0.meta.bankExtra?.reading?.length || 0) >= 1, 'sample-lesson bank chưa nhập vào bankExtra');
   assert(st0.cardsCount >= 40, 'autoFeed phải nạp đủ ≥ 40 thẻ, thực tế: ' + st0.cardsCount);
   await checkNoOverflow('Hôm nay');
@@ -298,7 +299,72 @@ try {
   assert(spkPrep1 === '0:59' || spkPrep1 === '0:58', 'Đồng hồ chuẩn bị Part 2 không đếm ngược: ' + spkPrep1);
   await cdp.eval(`document.querySelector('#prepBtn')?.click()`);
 
-  // 9. Giả lập dữ liệu cũ v1.3 (không có schemaVersion, không có remindTimes, không có rank, không có seenCorrect) -> migrate() nâng cấp an toàn
+  // 9. Kiểm tra Phase 4: Nhập kế hoạch tuần JSON (từ chối lỗi, áp dụng mẫu, hết tuần quay về mặc định) + Lịch sử báo cáo & Biểu đồ Band ước tính
+  await cdp.eval(`document.querySelector('[data-tab="today"]')?.click()`);
+  await sleep(400);
+  await cdp.eval(`document.querySelector('[data-sub="road"]')?.click()`);
+  await sleep(600);
+  await checkNoOverflow('Lộ trình (Phase 4)');
+  // 9a. Dán JSON kế hoạch lỗi -> từ chối, không ghi dở vào meta.weekPlan
+  await cdp.eval(`(() => {
+    const det = document.querySelector('#wpDetails'); if (det) det.open = true;
+    const ta = document.querySelector('#wpJson');
+    ta.value = JSON.stringify({ week: '2026-99-99', focus: ['invalid_skill'], quests: [{ title: 'Hack', metric: 'unknown', need: 99999, exp: 99999 }] });
+    document.querySelector('#wpApply')?.click();
+  })()`);
+  await sleep(400);
+  const afterBadWp = await idbMeta();
+  assert(!afterBadWp.meta.weekPlan, 'Kế hoạch tuần lỗi vẫn bị lưu vào meta.weekPlan');
+
+  // 9b. Nạp kế hoạch mẫu hợp lệ -> đổi trọng tâm + nhiệm vụ tuần + nhập bài kèm theo
+  await cdp.eval(`(() => { const det = document.querySelector('#wpDetails'); if (det) det.open = true; document.querySelector('#wpSample')?.click(); })()`);
+  await sleep(500);
+  await cdp.eval(`document.querySelector('#wpApply')?.click()`);
+  await sleep(700);
+  const afterGoodWp = await idbMeta();
+  assert(afterGoodWp.meta.weekPlan?.focus?.join(',') === 'lis,wri', 'Trọng tâm tuần không khớp sau khi nhập kế hoạch mẫu');
+  assert(afterGoodWp.meta.weekPlan?.quests?.length === 4, 'Số nhiệm vụ kế hoạch tuần không khớp');
+  // Mở tab Nhiệm vụ -> Tuần để xác nhận nhiệm vụ tuần đổi theo kế hoạch mẫu
+  await cdp.eval(`document.querySelector('#wpViewQ')?.click()`);
+  await sleep(600);
+  await checkNoOverflow('Nhiệm vụ tuần (kế hoạch Claude)');
+  const weekTabTxt = await cdp.eval(`document.querySelector('#view')?.textContent || ''`);
+  assert(weekTabTxt.includes('Hoàn thành 4 bài luyện Nghe') && weekTabTxt.includes('Kế hoạch tuần từ Claude'), 'Tab Tuần không hiển thị nhiệm vụ từ kế hoạch tuần');
+
+  // 9c. Hết tuần -> tự quay về mặc định
+  await idbSetMeta({
+    weekPlan: { week: '2026-01-05', weekEnd: '2026-01-11', note: 'Old', focus: ['pro'], quests: [{ id: 'wp_old_1', em: '📅', t: 'Old Quest Should Not Show', metric: 'days', need: 5, d: 'vua', sk: 'all' }] },
+  });
+  await cdp.eval(`document.querySelector('[data-seg="week"]')?.click()`);
+  await sleep(500);
+  const expiredTxt = await cdp.eval(`document.querySelector('#view')?.textContent || ''`);
+  assert(!expiredTxt.includes('Old Quest Should Not Show') && expiredTxt.includes('Hạ boss 3 lần'), 'Kế hoạch hết tuần chưa tự quay về mặc định');
+
+  // 9d. Lịch sử báo cáo tuần & Biểu đồ Band ước tính SVG nét mảnh (ghi rõ "ước tính")
+  await idbSetMeta({
+    reports: [
+      { date: '2026-11-22', week: '2026-11-16', tier: 1, tierBand: 2, estBand: 4.5, skills: { voc: 4.5, gra: 4.5, lis: 4.0, rea: 4.5, spe: 4.5, wri: 4.0, pro: 4.5 }, mockPct: 55, exp: 320, streak: 5, slots7: 14 },
+      { date: '2026-11-29', week: '2026-11-23', tier: 2, tierBand: 3, estBand: 5.0, skills: { voc: 5.0, gra: 5.0, lis: 4.5, rea: 5.0, spe: 5.0, wri: 4.5, pro: 5.0 }, mockPct: 62, exp: 640, streak: 12, slots7: 18 },
+    ],
+  });
+  await cdp.eval(`document.querySelector('[data-tab="today"]')?.click()`);
+  await sleep(400);
+  await cdp.eval(`document.querySelector('[data-sub="road"]')?.click()`);
+  await sleep(600);
+  // Bấm Sao chép báo cáo -> tự lưu thêm mốc tuần hiện tại vào meta.reports
+  await cdp.eval(`document.querySelector('#report')?.click()`);
+  await sleep(700);
+  await checkNoOverflow('Lộ trình (có biểu đồ Band ước tính)');
+  const repCheck = await cdp.eval(`({
+    hasBandSvg: !!document.querySelector('.bandchart svg'),
+    hasEstLabel: (document.querySelector('.bandchart')?.textContent || '').includes('ước tính'),
+    skillRows: document.querySelectorAll('.bandchart .bskills .statrow').length,
+  })`);
+  const afterRep = await idbMeta();
+  assert(afterRep.meta.reports?.length >= 3, 'Sao chép báo cáo chưa lưu mốc tuần vào meta.reports: ' + afterRep.meta.reports?.length);
+  assert(repCheck.hasBandSvg && repCheck.hasEstLabel && repCheck.skillRows === 7, 'Biểu đồ Band ước tính render lỗi: ' + JSON.stringify(repCheck));
+
+  // 10. Giả lập dữ liệu cũ v1.3 (không có schemaVersion, không có remindTimes, không có rank, không có seenCorrect) -> migrate() nâng cấp an toàn
   await cdp.eval(`(async () => {
     const d = await new Promise((res, rej) => { const r = indexedDB.open('ielts-app', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
     await new Promise((res, rej) => {
@@ -313,9 +379,10 @@ try {
   await cdp.send('Page.reload', { ignoreCache: true });
   await sleep(1500);
   const stMig = await idbMeta();
-  assert(stMig.meta.schemaVersion === 3, 'Migration v1.3 -> schemaVersion 3 thất bại');
+  assert(stMig.meta.schemaVersion === 4, 'Migration v1.3 -> schemaVersion 4 thất bại');
   assert(stMig.meta.seenCorrect && typeof stMig.meta.seenCorrect === 'object', 'Migration thiếu seenCorrect');
   assert(Array.isArray(stMig.meta.writings) && Array.isArray(stMig.meta.speakings), 'Migration thiếu writings/speakings');
+  assert(Array.isArray(stMig.meta.reports) && 'weekPlan' in stMig.meta, 'Migration thiếu reports/weekPlan');
   assert(stMig.meta.settings.remindTimes?.[2] === '21:30', 'Migration giữ remindTime cũ thất bại');
   assert(stMig.meta.hero.name === 'OldUser' && stMig.meta.hero.xp.voc === 40, 'Migration làm mất dữ liệu hero cũ');
   assert(stMig.meta.rank && stMig.meta.rank.st.voc === 20, 'Migration tạo rank từ EXP cũ thất bại');
@@ -324,7 +391,7 @@ try {
   assert(pageErrors.length === 0, 'Page errors: ' + pageErrors.join('; '));
   assert(failedNet.length === 0, 'Failed network: ' + failedNet.join('; '));
 
-  console.log('SMOKE_TEST_PASS: 9/9 checks passed (390x844, 0 console errors, 0 failed requests, 0 overflow, seenCorrect=' + seenKeys1.length + ', sawFill=' + sawFillInput + ', writingSaved=true, prepTimer=' + spkPrep1 + ')');
+  console.log('SMOKE_TEST_PASS: 10/10 checks passed (390x844, 0 console errors, 0 failed requests, 0 overflow, seenCorrect=' + seenKeys1.length + ', sawFill=' + sawFillInput + ', writingSaved=true, prepTimer=' + spkPrep1 + ', reports=' + afterRep.meta.reports.length + ', bandSvg=true)');
 } catch (e) {
   console.error(e.message || e);
   process.exitCode = 1;

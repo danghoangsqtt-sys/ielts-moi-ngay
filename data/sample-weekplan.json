@@ -1,0 +1,66 @@
+{
+  "week": "2026-12-07",
+  "note": "Tuần này ưu tiên kéo kỹ năng Nghe và Viết, duy trì đều 5 ngày học và ôn chắc thẻ đến hạn.",
+  "focus": ["lis", "wri"],
+  "quests": [
+    {
+      "title": "Học đều 5 ngày trong tuần",
+      "metric": "days",
+      "need": 5,
+      "d": "vua",
+      "em": "📅"
+    },
+    {
+      "title": "Hoàn thành 4 bài luyện Nghe",
+      "metric": "listening",
+      "need": 4,
+      "d": "kho",
+      "em": "🎧"
+    },
+    {
+      "title": "Viết tổng cộng 450 từ (Task 1 & Task 2)",
+      "metric": "words",
+      "need": 450,
+      "d": "tt",
+      "em": "✍️"
+    },
+    {
+      "title": "Ôn tập 120 lượt thẻ từ vựng",
+      "metric": "reviews",
+      "need": 120,
+      "d": "vua",
+      "em": "🗂️"
+    }
+  ],
+  "lessons": [
+    {
+      "lesson": "Kế hoạch tuần · Nghe & Viết trọng tâm",
+      "vocab": [
+        {
+          "word": "fluctuate",
+          "ipa": "/ˈflʌktʃueɪt/",
+          "pos": "v",
+          "meaning": "dao động, lên xuống thất thường",
+          "example": "Oil prices fluctuated sharply throughout the decade.",
+          "example_vi": "Giá dầu dao động mạnh trong suốt thập kỷ."
+        },
+        {
+          "word": "mitigate",
+          "ipa": "/ˈmɪtɪɡeɪt/",
+          "pos": "v",
+          "meaning": "giảm nhẹ, làm dịu bớt (tác hại)",
+          "example": "Public transport helps mitigate urban air pollution.",
+          "example_vi": "Giao thông công cộng giúp giảm nhẹ ô nhiễm không khí đô thị."
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "a sharp decline",
+          "meaning": "một sự sụt giảm mạnh",
+          "example": "The chart shows a sharp decline in coal consumption.",
+          "example_vi": "Biểu đồ cho thấy sự sụt giảm mạnh về tiêu thụ than."
+        }
+      ]
+    }
+  ]
+}

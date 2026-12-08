@@ -59,6 +59,12 @@ const MIGRATIONS = {
     if (!Array.isArray(await getMeta('writings', null))) await setMeta('writings', []);
     if (!Array.isArray(await getMeta('speakings', null))) await setMeta('speakings', []);
   },
+  4: async () => {
+    // Khởi tạo meta.reports và meta.weekPlan cho Phase 4 (Task 4.1, 4.2)
+    if (!Array.isArray(await getMeta('reports', null))) await setMeta('reports', []);
+    const wp = await getMeta('weekPlan', undefined);
+    if (wp === undefined) await setMeta('weekPlan', null);
+  },
 };
 
 export async function migrate() {

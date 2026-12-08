@@ -2,27 +2,27 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 1, 2, 3 & 6 · Hoàn thành (v1.13.0 · chờ duyệt đẩy `main`, tiếp theo Phase 4)
-- **Current Task**: 4.1 Nhập kế hoạch tuần (kế tiếp)
-- **Last Activity**: 2026-12-08 · hoàn tất Phase 3 (v1.13.0, `ielts-v22`, 9/9 smoke test PASS)
+- **Current Phase**: Phase 1, 2, 3, 4 & 6 · Hoàn thành (v1.14.0 · chờ duyệt đẩy `main`; Phase 5 bị chặn chờ đồng ý chi phí/máy chủ)
+- **Current Task**: Hoàn thành toàn bộ Phase 1–4 & 6
+- **Last Activity**: 2026-12-08 · hoàn tất Phase 4 (v1.14.0, `ielts-v23`, 10/10 smoke test PASS)
 
 ## Progress Overview
 ```
 Phase 1: Ổn định và kiểm thử          [██████████] 100%
 Phase 2: Nội dung kiểm tra            [██████████] 100%
 Phase 3: Nói và Viết có tiêu chí      [██████████] 100%
-Phase 4: Vòng lặp với Claude          [░░░░░░░░░░] 0%
+Phase 4: Vòng lặp với Claude          [██████████] 100%
 Phase 5: Máy chủ tuỳ chọn             [██░░░░░░░░] 25%
 Phase 6: Kỷ luật học tập (FEAT-1)     [██████████] 100%
 ─────────────────────────────────────────────────────
-Overall (22 tasks):                      [████████░░] 77%
+Overall (22 tasks):                      [█████████░] 86%
 ```
 
 ## Version Info
 
 ### Current Version
 ```
-1.13.0 (service worker ielts-v22, nhánh feat/vocab-bank; main = 1.8.0)
+1.14.0 (service worker ielts-v23, nhánh feat/vocab-bank; main = 1.8.0)
 ```
 
 ### Version History
@@ -77,4 +77,4 @@ Suggested next version: 1.10.0 (Phase 6 · FEAT-1, sw.js ielts-v19)
 - Câu hỏi mở chưa xác nhận: Band mục tiêu, Academic/General, giờ/ngày, ngày thi (không chặn Phase 1).
 
 ## Next Action
-**Chờ người học xác nhận đẩy `feat/vocab-bank` (v1.9.0 + v1.10.0) lên `main` để Vercel triển khai**, sau đó tiếp Phase 1 (`/vp-auto --from 1`).
+**Chờ người học xác nhận gộp/đẩy `feat/vocab-bank` (v1.14.0, hoàn tất Kho từ 100% + Phase 1, 2, 3, 4 & 6) lên `main` để Vercel triển khai.** Phase 5 (máy chủ tuỳ chọn) đang bị chặn chờ quyết định riêng của người học.

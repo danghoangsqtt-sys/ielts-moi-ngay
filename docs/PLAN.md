@@ -61,8 +61,8 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] Báo cáo cho Claude (`reportText()`) tự đính kèm bài viết gần nhất, đề và bảng tự chấm 4 tiêu chí.
 
 ## v1.7 · Vòng lặp với Claude (~1 tuần)
-- [ ] Claude trả "kế hoạch tuần" dạng JSON `{week, focus[], quests[], lessons[]}`; app nhập để đặt trọng tâm và nhiệm vụ tuần riêng.
-- [ ] Lịch sử báo cáo trong app (xem tiến bộ theo tuần, biểu đồ Band ước tính).
+- [x] Claude trả "kế hoạch tuần" dạng JSON `{week, focus[], quests[], lessons[]}` (`js/weekplan.js`, `data/sample-weekplan.json`): kiểm tra hợp lệ trước khi lưu `meta.weekPlan`, giới hạn thưởng theo `WEEKLY_REWARD`, tự đánh dấu theo hoạt động thật và hết tuần tự quay về mặc định.
+- [x] Lịch sử báo cáo trong app (`meta.reports`, `schemaVersion: 4`, mang theo khi sao lưu) và biểu đồ SVG nét mảnh kiểu Notion cho Band ước tính theo tuần & từng kỹ năng (`js/chart.js` `bandChartSVG`).
 
 ## v2.0 · Tuỳ chọn, cần người học đồng ý (có chi phí)
 - [ ] Máy chủ nhỏ (Vercel Functions) cho Web Push trên iPhone.

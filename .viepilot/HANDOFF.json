@@ -6,10 +6,10 @@
     "docs/PLAN.md",
     "docs/brainstorm/session-2026-12-07.md"
   ],
-  "current_phase": 4,
-  "current_task": "4.1",
-  "status": "phase1_2_3_6_complete_awaiting_deploy_approval",
-  "next_action": "Hoàn tất Kho từ 100%, Kỷ luật nâng cấp, Phase 1, 2 & 3 (v1.13.0, ielts-v22). Chờ người học duyệt trước khi gộp/đẩy feat/vocab-bank lên main; sau đó sang Phase 4",
+  "current_phase": 5,
+  "current_task": "5.1",
+  "status": "phase1_2_3_4_6_complete_awaiting_deploy_approval",
+  "next_action": "Hoàn tất Kho từ 100%, Kỷ luật nâng cấp, và toàn bộ Phase 1, 2, 3, 4 & 6 (v1.14.0, ielts-v23). Chờ người học duyệt trước khi gộp/đẩy feat/vocab-bank lên main; Phase 5 bị chặn chờ đồng ý chi phí/máy chủ.",
   "constraints": [
     "Không đẩy main khi chưa hỏi người học",
     "Tăng VERSION trong sw.js mỗi thay đổi",

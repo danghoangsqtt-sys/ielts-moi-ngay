@@ -424,3 +424,12 @@ mark.w{background:var(--yellow-bg);color:inherit;border-radius:3px;padding:0 2px
 .rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
 .rchip{display:flex;justify-content:center;gap:4px;padding:5px 4px;border-radius:6px;background:var(--bg-2);font-size:.76rem;color:var(--muted)}
 .rchip b{color:var(--text)}
+
+/* Biểu đồ Band ước tính & Kế hoạch tuần (Phase 4) */
+.bandchart{background:var(--bg);padding:12px 10px}
+.bskills{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.bskills .statrow{margin:4px 0}
+.bdelta{width:32px;text-align:right;font-size:.74rem;color:var(--muted);flex:none}
+.bdelta.up{color:var(--green);font-weight:600}
+.bdelta.dn{color:var(--red);font-weight:600}
+.wpcard{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin:10px 0}

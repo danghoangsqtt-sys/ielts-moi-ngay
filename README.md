@@ -97,3 +97,19 @@ Yêu cầu:
 - Trả về đúng 1 khối JSON gồm: lesson, vocab (8–12 từ có ipa/pos/meaning/example/example_vi), collocations (5–8 cụm), grammar (1–2 điểm có quiz), reading (1 bài), listening (1 bài), và khoá "bank" (4–6 câu theo đúng chủ đề: 2 vocab, 2 grammar, kèm 1 đoạn reading có match_heading hoặc sentence_completion, và 1 đoạn listening có form_completion).
 - Tất cả ví dụ và bài đọc/nghe tự soạn mới, không chép đề có bản quyền.
 ```
+
+### Nhập kế hoạch tuần JSON từ Claude (v1.14)
+Sau khi dán báo cáo tuần cho Claude, Claude có thể trả về 1 khối JSON kế hoạch tuần (mẫu xem `data/sample-weekplan.json`) để dán vào **Lộ trình → Nhập kế hoạch tuần JSON** hoặc **Cài đặt → Thêm bài học & Kế hoạch tuần**:
+```json
+{
+  "week": "2026-12-07",
+  "note": "Ưu tiên kéo Nghe và Viết trong tuần này.",
+  "focus": ["lis", "wri"],
+  "quests": [
+    { "title": "Học đều 5 ngày trong tuần", "metric": "days", "need": 5, "d": "vua" },
+    { "title": "Hoàn thành 4 bài Nghe", "metric": "listening", "need": 4, "d": "kho" }
+  ],
+  "lessons": []
+}
+```
+Chỉ số hợp lệ cho `metric`: `days`, `reviews`, `games`, `grammar`, `listening`, `reading`, `lr`, `speak`, `words`, `pron`, `ipa`, `boss`, `allq`. Độ khó `d`: `de`, `vua`, `kho`, `tt` (thưởng cố định theo bảng `WEEKLY_REWARD`, hết Chủ nhật tự quay về mặc định).
