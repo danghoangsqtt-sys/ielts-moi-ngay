@@ -1,0 +1,240 @@
+{
+  "chapter": 5,
+  "title": "Ngữ pháp cho Writing Task 1 và Task 2",
+  "lessons": [
+    {
+      "id": "g27",
+      "title": "Tả xu hướng trong biểu đồ",
+      "en": "Describing trends",
+      "level": "B2",
+      "goal": "Tả tăng, giảm, giữ nguyên bằng hai cách: động từ + trạng từ và tính từ + danh từ; dùng đúng to, by, from… to.",
+      "memo": { "em": "📈", "title": "Hai cách tả một đường", "text": "Động từ + trạng từ: Sales rose sharply. Tính từ + danh từ: There was a sharp rise in sales. Đổi qua lại hai cách để câu không lặp." },
+      "visual": { "type": "bins", "alt": "Động từ + trạng từ và tính từ + danh từ", "bins": [{ "label": "V + adv", "em": "📈", "items": ["rose sharply", "fell slightly", "grew steadily"] }, { "label": "adj + N", "em": "🧱", "items": ["a sharp rise", "a slight fall", "steady growth"], "color": "#8a4fd6" }] },
+      "theory": [
+        { "h": "Động từ chỉ xu hướng", "p": "Tăng: rise, increase, grow, climb. Giảm: fall, drop, decline, decrease. Giữ nguyên: remain stable, level off. Đỉnh/đáy: peak at, hit a low of.", "f": "S + rose/fell + adv + to/by + số", "v": { "type": "bins", "bins": [{ "label": "Tăng", "em": "📈", "items": ["rise", "increase", "grow"], "color": "#2f9e5b" }, { "label": "Giảm", "em": "📉", "items": ["fall", "drop", "decline"], "color": "#d6453d" }, { "label": "Giữ nguyên", "em": "➡️", "items": ["remain stable", "level off"] }] } },
+        { "h": "to, by, from… to", "p": "to + mức cuối (rose to 50%); by + mức chênh (rose by 10%); from… to… cho điểm đầu và điểm cuối.", "f": "rose from 40% to 50% · rose by 10%", "v": { "type": "train", "cars": [{ "t": "Sales", "r": "S" }, { "t": "rose", "r": "V" }, { "t": "by 10%", "r": "M" }, { "t": "to 50%", "r": "X" }] } },
+        { "h": "Danh từ hoá xu hướng", "p": "There was a + tính từ + danh từ + in + đối tượng. Danh từ: a rise, an increase, a fall, a drop, a decline, growth (không đếm được).", "f": "There was a sharp rise in sales.", "v": { "type": "train", "cars": [{ "t": "There was", "r": "V" }, { "t": "a sharp rise", "r": "O" }, { "t": "in sales", "r": "X" }] } }
+      ],
+      "examples": [
+        { "en": "The number of tourists [V:rose sharply] [M:to 5 million].", "vi": "Số du khách tăng mạnh lên 5 triệu." },
+        { "en": "There [V:was] [O:a slight fall] in car sales in 2010.", "vi": "Doanh số ô tô giảm nhẹ năm 2010." },
+        { "en": "Prices [V:remained stable] between 2000 and 2005.", "vi": "Giá giữ ổn định từ 2000 tới 2005." },
+        { "en": "Unemployment [V:peaked at] 12% in 2009.", "vi": "Tỉ lệ thất nghiệp đạt đỉnh 12% năm 2009." }
+      ],
+      "mistakes": [
+        { "wrong": "Sales increased sharp.", "right": "Sales increased sharply.", "why": "Bổ nghĩa cho động từ → trạng từ (-ly)." },
+        { "wrong": "There was a sharply rise.", "right": "There was a sharp rise.", "why": "Bổ nghĩa cho danh từ → tính từ." },
+        { "wrong": "The rate increased with 5%.", "right": "The rate increased by 5%.", "why": "Mức chênh dùng by." }
+      ],
+      "tip": "Task 1: luân phiên \"X rose sharply\" và \"there was a sharp rise in X\" để tránh lặp cấu trúc, và luôn kèm số liệu cụ thể (to, by, from… to…).",
+      "quiz": [
+        { "type": "fill", "q": "Sales rose ___ in 2015. (sharp)", "a": ["sharply"], "explain": "Động từ rose + trạng từ sharply." },
+        { "type": "mcq", "q": "There was a ___ increase in prices.", "options": ["steadily", "steady", "steadiness", "steadied"], "a": 1, "explain": "Tính từ + danh từ: a steady increase." },
+        { "type": "fill", "q": "The figure rose ___ 20% to 35%. (giới từ)", "a": ["from"], "explain": "from… to… cho điểm đầu và cuối." },
+        { "type": "mcq", "q": "Unemployment fell ___ 3% (mức chênh).", "options": ["to", "by", "at", "with"], "a": 1, "explain": "Mức chênh dùng by." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["The number of cars increased dramatic.", "There was a dramatic increase in the number of cars.", "There was a dramatically increase of cars.", "Cars number increase dramatically."], "a": 1, "explain": "There was a + adj + N + in…" },
+        { "type": "fill", "q": "Visitor numbers ___ at 2 million in 2019, then fell. (đạt đỉnh, quá khứ)", "a": ["peaked"], "explain": "peak at + số." },
+        { "type": "mcq", "q": "Growth ___ stable after 2010.", "options": ["remained", "rose", "climbed", "dropped sharply"], "a": 0, "explain": "remain stable = giữ ổn định." },
+        { "type": "order", "words": ["in birth rates", "there was", "a gradual decline"], "a": "there was a gradual decline in birth rates", "explain": "There was + a + adj + N + in + đối tượng." },
+        { "type": "spot", "s": "The price increased dramatic in 2020.", "w": 3, "fix": ["dramatically", "drama", "more dramatic"], "a": 0, "explain": "Bổ nghĩa cho increased → dramatically." },
+        { "type": "sort", "q": "Từ này tả tăng, giảm hay giữ nguyên?", "bins": ["Tăng", "Giảm", "Giữ nguyên"], "items": [["climb", 0], ["decline", 1], ["level off", 2], ["surge", 0], ["plummet", 1], ["remain constant", 2]], "explain": "climb, surge: tăng; decline, plummet: giảm; level off, remain constant: giữ nguyên." }
+      ],
+      "game": { "title": "Đường biểu đồ", "how": "Từ này tả tăng, giảm hay giữ nguyên?", "bins": ["📈 Tăng", "📉 Giảm", "➡️ Giữ nguyên"], "items": [["rise", 0], ["fall", 1], ["remain stable", 2], ["increase", 0], ["drop", 1], ["level off", 2], ["grow", 0], ["decline", 1], ["stay the same", 2], ["climb", 0], ["decrease", 1], ["plateau", 2], ["soar", 0], ["plunge", 1], ["remain unchanged", 2], ["a surge", 0]] }
+    },
+    {
+      "id": "g28",
+      "title": "So sánh số liệu",
+      "en": "Comparing data",
+      "level": "B2",
+      "goal": "So sánh số liệu bằng gấp lần, cao nhất/thấp nhất, tỉ lệ; dùng đúng many/much, fewer/less.",
+      "memo": { "em": "⚖️", "title": "Cái cân số liệu", "text": "So sánh số liệu: twice as many as, three times higher than, the highest proportion, compared with. Đếm được dùng many/fewer, không đếm được dùng much/less." },
+      "visual": { "type": "bins", "alt": "Đếm được và không đếm được", "bins": [{ "label": "Đếm được", "em": "🚗", "items": ["twice as many", "fewer people", "the number of"] }, { "label": "Không đếm được", "em": "💧", "items": ["twice as much", "less money", "the amount of"], "color": "#2f9e5b" }] },
+      "theory": [
+        { "h": "Gấp bao nhiêu lần", "p": "as many/much as cho gấp lần: twice as many as, three times as much as. Hoặc: three times higher than.", "f": "twice / three times + as many/much + N + as", "v": { "type": "train", "cars": [{ "t": "Men", "r": "S" }, { "t": "earned", "r": "V" }, { "t": "twice as much as", "r": "M" }, { "t": "women", "r": "X" }] } },
+        { "h": "Cao nhất, thấp nhất, tỉ lệ", "p": "the highest/lowest + N; the largest proportion of; the majority of; a quarter of. Dùng proportion/percentage khi số liệu là %.", "f": "the highest proportion of + N", "v": { "type": "bins", "bins": [{ "label": "Lớn", "em": "🔝", "items": ["the majority", "the highest"] }, { "label": "Nhỏ", "em": "🔻", "items": ["a minority", "the lowest"], "color": "#d6453d" }] } },
+        { "h": "Nối hai số liệu", "p": "while/whereas đặt hai số trái ngược cạnh nhau; compared with/to; in contrast; similarly. Câu nào cũng nên có số cụ thể.", "f": "X was 30%, while Y was only 10%." }
+      ],
+      "examples": [
+        { "en": "Japan produced [M:twice as much] rice [X:as] Korea.", "vi": "Nhật sản xuất lượng gạo gấp đôi Hàn Quốc." },
+        { "en": "[S:The highest proportion] of students [V:chose] science.", "vi": "Tỉ lệ sinh viên chọn ngành khoa học là cao nhất." },
+        { "en": "Car use [V:was] 60%, [X:while] bus use [V:was] only 15%.", "vi": "Đi ô tô chiếm 60%, trong khi xe buýt chỉ 15%." },
+        { "en": "Fewer people [V:cycled] in 2020 [X:compared with] 2010.", "vi": "Năm 2020 ít người đạp xe hơn so với 2010." }
+      ],
+      "mistakes": [
+        { "wrong": "There were less cars in 2010.", "right": "There were fewer cars in 2010.", "why": "cars đếm được → fewer." },
+        { "wrong": "Men earned two times as much than women.", "right": "Men earned twice as much as women.", "why": "Cấu trúc as … as; \"twice\" tự nhiên hơn \"two times\"." },
+        { "wrong": "The most high figure was in May.", "right": "The highest figure was in May.", "why": "high là từ ngắn → highest." }
+      ],
+      "tip": "Task 1: phần Overview nêu so sánh lớn nhất (the highest, the most significant change), đừng liệt kê từng số; dùng twice as… as và while để nối số liệu.",
+      "quiz": [
+        { "type": "fill", "q": "There were ___ cars in 1990 than in 2020. (ít hơn)", "a": ["fewer"], "explain": "cars đếm được → fewer." },
+        { "type": "mcq", "q": "Spain spent ___ money on health as Italy.", "options": ["twice as much", "twice as many", "two times more", "double as much"], "a": 0, "explain": "money không đếm được → twice as much … as." },
+        { "type": "fill", "q": "The ___ proportion was in Asia. (high)", "a": ["highest"], "explain": "So sánh nhất: the highest." },
+        { "type": "mcq", "q": "Sales of tea were 40%, ___ coffee sales were 25%.", "options": ["whereas", "because", "so", "despite"], "a": 0, "explain": "whereas nối hai số liệu trái ngược." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["The number of women were higher.", "The number of women was higher.", "The amount of women was higher.", "The numbers of woman was higher."], "a": 1, "explain": "The number of + N số nhiều + động từ số ít." },
+        { "type": "fill", "q": "Rice production in 2020 was three times ___ than in 1980. (high)", "a": ["higher"], "explain": "three times higher than." },
+        { "type": "mcq", "q": "___ 2000, the figure for 2020 was much lower.", "options": ["Compared with", "Compare", "Comparing to with", "In compare"], "a": 0, "explain": "Compared with + mốc/đối tượng." },
+        { "type": "order", "words": ["chose", "the majority of", "online courses", "students"], "a": "the majority of students chose online courses", "explain": "the majority of + N số nhiều." },
+        { "type": "spot", "s": "There were less people in rural areas.", "w": 2, "fix": ["fewer", "fewest", "lesser"], "a": 0, "explain": "people đếm được → fewer." },
+        { "type": "sort", "q": "Dùng the number of hay the amount of?", "bins": ["the number of", "the amount of"], "items": [["cars", 0], ["water", 1], ["students", 0], ["money", 1], ["tourists", 0], ["electricity", 1]], "explain": "Đếm được: number; không đếm được: amount." }
+      ],
+      "game": { "title": "Cái cân", "how": "Danh từ này đi với many/fewer hay much/less?", "bins": ["many / fewer", "much / less"], "items": [["people", 0], ["money", 1], ["cars", 0], ["water", 1], ["tourists", 0], ["time", 1], ["students", 0], ["energy", 1], ["houses", 0], ["traffic", 1], ["jobs", 0], ["information", 1], ["trees", 0], ["pollution", 1], ["countries", 0], ["rice", 1]] }
+    },
+    {
+      "id": "g29",
+      "title": "Bị động tường thuật",
+      "en": "Passive reporting structures",
+      "level": "B2",
+      "goal": "Nêu ý kiến chung theo giọng khách quan: It is believed that…, X is said to…",
+      "memo": { "em": "🎙️", "title": "Giọng bản tin", "text": "Nói ý kiến chung mà không cần biết ai nói: It is believed that… hoặc X is believed to… Văn học thuật ưa giọng khách quan này." },
+      "visual": { "type": "bins", "alt": "Hai mẫu bị động tường thuật", "bins": [{ "label": "It is V3 that", "em": "📰", "items": ["It is said that…", "It is believed that…"] }, { "label": "S is V3 to V", "em": "🎙️", "items": ["He is said to be…", "It is thought to…"], "color": "#8a4fd6" }] },
+      "theory": [
+        { "h": "It is + V3 + that", "p": "Dùng với say, believe, think, expect, estimate, report, know. Thay cho People say that…", "f": "It is believed that + S + V", "v": { "type": "train", "cars": [{ "t": "It", "r": "S" }, { "t": "is believed", "r": "V" }, { "t": "that exercise helps", "r": "O" }] } },
+        { "h": "S + be + V3 + to V", "p": "Đưa chủ ngữ thật lên đầu: He is said to be rich. Việc xảy ra trước: to have V3: He is said to have left.", "f": "S + is said to V · to have V3", "v": { "type": "train", "cars": [{ "t": "The city", "r": "S" }, { "t": "is expected", "r": "V" }, { "t": "to grow", "r": "X" }] } },
+        { "h": "Khi nào dùng", "p": "Task 2 để nêu quan điểm phổ biến; Task 1 khi tả quy trình. Đừng dùng mọi câu, hãy xen với câu chủ động.", "f": "It is widely accepted that…" }
+      ],
+      "examples": [
+        { "en": "[S:It] [V:is widely believed] that education reduces poverty.", "vi": "Nhiều người tin rằng giáo dục giúp giảm nghèo." },
+        { "en": "[S:Coffee] [V:is thought to] improve concentration.", "vi": "Cà phê được cho là giúp tập trung." },
+        { "en": "[S:The population] [V:is expected to] reach 10 million by 2030.", "vi": "Dân số được dự đoán đạt 10 triệu vào năm 2030." },
+        { "en": "[S:The fire] [V:is reported to have started] in the kitchen.", "vi": "Theo tin, đám cháy bắt đầu từ nhà bếp." }
+      ],
+      "mistakes": [
+        { "wrong": "It believed that money is important.", "right": "It is believed that money is important.", "why": "Thiếu is: It is + V3." },
+        { "wrong": "He is said be rich.", "right": "He is said to be rich.", "why": "S + is said + to V." },
+        { "wrong": "People are thought that cars pollute.", "right": "It is thought that cars pollute.", "why": "Mẫu \"that + câu\" đi với It." }
+      ],
+      "tip": "Task 2 mở bài: \"It is often argued that…\" là cách nêu quan điểm chung tự nhiên, sau đó mới đưa ý kiến của bạn.",
+      "quiz": [
+        { "type": "fill", "q": "It ___ believed that green tea is healthy.", "a": ["is"], "explain": "It is + V3 + that." },
+        { "type": "mcq", "q": "The bridge is said ___ the oldest in Asia.", "options": ["be", "to be", "being", "been"], "a": 1, "explain": "is said to be." },
+        { "type": "fill", "q": "It is ___ that prices will rise. (expect)", "a": ["expected"], "explain": "It is expected that…" },
+        { "type": "mcq", "q": "He is believed ___ the country last year.", "options": ["to leave", "to have left", "leaving", "left"], "a": 1, "explain": "Việc đã xảy ra trước → to have V3." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["It is estimated that 2 million people live here.", "It estimated that 2 million people live here.", "It is estimated 2 million people to live.", "Is estimated that 2 million people live here."], "a": 0, "explain": "It is estimated that + câu." },
+        { "type": "fill", "q": "The virus is thought ___ come from bats.", "a": ["to"], "explain": "is thought to + V." },
+        { "type": "mcq", "q": "\"People say that he is a genius.\" = He ___ a genius.", "options": ["is said to be", "says to be", "is saying", "said to be"], "a": 0, "explain": "He is said to be…" },
+        { "type": "order", "words": ["causes cancer", "it is known", "that smoking"], "a": "it is known that smoking causes cancer", "explain": "It is known that + câu." },
+        { "type": "spot", "s": "It believed that the earth was flat.", "w": 1, "fix": ["was believed", "believes", "believing"], "a": 0, "explain": "It was believed that…" },
+        { "type": "sort", "q": "Câu chủ động hay bị động tường thuật?", "bins": ["Chủ động", "Bị động tường thuật"], "items": [["People think he is rich.", 0], ["He is thought to be rich.", 1], ["Experts say prices will fall.", 0], ["It is said that prices will fall.", 1], ["Scientists believe it works.", 0], ["It is believed to work.", 1]], "explain": "Bị động tường thuật: is + V3 + that / to V." }
+      ],
+      "game": { "title": "Giọng bản tin", "how": "Chỗ trống cần that hay to?", "bins": ["that", "to"], "items": [["It is said ___ he is rich.", 0], ["He is said ___ be rich.", 1], ["It is believed ___ tea is healthy.", 0], ["Tea is believed ___ be healthy.", 1], ["It is expected ___ sales will rise.", 0], ["Sales are expected ___ rise.", 1], ["It is known ___ sugar is bad.", 0], ["Sugar is known ___ cause problems.", 1], ["It is thought ___ he left.", 0], ["He is thought ___ have left.", 1], ["It is reported ___ ten people died.", 0], ["The storm is reported ___ be strong.", 1], ["It is estimated ___ costs doubled.", 0], ["Costs are estimated ___ have doubled.", 1], ["It is hoped ___ things improve.", 0], ["The city is predicted ___ grow.", 1]] }
+    },
+    {
+      "id": "g30",
+      "title": "Nói giảm mức chắc chắn",
+      "en": "Hedging",
+      "level": "B2",
+      "goal": "Viết lập luận cẩn thận: thay khẳng định tuyệt đối bằng may, tend to, is likely to, most.",
+      "memo": { "em": "🌫️", "title": "Đừng nói chắc 100%", "text": "Văn học thuật tránh khẳng định tuyệt đối. Thay always, everyone, will bằng often, many people, may, is likely to. Giám khảo đánh giá cao lập luận cẩn thận." },
+      "visual": { "type": "bins", "alt": "Quá chắc và cẩn thận", "bins": [{ "label": "Quá chắc", "em": "🧱", "items": ["Everyone…", "always", "will"], "color": "#d6453d" }, { "label": "Cẩn thận", "em": "🌫️", "items": ["Many people…", "tend to", "is likely to"], "color": "#2f9e5b" }] },
+      "theory": [
+        { "h": "may, might, could", "p": "Nói khả năng thay vì chắc chắn: This may lead to stress.", "f": "may / might / could + V", "v": { "type": "train", "cars": [{ "t": "Social media", "r": "S" }, { "t": "may cause", "r": "V" }, { "t": "stress", "r": "O" }] } },
+        { "h": "tend to, be likely to", "p": "Nói xu hướng chung: Young people tend to… Prices are likely to rise.", "f": "S + tend to V · S + is likely to V" },
+        { "h": "Từ chỉ lượng mềm", "p": "Thay everyone → many/most people; always → often/usually; never → rarely. Cụm mở đầu: It could be argued that…", "f": "most · many · often · rarely · it could be argued that", "v": { "type": "bins", "bins": [{ "label": "Tuyệt đối", "em": "⛔", "items": ["all", "always", "never"], "color": "#d6453d" }, { "label": "Mềm", "em": "🌫️", "items": ["most", "often", "rarely"], "color": "#2f9e5b" }] } }
+      ],
+      "examples": [
+        { "en": "Young people [V:tend to] spend more time online.", "vi": "Giới trẻ có xu hướng dành nhiều thời gian trên mạng hơn." },
+        { "en": "This policy [V:is likely to] reduce traffic.", "vi": "Chính sách này nhiều khả năng sẽ giảm tắc đường." },
+        { "en": "[S:It] [V:could be argued] that tests are unfair.", "vi": "Có thể lập luận rằng các bài kiểm tra không công bằng." },
+        { "en": "Fast food [V:may contribute] to obesity.", "vi": "Đồ ăn nhanh có thể góp phần gây béo phì." }
+      ],
+      "mistakes": [
+        { "wrong": "Everyone uses smartphones.", "right": "Most people use smartphones.", "why": "Khẳng định tuyệt đối dễ sai; dùng most." },
+        { "wrong": "This will definitely solve the problem.", "right": "This is likely to help solve the problem.", "why": "Giảm mức chắc chắn cho lập luận cẩn thận." },
+        { "wrong": "Young people tend spending a lot.", "right": "Young people tend to spend a lot.", "why": "tend to + V nguyên mẫu." }
+      ],
+      "tip": "Task 2: mỗi đoạn thân bài nên có 1–2 cụm giảm mức chắc chắn (tend to, is likely to, may). Câu khẳng định tuyệt đối dễ bị xem là lập luận yếu.",
+      "quiz": [
+        { "type": "mcq", "q": "Chọn câu cẩn thận nhất.", "options": ["All teenagers love games.", "Teenagers tend to enjoy games.", "Teenagers always love games.", "Every teenager loves games."], "a": 1, "explain": "tend to = có xu hướng." },
+        { "type": "fill", "q": "Prices are ___ to rise next year. (nhiều khả năng)", "a": ["likely"], "explain": "be likely to + V." },
+        { "type": "fill", "q": "Children ___ to copy their parents. (có xu hướng)", "a": ["tend"], "explain": "tend to + V." },
+        { "type": "mcq", "q": "Too much screen time ___ harm children's eyes.", "options": ["may", "must", "will always", "is"], "a": 0, "explain": "may nói khả năng." },
+        { "type": "mcq", "q": "It ___ be argued that zoos are cruel.", "options": ["could", "can't", "must not", "should to"], "a": 0, "explain": "It could be argued that…" },
+        { "type": "fill", "q": "___ people prefer to shop online. (phần lớn)", "a": ["Most", "Many"], "explain": "Most/Many thay cho Everyone." },
+        { "type": "mcq", "q": "Thay \"never\" bằng từ mềm hơn:", "options": ["rarely", "always", "often", "usually"], "a": 0, "explain": "rarely = hiếm khi." },
+        { "type": "order", "words": ["become cheaper", "electric cars", "are likely to"], "a": "electric cars are likely to become cheaper", "explain": "S + are likely to + V." },
+        { "type": "spot", "s": "Older people tend using public transport.", "w": 3, "fix": ["to use", "use", "used"], "a": 0, "explain": "tend to + V: tend to use." },
+        { "type": "sort", "q": "Cách nói này quá chắc hay cẩn thận?", "bins": ["Quá chắc", "Cẩn thận"], "items": [["Everyone agrees", 0], ["Many would agree", 1], ["This always works", 0], ["This often works", 1], ["It will destroy jobs", 0], ["It may reduce jobs", 1]], "explain": "Cẩn thận: many, often, may." }
+      ],
+      "game": { "title": "Nói mềm", "how": "Câu này quá chắc hay cẩn thận?", "bins": ["Quá chắc", "Cẩn thận"], "items": [["All students hate exams.", 0], ["Many students dislike exams.", 1], ["This will solve everything.", 0], ["This might help.", 1], ["People never read now.", 0], ["People read less these days.", 1], ["Cars always pollute.", 0], ["Cars tend to pollute.", 1], ["It is the only solution.", 0], ["It is one possible solution.", 1], ["Technology destroys families.", 0], ["Technology may affect families.", 1], ["Everyone wants to be rich.", 0], ["Most people want security.", 1], ["Prices will definitely fall.", 0], ["Prices are likely to fall.", 1]] }
+    },
+    {
+      "id": "g31",
+      "title": "Đối lập và nhượng bộ nâng cao",
+      "en": "Contrast & concession",
+      "level": "B2",
+      "goal": "Dùng đúng despite / in spite of, although / even though, whereas / while.",
+      "memo": { "em": "🔀", "title": "Hai ngã rẽ đối lập", "text": "despite / in spite of + danh từ hoặc V-ing. although / even though + câu. whereas / while so sánh hai đối tượng. despite + S + V là sai." },
+      "visual": { "type": "bins", "alt": "Theo sau là danh từ hay câu", "bins": [{ "label": "+ N / V-ing", "em": "📦", "items": ["despite", "in spite of"] }, { "label": "+ câu (S + V)", "em": "🧩", "items": ["although", "even though", "whereas"], "color": "#2f9e5b" }] },
+      "theory": [
+        { "h": "despite / in spite of", "p": "Theo sau là danh từ hoặc V-ing: despite the rain, despite being tired. Muốn dùng câu: despite the fact that + S + V.", "f": "despite + N / V-ing", "v": { "type": "train", "cars": [{ "t": "Despite the rain,", "r": "X" }, { "t": "we", "r": "S" }, { "t": "went", "r": "V" }, { "t": "out", "r": "P" }] } },
+        { "h": "although / even though", "p": "Theo sau là câu đầy đủ. Even though nhấn mạnh hơn. Không thêm but ở vế sau.", "f": "although + S + V, S + V" },
+        { "h": "whereas / while", "p": "So sánh hai đối tượng trái ngược, rất hay dùng trong Task 1: Men prefer football, whereas women prefer tennis.", "f": "S + V, whereas + S + V", "v": { "type": "train", "cars": [{ "t": "Prices rose,", "r": "X" }, { "t": "whereas", "r": "M" }, { "t": "wages", "r": "S" }, { "t": "fell", "r": "V" }] } }
+      ],
+      "examples": [
+        { "en": "[X:Despite the high cost,] many people [V:buy] new phones.", "vi": "Dù giá cao, nhiều người vẫn mua điện thoại mới." },
+        { "en": "[X:Although it was late,] she [V:kept] working.", "vi": "Dù đã muộn, cô ấy vẫn làm việc." },
+        { "en": "City life is exciting, [X:whereas] rural life is peaceful.", "vi": "Cuộc sống thành phố sôi động, còn ở nông thôn thì yên bình." },
+        { "en": "[X:In spite of being tired,] he [V:finished] the race.", "vi": "Dù mệt, anh ấy vẫn về đích." }
+      ],
+      "mistakes": [
+        { "wrong": "Despite it was raining, we went out.", "right": "Although it was raining, we went out.", "why": "despite không đi với câu S + V." },
+        { "wrong": "Although he is rich, but he is unhappy.", "right": "Although he is rich, he is unhappy.", "why": "Không dùng although và but cùng lúc." },
+        { "wrong": "In spite the cost, they bought it.", "right": "In spite of the cost, they bought it.", "why": "in spite of, có \"of\"." }
+      ],
+      "tip": "Task 2 đoạn phản biện: \"Although X has some benefits, I believe…\" là mẫu câu nhượng bộ an toàn. Task 1: dùng whereas để so hai nhóm số liệu.",
+      "quiz": [
+        { "type": "mcq", "q": "___ the traffic, we arrived on time.", "options": ["Although", "Despite", "Even though", "Whereas"], "a": 1, "explain": "the traffic là danh từ → Despite." },
+        { "type": "fill", "q": "___ it was cold, they swam in the sea. (mặc dù, + câu)", "a": ["Although", "Even though", "Though"], "explain": "+ câu → Although." },
+        { "type": "mcq", "q": "In spite ___ the noise, I slept well.", "options": ["of", "from", "that", "to"], "a": 0, "explain": "in spite of." },
+        { "type": "mcq", "q": "Northern areas are dry, ___ the south is wet.", "options": ["despite", "whereas", "in spite of", "because of"], "a": 1, "explain": "whereas so sánh hai vùng." },
+        { "type": "fill", "q": "Despite ___ ill, she went to work. (be)", "a": ["being"], "explain": "despite + V-ing." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["Although she studied, but she failed.", "Despite she studied, she failed.", "Although she studied hard, she failed.", "In spite she studied, she failed."], "a": 2, "explain": "Although + câu, không có but." },
+        { "type": "fill", "q": "Despite the fact ___ he was tired, he kept going.", "a": ["that"], "explain": "despite the fact that + câu." },
+        { "type": "order", "words": ["she was sad", "she kept smiling", "even though"], "a": "she kept smiling even though she was sad", "explain": "S + V + even though + S + V." },
+        { "type": "spot", "s": "Despite it was expensive, I bought it.", "w": 0, "fix": ["Although", "In spite of", "Because of"], "a": 0, "explain": "+ câu → Although it was expensive." },
+        { "type": "sort", "q": "Theo sau là danh từ hay cả câu?", "bins": ["+ danh từ / V-ing", "+ câu"], "items": [["despite", 0], ["although", 1], ["in spite of", 0], ["even though", 1], ["despite the fact that", 1], ["whereas", 1]], "explain": "despite / in spite of + N; còn lại + câu." }
+      ],
+      "game": { "title": "Ngã rẽ", "how": "Chọn từ đúng cho chỗ trống.", "bins": ["despite", "although"], "items": [["___ the rain, we played.", 0], ["___ it rained, we played.", 1], ["___ being tired, he ran.", 0], ["___ he was tired, he ran.", 1], ["___ the cost, I bought it.", 0], ["___ it was expensive, I bought it.", 1], ["___ her age, she works.", 0], ["___ she is old, she works.", 1], ["___ the noise, I slept.", 0], ["___ it was noisy, I slept.", 1], ["___ having money, he is sad.", 0], ["___ he has money, he is sad.", 1], ["___ the traffic, we came early.", 0], ["___ traffic was bad, we came early.", 1], ["___ a lack of time, we finished.", 0], ["___ we had little time, we finished.", 1]] }
+    },
+    {
+      "id": "g32",
+      "title": "Nguyên nhân và kết quả",
+      "en": "Cause & effect",
+      "level": "B2",
+      "goal": "Nối nguyên nhân – kết quả đúng chiều: lead to, result in, result from, due to, as a result.",
+      "memo": { "em": "🔗", "title": "Chuỗi nhân – quả", "text": "Nguyên nhân → kết quả: cause, lead to, result in. Kết quả ← nguyên nhân: result from, be caused by, due to. Nhớ chiều mũi tên, đừng đảo ngược." },
+      "visual": { "type": "bins", "alt": "Hai chiều nhân quả", "bins": [{ "label": "Nhân → quả", "em": "➡️", "items": ["lead to", "result in", "cause"] }, { "label": "Quả ← nhân", "em": "⬅️", "items": ["result from", "be caused by", "due to"], "color": "#8a4fd6" }] },
+      "theory": [
+        { "h": "Động từ nối nhân – quả", "p": "A leads to / results in / causes B. B results from / is caused by A. Sau to (lead to) là danh từ hoặc V-ing.", "f": "Nhân + lead to + Quả · Quả + result from + Nhân", "v": { "type": "train", "cars": [{ "t": "Pollution", "r": "S" }, { "t": "leads to", "r": "V" }, { "t": "health problems", "r": "O" }] } },
+        { "h": "due to / because of / owing to", "p": "Theo sau là danh từ: due to heavy rain. Muốn dùng câu: because + S + V.", "f": "due to + N · because + S + V", "v": { "type": "bins", "bins": [{ "label": "+ danh từ", "em": "📦", "items": ["due to", "because of", "owing to"] }, { "label": "+ câu", "em": "🧩", "items": ["because", "since", "as"], "color": "#2f9e5b" }] } },
+        { "h": "Nối giữa hai câu", "p": "As a result, Consequently, Therefore đứng đầu câu sau, có dấu phẩy.", "f": "… . As a result, …" }
+      ],
+      "examples": [
+        { "en": "Smoking [V:can lead to] lung disease.", "vi": "Hút thuốc có thể dẫn tới bệnh phổi." },
+        { "en": "Many flights were cancelled [X:due to] the storm.", "vi": "Nhiều chuyến bay bị huỷ do bão." },
+        { "en": "Obesity often [V:results from] a poor diet.", "vi": "Béo phì thường do ăn uống kém." },
+        { "en": "Prices rose. [X:As a result,] people bought less.", "vi": "Giá tăng. Kết quả là mọi người mua ít đi." }
+      ],
+      "mistakes": [
+        { "wrong": "A poor diet results from obesity.", "right": "Obesity results from a poor diet.", "why": "result from: kết quả đứng trước, nguyên nhân đứng sau." },
+        { "wrong": "Due to it rained, we stayed in.", "right": "Because it rained, we stayed in.", "why": "due to + danh từ; + câu thì dùng because." },
+        { "wrong": "This leads to increase pollution.", "right": "This leads to increased pollution.", "why": "to là giới từ → danh từ / V-ing." }
+      ],
+      "tip": "Task 2 thân bài: dùng chuỗi nhân – quả hai bước (\"X leads to Y, which in turn results in Z\") để phát triển ý sâu hơn thay vì liệt kê.",
+      "quiz": [
+        { "type": "mcq", "q": "Lack of sleep can ___ poor concentration.", "options": ["lead to", "result from", "due to", "because"], "a": 0, "explain": "Nhân → quả: lead to." },
+        { "type": "fill", "q": "The flight was delayed ___ to bad weather.", "a": ["due"], "explain": "due to + danh từ." },
+        { "type": "mcq", "q": "Traffic jams are often ___ by too many cars.", "options": ["caused", "led", "resulted", "due"], "a": 0, "explain": "be caused by." },
+        { "type": "mcq", "q": "___ it was raining, the match was cancelled.", "options": ["Due to", "Because", "Because of", "Owing to"], "a": 1, "explain": "+ câu → Because." },
+        { "type": "fill", "q": "Climate change results ___ burning fossil fuels.", "a": ["from"], "explain": "result from + nguyên nhân." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["Stress results in from overwork.", "Overwork can result in stress.", "Overwork results from stress cause.", "Stress leads from overwork."], "a": 1, "explain": "Nhân (overwork) result in quả (stress)." },
+        { "type": "fill", "q": "Sales fell. As a ___, the company cut jobs.", "a": ["result"], "explain": "As a result, …" },
+        { "type": "order", "words": ["led to", "higher prices", "the shortage"], "a": "the shortage led to higher prices", "explain": "Nhân + led to + quả." },
+        { "type": "spot", "s": "We stayed home because of it was cold.", "w": 4, "fix": ["(bỏ of): because it was cold", "to", "for"], "a": 0, "explain": "+ câu → because, không có of." },
+        { "type": "sort", "q": "Chiều nào?", "bins": ["Nhân → quả", "Quả ← nhân"], "items": [["lead to", 0], ["result from", 1], ["cause", 0], ["be caused by", 1], ["result in", 0], ["stem from", 1]], "explain": "lead to, cause, result in: nhân đứng trước." }
+      ],
+      "game": { "title": "Mũi tên nhân quả", "how": "Chọn từ nối đúng chiều.", "bins": ["leads to", "results from"], "items": [["Smoking ___ lung disease.", 0], ["Lung disease often ___ smoking.", 1], ["Overwork ___ stress.", 0], ["Stress often ___ overwork.", 1], ["Deforestation ___ floods.", 0], ["Flooding partly ___ deforestation.", 1], ["Exercise ___ better health.", 0], ["Good health largely ___ exercise.", 1], ["Pollution ___ breathing problems.", 0], ["Asthma often ___ pollution.", 1], ["A poor diet ___ obesity.", 0], ["Obesity mainly ___ a poor diet.", 1], ["Tourism ___ more jobs.", 0], ["Job growth partly ___ tourism.", 1], ["Cheap flights ___ more travel.", 0], ["Success usually ___ hard work.", 1]] }
+    }
+  ]
+}

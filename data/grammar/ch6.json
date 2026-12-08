@@ -1,0 +1,240 @@
+{
+  "chapter": 6,
+  "title": "Band 7+: câu học thuật",
+  "lessons": [
+    {
+      "id": "g33",
+      "title": "Danh từ hoá",
+      "en": "Nominalisation",
+      "level": "C1",
+      "goal": "Đổi động từ, tính từ thành danh từ để câu gọn và học thuật hơn.",
+      "memo": { "em": "🧱", "title": "Biến động từ thành viên gạch", "text": "Văn học thuật dùng danh từ thay động từ: prices increased → the increase in prices; people consume → consumption. Câu gọn, khách quan hơn." },
+      "visual": { "type": "bins", "alt": "Động từ và danh từ tương ứng", "bins": [{ "label": "Động từ", "em": "🏃", "items": ["increase", "consume", "develop", "decide"] }, { "label": "Danh từ", "em": "🧱", "items": ["an increase", "consumption", "development", "a decision"], "color": "#8a4fd6" }] },
+      "theory": [
+        { "h": "Đổi sang danh từ", "p": "develop → development, decide → decision, grow → growth, important → importance, available → availability.", "f": "V/adj → N (-ment, -tion, -ance, -ity)", "v": { "type": "bins", "bins": [{ "label": "-tion / -ment", "em": "🔧", "items": ["production", "development"] }, { "label": "-ance / -ity", "em": "🔩", "items": ["importance", "availability"], "color": "#2f9e5b" }] } },
+        { "h": "Viết lại câu", "p": "Because prices increased, people bought less → The increase in prices led to a fall in sales.", "f": "the + N + of/in + N", "v": { "type": "train", "cars": [{ "t": "The rise in prices", "r": "S" }, { "t": "led to", "r": "V" }, { "t": "a fall in demand", "r": "O" }] } },
+        { "h": "Đừng lạm dụng", "p": "Mỗi đoạn một hai câu danh từ hoá là đủ; quá nhiều làm câu nặng, khó đọc. Vẫn giữ động từ mạnh.", "f": "1–2 câu mỗi đoạn" }
+      ],
+      "examples": [
+        { "en": "[S:The development of technology] [V:has changed] education.", "vi": "Sự phát triển của công nghệ đã thay đổi giáo dục." },
+        { "en": "[S:The government's decision] [V:surprised] many people.", "vi": "Quyết định của chính phủ làm nhiều người bất ngờ." },
+        { "en": "[S:The growth in tourism] [V:created] jobs.", "vi": "Du lịch tăng trưởng đã tạo ra việc làm." },
+        { "en": "[S:A lack of exercise] [V:can lead to] health problems.", "vi": "Thiếu vận động có thể gây ra vấn đề sức khoẻ." }
+      ],
+      "mistakes": [
+        { "wrong": "The develop of cities is fast.", "right": "The development of cities is fast.", "why": "Sau the cần danh từ: development." },
+        { "wrong": "The importantly of education is clear.", "right": "The importance of education is clear.", "why": "Danh từ của important là importance." },
+        { "wrong": "Pollute is a big problem.", "right": "Pollution is a big problem.", "why": "Chủ ngữ cần danh từ: pollution." }
+      ],
+      "tip": "Task 2: viết lại câu \"because + S + V\" thành \"the + N + of…\" ở mở bài hoặc kết luận giúp văn phong học thuật hơn mà không đổi ý.",
+      "quiz": [
+        { "type": "fill", "q": "The ___ of the city was rapid. (develop)", "a": ["development"], "explain": "develop → development." },
+        { "type": "mcq", "q": "The ___ of clean water is a problem.", "options": ["available", "availability", "avail", "availably"], "a": 1, "explain": "the + danh từ: availability." },
+        { "type": "fill", "q": "There has been a rapid ___ in online shopping. (grow)", "a": ["growth"], "explain": "grow → growth." },
+        { "type": "mcq", "q": "Chọn câu học thuật hơn.", "options": ["Because people use cars a lot, the air is dirty.", "Heavy car use leads to air pollution.", "People use cars, so air dirty.", "Cars are used a lot so it is dirty."], "a": 1, "explain": "Danh từ hoá: heavy car use, air pollution." },
+        { "type": "fill", "q": "The ___ to close the school angered parents. (decide)", "a": ["decision"], "explain": "decide → decision." },
+        { "type": "mcq", "q": "The ___ of energy has doubled.", "options": ["consume", "consumption", "consuming of", "consumed"], "a": 1, "explain": "consume → consumption." },
+        { "type": "fill", "q": "Many people underestimate the ___ of sleep. (important)", "a": ["importance"], "explain": "important → importance." },
+        { "type": "order", "words": ["a fall in sales", "led to", "the rise in prices"], "a": "the rise in prices led to a fall in sales", "explain": "N + led to + N." },
+        { "type": "spot", "s": "The pollute of rivers is serious.", "w": 1, "fix": ["pollution", "polluted", "polluting"], "a": 0, "explain": "Sau The cần danh từ: pollution." },
+        { "type": "sort", "q": "Từ này là động từ hay danh từ?", "bins": ["Động từ", "Danh từ"], "items": [["develop", 0], ["development", 1], ["reduce", 0], ["reduction", 1], ["expand", 0], ["expansion", 1]], "explain": "-ment, -tion, -sion thường là danh từ." }
+      ],
+      "game": { "title": "Viên gạch", "how": "Từ này là động từ hay danh từ?", "bins": ["Động từ", "Danh từ"], "items": [["decide", 0], ["decision", 1], ["produce", 0], ["production", 1], ["improve", 0], ["improvement", 1], ["invest", 0], ["investment", 1], ["grow", 0], ["growth", 1], ["fail", 0], ["failure", 1], ["arrive", 0], ["arrival", 1], ["argue", 0], ["argument", 1]] }
+    },
+    {
+      "id": "g34",
+      "title": "Câu chẻ để nhấn mạnh",
+      "en": "Cleft sentences",
+      "level": "C1",
+      "goal": "Nhấn mạnh một phần câu bằng It is … that và What … is.",
+      "memo": { "em": "🔦", "title": "Đèn rọi", "text": "Muốn rọi đèn vào một phần câu: It is/was + phần cần nhấn + that/who… hoặc What + S + V + is/was… Câu thường thành câu nhấn mạnh." },
+      "visual": { "type": "train", "alt": "It is education that changes lives", "cars": [{ "t": "It is", "r": "V" }, { "t": "education", "r": "S" }, { "t": "that changes lives", "r": "X" }] },
+      "theory": [
+        { "h": "It is … that / who", "p": "Nhấn một thành phần: Tom broke the window → It was Tom who/that broke the window.", "f": "It is/was + X + that/who + phần còn lại", "v": { "type": "train", "cars": [{ "t": "It was", "r": "V" }, { "t": "Tom", "r": "S" }, { "t": "who broke it", "r": "X" }] } },
+        { "h": "What … is / was", "p": "Nhấn hành động hoặc điều cần: I need a rest → What I need is a rest.", "f": "What + S + V + is/was + X", "v": { "type": "train", "cars": [{ "t": "What I need", "r": "S" }, { "t": "is", "r": "V" }, { "t": "a rest", "r": "C" }] } },
+        { "h": "Dùng ở đâu", "p": "Speaking Part 3 khi muốn nhấn ý chính: What really matters is… Writing: It is the government that should… Dùng 1–2 lần mỗi bài.", "f": "What really matters is… · It is … that…" }
+      ],
+      "examples": [
+        { "en": "[S:It] [V:was] my mother [X:who taught me to read].", "vi": "Chính mẹ đã dạy tôi đọc." },
+        { "en": "[S:What I love about Hue] [V:is] the food.", "vi": "Điều tôi thích ở Huế là đồ ăn." },
+        { "en": "[S:It] [V:is] the government [X:that should act].", "vi": "Chính chính phủ mới là bên nên hành động." },
+        { "en": "[S:What we need] [V:is] better public transport.", "vi": "Điều chúng ta cần là giao thông công cộng tốt hơn." }
+      ],
+      "mistakes": [
+        { "wrong": "What I need it is time.", "right": "What I need is time.", "why": "What I need đã là chủ ngữ, không thêm it." },
+        { "wrong": "It is the teachers which make the difference.", "right": "It is the teachers who make the difference.", "why": "Người → who (hoặc that)." },
+        { "wrong": "What did he say was surprising.", "right": "What he said was surprising.", "why": "Trong What… không đảo trợ động từ." }
+      ],
+      "tip": "Speaking Part 3: \"What I find most worrying is…\" mở câu trả lời có trọng tâm, vừa đa dạng ngữ pháp vừa cho bạn thêm thời gian nghĩ.",
+      "quiz": [
+        { "type": "fill", "q": "___ was Lan who won the prize.", "a": ["It"], "explain": "It was + X + who…" },
+        { "type": "mcq", "q": "___ I want is a quiet holiday.", "options": ["That", "What", "Which", "It"], "a": 1, "explain": "What I want is…" },
+        { "type": "mcq", "q": "It is the price ___ worries me.", "options": ["what", "that", "when", "it"], "a": 1, "explain": "It is … that…" },
+        { "type": "fill", "q": "What he needs ___ more practice. (be, hiện tại)", "a": ["is"], "explain": "What… + is." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["What surprised me it was the noise.", "What surprised me was the noise.", "It surprised me what was the noise.", "What did surprise me was it the noise."], "a": 1, "explain": "What + V + was + X." },
+        { "type": "fill", "q": "It was in 2015 ___ we moved to Hanoi.", "a": ["that"], "explain": "It was + thời gian + that…" },
+        { "type": "mcq", "q": "\"Teachers make the difference.\" → It is teachers ___ make the difference.", "options": ["who", "what", "which they", "whom"], "a": 0, "explain": "Người → who." },
+        { "type": "order", "words": ["hard work", "is", "what matters most"], "a": "what matters most is hard work", "explain": "What + V + is + X." },
+        { "type": "spot", "s": "What I need it is a long holiday.", "w": 3, "fix": ["(bỏ it)", "this", "that"], "a": 0, "explain": "What I need is a long holiday." },
+        { "type": "sort", "q": "Câu nhấn mạnh dạng nào?", "bins": ["It is … that", "What … is"], "items": [["It was Tom who called.", 0], ["What I want is peace.", 1], ["It is money that matters.", 0], ["What she said was true.", 1], ["It was here that we met.", 0], ["What we need is time.", 1]], "explain": "Hai mẫu câu chẻ: It is … that và What … is." }
+      ],
+      "game": { "title": "Đèn rọi", "how": "Chọn từ mở đầu cho câu nhấn mạnh.", "bins": ["It", "What"], "items": [["___ was Lan who helped me.", 0], ["___ I need is sleep.", 1], ["___ is money that counts.", 0], ["___ she wants is a job.", 1], ["___ was in May that we met.", 0], ["___ worries me is the cost.", 1], ["___ is the teacher who decides.", 0], ["___ matters most is health.", 1], ["___ was the rain that stopped us.", 0], ["___ I love is the beach.", 1], ["___ is here that it happened.", 0], ["___ surprised me was the price.", 1], ["___ was my dad who drove.", 0], ["___ we should do is wait.", 1], ["___ is practice that helps.", 0], ["___ he said was rude.", 1]] }
+    },
+    {
+      "id": "g35",
+      "title": "Đảo ngữ",
+      "en": "Inversion",
+      "level": "C1",
+      "goal": "Dùng đúng đảo ngữ sau Never, Rarely, Not only, Only when và Had + S + V3.",
+      "memo": { "em": "🙃", "title": "Lộn ngược để nhấn mạnh", "text": "Từ phủ định hoặc giới hạn đứng đầu câu (Never, Rarely, Not only, Only when) thì đảo trợ động từ lên trước chủ ngữ như câu hỏi: Never have I seen…" },
+      "visual": { "type": "train", "alt": "Rarely do people walk there", "cars": [{ "t": "Rarely", "r": "M" }, { "t": "do", "r": "V" }, { "t": "people", "r": "S" }, { "t": "walk there", "r": "X" }] },
+      "theory": [
+        { "h": "Never / Rarely / Seldom", "p": "Đưa lên đầu câu rồi đảo: I have never seen → Never have I seen. Hiện tại đơn, quá khứ đơn mượn do/does/did.", "f": "Never + trợ động từ + S + V", "v": { "type": "train", "cars": [{ "t": "Never", "r": "M" }, { "t": "have", "r": "V" }, { "t": "I", "r": "S" }, { "t": "seen such a view", "r": "X" }] } },
+        { "h": "Not only … but also", "p": "Not only đứng đầu thì đảo ở vế đầu: Not only is it cheap, but it is also fast.", "f": "Not only + trợ ĐT + S + V, but S + also + V" },
+        { "h": "Only when / Had + S + V3", "p": "Only when/after + câu, rồi đảo ở vế chính: Only when I left did I understand. Điều kiện loại 3 trang trọng: Had I known = If I had known.", "f": "Only when … + trợ ĐT + S + V · Had + S + V3", "v": { "type": "bins", "bins": [{ "label": "Thường", "em": "🙂", "items": ["If I had known,"] }, { "label": "Đảo", "em": "🙃", "items": ["Had I known,"], "color": "#8a4fd6" }] } }
+      ],
+      "examples": [
+        { "en": "[M:Never] [V:have] [S:I] seen such a beautiful beach.", "vi": "Chưa bao giờ tôi thấy bãi biển nào đẹp như vậy." },
+        { "en": "[M:Not only] [V:is] [S:it] cheap, but it is also healthy.", "vi": "Nó không những rẻ mà còn tốt cho sức khoẻ." },
+        { "en": "[M:Rarely] [V:do] [S:people] walk to work in this city.", "vi": "Ở thành phố này hiếm ai đi bộ đi làm." },
+        { "en": "[V:Had] [S:I] known, I would have come earlier.", "vi": "Nếu biết thì tôi đã đến sớm hơn." }
+      ],
+      "mistakes": [
+        { "wrong": "Never I have seen it.", "right": "Never have I seen it.", "why": "Never đầu câu → đảo have lên trước I." },
+        { "wrong": "Not only it is cheap but also fast.", "right": "Not only is it cheap, but it is also fast.", "why": "Đảo is lên trước it ở vế đầu." },
+        { "wrong": "Rarely people walk there.", "right": "Rarely do people walk there.", "why": "Hiện tại đơn mượn do để đảo." }
+      ],
+      "tip": "Đảo ngữ là điểm cộng ở band 7+, nhưng chỉ dùng một lần mỗi bài và phải đúng tuyệt đối; dùng sai còn tệ hơn không dùng.",
+      "quiz": [
+        { "type": "fill", "q": "Never ___ I seen such a big city. (have)", "a": ["have"], "explain": "Never + have + I + V3." },
+        { "type": "mcq", "q": "Rarely ___ he arrive on time.", "options": ["does", "is", "has", "did not"], "a": 0, "explain": "Hiện tại đơn ngôi he → does." },
+        { "type": "mcq", "q": "Not only ___ fast, but it is also cheap.", "options": ["it is", "is it", "it was", "does it"], "a": 1, "explain": "Đảo: is it." },
+        { "type": "fill", "q": "___ I known, I would have helped. (= If I had known)", "a": ["Had"], "explain": "Had + S + V3." },
+        { "type": "mcq", "q": "Only when she left ___ how much I missed her.", "options": ["I realised", "did I realise", "I did realise", "realised I"], "a": 1, "explain": "Only when … + did + S + V." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["Seldom we go out at night.", "Seldom do we go out at night.", "Seldom go we out at night.", "Seldom we do go out at night."], "a": 1, "explain": "Seldom + do + S + V." },
+        { "type": "fill", "q": "Not only ___ she sing, but she also dances. (trợ động từ)", "a": ["does"], "explain": "Not only does she sing…" },
+        { "type": "order", "words": ["been so tired", "never", "have I"], "a": "never have I been so tired", "explain": "Never + have + I + V3." },
+        { "type": "spot", "s": "Never I have tasted such good coffee.", "w": 1, "fix": ["→ Never have I tasted", "me", "we"], "a": 0, "explain": "Đảo: Never have I tasted…" },
+        { "type": "sort", "q": "Câu đảo ngữ đúng hay sai?", "bins": ["Đúng", "Sai"], "items": [["Never have I seen it.", 0], ["Never I have seen it.", 1], ["Rarely do we meet.", 0], ["Rarely we meet.", 1], ["Had I known, I'd have come.", 0], ["Had I know, I'd have come.", 1]], "explain": "Từ phủ định đầu câu → trợ động từ + S; Had + S + V3." }
+      ],
+      "game": { "title": "Lộn ngược", "how": "Câu đảo ngữ này đúng hay sai?", "bins": ["✓ Đúng", "✗ Sai"], "items": [["Never have I felt so happy.", 0], ["Never I have felt so happy.", 1], ["Rarely does she cook.", 0], ["Rarely she cooks.", 1], ["Not only is it fast, but it is cheap.", 0], ["Not only it is fast, but it is cheap.", 1], ["Seldom do we travel.", 0], ["Seldom we travel.", 1], ["Had I known, I would have called.", 0], ["Had I knew, I would have called.", 1], ["Only then did I understand.", 0], ["Only then I understood.", 1], ["Little did he know the truth.", 0], ["Little he knew the truth.", 1], ["Hardly had we left when it rained.", 0], ["Hardly we had left when it rained.", 1]] }
+    },
+    {
+      "id": "g36",
+      "title": "Mạo từ nâng cao",
+      "en": "Articles with abstract & group nouns",
+      "level": "C1",
+      "goal": "Dùng đúng the + tính từ, danh từ trừu tượng nói chung và nói cụ thể.",
+      "memo": { "em": "🎩", "title": "Mũ THE cho cả nhóm", "text": "the + tính từ chỉ cả nhóm người: the rich, the elderly. Danh từ trừu tượng nói chung không có mạo từ: Education is important. Nói về một cái cụ thể thì đội THE: the education of girls." },
+      "visual": { "type": "bins", "alt": "Nói chung và cụ thể", "bins": [{ "label": "Nói chung", "em": "🌍", "items": ["Education matters.", "Technology helps."] }, { "label": "Cụ thể: THE", "em": "🎩", "items": ["the education of girls", "the technology we use"], "color": "#8a4fd6" }] },
+      "theory": [
+        { "h": "the + tính từ = nhóm người", "p": "the rich, the poor, the young, the elderly, the unemployed. Động từ chia số nhiều: The elderly need care.", "f": "the + adj + V số nhiều", "v": { "type": "train", "cars": [{ "t": "The elderly", "r": "S" }, { "t": "need", "r": "V" }, { "t": "more support", "r": "O" }] } },
+        { "h": "Danh từ trừu tượng nói chung", "p": "Không dùng the khi nói chung: Health is wealth. Crime is rising. Có cụm of… hoặc mệnh đề làm cụ thể thì dùng the: the health of children.", "f": "∅ + N chung · the + N + of…", "v": { "type": "bins", "bins": [{ "label": "Không THE", "em": "∅", "items": ["Crime is rising.", "Pollution kills."] }, { "label": "THE", "em": "🎩", "items": ["the crime rate", "the pollution in Hanoi"], "color": "#8a4fd6" }] } },
+        { "h": "Số nhiều nói chung", "p": "Nói về cả loại: Cars pollute (không: The cars pollute). The + số ít cũng chỉ cả loài trong văn học thuật: The smartphone has changed our lives.", "f": "N số nhiều (chung) · The + N số ít (cả loài)" }
+      ],
+      "examples": [
+        { "en": "[S:The rich] [V:should pay] more tax.", "vi": "Người giàu nên đóng thuế nhiều hơn." },
+        { "en": "[S:Education] [V:is] the key to success.", "vi": "Giáo dục là chìa khoá của thành công." },
+        { "en": "[S:The education of girls] [V:has improved].", "vi": "Việc học của trẻ em gái đã được cải thiện." },
+        { "en": "[S:Computers] [V:have changed] the way we work.", "vi": "Máy tính đã thay đổi cách chúng ta làm việc." }
+      ],
+      "mistakes": [
+        { "wrong": "The education is important for everyone.", "right": "Education is important for everyone.", "why": "Nói chung về giáo dục → không the." },
+        { "wrong": "The elderly needs care.", "right": "The elderly need care.", "why": "the + tính từ chỉ nhóm người → động từ số nhiều." },
+        { "wrong": "The cars are a main cause of pollution.", "right": "Cars are a main cause of pollution.", "why": "Nói chung về cả loại → số nhiều, không the." }
+      ],
+      "tip": "Lỗi mạo từ là lỗi phổ biến nhất của người Việt ở Writing. Soát mọi danh từ trừu tượng (education, technology, crime, health): nói chung thì bỏ the.",
+      "quiz": [
+        { "type": "mcq", "q": "___ is a major problem in cities.", "options": ["The crime", "Crime", "A crime", "Crimes the"], "a": 1, "explain": "Nói chung về tội phạm → không mạo từ." },
+        { "type": "fill", "q": "___ elderly often feel lonely. (mạo từ)", "a": ["The"], "explain": "the + tính từ = nhóm người." },
+        { "type": "mcq", "q": "The unemployed ___ help to find work.", "options": ["needs", "need", "is needing", "has need"], "a": 1, "explain": "Nhóm người → động từ số nhiều." },
+        { "type": "mcq", "q": "___ of women in politics is increasing.", "options": ["Role", "The role", "A role", "Roles"], "a": 1, "explain": "Cụ thể bằng of… → The role." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["The technology makes life easier.", "Technology makes life easier.", "A technology makes life easier.", "Technologies makes life easier."], "a": 1, "explain": "Nói chung → Technology." },
+        { "type": "fill", "q": "Governments should help ___ poor. (mạo từ)", "a": ["the"], "explain": "the poor = người nghèo." },
+        { "type": "mcq", "q": "___ is good for your health.", "options": ["The exercise", "Exercise", "An exercise", "Exercises is"], "a": 1, "explain": "Nói chung → Exercise." },
+        { "type": "order", "words": ["of children", "should be free", "the education"], "a": "the education of children should be free", "explain": "the + N + of… (cụ thể)." },
+        { "type": "spot", "s": "The pollution is a serious problem today.", "w": 0, "fix": ["(bỏ The)", "A", "An"], "a": 0, "explain": "Nói chung → Pollution is…" },
+        { "type": "sort", "q": "Có cần THE không?", "bins": ["Không THE", "Có THE"], "items": [["___ health is important", 0], ["___ health of children", 1], ["___ rich (người giàu)", 1], ["___ technology changes fast", 0], ["___ young (giới trẻ)", 1], ["___ crime is falling", 0]], "explain": "Nói chung: không the. Nhóm người hoặc có of…: the." }
+      ],
+      "game": { "title": "Mũ THE", "how": "Chỗ trống có cần THE không?", "bins": ["∅ không cần", "THE"], "items": [["___ education is vital.", 0], ["___ elderly need care.", 1], ["___ money can't buy love.", 0], ["___ poor need support.", 1], ["___ pollution is rising.", 0], ["___ rich pay more tax.", 1], ["___ health is wealth.", 0], ["___ unemployed need jobs.", 1], ["___ crime is falling.", 0], ["___ young use phones a lot.", 1], ["___ happiness matters.", 0], ["___ history of Vietnam is long.", 1], ["___ cars pollute the air.", 0], ["___ water in this river is dirty.", 1], ["___ love is blind.", 0], ["___ role of parents is key.", 1]] }
+    },
+    {
+      "id": "g37",
+      "title": "Tương lai hoàn thành và tiếp diễn",
+      "en": "Future perfect & continuous",
+      "level": "C1",
+      "goal": "Dự đoán việc sẽ xong trước một mốc tương lai và việc sẽ đang diễn ra lúc đó.",
+      "memo": { "em": "🔭", "title": "Ống nhòm tương lai", "text": "Đứng ở một mốc tương lai nhìn lại: by 2050, will have V3 (đã xong). Nhìn đúng vào lúc đó: will be V-ing (đang diễn ra). Rất hợp để dự đoán trong Task 2 và Speaking Part 3." },
+      "visual": { "type": "timeline", "alt": "Việc xong trước một mốc tương lai", "marks": [{ "kind": "span", "from": "now", "to": "future", "label": "by 2050: will have V3", "c": "#8a4fd6" }] },
+      "theory": [
+        { "h": "Tương lai hoàn thành", "p": "Việc sẽ xong trước một mốc tương lai: by 2030, by the time, by the end of.", "f": "S + will have + V3 (by + mốc)", "v": { "type": "timeline", "marks": [{ "kind": "span", "from": "now", "to": "future", "label": "by 2030: will have V3", "c": "#8a4fd6" }] } },
+        { "h": "Tương lai tiếp diễn", "p": "Việc đang diễn ra tại một lúc trong tương lai: This time next year, I will be studying in Australia.", "f": "S + will be + V-ing", "v": { "type": "timeline", "marks": [{ "kind": "wave", "from": 0.8, "to": 0.8, "label": "will be V-ing", "c": "#2f6fd6" }] } },
+        { "h": "Dự đoán trong bài thi", "p": "Task 2 và Part 3 hay hỏi về tương lai: By 2050, robots will have replaced many jobs. In 20 years, people will be working from home.", "f": "By + mốc, … will have V3 · In + khoảng, … will be V-ing" }
+      ],
+      "examples": [
+        { "en": "By 2030, the city [V:will have built] a new metro.", "vi": "Đến năm 2030, thành phố sẽ xây xong tuyến metro mới." },
+        { "en": "This time tomorrow, I [V:will be flying] to Da Nang.", "vi": "Giờ này ngày mai tôi đang bay ra Đà Nẵng." },
+        { "en": "By the end of the course, you [V:will have learned] 2,000 words.", "vi": "Hết khoá học bạn sẽ học được 2.000 từ." },
+        { "en": "In 20 years, more people [V:will be working] from home.", "vi": "20 năm nữa sẽ có nhiều người làm việc ở nhà hơn." }
+      ],
+      "mistakes": [
+        { "wrong": "By 2050, robots will replace many jobs.", "right": "By 2050, robots will have replaced many jobs.", "why": "by + mốc tương lai → đã xong: will have V3." },
+        { "wrong": "This time next week I will lie on a beach.", "right": "This time next week I will be lying on a beach.", "why": "Đang diễn ra tại một lúc tương lai → will be V-ing." },
+        { "wrong": "By next year I will have finish school.", "right": "By next year I will have finished school.", "why": "will have + V3." }
+      ],
+      "tip": "Speaking Part 3 câu hỏi \"How will X change in the future?\": một câu \"By 2040, … will have …\" và một câu \"… will be …-ing\" là đủ thể hiện ngữ pháp tương lai đa dạng.",
+      "quiz": [
+        { "type": "fill", "q": "By 2030, scientists ___ a cure. (find, tương lai hoàn thành)", "a": ["will have found"], "explain": "will have + V3." },
+        { "type": "mcq", "q": "This time next week, I ___ on the beach.", "options": ["will lie", "will be lying", "will have lain", "lie"], "a": 1, "explain": "Đang diễn ra lúc đó → will be V-ing." },
+        { "type": "mcq", "q": "By the time you arrive, we ___ dinner.", "options": ["will finish", "will have finished", "finished", "are finishing"], "a": 1, "explain": "Xong trước lúc bạn đến." },
+        { "type": "fill", "q": "At 9 p.m. tomorrow, I ___ the final. (watch)", "a": ["will be watching"], "explain": "Đang diễn ra lúc 9 giờ → will be watching." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["By 2040, cars will have become electric.", "By 2040, cars will became electric.", "By 2040, cars will have became electric.", "By 2040, cars have will become electric."], "a": 0, "explain": "will have + V3 (become)." },
+        { "type": "fill", "q": "By next June, I ___ here for ten years. (work, tương lai hoàn thành)", "a": ["will have worked"], "explain": "will have + V3." },
+        { "type": "mcq", "q": "Don't call at 8; I ___ my homework.", "options": ["will do", "will be doing", "will have done", "do"], "a": 1, "explain": "Lúc 8 giờ đang làm → will be doing." },
+        { "type": "order", "words": ["many jobs", "by 2050,", "will have replaced", "robots"], "a": "by 2050, robots will have replaced many jobs", "explain": "By + mốc, S + will have V3." },
+        { "type": "spot", "s": "By 2030, the city will build a new airport.", "w": 5, "fix": ["→ will have built", "builds", "to build"], "a": 0, "explain": "by 2030 → will have built." },
+        { "type": "sort", "q": "Tương lai hoàn thành hay tiếp diễn?", "bins": ["will have V3", "will be V-ing"], "items": [["by 2030 (đã xong)", 0], ["this time tomorrow", 1], ["by the end of the year", 0], ["at 8 p.m. tonight (đang làm)", 1], ["by the time you arrive", 0], ["in 20 years (đang diễn ra)", 1]], "explain": "by + mốc → will have V3; đúng lúc đó → will be V-ing." }
+      ],
+      "game": { "title": "Ống nhòm", "how": "Chọn dạng tương lai đúng.", "bins": ["will have V3", "will be V-ing"], "items": [["By 2050, we ___ (use) up the oil.", 0], ["This time tomorrow, I ___ (fly).", 1], ["By Friday, I ___ (finish) the essay.", 0], ["At 8 tonight, we ___ (eat) dinner.", 1], ["By the time you come, he ___ (leave).", 0], ["Next week, she ___ (travel) in Japan.", 1], ["By 2030, prices ___ (double).", 0], ["In 2040, people ___ (live) longer.", 1], ["By June, I ___ (save) $500.", 0], ["At noon, they ___ (play) football.", 1], ["By then, robots ___ (replace) many jobs.", 0], ["This time next year, I ___ (study) abroad.", 1], ["By 10 p.m., the shop ___ (close).", 0], ["Tomorrow at 9, I ___ (take) my exam.", 1], ["By 2035, the city ___ (grow) a lot.", 0], ["Soon, more people ___ (work) from home.", 1]] }
+    },
+    {
+      "id": "g38",
+      "title": "Từ quy chiếu và thay thế",
+      "en": "Reference & substitution",
+      "level": "C1",
+      "goal": "Tránh lặp từ bằng this/these + N, such, the former/the latter, one/ones, do so, so.",
+      "memo": { "em": "🔁", "title": "Đừng lặp, hãy chỉ lại", "text": "Gặp lại ý cũ thì chỉ lại thay vì lặp: this/these + danh từ, such + danh từ, the former/the latter, do so, one/ones. Bài viết liền mạch hơn (Coherence & Cohesion)." },
+      "visual": { "type": "bins", "alt": "Ba nhóm từ quy chiếu", "bins": [{ "label": "this / these", "em": "👉", "items": ["this problem", "these changes"] }, { "label": "former / latter", "em": "↔️", "items": ["cái trước", "cái sau"], "color": "#2f9e5b" }, { "label": "one / do so", "em": "🔁", "items": ["thay danh từ", "thay động từ"], "color": "#8a4fd6" }] },
+      "theory": [
+        { "h": "this / these + danh từ tóm ý", "p": "Câu trước nói một ý, câu sau mở bằng This + danh từ tóm ý đó: Prices rose. This increase… Rõ hơn dùng This đứng một mình.", "f": "This/These + N tóm ý", "v": { "type": "train", "cars": [{ "t": "This trend", "r": "S" }, { "t": "is", "r": "V" }, { "t": "worrying", "r": "C" }] } },
+        { "h": "the former / the latter", "p": "Nhắc lại hai thứ vừa nêu: the former = cái thứ nhất, the latter = cái thứ hai.", "f": "A and B… The former… The latter…", "v": { "type": "bins", "bins": [{ "label": "the former", "em": "1️⃣", "items": ["cái nêu trước"] }, { "label": "the latter", "em": "2️⃣", "items": ["cái nêu sau"], "color": "#2f9e5b" }] } },
+        { "h": "do so, one, ones, so, such", "p": "do so thay cụm động từ; one/ones thay danh từ đếm được; so thay cả câu sau think/hope; such + N = loại như thế.", "f": "do so · one/ones · I think so · such + N" }
+      ],
+      "examples": [
+        { "en": "Many cities have banned cars. [S:This policy] [V:has reduced] pollution.", "vi": "Nhiều thành phố đã cấm ô tô. Chính sách này đã giảm ô nhiễm." },
+        { "en": "Students can study online or on campus; [S:the former] [V:is] cheaper.", "vi": "Sinh viên có thể học trực tuyến hoặc ở trường; cách thứ nhất rẻ hơn." },
+        { "en": "People should recycle, but few [V:do so].", "vi": "Mọi người nên tái chế, nhưng ít ai làm vậy." },
+        { "en": "I prefer old phones to new [O:ones].", "vi": "Tôi thích điện thoại cũ hơn điện thoại mới." }
+      ],
+      "mistakes": [
+        { "wrong": "I lost my phone so I bought a new phone.", "right": "I lost my phone so I bought a new one.", "why": "Tránh lặp danh từ đếm được bằng one." },
+        { "wrong": "Online and offline courses exist. The last is cheaper.", "right": "Online and offline courses exist. The latter is cheaper.", "why": "Hai thứ: the former / the latter." },
+        { "wrong": "Such problem is serious.", "right": "Such a problem is serious.", "why": "such + a + danh từ số ít." }
+      ],
+      "tip": "Coherence & Cohesion chiếm 25% điểm Writing. Mỗi đoạn nên có 1–2 từ quy chiếu (this issue, such measures, the latter) thay vì lặp lại danh từ.",
+      "quiz": [
+        { "type": "mcq", "q": "I need a pen. Can I borrow ___?", "options": ["it", "one", "ones", "this one it"], "a": 1, "explain": "a pen bất kỳ → one." },
+        { "type": "fill", "q": "Tea and coffee are popular; the ___ has more caffeine. (cái sau)", "a": ["latter"], "explain": "the latter = cái thứ hai." },
+        { "type": "mcq", "q": "Some people recycle, but most fail to ___.", "options": ["do so", "do it so", "so do", "make so"], "a": 0, "explain": "do so thay recycle." },
+        { "type": "mcq", "q": "Prices rose by 20%. ___ affected poor families.", "options": ["This increase", "These increase", "This increases", "That increases it"], "a": 0, "explain": "This + N tóm ý câu trước." },
+        { "type": "fill", "q": "___ a problem needs urgent action. (như thế)", "a": ["Such"], "explain": "Such a problem…" },
+        { "type": "mcq", "q": "These shoes are old; I want new ___.", "options": ["one", "ones", "it", "them ones"], "a": 1, "explain": "Số nhiều → ones." },
+        { "type": "fill", "q": "Cities and villages differ; the ___ are noisier. (cái trước)", "a": ["former"], "explain": "the former = cái thứ nhất (cities)." },
+        { "type": "order", "words": ["is not easy", "to solve", "this problem"], "a": "this problem is not easy to solve", "explain": "This + N làm chủ ngữ." },
+        { "type": "spot", "s": "I lost my umbrella, so I bought a new umbrella.", "w": 9, "fix": ["one.", "ones.", "it."], "a": 0, "explain": "Tránh lặp: a new one." },
+        { "type": "sort", "q": "Từ này thay cho gì?", "bins": ["Thay danh từ", "Thay động từ / cả ý"], "items": [["one", 0], ["do so", 1], ["ones", 0], ["this (đứng đầu câu)", 1], ["the latter", 0], ["so (I think so)", 1]], "explain": "one, ones, the latter thay danh từ; do so, so, this thay hành động hoặc cả ý." }
+      ],
+      "game": { "title": "Chỉ lại", "how": "Chọn từ thay thế đúng.", "bins": ["one", "ones", "so"], "items": [["I lost my pen, so I bought a new ___.", 0], ["These cups are dirty; use the clean ___.", 1], ["Will it rain? I think ___.", 2], ["This bag is old; I need a new ___.", 0], ["I prefer the red shoes to the blue ___.", 1], ["Is she coming? I hope ___.", 2], ["Which phone? The cheap ___.", 0], ["Old houses are nicer than new ___.", 1], ["Did he pass? I believe ___.", 2], ["I want a coffee. Do you want ___?", 0], ["Big cities are busier than small ___.", 1], ["Is it true? I suppose ___.", 2], ["That laptop is better than this ___.", 0], ["The new rules are stricter than the old ___.", 1], ["Can we win? I hope ___.", 2], ["My car broke, so I rented ___.", 0]] }
+    }
+  ]
+}

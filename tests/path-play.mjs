@@ -77,7 +77,7 @@ try {
   // 3. Đã học đủ 40 thẻ mới hôm nay + đã làm bài đầu vào → Bước tiếp theo dẫn tới bài ngữ pháp
   await db(`async (m) => { const cs = await m.all('cards'); await m.putMany('cards', cs.map((x) => ({ ...x, seen: true, due: Date.now() + 5 * 864e5, interval: 5 }))); await m.setMeta('placement', { date: '2026-12-01', bands: {}, overall: 3, focus: [] }); const u = await import('./js/utils.js'); await m.setMeta('newToday', { date: u.dstr(), count: 40 }); return 1; }`);
   await load(); await tab('Hôm nay');
-  const nx = await until(`document.querySelector('[data-next]')?.innerText`);
+  const nx = await until(`document.querySelector('#view:not([inert]) [data-next]')?.innerText`);
   check(/Ngữ pháp:/.test(nx || ''), 'Bước tiếp theo là bài ngữ pháp của lộ trình', (nx || '').replace(/\n/g, ' · '));
   await shot('buoc-tiep-theo');
   await click('[data-next] button'); check(!!(await until(`!!document.querySelector('.gc-slide')`)), 'Mở đúng bài ngữ pháp');

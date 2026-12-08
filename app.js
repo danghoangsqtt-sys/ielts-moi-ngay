@@ -56,7 +56,11 @@ async function render() {
   $('.top').classList.toggle('sub', sub);
   $('#pagehead').innerHTML = sub ? '' : `<div class="page-head"><div class="page-icon">${PAGE_ICON[state.tab]}</div><h1>${TITLES[state.tab]}</h1>${PAGE_SUB[state.tab] ? `<div class="sub">${PAGE_SUB[state.tab]}</div>` : ''}</div>`;
   const view = { today: viewToday, review: viewReview, games: viewGames, practice: viewPractice, library: viewLibrary, more: viewMore }[state.tab];
-  await view($('#view'));
+  // Mỗi lần vẽ dùng khung mới: lần vẽ cũ còn chạy dở (vd. Hôm nay đang tải) chỉ ghi vào khung đã bỏ, không đè trang mới.
+  // Nội dung cũ giữ tạm cho đỡ nháy nhưng không bấm được (nút trong đó chưa gắn việc); trang mới ghi vào là bấm lại được.
+  const old = $('#view'); const el = old.cloneNode(false); el.innerHTML = old.innerHTML; el.inert = true; old.replaceWith(el);
+  const mo = new MutationObserver(() => { el.inert = false; mo.disconnect(); }); mo.observe(el, { childList: true });
+  await view(el); el.inert = false; mo.disconnect();
   updateBadge();
 }
 

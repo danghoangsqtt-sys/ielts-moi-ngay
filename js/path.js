@@ -16,7 +16,7 @@ export async function curIndex() { if (!IDX) { const r = await fetch('./data/cur
 export async function curTopic(t) { if (!TOPICS[t.id]) { const r = await fetch(t.file); if (!r.ok) throw new Error(r.status); TOPICS[t.id] = await r.json(); } return TOPICS[t.id]; }
 export const lessonName = (t, lv) => `${t.en} · ${lv}`;
 const suggest = (idx, tier) => Object.keys(idx.levels).find((k) => (tier || 0) <= idx.levels[k].ranks[1]) || 'C1';
-const GRAM_SPLIT = { A2: [0, 10], B1: [10, 20] }; // bài ngữ pháp theo trình độ; trình độ bị bỏ qua thì dồn sang trình độ bắt đầu
+const GRAM_SPLIT = { A2: [0, 10], B1: [10, 20], B2: [20, 32], C1: [32, 38] }; // bài ngữ pháp theo trình độ (chương 1–3: A2–B1, 4–5: B2, 6: C1); trình độ bị bỏ qua thì dồn sang trình độ bắt đầu
 
 // Trình độ bắt đầu: người học chọn, hoặc theo bậc hiện tại. Chỉ lưu cố định sau bài kiểm tra đầu vào,
 // để bậc tăng dần về sau không làm lộ trình nhảy cóc bỏ qua chủ đề.

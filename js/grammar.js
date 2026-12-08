@@ -1,4 +1,4 @@
-// Khoá Ngữ pháp nền tảng: 20 bài tự soạn (data/grammar/ch1–3.json), học theo thứ tự.
+// Khoá Ngữ pháp nền tảng: 38 bài tự soạn (data/grammar/ch1–6.json, A1 → C1), học theo thứ tự.
 // Bài học là các thẻ trượt ngắn: hình ghi nhớ + mẹo nhớ, lý thuyết có hình, ví dụ tô màu, lỗi hay gặp (chạm để lật).
 // Luyện tập 8–10 câu: trắc nghiệm, điền từ, xếp câu, tìm lỗi sai, phân loại. Đúng từ 75% thì qua bài, mở bài sau.
 // Game "phân loại thần tốc" kèm mỗi bài có trường game.
@@ -8,7 +8,7 @@ import { esc, shuffle, norm, dstr, toast, spk } from './utils.js';
 import { getMeta, updateMeta } from './db.js';
 import { artSVG, roleText } from './grammar-art.js';
 
-export const GC_FILES = ['./data/grammar/ch1.json', './data/grammar/ch2.json', './data/grammar/ch3.json'];
+export const GC_FILES = [1, 2, 3, 4, 5, 6].map((n) => `./data/grammar/ch${n}.json`);
 const GC_EXP = 2; // EXP Ngữ pháp mỗi câu luyện đúng (lượt đầu trong ngày)
 const GAME_EXP_MAX = 8; // trần EXP mỗi lượt game đầu trong ngày
 export const passOf = (n) => Math.ceil(n * 0.75);

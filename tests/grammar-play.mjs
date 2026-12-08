@@ -1,5 +1,5 @@
 // Chạy thử khoá Ngữ pháp nền tảng trong Chrome headless như người học thật:
-// mở lần lượt cả 20 bài, lướt hết các thẻ, làm toàn bộ câu luyện (trả lời đúng, riêng bài 1 cố ý sai 1 câu), chơi game, kiểm tra mở bài và lỗi JS.
+// mở lần lượt cả 38 bài, lướt hết các thẻ, làm toàn bộ câu luyện (trả lời đúng, riêng bài 1 cố ý sai 1 câu), chơi game, kiểm tra mở bài và lỗi JS.
 // Chạy: python -m http.server 8080 --bind 127.0.0.1, rồi node tests/grammar-play.mjs [--url ...] [--shots thư_mục]
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -62,10 +62,10 @@ try {
   await until(`document.querySelectorAll('nav button').length >= 5`); await sleep(1200);
   await c.eval(`[...document.querySelectorAll('nav button')].find((b) => b.textContent.includes('Kho bài')).click()`);
   await until(`!!document.querySelector('#gram')`); await click('#gram');
-  check(!!(await until(`document.querySelectorAll('[data-l]').length === 20`)), 'Danh sách 20 bài');
+  check(!!(await until(`document.querySelectorAll('[data-l]').length === 38`)), 'Danh sách 38 bài');
   await shot('danh-sach');
-  const data = { lessons: (await c.eval(`Promise.all(['ch1','ch2','ch3'].map((f) => fetch('./data/grammar/' + f + '.json').then((r) => r.json())))`)).flatMap((ch) => ch.lessons) };
-  const SHOT_L = new Set(['g01', 'g02', 'g04', 'g09', 'g14', 'g16', 'g19']); const snap = (L, name) => (SHOT_L.has(L.id) ? shot(name) : null);
+  const data = { lessons: (await c.eval(`Promise.all(['ch1','ch2','ch3','ch4','ch5','ch6'].map((f) => fetch('./data/grammar/' + f + '.json').then((r) => r.json())))`)).flatMap((ch) => ch.lessons) };
+  const SHOT_L = new Set(['g01', 'g02', 'g04', 'g09', 'g14', 'g16', 'g19', 'g21', 'g27', 'g35', 'g37']); const snap = (L, name) => (SHOT_L.has(L.id) ? shot(name) : null);
 
   for (const [li, L] of data.lessons.entries()) {
     await c.eval(`document.querySelector('[data-l="${L.id}"]').click()`);
@@ -110,10 +110,10 @@ try {
     check(/điểm/.test(gEnd || '') && /Đúng (\d+)\/\1/.test(gEnd || ''), `${L.id}: game chơi hết, đúng tất cả`, (gEnd || '').split('\n').slice(1, 3).join(' · '));
     if (li === 0) await shot(`${L.id}-game-ket-qua`);
     await c.eval(`(async () => { const m = await import('./js/db.js'); return 1; })()`);
-    await c.eval(`document.querySelector('#backBtn').click()`); await until(`document.querySelectorAll('[data-l]').length === 20`);
+    await c.eval(`document.querySelector('#backBtn').click()`); await until(`document.querySelectorAll('[data-l]').length === 38`);
   }
   const gs = await c.eval(`import('./js/db.js').then((m) => m.getMeta('gcourse', {}))`);
-  check(Object.keys(gs.done || {}).length === 20 && Object.keys(gs.games || {}).length === 20, 'Lưu tiến độ và điểm game', JSON.stringify(gs.games));
+  check(Object.keys(gs.done || {}).length === 38 && Object.keys(gs.games || {}).length === 38, 'Lưu tiến độ và điểm game', JSON.stringify(gs.games));
   check(errors.length === 0, 'Không có lỗi JavaScript', errors.slice(0, 3).join(' | '));
 } catch (e) { check(false, 'Chạy thử bị dừng', e.message); }
 finally { try { ws?.close(); } catch { } chrome.kill(); }

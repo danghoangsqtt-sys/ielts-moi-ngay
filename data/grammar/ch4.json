@@ -1,0 +1,239 @@
+{
+  "chapter": 4,
+  "title": "Câu phức cho Nói và Viết",
+  "lessons": [
+    {
+      "id": "g21",
+      "title": "Quá khứ tiếp diễn và quá khứ hoàn thành",
+      "en": "Past continuous & past perfect",
+      "level": "B1",
+      "goal": "Kể chuyện quá khứ có bối cảnh, việc chen ngang và việc xảy ra trước.",
+      "memo": { "em": "🎞️", "title": "Hai lớp phim quá khứ", "text": "Quá khứ tiếp diễn (was/were + V-ing) là cảnh nền đang chạy; quá khứ đơn là việc chen ngang. Quá khứ hoàn thành (had + V3) là việc xảy ra TRƯỚC một việc quá khứ khác." },
+      "visual": { "type": "timeline", "alt": "Việc xảy ra trước và cảnh nền trong quá khứ", "marks": [{ "kind": "dot", "at": 0.05, "label": "had left", "c": "#8a4fd6" }, { "kind": "wave", "from": 0.33, "to": 0.33, "label": "was raining", "c": "#2f6fd6" }] },
+      "theory": [
+        { "h": "Quá khứ tiếp diễn: cảnh nền", "p": "Việc đang diễn ra tại một lúc trong quá khứ, thường bị một việc ngắn (quá khứ đơn) chen vào. Dùng while trước việc dài, when trước việc ngắn.", "f": "S + was/were + V-ing · while + việc dài, when + việc ngắn", "v": { "type": "train", "cars": [{ "t": "I", "r": "S" }, { "t": "was cooking", "r": "V" }, { "t": "when the phone rang", "r": "X" }] } },
+        { "h": "Quá khứ hoàn thành: việc trước", "p": "Hai việc trong quá khứ: việc xảy ra trước dùng had + V3. Hay gặp với by the time, before, after, already.", "f": "S + had + V3", "v": { "type": "timeline", "marks": [{ "kind": "dot", "at": 0.08, "label": "had left", "c": "#8a4fd6" }, { "kind": "dot", "at": 0.36, "label": "arrived", "c": "#d6453d" }] } },
+        { "h": "Kể chuyện trong Speaking Part 2", "p": "Quá khứ đơn cho chuỗi việc chính, quá khứ tiếp diễn cho bối cảnh, quá khứ hoàn thành để lùi về trước.", "f": "It was raining… I had never seen… so I decided…", "v": { "type": "bins", "bins": [{ "label": "Bối cảnh", "em": "🌧️", "items": ["was/were V-ing"] }, { "label": "Việc chính", "em": "🎬", "items": ["V2"], "color": "#d6453d" }, { "label": "Lùi về trước", "em": "⏪", "items": ["had V3"], "color": "#8a4fd6" }] } }
+      ],
+      "examples": [
+        { "en": "[S:I] [V:was walking] home when it [V:started] to rain.", "vi": "Tôi đang đi bộ về nhà thì trời bắt đầu mưa." },
+        { "en": "While she [V:was studying], her brother [V:was playing] games.", "vi": "Trong lúc cô ấy học, em trai cô ấy chơi game." },
+        { "en": "By the time we [V:arrived], the film [V:had started].", "vi": "Lúc chúng tôi tới thì phim đã bắt đầu." },
+        { "en": "I [V:had never seen] snow before I [V:went] to Sapa.", "vi": "Trước khi đi Sapa tôi chưa từng thấy tuyết." }
+      ],
+      "mistakes": [
+        { "wrong": "When I arrived, they already left.", "right": "When I arrived, they had already left.", "why": "Việc rời đi xảy ra trước khi tôi đến → had left." },
+        { "wrong": "While I walked home, it was starting to rain.", "right": "While I was walking home, it started to rain.", "why": "Việc dài làm nền dùng was V-ing; việc ngắn chen vào dùng V2." },
+        { "wrong": "I was knowing the answer.", "right": "I knew the answer.", "why": "know là động từ trạng thái, không dùng -ing." }
+      ],
+      "tip": "Speaking Part 2: mở bằng bối cảnh (\"It was raining and I was waiting for a bus…\") rồi kể việc chính bằng quá khứ đơn. Thêm 1–2 câu had + V3 để thể hiện ngữ pháp đa dạng.",
+      "quiz": [
+        { "type": "fill", "q": "I ___ TV when the lights went out. (watch)", "a": ["was watching"], "explain": "Việc đang diễn ra bị chen ngang → was watching." },
+        { "type": "mcq", "q": "By the time the police arrived, the thief ___.", "options": ["escaped", "had escaped", "was escaping", "has escaped"], "a": 1, "explain": "Bỏ trốn trước khi cảnh sát đến → had escaped." },
+        { "type": "fill", "q": "They ___ football while it was snowing. (play)", "a": ["were playing"], "explain": "while + hai việc cùng đang diễn ra." },
+        { "type": "mcq", "q": "She ___ the book before she saw the film.", "options": ["has read", "had read", "was reading", "reads"], "a": 1, "explain": "Đọc sách xảy ra trước khi xem phim." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["When I called, she was having a shower.", "When I was calling, she had a shower.", "When I called, she has a shower.", "When I had called, she was have a shower."], "a": 0, "explain": "Việc ngắn (called) chen vào việc đang diễn ra (was having)." },
+        { "type": "fill", "q": "Before 2019, I ___ on a plane. (never / fly)", "a": ["had never flown"], "explain": "Trải nghiệm tính tới một mốc quá khứ → had never flown." },
+        { "type": "mcq", "q": "What ___ you ___ at 8 p.m. last night?", "options": ["did / do", "were / doing", "had / done", "are / doing"], "a": 1, "explain": "Hỏi việc đang diễn ra tại một lúc trong quá khứ." },
+        { "type": "order", "words": ["when we", "the train", "arrived", "had already left"], "a": "the train had already left when we arrived", "explain": "Việc trước: had left; việc sau: arrived." },
+        { "type": "spot", "s": "When I arrived, everyone already went home.", "w": 5, "fix": ["had gone", "goes", "was going"], "a": 0, "explain": "Mọi người về trước khi tôi đến → had already gone." },
+        { "type": "sort", "q": "Dùng was/were V-ing hay had V3?", "bins": ["was/were V-ing", "had V3"], "items": [["Bối cảnh đang diễn ra", 0], ["Việc xảy ra trước một việc quá khứ khác", 1], ["while + việc dài", 0], ["by the time + quá khứ", 1], ["Lúc 8 giờ tối qua, đang làm gì", 0], ["Trải nghiệm tính tới một mốc quá khứ", 1]], "explain": "Nền đang chạy → was V-ing; lùi về trước → had V3." }
+      ],
+      "game": { "title": "Nền hay lùi về trước?", "how": "Chọn dạng đúng cho động từ trong ngoặc.", "bins": ["was/were V-ing", "had V3"], "items": [["I ___ (sleep) when the phone rang.", 0], ["The film ___ (start) before we arrived.", 1], ["She ___ (cook) when I got home.", 0], ["He realised he ___ (lose) his keys.", 1], ["It ___ (rain) all morning.", 0], ["We ___ (finish) dinner by 8 p.m.", 1], ["While they ___ (talk), the bus came.", 0], ["I ___ (never / see) the sea before that trip.", 1], ["What ___ you ___ (do) at 9 last night?", 0], ["After she ___ (leave), I cried.", 1], ["The kids ___ (play) outside at 5 p.m.", 0], ["The shop ___ (close) when I got there.", 1], ["I ___ (walk) home when I saw her.", 0], ["They ___ (already / eat) when we called.", 1], ["Everyone ___ (dance) when the music stopped.", 0], ["By 2010, prices ___ (double).", 1]] }
+    },
+    {
+      "id": "g22",
+      "title": "Câu tường thuật",
+      "en": "Reported speech",
+      "level": "B1",
+      "goal": "Kể lại lời người khác: lùi thì, dùng say/tell, câu hỏi và mệnh lệnh tường thuật.",
+      "memo": { "em": "📣", "title": "Lùi một bước", "text": "Kể lại lời người khác thì động từ lùi một thì: am → was, will → would, can → could, have done → had done. Đổi luôn người và thời gian: I → he/she, tomorrow → the next day." },
+      "visual": { "type": "bins", "alt": "Lời nói trực tiếp và khi kể lại", "bins": [{ "label": "Lời nói", "em": "🗣️", "items": ["am / is", "will", "can", "have done"] }, { "label": "Kể lại", "em": "📣", "items": ["was", "would", "could", "had done"], "color": "#8a4fd6" }] },
+      "theory": [
+        { "h": "Lùi thì", "p": "Khi động từ tường thuật ở quá khứ (said, told), động từ trong lời kể lùi một thì. Sự thật luôn đúng có thể giữ nguyên.", "f": "\"I am tired.\" → She said (that) she was tired.", "v": { "type": "train", "cars": [{ "t": "She", "r": "S" }, { "t": "said", "r": "V" }, { "t": "that she was tired", "r": "X" }] } },
+        { "h": "say và tell", "p": "say không có người nghe ngay sau; tell luôn có người nghe: tell me, tell him. Đổi I/you, here, today, tomorrow cho phù hợp.", "f": "said (that)… · told + người + (that)…", "v": { "type": "bins", "bins": [{ "label": "say", "em": "💬", "items": ["said that…", "said to me…"] }, { "label": "tell", "em": "👂", "items": ["told me that…", "told him to…"], "color": "#2f9e5b" }] } },
+        { "h": "Câu hỏi và mệnh lệnh", "p": "Câu hỏi tường thuật dùng trật tự câu kể, không đảo, không dấu hỏi: asked where I lived. Câu Yes/No dùng if/whether. Mệnh lệnh: told/asked + người + (not) to V.", "f": "asked + wh-/if + S + V · told sb (not) to V", "v": { "type": "train", "cars": [{ "t": "He", "r": "S" }, { "t": "asked", "r": "V" }, { "t": "me", "r": "O" }, { "t": "where I lived", "r": "X" }] } }
+      ],
+      "examples": [
+        { "en": "\"I'm busy.\" → He said he [V:was] busy.", "vi": "\"Tôi bận.\" → Anh ấy nói anh ấy bận." },
+        { "en": "\"We will help you.\" → They told me they [V:would] help me.", "vi": "\"Chúng tôi sẽ giúp bạn.\" → Họ bảo tôi họ sẽ giúp tôi." },
+        { "en": "\"Where do you live?\" → She asked me where I [V:lived].", "vi": "\"Bạn sống ở đâu?\" → Cô ấy hỏi tôi sống ở đâu." },
+        { "en": "\"Don't be late.\" → The teacher told us [V:not to be] late.", "vi": "\"Đừng đến muộn.\" → Cô giáo dặn chúng tôi đừng đến muộn." }
+      ],
+      "mistakes": [
+        { "wrong": "She said me that she was tired.", "right": "She told me that she was tired.", "why": "say không có người nghe ngay sau; dùng tell me." },
+        { "wrong": "He asked me where did I live.", "right": "He asked me where I lived.", "why": "Câu hỏi tường thuật không đảo trợ động từ." },
+        { "wrong": "She said she will come.", "right": "She said she would come.", "why": "said ở quá khứ → will lùi thành would." }
+      ],
+      "tip": "Speaking Part 3 hay cần dẫn ý người khác: \"Experts have said that…\", \"My teacher once told me that…\". Đây là cách tự nhiên để thêm câu phức.",
+      "quiz": [
+        { "type": "fill", "q": "\"I am hungry.\" → She said she ___ hungry.", "a": ["was"], "explain": "am lùi thành was." },
+        { "type": "mcq", "q": "\"I will call you.\" → He said he ___ me.", "options": ["will call", "would call", "calls", "called"], "a": 1, "explain": "will lùi thành would." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["She said me the truth.", "She told me the truth.", "She told the truth to me that.", "She said to me the truth that."], "a": 1, "explain": "tell + người nghe." },
+        { "type": "fill", "q": "\"Can you swim?\" → He asked me ___ I could swim.", "a": ["if", "whether"], "explain": "Câu hỏi Yes/No tường thuật dùng if/whether." },
+        { "type": "mcq", "q": "\"Where is the station?\" → She asked where the station ___.", "options": ["is it", "was", "is", "did be"], "a": 1, "explain": "Trật tự câu kể, lùi thì: where the station was." },
+        { "type": "fill", "q": "\"Don't touch it.\" → Mum told me ___ touch it.", "a": ["not to"], "explain": "Mệnh lệnh phủ định: told sb not to V." },
+        { "type": "mcq", "q": "\"I have finished.\" → She said she ___.", "options": ["has finished", "had finished", "finished it has", "have finished"], "a": 1, "explain": "have done lùi thành had done." },
+        { "type": "order", "words": ["how old", "he", "I was", "asked me"], "a": "he asked me how old I was", "explain": "Trật tự câu kể: how old + I + was." },
+        { "type": "spot", "s": "He asked me where did I live.", "w": 4, "fix": ["(bỏ did): where I lived", "does", "do"], "a": 0, "explain": "Câu hỏi tường thuật không đảo: where I lived." },
+        { "type": "sort", "q": "Dùng say hay tell?", "bins": ["say", "tell"], "items": [["She ___ that she was tired.", 0], ["She ___ me that she was tired.", 1], ["He ___ us to sit down.", 1], ["They ___ it was too late.", 0], ["Can you ___ me the time?", 1], ["What did he ___ to you?", 0]], "explain": "tell luôn có người nghe ngay sau; say thì không (hoặc say to + người)." }
+      ],
+      "game": { "title": "Lùi một bước", "how": "Câu này khi kể lại (She said…) đổi động từ thành gì?", "bins": ["was/were", "would", "could", "had V3"], "items": [["\"I am tired.\"", 0], ["\"I will help.\"", 1], ["\"I can drive.\"", 2], ["\"I have eaten.\"", 3], ["\"We are late.\"", 0], ["\"It will rain.\"", 1], ["\"She can sing.\"", 2], ["\"I lost my phone.\"", 3], ["\"They are here.\"", 0], ["\"I'll be there.\"", 1], ["\"We can't come.\"", 2], ["\"He has left.\"", 3], ["\"The room is cold.\"", 0], ["\"Prices will rise.\"", 1], ["\"I can help you.\"", 2], ["\"I saw the film.\"", 3]] }
+    },
+    {
+      "id": "g23",
+      "title": "Điều kiện loại 3, hỗn hợp và câu ước",
+      "en": "Third & mixed conditionals, wish",
+      "level": "B2",
+      "goal": "Nói về điều đã không xảy ra trong quá khứ, hệ quả tới bây giờ và điều ước.",
+      "memo": { "em": "⏪", "title": "Cỗ máy quay ngược", "text": "Loại 3 nói về quá khứ đã không xảy ra: If + had V3, would have V3. Ước trái hiện tại: wish + V2. Ước trái quá khứ: wish + had V3. Luôn lùi một thì so với thực tế." },
+      "visual": { "type": "bins", "alt": "Loại 2, loại 3 và hỗn hợp", "bins": [{ "label": "Loại 2", "em": "💭", "items": ["hiện tại", "If + V2,", "would V"] }, { "label": "Loại 3", "em": "⏪", "items": ["quá khứ", "If + had V3,", "would have V3"], "color": "#8a4fd6" }, { "label": "Hỗn hợp", "em": "🔀", "items": ["quá khứ → nay", "If + had V3,", "would V"], "color": "#2f9e5b" }] },
+      "theory": [
+        { "h": "Loại 3: hối tiếc quá khứ", "p": "Tưởng tượng một quá khứ khác sự thật. Sự thật: I didn't study, so I failed. → If I had studied, I would have passed.", "f": "If + had V3, S + would have V3", "v": { "type": "train", "cars": [{ "t": "If I had studied,", "r": "X" }, { "t": "I", "r": "S" }, { "t": "would have passed", "r": "V" }] } },
+        { "h": "Hỗn hợp: quá khứ → bây giờ", "p": "Nguyên nhân ở quá khứ, kết quả ở hiện tại: If I had taken that job, I would be rich now.", "f": "If + had V3, S + would V (now)", "v": { "type": "timeline", "marks": [{ "kind": "dot", "at": 0.12, "label": "had taken", "c": "#8a4fd6" }, { "kind": "dot", "at": "now", "label": "would be", "c": "#2f6fd6" }] } },
+        { "h": "wish và if only", "p": "Ước trái hiện tại: wish + V2 (were dùng được cho mọi ngôi). Ước trái quá khứ: wish + had V3. If only mạnh hơn wish.", "f": "I wish I knew · I wish I had known", "v": { "type": "bins", "bins": [{ "label": "Hiện tại", "em": "🙏", "items": ["I wish I knew.", "I wish I were taller."] }, { "label": "Quá khứ", "em": "😔", "items": ["I wish I had known.", "If only I had gone."], "color": "#8a4fd6" }] } }
+      ],
+      "examples": [
+        { "en": "If I [V:had left] earlier, I [V:would have caught] the bus.", "vi": "Nếu tôi đi sớm hơn thì đã kịp xe buýt." },
+        { "en": "If she [V:hadn't helped] me, I [V:wouldn't be] here now.", "vi": "Nếu cô ấy không giúp tôi thì giờ tôi đã không ở đây." },
+        { "en": "I wish I [V:spoke] French.", "vi": "Ước gì tôi nói được tiếng Pháp." },
+        { "en": "I wish I [V:had studied] harder at school.", "vi": "Ước gì hồi đi học tôi chăm hơn." }
+      ],
+      "mistakes": [
+        { "wrong": "If I would have known, I would have told you.", "right": "If I had known, I would have told you.", "why": "Vế If không dùng would." },
+        { "wrong": "I wish I have more time.", "right": "I wish I had more time.", "why": "Ước trái hiện tại: wish + V2." },
+        { "wrong": "If I had studied, I would pass the exam last year.", "right": "If I had studied, I would have passed the exam last year.", "why": "Kết quả ở quá khứ → would have V3." }
+      ],
+      "tip": "Speaking Part 3 khi nói về điều tiếc nuối hoặc \"What would have happened if…?\": một câu loại 3 đúng là điểm cộng rõ cho tiêu chí Grammatical Range.",
+      "quiz": [
+        { "type": "fill", "q": "If I ___ the alarm, I wouldn't have been late. (hear)", "a": ["had heard"], "explain": "Vế If loại 3: had + V3." },
+        { "type": "mcq", "q": "If she had trained harder, she ___ the race.", "options": ["would win", "would have won", "had won", "will win"], "a": 1, "explain": "Kết quả trong quá khứ: would have V3." },
+        { "type": "fill", "q": "I wish I ___ taller. (be)", "a": ["were", "was"], "explain": "Ước trái hiện tại: were (văn nói dùng was cũng được)." },
+        { "type": "mcq", "q": "If I hadn't missed the flight, I ___ in Paris now.", "options": ["would be", "would have been", "am", "will be"], "a": 0, "explain": "Hỗn hợp: kết quả ở hiện tại (now) → would be." },
+        { "type": "mcq", "q": "\"I didn't know her number.\" → I wish I ___ her number.", "options": ["knew", "had known", "know", "would know"], "a": 1, "explain": "Ước trái quá khứ: wish + had V3." },
+        { "type": "fill", "q": "If they ___ the map, they wouldn't have got lost. (check)", "a": ["had checked"], "explain": "Loại 3: If + had V3." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["If I would have time, I would help.", "If I had had time, I would have helped.", "If I had time, I would have help.", "If I have had time, I helped."], "a": 1, "explain": "had had (vế If) + would have helped." },
+        { "type": "order", "words": ["called you", "if I had known,", "I would have"], "a": "if I had known, I would have called you", "explain": "If + had V3, would have V3." },
+        { "type": "spot", "s": "If I would have studied, I would have passed.", "w": 2, "fix": ["(bỏ would have): If I had studied", "will", "should"], "a": 0, "explain": "Vế If không có would: If I had studied." },
+        { "type": "sort", "q": "Loại 2 hay loại 3?", "bins": ["Loại 2 (hiện tại)", "Loại 3 (quá khứ)"], "items": [["If I were rich, I would travel.", 0], ["If I had seen him, I would have said hi.", 1], ["If she knew, she would tell us.", 0], ["If we had left early, we would have arrived.", 1], ["If I had a car, I would drive.", 0], ["If it hadn't rained, we would have played.", 1]], "explain": "Loại 2: V2 / would V. Loại 3: had V3 / would have V3." }
+      ],
+      "game": { "title": "Quay ngược thời gian", "how": "Câu này tưởng tượng về hiện tại hay về quá khứ?", "bins": ["Hiện tại", "Quá khứ"], "items": [["If I had wings, I would fly.", 0], ["If I had known, I would have come.", 1], ["I wish I lived near the sea.", 0], ["I wish I had saved more money.", 1], ["If she were here, she would help.", 0], ["If we had booked, we would have got seats.", 1], ["I wish I could sing.", 0], ["If only I had listened to you.", 1], ["If I spoke Chinese, I would work in Shanghai.", 0], ["If he hadn't overslept, he wouldn't have missed it.", 1], ["I wish it weren't so hot.", 0], ["I wish I hadn't said that.", 1], ["If cars were cheaper, more people would buy them.", 0], ["If they had invested, they would have profited.", 1], ["If I were you, I would rest.", 0], ["She wishes she had studied law.", 1]] }
+    },
+    {
+      "id": "g24",
+      "title": "Mệnh đề danh từ",
+      "en": "Noun clauses",
+      "level": "B2",
+      "goal": "Gói cả một câu vào vị trí danh từ với that, what, whether, wh-; giữ trật tự câu kể.",
+      "memo": { "em": "📦", "title": "Cả câu trong một chiếc hộp", "text": "Mệnh đề danh từ là một câu nhỏ đóng vai danh từ: What he said, whether it works, that money matters. Trong hộp giữ trật tự câu kể S + V, không đảo." },
+      "visual": { "type": "train", "alt": "What he said was true", "cars": [{ "t": "What he said", "r": "S" }, { "t": "was", "r": "V" }, { "t": "true", "r": "C" }] },
+      "theory": [
+        { "h": "that + câu", "p": "Đứng sau think, believe, say, know hoặc đi với It: It is clear that… Trong văn nói có thể bỏ that.", "f": "S + think/believe + (that) + S + V · It is clear that…", "v": { "type": "train", "cars": [{ "t": "Many people", "r": "S" }, { "t": "believe", "r": "V" }, { "t": "that money brings happiness", "r": "O" }] } },
+        { "h": "what, why, where… + S + V", "p": "Câu hỏi nằm trong câu khác thì không đảo: I don't know where he lives (không: where does he live).", "f": "wh- + S + V", "v": { "type": "bins", "bins": [{ "label": "Sai", "em": "✗", "items": ["where does he live"], "color": "#d6453d" }, { "label": "Đúng", "em": "✓", "items": ["where he lives"], "color": "#2f9e5b" }] } },
+        { "h": "whether / if: có hay không", "p": "Dùng whether/if cho câu Yes/No nằm trong câu. Đứng đầu câu hoặc sau giới từ thì chỉ dùng whether.", "f": "whether + S + V (or not)", "v": { "type": "train", "cars": [{ "t": "Whether it works", "r": "S" }, { "t": "depends on", "r": "V" }, { "t": "the cost", "r": "O" }] } }
+      ],
+      "examples": [
+        { "en": "[S:What surprised me] [V:was] the price.", "vi": "Điều làm tôi ngạc nhiên là giá cả." },
+        { "en": "I don't know [O:why she left].", "vi": "Tôi không biết vì sao cô ấy đi." },
+        { "en": "[S:It] [V:is clear] that technology affects our lives.", "vi": "Rõ ràng công nghệ ảnh hưởng tới cuộc sống của chúng ta." },
+        { "en": "The question is [C:whether people will accept it].", "vi": "Vấn đề là liệu mọi người có chấp nhận nó không." }
+      ],
+      "mistakes": [
+        { "wrong": "I don't know where does he live.", "right": "I don't know where he lives.", "why": "Câu hỏi nằm trong câu khác thì không đảo." },
+        { "wrong": "What he said it was true.", "right": "What he said was true.", "why": "\"What he said\" đã là chủ ngữ, không thêm it." },
+        { "wrong": "If it works depends on the cost.", "right": "Whether it works depends on the cost.", "why": "Đầu câu chỉ dùng whether." }
+      ],
+      "tip": "Writing Task 2: mở ý bằng mệnh đề danh từ cho câu đa dạng: \"What many people do not realise is that…\", \"Whether this policy works depends on…\".",
+      "quiz": [
+        { "type": "fill", "q": "I don't know where she ___. (live)", "a": ["lives"], "explain": "Trật tự câu kể: where she lives." },
+        { "type": "mcq", "q": "Can you tell me what time ___?", "options": ["does the shop open", "the shop opens", "opens the shop", "do the shop open"], "a": 1, "explain": "Không đảo: what time the shop opens." },
+        { "type": "fill", "q": "___ he said was not true. (từ để hỏi)", "a": ["What"], "explain": "What he said = điều anh ấy nói." },
+        { "type": "mcq", "q": "___ the plan will work is still unclear.", "options": ["If", "Whether", "That if", "What"], "a": 1, "explain": "Đầu câu dùng whether." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["I wonder why is she sad.", "I wonder why she is sad.", "I wonder why she sad is.", "I wonder why does she sad."], "a": 1, "explain": "why + S + V." },
+        { "type": "fill", "q": "It is clear ___ more investment is needed.", "a": ["that"], "explain": "It is clear that + câu." },
+        { "type": "mcq", "q": "What I need ___ more time.", "options": ["are", "is", "be", "am"], "a": 1, "explain": "Mệnh đề danh từ làm chủ ngữ → động từ số ít." },
+        { "type": "order", "words": ["is that", "the cost is rising", "what worries me"], "a": "what worries me is that the cost is rising", "explain": "What + S + V + is + that…" },
+        { "type": "spot", "s": "Nobody knows why did he leave.", "w": 3, "fix": ["(bỏ did): why he left", "does", "has"], "a": 0, "explain": "Không đảo: why he left." },
+        { "type": "sort", "q": "Câu nào đúng trật tự?", "bins": ["Đúng", "Sai"], "items": [["I know where she works.", 0], ["I know where does she work.", 1], ["Tell me what you want.", 0], ["Tell me what do you want.", 1], ["I wonder if it is true.", 0], ["I wonder is it true.", 1]], "explain": "Trong hộp giữ S + V, không đảo." }
+      ],
+      "game": { "title": "Hộp câu", "how": "Câu này đúng hay sai?", "bins": ["✓ Đúng", "✗ Sai"], "items": [["I don't know what he wants.", 0], ["I don't know what does he want.", 1], ["What she said was kind.", 0], ["What she said it was kind.", 1], ["Whether it rains is unclear.", 0], ["If it rains is unclear.", 1], ["Can you tell me where the bank is?", 0], ["Can you tell me where is the bank?", 1], ["It is true that prices rose.", 0], ["Is true that prices rose.", 1], ["I wonder why they left.", 0], ["I wonder why did they leave.", 1], ["How we learn matters.", 0], ["How do we learn matters.", 1], ["She asked whether I was free.", 0], ["She asked was I free.", 1]] }
+    },
+    {
+      "id": "g25",
+      "title": "Rút gọn mệnh đề",
+      "en": "Participle clauses",
+      "level": "B2",
+      "goal": "Rút gọn mệnh đề quan hệ và trạng ngữ bằng V-ing, V3, Having V3; tránh lỗi chủ ngữ treo.",
+      "memo": { "em": "✂️", "title": "Kéo cắt câu", "text": "Hai vế cùng chủ ngữ thì cắt bớt: chủ động → V-ing, bị động → V3, xảy ra trước → Having V3. Phần cắt phải nói về đúng chủ ngữ đứng sau dấu phẩy." },
+      "visual": { "type": "bins", "alt": "Ba cách rút gọn", "bins": [{ "label": "Chủ động", "em": "🏃", "items": ["V-ing", "Walking home, I…"] }, { "label": "Bị động", "em": "🏗️", "items": ["V3", "Built in 1900, it…"], "color": "#8a4fd6" }, { "label": "Xong trước", "em": "✅", "items": ["Having V3", "Having eaten, we…"], "color": "#2f9e5b" }] },
+      "theory": [
+        { "h": "Rút gọn mệnh đề quan hệ", "p": "The man who is standing there → The man standing there. Products which are made in Vietnam → Products made in Vietnam.", "f": "N + V-ing (chủ động) · N + V3 (bị động)", "v": { "type": "train", "cars": [{ "t": "Products", "r": "S" }, { "t": "made in Vietnam", "r": "X" }, { "t": "are", "r": "V" }, { "t": "popular", "r": "C" }] } },
+        { "h": "Rút gọn mệnh đề trạng ngữ", "p": "Hai vế cùng chủ ngữ: When I walked home, I saw… → Walking home, I saw… Việc xong trước: Having finished the work, she left.", "f": "V-ing…, S + V · Having V3…, S + V", "v": { "type": "train", "cars": [{ "t": "Having finished,", "r": "X" }, { "t": "she", "r": "S" }, { "t": "went", "r": "V" }, { "t": "home", "r": "P" }] } },
+        { "h": "Lỗi chủ ngữ treo", "p": "Phần rút gọn phải nói về chủ ngữ ngay sau dấu phẩy. Sai: Walking home, the rain started (mưa không đi bộ).", "f": "V-ing…, + chủ ngữ làm việc đó", "v": { "type": "bins", "bins": [{ "label": "Sai", "em": "✗", "items": ["Walking home,", "the rain started."], "color": "#d6453d" }, { "label": "Đúng", "em": "✓", "items": ["Walking home,", "I got wet."], "color": "#2f9e5b" }] } }
+      ],
+      "examples": [
+        { "en": "[S:The girl] [X:sitting next to me] [V:is] my cousin.", "vi": "Cô gái ngồi cạnh tôi là em họ tôi." },
+        { "en": "[X:Built in 1890,] [S:the bridge] [V:is] still in use.", "vi": "Được xây năm 1890, cây cầu vẫn còn được dùng." },
+        { "en": "[X:Having finished the report,] [S:she] [V:went] home.", "vi": "Làm xong báo cáo, cô ấy về nhà." },
+        { "en": "[X:Feeling tired,] [S:I] [V:went] to bed early.", "vi": "Thấy mệt, tôi đi ngủ sớm." }
+      ],
+      "mistakes": [
+        { "wrong": "Walking to school, the rain started.", "right": "Walking to school, I got caught in the rain.", "why": "Người đi bộ phải là chủ ngữ sau dấu phẩy." },
+        { "wrong": "The car repaired yesterday it is mine.", "right": "The car repaired yesterday is mine.", "why": "Không lặp chủ ngữ bằng it." },
+        { "wrong": "Finished the work, he went home.", "right": "Having finished the work, he went home.", "why": "Việc xong trước, chủ động → Having V3." }
+      ],
+      "tip": "Writing Task 1 tả quy trình hoặc bản đồ: \"The beans, harvested by hand, are then dried…\", \"Built in 2005, the new road…\" giúp câu gọn và đúng chất học thuật.",
+      "quiz": [
+        { "type": "fill", "q": "The woman ___ to the manager is my aunt. (talk)", "a": ["talking"], "explain": "Chủ động → V-ing." },
+        { "type": "mcq", "q": "Products ___ in this factory are exported.", "options": ["make", "making", "made", "makes"], "a": 2, "explain": "Sản phẩm được làm → V3." },
+        { "type": "fill", "q": "___ finished her homework, she watched TV. (have)", "a": ["Having"], "explain": "Xong trước → Having V3." },
+        { "type": "mcq", "q": "___ in 1998, the stadium needs repairs.", "options": ["Building", "Built", "Having building", "Build"], "a": 1, "explain": "Sân được xây → V3." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["Walking in the park, a dog bit me.", "Walking in the park, I was bitten by a dog.", "Walked in the park, I saw a dog.", "Walking in the park, it was sunny."], "a": 1, "explain": "Người đi dạo (I) đứng ngay sau dấu phẩy." },
+        { "type": "fill", "q": "Students ___ in the dorm pay less. (live)", "a": ["living"], "explain": "Chủ động → V-ing." },
+        { "type": "mcq", "q": "Most of the people ___ to the party came.", "options": ["inviting", "invited", "invite", "having invite"], "a": 1, "explain": "Người được mời → V3." },
+        { "type": "order", "words": ["have passed", "the students", "taking the course"], "a": "the students taking the course have passed", "explain": "N + V-ing + động từ chính." },
+        { "type": "spot", "s": "The car repaired yesterday it is mine.", "w": 4, "fix": ["(bỏ it)", "they", "its"], "a": 0, "explain": "Chủ ngữ là The car repaired yesterday, không thêm it." },
+        { "type": "sort", "q": "Dùng V-ing hay V3?", "bins": ["V-ing (chủ động)", "V3 (bị động)"], "items": [["people ___ (work) at home", 0], ["a book ___ (write) in 1900", 1], ["the man ___ (stand) there", 0], ["goods ___ (sell) online", 1], ["children ___ (play) outside", 0], ["data ___ (collect) last year", 1]], "explain": "Tự làm → V-ing; bị làm → V3." }
+      ],
+      "game": { "title": "Kéo cắt câu", "how": "Chỗ trống cần V-ing hay V3?", "bins": ["V-ing", "V3"], "items": [["The boy ___ (wear) a red hat is my son.", 0], ["The letter ___ (send) yesterday arrived.", 1], ["People ___ (live) in cities earn more.", 0], ["Coffee ___ (grow) in Dak Lak is famous.", 1], ["The girl ___ (sing) on stage is Lan.", 0], ["The houses ___ (build) last year are big.", 1], ["Students ___ (study) abroad miss home.", 0], ["The money ___ (raise) went to charity.", 1], ["___ (feel) hungry, I made a sandwich.", 0], ["___ (paint) in 1503, it is very old.", 1], ["Workers ___ (earn) low wages need help.", 0], ["Waste ___ (produce) by factories is a problem.", 1], ["___ (look) out, I saw snow.", 0], ["The ideas ___ (discuss) here are useful.", 1], ["The man ___ (run) the shop is kind.", 0], ["Rice ___ (export) to Japan is high quality.", 1]] }
+    },
+    {
+      "id": "g26",
+      "title": "Ôn tập chương 4: câu phức",
+      "en": "Review: complex sentences",
+      "level": "B2",
+      "goal": "Phối hợp các cấu trúc câu phức và tự soát lỗi trước khi nộp bài.",
+      "memo": { "em": "🧰", "title": "Hộp đồ nghề câu phức", "text": "Kể chuyện: was V-ing / V2 / had V3. Kể lại lời: lùi một thì. Tưởng tượng: would / would have. Gói ý: what/whether + S + V. Cắt gọn: V-ing / V3." },
+      "visual": { "type": "bins", "alt": "Bốn nhóm cấu trúc câu phức", "bins": [{ "label": "Kể chuyện", "em": "🎞️", "items": ["had V3"] }, { "label": "Kể lại", "em": "📣", "items": ["said he was"], "color": "#d6453d" }, { "label": "Tưởng tượng", "em": "⏪", "items": ["would have"], "color": "#2f9e5b" }, { "label": "Cắt gọn", "em": "✂️", "items": ["V-ing / V3"], "color": "#8a4fd6" }] },
+      "theory": [
+        { "h": "Một câu, nhiều tầng", "p": "Câu điểm cao thường gộp 2–3 cấu trúc: Having lived abroad, I realised that what I had learned at school was not enough.", "f": "V-ing…, S + V + that + what + S + V" },
+        { "h": "Soát câu phức", "p": "Kiểm 3 điều: thì có khớp mốc thời gian không; vế If có lỡ dùng would không; trong hộp what/whether có lỡ đảo không.", "f": "thì · If · trật tự", "v": { "type": "bins", "bins": [{ "label": "Thì", "em": "⏱️", "items": ["had V3 trước V2"] }, { "label": "If", "em": "🚫", "items": ["không would"], "color": "#d6453d" }, { "label": "Hộp", "em": "📦", "items": ["không đảo"], "color": "#2f9e5b" }] } }
+      ],
+      "examples": [
+        { "en": "When I [V:arrived], the meeting [V:had already started].", "vi": "Khi tôi tới, cuộc họp đã bắt đầu." },
+        { "en": "She told me she [V:would] call later.", "vi": "Cô ấy bảo tôi lát nữa cô ấy sẽ gọi." },
+        { "en": "If I [V:had known], I [V:would have helped].", "vi": "Nếu tôi biết thì tôi đã giúp." },
+        { "en": "[S:What matters most] [V:is] practice.", "vi": "Điều quan trọng nhất là luyện tập." }
+      ],
+      "mistakes": [
+        { "wrong": "If I would know, I would tell you.", "right": "If I knew, I would tell you.", "why": "Vế If không dùng would." },
+        { "wrong": "He said he will come tomorrow.", "right": "He said he would come the next day.", "why": "Lùi thì và đổi từ chỉ thời gian." },
+        { "wrong": "Arriving late, the door was locked.", "right": "Arriving late, I found the door locked.", "why": "Người đến muộn phải là chủ ngữ sau dấu phẩy." }
+      ],
+      "tip": "Mỗi bài Writing Task 2 nên có 3–4 câu phức khác loại (điều kiện, mệnh đề danh từ, rút gọn, quan hệ). Giám khảo chấm độ đa dạng, nhưng chỉ tính câu đúng.",
+      "quiz": [
+        { "type": "mcq", "q": "When we got to the cinema, the film ___.", "options": ["started", "had started", "has started", "was start"], "a": 1, "explain": "Phim bắt đầu trước khi chúng tôi đến." },
+        { "type": "fill", "q": "\"I'm tired.\" → She said she ___ tired. (be)", "a": ["was"], "explain": "Lùi thì: am → was." },
+        { "type": "mcq", "q": "If I ___ harder, I would have passed.", "options": ["studied", "had studied", "would study", "have studied"], "a": 1, "explain": "Loại 3: If + had V3." },
+        { "type": "fill", "q": "I don't know where he ___ now. (work)", "a": ["works", "is working"], "explain": "Không đảo trong mệnh đề danh từ." },
+        { "type": "mcq", "q": "___ in 1900, the building is a museum now.", "options": ["Built", "Building", "Having build", "Build"], "a": 0, "explain": "Toà nhà được xây → V3." },
+        { "type": "mcq", "q": "I wish I ___ more free time now.", "options": ["have", "had", "had had", "will have"], "a": 1, "explain": "Ước trái hiện tại: wish + V2." },
+        { "type": "fill", "q": "While I ___ dinner, the power went out. (cook)", "a": ["was cooking"], "explain": "Việc dài làm nền → was V-ing." },
+        { "type": "order", "words": ["he was right", "was that", "what surprised me"], "a": "what surprised me was that he was right", "explain": "What + S + V + was that…" },
+        { "type": "spot", "s": "She told me that she will call me.", "w": 5, "fix": ["would", "is", "can't"], "a": 0, "explain": "told ở quá khứ → will lùi thành would." },
+        { "type": "sort", "q": "Cấu trúc này thuộc nhóm nào?", "bins": ["Kể chuyện", "Tưởng tượng", "Gói ý"], "items": [["had already left", 0], ["would have helped", 1], ["what he wants", 2], ["was raining", 0], ["I wish I knew", 1], ["whether it works", 2]], "explain": "Kể chuyện: thì quá khứ; tưởng tượng: would, wish; gói ý: what, whether." }
+      ],
+      "game": { "title": "Hộp đồ nghề", "how": "Câu này dùng cấu trúc nào?", "bins": ["Thì quá khứ", "Tường thuật", "Điều kiện", "Mệnh đề danh từ"], "items": [["The film had started before we came.", 0], ["She said she was busy.", 1], ["If I had money, I'd travel.", 2], ["What he said was true.", 3], ["I was sleeping when it happened.", 0], ["He asked where I lived.", 1], ["If it had rained, we'd have stayed in.", 2], ["I don't know why she left.", 3], ["By 2010, they had moved.", 0], ["They told us to wait.", 1], ["I wish I had gone.", 2], ["Whether it works is unclear.", 3], ["We were having lunch at noon.", 0], ["She asked if I was OK.", 1], ["If only I knew the answer.", 2], ["It is clear that we need help.", 3]] }
+    }
+  ]
+}
