@@ -154,6 +154,8 @@ Phong cách: **nhân vật pixel 2D trên thế giới 3D** (kiểu HD-2D). Th�
 
 ## 8. Tài sản 3D (CC0, chưa tải)
 
+> **Cập nhật v1.26.0 — Phiêu lưu:** `js/w3d/puzzles.js` (`pickPuzzle`, `runPuzzle` trả true/false/null), `js/w3d/advmap.js` (toạ độ vườn, chỗ vượt suối, hòm, vật liệu; cây cỏ tránh các chỗ này), `js/w3d/adventure.js` (`makeAdventure(ctx)`: cầu ván, hang ở (0,-130) với collider riêng có `bounds`, hòm, nhặt đồ, bẫy chông, phi tiêu, chó rượt). Công thức: Cầu ván = 3 gỗ + 2 dây, Đuốc = 1 gỗ + 1 dây. Bẫy không làm máu xuống dưới 1. Chế độ Thư giãn (`S.relax`) ép câu hỏi từ vựng và bỏ câu đố có chữ. Kiểm thử: `node tests/play3d.mjs --url http://127.0.0.1:8080/`.
+
 > **Cập nhật v1.25.0 — Hiệu ứng đòn đánh, tuyệt kỹ, đồ mới:** `makeFx(scene, GLOW, {phone})` trong `js/w3d/fx.js` trả về `sparks / rise / slash / ring / pillar / lightning / bolt / swirl / update(dt)`; mọi đối tượng tạo sẵn trong bể (140 hạt, 70 trên điện thoại). `hitFx()` trong `world3d.js` chọn hiệu ứng theo kiểu đòn và trả về số ms đến lúc trúng để số sát thương khớp. Tuyệt kỹ: `battle.sp` 0→`SKILL_MAX` (3), câu đúng khi đầy thì nhân `SKILL_MUL` (1,8) rồi vẫn cắt ở 40% máu quái. `actor.hand(out)` cho vị trí tay cầm; `gearFx()` vẽ bùa bay quanh người (màu `BASES[x].color`) và hạt sáng ở vũ khí Sử thi/+7. Debug: `root.__dbg = { fx, hitFx, fight(i), battle(), answer }`.
 
 > **Cập nhật v1.24.0 — Giáp theo bậc:** bỏ `stylist.js`. Mọi bậc dùng mẫu `knight` đội mũ giáp; `TIER_LOOK[i].parts` tô màu Helmet/Body/Arm/Leg/Cape trên bản xám của atlas, `glow` + `shine` cho phát quang, `wings` từ bậc 8, `aura` từ bậc 5.

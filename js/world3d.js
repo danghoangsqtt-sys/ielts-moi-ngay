@@ -13,6 +13,7 @@ import { drawMobArt, drawNpc, evoStageOf, mobPreviewURL } from './rpg-art.js';
 import { getRpg, saveRpg, catchProb } from './rpg-store.js';
 import { lookOf, makeWings } from './w3d/looks.js';
 import { makeFx, SKILL_FX, SKILL_MAX, SKILL_MUL, HIT_COLOR } from './w3d/fx.js';
+import { makeAdventure, advOf, MATS, RECIPES } from './w3d/adventure.js';
 import { TIERS, SKILLS, STATS } from './balance.js';
 import { esc, dstr, shuffle, norm } from './utils.js';
 import { getMeta, setMeta } from './db.js';
@@ -34,7 +35,7 @@ const MODES = {
 const skOf = (m) => (MODES[m] || { sk: 'voc' }).sk;
 // Độ khó bài đọc/nghe (lv 1–5 trong data/tests.json) theo vùng của quái
 const PASS_LV = { A1: [1, 2], A2: [1, 2], B1: [2, 3], B2: [3, 4], C1: [4, 5], C2: [5, 5] };
-const DEF_SET = { quality: 'high', shake: true, sound: true, clock: 'real', cls: 'knight' };
+const DEF_SET = { quality: 'high', shake: true, sound: true, clock: 'real', cls: 'knight', relax: false };
 // NPC trong làng dùng mô hình nào
 const NPC_CLS = { elder: 'mage', merchant: 'rogue_hooded', blacksmith: 'barbarian' };
 const NPC_KEEP = { elder: ['2H_Staff'], merchant: [], blacksmith: ['2H_Axe'] };
@@ -425,6 +426,9 @@ async function mountInner(el, host) {
     for (let z = -10; z > -62; z -= 2) { const x = pathX(z); z === -10 ? mx.moveTo(X(x), Z(z)) : mx.lineTo(X(x), Z(z)); }
     mx.stroke();
     mx.fillStyle = '#5fb6d8'; mx.fillRect(0, Z(-42.8), s, 3.6 * k);
+    for (const w of adv.water) mx.fillRect(X(w.x0), Z(w.z0), (w.x1 - w.x0) * k, (w.z1 - w.z0) * k);
+    if (adv.inCave) { mx.fillStyle = '#2a2622'; mx.fillRect(0, 0, s, s); mx.fillStyle = '#4a443d'; mx.beginPath(); mx.arc(X(0), Z(-130), 9 * k, 0, 7); mx.fill(); }
+    for (const d of adv.mapDots()) { mx.fillStyle = d.c; if (d.sq) mx.fillRect(X(d.x) - 3, Z(d.z) - 3, 6, 6); else { mx.beginPath(); mx.arc(X(d.x), Z(d.z), d.r || 2.5, 0, 7); mx.fill(); } }
     for (const n of npcs) { mx.fillStyle = '#fde047'; mx.beginPath(); mx.arc(X(n.x), Z(n.z), 3.2, 0, 7); mx.fill(); }
     for (const m of mobs) if (m.alive) { mx.fillStyle = m.spec.boss ? '#f97316' : '#ef4444'; mx.beginPath(); mx.arc(X(m.x), Z(m.z), m.spec.boss ? 4.4 : 3.2, 0, 7); mx.fill(); }
     mx.restore();
@@ -445,12 +449,14 @@ async function mountInner(el, host) {
       const r = cv.getBoundingClientRect();
       ndc.set(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
       ray.setFromCamera(ndc, camera);
-      const targets = [...mobs.filter((m) => m.alive).map((m) => m.sp.mesh), ...npcs.map((n) => n.sp.mesh)];
-      const hit = ray.intersectObjects(targets, false)[0];
+      const targets = [...mobs.filter((m) => m.alive).map((m) => m.sp.mesh), ...npcs.map((n) => n.sp.mesh), ...adv.targets()];
+      const hit = ray.intersectObjects(targets, true)[0];
       if (!hit) return;
       const m = mobs.find((q) => q.sp.mesh === hit.object);
       const n = npcs.find((q) => q.sp.mesh === hit.object);
-      auto = m ? { kind: 'mob', ent: m } : { kind: 'npc', ent: n };
+      const a = !m && !n && adv.entOf(hit.object);
+      if (!m && !n && !a) return;
+      auto = m ? { kind: 'mob', ent: m } : n ? { kind: 'npc', ent: n } : { kind: 'adv', ent: a };
       sfx.tap();
     },
   });
@@ -464,6 +470,8 @@ async function mountInner(el, host) {
   }));
   root.querySelector('.w3d-sk[data-mode="read"]').classList.add('sel');
   $('#wAtk').addEventListener('click', () => {
+    const ae = adv.near(2.2);
+    if (ae) return adv.interact(ae);
     const n = nearest('npc', REACH_NPC + 0.4);
     if (n) return openNpc(n);
     const m = nearest('mob', 10);
@@ -484,6 +492,32 @@ async function mountInner(el, host) {
   const openSheet = (html, cls = '') => { sheet.className = `w3d-sheet open ${cls}`; sheet.innerHTML = html; root.classList.add('sheet-on'); joy.reset(); };
   const closeSheet = () => { sheet.className = 'w3d-sheet'; sheet.innerHTML = ''; root.classList.remove('sheet-on'); dialog = null; battle = null; };
   sheet.addEventListener('click', (e) => { const s = e.target.closest('[data-say]'); if (s) speak(s.dataset.say); });
+
+  // ---------- Phiêu lưu: hòm đồ, câu đố, chế tạo, hang, bẫy, chó rượt (js/w3d/adventure.js) ----------
+  const fadeEl = document.createElement('div'); fadeEl.className = 'w3d-fade'; root.appendChild(fadeEl);
+  const adv = makeAdventure({
+    scene, fx, GLOW, P, pathX, colliders: world.colliders, root, sheet, heroH: HERO_H,
+    rpg: () => rpg,
+    saveRpg: async (fn) => { rpg = await saveRpg(fn); hud(); return rpg; },
+    getCards: () => host.getCards(),
+    relax: () => !!S.relax,
+    busy: () => !!(battle || dialog),
+    setDialog: (d) => { dialog = d; auto = null; },
+    openSheet: (h, c) => openSheet(h, c), closeSheet: () => closeSheet(),
+    later, sfx, tone, feed: (h) => feed(h), shake: (a) => shake(a), dmgPop: (...a) => dmgPop(...a), heroAct: (n, sp) => heroAct(n, sp),
+    hurt(frac, why) {
+      const n = Math.max(1, Math.round(P.maxHp * frac));
+      P.hp = Math.max(1, P.hp - n); P.flash = 1; shake(0.35);
+      root.classList.add('hurt'); later(() => root.classList.remove('hurt'), 260);
+      dmgPop(`-${n}`, P.x, HERO_H * 0.9, P.z, 'me'); heroAct('Hit_A', 1.1); sfx.bad();
+      feed(`<span class="s">[Bẫy]</span> ${why} −${n} ❤️`); hud();
+    },
+    teleport(x, z) { P.x = x; P.z = z; P.vx = P.vz = 0; auto = null; snapCam = true; },
+    fade(fn) { fadeEl.classList.add('on'); later(() => { fn(); later(() => fadeEl.classList.remove('on'), 120); }, 380); },
+    dim(color, k) { scene.fog.color.set(color); scene.background.set(color); scene.fog.near = 7; scene.fog.far = 30; hemi.intensity *= k; sun.intensity *= k * 0.6; },
+    relight() { lightT = 0; },
+    onGear: () => gearChanged(),
+  });
 
   // Câu hỏi theo dạng
   const display = (c, side) => esc(side === 'front' ? c.front : c.back);
@@ -554,6 +588,8 @@ async function mountInner(el, host) {
     return { mode: 'write', kind: 'write', c, head, reveal: `Đáp án: <b>${esc(c.front)}</b> = ${esc(c.back)}` };
   }
   function buildQ(mode) {
+    // Chế độ thư giãn: chỉ câu hỏi từ vựng chọn nhanh một chạm, không đoạn văn dài, không gõ, không nói
+    if (S.relax && cards.length >= 4) mode = 'vocab';
     if (mode === 'read' || mode === 'listen') { const q = passQ(mode); if (q) return q; mode = mode === 'read' ? 'vocab' : 'listenWord'; }
     if (mode === 'speak') { const q = speakQ(); if (q) return q; mode = 'vocab'; }
     if (mode === 'write') { const q = writeQ(); if (q) return q; mode = 'vocab'; }
@@ -623,7 +659,7 @@ async function mountInner(el, host) {
       body = `<div class="w3d-opts">${q.opts.map((o, k) => { const cls = b.ans == null ? '' : isRight(o, k) ? 'ok' : k === b.ans ? 'no' : ''; return `<button class="${cls}" data-k="${k}" ${b.ans != null ? 'disabled' : ''}>${q.label(o)}</button>`; }).join('')}</div>`;
     }
     openSheet(`<div class="w3d-brow"><span>⚔️ <b>${b.m.elite ? '★ ' : ''}${esc(s.name)}</b> · Lv ${b.m.lv}${b.m.elite ? ' · Tinh anh' : ''}</span><span class="w3d-hpbar"><i style="width:${hpPct}%"></i></span>${b.combo >= 2 ? `<span class="combo">Combo x${b.combo} 🔥</span>` : ''}<span class="w3d-sp ${b.sp >= SKILL_MAX ? 'full' : ''}" title="Tuyệt kỹ: ${SKILL_MAX} câu đúng thì câu đúng tiếp theo tung ${esc((SKILL_FX[b.mode] || SKILL_FX.read).name)}">${'◆'.repeat(b.sp)}${'◇'.repeat(SKILL_MAX - b.sp)}${b.sp >= SKILL_MAX ? ` ${(SKILL_FX[b.mode] || SKILL_FX.read).em} Sẵn sàng` : ''}</span></div>
-      <div class="w3d-chips">${chips}</div>
+      ${S.relax ? '<div class="w3d-chips"><span class="w3c on">🎯 Thư giãn: câu hỏi nhanh</span></div>' : `<div class="w3d-chips">${chips}</div>`}
       <div class="w3d-q">${q.head}</div>
       ${body}
       <div class="w3d-msg">${b.msg || `Đúng thì chém, sai thì ${esc(s.name)} phản đòn và bạn mất máu. Hết máu là thua, mất một ít EXP. Thắng trận cộng EXP và chỉ số ${SKILLS[skOf(b.mode)].em} ${SKILLS[skOf(b.mode)].name}.`}</div>
@@ -1079,6 +1115,7 @@ async function mountInner(el, host) {
         <div class="w3d-item"><span>🪙</span><span class="g"><b>${(wall.gold || 0).toLocaleString('vi-VN')} vàng</b><small>Kiếm từ trận đánh và việc học trong app.</small></span></div>
         <div class="w3d-item"><span>💎</span><span class="g"><b>${wall.gems || 0} kim cương</b><small>Dùng chung với app.</small></span></div>
         <div class="w3d-item"><span>🔮</span><span class="g"><b>${rpg.orbs || 0} Linh Cầu</b><small>Ném khi quái yếu máu để thu phục. Mua thêm ở Thương nhân.</small></span></div>
+        <div class="w3d-item"><span>🧺</span><span class="g"><b>Nguyên liệu: ${Object.entries(MATS).map(([k2, m2]) => `${m2.em} ${advOf(rpg).mats[k2] || 0}`).join(' · ')}</b><small>Nhặt ở Đồng Cỏ và Rừng Trúc Sương. Đã chế tạo: ${Object.entries(RECIPES).filter(([k2]) => advOf(rpg).built[k2]).map(([, r2]) => `${r2.em} ${r2.name}`).join(', ') || 'chưa có'}.</small></span></div>
       </div><div class="w3d-row"><button class="w3d-btn pri" id="dClose">Đóng</button></div>`);
       sheet.querySelectorAll('[data-it]').forEach((b2) => b2.addEventListener('click', () => openItem(b2.dataset.it)));
     } else if (kind === 'pets') {
@@ -1089,6 +1126,7 @@ async function mountInner(el, host) {
     } else if (kind === 'set') {
       const opt = (k, v, t) => `<button class="w3c ${S[k] === v ? 'on' : ''}" data-set="${k}" data-v="${v}">${t}</button>`;
       openSheet(`<div class="w3d-setrow"><span>Chất lượng đồ hoạ</span><span>${opt('quality', 'high', 'Cao')}${opt('quality', 'low', 'Tiết kiệm pin, tắt bóng')}</span></div>
+        <div class="w3d-setrow"><span>Kiểu chơi</span><span>${opt('relax', false, 'Đầy đủ 4 kỹ năng')}${opt('relax', true, 'Thư giãn: câu hỏi nhanh')}</span></div>
         <div class="w3d-setrow"><span>Rung màn hình</span><span>${opt('shake', true, 'Bật')}${opt('shake', false, 'Tắt')}</span></div>
         <div class="w3d-setrow"><span>Âm thanh</span><span>${opt('sound', true, 'Bật')}${opt('sound', false, 'Tắt')}</span></div>
         <div class="w3d-setrow"><span>Ánh sáng</span><span>${opt('clock', 'real', 'Theo giờ thật')}${opt('clock', 'day', 'Luôn ban ngày')}</span></div>
@@ -1163,8 +1201,8 @@ async function mountInner(el, host) {
         if (!e || (auto.kind === 'mob' && !e.alive)) auto = null;
         else {
           const dx = e.x - P.x, dz = e.z - P.z, d = Math.hypot(dx, dz);
-          const reach = auto.kind === 'mob' ? REACH_MOB : REACH_NPC;
-          if (d <= reach) { const a = auto; auto = null; if (a.kind === 'mob') startBattle(e); else openNpc(e); }
+          const reach = auto.kind === 'mob' ? REACH_MOB : auto.kind === 'adv' ? 1.9 : REACH_NPC;
+          if (d <= reach) { const a = auto; auto = null; if (a.kind === 'mob') startBattle(e); else if (a.kind === 'adv') adv.interact(e); else openNpc(e); }
           else { ix = dx / d; iz = dz / d; }
         }
       }
@@ -1172,7 +1210,7 @@ async function mountInner(el, host) {
     const k = 1 - Math.exp(-12 * dt);
     P.vx += (ix * WALK - P.vx) * k; P.vz += (iz * WALK - P.vz) * k;
     P.x += P.vx * dt; P.z += P.vz * dt;
-    collide(P, 0.45, world.colliders);
+    collide(P, 0.45, adv.colliders() || world.colliders);
     const spd = Math.hypot(P.vx, P.vz);
     if (P.vx < -0.2) P.dir = -1; else if (P.vx > 0.2) P.dir = 1;
     if (spd > 0.4) { P.walkT += dt * (5 + spd); P.dust -= dt; if (P.dust <= 0) { P.dust = 0.24; puff(P.x - P.vx * 0.05, P.z + 0.1, 0.55); } }
@@ -1244,6 +1282,7 @@ async function mountInner(el, host) {
     }
     hero.update(frameDt);
     fx.update(frameDt);
+    adv.update(frameDt, t);
     gearFx(frameDt);
     wings?.userData.update(frameDt, spd > 0.35);
     for (const n of npcs) {
@@ -1345,11 +1384,12 @@ async function mountInner(el, host) {
   }
 
   function updateAtk() {
-    const n = nearest('npc', REACH_NPC + 0.4);
-    const m = n ? null : nearest('mob', 10);
-    $('#wAtkEm').textContent = n ? '💬' : '⚔️';
-    $('#wAtkTx').textContent = n ? 'NÓI' : 'ĐÁNH';
-    $('#wAtk').classList.toggle('dim', !n && !m);
+    const ae = adv.near(2.2), lb = ae && adv.label(ae);
+    const n = ae ? null : nearest('npc', REACH_NPC + 0.4);
+    const m = ae || n ? null : nearest('mob', 10);
+    $('#wAtkEm').textContent = lb ? lb[0] : n ? '💬' : '⚔️';
+    $('#wAtkTx').textContent = lb ? lb[1] : n ? 'NÓI' : 'ĐÁNH';
+    $('#wAtk').classList.toggle('dim', !ae && !n && !m);
   }
 
   function frame() {
@@ -1368,7 +1408,7 @@ async function mountInner(el, host) {
     place(t);
     drawSprites(t);
     const fz = Math.min(1, Math.max(0, (-41 - P.z) / 6));
-    lightT -= dt; if (lightT <= 0) { lightT = 0.5; night = lighting(fz); }
+    lightT -= dt; if (lightT <= 0) { lightT = 0.5; night = lighting(fz); if (adv.light()) night = 1; }
     world.update(dt, t, P, night);
     cameraUpdate(dt);
     if (SHADOW) {
@@ -1381,7 +1421,7 @@ async function mountInner(el, host) {
     placeTags(dt); ageFeed(performance.now());
     mapT -= dt; if (mapT <= 0) {
       mapT = 0.2; drawMap(); updateAtk();
-      const z = zoneAt(P.z);
+      const z = adv.zone() || zoneAt(P.z);
       if (z.id !== lastZone) { lastZone = z.id; $('#wZone').innerHTML = `${z.name}<small>${z.lv}</small>`; if (lastZone) feed(`<span class="s">[Bản đồ]</span> Đến ${z.name} (${z.lv})`); }
       $('#wHp').style.width = `${Math.max(0, (P.hp / P.maxHp) * 100)}%`;
     }
@@ -1409,7 +1449,7 @@ async function mountInner(el, host) {
   root.__tp = (x, z) => { P.x = x; P.z = z; }; // gỡ lỗi: dịch chuyển nhanh
   root.__hero = () => hero; // gỡ lỗi
   root.__mobs = () => mobs.map((m) => ({ x: +m.x.toFixed(1), z: +m.z.toFixed(1), alive: m.alive, lv: m.spec.lv })); // gỡ lỗi
-  root.__dbg = { fx, hitFx, fight: (i) => startBattle(mobs[i]), battle: () => battle, answer }; // gỡ lỗi: thử hiệu ứng đòn đánh
+  root.__dbg = { col: () => adv.colliders() || world.colliders, S, goTo: (e) => { auto = { kind: 'adv', ent: e }; }, hp: () => [P.hp, P.maxHp], adv, fx, hitFx, fight: (i) => startBattle(mobs[i]), battle: () => battle, answer }; // gỡ lỗi: thử hiệu ứng đòn đánh
   drawSprites(performance.now() / 1000);
   $('.w3d-load').classList.add('done');
   setTimeout(() => $('.w3d-load')?.remove(), 500);

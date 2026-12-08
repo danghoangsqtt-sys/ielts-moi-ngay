@@ -2,6 +2,7 @@
 // (tools/blender/build_world_glb.py -> assets/w3d/world.glb). Mặt đất, nước, đèn lồng, cỏ, hạt vẫn tạo bằng code.
 // Đồ tĩnh gộp vào 1 lưới (1 lần vẽ); cây dùng InstancedMesh có gió.
 import * as THREE from 'three';
+import { advBlocked } from './advmap.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
@@ -345,6 +346,7 @@ export async function buildWorld(scene, quality = 'high') {
     if (Math.abs(x) < 10.8 && z > -11 && z < 10.8) return false;
     if (Math.abs(z - STREAM_Z) < 2.4) return false;
     if (Math.hypot(x - pond.x, z - pond.z) < pond.r + 1) return false;
+    if (advBlocked(x, z, r)) return false; // kênh, hòm, nguyên liệu (Phiêu lưu)
     for (const bx of colliders.boxes) if (x > bx.minX - r && x < bx.maxX + r && z > bx.minZ - r && z < bx.maxZ + r) return false;
     return true;
   };
@@ -377,7 +379,7 @@ export async function buildWorld(scene, quality = 'high') {
     const z = -62 + R() * 76, x = (R() * 2 - 1) * 18;
     if (Math.abs(x) < 10.3 && z > -10.3 && z < 10.3) continue;
     if (Math.abs(x - pathX(z)) < 1.2 && z < -9) continue;
-    if (Math.abs(z - STREAM_Z) < 2) continue;
+    if (Math.abs(z - STREAM_Z) < 2 || advBlocked(x, z)) continue;
     const s = 0.7 + R() * 0.8;
     grass.add(x, 0, z, s, s * (z < -42 ? 1.4 : 1), s, z < -42 ? pick(DARK) : pick(GREEN), R() * 6);
   }
@@ -498,8 +500,9 @@ export function collide(p, r, col) {
       if (m === l) p.x = b.minX - r; else if (m === rr) p.x = b.maxX + r; else if (m === t) p.z = b.minZ - r; else p.z = b.maxZ + r;
     }
   }
-  p.x = Math.max(BOUNDS.minX, Math.min(BOUNDS.maxX, p.x));
-  p.z = Math.max(BOUNDS.minZ, Math.min(BOUNDS.maxZ, p.z));
+  const B = col.bounds || BOUNDS; // khu riêng (Hang Đá Cổ) có biên của nó
+  p.x = Math.max(B.minX, Math.min(B.maxX, p.x));
+  p.z = Math.max(B.minZ, Math.min(B.maxZ, p.z));
 }
 
 export const PLACES = {
