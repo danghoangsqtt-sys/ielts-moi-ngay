@@ -188,7 +188,10 @@ async function mountInner(el, host) {
     host.open2D('Không mở được đồ hoạ 3D trên máy này, chuyển sang Thế giới 2D.');
     return;
   }
-  let pr = Math.min(window.devicePixelRatio || 1, S.quality === 'low' ? 1 : 1.6);
+  // Điện thoại (màn cảm ứng): giảm độ phân giải tối đa, bóng nhẹ hơn, ẩn vật ở xa sớm hơn
+  const PHONE = window.matchMedia?.('(pointer: coarse)').matches || window.innerWidth < 820;
+  const FAR = PHONE ? 24 : 30;
+  let pr = Math.min(window.devicePixelRatio || 1, S.quality === 'low' ? 1 : PHONE ? 1.4 : 1.6);
   renderer.setPixelRatio(pr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
@@ -205,14 +208,16 @@ async function mountInner(el, host) {
   rim.position.set(6, 6, -10);
   scene.add(hemi, sun, rim, sun.target);
   // Bóng đổ thật (tắt ở chất lượng thấp): bản đồ bóng đi theo camera
-  const SHADOW = S.quality !== 'low';
+  // Bóng: chỉ ở chất lượng Cao. Điện thoại chỉ nhân vật và quái đổ bóng (nhà, cây không), bản đồ bóng 1024 px
+  let SHADOW = S.quality !== 'low';
   const SUN_OFF = new THREE.Vector3(-12, 22, 8);
   if (SHADOW) {
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = PHONE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
     sun.castShadow = true;
-    sun.shadow.mapSize.set(S.quality === 'high' ? 2048 : 1024, S.quality === 'high' ? 2048 : 1024);
-    Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 17, bottom: -17, near: 2, far: 60 });
+    const ms = PHONE ? 1024 : 2048, half = PHONE ? 14 : 17;
+    sun.shadow.mapSize.set(ms, ms);
+    Object.assign(sun.shadow.camera, { left: -half, right: half, top: half, bottom: -half, near: 2, far: 60 });
     sun.shadow.camera.updateProjectionMatrix();
     sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.04;
   }
@@ -228,7 +233,15 @@ async function mountInner(el, host) {
     return;
   }
   if (!root.isConnected) { renderer.dispose(); return; } // đã rời đi trong lúc tải
-  if (SHADOW) scene.traverse((o) => { if (!o.isMesh) return; o.receiveShadow = true; if (!o.userData.noCast) o.castShadow = true; });
+  if (SHADOW) scene.traverse((o) => { if (!o.isMesh) return; o.receiveShadow = true; if (!o.userData.noCast && !PHONE) o.castShadow = true; });
+  // máy yếu: khung hình vẫn chậm sau khi đã hạ độ phân giải thì tắt bóng
+  let slowT = 0;
+  function dropShadows() {
+    if (!SHADOW) return;
+    SHADOW = false; sun.castShadow = false; renderer.shadowMap.enabled = false;
+    scene.traverse((o) => { if (o.isMesh) o.receiveShadow = false; });
+    feed('<span class="s">[Hệ thống]</span> Máy hơi chậm nên đã tắt bóng đổ cho mượt hơn.');
+  }
 
   // ---------- Hoạ tiết dùng chung ----------
   const GLOW = glowTex(), BLOB = blobTex();
@@ -1003,7 +1016,7 @@ async function mountInner(el, host) {
       sheet.querySelectorAll('[data-pet]').forEach((b) => b.addEventListener('click', async () => { rpg = await saveRpg((r) => { r.activePet = b.dataset.pet; }); makePet(); openMenu('pets'); }));
     } else if (kind === 'set') {
       const opt = (k, v, t) => `<button class="w3c ${S[k] === v ? 'on' : ''}" data-set="${k}" data-v="${v}">${t}</button>`;
-      openSheet(`<div class="w3d-setrow"><span>Chất lượng đồ hoạ</span><span>${opt('quality', 'high', 'Cao')}${opt('quality', 'low', 'Tiết kiệm pin')}</span></div>
+      openSheet(`<div class="w3d-setrow"><span>Chất lượng đồ hoạ</span><span>${opt('quality', 'high', 'Cao')}${opt('quality', 'low', 'Tiết kiệm pin, tắt bóng')}</span></div>
         <div class="w3d-setrow"><span>Rung màn hình</span><span>${opt('shake', true, 'Bật')}${opt('shake', false, 'Tắt')}</span></div>
         <div class="w3d-setrow"><span>Âm thanh</span><span>${opt('sound', true, 'Bật')}${opt('sound', false, 'Tắt')}</span></div>
         <div class="w3d-setrow"><span>Ánh sáng</span><span>${opt('clock', 'real', 'Theo giờ thật')}${opt('clock', 'day', 'Luôn ban ngày')}</span></div>
@@ -1160,7 +1173,7 @@ async function mountInner(el, host) {
     }
     hero.update(frameDt);
     for (const n of npcs) {
-      const far = Math.abs(n.z - P.z) > 30 || Math.abs(n.x - P.x) > 24;
+      const far = Math.abs(n.z - P.z) > FAR || Math.abs(n.x - P.x) > 24;
       n.act.obj.visible = !far; n.shadow.visible = !far;
       if (far) continue;
       n.act.obj.position.set(n.x, heightAt(n.x, n.z), n.z); n.sp.mesh.position.set(n.x, 0, n.z);
@@ -1182,7 +1195,7 @@ async function mountInner(el, host) {
       const v = m.view;
       if (!m.alive) { if (v.obj.visible) v.update(frameDt); continue; }
       // xa camera thì ẩn và không tính hoạt ảnh (nhân vật có da tắt cắt khung nên phải tự ẩn)
-      const far = Math.abs(m.z - P.z) > 30 || Math.abs(m.x - P.x) > 24;
+      const far = Math.abs(m.z - P.z) > FAR || Math.abs(m.x - P.x) > 24;
       v.obj.visible = !far; m.shadow.visible = !far;
       if (far) continue;
       let mx = m.x, mz = m.z;
@@ -1198,7 +1211,9 @@ async function mountInner(el, host) {
       v.obj.rotation.y = m.yaw;
       if (!v.busy()) v.act(m.moving ? 'walk' : 'idle');
       v.setTint(m.flash);
-      v.update(frameDt);
+      // quái không trong trận và cách xa > 12 m: hoạt ảnh tính cách khung (đỡ tốn CPU điện thoại)
+      m.adt = (m.adt || 0) + frameDt;
+      if (battle?.m === m || Math.hypot(m.x - P.x, m.z - P.z) < 12 || (m.odd = !m.odd)) { v.update(m.adt); m.adt = 0; }
       m.shadow.position.set(mx, 0.04, mz);
     }
     for (const n of npcs) n.shadow.position.set(n.x, 0.04, n.z);
@@ -1259,6 +1274,7 @@ async function mountInner(el, host) {
     let dt = Math.min(0.1, (now - last) / 1000); last = now;
     frameAvg += ((dt * 1000) - frameAvg) * 0.03;
     if (frameAvg > 26 && pr > 1 && now > 4000) { pr = Math.max(1, pr - 0.2); renderer.setPixelRatio(pr); resize(); frameAvg = 16; }
+    else if (SHADOW && pr <= 1 && frameAvg > 30 && now > 6000) { slowT += dt; if (slowT > 3) dropShadows(); } else slowT = 0;
     const t = now / 1000;
     frameDt = dt;
     if (freeze > 0) { freeze -= dt; dt = 0; }
