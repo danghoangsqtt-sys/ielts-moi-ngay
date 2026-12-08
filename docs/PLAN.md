@@ -71,7 +71,7 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] Bộ hình nhân vật mới (xong ở v1.3.1).
 
 ## v1.15+ · Phase 7: Thế giới Phiêu lưu 2D (MapleStory × Ghost Online × Pokémon, 100% offline)
-- [ ] Chặng 1 (v1.15.0): Thế giới 2D cuộn ngang nhiều tầng nền (`<canvas>` thuần, 0 backend/API): Làng Khởi Nguyên + Đồng Cỏ A1–A2 + Rừng Sương B1–B2, di chuyển/nhảy/leo thang/cổng dịch chuyển, chạm quái mở chiến đấu IELTS ngay trên nền 2D, thu phục Linh thú kiểu Pokémon vào Sổ Linh Thú & đem theo trên bản đồ, NPC đối thoại tiếng Anh + nhiệm vụ săn quái, rương kho báu.
+- [x] Chặng 1 (v1.15.0): Thế giới 2D cuộn ngang nhiều tầng nền (`<canvas>` thuần, `js/rpg-data.js` + `js/rpg-world.js`, 0 backend/API): Làng Khởi Nguyên + Đồng Cỏ A1–A2 + Rừng Sương B1–B2, di chuyển/nhảy/leo thang/cổng dịch chuyển, chạm quái mở chiến đấu IELTS ngay trên nền 2D, thu phục 8 loài Linh thú kiểu Pokémon vào Sổ Linh Thú & đem theo đi dạo, 3 NPC đối thoại tiếng Anh + 4 nhiệm vụ làng + cửa hàng Linh Cầu + rương kho báu trên bệ cao (`SCHEMA_VERSION = 5`, `ielts-v24`).
 - [ ] Chặng 2 (v1.16.0): Mở rộng Thành Cổ B2 & Đền Bóng Tối C1–C2, Boss vùng, Rèn & cường hoá vũ khí đổi hình trên nhân vật 2D, tiến hoá Linh thú theo số từ đã ôn đúng & chuỗi cốt truyện NPC.
 
 ## Rủi ro

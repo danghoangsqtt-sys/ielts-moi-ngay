@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 1, 2, 3, 4 & 6 · Hoàn thành (v1.14.0 · chờ duyệt đẩy `main`; Phase 5 bị chặn chờ đồng ý chi phí/máy chủ)
-- **Current Task**: Hoàn thành toàn bộ Phase 1–4 & 6
-- **Last Activity**: 2026-12-08 · hoàn tất Phase 4 (v1.14.0, `ielts-v23`, 10/10 smoke test PASS)
+- **Current Phase**: Phase 7 · Chặng 1 Hoàn thành (v1.15.0 trên `feat/rpg-world`; `main` đang ở `v1.14.0` đã đẩy Vercel)
+- **Current Task**: 7.1 Thế giới Phiêu lưu 2D Chặng 1 (xong) → chờ duyệt đẩy hoặc làm Chặng 2
+- **Last Activity**: 2026-12-08 · đẩy `v1.14.0` lên `main`, hoàn tất Phase 7 Chặng 1 (`v1.15.0`, `ielts-v24`, 11/11 smoke test PASS)
 
 ## Progress Overview
 ```
@@ -14,7 +14,7 @@ Phase 3: Nói và Viết có tiêu chí      [██████████] 10
 Phase 4: Vòng lặp với Claude          [██████████] 100%
 Phase 5: Máy chủ tuỳ chọn             [CANCELLED ] (100% local, không backend/API)
 Phase 6: Kỷ luật học tập (FEAT-1)     [██████████] 100%
-Phase 7: Thế giới Phiêu lưu 2D (RPG)  [░░░░░░░░░░] 0% (Chặng 1 trên feat/rpg-world)
+Phase 7: Thế giới Phiêu lưu 2D (RPG)  [█████░░░░░] 50% (Chặng 1 xong v1.15.0 trên feat/rpg-world)
 ─────────────────────────────────────────────────────
 Overall (22 tasks):                      [█████████░] 86%
 ```

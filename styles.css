@@ -433,3 +433,36 @@ mark.w{background:var(--yellow-bg);color:inherit;border-radius:3px;padding:0 2px
 .bdelta.up{color:var(--green);font-weight:600}
 .bdelta.dn{color:var(--red);font-weight:600}
 .wpcard{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin:10px 0}
+
+/* Thế giới Phiêu lưu 2D (Phase 7 · MapleStory × Ghost Online × Pokémon) */
+.rpgbanner{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px;margin:0 0 14px;border:0;border-radius:12px;cursor:pointer;color:#fff;
+  background:linear-gradient(135deg,#2b4c7e 0%,#4e3d8f 55%,#2fa38a 100%);box-shadow:0 4px 14px rgba(43,76,126,.28)}
+.rpgbanner b{display:block;font-size:1rem}.rpgbanner .small{opacity:.92}
+.rpgbanner .cb-em{font-size:2rem;line-height:1}.rpgbanner .cb-go{font-size:1.6rem;opacity:.85}
+.rpg-wrap{display:flex;flex-direction:column;gap:8px;user-select:none;-webkit-user-select:none}
+.rpg-hrow{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2);font-size:.82rem}
+.rpg-stage{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line-2);background:#1b2038;touch-action:none}
+#rpgCanvas{display:block;width:100%;height:auto;aspect-ratio:3/2;image-rendering:pixelated}
+.rpg-zonepill{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:999px;background:rgba(20,24,38,.74);color:#fff;font-size:.72rem;font-weight:600;pointer-events:none}
+.rpg-hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);max-width:calc(100% - 16px);padding:5px 10px;border-radius:999px;background:rgba(20,24,38,.86);color:#fff;font-size:.76rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.rpg-ctrl{display:flex;align-items:center;gap:8px}
+.rpg-dpad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:1}
+.rpg-k{min-height:46px;padding:0;font-size:1.05rem;font-weight:700;touch-action:none}
+.rpg-k.on{background:var(--blue-bg);border-color:var(--blue);color:var(--blue)}
+.rpg-act{min-height:46px;padding:0 12px;font-size:.86rem;white-space:nowrap;flex:none}
+.rpg-bar{display:flex;gap:6px}
+.rpg-modal{margin-top:4px;padding:12px;border:1px solid var(--line-2);border-radius:12px;background:var(--bg);box-shadow:0 4px 16px rgba(15,15,15,.08)}
+.rpg-arena{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border-radius:10px;background:var(--bg-2)}
+.rpg-arena.hurt{animation:twshake .3s}
+.rpg-unit{display:flex;flex-direction:column;align-items:center;gap:3px;width:42%}
+.rpg-unit img.hit{animation:twshake .28s}
+.rpg-vs{font-weight:800;font-size:.82rem;color:var(--muted)}
+.rpg-hpbar{width:100%;height:7px;border-radius:4px;background:var(--line);overflow:hidden}
+.rpg-hpbar i{display:block;height:100%;background:var(--red);transition:width .2s}
+.rpg-hpbar.my i{background:var(--green)}
+.rpg-qbox{padding:10px;border-radius:8px;background:var(--bg-2);text-align:center;margin:6px 0}
+.rpg-qword{font-size:1.15rem;font-weight:700;margin-top:2px}
+.rpg-opts{margin-top:6px}
+.rpg-petgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.rpg-pet{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2)}
+.rpg-pet.got{background:var(--bg);border-color:color-mix(in srgb,var(--blue) 35%,transparent)}

@@ -139,10 +139,11 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 | Khoá `meta` | Nội dung |
 |---|---|
 | `settings` | newPerDay, remindTime, remindTimes[3], disciplineMode, rate, accent, autoOpen, target |
-| `schemaVersion` | số phiên bản cấu trúc dữ liệu hiện tại (`4`), quản lý bởi `js/migrate.js` |
+| `schemaVersion` | số phiên bản cấu trúc dữ liệu hiện tại (`5`), quản lý bởi `js/migrate.js` |
 | `seenCorrect` | bản đồ `id câu/bài → YYYY-MM-DD` đã làm đúng, tránh lặp trong 14 ngày |
 | `writings`, `speakings` | danh sách bài viết (kèm bảng tự chấm 4 tiêu chí) và bản ghi luyện nói cục bộ |
 | `weekPlan`, `reports` | kế hoạch tuần từ Claude (`week`, `weekEnd`, `focus[]`, `quests[]`) và lịch sử báo cáo tuần (tối đa 26 tuần) |
+| `rpg` | tiến độ Thế giới Phiêu lưu 2D (`zone`, `heroCls`, `orbs`, `pets`, `seen`, `activePet`, `npcQuests`, `chests`, `defeated`) |
 | `log` | theo ngày: reviews, games, grammar, linked, listening, reading, pron, ipa, speak, words, tfbest, boss, bossPerfect, mock, allq, frozen |
 | `hero` | name, hair, xp{kỹ năng}, base{kỹ năng} |
 | `wallet`, `inv`, `owned`, `equip`, `boost` | vàng/kim cương, vật phẩm, đồ đã mua, đồ đang dùng, hạn x2 EXP |

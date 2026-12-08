@@ -7,9 +7,9 @@
     "docs/brainstorm/session-2026-12-07.md"
   ],
   "current_phase": 7,
-  "current_task": "7.1",
-  "status": "deploying_v1_14_and_starting_phase7_rpg_2d",
-  "next_action": "Đẩy v1.14.0 lên main cho Vercel triển khai, sau đó tạo nhánh feat/rpg-world lập trình Phase 7 Chặng 1 (Thế giới Phiêu lưu 2D MapleStory x Ghost Online x Pokémon, 100% offline trên điện thoại)",
+  "current_task": "7.2",
+  "status": "phase7_stage1_complete_on_feat_rpg_world",
+  "next_action": "Hoàn tất Phase 7 Chặng 1 (Thế giới Phiêu lưu 2D v1.15.0, ielts-v24, 11/11 smoke test PASS) trên nhánh feat/rpg-world. Chờ người học chọn: đẩy v1.15.0 lên main (Vercel) hay làm tiếp Chặng 2 (Thành Cổ B2, Đền Bóng Tối C1-C2, Rèn vũ khí, tiến hoá Linh thú).",
   "constraints": [
     "100% tài nguyên điện thoại (IndexedDB + Cache Storage), KHÔNG đám mây, KHÔNG backend, KHÔNG API",
     "Kết nối Claude chỉ qua trao đổi báo cáo & nhập JSON",

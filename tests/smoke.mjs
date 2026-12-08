@@ -49,7 +49,7 @@ async function waitForCDP() {
         const page = (await r.json()).find((t) => t.type === 'page' && t.webSocketDebuggerUrl);
         if (page) return page.webSocketDebuggerUrl;
       }
-    } catch {}
+    } catch { }
     await sleep(250);
   }
   throw new Error('Không kết nối được Chrome DevTools');
@@ -131,10 +131,11 @@ try {
   await cdp.send('Page.navigate', { url: urlArg });
   await sleep(2200);
   const st0 = await idbMeta();
-  assert(st0.meta.schemaVersion === 4, 'schemaVersion phải là 4, thực tế: ' + st0.meta.schemaVersion);
+  assert(st0.meta.schemaVersion === 5, 'schemaVersion phải là 5, thực tế: ' + st0.meta.schemaVersion);
   assert(st0.meta.seenCorrect && typeof st0.meta.seenCorrect === 'object', 'Thiếu meta.seenCorrect sau migrate');
   assert(Array.isArray(st0.meta.writings) && Array.isArray(st0.meta.speakings), 'Thiếu meta.writings / speakings sau migrate');
   assert(Array.isArray(st0.meta.reports) && 'weekPlan' in st0.meta, 'Thiếu meta.reports / weekPlan sau migrate');
+  assert(st0.meta.rpg && st0.meta.rpg.zone === 'village' && st0.meta.rpg.orbs === 3, 'Thiếu meta.rpg sau migrate');
   assert((st0.meta.bankExtra?.vocab?.length || 0) >= 2 && (st0.meta.bankExtra?.reading?.length || 0) >= 1, 'sample-lesson bank chưa nhập vào bankExtra');
   assert(st0.cardsCount >= 40, 'autoFeed phải nạp đủ ≥ 40 thẻ, thực tế: ' + st0.cardsCount);
   await checkNoOverflow('Hôm nay');
@@ -364,7 +365,43 @@ try {
   assert(afterRep.meta.reports?.length >= 3, 'Sao chép báo cáo chưa lưu mốc tuần vào meta.reports: ' + afterRep.meta.reports?.length);
   assert(repCheck.hasBandSvg && repCheck.hasEstLabel && repCheck.skillRows === 7, 'Biểu đồ Band ước tính render lỗi: ' + JSON.stringify(repCheck));
 
-  // 10. Giả lập dữ liệu cũ v1.3 (không có schemaVersion, không có remindTimes, không có rank, không có seenCorrect) -> migrate() nâng cấp an toàn
+  // 10. Kiểm tra Phase 7 Chặng 1: Thế giới Phiêu lưu 2D (Canvas MapleStory x Ghost Online x Pokémon)
+  await cdp.eval(`document.querySelector('[data-tab="games"]')?.click()`);
+  await sleep(500);
+  await cdp.eval(`document.querySelector('#openRpg')?.click()`);
+  await sleep(700);
+  await checkNoOverflow('Thế giới Phiêu lưu 2D (Làng Khởi Nguyên)');
+  const rpg0 = await cdp.eval(`({ hasCanvas: !!document.querySelector('#rpgCanvas'), zone: document.querySelector('#rpgZonePill')?.textContent })`);
+  assert(rpg0.hasCanvas && rpg0.zone === 'Làng Khởi Nguyên', 'Thế giới 2D khởi tạo lỗi: ' + JSON.stringify(rpg0));
+  // Mở Sổ Linh Thú (8 loài)
+  await cdp.eval(`document.querySelector('#rpgBtnPets')?.click()`);
+  await sleep(300);
+  const petCards = await cdp.eval(`document.querySelectorAll('.rpg-pet').length`);
+  assert(petCards === 8, 'Sổ Linh Thú phải có đủ 8 loài, thực tế: ' + petCards);
+  await cdp.eval(`document.querySelector('#pClose')?.click()`);
+  await sleep(200);
+  // Mở Nhiệm vụ làng & nhận 1 nhiệm vụ
+  await cdp.eval(`document.querySelector('#rpgBtnQuests')?.click()`);
+  await sleep(300);
+  await cdp.eval(`document.querySelector('[data-qacc="q_meadow3"]')?.click()`);
+  await sleep(300);
+  await cdp.eval(`document.querySelector('#qClose')?.click()`);
+  await sleep(200);
+  // Dịch chuyển sang Đồng Cỏ A1–A2 rồi Rừng Sương B1–B2
+  await cdp.eval(`document.querySelector('#rpgBtnMap')?.click()`);
+  await sleep(300);
+  await cdp.eval(`document.querySelector('[data-zone="meadow"]')?.click()`);
+  await sleep(500);
+  await checkNoOverflow('Thế giới 2D (Đồng Cỏ A1–A2)');
+  await cdp.eval(`document.querySelector('#rpgBtnMap')?.click()`);
+  await sleep(300);
+  await cdp.eval(`document.querySelector('[data-zone="mistforest"]')?.click()`);
+  await sleep(500);
+  await checkNoOverflow('Thế giới 2D (Rừng Sương B1–B2)');
+  const afterRpg = await idbMeta();
+  assert(afterRpg.meta.rpg?.zone === 'mistforest' && afterRpg.meta.rpg?.npcQuests?.q_meadow3?.accepted === true, 'Trạng thái RPG chưa lưu vào IndexedDB');
+
+  // 11. Giả lập dữ liệu cũ v1.3 (không có schemaVersion, không có remindTimes, không có rank, không có seenCorrect) -> migrate() nâng cấp an toàn
   await cdp.eval(`(async () => {
     const d = await new Promise((res, rej) => { const r = indexedDB.open('ielts-app', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
     await new Promise((res, rej) => {
@@ -379,10 +416,11 @@ try {
   await cdp.send('Page.reload', { ignoreCache: true });
   await sleep(1500);
   const stMig = await idbMeta();
-  assert(stMig.meta.schemaVersion === 4, 'Migration v1.3 -> schemaVersion 4 thất bại');
+  assert(stMig.meta.schemaVersion === 5, 'Migration v1.3 -> schemaVersion 5 thất bại');
   assert(stMig.meta.seenCorrect && typeof stMig.meta.seenCorrect === 'object', 'Migration thiếu seenCorrect');
   assert(Array.isArray(stMig.meta.writings) && Array.isArray(stMig.meta.speakings), 'Migration thiếu writings/speakings');
   assert(Array.isArray(stMig.meta.reports) && 'weekPlan' in stMig.meta, 'Migration thiếu reports/weekPlan');
+  assert(stMig.meta.rpg && stMig.meta.rpg.orbs === 3, 'Migration thiếu meta.rpg');
   assert(stMig.meta.settings.remindTimes?.[2] === '21:30', 'Migration giữ remindTime cũ thất bại');
   assert(stMig.meta.hero.name === 'OldUser' && stMig.meta.hero.xp.voc === 40, 'Migration làm mất dữ liệu hero cũ');
   assert(stMig.meta.rank && stMig.meta.rank.st.voc === 20, 'Migration tạo rank từ EXP cũ thất bại');
@@ -391,12 +429,12 @@ try {
   assert(pageErrors.length === 0, 'Page errors: ' + pageErrors.join('; '));
   assert(failedNet.length === 0, 'Failed network: ' + failedNet.join('; '));
 
-  console.log('SMOKE_TEST_PASS: 10/10 checks passed (390x844, 0 console errors, 0 failed requests, 0 overflow, seenCorrect=' + seenKeys1.length + ', sawFill=' + sawFillInput + ', writingSaved=true, prepTimer=' + spkPrep1 + ', reports=' + afterRep.meta.reports.length + ', bandSvg=true)');
+  console.log('SMOKE_TEST_PASS: 11/11 checks passed (390x844, 0 console errors, 0 failed requests, 0 overflow, seenCorrect=' + seenKeys1.length + ', sawFill=' + sawFillInput + ', writingSaved=true, prepTimer=' + spkPrep1 + ', reports=' + afterRep.meta.reports.length + ', bandSvg=true, rpg2D=true)');
 } catch (e) {
   console.error(e.message || e);
   process.exitCode = 1;
 } finally {
-  try { ws?.close(); } catch {}
+  try { ws?.close(); } catch { }
   chrome.kill();
-  try { fs.rmSync(userDir, { recursive: true, force: true }); } catch {}
+  try { fs.rmSync(userDir, { recursive: true, force: true }); } catch { }
 }

@@ -65,6 +65,23 @@ const MIGRATIONS = {
     const wp = await getMeta('weekPlan', undefined);
     if (wp === undefined) await setMeta('weekPlan', null);
   },
+  5: async () => {
+    // Khởi tạo meta.rpg cho Thế giới Phiêu lưu 2D (Phase 7 · MapleStory × Ghost Online × Pokémon)
+    const cur = await getMeta('rpg', null);
+    if (!cur || typeof cur !== 'object') {
+      await setMeta('rpg', {
+        zone: 'village',
+        orbs: 3,
+        pets: {},
+        seen: [],
+        activePet: null,
+        npcQuests: {},
+        chests: {},
+        defeated: {},
+        battlesToday: { date: '', count: 0 },
+      });
+    }
+  },
 };
 
 export async function migrate() {
