@@ -47,7 +47,7 @@ main{padding:0 20px calc(96px + var(--safe-b));max-width:720px;margin:0 auto}
 
 .callout{display:flex;gap:10px;padding:14px 16px;border-radius:var(--radius);background:var(--gray-bg);margin:0 0 12px}
 .callout .ci{font-size:1.15rem;line-height:1.45}
-.callout.blue{background:var(--blue-bg)}.callout.yellow{background:var(--yellow-bg)}
+.callout.blue{background:var(--blue-bg)}.callout.yellow{background:var(--yellow-bg)}.callout.red{background:var(--red-bg);color:var(--text);border:1px solid color-mix(in srgb,var(--red) 28%,transparent)}
 
 /* Nút */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line-2);background:var(--bg);border-radius:6px;padding:8px 12px;cursor:pointer;min-height:40px;text-decoration:none;color:var(--text);font-size:.94rem;font-weight:500;transition:background .1s}
@@ -394,3 +394,42 @@ mark.w{background:var(--yellow-bg);color:inherit;border-radius:3px;padding:0 2px
   background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 30%,#fff),color-mix(in srgb,var(--tc) 8%,#fff))}
 .th-em{font-size:3rem;line-height:1;width:72px;height:72px;display:flex;align-items:center;justify-content:center;border-radius:18px;background:rgba(255,255,255,.7);flex:none}
 .th-name{font-size:1.15rem;font-weight:700}.th-prev{margin-top:4px;letter-spacing:2px}
+
+/* Kỷ luật học tập: 3 phiên/ngày, cảnh báo phạt & kiểm tra trí nhớ (v1.10) */
+.slotcard{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin:0 0 12px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.slot{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:8px;border:1px solid var(--line);background:var(--bg-2);font-size:.8rem;text-align:center}
+.slot b{font-size:.82rem}.slot small{font-size:.7rem;color:var(--muted)}
+.slot.done{background:var(--green-bg);border-color:color-mix(in srgb,var(--green) 35%,transparent);color:var(--green)}
+.slot.done small{color:var(--green)}
+.slot.now{border-color:var(--blue);background:var(--blue-bg)}
+.slot.due{border-color:color-mix(in srgb,var(--yellow-tx) 45%,transparent);background:var(--yellow-bg)}
+.slot.miss{background:var(--red-bg);border-color:color-mix(in srgb,var(--red) 30%,transparent);color:var(--red)}
+.slot.miss small{color:var(--red)}
+.rtimes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.rtimes input[type=time]{padding:6px 6px;font-size:.88rem}
+.cbox.warn{border-color:color-mix(in srgb,var(--red) 55%,transparent)}
+.cbox.warn .lvtitle{color:var(--red)}
+.penlist{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--red-bg);color:var(--text);font-size:.86rem;text-align:left}
+.penlist div+div{margin-top:4px}
+
+/* Thanh thông báo có bản mới (Task 1.3) */
+.sw-update{position:fixed;top:calc(52px + var(--safe-t));left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line-2);box-shadow:0 6px 20px rgba(0,0,0,.12);font-size:.86rem;font-weight:500;max-width:calc(100vw - 24px)}
+.sw-update .btn{min-height:32px;padding:4px 12px;font-size:.82rem}
+
+/* Biểu đồ SVG Task 1 & Bảng tự chấm Writing 4 tiêu chí (Phase 3) */
+.chartbox{margin:10px 0;padding:10px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg-2)}
+.cleg{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;color:var(--muted)}
+.cleg i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
+.rchip{display:flex;justify-content:center;gap:4px;padding:5px 4px;border-radius:6px;background:var(--bg-2);font-size:.76rem;color:var(--muted)}
+.rchip b{color:var(--text)}
+
+/* Biểu đồ Band ước tính & Kế hoạch tuần (Phase 4) */
+.bandchart{background:var(--bg);padding:12px 10px}
+.bskills{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.bskills .statrow{margin:4px 0}
+.bdelta{width:32px;text-align:right;font-size:.74rem;color:var(--muted);flex:none}
+.bdelta.up{color:var(--green);font-weight:600}
+.bdelta.dn{color:var(--red);font-weight:600}
+.wpcard{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin:10px 0}

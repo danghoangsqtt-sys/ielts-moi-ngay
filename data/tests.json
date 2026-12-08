@@ -1,1125 +1,3240 @@
 {
- "vocab": [
-  {
-   "lv": 1,
-   "q": "I usually ___ breakfast at 7 a.m.",
-   "options": [
-    "have",
-    "do",
-    "make",
-    "take"
-   ],
-   "answer": 0,
-   "explain": "have breakfast = ăn sáng"
-  },
-  {
-   "lv": 1,
-   "q": "The opposite of 'cheap' is ___.",
-   "options": [
-    "expensive",
-    "poor",
-    "small",
-    "easy"
-   ],
-   "answer": 0,
-   "explain": "cheap (rẻ) ↔ expensive (đắt)"
-  },
-  {
-   "lv": 1,
-   "q": "My brother works in a hospital. He is a ___.",
-   "options": [
-    "nurse",
-    "teacher",
-    "farmer",
-    "pilot"
-   ],
-   "answer": 0,
-   "explain": "nurse = y tá, làm ở bệnh viện"
-  },
-  {
-   "lv": 1,
-   "q": "It's raining. Take an ___.",
-   "options": [
-    "umbrella",
-    "ice",
-    "uniform",
-    "envelope"
-   ],
-   "answer": 0,
-   "explain": "umbrella = ô, dù"
-  },
-  {
-   "lv": 1,
-   "q": "Can I ___ your pen? I'll give it back later.",
-   "options": [
-    "borrow",
-    "lend",
-    "steal",
-    "keep"
-   ],
-   "answer": 0,
-   "explain": "borrow = mượn (của ai); lend = cho mượn"
-  },
-  {
-   "lv": 1,
-   "q": "We need to ___ the bus at 8 o'clock.",
-   "options": [
-    "catch",
-    "hold",
-    "carry",
-    "stay"
-   ],
-   "answer": 0,
-   "explain": "catch the bus = bắt xe buýt"
-  },
-  {
-   "lv": 2,
-   "q": "Many students find it hard to ___ attention in long lectures.",
-   "options": [
-    "pay",
-    "give",
-    "make",
-    "take"
-   ],
-   "answer": 0,
-   "explain": "pay attention = chú ý"
-  },
-  {
-   "lv": 2,
-   "q": "The city's population has ___ dramatically over the last decade.",
-   "options": [
-    "increased",
-    "raised",
-    "grown up",
-    "lifted"
-   ],
-   "answer": 0,
-   "explain": "increase (nội động từ) = tăng; raise cần tân ngữ"
-  },
-  {
-   "lv": 2,
-   "q": "'Affordable' means ___.",
-   "options": [
-    "có thể chi trả được",
-    "rất đắt",
-    "khó tìm",
-    "miễn phí"
-   ],
-   "answer": 0,
-   "explain": "affordable = giá phải chăng"
-  },
-  {
-   "lv": 2,
-   "q": "She made a ___ to study abroad next year.",
-   "options": [
-    "decision",
-    "choice of",
-    "mind",
-    "plan of"
-   ],
-   "answer": 0,
-   "explain": "make a decision to do sth = quyết định"
-  },
-  {
-   "lv": 2,
-   "q": "Regular exercise has a positive ___ on mental health.",
-   "options": [
-    "effect",
-    "affect",
-    "result",
-    "cause"
-   ],
-   "answer": 0,
-   "explain": "have an effect on = có tác động tới; affect là động từ"
-  },
-  {
-   "lv": 2,
-   "q": "The museum is ___ for its collection of ancient pottery.",
-   "options": [
-    "famous",
-    "popular",
-    "known as",
-    "well"
-   ],
-   "answer": 0,
-   "explain": "be famous for = nổi tiếng vì"
-  },
-  {
-   "lv": 3,
-   "q": "The government should ___ measures to protect endangered species.",
-   "options": [
-    "take",
-    "do",
-    "make",
-    "put"
-   ],
-   "answer": 0,
-   "explain": "take measures = thực hiện biện pháp"
-  },
-  {
-   "lv": 3,
-   "q": "A ___ majority of people now own a smartphone.",
-   "options": [
-    "vast",
-    "wide",
-    "high",
-    "heavy"
-   ],
-   "answer": 0,
-   "explain": "a vast majority = đại đa số"
-  },
-  {
-   "lv": 3,
-   "q": "'Detrimental' is closest in meaning to ___.",
-   "options": [
-    "harmful",
-    "helpful",
-    "temporary",
-    "essential"
-   ],
-   "answer": 0,
-   "explain": "detrimental = có hại"
-  },
-  {
-   "lv": 3,
-   "q": "The number of tourists ___ a peak in July.",
-   "options": [
-    "reached",
-    "arrived",
-    "got",
-    "made"
-   ],
-   "answer": 0,
-   "explain": "reach a peak = đạt đỉnh (hay dùng trong Writing Task 1)"
-  },
-  {
-   "lv": 3,
-   "q": "Online learning offers greater ___ for working adults.",
-   "options": [
-    "flexibility",
-    "flexible",
-    "flexibly",
-    "flex"
-   ],
-   "answer": 0,
-   "explain": "Sau tính từ greater cần danh từ: flexibility"
-  },
-  {
-   "lv": 3,
-   "q": "Young people are increasingly ___ on social media for news.",
-   "options": [
-    "reliant",
-    "rely",
-    "reliance",
-    "reliable"
-   ],
-   "answer": 0,
-   "explain": "be reliant on = phụ thuộc vào"
-  },
-  {
-   "lv": 4,
-   "q": "Rapid urbanisation has ___ pressure on housing and infrastructure.",
-   "options": [
-    "placed",
-    "made",
-    "given",
-    "done"
-   ],
-   "answer": 0,
-   "explain": "place/put pressure on = gây áp lực lên"
-  },
-  {
-   "lv": 4,
-   "q": "The figures ___ considerably between the two countries.",
-   "options": [
-    "varied",
-    "variety",
-    "various",
-    "variable"
-   ],
-   "answer": 0,
-   "explain": "Cần động từ: vary considerably = khác nhau đáng kể"
-  },
-  {
-   "lv": 4,
-   "q": "'Mitigate' is closest in meaning to ___.",
-   "options": [
-    "make less severe",
-    "make worse",
-    "explain",
-    "ignore"
-   ],
-   "answer": 0,
-   "explain": "mitigate = giảm nhẹ"
-  },
-  {
-   "lv": 4,
-   "q": "There is a growing ___ that climate change requires urgent action.",
-   "options": [
-    "consensus",
-    "consent",
-    "census",
-    "sense"
-   ],
-   "answer": 0,
-   "explain": "consensus = sự đồng thuận"
-  },
-  {
-   "lv": 4,
-   "q": "Governments must strike a ___ between economic growth and environmental protection.",
-   "options": [
-    "balance",
-    "deal",
-    "line",
-    "point"
-   ],
-   "answer": 0,
-   "explain": "strike a balance = cân bằng"
-  },
-  {
-   "lv": 4,
-   "q": "The proportion of graduates who found jobs rose ___ from 60% to 75%.",
-   "options": [
-    "steadily",
-    "steady",
-    "steadiness",
-    "stead"
-   ],
-   "answer": 0,
-   "explain": "Bổ nghĩa cho động từ rose cần trạng từ: steadily"
-  },
-  {
-   "lv": 5,
-   "q": "The policy was criticised for its ___ consequences, which nobody had foreseen.",
-   "options": [
-    "unintended",
-    "unattended",
-    "unintelligent",
-    "uninterested"
-   ],
-   "answer": 0,
-   "explain": "unintended consequences = hệ quả ngoài ý muốn"
-  },
-  {
-   "lv": 5,
-   "q": "'Ubiquitous' means ___.",
-   "options": [
-    "found everywhere",
-    "very rare",
-    "extremely old",
-    "hard to understand"
-   ],
-   "answer": 0,
-   "explain": "ubiquitous = có mặt ở khắp nơi"
-  },
-  {
-   "lv": 5,
-   "q": "Critics argue that the benefits of the scheme are ___ by its costs.",
-   "options": [
-    "outweighed",
-    "overweight",
-    "outgrown",
-    "overcome"
-   ],
-   "answer": 0,
-   "explain": "be outweighed by = bị lấn át bởi"
-  },
-  {
-   "lv": 5,
-   "q": "The data ___ the hypothesis that sleep improves memory.",
-   "options": [
-    "corroborate",
-    "corrode",
-    "collaborate",
-    "contradict with"
-   ],
-   "answer": 0,
-   "explain": "corroborate = củng cố, xác nhận"
-  },
-  {
-   "lv": 5,
-   "q": "His argument was ___: it seemed reasonable but was actually flawed.",
-   "options": [
-    "specious",
-    "spacious",
-    "special",
-    "specific"
-   ],
-   "answer": 0,
-   "explain": "specious = nghe có vẻ hợp lý nhưng sai"
-  },
-  {
-   "lv": 5,
-   "q": "The two theories are not mutually ___.",
-   "options": [
-    "exclusive",
-    "excluded",
-    "exclusion",
-    "excluding"
-   ],
-   "answer": 0,
-   "explain": "mutually exclusive = loại trừ lẫn nhau"
-  }
- ],
- "grammar": [
-  {
-   "lv": 1,
-   "q": "She ___ to school every day.",
-   "options": [
-    "goes",
-    "go",
-    "going",
-    "is go"
-   ],
-   "answer": 0,
-   "explain": "Hiện tại đơn, chủ ngữ số ít: goes"
-  },
-  {
-   "lv": 1,
-   "q": "There ___ many people at the party last night.",
-   "options": [
-    "were",
-    "was",
-    "are",
-    "is"
-   ],
-   "answer": 0,
-   "explain": "Quá khứ + danh từ số nhiều: were"
-  },
-  {
-   "lv": 1,
-   "q": "I have lived here ___ 2019.",
-   "options": [
-    "since",
-    "for",
-    "from",
-    "at"
-   ],
-   "answer": 0,
-   "explain": "since + mốc thời gian"
-  },
-  {
-   "lv": 1,
-   "q": "This book is ___ than that one.",
-   "options": [
-    "more interesting",
-    "interestinger",
-    "most interesting",
-    "more interest"
-   ],
-   "answer": 0,
-   "explain": "So sánh hơn tính từ dài: more + adj"
-  },
-  {
-   "lv": 1,
-   "q": "Did you ___ the news yesterday?",
-   "options": [
-    "watch",
-    "watched",
-    "watching",
-    "watches"
-   ],
-   "answer": 0,
-   "explain": "Sau did dùng động từ nguyên mẫu"
-  },
-  {
-   "lv": 1,
-   "q": "He can't come to the phone because he ___ dinner now.",
-   "options": [
-    "is cooking",
-    "cooks",
-    "cooked",
-    "cook"
-   ],
-   "answer": 0,
-   "explain": "now → hiện tại tiếp diễn"
-  },
-  {
-   "lv": 2,
-   "q": "If it rains tomorrow, we ___ at home.",
-   "options": [
-    "will stay",
-    "would stay",
-    "stayed",
-    "stay will"
-   ],
-   "answer": 0,
-   "explain": "Câu điều kiện loại 1: If + hiện tại, will + V"
-  },
-  {
-   "lv": 2,
-   "q": "I've never ___ to Japan.",
-   "options": [
-    "been",
-    "went",
-    "go",
-    "going"
-   ],
-   "answer": 0,
-   "explain": "have been to = đã từng đến"
-  },
-  {
-   "lv": 2,
-   "q": "The report ___ by the manager last week.",
-   "options": [
-    "was written",
-    "wrote",
-    "has written",
-    "is writing"
-   ],
-   "answer": 0,
-   "explain": "Bị động quá khứ: was + V3"
-  },
-  {
-   "lv": 2,
-   "q": "She asked me where ___.",
-   "options": [
-    "I lived",
-    "did I live",
-    "do I live",
-    "lived I"
-   ],
-   "answer": 0,
-   "explain": "Câu hỏi gián tiếp: không đảo ngữ, lùi thì"
-  },
-  {
-   "lv": 2,
-   "q": "Although he was tired, ___ kept working.",
-   "options": [
-    "he",
-    "but he",
-    "so he",
-    "and he"
-   ],
-   "answer": 0,
-   "explain": "Although không đi cùng but/so"
-  },
-  {
-   "lv": 2,
-   "q": "By the time we arrived, the film ___.",
-   "options": [
-    "had started",
-    "has started",
-    "starts",
-    "was start"
-   ],
-   "answer": 0,
-   "explain": "Hành động xảy ra trước một hành động quá khứ: quá khứ hoàn thành"
-  },
-  {
-   "lv": 3,
-   "q": "The number of students ___ increased since 2010.",
-   "options": [
-    "has",
-    "have",
-    "are",
-    "were"
-   ],
-   "answer": 0,
-   "explain": "The number of + N số nhiều → động từ số ít"
-  },
-  {
-   "lv": 3,
-   "q": "People who ___ regularly tend to live longer.",
-   "options": [
-    "exercise",
-    "exercises",
-    "exercising",
-    "to exercise"
-   ],
-   "answer": 0,
-   "explain": "who thay cho people (số nhiều) → exercise"
-  },
-  {
-   "lv": 3,
-   "q": "If I ___ more time, I would learn another language.",
-   "options": [
-    "had",
-    "have",
-    "will have",
-    "would have"
-   ],
-   "answer": 0,
-   "explain": "Câu điều kiện loại 2: If + quá khứ đơn"
-  },
-  {
-   "lv": 3,
-   "q": "She is used to ___ up early.",
-   "options": [
-    "getting",
-    "get",
-    "got",
-    "gets"
-   ],
-   "answer": 0,
-   "explain": "be used to + V-ing = quen với việc"
-  },
-  {
-   "lv": 3,
-   "q": "The chart shows the percentage of households ___ owned a car.",
-   "options": [
-    "that",
-    "what",
-    "whose",
-    "where"
-   ],
-   "answer": 0,
-   "explain": "Mệnh đề quan hệ cho vật/nhóm: that/which"
-  },
-  {
-   "lv": 3,
-   "q": "Despite ___ hard, he failed the exam.",
-   "options": [
-    "studying",
-    "he studied",
-    "study",
-    "to study"
-   ],
-   "answer": 0,
-   "explain": "Despite + V-ing / danh từ"
-  },
-  {
-   "lv": 4,
-   "q": "Not only ___ prices rise, but wages also fell.",
-   "options": [
-    "did",
-    "do",
-    "had",
-    "were"
-   ],
-   "answer": 0,
-   "explain": "Đảo ngữ Not only + trợ động từ + S + V"
-  },
-  {
-   "lv": 4,
-   "q": "Had I known about the traffic, I ___ earlier.",
-   "options": [
-    "would have left",
-    "would leave",
-    "had left",
-    "will leave"
-   ],
-   "answer": 0,
-   "explain": "Đảo ngữ điều kiện loại 3"
-  },
-  {
-   "lv": 4,
-   "q": "The proportion of elderly people is expected ___ by 2050.",
-   "options": [
-    "to double",
-    "doubling",
-    "double",
-    "doubled"
-   ],
-   "answer": 0,
-   "explain": "be expected to + V"
-  },
-  {
-   "lv": 4,
-   "q": "___ the high cost, many families still choose private schools.",
-   "options": [
-    "Despite",
-    "Although",
-    "However",
-    "Because"
-   ],
-   "answer": 0,
-   "explain": "Despite + cụm danh từ"
-  },
-  {
-   "lv": 4,
-   "q": "The project, ___ was funded by the EU, was completed in 2020.",
-   "options": [
-    "which",
-    "that",
-    "what",
-    "who"
-   ],
-   "answer": 0,
-   "explain": "Mệnh đề không xác định (có dấu phẩy): dùng which, không dùng that"
-  },
-  {
-   "lv": 4,
-   "q": "Sales rose sharply, ___ a peak of 500 units in May.",
-   "options": [
-    "reaching",
-    "reached",
-    "reach",
-    "to reached"
-   ],
-   "answer": 0,
-   "explain": "Mệnh đề rút gọn chỉ kết quả: V-ing"
-  },
-  {
-   "lv": 5,
-   "q": "Rarely ___ such a dramatic shift in public opinion.",
-   "options": [
-    "have we seen",
-    "we have seen",
-    "we saw",
-    "did we saw"
-   ],
-   "answer": 0,
-   "explain": "Rarely đầu câu → đảo ngữ"
-  },
-  {
-   "lv": 5,
-   "q": "It is high time the government ___ action.",
-   "options": [
-    "took",
-    "takes",
-    "take",
-    "will take"
-   ],
-   "answer": 0,
-   "explain": "It's high time + S + quá khứ đơn"
-  },
-  {
-   "lv": 5,
-   "q": "Were the policy ___, thousands of jobs would be lost.",
-   "options": [
-    "to be introduced",
-    "introducing",
-    "introduces",
-    "introduce"
-   ],
-   "answer": 0,
-   "explain": "Đảo ngữ Were + S + to V (điều kiện loại 2)"
-  },
-  {
-   "lv": 5,
-   "q": "The findings, ___ in a leading journal, sparked a heated debate.",
-   "options": [
-    "published",
-    "publishing",
-    "were published",
-    "publish"
-   ],
-   "answer": 0,
-   "explain": "Rút gọn mệnh đề bị động: V3"
-  },
-  {
-   "lv": 5,
-   "q": "Little ___ that the decision would backfire.",
-   "options": [
-    "did they realise",
-    "they realised",
-    "they did realise",
-    "realised they"
-   ],
-   "answer": 0,
-   "explain": "Little đầu câu → đảo ngữ"
-  },
-  {
-   "lv": 5,
-   "q": "So severe ___ the drought that crops failed across the region.",
-   "options": [
-    "was",
-    "it was",
-    "were",
-    "had"
-   ],
-   "answer": 0,
-   "explain": "So + adj + be + S + that (đảo ngữ)"
-  }
- ],
- "reading": [
-  {
-   "lv": 1,
-   "title": "Minh's weekend",
-   "text": "Last Saturday, Minh went to the market with his mother. They bought vegetables, fish and some fruit. In the afternoon, Minh played football with his friends in the park. On Sunday it rained all day, so he stayed at home and watched films.",
-   "questions": [
+  "vocab": [
     {
-     "q": "What did Minh do on Saturday afternoon?",
-     "options": [
-      "He played football",
-      "He went to the market",
-      "He watched films",
-      "He stayed at home"
-     ],
-     "answer": 0,
-     "explain": "In the afternoon, Minh played football"
+      "lv": 1,
+      "q": "I usually ___ breakfast at 7 a.m.",
+      "options": [
+        "have",
+        "do",
+        "make",
+        "take"
+      ],
+      "answer": 0,
+      "explain": "have breakfast = ăn sáng"
     },
     {
-     "q": "Why did Minh stay at home on Sunday?",
-     "options": [
-      "It rained all day",
-      "He was ill",
-      "He had homework",
-      "The park was closed"
-     ],
-     "answer": 0,
-     "explain": "On Sunday it rained all day, so he stayed at home"
+      "lv": 1,
+      "q": "The opposite of 'cheap' is ___.",
+      "options": [
+        "expensive",
+        "poor",
+        "small",
+        "easy"
+      ],
+      "answer": 0,
+      "explain": "cheap (rẻ) ↔ expensive (đắt)"
     },
     {
-     "q": "Minh went to the market alone.",
-     "options": [
-      "True",
-      "False",
-      "Not Given"
-     ],
-     "answer": 1,
-     "explain": "Sai: Minh went to the market with his mother"
+      "lv": 1,
+      "q": "My brother works in a hospital. He is a ___.",
+      "options": [
+        "nurse",
+        "teacher",
+        "farmer",
+        "pilot"
+      ],
+      "answer": 0,
+      "explain": "nurse = y tá, làm ở bệnh viện"
+    },
+    {
+      "lv": 1,
+      "q": "It's raining. Take an ___.",
+      "options": [
+        "umbrella",
+        "ice",
+        "uniform",
+        "envelope"
+      ],
+      "answer": 0,
+      "explain": "umbrella = ô, dù"
+    },
+    {
+      "lv": 1,
+      "q": "Can I ___ your pen? I'll give it back later.",
+      "options": [
+        "borrow",
+        "lend",
+        "steal",
+        "keep"
+      ],
+      "answer": 0,
+      "explain": "borrow = mượn (của ai); lend = cho mượn"
+    },
+    {
+      "lv": 1,
+      "q": "We need to ___ the bus at 8 o'clock.",
+      "options": [
+        "catch",
+        "hold",
+        "carry",
+        "stay"
+      ],
+      "answer": 0,
+      "explain": "catch the bus = bắt xe buýt"
+    },
+    {
+      "lv": 2,
+      "q": "Many students find it hard to ___ attention in long lectures.",
+      "options": [
+        "pay",
+        "give",
+        "make",
+        "take"
+      ],
+      "answer": 0,
+      "explain": "pay attention = chú ý"
+    },
+    {
+      "lv": 2,
+      "q": "The city's population has ___ dramatically over the last decade.",
+      "options": [
+        "increased",
+        "raised",
+        "grown up",
+        "lifted"
+      ],
+      "answer": 0,
+      "explain": "increase (nội động từ) = tăng; raise cần tân ngữ"
+    },
+    {
+      "lv": 2,
+      "q": "'Affordable' means ___.",
+      "options": [
+        "có thể chi trả được",
+        "rất đắt",
+        "khó tìm",
+        "miễn phí"
+      ],
+      "answer": 0,
+      "explain": "affordable = giá phải chăng"
+    },
+    {
+      "lv": 2,
+      "q": "She made a ___ to study abroad next year.",
+      "options": [
+        "decision",
+        "choice of",
+        "mind",
+        "plan of"
+      ],
+      "answer": 0,
+      "explain": "make a decision to do sth = quyết định"
+    },
+    {
+      "lv": 2,
+      "q": "Regular exercise has a positive ___ on mental health.",
+      "options": [
+        "effect",
+        "affect",
+        "result",
+        "cause"
+      ],
+      "answer": 0,
+      "explain": "have an effect on = có tác động tới; affect là động từ"
+    },
+    {
+      "lv": 2,
+      "q": "The museum is ___ for its collection of ancient pottery.",
+      "options": [
+        "famous",
+        "popular",
+        "known as",
+        "well"
+      ],
+      "answer": 0,
+      "explain": "be famous for = nổi tiếng vì"
+    },
+    {
+      "lv": 3,
+      "q": "The government should ___ measures to protect endangered species.",
+      "options": [
+        "take",
+        "do",
+        "make",
+        "put"
+      ],
+      "answer": 0,
+      "explain": "take measures = thực hiện biện pháp"
+    },
+    {
+      "lv": 3,
+      "q": "A ___ majority of people now own a smartphone.",
+      "options": [
+        "vast",
+        "wide",
+        "high",
+        "heavy"
+      ],
+      "answer": 0,
+      "explain": "a vast majority = đại đa số"
+    },
+    {
+      "lv": 3,
+      "q": "'Detrimental' is closest in meaning to ___.",
+      "options": [
+        "harmful",
+        "helpful",
+        "temporary",
+        "essential"
+      ],
+      "answer": 0,
+      "explain": "detrimental = có hại"
+    },
+    {
+      "lv": 3,
+      "q": "The number of tourists ___ a peak in July.",
+      "options": [
+        "reached",
+        "arrived",
+        "got",
+        "made"
+      ],
+      "answer": 0,
+      "explain": "reach a peak = đạt đỉnh (hay dùng trong Writing Task 1)"
+    },
+    {
+      "lv": 3,
+      "q": "Online learning offers greater ___ for working adults.",
+      "options": [
+        "flexibility",
+        "flexible",
+        "flexibly",
+        "flex"
+      ],
+      "answer": 0,
+      "explain": "Sau tính từ greater cần danh từ: flexibility"
+    },
+    {
+      "lv": 3,
+      "q": "Young people are increasingly ___ on social media for news.",
+      "options": [
+        "reliant",
+        "rely",
+        "reliance",
+        "reliable"
+      ],
+      "answer": 0,
+      "explain": "be reliant on = phụ thuộc vào"
+    },
+    {
+      "lv": 4,
+      "q": "Rapid urbanisation has ___ pressure on housing and infrastructure.",
+      "options": [
+        "placed",
+        "made",
+        "given",
+        "done"
+      ],
+      "answer": 0,
+      "explain": "place/put pressure on = gây áp lực lên"
+    },
+    {
+      "lv": 4,
+      "q": "The figures ___ considerably between the two countries.",
+      "options": [
+        "varied",
+        "variety",
+        "various",
+        "variable"
+      ],
+      "answer": 0,
+      "explain": "Cần động từ: vary considerably = khác nhau đáng kể"
+    },
+    {
+      "lv": 4,
+      "q": "'Mitigate' is closest in meaning to ___.",
+      "options": [
+        "make less severe",
+        "make worse",
+        "explain",
+        "ignore"
+      ],
+      "answer": 0,
+      "explain": "mitigate = giảm nhẹ"
+    },
+    {
+      "lv": 4,
+      "q": "There is a growing ___ that climate change requires urgent action.",
+      "options": [
+        "consensus",
+        "consent",
+        "census",
+        "sense"
+      ],
+      "answer": 0,
+      "explain": "consensus = sự đồng thuận"
+    },
+    {
+      "lv": 4,
+      "q": "Governments must strike a ___ between economic growth and environmental protection.",
+      "options": [
+        "balance",
+        "deal",
+        "line",
+        "point"
+      ],
+      "answer": 0,
+      "explain": "strike a balance = cân bằng"
+    },
+    {
+      "lv": 4,
+      "q": "The proportion of graduates who found jobs rose ___ from 60% to 75%.",
+      "options": [
+        "steadily",
+        "steady",
+        "steadiness",
+        "stead"
+      ],
+      "answer": 0,
+      "explain": "Bổ nghĩa cho động từ rose cần trạng từ: steadily"
+    },
+    {
+      "lv": 5,
+      "q": "The policy was criticised for its ___ consequences, which nobody had foreseen.",
+      "options": [
+        "unintended",
+        "unattended",
+        "unintelligent",
+        "uninterested"
+      ],
+      "answer": 0,
+      "explain": "unintended consequences = hệ quả ngoài ý muốn"
+    },
+    {
+      "lv": 5,
+      "q": "'Ubiquitous' means ___.",
+      "options": [
+        "found everywhere",
+        "very rare",
+        "extremely old",
+        "hard to understand"
+      ],
+      "answer": 0,
+      "explain": "ubiquitous = có mặt ở khắp nơi"
+    },
+    {
+      "lv": 5,
+      "q": "Critics argue that the benefits of the scheme are ___ by its costs.",
+      "options": [
+        "outweighed",
+        "overweight",
+        "outgrown",
+        "overcome"
+      ],
+      "answer": 0,
+      "explain": "be outweighed by = bị lấn át bởi"
+    },
+    {
+      "lv": 5,
+      "q": "The data ___ the hypothesis that sleep improves memory.",
+      "options": [
+        "corroborate",
+        "corrode",
+        "collaborate",
+        "contradict with"
+      ],
+      "answer": 0,
+      "explain": "corroborate = củng cố, xác nhận"
+    },
+    {
+      "lv": 5,
+      "q": "His argument was ___: it seemed reasonable but was actually flawed.",
+      "options": [
+        "specious",
+        "spacious",
+        "special",
+        "specific"
+      ],
+      "answer": 0,
+      "explain": "specious = nghe có vẻ hợp lý nhưng sai"
+    },
+    {
+      "lv": 5,
+      "q": "The two theories are not mutually ___.",
+      "options": [
+        "exclusive",
+        "excluded",
+        "exclusion",
+        "excluding"
+      ],
+      "answer": 0,
+      "explain": "mutually exclusive = loại trừ lẫn nhau"
+    },
+    {
+      "lv": 1,
+      "q": "My mother's sister is my ___.",
+      "options": [
+        "aunt",
+        "uncle",
+        "cousin",
+        "niece"
+      ],
+      "answer": 0,
+      "explain": "Chị hoặc em gái của mẹ là 'aunt' (cô/dì). 'Uncle' là chú/cậu/bác trai, 'cousin' là anh chị em họ, 'niece' là cháu gái."
+    },
+    {
+      "lv": 1,
+      "q": "I need to buy some fresh vegetables, so I am going to the ___.",
+      "options": [
+        "library",
+        "market",
+        "cinema",
+        "station"
+      ],
+      "answer": 1,
+      "explain": "'Market' là chợ, nơi bán rau củ tươi. 'Library' là thư viện, 'cinema' là rạp chiếu phim, 'station' là nhà ga."
+    },
+    {
+      "lv": 1,
+      "q": "Before getting on the train, you must buy a ___ at the counter.",
+      "options": [
+        "ticket",
+        "menu",
+        "receipt",
+        "passport"
+      ],
+      "answer": 0,
+      "explain": "Trước khi lên tàu bạn cần mua vé ('ticket'). 'Menu' là thực đơn, 'receipt' là hóa đơn, 'passport' là hộ chiếu."
+    },
+    {
+      "lv": 1,
+      "q": "In his free time, Nam enjoys ___ photos of nature.",
+      "options": [
+        "making",
+        "taking",
+        "doing",
+        "having"
+      ],
+      "answer": 1,
+      "explain": "Cụm từ cố định cho việc chụp ảnh là 'take photos'. Không dùng make/do/have với 'photos'."
+    },
+    {
+      "lv": 1,
+      "q": "This jacket is too small for me. Do you have a larger ___?",
+      "options": [
+        "size",
+        "price",
+        "color",
+        "brand"
+      ],
+      "answer": 0,
+      "explain": "Áo khoác quá nhỏ nên cần cỡ ('size') lớn hơn. 'Price' là giá, 'color' là màu sắc, 'brand' là thương hiệu."
+    },
+    {
+      "lv": 1,
+      "q": "The opposite of 'noisy' is ___.",
+      "options": [
+        "loud",
+        "quiet",
+        "busy",
+        "crowded"
+      ],
+      "answer": 1,
+      "explain": "Trái nghĩa với 'noisy' (ồn ào) là 'quiet' (yên tĩnh). 'Loud' là to tiếng, 'busy' là bận rộn, 'crowded' là đông đúc."
+    },
+    {
+      "lv": 1,
+      "q": "Please ___ off your shoes before entering the living room.",
+      "options": [
+        "put",
+        "turn",
+        "take",
+        "get"
+      ],
+      "answer": 2,
+      "explain": "'Take off' nghĩa là cởi bỏ (giày, áo). 'Put on' là mặc/mang vào, 'turn off' là tắt (thiết bị), 'get off' là xuống xe."
+    },
+    {
+      "lv": 1,
+      "q": "Riding a ___ is a great way to exercise and travel short distances.",
+      "options": [
+        "bicycle",
+        "plane",
+        "ship",
+        "subway"
+      ],
+      "answer": 0,
+      "explain": "Đạp xe đạp ('ride a bicycle') vừa giúp tập thể dục vừa di chuyển quãng đường ngắn."
+    },
+    {
+      "lv": 1,
+      "q": "My grandparents live in a small ___ in the countryside with a big garden.",
+      "options": [
+        "apartment",
+        "village",
+        "office",
+        "supermarket"
+      ],
+      "answer": 1,
+      "explain": "'Village' là ngôi làng ở vùng nông thôn. 'Apartment' là căn hộ, 'office' là văn phòng, 'supermarket' là siêu thị."
+    },
+    {
+      "lv": 1,
+      "q": "How much do these apples ___ per kilogram?",
+      "options": [
+        "pay",
+        "spend",
+        "cost",
+        "buy"
+      ],
+      "answer": 2,
+      "explain": "Khi chủ ngữ là vật (these apples), ta dùng động từ 'cost' để hỏi giá tiền. 'Pay/spend/buy' dùng với chủ ngữ là người."
+    },
+    {
+      "lv": 1,
+      "q": "Every Sunday morning, my father ___ the grass in our front yard.",
+      "options": [
+        "washes",
+        "cooks",
+        "cuts",
+        "reads"
+      ],
+      "answer": 2,
+      "explain": "'Cut the grass' nghĩa là cắt cỏ. Các động từ wash (rửa), cook (nấu), read (đọc) không phù hợp ngữ cảnh."
+    },
+    {
+      "lv": 1,
+      "q": "The café is ___ the bank and the post office.",
+      "options": [
+        "between",
+        "under",
+        "across",
+        "into"
+      ],
+      "answer": 0,
+      "explain": "'Between A and B' nghĩa là ở giữa A và B. 'Under' là bên dưới, 'across' là băng qua, 'into' là vào trong."
+    },
+    {
+      "lv": 2,
+      "q": "Before the job interview, you should ___ your CV carefully to check for mistakes.",
+      "options": [
+        "review",
+        "borrow",
+        "cancel",
+        "invite"
+      ],
+      "answer": 0,
+      "explain": "'Review' có nghĩa là xem xét, kiểm tra lại cẩn thận trước buổi phỏng vấn."
+    },
+    {
+      "lv": 2,
+      "q": "Students must ___ their homework before Friday afternoon.",
+      "options": [
+        "submit",
+        "travel",
+        "repair",
+        "explain"
+      ],
+      "answer": 0,
+      "explain": "'Submit' có nghĩa là nộp bài tập hoặc tài liệu đúng hạn."
+    },
+    {
+      "lv": 2,
+      "q": "Our flight was ___ for two hours because of heavy fog at the airport.",
+      "options": [
+        "arrived",
+        "delayed",
+        "booked",
+        "landed"
+      ],
+      "answer": 1,
+      "explain": "'Delayed' nghĩa là bị hoãn lại (chuyến bay bị hoãn hai tiếng do sương mù dày đặc)."
+    },
+    {
+      "lv": 2,
+      "q": "Drinking enough water every day helps ___ headaches and tiredness.",
+      "options": [
+        "increase",
+        "invent",
+        "prevent",
+        "collect"
+      ],
+      "answer": 2,
+      "explain": "'Prevent' nghĩa là ngăn ngừa (uống đủ nước giúp ngăn ngừa đau đầu và mệt mỏi)."
+    },
+    {
+      "lv": 2,
+      "q": "Many commuters prefer taking the underground to avoid heavy ___ during rush hour.",
+      "options": [
+        "weather",
+        "silence",
+        "nature",
+        "traffic"
+      ],
+      "answer": 3,
+      "explain": "'Traffic' nghĩa là giao thông, xe cộ (tránh kẹt xe vào giờ cao điểm)."
+    },
+    {
+      "lv": 2,
+      "q": "'Commute' means ___.",
+      "options": [
+        "work late at night",
+        "travel regularly between home and work",
+        "move to a different country",
+        "take a short holiday"
+      ],
+      "answer": 1,
+      "explain": "Động từ 'commute' chỉ việc đi lại đều đặn hằng ngày giữa nhà và nơi làm việc/học tập."
+    },
+    {
+      "lv": 2,
+      "q": "She received a ___ to cover half of her university tuition fees.",
+      "options": [
+        "scholarship",
+        "timetable",
+        "passenger",
+        "prescription"
+      ],
+      "answer": 0,
+      "explain": "'Scholarship' là học bổng giúp trang trải một phần hoặc toàn bộ học phí."
+    },
+    {
+      "lv": 2,
+      "q": "We need to ___ a hotel room two weeks before our summer holiday.",
+      "options": [
+        "reserve",
+        "attend",
+        "recover",
+        "improve"
+      ],
+      "answer": 0,
+      "explain": "'Reserve' có nghĩa là đặt trước (đặt phòng khách sạn trước kỳ nghỉ hè)."
+    },
+    {
+      "lv": 2,
+      "q": "After a week of rest and medicine, he began to ___ from the flu.",
+      "options": [
+        "prepare",
+        "recover",
+        "suggest",
+        "protect"
+      ],
+      "answer": 1,
+      "explain": "'Recover (from)' nghĩa là hồi phục sức khỏe sau khi bị ốm."
+    },
+    {
+      "lv": 2,
+      "q": "Working as a ___ requires strong communication skills because you help customers every day.",
+      "options": [
+        "passenger",
+        "mechanic",
+        "receptionist",
+        "neighbour"
+      ],
+      "answer": 2,
+      "explain": "'Receptionist' là nhân viên lễ tân, người thường xuyên giao tiếp và hỗ trợ khách hàng mỗi ngày."
+    },
+    {
+      "lv": 2,
+      "q": "Living in the city centre is very ___ because shops and bus stops are close by.",
+      "options": [
+        "dangerous",
+        "lonely",
+        "difficult",
+        "convenient"
+      ],
+      "answer": 3,
+      "explain": "'Convenient' nghĩa là thuận tiện, tiện lợi (vì gần cửa hàng và trạm xe buýt)."
+    },
+    {
+      "lv": 2,
+      "q": "'Flexible' working hours mean employees can ___.",
+      "options": [
+        "choose when to start and finish work",
+        "work without taking any breaks",
+        "never work from home",
+        "receive extra money every week"
+      ],
+      "answer": 0,
+      "explain": "'Flexible' (linh hoạt) trong giờ làm việc có nghĩa là nhân viên có thể lựa chọn thời gian bắt đầu và kết thúc công việc phù hợp."
+    },
+    {
+      "lv": 3,
+      "q": "Solar panels are a clean ___ of electricity that helps reduce air pollution.",
+      "options": [
+        "reason",
+        "source",
+        "result",
+        "cause"
+      ],
+      "answer": 1,
+      "explain": "'Source of electricity' nghĩa là nguồn cung cấp điện. Các từ còn lại (reason: lý do, result: kết quả, cause: nguyên nhân) không phù hợp ngữ cảnh."
+    },
+    {
+      "lv": 3,
+      "q": "To save energy at home, families should ___ off lights when leaving a room.",
+      "options": [
+        "take",
+        "put",
+        "switch",
+        "bring"
+      ],
+      "answer": 2,
+      "explain": "Cụm động từ 'switch off' có nghĩa là tắt (đèn, thiết bị điện)."
+    },
+    {
+      "lv": 3,
+      "q": "Many universities now offer ___ to help students from low-income families pay their tuition fees.",
+      "options": [
+        "scholarships",
+        "diplomas",
+        "subjects",
+        "uniforms"
+      ],
+      "answer": 0,
+      "explain": "'Scholarships' (học bổng) là khoản hỗ trợ tài chính giúp sinh viên có thu nhập thấp đóng học phí."
+    },
+    {
+      "lv": 3,
+      "q": "'Beneficial' is closest in meaning to ___.",
+      "options": [
+        "harmful",
+        "difficult",
+        "expensive",
+        "helpful"
+      ],
+      "answer": 3,
+      "explain": "'Beneficial' (có lợi, hữu ích) đồng nghĩa với 'helpful'. 'Harmful' là có hại (trái nghĩa)."
+    },
+    {
+      "lv": 3,
+      "q": "Before buying a new laptop, it is wise to ___ prices and features at different shops.",
+      "options": [
+        "invent",
+        "compare",
+        "repair",
+        "delete"
+      ],
+      "answer": 1,
+      "explain": "'Compare prices and features' nghĩa là so sánh giá cả và tính năng giữa các cửa hàng."
+    },
+    {
+      "lv": 3,
+      "q": "Eating fresh vegetables and getting enough sleep are essential for a ___ lifestyle.",
+      "options": [
+        "crowded",
+        "noisy",
+        "balanced",
+        "careless"
+      ],
+      "answer": 2,
+      "explain": "'A balanced lifestyle' là lối sống cân bằng, lành mạnh."
+    },
+    {
+      "lv": 3,
+      "q": "Plastic bags can take hundreds of years to break down, so they cause serious ___ to marine animals.",
+      "options": [
+        "harm",
+        "benefit",
+        "care",
+        "progress"
+      ],
+      "answer": 0,
+      "explain": "Cụm 'cause harm to' nghĩa là gây hại cho (động vật biển)."
+    },
+    {
+      "lv": 3,
+      "q": "Students who actively ___ in class discussions often remember the lesson better.",
+      "options": [
+        "graduate",
+        "hesitate",
+        "complain",
+        "participate"
+      ],
+      "answer": 3,
+      "explain": "'Participate in' có nghĩa là tham gia vào (các cuộc thảo luận trên lớp)."
+    },
+    {
+      "lv": 3,
+      "q": "Smartphone apps allow travelers to ___ bus routes and ticket prices in real time.",
+      "options": [
+        "build",
+        "check",
+        "miss",
+        "forget"
+      ],
+      "answer": 1,
+      "explain": "'Check' (kiểm tra, tra cứu) phù hợp với việc xem tuyến xe buýt và giá vé theo thời gian thực."
+    },
+    {
+      "lv": 3,
+      "q": "'Reduce' in the phrase 'reduce household waste' is closest in meaning to ___.",
+      "options": [
+        "put up",
+        "carry on",
+        "cut down",
+        "give away"
+      ],
+      "answer": 2,
+      "explain": "'Reduce' (giảm bớt) đồng nghĩa với cụm động từ 'cut down' (cắt giảm)."
+    },
+    {
+      "lv": 3,
+      "q": "Regular cycling to work is an ___ way to stay fit and protect the environment.",
+      "options": [
+        "effective",
+        "ancient",
+        "unfair",
+        "awkward"
+      ],
+      "answer": 0,
+      "explain": "'Effective' (hiệu quả) phù hợp để mô tả một phương pháp giữ dáng và bảo vệ môi trường."
+    },
+    {
+      "lv": 3,
+      "q": "Because of modern technology, employees can ___ with their colleagues from anywhere in the world.",
+      "options": [
+        "compete",
+        "concentrate",
+        "celebrate",
+        "communicate"
+      ],
+      "answer": 3,
+      "explain": "Cụm 'communicate with' nghĩa là giao tiếp, liên lạc với đồng nghiệp."
+    },
+    {
+      "lv": 4,
+      "q": "Expanding public transit networks can ___ traffic congestion in densely populated cities.",
+      "options": [
+        "alleviate",
+        "aggravate",
+        "allocate",
+        "accumulate"
+      ],
+      "answer": 0,
+      "explain": "'Alleviate' nghĩa là làm giảm nhẹ, xoa dịu; thường kết hợp thành cụm 'alleviate traffic congestion' (giảm ùn tắc giao thông)."
+    },
+    {
+      "lv": 4,
+      "q": "Health authorities launched an awareness campaign to ___ the spread of seasonal illnesses.",
+      "options": [
+        "trigger",
+        "prompt",
+        "curb",
+        "expand"
+      ],
+      "answer": 2,
+      "explain": "'Curb' mang nghĩa kiềm chế, ngăn chặn, rất phổ biến trong cụm học thuật 'curb the spread of...' (ngăn chặn sự lây lan của...)."
+    },
+    {
+      "lv": 4,
+      "q": "Rising inflation has severely reduced the ___ power of low-income households.",
+      "options": [
+        "manufacturing",
+        "purchasing",
+        "borrowing",
+        "taxing"
+      ],
+      "answer": 1,
+      "explain": "'Purchasing power' là cụm danh từ kinh tế học thuật có nghĩa là 'sức mua'."
+    },
+    {
+      "lv": 4,
+      "q": "Digital platforms have made it easier for unverified claims to ___ rapidly across social networks.",
+      "options": [
+        "hesitate",
+        "fluctuate",
+        "restrict",
+        "circulate"
+      ],
+      "answer": 3,
+      "explain": "'Circulate' nghĩa là lan truyền, lưu hành (thông tin, tin đồn) rộng rãi."
+    },
+    {
+      "lv": 4,
+      "q": "'Disparity' in 'There is a wide income disparity between urban and rural regions' is closest in meaning to ___.",
+      "options": [
+        "stability",
+        "inequality",
+        "proximity",
+        "efficiency"
+      ],
+      "answer": 1,
+      "explain": "'Disparity' (sự chênh lệch, bất bình đẳng) gần nghĩa nhất với 'inequality'."
+    },
+    {
+      "lv": 4,
+      "q": "City planners must give ___ to affordable housing when redeveloping former industrial zones.",
+      "options": [
+        "permission",
+        "prospect",
+        "priority",
+        "procedure"
+      ],
+      "answer": 2,
+      "explain": "Cụm cố định 'give priority to something' có nghĩa là ưu tiên cho việc gì đó."
+    },
+    {
+      "lv": 4,
+      "q": "Medical researchers warn that a ___ lifestyle significantly increases the risk of heart disease.",
+      "options": [
+        "sedentary",
+        "temporary",
+        "voluntary",
+        "mandatory"
+      ],
+      "answer": 0,
+      "explain": "'A sedentary lifestyle' là cụm từ chuẩn trong chủ đề y tế công cộng, chỉ lối sống ít vận động, ngồi nhiều."
+    },
+    {
+      "lv": 4,
+      "q": "Local newspapers have lost a substantial share of advertising ___ to online search engines.",
+      "options": [
+        "deficit",
+        "currency",
+        "subsidy",
+        "revenue"
+      ],
+      "answer": 3,
+      "explain": "'Advertising revenue' có nghĩa là doanh thu từ quảng cáo."
+    },
+    {
+      "lv": 4,
+      "q": "The municipal council offered tax ___ to attract clean-technology firms to the district.",
+      "options": [
+        "obstacles",
+        "incentives",
+        "penalties",
+        "shortages"
+      ],
+      "answer": 1,
+      "explain": "'Tax incentives' là các ưu đãi về thuế nhằm thu hút đầu tư hoặc khuyến khích hành vi kinh tế."
+    },
+    {
+      "lv": 4,
+      "q": "Viewers often struggle to distinguish ___ journalism from sponsored promotional content.",
+      "options": [
+        "vague",
+        "hostile",
+        "credible",
+        "trivial"
+      ],
+      "answer": 2,
+      "explain": "'Credible' nghĩa là đáng tin cậy, phù hợp để mô tả báo chí chất lượng ('credible journalism')."
+    },
+    {
+      "lv": 4,
+      "q": "An ageing population is placing an unprecedented ___ on national healthcare budgets.",
+      "options": [
+        "strain",
+        "relief",
+        "surplus",
+        "margin"
+      ],
+      "answer": 0,
+      "explain": "Cụm 'place a strain on something' nghĩa là tạo áp lực, gánh nặng lên cái gì đó (như ngân sách y tế)."
+    },
+    {
+      "lv": 4,
+      "q": "Prolonged exposure to air pollution has a ___ effect on children's lung development.",
+      "options": [
+        "beneficial",
+        "negligible",
+        "compatible",
+        "detrimental"
+      ],
+      "answer": 3,
+      "explain": "'Detrimental' nghĩa là có hại, bất lợi; thường đi với giới từ 'to' ('have a detrimental effect on...')."
+    },
+    {
+      "lv": 5,
+      "q": "Governments must ___ fossil fuel subsidies if they are serious about meeting net-zero targets.",
+      "options": [
+        "gloss over",
+        "build up",
+        "phase out",
+        "fall back"
+      ],
+      "answer": 2,
+      "explain": "'Phase out' nghĩa là loại bỏ hoặc ngừng sử dụng dần dần, rất phù hợp với ngữ cảnh trợ cấp nhiên liệu hóa thạch."
+    },
+    {
+      "lv": 5,
+      "q": "The committee called for greater ___ in how automated hiring algorithms evaluate applicants.",
+      "options": [
+        "complacency",
+        "transparency",
+        "ambiguity",
+        "redundancy"
+      ],
+      "answer": 1,
+      "explain": "'Transparency' (tính minh bạch) là khái niệm cốt lõi trong đạo đức AI nhằm làm rõ cách thuật toán đánh giá ứng viên."
+    },
+    {
+      "lv": 5,
+      "q": "Because of status quo bias, investors are often reluctant to ___ from their default portfolio.",
+      "options": [
+        "comply",
+        "derive",
+        "coincide",
+        "deviate"
+      ],
+      "answer": 3,
+      "explain": "'Deviate from' nghĩa là đi chệch khỏi hoặc thay đổi khỏi lựa chọn mặc định ban đầu (default)."
+    },
+    {
+      "lv": 5,
+      "q": "'Exacerbate' in climate policy discourse means to ___.",
+      "options": [
+        "make an existing problem worse",
+        "offset carbon emissions permanently",
+        "distribute regulatory funds equally",
+        "verify environmental monitoring data"
+      ],
+      "answer": 0,
+      "explain": "'Exacerbate' là động từ học thuật C1 mang nghĩa làm cho một vấn đề hoặc tình huống xấu sẵn trở nên trầm trọng hơn."
+    },
+    {
+      "lv": 5,
+      "q": "The researchers' conclusions remain ___, as the sample size was too small to generalise across populations.",
+      "options": [
+        "categorical",
+        "exhaustive",
+        "tentative",
+        "perpetual"
+      ],
+      "answer": 2,
+      "explain": "'Tentative' nghĩa là mang tính tạm thời, chưa chắc chắn hoặc chưa thể khẳng định dứt khoát do cỡ mẫu nhỏ."
+    },
+    {
+      "lv": 5,
+      "q": "When AI models are trained on biased historical data, they risk ___ existing social inequalities.",
+      "options": [
+        "alleviating",
+        "perpetuating",
+        "disbanding",
+        "scrutinising"
+      ],
+      "answer": 1,
+      "explain": "'Perpetuate' nghĩa là duy trì hoặc làm kéo dài tình trạng tiêu cực (như bất bình đẳng xã hội) theo thời gian."
+    },
+    {
+      "lv": 5,
+      "q": "To encourage organ donation, several nations shifted to an opt-out system, exploiting human ___.",
+      "options": [
+        "ingenuity",
+        "integrity",
+        "insight",
+        "inertia"
+      ],
+      "answer": 3,
+      "explain": "'Inertia' trong kinh tế học hành vi chỉ sức ỳ tâm lý khiến con người ngại hành động hoặc thay đổi lựa chọn mặc định."
+    },
+    {
+      "lv": 5,
+      "q": "The carbon border tax was designed to prevent heavy industries from ___ stricter domestic regulations by relocating abroad.",
+      "options": [
+        "circumventing",
+        "upholding",
+        "ratifying",
+        "fostering"
+      ],
+      "answer": 0,
+      "explain": "'Circumvent' nghĩa là lách luật hoặc tìm cách né tránh các quy định nghiêm ngặt."
+    },
+    {
+      "lv": 5,
+      "q": "Although the longitudinal study was methodologically ___, its ethical approval process drew criticism.",
+      "options": [
+        "arbitrary",
+        "negligent",
+        "rigorous",
+        "superficial"
+      ],
+      "answer": 2,
+      "explain": "'Rigorous' dùng để mô tả phương pháp nghiên cứu chặt chẽ, nghiêm ngặt và đạt chuẩn khoa học cao."
+    },
+    {
+      "lv": 5,
+      "q": "A key principle of AI governance is human ___, ensuring people retain meaningful control over critical decisions.",
+      "options": [
+        "obsolescence",
+        "oversight",
+        "complacency",
+        "monopoly"
+      ],
+      "answer": 1,
+      "explain": "'Oversight' nghĩa là sự giám sát, quản lý của con người đối với các quyết định quan trọng do AI thực hiện."
+    },
+    {
+      "lv": 5,
+      "q": "Nudge theory demonstrates that subtle changes to choice architecture can ___ healthier habits without restricting freedom.",
+      "options": [
+        "prohibit",
+        "deteriorate",
+        "nullify",
+        "cultivate"
+      ],
+      "answer": 3,
+      "explain": "'Cultivate' trong ngữ cảnh này mang nghĩa nuôi dưỡng, hình thành dần dần những thói quen lành mạnh."
+    },
+    {
+      "lv": 5,
+      "q": "The author ___ several seminal papers in behavioral finance to substantiate her central claim.",
+      "options": [
+        "cited",
+        "retracted",
+        "forfeited",
+        "dismissed"
+      ],
+      "answer": 0,
+      "explain": "'Cite' nghĩa là trích dẫn các công trình nghiên cứu có ảnh hưởng lớn nhằm củng cố lập luận."
     }
-   ]
-  },
-  {
-   "lv": 2,
-   "title": "Bike-sharing",
-   "text": "Many cities now offer bike-sharing schemes. Users unlock a bicycle with a phone app, ride it across town and leave it at any station. Supporters say the schemes reduce traffic and encourage people to exercise. However, some residents complain that bikes are often left on pavements, blocking pedestrians. In Hanoi, a pilot scheme was launched with 1,000 bikes.",
-   "questions": [
+  ],
+  "grammar": [
     {
-     "q": "How do users unlock a bike?",
-     "options": [
-      "With a phone app",
-      "With a key",
-      "At a ticket office",
-      "With cash"
-     ],
-     "answer": 0,
-     "explain": "Users unlock a bicycle with a phone app"
+      "lv": 1,
+      "q": "She ___ to school every day.",
+      "options": [
+        "goes",
+        "go",
+        "going",
+        "is go"
+      ],
+      "answer": 0,
+      "explain": "Hiện tại đơn, chủ ngữ số ít: goes"
     },
     {
-     "q": "What is one complaint about the schemes?",
-     "options": [
-      "Bikes block pavements",
-      "Bikes are expensive",
-      "The app is slow",
-      "There are too few stations"
-     ],
-     "answer": 0,
-     "explain": "bikes are often left on pavements, blocking pedestrians"
+      "lv": 1,
+      "q": "There ___ many people at the party last night.",
+      "options": [
+        "were",
+        "was",
+        "are",
+        "is"
+      ],
+      "answer": 0,
+      "explain": "Quá khứ + danh từ số nhiều: were"
     },
     {
-     "q": "The Hanoi scheme has been a great success.",
-     "options": [
-      "True",
-      "False",
-      "Not Given"
-     ],
-     "answer": 2,
-     "explain": "Bài chỉ nói có chương trình thí điểm, không nói thành công hay không → Not Given"
+      "lv": 1,
+      "q": "I have lived here ___ 2019.",
+      "options": [
+        "since",
+        "for",
+        "from",
+        "at"
+      ],
+      "answer": 0,
+      "explain": "since + mốc thời gian"
+    },
+    {
+      "lv": 1,
+      "q": "This book is ___ than that one.",
+      "options": [
+        "more interesting",
+        "interestinger",
+        "most interesting",
+        "more interest"
+      ],
+      "answer": 0,
+      "explain": "So sánh hơn tính từ dài: more + adj"
+    },
+    {
+      "lv": 1,
+      "q": "Did you ___ the news yesterday?",
+      "options": [
+        "watch",
+        "watched",
+        "watching",
+        "watches"
+      ],
+      "answer": 0,
+      "explain": "Sau did dùng động từ nguyên mẫu"
+    },
+    {
+      "lv": 1,
+      "q": "He can't come to the phone because he ___ dinner now.",
+      "options": [
+        "is cooking",
+        "cooks",
+        "cooked",
+        "cook"
+      ],
+      "answer": 0,
+      "explain": "now → hiện tại tiếp diễn"
+    },
+    {
+      "lv": 2,
+      "q": "If it rains tomorrow, we ___ at home.",
+      "options": [
+        "will stay",
+        "would stay",
+        "stayed",
+        "stay will"
+      ],
+      "answer": 0,
+      "explain": "Câu điều kiện loại 1: If + hiện tại, will + V"
+    },
+    {
+      "lv": 2,
+      "q": "I've never ___ to Japan.",
+      "options": [
+        "been",
+        "went",
+        "go",
+        "going"
+      ],
+      "answer": 0,
+      "explain": "have been to = đã từng đến"
+    },
+    {
+      "lv": 2,
+      "q": "The report ___ by the manager last week.",
+      "options": [
+        "was written",
+        "wrote",
+        "has written",
+        "is writing"
+      ],
+      "answer": 0,
+      "explain": "Bị động quá khứ: was + V3"
+    },
+    {
+      "lv": 2,
+      "q": "She asked me where ___.",
+      "options": [
+        "I lived",
+        "did I live",
+        "do I live",
+        "lived I"
+      ],
+      "answer": 0,
+      "explain": "Câu hỏi gián tiếp: không đảo ngữ, lùi thì"
+    },
+    {
+      "lv": 2,
+      "q": "Although he was tired, ___ kept working.",
+      "options": [
+        "he",
+        "but he",
+        "so he",
+        "and he"
+      ],
+      "answer": 0,
+      "explain": "Although không đi cùng but/so"
+    },
+    {
+      "lv": 2,
+      "q": "By the time we arrived, the film ___.",
+      "options": [
+        "had started",
+        "has started",
+        "starts",
+        "was start"
+      ],
+      "answer": 0,
+      "explain": "Hành động xảy ra trước một hành động quá khứ: quá khứ hoàn thành"
+    },
+    {
+      "lv": 3,
+      "q": "The number of students ___ increased since 2010.",
+      "options": [
+        "has",
+        "have",
+        "are",
+        "were"
+      ],
+      "answer": 0,
+      "explain": "The number of + N số nhiều → động từ số ít"
+    },
+    {
+      "lv": 3,
+      "q": "People who ___ regularly tend to live longer.",
+      "options": [
+        "exercise",
+        "exercises",
+        "exercising",
+        "to exercise"
+      ],
+      "answer": 0,
+      "explain": "who thay cho people (số nhiều) → exercise"
+    },
+    {
+      "lv": 3,
+      "q": "If I ___ more time, I would learn another language.",
+      "options": [
+        "had",
+        "have",
+        "will have",
+        "would have"
+      ],
+      "answer": 0,
+      "explain": "Câu điều kiện loại 2: If + quá khứ đơn"
+    },
+    {
+      "lv": 3,
+      "q": "She is used to ___ up early.",
+      "options": [
+        "getting",
+        "get",
+        "got",
+        "gets"
+      ],
+      "answer": 0,
+      "explain": "be used to + V-ing = quen với việc"
+    },
+    {
+      "lv": 3,
+      "q": "The chart shows the percentage of households ___ owned a car.",
+      "options": [
+        "that",
+        "what",
+        "whose",
+        "where"
+      ],
+      "answer": 0,
+      "explain": "Mệnh đề quan hệ cho vật/nhóm: that/which"
+    },
+    {
+      "lv": 3,
+      "q": "Despite ___ hard, he failed the exam.",
+      "options": [
+        "studying",
+        "he studied",
+        "study",
+        "to study"
+      ],
+      "answer": 0,
+      "explain": "Despite + V-ing / danh từ"
+    },
+    {
+      "lv": 4,
+      "q": "Not only ___ prices rise, but wages also fell.",
+      "options": [
+        "did",
+        "do",
+        "had",
+        "were"
+      ],
+      "answer": 0,
+      "explain": "Đảo ngữ Not only + trợ động từ + S + V"
+    },
+    {
+      "lv": 4,
+      "q": "Had I known about the traffic, I ___ earlier.",
+      "options": [
+        "would have left",
+        "would leave",
+        "had left",
+        "will leave"
+      ],
+      "answer": 0,
+      "explain": "Đảo ngữ điều kiện loại 3"
+    },
+    {
+      "lv": 4,
+      "q": "The proportion of elderly people is expected ___ by 2050.",
+      "options": [
+        "to double",
+        "doubling",
+        "double",
+        "doubled"
+      ],
+      "answer": 0,
+      "explain": "be expected to + V"
+    },
+    {
+      "lv": 4,
+      "q": "___ the high cost, many families still choose private schools.",
+      "options": [
+        "Despite",
+        "Although",
+        "However",
+        "Because"
+      ],
+      "answer": 0,
+      "explain": "Despite + cụm danh từ"
+    },
+    {
+      "lv": 4,
+      "q": "The project, ___ was funded by the EU, was completed in 2020.",
+      "options": [
+        "which",
+        "that",
+        "what",
+        "who"
+      ],
+      "answer": 0,
+      "explain": "Mệnh đề không xác định (có dấu phẩy): dùng which, không dùng that"
+    },
+    {
+      "lv": 4,
+      "q": "Sales rose sharply, ___ a peak of 500 units in May.",
+      "options": [
+        "reaching",
+        "reached",
+        "reach",
+        "to reached"
+      ],
+      "answer": 0,
+      "explain": "Mệnh đề rút gọn chỉ kết quả: V-ing"
+    },
+    {
+      "lv": 5,
+      "q": "Rarely ___ such a dramatic shift in public opinion.",
+      "options": [
+        "have we seen",
+        "we have seen",
+        "we saw",
+        "did we saw"
+      ],
+      "answer": 0,
+      "explain": "Rarely đầu câu → đảo ngữ"
+    },
+    {
+      "lv": 5,
+      "q": "It is high time the government ___ action.",
+      "options": [
+        "took",
+        "takes",
+        "take",
+        "will take"
+      ],
+      "answer": 0,
+      "explain": "It's high time + S + quá khứ đơn"
+    },
+    {
+      "lv": 5,
+      "q": "Were the policy ___, thousands of jobs would be lost.",
+      "options": [
+        "to be introduced",
+        "introducing",
+        "introduces",
+        "introduce"
+      ],
+      "answer": 0,
+      "explain": "Đảo ngữ Were + S + to V (điều kiện loại 2)"
+    },
+    {
+      "lv": 5,
+      "q": "The findings, ___ in a leading journal, sparked a heated debate.",
+      "options": [
+        "published",
+        "publishing",
+        "were published",
+        "publish"
+      ],
+      "answer": 0,
+      "explain": "Rút gọn mệnh đề bị động: V3"
+    },
+    {
+      "lv": 5,
+      "q": "Little ___ that the decision would backfire.",
+      "options": [
+        "did they realise",
+        "they realised",
+        "they did realise",
+        "realised they"
+      ],
+      "answer": 0,
+      "explain": "Little đầu câu → đảo ngữ"
+    },
+    {
+      "lv": 5,
+      "q": "So severe ___ the drought that crops failed across the region.",
+      "options": [
+        "was",
+        "it was",
+        "were",
+        "had"
+      ],
+      "answer": 0,
+      "explain": "So + adj + be + S + that (đảo ngữ)"
+    },
+    {
+      "lv": 1,
+      "q": "My birthday is ___ the fifteenth of May.",
+      "options": [
+        "in",
+        "on",
+        "at",
+        "by"
+      ],
+      "answer": 1,
+      "explain": "Ta dùng giới từ 'on' trước ngày cụ thể (on the fifteenth of May). 'In' dùng cho tháng/năm, 'at' dùng cho giờ."
+    },
+    {
+      "lv": 1,
+      "q": "Last weekend, we ___ our grandparents in Hue.",
+      "options": [
+        "visit",
+        "visits",
+        "visited",
+        "visiting"
+      ],
+      "answer": 2,
+      "explain": "Có trạng từ thời gian quá khứ 'Last weekend' nên động từ chia ở thì quá khứ đơn: 'visited'."
+    },
+    {
+      "lv": 1,
+      "q": "How ___ milk do you want in your coffee?",
+      "options": [
+        "many",
+        "much",
+        "few",
+        "a lot"
+      ],
+      "answer": 1,
+      "explain": "'Milk' là danh từ không đếm được nên dùng 'How much' để hỏi số lượng. 'How many' và 'few' dùng với danh từ đếm được số nhiều."
+    },
+    {
+      "lv": 1,
+      "q": "Listen! Someone ___ the piano upstairs.",
+      "options": [
+        "plays",
+        "played",
+        "is playing",
+        "will play"
+      ],
+      "answer": 2,
+      "explain": "Từ 'Listen!' báo hiệu hành động đang diễn ra ngay lúc nói, nên chia ở thì hiện tại tiếp diễn: 'is playing'."
+    },
+    {
+      "lv": 1,
+      "q": "This blue T-shirt is nice, ___ it is a bit too expensive for me.",
+      "options": [
+        "and",
+        "but",
+        "so",
+        "because"
+      ],
+      "answer": 1,
+      "explain": "Hai vế câu có ý nghĩa tương phản (áo đẹp nhưng hơi đắt), nên dùng liên từ 'but' (nhưng)."
+    },
+    {
+      "lv": 1,
+      "q": "My younger sister ___ swim very well. She won a medal last month.",
+      "options": [
+        "can",
+        "must",
+        "should",
+        "has"
+      ],
+      "answer": 0,
+      "explain": "Diễn tả khả năng làm được việc gì đó ở hiện tại ta dùng động từ khuyết thiếu 'can' (có thể)."
+    },
+    {
+      "lv": 1,
+      "q": "Are there ___ bananas left in the fridge?",
+      "options": [
+        "some",
+        "any",
+        "much",
+        "a"
+      ],
+      "answer": 1,
+      "explain": "Trong câu hỏi với danh từ đếm được số nhiều ('bananas'), ta dùng 'any'. 'Some' thường dùng trong câu khẳng định."
+    },
+    {
+      "lv": 1,
+      "q": "I usually go to work ___ foot because my office is very close.",
+      "options": [
+        "by",
+        "in",
+        "on",
+        "with"
+      ],
+      "answer": 2,
+      "explain": "Cụm từ cố định chỉ việc đi bộ là 'on foot'. Các phương tiện như xe buýt, ô tô mới dùng 'by' (by bus, by car)."
+    },
+    {
+      "lv": 1,
+      "q": "Mount Fansipan is the ___ mountain in Vietnam.",
+      "options": [
+        "high",
+        "higher",
+        "highest",
+        "most high"
+      ],
+      "answer": 2,
+      "explain": "So sánh nhất với tính từ ngắn 'high' đứng sau 'the' là 'highest'."
+    },
+    {
+      "lv": 1,
+      "q": "Tomorrow, my family ___ to Da Nang for a short holiday.",
+      "options": [
+        "flies",
+        "flew",
+        "is going to fly",
+        "has flown"
+      ],
+      "answer": 2,
+      "explain": "Trạng từ 'Tomorrow' chỉ kế hoạch trong tương lai, dùng 'is going to fly' (sẽ bay)."
+    },
+    {
+      "lv": 1,
+      "q": "My father doesn't like ___ TV in the evening; he prefers reading.",
+      "options": [
+        "watch",
+        "watches",
+        "watching",
+        "watched"
+      ],
+      "answer": 2,
+      "explain": "Sau động từ 'like' để chỉ sở thích, ta dùng V-ing ('watching') hoặc to-V."
+    },
+    {
+      "lv": 1,
+      "q": "Could you pass ___ the salt, please?",
+      "options": [
+        "I",
+        "my",
+        "me",
+        "mine"
+      ],
+      "answer": 2,
+      "explain": "Sau động từ 'pass' cần một đại từ tân ngữ ('me'). 'I' là chủ ngữ, 'my' là tính từ sở hữu, 'mine' là đại từ sở hữu."
+    },
+    {
+      "lv": 2,
+      "q": "Taking the train is much ___ than driving in the city centre.",
+      "options": [
+        "fast",
+        "faster",
+        "fastest",
+        "more fast"
+      ],
+      "answer": 1,
+      "explain": "So sánh hơn của tính từ ngắn 'fast' là 'faster' (kết hợp với 'than')."
+    },
+    {
+      "lv": 2,
+      "q": "This apartment is ___ than the one we saw yesterday.",
+      "options": [
+        "spacious",
+        "spaciouser",
+        "more spacious",
+        "most spacious"
+      ],
+      "answer": 2,
+      "explain": "Với tính từ dài 'spacious', dạng so sánh hơn là 'more spacious'."
+    },
+    {
+      "lv": 2,
+      "q": "Maria has worked at this hospital ___ five years.",
+      "options": [
+        "since",
+        "during",
+        "for",
+        "ago"
+      ],
+      "answer": 2,
+      "explain": "Thì hiện tại hoàn thành dùng 'for' trước một khoảng thời gian ('five years')."
+    },
+    {
+      "lv": 2,
+      "q": "Have you finished writing the geography essay ___?",
+      "options": [
+        "already",
+        "yet",
+        "just",
+        "ever"
+      ],
+      "answer": 1,
+      "explain": "Trong câu hỏi thì hiện tại hoàn thành, 'yet' đứng cuối câu để hỏi xem việc gì đã hoàn thành chưa."
+    },
+    {
+      "lv": 2,
+      "q": "My brother ___ to London three times since 2022.",
+      "options": [
+        "went",
+        "goes",
+        "has been",
+        "was going"
+      ],
+      "answer": 2,
+      "explain": "Cụm 'since 2022' và số lần trải nghiệm ('three times') đòi hỏi thì hiện tại hoàn thành 'has been'."
+    },
+    {
+      "lv": 2,
+      "q": "All visitors ___ wear a safety helmet inside the factory.",
+      "options": [
+        "must",
+        "might",
+        "could",
+        "would"
+      ],
+      "answer": 0,
+      "explain": "'Must' diễn tả sự bắt buộc theo quy định an toàn tại nơi làm việc."
+    },
+    {
+      "lv": 2,
+      "q": "You look very tired; you ___ get some sleep before the exam.",
+      "options": [
+        "have",
+        "should",
+        "need",
+        "ought"
+      ],
+      "answer": 1,
+      "explain": "'Should' dùng để đưa ra lời khuyên phù hợp ('nên đi ngủ sớm')."
+    },
+    {
+      "lv": 2,
+      "q": "Tomorrow is a public holiday, so students ___ go to school.",
+      "options": [
+        "mustn't",
+        "can't",
+        "don't have to",
+        "shouldn't"
+      ],
+      "answer": 2,
+      "explain": "'Don't have to' nghĩa là không cần thiết phải làm gì (khác với 'mustn't' là cấm đoán)."
+    },
+    {
+      "lv": 2,
+      "q": "Take an umbrella with you because it ___ rain later this afternoon.",
+      "options": [
+        "must",
+        "should",
+        "has to",
+        "might"
+      ],
+      "answer": 3,
+      "explain": "'Might' diễn tả khả năng có thể xảy ra trong tương lai nhưng không chắc chắn."
+    },
+    {
+      "lv": 2,
+      "q": "July is usually ___ month of the year in our town.",
+      "options": [
+        "the hottest",
+        "hottest",
+        "hotter",
+        "the most hot"
+      ],
+      "answer": 0,
+      "explain": "So sánh nhất của tính từ ngắn 'hot' là 'the hottest' (gấp đôi phụ âm 't')."
+    },
+    {
+      "lv": 2,
+      "q": "She decided ___ a part-time job at a local café.",
+      "options": [
+        "find",
+        "finding",
+        "to find",
+        "found"
+      ],
+      "answer": 2,
+      "explain": "Động từ 'decide' đi với động từ nguyên mẫu có 'to' ('decide to do something')."
+    },
+    {
+      "lv": 2,
+      "q": "While I ___ to the station, I met my old English teacher.",
+      "options": [
+        "walk",
+        "am walking",
+        "was walking",
+        "have walked"
+      ],
+      "answer": 2,
+      "explain": "Thì quá khứ tiếp diễn ('was walking') diễn tả hành động đang xảy ra thì một hành động quá khứ khác xen vào ('met')."
+    },
+    {
+      "lv": 3,
+      "q": "If public transport ___ more reliable, more commuters will leave their cars at home.",
+      "options": [
+        "becomes",
+        "became",
+        "will become",
+        "had become"
+      ],
+      "answer": 0,
+      "explain": "Câu điều kiện loại 1 (mệnh đề chính dùng 'will + V') nên mệnh đề 'If' chia ở thì hiện tại đơn: 'becomes'."
+    },
+    {
+      "lv": 3,
+      "q": "If the city built more cycle lanes, people ___ safer riding bicycles to work.",
+      "options": [
+        "feel",
+        "would feel",
+        "felt",
+        "will feel"
+      ],
+      "answer": 1,
+      "explain": "Câu điều kiện loại 2 diễn tả giả định không có thật ở hiện tại: 'If + S + V2/ed, S + would + V'."
+    },
+    {
+      "lv": 3,
+      "q": "Millions of plastic bottles ___ every day around the world.",
+      "options": [
+        "are thrown away",
+        "throw away",
+        "are throwing away",
+        "threw away"
+      ],
+      "answer": 0,
+      "explain": "Chủ ngữ 'Millions of plastic bottles' chịu tác động của hành động nên dùng câu bị động thì hiện tại đơn: 'are thrown away'."
+    },
+    {
+      "lv": 3,
+      "q": "The new science laboratory at our school ___ in 2022.",
+      "options": [
+        "opens",
+        "opened",
+        "was opened",
+        "has opened"
+      ],
+      "answer": 2,
+      "explain": "Phòng thí nghiệm 'được mở cửa' vào năm 2022 (mốc thời gian cụ thể trong quá khứ) nên dùng bị động thì quá khứ đơn: 'was opened'."
+    },
+    {
+      "lv": 3,
+      "q": "Electronic waste should ___ carefully rather than put in normal rubbish bins.",
+      "options": [
+        "recycle",
+        "recycling",
+        "be recycled",
+        "recycled"
+      ],
+      "answer": 2,
+      "explain": "Cấu trúc bị động với động từ khuyết thiếu: 'should + be + V3/ed' -> 'be recycled'."
+    },
+    {
+      "lv": 3,
+      "q": "Students often prefer courses ___ include practical group projects.",
+      "options": [
+        "who",
+        "where",
+        "whose",
+        "which"
+      ],
+      "answer": 3,
+      "explain": "Đại từ quan hệ 'which' dùng để thay thế cho danh từ chỉ vật ('courses') và làm chủ ngữ trong mệnh đề quan hệ."
+    },
+    {
+      "lv": 3,
+      "q": "This is the quiet library ___ many university students prepare for their exams.",
+      "options": [
+        "which",
+        "where",
+        "who",
+        "when"
+      ],
+      "answer": 1,
+      "explain": "Trạng từ quan hệ 'where' dùng thay thế cho danh từ chỉ nơi chốn ('the quiet library'), tương đương với 'in which'."
+    },
+    {
+      "lv": 3,
+      "q": "The researcher ___ study focused on urban trees won a national award.",
+      "options": [
+        "who",
+        "whom",
+        "whose",
+        "which"
+      ],
+      "answer": 2,
+      "explain": "'Whose' là đại từ quan hệ chỉ sự sở hữu ('study' của 'the researcher')."
+    },
+    {
+      "lv": 3,
+      "q": "Unless we ___ water consumption, local rivers may dry up during summer.",
+      "options": [
+        "reduce",
+        "don't reduce",
+        "will reduce",
+        "reduced"
+      ],
+      "answer": 0,
+      "explain": "'Unless' có nghĩa là 'nếu không', theo sau là động từ chia ở thì hiện tại đơn dạng khẳng định ('reduce')."
+    },
+    {
+      "lv": 3,
+      "q": "Several free online courses ___ by the university since last autumn.",
+      "options": [
+        "have launched",
+        "launched",
+        "are launching",
+        "have been launched"
+      ],
+      "answer": 3,
+      "explain": "Có dấu hiệu 'since last autumn' và chủ ngữ chỉ vật ('courses') nên dùng bị động thì hiện tại hoàn thành: 'have been launched'."
+    },
+    {
+      "lv": 3,
+      "q": "Teachers ___ encourage questions help students develop critical thinking.",
+      "options": [
+        "which",
+        "who",
+        "whose",
+        "where"
+      ],
+      "answer": 1,
+      "explain": "Đại từ quan hệ 'who' dùng thay thế cho danh từ chỉ người ('Teachers') và làm chủ ngữ trong mệnh đề quan hệ."
+    },
+    {
+      "lv": 3,
+      "q": "___ the high cost of solar equipment, many homeowners see it as a good investment.",
+      "options": [
+        "Although",
+        "Because",
+        "Despite",
+        "However"
+      ],
+      "answer": 2,
+      "explain": "'Despite' + cụm danh từ ('the high cost...') dùng để chỉ sự tương phản; 'Although' phải đi kèm một mệnh đề (S + V)."
+    },
+    {
+      "lv": 4,
+      "q": "Seldom ___ such a sharp decline in consumer confidence in a single quarter.",
+      "options": [
+        "have economists observed",
+        "economists have observed",
+        "observed economists",
+        "did economists observed"
+      ],
+      "answer": 0,
+      "explain": "Khi trạng từ phủ định 'Seldom' đứng đầu câu, ta đảo ngữ trợ động từ 'have' lên trước chủ ngữ 'economists'."
+    },
+    {
+      "lv": 4,
+      "q": "Only after the new vaccination programme was introduced ___ begin to fall.",
+      "options": [
+        "infection rates did",
+        "did infection rates",
+        "had infection rates",
+        "were infection rates"
+      ],
+      "answer": 1,
+      "explain": "Cấu trúc đảo ngữ với 'Only after + mệnh đề': mệnh đề chính phải đảo trợ động từ 'did' lên trước chủ ngữ 'infection rates' và giữ động từ chính 'begin' ở dạng nguyên mẫu."
+    },
+    {
+      "lv": 4,
+      "q": "Under no circumstances ___ personal medical data without the patient's consent.",
+      "options": [
+        "clinics should share",
+        "should clinics share",
+        "clinics share",
+        "are sharing clinics"
+      ],
+      "answer": 1,
+      "explain": "Cụm phủ định 'Under no circumstances' đứng đầu câu đòi hỏi đảo động từ khuyết thiếu 'should' lên trước chủ ngữ 'clinics'."
+    },
+    {
+      "lv": 4,
+      "q": "___ to invest more in rural clinics, fewer residents would travel to city hospitals.",
+      "options": [
+        "If the government",
+        "Should the government",
+        "Were the government",
+        "Had the government"
+      ],
+      "answer": 2,
+      "explain": "Câu điều kiện loại 2 dạng đảo ngữ sử dụng 'Were + S + to V' thay cho 'If + S + V2/were to V' để khớp với 'would travel' ở mệnh đề chính."
+    },
+    {
+      "lv": 4,
+      "q": "The city adopted a zoning policy ___ residential buildings must include green spaces.",
+      "options": [
+        "whereby",
+        "whom",
+        "which",
+        "whose"
+      ],
+      "answer": 0,
+      "explain": "'Whereby' (= theo đó, nhờ đó) được dùng trong mệnh đề quan hệ sau các danh từ chỉ chính sách hoặc quy trình như 'policy', 'system'."
+    },
+    {
+      "lv": 4,
+      "q": "The broadcaster operates twelve regional stations, most ___ produce local news.",
+      "options": [
+        "of them",
+        "of whom",
+        "of that",
+        "of which"
+      ],
+      "answer": 3,
+      "explain": "Mệnh đề quan hệ không xác định thay thế cho danh từ chỉ vật 'regional stations' đứng sau giới từ 'of' phải dùng 'of which'."
+    },
+    {
+      "lv": 4,
+      "q": "___ convenient online news may appear, readers still need to verify its sources.",
+      "options": [
+        "Despite",
+        "Although",
+        "However",
+        "Whereas"
+      ],
+      "answer": 2,
+      "explain": "Cấu trúc nhượng bộ 'However + tính từ + S + V' mang nghĩa 'dù ... đến mức nào đi nữa'."
+    },
+    {
+      "lv": 4,
+      "q": "___ by rising commercial rents, several independent bookshops relocated to the suburbs.",
+      "options": [
+        "Forcing",
+        "Forced",
+        "Having forced",
+        "To force"
+      ],
+      "answer": 1,
+      "explain": "Mệnh đề phân từ mang nghĩa bị động ('bị buộc phải' bởi tiền thuê mặt bằng tăng) bắt đầu bằng quá khứ phân từ 'Forced'."
+    },
+    {
+      "lv": 4,
+      "q": "It is imperative that every public health notice ___ reviewed by qualified specialists before release.",
+      "options": [
+        "be",
+        "to be",
+        "being",
+        "was"
+      ],
+      "answer": 0,
+      "explain": "Sau cấu trúc giả định 'It is imperative that + S + V', động từ chia ở dạng nguyên mẫu không 'to' ('be')."
+    },
+    {
+      "lv": 4,
+      "q": "Public transport ridership will continue to grow, ___ fares remain affordable for commuters.",
+      "options": [
+        "unless",
+        "provided that",
+        "even though",
+        "in case of"
+      ],
+      "answer": 1,
+      "explain": "'Provided that' (= với điều kiện là) nối mệnh đề điều kiện phù hợp với ngữ cảnh giá vé vẫn ở mức hợp lý."
+    },
+    {
+      "lv": 4,
+      "q": "___ surprised urban planners most was the speed at which suburban malls declined.",
+      "options": [
+        "That",
+        "Which",
+        "What",
+        "Whether"
+      ],
+      "answer": 2,
+      "explain": "Mệnh đề danh từ làm chủ ngữ với nghĩa 'điều mà' sử dụng đại từ 'What' (= the thing that)."
+    },
+    {
+      "lv": 4,
+      "q": "So severe ___ that small businesses struggled to stay open during the downturn.",
+      "options": [
+        "the slowdown was",
+        "was the slowdown",
+        "did the slowdown",
+        "had the slowdown"
+      ],
+      "answer": 1,
+      "explain": "Cấu trúc đảo ngữ nhấn mạnh 'So + tính từ + động từ to be + chủ ngữ + that ...' để diễn đạt mức độ nghiêm trọng."
+    },
+    {
+      "lv": 5,
+      "q": "Not until the independent audit was published ___ the full extent of the algorithmic bias.",
+      "options": [
+        "regulators grasped",
+        "did regulators grasp",
+        "had regulators been grasped",
+        "were regulators grasping"
+      ],
+      "answer": 1,
+      "explain": "Cấu trúc đảo ngữ với 'Not until + mệnh đề' đứng đầu câu: trợ động từ 'did' đảo lên trước chủ ngữ 'regulators' và động từ chính 'grasp' ở dạng nguyên mẫu."
+    },
+    {
+      "lv": 5,
+      "q": "Had the city invested in flood barriers a decade ago, coastal residents ___ facing severe displacement today.",
+      "options": [
+        "will not be",
+        "would not have been",
+        "would not be",
+        "were not"
+      ],
+      "answer": 2,
+      "explain": "Đây là câu điều kiện hỗn hợp (loại 3 ở vế 'Had the city invested' chỉ quá khứ, và loại 2 ở vế chính chỉ kết quả hiện tại với 'today'), nên dùng 'would not be'."
+    },
+    {
+      "lv": 5,
+      "q": "The ethics board insisted that every AI dataset ___ audited for demographic skew prior to deployment.",
+      "options": [
+        "be",
+        "is",
+        "was",
+        "would be"
+      ],
+      "answer": 0,
+      "explain": "Sau cấu trúc cầu khiến 'insist that + S + V(nguyên mẫu không to)' (subjunctive), động từ bị động dùng dạng nguyên mẫu 'be'."
+    },
+    {
+      "lv": 5,
+      "q": "___ the carbon tax was initially, public support grew once revenues were rebated to households.",
+      "options": [
+        "Despite controversial",
+        "Whereas controversial",
+        "Provided that",
+        "Controversial as"
+      ],
+      "answer": 3,
+      "explain": "Cấu trúc nhượng bộ đảo tính từ lên đầu câu: 'Tính từ + as/though + S + V' mang nghĩa 'Mặc dù...'."
+    },
+    {
+      "lv": 5,
+      "q": "Behavioral economists designed a commitment device ___ savers penalised themselves for early withdrawals.",
+      "options": [
+        "which",
+        "whereby",
+        "whose",
+        "whom"
+      ],
+      "answer": 1,
+      "explain": "'Whereby' là trạng từ quan hệ mang nghĩa 'theo đó, nhờ cách đó', phù hợp bổ nghĩa cho 'a commitment device'."
+    },
+    {
+      "lv": 5,
+      "q": "Under no circumstances ___ confidential medical records without explicit patient consent.",
+      "options": [
+        "researchers should share",
+        "researchers share",
+        "should researchers share",
+        "ought researchers sharing"
+      ],
+      "answer": 2,
+      "explain": "Cụm phủ định 'Under no circumstances' đứng đầu câu đòi hỏi đảo ngữ: động từ khuyết thiếu 'should' đứng trước chủ ngữ 'researchers'."
+    },
+    {
+      "lv": 5,
+      "q": "___ to repeated delays in climate negotiations, several island nations sought legal remedies in international courts.",
+      "options": [
+        "Having been subjected",
+        "Subjecting",
+        "Having subjected",
+        "To subject"
+      ],
+      "answer": 0,
+      "explain": "Mệnh đề phân từ hoàn thành dạng bị động 'Having been subjected' diễn tả hành động xảy ra trước và mang nghĩa bị động ('sau khi phải hứng chịu...')."
+    },
+    {
+      "lv": 5,
+      "q": "By the time the new emissions standards take effect in 2030, older coal plants ___ for nearly five decades.",
+      "options": [
+        "will operate",
+        "are operating",
+        "have operated",
+        "will have been operating"
+      ],
+      "answer": 3,
+      "explain": "Với mốc thời gian tương lai 'By the time... in 2030' và khoảng thời gian kéo dài 'for nearly five decades', cần dùng thì tương lai hoàn thành tiếp diễn 'will have been operating'."
+    },
+    {
+      "lv": 5,
+      "q": "Only by standardising carbon accounting across borders ___ misleading claims of 'green' manufacturing.",
+      "options": [
+        "policymakers can eliminate",
+        "can policymakers eliminate",
+        "policymakers will eliminate",
+        "are policymakers eliminated"
+      ],
+      "answer": 1,
+      "explain": "Khi 'Only by + V-ing' đứng đầu câu, mệnh đề chính phải đảo ngữ với động từ khuyết thiếu 'can' lên trước chủ ngữ 'policymakers'."
+    },
+    {
+      "lv": 5,
+      "q": "What behavioral studies consistently reveal ___ that people prioritise immediate rewards over long-term gains.",
+      "options": [
+        "is",
+        "are",
+        "were",
+        "have been"
+      ],
+      "answer": 0,
+      "explain": "Chủ ngữ là mệnh đề danh từ 'What behavioral studies consistently reveal' luôn chia ở ngôi thứ ba số ít ở thì hiện tại đơn, nên dùng 'is'."
+    },
+    {
+      "lv": 5,
+      "q": "But for the timely intervention of the central bank, the liquidity crisis ___ into a wider recession.",
+      "options": [
+        "will spiral",
+        "has spiralled",
+        "would have spiralled",
+        "had spiralled"
+      ],
+      "answer": 2,
+      "explain": "'But for + danh từ' tương đương câu điều kiện loại 3 trong ngữ cảnh quá khứ ('nếu không có sự can thiệp kịp thời'), nên mệnh đề chính dùng 'would have spiralled'."
+    },
+    {
+      "lv": 5,
+      "q": "The survey interviewed 1,200 economists, nearly two-thirds ___ favoured a revenue-neutral carbon fee.",
+      "options": [
+        "of which",
+        "of them",
+        "whose",
+        "of whom"
+      ],
+      "answer": 3,
+      "explain": "Trong mệnh đề quan hệ không xác định sau dấu phẩy và giới từ 'of', dùng 'of whom' để thay thế cho danh từ chỉ người '1,200 economists'."
     }
-   ]
-  },
-  {
-   "lv": 3,
-   "title": "Sleep and learning",
-   "text": "Scientists have long known that sleep plays an important role in memory. During deep sleep, the brain replays information learned during the day and moves it from short-term to long-term storage. In one study, students who slept for eight hours after learning a list of words remembered 20% more the next morning than those who stayed awake. Researchers therefore advise learners to review new material shortly before going to bed rather than studying late into the night.",
-   "questions": [
+  ],
+  "reading": [
     {
-     "q": "According to the passage, what happens during deep sleep?",
-     "options": [
-      "Information moves into long-term memory",
-      "The brain deletes unimportant information",
-      "Students learn new words",
-      "Short-term memory becomes larger"
-     ],
-     "answer": 0,
-     "explain": "moves it from short-term to long-term storage"
+      "lv": 1,
+      "title": "Minh's weekend",
+      "text": "Last Saturday, Minh went to the market with his mother. They bought vegetables, fish and some fruit. In the afternoon, Minh played football with his friends in the park. On Sunday it rained all day, so he stayed at home and watched films.",
+      "questions": [
+        {
+          "q": "What did Minh do on Saturday afternoon?",
+          "options": [
+            "He played football",
+            "He went to the market",
+            "He watched films",
+            "He stayed at home"
+          ],
+          "answer": 0,
+          "explain": "In the afternoon, Minh played football"
+        },
+        {
+          "q": "Why did Minh stay at home on Sunday?",
+          "options": [
+            "It rained all day",
+            "He was ill",
+            "He had homework",
+            "The park was closed"
+          ],
+          "answer": 0,
+          "explain": "On Sunday it rained all day, so he stayed at home"
+        },
+        {
+          "q": "Minh went to the market alone.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1,
+          "explain": "Sai: Minh went to the market with his mother"
+        }
+      ]
     },
     {
-     "q": "How much more did the students who slept remember?",
-     "options": [
-      "20%",
-      "8%",
-      "80%",
-      "Twice as much"
-     ],
-     "answer": 0,
-     "explain": "remembered 20% more"
+      "lv": 2,
+      "title": "Bike-sharing",
+      "text": "Many cities now offer bike-sharing schemes. Users unlock a bicycle with a phone app, ride it across town and leave it at any station. Supporters say the schemes reduce traffic and encourage people to exercise. However, some residents complain that bikes are often left on pavements, blocking pedestrians. In Hanoi, a pilot scheme was launched with 1,000 bikes.",
+      "questions": [
+        {
+          "q": "How do users unlock a bike?",
+          "options": [
+            "With a phone app",
+            "With a key",
+            "At a ticket office",
+            "With cash"
+          ],
+          "answer": 0,
+          "explain": "Users unlock a bicycle with a phone app"
+        },
+        {
+          "q": "What is one complaint about the schemes?",
+          "options": [
+            "Bikes block pavements",
+            "Bikes are expensive",
+            "The app is slow",
+            "There are too few stations"
+          ],
+          "answer": 0,
+          "explain": "bikes are often left on pavements, blocking pedestrians"
+        },
+        {
+          "q": "The Hanoi scheme has been a great success.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 2,
+          "explain": "Bài chỉ nói có chương trình thí điểm, không nói thành công hay không → Not Given"
+        }
+      ]
     },
     {
-     "q": "Researchers recommend studying late into the night.",
-     "options": [
-      "True",
-      "False",
-      "Not Given"
-     ],
-     "answer": 1,
-     "explain": "Sai: rather than studying late into the night"
+      "lv": 3,
+      "title": "Sleep and learning",
+      "text": "Scientists have long known that sleep plays an important role in memory. During deep sleep, the brain replays information learned during the day and moves it from short-term to long-term storage. In one study, students who slept for eight hours after learning a list of words remembered 20% more the next morning than those who stayed awake. Researchers therefore advise learners to review new material shortly before going to bed rather than studying late into the night.",
+      "questions": [
+        {
+          "q": "According to the passage, what happens during deep sleep?",
+          "options": [
+            "Information moves into long-term memory",
+            "The brain deletes unimportant information",
+            "Students learn new words",
+            "Short-term memory becomes larger"
+          ],
+          "answer": 0,
+          "explain": "moves it from short-term to long-term storage"
+        },
+        {
+          "q": "How much more did the students who slept remember?",
+          "options": [
+            "20%",
+            "8%",
+            "80%",
+            "Twice as much"
+          ],
+          "answer": 0,
+          "explain": "remembered 20% more"
+        },
+        {
+          "q": "Researchers recommend studying late into the night.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1,
+          "explain": "Sai: rather than studying late into the night"
+        }
+      ]
+    },
+    {
+      "lv": 4,
+      "title": "Urban farming",
+      "text": "Urban farming, the practice of growing food within city limits, has expanded rapidly over the past decade. Rooftop gardens, vertical farms and community plots now supply a small but growing share of fresh produce in cities such as Singapore and Detroit. Advocates argue that local production shortens supply chains, cuts transport emissions and improves residents' access to fresh vegetables. Critics, however, point out that vertical farms consume large amounts of electricity for lighting and climate control, which may offset their environmental benefits unless renewable energy is used. Moreover, high land prices mean that urban farms often struggle to compete commercially with conventional agriculture.",
+      "questions": [
+        {
+          "q": "What concern do critics raise about vertical farms?",
+          "options": [
+            "Their high energy use",
+            "Their poor-quality food",
+            "A lack of workers",
+            "Rooftops are too small"
+          ],
+          "answer": 0,
+          "explain": "consume large amounts of electricity"
+        },
+        {
+          "q": "Urban farms supply most of the fresh produce in Singapore.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1,
+          "explain": "Sai: a small but growing share"
+        },
+        {
+          "q": "The word 'offset' in the passage is closest in meaning to",
+          "options": [
+            "cancel out",
+            "increase",
+            "measure",
+            "describe"
+          ],
+          "answer": 0,
+          "explain": "offset = bù trừ, triệt tiêu"
+        }
+      ]
+    },
+    {
+      "lv": 5,
+      "title": "The paradox of choice",
+      "text": "It is commonly assumed that greater choice leads to greater satisfaction. Yet a body of research in behavioural economics suggests that, beyond a certain point, an abundance of options can be paralysing. In a widely cited experiment, shoppers presented with 24 varieties of jam were more likely to stop and look, but considerably less likely to make a purchase, than those offered just six. Psychologists attribute this to the cognitive cost of comparison and to anticipated regret: the more alternatives one forgoes, the more one fears having chosen badly. Subsequent replications, however, have produced mixed results, suggesting that the effect depends heavily on context, such as how familiar consumers are with the product.",
+      "questions": [
+        {
+          "q": "What is the main idea of the passage?",
+          "options": [
+            "Too many options can make decisions harder",
+            "Shoppers prefer jam to other products",
+            "More choice always increases happiness",
+            "Behavioural economics is unreliable"
+          ],
+          "answer": 0,
+          "explain": "an abundance of options can be paralysing"
+        },
+        {
+          "q": "Shoppers offered 24 jams were…",
+          "options": [
+            "more likely to look but less likely to buy",
+            "more likely to buy",
+            "less likely to stop",
+            "just as likely to buy"
+          ],
+          "answer": 0,
+          "explain": "more likely to stop and look, but considerably less likely to make a purchase"
+        },
+        {
+          "q": "Later studies have consistently confirmed the original findings.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1,
+          "explain": "Sai: replications have produced mixed results"
+        }
+      ]
+    },
+    {
+      "lv": 1,
+      "title": "A Weekend Trip by Train",
+      "text": "Paragraph A:\nLast Saturday, Linh and her younger brother, Tuan, took a morning train to visit their aunt in Ninh Binh. They arrived at the station early to buy two return tickets and some snacks. During the two-hour journey, Linh read a comic book while Tuan looked out of the window at the green rice fields. Both of them enjoyed the quiet ride because there was no heavy traffic.\n\nParagraph B:\nWhen they reached Ninh Binh, their aunt met them outside the station with her motorbike. At her house, they had a warm lunch with fresh fish and vegetables from her garden. In the afternoon, they rode bicycles along a small river near the village. Linh took many photos of the tall mountains before they returned home in the evening.",
+      "questions": [
+        {
+          "q": "Choose the best heading for Paragraph A.",
+          "explain": "Đoạn A kể về chuyến đi tàu buổi sáng êm ái của Linh và Tuấn đến Ninh Bình, ngắm đồng lúa xanh và không gặp kẹt xe.",
+          "type": "match_heading",
+          "options": [
+            "A comfortable journey to the countryside",
+            "Problems at the train station",
+            "Lunch at the aunt's house",
+            "Cycling near the city center"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Complete the sentence (ONE WORD ONLY from the passage): The two children liked the trip because there was no heavy ___.",
+          "explain": "Trong đoạn A có câu: 'Both of them enjoyed the quiet ride because there was no heavy traffic.' Từ cần điền là 'traffic'.",
+          "type": "sentence_completion",
+          "answer": "traffic"
+        },
+        {
+          "q": "What did Linh do during the train journey?",
+          "explain": "Đoạn A nêu rõ: 'During the two-hour journey, Linh read a comic book'.",
+          "options": [
+            "She slept in her seat.",
+            "She read a comic book.",
+            "She took photos of the river.",
+            "She ate lunch with her aunt."
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "lv": 1,
+      "title": "Shopping at the Green Market",
+      "text": "Paragraph A:\nEvery Sunday morning, Mrs. Hoa walks to the Green Market near her apartment. She prefers this open-air market to large supermarkets because the fruit and vegetables are always fresh. Local farmers bring their products at five o'clock, so shoppers can find bright red tomatoes, sweet oranges, and green beans at low prices. Mrs. Hoa also likes talking to the friendly sellers there.\n\nParagraph B:\nBefore leaving home, Mrs. Hoa always writes a shopping list and puts two cloth bags in her basket. She never uses plastic bags because she wants to protect the environment. After buying food for the whole week, she stops at a small corner stall to buy a cup of hot tea for her husband. Then she walks home happily before noon.",
+      "questions": [
+        {
+          "q": "Choose the best heading for Paragraph B.",
+          "explain": "Đoạn B nói về thói quen đi chợ của bà Hoa: viết danh sách mua sắm, mang túi vải, không dùng túi ni-lông để bảo vệ môi trường.",
+          "type": "match_heading",
+          "options": [
+            "Mrs. Hoa's eco-friendly shopping habits",
+            "How farmers grow fresh vegetables",
+            "Why supermarkets are more expensive",
+            "Making hot tea at home"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Complete the sentence (NO MORE THAN TWO WORDS from the passage): Mrs. Hoa brings two ___ when she goes shopping.",
+          "explain": "Trong đoạn B có câu: 'Mrs. Hoa always writes a shopping list and puts two cloth bags in her basket.' Cụm từ cần điền là 'cloth bags'.",
+          "type": "sentence_completion",
+          "answer": "cloth bags"
+        },
+        {
+          "q": "True, False, or Not Given: Mrs. Hoa drives her car to the Green Market every Sunday.",
+          "explain": "Thông tin này sai (False) vì đoạn A nói bà Hoa đi bộ ('walks to the Green Market') chứ không lái ô tô.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "lv": 2,
+      "title": "Healthy School Lunches",
+      "text": "Paragraph A: Over the past three years, Greenfield High School has changed its cafeteria menu to help students eat better. Previously, teenagers often bought fried snacks and sugary drinks between classes. Now, the kitchen serves fresh vegetable soups, grilled chicken, and seasonal fruit every day. Many teachers have noticed that students concentrate much better during afternoon lessons.\n\nParagraph B: In addition to healthier meals, the school has created a small vegetable garden behind the sports hall. Students grow tomatoes, lettuce, and fresh herbs during their weekly science clubs. The school cook uses these ingredients in daily lunches, which has lowered food costs and reduced plastic waste.",
+      "questions": [
+        {
+          "q": "Choose the best heading for Paragraph A.",
+          "explain": "Đoạn A tập trung mô tả việc trường thay đổi thực đơn căng-tin từ đồ ăn vặt sang các món ăn tươi, lành mạnh hơn.",
+          "type": "match_heading",
+          "options": [
+            "Improvements to the school menu",
+            "How students grow vegetables",
+            "The high cost of healthy food",
+            "Sports activities after school"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Complete the sentence (ONE WORD ONLY from the passage): The school has built a small vegetable garden behind the sports ___.",
+          "explain": "Đoạn B nêu rõ khu vườn nhỏ được tạo ra phía sau nhà thi đấu thể thao ('behind the sports hall').",
+          "type": "sentence_completion",
+          "answer": "hall"
+        },
+        {
+          "q": "What happens to the vegetables grown in the school garden?",
+          "explain": "Theo đoạn B, đầu bếp của trường sử dụng các nguyên liệu từ vườn rau trong bữa trưa hằng ngày ('uses these ingredients in daily lunches').",
+          "options": [
+            "They are sold at a local market.",
+            "The school cook uses them in daily lunches.",
+            "Students take them home for dinner.",
+            "They are donated to nearby hospitals."
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "lv": 2,
+      "title": "Working in a Coworking Space",
+      "text": "Paragraph A: More city workers are choosing shared offices instead of working alone from home. In a coworking space, people from different companies share desks, meeting rooms, and high-speed internet. Freelancers say these spaces help them feel less lonely and keep a clear routine between work and personal life.\n\nParagraph B: Companies also find shared offices useful because renting a few desks is cheaper than signing a long office lease. Most coworking buildings are located near train stations, making the daily journey easier. However, some members complain that open areas can become noisy during busy afternoons, so quiet zones are becoming more popular.",
+      "questions": [
+        {
+          "q": "Choose the best heading for Paragraph B.",
+          "explain": "Đoạn B trình bày cả lợi ích (giá thuê rẻ hơn, gần ga tàu) và hạn chế (ồn ào vào buổi chiều đông người) của văn phòng chia sẻ.",
+          "type": "match_heading",
+          "options": [
+            "Why workers dislike public transport",
+            "Benefits and challenges of shared offices",
+            "How to start a freelance business",
+            "Designing furniture for home offices"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Complete the sentence (ONE WORD ONLY from the passage): Most coworking buildings are close to ___ stations.",
+          "explain": "Đoạn B cho biết hầu hết các tòa nhà làm việc chung nằm gần các ga tàu ('near train stations').",
+          "type": "sentence_completion",
+          "answer": "train"
+        },
+        {
+          "q": "True, False, or Not Given: Coworking spaces never have any noise problems.",
+          "explain": "Thông tin trong bài là sai vì đoạn B nêu một số thành viên phàn nàn rằng khu vực mở có thể trở nên ồn ào vào buổi chiều đông đúc ('can become noisy during busy afternoons').",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "lv": 3,
+      "title": "Green Roofs in Modern Cities",
+      "text": "Paragraph A: Many large cities have limited space for parks because most land is covered by roads and tall buildings. To solve this problem, architects increasingly design green roofs, which are flat roofs planted with grass, flowers, and small bushes. These living roofs absorb rainwater during heavy storms, reducing the risk of street flooding. They also keep buildings cooler in summer, so less electricity is needed for air conditioning.\n\nParagraph B: However, creating a green roof requires careful planning and extra funding. Roof structures must be strong enough to hold wet soil, and waterproof layers are essential to prevent leaks. Because maintenance can be expensive, some local governments now offer financial support to building owners who install green roofs. When properly cared for, these spaces provide habitats for birds and insects while making crowded neighbourhoods more pleasant.",
+      "questions": [
+        {
+          "q": "Choose the best heading for Paragraph A.",
+          "explain": "Đoạn A giải thích mái nhà xanh giúp hấp thụ nước mưa (giảm nguy cơ ngập đường) và làm mát tòa nhà vào mùa hè (tiết kiệm điện điều hòa), tức là các lợi ích về môi trường và năng lượng.",
+          "type": "match_heading",
+          "options": [
+            "Environmental and energy benefits of green roofs",
+            "Why older buildings cannot support gardens",
+            "The history of city parks in Europe",
+            "Types of vegetables grown on rooftops"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Complete the sentence (ONE WORD ONLY from the passage): Green roofs help lower the chance of ___ in the streets after heavy rain.",
+          "explain": "Trong đoạn A có câu: 'These living roofs absorb rainwater during heavy storms, reducing the risk of street flooding.' Từ cần điền là 'flooding'.",
+          "type": "sentence_completion",
+          "answer": "flooding"
+        },
+        {
+          "q": "Why do some local governments give money to building owners?",
+          "explain": "Đoạn B nêu rõ: 'Because maintenance can be expensive, some local governments now offer financial support to building owners who install green roofs.' (Do chi phí bảo trì cao nên chính quyền hỗ trợ tài chính để khuyến khích chủ tòa nhà lắp đặt mái xanh.)",
+          "options": [
+            "To encourage them to build green roofs despite the high upkeep cost",
+            "To pay for removing old air conditioning units",
+            "To help them buy land for new public parks",
+            "To repair roads damaged by heavy summer storms"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "lv": 3,
+      "title": "Digital Textbooks in Higher Education",
+      "text": "Paragraph A: Over the past decade, many colleges have replaced heavy printed textbooks with digital versions that students can read on laptops or tablets. One major advantage is cost, as electronic books are frequently cheaper to produce and update than paper copies. In addition, digital textbooks allow learners to search for key terms instantly and listen to audio explanations, which is especially helpful for students studying in a second language.\n\nParagraph B: Despite these benefits, not all students prefer reading on screens. Long hours looking at bright displays can cause tired eyes and make it harder to concentrate. Research also suggests that learners often remember details better when they read printed pages and take handwritten notes. For this reason, several universities now offer both formats so students can choose the option that suits their study habits.",
+      "questions": [
+        {
+          "q": "Choose the best heading for Paragraph B.",
+          "explain": "Đoạn B nêu các nhược điểm của việc đọc trên màn hình (mỏi mắt, khó tập trung, nhớ ít chi tiết hơn) và giải pháp linh hoạt của nhiều trường đại học là cung cấp cả hai định dạng.",
+          "type": "match_heading",
+          "options": [
+            "Drawbacks of screen reading and a flexible solution",
+            "How to download free textbooks on a tablet",
+            "Why universities stopped printing paper books",
+            "The cost of buying new laptops for college"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Complete the sentence (NO MORE THAN TWO WORDS from the passage): Digital books let users quickly look up ___ and use audio support.",
+          "explain": "Đoạn A viết: 'digital textbooks allow learners to search for key terms instantly and listen to audio explanations'. Cụm từ cần điền là 'key terms'.",
+          "type": "sentence_completion",
+          "answer": "key terms"
+        },
+        {
+          "q": "True, False, or Not Given: Research indicates that students usually recall details more easily from digital screens than from paper.",
+          "explain": "Đoạn B nêu rõ nghiên cứu cho thấy người học thường nhớ chi tiết tốt hơn khi đọc trang in và ghi chú bằng tay ('remember details better when they read printed pages'), trái ngược với phát biểu trên nên đáp án là False.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "lv": 4,
+      "title": "The Rise of Car-Free City Centres",
+      "text": "Paragraph A: Over the past decade, several European municipalities have restricted private vehicles in historic districts to curb exhaust emissions and reclaim street space for pedestrians. In cities such as Ghent and Ljubljana, converting congested lanes into shaded walkways and cycle paths has measurably improved air quality while encouraging residents to walk more frequently in their daily routines.\n\nParagraph B: Nevertheless, pedestrianisation plans often encounter initial opposition from local shopkeepers, who fear that fewer parking spaces will drive away customers. Economic surveys conducted two years after implementation, however, frequently show higher retail turnover as foot traffic rises. Successful transitions depend heavily on expanding reliable tram and bus links so commuters from outer suburbs can reach commercial zones effortlessly.",
+      "questions": [
+        {
+          "q": "Choose the best heading for Paragraph B.",
+          "explain": "Đoạn B đề cập đến nỗi lo ngại ban đầu của các chủ cửa hàng địa phương và nhấn mạnh việc thành công phụ thuộc vào mở rộng mạng lưới tàu điện, xe buýt.",
+          "type": "match_heading",
+          "options": [
+            "i. Concerns from businesses and the role of transit",
+            "ii. The architectural history of medieval squares",
+            "iii. Why cycling accidents increased after road closures",
+            "iv. Rising property taxes in suburban neighbourhoods"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Complete the sentence (ONE WORD ONLY from the passage): Limiting private cars in historic neighbourhoods helps reduce ___ emissions and create space for walkers.",
+          "explain": "Đoạn A nêu rõ các thành phố đã hạn chế xe cá nhân 'to curb exhaust emissions' (để kiềm chế khí thải động cơ).",
+          "type": "sentence_completion",
+          "answer": "exhaust"
+        },
+        {
+          "q": "According to Paragraph B, what do economic surveys typically reveal two years after pedestrianisation?",
+          "explain": "Đoạn B cho biết khảo sát kinh tế sau hai năm thường ghi nhận doanh thu bán lẻ cao hơn ('higher retail turnover') khi lưu lượng người đi bộ tăng lên ('as foot traffic rises').",
+          "options": [
+            "Retail sales increase due to greater pedestrian volume.",
+            "Most independent shops permanently close down.",
+            "Suburban commuters stop visiting the city centre.",
+            "Parking fees become the main source of council income."
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "lv": 4,
+      "title": "Algorithmic News Feeds and Public Trust",
+      "text": "Paragraph A: Traditional newspapers once relied on human editors to decide which stories appeared on the front page, balancing national affairs with local reporting. Today, social media platforms use automated algorithms that prioritise posts generating immediate emotional reactions. Because outrage and fear tend to attract more clicks, sensational headlines frequently receive wider distribution than careful investigative journalism.\n\nParagraph B: Media analysts warn that this commercial model has long-term consequences for civic life. When readers repeatedly encounter polarising content inside personalised feeds, public debate becomes more fragmented and trust in verified reporting declines. In response, several non-profit newsrooms now fund in-depth coverage through reader memberships rather than advertising clicks, aiming to reward accuracy over speed.",
+      "questions": [
+        {
+          "q": "Choose the best heading for Paragraph A.",
+          "explain": "Đoạn A đối chiếu cách báo chí truyền thống dựa vào biên tập viên với các nền tảng mạng xã hội dùng thuật toán ưu tiên bài viết kích thích cảm xúc.",
+          "type": "match_heading",
+          "options": [
+            "i. Shifting from editorial judgement to engagement-driven algorithms",
+            "ii. Government subsidies for regional print publishers",
+            "iii. How investigative reporters gather confidential sources",
+            "iv. The declining cost of printing daily newspapers"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Complete the sentence (NO MORE THAN TWO WORDS from the passage): Some independent newsrooms finance detailed journalism via ___ instead of click-based ads.",
+          "explain": "Đoạn B viết rằng một số tòa soạn phi lợi nhuận tài trợ cho tin bài chuyên sâu thông qua 'reader memberships' (gói thành viên độc giả) thay vì lượt nhấp quảng cáo.",
+          "type": "sentence_completion",
+          "answer": "reader memberships"
+        },
+        {
+          "q": "Do the following statements agree with the information in the passage? Non-profit newsrooms mentioned in the passage prioritise accuracy over publishing speed.",
+          "explain": "Câu cuối đoạn B khẳng định các tòa soạn phi lợi nhuận hướng tới 'aiming to reward accuracy over speed' (đề cao tính chính xác hơn tốc độ).",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "lv": 5,
+      "title": "Green Nudges in Urban Transit",
+      "text": "Paragraph A: Municipal planners increasingly rely on behavioral economics to cut transport emissions without imposing unpopular bans. Rather than raising parking fees outright, several European cities have redesigned transit apps so that low-carbon routes appear first by default. Early trials indicate that commuters rarely override pre-selected options, enabling authorities to shift travel habits at minimal administrative cost.\n\nParagraph B: Nevertheless, researchers caution against treating digital nudges as a substitute for structural investment. A two-year study in Stockholm found that default route settings reduced short car journeys by nine percent, yet the effect faded whenever bus frequencies dropped. Ultimately, behavioral cues succeed only when reliable infrastructure backs up the greener choice.",
+      "questions": [
+        {
+          "q": "Choose the best heading for Paragraph B.",
+          "explain": "Đoạn B nhấn mạnh rằng các gợi ý hành vi (nudges) chỉ thành công khi có cơ sở hạ tầng đáng tin cậy như tần suất xe buýt ổn định hỗ trợ phía sau.",
+          "type": "match_heading",
+          "options": [
+            "Why financial penalties outperform digital tools",
+            "The dependence of nudges on physical services",
+            "Public resistance to European transit apps",
+            "How Stockholm eliminated short car trips"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Complete the sentence (ONE WORD ONLY from the passage): Transit app redesigns allow cities to change travel habits at minimal ___ cost.",
+          "explain": "Đoạn A cho biết việc thiết kế lại ứng dụng giúp chính quyền thay đổi thói quen đi lại với chi phí hành chính tối thiểu ('at minimal administrative cost').",
+          "type": "sentence_completion",
+          "answer": "administrative"
+        },
+        {
+          "q": "What happened in Stockholm when bus services became less frequent?",
+          "explain": "Đoạn B nêu rõ hiệu quả giảm các chuyến đi ô tô ngắn suy yếu đi ('the effect faded') bất cứ khi nào tần suất xe buýt giảm.",
+          "options": [
+            "Commuters stopped using transit apps altogether.",
+            "The reduction in short car journeys weakened.",
+            "Authorities raised parking fees to compensate.",
+            "Car ownership rose by nine percent."
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "lv": 5,
+      "title": "Algorithmic Peer Review",
+      "text": "Paragraph A: Academic journals face unprecedented submission volumes, prompting editors to test automated tools that screen manuscripts for statistical errors and plagiarism. In pilot programmes, software flagged missing sample-size justifications within seconds. Supporters argue that algorithmic screening accelerates initial triage, freeing human reviewers to assess theoretical originality and experimental design.\n\nParagraph B: However, ethicists warn that overreliance on automated scoring risks penalising unconventional scholarship. Because language models favour established phrasing and mainstream methodologies, genuinely innovative studies from underrepresented regions may be flagged as anomalous. Most editorial boards therefore restrict artificial intelligence to a purely advisory role, insisting that final publication decisions remain with accountable scholars.",
+      "questions": [
+        {
+          "q": "Choose the best heading for Paragraph A.",
+          "explain": "Đoạn A nói về việc các tạp chí thử nghiệm công cụ tự động để sàng lọc lỗi thống kê và đạo văn, giúp đẩy nhanh bước phân loại bản thảo ban đầu.",
+          "type": "match_heading",
+          "options": [
+            "Replacing human reviewers in academic publishing",
+            "Using automation to streamline early manuscript checks",
+            "Why journals reject non-standard research methods",
+            "Rising costs of statistical verification"
+          ],
+          "answer": 1
+        },
+        {
+          "q": "Complete the sentence (NO MORE THAN TWO WORDS from the passage): The majority of editorial boards limit artificial intelligence to an ___.",
+          "explain": "Đoạn B ghi rõ hầu hết các ban biên tập chỉ giới hạn AI ở vai trò cố vấn thuần túy ('a purely advisory role').",
+          "type": "sentence_completion",
+          "answer": "advisory role"
+        },
+        {
+          "q": "Decide whether the statement is True, False, or Not Given: Most editorial boards allow artificial intelligence to make the final decision on publishing a manuscript.",
+          "explain": "False vì đoạn B khẳng định các ban biên tập giới hạn AI ở vai trò cố vấn và nhấn mạnh quyết định xuất bản cuối cùng vẫn thuộc về các học giả có trách nhiệm.",
+          "options": [
+            "True",
+            "False",
+            "Not Given"
+          ],
+          "answer": 1
+        }
+      ]
     }
-   ]
-  },
-  {
-   "lv": 4,
-   "title": "Urban farming",
-   "text": "Urban farming, the practice of growing food within city limits, has expanded rapidly over the past decade. Rooftop gardens, vertical farms and community plots now supply a small but growing share of fresh produce in cities such as Singapore and Detroit. Advocates argue that local production shortens supply chains, cuts transport emissions and improves residents' access to fresh vegetables. Critics, however, point out that vertical farms consume large amounts of electricity for lighting and climate control, which may offset their environmental benefits unless renewable energy is used. Moreover, high land prices mean that urban farms often struggle to compete commercially with conventional agriculture.",
-   "questions": [
+  ],
+  "listening": [
     {
-     "q": "What concern do critics raise about vertical farms?",
-     "options": [
-      "Their high energy use",
-      "Their poor-quality food",
-      "A lack of workers",
-      "Rooftops are too small"
-     ],
-     "answer": 0,
-     "explain": "consume large amounts of electricity"
+      "lv": 1,
+      "title": "A phone message",
+      "text": "Hello, this is Anna from Green Dental Clinic. I'm calling to remind you about your appointment on Thursday at half past three. Please arrive ten minutes early and bring your ID card. If you need to change the time, please call us back.",
+      "questions": [
+        {
+          "q": "Which day is the appointment?",
+          "options": [
+            "Thursday",
+            "Tuesday",
+            "Saturday",
+            "Monday"
+          ],
+          "answer": 0,
+          "explain": "on Thursday"
+        },
+        {
+          "q": "What time is the appointment?",
+          "options": [
+            "3:30",
+            "3:13",
+            "2:30",
+            "10:30"
+          ],
+          "answer": 0,
+          "explain": "half past three = 3:30"
+        },
+        {
+          "q": "What should you bring?",
+          "options": [
+            "Your ID card",
+            "Some money",
+            "A photo",
+            "A letter"
+          ],
+          "answer": 0,
+          "explain": "bring your ID card"
+        }
+      ]
     },
     {
-     "q": "Urban farms supply most of the fresh produce in Singapore.",
-     "options": [
-      "True",
-      "False",
-      "Not Given"
-     ],
-     "answer": 1,
-     "explain": "Sai: a small but growing share"
+      "lv": 2,
+      "title": "A museum tour",
+      "text": "Welcome to the City Museum tour. The tour lasts about forty-five minutes. We'll start in the history room on the ground floor, then go upstairs to the art gallery. You may take photos, but please don't use flash. The café on the second floor closes at five o'clock.",
+      "questions": [
+        {
+          "q": "How long does the tour last?",
+          "options": [
+            "About 45 minutes",
+            "About 15 minutes",
+            "About an hour",
+            "About 4 hours"
+          ],
+          "answer": 0,
+          "explain": "about forty-five minutes"
+        },
+        {
+          "q": "Where does the tour start?",
+          "options": [
+            "In the history room",
+            "In the art gallery",
+            "In the café",
+            "At the shop"
+          ],
+          "answer": 0,
+          "explain": "We'll start in the history room"
+        },
+        {
+          "q": "What are visitors NOT allowed to do?",
+          "options": [
+            "Use flash",
+            "Take photos",
+            "Visit the café",
+            "Go upstairs"
+          ],
+          "answer": 0,
+          "explain": "please don't use flash"
+        }
+      ]
     },
     {
-     "q": "The word 'offset' in the passage is closest in meaning to",
-     "options": [
-      "cancel out",
-      "increase",
-      "measure",
-      "describe"
-     ],
-     "answer": 0,
-     "explain": "offset = bù trừ, triệt tiêu"
+      "lv": 3,
+      "title": "Finding a room",
+      "text": "Hi, I'm looking for a room near the university. My budget is around one hundred and twenty pounds a week, including bills. I'd prefer to share a flat with other students rather than live with a family, because I want to be independent. I don't mind a small room, but it must have a desk for studying.",
+      "questions": [
+        {
+          "q": "What is the student's budget?",
+          "options": [
+            "£120 a week",
+            "£112 a week",
+            "£120 a month",
+            "£220 a week"
+          ],
+          "answer": 0,
+          "explain": "one hundred and twenty pounds a week"
+        },
+        {
+          "q": "What kind of accommodation does the student prefer?",
+          "options": [
+            "Sharing with other students",
+            "Living with a family",
+            "Living alone",
+            "A university hall"
+          ],
+          "answer": 0,
+          "explain": "share a flat with other students"
+        },
+        {
+          "q": "What is essential for the student?",
+          "options": [
+            "A desk",
+            "A large room",
+            "A garden",
+            "Parking"
+          ],
+          "answer": 0,
+          "explain": "it must have a desk"
+        }
+      ]
+    },
+    {
+      "lv": 4,
+      "title": "Invasive species",
+      "text": "Today we'll look at why some species become invasive. An invasive species is one that is introduced to a new environment and spreads rapidly, often causing harm. Three factors are usually involved: the absence of natural predators, a high reproductive rate, and the ability to tolerate a wide range of conditions. The cane toad in Australia is a classic example. It was introduced in 1935 to control beetles, and it now numbers in the hundreds of millions.",
+      "questions": [
+        {
+          "q": "Which is NOT one of the three factors mentioned?",
+          "options": [
+            "Large body size",
+            "No natural predators",
+            "A high reproductive rate",
+            "Tolerance of many conditions"
+          ],
+          "answer": 0,
+          "explain": "Ba yếu tố: không có thiên địch, sinh sản nhanh, chịu được nhiều điều kiện"
+        },
+        {
+          "q": "Why was the cane toad brought to Australia?",
+          "options": [
+            "To control beetles",
+            "To eat snakes",
+            "As a pet",
+            "For research"
+          ],
+          "answer": 0,
+          "explain": "introduced in 1935 to control beetles"
+        },
+        {
+          "q": "When was the cane toad introduced?",
+          "options": [
+            "1935",
+            "1953",
+            "1925",
+            "1995"
+          ],
+          "answer": 0,
+          "explain": "in 1935"
+        }
+      ]
+    },
+    {
+      "lv": 5,
+      "title": "Remote work",
+      "text": "Good afternoon. In this talk I want to challenge the assumption that remote work inevitably reduces productivity. Early studies during the pandemic were distorted by school closures and poor home equipment. More careful research since then suggests that fully remote arrangements can slightly lower output for junior staff, who benefit from informal mentoring in the office. Hybrid models, with two or three days in the office, show no measurable loss of productivity and substantially reduce staff turnover.",
+      "questions": [
+        {
+          "q": "What is the speaker's main purpose?",
+          "options": [
+            "To question a common belief about remote work",
+            "To promote full-time office work",
+            "To describe school closures",
+            "To sell home equipment"
+          ],
+          "answer": 0,
+          "explain": "challenge the assumption that remote work inevitably reduces productivity"
+        },
+        {
+          "q": "Who may become less productive when working fully remotely?",
+          "options": [
+            "Junior staff",
+            "Senior managers",
+            "All staff equally",
+            "Parents"
+          ],
+          "answer": 0,
+          "explain": "slightly lower output for junior staff"
+        },
+        {
+          "q": "What benefit of hybrid work is mentioned?",
+          "options": [
+            "Lower staff turnover",
+            "Higher salaries",
+            "More mentoring",
+            "Fewer meetings"
+          ],
+          "answer": 0,
+          "explain": "substantially reduce staff turnover"
+        }
+      ]
+    },
+    {
+      "lv": 1,
+      "title": "Campus Cycling Club Information",
+      "text": "Hello everyone, and welcome to the Campus Cycling Club. Our club is a fun way to stay healthy and make new friends. This term, we meet every Saturday at eight thirty in the morning outside the Main Library. You do not need to buy an expensive bike, because students can rent one for five dollars per day. Please wear comfortable shoes and bring a bottle of water for the ride. If you want to join our group, please send your full name to our club leader, David, at cycling@college.edu before Friday afternoon. See you on the road!",
+      "questions": [
+        {
+          "q": "Complete the form (NO MORE THAN TWO WORDS AND/OR A NUMBER): Meeting place: outside the ___",
+          "explain": "Người nói thông báo câu lạc bộ gặp nhau bên ngoài Thư viện chính: 'outside the Main Library'.",
+          "type": "form_completion",
+          "field": "Meeting place",
+          "answer": "Main Library"
+        },
+        {
+          "q": "Complete the form (NO MORE THAN TWO WORDS AND/OR A NUMBER): Bike rental fee: ___ per day",
+          "explain": "Trong bài nghe có nhắc chi phí thuê xe đạp cho sinh viên là 5 đô la mỗi ngày: 'rent one for five dollars per day'.",
+          "type": "form_completion",
+          "field": "Bike rental fee",
+          "answer": "five dollars"
+        },
+        {
+          "q": "What should members bring with them for the ride?",
+          "explain": "Người nói dặn các thành viên đi giày thoải mái và mang theo một chai nước: 'bring a bottle of water for the ride'.",
+          "options": [
+            "A new helmet",
+            "A bottle of water",
+            "A student card",
+            "Some fruit"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "lv": 1,
+      "title": "Booking a Table at Sunny Café",
+      "text": "Good afternoon, Sunny Café speaking. Thank you for calling to book a table for your family dinner. I have confirmed your reservation for four people this Sunday evening at seven o'clock. Your table is near the window in our quiet garden area, as you requested. Please note that our kitchen closes at nine thirty, so try to arrive on time. We also offer a special family pasta meal for twenty pounds, which includes four drinks. If you need to change the number of guests, please call me, Anna, on 555-0148 before noon on Sunday. We look forward to seeing you!",
+      "questions": [
+        {
+          "q": "Complete the form (NO MORE THAN TWO WORDS AND/OR A NUMBER): Number of guests: ___",
+          "explain": "Nhân viên xác nhận đặt bàn cho 4 người: 'your reservation for four people'.",
+          "type": "form_completion",
+          "field": "Number of guests",
+          "answer": "four people"
+        },
+        {
+          "q": "Complete the form (NO MORE THAN TWO WORDS AND/OR A NUMBER): Contact number: ___",
+          "explain": "Người nghe được hướng dẫn gọi cho Anna theo số 555-0148 nếu cần thay đổi số khách: 'call me, Anna, on 555-0148'.",
+          "type": "form_completion",
+          "field": "Contact number",
+          "answer": "555-0148"
+        },
+        {
+          "q": "Where is the family's table located?",
+          "explain": "Trong đoạn hội thoại, nhân viên nói bàn được đặt gần cửa sổ trong khu vực vườn yên tĩnh: 'in our quiet garden area'.",
+          "options": [
+            "Near the kitchen",
+            "In the garden area",
+            "By the front door",
+            "On the second floor"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "lv": 2,
+      "title": "City Sports Centre Membership",
+      "text": "Good morning, and thank you for calling the Riverside Sports Centre. If you would like to join our fitness club this month, please visit the reception desk with your photo ID. Our standard student membership costs 28 pounds per month, which includes full access to the gym and swimming pool. Beginners' badminton classes take place every Thursday evening in Hall B from seven o'clock until eight thirty. Please remember to bring clean indoor trainers, as outdoor shoes are not allowed on the court. For more details, email us at info@riversidesport.org.",
+      "questions": [
+        {
+          "q": "Complete the form (NO MORE THAN TWO WORDS AND/OR A NUMBER): Student fee: ___ per month",
+          "explain": "Người nói nêu rõ học phí hội viên sinh viên là '28 pounds per month'.",
+          "type": "form_completion",
+          "field": "Student fee",
+          "answer": "28 pounds"
+        },
+        {
+          "q": "Complete the form (NO MORE THAN TWO WORDS AND/OR A NUMBER): Badminton location: ___",
+          "explain": "Thông báo cho biết lớp cầu lông diễn ra 'in Hall B'.",
+          "type": "form_completion",
+          "field": "Badminton location",
+          "answer": "Hall B"
+        },
+        {
+          "q": "What must members bring to the badminton class?",
+          "explain": "Người nói nhắc nhở người tham gia phải mang 'clean indoor trainers' vì không được đi giày ngoài trời trên sân.",
+          "options": [
+            "Their own badminton racket",
+            "Clean indoor trainers",
+            "A printed class schedule",
+            "A towel for the pool"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "lv": 2,
+      "title": "University Library Orientation",
+      "text": "Welcome, everyone, to the central university library. Before you start your courses next week, I want to share a few practical rules. During the semester, the building is open until 10 p.m. on weekdays and closes at six on weekends. First-year students may borrow up to eight books at one time for two weeks. If you need a quiet space for group projects, you can book a study pod on the third floor using your student card. Finally, please keep all food outside the reading rooms, though water bottles with lids are fine.",
+      "questions": [
+        {
+          "q": "Complete the form (NO MORE THAN TWO WORDS AND/OR A NUMBER): Borrowing limit: ___ at one time",
+          "explain": "Người hướng dẫn nói sinh viên năm nhất được mượn tối đa 'eight books' mỗi lần.",
+          "type": "form_completion",
+          "field": "Borrowing limit",
+          "answer": "eight books"
+        },
+        {
+          "q": "Complete the form (NO MORE THAN TWO WORDS AND/OR A NUMBER): Location of study pods: ___",
+          "explain": "Thông báo cho biết các phòng học nhóm (study pod) nằm ở tầng ba ('on the third floor').",
+          "type": "form_completion",
+          "field": "Group study area",
+          "answer": "third floor"
+        },
+        {
+          "q": "What are students allowed to bring into the reading rooms?",
+          "explain": "Đoạn ghi âm nêu rõ dù phải để đồ ăn bên ngoài nhưng 'water bottles with lids are fine'.",
+          "options": [
+            "Hot drinks in paper cups",
+            "Snacks in small bags",
+            "Water bottles with lids",
+            "Laptops without chargers"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "lv": 3,
+      "title": "Campus Cycling Club Welcome",
+      "text": "Hello everyone, and welcome to the Green Campus Cycling Club orientation. My name is Liam, and I organize our weekly rides. Every Saturday morning, our group meets outside the main sports centre at 8:30 a.m. If you do not own a bicycle yet, you can rent one from the club office for five pounds per week, which includes a helmet and a lock. Please remember to bring a water bottle and wear bright clothing so drivers can see you clearly. Our first ride this semester goes to Lakeside Park, and we will finish before noon. To sign up, just send an email to cycling@westbrook.edu before Thursday.",
+      "questions": [
+        {
+          "q": "Complete the form (NO MORE THAN TWO WORDS AND/OR A NUMBER): Meeting point: outside the main ___",
+          "explain": "Người nói cho biết cả nhóm tập trung bên ngoài 'main sports centre' (trung tâm thể thao chính) vào lúc 8 giờ 30 sáng thứ Bảy.",
+          "type": "form_completion",
+          "field": "Meeting point",
+          "answer": "sports centre"
+        },
+        {
+          "q": "Complete the form (NO MORE THAN TWO WORDS AND/OR A NUMBER): Weekly bike rental: ___",
+          "explain": "Bài nghe nói rõ bạn có thể thuê xe đạp từ văn phòng câu lạc bộ với giá 'five pounds' (5 bảng) mỗi tuần.",
+          "type": "form_completion",
+          "field": "Weekly bike rental",
+          "answer": "five pounds"
+        },
+        {
+          "q": "Why should club members wear bright clothing during rides?",
+          "explain": "Người nói nhắc các thành viên mặc quần áo sáng màu để tài xế có thể nhìn thấy họ rõ ràng ('so drivers can see you clearly').",
+          "options": [
+            "To stay cool in warm weather",
+            "To be easily noticed by drivers",
+            "To match the club uniform",
+            "To protect against sudden rain"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "lv": 3,
+      "title": "Library Technology Workshop",
+      "text": "Good afternoon, students. This is a quick announcement about next week's free technology workshop at the Central Library. The session is designed for anyone who wants to learn how to organize research articles using reference software. It will take place on Wednesday afternoon in Room 312 on the third floor, starting at two o'clock and lasting ninety minutes. Please bring your own laptop, as the library only has a few spare devices available. Because seats are limited to twenty people, you must book a place at the help desk by Monday. Refreshments will be provided during the short break.",
+      "questions": [
+        {
+          "q": "Complete the form (NO MORE THAN TWO WORDS AND/OR A NUMBER): Workshop location: ___",
+          "explain": "Thông báo cho biết buổi hội thảo công nghệ diễn ra tại 'Room 312' trên tầng ba của Thư viện Trung tâm.",
+          "type": "form_completion",
+          "field": "Workshop location",
+          "answer": "Room 312"
+        },
+        {
+          "q": "Complete the form (NO MORE THAN TWO WORDS AND/OR A NUMBER): Booking deadline: by ___",
+          "explain": "Vì số lượng chỗ ngồi có hạn nên sinh viên phải đăng ký tại bàn hỗ trợ trước thứ Hai ('by Monday').",
+          "type": "form_completion",
+          "field": "Booking deadline",
+          "answer": "Monday"
+        },
+        {
+          "q": "What should participants bring with them to the workshop?",
+          "explain": "Thông báo nhắc sinh viên mang theo máy tính xách tay cá nhân ('bring your own laptop') vì thư viện chỉ có vài thiết bị dự phòng.",
+          "options": [
+            "A printed research article",
+            "Their own laptop",
+            "Snacks for the break",
+            "A student ID card"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "lv": 4,
+      "title": "Community Nutrition Workshop",
+      "text": "Good morning, everyone. Before today's seminar begins, I'd like to share details about next week's Community Nutrition Workshop, organised by the city's public health department. The session will take place on Thursday afternoon in Hall 3B on the second floor of the Riverside Centre. Registration is open to all local residents, and the standard entry fee is 12 pounds, which includes a printed recipe booklet. Please note that the building's main car park is currently under renovation, so participants are advised to take the shuttle bus from Central Station. Anyone wishing to reserve a seat should email health@riverside.org by Tuesday.",
+      "questions": [
+        {
+          "q": "Complete the form (NO MORE THAN TWO WORDS AND/OR A NUMBER): Venue room: ___",
+          "explain": "Trong bài nói, địa điểm diễn ra hội thảo được nêu rõ là 'Hall 3B' ở tầng hai của Riverside Centre.",
+          "type": "form_completion",
+          "field": "Venue room",
+          "answer": "Hall 3B"
+        },
+        {
+          "q": "Complete the form (NO MORE THAN TWO WORDS AND/OR A NUMBER): Entry fee: ___",
+          "explain": "Người nói cho biết mức phí tham dự tiêu chuẩn là '12 pounds'.",
+          "type": "form_completion",
+          "field": "Entry fee",
+          "answer": "12 pounds"
+        },
+        {
+          "q": "Why should attendees use the shuttle bus from Central Station?",
+          "explain": "Người thông báo nhắc rằng bãi đỗ xe chính của tòa nhà hiện đang được sửa chữa ('currently under renovation'), nên người tham dự nên đi xe buýt trung chuyển.",
+          "options": [
+            "The main car park is being renovated.",
+            "Street parking near the centre is reserved for staff.",
+            "Shuttle tickets are included in the registration fee.",
+            "Roadworks have closed the bridge beside the centre."
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "lv": 4,
+      "title": "Micro-loans for Urban Market Vendors",
+      "text": "Welcome to today's economics briefing on supporting small-scale urban trade. Last year, our research team evaluated a micro-loan scheme launched in three port cities to help street vendors upgrade their stalls. Instead of requiring property collateral, the programme accepted group guarantees from five neighbouring merchants. Around 680 vendors received loans averaging 450 dollars, payable over nine months. Interestingly, repayment rates reached 96 percent, higher than most commercial bank loans in the region. However, our follow-up interviews showed that vendors still struggled with rising wholesale costs, suggesting that affordable credit alone cannot guarantee long-term profit stability.",
+      "questions": [
+        {
+          "q": "Complete the form (NO MORE THAN TWO WORDS AND/OR A NUMBER): Average loan amount: ___",
+          "explain": "Diễn giả nêu rõ giá trị trung bình của mỗi khoản vay là '450 dollars'.",
+          "type": "form_completion",
+          "field": "Average loan",
+          "answer": "450 dollars"
+        },
+        {
+          "q": "Complete the form (NO MORE THAN TWO WORDS AND/OR A NUMBER): Repayment period: ___",
+          "explain": "Theo bài nói, các khoản vay có thời hạn hoàn trả là 'nine months'.",
+          "type": "form_completion",
+          "field": "Repayment period",
+          "answer": "nine months"
+        },
+        {
+          "q": "What problem continued to affect the vendors despite the micro-loan scheme?",
+          "explain": "Các cuộc phỏng vấn theo dõi cho thấy tiểu thương vẫn gặp khó khăn với chi phí bán buôn tăng cao ('rising wholesale costs').",
+          "options": [
+            "Increasing prices of wholesale goods",
+            "Strict collateral rules from commercial banks",
+            "Difficulty finding five merchants for a group",
+            "Low customer demand in port cities"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "lv": 5,
+      "title": "AI Ethics Symposium Registration",
+      "text": "Good morning, everyone. Before we begin today's lecture, I have a quick announcement regarding Friday's symposium on artificial intelligence ethics. The session has been moved from the main auditorium to Seminar Room 304 on the third floor. Doors will open at 9:15 a.m., though the keynote address starts promptly at 9:30. Registration is free for postgraduates, while external guests are asked to pay a 25-pound materials fee at the desk. Please note that attendees must submit their discussion questions by Wednesday evening so the panel can review them in advance. Light refreshments will be provided during the break.",
+      "questions": [
+        {
+          "q": "Complete the form (NO MORE THAN TWO WORDS AND/OR A NUMBER): New location: Seminar ___",
+          "explain": "Người thông báo nói rõ buổi hội thảo đã được chuyển sang 'Seminar Room 304' ở tầng ba.",
+          "type": "form_completion",
+          "field": "Venue",
+          "answer": "Room 304"
+        },
+        {
+          "q": "Complete the form (NO MORE THAN TWO WORDS AND/OR A NUMBER): Submit discussion questions by: ___",
+          "explain": "Thông báo lưu ý người tham dự phải gửi câu hỏi thảo luận trước tối thứ Tư ('by Wednesday evening').",
+          "type": "form_completion",
+          "field": "Question deadline",
+          "answer": "Wednesday evening"
+        },
+        {
+          "q": "Who does NOT have to pay the materials fee?",
+          "explain": "Người nói khẳng định việc đăng ký miễn phí đối với học viên sau đại học ('Registration is free for postgraduates'), trong khi khách bên ngoài phải đóng phí tài liệu.",
+          "options": [
+            "External guests",
+            "Panel members",
+            "Postgraduate students",
+            "Undergraduate volunteers"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "lv": 5,
+      "title": "Carbon Rebates and Public Trust",
+      "text": "Welcome back to environmental economics. Today we'll look at why carbon pricing often meets public resistance, even when economists endorse it. Standard models assume people evaluate policies purely by long-term net benefits. In reality, commuters feel fuel price hikes immediately, while distant climate gains seem abstract. To counter this bias, British Columbia introduced a carbon tax paired with household dividend cheques. Because citizens received visible quarterly payments, approval ratings climbed steadily. Before Friday's seminar, please read chapter four of the course pack, focusing on the section titled Framing Effects, and bring two real-world examples of environmental nudges.",
+      "questions": [
+        {
+          "q": "Complete the notes (NO MORE THAN TWO WORDS AND/OR A NUMBER): British Columbia dividend payment frequency: ___",
+          "explain": "Bài giảng nêu rõ người dân ở British Columbia nhận các khoản chi trả cổ tức theo quý ('visible quarterly payments').",
+          "type": "form_completion",
+          "field": "Payment frequency",
+          "answer": "quarterly"
+        },
+        {
+          "q": "Complete the notes (NO MORE THAN TWO WORDS AND/OR A NUMBER): Seminar preparation — focus on section titled: ___",
+          "explain": "Giảng viên dặn sinh viên đọc chương 4 và tập trung vào mục có tiêu đề 'Framing Effects'.",
+          "type": "form_completion",
+          "field": "Required reading section",
+          "answer": "Framing Effects"
+        },
+        {
+          "q": "According to the lecturer, why do commuters often oppose carbon pricing?",
+          "explain": "Giảng viên giải thích người dân cảm nhận chi phí nhiên liệu tăng ngay lập tức, trong khi lợi ích khí hậu lâu dài lại có vẻ trừu tượng và xa vời.",
+          "options": [
+            "Economists rarely agree on how to calculate fuel taxes.",
+            "Higher fuel costs are felt right away, whereas climate benefits seem remote.",
+            "Dividend cheques take several years to reach rural households.",
+            "Governments refuse to publish data on emissions reductions."
+          ],
+          "answer": 1
+        }
+      ]
     }
-   ]
-  },
-  {
-   "lv": 5,
-   "title": "The paradox of choice",
-   "text": "It is commonly assumed that greater choice leads to greater satisfaction. Yet a body of research in behavioural economics suggests that, beyond a certain point, an abundance of options can be paralysing. In a widely cited experiment, shoppers presented with 24 varieties of jam were more likely to stop and look, but considerably less likely to make a purchase, than those offered just six. Psychologists attribute this to the cognitive cost of comparison and to anticipated regret: the more alternatives one forgoes, the more one fears having chosen badly. Subsequent replications, however, have produced mixed results, suggesting that the effect depends heavily on context, such as how familiar consumers are with the product.",
-   "questions": [
-    {
-     "q": "What is the main idea of the passage?",
-     "options": [
-      "Too many options can make decisions harder",
-      "Shoppers prefer jam to other products",
-      "More choice always increases happiness",
-      "Behavioural economics is unreliable"
-     ],
-     "answer": 0,
-     "explain": "an abundance of options can be paralysing"
-    },
-    {
-     "q": "Shoppers offered 24 jams were…",
-     "options": [
-      "more likely to look but less likely to buy",
-      "more likely to buy",
-      "less likely to stop",
-      "just as likely to buy"
-     ],
-     "answer": 0,
-     "explain": "more likely to stop and look, but considerably less likely to make a purchase"
-    },
-    {
-     "q": "Later studies have consistently confirmed the original findings.",
-     "options": [
-      "True",
-      "False",
-      "Not Given"
-     ],
-     "answer": 1,
-     "explain": "Sai: replications have produced mixed results"
-    }
-   ]
-  }
- ],
- "listening": [
-  {
-   "lv": 1,
-   "title": "A phone message",
-   "text": "Hello, this is Anna from Green Dental Clinic. I'm calling to remind you about your appointment on Thursday at half past three. Please arrive ten minutes early and bring your ID card. If you need to change the time, please call us back.",
-   "questions": [
-    {
-     "q": "Which day is the appointment?",
-     "options": [
-      "Thursday",
-      "Tuesday",
-      "Saturday",
-      "Monday"
-     ],
-     "answer": 0,
-     "explain": "on Thursday"
-    },
-    {
-     "q": "What time is the appointment?",
-     "options": [
-      "3:30",
-      "3:13",
-      "2:30",
-      "10:30"
-     ],
-     "answer": 0,
-     "explain": "half past three = 3:30"
-    },
-    {
-     "q": "What should you bring?",
-     "options": [
-      "Your ID card",
-      "Some money",
-      "A photo",
-      "A letter"
-     ],
-     "answer": 0,
-     "explain": "bring your ID card"
-    }
-   ]
-  },
-  {
-   "lv": 2,
-   "title": "A museum tour",
-   "text": "Welcome to the City Museum tour. The tour lasts about forty-five minutes. We'll start in the history room on the ground floor, then go upstairs to the art gallery. You may take photos, but please don't use flash. The café on the second floor closes at five o'clock.",
-   "questions": [
-    {
-     "q": "How long does the tour last?",
-     "options": [
-      "About 45 minutes",
-      "About 15 minutes",
-      "About an hour",
-      "About 4 hours"
-     ],
-     "answer": 0,
-     "explain": "about forty-five minutes"
-    },
-    {
-     "q": "Where does the tour start?",
-     "options": [
-      "In the history room",
-      "In the art gallery",
-      "In the café",
-      "At the shop"
-     ],
-     "answer": 0,
-     "explain": "We'll start in the history room"
-    },
-    {
-     "q": "What are visitors NOT allowed to do?",
-     "options": [
-      "Use flash",
-      "Take photos",
-      "Visit the café",
-      "Go upstairs"
-     ],
-     "answer": 0,
-     "explain": "please don't use flash"
-    }
-   ]
-  },
-  {
-   "lv": 3,
-   "title": "Finding a room",
-   "text": "Hi, I'm looking for a room near the university. My budget is around one hundred and twenty pounds a week, including bills. I'd prefer to share a flat with other students rather than live with a family, because I want to be independent. I don't mind a small room, but it must have a desk for studying.",
-   "questions": [
-    {
-     "q": "What is the student's budget?",
-     "options": [
-      "£120 a week",
-      "£112 a week",
-      "£120 a month",
-      "£220 a week"
-     ],
-     "answer": 0,
-     "explain": "one hundred and twenty pounds a week"
-    },
-    {
-     "q": "What kind of accommodation does the student prefer?",
-     "options": [
-      "Sharing with other students",
-      "Living with a family",
-      "Living alone",
-      "A university hall"
-     ],
-     "answer": 0,
-     "explain": "share a flat with other students"
-    },
-    {
-     "q": "What is essential for the student?",
-     "options": [
-      "A desk",
-      "A large room",
-      "A garden",
-      "Parking"
-     ],
-     "answer": 0,
-     "explain": "it must have a desk"
-    }
-   ]
-  },
-  {
-   "lv": 4,
-   "title": "Invasive species",
-   "text": "Today we'll look at why some species become invasive. An invasive species is one that is introduced to a new environment and spreads rapidly, often causing harm. Three factors are usually involved: the absence of natural predators, a high reproductive rate, and the ability to tolerate a wide range of conditions. The cane toad in Australia is a classic example. It was introduced in 1935 to control beetles, and it now numbers in the hundreds of millions.",
-   "questions": [
-    {
-     "q": "Which is NOT one of the three factors mentioned?",
-     "options": [
-      "Large body size",
-      "No natural predators",
-      "A high reproductive rate",
-      "Tolerance of many conditions"
-     ],
-     "answer": 0,
-     "explain": "Ba yếu tố: không có thiên địch, sinh sản nhanh, chịu được nhiều điều kiện"
-    },
-    {
-     "q": "Why was the cane toad brought to Australia?",
-     "options": [
-      "To control beetles",
-      "To eat snakes",
-      "As a pet",
-      "For research"
-     ],
-     "answer": 0,
-     "explain": "introduced in 1935 to control beetles"
-    },
-    {
-     "q": "When was the cane toad introduced?",
-     "options": [
-      "1935",
-      "1953",
-      "1925",
-      "1995"
-     ],
-     "answer": 0,
-     "explain": "in 1935"
-    }
-   ]
-  },
-  {
-   "lv": 5,
-   "title": "Remote work",
-   "text": "Good afternoon. In this talk I want to challenge the assumption that remote work inevitably reduces productivity. Early studies during the pandemic were distorted by school closures and poor home equipment. More careful research since then suggests that fully remote arrangements can slightly lower output for junior staff, who benefit from informal mentoring in the office. Hybrid models, with two or three days in the office, show no measurable loss of productivity and substantially reduce staff turnover.",
-   "questions": [
-    {
-     "q": "What is the speaker's main purpose?",
-     "options": [
-      "To question a common belief about remote work",
-      "To promote full-time office work",
-      "To describe school closures",
-      "To sell home equipment"
-     ],
-     "answer": 0,
-     "explain": "challenge the assumption that remote work inevitably reduces productivity"
-    },
-    {
-     "q": "Who may become less productive when working fully remotely?",
-     "options": [
-      "Junior staff",
-      "Senior managers",
-      "All staff equally",
-      "Parents"
-     ],
-     "answer": 0,
-     "explain": "slightly lower output for junior staff"
-    },
-    {
-     "q": "What benefit of hybrid work is mentioned?",
-     "options": [
-      "Lower staff turnover",
-      "Higher salaries",
-      "More mentoring",
-      "Fewer meetings"
-     ],
-     "answer": 0,
-     "explain": "substantially reduce staff turnover"
-    }
-   ]
-  }
- ]
+  ]
 }

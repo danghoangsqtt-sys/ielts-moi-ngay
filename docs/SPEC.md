@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.8.0 (service worker `ielts-v17`, gói hình `ielts-assets-v1`)
+Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.13.0 (service worker `ielts-v22`, gói hình `ielts-assets-v1`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -51,7 +51,7 @@ Một người học duy nhất, dùng điện thoại (Android hoặc iPhone), 
 Thẻ ghi nhớ, Trắc nghiệm, Ghép từ, Nghe & viết, Đúng hay Sai 60 giây, Xếp chữ, Lật cặp, Đánh boss, Luyện ngữ pháp, Tháp thử thách (mục 4.10). Bài tập liên kết: Điền từ vào đoạn, Ghép collocation, Viết câu nối chủ đề, Xếp từ theo chủ đề. Game ưu tiên từ yếu (`weightedPick`).
 
 ### 4.4 Luyện kỹ năng
-Nghe (TTS hoặc audio), Đọc (tô sáng từ đã học), Phát âm (nhận giọng nói của trình duyệt), IPA, Nói 30 giây+, Viết (đếm từ).
+Nghe (TTS hoặc audio), Đọc (tô sáng từ đã học), Phát âm (nhận giọng nói của trình duyệt), IPA, **Nói Part 1/2/3** (`data/speaking.json`, thẻ đề theo Part, đồng hồ 1 phút chuẩn bị + 2 phút nói có âm báo cho Part 2, ghi âm cục bộ bằng MediaRecorder nghe lại & nút xoá, lưu `meta.speakings`), **Viết Task 1/2 & Nhật ký** (`data/writing.json`, biểu đồ tự vẽ SVG cho Task 1, dàn ý mẫu, tối thiểu 150/250 từ mới nộp được, bảng tự chấm 4 tiêu chí TR/CC/LR/GRA ước tính, lưu `meta.writings` và tự đính kèm bài viết gần nhất vào báo cáo gửi Claude).
 
 ### 4.5 Kinh tế game
 | Độ khó | EXP | Vàng | Kim cương |
@@ -85,10 +85,11 @@ Nghe (TTS hoặc audio), Đọc (tô sáng từ đã học), Phát âm (nhận g
 
 ### 4.7 Kiểm tra và lộ trình
 - **Kiểm tra đầu vào**: 10 từ vựng, 10 ngữ pháp, 2 bài đọc, 2 bài nghe (cấp 2 và 4), 3 câu tự đánh giá. Ra Band ước tính từng kỹ năng, đặt điểm chỉ số khởi đầu, chọn kỹ năng trọng tâm. Làm lại sau 30 ngày.
-- **Ải thi lên Band**: 5 ải (4.0, 5.0, 5.5, 6.5, 7.5), mỗi ải 22 câu, qua khi đúng 70%, qua ải trước mới mở ải sau.
+- **Ải thi lên Band**: 5 ải (4.0, 5.0, 5.5, 6.5, 7.5), mỗi ải 22 câu, qua khi đúng 70%, qua ải trước mới mở ải sau. Bộ đề gốc `data/tests.json` có ≥ 18 từ vựng, ≥ 18 ngữ pháp, ≥ 3 bài đọc và ≥ 3 bài nghe mỗi cấp; hỗ trợ thêm dạng IELTS **Matching headings**, **Sentence completion** (đọc) và **Form completion** (nghe, chấm điền từ không phân biệt hoa thường/khoảng trắng thừa/mạo từ). Câu/bài đã làm đúng được ghi vào `meta.seenCorrect` và không lặp lại trong 14 ngày nếu còn đủ đề.
 - **Thi thử tổng hợp**: trộn mọi cấp và từ của người học.
 - **Lộ trình**: 4 giai đoạn (tháng 1–2, 3–5, 6–9, 10–12), Band mục tiêu chỉnh được.
-- **Báo cáo cho Claude**: nút sao chép báo cáo dạng chữ, gồm chỉ số, kết quả thi, 7 ngày gần nhất và từ hay sai. Người học dán vào dự án Claude.
+- **Báo cáo cho Claude & Lịch sử tuần (v1.14)**: nút sao chép báo cáo dạng chữ (gồm chỉ số, kết quả thi, 7 ngày gần nhất, từ hay sai, bài viết gần nhất kèm tự chấm) đồng thời tự lưu bản tóm tắt tuần vào `meta.reports` (tối đa 26 tuần, đi kèm bản sao lưu). Trang Lộ trình vẽ biểu đồ đường SVG nét mảnh kiểu Notion hiển thị **Band ước tính** theo tuần và so sánh 7 kỹ năng.
+- **Nhập kế hoạch tuần JSON từ Claude (v1.14)**: dán JSON `{week, note, focus[], quests[], lessons[]}` ở Cài đặt hoặc Lộ trình (mẫu `data/sample-weekplan.json`). App kiểm tra hợp lệ trước khi lưu vào `meta.weekPlan`; trong tuần đó `focus[]` thay thế kỹ năng trọng tâm (thưởng x1,5) và `quests[]` thay thế nhiệm vụ tuần mặc định. Phần thưởng nhiệm vụ tuần lấy cố định theo độ khó (`WEEKLY_REWARD`), không nhận EXP/vàng tuỳ ý, chỉ tự đánh dấu từ nhật ký học thật, và hết tuần tự quay về mặc định.
 
 ### 4.8 Nhắc học
 File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android (không đảm bảo). Huy hiệu số thẻ đến hạn.
@@ -121,21 +122,37 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Hình minh hoạ là emoji (không bản quyền, 0 KB). Trường `img` của thẻ cũng nhận đường dẫn ảnh (`./img/...`) để thay bằng ảnh thật sau này.
 - Nội dung soạn mới hoàn toàn, nguồn ở `tools/curriculum/src/*.txt`, chạy `node tools/curriculum/build.mjs` để tạo `data/curriculum/*.json` (xem `docs/CURRICULUM.md`).
 
+### 4.13 Kho từ tự động (v1.9)
+- Khoảng 8.600 từ A1 → C2 (danh sách CEFR-J 1.5 và Octanove C1/C2, ghi nguồn) cùng vài nghìn collocation, mỗi mục có IPA, nghĩa, ví dụ Anh–Việt và emoji.
+- App tự giữ đủ thẻ mới mỗi ngày: số thẻ chưa học < "Số thẻ mới mỗi ngày" (mặc định 40) thì lấy tiếp theo thứ tự CEFR. Không nút nhập, không cộng điểm khi nhập.
+- Cài đặt: chọn trình độ bắt đầu, xem đang ở phần nào. Chi tiết trong `docs/VOCAB.md`.
+
+### 4.14 Kỷ luật học tập & Kiểm tra trí nhớ (v1.10)
+- **3 phiên học/ngày**: chia 3 khung cố định Sáng (`<12h`), Chiều (`12h–18h`), Tối (`≥18h`), tự đánh dấu khi làm xong hoạt động học (không tự tick). Nhắc học 3 lần/ngày bằng tệp lịch `.ics` (3 sự kiện lặp hằng ngày) và 3 link Google Calendar; chỉnh được 3 khung giờ trong Cài đặt.
+- **Phạt thiếu phiên & Chế độ kỷ luật**: hỗ trợ 3 mức (Nhẹ / Nghiêm vừa / Rất gắt) chỉnh trong Cài đặt. Mặc định Nghiêm vừa: ngày có học nhưng thiếu phiên trừ 15 EXP và 20 vàng mỗi phiên thiếu.
+- **Bỏ ≥ 1 ngày không học & không làm quest**: trừ 30 EXP, 60 vàng, 5 điểm mỗi chỉ số (ngày liên tiếp thứ 2: -8 điểm, ngày 3+: -10 điểm/ngày) và bật **Bài kiểm tra trí nhớ bắt buộc** (10 câu, ưu tiên từ đã học, đạt ≥ 70%), đồng thời **tạm khoá thưởng mới** cho tới khi nộp bài. Trượt bị phạt nặng thêm: -15% chỉ số hiện tại (tối thiểu -5 điểm), -50 vàng, -40 EXP và đưa toàn bộ từ sai về ôn ngay (`markWeak`). Xem được lịch sử kỷ luật 30 ngày ngay trên màn Hôm nay.
+- **Tụt bậc**: khi 7 chỉ số tụt về trung bình 0 và đang ở bậc > 0, tự động tụt bậc (`rank.tier` giảm, đổi Band & ảnh nhân vật; sàn bậc 0, không âm).
+- **Bùa giữ chuỗi (`freeze`)**: ngày được đóng băng được miễn phạt vắng mặt và không kích hoạt bài kiểm tra trí nhớ. Không phạt hồi tố ngày trước khi bật tính năng.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |
 |---|---|
-| `settings` | newPerDay, remindTime, rate, accent, autoOpen, target |
+| `settings` | newPerDay, remindTime, remindTimes[3], disciplineMode, rate, accent, autoOpen, target |
+| `schemaVersion` | số phiên bản cấu trúc dữ liệu hiện tại (`4`), quản lý bởi `js/migrate.js` |
+| `seenCorrect` | bản đồ `id câu/bài → YYYY-MM-DD` đã làm đúng, tránh lặp trong 14 ngày |
+| `writings`, `speakings` | danh sách bài viết (kèm bảng tự chấm 4 tiêu chí) và bản ghi luyện nói cục bộ |
+| `weekPlan`, `reports` | kế hoạch tuần từ Claude (`week`, `weekEnd`, `focus[]`, `quests[]`) và lịch sử báo cáo tuần (tối đa 26 tuần) |
 | `log` | theo ngày: reviews, games, grammar, linked, listening, reading, pron, ipa, speak, words, tfbest, boss, bossPerfect, mock, allq, frozen |
 | `hero` | name, hair, xp{kỹ năng}, base{kỹ năng} |
 | `wallet`, `inv`, `owned`, `equip`, `boost` | vàng/kim cương, vật phẩm, đồ đã mua, đồ đang dùng, hạn x2 EXP |
 | `questsDone`, `chal`, `weeklyDone`, `achGot`, `totals` | tiến độ nhiệm vụ và thống kê |
+| `discipline` | kỷ luật học tập: `enabledFrom`, `lastChecked`, `slots`, `absentStreak`, `pendingTest`, `history` |
+| `feed`, `npd40` | Kho từ: trình độ bắt đầu và phần đang lấy; cờ đã đặt 40 thẻ mới/ngày một lần |
 | `placement`, `tests`, `bankExtra` | kết quả kiểm tra, ải Band, thi thử, câu hỏi bổ sung |
 
-## 6. Ngoài phạm vi (hiện tại)
-Đăng nhập, đồng bộ nhiều máy, chấm Nói/Viết bằng AI trong app, Web Push cho iPhone, nhiều người dùng, bảng xếp hạng.
+## 6. Ngoài phạm vi (quyết định cố định của người học)
+100% chạy và lưu trữ trên tài nguyên điện thoại của người học (IndexedDB + Cache Storage). **Không dùng máy chủ backend, không lưu trữ đám mây, không kết nối API trả phí (kể cả API Claude).** Việc học cùng Claude thực hiện qua sao chép báo cáo & nhập kế hoạch/bài học JSON trực tiếp trong app.
 
-## 7. Câu hỏi còn mở
-1. Band mục tiêu, mục đích thi (Academic hay General), số giờ học mỗi ngày, ngày thi: người học chưa xác nhận (đang giả định 6.5 Academic, 1,5 giờ/ngày, tháng 11/2027).
-2. Có cần máy chủ nhỏ cho Web Push và nhận báo cáo tự động không (có chi phí, cần tài khoản).
-3. Hình nhân vật: giữ SVG hiện tại hay làm bộ hình mới (đã tạm dừng theo yêu cầu "giữ đồ hoạ Notion").
+## 7. Hướng phát triển kế tiếp
+- **Phase 7 — Thế giới Phiêu lưu 2D (MapleStory × Ghost Online × Pokémon)**: bản đồ cuộn ngang 2D nhiều tầng nền + thang leo + cổng dịch chuyển trên `<canvas>` thuần (chạy offline trên điện thoại), chiến đấu trả lời IELTS, thu phục & nuôi Linh thú đi theo nhân vật, NPC giao nhiệm vụ gắn bài học, rèn vũ khí.

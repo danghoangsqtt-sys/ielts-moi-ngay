@@ -29,6 +29,9 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] v1.6.0 Band hạng 0 → 8.5 thay cấp độ (khắc nghiệt, theo 4 kỹ năng, chặn bởi ải), giảm EXP thưởng lớn, hộp chúc mừng mới (SPEC 4.6, 4.11)
 - [x] v1.7.0 Bậc 0 → 10 (Tân binh → God), 7 chỉ số 0–100 mỗi bậc, Thử thách thăng bậc có giờ + phần Viết, vàng nhân theo bậc (`docs/RANK.md`)
 - [x] v1.8.0 Lộ trình 15 chủ đề × 4 trình độ CEFR (A2–C1), 780 từ và collocation có hình minh hoạ emoji, bài đọc/nghe kèm theo; nhập một chạm, không cộng điểm (SPEC 4.12, `docs/CURRICULUM.md`)
+- [x] v1.9.0 Kho từ tự động ~8.600 từ A1–C2 + collocation, tự thêm 40 thẻ mới mỗi ngày theo CEFR, chọn trình độ bắt đầu (SPEC 4.13, `docs/VOCAB.md`)
+- [x] v1.10.0 Kỷ luật học tập: 3 phiên học/ngày kèm nhắc học 3 khung giờ (`.ics` + Google Calendar), suy giảm EXP/vàng/7 chỉ số & tụt bậc khi bỏ học lâu, bài kiểm tra trí nhớ bắt buộc khi bỏ ≥ 1 ngày, miễn phạt ngày dùng Bùa giữ chuỗi (SPEC 4.14, `docs/RANK.md`)
+- [ ] Kho từ: soát nghĩa và IPA theo mẫu ngẫu nhiên 2% mỗi trình độ, sửa trong `tools/vocab/gen`
 - [ ] Lộ trình: thêm chủ đề (thời trang, động vật, giao thông, năng lượng, lịch sử, quan hệ quốc tế) và tăng lên 12–15 từ mỗi trình độ
 - [ ] Lộ trình: thay emoji bằng ảnh minh hoạ tự vẽ hoặc CC0 cho các từ trừu tượng
 - [ ] Theo dõi 2–4 tuần dữ liệu báo cáo để chỉnh `STAT_COST` và `PROMO` nếu quá nhanh hoặc quá chậm
@@ -40,32 +43,36 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [ ] Bản đồ làng đi lại được: Kaplay (`vendor/kaplay.mjs`, tải khi mở) + Kenney Tiny Town, bản đồ vẽ bằng Tiled
 
 ## v1.4.x · Ổn định và kiểm thử (ưu tiên cao, ~1 tuần)
-- [ ] Script kiểm thử khói Playwright `tests/smoke.mjs`: mở mọi tab, chạy kiểm tra đầu vào, mỗi game 1 lượt, mở rương, mua đồ. Đạt: 0 lỗi console.
-- [ ] Hàm `migrate()` khi khởi động: đổi tên khoá cũ, đặt giá trị mặc định, ghi `schemaVersion`.
-- [ ] Màn hình "Có bản mới, tải lại" khi service worker cập nhật.
-- [ ] Gom các hằng số cân bằng (DIFF, giá vật phẩm, ngưỡng ải) vào một chỗ để dễ chỉnh.
-- [ ] Tách `app.js` (1.800 dòng) thành các module: `db.js`, `srs.js`, `games.js`, `economy.js`, `tests.js`, `views/*.js`.
+- [x] Script kiểm thử khói `tests/smoke.mjs`: mở mọi tab, ôn thẻ, game, mở rương, mua đồ, kỷ luật/tụt bậc, migrate dữ liệu cũ v1.3. Đạt: 7/7 checks, 0 lỗi console.
+- [x] Hàm `migrate()` khi khởi động (`js/migrate.js`): đặt giá trị mặc định, nâng cấp `remindTimes`/rank/discipline, ghi `schemaVersion: 1`, idempotent.
+- [x] Màn hình/thanh thông báo "Có bản mới, tải lại" khi service worker cập nhật (`sw.js` `SKIP_WAITING` + `js/reminders.js`).
+- [x] Gom các hằng số cân bằng (`DIFF`, giá vật phẩm, ngưỡng ải, `STAT_COST`, `PROMO`, `DISCIPLINE_MODES`) vào `js/balance.js`.
+- [x] Tách hạ tầng `app.js` thành 8 module ES gốc (`js/balance.js`, `utils.js`, `db.js`, `migrate.js`, `speech.js`, `srs.js`, `reminders.js`, `vocab-feed.js`), khai báo đủ trong `sw.js` `ASSETS`.
 
 ## v1.5 · Nội dung kiểm tra (~2 tuần, Claude soạn)
-- [ ] Tăng bộ đề lên ≥ 3 lần: mỗi cấp 18 câu từ vựng, 18 câu ngữ pháp, 3 bài đọc, 3 bài nghe.
-- [ ] Thêm dạng câu IELTS: Matching headings, Sentence completion, Form completion (nghe).
-- [ ] Không lặp câu đã làm đúng trong 14 ngày gần nhất khi thi lại ải.
-- [ ] Mỗi bài học mới Claude gửi kèm `bank` gồm 4–6 câu theo đúng chủ đề.
+- [x] Tăng bộ đề lên ≥ 3 lần: mỗi cấp có 18 câu từ vựng, 18 câu ngữ pháp, 3 bài đọc, 3 bài nghe (`data/tests.json`, tổng 90 vocab, 90 grammar, 15 reading, 15 listening).
+- [x] Thêm dạng câu IELTS: Matching headings (10 câu), Sentence completion (10 câu), Form completion (20 câu nghe), chấm điền từ không phân biệt hoa thường/khoảng trắng thừa/mạo từ.
+- [x] Không lặp câu đã làm đúng trong 14 ngày gần nhất (`meta.seenCorrect`, `schemaVersion: 2`).
+- [x] Quy ước `bank` theo bài: `data/sample-lesson.json` có `bank` 6 câu kèm các dạng mới; `README.md` có mẫu lời nhắn gửi Claude.
 
 ## v1.6 · Nói và Viết có tiêu chí (~2 tuần)
-- [ ] Writing Task 1/2: đề, dàn ý mẫu, bảng tự chấm theo 4 tiêu chí (TR, CC, LR, GRA) với câu hỏi có/không.
-- [ ] Speaking Part 1/2/3: thẻ đề, đồng hồ 1 phút chuẩn bị + 2 phút nói, ghi âm để nghe lại.
-- [ ] Báo cáo cho Claude kèm bài viết gần nhất để Claude chấm và trả nhận xét.
+- [x] Writing Task 1/2: đề (`data/writing.json`, biểu đồ SVG tự vẽ cho Task 1), dàn ý mẫu, tối thiểu 150/250 từ, bảng tự chấm 4 tiêu chí (TR, CC, LR, GRA) có/không ước tính, lưu `meta.writings`.
+- [x] Speaking Part 1/2/3: thẻ đề (`data/speaking.json`), đồng hồ 1 phút chuẩn bị + 2 phút nói có âm báo cho Part 2, ghi âm MediaRecorder nghe lại & nút xoá, lưu `meta.speakings`.
+- [x] Báo cáo cho Claude (`reportText()`) tự đính kèm bài viết gần nhất, đề và bảng tự chấm 4 tiêu chí.
 
 ## v1.7 · Vòng lặp với Claude (~1 tuần)
-- [ ] Claude trả "kế hoạch tuần" dạng JSON `{week, focus[], quests[], lessons[]}`; app nhập để đặt trọng tâm và nhiệm vụ tuần riêng.
-- [ ] Lịch sử báo cáo trong app (xem tiến bộ theo tuần, biểu đồ Band ước tính).
+- [x] Claude trả "kế hoạch tuần" dạng JSON `{week, focus[], quests[], lessons[]}` (`js/weekplan.js`, `data/sample-weekplan.json`): kiểm tra hợp lệ trước khi lưu `meta.weekPlan`, giới hạn thưởng theo `WEEKLY_REWARD`, tự đánh dấu theo hoạt động thật và hết tuần tự quay về mặc định.
+- [x] Lịch sử báo cáo trong app (`meta.reports`, `schemaVersion: 4`, mang theo khi sao lưu) và biểu đồ SVG nét mảnh kiểu Notion cho Band ước tính theo tuần & từng kỹ năng (`js/chart.js` `bandChartSVG`).
 
-## v2.0 · Tuỳ chọn, cần người học đồng ý (có chi phí)
-- [ ] Máy chủ nhỏ (Vercel Functions) cho Web Push trên iPhone.
-- [ ] Đồng bộ dữ liệu nhiều máy.
-- [ ] Chấm Nói/Viết bằng API Claude.
+## v2.0 · Đã huỷ (quyết định cố định: 100% trên điện thoại, không backend / không đám mây / không API)
+- [~] ~~Máy chủ nhỏ (Vercel Functions) cho Web Push trên iPhone~~ (huỷ — không dùng backend)
+- [~] ~~Đồng bộ dữ liệu nhiều máy~~ (huỷ — lưu hoàn toàn trên điện thoại)
+- [~] ~~Chấm Nói/Viết bằng API Claude~~ (huỷ — không dùng API, học cùng Claude qua báo cáo/JSON)
 - [x] Bộ hình nhân vật mới (xong ở v1.3.1).
+
+## v1.15+ · Phase 7: Thế giới Phiêu lưu 2D (MapleStory × Ghost Online × Pokémon, 100% offline)
+- [ ] Chặng 1 (v1.15.0): Thế giới 2D cuộn ngang nhiều tầng nền (`<canvas>` thuần, 0 backend/API): Làng Khởi Nguyên + Đồng Cỏ A1–A2 + Rừng Sương B1–B2, di chuyển/nhảy/leo thang/cổng dịch chuyển, chạm quái mở chiến đấu IELTS ngay trên nền 2D, thu phục Linh thú kiểu Pokémon vào Sổ Linh Thú & đem theo trên bản đồ, NPC đối thoại tiếng Anh + nhiệm vụ săn quái, rương kho báu.
+- [ ] Chặng 2 (v1.16.0): Mở rộng Thành Cổ B2 & Đền Bóng Tối C1–C2, Boss vùng, Rèn & cường hoá vũ khí đổi hình trên nhân vật 2D, tiến hoá Linh thú theo số từ đã ôn đúng & chuỗi cốt truyện NPC.
 
 ## Rủi ro
 | Rủi ro | Cách giảm |

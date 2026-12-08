@@ -1,0 +1,311 @@
+leisure	n
+lemon	n
+lemonade	n
+lend	v
+less	adv, det, pron
+level	adj, n, v
+liberty	n
+license	v
+lie	n, v
+lifestyle	n
+likely	adj
+lip	n
+liter	n
+lively	adj
+load	n, v
+local	adj
+lock	n, v
+logical	adj
+loose	adj
+lose	v
+lost	adj
+loudly	adv
+lover	n
+low	adj, adv
+luckily	adv
+lunchtime	n
+lyric	adj
+mad	adj
+magic	adj, n
+main course	n
+mainly	adv
+major	adj, n
+make-up	n
+maker	n
+male	adj, n
+mall	n
+manage	v
+manager	n
+manner	n
+mark	n, v
+market	n, v
+married	adj
+marry	v
+marvelous	adj
+material	n
+max	n
+meaning	n
+medal	n
+medical	adj
+melon	n
+member	n
+mention	n, v
+menu	n
+metal	n
+meter	n
+method	n
+midday	n
+midnight	n
+might	modal auxiliary
+military	adj
+million	num
+mineral water	n
+mirror	n
+missing	adj
+mistake	n
+mix	n, v
+model	adj, n, v
+modern	adj
+mood	n
+mosque	n
+mostly	adv
+motorway	n
+MP3 player	n
+Ms.	n
+mug	n
+murder	n, v
+museum	n
+mushroom	n
+musical	adj, n
+myself	pron
+mysterious	adj
+mystery	n
+napkin	n
+nation	n
+national	adj
+native	adj
+natural	adj
+nature	n
+nearly	adv
+necessary	adj
+negative	adj
+nervous	adj
+net	adj, n
+next	adv, det, pron
+next to	prep
+no one	pron
+nobody	pron
+noisy	adj
+noon	n
+normal	adj
+north	adj, adv, n
+notice	n, v
+noun	n
+novel	n
+nowadays	adv
+oak	n
+occupation	n
+offer	n, v
+official	adj, n
+oil	n
+olive oil	n
+Olympic	adj
+omelet	n
+onion	n
+online	adj, adv
+operate	v
+opinion	n
+opportunity	n
+oppose	v
+opposite	adj, adv, n, prep
+organize	v
+organized	adj
+original	adj, n
+orphan	n, v
+ourselves	pron
+out of	prep
+oven	n
+overseas	adj, adv
+overweight	adj
+pacific	adj
+pack	n, v
+painter	n
+pal	n
+pan	n
+panic	n, v
+part	n, v
+partly	adv
+pass	n, v
+passage	n
+passenger	n
+pasta	n
+path	n
+patient	adj, n
+PC	n
+pea	n
+peaceful	adj
+pear	n
+pence	n
+penfriend	n
+pepper	n
+perfect	adj, v
+perfectly	adv
+perform	v
+performance	n
+perfume	n
+perhaps	adv
+permission	n
+personality	n
+petrol	n
+petrol station	n
+photograph	n, v
+photographer	n
+photography	n
+physical	adj
+physically	adv
+pile	n
+pilgrim	n
+pill	n
+pilot	n
+pity	n
+planet	n
+plant	n, v
+plastic	adj, n
+plate	n
+playful	adj
+playground	n
+pleasant	adj
+pleased	adj
+pleasing	adj
+plenty	n, pron
+plural	n
+plus	conj, n, prep
+police	n
+police officer	n
+police station	n
+policeman	n
+policewoman	n
+polite	adj
+political	adj
+pollute	v
+popular	adj
+population	n
+portrait	n
+position	n
+possible	adj
+possibly	adv
+post office	n
+pour	v
+power	n
+powerful	adj
+precise	adj
+predict	v
+prediction	n
+prefer	v
+prepare	v
+pressure	n
+pretend	adj, v
+prevent	v
+pride	n
+principal	adj, n
+print	n, v
+printer	n
+private	adj
+pro	n
+probably	adv
+produce	v
+product	n
+production	n
+professional	adj, n
+progressive	adj
+promise	n, v
+pronounce	v
+pronunciation	n
+proper	adj
+provide	v
+psychologist	n
+public	adj, n
+publish	v
+pull	v
+punctuation	n
+purpose	n
+pursue	v
+quality	adj, n
+queen	n
+quick	adj
+quietly	adv
+quit	adj, v
+quite	adv
+quiz	n
+racket	n
+raincoat	n
+raise	v
+range	n, v
+rap	n, v
+rate	n, v
+rather	adv
+rating	n
+raw	adj
+ray	n
+reach	n, v
+realize	v
+receipt	n
+receive	v
+recent	adj
+recently	adv
+receptionist	n
+record	n, v
+recycle	v
+refer	v
+reflect	v
+refrigerator	n
+regret	n, v
+regular	adj
+regularly	adv
+relax	v
+relaxed	adj
+release	n, v
+remain	v
+remind	v
+remote	adj
+rent	n, v
+repair	n, v
+replace	v
+reply	n, v
+report	n, v
+represent	v
+request	n, v
+research	n, v
+response	n
+retire	v
+retired	adj
+return	n, v
+reunion	n
+reveal	v
+rhythm	n
+right-hand	adj
+road	n
+roast	adj, v
+rob	v
+robbery	n
+robin	n
+rock	n, v
+roll	n, v
+romance	n
+romantic	adj
+roof	n
+root	n
+rope	n
+roughly	adv
+round	adj, adv, n, prep, v
+roundabout	n
+royal	adj
+rugby	n
+ruin	n, v
+rumor	n
+runner	n
+running	n
+rush	n, v
+sadly	adv
+safe	adj
+sailing	n

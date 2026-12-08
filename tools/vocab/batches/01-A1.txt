@@ -1,0 +1,355 @@
+'m	be-verb
+'re	be-verb
+'s	be-verb
+a	det
+a.m.	adv
+about	adv, prep
+above	adj, adv, prep
+action	n
+activity	n
+actor	n
+add	v
+address	n, v
+afraid	adj
+after	adv, conj, prep
+afternoon	n
+again	adv
+age	n
+ago	adv
+agree	v
+airplane	n
+airport	n
+album	n
+all	adv, det, pron
+all right	adj, adv
+almost	adv
+alone	adj, adv
+along	adv, prep
+already	adv
+also	adv
+always	adv
+am	be-verb
+an	det
+and	conj
+angry	adj
+animal	n
+another	det, pron
+answer	n, v
+any	det, pron
+anybody	pron
+anyone	pron
+anything	pron
+apple	n
+April	n
+apron	n
+are	be-verb
+arm	n, v
+around	adv, prep
+arrive	v
+art	n
+article	n
+as	conj, prep
+ask	v
+at	prep
+August	n
+aunt	n
+autumn	n
+awake	adj
+away	adv
+baby	n
+back	adj, adv, n, v
+bad	adj
+bag	n
+ball	n
+banana	n
+band	n
+bank	n, v
+bar	n, v
+baseball	n
+basketball	n
+bat	n, v
+bath	n
+bathroom	n
+be	be-verb
+beach	n
+bean	n
+bear	n, v
+beautiful	adj
+because	conj
+become	v
+bed	n
+bedroom	n
+bee	n
+beef	n
+before	adv, conj, prep
+begin	v
+behind	adv, prep
+believe	v
+bell	n
+below	adv, prep
+beside	prep
+best	adj, adv
+better	adj, adv
+between	prep
+bicycle	n
+big	adj
+bike	n
+bird	n
+birth	n
+birthday	n
+biscuit	n
+black	adj, n
+blank	adj
+block	n, v
+blow	n, v
+blue	adj, n
+board	n, v
+boat	n
+body	n
+bone	n
+book	n, v
+bookstore	n
+boring	adj
+borrow	v
+both	adv, det, pron
+bottle	n, v
+bottom	n
+bowl	n, v
+box	n
+boy	n
+boyfriend	n
+brain	n
+bread	n
+break	n, v
+breakfast	n
+breathe	v
+bridge	n
+bright	adj
+bring	v
+broken	adj
+brother	n
+brown	adj, n
+brush	n, v
+bucket	n
+build	v
+building	n
+burger	n
+bus	n
+business	n
+busy	adj
+but	conj, prep
+butter	n
+butterfly	n
+button	n
+buy	v
+by	prep
+bye	n
+cafe	n
+cake	n
+call	n, v
+camera	n
+camp	n, v
+can	modal auxiliary, n
+candy	n
+cap	n
+car	n
+card	n
+care	n, v
+careful	adj
+carefully	adv
+carry	v
+cartoon	n
+case	n
+cat	n
+catch	n, v
+CD	n
+CD player	n
+celebrate	v
+celebration	n
+chair	n
+change	n, v
+character	n
+check	n, v
+cheese	n
+chicken	n
+child	n
+chocolate	n
+choose	v
+church	n
+cinema	n
+circle	n, v
+city	n
+class	n, v
+classmate	n
+classroom	n
+clean	adj, v
+clever	adj
+climb	n, v
+clock	n
+close	adj, v
+closed	adj
+cloth	n
+clothes	n
+cloud	n
+cloudy	adj
+club	n
+coach	n, v
+coat	n
+code	n
+coffee	n
+coke	n
+cold	adj, n
+collect	v
+collection	n
+college	n
+color	n, v
+come	v
+computer	n
+concert	n
+contest	n, v
+conversation	n
+cook	n, v
+cookie	n
+cool	adj, v
+cop	n
+copy	n, v
+corn	n
+corner	n
+correct	adj, v
+couch	n
+could	modal auxiliary
+course	n
+cousin	n
+cover	n, v
+cow	n
+cream	adj, n
+credit card	n
+cry	n, v
+culture	n
+cup	n
+cut	n, v
+cute	adj
+dad	n
+daddy	n
+dance	n, v
+dancing	n
+dark	adj
+date	n, v
+daughter	n
+day	n
+dear	adj, n
+December	n
+delicious	adj
+describe	v
+design	n, v
+desk	n
+dictionary	n
+did	do-verb
+difference	n
+different	adj
+difficult	adj
+dig	n, v
+dining room	n
+dinner	n
+dirty	adj
+discuss	v
+dish	n
+do	do-verb
+doctor	n
+does	do-verb
+dog	n
+doing	do-verb
+doll	n
+dollar	n
+door	n
+down	adj, adv, prep
+drama	n
+draw	n, v
+dream	n, v
+dress	n, v
+drink	n, v
+drive	n, v
+driver	n
+drop	n, v
+drum	n
+dry	adj, v
+due	adj
+DVD	n
+each	det, pron
+each other	pron
+ear	n
+early	adj, adv
+easy	adj
+eat	v
+egg	n
+eight	num
+eighteen	num
+eighty	num
+either	adv, conj, det, pron
+elementary	adj
+eleven	num
+else	adv
+email	v, n
+end	n, v
+engineer	n, v
+enjoy	v
+evening	n
+event	n
+every	det
+everybody	pron
+everyday	adj
+everyone	pron
+everything	pron
+everywhere	adv
+example	n
+excellent	adj
+excited	adj
+exciting	adj
+excuse	n, v
+exercise	n, v
+expensive	adj
+eye	n
+face	n, v
+factory	n
+fair	adj, n
+fairy	n
+false	adj
+family	n
+famous	adj
+fan	n
+farm	n
+farmer	n
+fast	adj, adv
+fat	adj, n
+father	n
+favorite	adj, n
+February	n
+feed	n, v
+feel	n, v
+feeling	n
+festival	n
+fever	n
+field	n
+fifteen	num
+fifty	num
+fight	n, v
+file	n, v
+fill	v
+find	v
+fine	adj, adv, n, v
+finish	n, v
+fire	n, v
+first	adj, adv
+fish	n, v
+fishing	n
+five	num
+flag	n
+flat	adj, adv, n
+floor	n
+flower	n
+fly	n, v
+focus	n, v
+foggy	adj
+following	adj, prep
+food	n
+football	n

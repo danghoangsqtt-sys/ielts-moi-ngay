@@ -1,0 +1,217 @@
+// Toàn bộ hằng số cân bằng và cấu hình cốt lõi của IELTS Mỗi Ngày (Task 1.4).
+export const APP_VERSION = '1.14.0'; // tăng cùng VERSION trong sw.js
+export const SCHEMA_VERSION = 4;
+export const SEEN_CORRECT_DAYS = 14;
+export const QTYPE_LABEL = {
+  match_heading: 'Matching headings',
+  sentence_completion: 'Sentence completion',
+  form_completion: 'Form completion',
+};
+export const WRITING_RUBRIC = [
+  { id: 'tr', name: 'TR / TA (Đáp ứng đề)', qs: ['Trả lời đủ mọi yêu cầu của đề bài', 'Có câu tổng quan (Overview) hoặc quan điểm rõ ràng', 'Có số liệu hoặc ví dụ minh hoạ cụ thể'] },
+  { id: 'cc', name: 'CC (Mạch lạc & liên kết)', qs: ['Chia đoạn rõ ràng (Mở – Thân – Kết)', 'Mỗi đoạn thân bài tập trung vào 1 ý chính', 'Dùng từ nối hợp lý, không lặp hoặc lạm dụng'] },
+  { id: 'lr', name: 'LR (Từ vựng)', qs: ['Dùng từ vựng đa dạng đúng chủ đề, tránh lặp từ', 'Có ít nhất 2–3 collocation tự nhiên', 'Đã soát chính tả và dạng từ (n/v/adj/adv)'] },
+  { id: 'gra', name: 'GRA (Ngữ pháp)', qs: ['Kết hợp câu đơn và câu phức/câu ghép', 'Chia đúng thì và hoà hợp chủ ngữ – động từ', 'Dấu câu và cấu trúc câu rõ ràng, dễ đọc'] },
+];
+
+export const DEFAULTS = {
+  newPerDay: 40,
+  remindTime: '20:00',
+  remindTimes: ['08:00', '13:00', '20:00'],
+  disciplineMode: 'vua',
+  rate: 0.9,
+  accent: 'en-GB',
+  autoOpen: true,
+};
+
+export const TYPE_LABEL = { vocab: 'Từ vựng', colloc: 'Collocation', grammar: 'Ngữ pháp' };
+export const TYPE_COLOR = { vocab: 'blue', colloc: 'purple', grammar: 'yellow' };
+
+// Ôn tập ngắt quãng (SRS)
+export const LADDER = [1, 3, 7, 14, 30, 60, 120, 240];
+export const STEPS = [1, 10]; // phút
+
+// Từ viết tắt mà giọng máy hay đánh vần sai
+export const SAY_AS = [[/\bIELTS\b/gi, 'eye-elts'], [/\bTOEFL\b/gi, 'toe-full'], [/\bTOEIC\b/gi, 'toe-ick']];
+
+// Giới hạn game & nói
+export const GAME_FULL_PER_DAY = 8;
+export const SPEAK_MIN_WORDS = 25;
+
+// Gói hình game
+export const ASSET_CACHE = 'ielts-assets-v1'; // trùng tên trong sw.js
+export const MODULE_NAMES = {
+  characters: 'Nhân vật', npcs: 'NPC', monsters: 'Quái vật', weapons: 'Vũ khí',
+  items: 'Vật phẩm', 'map-tiles': 'Ô bản đồ', plants: 'Thực vật',
+  architecture: 'Kiến trúc', quests: 'Nhiệm vụ', decorations: 'Trang trí',
+};
+
+// 7 kỹ năng và hành trình 11 bậc (Band 0 → 8.5)
+export const SKILLS = {
+  voc: { name: 'Từ vựng', em: '📚', color: '#4f8fd9' },
+  gra: { name: 'Ngữ pháp', em: '📐', color: '#8e6ad8' },
+  lis: { name: 'Nghe', em: '🎧', color: '#4caf7d' },
+  rea: { name: 'Đọc', em: '📖', color: '#2fa3a3' },
+  spe: { name: 'Nói', em: '💬', color: '#f08a3c' },
+  wri: { name: 'Viết', em: '✍️', color: '#e0607e' },
+  pro: { name: 'Phát âm', em: '🗣️', color: '#d9a42b' },
+};
+export const STATS = Object.keys(SKILLS);
+
+export const TIERS = [
+  { band: 0, img: 1, name: 'Tân binh', en: 'Newbie', d: 'Áo hoodie, ba lô, cuốn sổ và cây bút chì sau tai.' },
+  { band: 2, img: 2, name: 'Học việc từ vựng', en: 'Word Apprentice', d: 'Áo khoác học viện, khăn đỏ, kiếm bút chì, chữ cái bay quanh tay.' },
+  { band: 3, img: 3, name: 'Cận vệ ngữ pháp', en: 'Grammar Squire', d: 'Giáp da khắc rune xanh, khiên hình cuốn sách.' },
+  { band: 3.5, img: 4, name: 'Kỹ sư ngôn ngữ sơ cấp', en: 'Junior Language Engineer', d: 'Găng cơ khí, kính bảo hộ, bảng chữ ba chiều.' },
+  { band: 4, img: 5, name: 'Hiệp sĩ từ điển', en: 'Lexicon Knight', d: 'Giáp bạc viền vàng, khiên từ điển, kiếm rune.' },
+  { band: 4.5, img: 6, name: 'Xạ thủ cú pháp', en: 'Syntax Ranger', d: 'Áo choàng xanh rừng, cung ánh sáng, tên đầu chữ.' },
+  { band: 5, img: 7, name: 'Pháp sư hùng biện', en: 'Rhetoric Mage', d: 'Áo pháp sư thêu vàng, sách phép bay, vòng phù chú.' },
+  { band: 5.5, img: 8, name: 'Kiếm thánh đa ngữ', en: 'Polyglot Blademaster', d: 'Giáp đen đỏ, katana chữ lửa, sóng âm quanh người.' },
+  { band: 6.5, img: 9, name: 'Đại hiền giả ngôn từ', en: 'Archsage of Words', d: 'Giáp trắng vàng, cánh bằng trang sách, vương miện bút lông.' },
+  { band: 7.5, img: 9, aura: true, name: 'Đại hiền giả thức tỉnh', en: 'Awakened Archsage', d: 'Hào quang vàng bao quanh, sách phép tự mở, chữ bay thành vòng.' },
+  { band: 8.5, img: 10, name: 'Thần ngôn ngữ', en: 'God of Lang', d: 'Giáp thần đen vàng, áo choàng sao, hào quang chữ, kiếm ánh sáng.' },
+];
+export const TOP = TIERS.length - 1;
+export const STAT_COST = [2, 4, 7, 11, 16, 23, 32, 45, 65, 95];
+
+export const PROMO = [null,
+  { lv: [1], n: 4, pas: 1, words: 0, sec: 75, pass: 60 },
+  { lv: [1, 2], n: 5, pas: 1, words: 0, sec: 70, pass: 65 },
+  { lv: [2], n: 6, pas: 1, words: 60, sec: 65, pass: 65 },
+  { lv: [2, 3], n: 6, pas: 1, words: 80, sec: 60, pass: 70 },
+  { lv: [3], n: 6, pas: 1, words: 100, sec: 58, pass: 70 },
+  { lv: [3, 4], n: 8, pas: 2, words: 120, sec: 55, pass: 72 },
+  { lv: [4], n: 8, pas: 2, words: 150, sec: 52, pass: 75 },
+  { lv: [4, 5], n: 10, pas: 2, words: 200, sec: 48, pass: 78 },
+  { lv: [5], n: 10, pas: 2, words: 250, sec: 44, pass: 82 },
+  { lv: [5], n: 12, pas: 2, words: 280, sec: 40, pass: 88 },
+];
+
+export const ESSAYS = [
+  'Describe your daily routine and explain which part of the day you enjoy most.',
+  'Some people prefer to live in a big city, others in the countryside. Which do you prefer and why?',
+  'Many students now study online instead of in a classroom. What are the advantages and disadvantages?',
+  'Some people think that children should start learning a foreign language at primary school. Do you agree or disagree?',
+  'In many countries, people are working longer hours. What are the causes of this, and what effects does it have on family life?',
+  'Some believe that governments should spend money on public transport rather than building new roads. To what extent do you agree?',
+  'Online shopping is replacing traditional shops. Discuss both views and give your own opinion.',
+  'Tourism brings economic benefits but can damage local culture and the environment. Do the advantages outweigh the disadvantages?',
+  'Some argue that the main goal of education is to prepare students for employment, while others believe it should develop critical thinking. Discuss both views.',
+  'As technology increasingly replaces human workers, some people say a universal basic income is inevitable. To what extent do you agree or disagree?',
+];
+
+// Kinh tế game
+export const DIFF = {
+  de: { name: 'Dễ', cls: 'green', exp: 10, gold: 10 },
+  vua: { name: 'Vừa', cls: 'blue', exp: 20, gold: 25 },
+  kho: { name: 'Khó', cls: 'yellow', exp: 35, gold: 60 },
+  tt: { name: 'Thử thách', cls: 'purple', exp: 60, gold: 120, gems: 1 },
+};
+
+// Phần thưởng nhiệm vụ tuần cố định theo độ khó (không cho JSON kế hoạch tự đặt EXP/vàng tuỳ ý · Task 4.1)
+export const WEEKLY_REWARD = {
+  de: { exp: 35, gold: 100, gems: 0, chest: 0 },
+  vua: { exp: 50, gold: 150, gems: 1, chest: 0 },
+  kho: { exp: 65, gold: 180, gems: 1, chest: 1 },
+  tt: { exp: 75, gold: 200, gems: 2, chest: 1 },
+};
+
+// Danh sách chỉ số thật từ nhật ký học mà nhiệm vụ tuần từ Claude được phép gắn vào
+export const WEEKLY_METRICS = {
+  days: { label: 'Số ngày học trong tuần', em: '📅', sk: 'all', max: 7 },
+  reviews: { label: 'Lượt ôn thẻ', em: '🗂️', sk: 'voc', max: 500 },
+  games: { label: 'Lượt chơi game', em: '🎲', sk: 'voc', max: 60 },
+  grammar: { label: 'Câu ngữ pháp', em: '📐', sk: 'gra', max: 200 },
+  listening: { label: 'Bài nghe', em: '🎧', sk: 'lis', max: 30 },
+  reading: { label: 'Bài đọc', em: '📖', sk: 'rea', max: 30 },
+  lr: { label: 'Bài nghe hoặc đọc', em: '🎧', sk: { lis: 1, rea: 1 }, max: 40 },
+  speak: { label: 'Lượt luyện nói', em: '💬', sk: 'spe', max: 30 },
+  words: { label: 'Từ luyện viết', em: '✍️', sk: 'wri', max: 3000 },
+  pron: { label: 'Lượt luyện phát âm', em: '🗣️', sk: 'pro', max: 100 },
+  ipa: { label: 'Câu luyện IPA', em: '🔤', sk: 'pro', max: 100 },
+  boss: { label: 'Lần hạ boss', em: '👹', sk: 'voc', max: 14 },
+  allq: { label: 'Ngày xong hết nhiệm vụ ngày', em: '🏆', sk: 'all', max: 7 },
+};
+
+export const ITEMS = {
+  chest: { em: '🎁', name: 'Rương thưởng', d: 'Mở ra vàng, vật phẩm, đôi khi có kim cương.', price: 80 },
+  freeze: { em: '🧊', name: 'Bùa giữ chuỗi', d: 'Tự dùng khi bạn lỡ nghỉ 1 ngày, chuỗi ngày không bị đứt và miễn phạt kỷ luật.', price: 120 },
+  potion: { em: '⚗️', name: 'Bình EXP x1.5', d: 'EXP nhận được tăng 50% trong 30 phút.', price: 200 },
+  hint: { em: '💡', name: 'Thẻ gợi ý', d: 'Loại 2 đáp án sai trong Trắc nghiệm và Đánh boss.', price: 20 },
+  heart: { em: '❤️', name: 'Bình máu', d: 'Hồi 1 tim khi đánh boss.', price: 35 },
+};
+
+export const COSMETICS = [
+  { id: 'pet_owl', kind: 'pet', em: '🦉', name: 'Cú thông thái', price: 300, cur: 'gold' },
+  { id: 'pet_fox', kind: 'pet', em: '🦊', name: 'Cáo lanh lợi', price: 450, cur: 'gold' },
+  { id: 'pet_wolf', kind: 'pet', em: '🐺', name: 'Sói bạc', price: 6, cur: 'gems' },
+  { id: 'pet_eagle', kind: 'pet', em: '🦅', name: 'Đại bàng', price: 10, cur: 'gems' },
+  { id: 'pet_dragon', kind: 'pet', em: '🐉', name: 'Rồng xanh', price: 18, cur: 'gems' },
+  { id: 't_hunter', kind: 'title', name: 'Thợ săn từ vựng', price: 250, cur: 'gold' },
+  { id: 't_iron', kind: 'title', name: 'Ý chí thép', price: 600, cur: 'gold' },
+  { id: 't_slayer', kind: 'title', name: 'Kẻ diệt boss', price: 8, cur: 'gems' },
+  { id: 't_band7', kind: 'title', name: 'Chiến binh Band 7', price: 25, cur: 'gems' },
+];
+
+// Kỷ luật học tập: 3 chế độ (Nhẹ / Nghiêm vừa / Rất gắt)
+export const DISCIPLINE_MODES = {
+  nhe: {
+    label: 'Nhẹ (giữ nhịp)',
+    missSlotExp: 10, missSlotGold: 10,
+    absentExp: 20, absentGold: 30,
+    absentStat: [3, 5, 7],
+    testFailExp: 25, testFailGold: 30, testFailStatPct: 0.10, testFailMin: 3,
+  },
+  vua: {
+    label: 'Nghiêm vừa (mặc định)',
+    missSlotExp: 15, missSlotGold: 20,
+    absentExp: 30, absentGold: 60,
+    absentStat: [5, 8, 10],
+    testFailExp: 40, testFailGold: 50, testFailStatPct: 0.15, testFailMin: 5,
+  },
+  gat: {
+    label: 'Rất gắt (Hardcore)',
+    missSlotExp: 30, missSlotGold: 40,
+    absentExp: 60, absentGold: 100,
+    absentStat: [10, 14, 18],
+    testFailExp: 70, testFailGold: 100, testFailStatPct: 0.30, testFailMin: 10,
+  },
+};
+
+export const DISCIPLINE = {
+  slots: [
+    { id: 0, name: 'Sáng', em: '🌅', range: '00–12h', def: '08:00' },
+    { id: 1, name: 'Chiều', em: '☀️', range: '12–18h', def: '13:00' },
+    { id: 2, name: 'Tối', em: '🌙', range: '18–24h', def: '20:00' },
+  ],
+  demoteBase: 80,
+  testPass: 0.7,
+  testCount: 10,
+  ...DISCIPLINE_MODES.vua,
+};
+
+export const discRule = (mode = 'vua') => ({ ...DISCIPLINE, ...(DISCIPLINE_MODES[mode] || DISCIPLINE_MODES.vua) });
+
+// Ải Band & Kiểm tra
+export const GATES = [
+  { lv: 1, band: '4.0', d: 'de' },
+  { lv: 2, band: '5.0', d: 'vua' },
+  { lv: 3, band: '5.5', d: 'kho' },
+  { lv: 4, band: '6.5', d: 'tt' },
+  { lv: 5, band: '7.5', d: 'tt' },
+];
+export const SEC = { voc: 'Từ vựng', gra: 'Ngữ pháp', rea: 'Đọc', lis: 'Nghe', own: 'Từ của bạn', self: 'Tự đánh giá', wri: 'Viết' };
+export const SELF = [
+  { sk: 'spe', q: 'Bạn nói tiếng Anh được tới mức nào?', o: [['Chỉ chào hỏi, nói vài từ', 3.5], ['Nói câu đơn giản về bản thân, hay ngập ngừng', 4.5], ['Nói 1–2 phút về chủ đề quen thuộc, còn nhiều lỗi', 5.5], ['Thảo luận chủ đề trừu tượng khá trôi chảy', 6.5]] },
+  { sk: 'wri', q: 'Bạn viết tiếng Anh được tới mức nào?', o: [['Chỉ viết được câu rất ngắn', 3.5], ['Viết đoạn ngắn về chủ đề quen thuộc, nhiều lỗi', 4.5], ['Viết bài 150–250 từ có bố cục, còn lỗi ngữ pháp', 5.5], ['Viết bài luận rõ lập luận, ít lỗi', 6.5]] },
+  { sk: 'pro', q: 'Người nước ngoài hiểu bạn phát âm thế nào?', o: [['Thường không hiểu', 3.5], ['Hiểu nếu nói chậm và lặp lại', 4.5], ['Phần lớn hiểu, đôi chỗ sai âm', 5.5], ['Hiểu dễ dàng, có ngữ điệu', 6.5]] },
+];
+export const PHASES = [
+  [0, 2, 'Nền tảng', 'Từ vựng chủ đề thường gặp, ngữ pháp cốt lõi, phát âm và IPA'],
+  [2, 5, 'Làm quen dạng bài IELTS', 'Từng dạng câu hỏi Nghe, Đọc; Writing Task 1 và 2; Speaking Part 1–3'],
+  [5, 9, 'Tăng tốc kỹ năng', 'Tập trung kỹ năng yếu, viết và nói mỗi tuần, ải Band 5.5 và 6.5'],
+  [9, 12, 'Thi thử và về đích', 'Thi thử hằng tuần, sửa lỗi, giữ phong độ trước ngày thi'],
+];
+
+// Kho từ tự động theo bậc
+export const VB_START = [['C2', 10], ['C1', 9], ['B2', 7], ['B1', 4], ['A2', 2], ['A1', 0]];

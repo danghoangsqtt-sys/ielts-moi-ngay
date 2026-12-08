@@ -1,0 +1,354 @@
+spectacular	adj
+spectator	n
+spelling	n
+sphere	n
+spice	n
+spicy	adj
+spider	n
+spinach	n
+spiral	adj
+spirit	n
+spiritual	adj
+spoil	v
+sponge	n
+sponsor	n, v
+sports	adj
+sportsmanship	n
+stable	adj
+stall	n
+standard	adj, n
+stare	v
+status	n
+steadily	adv
+steady	adj
+steam	n
+steel	n
+steep	adj
+stem	v
+stick	n, v
+sticker	n
+sticky	adj
+stir	v
+storage	n
+stormy	adj
+storyteller	n
+strain	n, v
+strangely	adv
+strategic	adj
+straw	n
+strawberry	n
+stream	n, v
+strengthen	v
+stress	n, v
+stressed	adj
+stressful	adj
+stretch	v
+stricken	adj
+strip	n, v
+stripe	n
+struggle	n, v
+stubborn	adj
+stuck	adj
+studio	n
+stuffed	adj
+stumble	v
+stun	v
+stunning	adj
+stupid	adj
+stylish	adj
+subconscious	adj
+submarine	n
+substantial	adj
+substitute	n, v
+suddenly	adv
+suffer	v
+sufficient	adj
+suffix	n
+suicide	n
+summarize	v
+summit	n
+sunbathe	v
+sundial	n
+sunrise	n
+sunset	n
+superior	adj
+superstition	n
+supply	n, v
+supporter	n
+supportive	adj
+suppose	v
+supposedly	adv
+surely	adv
+surface	n
+surgeon	n
+surgery	n
+surprisingly	adv
+surround	v
+surrounding	adj
+survival	n
+survivor	n
+suspect	n, v
+suspicion	n
+swarm	n
+swear	v
+sweatshirt	n
+swell	v
+swimmer	n
+switch	n, v
+swollen	adj
+sword	n
+sympathy	n
+symptom	n
+syndrome	n
+systematic	adj
+tablet	n
+takeaway	n
+takeoff	n
+tale	n
+talented	adj
+talkative	adj
+tank	n
+taste	n, v
+tasteless	adj
+tasty	adj
+tax	n
+teaching	n
+teammate	n
+teamwork	n
+tease	n, v
+technique	n
+technological	adj
+teen	n
+telecommunications	n
+telegram	n
+teller	n
+temper	n, v
+temporary	adj
+tempt	v
+tend	v
+tendency	n
+tense	adj, n
+tension	n
+tent	n
+term	n
+terminal	n
+terribly	adv
+terrific	adj
+terrified	adj
+terror	n
+terrorism	n
+thankful	adj
+theft	n
+theory	n
+thirst	n, v
+thorough	adj
+threat	n
+threatening	adj
+thriller	n
+throughout	prep
+thumb	n
+thump	v
+thunder	n
+thunderous	adj
+thus	adv
+tick	n, v
+tide	n
+tighten	v
+tightly	adv
+tile	n
+timely	adj
+tin	n
+tiny	adj
+tire	v
+tiring	adj
+tissue	n
+tobacco	n
+tongue	n
+toothpaste	n
+tornado	n
+toss	v
+total	adj, n
+totally	adv
+tourism	n
+tournament	n
+trace	n, v
+tracksuit	n
+traditionally	adv
+traffic jam	n
+tragedy	n
+tragic	adj
+trail	n, v
+transfer	n, v
+transform	v
+transformation	n
+transitional	adj
+translate	v
+transport	n, v
+transportation	n
+trash	n
+travel agent	n
+treat	n, v
+treatment	n
+tremble	v
+tremendous	adj
+trend	n
+trigger	n
+trim	n
+triumph	n
+tropical	adj
+trumpet	n
+trustworthy	adj
+tumble	v
+tuna	n
+turbulence	n
+turning	n
+turtle	n
+twin	n
+twist	n, v
+typical	adj
+typically	adv
+unable	adj
+unafraid	adj
+unbelievable	adj
+uncertainty	n
+unclear	adj
+uncontrollable	adj
+uncover	v
+underage	adj
+undergo	v
+underneath	adv, prep
+underpants	n
+undo	v
+undress	v
+unemployed	adj
+unemployment	n
+unexpected	adj
+unexpectedly	adv
+unfairly	adv
+unfit	adj
+unfold	v
+unfortunate	adj
+unfriendly	adj
+unheard	adj
+unify	v
+uninterested	adj
+uninteresting	adj
+union	n
+unique	adj
+unite	v
+universe	n
+unless	conj
+unlikely	adj
+unlucky	adj
+unpack	v
+unpredictable	adj
+unrelated	adj
+untidy	adj
+unusually	adv
+unwanted	adj
+unwell	adj
+up-to-date	adj
+update	n, v
+uplifted	adj
+upload	v
+upper	adj
+upward	adj
+urge	n, v
+urgent	adj
+usage	n
+used to	modal auxiliary
+useless	adj
+vacancy	n
+vague	adj
+vain	adj
+valuable	adj
+van	n
+variety	n
+various	adj
+vary	v
+vast	adj
+vegetarian	adj, n
+vehicle	n
+vein	n
+vessel	n
+vet	n
+via	prep
+vice	adj
+vice president	n
+victim	n
+victory	n
+video clip	n
+viewpoint	n
+violence	n
+violently	adv
+virtual	adj
+virus	n
+visa	n
+visible	adj
+vision	n
+visual	adj
+visually	adv
+vivid	adj
+vividly	adv
+volcano	n
+volume	n
+volunteer	n, v
+vowel	n
+voyage	n
+wagon	n
+ward	n
+wardrobe	n
+warmly	adv
+warmth	n
+warn	v
+warning	n
+warranty	n
+warrior	n
+washbowl	n
+waste	adj, n, v
+wasteful	adj
+waterfall	n
+wax	n, v
+weakness	n
+weapon	n
+weather forecast	n
+webcam	n
+weird	adj
+well-dressed	adj
+westward	adv
+wetland	n
+whale	n
+whenever	adv, conj
+wherever	conj
+whether	conj
+whichever	det, pron
+whisper	n, v
+whistle	n, v
+whoever	pron
+widespread	adj
+wildlife	n
+wildly	adv
+willingness	n
+windscreen	n
+windsurfing	n
+wing	n
+wire	n, v
+wither	v
+witness	n, v
+wizard	adj
+working	adj
+workout	n
+workplace	n
+workshop	n
+worn	adj
+worth	adj
+worthwhile	adj
+worthy	adj
+wound	n, v
+wrap	n, v
+wrapping	n
+wrist	n
+wristwatch	n
+written	adj
+yell	n, v
+yoga	n

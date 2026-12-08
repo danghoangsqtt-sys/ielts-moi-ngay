@@ -1,0 +1,357 @@
+comedy	n
+comet	n
+comfort	n
+comma	n
+command	n
+comment	n, v
+commercial	adj, n
+commit	v
+common sense	n
+commonly	adv
+companion	n
+comparison	n
+compete	v
+competitive	adj
+competitor	n
+complement	n
+completely	adv
+complex	adj
+complicate	v
+complicated	adj
+compliment	n
+compose	v
+composition	n
+compound	n
+compromise	n, v
+concentration	n
+concept	n
+concerned	adj
+conclude	v
+conclusion	n
+conduct	n, v
+confidence	n
+confirm	v
+confirmation	n
+conflict	n
+confusing	adj
+confusion	n
+congratulate	v
+connect	v
+connection	n
+conquer	v
+conscious	adj
+consequently	adv
+conservation	n
+conservative	adj
+considerable	adj
+consideration	n
+consonant	n
+constantly	adv
+constitute	v
+constitution	n
+construct	v
+construction	n
+consume	v
+consumer	n
+consumption	n
+contain	v
+content	adj, n
+continual	adj
+continually	adv
+continuous	adj
+continuously	adv
+contrary	adj
+contribute	v
+contribution	n
+controversial	adj
+convey	v
+convince	v
+copyright	n
+correction	n
+cotton	n
+cough	n, v
+council	n
+counseling	n
+counter	n, v
+countless	adj
+county	n
+courage	n
+courageous	adj
+courgette	n
+craft	n, v
+crash	n, v
+creator	n
+criminal	adj, n
+crisis	n
+critic	n
+critical	adj
+crop	n
+crossing	n
+crossroads	n
+crow	n
+cruel	adj
+crush	n
+cucumber	n
+cultivate	v
+cultural	adj
+cure	n, v
+curiosity	n
+curious	adj
+curiously	adv
+curly	adj
+currency	n
+current	adj
+currently	adv
+curriculum	n
+curtain	n
+curve	n
+cushion	n
+customs	n
+CV	n
+cycle	n, v
+daisy	n
+damage	n, v
+damaged	adj
+damp	adj
+dangerously	adv
+dare	v
+darkness	n
+dating	n
+daze	n
+dazzle	n
+deadline	n
+deadly	adj
+deaf	adj
+dealer	n
+debris	n
+debt	n
+decision	n
+declaration	n
+declare	v
+decline	n, v
+decrease	n, v
+dedicate	v
+deed	n
+defeat	n, v
+defend	v
+defender	n
+defense	n
+deficiency	n
+define	v
+definite	adj
+definite article	n
+definitely	adv
+definition	n
+delete	v
+delicate	adj
+delight	n, v
+delighted	adj
+delightful	adj
+deliver	v
+delivery	n
+demand	n, v
+democracy	n
+democratic	adj
+demonstrate	v
+demonstration	n
+deny	v
+depart	v
+department	n
+departure	n
+dependent	adj, n
+deposit	n, v
+depressed	adj
+depressing	adj
+depression	n
+deprive	v
+depth	n
+derive	v
+deserve	v
+designer	adj, n
+desire	n, v
+despair	n
+desperate	adj
+despite	prep
+destination	n
+destruction	n
+destructive	adj
+detective	n
+determination	n
+determine	v
+devastate	v
+devastating	adj
+development	n
+device	n
+devotion	n
+diagram	n
+dial	n, v
+dialog	n
+diameter	n
+diaper	n
+differ	v
+digital	adj
+diligence	n
+diligent	adj
+dioxide	n
+directly	adv
+dirt	n
+disability	n
+disable	v
+disabled	adj
+disagreement	n
+disappoint	v
+disappointment	n
+disaster	n
+disastrous	adj
+disc jockey	n
+discomfort	n
+discount	n
+discourage	v
+discovery	n
+discrimination	n
+disease	n
+disgusting	adj
+dishwasher	n
+disk	n
+dissolve	v
+distance	n
+distant	adj
+distinction	n
+distinctly	adv
+distinguish	v
+distribute	v
+distribution	n
+district	n
+disturbance	n
+dive	n, v
+diver	n
+diverse	adj
+divine	adj
+diving	n
+divorced	adj
+DJ	n
+doc	n
+document	n
+documentary	n
+dolphin	n
+dot	n
+downward	adj
+doze	n
+dozen	det, n
+drag	v
+dramatic	adj
+drown	v
+drunk	adj
+dude	n
+dull	adj
+dump	n, v
+dustbin	n
+dusty	adj
+duty	n
+duty-free	adj
+duvet	n
+dynasty	n
+eager	adj
+eagerness	n
+earache	n
+earnest	adj
+eastern	adj
+easygoing	adj
+eco	n
+ecological	adj
+ecology	n
+economic	adj
+economics	n
+economy	n
+ecosystem	n
+ecstasy	n
+edge	n
+edition	n
+educate	v
+effective	adj
+efficiency	n
+efficient	adj
+elbow	n
+election	n
+electrical	adj
+electricity	n
+electron	n
+electronic	adj
+element	n
+eliminate	v
+embarrass	v
+embarrassed	adj
+embarrassment	n
+emerge	v
+emotion	n
+emotional	adj
+emotionally	adv
+emperor	n
+emphasis	n
+emphasize	v
+empire	n
+employment	n
+enable	v
+enclose	v
+encounter	n, v
+encouragement	n
+encouraging	adj
+encyclopedia	n
+endanger	v
+endless	adj
+endure	v
+enemy	n
+engage	v
+engaged	adj
+engine	n
+engineering	n
+Englishman	n
+enjoyable	adj
+enjoyment	n
+enrich	v
+ensure	v
+entertain	v
+entertainer	n
+enthusiasm	n
+enthusiast	n
+enthusiastic	adj
+entire	adj
+entirely	adv
+entry	n
+environmental	adj
+environmentalist	n
+equal	adj, n, v
+equality	n
+equally	adv
+equipment	n
+era	n
+essence	n
+essential	adj
+establishment	n
+estimate	n, v
+eternal	adj
+eternity	n
+evenly	adv
+eventually	adv
+evident	adj
+exact	adj, v
+examination	n
+examine	v
+examiner	n
+excellence	n
+excess	n
+exchange rate	n
+excitedly	adv
+excitement	n
+exclusive	adj
+exhausted	adj
+existence	n
+exit	n, v
+expand	v
+expense	n
+experienced	adj
+experiment	n, v
+exploration	n
+explosion	n
+expose	v
+extend	v

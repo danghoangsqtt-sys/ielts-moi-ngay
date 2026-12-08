@@ -1,0 +1,311 @@
+detail	n
+develop	v
+developed	adj
+diamond	n
+diary	n
+die	v
+diet	n
+differently	adv
+difficulty	n
+digital camera	n
+dinosaur	n
+direct	adj, v
+direction	n
+director	n
+disadvantage	n
+disagree	v
+disappear	v
+disappointed	adj
+disappointing	adj
+disco	n
+discover	v
+discussion	n
+dishonest	adj
+dislike	n, v
+display	n, v
+disturb	v
+divide	n, v
+dizzy	adj
+done	do-verb
+double	adj, n, v
+doubt	n, v
+download	n, v
+downstairs	adj, adv
+downtown	adv
+drawer	n
+drawing	n
+dressed	adj
+drill	n, v
+driver's license	n
+drug	n
+drugstore	n
+duck	n
+during	prep
+dust	n
+earn	v
+earring	n
+earth	n
+earthquake	n
+easily	adv
+east	adj, adv, n
+editor	n
+education	n
+educational	adj
+effect	n
+effort	n
+elderly	adj
+electric	adj
+elephant	n
+elevator	n
+elsewhere	adv
+embarrassing	adj
+emergency	n
+empty	adj
+encourage	v
+endangered	adj
+ending	n
+energetic	adj
+enormous	adj
+enough	adv, det, pron
+enter	v
+entertainment	n
+entrance	n
+envelope	n
+envy	n, v
+episode	n
+error	n
+escalator	n
+escape	n, v
+especially	adv
+essay	n
+establish	v
+euro	n
+even	adj, adv
+ever	adv
+evidence	n
+exactly	adv
+exam	n
+except	conj, prep
+exchange	n, v
+exhibition	n
+exist	v
+expect	v
+experience	n, v
+expert	adj, n
+explain	v
+explanation	n
+explore	v
+express	n, v
+expression	n
+extra	adj, adv, n
+extremely	adv
+fact	n
+fail	v
+fairly	adv
+fall	n, v
+familiar	adj
+fancy	adj, n, v
+fantastic	adj
+far	adj, adv
+fare	n
+fascinating	adj
+fashion	n
+fast food	n
+fault	n
+favor	n
+fear	n, v
+feather	n
+feature	n, v
+fee	n
+female	adj, n
+fence	n
+few	det, pron
+fiction	n
+fighter	n
+figure	n, v
+film	n, v
+final	adj, n
+finally	adv
+first name	n
+fisherman	n
+fit	adj, n, v
+fix	n, v
+flea	n
+flight	n
+float	n, v
+flood	n, v
+flour	n
+fog	n
+folder	n
+follow	v
+fool	n, v
+footballer	n
+forbid	v
+force	n, v
+forest	n
+forever	adv
+fork	n
+fortunately	adv
+fortune	n
+forward	adv
+frame	n, v
+frank	adj
+freedom	n
+freeze	v
+fresh	adj
+fridge	n
+fried	adj
+friendship	n
+frighten	v
+frightened	adj
+frightening	adj
+fry	n, v
+fully	adv
+function	n, v
+furniture	n
+further	adj, adv
+gallery	n
+garage	n
+garlic	n
+gas	n
+gate	n
+gather	v
+gender	n
+generation	n
+gentle	adj
+given	adj
+globe	n
+glove	n
+golden	adj
+golf	n
+good-looking	adj
+government	n
+grace	n
+gradually	adv
+graduate	n, v
+gram	n
+grandchild	n
+granddad	n
+granddaughter	n
+grandson	n
+granny	n
+grateful	adj
+greatly	adv
+greedy	adj
+grilled	adj
+grocery store	n
+guard	n, v
+guidebook	n
+gun	n
+half-price	adj, adv
+ham	n
+handbag	n
+handicapped	adj
+handle	n, v
+happily	adv
+happiness	n
+hardly	adv
+harm	n, v
+harmful	adj
+harmony	n
+harvest	n, v
+hate	n, v
+headphone	n
+headteacher	n
+heat	n, v
+heating	n
+heavily	adv
+helpful	adj
+hero	n
+herself	pron
+hey	int
+high school	n
+highway	n
+hike	n
+hiking	n
+himself	pron
+hip hop	n
+hit	n, v
+hockey	n
+honey	n
+honor	n, v
+horror	n
+host	n
+however	adv
+hug	n, v
+human	adj, n
+hundred	num
+hunter	n
+ID	n
+ID card	n
+ill	adj
+illegal	adj
+image	n
+imagination	n
+impact	n
+impatient	adj
+importance	n
+importantly	adv
+impossible	adj
+impress	v
+improve	v
+inch	n, v
+include	v
+increase	n, v
+indeed	adv
+independence	n
+indicate	v
+indoor	adj
+inexpensive	adj
+influence	n, v
+injure	v
+inner	adj
+insect	n
+inspiration	n
+instant	adj
+instead	adv
+instrument	n
+intelligence	n
+intelligent	adj
+interest	n, v
+international	adj
+invade	v
+invent	v
+invention	n
+invite	v
+issue	n, v
+itself	pron
+jam	n, v
+jelly	n
+joke	n, v
+journey	n
+joy	n
+junior	adj
+junk	n
+killer	n
+kilo	n
+kilogram	n
+kilometer	n
+kindly	adj, adv
+kingdom	n
+kit	n
+knock	n, v
+knowledge	n
+labor	n
+lack	n, v
+lake	n
+lamp	n
+land	n, v
+landscape	n, v
+lane	n
+last	adv, det, pron, v
+latest	adj
+latter	adj, adv, pron
+law	n
+lawyer	n
+laziness	n
+lead	adj, n, v
+learner	n
+least	adv, det, pron
+leather	n
+left-hand	adj

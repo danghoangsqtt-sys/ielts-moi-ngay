@@ -2,26 +2,28 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 1 · Ổn định và kiểm thử (chưa bắt đầu)
-- **Current Task**: 1.1 Kiểm thử khói Playwright
-- **Last Activity**: 2026-12-07 · crystallize từ docs/SPEC.md + docs/PLAN.md
+- **Current Phase**: Phase 1, 2, 3, 4 & 6 · Hoàn thành (v1.14.0 · chờ duyệt đẩy `main`; Phase 5 bị chặn chờ đồng ý chi phí/máy chủ)
+- **Current Task**: Hoàn thành toàn bộ Phase 1–4 & 6
+- **Last Activity**: 2026-12-08 · hoàn tất Phase 4 (v1.14.0, `ielts-v23`, 10/10 smoke test PASS)
 
 ## Progress Overview
 ```
-Phase 1: Ổn định và kiểm thử          [░░░░░░░░░░] 0%
-Phase 2: Nội dung kiểm tra            [░░░░░░░░░░] 0%
-Phase 3: Nói và Viết có tiêu chí      [░░░░░░░░░░] 0%
-Phase 4: Vòng lặp với Claude          [░░░░░░░░░░] 0%
-Phase 5: Máy chủ tuỳ chọn             [░░░░░░░░░░] 0%
+Phase 1: Ổn định và kiểm thử          [██████████] 100%
+Phase 2: Nội dung kiểm tra            [██████████] 100%
+Phase 3: Nói và Viết có tiêu chí      [██████████] 100%
+Phase 4: Vòng lặp với Claude          [██████████] 100%
+Phase 5: Máy chủ tuỳ chọn             [CANCELLED ] (100% local, không backend/API)
+Phase 6: Kỷ luật học tập (FEAT-1)     [██████████] 100%
+Phase 7: Thế giới Phiêu lưu 2D (RPG)  [░░░░░░░░░░] 0% (Chặng 1 trên feat/rpg-world)
 ─────────────────────────────────────────────────────
-Overall (18 tasks):                      [░░░░░░░░░░] 0%
+Overall (22 tasks):                      [█████████░] 86%
 ```
 
 ## Version Info
 
 ### Current Version
 ```
-1.4.0 (service worker ielts-v11, nhánh feat/asset-fantasy; main = 1.3.3)
+1.14.0 (service worker ielts-v23, nhánh feat/vocab-bank; main = 1.8.0)
 ```
 
 ### Version History
@@ -31,7 +33,7 @@ Overall (18 tasks):                      [░░░░░░░░░░] 0%
 
 ### Next Version
 ```
-Suggested next version: 1.4 (Phase 1)
+Suggested next version: 1.10.0 (Phase 6 · FEAT-1, sw.js ielts-v19)
 ```
 
 ## Decision Log
@@ -59,12 +61,21 @@ Suggested next version: 1.4 (Phase 1)
 | 2026-12-07 | Game theo phong cách fantasy Âu Mỹ (không tu tiên). Gói hình theo module trong assets/, pixel .px → .svg, VRoid chỉ cho nhân vật/NPC; cache riêng ielts-assets-v1 | người học | v1.4 |
 | 2026-12-07 | Tháp thử thách làm bằng HTML/CSS, không thư viện; hình Kenney Tiny Dungeon (CC0). Kaplay + Tiny Town để dành cho bản đồ làng | người học | v1.5.0 |
 | 2026-12-08 | Cấp độ đổi thành Band hạng 0 → 8.5, theo 4 kỹ năng, chặn bởi ải và thi thử; giảm EXP thưởng lớn để lên Band chậm như thực tế | người học | v1.6.0 |
+| 2026-12-08 | Kho từ tự động: khung từ CEFR-J 1.5 + Octanove C1/C2 (giấy phép mở, ghi nguồn), Claude soạn nghĩa/ví dụ/collocation; tự thêm 40 thẻ mới mỗi ngày | người học | v1.9.0 |
 | 2026-12-08 | Lộ trình nội dung theo CEFR (A2–C1) quy đổi band, 15 chủ đề, hình minh hoạ bằng emoji để không vướng bản quyền; nhập vào không cộng điểm | người học | v1.8.0 |
 | 2026-12-08 | Thay Band hạng bằng 11 bậc (0 Tân binh → 10 God): 7 chỉ số 0–100 mỗi bậc theo đúng kỹ năng đã làm, đủ 100 thì thi Thử thách thăng bậc có giờ, khó dần; vàng nhân theo bậc | người học | v1.7.0 |
+| 2026-12-08 | FEAT-1 logged by `/vp-request`: Hệ thống kỷ luật học tập — 3 phiên/ngày, nhắc 3 lần, trừ EXP/vàng/chỉ số, tụt bậc và bài kiểm tra trí nhớ bắt buộc (chờ trước khi đẩy `main`) | người học | Backlog |
+
+## Backlog
+
+### Pending Requests
+| ID | Type | Title | Priority | Status |
+|----|------|-------|----------|--------|
+| FEAT-1 | ✨ | Hệ thống kỷ luật học tập (3 phiên/ngày, suy giảm EXP/chỉ số, tụt bậc, test trí nhớ) | high | done (v1.10.0) |
 
 ## Blockers
 - Phase 5: cần người học đồng ý chi phí/tài khoản.
 - Câu hỏi mở chưa xác nhận: Band mục tiêu, Academic/General, giờ/ngày, ngày thi (không chặn Phase 1).
 
 ## Next Action
-**Bắt đầu Phase 1**: chạy `/vp-auto` để làm task 1.1.
+**Chờ người học xác nhận gộp/đẩy `feat/vocab-bank` (v1.14.0, hoàn tất Kho từ 100% + Phase 1, 2, 3, 4 & 6) lên `main` để Vercel triển khai.** Phase 5 (máy chủ tuỳ chọn) đang bị chặn chờ quyết định riêng của người học.

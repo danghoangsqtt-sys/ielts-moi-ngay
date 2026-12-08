@@ -1,0 +1,195 @@
+{
+  "task1": [
+    {
+      "id": "t1_transport",
+      "task": "Task 1",
+      "title": "Phương tiện đi làm tại thành phố Greenview",
+      "prompt": "The bar chart shows the percentage of commuters using four modes of transport in Greenview City in 2010 and 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "minWords": 150,
+      "chart": {
+        "kind": "bar",
+        "title": "Commuter Transport Share in Greenview (%)",
+        "unit": "%",
+        "labels": ["Car", "Bus", "Metro", "Bicycle"],
+        "series": [
+          { "name": "2010", "color": "#4f8fd9", "values": [58, 22, 12, 8] },
+          { "name": "2024", "color": "#4caf7d", "values": [34, 24, 27, 15] }
+        ]
+      },
+      "outline": [
+        "Introduction: Paraphrase đề bài (biểu đồ cột thể hiện tỉ lệ người đi làm dùng 4 phương tiện năm 2010 và 2024).",
+        "Overview: Nêu 2 xu hướng lớn nhất — ô tô giảm mạnh nhất nhưng vẫn đứng đầu; tàu điện (Metro) và xe đạp tăng rõ rệt.",
+        "Body 1 (Giảm / dẫn đầu): So sánh Car (58% → 34%) và Bus (ổn định nhẹ 22% → 24%).",
+        "Body 2 (Tăng mạnh): So sánh Metro (12% → 27%, hơn gấp đôi) và Bicycle (8% → 15%, gần gấp đôi)."
+      ]
+    },
+    {
+      "id": "t1_energy",
+      "task": "Task 1",
+      "title": "Nguồn điện năng tại đảo Solaria (2005–2025)",
+      "prompt": "The line chart illustrates changes in electricity generation from three energy sources on Solaria Island between 2005 and 2025. Summarise the main features and make comparisons.",
+      "minWords": 150,
+      "chart": {
+        "kind": "line",
+        "title": "Electricity Generation by Source (%)",
+        "unit": "%",
+        "labels": ["2005", "2010", "2015", "2020", "2025"],
+        "series": [
+          { "name": "Coal", "color": "#d44c47", "values": [65, 58, 46, 32, 18] },
+          { "name": "Solar", "color": "#f08a3c", "values": [5, 12, 22, 36, 48] },
+          { "name": "Wind", "color": "#2fa3a3", "values": [10, 14, 18, 22, 28] }
+        ]
+      },
+      "outline": [
+        "Introduction: Paraphrase biểu đồ đường về tỉ lệ phát điện từ than, mặt trời và gió giai đoạn 2005–2025.",
+        "Overview: Than đá giảm liên tục, trong khi năng lượng tái tạo (mặt trời và gió) tăng đều; điện mặt trời vượt than sau năm 2020.",
+        "Body 1: Mô tả đường giảm của Coal (65% xuống 18%) và các mốc chuyển đổi chính.",
+        "Body 2: So sánh tốc độ tăng của Solar (5% → 48%) và Wind (10% → 28%)."
+      ]
+    },
+    {
+      "id": "t1_study_hours",
+      "task": "Task 1",
+      "title": "Thời gian tự học hằng tuần của sinh viên",
+      "prompt": "The bar chart compares the average weekly hours spent on four study activities by undergraduate and postgraduate students at Lakeside University. Summarise the main features and compare both groups.",
+      "minWords": 150,
+      "chart": {
+        "kind": "bar",
+        "title": "Average Weekly Study Hours",
+        "unit": "h",
+        "labels": ["Reading", "Writing", "Group work", "Lab/Online"],
+        "series": [
+          { "name": "Undergrad", "color": "#8e6ad8", "values": [8, 5, 6, 4] },
+          { "name": "Postgrad", "color": "#2383e2", "values": [14, 11, 4, 7] }
+        ]
+      },
+      "outline": [
+        "Introduction: Paraphrase biểu đồ so sánh giờ tự học mỗi tuần giữa sinh viên đại học và sau đại học.",
+        "Overview: Sinh viên sau đại học dành nhiều thời gian hơn ở hầu hết hoạt động (nhất là đọc và viết), ngoại trừ làm việc nhóm.",
+        "Body 1: So sánh Reading (8 vs 14 giờ) và Writing (5 vs 11 giờ — hơn gấp đôi).",
+        "Body 2: Đối chiếu Group work (nhóm đại học cao hơn: 6 vs 4 giờ) và Lab/Online (4 vs 7 giờ)."
+      ]
+    },
+    {
+      "id": "t1_household_spend",
+      "task": "Task 1",
+      "title": "Chi tiêu trung bình của hộ gia đình đô thị",
+      "prompt": "The bar chart shows the proportion of monthly household spending across five categories in Riverport in 2000 and 2025. Summarise the information and make relevant comparisons.",
+      "minWords": 150,
+      "chart": {
+        "kind": "bar",
+        "title": "Monthly Household Spending (%)",
+        "unit": "%",
+        "labels": ["Housing", "Food", "Transport", "Education", "Leisure"],
+        "series": [
+          { "name": "2000", "color": "#d9a42b", "values": [28, 30, 14, 10, 18] },
+          { "name": "2025", "color": "#2383e2", "values": [38, 22, 13, 16, 11] }
+        ]
+      },
+      "outline": [
+        "Introduction: Paraphrase biểu đồ về cơ cấu chi tiêu hộ gia đình tại Riverport năm 2000 và 2025.",
+        "Overview: Nhà ở và giáo dục tăng tỷ trọng rõ rệt, trong khi ăn uống và giải trí giảm; nhà ở vượt thực phẩm thành khoản lớn nhất năm 2025.",
+        "Body 1: So sánh hai khoản lớn nhất: Housing (28% → 38%) và Food (30% → 22%).",
+        "Body 2: So sánh Education (10% → 16%), Leisure (18% → 11%) và Transport (gần như không đổi 14% → 13%)."
+      ]
+    }
+  ],
+  "task2": [
+    {
+      "id": "t2_remote_work",
+      "task": "Task 2",
+      "type": "Advantages / Disadvantages",
+      "title": "Làm việc từ xa dài hạn",
+      "prompt": "More companies now allow employees to work from home permanently. Do the advantages of this trend outweigh the disadvantages?",
+      "minWords": 250,
+      "outline": [
+        "Introduction: Nêu bối cảnh làm việc từ xa phổ biến và khẳng định rõ lập trường (lợi ích có vượt trội hơn bất lợi không).",
+        "Body 1 (Disadvantages / mặt đối lập): Cảm giác cô lập, khó tách biệt công việc–đời sống, giảm kết nối nhóm.",
+        "Body 2 (Advantages / lập luận chính): Tiết kiệm thời gian di chuyển, giảm ùn tắc/khí thải, tăng linh hoạt cho gia đình.",
+        "Conclusion: Tóm tắt hai mặt và khẳng định lại quan điểm (không đưa ý mới)."
+      ]
+    },
+    {
+      "id": "t2_public_transport",
+      "task": "Task 2",
+      "type": "Opinion",
+      "title": "Đầu tư giao thông công cộng thay vì mở rộng đường",
+      "prompt": "Some people believe that governments should invest more money in public transport rather than building wider roads for private cars. To what extent do you agree or disagree?",
+      "minWords": 250,
+      "outline": [
+        "Introduction: Paraphrase vấn đề giao thông đô thị và nêu rõ mức độ đồng tình.",
+        "Body 1: Vì sao mở rộng đường chỉ giải quyết tạm thời (tạo thêm nhu cầu mua xe, tăng ô nhiễm).",
+        "Body 2: Lợi ích dài hạn của tàu điện/xe buýt (vận chuyển khối lượng lớn, giảm khí thải, công bằng cho người thu nhập thấp).",
+        "Conclusion: Khẳng định lại ưu tiên đầu tư giao thông công cộng."
+      ]
+    },
+    {
+      "id": "t2_early_language",
+      "task": "Task 2",
+      "type": "Discussion",
+      "title": "Học ngoại ngữ từ tiểu học",
+      "prompt": "Some people think children should begin learning a foreign language at primary school, while others argue secondary school is a better time. Discuss both views and give your own opinion.",
+      "minWords": 250,
+      "outline": [
+        "Introduction: Paraphrase hai quan điểm và nêu ngắn gọn ý kiến cá nhân.",
+        "Body 1 (Quan điểm học từ trung học): Trẻ cần vững tiếng mẹ đẻ trước, tránh quá tải học tập sớm.",
+        "Body 2 (Quan điểm học từ tiểu học + ý kiến cá nhân): Trẻ nhỏ bắt chước phát âm tốt hơn, ít ngại sai khi giao tiếp nếu học qua trò chơi.",
+        "Conclusion: Tóm tắt cả hai phía và nhấn mạnh cách dạy nhẹ nhàng ở bậc tiểu học."
+      ]
+    },
+    {
+      "id": "t2_screen_time",
+      "task": "Task 2",
+      "type": "Problem / Solution",
+      "title": "Trẻ em và thời gian dùng màn hình",
+      "prompt": "Children today spend far more time looking at screens than playing outdoors. What are the main causes of this problem, and what measures can be taken to address it?",
+      "minWords": 250,
+      "outline": [
+        "Introduction: Paraphrase thực trạng trẻ dùng thiết bị điện tử nhiều hơn hoạt động ngoài trời và nêu hướng trả lời (nguyên nhân + giải pháp).",
+        "Body 1 (Causes): Phụ huynh bận rộn, thiếu sân chơi an toàn ở đô thị, nội dung số được thiết kế gây nghiện.",
+        "Body 2 (Solutions): Cha mẹ đặt khung giờ không màn hình, trường học tăng giờ thể chất, thành phố mở rộng công viên.",
+        "Conclusion: Tóm gọn nguyên nhân chính và nhấn mạnh phối hợp giữa gia đình–nhà trường–chính quyền."
+      ]
+    },
+    {
+      "id": "t2_ai_education",
+      "task": "Task 2",
+      "type": "Opinion",
+      "title": "AI trong học tập đại học",
+      "prompt": "Artificial intelligence tools are increasingly used by university students to assist with assignments. Is this a positive or negative development?",
+      "minWords": 250,
+      "outline": [
+        "Introduction: Nêu xu hướng sinh viên dùng AI hỗ trợ bài tập và khẳng định góc nhìn rõ ràng.",
+        "Body 1 (Mặt tích cực): Cá nhân hóa giải thích kiến thức, phản hồi ngữ pháp nhanh, hỗ trợ sinh viên không có gia sư.",
+        "Body 2 (Rủi ro & điều kiện): Dễ lệ thuộc, suy giảm tư duy phản biện nếu chép nguyên văn; cần quy định minh bạch và đánh giá trên lớp.",
+        "Conclusion: Khẳng định lại kết luận tổng thể."
+      ]
+    }
+  ],
+  "journal": [
+    {
+      "id": "j_day",
+      "task": "Nhật ký",
+      "title": "Một ngày của bạn",
+      "prompt": "Write 60–100 words about your day today. What was the most productive part, and what will you improve tomorrow?",
+      "minWords": 50,
+      "outline": [
+        "Câu 1–2: Kể ngắn gọn việc chính bạn đã làm hôm nay.",
+        "Câu 3–4: Nêu điều hiệu quả nhất hoặc bài học nhỏ bạn rút ra.",
+        "Câu 5: Đặt 1 mục tiêu cụ thể cho ngày mai."
+      ]
+    },
+    {
+      "id": "j_habit",
+      "task": "Nhật ký",
+      "title": "Thói quen bạn đang rèn",
+      "prompt": "Write about a habit you are trying to build this month. Why is it important to you, and what makes it difficult?",
+      "minWords": 50,
+      "outline": [
+        "Mở: Nêu thói quen bạn đang rèn.",
+        "Thân: Giải thích lợi ích và trở ngại thường gặp.",
+        "Kết: Cách bạn tự nhắc bản thân duy trì mỗi ngày."
+      ]
+    }
+  ]
+}

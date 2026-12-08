@@ -1,0 +1,355 @@
+for	conj, prep
+foreign	adj
+foreigner	n
+forget	v
+form	n, v
+forty	num
+four	num
+fourteen	num
+free	adj, adv, v
+Friday	n
+friend	n
+frog	n
+from	prep
+front	adj, n
+fruit	n
+full	adj
+fun	adj, n
+funny	adj
+future	adj, n
+game	n
+garbage	n
+garden	n
+get	v
+ghost	n
+gift	n
+girl	n
+girlfriend	n
+give	v
+glad	adj
+glass	n
+glasses	n
+go	n, v
+goal	n
+gold	adj, n
+good	adj, n
+good afternoon	int
+good morning	int
+good night	int
+grade	n, v
+grammar	n
+grandfather	n
+grandma	n
+grandmother	n
+grandpa	n
+grandparent	n
+grape	n
+grass	n
+gray	adj, n
+great	adj
+green	adj, n
+greet	v
+ground	n, v
+group	n, v
+grow	v
+guess	n, v
+guest	n
+guitar	n
+guy	n
+habit	n
+had	have-verb
+hair	n
+haircut	n
+half	adv, det, n, pron
+hall	n
+hamburger	n
+hand	n, v
+handsome	adj
+happen	v
+happy	adj
+hard	adj, adv
+has	have-verb
+hat	n
+have	have-verb
+have to	modal auxiliary
+he	pron
+head	n, v
+headache	n
+health	n
+healthy	adj
+hear	v
+heart	n
+heavy	adj
+hello	n
+help	n, v
+her	det, pron
+here	adv
+hers	pron
+hi	int
+hide	v
+high	adj, adv
+hill	n
+him	pron
+his	det, pron
+history	n
+hobby	n
+hold	n, v
+hole	n
+holiday	n
+home	adv, n
+hometown	n
+homework	n
+hope	n, v
+horse	n
+hospital	n
+hot	adj
+hotel	n
+hour	n
+house	n, v
+how	adv
+hungry	adj
+hurry	n, v
+hurt	adj, v
+husband	n
+I	pron
+ice	n
+ice cream	n
+idea	n
+ideal	adj
+if	conj
+imagine	v
+important	adj
+in	adv, prep
+information	n
+inside	adj, adv, n, prep
+interested	adj
+interesting	adj
+Internet	n
+interview	n, v
+interviewer	n
+into	prep
+introduce	v
+is	be-verb
+island	n
+IT	n, pron
+item	n
+its	det, pron
+jacket	n
+January	n
+jeans	n
+jet	n
+jewelry	n
+job	n
+join	v
+judge	n, v
+juice	n
+July	n
+jump	n, v
+June	n
+just	adv
+keep	v
+key	adj, n
+kick	n, v
+kid	n, v
+kill	v
+kind	adj, n
+king	n
+kiss	n, v
+kitchen	n
+kite	n
+knee	n
+knife	n
+know	v
+lady	n
+language	n
+large	adj
+last name	n
+late	adj, adv
+later	adj, adv
+laugh	n, v
+lazy	adj
+leader	n
+leaf	n
+learn	v
+leave	n, v
+left	adj, adv, n
+leg	n
+lesson	n
+let	v
+letter	n
+library	n
+life	n
+light	adj, n, v
+like	conj, prep, v
+lily	n
+line	n, v
+lion	n
+list	n, v
+listen	v
+little	adj, adv, det, pron
+live	adj, v
+living	adj, n
+living room	n
+lonely	adj
+long	adj, adv
+look	n, v
+lot	adv, n, pron
+love	n, v
+lovely	adj
+luck	n
+lucky	adj
+lunch	n
+machine	n
+magazine	n
+mail	n, v
+make	n, v
+man	n, v
+many	det, pron
+map	n
+March	n, v
+match	n, v
+math	n
+matter	n, v
+may	modal auxiliary, n
+maybe	adv
+me	pron
+meal	n
+mean	adj, n, v
+meat	n
+medicine	n
+meet	v
+meeting	n
+memory	n
+merry	adj
+message	n
+middle	adj, n
+milk	n
+mind	n, v
+mine	n, pron
+minute	n
+Miss	n, v
+mobile	adj, n
+mobile phone	n
+mom	n
+moment	n
+mommy	n
+Monday	n
+money	n
+monkey	n
+month	n
+moon	n
+more	adv, det, pron
+morning	n
+most	adv, det, pron
+mother	n
+mountain	n
+mouse	n
+mouth	n
+move	n, v
+movie	n
+Mr.	n
+Mrs.	n
+much	adv, det, pron
+mum	n
+music	n
+musician	n
+must	modal auxiliary
+my	det
+name	n, v
+nationality	n
+near	adj, adv, prep
+neck	n
+need	modal auxiliary, n, v
+neighbor	n
+never	adv
+new	adj
+news	n
+newspaper	n
+nice	adj
+night	n
+nine	num
+nineteen	num
+ninety	num
+no	adv, det
+noise	n
+nose	n
+not	adv
+note	n, v
+notebook	n
+nothing	pron
+November	n
+now	adv, conj
+number	n
+nurse	n, v
+o'clock	adv
+October	n
+of	prep
+off	adj, adv, prep
+office	n
+officer	n
+often	adv
+OK	adj, adv
+old	adj
+Olympics	n
+on	adv, prep
+once	adv, conj
+one	det, num, pron
+only	adj, adv
+open	adj, v
+opera	n
+or	conj
+orange	adj, n
+order	n, v
+other	det, pron
+our	det
+ours	pron
+out	adv
+outside	adj, adv, n, prep
+over	adv, prep
+own	adj, pron, v
+owner	n
+p.m.	adv
+page	n
+paint	n, v
+painting	n
+pair	n
+palace	n
+pants	n
+paper	n
+paragraph	n
+pardon	n, v
+parent	n
+park	n, v
+partner	n
+party	n
+past	adj, adv, prep
+pay	n, v
+peace	n
+pen	n
+pencil	n
+people	n
+period	n
+person	n
+personal	adj
+pet	n
+phone	n, v
+photo	n
+piano	n
+pick	n, v
+picnic	n
+picture	n, v
+piece	n
+pig	n
+pink	adj, n
+pizza	n
+place	n, v
+plan	n, v
+plane	n
+play	n, v
+player	n
+please	adv, v
+pleasure	n
+pocket	n
+poem	n
+point	n, v
+pollution	n
