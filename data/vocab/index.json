@@ -1,8 +1,8 @@
 {
  "version": 1,
  "built": "2026-12-08",
- "words": 4519,
- "colloc": 3129,
+ "words": 8648,
+ "colloc": 5660,
  "levels": [
   "A1",
   "A2",
@@ -17,14 +17,35 @@
    "lv": "A1",
    "part": 1,
    "words": 250,
-   "colloc": 67
+   "colloc": 69
   },
   {
    "file": "./data/vocab/A1-02.json",
    "lv": "A1",
    "part": 2,
-   "words": 103,
-   "colloc": 34
+   "words": 250,
+   "colloc": 84
+  },
+  {
+   "file": "./data/vocab/A1-03.json",
+   "lv": "A1",
+   "part": 3,
+   "words": 250,
+   "colloc": 94
+  },
+  {
+   "file": "./data/vocab/A1-04.json",
+   "lv": "A1",
+   "part": 4,
+   "words": 250,
+   "colloc": 70
+  },
+  {
+   "file": "./data/vocab/A1-05.json",
+   "lv": "A1",
+   "part": 5,
+   "words": 63,
+   "colloc": 23
   },
   {
    "file": "./data/vocab/A2-01.json",
@@ -38,126 +59,217 @@
    "lv": "A2",
    "part": 2,
    "words": 250,
-   "colloc": 166
+   "colloc": 148
   },
   {
    "file": "./data/vocab/A2-03.json",
    "lv": "A2",
    "part": 3,
-   "words": 119,
-   "colloc": 87
+   "words": 250,
+   "colloc": 151
+  },
+  {
+   "file": "./data/vocab/A2-04.json",
+   "lv": "A2",
+   "part": 4,
+   "words": 250,
+   "colloc": 151
+  },
+  {
+   "file": "./data/vocab/A2-05.json",
+   "lv": "A2",
+   "part": 5,
+   "words": 241,
+   "colloc": 160
   },
   {
    "file": "./data/vocab/B1-01.json",
    "lv": "B1",
    "part": 1,
    "words": 250,
-   "colloc": 173
+   "colloc": 158
   },
   {
    "file": "./data/vocab/B1-02.json",
    "lv": "B1",
    "part": 2,
    "words": 250,
-   "colloc": 160
+   "colloc": 162
   },
   {
    "file": "./data/vocab/B1-03.json",
    "lv": "B1",
    "part": 3,
    "words": 250,
-   "colloc": 137
+   "colloc": 155
   },
   {
    "file": "./data/vocab/B1-04.json",
    "lv": "B1",
    "part": 4,
    "words": 250,
-   "colloc": 200
+   "colloc": 136
   },
   {
    "file": "./data/vocab/B1-05.json",
    "lv": "B1",
    "part": 5,
    "words": 250,
-   "colloc": 210
+   "colloc": 152
   },
   {
    "file": "./data/vocab/B1-06.json",
    "lv": "B1",
    "part": 6,
-   "words": 70,
-   "colloc": 61
+   "words": 250,
+   "colloc": 148
+  },
+  {
+   "file": "./data/vocab/B1-07.json",
+   "lv": "B1",
+   "part": 7,
+   "words": 250,
+   "colloc": 191
+  },
+  {
+   "file": "./data/vocab/B1-08.json",
+   "lv": "B1",
+   "part": 8,
+   "words": 250,
+   "colloc": 203
+  },
+  {
+   "file": "./data/vocab/B1-09.json",
+   "lv": "B1",
+   "part": 9,
+   "words": 139,
+   "colloc": 101
   },
   {
    "file": "./data/vocab/B2-01.json",
    "lv": "B2",
    "part": 1,
    "words": 250,
-   "colloc": 187
+   "colloc": 176
   },
   {
    "file": "./data/vocab/B2-02.json",
    "lv": "B2",
    "part": 2,
    "words": 250,
-   "colloc": 204
+   "colloc": 210
   },
   {
    "file": "./data/vocab/B2-03.json",
    "lv": "B2",
    "part": 3,
    "words": 250,
-   "colloc": 208
+   "colloc": 199
   },
   {
    "file": "./data/vocab/B2-04.json",
    "lv": "B2",
    "part": 4,
    "words": 250,
-   "colloc": 190
+   "colloc": 189
   },
   {
    "file": "./data/vocab/B2-05.json",
    "lv": "B2",
    "part": 5,
    "words": 250,
-   "colloc": 193
+   "colloc": 209
   },
   {
    "file": "./data/vocab/B2-06.json",
    "lv": "B2",
    "part": 6,
-   "words": 201,
-   "colloc": 151
+   "words": 250,
+   "colloc": 188
+  },
+  {
+   "file": "./data/vocab/B2-07.json",
+   "lv": "B2",
+   "part": 7,
+   "words": 250,
+   "colloc": 186
+  },
+  {
+   "file": "./data/vocab/B2-08.json",
+   "lv": "B2",
+   "part": 8,
+   "words": 250,
+   "colloc": 197
+  },
+  {
+   "file": "./data/vocab/B2-09.json",
+   "lv": "B2",
+   "part": 9,
+   "words": 250,
+   "colloc": 198
+  },
+  {
+   "file": "./data/vocab/B2-10.json",
+   "lv": "B2",
+   "part": 10,
+   "words": 167,
+   "colloc": 121
   },
   {
    "file": "./data/vocab/C1-01.json",
    "lv": "C1",
    "part": 1,
    "words": 250,
-   "colloc": 164
+   "colloc": 187
   },
   {
    "file": "./data/vocab/C1-02.json",
    "lv": "C1",
    "part": 2,
    "words": 250,
-   "colloc": 207
+   "colloc": 169
   },
   {
    "file": "./data/vocab/C1-03.json",
    "lv": "C1",
    "part": 3,
-   "words": 76,
-   "colloc": 62
+   "words": 250,
+   "colloc": 195
+  },
+  {
+   "file": "./data/vocab/C1-04.json",
+   "lv": "C1",
+   "part": 4,
+   "words": 163,
+   "colloc": 130
   },
   {
    "file": "./data/vocab/C2-01.json",
    "lv": "C2",
    "part": 1,
-   "words": 200,
-   "colloc": 137
+   "words": 250,
+   "colloc": 171
+  },
+  {
+   "file": "./data/vocab/C2-02.json",
+   "lv": "C2",
+   "part": 2,
+   "words": 250,
+   "colloc": 178
+  },
+  {
+   "file": "./data/vocab/C2-03.json",
+   "lv": "C2",
+   "part": 3,
+   "words": 250,
+   "colloc": 179
+  },
+  {
+   "file": "./data/vocab/C2-04.json",
+   "lv": "C2",
+   "part": 4,
+   "words": 125,
+   "colloc": 91
   }
  ],
  "credits": "Danh sách từ và cấp CEFR: CEFR-J Wordlist 1.5 (Tono Laboratory, TUFS, cefr-j.org) và Octanove Vocabulary Profile C1/C2 1.0 (Octanove Labs, CC BY-SA 4.0). Nghĩa, ví dụ, collocation soạn mới cho IELTS Mỗi Ngày."

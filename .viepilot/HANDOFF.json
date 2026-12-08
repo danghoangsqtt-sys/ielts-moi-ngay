@@ -9,7 +9,7 @@
   "current_phase": 2,
   "current_task": "2.1",
   "status": "phase1_and_phase6_complete_awaiting_deploy_approval",
-  "next_action": "Hoàn tất build Kho từ đủ 8.648 từ, sau đó hỏi người học trước khi gộp/đẩy feat/vocab-bank (v1.11.0) lên main",
+  "next_action": "Kho từ đủ 100% (8.648 từ + 5.660 collocation), kỷ luật nâng cấp & Phase 1 hoàn tất (v1.11.0). Chờ người học duyệt trước khi gộp/đẩy feat/vocab-bank lên main; sau đó sang Phase 2",
   "constraints": [
     "Không đẩy main khi chưa hỏi người học",
     "Tăng VERSION trong sw.js mỗi thay đổi",
