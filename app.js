@@ -4,12 +4,13 @@ import {
   APP_VERSION, DEFAULTS, TYPE_LABEL, TYPE_COLOR, GAME_FULL_PER_DAY, SPEAK_MIN_WORDS,
   ASSET_CACHE, MODULE_NAMES, SKILLS, STATS, TIERS, TOP, STAT_COST, PROMO, ESSAYS,
   DIFF, ITEMS, COSMETICS, DISCIPLINE, DISCIPLINE_MODES, discRule, GATES, SEC, SELF, PHASES,
-  SEEN_CORRECT_DAYS, QTYPE_LABEL,
+  SEEN_CORRECT_DAYS, QTYPE_LABEL, WRITING_RUBRIC,
 } from './js/balance.js';
 import { $, esc, DAY, pad, dstr, sod, parseDay, shuffle, norm, fb, wordsOf, seededShuffle, toast, download, pic, spk } from './js/utils.js';
 import { all, get, put, putMany, delMany, clearStore, getMeta, setMeta, updateMeta, settings, remindTimesOf } from './js/db.js';
 import { migrate, bankKey } from './js/migrate.js';
-import { setSpeechSettings, speak, SR, recognize, recorder, SR_NOTE } from './js/speech.js';
+import { setSpeechSettings, speak, SR, recognize, recorder, beep, SR_NOTE } from './js/speech.js';
+import { chartSVG } from './js/chart.js';
 import { cardId, rungOf, schedule, ivLabel, strength, meter, markWeak, toggleHard, weightedPick, queueInfo, updateBadge, importLesson, parseQuick, exportBackup, restoreBackup, findTerm, buildExercise, exerciseHTML } from './js/srs.js';
 import { icsFile, gcalLink, enableNotifications, testNotification, registerSWUpdate } from './js/reminders.js';
 import { autoFeed as feedVocab, feedInfo as vocabFeedInfo } from './js/vocab-feed.js';
@@ -1645,6 +1646,11 @@ async function reportText() {
   const h = await hero(); const pl = await getMeta('placement', null); const res = await getMeta('tests', {}); const log = await getMeta('log', {});
   const cards = await all('cards'); const S2 = await settings(); const w = await wallet(); const tot = await getMeta('totals', {});
   const disc = await disciplineState();
+  const writings = (await getMeta('writings', [])) || [];
+  const latestW = writings[writings.length - 1];
+  const wBlock = latestW ? `\nBài viết gần nhất (${latestW.date || dstr(latestW.at)} · ${latestW.task || 'Writing'} · ${latestW.words} từ):
+Đề: ${latestW.prompt}${latestW.rubric ? `\nTự chấm ước tính: TR ${latestW.rubric.tr}, CC ${latestW.rubric.cc}, LR ${latestW.rubric.lr}, GRA ${latestW.rubric.gra} (tổng ước tính ~${latestW.rubric.overall})` : ''}
+Nội dung:\n${String(latestW.text || '').slice(0, 2200)}` : '';
   const slots7 = Array.from({ length: 7 }, (_, i) => dstr(Date.now() - (6 - i) * DAY)).reduce((n, k) => n + (Array.isArray(disc.slots?.[k]) ? disc.slots[k].filter(Boolean).length : 0), 0);
   const pen7 = (disc.history || []).slice(-5).map((h) => h.type ? `${h.day} test ${h.score}%${h.type === 'test_fail' ? ' (phạt)' : ' (đạt)'}` : `${h.day} nghỉ ${h.missedDays}ng/thiếu ${h.missedSlots} phiên${h.demoted ? ` tụt Bậc ${h.toTier}` : ''}`).join('; ');
   const last7 = Array.from({ length: 7 }, (_, i) => dstr(Date.now() - (6 - i) * DAY)).map((k) => { const x = log[k] || {}; const sl = Array.isArray(disc.slots?.[k]) ? disc.slots[k].filter(Boolean).length : 0; return `- ${k} (${sl}/3 phiên): ôn ${x.reviews || 0} thẻ, game ${x.games || 0}, ngữ pháp ${x.grammar || 0}, nghe ${x.listening || 0}, đọc ${x.reading || 0}, nói ${x.speak || 0}, viết ${x.words || 0} từ, phát âm ${x.pron || 0}, IPA ${x.ipa || 0}${x.frozen && !studied(x) ? ' (bùa giữ chuỗi)' : ''}`; }).join('\n');
@@ -1661,8 +1667,8 @@ Kho: ${cards.filter((c) => c.type === 'vocab').length} từ, ${cards.filter((c) 
 Kỷ luật 7 ngày: ${slots7}/21 phiên${disc.pendingTest?.active ? ' · ĐANG NỢ bài kiểm tra trí nhớ' : ''}${pen7 ? ` · gần đây: ${pen7}` : ''}
 7 ngày qua:
 ${last7}
-Từ hay sai: ${weak.join(', ') || 'chưa có'}
-Nhờ Claude: xem điểm yếu, chỉnh lộ trình tuần tới và soạn bài học tiếp theo.`;
+Từ hay sai: ${weak.join(', ') || 'chưa có'}${wBlock}
+Nhờ Claude: ${latestW ? 'chấm bài viết gần nhất theo 4 tiêu chí IELTS (TR, CC, LR, GRA), sửa lỗi và gợi ý nâng cấp; đồng thời ' : ''}xem điểm yếu, chỉnh lộ trình tuần tới và soạn bài học tiếp theo.`;
 }
 async function shareReport() {
   const t = await reportText();
@@ -1699,7 +1705,7 @@ async function viewPron(el) {
     } else {
       try {
         if (!pron.busy) { pron.rec = await recorder(); pron.busy = true; pron.msg = 'Đang ghi âm… bấm Dừng khi đọc xong'; viewPron(el); }
-        else { pron.audio = await pron.rec.stop(); pron.busy = false; pron.msg = 'Nghe lại giọng bạn rồi so với mẫu:'; await attempt(); viewPron(el); }
+        else { const recOut = await pron.rec.stop(); pron.audio = recOut.url || recOut; pron.busy = false; pron.msg = 'Nghe lại giọng bạn rồi so với mẫu:'; await attempt(); viewPron(el); }
       } catch { pron.busy = false; pron.msg = 'Không mở được micro trên máy này.'; viewPron(el); }
     }
   };
@@ -1738,93 +1744,196 @@ async function viewIPA(el) {
   $('#nx') && ($('#nx').onclick = () => { ipaQ.i++; ipaQ.picked = null; viewIPA(el); });
 }
 
-// --- Nói ---
-const SPEAK_PROMPTS = [
-  ['Part 1', 'Where is your hometown, and what do you like about it?'], ['Part 1', 'Do you work or are you a student? Tell me about it.'],
-  ['Part 1', 'How do you usually spend your weekends?'], ['Part 1', 'What kind of food do you enjoy eating?'], ['Part 1', 'Do you prefer mornings or evenings? Why?'],
-  ['Part 1', 'How often do you use your phone each day?'], ['Part 1', 'What do you usually do to relax after a long day?'], ['Part 1', 'Tell me about a festival you celebrate with your family.'],
-  ['Part 1', 'Do you prefer studying alone or with other people?'], ['Part 1', 'What kind of weather do you like most?'],
-  ['Part 2', 'Describe a person in your family you admire. You should say: who this person is, what they do, how often you see them, and explain why you admire them.'],
-  ['Part 2', 'Describe a place you would like to visit in the future. You should say: where it is, how you know about it, what you would do there, and explain why you want to go.'],
-  ['Part 2', 'Describe a skill you learned recently. You should say: what it is, how you learned it, how long it took, and explain how you feel about it.'],
-  ['Part 2', 'Describe a time you helped someone. You should say: who you helped, what the problem was, what you did, and explain how you felt afterwards.'],
-  ['Part 3', 'Do you think families today spend less time together than in the past? Why?'], ['Part 3', 'What are the advantages of learning a foreign language as an adult?'],
-  ['Part 3', 'Should schools teach practical life skills? Why or why not?'], ['Part 3', 'How has technology changed the way people communicate?'],
-];
+// --- Nói (Part 1 / 2 / 3 · đồng hồ 1 phút chuẩn bị + 2 phút nói + ghi âm · Task 3.2) ---
+let speakBank = null;
+async function loadSpeakBank() {
+  if (!speakBank) {
+    try { speakBank = await (await fetch('./data/speaking.json')).json(); }
+    catch { speakBank = { part1: [{ id: 'p1_fb', part: 'Part 1', topic: 'General', q: 'Where is your hometown, and what do you like about it?', tips: [] }], part2: [], part3: [] }; }
+  }
+  return speakBank;
+}
 let spk2 = null;
 async function viewSpeak(el) {
+  const bank = await loadSpeakBank();
   const cards = (await all('cards')).filter((c) => c.type !== 'grammar' && c.seen);
-  if (!spk2) { const [part, q] = SPEAK_PROMPTS[Math.floor(Math.random() * SPEAK_PROMPTS.length)]; spk2 = { part, q, words: weightedPick(cards, 3), text: '', sec: 0, busy: false, audio: null, done: false }; }
-  const goal = spk2.part === 'Part 2' ? 90 : 30;
+  const partKey = state.spkPart || 'part2';
+  const list = bank[partKey]?.length ? bank[partKey] : bank.part1;
+  if (!spk2 || spk2.partKey !== partKey) {
+    clearInterval(spk2?.timer); clearInterval(spk2?.prepTimer);
+    const item = list[Math.floor(Math.random() * list.length)];
+    spk2 = { partKey, item, words: weightedPick(cards, 3), text: '', sec: 0, prepLeft: 60, prepping: false, busy: false, audio: null, audioData: '', done: false, mode: 'rec' };
+  }
+  const it = spk2.item;
+  const isP2 = it.part === 'Part 2';
+  const minSec = isP2 ? 60 : 30;
+  const goalSec = isP2 ? 120 : 45;
   const used = spk2.words.filter((c) => findTerm(spk2.text, c.front));
-  el.innerHTML = `<div class="card"><div class="row small muted"><span class="tag ${spk2.part === 'Part 2' ? 'purple' : spk2.part === 'Part 3' ? 'yellow' : 'blue'}">${spk2.part}</span><span class="grow"></span><button class="icon-btn" id="newq" title="Câu khác">↻</button></div>
-    <div style="font-size:1.08rem;font-weight:600;margin:6px 0">${esc(spk2.q)} ${spk(spk2.q)}</div>
+  const savedList = ((await getMeta('speakings', [])) || []).slice(-6).reverse();
+  const tabBtns = [['part1', 'Part 1'], ['part2', 'Part 2 (1+2 phút)'], ['part3', 'Part 3']].map(([k, lb]) => `<button class="chip ${partKey === k ? 'on' : ''}" data-sp="${k}">${lb}</button>`).join('');
+  el.innerHTML = `<div class="chips" style="margin-top:-4px">${tabBtns}</div>
+  <div class="card"><div class="row small muted"><span class="tag ${isP2 ? 'purple' : it.part === 'Part 3' ? 'yellow' : 'blue'}">${esc(it.part)}${it.topic ? ' · ' + esc(it.topic) : ''}</span><span class="grow"></span><button class="icon-btn" id="newq" title="Câu khác">↻</button></div>
+    <div style="font-size:1.06rem;font-weight:600;margin:6px 0">${esc(it.q)} ${spk(it.q)}</div>
+    ${it.bullets?.length ? `<ul class="small" style="margin:6px 0 8px 18px;padding:0">${it.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
     ${spk2.words.length ? `<div class="small muted">Cố dùng: ${spk2.words.map((c) => `<span class="tag ${used.includes(c) ? 'green' : ''}">${esc(c.front)}</span>`).join(' ')}</div>` : ''}
-    ${spk2.part === 'Part 2' ? '<div class="muted small" style="margin-top:6px">Như thi thật: 1 phút chuẩn bị, rồi nói 1–2 phút.</div>' : ''}</div>
-  <div class="center" style="margin:14px 0"><div class="big" id="clock">${Math.floor(spk2.sec / 60)}:${pad(spk2.sec % 60)}</div><div class="muted small">mục tiêu ${goal} giây</div></div>
-  <button class="btn primary block" id="rec">${spk2.busy ? '⏹ Dừng' : '🎙️ Bắt đầu nói'}</button>
-  ${SR ? `<div class="note" id="live" style="min-height:60px">${esc(spk2.text) || '<span class="muted">Lời bạn nói sẽ hiện ở đây…</span>'}</div>` : ''}
-  ${spk2.audio ? `<audio controls src="${spk2.audio}" style="width:100%;margin-top:8px"></audio>` : ''}
-  ${spk2.done ? `<div class="callout blue" style="margin-top:10px"><div class="ci">💬</div><div class="grow small">Bạn đã nói ${spk2.sec} giây${SR ? `, khoảng ${spk2.text.trim().split(/\s+/).filter(Boolean).length} từ` : ''}. ${SR ? 'Muốn được sửa lỗi và gợi ý câu hay hơn, sao chép rồi gửi Claude.' : 'Nghe lại bản ghi để tự sửa.'}</div></div>
-    <div class="row">${SR ? '<button class="btn grow" id="cp">Sao chép gửi Claude</button>' : ''}<button class="btn primary grow" id="newq2">Câu khác</button></div>` : ''}
-  <p class="muted small">${SR_NOTE}</p>`;
-  const newQ = () => { spk2 = null; viewSpeak(el); };
+    ${it.tips?.length ? `<details class="toggle" style="margin-top:8px"><summary class="small muted">💡 Gợi ý triển khai</summary><ul class="small muted" style="margin:6px 0 0 18px;padding:0">${it.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></details>` : ''}</div>
+  ${isP2 ? `<div class="card center" style="padding:10px 14px"><div class="row" style="justify-content:space-between"><span class="small"><b>⏱️ Chuẩn bị Part 2 (1 phút)</b></span><span class="tag ${spk2.prepping ? 'yellow' : spk2.prepLeft === 0 ? 'green' : ''}" id="prepClock">${Math.floor(spk2.prepLeft / 60)}:${pad(spk2.prepLeft % 60)}</span></div>
+    <div class="row" style="margin-top:8px"><button class="btn grow small" id="prepBtn" ${spk2.busy ? 'disabled' : ''}>${spk2.prepping ? '⏹ Dừng chuẩn bị' : '▶ Bắt đầu 1 phút chuẩn bị'}</button><button class="btn small" id="prepReset" ${spk2.busy ? 'disabled' : ''}>Đặt lại</button></div></div>` : ''}
+  <div class="center" style="margin:12px 0"><div class="big" id="clock">${Math.floor(spk2.sec / 60)}:${pad(spk2.sec % 60)}</div><div class="muted small">tối thiểu ${minSec} giây · mục tiêu ${goalSec} giây${isP2 ? ' (báo âm ở 2:00)' : ''}</div></div>
+  <div class="row" style="margin-bottom:8px">
+    <button class="btn primary grow" id="rec">${spk2.busy ? '⏹ Dừng & lưu' : '🎙️ Ghi âm để nghe lại'}</button>
+    ${SR ? `<button class="btn ${spk2.busy ? '' : ''}" id="recSR" ${spk2.busy ? 'disabled' : ''} title="Nhận giọng nói thành chữ">📝 Chuyển chữ</button>` : ''}
+  </div>
+  ${spk2.text ? `<div class="note" id="live" style="min-height:54px">${esc(spk2.text)}</div>` : (spk2.busy && spk2.mode === 'sr' ? '<div class="note" id="live" style="min-height:54px"><span class="muted">Đang nghe giọng nói…</span></div>' : '')}
+  ${spk2.audio ? `<div class="card" style="margin-top:8px"><div class="small muted" style="margin-bottom:6px">🔊 Bản ghi vừa thu (${spk2.sec} giây)</div><audio controls src="${spk2.audio}" style="width:100%"></audio><button class="btn danger small block" id="delCurAudio" style="margin-top:6px">🗑️ Xoá bản ghi này</button></div>` : ''}
+  ${spk2.done ? `<div class="callout blue" style="margin-top:10px"><div class="ci">💬</div><div class="grow small">Đã nói <b>${spk2.sec} giây</b>${spk2.text ? `, khoảng ${wordsOf(spk2.text).length} từ` : ''}. ${spk2.sec >= minSec ? 'Đủ thời gian tính nhiệm vụ Nói ✓' : `Cần ít nhất ${minSec} giây để tính EXP Nói.`}</div></div>
+    <div class="row">${spk2.text ? '<button class="btn grow" id="cp">Sao chép gửi Claude</button>' : ''}<button class="btn primary grow" id="newq2">Câu khác</button></div>` : ''}
+  ${savedList.length ? `<details class="toggle" style="margin-top:12px"><summary>🎧 Bản ghi đã lưu (${savedList.length})</summary><div class="list" style="margin-top:6px">${savedList.map((s) => `<div class="item"><div class="row small"><span class="tag">${esc(s.part)}</span><span class="muted grow">${esc(s.date)} · ${s.sec}s</span><button class="btn danger small" style="min-height:28px;padding:2px 8px" data-delspk="${esc(s.id)}">Xoá</button></div><div class="small" style="margin:4px 0">${esc(s.prompt)}</div>${s.audioData ? `<audio controls src="${s.audioData}" style="width:100%"></audio>` : '<div class="muted small">(Chỉ lưu thời lượng/văn bản)</div>'}</div>`).join('')}</div></details>` : ''}
+  <p class="muted small">Bản ghi chỉ lưu cục bộ trên máy này, không gửi ra ngoài. ${SR_NOTE}</p>`;
+
+  el.querySelectorAll('[data-sp]').forEach((b) => b.onclick = () => { state.spkPart = b.dataset.sp; spk2 = null; viewSpeak(el); });
+  const newQ = () => { clearInterval(spk2?.timer); clearInterval(spk2?.prepTimer); spk2 = null; viewSpeak(el); };
   $('#newq').onclick = newQ; $('#newq2') && ($('#newq2').onclick = newQ);
-  $('#cp') && ($('#cp').onclick = async () => { try { await navigator.clipboard.writeText(`Sửa giúp tôi câu trả lời IELTS Speaking (${spk2.part}): "${spk2.q}"\nCâu trả lời của tôi:\n${spk2.text}`); toast('Đã sao chép'); } catch { toast('Không sao chép được'); } });
-  $('#rec').onclick = async () => {
-    if (!spk2.busy) {
-      spk2.busy = true; spk2.done = false; spk2.sec = 0; spk2.text = ''; spk2.audio = null;
-      try {
-        if (SR) spk2.h = recognize({ continuous: true, onText: (t) => { spk2.text = t; const lv = $('#live'); if (lv) lv.textContent = t; } });
-        else spk2.h = await recorder();
-      } catch { spk2.busy = false; toast('Không mở được micro'); return viewSpeak(el); }
-      spk2.timer = setInterval(() => { spk2.sec++; const c = $('#clock'); if (c) c.textContent = `${Math.floor(spk2.sec / 60)}:${pad(spk2.sec % 60)}`; }, 1000);
-      viewSpeak(el);
-    } else {
-      clearInterval(spk2.timer); spk2.busy = false;
-      if (SR) { spk2.h.stop(); const r = await spk2.h.done; spk2.text = (r.text || spk2.text).trim(); } else spk2.audio = await spk2.h.stop();
-      spk2.done = true;
-      const words = spk2.text.split(/\s+/).filter(Boolean).length;
-      if (spk2.sec >= 30 && (!SR || words >= SPEAK_MIN_WORDS)) { await bump('speak'); await award('spe', Math.min(40, Math.round(spk2.sec / 3)), 'Luyện nói'); }
-      else toast(spk2.sec < 30 ? 'Cố nói ít nhất 30 giây để tính nhiệm vụ nhé' : `Máy mới nghe được ${words} từ. Nói to, rõ, ít nhất ${SPEAK_MIN_WORDS} từ để tính nhiệm vụ.`, 3200);
-      viewSpeak(el);
-    }
+  $('#prepReset') && ($('#prepReset').onclick = () => { clearInterval(spk2.prepTimer); spk2.prepping = false; spk2.prepLeft = 60; viewSpeak(el); });
+  $('#prepBtn') && ($('#prepBtn').onclick = () => {
+    if (spk2.prepping) { clearInterval(spk2.prepTimer); spk2.prepping = false; return viewSpeak(el); }
+    if (spk2.prepLeft <= 0) spk2.prepLeft = 60;
+    spk2.prepping = true; beep(660, 120);
+    spk2.prepTimer = setInterval(() => {
+      spk2.prepLeft--; const pc = $('#prepClock'); if (pc) pc.textContent = `${Math.floor(spk2.prepLeft / 60)}:${pad(spk2.prepLeft % 60)}`;
+      if (spk2.prepLeft <= 0) { clearInterval(spk2.prepTimer); spk2.prepping = false; beep(980, 260); toast('⏰ Hết 1 phút chuẩn bị — bắt đầu nói 2 phút!', 3200); viewSpeak(el); }
+    }, 1000);
+    viewSpeak(el);
+  });
+  const finishSpeak = async () => {
+    clearInterval(spk2.timer); spk2.busy = false;
+    if (spk2.mode === 'sr' && spk2.h) { spk2.h.stop(); const r = await spk2.h.done; spk2.text = (r.text || spk2.text).trim(); }
+    else if (spk2.h) { const out = await spk2.h.stop(); spk2.audio = out.url; spk2.audioData = out.dataUrl || ''; }
+    spk2.done = true; beep(520, 150);
+    const id = 'spk_' + Date.now();
+    spk2.savedId = id;
+    await updateMeta('speakings', (arr) => [...(arr || []), { id, at: Date.now(), date: dstr(), part: it.part, topic: it.topic || '', prompt: it.q, sec: spk2.sec, text: spk2.text, audioData: spk2.audioData }].slice(-12), []);
+    const words = wordsOf(spk2.text).length;
+    const ok = spk2.sec >= minSec && (spk2.mode !== 'sr' || words >= SPEAK_MIN_WORDS);
+    if (ok) { await bump('speak'); await award('spe', Math.min(40, Math.round(spk2.sec / 3)), `Luyện nói ${it.part}`); }
+    else toast(spk2.sec < minSec ? `Cố nói ít nhất ${minSec} giây để tính EXP Nói` : `Máy mới nghe được ${words} từ (cần ≥ ${SPEAK_MIN_WORDS} từ)`, 3200);
+    viewSpeak(el);
   };
+  const startSpeak = async (mode) => {
+    clearInterval(spk2.prepTimer); spk2.prepping = false;
+    spk2.mode = mode; spk2.busy = true; spk2.done = false; spk2.sec = 0; spk2.text = ''; spk2.audio = null; spk2.audioData = '';
+    try {
+      if (mode === 'sr') spk2.h = recognize({ continuous: true, onText: (t) => { spk2.text = t; const lv = $('#live'); if (lv) lv.textContent = t; } });
+      else spk2.h = await recorder();
+    } catch { spk2.busy = false; toast('Không mở được micro hoặc trình duyệt không cho ghi âm.'); return viewSpeak(el); }
+    beep(880, 120);
+    spk2.timer = setInterval(() => {
+      spk2.sec++; const c = $('#clock'); if (c) c.textContent = `${Math.floor(spk2.sec / 60)}:${pad(spk2.sec % 60)}`;
+      if (spk2.sec === goalSec) { beep(1040, 260); toast(`⏱️ Đã đạt mục tiêu ${goalSec} giây!`, 2500); }
+    }, 1000);
+    viewSpeak(el);
+  };
+  $('#rec').onclick = () => spk2.busy ? finishSpeak() : startSpeak('rec');
+  $('#recSR') && ($('#recSR').onclick = () => !spk2.busy && startSpeak('sr'));
+  $('#delCurAudio') && ($('#delCurAudio').onclick = async () => {
+    spk2.audio = null; spk2.audioData = '';
+    if (spk2.savedId) await updateMeta('speakings', (arr) => (arr || []).map((x) => x.id === spk2.savedId ? { ...x, audioData: '' } : x), []);
+    toast('Đã xoá bản ghi âm'); viewSpeak(el);
+  });
+  el.querySelectorAll('[data-delspk]').forEach((b) => b.onclick = async () => {
+    await updateMeta('speakings', (arr) => (arr || []).filter((x) => x.id !== b.dataset.delspk), []);
+    toast('Đã xoá bản ghi'); viewSpeak(el);
+  });
+  $('#cp') && ($('#cp').onclick = async () => { try { await navigator.clipboard.writeText(`Sửa giúp tôi câu trả lời IELTS Speaking (${it.part}): "${it.q}"\nCâu trả lời của tôi (${spk2.sec} giây):\n${spk2.text}`); toast('Đã sao chép'); } catch { toast('Không sao chép được'); } });
 }
 
-// --- Viết ---
-const WRITE_PROMPTS = [
-  ['Nhật ký', 'Write 50–80 words about your day today. What did you do, and how did you feel?'],
-  ['Nhật ký', 'Write about a person you talked to this week and what you talked about.'],
-  ['Task 2', 'Some people think young adults should live with their parents until they get married. To what extent do you agree or disagree? (Write one paragraph.)'],
-  ['Task 2', 'More and more people work from home. What are the advantages and disadvantages of this? (Write one paragraph.)'],
-  ['Task 2', 'Many students choose to study abroad. Why do they do this? Is it a positive development? (Write one paragraph.)'],
-  ['Task 2', 'Some people believe that the best way to learn a language is to live in a country where it is spoken. Do you agree? (Write one paragraph.)'],
-  ['Task 2', 'Families today spend less time together than in the past. What are the causes, and what can be done? (Write one paragraph.)'],
-];
+// --- Viết (Task 1 SVG / Task 2 + dàn ý + bảng tự chấm 4 tiêu chí TR/CC/LR/GRA · Task 3.1) ---
+let writeBank = null;
+async function loadWriteBank() {
+  if (!writeBank) {
+    try { writeBank = await (await fetch('./data/writing.json')).json(); }
+    catch { writeBank = { task1: [], task2: [{ id: 't2_fb', task: 'Task 2', title: 'Remote work', prompt: 'More people work from home. Discuss the advantages and disadvantages.', minWords: 250, outline: [] }], journal: [] }; }
+  }
+  return writeBank;
+}
+function calcRubric(checks) {
+  const out = {}; let sum = 0;
+  for (const c of WRITING_RUBRIC) {
+    const yes = c.qs.filter((_, i) => checks[`${c.id}_${i}`]).length;
+    const score = 4 + yes; // 4.0 .. 7.0 (ước tính tự chấm)
+    out[c.id] = score; sum += score;
+  }
+  out.overall = Math.round((sum / WRITING_RUBRIC.length) * 2) / 2;
+  out.checks = { ...checks };
+  return out;
+}
 let wr = null;
 async function viewWrite(el) {
+  const bank = await loadWriteBank();
   const cards = (await all('cards')).filter((c) => c.type !== 'grammar');
-  if (!wr) { const [kind, q] = WRITE_PROMPTS[Math.floor(Math.random() * WRITE_PROMPTS.length)]; wr = { kind, q, words: weightedPick(cards.filter((c) => c.seen).length >= 3 ? cards.filter((c) => c.seen) : cards, 3), text: (await getMeta('draft', '')) || '', saved: false }; }
-  const n = wr.text.trim().split(/\s+/).filter(Boolean).length;
+  const tabKey = state.wrTab || 'task1';
+  const list = bank[tabKey]?.length ? bank[tabKey] : bank.task2;
+  if (!wr || wr.tabKey !== tabKey) {
+    const item = list[Math.floor(Math.random() * list.length)];
+    wr = { tabKey, item, words: weightedPick(cards.filter((c) => c.seen).length >= 3 ? cards.filter((c) => c.seen) : cards, 3), text: (await getMeta('draft_' + tabKey, '')) || '', checks: {}, saved: false };
+  }
+  const it = wr.item; const minW = it.minWords || 150;
+  const n = wordsOf(wr.text).length;
   const used = wr.words.filter((c) => findTerm(wr.text, c.front));
-  el.innerHTML = `<div class="card"><div class="row small muted"><span class="tag ${wr.kind === 'Task 2' ? 'purple' : 'blue'}">${wr.kind}</span><span class="grow"></span><button class="icon-btn" id="newq" title="Đề khác">↻</button></div>
-    <div style="font-weight:600;margin:6px 0">${esc(wr.q)}</div>
-    <div class="small muted">Dùng ít nhất 2 từ: ${wr.words.map((c) => `<span class="tag ${used.includes(c) ? 'green' : ''}">${esc(c.front)}</span>`).join(' ')}</div></div>
-  <textarea id="wt" style="font-family:var(--serif);font-size:1.02rem;min-height:200px;line-height:1.6" placeholder="Bắt đầu viết…" ${wr.saved ? 'disabled' : ''}>${esc(wr.text)}</textarea>
-  <div class="row small muted" style="margin:6px 0 10px"><span id="wc">${n} từ</span><span class="grow"></span><span>${used.length}/${wr.words.length} từ gợi ý</span></div>
-  ${wr.saved ? `<div class="callout blue"><div class="ci">✅</div><div class="grow small">Đã lưu bài viết ${n} từ. Muốn được sửa lỗi, chấm theo tiêu chí IELTS và gợi ý cách viết hay hơn, sao chép rồi gửi Claude.</div></div>
+  const rub = calcRubric(wr.checks);
+  const past = ((await getMeta('writings', [])) || []).slice(-6).reverse();
+  const tabs = [['task1', 'Task 1 (≥150 từ)'], ['task2', 'Task 2 (≥250 từ)'], ['journal', 'Nhật ký']].map(([k, lb]) => `<button class="chip ${tabKey === k ? 'on' : ''}" data-wt="${k}">${lb}</button>`).join('');
+  el.innerHTML = `<div class="chips" style="margin-top:-4px">${tabs}</div>
+  <div class="card"><div class="row small muted"><span class="tag ${it.task === 'Task 2' ? 'purple' : it.task === 'Task 1' ? 'blue' : 'green'}">${esc(it.task)}${it.type ? ' · ' + esc(it.type) : ''}</span><span class="grow"></span><button class="icon-btn" id="newq" title="Đề khác">↻</button></div>
+    <div style="font-weight:600;margin:6px 0">${esc(it.prompt)}</div>
+    ${it.chart ? chartSVG(it.chart) : ''}
+    ${it.outline?.length ? `<details class="toggle" style="margin-top:8px"><summary class="small muted">🧭 Dàn ý mẫu (${it.outline.length} bước)</summary><ol class="small muted" style="margin:6px 0 0 18px;padding:0">${it.outline.map((o) => `<li style="margin-bottom:4px">${esc(o)}</li>`).join('')}</ol></details>` : ''}
+    <div class="small muted" style="margin-top:8px">Gợi ý từ đã học: ${wr.words.map((c) => `<span class="tag ${used.includes(c) ? 'green' : ''}">${esc(c.front)}</span>`).join(' ')}</div></div>
+  <textarea id="wt" style="font-family:var(--serif);font-size:1rem;min-height:200px;line-height:1.6" placeholder="Viết bài tiếng Anh của bạn (tối thiểu ${minW} từ)…" ${wr.saved ? 'disabled' : ''}>${esc(wr.text)}</textarea>
+  <div class="row small" style="margin:6px 0 10px"><span id="wc" style="font-weight:600;color:${n >= minW ? 'var(--green)' : 'var(--muted)'}">${n}/${minW} từ</span><span class="grow"></span><span class="muted">${used.length}/${wr.words.length} từ gợi ý</span></div>
+  <div class="card rubric">
+    <div class="row" style="margin-bottom:6px"><b class="grow small">📋 Bảng tự chấm 4 tiêu chí IELTS</b><span class="tag yellow" id="rubEst">Ước tính ~${fb(rub.overall)}</span></div>
+    <div class="rgrid">${WRITING_RUBRIC.map((c) => `<span class="rchip" id="rc_${c.id}">${c.id.toUpperCase()}: <b>${fb(rub[c.id])}</b></span>`).join('')}</div>
+    <p class="muted small" style="margin:6px 0">Đánh dấu Có/Không thật trung thực. Điểm trên chỉ là <b>ước tính</b>; EXP Viết chỉ cộng khi nộp bài đủ ${minW} từ.</p>
+    ${WRITING_RUBRIC.map((c) => `<div class="small" style="font-weight:600;margin:8px 0 4px">${esc(c.name)}</div>${c.qs.map((q, i) => {
+      const key = `${c.id}_${i}`;
+      return `<label class="row small" style="color:var(--text);margin:3px 0;align-items:flex-start"><input type="checkbox" data-rk="${key}" ${wr.checks[key] ? 'checked' : ''} ${wr.saved ? 'disabled' : ''} style="width:16px;height:16px;margin-top:2px;accent-color:var(--blue)"> <span class="grow">${esc(q)}</span></label>`;
+    }).join('')}`).join('')}
+  </div>
+  ${wr.saved ? `<div class="callout blue"><div class="ci">✅</div><div class="grow small">Đã nộp và lưu bài viết <b>${n} từ</b> (tự chấm ước tính Band <b>${fb(rub.overall)}</b>). Bài viết này cũng được tự động đính kèm trong nút <b>Báo cáo cho Claude</b>!</div></div>
     <div class="row"><button class="btn grow" id="cp">Sao chép gửi Claude</button><button class="btn primary grow" id="newq2">Đề khác</button></div>`
-    : '<button class="btn primary block" id="save">Nộp bài</button>'}`;
-  const newQ = async () => { wr = null; await setMeta('draft', ''); viewWrite(el); };
+    : `<button class="btn primary block" id="save" ${n < minW ? 'disabled' : ''}>${n < minW ? `Cần thêm ${minW - n} từ nữa để nộp` : `Nộp bài (${n} từ)`}</button>`}
+  ${past.length ? `<details class="toggle" style="margin-top:12px"><summary>📚 Bài đã viết (${past.length})</summary><div class="list" style="margin-top:6px">${past.map((p) => `<details class="item"><summary class="row small"><span class="tag">${esc(p.task || 'Viết')}</span><span class="grow">${esc(p.date || dstr(p.at))} · ${p.words} từ${p.rubric ? ` · ~${fb(p.rubric.overall)}` : ''}</span></summary><div class="muted small" style="margin:6px 0">${esc(p.prompt)}</div><div class="small" style="white-space:pre-wrap;font-family:var(--serif)">${esc(p.text)}</div></details>`).join('')}</div></details>` : ''}`;
+
+  el.querySelectorAll('[data-wt]').forEach((b) => b.onclick = () => { state.wrTab = b.dataset.wt; wr = null; viewWrite(el); });
+  const newQ = async () => { wr = null; await setMeta('draft_' + tabKey, ''); viewWrite(el); };
   $('#newq').onclick = newQ; $('#newq2') && ($('#newq2').onclick = newQ);
-  $('#wt').oninput = (e) => { wr.text = e.target.value; const k = wr.text.trim().split(/\s+/).filter(Boolean).length; $('#wc').textContent = `${k} từ`; clearTimeout(wr.t); wr.t = setTimeout(() => setMeta('draft', wr.text), 600); };
+  const refreshRub = () => {
+    const r = calcRubric(wr.checks);
+    const est = $('#rubEst'); if (est) est.textContent = `Ước tính ~${fb(r.overall)}`;
+    for (const c of WRITING_RUBRIC) { const e = $(`#rc_${c.id}`); if (e) e.innerHTML = `${c.id.toUpperCase()}: <b>${fb(r[c.id])}</b>`; }
+  };
+  el.querySelectorAll('[data-rk]').forEach((cb) => cb.onchange = () => { wr.checks[cb.dataset.rk] = cb.checked; refreshRub(); });
+  $('#wt').oninput = (e) => {
+    wr.text = e.target.value; const k = wordsOf(wr.text).length;
+    const wc = $('#wc'); if (wc) { wc.textContent = `${k}/${minW} từ`; wc.style.color = k >= minW ? 'var(--green)' : 'var(--muted)'; }
+    const sb = $('#save'); if (sb) { sb.disabled = k < minW; sb.textContent = k < minW ? `Cần thêm ${minW - k} từ nữa để nộp` : `Nộp bài (${k} từ)`; }
+    clearTimeout(wr.t); wr.t = setTimeout(() => setMeta('draft_' + tabKey, wr.text), 600);
+  };
   $('#save') && ($('#save').onclick = async () => {
-    const k = wr.text.trim().split(/\s+/).filter(Boolean).length; if (k < 20) return toast('Viết ít nhất 20 từ rồi nộp nhé');
-    wr.saved = true; await updateMeta('writings', (w) => [...w, { at: Date.now(), prompt: wr.q, text: wr.text, words: k }].slice(-200), []); await setMeta('draft', '');
-    await bump('words', k); await award('wri', Math.min(40, Math.round(k / 3)), `Viết ${k} từ`); viewWrite(el);
+    const k = wordsOf(wr.text).length; if (k < minW) return toast(`Viết ít nhất ${minW} từ rồi nộp nhé`);
+    const r = calcRubric(wr.checks);
+    wr.saved = true;
+    await updateMeta('writings', (w) => [...(w || []), { id: 'w_' + Date.now(), at: Date.now(), date: dstr(), task: it.task, title: it.title || '', prompt: it.prompt, text: wr.text, words: k, rubric: r }].slice(-50), []);
+    await setMeta('draft_' + tabKey, '');
+    await bump('words', k);
+    await award('wri', Math.min(45, Math.round(k / 4)), `Nộp ${it.task} (${k} từ)`);
+    viewWrite(el);
   });
-  $('#cp') && ($('#cp').onclick = async () => { try { await navigator.clipboard.writeText(`Chấm và sửa giúp tôi bài viết IELTS (${wr.kind}).\nĐề: ${wr.q}\nBài của tôi:\n${wr.text}`); toast('Đã sao chép'); } catch { toast('Không sao chép được'); } });
+  $('#cp') && ($('#cp').onclick = async () => {
+    const r = calcRubric(wr.checks);
+    try { await navigator.clipboard.writeText(`Chấm và sửa giúp tôi bài viết IELTS (${it.task}) theo 4 tiêu chí TR, CC, LR, GRA.\nĐề: ${it.prompt}\nTự chấm ước tính: TR ${r.tr}, CC ${r.cc}, LR ${r.lr}, GRA ${r.gra} (~${r.overall})\nBài của tôi (${wordsOf(wr.text).length} từ):\n${wr.text}`); toast('Đã sao chép'); } catch { toast('Không sao chép được'); }
+  });
 }
 
 /* ---------------- Kho bài ---------------- */

@@ -54,6 +54,11 @@ const MIGRATIONS = {
     const sc = await getMeta('seenCorrect', null);
     if (!sc || typeof sc !== 'object') await setMeta('seenCorrect', {});
   },
+  3: async () => {
+    // Khởi tạo meta.writings và meta.speakings cho Phase 3 (Task 3.1, 3.2)
+    if (!Array.isArray(await getMeta('writings', null))) await setMeta('writings', []);
+    if (!Array.isArray(await getMeta('speakings', null))) await setMeta('speakings', []);
+  },
 };
 
 export async function migrate() {

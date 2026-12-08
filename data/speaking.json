@@ -1,0 +1,59 @@
+{
+  "part1": [
+    { "id": "p1_home", "part": "Part 1", "topic": "Hometown", "q": "Where is your hometown, and what do you like most about living there?", "tips": ["Nêu vị trí + 1 đặc điểm nổi bật", "Thêm 1 ví dụ cá nhân ngắn (20–35 giây)"] },
+    { "id": "p1_work", "part": "Part 1", "topic": "Work / Study", "q": "Do you work or are you a student? What do you find most interesting about it?", "tips": ["Trả lời thẳng nghề/ngành học", "Nêu 1 lý do khiến bạn thấy thú vị"] },
+    { "id": "p1_weekend", "part": "Part 1", "topic": "Weekends", "q": "How do you usually spend your weekends? Has this changed in recent years?", "tips": ["Dùng thì hiện tại đơn + so sánh quá khứ với 'used to'"] },
+    { "id": "p1_morning", "part": "Part 1", "topic": "Daily routine", "q": "Are you a morning person or a night person? Why?", "tips": ["Chọn rõ 1 phía", "Giải thích bằng lịch học/làm thực tế"] },
+    { "id": "p1_food", "part": "Part 1", "topic": "Food", "q": "What kind of food do you enjoy eating most? Do you like cooking at home?", "tips": ["Kể tên món cụ thể + hương vị", "Nêu tần suất nấu ăn"] },
+    { "id": "p1_music", "part": "Part 1", "topic": "Music", "q": "How often do you listen to music, and when do you usually listen to it?", "tips": ["Nêu thể loại + hoàn cảnh nghe (lúc đi học, thư giãn)"] }
+  ],
+  "part2": [
+    {
+      "id": "p2_person",
+      "part": "Part 2",
+      "topic": "People",
+      "q": "Describe a person in your family or circle of friends whom you admire.",
+      "bullets": ["who this person is and how you know them", "what they do in their daily life", "how often you spend time with them", "and explain why you admire them so much."],
+      "tips": ["1 phút chuẩn bị: ghi 4–6 từ khoá cho 4 gạch đầu dòng", "Cố gắng nói liên tục 1,5–2 phút, thêm 1 câu chuyện cụ thể"]
+    },
+    {
+      "id": "p2_place",
+      "part": "Part 2",
+      "topic": "Travel",
+      "q": "Describe a place you would like to visit in the future.",
+      "bullets": ["where this place is", "how you first learned about it", "what you would like to do there", "and explain why you want to visit it."],
+      "tips": ["Mô tả cảnh quan/văn hoá bằng tính từ cụ thể", "Nêu kế hoạch đi cùng ai hoặc khi nào"]
+    },
+    {
+      "id": "p2_skill",
+      "part": "Part 2",
+      "topic": "Learning",
+      "q": "Describe a useful skill you learned recently.",
+      "bullets": ["what the skill is", "how and where you learned it", "how long it took to become comfortable with it", "and explain how this skill helps you now."],
+      "tips": ["Kể khó khăn ban đầu → cách vượt qua → kết quả hiện tại"]
+    },
+    {
+      "id": "p2_help",
+      "part": "Part 2",
+      "topic": "Experience",
+      "q": "Describe a time when you helped someone who needed support.",
+      "bullets": ["who you helped", "what the situation or problem was", "what exactly you did to help", "and explain how you felt afterwards."],
+      "tips": ["Dùng quá khứ đơn + quá khứ tiếp diễn để kể lại tình huống sinh động"]
+    },
+    {
+      "id": "p2_tech",
+      "part": "Part 2",
+      "topic": "Technology",
+      "q": "Describe a piece of technology (not a smartphone) that you find very useful.",
+      "bullets": ["what it is and when you got it", "how often you use it", "what features you like most", "and explain why it makes your life easier."],
+      "tips": ["So sánh trước và sau khi có thiết bị đó"]
+    }
+  ],
+  "part3": [
+    { "id": "p3_family", "part": "Part 3", "topic": "Family", "q": "Do you think families today spend less quality time together than in the past? Why?", "tips": ["Nêu quan điểm chung (không chỉ kể bản thân)", "Đưa 2 nguyên nhân + 1 ví dụ xã hội"] },
+    { "id": "p3_lang", "part": "Part 3", "topic": "Education", "q": "What are the main advantages and challenges of learning a foreign language as an adult?", "tips": ["So sánh người lớn vs trẻ em về động lực và thời gian"] },
+    { "id": "p3_skills", "part": "Part 3", "topic": "Education", "q": "Should schools focus more on practical life skills rather than purely academic subjects?", "tips": ["Cân bằng cả 2 phía trước khi chốt lập trường"] },
+    { "id": "p3_tech", "part": "Part 3", "topic": "Technology", "q": "How has modern technology changed the way people build and maintain friendships?", "tips": ["Nêu cả kết nối xuyên biên giới lẫn sự hời hợt trong giao tiếp trực tuyến"] },
+    { "id": "p3_city", "part": "Part 3", "topic": "Cities", "q": "Why do so many young people prefer moving to major cities despite high living costs?", "tips": ["Phân tích cơ hội việc làm, giáo dục và mạng lưới quan hệ"] }
+  ]
+}

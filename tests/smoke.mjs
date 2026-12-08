@@ -131,8 +131,9 @@ try {
   await cdp.send('Page.navigate', { url: urlArg });
   await sleep(2200);
   const st0 = await idbMeta();
-  assert(st0.meta.schemaVersion === 2, 'schemaVersion phải là 2, thực tế: ' + st0.meta.schemaVersion);
+  assert(st0.meta.schemaVersion === 3, 'schemaVersion phải là 3, thực tế: ' + st0.meta.schemaVersion);
   assert(st0.meta.seenCorrect && typeof st0.meta.seenCorrect === 'object', 'Thiếu meta.seenCorrect sau migrate');
+  assert(Array.isArray(st0.meta.writings) && Array.isArray(st0.meta.speakings), 'Thiếu meta.writings / speakings sau migrate');
   assert((st0.meta.bankExtra?.vocab?.length || 0) >= 2 && (st0.meta.bankExtra?.reading?.length || 0) >= 1, 'sample-lesson bank chưa nhập vào bankExtra');
   assert(st0.cardsCount >= 40, 'autoFeed phải nạp đủ ≥ 40 thẻ, thực tế: ' + st0.cardsCount);
   await checkNoOverflow('Hôm nay');
@@ -255,7 +256,49 @@ try {
   const seenKeys1 = Object.keys(afterBand1.meta.seenCorrect || {});
   assert(seenKeys1.length >= 1, 'Chưa ghi nhận câu trả lời đúng vào meta.seenCorrect');
 
-  // 8. Giả lập dữ liệu cũ v1.3 (không có schemaVersion, không có remindTimes, không có rank, không có seenCorrect) -> migrate() nâng cấp an toàn
+  // 8. Kiểm tra Phase 3: Writing Task 1 (SVG chart + 150-word guard + rubric + save) & Speaking Part 2 (1-min prep timer) & Report có bài viết
+  await cdp.eval(`document.querySelector('[data-tab="practice"]')?.click()`);
+  await sleep(500);
+  // Mở mục Viết trong Luyện tập
+  await cdp.eval(`([...document.querySelectorAll('.chip')].find(b => b.textContent.includes('Viết')))?.click()`);
+  await sleep(700);
+  await checkNoOverflow('Luyện viết Task 1');
+  const wrCheck1 = await cdp.eval(`({
+    hasSvg: !!document.querySelector('.chartbox svg'),
+    saveDisabled: !!document.querySelector('#save')?.disabled,
+    rubricCount: document.querySelectorAll('[data-rk]').length,
+  })`);
+  assert(wrCheck1.hasSvg && wrCheck1.saveDisabled && wrCheck1.rubricCount === 12, 'Writing Task 1 UI/guard lỗi: ' + JSON.stringify(wrCheck1));
+  // Tích 8 tiêu chí + gõ 160 từ rồi nộp
+  await cdp.eval(`(() => {
+    const cbs = [...document.querySelectorAll('[data-rk]')];
+    cbs.slice(0, 8).forEach(cb => { cb.checked = true; cb.dispatchEvent(new Event('change', { bubbles: true })); });
+    const ta = document.querySelector('#wt');
+    ta.value = Array.from({ length: 160 }, (_, i) => 'word' + i).join(' ');
+    ta.dispatchEvent(new Event('input', { bubbles: true }));
+  })()`);
+  await sleep(200);
+  const saveEnabled = await cdp.eval(`!document.querySelector('#save')?.disabled`);
+  assert(saveEnabled, 'Nút nộp bài Task 1 chưa mở khi đủ 160 từ');
+  await cdp.eval(`document.querySelector('#save')?.click()`);
+  await sleep(600);
+  const afterWr = await idbMeta();
+  assert(afterWr.meta.writings?.length >= 1 && afterWr.meta.writings.at(-1).rubric?.overall >= 5.5, 'Bài viết + bảng tự chấm chưa lưu vào meta.writings');
+  assert((afterWr.meta.hero?.xp?.wri || 0) > 0, 'Chưa cộng EXP Viết sau khi nộp bài');
+
+  // Mở mục Nói (Part 2 có đồng hồ chuẩn bị 1 phút)
+  await cdp.eval(`([...document.querySelectorAll('.chip')].find(b => b.textContent.includes('Nói')))?.click()`);
+  await sleep(700);
+  await checkNoOverflow('Luyện nói Part 2');
+  const spkPrep0 = await cdp.eval(`document.querySelector('#prepClock')?.textContent?.trim()`);
+  assert(spkPrep0 === '1:00', 'Đồng hồ chuẩn bị Part 2 phải bắt đầu từ 1:00, thực tế: ' + spkPrep0);
+  await cdp.eval(`document.querySelector('#prepBtn')?.click()`);
+  await sleep(1250);
+  const spkPrep1 = await cdp.eval(`document.querySelector('#prepClock')?.textContent?.trim()`);
+  assert(spkPrep1 === '0:59' || spkPrep1 === '0:58', 'Đồng hồ chuẩn bị Part 2 không đếm ngược: ' + spkPrep1);
+  await cdp.eval(`document.querySelector('#prepBtn')?.click()`);
+
+  // 9. Giả lập dữ liệu cũ v1.3 (không có schemaVersion, không có remindTimes, không có rank, không có seenCorrect) -> migrate() nâng cấp an toàn
   await cdp.eval(`(async () => {
     const d = await new Promise((res, rej) => { const r = indexedDB.open('ielts-app', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
     await new Promise((res, rej) => {
@@ -270,8 +313,9 @@ try {
   await cdp.send('Page.reload', { ignoreCache: true });
   await sleep(1500);
   const stMig = await idbMeta();
-  assert(stMig.meta.schemaVersion === 2, 'Migration v1.3 -> schemaVersion 2 thất bại');
+  assert(stMig.meta.schemaVersion === 3, 'Migration v1.3 -> schemaVersion 3 thất bại');
   assert(stMig.meta.seenCorrect && typeof stMig.meta.seenCorrect === 'object', 'Migration thiếu seenCorrect');
+  assert(Array.isArray(stMig.meta.writings) && Array.isArray(stMig.meta.speakings), 'Migration thiếu writings/speakings');
   assert(stMig.meta.settings.remindTimes?.[2] === '21:30', 'Migration giữ remindTime cũ thất bại');
   assert(stMig.meta.hero.name === 'OldUser' && stMig.meta.hero.xp.voc === 40, 'Migration làm mất dữ liệu hero cũ');
   assert(stMig.meta.rank && stMig.meta.rank.st.voc === 20, 'Migration tạo rank từ EXP cũ thất bại');
@@ -280,7 +324,7 @@ try {
   assert(pageErrors.length === 0, 'Page errors: ' + pageErrors.join('; '));
   assert(failedNet.length === 0, 'Failed network: ' + failedNet.join('; '));
 
-  console.log('SMOKE_TEST_PASS: 8/8 checks passed (390x844, 0 console errors, 0 failed requests, 0 overflow, seenCorrect=' + seenKeys1.length + ', sawFill=' + sawFillInput + ')');
+  console.log('SMOKE_TEST_PASS: 9/9 checks passed (390x844, 0 console errors, 0 failed requests, 0 overflow, seenCorrect=' + seenKeys1.length + ', sawFill=' + sawFillInput + ', writingSaved=true, prepTimer=' + spkPrep1 + ')');
 } catch (e) {
   console.error(e.message || e);
   process.exitCode = 1;

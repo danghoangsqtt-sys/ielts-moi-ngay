@@ -1,12 +1,18 @@
 // Toàn bộ hằng số cân bằng và cấu hình cốt lõi của IELTS Mỗi Ngày (Task 1.4).
-export const APP_VERSION = '1.12.0'; // tăng cùng VERSION trong sw.js
-export const SCHEMA_VERSION = 2;
+export const APP_VERSION = '1.13.0'; // tăng cùng VERSION trong sw.js
+export const SCHEMA_VERSION = 3;
 export const SEEN_CORRECT_DAYS = 14;
 export const QTYPE_LABEL = {
   match_heading: 'Matching headings',
   sentence_completion: 'Sentence completion',
   form_completion: 'Form completion',
 };
+export const WRITING_RUBRIC = [
+  { id: 'tr', name: 'TR / TA (Đáp ứng đề)', qs: ['Trả lời đủ mọi yêu cầu của đề bài', 'Có câu tổng quan (Overview) hoặc quan điểm rõ ràng', 'Có số liệu hoặc ví dụ minh hoạ cụ thể'] },
+  { id: 'cc', name: 'CC (Mạch lạc & liên kết)', qs: ['Chia đoạn rõ ràng (Mở – Thân – Kết)', 'Mỗi đoạn thân bài tập trung vào 1 ý chính', 'Dùng từ nối hợp lý, không lặp hoặc lạm dụng'] },
+  { id: 'lr', name: 'LR (Từ vựng)', qs: ['Dùng từ vựng đa dạng đúng chủ đề, tránh lặp từ', 'Có ít nhất 2–3 collocation tự nhiên', 'Đã soát chính tả và dạng từ (n/v/adj/adv)'] },
+  { id: 'gra', name: 'GRA (Ngữ pháp)', qs: ['Kết hợp câu đơn và câu phức/câu ghép', 'Chia đúng thì và hoà hợp chủ ngữ – động từ', 'Dấu câu và cấu trúc câu rõ ràng, dễ đọc'] },
+];
 
 export const DEFAULTS = {
   newPerDay: 40,

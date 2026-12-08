@@ -56,9 +56,9 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] Quy ước `bank` theo bài: `data/sample-lesson.json` có `bank` 6 câu kèm các dạng mới; `README.md` có mẫu lời nhắn gửi Claude.
 
 ## v1.6 · Nói và Viết có tiêu chí (~2 tuần)
-- [ ] Writing Task 1/2: đề, dàn ý mẫu, bảng tự chấm theo 4 tiêu chí (TR, CC, LR, GRA) với câu hỏi có/không.
-- [ ] Speaking Part 1/2/3: thẻ đề, đồng hồ 1 phút chuẩn bị + 2 phút nói, ghi âm để nghe lại.
-- [ ] Báo cáo cho Claude kèm bài viết gần nhất để Claude chấm và trả nhận xét.
+- [x] Writing Task 1/2: đề (`data/writing.json`, biểu đồ SVG tự vẽ cho Task 1), dàn ý mẫu, tối thiểu 150/250 từ, bảng tự chấm 4 tiêu chí (TR, CC, LR, GRA) có/không ước tính, lưu `meta.writings`.
+- [x] Speaking Part 1/2/3: thẻ đề (`data/speaking.json`), đồng hồ 1 phút chuẩn bị + 2 phút nói có âm báo cho Part 2, ghi âm MediaRecorder nghe lại & nút xoá, lưu `meta.speakings`.
+- [x] Báo cáo cho Claude (`reportText()`) tự đính kèm bài viết gần nhất, đề và bảng tự chấm 4 tiêu chí.
 
 ## v1.7 · Vòng lặp với Claude (~1 tuần)
 - [ ] Claude trả "kế hoạch tuần" dạng JSON `{week, focus[], quests[], lessons[]}`; app nhập để đặt trọng tâm và nhiệm vụ tuần riêng.

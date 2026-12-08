@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.12.0 (service worker `ielts-v21`, gói hình `ielts-assets-v1`)
+Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.13.0 (service worker `ielts-v22`, gói hình `ielts-assets-v1`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -51,7 +51,7 @@ Một người học duy nhất, dùng điện thoại (Android hoặc iPhone), 
 Thẻ ghi nhớ, Trắc nghiệm, Ghép từ, Nghe & viết, Đúng hay Sai 60 giây, Xếp chữ, Lật cặp, Đánh boss, Luyện ngữ pháp, Tháp thử thách (mục 4.10). Bài tập liên kết: Điền từ vào đoạn, Ghép collocation, Viết câu nối chủ đề, Xếp từ theo chủ đề. Game ưu tiên từ yếu (`weightedPick`).
 
 ### 4.4 Luyện kỹ năng
-Nghe (TTS hoặc audio), Đọc (tô sáng từ đã học), Phát âm (nhận giọng nói của trình duyệt), IPA, Nói 30 giây+, Viết (đếm từ).
+Nghe (TTS hoặc audio), Đọc (tô sáng từ đã học), Phát âm (nhận giọng nói của trình duyệt), IPA, **Nói Part 1/2/3** (`data/speaking.json`, thẻ đề theo Part, đồng hồ 1 phút chuẩn bị + 2 phút nói có âm báo cho Part 2, ghi âm cục bộ bằng MediaRecorder nghe lại & nút xoá, lưu `meta.speakings`), **Viết Task 1/2 & Nhật ký** (`data/writing.json`, biểu đồ tự vẽ SVG cho Task 1, dàn ý mẫu, tối thiểu 150/250 từ mới nộp được, bảng tự chấm 4 tiêu chí TR/CC/LR/GRA ước tính, lưu `meta.writings` và tự đính kèm bài viết gần nhất vào báo cáo gửi Claude).
 
 ### 4.5 Kinh tế game
 | Độ khó | EXP | Vàng | Kim cương |
@@ -138,8 +138,9 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 | Khoá `meta` | Nội dung |
 |---|---|
 | `settings` | newPerDay, remindTime, remindTimes[3], disciplineMode, rate, accent, autoOpen, target |
-| `schemaVersion` | số phiên bản cấu trúc dữ liệu hiện tại (`2`), quản lý bởi `js/migrate.js` |
+| `schemaVersion` | số phiên bản cấu trúc dữ liệu hiện tại (`3`), quản lý bởi `js/migrate.js` |
 | `seenCorrect` | bản đồ `id câu/bài → YYYY-MM-DD` đã làm đúng, tránh lặp trong 14 ngày |
+| `writings`, `speakings` | danh sách bài viết (kèm bảng tự chấm 4 tiêu chí) và bản ghi luyện nói cục bộ |
 | `log` | theo ngày: reviews, games, grammar, linked, listening, reading, pron, ipa, speak, words, tfbest, boss, bossPerfect, mock, allq, frozen |
 | `hero` | name, hair, xp{kỹ năng}, base{kỹ năng} |
 | `wallet`, `inv`, `owned`, `equip`, `boost` | vàng/kim cương, vật phẩm, đồ đã mua, đồ đang dùng, hạn x2 EXP |
