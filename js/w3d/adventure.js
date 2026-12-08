@@ -20,9 +20,9 @@ export const advOf = (r) => {
   return a;
 };
 
-const CAVE = { x: 0, z: -130, minX: -8, maxX: 8, minZ: -138, maxZ: -122 };
-const CAVE_EXIT = { x: 0, z: -123.6 };
-export const IN_CAVE = (z) => z < -100;
+const CAVE = { x: 0, z: -200, minX: -8, maxX: 8, minZ: -208, maxZ: -192 }; // v1.37: dời từ z −130 để nhường chỗ Thành Cổ, Đền Bóng Tối
+const CAVE_EXIT = { x: 0, z: -193.6 };
+export const IN_CAVE = (z) => z < -150;
 
 const lam = (color, extra = {}) => new THREE.MeshLambertMaterial({ color, ...extra });
 const BOX = new THREE.BoxGeometry(1, 1, 1);
@@ -139,7 +139,7 @@ export function makeAdventure(ctx) {
     glow.scale.setScalar(c.big ? 2.4 : 1.8); glow.position.y = 0.5; g.add(glow);
     scene.add(g);
     const e = { kind: 'chest', ...c, mesh: g, lid, glow, openK: 0, cool: 0 };
-    if (c.z > -100) col.circles.push({ x: c.x, z: c.z, r: 0.6 }); else caveCol.circles.push({ x: c.x, z: c.z, r: 0.7 });
+    if (!IN_CAVE(c.z)) col.circles.push({ x: c.x, z: c.z, r: 0.6 }); else caveCol.circles.push({ x: c.x, z: c.z, r: 0.7 });
     ents.push(e);
   }
 
@@ -155,7 +155,7 @@ export function makeAdventure(ctx) {
   // ---------- Bẫy chông (giẫm lên thì chông trồi lên sau một nhịp) ----------
   const plateM = lam('#7d7466'), spikeM = lam('#c9c9d2');
   const CONE = new THREE.ConeGeometry(0.07, 0.45, 5).translate(0, 0.22, 0);
-  const trapSpots = [[0.3, -27], [0, -45.5], [0.4, -52.2], [-0.3, -57.2]].map(([o, z]) => [ctx.pathX(z) + o, z]).concat([[-2, -129], [2.5, -131.5], [0, -133.5], [-3.2, -126.5], [3.5, -127]]);
+  const trapSpots = [[0.3, -27], [0, -45.5], [0.4, -52.2], [-0.3, -57.2]].map(([o, z]) => [ctx.pathX(z) + o, z]).concat([[-2, -199], [2.5, -201.5], [0, -203.5], [-3.2, -196.5], [3.5, -197]]);
   const traps = trapSpots.map(([x, z]) => {
     const plate = box(plateM, 0.95, 0.04, 0.95, x, 0.025, z); plate.castShadow = false; scene.add(plate);
     const sp = new THREE.Group(); sp.position.set(x, -0.5, z);
@@ -213,6 +213,7 @@ export function makeAdventure(ctx) {
       <div class="w3d-row"><button class="w3d-btn pri" id="advOk">Tiếp tục</button></div>`, 'battle');
     ctx.sheet.querySelector('#advOk').onclick = () => ctx.closeSheet();
     ctx.onGear?.();
+    ctx.onChest?.(e);
   }
 
   function craftSheet(id, onDone) {

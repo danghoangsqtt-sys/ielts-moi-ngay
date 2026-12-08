@@ -92,6 +92,16 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] v1.33.0 (`ielts-v45`): Viết từng bước (`js/write-build.js`, `data/writing/build.json`): 6 đề Task 1 + 8 đề Task 2 theo 4 dạng, mỗi đoạn có ý gợi ý, khung câu, cụm từ chạm để chèn, đoạn mẫu khoá tới khi tự viết đủ, nháp giữ khi tải lại; nộp đủ 150/250 từ mới cộng EXP. `tests/write-build-play.mjs` 12 bước.
 - [x] v1.34.0 (`ielts-v46`): Gói Nghe 30 bài A2–B2 tự soạn (`data/listening/`): hội thoại đọc 2 giọng (`speakDialog`), điền phiếu, chép chính tả từng câu; hiện sẵn ở Luyện tập › Nghe, Bước tiếp theo gợi ý bài chưa làm. `tests/listening-play.mjs` 11 bước.
 - [x] v1.35.0 (`ielts-v47`): Gói Nói 12 chủ đề Part 1/2/3 tự soạn (`data/speaking/pack.json`): cụm từ song ngữ chạm để nghe, hội thoại mẫu song ngữ nghe 2 giọng, mở sau khi nói; ✓ chủ đề khi nói đủ thời gian (meta `spkpack`). `tests/speaking-play.mjs` 11 bước.
+- [x] v1.37.0 (`ielts-v49`): Thế giới 3D Chặng 2.
+  - Bản đồ tới z −117 với Thành Cổ (tường, cổng, tháp, hoàng hôn) và Đền Bóng Tối (cổng đá, hàng cột, lư lửa tím, đấu trường); Hang Đá Cổ dời sang z −200.
+  - Quái Hiệp Sĩ Bóng Tối, Vệ Binh Thành Cổ, Pháp Sư Lửa Tím.
+  - Boss Rồng Cổ Đại tự dựng bằng code (`js/w3d/dragon.js`): mỗi đòn tối đa 20% máu, nổi giận dưới 50% máu, phun lửa, thưởng ngày.
+  - Linh thú đánh phụ sau 3 câu đúng liên tiếp.
+  - Cốt truyện 9 chương do Trưởng làng giao (`js/w3d/story.js`, `meta.rpg.story`).
+  - 4 nút kỹ năng cách đều nhau.
+  - Ô nhập 16px trên điện thoại (ENH-3).
+  - Bỏ tên mượn từ game khác.
+  - Test mới `tests/chang2-play.mjs` (17 bước).
 - [x] v1.36.0 (`ielts-v48`): sửa đợt vp-audit 2026-12-09. BUG-4: Lật cặp không hạ bậc thẻ, `markWeak` tối đa 1 lần/ngày và bỏ qua thẻ chưa học, `markRight` + ôn tốt giảm `weak`. BUG-6: `sw.js` đếm thẻ như `queueInfo`, mở DB không số phiên bản. ENH-10: `packTestBank` đưa Gói Đọc/Nghe vào mọi bài kiểm tra và Thế giới 3D (A2→cấp 2, B1→3, B2→4–5, bỏ bài luyện trong 7 ngày), thử thách bậc 8–10 dùng đề Task 2 của gói Viết. ENH-11: nhiệm vụ Nghe/Đọc/Nói mở thẳng bài kế tiếp. README, CHANGELOG, TRACKER, HANDOFF cập nhật.
 - [x] v1.29.0 (`ielts-v41`): soạn lại bài 4–20 theo mẫu v1.28: hình ghi nhớ, mẹo nhớ, hình cho từng thẻ lý thuyết, thêm câu Tìm lỗi sai và Phân loại (10 câu mỗi bài), game 16 thẻ mỗi bài; trục thời gian cho các bài về thì. `tests/grammar-play.mjs` chạy cả 20 bài (103 bước).
 - [x] v1.27.0 (`ielts-v39`): khoá **Ngữ pháp nền tảng** trong Kho bài: 20 bài tự soạn, 3 chương, A1 → B1, mỗi bài có lý thuyết, ví dụ, lỗi hay gặp, mẹo IELTS và 8 câu luyện (160 câu). Qua bài khi đúng 6/8, mở bài sau, thêm câu điền từ vào Ôn tập. EXP chỉ cộng khi trả lời đúng, mỗi bài một lần mỗi ngày. Dữ liệu `meta.gcourse` (khoá mới, không cần migration).
@@ -103,7 +113,7 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [ ] Kiểm tra trên điện thoại thật (Android tầm trung, iPhone): FPS, nhiệt, pin. Hiện khoảng 80–90 lệnh vẽ, 135 nghìn tam giác: nếu chậm thì gộp lưới nhân vật và bớt cây.
 - [ ] Quái vật vẫn là hình 2D: cân nhắc mô hình quái 3D CC0 (KayKit Skeletons) sau.
 - [ ] Thử hết NPC, menu, chế độ Nói, vùng rừng, ban đêm.
-- [ ] Chặng 2: Thành Cổ B2, Đền Bóng Tối C1–C2, boss; Linh thú đi theo trong 3D.
+- [x] Chặng 2 (v1.37.0): Thành Cổ B2–C1, Đền Bóng Tối C1–C2, boss Rồng Cổ Đại; Linh thú đánh phụ; cốt truyện 9 chương.
 ## Rủi ro
 | Rủi ro | Cách giảm |
 |---|---|

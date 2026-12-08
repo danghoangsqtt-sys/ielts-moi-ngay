@@ -3,8 +3,8 @@
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
 - **Current Phase**: Ngoài lộ trình phase: nội dung học (4 gói) + sửa lỗi đợt vp-audit 2026-12-09
-- **Current Task**: v1.36.0 (BUG-4, BUG-6, ENH-10, ENH-11, ENH-8, ENH-9) chờ người học duyệt đẩy main
-- **Last Activity**: 2026-12-09 · v1.35.0 (`ielts-v47`) đã lên main/Vercel; v1.36.0 (`ielts-v48`) trên `feat/world3d`
+- **Current Task**: v1.37.0 Thế giới 3D Chặng 2 (Thành Cổ, Đền Bóng Tối, Rồng, Linh thú đánh phụ, cốt truyện 9 chương) chờ người học duyệt đẩy main
+- **Last Activity**: 2026-12-09 · v1.36.0 (`ielts-v48`) đã lên main/Vercel; v1.37.0 (`ielts-v49`) trên `feat/world3d`
 
 ## Progress Overview
 ```
@@ -23,7 +23,7 @@ Overall (22 tasks):                      [█████████░] 86%
 
 ### Current Version
 ```
-1.36.0 (service worker ielts-v48, nhánh feat/world3d; main = 1.35.0)
+1.37.0 (service worker ielts-v49, nhánh feat/world3d; main = 1.36.0)
 ```
 
 ### Version History

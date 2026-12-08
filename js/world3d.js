@@ -3,7 +3,9 @@
 // Đánh quái = trả lời câu hỏi Đọc, Nghe, Viết, Nói. Thắng trận cộng rất ít EXP + chỉ số đúng kỹ năng đã dùng; thua mất máu và một ít EXP.
 // 100% chạy trên máy: three.js tải từ vendor/, cảnh dựng bằng code, lưu vào IndexedDB như thế giới 2D.
 import * as THREE from 'three';
-import { buildWorld, collide, heightAt, zoneAt, PLACES, SPAWN, glowTex, blobTex, pathX } from './w3d/scenery.js';
+import { buildWorld, collide, heightAt, zoneAt, PLACES, SPAWN, glowTex, blobTex, pathX, CASTLE_Z, TEMPLE_Z, ARENA } from './w3d/scenery.js';
+import { makeDragon } from './w3d/dragon.js';
+import { STORY, storyOf, curChapter, storyHit, rewardText } from './w3d/story.js';
 import { createJoystick } from './w3d/input.js';
 import { TALKERS, lineOf } from './w3d/npcs.js';
 import { packTestBank } from './reading.js';
@@ -58,14 +60,24 @@ const MOB3D = {
   'kd-ogre': { cls: 'barbarian', h: 3.1, tint: '#b5c39a', r: 'axe_2handed', an: { ...HUA, attack: '2H_Melee_Attack_Spin' } },
   'w-bones': { cls: 'skel_minion', h: 1.8, r: 'Skeleton_Blade', an: SKA },
   'w-archer': { cls: 'skel_rogue', h: 1.95, r: 'Skeleton_Crossbow', an: { ...SKA, attack: '1H_Ranged_Shoot' } },
+  // v1.37 Chặng 2
+  'dark-knight': { cls: 'knight', h: 2.25, tint: '#7d6f9c', r: 'sword_2handed', an: { ...HUA, attack: '2H_Melee_Attack_Chop' } },
+  'w-guard': { cls: 'skel_warrior', h: 2.2, tint: '#d9b98f', r: 'Skeleton_Blade', l: 'Skeleton_Shield_Small_A', an: SKA },
+  'w-warlock': { cls: 'skel_mage', h: 2.1, r: 'Skeleton_Staff', tint: '#d7b8ff', glow: '#3a1d5c', float: 0.25, an: { ...SKA, walk: 'Idle_Combat', attack: 'Spellcasting' } },
+  'boss-dragon': { build: 'dragon', h: 4.4, w: 2.4 },
 };
 // Quái chỉ có ở thế giới 3D (không thu phục làm Linh thú)
 const EXTRA_MOBS = {
   'w-bones': { id: 'w-bones', name: 'Lính Xương', en: 'Bone Soldier', hp: 66, atk: 11, exp: 12, gold: 18, lv: 'A2', noCatch: true, em: '💀' },
   'w-archer': { id: 'w-archer', name: 'Cung Thủ Xương', en: 'Bone Archer', hp: 92, atk: 15, exp: 17, gold: 27, lv: 'B1', noCatch: true, em: '🏹' },
+  'w-guard': { id: 'w-guard', name: 'Vệ Binh Thành Cổ', en: 'Castle Guard', hp: 118, atk: 18, exp: 21, gold: 38, lv: 'B2', noCatch: true, em: '🛡️' },
+  'w-warlock': { id: 'w-warlock', name: 'Pháp Sư Lửa Tím', en: 'Violet Warlock', hp: 138, atk: 21, exp: 26, gold: 48, lv: 'C1', noCatch: true, em: '🕯️' },
 };
 const specOf = (id) => RPG_MOBS[id] || EXTRA_MOBS[id];
-const EXTRA_SPOTS = { meadow: [[0.5, -26, 'w-bones'], [-10, -33, 'w-bones']], mistforest: [[-8.5, -51, 'w-archer'], [4.2, -52.2, 'w-archer']] };
+const EXTRA_SPOTS = { meadow: [[0.5, -26, 'w-bones'], [-10, -33, 'w-bones']], mistforest: [[-8.5, -51, 'w-archer'], [4.2, -52.2, 'w-archer']],
+  oldcastle: [[-9.5, -72, 'w-guard'], [9, -76.5, 'w-guard'], [0.8, -70, 'w-archer']], darktemple: [[-6, -98, 'w-warlock'], [6.5, -99.5, 'w-warlock']] };
+// Boss Rồng: mỗi đòn tối đa 20% máu (cần ít nhất 5 câu đúng), dưới 50% máu thì nổi giận (đòn mạnh hơn), hồi sinh sau 3 phút
+const DRAGON = 'boss-dragon', DRAGON_CAP = 0.2, BOSS_RESPAWN = 180000;
 const MOB_CLS = [...new Set(Object.values(MOB3D).map((d) => d.cls).filter(Boolean))];
 
 let active = null;
@@ -294,7 +306,7 @@ async function mountInner(el, host) {
   const proxyMat = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
   function makeMobView(id) {
     const d = MOB3D[id] || MOB3D.slime;
-    const v = d.cr ? makeCreature(d.cr, { height: d.h }) : makeActor(d.cls, { height: d.h, keep: [], tint: d.tint, ghost: d.ghost, glow: d.glow });
+    const v = d.build === 'dragon' ? makeDragon({ height: d.h }) : d.cr ? makeCreature(d.cr, { height: d.h }) : makeActor(d.cls, { height: d.h, keep: [], tint: d.tint, ghost: d.ghost, glow: d.glow });
     if (!d.cr) v.setGear({ r: d.r || null, l: d.l || null });
     v.def = d; v.an = d.an || {};
     v.act = (name, o) => v.play(v.an[name] || name, o);
@@ -317,17 +329,19 @@ async function mountInner(el, host) {
     Object.assign(m, rollMob(m.spec));
     m.big = m.base * (m.elite ? 1.22 : 1);
     m.view.obj.scale.setScalar(m.big);
-    m.sp.mesh.scale.set(m.big, (m.view.def.h + 0.3) * m.big, m.big);
+    m.sp.mesh.scale.set(m.big * (m.view.def.w || 1), (m.view.def.h + 0.3) * m.big, m.big * (m.view.def.w || 1));
     m.tagH = (m.view.top || m.view.def.h) * m.big + (m.view.def.float || 0);
     m.tag.classList.toggle('elite', !!m.elite); m.tag.classList.toggle('boss', !!m.spec.boss);
     m.tag.innerHTML = `<b>${m.elite ? '★ ' : ''}${esc(m.spec.name)}</b> · Lv ${m.lv}${m.elite ? ' · Tinh anh' : m.spec.boss ? ' · Boss' : ''}<span class="hpm"><i></i></span>`;
   }
   const zoneMobs = (zid) => (RPG_ZONES[zid]?.mobs || []).map((m) => m.id);
-  for (const zid of ['meadow', 'mistforest']) {
-    const ids = zoneMobs(zid);
+  for (const zid of ['meadow', 'mistforest', 'oldcastle', 'darktemple']) {
+    const ids = zoneMobs(zid).filter((id) => id !== DRAGON);
     PLACES[zid].forEach(([x, z], i) => ids.length && mkMob(ids[i % ids.length], x, z, zid));
     for (const [x, z, id] of EXTRA_SPOTS[zid] || []) mkMob(id, x, z, zid);
   }
+  mkMob(DRAGON, PLACES.boss[0], PLACES.boss[1], 'darktemple');
+  for (const m of mobs) if (m.id === DRAGON) { m.roam = 1.2; m.yaw = 0; }
   const npcData = Object.fromEntries((RPG_ZONES.village?.npcs || []).map((n) => [n.id, n]));
   const npcs = PLACES.npcs.map((p) => {
     const d = npcData[p.id] || { id: p.id, name: p.id, role: 'quest' };
@@ -407,7 +421,21 @@ async function mountInner(el, host) {
     $('#wGold').textContent = (wall.gold || 0).toLocaleString('vi-VN');
     $('#wOrbs').textContent = rpg.orbs || 0;
     const n = today();
-    $('#wTrack').innerHTML = `<span title="Trận có thưởng hôm nay">⚔️ <b>${Math.min(n, RPG_DAILY_FULL_BATTLES)}/${RPG_DAILY_FULL_BATTLES}</b></span><span title="Thẻ cần ôn">🗂️ <b>${dueN}</b></span><span title="Linh thú">🐾 <b>${Object.keys(rpg.pets || {}).length}/10</b></span>`;
+    $('#wTrack').innerHTML = `<span title="Trận có thưởng hôm nay">⚔️ <b>${Math.min(n, RPG_DAILY_FULL_BATTLES)}/${RPG_DAILY_FULL_BATTLES}</b></span><span title="Thẻ cần ôn">🗂️ <b>${dueN}</b></span><span title="Linh thú">🐾 <b>${Object.keys(rpg.pets || {}).length}/10</b></span>${storyChip()}`;
+  }
+  // Cốt truyện: chương đang làm (Trưởng làng giao), hiện ở thanh theo dõi
+  function storyChip() {
+    const c = curChapter(rpg), st = storyOf(rpg);
+    if (!c) return '<span title="Cốt truyện">📜 <b>Xong</b></span>';
+    return `<span title="Chương ${st.ch + 1}: ${esc(c.title)} · ${esc(c.goal)}" class="${st.prog >= c.need ? 'rdy' : ''}">📜 <b>${Math.min(st.prog, c.need)}/${c.need}</b></span>`;
+  }
+  async function storyEvent(ev, data) {
+    let hit = false;
+    rpg = await saveRpg((r) => { hit = storyHit(r, ev, data); });
+    if (!hit) return;
+    const c = curChapter(rpg), st = storyOf(rpg);
+    feed(`<span class="s">[Cốt truyện]</span> ${c.em} ${esc(c.title)}: ${Math.min(st.prog, c.need)}/${c.need}${st.prog >= c.need ? ' · Về gặp Trưởng làng nhận thưởng!' : ''}`);
+    hud();
   }
   queueInfo().then((q) => { dueN = q.due.length + q.fresh.length; hud(); }).catch(() => {});
   hud();
@@ -422,13 +450,17 @@ async function mountInner(el, host) {
     mx.fillStyle = P.z < -41 ? '#3d6b40' : '#5d9a48'; mx.fillRect(0, 0, s, s);
     const X = (x) => cx + (x - P.x) * k, Z = (z) => cy + (z - P.z) * k;
     mx.fillStyle = '#4f8a43'; mx.fillRect(0, Z(-41) - 400, s, 400 + 0);
+    mx.fillStyle = '#a08a68'; mx.fillRect(0, Z(TEMPLE_Z), s, Z(CASTLE_Z) - Z(TEMPLE_Z));
+    mx.fillStyle = '#4d4459'; mx.fillRect(0, Z(TEMPLE_Z) - 400, s, 400);
+    mx.fillStyle = '#6b5f50'; mx.fillRect(0, Z(CASTLE_Z) - 2, s, 4); mx.fillRect(0, Z(TEMPLE_Z) - 2, s, 4);
+    mx.fillStyle = '#5d5268'; mx.beginPath(); mx.arc(X(ARENA.x), Z(ARENA.z), ARENA.r * k, 0, 7); mx.fill();
     mx.fillStyle = '#d9cfb8'; mx.fillRect(X(-9.5), Z(-9.5), 19 * k, 19 * k);
     mx.strokeStyle = '#d6c29a'; mx.lineWidth = 1.6 * k; mx.beginPath();
-    for (let z = -10; z > -62; z -= 2) { const x = pathX(z); z === -10 ? mx.moveTo(X(x), Z(z)) : mx.lineTo(X(x), Z(z)); }
+    for (let z = -10; z > -112; z -= 2) { const x = pathX(z); z === -10 ? mx.moveTo(X(x), Z(z)) : mx.lineTo(X(x), Z(z)); }
     mx.stroke();
     mx.fillStyle = '#5fb6d8'; mx.fillRect(0, Z(-42.8), s, 3.6 * k);
     for (const w of adv.water) mx.fillRect(X(w.x0), Z(w.z0), (w.x1 - w.x0) * k, (w.z1 - w.z0) * k);
-    if (adv.inCave) { mx.fillStyle = '#2a2622'; mx.fillRect(0, 0, s, s); mx.fillStyle = '#4a443d'; mx.beginPath(); mx.arc(X(0), Z(-130), 9 * k, 0, 7); mx.fill(); }
+    if (adv.inCave) { mx.fillStyle = '#2a2622'; mx.fillRect(0, 0, s, s); mx.fillStyle = '#4a443d'; mx.beginPath(); mx.arc(X(0), Z(-200), 9 * k, 0, 7); mx.fill(); }
     for (const d of adv.mapDots()) { mx.fillStyle = d.c; if (d.sq) mx.fillRect(X(d.x) - 3, Z(d.z) - 3, 6, 6); else { mx.beginPath(); mx.arc(X(d.x), Z(d.z), d.r || 2.5, 0, 7); mx.fill(); } }
     for (const n of npcs) { mx.fillStyle = '#fde047'; mx.beginPath(); mx.arc(X(n.x), Z(n.z), 3.2, 0, 7); mx.fill(); }
     for (const m of mobs) if (m.alive) { mx.fillStyle = m.spec.boss ? '#f97316' : '#ef4444'; mx.beginPath(); mx.arc(X(m.x), Z(m.z), m.spec.boss ? 4.4 : 3.2, 0, 7); mx.fill(); }
@@ -518,6 +550,7 @@ async function mountInner(el, host) {
     dim(color, k) { scene.fog.color.set(color); scene.background.set(color); scene.fog.near = 7; scene.fog.far = 30; hemi.intensity *= k; sun.intensity *= k * 0.6; },
     relight() { lightT = 0; },
     onGear: () => gearChanged(),
+    onChest: () => storyEvent('chest'),
   });
 
   // Câu hỏi theo dạng
@@ -818,7 +851,7 @@ async function mountInner(el, host) {
       const ult = b.sp >= SKILL_MAX;
       b.sp = ult ? 0 : b.sp + 1;
       // mỗi đòn tối đa 40% máu quái: luôn cần ít nhất 3 câu đúng để hạ một con
-      const dmg = Math.min(Math.ceil(b.maxHp * 0.4), Math.round((15 + tierIdx * 2 + T.atk + Math.min(b.combo, 5) * 3) * (crit ? 1.5 : 1) * (ult ? SKILL_MUL : 1)));
+      const dmg = Math.min(Math.ceil(b.maxHp * (s.id === DRAGON ? DRAGON_CAP : 0.4)), Math.round((15 + tierIdx * 2 + T.atk + Math.min(b.combo, 5) * 3) * (crit ? 1.5 : 1) * (ult ? SKILL_MUL : 1)));
       b.hp = Math.max(0, b.hp - dmg);
       P.lunge = 1; freeze = ult ? 0.12 : 0.07; shake(ult ? 0.6 : crit ? 0.45 : 0.25);
       const wpn = itemOf(rpg.gear, rpg.gear.eq.weapon), wb = BASES[wpn?.base];
@@ -829,11 +862,30 @@ async function mountInner(el, host) {
       if (b.hp > 0) later(() => m.view.act('hit', { once: true }), 180 + hitAt);
       sfx.hit(); sfx.ok();
       b.msg = `${ult ? `${SKILL_FX[uk].em} Tuyệt kỹ ${SKILL_FX[uk].name}! ` : crit ? '⚡ Chí mạng! ' : '✔ Chính xác! '}${shown} · ${SKILLS[sk].em} ${SKILLS[sk].name}`;
+      // Linh thú hỗ trợ: cứ 3 câu đúng liên tiếp thì Linh thú đánh thêm một đòn nhỏ (theo cấp Linh thú)
+      if (pet && b.hp > 0 && b.combo % 3 === 0) {
+        const plv = rpg.pets?.[pet.id]?.lv || 1, pd = Math.min(Math.ceil(b.maxHp * 0.12), 4 + plv * 2);
+        b.hp = Math.max(0, b.hp - pd);
+        later(() => {
+          fx.bolt(V3(pet.x, 0.8, pet.z), V3(m.x, m.tagH * 0.45, m.z), RPG_MOBS[pet.id]?.color || '#c9a8ff', { dur: 0.3, arc: 1.2, size: 0.55, onHit: () => fx.sparks(V3(m.x, m.tagH * 0.45, m.z), '#ffffff', 8, 4) });
+          later(() => dmgPop(`🐾${pd}`, m.x + 0.5, m.tagH + 0.6, m.z, 'pet'), 300);
+        }, hitAt + 250);
+        b.msg += ` · 🐾 ${esc(RPG_MOBS[pet.id]?.name || 'Linh thú')} đánh thêm ${pd}`;
+      }
+      // Rồng nổi giận khi còn dưới 50% máu: đòn phản công mạnh hơn 30%
+      if (s.id === DRAGON && !b.enraged && b.hp > 0 && b.hp <= b.maxHp * 0.5) {
+        b.enraged = true;
+        later(() => { m.view.act('taunt', { once: true }); shake(0.5); sfx.ult(); fx.ring(V3(m.x, 0, m.z), '#ff6a3d', { size: 8, dur: 0.8 }); skillBanner({ em: '🔥', name: 'Rồng nổi giận!', color: '#ff6a3d' }); }, hitAt + 500);
+        b.msg += ' · 🔥 Rồng nổi giận: trả lời sai sẽ đau hơn!';
+      }
       if (b.hp <= 0) { renderBattle(); later(() => finish(false), 450); return; }
       b.timer = later(nextTurn, q.kind === 'mcq' || q.kind === 'gap' ? 1600 : 1150);
     } else {
       b.combo = 0;
-      const hurt = Math.max(1, m.atk - GT().def);
+      const hurt = Math.max(1, Math.round(m.atk * (b.enraged ? 1.3 : 1)) - GT().def);
+      if (s.id === DRAGON) { // phun lửa từ miệng rồng
+        const mo = m.view.mouth?.(); if (mo) later(() => fx.bolt(mo.clone(), V3(P.x, HERO_H * 0.6, P.z), '#ff8a3d', { dur: 0.35, arc: 0.2, size: 1.1, onHit: () => { fx.sparks(V3(P.x, 1.2, P.z), '#ffb347', 18, 6); fx.ring(V3(P.x, 0, P.z), '#ff6a3d', { size: 3 }); } }), 350);
+      }
       P.hp = Math.max(0, P.hp - hurt);
       m.lunge = 1; P.flash = 1; shake(0.4); m.view.act('attack', { once: true, speed: 1.2 });
       later(() => heroAct('Hit_A', 1.1), 140);
@@ -870,7 +922,7 @@ async function mountInner(el, host) {
   async function finish(caught) {
     const b = battle; if (!b || b.done) return;
     const s = b.spec, m = b.m;
-    m.alive = false; m.respawnAt = performance.now() + 20000; m.hideAt = performance.now() + 1700;
+    m.alive = false; m.respawnAt = performance.now() + (s.id === DRAGON ? BOSS_RESPAWN : 20000); m.hideAt = performance.now() + 1700;
     m.view.act('die', { once: true, hold: true });
     for (let i = 0; i < 5; i++) puff(m.x + (Math.random() - 0.5), m.z + (Math.random() - 0.5), 1.2);
     fx.ring(V3(m.x, 0, m.z), caught ? '#c9a8ff' : '#ffe08a', { size: 5, dur: 0.7 }); fx.rise(V3(m.x, 0.3, m.z), caught ? '#c9a8ff' : '#ffe9a8', 16, 0.8);
@@ -883,12 +935,13 @@ async function mountInner(el, host) {
     const gold = Math.round(s.gold * (caught ? 1.15 : 1) * dim * (m.goldMul || 1));
     const drop = rollDrops(s, m, dim);
     let gotItem = null, bagFull = false;
-    let evolved = '';
+    let evolved = '', dragonBonus = false;
     rpg = await saveRpg((r) => {
       r.battlesToday = { date: d, count: prev + 1 };
       const g = ensureGear(r); g.stones = (g.stones || 0) + drop.stones;
       if (drop.item) { if (g.items.length < BAG_MAX) gotItem = newItem(g, drop.item.base, drop.item.rar, 0); else { bagFull = true; g.stones += 2; } }
       r.defeated[s.id] = (r.defeated[s.id] || 0) + 1;
+      if (s.id === DRAGON && dim && r.dragonDay !== d) { r.dragonDay = d; r.orbs = (r.orbs || 0) + 2; g.stones += 3; dragonBonus = true; }
       r.zoneKills[m.zoneId] = (r.zoneKills[m.zoneId] || 0) + 1;
       if (caught) {
         const p = r.pets[s.id]; const lv = p ? p.lv + 1 : 1;
@@ -925,9 +978,13 @@ async function mountInner(el, host) {
     if (gotItem) b.msg += ` · 🎁 <b style="color:${RARITY[gotItem.rar].color}">${esc(itemName(gotItem))} (${RARITY[gotItem.rar].name})</b>`;
     if (bagFull) b.msg += ' · Túi đầy, món rơi được đổi thành 2 💠';
     if (evolved) b.msg += ` · ✨ Linh thú tiến hoá thành ${esc(evolved)}!`;
+    if (dragonBonus) b.msg += ' · 🐉 Thưởng hạ Rồng hôm nay: +2 🔮 +3 💠';
+    if (s.id === DRAGON) host.celebrate({ em: '🐉', title: caught ? 'THU PHỤC RỒNG CỔ ĐẠI!' : 'HẠ RỒNG CỔ ĐẠI!', head: s.name, sub: 'Rồng sẽ quay lại đấu trường sau 3 phút.' });
     feed(`<span class="s">[Trận]</span> Hạ ${esc(s.name)} · ${b.msg}`);
     if (evolved) host.celebrate({ em: '✨', title: 'TIẾN HOÁ LINH THÚ!', head: evolved, sub: 'Linh thú đồng hành đã đổi hình dáng mới!' });
     if (caught) makePet();
+    await storyEvent('kill', { zone: m.zoneId, mob: s.id });
+    if (caught) await storyEvent('catch');
     hud();
     renderBattle();
   }
@@ -967,6 +1024,7 @@ async function mountInner(el, host) {
       wall = await host.getWallet(); hud(); sfx.win();
       n.act.play('Cheer', { once: true, then: () => n.act.play(n.idle[0], { speed: n.idle[1] }) });
       $('#tMsg').innerHTML = `✔ ${how}. +5 🪙 · +1 EXP 🎧 Nghe`;
+      storyEvent('talk');
       feed(`<span class="s">[Làng]</span> ${esc(d.name)}: “${esc(d.en)}” · +5 🪙`);
     };
     sheet.querySelectorAll('[data-t]').forEach((btn) => { btn.onclick = () => {
@@ -983,6 +1041,25 @@ async function mountInner(el, host) {
         if (hit >= 0.7) win('Nói rõ ràng'); else { $('#tMsg').innerHTML = `Máy nghe được: “${esc(r.alts?.[0] || '')}”. Thử lại chậm hơn nhé.`; btn.disabled = false; btn.textContent = '🎙️ Thử lại'; }
       } catch { btn.disabled = false; btn.textContent = '🎙️ Thử lại'; }
     });
+  }
+  // Nhận thưởng chương: chỉ khi tiến độ đã đủ (người học đã làm xong việc của chương)
+  async function claimStory(n) {
+    const c = curChapter(rpg), st = storyOf(rpg);
+    if (!c || st.prog < c.need) return;
+    const w = c.reward;
+    rpg = await saveRpg((r) => {
+      const s2 = storyOf(r); if (STORY[s2.ch]?.id !== c.id || s2.prog < c.need) return;
+      r.story = { ch: s2.ch + 1, prog: 0, done: [...s2.done, c.id] };
+      if (w.orbs) r.orbs = (r.orbs || 0) + w.orbs;
+      if (w.stones) ensureGear(r).stones += w.stones;
+    });
+    if (w.gold) await host.rewardBattle({ sk: 'voc', exp: 0, gold: w.gold, logKind: null });
+    wall = await host.getWallet(); sfx.win(); hud();
+    n.act.play('Cheer', { once: true, then: () => n.act.play(n.idle[0], { speed: n.idle[1] }) });
+    feed(`<span class="s">[Cốt truyện]</span> Xong ${c.em} ${esc(c.title)} · ${rewardText(w)}`);
+    const nx = curChapter(rpg);
+    if (!nx) host.celebrate({ em: '🐉', title: 'HOÀN THÀNH CỐT TRUYỆN!', head: 'Người Giữ Lời', sub: 'Bạn đã đi hết 9 chương của Thế giới 3D.' });
+    openNpc(n);
   }
   async function openNpc(n) {
     auto = null;
@@ -1016,12 +1093,21 @@ async function mountInner(el, host) {
     } else {
       const q = await queueInfo().catch(() => ({ due: [], fresh: [] }));
       dueN = q.due.length + q.fresh.length;
-      openSheet(`${say}<div class="w3d-list">
+      const c = curChapter(rpg), st = storyOf(rpg), ready = c && st.prog >= c.need;
+      const story = c ? `<div class="w3d-story ${ready ? 'rdy' : ''}"><div class="k">📜 Chương ${st.ch + 1}/${STORY.length} · ${c.em} <b>${esc(c.title)}</b></div>
+          <div class="en">${esc(c.en)} <button class="say" data-say="${esc(c.en)}">🔊</button></div><div class="vi">${esc(c.vi)}</div>
+          <div class="g">🎯 ${esc(c.goal)} · <b>${Math.min(st.prog, c.need)}/${c.need}</b><span class="w3d-hpbar xp"><i style="width:${Math.min(100, (st.prog / c.need) * 100)}%"></i></span></div>
+          <div class="g">🎁 ${rewardText(c.reward)}</div>
+          ${ready ? '<button class="w3d-btn pri" id="dStory">🎁 Báo cáo và nhận thưởng</button>' : ''}</div>`
+        : `<div class="w3d-story rdy"><div class="k">📜 Đã xong cả ${STORY.length} chương</div><div class="vi">Cháu đã làm dịu Rồng Cổ Đại. Cả làng gọi cháu là <b>Người Giữ Lời</b>.</div></div>`;
+      openSheet(`${say}${story}<div class="w3d-list">
           <div class="w3d-item"><span>🗂️</span><span class="g"><b>Ôn ${dueN} thẻ hôm nay</b><small>${q.due.length} thẻ đến hạn · ${q.fresh.length} thẻ mới. Đánh quái cũng ôn các thẻ này.</small></span></div>
-          <div class="w3d-item"><span>⚔️</span><span class="g"><b>Trận có thưởng ${Math.min(today(), RPG_DAILY_FULL_BATTLES)}/${RPG_DAILY_FULL_BATTLES}</b><small>Đồng Cỏ có quái A1–A2, qua cầu đỏ là Rừng Trúc Sương B1–B2.</small></span></div>
+          <div class="w3d-item"><span>⚔️</span><span class="g"><b>Trận có thưởng ${Math.min(today(), RPG_DAILY_FULL_BATTLES)}/${RPG_DAILY_FULL_BATTLES}</b><small>Đồng Cỏ A1–A2 · qua cầu là Rừng Trúc Sương B1–B2 · qua tường thành là Thành Cổ B2–C1 · cổng đá phía bắc là Đền Bóng Tối C1–C2, nơi Rồng Cổ Đại ngủ.</small></span></div>
         </div>
         <div class="w3d-row"><button class="w3d-btn" id="dClose">Khám phá tiếp</button>${dueN ? '<button class="w3d-btn pri" id="dReview">🗂️ Đi ôn thẻ</button>' : ''}</div>`);
       $('#dReview')?.addEventListener('click', () => host.goTab('review'));
+      $('#dStory')?.addEventListener('click', () => claimStory(n));
+      if (c) { speak(c.en); hud(); $('#dClose')?.addEventListener('click', closeSheet); return; }
       hud();
     }
     $('#dClose')?.addEventListener('click', closeSheet);
@@ -1084,7 +1170,7 @@ async function mountInner(el, host) {
         rpg = await saveRpg((r2) => { const g2 = ensureGear(r2); g2.stones -= c.stones; if (ok) itemOf(g2, uid).plus += 1; });
         wall = await host.getWallet(); gearChanged();
         const now = itemOf(rpg.gear, uid);
-        if (ok) { sfx.win(); shake(0.25); heroAct('Cheer', 1.2); }
+        if (ok) { sfx.win(); shake(0.25); heroAct('Cheer', 1.2); storyEvent('forge'); }
         else sfx.bad();
         openSheet(`<div class="w3d-res"><span class="w3d-big" style="background:${RARITY[now.rar].bg};color:${RARITY[now.rar].color}">${BASES[now.base].em}</span><div><div class="t">${ok ? `✨ Thành công! ${esc(itemName(now))}` : '💨 Rèn thất bại'}</div><div class="m">${ok ? statLine(now) : `Đồ vẫn giữ +${now.plus}. Đã dùng ${c.gold} 🪙 và ${c.stones} 💠.`}</div></div></div>
           <div class="w3d-row"><button class="w3d-btn" id="uBack">Xong</button>${now.plus < MAX_PLUS ? '<button class="w3d-btn pri" id="uRe">Rèn tiếp</button>' : ''}</div>`);
@@ -1176,9 +1262,14 @@ async function mountInner(el, host) {
     hemi.intensity = a.hi + (b.hi - a.hi) * t;
     sun.color.copy(L('dir')); sun.intensity = a.di + (b.di - a.di) * t;
     const fog = L('fog').clone().lerp(cB.set('#c5d1c9'), fz * 0.38);
+    // Thành Cổ: hoàng hôn cam; Đền Bóng Tối: tím sẫm, tối hơn, đèn lửa luôn sáng
+    const cz = Math.min(1, Math.max(0, (CASTLE_Z + 2 - P.z) / 6)), tz = Math.min(1, Math.max(0, (TEMPLE_Z + 2 - P.z) / 6));
+    fog.lerp(cB.set('#e8bf98'), cz * 0.5 * (1 - tz)).lerp(cB.set('#3f3650'), tz * 0.78);
+    sun.color.lerp(cB.set('#ffb27a'), cz * 0.55 * (1 - tz)).lerp(cB.set('#b79cff'), tz * 0.6);
+    hemi.intensity *= 1 - tz * 0.32; sun.intensity *= 1 - tz * 0.25;
     scene.fog.color.copy(fog); scene.background.copy(fog);
     scene.fog.near = 30 - fz * 6; scene.fog.far = 62 - fz * 12;
-    return a.n + (b.n - a.n) * t;
+    return Math.max(a.n + (b.n - a.n) * t, tz * 0.85, cz * 0.35);
   }
   let night = lighting(0), lightT = 0;
 
@@ -1231,7 +1322,7 @@ async function mountInner(el, host) {
       if (battle?.m === m) { m.dir = P.x < m.x ? -1 : 1; }
       else {
         m.wait -= dt;
-        if (m.wait <= 0) { m.wait = 2 + Math.random() * 3; const a = Math.random() * Math.PI * 2, r = Math.random() * 2.6; m.tx = m.home.x + Math.cos(a) * r; m.tz = m.home.z + Math.sin(a) * r; }
+        if (m.wait <= 0) { m.wait = 2 + Math.random() * 3; const a = Math.random() * Math.PI * 2, r = Math.random() * (m.roam || 2.6); m.tx = m.home.x + Math.cos(a) * r; m.tz = m.home.z + Math.sin(a) * r; }
         const dx = m.tx - m.x, dz = m.tz - m.z, d = Math.hypot(dx, dz);
         if (d > 0.05 && !m.view.busy()) { const s = Math.min(d, 1.1 * dt); m.x += (dx / d) * s; m.z += (dz / d) * s; m.moving = true; m.mvx = dx; m.mvz = dz; if (Math.abs(dx) > 0.05) m.dir = dx < 0 ? -1 : 1; }
       }
@@ -1451,8 +1542,9 @@ async function mountInner(el, host) {
   root.__info = () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, fps: Math.round(1000 / frameAvg), pr, P: { x: +P.x.toFixed(1), z: +P.z.toFixed(1) } });
   root.__tp = (x, z) => { P.x = x; P.z = z; }; // gỡ lỗi: dịch chuyển nhanh
   root.__hero = () => hero; // gỡ lỗi
-  root.__mobs = () => mobs.map((m) => ({ x: +m.x.toFixed(1), z: +m.z.toFixed(1), alive: m.alive, lv: m.spec.lv })); // gỡ lỗi
-  root.__dbg = { col: () => adv.colliders() || world.colliders, S, goTo: (e) => { auto = { kind: 'adv', ent: e }; }, hp: () => [P.hp, P.maxHp], adv, fx, hitFx, fight: (i) => startBattle(mobs[i]), battle: () => battle, answer }; // gỡ lỗi: thử hiệu ứng đòn đánh
+  root.__mobs = () => mobs.map((m) => ({ id: m.id, zone: m.zoneId, x: +m.x.toFixed(1), z: +m.z.toFixed(1), alive: m.alive, lv: m.spec.lv })); // gỡ lỗi
+  root.__dbg = { col: () => adv.colliders() || world.colliders, S, goTo: (e) => { auto = { kind: 'adv', ent: e }; }, hp: () => [P.hp, P.maxHp], adv, fx, hitFx, fight: (i) => startBattle(mobs[i]), battle: () => battle, answer,
+    rpg: () => rpg, setRpg: async (fn) => { rpg = await saveRpg(fn); hud(); makePet(); }, openNpc: (id) => openNpc(npcs.find((n) => n.id === id)) }; // gỡ lỗi: thử hiệu ứng đòn đánh
   drawSprites(performance.now() / 1000);
   $('.w3d-load').classList.add('done');
   setTimeout(() => $('.w3d-load')?.remove(), 500);

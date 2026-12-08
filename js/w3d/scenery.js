@@ -6,9 +6,12 @@ import { advBlocked } from './advmap.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-export const BOUNDS = { minX: -17, maxX: 17, minZ: -61, maxZ: 11.5 };
+export const BOUNDS = { minX: -17, maxX: 17, minZ: -117, maxZ: 11.5 };
 export const SPAWN = { x: 0, z: 3 };
 const STREAM_Z = -41;
+// v1.37 (Chặng 2): tường Thành Cổ ở z −62, cổng Đền Bóng Tối ở z −89, đấu trường Rồng ở giữa đền
+export const CASTLE_Z = -62, TEMPLE_Z = -89;
+export const ARENA = { x: 0, z: -105, r: 7.5 };
 
 // Đường đất từ cổng làng đi lên phía bắc, uốn nhẹ
 export const pathX = (z) => (z < -12 ? 2.2 * Math.sin((z + 12) * 0.12) : 0);
@@ -22,11 +25,13 @@ export const mute = (c) => { c.getHSL(HSL); return c.setHSL(HSL.h, HSL.s * 0.9, 
 const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const noise = (x, z) => Math.sin(x * 0.35 + 1.3) * Math.cos(z * 0.27) * 0.5 + Math.sin(x * 0.9 + z * 0.6) * 0.25 + Math.sin(z * 1.7 - x * 0.4) * 0.12;
 
-// Vùng: làng / đồng cỏ / rừng sương
+// Vùng: làng / đồng cỏ / rừng sương / thành cổ / đền bóng tối
 export function zoneAt(z) {
   if (z > -12) return { id: 'village', name: 'Làng Khởi Nguyên', lv: 'Khu an toàn' };
   if (z > STREAM_Z) return { id: 'meadow', name: 'Đồng Cỏ', lv: 'A1–A2' };
-  return { id: 'mistforest', name: 'Rừng Trúc Sương', lv: 'B1–B2' };
+  if (z > CASTLE_Z) return { id: 'mistforest', name: 'Rừng Trúc Sương', lv: 'B1–B2' };
+  if (z > TEMPLE_Z) return { id: 'oldcastle', name: 'Thành Cổ', lv: 'B2–C1' };
+  return { id: 'darktemple', name: 'Đền Bóng Tối', lv: 'C1–C2' };
 }
 
 // Độ cao đi lại được (chỉ cây cầu cong là khác 0)
@@ -39,7 +44,7 @@ export function heightAt(x, z) {
 
 function groundH(x, z) {
   const ex = Math.max(0, Math.abs(x) - 17.5);
-  const ez = Math.max(0, -61.5 - z) + Math.max(0, z - 12);
+  const ez = Math.max(0, -117.5 - z) + Math.max(0, z - 12);
   let h = 0.18 * (ex * ex + ez * ez) + (ex + ez > 0 ? noise(x, z) * 0.6 : noise(x, z) * 0.06);
   if (Math.abs(z - STREAM_Z) < 1.9) h -= 0.45 * (1 - Math.abs(z - STREAM_Z) / 1.9);
   return h;
@@ -197,12 +202,14 @@ export async function buildWorld(scene, quality = 'high') {
   const hi = quality !== 'low';
 
   // ---------- Mặt đất ----------
-  const W = 64, D = 92;
-  const gg = new THREE.PlaneGeometry(W, D, 64, 92).rotateX(-Math.PI / 2).translate(0, 0, -25);
+  const W = 64, D = 148;
+  const gg = new THREE.PlaneGeometry(W, D, 64, 148).rotateX(-Math.PI / 2).translate(0, 0, -53);
   const pos = gg.attributes.position;
   const col = new Float32Array(pos.count * 3);
   const c = new THREE.Color(), cA = new THREE.Color('#86c25c'), cB = new THREE.Color('#6eae4c'), cF = new THREE.Color('#4c7f45'), cF2 = new THREE.Color('#3f6d3d');
   const cPath = new THREE.Color('#cdb88d'), cSand = new THREE.Color('#dccb9c'), cHill = new THREE.Color('#5e9a4a');
+  const cC1 = new THREE.Color('#a8926f'), cC2 = new THREE.Color('#94805f'), cT1 = new THREE.Color('#544a62'), cT2 = new THREE.Color('#463d53');
+  const cFlag = new THREE.Color('#8d8576'), cTFlag = new THREE.Color('#6c6278'), cArena = new THREE.Color('#5d5268');
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), z = pos.getZ(i);
     pos.setY(i, groundH(x, z));
@@ -210,10 +217,14 @@ export async function buildWorld(scene, quality = 'high') {
     c.copy(cA).lerp(cB, n);
     const f = sstep(-38, -46, z);
     c.lerp(n > 0.5 ? cF : cF2, f);
-    if (Math.abs(x) > 17.5 || z < -61.5 || z > 12) c.lerp(cHill, 0.5);
+    c.lerp(n > 0.5 ? cC1 : cC2, sstep(CASTLE_Z + 1.5, CASTLE_Z - 2, z)); // đất khô hoàng hôn
+    c.lerp(n > 0.5 ? cT1 : cT2, sstep(TEMPLE_Z + 1.5, TEMPLE_Z - 2, z));  // đá tím sẫm
+    if (Math.abs(x) > 17.5 || z < -117.5 || z > 12) c.lerp(z < CASTLE_Z ? (z < TEMPLE_Z ? cT2 : cC2) : cHill, 0.5);
     if (Math.abs(x) < 9.7 && z > -9.7 && z < 9.7) c.set('#6f6658');
     const dp = Math.abs(x - pathX(z));
-    if (z < -9 && dp < 1.5) c.lerp(cPath, sstep(1.5, 0.7, dp) * 0.92);
+    if (z < -9 && dp < 1.5) c.lerp(z < TEMPLE_Z ? cTFlag : z < CASTLE_Z ? cFlag : cPath, sstep(1.5, 0.7, dp) * 0.92);
+    const da = Math.hypot(x - ARENA.x, z - ARENA.z);
+    if (da < ARENA.r + 0.6) c.lerp(cArena, sstep(ARENA.r + 0.6, ARENA.r - 0.4, da) * (0.8 + ((Math.floor(da * 1.2) & 1) * 0.2)));
     const ds = Math.abs(z - STREAM_Z);
     if (ds < 2.6) c.lerp(cSand, sstep(2.6, 1.7, ds));
     mute(c);
@@ -318,21 +329,77 @@ export async function buildWorld(scene, quality = 'high') {
   put('ruin', -11.5, -46.5, 0.6, 3.0, 'box');
   put('stones', 8, -55.5, 0, 3.2, 0.8);
 
+  // ---------- Chặng 2 · Thành Cổ (z −62 → −89): tường thành có cổng, tháp canh, phế tích, cờ ----------
+  const cgx = pathX(CASTLE_Z);
+  st.add('wallGate', cgx, 0, CASTLE_Z, 0, 2.8);
+  for (const a of [-2.3, 2.3]) colliders.circles.push({ x: cgx + a, z: CASTLE_Z, r: 0.65 });
+  wallRun(-17.5, CASTLE_Z, cgx - 2.8, CASTLE_Z); wallRun(cgx + 2.8, CASTLE_Z, 17.5, CASTLE_Z);
+  put('tower', -15.2, CASTLE_Z - 1.8, 0, 3.4, 'box'); put('tower', 15.2, CASTLE_Z - 1.8, Math.PI, 3.4, 'box');
+  for (const a of [-3.6, 3.6]) put('flag', cgx + a, CASTLE_Z - 0.9, H, 6.5);
+  put('tower', -10.8, -76.5, 0.3, 3.9, 'box');
+  put('ruin', 10.6, -73.5, -0.4, 3.4, 'box');
+  put('ruin', -11.4, -85.2, 0.9, 3.1, 'box');
+  put('tower', 11.2, -84.8, -0.6, 3.2, 'box');
+  put('smith', 13.4, -78.6, -H, 2.8, 'box'); // xưởng rèn bỏ hoang trong thành
+  put('rack', 9.6, -79.8, 0.2, 4, 0.4);
+  for (const [x, z, r] of [[-6.5, -68.5, 0.3], [6.2, -82.5, -0.4], [-5.8, -80.6, 1.2]]) st.add('wall', x, 0, z, r, [1.6, 1.1, 1.3]);
+  for (const [x, z, r] of [[-6.5, -68.5, 0.3], [6.2, -82.5, -0.4], [-5.8, -80.6, 1.2]]) colliders.circles.push({ x, z, r: 1.3 });
+  put('barrel', -8.2, -70.2, 0, 4.4, 0.45); put('crate', 7.9, -70.8, 0.5, 4, 0.5); put('crateL', -4.6, -86.4, 0.2, 3.8, 0.5);
+  put('stones', 4.6, -75.5, 0.7, 3.4, 0.8); put('stones', -14.6, -70.5, 0.2, 3, 0.8);
+  for (const [x, z] of [[-3.2, -66.5], [3.8, -66.5], [-3.1, -78], [3.9, -78]]) put('flag', pathX(z) + x, z, H, 5.2);
+
+  // ---------- Chặng 2 · Đền Bóng Tối (z −89 → −117): cổng đá, hàng cột, lư lửa, đấu trường Rồng ----------
+  const dark = new Builder();
+  const tgx = pathX(TEMPLE_Z);
+  const STONE = '#5f566b', STONE2 = '#4e4659', RED = '#7e3346';
+  // cổng đền: hai cột đá + hai xà ngang (kiểu cổng đền phương Đông, tự dựng)
+  for (const a of [-2.6, 2.6]) { dark.add(CYL6, STONE, tgx + a, 2.4, TEMPLE_Z, 0, 0, 0, 0.42, 4.8, 0.42); dark.add(BOX, STONE2, tgx + a, 0.25, TEMPLE_Z, 0, 0, 0, 1.2, 0.5, 1.2); colliders.circles.push({ x: tgx + a, z: TEMPLE_Z, r: 0.6 }); }
+  dark.add(BOX, RED, tgx, 4.95, TEMPLE_Z, 0, 0, 0, 7.4, 0.42, 0.7); dark.add(BOX, STONE, tgx, 4.25, TEMPLE_Z, 0, 0, 0, 6.2, 0.26, 0.42);
+  wallRun(-17.5, TEMPLE_Z, tgx - 3.4, TEMPLE_Z); wallRun(tgx + 3.4, TEMPLE_Z, 17.5, TEMPLE_Z);
+  const braziers = [];
+  const brazier = (x, z) => { dark.add(CYL6, STONE2, x, 0.45, z, 0, 0, 0, 0.36, 0.9, 0.36); dark.add(CYL6, '#3b3445', x, 1.0, z, 0, 0, 0, 0.55, 0.22, 0.55); braziers.push([x, 1.35, z]); colliders.circles.push({ x, z, r: 0.55 }); };
+  // hàng cột dọc lối vào
+  for (let z = TEMPLE_Z - 3.5; z > ARENA.z + ARENA.r + 1.5; z -= 3.6) for (const sd of [-1, 1]) {
+    const x = pathX(z) + sd * 3.1;
+    dark.add(CYL6, STONE, x, 1.6, z, 0, 0, 0, 0.32, 3.2, 0.32); dark.add(BOX, STONE2, x, 3.25, z, 0, 0, 0, 0.8, 0.22, 0.8);
+    colliders.circles.push({ x, z, r: 0.45 });
+  }
+  brazier(tgx - 4.2, TEMPLE_Z - 1.4); brazier(tgx + 4.2, TEMPLE_Z - 1.4);
+  // đấu trường: vòng cột gãy + lư lửa, chừa lối vào phía nam
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2 + Math.PI / 12; if (Math.abs(Math.sin(a) - 1) < 0.05) continue;
+    const x = ARENA.x + Math.cos(a) * (ARENA.r + 0.9), z = ARENA.z + Math.sin(a) * (ARENA.r + 0.9);
+    if (z > ARENA.z + ARENA.r * 0.8 && Math.abs(x - ARENA.x) < 3) continue; // lối vào
+    const h = i % 3 === 1 ? 1.6 : 3.4;
+    dark.add(CYL6, i % 2 ? STONE : STONE2, x, h / 2, z, a, 0, 0, 0.42, h, 0.42);
+    colliders.circles.push({ x, z, r: 0.55 });
+  }
+  for (const a of [0.6, 2.55, 3.75, 5.65]) brazier(ARENA.x + Math.cos(a) * (ARENA.r - 0.6), ARENA.z + Math.sin(a) * (ARENA.r - 0.6));
+  // bệ thờ sau đấu trường
+  dark.add(BOX, STONE2, 0, 0.35, -114.2, 0, 0, 0, 7, 0.7, 3); dark.add(BOX, STONE, 0, 0.95, -114.6, 0, 0, 0, 5, 0.5, 2.2);
+  dark.add(BOX, RED, 0, 2.2, -115.2, 0, 0, 0, 3.4, 2.0, 0.5);
+  box(-3.6, -115.8, 3.6, -112.6);
+  // tượng đá hai bên
+  for (const sd of [-1, 1]) { dark.add(BOX, STONE2, sd * 12.5, 0.4, -97, 0, 0, 0, 1.6, 0.8, 1.6); dark.add(CYL6, STONE, sd * 12.5, 2.0, -97, 0, 0, 0, 0.55, 2.6, 0.55); dark.add(BOX, RED, sd * 12.5, 3.55, -97, 0.6, 0, 0, 0.9, 0.9, 0.9); colliders.circles.push({ x: sd * 12.5, z: -97, r: 1.1 }); }
+  scene.add(dark.mesh());
+
   // Đá rải rác
-  for (let i = 0; i < 46; i++) {
-    const z = -60 + R() * 70, x = (R() * 2 - 1) * 17;
+  for (let i = 0; i < 80; i++) {
+    const z = -115 + R() * 125, x = (R() * 2 - 1) * 17;
     if (Math.abs(x - pathX(z)) < 2.2 || (Math.abs(x) < 10.5 && z > -11) || Math.abs(z - STREAM_Z) < 2.5) continue;
+    if (Math.abs(z - CASTLE_Z) < 2 || Math.abs(z - TEMPLE_Z) < 2 || Math.hypot(x - ARENA.x, z - ARENA.z) < ARENA.r + 2.5 || z < -111) continue;
+    if (z < TEMPLE_Z && Math.abs(x - pathX(z)) < 4.4) continue;
     const s = 3 + R() * 4;
     st.add(pick(ROCKS), x, 0, z, R() * 6, s);
     if (s > 5) colliders.circles.push({ x, z, r: 0.08 * s });
   }
 
   // Viền đồi núi ngoài biên (tạo khung cảnh, không đi tới được)
-  for (let z = -70; z < 22; z += 8.5) for (const side of [-1, 1]) {
+  for (let z = -128; z < 22; z += 8.5) for (const side of [-1, 1]) {
     const x = side * (23 + R() * 3);
     st.add(z < -42 ? pick(['mtnA', 'mtnB', 'mtnC']) : pick(['hillsA', 'hillsB', 'hillsC', 'mtnC']), x, -0.3, z + R() * 2, R() * 6, 4.2 + R() * 1.6);
   }
-  for (let x = -24; x <= 24; x += 9) { st.add(pick(['mtnA', 'mtnB']), x + R() * 2, -0.3, -71 - R() * 3, R() * 6, 4.6 + R() * 1.4); st.add(pick(['hillsA', 'hillsB', 'hillsC']), x + R() * 2, -0.3, 19 + R() * 2, R() * 6, 4 + R()); }
+  for (let x = -24; x <= 24; x += 9) { st.add(pick(['mtnA', 'mtnB']), x + R() * 2, -0.3, -127 - R() * 3, R() * 6, 4.6 + R() * 1.4); st.add(pick(['hillsA', 'hillsB', 'hillsC']), x + R() * 2, -0.3, 19 + R() * 2, R() * 6, 4 + R()); }
 
   scene.add(st.mesh());
 
@@ -345,6 +412,7 @@ export async function buildWorld(scene, quality = 'high') {
     if (Math.abs(x - pathX(z)) < 1.9 + r * 0.5 && z < -9) return false;
     if (Math.abs(x) < 10.8 && z > -11 && z < 10.8) return false;
     if (Math.abs(z - STREAM_Z) < 2.4) return false;
+    if (Math.abs(z - CASTLE_Z) < 2.4 || Math.abs(z - TEMPLE_Z) < 2.4) return false;
     if (Math.hypot(x - pond.x, z - pond.z) < pond.r + 1) return false;
     if (advBlocked(x, z, r)) return false; // kênh, hòm, nguyên liệu (Phiêu lưu)
     for (const bx of colliders.boxes) if (x > bx.minX - r && x < bx.maxX + r && z > bx.minZ - r && z < bx.maxZ + r) return false;
@@ -371,6 +439,17 @@ export async function buildWorld(scene, quality = 'high') {
     const z = -44 - R() * 18, x = (R() * 2 - 1) * 18.5;
     if (!clear(x, z, 1.6) || (Math.abs(x - pathX(z)) < 6 && R() < 0.8)) continue;
     tree(x, z, Math.abs(x) > 13 && R() < 0.5 ? pick(['tAm', 'tAs']) : pick(['treeA', 'treeA', 'treeB', 'stump']));
+  }
+  // Thành Cổ: cây thưa, gốc cụt; Đền Bóng Tối: vài cây khô ở rìa
+  for (let i = 0; i < 70; i++) {
+    const z = CASTLE_Z - 2.5 - R() * 24, x = (R() * 2 - 1) * 18;
+    if (!clear(x, z, 1.6) || Math.abs(x) < 9 || R() < 0.35) continue;
+    tree(x, z, pick(['stump', 'tAs', 'treeB', 'stump']));
+  }
+  for (let i = 0; i < 50; i++) {
+    const z = TEMPLE_Z - 2.5 - R() * 22, x = (R() * 2 - 1) * 18;
+    if (!clear(x, z, 1.6) || Math.abs(x) < 13 || Math.hypot(x - ARENA.x, z - ARENA.z) < ARENA.r + 3) continue;
+    tree(x, z, pick(['stump', 'stump', 'tAs']));
   }
   // Cỏ và hoa (lá cỏ nhỏ dựng bằng code, chỉ là lớp phủ mặt đất)
   const grass = new Inst(new THREE.ConeGeometry(0.07, 0.42, 3).translate(0, 0.21, 0), swayMat(0.3, true), hi ? 1800 : 600);
@@ -414,6 +493,9 @@ export async function buildWorld(scene, quality = 'high') {
   [[-3.9, 2.6, -6.6], [-3.9, 2.6, -1.8], [4.6, 2.4, -6.8], [4.6, 2.4, -2.9], [-3.2, 2.9, gz + 0.5], [3.2, 2.9, gz + 0.5], [-4.9, 2.4, 6.4], [sx - 2.2, 2.3, sz + 1.9], [mx + 2.3, 1.95, mz + 1.6], [-9.5 + 2.2, 2.2, -55.5 + 2.2]].forEach(([x, y, z]) => hang(x, y, z));
   lampSpots.forEach(([x, z]) => { hang(x, 1.75, z); colliders.circles.push({ x, z, r: 0.25 }); });
   glowPts.push(sx + 0.9, 1.0, sz - 0.6); // lửa lò rèn
+  for (const [x, y, z] of braziers) glowPts.push(x, y, z, x, y + 0.35, z);
+  // đuốc trên tường Thành Cổ
+  for (const x of [-12, -6.5, 6.5, 12]) { lanterns.add(x, 2.35, CASTLE_Z + 0.75, 0.8, 1.1, 0.8, '#e0402e'); glowPts.push(x, 2.35, CASTLE_Z + 0.75); }
   // dây đèn lồng dọc lối đi
   for (let z = -14; z > -38; z -= 6) for (const s2 of [-1, 1]) { const x = pathX(z) + s2 * 2.0; lanterns.add(x, 1.5, z, 0.8, 1.1, 0.8, '#e0402e'); glowPts.push(x, 1.5, z); colliders.circles.push({ x, z, r: 0.2 }); }
   scene.add(lanterns.done());
@@ -449,6 +531,14 @@ export async function buildWorld(scene, quality = 'high') {
   { const mm = mist.done(); mm.userData.noCast = true; scene.add(mm); }
   const dummy = new THREE.Object3D();
 
+  // Tàn lửa tím bay lên ở Đền Bóng Tối
+  const NE = hi ? 90 : 30;
+  const ep = new Float32Array(NE * 3), ev = [];
+  for (let i = 0; i < NE; i++) { const b = braziers[i % braziers.length]; ev.push({ b, ph: R() * 6.28, sp: 0.5 + R() * 0.8, t: R() }); ep[i * 3] = b[0]; ep[i * 3 + 1] = b[1]; ep[i * 3 + 2] = b[2]; }
+  const emGeo = new THREE.BufferGeometry(); emGeo.setAttribute('position', new THREE.BufferAttribute(ep, 3));
+  const embers = new THREE.Points(emGeo, new THREE.PointsMaterial({ size: 0.32, map: glowTex(), color: '#c58cff', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.9 }));
+  embers.frustumCulled = false; embers.visible = false; scene.add(embers);
+
   return {
     colliders,
     lanterns: lanterns.mesh,
@@ -483,6 +573,12 @@ export async function buildWorld(scene, quality = 'high') {
         mist.mesh.setMatrixAt(i, dummy.matrix);
       }
       mist.mesh.instanceMatrix.needsUpdate = true;
+      embers.visible = hero.z < TEMPLE_Z + 14;
+      if (embers.visible) {
+        const e = emGeo.attributes.position;
+        for (let i = 0; i < NE; i++) { const v = ev[i]; v.t += dt * v.sp * 0.5; if (v.t > 1) v.t = 0; e.setXYZ(i, v.b[0] + Math.sin(t * 2 + v.ph) * 0.35 * v.t, v.b[1] + v.t * 2.4, v.b[2] + Math.cos(t * 1.7 + v.ph) * 0.35 * v.t); }
+        e.needsUpdate = true;
+      }
     },
   };
 }
@@ -513,4 +609,7 @@ export const PLACES = {
   ],
   meadow: [[-6, -19], [6.5, -23], [-8, -29], [7, -33], [-3.5, -36.5]],
   mistforest: [[-5.5, -47], [6, -49.5], [-3, -54], [7, -57.5], [1.5, -59.5]],
+  oldcastle: [[-5, -67], [6.5, -71.5], [-6.5, -75.5], [5.5, -79], [-3, -83.5], [7.5, -86]],
+  darktemple: [[-7.5, -93.5], [8, -95], [-9, -101], [9.5, -102.5]],
+  boss: [ARENA.x, ARENA.z - 1.5],
 };

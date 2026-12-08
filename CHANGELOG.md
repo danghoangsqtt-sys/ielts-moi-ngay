@@ -2,6 +2,17 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.37.0 · 2026-12-09
+- Thế giới 3D Chặng 2: Thành Cổ B2–C1 và Đền Bóng Tối C1–C2 phía bắc Rừng Trúc Sương, 3 loại quái mới, 3 hòm đồ mới.
+- Boss Rồng Cổ Đại ở đấu trường Đền Bóng Tối:
+  - Cần ít nhất 5 câu đúng để hạ (mỗi đòn tối đa 20% máu).
+  - Nổi giận khi còn dưới 50% máu và phun lửa khi phản đòn.
+  - Thắng lần đầu mỗi ngày thêm 🔮 và 💠.
+- Linh thú đi theo đánh thêm một đòn sau mỗi 3 câu đúng liên tiếp.
+- Cốt truyện 9 chương do Trưởng làng giao. Thưởng chương là vàng, Linh Cầu, đá; tiến độ chỉ tăng khi làm xong việc thật.
+- Giao diện: 4 nút kỹ năng cách đều, không đè nhau; ô nhập 16px để iPhone không tự phóng to.
+- Bỏ các tên mượn từ game khác trong dữ liệu cũ.
+
 ## 1.36.0 · 2026-12-09
 - Sửa BUG-4: Lật cặp không còn hạ bậc thẻ khi lật sai vị trí; mỗi thẻ chỉ bị ghi "yếu" và hạ bậc tối đa 1 lần/ngày; trả lời đúng giảm "yếu", lên bậc 3 thì xoá; thẻ chưa học không bị ghi.
 - Sửa BUG-6: thông báo nền đếm thẻ theo cùng công thức với app (thẻ đến hạn + thẻ mới còn lại trong ngày); mở IndexedDB không kèm số phiên bản.

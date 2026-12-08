@@ -73,7 +73,7 @@ try {
 
   // 2. BUG-6: sw.js mở DB không số phiên bản, có tính newPerDay
   const sw = await c.eval(`fetch('./sw.js').then((r) => r.text())`);
-  check(/indexedDB\.open\('ielts-app'\)/.test(sw) && /newToday/.test(sw) && /ielts-v48/.test(sw), 'BUG-6: sw.js không khoá phiên bản DB, đếm theo thẻ mới còn lại');
+  check(/indexedDB\.open\('ielts-app'\)/.test(sw) && /newToday/.test(sw) && /ielts-v\d+/.test(sw), 'BUG-6: sw.js không khoá phiên bản DB, đếm theo thẻ mới còn lại');
 
   // 3. ENH-10: Gói Đọc/Nghe thành đề, cấp 2–5, ≤ 5 câu chấm tự động; bài vừa luyện bị bỏ
   const pk = await c.eval(`import('./js/reading.js').then(async (r) => {

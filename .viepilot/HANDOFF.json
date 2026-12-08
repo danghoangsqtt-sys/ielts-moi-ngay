@@ -8,8 +8,8 @@
   ],
   "current_phase": "content-packs",
   "current_task": "done",
-  "status": "v1.36.0_awaiting_deploy_approval",
-  "next_action": "v1.36.0 (ielts-v48) trên feat/world3d: sửa BUG-4, BUG-6, ENH-10, ENH-11, cập nhật tài liệu (ENH-8, ENH-9). Chờ người học duyệt đẩy main. Main = v1.35.0 (ielts-v47).",
+  "status": "v1.37.0_awaiting_deploy_approval",
+  "next_action": "v1.37.0 (ielts-v49) trên feat/world3d: Thế giới 3D Chặng 2 (Thành Cổ, Đền Bóng Tối, boss Rồng, Linh thú đánh phụ, cốt truyện 9 chương), nút kỹ năng cách đều, ô nhập 16px. Chờ người học duyệt đẩy main. Main = v1.36.0 (ielts-v48).",
   "constraints": [
     "100% tài nguyên điện thoại (IndexedDB + Cache Storage), KHÔNG đám mây, KHÔNG backend, KHÔNG API",
     "Kết nối Claude chỉ qua trao đổi báo cáo & nhập JSON",

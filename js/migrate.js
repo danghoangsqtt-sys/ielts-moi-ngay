@@ -66,7 +66,7 @@ const MIGRATIONS = {
     if (wp === undefined) await setMeta('weekPlan', null);
   },
   5: async () => {
-    // Khởi tạo meta.rpg cho Thế giới Phiêu lưu 2D (Phase 7 · MapleStory × Ghost Online × Pokémon)
+    // Khởi tạo meta.rpg cho Thế giới Phiêu lưu 2D (Phase 7)
     const cur = await getMeta('rpg', null);
     if (!cur || typeof cur !== 'object') {
       await setMeta('rpg', {

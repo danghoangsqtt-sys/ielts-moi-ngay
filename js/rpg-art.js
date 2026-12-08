@@ -1,4 +1,4 @@
-// Bộ vẽ đồ hoạ 2D phong cách MapleStory × Ghost Online × Pokémon (HTML5 Canvas thuần, sắc nét retina, 0 KB ảnh thêm).
+// Bộ vẽ đồ hoạ 2D phong cách hoạt hình tự vẽ (HTML5 Canvas thuần, sắc nét retina, 0 KB ảnh thêm).
 
 const WEAPON_PALETTES = [
   { name: 'Thô sơ', blade: '#cbd5e1', edge: '#f8fafc', hilt: '#8d6e63', glow: null },
@@ -25,7 +25,7 @@ function drawShadow(ctx, x, y, rx, ry = 4, alpha = 0.28) {
   ctx.restore();
 }
 
-// ---- 1. NỀN PARALLAX ĐA LỚP KIỂU MAPLESTORY / GHOST ONLINE ----
+// ---- 1. NỀN PARALLAX ĐA LỚP ----
 export function drawBackdrop(ctx, zone, camX, CW, CH, t, particles) {
   // Bầu trời 3 dải mượt
   const sky = ctx.createLinearGradient(0, 0, 0, CH);
@@ -45,7 +45,7 @@ export function drawBackdrop(ctx, zone, camX, CW, CH, t, particles) {
       ctx.fillStyle = `rgba(255,250,220,${tw.toFixed(2)})`;
       ctx.fillRect(sx, sy, i % 3 === 0 ? 2 : 1.3, i % 3 === 0 ? 2 : 1.3);
     }
-    // Trăng lưỡi liềm phát sáng (Ghost Online)
+    // Trăng lưỡi liềm phát sáng
     const mx = CW - 66, my = 46;
     const mg = ctx.createRadialGradient(mx, my, 4, mx, my, 44);
     mg.addColorStop(0, zone.theme === 'temple' ? 'rgba(216,180,254,.55)' : 'rgba(254,243,199,.55)');
@@ -69,7 +69,7 @@ export function drawBackdrop(ctx, zone, camX, CW, CH, t, particles) {
     ctx.fillStyle = zone.theme === 'sunset' ? '#ffd180' : '#fffde7';
     ctx.beginPath(); ctx.arc(sx, sy, 14, 0, Math.PI * 2); ctx.fill();
 
-    // Mây bồng bềnh MapleStory
+    // Mây bồng bềnh
     for (let i = 0; i < 5; i++) {
       const cx = ((i * 118 - camX * 0.1 + t * 0.006) % (CW + 110)) - 55;
       const cy = 24 + (i % 3) * 18;
@@ -106,7 +106,7 @@ export function drawBackdrop(ctx, zone, camX, CW, CH, t, particles) {
     ctx.lineTo(CW, CH); ctx.closePath(); ctx.fill();
   }
 
-  // Lớp đồi trung (parallax 0.34) + bóng cây mờ kiểu MapleStory
+  // Lớp đồi trung (parallax 0.34) + bóng cây mờ
   ctx.fillStyle = zone.hill[1];
   ctx.beginPath(); ctx.moveTo(0, CH);
   for (let x = 0; x <= CW + 28; x += 28) {
@@ -133,7 +133,7 @@ export function drawBackdrop(ctx, zone, camX, CW, CH, t, particles) {
       ctx.fillStyle = 'rgba(139,92,246,.35)';
       ctx.fillRect(bx + 22, 146 + (i % 2) * 18, 6, 18);
     } else if (zone.theme === 'night') {
-      // Rừng thông sương mù Ghost Online
+      // Rừng thông sương mù
       ctx.fillStyle = 'rgba(26,38,60,.62)';
       ctx.beginPath();
       ctx.moveTo(bx + 24, 128 + (i % 2) * 14);
@@ -141,7 +141,7 @@ export function drawBackdrop(ctx, zone, camX, CW, CH, t, particles) {
       ctx.lineTo(bx + 44, 210);
       ctx.closePath(); ctx.fill();
     } else {
-      // Bụi cây tròn MapleStory
+      // Bụi cây tròn
       ctx.fillStyle = 'rgba(76,145,92,.36)';
       ctx.beginPath();
       ctx.arc(bx + 24, 188 + (i % 2) * 8, 22, 0, Math.PI * 2);
@@ -178,7 +178,7 @@ export function drawBackdrop(ctx, zone, camX, CW, CH, t, particles) {
         ctx.beginPath(); ctx.ellipse(0, 0, 3.5, 1.8, 0, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       } else {
-        // Cánh hoa hồng / trắng bay nhẹ kiểu Henesys
+        // Cánh hoa hồng / trắng bay nhẹ
         ctx.save(); ctx.translate(px, py); ctx.rotate(t * 0.0018 + p.ph);
         ctx.fillStyle = p.ph > 3 ? 'rgba(255,192,203,.85)' : 'rgba(255,255,255,.8)';
         ctx.beginPath(); ctx.ellipse(0, 0, 3, 1.6, 0, 0, Math.PI * 2); ctx.fill();
@@ -188,7 +188,7 @@ export function drawBackdrop(ctx, zone, camX, CW, CH, t, particles) {
   }
 }
 
-// ---- 2. TẦNG NỀN MAPLESTORY (CỎ UỐN LƯỢN + GẠCH ĐẤT + ĐÁ RÊU) ----
+// ---- 2. TẦNG NỀN (CỎ UỐN LƯỢN + GẠCH ĐẤT + ĐÁ RÊU) ----
 export function drawPlatform(ctx, pf, zone) {
   const { x, y, w, h, main } = pf;
   const isStone = zone.theme === 'sunset' || zone.theme === 'temple';
@@ -217,7 +217,7 @@ export function drawPlatform(ctx, pf, zone) {
     ctx.fillRect(bx, y + 10, 10, 2);
   }
 
-  // Lớp cỏ / đá phủ mặt trên có viền gợn sóng kiểu MapleStory!
+  // Lớp cỏ / đá phủ mặt trên có viền gợn sóng!
   const topG = ctx.createLinearGradient(0, y - 1, 0, y + 10);
   topG.addColorStop(0, zone.ground[0]);
   topG.addColorStop(1, isStone ? zone.ground[1] : '#2e7d32');
@@ -253,7 +253,7 @@ export function drawPlatform(ctx, pf, zone) {
   }
 }
 
-// ---- 3. THANG GỖ & DÂY THỪNG MAPLESTORY ----
+// ---- 3. THANG GỖ & DÂY THỪNG ----
 export function drawLadder(ctx, ld) {
   const { x, y1, y2 } = ld;
   ctx.save();
@@ -284,12 +284,12 @@ export function drawLadder(ctx, ld) {
   ctx.restore();
 }
 
-// ---- 4. CÔNG TRÌNH & CẢNH VẬT KIỂU MAPLESTORY / GHOST ONLINE ----
+// ---- 4. CÔNG TRÌNH & CẢNH VẬT ----
 export function drawProp(ctx, p, t) {
   ctx.save();
   const { kind, x, y } = p;
   if (kind === 'mushroom_house') {
-    // Nhà Nấm Henesys kinh điển của MapleStory!
+    // Nhà nấm
     drawShadow(ctx, x + 38, y + 72, 36, 6, 0.25);
     // Thân nhà màu kem
     ctx.fillStyle = '#fef3c7';
@@ -335,7 +335,7 @@ export function drawProp(ctx, p, t) {
     ctx.beginPath(); ctx.moveTo(x + 3, y + 31); ctx.lineTo(x + 40, y + 4); ctx.lineTo(x + 77, y + 31); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = '#1e3a5f'; ctx.lineWidth = 1.6; ctx.stroke();
   } else if (kind === 'torii') {
-    // Cổng Đền Thanh Âm Quan kiểu Ghost Online!
+    // Cổng Đền Thanh Âm Quan!
     ctx.fillStyle = '#b91c1c';
     ctx.fillRect(x + 12, y + 16, 7, 56);
     ctx.fillRect(x + 51, y + 16, 7, 56);
@@ -349,7 +349,7 @@ export function drawProp(ctx, p, t) {
     ctx.fillStyle = '#fde047';
     ctx.fillRect(x + 32 + sway * 0.4, y + 27, 6, 12);
   } else if (kind === 'maple_tree') {
-    // Cây tán rậm MapleStory (lá xanh hoặc lá phong đỏ cam!)
+    // Cây tán rậm (lá xanh hoặc lá phong đỏ cam!)
     const col1 = p.autumn ? '#ea580c' : '#2e7d32';
     const col2 = p.autumn ? '#f97316' : '#43a047';
     const col3 = p.autumn ? '#fdba74' : '#81c784';
@@ -376,7 +376,7 @@ export function drawProp(ctx, p, t) {
       ctx.closePath(); ctx.fill();
     }
   } else if (kind === 'lantern') {
-    // Đèn lồng treo phát sáng ấm (Ghost Online & MapleStory)
+    // Đèn lồng treo phát sáng ấm
     ctx.fillStyle = '#451a03';
     ctx.fillRect(x + 8, y + 4, 4, 38);
     ctx.fillRect(x + 8, y + 4, 14, 3);
@@ -407,7 +407,7 @@ export function drawProp(ctx, p, t) {
   ctx.restore();
 }
 
-// ---- 5. CỔNG DỊCH CHUYỂN MAPLESTORY ĐA LỚP ----
+// ---- 5. CỔNG DỊCH CHUYỂN ĐA LỚP ----
 export function drawPortal(ctx, pt, t) {
   const pulse = 1 + Math.sin(t * 0.006) * 0.08;
   ctx.save();
@@ -465,7 +465,7 @@ export function drawChest(ctx, ch, opened, t) {
   ctx.restore();
 }
 
-// ---- 7. NHÂN VẬT CHIBI MAPLESTORY × GHOST ONLINE (CÓ VŨ KHÍ THEO CẤP RÈN!) ----
+// ---- 7. NHÂN VẬT CHIBI (CÓ VŨ KHÍ THEO CẤP RÈN!) ----
 export function drawHero(ctx, x, y, dir, cls, weaponLv, walkT, moving, jumping, t, tier, showTag = true) {
   const wp = WEAPON_PALETTES[Math.min(WEAPON_PALETTES.length - 1, weaponLv || 0)];
   const bob = moving && !jumping ? Math.abs(Math.sin(walkT)) * -3.5 : Math.sin(t * 0.004) * 1.2;
@@ -478,7 +478,7 @@ export function drawHero(ctx, x, y, dir, cls, weaponLv, walkT, moving, jumping, 
   ctx.translate(x + 16, y + 20 + bob);
   ctx.scale(dir < 0 ? -1 : 1, 1);
 
-  // Áo choàng bay nhẹ phía sau (rất MapleStory/Ghost Online!)
+  // Áo choàng bay nhẹ phía sau
   const capeColor = cls === 'mage' ? '#7c3aed' : cls === 'ranger' ? '#15803d' : '#dc2626';
   const flutter = Math.sin(t * 0.008 + walkT) * 3;
   ctx.fillStyle = capeColor;
@@ -501,7 +501,7 @@ export function drawHero(ctx, x, y, dir, cls, weaponLv, walkT, moving, jumping, 
   // Thắt lưng vàng
   ctx.fillStyle = '#f59e0b'; ctx.fillRect(-7, 9, 14, 2.5);
 
-  // Đầu chibi to đặc trưng MapleStory!
+  // Đầu chibi to đặc trưng!
   ctx.fillStyle = '#ffedd5';
   ctx.beginPath(); ctx.arc(0, -8, 11.5, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.3; ctx.stroke();
@@ -561,7 +561,7 @@ export function drawHero(ctx, x, y, dir, cls, weaponLv, walkT, moving, jumping, 
     ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(3, -14); ctx.lineTo(3, 6); ctx.stroke();
   } else {
-    // Thanh kiếm MapleStory
+    // Thanh kiếm
     ctx.fillStyle = wp.blade;
     ctx.beginPath(); ctx.moveTo(-2.5, -20); ctx.lineTo(0, -25); ctx.lineTo(2.5, -20); ctx.lineTo(2.5, 0); ctx.lineTo(-2.5, 0); ctx.closePath(); ctx.fill();
     ctx.fillStyle = wp.edge; ctx.fillRect(-0.8, -21, 1.4, 20);
@@ -570,7 +570,7 @@ export function drawHero(ctx, x, y, dir, cls, weaponLv, walkT, moving, jumping, 
   ctx.restore();
   ctx.restore();
 
-  // Nhãn tên + Bậc + cấp vũ khí kiểu MapleStory
+  // Nhãn tên + Bậc + cấp vũ khí
   if (showTag) {
     ctx.save();
     const tag = `Bậc ${tier || 0}${weaponLv ? ` · +${weaponLv}` : ''}`;
@@ -608,7 +608,7 @@ export function drawNpc(ctx, npc, t) {
     ctx.beginPath(); ctx.moveTo(-6, -2); ctx.lineTo(0, 7); ctx.lineTo(6, -2); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#1d4ed8';
     ctx.beginPath(); ctx.arc(0, -14, 10, Math.PI, Math.PI * 2); ctx.fill();
-    // Icon ! nổi kiểu MapleStory
+    // Icon ! nổi
     const qy = -32 + Math.sin(t * 0.007) * 2.5;
     ctx.fillStyle = '#facc15';
     ctx.beginPath(); ctx.arc(0, qy, 7, 0, Math.PI * 2); ctx.fill();
@@ -628,7 +628,7 @@ export function drawNpc(ctx, npc, t) {
   }
   ctx.restore();
 
-  // Nhãn NPC vàng kiểu MapleStory
+  // Nhãn NPC vàng
   ctx.save();
   ctx.font = 'bold 8px sans-serif';
   const tw = ctx.measureText(npc.name).width + 12;
@@ -656,7 +656,7 @@ export function drawMobArt(ctx, mobId, cx, cy, scale = 1, dir = 1, t = 0, evoSta
   const squish = 1 + Math.sin(t * 0.008) * 0.06;
 
   if (mobId === 'slime') {
-    // Slime Xanh trong suốt bóng bẩy kinh điển của MapleStory!
+    // Slime Xanh trong suốt bóng bẩy
     ctx.scale(1 / squish, squish);
     const sg = ctx.createRadialGradient(-4, -6, 2, 0, 2, 18);
     sg.addColorStop(0, evoStage >= 3 ? '#fef08a' : '#86efac');
@@ -725,7 +725,7 @@ export function drawMobArt(ctx, mobId, cx, cy, scale = 1, dir = 1, t = 0, evoSta
     ctx.beginPath(); ctx.arc(-3.5, -5, 1, 0, Math.PI * 2); ctx.arc(3.5, -5, 1, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#475569'; ctx.fillRect(-7, 8, 14, 8);
   } else if (mobId === 'kd-ghost') {
-    // U Hồn Thanh Âm kinh điển của Ghost Online (thân ma lơ lửng + lá bùa vàng trên trán!)
+    // U Hồn Thanh Âm (thân ma lơ lửng + lá bùa vàng trên trán!)
     const sway = Math.sin(t * 0.008) * 2;
     const gg = ctx.createLinearGradient(0, -14, 0, 15);
     gg.addColorStop(0, evoStage >= 2 ? '#c4b5fd' : '#e0f2fe');
@@ -737,7 +737,7 @@ export function drawMobArt(ctx, mobId, cx, cy, scale = 1, dir = 1, t = 0, evoSta
     ctx.quadraticCurveTo(6, 7 + sway, 0, 13);
     ctx.quadraticCurveTo(-6, 7 - sway, -12, 12);
     ctx.closePath(); ctx.fill();
-    // Lá bùa vàng Ghost Online trên trán
+    // Lá bùa vàng trên trán
     ctx.fillStyle = '#fde047'; ctx.fillRect(-3.5, -13, 7, 9);
     ctx.fillStyle = '#dc2626'; ctx.fillRect(-1.5, -11, 3, 5);
     // Đôi mắt xanh lam phát sáng

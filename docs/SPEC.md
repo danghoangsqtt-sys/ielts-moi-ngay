@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 09/12/2026 · ứng với app v1.36.0 (service worker `ielts-v48`, gói hình `ielts-assets-v2`)
+Phiên bản đặc tả: 1.0 · cập nhật 09/12/2026 · ứng với app v1.37.0 (service worker `ielts-v49`, gói hình `ielts-assets-v2`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -185,6 +185,15 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Nhiệm vụ Nghe/Đọc mở thẳng bài kế tiếp trong gói; nhiệm vụ Nói mở chủ đề Gói mẫu chưa ✓.
 - Thông báo nền (`sw.js`) đếm thẻ đến hạn + thẻ mới còn lại trong ngày (`newPerDay` trừ `newToday`), như màn Hôm nay.
 
+### 4.22 Thế giới 3D Chặng 2 và cốt truyện (v1.37)
+- Bản đồ kéo dài về phía bắc tới z −117: sau Rừng Trúc Sương là **Thành Cổ B2–C1** (tường thành có cổng ở z −62, tháp canh, phế tích, cờ, đuốc; đất khô và ánh hoàng hôn cam) rồi **Đền Bóng Tối C1–C2** (cổng đá ở z −89, hàng cột, lư lửa tím, tượng đá, sương tím, tàn lửa bay; đấu trường tròn ở giữa đền). Hang Đá Cổ dời từ z −130 sang z −200.
+- Quái mới: Hiệp Sĩ Bóng Tối (nhân vật KayKit đổi màu), Vệ Binh Thành Cổ, Pháp Sư Lửa Tím (KayKit Skeletons, chỉ có ở 3D, không thu phục). Thêm 3 hòm đồ (2 ở Thành Cổ, 1 hòm báu khó ở Đền).
+- **Boss Rồng Cổ Đại** ở đấu trường: mô hình tự dựng bằng hình khối Three.js (`js/w3d/dragon.js`), thở, vỗ cánh, quẫy đuôi, phun lửa khi phản đòn. Mỗi đòn tối đa 20% máu (cần ít nhất 5 câu đúng, câu hỏi cấp 5). Dưới 50% máu thì nổi giận: đòn phản công mạnh hơn 30%. Thắng lần đầu mỗi ngày thêm 2 🔮 và 3 💠 (`meta.rpg.dragonDay`). Hồi sinh sau 3 phút.
+- **Linh thú đánh phụ**: Linh thú đang đi theo đánh thêm một đòn nhỏ (4 + 2 × cấp, tối đa 12% máu quái) sau mỗi 3 câu đúng liên tiếp. Không thêm EXP hay vàng.
+- **Cốt truyện 9 chương** (`js/w3d/story.js`) do Trưởng làng giao, mỗi chương có một câu tiếng Anh kèm nghĩa, nghe được bằng 🔊. Mục tiêu các chương lần lượt: thắng trận ở Đồng Cỏ, hiểu đúng câu dân làng nói, thu phục Linh thú, thắng trận ở Rừng Sương, giải đố mở hòm, cường hoá đồ, thắng trận ở Thành Cổ, thắng trận ở Đền Bóng Tối, hạ Rồng. Tiến độ chỉ tăng khi người học làm xong việc. Nút nhận thưởng chỉ hiện khi đủ tiến độ. Thưởng là vàng, 🔮, 💠; không cộng EXP hay chỉ số. Lưu ở `meta.rpg.story = { ch, prog, done }`, là trường mới có mặc định nên không cần migration. Thanh theo dõi hiện 📜 tiến độ chương.
+- 4 nút kỹ năng xếp đều trên cung tròn quanh nút ĐÁNH, không còn đè lên nhau.
+- Bỏ các tên mượn từ game khác trong dữ liệu và chú thích cũ của Thế giới 2D.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |
@@ -196,7 +205,7 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 | `wbuild` | nháp Viết từng bước theo đề: `{ id: { step, parts[] } }`, xoá khi nộp |
 | `spkpack` | chủ đề Gói Nói đã nói đủ thời gian: `{ id: { sec, date } }` |
 | `weekPlan`, `reports` | kế hoạch tuần từ Claude (`week`, `weekEnd`, `focus[]`, `quests[]`) và lịch sử báo cáo tuần (tối đa 26 tuần) |
-| `rpg` | tiến độ phiêu lưu, đọc/ghi qua `js/rpg-store.js` (giữ nguyên các trường cũ của Thế giới 2D: `zone`, `heroCls`, `orbs`, `pets`, `seen`, `activePet`, `npcQuests`, `chests`, `defeated`) |
+| `rpg` | tiến độ phiêu lưu, đọc/ghi qua `js/rpg-store.js` (giữ nguyên các trường cũ của Thế giới 2D: `zone`, `heroCls`, `orbs`, `pets`, `seen`, `activePet`, `npcQuests`, `chests`, `defeated`; từ v1.37 thêm `story`, `dragonDay`) |
 | `log` | theo ngày: reviews, games, grammar, linked, listening, reading, pron, ipa, speak, words, tfbest, boss, bossPerfect, mock, allq, frozen |
 | `hero` | name, hair, xp{kỹ năng}, base{kỹ năng} |
 | `wallet`, `inv`, `owned`, `equip`, `boost` | vàng/kim cương, vật phẩm, đồ đã mua, đồ đang dùng, hạn x2 EXP |

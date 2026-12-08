@@ -69,7 +69,8 @@
 .w3d-sk:active{transform:scale(.92)}
 .w3d-sk.sel{box-shadow:0 0 0 2px var(--blue),0 3px 8px rgba(15,15,15,.12)}
 .w3d-sk.sel small{color:var(--blue)}
-.w3d-sk.s1{right:96px;bottom:4px}.w3d-sk.s2{right:92px;bottom:66px}.w3d-sk.s3{right:46px;bottom:106px}.w3d-sk.s4{right:-4px;bottom:98px}
+/* v1.37: 4 nút xếp đều trên cung tròn bán kính 100px quanh nút ĐÁNH, cách nhau ~10px (trước đây Viết và Nói đè lên nhau) */
+.w3d-sk.s1{right:117px;bottom:4px}.w3d-sk.s2{right:106px;bottom:65px}.w3d-sk.s3{right:62px;bottom:108px}.w3d-sk.s4{right:1px;bottom:116px}
 
 /* Menu dưới giống thanh tab của app */
 .w3d-menu{position:absolute;left:0;right:0;bottom:0;padding:5px 6px calc(5px + var(--sb));display:flex;justify-content:space-around;background:#fff;border-top:1px solid #e9e9e7}
@@ -200,3 +201,15 @@
 .w3d-mats{display:flex;gap:8px;flex-wrap:wrap}
 .w3d-mats button{flex:1;min-height:42px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:14px}
 .w3d-mats button:disabled{opacity:.4}
+/* v1.37: Linh thú đánh phụ, cốt truyện */
+.w3d-dmg.pet{font-size:18px;color:#7a3fc0}
+.w3d-track .rdy b{color:var(--orange)}
+.w3d-story{margin:8px 0;padding:10px 12px;border:1px solid #e9e9e7;border-radius:8px;background:#fbfaf8}
+.w3d-story.rdy{border-color:#f0c36d;background:#fff8e8}
+.w3d-story .k{font-size:13px;color:var(--mut)}
+.w3d-story .k b{color:var(--tx)}
+.w3d-story .en{margin-top:6px;font-weight:500}
+.w3d-story .vi{font-size:13px;color:var(--mut);margin-top:2px}
+.w3d-story .g{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:6px}
+.w3d-story .w3d-hpbar.xp i{background:#2f9e6f}
+.w3d-story .w3d-btn{margin-top:8px;width:100%}

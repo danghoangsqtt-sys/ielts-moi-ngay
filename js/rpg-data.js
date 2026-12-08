@@ -1,4 +1,4 @@
-// Dữ liệu Thế giới Phiêu lưu 2D (Phase 7 · Chặng 1 + Chặng 2: MapleStory × Ghost Online × Pokémon).
+// Dữ liệu Thế giới Phiêu lưu 2D (Phase 7 · Chặng 1 + Chặng 2: phiêu lưu cuộn cảnh, thu phục sinh vật).
 // 5 vùng đất A1→C2, 10 loài Linh thú tiến hoá 3 bậc, Lò rèn vũ khí 5 cấp, 6 nhiệm vụ NPC · 100% offline.
 
 export const RPG_MOBS = {
@@ -30,7 +30,7 @@ export const RPG_MOBS = {
     id: 'kd-spider', name: 'Nhện Sương', evoNames: ['Nhện Sương', 'Nhện Ngọc Lục', 'Nữ Hoàng Tơ Sương'],
     en: 'Mist Spider', elem: 'Thảo', color: '#0f766e',
     hp: 85, atk: 14, exp: 15, gold: 24, catchBase: 0.38, lv: 'B1',
-    desc: 'Giăng tơ giữa rừng thông mù sương kiểu Ghost Online.',
+    desc: 'Giăng tơ giữa rừng thông mù sương.',
   },
   skeleton: {
     id: 'skeleton', name: 'Kỵ Sĩ Xương', evoNames: ['Kỵ Sĩ Xương', 'Hộ Vệ Cốt Giáp', 'Tướng Quân Bất Tử'],
@@ -113,7 +113,7 @@ export const RPG_QUESTS = [
 
 export const RPG_ZONES = {
   village: {
-    id: 'village', name: 'Làng Khởi Nguyên', sub: 'Khu an toàn · Nhà Nấm Henesys, NPC & Lò rèn',
+    id: 'village', name: 'Làng Khởi Nguyên', sub: 'Khu an toàn · Nhà Nấm, NPC & Lò rèn',
     theme: 'day', width: 1120, groundY: 222,
     sky: ['#7dd3fc', '#bae6fd', '#fef9c3'], hill: ['#93c5fd', '#6ee7b7'], ground: ['#4ade80', '#9a6b46', '#6b4423'],
     mist: 'rgba(255,255,255,.18)',
@@ -142,7 +142,7 @@ export const RPG_ZONES = {
       {
         id: 'elder', name: 'Trưởng làng', role: 'quest', x: 204, y: 182,
         en: 'Welcome back, adventurer! Practice IELTS every day to unlock new lands.',
-        vi: 'Chào mừng trở lại! Nhận chuỗi nhiệm vụ 6 chương và khám phá từ Làng đến Đền Rồng nhé.',
+        vi: 'Chào mừng trở lại! Nhận chuỗi cốt truyện 9 chương và khám phá từ Làng đến Đền Bóng Tối nhé.',
       },
       {
         id: 'merchant', name: 'Thương nhân', role: 'shop', x: 472, y: 112,
@@ -207,7 +207,7 @@ export const RPG_ZONES = {
   },
 
   mistforest: {
-    id: 'mistforest', name: 'Rừng Sương B1–B2', sub: 'Bãi săn 2 · Ghost Online · U Hồn & Boss Ogre',
+    id: 'mistforest', name: 'Rừng Sương B1–B2', sub: 'Bãi săn 2 · U Hồn & Boss Ogre',
     theme: 'night', width: 1340, groundY: 222,
     sky: ['#0f172a', '#1e1b4b', '#312e81'], hill: ['#1e293b', '#172554'], ground: ['#14b8a6', '#334155', '#1e293b'],
     mist: 'rgba(94,234,212,.12)',
