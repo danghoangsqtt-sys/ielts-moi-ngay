@@ -21,7 +21,7 @@ Overall (18 tasks):                      [░░░░░░░░░░] 0%
 
 ### Current Version
 ```
-1.4.0 (service worker ielts-v11, nhánh feat/asset-fantasy; main = 1.3.3)
+1.9.0 (service worker ielts-v18, nhánh feat/vocab-bank; main = 1.8.0)
 ```
 
 ### Version History
@@ -59,6 +59,7 @@ Suggested next version: 1.4 (Phase 1)
 | 2026-12-07 | Game theo phong cách fantasy Âu Mỹ (không tu tiên). Gói hình theo module trong assets/, pixel .px → .svg, VRoid chỉ cho nhân vật/NPC; cache riêng ielts-assets-v1 | người học | v1.4 |
 | 2026-12-07 | Tháp thử thách làm bằng HTML/CSS, không thư viện; hình Kenney Tiny Dungeon (CC0). Kaplay + Tiny Town để dành cho bản đồ làng | người học | v1.5.0 |
 | 2026-12-08 | Cấp độ đổi thành Band hạng 0 → 8.5, theo 4 kỹ năng, chặn bởi ải và thi thử; giảm EXP thưởng lớn để lên Band chậm như thực tế | người học | v1.6.0 |
+| 2026-12-08 | Kho từ tự động: khung từ CEFR-J 1.5 + Octanove C1/C2 (giấy phép mở, ghi nguồn), Claude soạn nghĩa/ví dụ/collocation; tự thêm 40 thẻ mới mỗi ngày | người học | v1.9.0 |
 | 2026-12-08 | Lộ trình nội dung theo CEFR (A2–C1) quy đổi band, 15 chủ đề, hình minh hoạ bằng emoji để không vướng bản quyền; nhập vào không cộng điểm | người học | v1.8.0 |
 | 2026-12-08 | Thay Band hạng bằng 11 bậc (0 Tân binh → 10 God): 7 chỉ số 0–100 mỗi bậc theo đúng kỹ năng đã làm, đủ 100 thì thi Thử thách thăng bậc có giờ, khó dần; vàng nhân theo bậc | người học | v1.7.0 |
 

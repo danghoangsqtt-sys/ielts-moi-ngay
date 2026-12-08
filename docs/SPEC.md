@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.8.0 (service worker `ielts-v17`, gói hình `ielts-assets-v1`)
+Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.9.0 (service worker `ielts-v18`, gói hình `ielts-assets-v1`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -121,6 +121,11 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Hình minh hoạ là emoji (không bản quyền, 0 KB). Trường `img` của thẻ cũng nhận đường dẫn ảnh (`./img/...`) để thay bằng ảnh thật sau này.
 - Nội dung soạn mới hoàn toàn, nguồn ở `tools/curriculum/src/*.txt`, chạy `node tools/curriculum/build.mjs` để tạo `data/curriculum/*.json` (xem `docs/CURRICULUM.md`).
 
+### 4.13 Kho từ tự động (v1.9)
+- Khoảng 8.600 từ A1 → C2 (danh sách CEFR-J 1.5 và Octanove C1/C2, ghi nguồn) cùng vài nghìn collocation, mỗi mục có IPA, nghĩa, ví dụ Anh–Việt và emoji.
+- App tự giữ đủ thẻ mới mỗi ngày: số thẻ chưa học < "Số thẻ mới mỗi ngày" (mặc định 40) thì lấy tiếp theo thứ tự CEFR. Không nút nhập, không cộng điểm khi nhập.
+- Cài đặt: chọn trình độ bắt đầu, xem đang ở phần nào. Chi tiết trong `docs/VOCAB.md`.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |
@@ -130,6 +135,7 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 | `hero` | name, hair, xp{kỹ năng}, base{kỹ năng} |
 | `wallet`, `inv`, `owned`, `equip`, `boost` | vàng/kim cương, vật phẩm, đồ đã mua, đồ đang dùng, hạn x2 EXP |
 | `questsDone`, `chal`, `weeklyDone`, `achGot`, `totals` | tiến độ nhiệm vụ và thống kê |
+| `feed`, `npd40` | Kho từ: trình độ bắt đầu và phần đang lấy; cờ đã đặt 40 thẻ mới/ngày một lần |
 | `placement`, `tests`, `bankExtra` | kết quả kiểm tra, ải Band, thi thử, câu hỏi bổ sung |
 
 ## 6. Ngoài phạm vi (hiện tại)

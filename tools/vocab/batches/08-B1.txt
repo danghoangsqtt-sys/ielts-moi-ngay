@@ -1,0 +1,357 @@
+abandon	v
+able	adj
+abnormal	adj
+aboard	adv, prep
+aborigine	n
+absence	n
+absent	adj
+absolute	adj, n
+absolutely	adv
+absorb	v
+abstract	adj
+abundance	n
+abundant	adj
+academic	adj
+academy	n
+accent	n
+acceptance	n
+access	n, v
+accessible	adj
+accessory	n
+accidental	adj
+accidentally	adv
+accompany	v
+accomplish	v
+according to	prep
+accountant	n
+accuracy	n
+accurate	adj
+accurately	adv
+accuse	v
+accustom	v
+ache	n, v
+achievement	n
+acknowledge	v
+acknowledgment	n
+acquaintance	n
+acquire	v
+active	adj
+actress	n
+ad	n
+adapt	v
+addressee	n
+administration	n
+admiration	n
+admission	n
+adopt	v
+adorable	adj
+advance	n, v
+adverb	n
+adverbial	adj
+advert	n
+advertise	v
+adviser	n
+aerobics	n
+affect	v
+affection	n
+afford	v
+afterward	adv
+afterwards	adv
+agenda	n
+aggressive	adj
+agreement	n
+agricultural	adj
+agriculture	n
+aid	n, v
+aim	n, v
+air conditioning	n
+air force	n
+airline	n
+alcohol	n
+alcoholic	adj, n
+alike	adj, adv
+allergic	adj
+allowance	n
+aloud	adv
+alphabet	n
+alternative	adj, n
+altogether	adv
+amazed	adj
+amazing	adj
+ambitious	adj
+ambulance	n
+amount	n
+amusing	adj
+analysis	n
+analyze	v
+anger	n
+angle	n, v
+animated	adj
+animation	n
+announce	v
+announcement	n
+annoyance	n
+annoyed	adj
+annual	adj
+annually	adv
+ant	n
+anti	adj
+antique	adj, n
+antonym	n
+anxiety	n
+anxiously	adv
+anyhow	adv
+ape	n
+apology	n
+apparent	adj
+appeal	n, v
+appetite	n
+applaud	v
+applause	n
+application	n
+appoint	v
+appreciation	n
+approach	n, v
+approval	n
+approve	v
+approximately	adv
+architect	n
+arise	v
+arithmetic	n
+army	n
+arrange	v
+arrangement	n
+arrest	n, v
+arrival	n
+arrow	n
+artist	n
+artistic	adj
+ashamed	adj
+aside	adv
+aspect	n
+aspirin	n
+assign	v
+assignment	n
+assist	v
+assistance	n
+associate	v
+assume	v
+astronomer	n
+athletic	adj
+Atlantic	adj
+atmosphere	n
+atomic	adj
+attach	v
+attachment	n
+attain	v
+attend	v
+attract	v
+attraction	n
+authority	n
+auxiliary	adj
+available	adj
+avenue	n
+aware	adj
+awareness	n
+awesome	adj
+awkward	adj
+babysit	v
+babysitter	n
+backache	n
+backpack	n
+backpacker	n
+backpacking	n
+bacon	n
+baggage	n
+baker	n
+bakery	n
+balance	n, v
+bald	adj, v
+bandage	n
+bang	n, v
+bank account	n
+bare	adj, v
+barely	adv
+bark	n, v
+barman	n
+barrel	n
+basement	n
+basin	n
+basis	n
+bathe	v
+battle	n
+beard	n
+beast	n
+beat	n, v
+beautifully	adv
+beaver	n
+because of	prep
+bedside	n
+behalf	n
+behave	v
+belief	n
+beloved	adj
+beneath	prep
+benefit	n, v
+bent	adj
+bet	v
+bilingual	adj
+bin	n
+biochemistry	n
+biography	n
+biology	n
+bishop	n
+bitter	adj
+bleed	v
+blend	n, v
+bless	v
+blessing	n
+blind	adj
+blog	n
+blogger	n
+blush	n, v
+boast	v, n
+bold	adj, n
+boldly	adv
+bomb	n, v
+bond	n
+booking	n
+boom	n
+boot	n
+border	n
+bore	v
+boredom	n
+bounce	n, v
+bound	adj
+bow	n, v
+boxing	n
+bracelet	n
+brainstorming	n
+brand-new	adj
+brass	n
+bravely	adv
+breakthrough	n
+breast	n
+breath	n
+breathless	adj
+breed	n, v
+breeding	n
+brick	n
+brief	adj, v, n
+briefly	adv
+brightly	adv
+broad	adj
+broadcast	n, v
+broccoli	n
+bronze	n
+brotherhood	n
+bubble	n
+buddy	n
+builder	n
+bull	n
+bullet	n
+bulletin	n
+bump	v
+bunch	n
+burden	n, v
+bureau	n
+burglar	n
+burning	adj
+burst	v, n
+bust	v
+butcher	n, v
+buyer	n
+cabbage	n
+cabin	n
+cage	n
+calculate	v
+calculation	n
+calculator	n
+calf	n
+caller	n
+calm	adj
+calmness	n
+camel	n
+campsite	n
+canal	n
+cancel	v
+cancer	n
+candle	n
+canned	adj
+canteen	n
+capable	adj
+capacity	n
+capsule	n
+capture	n, v
+career	n
+careless	adj
+carelessly	adv
+carelessness	n
+carpet	n
+carriage	n
+carton	n
+cashpoint	n
+casual	adj
+categorize	v
+category	n
+cattle	n
+caution	n
+cautious	adj
+cave	n
+CD-ROM	n
+celebrity	n
+cell	n
+central	adj
+central heating	n
+ceremony	n
+certainty	n
+challenging	adj
+champion	n
+channel	n
+chaos	n
+characteristic	adj, n
+characterize	v
+charge	n, v
+chariot	n
+charity	n
+charm	n
+chase	n, v
+chat show	n
+check-in counter	n
+check-in desk	n
+checkout	n
+cheerful	adj
+chemist	n
+chemistry	n
+cherish	v
+chest of drawers	n
+chewing gum	n
+chief	adj, n
+choir	n
+choke	v
+Christian	adj
+chronological	adj
+chuckle	n
+circular	adj
+circus	n
+citizenship	n
+civil	adj
+civilization	n
+classical	adj
+classify	v
+cliff	n
+climate	n
+climber	n
+clinic	n
+clip	n
+closely	adv
+coal	n
+coastal	adj
+cod	n
+coffin	n
+collapse	n, v
+collar	n
+columnist	n
+combination	n
+combine	v
+comedian	n

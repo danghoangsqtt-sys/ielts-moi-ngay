@@ -1,0 +1,357 @@
+politics	n
+pollutant	n
+pond	n
+popcorn	n
+pork	n
+port	n
+positive	adj
+positively	adv
+possess	v
+possession	n
+possessive	adj
+possibility	n
+postcard	n
+postman	n
+pot	n
+potential	adj, n
+pottery	n
+pound	n, v
+poverty	n
+powder	n, v
+practical	adj
+praise	n, v
+prayer	n
+precious	adj
+preference	n
+prefix	n
+pregnant	adj
+prejudice	n
+preparation	n
+prepared	adj
+preposition	n
+preschool	adj
+prescription	n
+presence	n
+presentation	n
+preservation	n
+preserve	v
+president	n
+press	n, v
+previous	adj
+priest	n
+primarily	adv
+primary school	n
+primitive	adj
+principle	n
+prison	n
+prisoner	n
+privacy	n
+prize	n
+probability	n
+proceed	v
+process	n, v
+proclaim	v
+procrastination	n
+producer	n
+productive	adj
+profession	n
+professor	n
+progress	n, v
+prohibition	n
+prominent	adj
+promote	v
+promotion	n
+pronoun	n
+proof	n
+properly	adv
+property	n
+proportion	n
+proposal	n
+propose	v
+prosperity	n
+prosperous	adj
+protect	v
+protection	n
+protective	adj
+protest	n, v
+proud	adj
+prove	v
+proverb	n
+provided	conj
+psychological	adj
+pub	n
+public transport	n
+publicly	adv
+publisher	n
+pullover	n
+pump	n
+punish	v
+punishment	n
+pupil	n
+puppy	n
+pure	adj
+purify	v
+purse	n
+puzzle	n, v
+quake	n
+qualified	adj
+qualify	v
+quantity	n
+question mark	n
+questionnaire	n
+queue	n, v
+race	n, v
+racial	adj
+radiation	n
+rage	n
+rail	n
+railroad	n
+railway	n
+rainfall	n
+rainforest	n
+rank	n
+rapid	adj
+rapidly	adv
+rare	adj
+rarely	adv
+raspberry	n
+ration	n
+rational	adj
+razor	n
+react	v
+realistic	adj
+reality	n
+rearrange	v
+reasonable	adj
+rebuild	v
+recall	v, n
+reception	n
+recite	v
+reclaim	v
+recognize	v
+recommend	v
+recording	n
+recover	v
+recovery	n
+recycled	adj
+recycling	n
+reduce	v
+reduction	n
+reef	n
+referee	n
+reflection	n
+refreshments	n
+refund	n
+refusal	n
+refuse	n, v
+regain	v
+regard	n, v
+regarding	prep
+region	n
+regional	adj
+register	n, v
+registration	n
+regulation	n
+reject	v
+relate	v
+relation	n
+relationship	n
+relative	adj, n
+relatively	adv
+relaxing	adj
+reliable	adj
+religion	n
+religious	adj
+rely	v
+remainder	n
+remark	n, v
+remarkable	adj
+remedy	n
+remembrance	n
+remote control	n
+remove	v
+renew	v
+repay	v
+repeatedly	adv
+representative	n
+reproduce	v
+republic	n
+reputation	n
+require	v
+requirement	n
+rescue	n, v
+researcher	n
+resemble	v
+reservation	n
+reserve	n, v
+resident	adj, n
+residential	adj
+resist	v
+resolve	v
+resort	n, v
+resource	n
+respect	n, v
+respectable	adj
+respond	v
+responsibility	n
+responsible	adj
+rest	n, v
+restore	v
+restrict	v
+retail	n
+retain	v
+retell	v
+retrospect	n
+reunification	n
+reunify	v
+revise	v
+revision	n
+reward	n, v
+rewrite	v
+rid	v
+riddle	n, v
+ridiculous	adj
+ripe	adj
+rise	n, v
+risk	n, v
+roadside	n
+robot	n
+rolling	adj
+rotten	adj
+rough	adj
+routine	n
+rubber	n
+rubbish	n
+rudely	adv
+runaway	n
+runway	n
+sacred	adj
+sadness	n
+safari	n
+safeguard	n, v
+safely	adv
+safety	n
+salesman	n
+salmon	n
+sand	n
+sandal	n
+satellite	n
+satisfaction	n
+satisfied	adj
+saucepan	n
+saucer	n
+scan	n, v
+scare	v
+scared	adj
+scary	adj
+scatter	v
+scenic	adj
+scholar	n
+scholarship	n
+schoolmate	n
+schoolteacher	n
+science fiction	n
+scold	v
+scope	n
+score	n, v
+scratch	n, v
+sculpture	n
+season	n
+seawater	n
+seaweed	n
+second-hand	adj, adv
+secondary school	n
+secretly	adv
+secure	adj, v
+security	n
+seize	v
+select	adj, v
+selection	n
+self-service	adj
+selfish	adj
+sensation	n
+separation	n
+sequence	n
+series	n
+serious	adj
+server	n
+service	n, v
+session	n
+setting	n
+settle	v
+settlement	n
+settler	n
+severe	adj
+severely	adv
+sex	n
+shadowy	adj
+shallow	adj
+shame	n
+shameful	adj
+sharp	adj, adv
+shave	v
+sheer	adj
+sheet	n
+shelter	n
+sheriff	n
+shift	n, v
+shiny	adj
+shiver	v
+shocked	adj
+shocking	adj
+shopper	n
+shortage	n
+shortly	adv
+shrimp	n
+sickness	n
+sidewalk	n
+sigh	n, v
+signal	n, v
+signature	n
+significance	n
+signpost	n
+silent	adj
+silk	n
+similarity	n
+similarly	adv
+simplify	v
+simultaneously	adv
+skeleton	n
+skin	n
+skyscraper	n
+slavery	n
+sleeve	n
+slight	adj, n
+slightly	adv
+slip	n, v
+slogan	n
+slope	n
+slot	n
+smoker	n
+sneeze	n, v
+snowboard	n
+snowstorm	n
+soap opera	n
+social networking	n
+socially	adv
+soil	n, v
+solid	adj
+somehow	adv
+someplace	adv
+sometime	adv
+sometimes	adv
+soothe	v
+sophomore	n
+sore	adj
+sorrow	n
+sort	n, v
+soul	n
+sour	adj
+southeast	adj, n
+southern	adj
+southwest	adj, n
+souvenir	n
+sparkle	n
+specialist	n
+specialize	v
+specially	adv

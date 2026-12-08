@@ -1,0 +1,353 @@
+pool	n
+poor	adj
+pop	n, v
+post	n, v
+poster	n
+potato	n
+practice	n, v
+pray	v
+present	adj, n, v
+pretty	adj, adv
+price	n, v
+prince	n
+princess	n
+problem	n
+program	n, v
+purple	adj, n
+push	n, v
+put	v
+quarter	n
+question	n, v
+quickly	adv
+quiet	adj, n
+rabbit	n
+radio	n
+rain	n, v
+rainy	adj
+rat	n
+read	v
+reader	n
+reading	n
+ready	adj
+real	adj, adv
+really	adv
+reason	n
+red	adj, n
+remember	v
+repeat	v
+reporter	n
+restaurant	n
+result	n, v
+review	n, v
+ribbon	n
+rice	n
+rich	adj
+ride	n, v
+right	adj, adv, n
+ring	n, v
+river	n
+role	n
+room	n, v
+rose	n
+row	n, v
+rude	adj
+rule	n, v
+ruler	n
+run	n, v
+sad	adj
+sailor	n
+salad	n
+sale	n
+same	adj, adv, pron
+sandwich	n
+Saturday	n
+save	v
+saw	n, v
+say	n, v
+school	n
+science	n
+scientist	n
+sea	n
+seat	n
+second	adj, adv, n, pron
+section	n
+see	v
+self	n
+sell	v
+sentence	n, v
+September	n
+set	n, v
+seven	num
+seventeen	num
+seventy	num
+shake	n, v
+share	n, v
+she	pron
+sheep	n
+shelf	n
+ship	n, v
+shirt	n
+shoe	n
+shop	n, v
+shopping	n
+short	adj, adv, n
+should	modal auxiliary
+shoulder	n
+show	n, v
+shower	n, v
+shy	adj
+sick	adj
+side	n
+sight	n
+sign	n, v
+sing	v
+singer	n
+sir	n
+sister	n
+sit	v
+site	n
+six	num
+sixteen	num
+sixty	num
+size	n
+skill	n
+skirt	n
+sky	n
+sleep	n, v
+slow	adj, adv, v
+small	adj
+smart	adj
+smell	n, v
+smile	n, v
+smith	n
+smoke	n, v
+smoking	n
+snake	n
+snow	n, v
+snowy	adj
+so	adv, conj
+soccer	n
+social	adj
+sofa	n
+solve	v
+some	det, pron
+someone	pron
+something	pron
+son	n
+song	n
+soon	adv
+sorry	adj
+soup	n
+speak	v
+special	adj
+speech	n
+spell	n, v
+spend	v
+sport	n
+spot	n, v
+spring	n
+spy	n
+stage	n
+stand	n, v
+star	n, v
+start	n, v
+station	n
+stay	n, v
+step	n, v
+still	adj, adv
+stone	n
+stop	n, v
+store	n, v
+story	n
+straight	adj, adv
+strange	adj
+street	n
+strict	adj
+strong	adj
+student	n
+study	n, v
+subject	n
+subway	n
+successful	adj
+sugar	n
+suggestion	n
+sum	n
+summer	n
+sun	n
+Sunday	n
+sunny	adj
+sunshine	n
+super	adj
+supermarket	n
+sure	adj, adv
+surf	n, v
+surprise	n, v
+survey	n
+sweet	adj, n
+swim	n, v
+swimming	n
+swimming pool	n
+T-shirt	n
+table	n
+take	n, v
+talk	n, v
+tall	adj
+taxi	n
+tea	n
+teach	v
+teacher	n
+team	n
+technology	n
+telephone	n, v
+television	n
+tell	v
+temple	n
+ten	num
+tennis	n
+terrible	adj
+test	n, v
+than	conj, prep
+thank	v
+thanks	n
+that	adv, conj, det, pron
+the	det
+theater	n
+their	det
+them	pron
+then	adv
+there	adv
+these	det, pron
+they	pron
+thick	adj
+thin	adj
+thing	n
+think	v
+thirteen	num
+thirty	num
+this	det, pron
+those	det, pron
+three	num
+through	adv, prep
+throw	n, v
+Thursday	n
+ticket	n
+tiger	n
+tight	adj, adv
+time	n, v
+tired	adj
+to	infinitive-to, prep
+today	adv, n
+together	adv
+toilet	n
+tomato	n
+tomorrow	adv, n
+tonight	adv, n
+too	adv
+tool	n
+tooth	n
+top	adj, n
+topic	n
+touch	n, v
+towel	n
+tower	n
+town	n
+toy	n
+train	n, v
+travel	n, v
+tree	n
+trip	n, v
+trousers	n
+truck	n
+true	adj
+try	n, v
+tube	n
+Tuesday	n
+turkey	n
+turn	n, v
+TV	n
+twelve	num
+twenty	num
+two	num
+type	n, v
+ugly	adj
+umbrella	n
+uncle	n
+under	prep
+underline	n, v
+until	conj, prep
+up	adv, prep
+us	pron
+use	n, v
+usually	adv
+vacation	n
+vase	n
+vegetable	n
+very	adj, adv
+video	n
+visit	n, v
+volleyball	n
+vote	n, v
+wait	n, v
+waiter	n
+waitress	n
+wake	n, v
+walk	n, v
+wall	n
+want	n, v
+war	n
+warm	adj, v
+was	be-verb
+wash	n, v
+watch	n, v
+water	n, v
+way	n
+we	pron
+wear	v
+weather	n
+Wednesday	n
+week	n
+weekend	n
+welcome	adj, int, n, v
+well	adj, adv
+were	be-verb
+what	det, pron
+wheel	n
+when	adv, conj
+where	adv, conj
+which	det, pron
+white	adj, n
+who	pron
+whose	det, pron
+why	adv
+wife	n
+will	modal auxiliary, n
+win	n, v
+wind	n, v
+window	n
+winter	n
+wish	n, v
+with	prep
+woman	n
+wonderful	adj
+word	n
+work	n, v
+worker	n
+world	n
+worry	n, v
+would	modal auxiliary
+write	v
+writer	n
+wrong	adj, adv
+yard	n
+year	n
+yellow	adj, n
+yes	adv
+yesterday	adv
+yet	adv, conj
+yogurt	n
+you	pron
+young	adj
+your	det
+yours	pron
+yourself	pron
+zoo	n

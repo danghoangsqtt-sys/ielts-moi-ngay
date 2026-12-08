@@ -1,0 +1,308 @@
+sake	n
+salt	n
+sample	n
+sandy	adj
+satisfy	v
+sauce	n
+sausage	n
+scale	n
+scarf	n
+scene	n
+scenery	n
+schedule	n, v
+schoolchild	n
+schoolwork	n
+scientific	adj
+scissors	n
+scream	n, v
+screen	n, v
+screw	n, v
+script	n
+seafood	n
+search	n, v
+seaside	n
+secret	adj, n
+secretary	n
+seed	n
+seek	v
+seem	v
+semester	n
+send	v
+senior	adj, n
+sense	n, v
+separate	adj, v
+seriously	adv
+serve	v
+several	det, pron
+sew	v
+shade	n
+shadow	n, v
+shall	modal auxiliary
+shampoo	n
+shape	n, v
+shell	n, v
+shine	v
+shock	n, v
+shoot	v
+shop assistant	n
+shore	n
+shot	n
+shout	n, v
+shut	adj, v
+sightseeing	n
+significant	adj
+silence	n
+silently	adv
+silly	adj
+silver	adj, n
+similar	adj
+simple	adj
+simply	adv
+since	adv, conj, prep
+singing	n
+single	adj, n
+singular	adj, n
+sink	n, v
+sitting room	n
+situation	n
+skate	n, v
+skateboarding	n
+skating	n
+ski	n, v
+skiing	n
+slave	n
+sleepless	adj
+sleepy	adj
+slice	n, v
+slide	n, v
+slim	adj
+slowly	adv
+smooth	adj
+smoothly	adv
+snack	n
+snowboarding	n
+soap	n
+society	n
+sock	n
+soda	n
+soft	adj
+soft drink	n
+softly	adv
+software	n
+soldier	n
+solution	n
+somebody	pron
+someday	adv
+somewhere	adv
+sound	adj, n, v
+source	n
+south	adj, adv, n
+space	n
+spaceship	n
+spaghetti	n
+speaker	n
+specific	adj
+speed	n, v
+spill	v
+splash	n, v
+split	adj, n, v
+spoon	n
+sports center	n
+spread	n, v
+square	adj, n
+stadium	n
+staff	n
+stair	n
+stamp	n, v
+state	adj, n, v
+statement	n
+statue	n
+steak	n
+steal	v
+stomach	n
+stomachache	n
+storm	n
+stove	n
+stranger	n
+strategy	n
+strength	n
+strike	n, v
+string	n
+strongly	adv
+structure	n
+stuff	n, v
+style	n
+succeed	v
+success	n
+successfully	adv
+such	det, pron
+sudden	adj
+suggest	v
+suit	n, v
+suitable	adj
+suitcase	n
+summary	n
+sunflower	n
+sunglasses	n
+sunlight	n
+superlative	n
+superstar	n
+supper	n
+support	n, v
+surfing	n
+surname	n
+surprised	adj
+surprising	adj
+survive	v
+swallow	v
+sweat	n, v
+sweater	n
+sweetheart	n
+swimming costume	n
+swimsuit	n
+symbol	n
+symphony	n
+system	n
+table tennis	n
+tablespoon	n
+talent	n
+tap	n, v
+tape	n, v
+target	n
+task	n
+tear	n, v
+teenage	adj
+teenager	n
+temperature	n
+terrify	v
+terrorist	adj, n
+text	n, v
+text message	n
+textbook	n
+theirs	pron
+themselves	pron
+therefore	adv
+thief	n
+third	adj
+thirsty	adj
+though	adv, conj
+thought	n
+thousand	num
+thunderstorm	n
+tidy	adj, v
+tie	n, v
+tights	n
+till	conj, prep, n
+timetable	n
+tip	n, v
+title	n
+toast	n
+toe	n
+tone	n, v
+toothache	n
+toothbrush	n
+tour	n, v
+tour guide	n
+tourist	n
+toward	prep
+track	n, v
+trade	n, v
+tradition	n
+traditional	adj
+traffic	n
+traffic light	n
+training	n
+tram	n
+trap	n
+traveler	n
+treasure	n
+trick	n, v
+trouble	n, v
+truly	adv
+trust	n, v
+truth	n
+tune	n, v
+twice	adv
+uncertain	adj
+uncomfortable	adj
+understand	v
+underwater	adj, adv
+uneasy	adj
+unfair	adj
+unforgettable	adj
+unfortunately	adv
+unhappy	adj
+unhealthy	adj
+uniform	adj, n
+unimportant	adj
+unit	n
+university	n
+unknown	adj
+unlike	adj, prep
+unnecessary	adj
+unpleasant	adj
+unusual	adj
+upon	prep
+upset	adj, v
+upstairs	adj, adv, n
+used	adj
+useful	adj
+usual	adj
+valley	n
+value	n, v
+verb	n
+video game	n
+view	n, v
+village	n
+violent	adj
+violin	n
+visitor	n
+vocabulary	n
+voice	n, v
+walking	n
+wallet	n
+wander	v
+washing machine	n
+washing-up	n
+wave	n, v
+weak	adj
+wealth	n
+web	n
+web page	n
+website	n
+wedding	n
+weekday	n
+weekly	adj, adv
+weep	n
+weigh	v
+weight	n
+well-known	adj
+west	adj, adv, n
+wet	adj
+whatever	det, pron
+wheelchair	n
+while	conj, n
+whole	adj, n
+whom	pron
+wide	adj, adv
+widely	adv
+wild	adj
+windy	adj
+wine	n
+winner	n
+wisdom	n
+wise	adj
+within	prep
+without	prep
+wonder	n, v
+wood	n
+wooden	adj
+wool	n
+worldwide	adj, adv
+worried	adj
+worse	adj, adv, n
+worst	adj, adv, n
+writing	n
+yeah	adv
+youth	n
+zone	n

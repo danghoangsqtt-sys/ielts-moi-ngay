@@ -1,0 +1,311 @@
+ability	n
+abroad	adv
+accept	v
+acceptable	adj
+accident	n
+account	n, v
+achieve	v
+across	adv, prep
+act	n, v
+actually	adv
+addition	n
+additional	adj
+adjective	n
+adjust	v
+admire	v
+admit	v
+adult	adj, n
+advanced	adj
+advantage	n
+adventure	n
+advertisement	n
+advertising	n
+advice	n
+advise	v
+affair	n
+against	prep
+aged	adj
+agency	n
+agent	n
+ahead	adv
+air	n
+aisle	n
+alarm	n, v
+alarm clock	n
+alive	adj
+allow	v
+alright	adj, adv
+although	conj
+ambition	n
+among	prep
+amused	adj
+amusement	n
+ancestor	n
+ancient	adj
+angel	n
+angrily	adv
+ankle	n
+anniversary	n
+annoy	v
+annoying	adj
+anxious	adj
+anymore	adv
+anyway	adv
+anywhere	adv
+apart	adv
+apartment	n
+apologize	v
+apparently	adv
+appear	v
+appearance	n
+apply	v
+appointment	n
+appreciate	v
+appropriate	adj
+architecture	n
+area	n
+argue	v
+argument	n
+armchair	n
+armed	adj
+artificial	adj
+asleep	adj
+assistant	adj, n
+association	n
+astronaut	n
+athlete	n
+atom	n
+attack	n, v
+attempt	n, v
+attention	n
+attitude	n
+attractive	adj
+audience	n
+audio	adj
+author	n
+automatic	adj, v
+automatically	adv
+average	adj, n
+avoid	v
+award	n, v
+awful	adj
+background	n
+badly	adv
+badminton	n
+bake	v
+balcony	n
+balloon	n
+banking	n
+barbecue	n, v
+barber	n
+bargain	n, v
+base	n, v
+basic	adj
+basically	adv
+basket	n
+batch	n
+battery	n
+bay	n
+beauty	n
+been	be-verb
+beer	n
+beg	v
+beginner	n
+beginning	n
+behavior	n
+being	n
+belly	n
+belong	v
+belt	n
+bench	n
+bend	n, v
+besides	adv, prep
+beyond	prep
+bill	n, v
+bit	n
+bite	n, v
+blackboard	n
+blame	n, v
+blanket	n
+blonde	adj
+blood	n
+bloom	n, v
+board game	n
+boil	v
+boiled	adj
+bonus	n
+bookcase	n
+bookshelf	n
+bookshop	n
+bored	adj
+boss	n
+bother	n, v
+bra	n
+brainstorm	n
+brake	n, v
+branch	n, v
+brand	n
+brave	adj
+breeze	n
+bride	n
+brilliant	adj
+budget	adj, n
+bug	n
+bulb	n
+burn	n, v
+bury	v
+bus station	n
+bus stop	n
+bush	n
+businessman	n
+businesswoman	n
+cab	n
+cafeteria	n
+calendar	n
+camping	n
+campus	n
+capital	n
+capital letter	n
+captain	n
+car park	n
+carrot	n
+cash	n
+cassette	n
+castle	n
+cause	n, v
+cent	n
+center	n
+centimeter	n
+century	n
+cereal	n
+certain	adj
+certainly	adv
+chain	n
+chairman	n
+challenge	n, v
+champagne	n
+championship	n
+chance	n
+chapter	n
+chart	n, v
+chat	n, v
+cheap	adj
+cheek	n
+cheer	v
+chef	n
+chemical	adj, n
+cheque	n
+chess	n
+chest	n
+childhood	n
+chili	n
+chimpanzee	n
+chin	n
+chirp	n
+choice	n
+cigarette	n
+citizen	n
+claim	n, v
+classic	adj, n
+classical music	n
+cleaner	n
+clear	adj, v
+clearly	adv
+clerk	n
+click	n, v
+climbing	n
+clone	v
+clown	n
+clue	n
+coast	n, v
+coin	n
+cola	n
+colorful	adj
+column	n
+comb	n, v
+comfortable	adj
+comic	adj, n
+commitment	n
+committee	n
+common	adj
+communicate	v
+communication	n
+company	n
+comparative	n
+compare	v
+competition	n
+complain	v
+complaint	n
+complete	adj, v
+composer	n
+concentrate	v
+concern	n, v
+condition	n, v
+confident	adj
+confuse	v
+confused	adj
+consequence	n
+consider	v
+consist	v
+contact	n, v
+container	n
+context	n
+continent	n
+continue	v
+contrast	n
+control	n, v
+convenience	n
+convenient	adj
+cooker	n
+cooking	n
+cooler	n
+correctly	adv
+cost	n, v
+count	n, v
+country	n
+countryside	n
+couple	n
+court	n
+crazy	adj
+create	v
+creative	adj
+creativity	n
+creature	n
+credit	n
+cricket	n
+crime	n
+crisp	n
+criticize	v
+cross	n, v
+crowd	n
+crowded	adj
+crown	n
+cruise	n, v
+cupboard	n
+curry	n
+curse	n
+custom	n
+customer	n
+cycling	n
+daily	adj, adv
+dam	n
+dancer	n
+danger	n
+dangerous	adj
+daylight	n
+dead	adj
+deal	n, v
+death	n
+debate	n
+decide	v
+deep	adj, adv
+deeply	adv
+degree	n
+delay	n, v
+dentist	n
+department store	n
+depend	v
+description	n
+desert	n, v
+dessert	n
+destroy	v

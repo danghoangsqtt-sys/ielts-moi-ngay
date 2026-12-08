@@ -4,7 +4,7 @@
 /* ---------------- Tiện ích ---------------- */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const APP_VERSION = '1.8.0'; // tăng cùng VERSION trong sw.js
+const APP_VERSION = '1.9.0'; // tăng cùng VERSION trong sw.js
 const DAY = 864e5;
 const pad = (n) => String(n).padStart(2, '0');
 const dstr = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
@@ -57,7 +57,7 @@ async function updateMeta(id, fn, def) {
   });
 }
 
-const DEFAULTS = { newPerDay: 15, remindTime: '20:00', rate: 0.9, accent: 'en-GB', autoOpen: true };
+const DEFAULTS = { newPerDay: 40, remindTime: '20:00', rate: 0.9, accent: 'en-GB', autoOpen: true };
 async function settings() { return { ...DEFAULTS, ...(await getMeta('settings', {})) }; }
 
 /* ---------------- Nhật ký học & chuỗi ngày ---------------- */
@@ -448,7 +448,7 @@ async function viewReview(el) {
   }
   const c = session.queue[0];
   if (!c) {
-    const finished = session.total > 0; const s = session; session = null;
+    const finished = session.total > 0; const s = session; session = null; autoFeed();
     const nx = await nextStep();
     el.innerHTML = `<div class="hero center" style="padding:28px 16px"><div style="font-size:2.6rem">${finished ? '🎉' : '✅'}</div>
       <div class="h2" style="font-size:1.2rem;font-weight:600;margin-top:6px">${finished ? 'Xong phần ôn hôm nay!' : 'Không có thẻ nào cần ôn lúc này.'}</div>
@@ -2040,6 +2040,50 @@ async function viewTopic(el, id) {
   };
 }
 
+/* ---------------- Kho từ tự động (data/vocab, tạo bởi tools/vocab/build.mjs) ----------------
+   Giữ luôn đủ thẻ mới cho hôm nay: khi số thẻ chưa học < "Số thẻ mới mỗi ngày", lấy tiếp từ trong kho
+   theo thứ tự CEFR A1 → C2 (bắt đầu từ trình độ đã chọn). Chỉ thêm thẻ, không cộng EXP hay vàng. */
+let VB = null; let feeding = false;
+async function vbIndex() { if (!VB) { const r = await fetch('./data/vocab/index.json'); if (!r.ok) throw new Error(r.status); VB = await r.json(); } return VB; }
+const VB_START = [['C2', 10], ['C1', 9], ['B2', 7], ['B1', 4], ['A2', 2], ['A1', 0]];
+const vbStartFor = (tier) => (VB_START.find(([, t]) => tier >= t) || ['A1'])[0];
+async function feedState() { return (await getMeta('feed', null)) || { start: vbStartFor(RANK.tier || 0), chunk: -1 }; }
+async function autoFeed(quiet = true) {
+  if (feeding) return 0; feeding = true;
+  try {
+    const s = await settings(); if (!s.newPerDay) return 0;
+    const cards = await all('cards'); const unseen = cards.filter((c) => !c.seen).length;
+    if (unseen >= s.newPerDay) return 0;
+    const idx = await vbIndex(); const have = new Set(cards.map((c) => c.id)); const st = await feedState();
+    let i = st.chunk >= 0 ? st.chunk : Math.max(0, idx.chunks.findIndex((c) => c.lv === st.start));
+    let need = s.newPerDay - unseen; let added = 0;
+    while (need > 0 && i < idx.chunks.length) {
+      const ch = idx.chunks[i]; const r = await fetch(ch.file); if (!r.ok) break;
+      const vocab = []; const collocations = [];
+      for (const [w, pos, ipa, vi, ex, exvi, img, col] of await r.json()) {
+        if (need <= 0) break;
+        const vid = cardId('vocab', w);
+        if (!have.has(vid)) { have.add(vid); vocab.push({ word: w, pos, ipa, meaning: vi, example: ex, example_vi: exvi, img }); need--; }
+        const cid = col ? cardId('colloc', col[0]) : '';
+        if (col && need > 0 && !have.has(cid)) { have.add(cid); collocations.push({ phrase: col[0], meaning: col[1], example: col[2], img }); need--; }
+      }
+      if (vocab.length || collocations.length) added += (await importLesson({ lesson: `Kho từ ${ch.lv} · phần ${ch.part}`, vocab, collocations })).cards;
+      if (need > 0) i++; // phần này đã lấy hết
+    }
+    await setMeta('feed', { ...st, chunk: i });
+    if (added) { updateBadge(); if (!quiet) toast(`Đã thêm ${added} thẻ mới từ Kho từ`); }
+    return added;
+  } catch (e) { console.warn('Chưa tải được Kho từ', e); return 0; } finally { feeding = false; }
+}
+async function feedInfo() {
+  try {
+    const idx = await vbIndex(); const st = await feedState();
+    const i = st.chunk >= 0 ? Math.min(st.chunk, idx.chunks.length - 1) : Math.max(0, idx.chunks.findIndex((c) => c.lv === st.start));
+    const ch = idx.chunks[i]; const ofLv = idx.chunks.filter((c) => c.lv === ch.lv).length;
+    return { idx, st, ch, ofLv, done: st.chunk >= idx.chunks.length };
+  } catch { return null; }
+}
+
 /* ---------------- Thêm bài & Cài đặt ---------------- */
 async function viewMore(el) {
   const notify = await getMeta('notify', null);
@@ -2078,6 +2122,7 @@ async function viewMore(el) {
   <div class="section">Cài đặt học</div>
   <label class="row" style="color:var(--text);font-size:.94rem;margin:0 0 8px"><input type="checkbox" id="auto" ${S.autoOpen ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--blue)"> Vào app là mở ngay phần ôn nếu có thẻ đến hạn</label>
   <label for="npd" style="margin-top:0">Số thẻ mới mỗi ngày</label><input type="number" id="npd" min="0" max="100" value="${S.newPerDay}">
+  <div id="feedBox" class="callout" style="margin-top:10px"><div class="ci">📦</div><div class="grow small">Đang tải Kho từ…</div></div>
   <label for="acc">Giọng đọc</label><select id="acc"><option value="en-GB" ${S.accent === 'en-GB' ? 'selected' : ''}>Anh – Anh</option><option value="en-US" ${S.accent === 'en-US' ? 'selected' : ''}>Anh – Mỹ</option><option value="en-AU" ${S.accent === 'en-AU' ? 'selected' : ''}>Anh – Úc</option></select>
   <label for="rate">Tốc độ đọc: <span id="rv">${S.rate}</span>×</label><input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="${S.rate}">
   <button class="btn block" style="margin-top:8px" data-say="Welcome to your daily IELTS practice.">Thử giọng đọc</button>
@@ -2113,7 +2158,18 @@ async function viewMore(el) {
   $('#notif').onclick = enableNotifications;
   $('#testN').onclick = testNotification;
   $('#auto').onchange = (e) => saveS({ autoOpen: e.target.checked });
-  $('#npd').onchange = (e) => saveS({ newPerDay: Math.max(0, +e.target.value || 0) });
+  const renderFeed = () => feedInfo().then((f) => {
+    const box = $('#feedBox'); if (!box) return;
+    if (!f) { box.querySelector('.grow').textContent = 'Chưa tải được Kho từ. Có mạng lại thì app tự thêm từ mới.'; return; }
+    box.querySelector('.grow').innerHTML = `<b>Kho từ tự động</b>: ${f.idx.words.toLocaleString('vi')} từ + ${f.idx.colloc.toLocaleString('vi')} collocation, A1 → C2. Mỗi ngày app tự thêm thẻ mới cho đủ số ở trên, bạn không cần nhập tay.
+      <div style="margin-top:6px">${f.done ? 'Bạn đã đi hết kho 🎉' : `Đang ở: <b>${f.ch.lv}</b> · phần ${f.ch.part}/${f.ofLv}`}</div>
+      <label for="fst" style="margin-top:8px">Bắt đầu từ trình độ</label><select id="fst">${f.idx.levels.map((l) => `<option ${l === f.st.start ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      <div class="muted" style="margin-top:4px">A1–A2 ≈ band 2–3.5 · B1 ≈ 4–5 · B2 ≈ 5.5–6.5 · C1 ≈ 7–8 · C2 ≈ 8.5+</div>
+      <div class="muted" style="margin-top:6px">${esc(f.idx.credits)}</div>`;
+    $('#fst').onchange = async (e) => { await setMeta('feed', { start: e.target.value, chunk: -1 }); toast('Từ mới tiếp theo sẽ lấy từ ' + e.target.value); await autoFeed(false); renderFeed(); };
+  });
+  $('#npd').onchange = async (e) => { await saveS({ newPerDay: Math.max(0, +e.target.value || 0) }); await autoFeed(false); renderFeed(); };
+  renderFeed();
   $('#acc').onchange = (e) => saveS({ accent: e.target.value });
   $('#rate').oninput = (e) => { $('#rv').textContent = e.target.value; saveS({ rate: +e.target.value }); };
   $('#exp').onclick = () => exportBackup();
@@ -2160,6 +2216,8 @@ async function boot() {
   }
   await updateMeta('bankExtra', (ex) => mergeBank(ex), {}); // gỡ câu trùng do các bản trước nhập lại bài
   await loadRank(); await applyFreeze(); checkQuests();
+  if (!(await getMeta('npd40', false))) { await updateMeta('settings', (x) => ({ ...x, newPerDay: Math.max(40, x.newPerDay || 0) }), {}); await setMeta('npd40', true); } // người học chọn 40 thẻ mới/ngày
+  autoFeed().then((n) => { if (n && !state.sub && ['today', 'library'].includes(state.tab)) render(); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('SW', e));
   const p = new URLSearchParams(location.search).get('tab');
   if (p && TITLES[p]) state.tab = p;

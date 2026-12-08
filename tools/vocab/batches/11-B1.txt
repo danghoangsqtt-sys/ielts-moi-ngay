@@ -1,0 +1,357 @@
+jug	n
+juicy	adj
+jumper	n
+jungle	n
+justice	n
+kettle	n
+keyboard	n
+killing	n
+kindness	n
+kitten	n
+knit	v
+lab	n
+laboratory	n
+ladder	n
+lamb	n
+landlord	n
+largely	adv
+lasting	adj
+latecomer	n
+lately	adv
+laughter	n
+launch	v, n
+lawful	adj
+lay	v
+layer	n
+leadership	n
+leading	adj
+league	n
+lean	adj, v
+leap	n, v
+lecture	n
+legal	adj
+legally	adv
+length	n
+lessen	v
+lettuce	n
+liar	n
+liberate	v
+liberation	n
+librarian	n
+lifeguard	n
+lifelong	adj
+lift	n, v
+lighter	n
+lightly	adv
+lightning	n
+likeness	n
+limit	n, v
+limitation	n
+limited	adj
+limp	v
+link	n, v
+liquid	adj, n
+literary	adj
+literature	n
+liver	n
+loaf	n
+locate	v
+location	n
+lodge	n, v
+log	n
+logic	n
+logo	n
+lorry	n
+loss	n
+lottery	n
+loud	adj, adv
+loudspeaker	n
+lovingly	adv
+loyal	adj
+loyalty	n
+luggage	n
+lung	n
+luxury	adj, n
+magical	adj
+magician	n
+magnificent	adj
+mailbox	n
+main	adj
+maintain	v
+maintenance	n
+majority	n
+management	n
+mankind	n
+maple	n
+marble	n
+marine	adj
+marked	adj
+marriage	n
+mash	v
+mass	adj, n
+massive	adj
+mathematician	n
+mathematics	n
+maximum	adj, n
+mayor	n
+meaningful	adj
+meanwhile	adv
+measure	n, v
+measurement	n
+mechanic	n
+mechanical	adj
+meditate	v
+meditation	n
+Mediterranean	n
+medium	adj, n
+melt	v
+membership	n
+memorable	adj
+memorize	v
+mend	v
+mental	adj
+mentally	adv
+merchant	n
+mere	adj
+merely	adv
+mess	n, v
+message board	n
+messy	adj
+middle-aged	adj
+mild	adj
+mile	n
+mineral	n
+minimize	v
+minimum	adj, n
+minor	adj
+minority	n
+minus	prep
+miracle	n
+mischief	n
+miserable	adj
+misery	n
+mislead	v
+mission	n
+misty	adj
+misunderstanding	n
+mixing bowl	n
+modal verb	n
+modem	n
+moderate	adj
+modify	v
+moisture	n
+molecule	n
+monitor	n, v
+monk	n
+monster	n
+monthly	adj, adv
+monument	n
+moral	adj, n
+moreover	adv
+mosquito	n
+moss	n
+motherland	n
+motionless	adj
+motivate	v
+motivation	n
+motive	n
+motor	n
+motorcycle	n
+motto	n
+mount	n, v
+mountaintop	n
+mourn	v
+movement	n
+mud	n
+mule	n
+murderer	n
+muscle	n
+mustard	n
+mutual	adj
+myth	n
+nail	n
+naked	adj
+nap	n
+narrate	v
+narrative	adj
+narrow	adj
+nasty	adj
+nationalist	n
+naturally	adv
+navy blue	adj
+nearby	adj, adv
+necklace	n
+nectar	n
+needle	n
+negotiate	v
+negotiation	n
+neighborhood	n
+nephew	n
+nervousness	n
+ness	n
+network	n
+neutral	adj
+nevertheless	adv
+newborn	adj
+newcomer	n
+newly	adv
+next door	adv
+next-door	adj
+nickname	n
+niece	n
+nightlife	n
+nod	n, v
+noisily	adv
+none	pron
+nonetheless	adv
+nonsense	n
+nor	conj
+normally	adv
+northeast	adj, n
+northeastern	adj
+northern	adj
+northwest	adj, n
+northwestern	adj
+noticeable	adj
+noticeboard	n
+notion	n
+notorious	adj
+novelist	n
+nowhere	adv
+nuclear	adj
+nucleus	n
+numerous	adj
+nutrient	n
+nutrition	n
+nutritious	adj
+object	n, v
+objection	n
+objective	adj, n
+observation	n
+observe	v
+obstacle	n
+obtain	v
+obvious	adj
+obviously	adv
+occasion	n, v
+occasional	adj
+occasionally	adv
+occupy	v
+occur	v
+ocean	n
+offensive	adj
+officially	adv
+oily	adj
+old-fashioned	adj
+oneself	pron
+onstage	adj
+onto	prep
+opening	n
+operation	n
+opposition	n
+oppress	v
+oppression	n
+option	n
+oral	adj, n
+orbit	n
+orchestra	n
+orderly	adj
+ordinary	adj
+organ	n
+organic	adj
+organism	n
+organization	n
+origin	n
+otherwise	adv
+ought to	modal auxiliary
+out-of-date	adj
+outdoor	adj
+outdoors	adv
+outer	adj
+outlaw	n
+outline	n, v
+outstanding	adj
+outward	adj
+outweigh	v
+overcome	v
+overjoyed	adj
+overnight	adj, adv
+overwhelm	v
+overwhelming	adj
+overwork	n
+owe	v
+owing	adj
+oxygen	n
+pace	n, v
+package	n
+packing	n
+paddle	n, v
+paid	adj
+pain	n
+painful	adj
+pale	adj
+palm	n
+parachute	n
+paradise	n
+paralyze	v
+parcel	n
+parental	adj
+parking	n
+parrot	n
+part-time	adj, adv
+partial	adj
+participant	n
+participate	v
+participle	n
+particularly	adv
+passion	n
+passive	adj
+passport	n
+password	n
+patience	n
+patrol	n
+pattern	n
+pause	n, v
+peanut	n
+peculiar	adj
+penniless	adj
+penny	n
+per	prep
+percent	n
+performer	n
+permanent	adj
+permanently	adv
+permit	v
+personally	adv
+persuade	v
+persuasive	adj
+phantom	adj, n
+pharmacy	n
+phenomenon	n
+philosopher	n
+philosophy	n
+phoenix	n
+photocopy	n
+phrasal verb	n
+phrase	n
+physics	n
+pie	n
+piety	n
+pillow	n
+pin	n, v
+pineapple	n
+pipe	n
+pit	n
+plain	adj
+platform	n
+pleasantly	adv
+plug	n, v
+pocket money	n
+poet	n
+poetry	n
+poison	n, v
+poisonous	adj
+pole	n
+policy	n
+politely	adv
+politician	n
