@@ -54,7 +54,7 @@ try {
 
   const words = (n, w = 'growth') => Array.from({ length: n }, (_, i) => w + i).join(' ');
   const typeIn = (txt) => c.eval(`(() => { const t = document.querySelector('#wbTxt') || document.querySelector('#wbAll'); t.value = ${JSON.stringify(txt)}; t.dispatchEvent(new Event('input')); return true; })()`);
-  const openWrite = async () => { await tab('Luyện tập'); await until(`!!document.querySelector('[data-k="write"]')`); await click('[data-k="write"]'); return until(`document.querySelectorAll('[data-wb]').length >= 14`); };
+  const openWrite = async () => { await tab('Luyện tập'); await until(`!!document.querySelector('[data-k="write"]')`); await c.eval(`(() => { const b = document.querySelector('[data-k="write"]'); if (!b.classList.contains('on')) b.click(); return 1; })()`); return until(`document.querySelectorAll('[data-wb]').length >= 14`); };
 
   await load();
   // 1. Viết mặc định mở "Từng bước": 6 đề Task 1 + 8 đề Task 2 chia 4 dạng
@@ -107,9 +107,9 @@ try {
   await click('[data-wb="wb2-uniform"]'); await until(`!!document.querySelector('#wbTxt')`);
   await typeIn('Many schools ask students to wear a uniform. ' + words(10, 'keep')); await sleep(900);
   await load(); await openWrite();
-  const dr = await until(`document.querySelector('[data-wb="wb2-uniform"]')?.innerText`) || '';
-  await click('[data-wb="wb2-uniform"]'); const kept = await until(`document.querySelector('#wbTxt')?.value`);
-  check(/viết dở/.test(dr) && /Many schools/.test(kept || ''), 'Nháp được giữ sau khi tải lại', dr.replace(/\n/g, ' · '));
+  const dr = await until(`document.querySelector('#view:not([inert]) [data-wb="wb2-uniform"]')?.innerText`) || '';
+  await click('#view:not([inert]) [data-wb="wb2-uniform"]'); const kept = await until(`document.querySelector('#wbTxt')?.value`);
+  check(/viết dở/.test(dr) && /Many schools/.test(kept || ''), 'Nháp được giữ sau khi tải lại', dr.replace(/\n/g, ' · ') + ' | ' + String(kept).slice(0, 50) + ' | ' + (await c.eval(`document.querySelector('#wbTxt') ? 'txt' : document.querySelector('#view')?.innerText.slice(0, 80)`)));
   await shot('task2-buoc-1');
   check(errors.length === 0, 'Không có lỗi JavaScript', errors.slice(0, 3).join(' | '));
 } catch (e) { check(false, 'Chạy thử bị dừng', e.message); }
