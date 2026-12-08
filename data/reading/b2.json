@@ -1,0 +1,195 @@
+{
+  "level": "B2",
+  "passages": [
+    {
+      "id": "rd-b2-01",
+      "em": "🌳",
+      "min": 12,
+      "lettered": true,
+      "title": "Urban heat islands",
+      "tip": "Bài học thuật: đoạn đầu nêu vấn đề, các đoạn giữa giải thích nguyên nhân và giải pháp, đoạn cuối thường có ý kiến trái chiều.",
+      "text": "On a hot summer afternoon, the centre of a large city can be up to seven degrees warmer than the surrounding countryside. Scientists call this effect an \"urban heat island\", and it is becoming a serious concern as cities grow and global temperatures rise.\n\nThe main cause is the materials that cities are built from. Concrete, asphalt and dark roofs absorb heat during the day and release it slowly at night, so the city never fully cools down. Tall buildings also block the wind, while air conditioners and vehicles add even more heat to the streets.\n\nThe effects go beyond discomfort. Higher night-time temperatures make it difficult to sleep, and during heatwaves the death rate among elderly people rises sharply. Energy use also increases, because people run air conditioners for longer, which in turn produces more heat and pollution.\n\nCities have tried several solutions. Singapore and Melbourne have planted thousands of street trees, which cool the air through shade and evaporation. Some cities paint roofs white to reflect sunlight, and others have replaced car parks with small parks or water features. A study in one European city found that a single large tree could lower the temperature of the street beneath it by several degrees.\n\nNot every solution is simple, however. Trees need water and years to grow, and white roofs can create glare for people in neighbouring buildings. Urban planners therefore argue that the most effective approach is to combine many small changes rather than rely on a single large project.",
+      "questions": [
+        {"type": "match", "q": "Which paragraph describes the health effects of urban heat?", "options": ["A", "B", "C", "D", "E"], "answer": 2, "explain": "Đoạn C: khó ngủ, tỷ lệ tử vong ở người cao tuổi tăng trong đợt nắng nóng."},
+        {"type": "match", "q": "Which paragraph mentions a drawback of one of the solutions?", "options": ["A", "B", "C", "D", "E"], "answer": 4, "explain": "Đoạn E: mái trắng gây chói cho toà nhà bên cạnh; cây cần nước và thời gian."},
+        {"type": "mcq", "q": "Why do cities stay warm at night?", "options": ["Clouds trap the heat", "There are fewer cars", "Building materials release stored heat slowly", "The wind is stronger at night"], "answer": 2, "explain": "\"absorb heat during the day and release it slowly at night\""},
+        {"type": "mcq", "q": "What do urban planners recommend?", "options": ["Combining many small changes", "One large project", "Moving people to the countryside", "Painting all roofs white"], "answer": 0, "explain": "\"combine many small changes rather than rely on a single large project\""},
+        {"type": "tfng", "q": "City centres can be several degrees hotter than nearby rural areas.", "options": ["True", "False", "Not Given"], "answer": 0, "explain": "\"up to seven degrees warmer than the surrounding countryside\" → True."},
+        {"type": "tfng", "q": "Using air conditioners helps to reduce the heat island effect.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "Máy lạnh \"add even more heat to the streets\" và tạo thêm nhiệt → False."},
+        {"type": "tfng", "q": "Melbourne has planted more trees than Singapore.", "options": ["True", "False", "Not Given"], "answer": 2, "explain": "Bài nói cả hai trồng hàng nghìn cây, không so sánh → Not Given."},
+        {"type": "short", "note": "Một từ", "q": "Apart from shade, how do trees cool the air?", "answer": "evaporation", "explain": "\"cool the air through shade and evaporation\""}
+      ]
+    },
+    {
+      "id": "rd-b2-02",
+      "em": "🧠",
+      "min": 12,
+      "lettered": true,
+      "title": "The myth of multitasking",
+      "tip": "Câu hỏi thường diễn đạt lại (paraphrase): \"less efficient\" có thể ứng với \"takes longer and makes more mistakes\".",
+      "text": "Many people are proud of their ability to multitask: answering emails during meetings, studying with the television on, or chatting online while cooking. Yet a large body of research suggests that what we call multitasking is, for most people, an illusion.\n\nAccording to psychologists, the brain cannot actually focus on two demanding tasks at the same time. Instead, it switches rapidly between them. Each switch costs a small amount of time and mental energy, and these costs add up. In laboratory studies, people who switched between tasks took up to forty percent longer to finish them and made more mistakes than those who completed one task before starting the next.\n\nInterestingly, people who multitask the most are often the worst at it. A well-known study at Stanford University found that heavy media multitaskers were more easily distracted by irrelevant information and found it harder to switch between tasks than light multitaskers.\n\nThere are exceptions. Combining a demanding task with an automatic one, such as listening to a podcast while walking, causes few problems because walking requires little conscious attention. Difficulties arise when both activities need thought, such as writing an essay while following a conversation.\n\nFor students and office workers, the advice is clear: group similar tasks together, turn off notifications during periods of concentrated work, and check messages at set times rather than whenever they arrive.",
+      "questions": [
+        {"type": "match", "q": "Which paragraph gives practical recommendations?", "options": ["A", "B", "C", "D", "E"], "answer": 4, "explain": "Đoạn E: gom việc giống nhau, tắt thông báo, xem tin nhắn theo giờ cố định."},
+        {"type": "match", "q": "Which paragraph describes a situation where doing two things at once is not a problem?", "options": ["A", "B", "C", "D", "E"], "answer": 3, "explain": "Đoạn D: vừa nghe podcast vừa đi bộ vì đi bộ là hoạt động tự động."},
+        {"type": "mcq", "q": "What actually happens when we \"multitask\"?", "options": ["We forget the first task", "We work faster", "The brain switches quickly between tasks", "Two parts of the brain work in parallel"], "answer": 2, "explain": "\"Instead, it switches rapidly between them.\""},
+        {"type": "mcq", "q": "What did the Stanford study find about heavy multitaskers?", "options": ["They were better at switching", "They were more easily distracted", "They made fewer mistakes", "They worked faster"], "answer": 1, "explain": "\"heavy media multitaskers were more easily distracted by irrelevant information\""},
+        {"type": "tfng", "q": "Switching between tasks can increase the time needed by up to forty percent.", "options": ["True", "False", "Not Given"], "answer": 0, "explain": "\"took up to forty percent longer\" → True."},
+        {"type": "tfng", "q": "Women are better at multitasking than men.", "options": ["True", "False", "Not Given"], "answer": 2, "explain": "Bài không so sánh nam và nữ → Not Given."},
+        {"type": "tfng", "q": "Listening to a podcast while walking usually causes serious problems.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"causes few problems\" → False."},
+        {"type": "short", "note": "Một từ", "q": "What should workers turn off during concentrated work?", "answer": "notifications", "explain": "\"turn off notifications during periods of concentrated work\""}
+      ]
+    },
+    {
+      "id": "rd-b2-03",
+      "em": "🌾",
+      "min": 12,
+      "lettered": true,
+      "title": "Vertical farming",
+      "tip": "Với bài có số liệu, chú ý so sánh: \"up to\", \"about\", \"more than\". Câu hỏi có thể đổi mức độ để thành False.",
+      "text": "By 2050, the world's population is expected to reach nearly ten billion, and around two-thirds of these people will live in cities. Feeding them will require more food than ever before, while farmland is limited and increasingly affected by drought and floods. One proposed answer is vertical farming: growing crops in stacked layers inside buildings.\n\nIn a typical vertical farm, plants grow without soil. Their roots sit in water containing nutrients, and LED lights replace the sun. Because the environment is fully controlled, crops can be harvested all year round, and no pesticides are needed. Supporters claim that vertical farms use up to ninety-five percent less water than traditional agriculture.\n\nLocation is another advantage. A vertical farm can be built in an empty warehouse in the middle of a city, so vegetables travel only a few kilometres to supermarkets. This reduces transport costs and means the produce is fresher when it reaches customers.\n\nHowever, the technology has serious limitations. Running lights and climate control consumes large amounts of electricity, and several well-funded companies have gone out of business because their energy bills were too high. At present, vertical farms are only profitable for fast-growing, high-value crops such as lettuce and herbs; staple foods like rice and wheat remain far too expensive to grow indoors.\n\nMost experts therefore see vertical farming as a complement to traditional agriculture rather than a replacement. Its future may depend on whether cheaper renewable energy becomes widely available.",
+      "questions": [
+        {"type": "match", "q": "Which paragraph explains why some vertical farming companies failed?", "options": ["A", "B", "C", "D", "E"], "answer": 3, "explain": "Đoạn D: \"several well-funded companies have gone out of business because their energy bills were too high\""},
+        {"type": "match", "q": "Which paragraph describes the benefit of being close to customers?", "options": ["A", "B", "C", "D", "E"], "answer": 2, "explain": "Đoạn C: rau chỉ đi vài km, giảm chi phí vận chuyển, tươi hơn."},
+        {"type": "mcq", "q": "What replaces sunlight in a vertical farm?", "options": ["Glass roofs", "LED lights", "Heaters", "Mirrors"], "answer": 1, "explain": "\"LED lights replace the sun\""},
+        {"type": "mcq", "q": "What do most experts believe about vertical farming?", "options": ["It is ideal for rice and wheat", "It will soon replace traditional farming", "It will support, not replace, traditional farming", "It has no future"], "answer": 2, "explain": "\"a complement to traditional agriculture rather than a replacement\""},
+        {"type": "tfng", "q": "Vertical farms do not need pesticides.", "options": ["True", "False", "Not Given"], "answer": 0, "explain": "\"no pesticides are needed\" → True."},
+        {"type": "tfng", "q": "Growing wheat indoors is already profitable.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"staple foods like rice and wheat remain far too expensive to grow indoors\" → False."},
+        {"type": "tfng", "q": "Vertical farm vegetables taste better than field-grown vegetables.", "options": ["True", "False", "Not Given"], "answer": 2, "explain": "Bài nói rau tươi hơn, không nói ngon hơn → Not Given."},
+        {"type": "short", "note": "Không quá hai từ", "q": "What kind of energy could make vertical farming more successful?", "answer": "renewable energy", "accept": ["renewable", "cheaper renewable energy", "cheap renewable energy"], "explain": "\"whether cheaper renewable energy becomes widely available\""}
+      ]
+    },
+    {
+      "id": "rd-b2-04",
+      "em": "🗿",
+      "min": 12,
+      "lettered": true,
+      "title": "Protecting heritage from tourism",
+      "tip": "Dạng \"Đoạn nào?\": một đoạn có thể được dùng cho hai câu, và có đoạn không được dùng.",
+      "text": "UNESCO World Heritage status can transform a place. Within a few years of being listed, many sites see visitor numbers double or even triple. For local communities, this brings jobs and investment, but it can also threaten the very features that made the site special.\n\nHoi An in central Vietnam illustrates both sides. Since its old town was listed in 1999, tourism has become the city's main industry, and many historic houses have been carefully restored. At the same time, rising rents have pushed many original residents out of the centre, and some streets now consist almost entirely of souvenir shops and cafés.\n\nPhysical damage is another concern. At popular sites, the feet of millions of visitors wear down ancient stone steps, while the breath of crowds raises humidity inside caves and tombs, encouraging the growth of mould on wall paintings. Some sites have responded by building replicas: visitors to certain famous painted caves in Europe now see an exact copy, while the originals are closed to protect them.\n\nOther places manage tourism through limits and pricing. Machu Picchu in Peru sells timed tickets and caps daily visitors, and several European cities have introduced tourist taxes, using the income to maintain historic buildings.\n\nCritics argue that such measures risk turning heritage into a luxury only wealthy travellers can enjoy. Supporters reply that without controls, there may be little heritage left for anyone to visit.",
+      "questions": [
+        {"type": "match", "q": "Which paragraph describes the use of copies to protect originals?", "options": ["A", "B", "C", "D", "E"], "answer": 2, "explain": "Đoạn C: khách xem bản sao chính xác, bản gốc đóng cửa."},
+        {"type": "match", "q": "Which paragraph presents a disagreement about the effects of controls?", "options": ["A", "B", "C", "D", "E"], "answer": 4, "explain": "Đoạn E: phe phản đối và phe ủng hộ tranh luận."},
+        {"type": "mcq", "q": "What problem has Hoi An faced since 1999?", "options": ["Tourist numbers have fallen", "The town lost its UNESCO status", "Many original residents have moved out", "Historic houses have been destroyed"], "answer": 2, "explain": "\"rising rents have pushed many original residents out of the centre\""},
+        {"type": "mcq", "q": "How do crowds damage wall paintings in caves?", "options": ["By using camera flash", "By raising humidity, which causes mould", "By touching the paintings", "By carrying dust inside"], "answer": 1, "explain": "\"the breath of crowds raises humidity ... encouraging the growth of mould\""},
+        {"type": "tfng", "q": "Visitor numbers often increase greatly after a site is listed.", "options": ["True", "False", "Not Given"], "answer": 0, "explain": "\"see visitor numbers double or even triple\" → True."},
+        {"type": "tfng", "q": "Machu Picchu has no limit on daily visitors.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"caps daily visitors\" → False."},
+        {"type": "tfng", "q": "Tourist taxes in Europe have reduced visitor numbers.", "options": ["True", "False", "Not Given"], "answer": 2, "explain": "Bài nói tiền thuế dùng để bảo trì, không nói số khách giảm → Not Given."},
+        {"type": "short", "note": "Không quá hai từ", "q": "What kind of tickets does Machu Picchu sell?", "answer": "timed tickets", "accept": ["timed"], "explain": "\"Machu Picchu in Peru sells timed tickets\""}
+      ]
+    },
+    {
+      "id": "rd-b2-05",
+      "em": "🦠",
+      "min": 12,
+      "lettered": true,
+      "title": "Good bacteria",
+      "tip": "Đọc kỹ chủ ngữ của câu hỏi: \"some scientists\" khác \"all scientists\", \"may\" khác \"will\".",
+      "text": "For most of the twentieth century, bacteria were seen mainly as enemies to be destroyed. The discovery of antibiotics saved millions of lives, and cleaning products promised to kill \"99.9% of germs\". In recent decades, however, scientists have begun to appreciate that many bacteria are not only harmless but essential to our health.\n\nThe human gut contains trillions of microorganisms, collectively known as the microbiome. These microbes help digest food, produce certain vitamins and train the immune system to tell the difference between harmful invaders and harmless substances. Each person's microbiome is unique, shaped by diet, environment and even the way they were born.\n\nResearch suggests that a less diverse microbiome may be linked to a range of conditions, including allergies, obesity and some digestive diseases. One theory, known as the \"hygiene hypothesis\", proposes that children who grow up in very clean environments have fewer opportunities to meet a variety of microbes, so their immune systems may overreact later in life.\n\nDiet appears to be one of the most effective ways to support gut bacteria. Foods rich in fibre, such as vegetables, beans and whole grains, feed beneficial microbes, while fermented foods like yoghurt and kimchi may add new ones. Unnecessary use of antibiotics, by contrast, can wipe out helpful species along with harmful ones.\n\nScientists stress that the field is still young. Many products sold as \"probiotics\" make claims that have not been properly tested, and researchers are only beginning to understand how individual microbes interact.",
+      "questions": [
+        {"type": "match", "q": "Which paragraph warns that some product claims are not proven?", "options": ["A", "B", "C", "D", "E"], "answer": 4, "explain": "Đoạn E: \"make claims that have not been properly tested\""},
+        {"type": "match", "q": "Which paragraph lists jobs that gut bacteria do?", "options": ["A", "B", "C", "D", "E"], "answer": 1, "explain": "Đoạn B: tiêu hoá, tạo vitamin, huấn luyện hệ miễn dịch."},
+        {"type": "mcq", "q": "According to the hygiene hypothesis, why might immune systems overreact?", "options": ["Antibiotics were too weak", "Children met too few microbes when young", "People were born in hospitals", "Children ate too much fibre"], "answer": 1, "explain": "\"children who grow up in very clean environments have fewer opportunities to meet a variety of microbes\""},
+        {"type": "mcq", "q": "What is a risk of using antibiotics unnecessarily?", "options": ["They increase fibre", "They cause allergies to food", "They add new microbes", "They kill helpful bacteria too"], "answer": 3, "explain": "\"can wipe out helpful species along with harmful ones\""},
+        {"type": "tfng", "q": "Everyone has the same microbiome.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"Each person's microbiome is unique\" → False."},
+        {"type": "tfng", "q": "Fibre-rich foods help beneficial gut bacteria.", "options": ["True", "False", "Not Given"], "answer": 0, "explain": "\"Foods rich in fibre ... feed beneficial microbes\" → True."},
+        {"type": "tfng", "q": "Kimchi contains more bacteria than yoghurt.", "options": ["True", "False", "Not Given"], "answer": 2, "explain": "Bài không so sánh hai món → Not Given."},
+        {"type": "short", "note": "Một từ", "q": "What is the collective name for the microorganisms in the gut?", "answer": "microbiome", "accept": ["the microbiome"], "explain": "\"collectively known as the microbiome\""}
+      ]
+    },
+    {
+      "id": "rd-b2-06",
+      "em": "🤖",
+      "min": 12,
+      "lettered": true,
+      "title": "Robots in the classroom",
+      "tip": "Khi đoạn văn trình bày hai quan điểm, câu hỏi có thể hỏi quan điểm của nhóm nào. Xác định ai nói gì.",
+      "text": "In several countries, schools have begun experimenting with educational robots. Some are small programmable machines that students build and code themselves; others are humanoid robots that can greet pupils, read stories aloud or help practise a foreign language.\n\nSupporters point to research showing that young children are often more willing to make mistakes in front of a robot than in front of a teacher or classmates. In one Japanese study, shy pupils spoke English more often when practising with a robot partner. Robots also never become tired or impatient, so they can repeat the same exercise as many times as a learner needs.\n\nCoding robots offer a different benefit. Instead of learning programming as an abstract subject, students see their instructions produce immediate physical results, such as a robot following a line or avoiding an obstacle. Teachers report that this makes concepts such as loops and conditions easier to understand, especially for younger students.\n\nNevertheless, many educators remain sceptical. Humanoid robots are expensive, often break down and can only respond to a limited range of situations. Critics also worry that the novelty soon wears off: once children are used to a robot, their interest may fall back to normal levels.\n\nMost researchers agree that robots work best as tools in the hands of a skilled teacher, not as replacements. As one professor put it, the question is not whether robots can teach, but how teachers can use them well.",
+      "questions": [
+        {"type": "match", "q": "Which paragraph explains how robots help students understand programming ideas?", "options": ["A", "B", "C", "D", "E"], "answer": 2, "explain": "Đoạn C: thấy lệnh tạo kết quả ngay, dễ hiểu vòng lặp và điều kiện."},
+        {"type": "match", "q": "Which paragraph mentions that children's interest may not last?", "options": ["A", "B", "C", "D", "E"], "answer": 3, "explain": "Đoạn D: \"the novelty soon wears off\""},
+        {"type": "mcq", "q": "What did the Japanese study find?", "options": ["Robots made pupils more shy", "Pupils preferred human partners", "Robots taught better than teachers", "Shy pupils spoke more English with a robot"], "answer": 3, "explain": "\"shy pupils spoke English more often when practising with a robot partner\""},
+        {"type": "mcq", "q": "What is the researchers' general conclusion?", "options": ["Robots are too expensive to use", "Robots should replace teachers", "Robots only help with coding", "Robots should be tools used by skilled teachers"], "answer": 3, "explain": "\"robots work best as tools in the hands of a skilled teacher, not as replacements\""},
+        {"type": "tfng", "q": "Children may feel less embarrassed making mistakes in front of a robot.", "options": ["True", "False", "Not Given"], "answer": 0, "explain": "\"more willing to make mistakes in front of a robot\" → True."},
+        {"type": "tfng", "q": "Humanoid robots are cheap and reliable.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"expensive, often break down\" → False."},
+        {"type": "tfng", "q": "Most schools in Japan now use robots.", "options": ["True", "False", "Not Given"], "answer": 2, "explain": "Bài chỉ nhắc một nghiên cứu ở Nhật, không nói phần lớn trường dùng robot → Not Given."},
+        {"type": "short", "note": "Một từ", "q": "Robots never become tired or what?", "answer": "impatient", "explain": "\"Robots also never become tired or impatient\""}
+      ]
+    },
+    {
+      "id": "rd-b2-07",
+      "em": "🌊",
+      "min": 12,
+      "lettered": true,
+      "title": "Mangroves: coastal guardians",
+      "tip": "Từ khó trong bài thường được giải thích ngay sau đó (sau dấu phẩy, \"which\", \"known as\"). Đọc tiếp đừng dừng lại.",
+      "text": "Mangroves are trees that grow in salty water along tropical coastlines. For centuries they were regarded as useless swamps, and huge areas were cleared to make room for shrimp farms, ports and tourist resorts. Since 1980, the world has lost roughly a fifth of its mangrove forests.\n\nScientists now recognise that mangroves provide enormous benefits. Their dense, tangled roots slow down waves and hold sediment in place, protecting coastal villages from storms and erosion. After the 2004 Indian Ocean tsunami, several studies reported that villages behind healthy mangrove belts suffered less damage than those without them, although the size of this effect is still debated.\n\nMangroves are also remarkably effective at storing carbon. Because their waterlogged soils contain little oxygen, dead leaves and roots decompose very slowly, allowing carbon to build up over thousands of years. Per hectare, mangroves can store several times more carbon than tropical rainforests.\n\nIn addition, mangrove roots serve as nurseries for young fish, crabs and shrimp, supporting local fisheries. In the Mekong Delta, for example, fishing families often depend on the crabs and shellfish found among the roots.\n\nRestoring mangroves is not always straightforward. Early replanting projects often failed because trees were planted in the wrong places, where the water was too deep or the soil was unsuitable. More successful programmes now involve local communities from the start and focus on restoring natural water flows, allowing mangroves to return on their own.",
+      "questions": [
+        {"type": "match", "q": "Which paragraph explains why mangrove soils hold so much carbon?", "options": ["A", "B", "C", "D", "E"], "answer": 2, "explain": "Đoạn C: đất ngập nước thiếu oxy nên lá và rễ phân huỷ rất chậm."},
+        {"type": "match", "q": "Which paragraph describes reasons why some replanting projects failed?", "options": ["A", "B", "C", "D", "E"], "answer": 4, "explain": "Đoạn E: trồng sai chỗ, nước quá sâu, đất không hợp."},
+        {"type": "mcq", "q": "Why were mangroves cleared in the past?", "options": ["They were considered useless", "They caused floods", "They attracted dangerous animals", "They were dying"], "answer": 0, "explain": "\"they were regarded as useless swamps\""},
+        {"type": "mcq", "q": "What do successful restoration programmes do?", "options": ["Remove shrimp farms by law", "Involve local communities and restore water flows", "Plant trees in deep water", "Use imported tree species"], "answer": 1, "explain": "\"involve local communities from the start and focus on restoring natural water flows\""},
+        {"type": "tfng", "q": "About twenty percent of mangrove forests have been lost since 1980.", "options": ["True", "False", "Not Given"], "answer": 0, "explain": "\"roughly a fifth\" = khoảng 20% → True."},
+        {"type": "tfng", "q": "Scientists fully agree on how much mangroves reduced tsunami damage.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"the size of this effect is still debated\" → False."},
+        {"type": "tfng", "q": "Mangroves in the Mekong Delta are growing faster than elsewhere.", "options": ["True", "False", "Not Given"], "answer": 2, "explain": "Bài nói về cua, sò ở Đồng bằng sông Cửu Long, không nói tốc độ phát triển → Not Given."},
+        {"type": "short", "note": "Một từ", "q": "Mangrove roots act as what for young fish and crabs?", "answer": "nurseries", "accept": ["nursery"], "explain": "\"mangrove roots serve as nurseries for young fish\""}
+      ]
+    },
+    {
+      "id": "rd-b2-08",
+      "em": "🛒",
+      "min": 12,
+      "lettered": true,
+      "title": "How supermarkets shape our choices",
+      "tip": "Ví dụ trong bài (\"for example\", \"such as\") thường là chỗ có đáp án cho câu hỏi chi tiết.",
+      "text": "Few shoppers realise how carefully a supermarket is designed. From the moment we enter, the layout, lighting and even the music are arranged to influence what and how much we buy.\n\nEssential items such as milk, eggs and bread are usually placed at the back of the store. To reach them, customers must walk past hundreds of other products, increasing the chance of unplanned purchases. Fresh fruit and flowers, on the other hand, are often placed near the entrance, because their colours and smells create an impression of freshness that shoppers then associate with the whole store.\n\nProduct placement on shelves also matters. The most profitable items tend to be displayed at eye level, while cheaper alternatives sit lower down or higher up. Products aimed at children, such as sweets and sugary cereals, are frequently placed at a child's eye level, and sweets near the checkout encourage last-minute impulse buys.\n\nEven music can make a difference. In one often-cited experiment, a wine shop played French and German music on alternate days. French wine outsold German wine when French music was playing, and the reverse happened on German music days, yet very few customers said the music had affected their choice.\n\nIn response to health concerns, some countries have begun to regulate these techniques. The United Kingdom, for example, has introduced rules restricting the placement of foods high in fat, sugar or salt near entrances and checkouts.",
+      "questions": [
+        {"type": "match", "q": "Which paragraph describes a government response?", "options": ["A", "B", "C", "D", "E"], "answer": 4, "explain": "Đoạn E: Anh ra quy định hạn chế vị trí đặt đồ ăn nhiều béo, đường, muối."},
+        {"type": "match", "q": "Which paragraph explains why basic foods are placed far from the door?", "options": ["A", "B", "C", "D", "E"], "answer": 1, "explain": "Đoạn B: khách phải đi qua nhiều hàng khác, dễ mua thêm."},
+        {"type": "mcq", "q": "Why are fruit and flowers placed near the entrance?", "options": ["They are heavy", "They make the whole store seem fresh", "They are the cheapest items", "Children like them"], "answer": 1, "explain": "\"create an impression of freshness that shoppers then associate with the whole store\""},
+        {"type": "mcq", "q": "What did the wine shop experiment show?", "options": ["Music reduced sales", "Music influenced which wine people bought", "French wine always sold better", "Customers noticed the music"], "answer": 1, "explain": "Rượu Pháp bán chạy khi mở nhạc Pháp và ngược lại, dù khách không nhận ra."},
+        {"type": "tfng", "q": "The most profitable products are often placed at eye level.", "options": ["True", "False", "Not Given"], "answer": 0, "explain": "\"The most profitable items tend to be displayed at eye level\" → True."},
+        {"type": "tfng", "q": "Most customers in the wine shop said the music influenced them.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"very few customers said the music had affected their choice\" → False."},
+        {"type": "tfng", "q": "The UK rules have reduced obesity rates.", "options": ["True", "False", "Not Given"], "answer": 2, "explain": "Bài không có số liệu về béo phì sau quy định → Not Given."},
+        {"type": "short", "note": "Một từ", "q": "Sweets near the checkout encourage what kind of buys?", "answer": "impulse", "accept": ["impulse buys", "last-minute", "last minute"], "explain": "\"sweets near the checkout encourage last-minute impulse buys\""}
+      ]
+    },
+    {
+      "id": "rd-b2-09",
+      "em": "🗺️",
+      "min": 12,
+      "lettered": true,
+      "title": "The disappearing languages",
+      "tip": "Bài có nhiều số liệu: ghi nhanh số nào đi với ý nào trước khi làm câu hỏi.",
+      "text": "Of the roughly seven thousand languages spoken in the world today, linguists estimate that around forty percent are endangered. Many have only a few hundred speakers, most of them elderly, and when the last speaker dies, a language may disappear forever.\n\nLanguage loss usually happens gradually. When a community comes into close contact with a more powerful language, often through schooling, trade or migration, parents may decide that their children will have better opportunities if they speak the dominant language. Within two or three generations, the original language may no longer be passed on at home.\n\nWhy should this matter? Linguists argue that every language contains unique knowledge. Some indigenous languages, for example, have detailed vocabulary for local plants and their medical uses, information that may never have been written down. Languages also carry stories, songs and ways of seeing the world that are central to a community's identity.\n\nThere are, however, encouraging examples of revival. Hebrew, which for centuries was used mainly in religious texts, became the everyday language of millions of people in the twentieth century. In New Zealand, \"language nests\" in which young children are cared for entirely in Maori have helped to increase the number of young speakers.\n\nTechnology is also playing a role. Recording projects, online dictionaries and even language-learning apps are now available for some small languages. Experts warn, though, that recordings alone cannot keep a language alive: what matters most is that people continue to use it in daily life.",
+      "questions": [
+        {"type": "match", "q": "Which paragraph describes how a language gradually stops being used at home?", "options": ["A", "B", "C", "D", "E"], "answer": 1, "explain": "Đoạn B: cha mẹ chọn ngôn ngữ mạnh hơn, sau hai ba thế hệ không còn truyền lại."},
+        {"type": "match", "q": "Which paragraph gives examples of languages being successfully revived?", "options": ["A", "B", "C", "D", "E"], "answer": 3, "explain": "Đoạn D: tiếng Hebrew và \"language nests\" tiếng Maori."},
+        {"type": "mcq", "q": "What kind of knowledge might be lost with a language?", "options": ["Knowledge of local plants and medicine", "Knowledge of computer programming", "Rules of international trade", "Modern scientific theories"], "answer": 0, "explain": "\"detailed vocabulary for local plants and their medical uses\""},
+        {"type": "mcq", "q": "What do experts say about recordings?", "options": ["They are the most important tool", "They cannot keep a language alive on their own", "They are too expensive", "They replace daily use"], "answer": 1, "explain": "\"recordings alone cannot keep a language alive\""},
+        {"type": "tfng", "q": "Around forty percent of the world's languages are endangered.", "options": ["True", "False", "Not Given"], "answer": 0, "explain": "\"around forty percent are endangered\" → True."},
+        {"type": "tfng", "q": "Hebrew was never used before the twentieth century.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "Hebrew đã được dùng nhiều thế kỷ trong văn bản tôn giáo → False."},
+        {"type": "tfng", "q": "Language nests are now used in every country.", "options": ["True", "False", "Not Given"], "answer": 2, "explain": "Bài chỉ nhắc New Zealand, không nói các nước khác → Not Given."},
+        {"type": "short", "note": "Một từ", "q": "In New Zealand, children in language nests are cared for entirely in which language?", "answer": "Maori", "explain": "\"cared for entirely in Maori\""}
+      ]
+    },
+    {
+      "id": "rd-b2-10",
+      "em": "⚡",
+      "min": 12,
+      "lettered": true,
+      "title": "The four-day working week",
+      "tip": "Bài nêu kết quả thử nghiệm: phân biệt điều đã chứng minh (\"found\") với điều mới là dự đoán (\"may\", \"could\").",
+      "text": "For most of the last century, the five-day working week has been the norm in industrialised countries. In recent years, however, a growing number of companies have experimented with a four-day week, in which employees work fewer hours for the same pay.\n\nThe largest trial so far took place in the United Kingdom in 2022, involving around sixty companies and nearly three thousand employees. After six months, the vast majority of companies chose to continue with the shorter week. Researchers found that employees reported less stress and burnout, while company revenue stayed broadly the same.\n\nSupporters argue that people work more efficiently when they have more time to rest. With a three-day weekend, employees can deal with personal matters such as medical appointments outside work time, which may reduce absences. Some firms also found that the four-day week helped them attract and keep skilled staff.\n\nCritics, however, point out that the model does not suit every industry. Hospitals, schools and shops need to be staffed every day, so a shorter week may require hiring additional workers, which increases costs. Others warn that some employees simply squeeze five days of work into four, creating longer and more tiring days.\n\nMost observers agree that more evidence is needed, especially from larger organisations and different countries. Nevertheless, the success of early trials has made the idea a serious subject of debate rather than a distant dream.",
+      "questions": [
+        {"type": "match", "q": "Which paragraph describes the results of a large national trial?", "options": ["A", "B", "C", "D", "E"], "answer": 1, "explain": "Đoạn B: thử nghiệm ở Anh năm 2022, phần lớn công ty tiếp tục."},
+        {"type": "match", "q": "Which paragraph explains why some sectors find the model difficult?", "options": ["A", "B", "C", "D", "E"], "answer": 3, "explain": "Đoạn D: bệnh viện, trường học, cửa hàng cần người mỗi ngày."},
+        {"type": "mcq", "q": "What happened to company revenue during the UK trial?", "options": ["It was not measured", "It rose sharply", "It fell slightly", "It stayed about the same"], "answer": 3, "explain": "\"company revenue stayed broadly the same\""},
+        {"type": "mcq", "q": "What risk do some critics mention for employees?", "options": ["They may lose pay", "They may lose their jobs", "They may work at weekends", "They may have longer, more tiring days"], "answer": 3, "explain": "\"squeeze five days of work into four, creating longer and more tiring days\""},
+        {"type": "tfng", "q": "Most companies in the UK trial decided to keep the four-day week.", "options": ["True", "False", "Not Given"], "answer": 0, "explain": "\"the vast majority of companies chose to continue\" → True."},
+        {"type": "tfng", "q": "Employees in the trial were paid less.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"work fewer hours for the same pay\" → False."},
+        {"type": "tfng", "q": "The four-day week has already become law in the UK.", "options": ["True", "False", "Not Given"], "answer": 2, "explain": "Bài không nhắc tới luật → Not Given."},
+        {"type": "short", "note": "Không quá hai từ", "q": "Apart from stress, what did employees report having less of?", "answer": "burnout", "explain": "\"employees reported less stress and burnout\""}
+      ]
+    }
+  ]
+}

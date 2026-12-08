@@ -1,0 +1,185 @@
+{
+  "level": "B1",
+  "passages": [
+    {
+      "id": "rd-b1-01",
+      "em": "🏙️",
+      "min": 9,
+      "lettered": true,
+      "title": "Night markets in Asian cities",
+      "tip": "Dạng \"Đoạn nào?\": đọc câu đầu và câu cuối mỗi đoạn để nắm ý chính, rồi mới dò chi tiết.",
+      "text": "Night markets are a common sight in many Asian cities. As the sun goes down, empty car parks and quiet streets fill with stalls selling food, clothes and souvenirs. For many visitors, an evening at a night market is the highlight of their trip.\n\nThe tradition is older than most people think. In parts of China, merchants were trading after dark more than a thousand years ago. Later, as cities grew hotter and more crowded, people preferred to shop in the cooler evening air.\n\nToday night markets are important for local economies. A stall is much cheaper to rent than a shop, so young people can start a small business with little money. Some well-known street food sellers began with a single stall and now own several restaurants.\n\nHowever, night markets also create problems. Neighbours often complain about noise and rubbish, and some city councils have moved markets away from homes. Others have introduced rules about closing times and waste collection, which seem to work well.",
+      "questions": [
+        {"type": "match", "q": "Which paragraph describes how a market helped someone become successful?", "options": ["A", "B", "C", "D"], "answer": 2, "explain": "Đoạn C: \"Some well-known street food sellers began with a single stall and now own several restaurants.\""},
+        {"type": "match", "q": "Which paragraph explains why people started shopping in the evening?", "options": ["A", "B", "C", "D"], "answer": 1, "explain": "Đoạn B: \"people preferred to shop in the cooler evening air\""},
+        {"type": "mcq", "q": "Why are stalls good for young business owners?", "options": ["They are open all day", "They need no rules", "They are cheap to rent", "They are near homes"], "answer": 2, "explain": "\"A stall is much cheaper to rent than a shop\""},
+        {"type": "mcq", "q": "How have some councils dealt with complaints?", "options": ["By making rules on closing time and rubbish", "By closing all night markets", "By raising stall prices", "By banning food stalls"], "answer": 0, "explain": "\"introduced rules about closing times and waste collection\""},
+        {"type": "tfng", "q": "Night trading in China began over a thousand years ago.", "options": ["True", "False", "Not Given"], "answer": 0, "explain": "\"merchants were trading after dark more than a thousand years ago\" → True."},
+        {"type": "tfng", "q": "Most tourists spend more money at night markets than in shops.", "options": ["True", "False", "Not Given"], "answer": 2, "explain": "Bài nói chợ đêm là điểm nhấn chuyến đi, không so sánh số tiền chi tiêu → Not Given."},
+        {"type": "short", "note": "Không quá hai từ", "q": "Apart from noise, what do neighbours complain about?", "answer": "rubbish", "accept": ["the rubbish", "waste"], "explain": "\"complain about noise and rubbish\""}
+      ]
+    },
+    {
+      "id": "rd-b1-02",
+      "em": "💤",
+      "min": 9,
+      "lettered": true,
+      "title": "Why teenagers sleep late",
+      "tip": "Câu hỏi thường dùng từ đồng nghĩa: \"later\" có thể là \"delayed\", \"tired\" có thể là \"sleepy\". Tìm cùng ý.",
+      "text": "Parents often complain that their teenage children stay up late and cannot get out of bed in the morning. Many believe this is simply laziness, but scientists say the real reason is biological.\n\nDuring the teenage years, the body starts to produce the sleep hormone melatonin about two hours later than it does in children or adults. As a result, most teenagers do not feel sleepy until around 11 p.m., even if they go to bed earlier.\n\nThis creates a problem because school usually starts early. A teenager who falls asleep at midnight and wakes at 6 a.m. gets only six hours of sleep, while experts recommend between eight and ten. Lack of sleep can affect memory, mood and even sports performance.\n\nSome schools in the United States have tested a later start time of 8.30 a.m. Their results showed better attendance and slightly higher exam scores. Not everyone agrees, though: some parents say a later start makes it harder for them to get to work on time.",
+      "questions": [
+        {"type": "match", "q": "Which paragraph mentions a disadvantage of starting school later?", "options": ["A", "B", "C", "D"], "answer": 3, "explain": "Đoạn D: \"some parents say a later start makes it harder for them to get to work on time\""},
+        {"type": "match", "q": "Which paragraph gives the amount of sleep teenagers need?", "options": ["A", "B", "C", "D"], "answer": 2, "explain": "Đoạn C: \"experts recommend between eight and ten\""},
+        {"type": "mcq", "q": "According to scientists, why do teenagers sleep late?", "options": ["Their bodies make melatonin later", "They are lazy", "They have too much homework", "They use phones at night"], "answer": 0, "explain": "\"the body starts to produce the sleep hormone melatonin about two hours later\""},
+        {"type": "mcq", "q": "What happened in schools that started at 8.30?", "options": ["Students came to school more often", "Exam scores fell", "Students slept less", "Parents were all happy"], "answer": 0, "explain": "\"better attendance\" = học sinh đi học đều hơn."},
+        {"type": "tfng", "q": "Going to bed early helps teenagers fall asleep immediately.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"most teenagers do not feel sleepy until around 11 p.m., even if they go to bed earlier\" → False."},
+        {"type": "tfng", "q": "Lack of sleep can make sports performance worse.", "options": ["True", "False", "Not Given"], "answer": 0, "explain": "\"Lack of sleep can affect memory, mood and even sports performance.\" → True."},
+        {"type": "short", "note": "Một từ", "q": "What is the name of the sleep hormone?", "answer": "melatonin", "explain": "\"the sleep hormone melatonin\""}
+      ]
+    },
+    {
+      "id": "rd-b1-03",
+      "em": "♻️",
+      "min": 9,
+      "lettered": true,
+      "title": "A town without plastic bags",
+      "tip": "Đọc câu hỏi tfng thật kỹ các từ chỉ mức độ: all, most, some, never, always. Một từ có thể đổi đáp án.",
+      "text": "Five years ago, the small coastal town of Ben Cat decided to stop using plastic bags. The idea came from a group of secondary school students who had collected more than three thousand bags from the beach in a single weekend.\n\nThe students presented their findings to the town council and suggested a plan. Shops would stop giving free plastic bags, and the town would give every family two cloth bags. Local tailors agreed to make the bags at a low price.\n\nAt first, some shop owners were worried that customers would go to the next town. In fact, the opposite happened. The project appeared on national television, and visitors began coming to Ben Cat to see the \"plastic-free town\".\n\nThe results have been impressive. A beach survey last year found eighty percent less plastic than before. However, the council admits that plastic bottles and food boxes are still a serious problem, and it plans to deal with them next.",
+      "questions": [
+        {"type": "match", "q": "Which paragraph describes a fear that did not come true?", "options": ["A", "B", "C", "D"], "answer": 2, "explain": "Đoạn C: chủ cửa hàng lo khách bỏ đi, \"In fact, the opposite happened\"."},
+        {"type": "match", "q": "Which paragraph mentions a problem that has not been solved yet?", "options": ["A", "B", "C", "D"], "answer": 3, "explain": "Đoạn D: \"plastic bottles and food boxes are still a serious problem\""},
+        {"type": "mcq", "q": "Who first had the idea?", "options": ["Shop owners", "School students", "The town council", "Local tailors"], "answer": 1, "explain": "\"The idea came from a group of secondary school students\""},
+        {"type": "mcq", "q": "What did each family receive?", "options": ["Money from the council", "Two cloth bags", "Free plastic bags", "A beach survey"], "answer": 1, "explain": "\"the town would give every family two cloth bags\""},
+        {"type": "tfng", "q": "The tailors made the bags for free.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"agreed to make the bags at a low price\": giá thấp, không phải miễn phí → False."},
+        {"type": "tfng", "q": "The project was shown on national television.", "options": ["True", "False", "Not Given"], "answer": 0, "explain": "\"The project appeared on national television\" → True."},
+        {"type": "short", "note": "Một số", "q": "How much less plastic did last year's beach survey find (in percent)?", "answer": "eighty", "accept": ["80", "80%", "eighty percent", "80 percent"], "explain": "\"eighty percent less plastic than before\""}
+      ]
+    },
+    {
+      "id": "rd-b1-04",
+      "em": "💼",
+      "min": 9,
+      "lettered": true,
+      "title": "Working from home",
+      "tip": "Bài có cả mặt lợi và mặt hại. Khi làm câu hỏi, xác định đoạn đang nói mặt nào.",
+      "text": "Before 2020, working from home was unusual in most companies. Today millions of office workers spend at least part of the week at home, and many say they never want to return to the office full-time.\n\nThe benefits are easy to see. Workers save time and money on travel, and many find they can concentrate better without colleagues chatting nearby. Parents in particular like being able to collect their children from school.\n\nBut there are disadvantages too. Some people feel lonely, and young employees say it is harder to learn from experienced colleagues when everyone is at home. It can also be difficult to stop working: when the office is in your living room, the working day may never really end.\n\nFor this reason, many companies now use a \"hybrid\" system, where staff work in the office for two or three days and at home for the rest. Managers hope this will combine the best of both worlds.",
+      "questions": [
+        {"type": "match", "q": "Which paragraph explains a system that mixes office and home work?", "options": ["A", "B", "C", "D"], "answer": 3, "explain": "Đoạn D: hệ thống \"hybrid\", vài ngày ở văn phòng, còn lại ở nhà."},
+        {"type": "match", "q": "Which paragraph mentions a group of people who especially enjoy home working?", "options": ["A", "B", "C", "D"], "answer": 1, "explain": "Đoạn B: \"Parents in particular like being able to collect their children\""},
+        {"type": "mcq", "q": "Why do young employees find home working difficult?", "options": ["They cannot concentrate at home", "They have to pay for travel", "Their managers check them too often", "It is harder to learn from experienced colleagues"], "answer": 3, "explain": "\"harder to learn from experienced colleagues when everyone is at home\""},
+        {"type": "mcq", "q": "What does the writer say about working hours at home?", "options": ["They are controlled by managers", "Work may not have a clear end", "They are always shorter", "They start later"], "answer": 1, "explain": "\"the working day may never really end\""},
+        {"type": "tfng", "q": "Working from home was already common in most companies before 2020.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"working from home was unusual in most companies\" → False."},
+        {"type": "tfng", "q": "Hybrid systems have increased company profits.", "options": ["True", "False", "Not Given"], "answer": 2, "explain": "Bài chỉ nói quản lý \"hope\", không có số liệu lợi nhuận → Not Given."},
+        {"type": "short", "note": "Một từ", "q": "What word describes the mixed office-and-home system?", "answer": "hybrid", "explain": "\"many companies now use a \"hybrid\" system\""}
+      ]
+    },
+    {
+      "id": "rd-b1-05",
+      "em": "🐝",
+      "min": 9,
+      "lettered": true,
+      "title": "City bees",
+      "tip": "Tên riêng và con số là điểm neo dễ tìm. Tìm chúng trước, rồi đọc câu xung quanh.",
+      "text": "When people think of beekeeping, they usually imagine a farm in the countryside. However, a growing number of beekeepers are placing their hives on the roofs of city buildings.\n\nSurprisingly, cities can be good places for bees. Parks, gardens and street trees offer a wide variety of flowers, and city bees are often exposed to fewer farm chemicals than country bees. In Paris, there are hives on the roof of the famous opera house.\n\nSome experts, however, warn that there may now be too many hives in certain cities. Honeybees compete with wild bees for the same flowers, and wild bees, which are also important for plants, may lose out. In London, studies found that some areas had more hives than the flowers could support.\n\nThe experts' advice is simple: before adding more hives, cities should plant more flowers. Even a small balcony with a few pots of herbs can help both kinds of bees.",
+      "questions": [
+        {"type": "match", "q": "Which paragraph gives an example of a famous building with bees?", "options": ["A", "B", "C", "D"], "answer": 1, "explain": "Đoạn B: \"In Paris, there are hives on the roof of the famous opera house.\""},
+        {"type": "match", "q": "Which paragraph suggests a solution?", "options": ["A", "B", "C", "D"], "answer": 3, "explain": "Đoạn D: \"cities should plant more flowers\""},
+        {"type": "mcq", "q": "Why can city bees be healthier than country bees?", "options": ["They meet fewer farm chemicals", "They have bigger hives", "They live longer", "They are fed by people"], "answer": 0, "explain": "\"city bees are often exposed to fewer farm chemicals\""},
+        {"type": "mcq", "q": "What is the problem with too many hives?", "options": ["Wild bees may not get enough flowers", "Honey becomes cheaper", "Buildings are damaged", "People are stung more often"], "answer": 0, "explain": "\"Honeybees compete with wild bees for the same flowers ... wild bees may lose out\""},
+        {"type": "tfng", "q": "Wild bees are not useful for plants.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"wild bees, which are also important for plants\" → False."},
+        {"type": "tfng", "q": "City honey tastes better than country honey.", "options": ["True", "False", "Not Given"], "answer": 2, "explain": "Bài không nói về mùi vị mật ong → Not Given."},
+        {"type": "short", "note": "Một từ", "q": "What can people grow in pots on a balcony to help bees?", "answer": "herbs", "explain": "\"a few pots of herbs can help both kinds of bees\""}
+      ]
+    },
+    {
+      "id": "rd-b1-06",
+      "em": "🎓",
+      "min": 9,
+      "lettered": true,
+      "title": "Taking a gap year",
+      "tip": "Câu hỏi mcq thường có đáp án nhiễu dùng đúng từ trong bài nhưng sai ý. Kiểm tra ý, đừng chỉ khớp từ.",
+      "text": "A gap year is a year that students take between finishing school and starting university. The idea is popular in countries such as the UK and Australia, and it is slowly becoming more common in Asia.\n\nStudents use their gap year in different ways. Some work to save money for university fees. Others travel, learn a language or do volunteer work, for example teaching English in a village school or helping to protect sea turtles.\n\nSupporters say a gap year helps young people become more independent and gives them time to decide what they really want to study. Some universities even report that students who took a gap year are more likely to finish their degree.\n\nCritics, though, point out that gap years can be expensive, especially when they involve travel abroad. There is also a risk that students lose the habit of studying and find it difficult to return to the classroom.",
+      "questions": [
+        {"type": "match", "q": "Which paragraph mentions a possible effect on finishing university?", "options": ["A", "B", "C", "D"], "answer": 2, "explain": "Đoạn C: \"students who took a gap year are more likely to finish their degree\""},
+        {"type": "match", "q": "Which paragraph gives examples of volunteer work?", "options": ["A", "B", "C", "D"], "answer": 1, "explain": "Đoạn B: dạy tiếng Anh ở trường làng, bảo vệ rùa biển."},
+        {"type": "mcq", "q": "When do students take a gap year?", "options": ["During university", "Between school and university", "After their first job", "In the last year of school"], "answer": 1, "explain": "\"between finishing school and starting university\""},
+        {"type": "mcq", "q": "What is one risk of a gap year?", "options": ["Students may lose the habit of studying", "They must teach English", "Universities may refuse them", "They cannot travel"], "answer": 0, "explain": "\"students lose the habit of studying\""},
+        {"type": "tfng", "q": "Gap years are already more popular in Asia than in the UK.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "Bài nói ở châu Á \"slowly becoming more common\", phổ biến ở Anh và Úc → False."},
+        {"type": "tfng", "q": "All gap year students travel abroad.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"Some work to save money ... Others travel\": không phải tất cả → False."},
+        {"type": "short", "note": "Không quá hai từ", "q": "Which animals do some volunteers help to protect?", "answer": "sea turtles", "accept": ["turtles"], "explain": "\"helping to protect sea turtles\""}
+      ]
+    },
+    {
+      "id": "rd-b1-07",
+      "em": "🍚",
+      "min": 9,
+      "lettered": true,
+      "title": "The story of instant noodles",
+      "tip": "Bài kể lịch sử thường theo thứ tự thời gian. Ghi nhanh năm và sự kiện để tìm lại cho nhanh.",
+      "text": "Instant noodles are one of the most popular foods in the world. More than one hundred billion packets are eaten every year, and Vietnam is among the countries that eat the most per person.\n\nThe product was invented in Japan in 1958 by Momofuku Ando. After the Second World War, food was scarce, and Ando wanted to create a cheap meal that could be prepared quickly at home. After a year of experiments in a small shed behind his house, he discovered that frying cooked noodles dried them and allowed them to be stored for months.\n\nIn 1971 Ando introduced cup noodles, which could be eaten straight from the container. This idea helped the product spread around the world, especially among students and office workers.\n\nNutrition experts warn that instant noodles are high in salt and low in vitamins. They suggest adding an egg and some vegetables to make the meal more balanced.",
+      "questions": [
+        {"type": "match", "q": "Which paragraph gives advice about eating instant noodles?", "options": ["A", "B", "C", "D"], "answer": 3, "explain": "Đoạn D: \"adding an egg and some vegetables\""},
+        {"type": "match", "q": "Which paragraph describes where the inventor did his experiments?", "options": ["A", "B", "C", "D"], "answer": 1, "explain": "Đoạn B: \"in a small shed behind his house\""},
+        {"type": "mcq", "q": "Why did Ando want to invent instant noodles?", "options": ["He wanted to export food", "Students asked him to", "He owned a restaurant", "Food was scarce after the war"], "answer": 3, "explain": "\"After the Second World War, food was scarce\""},
+        {"type": "mcq", "q": "What was special about cup noodles?", "options": ["They were cooked by machines", "They had no salt", "People could eat from the container", "They were only sold in Japan"], "answer": 2, "explain": "\"could be eaten straight from the container\""},
+        {"type": "tfng", "q": "Ando invented instant noodles in less than a month.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"After a year of experiments\" → False."},
+        {"type": "tfng", "q": "Vietnam eats more instant noodles per person than any other country.", "options": ["True", "False", "Not Given"], "answer": 2, "explain": "Bài chỉ nói Việt Nam \"among the countries that eat the most\", không nói đứng nhất → Not Given."},
+        {"type": "short", "note": "Một số", "q": "In which year were cup noodles introduced?", "answer": "1971", "explain": "\"In 1971 Ando introduced cup noodles\""}
+      ]
+    },
+    {
+      "id": "rd-b1-08",
+      "em": "🗣️",
+      "min": 9,
+      "lettered": true,
+      "title": "Learning a language with podcasts",
+      "tip": "Trước khi đọc, nhìn tiêu đề và đoán bài sẽ nói gì. Đoán trước giúp đọc nhanh hơn.",
+      "text": "Ten years ago, most language learners relied on textbooks and classes. Now many of them also learn from podcasts, short audio programmes that can be downloaded for free and played on a phone.\n\nPodcasts have several advantages. Learners can listen while doing other things, such as cooking or travelling to work. They also hear real people speaking at natural speed, with different accents, which textbooks rarely offer.\n\nTeachers recommend a few simple strategies. First, choose podcasts that are slightly difficult but not impossible: if you understand less than half, the programme is probably too hard. Second, listen to the same episode two or three times. Finally, write down useful phrases and try to use them in conversation within a week.\n\nOf course, podcasts cannot replace speaking practice. Listening helps learners understand, but they still need to talk to other people to become fluent.",
+      "questions": [
+        {"type": "match", "q": "Which paragraph explains a limit of podcasts?", "options": ["A", "B", "C", "D"], "answer": 3, "explain": "Đoạn D: \"podcasts cannot replace speaking practice\""},
+        {"type": "match", "q": "Which paragraph gives advice on choosing the right level?", "options": ["A", "B", "C", "D"], "answer": 2, "explain": "Đoạn C: \"if you understand less than half, the programme is probably too hard\""},
+        {"type": "mcq", "q": "What can podcasts offer that textbooks rarely do?", "options": ["Writing practice", "Grammar tables", "Different accents at natural speed", "Free teachers"], "answer": 2, "explain": "\"real people speaking at natural speed, with different accents, which textbooks rarely offer\""},
+        {"type": "mcq", "q": "How many times should learners listen to an episode?", "options": ["Every day for a week", "Two or three times", "Once", "Ten times"], "answer": 1, "explain": "\"listen to the same episode two or three times\""},
+        {"type": "tfng", "q": "Most podcasts for learners are expensive.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"can be downloaded for free\" → False."},
+        {"type": "tfng", "q": "Learners should use new phrases within a week.", "options": ["True", "False", "Not Given"], "answer": 0, "explain": "\"try to use them in conversation within a week\" → True."},
+        {"type": "short", "note": "Một từ", "q": "What do learners need to become, besides understanding, by talking to people?", "answer": "fluent", "explain": "\"they still need to talk to other people to become fluent\""}
+      ]
+    },
+    {
+      "id": "rd-b1-09",
+      "em": "🚆",
+      "min": 9,
+      "lettered": true,
+      "title": "The return of the night train",
+      "tip": "Tfng: chỉ dựa vào bài. Nếu bài không có thông tin để khẳng định hay phủ định thì chọn Not Given.",
+      "text": "For decades, night trains in Europe were disappearing. Cheap flights made it faster and often cheaper to fly, and many railway companies stopped their overnight services because they were losing money.\n\nRecently, however, night trains have made a comeback. New routes now connect cities such as Vienna, Paris and Amsterdam, and many trains are fully booked in summer. The main reason is concern about climate change: a train journey produces far less carbon than the same trip by plane.\n\nPassengers also enjoy the experience. Instead of waiting at airports, they board in the city centre in the evening, sleep in a bed and arrive the next morning ready to start their day. Some say it feels like an adventure.\n\nThe challenge is cost. Sleeping cars are expensive to build and carry fewer passengers than normal trains, so tickets can still cost more than a flight. Some governments are now giving money to support these services.",
+      "questions": [
+        {"type": "match", "q": "Which paragraph explains why night trains became less common?", "options": ["A", "B", "C", "D"], "answer": 0, "explain": "Đoạn A: vé máy bay rẻ, công ty đường sắt lỗ."},
+        {"type": "match", "q": "Which paragraph describes what passengers like about the journey?", "options": ["A", "B", "C", "D"], "answer": 2, "explain": "Đoạn C: lên tàu ở trung tâm, ngủ trên giường, \"feels like an adventure\"."},
+        {"type": "mcq", "q": "What is the main reason for the comeback of night trains?", "options": ["Concern about climate change", "Problems at airports", "Faster trains", "Cheaper tickets"], "answer": 0, "explain": "\"The main reason is concern about climate change\""},
+        {"type": "mcq", "q": "Why are night train tickets often expensive?", "options": ["They travel long distances", "Sleeping cars cost a lot and carry fewer people", "Demand is low", "Governments add taxes"], "answer": 1, "explain": "\"Sleeping cars are expensive to build and carry fewer passengers\""},
+        {"type": "tfng", "q": "Many night trains are full in summer.", "options": ["True", "False", "Not Given"], "answer": 0, "explain": "\"many trains are fully booked in summer\" → True."},
+        {"type": "tfng", "q": "Night trains are now always cheaper than flights.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"tickets can still cost more than a flight\" → False."},
+        {"type": "short", "note": "Một từ", "q": "Compared with a plane, a train produces far less of what?", "answer": "carbon", "explain": "\"a train journey produces far less carbon\""}
+      ]
+    },
+    {
+      "id": "rd-b1-10",
+      "em": "📚",
+      "min": 9,
+      "lettered": true,
+      "title": "Libraries in the digital age",
+      "tip": "Khi không chắc đáp án, loại trừ những lựa chọn chắc chắn sai trước.",
+      "text": "With so much information available online, some people believe public libraries are no longer necessary. Yet in many cities, libraries are busier than ever, although the way people use them has changed.\n\nModern libraries offer much more than books. Visitors can use computers, attend free workshops on topics such as coding or job applications, and borrow equipment like cameras and musical instruments. In some places, children can even borrow toys.\n\nLibraries also play an important social role. For elderly people who live alone, a weekly reading group may be one of the few chances to meet others. Students who have no quiet place to study at home use libraries as a free study room.\n\nThe biggest threat is funding. When city budgets are cut, libraries are often among the first services to suffer. Some have reduced their opening hours, while others now depend on volunteers to stay open.",
+      "questions": [
+        {"type": "match", "q": "Which paragraph describes how libraries help people who are lonely?", "options": ["A", "B", "C", "D"], "answer": 2, "explain": "Đoạn C: người già sống một mình, nhóm đọc sách hằng tuần."},
+        {"type": "match", "q": "Which paragraph mentions items other than books that people can borrow?", "options": ["A", "B", "C", "D"], "answer": 1, "explain": "Đoạn B: máy ảnh, nhạc cụ, đồ chơi."},
+        {"type": "mcq", "q": "What is the writer's main point in paragraph A?", "options": ["People prefer books to the internet", "Libraries are no longer needed", "Libraries are closing everywhere", "Libraries are still busy but used differently"], "answer": 3, "explain": "\"libraries are busier than ever, although the way people use them has changed\""},
+        {"type": "mcq", "q": "How have some libraries responded to budget cuts?", "options": ["By selling books", "By closing on weekdays only", "By charging entry fees", "By relying on volunteers"], "answer": 3, "explain": "\"others now depend on volunteers to stay open\""},
+        {"type": "tfng", "q": "Library workshops usually cost money.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"attend free workshops\" → False."},
+        {"type": "tfng", "q": "Some libraries are now open for fewer hours.", "options": ["True", "False", "Not Given"], "answer": 0, "explain": "\"Some have reduced their opening hours\" → True."},
+        {"type": "short", "note": "Không quá hai từ", "q": "What do students without a quiet home use the library as?", "answer": "study room", "accept": ["a study room", "free study room", "a free study room"], "explain": "\"use libraries as a free study room\""}
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.31.0 (service worker `ielts-v43`, gói hình `ielts-assets-v2`)
+Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.32.0 (service worker `ielts-v44`, gói hình `ielts-assets-v2`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -153,6 +153,12 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Chủ đề xong khi mọi thẻ của nó đã học ít nhất một lần; bài ngữ pháp xong khi qua bài (`gcourse.done`). "Bước tiếp theo" ở Hôm nay đưa tới bài ngữ pháp kế tiếp khi mọi chủ đề đứng trước nó đã được thêm (sau phần ôn thẻ và bài kiểm tra đầu vào). Hết việc thì gợi ý mở Lộ trình học.
 - Kho bài có banner **Lộ trình học IELTS** (số bước đã xong, bước tiếp theo) và màn Lộ trình học: các trình độ gập/mở, bước hiện tại tô xanh, chọn trình độ bắt đầu (mặc định theo bậc; chỉ cố định sau bài kiểm tra đầu vào). Chủ đề chưa tới lượt có nút "Học trước". Nút quay lại từ chủ đề hoặc bài ngữ pháp mở từ lộ trình thì về Lộ trình học.
 - Lộ trình chỉ thêm thẻ, không cộng EXP, vàng hay chỉ số.
+
+### 4.17 Gói Đọc (v1.32)
+- 30 bài đọc soạn sẵn, nội dung tự viết (`data/reading/a2.json`, `b1.json`, `b2.json`, đọc qua `js/reading.js`): 10 bài A2 (~130 từ, 6 câu), 10 bài B1 (~160 từ, 4 đoạn A–D, 7 câu), 10 bài B2 (~240 từ, 5 đoạn A–E, 8 câu). Mỗi bài có mẹo làm bài (`tip`), thời gian gợi ý (`min`) và lời giải tiếng Việt trích câu trong bài.
+- Bốn dạng câu (`type`): `mcq` chọn đáp án, `tfng` True/False/Not Given, `short` trả lời ngắn (gõ chữ, có giới hạn số từ `note`, nhận các cách viết trong `accept`, không phân biệt hoa thường), `match` đoạn nào chứa thông tin (đoạn đánh chữ A–E khi `lettered`). Lựa chọn ngắn (A–E, True/False) xếp một hàng.
+- Hiện sẵn ở Luyện tập › Đọc theo trình độ, không cần nhập; bài đã làm có dấu ✓. Bài tự nhập vẫn ở mục "Bài của bạn". "Bước tiếp theo" gợi ý bài chưa làm đầu tiên theo thứ tự A2 → B2; nhiệm vụ "Đọc 1 bài" luôn mở được.
+- Bài chỉ được ghi vào kho `texts` (cùng `id`, ví dụ `rd-a2-01`) khi nộp bài, để giữ điểm tốt nhất và ngày nhận thưởng; nội dung luôn lấy từ gói. Thưởng như bài đọc cũ: có ít nhất 1 câu đúng, mỗi bài một lần mỗi ngày.
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 

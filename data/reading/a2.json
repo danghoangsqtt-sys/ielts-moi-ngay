@@ -1,0 +1,165 @@
+{
+  "level": "A2",
+  "passages": [
+    {
+      "id": "rd-a2-01",
+      "em": "🚲",
+      "min": 6,
+      "title": "Lan's new bike",
+      "tip": "Đọc câu hỏi trước, gạch chân từ khoá (tên, số, ngày), rồi tìm đúng chỗ đó trong bài.",
+      "text": "Lan is fourteen and she lives in a small town near Da Nang. Last month she got a new bike for her birthday. It is blue and it has a basket at the front.\n\nBefore, Lan walked to school every day. The walk took forty minutes. Now she rides her bike and the trip takes only fifteen minutes. She can sleep a little longer in the morning, and she is never late.\n\nOn Saturdays Lan rides to the market with her grandmother's shopping list. She puts the vegetables and eggs in the basket. Her grandmother is very happy because the market is too far for her to walk.\n\nLan's father says she must always wear a helmet. At first Lan did not like it, but now she wears it every time.",
+      "questions": [
+        {"type": "mcq", "q": "Why did Lan get a bike?", "options": ["Her old bike broke", "She started a new school", "She won a race", "It was her birthday"], "answer": 3, "explain": "\"she got a new bike for her birthday\": quà sinh nhật."},
+        {"type": "mcq", "q": "How long does the trip to school take now?", "options": ["Fifteen minutes", "Fifty minutes", "Fourteen minutes", "Forty minutes"], "answer": 0, "explain": "\"Now she rides her bike and the trip takes only fifteen minutes.\" Bốn mươi phút là lúc còn đi bộ."},
+        {"type": "tfng", "q": "Lan was often late for school before she had the bike.", "options": ["True", "False", "Not Given"], "answer": 2, "explain": "Bài chỉ nói bây giờ cô ấy \"never late\", không nói trước đây có hay đi muộn không → Not Given."},
+        {"type": "tfng", "q": "Lan's grandmother can easily walk to the market.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"the market is too far for her to walk\": bà không đi bộ tới chợ được → False."},
+        {"type": "short", "note": "Không quá hai từ", "q": "What does Lan carry the shopping in?", "answer": "the basket", "accept": ["basket", "a basket", "her basket"], "explain": "\"She puts the vegetables and eggs in the basket.\""},
+        {"type": "short", "note": "Một từ", "q": "What must Lan always wear on her bike?", "answer": "helmet", "accept": ["a helmet"], "explain": "\"she must always wear a helmet\""}
+      ]
+    },
+    {
+      "id": "rd-a2-02",
+      "em": "🍜",
+      "min": 6,
+      "title": "A small noodle shop",
+      "tip": "True là bài nói giống câu hỏi; False là bài nói ngược lại; Not Given là bài không nói tới.",
+      "text": "Mr Hoa has a small noodle shop on Tran Phu Street. The shop opens at six o'clock in the morning and closes at two in the afternoon. It has only eight tables, so at breakfast time people often wait outside.\n\nThe most popular dish is beef noodle soup. Mr Hoa cooks the soup for ten hours before he opens the shop. He says this is the secret of the good taste. A bowl costs forty thousand dong.\n\nHis daughter Mai helps him on weekends. She takes the orders and washes the bowls. Last year she made a page for the shop on the internet, and now many tourists come too.\n\nMr Hoa wants to open a second shop next year, but he is still looking for a good cook.",
+      "questions": [
+        {"type": "mcq", "q": "When does the shop close?", "options": ["At 2 p.m.", "At 6 a.m.", "At 6 p.m.", "At 10 p.m."], "answer": 0, "explain": "\"closes at two in the afternoon\" = 2 p.m."},
+        {"type": "mcq", "q": "Why do more tourists visit the shop now?", "options": ["Mr Hoa speaks English", "The shop moved", "Mai made an internet page", "The soup is cheaper"], "answer": 2, "explain": "\"she made a page for the shop on the internet, and now many tourists come too\""},
+        {"type": "tfng", "q": "Customers sometimes have to wait for a table.", "options": ["True", "False", "Not Given"], "answer": 0, "explain": "\"at breakfast time people often wait outside\" → True."},
+        {"type": "tfng", "q": "Mai works in the shop every day.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"His daughter Mai helps him on weekends\": chỉ cuối tuần → False."},
+        {"type": "short", "note": "Một từ hoặc một số", "q": "How many hours does Mr Hoa cook the soup?", "answer": "ten", "accept": ["10", "ten hours", "10 hours"], "explain": "\"cooks the soup for ten hours\""},
+        {"type": "short", "note": "Không quá hai từ", "q": "What does Mr Hoa need before he can open a second shop?", "answer": "a cook", "accept": ["cook", "good cook", "a good cook"], "explain": "\"he is still looking for a good cook\""}
+      ]
+    },
+    {
+      "id": "rd-a2-03",
+      "em": "📱",
+      "min": 6,
+      "title": "A week without a phone",
+      "tip": "Câu hỏi thường đi theo thứ tự của bài. Làm xong câu 1 thì tìm câu 2 ở phía sau.",
+      "text": "Last week Tuan's English teacher gave the class a strange homework task: live for seven days without a phone. Most students laughed, but Tuan decided to try.\n\nThe first two days were very difficult. He did not know the time, and he missed a message about football practice. On the third day he bought a cheap watch.\n\nAfter that, things got better. In the evenings he read a comic book, played chess with his brother and went to bed earlier. He felt less tired in class.\n\nAt the end of the week Tuan wrote a report for his teacher. He said he would not stop using his phone, but he would turn it off one hour before sleeping. Only five students in the class finished the task.",
+      "questions": [
+        {"type": "mcq", "q": "What problem did Tuan have at the start?", "options": ["He forgot his homework", "He was ill", "He lost his watch", "He did not know the time"], "answer": 3, "explain": "\"He did not know the time, and he missed a message about football practice.\""},
+        {"type": "mcq", "q": "What will Tuan do from now on?", "options": ["Buy a new phone", "Stop using his phone", "Turn his phone off an hour before bed", "Play chess every night"], "answer": 2, "explain": "\"he would turn it off one hour before sleeping\". Bài nói rõ cậu sẽ không bỏ hẳn điện thoại."},
+        {"type": "tfng", "q": "Tuan bought a watch on the third day.", "options": ["True", "False", "Not Given"], "answer": 0, "explain": "\"On the third day he bought a cheap watch.\" → True."},
+        {"type": "tfng", "q": "Tuan's brother also lived without a phone.", "options": ["True", "False", "Not Given"], "answer": 2, "explain": "Bài chỉ nói hai anh em chơi cờ, không nói anh trai có bỏ điện thoại không → Not Given."},
+        {"type": "short", "note": "Không quá hai từ", "q": "What did Tuan read in the evenings?", "answer": "a comic book", "accept": ["comic book", "comic", "a comic", "comic books"], "explain": "\"he read a comic book\""},
+        {"type": "short", "note": "Một từ hoặc một số", "q": "How many students finished the task?", "answer": "five", "accept": ["5"], "explain": "\"Only five students in the class finished the task.\""}
+      ]
+    },
+    {
+      "id": "rd-a2-04",
+      "em": "🏖️",
+      "min": 6,
+      "title": "A notice at the beach",
+      "tip": "Với bài thông báo, để ý số giờ, giá tiền và chữ \"không được\" (must not, do not).",
+      "text": "Welcome to Sao Beach! Please read these rules.\n\nLifeguards work here every day from 7 a.m. to 5 p.m. Please swim only between the red and yellow flags. Do not swim when you see a black flag, because the sea is dangerous.\n\nYou can rent chairs and umbrellas at the blue hut. One chair costs 30,000 dong for the whole day. Children under six can use a chair for free.\n\nDogs are welcome on the beach before 8 a.m. and after 6 p.m. Please do not leave rubbish on the sand. There are bins next to the car park.\n\nIf you lose something, go to the information office near the main gate. It is open until 9 p.m.",
+      "questions": [
+        {"type": "mcq", "q": "Where should people swim?", "options": ["In front of the blue hut", "Near the black flag", "Between the red and yellow flags", "Next to the car park"], "answer": 2, "explain": "\"swim only between the red and yellow flags\""},
+        {"type": "mcq", "q": "How much does a chair cost for a four-year-old child?", "options": ["Nothing", "60,000 dong", "15,000 dong", "30,000 dong"], "answer": 0, "explain": "\"Children under six can use a chair for free\": bốn tuổi là dưới sáu → miễn phí."},
+        {"type": "tfng", "q": "People can bring dogs to the beach at midday.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "Chó chỉ được vào trước 8 giờ sáng và sau 6 giờ chiều; buổi trưa không được → False."},
+        {"type": "tfng", "q": "The car park is free.", "options": ["True", "False", "Not Given"], "answer": 2, "explain": "Bài chỉ nói thùng rác ở cạnh bãi xe, không nói giá gửi xe → Not Given."},
+        {"type": "short", "note": "Không quá hai từ", "q": "What colour flag means the sea is dangerous?", "answer": "black", "accept": ["a black flag", "black flag"], "explain": "\"Do not swim when you see a black flag, because the sea is dangerous.\""},
+        {"type": "short", "note": "Không quá hai từ", "q": "Where should you go if you lose your bag?", "answer": "information office", "accept": ["the information office"], "explain": "\"If you lose something, go to the information office\""}
+      ]
+    },
+    {
+      "id": "rd-a2-05",
+      "em": "👵",
+      "min": 7,
+      "title": "My grandmother's garden",
+      "tip": "Câu hỏi thường dùng từ khác nghĩa tương đương với bài (ví dụ: every day = daily). Tìm ý, đừng chỉ tìm từ giống hệt.",
+      "text": "My grandmother is seventy-two, but she works in her garden every morning. Her garden is behind the house and it is not very big, but it is full of plants.\n\nShe grows tomatoes, chillies, morning glory and herbs. She never buys these vegetables at the market. When she has too many, she gives them to the neighbours. In return, the neighbours sometimes bring her fish or rice cakes.\n\nGrandmother does not use chemicals. Instead, she makes her own fertiliser from vegetable skins and tea leaves. She says it is cheaper and better for the soil.\n\nEvery summer I stay with her for two weeks. I help her to water the plants in the evening, when the sun is not so hot. Next year she wants to teach me how to grow lemons.",
+      "questions": [
+        {"type": "mcq", "q": "What does Grandmother do with extra vegetables?", "options": ["Sells them at the market", "Gives them to neighbours", "Throws them away", "Feeds them to her fish"], "answer": 1, "explain": "\"When she has too many, she gives them to the neighbours.\""},
+        {"type": "mcq", "q": "Why does the writer water the plants in the evening?", "options": ["The neighbours help", "Grandmother is busy", "It is cooler", "There is more water"], "answer": 2, "explain": "\"in the evening, when the sun is not so hot\" = trời mát hơn."},
+        {"type": "tfng", "q": "Grandmother's garden is very large.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"it is not very big\" → False."},
+        {"type": "tfng", "q": "Grandmother makes fertiliser from tea leaves.", "options": ["True", "False", "Not Given"], "answer": 0, "explain": "\"she makes her own fertiliser from vegetable skins and tea leaves\" → True."},
+        {"type": "short", "note": "Không quá hai từ", "q": "How long does the writer stay with Grandmother each summer?", "answer": "two weeks", "accept": ["2 weeks"], "explain": "\"Every summer I stay with her for two weeks.\""},
+        {"type": "short", "note": "Một từ", "q": "What fruit will Grandmother teach the writer to grow?", "answer": "lemons", "accept": ["lemon"], "explain": "\"she wants to teach me how to grow lemons\""}
+      ]
+    },
+    {
+      "id": "rd-a2-06",
+      "em": "🚌",
+      "min": 7,
+      "title": "The school bus",
+      "tip": "Với câu hỏi số, viết đúng con số trong bài. Viết số (12) hay chữ (twelve) đều được.",
+      "text": "From next Monday, Hoa Binh School will have a new school bus service. The bus has thirty seats and it is yellow with a green stripe.\n\nThe bus leaves the city library at 6.30 a.m. and stops at the post office, the sports centre and Le Loi Park. It arrives at school at 7.10 a.m. In the afternoon it leaves school at 4.45 p.m. and goes back the same way.\n\nA ticket for one month costs 250,000 dong. Students can buy tickets from Ms Thu in the school office between 8 a.m. and 11 a.m. Students with a brother or sister on the bus get a ten percent discount.\n\nThere is no bus on Saturdays. If you have any questions, please email the school office.",
+      "questions": [
+        {"type": "mcq", "q": "Where does the bus start in the morning?", "options": ["Le Loi Park", "The city library", "The post office", "The sports centre"], "answer": 1, "explain": "\"The bus leaves the city library at 6.30 a.m.\""},
+        {"type": "mcq", "q": "Who can get a cheaper ticket?", "options": ["Students in the first year", "Students who live near the park", "Students whose brother or sister uses the bus", "Students who buy before 8 a.m."], "answer": 2, "explain": "\"Students with a brother or sister on the bus get a ten percent discount.\""},
+        {"type": "tfng", "q": "The bus runs on Saturdays.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"There is no bus on Saturdays.\" → False."},
+        {"type": "tfng", "q": "The bus driver is a woman.", "options": ["True", "False", "Not Given"], "answer": 2, "explain": "Ms Thu bán vé ở văn phòng; bài không nói gì về tài xế → Not Given."},
+        {"type": "short", "note": "Một số", "q": "How many seats does the bus have?", "answer": "thirty", "accept": ["30"], "explain": "\"The bus has thirty seats\""},
+        {"type": "short", "note": "Không quá hai từ", "q": "Where can students buy tickets?", "answer": "school office", "accept": ["the school office", "office"], "explain": "\"buy tickets from Ms Thu in the school office\""}
+      ]
+    },
+    {
+      "id": "rd-a2-07",
+      "em": "🐶",
+      "min": 7,
+      "title": "Lucky the dog",
+      "tip": "Đọc lướt một lượt để biết câu chuyện, rồi mới đọc kỹ từng chỗ có đáp án.",
+      "text": "One rainy evening last winter, Minh heard a noise outside his door. It was a small brown dog. It was wet, hungry and it had no collar.\n\nMinh gave the dog some rice and chicken and let it sleep in the kitchen. The next day he put photos of the dog on a website for lost pets, but nobody called.\n\nAfter two weeks, Minh's parents said he could keep the dog. He called it Lucky. Lucky is now part of the family. He sleeps next to Minh's bed and waits at the gate when Minh comes home from school.\n\nMinh takes Lucky to the vet twice a year. The vet says Lucky is about three years old and very healthy. Minh's only problem is that Lucky loves to eat his shoes.",
+      "questions": [
+        {"type": "mcq", "q": "How did the dog look when Minh found it?", "options": ["Wet and hungry", "Big and angry", "Old and ill", "Clean and happy"], "answer": 0, "explain": "\"It was wet, hungry and it had no collar.\""},
+        {"type": "mcq", "q": "What is the problem with Lucky?", "options": ["He is often ill", "He runs away", "He barks at night", "He eats Minh's shoes"], "answer": 3, "explain": "\"Lucky loves to eat his shoes\""},
+        {"type": "tfng", "q": "The dog's owner called Minh after a few days.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"nobody called\" → False."},
+        {"type": "tfng", "q": "Lucky sleeps in Minh's bedroom.", "options": ["True", "False", "Not Given"], "answer": 0, "explain": "\"He sleeps next to Minh's bed\": giường Minh ở phòng ngủ → True."},
+        {"type": "short", "note": "Không quá hai từ", "q": "What did Minh first give the dog to eat?", "answer": "rice and chicken", "accept": ["rice chicken", "chicken and rice"], "explain": "\"Minh gave the dog some rice and chicken\""},
+        {"type": "short", "note": "Một từ hoặc một số", "q": "How many times a year does Lucky see the vet?", "answer": "twice", "accept": ["two", "2", "two times", "2 times"], "explain": "\"Minh takes Lucky to the vet twice a year.\""}
+      ]
+    },
+    {
+      "id": "rd-a2-08",
+      "em": "🧑‍🍳",
+      "min": 7,
+      "title": "A cooking class for teenagers",
+      "tip": "Bài quảng cáo thường có: thời gian, địa điểm, giá, cần mang gì. Câu hỏi hay hỏi đúng những ý này.",
+      "text": "Do you want to learn to cook? Join our Saturday Cooking Club for teenagers aged 13 to 17!\n\nIn each class you will learn to make one main dish and one dessert. In the first month we will cook Vietnamese food, like spring rolls and sweet soup. In the second month we will try Italian and Japanese food.\n\nClasses are on Saturday mornings from 9 to 11.30 at the Community Centre, Room 4. There are only twelve places in each class, so book early.\n\nThe club costs 600,000 dong a month. This includes all the food. Please bring an apron and a box to take your food home. At the end of the course every student gets a certificate and a small recipe book.\n\nTo book, call Chef Linh on 0905 123 456.",
+      "questions": [
+        {"type": "mcq", "q": "Who can join the club?", "options": ["Anyone", "Adults only", "Children under 13", "Teenagers from 13 to 17"], "answer": 3, "explain": "\"for teenagers aged 13 to 17\""},
+        {"type": "mcq", "q": "What will students cook in the second month?", "options": ["Italian and Japanese food", "Spring rolls", "Sweet soup", "Only desserts"], "answer": 0, "explain": "\"In the second month we will try Italian and Japanese food.\""},
+        {"type": "tfng", "q": "Students must pay extra for the food.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"This includes all the food\": giá đã gồm thực phẩm → False."},
+        {"type": "tfng", "q": "Chef Linh has worked in Japan.", "options": ["True", "False", "Not Given"], "answer": 2, "explain": "Bài không nói về kinh nghiệm của đầu bếp Linh → Not Given."},
+        {"type": "short", "note": "Một từ", "q": "What item of clothing should students bring?", "answer": "apron", "accept": ["an apron"], "explain": "\"Please bring an apron\""},
+        {"type": "short", "note": "Không quá hai từ", "q": "What do students get at the end, together with a certificate?", "answer": "recipe book", "accept": ["a recipe book", "small recipe book", "a small recipe book"], "explain": "\"every student gets a certificate and a small recipe book\""}
+      ]
+    },
+    {
+      "id": "rd-a2-09",
+      "em": "🌧️",
+      "min": 7,
+      "title": "The rainy season",
+      "tip": "Đáp án Not Given hay gặp khi câu hỏi nhắc tới điều bài không đề cập. Đừng đoán bằng hiểu biết riêng của bạn.",
+      "text": "In the south of Vietnam, the rainy season starts in May and ends in November. It does not rain all day. Usually the morning is sunny, and then there is a heavy storm in the afternoon for one or two hours.\n\nMany people carry a raincoat in their motorbike seat. When the rain starts, they stop at the side of the road and put it on. Some people wait in a café until the rain stops.\n\nThe rain can cause problems. Some streets are flooded, and traffic becomes very slow. But farmers are happy because the rice fields need a lot of water.\n\nChildren like the rainy season too. They play football in the rain and float paper boats in the water.",
+      "questions": [
+        {"type": "mcq", "q": "When does it usually rain?", "options": ["In the afternoon", "All day", "Early in the morning", "At night"], "answer": 0, "explain": "\"Usually the morning is sunny, and then there is a heavy storm in the afternoon\""},
+        {"type": "mcq", "q": "Why are farmers happy?", "options": ["They can rest at home", "Cafés are busy", "Traffic is slow", "Rice needs a lot of water"], "answer": 3, "explain": "\"the rice fields need a lot of water\""},
+        {"type": "tfng", "q": "The rainy season lasts about seven months.", "options": ["True", "False", "Not Given"], "answer": 0, "explain": "Từ tháng 5 tới tháng 11 là khoảng bảy tháng → True."},
+        {"type": "tfng", "q": "Most schools close when there is a flood.", "options": ["True", "False", "Not Given"], "answer": 2, "explain": "Bài nói đường ngập, xe chậm, không nói trường học → Not Given."},
+        {"type": "short", "note": "Một từ", "q": "Where do many people keep their raincoat?", "answer": "seat", "accept": ["motorbike seat", "in the seat", "the seat"], "explain": "\"carry a raincoat in their motorbike seat\""},
+        {"type": "short", "note": "Không quá hai từ", "q": "What do children float in the water?", "answer": "paper boats", "accept": ["boats", "paper boat"], "explain": "\"float paper boats in the water\""}
+      ]
+    },
+    {
+      "id": "rd-a2-10",
+      "em": "🏃",
+      "min": 7,
+      "title": "My first 5 km race",
+      "tip": "Khi trả lời ngắn, chép đúng từ trong bài và giữ đúng giới hạn số từ.",
+      "text": "Three months ago I could not run for more than five minutes. Then my friend Thao asked me to join a 5 km charity race in our city. The money from the race helps children's hospitals.\n\nI started training slowly. On Mondays, Wednesdays and Fridays I ran in the park near my house before work. Every week I ran a little further. Thao gave me a training plan and told me to drink lots of water.\n\nThe race was on a Sunday in March. More than two thousand people took part. I finished in thirty-four minutes. I was not fast, but I did not stop once, and I was very proud.\n\nNow I run three times a week. Next year Thao and I want to try a 10 km race.",
+      "questions": [
+        {"type": "mcq", "q": "Who did the race help?", "options": ["Animal shelters", "Old people", "Children's hospitals", "Schools in the city"], "answer": 2, "explain": "\"The money from the race helps children's hospitals.\""},
+        {"type": "mcq", "q": "When did the writer usually train?", "options": ["At lunchtime", "Before work", "After dinner", "On Sundays"], "answer": 1, "explain": "\"I ran in the park near my house before work\""},
+        {"type": "tfng", "q": "The writer stopped to rest during the race.", "options": ["True", "False", "Not Given"], "answer": 1, "explain": "\"I did not stop once\" → False."},
+        {"type": "tfng", "q": "Thao finished the race before the writer.", "options": ["True", "False", "Not Given"], "answer": 2, "explain": "Bài không nói Thao về đích lúc nào → Not Given."},
+        {"type": "short", "note": "Một từ", "q": "In which month was the race?", "answer": "March", "explain": "\"The race was on a Sunday in March.\""},
+        {"type": "short", "note": "Không quá hai từ", "q": "How long did the writer take to finish?", "answer": "thirty-four minutes", "accept": ["34 minutes", "thirty four minutes", "34"], "explain": "\"I finished in thirty-four minutes.\""}
+      ]
+    }
+  ]
+}

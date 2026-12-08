@@ -17,6 +17,7 @@ import { icsFile, gcalLink, enableNotifications, testNotification, registerSWUpd
 import { autoFeed as feedVocab, feedInfo as vocabFeedInfo } from './js/vocab-feed.js';
 import { viewCourse as gcCourse, viewLesson as gcLesson, courseSummary as gcSummary } from './js/grammar.js';
 import { viewPath, pathFeed, pathNext, pathSummary, curIndex, curTopic, addTopic } from './js/path.js';
+import { readingPack, readingNext, withProgress, Q_TYPE } from './js/reading.js';
 
 let S = { ...DEFAULTS };
 const curRule = () => discRule(S.disciplineMode);
@@ -85,7 +86,7 @@ async function nextStep() {
   if (!L.linked && words.filter((c) => findTerm(c.example, c.front)).length >= 3) return { em: '📝', t: 'Điền từ vào đoạn', d: 'Bài tập liên kết: dùng từ của nhiều bài trong ngữ cảnh', act: () => startGame('cloze', words, 'Điền từ vào đoạn') };
   const pickText = (kind) => texts.filter((t) => t.kind === kind).sort((a, b) => (a.lastDone || 0) - (b.lastDone || 0))[0];
   const lt = pickText('listening'); if (!L.listening && lt) return { em: '🎧', t: `Nghe: ${lt.title}`, d: 'Nghe trước, chưa xem lời bài', act: () => go('practice', lt.id, lt.title) };
-  const rt = pickText('reading'); if (!L.reading && rt) return { em: '📖', t: `Đọc: ${rt.title}`, d: 'Từ đã học sẽ được tô sáng trong bài', act: () => go('practice', rt.id, rt.title) };
+  const rt = (await readingNext(texts)) || pickText('reading'); if (!L.reading && rt) return { em: '📖', t: `Đọc: ${rt.title}`, d: rt.pack ? `${rt.level} · ${rt.questions.length} câu · khoảng ${rt.min || 8} phút` : 'Từ đã học sẽ được tô sáng trong bài', act: () => go('practice', rt.id, rt.title) };
   if (words.length >= 3) return { em: '🌿', t: 'Xong việc hôm nay! Thêm 1 bài viết?', d: 'Viết câu dùng 3 từ từ các chủ đề khác nhau', act: () => startGame('write', words, 'Viết câu nối chủ đề') };
   const ps = await pathSummary(RANK.tier || 0);
   if (ps?.cur) return { em: '🧭', t: 'Xem lộ trình học', d: `Bước ${ps.curN}/${ps.total}: ${ps.cur.title} · chủ đề mới tự vào Ôn tập mỗi ngày`, act: () => go('library', 'path', 'Lộ trình học') };
@@ -807,9 +808,16 @@ Object.assign(GAMES, {
 
 async function viewPractice(el) {
   const texts = (await all('texts')).filter((t) => t.kind === 'reading' || t.kind === 'listening');
-  if (state.sub) { const t = texts.find((x) => x.id === state.sub); if (t) return viewText(el, t, (await all('cards')).filter((c) => c.type !== 'grammar')); }
+  const pack = (await readingPack()).map((p) => withProgress(p, texts.find((x) => x.id === p.id)));
+  if (state.sub) { const t = pack.find((x) => x.id === state.sub) || texts.find((x) => x.id === state.sub); if (t) return viewText(el, t, (await all('cards')).filter((c) => c.type !== 'grammar')); }
   const kind = (await getMeta('practiceKind', 'listening'));
-  const list = texts.filter((t) => t.kind === kind);
+  const packIds = new Set(pack.map((p) => p.id));
+  const list = texts.filter((t) => t.kind === kind && !packIds.has(t.id));
+  const row = (t) => `<div class="link-row" data-open="${esc(t.id)}" data-title="${esc(t.title)}"><span class="em">${t.pack ? (t.em || '📄') : kind === 'reading' ? '📄' : '🎙️'}</span><div class="grow"><div class="t">${esc(t.title)}</div><div class="muted small">${t.pack ? `${t.level} · ${t.questions.length} câu · ${t.min || 8} phút` : esc(t.lesson) + ` · ${t.questions.length} câu hỏi`}${t.best != null ? ` · Tốt nhất ${t.best}/${t.questions.length}` : ''}</div></div>${t.best != null ? '<span class="tag green">✓</span>' : '<span class="muted">›</span>'}</div>`;
+  const packHTML = kind !== 'reading' ? '' : ['A2', 'B1', 'B2'].map((lv) => {
+    const ps = pack.filter((p) => p.level === lv); if (!ps.length) return ''; const dn = ps.filter((p) => p.best != null).length;
+    return `<div class="section">📚 Gói Đọc ${lv} <span class="muted small">· ${dn}/${ps.length} bài</span></div><div class="list" style="border-top:0">${ps.map(row).join('')}</div>`;
+  }).join('');
   const chips = `<div class="chips">${[['listening', '🎧 Nghe'], ['reading', '📖 Đọc'], ['pron', '🗣️ Phát âm'], ['ipa', '🔤 IPA'], ['speak', '💬 Nói'], ['write', '✍️ Viết']].map(([k, l]) => `<button class="chip ${kind === k ? 'on' : ''}" data-k="${k}">${l}</button>`).join('')}</div>`;
   const sub = { pron: viewPron, ipa: viewIPA, speak: viewSpeak, write: viewWrite }[kind];
   if (sub) {
@@ -818,15 +826,16 @@ async function viewPractice(el) {
     const ch = el.querySelector('.chip.on'); ch?.scrollIntoView({ inline: 'center', block: 'nearest' });
     return sub($('#pz'));
   }
-  el.innerHTML = `${chips}
-  ${list.length ? '<div class="list" style="border-top:0">' + list.map((t) => `<div class="link-row" data-open="${esc(t.id)}" data-title="${esc(t.title)}"><span class="em">${kind === 'reading' ? '📄' : '🎙️'}</span><div class="grow"><div class="t">${esc(t.title)}</div><div class="muted small">${esc(t.lesson)} · ${t.questions.length} câu hỏi${t.best != null ? ` · Tốt nhất ${t.best}/${t.questions.length}` : ''}</div></div><span class="muted">›</span></div>`).join('') + '</div>'
-      : `<div class="callout"><div class="ci">📭</div><div class="grow small">Chưa có bài ${kind === 'reading' ? 'đọc' : 'nghe'}. Gửi ảnh bài học cho Claude để nhận bài nhập vào đây.</div></div>`}
+  el.innerHTML = `${chips}${packHTML}${packHTML && list.length ? '<div class="section">📥 Bài của bạn</div>' : ''}
+  ${list.length ? '<div class="list" style="border-top:0">' + list.map(row).join('') + '</div>'
+      : packHTML ? '' : `<div class="callout"><div class="ci">📭</div><div class="grow small">Chưa có bài ${kind === 'reading' ? 'đọc' : 'nghe'}. Gửi ảnh bài học cho Claude để nhận bài nhập vào đây.</div></div>`}
   ${kind === 'listening' ? '<p class="muted small" style="margin-top:14px">Bài nghe dùng giọng đọc có sẵn trên máy (giọng Anh). Nếu bài có đường link âm thanh thật, app sẽ phát âm thanh đó.</p>' : ''}`;
   el.querySelectorAll('[data-k]').forEach((b) => b.onclick = async () => { await setMeta('practiceKind', b.dataset.k); viewPractice(el); });
   el.querySelectorAll('[data-open]').forEach((b) => b.onclick = () => go('practice', b.dataset.open, b.dataset.title));
 }
 function answerIndex(q) { if (typeof q.answer === 'number') return q.answer; if (q.options) { const i = q.options.findIndex((o) => norm(o) === norm(q.answer)); if (i >= 0) return i; const L = String(q.answer).trim().toUpperCase(); if (/^[A-H]$/.test(L)) return L.charCodeAt(0) - 65; } return -1; }
 // Tô sáng từ đã có trong kho khi xuất hiện trong bài nghe/đọc
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 function highlight(text, cards, found) {
   const ranges = [];
   for (const c of [...cards].sort((a, b) => b.front.length - a.front.length)) {
@@ -845,10 +854,10 @@ function viewText(el, t, cards = []) {
     let score = 0;
     const qs = t.questions.map((q, i) => {
       const ai = answerIndex(q); const pick = st.picks[i];
-      const ok = q.options ? pick === ai : norm(pick) === norm(q.answer);
+      const ok = q.options ? pick === ai : [q.answer, ...(q.accept || [])].some((a) => norm(pick) === norm(a));
       if (st.submitted && ok) score++;
-      return `<div class="q"><div><b>${i + 1}.</b> ${esc(q.q || q.question)}</div>
-      ${q.options ? `<div class="opts">${q.options.map((o, k) => {
+      return `<div class="q">${q.type && Q_TYPE[q.type] && q.type !== t.questions[i - 1]?.type ? `<div class="qtype">${Q_TYPE[q.type]}${q.note ? ` · ${esc(q.note)}` : ''}</div>` : ''}<div><b>${i + 1}.</b> ${esc(q.q || q.question)}</div>
+      ${q.options ? `<div class="opts${q.options.every((o) => String(o).length <= 9) ? ' inline' : ''}">${q.options.map((o, k) => {
         const cls = !st.submitted ? (pick === k ? 'sel' : '') : k === ai ? 'right' : pick === k ? 'wrong' : '';
         return `<button class="btn opt ${cls}" data-q="${i}" data-o="${k}" ${st.submitted ? 'disabled' : ''}>${esc(o)}</button>`;
       }).join('')}</div>`
@@ -856,12 +865,12 @@ function viewText(el, t, cards = []) {
       ${st.submitted && q.explain ? `<div class="explain">${esc(q.explain)}</div>` : ''}</div>`;
     }).join('');
     st.score = score;
-    el.innerHTML = `<div class="card"><h2>${esc(t.title)}</h2><div class="muted small">${esc(t.lesson)}</div>
+    el.innerHTML = `<div class="card"><h2>${esc(t.title)}</h2><div class="muted small">${esc(t.lesson)}${t.pack ? ` · ${t.questions.length} câu · khoảng ${t.min || 8} phút` : ''}</div>${t.tip && !st.submitted ? `<div class="note" style="margin-top:10px">💡 ${esc(t.tip)}</div>` : ''}
       ${listening ? (t.audio ? `<audio controls src="${esc(t.audio)}" style="width:100%;margin-top:10px"></audio>`
         : `<div class="row" style="margin-top:10px"><button class="btn primary" id="play">▶ Nghe</button><button class="btn" id="stop">⏹</button>
           <select id="rate" style="width:auto">${[0.7, 0.8, 0.9, 1, 1.1].map((r) => `<option ${r === st.rate ? 'selected' : ''} value="${r}">${r}×</option>`).join('')}</select></div>`)
         + `<button class="btn block" style="margin-top:8px" id="tog">${st.showText ? 'Ẩn lời bài nghe' : 'Hiện lời bài nghe (nghe trước, xem sau)'}</button>` : ''}
-      ${st.showText ? (() => { const found = new Set(); const html = t.text.split(/\n\s*\n|\n/).map((p) => `<p>${highlight(p, cards, found)}</p>`).join(''); return `<div class="passage" style="margin-top:12px">${html}</div>${found.size ? `<div class="note"><b>${found.size} từ của bạn trong bài</b> (chạm từ tô sáng để xem nghĩa): ${[...found].map((c) => `<span class="tag blue">${esc(c.front)}</span>`).join(' ')}</div>` : ''}`; })() : ''}</div>
+      ${st.showText ? (() => { const found = new Set(); const html = t.text.split(/\n\s*\n|\n/).map((p, k) => `<p>${t.lettered ? `<b class="plet">${String.fromCharCode(65 + k)}</b> ` : ''}${highlight(p, cards, found)}</p>`).join(''); return `<div class="passage" style="margin-top:12px">${html}</div>${found.size ? `<div class="note"><b>${found.size} từ của bạn trong bài</b> (chạm từ tô sáng để xem nghĩa): ${[...found].map((c) => `<span class="tag blue">${esc(c.front)}</span>`).join(' ')}</div>` : ''}`; })() : ''}</div>
     <div class="card"><h2>Câu hỏi</h2>${qs || '<p class="muted">Bài này chưa có câu hỏi.</p>'}
       ${st.submitted ? `<p style="font-weight:700">Kết quả: ${score}/${t.questions.length}</p><button class="btn block" id="redo">Làm lại</button>${st.nx ? `<div style="margin-top:12px">${nextCard(st.nx)}</div>` : ''}`
         : t.questions.length ? '<button class="btn primary block" style="margin-top:10px" id="submit">Nộp bài</button>' : ''}</div>`;
@@ -1240,7 +1249,7 @@ function slotsCardHTML(disc) {
 }
 
 /* ================= Nhiệm vụ: ngày, thử thách, tuần, thành tích ================= */
-const hasText = (kind) => ({ texts }) => texts.some((t) => t.kind === kind);
+const hasText = (kind) => ({ texts }) => kind === 'reading' || texts.some((t) => t.kind === kind); // Đọc luôn có Gói Đọc
 const hasGram = ({ cards }) => cards.some((c) => c.type === 'grammar');
 const hasWords = (n) => ({ cards }) => cards.filter((c) => c.type !== 'grammar').length >= n;
 const QUESTS = [

@@ -89,6 +89,8 @@ main{padding:0 20px calc(96px + var(--safe-b));max-width:720px;margin:0 auto}
 /* Lựa chọn */
 .opts{display:grid;gap:6px}
 .opt{text-align:left;justify-content:flex-start;font-weight:400}
+.opts.inline{grid-auto-flow:column;grid-auto-columns:1fr}
+.opts.inline .opt{justify-content:center;text-align:center;padding-left:4px;padding-right:4px}
 .opt.sel{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
 .opt.right{background:var(--green-bg);border-color:color-mix(in srgb,var(--green) 50%,transparent);color:var(--green)}
 .opt.wrong{background:var(--red-bg);border-color:color-mix(in srgb,var(--red) 50%,transparent);color:var(--red)}
@@ -124,6 +126,8 @@ label{display:block;font-size:.84rem;margin:10px 0 4px;color:var(--muted)}
 .link-row .t{font-weight:500}
 .passage{font-family:var(--serif);font-size:1.05rem;line-height:1.7}
 .passage p{margin:0 0 12px}
+.passage .plet{display:inline-block;min-width:1.4em;font-family:var(--font);color:var(--blue-tx)}
+.q .qtype{display:inline-block;font-size:.75rem;font-weight:600;color:var(--blue-tx);background:var(--blue-bg);border-radius:4px;padding:1px 6px;margin-bottom:6px}
 .q{padding:12px 0;border-top:1px solid var(--line)}
 .q .opts{margin-top:8px}
 .explain{font-size:.88rem;margin-top:8px;padding:8px 12px;border-radius:4px;background:var(--gray-bg);border-left:3px solid var(--text)}
