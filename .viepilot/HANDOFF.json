@@ -6,10 +6,10 @@
     "docs/PLAN.md",
     "docs/brainstorm/session-2026-12-07.md"
   ],
-  "current_phase": 6,
-  "current_task": "6.4",
-  "status": "phase_complete_awaiting_deploy_approval",
-  "next_action": "Hỏi người học trước khi gộp/đẩy feat/vocab-bank (v1.10.0) lên main; sau đó tiếp Phase 1",
+  "current_phase": 2,
+  "current_task": "2.1",
+  "status": "phase1_and_phase6_complete_awaiting_deploy_approval",
+  "next_action": "Hoàn tất build Kho từ đủ 8.648 từ, sau đó hỏi người học trước khi gộp/đẩy feat/vocab-bank (v1.11.0) lên main",
   "constraints": [
     "Không đẩy main khi chưa hỏi người học",
     "Tăng VERSION trong sw.js mỗi thay đổi",

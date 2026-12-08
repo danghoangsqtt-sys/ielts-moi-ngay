@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.10.0 (service worker `ielts-v19`, gói hình `ielts-assets-v1`)
+Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.11.0 (service worker `ielts-v20`, gói hình `ielts-assets-v1`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -128,8 +128,8 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 
 ### 4.14 Kỷ luật học tập & Kiểm tra trí nhớ (v1.10)
 - **3 phiên học/ngày**: chia 3 khung cố định Sáng (`<12h`), Chiều (`12h–18h`), Tối (`≥18h`), tự đánh dấu khi làm xong hoạt động học (không tự tick). Nhắc học 3 lần/ngày bằng tệp lịch `.ics` (3 sự kiện lặp hằng ngày) và 3 link Google Calendar; chỉnh được 3 khung giờ trong Cài đặt.
-- **Phạt thiếu phiên**: ngày có học nhưng thiếu phiên sẽ trừ 15 EXP và 20 vàng mỗi phiên thiếu.
-- **Bỏ ≥ 1 ngày không học & không làm quest**: trừ 30 EXP, 60 vàng, 5 điểm mỗi chỉ số (ngày liên tiếp thứ 2: -8 điểm, ngày 3+: -10 điểm/ngày) và bật **Bài kiểm tra trí nhớ bắt buộc** (10 câu, ưu tiên từ đã học, đạt ≥ 70%). Trượt bị phạt nặng thêm: -15% chỉ số hiện tại (tối thiểu -5 điểm), -50 vàng, -40 EXP và đưa toàn bộ từ sai về ôn ngay (`markWeak`).
+- **Phạt thiếu phiên & Chế độ kỷ luật**: hỗ trợ 3 mức (Nhẹ / Nghiêm vừa / Rất gắt) chỉnh trong Cài đặt. Mặc định Nghiêm vừa: ngày có học nhưng thiếu phiên trừ 15 EXP và 20 vàng mỗi phiên thiếu.
+- **Bỏ ≥ 1 ngày không học & không làm quest**: trừ 30 EXP, 60 vàng, 5 điểm mỗi chỉ số (ngày liên tiếp thứ 2: -8 điểm, ngày 3+: -10 điểm/ngày) và bật **Bài kiểm tra trí nhớ bắt buộc** (10 câu, ưu tiên từ đã học, đạt ≥ 70%), đồng thời **tạm khoá thưởng mới** cho tới khi nộp bài. Trượt bị phạt nặng thêm: -15% chỉ số hiện tại (tối thiểu -5 điểm), -50 vàng, -40 EXP và đưa toàn bộ từ sai về ôn ngay (`markWeak`). Xem được lịch sử kỷ luật 30 ngày ngay trên màn Hôm nay.
 - **Tụt bậc**: khi 7 chỉ số tụt về trung bình 0 và đang ở bậc > 0, tự động tụt bậc (`rank.tier` giảm, đổi Band & ảnh nhân vật; sàn bậc 0, không âm).
 - **Bùa giữ chuỗi (`freeze`)**: ngày được đóng băng được miễn phạt vắng mặt và không kích hoạt bài kiểm tra trí nhớ. Không phạt hồi tố ngày trước khi bật tính năng.
 
@@ -137,7 +137,8 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 
 | Khoá `meta` | Nội dung |
 |---|---|
-| `settings` | newPerDay, remindTime, remindTimes[3], rate, accent, autoOpen, target |
+| `settings` | newPerDay, remindTime, remindTimes[3], disciplineMode, rate, accent, autoOpen, target |
+| `schemaVersion` | số phiên bản cấu trúc dữ liệu hiện tại (`1`), quản lý bởi `js/migrate.js` |
 | `log` | theo ngày: reviews, games, grammar, linked, listening, reading, pron, ipa, speak, words, tfbest, boss, bossPerfect, mock, allq, frozen |
 | `hero` | name, hair, xp{kỹ năng}, base{kỹ năng} |
 | `wallet`, `inv`, `owned`, `equip`, `boost` | vàng/kim cương, vật phẩm, đồ đã mua, đồ đang dùng, hạn x2 EXP |

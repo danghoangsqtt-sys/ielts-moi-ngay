@@ -43,11 +43,11 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [ ] Bản đồ làng đi lại được: Kaplay (`vendor/kaplay.mjs`, tải khi mở) + Kenney Tiny Town, bản đồ vẽ bằng Tiled
 
 ## v1.4.x · Ổn định và kiểm thử (ưu tiên cao, ~1 tuần)
-- [ ] Script kiểm thử khói Playwright `tests/smoke.mjs`: mở mọi tab, chạy kiểm tra đầu vào, mỗi game 1 lượt, mở rương, mua đồ. Đạt: 0 lỗi console.
-- [ ] Hàm `migrate()` khi khởi động: đổi tên khoá cũ, đặt giá trị mặc định, ghi `schemaVersion`.
-- [ ] Màn hình "Có bản mới, tải lại" khi service worker cập nhật.
-- [ ] Gom các hằng số cân bằng (DIFF, giá vật phẩm, ngưỡng ải) vào một chỗ để dễ chỉnh.
-- [ ] Tách `app.js` (1.800 dòng) thành các module: `db.js`, `srs.js`, `games.js`, `economy.js`, `tests.js`, `views/*.js`.
+- [x] Script kiểm thử khói `tests/smoke.mjs`: mở mọi tab, ôn thẻ, game, mở rương, mua đồ, kỷ luật/tụt bậc, migrate dữ liệu cũ v1.3. Đạt: 7/7 checks, 0 lỗi console.
+- [x] Hàm `migrate()` khi khởi động (`js/migrate.js`): đặt giá trị mặc định, nâng cấp `remindTimes`/rank/discipline, ghi `schemaVersion: 1`, idempotent.
+- [x] Màn hình/thanh thông báo "Có bản mới, tải lại" khi service worker cập nhật (`sw.js` `SKIP_WAITING` + `js/reminders.js`).
+- [x] Gom các hằng số cân bằng (`DIFF`, giá vật phẩm, ngưỡng ải, `STAT_COST`, `PROMO`, `DISCIPLINE_MODES`) vào `js/balance.js`.
+- [x] Tách hạ tầng `app.js` thành 8 module ES gốc (`js/balance.js`, `utils.js`, `db.js`, `migrate.js`, `speech.js`, `srs.js`, `reminders.js`, `vocab-feed.js`), khai báo đủ trong `sw.js` `ASSETS`.
 
 ## v1.5 · Nội dung kiểm tra (~2 tuần, Claude soạn)
 - [ ] Tăng bộ đề lên ≥ 3 lần: mỗi cấp 18 câu từ vựng, 18 câu ngữ pháp, 3 bài đọc, 3 bài nghe.
