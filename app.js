@@ -16,6 +16,7 @@ import { cardId, rungOf, schedule, ivLabel, strength, meter, markWeak, toggleHar
 import { icsFile, gcalLink, enableNotifications, testNotification, registerSWUpdate } from './js/reminders.js';
 import { autoFeed as feedVocab, feedInfo as vocabFeedInfo } from './js/vocab-feed.js';
 import { viewCourse as gcCourse, viewLesson as gcLesson, courseSummary as gcSummary } from './js/grammar.js';
+import { viewPath, pathFeed, pathNext, pathSummary, curIndex, curTopic, addTopic } from './js/path.js';
 
 let S = { ...DEFAULTS };
 const curRule = () => discRule(S.disciplineMode);
@@ -41,7 +42,7 @@ let W3D = null; // mô-đun Thế giới 3D, chỉ tải khi mở game
 function go(tab, sub = null, subTitle = '') { window.speechSynthesis?.cancel(); W3D?.stopWorld3d(); if (tab !== 'review') session = null; state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
 document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => go(b.dataset.tab));
 $('#settingsBtn').onclick = () => go('more');
-$('#backBtn').onclick = () => { if (state.sub === 'test' && test && !test.done && !confirm('Thoát bài kiểm tra? Bài đang làm sẽ không được tính.')) return; if (state.sub === 'test') test = null; if (state.sub?.startsWith('cur:')) return go('library', 'cur', 'Lộ trình chủ đề'); if (state.sub?.startsWith('gram:')) return go('library', 'gram', 'Ngữ pháp nền tảng'); go(state.tab); };
+$('#backBtn').onclick = () => { if (state.sub === 'test' && test && !test.done && !confirm('Thoát bài kiểm tra? Bài đang làm sẽ không được tính.')) return; if (state.sub === 'test') test = null; if (state.from === 'path' && /^(cur|gram):/.test(state.sub || '')) return go('library', 'path', 'Lộ trình học'); if (state.sub?.startsWith('cur:')) return go('library', 'cur', 'Lộ trình chủ đề'); if (state.sub?.startsWith('gram:')) return go('library', 'gram', 'Ngữ pháp nền tảng'); go(state.tab); };
 document.addEventListener('click', (e) => { const s = e.target.closest('[data-say]'); if (s) { e.stopPropagation(); speak(s.dataset.say); } }, true);
 addEventListener('scroll', () => $('.top').classList.toggle('scrolled', scrollY > 40), { passive: true });
 
@@ -70,6 +71,8 @@ async function nextStep() {
   if (n) return { em: '🗂️', t: `Ôn ${n} thẻ`, d: `${due.length} thẻ đến hạn · ${fresh.length} thẻ mới, mỗi thẻ mới kèm 1 bài tập`, act: () => go('review') };
   if (!(await getMeta('placement', null))) return { em: '🧭', t: 'Làm bài kiểm tra đầu vào', d: 'Khoảng 15–20 phút · đo trình độ, lập lộ trình · +150 🪙, 1 🎁', act: () => startTest('placement') };
   if (statFull() && !promoLocked() && RANK.tier < TOP) return { em: '⚔️', t: `Thử thách lên Bậc ${RANK.tier + 1}`, d: `Đủ 100 cả 7 chỉ số · ${promoSpec(RANK.tier + 1)}`, act: () => startTest('promo', RANK.tier + 1) };
+  const pg = await pathNext(RANK.tier || 0).catch(() => null);
+  if (pg) return { em: '📐', t: `Ngữ pháp: ${pg.title}`, d: `Lộ trình học · bước ${pg.n}/${pg.total} · khoảng 10 phút`, act: () => { state.from = 'path'; go('library', 'gram:' + pg.id, pg.title); } };
   const focus = await focusSkills(); const ctx = { texts, cards };
   const q = dailyQuests(ctx).filter((x) => x.id !== 'rev' && (x.v(L) || 0) < x.need).sort((a, b) => focus.includes(b.sk) - focus.includes(a.sk))[0];
   if (q) return { em: q.em, t: q.t, d: `Nhiệm vụ hằng ngày · ${rewardText(questReward(q, focus))}`, act: q.go };
@@ -80,6 +83,8 @@ async function nextStep() {
   const lt = pickText('listening'); if (!L.listening && lt) return { em: '🎧', t: `Nghe: ${lt.title}`, d: 'Nghe trước, chưa xem lời bài', act: () => go('practice', lt.id, lt.title) };
   const rt = pickText('reading'); if (!L.reading && rt) return { em: '📖', t: `Đọc: ${rt.title}`, d: 'Từ đã học sẽ được tô sáng trong bài', act: () => go('practice', rt.id, rt.title) };
   if (words.length >= 3) return { em: '🌿', t: 'Xong việc hôm nay! Thêm 1 bài viết?', d: 'Viết câu dùng 3 từ từ các chủ đề khác nhau', act: () => startGame('write', words, 'Viết câu nối chủ đề') };
+  const ps = await pathSummary(RANK.tier || 0);
+  if (ps?.cur) return { em: '🧭', t: 'Xem lộ trình học', d: `Bước ${ps.curN}/${ps.total}: ${ps.cur.title} · chủ đề mới tự vào Ôn tập mỗi ngày`, act: () => go('library', 'path', 'Lộ trình học') };
   return { em: '📸', t: 'Thêm bài học mới', d: 'Gửi ảnh bài học cho Claude rồi dán vào app', act: () => go('more') };
 }
 const nextCard = (nx) => `<div class="hero next" data-next style="cursor:pointer"><div class="row" style="flex-wrap:nowrap"><span style="font-size:1.6rem">${nx.em}</span>
@@ -2116,11 +2121,12 @@ async function viewWrite(el) {
 
 /* ---------------- Kho bài ---------------- */
 async function viewLibrary(el) {
+  if (state.sub === 'path') return viewPath(el, { go, state, tier: RANK.tier || 0, feed: () => autoFeed() });
   if (state.sub === 'cur') return viewCurriculum(el);
   if (state.sub?.startsWith('cur:')) return viewTopic(el, state.sub.slice(4));
   if (state.sub === 'gram') return gcCourse(el, gcCtx);
   if (state.sub?.startsWith('gram:')) return gcLesson(el, state.sub.slice(5), gcCtx);
-  const cards = await all('cards'); const texts = await all('texts'); const gs_ = await gcSummary();
+  const cards = await all('cards'); const texts = await all('texts'); const gs_ = await gcSummary(); const ps_ = await pathSummary(RANK.tier || 0);
   const f = state.libFilter || 'vocab'; const qv = state.libQuery || '';
   const lessons = [...new Set([...cards.map((c) => c.lesson), ...texts.map((t) => t.lesson)])];
   let body = '';
@@ -2140,8 +2146,9 @@ async function viewLibrary(el) {
       <div class="muted small" style="margin-top:4px"><span class="tag">${esc(c.lesson)}</span> ${c.seen ? `ôn lại sau ${Math.max(0, Math.ceil((c.due - Date.now()) / DAY))} ngày` : 'chưa học'}${c.lapses ? ` · quên ${c.lapses} lần` : ''}</div>
       <button class="btn" style="margin-top:8px;min-height:32px;padding:4px 10px;font-size:.85rem" data-star="${esc(c.id)}">${c.hard ? '☆ Bỏ đánh dấu từ khó' : '⭐ Đánh dấu từ khó'}</button></details>`).join('');
   }
-  el.innerHTML = `<button class="curbanner" id="cur"><span class="cb-em">🗺️</span><span class="grow"><b>Lộ trình chủ đề IELTS</b><span class="small">15 chủ đề · A2 → C1 · từ vựng, collocation có hình minh hoạ</span></span><span class="cb-go">›</span></button>
-  <button class="curbanner gram" id="gram"><span class="cb-em">📐</span><span class="grow"><b>Ngữ pháp nền tảng</b><span class="small">${gs_ ? `${gs_.done}/${gs_.total} bài đã qua` : '20 bài'} · từ câu đơn tới câu phức · A1 → B1</span></span><span class="cb-go">›</span></button>
+  el.innerHTML = `<button class="curbanner path" id="pathB"><span class="cb-em">🧭</span><span class="grow"><b>Lộ trình học IELTS</b><span class="small">${ps_ ? `${ps_.done}/${ps_.total} bước${ps_.cur ? ` · tiếp theo: ${esc(ps_.cur.title)}` : ' · đã xong 🎉'}` : 'Chủ đề + ngữ pháp, tự dẫn bạn đi'}</span></span><span class="cb-go">›</span></button>
+  <div class="minirow"><button class="curbanner mini" id="cur"><span class="cb-em">🗺️</span><span class="grow"><b>Theo chủ đề</b><span class="small">15 chủ đề</span></span></button>
+  <button class="curbanner gram mini" id="gram"><span class="cb-em">📐</span><span class="grow"><b>Ngữ pháp</b><span class="small">${gs_ ? `${gs_.done}/${gs_.total} bài đã qua` : '20 bài'}</span></span></button></div>
   <div class="chips">${[['vocab', 'Từ vựng'], ['colloc', 'Collocation'], ['grammar', 'Ngữ pháp'], ['hard', '⭐ Từ khó'], ['lessons', 'Các bài']].map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
   ${f !== 'lessons' ? `<input type="search" id="q" placeholder="Tìm…" value="${esc(qv)}" style="margin-bottom:6px">` : ''}
   <div class="list">${body || '<p class="muted">Chưa có mục nào.</p>'}</div>
@@ -2149,8 +2156,9 @@ async function viewLibrary(el) {
   el.querySelectorAll('[data-f]').forEach((b) => b.onclick = () => { state.libFilter = b.dataset.f; viewLibrary(el); });
   $('#q') && ($('#q').oninput = (e) => { state.libQuery = e.target.value; clearTimeout(viewLibrary._t); viewLibrary._t = setTimeout(async () => { await viewLibrary(el); const i = $('#q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250); });
   $('#add').onclick = () => go('more');
-  $('#cur').onclick = () => go('library', 'cur', 'Lộ trình chủ đề');
-  $('#gram').onclick = () => go('library', 'gram', 'Ngữ pháp nền tảng');
+  $('#pathB').onclick = () => go('library', 'path', 'Lộ trình học');
+  $('#cur').onclick = () => { state.from = null; go('library', 'cur', 'Lộ trình chủ đề'); };
+  $('#gram').onclick = () => { state.from = null; go('library', 'gram', 'Ngữ pháp nền tảng'); };
   el.querySelectorAll('[data-star]').forEach((b) => b.onclick = async () => { await toggleHard(b.dataset.star); viewLibrary(el); });
   el.querySelectorAll('[data-del]').forEach((b) => b.onclick = async () => {
     const l = b.dataset.del; if (!confirm(`Xoá bài "${l}" cùng toàn bộ thẻ và tiến độ của bài này?`)) return;
@@ -2162,9 +2170,6 @@ async function viewLibrary(el) {
 const gcCtx = { go, award, bump, importLesson, updateBadge };
 
 /* ---------------- Lộ trình chủ đề (data/curriculum, tạo bởi tools/curriculum/build.mjs) ---------------- */
-let CUR = null; const curFiles = {};
-async function curIndex() { if (!CUR) { const r = await fetch('./data/curriculum/index.json'); if (!r.ok) throw new Error(r.status); CUR = await r.json(); } return CUR; }
-async function curTopic(t) { if (!curFiles[t.id]) { const r = await fetch(t.file); if (!r.ok) throw new Error(r.status); curFiles[t.id] = await r.json(); } return curFiles[t.id]; }
 const curSuggest = (idx) => Object.keys(idx.levels).find((k) => (RANK.tier || 0) <= idx.levels[k].ranks[1]) || 'C1';
 const curFail = (el) => { el.innerHTML = '<div class="callout yellow"><div class="ci">📡</div><div class="grow small">Chưa tải được lộ trình. Kiểm tra kết nối mạng rồi mở lại; lần sau app sẽ dùng được khi không có mạng.</div></div>'; };
 const lvTabs = (idx, lv, sug) => `<div class="lvtabs">${Object.entries(idx.levels).map(([k, v]) => `<button class="lvtab ${k === lv ? 'on' : ''}" data-lv="${k}"><b>${k}</b><small>Band ${v.band}</small>${k === sug ? '<i>hợp với bạn</i>' : ''}</button>`).join('')}</div>`;
@@ -2184,7 +2189,7 @@ async function viewCurriculum(el) {
       <span class="t-bar"><i style="width:${pct}%"></i></span></button>`;
   }).join('')}</div>`;
   el.querySelectorAll('[data-lv]').forEach((b) => b.onclick = () => { state.curLv = b.dataset.lv; viewCurriculum(el); });
-  el.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { const t = idx.topics.find((x) => x.id === b.dataset.t); go('library', 'cur:' + t.id, t.vi); });
+  el.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { const t = idx.topics.find((x) => x.id === b.dataset.t); state.from = null; go('library', 'cur:' + t.id, t.vi); });
 }
 async function viewTopic(el, id) {
   let idx, t, T; try { idx = await curIndex(); t = idx.topics.find((x) => x.id === id); T = await curTopic(t); } catch { return curFail(el); }
@@ -2203,17 +2208,21 @@ async function viewTopic(el, id) {
   <div class="section">Từ vựng · ${L.vocab.length}</div><div class="list">${items.filter((x) => x.type === 'vocab').map(row).join('')}</div>
   <div class="section">Collocation · ${L.collocations.length}</div><div class="list">${items.filter((x) => x.type === 'colloc').map(row).join('')}</div>
   ${txt.length ? `<div class="section">Bài luyện kèm theo</div><div class="list">${txt.map(([k, r]) => `<div class="item"><b>${k}:</b> ${esc(r.title)} <span class="muted small">· ${r.questions.length} câu hỏi, mở ở mục Luyện tập sau khi thêm</span></div>`).join('')}</div>` : ''}
-  <button class="btn ${all_ ? '' : 'primary'} block" id="addTopic" style="margin-top:14px">${all_ ? '✓ Đã có trong bài học · Ôn tập ngay' : added ? `＋ Thêm ${items.length - added} mục còn lại` : `＋ Thêm vào bài học của tôi (${items.length} mục)`}</button>
-  <p class="muted small">Thêm vào chỉ tạo thẻ ôn tập. EXP và chỉ số chỉ tăng khi bạn ôn và làm bài.</p>`;
+  <button class="btn ${all_ ? '' : 'primary'} block" id="addTopic" style="margin-top:14px">${all_ ? '✓ Đã có trong bài học · Ôn tập ngay' : added ? `＋ Thêm ${items.length - added} mục còn lại` : `＋ Học trước chủ đề này (${items.length} mục)`}</button>
+  <p class="muted small">${all_ ? '' : 'Không cần bấm: lộ trình học tự thêm chủ đề này khi tới lượt. Bấm để học sớm hơn. '}Thêm vào chỉ tạo thẻ ôn tập. EXP và chỉ số chỉ tăng khi bạn ôn và làm bài.</p>`;
   el.querySelectorAll('[data-lv]').forEach((b) => b.onclick = () => { state.curLv = b.dataset.lv; viewTopic(el, id); });
   $('#addTopic').onclick = async () => {
     if (all_) return go('review');
-    const r = await importLesson(L); toast(`Đã thêm ${r.cards} thẻ${r.texts ? ` và ${r.texts} bài đọc/nghe` : ''}`); updateBadge(); viewTopic(el, id);
+    const r = await addTopic(L); toast(`Đã thêm ${r.cards} thẻ${r.texts ? ` và ${r.texts} bài đọc/nghe` : ''}`); updateBadge(); viewTopic(el, id);
   };
 }
 
 /* ---------------- Kho từ tự động (js/vocab-feed.js) ---------------- */
-const autoFeed = (quiet = true) => feedVocab(quiet, RANK.tier || 0);
+// Lộ trình học thêm chủ đề trước; Kho từ tự động chỉ chạy khi lộ trình đã thêm hết chủ đề
+const autoFeed = async (quiet = true) => {
+  let r; try { r = await pathFeed(RANK.tier || 0); } catch { r = { added: 0, exhausted: true }; }
+  return (r.added || 0) + (r.exhausted ? (await feedVocab(quiet, RANK.tier || 0)) || 0 : 0);
+};
 const feedInfo = () => vocabFeedInfo(RANK.tier || 0);
 
 /* ---------------- Thêm bài & Cài đặt ---------------- */
@@ -2312,7 +2321,7 @@ async function viewMore(el) {
   const renderFeed = () => feedInfo().then((f) => {
     const box = $('#feedBox'); if (!box) return;
     if (!f) { box.querySelector('.grow').textContent = 'Chưa tải được Kho từ. Có mạng lại thì app tự thêm từ mới.'; return; }
-    box.querySelector('.grow').innerHTML = `<b>Kho từ tự động</b>: ${f.idx.words.toLocaleString('vi')} từ + ${f.idx.colloc.toLocaleString('vi')} collocation, A1 → C2. Mỗi ngày app tự thêm thẻ mới cho đủ số ở trên, bạn không cần nhập tay.
+    box.querySelector('.grow').innerHTML = `<b>Kho từ tự động</b>: ${f.idx.words.toLocaleString('vi')} từ + ${f.idx.colloc.toLocaleString('vi')} collocation, A1 → C2. Mỗi ngày app tự thêm thẻ mới cho đủ số ở trên, bạn không cần nhập tay. Lộ trình học được ưu tiên: kho từ chỉ thêm khi lộ trình đã thêm hết chủ đề.
       <div style="margin-top:6px">${f.done ? 'Bạn đã đi hết kho 🎉' : `Đang ở: <b>${f.ch.lv}</b> · phần ${f.ch.part}/${f.ofLv}`}</div>
       <label for="fst" style="margin-top:8px">Bắt đầu từ trình độ</label><select id="fst">${f.idx.levels.map((l) => `<option ${l === f.st.start ? 'selected' : ''}>${l}</option>`).join('')}</select>
       <div class="muted" style="margin-top:4px">A1–A2 ≈ band 2–3.5 · B1 ≈ 4–5 · B2 ≈ 5.5–6.5 · C1 ≈ 7–8 · C2 ≈ 8.5+</div>

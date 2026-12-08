@@ -55,7 +55,7 @@ export async function queueInfo() {
   const due = cards.filter((c) => c.seen && c.due < end);
   const nt = await getMeta('newToday', { date: '', count: 0 });
   const left = Math.max(0, s.newPerDay - (nt.date === dstr() ? nt.count : 0));
-  const fresh = cards.filter((c) => !c.seen).sort((a, b) => (a.created - b.created) || ((a.order || 0) - (b.order || 0))).slice(0, left);
+  const fresh = cards.filter((c) => !c.seen).sort((a, b) => ((b.pri || 0) - (a.pri || 0)) || (a.created - b.created) || ((a.order || 0) - (b.order || 0))).slice(0, left); // thẻ của Lộ trình học (pri) học trước
   return { cards, due, fresh };
 }
 

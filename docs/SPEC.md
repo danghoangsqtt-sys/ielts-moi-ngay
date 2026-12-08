@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.29.0 (service worker `ielts-v41`, gói hình `ielts-assets-v2`)
+Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.30.0 (service worker `ielts-v42`, gói hình `ielts-assets-v2`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -145,6 +145,13 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Từ v1.29 cả 20 bài theo mẫu mới: mỗi bài có hình ghi nhớ + mẹo nhớ, 10 câu luyện (thêm Tìm lỗi sai và Phân loại) và game 16–18 thẻ. Các bài về thì dùng trục thời gian (chấm = một lần, đoạn = kéo dài tới nay, sóng = đang diễn ra, chuỗi chấm = lặp lại). Chữ trong rổ tự thu nhỏ cho vừa, nhãn trục thời gian không tràn khung.
 - Tham khảo cách trình bày của các khoá IELTS nền tảng phổ biến (trình tự ngữ pháp gắn với Writing, lỗi hay gặp, mẹo), toàn bộ câu chữ tự soạn, không chép đề có bản quyền.
 
+### 4.16 Lộ trình học liền mạch (v1.30)
+- Một con đường duy nhất theo trình độ A2 → B1 → B2 → C1 (`js/path.js`), xen kẽ 15 chủ đề mỗi trình độ (từ vựng, collocation, bài đọc/nghe trong `data/curriculum`) và 20 bài Ngữ pháp nền tảng (bài 1–10 ở A2, 11–20 ở B1). Tổng 80 bước khi bắt đầu từ A2.
+- **Không cần bấm Thêm**: chủ đề tới lượt tự vào phần Ôn tập, giữ số thẻ mới chưa học của lộ trình ≤ "Số thẻ mới mỗi ngày". Thẻ của lộ trình có `pri = 1` và được học trước thẻ khác. Kho từ tự động (4.13) chỉ chạy khi lộ trình đã thêm hết chủ đề.
+- Chủ đề xong khi mọi thẻ của nó đã học ít nhất một lần; bài ngữ pháp xong khi qua bài (`gcourse.done`). "Bước tiếp theo" ở Hôm nay đưa tới bài ngữ pháp kế tiếp khi mọi chủ đề đứng trước nó đã được thêm (sau phần ôn thẻ và bài kiểm tra đầu vào). Hết việc thì gợi ý mở Lộ trình học.
+- Kho bài có banner **Lộ trình học IELTS** (số bước đã xong, bước tiếp theo) và màn Lộ trình học: các trình độ gập/mở, bước hiện tại tô xanh, chọn trình độ bắt đầu (mặc định theo bậc; chỉ cố định sau bài kiểm tra đầu vào). Chủ đề chưa tới lượt có nút "Học trước". Nút quay lại từ chủ đề hoặc bài ngữ pháp mở từ lộ trình thì về Lộ trình học.
+- Lộ trình chỉ thêm thẻ, không cộng EXP, vàng hay chỉ số.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |
@@ -162,6 +169,7 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 | `discipline` | kỷ luật học tập: `enabledFrom`, `lastChecked`, `slots`, `absentStreak`, `pendingTest`, `history` |
 | `feed`, `npd40` | Kho từ: trình độ bắt đầu và phần đang lấy; cờ đã đặt 40 thẻ mới/ngày một lần |
 | `gcourse` | khoá Ngữ pháp nền tảng: `done{id: {best, day}}` bài đã qua, `paid{id: day}` ngày đã nhận EXP luyện tập, `games{id: điểm}` kỷ lục game, `gpaid{id: day}` ngày đã nhận EXP game (khoá mới, mặc định `{}`) |
+| `path` | Lộ trình học: `{start}` trình độ bắt đầu (A2/B1/B2/C1); khoá mới, mặc định theo bậc. Thẻ của lộ trình có thêm trường `pri: 1` (trường mới, thẻ cũ không cần migration) |
 | `placement`, `tests`, `bankExtra` | kết quả kiểm tra, ải Band, thi thử, câu hỏi bổ sung |
 
 ## 6. Ngoài phạm vi (quyết định cố định của người học)
