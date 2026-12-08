@@ -60,9 +60,58 @@ export async function loadMobs(ids) {
   await Promise.all(jobs);
 }
 
+// Bản xám của tấm màu (atlas) để tô lại từng phần áo theo bậc nhân vật, giữ được vùng sáng tối
+const grayMaps = new Map();
+function grayOf(map) {
+  if (!map?.image) return map;
+  let g = grayMaps.get(map); if (g) return g;
+  const im = map.image, c = document.createElement('canvas');
+  c.width = im.width; c.height = im.height;
+  const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height), a = d.data;
+  for (let i = 0; i < a.length; i += 4) { const v = Math.min(255, 80 + (0.3 * a[i] + 0.59 * a[i + 1] + 0.11 * a[i + 2]) * 0.8); a[i] = a[i + 1] = a[i + 2] = v; }
+  x.putImageData(d, 0, 0);
+  g = new THREE.CanvasTexture(c);
+  for (const k of ['colorSpace', 'flipY', 'wrapS', 'wrapT', 'magFilter', 'minFilter']) g[k] = map[k];
+  g.needsUpdate = true; grayMaps.set(map, g); return g;
+}
+
+// Tô tóc: lấy màu tấm atlas ở đỉnh đầu làm "màu tóc", đỉnh nào cùng màu thì nhân màu tóc mới (màu đỉnh)
+const pixCache = new Map();
+function pixels(map) {
+  let p = pixCache.get(map); if (p) return p;
+  const im = map.image, c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+  const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+  p = { w: c.width, h: c.height, d: x.getImageData(0, 0, c.width, c.height).data, flipY: map.flipY };
+  pixCache.set(map, p); return p;
+}
+function dyeHair(mesh, color) {
+  const map = mesh.material.map; if (!map?.image) return;
+  const g = mesh.geometry = mesh.geometry.clone(); // không đụng hình học dùng chung với NPC
+  const pos = g.attributes.position, uv = g.attributes.uv; if (!uv) return;
+  const P = pixels(map);
+  const at = (i) => {
+    const u = ((uv.getX(i) % 1) + 1) % 1, v = ((uv.getY(i) % 1) + 1) % 1;
+    const px = Math.min(P.w - 1, Math.floor(u * P.w)), py = Math.min(P.h - 1, Math.floor((P.flipY ? 1 - v : v) * P.h));
+    const k = (py * P.w + px) * 4; return [P.d[k], P.d[k + 1], P.d[k + 2]];
+  };
+  let top = 0; for (let i = 1; i < pos.count; i++) if (pos.getY(i) > pos.getY(top)) top = i;
+  const hair = at(top), tgt = new THREE.Color(color);
+  // nhân với ~màu đích / màu tóc cũ để ra đúng màu đích
+  const mul = [tgt.r * 255 / Math.max(30, hair[0]), tgt.g * 255 / Math.max(30, hair[1]), tgt.b * 255 / Math.max(30, hair[2])];
+  const col = new Float32Array(pos.count * 3);
+  for (let i = 0; i < pos.count; i++) {
+    const c = at(i), same = Math.abs(c[0] - hair[0]) + Math.abs(c[1] - hair[1]) + Math.abs(c[2] - hair[2]) < 40;
+    col.set(same ? mul : [1, 1, 1], i * 3);
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  mesh.material.vertexColors = true;
+}
+
 // Tạo 1 nhân vật: { obj, play(name, opts), update(dt), setTint(k) }
 // tint: nhân màu (yêu tinh xanh, ogre xám), ghost: trong suốt + phát sáng nhẹ
-export function makeActor(classId, { height = 2.1, keep, tint = null, ghost = false, glow = null } = {}) {
+// look: { hide: [phần ẩn], parts: { Body: màu, Arm, Leg, Cape, ... }, glow: { phần: màu phát sáng } } (dáng theo bậc)
+export function makeActor(classId, { height = 2.1, keep, tint = null, ghost = false, glow = null, look = null } = {}) {
   const cls = CLASSES[classId] || SKELS[classId] || CLASSES.knight;
   const obj = skClone(cache[cls.file]);
   const show = new Set(keep || cls.keep);
@@ -74,10 +123,34 @@ export function makeActor(classId, { height = 2.1, keep, tint = null, ghost = fa
       o.frustumCulled = false; // xương làm lệch khung bao, tránh nhấp nháy
       o.castShadow = true;
       const old = o.material;
-      o.material = new THREE.MeshLambertMaterial({ map: old.map, color: tint || '#ffffff', transparent: ghost, opacity: ghost ? 0.62 : 1 });
+      if (look?.hide?.some((h) => o.name.includes(h))) o.visible = false;
+      const part = look && !o.name.includes('Head') && Object.keys(look.parts || {}).find((k) => o.name.includes(k));
+      const em = look && Object.keys(look.glow || {}).find((k) => o.name.includes(k));
+      o.material = new THREE.MeshLambertMaterial({ map: part ? grayOf(old.map) : old.map, color: part ? look.parts[part] : tint || '#ffffff', transparent: ghost, opacity: ghost ? 0.62 : 1 });
+      o.material.userData.em = em ? new THREE.Color(look.glow[em]).multiplyScalar(0.22) : null;
+      if (o.material.userData.em) o.material.emissive.copy(o.material.userData.em);
+      if (look?.hair && o.name.endsWith('_Head')) dyeHair(o, look.hair);
       mats.push(o.material);
     }
   });
+  // Ghép đầu từ mẫu khác (cùng bộ xương KayKit): Hiệp sĩ mang mặt cậu bé như tranh 2D
+  const srcFile = look?.headFrom && CLASSES[look.headFrom]?.file;
+  if (srcFile && cache[srcFile]) {
+    let own = null, src = null;
+    obj.traverse((o) => { if (o.isSkinnedMesh && o.name.endsWith('_Head')) own = o; });
+    cache[srcFile].traverse((o) => { if (o.isSkinnedMesh && o.name.endsWith('_Head')) src = o; });
+    if (own && src) {
+      const bones = src.skeleton.bones.map((b) => obj.getObjectByName(b.name));
+      if (bones.every(Boolean)) {
+        const h = new THREE.SkinnedMesh(src.geometry, new THREE.MeshLambertMaterial({ map: src.material.map }));
+        h.name = src.name; h.frustumCulled = false; h.castShadow = true;
+        own.parent.add(h);
+        h.bind(new THREE.Skeleton(bones, src.skeleton.boneInverses.map((m) => m.clone())), src.bindMatrix.clone());
+        own.visible = false; mats.push(h.material);
+        if (look.hair) dyeHair(h, look.hair);
+      }
+    }
+  }
   // chuẩn hoá chiều cao
   obj.updateMatrixWorld(true);
   const bb = new THREE.Box3().setFromObject(obj, true);
@@ -136,7 +209,7 @@ export function makeActor(classId, { height = 2.1, keep, tint = null, ghost = fa
     get anim() { return curName; },
     busy() { return cur && cur.loop === THREE.LoopOnce && cur.isRunning(); },
     update(dt) { mixer.update(dt); },
-    setTint(k) { for (const m of mats) m.emissive.setRGB(G.r + k * 0.9, G.g + k * 0.25, G.b + k * 0.2); },
+    setTint(k) { for (const m of mats) { const b = m.userData.em || G; m.emissive.setRGB(b.r + k * 0.9, b.g + k * 0.25, b.b + k * 0.2); } },
   };
 }
 

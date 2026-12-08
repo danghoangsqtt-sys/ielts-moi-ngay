@@ -10,7 +10,8 @@ import { loadActors, loadMobs, makeActor, makeCreature, CLASSES } from './w3d/ac
 import { SLOTS, RARITY, BASES, BAG_MAX, MAX_PLUS, ensureGear, newItem, itemOf, itemName, itemStats, gearTotals, equip, unequip, isEquipped, upgradeCost, salvageValue, rollMob, rollDrops } from './w3d/gear.js';
 import { RPG_MOBS, RPG_ZONES, RPG_DAILY_FULL_BATTLES, RPG_SHOP } from './rpg-data.js';
 import { drawMobArt, drawNpc, evoStageOf, mobPreviewURL } from './rpg-art.js';
-import { getRpg, saveRpg, catchProb } from './rpg-world.js';
+import { getRpg, saveRpg, catchProb } from './rpg-store.js';
+import { lookOf, makeWings } from './w3d/looks.js';
 import { TIERS, SKILLS, STATS } from './balance.js';
 import { esc, dstr, shuffle, norm } from './utils.js';
 import { getMeta, setMeta } from './db.js';
@@ -120,7 +121,7 @@ export async function mountWorld3d(el, host) {
 
 async function mountInner(el, host) {
   const test = document.createElement('canvas');
-  if (!test.getContext('webgl2')) { host.open2D('Máy này chưa hỗ trợ WebGL2, mở Thế giới 2D.'); return; }
+  if (!test.getContext('webgl2')) { host.fail('Máy này chưa hỗ trợ WebGL2 nên chưa mở được Thế giới 3D.'); return; }
   ensureCss();
   el.innerHTML = '<p class="muted small">Đang ở Thế giới 3D…</p>';
   // Hẹn giờ và micro của trận: rời 3D thì huỷ hết, không chạy tiếp
@@ -137,6 +138,7 @@ async function mountInner(el, host) {
   const rank = () => host.getRank() || { tier: 0, st: {} };
   const tierIdx = Math.min(TIERS.length - 1, rank().tier || 0);
   const tier = TIERS[tierIdx];
+  const LOOK = lookOf(tierIdx); // dáng 3D theo bậc, giống tranh 2D
 
   // ---------- Khung DOM ----------
   const root = document.createElement('div');
@@ -189,7 +191,7 @@ async function mountInner(el, host) {
     renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance', stencil: false });
   } catch (e) {
     root.remove(); document.body.style.overflow = prevOverflow;
-    host.open2D('Không mở được đồ hoạ 3D trên máy này, chuyển sang Thế giới 2D.');
+    host.fail('Không mở được đồ hoạ 3D trên máy này.');
     return;
   }
   // Điện thoại (màn cảm ứng): giảm độ phân giải tối đa, bóng nhẹ hơn, ẩn vật ở xa sớm hơn
@@ -228,12 +230,11 @@ async function mountInner(el, host) {
 
   let world;
   try {
-    if (!CLASSES[S.cls]) S.cls = 'knight';
-    [world] = await Promise.all([buildWorld(scene, S.quality), loadActors([S.cls, ...Object.values(NPC_CLS), ...TALKERS.map((t) => t.cls), ...MOB_CLS.filter((c) => CLASSES[c])]).then(() => loadMobs(MOB_CLS))]);
+    [world] = await Promise.all([buildWorld(scene, S.quality), loadActors([LOOK.cls, 'rogue', ...Object.values(NPC_CLS), ...TALKERS.map((t) => t.cls), ...MOB_CLS.filter((c) => CLASSES[c])]).then(() => loadMobs(MOB_CLS))]);
   } catch (e) {
     console.warn('w3d: không tải được mô hình', e);
     renderer.dispose(); root.remove(); document.body.style.overflow = prevOverflow;
-    host.open2D('Chưa tải được mô hình 3D (cần mạng lần đầu), chuyển sang Thế giới 2D.');
+    host.fail('Chưa tải được mô hình 3D. Lần đầu mở cần có mạng, thử lại nhé.');
     return;
   }
   if (!root.isConnected) { renderer.dispose(); return; } // đã rời đi trong lúc tải
@@ -260,26 +261,21 @@ async function mountInner(el, host) {
 
   // ---------- Nhân vật ----------
   const art = { src: `./img/hero/hero-${String(tier.img).padStart(2, '0')}.webp` };
-  let hero = makeActor(S.cls, { height: 2.15 });
+  const hero = makeActor(LOOK.cls, { height: 2.15, look: LOOK });
   scene.add(hero.obj); hero.play('Idle');
+  const wings = LOOK.wings ? makeWings(LOOK.wings) : null;
+  if (wings) hero.obj.add(wings);
   const gearModels = () => { const g = rpg.gear, w = itemOf(g, g.eq.weapon), o = itemOf(g, g.eq.off); return { r: w ? BASES[w.base].model : null, l: o ? BASES[o.base].model : null, rarR: w?.rar || 0, rarL: o?.rar || 0, plusR: w?.plus || 0 }; };
   hero.setGear(gearModels());
   function gearChanged() { hero.setGear(gearModels()); const mh = 100 + tierIdx * 10 + GT().hp; P.hp = Math.min(mh, P.hp + Math.max(0, mh - P.maxHp)); P.maxHp = mh; hud(); }
   let heroYaw = 0;
-  async function setHeroClass(id) {
-    if (!CLASSES[id]) return;
-    await loadActors([id]);
-    const old = hero; hero = makeActor(id, { height: 2.15 });
-    scene.remove(old.obj); scene.add(hero.obj); hero.play('Idle'); hero.setGear(gearModels());
-    S.cls = id; await setMeta('w3d', S);
-  }
   const heroShadow = mkBlob(1.5);
   const maxHp = 100 + tierIdx * 10 + GT().hp;
   const P = { x: SPAWN.x, z: SPAWN.z, vx: 0, vz: 0, dir: 1, walkT: 0, hp: maxHp, maxHp, lunge: 0, knock: 0, flash: 0, dust: 0 };
   let auraPts = null;
-  if (tier.aura || tierIdx >= 9) {
+  if (LOOK.aura) {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(new Array(36).fill(0), 3));
-    auraPts = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.35, map: GLOW, color: '#ffd76a', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    auraPts = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.35, map: GLOW, color: LOOK.aura, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
     auraPts.frustumCulled = false; scene.add(auraPts);
   }
 
@@ -397,7 +393,9 @@ async function mountInner(el, host) {
 
   // ---------- HUD ----------
   const feedLines = [];
-  const feed = (html) => { feedLines.push({ html, t: performance.now() }); if (feedLines.length > 3) feedLines.shift(); $('#wFeed').innerHTML = feedLines.map((l) => `<div>${l.html}</div>`).join(''); };
+  const drawFeed = () => { $('#wFeed').innerHTML = feedLines.map((l) => `<div>${l.html}</div>`).join(''); };
+  const feed = (html) => { feedLines.push({ html, t: performance.now() }); if (feedLines.length > 2) feedLines.shift(); drawFeed(); };
+  const ageFeed = (now) => { let cut = 0; while (cut < feedLines.length && now - feedLines[cut].t > 6000) cut++; if (cut) { feedLines.splice(0, cut); drawFeed(); } };
   let dueN = 0;
   const statPct = () => { const st = rank().st || {}; return STATS.reduce((a, k) => a + Math.min(100, st[k] || 0), 0) / STATS.length; };
   const today = () => (rpg.battlesToday?.date === dstr() ? rpg.battlesToday.count : 0);
@@ -407,10 +405,7 @@ async function mountInner(el, host) {
     $('#wGold').textContent = (wall.gold || 0).toLocaleString('vi-VN');
     $('#wOrbs').textContent = rpg.orbs || 0;
     const n = today();
-    $('#wTrack').innerHTML = `<div class="th">📜 Hôm nay</div>
-      <div class="tq">⚔️ Trận có thưởng <b>${Math.min(n, RPG_DAILY_FULL_BATTLES)}/${RPG_DAILY_FULL_BATTLES}</b></div>
-      <div class="tq">🗂️ Thẻ cần ôn <b>${dueN}</b></div>
-      <div class="tq">🐾 Linh thú <b>${Object.keys(rpg.pets || {}).length}/10</b></div>`;
+    $('#wTrack').innerHTML = `<span title="Trận có thưởng hôm nay">⚔️ <b>${Math.min(n, RPG_DAILY_FULL_BATTLES)}/${RPG_DAILY_FULL_BATTLES}</b></span><span title="Thẻ cần ôn">🗂️ <b>${dueN}</b></span><span title="Linh thú">🐾 <b>${Object.keys(rpg.pets || {}).length}/10</b></span>`;
   }
   queueInfo().then((q) => { dueN = q.due.length + q.fresh.length; hud(); }).catch(() => {});
   hud();
@@ -994,12 +989,10 @@ async function mountInner(el, host) {
     if (kind === 'hero') {
       const st = rank().st || {};
       const rows = STATS.map((k) => `<div class="w3d-stat"><span>${SKILLS[k].em} ${SKILLS[k].name}</span><span class="bar"><i style="width:${Math.min(100, st[k] || 0)}%;background:${SKILLS[k].color}"></i></span><b>${Math.floor(st[k] || 0)}</b></div>`).join('');
-      const clsBtns = Object.entries(CLASSES).map(([k, c]) => `<button class="w3c ${S.cls === k ? 'on' : ''}" data-cls="${k}">${c.name}</button>`).join('');
-      openSheet(`<div class="w3d-setrow"><span>Hình dạng 3D</span><span class="w3d-cls">${clsBtns}</span></div><div class="w3d-res"><img src="${art.src}" alt="" width="72" height="72" style="object-fit:contain"><div><div class="t">${esc(tier.name)}</div><div class="m">Bậc ${tierIdx} · Band ${tier.band} · Vũ khí +${rpg.weaponLv || 0} · HP ${Math.round(P.hp)}/${P.maxHp}</div></div></div>
+      openSheet(`<div class="w3d-res"><img src="${art.src}" alt="" width="72" height="72" style="object-fit:contain"><div><div class="t">${esc(tier.name)}</div><div class="m">Bậc ${tierIdx} · Band ${tier.band} · Vũ khí +${rpg.weaponLv || 0} · HP ${Math.round(P.hp)}/${P.maxHp}</div></div></div>
         <div class="w3d-stats">${rows}</div>
-        <p class="w3d-p">Đánh quái bằng 📖 Đọc, 🎧 Nghe, ✍️ Viết, 🗣️ Nói. Sai thì mất máu, hết máu là thua và mất một ít EXP. Thắng thì cộng một ít EXP và chỉ số đúng kỹ năng đã dùng, nên mỗi ngày đánh vài trận để cày dần. Đủ 100 cả 7 chỉ số thì thi lên bậc trong app.</p>
+        <p class="w3d-p">Đánh quái bằng 📖 Đọc, 🎧 Nghe, ✍️ Viết, 🗣️ Nói. Sai thì mất máu, hết máu là thua và mất một ít EXP. Thắng thì cộng một ít EXP và chỉ số đúng kỹ năng đã dùng, nên mỗi ngày đánh vài trận để cày dần. Đủ 100 cả 7 chỉ số thì thi lên bậc trong app. Lên bậc thì nhân vật 3D đổi trang phục giống tranh.</p>
         <div class="w3d-row"><button class="w3d-btn pri" id="dClose">Đóng</button></div>`);
-      sheet.querySelectorAll("[data-cls]").forEach((b) => b.addEventListener("click", async () => { await setHeroClass(b.dataset.cls); openMenu("hero"); }));
     } else if (kind === 'bag') {
       wall = await host.getWallet();
       const g = rpg.gear;
@@ -1027,12 +1020,11 @@ async function mountInner(el, host) {
         <div class="w3d-setrow"><span>Âm thanh</span><span>${opt('sound', true, 'Bật')}${opt('sound', false, 'Tắt')}</span></div>
         <div class="w3d-setrow"><span>Ánh sáng</span><span>${opt('clock', 'real', 'Theo giờ thật')}${opt('clock', 'day', 'Luôn ban ngày')}</span></div>
         <p class="w3d-p">Đổi chất lượng sẽ áp dụng khi mở lại thế giới.</p>
-        <div class="w3d-row"><button class="w3d-btn" id="d2D">Mở Thế giới 2D</button><button class="w3d-btn pri" id="dClose">Đóng</button></div>`);
+        <div class="w3d-row"><button class="w3d-btn pri" id="dClose">Đóng</button></div>`);
       sheet.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', async () => {
         const k = b.dataset.set; let v = b.dataset.v; if (v === 'true') v = true; if (v === 'false') v = false;
         S[k] = v; await setMeta('w3d', S); openMenu('set');
       }));
-      $('#d2D').onclick = () => host.open2D();
     }
     $('#dClose')?.addEventListener('click', closeSheet);
   }
@@ -1040,7 +1032,7 @@ async function mountInner(el, host) {
   // ---------- Vòng lặp ----------
   const focus = new THREE.Vector3(P.x, 0, P.z), goal = new THREE.Vector3();
   let snapCam = true, zoom = 1, last = performance.now(), running = true, raf = 0;
-  let frameAvg = 16, lastZone = '', mapT = 0, tagT = 0;
+  let frameAvg = 16, lastZone = '', mapT = 0;
   const v3 = new THREE.Vector3(), qTilt = new THREE.Quaternion(), zAxis = new THREE.Vector3(0, 0, 1);
   let frameDt = 0, heroDead = false;
   function heroAct(name, speed = 1, hold = false) { hero.play(name, { once: true, speed, hold, then: hold ? null : () => hero.play('Idle') }); }
@@ -1178,6 +1170,7 @@ async function mountInner(el, host) {
       else hero.play('Idle');
     }
     hero.update(frameDt);
+    wings?.userData.update(frameDt, spd > 0.35);
     for (const n of npcs) {
       const far = Math.abs(n.z - P.z) > FAR || Math.abs(n.x - P.x) > 24;
       n.act.obj.visible = !far; n.shadow.visible = !far;
@@ -1245,20 +1238,34 @@ async function mountInner(el, host) {
   }
 
   const tagV = new THREE.Vector3();
-  function placeTags() {
+  let hudBoxes = [], hudT = 0;
+  const underHud = (x, y) => hudBoxes.some((r) => x > r.l - 30 && x < r.r + 30 && y > r.t && y < r.b + 20);
+  // chỉ ghi style khi vị trí đổi, làm tròn về điểm ảnh nguyên để chữ không rung
+  function setTag(el, x, y, w, h) {
+    const px = Math.round((x * 0.5 + 0.5) * w), py = Math.round((-y * 0.5 + 0.5) * h);
+    if (underHud(px, py)) { if (el.style.display !== 'none') el.style.display = 'none'; return; }
+    if (el.style.display === 'none') el.style.display = '';
+    const k = px * 10000 + py;
+    if (el._k !== k) { el._k = k; el.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -100%)`; }
+  }
+  function placeTags(dt) {
     const w = root.clientWidth, h = root.clientHeight;
+    hudT -= dt;
+    if (hudT <= 0) {
+      hudT = 0.5; const o = root.getBoundingClientRect();
+      hudBoxes = ['.w3d-me', '.w3d-money', '.w3d-side', '.w3d-map', '#wTrack'].map((q) => $(q)?.getBoundingClientRect()).filter((r) => r && r.width)
+        .map((r) => ({ l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top }));
+    }
     for (const n of npcs) {
       tagV.set(n.x, (n.act.obj.position.y || 0) + 2.35, n.z).project(camera);
       if (battle || !n.act.obj.visible || tagV.z > 1 || Math.abs(tagV.x) > 1.1 || Math.abs(tagV.y) > 1.1) { n.tag.style.display = 'none'; continue; }
-      n.tag.style.display = '';
-      n.tag.style.transform = `translate(${(tagV.x * 0.5 + 0.5) * w}px, ${(-tagV.y * 0.5 + 0.5) * h}px) translate(-50%, -100%)`;
+      setTag(n.tag, tagV.x, tagV.y, w, h);
     }
     for (const m of mobs) {
       if (!m.alive || !m.view.obj.visible) { m.tag.style.display = 'none'; continue; }
       tagV.set(m.view.obj.position.x, m.view.obj.position.y + m.tagH + 0.3, m.view.obj.position.z).project(camera);
       if (tagV.z > 1 || Math.abs(tagV.x) > 1.1 || Math.abs(tagV.y) > 1.1 || (battle && battle.m !== m)) { m.tag.style.display = 'none'; continue; }
-      m.tag.style.display = '';
-      m.tag.style.transform = `translate(${(tagV.x * 0.5 + 0.5) * w}px, ${(-tagV.y * 0.5 + 0.5) * h}px) translate(-50%, -100%)`;
+      setTag(m.tag, tagV.x, tagV.y, w, h);
       const hp = battle?.m === m ? battle.hp / battle.maxHp : 1;
       m.tag.querySelector('i').style.width = `${Math.max(0, hp * 100)}%`;
     }
@@ -1298,7 +1305,7 @@ async function mountInner(el, host) {
       sun.position.copy(sun.target.position).add(SUN_OFF);
     }
     renderer.render(scene, camera);
-    tagT -= dt; if (tagT <= 0 || battle) { tagT = 1 / 30; placeTags(); }
+    placeTags(dt); ageFeed(performance.now());
     mapT -= dt; if (mapT <= 0) {
       mapT = 0.2; drawMap(); updateAtk();
       const z = zoneAt(P.z);
