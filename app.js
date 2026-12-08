@@ -4,10 +4,11 @@ import {
   APP_VERSION, DEFAULTS, TYPE_LABEL, TYPE_COLOR, GAME_FULL_PER_DAY, SPEAK_MIN_WORDS,
   ASSET_CACHE, MODULE_NAMES, SKILLS, STATS, TIERS, TOP, STAT_COST, PROMO, ESSAYS,
   DIFF, ITEMS, COSMETICS, DISCIPLINE, DISCIPLINE_MODES, discRule, GATES, SEC, SELF, PHASES,
+  SEEN_CORRECT_DAYS, QTYPE_LABEL,
 } from './js/balance.js';
 import { $, esc, DAY, pad, dstr, sod, parseDay, shuffle, norm, fb, wordsOf, seededShuffle, toast, download, pic, spk } from './js/utils.js';
 import { all, get, put, putMany, delMany, clearStore, getMeta, setMeta, updateMeta, settings, remindTimesOf } from './js/db.js';
-import { migrate } from './js/migrate.js';
+import { migrate, bankKey } from './js/migrate.js';
 import { setSpeechSettings, speak, SR, recognize, recorder, SR_NOTE } from './js/speech.js';
 import { cardId, rungOf, schedule, ivLabel, strength, meter, markWeak, toggleHard, weightedPick, queueInfo, updateBadge, importLesson, parseQuick, exportBackup, restoreBackup, findTerm, buildExercise, exerciseHTML } from './js/srs.js';
 import { icsFile, gcalLink, enableNotifications, testNotification, registerSWUpdate } from './js/reminders.js';
@@ -1356,39 +1357,68 @@ async function testBank() {
   return out;
 }
 const isTF = (o) => o && o[0] === 'True' && o[1] === 'False';
+const cleanFill = (s) => norm(s).replace(/^(a|an|the)\s+/i, '').trim();
+const fillMatch = (val, ans) => {
+  const u = cleanFill(val); if (!u) return false;
+  return (Array.isArray(ans) ? ans : [ans]).some((a) => cleanFill(a) === u);
+};
+const isCorrectPick = (x, pick) => x.fill ? fillMatch(pick, x.ans) : pick === x.ans;
 function mcItem(sec, x, extra = {}) {
+  const qid = extra.qid || bankKey(sec, x);
+  if (!Array.isArray(x.options) || !x.options.length) {
+    const ans = Array.isArray(x.answer) ? x.answer.map(String) : [String(x.answer ?? '')];
+    return { sec, qtype: x.type || 'fill', field: x.field || '', q: x.q, fill: true, ans, explain: x.explain || '', w: x.lv || 1, qid, ...extra };
+  }
   const right = x.options[typeof x.answer === 'number' ? x.answer : Math.max(0, x.options.indexOf(x.answer))];
   const opts = isTF(x.options) ? [...x.options] : shuffle(x.options);
-  return { sec, q: x.q, opts, ans: opts.indexOf(right), explain: x.explain || '', w: x.lv || 1, ...extra };
+  return { sec, qtype: x.type || 'mcq', q: x.q, opts, ans: opts.indexOf(right), explain: x.explain || '', w: x.lv || 1, qid, ...extra };
+}
+// Ưu tiên chọn câu/bài CHƯA làm đúng trong 14 ngày gần nhất; nếu thiếu thì lấy câu cũ nhất trước (Task 2.3)
+function pickFresh(arr, n, sec, seen = {}) {
+  if (!arr.length || n <= 0) return [];
+  const cut = dstr(sod() - SEEN_CORRECT_DAYS * DAY);
+  const fresh = []; const recent = [];
+  for (const x of arr) {
+    const d = seen[bankKey(sec, x)];
+    if (!d || d < cut) fresh.push(x);
+    else recent.push([d, x]);
+  }
+  recent.sort((a, b) => a[0].localeCompare(b[0]));
+  return [...shuffle(fresh).slice(0, n), ...recent.slice(0, Math.max(0, n - fresh.length)).map(([, x]) => x)];
 }
 const pickN = (arr, n) => shuffle(arr).slice(0, n);
-function passageItems(sec, p) { return p ? p.questions.map((q, i) => mcItem(sec, { ...q, lv: p.lv }, { pas: p, first: i === 0 })) : []; }
+function passageItems(sec, p) {
+  if (!p) return [];
+  const pKey = bankKey(sec === 'rea' ? 'reading' : 'listening', p);
+  return p.questions.map((q, i) => mcItem(sec, { ...q, lv: p.lv }, { pas: p, pasKey: pKey, first: i === 0, qid: `${pKey}|${norm(q.q)}` }));
+}
 async function ownItems(n) {
   const cards = (await all('cards')).filter((c) => c.type !== 'grammar'); if (cards.length < 4) return [];
   return weightedPick(cards, n).map((c) => { const opts = shuffle([c, ...shuffle(cards.filter((x) => x.id !== c.id && norm(x.back) !== norm(c.back))).slice(0, 3)]); return { sec: 'own', q: `“${c.front}” nghĩa là gì?`, opts: opts.map((o) => o.back), ans: opts.indexOf(c), explain: c.example || '', card: c, w: 2 }; });
 }
 async function buildTest(kind, lv) {
-  const B = await testBank(); const at = (arr, l) => arr.filter((x) => x.lv === l); let items = [];
+  const B = await testBank(); const seen = (await getMeta('seenCorrect', {})) || {};
+  const at = (arr, l) => arr.filter((x) => x.lv === l); let items = [];
   if (kind === 'placement') {
-    for (let l = 1; l <= 5; l++) items.push(...pickN(at(B.vocab, l), 2).map((x) => mcItem('voc', x)), ...pickN(at(B.grammar, l), 2).map((x) => mcItem('gra', x)));
-    items.push(...passageItems('rea', pickN(at(B.reading, 2), 1)[0]), ...passageItems('rea', pickN(at(B.reading, 4), 1)[0]));
-    items.push(...passageItems('lis', pickN(at(B.listening, 2), 1)[0]), ...passageItems('lis', pickN(at(B.listening, 4), 1)[0]));
+    for (let l = 1; l <= 5; l++) items.push(...pickFresh(at(B.vocab, l), 2, 'vocab', seen).map((x) => mcItem('voc', x, { qid: bankKey('vocab', x) })), ...pickFresh(at(B.grammar, l), 2, 'grammar', seen).map((x) => mcItem('gra', x, { qid: bankKey('grammar', x) })));
+    items.push(...passageItems('rea', pickFresh(at(B.reading, 2), 1, 'reading', seen)[0]), ...passageItems('rea', pickFresh(at(B.reading, 4), 1, 'reading', seen)[0]));
+    items.push(...passageItems('lis', pickFresh(at(B.listening, 2), 1, 'listening', seen)[0]), ...passageItems('lis', pickFresh(at(B.listening, 4), 1, 'listening', seen)[0]));
     items.push(...SELF.map((s) => ({ sec: 'self', sk: s.sk, q: s.q, opts: s.o.map((x) => x[0]), vals: s.o.map((x) => x[1]), ans: -1 })));
   } else if (kind === 'promo') { // Thử thách thăng bậc: thiếu câu ở cấp cao thì lấy thêm cấp liền dưới
     const P = PROMO[lv]; const top = Math.max(...P.lv); const lvs = [...P.lv, ...[5, 4, 3, 2, 1].filter((l) => l < top && !P.lv.includes(l))];
-    const take = (arr, n) => { const out = []; for (const l of lvs) { if (out.length >= n) break; out.push(...pickN(at(arr, l), n - out.length)); } return out; };
-    items.push(...take(B.vocab, P.n).map((x) => mcItem('voc', x)), ...take(B.grammar, P.n).map((x) => mcItem('gra', x)));
-    for (const p of take(B.reading, P.pas)) items.push(...passageItems('rea', p));
-    for (const p of take(B.listening, P.pas)) items.push(...passageItems('lis', p));
+    const take = (arr, n, sec) => { const out = []; for (const l of lvs) { if (out.length >= n) break; out.push(...pickFresh(at(arr, l), n - out.length, sec, seen)); } return out; };
+    items.push(...take(B.vocab, P.n, 'vocab').map((x) => mcItem('voc', x, { qid: bankKey('vocab', x) })), ...take(B.grammar, P.n, 'grammar').map((x) => mcItem('gra', x, { qid: bankKey('grammar', x) })));
+    for (const p of take(B.reading, P.pas, 'reading')) items.push(...passageItems('rea', p));
+    for (const p of take(B.listening, P.pas, 'listening')) items.push(...passageItems('lis', p));
     items.push(...(await ownItems(4)));
   } else if (kind === 'retention') {
     const cards = (await all('cards')).filter((c) => c.type !== 'grammar');
-    const seen = cards.filter((c) => c.seen);
+    const seenC = cards.filter((c) => c.seen);
     const makeOwn = (src, n) => cards.length < 4 ? [] : weightedPick(src, n).map((c) => {
       const opts = shuffle([c, ...shuffle(cards.filter((x) => x.id !== c.id && norm(x.back) !== norm(c.back))).slice(0, 3)]);
       return { sec: 'own', q: `“${c.front}” nghĩa là gì?`, opts: opts.map((o) => o.back), ans: opts.indexOf(c), explain: c.example || '', card: c, w: 1 };
     });
-    if (seen.length) items.push(...makeOwn(seen, DISCIPLINE.testCount));
+    if (seenC.length) items.push(...makeOwn(seenC, DISCIPLINE.testCount));
     if (items.length < DISCIPLINE.testCount && cards.length >= 4) {
       const used = new Set(items.map((x) => x.card?.id));
       items.push(...makeOwn(cards.filter((c) => !used.has(c.id)), DISCIPLINE.testCount - items.length));
@@ -1396,16 +1426,16 @@ async function buildTest(kind, lv) {
     if (items.length < DISCIPLINE.testCount) {
       const need = DISCIPLINE.testCount - items.length;
       const vN = Math.ceil(need / 2); const gN = need - vN;
-      items.push(...pickN(B.vocab, vN).map((x) => mcItem('voc', x)), ...pickN(B.grammar, gN).map((x) => mcItem('gra', x)));
+      items.push(...pickN(B.vocab, vN).map((x) => mcItem('voc', x, { qid: bankKey('vocab', x) })), ...pickN(B.grammar, gN).map((x) => mcItem('gra', x, { qid: bankKey('grammar', x) })));
     }
   } else if (kind === 'band') {
-    items.push(...pickN(at(B.vocab, lv), 6).map((x) => mcItem('voc', x)), ...pickN(at(B.grammar, lv), 6).map((x) => mcItem('gra', x)));
-    items.push(...passageItems('rea', pickN(at(B.reading, lv), 1)[0]), ...passageItems('lis', pickN(at(B.listening, lv), 1)[0]));
+    items.push(...pickFresh(at(B.vocab, lv), 6, 'vocab', seen).map((x) => mcItem('voc', x, { qid: bankKey('vocab', x) })), ...pickFresh(at(B.grammar, lv), 6, 'grammar', seen).map((x) => mcItem('gra', x, { qid: bankKey('grammar', x) })));
+    items.push(...passageItems('rea', pickFresh(at(B.reading, lv), 1, 'reading', seen)[0]), ...passageItems('lis', pickFresh(at(B.listening, lv), 1, 'listening', seen)[0]));
     items.push(...(await ownItems(4)));
   } else {
     const est = Math.round(((await getMeta('placement', null))?.overall || 5) - 2.5); const L = Math.min(5, Math.max(2, est));
-    items.push(...pickN(B.vocab, 8).map((x) => mcItem('voc', x)), ...pickN(B.grammar, 8).map((x) => mcItem('gra', x)));
-    items.push(...passageItems('rea', pickN(at(B.reading, L), 1)[0] || pickN(B.reading, 1)[0]), ...passageItems('lis', pickN(at(B.listening, Math.max(1, L - 1)), 1)[0] || pickN(B.listening, 1)[0]));
+    items.push(...pickFresh(B.vocab, 8, 'vocab', seen).map((x) => mcItem('voc', x, { qid: bankKey('vocab', x) })), ...pickFresh(B.grammar, 8, 'grammar', seen).map((x) => mcItem('gra', x, { qid: bankKey('grammar', x) })));
+    items.push(...passageItems('rea', pickFresh(at(B.reading, L), 1, 'reading', seen)[0] || pickFresh(B.reading, 1, 'reading', seen)[0]), ...passageItems('lis', pickFresh(at(B.listening, Math.max(1, L - 1)), 1, 'listening', seen)[0] || pickFresh(B.listening, 1, 'listening', seen)[0]));
     items.push(...(await ownItems(4)));
   }
   // giữ các câu của cùng một bài đọc/nghe đứng liền nhau; còn lại đảo thứ tự
@@ -1448,27 +1478,50 @@ async function viewTest(el) {
     return;
   }
   const showPas = x.pas && (x.sec === 'rea');
-  el.innerHTML = `<div class="row small muted"><span class="tag">${SEC[x.sec]}</span><span class="grow"></span>${clock}<span>Câu ${test.i + 1}/${test.items.length}</span></div>
+  const qtLab = QTYPE_LABEL[x.qtype] || '';
+  el.innerHTML = `<div class="row small muted"><span class="tag">${SEC[x.sec]}</span>${qtLab ? `<span class="tag ${x.qtype === 'match_heading' ? 'purple' : x.qtype === 'form_completion' ? 'yellow' : 'blue'}">${qtLab}</span>` : ''}<span class="grow"></span>${clock}<span>Câu ${test.i + 1}/${test.items.length}</span></div>
   <div class="progress"><i style="width:${(test.i / test.items.length) * 100}%"></i></div>
   ${showPas ? `<details class="card" ${x.first ? 'open' : ''}><summary style="font-weight:600;cursor:pointer">📖 ${esc(x.pas.title)}</summary><div class="passage" style="margin-top:8px">${esc(x.pas.text)}</div></details>` : ''}
   ${x.sec === 'lis' ? `<div class="card center"><div class="muted small" style="margin-bottom:8px">🎧 ${esc(x.pas.title)} · nghe rồi trả lời (được nghe lại)</div><button class="btn primary" id="play">▶ Nghe bài</button></div>` : ''}
-  <div class="card" style="cursor:default"><div style="font-weight:600;font-size:1.05rem">${esc(x.q)}</div></div>
-  <div class="opts">${x.opts.map((o, k) => `<button class="btn opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>
+  <div class="card" style="cursor:default">${x.field ? `<div class="muted small" style="margin-bottom:4px">📋 Trường cần điền: <b>${esc(x.field)}</b></div>` : ''}<div style="font-weight:600;font-size:1.05rem">${esc(x.q)}</div></div>
+  ${x.fill
+    ? `<div class="card"><label for="fillAns" style="margin-top:0">${x.field ? esc(x.field) : 'Nhập đáp án (không phân biệt hoa thường)'}</label><input type="text" id="fillAns" autocomplete="off" placeholder="Gõ đáp án ngắn gọn..." value="${esc(test.picks[test.i] || '')}"><button class="btn primary block" id="fillNext" style="margin-top:10px">Tiếp →</button></div>`
+    : `<div class="opts">${x.opts.map((o, k) => `<button class="btn opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>`}
   <p class="muted small" style="margin-top:12px">Chế độ thi: chưa hiện đáp án, xem lời giải ở cuối bài.</p>`;
   if (x.sec === 'lis') { $('#play').onclick = () => speak(x.pas.text, 0.9); if (x.first) setTimeout(() => speak(x.pas.text, 0.9), 300); }
-  el.querySelectorAll('[data-k]').forEach((b) => b.onclick = () => { window.speechSynthesis?.cancel(); test.picks[test.i] = +b.dataset.k; test.i++; viewTest(el); window.scrollTo(0, 0); });
+  if (x.fill) {
+    const goNext = () => { window.speechSynthesis?.cancel(); test.picks[test.i] = ($('#fillAns').value || '').trim(); test.i++; viewTest(el); window.scrollTo(0, 0); };
+    $('#fillNext').onclick = goNext;
+    $('#fillAns').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); goNext(); } };
+    $('#fillAns').focus();
+  } else {
+    el.querySelectorAll('[data-k]').forEach((b) => b.onclick = () => { window.speechSynthesis?.cancel(); test.picks[test.i] = +b.dataset.k; test.i++; viewTest(el); window.scrollTo(0, 0); });
+  }
 }
 async function finishTest(el) {
   const t = test; if (t.done) return showTestResult(el, t);
   t.done = true; clearInterval(viewTest.tick); window.speechSynthesis?.cancel();
   const sc = {}; // sec -> [đúng có trọng số, tổng trọng số, đúng, tổng]
   const self = {};
+  const correctIds = [];
+  const pasStats = new Map(); // pasKey -> { ok, tot }
   t.items.forEach((x, i) => {
     if (x.sec === 'self') { self[x.sk] = x.vals[t.picks[i]] ?? 4.5; return; }
     if (x.sec === 'wri') return;
-    const ok = t.picks[i] === x.ans; const s = (sc[x.sec] ||= [0, 0, 0, 0]); s[0] += ok ? x.w : 0; s[1] += x.w; s[2] += ok ? 1 : 0; s[3]++;
+    const ok = isCorrectPick(x, t.picks[i]);
+    const s = (sc[x.sec] ||= [0, 0, 0, 0]); s[0] += ok ? x.w : 0; s[1] += x.w; s[2] += ok ? 1 : 0; s[3]++;
+    if (ok && x.qid && x.sec !== 'own') correctIds.push(x.qid);
+    if (x.pasKey) { const ps = pasStats.get(x.pasKey) || { ok: 0, tot: 0 }; ps.tot++; if (ok) ps.ok++; pasStats.set(x.pasKey, ps); }
     if (!ok && x.card) markWeak(x.card);
   });
+  for (const [pk, ps] of pasStats.entries()) if (ps.tot > 0 && ps.ok === ps.tot) correctIds.push(pk);
+  if (correctIds.length) {
+    const today = dstr(); const pruneBefore = dstr(sod() - 60 * DAY);
+    await updateMeta('seenCorrect', (m) => {
+      for (const id of correctIds) m[id] = today;
+      for (const [k, v] of Object.entries(m)) if (v < pruneBefore) delete m[k];
+    }, {});
+  }
   const p = (k) => (sc[k] ? sc[k][0] / sc[k][1] : null);
   const raw = Object.values(sc).reduce((a, s) => a + s[2], 0), tot = Object.values(sc).reduce((a, s) => a + s[3], 0);
   t.score = tot ? raw / tot : 0; t.raw = raw; t.tot = tot; t.sc = sc;
@@ -1533,14 +1586,14 @@ function showTestResult(el, t) {
     : t.kind === 'band'
       ? `<div style="font-size:2.4rem">${t.pass ? '🎓' : '💪'}</div><div style="font-size:1.25rem;font-weight:700">${t.pass ? `Vượt ải Band ${GATES[t.lv - 1].band}!` : 'Chưa qua ải lần này'}</div><p class="muted small">Đúng ${Math.round(t.score * 100)}% · cần 70% để qua${t.firstPass ? ' · mở khoá ải tiếp theo' : ''}</p>`
       : `<div style="font-size:2.4rem">📝</div><div style="font-size:1.25rem;font-weight:700">Đúng ${Math.round(t.score * 100)}% · ước tính Band ${bandOf(t.score)}</div><p class="muted small">Ước tính phần Nghe/Đọc/Từ vựng, chưa chấm Nói và Viết.</p>`;
-  const wrong = t.items.map((x, i) => [x, t.picks[i]]).filter(([x, k]) => x.sec !== 'self' && x.sec !== 'wri' && k !== x.ans);
+  const wrong = t.items.map((x, i) => [x, t.picks[i]]).filter(([x, k]) => x.sec !== 'self' && x.sec !== 'wri' && !isCorrectPick(x, k));
   const leftBtn = t.kind === 'retention' && !t.pass && wrong.length ? '<button class="btn grow" id="road">🗂️ Ôn từ vừa sai</button>' : '<button class="btn grow" id="road">Xem lộ trình</button>';
   el.innerHTML = `<div class="hero center" style="padding:22px 16px">${head}${rewardText(t.reward) ? `<div class="rwline">${rewardText(t.reward)}</div>` : ''}</div>
   ${rows}
   ${t.bands ? `<div class="section">Chỉ số khởi điểm</div><div class="list">${Object.entries(t.bands).map(([k, b]) => `<div class="item row"><span>${SKILLS[k].em}</span><span class="grow">${SKILLS[k].name}</span><b>Band ~${b}</b>${t.focus.includes(k) ? '<span class="tag purple">Trọng tâm</span>' : ''}</div>`).join('')}</div>
     <div class="callout blue" style="margin-top:12px"><div class="ci">🎯</div><div class="grow small">Nhiệm vụ của ${t.focus.map((k) => SKILLS[k].name).join(' và ')} được thưởng x1.5 để kéo kỹ năng yếu lên. Xem chi tiết ở Lộ trình.</div></div>` : ''}
-  ${wrong.length ? `<div class="section">Xem lại câu sai (${wrong.length})</div>${wrong.map(([x, k]) => `<div class="card"><div class="muted small">${SEC[x.sec]}${x.pas ? ' · ' + esc(x.pas.title) : ''}</div><div style="font-weight:600">${esc(x.q)}</div>
-    <div class="small" style="color:var(--red)">Bạn chọn: ${esc(x.opts[k] ?? '—')}</div><div class="small" style="color:var(--green)">Đáp án: ${esc(x.opts[x.ans])}</div>${x.explain ? `<div class="explain">${esc(x.explain)}</div>` : ''}
+  ${wrong.length ? `<div class="section">Xem lại câu sai (${wrong.length})</div>${wrong.map(([x, k]) => `<div class="card"><div class="muted small">${SEC[x.sec]}${QTYPE_LABEL[x.qtype] ? ' · ' + QTYPE_LABEL[x.qtype] : ''}${x.pas ? ' · ' + esc(x.pas.title) : ''}</div><div style="font-weight:600">${esc(x.q)}</div>
+    <div class="small" style="color:var(--red)">Bạn chọn: ${esc(x.fill ? (k || '—') : (x.opts[k] ?? '—'))}</div><div class="small" style="color:var(--green)">Đáp án: ${esc(x.fill ? x.ans.join(' / ') : x.opts[x.ans])}</div>${x.explain ? `<div class="explain">${esc(x.explain)}</div>` : ''}
     ${x.sec === 'lis' && x.first !== undefined ? `<details class="small"><summary>Lời bài nghe</summary>${esc(x.pas.text)}</details>` : ''}</div>`).join('')}` : ''}
   <div class="row" style="margin-top:12px">${leftBtn}<button class="btn primary grow" id="home">Về Hôm nay</button></div>`;
   $('#road').onclick = () => { const rev = t.kind === 'retention' && !t.pass && wrong.length; test = null; rev ? go('review') : go('today', 'road', 'Lộ trình'); };

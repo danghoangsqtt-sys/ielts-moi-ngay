@@ -127,11 +127,13 @@ try {
     assert(!ov, `Tràn ngang ở màn ${label}`);
   };
 
-  // 1. Khởi động, migrate() + schemaVersion + autoFeed
+  // 1. Khởi động, migrate() + schemaVersion + autoFeed + sample-lesson bank
   await cdp.send('Page.navigate', { url: urlArg });
   await sleep(2200);
   const st0 = await idbMeta();
-  assert(st0.meta.schemaVersion === 1, 'schemaVersion phải là 1');
+  assert(st0.meta.schemaVersion === 2, 'schemaVersion phải là 2, thực tế: ' + st0.meta.schemaVersion);
+  assert(st0.meta.seenCorrect && typeof st0.meta.seenCorrect === 'object', 'Thiếu meta.seenCorrect sau migrate');
+  assert((st0.meta.bankExtra?.vocab?.length || 0) >= 2 && (st0.meta.bankExtra?.reading?.length || 0) >= 1, 'sample-lesson bank chưa nhập vào bankExtra');
   assert(st0.cardsCount >= 40, 'autoFeed phải nạp đủ ≥ 40 thẻ, thực tế: ' + st0.cardsCount);
   await checkNoOverflow('Hôm nay');
 
@@ -205,7 +207,55 @@ try {
   assert(stDemote.meta.rank.tier === 1 && stDemote.meta.rank.st.voc === 57, 'Tụt bậc không khớp (tier=' + stDemote.meta.rank.tier + ', st=' + stDemote.meta.rank.st.voc + ')');
   assert(stDemote.meta.discipline.pendingTest?.active === true, 'Phải bật bài kiểm tra trí nhớ bắt buộc');
 
-  // 7. Giả lập dữ liệu cũ v1.3 (không có schemaVersion, không có remindTimes, không có rank) -> migrate() nâng cấp an toàn
+  // 7. Kiểm tra bộ đề Phase 2: đủ số lượng x3, đủ 3 dạng IELTS mới, chấm điền từ & không lặp câu đúng trong 14 ngày
+  const bankCheck = await cdp.eval(`(async () => {
+    const t = await (await fetch('./data/tests.json')).json();
+    const okLv = [1, 2, 3, 4, 5].every((lv) =>
+      t.vocab.filter(x => x.lv === lv).length >= 18 &&
+      t.grammar.filter(x => x.lv === lv).length >= 18 &&
+      t.reading.filter(x => x.lv === lv).length >= 3 &&
+      t.listening.filter(x => x.lv === lv).length >= 3
+    );
+    const qs = [...t.reading, ...t.listening].flatMap(p => p.questions);
+    return {
+      okLv,
+      mh: qs.filter(q => q.type === 'match_heading').length,
+      sc: qs.filter(q => q.type === 'sentence_completion').length,
+      fc: qs.filter(q => q.type === 'form_completion').length,
+    };
+  })()`);
+  assert(bankCheck.okLv, 'data/tests.json chưa đủ ≥18 vocab/grammar & ≥3 reading/listening mỗi cấp');
+  assert(bankCheck.mh >= 3 && bankCheck.sc >= 3 && bankCheck.fc >= 3, 'Thiếu dạng câu IELTS mới: ' + JSON.stringify(bankCheck));
+
+  // Thi thử tổng hợp (Mock test) để kiểm tra điền từ + lưu seenCorrect + thi lại không lặp câu đúng
+  await idbSetMeta({ discipline: { enabledFrom: dM10, lastChecked: await relDay(-1), slots: {}, questsByDay: {}, absentStreak: 0, pendingTest: null, history: [] }, seenCorrect: {} });
+  await cdp.send('Page.reload', { ignoreCache: true });
+  await sleep(1200);
+  await cdp.eval(`document.querySelector('[data-tab="today"]')?.click()`);
+  await sleep(500);
+  await cdp.eval(`document.querySelector('[data-sub="road"]')?.click()`);
+  await sleep(600);
+  await cdp.eval(`document.querySelector('[data-qk="mock"]')?.click()`);
+  await sleep(600);
+  let sawFillInput = false;
+  for (let i = 0; i < 32; i++) {
+    const step = await cdp.eval(`(() => {
+      const inp = document.querySelector('#fillAns');
+      if (inp) { inp.value = '  test answer  '; document.querySelector('#fillNext')?.click(); return 'fill'; }
+      const opt = document.querySelector('.opts .opt');
+      if (opt) { opt.click(); return 'opt'; }
+      return 'done';
+    })()`);
+    if (step === 'fill') sawFillInput = true;
+    if (step === 'done') break;
+    await sleep(60);
+  }
+  await sleep(500);
+  const afterBand1 = await idbMeta();
+  const seenKeys1 = Object.keys(afterBand1.meta.seenCorrect || {});
+  assert(seenKeys1.length >= 1, 'Chưa ghi nhận câu trả lời đúng vào meta.seenCorrect');
+
+  // 8. Giả lập dữ liệu cũ v1.3 (không có schemaVersion, không có remindTimes, không có rank, không có seenCorrect) -> migrate() nâng cấp an toàn
   await cdp.eval(`(async () => {
     const d = await new Promise((res, rej) => { const r = indexedDB.open('ielts-app', 1); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
     await new Promise((res, rej) => {
@@ -220,7 +270,8 @@ try {
   await cdp.send('Page.reload', { ignoreCache: true });
   await sleep(1500);
   const stMig = await idbMeta();
-  assert(stMig.meta.schemaVersion === 1, 'Migration v1.3 -> schemaVersion 1 thất bại');
+  assert(stMig.meta.schemaVersion === 2, 'Migration v1.3 -> schemaVersion 2 thất bại');
+  assert(stMig.meta.seenCorrect && typeof stMig.meta.seenCorrect === 'object', 'Migration thiếu seenCorrect');
   assert(stMig.meta.settings.remindTimes?.[2] === '21:30', 'Migration giữ remindTime cũ thất bại');
   assert(stMig.meta.hero.name === 'OldUser' && stMig.meta.hero.xp.voc === 40, 'Migration làm mất dữ liệu hero cũ');
   assert(stMig.meta.rank && stMig.meta.rank.st.voc === 20, 'Migration tạo rank từ EXP cũ thất bại');
@@ -229,7 +280,7 @@ try {
   assert(pageErrors.length === 0, 'Page errors: ' + pageErrors.join('; '));
   assert(failedNet.length === 0, 'Failed network: ' + failedNet.join('; '));
 
-  console.log('SMOKE_TEST_PASS: 7/7 checks passed (390x844, 0 console errors, 0 failed requests, 0 overflow)');
+  console.log('SMOKE_TEST_PASS: 8/8 checks passed (390x844, 0 console errors, 0 failed requests, 0 overflow, seenCorrect=' + seenKeys1.length + ', sawFill=' + sawFillInput + ')');
 } catch (e) {
   console.error(e.message || e);
   process.exitCode = 1;

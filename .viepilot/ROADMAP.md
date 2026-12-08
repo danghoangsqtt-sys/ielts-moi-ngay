@@ -140,7 +140,7 @@
 | Phase | Status | Tasks | Completed | Progress |
 |-------|--------|-------|-----------|----------|
 | 1. Ổn định và kiểm thử | Done (v1.11.0) | 5 | 5 | 100% |
-| 2. Nội dung kiểm tra | Not Started | 4 | 0 | 0% |
+| 2. Nội dung kiểm tra | Done (v1.12.0) | 4 | 4 | 100% |
 | 3. Nói và Viết có tiêu chí | Not Started | 3 | 0 | 0% |
 | 4. Vòng lặp với Claude | Not Started | 2 | 0 | 0% |
 | 5. Máy chủ tuỳ chọn | Blocked (cần đồng ý) | 4 | 1 | 25% (5.4 xong ở v1.3.1) |

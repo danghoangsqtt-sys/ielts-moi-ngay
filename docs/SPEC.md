@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.11.0 (service worker `ielts-v20`, gói hình `ielts-assets-v1`)
+Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.12.0 (service worker `ielts-v21`, gói hình `ielts-assets-v1`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -85,7 +85,7 @@ Nghe (TTS hoặc audio), Đọc (tô sáng từ đã học), Phát âm (nhận g
 
 ### 4.7 Kiểm tra và lộ trình
 - **Kiểm tra đầu vào**: 10 từ vựng, 10 ngữ pháp, 2 bài đọc, 2 bài nghe (cấp 2 và 4), 3 câu tự đánh giá. Ra Band ước tính từng kỹ năng, đặt điểm chỉ số khởi đầu, chọn kỹ năng trọng tâm. Làm lại sau 30 ngày.
-- **Ải thi lên Band**: 5 ải (4.0, 5.0, 5.5, 6.5, 7.5), mỗi ải 22 câu, qua khi đúng 70%, qua ải trước mới mở ải sau.
+- **Ải thi lên Band**: 5 ải (4.0, 5.0, 5.5, 6.5, 7.5), mỗi ải 22 câu, qua khi đúng 70%, qua ải trước mới mở ải sau. Bộ đề gốc `data/tests.json` có ≥ 18 từ vựng, ≥ 18 ngữ pháp, ≥ 3 bài đọc và ≥ 3 bài nghe mỗi cấp; hỗ trợ thêm dạng IELTS **Matching headings**, **Sentence completion** (đọc) và **Form completion** (nghe, chấm điền từ không phân biệt hoa thường/khoảng trắng thừa/mạo từ). Câu/bài đã làm đúng được ghi vào `meta.seenCorrect` và không lặp lại trong 14 ngày nếu còn đủ đề.
 - **Thi thử tổng hợp**: trộn mọi cấp và từ của người học.
 - **Lộ trình**: 4 giai đoạn (tháng 1–2, 3–5, 6–9, 10–12), Band mục tiêu chỉnh được.
 - **Báo cáo cho Claude**: nút sao chép báo cáo dạng chữ, gồm chỉ số, kết quả thi, 7 ngày gần nhất và từ hay sai. Người học dán vào dự án Claude.
@@ -138,7 +138,8 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 | Khoá `meta` | Nội dung |
 |---|---|
 | `settings` | newPerDay, remindTime, remindTimes[3], disciplineMode, rate, accent, autoOpen, target |
-| `schemaVersion` | số phiên bản cấu trúc dữ liệu hiện tại (`1`), quản lý bởi `js/migrate.js` |
+| `schemaVersion` | số phiên bản cấu trúc dữ liệu hiện tại (`2`), quản lý bởi `js/migrate.js` |
+| `seenCorrect` | bản đồ `id câu/bài → YYYY-MM-DD` đã làm đúng, tránh lặp trong 14 ngày |
 | `log` | theo ngày: reviews, games, grammar, linked, listening, reading, pron, ipa, speak, words, tfbest, boss, bossPerfect, mock, allq, frozen |
 | `hero` | name, hair, xp{kỹ năng}, base{kỹ năng} |
 | `wallet`, `inv`, `owned`, `equip`, `boost` | vàng/kim cương, vật phẩm, đồ đã mua, đồ đang dùng, hạn x2 EXP |

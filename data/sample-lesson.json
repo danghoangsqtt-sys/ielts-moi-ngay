@@ -78,5 +78,37 @@
         { "q": "Where does her family often go on Sunday mornings? Write ONE WORD.", "answer": "beach", "explain": "'We often go to the beach on Sunday mornings.'" }
       ]
     }
-  ]
+  ],
+  "bank": {
+    "vocab": [
+      { "lv": 2, "q": "She had a strict ___ because her parents expected high discipline.", "options": ["upbringing", "commute", "leisure", "household"], "answer": 0, "explain": "upbringing = sự nuôi dạy" },
+      { "lv": 2, "q": "Every family member should share the ___ at home.", "options": ["household chores", "nuclear family", "quality time", "morning routine"], "answer": 0, "explain": "do household chores = làm việc nhà" }
+    ],
+    "grammar": [
+      { "lv": 2, "q": "I ___ in this neighbourhood since 2018.", "options": ["have lived", "lived", "am living", "live"], "answer": 0, "explain": "since + mốc thời gian → hiện tại hoàn thành" },
+      { "lv": 1, "q": "My older brother is ___ than me.", "options": ["taller", "more tall", "tallest", "tall"], "answer": 0, "explain": "Tính từ ngắn + -er + than" }
+    ],
+    "reading": [
+      {
+        "lv": 2,
+        "title": "Family meals together",
+        "text": "Paragraph A: Eating dinner together at least four times a week helps children develop stronger communication skills and healthier eating habits.\n\nParagraph B: Even when parents have busy work schedules, setting aside thirty minutes without phones allows everyone to share their daily routine.",
+        "questions": [
+          { "type": "match_heading", "q": "Choose the best heading for Paragraph A.", "options": ["Benefits of regular family dinners", "Why phones disrupt sleep", "How to cook traditional meals", "The cost of eating out"], "answer": 0, "explain": "Đoạn A nói về lợi ích của bữa tối gia đình đối với kỹ năng giao tiếp và thói quen ăn uống." },
+          { "type": "sentence_completion", "q": "Complete the sentence (ONE WORD ONLY): Parents should keep dinner free from ___ so everyone can talk.", "answer": "phones", "explain": "Đoạn B: 'setting aside thirty minutes without phones'." }
+        ]
+      }
+    ],
+    "listening": [
+      {
+        "lv": 2,
+        "title": "Community family day",
+        "text": "Hello everyone. This Sunday our local centre is hosting a Family Day at Green Park. Activities begin at nine thirty in the morning and finish at four. Admission is free for children, while adults pay five dollars for lunch tickets.",
+        "questions": [
+          { "type": "form_completion", "field": "Location", "q": "Complete the form (TWO WORDS): Event location: ___", "answer": "Green Park", "explain": "'hosting a Family Day at Green Park'." },
+          { "type": "form_completion", "field": "Start time", "q": "Complete the form: Start time: ___", "answer": "9:30", "explain": "'begin at nine thirty in the morning'." }
+        ]
+      }
+    ]
+  }
 }

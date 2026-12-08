@@ -49,6 +49,11 @@ const MIGRATIONS = {
       });
     }
   },
+  2: async () => {
+    // Khởi tạo meta.seenCorrect cho bộ lọc không lặp câu đúng trong 14 ngày (Task 2.3)
+    const sc = await getMeta('seenCorrect', null);
+    if (!sc || typeof sc !== 'object') await setMeta('seenCorrect', {});
+  },
 };
 
 export async function migrate() {

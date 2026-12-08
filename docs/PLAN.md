@@ -50,10 +50,10 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] Tách hạ tầng `app.js` thành 8 module ES gốc (`js/balance.js`, `utils.js`, `db.js`, `migrate.js`, `speech.js`, `srs.js`, `reminders.js`, `vocab-feed.js`), khai báo đủ trong `sw.js` `ASSETS`.
 
 ## v1.5 · Nội dung kiểm tra (~2 tuần, Claude soạn)
-- [ ] Tăng bộ đề lên ≥ 3 lần: mỗi cấp 18 câu từ vựng, 18 câu ngữ pháp, 3 bài đọc, 3 bài nghe.
-- [ ] Thêm dạng câu IELTS: Matching headings, Sentence completion, Form completion (nghe).
-- [ ] Không lặp câu đã làm đúng trong 14 ngày gần nhất khi thi lại ải.
-- [ ] Mỗi bài học mới Claude gửi kèm `bank` gồm 4–6 câu theo đúng chủ đề.
+- [x] Tăng bộ đề lên ≥ 3 lần: mỗi cấp có 18 câu từ vựng, 18 câu ngữ pháp, 3 bài đọc, 3 bài nghe (`data/tests.json`, tổng 90 vocab, 90 grammar, 15 reading, 15 listening).
+- [x] Thêm dạng câu IELTS: Matching headings (10 câu), Sentence completion (10 câu), Form completion (20 câu nghe), chấm điền từ không phân biệt hoa thường/khoảng trắng thừa/mạo từ.
+- [x] Không lặp câu đã làm đúng trong 14 ngày gần nhất (`meta.seenCorrect`, `schemaVersion: 2`).
+- [x] Quy ước `bank` theo bài: `data/sample-lesson.json` có `bank` 6 câu kèm các dạng mới; `README.md` có mẫu lời nhắn gửi Claude.
 
 ## v1.6 · Nói và Viết có tiêu chí (~2 tuần)
 - [ ] Writing Task 1/2: đề, dàn ý mẫu, bảng tự chấm theo 4 tiêu chí (TR, CC, LR, GRA) với câu hỏi có/không.
