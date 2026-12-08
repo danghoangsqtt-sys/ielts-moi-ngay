@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.27.0 (service worker `ielts-v39`, gói hình `ielts-assets-v2`)
+Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.28.0 (service worker `ielts-v40`, gói hình `ielts-assets-v2`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -139,6 +139,10 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Mỗi bài: mục tiêu, 2–4 phần lý thuyết tiếng Việt kèm công thức, ví dụ Anh–Việt (bấm nghe), lỗi hay gặp (sai → đúng → vì sao), mẹo IELTS, 8 câu luyện (trắc nghiệm, điền từ, xếp cụm thành câu) có giải thích.
 - Học theo thứ tự: đúng từ 6/8 câu thì qua bài và mở bài sau; lần qua đầu tiên thêm các câu điền từ vào Ôn tập (bài "Ngữ pháp nền tảng").
 - EXP: mỗi câu đúng +2 EXP Ngữ pháp và ghi `log.grammar`, chỉ ở lượt làm đầu tiên trong ngày của mỗi bài. Đọc lý thuyết không cộng gì.
+- Từ v1.28: bài học là các thẻ trượt ngắn (vuốt hoặc bấm Tiếp): thẻ đầu là **hình ghi nhớ + mẹo nhớ** (`memo`, `visual`), mỗi thẻ lý thuyết có thể có hình riêng (`theory[].v`), ví dụ tô màu theo vai trò trong câu (`[S:…]`, `[V:…]`…), lỗi hay gặp chạm để lật. Hình vẽ bằng SVG từ dữ liệu (`js/grammar-art.js`: đoàn tàu câu, rổ phân loại, cây quyết định, trục thời gian).
+- Dạng bài tập thêm: **Tìm lỗi sai** (`spot`: chạm từ sai rồi chọn cách sửa) và **Phân loại** (`sort`: xếp từng cụm vào nhóm). Qua bài khi đúng từ 75% số câu.
+- **Game phân loại thần tốc** (`game`): mỗi thẻ có đồng hồ đếm ngược, 3 tim, đúng liên tiếp nhân điểm tới x5, lưu kỷ lục ở `gcourse.games`. Lượt đầu trong ngày mỗi bài được +1 EXP Ngữ pháp mỗi thẻ đúng (tối đa 8), ghi `gcourse.gpaid`.
+- Bản mẫu v1.28 áp dụng cho bài 1–3; 17 bài còn lại vẫn dạng cũ (không có hình, mẹo nhớ, game) cho tới khi soạn lại.
 - Tham khảo cách trình bày của các khoá IELTS nền tảng phổ biến (trình tự ngữ pháp gắn với Writing, lỗi hay gặp, mẹo), toàn bộ câu chữ tự soạn, không chép đề có bản quyền.
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
@@ -157,7 +161,7 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 | `questsDone`, `chal`, `weeklyDone`, `achGot`, `totals` | tiến độ nhiệm vụ và thống kê |
 | `discipline` | kỷ luật học tập: `enabledFrom`, `lastChecked`, `slots`, `absentStreak`, `pendingTest`, `history` |
 | `feed`, `npd40` | Kho từ: trình độ bắt đầu và phần đang lấy; cờ đã đặt 40 thẻ mới/ngày một lần |
-| `gcourse` | khoá Ngữ pháp nền tảng: `done{id: {best, day}}` bài đã qua, `paid{id: day}` ngày đã nhận EXP (khoá mới, mặc định `{}`) |
+| `gcourse` | khoá Ngữ pháp nền tảng: `done{id: {best, day}}` bài đã qua, `paid{id: day}` ngày đã nhận EXP luyện tập, `games{id: điểm}` kỷ lục game, `gpaid{id: day}` ngày đã nhận EXP game (khoá mới, mặc định `{}`) |
 | `placement`, `tests`, `bankExtra` | kết quả kiểm tra, ải Band, thi thử, câu hỏi bổ sung |
 
 ## 6. Ngoài phạm vi (quyết định cố định của người học)
