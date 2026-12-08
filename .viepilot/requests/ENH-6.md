@@ -3,7 +3,7 @@
 ## Meta
 - **ID**: ENH-6
 - **Type**: Enhancement
-- **Status**: new
+- **Status**: wontfix
 - **Priority**: high
 - **Created**: 2026-12-07
 - **Reporter**: vp-audit (auto-logged, lần 2)
@@ -33,3 +33,6 @@ Vòng Claude hiện là một chiều bằng clipboard: app sao chép báo cáo/
 ## Related
 - Dependencies: ENH-4 (git), ENH-5 (kho bài)
 - Thay thế/gộp: Phase 4 task 4.1, Phase 3 task 3.3
+
+## Resolution (đánh giá lại 2026-12-09)
+Bỏ. Không có máy chủ/API nên lợi ích nhỏ so với công sức; báo cáo + nhập JSON hiện tại đủ dùng. Người học chọn tập trung Thế giới 3D.

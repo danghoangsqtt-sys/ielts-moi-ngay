@@ -3,7 +3,7 @@
 ## Meta
 - **ID**: ENH-5
 - **Type**: Enhancement
-- **Status**: new
+- **Status**: wontfix
 - **Priority**: high
 - **Created**: 2026-12-07
 - **Reporter**: vp-audit (auto-logged, lần 2)
@@ -28,3 +28,6 @@ Repo/Vercel là công khai: chỉ đưa bài do Claude soạn lại theo chủ �
 - [ ] Nhập lại bài đã sửa: nội dung cập nhật, tiến độ ôn giữ nguyên, không trùng `bank` (BUG-8)
 - [ ] JSON sai: thông báo nêu đúng mục lỗi, không ghi gì vào IndexedDB
 - [ ] Chạy offline vẫn mở được bài đã nhập
+
+## Resolution (đánh giá lại 2026-12-09)
+Bỏ. Từ v1.30–1.35 app đã có sẵn lộ trình, kho từ và 4 gói bài trong repo, cập nhật theo bản phát hành; dán JSON tay vẫn còn cho bài riêng.

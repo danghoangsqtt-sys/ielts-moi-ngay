@@ -3,7 +3,7 @@
 ## Meta
 - **ID**: ENH-1
 - **Type**: Enhancement
-- **Status**: new
+- **Status**: wontfix
 - **Priority**: medium
 - **Created**: 2026-12-07
 - **Reporter**: vp-audit (auto-logged)
@@ -33,3 +33,6 @@ Mỗi lượt chấm thẻ: `bump` → `checkQuests` gọi `all(cards)` + `all(t
 
 ## Resolution
 —
+
+## Resolution (đánh giá lại 2026-12-09)
+Bỏ. Dữ liệu ở máy, chưa thấy chậm trong dùng thật và 8 bộ test (390×844). Chỉ làm lại nếu người học báo app giật.

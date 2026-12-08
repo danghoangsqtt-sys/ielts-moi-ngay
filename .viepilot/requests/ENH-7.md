@@ -3,7 +3,7 @@
 ## Meta
 - **ID**: ENH-7
 - **Type**: Enhancement
-- **Status**: new
+- **Status**: wontfix
 - **Priority**: medium
 - **Created**: 2026-12-07
 - **Reporter**: vp-audit (auto-logged, lần 2)
@@ -23,3 +23,6 @@
 - [ ] Bài đọc/nghe được hẹn làm lại theo thang ôn (3, 14, 45 ngày)
 - [ ] Báo cáo có tỉ lệ đúng theo dạng câu
 - [ ] Migration thêm khoá mới, không đổi dữ liệu cũ
+
+## Resolution (đánh giá lại 2026-12-09)
+Bỏ phần còn lại. Đã có ở các bản sau: chấm điền từ bỏ hoa/thường và dấu câu, Viết Task 1, đề Viết theo gói (v1.33), gói Đọc/Nghe có lời giải và vào đề kiểm tra (v1.36).

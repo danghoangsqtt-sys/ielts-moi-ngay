@@ -3,7 +3,7 @@
 ## Meta
 - **ID**: ENH-2
 - **Type**: Enhancement
-- **Status**: new
+- **Status**: wontfix
 - **Priority**: medium
 - **Created**: 2026-12-07
 - **Reporter**: vp-audit (auto-logged)
@@ -33,3 +33,6 @@ Thang 1-3-7-14-30-60-120-240 cố định: nhớ được thẻ quá hạn 20 ng
 
 ## Resolution
 —
+
+## Resolution (đánh giá lại 2026-12-09)
+Bỏ. Thang ôn hiện tại đủ dùng; v1.36 đã sửa phần hạ bậc oan (BUG-4) và kỷ luật học tập đã có kiểm tra trí nhớ sau khi nghỉ.
