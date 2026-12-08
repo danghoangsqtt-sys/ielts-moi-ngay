@@ -284,6 +284,7 @@ async function viewGames(el) {
         if (gold > 0) await earn(gold);
         if (exp > 0) await award(sk || 'voc', exp, 'Phiêu lưu 3D');
       },
+      loseBattle: ({ sk, exp }) => loseExp(sk, exp),
       onWrongCard: (c) => markWeak(c),
       celebrate: (o) => celebrate(o),
       goBack: () => go('games'),
@@ -1092,6 +1093,12 @@ async function recordStudySlot(t = Date.now()) {
   }, blankDisc());
 }
 // Trừ EXP, vàng, 7 chỉ số; khi chỉ số trung bình về 0 và bậc > 0 thì tụt bậc (không âm, sàn bậc 0).
+// Thua trận ở Thế giới 3D: trừ EXP của kỹ năng vừa đánh (không trừ chỉ số, không tụt bậc)
+async function loseExp(skill, n) {
+  let lost = 0;
+  await updateMeta('hero', (h) => { h.xp = { ...(h.xp || {}) }; const cur = h.xp[skill] || 0; lost = Math.min(cur, Math.max(0, Math.round(n))); h.xp[skill] = cur - lost; }, {});
+  return { expLost: lost };
+}
 async function penalize({ exp = 0, gold = 0, statDrop = 0, statPct = 0, minStatDrop = 0 } = {}) {
   let goldLost = 0, expLost = 0, statLostAvg = 0, demoted = 0;
   const fromTier = RANK.tier || 0;

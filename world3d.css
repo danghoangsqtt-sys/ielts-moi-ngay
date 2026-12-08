@@ -111,6 +111,10 @@
 .w3d-opts button.ok{background:#edf3ec;border-color:#448361;color:#1c3829}
 .w3d-opts button.no{background:#fdebec;border-color:#d44c47;color:#5d1715}
 .w3d-opts button:disabled{color:var(--tx)}
+.w3d-pass{max-height:26vh;overflow:auto;font-size:13.5px;line-height:1.5;background:#f7f7f5;border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:6px 0;white-space:pre-wrap}
+.w3d-write{display:flex;gap:8px;margin-top:10px}
+.w3d-write input{flex:1;min-width:0;height:46px;border:1px solid var(--line);border-radius:6px;padding:0 12px;font-size:16px;font-family:inherit}
+.w3d-write input:focus{outline:2px solid var(--blue);outline-offset:-1px}
 .w3d-msg{font-size:12.5px;color:var(--mut);margin-top:10px;min-height:18px}
 .w3d-msg b{color:var(--tx);font-weight:600}
 .w3d-row{display:flex;gap:8px;margin-top:12px}

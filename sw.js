@@ -1,5 +1,5 @@
 // Service worker: chạy offline + nhắc học nền (Android Chrome, nếu máy cho phép).
-const VERSION = 'ielts-v29';
+const VERSION = 'ielts-v30';
 // Gói hình game lưu ở kho riêng: đổi mã app (VERSION) không phải tải lại hình. Sửa hình thì tăng số này.
 const ASSET_CACHE = 'ielts-assets-v1';
 const ASSETS = [

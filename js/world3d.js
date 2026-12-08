@@ -1,6 +1,6 @@
 // Thế giới Phiêu lưu 3D (Phase 9): nhân vật pixel 2D đi trong thế giới 3D nhìn từ trên cao (kiểu HD-2D).
 // Chức năng phụ của app: mở từ tab Trò chơi, phủ toàn màn hình, nút "Về app" quay lại.
-// Đánh quái = trả lời câu hỏi từ thẻ SRS. Mỗi dạng câu hỏi cộng EXP vào đúng chỉ số (Từ vựng, Nghe, Phát âm).
+// Đánh quái = trả lời câu hỏi Đọc, Nghe, Viết, Nói. Thắng trận cộng rất ít EXP + chỉ số đúng kỹ năng đã dùng; thua mất máu và một ít EXP.
 // 100% chạy trên máy: three.js tải từ vendor/, cảnh dựng bằng code, lưu vào IndexedDB như thế giới 2D.
 import * as THREE from 'three';
 import { buildWorld, collide, heightAt, zoneAt, PLACES, SPAWN, glowTex, blobTex, pathX } from './w3d/scenery.js';
@@ -21,18 +21,22 @@ const WALK = 4.6;           // m/s khi đẩy cần hết cỡ
 const REACH_MOB = 2.6;
 const REACH_NPC = 2.4;
 const CAM_OFF = new THREE.Vector3(0, 17.5, 14.6); // nghiêng khoảng 50°
+// Đánh quái bằng 4 kỹ năng IELTS; đúng kỹ năng nào thì thắng trận cộng EXP + chỉ số kỹ năng đó (rất ít, để cày mỗi ngày)
 const MODES = {
-  vocab: { name: 'Từ vựng', em: '📖', sk: 'voc' },
+  read: { name: 'Đọc', em: '📖', sk: 'rea' },
   listen: { name: 'Nghe', em: '🎧', sk: 'lis' },
-  colloc: { name: 'Cụm từ', em: '🔗', sk: 'voc' },
-  speak: { name: 'Phát âm', em: '🗣️', sk: 'pro' },
+  write: { name: 'Viết', em: '✍️', sk: 'wri' },
+  speak: { name: 'Nói', em: '🗣️', sk: 'spe' },
 };
+const skOf = (m) => (MODES[m] || { sk: 'voc' }).sk;
+// Độ khó bài đọc/nghe (lv 1–5 trong data/tests.json) theo vùng của quái
+const PASS_LV = { A1: [1, 2], A2: [1, 2], B1: [2, 3], B2: [3, 4], C1: [4, 5], C2: [5, 5] };
 const DEF_SET = { quality: 'high', shake: true, sound: true, clock: 'real', cls: 'knight' };
 // NPC trong làng dùng mô hình nào
 const NPC_CLS = { elder: 'mage', merchant: 'rogue_hooded', blacksmith: 'barbarian' };
 const NPC_KEEP = { elder: ['2H_Staff'], merchant: [], blacksmith: ['2H_Axe'] };
 // Đòn đánh theo kỹ năng: chém, phép, xoáy...
-const ATK_ANIM = { vocab: '1H_Melee_Attack_Chop', listen: 'Spellcast_Shoot', colloc: '1H_Melee_Attack_Slice_Diagonal', speak: 'Spellcast_Raise' };
+const ATK_ANIM = { read: '1H_Melee_Attack_Chop', vocab: '1H_Melee_Attack_Chop', listen: 'Spellcast_Shoot', write: '1H_Melee_Attack_Slice_Diagonal', colloc: '1H_Melee_Attack_Slice_Diagonal', speak: 'Spellcast_Raise' };
 
 let active = null;
 let mounting = false;
@@ -129,10 +133,10 @@ async function mountInner(el, host) {
     <div class="w3d-joy"><i></i></div>
     <div class="w3d-hint" id="wHint">Chạm và kéo ở nửa trái màn hình để đi · chạm vào quái để đánh</div>
     <div class="w3d-skills">
-      <button class="w3d-sk s1" data-mode="vocab">📖<small>Từ vựng</small></button>
+      <button class="w3d-sk s1" data-mode="read">📖<small>Đọc</small></button>
       <button class="w3d-sk s2" data-mode="listen">🎧<small>Nghe</small></button>
-      <button class="w3d-sk s3" data-mode="colloc">🔗<small>Cụm từ</small></button>
-      ${SR ? '<button class="w3d-sk s4" data-mode="speak">🗣️<small>Phát âm</small></button>' : ''}
+      <button class="w3d-sk s3" data-mode="write">✍️<small>Viết</small></button>
+      ${SR ? '<button class="w3d-sk s4" data-mode="speak">🗣️<small>Nói</small></button>' : ''}
       <button class="w3d-atk" id="wAtk"><span id="wAtkEm">⚔️</span><small id="wAtkTx">ĐÁNH</small></button>
     </div>
     <nav class="w3d-menu">
@@ -341,7 +345,7 @@ async function mountInner(el, host) {
   let auto = null;           // tự đi tới mục tiêu
   let battle = null;         // trận đang diễn ra
   let dialog = null;         // bảng NPC / menu
-  let nextMode = 'vocab';
+  let nextMode = 'read';
   const joyEl = $('.w3d-joy');
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   const joy = createJoystick($('.w3d-touch'), joyEl, joyEl.querySelector('i'), {
@@ -368,7 +372,7 @@ async function mountInner(el, host) {
     if (m) auto = { kind: 'mob', ent: m };
     else feed(`<span class="s">[Kỹ năng]</span> Đã chọn ${MODES[nextMode].em} ${MODES[nextMode].name}. Lại gần quái để ra đòn.`);
   }));
-  root.querySelector('.w3d-sk[data-mode="vocab"]').classList.add('sel');
+  root.querySelector('.w3d-sk[data-mode="read"]').classList.add('sel');
   $('#wAtk').addEventListener('click', () => {
     const n = nearest('npc', REACH_NPC + 0.4);
     if (n) return openNpc(n);
@@ -393,7 +397,76 @@ async function mountInner(el, host) {
 
   // Câu hỏi theo dạng
   const display = (c, side) => esc(side === 'front' ? c.front : c.back);
+  // Ngân hàng bài đọc/nghe (data/tests.json, tự soạn, đã có trong bộ nhớ đệm offline)
+  let bank = null;
+  async function loadBank() {
+    if (bank) return bank;
+    try { bank = await (await fetch('./data/tests.json')).json(); } catch { bank = { reading: [], listening: [] }; }
+    return bank;
+  }
+  // Đọc/Nghe: một đoạn dùng cho vài lượt liên tiếp, hết câu hỏi thì sang đoạn mới cùng độ khó vùng
+  function passQ(mode) {
+    const b = battle; if (!b) return null;
+    const list = bank?.[mode === 'read' ? 'reading' : 'listening'] || [];
+    if (!list.length) return null;
+    b.pass ||= {};
+    let st = b.pass[mode];
+    if (!st || !st.left.length) {
+      const [lo, hi] = PASS_LV[b.spec.lv] || [1, 2];
+      let pool = list.filter((p) => p.lv >= lo && p.lv <= hi && p !== st?.p);
+      if (!pool.length) pool = list;
+      const p = pool[Math.floor(Math.random() * pool.length)];
+      st = b.pass[mode] = { p, left: shuffle(p.questions.map((_, i) => i)), fresh: true };
+    }
+    const it = st.p.questions[st.left.shift()];
+    const fresh = st.fresh; st.fresh = false;
+    if (mode === 'listen' && fresh) setTimeout(() => speak(st.p.text), 300);
+    const top = mode === 'read'
+      ? `<div class="k">📖 Đọc đoạn văn · ${esc(st.p.title)}</div><div class="w3d-pass">${esc(st.p.text)}</div>`
+      : `<div class="k">🎧 Nghe đoạn hội thoại · ${esc(st.p.title)}</div><div class="w"><button class="say lg" data-say="${esc(st.p.text)}">🔊 ${fresh ? 'Nghe' : 'Nghe lại'}</button></div>`;
+    // Điền từ (sentence/form completion): gõ đáp án
+    if (!Array.isArray(it.options)) {
+      return { mode, kind: 'gap', ans: String(it.answer), head: `${top}<div class="w sm">${esc(it.q)}</div>`,
+        reveal: `Đáp án: <b>${esc(String(it.answer))}</b>${it.explain ? ` · ${esc(it.explain)}` : ''}` };
+    }
+    const order = shuffle(it.options.map((_, i) => i));
+    const head = mode === 'read'
+      ? `<div class="k">📖 Đọc đoạn văn · ${esc(st.p.title)}</div><div class="w3d-pass">${esc(st.p.text)}</div><div class="w sm">${esc(it.q)}</div>`
+      : `<div class="k">🎧 Nghe đoạn hội thoại · ${esc(st.p.title)}</div><div class="w"><button class="say lg" data-say="${esc(st.p.text)}">🔊 ${fresh ? 'Nghe' : 'Nghe lại'}</button></div><div class="w sm">${esc(it.q)}</div>`;
+    return { mode, kind: 'mcq', opts: order.map((i) => it.options[i]), right: order.indexOf(it.answer), head, label: (o) => esc(o),
+      reveal: `Đáp án: <b>${esc(it.options[it.answer])}</b>${it.explain ? ` · ${esc(it.explain)}` : ''}` };
+  }
+  // Nói: đọc to một câu ví dụ (ưu tiên câu của từ đang học), máy nghe và so từng từ
+  const wc = (t) => t.split(/\s+/).length;
+  function speakQ() {
+    const cand = cards.filter((c) => c.example && wc(c.example) >= 4 && wc(c.example) <= 14);
+    let c = null, target = '';
+    if (cand.length) { c = weightedPick(cand, 1)[0]; target = c.example; }
+    else {
+      const sents = (bank?.reading || []).flatMap((p) => p.text.split(/(?<=[.!?])\s+/)).filter((t) => wc(t) >= 5 && wc(t) <= 14);
+      if (!sents.length) return null;
+      target = sents[Math.floor(Math.random() * sents.length)];
+    }
+    return { mode: 'speak', kind: 'speak', c, target,
+      head: `<div class="k">🗣️ Đọc to câu này</div><div class="w sm">${esc(target)} <button class="say" data-say="${esc(target)}">🔊</button></div>${c ? `<div class="k">Từ khoá: <b>${esc(c.front)}</b> = ${esc(c.back)}</div>` : ''}`,
+      reveal: `Câu mẫu: <b>${esc(target)}</b>` };
+  }
+  // Viết: gõ đúng từ/cụm từ (điền vào câu ví dụ, hoặc dịch từ nghĩa tiếng Việt), có gợi ý chữ cái đầu
+  function writeQ() {
+    if (!cards.length) return null;
+    const c = weightedPick(cards, 1)[0];
+    const hint = c.front.split(' ').map((w) => w[0] + '·'.repeat(Math.max(0, w.length - 1))).join(' ');
+    const ex = c.example || '';
+    const re = new RegExp(c.front.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+    const head = ex && re.test(ex)
+      ? `<div class="k">✍️ Gõ từ còn thiếu trong câu</div><div class="w sm">${esc(ex.replace(re, '_____'))}</div><div class="k">${esc(c.back)} · gợi ý: <b>${esc(hint)}</b></div>`
+      : `<div class="k">✍️ Viết bằng tiếng Anh</div><div class="w">${esc(c.back)}</div><div class="k">Gợi ý: <b>${esc(hint)}</b></div>`;
+    return { mode: 'write', kind: 'write', c, head, reveal: `Đáp án: <b>${esc(c.front)}</b> = ${esc(c.back)}` };
+  }
   function buildQ(mode) {
+    if (mode === 'read' || mode === 'listen') { const q = passQ(mode); if (q) return q; mode = mode === 'read' ? 'vocab' : 'listenWord'; }
+    if (mode === 'speak') { const q = speakQ(); if (q) return q; mode = 'vocab'; }
+    if (mode === 'write') { const q = writeQ(); if (q) return q; mode = 'vocab'; }
     const pool = cards;
     const coll = pool.filter((c) => c.type === 'colloc');
     if (mode === 'colloc' && coll.length < 4) mode = 'vocab';
@@ -407,9 +480,9 @@ async function mountInner(el, host) {
       const dir = Math.random() < 0.5 ? 'en2vi' : 'vi2en';
       return { mode, c, opts, kind: dir, head: dir === 'en2vi' ? `<div class="k">Nghĩa tiếng Việt của</div><div class="w">${esc(c.front)} <button class="say" data-say="${esc(c.front)}">🔊</button></div>` : `<div class="k">Từ tiếng Anh nào nghĩa là</div><div class="w">${esc(c.back)}</div>`, label: (o) => (dir === 'en2vi' ? display(o, 'back') : display(o, 'front')) };
     }
-    if (mode === 'listen') {
+    if (mode === 'listenWord') {
       setTimeout(() => speak(c.front), 250);
-      return { mode, c, opts, kind: 'listen', head: `<div class="k">Nghe và chọn từ đúng</div><div class="w"><button class="say lg" data-say="${esc(c.front)}">🔊 Nghe lại</button></div>`, label: (o) => display(o, 'front') };
+      return { mode: 'listen', c, opts, kind: 'listen', head: `<div class="k">Nghe và chọn từ đúng</div><div class="w"><button class="say lg" data-say="${esc(c.front)}">🔊 Nghe lại</button></div>`, label: (o) => display(o, 'front') };
     }
     if (mode === 'colloc') {
       const ex = c.example || '';
@@ -424,7 +497,9 @@ async function mountInner(el, host) {
   async function startBattle(m) {
     auto = null;
     cards = await host.getCards();
-    if (cards.length < 4) { feed('<span class="s">[Hệ thống]</span> Cần ít nhất 4 thẻ từ vựng để đánh quái. Học thêm bài nhé!'); return; }
+    await loadBank();
+    if (cards.length < 4 && !bank.reading?.length) { feed('<span class="s">[Hệ thống]</span> Cần ít nhất 4 thẻ từ vựng để đánh quái. Học thêm bài nhé!'); return; }
+    if (cards.length < 1 && (nextMode === 'write' || nextMode === 'speak')) nextMode = 'read';
     m.tx = m.x; m.tz = m.z;
     rpg = await saveRpg((r) => { if (!r.seen.includes(m.spec.id)) r.seen.push(m.spec.id); });
     battle = { m, spec: m.spec, hp: m.hp, maxHp: m.hp, combo: 0, mode: nextMode, q: null, ans: null, msg: '', correct: {}, catching: false, done: null, timer: 0 };
@@ -448,23 +523,36 @@ async function mountInner(el, host) {
     const prob = Math.round(catchProb({ ...s, hp: b.maxHp }, b.hp) * 100);
     const chips = Object.entries(MODES).filter(([k]) => k !== 'speak' || SR).map(([k, v]) => `<button class="w3c ${b.mode === k ? 'on' : ''}" data-m="${k}" ${b.ans != null ? 'disabled' : ''}>${v.em} ${v.name}</button>`).join('');
     let body;
+    const isRight = (o, k) => (q.right != null ? k === q.right : o === q.c);
     if (q.kind === 'speak') {
       body = `<div class="w3d-row"><button class="w3d-btn pri lg" id="bMic" ${b.ans != null ? 'disabled' : ''}>🎙️ Bấm rồi đọc to</button></div>`;
+    } else if (q.kind === 'write' || q.kind === 'gap') {
+      body = `<form class="w3d-write" id="bW"><input id="bIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Gõ đáp án tiếng Anh" value="${esc(b.typed || '')}" ${b.ans != null ? 'disabled' : ''}><button class="w3d-btn pri" ${b.ans != null ? 'disabled' : ''}>Ra đòn</button></form>`;
     } else {
-      body = `<div class="w3d-opts">${q.opts.map((o, k) => { const cls = b.ans == null ? '' : o === q.c ? 'ok' : k === b.ans ? 'no' : ''; return `<button class="${cls}" data-k="${k}" ${b.ans != null ? 'disabled' : ''}>${q.label(o)}</button>`; }).join('')}</div>`;
+      body = `<div class="w3d-opts">${q.opts.map((o, k) => { const cls = b.ans == null ? '' : isRight(o, k) ? 'ok' : k === b.ans ? 'no' : ''; return `<button class="${cls}" data-k="${k}" ${b.ans != null ? 'disabled' : ''}>${q.label(o)}</button>`; }).join('')}</div>`;
     }
     openSheet(`<div class="w3d-brow"><span>⚔️ <b>${b.m.elite ? '★ ' : ''}${esc(s.name)}</b> · Lv ${b.m.lv}${b.m.elite ? ' · Tinh anh' : ''}</span><span class="w3d-hpbar"><i style="width:${hpPct}%"></i></span>${b.combo >= 2 ? `<span class="combo">Combo x${b.combo} 🔥</span>` : ''}</div>
       <div class="w3d-chips">${chips}</div>
       <div class="w3d-q">${q.head}</div>
       ${body}
-      <div class="w3d-msg">${b.msg || `Đúng thì chém, sai thì ${esc(s.name)} phản đòn. Đúng ${MODES[b.mode].em} ${MODES[b.mode].name} cộng chỉ số ${SKILLS[MODES[b.mode].sk].name}.`}</div>
+      <div class="w3d-msg">${b.msg || `Đúng thì chém, sai thì ${esc(s.name)} phản đòn và bạn mất máu. Hết máu là thua, mất một ít EXP. Thắng trận cộng EXP và chỉ số ${SKILLS[skOf(b.mode)].em} ${SKILLS[skOf(b.mode)].name}.`}</div>
       <div class="w3d-row">
         <button class="w3d-btn" id="bRun">Chạy</button>
         <button class="w3d-btn ${hpPct <= 45 && rpg.orbs > 0 ? 'pri' : ''}" id="bCatch" ${!rpg.orbs || b.catching ? 'disabled' : ''}>🔮 Linh Cầu (${rpg.orbs || 0}) · ${prob}%</button>
         ${b.ans != null ? '<button class="w3d-btn pri" id="bNext">Tiếp →</button>' : ''}
       </div>`, 'battle');
-    sheet.querySelectorAll('[data-k]').forEach((btn) => { btn.onclick = () => answer(q.opts[+btn.dataset.k] === q.c, +btn.dataset.k); });
-    sheet.querySelectorAll('[data-m]').forEach((btn) => { btn.onclick = () => { b.mode = btn.dataset.m; nextMode = b.mode; b.q = buildQ(b.mode); b.msg = ''; renderBattle(); }; });
+    sheet.querySelectorAll('[data-k]').forEach((btn) => { btn.onclick = () => answer(isRight(q.opts[+btn.dataset.k], +btn.dataset.k), +btn.dataset.k); });
+    sheet.querySelectorAll('[data-m]').forEach((btn) => { btn.onclick = () => { b.mode = btn.dataset.m; nextMode = b.mode; b.q = buildQ(b.mode); b.msg = ''; b.typed = ''; renderBattle(); }; });
+    const wf = $('#bW');
+    if (wf) {
+      if (b.ans == null) setTimeout(() => $('#bIn')?.focus(), 60);
+      wf.onsubmit = (e) => {
+        e.preventDefault();
+        const v = $('#bIn').value; if (!v.trim()) return;
+        b.typed = v;
+        answer(String(q.ans ?? q.c.front).split('/').some((a) => typedOk(v, a)), 0);
+      };
+    }
     $('#bRun').onclick = () => { b.m.cool = 3; closeSheet(); feed(`<span class="s">[Trận]</span> Bạn rút lui khỏi ${esc(s.name)}.`); };
     $('#bNext')?.addEventListener('click', nextTurn);
     $('#bCatch')?.addEventListener('click', throwOrb);
@@ -472,19 +560,39 @@ async function mountInner(el, host) {
       const btn = $('#bMic'); btn.disabled = true; btn.textContent = '👂 Đang nghe…';
       try {
         const r = await recognize().done;
-        const target = norm(q.c.front);
+        const target = norm(q.target || q.c.front);
         const alts = (r.alts || []).map(norm);
-        const ok = alts.some((a) => a === target || a.includes(target));
+        // câu: đủ 70% số từ là đạt; từ lẻ: phải nghe ra đúng từ
+        const ok = q.target ? alts.some((a) => wordHit(target, a) >= 0.7) : alts.some((a) => a === target || a.includes(target));
         b.heard = r.alts?.[0] || '';
         answer(ok, ok ? 0 : 1);
       } catch { btn.disabled = false; btn.textContent = '🎙️ Thử lại'; }
     });
   }
 
+  // So câu nói với câu mẫu: tỉ lệ từ của câu mẫu xuất hiện trong câu máy nghe được
+  function wordHit(target, heard) {
+    const tw = target.split(' ').filter(Boolean), hw = heard.split(' ');
+    if (!tw.length) return 0;
+    const pool = [...hw]; let hit = 0;
+    for (const w of tw) { const i = pool.indexOf(w); if (i >= 0) { hit++; pool.splice(i, 1); } }
+    return hit / tw.length;
+  }
+  // Gõ đúng; từ dài từ 6 chữ được sai 1 chữ cái
+  function typedOk(v, ans) {
+    const a = norm(v), t = norm(ans);
+    if (a === t) return true;
+    if (t.length < 6 || Math.abs(a.length - t.length) > 1) return false;
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= t.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= t.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === t[j - 1] ? 0 : 1));
+    return d[a.length][t.length] <= 1;
+  }
+
   function nextTurn() {
     const b = battle; if (!b || b.done) return;
     clearTimeout(b.timer);
-    b.ans = null; b.msg = ''; b.q = buildQ(b.mode);
+    b.ans = null; b.msg = ''; b.typed = ''; b.q = buildQ(b.mode);
     renderBattle();
   }
 
@@ -502,10 +610,11 @@ async function mountInner(el, host) {
     const b = battle; if (!b || b.ans != null || b.done) return;
     b.ans = k;
     const q = b.q, s = b.spec, m = b.m;
-    if (q.kind !== 'listen' && q.kind !== 'speak') speak(q.c.front);
+    if (q.c && q.kind !== 'listen' && q.kind !== 'speak' && q.kind !== 'mcq') speak(q.c.front);
+    const shown = q.c && q.kind !== 'speak' ? `<b>${esc(q.c.front)}</b> = ${esc(q.c.back)}` : q.reveal;
     if (ok) {
       b.combo++;
-      const sk = MODES[q.mode].sk;
+      const sk = skOf(q.mode);
       b.correct[sk] = (b.correct[sk] || 0) + 1;
       const T = GT();
       const crit = b.combo >= 3 || Math.random() < T.crit;
@@ -517,9 +626,9 @@ async function mountInner(el, host) {
       slash.position.set(m.x, 1.1 * m.big, m.z + 0.2);
       dmgPop(crit ? `⚡${dmg}` : `-${dmg}`, m.x, 2.2 * m.big, m.z, crit ? 'crit' : '');
       sfx.hit(); sfx.ok();
-      b.msg = `${crit ? '⚡ Chí mạng! ' : '✔ Chính xác! '}<b>${esc(q.c.front)}</b> = ${esc(q.c.back)} · +1 ${SKILLS[sk].em} ${SKILLS[sk].name}`;
+      b.msg = `${crit ? '⚡ Chí mạng! ' : '✔ Chính xác! '}${shown} · ${SKILLS[sk].em} ${SKILLS[sk].name}`;
       if (b.hp <= 0) { renderBattle(); setTimeout(() => finish(false), 450); return; }
-      b.timer = setTimeout(nextTurn, 1150);
+      b.timer = setTimeout(nextTurn, q.kind === 'mcq' || q.kind === 'gap' ? 1600 : 1150);
     } else {
       b.combo = 0;
       const hurt = Math.max(1, m.atk - GT().def);
@@ -529,10 +638,11 @@ async function mountInner(el, host) {
       root.classList.add('hurt'); setTimeout(() => root.classList.remove('hurt'), 260);
       dmgPop(`-${hurt}`, P.x, HERO_H * 0.9, P.z, 'me');
       sfx.bad();
-      host.onWrongCard(q.c);
-      b.msg = `✘ Đáp án: <b>${esc(q.c.front)}</b> = ${esc(q.c.back)}${b.heard ? ` · máy nghe: “${esc(b.heard)}”` : ''}. Thẻ này đã về Ôn tập.`;
+      if (q.c) host.onWrongCard(q.c);
+      b.msg = `✘ ${q.c && q.kind !== 'speak' ? 'Đáp án: ' : ''}${shown}${b.typed ? ` · bạn gõ: “${esc(b.typed)}”` : ''}${b.heard ? ` · máy nghe: “${esc(b.heard)}”` : ''}${q.c ? '. Thẻ này đã về Ôn tập.' : ''} · −${hurt} ❤️`;
+      b.heard = '';
       if (P.hp <= 0) { renderBattle(); setTimeout(lose, 700); return; }
-      b.timer = setTimeout(nextTurn, 2600);
+      b.timer = setTimeout(nextTurn, q.kind === 'write' ? 2600 : 3400);
     }
     hud();
     renderBattle();
@@ -561,7 +671,9 @@ async function mountInner(el, host) {
     const d = dstr();
     const prev = rpg.battlesToday?.date === d ? rpg.battlesToday.count : 0;
     const dim = prev < RPG_DAILY_FULL_BATTLES ? 1 : prev < RPG_DAILY_FULL_BATTLES * 2 ? 0.5 : 0;
-    const exp = Math.round(s.exp * (caught ? 1.25 : 1) * dim * (m.expMul || 1));
+    // EXP rất ít để cày mỗi ngày: 1 (Tinh anh 2, Boss 3) + 1 cho mỗi 3 câu đúng; chỉ số tăng theo EXP (award)
+    const nOk = Object.values(b.correct).reduce((a, n) => a + n, 0);
+    const exp = nOk ? Math.round(((s.boss ? 3 : m.elite ? 2 : 1) + Math.floor(nOk / 3)) * dim) : 0;
     const gold = Math.round(s.gold * (caught ? 1.15 : 1) * dim * (m.goldMul || 1));
     const drop = rollDrops(s, m, dim);
     let gotItem = null, bagFull = false;
@@ -583,19 +695,20 @@ async function mountInner(el, host) {
       }
     });
     // Chia EXP theo kỹ năng đã trả lời đúng trong trận
-    const parts = Object.entries(b.correct).filter(([, n]) => n > 0);
+    const parts = Object.entries(b.correct).filter(([, n]) => n > 0).sort((x, y) => y[1] - x[1]);
     const tot = parts.reduce((a, [, n]) => a + n, 0);
     const gained = [];
     if (!tot || !exp) {
-      await host.rewardBattle({ sk: 'voc', exp: tot ? exp : 0, gold, logKind: 'games' });
+      await host.rewardBattle({ sk: 'voc', exp: 0, gold, logKind: 'games' });
     } else {
-      let left = exp;
+      // chia theo số câu đúng mỗi kỹ năng, phần dư cho kỹ năng trả lời đúng nhiều nhất
+      const share = parts.map(([, n]) => Math.floor((exp * n) / tot));
+      let left = exp - share.reduce((a, v) => a + v, 0);
+      for (let i = 0; left > 0; i = (i + 1) % parts.length, left--) share[i]++;
       for (let i = 0; i < parts.length; i++) {
-        const [sk, n] = parts[i];
-        const part = i === parts.length - 1 ? left : Math.round((exp * n) / tot);
-        left -= part;
-        await host.rewardBattle({ sk, exp: part, gold: i === 0 ? gold : 0, logKind: i === 0 ? 'games' : null });
-        if (part > 0) gained.push(`${SKILLS[sk].em} ${SKILLS[sk].name} +${part}`);
+        const sk = parts[i][0];
+        await host.rewardBattle({ sk, exp: share[i], gold: i === 0 ? gold : 0, logKind: i === 0 ? 'games' : null });
+        if (share[i] > 0) gained.push(`${SKILLS[sk].em} ${SKILLS[sk].name} +${share[i]}`);
       }
     }
     wall = await host.getWallet();
@@ -613,12 +726,17 @@ async function mountInner(el, host) {
     renderBattle();
   }
 
-  function lose() {
-    const b = battle; if (!b) return;
+  async function lose() {
+    const b = battle; if (!b || b.done) return;
     b.done = 'lose';
-    b.msg = 'Bạn được đưa về Làng Khởi Nguyên và hồi đầy máu. Các từ sai đã vào Ôn tập.';
+    const sk = skOf(b.mode);
+    const loss = 1 + Math.floor((b.m.lv || 1) / 6) + (b.spec.boss ? 1 : 0);
+    let lost = 0;
+    try { lost = (await host.loseBattle?.({ sk, exp: loss }))?.expLost || 0; } catch { lost = 0; }
+    b.msg = `${lost ? `Mất ${lost} EXP ${SKILLS[sk].em} ${SKILLS[sk].name}. ` : ''}Bạn tỉnh lại ở Làng Khởi Nguyên với 40% máu, máu tự hồi khi không đánh nhau. Câu sai đã vào Ôn tập.`;
+    feed(`<span class="s">[Trận]</span> Thua ${esc(b.spec.name)}${lost ? ` · −${lost} EXP ${SKILLS[sk].name}` : ''}`);
     hero.play('Idle');
-    P.hp = P.maxHp; P.x = SPAWN.x; P.z = SPAWN.z; snapCam = true;
+    P.hp = Math.max(1, Math.round(P.maxHp * 0.4)); P.x = SPAWN.x; P.z = SPAWN.z; snapCam = true;
     hud(); renderBattle();
   }
 
@@ -741,7 +859,7 @@ async function mountInner(el, host) {
       const clsBtns = Object.entries(CLASSES).map(([k, c]) => `<button class="w3c ${S.cls === k ? 'on' : ''}" data-cls="${k}">${c.name}</button>`).join('');
       openSheet(`<div class="w3d-setrow"><span>Hình dạng 3D</span><span class="w3d-cls">${clsBtns}</span></div><div class="w3d-res"><img src="${art.src}" alt="" width="72" height="72" style="object-fit:contain"><div><div class="t">${esc(tier.name)}</div><div class="m">Bậc ${tierIdx} · Band ${tier.band} · Vũ khí +${rpg.weaponLv || 0} · HP ${Math.round(P.hp)}/${P.maxHp}</div></div></div>
         <div class="w3d-stats">${rows}</div>
-        <p class="w3d-p">Đánh quái bằng 📖 Từ vựng và 🔗 Cụm từ cộng chỉ số Từ vựng, 🎧 Nghe cộng Nghe, 🗣️ Phát âm cộng Phát âm. Đủ 100 cả 7 chỉ số thì thi lên bậc trong app.</p>
+        <p class="w3d-p">Đánh quái bằng 📖 Đọc, 🎧 Nghe, ✍️ Viết, 🗣️ Nói. Sai thì mất máu, hết máu là thua và mất một ít EXP. Thắng thì cộng một ít EXP và chỉ số đúng kỹ năng đã dùng, nên mỗi ngày đánh vài trận để cày dần. Đủ 100 cả 7 chỉ số thì thi lên bậc trong app.</p>
         <div class="w3d-row"><button class="w3d-btn pri" id="dClose">Đóng</button></div>`);
       sheet.querySelectorAll("[data-cls]").forEach((b) => b.addEventListener("click", async () => { await setHeroClass(b.dataset.cls); openMenu("hero"); }));
     } else if (kind === 'bag') {
@@ -1032,6 +1150,7 @@ async function mountInner(el, host) {
   root.__info = () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, fps: Math.round(1000 / frameAvg), pr, P: { x: +P.x.toFixed(1), z: +P.z.toFixed(1) } });
   root.__tp = (x, z) => { P.x = x; P.z = z; }; // gỡ lỗi: dịch chuyển nhanh
   root.__hero = () => hero; // gỡ lỗi
+  root.__mobs = () => mobs.map((m) => ({ x: +m.x.toFixed(1), z: +m.z.toFixed(1), alive: m.alive, lv: m.spec.lv })); // gỡ lỗi
   drawSprites(performance.now() / 1000);
   $('.w3d-load').classList.add('done');
   setTimeout(() => $('.w3d-load')?.remove(), 500);
