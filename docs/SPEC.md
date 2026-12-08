@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.13.0 (service worker `ielts-v22`, gói hình `ielts-assets-v1`)
+Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.21.2 (service worker `ielts-v33`, gói hình `ielts-assets-v2`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -99,7 +99,7 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - `assets/<module>/`: characters, npcs, monsters, weapons, items, map-tiles, plants, architecture (town, countryside, village, hermitage), quests, decorations. Mô tả ở `assets/README.md`.
 - Hình pixel viết dạng lưới chữ `.px`, dựng ra `.svg` bằng `node tools/pixel/build.mjs` (chỉ khi sửa hình; app vẫn không có bước build). Nhân vật và NPC sẽ thay bằng ảnh làm từ VRoid Studio (`assets/VROID.md`).
 - Thêm 26 hình CC0 từ Kenney Tiny Dungeon (`kd-*.png`, tệp `.px` cùng tên chỉ giữ tên và nguồn; ghi ở `assets/LICENSES.md`). Thư viện và kho hình đã khảo sát: `docs/GAME-LIBS.md`.
-- Ngân sách cả gói ≤ 600 KB (hiện 72 hình, 52 KB). Hình lưu trên máy người học ở kho cache riêng `ielts-assets-v1`, không bị xoá khi app cập nhật mã.
+- Ngân sách cả gói ≤ 600 KB (hiện 72 hình, 52 KB). Hình lưu trên máy người học ở kho cache riêng `ielts-assets-v2` (gồm cả mô hình 3D `assets/w3d/*.glb`), không bị xoá khi app cập nhật mã. Sửa hay thay bất kỳ tệp nào trong `assets/` thì phải tăng số kho này ở cả `sw.js` và `js/balance.js`.
 - Mỗi hình có tên tiếng Anh làm từ vựng; Cài đặt → "Gói hình game" xem toàn bộ, bấm để nghe đọc, lưu cả gói về máy.
 
 ### 4.10 Tháp thử thách (v1.5)

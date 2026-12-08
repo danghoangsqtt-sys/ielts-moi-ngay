@@ -58,6 +58,7 @@ Suggested next version: 1.10.0 (Phase 6 · FEAT-1, sw.js ielts-v19)
 | 2026-12-07 | vp-audit lần 2: BUG-1 sửa một phần (78b7f22); thêm BUG-8, ENH-4 (git/docs lệch), ENH-5 (kho bài tự nhận), ENH-6 (kết nối Claude máy tính), ENH-7 (luyện 4 kỹ năng) | `vp-audit` | Backlog |
 | 2026-12-07 | ENH-4 xong: thư mục máy là bản clone git, docs lấy bản GitHub; BUG-7 xong; task 5.4 đã xong từ v1.3.1 | `vp-audit` | 5 |
 | 2026-12-07 | BUG-1/2/3/5/8 xong (v1.3.3). Thử trên trình duyệt: 20 lần cộng song song đủ 20 (cách cũ còn 1); khôi phục tệp hỏng không đổi dữ liệu; nhập bank 2 lần còn 1 câu; Đọc 0 đúng không thưởng, làm lại trong ngày không cộng; Thẻ ghi nhớ bấm nhanh không thưởng; 0 lỗi console | `vp-auto` | Backlog |
+| 2026-12-08 | vp-audit lần 3 (feat/world3d v1.21.1): thêm BUG-9 (kho hình 3D không làm mới), BUG-10 (trận 3D lỗi khi chưa có thẻ), BUG-11 (rời 3D không dừng giọng đọc), ENH-8 (hồ sơ theo dõi dừng ở Phase 7), ENH-9 (README/SPEC cho Thế giới 2D/3D); ENH-3 phát hiện lại ở HUD 3D | `vp-audit` | Backlog |
 | 2026-12-07 | Game theo phong cách fantasy Âu Mỹ (không tu tiên). Gói hình theo module trong assets/, pixel .px → .svg, VRoid chỉ cho nhân vật/NPC; cache riêng ielts-assets-v1 | người học | v1.4 |
 | 2026-12-07 | Tháp thử thách làm bằng HTML/CSS, không thư viện; hình Kenney Tiny Dungeon (CC0). Kaplay + Tiny Town để dành cho bản đồ làng | người học | v1.5.0 |
 | 2026-12-08 | Cấp độ đổi thành Band hạng 0 → 8.5, theo 4 kỹ năng, chặn bởi ải và thi thử; giảm EXP thưởng lớn để lên Band chậm như thực tế | người học | v1.6.0 |

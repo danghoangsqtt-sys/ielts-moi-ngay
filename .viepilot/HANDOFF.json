@@ -17,7 +17,9 @@
     "Tăng VERSION trong sw.js mỗi thay đổi",
     "Không cộng điểm khi chưa làm xong việc"
   ],
-  "cancelled_phases": ["05-may-chu-tuy-chon"],
+  "cancelled_phases": [
+    "05-may-chu-tuy-chon"
+  ],
   "open_questions_unconfirmed": [
     "band_target",
     "academic_or_general",

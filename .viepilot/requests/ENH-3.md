@@ -34,3 +34,8 @@
 
 ## Resolution
 —
+
+## Re-detected · vp-audit 2026-12-08
+- HUD Thế giới 3D ở khung 375×812: bảng "Hôm nay" và 3 dòng bảng tin chiếm gần nửa bên trái, che bảng tên quái; nút kỹ năng đè lên bảng tên ở mép phải.
+- Chữ rất nhỏ trong world3d.css: nhãn nút kỹ năng 8.5px, hạng 9.5px, bảng tên/bản đồ/gợi ý 10–11px (nên ≥ 11–12px).
+- Nút kỹ năng và nút ĐÁNH chưa có `aria-label` (cả app chỉ có 5 `aria-label`).

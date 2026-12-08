@@ -123,6 +123,10 @@ async function mountInner(el, host) {
   if (!test.getContext('webgl2')) { host.open2D('Máy này chưa hỗ trợ WebGL2, mở Thế giới 2D.'); return; }
   ensureCss();
   el.innerHTML = '<p class="muted small">Đang ở Thế giới 3D…</p>';
+  // Hẹn giờ và micro của trận: rời 3D thì huỷ hết, không chạy tiếp
+  let dead = false; let mic = null; const timers = new Set();
+  const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); if (!dead) fn(); }, ms); timers.add(id); return id; };
+  const listen = async () => { mic = recognize(); try { return await mic.done; } finally { mic = null; } };
 
   const S = { ...DEF_SET, ...(await getMeta('w3d', {})) };
   let rpg = await getRpg();
@@ -511,7 +515,7 @@ async function mountInner(el, host) {
     }
     const it = st.p.questions[st.left.shift()];
     const fresh = st.fresh; st.fresh = false;
-    if (mode === 'listen' && fresh) setTimeout(() => speak(st.p.text), 300);
+    if (mode === 'listen' && fresh) later(() => speak(st.p.text), 300);
     const top = mode === 'read'
       ? `<div class="k">📖 Đọc đoạn văn · ${esc(st.p.title)}</div><div class="w3d-pass">${esc(st.p.text)}</div>`
       : `<div class="k">🎧 Nghe đoạn hội thoại · ${esc(st.p.title)}</div><div class="w"><button class="say lg" data-say="${esc(st.p.text)}">🔊 ${fresh ? 'Nghe' : 'Nghe lại'}</button></div>`;
@@ -562,7 +566,7 @@ async function mountInner(el, host) {
     const coll = pool.filter((c) => c.type === 'colloc');
     if (mode === 'colloc' && coll.length < 4) mode = 'vocab';
     const src = mode === 'colloc' ? coll : pool;
-    if (src.length < 4) return null;
+    if (src.length < 4) return passQ('read') || passQ('listen');
     const c = weightedPick(src, 1)[0];
     const seen = new Set([norm(c.front)]);
     const others = shuffle(src.filter((x) => x.id !== c.id)).filter((x) => { const k = norm(x.front); if (seen.has(k) || norm(x.back) === norm(c.back)) return false; seen.add(k); return true; }).slice(0, 3);
@@ -572,7 +576,7 @@ async function mountInner(el, host) {
       return { mode, c, opts, kind: dir, head: dir === 'en2vi' ? `<div class="k">Nghĩa tiếng Việt của</div><div class="w">${esc(c.front)} <button class="say" data-say="${esc(c.front)}">🔊</button></div>` : `<div class="k">Từ tiếng Anh nào nghĩa là</div><div class="w">${esc(c.back)}</div>`, label: (o) => (dir === 'en2vi' ? display(o, 'back') : display(o, 'front')) };
     }
     if (mode === 'listenWord') {
-      setTimeout(() => speak(c.front), 250);
+      later(() => speak(c.front), 250);
       return { mode: 'listen', c, opts, kind: 'listen', head: `<div class="k">Nghe và chọn từ đúng</div><div class="w"><button class="say lg" data-say="${esc(c.front)}">🔊 Nghe lại</button></div>`, label: (o) => display(o, 'front') };
     }
     if (mode === 'colloc') {
@@ -637,7 +641,7 @@ async function mountInner(el, host) {
     sheet.querySelectorAll('[data-m]').forEach((btn) => { btn.onclick = () => { b.mode = btn.dataset.m; nextMode = b.mode; b.q = buildQ(b.mode); b.msg = ''; b.typed = ''; renderBattle(); }; });
     const wf = $('#bW');
     if (wf) {
-      if (b.ans == null) setTimeout(() => $('#bIn')?.focus(), 60);
+      if (b.ans == null) later(() => $('#bIn')?.focus(), 60);
       wf.onsubmit = (e) => {
         e.preventDefault();
         const v = $('#bIn').value; if (!v.trim()) return;
@@ -651,7 +655,8 @@ async function mountInner(el, host) {
     $('#bMic')?.addEventListener('click', async () => {
       const btn = $('#bMic'); btn.disabled = true; btn.textContent = '👂 Đang nghe…';
       try {
-        const r = await recognize().done;
+        const r = await listen();
+        if (dead) return;
         const target = norm(q.target || q.c.front);
         const alts = (r.alts || []).map(norm);
         // câu: đủ 70% số từ là đạt; từ lẻ: phải nghe ra đúng từ
@@ -693,7 +698,7 @@ async function mountInner(el, host) {
     const r = cv.getBoundingClientRect();
     const d = document.createElement('div'); d.className = `w3d-dmg ${cls}`; d.textContent = txt;
     d.style.left = `${(v.x * 0.5 + 0.5) * r.width}px`; d.style.top = `${(-v.y * 0.5 + 0.5) * r.height}px`;
-    root.appendChild(d); setTimeout(() => d.remove(), 950);
+    root.appendChild(d); later(() => d.remove(), 950);
   };
   let trauma = 0, freeze = 0;
   const shake = (a) => { if (S.shake) trauma = Math.min(1, trauma + a); };
@@ -717,25 +722,25 @@ async function mountInner(el, host) {
       heroAct(crit ? '2H_Melee_Attack_Spin' : (BASES[itemOf(rpg.gear, rpg.gear.eq.weapon)?.base]?.magic && q.mode !== 'speak' ? 'Spellcast_Shoot' : ATK_ANIM[q.mode]), 1.25);
       slash.position.set(m.x, m.tagH * 0.5, m.z + 0.2);
       dmgPop(crit ? `⚡${dmg}` : `-${dmg}`, m.x, m.tagH + 0.2, m.z, crit ? 'crit' : '');
-      if (b.hp > 0) setTimeout(() => m.view.act('hit', { once: true }), 180);
+      if (b.hp > 0) later(() => m.view.act('hit', { once: true }), 180);
       sfx.hit(); sfx.ok();
       b.msg = `${crit ? '⚡ Chí mạng! ' : '✔ Chính xác! '}${shown} · ${SKILLS[sk].em} ${SKILLS[sk].name}`;
-      if (b.hp <= 0) { renderBattle(); setTimeout(() => finish(false), 450); return; }
-      b.timer = setTimeout(nextTurn, q.kind === 'mcq' || q.kind === 'gap' ? 1600 : 1150);
+      if (b.hp <= 0) { renderBattle(); later(() => finish(false), 450); return; }
+      b.timer = later(nextTurn, q.kind === 'mcq' || q.kind === 'gap' ? 1600 : 1150);
     } else {
       b.combo = 0;
       const hurt = Math.max(1, m.atk - GT().def);
       P.hp = Math.max(0, P.hp - hurt);
       m.lunge = 1; P.flash = 1; shake(0.4); m.view.act('attack', { once: true, speed: 1.2 });
-      setTimeout(() => heroAct('Hit_A', 1.1), 140);
-      root.classList.add('hurt'); setTimeout(() => root.classList.remove('hurt'), 260);
+      later(() => heroAct('Hit_A', 1.1), 140);
+      root.classList.add('hurt'); later(() => root.classList.remove('hurt'), 260);
       dmgPop(`-${hurt}`, P.x, HERO_H * 0.9, P.z, 'me');
       sfx.bad();
       if (q.c) host.onWrongCard(q.c);
       b.msg = `✘ ${q.c && q.kind !== 'speak' ? 'Đáp án: ' : ''}${shown}${b.typed ? ` · bạn gõ: “${esc(b.typed)}”` : ''}${b.heard ? ` · máy nghe: “${esc(b.heard)}”` : ''}${q.c ? '. Thẻ này đã về Ôn tập.' : ''} · −${hurt} ❤️`;
       b.heard = '';
-      if (P.hp <= 0) { renderBattle(); setTimeout(lose, 700); return; }
-      b.timer = setTimeout(nextTurn, q.kind === 'write' ? 2600 : 3400);
+      if (P.hp <= 0) { renderBattle(); later(lose, 700); return; }
+      b.timer = later(nextTurn, q.kind === 'write' ? 2600 : 3400);
     }
     hud();
     renderBattle();
@@ -749,7 +754,7 @@ async function mountInner(el, host) {
     hud();
     b.msg = '🔮 Linh Cầu bay ra, rung lắc…'; renderBattle();
     shake(0.15);
-    await new Promise((r) => setTimeout(r, 700));
+    await new Promise((r) => later(r, 700));
     if (Math.random() <= catchProb({ ...b.spec, hp: b.maxHp }, b.hp)) return finish(true);
     b.catching = false; b.ans = null; b.q = buildQ(b.mode);
     b.msg = `💨 ${esc(b.spec.name)} bật thoát! Đánh thêm cho yếu máu rồi ném tiếp.`;
@@ -865,7 +870,8 @@ async function mountInner(el, host) {
     $('#tMic')?.addEventListener('click', async () => {
       const btn = $('#tMic'); btn.disabled = true; btn.textContent = '👂 Đang nghe…';
       try {
-        const r = await recognize().done;
+        const r = await listen();
+        if (dead) return;
         const hit = Math.max(0, ...(r.alts || []).map((a) => wordHit(norm(d.en), norm(a))));
         if (hit >= 0.7) win('Nói rõ ràng'); else { $('#tMsg').innerHTML = `Máy nghe được: “${esc(r.alts?.[0] || '')}”. Thử lại chậm hơn nhé.`; btn.disabled = false; btn.textContent = '🎙️ Thử lại'; }
       } catch { btn.disabled = false; btn.textContent = '🎙️ Thử lại'; }
@@ -1306,7 +1312,11 @@ async function mountInner(el, host) {
     joy.destroy();
     window.removeEventListener('resize', onResize);
     document.removeEventListener('visibilitychange', onVis);
+    dead = true;
+    timers.forEach(clearTimeout); timers.clear();
     if (battle) clearTimeout(battle.timer);
+    try { mic?.stop(); } catch { /* bỏ qua */ }
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
     scene.traverse((o) => { o.geometry?.dispose?.(); const m = o.material; (Array.isArray(m) ? m : m ? [m] : []).forEach((x) => { x.map?.dispose?.(); x.dispose?.(); }); });
     renderer.dispose();
     renderer.forceContextLoss?.();

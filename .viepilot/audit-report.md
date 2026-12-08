@@ -1,87 +1,29 @@
-# Báo cáo vp-audit · IELTS Mỗi Ngày
+# Audit · 2026-12-08 (lần 2) · nhánh feat/world3d (v1.21.1, ielts-v32)
 
-Ngày 07/12/2026 · app v1.3.1 (`ielts-v7`) · phạm vi: mã nguồn, giao diện, thuật toán ôn tập, hệ thống thưởng.
-Cách làm: đọc toàn bộ `app.js` (1.802 dòng), `sw.js`, `styles.css`, `data/tests.json`; chạy app tại khung 390×844 và thử lại các lỗi nghi ngờ.
+Phạm vi: mã giao diện chung (app.js, styles.css, index.html, sw.js, js/*.js) và các tính năng, nhất là Thế giới 3D mới.
+Smoke test `tests/smoke.mjs`: 11/11 PASS (390×844, 0 lỗi console). 68 tệp trong `ASSETS` đều tồn tại; 20 module JS đều có trong `ASSETS`.
 
-## Tóm tắt
+## Tier 1 · Trạng thái ViePilot
+- ⚠️ TRACKER, HANDOFF, ROADMAP dừng ở Phase 7 / v1.16 (TRACKER còn ghi bản 1.14.0, "next 1.10.0"). Thực tế v1.21.1. → ENH-8
+- ⚠️ Phase 8 (bản mẫu đồ hoạ) và Phase 9 (Thế giới 3D) không có trong ROADMAP và `phases/`, chưa có tag. → ENH-8
+- ⚠️ Phase 5: PHASE-STATE `not_started (blocked)`, còn TRACKER/HANDOFF ghi đã huỷ. → ENH-8
+- ℹ️ Tag p1–p4, p6, p7 khớp. main = origin/main = v1.14.0. `feat/world3d` hơn main 8 commit và chứa trọn `feat/rpg-world`; chỉ cần gộp một nhánh này.
+- ℹ️ Chưa commit: `docs/brainstorm/session-2026-12-08.md`, `icons/god-*.png`, `icons/icon.svg`, `.agents/`.
 
-| Tầng | Trạng thái | Ghi chú |
-|---|---|---|
-| 1 · Trạng thái ViePilot | ✅ khớp, 1 lệch nhỏ | 5 phase đều `not_started`, ROADMAP/HANDOFF/TRACKER khớp nhau. TRACKER ghi `ielts-v6`, thực tế `ielts-v7`. Chưa là kho git nên không kiểm tra được tag. |
-| 2 · Tài liệu | ⚠️ 3 lệch | Cài đặt ghi "bản 1.1"; README thiếu bản 1.3; quy trình nhánh trong PLAN cần git. |
-| 3 · Mã nguồn và thuật toán | ⚠️ 5 lỗi mức cao | Xem bảng dưới. |
-| 4 · Framework | bỏ qua | Không phải kho ViePilot. |
+## Tier 2 · Tài liệu
+- ⚠️ README không có mục Thế giới 2D/3D (dừng ở v1.14). → ENH-9
+- 🟢 SPEC dòng 160 (Phase 9) là một đoạn rất dài, trùng `docs/design/world3d.md`. → ENH-9
+- ℹ️ Không có CHANGELOG.md, lịch sử nằm ở PLAN "Đã xong". Không có URL giữ chỗ.
 
-Console khi chạy: 0 lỗi. Giao diện ở 390×844 hiển thị đúng, không tràn ngang.
+## Tier 3 · Mã và tính năng (PWA tĩnh, ES module, three.js r187)
+- 🔴 Cao · BUG-9: kho hình `ielts-assets-v1` không đổi tên khi `assets/w3d/world.glb` đổi ở v1.21.0, nên máy đã mở 3D giữ bản cũ mãi. 14 tệp .glb (~7,7 MB) còn nằm trong `ASSETS` theo VERSION, mỗi lần tăng VERSION lại hỏi mạng 14 tệp.
+- 🟠 Vừa · BUG-10: chưa có thẻ từ mà chọn Viết/Nói trong trận 3D thì `buildQ` trả null, bảng trận văng TypeError.
+- 🟡 Thấp · BUG-11: rời Thế giới 3D không dừng giọng đọc đoạn Nghe; hẹn giờ trận (finish/lose/hit) không bị huỷ.
+- 🟡 Vừa · ENH-3 (phát hiện lại): HUD 3D ở 375 px che bảng tên quái; chữ 8.5–11 px; nút kỹ năng thiếu `aria-label`.
+- ℹ️ Vẫn mở từ lần trước, chưa kiểm lại trong lần này: BUG-4 (Lật cặp/Ghép từ hạ bậc thẻ), BUG-6 (sw `countDue` tính mọi thẻ mới), ENH-1 (đọc toàn bộ thẻ nhiều lần; app.js 2.394 dòng), ENH-2, ENH-5, ENH-6, ENH-7.
+- ✅ Đã kiểm: chèn HTML dùng `esc()` ở các chỗ có nội dung người học; toast dùng textContent; IndexedDB vẫn v1 (`cards`, `texts`, `meta`), trường mới `meta.rpg.gear`, `npcDay` có mặc định nên không cần migration; thưởng 3D chỉ cộng khi trả lời đúng/thắng; dọn WebGL, sự kiện, AudioContext khi rời 3D.
 
-## Lỗi đã xác nhận trên app
-
-Bấm đúp nút **Dễ** ở một thẻ mới trong Ôn tập:
-- EXP Từ vựng tăng 4 thay vì 2 (thưởng 2 lần);
-- hàng đợi bị bỏ qua 1 thẻ chưa chấm;
-- `log.reviews` và `newToday` chỉ tăng 1 (hai luồng ghi đè nhau).
-
-Lần thử này chứng minh cả BUG-1 (không chặn bấm lại) và BUG-2 (mất cập nhật khi đọc-sửa-ghi).
-
-## Danh sách vấn đề
-
-| ID | Mức | Vấn đề | Vị trí |
-|---|---|---|---|
-| BUG-1 | cao | Bấm đúp nút chấm điểm: cộng thưởng 2 lần, mất thẻ; `endGame` có thể lỗi khi đổi tab giữa chừng | app.js:436, 395, 532 |
-| BUG-2 | cao | `getMeta` + `setMeta` là 2 transaction; `checkQuests` chạy song song với `award/logAdd` → mất EXP, vàng, lượt ôn | app.js:28-43, 929, 1063-1069, 1181 |
-| BUG-3 | cao | Khôi phục sao lưu xoá 3 kho trước, ghi sau, không kiểm tra file → file hỏng là mất toàn bộ dữ liệu | app.js:187-192 |
-| BUG-4 | cao | Lật cặp hạ bậc thẻ khi lật sai vị trí; `weak` chỉ tăng; thẻ chưa học bị gắn "từ khó" | app.js:93-99, 555, 744, 795 |
-| BUG-5 | cao | Thưởng cuối game không theo kết quả (đúng 0/10 vẫn +8 vàng +8 EXP, cày vô hạn); nói im lặng 30 giây vẫn tính | app.js:532-535, 580, 1629 |
-| BUG-6 | thấp | SW đếm mọi thẻ chưa học (không theo `newPerDay`); SW mở IndexedDB v1 cứng, sẽ hỏng khi migrate | sw.js:23-35 |
-| BUG-7 | thấp | Lệch phiên bản: "bản 1.1" trong Cài đặt, TRACKER `ielts-v6`, README thiếu 1.3 | app.js:1754 |
-| ENH-1 | vừa | Mỗi thao tác gọi `getAll(cards)` 4–6 lần; `highlight` dựng regex cho từng thẻ; Kho bài dựng mọi thẻ | app.js:109, 857, 1181, 1672 |
-| ENH-2 | vừa | Thang ôn cố định: không tính quá hạn, không rải ngày (thẻ dồn cùng ngày), game lấy cả thẻ chưa học | app.js:64-107 |
-| ENH-3 | thấp | iOS phóng to ô dán JSON (13px); div bấm được không có role; thiếu `:focus-visible`, `prefers-reduced-motion` | styles.css:105-107 |
-
-Mỗi mục có file yêu cầu riêng trong `.viepilot/requests/` với tiêu chí hoàn thành.
-
-## Đã có trong lộ trình, không ghi trùng
-
-- **Ải Band luôn ra cùng đề.** Bộ đề có đúng 6 câu từ vựng, 6 câu ngữ pháp và 1 bài đọc, 1 bài nghe cho mỗi cấp. Ải lấy 6 + 6 + 1 + 1, nên mọi lần thi lại chỉ đổi thứ tự. Phase 2 task 2.1 (mở rộng ×3) và 2.3 (không lặp câu đúng 14 ngày) đã xử lý; nên làm sớm.
-- Service worker phục vụ bản cũ trước, bản mới chỉ có ở lần mở sau (task 1.3).
-- Hằng số cân bằng nằm rải rác (task 1.4). BUG-5 nên làm cùng task này.
-- `app.js` một file (task 1.5).
-
-## Điểm làm tốt
-
-- `weightedPick` dùng cách lấy mẫu có trọng số Efraimidis–Spirakis, đúng và gọn.
-- Bước học 1 và 10 phút, xen thẻ mới giữa thẻ ôn, đảo chiều hỏi ở bậc lẻ: hợp với cách học ngắt quãng.
-- Mọi chuỗi từ dữ liệu đều qua `esc()` trước khi chèn HTML; không thấy chỗ chèn chưa thoát.
-- Đề kiểm tra dùng `seededShuffle` theo ngày, thử thách ổn định trong ngày.
-- Ghi rõ "ước tính" ở mọi điểm Band, đúng ràng buộc trung thực.
-
-## Thứ tự đề xuất
-
-1. **BUG-3, BUG-1, BUG-2** trước: đều về mất dữ liệu hoặc sai điểm, sửa nhỏ, rủi ro thấp. BUG-2 dùng một hàm `updateMeta(id, fn)` đọc và ghi trong cùng transaction.
-2. **BUG-4, BUG-5** cùng task 1.4 (hằng số cân bằng), vì đổi cách tính thưởng và trọng số.
-3. Task 1.1 (kiểm thử khói) nên có thêm ca bấm đúp và ca khôi phục file hỏng.
-4. **ENH-1** cùng task 1.5 (tách module): cache thẻ trong bộ nhớ nằm tự nhiên trong `db.js`.
-5. **ENH-2, ENH-3, BUG-6, BUG-7** sau.
-
-## Hướng dẫn cho vp-auto (guardrails)
-
-- Handler async có cộng điểm phải chặn bấm lại trước `await` đầu tiên.
-- Không đọc-sửa-ghi meta bằng `getMeta` rồi `setMeta`; dùng `updateMeta`.
-- Thao tác xoá rồi ghi lại nhiều kho phải nằm trong một transaction.
-- Thưởng phải phụ thuộc kết quả đo được, không chỉ việc bấm "Xong".
-- Đổi cấu trúc IndexedDB thì sửa cả `sw.js` (đang mở phiên bản 1 cứng).
-
----
-
-# Lần 2 · 07/12/2026 · so với GitHub `danghoangsqtt-sys/Ielts-moi-ngay` @78b7f22 (`ielts-v8`)
-
-| Tầng | Trạng thái | Ghi chú |
-|---|---|---|
-| 1 · Trạng thái | ⚠️ | Thư mục máy không phải bản clone git → không đẩy được, không có tag. TRACKER đã sửa thành `ielts-v8`. |
-| 2 · Tài liệu | ⚠️ | Mã máy = GitHub (chỉ khác CRLF). `docs/SPEC.md`, `PLAN.md`, `character-prompts.md` trên máy CŨ hơn GitHub. Cài đặt vẫn ghi "bản 1.1". |
-| 3 · Mã | ⚠️ | BUG-1 sửa ở Ôn tập; BUG-2…7, ENH-1…3 còn nguyên. Mới: BUG-8. |
-| 4 · Framework | bỏ qua | |
-
-Yêu cầu mới: BUG-8 (bank trùng, Đọc/Nghe cày EXP, endGame), ENH-4 (git + docs), ENH-5 (kho bài tự nhận trên web), ENH-6 (kết nối Claude máy tính), ENH-7 (luyện 4 kỹ năng có dữ liệu từng câu).
-
-Thứ tự đề xuất: ENH-4 → BUG-3, BUG-2, BUG-8, BUG-5 → ENH-5 → ENH-6 → ENH-7 → phần còn lại theo ROADMAP.
+## Rào chắn cho /vp-auto
+- Mỗi thay đổi: tăng `VERSION` (sw.js) và `APP_VERSION` (js/balance.js); **sửa tệp trong `assets/` thì tăng `ASSET_CACHE` ở cả sw.js và js/balance.js**.
+- Chạy `node tests/smoke.mjs --url http://127.0.0.1:8080/`; với 3D thử ở khung 375×812 và xem `root.__info()` (tam giác vẽ mỗi khung ≤ ~170k trên điện thoại).
+- Không đẩy main khi chưa hỏi. Không cộng điểm khi chưa làm xong việc. 100% chạy trên máy.

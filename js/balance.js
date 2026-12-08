@@ -1,5 +1,5 @@
 // Toàn bộ hằng số cân bằng và cấu hình cốt lõi của IELTS Mỗi Ngày (Task 1.4).
-export const APP_VERSION = '1.21.1'; // tăng cùng VERSION trong sw.js
+export const APP_VERSION = '1.21.2'; // tăng cùng VERSION trong sw.js
 export const SCHEMA_VERSION = 5;
 export const SEEN_CORRECT_DAYS = 14;
 export const QTYPE_LABEL = {
@@ -39,7 +39,7 @@ export const GAME_FULL_PER_DAY = 8;
 export const SPEAK_MIN_WORDS = 25;
 
 // Gói hình game
-export const ASSET_CACHE = 'ielts-assets-v1'; // trùng tên trong sw.js
+export const ASSET_CACHE = 'ielts-assets-v2'; // trùng tên trong sw.js
 export const MODULE_NAMES = {
   characters: 'Nhân vật', npcs: 'NPC', monsters: 'Quái vật', weapons: 'Vũ khí',
   items: 'Vật phẩm', 'map-tiles': 'Ô bản đồ', plants: 'Thực vật',
