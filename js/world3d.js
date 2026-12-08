@@ -6,9 +6,10 @@ import * as THREE from 'three';
 import { buildWorld, collide, heightAt, zoneAt, PLACES, SPAWN, glowTex, blobTex, pathX } from './w3d/scenery.js';
 import { createJoystick } from './w3d/input.js';
 import { loadActors, makeActor, CLASSES } from './w3d/actors.js';
+import { SLOTS, RARITY, BASES, BAG_MAX, MAX_PLUS, ensureGear, newItem, itemOf, itemName, itemStats, gearTotals, equip, unequip, isEquipped, upgradeCost, salvageValue, rollMob, rollDrops } from './w3d/gear.js';
 import { RPG_MOBS, RPG_ZONES, RPG_DAILY_FULL_BATTLES, RPG_SHOP } from './rpg-data.js';
 import { drawMobArt, drawNpc, evoStageOf, mobPreviewURL } from './rpg-art.js';
-import { getRpg, saveRpg, weaponBonus, catchProb } from './rpg-world.js';
+import { getRpg, saveRpg, catchProb } from './rpg-world.js';
 import { TIERS, SKILLS, STATS } from './balance.js';
 import { esc, dstr, shuffle, norm } from './utils.js';
 import { getMeta, setMeta } from './db.js';
@@ -94,6 +95,8 @@ async function mountInner(el, host) {
 
   const S = { ...DEF_SET, ...(await getMeta('w3d', {})) };
   let rpg = await getRpg();
+  if (!rpg.gear) rpg = await saveRpg((r) => { ensureGear(r); });
+  const GT = () => gearTotals(rpg.gear);
   let wall = await host.getWallet();
   let cards = await host.getCards();
   const rank = () => host.getRank() || { tier: 0, st: {} };
@@ -195,16 +198,19 @@ async function mountInner(el, host) {
   const art = { src: `./img/hero/hero-${String(tier.img).padStart(2, '0')}.webp` };
   let hero = makeActor(S.cls, { height: 2.15 });
   scene.add(hero.obj); hero.play('Idle');
+  const gearModels = () => { const g = rpg.gear, w = itemOf(g, g.eq.weapon), o = itemOf(g, g.eq.off); return { r: w ? BASES[w.base].model : null, l: o ? BASES[o.base].model : null, rarR: w?.rar || 0, rarL: o?.rar || 0, plusR: w?.plus || 0 }; };
+  hero.setGear(gearModels());
+  function gearChanged() { hero.setGear(gearModels()); const mh = 100 + tierIdx * 10 + GT().hp; P.hp = Math.min(mh, P.hp + Math.max(0, mh - P.maxHp)); P.maxHp = mh; hud(); }
   let heroYaw = 0;
   async function setHeroClass(id) {
     if (!CLASSES[id]) return;
     await loadActors([id]);
     const old = hero; hero = makeActor(id, { height: 2.15 });
-    scene.remove(old.obj); scene.add(hero.obj); hero.play('Idle');
+    scene.remove(old.obj); scene.add(hero.obj); hero.play('Idle'); hero.setGear(gearModels());
     S.cls = id; await setMeta('w3d', S);
   }
   const heroShadow = mkBlob(1.5);
-  const maxHp = 100 + tierIdx * 10;
+  const maxHp = 100 + tierIdx * 10 + GT().hp;
   const P = { x: SPAWN.x, z: SPAWN.z, vx: 0, vz: 0, dir: 1, walkT: 0, hp: maxHp, maxHp, lunge: 0, knock: 0, flash: 0, dust: 0 };
   let auraPts = null;
   if (tier.aura || tierIdx >= 9) {
@@ -228,8 +234,16 @@ async function mountInner(el, host) {
     const tag = document.createElement('div'); tag.className = 'w3d-tag mob';
     tag.innerHTML = `<b>${esc(spec.name)}</b> · ${spec.lv}<span class="hpm"><i></i></span>`;
     tagsEl.appendChild(tag);
-    mobs.push({ id, spec, zoneId, home: { x, z }, x, z, dir: 1, alive: true, respawnAt: 0, sp, tag, shadow: mkBlob(1.4 * big), next: 0, tx: x, tz: z, wait: Math.random() * 2, flash: 0, lunge: 0, cool: 0, big });
+    const mob = { id, spec, zoneId, home: { x, z }, x, z, dir: 1, alive: true, respawnAt: 0, sp, tag, shadow: mkBlob(1.4 * big), next: 0, tx: x, tz: z, wait: Math.random() * 2, flash: 0, lunge: 0, cool: 0, big, base: big };
+    rerollMob(mob); mobs.push(mob);
   };
+  function rerollMob(m) {
+    Object.assign(m, rollMob(m.spec));
+    m.big = m.base * (m.elite ? 1.22 : 1);
+    m.sp.mesh.scale.setScalar(m.big / m.base);
+    m.tag.classList.toggle('elite', !!m.elite); m.tag.classList.toggle('boss', !!m.spec.boss);
+    m.tag.innerHTML = `<b>${m.elite ? '★ ' : ''}${esc(m.spec.name)}</b> · Lv ${m.lv}${m.elite ? ' · Tinh anh' : m.spec.boss ? ' · Boss' : ''}<span class="hpm"><i></i></span>`;
+  }
   const zoneMobs = (zid) => (RPG_ZONES[zid]?.mobs || []).map((m) => m.id);
   for (const zid of ['meadow', 'mistforest']) {
     const ids = zoneMobs(zid);
@@ -413,7 +427,7 @@ async function mountInner(el, host) {
     if (cards.length < 4) { feed('<span class="s">[Hệ thống]</span> Cần ít nhất 4 thẻ từ vựng để đánh quái. Học thêm bài nhé!'); return; }
     m.tx = m.x; m.tz = m.z;
     rpg = await saveRpg((r) => { if (!r.seen.includes(m.spec.id)) r.seen.push(m.spec.id); });
-    battle = { m, spec: m.spec, hp: m.spec.hp, combo: 0, mode: nextMode, q: null, ans: null, msg: '', correct: {}, catching: false, done: null, timer: 0 };
+    battle = { m, spec: m.spec, hp: m.hp, maxHp: m.hp, combo: 0, mode: nextMode, q: null, ans: null, msg: '', correct: {}, catching: false, done: null, timer: 0 };
     battle.q = buildQ(battle.mode);
     renderBattle();
   }
@@ -430,8 +444,8 @@ async function mountInner(el, host) {
       return;
     }
     const q = b.q;
-    const hpPct = Math.max(0, (b.hp / s.hp) * 100);
-    const prob = Math.round(catchProb(s, b.hp) * 100);
+    const hpPct = Math.max(0, (b.hp / b.maxHp) * 100);
+    const prob = Math.round(catchProb({ ...s, hp: b.maxHp }, b.hp) * 100);
     const chips = Object.entries(MODES).filter(([k]) => k !== 'speak' || SR).map(([k, v]) => `<button class="w3c ${b.mode === k ? 'on' : ''}" data-m="${k}" ${b.ans != null ? 'disabled' : ''}>${v.em} ${v.name}</button>`).join('');
     let body;
     if (q.kind === 'speak') {
@@ -439,7 +453,7 @@ async function mountInner(el, host) {
     } else {
       body = `<div class="w3d-opts">${q.opts.map((o, k) => { const cls = b.ans == null ? '' : o === q.c ? 'ok' : k === b.ans ? 'no' : ''; return `<button class="${cls}" data-k="${k}" ${b.ans != null ? 'disabled' : ''}>${q.label(o)}</button>`; }).join('')}</div>`;
     }
-    openSheet(`<div class="w3d-brow"><span>⚔️ <b>${esc(s.name)}</b> · ${s.lv}</span><span class="w3d-hpbar"><i style="width:${hpPct}%"></i></span>${b.combo >= 2 ? `<span class="combo">Combo x${b.combo} 🔥</span>` : ''}</div>
+    openSheet(`<div class="w3d-brow"><span>⚔️ <b>${b.m.elite ? '★ ' : ''}${esc(s.name)}</b> · Lv ${b.m.lv}${b.m.elite ? ' · Tinh anh' : ''}</span><span class="w3d-hpbar"><i style="width:${hpPct}%"></i></span>${b.combo >= 2 ? `<span class="combo">Combo x${b.combo} 🔥</span>` : ''}</div>
       <div class="w3d-chips">${chips}</div>
       <div class="w3d-q">${q.head}</div>
       ${body}
@@ -493,11 +507,13 @@ async function mountInner(el, host) {
       b.combo++;
       const sk = MODES[q.mode].sk;
       b.correct[sk] = (b.correct[sk] || 0) + 1;
-      const crit = b.combo >= 3;
-      const dmg = Math.round((15 + tierIdx * 2 + weaponBonus(rpg.weaponLv) + Math.min(b.combo, 5) * 3) * (crit ? 1.5 : 1));
+      const T = GT();
+      const crit = b.combo >= 3 || Math.random() < T.crit;
+      // mỗi đòn tối đa 40% máu quái: luôn cần ít nhất 3 câu đúng để hạ một con
+      const dmg = Math.min(Math.ceil(b.maxHp * 0.4), Math.round((15 + tierIdx * 2 + T.atk + Math.min(b.combo, 5) * 3) * (crit ? 1.5 : 1)));
       b.hp = Math.max(0, b.hp - dmg);
       P.lunge = 1; m.flash = 1; slashT = 0.001; freeze = 0.07; shake(crit ? 0.45 : 0.25);
-      heroAct(crit ? '2H_Melee_Attack_Spin' : (hero.cls.style === 'magic' && q.mode !== 'speak' ? 'Spellcast_Shoot' : ATK_ANIM[q.mode]), 1.25);
+      heroAct(crit ? '2H_Melee_Attack_Spin' : (BASES[itemOf(rpg.gear, rpg.gear.eq.weapon)?.base]?.magic && q.mode !== 'speak' ? 'Spellcast_Shoot' : ATK_ANIM[q.mode]), 1.25);
       slash.position.set(m.x, 1.1 * m.big, m.z + 0.2);
       dmgPop(crit ? `⚡${dmg}` : `-${dmg}`, m.x, 2.2 * m.big, m.z, crit ? 'crit' : '');
       sfx.hit(); sfx.ok();
@@ -506,11 +522,12 @@ async function mountInner(el, host) {
       b.timer = setTimeout(nextTurn, 1150);
     } else {
       b.combo = 0;
-      P.hp = Math.max(0, P.hp - s.atk);
+      const hurt = Math.max(1, m.atk - GT().def);
+      P.hp = Math.max(0, P.hp - hurt);
       m.lunge = 1; P.flash = 1; shake(0.4);
       setTimeout(() => heroAct('Hit_A', 1.1), 140);
       root.classList.add('hurt'); setTimeout(() => root.classList.remove('hurt'), 260);
-      dmgPop(`-${s.atk}`, P.x, HERO_H * 0.9, P.z, 'me');
+      dmgPop(`-${hurt}`, P.x, HERO_H * 0.9, P.z, 'me');
       sfx.bad();
       host.onWrongCard(q.c);
       b.msg = `✘ Đáp án: <b>${esc(q.c.front)}</b> = ${esc(q.c.back)}${b.heard ? ` · máy nghe: “${esc(b.heard)}”` : ''}. Thẻ này đã về Ôn tập.`;
@@ -530,7 +547,7 @@ async function mountInner(el, host) {
     b.msg = '🔮 Linh Cầu bay ra, rung lắc…'; renderBattle();
     shake(0.15);
     await new Promise((r) => setTimeout(r, 700));
-    if (Math.random() <= catchProb(b.spec, b.hp)) return finish(true);
+    if (Math.random() <= catchProb({ ...b.spec, hp: b.maxHp }, b.hp)) return finish(true);
     b.catching = false; b.ans = null; b.q = buildQ(b.mode);
     b.msg = `💨 ${esc(b.spec.name)} bật thoát! Đánh thêm cho yếu máu rồi ném tiếp.`;
     renderBattle();
@@ -544,11 +561,15 @@ async function mountInner(el, host) {
     const d = dstr();
     const prev = rpg.battlesToday?.date === d ? rpg.battlesToday.count : 0;
     const dim = prev < RPG_DAILY_FULL_BATTLES ? 1 : prev < RPG_DAILY_FULL_BATTLES * 2 ? 0.5 : 0;
-    const exp = Math.round(s.exp * (caught ? 1.25 : 1) * dim);
-    const gold = Math.round(s.gold * (caught ? 1.15 : 1) * dim);
+    const exp = Math.round(s.exp * (caught ? 1.25 : 1) * dim * (m.expMul || 1));
+    const gold = Math.round(s.gold * (caught ? 1.15 : 1) * dim * (m.goldMul || 1));
+    const drop = rollDrops(s, m, dim);
+    let gotItem = null, bagFull = false;
     let evolved = '';
     rpg = await saveRpg((r) => {
       r.battlesToday = { date: d, count: prev + 1 };
+      const g = ensureGear(r); g.stones = (g.stones || 0) + drop.stones;
+      if (drop.item) { if (g.items.length < BAG_MAX) gotItem = newItem(g, drop.item.base, drop.item.rar, 0); else { bagFull = true; g.stones += 2; } }
       r.defeated[s.id] = (r.defeated[s.id] || 0) + 1;
       r.zoneKills[m.zoneId] = (r.zoneKills[m.zoneId] || 0) + 1;
       if (caught) {
@@ -581,6 +602,9 @@ async function mountInner(el, host) {
     sfx.win(); shake(0.3); heroAct('Cheer', 1, true);
     b.done = caught ? 'caught' : 'win';
     b.msg = exp || gold ? `+${exp} EXP${gained.length ? ` (${gained.join(' · ')})` : ''} · +${gold} 🪙` : 'Hôm nay đã săn nhiều trận, trận này không thêm thưởng. Thẻ vẫn được tính ôn.';
+    if (drop.stones) b.msg += ` · +${drop.stones} 💠 Đá cường hoá`;
+    if (gotItem) b.msg += ` · 🎁 <b style="color:${RARITY[gotItem.rar].color}">${esc(itemName(gotItem))} (${RARITY[gotItem.rar].name})</b>`;
+    if (bagFull) b.msg += ' · Túi đầy, món rơi được đổi thành 2 💠';
     if (evolved) b.msg += ` · ✨ Linh thú tiến hoá thành ${esc(evolved)}!`;
     feed(`<span class="s">[Trận]</span> Hạ ${esc(s.name)} · ${b.msg}`);
     if (evolved) host.celebrate({ em: '✨', title: 'TIẾN HOÁ LINH THÚ!', head: evolved, sub: 'Linh thú đồng hành đã đổi hình dáng mới!' });
@@ -606,21 +630,26 @@ async function mountInner(el, host) {
     dialog = { kind: 'npc', n };
     const say = `<div class="w3d-say"><b>${esc(d.name)}</b><div class="en">${esc(d.en || '')} <button class="say" data-say="${esc(d.en || '')}">🔊</button></div><div class="vi">${esc(d.vi || '')}</div></div>`;
     if (d.role === 'shop') {
-      const items = RPG_SHOP.map((it) => `<button class="w3d-item" data-buy="${it.id}" ${(wall.gold || 0) < it.price ? 'disabled' : ''}><span>${it.em}</span><span class="g"><b>${esc(it.name)}</b><small>${esc(it.desc)}</small></span><span class="p">${it.price} 🪙</span></button>`).join('');
+      const items = SHOP3D.map((it) => `<button class="w3d-item" data-buy="${it.id}" ${(wall.gold || 0) < it.price ? 'disabled' : ''}><span>${it.em}</span><span class="g"><b>${esc(it.name)}</b><small>${esc(it.desc)}</small></span><span class="p">${it.price} 🪙</span></button>`).join('');
       openSheet(`${say}<div class="w3d-list">${items}</div><div class="w3d-row"><button class="w3d-btn" id="dClose">Đóng</button></div>`);
       sheet.querySelectorAll('[data-buy]').forEach((btn) => btn.addEventListener('click', async () => {
-        const it = RPG_SHOP.find((x) => x.id === btn.dataset.buy);
+        const it = SHOP3D.find((x) => x.id === btn.dataset.buy);
         if (!(await host.spendGold(it.price))) return feed('<span class="s">[Cửa hàng]</span> Chưa đủ vàng.');
         if (it.orbs) rpg = await saveRpg((r) => { r.orbs = (r.orbs || 0) + it.orbs; });
         if (it.heal) P.hp = P.maxHp;
+        if (it.stones) rpg = await saveRpg((r) => { ensureGear(r).stones += it.stones; });
         wall = await host.getWallet(); sfx.ok(); hud();
         feed(`<span class="s">[Cửa hàng]</span> Đã mua ${esc(it.name)}.`);
         openNpc(n);
       }));
     } else if (d.role === 'forge') {
-      openSheet(`${say}<p class="w3d-p">Vũ khí hiện tại: <b>+${rpg.weaponLv || 0}</b> (thêm ${weaponBonus(rpg.weaponLv)} sát thương mỗi đòn). Lò rèn đang mở ở Thế giới 2D, kết quả rèn dùng chung cho cả hai thế giới.</p>
-        <div class="w3d-row"><button class="w3d-btn" id="dClose">Để sau</button><button class="w3d-btn pri" id="dForge">⚒️ Mở Lò rèn</button></div>`);
-      $('#dForge').onclick = () => host.open2D();
+      const g = rpg.gear;
+      const rows = Object.keys(SLOTS).map((sl) => { const it = itemOf(g, g.eq[sl]); return it ? itemRow(it, 'up') : ''; }).join('');
+      openSheet(`${say}<p class="w3d-p">Cường hoá đồ đang mặc bằng vàng và 💠 Đá cường hoá. Mỗi lần rèn phải trả lời đúng vài câu ôn từ; từ +5 có thể thất bại nhưng không mất đồ. Bạn có <b>${g.stones || 0} 💠</b>.</p>
+        <div class="w3d-list">${rows || '<p class="w3d-p">Chưa mặc trang bị nào.</p>'}</div>
+        <div class="w3d-row"><button class="w3d-btn" id="dClose">Để sau</button><button class="w3d-btn" id="dBag">🎒 Mở túi đồ</button></div>`);
+      sheet.querySelectorAll('[data-up]').forEach((b2) => b2.addEventListener('click', () => openUpgrade(b2.dataset.up, n)));
+      $('#dBag').onclick = () => openMenu('bag');
     } else {
       const q = await queueInfo().catch(() => ({ due: [], fresh: [] }));
       dueN = q.due.length + q.fresh.length;
@@ -637,6 +666,72 @@ async function mountInner(el, host) {
   }
 
   // ---------- Menu dưới ----------
+  // ---------- Trang bị ----------
+  const SHOP3D = [...RPG_SHOP, { id: 'stone2', em: '💠', name: 'Đá cường hoá (x2)', desc: 'Dùng ở Thợ rèn để nâng cấp trang bị.', price: 40, stones: 2 }];
+  const statLine = (it) => { const t = itemStats(it); return [t.atk && `Công +${t.atk}`, t.def && `Thủ +${t.def}`, t.hp && `Máu +${t.hp}`, t.crit && `Chí mạng ${Math.round(t.crit * 100)}%`].filter(Boolean).join(' · '); };
+  function itemRow(it, act) {
+    const r = RARITY[it.rar], eq = isEquipped(rpg.gear, it.uid);
+    const extra = act === 'up' ? (it.plus >= MAX_PLUS ? '<span class="p">Tối đa</span>' : `<span class="p">${upgradeCost(it).gold} 🪙</span>`) : eq ? '<span class="p">Đang mặc</span>' : '';
+    return `<button class="w3d-item gear" data-${act}="${it.uid}" style="border-left:3px solid ${r.color}"><span>${BASES[it.base].em}</span><span class="g"><b style="color:${r.color}">${esc(itemName(it))}</b><small>${r.name} · ${SLOTS[BASES[it.base].slot].name} · ${statLine(it)}</small></span>${extra}</button>`;
+  }
+  function openItem(uid) {
+    const g = rpg.gear, it = itemOf(g, uid); if (!it) return openMenu('bag');
+    const r = RARITY[it.rar], b = BASES[it.base], eq = isEquipped(g, uid), c = upgradeCost(it);
+    openSheet(`<div class="w3d-res"><span class="w3d-big" style="background:${r.bg};color:${r.color}">${b.em}</span><div><div class="t" style="color:${r.color}">${esc(itemName(it))}</div><div class="m">${r.name} · ${SLOTS[b.slot].name}${b.two ? ' · cầm hai tay' : ''}<br>${statLine(it)}</div></div></div>
+      <p class="w3d-p">${it.plus >= MAX_PLUS ? 'Đã cường hoá tối đa.' : `Cường hoá lên +${it.plus + 1}: ${c.gold} 🪙, ${c.stones} 💠, trả lời đúng ${c.qs} câu, tỉ lệ thành công ${Math.round(c.rate * 100)}%.`} Phân giải được ${salvageValue(it)} 💠.</p>
+      <div class="w3d-row"><button class="w3d-btn" id="iBack">← Túi</button>${eq ? '' : '<button class="w3d-btn" id="iSalv">Phân giải</button>'}<button class="w3d-btn" id="iEq">${eq ? 'Tháo ra' : 'Trang bị'}</button>${it.plus < MAX_PLUS ? '<button class="w3d-btn pri" id="iUp">⚒️ Cường hoá</button>' : ''}</div>`);
+    $('#iBack').onclick = () => openMenu('bag');
+    $('#iEq').onclick = async () => { rpg = await saveRpg((r2) => { const g2 = ensureGear(r2); if (isEquipped(g2, uid)) unequip(g2, BASES[itemOf(g2, uid).base].slot); else equip(g2, uid); }); gearChanged(); sfx.ok(); openItem(uid); };
+    $('#iSalv')?.addEventListener('click', async () => { const v = salvageValue(it); rpg = await saveRpg((r2) => { const g2 = ensureGear(r2); g2.items = g2.items.filter((x) => x.uid !== uid); g2.stones += v; }); feed(`<span class="s">[Túi]</span> Phân giải ${esc(itemName(it))}, nhận ${v} 💠.`); openMenu('bag'); });
+    $('#iUp')?.addEventListener('click', () => openUpgrade(uid));
+  }
+  // Cường hoá: kiểm tra đủ vàng/đá, trả lời đúng đủ câu rồi mới trừ phí và tung tỉ lệ
+  async function openUpgrade(uid, npc = null) {
+    const it = itemOf(rpg.gear, uid); if (!it || it.plus >= MAX_PLUS) return;
+    const c = upgradeCost(it);
+    wall = await host.getWallet();
+    const back = () => (npc ? openNpc(npc) : openItem(uid));
+    if ((wall.gold || 0) < c.gold || (rpg.gear.stones || 0) < c.stones) {
+      openSheet(`<p class="w3d-p">Cần ${c.gold} 🪙 và ${c.stones} 💠 để rèn ${esc(itemName(it))} lên +${it.plus + 1}. Bạn đang có ${wall.gold || 0} 🪙, ${rpg.gear.stones || 0} 💠. Săn quái để nhặt đá, hoặc mua ở Thương nhân.</p><div class="w3d-row"><button class="w3d-btn pri" id="uBack">Quay lại</button></div>`);
+      $('#uBack').onclick = back; return;
+    }
+    cards = await host.getCards();
+    if (cards.length < 4) { feed('<span class="s">[Lò rèn]</span> Cần ít nhất 4 thẻ để trả lời câu hỏi rèn.'); return; }
+    let done = 0;
+    const ask = (msg = '') => {
+      const q = buildQ('vocab'); if (!q) return;
+      openSheet(`<div class="w3d-brow"><span>⚒️ <b>${esc(itemName(it))}</b> → +${it.plus + 1}</span><span class="combo">${done}/${c.qs} câu</span></div>
+        <div class="w3d-q">${q.head}</div>
+        <div class="w3d-opts">${q.opts.map((o, k) => `<button data-k="${k}">${q.label(o)}</button>`).join('')}</div>
+        <div class="w3d-msg">${msg || `Trả lời đúng ${c.qs} câu để nung lửa. Sai một câu thì dừng, không mất vàng hay đá.`}</div>
+        <div class="w3d-row"><button class="w3d-btn" id="uBack">Thôi</button></div>`);
+      $('#uBack').onclick = back;
+      sheet.querySelectorAll('[data-k]').forEach((btn) => { btn.onclick = async () => {
+        const o = q.opts[+btn.dataset.k];
+        if (q.kind !== 'listen') speak(q.c.front);
+        if (o !== q.c) {
+          sfx.bad(); host.onWrongCard(q.c);
+          openSheet(`<p class="w3d-p">✘ Đáp án: <b>${esc(q.c.front)}</b> = ${esc(q.c.back)}. Thẻ này đã về Ôn tập. Lửa lò tắt, chưa trừ vàng hay đá, thử lại khi sẵn sàng.</p><div class="w3d-row"><button class="w3d-btn" id="uBack">Quay lại</button><button class="w3d-btn pri" id="uRe">Thử lại</button></div>`);
+          $('#uBack').onclick = back; $('#uRe').onclick = () => openUpgrade(uid, npc); return;
+        }
+        sfx.ok(); done++;
+        if (done < c.qs) return ask(`✔ <b>${esc(q.c.front)}</b> = ${esc(q.c.back)}`);
+        if (!(await host.spendGold(c.gold))) return feed('<span class="s">[Lò rèn]</span> Chưa đủ vàng.');
+        const ok = Math.random() < c.rate;
+        rpg = await saveRpg((r2) => { const g2 = ensureGear(r2); g2.stones -= c.stones; if (ok) itemOf(g2, uid).plus += 1; });
+        wall = await host.getWallet(); gearChanged();
+        const now = itemOf(rpg.gear, uid);
+        if (ok) { sfx.win(); shake(0.25); heroAct('Cheer', 1.2); }
+        else sfx.bad();
+        openSheet(`<div class="w3d-res"><span class="w3d-big" style="background:${RARITY[now.rar].bg};color:${RARITY[now.rar].color}">${BASES[now.base].em}</span><div><div class="t">${ok ? `✨ Thành công! ${esc(itemName(now))}` : '💨 Rèn thất bại'}</div><div class="m">${ok ? statLine(now) : `Đồ vẫn giữ +${now.plus}. Đã dùng ${c.gold} 🪙 và ${c.stones} 💠.`}</div></div></div>
+          <div class="w3d-row"><button class="w3d-btn" id="uBack">Xong</button>${now.plus < MAX_PLUS ? '<button class="w3d-btn pri" id="uRe">Rèn tiếp</button>' : ''}</div>`);
+        feed(`<span class="s">[Lò rèn]</span> ${ok ? `Cường hoá thành công ${esc(itemName(now))}` : `Rèn ${esc(itemName(now))} thất bại`}.`);
+        $('#uBack').onclick = back; $('#uRe')?.addEventListener('click', () => openUpgrade(uid, npc));
+      }; });
+    };
+    ask();
+  }
+
   async function openMenu(kind) {
     if (battle) return;
     dialog = { kind };
@@ -651,12 +746,19 @@ async function mountInner(el, host) {
       sheet.querySelectorAll("[data-cls]").forEach((b) => b.addEventListener("click", async () => { await setHeroClass(b.dataset.cls); openMenu("hero"); }));
     } else if (kind === 'bag') {
       wall = await host.getWallet();
-      openSheet(`<div class="w3d-list">
+      const g = rpg.gear;
+      const slotsHtml = Object.entries(SLOTS).map(([sl, d]) => { const it = itemOf(g, g.eq[sl]); return `<button class="w3d-slot" ${it ? `data-it="${it.uid}"` : 'disabled'} style="${it ? `border-color:${RARITY[it.rar].color}` : ''}"><span>${it ? BASES[it.base].em : d.em}</span><small>${it ? esc(itemName(it)) : d.name}</small></button>`; }).join('');
+      const T = GT();
+      const order = [...g.items].sort((a, b) => (isEquipped(g, b.uid) - isEquipped(g, a.uid)) || (b.rar - a.rar) || (b.plus - a.plus));
+      openSheet(`<div class="w3d-slots">${slotsHtml}</div>
+        <p class="w3d-p">Công +${T.atk} · Thủ +${T.def} · Máu +${T.hp} · Chí mạng ${Math.round(T.crit * 100)}% · 💠 ${g.stones || 0} đá · ${g.items.length}/${BAG_MAX} món</p>
+        <div class="w3d-list">${order.map((it) => itemRow(it, 'it')).join('')}</div>
+        <div class="w3d-list">
         <div class="w3d-item"><span>🪙</span><span class="g"><b>${(wall.gold || 0).toLocaleString('vi-VN')} vàng</b><small>Kiếm từ trận đánh và việc học trong app.</small></span></div>
         <div class="w3d-item"><span>💎</span><span class="g"><b>${wall.gems || 0} kim cương</b><small>Dùng chung với app.</small></span></div>
         <div class="w3d-item"><span>🔮</span><span class="g"><b>${rpg.orbs || 0} Linh Cầu</b><small>Ném khi quái yếu máu để thu phục. Mua thêm ở Thương nhân.</small></span></div>
-        <div class="w3d-item"><span>⚒️</span><span class="g"><b>Vũ khí +${rpg.weaponLv || 0}</b><small>+${weaponBonus(rpg.weaponLv)} sát thương mỗi đòn đúng.</small></span></div>
       </div><div class="w3d-row"><button class="w3d-btn pri" id="dClose">Đóng</button></div>`);
+      sheet.querySelectorAll('[data-it]').forEach((b2) => b2.addEventListener('click', () => openItem(b2.dataset.it)));
     } else if (kind === 'pets') {
       const pets = Object.values(rpg.pets || {});
       const list = pets.length ? pets.map((p) => `<button class="w3d-item ${rpg.activePet === p.id ? 'on' : ''}" data-pet="${p.id}"><img src="${mobPreviewURL(p.id, evoStageOf(p.lv || 1))}" alt="" width="44" height="44"><span class="g"><b>${esc(RPG_MOBS[p.id]?.evoNames?.[evoStageOf(p.lv || 1) - 1] || p.id)}</b><small>Cấp ${p.lv} · ${rpg.activePet === p.id ? 'đang đi theo' : 'chạm để cho đi theo'}</small></span></button>`).join('') : '<p class="w3d-p">Chưa có Linh thú. Đánh quái yếu máu rồi ném 🔮 Linh Cầu để thu phục.</p>';
@@ -768,7 +870,7 @@ async function mountInner(el, host) {
     // Quái đi lang thang quanh chỗ của nó
     for (const m of mobs) {
       if (!m.alive) {
-        if (performance.now() > m.respawnAt) { m.alive = true; m.x = m.home.x; m.z = m.home.z; m.sp.mesh.visible = true; m.shadow.visible = true; }
+        if (performance.now() > m.respawnAt) { m.alive = true; m.x = m.home.x; m.z = m.home.z; m.sp.mesh.visible = true; m.shadow.visible = true; rerollMob(m); }
         else { m.sp.mesh.visible = false; m.shadow.visible = false; m.tag.style.display = 'none'; continue; }
       }
       if (m.cool > 0) m.cool -= dt;
@@ -872,7 +974,7 @@ async function mountInner(el, host) {
       if (tagV.z > 1 || Math.abs(tagV.x) > 1.1 || Math.abs(tagV.y) > 1.1 || (battle && battle.m !== m)) { m.tag.style.display = 'none'; continue; }
       m.tag.style.display = '';
       m.tag.style.transform = `translate(${(tagV.x * 0.5 + 0.5) * w}px, ${(-tagV.y * 0.5 + 0.5) * h}px) translate(-50%, -100%)`;
-      const hp = battle?.m === m ? battle.hp / m.spec.hp : 1;
+      const hp = battle?.m === m ? battle.hp / battle.maxHp : 1;
       m.tag.querySelector('i').style.width = `${Math.max(0, hp * 100)}%`;
     }
   }
@@ -929,6 +1031,7 @@ async function mountInner(el, host) {
   active = { root, destroy };
   root.__info = () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, fps: Math.round(1000 / frameAvg), pr, P: { x: +P.x.toFixed(1), z: +P.z.toFixed(1) } });
   root.__tp = (x, z) => { P.x = x; P.z = z; }; // gỡ lỗi: dịch chuyển nhanh
+  root.__hero = () => hero; // gỡ lỗi
   drawSprites(performance.now() / 1000);
   $('.w3d-load').classList.add('done');
   setTimeout(() => $('.w3d-load')?.remove(), 500);

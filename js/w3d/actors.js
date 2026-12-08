@@ -20,9 +20,11 @@ const WEAPONS = new Set(['1H_Sword_Offhand', 'Badge_Shield', 'Rectangle_Shield',
 const loader = new GLTFLoader();
 const cache = {};
 let CLIPS = null;
+let ARMS = null; // vũ khí/khiên rời (weapons.glb), gắn vào xương tay
 
 export async function loadActors(classIds) {
   const jobs = [];
+  if (!ARMS) jobs.push(loader.loadAsync(BASE + 'weapons.glb').then((g) => { ARMS = {}; g.scene.children.forEach((o) => { ARMS[o.name] = o; }); }));
   if (!CLIPS) jobs.push(loader.loadAsync(BASE + 'anims.glb').then((g) => { CLIPS = Object.fromEntries(g.animations.map((a) => [a.name, a])); }));
   for (const id of new Set(classIds)) {
     const f = CLASSES[id].file;
@@ -72,8 +74,34 @@ export function makeActor(classId, { height = 2.1, keep } = {}) {
     if (cur && cur !== a) cur.crossFadeTo(a, fade, false);
     cur = a; curName = name; onceCb = then;
   }
+  // Trang bị: ẩn vũ khí có sẵn trong mô hình, gắn món đang mặc vào xương handslot (r: tay phải, l: tay trái)
+  // GLTFLoader bỏ dấu chấm trong tên nút: handslot.r -> handslotr
+  const slotR = obj.getObjectByName('handslotr') || obj.getObjectByName('handslot.r'), slotL = obj.getObjectByName('handslotl') || obj.getObjectByName('handslot.l');
+  let attached = [];
+  const RAR_GLOW = [null, null, '#2a6f9e', '#7b4fa0', '#d9730d'];
+  function setGear({ r = null, l = null, rarR = 0, rarL = 0, plusR = 0 } = {}) {
+    if (!ARMS) return;
+    obj.traverse((o) => { if (WEAPONS.has(o.name)) o.visible = false; });
+    for (const a of attached) a.parent?.remove(a);
+    attached = [];
+    const put = (model, bone, rar, plus) => {
+      if (!model || !bone || !ARMS[model]) return;
+      const m = ARMS[model].clone(true);
+      m.position.set(0, 0, 0); m.quaternion.identity();
+      const glow = RAR_GLOW[rar] || (plus >= 7 ? '#2a6f9e' : null);
+      m.traverse((o) => {
+        if (!o.isMesh) return;
+        o.frustumCulled = false;
+        o.material = new THREE.MeshLambertMaterial({ map: o.material.map, color: '#ffffff', emissive: glow || '#000000', emissiveIntensity: glow ? 0.35 + Math.min(plus, 10) * 0.03 : 0 });
+      });
+      bone.add(m); attached.push(m);
+    };
+    put(r, slotR, rarR, plusR);
+    put(l, slotL, rarL, 0);
+  }
+
   return {
-    obj: root, cls,
+    obj: root, cls, setGear,
     play,
     get anim() { return curName; },
     busy() { return cur && cur.loop === THREE.LoopOnce && cur.isRunning(); },

@@ -144,3 +144,10 @@
 .w3d-setrow>span:last-child{display:flex;gap:6px}
 @media (prefers-reduced-motion:reduce){.w3d-sheet{transition:none}.w3d-dmg{animation-duration:.5s}}
 .w3d-setrow>span.w3d-cls{flex-wrap:wrap;justify-content:flex-end;max-width:74%}
+.w3d-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.w3d-slot{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;background:#fff;border:1px solid rgba(55,53,47,.16);border-radius:8px;font:inherit;color:#37352f}
+.w3d-slot span{font-size:22px}.w3d-slot small{font-size:11.5px;color:#787774;text-align:center;line-height:1.25}
+.w3d-slot:disabled{opacity:.55}
+.w3d-big{display:grid;place-items:center;width:64px;height:64px;border-radius:10px;font-size:32px;flex:none}
+.w3d-item.gear .g small{white-space:normal}
+.w3d-tag.mob.elite b{color:#d9730d}.w3d-tag.mob.boss b{color:#e03e3e}

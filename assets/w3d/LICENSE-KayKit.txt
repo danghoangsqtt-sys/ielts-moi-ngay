@@ -1,6 +1,6 @@
 Mô hình 3D trong thư mục này lấy từ KayKit của Kay Lousberg (www.kaylousberg.com), giấy phép CC0.
 - KayKit Medieval Hexagon Pack 1.0 -> world.glb (nhà, cây, đá, cầu, đồi núi, đạo cụ)
-- KayKit Character Pack: Adventurers 1.0 -> knight/barbarian/mage/rogue/rogue_hooded.glb + anims.glb
+- KayKit Character Pack: Adventurers 1.0 -> knight/barbarian/mage/rogue/rogue_hooded.glb + anims.glb + weapons.glb
 Nguồn: github.com/KayKit-Game-Assets. Đã chọn lọc, giảm độ rực màu và đóng gói lại bằng Blender 5.3
 (tools/blender/build_world_glb.py, tools/blender/build_chars_glb.py).
 
