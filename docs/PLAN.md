@@ -30,6 +30,7 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] v1.7.0 Bậc 0 → 10 (Tân binh → God), 7 chỉ số 0–100 mỗi bậc, Thử thách thăng bậc có giờ + phần Viết, vàng nhân theo bậc (`docs/RANK.md`)
 - [x] v1.8.0 Lộ trình 15 chủ đề × 4 trình độ CEFR (A2–C1), 780 từ và collocation có hình minh hoạ emoji, bài đọc/nghe kèm theo; nhập một chạm, không cộng điểm (SPEC 4.12, `docs/CURRICULUM.md`)
 - [x] v1.9.0 Kho từ tự động ~8.600 từ A1–C2 + collocation, tự thêm 40 thẻ mới mỗi ngày theo CEFR, chọn trình độ bắt đầu (SPEC 4.13, `docs/VOCAB.md`)
+- [x] v1.10.0 Kỷ luật học tập: 3 phiên học/ngày kèm nhắc học 3 khung giờ (`.ics` + Google Calendar), suy giảm EXP/vàng/7 chỉ số & tụt bậc khi bỏ học lâu, bài kiểm tra trí nhớ bắt buộc khi bỏ ≥ 1 ngày, miễn phạt ngày dùng Bùa giữ chuỗi (SPEC 4.14, `docs/RANK.md`)
 - [ ] Kho từ: soát nghĩa và IPA theo mẫu ngẫu nhiên 2% mỗi trình độ, sửa trong `tools/vocab/gen`
 - [ ] Lộ trình: thêm chủ đề (thời trang, động vật, giao thông, năng lượng, lịch sử, quan hệ quốc tế) và tăng lên 12–15 từ mỗi trình độ
 - [ ] Lộ trình: thay emoji bằng ảnh minh hoạ tự vẽ hoặc CC0 cho các từ trừu tượng

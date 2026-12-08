@@ -69,3 +69,9 @@ Ngân hàng đề hiện chỉ có 6 câu mỗi cấp và 1 bài đọc/nghe m�
 
 - `meta.rank = { tier, st: {voc, gra, lis, rea, spe, wri, pro}, promo: {tries, best, failDay, passed: {bậc: ngày}} }`.
 - Khi chưa có `rank`: tạo ở bậc 0, chỉ số khởi đầu = EXP đã có của từng kỹ năng ÷ 2 (tối đa 100). EXP và kết quả thi trong `tests` giữ nguyên.
+
+## 6. Suy giảm & Tụt bậc khi bỏ học (v1.10)
+
+- Thiếu phiên trong ngày có học: -15 EXP và -20 vàng mỗi phiên thiếu (3 phiên/ngày: Sáng/Chiều/Tối).
+- Bỏ ngày không học & không làm quest (không có Bùa giữ chuỗi): -30 EXP, -60 vàng, trừ đều 7 chỉ số (-5 điểm ngày 1, -8 ngày 2, -10 từ ngày 3+) và bắt buộc làm Bài kiểm tra trí nhớ (đạt ≥ 70%; trượt phạt thêm -15% chỉ số hiện tại, tối thiểu -5 điểm, -50 vàng, -40 EXP).
+- Khi chỉ số trung bình tụt về 0 ở `tier > 0`: tự động tụt xuống `tier - 1` (đổi Band & ảnh nhân vật, chỉ số bậc dưới bắt đầu ở 80 trừ phần dư; sàn bậc 0, không âm). Ngày dùng Bùa giữ chuỗi (`frozen`) được miễn phạt.

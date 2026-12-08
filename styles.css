@@ -47,7 +47,7 @@ main{padding:0 20px calc(96px + var(--safe-b));max-width:720px;margin:0 auto}
 
 .callout{display:flex;gap:10px;padding:14px 16px;border-radius:var(--radius);background:var(--gray-bg);margin:0 0 12px}
 .callout .ci{font-size:1.15rem;line-height:1.45}
-.callout.blue{background:var(--blue-bg)}.callout.yellow{background:var(--yellow-bg)}
+.callout.blue{background:var(--blue-bg)}.callout.yellow{background:var(--yellow-bg)}.callout.red{background:var(--red-bg);color:var(--text);border:1px solid color-mix(in srgb,var(--red) 28%,transparent)}
 
 /* Nút */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line-2);background:var(--bg);border-radius:6px;padding:8px 12px;cursor:pointer;min-height:40px;text-decoration:none;color:var(--text);font-size:.94rem;font-weight:500;transition:background .1s}
@@ -394,3 +394,21 @@ mark.w{background:var(--yellow-bg);color:inherit;border-radius:3px;padding:0 2px
   background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 30%,#fff),color-mix(in srgb,var(--tc) 8%,#fff))}
 .th-em{font-size:3rem;line-height:1;width:72px;height:72px;display:flex;align-items:center;justify-content:center;border-radius:18px;background:rgba(255,255,255,.7);flex:none}
 .th-name{font-size:1.15rem;font-weight:700}.th-prev{margin-top:4px;letter-spacing:2px}
+
+/* Kỷ luật học tập: 3 phiên/ngày, cảnh báo phạt & kiểm tra trí nhớ (v1.10) */
+.slotcard{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin:0 0 12px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.slot{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:8px;border:1px solid var(--line);background:var(--bg-2);font-size:.8rem;text-align:center}
+.slot b{font-size:.82rem}.slot small{font-size:.7rem;color:var(--muted)}
+.slot.done{background:var(--green-bg);border-color:color-mix(in srgb,var(--green) 35%,transparent);color:var(--green)}
+.slot.done small{color:var(--green)}
+.slot.now{border-color:var(--blue);background:var(--blue-bg)}
+.slot.due{border-color:color-mix(in srgb,var(--yellow-tx) 45%,transparent);background:var(--yellow-bg)}
+.slot.miss{background:var(--red-bg);border-color:color-mix(in srgb,var(--red) 30%,transparent);color:var(--red)}
+.slot.miss small{color:var(--red)}
+.rtimes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.rtimes input[type=time]{padding:6px 6px;font-size:.88rem}
+.cbox.warn{border-color:color-mix(in srgb,var(--red) 55%,transparent)}
+.cbox.warn .lvtitle{color:var(--red)}
+.penlist{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--red-bg);color:var(--text);font-size:.86rem;text-align:left}
+.penlist div+div{margin-top:4px}

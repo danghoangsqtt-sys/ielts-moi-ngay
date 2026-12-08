@@ -4,7 +4,7 @@
 /* ---------------- Tiện ích ---------------- */
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const APP_VERSION = '1.9.0'; // tăng cùng VERSION trong sw.js
+const APP_VERSION = '1.10.0'; // tăng cùng VERSION trong sw.js
 const DAY = 864e5;
 const pad = (n) => String(n).padStart(2, '0');
 const dstr = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
@@ -57,8 +57,9 @@ async function updateMeta(id, fn, def) {
   });
 }
 
-const DEFAULTS = { newPerDay: 40, remindTime: '20:00', rate: 0.9, accent: 'en-GB', autoOpen: true };
+const DEFAULTS = { newPerDay: 40, remindTime: '20:00', remindTimes: ['08:00', '13:00', '20:00'], rate: 0.9, accent: 'en-GB', autoOpen: true };
 async function settings() { return { ...DEFAULTS, ...(await getMeta('settings', {})) }; }
+const remindTimesOf = (s = S) => Array.isArray(s.remindTimes) && s.remindTimes.length === 3 ? s.remindTimes : ['08:00', '13:00', s.remindTime || '20:00'];
 
 /* ---------------- Nhật ký học & chuỗi ngày ---------------- */
 async function bump(kind, n = 1, max = false) {
@@ -239,23 +240,31 @@ function download(name, content, type) {
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 
-/* ---------------- Nhắc học ---------------- */
-function icsFile(time) {
-  const [h, m] = time.split(':'); const t = new Date(Date.now() + DAY);
-  const start = `${t.getFullYear()}${pad(t.getMonth() + 1)}${pad(t.getDate())}T${h}${m}00`;
+/* ---------------- Nhắc học (3 phiên/ngày) ---------------- */
+function icsFile(times) {
+  const arr = Array.isArray(times) ? times : [times];
+  const labels = ['Sáng', 'Chiều', 'Tối'];
+  const t = new Date(Date.now() + DAY);
+  const ymd = `${t.getFullYear()}${pad(t.getMonth() + 1)}${pad(t.getDate())}`;
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const url = location.origin + location.pathname;
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//IELTS Moi Ngay//VI', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
-    `UID:ielts-daily-${Date.now()}@ielts-app`, `DTSTAMP:${stamp}`, `DTSTART:${start}`, 'DURATION:PT45M', 'RRULE:FREQ=DAILY',
-    'SUMMARY:Học IELTS hôm nay 📚', `DESCRIPTION:Ôn thẻ đến hạn\\, chơi 1 trò chơi\\, luyện nghe hoặc đọc 1 bài. Mở app: ${url}`, `URL:${url}`,
-    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Đến giờ học IELTS', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const events = arr.flatMap((tm, i) => {
+    const [h, m] = (tm || '20:00').split(':');
+    const lab = labels[i] || `Phiên ${i + 1}`;
+    return ['BEGIN:VEVENT',
+      `UID:ielts-daily-s${i + 1}-${Date.now()}@ielts-app`, `DTSTAMP:${stamp}`, `DTSTART:${ymd}T${h}${m}00`, 'DURATION:PT25M', 'RRULE:FREQ=DAILY',
+      `SUMMARY:Học IELTS · Phiên ${lab} 📚`, `DESCRIPTION:Hoàn thành phiên ${lab} (đủ 3 phiên/ngày để không bị trừ EXP và vàng). Mở app: ${url}`, `URL:${url}`,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:Đến giờ học IELTS phiên ${lab}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT'];
+  });
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//IELTS Moi Ngay//VI', 'CALSCALE:GREGORIAN', ...events, 'END:VCALENDAR'].join('\r\n');
 }
-function gcalLink(time) {
-  const [h, m] = time.split(':'); const t = new Date(Date.now() + DAY);
+function gcalLink(time, label = '') {
+  const [h, m] = (time || '20:00').split(':'); const t = new Date(Date.now() + DAY);
   const d = `${t.getFullYear()}${pad(t.getMonth() + 1)}${pad(t.getDate())}`;
-  const end = new Date(t); end.setHours(+h, +m + 45);
+  const end = new Date(t); end.setHours(+h, +m + 25);
   const e = `${end.getFullYear()}${pad(end.getMonth() + 1)}${pad(end.getDate())}T${pad(end.getHours())}${pad(end.getMinutes())}00`;
-  const q = new URLSearchParams({ action: 'TEMPLATE', text: 'Học IELTS hôm nay 📚', details: 'Mở app: ' + location.origin, dates: `${d}T${h}${m}00/${e}`, recur: 'RRULE:FREQ=DAILY' });
+  const text = label ? `Học IELTS · Phiên ${label} 📚` : 'Học IELTS hôm nay 📚';
+  const q = new URLSearchParams({ action: 'TEMPLATE', text, details: 'Hoàn thành đủ 3 phiên/ngày để giữ EXP, vàng và bậc. Mở app: ' + location.origin, dates: `${d}T${h}${m}00/${e}`, recur: 'RRULE:FREQ=DAILY' });
   return 'https://calendar.google.com/calendar/render?' + q;
 }
 async function enableNotifications() {
@@ -303,6 +312,8 @@ async function render() {
 
 /* ---------------- Dẫn dắt: bước tiếp theo ---------------- */
 async function nextStep() {
+  const disc = await disciplineState();
+  if (disc.pendingTest?.active) return { em: '🚨', t: 'Bài kiểm tra trí nhớ bắt buộc', d: `Bạn đã bỏ học ${disc.pendingTest.missedDays || 1} ngày · cần đạt ≥ ${Math.round(DISCIPLINE.testPass * 100)}% để không bị phạt nặng`, act: () => startTest('retention') };
   const { due, fresh, cards } = await queueInfo();
   const L = (await getMeta('log', {}))[dstr()] || {}; const texts = await all('texts');
   const words = cards.filter((c) => c.type !== 'grammar');
@@ -387,14 +398,17 @@ async function viewToday(el) {
   const last = Object.keys(log).filter(active).sort().pop();
   const gap = last ? Math.round((sod() - sod(new Date(last + 'T00:00').getTime())) / DAY) : 0;
   const ms = await milestone(log, cards);
+  const disc = await disciplineState();
   const nx = await nextStep();
   el.innerHTML = `
   <div class="muted small" style="margin:-6px 0 12px">${new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
   ${await heroCardHTML()}
   ${await walletBar()}
+  ${disc.pendingTest?.active ? `<div class="callout red" id="retBanner" style="cursor:pointer;align-items:center"><div class="ci">🚨</div><div class="grow small"><b>Bắt buộc kiểm tra trí nhớ!</b> Bạn đã bỏ học ${disc.pendingTest.missedDays || 1} ngày. Làm ${DISCIPLINE.testCount} câu (đạt ≥ ${Math.round(DISCIPLINE.testPass * 100)}%); trượt sẽ bị trừ nặng -${Math.round(DISCIPLINE.testFailStatPct * 100)}% chỉ số, -${DISCIPLINE.testFailGold} 🪙, -${DISCIPLINE.testFailExp} EXP.</div><button class="btn danger" style="flex:none;align-self:center" id="goRet">Thi ngay</button></div>` : ''}
   ${pl ? `<div class="callout" data-sub="road" style="cursor:pointer"><div class="ci">🧭</div><div class="grow small"><b>Lộ trình:</b> ước tính Band ${pl.overall} → mục tiêu ${S.target || 6.5} · trọng tâm ${pl.focus.map((k) => SKILLS[k].name).join(', ')}</div><span class="muted">›</span></div>`
     : `<div class="callout yellow" data-sub="road" style="cursor:pointer"><div class="ci">🧭</div><div class="grow small"><b>Kiểm tra đầu vào</b> để đo chỉ số từng kỹ năng và lập lộ trình riêng. Thưởng 150 EXP, 150 🪙, 1 🎁.</div><span class="muted">›</span></div>`}
   <div class="week">${days.map((d) => `<div class="${d.on ? 'on' : ''} ${d.today ? 'today' : ''}"><i></i><span>${d.lab}</span></div>`).join('')}<div class="streak">🔥 <b>${streak(log)}</b> ngày</div></div>
+  ${slotsCardHTML(disc)}
   ${ms ? `<div class="callout yellow"><div class="ci">🎉</div><div class="grow small">${esc(ms)}</div></div>` : ''}
   ${gap >= 2 ? `<div class="callout"><div class="ci">👋</div><div class="grow small">Bạn đã nghỉ ${gap} ngày. ${n ? `Có ${n} thẻ đang chờ — ôn 5 phút thôi là bắt kịp.` : 'Học một chút để giữ nhịp nhé.'}</div></div>` : ''}
   ${nextCard(nx)}
@@ -419,6 +433,7 @@ async function viewToday(el) {
   el.querySelectorAll('[data-sub]').forEach((b) => b.onclick = () => go('today', b.dataset.sub, SUBT[b.dataset.sub]));
   el.querySelector('[data-hero]').onclick = () => go('today', 'hero', 'Nhân vật');
   el.querySelector('[data-hard]').onclick = () => { state.libFilter = 'hard'; go('library'); };
+  $('#retBanner') && ($('#retBanner').onclick = () => startTest('retention'));
   bindNext(el, nx); bindWarm(el);
 }
 
@@ -1307,7 +1322,11 @@ async function inv() { return { chest: 0, freeze: 0, potion: 0, hint: 0, heart: 
 async function addItem(k, n = 1) { const v = await updateMeta('inv', (v) => { v[k] = Math.max(0, (v[k] || 0) + n); }, {}); return v[k]; }
 async function useItem(k) { let ok = false; await updateMeta('inv', (v) => { if (v[k] > 0) { v[k]--; ok = true; } }, {}); return ok; }
 async function tally(k, n = 1) { await updateMeta('totals', (t) => { t[k] = (t[k] || 0) + n; }, {}); }
-async function logAdd(kind, n = 1, max = false) { const k = dstr(); await updateMeta('log', (log) => { log[k] = log[k] || {}; log[k][kind] = max ? Math.max(log[k][kind] || 0, n) : (log[k][kind] || 0) + n; }, {}); }
+async function logAdd(kind, n = 1, max = false) {
+  const k = dstr();
+  await updateMeta('log', (log) => { log[k] = log[k] || {}; log[k][kind] = max ? Math.max(log[k][kind] || 0, n) : (log[k][kind] || 0) + n; }, {});
+  if (kind !== 'frozen' && n > 0) await recordStudySlot();
+}
 const rewardText = (r) => [r.exp && `+${r.exp} EXP`, r.gold && `+${Math.round(r.gold * goldMul())} 🪙`, r.gems && `+${r.gems} 💎`, r.chest && `+${r.chest} 🎁`].filter(Boolean).join(' · ');
 // r = { sk: 'voc' | 'all' | {voc: 2, lis: 1}, exp, gold, gems, chest }
 async function grant(r, why = '', big = null) {
@@ -1349,6 +1368,167 @@ async function applyFreeze() {
   let ok = false; await updateMeta('inv', (v) => { if ((v.freeze || 0) >= gap.length) { v.freeze -= gap.length; ok = true; } }, {}); if (!ok) return;
   await updateMeta('log', (lg) => { for (const k of gap) lg[k] = { ...(lg[k] || {}), frozen: 1 }; }, {});
   setTimeout(() => toast(`🧊 Đã dùng ${gap.length} bùa giữ chuỗi. Chuỗi ngày của bạn vẫn còn!`, 3500), 1500);
+}
+
+/* ================= Kỷ luật học tập: 3 phiên/ngày, suy giảm, tụt bậc, kiểm tra trí nhớ (v1.10) ================= */
+const DISCIPLINE = {
+  slots: [
+    { id: 0, name: 'Sáng', em: '🌅', range: '00–12h', def: '08:00' },
+    { id: 1, name: 'Chiều', em: '☀️', range: '12–18h', def: '13:00' },
+    { id: 2, name: 'Tối', em: '🌙', range: '18–24h', def: '20:00' },
+  ],
+  missSlotExp: 15, missSlotGold: 20,
+  absentExp: 30, absentGold: 60,
+  absentStat: [5, 8, 10], // điểm trừ mỗi chỉ số cho ngày vắng liên tiếp 1, 2, 3+
+  demoteBase: 80,
+  testPass: 0.7, testCount: 10,
+  testFailExp: 40, testFailGold: 50, testFailStatPct: 0.15, testFailMin: 5,
+};
+const slotOf = (t = Date.now()) => { const h = new Date(t).getHours(); return h < 12 ? 0 : h < 18 ? 1 : 2; };
+const parseDay = (s) => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d).getTime(); };
+const blankDisc = () => ({ enabledFrom: dstr(), lastChecked: dstr(sod() - DAY), slots: {}, absentStreak: 0, pendingTest: null, history: [] });
+async function disciplineState() { return { ...blankDisc(), ...(await getMeta('discipline', {})) }; }
+async function recordStudySlot(t = Date.now()) {
+  const k = dstr(t); const idx = slotOf(t);
+  await updateMeta('discipline', (d) => {
+    d.enabledFrom ||= k; d.lastChecked ||= k; d.slots = d.slots || {};
+    const cur = Array.isArray(d.slots[k]) ? [...d.slots[k]] : [0, 0, 0];
+    cur[idx] = 1; d.slots[k] = cur;
+    const keys = Object.keys(d.slots).sort();
+    if (keys.length > 45) for (const old of keys.slice(0, keys.length - 45)) delete d.slots[old];
+  }, blankDisc());
+}
+// Trừ EXP, vàng, 7 chỉ số; khi chỉ số trung bình về 0 và bậc > 0 thì tụt bậc (không âm, sàn bậc 0).
+async function penalize({ exp = 0, gold = 0, statDrop = 0, statPct = 0, minStatDrop = 0 } = {}) {
+  let goldLost = 0, expLost = 0, statLostAvg = 0, demoted = 0;
+  const fromTier = RANK.tier || 0;
+  if (gold > 0) await updateMeta('wallet', (w) => {
+    const before = Math.max(0, w.gold || 0);
+    goldLost = Math.min(before, Math.round(gold));
+    w.gold = before - goldLost;
+  }, {});
+  if (exp > 0) await updateMeta('hero', (h) => {
+    h.xp = { ...(h.xp || {}) }; let rem = Math.round(exp);
+    for (let pass = 0; pass < 3 && rem > 0; pass++) {
+      const ks = STATS.filter((k) => (h.xp[k] || 0) > 0); if (!ks.length) break;
+      const share = Math.max(1, Math.ceil(rem / ks.length));
+      for (const k of ks) { if (rem <= 0) break; const take = Math.min(h.xp[k], share, rem); h.xp[k] -= take; rem -= take; expLost += take; }
+    }
+  }, {});
+  if (statDrop > 0 || statPct > 0) {
+    const r = await updateMeta('rank', (r) => {
+      r.st = { ...blankSt(), ...r.st }; r.tier = r.tier || 0;
+      if (statPct > 0) {
+        let sum = 0;
+        for (const k of STATS) {
+          const cur = r.st[k] || 0; const d = cur > 0 ? Math.max(minStatDrop, cur * statPct) : minStatDrop;
+          sum += Math.min(cur, d); r.st[k] = Math.max(0, Math.round((cur - d) * 10) / 10);
+        }
+        statLostAvg += sum / STATS.length;
+        if (statAvg(r) <= 0 && r.tier > 0) {
+          r.tier -= 1; demoted += 1;
+          r.st = Object.fromEntries(STATS.map((k) => [k, DISCIPLINE.demoteBase]));
+          r.promo = r.promo || {}; delete r.promo.failDay;
+        }
+      }
+      if (statDrop > 0) {
+        let rem = statDrop;
+        while (rem > 0) {
+          const avg0 = statAvg(r); if (avg0 <= 0 && r.tier === 0) break;
+          const maxCur = Math.max(...STATS.map((k) => r.st[k] || 0));
+          if (maxCur > rem) {
+            let sum = 0;
+            for (const k of STATS) { const cur = r.st[k] || 0; const take = Math.min(cur, rem); r.st[k] = Math.max(0, Math.round((cur - take) * 10) / 10); sum += take; }
+            statLostAvg += sum / STATS.length; rem = 0;
+          } else {
+            statLostAvg += avg0;
+            for (const k of STATS) r.st[k] = 0;
+            rem = Math.max(0, rem - maxCur);
+            if (r.tier > 0) {
+              r.tier -= 1; demoted += 1;
+              r.st = Object.fromEntries(STATS.map((k) => [k, DISCIPLINE.demoteBase]));
+              r.promo = r.promo || {}; delete r.promo.failDay;
+            } else break;
+          }
+        }
+      }
+    }, { tier: 0, st: blankSt(), promo: {} });
+    RANK = { ...r, st: { ...blankSt(), ...r.st }, promo: r.promo || {} };
+  }
+  return { expLost, goldLost, statLost: Math.round(statLostAvg * 10) / 10, demoted, fromTier, toTier: RANK.tier || 0 };
+}
+// Chạy sau applyFreeze() khi mở app: đối chiếu từng ngày từ sau lastChecked tới hôm qua (idempotent, không phạt hồi tố).
+async function applyDiscipline() {
+  const today = dstr(); const cur = await getMeta('discipline', null);
+  if (!cur || !cur.enabledFrom) { await setMeta('discipline', blankDisc()); return null; }
+  const yestMs = sod() - DAY; const yest = dstr(yestMs);
+  const last = cur.lastChecked || cur.enabledFrom;
+  if (last >= yest) return null;
+  const log = await getMeta('log', {}); const qd = await getMeta('questsDone', { date: '', ids: [] });
+  let t = Math.max(parseDay(cur.enabledFrom), parseDay(last) + DAY, yestMs - 29 * DAY);
+  let absentStreak = cur.absentStreak || 0;
+  let missedDays = 0, missedSlots = 0, totalExp = 0, totalGold = 0, totalStat = 0, triggerTest = false;
+  while (t <= yestMs) {
+    const day = dstr(t); const L = log[day] || {};
+    const didStudy = studied(L);
+    const frozen = !!L.frozen && !didStudy;
+    const qDone = (cur.questsByDay?.[day] || 0) > 0 || (qd.date === day && (qd.ids?.length || 0) > 0);
+    if (frozen) { /* Bùa giữ chuỗi: miễn phạt vắng mặt & không bắt làm kiểm tra trí nhớ */ }
+    else if (!didStudy && !qDone) {
+      absentStreak++; missedDays++;
+      const stDrop = DISCIPLINE.absentStat[Math.min(absentStreak - 1, DISCIPLINE.absentStat.length - 1)];
+      totalExp += DISCIPLINE.absentExp; totalGold += DISCIPLINE.absentGold; totalStat += stDrop;
+      triggerTest = true;
+    } else {
+      absentStreak = 0;
+      const sl = cur.slots?.[day];
+      const doneN = Array.isArray(sl) ? sl.filter(Boolean).length : 1;
+      const miss = Math.max(0, 3 - doneN);
+      if (miss > 0) { missedSlots += miss; totalExp += miss * DISCIPLINE.missSlotExp; totalGold += miss * DISCIPLINE.missSlotGold; }
+    }
+    t += DAY;
+  }
+  const pen = (totalExp || totalGold || totalStat) ? await penalize({ exp: totalExp, gold: totalGold, statDrop: totalStat }) : { expLost: 0, goldLost: 0, statLost: 0, demoted: 0, fromTier: RANK.tier || 0, toTier: RANK.tier || 0 };
+  await updateMeta('discipline', (d) => {
+    d.lastChecked = yest; d.absentStreak = absentStreak;
+    if (triggerTest) d.pendingTest = { active: true, day: yest, missedDays: Math.max(missedDays, absentStreak) };
+    if (missedDays || missedSlots) {
+      d.history = [...(d.history || []), { day: today, missedDays, missedSlots, ...pen }].slice(-30);
+    }
+  }, blankDisc());
+  if (missedDays || missedSlots) {
+    const lines = [];
+    if (missedDays) lines.push(`❌ Bỏ học <b>${missedDays} ngày</b> (không học & không làm nhiệm vụ)`);
+    if (missedSlots) lines.push(`⏰ Thiếu <b>${missedSlots} phiên học</b> trong ngày`);
+    const lost = [pen.expLost && `-${pen.expLost} EXP`, pen.goldLost && `-${pen.goldLost} 🪙`, pen.statLost && `-${pen.statLost} chỉ số/kỹ năng`].filter(Boolean).join(' · ');
+    if (lost) lines.push(`📉 Đã trừ: <b>${lost}</b>`);
+    if (pen.demoted > 0) lines.push(`⬇️ <b>Tụt bậc!</b> Bậc ${pen.fromTier} → <b>Bậc ${pen.toTier}</b> (Band ${fb(TIERS[pen.toTier].band)} · ${TIERS[pen.toTier].name})`);
+    if (triggerTest) lines.push(`🚨 Bắt buộc làm <b>Bài kiểm tra trí nhớ</b> (đạt ≥ ${Math.round(DISCIPLINE.testPass * 100)}%, trượt bị phạt nặng thêm).`);
+    celebrate({
+      kind: 'warn', key: 'discipline', confetti: false,
+      title: pen.demoted > 0 ? 'BỊ TỤT BẬC!' : 'CẢNH BÁO KỶ LUẬT',
+      icon: pen.demoted > 0 ? `<div class="lvhero">${heroArt(null, 150, pen.toTier)}</div>${bandBadge(TIERS[pen.toTier].band, 'mini')}` : '<div class="cem">⚠️</div>',
+      head: missedDays ? `Bạn đã nghỉ ${missedDays} ngày` : `Thiếu ${missedSlots} phiên học`,
+      body: `<div class="penlist">${lines.map((l) => `<div>${l}</div>`).join('')}</div>`,
+      btn: triggerTest ? 'Làm bài kiểm tra trí nhớ' : 'Đã hiểu, học ngay',
+      onclose: triggerTest ? () => startTest('retention') : () => render(),
+    });
+  }
+  return { missedDays, missedSlots, pen, triggerTest };
+}
+function slotsCardHTML(disc) {
+  const k = dstr(); const sl = Array.isArray(disc.slots?.[k]) ? disc.slots[k] : [0, 0, 0];
+  const curIdx = slotOf(); const ts = remindTimesOf(); const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+  const doneN = sl.filter(Boolean).length;
+  const cells = DISCIPLINE.slots.map((s, i) => {
+    const [hh, mm] = (ts[i] || s.def).split(':').map(Number);
+    const pastRemind = i === curIdx && nowMin >= hh * 60 + mm;
+    const cls = sl[i] ? 'done' : i < curIdx ? 'miss' : pastRemind ? 'due' : i === curIdx ? 'now' : '';
+    const st = sl[i] ? '✓ Đã học' : i < curIdx ? 'Thiếu' : pastRemind ? 'Đến giờ!' : i === curIdx ? 'Đang mở' : ts[i];
+    return `<div class="slot ${cls}"><span>${s.em}</span><b>${s.name}</b><small>${st}</small></div>`;
+  }).join('');
+  const note = doneN === 3 ? 'Đủ cả 3 phiên hôm nay — không bị phạt!' : `Thiếu mỗi phiên bị trừ ${DISCIPLINE.missSlotExp} EXP & ${DISCIPLINE.missSlotGold} 🪙 vào ngày mai (tự đánh dấu khi bạn học xong).`;
+  return `<div class="slotcard"><div class="row" style="margin-bottom:2px"><b class="grow small">📅 3 phiên học hôm nay</b><span class="tag ${doneN === 3 ? 'green' : 'yellow'}">${doneN}/3 phiên</span></div><div class="slots">${cells}</div><div class="muted small" style="margin-top:6px;font-size:.76rem">${note}</div></div>`;
 }
 
 /* ================= Nhiệm vụ: ngày, thử thách, tuần, thành tích ================= */
@@ -1558,6 +1738,23 @@ async function buildTest(kind, lv) {
     for (const p of take(B.reading, P.pas)) items.push(...passageItems('rea', p));
     for (const p of take(B.listening, P.pas)) items.push(...passageItems('lis', p));
     items.push(...(await ownItems(4)));
+  } else if (kind === 'retention') {
+    const cards = (await all('cards')).filter((c) => c.type !== 'grammar');
+    const seen = cards.filter((c) => c.seen);
+    const makeOwn = (src, n) => cards.length < 4 ? [] : weightedPick(src, n).map((c) => {
+      const opts = shuffle([c, ...shuffle(cards.filter((x) => x.id !== c.id && norm(x.back) !== norm(c.back))).slice(0, 3)]);
+      return { sec: 'own', q: `“${c.front}” nghĩa là gì?`, opts: opts.map((o) => o.back), ans: opts.indexOf(c), explain: c.example || '', card: c, w: 1 };
+    });
+    if (seen.length) items.push(...makeOwn(seen, DISCIPLINE.testCount));
+    if (items.length < DISCIPLINE.testCount && cards.length >= 4) {
+      const used = new Set(items.map((x) => x.card?.id));
+      items.push(...makeOwn(cards.filter((c) => !used.has(c.id)), DISCIPLINE.testCount - items.length));
+    }
+    if (items.length < DISCIPLINE.testCount) {
+      const need = DISCIPLINE.testCount - items.length;
+      const vN = Math.ceil(need / 2); const gN = need - vN;
+      items.push(...pickN(B.vocab, vN).map((x) => mcItem('voc', x)), ...pickN(B.grammar, gN).map((x) => mcItem('gra', x)));
+    }
   } else if (kind === 'band') {
     items.push(...pickN(at(B.vocab, lv), 6).map((x) => mcItem('voc', x)), ...pickN(at(B.grammar, lv), 6).map((x) => mcItem('gra', x)));
     items.push(...passageItems('rea', pickN(at(B.reading, lv), 1)[0]), ...passageItems('lis', pickN(at(B.listening, lv), 1)[0]));
@@ -1581,7 +1778,7 @@ async function startTest(kind, lv = 0) {
   if (kind === 'promo') { await loadRank(); if (!statFull() || promoLocked() || lv !== RANK.tier + 1) return toast('Chưa thi được: cần đủ 100 cả 7 chỉ số, mỗi ngày thi 1 lần'); }
   test = { kind, lv, items, i: 0, picks: [], t0: Date.now() };
   if (kind === 'promo') { const P = PROMO[lv]; const mc = items.filter((x) => x.sec !== 'wri').length; test.end = Date.now() + (mc * P.sec + (P.words ? P.words * 8 : 0)) * 1000; }
-  const name = kind === 'placement' ? 'Kiểm tra đầu vào' : kind === 'promo' ? `Thử thách lên Bậc ${lv}` : kind === 'band' ? `Ải Band ${GATES[lv - 1].band}` : 'Thi thử';
+  const name = kind === 'placement' ? 'Kiểm tra đầu vào' : kind === 'promo' ? `Thử thách lên Bậc ${lv}` : kind === 'band' ? `Ải Band ${GATES[lv - 1].band}` : kind === 'retention' ? 'Kiểm tra trí nhớ' : 'Thi thử';
   state.tab = 'today'; state.sub = 'test'; state.subTitle = name; render(); window.scrollTo(0, 0);
 }
 async function viewTest(el) {
@@ -1653,6 +1850,14 @@ async function finishTest(el) {
       if (t.pass && (r.tier || 0) + 1 === t.lv) { r.tier = t.lv; r.st = blankSt(); r.promo = { passed: { ...(r.promo.passed || {}), [t.lv]: dstr() } }; } else if (!t.pass) r.promo.failDay = dstr();
     }, { tier: 0, st: blankSt(), promo: {} });
     RANK = { ...r, promo: r.promo || {} }; t.reward = t.pass ? { gold: 200 * t.lv, gems: t.lv, chest: 1 } : {};
+  } else if (t.kind === 'retention') {
+    const pass = t.score >= DISCIPLINE.testPass;
+    t.pass = pass; t.need = Math.round(DISCIPLINE.testPass * 100); t.reward = {};
+    if (!pass) t.penalty = await penalize({ exp: DISCIPLINE.testFailExp, gold: DISCIPLINE.testFailGold, statPct: DISCIPLINE.testFailStatPct, minStatDrop: DISCIPLINE.testFailMin });
+    await updateMeta('discipline', (d) => {
+      d.pendingTest = null;
+      d.history = [...(d.history || []), { day: dstr(), type: pass ? 'test_pass' : 'test_fail', score: Math.round(t.score * 100), ...(t.penalty || {}) }].slice(-30);
+    }, blankDisc());
   } else if (t.kind === 'band') {
     const key = 'band' + t.lv; const r = (res[key] ||= {}); const pass = t.score >= 0.7; const firstPass = pass && !r.passed;
     r.best = Math.max(r.best || 0, Math.round(t.score * 100)); r.tries = (r.tries || 0) + 1; if (pass) r.passed = r.passed || dstr();
@@ -1678,6 +1883,8 @@ function showTestResult(el, t) {
     ? `<div style="font-size:2.4rem">🧭</div><div style="font-size:1.25rem;font-weight:700">Ước tính Band ${t.overall}</div><p class="muted small">Đây là ước tính sơ bộ từ ${t.tot} câu, chưa thay thế bài thi thật. Nói và Viết dựa một phần vào phần tự đánh giá.</p>`
     : t.kind === 'promo'
       ? `<div style="font-size:2.4rem">${t.pass ? '👑' : '💪'}</div><div style="font-size:1.25rem;font-weight:700">${t.pass ? `Lên Bậc ${t.lv} · Band ${fb(TIERS[t.lv].band)}!` : 'Chưa đỗ thử thách lần này'}</div><p class="muted small">Đúng ${Math.round(t.score * 100)}% · cần ${t.need}%${t.items.some((x) => x.sec === 'wri') ? ` · Viết ${t.words} từ ${t.wordsOk ? '✓' : `✗ (cần ${PROMO[t.lv].words} từ, không lặp từ quá nhiều)`}` : ''}${t.pass ? '' : ' · thi lại từ ngày mai, chỉ số vẫn giữ'}</p>`
+    : t.kind === 'retention'
+      ? `<div style="font-size:2.4rem">${t.pass ? '🛡️' : '⚠️'}</div><div style="font-size:1.25rem;font-weight:700">${t.pass ? 'Vượt qua kiểm tra trí nhớ!' : 'Chưa nhớ chắc — đã áp phạt nặng'}</div><p class="muted small">Đúng ${Math.round(t.score * 100)}% (${t.raw}/${t.tot}) · cần ${t.need}%${t.pass ? ' · không bị phạt thêm, giữ nhịp 3 phiên/ngày nhé!' : ' · các từ sai đã được đưa về Ôn tập hôm nay.'}</p>${!t.pass && t.penalty ? `<div class="penlist"><div>📉 Đã trừ: <b>${[t.penalty.expLost && `-${t.penalty.expLost} EXP`, t.penalty.goldLost && `-${t.penalty.goldLost} 🪙`, t.penalty.statLost && `-${t.penalty.statLost} chỉ số/kỹ năng`].filter(Boolean).join(' · ') || 'Đã chạm sàn 0'}</b></div>${t.penalty.demoted > 0 ? `<div>⬇️ <b>Tụt bậc:</b> Bậc ${t.penalty.fromTier} → <b>Bậc ${t.penalty.toTier}</b> (Band ${fb(TIERS[t.penalty.toTier].band)})</div>` : ''}</div>` : ''}`
     : t.kind === 'band'
       ? `<div style="font-size:2.4rem">${t.pass ? '🎓' : '💪'}</div><div style="font-size:1.25rem;font-weight:700">${t.pass ? `Vượt ải Band ${GATES[t.lv - 1].band}!` : 'Chưa qua ải lần này'}</div><p class="muted small">Đúng ${Math.round(t.score * 100)}% · cần 70% để qua${t.firstPass ? ' · mở khoá ải tiếp theo' : ''}</p>`
       : `<div style="font-size:2.4rem">📝</div><div style="font-size:1.25rem;font-weight:700">Đúng ${Math.round(t.score * 100)}% · ước tính Band ${bandOf(t.score)}</div><p class="muted small">Ước tính phần Nghe/Đọc/Từ vựng, chưa chấm Nói và Viết.</p>`;
@@ -1744,7 +1951,10 @@ async function viewRoad(el) {
 async function reportText() {
   const h = await hero(); const pl = await getMeta('placement', null); const res = await getMeta('tests', {}); const log = await getMeta('log', {});
   const cards = await all('cards'); const S2 = await settings(); const w = await wallet(); const tot = await getMeta('totals', {});
-  const last7 = Array.from({ length: 7 }, (_, i) => dstr(Date.now() - (6 - i) * DAY)).map((k) => { const x = log[k] || {}; return `- ${k}: ôn ${x.reviews || 0} thẻ, game ${x.games || 0}, ngữ pháp ${x.grammar || 0}, nghe ${x.listening || 0}, đọc ${x.reading || 0}, nói ${x.speak || 0}, viết ${x.words || 0} từ, phát âm ${x.pron || 0}, IPA ${x.ipa || 0}${x.frozen && !studied(x) ? ' (bùa giữ chuỗi)' : ''}`; }).join('\n');
+  const disc = await disciplineState();
+  const slots7 = Array.from({ length: 7 }, (_, i) => dstr(Date.now() - (6 - i) * DAY)).reduce((n, k) => n + (Array.isArray(disc.slots?.[k]) ? disc.slots[k].filter(Boolean).length : 0), 0);
+  const pen7 = (disc.history || []).slice(-5).map((h) => h.type ? `${h.day} test ${h.score}%${h.type === 'test_fail' ? ' (phạt)' : ' (đạt)'}` : `${h.day} nghỉ ${h.missedDays}ng/thiếu ${h.missedSlots} phiên${h.demoted ? ` tụt Bậc ${h.toTier}` : ''}`).join('; ');
+  const last7 = Array.from({ length: 7 }, (_, i) => dstr(Date.now() - (6 - i) * DAY)).map((k) => { const x = log[k] || {}; const sl = Array.isArray(disc.slots?.[k]) ? disc.slots[k].filter(Boolean).length : 0; return `- ${k} (${sl}/3 phiên): ôn ${x.reviews || 0} thẻ, game ${x.games || 0}, ngữ pháp ${x.grammar || 0}, nghe ${x.listening || 0}, đọc ${x.reading || 0}, nói ${x.speak || 0}, viết ${x.words || 0} từ, phát âm ${x.pron || 0}, IPA ${x.ipa || 0}${x.frozen && !studied(x) ? ' (bùa giữ chuỗi)' : ''}`; }).join('\n');
   const weak = cards.filter((c) => c.type !== 'grammar' && (c.hard || (c.lapses || 0) >= 2 || (c.weak || 0) > 0)).sort((a, b) => ((b.lapses || 0) + (b.weak || 0)) - ((a.lapses || 0) + (a.weak || 0))).slice(0, 20).map((c) => `${c.front} (${c.back})`);
   const lessons = [...new Set(cards.map((c) => c.lesson))];
   return `BÁO CÁO HỌC IELTS · ${dstr()}
@@ -1755,6 +1965,7 @@ ${pl ? `Kiểm tra đầu vào (${pl.date}): ước tính Band ${pl.overall}; ${
 Thi thử: ${(res.mock?.list || []).slice(-5).map((m) => `${m.date} ${m.pct}%`).join(', ') || 'chưa có'}
 Kho: ${cards.filter((c) => c.type === 'vocab').length} từ, ${cards.filter((c) => c.type === 'colloc').length} collocation, ${cards.filter((c) => c.type === 'grammar').length} câu ngữ pháp, ${lessons.length} bài (${lessons.slice(-5).join('; ')})
 Đã nhớ chắc: ${cards.filter((c) => c.seen && c.state !== 'learning' && rungOf(c) >= 3).length} thẻ · nhiệm vụ đã xong: ${tot.quests || 0} · boss đã hạ: ${tot.boss || 0}
+Kỷ luật 7 ngày: ${slots7}/21 phiên${disc.pendingTest?.active ? ' · ĐANG NỢ bài kiểm tra trí nhớ' : ''}${pen7 ? ` · gần đây: ${pen7}` : ''}
 7 ngày qua:
 ${last7}
 Từ hay sai: ${weak.join(', ') || 'chưa có'}
@@ -2101,10 +2312,16 @@ async function viewMore(el) {
     <label>Nội dung</label><textarea id="qtext" placeholder="curriculum | chương trình học | The school changed its curriculum.&#10;tuition fee | học phí"></textarea>
     <button class="btn primary block" id="doQuick" style="margin-top:8px">Thêm</button></details>
 
-  <div class="section">⏰ Nhắc học mỗi ngày</div>
-  <label for="rtime" style="margin-top:0">Giờ học</label><input type="time" id="rtime" value="${S.remindTime}">
-  <p class="small" style="margin:14px 0 6px"><b>Cách 1 · chắc chắn nhất:</b> thêm lời nhắc lặp lại hằng ngày vào ứng dụng Lịch.</p>
-  <div class="row"><button class="btn grow" id="ics">📅 Tải lịch nhắc</button><a class="btn grow" id="gcal" target="_blank" rel="noopener">Google Calendar</a></div>
+  <div class="section">⏰ Nhắc học 3 phiên mỗi ngày</div>
+  <p class="small muted" style="margin-top:0">Mỗi ngày cần học đủ 3 phiên (Sáng &lt;12h, Chiều 12–18h, Tối ≥18h). Thiếu 1 phiên bị trừ ${DISCIPLINE.missSlotExp} EXP và ${DISCIPLINE.missSlotGold} 🪙.</p>
+  <div class="rtimes">
+    <div><label for="rt0" style="margin-top:0">🌅 Sáng</label><input type="time" id="rt0" value="${remindTimesOf()[0]}"></div>
+    <div><label for="rt1" style="margin-top:0">☀️ Chiều</label><input type="time" id="rt1" value="${remindTimesOf()[1]}"></div>
+    <div><label for="rt2" style="margin-top:0">🌙 Tối</label><input type="time" id="rt2" value="${remindTimesOf()[2]}"></div>
+  </div>
+  <p class="small" style="margin:14px 0 6px"><b>Cách 1 · chắc chắn nhất:</b> thêm 3 lời nhắc lặp lại hằng ngày vào ứng dụng Lịch.</p>
+  <button class="btn block" id="ics">📅 Tải lịch nhắc 3 phiên/ngày (.ics)</button>
+  <div class="row" style="margin-top:6px"><a class="btn grow small" id="gcal0" target="_blank" rel="noopener">GCal Sáng</a><a class="btn grow small" id="gcal1" target="_blank" rel="noopener">GCal Chiều</a><a class="btn grow small" id="gcal2" target="_blank" rel="noopener">GCal Tối</a></div>
   <p class="small" style="margin:14px 0 6px"><b>Cách 2 · thông báo từ app</b>${notify?.on ? ' <span class="tag green">Đã bật</span>' : ''}</p>
   <div class="row"><button class="btn grow" id="notif">🔔 Bật thông báo</button><button class="btn grow" id="testN">Gửi thử</button></div>
   <details class="toggle" style="margin-top:10px"><summary>Giới hạn của nhắc nhở trên web</summary>
@@ -2152,9 +2369,10 @@ async function viewMore(el) {
     const r = await importLesson(obj); toast(`Đã thêm ${r.cards} thẻ`); $('#qtext').value = '';
   };
   const saveS = async (patch) => { await updateMeta('settings', (x) => ({ ...x, ...patch }), {}); S = await settings(); };
-  const setG = () => { $('#gcal').href = gcalLink($('#rtime').value || '20:00'); }; setG();
-  $('#rtime').onchange = async (e) => { await saveS({ remindTime: e.target.value }); setG(); };
-  $('#ics').onclick = () => download('nhac-hoc-ielts.ics', icsFile($('#rtime').value || '20:00'), 'text/calendar');
+  const curTimes = () => [$('#rt0').value || '08:00', $('#rt1').value || '13:00', $('#rt2').value || '20:00'];
+  const setG = () => { const ts = curTimes(); DISCIPLINE.slots.forEach((sl, i) => { $(`#gcal${i}`).href = gcalLink(ts[i], sl.name); }); }; setG();
+  [0, 1, 2].forEach((i) => { $(`#rt${i}`).onchange = async () => { const ts = curTimes(); await saveS({ remindTimes: ts, remindTime: ts[2] }); setG(); toast('Đã lưu 3 khung giờ nhắc'); }; });
+  $('#ics').onclick = () => download('nhac-hoc-ielts-3-phien.ics', icsFile(curTimes()), 'text/calendar');
   $('#notif').onclick = enableNotifications;
   $('#testN').onclick = testNotification;
   $('#auto').onchange = (e) => saveS({ autoOpen: e.target.checked });
@@ -2215,13 +2433,14 @@ async function boot() {
     await setMeta('seeded', true);
   }
   await updateMeta('bankExtra', (ex) => mergeBank(ex), {}); // gỡ câu trùng do các bản trước nhập lại bài
-  await loadRank(); await applyFreeze(); checkQuests();
+  await loadRank(); await applyFreeze(); await applyDiscipline(); checkQuests();
   if (!(await getMeta('npd40', false))) { await updateMeta('settings', (x) => ({ ...x, newPerDay: Math.max(40, x.newPerDay || 0) }), {}); await setMeta('npd40', true); } // người học chọn 40 thẻ mới/ngày
   autoFeed().then((n) => { if (n && !state.sub && ['today', 'library'].includes(state.tab)) render(); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('SW', e));
   const p = new URLSearchParams(location.search).get('tab');
+  const disc0 = await disciplineState();
   if (p && TITLES[p]) state.tab = p;
-  else if ((await settings()).autoOpen) { // tự mở phần ôn khi có thẻ đến hạn
+  else if (!disc0.pendingTest?.active && (await settings()).autoOpen) { // tự mở phần ôn khi có thẻ đến hạn (trừ khi đang nợ bài kiểm tra trí nhớ)
     const { due } = await queueInfo();
     if (due.length) { state.tab = 'review'; setTimeout(() => toast(`Có ${due.length} thẻ đang chờ, ôn luôn nhé 💪`, 3000), 400); }
   }

@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 1 · Ổn định và kiểm thử (chưa bắt đầu)
-- **Current Task**: 1.1 Kiểm thử khói Playwright
-- **Last Activity**: 2026-12-07 · crystallize từ docs/SPEC.md + docs/PLAN.md
+- **Current Phase**: Phase 6 · Hoàn thành (chờ duyệt đẩy `main`, sau đó tiếp Phase 1)
+- **Current Task**: 1.1 Kiểm thử khói Playwright (kế tiếp sau khi chốt phát hành v1.10.0)
+- **Last Activity**: 2026-12-08 · `/vp-auto --from 6` hoàn thành Phase 6 (FEAT-1, v1.10.0, 6/6 kịch bản 390×844 PASS)
 
 ## Progress Overview
 ```
@@ -12,16 +12,17 @@ Phase 1: Ổn định và kiểm thử          [░░░░░░░░░░]
 Phase 2: Nội dung kiểm tra            [░░░░░░░░░░] 0%
 Phase 3: Nói và Viết có tiêu chí      [░░░░░░░░░░] 0%
 Phase 4: Vòng lặp với Claude          [░░░░░░░░░░] 0%
-Phase 5: Máy chủ tuỳ chọn             [░░░░░░░░░░] 0%
+Phase 5: Máy chủ tuỳ chọn             [██░░░░░░░░] 25%
+Phase 6: Kỷ luật học tập (FEAT-1)     [██████████] 100%
 ─────────────────────────────────────────────────────
-Overall (18 tasks):                      [░░░░░░░░░░] 0%
+Overall (22 tasks):                      [██░░░░░░░░] 23%
 ```
 
 ## Version Info
 
 ### Current Version
 ```
-1.9.0 (service worker ielts-v18, nhánh feat/vocab-bank; main = 1.8.0)
+1.10.0 (service worker ielts-v19, nhánh feat/vocab-bank; main = 1.8.0)
 ```
 
 ### Version History
@@ -31,7 +32,7 @@ Overall (18 tasks):                      [░░░░░░░░░░] 0%
 
 ### Next Version
 ```
-Suggested next version: 1.4 (Phase 1)
+Suggested next version: 1.10.0 (Phase 6 · FEAT-1, sw.js ielts-v19)
 ```
 
 ## Decision Log
@@ -62,10 +63,18 @@ Suggested next version: 1.4 (Phase 1)
 | 2026-12-08 | Kho từ tự động: khung từ CEFR-J 1.5 + Octanove C1/C2 (giấy phép mở, ghi nguồn), Claude soạn nghĩa/ví dụ/collocation; tự thêm 40 thẻ mới mỗi ngày | người học | v1.9.0 |
 | 2026-12-08 | Lộ trình nội dung theo CEFR (A2–C1) quy đổi band, 15 chủ đề, hình minh hoạ bằng emoji để không vướng bản quyền; nhập vào không cộng điểm | người học | v1.8.0 |
 | 2026-12-08 | Thay Band hạng bằng 11 bậc (0 Tân binh → 10 God): 7 chỉ số 0–100 mỗi bậc theo đúng kỹ năng đã làm, đủ 100 thì thi Thử thách thăng bậc có giờ, khó dần; vàng nhân theo bậc | người học | v1.7.0 |
+| 2026-12-08 | FEAT-1 logged by `/vp-request`: Hệ thống kỷ luật học tập — 3 phiên/ngày, nhắc 3 lần, trừ EXP/vàng/chỉ số, tụt bậc và bài kiểm tra trí nhớ bắt buộc (chờ trước khi đẩy `main`) | người học | Backlog |
+
+## Backlog
+
+### Pending Requests
+| ID | Type | Title | Priority | Status |
+|----|------|-------|----------|--------|
+| FEAT-1 | ✨ | Hệ thống kỷ luật học tập (3 phiên/ngày, suy giảm EXP/chỉ số, tụt bậc, test trí nhớ) | high | done (v1.10.0) |
 
 ## Blockers
 - Phase 5: cần người học đồng ý chi phí/tài khoản.
 - Câu hỏi mở chưa xác nhận: Band mục tiêu, Academic/General, giờ/ngày, ngày thi (không chặn Phase 1).
 
 ## Next Action
-**Bắt đầu Phase 1**: chạy `/vp-auto` để làm task 1.1.
+**Chờ người học xác nhận đẩy `feat/vocab-bank` (v1.9.0 + v1.10.0) lên `main` để Vercel triển khai**, sau đó tiếp Phase 1 (`/vp-auto --from 1`).

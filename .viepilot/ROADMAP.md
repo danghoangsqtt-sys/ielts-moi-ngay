@@ -5,8 +5,8 @@
 ### Overview
 - **Version**: 1.3 → 2.0 (mỗi phase là một bản theo `docs/PLAN.md`)
 - **Goal**: Ổn định app đang chạy, mở rộng nội dung kiểm tra, thêm tiêu chí Nói/Viết, khép vòng lặp tuần với Claude; máy chủ chỉ khi người học đồng ý.
-- **Phases**: 5
-- **Status**: Not Started
+- **Phases**: 6
+- **Status**: Planned (Phase 6 ưu tiên trước khi đẩy `main`)
 - **Nguồn**: `docs/PLAN.md`, `docs/SPEC.md`, `docs/brainstorm/session-2026-12-07.md`
 
 > Đã xong trước milestone này (Phase 0): v1.0 → v1.3, xem `docs/PLAN.md` mục "Đã xong".
@@ -110,6 +110,25 @@
 
 ---
 
+### Phase 6: Kỷ luật học tập & Kiểm tra trí nhớ (v1.10.0 · FEAT-1)
+**Goal**: Duy trì kỷ luật học 3 phiên/ngày kèm nhắc học 3 khung giờ, tự động trừ EXP/vàng/7 chỉ số và tụt bậc khi bỏ học lâu, kèm bài kiểm tra trí nhớ bắt buộc khi nghỉ ≥ 1 ngày.
+**Estimated Tasks**: 4 · **Thời lượng**: ~1 ngày
+**Dependencies**: Không (ưu tiên hoàn thành trên nhánh `feat/vocab-bank` trước khi gộp `main`)
+**Phase dir**: `.viepilot/phases/06-ky-luat-hoc-tap/`
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 6.1 | 3 phiên học/ngày & nhắc học 3 khung giờ | Cài đặt 3 giờ nhắc (Sáng/Chiều/Tối); `.ics` 3 sự kiện lặp hằng ngày + 3 link Google Calendar; `Hôm nay` hiện 0/3→3/3 chỉ tự đánh dấu khi học xong | M |
+| 6.2 | Suy giảm EXP/vàng/7 chỉ số & tụt bậc | `applyDiscipline()` chạy sau `applyFreeze()`, idempotent, không phạt hồi tố; thiếu phiên -15 EXP/-20 vàng; bỏ 1 ngày -30 EXP/-5 chỉ số/-60 vàng; bỏ lâu tụt 7 chỉ số và tụt bậc khi trung bình về 0; ngày `frozen` miễn phạt | M |
+| 6.3 | Bài kiểm tra trí nhớ bắt buộc khi bỏ ngày | Bỏ ≥ 1 ngày (0 học, 0 quest, không `frozen`) bật `pendingTest`; đề 10 câu ưu tiên từ thẻ `seen`; đạt ≥ 70% gỡ khóa; trượt < 70% phạt -15% chỉ số, -50 vàng, -40 EXP & `markWeak` từ sai | M |
+| 6.4 | Báo cáo Claude, tài liệu, nâng phiên bản & kiểm thử 390×844 | Cập nhật `reportText()`, `APP_VERSION = '1.10.0'`, `sw.js` `ielts-v19`, `SPEC.md`/`RANK.md`/`PLAN.md`; kiểm thử Chromium 390×844 đạt 0 lỗi console, 0 tràn ngang | S |
+
+**Verification**:
+- [ ] Kịch bản đủ 3 phiên, thiếu phiên, bỏ 1 ngày + test trí nhớ (đạt/trượt), bỏ lâu tụt bậc, và ngày `frozen` đều chạy đúng trên 390×844
+- [ ] 0 lỗi console, 0 giá trị âm, idempotent khi tải lại trang
+
+---
+
 ## Dependencies giữa các phase
 
 - Phase 2, 3 cần Phase 1 (kiểm thử khói, migrate, module đã tách).
@@ -125,6 +144,7 @@
 | 3. Nói và Viết có tiêu chí | Not Started | 3 | 0 | 0% |
 | 4. Vòng lặp với Claude | Not Started | 2 | 0 | 0% |
 | 5. Máy chủ tuỳ chọn | Blocked (cần đồng ý) | 4 | 1 | 25% (5.4 xong ở v1.3.1) |
+| 6. Kỷ luật học tập (FEAT-1) | Done (v1.10.0, trên feat/vocab-bank) | 4 | 4 | 100% |
 
 ---
 
