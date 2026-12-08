@@ -18,6 +18,7 @@ import { autoFeed as feedVocab, feedInfo as vocabFeedInfo } from './js/vocab-fee
 import { viewCourse as gcCourse, viewLesson as gcLesson, courseSummary as gcSummary } from './js/grammar.js';
 import { viewPath, pathFeed, pathNext, pathSummary, curIndex, curTopic, addTopic } from './js/path.js';
 import { readingPack, readingNext, withProgress, Q_TYPE } from './js/reading.js';
+import { viewBuild, resetBuild } from './js/write-build.js';
 
 let S = { ...DEFAULTS };
 const curRule = () => discRule(S.disciplineMode);
@@ -2064,10 +2065,24 @@ function calcRubric(checks) {
   return out;
 }
 let wr = null;
+const WR_TABS = [['build', '🧱 Từng bước'], ['task1', 'Task 1 (≥150 từ)'], ['task2', 'Task 2 (≥250 từ)'], ['journal', 'Nhật ký']];
 async function viewWrite(el) {
+  const tabKey = state.wrTab || 'build';
+  if (tabKey === 'build') { // Viết từng bước: dựng bài theo đoạn (js/write-build.js)
+    el.innerHTML = `<div class="chips" style="margin-top:-4px">${WR_TABS.map(([k, lb]) => `<button class="chip ${tabKey === k ? 'on' : ''}" data-wt="${k}">${lb}</button>`).join('')}</div><div id="wbx"></div>`;
+    el.querySelectorAll('[data-wt]').forEach((b) => b.onclick = () => { state.wrTab = b.dataset.wt; wr = null; resetBuild(); viewWrite(el); });
+    return viewBuild($('#wbx'), {
+      submit: async (it, text) => {
+        const k = wordsOf(text).length;
+        await updateMeta('writings', (w) => [...(w || []), { id: 'w_' + Date.now(), at: Date.now(), date: dstr(), task: it.task, title: it.title || '', prompt: it.prompt, text, words: k, build: it.id }].slice(-50), []);
+        await bump('words', k);
+        await award('wri', Math.min(45, Math.round(k / 4)), `Nộp ${it.task} từng bước (${k} từ)`);
+      },
+      copy: async (it, text) => { try { await navigator.clipboard.writeText(`Chấm và sửa giúp tôi bài viết IELTS (${it.task}) theo 4 tiêu chí TR, CC, LR, GRA.\nĐề: ${it.prompt}\nBài của tôi (${wordsOf(text).length} từ):\n${text}`); toast('Đã sao chép'); } catch { toast('Không sao chép được'); } },
+    });
+  }
   const bank = await loadWriteBank();
   const cards = (await all('cards')).filter((c) => c.type !== 'grammar');
-  const tabKey = state.wrTab || 'task1';
   const list = bank[tabKey]?.length ? bank[tabKey] : bank.task2;
   if (!wr || wr.tabKey !== tabKey) {
     const item = list[Math.floor(Math.random() * list.length)];
@@ -2078,7 +2093,7 @@ async function viewWrite(el) {
   const used = wr.words.filter((c) => findTerm(wr.text, c.front));
   const rub = calcRubric(wr.checks);
   const past = ((await getMeta('writings', [])) || []).slice(-6).reverse();
-  const tabs = [['task1', 'Task 1 (≥150 từ)'], ['task2', 'Task 2 (≥250 từ)'], ['journal', 'Nhật ký']].map(([k, lb]) => `<button class="chip ${tabKey === k ? 'on' : ''}" data-wt="${k}">${lb}</button>`).join('');
+  const tabs = WR_TABS.map(([k, lb]) => `<button class="chip ${tabKey === k ? 'on' : ''}" data-wt="${k}">${lb}</button>`).join('');
   el.innerHTML = `<div class="chips" style="margin-top:-4px">${tabs}</div>
   <div class="card"><div class="row small muted"><span class="tag ${it.task === 'Task 2' ? 'purple' : it.task === 'Task 1' ? 'blue' : 'green'}">${esc(it.task)}${it.type ? ' · ' + esc(it.type) : ''}</span><span class="grow"></span><button class="icon-btn" id="newq" title="Đề khác">↻</button></div>
     <div style="font-weight:600;margin:6px 0">${esc(it.prompt)}</div>
@@ -2101,7 +2116,7 @@ async function viewWrite(el) {
       : `<button class="btn primary block" id="save" ${n < minW ? 'disabled' : ''}>${n < minW ? `Cần thêm ${minW - n} từ nữa để nộp` : `Nộp bài (${n} từ)`}</button>`}
   ${past.length ? `<details class="toggle" style="margin-top:12px"><summary>📚 Bài đã viết (${past.length})</summary><div class="list" style="margin-top:6px">${past.map((p) => `<details class="item"><summary class="row small"><span class="tag">${esc(p.task || 'Viết')}</span><span class="grow">${esc(p.date || dstr(p.at))} · ${p.words} từ${p.rubric ? ` · ~${fb(p.rubric.overall)}` : ''}</span></summary><div class="muted small" style="margin:6px 0">${esc(p.prompt)}</div><div class="small" style="white-space:pre-wrap;font-family:var(--serif)">${esc(p.text)}</div></details>`).join('')}</div></details>` : ''}`;
 
-  el.querySelectorAll('[data-wt]').forEach((b) => b.onclick = () => { state.wrTab = b.dataset.wt; wr = null; viewWrite(el); });
+  el.querySelectorAll('[data-wt]').forEach((b) => b.onclick = () => { state.wrTab = b.dataset.wt; wr = null; resetBuild(); viewWrite(el); });
   const newQ = async () => { wr = null; await setMeta('draft_' + tabKey, ''); viewWrite(el); };
   $('#newq').onclick = newQ; $('#newq2') && ($('#newq2').onclick = newQ);
   const refreshRub = () => {

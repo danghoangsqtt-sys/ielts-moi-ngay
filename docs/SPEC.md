@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.32.0 (service worker `ielts-v44`, gói hình `ielts-assets-v2`)
+Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.33.0 (service worker `ielts-v45`, gói hình `ielts-assets-v2`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -160,6 +160,12 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Hiện sẵn ở Luyện tập › Đọc theo trình độ, không cần nhập; bài đã làm có dấu ✓. Bài tự nhập vẫn ở mục "Bài của bạn". "Bước tiếp theo" gợi ý bài chưa làm đầu tiên theo thứ tự A2 → B2; nhiệm vụ "Đọc 1 bài" luôn mở được.
 - Bài chỉ được ghi vào kho `texts` (cùng `id`, ví dụ `rd-a2-01`) khi nộp bài, để giữ điểm tốt nhất và ngày nhận thưởng; nội dung luôn lấy từ gói. Thưởng như bài đọc cũ: có ít nhất 1 câu đúng, mỗi bài một lần mỗi ngày.
 
+### 4.18 Viết từng bước (v1.33)
+- Mục Luyện tập › Viết mở sẵn tab **🧱 Từng bước** (`js/write-build.js`, đề ở `data/writing/build.json`): 6 đề Task 1 (3 biểu đồ cột, 3 biểu đồ đường) và 8 đề Task 2 chia 4 dạng: Opinion, Discussion, Advantages/Disadvantages, Problem/Solution (mỗi dạng 2 đề, có mô tả cấu trúc 4 đoạn). Các tab viết tự do Task 1, Task 2, Nhật ký giữ nguyên.
+- Mỗi đề đi qua 4 bước (Task 1: Mở bài, Tổng quan, Thân bài 1, Thân bài 2; Task 2: Mở bài, Thân bài 1, Thân bài 2, Kết bài) rồi bước Nộp bài. Mỗi bước có mục tiêu, ý gợi ý riêng cho đề, khung câu và cụm từ hay (chạm để chèn vào ô viết), số từ tối thiểu của bước.
+- **Đoạn mẫu khoá** tới khi người học tự viết đủ số từ của bước; không nhảy tới bước sau khi bước trước chưa đủ. Bước Nộp bài ghép 4 đoạn để sửa lại; chỉ nộp được khi đủ 150 từ (Task 1) / 250 từ (Task 2). Sau khi nộp mới hiện bài mẫu đầy đủ (mọi bài mẫu đạt tối thiểu số từ của IELTS) và nút sao chép gửi Claude.
+- Nháp lưu ở meta `wbuild` (`{ id: { step, parts[] } }`), xoá khi nộp. Bài nộp vào `writings` với trường `build` (id đề), tính số từ vào nhật ký và cộng EXP Viết như viết tự do: `min(45, số từ / 4)`.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |
@@ -167,7 +173,8 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 | `settings` | newPerDay, remindTime, remindTimes[3], disciplineMode, rate, accent, autoOpen, target |
 | `schemaVersion` | số phiên bản cấu trúc dữ liệu hiện tại (`5`), quản lý bởi `js/migrate.js` |
 | `seenCorrect` | bản đồ `id câu/bài → YYYY-MM-DD` đã làm đúng, tránh lặp trong 14 ngày |
-| `writings`, `speakings` | danh sách bài viết (kèm bảng tự chấm 4 tiêu chí) và bản ghi luyện nói cục bộ |
+| `writings`, `speakings` | danh sách bài viết (kèm bảng tự chấm 4 tiêu chí; bài Viết từng bước có `build`) và bản ghi luyện nói cục bộ |
+| `wbuild` | nháp Viết từng bước theo đề: `{ id: { step, parts[] } }`, xoá khi nộp |
 | `weekPlan`, `reports` | kế hoạch tuần từ Claude (`week`, `weekEnd`, `focus[]`, `quests[]`) và lịch sử báo cáo tuần (tối đa 26 tuần) |
 | `rpg` | tiến độ phiêu lưu, đọc/ghi qua `js/rpg-store.js` (giữ nguyên các trường cũ của Thế giới 2D: `zone`, `heroCls`, `orbs`, `pets`, `seen`, `activePet`, `npcQuests`, `chests`, `defeated`) |
 | `log` | theo ngày: reviews, games, grammar, linked, listening, reading, pron, ipa, speak, words, tfbest, boss, bossPerfect, mock, allq, frozen |

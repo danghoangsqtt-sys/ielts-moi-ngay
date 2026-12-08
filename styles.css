@@ -518,3 +518,13 @@ mark.w{background:var(--yellow-bg);color:inherit;border-radius:3px;padding:0 2px
 .minirow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
 .minirow .curbanner.mini{margin:0;height:100%}
 .pathprog{margin:4px 2px 10px}.pathprog .t-bar{--tc:var(--blue)}
+/* Viết từng bước (v1.33) */
+.wbdots{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px;scrollbar-width:none}
+.wbdot{flex:0 0 auto;border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:4px 10px;font-size:.78rem;color:var(--muted);white-space:nowrap}
+.wbdot.ok{color:var(--green,#448361);border-color:rgba(68,131,97,.35)}
+.wbdot.on{background:var(--text);color:#fff;border-color:var(--text)}
+.wbframe{display:block;width:100%;text-align:left;font-family:var(--serif);font-size:.95rem;line-height:1.5;background:var(--blue-bg);color:var(--blue-tx);border:1px dashed rgba(35,131,226,.35);border-radius:6px;padding:8px 10px;cursor:pointer}
+.phrs{display:flex;flex-wrap:wrap;gap:6px}
+.ph{border:1px solid var(--line-2);background:#fff;border-radius:6px;padding:4px 9px;font-size:.85rem;color:var(--text);cursor:pointer}
+.wbmodel{margin-top:10px;padding:10px 12px;border-left:3px solid var(--green,#448361);background:rgba(68,131,97,.06);font-family:var(--serif);font-size:.95rem;line-height:1.6;border-radius:0 6px 6px 0}
+.wbmodel p{margin:0 0 8px}

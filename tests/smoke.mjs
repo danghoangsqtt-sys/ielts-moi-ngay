@@ -270,6 +270,9 @@ try {
   // Mở mục Viết trong Luyện tập
   await cdp.eval(`([...document.querySelectorAll('.chip')].find(b => b.textContent.includes('Viết')))?.click()`);
   await sleep(700);
+  // Mặc định là Viết từng bước (v1.33): chuyển sang viết tự do Task 1
+  await cdp.eval(`document.querySelector('[data-wt="task1"]')?.click()`);
+  await sleep(500);
   await checkNoOverflow('Luyện viết Task 1');
   const wrCheck1 = await cdp.eval(`({
     hasSvg: !!document.querySelector('.chartbox svg'),

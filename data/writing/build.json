@@ -1,0 +1,506 @@
+{
+ "task1": [
+  {
+   "id": "wb1-coffee",
+   "em": "☕",
+   "title": "Cà phê theo nhóm tuổi",
+   "prompt": "The bar chart shows the average number of cups of coffee drunk per week by four age groups in one city in 2015 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "chart": {
+    "kind": "bar",
+    "title": "Cups of coffee per week",
+    "unit": "",
+    "labels": [
+     "18–24",
+     "25–34",
+     "35–49",
+     "50+"
+    ],
+    "series": [
+     {
+      "name": "2015",
+      "color": "#4f8fd9",
+      "values": [
+       6,
+       9,
+       11,
+       8
+      ]
+     },
+     {
+      "name": "2025",
+      "color": "#d9730d",
+      "values": [
+       10,
+       12,
+       10,
+       7
+      ]
+     }
+    ]
+   },
+   "ideas": [
+    "Biểu đồ cột · số cốc cà phê mỗi tuần · 4 nhóm tuổi · một thành phố · 2015 và 2025.",
+    "Nhóm trẻ (18–34) uống nhiều hơn; nhóm lớn tuổi (35 trở lên) giảm nhẹ. Năm 2025 nhóm 25–34 cao nhất.",
+    "Hai nhóm trẻ: 18–24 tăng từ 6 lên 10 (gần gấp đôi); 25–34 tăng từ 9 lên 12.",
+    "Hai nhóm lớn: 35–49 giảm nhẹ 11 → 10 (năm 2015 cao nhất); 50+ giảm 8 → 7."
+   ],
+   "model": [
+    "The bar chart compares how many cups of coffee people in four age groups drank per week in one city in 2015 and 2025.",
+    "Overall, coffee consumption rose among younger adults but fell slightly among older people. By 2025, the 25–34 age group had become the biggest coffee drinkers.",
+    "Looking at the younger groups, the most dramatic change was among 18 to 24-year-olds, whose weekly consumption increased from 6 cups to 10, almost doubling. People aged 25 to 34 also drank more, with the figure rising from 9 to 12 cups, the highest number in 2025.",
+    "In contrast, the two older groups drank slightly less coffee over the period. People aged 35 to 49, who were the heaviest drinkers in 2015 at 11 cups, consumed 10 cups a week in 2025. Similarly, the figure for those aged 50 and over dropped from 8 to 7 cups, the lowest of all groups in the second year."
+   ]
+  },
+  {
+   "id": "wb1-internet",
+   "em": "🌐",
+   "title": "Hộ gia đình có internet",
+   "prompt": "The line graph shows the percentage of households with internet access in three countries between 2000 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "chart": {
+    "kind": "line",
+    "title": "Households with internet access (%)",
+    "unit": "%",
+    "labels": [
+     "2000",
+     "2005",
+     "2010",
+     "2015",
+     "2020"
+    ],
+    "series": [
+     {
+      "name": "Country A",
+      "color": "#4f8fd9",
+      "values": [
+       40,
+       62,
+       78,
+       88,
+       94
+      ]
+     },
+     {
+      "name": "Country B",
+      "color": "#d9730d",
+      "values": [
+       15,
+       25,
+       45,
+       70,
+       86
+      ]
+     },
+     {
+      "name": "Country C",
+      "color": "#448361",
+      "values": [
+       5,
+       8,
+       15,
+       32,
+       60
+      ]
+     }
+    ]
+   },
+   "ideas": [
+    "Biểu đồ đường · tỉ lệ % hộ có internet · 3 quốc gia · 2000–2020.",
+    "Cả ba nước đều tăng; A luôn cao nhất; C thấp nhất nhưng tăng nhanh nhất ở cuối giai đoạn.",
+    "Nước A: 40% → 94%, tăng đều. Nước B: 15% → 86%, tăng mạnh sau 2010 (45% → 70%).",
+    "Nước C: rất thấp tới 2010 (5% → 15%), sau đó tăng vọt lên 60% năm 2020, gần gấp đôi từ 2015."
+   ],
+   "model": [
+    "The line graph illustrates the proportion of households that had access to the internet in three countries from 2000 to 2020.",
+    "Overall, internet access grew significantly in all three countries. Country A had the highest figures throughout the period, while Country C started from a very low level but saw the fastest growth in the final years.",
+    "In 2000, 40% of households in Country A were online, and this figure rose steadily to reach 94% by 2020. Country B began at only 15%, but its figure increased sharply after 2010, climbing from 45% to 70% in five years and finishing at 86%.",
+    "Country C, by contrast, showed little change in the first decade, with access rising from just 5% to 15%. After 2010, however, the percentage grew rapidly, doubling from 32% in 2015 to 60% in 2020, although it remained well below the other two countries. This meant that the gap between Country C and the others narrowed considerably by the end of the period."
+   ]
+  },
+  {
+   "id": "wb1-recycling",
+   "em": "♻️",
+   "title": "Tỉ lệ tái chế vật liệu",
+   "prompt": "The bar chart shows the recycling rates of four types of material in one country in 2012 and 2022. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "chart": {
+    "kind": "bar",
+    "title": "Recycling rates (%)",
+    "unit": "%",
+    "labels": [
+     "Paper",
+     "Glass",
+     "Metal",
+     "Plastic"
+    ],
+    "series": [
+     {
+      "name": "2012",
+      "color": "#4f8fd9",
+      "values": [
+       55,
+       40,
+       30,
+       10
+      ]
+     },
+     {
+      "name": "2022",
+      "color": "#448361",
+      "values": [
+       68,
+       62,
+       45,
+       18
+      ]
+     }
+    ]
+   },
+   "ideas": [
+    "Biểu đồ cột · tỉ lệ tái chế (%) · 4 loại vật liệu · một quốc gia · 2012 và 2022.",
+    "Tất cả đều tăng. Giấy luôn được tái chế nhiều nhất, nhựa ít nhất. Thuỷ tinh tăng mạnh nhất.",
+    "Giấy 55% → 68%. Thuỷ tinh 40% → 62% (tăng 22 điểm %, mạnh nhất).",
+    "Kim loại 30% → 45%. Nhựa 10% → 18%, vẫn thấp nhất, chưa tới 1/5."
+   ],
+   "model": [
+    "The bar chart compares the percentage of paper, glass, metal and plastic that was recycled in one country in 2012 and 2022.",
+    "Overall, the recycling rates of all four materials increased over the ten-year period. Paper was the most recycled material in both years, whereas plastic had by far the lowest rate.",
+    "In 2012, more than half of all paper (55%) was recycled, and this figure rose to 68% in 2022. Glass recycling saw the most significant improvement, jumping by 22 percentage points from 40% to 62%, so that it almost caught up with paper. Paper therefore stayed at the top, but the gap between paper and glass shrank to only six points.",
+    "The rate for metal also went up considerably, from 30% to 45%. Plastic, however, remained the least recycled material. Although its rate nearly doubled from 10% to 18%, less than one fifth of plastic was recycled in 2022, far below the figures for the other materials."
+   ]
+  },
+  {
+   "id": "wb1-tourists",
+   "em": "✈️",
+   "title": "Khách quốc tế tới ba thành phố",
+   "prompt": "The line graph shows the number of international visitors (in millions) to three cities between 2014 and 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "chart": {
+    "kind": "line",
+    "title": "International visitors (millions)",
+    "unit": "",
+    "labels": [
+     "2014",
+     "2016",
+     "2018",
+     "2020",
+     "2022",
+     "2024"
+    ],
+    "series": [
+     {
+      "name": "City X",
+      "color": "#4f8fd9",
+      "values": [
+       12,
+       14,
+       16,
+       4,
+       10,
+       17
+      ]
+     },
+     {
+      "name": "City Y",
+      "color": "#d9730d",
+      "values": [
+       8,
+       9,
+       11,
+       3,
+       9,
+       14
+      ]
+     },
+     {
+      "name": "City Z",
+      "color": "#448361",
+      "values": [
+       3,
+       4,
+       6,
+       1,
+       5,
+       9
+      ]
+     }
+    ]
+   },
+   "ideas": [
+    "Biểu đồ đường · số khách quốc tế (triệu) · 3 thành phố · 2014–2024.",
+    "Cả ba tăng tới 2018, giảm mạnh năm 2020, rồi hồi phục và vượt mức cũ năm 2024. X luôn đông nhất.",
+    "Giai đoạn 2014–2018: X 12 → 16; Y 8 → 11; Z 3 → 6. Năm 2020 cả ba rơi xuống còn 4, 3 và 1 triệu.",
+    "Hồi phục 2022–2024: X lên 17; Y lên 14; Z lên 9 (gấp ba năm 2014)."
+   ],
+   "model": [
+    "The line graph shows how many international tourists, in millions, visited three cities over the ten years from 2014 to 2024.",
+    "Overall, all three cities followed a similar pattern: visitor numbers grew until 2018, fell dramatically in 2020 and then recovered to reach their highest levels in 2024. City X attracted the most visitors throughout the period.",
+    "Between 2014 and 2018, the number of visitors to City X rose steadily from 12 to 16 million, while City Y saw an increase from 8 to 11 million. City Z was much less popular, although its figure doubled from 3 to 6 million. In 2020, however, tourism collapsed in all three cities, with numbers falling to 4, 3 and just 1 million respectively.",
+    "After this sharp drop, the figures recovered quickly. By 2024, City X had 17 million visitors, slightly more than before 2020, and City Y reached 14 million. The most impressive growth was seen in City Z, which welcomed 9 million tourists, three times as many as in 2014."
+   ]
+  },
+  {
+   "id": "wb1-leisure",
+   "em": "🎮",
+   "title": "Thời gian giải trí của nam và nữ",
+   "prompt": "The bar chart shows the average number of hours per week that men and women in one country spent on four leisure activities. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "chart": {
+    "kind": "bar",
+    "title": "Hours per week on leisure activities",
+    "unit": "",
+    "labels": [
+     "TV",
+     "Sport",
+     "Reading",
+     "Gaming"
+    ],
+    "series": [
+     {
+      "name": "Men",
+      "color": "#4f8fd9",
+      "values": [
+       10,
+       6,
+       2,
+       7
+      ]
+     },
+     {
+      "name": "Women",
+      "color": "#c14c8a",
+      "values": [
+       11,
+       3,
+       5,
+       2
+      ]
+     }
+    ]
+   },
+   "ideas": [
+    "Biểu đồ cột · số giờ mỗi tuần · 4 hoạt động giải trí · nam và nữ · một quốc gia.",
+    "Xem TV là hoạt động phổ biến nhất ở cả hai giới. Nam chơi thể thao và game nhiều hơn; nữ đọc sách nhiều hơn.",
+    "TV: nam 10 giờ, nữ 11 giờ (gần bằng nhau). Thể thao: nam 6, nữ 3 (gấp đôi).",
+    "Đọc sách: nữ 5, nam 2. Chơi game: nam 7, nữ chỉ 2 (chênh lệch lớn nhất)."
+   ],
+   "model": [
+    "The bar chart compares the average amount of time that men and women in one country spent each week on watching television, doing sport, reading and playing video games.",
+    "Overall, watching television was the most popular leisure activity for both sexes. Men spent more time on sport and gaming, whereas women spent more time reading.",
+    "Both men and women watched television for around 10 hours a week, with women spending slightly longer at 11 hours compared with 10 hours for men. When it came to sport, however, men spent twice as much time as women, at 6 hours compared with only 3.",
+    "The pattern was reversed for reading: women read for 5 hours per week, more than double the figure for men, which was just 2 hours. The largest gap between the sexes was in gaming. Men played video games for 7 hours a week on average, while women spent only 2 hours on this activity."
+   ]
+  },
+  {
+   "id": "wb1-water",
+   "em": "💧",
+   "title": "Lượng nước dùng theo ngành",
+   "prompt": "The line graph shows water use in one country by three sectors between 1990 and 2020, measured in billion cubic metres. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "chart": {
+    "kind": "line",
+    "title": "Water use (billion m³)",
+    "unit": "",
+    "labels": [
+     "1990",
+     "2000",
+     "2010",
+     "2020"
+    ],
+    "series": [
+     {
+      "name": "Agriculture",
+      "color": "#448361",
+      "values": [
+       60,
+       70,
+       72,
+       65
+      ]
+     },
+     {
+      "name": "Industry",
+      "color": "#4f8fd9",
+      "values": [
+       15,
+       25,
+       35,
+       38
+      ]
+     },
+     {
+      "name": "Homes",
+      "color": "#d9730d",
+      "values": [
+       10,
+       14,
+       20,
+       26
+      ]
+     }
+    ]
+   },
+   "ideas": [
+    "Biểu đồ đường · lượng nước (tỉ m³) · 3 ngành: nông nghiệp, công nghiệp, hộ gia đình · 1990–2020.",
+    "Nông nghiệp luôn dùng nhiều nhất nhưng giảm sau 2010; công nghiệp và hộ gia đình tăng đều suốt giai đoạn.",
+    "Nông nghiệp: 60 → 72 (2010) rồi giảm còn 65 năm 2020.",
+    "Công nghiệp: 15 → 38 (hơn gấp đôi). Hộ gia đình: 10 → 26 (tăng 2,6 lần), vẫn thấp nhất."
+   ],
+   "model": [
+    "The line graph illustrates how much water was used by agriculture, industry and homes in one country between 1990 and 2020.",
+    "Overall, agriculture consumed by far the most water throughout the period, although its use declined in the final decade. In contrast, water use by both industry and households increased steadily.",
+    "Agriculture used 60 billion cubic metres of water in 1990. This figure then rose to a peak of 72 billion in 2010, before falling to 65 billion by 2020. Despite this decrease, farming still accounted for considerably more water than the other two sectors combined.",
+    "Industrial water use grew rapidly, more than doubling from 15 billion cubic metres in 1990 to 38 billion in 2020, although the increase slowed after 2010. Household consumption was the lowest of the three sectors in every year, but it also rose continuously, from 10 billion to 26 billion cubic metres over the thirty years."
+   ]
+  }
+ ],
+ "task2": [
+  {
+   "id": "wb2-uniform",
+   "em": "👔",
+   "type": "opinion",
+   "title": "Đồng phục học sinh",
+   "prompt": "Some people think that all students should wear a school uniform. To what extent do you agree or disagree?",
+   "ideas": [
+    "Viết lại đề: đồng phục bắt buộc cho mọi học sinh. Nêu rõ: đồng ý phần lớn, vì (1) giảm áp lực về quần áo và khoảng cách giàu nghèo, (2) tạo kỷ luật và tinh thần trường.",
+    "Lý do 1: học sinh không so bì quần áo đắt tiền; gia đình nghèo đỡ áp lực; ví dụ: học sinh bị trêu vì đồ cũ.",
+    "Lý do 2: đồng phục giúp chuẩn bị nhanh mỗi sáng, tạo cảm giác thuộc về trường, dễ nhận biết khi đi dã ngoại. Có thể nhắc ý phản đối (hạn chế cá tính) và đáp lại.",
+    "Kết bài: nhắc lại quan điểm và hai lý do bằng từ khác, không thêm ý mới."
+   ],
+   "model": [
+    "In many countries, students are required to wear a school uniform, while in others they can choose their own clothes. I largely agree that uniforms should be compulsory, because they reduce pressure related to appearance and help to create a sense of discipline and belonging.",
+    "The main reason I support school uniforms is that they reduce the differences between rich and poor students. When everyone wears the same clothes, children are less likely to judge each other by expensive brands or fashionable items. This takes financial pressure off families who cannot afford the latest trends. For example, a student from a low-income family is less likely to be teased for wearing old or cheap clothes if all of his classmates are dressed in the same way. Uniforms can therefore make school a fairer and more comfortable place for everyone.",
+    "Another advantage is that uniforms encourage discipline and pride in the school. Wearing a uniform reminds students that school is a place for learning, which may improve their behaviour in class. It also saves time in the morning, as students do not need to decide what to wear. Some people argue that uniforms limit young people's freedom to express themselves. However, students can still show their personality through their hobbies, opinions and achievements, which matter far more than clothing.",
+    "In conclusion, I believe the benefits of school uniforms clearly outweigh their limitations. They promote equality among students and create a positive learning environment, so they should be worn in all schools. Schools should, however, keep uniforms simple and affordable for all families."
+   ]
+  },
+  {
+   "id": "wb2-cars",
+   "em": "🚗",
+   "type": "opinion",
+   "title": "Cấm ô tô ở trung tâm thành phố",
+   "prompt": "Private cars should be banned from city centres. To what extent do you agree or disagree?",
+   "ideas": [
+    "Viết lại đề: cấm xe cá nhân vào trung tâm. Lập trường: đồng ý một phần: nên hạn chế mạnh nhưng không cấm hoàn toàn.",
+    "Ủng hộ hạn chế: giảm ùn tắc, ô nhiễm không khí, tiếng ồn; phố đi bộ an toàn hơn, cửa hàng đông khách hơn. Ví dụ một thành phố đã làm phố không xe.",
+    "Không nên cấm hoàn toàn: người già, người khuyết tật, xe giao hàng, xe cấp cứu cần vào; giao thông công cộng ở nhiều nơi chưa đủ tốt. Giải pháp: phí vào trung tâm, ngoại lệ.",
+    "Kết bài: hạn chế mạnh kèm ngoại lệ là cách cân bằng."
+   ],
+   "model": [
+    "Traffic in city centres has become a major problem in many parts of the world, and some people believe that private cars should no longer be allowed in these areas. I partly agree with this view: cars should be strongly restricted in city centres, but a complete ban would cause serious difficulties.",
+    "There are clear benefits to keeping private cars out of city centres. Fewer vehicles would mean less traffic congestion, cleaner air and lower noise levels, making the centre a more pleasant place to live and work. Streets that are free of cars are also safer for pedestrians and cyclists. For instance, several European cities that have closed central streets to traffic have reported more visitors to local shops and cafés, as people enjoy walking in a calm environment. Air quality would also improve, which would benefit the health of everyone who lives or works in the area.",
+    "However, a total ban would be unfair to some groups. Elderly and disabled people often depend on cars because they cannot walk long distances or use crowded buses. Businesses also need delivery vehicles, and emergency services must be able to reach every street. Moreover, in many cities public transport is not yet reliable enough to replace private cars. A better solution would be to charge drivers a fee to enter the centre, while allowing exceptions for those who genuinely need a vehicle.",
+    "In conclusion, although reducing the number of cars in city centres would bring many benefits, I believe strict limits with sensible exceptions would be more practical than a complete ban."
+   ]
+  },
+  {
+   "id": "wb2-online",
+   "em": "💻",
+   "type": "discussion",
+   "title": "Học trực tuyến hay học ở lớp",
+   "prompt": "Some people believe that online learning is as effective as studying in a classroom, while others think face-to-face teaching is better. Discuss both views and give your own opinion.",
+   "ideas": [
+    "Viết lại đề, giới thiệu hai quan điểm, và nói bài sẽ bàn cả hai rồi nêu ý kiến (học trên lớp tốt hơn cho phần lớn người học, online là bổ trợ).",
+    "Quan điểm 1 (online hiệu quả): linh hoạt thời gian và nơi học, xem lại bài giảng nhiều lần, chi phí thấp; ví dụ người đi làm học thêm buổi tối.",
+    "Quan điểm 2 (học trên lớp tốt hơn) + ý kiến của bạn: giáo viên thấy ngay học sinh không hiểu, có bạn bè giữ động lực, rèn kỹ năng giao tiếp; nhiều người bỏ dở khoá online.",
+    "Kết bài: tóm tắt hai phía và khẳng định ý kiến."
+   ],
+   "model": [
+    "With the rapid growth of the internet, more and more courses are now offered online. While some people argue that online learning is just as effective as traditional lessons, others believe that face-to-face teaching remains superior. This essay will discuss both views before explaining why I believe classroom learning is better for most students.",
+    "On the one hand, online learning offers a high degree of flexibility. Learners can study at any time and in any place, which is especially useful for adults who have full-time jobs or family responsibilities. Recorded lectures can also be watched several times, allowing students to review difficult points at their own pace. In addition, online courses are often cheaper, as there are no travel costs. For example, an office worker can take an evening course from a foreign university without leaving home.",
+    "On the other hand, classroom teaching has important advantages that are difficult to replace. In a classroom, teachers can immediately notice when a student is confused and explain the point again in a different way. Studying alongside classmates also helps learners stay motivated, and group discussions develop communication skills. In my opinion, these factors are crucial, which is why many people who start online courses never complete them. Teachers and students can also build personal relationships, which often make learning more enjoyable and meaningful.",
+    "In conclusion, while online learning is convenient and affordable, I believe face-to-face teaching is more effective for most learners. Online courses are best used as a supplement to, rather than a replacement for, classroom education. Ideally, students can combine the two approaches."
+   ]
+  },
+  {
+   "id": "wb2-sport",
+   "em": "🏅",
+   "type": "discussion",
+   "title": "Tiền cho thể thao chuyên nghiệp hay cộng đồng",
+   "prompt": "Some people think governments should spend money on professional sports teams, while others believe the money should be spent on sports facilities for ordinary people. Discuss both views and give your own opinion.",
+   "ideas": [
+    "Viết lại đề, hai quan điểm, ý kiến: ưu tiên cơ sở thể thao cho người dân.",
+    "Ủng hộ thể thao chuyên nghiệp: niềm tự hào quốc gia, truyền cảm hứng cho giới trẻ, thu hút du lịch khi tổ chức giải lớn; ví dụ đội tuyển bóng đá thắng giải khu vực.",
+    "Ủng hộ cơ sở cho người dân + ý kiến: sân chơi, bể bơi giúp hàng nghìn người khoẻ mạnh, giảm chi phí y tế; vận động viên chuyên nghiệp có thể nhận tài trợ từ doanh nghiệp.",
+    "Kết bài: hai phía đều có lý; ngân sách công nên ưu tiên cộng đồng."
+   ],
+   "model": [
+    "Governments have limited budgets, so they must decide carefully how to spend money on sport. Some people believe that funding should go to professional teams, while others argue that it should be used to build facilities for the general public. In my view, public facilities should be the priority, although both views have some merit.",
+    "On the one hand, supporting professional sport can benefit a whole country. When a national team wins an international competition, millions of people feel proud and united. Successful athletes also inspire children to take up sport and live a more active life. Furthermore, hosting major tournaments can attract tourists and bring income to local businesses. For example, when a national football team wins a regional cup, interest in the sport among young people often increases sharply.",
+    "On the other hand, money spent on public sports facilities reaches far more people. Parks, swimming pools and local sports centres allow thousands of ordinary citizens to exercise regularly, which improves public health and may reduce medical costs in the long term. I support this view because professional teams can usually find money from sponsors and ticket sales, whereas community facilities rarely make a profit and depend on public funding. Local facilities also give young people a safe place to spend their free time, which may keep them away from crime.",
+    "In conclusion, although professional sport can inspire people and bring national pride, I believe governments should focus their spending on facilities that everyone can use, since this has a greater impact on the health of society. Ideally, a small part of the budget could still support talented athletes."
+   ]
+  },
+  {
+   "id": "wb2-tourism",
+   "em": "🏝️",
+   "type": "advdis",
+   "title": "Du lịch quốc tế tăng mạnh",
+   "prompt": "International tourism has become a huge industry in many countries. Do the advantages of this development outweigh the disadvantages?",
+   "ideas": [
+    "Viết lại đề, nêu lập trường: lợi ích lớn hơn nếu được quản lý tốt.",
+    "Bất lợi: ô nhiễm, rác, quá tải ở điểm nổi tiếng, giá nhà tăng khiến người dân địa phương khó sống; ví dụ phố cổ toàn cửa hàng lưu niệm.",
+    "Lợi ích (quan trọng hơn): việc làm và thu nhập cho người dân, tiền để bảo tồn di tích, giao lưu văn hoá giúp hiểu nhau hơn.",
+    "Kết bài: lợi ích lớn hơn, với điều kiện có quy định hợp lý."
+   ],
+   "model": [
+    "In recent decades, international tourism has grown into one of the largest industries in the world. Although this trend has created some serious problems, I believe its advantages outweigh its disadvantages, as long as it is managed carefully. In this essay, I will look at both sides of the issue.",
+    "Admittedly, mass tourism can have negative effects on popular destinations. Large numbers of visitors produce pollution and rubbish, and famous sites can become so crowded that they lose their charm. In addition, the demand for hotels and holiday rentals often pushes up property prices, making it difficult for local people to afford housing. For example, in some historic towns, family homes have been replaced by souvenir shops and cafés, and the original residents have moved away.",
+    "However, the benefits of tourism are more significant. Above all, the industry creates millions of jobs, not only in hotels and restaurants but also for drivers, guides and craftspeople. This income can lift whole communities out of poverty. Tourism also provides money that governments can use to protect historic buildings and natural areas. Finally, international travel allows people from different cultures to meet and learn about each other, which can reduce prejudice and build mutual understanding. Local festivals, food and handicrafts can also be revived because tourists are interested in them.",
+    "In conclusion, while tourism can damage the environment and local communities, its economic and cultural benefits are greater. With sensible rules, such as limits on visitor numbers, countries can enjoy these advantages while reducing the problems."
+   ]
+  },
+  {
+   "id": "wb2-cashless",
+   "em": "💳",
+   "type": "advdis",
+   "title": "Xã hội không dùng tiền mặt",
+   "prompt": "In many countries, people are using cash less and paying more by card or mobile phone. Do the advantages of this trend outweigh the disadvantages?",
+   "ideas": [
+    "Viết lại đề, lập trường: lợi ích lớn hơn.",
+    "Bất lợi: người già, vùng nông thôn khó tiếp cận; rủi ro lừa đảo, lộ dữ liệu; dễ tiêu quá tay vì không thấy tiền.",
+    "Lợi ích: nhanh, tiện, không cần mang tiền; an toàn hơn khi mất ví; giao dịch được ghi lại, giảm trốn thuế và tham nhũng; ví dụ quét mã QR ở chợ.",
+    "Kết bài: lợi ích lớn hơn nhưng cần hỗ trợ nhóm yếu thế và bảo vệ an ninh."
+   ],
+   "model": [
+    "In many countries, cash is gradually disappearing as more people pay by card or mobile phone. Although this trend has some drawbacks, I believe its advantages are greater. This essay will consider both sides before explaining my view.",
+    "There are certainly some disadvantages to a cashless society. Elderly people and those in rural areas may not have smartphones or bank accounts, so they could find it difficult to pay for basic goods. Digital payments also bring new risks, such as online fraud and the theft of personal data. Moreover, some research suggests that people spend more when they pay by card, because they do not physically see their money leaving their wallet. Power cuts or technical problems can also make it impossible to pay at all.",
+    "Nevertheless, the benefits of digital payments are considerable. Paying by phone is fast and convenient, and people no longer need to carry large amounts of cash, which reduces the risk of theft. If a card is lost, it can be blocked immediately, whereas lost cash is usually gone forever. In addition, electronic payments leave a record, making it harder for businesses to avoid tax and for officials to take bribes. In Vietnam, for instance, even small market stalls now accept payment by QR code, which saves time for both buyers and sellers.",
+    "In conclusion, although cashless payment creates challenges for some groups, its convenience, safety and transparency make it a positive development overall. Governments should, however, ensure that vulnerable people are supported during the transition. Free training for older people, for example, would help them adapt."
+   ]
+  },
+  {
+   "id": "wb2-obesity",
+   "em": "🍔",
+   "type": "problem",
+   "title": "Béo phì ở trẻ em",
+   "prompt": "The number of overweight children is increasing in many countries. What are the causes of this problem, and what measures could be taken to solve it?",
+   "ideas": [
+    "Viết lại đề, nêu bài sẽ nói 2 nguyên nhân chính và 2 giải pháp.",
+    "Nguyên nhân: đồ ăn nhanh, nước ngọt rẻ và quảng cáo nhiều; trẻ ít vận động vì màn hình, ít không gian chơi ngoài trời.",
+    "Giải pháp: trường học bữa ăn lành mạnh, giờ thể dục mỗi ngày; chính phủ đánh thuế đồ uống có đường, hạn chế quảng cáo; cha mẹ giới hạn thời gian dùng màn hình.",
+    "Kết bài: tóm tắt nguyên nhân và giải pháp, cần cả gia đình, trường và nhà nước."
+   ],
+   "model": [
+    "Childhood obesity has become a growing concern in many parts of the world. This essay will examine the main causes of this problem and suggest some measures that could be taken to tackle it. It is a serious issue because overweight children are more likely to suffer from health problems as adults.",
+    "The first major cause is children's diet. Fast food and sugary drinks are cheap, widely available and heavily advertised, often with cartoon characters that appeal directly to young people. Many busy parents also rely on processed food because they do not have time to cook. The second cause is a lack of physical activity. Children today spend many hours in front of screens, playing games or watching videos instead of running and playing outside. In large cities, the shortage of parks and safe playgrounds makes this problem even worse.",
+    "Several measures could help to solve this problem. Firstly, schools should provide healthy meals and include at least one hour of physical activity in every school day. Secondly, governments could introduce a tax on sugary drinks and restrict the advertising of unhealthy food to children, as some countries have already done with positive results. Finally, parents have an important role to play: they can limit their children's screen time and encourage outdoor hobbies such as cycling or football. Doctors could also check children's weight regularly and give advice to families.",
+    "In conclusion, childhood obesity is mainly caused by unhealthy diets and inactive lifestyles. Tackling it will require cooperation between families, schools and governments. If all three work together, the next generation can grow up healthier."
+   ]
+  },
+  {
+   "id": "wb2-traffic",
+   "em": "🚦",
+   "type": "problem",
+   "title": "Ùn tắc giao thông ở thành phố lớn",
+   "prompt": "Traffic congestion is becoming a serious problem in many large cities. What are the causes of this problem, and what solutions can you suggest?",
+   "ideas": [
+    "Viết lại đề, nêu bài sẽ phân tích nguyên nhân và đề xuất giải pháp.",
+    "Nguyên nhân: dân số đô thị tăng nhanh, nhiều người mua xe riêng khi thu nhập tăng; giao thông công cộng thiếu và không tiện; đường xá quy hoạch kém.",
+    "Giải pháp: đầu tư tàu điện, xe buýt nhanh, vé rẻ; thu phí vào giờ cao điểm; khuyến khích làm việc từ xa và giờ làm linh hoạt.",
+    "Kết bài: tóm tắt, cần kết hợp nhiều biện pháp."
+   ],
+   "model": [
+    "Traffic jams are now a part of daily life in many large cities, wasting time and polluting the air. This essay will discuss the main reasons for this problem and propose some possible solutions. It is an issue that affects millions of commuters every day.",
+    "One of the main causes of congestion is the rapid growth of urban populations. As more people move to cities for work and education, the number of vehicles on the roads increases. At the same time, rising incomes allow many families to buy their own cars or motorbikes. Another cause is the lack of good public transport. In many cities, buses are slow, crowded and unreliable, so people prefer to travel by private vehicle even for short journeys.",
+    "There are several ways to reduce traffic congestion. The most effective solution is to invest in modern public transport, such as metro lines and rapid bus systems, and to keep ticket prices low so that more people choose to use them. Governments could also charge drivers a fee to enter busy areas during rush hour, which has successfully reduced traffic in cities like Singapore. In addition, companies could allow employees to work from home on some days or to start work at different times, spreading journeys more evenly throughout the day.",
+    "In conclusion, traffic congestion is caused by growing populations and poor public transport. A combination of better transport systems, road charges and flexible working could make city streets much less crowded. No single measure will be enough on its own."
+   ]
+  }
+ ]
+}
