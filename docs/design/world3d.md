@@ -154,7 +154,9 @@ Phong cách: **nhân vật pixel 2D trên thế giới 3D** (kiểu HD-2D). Th�
 
 ## 8. Tài sản 3D (CC0, chưa tải)
 
-> **Cập nhật v1.23.0 — Làm đẹp nhân vật:** `styleHero(actor, { hair, hood })` trong `js/w3d/stylist.js` gắn tóc và mặt vào xương `head` (khung xương đầu KayKit: lên +Y, mặt +Z, đầu rộng ±0,55, cằm y≈-0,08, đỉnh ≈0,95, mắt cũ ở x ±0,17, y 0,30–0,43). Lọn tóc là ống dẹt theo đường Catmull-Rom, bề rộng nằm theo tiếp tuyến × hướng từ tâm đầu; mỗi lọn có nút xoay ở gốc để bay (nhóm `back`, `side`, `bang`, `spike`). Tỉ lệ đầu/chân đặt lại sau `mixer.update` mỗi khung vì hoạt ảnh có thể ghi đè scale. Màu da nằm ở `material.userData.em` để `setTint` không xoá.
+> **Cập nhật v1.24.0 — Giáp theo bậc:** bỏ `stylist.js`. Mọi bậc dùng mẫu `knight` đội mũ giáp; `TIER_LOOK[i].parts` tô màu Helmet/Body/Arm/Leg/Cape trên bản xám của atlas, `glow` + `shine` cho phát quang, `wings` từ bậc 8, `aura` từ bậc 5.
+
+> **(Đã thay ở v1.24.0)** **Cập nhật v1.23.0 — Làm đẹp nhân vật:** `styleHero(actor, { hair, hood })` trong `js/w3d/stylist.js` gắn tóc và mặt vào xương `head` (khung xương đầu KayKit: lên +Y, mặt +Z, đầu rộng ±0,55, cằm y≈-0,08, đỉnh ≈0,95, mắt cũ ở x ±0,17, y 0,30–0,43). Lọn tóc là ống dẹt theo đường Catmull-Rom, bề rộng nằm theo tiếp tuyến × hướng từ tâm đầu; mỗi lọn có nút xoay ở gốc để bay (nhóm `back`, `side`, `bang`, `spike`). Tỉ lệ đầu/chân đặt lại sau `mixer.update` mỗi khung vì hoạt ảnh có thể ghi đè scale. Màu da nằm ở `material.userData.em` để `setTint` không xoá.
 >
 > **Cập nhật v1.22.0 — Dáng theo bậc, HUD gọn:** `TIER_LOOK` trong `js/w3d/looks.js` (11 mục, khớp `TIERS`): `cls`, `hide` (Helmet/Hat/Cape), `parts` (màu nhân vào bản xám của atlas cho các lưới tên chứa Body/Arm/Leg/Cape), `glow`, `wings`, `aura`, `hair` (tô theo màu đỉnh đầu trong atlas, có sao chép hình học để không ảnh hưởng NPC), `headFrom` (ghép lưới đầu của mẫu khác vào cùng bộ xương). Nhãn tên: `placeTags` chạy mỗi khung sau `renderer.render`, `translate3d` số nguyên, chỉ ghi style khi đổi, ẩn khi nằm trong khung các bảng HUD (đo lại mỗi 0,5 giây).
 >

@@ -127,8 +127,8 @@ export function makeActor(classId, { height = 2.1, keep, tint = null, ghost = fa
       const part = look && !o.name.includes('Head') && Object.keys(look.parts || {}).find((k) => o.name.includes(k));
       const em = look && Object.keys(look.glow || {}).find((k) => o.name.includes(k));
       o.material = new THREE.MeshLambertMaterial({ map: part ? grayOf(old.map) : old.map, color: part ? look.parts[part] : tint || '#ffffff', transparent: ghost, opacity: ghost ? 0.62 : 1 });
-      o.material.userData.em = em ? new THREE.Color(look.glow[em]).multiplyScalar(0.22) : null;
-      if (o.material.userData.em) o.material.emissive.copy(o.material.userData.em);
+      o.material.userData.em = em ? new THREE.Color(look.glow[em]).multiplyScalar(look.shine || 0.4) : null;
+      if (o.material.userData.em) { o.material.emissive.copy(o.material.userData.em); if (part) o.material.emissiveMap = o.material.map; } // phát sáng theo vân giáp, không phủ phẳng
       if (look?.hair && o.name.endsWith('_Head')) dyeHair(o, look.hair);
       mats.push(o.material);
     }
@@ -209,7 +209,10 @@ export function makeActor(classId, { height = 2.1, keep, tint = null, ghost = fa
     get anim() { return curName; },
     busy() { return cur && cur.loop === THREE.LoopOnce && cur.isRunning(); },
     update(dt) { mixer.update(dt); },
-    setTint(k) { for (const m of mats) { const b = m.userData.em || G; m.emissive.setRGB(b.r + k * 0.9, b.g + k * 0.25, b.b + k * 0.2); } },
+    setTint(k) {
+      const p = look?.glow ? 0.7 + 0.3 * Math.sin(performance.now() / 420) : 1; // giáp phát sáng nhịp nhàng
+      for (const m of mats) { const b = m.userData.em || G, q = m.userData.em ? p : 1; m.emissive.setRGB(b.r * q + k * 0.9, b.g * q + k * 0.25, b.b * q + k * 0.2); }
+    },
   };
 }
 

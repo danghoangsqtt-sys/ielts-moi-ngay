@@ -1,37 +1,34 @@
-// Dáng nhân vật 3D theo bậc, bám theo tranh 2D trong img/hero (TIERS trong balance.js).
-// cls: mẫu KayKit; hide: phần ẩn (mũ, nón); parts: màu áo/tay/chân/áo choàng; glow: phần phát sáng nhẹ;
-// wings: màu cánh (bậc Hiền giả trở lên); aura: màu hào quang hạt sáng quanh người.
+// Dáng nhân vật 3D theo bậc: luôn là Hiệp sĩ KayKit full giáp sắt (đội mũ giáp),
+// giáp đổi màu và hiệu ứng theo bậc (TIERS trong balance.js).
+// parts: màu từng phần giáp (Helmet, Body, Arm, Leg, Cape); glow: phần phát sáng và màu;
+// shine: độ sáng của glow (mặc định 0.4); wings: màu cánh; aura: màu hào quang hạt sáng quanh người.
 import * as THREE from 'three';
 
-const HAIR = '#2a3142'; // tóc đen ánh xanh như tranh 2D
 export const TIER_LOOK = [
-  // 0 Tân binh: hoodie xám, quần jean
-  { cls: 'rogue', hide: ['Cape'], parts: { Body: '#b4b8be', Arm: '#b4b8be', Leg: '#56719c' } },
-  // 1 Học việc từ vựng: áo khoác xanh than, khăn đỏ
-  { cls: 'rogue', parts: { Body: '#3d4b7a', Arm: '#3d4b7a', Leg: '#56719c', Cape: '#d8382c' } },
-  // 2 Cận vệ ngữ pháp: giáp da nâu, rune xanh
-  { cls: 'rogue', parts: { Body: '#9a6236', Arm: '#86532e', Leg: '#634129', Cape: '#80502c' }, glow: { Body: '#3d8fe0' } },
-  // 3 Kỹ sư ngôn ngữ: áo dài xanh mòng két, găng đồng
-  { cls: 'rogue', parts: { Body: '#2f6870', Arm: '#a07a40', Leg: '#3c3c40', Cape: '#25525a' }, glow: { Cape: '#35b6e8' } },
-  // 4 Hiệp sĩ từ điển: giáp bạc, áo choàng xanh dương
-  { cls: 'knight', hide: ['Helmet'], parts: { Body: '#e4e7ec', Arm: '#e4e7ec', Leg: '#d2d6dd', Cape: '#2f52b0' }, glow: { Body: '#d9b03a' } },
-  // 5 Xạ thủ cú pháp: áo choàng xanh rừng
-  { cls: 'rogue_hooded', parts: { Body: '#4f8040', Arm: '#704d30', Leg: '#5c4231', Cape: '#2f6d36' } },
-  // 6 Pháp sư hùng biện: áo pháp sư xanh đêm thêu vàng
-  { cls: 'mage', hide: ['Hat'], parts: { Body: '#2d376c', Arm: '#a2abbd', Leg: '#2d3148', Cape: '#252e5c' }, glow: { Cape: '#d9b03a' }, aura: '#a08cff' },
-  // 7 Kiếm thánh đa ngữ: giáp đen đỏ, khăn đỏ, lửa chữ
-  { cls: 'knight', hide: ['Helmet'], parts: { Body: '#45302f', Arm: '#4f2c2c', Leg: '#352828', Cape: '#c0282c' }, glow: { Body: '#ff4a2a' }, aura: '#ff6a3c' },
+  // 0 Tân binh: giáp sắt mộc, áo choàng vải thô
+  { parts: { Helmet: '#7c7f86', Body: '#7c7f86', Arm: '#6f6a62', Leg: '#5e5a54', Cape: '#7a6a58' } },
+  // 1 Học việc từ vựng: thép sáng, áo choàng đỏ
+  { parts: { Helmet: '#d4d9e1', Body: '#d4d9e1', Arm: '#c4cad3', Leg: '#3d4b7a', Cape: '#c8352c' } },
+  // 2 Cận vệ ngữ pháp: giáp đồng thau, rune xanh mờ
+  { parts: { Helmet: '#b8834a', Body: '#b8834a', Arm: '#a8763f', Leg: '#8a6034', Cape: '#5a3a24' }, glow: { Helmet: '#3d8fe0' }, shine: 0.3 },
+  // 3 Kỹ sư ngôn ngữ: thép xanh mòng két, rune xanh sáng
+  { parts: { Helmet: '#5f9aa3', Body: '#4f8890', Arm: '#b08a4a', Leg: '#3e5458', Cape: '#25525a' }, glow: { Body: '#35b6e8', Cape: '#35b6e8' } },
+  // 4 Hiệp sĩ từ điển: giáp bạc viền vàng, áo choàng xanh hoàng gia
+  { parts: { Helmet: '#e8ebf0', Body: '#e4e7ec', Arm: '#e4e7ec', Leg: '#d2d6dd', Cape: '#2f52b0' }, glow: { Helmet: '#d9b03a', Body: '#d9b03a' } },
+  // 5 Xạ thủ cú pháp: giáp ngọc lục bảo
+  { parts: { Helmet: '#3f9a62', Body: '#3a8a58', Arm: '#4a7a3a', Leg: '#2f5a3a', Cape: '#1f5a30' }, glow: { Body: '#6aff9a' }, aura: '#7dffb0' },
+  // 6 Pháp sư hùng biện: giáp lam ngọc, hào quang tím
+  { parts: { Helmet: '#4a5ab8', Body: '#3a4aa0', Arm: '#a2abbd', Leg: '#2d3168', Cape: '#252e5c' }, glow: { Helmet: '#a08cff', Body: '#a08cff', Cape: '#d9b03a' }, aura: '#a08cff' },
+  // 7 Kiếm thánh đa ngữ: giáp đen đỏ, lửa đỏ
+  { parts: { Helmet: '#3a2626', Body: '#2e2222', Arm: '#4f2c2c', Leg: '#2a2020', Cape: '#c0282c' }, glow: { Helmet: '#ff3a1a', Arm: '#ff3a1a' }, shine: 0.5, aura: '#ff6a3c' },
   // 8 Đại hiền giả: giáp trắng vàng, cánh trang sách
-  { cls: 'knight', hide: ['Helmet'], parts: { Body: '#fbf1d6', Arm: '#f4e6c0', Leg: '#f2e7cb', Cape: '#fbf5e6' }, glow: { Body: '#e8bf4a' }, wings: '#fff4da' },
-  // 9 Đại hiền giả thức tỉnh: như trên, thêm hào quang vàng
-  { cls: 'knight', hide: ['Helmet'], parts: { Body: '#fbf1d6', Arm: '#f4e6c0', Leg: '#f2e7cb', Cape: '#fbf5e6' }, glow: { Body: '#ffcf4a' }, wings: '#fff0c8', aura: '#ffd76a' },
+  { parts: { Helmet: '#ffffff', Body: '#ffffff', Arm: '#f6ecd0', Leg: '#f4f0e6', Cape: '#fbf5e6' }, glow: { Helmet: '#fff0b0', Arm: '#e8bf4a' }, wings: '#fff4da' },
+  // 9 Đại hiền giả thức tỉnh: như trên, phát sáng mạnh hơn, hào quang vàng
+  { parts: { Helmet: '#ffffff', Body: '#ffffff', Arm: '#f6e2a8', Leg: '#f4f0e6', Cape: '#fbf5e6' }, glow: { Helmet: '#fff0b0', Body: '#fff6d8', Arm: '#ffcf4a' }, shine: 0.55, wings: '#fff0c8', aura: '#ffd76a' },
   // 10 Thần ngôn ngữ: giáp đen vàng, áo choàng sao, cánh vàng
-  { cls: 'knight', hide: ['Helmet'], parts: { Body: '#6a5632', Arm: '#7a6236', Leg: '#54452a', Cape: '#202d62' }, glow: { Body: '#ffcc55', Cape: '#6a7cff' }, wings: '#ffd76a', aura: '#ffd76a' },
+  { parts: { Helmet: '#d8a93a', Body: '#1e1c22', Arm: '#d8a93a', Leg: '#1e1c22', Cape: '#202d62' }, glow: { Helmet: '#ffcc55', Arm: '#ffcc55', Cape: '#6a7cff' }, shine: 0.6, wings: '#ffd76a', aura: '#ffd76a' },
 ];
-
-// mọi bậc đều tóc đen (trừ bậc đội mũ trùm che tóc)
-// Hiệp sĩ gốc có râu, mặt già: mượn đầu Lãng khách cho giống cậu bé trong tranh
-for (const l of TIER_LOOK) { if (l.cls !== 'rogue_hooded') l.hair = HAIR; if (l.cls === 'knight') l.headFrom = 'rogue'; }
+for (const l of TIER_LOOK) l.cls = 'knight';
 
 export const lookOf = (tierIdx) => TIER_LOOK[Math.max(0, Math.min(TIER_LOOK.length - 1, tierIdx | 0))];
 

@@ -12,7 +12,6 @@ import { RPG_MOBS, RPG_ZONES, RPG_DAILY_FULL_BATTLES, RPG_SHOP } from './rpg-dat
 import { drawMobArt, drawNpc, evoStageOf, mobPreviewURL } from './rpg-art.js';
 import { getRpg, saveRpg, catchProb } from './rpg-store.js';
 import { lookOf, makeWings } from './w3d/looks.js';
-import { styleHero } from './w3d/stylist.js';
 import { TIERS, SKILLS, STATS } from './balance.js';
 import { esc, dstr, shuffle, norm } from './utils.js';
 import { getMeta, setMeta } from './db.js';
@@ -264,7 +263,6 @@ async function mountInner(el, host) {
   const art = { src: `./img/hero/hero-${String(tier.img).padStart(2, '0')}.webp` };
   const hero = makeActor(LOOK.cls, { height: 2.15, look: LOOK });
   scene.add(hero.obj); hero.play('Idle');
-  const sty = styleHero(hero, { hair: LOOK.hair || '#262d40', hood: LOOK.cls === 'rogue_hooded' }); // tóc lọn, mắt anime, dáng thon
   const wings = LOOK.wings ? makeWings(LOOK.wings) : null;
   if (wings) hero.obj.add(wings);
   const gearModels = () => { const g = rpg.gear, w = itemOf(g, g.eq.weapon), o = itemOf(g, g.eq.off); return { r: w ? BASES[w.base].model : null, l: o ? BASES[o.base].model : null, rarR: w?.rar || 0, rarL: o?.rar || 0, plusR: w?.plus || 0 }; };
@@ -1172,7 +1170,6 @@ async function mountInner(el, host) {
       else hero.play('Idle');
     }
     hero.update(frameDt);
-    sty.update(frameDt, spd);
     wings?.userData.update(frameDt, spd > 0.35);
     for (const n of npcs) {
       const far = Math.abs(n.z - P.z) > FAR || Math.abs(n.x - P.x) > 24;
