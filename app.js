@@ -15,6 +15,7 @@ import { isWeekPlanJson, validateWeekPlan, isPlanActive, buildPlanQuests, monday
 import { cardId, rungOf, schedule, ivLabel, strength, meter, markWeak, toggleHard, weightedPick, queueInfo, updateBadge, importLesson, parseQuick, exportBackup, restoreBackup, findTerm, buildExercise, exerciseHTML } from './js/srs.js';
 import { icsFile, gcalLink, enableNotifications, testNotification, registerSWUpdate } from './js/reminders.js';
 import { autoFeed as feedVocab, feedInfo as vocabFeedInfo } from './js/vocab-feed.js';
+import { viewCourse as gcCourse, viewLesson as gcLesson, courseSummary as gcSummary } from './js/grammar.js';
 
 let S = { ...DEFAULTS };
 const curRule = () => discRule(S.disciplineMode);
@@ -40,7 +41,7 @@ let W3D = null; // mô-đun Thế giới 3D, chỉ tải khi mở game
 function go(tab, sub = null, subTitle = '') { window.speechSynthesis?.cancel(); W3D?.stopWorld3d(); if (tab !== 'review') session = null; state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
 document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => go(b.dataset.tab));
 $('#settingsBtn').onclick = () => go('more');
-$('#backBtn').onclick = () => { if (state.sub === 'test' && test && !test.done && !confirm('Thoát bài kiểm tra? Bài đang làm sẽ không được tính.')) return; if (state.sub === 'test') test = null; if (state.sub?.startsWith('cur:')) return go('library', 'cur', 'Lộ trình chủ đề'); go(state.tab); };
+$('#backBtn').onclick = () => { if (state.sub === 'test' && test && !test.done && !confirm('Thoát bài kiểm tra? Bài đang làm sẽ không được tính.')) return; if (state.sub === 'test') test = null; if (state.sub?.startsWith('cur:')) return go('library', 'cur', 'Lộ trình chủ đề'); if (state.sub?.startsWith('gram:')) return go('library', 'gram', 'Ngữ pháp nền tảng'); go(state.tab); };
 document.addEventListener('click', (e) => { const s = e.target.closest('[data-say]'); if (s) { e.stopPropagation(); speak(s.dataset.say); } }, true);
 addEventListener('scroll', () => $('.top').classList.toggle('scrolled', scrollY > 40), { passive: true });
 
@@ -2117,7 +2118,9 @@ async function viewWrite(el) {
 async function viewLibrary(el) {
   if (state.sub === 'cur') return viewCurriculum(el);
   if (state.sub?.startsWith('cur:')) return viewTopic(el, state.sub.slice(4));
-  const cards = await all('cards'); const texts = await all('texts');
+  if (state.sub === 'gram') return gcCourse(el, gcCtx);
+  if (state.sub?.startsWith('gram:')) return gcLesson(el, state.sub.slice(5), gcCtx);
+  const cards = await all('cards'); const texts = await all('texts'); const gs_ = await gcSummary();
   const f = state.libFilter || 'vocab'; const qv = state.libQuery || '';
   const lessons = [...new Set([...cards.map((c) => c.lesson), ...texts.map((t) => t.lesson)])];
   let body = '';
@@ -2138,6 +2141,7 @@ async function viewLibrary(el) {
       <button class="btn" style="margin-top:8px;min-height:32px;padding:4px 10px;font-size:.85rem" data-star="${esc(c.id)}">${c.hard ? '☆ Bỏ đánh dấu từ khó' : '⭐ Đánh dấu từ khó'}</button></details>`).join('');
   }
   el.innerHTML = `<button class="curbanner" id="cur"><span class="cb-em">🗺️</span><span class="grow"><b>Lộ trình chủ đề IELTS</b><span class="small">15 chủ đề · A2 → C1 · từ vựng, collocation có hình minh hoạ</span></span><span class="cb-go">›</span></button>
+  <button class="curbanner gram" id="gram"><span class="cb-em">📐</span><span class="grow"><b>Ngữ pháp nền tảng</b><span class="small">${gs_ ? `${gs_.done}/${gs_.total} bài đã qua` : '20 bài'} · từ câu đơn tới câu phức · A1 → B1</span></span><span class="cb-go">›</span></button>
   <div class="chips">${[['vocab', 'Từ vựng'], ['colloc', 'Collocation'], ['grammar', 'Ngữ pháp'], ['hard', '⭐ Từ khó'], ['lessons', 'Các bài']].map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
   ${f !== 'lessons' ? `<input type="search" id="q" placeholder="Tìm…" value="${esc(qv)}" style="margin-bottom:6px">` : ''}
   <div class="list">${body || '<p class="muted">Chưa có mục nào.</p>'}</div>
@@ -2146,6 +2150,7 @@ async function viewLibrary(el) {
   $('#q') && ($('#q').oninput = (e) => { state.libQuery = e.target.value; clearTimeout(viewLibrary._t); viewLibrary._t = setTimeout(async () => { await viewLibrary(el); const i = $('#q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250); });
   $('#add').onclick = () => go('more');
   $('#cur').onclick = () => go('library', 'cur', 'Lộ trình chủ đề');
+  $('#gram').onclick = () => go('library', 'gram', 'Ngữ pháp nền tảng');
   el.querySelectorAll('[data-star]').forEach((b) => b.onclick = async () => { await toggleHard(b.dataset.star); viewLibrary(el); });
   el.querySelectorAll('[data-del]').forEach((b) => b.onclick = async () => {
     const l = b.dataset.del; if (!confirm(`Xoá bài "${l}" cùng toàn bộ thẻ và tiến độ của bài này?`)) return;
@@ -2153,6 +2158,8 @@ async function viewLibrary(el) {
     toast('Đã xoá'); viewLibrary(el);
   });
 }
+
+const gcCtx = { go, award, bump, importLesson, updateBadge };
 
 /* ---------------- Lộ trình chủ đề (data/curriculum, tạo bởi tools/curriculum/build.mjs) ---------------- */
 let CUR = null; const curFiles = {};

@@ -439,3 +439,18 @@ mark.w{background:var(--yellow-bg);color:inherit;border-radius:3px;padding:0 2px
   background:linear-gradient(135deg,#1d4ed8 0%,#6d28d9 52%,#ea580c 100%);box-shadow:0 6px 18px rgba(29,78,216,.28)}
 .rpgbanner b{display:block;font-size:1rem}.rpgbanner .small{opacity:.94}
 .rpgbanner .cb-em{font-size:2rem;line-height:1}.rpgbanner .cb-go{font-size:1.6rem;opacity:.85}
+/* Khoá Ngữ pháp nền tảng (js/grammar.js) */
+.curbanner.gram{background:linear-gradient(135deg,#6b4fd6 0%,#2f6fd6 60%,#2bb0c9 100%);box-shadow:0 4px 14px rgba(107,79,214,.25)}
+.gc-prog{display:flex;align-items:center;gap:10px;margin:0 2px 4px;font-size:.9rem}.gc-prog .t-bar{flex:1;margin-top:0;--tc:var(--blue)}
+.gc-row{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);gap:12px;cursor:pointer;color:var(--text);font:inherit}
+.gc-row .grow{display:flex;flex-direction:column}.gc-row.locked{opacity:.5;cursor:default}
+.gc-row.next{background:var(--blue-bg);border-radius:8px}
+.gc-n{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:50%;background:var(--gray-bg);font-weight:600;font-size:.85rem}
+.gc-head{padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius)}
+.gc-f{font-family:ui-monospace,Consolas,monospace;font-size:.85rem;padding:8px 12px;border-radius:6px;background:var(--gray-bg);margin:0 0 4px}
+.gc-wrong{color:var(--red);text-decoration:line-through}.gc-right{color:var(--green);font-weight:600}
+.gc-line{min-height:46px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border:1px dashed var(--line);border-radius:8px;margin-bottom:10px}
+.gc-pool{display:flex;flex-wrap:wrap;gap:6px}
+.gc-tile{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 11px;font:inherit;font-size:.92rem;cursor:pointer;color:var(--text)}
+.gc-tile.on{background:var(--blue-bg);border-color:var(--blue)}
+.opt.right:disabled,.opt.wrong:disabled{opacity:1}.gc-tile:disabled{opacity:.7;cursor:default}

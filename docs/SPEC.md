@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.26.0 (service worker `ielts-v38`, gói hình `ielts-assets-v2`)
+Phiên bản đặc tả: 1.0 · cập nhật 08/12/2026 · ứng với app v1.27.0 (service worker `ielts-v39`, gói hình `ielts-assets-v2`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -134,6 +134,13 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - **Tụt bậc**: khi 7 chỉ số tụt về trung bình 0 và đang ở bậc > 0, tự động tụt bậc (`rank.tier` giảm, đổi Band & ảnh nhân vật; sàn bậc 0, không âm).
 - **Bùa giữ chuỗi (`freeze`)**: ngày được đóng băng được miễn phạt vắng mặt và không kích hoạt bài kiểm tra trí nhớ. Không phạt hồi tố ngày trước khi bật tính năng.
 
+### 4.15 Ngữ pháp nền tảng (v1.27)
+- Kho bài → "Ngữ pháp nền tảng": khoá 20 bài tự soạn, 3 chương (Câu đơn và các thì hiện tại; Thì quá khứ, tương lai và động từ; Mở rộng câu và nối ý), trình độ A1 → B1. Nội dung ở `data/grammar/ch1.json`, `ch2.json`, `ch3.json`; mã ở `js/grammar.js`.
+- Mỗi bài: mục tiêu, 2–4 phần lý thuyết tiếng Việt kèm công thức, ví dụ Anh–Việt (bấm nghe), lỗi hay gặp (sai → đúng → vì sao), mẹo IELTS, 8 câu luyện (trắc nghiệm, điền từ, xếp cụm thành câu) có giải thích.
+- Học theo thứ tự: đúng từ 6/8 câu thì qua bài và mở bài sau; lần qua đầu tiên thêm các câu điền từ vào Ôn tập (bài "Ngữ pháp nền tảng").
+- EXP: mỗi câu đúng +2 EXP Ngữ pháp và ghi `log.grammar`, chỉ ở lượt làm đầu tiên trong ngày của mỗi bài. Đọc lý thuyết không cộng gì.
+- Tham khảo cách trình bày của các khoá IELTS nền tảng phổ biến (trình tự ngữ pháp gắn với Writing, lỗi hay gặp, mẹo), toàn bộ câu chữ tự soạn, không chép đề có bản quyền.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |
@@ -150,6 +157,7 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 | `questsDone`, `chal`, `weeklyDone`, `achGot`, `totals` | tiến độ nhiệm vụ và thống kê |
 | `discipline` | kỷ luật học tập: `enabledFrom`, `lastChecked`, `slots`, `absentStreak`, `pendingTest`, `history` |
 | `feed`, `npd40` | Kho từ: trình độ bắt đầu và phần đang lấy; cờ đã đặt 40 thẻ mới/ngày một lần |
+| `gcourse` | khoá Ngữ pháp nền tảng: `done{id: {best, day}}` bài đã qua, `paid{id: day}` ngày đã nhận EXP (khoá mới, mặc định `{}`) |
 | `placement`, `tests`, `bankExtra` | kết quả kiểm tra, ải Band, thi thử, câu hỏi bổ sung |
 
 ## 6. Ngoài phạm vi (quyết định cố định của người học)

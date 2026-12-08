@@ -1,0 +1,239 @@
+{
+  "chapter": 2,
+  "title": "Thì quá khứ, tương lai và động từ",
+  "lessons": [
+    {
+      "id": "g08",
+      "title": "Thì quá khứ đơn",
+      "en": "Past simple",
+      "level": "A2",
+      "goal": "Kể việc đã xong trong quá khứ, chia đúng động từ có quy tắc và bất quy tắc.",
+      "theory": [
+        { "h": "Khi nào dùng", "p": "Việc đã xảy ra và kết thúc ở một thời điểm xác định trong quá khứ: yesterday, last year, in 2010, ago. Biểu đồ có năm trong quá khứ cũng dùng quá khứ đơn.", "f": "S + V-ed / V2" },
+        { "h": "Động từ có quy tắc và bất quy tắc", "p": "Có quy tắc thêm -ed: worked, studied, stopped. Bất quy tắc phải học thuộc: go → went, buy → bought, rise → rose, fall → fell, see → saw.", "f": "work → worked · go → went" },
+        { "h": "Phủ định và câu hỏi dùng did", "p": "Sau did/didn't, động từ về nguyên mẫu.", "f": "S + didn't + V  ·  Did + S + V?" }
+      ],
+      "examples": [
+        { "en": "I visited my grandparents last weekend.", "vi": "Tôi đã thăm ông bà vào cuối tuần trước." },
+        { "en": "In 2010, sales rose to 5 million units.", "vi": "Năm 2010, doanh số tăng lên 5 triệu sản phẩm." },
+        { "en": "She didn't go to the party.", "vi": "Cô ấy đã không đi dự tiệc." },
+        { "en": "Did you finish your homework?", "vi": "Bạn đã làm xong bài tập chưa?" }
+      ],
+      "mistakes": [
+        { "wrong": "Yesterday I go to the market.", "right": "Yesterday I went to the market.", "why": "Có \"yesterday\" thì dùng quá khứ." },
+        { "wrong": "He didn't went home.", "right": "He didn't go home.", "why": "Sau \"didn't\" dùng nguyên mẫu." },
+        { "wrong": "The number falled in 2015.", "right": "The number fell in 2015.", "why": "\"fall\" bất quy tắc: fell." }
+      ],
+      "tip": "Writing Task 1 hay hỏi số liệu các năm đã qua. Học thuộc rise → rose, fall → fell, grow → grew, drop → dropped.",
+      "quiz": [
+        { "type": "fill", "q": "We ___ a great film last night. (see)", "a": ["saw"], "explain": "see → saw." },
+        { "type": "fill", "q": "The price of oil ___ in 2008. (rise)", "a": ["rose"], "explain": "rise → rose." },
+        { "type": "fill", "q": "She ___ to work yesterday. (not drive)", "a": ["didn't drive", "did not drive"], "explain": "didn't + nguyên mẫu." },
+        { "type": "mcq", "q": "\"___ you call your mother last night?\"", "options": ["Do", "Did", "Were", "Have"], "a": 1, "explain": "Câu hỏi quá khứ đơn với động từ thường." },
+        { "type": "fill", "q": "They ___ in London for two years, then moved back. (live)", "a": ["lived"], "explain": "Việc đã kết thúc trong quá khứ." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["I buyed a new bag.", "I bought a new bag.", "I did bought a new bag.", "I buy a new bag yesterday."], "a": 1, "explain": "buy → bought." },
+        { "type": "fill", "q": "The number of visitors ___ to 2,000 in 2019. (drop)", "a": ["dropped"], "explain": "Gấp đôi phụ âm cuối: dropped." },
+        { "type": "order", "words": ["ago", "she", "three years", "graduated"], "a": "she graduated three years ago", "explain": "S + V-ed + khoảng thời gian + ago." }
+      ]
+    },
+    {
+      "id": "g09",
+      "title": "Hiện tại hoàn thành và quá khứ đơn",
+      "en": "Present perfect",
+      "level": "B1",
+      "goal": "Dùng hiện tại hoàn thành cho trải nghiệm và việc kéo dài đến nay; biết khi nào phải đổi sang quá khứ đơn.",
+      "theory": [
+        { "h": "Cấu trúc", "p": "have/has + V3 (quá khứ phân từ): worked, gone, seen, been, done.", "f": "S + have/has + V3" },
+        { "h": "Khi nào dùng", "p": "Trải nghiệm không nói thời điểm (I have visited Japan), việc bắt đầu trong quá khứ còn kéo dài đến nay (She has lived here for ten years / since 2015), thay đổi có kết quả ở hiện tại (Prices have increased).", "f": "ever · never · already · yet · for · since" },
+        { "h": "Khác quá khứ đơn", "p": "Có thời điểm cụ thể đã qua (yesterday, in 2010, last week) thì phải dùng quá khứ đơn, không dùng hiện tại hoàn thành.", "f": "I have seen it ✓  ·  I saw it yesterday ✓" }
+      ],
+      "examples": [
+        { "en": "I have never tried sushi.", "vi": "Tôi chưa bao giờ ăn thử sushi." },
+        { "en": "She has worked here since 2018.", "vi": "Cô ấy làm việc ở đây từ năm 2018." },
+        { "en": "Technology has changed our lives.", "vi": "Công nghệ đã thay đổi cuộc sống của chúng ta." },
+        { "en": "Have you finished the report yet?", "vi": "Bạn đã làm xong báo cáo chưa?" }
+      ],
+      "mistakes": [
+        { "wrong": "I have seen him yesterday.", "right": "I saw him yesterday.", "why": "\"yesterday\" là thời điểm xác định → quá khứ đơn." },
+        { "wrong": "She lives here since 2015.", "right": "She has lived here since 2015.", "why": "Kéo dài đến nay với \"since\" → hiện tại hoàn thành." },
+        { "wrong": "He has went to Hue.", "right": "He has gone to Hue.", "why": "V3 của go là gone." }
+      ],
+      "tip": "Trong Speaking Part 1, câu hỏi \"How long have you lived there?\" cần trả lời bằng hiện tại hoàn thành: \"I've lived there for about ten years.\"",
+      "quiz": [
+        { "type": "fill", "q": "I ___ in this city for five years. (live)", "a": ["have lived", "'ve lived"], "explain": "Kéo dài đến nay với \"for\"." },
+        { "type": "mcq", "q": "\"We ___ to Phu Quoc last summer.\"", "options": ["have gone", "went", "have been", "go"], "a": 1, "explain": "\"last summer\" → quá khứ đơn." },
+        { "type": "fill", "q": "She ___ a horse. (never ride)", "a": ["has never ridden"], "explain": "has + never + V3; ride → ridden." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["Have you ever been to Hanoi?", "Did you ever been to Hanoi?", "Have you ever went to Hanoi?", "Are you ever been to Hanoi?"], "a": 0, "explain": "Trải nghiệm: Have you ever + V3?" },
+        { "type": "mcq", "q": "\"Since 2000, the population ___ significantly.\"", "options": ["grew", "grows", "has grown", "is grow"], "a": 2, "explain": "\"Since 2000\" kéo dài đến nay." },
+        { "type": "fill", "q": "They ___ the project yet. (not finish)", "a": ["haven't finished", "have not finished"], "explain": "\"yet\" trong câu phủ định → hiện tại hoàn thành." },
+        { "type": "mcq", "q": "for hay since: \"I have known her ___ 2012.\"", "options": ["for", "since", "ago", "during"], "a": 1, "explain": "\"since\" + mốc thời gian." },
+        { "type": "order", "words": ["has", "increased", "the cost of living", "recently"], "a": "the cost of living has increased recently", "explain": "S + has + V3 + recently." }
+      ]
+    },
+    {
+      "id": "g10",
+      "title": "Nói về tương lai: will, be going to, hiện tại tiếp diễn",
+      "en": "Talking about the future",
+      "level": "A2",
+      "goal": "Chọn đúng cách nói tương lai cho dự đoán, kế hoạch và lịch hẹn.",
+      "theory": [
+        { "h": "will + V", "p": "Quyết định ngay lúc nói (I'll help you), dự đoán theo ý kiến (I think cars will be cheaper), lời hứa. Dùng nhiều trong dự báo số liệu: \"is expected to\", \"will reach\".", "f": "S + will + V" },
+        { "h": "be going to + V", "p": "Kế hoạch đã định trước (I'm going to study abroad), dự đoán có dấu hiệu rõ (Look at the clouds. It's going to rain).", "f": "S + am/is/are going to + V" },
+        { "h": "Hiện tại tiếp diễn cho lịch hẹn", "p": "Việc đã sắp xếp với người khác, có thời gian cụ thể: \"I'm meeting my teacher tomorrow.\"", "f": "S + am/is/are + V-ing + thời gian tương lai" }
+      ],
+      "examples": [
+        { "en": "The phone is ringing. I'll answer it.", "vi": "Điện thoại đang reo. Để tôi nghe." },
+        { "en": "We are going to buy a house next year.", "vi": "Chúng tôi định mua nhà vào năm sau." },
+        { "en": "The number of users will reach 10 million by 2030.", "vi": "Số người dùng sẽ đạt 10 triệu vào năm 2030." },
+        { "en": "I'm flying to Singapore on Friday.", "vi": "Tôi bay sang Singapore vào thứ Sáu." }
+      ],
+      "mistakes": [
+        { "wrong": "I will to call you.", "right": "I will call you.", "why": "Sau \"will\" là động từ nguyên mẫu không \"to\"." },
+        { "wrong": "She going to travel.", "right": "She is going to travel.", "why": "Thiếu \"is\"." },
+        { "wrong": "When I will finish, I call you.", "right": "When I finish, I will call you.", "why": "Sau \"when/if\" chỉ thời gian tương lai dùng hiện tại đơn." }
+      ],
+      "tip": "Câu hỏi Speaking về dự định (\"What are you going to do after graduating?\") nên trả lời bằng \"I'm going to…\" hoặc \"I'm planning to…\".",
+      "quiz": [
+        { "type": "mcq", "q": "\"It's cold. I ___ close the window.\" (quyết định ngay)", "options": ["am going to", "will", "am closing", "close"], "a": 1, "explain": "Quyết định lúc nói → will." },
+        { "type": "fill", "q": "We ___ visit Hue next month. We booked the tickets. (be going to)", "a": ["are going to"], "explain": "Kế hoạch có sẵn." },
+        { "type": "fill", "q": "Experts think prices ___ next year. (rise – dự đoán)", "a": ["will rise"], "explain": "Dự đoán theo ý kiến → will." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["If it will rain, we stay home.", "If it rains, we will stay home.", "If it rain, we will stay home.", "If it rains, we stay will home."], "a": 1, "explain": "Mệnh đề if dùng hiện tại đơn." },
+        { "type": "mcq", "q": "\"Look at those clouds! It ___ rain.\"", "options": ["will", "is going to", "rains", "is raining to"], "a": 1, "explain": "Có dấu hiệu rõ → be going to." },
+        { "type": "fill", "q": "I ___ my dentist at 3 p.m. tomorrow. (see – lịch hẹn)", "a": ["am seeing", "'m seeing"], "explain": "Lịch đã hẹn → hiện tại tiếp diễn." },
+        { "type": "fill", "q": "She will ___ you tomorrow. (help)", "a": ["help"], "explain": "will + nguyên mẫu." },
+        { "type": "order", "words": ["will", "the population", "by 2050", "double"], "a": "the population will double by 2050", "explain": "S + will + V + by + năm." }
+      ]
+    },
+    {
+      "id": "g11",
+      "title": "Động từ khuyết thiếu",
+      "en": "Modal verbs",
+      "level": "A2",
+      "goal": "Dùng can, should, must, have to, may, might để nói khả năng, lời khuyên, bắt buộc và khả năng xảy ra.",
+      "theory": [
+        { "h": "Quy tắc chung", "p": "Modal + động từ nguyên mẫu không \"to\". Không thêm -s với ngôi ba. Phủ định thêm not ngay sau: can't, shouldn't, mustn't.", "f": "S + modal + V" },
+        { "h": "Nghĩa thường gặp", "p": "can: có thể, biết. should: nên (lời khuyên, ý kiến). must: phải (bắt buộc từ người nói). have to: phải (do quy định bên ngoài). may/might: có lẽ (khả năng thấp hơn).", "f": "can · should · must · have to · may · might" },
+        { "h": "mustn't khác don't have to", "p": "mustn't = cấm. don't have to = không cần (làm cũng được, không làm cũng được).", "f": "You mustn't smoke here ≠ You don't have to come" }
+      ],
+      "examples": [
+        { "en": "The government should invest more in public transport.", "vi": "Chính phủ nên đầu tư nhiều hơn vào giao thông công cộng." },
+        { "en": "Students must wear a uniform.", "vi": "Học sinh phải mặc đồng phục." },
+        { "en": "It might rain this afternoon.", "vi": "Chiều nay có thể trời mưa." },
+        { "en": "You don't have to pay. It's free.", "vi": "Bạn không cần trả tiền. Miễn phí mà." }
+      ],
+      "mistakes": [
+        { "wrong": "She cans speak French.", "right": "She can speak French.", "why": "Modal không thêm -s." },
+        { "wrong": "You should to rest.", "right": "You should rest.", "why": "Sau modal không có \"to\"." },
+        { "wrong": "He must works late.", "right": "He must work late.", "why": "Sau modal dùng nguyên mẫu." }
+      ],
+      "tip": "Trong Writing Task 2, \"should\" giúp đưa giải pháp; \"may/might\" giúp nói nhẹ nhàng, tránh khẳng định tuyệt đối (\"This may lead to…\"), được giám khảo đánh giá cao.",
+      "quiz": [
+        { "type": "fill", "q": "You look tired. You ___ go to bed early. (lời khuyên)", "a": ["should"], "explain": "Lời khuyên → should." },
+        { "type": "mcq", "q": "\"My brother ___ swim very well.\"", "options": ["cans", "can", "can to", "is can"], "a": 1, "explain": "can + V, không thêm -s." },
+        { "type": "mcq", "q": "\"You ___ use your phone during the exam.\" (cấm)", "options": ["don't have to", "mustn't", "might not", "needn't"], "a": 1, "explain": "Cấm → mustn't." },
+        { "type": "mcq", "q": "\"Tomorrow is Sunday, so I ___ get up early.\" (không cần)", "options": ["mustn't", "don't have to", "can't", "shouldn't"], "a": 1, "explain": "Không cần → don't have to." },
+        { "type": "fill", "q": "Take an umbrella. It ___ rain later. (có lẽ, khả năng thấp)", "a": ["might", "may"], "explain": "might/may cho khả năng." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["People should to recycle.", "People should recycle.", "People shoulds recycle.", "People should recycling."], "a": 1, "explain": "should + nguyên mẫu." },
+        { "type": "fill", "q": "In my country, drivers ___ wear seat belts. It's the law. (have to)", "a": ["have to"], "explain": "Quy định bên ngoài → have to." },
+        { "type": "order", "words": ["lead to", "may", "this", "health problems"], "a": "this may lead to health problems", "explain": "S + may + V + O." }
+      ]
+    },
+    {
+      "id": "g12",
+      "title": "To-V và V-ing",
+      "en": "Infinitives and gerunds",
+      "level": "B1",
+      "goal": "Biết động từ nào đi với to-V, động từ nào đi với V-ing, và dùng V-ing làm chủ ngữ.",
+      "theory": [
+        { "h": "Động từ + to-V", "p": "want, decide, plan, hope, need, agree, refuse, learn, afford, manage, would like + to V.", "f": "decide to study · hope to travel" },
+        { "h": "Động từ + V-ing", "p": "enjoy, avoid, finish, mind, suggest, consider, keep, practise, spend time + V-ing. Sau giới từ (in, of, about, for, at, without) cũng luôn là V-ing.", "f": "enjoy reading · interested in learning" },
+        { "h": "V-ing làm chủ ngữ", "p": "Một hành động làm chủ ngữ thì dùng V-ing, động từ chia số ít: \"Reading books is relaxing.\" Cũng có thể dùng \"It is + adj + to V\".", "f": "V-ing + is…  ·  It is + adj + to V" }
+      ],
+      "examples": [
+        { "en": "I enjoy cooking for my family.", "vi": "Tôi thích nấu ăn cho gia đình." },
+        { "en": "She decided to study abroad.", "vi": "Cô ấy quyết định đi du học." },
+        { "en": "Learning a language takes time.", "vi": "Học một ngôn ngữ cần thời gian." },
+        { "en": "He is good at solving problems.", "vi": "Anh ấy giỏi giải quyết vấn đề." }
+      ],
+      "mistakes": [
+        { "wrong": "I enjoy to read.", "right": "I enjoy reading.", "why": "enjoy + V-ing." },
+        { "wrong": "She wants going home.", "right": "She wants to go home.", "why": "want + to V." },
+        { "wrong": "I'm interested in learn English.", "right": "I'm interested in learning English.", "why": "Sau giới từ dùng V-ing." }
+      ],
+      "tip": "Câu mở đầu bằng V-ing làm chủ ngữ (\"Spending too much time online can…\") giúp câu văn Writing đa dạng hơn.",
+      "quiz": [
+        { "type": "fill", "q": "I hope ___ you again soon. (see)", "a": ["to see"], "explain": "hope + to V." },
+        { "type": "fill", "q": "She finished ___ her essay at midnight. (write)", "a": ["writing"], "explain": "finish + V-ing." },
+        { "type": "mcq", "q": "\"___ too much sugar is bad for you.\"", "options": ["Eat", "Eating", "Eats", "To eating"], "a": 1, "explain": "V-ing làm chủ ngữ." },
+        { "type": "mcq", "q": "\"He is afraid of ___ in public.\"", "options": ["speak", "to speak", "speaking", "speaks"], "a": 2, "explain": "Sau giới từ \"of\" → V-ing." },
+        { "type": "fill", "q": "They agreed ___ the meeting. (cancel)", "a": ["to cancel"], "explain": "agree + to V." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["I avoid to eat fast food.", "I avoid eating fast food.", "I avoid eat fast food.", "I avoid ate fast food."], "a": 1, "explain": "avoid + V-ing." },
+        { "type": "fill", "q": "It is important ___ enough sleep. (get)", "a": ["to get"], "explain": "It is + adj + to V." },
+        { "type": "order", "words": ["is", "a good way", "to relax", "listening to music"], "a": "listening to music is a good way to relax", "explain": "V-ing làm chủ ngữ + is." }
+      ]
+    },
+    {
+      "id": "g13",
+      "title": "Câu bị động",
+      "en": "The passive voice",
+      "level": "B1",
+      "goal": "Chuyển câu sang bị động và dùng bị động để mô tả quy trình trong Writing Task 1.",
+      "theory": [
+        { "h": "Cấu trúc", "p": "be (chia theo thì) + V3. Người làm hành động có thể thêm \"by…\" hoặc bỏ đi nếu không quan trọng.", "f": "S + be + V3 (+ by …)" },
+        { "h": "Bị động theo thì", "p": "Hiện tại đơn: is/are made. Quá khứ đơn: was/were built. Hiện tại hoàn thành: has/have been changed. Với modal: can/should be done.", "f": "is made · was built · has been changed · should be done" },
+        { "h": "Khi nào dùng", "p": "Khi đối tượng nhận hành động quan trọng hơn người làm: mô tả quy trình (The leaves are dried), tin tức, văn phong học thuật.", "f": "First, the beans are washed…" }
+      ],
+      "examples": [
+        { "en": "English is spoken in many countries.", "vi": "Tiếng Anh được nói ở nhiều nước." },
+        { "en": "The bridge was built in 1998.", "vi": "Cây cầu được xây năm 1998." },
+        { "en": "After that, the bottles are filled and sealed.", "vi": "Sau đó, các chai được đổ đầy và đóng nắp." },
+        { "en": "More trees should be planted in cities.", "vi": "Nên trồng thêm cây trong thành phố." }
+      ],
+      "mistakes": [
+        { "wrong": "The car was repair yesterday.", "right": "The car was repaired yesterday.", "why": "Bị động cần V3." },
+        { "wrong": "Rice grows by farmers.", "right": "Rice is grown by farmers.", "why": "Thiếu \"be\" và V3." },
+        { "wrong": "The problem should solve.", "right": "The problem should be solved.", "why": "modal + be + V3." }
+      ],
+      "tip": "Bài Process trong Writing Task 1 gần như toàn bộ dùng bị động hiện tại đơn: \"is collected\", \"are transported\", \"is heated\".",
+      "quiz": [
+        { "type": "fill", "q": "The letters ___ every morning. (deliver – hiện tại đơn, bị động)", "a": ["are delivered"], "explain": "are + V3." },
+        { "type": "fill", "q": "This house ___ in 1950. (build – quá khứ, bị động)", "a": ["was built"], "explain": "was + V3." },
+        { "type": "mcq", "q": "\"The milk ___ to remove bacteria.\"", "options": ["heats", "is heated", "is heat", "heated is"], "a": 1, "explain": "Quy trình → bị động hiện tại đơn." },
+        { "type": "mcq", "q": "\"New laws ___ to protect wildlife.\"", "options": ["should introduce", "should be introduced", "should introduced", "should be introduce"], "a": 1, "explain": "modal + be + V3." },
+        { "type": "fill", "q": "Many trees ___ down since 2000. (cut – hiện tại hoàn thành, bị động)", "a": ["have been cut"], "explain": "have been + V3." },
+        { "type": "mcq", "q": "Câu bị động của \"People speak Spanish in Mexico\" là:", "options": ["Spanish speaks in Mexico.", "Spanish is spoken in Mexico.", "Spanish is speak in Mexico.", "Spanish was spoke in Mexico."], "a": 1, "explain": "is + V3, bỏ \"by people\"." },
+        { "type": "fill", "q": "Finally, the products ___ to shops. (send – bị động, hiện tại)", "a": ["are sent"], "explain": "send → sent." },
+        { "type": "order", "words": ["is", "the grass", "cut", "every week"], "a": "the grass is cut every week", "explain": "S + is + V3 + thời gian." }
+      ]
+    },
+    {
+      "id": "g14",
+      "title": "Ôn tập chương 2: chọn thì cho đúng",
+      "en": "Chapter 2 review",
+      "level": "B1",
+      "goal": "Chọn thì và dạng động từ phù hợp với mốc thời gian; tránh trộn thì trong một đoạn văn.",
+      "theory": [
+        { "h": "Bản đồ thì theo mốc thời gian", "p": "Mốc đã qua xác định → quá khứ đơn. Từ quá khứ kéo đến nay (since, for, so far) → hiện tại hoàn thành. Tương lai: will (dự đoán), be going to (kế hoạch).", "f": "in 2010 → V2  ·  since 2010 → has V3  ·  by 2030 → will V" },
+        { "h": "Giữ thì nhất quán", "p": "Kể chuyện quá khứ thì giữ quá khứ đơn suốt đoạn; chỉ đổi thì khi mốc thời gian đổi.", "f": "Một mốc thời gian, một thì" }
+      ],
+      "examples": [
+        { "en": "In 1990, only 10% of homes had a computer. Since then, the figure has risen sharply, and it will probably reach 95% by 2030.", "vi": "Năm 1990 chỉ 10% hộ có máy tính. Từ đó con số tăng mạnh và có lẽ sẽ đạt 95% vào năm 2030." }
+      ],
+      "mistakes": [
+        { "wrong": "Last year I have started a new job.", "right": "Last year I started a new job.", "why": "\"Last year\" → quá khứ đơn." },
+        { "wrong": "The tea is pick by hand.", "right": "The tea is picked by hand.", "why": "Bị động cần V3." }
+      ],
+      "tip": "Với biểu đồ có cả quá khứ lẫn dự báo, chia đoạn theo mốc: phần số liệu đã có dùng quá khứ đơn, phần dự báo dùng \"is expected to / will\".",
+      "quiz": [
+        { "type": "mcq", "q": "\"I ___ my keys. I can't find them anywhere.\"", "options": ["lost", "have lost", "lose", "am losing"], "a": 1, "explain": "Kết quả còn ở hiện tại → hiện tại hoàn thành." },
+        { "type": "fill", "q": "She ___ to Canada in 2019. (move)", "a": ["moved"], "explain": "Mốc xác định 2019." },
+        { "type": "fill", "q": "By 2040, the figure ___ to 50%. (increase – dự báo)", "a": ["will increase", "is expected to increase"], "explain": "Dự báo → will." },
+        { "type": "mcq", "q": "\"I'd like ___ a coffee, please.\"", "options": ["having", "to have", "have", "had"], "a": 1, "explain": "would like + to V." },
+        { "type": "fill", "q": "The documents must ___ by Friday. (sign – bị động)", "a": ["be signed"], "explain": "must + be + V3." },
+        { "type": "mcq", "q": "Chọn câu đúng.", "options": ["He can drives a truck.", "He can drive a truck.", "He cans drive a truck.", "He can to drive a truck."], "a": 1, "explain": "can + nguyên mẫu." },
+        { "type": "fill", "q": "I'm thinking about ___ a new laptop. (buy)", "a": ["buying"], "explain": "Sau giới từ \"about\" → V-ing." },
+        { "type": "order", "words": ["has worked", "since 2015", "at this company", "my uncle"], "a": "my uncle has worked at this company since 2015", "explain": "Hiện tại hoàn thành + since." }
+      ]
+    }
+  ]
+}
