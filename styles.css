@@ -590,3 +590,31 @@ mark.w{background:var(--yellow-bg);color:inherit;border-radius:3px;padding:0 2px
   70%{box-shadow:0 0 0 6px color-mix(in srgb,var(--green) 0%,transparent)}
   100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 0%,transparent)}
 }
+
+/* v1.45 · Hồ sơ nhân vật (đổi tên, giới tính, profile theo giới tính) */
+.prof-tag{font-weight:500;color:var(--text)}
+.hero-motto{font-size:.82rem;color:var(--muted);font-style:italic;margin:3px 0 4px}
+.pf-label{font-size:.86rem;font-weight:600;color:var(--muted);margin:0 0 8px}
+.gender-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.gender-btn{
+  display:flex;align-items:center;gap:10px;text-align:left;
+  padding:10px 12px;border-radius:10px;border:1.5px solid var(--line-2);
+  background:var(--bg);cursor:pointer;transition:border-color .12s,background .12s;
+}
+.gender-btn img{border-radius:8px;background:var(--bg-2);object-fit:contain;flex:none}
+.gender-btn.on{border-color:var(--blue);background:var(--blue-bg)}
+.name-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.prof-grid{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.prof-card{
+  display:flex;align-items:flex-start;gap:11px;text-align:left;width:100%;
+  padding:11px 13px;border-radius:10px;border:1.5px solid var(--line-2);
+  background:var(--bg);cursor:pointer;transition:border-color .12s,background .12s;
+}
+.prof-card.on{border-color:var(--blue);background:var(--blue-bg)}
+.pf-em{font-size:1.45rem;line-height:1.2;flex:none}
+.pf-t{font-weight:600;font-size:.94rem}
+.pf-f{font-size:.76rem;font-weight:600;color:var(--blue-tx);margin-top:3px}
+.prof-sum{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-weight:600;font-size:.94rem;list-style:none}
+.prof-sum::-webkit-details-marker{display:none}
+.prof-details[open] .prof-sum span:last-child{display:none}
+.onb-box{max-width:440px;width:92vw;max-height:88vh;overflow-y:auto;text-align:left;padding:20px}

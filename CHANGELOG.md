@@ -2,6 +2,10 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.45.0 · 2026-12-09
+- Thêm **Hồ sơ nhân vật đầy đủ**: đổi tên (kèm gợi ý tên theo giới tính), chọn giới tính **Nam / Nữ**, chọn **3 hình mẫu nhân vật** phù hợp từng giới tính (*Chiến binh / Nữ hiệp · Pháp sư / Nữ pháp sư · Xạ thủ / Nữ cung thủ*), khẩu hiệu mục tiêu và màn hình tạo nhân vật cho người mới.
+- Bổ sung trọn bộ **10 ảnh tiến hóa nhân vật Nữ** (`img/hero/female/hero-01.webp` → `hero-10.webp`) đồng bộ phong cách pixel-art chibi với bản Nam, tự động đồng bộ danh hiệu bậc, báo cáo tuần và ảnh đại diện + lớp nhân vật trong **Thế giới Phiêu lưu 3D**.
+
 ## 1.44.2 · 2026-12-09
 - Sửa lỗi **Kiểm tra đầu vào** không cộng EXP và chỉ số kỹ năng như thông báo: lần thi đầu nay cộng thật tối đa **150 EXP** (theo tỷ lệ câu trả lời đúng) phân bổ vào 4 kỹ năng đã kiểm tra (`Từ vựng`, `Ngữ pháp`, `Đọc`, `Nghe`), kèm cơ chế cộng bù tự động 1 lần cho người học đã hoàn thành kiểm tra đầu vào trước bản này.
 

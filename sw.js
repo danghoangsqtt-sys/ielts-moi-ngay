@@ -1,5 +1,5 @@
 // Service worker: chạy offline + nhắc học nền (Android Chrome, nếu máy cho phép).
-const VERSION = 'ielts-v62';
+const VERSION = 'ielts-v63';
 // Gói hình game lưu ở kho riêng: đổi mã app (VERSION) không phải tải lại hình. Sửa hình thì tăng số này.
 const ASSET_CACHE = 'ielts-assets-v2';
 // Mô hình 3D: lưu sẵn vào kho hình lúc cài (thiếu mới tải), không tải lại mỗi lần đổi VERSION
@@ -35,7 +35,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request; const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
-  if (url.pathname.includes('/assets/') && !url.pathname.endsWith('.json')) { // hình: lấy trên máy trước, thiếu mới tải
+  if ((url.pathname.includes('/assets/') && !url.pathname.endsWith('.json')) || url.pathname.includes('/img/hero/female/')) { // hình game & nhân vật nữ: lấy trên máy trước, thiếu mới tải
     e.respondWith(caches.open(ASSET_CACHE).then(async (cache) => (await cache.match(req)) || fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()); return res; })));
     return;
   }

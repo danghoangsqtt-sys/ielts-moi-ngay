@@ -1,5 +1,5 @@
 // Toàn bộ hằng số cân bằng và cấu hình cốt lõi của IELTS Mỗi Ngày (Task 1.4).
-export const APP_VERSION = '1.44.2'; // tăng cùng VERSION trong sw.js
+export const APP_VERSION = '1.45.0'; // tăng cùng VERSION trong sw.js
 export const SCHEMA_VERSION = 5;
 export const SEEN_CORRECT_DAYS = 14;
 export const QTYPE_LABEL = {
@@ -63,15 +63,50 @@ export const TIERS = [
   { band: 2, img: 2, name: 'Học việc từ vựng', en: 'Word Apprentice', d: 'Áo khoác học viện, khăn đỏ, kiếm bút chì, chữ cái bay quanh tay.' },
   { band: 3, img: 3, name: 'Cận vệ ngữ pháp', en: 'Grammar Squire', d: 'Giáp da khắc rune xanh, khiên hình cuốn sách.' },
   { band: 3.5, img: 4, name: 'Kỹ sư ngôn ngữ sơ cấp', en: 'Junior Language Engineer', d: 'Găng cơ khí, kính bảo hộ, bảng chữ ba chiều.' },
-  { band: 4, img: 5, name: 'Hiệp sĩ từ điển', en: 'Lexicon Knight', d: 'Giáp bạc viền vàng, khiên từ điển, kiếm rune.' },
-  { band: 4.5, img: 6, name: 'Xạ thủ cú pháp', en: 'Syntax Ranger', d: 'Áo choàng xanh rừng, cung ánh sáng, tên đầu chữ.' },
-  { band: 5, img: 7, name: 'Pháp sư hùng biện', en: 'Rhetoric Mage', d: 'Áo pháp sư thêu vàng, sách phép bay, vòng phù chú.' },
-  { band: 5.5, img: 8, name: 'Kiếm thánh đa ngữ', en: 'Polyglot Blademaster', d: 'Giáp đen đỏ, katana chữ lửa, sóng âm quanh người.' },
-  { band: 6.5, img: 9, name: 'Đại hiền giả ngôn từ', en: 'Archsage of Words', d: 'Giáp trắng vàng, cánh bằng trang sách, vương miện bút lông.' },
-  { band: 7.5, img: 9, aura: true, name: 'Đại hiền giả thức tỉnh', en: 'Awakened Archsage', d: 'Hào quang vàng bao quanh, sách phép tự mở, chữ bay thành vòng.' },
-  { band: 8.5, img: 10, name: 'Thần ngôn ngữ', en: 'God of Lang', d: 'Giáp thần đen vàng, áo choàng sao, hào quang chữ, kiếm ánh sáng.' },
+  { band: 4, img: 5, name: 'Hiệp sĩ từ điển', fName: 'Nữ hiệp từ điển', en: 'Lexicon Knight', d: 'Giáp bạc viền vàng, khiên từ điển, kiếm rune.' },
+  { band: 4.5, img: 6, name: 'Xạ thủ cú pháp', fName: 'Nữ xạ thủ cú pháp', en: 'Syntax Ranger', d: 'Áo choàng xanh rừng, cung ánh sáng, tên đầu chữ.' },
+  { band: 5, img: 7, name: 'Pháp sư hùng biện', fName: 'Nữ pháp sư hùng biện', en: 'Rhetoric Mage', d: 'Áo pháp sư thêu vàng, sách phép bay, vòng phù chú.' },
+  { band: 5.5, img: 8, name: 'Kiếm thánh đa ngữ', fName: 'Nữ kiếm thánh đa ngữ', en: 'Polyglot Blademaster', d: 'Giáp đen đỏ, katana chữ lửa, sóng âm quanh người.' },
+  { band: 6.5, img: 9, name: 'Đại hiền giả ngôn từ', fName: 'Nữ hiền giả ngôn từ', en: 'Archsage of Words', d: 'Giáp trắng vàng, cánh bằng trang sách, vương miện bút lông.' },
+  { band: 7.5, img: 9, aura: true, name: 'Đại hiền giả thức tỉnh', fName: 'Nữ hiền giả thức tỉnh', en: 'Awakened Archsage', d: 'Hào quang vàng bao quanh, sách phép tự mở, chữ bay thành vòng.' },
+  { band: 8.5, img: 10, name: 'Thần ngôn ngữ', fName: 'Nữ thần ngôn ngữ', en: 'God of Lang', d: 'Giáp thần đen vàng, áo choàng sao, hào quang chữ, kiếm ánh sáng.' },
 ];
 export const TOP = TIERS.length - 1;
+export const tierTitle = (i, gender = 'male') => {
+  const t = TIERS[Math.max(0, Math.min(TOP, i || 0))];
+  return gender === 'female' && t.fName ? t.fName : t.name;
+};
+export const tierImg = (i, gender = 'male') => {
+  const t = TIERS[Math.max(0, Math.min(TOP, i || 0))];
+  const num = String(t.img).padStart(2, '0');
+  return gender === 'female' ? `./img/hero/female/hero-${num}.webp` : `./img/hero/hero-${num}.webp`;
+};
+export const HERO_NAMES = {
+  male: ['Lin', 'Minh', 'Đăng', 'Khôi', 'Hải'],
+  female: ['Linh', 'Vy', 'Hạ', 'Nhi', 'An'],
+};
+export const HERO_PROFILES = {
+  warrior: {
+    id: 'warrior', em: '⚔️', cls3d: 'knight', focus: 'Đều cả 4 kỹ năng',
+    male: { name: 'Chiến binh Toàn diện', desc: 'Cân bằng 4 kỹ năng, kiên trì bứt phá từng bậc.' },
+    female: { name: 'Nữ hiệp Toàn diện', desc: 'Cân bằng 4 kỹ năng, bản lĩnh bứt phá từng bậc.' },
+  },
+  scholar: {
+    id: 'scholar', em: '🔮', cls3d: 'mage', focus: 'Đọc · Viết · Ngữ pháp',
+    male: { name: 'Pháp sư Học thuật', desc: 'Chiều sâu Ngữ pháp, Đọc và Viết chuẩn Band 7.5–8.5.' },
+    female: { name: 'Nữ pháp sư Học thuật', desc: 'Chiều sâu Ngữ pháp, Đọc và Viết chuẩn Band 7.5–8.5.' },
+  },
+  ranger: {
+    id: 'ranger', em: '🏹', cls3d: 'rogue', focus: 'Nghe · Nói · Phát âm',
+    male: { name: 'Xạ thủ Phản xạ', desc: 'Luyện Nghe, Nói và Phát âm trôi chảy tự nhiên.' },
+    female: { name: 'Nữ cung thủ Phản xạ', desc: 'Luyện Nghe, Nói và Phát âm trôi chảy tự nhiên.' },
+  },
+};
+export const profileOf = (id = 'warrior', gender = 'male') => {
+  const p = HERO_PROFILES[id] || HERO_PROFILES.warrior;
+  const g = gender === 'female' ? p.female : p.male;
+  return { id: p.id, em: p.em, cls3d: p.cls3d, focus: p.focus, name: g.name, desc: g.desc };
+};
 export const STAT_COST = [2, 4, 7, 11, 16, 23, 32, 45, 65, 95];
 
 export const PROMO = [null,

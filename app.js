@@ -5,6 +5,7 @@ import {
   ASSET_CACHE, MODULE_NAMES, SKILLS, STATS, TIERS, TOP, STAT_COST, PROMO, ESSAYS,
   DIFF, ITEMS, COSMETICS, DISCIPLINE, DISCIPLINE_MODES, discRule, GATES, SEC, SELF, PHASES,
   SEEN_CORRECT_DAYS, QTYPE_LABEL, WRITING_RUBRIC,
+  tierTitle, tierImg, HERO_NAMES, HERO_PROFILES, profileOf,
 } from './js/balance.js';
 import { $, esc, DAY, pad, dstr, sod, parseDay, shuffle, norm, fb, wordsOf, seededShuffle, toast, download, pic, spk } from './js/utils.js';
 import { all, get, put, putMany, delMany, clearStore, getMeta, setMeta, updateMeta, settings, remindTimesOf } from './js/db.js';
@@ -300,6 +301,7 @@ async function viewGames(el) {
     return W3D.mountWorld3d(el, {
       getCards: async () => (await all('cards')).filter((c) => c.type !== 'grammar'),
       getRank: () => RANK,
+      getHero: () => hero(),
       getWallet: () => wallet(),
       spendGold: (n) => spend('gold', n),
       rewardBattle: async ({ sk, exp, gold, logKind }) => {
@@ -927,11 +929,25 @@ async function loadRank() { // chưa có meta.rank: tạo bậc 0, chỉ số kh
   const r = await getMeta('rank'); RANK = { ...r, st: { ...blankSt(), ...r.st }, promo: r.promo || {} }; return RANK;
 }
 const tierOf = () => RANK.tier || 0;
-const titleOf = () => TIERS[tierOf()].name;
-const tierImg = (i) => `./img/hero/hero-${String(TIERS[i].img).padStart(2, '0')}.webp`;
+const titleOf = (g = 'male') => tierTitle(tierOf(), g);
 async function hero() {
   const h = await getMeta('hero', {});
-  return { name: 'Lin', xp: {}, ...h, xp: { ...(h.xp || {}) } };
+  const gender = h.gender === 'female' ? 'female' : 'male';
+  const profile = HERO_PROFILES[h.profile] ? h.profile : 'warrior';
+  const defName = gender === 'female' ? 'Linh' : 'Lin';
+  return { name: defName, motto: '', xp: {}, ...h, name: (h.name || defName).trim() || defName, gender, profile, motto: String(h.motto || '').trim(), xp: { ...(h.xp || {}) } };
+}
+async function saveHeroProfile({ name, gender, profile, motto }) {
+  const g = gender === 'female' ? 'female' : 'male';
+  const p = HERO_PROFILES[profile] ? profile : 'warrior';
+  const cleanName = String(name || '').trim().slice(0, 24) || (g === 'female' ? 'Linh' : 'Lin');
+  const cleanMotto = String(motto || '').trim().slice(0, 60);
+  await updateMeta('hero', (x) => { x.name = cleanName; x.gender = g; x.profile = p; x.motto = cleanMotto; }, {});
+  await setMeta('profileDone', true);
+  // Đồng bộ lớp nhân vật 3D mặc định theo profile đã chọn
+  const cls3d = HERO_PROFILES[p].cls3d;
+  await updateMeta('w3d', (w) => { w.cls = cls3d; }, {});
+  await updateMeta('rpg', (r) => { r.heroCls = cls3d; }, {});
 }
 const totalXP = (h) => Object.values(h.xp).reduce((a, b) => a + b, 0);
 const pts = (x) => (x >= 10 ? Math.floor(x) : Math.floor(x * 10) / 10);
@@ -971,16 +987,18 @@ async function rankIntro() {
   });
 }
 function heroArt(h, size = 200, i = tierOf()) {
-  return `<img class="heroimg ${TIERS[i].aura ? 'aura' : ''}" src="${tierImg(i)}" width="${size}" height="${size}" alt="${esc(TIERS[i].name)}" decoding="async">`;
+  const g = h?.gender === 'female' ? 'female' : 'male';
+  const alt = tierTitle(i, g);
+  return `<img class="heroimg ${TIERS[i].aura ? 'aura' : ''}" src="${tierImg(i, g)}" width="${size}" height="${size}" alt="${esc(alt)}" decoding="async" onerror="this.onerror=null;this.src='${tierImg(i, 'male')}'">`;
 }
 const bandBadge = (b, cls = '') => `<div class="bbadge ${cls}"><small>BAND</small><b>${fb(b)}</b></div>`;
 const statChips = (r) => `<div class="bchips">${STATS.map((k) => `<span class="${(r.st[k] || 0) >= 100 ? 'full' : k === statLow(r) ? 'weak' : ''}">${SKILLS[k].em} ${SKILLS[k].name}<b>${pts(r.st[k] || 0)}</b></span>`).join('')}</div>`;
-function showRankUp(t) {
-  const nx = TIERS[t + 1];
+async function showRankUp(t) {
+  const h = await hero(); const g = h.gender; const nx = TIERS[t + 1];
   celebrate({
-    kind: 'evo', key: 'rank', title: 'THĂNG BẬC!', icon: `<div class="lvhero">${heroArt(null, 180, t)}</div>${bandBadge(TIERS[t].band, 'mini')}`,
-    head: `Bậc ${t} · ${TIERS[t].name}`, sub: TIERS[t].en,
-    body: `<div class="muted small" style="margin-top:8px">🎉 Mở khoá dạng mới: ${TIERS[t].d}</div><div class="small" style="margin-top:8px">${nx ? `Bậc tiếp theo: <b>${nx.name}</b> · Band ${fb(nx.band)}. 7 chỉ số bắt đầu lại từ 0, mỗi điểm cần ${STAT_COST[t]} EXP.` : '👑 Bạn đã đạt bậc cao nhất!'}</div>`
+    kind: 'evo', key: 'rank', title: 'THĂNG BẬC!', icon: `<div class="lvhero">${heroArt(h, 180, t)}</div>${bandBadge(TIERS[t].band, 'mini')}`,
+    head: `Bậc ${t} · ${tierTitle(t, g)}`, sub: TIERS[t].en,
+    body: `<div class="muted small" style="margin-top:8px">🎉 Mở khoá dạng mới: ${TIERS[t].d}</div><div class="small" style="margin-top:8px">${nx ? `Bậc tiếp theo: <b>${tierTitle(t + 1, g)}</b> · Band ${fb(nx.band)}. 7 chỉ số bắt đầu lại từ 0, mỗi điểm cần ${STAT_COST[t]} EXP.` : '👑 Bạn đã đạt bậc cao nhất!'}</div>`
   });
 }
 // Hộp chúc mừng dùng chung: thăng bậc, mở rương, thành tích, xong nhiệm vụ lớn. Có hàng đợi để không chồng nhau.
@@ -1007,28 +1025,128 @@ function celebNext() {
 async function heroCardHTML() {
   const h = await hero(); const r = RANK; const t = r.tier; const eq = await getMeta('equip', {});
   const pet = COSMETICS.find((c) => c.id === eq.pet); const ttl = COSMETICS.find((c) => c.id === eq.title);
+  const pf = profileOf(h.profile, h.gender);
   return `<div class="herocard" data-hero><div class="hc-art">${heroArt(h, 96)}${pet ? `<span class="hc-pet">${pet.em}</span>` : ''}</div><div class="grow">
-    <div style="font-weight:700">${esc(h.name)} <span class="tag yellow">Bậc ${t} · Band ${fb(TIERS[t].band)}</span></div><div class="muted small">${titleOf()}${ttl ? ` · <span class="tag purple">${ttl.name}</span>` : ''}</div>
+    <div style="font-weight:700">${esc(h.name)} <span class="tag yellow">Bậc ${t} · Band ${fb(TIERS[t].band)}</span></div><div class="muted small">${tierTitle(t, h.gender)} · <span class="prof-tag">${pf.em} ${esc(pf.name)}</span>${ttl ? ` · <span class="tag purple">${ttl.name}</span>` : ''}</div>
+    ${h.motto ? `<div class="hero-motto">“${esc(h.motto)}”</div>` : ''}
     <div class="xpbar ${statFull(r) ? 'ready' : ''}"><i style="width:${t >= TOP ? 100 : statAvg(r)}%"></i></div><div class="muted small">${rankLine(r)}</div></div><span class="muted">›</span></div>`;
 }
 const rankLine = (r) => r.tier >= TOP ? '👑 Bậc cao nhất' : statFull(r) ? (promoLocked(r) ? '⏳ Đủ chỉ số · thi lại vào ngày mai' : `⚔️ Đủ chỉ số! Thi lên Bậc ${r.tier + 1}`) : `Chỉ số ${Math.floor(statAvg(r))}% · thấp nhất: ${SKILLS[statLow(r)].em} ${SKILLS[statLow(r)].name} ${pts(r.st[statLow(r)] || 0)}/100`;
 const promoSpec = (t) => { const P = PROMO[t]; return `${2 * P.n + 4}+ câu, ${P.pas} bài đọc, ${P.pas} bài nghe${P.words ? `, viết ≥ ${P.words} từ` : ''} · ${P.sec} giây/câu · cần đúng ${P.pass}%`; };
+function profileFormHTML(draft, tierIdx) {
+  const g = draft.gender === 'female' ? 'female' : 'male';
+  const pId = HERO_PROFILES[draft.profile] ? draft.profile : 'warrior';
+  const names = HERO_NAMES[g];
+  return `<div class="prof-form">
+    <div class="pf-label">Giới tính nhân vật</div>
+    <div class="gender-row">
+      <button type="button" class="gender-btn ${g === 'male' ? 'on' : ''}" data-pg="male">
+        <img src="${tierImg(tierIdx, 'male')}" width="48" height="48" alt="">
+        <div><b>Nam</b><div class="muted small">10 cấp tiến hóa Nam</div></div>
+      </button>
+      <button type="button" class="gender-btn ${g === 'female' ? 'on' : ''}" data-pg="female">
+        <img src="${tierImg(tierIdx, 'female')}" width="48" height="48" alt="" onerror="this.onerror=null;this.src='${tierImg(tierIdx, 'male')}'">
+        <div><b>Nữ</b><div class="muted small">10 cấp tiến hóa Nữ</div></div>
+      </button>
+    </div>
+    <label for="hname">Tên nhân vật</label>
+    <input type="text" id="hname" value="${esc(draft.name)}" maxlength="24" placeholder="Nhập tên của bạn…">
+    <div class="name-chips">${names.map((n) => `<button type="button" class="chip ${draft.name === n ? 'on' : ''}" data-pn="${esc(n)}">${esc(n)}</button>`).join('')}</div>
+    <div class="pf-label" style="margin-top:14px">Hình mẫu nhân vật (${g === 'female' ? 'Nữ' : 'Nam'})</div>
+    <div class="prof-grid">${Object.values(HERO_PROFILES).map((x) => {
+      const info = g === 'female' ? x.female : x.male;
+      return `<button type="button" class="prof-card ${pId === x.id ? 'on' : ''}" data-pp="${x.id}">
+        <span class="pf-em">${x.em}</span>
+        <div class="grow"><div class="pf-t">${esc(info.name)}</div><div class="muted small">${esc(info.desc)}</div><div class="pf-f">${esc(x.focus)}</div></div>
+      </button>`;
+    }).join('')}</div>
+    <label for="hmotto">Khẩu hiệu mục tiêu (tuỳ chọn)</label>
+    <input type="text" id="hmotto" value="${esc(draft.motto || '')}" maxlength="60" placeholder="VD: Chinh phục Band 8.0 trong năm nay!">
+  </div>`;
+}
+function bindProfileForm(root, draft, onDraftChange) {
+  root.querySelectorAll('[data-pg]').forEach((b) => b.onclick = () => {
+    const nextG = b.dataset.pg;
+    if (draft.gender === nextG) return;
+    const prevDefs = HERO_NAMES[draft.gender] || [];
+    if (!draft.name || prevDefs.includes(draft.name)) draft.name = HERO_NAMES[nextG][0];
+    draft.gender = nextG;
+    onDraftChange();
+  });
+  root.querySelectorAll('[data-pp]').forEach((b) => b.onclick = () => { draft.profile = b.dataset.pp; onDraftChange(); });
+  root.querySelectorAll('[data-pn]').forEach((b) => b.onclick = () => { draft.name = b.dataset.pn; const inp = root.querySelector('#hname'); if (inp) inp.value = draft.name; onDraftChange(); });
+  const ni = root.querySelector('#hname'); if (ni) ni.oninput = (e) => { draft.name = e.target.value; };
+  const mi = root.querySelector('#hmotto'); if (mi) mi.oninput = (e) => { draft.motto = e.target.value; };
+}
 async function viewHero(el) {
   const h = await hero(); const r = RANK; const t = r.tier; const nx = TIERS[t + 1];
-  el.innerHTML = `<div class="center hero-stage">${heroArt(h, 260)}</div>
-  <div class="center"><div style="font-size:1.4rem;font-weight:700">${esc(h.name)}</div><div class="muted">Bậc ${t} · Band ${fb(TIERS[t].band)} · ${TIERS[t].name} <span class="small">(${TIERS[t].en})</span></div><div class="muted small">${Math.round(totalXP(h)).toLocaleString('vi-VN')} EXP trọn đời</div></div>
+  const pf = profileOf(h.profile, h.gender);
+  const draft = { name: h.name, gender: h.gender, profile: h.profile, motto: h.motto };
+  el.innerHTML = `<div class="center hero-stage">${heroArt(h, 240)}</div>
+  <div class="center">
+    <div style="font-size:1.4rem;font-weight:700">${esc(h.name)}</div>
+    <div class="muted">Bậc ${t} · Band ${fb(TIERS[t].band)} · ${tierTitle(t, h.gender)} <span class="small">(${TIERS[t].en})</span></div>
+    <div style="margin-top:6px"><span class="tag blue">${pf.em} ${esc(pf.name)}</span> <span class="tag">${h.gender === 'female' ? '👧 Nữ' : '👦 Nam'}</span></div>
+    ${h.motto ? `<div class="hero-motto center" style="margin-top:6px">“${esc(h.motto)}”</div>` : ''}
+    <div class="muted small" style="margin-top:4px">${Math.round(totalXP(h)).toLocaleString('vi-VN')} EXP trọn đời</div>
+  </div>
   <div class="xpbar ${statFull(r) ? 'ready' : ''}" style="margin:10px 0 4px"><i style="width:${t >= TOP ? 100 : statAvg(r)}%"></i></div><div class="muted small center">${rankLine(r)}</div>
+  <details class="card prof-details" id="profDetails" style="margin-top:12px">
+    <summary class="prof-sum"><span>✏️ Đổi tên, giới tính & hình mẫu nhân vật</span><span class="muted small">Mở</span></summary>
+    <div id="profBox" style="margin-top:12px"></div>
+  </details>
   ${nx ? `<div class="section">Chỉ số bậc ${t} → ${t + 1}</div>
   ${STATS.map((k) => { const v = r.st[k] || 0; return `<div class="statrow"><span class="sn">${SKILLS[k].em} ${SKILLS[k].name}</span><span class="sb"><i style="width:${Math.min(100, v)}%;background:${SKILLS[k].color}"></i></span><b>${pts(v)}</b></div>`; }).join('')}
   <p class="muted small">Ở bậc này mỗi điểm chỉ số cần <b>${STAT_COST[t]} EXP</b> của đúng kỹ năng đó (làm bài đọc → Đọc). Đủ 100 cả 7 chỉ số mới được thi lên bậc.</p>
   <div class="callout ${statFull(r) ? 'blue' : ''}"><div class="ci">⚔️</div><div class="grow small"><b>Thử thách lên Bậc ${t + 1} (Band ${fb(nx.band)})</b><br>${promoSpec(t + 1)}${r.promo?.tries ? `<br>Đã thi ${r.promo.tries} lần · tốt nhất ${r.promo.best}%` : ''}</div>${statFull(r) && !promoLocked(r) ? '<button class="btn primary" id="promo">Thi</button>' : ''}</div>` : ''}
-  <div class="section">Hành trình 11 bậc</div>
-  <p class="muted small" style="margin-top:0">Bậc 0 Tân binh (Band 0) tới bậc 10 God (Band 8.5). Càng lên cao, chỉ số càng đắt và đề càng khó.</p>
-  <div class="tiergrid">${TIERS.map((x, i) => `<div class="tier ${i <= t ? '' : 'locked'} ${i === t ? 'cur' : ''}"><img class="${x.aura ? 'aura' : ''}" src="${tierImg(i)}" alt="" loading="lazy"><b>${i}. ${x.name}</b><span>Band ${fb(x.band)}${i > t && i ? ` · ${STAT_COST[i - 1]} EXP/điểm` : ''}</span></div>`).join('')}</div>
-  <div class="section">Tuỳ chỉnh</div>
-  <label for="hname" style="margin-top:0">Tên nhân vật</label><input type="text" id="hname" value="${esc(h.name)}" maxlength="16">`;
-  $('#hname').onchange = async (e) => { const name = e.target.value.trim() || 'Lin'; await updateMeta('hero', (x) => { x.name = name; }, {}); viewHero(el); };
+  <div class="section">Hành trình 11 bậc (${h.gender === 'female' ? 'Nữ' : 'Nam'})</div>
+  <p class="muted small" style="margin-top:0">Bậc 0 Tân binh (Band 0) tới bậc 10 ${tierTitle(TOP, h.gender)} (Band 8.5). Càng lên cao, chỉ số càng đắt và đề càng khó.</p>
+  <div class="tiergrid">${TIERS.map((x, i) => `<div class="tier ${i <= t ? '' : 'locked'} ${i === t ? 'cur' : ''}"><img class="${x.aura ? 'aura' : ''}" src="${tierImg(i, h.gender)}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${tierImg(i, 'male')}'"><b>${i}. ${tierTitle(i, h.gender)}</b><span>Band ${fb(x.band)}${i > t && i ? ` · ${STAT_COST[i - 1]} EXP/điểm` : ''}</span></div>`).join('')}</div>`;
+  const rerenderForm = () => {
+    const box = $('#profBox'); if (!box) return;
+    box.innerHTML = `${profileFormHTML(draft, t)}<button class="btn primary block" style="margin-top:14px" id="saveProf">Lưu hồ sơ nhân vật</button>`;
+    // Cập nhật ảnh xem trước ngay khi đổi giới tính
+    const st = el.querySelector('.hero-stage');
+    if (st) st.innerHTML = heroArt({ gender: draft.gender }, 240, t);
+    bindProfileForm(box, draft, rerenderForm);
+    $('#saveProf').onclick = async () => {
+      await saveHeroProfile(draft);
+      toast('✅ Đã lưu hồ sơ nhân vật!');
+      viewHero(el);
+    };
+  };
+  rerenderForm();
   $('#promo') && ($('#promo').onclick = () => startTest('promo', t + 1));
+}
+async function maybeProfileOnboarding() {
+  if (await getMeta('profileDone', false)) return;
+  const h = await hero();
+  // Người học đã có tiến độ trước bản 1.45.0: đánh dấu đã qua onboarding để không làm phiền
+  if (totalXP(h) > 0 || (await getMeta('placement', null))) { await setMeta('profileDone', true); return; }
+  const draft = { name: h.name, gender: h.gender, profile: h.profile, motto: '' };
+  const d = document.createElement('div'); d.className = 'lvup onb-wrap';
+  const draw = () => {
+    d.innerHTML = `<div class="lvbox onb-box">
+      <div class="center" style="margin-bottom:8px">${heroArt({ gender: draft.gender }, 116, 0)}</div>
+      <div style="font-size:1.25rem;font-weight:700;text-align:center">Tạo nhân vật học IELTS</div>
+      <p class="muted small center" style="margin:4px 0 12px">Chọn giới tính, tên và hình mẫu nhân vật đồng hành cùng bạn từ Band 0 lên 8.5 (có thể đổi lại bất kỳ lúc nào).</p>
+      ${profileFormHTML(draft, 0)}
+      <div class="row" style="margin-top:14px">
+        <button type="button" class="btn" id="onbSkip">Để sau</button>
+        <button type="button" class="btn primary grow" id="onbSave">Bắt đầu hành trình →</button>
+      </div>
+    </div>`;
+    bindProfileForm(d, draft, draw);
+    d.querySelector('#onbSkip').onclick = async () => { await setMeta('profileDone', true); d.remove(); };
+    d.querySelector('#onbSave').onclick = async () => {
+      await saveHeroProfile(draft);
+      d.remove();
+      toast(`✨ Chào mừng ${draft.name || (draft.gender === 'female' ? 'Linh' : 'Lin')}!`);
+      render();
+    };
+  };
+  draw();
+  document.body.appendChild(d);
 }
 /* ================= Kinh tế game: vàng, kim cương, vật phẩm ================= */
 async function wallet() { return { gold: 0, gems: 0, ...(await getMeta('wallet', {})) }; }
@@ -1881,8 +1999,9 @@ Nội dung:\n${String(latestW.text || '').slice(0, 2200)}` : '';
   const last7 = Array.from({ length: 7 }, (_, i) => dstr(Date.now() - (6 - i) * DAY)).map((k) => { const x = log[k] || {}; const sl = Array.isArray(disc.slots?.[k]) ? disc.slots[k].filter(Boolean).length : 0; return `- ${k} (${sl}/3 phiên): ôn ${x.reviews || 0} thẻ, game ${x.games || 0}, ngữ pháp ${x.grammar || 0}, nghe ${x.listening || 0}, đọc ${x.reading || 0}, nói ${x.speak || 0}, viết ${x.words || 0} từ, phát âm ${x.pron || 0}, IPA ${x.ipa || 0}${x.frozen && !studied(x) ? ' (bùa giữ chuỗi)' : ''}`; }).join('\n');
   const weak = cards.filter((c) => c.type !== 'grammar' && (c.hard || (c.lapses || 0) >= 2 || (c.weak || 0) > 0)).sort((a, b) => ((b.lapses || 0) + (b.weak || 0)) - ((a.lapses || 0) + (a.weak || 0))).slice(0, 20).map((c) => `${c.front} (${c.back})`);
   const lessons = [...new Set(cards.map((c) => c.lesson))];
+  const pf = profileOf(h.profile, h.gender);
   return `BÁO CÁO HỌC IELTS · ${dstr()}
-Nhân vật: ${h.name}, Bậc ${RANK.tier} (Band ${fb(TIERS[RANK.tier].band)}), ${Math.round(totalXP(h))} EXP trọn đời · vàng ${w.gold}, kim cương ${w.gems} · chuỗi ${streak(log)} ngày
+Nhân vật: ${h.name} (${h.gender === 'female' ? 'Nữ' : 'Nam'} · ${pf.name}), Bậc ${RANK.tier} (Band ${fb(TIERS[RANK.tier].band)}), ${Math.round(totalXP(h))} EXP trọn đời · vàng ${w.gold}, kim cương ${w.gems} · chuỗi ${streak(log)} ngày
 Mục tiêu: Band ${S2.target || 6.5}
 Chỉ số bậc này (0–100): ${STATS.map((k) => `${SKILLS[k].name} ${pts(RANK.st[k] || 0)}`).join(', ')}${RANK.promo?.tries ? ` · thử thách thăng bậc: ${RANK.promo.tries} lần, tốt nhất ${RANK.promo.best}%` : ''}
 ${pl ? `Kiểm tra đầu vào (${pl.date}): ước tính Band ${pl.overall}; ${Object.entries(pl.bands).map(([k, b]) => `${SKILLS[k].name} ${b}`).join(', ')}; trọng tâm ${pl.focus.map((k) => SKILLS[k].name).join(', ')}` : 'Chưa làm kiểm tra đầu vào'}
@@ -2492,7 +2611,7 @@ async function boot() {
     const { due } = await queueInfo();
     if (due.length) { state.tab = 'review'; setTimeout(() => toast(`Có ${due.length} thẻ đang chờ, ôn luôn nhé 💪`, 3000), 400); }
   }
-  render(); setTimeout(rankIntro, 600);
+  render(); setTimeout(async () => { await maybeProfileOnboarding(); if (!document.querySelector('.onb-wrap')) rankIntro(); }, 600);
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !session && !state.sub) render(); });
 boot();

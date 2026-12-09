@@ -23,7 +23,7 @@ import { makeSandbox, SB_MATS, CONSUMABLES, bagOf } from './w3d/sandbox.js';
 import { runPuzzle, PUZZLES } from './w3d/puzzles.js';
 import { AUTHOR, aboutHtml } from './about.js';
 Object.assign(MATS, SB_MATS); MATS.wood.en ||= 'wood'; MATS.rope.en ||= 'rope';
-import { TIERS, SKILLS, STATS } from './balance.js';
+import { TIERS, SKILLS, STATS, tierImg, tierTitle, HERO_PROFILES } from './balance.js';
 import { esc, dstr, shuffle, norm } from './utils.js';
 import { getMeta, setMeta } from './db.js';
 import { speak, speakDialog, SR, recognize } from './speech.js';
@@ -162,7 +162,9 @@ async function mountInner(el, host) {
   const later = (fn, ms) => { const id = setTimeout(() => { timers.delete(id); if (!dead) fn(); }, ms); timers.add(id); return id; };
   const listen = async () => { mic = recognize(); try { return await mic.done; } finally { mic = null; } };
 
-  const S = { ...DEF_SET, ...(await getMeta('w3d', {})) };
+  const heroMeta = (await host.getHero?.()) || { name: 'Lin', gender: 'male', profile: 'warrior' };
+  const defCls = HERO_PROFILES[heroMeta.profile]?.cls3d || DEF_SET.cls;
+  const S = { ...DEF_SET, cls: defCls, ...(await getMeta('w3d', {})) };
   let rpg = await getRpg();
   if (!rpg.gear) rpg = await saveRpg((r) => { ensureGear(r); });
   const GT = () => gearTotals(rpg.gear);
@@ -184,8 +186,8 @@ async function mountInner(el, host) {
     <div class="w3d-load"><div class="w3d-spin"></div><div>Đang dựng thế giới…</div><div class="w3d-by">Trò chơi của ${esc(AUTHOR.name)} · ${esc(AUTHOR.org)}</div></div>
     <div class="w3d-top">
       <div class="w3d-me w3d-glass">
-        <div class="w3d-ava"><span class="clip"><img alt="" src="./img/hero/hero-${String(tier.img).padStart(2, '0')}.webp"></span><span class="rk">Bậc ${tierIdx}</span></div>
-        <div class="w3d-bars"><div class="nm">${esc(tier.name)} <small>Band ${tier.band}</small></div>
+        <div class="w3d-ava"><span class="clip"><img alt="" src="${tierImg(tierIdx, heroMeta.gender)}" onerror="this.onerror=null;this.src='${tierImg(tierIdx, 'male')}'"></span><span class="rk">Bậc ${tierIdx}</span></div>
+        <div class="w3d-bars"><div class="nm">${esc(heroMeta.name || tierTitle(tierIdx, heroMeta.gender))} <small>Band ${tier.band}</small></div>
           <div class="bar hp"><i id="wHp"></i></div><div class="bar xp" title="Tiến độ chỉ số lên bậc"><i id="wXp"></i></div></div>
       </div>
       <div class="w3d-money"><span class="pill w3d-glass">🪙 <b id="wGold">0</b></span><span class="pill w3d-glass">🔮 <b id="wOrbs">0</b></span></div>
