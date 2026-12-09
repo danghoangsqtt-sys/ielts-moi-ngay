@@ -561,3 +561,23 @@ mark.w{background:var(--yellow-bg);color:inherit;border-radius:3px;padding:0 2px
   /* Giữ 1 cột ở danh sách trong mục xổ (lịch sử, bản ghi), lộ trình và hộp thưởng */
   .toggle .list,.pathlv .list,.cbox .list,.lvbox .list,.list.one-col{display:block}
 }
+
+/* v1.44 · Thanh nhịp cộng đồng (đang học cùng bạn + tổng lượt truy cập) */
+.pulse-bar{
+  display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;
+  margin:0 0 12px;padding:6px 12px;border-radius:999px;
+  background:var(--green-bg);border:1px solid color-mix(in srgb,var(--green) 22%,transparent);
+  font-size:.82rem;color:var(--text);line-height:1.35;
+}
+.pulse-bar[hidden]{display:none}
+.pulse-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--green);flex:none;
+  box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 55%,transparent);
+  animation:pulseDot 2.2s ease-out infinite;
+}
+.pulse-sep{color:var(--faint)}
+@keyframes pulseDot{
+  0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 55%,transparent)}
+  70%{box-shadow:0 0 0 6px color-mix(in srgb,var(--green) 0%,transparent)}
+  100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 0%,transparent)}
+}

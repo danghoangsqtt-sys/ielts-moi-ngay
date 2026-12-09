@@ -2,6 +2,9 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.44.0 · 2026-12-09
+- Thêm **thanh nhịp cộng đồng** ở màn hình **Hôm nay** (`js/pulse.js` + Vercel Serverless `api/pulse.js` nối Upstash Redis): hiển thị số người đang học online (cửa sổ 90 giây) và tổng lượt truy cập, tự ẩn gọn khi ngoại tuyến hoặc chưa cấu hình Redis.
+
 ## 1.43.0 · 2026-12-09
 - Thế giới 3D: **gỡ tính năng xây/đặt khối** (nút 🧱) vì gây rối tầm nhìn và ít tác dụng; vẫn giữ khai thác tài nguyên, vật phẩm và bàn đố vui.
 - Thêm **Bản đồ thế giới**: chạm minimap để mở toàn cảnh các vùng và **dịch chuyển nhanh** tới vùng gần (hoặc vùng xa qua Cổng Thời Không).

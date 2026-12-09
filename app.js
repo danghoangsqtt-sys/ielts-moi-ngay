@@ -20,6 +20,7 @@ import { viewCourse as gcCourse, viewLesson as gcLesson, courseSummary as gcSumm
 import { viewPath, pathFeed, pathNext, pathSummary, curIndex, curTopic, addTopic } from './js/path.js';
 import { textPack, packNext, withProgress, dialogLines, packTestBank, PACK_NAME, Q_TYPE } from './js/reading.js';
 import { viewBuild, resetBuild } from './js/write-build.js';
+import { startPulse, pulseBarHTML } from './js/pulse.js';
 
 let S = { ...DEFAULTS };
 const curRule = () => discRule(S.disciplineMode);
@@ -164,7 +165,8 @@ async function viewToday(el) {
   PENDING_TEST = !!disc.pendingTest?.active;
   const nx = await nextStep();
   el.innerHTML = `
-  <div class="muted small" style="margin:-6px 0 12px">${new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+  <div class="muted small" style="margin:-6px 0 8px">${new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+  ${pulseBarHTML()}
   ${await heroCardHTML()}
   ${await walletBar()}
   ${disc.pendingTest?.active ? `<div class="callout red" id="retBanner" style="cursor:pointer;align-items:center"><div class="ci">🚨</div><div class="grow small"><b>Bắt buộc kiểm tra trí nhớ!</b> Bạn đã bỏ học ${disc.pendingTest.missedDays || 1} ngày. Làm ${R.testCount} câu (đạt ≥ ${Math.round(R.testPass * 100)}%); trượt bị phạt nặng -${Math.round(R.testFailStatPct * 100)}% chỉ số, -${R.testFailGold} 🪙, -${R.testFailExp} EXP. <i>Thưởng mới đang tạm khoá tới khi làm xong.</i></div><button class="btn danger" style="flex:none;align-self:center" id="goRet">Thi ngay</button></div>` : ''}
@@ -2461,6 +2463,7 @@ async function boot() {
   if (!(await getMeta('npd40', false))) { await updateMeta('settings', (x) => ({ ...x, newPerDay: Math.max(40, x.newPerDay || 0) }), {}); await setMeta('npd40', true); } // người học chọn 40 thẻ mới/ngày
   autoFeed().then((n) => { if (n && !state.sub && ['today', 'library'].includes(state.tab)) render(); });
   registerSWUpdate();
+  startPulse((html) => { const b = document.getElementById('pulseBar'); if (b) b.outerHTML = html; });
   const p = new URLSearchParams(location.search).get('tab');
   const disc0 = await disciplineState();
   if (p && TITLES[p]) state.tab = p;
