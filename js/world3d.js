@@ -717,7 +717,9 @@ async function mountInner(el, host) {
         const prev = dialog; dialog = { kind: 'quiz' };
         openSheet(`<div class="w3d-brow"><span>${esc(title)}</span></div><div class="w3d-q">${q.head}</div>
           <div class="w3d-opts">${q.opts.map((o, k) => `<button data-k="${k}">${q.label(o)}</button>`).join('')}</div>
-          <div class="w3d-msg">Trả lời đúng để nhóm lò. Sai thì không mất nguyên liệu.</div>`);
+          <div class="w3d-msg">Trả lời đúng để nhóm lò. Sai thì không mất nguyên liệu.</div>
+          <div class="w3d-row"><button class="w3d-btn" id="qzNo">Thôi</button></div>`);
+        $('#qzNo').onclick = () => { dialog = prev; done(null); };
         sheet.querySelectorAll('[data-k]').forEach((btn) => { btn.onclick = () => {
           const ok = q.opts[+btn.dataset.k] === q.c;
           speak(q.c.front);

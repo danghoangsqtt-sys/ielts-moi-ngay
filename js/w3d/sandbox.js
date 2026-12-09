@@ -265,6 +265,7 @@ export function makeSandbox(ctx) {
       const miss = Object.entries(it.need).filter(([m, q]) => (A.mats[m] || 0) < q);
       if (miss.length) return `Còn thiếu ${miss.map(([m, q]) => `${q - (A.mats[m] || 0)} ${ctx.matEm(m)}`).join(', ')}.`;
       const ok = await ctx.quiz(`${it.em} Chế ${it.name}`);
+      if (ok === null) return 'Đã thôi chế. Nguyên liệu vẫn còn nguyên.';
       if (!ok) return 'Câu trả lời chưa đúng nên lò chưa bén lửa. Nguyên liệu vẫn còn nguyên, thử lại nhé.';
       await save((r) => { const A2 = ctx.advOf(r); for (const [m, q] of Object.entries(it.need)) A2.mats[m] = Math.max(0, (A2.mats[m] || 0) - q); const b = bagOf(r); b[id] = (b[id] || 0) + 1; });
       return '';

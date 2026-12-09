@@ -2,6 +2,9 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.39.2 · 2026-12-09
+- Rà soát trước khi triển khai: vùng đất ở xa (khuất trong sương) tự ẩn để không tốn lượt vẽ trên điện thoại; câu hỏi khi chế đồ có nút Thôi.
+
 ## 1.39.1 · 2026-12-09
 - Túi đồ: ô giữa thẻ Trang bị hiện nhân vật 3D thật thay cho ảnh tĩnh. Mặc vũ khí hay khiên nào thì thấy ngay trên tay; vuốt để xoay, chạm để nhân vật vung vũ khí.
 

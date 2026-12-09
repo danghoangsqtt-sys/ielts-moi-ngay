@@ -320,6 +320,7 @@ export function buildRealm(scene, id, quality = 'high') {
   const rockC = { desert: '#caa06a', jungle: '#6e7a5a', fjord: '#9fb0bf', marble: '#d6d1c4', fireland: '#5a3a2e', skypalace: '#e6e2f4' }[id];
   for (let i = 0; i < 26; i++) { const x = (R() * 2 - 1) * RX, z = RZ1 + R() * (RZ0 - RZ1); if (!free(x, z, 0.8)) continue; const s = 0.4 + R() * 0.7; add(ICO, rockC, x, s * 0.4, z, R() * 3, 0, 0, s, s * 0.7, s); if (s > 0.8) circ(x, z, s * 0.8); }
   const mesh = B.mesh(); mesh.castShadow = hi; mesh.receiveShadow = true; grp.add(mesh);
+  let grass = null;
   // bụi cỏ có gió, rạp theo bước chân (toạ độ thế giới để shader so với vị trí nhân vật)
   const GC = { desert: [['#b9a66a', '#cdb57a'], 0.2], jungle: [['#3f8f3a', '#58a845', '#4a9a3c'], 1], marble: [['#9fb46a', '#b5c47a'], 0.8], fireland: [['#a5733e', '#8a5e34'], 0.4], skypalace: [['#ffc7dc', '#f4f0e6', '#ffd8e6'], 0.7] }[id];
   if (GC) {
@@ -331,7 +332,7 @@ export function buildRealm(scene, id, quality = 'high') {
       const k = 0.8 + R() * 0.9;
       for (let j = 0; j < 3; j++) gi.add(x + (R() - 0.5) * 0.4, 0, oz + z + (R() - 0.5) * 0.4, k, k * (0.8 + R() * 0.6), k, pick(GC[0]), R() * 6, (R() - 0.5) * 0.4);
     }
-    const gm = gi.done(); gm.userData.noCast = true; scene.add(gm);
+    const gm = gi.done(); gm.userData.noCast = true; scene.add(gm); grass = gm;
   }
 
   // ánh sáng đèn/lửa
@@ -356,6 +357,9 @@ export function buildRealm(scene, id, quality = 'high') {
     spots: REALM_SPOTS.map(([x, z]) => [x, oz + z]),
     boss: [0, oz + ARENA_R.z - 1], portal: [-4.2, oz + 9.2], npc: [MAP_NPC[id].pos[0], oz + MAP_NPC[id].pos[1]], spawn: [0, oz + 7],
     update(dt, t, hero) {
+      // sương mù che hết sau ~64 m: vùng ở xa thì ẩn hẳn để không tốn lượt vẽ (camera nhìn xa 120 m)
+      const near = hero.z < oz + 12 + 70 && hero.z > oz - 46 - 30;
+      if (grp.visible !== near) { grp.visible = near; if (grass) grass.visible = near; }
       const on = hero.z <= oz + 20 && hero.z > oz - 54;
       pts.visible = on; if (!on) return;
       const a = pg.attributes.position;
