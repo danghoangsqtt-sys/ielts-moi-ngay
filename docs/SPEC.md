@@ -194,6 +194,30 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - 4 nút kỹ năng xếp đều trên cung tròn quanh nút ĐÁNH, không còn đè lên nhau.
 - Bỏ các tên mượn từ game khác trong dữ liệu và chú thích cũ của Thế giới 2D.
 
+### 4.23 Thế giới 3D: 10 map theo 10 bậc, boss riêng, cách đánh theo vũ khí, dấu nhiệm vụ (v1.38)
+- **10 map ứng với 10 bậc**, mỗi map một nền văn hoá và một boss riêng (`js/w3d/realms.js`, `MAPS`). Map k mở khi đạt Bậc k−1.
+  | Map | Tên | Nền văn hoá | Boss |
+  |---|---|---|---|
+  | 1 | Đồng Cỏ | Làng quê Việt | Vua Slime Hoàng Kim |
+  | 2 | Rừng Trúc Sương | Rừng trúc Đông Á | Thủ Lĩnh Rừng Sương |
+  | 3 | Thành Cổ | Lâu đài châu Âu trung cổ | Vua Xương Thành Cổ |
+  | 4 | Đền Bóng Tối | Đền đá Đông Nam Á cổ | Xà Vương Ba Đầu |
+  | 5 | Sa Mạc Kim Tự Tháp | Ai Cập cổ đại | Nhân Sư Đá |
+  | 6 | Rừng Mưa Ngọc Bích | Maya cổ đại | Báo Thần Mặt Trời |
+  | 7 | Vịnh Băng Phương Bắc | Bắc Âu (Viking) | Khổng Lồ Băng |
+  | 8 | Thành Đá Trắng | Hy Lạp cổ đại | Khổng Lồ Đồng |
+  | 9 | Cao Nguyên Lửa Thiêng | Ba Tư cổ đại | Phượng Hoàng Lửa |
+  | 10 | Thiên Cung Mây | Cung điện trên mây Đông Á | Rồng Cổ Đại |
+- Map 1–4 là con đường chính. Map 5–10 là vùng riêng ở xa (x = 300…1300), chỉ dựng khi đi tới lần đầu. Mỗi vùng có đất, cây, công trình, hạt bay, màu trời riêng, 3 loại quái riêng (7 chỗ) và đấu trường boss.
+- **Cổng Thời Không** (ngay ngoài cổng bắc của làng và ở mỗi vùng xa): danh sách 10 map; map chưa đủ bậc bị khoá 🔒. Vào vùng cao hơn bậc qua đường chính thì có cảnh báo.
+- **Boss** (10 con): mỗi đòn tối đa 20% máu, nổi giận dưới 50% máu (phản đòn +30%), hồi sinh sau 3 phút, thắng lần đầu mỗi ngày thêm 2 🔮 và 3 💠 (`meta.rpg.bossDay[id]`). Boss có miệng (rồng, rắn, chim, thú) phun lửa/phép màu riêng khi phản đòn. Chương 9 cốt truyện đổi thành hạ Xà Vương; Rồng Cổ Đại dời lên map 10.
+- **Quái và boss tự dựng low-poly** (`js/w3d/beasts.js`, thay `dragon.js`): mặt phẳng góc cạnh kiểu xếp giấy. Rồng vẽ lại: ngực to, cổ chữ S, đầu nhiều góc với sừng cong, cánh màng dơi nhiều tấm có xương ngón, đuôi gai. Thêm thú bốn chân (sói, báo đốm, nhân sư), rắn ba đầu, chim lửa/hạc, người đá/băng. Quái thường dùng lại mô hình cũ đổi màu (`makeCreature` có `tint`).
+- **Cách đánh theo vũ khí** (hiện trong trận và ở màn xem vũ khí):
+  - Cận chiến (kiếm, rìu, dao): áp sát 2,6 m, sát thương +15%, chịu trọn phản đòn.
+  - Tầm xa (nỏ): tự lùi ra 6 m, 30% né được phản đòn khi trả lời sai.
+  - Phép thuật (gậy, đũa): đứng 4,5 m, sát thương 95%, mỗi câu đúng hồi 6% máu.
+- **NPC nhiệm vụ của từng map** (10 người, `MAP_NPC`): 2 nhiệm vụ nối tiếp, hạ 4 quái thường của map rồi hạ boss của map. Dấu trên đầu: **!** vàng là có nhiệm vụ mới, **?** xám là đang làm, **?** vàng là đã xong, quay lại báo cáo. Trưởng làng cũng có dấu theo chương cốt truyện (! khi chưa xem chương). Thưởng (vàng, 🔮, 💠) chỉ trao khi bấm báo cáo lúc đã đủ tiến độ; không cộng EXP hay chỉ số. Lưu `meta.rpg.mq[mapId] = { step, acc, prog }`, `meta.rpg.story.seen`: trường mới có mặc định, không cần migration.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

@@ -1,4 +1,4 @@
-// Chơi thử Chặng 2 của Thế giới 3D (v1.37) trong Chrome headless: Thành Cổ, Đền Bóng Tối, boss Rồng Cổ Đại
+// Chơi thử Chặng 2 của Thế giới 3D (v1.37, cập nhật v1.38) trong Chrome headless: Thành Cổ, Đền Bóng Tối, boss Xà Vương
 // (giới hạn sát thương, nổi giận, thưởng ngày), Linh thú đánh phụ, chuỗi cốt truyện do Trưởng làng giao.
 // Chạy: python -m http.server 8080 --bind 127.0.0.1, rồi node tests/chang2-play.mjs [--url ...] [--shots thư_mục]
 import { spawn } from 'node:child_process';
@@ -94,12 +94,12 @@ try {
   };
   const fightIdx = async (pred) => c.eval(`(() => { const ms = ${R}.__mobs(); const i = ms.findIndex(${pred}); if (i < 0) return -1; ${R}.__tp(ms[i].x, ms[i].z + 2.2); ${D}.fight(i); return i; })()`);
 
-  // 2. Bản đồ dài thêm: đủ quái ở hai vùng mới, có Rồng ở đấu trường
+  // 2. Bản đồ dài thêm: đủ quái ở hai vùng mới, có Xà Vương ở đấu trường
   const ms = await c.eval(`${R}.__mobs()`);
   const zc = (z) => ms.filter((m) => m.zone === z).length;
   check(zc('oldcastle') >= 6 && zc('darktemple') >= 5, 'Thành Cổ và Đền Bóng Tối có quái', `castle ${zc('oldcastle')} · temple ${zc('darktemple')}`);
-  const dragon = ms.find((m) => m.id === 'boss-dragon');
-  check(!!dragon && dragon.z < -100, 'Rồng Cổ Đại nằm ở đấu trường', JSON.stringify(dragon));
+  const dragon = ms.find((m) => m.id === 'boss-naga');
+  check(!!dragon && dragon.z < -100, 'Xà Vương nằm ở đấu trường Đền Bóng Tối', JSON.stringify(dragon));
 
   // 3. Đi tới Thành Cổ: tên vùng đổi, không bị kẹt ngoài biên cũ (z −61)
   await c.eval(`${R}.__tp(${'pathX'.length ? 0.7 : 0}, -60)`); await sleep(300);
@@ -121,8 +121,8 @@ try {
   // 4. Linh thú đánh phụ: cho slime cấp 3 đi theo, 3 câu đúng liên tiếp thì Linh thú ra đòn
   await c.eval(`${D}.setRpg((r) => { r.pets = { ...(r.pets || {}), slime: { id: 'slime', lv: 3, count: 1 } }; r.activePet = 'slime'; r.story = { ch: 0, prog: 0, done: [] }; })`);
   await sleep(300);
-  // quái Thành Cổ nhiều máu nên sống qua 3 đòn
-  await fightIdx(`(m) => m.alive && m.zone === 'oldcastle' && m.id !== 'boss-dragon'`);
+  // boss Vua Xương ở Thành Cổ (mỗi đòn tối đa 20% máu) nên sống qua 3 đòn
+  await fightIdx(`(m) => m.alive && m.id === 'boss-boneking'`);
   await until(`!!${D}.battle()`, 8000);
   let petHit = false, k = 0, res = null;
   while (k++ < 30) {
@@ -136,7 +136,7 @@ try {
   const st0 = await c.eval(`${D}.rpg().story`);
   check(st0?.prog === 0, 'Thắng ở Thành Cổ không tính cho chương Đồng Cỏ', JSON.stringify(st0));
   await click('#bOk'); await sleep(300);
-  await fightIdx(`(m) => m.alive && m.zone === 'meadow'`);
+  await fightIdx(`(m) => m.alive && m.zone === 'meadow' && !m.id.startsWith('boss-')`);
   await until(`!!${D}.battle()`, 8000);
   for (k = 0; k < 30; k++) { res = await answerRight(); if (res.done || res.gone) break; if (await c.eval(`${D}.battle()?.done`)) break; }
   await until(`${D}.battle()?.done`, 5000);
@@ -163,8 +163,8 @@ try {
   await c.eval(`document.querySelector('#dClose')?.click()`); await sleep(200);
 
   // 6. Boss Rồng: mỗi đòn ≤ 20% máu, dưới 50% thì nổi giận, thắng thì có thưởng ngày và tiến độ chương 9
-  await c.eval(`${D}.setRpg((r) => { r.story = { ch: 8, prog: 0, done: [] }; r.activePet = null; r.dragonDay = ''; })`);
-  const iD = await fightIdx(`(m) => m.alive && m.id === 'boss-dragon'`);
+  await c.eval(`${D}.setRpg((r) => { r.story = { ch: 8, prog: 0, done: [] }; r.activePet = null; r.bossDay = {}; })`);
+  const iD = await fightIdx(`(m) => m.alive && m.id === 'boss-naga'`);
   await until(`!!${D}.battle()`, 8000);
   await shot('rong-vao-tran');
   const maxHp = await c.eval(`${D}.battle().maxHp`);
@@ -180,18 +180,18 @@ try {
   }
   await until(`${D}.battle()?.done`, 6000);
   await shot('ha-rong');
-  check(worst <= Math.ceil(maxHp * 0.2) && hits >= 5, 'Mỗi đòn vào Rồng tối đa 20% máu, cần ≥ 5 câu đúng', `max ${worst}/${maxHp} · ${hits} đòn`);
-  check(enraged, 'Rồng nổi giận khi còn dưới 50% máu');
+  check(worst <= Math.ceil(maxHp * 0.2) && hits >= 5, 'Mỗi đòn vào Xà Vương tối đa 20% máu, cần ≥ 5 câu đúng', `max ${worst}/${maxHp} · ${hits} đòn`);
+  check(enraged, 'Xà Vương nổi giận khi còn dưới 50% máu');
   const done = await c.eval(`${D}.battle()?.done`);
   const r2 = await c.eval(`${D}.rpg()`);
   const today = await c.eval(`(async () => (await import('./js/utils.js')).dstr())()`);
-  check(done === 'win' && r2.dragonDay === today && r2.story.prog === 1, 'Hạ Rồng: có thưởng ngày, chương 9 đạt tiến độ', `${done} ${r2.dragonDay} ${JSON.stringify(r2.story)}`);
+  check(done === 'win' && r2.bossDay?.['boss-naga'] === today && r2.story.prog === 1, 'Hạ Xà Vương: có thưởng ngày, chương 9 đạt tiến độ', `${done} ${JSON.stringify(r2.bossDay)} ${JSON.stringify(r2.story)}`);
   const msg = await c.eval(`${D}.battle()?.msg || ''`);
-  check(msg.includes('Thưởng hạ Rồng'), 'Kết quả trận ghi thưởng hạ Rồng', msg.slice(0, 120));
+  check(msg.includes('Thưởng hạ boss'), 'Kết quả trận ghi thưởng hạ boss', msg.slice(0, 120));
   await c.eval(`document.querySelectorAll('.cbtn').forEach((b) => b.click())`);
   await click('#bOk'); await sleep(300);
   const dAlive = await c.eval(`${R}.__mobs()[${iD}].alive`);
-  check(dAlive === false, 'Rồng không hồi sinh ngay (3 phút)');
+  check(dAlive === false, 'Boss không hồi sinh ngay (3 phút)');
 
   check(errors.length === 0, 'Không có lỗi JavaScript', errors.slice(0, 3).join(' | '));
 } catch (e) {

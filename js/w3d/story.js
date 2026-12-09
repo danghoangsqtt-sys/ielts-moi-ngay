@@ -28,9 +28,9 @@ export const STORY = [
   { id: 's8', em: '🕯️', title: 'Ngọn lửa tím', goal: 'Thắng 3 trận ở Đền Bóng Tối',
     en: 'Purple fire burns in the temple. Something old is waking up.', vi: 'Lửa tím cháy trong đền. Một thứ cổ xưa đang thức dậy.',
     ev: 'kill', zone: 'darktemple', need: 3, reward: { gold: 110, orbs: 2, stones: 2 } },
-  { id: 's9', em: '🐉', title: 'Rồng Cổ Đại', goal: 'Hạ hoặc thu phục Rồng Cổ Đại',
-    en: 'Only words spoken with courage can calm the Elder Dragon.', vi: 'Chỉ lời nói dũng cảm mới làm Rồng Cổ Đại dịu lại.',
-    ev: 'kill', mob: 'boss-dragon', need: 1, reward: { gold: 200, orbs: 3, stones: 4 } },
+  { id: 's9', em: '🐍', title: 'Xà Vương Ba Đầu', goal: 'Hạ Xà Vương Ba Đầu ở đấu trường Đền Bóng Tối',
+    en: 'Only words spoken with courage can calm the Serpent King.', vi: 'Chỉ lời nói dũng cảm mới làm Xà Vương dịu lại.',
+    ev: 'kill', mob: 'boss-naga', need: 1, reward: { gold: 200, orbs: 3, stones: 4 } },
 ];
 
 export const storyOf = (r) => ({ ch: 0, prog: 0, done: [], ...(r.story || {}) });

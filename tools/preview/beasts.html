@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Xem quái tự dựng</title>
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.min.js","three/addons/":"../../vendor/three/addons/"}}</script>
+<style>body{margin:0;background:#e9e4dc}canvas{display:block}</style></head><body>
+<script type="module">
+// Trang xem nhanh các quái low-poly (công cụ, không nằm trong app)
+import * as THREE from 'three';
+import { makeDragon, makeQuad, makeSerpent, makeBird, makeGolem } from '../../js/w3d/beasts.js';
+const q = new URLSearchParams(location.search), only = q.get('k'), ang = +(q.get('a') || 0.6);
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(innerWidth, innerHeight); document.body.appendChild(r.domElement);
+const s = new THREE.Scene(); s.background = new THREE.Color('#e9e4dc');
+s.add(new THREE.HemisphereLight('#fff', '#8a7f70', 1.6)); const d = new THREE.DirectionalLight('#fff', 2.4); d.position.set(-4, 8, 6); s.add(d);
+const list = { dragon: () => makeDragon(), wolf: () => makeQuad({ kind: 'wolf', height: 1.6 }), jaguar: () => makeQuad({ kind: 'jaguar', height: 1.5, color: '#d99a2b', dark: '#5a3a12', light: '#f4dca0' }),
+  sphinx: () => makeQuad({ kind: 'sphinx', height: 3, color: '#d8b77a', dark: '#3d5a8a', light: '#e8cf95' }), naga: () => makeSerpent(), phoenix: () => makeBird(), golem: () => makeGolem() };
+const keys = only ? [only] : Object.keys(list); const objs = [];
+keys.forEach((k, i) => { const b = list[k](); b.obj.position.x = (i - (keys.length - 1) / 2) * 5; b.obj.rotation.y = ang; s.add(b.obj); objs.push(b); });
+const c = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 200);
+const w = +(q.get('w') || (only ? 12 : keys.length * 5)); c.position.set(0, w * 0.45, w * 1.05); c.lookAt(0, 1.6, 0);
+const st = q.get('s'); if (st) objs.forEach((b) => b.play(st, { once: true }));
+let t0 = performance.now(); (function f() { requestAnimationFrame(f); const n = performance.now(); objs.forEach((b) => b.update(Math.min(0.05, (n - t0) / 1000))); t0 = n; r.render(s, c); })();
+window.__ok = true;
+</script></body></html>

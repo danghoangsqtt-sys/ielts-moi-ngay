@@ -92,6 +92,13 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] v1.33.0 (`ielts-v45`): Viết từng bước (`js/write-build.js`, `data/writing/build.json`): 6 đề Task 1 + 8 đề Task 2 theo 4 dạng, mỗi đoạn có ý gợi ý, khung câu, cụm từ chạm để chèn, đoạn mẫu khoá tới khi tự viết đủ, nháp giữ khi tải lại; nộp đủ 150/250 từ mới cộng EXP. `tests/write-build-play.mjs` 12 bước.
 - [x] v1.34.0 (`ielts-v46`): Gói Nghe 30 bài A2–B2 tự soạn (`data/listening/`): hội thoại đọc 2 giọng (`speakDialog`), điền phiếu, chép chính tả từng câu; hiện sẵn ở Luyện tập › Nghe, Bước tiếp theo gợi ý bài chưa làm. `tests/listening-play.mjs` 11 bước.
 - [x] v1.35.0 (`ielts-v47`): Gói Nói 12 chủ đề Part 1/2/3 tự soạn (`data/speaking/pack.json`): cụm từ song ngữ chạm để nghe, hội thoại mẫu song ngữ nghe 2 giọng, mở sau khi nói; ✓ chủ đề khi nói đủ thời gian (meta `spkpack`). `tests/speaking-play.mjs` 11 bước.
+- [x] v1.38.0 (`ielts-v50`): Thế giới 3D 10 map.
+  - 10 map ứng với 10 bậc, 10 nền văn hoá, 10 boss (`js/w3d/realms.js`); map 5–10 đi qua Cổng Thời Không, khoá theo bậc.
+  - Rồng vẽ lại kiểu low-poly góc cạnh; thêm thú bốn chân, rắn ba đầu, chim lửa, người đá (`js/w3d/beasts.js`, bỏ `dragon.js`).
+  - 18 quái thường mới cho 6 vùng xa; quy tắc boss (20%/đòn, nổi giận, thưởng ngày) áp cho cả 10 boss.
+  - Cận chiến, tầm xa, phép thuật đánh khác nhau (khoảng cách, sát thương, né, hồi máu).
+  - NPC nhiệm vụ mỗi map với dấu ! / ? xám / ? vàng; Trưởng làng có dấu theo chương.
+  - Test mới `tests/maps10-play.mjs` (24 bước); `tests/chang2-play.mjs` đổi sang boss Xà Vương.
 - [x] v1.37.0 (`ielts-v49`): Thế giới 3D Chặng 2.
   - Bản đồ tới z −117 với Thành Cổ (tường, cổng, tháp, hoàng hôn) và Đền Bóng Tối (cổng đá, hàng cột, lư lửa tím, đấu trường); Hang Đá Cổ dời sang z −200.
   - Quái Hiệp Sĩ Bóng Tối, Vệ Binh Thành Cổ, Pháp Sư Lửa Tím.
@@ -114,6 +121,8 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [ ] Quái vật vẫn là hình 2D: cân nhắc mô hình quái 3D CC0 (KayKit Skeletons) sau.
 - [ ] Thử hết NPC, menu, chế độ Nói, vùng rừng, ban đêm.
 - [x] Chặng 2 (v1.37.0): Thành Cổ B2–C1, Đền Bóng Tối C1–C2, boss Rồng Cổ Đại; Linh thú đánh phụ; cốt truyện 9 chương.
+- [x] 10 map (v1.38.0): mỗi bậc một map, nền văn hoá và boss riêng; cách đánh theo vũ khí; dấu nhiệm vụ ! ?.
+- [ ] Thêm nội dung riêng cho từng vùng xa (hòm đố, cốt truyện vùng), kiểm tra tốc độ khi dựng vùng xa trên điện thoại thật.
 ## Rủi ro
 | Rủi ro | Cách giảm |
 |---|---|

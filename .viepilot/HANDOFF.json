@@ -8,8 +8,8 @@
   ],
   "current_phase": "content-packs",
   "current_task": "done",
-  "status": "v1.37.0_awaiting_deploy_approval",
-  "next_action": "v1.37.0 (ielts-v49) trên feat/world3d: Thế giới 3D Chặng 2 (Thành Cổ, Đền Bóng Tối, boss Rồng, Linh thú đánh phụ, cốt truyện 9 chương), nút kỹ năng cách đều, ô nhập 16px. Chờ người học duyệt đẩy main. Main = v1.36.0 (ielts-v48).",
+  "status": "v1.38.0_deployed",
+  "next_action": "v1.38.0 (ielts-v50) đã lên main/Vercel: Thế giới 3D 10 map theo 10 bậc (realms.js), quái low-poly tự dựng (beasts.js), Cổng Thời Không, cách đánh theo vũ khí, NPC nhiệm vụ có dấu ! ?. Việc tiếp: nội dung riêng cho vùng xa, thử trên điện thoại thật.",
   "constraints": [
     "100% tài nguyên điện thoại (IndexedDB + Cache Storage), KHÔNG đám mây, KHÔNG backend, KHÔNG API",
     "Kết nối Claude chỉ qua trao đổi báo cáo & nhập JSON",

@@ -51,7 +51,7 @@ function groundH(x, z) {
 }
 
 // ---------- Bộ gộp đồ tĩnh: mỗi phần mang màu riêng, gộp thành 1 lưới ----------
-class Builder {
+export class Builder {
   constructor() { this.parts = []; this.m = new THREE.Matrix4(); }
   add(geo, color, x = 0, y = 0, z = 0, ry = 0, rx = 0, rz = 0, sx = 1, sy = 1, sz = 1, parent = null) {
     let g = geo.index ? geo.toNonIndexed() : geo.clone();
@@ -79,7 +79,7 @@ class Builder {
 const BOX = new THREE.BoxGeometry(1, 1, 1);
 const CYL6 = new THREE.CylinderGeometry(1, 1, 1, 6);
 
-function canvasTex(size, draw) {
+export function canvasTex(size, draw) {
   const c = document.createElement('canvas'); c.width = c.height = size;
   draw(c.getContext('2d'), size);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
@@ -90,7 +90,7 @@ export const blobTex = () => canvasTex(64, (x, s) => { const g = x.createRadialG
 
 // Vật liệu có gió: dịch đỉnh theo sin thời gian + vị trí cây (InstancedMesh)
 export const U = { time: { value: 0 } };
-function swayMat(amp, tip, extra = {}) {
+export function swayMat(amp, tip, extra = {}) {
   const m = new THREE.MeshLambertMaterial({ color: '#ffffff', flatShading: true, ...extra });
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uTime = U.time; sh.uniforms.uAmp = { value: amp };
@@ -108,7 +108,7 @@ function swayMat(amp, tip, extra = {}) {
   return m;
 }
 
-class Inst {
+export class Inst {
   constructor(geo, mat, max) { this.mesh = new THREE.InstancedMesh(geo, mat, max); this.n = 0; this.mesh.count = 0; this.d = new THREE.Object3D(); this.c = new THREE.Color(); }
   add(x, y, z, sx, sy, sz, color, ry = 0, rx = 0, rz = 0) {
     if (this.n >= this.mesh.instanceMatrix.count) return;

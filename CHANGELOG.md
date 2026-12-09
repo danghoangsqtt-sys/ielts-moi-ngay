@@ -2,6 +2,16 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.38.0 · 2026-12-09
+- Thế giới 3D có 10 map ứng với 10 bậc, mỗi map một nền văn hoá và một boss riêng:
+  - Đồng Cỏ (làng quê Việt), Rừng Trúc Sương (Đông Á), Thành Cổ (châu Âu trung cổ), Đền Bóng Tối (Đông Nam Á cổ).
+  - 6 vùng mới qua Cổng Thời Không: Sa Mạc Kim Tự Tháp (Ai Cập), Rừng Mưa Ngọc Bích (Maya), Vịnh Băng (Bắc Âu), Thành Đá Trắng (Hy Lạp), Cao Nguyên Lửa Thiêng (Ba Tư), Thiên Cung Mây.
+  - Map k mở khi đạt Bậc k−1; mỗi vùng mới có 3 loại quái riêng.
+- Rồng Cổ Đại vẽ lại theo kiểu low-poly góc cạnh, dời lên Thiên Cung (map 10). Thêm Nhân Sư, Báo Thần, Khổng Lồ Băng, Xà Vương ba đầu, Phượng Hoàng Lửa.
+- Cả 10 boss: mỗi đòn tối đa 20% máu, nổi giận dưới 50% máu, thưởng lần đầu mỗi ngày.
+- Vũ khí đánh khác nhau: cận chiến áp sát và mạnh hơn, nỏ đứng xa và có thể né, gậy phép đứng giữa và hồi máu.
+- NPC nhiệm vụ ở mỗi map: dấu ! khi có nhiệm vụ, ? xám khi đang làm, ? vàng khi xong cần báo cáo.
+
 ## 1.37.0 · 2026-12-09
 - Thế giới 3D Chặng 2: Thành Cổ B2–C1 và Đền Bóng Tối C1–C2 phía bắc Rừng Trúc Sương, 3 loại quái mới, 3 hòm đồ mới.
 - Boss Rồng Cổ Đại ở đấu trường Đền Bóng Tối:

@@ -220,14 +220,15 @@ export function makeActor(classId, { height = 2.1, keep, tint = null, ghost = fa
 
 // ---------- Sinh vật dựng bằng Blender: hoạt ảnh bằng code trên các nút cánh/càng/chân ----------
 const DUR = { attack: 0.55, hit: 0.42, die: 0.9, spawn: 0.7, taunt: 0.9 };
-export function makeCreature(kind, { height = 1 } = {}) {
+export function makeCreature(kind, { height = 1, tint = null } = {}) {
+  const tc = tint ? new THREE.Color(tint) : null;
   const src = CREAT?.[kind]; if (!src) return null;
   const obj = src.clone(true);
   const mats = [];
   const parts = {};
   obj.traverse((o) => {
     parts[o.name] = o;
-    if (o.isMesh) { o.material = new THREE.MeshLambertMaterial({ color: o.material.color.clone() }); o.castShadow = true; mats.push(o.material); }
+    if (o.isMesh) { o.material = new THREE.MeshLambertMaterial({ color: tc ? o.material.color.clone().lerp(tc, 0.7) : o.material.color.clone() }); o.castShadow = true; mats.push(o.material); }
   });
   obj.updateMatrixWorld(true);
   const bb = new THREE.Box3().setFromObject(obj);

@@ -115,7 +115,7 @@ export const salvageValue = (it) => 1 + it.rar + Math.floor(it.plus / 2);
 // ---------- Quái: cấp, tinh anh, rơi đồ ----------
 const BAND_LV = { A1: 1, A2: 4, B1: 7, B2: 10, C1: 13, C2: 16 };
 export function rollMob(spec, rnd = Math.random) {
-  const base = BAND_LV[spec.lv] || 1;
+  const base = (BAND_LV[spec.lv] || 1) + (spec.lvAdd || 0); // quái vùng xa (map 5–10) cao cấp hơn C2
   const elite = !spec.boss && rnd() < 0.15;
   const lv = base + Math.floor(rnd() * 3) + (elite ? 2 : 0) + (spec.boss ? 2 : 0);
   const k = 1 + (lv - base) * 0.08;

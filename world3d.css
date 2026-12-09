@@ -203,6 +203,7 @@
 .w3d-mats button:disabled{opacity:.4}
 /* v1.37: Linh thú đánh phụ, cốt truyện */
 .w3d-dmg.pet{font-size:18px;color:#7a3fc0}
+.w3d-dmg.heal{font-size:18px;color:#1f9d55}
 .w3d-track .rdy b{color:var(--orange)}
 .w3d-story{margin:8px 0;padding:10px 12px;border:1px solid #e9e9e7;border-radius:8px;background:#fbfaf8}
 .w3d-story.rdy{border-color:#f0c36d;background:#fff8e8}
