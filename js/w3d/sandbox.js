@@ -1,4 +1,4 @@
-// Sandbox của Thế giới 3D (v1.39): chặt cây, đập đá, đào pha lê, hái lá thuốc; xây khối 1 m như đồ chơi lắp ghép;
+// Sandbox của Thế giới 3D: chặt cây, đập đá, đào pha lê, hái lá thuốc để lấy nguyên liệu;
 // vật phẩm dùng được (chạy nhanh, đá phát sáng, vòng phép, thuốc hồi máu, bùa đá). Mọi hình đều tự vẽ bằng code.
 // Nguyên liệu và vật phẩm không phải EXP, vàng hay chỉ số: chúng chỉ giúp chơi vui hơn, không thay việc học.
 import * as THREE from 'three';
@@ -18,16 +18,6 @@ const NODES = {
   bush: { mat: 'herb', n: 2, hits: 1, em: '🌿', verb: 'HÁI', en: 'herb', vi: 'lá thuốc' },
 };
 const RESPAWN = 4 * 60 * 1000;
-
-// Khối xây: giá bằng nguyên liệu, gỡ ra thì trả lại
-export const BLOCKS = {
-  plank: { name: 'Ván gỗ', en: 'plank', need: { wood: 1 }, c: ['#c8945a', '#b07c46', '#d9a86c'] },
-  stone: { name: 'Đá hộc', en: 'cobblestone', need: { stone: 1 }, c: ['#9a9a96', '#82827e', '#b0b0aa'] },
-  brick: { name: 'Gạch', en: 'brick', need: { stone: 2 }, c: ['#b5543c', '#9c4330', '#e8dccb'] },
-  glass: { name: 'Pha lê', en: 'glass', need: { crystal: 1 }, c: ['#8fe3ff', '#b9f0ff', '#e8fbff'], glow: true },
-  leaf: { name: 'Lá', en: 'leaves', need: { herb: 1 }, c: ['#5a9e44', '#477f35', '#6fb555'] },
-};
-const MAX_BLOCKS = 400, MAX_H = 6;
 
 // Vật phẩm dùng được: chế từ nguyên liệu (kèm một câu hỏi từ vựng) hoặc mua ở Thương nhân
 export const CONSUMABLES = {
@@ -50,21 +40,6 @@ const MIX = {
 };
 const zoneMix = (z) => { const r = realmAt(z); if (r) return MIX[r]; return z > -41 ? MIX.meadow : z > -62 ? MIX.mist : z > -89 ? MIX.castle : MIX.temple; };
 const walkX = (z) => { const r = realmAt(z); return r ? realmPath(z - REALM_Z[r]) : pathX(z); };
-
-// Hoạ tiết điểm ảnh 16×16 cho khối xây (tự vẽ)
-function pixTex(kind, c) {
-  const t = canvasTex(16, (x) => {
-    const R = rng(kind.length * 97);
-    for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) { x.fillStyle = c[R() < 0.6 ? 0 : R() < 0.5 ? 1 : 2]; x.fillRect(i, j, 1, 1); }
-    x.fillStyle = c[1];
-    if (kind === 'plank') for (const y of [3, 7, 11, 15]) x.fillRect(0, y, 16, 1);
-    if (kind === 'brick') { x.fillStyle = c[2]; for (const y of [3, 7, 11, 15]) x.fillRect(0, y, 16, 1); for (let y = 0; y < 16; y += 4) x.fillRect((y / 4) % 2 ? 4 : 12, y, 1, 3); }
-    if (kind === 'stone') { x.fillStyle = '#6e6e6a'; for (const [a, b, w] of [[1, 5, 6], [8, 2, 5], [3, 11, 7], [10, 9, 5]]) x.fillRect(a, b, w, 1); }
-    if (kind === 'glass') { x.fillStyle = '#ffffff'; x.fillRect(0, 0, 16, 1); x.fillRect(0, 0, 1, 16); x.fillRect(3, 3, 1, 4); x.fillRect(4, 3, 3, 1); }
-  });
-  t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false;
-  return t;
-}
 
 export function makeSandbox(ctx) {
   const { scene, colliders } = ctx;
@@ -132,43 +107,6 @@ export function makeSandbox(ctx) {
   { const cut = sbOf(ctx.rpg()).cut, now = Date.now(); for (const n of nodes) { const at = cut[n.id]; if (at && now - at < RESPAWN) n.cutAt = at; } }
   nodes.forEach((n) => setCut(n, n.cutAt));
   for (const k in inst) for (const im of inst[k]) { if (im.instanceColor) im.instanceColor.needsUpdate = true; im.computeBoundingSphere(); }
-
-  // ---------- Khối xây ----------
-  const bmat = {}, bmesh = {};
-  const bgeo = new THREE.BoxGeometry(1, 1, 1);
-  for (const [k, b] of Object.entries(BLOCKS)) {
-    bmat[k] = new THREE.MeshLambertMaterial({ map: pixTex(k, b.c), transparent: k === 'glass', opacity: k === 'glass' ? 0.8 : 1, emissive: b.glow ? '#3aa6d6' : '#000000', emissiveIntensity: b.glow ? 0.35 : 0 });
-    bmesh[k] = new THREE.InstancedMesh(bgeo, bmat[k], MAX_BLOCKS); bmesh[k].count = 0; bmesh[k].castShadow = hi; bmesh[k].receiveShadow = true; bmesh[k].frustumCulled = false; scene.add(bmesh[k]);
-  }
-  let blocks = sbOf(ctx.rpg()).blocks.slice(); // [x, z, y, kind]
-  const colBox = new Map();
-  const redrawBlocks = () => {
-    const cnt = {}; for (const k in BLOCKS) cnt[k] = 0;
-    for (const [x, z, y, k] of blocks) { if (!bmesh[k]) continue; D.position.set(x, y + 0.5, z); D.rotation.set(0, 0, 0); D.scale.set(1, 1, 1); D.updateMatrix(); bmesh[k].setMatrixAt(cnt[k]++, D.matrix); }
-    for (const k in BLOCKS) { bmesh[k].count = cnt[k]; bmesh[k].instanceMatrix.needsUpdate = true; }
-    // mỗi cột có khối là một hộp va chạm
-    const cols = new Set(blocks.map(([x, z]) => `${x},${z}`));
-    for (const [key, box] of colBox) if (!cols.has(key)) { colliders.boxes.splice(colliders.boxes.indexOf(box), 1); colBox.delete(key); }
-    for (const key of cols) if (!colBox.has(key)) { const [x, z] = key.split(',').map(Number); const box = { minX: x - 0.5, maxX: x + 0.5, minZ: z - 0.5, maxZ: z + 0.5 }; colliders.boxes.push(box); colBox.set(key, box); }
-  };
-  redrawBlocks();
-  const ghost = new THREE.Mesh(new THREE.BoxGeometry(1.02, 1.02, 1.02), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.35, depthWrite: false }));
-  const ghostEdge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.04, 1.04, 1.04)), new THREE.LineBasicMaterial({ color: '#ffffff' }));
-  ghost.add(ghostEdge); ghost.visible = false; scene.add(ghost);
-  const build = { on: false, kind: 'plank', cell: null };
-  const colTop = (x, z) => blocks.reduce((h, b) => (b[0] === x && b[1] === z ? Math.max(h, b[2] + 1) : h), 0);
-  const targetCell = () => {
-    const P = ctx.P(), yaw = ctx.yaw();
-    const x = Math.round(P.x + Math.sin(yaw) * 1.5), z = Math.round(P.z + Math.cos(yaw) * 1.5);
-    const top = colTop(x, z);
-    let why = '';
-    if (ctx.inCave()) why = 'Không xây trong hang.';
-    else if (Math.hypot(x - P.x, z - P.z) < 0.95) why = 'Quá sát nhân vật.';
-    else if (ctx.blocked(x, z)) why = 'Chỗ này cần để trống (NPC, cổng, đấu trường).';
-    else if (top >= MAX_H) why = `Cột này đã cao ${MAX_H} khối.`;
-    return { x, z, top, why };
-  };
-
   // ---------- Hiệu ứng vật phẩm ----------
   const buffs = {}; // id → giây còn lại
   const glowL = new THREE.PointLight('#ffd98a', 0, 11, 1.6); scene.add(glowL); // tạo sẵn (cường độ 0) để không phải dựng lại shader
@@ -187,7 +125,7 @@ export function makeSandbox(ctx) {
 
   const save = (fn) => ctx.saveRpg((r) => fn(r));
   const api = {
-    nodes, buffs, build, blocks: () => blocks,
+    nodes, buffs,
     // ---- khai thác
     near(r = 1.9) {
       const P = ctx.P(); let best = null, bd = r;
@@ -221,30 +159,6 @@ export function makeSandbox(ctx) {
         ctx.feed(`<span class="s">[Khai thác]</span> +${N.n} ${ctx.matEm(N.mat)} <b>${N.en}</b> (${N.vi}) · có ${have}`);
         ctx.speak(N.en); ctx.sfx.ok();
       }, 300);
-    },
-    // ---- xây
-    toggleBuild(on = !build.on) { build.on = on; ghost.visible = on; return on; },
-    setKind(k) { if (BLOCKS[k]) build.kind = k; },
-    canAfford(k, A) { return Object.entries(BLOCKS[k].need).every(([m, q]) => (A.mats[m] || 0) >= q); },
-    async place() {
-      const c = targetCell(), k = build.kind, B = BLOCKS[k];
-      if (c.why) return c.why;
-      if (blocks.length >= MAX_BLOCKS) return `Đã đặt tối đa ${MAX_BLOCKS} khối. Gỡ bớt để xây tiếp.`;
-      if (!api.canAfford(k, ctx.advOf(ctx.rpg()))) return `Thiếu nguyên liệu: ${B.name} cần ${Object.entries(B.need).map(([m, q]) => `${q} ${ctx.matEm(m)}`).join(' + ')}.`;
-      blocks.push([c.x, c.z, c.top, k]); redrawBlocks();
-      ctx.puff(c.x, c.z, 0.7); ctx.sfx.tap();
-      await save((r) => { const A = ctx.advOf(r); for (const [m, q] of Object.entries(B.need)) A.mats[m] = Math.max(0, (A.mats[m] || 0) - q); sbOf(r).blocks = blocks.slice(); });
-      return '';
-    },
-    async remove() {
-      const c = targetCell();
-      let top = -1, idx = -1;
-      blocks.forEach((b, i) => { if (b[0] === c.x && b[1] === c.z && b[2] > top) { top = b[2]; idx = i; } });
-      if (idx < 0) return 'Ô phía trước chưa có khối nào.';
-      const [, , , k] = blocks.splice(idx, 1)[0]; redrawBlocks();
-      ctx.puff(c.x, c.z, 0.7); ctx.sfx.tap();
-      await save((r) => { const A = ctx.advOf(r); for (const [m, q] of Object.entries(BLOCKS[k].need)) A.mats[m] = (A.mats[m] || 0) + q; sbOf(r).blocks = blocks.slice(); });
-      return '';
     },
     // ---- vật phẩm
     on: (id) => (buffs[id] || 0) > 0,
@@ -292,13 +206,6 @@ export function makeSandbox(ctx) {
       trailT -= dt;
       if (api.on('speed') && Math.hypot(P.vx, P.vz) > 1 && trailT <= 0) { trailT = 0.06; const m = trail[trailI++ % trail.length]; m.position.set(P.x, 0.08, P.z); m.material.opacity = 0.55; m.scale.setScalar(1); }
       for (const m of trail) if (m.material.opacity > 0) { m.material.opacity = Math.max(0, m.material.opacity - dt * 1.4); m.scale.multiplyScalar(1 + dt * 1.5); }
-      // khung xây
-      if (build.on) {
-        const c = targetCell(); build.cell = c;
-        ghost.position.set(c.x, c.top + 0.5, c.z);
-        ghost.material.color.set(c.why ? '#ff6a5a' : BLOCKS[build.kind].c[0]);
-        ghostEdge.material.color.set(c.why ? '#ff6a5a' : '#ffffff');
-      }
     },
   };
   return api;

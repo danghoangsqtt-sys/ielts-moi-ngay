@@ -245,26 +245,31 @@
 .w3d-buffs{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap;max-width:150px}
 .w3d-buff{display:inline-flex;align-items:center;gap:2px;height:24px;padding:0 6px;border-radius:12px;background:var(--card);box-shadow:var(--sh);font-size:14px}
 .w3d-buff small{font-size:10px;font-weight:700;color:var(--mut)}
-.w3d-bmode{position:absolute;right:22px;top:calc(214px + var(--st));width:44px;height:44px;border:0;border-radius:12px;font-size:22px}
-.w3d-bmode.on{background:#ffe8b0;box-shadow:0 0 0 2px #e0a93c}
-.w3d-build{position:absolute;right:8px;bottom:calc(264px + var(--sb));width:min(300px,76vw);padding:8px;border-radius:12px;font-size:12px}
-.w3d-build .kinds{display:flex;gap:4px}
-.w3d-build .kinds button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;border:1px solid var(--line);border-radius:8px;background:#fff}
-.w3d-build .kinds button.on{border-color:var(--tx);box-shadow:0 0 0 1px var(--tx)}
-.w3d-build .kinds i{width:24px;height:24px;border-radius:3px;image-rendering:pixelated;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
-.w3d-build .kinds small{font-size:9.5px;color:var(--mut)}
-.bk-plank{background:repeating-linear-gradient(0deg,#c8945a 0 5px,#b07c46 5px 6px)}
-.bk-stone{background:#9a9a96;background-image:radial-gradient(#82827e 2px,transparent 3px);background-size:8px 8px}
-.bk-brick{background:repeating-linear-gradient(0deg,#b5543c 0 5px,#e8dccb 5px 6px)}
-.bk-glass{background:linear-gradient(135deg,#e8fbff,#8fe3ff);box-shadow:0 0 6px #8fe3ff!important}
-.bk-leaf{background:#5a9e44;background-image:radial-gradient(#6fb555 2px,transparent 3px);background-size:6px 6px}
-.w3d-build .acts{display:flex;gap:4px;margin-top:6px}
-.w3d-build .acts button{flex:1;height:36px;border:0;border-radius:8px;background:var(--tx);color:#fff;font-weight:600;font-size:13px}
-.w3d-build .acts button[data-ba="remove"]{background:#fff;color:var(--tx);border:1px solid var(--line)}
-.w3d-build .acts button[data-ba="close"]{flex:0 0 40px;background:#fff;color:var(--mut);border:1px solid var(--line)}
-.w3d-build .acts button:disabled{opacity:.4}
-.w3d-build .msg{margin-top:6px;color:var(--mut);line-height:1.35}
-.w3d.building .w3d-sk{opacity:.35}
+/* v1.43 · Bản đồ thế giới (bấm minimap để mở) */
+.w3d-map{pointer-events:auto;cursor:pointer}
+.w3d-map .w3d-map-ic{position:absolute;right:-3px;top:-3px;font-size:13px;background:var(--card);border-radius:50%;width:22px;height:22px;line-height:22px;box-shadow:var(--sh)}
+.w3d-worldmap{display:block;width:100%;max-width:300px;margin:10px auto;border-radius:12px;box-shadow:var(--sh);background:#5ea64a}
+.w3d-maptab{margin-top:12px;font-size:13px;font-weight:600;color:var(--mut)}
+/* v1.43 · Đầu bảng Cửa hàng / Lò rèn cho đặc trưng */
+.w3d-shophdr{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#fff;padding:9px 12px;border-radius:12px;margin-bottom:10px;background:linear-gradient(120deg,#e0a93c,#d6843c)}
+.w3d-shophdr.forge{background:linear-gradient(120deg,#6b6560,#8a4a33)}
+/* v1.43 · Ô chữ hai từ giao nhau */
+.w3d-cross{display:grid;grid-template-columns:repeat(var(--w),40px);justify-content:center;gap:3px;margin:12px auto}
+.w3d-cross span{width:40px;height:40px;border-radius:5px;display:grid;place-items:center;font-size:22px;font-weight:700;text-transform:lowercase}
+.w3d-cross span.x{background:transparent}
+.w3d-cross span.o{background:#fff;border:1.5px solid var(--line)}
+.w3d-cross span.o.act{border-color:var(--tx);box-shadow:0 0 0 2px var(--tx)}
+.w3d-crossclue{text-align:center;font-size:13px;color:var(--mut);margin:4px 0 10px;line-height:1.5}
+.w3d-pzkeys.bank button{width:40px;height:40px;text-transform:lowercase}
+/* v1.43 · Câu cá chữ */
+.w3d-fishbar{height:8px;border-radius:4px;background:#dfe8ea;overflow:hidden;margin:8px 0}
+.w3d-fishbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#4caf6a,#f2b630,#e0533c)}
+.w3d-pond{position:relative;height:200px;border-radius:12px;background:linear-gradient(#aee3f2,#5fb6d8);overflow:hidden;margin:6px 0}
+.w3d-pond .fish{position:absolute;left:0;top:46%;display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:none;font-size:34px;line-height:1;transform:translateY(var(--y,0));animation:w3dswim var(--t,3s) ease-in-out var(--d,0s) infinite alternate}
+.w3d-pond .fish small{font-size:12px;font-weight:600;color:#06324a;background:rgba(255,255,255,.82);border-radius:6px;padding:0 5px}
+.w3d-pond .fish:nth-child(2){top:20%}.w3d-pond .fish:nth-child(3){top:58%}.w3d-pond .fish:nth-child(4){top:76%}
+.w3d-pond .fish:active{filter:brightness(1.15)}
+@keyframes w3dswim{from{left:3%}to{left:70%}}
 .w3d-bitems{margin-top:4px}
 .w3d-bitems .w3d-btn{font-size:12.5px}
 /* v1.39 · Túi đồ dạng lưới */

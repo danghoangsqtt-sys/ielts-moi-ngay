@@ -21,6 +21,9 @@ export const PUZZLES = {
   sokoban: { name: 'Đẩy đá chữ', em: '🪨', lang: true },
   jenga: { name: 'Rút gỗ', em: '🪵', lang: true },
   lego: { name: 'Lắp ghép câu', em: '🧱', lang: true },
+  // v1.43: ô chữ hai từ giao nhau và câu cá chữ
+  crossword: { name: 'Ô chữ', em: '🧩', lang: true },
+  fishing: { name: 'Câu cá chữ', em: '🎣', lang: true },
 };
 
 // Từ và câu tự soạn, dùng khi người học chưa có đủ thẻ
@@ -253,6 +256,84 @@ export function runPuzzle(kind, ui, cards = []) {
         }; });
       };
       return draw();
+    }
+
+    // Ô chữ: hai từ tiếng Anh giao nhau tại một chữ chung; điền chữ từ kho chữ theo nghĩa tiếng Việt
+    if (kind === 'crossword') {
+      const pool = wordPairs(cards, 14).filter((p) => /^[a-z]{3,7}$/.test(p[0]));
+      let cross = null;
+      outer: for (let a = 0; a < pool.length; a++) for (let b = 0; b < pool.length; b++) {
+        if (a === b) continue;
+        const wa = pool[a][0], wb = pool[b][0];
+        for (let i = 0; i < wa.length; i++) for (let j = 0; j < wb.length; j++) if (wa[i] === wb[j]) { cross = { A: pool[a], B: pool[b], ai: i, bj: j }; break outer; }
+      }
+      if (!cross) return end(null);
+      const { A, B, ai, bj } = cross, wa = A[0], wb = B[0];
+      const rows = wb.length, cols = wa.length;
+      const cells = []; // {r,c,t}
+      for (let c = 0; c < cols; c++) cells.push({ r: bj, c, t: wa[c] });
+      for (let r = 0; r < rows; r++) if (r !== bj) cells.push({ r, c: ai, t: wb[r] });
+      cells.sort((p, q) => p.r - q.r || p.c - q.c);
+      const key = (r, c) => `${r},${c}`;
+      const cellOf = Object.fromEntries(cells.map((x) => [key(x.r, x.c), x]));
+      const DEC = 'etaoinshrdl'.split('');
+      const bank = shuffle([...cells.map((x) => x.t), DEC[Math.floor(Math.random() * 11)], DEC[Math.floor(Math.random() * 11)]].map((ch, i) => ({ ch, i, used: false })));
+      let fill = {}, tries = ui.hard ? 1 : 2;
+      const firstEmpty = () => cells.find((x) => !fill[key(x.r, x.c)]);
+      const draw = () => {
+        const act = firstEmpty();
+        let grid = '';
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+          const x = cellOf[key(r, c)];
+          if (!x) { grid += '<span class="x"></span>'; continue; }
+          const on = act && act.r === r && act.c === c;
+          grid += `<span class="o ${on ? 'act' : ''}">${fill[key(r, c)] ? esc(fill[key(r, c)]) : ''}</span>`;
+        }
+        frame(`<div class="k">Điền hai từ giao nhau · còn ${tries} lần kiểm tra</div>
+          <div class="w3d-cross" style="--w:${cols};--h:${rows}">${grid}</div>
+          <div class="w3d-crossclue">➡️ <b>${esc(A[1])}</b> &nbsp; ⬇️ <b>${esc(B[1])}</b></div>
+          <div class="w3d-pzkeys bank">${bank.map((b, k) => `<button data-b="${k}" ${b.used ? 'disabled' : ''}>${esc(b.ch)}</button>`).join('')}</div>`,
+          '<button class="w3d-btn" data-pz="undo">⌫ Xoá</button>');
+        skipBtn();
+        $('[data-pz="undo"]').onclick = () => { const done = cells.filter((x) => fill[key(x.r, x.c)]); const last = done[done.length - 1]; if (!last) return; const ch = fill[key(last.r, last.c)]; delete fill[key(last.r, last.c)]; const bk = bank.find((b) => b.used && b.ch === ch); if (bk) bk.used = false; draw(); };
+        all('[data-b]').forEach((btn) => { btn.onclick = () => {
+          const b = bank[+btn.dataset.b], a = firstEmpty(); if (!a || b.used) return;
+          fill[key(a.r, a.c)] = b.ch; b.used = true; ui.sfx?.tap?.();
+          if (firstEmpty()) return draw();
+          if (cells.every((x) => fill[key(x.r, x.c)] === x.t)) { ui.say?.(wa); return result(true, `Đúng! <b>${esc(wa)}</b> = ${esc(A[1])} · <b>${esc(wb)}</b> = ${esc(B[1])}`); }
+          tries--;
+          if (tries <= 0) return result(false, `Đáp án: <b>${esc(wa)}</b> = ${esc(A[1])} · <b>${esc(wb)}</b> = ${esc(B[1])}`);
+          fill = {}; bank.forEach((b2) => (b2.used = false)); ui.sfx?.bad?.(); draw();
+        }; });
+      };
+      return draw();
+    }
+
+    // Câu cá chữ: đọc nghĩa tiếng Việt rồi câu đúng con cá mang từ tiếng Anh tương ứng trước khi hết giờ
+    if (kind === 'fishing') {
+      const pairs = wordPairs(cards, 24).filter((p) => /^[a-z]{3,9}$/.test(p[0]));
+      if (pairs.length < 4) return end(null);
+      const FISH = ['🐟', '🐠', '🐡', '🦈'];
+      const need = ui.hard ? 5 : 4, secs = ui.hard ? 3.2 : 4.4;
+      let caught = 0, lives = 2, round = 0;
+      const next = () => {
+        const r0 = ++round;
+        const pool = shuffle(pairs).slice(0, 4), target = pool[Math.floor(Math.random() * pool.length)];
+        frame(`<div class="k">🎣 Câu con cá mang nghĩa: <b>${esc(target[1])}</b> · bắt ${caught}/${need} · ${'❤️'.repeat(lives + 1)}</div>
+          <div class="w3d-fishbar"><i></i></div>
+          <div class="w3d-pond">${pool.map((p, i) => `<button class="fish" data-f="${i}" style="--d:${(Math.random() * 1.6).toFixed(2)}s;--t:${(2.6 + Math.random() * 1.4).toFixed(2)}s;--y:${(Math.random() * 54 - 27) | 0}px">${FISH[i % 4]}<small>${esc(p[0])}</small></button>`).join('')}</div>`);
+        skipBtn();
+        const bar = $('.w3d-fishbar i'); if (bar) { bar.style.transition = 'none'; bar.style.width = '100%'; void bar.offsetWidth; bar.style.transition = `width ${secs}s linear`; bar.style.width = '0%'; }
+        ui.later(() => { if (round === r0 && !finished) miss('Chậm mất, cá sổng rồi!'); }, secs * 1000);
+        all('[data-f]').forEach((b) => { b.onclick = () => {
+          if (round !== r0) return; round++;
+          const p = pool[+b.dataset.f];
+          if (p[0] === target[0]) { caught++; ui.sfx?.ok?.(); if (caught >= need) return result(true, `Giỏi câu! Bắt đủ ${need} con cá chữ.`); return next(); }
+          miss(`Nhầm cá rồi: <b>${esc(target[0])}</b> = ${esc(target[1])}`);
+        }; });
+      };
+      const miss = (msg) => { lives--; ui.sfx?.bad?.(); if (lives < 0) return result(false, msg); next(); };
+      return next();
     }
 
     // dials: chạm một vòng thì nó xoay, và vòng bên phải cũng xoay theo (khoá liên động)

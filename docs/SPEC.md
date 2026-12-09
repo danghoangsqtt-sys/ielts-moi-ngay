@@ -222,7 +222,7 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - **Đại thế giới liền mạch**: 10 map là một con đường dài từ làng (z 11) tới Thiên Cung (z −463), không bắt buộc đi qua cổng. Chỗ nối giữa hai vùng pha màu đất dần sang nhau. Hang đá dời tới z −1000.
 - **Hiệu ứng môi trường** (`js/w3d/ambient.js`): tia nắng mờ ban ngày; cỏ, hoa, bụi rạp sang hai bên khi nhân vật đi qua (shader `swayMat`, đồng phục `U.hero`); dấu chân in trên cát (Sa Mạc, bãi suối) và tuyết (Vịnh Băng), mờ dần sau 7 giây; lá và cát bắn lên khi lội cỏ, cát. Chạy vụt sát quái thì quái giật mình (dấu ❗, nhảy lùi rồi chạy ra xa); boss thì gầm lên.
 - **Khai thác** (`js/w3d/sandbox.js`): khoảng 90 điểm tài nguyên rải dọc đại thế giới theo vùng. Cây cho 🪵 gỗ (chặt 3 nhát), đá cho 🪨 đá (đập 3 nhát), khối pha lê cho 🔷 pha lê (4 nhát), bụi cỏ thuốc cho 🌿 lá thuốc (1 nhát). Đứng cạnh thì nút chính đổi thành CHẶT / ĐẬP / ĐÀO / HÁI. Nhặt xong đọc to tên tiếng Anh (wood, stone, crystal, herb). Mọc lại sau 4 phút.
-- **Xây khối** (nút 🧱): ô 1 m ngay trước mặt nhân vật, chồng tối đa 6 tầng, tối đa 400 khối. 5 loại khối, hoạ tiết điểm ảnh tự vẽ: ván gỗ (1 🪵), đá hộc (1 🪨), gạch (2 🪨), pha lê phát sáng (1 🔷), lá (1 🌿). Gỡ khối thì trả lại nguyên liệu. Mỗi cột khối là vật cản. Không xây trong hang, sát NPC hay trong đấu trường boss.
+- **Xây khối**: đã gỡ ở v1.43 (xem 4.28). Nguyên liệu khai thác giờ chỉ để chế vật phẩm. Dữ liệu `meta.rpg.sb.blocks` vẫn còn (không xoá) nhưng không dùng nữa.
 - **Ném đá trong trận** (🪨): tốn 1 đá, quái mất 10% máu, tối đa 3 lần mỗi trận. Không bao giờ hạ gục quái và không cho thưởng: muốn thắng vẫn phải trả lời đúng.
 - **Vật phẩm dùng được** (`meta.rpg.bag`):
   - 💨 Thuốc chạy nhanh: chạy ×1,6 trong 60 giây, có vệt gió.
@@ -241,6 +241,8 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
   - Đẩy đá chữ: Sokoban 3 màn tự soạn (đã kiểm tra giải được); đẩy đá chữ tiếng Anh vào ô ghi nghĩa tiếng Việt.
   - Rút gỗ: tháp 6 tầng; rút đúng thanh mang nghĩa được hỏi; sai 3 lần hoặc làm tầng mất cân bằng thì tháp đổ; rút đủ 5 thanh là thắng.
   - Lắp ghép câu: 12 câu tự soạn; ghép các viên gạch chữ đúng thứ tự câu tiếng Anh.
+  - Ô chữ (v1.43): hai từ tiếng Anh giao nhau tại một chữ chung; điền chữ từ kho chữ theo nghĩa tiếng Việt (ngang và dọc); sai thì xoá và thử lại.
+  - Câu cá chữ (v1.43): đọc nghĩa tiếng Việt rồi chạm đúng con cá mang từ tiếng Anh trước khi thanh giờ hết; bắt đủ 4 con là thắng, hụt quá 2 lần là thua.
 
   Từ lấy từ thẻ của người học, thiếu thì dùng danh sách tự soạn. Ở Bàn đố vui, thắng lần đầu mỗi ngày mỗi trò được +2 nguyên liệu (`meta.rpg.toys`). Không có EXP, vàng hay chỉ số.
 - Dữ liệu mới: `meta.rpg.sb = { cut: { id: thời điểm }, blocks: [[x, z, tầng, loại]] }`, `meta.rpg.bag`, `meta.rpg.toys`, `adv.mats` thêm `stone`, `crystal`, `herb`. Mọi trường mới đều có mặc định nên không cần migration.
@@ -259,6 +261,12 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - `main` rộng tối đa 860px, canh giữa vùng còn lại; toast và thanh cập nhật dịch theo để canh giữa nội dung.
 - Bản điện thoại dọc (mặc định, hướng dọc) không đổi. Thế giới 3D là lớp phủ toàn màn hình, HUD neo theo góc nên tự hợp màn hình ngang.
 - v1.42: `.list` thành lưới 2 cột khi tablet ngang; loại trừ `.toggle .list`, `.pathlv .list`, `.cbox/.lvbox .list` và `.list.one-col` (lộ trình tháng) để giữ thứ tự đọc.
+
+### 4.28 Thế giới 3D: gỡ xây khối, bản đồ thế giới, ô chữ & câu cá, cửa hàng và lò rèn (v1.43)
+- **Gỡ hệ xây/đặt khối**: bỏ nút 🧱, thanh xây và toàn bộ việc đặt/gỡ khối (gây rối tầm nhìn, ít tác dụng). Khai thác tài nguyên, vật phẩm và bàn đố vui vẫn giữ.
+- **Bản đồ thế giới** (`openWorldMap`): chạm minimap (góc phải, có biểu tượng 🗺️) mở bảng toàn cảnh — canvas vẽ các vùng nối liền phía bắc (Làng, Đồng Cỏ, Rừng Trúc, Thành Cổ, Đền Bóng Tối) kèm đường đi, suối, NPC, quái, vị trí người chơi. Danh sách "Vùng gần" chạm để **dịch chuyển** tới (đặt lại vị trí nhân vật trên đường đi của vùng đó); "Vùng xa" dùng lại Cổng Thời Không (mở theo bậc).
+- **Hai câu đố mới** ở Bàn đố vui (xem 4.24): Ô chữ (hai từ giao nhau) và Câu cá chữ (chạm đúng con cá theo nghĩa, có thanh giờ). Thưởng như các trò khác: +2 nguyên liệu cho lần thắng đầu trong ngày.
+- **Cửa hàng và lò rèn 3D**: Thương nhân (4,4; 0,8) có quầy hàng mái sọc đỏ–kem, mặt bàn bày hàng và thùng hàng; Thợ rèn (5,0; 4,3) có lò đá, ống khói, cửa lò than hồng (đèn ấm), đe và thùng nước. Bảng Cửa hàng/Lò rèn thêm thanh đầu đề riêng cho đặc trưng. Mọi hình tự vẽ bằng code.
 
 ### 4.27 Giọng đọc và âm thanh (v1.42.2)
 - `js/speech.js`: `enRanked()` xếp hạng giọng tiếng Anh theo chất giọng đã cài + ưu tiên giọng tự nhiên; `pickVoice()` lấy giọng tốt nhất. `voiceFor(key, gender)` cho mỗi "key" (id nhân vật/người nói) một giọng ổn định, khác nhau khi máy có nhiều giọng, đổi cao độ nếu chỉ một giọng.

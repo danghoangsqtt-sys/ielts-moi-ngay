@@ -19,7 +19,7 @@ import { getRpg, saveRpg, catchProb } from './rpg-store.js';
 import { lookOf, makeWings } from './w3d/looks.js';
 import { makeFx, SKILL_FX, SKILL_MAX, SKILL_MUL, HIT_COLOR } from './w3d/fx.js';
 import { makeAdventure, advOf, MATS, RECIPES } from './w3d/adventure.js';
-import { makeSandbox, SB_MATS, BLOCKS, CONSUMABLES, bagOf } from './w3d/sandbox.js';
+import { makeSandbox, SB_MATS, CONSUMABLES, bagOf } from './w3d/sandbox.js';
 import { runPuzzle, PUZZLES } from './w3d/puzzles.js';
 import { AUTHOR, aboutHtml } from './about.js';
 Object.assign(MATS, SB_MATS); MATS.wood.en ||= 'wood'; MATS.rope.en ||= 'rope';
@@ -194,9 +194,7 @@ async function mountInner(el, host) {
       <button class="w3d-back w3d-glass" id="wBack">← Về app</button>
       <div class="w3d-buffs" id="wBuffs"></div>
     </div>
-    <button class="w3d-bmode w3d-glass" id="wBuild" title="Xây khối">🧱</button>
-    <div class="w3d-build w3d-glass" id="wBuildBar" hidden></div>
-    <div class="w3d-map"><canvas width="168" height="168"></canvas><div class="zone" id="wZone"></div></div>
+    <div class="w3d-map" id="wMap"><canvas width="168" height="168"></canvas><div class="zone" id="wZone"></div><span class="w3d-map-ic">🗺️</span></div>
     <div class="w3d-track w3d-glass" id="wTrack"></div>
     <div class="w3d-feed" id="wFeed"></div>
     <div class="w3d-joy"><i></i></div>
@@ -451,6 +449,42 @@ async function mountInner(el, host) {
     tagsEl.appendChild(n.tag); n.mark = mkMark();
   };
   for (const n of npcs) tagNpc(n);
+  // Quầy hàng của Thương nhân và Lò rèn của Thợ rèn: dựng 3D cho mỗi nơi một đặc trưng (v1.43). Mọi hình tự vẽ bằng code.
+  {
+    const box = (g, w, h, d, m, x, y, z, ry = 0) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.rotation.y = ry; g.add(b); return b; };
+    const wood = new THREE.MeshLambertMaterial({ color: '#8a5a32', flatShading: true });
+    const woodD = new THREE.MeshLambertMaterial({ color: '#6e4524', flatShading: true });
+    // --- Quầy Thương nhân (sau lưng NPC, hướng mái ra lối đi) ---
+    {
+      const g = new THREE.Group(); g.position.set(5.9, 0, 0.8); scene.add(g);
+      for (const [x, z] of [[-0.75, -0.7], [0.75, -0.7], [-0.75, 0.7], [0.75, 0.7]]) box(g, 0.1, 1.5, 0.1, woodD, x, 0.75, z);
+      box(g, 1.8, 0.1, 0.85, wood, 0, 0.78, 0);
+      box(g, 1.8, 0.48, 0.06, woodD, 0, 0.46, 0.4);
+      const red = new THREE.MeshLambertMaterial({ color: '#d6473f', flatShading: true }), cream = new THREE.MeshLambertMaterial({ color: '#f4e9d2', flatShading: true });
+      const roof = new THREE.Group(); roof.position.set(0, 1.56, 0.1); roof.rotation.x = -0.34; g.add(roof);
+      for (let i = 0; i < 6; i++) box(roof, 0.33, 0.06, 1.1, i % 2 ? cream : red, -0.83 + i * 0.33, 0, 0);
+      for (const [c, x] of [['#cc3333', -0.6], ['#3399cc', -0.2], ['#ee33aa', 0.2], ['#44aa55', 0.6]]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.22, 7), new THREE.MeshLambertMaterial({ color: c })); p.position.set(x, 0.95, -0.08); g.add(p); }
+      box(g, 0.46, 0.34, 0.46, new THREE.MeshLambertMaterial({ color: '#b98a4e', flatShading: true }), 0.52, 1.0, 0.18, 0.5);
+      g.traverse((o) => { if (o.isMesh) { o.castShadow = S.quality !== 'low'; o.receiveShadow = true; } });
+      world.colliders.circles.push({ x: 5.9, z: 0.8, r: 0.78 });
+    }
+    // --- Lò rèn Thợ rèn ---
+    {
+      const g = new THREE.Group(); g.position.set(6.4, 0, 4.3); scene.add(g);
+      const stone = new THREE.MeshLambertMaterial({ color: '#6b6560', flatShading: true }), dark = new THREE.MeshLambertMaterial({ color: '#45403c', flatShading: true });
+      box(g, 1.0, 1.0, 0.9, stone, 0.2, 0.5, 0.25);
+      box(g, 0.5, 0.42, 0.4, dark, 0.1, 0.55, 0.6);
+      const ember = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.32), new THREE.MeshBasicMaterial({ color: '#ff7a1a' })); ember.position.set(0.1, 0.55, 0.82); g.add(ember);
+      box(g, 0.34, 0.95, 0.34, stone, 0.2, 1.4, 0.05);
+      box(g, 0.5, 0.18, 0.3, dark, -0.75, 0.62, -0.35);
+      box(g, 0.22, 0.46, 0.22, new THREE.MeshLambertMaterial({ color: '#55504b', flatShading: true }), -0.75, 0.31, -0.35);
+      const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.25, 0.5, 10), woodD); barrel.position.set(-0.78, 0.25, 0.5); g.add(barrel);
+      const water = new THREE.Mesh(new THREE.CircleGeometry(0.24, 10).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#3b7fa0' })); water.position.set(-0.78, 0.5, 0.5); g.add(water);
+      if (S.quality !== 'low') { const fl = new THREE.PointLight('#ff8a3a', 1.1, 4.5, 1.9); fl.position.set(0.1, 0.75, 0.9); g.add(fl); }
+      g.traverse((o) => { if (o.isMesh && o !== ember) { o.castShadow = S.quality !== 'low'; o.receiveShadow = true; } });
+      world.colliders.circles.push({ x: 6.6, z: 4.55, r: 0.72 }, { x: 5.65, z: 3.95, r: 0.4 });
+    }
+  }
   const hitCyl = new THREE.CylinderGeometry(0.7, 0.7, 2.4, 8).translate(0, 1.2, 0), hitMat = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
   function addNpc(n) {
     const hit = new THREE.Mesh(hitCyl, hitMat); hit.position.set(n.x, 0, n.z); scene.add(hit);
@@ -606,6 +640,7 @@ async function mountInner(el, host) {
     mx.restore();
     mx.fillStyle = '#fff'; mx.strokeStyle = '#111'; mx.lineWidth = 2; mx.beginPath(); mx.arc(cx, cy, 5, 0, 7); mx.fill(); mx.stroke();
   }
+  $('#wMap').addEventListener('click', () => { if (battle || dialog) return; sfx.tap(); openWorldMap(); });
 
   // ---------- Điều khiển ----------
   let auto = null;           // tự đi tới mục tiêu
@@ -768,7 +803,7 @@ async function mountInner(el, host) {
     const won = rpg.toys?.date === dstr() ? rpg.toys.won || {} : {};
     openSheet(`<div class="w3d-say"><b>🎲 Bàn đố vui</b><div class="vi">Chơi như đồ chơi thật mà vẫn học từ. Thắng lần đầu mỗi ngày mỗi trò được +2 nguyên liệu.</div></div>
       ${msg ? `<div class="w3d-msg">${msg}</div>` : ''}
-      <div class="w3d-list">${['sokoban', 'jenga', 'lego'].map((k) => `<button class="w3d-item" data-toy="${k}"><span>${PUZZLES[k].em}</span><span class="g"><b>${PUZZLES[k].name}</b><small>${{ sokoban: 'Đẩy tảng đá chữ tiếng Anh vào ô ghi nghĩa tiếng Việt.', jenga: 'Rút thanh gỗ đúng nghĩa mà tháp không đổ.', lego: 'Lắp các viên gạch chữ thành câu tiếng Anh đúng.' }[k]}</small></span><span class="p">${won[k] ? '✓ hôm nay' : '🎁'}</span></button>`).join('')}</div>
+      <div class="w3d-list">${['sokoban', 'jenga', 'lego', 'crossword', 'fishing'].map((k) => `<button class="w3d-item" data-toy="${k}"><span>${PUZZLES[k].em}</span><span class="g"><b>${PUZZLES[k].name}</b><small>${{ sokoban: 'Đẩy tảng đá chữ tiếng Anh vào ô ghi nghĩa tiếng Việt.', jenga: 'Rút thanh gỗ đúng nghĩa mà tháp không đổ.', lego: 'Lắp các viên gạch chữ thành câu tiếng Anh đúng.', crossword: 'Điền hai từ tiếng Anh giao nhau theo nghĩa tiếng Việt.', fishing: 'Đọc nghĩa rồi câu đúng con cá mang từ tiếng Anh.' }[k]}</small></span><span class="p">${won[k] ? '✓ hôm nay' : '🎁'}</span></button>`).join('')}</div>
       <div class="w3d-row"><button class="w3d-btn" id="dClose">Đóng</button></div>`);
     sheet.querySelectorAll('[data-toy]').forEach((b2) => b2.addEventListener('click', async () => {
       const k = b2.dataset.toy;
@@ -786,22 +821,6 @@ async function mountInner(el, host) {
     }));
     $('#dClose').onclick = closeSheet;
   }
-
-  // Thanh xây khối: chọn loại khối, Đặt / Gỡ ô phía trước mặt
-  const drawBuild = (msg = '') => {
-    const A = advOf(rpg), bar = $('#wBuildBar');
-    bar.innerHTML = `<div class="kinds">${Object.entries(BLOCKS).map(([k, b]) => `<button class="${sb.build.kind === k ? 'on' : ''}" data-bk="${k}" title="${b.name} (${b.en})"><i class="bk-${k}"></i><small>${Object.entries(b.need).map(([m, q]) => `${q}${MATS[m].em}`).join('')}</small></button>`).join('')}</div>
-      <div class="acts"><button data-ba="place" ${sb.canAfford(sb.build.kind, A) ? '' : 'disabled'}>➕ Đặt</button><button data-ba="remove">➖ Gỡ</button><button data-ba="close">✖</button></div>
-      <div class="msg">${msg || `${BLOCKS[sb.build.kind].name} · <b>${BLOCKS[sb.build.kind].en}</b> · ${['wood', 'stone', 'crystal', 'herb'].map((m) => `${MATS[m].em}${A.mats[m] || 0}`).join(' ')}`}</div>`;
-  };
-  const setBuild = (on) => { sb.toggleBuild(on); $('#wBuildBar').hidden = !on; $('#wBuild').classList.toggle('on', on); root.classList.toggle('building', on); if (on) { drawBuild('Quay mặt về ô muốn xây: khung trắng là chỗ đặt, khung đỏ là không đặt được.'); speak(BLOCKS[sb.build.kind].en); } };
-  $('#wBuild').addEventListener('click', () => { if (battle || dialog) return; setBuild(!sb.build.on); sfx.tap(); });
-  $('#wBuildBar').addEventListener('click', async (e) => {
-    const k = e.target.closest('[data-bk]')?.dataset.bk, a = e.target.closest('[data-ba]')?.dataset.ba;
-    if (k) { sb.setKind(k); speak(BLOCKS[k].en); return drawBuild(); }
-    if (a === 'close') return setBuild(false);
-    if (a === 'place' || a === 'remove') { const why = await sb[a](); if (why) sfx.bad(); drawBuild(why); }
-  });
 
   // Câu hỏi theo dạng
   const display = (c, side) => esc(side === 'front' ? c.front : c.back);
@@ -1367,6 +1386,51 @@ async function mountInner(el, host) {
     $('#dHome')?.addEventListener('click', () => travel('village'));
     $('#dClose').onclick = closeSheet;
   }
+  // Bản đồ thế giới: bấm minimap mở ra toàn cảnh + danh sách vùng (gần đi bộ, xa qua cổng), chạm để dịch chuyển
+  function teleportZone(zc) {
+    closeSheet();
+    const go = () => {
+      P.x = pathX(zc); P.z = zc; P.vx = 0; P.vz = 0; snapCam = true; auto = null;
+      fx.ring(V3(P.x, 0, P.z), '#6fd3ff', { size: 4, dur: 0.6 }); sfx.ult();
+      later(() => fx.rise(V3(P.x, 0.3, P.z), '#bfeaff', 14, 0.8), 60);
+      feed(`<span class="s">[Bản đồ]</span> 🧭 Dịch chuyển tới ${esc(zoneAt(zc).name)}.`);
+    };
+    if (curRealm) { travel('village'); later(go, 140); } else go();
+  }
+  function drawWorldMap(cv) {
+    if (!cv) return;
+    const g = cv.getContext('2d'), W = cv.width, H = cv.height, zBot = 16, zTop = -104;
+    const Z = (z) => H * (zBot - z) / (zBot - zTop), X = (x) => W / 2 + x * 2.0;
+    g.clearRect(0, 0, W, H);
+    for (const [c, a, b] of [['#7cbf5a', 16, -12], ['#5ea64a', -12, CASTLE_Z + 21], ['#4f937a', CASTLE_Z + 21, CASTLE_Z], ['#b49a6a', CASTLE_Z, TEMPLE_Z], ['#5a4f68', TEMPLE_Z, -104]]) { g.fillStyle = c; g.fillRect(0, Z(a), W, Z(b) - Z(a)); }
+    g.fillStyle = '#5fb6d8'; g.fillRect(0, Z(-40) - 2, W, 4); // suối + cầu
+    g.strokeStyle = 'rgba(255,246,214,.85)'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath();
+    for (let z = 14; z >= -103; z -= 2) { const x = X(pathX(z)); z === 14 ? g.moveTo(x, Z(z)) : g.lineTo(x, Z(z)); } g.stroke();
+    g.fillStyle = '#e7dcc0'; g.fillRect(X(-9.5), Z(-0.5), 19 * 2, Z(-9.5) - Z(-0.5)); // quảng trường làng
+    for (const n of npcs) { if (n.z < zTop || n.z > zBot) continue; g.fillStyle = '#fde047'; g.beginPath(); g.arc(X(n.x), Z(n.z), 3, 0, 7); g.fill(); }
+    for (const m of mobs) if (m.alive && m.z >= zTop && m.z <= zBot) { g.fillStyle = m.spec.boss ? '#f97316' : '#ef4444'; g.beginPath(); g.arc(X(m.x), Z(m.z), m.spec.boss ? 4.4 : 2.6, 0, 7); g.fill(); }
+    g.textAlign = 'center'; g.font = 'bold 13px system-ui, sans-serif'; g.fillStyle = 'rgba(20,18,16,.82)';
+    for (const [t, z] of [['🏠 Làng', 2], ['Đồng Cỏ · A1–A2', -26], ['Rừng Trúc · B1–B2', -51], ['Thành Cổ · B2–C1', -75], ['Đền Bóng Tối · C1–C2', -98]]) g.fillText(t, W / 2, Z(z));
+    if (!curRealm) { g.fillStyle = '#fff'; g.strokeStyle = '#111'; g.lineWidth = 2; g.beginPath(); g.arc(X(P.x), Z(P.z), 5, 0, 7); g.fill(); g.stroke(); }
+  }
+  function openWorldMap() {
+    if (battle) return;
+    dialog = { kind: 'worldmap' };
+    const hz = curRealm ? null : zoneAt(P.z).id, here = hereId();
+    const near = [['village', '🏠', 'Làng Khởi Nguyên', 'Khu an toàn', SPAWN.z], ['meadow', '🌾', 'Đồng Cỏ', 'A1–A2', -26],
+      ['mistforest', '🎍', 'Rừng Trúc Sương', 'B1–B2', -51], ['oldcastle', '🏯', 'Thành Cổ', 'B2–C1', -75], ['darktemple', '🕯️', 'Đền Bóng Tối', 'C1–C2', -98]];
+    const nearRows = near.map(([id, em, nm, lv, zc]) => `<button class="w3d-item" data-tp="${zc}" ${hz === id ? 'disabled' : ''}><span>${em}</span><span class="g"><b>${esc(nm)}</b><small>${lv}</small></span><span class="p">${hz === id ? 'Đang ở' : 'Đi'}</span></button>`).join('');
+    const farRows = MAPS.map((m) => { const lock = tierIdx < m.tier, on = here === m.id; return `<button class="w3d-item" data-go="${m.id}" ${lock || on ? 'disabled' : ''}><span>${m.em}</span><span class="g"><b>${m.n}. ${esc(m.name)}</b><small>${esc(m.culture)} · ${m.lv}</small></span><span class="p">${on ? 'Đang ở' : lock ? `🔒 Bậc ${m.tier}` : 'Đi'}</span></button>`; }).join('');
+    openSheet(`<div class="w3d-say"><b>🗺️ Bản đồ thế giới</b><div class="vi">Toàn cảnh vùng đất nối liền phía bắc làng. Chạm một vùng để dịch chuyển tới đó.</div></div>
+      <canvas class="w3d-worldmap" width="300" height="360"></canvas>
+      <div class="w3d-maptab">🚶 Vùng gần · đi bộ nối liền</div><div class="w3d-list">${nearRows}</div>
+      <div class="w3d-maptab">🌀 Vùng xa · qua Cổng Thời Không</div><div class="w3d-list">${farRows}</div>
+      <div class="w3d-row"><button class="w3d-btn" id="dClose">Đóng</button></div>`);
+    drawWorldMap(sheet.querySelector('.w3d-worldmap'));
+    sheet.querySelectorAll('[data-tp]').forEach((b) => b.addEventListener('click', () => teleportZone(+b.dataset.tp)));
+    sheet.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => travel(b.dataset.go)));
+    $('#dClose').onclick = closeSheet;
+  }
   // NPC nhiệm vụ của map: nhận (!), làm (? xám), báo cáo (? vàng); thưởng chỉ khi đã hạ đủ quái
   function openMapQ(n) {
     const mp = mapOf(n.data.map), N = MAP_NPC[mp.id], q = mqOf(rpg, mp.id), boss = specOf(mp.boss);
@@ -1435,7 +1499,7 @@ async function mountInner(el, host) {
     const say = `<div class="w3d-say"><b>${esc(d.name)}</b><div class="en">${esc(d.en || '')} <button class="say" data-say="${esc(d.en || '')}">🔊</button></div><div class="vi">${esc(d.vi || '')}</div></div>`;
     if (d.role === 'shop') {
       const items = SHOP3D.map((it) => `<button class="w3d-item" data-buy="${it.id}" ${(wall.gold || 0) < it.price ? 'disabled' : ''}><span>${it.em}</span><span class="g"><b>${esc(it.name)}</b><small>${esc(it.desc)}</small></span><span class="p">${it.price} 🪙</span></button>`).join('');
-      openSheet(`${say}<div class="w3d-list">${items}</div><div class="w3d-row"><button class="w3d-btn" id="dClose">Đóng</button></div>`);
+      openSheet(`<div class="w3d-shophdr">🛒 Cửa hàng Thương nhân</div>${say}<div class="w3d-list">${items}</div><div class="w3d-row"><button class="w3d-btn" id="dClose">Đóng</button></div>`);
       sheet.querySelectorAll('[data-buy]').forEach((btn) => btn.addEventListener('click', async () => {
         const it = SHOP3D.find((x) => x.id === btn.dataset.buy);
         if (!(await host.spendGold(it.price))) return feed('<span class="s">[Cửa hàng]</span> Chưa đủ vàng.');
@@ -1450,7 +1514,7 @@ async function mountInner(el, host) {
     } else if (d.role === 'forge') {
       const g = rpg.gear;
       const rows = Object.keys(SLOTS).map((sl) => { const it = itemOf(g, g.eq[sl]); return it ? itemRow(it, 'up') : ''; }).join('');
-      openSheet(`${say}<p class="w3d-p">Cường hoá đồ đang mặc bằng vàng và 💠 Đá cường hoá. Mỗi lần rèn phải trả lời đúng vài câu ôn từ; từ +5 có thể thất bại nhưng không mất đồ. Bạn có <b>${g.stones || 0} 💠</b>.</p>
+      openSheet(`<div class="w3d-shophdr forge">⚒️ Lò rèn</div>${say}<p class="w3d-p">Cường hoá đồ đang mặc bằng vàng và 💠 Đá cường hoá. Mỗi lần rèn phải trả lời đúng vài câu ôn từ; từ +5 có thể thất bại nhưng không mất đồ. Bạn có <b>${g.stones || 0} 💠</b>.</p>
         <div class="w3d-list">${rows || '<p class="w3d-p">Chưa mặc trang bị nào.</p>'}</div>
         <div class="w3d-row"><button class="w3d-btn" id="dClose">Để sau</button><button class="w3d-btn" id="dBag">🎒 Mở túi đồ</button></div>`);
       sheet.querySelectorAll('[data-up]').forEach((b2) => b2.addEventListener('click', () => openUpgrade(b2.dataset.up, n)));
@@ -1952,7 +2016,6 @@ async function mountInner(el, host) {
     world.update(dt, t, curRealm ? SPAWN : P, night);
     U.hero.value.set(P.x, 0, P.z);
     sb.update(dt, t);
-    if (sb.build.on && (battle || adv.inCave)) setBuild(false);
     { const bh = sb.hud(); if (bh !== lastBuffs) { lastBuffs = bh; $('#wBuffs').innerHTML = bh; } }
     amb.update(dt, t, P, { day: adv.inCave ? 0 : Math.max(0, 1 - night * 1.6), surface: surfaceAt(P.x, P.z), moving: Math.hypot(P.vx, P.vz) > 0.5, yaw: heroYaw, focus });
     for (const R of Object.values(realms)) R.update(dt, t, P);
@@ -2003,7 +2066,7 @@ async function mountInner(el, host) {
   root.__mobs = () => mobs.map((m) => ({ id: m.id, zone: m.zoneId, x: +m.x.toFixed(1), z: +m.z.toFixed(1), alive: m.alive, lv: m.spec.lv })); // gỡ lỗi
   root.__dbg = { col: () => adv.colliders() || world.colliders, S, goTo: (e) => { auto = { kind: 'adv', ent: e }; }, hp: () => [P.hp, P.maxHp], adv, fx, hitFx, fight: (i) => startBattle(mobs[i]), battle: () => battle, answer,
     rpg: () => rpg, setRpg: async (fn) => { rpg = await saveRpg(fn); hud(); makePet(); updateMarks(); }, openNpc: (id) => openNpc(npcs.find((n) => n.id === id)),
-    travel, realm: () => curRealm, marks: () => npcs.filter((n) => n.markK).map((n) => [n.id, n.markK]), style: () => styleNow(), mobsOf: (z) => mobs.filter((m) => m.zoneId === z).map((m) => mobs.indexOf(m)), sb, mobs, P, openBag: (t) => openBag(t), nearToy, openToys, setBuild }; // gỡ lỗi: thử hiệu ứng đòn đánh
+    travel, realm: () => curRealm, marks: () => npcs.filter((n) => n.markK).map((n) => [n.id, n.markK]), style: () => styleNow(), mobsOf: (z) => mobs.filter((m) => m.zoneId === z).map((m) => mobs.indexOf(m)), sb, mobs, P, openBag: (t) => openBag(t), nearToy, openToys }; // gỡ lỗi: thử hiệu ứng đòn đánh
   drawSprites(performance.now() / 1000);
   $('.w3d-load').classList.add('done');
   setTimeout(() => $('.w3d-load')?.remove(), 500);

@@ -93,6 +93,7 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] v1.34.0 (`ielts-v46`): Gói Nghe 30 bài A2–B2 tự soạn (`data/listening/`): hội thoại đọc 2 giọng (`speakDialog`), điền phiếu, chép chính tả từng câu; hiện sẵn ở Luyện tập › Nghe, Bước tiếp theo gợi ý bài chưa làm. `tests/listening-play.mjs` 11 bước.
 - [x] v1.35.0 (`ielts-v47`): Gói Nói 12 chủ đề Part 1/2/3 tự soạn (`data/speaking/pack.json`): cụm từ song ngữ chạm để nghe, hội thoại mẫu song ngữ nghe 2 giọng, mở sau khi nói; ✓ chủ đề khi nói đủ thời gian (meta `spkpack`). `tests/speaking-play.mjs` 11 bước.
 - [x] v1.38.0 (`ielts-v50`): Thế giới 3D 10 map.
+- [x] v1.43.0 (`ielts-v59`): Thế giới 3D — gỡ xây khối; thêm Bản đồ thế giới (dịch chuyển); thêm câu đố Ô chữ & Câu cá chữ; làm đẹp Cửa hàng và Lò rèn (quầy mái sọc, lò rèn 3D).
 - [x] v1.42.2 (`ielts-v58`): sửa audio bài nghe không tắt trong game; giọng đọc rõ hơn và phân biệt người nói (toàn app).
 - [x] v1.42.1 (`ielts-v57`): ghi chú rõ gói hình game để chơi offline (Cài đặt).
 - [x] v1.42.0 (`ielts-v56`): tinh chỉnh tablet — danh sách 2 cột (trừ danh sách có thứ tự).

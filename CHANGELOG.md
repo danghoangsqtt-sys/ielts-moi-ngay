@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.43.0 · 2026-12-09
+- Thế giới 3D: **gỡ tính năng xây/đặt khối** (nút 🧱) vì gây rối tầm nhìn và ít tác dụng; vẫn giữ khai thác tài nguyên, vật phẩm và bàn đố vui.
+- Thêm **Bản đồ thế giới**: chạm minimap để mở toàn cảnh các vùng và **dịch chuyển nhanh** tới vùng gần (hoặc vùng xa qua Cổng Thời Không).
+- Thêm hai câu đố học từ ở Bàn đố vui: **Ô chữ** (hai từ giao nhau) và **Câu cá chữ** (chạm đúng con cá theo nghĩa trước khi hết giờ).
+- **Làm đẹp Cửa hàng và Lò rèn**: Thương nhân có quầy hàng mái sọc, Thợ rèn có lò đá + ống khói + than hồng + đe, mỗi nơi một đặc trưng.
+
 ## 1.42.2 · 2026-12-09
 - Sửa lỗi Thế giới 3D: bài nghe không còn phát tiếp khi người chơi chạy hoặc đã đánh xong quái — audio dừng ngay khi đóng bảng hoặc khi trả lời.
 - Giọng đọc rõ hơn (cả app, mọi bài tập): chọn giọng tiếng Anh đúng chất giọng đã cài (Anh/Mỹ/Úc), ưu tiên giọng tự nhiên (Google/Microsoft/Natural), tránh giọng máy thô.

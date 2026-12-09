@@ -1,4 +1,4 @@
-// Chơi thử bản v1.39 trong Chrome headless: đại thế giới liền mạch, khai thác tài nguyên, xây khối, ném đá, túi đồ dạng lưới,
+// Chơi thử bản v1.39 trong Chrome headless: đại thế giới liền mạch, khai thác tài nguyên, bản đồ thế giới, ném đá, túi đồ dạng lưới,
 // vật phẩm dùng được, chế tạo, Bàn đố vui (Đẩy đá chữ, Rút gỗ, Lắp ghép câu), quái giật mình.
 // Chạy: python -m http.server 8080 --bind 127.0.0.1, rồi node tests/world39-play.mjs [--url ...] [--shots thư_mục]
 import { spawn } from 'node:child_process';
@@ -101,24 +101,16 @@ try {
     if (kind === 'tree') await shot('chat-cay');
   }
 
-  // 4. Xây khối
+  // 4. Bản đồ thế giới: bấm minimap mở toàn cảnh + dịch chuyển tới vùng
   await c.eval(`${D}.setRpg((r) => { r.adv.mats.wood = 5; r.adv.mats.stone = 6; r.adv.mats.crystal = 3; r.adv.mats.herb = 6; })`);
-  await c.eval(`(() => { const P = ${D}.P; P.x = 10; P.z = -20; })()`); await wait(400);
-  await click('#wBuild'); await wait(300);
-  check(await c.eval(`!document.querySelector('#wBuildBar').hidden`), 'Bấm 🧱 mở thanh xây');
-  const b0 = await c.eval(`${D}.sb.blocks().length`);
-  await click('[data-bk="brick"]'); await click('[data-ba="place"]'); await wait(400);
-  await click('[data-ba="place"]'); await wait(400);
-  const b1 = await c.eval(`${D}.sb.blocks().length`), st1 = (await mats()).stone;
-  check(b1 === b0 + 2 && st1 === 2, 'Đặt 2 khối gạch chồng lên nhau, trừ 4 đá', `${b0} → ${b1}, đá ${st1}`);
-  const top = await c.eval(`(() => { const b = ${D}.sb.blocks(); return Math.max(...b.map((x) => x[2])); })()`);
-  check(top === 1, 'Khối thứ hai chồng lên khối đầu', `tầng ${top}`);
-  const colN = await c.eval(`${D}.col().boxes.filter((b) => b.maxX - b.minX === 1).length`);
-  check(colN >= 1, 'Cột khối là vật cản', `${colN} hộp`);
-  await shot('xay-khoi');
-  await click('[data-ba="remove"]'); await wait(400);
-  check((await c.eval(`${D}.sb.blocks().length`)) === b0 + 1 && (await mats()).stone === 4, 'Gỡ khối trả lại nguyên liệu');
-  await click('[data-ba="close"]'); await wait(200);
+  await click('#wMap'); await wait(400);
+  check(await c.eval(`!!document.querySelector('.w3d-worldmap')`), 'Bấm minimap mở Bản đồ thế giới');
+  check((await c.eval(`document.querySelectorAll('[data-tp]').length`)) >= 5, 'Bản đồ liệt kê các vùng gần để dịch chuyển');
+  await shot('ban-do-the-gioi');
+  const tpOk = await c.eval(`(() => { const b = [...document.querySelectorAll('[data-tp]')].find((x) => /Thành Cổ/.test(x.textContent)); if (!b) return false; b.click(); return true; })()`); await wait(700);
+  const zAfter = await c.eval(`${D}.P.z`);
+  check(tpOk && zAfter <= -62 && zAfter > -89, 'Chạm vùng → dịch chuyển tới Thành Cổ', `z = ${zAfter}`);
+  await c.eval(`(() => { const P = ${D}.P; P.x = 10; P.z = -20; P.vx = 0; P.vz = 0; })()`); await wait(400);
 
   // 5. Túi đồ dạng lưới + chế tạo + dùng vật phẩm
   await click('[data-menu="bag"]'); await wait(700);
@@ -182,7 +174,7 @@ try {
   await c.eval(`(() => { const P = ${D}.P; P.x = -3.6; P.z = 0.2; P.vx = P.vz = 0; })()`); await wait(500);
   check((await c.eval(`document.querySelector('#wAtkTx').textContent`)) === 'CHƠI', 'Đứng cạnh Bàn đố vui: nút đổi thành CHƠI');
   await click('#wAtk'); await wait(400);
-  for (const [k, sel] of [['sokoban', '.w3d-soko'], ['jenga', '.w3d-jenga'], ['lego', '.w3d-lego.tray']]) {
+  for (const [k, sel] of [['sokoban', '.w3d-soko'], ['jenga', '.w3d-jenga'], ['crossword', '.w3d-cross'], ['fishing', '.w3d-pond'], ['lego', '.w3d-lego.tray']]) {
     await click(`[data-toy="${k}"]`); await wait(500);
     check(await c.eval(`!!document.querySelector('${sel}')`), `Mở trò ${k}`);
     await shot(`do-vui-${k}`);
