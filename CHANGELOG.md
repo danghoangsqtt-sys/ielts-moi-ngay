@@ -2,6 +2,9 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.50.1 · 2026-12-09
+- **Sửa lỗi thanh thông báo cập nhật (`.sw-update` trong `styles.css`)**: khắc phục lỗi thu hẹp 50% khiến dòng chữ `"Có bản mới của ứng dụng"` và nút `"Tải lại"` bị rớt xuống 2 dòng và tụt xuống che tiêu đề trang trên điện thoại (`width: max-content`, `white-space: nowrap`, `top: calc(8px + var(--safe-t))`).
+
 ## 1.50.0 · 2026-12-09
 - **Phase 8 — Dòng game 3D thứ hai: Thủ Thành 3D · Ngôn Ngữ (`js/td3d.js`, `js/td/map.js`, `js/td/quiz.js`, `tests/td3d-play.mjs`)**:
   - Sân khấu 3D Isometric góc nghiêng 45° tối ưu 1 tay trên `390×844` (54% sân khấu 3D trên + 46% bảng câu hỏi/xây tháp dưới, hỗ trợ cả tablet ngang), bản đồ chữ S với 8 ô xây tháp, cổng quái và Cổng Thành 10 tim.
