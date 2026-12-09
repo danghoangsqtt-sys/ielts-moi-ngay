@@ -251,6 +251,7 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
   - Cài đặt của app: mục "ℹ️ Giới thiệu, giấy phép & ghi công" và dòng cuối trang.
   - Thế giới 3D: màn hình chờ, Cài đặt trong game, biển gỗ ở cổng nam làng.
 - Giao diện chỉ hiện thông tin tác giả, quyền sở hữu và câu miễn trừ nhãn hiệu IELTS; không liệt kê thư viện hay nguồn tài nguyên. Giấy phép của thành phần bên thứ ba giữ ở các tệp `LICENSE` tương ứng trong mã nguồn.
+- Chống sao chép (an toàn, không phá kết cấu PWA): chữ ký tác giả ẩn trong `index.html` (meta `author`/`copyright`, chú thích HTML) và `js/about.js` (`SIGNATURE`, mã `DHSYS-LBDH-2026-IMND-7F3A9C`) làm bằng chứng tác giả; `printBanner()` in dòng bản quyền ra Console lúc khởi động. Lưu ý: PWA chạy trên trình duyệt nên không thể ngăn hẳn việc đọc mã; bảo vệ pháp lý (đăng ký bản quyền) mới là chính.
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 

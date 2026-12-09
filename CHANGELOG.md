@@ -8,6 +8,7 @@ Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở 
   - Ghi rõ bản quyền trí tuệ và ý tưởng thuộc về tác giả; câu miễn trừ về nhãn hiệu IELTS. Giao diện chỉ hiện thông tin tác giả, không liệt kê thư viện hay nguồn tài nguyên.
 - Màn hình chờ của game ghi tên tác giả; cổng làng có biển gỗ "Làng Khởi Nguyên" ghi tên tác giả.
 - Thêm tệp `LICENSE`.
+- Chống sao chép (an toàn): giấu chữ ký tác giả trong mã (thẻ meta, chú thích HTML, hằng `SIGNATURE` ẩn, mã định danh `DHSYS-LBDH-2026-IMND-7F3A9C`) làm bằng chứng nếu bị sao chép; dòng bản quyền hiện trong Console khi mở Công cụ lập trình.
 
 ## 1.39.2 · 2026-12-09
 - Rà soát trước khi triển khai: vùng đất ở xa (khuất trong sương) tự ẩn để không tốn lượt vẽ trên điện thoại; câu hỏi khi chế đồ có nút Thôi.

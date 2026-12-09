@@ -9,7 +9,7 @@ import {
 import { $, esc, DAY, pad, dstr, sod, parseDay, shuffle, norm, fb, wordsOf, seededShuffle, toast, download, pic, spk } from './js/utils.js';
 import { all, get, put, putMany, delMany, clearStore, getMeta, setMeta, updateMeta, settings, remindTimesOf } from './js/db.js';
 import { migrate, bankKey } from './js/migrate.js';
-import { AUTHOR, aboutHtml } from './js/about.js';
+import { AUTHOR, aboutHtml, printBanner } from './js/about.js';
 import { setSpeechSettings, speak, speakDialog, SR, recognize, recorder, beep, SR_NOTE } from './js/speech.js';
 import { chartSVG, bandChartSVG } from './js/chart.js';
 import { isWeekPlanJson, validateWeekPlan, isPlanActive, buildPlanQuests, mondayOf } from './js/weekplan.js';
@@ -2448,6 +2448,7 @@ async function viewGallery(el) {
 
 /* ---------------- Khởi động ---------------- */
 async function boot() {
+  printBanner();
   try { await navigator.storage?.persist?.(); } catch { }
   await migrate(); // nâng cấp cấu trúc dữ liệu cũ theo schemaVersion (idempotent)
   S = await settings(); setSpeechSettings(S);
