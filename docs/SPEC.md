@@ -258,6 +258,7 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Thanh tab (`.tabs`) chuyển từ cố định đáy sang cột dọc cạnh trái rộng 84px; `body` chừa `padding-left` tương ứng; nút tab to hơn, tab đang chọn có nền nhạt.
 - `main` rộng tối đa 860px, canh giữa vùng còn lại; toast và thanh cập nhật dịch theo để canh giữa nội dung.
 - Bản điện thoại dọc (mặc định, hướng dọc) không đổi. Thế giới 3D là lớp phủ toàn màn hình, HUD neo theo góc nên tự hợp màn hình ngang.
+- v1.42: `.list` thành lưới 2 cột khi tablet ngang; loại trừ `.toggle .list`, `.pathlv .list`, `.cbox/.lvbox .list` và `.list.one-col` (lộ trình tháng) để giữ thứ tự đọc.
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 

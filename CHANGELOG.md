@@ -2,6 +2,9 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.42.0 · 2026-12-09
+- Tinh chỉnh tablet nằm ngang: các danh sách bài học và trò chơi chia 2 cột cho đỡ trống, dễ nhìn hơn. Giữ 1 cột cho lịch sử, bản ghi, hộp thưởng và lộ trình tháng (danh sách có thứ tự).
+
 ## 1.41.0 · 2026-12-09
 - Giao diện cho máy tính bảng đặt nằm ngang (tablet landscape, từ 840px rộng + hướng ngang):
   - Thanh điều hướng chuyển từ đáy lên cạnh trái, xếp dọc, nút to hơn và làm nổi tab đang chọn.

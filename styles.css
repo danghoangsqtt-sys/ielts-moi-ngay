@@ -554,3 +554,10 @@ mark.w{background:var(--yellow-bg);color:inherit;border-radius:3px;padding:0 2px
   /* Thông báo canh giữa vùng nội dung (bù nửa bề rộng thanh trái) */
   #toast,.sw-update{left:calc(50% + 42px)}
 }
+
+/* v1.42 · Tablet ngang: danh sách bài/trò chơi chia 2 cột cho đỡ trống */
+@media (min-width:840px) and (orientation:landscape){
+  .list{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+  /* Giữ 1 cột ở danh sách trong mục xổ (lịch sử, bản ghi), lộ trình và hộp thưởng */
+  .toggle .list,.pathlv .list,.cbox .list,.lvbox .list,.list.one-col{display:block}
+}
