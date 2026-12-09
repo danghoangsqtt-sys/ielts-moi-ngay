@@ -8,8 +8,8 @@
   ],
   "current_phase": "content-packs",
   "current_task": "done",
-  "status": "v1.43.0_committed",
-  "next_action": "v1.43.0 (ielts-v59) commit tren feat/world3d, chua day main: go xay khoi; them Ban do the gioi (dich chuyen); them cau do O chu & Cau ca chu; lam dep Cua hang + Lo ren 3D. Hoi nguoi hoc truoc khi day main.",
+  "status": "v1.43.0_deployed",
+  "next_action": "v1.43.0 (ielts-v59) da len main/Vercel: go xay khoi; Ban do the gioi (dich chuyen); cau do O chu & Cau ca chu; lam dep Cua hang + Lo ren 3D. Viec tiep: nguoi hoc trai nghiem, gom phan hoi.",
   "constraints": [
     "100% tài nguyên điện thoại (IndexedDB + Cache Storage), KHÔNG đám mây, KHÔNG backend, KHÔNG API",
     "Kết nối Claude chỉ qua trao đổi báo cáo & nhập JSON",
