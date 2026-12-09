@@ -8,8 +8,8 @@
   ],
   "current_phase": "content-packs",
   "current_task": "done",
-  "status": "v1.41.0_committed",
-  "next_action": "v1.41.0 (ielts-v55) commit trên feat/world3d, chưa đẩy main: giao diện tablet nằm ngang (thanh điều hướng dọc trái, nội dung rộng canh giữa, chỉ CSS media query trong styles.css). Đã chụp ảnh thử 1024x768 và điện thoại dọc. Hỏi người học trước khi đẩy main.",
+  "status": "v1.41.0_deployed",
+  "next_action": "v1.41.0 (ielts-v55) đã lên main/Vercel: giao diện tablet nằm ngang (thanh điều hướng dọc trái, nội dung rộng canh giữa). Đã kiểm tra bản trực tuyến 1180x820 đạt. Việc tiếp: gom phản hồi người dùng thử, thử trên tablet/điện thoại thật.",
   "constraints": [
     "100% tài nguyên điện thoại (IndexedDB + Cache Storage), KHÔNG đám mây, KHÔNG backend, KHÔNG API",
     "Kết nối Claude chỉ qua trao đổi báo cáo & nhập JSON",
