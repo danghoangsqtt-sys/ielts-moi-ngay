@@ -58,7 +58,7 @@ async function render() {
   $('#title').textContent = sub ? (state.subTitle || TITLES[state.tab]) : TITLES[state.tab];
   $('#backBtn').hidden = !sub;
   $('.top').classList.toggle('sub', sub);
-  $('#pagehead').innerHTML = sub ? '' : `<div class="page-head"><div class="page-icon">${PAGE_ICON[state.tab]}</div><h1>${TITLES[state.tab]}</h1>${PAGE_SUB[state.tab] ? `<div class="sub">${PAGE_SUB[state.tab]}</div>` : ''}</div>`;
+  $('#pagehead').innerHTML = (sub || state.tab === 'today') ? '' : `<div class="page-head"><div class="page-icon" aria-hidden="true">${PAGE_ICON[state.tab]}</div><div class="grow"><h1>${TITLES[state.tab]}</h1>${PAGE_SUB[state.tab] ? `<div class="sub">${PAGE_SUB[state.tab]}</div>` : ''}</div></div>`;
   const view = { today: viewToday, review: viewReview, games: viewGames, practice: viewPractice, library: viewLibrary, more: viewMore }[state.tab];
   // Mỗi lần vẽ dùng khung mới: lần vẽ cũ còn chạy dở (vd. Hôm nay đang tải) chỉ ghi vào khung đã bỏ, không đè trang mới.
   // Nội dung cũ giữ tạm cho đỡ nháy nhưng không bấm được (nút trong đó chưa gắn việc); trang mới ghi vào là bấm lại được.
@@ -164,9 +164,18 @@ async function viewToday(el) {
   const disc = await disciplineState();
   PENDING_TEST = !!disc.pendingTest?.active;
   const nx = await nextStep();
+  const todayLabel = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' });
   el.innerHTML = `
-  <div class="muted small" style="margin:-6px 0 8px">${new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
-  ${pulseBarHTML()}
+  <div class="today-head">
+    <div class="today-title">
+      <div class="page-icon" aria-hidden="true">☀️</div>
+      <div>
+        <h1>Hôm nay</h1>
+        <div class="sub">${todayLabel}</div>
+      </div>
+    </div>
+    ${pulseBarHTML()}
+  </div>
   ${await heroCardHTML()}
   ${await walletBar()}
   ${disc.pendingTest?.active ? `<div class="callout red" id="retBanner" style="cursor:pointer;align-items:center"><div class="ci">🚨</div><div class="grow small"><b>Bắt buộc kiểm tra trí nhớ!</b> Bạn đã bỏ học ${disc.pendingTest.missedDays || 1} ngày. Làm ${R.testCount} câu (đạt ≥ ${Math.round(R.testPass * 100)}%); trượt bị phạt nặng -${Math.round(R.testFailStatPct * 100)}% chỉ số, -${R.testFailGold} 🪙, -${R.testFailExp} EXP. <i>Thưởng mới đang tạm khoá tới khi làm xong.</i></div><button class="btn danger" style="flex:none;align-self:center" id="goRet">Thi ngay</button></div>` : ''}

@@ -2,6 +2,9 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.44.1 · 2026-12-09
+- Thiết kế lại phần đầu trang gọn và khoa học hơn: đưa biểu tượng nằm ngang cùng tiêu đề + ngày tháng; trên tab **Hôm nay** ghép cùng hàng với thanh nhịp cộng đồng (tiết kiệm hơn 100px chiều dọc để thấy ngay thẻ nhân vật, ví và lộ trình).
+
 ## 1.44.0 · 2026-12-09
 - Thêm **thanh nhịp cộng đồng** ở màn hình **Hôm nay** (`js/pulse.js` + Vercel Serverless `api/pulse.js` nối Upstash Redis): hiển thị số người đang học online (cửa sổ 90 giây) và tổng lượt truy cập, tự ẩn gọn khi ngoại tuyến hoặc chưa cấu hình Redis.
 
