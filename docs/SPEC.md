@@ -233,7 +233,7 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 
   Có được bằng hai cách: chế từ nguyên liệu (mỗi lần chế phải trả lời đúng một câu từ vựng; sai thì không mất nguyên liệu) hoặc mua bằng vàng ở Thương nhân. Bùa đang chạy hiện dưới nút "Về app".
 - **Túi đồ dạng lưới** với 4 thẻ:
-  - Trang bị: hình nhân vật ở giữa, 3 ô trang bị hai bên, chỉ số, lưới 30 ô hành trang theo màu độ hiếm, dấu E là đang mặc.
+  - Trang bị: nhân vật 3D ở giữa (từ v1.39.1, cầm đúng vũ khí và khiên đang mặc; vuốt để xoay, chạm để vung vũ khí), 3 ô trang bị hai bên, chỉ số, lưới 30 ô hành trang theo màu độ hiếm, dấu E là đang mặc.
   - Vật phẩm: lưới vật phẩm, chạm để dùng.
   - Nguyên liệu: tên tiếng Anh, bấm 🔊 để nghe.
   - Chế tạo: công thức, ô xanh/đỏ cho biết đủ hay thiếu.

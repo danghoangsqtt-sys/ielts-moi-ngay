@@ -301,7 +301,53 @@ async function mountInner(el, host) {
   if (wings) hero.obj.add(wings);
   const gearModels = () => { const g = rpg.gear, w = itemOf(g, g.eq.weapon), o = itemOf(g, g.eq.off); return { r: w ? BASES[w.base].model : null, l: o ? BASES[o.base].model : null, rarR: w?.rar || 0, rarL: o?.rar || 0, plusR: w?.plus || 0 }; };
   hero.setGear(gearModels());
-  function gearChanged() { hero.setGear(gearModels()); const mh = 100 + tierIdx * 10 + GT().hp; P.hp = Math.min(mh, P.hp + Math.max(0, mh - P.maxHp)); P.maxHp = mh; hud(); }
+  // Nhân vật 3D trong túi đồ: bản sao của hero trong cảnh nhỏ riêng, vẽ bằng chính renderer vào render target rồi chép sang <canvas> 2D.
+  // Mặc gì cầm gì thấy ngay; vuốt để xoay, chạm để vung vũ khí.
+  const doll = { scene: new THREE.Scene(), cam: new THREE.PerspectiveCamera(28, 0.75, 0.1, 30), actor: null, rt: null, buf: null, img: null, cv: null, ctx: null, yaw: 0.45, spinV: 0, skip: 0 };
+  doll.scene.add(new THREE.HemisphereLight('#ffffff', '#b9a98c', 1.9));
+  { const d = new THREE.DirectionalLight('#fff4e0', 2.2); d.position.set(2.5, 4, 3.5); doll.scene.add(d); const r = new THREE.DirectionalLight('#bcd4ff', 0.9); r.position.set(-3, 2, -2); doll.scene.add(r); }
+  doll.cam.position.set(0, 1.2, 5.4); doll.cam.lookAt(0, 1.02, 0);
+  function dollMount(cv) {
+    if (!doll.actor) {
+      doll.actor = makeActor(LOOK.cls, { height: 2.15, look: LOOK });
+      if (LOOK.wings) doll.actor.obj.add(makeWings(LOOK.wings));
+      doll.scene.add(doll.actor.obj); doll.actor.play('Idle');
+      doll.actor.obj.traverse((o) => { o.castShadow = false; });
+    }
+    doll.actor.setGear(gearModels());
+    const W = cv.width, H = cv.height;
+    if (!doll.rt || doll.rt.width !== W || doll.rt.height !== H) {
+      doll.rt?.dispose();
+      doll.rt = new THREE.WebGLRenderTarget(W, H, { samples: 4 }); doll.rt.texture.colorSpace = THREE.SRGBColorSpace;
+      doll.buf = new Uint8Array(W * H * 4);
+    }
+    doll.cv = cv; doll.ctx = cv.getContext('2d'); doll.img = doll.ctx.createImageData(W, H);
+    let px = null;
+    cv.addEventListener('pointerdown', (e) => { px = e.clientX; cv.setPointerCapture(e.pointerId); doll.moved = 0; });
+    cv.addEventListener('pointermove', (e) => { if (px == null) return; const d = e.clientX - px; px = e.clientX; doll.yaw += d * 0.018; doll.spinV = d * 0.6; doll.moved += Math.abs(d); });
+    cv.addEventListener('pointerup', () => {
+      px = null;
+      if (doll.moved < 6 && !doll.actor.busy()) { const w = itemOf(rpg.gear, rpg.gear.eq.weapon), wb = BASES[w?.base]; doll.actor.play(wb?.ranged || wb?.magic ? 'Spellcast_Shoot' : w ? '1H_Melee_Attack_Chop' : 'Cheer', { once: true, then: () => doll.actor.play('Idle') }); sfx.tap(); }
+    });
+  }
+  function dollFrame(dt) {
+    if (!doll.cv) return;
+    if (!doll.cv.isConnected) { doll.cv = null; return; }
+    if ((doll.skip = (doll.skip + 1) % 2)) return; // 2 khung vẽ 1 lần là đủ mượt
+    dt *= 2;
+    doll.actor.update(dt);
+    doll.spinV *= Math.exp(-4 * dt); doll.yaw += doll.spinV * dt * 0.02 + dt * 0.12;
+    doll.actor.obj.rotation.y = doll.yaw;
+    const cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha();
+    renderer.setRenderTarget(doll.rt); renderer.setClearColor(0x000000, 0); renderer.clear();
+    renderer.render(doll.scene, doll.cam);
+    renderer.readRenderTargetPixels(doll.rt, 0, 0, doll.rt.width, doll.rt.height, doll.buf);
+    renderer.setRenderTarget(null); renderer.setClearColor(cc, ca);
+    const W = doll.rt.width, H = doll.rt.height, row = W * 4, out = doll.img.data;
+    for (let y = 0; y < H; y++) out.set(doll.buf.subarray((H - 1 - y) * row, (H - y) * row), y * row); // WebGL lật dọc
+    doll.ctx.putImageData(doll.img, 0, 0);
+  }
+  function gearChanged() { hero.setGear(gearModels()); if (doll.actor) doll.actor.setGear(gearModels()); const mh = 100 + tierIdx * 10 + GT().hp; P.hp = Math.min(mh, P.hp + Math.max(0, mh - P.maxHp)); P.maxHp = mh; hud(); }
   let heroYaw = 0;
   const heroShadow = mkBlob(1.5);
   const maxHp = 100 + tierIdx * 10 + GT().hp;
@@ -1497,7 +1543,7 @@ async function mountInner(el, host) {
       const slot = (sl) => { const d = SLOTS[sl], it = itemOf(g, g.eq[sl]); return `<button class="w3d-doll-s s-${sl}" ${it ? `data-it="${it.uid}"` : 'disabled'} style="${it ? `--rc:${RARITY[it.rar].color};--rb:${RARITY[it.rar].bg}` : ''}"><span>${it ? BASES[it.base].em : d.em}</span>${it?.plus ? `<sup>+${it.plus}</sup>` : ''}<small>${it ? esc(itemName(it)) : d.name}</small></button>`; };
       const order = [...g.items].sort((x, y) => (isEquipped(g, y.uid) - isEquipped(g, x.uid)) || (y.rar - x.rar) || (y.plus - x.plus));
       body = `<div class="w3d-doll"><div class="w3d-doll-l">${slot('weapon')}${slot('off')}</div>
-          <div class="w3d-doll-hero"><img src="${art.src}" alt="" width="96" height="96"><div class="nm">${esc(tier.name)}</div></div>
+          <div class="w3d-doll-hero"><canvas class="w3d-doll-cv" width="240" height="320" title="Vuốt để xoay, chạm để vung vũ khí"></canvas><div class="nm">${esc(tier.name)}</div><small>↻ vuốt để xoay</small></div>
           <div class="w3d-doll-l">${slot('charm')}<div class="w3d-doll-st"><span>⚔️ ${T.atk}</span><span>🛡️ ${T.def}</span><span>❤️ ${T.hp}</span><span>⚡ ${Math.round(T.crit * 100)}%</span></div></div></div>
         <div class="w3d-grid-h">Hành trang ${g.items.length}/${BAG_MAX}</div>
         <div class="w3d-grid">${pad(order.map((it) => cell(`<span>${BASES[it.base].em}</span>${it.plus ? `<sup>+${it.plus}</sup>` : ''}${isEquipped(g, it.uid) ? '<i class="eq">E</i>' : ''}`, `data-it="${it.uid}" style="--rc:${RARITY[it.rar].color};--rb:${RARITY[it.rar].bg}" title="${esc(itemName(it))}"`, 'r')), BAG_MAX)}</div>`;
@@ -1520,6 +1566,7 @@ async function mountInner(el, host) {
       }).join('')}</div><p class="w3d-p">Mỗi lần chế cần trả lời đúng một câu từ vựng. Sai không mất nguyên liệu.</p>`;
     }
     openSheet(`${wallet}${tabs}${msg ? `<div class="w3d-msg">${msg}</div>` : ''}<div class="w3d-bagb">${body}</div><div class="w3d-row"><button class="w3d-btn pri" id="dClose">Đóng</button></div>`, 'bag');
+    const dcv = sheet.querySelector('.w3d-doll-cv'); if (dcv) dollMount(dcv);
     sheet.querySelectorAll('[data-tab]').forEach((b2) => b2.addEventListener('click', () => { sfx.tap(); openBag(b2.dataset.tab); }));
     sheet.querySelectorAll('[data-it]').forEach((b2) => b2.addEventListener('click', () => openItem(b2.dataset.it)));
     sheet.querySelector('[data-info="orb"]')?.addEventListener('click', () => openBag('items', '🔮 Linh Cầu: ném khi quái yếu máu để thu phục Linh thú.'));
@@ -1894,6 +1941,7 @@ async function mountInner(el, host) {
       sun.position.copy(sun.target.position).add(SUN_OFF);
     }
     renderer.render(scene, camera);
+    dollFrame(dt);
     placeTags(dt); ageFeed(performance.now());
     mapT -= dt; if (mapT <= 0) {
       mapT = 0.2; drawMap(); updateAtk(); updateMarks();

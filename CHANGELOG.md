@@ -2,6 +2,9 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.39.1 · 2026-12-09
+- Túi đồ: ô giữa thẻ Trang bị hiện nhân vật 3D thật thay cho ảnh tĩnh. Mặc vũ khí hay khiên nào thì thấy ngay trên tay; vuốt để xoay, chạm để nhân vật vung vũ khí.
+
 ## 1.39.0 · 2026-12-09
 - Đại thế giới liền mạch: 10 map nối thành một con đường từ làng tới Thiên Cung, đi bộ được, Cổng Thời Không thành lối đi nhanh.
 - Hiệu ứng môi trường:

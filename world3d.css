@@ -299,3 +299,6 @@
 .w3d-item .n{margin-left:auto;font-size:15px}
 .w3d-recipe em{font-style:normal;font-weight:600}
 .w3d-recipe em.ok{color:var(--green)}.w3d-recipe em.no{color:var(--red)}
+/* v1.39.1 · Nhân vật 3D trong túi đồ */
+.w3d-doll-cv{width:120px;height:160px;touch-action:none;cursor:grab;background:radial-gradient(ellipse 45% 10% at 50% 92%,rgba(0,0,0,.18),transparent 70%)}
+.w3d-doll-hero small{font-size:10px;color:var(--mut)}

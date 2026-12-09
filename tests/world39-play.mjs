@@ -124,6 +124,9 @@ try {
   await click('[data-menu="bag"]'); await wait(700);
   check((await c.eval(`document.querySelectorAll('.w3d-tabs button').length`)) === 4, 'Túi đồ có 4 thẻ: Trang bị, Vật phẩm, Nguyên liệu, Chế tạo');
   check(await c.eval(`!!document.querySelector('.w3d-doll') && document.querySelectorAll('.w3d-grid .w3d-cell').length >= 10`), 'Thẻ Trang bị: hình nhân vật, ô trang bị, lưới hành trang');
+  await wait(900);
+  const px = await c.eval(`(() => { const cv = document.querySelector('.w3d-doll-cv'); if (!cv) return -1; const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++; return n; })()`);
+  check(px > 3000, 'Nhân vật 3D hiện trong túi đồ (vẽ thật, không phải ảnh tĩnh)', `${px} điểm ảnh`);
   await shot('tui-trang-bi');
   await click('[data-tab="mats"]'); await wait(300);
   await shot('tui-nguyen-lieu');
