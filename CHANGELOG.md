@@ -2,6 +2,9 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.42.1 · 2026-12-09
+- Thêm khối ghi chú ở mục "Gói hình game" (Cài đặt): nói rõ bấm lưu để chơi khi không có mạng, chỉ ~52 KB, lưu một lần, cập nhật app không phải tải lại.
+
 ## 1.42.0 · 2026-12-09
 - Tinh chỉnh tablet nằm ngang: các danh sách bài học và trò chơi chia 2 cột cho đỡ trống, dễ nhìn hơn. Giữ 1 cột cho lịch sử, bản ghi, hộp thưởng và lộ trình tháng (danh sách có thứ tự).
 

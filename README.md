@@ -19,7 +19,7 @@ Web app tĩnh (HTML + JS, không cần máy chủ, không cần build). Dữ li�
 
 Tác giả: **Lê Bá Đăng Hoàng · DHsystem** (0343019101). Trang học tập phục vụ cộng đồng và giải trí. Bản quyền trí tuệ và ý tưởng thuộc về tác giả, xem [LICENSE](LICENSE).
 
-## Bản hiện tại (1.42.0): học theo lộ trình, 4 gói bài, bậc và Thế giới 3D
+## Bản hiện tại (1.42.1): học theo lộ trình, 4 gói bài, bậc và Thế giới 3D
 - **Lộ trình học**: chủ đề từ vựng theo trình độ, xen kẽ 38 bài ngữ pháp (A2 → C1); thẻ mới tự vào Ôn tập mỗi ngày.
 - **Luyện tập có sẵn bài, không cần nhập**:
   - Gói Đọc: 30 bài A2–B2 (chọn đáp án, True/False/Not Given, trả lời ngắn, đoạn nào).

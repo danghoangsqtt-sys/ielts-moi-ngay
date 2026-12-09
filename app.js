@@ -2358,6 +2358,7 @@ async function viewMore(el) {
 
   <div class="section">🎮 Gói hình game</div>
   <p class="small muted" style="margin-top:0">Hình nhân vật, quái, vật phẩm, bản đồ cho phần chơi. Lưu một lần trên máy này, chơi được khi không có mạng.</p>
+  <div class="callout blue"><div class="ci">📶</div><div class="grow small"><b>Để chơi khi không có mạng.</b> Bấm "Lưu cả gói hình về máy" để tải sẵn toàn bộ hình (chỉ ~52 KB). Sau đó mở app lúc rớt mạng hay đang di chuyển, các trò chơi, hình thẻ và hình thưởng vẫn hiện đầy đủ và hiện lên tức thì. Hình lưu một lần, cập nhật app không phải tải lại.</div></div>
   <details class="toggle" id="gal"><summary>Xem bộ hình và từ tiếng Anh</summary><div id="galBody" class="muted small">Đang tải…</div></details>
 
   <div class="section">Sao lưu dữ liệu</div>
