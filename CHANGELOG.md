@@ -2,6 +2,13 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.41.0 · 2026-12-09
+- Giao diện cho máy tính bảng đặt nằm ngang (tablet landscape, từ 840px rộng + hướng ngang):
+  - Thanh điều hướng chuyển từ đáy lên cạnh trái, xếp dọc, nút to hơn và làm nổi tab đang chọn.
+  - Nội dung rộng hơn (tối đa 860px) và canh giữa phần còn lại; bỏ khoảng trống chừa cho thanh dưới.
+  - Thông báo canh giữa vùng nội dung. Bản điện thoại dọc giữ nguyên; chỉ thêm, không sửa bố cục cũ.
+- Thế giới 3D vốn hợp màn hình ngang nên giữ nguyên HUD.
+
 ## 1.40.0 · 2026-12-09
 - Tác giả, bản quyền và ghi công:
   - Cài đặt của app và Cài đặt trong Thế giới 3D có mục giới thiệu tác giả Lê Bá Đăng Hoàng · DHsystem (liên hệ 0343019101). Ứng dụng là trang học tập phục vụ cộng đồng và giải trí.

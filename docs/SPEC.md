@@ -253,6 +253,12 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Giao diện chỉ hiện thông tin tác giả, quyền sở hữu và câu miễn trừ nhãn hiệu IELTS; không liệt kê thư viện hay nguồn tài nguyên. Giấy phép của thành phần bên thứ ba giữ ở các tệp `LICENSE` tương ứng trong mã nguồn.
 - Chống sao chép (an toàn, không phá kết cấu PWA): chữ ký tác giả ẩn trong `index.html` (meta `author`/`copyright`, chú thích HTML) và `js/about.js` (`SIGNATURE`, mã `DHSYS-LBDH-2026-IMND-7F3A9C`) làm bằng chứng tác giả; `printBanner()` in dòng bản quyền ra Console lúc khởi động. Lưu ý: PWA chạy trên trình duyệt nên không thể ngăn hẳn việc đọc mã; bảo vệ pháp lý (đăng ký bản quyền) mới là chính.
 
+### 4.26 Giao diện máy tính bảng nằm ngang (v1.41)
+- Chỉ bằng CSS trong `styles.css`, một media query `@media (min-width:840px) and (orientation:landscape)` — không đổi JS, không đổi dữ liệu.
+- Thanh tab (`.tabs`) chuyển từ cố định đáy sang cột dọc cạnh trái rộng 84px; `body` chừa `padding-left` tương ứng; nút tab to hơn, tab đang chọn có nền nhạt.
+- `main` rộng tối đa 860px, canh giữa vùng còn lại; toast và thanh cập nhật dịch theo để canh giữa nội dung.
+- Bản điện thoại dọc (mặc định, hướng dọc) không đổi. Thế giới 3D là lớp phủ toàn màn hình, HUD neo theo góc nên tự hợp màn hình ngang.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

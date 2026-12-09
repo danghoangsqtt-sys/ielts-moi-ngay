@@ -23,7 +23,7 @@ Overall (22 tasks):                      [█████████░] 86%
 
 ### Current Version
 ```
-1.40.0 (service worker ielts-v54, main = feat/world3d)
+1.41.0 (service worker ielts-v55, main = feat/world3d)
 ```
 
 ### Version History
