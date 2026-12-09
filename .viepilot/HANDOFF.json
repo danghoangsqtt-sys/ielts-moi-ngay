@@ -11,11 +11,11 @@
     "docs/brainstorm/session-2026-12-09-lockscreen-vocab.md"
   ],
   "current_phase": "09-tu-vung-man-hinh-khoa",
-  "current_task": "done",
-  "status": "v1.53.0_ready_for_main",
-  "next_action": "Phase 9 (v1.53.0, ielts-v72 — Tu vung man hinh khoa, sua icon badge-96.png, nut Ghim & periodicSync 3h) da hoan tat 3/3 tasks, vuot qua smoke.mjs (11/11) va da day len origin/feat/world3d (tag ielts-vp-p9-complete). Cho nguoi hoc xac nhan gop/day main len Vercel.",
+  "current_task": "phase_9b_done",
+  "status": "v1.54.0_ready_for_main",
+  "next_action": "Phase 9B (v1.54.0, ielts-v73 — Web Push VAPID dung gio 6 lan/ngay tren Vercel + Upstash Redis) da hoan tat va vuot qua smoke.mjs (11/11). Cho nguoi hoc xac nhan gop/day main, sau do gan VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, CRON_SECRET len Vercel va dat cron goi /api/push-cron.",
   "constraints": [
-    "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse va /api/tts (khong luu du lieu nguoi hoc tren server)",
+    "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",
     "Khong day main khi chua hoi nguoi hoc",
     "Tang dong bo APP_VERSION (js/balance.js) va VERSION (sw.js) moi thay doi",
@@ -30,5 +30,5 @@
     "daily_hours",
     "exam_date"
   ],
-  "updated_at": "2026-12-09"
+  "updated_at": "2026-12-10"
 }

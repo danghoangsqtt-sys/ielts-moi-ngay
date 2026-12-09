@@ -97,6 +97,102 @@ export async function testNotification() {
   catch { toast('Máy này không hiện được thông báo từ web.'); }
 }
 
+// === Phase 9B (v1.54.0): Web Push đúng giờ 4–6 lần/ngày (VAPID + Upstash Redis) ===
+function b64ToUint8(b64) {
+  const padStr = '='.repeat((4 - (b64.length % 4)) % 4);
+  const raw = atob((b64 + padStr).replace(/-/g, '+').replace(/_/g, '/'));
+  const out = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
+
+export async function enableWebPush(times, onDone) {
+  if (!('Notification' in window) || !('PushManager' in window)) {
+    toast('Trình duyệt này chưa hỗ trợ Web Push (iPhone cần iOS ≥16.4 và Thêm vào MH chính).', 4000);
+    return;
+  }
+  const p = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+  if (p !== 'granted') { toast('Chưa được cấp quyền thông báo.'); return; }
+  try {
+    const r0 = await fetch('./api/push');
+    const cfg = await r0.json();
+    if (!cfg?.configured || !cfg.publicKey) {
+      toast('Máy chủ chưa gắn VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY trên Vercel.', 4500);
+      return;
+    }
+    const reg = await navigator.serviceWorker?.ready;
+    if (!reg?.pushManager) { toast('Service Worker chưa sẵn sàng — hãy tải lại trang.'); return; }
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToUint8(cfg.publicKey) });
+    }
+    const r1 = await fetch('./api/push', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ subscription: sub.toJSON(), times, extraVocab: true, tzOffset: -new Date().getTimezoneOffset() }),
+    });
+    const j1 = await r1.json();
+    if (!j1?.ok) { toast('Không đăng ký được Web Push lúc này.'); return; }
+    const prev = (await getMeta('notify', {})) || {};
+    await setMeta('notify', { ...prev, on: true, webPush: true });
+    toast('🚀 Đã bật Web Push đúng giờ (6 mốc/ngày: 3 phiên + 3 thẻ từ)!', 3800);
+    onDone?.();
+  } catch {
+    toast('Lỗi kết nối Web Push (kiểm tra mạng hoặc biến môi trường Vercel).', 3800);
+  }
+}
+
+export async function disableWebPush(onDone) {
+  try {
+    const reg = await navigator.serviceWorker?.ready;
+    const sub = await reg?.pushManager?.getSubscription();
+    if (sub) {
+      await fetch('./api/push', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ endpoint: sub.endpoint }),
+      }).catch(() => {});
+      await sub.unsubscribe().catch(() => {});
+    }
+  } catch {}
+  const prev = (await getMeta('notify', {})) || {};
+  await setMeta('notify', { ...prev, webPush: false });
+  toast('Đã tắt Web Push đúng giờ.');
+  onDone?.();
+}
+
+export async function syncWebPushTimes(times) {
+  const prev = (await getMeta('notify', {})) || {};
+  if (!prev.webPush) return;
+  try {
+    const reg = await navigator.serviceWorker?.ready;
+    const sub = await reg?.pushManager?.getSubscription();
+    if (!sub) return;
+    await fetch('./api/push', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ subscription: sub.toJSON(), times, extraVocab: true, tzOffset: -new Date().getTimezoneOffset() }),
+    });
+  } catch {}
+}
+
+export async function testWebPush() {
+  try {
+    const reg = await navigator.serviceWorker?.ready;
+    const sub = await reg?.pushManager?.getSubscription();
+    if (!sub) { toast('Hãy bật Web Push trước rồi bấm thử.'); return; }
+    const r = await fetch('./api/push?test=1', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ subscription: sub.toJSON(), test: true }),
+    });
+    const j = await r.json();
+    toast(j?.ok ? '⚡ Đã gửi tín hiệu Web Push thật từ máy chủ!' : `Không gửi được Push (${j?.error || r.status}).`, 3200);
+  } catch {
+    toast('Lỗi gửi thử Web Push.');
+  }
+}
+
 // Thông báo "Có bản mới, tải lại" kiểu Notion khi service worker mới đã sẵn sàng (Task 1.3)
 export function showUpdateBar(waiting) {
   if (document.getElementById('swUpdateBar')) return;

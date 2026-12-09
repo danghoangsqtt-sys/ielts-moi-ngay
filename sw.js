@@ -1,5 +1,5 @@
 // Service worker: chạy offline + thông báo Từ vựng Màn hình khóa tương tác (Phase 9 · v1.53.0).
-const VERSION = 'ielts-v72';
+const VERSION = 'ielts-v73';
 // Gói hình game lưu ở kho riêng: đổi mã app (VERSION) không phải tải lại hình. Sửa hình thì tăng số này.
 const ASSET_CACHE = 'ielts-assets-v3';
 // Kho âm thanh Neural HD lưu bền vững qua các bản cập nhật app
@@ -163,6 +163,11 @@ self.addEventListener('periodicsync', (e) => {
   if (e.tag !== 'daily-reminder') return;
   const hr = new Date().getHours();
   if (hr < 7 || hr > 22) return; // tôn trọng giờ nghỉ đêm
+  e.waitUntil(showLockVocabNotif({ mode: 'auto' }));
+});
+
+// Phase 9B (v1.54.0): Nhận tín hiệu Web Push đánh thức từ Vercel/Cron -> tự đọc IndexedDB trên máy
+self.addEventListener('push', (e) => {
   e.waitUntil(showLockVocabNotif({ mode: 'auto' }));
 });
 

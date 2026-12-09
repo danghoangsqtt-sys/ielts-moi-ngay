@@ -16,7 +16,7 @@ import { setSpeechSettings, speak, stopSpeech, prefetchSpeech, speakDialog, spee
 import { chartSVG, bandChartSVG } from './js/chart.js';
 import { isWeekPlanJson, validateWeekPlan, isPlanActive, buildPlanQuests, mondayOf } from './js/weekplan.js';
 import { cardId, rungOf, schedule, ivLabel, strength, meter, markWeak, markRight, toggleHard, weightedPick, queueInfo, updateBadge, importLesson, parseQuick, exportBackup, restoreBackup, findTerm, buildExercise, exerciseHTML } from './js/srs.js';
-import { icsFile, gcalLink, enableNotifications, testNotification, pinLockVocab, refreshSlotNotification, registerSWUpdate } from './js/reminders.js';
+import { icsFile, gcalLink, enableNotifications, testNotification, pinLockVocab, refreshSlotNotification, enableWebPush, disableWebPush, syncWebPushTimes, testWebPush, registerSWUpdate } from './js/reminders.js';
 import { autoFeed as feedVocab, feedInfo as vocabFeedInfo } from './js/vocab-feed.js';
 import { viewCourse as gcCourse, viewLesson as gcLesson, courseSummary as gcSummary } from './js/grammar.js';
 import { viewPath, pathFeed, pathNext, pathSummary, curIndex, curTopic, addTopic } from './js/path.js';
@@ -2759,10 +2759,14 @@ async function viewMore(el) {
   <p class="small" style="margin:14px 0 6px"><b>Cách 1 · chắc chắn nhất:</b> thêm 3 lời nhắc lặp lại hằng ngày vào ứng dụng Lịch.</p>
   <button class="btn block" id="ics">📅 Tải lịch nhắc 3 phiên/ngày (.ics)</button>
   <div class="row" style="margin-top:6px"><a class="btn grow small" id="gcal0" target="_blank" rel="noopener">GCal Sáng</a><a class="btn grow small" id="gcal1" target="_blank" rel="noopener">GCal Chiều</a><a class="btn grow small" id="gcal2" target="_blank" rel="noopener">GCal Tối</a></div>
-  <p class="small" style="margin:14px 0 6px"><b>Cách 2 · Từ vựng màn hình khóa &amp; thông báo</b>${notify?.on ? ' <span class="tag green">Đã bật</span>' : ''}${notify?.lockPinned ? ' <span class="tag blue">Đang ghim</span>' : ''}</p>
+  <p class="small" style="margin:14px 0 6px"><b>Cách 2 · Từ vựng màn hình khóa &amp; thông báo</b>${notify?.on ? ' <span class="tag green">Đã bật</span>' : ''}${notify?.lockPinned ? ' <span class="tag blue">Đang ghim</span>' : ''}${notify?.webPush ? ' <span class="tag green">Web Push</span>' : ''}</p>
   <div class="row"><button class="btn grow" id="notif">🔔 Bật thông báo</button><button class="btn grow" id="testN">📘 Gửi thử từ vựng</button></div>
   <button class="btn block ${notify?.lockPinned ? '' : 'primary'}" id="pinLock" style="margin-top:6px">${notify?.lockPinned ? '📌 Đang ghim từ vựng trên màn hình khóa (bấm để tắt)' : '📌 Ghim thẻ từ vựng lên màn hình khóa'}</button>
-  <p class="small muted" style="margin:6px 0 0">Thông báo hiển thị từ vựng kèm IPA, nghĩa, ví dụ &amp; phiên học còn thiếu; có nút <b>🔄 Từ khác</b> và <b>✅ Đã nhớ</b> lật từ ngay trên màn hình khóa.</p>
+  <div class="row" style="margin-top:6px">
+    <button class="btn grow ${notify?.webPush ? '' : 'primary'}" id="webPushBtn">${notify?.webPush ? '🚀 Đang bật Web Push đúng giờ (tắt)' : '🚀 Bật Web Push đúng giờ (6 lần/ngày)'}</button>
+    ${notify?.webPush ? '<button class="btn" id="testPushBtn">⚡ Thử Push</button>' : ''}
+  </div>
+  <p class="small muted" style="margin:6px 0 0">Thông báo hiển thị từ vựng kèm IPA, nghĩa, ví dụ &amp; phiên học còn thiếu; có nút <b>🔄 Từ khác</b> và <b>✅ Đã nhớ</b> lật từ ngay trên màn hình khóa. Web Push đánh thức app đúng giờ kể cả khi đóng app (Android &amp; iOS 16.4+).</p>
   <details class="toggle" style="margin-top:10px"><summary>Giới hạn của nhắc nhở trên web</summary>
   <div class="note warn small">Không có máy chủ thì web không thể báo đúng giờ.
     Trên <b>Android (Chrome)</b>, app đã cài có thể tự nhắc nền nhưng máy quyết định giờ, thường 1–2 lần/ngày và có thể bỏ qua.
@@ -2832,11 +2836,13 @@ async function viewMore(el) {
   $('#dmode').onchange = async (e) => { await saveS({ disciplineMode: e.target.value }); toast('Đã đổi chế độ kỷ luật: ' + DISCIPLINE_MODES[e.target.value].label); viewMore(el); };
   const curTimes = () => [$('#rt0').value || '08:00', $('#rt1').value || '13:00', $('#rt2').value || '20:00'];
   const setG = () => { const ts = curTimes(); DISCIPLINE.slots.forEach((sl, i) => { $(`#gcal${i}`).href = gcalLink(ts[i], sl.name); }); }; setG();
-  [0, 1, 2].forEach((i) => { $(`#rt${i}`).onchange = async () => { const ts = curTimes(); await saveS({ remindTimes: ts, remindTime: ts[2] }); setG(); toast('Đã lưu 3 khung giờ nhắc'); }; });
+  [0, 1, 2].forEach((i) => { $(`#rt${i}`).onchange = async () => { const ts = curTimes(); await saveS({ remindTimes: ts, remindTime: ts[2] }); setG(); syncWebPushTimes(ts); toast('Đã lưu 3 khung giờ nhắc'); }; });
   $('#ics').onclick = () => download('nhac-hoc-ielts-3-phien.ics', icsFile(curTimes()), 'text/calendar');
   $('#notif').onclick = () => enableNotifications(render);
   $('#testN').onclick = testNotification;
   $('#pinLock').onclick = () => pinLockVocab(!notify?.lockPinned, render);
+  $('#webPushBtn').onclick = () => notify?.webPush ? disableWebPush(render) : enableWebPush(curTimes(), render);
+  $('#testPushBtn') && ($('#testPushBtn').onclick = testWebPush);
   $('#auto').onchange = (e) => saveS({ autoOpen: e.target.checked });
   const renderFeed = () => feedInfo().then((f) => {
     const box = $('#feedBox'); if (!box) return;

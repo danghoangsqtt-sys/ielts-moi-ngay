@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 9 — Từ Vựng Màn Hình Khóa & Thông Báo Thông Minh (`v1.53.0` · Done)
-- **Current Task**: Hoàn tất 3/3 tasks (`ielts-vp-p9-complete`) — `badge-96.png`, thẻ từ màn hình khóa (`🔄 Từ khác`/`✅ Đã nhớ`), nút Ghim & `smoke.mjs` 11/11 đạt
-- **Last Activity**: 2026-12-09 · Hoàn tất Phase 9 (`v1.53.0`, `ielts-v72`) trên nhánh `feat/world3d`, chờ người học xác nhận gộp/đẩy `main`
+- **Current Phase**: Phase 9B — Web Push đúng giờ 6 lần/ngày (`v1.54.0` · Done)
+- **Current Task**: Hoàn tất Phase 9B (`api/push.js`, `api/push-cron.js`, `tools/gen-vapid.mjs`, `sw.js` `push` listener) — `smoke.mjs` 11/11 đạt
+- **Last Activity**: 2026-12-10 · Hoàn tất Phase 9B (`v1.54.0`, `ielts-v73`) trên nhánh `feat/world3d`, chờ người học xác nhận gộp/đẩy `main` và gắn 3 biến môi trường VAPID trên Vercel
 
 ## Progress Overview
 ```
@@ -25,7 +25,7 @@ Overall (29 tasks):                      [█████████░] 90%
 
 ### Current Version
 ```
-1.53.0 (service worker ielts-v72, schema v7, nhánh feat/world3d)
+1.54.0 (service worker ielts-v73, schema v7, nhánh feat/world3d)
 ```
 
 ### Version History
@@ -88,4 +88,4 @@ Overall (29 tasks):                      [█████████░] 90%
 - Câu hỏi mở chưa xác nhận: Band mục tiêu, Academic/General, giờ/ngày, ngày thi (không chặn Phase 1).
 
 ## Next Action
-**Chờ người học xác nhận gộp/đẩy `feat/world3d` (`v1.53.0`, `ielts-v72`, Phase 9: Từ Vựng Màn Hình Khóa & Sửa Icon Badge) lên `main` để Vercel triển khai.**
+**Chờ người học xác nhận gộp/đẩy `feat/world3d` (`v1.54.0`, `ielts-v73`, Phase 9B: Web Push đúng giờ 6 lần/ngày) lên `main`, sau đó chạy `node tools/gen-vapid.mjs` để gắn 3 biến `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `CRON_SECRET` lên Vercel.**

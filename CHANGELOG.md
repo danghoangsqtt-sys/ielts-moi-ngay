@@ -2,6 +2,13 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.54.0 · 2026-12-10
+- **Phase 9B — Web Push đúng giờ 6 lần/ngày trên Vercel + Upstash Redis (`api/push.js`, `api/push-cron.js`, `tools/gen-vapid.mjs`, `sw.js`, `js/reminders.js`, `app.js`)**:
+  - Xây dựng hệ thống **Web Push VAPID (RFC 8292 ES256)** thuần `node:crypto` (**0 thư viện ngoài**) dùng chung Upstash Redis với `api/pulse.js`: chỉ lưu `PushSubscription` & 3 khung giờ nhắc — **không lưu từ vựng hay tiến độ học lên server**.
+  - `api/push-cron.js` tự động bắn tín hiệu đánh thức theo **6 mốc/ngày** (3 phiên Sáng/Chiều/Tối của người học + 3 mốc thẻ từ xen kẽ `10:30`, `15:30`, `21:15` trong `07:00–22:00`, chống bắn lặp theo ngày/mốc, tự dọn subscription hết hạn `404/410`).
+  - `sw.js` lắng nghe sự kiện `push` → tự đánh thức trên cả **Android & iOS 16.4+**, đọc IndexedDB trên máy để dựng thông báo **Từ vựng + Nhiệm vụ** cá nhân hoá kèm icon `badge-96.png` và nút `🔄 Từ khác` / `✅ Đã nhớ`.
+  - Thêm nút **🚀 Bật Web Push đúng giờ (6 lần/ngày)** + **⚡ Thử Push** trong mục Nhắc học và script `tools/gen-vapid.mjs` sinh nhanh cặp khóa VAPID + `CRON_SECRET`.
+
 ## 1.53.0 · 2026-12-09
 - **Phase 9 — Từ Vựng Màn Hình Khóa, Sửa Icon Badge & Thông Báo Thông Minh (`icons/badge-96.png`, `tools/gen-badge-icon.py`, `sw.js`, `js/reminders.js`, `app.js`)**:
   - Tạo biểu tượng monochrome nền trong suốt **`icons/badge-96.png`** (hình **cuốn sách mở + chữ `I`** trắng trên nền alpha) thay cho `icon-192.png` nền đặc → khắc phục dứt điểm lỗi hiển thị **ô vuông trắng** trên thanh trạng thái Android.
