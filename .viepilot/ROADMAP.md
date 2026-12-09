@@ -5,8 +5,8 @@
 ### Overview
 - **Version**: 1.3 → 2.0 (mỗi phase là một bản theo `docs/PLAN.md`)
 - **Goal**: Ổn định app đang chạy, mở rộng nội dung kiểm tra, thêm tiêu chí Nói/Viết, khép vòng lặp tuần với Claude; máy chủ chỉ khi người học đồng ý.
-- **Phases**: 8 (7 hoàn tất, Phase 5 huỷ) + Deep Vocab v2 (`v1.46.0 → v1.49.0`)
-- **Status**: Completed — Phase 8 (3D Tower Defense · `v1.50.0`) hoàn tất trên `feat/world3d`, chờ xác nhận đẩy `main`
+- **Phases**: 9 (8 hoàn tất, Phase 5 huỷ) + Deep Vocab v2 (`v1.46.0 → v1.49.0`)
+- **Status**: Completed — Phase 9 (Từ vựng Màn hình khóa & Thông báo thông minh · `v1.53.0`) hoàn tất trên `feat/world3d`, chờ xác nhận đẩy `main`
 - **Nguồn**: `docs/PLAN.md`, `docs/SPEC.md`, `docs/brainstorm/session-2026-12-07.md`
 
 > Đã xong trước milestone này (Phase 0): v1.0 → v1.3, xem `docs/PLAN.md` mục "Đã xong".
@@ -149,6 +149,25 @@
 
 ---
 
+### Phase 9: Từ Vựng Màn Hình Khóa & Thông Báo Thông Minh (`v1.53.0` · Chặng 1 Local)
+**Goal**: Sửa lỗi icon thanh trạng thái "ô vuông trắng" bằng `icons/badge-96.png` (cuốn sách mở + chữ `I` nền trong suốt), nâng cấp `sw.js` dựng thông báo Thẻ Từ Vựng & Nhiệm vụ có nút `🔄 Từ khác` / `✅ Đã nhớ` ngay trên màn hình khóa, thêm nút **📌 Ghim thẻ từ màn hình khóa** và tăng nhịp `periodicSync` lên 3 giờ.
+**Estimated Tasks**: 3 · **Thời lượng**: ~1 buổi
+**Dependencies**: `v1.52.0`
+**Phase dir**: `.viepilot/phases/09-tu-vung-man-hinh-khoa/`
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 9.1 | Tạo biểu tượng thanh trạng thái trong suốt (`icons/badge-96.png`) | PNG 96×96 trắng trên nền alpha trong suốt (cuốn sách mở + chữ `I`), rõ nét ở 24dp | S |
+| 9.2 | Nâng cấp `sw.js` hiển thị Thẻ Từ Vựng & Nhiệm vụ kèm nút màn hình khóa | Đọc IndexedDB dựng thẻ từ + phiên/nhiệm vụ, `badge-96.png`, actions `🔄 Từ khác`/`✅ Đã nhớ`, khung 07:00–22:00 | M |
+| 9.3 | Nút Ghim màn hình khóa, nhịp `periodicSync` 3 giờ, SW & kiểm thử | Nút Ghim trong `viewMore`/`viewToday`, `periodicSync` 3h, `sw.js` `ielts-v72`, `smoke.mjs` đạt 11/11 | M |
+
+**Verification**:
+- [ ] `icons/badge-96.png` là PNG 96×96 RGBA có nền trong suốt
+- [ ] Mọi thông báo dùng `badge: './icons/badge-96.png'` và có nút `🔄 Từ khác` / `✅ Đã nhớ`
+- [ ] `node tests/smoke.mjs` đạt 11/11 checks trên `390×844` (0 lỗi console)
+
+---
+
 ## Dependencies giữa các phase
 
 - Phase 2, 3 cần Phase 1 (kiểm thử khói, migrate, module đã tách).
@@ -167,7 +186,8 @@
 | 6. Kỷ luật học tập (FEAT-1) | ✅ Done (v1.10.0) | 4 | 4 | 100% |
 | 7. Thế giới Phiêu lưu 2D (Maple × Pokémon) | ✅ Done (Chặng 1 + 2 · v1.16.0; thay bằng 3D từ v1.22.0) | 2 | 2 | 100% |
 | Deep Vocab v2 (Giai đoạn 1–4) | ✅ Done (v1.46.0 → v1.49.0 · 25 chủ đề, 10★, Neural HD TTS) | 4 | 4 | 100% |
-| 8. 3D Tower Defense — Thủ Thành Ngôn Ngữ | ✅ Done (`v1.50.0`) | 4 | 4 | 100% |
+| 8. 3D Tower Defense — Thủ Thành Ngôn Ngữ | ✅ Done (`v1.50.0` → `v1.52.0`) | 4 | 4 | 100% |
+| 9. Từ Vựng Màn Hình Khóa & Thông Báo Thông Minh | ✅ Done (`v1.53.0`) | 3 | 3 | 100% |
 
 ---
 

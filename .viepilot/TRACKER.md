@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 8 — 3D Tower Defense: Thủ Thành Ngôn Ngữ (`v1.50.0` · Done)
-- **Current Task**: Hoàn tất 4/4 tasks (`ielts-vp-p8-complete`) — `td3d-play.mjs` (5/5) & `smoke.mjs` (11/11) đạt 100% trên `390×844`
-- **Last Activity**: 2026-12-09 · Hoàn tất Phase 8 (`v1.50.0`, `ielts-v68`) trên nhánh `feat/world3d`, chờ người học xác nhận gộp/đẩy `main`
+- **Current Phase**: Phase 9 — Từ Vựng Màn Hình Khóa & Thông Báo Thông Minh (`v1.53.0` · Done)
+- **Current Task**: Hoàn tất 3/3 tasks (`ielts-vp-p9-complete`) — `badge-96.png`, thẻ từ màn hình khóa (`🔄 Từ khác`/`✅ Đã nhớ`), nút Ghim & `smoke.mjs` 11/11 đạt
+- **Last Activity**: 2026-12-09 · Hoàn tất Phase 9 (`v1.53.0`, `ielts-v72`) trên nhánh `feat/world3d`, chờ người học xác nhận gộp/đẩy `main`
 
 ## Progress Overview
 ```
@@ -15,16 +15,17 @@ Phase 4: Vòng lặp với Claude          [██████████] 100%
 Phase 5: Máy chủ tuỳ chọn             [CANCELLED ] (100% local, không backend/API)
 Phase 6: Kỷ luật học tập (FEAT-1)     [██████████] 100%
 Phase 7: Thế giới Phiêu lưu 2D (RPG)  [██████████] 100% (đã thay bằng Thế giới 3D ở v1.22.0)
-Phase 8: 3D Tower Defense (v1.50.0)   [██████████] 100% (4/4 tasks · ielts-vp-p8-complete)
+Phase 8: 3D Tower Defense (v1.50–1.52) [██████████] 100% (4/4 tasks · ielts-vp-p8-complete)
+Phase 9: Từ Vựng Màn Hình Khóa (1.53)  [██████████] 100% (3/3 tasks · ielts-vp-p9-complete)
 ─────────────────────────────────────────────────────
-Overall (26 tasks):                      [█████████░] 88%
+Overall (29 tasks):                      [█████████░] 90%
 ```
 
 ## Version Info
 
 ### Current Version
 ```
-1.50.0 (service worker ielts-v68, schema v7, nhánh feat/world3d)
+1.53.0 (service worker ielts-v72, schema v7, nhánh feat/world3d)
 ```
 
 ### Version History
@@ -34,7 +35,7 @@ Overall (26 tasks):                      [█████████░] 88%
 
 ### Next Version
 ```
-1.51.0 (Phase 8B / Mở rộng 4 bản đồ A2–C1 + Linh Thú + Web Audio SFX theo session-2026-12-09.md)
+1.54.0 (Phase 9B / Web Push đúng giờ 4–6 lần/ngày trên Vercel + Upstash Redis theo session-2026-12-09-lockscreen-vocab.md)
 ```
 
 ## Decision Log
@@ -73,6 +74,7 @@ Overall (26 tasks):                      [█████████░] 88%
 | 2026-12-09 | BUG-14 auto-logged by vp-audit Tier 3: Thư mục log cục bộ `data/tts_cache/logs/` chưa có trong `.gitignore` | `vp-audit` | Backlog |
 | 2026-12-09 | ENH-13 auto-logged by vp-audit Tier 3: `api/tts.py` thiếu timeout tường minh và kiểm tra nguồn gọi Vercel | `vp-audit` | Backlog |
 | 2026-12-09 | Lập Phase 8 (`v1.50.0`): 3D Tower Defense Vertical Slice (4 tasks: 8.1–8.4) từ `docs/brainstorm/session-2026-12-09.md` | `vp-evolve` | 8 |
+| 2026-12-09 | Lập Phase 9 (`v1.53.0`): Từ Vựng Màn Hình Khóa, Sửa Icon Badge (`badge-96.png`) & Thông Báo Thông Minh (3 tasks: 9.1–9.3) từ `docs/brainstorm/session-2026-12-09-lockscreen-vocab.md` | `vp-evolve` | 9 |
 
 ## Backlog
 
@@ -86,4 +88,4 @@ Overall (26 tasks):                      [█████████░] 88%
 - Câu hỏi mở chưa xác nhận: Band mục tiêu, Academic/General, giờ/ngày, ngày thi (không chặn Phase 1).
 
 ## Next Action
-**Chờ người học xác nhận gộp/đẩy `feat/world3d` (`v1.50.0`, `ielts-v68`, Phase 8: Thủ Thành 3D) lên `main` để Vercel triển khai.**
+**Chờ người học xác nhận gộp/đẩy `feat/world3d` (`v1.53.0`, `ielts-v72`, Phase 9: Từ Vựng Màn Hình Khóa & Sửa Icon Badge) lên `main` để Vercel triển khai.**

@@ -16,7 +16,7 @@ import { setSpeechSettings, speak, stopSpeech, prefetchSpeech, speakDialog, spee
 import { chartSVG, bandChartSVG } from './js/chart.js';
 import { isWeekPlanJson, validateWeekPlan, isPlanActive, buildPlanQuests, mondayOf } from './js/weekplan.js';
 import { cardId, rungOf, schedule, ivLabel, strength, meter, markWeak, markRight, toggleHard, weightedPick, queueInfo, updateBadge, importLesson, parseQuick, exportBackup, restoreBackup, findTerm, buildExercise, exerciseHTML } from './js/srs.js';
-import { icsFile, gcalLink, enableNotifications, testNotification, registerSWUpdate } from './js/reminders.js';
+import { icsFile, gcalLink, enableNotifications, testNotification, pinLockVocab, refreshSlotNotification, registerSWUpdate } from './js/reminders.js';
 import { autoFeed as feedVocab, feedInfo as vocabFeedInfo } from './js/vocab-feed.js';
 import { viewCourse as gcCourse, viewLesson as gcLesson, courseSummary as gcSummary } from './js/grammar.js';
 import { viewPath, pathFeed, pathNext, pathSummary, curIndex, curTopic, addTopic } from './js/path.js';
@@ -2759,8 +2759,10 @@ async function viewMore(el) {
   <p class="small" style="margin:14px 0 6px"><b>Cách 1 · chắc chắn nhất:</b> thêm 3 lời nhắc lặp lại hằng ngày vào ứng dụng Lịch.</p>
   <button class="btn block" id="ics">📅 Tải lịch nhắc 3 phiên/ngày (.ics)</button>
   <div class="row" style="margin-top:6px"><a class="btn grow small" id="gcal0" target="_blank" rel="noopener">GCal Sáng</a><a class="btn grow small" id="gcal1" target="_blank" rel="noopener">GCal Chiều</a><a class="btn grow small" id="gcal2" target="_blank" rel="noopener">GCal Tối</a></div>
-  <p class="small" style="margin:14px 0 6px"><b>Cách 2 · thông báo từ app</b>${notify?.on ? ' <span class="tag green">Đã bật</span>' : ''}</p>
-  <div class="row"><button class="btn grow" id="notif">🔔 Bật thông báo</button><button class="btn grow" id="testN">Gửi thử</button></div>
+  <p class="small" style="margin:14px 0 6px"><b>Cách 2 · Từ vựng màn hình khóa &amp; thông báo</b>${notify?.on ? ' <span class="tag green">Đã bật</span>' : ''}${notify?.lockPinned ? ' <span class="tag blue">Đang ghim</span>' : ''}</p>
+  <div class="row"><button class="btn grow" id="notif">🔔 Bật thông báo</button><button class="btn grow" id="testN">📘 Gửi thử từ vựng</button></div>
+  <button class="btn block ${notify?.lockPinned ? '' : 'primary'}" id="pinLock" style="margin-top:6px">${notify?.lockPinned ? '📌 Đang ghim từ vựng trên màn hình khóa (bấm để tắt)' : '📌 Ghim thẻ từ vựng lên màn hình khóa'}</button>
+  <p class="small muted" style="margin:6px 0 0">Thông báo hiển thị từ vựng kèm IPA, nghĩa, ví dụ &amp; phiên học còn thiếu; có nút <b>🔄 Từ khác</b> và <b>✅ Đã nhớ</b> lật từ ngay trên màn hình khóa.</p>
   <details class="toggle" style="margin-top:10px"><summary>Giới hạn của nhắc nhở trên web</summary>
   <div class="note warn small">Không có máy chủ thì web không thể báo đúng giờ.
     Trên <b>Android (Chrome)</b>, app đã cài có thể tự nhắc nền nhưng máy quyết định giờ, thường 1–2 lần/ngày và có thể bỏ qua.
@@ -2834,6 +2836,7 @@ async function viewMore(el) {
   $('#ics').onclick = () => download('nhac-hoc-ielts-3-phien.ics', icsFile(curTimes()), 'text/calendar');
   $('#notif').onclick = () => enableNotifications(render);
   $('#testN').onclick = testNotification;
+  $('#pinLock').onclick = () => pinLockVocab(!notify?.lockPinned, render);
   $('#auto').onchange = (e) => saveS({ autoOpen: e.target.checked });
   const renderFeed = () => feedInfo().then((f) => {
     const box = $('#feedBox'); if (!box) return;
@@ -2944,6 +2947,7 @@ async function boot() {
   if (!(await getMeta('npd40', false))) { await updateMeta('settings', (x) => ({ ...x, newPerDay: Math.max(40, x.newPerDay || 0) }), {}); await setMeta('npd40', true); } // người học chọn 40 thẻ mới/ngày
   autoFeed().then((n) => { if (n && !state.sub && ['today', 'library'].includes(state.tab)) render(); });
   registerSWUpdate();
+  refreshSlotNotification();
   startPulse((html) => { const b = document.getElementById('pulseBar'); if (b) b.outerHTML = html; });
   const p = new URLSearchParams(location.search).get('tab');
   const disc0 = await disciplineState();

@@ -19,7 +19,8 @@ Web app tĩnh (HTML + JS, không cần máy chủ, không cần build). Dữ li�
 
 Tác giả: **Lê Bá Đăng Hoàng · DHsystem** (0343019101). Trang học tập phục vụ cộng đồng và giải trí. Bản quyền trí tuệ và ý tưởng thuộc về tác giả, xem [LICENSE](LICENSE).
 
-## Bản hiện tại (1.50.0): Thủ Thành 3D · Ngôn Ngữ, Deep Vocab v2 (25 chủ đề 10★) & Giọng Neural HD
+## Bản hiện tại (1.53.0): Từ Vựng Màn Hình Khóa, Thủ Thành 3D (4 bản đồ), Deep Vocab v2 (25 chủ đề 10★) & Giọng Neural HD
+- **Từ vựng Màn hình khóa & Thông báo thông minh**: biểu tượng monochrome nền trong suốt (`icons/badge-96.png` hình cuốn sách mở + chữ `I`), hiển thị trực tiếp từ vựng (IPA, nghĩa, ví dụ) xen kẽ nhắc 3 phiên học Sáng/Chiều/Tối ngay trên màn hình khóa kèm nút **`🔄 Từ khác`**, **`✅ Đã nhớ`** và chế độ **📌 Ghim thẻ từ màn hình khóa**.
 - **Thủ Thành 3D · Ngôn Ngữ (Tower Defense 3D)**: mở ngay trong mục Trò chơi (chọn Thẻ yếu SRS hoặc 1 trong 25 chủ đề IELTS). Xây/nâng 3 hệ tháp 3D (`🏹 Cung` Từ vựng · `❄️ Băng` Nghe Neural HD · `🔥 Pháo` Ngữ pháp) chặn 5 đợt quái & Boss Đợt 5 theo vòng lặp Hybrid (trả lời đúng kiếm Vàng + Overcharge + nạp ⚡ Chiêu cuối Phát âm/Gõ từ; sai tự `markWeak()` vào kho ôn).
 - **Hệ thống Từ vựng Chuyên sâu 4 tầng (Deep Vocab v2)**: 25 chủ đề IELTS (`A2 → C1`, **1.300 mục từ & collocation chuẩn 8 chiều**) với giải thích ngữ pháp, ứng dụng IELTS, cảnh báo lỗi hay nhầm, 2 câu ngữ cảnh tô đậm từ khóa, collocation/đồng nghĩa/trái nghĩa/họ từ, chế độ gõ che từ `•••`, luyện phát âm ngay trên thẻ và **Vòng học 4 chế độ 10★** (*Học thẻ · Bài tập 3 mức · Nghe viết Dictation 3→2→1 lượt · Phát âm 3 mức + Checklist*) kèm **Thi vượt cấp** & **Xuất CSV/TSV**.
 - **Giọng đọc tiếng Anh bản xứ Neural HD**: tích hợp 8 giọng Microsoft Edge Neural (Anh–Anh `Sonia/Ryan/Libby`, Anh–Mỹ `Jenny/Guy/Aria`, Anh–Úc `Natasha/William`) qua `/api/tts`, tự lưu đệm offline trên máy (`Cache API`) và tự fallback mượt sang giọng máy khi ngoại tuyến.

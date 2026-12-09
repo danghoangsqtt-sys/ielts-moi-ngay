@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.53.0 · 2026-12-09
+- **Phase 9 — Từ Vựng Màn Hình Khóa, Sửa Icon Badge & Thông Báo Thông Minh (`icons/badge-96.png`, `tools/gen-badge-icon.py`, `sw.js`, `js/reminders.js`, `app.js`)**:
+  - Tạo biểu tượng monochrome nền trong suốt **`icons/badge-96.png`** (hình **cuốn sách mở + chữ `I`** trắng trên nền alpha) thay cho `icon-192.png` nền đặc → khắc phục dứt điểm lỗi hiển thị **ô vuông trắng** trên thanh trạng thái Android.
+  - Nâng cấp **`sw.js`** đọc trực tiếp IndexedDB dựng thông báo **Thẻ Từ Vựng Màn Hình Khóa** (*Từ + IPA + Trình độ + Nghĩa + Ví dụ ngắn* xen kẽ *Nhắc Phiên Sáng/Chiều/Tối & số thẻ đến hạn*), kèm 2 nút tương tác ngay trên màn hình khóa: **`🔄 Từ khác`** (đổi từ mới lập tức không cần mở app) và **`✅ Đã nhớ`**.
+  - Thêm nút **📌 Ghim thẻ từ vựng lên màn hình khóa** (`requireInteraction: true`) trong mục **Nhắc học**, giảm chu kỳ `periodicSync` từ 12 giờ xuống **3 giờ** (khung `07:00–22:00`), và tự làm mới thông báo theo phiên khi mở app.
+
 ## 1.52.0 · 2026-12-09
 - **Nâng cấp chiều sâu Thủ Thành 3D (`js/td/map.js`, `js/td3d.js`, `app.js`, `styles.css`)**:
   - **Đếm lùi tự động giữa các đợt**: tự động thả đợt sau 14s (Đợt 1) / 10s (các đợt sau), kèm nút gọi sớm thưởng `+15 🪙`.
