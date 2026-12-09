@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.51.0 · 2026-12-09
+- **Đại tu Đồ hoạ 3D cho Thủ Thành 3D (`assets/w3d/td_props.glb`, `tools/blender/build_td_glb.py`, `js/td/map.js`, `js/td3d.js`)**:
+  - Dựng bằng **Blender 5.3** bộ 6 công trình kiến trúc Thủ Thành (`td_props.glb`, 85 KB): bệ đá bát giác `td_pad`, chòi vọng gác `td_base_archer`, đài tinh thể băng `td_base_frost`, pháo đài lò lửa `td_base_cannon`, cổng bóng tối `td_portal` và thành trì 2 tháp `td_citadel`.
+  - Tái sử dụng toàn bộ **tài nguyên KayKit từ Thế giới 3D (`world.glb`, `rogue/mage/barbarian.glb`, `skel_*.glb`, `weapons.glb`, `anims.glb`, `mobanims.glb`)**: bầu trời xanh pastel ban ngày, mây trôi, núi đồi, rừng cây, Làng Khởi Nguyên phía sau thành trì, đổ bóng mềm `PCFSoftShadowMap`, bóng tròn tiếp đất `blobTex()` và đạn hào quang `glowTex()`.
+  - Sửa lỗi gọi `.obj` của `makeActor()` để **100% Tháp & Quái hiển thị nhân vật KayKit 3D thật có vũ khí (`2H_Crossbow`, `2H_Staff`, `2H_Axe`, `Skeleton_Axe/Shield/Crossbow/Staff`) và hoạt ảnh tấn công / di chuyển thật**.
+
 ## 1.50.1 · 2026-12-09
 - **Sửa lỗi thanh thông báo cập nhật (`.sw-update` trong `styles.css`)**: khắc phục lỗi thu hẹp 50% khiến dòng chữ `"Có bản mới của ứng dụng"` và nút `"Tải lại"` bị rớt xuống 2 dòng và tụt xuống che tiêu đề trang trên điện thoại (`width: max-content`, `white-space: nowrap`, `top: calc(8px + var(--safe-t))`).
 

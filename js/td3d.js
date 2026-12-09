@@ -1,36 +1,41 @@
-// 3D Tower Defense — Thủ Thành Ngôn Ngữ (Phase 8 · v1.50.0).
-// Tận dụng Three.js (vendor/three/) + mô hình KayKit (assets/w3d/) + Hybrid IELTS 4 kỹ năng.
+// 3D Tower Defense — Thủ Thành Ngôn Ngữ (Phase 8 · v1.51.0).
+// Dùng chung hệ thống đồ hoạ 3D từ Thế giới 3D: KayKit Adventurers/Skeletons (assets/w3d/*.glb),
+// cảnh quan world.glb, kiến trúc tháp/cổng thành dựng bằng Blender (td_props.glb), ánh sáng ban ngày & đổ bóng mềm.
 import * as THREE from 'three';
-import { buildTdMap, SLOTS, samplePath } from './td/map.js';
+import { buildTdMap, SLOTS, samplePath, cloneTdProp } from './td/map.js';
 import { loadTdPool, buildTdQuestion, buildUltimateChallenge, matchWordFuzzy } from './td/quiz.js';
 import { loadActors, loadMobs, makeActor } from './w3d/actors.js';
+import { blobTex, glowTex } from './w3d/scenery.js';
 import { speak, stopSpeech, recognize, SR } from './speech.js';
 import { esc } from './utils.js';
 
 const TOWERS = {
   archer: {
-    id: 'archer', em: '🏹', name: 'Tháp Cung', cls: 'rogue', color: 0x38bdf8,
+    id: 'archer', em: '🏹', name: 'Tháp Cung', cls: 'rogue', baseProp: 'td_base_archer', heroY: 1.04,
+    gear: { r: '2H_Crossbow' }, atkAnim: '1H_Ranged_Shoot', color: 0x38bdf8,
     cost: 50, upCost: [60, 90], dmg: [18, 28, 42], range: [4.5, 5.0, 5.6], rate: [0.68, 0.55, 0.44],
     skillLabel: 'Từ vựng', desc: 'Bắn nhanh · đơn mục tiêu',
   },
   frost: {
-    id: 'frost', em: '❄️', name: 'Tháp Băng', cls: 'mage', color: 0x60a5fa,
+    id: 'frost', em: '❄️', name: 'Tháp Băng', cls: 'mage', baseProp: 'td_base_frost', heroY: 1.02,
+    gear: { r: '2H_Staff' }, atkAnim: 'Spellcast_Shoot', color: 0x60a5fa,
     cost: 65, upCost: [70, 100], dmg: [13, 21, 32], range: [4.2, 4.7, 5.2], rate: [1.05, 0.9, 0.78],
     slow: 0.42, slowSec: 2.5, skillLabel: 'Nghe HD', desc: 'Làm chậm đàn quái 40%',
   },
   cannon: {
-    id: 'cannon', em: '🔥', name: 'Tháp Pháo', cls: 'barbarian', color: 0xf97316,
+    id: 'cannon', em: '🔥', name: 'Tháp Pháo', cls: 'barbarian', baseProp: 'td_base_cannon', heroY: 1.02,
+    gear: { r: '2H_Axe' }, atkAnim: '2H_Melee_Attack_Spin', color: 0xf97316,
     cost: 80, upCost: [85, 115], dmg: [30, 48, 72], range: [4.0, 4.4, 4.9], rate: [1.45, 1.25, 1.05],
     aoe: 1.9, skillLabel: 'Ngữ pháp', desc: 'Nổ lan AOE · phá giáp',
   },
 };
 
 const MOB_TYPES = {
-  minion: { cls: 'skel_minion', hp: 58, speed: 2.05, gold: 10, dmg: 1, h: 1.45, color: 0xe2e8f0 },
-  rogue: { cls: 'skel_rogue', hp: 72, speed: 2.65, gold: 13, dmg: 1, h: 1.5, color: 0x94a3b8 },
-  warrior: { cls: 'skel_warrior', hp: 145, speed: 1.45, gold: 18, dmg: 2, h: 1.75, color: 0xfbbf24, armor: 0.25 },
-  mage: { cls: 'skel_mage', hp: 110, speed: 1.85, gold: 16, dmg: 2, h: 1.65, color: 0xc084fc },
-  boss: { cls: 'skel_warrior', hp: 620, speed: 1.05, gold: 80, dmg: 5, h: 2.8, color: 0xef4444, armor: 0.2, boss: true },
+  minion: { cls: 'skel_minion', gear: { r: 'Skeleton_Blade' }, hp: 58, speed: 2.05, gold: 10, dmg: 1, h: 1.55, color: 0xe2e8f0 },
+  rogue: { cls: 'skel_rogue', gear: { r: 'Skeleton_Crossbow' }, hp: 72, speed: 2.65, gold: 13, dmg: 1, h: 1.6, color: 0x94a3b8 },
+  warrior: { cls: 'skel_warrior', gear: { r: 'Skeleton_Axe', l: 'Skeleton_Shield_Large_B' }, hp: 145, speed: 1.45, gold: 18, dmg: 2, h: 1.85, color: 0xfbbf24, armor: 0.25 },
+  mage: { cls: 'skel_mage', gear: { r: 'Skeleton_Staff' }, hp: 110, speed: 1.85, gold: 16, dmg: 2, h: 1.75, color: 0xc084fc, tint: '#e4d4ff' },
+  boss: { cls: 'skel_warrior', gear: { r: 'Skeleton_Axe', l: 'Skeleton_Shield_Large_B' }, hp: 620, speed: 1.05, gold: 80, dmg: 5, h: 2.95, color: 0xef4444, tint: '#fca5a5', armor: 0.2, boss: true },
 };
 
 const WAVES = [
@@ -54,15 +59,16 @@ function makeFallbackMesh(color, height, boss = false) {
   const g = new THREE.Group();
   const body = new THREE.Mesh(
     new THREE.CapsuleGeometry(boss ? 0.45 : 0.26, height * 0.42, 4, 8),
-    new THREE.MeshStandardMaterial({ color, roughness: 0.55, emissive: boss ? 0x7f1d1d : 0x000000, emissiveIntensity: boss ? 0.5 : 0 }),
+    new THREE.MeshStandardMaterial({ color, roughness: 0.55 }),
   );
   body.position.y = height * 0.48;
+  body.castShadow = true;
   g.add(body);
-  return { root: g, update: () => {}, play: () => {} };
+  return { obj: g, update: () => {}, play: () => {}, setGear: () => {} };
 }
 
 function makeHpBar(boss = false) {
-  const w = boss ? 1.5 : 0.9;
+  const w = boss ? 1.65 : 0.92;
   const g = new THREE.Group();
   const bg = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.14), new THREE.MeshBasicMaterial({ color: 0x0f172a, side: THREE.DoubleSide }));
   const fg = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.04, 0.09), new THREE.MeshBasicMaterial({ color: boss ? 0xf43f5e : 0x22c55e, side: THREE.DoubleSide }));
@@ -81,7 +87,6 @@ export async function mountTd3d(el, ctx) {
     return;
   }
 
-  // Trạng thái trận đấu
   const st = {
     lives: 10,
     gold: 110,
@@ -112,14 +117,13 @@ export async function mountTd3d(el, ctx) {
     toastUntil: 0,
   };
 
-  const towers = new Map(); // slotId -> tower obj
+  const towers = new Map();
   const enemies = [];
   const projectiles = [];
   const effects = [];
   let actorsReady = false;
   let mobsReady = false;
 
-  // Dựng khung giao diện 2 tầng (54% sân khấu 3D trên, 46% bảng câu hỏi/xây tháp dưới)
   const wrap = document.createElement('div');
   wrap.className = 'td-wrap';
   wrap.innerHTML = `
@@ -163,106 +167,163 @@ export async function mountTd3d(el, ctx) {
     toastEl.style.display = 'block';
   }
 
-  // Khởi tạo Three.js Scene + Isometric 45° Camera
+  // Cảnh ban ngày tươi sáng đồng bộ Thế giới 3D (world3d.js)
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x16243a);
-  scene.fog = new THREE.Fog(0x16243a, 24, 48);
+  scene.background = new THREE.Color(0xb9dbf2);
+  scene.fog = new THREE.Fog(0xc6e2f5, 25, 58);
 
-  const camera = new THREE.PerspectiveCamera(42, Math.max(1, stageEl.clientWidth) / Math.max(1, stageEl.clientHeight), 0.1, 80);
-  camera.position.set(0, 17.5, 14.5);
-  camera.lookAt(0, 0, 0.2);
+  const camera = new THREE.PerspectiveCamera(40, Math.max(1, stageEl.clientWidth) / Math.max(1, stageEl.clientHeight), 0.1, 90);
+  camera.position.set(0, 17.8, 15.2);
+  camera.lookAt(0, 0.3, 0.1);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(stageEl.clientWidth || 390, stageEl.clientHeight || 380);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
   stageEl.insertBefore(renderer.domElement, stageEl.firstChild);
 
-  const hemi = new THREE.HemisphereLight(0xdbeafe, 0x334155, 1.15);
+  const hemi = new THREE.HemisphereLight(0xf0f7ff, 0x6b8e5a, 0.95);
   scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xfff7ed, 1.35);
-  sun.position.set(9, 18, 10);
+  const sun = new THREE.DirectionalLight(0xfff5e0, 1.3);
+  sun.position.set(11, 20, 12);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.camera.near = 4;
+  sun.shadow.camera.far = 45;
+  sun.shadow.camera.left = -14;
+  sun.shadow.camera.right = 14;
+  sun.shadow.camera.top = 14;
+  sun.shadow.camera.bottom = -14;
+  sun.shadow.bias = -0.001;
   scene.add(sun);
 
+  const shadowTex = blobTex();
+  const spriteGlowTex = glowTex();
   const map = buildTdMap(scene);
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
 
-  // Tải ngầm mô hình KayKit 3D (không chặn mở màn hình)
-  Promise.all([
-    loadActors(['rogue', 'mage', 'barbarian']).then(() => { actorsReady = true; }).catch(() => {}),
-    loadMobs(['skel_minion', 'skel_rogue', 'skel_warrior', 'skel_mage']).then(() => { mobsReady = true; }).catch(() => {}),
-  ]).then(() => {
-    // Nâng cấp mô hình các tháp đã xây nếu GLB tải xong sau
+  // Nạp đầy đủ nhân vật & quái KayKit 3D giống world3d.js (loadMobs phải chạy sau loadActors để có CLIPS/ARMS)
+  loadActors(['rogue', 'mage', 'barbarian']).then(() => {
+    actorsReady = true;
     for (const tw of towers.values()) {
-      if (tw.fallback && actorsReady) upgradeTowerMesh(tw);
+      if (tw.fallback) attachHeroToTower(tw);
     }
-  });
+    return loadMobs(['skel_minion', 'skel_rogue', 'skel_warrior', 'skel_mage']);
+  }).then(() => {
+    mobsReady = true;
+  }).catch(() => {});
 
-  function upgradeTowerMesh(tw) {
+  function attachHeroToTower(tw) {
     const spec = TOWERS[tw.type];
-    try {
-      const actor = makeActor(spec.cls, { height: 1.55 + tw.level * 0.14 });
-      if (actor?.root) {
-        scene.remove(tw.mesh);
-        actor.root.position.set(tw.x, 0.15, tw.z);
-        scene.add(actor.root);
-        tw.mesh = actor.root;
-        tw.actor = actor;
-        tw.fallback = false;
-      }
-    } catch { /* giữ fallback */ }
+    let actor = null;
+    let fallback = true;
+    if (actorsReady) {
+      try {
+        actor = makeActor(spec.cls, { height: 1.55 });
+        if (actor?.obj) {
+          actor.setGear?.(spec.gear);
+          actor.play?.('Idle');
+          fallback = false;
+        }
+      } catch { actor = null; }
+    }
+    if (!actor?.obj) actor = makeFallbackMesh(spec.color, 1.45);
+    if (tw.heroObj) tw.group.remove(tw.heroObj);
+    actor.obj.position.set(0, spec.heroY, 0);
+    tw.group.add(actor.obj);
+    tw.heroObj = actor.obj;
+    tw.actor = actor;
+    tw.fallback = fallback;
   }
 
   function createTower(slot, type) {
     const spec = TOWERS[type];
-    let meshObj = null;
-    let fallback = true;
-    if (actorsReady) {
-      try {
-        meshObj = makeActor(spec.cls, { height: 1.65 });
-        if (meshObj?.root) fallback = false;
-      } catch { meshObj = null; }
-    }
-    if (!meshObj?.root) meshObj = makeFallbackMesh(spec.color, 1.55);
-    meshObj.root.position.set(slot.x, 0.15, slot.z);
-    scene.add(meshObj.root);
+    const group = new THREE.Group();
+    group.position.set(slot.x, 0.08, slot.z);
+    scene.add(group);
 
-    // Vòng chỉ thị cấp độ / Overcharge dưới chân tháp
+    // Đế tháp 3D dựng bằng Blender (td_base_archer / td_base_frost / td_base_cannon)
+    const baseMesh = cloneTdProp(spec.baseProp, 1.0);
+    if (baseMesh) {
+      group.add(baseMesh);
+    } else {
+      const fb = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.65, 0.78, 0.95, 8),
+        new THREE.MeshLambertMaterial({ color: spec.color }),
+      );
+      fb.position.y = 0.48;
+      fb.castShadow = true;
+      group.add(fb);
+    }
+
+    // Vòng hào quang cấp độ / Overcharge dưới chân tháp
     const aura = new THREE.Mesh(
-      new THREE.RingGeometry(0.62, 0.84, 24),
+      new THREE.RingGeometry(0.86, 1.04, 24),
       new THREE.MeshBasicMaterial({ color: spec.color, side: THREE.DoubleSide, transparent: true, opacity: 0.78 }),
     );
     aura.rotation.x = -Math.PI / 2;
-    aura.position.set(slot.x, 0.18, slot.z);
-    scene.add(aura);
+    aura.position.y = 0.12;
+    group.add(aura);
 
     const tw = {
       slotId: slot.id, x: slot.x, z: slot.z, type, level: 1, cd: 0,
-      mesh: meshObj.root, actor: meshObj, aura, fallback, spent: spec.cost,
+      group, heroObj: null, actor: null, aura, fallback: true, spent: spec.cost,
     };
+    attachHeroToTower(tw);
     towers.set(slot.id, tw);
     return tw;
   }
 
   function spawnEnemy(kind) {
     const spec = MOB_TYPES[kind] || MOB_TYPES.minion;
-    let meshObj = null;
+    let actor = null;
     if (mobsReady) {
-      try { meshObj = makeActor(spec.cls, { height: spec.h, tint: spec.boss ? '#ef4444' : null }); } catch { meshObj = null; }
+      try {
+        actor = makeActor(spec.cls, { height: spec.h, tint: spec.tint || null });
+        if (actor?.obj) {
+          actor.setGear?.(spec.gear);
+          actor.play?.('Walking_D_Skeletons');
+        }
+      } catch { actor = null; }
     }
-    if (!meshObj?.root) meshObj = makeFallbackMesh(spec.color, spec.h, !!spec.boss);
+    if (!actor?.obj) actor = makeFallbackMesh(spec.color, spec.h, !!spec.boss);
+
+    const root = new THREE.Group();
     const start = samplePath(0);
-    meshObj.root.position.copy(start.pos);
-    scene.add(meshObj.root);
-    try { meshObj.play?.('Walking_D_Skeletons'); } catch { /* ignore */ }
+    root.position.copy(start.pos);
+    root.add(actor.obj);
+
+    // Bóng tròn tiếp đất như world3d
+    const sh = new THREE.Mesh(
+      new THREE.PlaneGeometry(spec.boss ? 2.1 : 1.15, spec.boss ? 2.1 : 1.15),
+      new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.6 }),
+    );
+    sh.rotation.x = -Math.PI / 2;
+    sh.position.y = 0.09;
+    root.add(sh);
+
+    if (spec.boss) {
+      const bossRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.85, 1.15, 28),
+        new THREE.MeshBasicMaterial({ color: 0xef4444, side: THREE.DoubleSide, transparent: true, opacity: 0.8 }),
+      );
+      bossRing.rotation.x = -Math.PI / 2;
+      bossRing.position.y = 0.11;
+      root.add(bossRing);
+    }
+
+    scene.add(root);
 
     const hpBar = makeHpBar(!!spec.boss);
-    hpBar.group.position.set(start.pos.x, spec.h + 0.45, start.pos.z);
+    hpBar.group.position.set(start.pos.x, spec.h + 0.5, start.pos.z);
     scene.add(hpBar.group);
 
     enemies.push({
       kind, spec, dist: 0, hp: spec.hp, maxHp: spec.hp, slowTimer: 0, stunTimer: 0,
-      mesh: meshObj.root, actor: meshObj, hpBar, dead: false,
+      mesh: root, actor, hpBar, dead: false,
     });
   }
 
@@ -277,6 +338,16 @@ export async function mountTd3d(el, ctx) {
     effects.push({ mesh: ring, t: 0, dur, maxScale });
   }
 
+  function spawnLightningBeam(x, z) {
+    const beam = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.14, 0.32, 9.5, 6),
+      new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.92 }),
+    );
+    beam.position.set(x, 4.75, z);
+    scene.add(beam);
+    effects.push({ mesh: beam, t: 0, dur: 0.38, maxScale: 0.25, isBeam: true });
+  }
+
   function triggerUltimateStrike() {
     st.ultCharge = 0;
     let hitCount = 0;
@@ -286,6 +357,7 @@ export async function mountTd3d(el, ctx) {
       const dmg = en.spec.boss ? 160 : 120;
       en.hp -= dmg;
       en.stunTimer = Math.max(en.stunTimer, en.spec.boss ? 2.5 : 1.8);
+      spawnLightningBeam(en.mesh.position.x, en.mesh.position.z);
       spawnFxRing(en.mesh.position.x, en.mesh.position.z, 0xfacc15, 2.4, 0.45);
       if (en.hp <= 0) killEnemy(en);
     }
@@ -299,7 +371,7 @@ export async function mountTd3d(el, ctx) {
     st.gold += en.spec.gold;
     scene.remove(en.mesh);
     scene.remove(en.hpBar.group);
-    spawnFxRing(en.mesh.position.x, en.mesh.position.z, 0x22c55e, 1.3, 0.28);
+    spawnFxRing(en.mesh.position.x, en.mesh.position.z, 0x22c55e, 1.35, 0.28);
     updateHud();
   }
 
@@ -431,7 +503,7 @@ export async function mountTd3d(el, ctx) {
           st.gold -= upCost;
           tw.spent += upCost;
           tw.level += 1;
-          tw.mesh.scale.setScalar(1 + (tw.level - 1) * 0.14);
+          tw.group.scale.setScalar(1 + (tw.level - 1) * 0.1);
           showToast(`⬆️ ${spec.name} lên Lv.${tw.level}!`);
           map.showRange(tw.x, tw.z, spec.range[tw.level - 1]);
           updateHud();
@@ -439,8 +511,7 @@ export async function mountTd3d(el, ctx) {
         };
         panelEl.querySelector('#td-sell').onclick = () => {
           st.gold += sellVal;
-          scene.remove(tw.mesh);
-          scene.remove(tw.aura);
+          scene.remove(tw.group);
           towers.delete(tw.slotId);
           st.selectedSlot = null;
           map.hideRange();
@@ -452,7 +523,6 @@ export async function mountTd3d(el, ctx) {
       return;
     }
 
-    // Mặc định: Bảng câu hỏi Hybrid IELTS 4 lựa chọn bấm 1 tay
     const q = st.question;
     if (!q) return;
     panelEl.innerHTML = `
@@ -473,7 +543,6 @@ export async function mountTd3d(el, ctx) {
     if (sayBtn) sayBtn.onclick = () => speak(q.speakText);
     if (q.kind === 'frost' && q.speakText) speak(q.speakText);
 
-    // Nút chọn nhanh ô đất trống gần nhất (hữu ích khi chơi 1 tay hoặc kiểm thử)
     panelEl.querySelector('#td-quick-slot').onclick = () => {
       const free = SLOTS.find((s) => !towers.has(s.id)) || SLOTS[0];
       selectSlot(free.id);
@@ -620,14 +689,17 @@ export async function mountTd3d(el, ctx) {
     renderPanel();
   }
 
-  // Raycast chạm ô đất xây tháp
   const onStagePointerDown = (e) => {
     if (e.target !== renderer.domElement || st.over || st.ultModal) return;
     const rect = renderer.domElement.getBoundingClientRect();
     pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     raycaster.setFromCamera(pointer, camera);
-    const hitTargets = map.slotMeshes.flatMap((s) => [s.pad, s.ring]);
+    const hitTargets = [];
+    for (const s of map.slotMeshes) {
+      hitTargets.push(s.pad, s.ring);
+      if (s.visual) s.visual.traverse((m) => { if (m.isMesh) hitTargets.push(m); });
+    }
     const hits = raycaster.intersectObjects(hitTargets, false);
     if (hits.length && hits[0].object.userData?.slotId) {
       selectSlot(hits[0].object.userData.slotId);
@@ -653,7 +725,6 @@ export async function mountTd3d(el, ctx) {
   ultBtn.onclick = openUltimateModal;
   exitBtn.onclick = () => { stopTd3d(); ctx.goBack?.(); };
 
-  // Vòng lặp 60 FPS
   let rafId = 0;
   let lastT = performance.now();
   const tmpPos = new THREE.Vector3();
@@ -672,17 +743,20 @@ export async function mountTd3d(el, ctx) {
     if (!st.paused && !st.over) {
       const dt = rawDt * st.speed;
 
-      // Hiệu ứng xoay tinh thể cổng thành & cổng quái
-      map.gateCrystal.rotation.y += dt * 1.4;
-      map.portal.material.opacity = 0.6 + Math.sin(now * 0.005) * 0.16;
+      // Hiệu ứng tinh thể cổng thành, cổng quái & mây trôi
+      map.gateCrystal.rotation.y += dt * 1.6;
+      map.gateCrystal.position.y = 3.65 + Math.sin(now * 0.003) * 0.16;
+      map.portal.material.opacity = 0.45 + Math.sin(now * 0.005) * 0.18;
+      for (let i = 0; i < map.clouds.length; i++) {
+        map.clouds[i].position.x += dt * (0.28 + i * 0.08);
+        if (map.clouds[i].position.x > 16) map.clouds[i].position.x = -16;
+      }
 
-      // Giảm bộ đếm Overcharge & Haste
       for (const k of ['archer', 'frost', 'cannon']) {
         if (st.overcharge[k] > 0) st.overcharge[k] = Math.max(0, st.overcharge[k] - dt);
       }
       if (st.hasteTimer > 0) st.hasteTimer = Math.max(0, st.hasteTimer - dt);
 
-      // Sinh quái theo đợt
       if (st.waveActive && st.spawnQueue.length) {
         st.spawnTimer -= dt;
         if (st.spawnTimer <= 0) {
@@ -691,7 +765,6 @@ export async function mountTd3d(el, ctx) {
         }
       }
 
-      // Cập nhật quái di chuyển theo đường chữ S
       let aliveCount = 0;
       for (const en of enemies) {
         if (en.dead) continue;
@@ -708,7 +781,7 @@ export async function mountTd3d(el, ctx) {
         const step = samplePath(en.dist, tmpPos, tmpDir);
         en.mesh.position.copy(step.pos);
         en.mesh.rotation.y = Math.atan2(step.dir.x, step.dir.z);
-        en.hpBar.group.position.set(step.pos.x, en.spec.h + 0.45, step.pos.z);
+        en.hpBar.group.position.set(step.pos.x, en.spec.h + 0.5, step.pos.z);
         en.hpBar.group.lookAt(camera.position);
         const ratio = Math.max(0.01, en.hp / en.maxHp);
         en.hpBar.fg.scale.x = ratio;
@@ -725,7 +798,6 @@ export async function mountTd3d(el, ctx) {
         }
       }
 
-      // Kiểm tra kết thúc đợt / thắng trận
       if (st.waveActive && !st.spawnQueue.length && aliveCount === 0 && !st.over) {
         st.waveActive = false;
         st.gold += 20;
@@ -737,13 +809,12 @@ export async function mountTd3d(el, ctx) {
         }
       }
 
-      // Cập nhật Tháp bắn đạn
       for (const tw of towers.values()) {
         tw.actor?.update?.(dt);
         const spec = TOWERS[tw.type];
         const boosted = st.overcharge[tw.type] > 0;
         tw.aura.material.color.setHex(boosted ? 0xfacc15 : spec.color);
-        tw.aura.scale.setScalar(boosted ? 1.2 + Math.sin(now * 0.014) * 0.08 : 1);
+        tw.aura.scale.setScalar(boosted ? 1.15 + Math.sin(now * 0.014) * 0.08 : 1);
 
         tw.cd -= dt;
         if (tw.cd > 0) continue;
@@ -761,19 +832,29 @@ export async function mountTd3d(el, ctx) {
         }
         if (target) {
           tw.cd = spec.rate[tw.level - 1] * (boosted ? 0.72 : 1);
-          tw.mesh.rotation.y = Math.atan2(target.mesh.position.x - tw.x, target.mesh.position.z - tw.z);
+          if (tw.heroObj) {
+            tw.heroObj.rotation.y = Math.atan2(target.mesh.position.x - tw.x, target.mesh.position.z - tw.z);
+          }
+          tw.actor?.play?.(spec.atkAnim, { once: true, speed: 1.5, then: () => tw.actor?.play?.('Idle') });
           const dmg = spec.dmg[tw.level - 1] * (boosted ? 1.8 : 1);
-          const projMesh = new THREE.Mesh(
+
+          // Đạn phát sáng (sprite glow + lõi 3D)
+          const projGroup = new THREE.Group();
+          const core = new THREE.Mesh(
             new THREE.SphereGeometry(tw.type === 'cannon' ? 0.24 : 0.14, 8, 8),
-            new THREE.MeshBasicMaterial({ color: boosted ? 0xfacc15 : spec.color }),
+            new THREE.MeshBasicMaterial({ color: boosted ? 0xfef08a : spec.color }),
           );
-          projMesh.position.set(tw.x, 1.35, tw.z);
-          scene.add(projMesh);
-          projectiles.push({ mesh: projMesh, target, dmg, type: tw.type, speed: 12.5, spec });
+          const halo = new THREE.Sprite(
+            new THREE.SpriteMaterial({ map: spriteGlowTex, color: boosted ? 0xfacc15 : spec.color, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }),
+          );
+          halo.scale.setScalar(tw.type === 'cannon' ? 1.15 : 0.75);
+          projGroup.add(core, halo);
+          projGroup.position.set(tw.x, spec.heroY + 1.1, tw.z);
+          scene.add(projGroup);
+          projectiles.push({ mesh: projGroup, target, dmg, type: tw.type, speed: 13.0, spec });
         }
       }
 
-      // Cập nhật Đạn bay & sát thương
       for (let i = projectiles.length - 1; i >= 0; i--) {
         const p = projectiles[i];
         if (p.target.dead) {
@@ -790,7 +871,7 @@ export async function mountTd3d(el, ctx) {
         const d = Math.hypot(dx, dy, dz);
         if (d < 0.45) {
           if (p.spec.aoe) {
-            spawnFxRing(tx, tz, 0xf97316, p.spec.aoe, 0.3);
+            spawnFxRing(tx, tz, 0xf97316, p.spec.aoe, 0.32);
             for (const en of enemies) {
               if (en.dead) continue;
               const ed = Math.hypot(en.mesh.position.x - tx, en.mesh.position.z - tz);
@@ -802,7 +883,10 @@ export async function mountTd3d(el, ctx) {
           } else {
             const armorMul = p.target.spec.armor ? (1 - p.target.spec.armor) : 1;
             p.target.hp -= p.dmg * armorMul;
-            if (p.spec.slow) p.target.slowTimer = Math.max(p.target.slowTimer, p.spec.slowSec);
+            if (p.spec.slow) {
+              p.target.slowTimer = Math.max(p.target.slowTimer, p.spec.slowSec);
+              spawnFxRing(tx, tz, 0x7dd3fc, 1.1, 0.25);
+            }
             if (p.target.hp <= 0) killEnemy(p.target);
           }
           scene.remove(p.mesh);
@@ -815,12 +899,15 @@ export async function mountTd3d(el, ctx) {
         }
       }
 
-      // Hiệu ứng vòng nổ
       for (let i = effects.length - 1; i >= 0; i--) {
         const fx = effects[i];
         fx.t += dt;
         const k = Math.min(1, fx.t / fx.dur);
-        fx.mesh.scale.setScalar(1 + k * fx.maxScale);
+        if (fx.isBeam) {
+          fx.mesh.scale.set(1 - k * 0.6, 1, 1 - k * 0.6);
+        } else {
+          fx.mesh.scale.setScalar(1 + k * fx.maxScale);
+        }
         fx.mesh.material.opacity = 1 - k;
         if (fx.t >= fx.dur) {
           scene.remove(fx.mesh);
