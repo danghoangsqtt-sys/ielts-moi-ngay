@@ -17,7 +17,7 @@ Web app tĩnh (HTML + JS, không cần máy chủ, không cần build). Dữ li�
 - Luyện tập: Nghe, Đọc (tô sáng từ đã học), Phát âm (nhận giọng nói của trình duyệt hoặc ghi âm), IPA (bảng 44 âm), Nói (đề Part 1-2-3, đếm giờ), Viết (đề nhật ký và Task 2, đếm từ).
 - Nhân vật: 7 chỉ số kỹ năng, EXP, cấp độ, trang bị mở theo cấp và theo chỉ số. 9 nhiệm vụ hằng ngày chỉ tự tick khi app ghi nhận đã làm.
 
-Tác giả: **Lê Bá Đăng Hoàng · DHsystem** (0343019101). Trang học tập phục vụ cộng đồng và giải trí. Bản quyền trí tuệ và ý tưởng thuộc về tác giả, xem [LICENSE](LICENSE) và [CREDITS.md](CREDITS.md).
+Tác giả: **Lê Bá Đăng Hoàng · DHsystem** (0343019101). Trang học tập phục vụ cộng đồng và giải trí. Bản quyền trí tuệ và ý tưởng thuộc về tác giả, xem [LICENSE](LICENSE).
 
 ## Bản hiện tại (1.40.0): học theo lộ trình, 4 gói bài, bậc và Thế giới 3D
 - **Lộ trình học**: chủ đề từ vựng theo trình độ, xen kẽ 38 bài ngữ pháp (A2 → C1); thẻ mới tự vào Ôn tập mỗi ngày.

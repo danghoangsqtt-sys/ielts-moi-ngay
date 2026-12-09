@@ -250,7 +250,7 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Thông tin dùng chung ở `js/about.js` (`AUTHOR`, `CREDITS`, `OWNERSHIP`, `TRADEMARK`, `aboutHtml()`). Hiện ở:
   - Cài đặt của app: mục "ℹ️ Giới thiệu, giấy phép & ghi công" và dòng cuối trang.
   - Thế giới 3D: màn hình chờ, Cài đặt trong game, biển gỗ ở cổng nam làng.
-- Ghi công: three.js (MIT), KayKit của Kay Lousberg (CC0), Kenney Tiny Dungeon (CC0). Có câu miễn trừ về nhãn hiệu IELTS. Danh sách đầy đủ ở `CREDITS.md`.
+- Giao diện chỉ hiện thông tin tác giả, quyền sở hữu và câu miễn trừ nhãn hiệu IELTS; không liệt kê thư viện hay nguồn tài nguyên. Giấy phép của thành phần bên thứ ba giữ ở các tệp `LICENSE` tương ứng trong mã nguồn.
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 

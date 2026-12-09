@@ -5,9 +5,9 @@ Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở 
 ## 1.40.0 · 2026-12-09
 - Tác giả, bản quyền và ghi công:
   - Cài đặt của app và Cài đặt trong Thế giới 3D có mục giới thiệu tác giả Lê Bá Đăng Hoàng · DHsystem (liên hệ 0343019101). Ứng dụng là trang học tập phục vụ cộng đồng và giải trí.
-  - Ghi rõ bản quyền trí tuệ và ý tưởng thuộc về tác giả; ghi công three.js (MIT), KayKit và Kenney (CC0); câu miễn trừ về nhãn hiệu IELTS.
+  - Ghi rõ bản quyền trí tuệ và ý tưởng thuộc về tác giả; câu miễn trừ về nhãn hiệu IELTS. Giao diện chỉ hiện thông tin tác giả, không liệt kê thư viện hay nguồn tài nguyên.
 - Màn hình chờ của game ghi tên tác giả; cổng làng có biển gỗ "Làng Khởi Nguyên" ghi tên tác giả.
-- Thêm tệp `LICENSE` và `CREDITS.md`.
+- Thêm tệp `LICENSE`.
 
 ## 1.39.2 · 2026-12-09
 - Rà soát trước khi triển khai: vùng đất ở xa (khuất trong sương) tự ẩn để không tốn lượt vẽ trên điện thoại; câu hỏi khi chế đồ có nút Thôi.
