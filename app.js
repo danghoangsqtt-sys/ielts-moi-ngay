@@ -180,7 +180,7 @@ async function viewToday(el) {
   ${await walletBar()}
   ${disc.pendingTest?.active ? `<div class="callout red" id="retBanner" style="cursor:pointer;align-items:center"><div class="ci">🚨</div><div class="grow small"><b>Bắt buộc kiểm tra trí nhớ!</b> Bạn đã bỏ học ${disc.pendingTest.missedDays || 1} ngày. Làm ${R.testCount} câu (đạt ≥ ${Math.round(R.testPass * 100)}%); trượt bị phạt nặng -${Math.round(R.testFailStatPct * 100)}% chỉ số, -${R.testFailGold} 🪙, -${R.testFailExp} EXP. <i>Thưởng mới đang tạm khoá tới khi làm xong.</i></div><button class="btn danger" style="flex:none;align-self:center" id="goRet">Thi ngay</button></div>` : ''}
   ${pl ? `<div class="callout" data-sub="road" style="cursor:pointer"><div class="ci">🧭</div><div class="grow small"><b>Lộ trình:</b> ước tính Band ${pl.overall} → mục tiêu ${S.target || 6.5} · trọng tâm ${pl.focus.map((k) => SKILLS[k].name).join(', ')}</div><span class="muted">›</span></div>`
-      : `<div class="callout yellow" data-sub="road" style="cursor:pointer"><div class="ci">🧭</div><div class="grow small"><b>Kiểm tra đầu vào</b> để đo chỉ số từng kỹ năng và lập lộ trình riêng. Thưởng 150 EXP, 150 🪙, 1 🎁.</div><span class="muted">›</span></div>`}
+      : `<div class="callout yellow" data-sub="road" style="cursor:pointer"><div class="ci">🧭</div><div class="grow small"><b>Kiểm tra đầu vào</b> để đo trình độ, cộng EXP chỉ số và lập lộ trình riêng. Thưởng tới 150 EXP, 150 🪙, 1 🎁.</div><span class="muted">›</span></div>`}
   <div class="week">${days.map((d) => `<div class="${d.on ? 'on' : ''} ${d.today ? 'today' : ''}"><i></i><span>${d.lab}</span></div>`).join('')}<div class="streak">🔥 <b>${streak(log)}</b> ngày</div></div>
   ${slotsCardHTML(disc)}
   ${ms ? `<div class="callout yellow"><div class="ci">🎉</div><div class="grow small">${esc(ms)}</div></div>` : ''}
@@ -1663,9 +1663,11 @@ async function finishTest(el) {
     const overall = Math.round(((b.lis + b.rea + b.wri + b.spe) / 4) * 2) / 2;
     const focus = Object.entries(b).sort((a, c) => a[1] - c[1]).slice(0, 2).map(([k]) => k);
     const first = !(await getMeta('placement', null));
-    await setMeta('placement', { date: dstr(), bands: b, overall, focus, start: (await getMeta('placement', null))?.start || dstr() });
+    await setMeta('placement', { date: dstr(), bands: b, overall, focus, start: (await getMeta('placement', null))?.start || dstr(), expGranted: true });
     t.bands = b; t.overall = overall; t.focus = focus;
-    t.reward = first ? { gold: 150, chest: 1 } : { gold: 40 }; // chỉ đo trình độ, không cộng chỉ số
+    const earnedExp = Math.round(150 * Math.max(0.2, t.score));
+    const skPool = Object.values(sk).some((v) => v > 0) ? sk : 'all';
+    t.reward = first ? { sk: skPool, exp: earnedExp, gold: 150, chest: 1 } : { gold: 40 }; // lần đầu thưởng EXP theo tỷ lệ đúng vào 4 kỹ năng đã thi; làm lại chỉ nhận vàng nhỏ
   } else if (t.kind === 'promo') {
     const P = PROMO[t.lv]; const essay = t.items.find((x) => x.sec === 'wri'); const w = wordsOf(t.essay || '');
     t.words = w.length; t.wordsOk = !essay || (w.length >= essay.min && new Set(w.map((x) => x.toLowerCase())).size >= w.length * 0.4);
@@ -1823,7 +1825,7 @@ async function viewRoad(el) {
   ${repChart}
   ${repHist}
   <div class="section">Bài kiểm tra</div>
-  ${questRow({ em: '🧭', t: pl ? 'Kiểm tra lại đầu vào' : 'Kiểm tra đầu vào', need: 1, d: 'vua' }, pl ? 1 : 0, false, pl ? { gold: 40 } : { gold: 150, chest: 1 }, 'placement')}
+  ${questRow({ em: '🧭', t: pl ? 'Kiểm tra lại đầu vào' : 'Kiểm tra đầu vào', need: 1, d: 'vua' }, pl ? 1 : 0, false, pl ? { gold: 40 } : { exp: 150, gold: 150, chest: 1 }, 'placement')}
   ${questRow({ em: '📝', t: 'Thi thử tổng hợp', need: 1, d: 'tt' }, 0, false, { exp: 80, gold: 200, gems: 2 }, 'mock')}
   ${mocks.length ? `<p class="muted small">Thi thử gần đây: ${mocks.slice(-5).map((m) => `${m.pct}% (~${m.band})`).join(' · ')}</p>` : ''}
   <div class="section">Thăng bậc</div><p class="muted small" style="margin-top:0">Bậc ${R.tier} · ${TIERS[R.tier].name} · Band ${fb(TIERS[R.tier].band)}. Đủ 100 cả 7 chỉ số thì thi; có giờ, khó dần như IELTS. Trượt thì mai thi lại, không mất chỉ số.</p>
@@ -1838,7 +1840,7 @@ async function viewRoad(el) {
     <div class="row" style="margin-top:8px"><button class="btn primary grow" id="wpApply">Áp dụng kế hoạch tuần</button><button class="btn" id="wpSample">Dùng mẫu</button></div>
   </details>
   <label for="tgt">Band mục tiêu</label><select id="tgt">${[5.5, 6, 6.5, 7, 7.5, 8].map((b) => `<option ${b === target ? 'selected' : ''}>${b}</option>`).join('')}</select>`;
-  const ph = el.querySelector('[data-qk="placement"]'); if (ph) ph.onclick = () => { if (pl && sod() - new Date(pl.date + 'T00:00').getTime() < 30 * DAY && !confirm('Bạn đã kiểm tra trong 30 ngày qua. Làm lại sẽ đặt lại chỉ số khởi điểm. Tiếp tục?')) return; startTest('placement'); };
+  const ph = el.querySelector('[data-qk="placement"]'); if (ph) ph.onclick = () => { if (pl && sod() - new Date(pl.date + 'T00:00').getTime() < 30 * DAY && !confirm('Bạn đã kiểm tra trong 30 ngày qua. Làm lại sẽ cập nhật ước tính Band và trọng tâm (không cộng thêm EXP). Tiếp tục?')) return; startTest('placement'); };
   const mk = el.querySelector('[data-qk="mock"]'); if (mk) mk.onclick = () => startTest('mock');
   const pr = el.querySelector('[data-promo]'); if (pr) pr.onclick = () => startTest('promo', RANK.tier + 1);
   $('#report').onclick = shareReport;
@@ -2469,6 +2471,16 @@ async function boot() {
     await setMeta('seeded', true);
   }
   await loadRank(); await applyFreeze(); await applyDiscipline(); checkQuests();
+  // Cộng bù 1 lần EXP & chỉ số cho người học đã hoàn thành Kiểm tra đầu vào trước v1.44.2 (khi hàm chấm bỏ sót exp)
+  const plOld = await getMeta('placement', null);
+  if (plOld && !plOld.expGranted && plOld.bands) {
+    const b4 = { voc: plOld.bands.voc || 0, gra: plOld.bands.gra || 0, rea: plOld.bands.rea || 0, lis: plOld.bands.lis || 0 };
+    const avgB = (b4.voc + b4.gra + b4.rea + b4.lis) / 4;
+    const retroExp = Math.round(150 * Math.min(1, Math.max(0.25, avgB / 8)));
+    await setMeta('placement', { ...plOld, expGranted: true });
+    await grant({ sk: Object.values(b4).some((v) => v > 0) ? b4 : 'all', exp: retroExp });
+    setTimeout(() => toast(`🧭 Đã cộng bù +${retroExp} EXP & chỉ số từ bài Kiểm tra đầu vào!`, 4000), 900);
+  }
   if (!(await getMeta('npd40', false))) { await updateMeta('settings', (x) => ({ ...x, newPerDay: Math.max(40, x.newPerDay || 0) }), {}); await setMeta('npd40', true); } // người học chọn 40 thẻ mới/ngày
   autoFeed().then((n) => { if (n && !state.sub && ['today', 'library'].includes(state.tab)) render(); });
   registerSWUpdate();

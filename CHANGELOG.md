@@ -2,6 +2,9 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.44.2 · 2026-12-09
+- Sửa lỗi **Kiểm tra đầu vào** không cộng EXP và chỉ số kỹ năng như thông báo: lần thi đầu nay cộng thật tối đa **150 EXP** (theo tỷ lệ câu trả lời đúng) phân bổ vào 4 kỹ năng đã kiểm tra (`Từ vựng`, `Ngữ pháp`, `Đọc`, `Nghe`), kèm cơ chế cộng bù tự động 1 lần cho người học đã hoàn thành kiểm tra đầu vào trước bản này.
+
 ## 1.44.1 · 2026-12-09
 - Thiết kế lại phần đầu trang gọn và khoa học hơn: đưa biểu tượng nằm ngang cùng tiêu đề + ngày tháng; trên tab **Hôm nay** ghép cùng hàng với thanh nhịp cộng đồng (tiết kiệm hơn 100px chiều dọc để thấy ngay thẻ nhân vật, ví và lộ trình).
 

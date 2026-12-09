@@ -80,7 +80,7 @@ Nghe (TTS hoặc audio), Đọc (tô sáng từ đã học), Phát âm (nhận g
   - Đủ 100 cả 7 chỉ số mới được thi **Thử thách thăng bậc**: có giờ, trộn từ vựng, ngữ pháp, đọc, nghe, từ của người học; từ bậc 3 có phần Viết (60 → 280 từ). Cấp đề, số câu, giây/câu và % cần đạt (60% → 88%) tăng theo bậc. Trượt: mai mới thi lại, không mất chỉ số. Đỗ: lên bậc, chỉ số về 0.
   - 10 ảnh nhân vật cho 11 bậc: bậc 9 (Band 7.5) dùng ảnh bậc 8 thêm hào quang, chờ `hero-11.webp`.
   - Khi chưa có `meta.rank`: tạo ở bậc 0, chỉ số khởi đầu = EXP đã có ÷ 2 (tối đa 100), không xoá dữ liệu.
-  - Kiểm tra đầu vào chỉ đo trình độ (không cộng chỉ số).
+  - Kiểm tra đầu vào lần đầu thưởng tối đa 150 EXP (tính theo tỷ lệ làm đúng) phân bổ vào chỉ số 4 kỹ năng đã thi (`voc`, `gra`, `rea`, `lis`), cùng 150 vàng và 1 rương; làm lại chỉ nhận 40 vàng (không farm EXP).
 - Biểu tượng app: God of Lang (dạng 10) trên nền xanh đêm.
 
 ### 4.7 Kiểm tra và lộ trình
