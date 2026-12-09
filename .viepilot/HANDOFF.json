@@ -8,8 +8,8 @@
   ],
   "current_phase": "content-packs",
   "current_task": "done",
-  "status": "v1.42.2_committed",
-  "next_action": "v1.42.2 (ielts-v58) commit tren feat/world3d, chua day main: sua audio bai nghe khong tat trong game (closeSheet/answer cancel), giong doc ro hon + phan biet nguoi noi/NPC (speech.js). Hoi nguoi hoc truoc khi day main.",
+  "status": "v1.42.2_deployed",
+  "next_action": "v1.42.2 (ielts-v58) da len main/Vercel: sua audio bai nghe trong game + giong doc ro hon, phan biet nguoi noi. Viec tiep: nguoi hoc nghe thu tren thiet bi that, gom phan hoi.",
   "constraints": [
     "100% tài nguyên điện thoại (IndexedDB + Cache Storage), KHÔNG đám mây, KHÔNG backend, KHÔNG API",
     "Kết nối Claude chỉ qua trao đổi báo cáo & nhập JSON",
