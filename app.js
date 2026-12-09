@@ -9,6 +9,7 @@ import {
 import { $, esc, DAY, pad, dstr, sod, parseDay, shuffle, norm, fb, wordsOf, seededShuffle, toast, download, pic, spk } from './js/utils.js';
 import { all, get, put, putMany, delMany, clearStore, getMeta, setMeta, updateMeta, settings, remindTimesOf } from './js/db.js';
 import { migrate, bankKey } from './js/migrate.js';
+import { AUTHOR, aboutHtml } from './js/about.js';
 import { setSpeechSettings, speak, speakDialog, SR, recognize, recorder, beep, SR_NOTE } from './js/speech.js';
 import { chartSVG, bandChartSVG } from './js/chart.js';
 import { isWeekPlanJson, validateWeekPlan, isPlanActive, buildPlanQuests, mondayOf } from './js/weekplan.js';
@@ -2363,7 +2364,9 @@ async function viewMore(el) {
   <p class="small muted" style="margin-top:0">Dữ liệu chỉ nằm trên máy này. Xoá app hoặc xoá dữ liệu trình duyệt là mất hết, nên thỉnh thoảng hãy xuất một bản sao lưu.</p>
   <div class="row"><button class="btn grow" id="exp">Xuất dữ liệu</button><label class="btn grow" style="margin:0;color:var(--text)">Khôi phục<input type="file" id="restore" accept=".json" hidden></label></div>
   <button class="btn danger block" style="margin-top:8px" id="wipe">Xoá toàn bộ dữ liệu</button>
-  <p class="muted small center" style="margin-top:28px">IELTS Mỗi Ngày · bản ${APP_VERSION}</p>`;
+  <div class="section">ℹ️ Giới thiệu, giấy phép & ghi công</div>
+  <details class="toggle" id="aboutBox"><summary>Tác giả ${esc(AUTHOR.name)} · ${esc(AUTHOR.org)}</summary><div class="small">${aboutHtml()}</div></details>
+  <p class="muted small center" style="margin-top:28px">IELTS Mỗi Ngày · bản ${APP_VERSION}<br>© ${esc(AUTHOR.name)} · ${esc(AUTHOR.org)} · ${esc(AUTHOR.purpose)}</p>`;
 
   const doImport = async (text) => {
     let obj; try { obj = JSON.parse(text.trim().replace(/^```(?:json)?|```$/g, '')); } catch { return toast('Mã JSON chưa đúng. Hãy sao chép lại toàn bộ đoạn Claude gửi.', 3500); }

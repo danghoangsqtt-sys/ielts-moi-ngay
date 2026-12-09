@@ -302,3 +302,10 @@
 /* v1.39.1 · Nhân vật 3D trong túi đồ */
 .w3d-doll-cv{width:120px;height:160px;touch-action:none;cursor:grab;background:radial-gradient(ellipse 45% 10% at 50% 92%,rgba(0,0,0,.18),transparent 70%)}
 .w3d-doll-hero small{font-size:10px;color:var(--mut)}
+/* v1.40 · Tác giả, giấy phép */
+.w3d-by{font-size:12px;color:var(--mut);margin-top:4px}
+.w3d-about{margin:10px 0;font-size:12.5px;line-height:1.45;border-top:1px solid var(--line);padding-top:8px}
+.w3d-about summary{font-weight:600;cursor:pointer;padding:4px 0}
+.w3d-about ul{padding-left:18px;margin:4px 0}
+.w3d-about .tm{color:var(--mut)}
+.w3d-about a{color:var(--blue)}

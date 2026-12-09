@@ -93,6 +93,7 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] v1.34.0 (`ielts-v46`): Gói Nghe 30 bài A2–B2 tự soạn (`data/listening/`): hội thoại đọc 2 giọng (`speakDialog`), điền phiếu, chép chính tả từng câu; hiện sẵn ở Luyện tập › Nghe, Bước tiếp theo gợi ý bài chưa làm. `tests/listening-play.mjs` 11 bước.
 - [x] v1.35.0 (`ielts-v47`): Gói Nói 12 chủ đề Part 1/2/3 tự soạn (`data/speaking/pack.json`): cụm từ song ngữ chạm để nghe, hội thoại mẫu song ngữ nghe 2 giọng, mở sau khi nói; ✓ chủ đề khi nói đủ thời gian (meta `spkpack`). `tests/speaking-play.mjs` 11 bước.
 - [x] v1.38.0 (`ielts-v50`): Thế giới 3D 10 map.
+- [x] v1.40.0 (`ielts-v54`): tác giả Lê Bá Đăng Hoàng · DHsystem, bản quyền, giấy phép và ghi công trong app và game (`js/about.js`, `LICENSE`, `CREDITS.md`).
 - [x] v1.39.2 (`ielts-v53`): rà soát trước khi triển khai, ẩn vùng xa, nút Thôi khi chế đồ.
 - [x] v1.39.1 (`ielts-v52`): nhân vật 3D trong túi đồ, thấy trang bị đang mặc.
 - [x] v1.39.0 (`ielts-v51`): đại thế giới liền mạch, hiệu ứng môi trường, khai thác và xây khối, câu đố đồ chơi, túi đồ dạng lưới (SPEC 4.24).

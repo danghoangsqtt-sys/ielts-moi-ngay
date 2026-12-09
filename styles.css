@@ -531,3 +531,5 @@ mark.w{background:var(--yellow-bg);color:inherit;border-radius:3px;padding:0 2px
 .wbmodel p{margin:0 0 8px}
 /* Điện thoại: ô nhập tối thiểu 16px để iOS không tự phóng to khi chạm (ENH-3) */
 @media (pointer:coarse){input[type=text],input[type=number],input[type=time],input[type=search],select,textarea,.rtimes input[type=time]{font-size:16px}}
+/* v1.40 · Giới thiệu, giấy phép */
+.about p{margin:6px 0}.about ul{padding-left:18px;margin:4px 0}.about .tm{color:var(--muted,#787774)}

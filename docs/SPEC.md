@@ -245,6 +245,13 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
   Từ lấy từ thẻ của người học, thiếu thì dùng danh sách tự soạn. Ở Bàn đố vui, thắng lần đầu mỗi ngày mỗi trò được +2 nguyên liệu (`meta.rpg.toys`). Không có EXP, vàng hay chỉ số.
 - Dữ liệu mới: `meta.rpg.sb = { cut: { id: thời điểm }, blocks: [[x, z, tầng, loại]] }`, `meta.rpg.bag`, `meta.rpg.toys`, `adv.mats` thêm `stone`, `crystal`, `herb`. Mọi trường mới đều có mặc định nên không cần migration.
 
+### 4.25 Tác giả, bản quyền, giấy phép và ghi công (v1.40)
+- Tác giả: **Lê Bá Đăng Hoàng · DHsystem**, liên hệ 0343019101. Ứng dụng là trang học tập phục vụ cộng đồng và giải trí. Bản quyền trí tuệ và ý tưởng thuộc về tác giả (`LICENSE`).
+- Thông tin dùng chung ở `js/about.js` (`AUTHOR`, `CREDITS`, `OWNERSHIP`, `TRADEMARK`, `aboutHtml()`). Hiện ở:
+  - Cài đặt của app: mục "ℹ️ Giới thiệu, giấy phép & ghi công" và dòng cuối trang.
+  - Thế giới 3D: màn hình chờ, Cài đặt trong game, biển gỗ ở cổng nam làng.
+- Ghi công: three.js (MIT), KayKit của Kay Lousberg (CC0), Kenney Tiny Dungeon (CC0). Có câu miễn trừ về nhãn hiệu IELTS. Danh sách đầy đủ ở `CREDITS.md`.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

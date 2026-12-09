@@ -21,6 +21,7 @@ import { makeFx, SKILL_FX, SKILL_MAX, SKILL_MUL, HIT_COLOR } from './w3d/fx.js';
 import { makeAdventure, advOf, MATS, RECIPES } from './w3d/adventure.js';
 import { makeSandbox, SB_MATS, BLOCKS, CONSUMABLES, bagOf } from './w3d/sandbox.js';
 import { runPuzzle, PUZZLES } from './w3d/puzzles.js';
+import { AUTHOR, aboutHtml } from './about.js';
 Object.assign(MATS, SB_MATS); MATS.wood.en ||= 'wood'; MATS.rope.en ||= 'rope';
 import { TIERS, SKILLS, STATS } from './balance.js';
 import { esc, dstr, shuffle, norm } from './utils.js';
@@ -179,7 +180,7 @@ async function mountInner(el, host) {
     <div class="w3d-touch"></div>
     <div class="w3d-tags"></div>
     <div class="w3d-hurt"></div>
-    <div class="w3d-load"><div class="w3d-spin"></div><div>Đang dựng thế giới…</div></div>
+    <div class="w3d-load"><div class="w3d-spin"></div><div>Đang dựng thế giới…</div><div class="w3d-by">Trò chơi của ${esc(AUTHOR.name)} · ${esc(AUTHOR.org)}</div></div>
     <div class="w3d-top">
       <div class="w3d-me w3d-glass">
         <div class="w3d-ava"><span class="clip"><img alt="" src="./img/hero/hero-${String(tier.img).padStart(2, '0')}.webp"></span><span class="rk">Bậc ${tierIdx}</span></div>
@@ -742,6 +743,23 @@ async function mountInner(el, host) {
     for (let i = 0; i < 4; i++) { const st = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 0.1), wood); st.position.set(0.4, 0.84 + i * 0.07, 0); st.rotation.y = i % 2 ? Math.PI / 2 : 0; g.add(st); }
     g.traverse((o) => { o.castShadow = S.quality !== 'low'; });
     scene.add(g); world.colliders.circles.push({ x: TOY.x, z: TOY.z, r: 0.8 });
+  }
+  // Biển gỗ ghi tên tác giả ở cổng nam của làng
+  {
+    const tex = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d');
+      x.fillStyle = '#b07c46'; x.fillRect(0, 0, 512, 256); x.fillStyle = '#9c6a3a'; for (const y of [62, 126, 190]) x.fillRect(0, y, 512, 4);
+      x.strokeStyle = '#6e4626'; x.lineWidth = 14; x.strokeRect(7, 7, 498, 242);
+      x.fillStyle = '#fff4dc'; x.textAlign = 'center'; x.font = 'bold 40px sans-serif'; x.fillText('Làng Khởi Nguyên', 256, 72);
+      x.font = '26px sans-serif'; x.fillText('Thế giới học tiếng Anh của', 256, 122); x.font = 'bold 34px sans-serif'; x.fillText(AUTHOR.name, 256, 168);
+      x.font = 'bold 28px sans-serif'; x.fillStyle = '#ffd98a'; x.fillText(AUTHOR.org, 256, 214);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; })();
+    const g = new THREE.Group(); g.position.set(-2.6, 0, 9.2); g.scale.setScalar(1.5);
+    const wood = new THREE.MeshLambertMaterial({ color: '#7a5436', flatShading: true });
+    for (const x of [-0.95, 0.95]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.9, 0.14), wood); p.position.set(x, 0.95, 0); g.add(p); }
+    const board = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.05, 0.08), [wood, wood, wood, wood, new THREE.MeshLambertMaterial({ map: tex }), wood]);
+    board.position.y = 1.45; g.add(board);
+    g.traverse((o) => { o.castShadow = S.quality !== 'low'; });
+    scene.add(g); world.colliders.circles.push({ x: -4.05, z: 9.2, r: 0.3 }, { x: -1.15, z: 9.2, r: 0.3 });
   }
   const nearToy = () => Math.hypot(P.x - TOY.x, P.z - TOY.z) < 2;
   function openToys(msg = '') {
@@ -1611,6 +1629,7 @@ async function mountInner(el, host) {
         <div class="w3d-setrow"><span>Âm thanh</span><span>${opt('sound', true, 'Bật')}${opt('sound', false, 'Tắt')}</span></div>
         <div class="w3d-setrow"><span>Ánh sáng</span><span>${opt('clock', 'real', 'Theo giờ thật')}${opt('clock', 'day', 'Luôn ban ngày')}</span></div>
         <p class="w3d-p">Đổi chất lượng sẽ áp dụng khi mở lại thế giới.</p>
+        <details class="w3d-about"><summary>ℹ️ Tác giả ${esc(AUTHOR.name)} · ${esc(AUTHOR.org)}</summary>${aboutHtml()}</details>
         <div class="w3d-row"><button class="w3d-btn pri" id="dClose">Đóng</button></div>`);
       sheet.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', async () => {
         const k = b.dataset.set; let v = b.dataset.v; if (v === 'true') v = true; if (v === 'false') v = false;

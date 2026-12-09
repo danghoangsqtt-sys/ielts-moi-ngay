@@ -1,0 +1,19 @@
+Copyright (c) 2026 Lê Bá Đăng Hoàng · DHsystem. Bảo lưu mọi quyền (All rights reserved).
+
+Bản quyền trí tuệ và ý tưởng của ứng dụng "IELTS Mỗi Ngày" (mã nguồn, nội dung học tập,
+thiết kế giao diện, cốt truyện, nhân vật, cách chơi của Thế giới 3D) thuộc về
+Lê Bá Đăng Hoàng · DHsystem. Liên hệ: 0343019101.
+
+Không sao chép, sửa đổi, phân phối lại hay dùng cho mục đích thương mại khi chưa có
+sự đồng ý bằng văn bản của tác giả.
+
+Ứng dụng phục vụ cộng đồng học tập và giải trí.
+
+Tài nguyên bên ngoài giữ nguyên giấy phép của chúng (xem CREDITS.md):
+- three.js: MIT (vendor/three/LICENSE)
+- KayKit (Kay Lousberg): CC0 1.0 (assets/w3d/LICENSE-KayKit*.txt)
+- Kenney Tiny Dungeon: CC0 1.0 (assets/LICENSE-kenney-tiny-dungeon.txt)
+
+IELTS là nhãn hiệu đã đăng ký của British Council, IDP: IELTS Australia và
+Cambridge University Press & Assessment. Ứng dụng này không liên kết, không được các
+đơn vị trên tài trợ hay xác nhận.

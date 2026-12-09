@@ -8,8 +8,8 @@
   ],
   "current_phase": "content-packs",
   "current_task": "done",
-  "status": "v1.39.2_deployed",
-  "next_action": "v1.39.2 (ielts-v53) đã lên main/Vercel, mọi người đang dùng thử. Việc tiếp: gom phản hồi người dùng thử, thử trên điện thoại thật (chỗ nối giữa hai vùng, Đá phát sáng). Ghi chú: smoke đôi khi báo autoFeed < 40 ở lần tải đầu trên mạng thật (do thời gian chờ, chạy lại thì đạt).",
+  "status": "v1.40.0_committed",
+  "next_action": "v1.40.0 (ielts-v54) commit trên feat/world3d, chưa đẩy main: tác giả Lê Bá Đăng Hoàng · DHsystem, bản quyền, LICENSE, CREDITS.md, mục giới thiệu trong app và game, biển gỗ ở cổng làng. Hỏi người học trước khi đẩy main.",
   "constraints": [
     "100% tài nguyên điện thoại (IndexedDB + Cache Storage), KHÔNG đám mây, KHÔNG backend, KHÔNG API",
     "Kết nối Claude chỉ qua trao đổi báo cáo & nhập JSON",
