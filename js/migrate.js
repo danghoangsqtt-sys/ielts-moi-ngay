@@ -82,6 +82,24 @@ const MIGRATIONS = {
       });
     }
   },
+  6: async () => {
+    // Deep Vocab Schema v2 (v1.46.0): bổ sung tuỳ chọn ôn tập mặc định (không đụng dữ liệu thẻ cũ)
+    await updateMeta('settings', (s) => ({
+      reviewDir: 'en',
+      reviewType: false,
+      ...(s || {}),
+    }), {});
+  },
+  7: async () => {
+    // Giai đoạn 2 (v1.47.0): Giọng AI Neural HD + Tiến độ 10 sao theo bài (lessonStars)
+    await updateMeta('settings', (s) => ({
+      ttsEngine: 'neural',
+      voice: 'en-GB-SoniaNeural',
+      ...(s || {}),
+    }), {});
+    const ls = await getMeta('lessonStars', null);
+    if (!ls || typeof ls !== 'object') await setMeta('lessonStars', {});
+  },
 };
 
 export async function migrate() {

@@ -1,1 +1,2078 @@
-{"topic":"food","vi":"Ẩm thực","en":"Food & Cooking","emoji":"🍜","lessons":[{"lesson":"Food & Cooking · A2","topic":"food","level":"A2","vocab":[{"word":"breakfast","ipa":"/ˈbrekfəst/","pos":"n","meaning":"bữa sáng","example":"I have bread for breakfast.","example_vi":"Tôi ăn bánh mì bữa sáng.","img":"🥖"},{"word":"delicious","ipa":"/dɪˈlɪʃəs/","pos":"adj","meaning":"ngon","example":"This soup is delicious.","example_vi":"Món súp này ngon.","img":"😋"},{"word":"recipe","ipa":"/ˈresəpi/","pos":"n","meaning":"công thức nấu ăn","example":"My mum has a great recipe for spring rolls.","example_vi":"Mẹ tôi có công thức nem rán tuyệt vời.","img":"📖"},{"word":"spicy","ipa":"/ˈspaɪsi/","pos":"adj","meaning":"cay","example":"I don't like spicy food.","example_vi":"Tôi không thích đồ cay.","img":"🌶️"},{"word":"menu","ipa":"/ˈmenjuː/","pos":"n","meaning":"thực đơn","example":"Can I see the menu, please?","example_vi":"Cho tôi xem thực đơn nhé?","img":"📃"},{"word":"sweet","ipa":"/swiːt/","pos":"adj","meaning":"ngọt","example":"This cake is too sweet.","example_vi":"Bánh này ngọt quá.","img":"🍰"},{"word":"vegetable","ipa":"/ˈvedʒtəbl/","pos":"n","meaning":"rau củ","example":"Eat more vegetables.","example_vi":"Hãy ăn nhiều rau hơn.","img":"🥕"},{"word":"kitchen","ipa":"/ˈkɪtʃɪn/","pos":"n","meaning":"nhà bếp","example":"My dad cooks in the kitchen.","example_vi":"Bố tôi nấu ăn trong bếp.","img":"🍳"}],"collocations":[{"phrase":"cook dinner","meaning":"nấu bữa tối","example":"I cook dinner for my family.","example_vi":"Tôi nấu bữa tối cho gia đình.","img":"🍲"},{"phrase":"eat out","meaning":"ăn ngoài","example":"We eat out on Saturdays.","example_vi":"Thứ Bảy chúng tôi ăn ngoài.","img":"🍽️"},{"phrase":"order food","meaning":"gọi món","example":"Let's order food online.","example_vi":"Đặt đồ ăn trên mạng đi.","img":"📲"},{"phrase":"a cup of tea","meaning":"một tách trà","example":"Would you like a cup of tea?","example_vi":"Bạn uống một tách trà nhé?","img":"🍵"},{"phrase":"set the table","meaning":"bày bàn ăn","example":"Please set the table for dinner.","example_vi":"Hãy bày bàn ăn tối.","img":"🍴"}],"reading":[{"title":"Street food in Hanoi","text":"Hanoi is famous for its street food. In the morning, people sit on small plastic chairs on the pavement to eat a bowl of pho. At lunchtime, office workers often choose bun cha, which is grilled pork with noodles. In the evening, you can try banh mi, a crispy bread roll with meat and vegetables. Street food is cheap, fresh and delicious, and many tourists say it is the best part of their trip.","questions":[{"q":"Where do people sit to eat pho?","options":["In restaurants","On the pavement","At home","In offices"],"answer":1},{"q":"What is bun cha?","options":["A bread roll","Grilled pork with noodles","A sweet cake","A soup with fish"],"answer":1},{"q":"What do many tourists say?","options":["Street food is expensive","Street food is the best part of their trip","They don't like it","It is too spicy"],"answer":1}]}]},{"lesson":"Food & Cooking · B1","topic":"food","level":"B1","vocab":[{"word":"ingredient","ipa":"/ɪnˈɡriːdiənt/","pos":"n","meaning":"nguyên liệu","example":"Fresh ingredients make better food.","example_vi":"Nguyên liệu tươi làm món ăn ngon hơn.","img":"🧺"},{"word":"cuisine","ipa":"/kwɪˈziːn/","pos":"n","meaning":"ẩm thực","example":"Vietnamese cuisine is popular worldwide.","example_vi":"Ẩm thực Việt được yêu thích khắp thế giới.","img":"🥢"},{"word":"vegetarian","ipa":"/ˌvedʒəˈteəriən/","pos":"n, adj","meaning":"người ăn chay; chay","example":"My sister is a vegetarian.","example_vi":"Chị tôi ăn chay.","img":"🥬"},{"word":"portion","ipa":"/ˈpɔːʃn/","pos":"n","meaning":"khẩu phần","example":"The portions in this restaurant are huge.","example_vi":"Khẩu phần ở nhà hàng này rất lớn.","img":"🍛"},{"word":"fast food","ipa":"/ˌfɑːst ˈfuːd/","pos":"n","meaning":"đồ ăn nhanh","example":"Fast food is popular among young people.","example_vi":"Đồ ăn nhanh phổ biến với giới trẻ.","img":"🍔"},{"word":"homemade","ipa":"/ˌhəʊmˈmeɪd/","pos":"adj","meaning":"nhà làm","example":"Homemade food is healthier.","example_vi":"Đồ nhà làm lành mạnh hơn.","img":"🏡"},{"word":"takeaway","ipa":"/ˈteɪkəweɪ/","pos":"n","meaning":"đồ mang đi","example":"We ordered a takeaway last night.","example_vi":"Tối qua chúng tôi gọi đồ mang về.","img":"🥡"},{"word":"flavour","ipa":"/ˈfleɪvə/","pos":"n","meaning":"hương vị","example":"Fish sauce adds flavour to the dish.","example_vi":"Nước mắm làm món ăn đậm vị.","img":"🧂"}],"collocations":[{"phrase":"a three-course meal","meaning":"bữa ăn ba món","example":"We had a three-course meal at the wedding.","example_vi":"Chúng tôi ăn bữa ba món ở đám cưới.","img":"🥂"},{"phrase":"skip breakfast","meaning":"bỏ bữa sáng","example":"Students often skip breakfast.","example_vi":"Học sinh hay bỏ bữa sáng.","img":"⏭️"},{"phrase":"a balanced meal","meaning":"bữa ăn cân đối","example":"A balanced meal has rice, meat and vegetables.","example_vi":"Bữa ăn cân đối có cơm, thịt và rau.","img":"🍱"},{"phrase":"follow a recipe","meaning":"làm theo công thức","example":"Just follow the recipe step by step.","example_vi":"Cứ làm theo công thức từng bước.","img":"👩‍🍳"},{"phrase":"a sweet tooth","meaning":"người hảo ngọt","example":"I have a sweet tooth.","example_vi":"Tôi rất hảo ngọt.","img":"🍭"}]},{"lesson":"Food & Cooking · B2","topic":"food","level":"B2","vocab":[{"word":"processed food","ipa":"/ˌprəʊsest ˈfuːd/","pos":"n","meaning":"thực phẩm chế biến sẵn","example":"Processed food often contains too much salt.","example_vi":"Thực phẩm chế biến sẵn thường nhiều muối.","img":"🥫"},{"word":"organic","ipa":"/ɔːˈɡænɪk/","pos":"adj","meaning":"hữu cơ","example":"Organic vegetables are more expensive.","example_vi":"Rau hữu cơ đắt hơn.","img":"🌾"},{"word":"nutritious","ipa":"/njuˈtrɪʃəs/","pos":"adj","meaning":"bổ dưỡng","example":"Eggs are cheap and nutritious.","example_vi":"Trứng rẻ và bổ dưỡng.","img":"🥚"},{"word":"food waste","ipa":"/ˈfuːd weɪst/","pos":"n","meaning":"lãng phí thực phẩm","example":"Supermarkets create a lot of food waste.","example_vi":"Siêu thị gây lãng phí nhiều thực phẩm.","img":"🗑️"},{"word":"appetising","ipa":"/ˈæpɪtaɪzɪŋ/","pos":"adj","meaning":"hấp dẫn, ngon mắt","example":"The dish looks very appetising.","example_vi":"Món ăn trông rất ngon mắt.","img":"🤤"},{"word":"staple food","ipa":"/ˌsteɪpl ˈfuːd/","pos":"n","meaning":"lương thực chính","example":"Rice is the staple food in Asia.","example_vi":"Gạo là lương thực chính ở châu Á.","img":"🍚"},{"word":"additive","ipa":"/ˈædətɪv/","pos":"n","meaning":"chất phụ gia","example":"Some additives may be harmful.","example_vi":"Một số phụ gia có thể có hại.","img":"🧪"},{"word":"gourmet","ipa":"/ˈɡʊəmeɪ/","pos":"adj, n","meaning":"sành ăn; cao cấp","example":"They opened a gourmet restaurant.","example_vi":"Họ mở một nhà hàng cao cấp.","img":"🧑‍🍳"}],"collocations":[{"phrase":"a healthy appetite","meaning":"ăn khoẻ, ăn ngon miệng","example":"Children who play sport have a healthy appetite.","example_vi":"Trẻ chơi thể thao ăn rất khoẻ.","img":"🍗"},{"phrase":"whet your appetite","meaning":"kích thích vị giác","example":"The smell of grilled meat whets my appetite.","example_vi":"Mùi thịt nướng kích thích vị giác tôi.","img":"👃"},{"phrase":"a fussy eater","meaning":"người kén ăn","example":"My son is a fussy eater.","example_vi":"Con trai tôi kén ăn.","img":"🙅"},{"phrase":"eat in moderation","meaning":"ăn điều độ","example":"You can eat sweets in moderation.","example_vi":"Bạn có thể ăn đồ ngọt điều độ.","img":"⚖️"},{"phrase":"locally grown produce","meaning":"nông sản địa phương","example":"Restaurants should use locally grown produce.","example_vi":"Nhà hàng nên dùng nông sản địa phương.","img":"🧑‍🌾"}]},{"lesson":"Food & Cooking · C1","topic":"food","level":"C1","vocab":[{"word":"food security","ipa":"/ˈfuːd sɪˌkjʊərəti/","pos":"n","meaning":"an ninh lương thực","example":"Climate change threatens food security.","example_vi":"Biến đổi khí hậu đe doạ an ninh lương thực.","img":"🌽"},{"word":"genetically modified","ipa":"/dʒəˌnetɪkli ˈmɒdɪfaɪd/","pos":"adj","meaning":"biến đổi gen","example":"Genetically modified crops are controversial.","example_vi":"Cây trồng biến đổi gen gây tranh cãi.","img":"🧬"},{"word":"gastronomy","ipa":"/ɡæˈstrɒnəmi/","pos":"n","meaning":"nghệ thuật ẩm thực","example":"French gastronomy is world-famous.","example_vi":"Nghệ thuật ẩm thực Pháp nổi tiếng thế giới.","img":"🍷"},{"word":"palatable","ipa":"/ˈpælətəbl/","pos":"adj","meaning":"ngon miệng, dễ chấp nhận","example":"Healthy food can be made more palatable.","example_vi":"Đồ ăn lành mạnh có thể được làm ngon miệng hơn.","img":"👅"},{"word":"provenance","ipa":"/ˈprɒvənəns/","pos":"n","meaning":"nguồn gốc xuất xứ","example":"Diners care about the provenance of their food.","example_vi":"Thực khách quan tâm nguồn gốc món ăn.","img":"🏷️"},{"word":"indulgent","ipa":"/ɪnˈdʌldʒənt/","pos":"adj","meaning":"(món) xa xỉ, nuông chiều bản thân","example":"Chocolate cake is my indulgent treat.","example_vi":"Bánh sô-cô-la là món tôi tự thưởng.","img":"🍫"},{"word":"malnourished","ipa":"/ˌmælˈnʌrɪʃt/","pos":"adj","meaning":"suy dinh dưỡng","example":"Millions of children are malnourished.","example_vi":"Hàng triệu trẻ em bị suy dinh dưỡng.","img":"🥣"},{"word":"culinary","ipa":"/ˈkʌlɪnəri/","pos":"adj","meaning":"(thuộc) nấu nướng","example":"She has great culinary skills.","example_vi":"Cô ấy nấu ăn rất giỏi.","img":"🔪"}],"collocations":[{"phrase":"a culinary heritage","meaning":"di sản ẩm thực","example":"Pho is part of Vietnam's culinary heritage.","example_vi":"Phở là một phần di sản ẩm thực Việt.","img":"🏮"},{"phrase":"impose a sugar tax","meaning":"đánh thuế đường","example":"Some countries impose a sugar tax on soft drinks.","example_vi":"Một số nước đánh thuế đường với nước ngọt.","img":"🥤"},{"phrase":"from farm to table","meaning":"từ nông trại đến bàn ăn","example":"The restaurant follows a farm-to-table approach.","example_vi":"Nhà hàng theo mô hình từ nông trại đến bàn ăn.","img":"🚜"},{"phrase":"curb food waste","meaning":"hạn chế lãng phí thực phẩm","example":"Apps help curb food waste.","example_vi":"Ứng dụng giúp hạn chế lãng phí thực phẩm.","img":"🧊"},{"phrase":"dietary requirements","meaning":"yêu cầu ăn uống đặc biệt","example":"Please tell us about any dietary requirements.","example_vi":"Vui lòng báo các yêu cầu ăn uống đặc biệt.","img":"📋"}]}]}
+{
+  "topic": "food",
+  "vi": "Ẩm thực",
+  "en": "Food & Cooking",
+  "emoji": "🍜",
+  "lessons": [
+    {
+      "lesson": "Food & Cooking · A2",
+      "topic": "food",
+      "level": "A2",
+      "vocab": [
+        {
+          "word": "breakfast",
+          "ipa": "/ˈbrekfəst/",
+          "pos": "n",
+          "meaning": "bữa sáng",
+          "example": "I have bread for breakfast.",
+          "example_vi": "Tôi ăn bánh mì bữa sáng.",
+          "img": "🥖",
+          "posVi": "Danh từ không đếm được · Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Thường KHÔNG dùng mạo từ 'a/the' khi nói chung (have/eat/skip breakfast, for breakfast). Chỉ thêm 'a' khi có tính từ mô tả phía trước (a hearty/light/nutritious breakfast).",
+          "ieltsUse": "Speaking Part 1 (Daily routine & Food) — mở rộng bằng tính từ như 'a hearty breakfast' hoặc 'a quick breakfast on the go'.",
+          "pitfall": "Không viết 'have a breakfast' khi không có tính từ đi kèm; chỉ nói 'have breakfast' hoặc 'have a healthy breakfast'.",
+          "examples": [
+            {
+              "en": "I have bread for breakfast.",
+              "vi": "Tôi ăn bánh mì bữa sáng."
+            },
+            {
+              "en": "Nutritionists consistently stress that eating a balanced breakfast improves concentration throughout the morning.",
+              "vi": "Các chuyên gia dinh dưỡng luôn nhấn mạnh rằng ăn bữa sáng cân bằng giúp cải thiện sự tập trung suốt buổi sáng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a hearty breakfast",
+              "vi": "bữa sáng thịnh soạn"
+            },
+            {
+              "phrase": "have sth for breakfast",
+              "vi": "ăn món gì vào bữa sáng"
+            }
+          ],
+          "synonyms": [
+            "morning meal"
+          ],
+          "family": [
+            "breakfast (v)"
+          ]
+        },
+        {
+          "word": "delicious",
+          "ipa": "/dɪˈlɪʃəs/",
+          "pos": "adj",
+          "meaning": "ngon",
+          "example": "This soup is delicious.",
+          "example_vi": "Món súp này ngon.",
+          "img": "😋",
+          "posVi": "Tính từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Tính từ cực mạnh (extreme adjective) chỉ hương vị rất ngon. Thường đi với trạng từ mức độ cực đại như 'absolutely/truly delicious' thay vì 'very'.",
+          "ieltsUse": "Speaking Part 1/2 (miêu tả món ăn yêu thích) — ở Band 7.0+ nên xen kẽ thêm 'mouth-watering', 'flavourful' hoặc 'delectable' để tránh lặp từ.",
+          "pitfall": "Tránh nói 'very delicious' trong văn phong tự nhiên; hãy dùng 'absolutely delicious' hoặc 'really delicious'.",
+          "examples": [
+            {
+              "en": "This soup is delicious.",
+              "vi": "Món súp này ngon."
+            },
+            {
+              "en": "The slow-simmered beef broth gave the noodle soup an absolutely delicious depth of flavour.",
+              "vi": "Nước dùng bò ninh chậm đã mang lại cho tô phở chiều sâu hương vị ngon tuyệt hảo."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "absolutely delicious",
+              "vi": "ngon tuyệt vời"
+            },
+            {
+              "phrase": "a delicious aroma",
+              "vi": "hương thơm hấp dẫn"
+            }
+          ],
+          "synonyms": [
+            "mouth-watering",
+            "scrumptious",
+            "tasty"
+          ],
+          "antonyms": [
+            "tasteless",
+            "bland",
+            "inedible"
+          ],
+          "family": [
+            "deliciously (adv)",
+            "deliciousness (n)"
+          ]
+        },
+        {
+          "word": "recipe",
+          "ipa": "/ˈresəpi/",
+          "pos": "n",
+          "meaning": "công thức nấu ăn",
+          "example": "My mum has a great recipe for spring rolls.",
+          "example_vi": "Mẹ tôi có công thức nem rán tuyệt vời.",
+          "img": "📖",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Đi với giới từ 'for' (a recipe for pho/pancakes) và các động từ 'follow / try out / pass down / tweak a recipe'. Chú ý phát âm 3 âm tiết /ˈresəpi/.",
+          "ieltsUse": "Speaking Part 1/2 (nấu ăn, truyền thống gia đình) — cụm 'a family recipe passed down through generations' rất ghi điểm.",
+          "pitfall": "Không nhầm 'recipe' (công thức nấu ăn) với 'receipt' (hóa đơn mua hàng) và đừng quên đọc âm /i/ ở cuối từ /ˈresəpi/.",
+          "examples": [
+            {
+              "en": "My mum has a great recipe for spring rolls.",
+              "vi": "Mẹ tôi có công thức nem rán tuyệt vời."
+            },
+            {
+              "en": "Online video tutorials have made it far easier for beginners to try out international recipes at home.",
+              "vi": "Các video hướng dẫn trực tuyến đã giúp người mới dễ dàng thử nghiệm các công thức nấu ăn quốc tế tại nhà hơn nhiều."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a family recipe",
+              "vi": "công thức gia truyền"
+            },
+            {
+              "phrase": "a recipe for disaster",
+              "vi": "công thức dẫn đến thảm họa (nghĩa bóng)"
+            }
+          ],
+          "synonyms": [
+            "cooking instructions",
+            "formula"
+          ],
+          "family": [
+            "recipe book (n)"
+          ]
+        },
+        {
+          "word": "spicy",
+          "ipa": "/ˈspaɪsi/",
+          "pos": "adj",
+          "meaning": "cay",
+          "example": "I don't like spicy food.",
+          "example_vi": "Tôi không thích đồ cay.",
+          "img": "🌶️",
+          "posVi": "Tính từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dùng để mô tả món ăn có vị cay nồng từ ớt hoặc đậm gia vị thơm (ớt, tiêu, gừng, quế). Có thể chia mức độ: mildly spicy (cay nhẹ), intensely spicy (rất cay).",
+          "ieltsUse": "Speaking Part 1/2 (khẩu vị cá nhân, ẩm thực vùng miền) — phân biệt sắc thái với 'hot' (vừa nóng nhiệt độ vừa cay).",
+          "examples": [
+            {
+              "en": "I don't like spicy food.",
+              "vi": "Tôi không thích đồ cay."
+            },
+            {
+              "en": "Central Vietnamese dishes are well known for being intensely spicy compared to northern cuisine.",
+              "vi": "Các món ăn miền Trung Việt Nam nổi tiếng là cay nồng hơn hẳn so với ẩm thực miền Bắc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "mildly spicy",
+              "vi": "cay nhẹ"
+            },
+            {
+              "phrase": "spicy street food",
+              "vi": "đồ ăn đường phố cay nồng"
+            }
+          ],
+          "synonyms": [
+            "fiery",
+            "piquant",
+            "peppery"
+          ],
+          "antonyms": [
+            "mild",
+            "bland"
+          ],
+          "family": [
+            "spice (n, v)",
+            "spiciness (n)"
+          ]
+        },
+        {
+          "word": "menu",
+          "ipa": "/ˈmenjuː/",
+          "pos": "n",
+          "meaning": "thực đơn",
+          "example": "Can I see the menu, please?",
+          "example_vi": "Cho tôi xem thực đơn nhé?",
+          "img": "📃",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dùng với giới từ 'on' để chỉ món có trong thực đơn (What's on the menu? / vegetarian options on the menu). Hay đi với 'a set menu' (thực đơn cố định).",
+          "ieltsUse": "Speaking Part 1/2 (đi ăn nhà hàng) & Listening Section 1 (đặt bàn, hỏi về thực đơn chay/không dị ứng).",
+          "examples": [
+            {
+              "en": "Can I see the menu, please?",
+              "vi": "Cho tôi xem thực đơn nhé?"
+            },
+            {
+              "en": "Many modern cafés have introduced seasonal menus featuring fresh local fruits and lighter drinks.",
+              "vi": "Nhiều quán cà phê hiện đại đã ra mắt thực đơn theo mùa với trái cây tươi địa phương và đồ uống thanh nhẹ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a set menu",
+              "vi": "thực đơn trọn gói cố định"
+            },
+            {
+              "phrase": "be on the menu",
+              "vi": "có trong thực đơn"
+            }
+          ],
+          "synonyms": [
+            "bill of fare",
+            "food list"
+          ],
+          "family": [
+            "menu-planning (n)"
+          ]
+        },
+        {
+          "word": "sweet",
+          "ipa": "/swiːt/",
+          "pos": "adj",
+          "meaning": "ngọt",
+          "example": "This cake is too sweet.",
+          "example_vi": "Bánh này ngọt quá.",
+          "img": "🍰",
+          "posVi": "Tính từ · Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Khi là tính từ chỉ vị ngọt (sweet and sour, overly sweet). Khi là danh từ số nhiều 'sweets' (Anh–Anh) nghĩa là kẹo, bánh ngọt (Anh–Mỹ dùng 'candy').",
+          "ieltsUse": "Speaking Part 1 (thói quen ăn uống) & Writing Task 2 về bệnh béo phì, tiểu đường ở trẻ em.",
+          "pitfall": "Tránh nhầm chính tả và phát âm giữa 'sweet' /swiːt/ (ngọt, kẹo) và 'sweat' /swet/ (mồ hôi).",
+          "examples": [
+            {
+              "en": "This cake is too sweet.",
+              "vi": "Bánh này ngọt quá."
+            },
+            {
+              "en": "Health experts advise parents to limit overly sweet snacks and sugary drinks in children's lunchboxes.",
+              "vi": "Các chuyên gia y tế khuyên phụ huynh hạn chế đồ ăn vặt quá ngọt và nước uống nhiều đường trong hộp cơm trưa của trẻ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "sweet and sour",
+              "vi": "vị chua ngọt"
+            },
+            {
+              "phrase": "overly sweet",
+              "vi": "quá ngọt, ngọt gắt"
+            }
+          ],
+          "synonyms": [
+            "sugary",
+            "syrupy",
+            "candied"
+          ],
+          "antonyms": [
+            "savoury",
+            "bitter",
+            "sour"
+          ],
+          "family": [
+            "sweeten (v)",
+            "sweetener (n)",
+            "sweetness (n)"
+          ]
+        },
+        {
+          "word": "vegetable",
+          "ipa": "/ˈvedʒtəbl/",
+          "pos": "n",
+          "meaning": "rau củ",
+          "example": "Eat more vegetables.",
+          "example_vi": "Hãy ăn nhiều rau hơn.",
+          "img": "🥕",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Thường dùng ở số nhiều (fresh/leafy/root/seasonal vegetables). Chú ý cách phát âm chuẩn chỉ có 3 âm tiết /ˈvedʒtəbl/, âm 'e' thứ hai bị nuốt.",
+          "ieltsUse": "Speaking Part 1 (sở thích ăn uống) & Writing Task 2 về chế độ ăn lành mạnh (plant-based diet).",
+          "pitfall": "Lỗi phát âm rất phổ biến: đọc thành 4 âm tiết 've-ge-ta-ble' thay vì chuẩn 3 âm tiết /ˈvedʒtəbl/.",
+          "examples": [
+            {
+              "en": "Eat more vegetables.",
+              "vi": "Hãy ăn nhiều rau hơn."
+            },
+            {
+              "en": "Incorporating leafy green vegetables into every main meal supplies essential vitamins and dietary fibre.",
+              "vi": "Bổ sung rau xanh ăn lá vào mỗi bữa chính giúp cung cấp các vitamin thiết yếu và chất xơ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "leafy green vegetables",
+              "vi": "rau xanh ăn lá"
+            },
+            {
+              "phrase": "seasonal vegetables",
+              "vi": "rau củ theo mùa"
+            }
+          ],
+          "synonyms": [
+            "greens",
+            "produce",
+            "veggies"
+          ],
+          "family": [
+            "vegetarian (n, adj)",
+            "vegetation (n)"
+          ]
+        },
+        {
+          "word": "kitchen",
+          "ipa": "/ˈkɪtʃɪn/",
+          "pos": "n",
+          "meaning": "nhà bếp",
+          "example": "My dad cooks in the kitchen.",
+          "example_vi": "Bố tôi nấu ăn trong bếp.",
+          "img": "🍳",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Đi với giới từ 'in' (in the kitchen) và hay đứng trước danh từ khác tạo danh từ ghép (kitchen appliances, kitchen utensils, open-plan kitchen).",
+          "ieltsUse": "Speaking Part 1/2 (miêu tả ngôi nhà hoặc căn phòng yêu thích) — mô tả 'a cosy, well-equipped kitchen' giúp bài nói sống động hơn.",
+          "examples": [
+            {
+              "en": "My dad cooks in the kitchen.",
+              "vi": "Bố tôi nấu ăn trong bếp."
+            },
+            {
+              "en": "In many Vietnamese homes, the kitchen serves as the warm heart of the house where relatives gather during Tet.",
+              "vi": "Trong nhiều ngôi nhà Việt Nam, gian bếp là trái tim ấm cúng nơi họ hàng quây quần mỗi dịp Tết."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "kitchen appliances",
+              "vi": "thiết bị nhà bếp"
+            },
+            {
+              "phrase": "a well-equipped kitchen",
+              "vi": "căn bếp đầy đủ tiện nghi"
+            }
+          ],
+          "synonyms": [
+            "cooking area",
+            "galley"
+          ],
+          "family": [
+            "kitchenware (n)",
+            "kitchenette (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "cook dinner",
+          "meaning": "nấu bữa tối",
+          "example": "I cook dinner for my family.",
+          "example_vi": "Tôi nấu bữa tối cho gia đình.",
+          "img": "🍲",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Không dùng mạo từ 'the/a' trước 'dinner' khi nói chung về bữa tối hằng ngày (cook dinner from scratch / cook dinner for the family).",
+          "ieltsUse": "Speaking Part 1 (thói quen sinh hoạt buổi tối) — nâng cấp thành 'cook dinner from scratch' (tự nấu từ nguyên liệu tươi) cho Band 7.0.",
+          "pitfall": "Tránh viết 'cook the dinner' khi nói về thói quen hằng ngày; không cần 'the' trước tên các bữa ăn (breakfast/lunch/dinner).",
+          "examples": [
+            {
+              "en": "I cook dinner for my family.",
+              "vi": "Tôi nấu bữa tối cho gia đình."
+            },
+            {
+              "en": "Even after an exhausting day at the office, I find it therapeutic to cook dinner from scratch with fresh vegetables.",
+              "vi": "Ngay cả sau một ngày làm việc mệt nhoài ở văn phòng, tôi vẫn thấy việc tự nấu bữa tối từ rau củ tươi giúp giải tỏa căng thẳng."
+            }
+          ],
+          "synonyms": [
+            "prepare the evening meal",
+            "make dinner"
+          ]
+        },
+        {
+          "phrase": "eat out",
+          "meaning": "ăn ngoài",
+          "example": "We eat out on Saturdays.",
+          "example_vi": "Thứ Bảy chúng tôi ăn ngoài.",
+          "img": "🍽️",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Nội động từ (không cần tân ngữ trực tiếp phía sau): eat out at a restaurant / eat out with friends. Trái nghĩa trực tiếp là 'eat in' hoặc 'cook at home'.",
+          "ieltsUse": "Speaking Part 1/3 (thói quen ăn uống của gia đình trẻ) & Writing Task 2 về chi tiêu và sức khỏe.",
+          "pitfall": "Không viết 'eat out food' — chỉ dùng 'eat out' đứng độc lập hoặc kèm địa điểm/tần suất (eat out twice a week).",
+          "examples": [
+            {
+              "en": "We eat out on Saturdays.",
+              "vi": "Thứ Bảy chúng tôi ăn ngoài."
+            },
+            {
+              "en": "Young professionals in big cities tend to eat out frequently because long commutes leave little time for cooking.",
+              "vi": "Người đi làm trẻ ở các thành phố lớn có xu hướng ăn ngoài thường xuyên vì chặng đi làm xa khiến họ còn ít thời gian nấu nướng."
+            }
+          ],
+          "synonyms": [
+            "dine out",
+            "go out for a meal"
+          ],
+          "antonyms": [
+            "eat in",
+            "dine at home"
+          ]
+        },
+        {
+          "phrase": "order food",
+          "meaning": "gọi món",
+          "example": "Let's order food online.",
+          "example_vi": "Đặt đồ ăn trên mạng đi.",
+          "img": "📲",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dùng được cả khi gọi món tại bàn nhà hàng (order food from the menu) lẫn đặt giao hàng qua ứng dụng (order food online / via a delivery app).",
+          "ieltsUse": "Speaking Part 1 (công nghệ trong đời sống hằng ngày) & Writing Task 2 về tác động của ứng dụng giao đồ ăn.",
+          "examples": [
+            {
+              "en": "Let's order food online.",
+              "vi": "Đặt đồ ăn trên mạng đi."
+            },
+            {
+              "en": "Convenience apps allow office workers to order food in seconds without leaving their desks.",
+              "vi": "Các ứng dụng tiện ích cho phép nhân viên văn phòng đặt đồ ăn chỉ trong vài giây mà không cần rời khỏi bàn làm việc."
+            }
+          ],
+          "synonyms": [
+            "place a food order",
+            "get food delivered"
+          ]
+        },
+        {
+          "phrase": "a cup of tea",
+          "meaning": "một tách trà",
+          "example": "Would you like a cup of tea?",
+          "example_vi": "Bạn uống một tách trà nhé?",
+          "img": "🍵",
+          "posVi": "Cụm danh từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Nghĩa đen là một tách trà; ngoài ra thành ngữ '(not) my cup of tea' cực hay trong giao tiếp để nói điều gì đó (không) hợp gu/sở thích của mình.",
+          "ieltsUse": "Speaking Part 1/2 — dùng nghĩa bóng 'Spicy food isn't really my cup of tea' để thể hiện phản xạ tự nhiên Band 7.0+.",
+          "pitfall": "Lưu ý thành ngữ 'not my cup of tea' mang sắc thái thân mật, chỉ nên dùng trong Speaking chứ không dùng trong Writing Task 2.",
+          "examples": [
+            {
+              "en": "Would you like a cup of tea?",
+              "vi": "Bạn uống một tách trà nhé?"
+            },
+            {
+              "en": "In Vietnamese hospitality, offering visitors a warm cup of green tea is a timeless gesture of respect.",
+              "vi": "Trong văn hóa hiếu khách của người Việt, mời khách một tách trà xanh ấm là cử chỉ tôn trọng lâu đời."
+            }
+          ],
+          "synonyms": [
+            "a mug of tea",
+            "a brew"
+          ]
+        },
+        {
+          "phrase": "set the table",
+          "meaning": "bày bàn ăn",
+          "example": "Please set the table for dinner.",
+          "example_vi": "Hãy bày bàn ăn tối.",
+          "img": "🍴",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Nghĩa là bày bát đĩa, đũa thìa lên bàn trước bữa ăn (Anh–Anh còn nói 'lay the table'). Trái nghĩa là 'clear the table' (dọn bàn sau khi ăn).",
+          "ieltsUse": "Speaking Part 1/2 (việc nhà gia đình, chuẩn bị bữa cơm sum họp) — tự nhiên và chính xác hơn 'put plates on the table'.",
+          "examples": [
+            {
+              "en": "Please set the table for dinner.",
+              "vi": "Hãy bày bàn ăn tối."
+            },
+            {
+              "en": "Before Sunday lunch, the children usually help set the table while their parents finish preparing the main dishes.",
+              "vi": "Trước bữa trưa Chủ nhật, bọn trẻ thường giúp bày bàn ăn trong khi bố mẹ hoàn tất các món chính."
+            }
+          ],
+          "synonyms": [
+            "lay the table"
+          ],
+          "antonyms": [
+            "clear the table"
+          ]
+        }
+      ],
+      "reading": [
+        {
+          "title": "Street food in Hanoi",
+          "text": "Hanoi is famous for its street food. In the morning, people sit on small plastic chairs on the pavement to eat a bowl of pho. At lunchtime, office workers often choose bun cha, which is grilled pork with noodles. In the evening, you can try banh mi, a crispy bread roll with meat and vegetables. Street food is cheap, fresh and delicious, and many tourists say it is the best part of their trip.",
+          "questions": [
+            {
+              "q": "Where do people sit to eat pho?",
+              "options": [
+                "In restaurants",
+                "On the pavement",
+                "At home",
+                "In offices"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What is bun cha?",
+              "options": [
+                "A bread roll",
+                "Grilled pork with noodles",
+                "A sweet cake",
+                "A soup with fish"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What do many tourists say?",
+              "options": [
+                "Street food is expensive",
+                "Street food is the best part of their trip",
+                "They don't like it",
+                "It is too spicy"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Food & Cooking · B1",
+      "topic": "food",
+      "level": "B1",
+      "vocab": [
+        {
+          "word": "ingredient",
+          "ipa": "/ɪnˈɡriːdiənt/",
+          "pos": "n",
+          "meaning": "nguyên liệu",
+          "example": "Fresh ingredients make better food.",
+          "example_vi": "Nguyên liệu tươi làm món ăn ngon hơn.",
+          "img": "🧺",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Chỉ thành phần nguyên liệu của món ăn (fresh/key/natural/artificial ingredients); nghĩa bóng chỉ yếu tố tạo nên thành công (the key ingredient for success).",
+          "ieltsUse": "Speaking Part 1/2 (mô tả cách nấu món ăn) & Writing Task 2 về an toàn thực phẩm và nhãn mác dinh dưỡng.",
+          "examples": [
+            {
+              "en": "Fresh ingredients make better food.",
+              "vi": "Nguyên liệu tươi làm món ăn ngon hơn."
+            },
+            {
+              "en": "Consumers are increasingly reading food labels to check for artificial ingredients and hidden preservatives.",
+              "vi": "Người tiêu dùng ngày càng có thói quen đọc nhãn thực phẩm để kiểm tra thành phần nhân tạo và chất bảo quản ẩn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "fresh local ingredients",
+              "vi": "nguyên liệu tươi tại địa phương"
+            },
+            {
+              "phrase": "a key ingredient",
+              "vi": "nguyên liệu/yếu tố then chốt"
+            }
+          ],
+          "synonyms": [
+            "component",
+            "element",
+            "constituent"
+          ],
+          "family": [
+            "ingredient list (n)"
+          ],
+          "pitfall": "Không dùng 'material' (vật liệu sản xuất/xây dựng) thay cho 'ingredient' khi nói về nguyên liệu nấu ăn."
+        },
+        {
+          "word": "cuisine",
+          "ipa": "/kwɪˈziːn/",
+          "pos": "n",
+          "meaning": "ẩm thực",
+          "example": "Vietnamese cuisine is popular worldwide.",
+          "example_vi": "Ẩm thực Việt được yêu thích khắp thế giới.",
+          "img": "🥢",
+          "posVi": "Danh từ không đếm được · Danh từ đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Chỉ phong cách nấu ăn đặc trưng của một quốc gia, vùng miền hoặc đẳng cấp (Vietnamese cuisine, street cuisine, fine cuisine). Phát âm chuẩn: /kwɪˈziːn/.",
+          "ieltsUse": "Speaking Part 1–3 & Writing Task 2 về bản sắc văn hóa và toàn cầu hóa ẩm thực — sang trọng hơn nhiều so với 'food of a country'.",
+          "pitfall": "Không dùng 'cuisine' để chỉ một món ăn đơn lẻ (một món ăn là 'dish', còn 'cuisine' là cả nền ẩm thực).",
+          "examples": [
+            {
+              "en": "Vietnamese cuisine is popular worldwide.",
+              "vi": "Ẩm thực Việt được yêu thích khắp thế giới."
+            },
+            {
+              "en": "Regional cuisine reflects a community's climate, history, and agricultural resources.",
+              "vi": "Ẩm thực vùng miền phản ánh khí hậu, lịch sử và nguồn lực nông nghiệp của một cộng đồng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "traditional cuisine",
+              "vi": "ẩm thực truyền thống"
+            },
+            {
+              "phrase": "fusion cuisine",
+              "vi": "ẩm thực giao thoa"
+            }
+          ],
+          "synonyms": [
+            "gastronomy",
+            "cooking style",
+            "culinary tradition"
+          ],
+          "family": [
+            "culinary (adj)"
+          ]
+        },
+        {
+          "word": "vegetarian",
+          "ipa": "/ˌvedʒəˈteəriən/",
+          "pos": "n, adj",
+          "meaning": "người ăn chay; chay",
+          "example": "My sister is a vegetarian.",
+          "example_vi": "Chị tôi ăn chay.",
+          "img": "🥬",
+          "posVi": "Danh từ đếm được · Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Khi là danh từ đi với 'become/be a vegetarian' (người không ăn thịt cá nhưng có thể ăn trứng, sữa). Khi là tính từ đứng trước danh từ: a vegetarian diet/option/dish.",
+          "ieltsUse": "Speaking Part 3 & Writing Task 2 về xu hướng ăn chay bảo vệ môi trường và sức khỏe cộng đồng.",
+          "pitfall": "Phân biệt 'vegetarian' (ăn chay vẫn có thể dùng trứng, sữa, mật ong) với 'vegan' (thuần chay — kiêng hoàn toàn mọi sản phẩm có nguồn gốc động vật).",
+          "examples": [
+            {
+              "en": "My sister is a vegetarian.",
+              "vi": "Chị tôi ăn chay."
+            },
+            {
+              "en": "Adopting a vegetarian diet even two days a week can noticeably lower an individual's carbon footprint.",
+              "vi": "Áp dụng chế độ ăn chay dù chỉ hai ngày mỗi tuần cũng có thể giảm đáng kể dấu chân carbon của một cá nhân."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a vegetarian diet",
+              "vi": "chế độ ăn chay"
+            },
+            {
+              "phrase": "vegetarian options",
+              "vi": "các lựa chọn món chay"
+            }
+          ],
+          "synonyms": [
+            "meat-free",
+            "plant-based"
+          ],
+          "antonyms": [
+            "carnivore",
+            "meat-eater"
+          ],
+          "family": [
+            "vegetarianism (n)",
+            "vegan (n, adj)"
+          ]
+        },
+        {
+          "word": "portion",
+          "ipa": "/ˈpɔːʃn/",
+          "pos": "n",
+          "meaning": "khẩu phần",
+          "example": "The portions in this restaurant are huge.",
+          "example_vi": "Khẩu phần ở nhà hàng này rất lớn.",
+          "img": "🍛",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Chỉ lượng thức ăn được chia cho một người trong bữa (generous/modest/oversized portions, portion size, portion control).",
+          "ieltsUse": "Writing Task 2 về nguyên nhân béo phì (oversized restaurant portions) & Speaking Part 2 khi nhận xét một nhà hàng.",
+          "pitfall": "Phân biệt 'portion' (khẩu phần thức ăn) với 'proportion' (tỷ lệ phần trăm — hay dùng trong Writing Task 1).",
+          "examples": [
+            {
+              "en": "The portions in this restaurant are huge.",
+              "vi": "Khẩu phần ở nhà hàng này rất lớn."
+            },
+            {
+              "en": "Oversized portions at fast-food chains have quietly contributed to rising obesity rates worldwide.",
+              "vi": "Khẩu phần quá cỡ tại các chuỗi đồ ăn nhanh đã âm thầm góp phần làm gia tăng tỷ lệ béo phì trên toàn cầu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "portion size",
+              "vi": "kích cỡ khẩu phần"
+            },
+            {
+              "phrase": "generous portions",
+              "vi": "khẩu phần đầy đặn"
+            }
+          ],
+          "synonyms": [
+            "serving",
+            "helping",
+            "ration"
+          ],
+          "family": [
+            "portion out (phr v)"
+          ]
+        },
+        {
+          "word": "fast food",
+          "ipa": "/ˌfɑːst ˈfuːd/",
+          "pos": "n",
+          "meaning": "đồ ăn nhanh",
+          "example": "Fast food is popular among young people.",
+          "example_vi": "Đồ ăn nhanh phổ biến với giới trẻ.",
+          "img": "🍔",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Danh từ không đếm được (không thêm 's'). Khi ghép trước danh từ khác có thể gạch nối: fast-food chains, fast-food outlets, fast-food consumption.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về lối sống bận rộn, sức khỏe cộng đồng và quảng cáo đồ ăn nhanh nhắm tới trẻ em.",
+          "pitfall": "Không viết 'fast foods' khi nói chung về đồ ăn nhanh; nếu muốn nhấn mạnh giá trị dinh dưỡng thấp có thể nâng lên 'junk food' hoặc 'ultra-processed food'.",
+          "examples": [
+            {
+              "en": "Fast food is popular among young people.",
+              "vi": "Đồ ăn nhanh phổ biến với giới trẻ."
+            },
+            {
+              "en": "Busy urban lifestyles have led many working parents to rely more heavily on fast food during weekdays.",
+              "vi": "Lối sống đô thị bận rộn đã khiến nhiều phụ huynh đi làm phụ thuộc nhiều hơn vào đồ ăn nhanh trong các ngày trong tuần."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "fast-food chains",
+              "vi": "các chuỗi cửa hàng đồ ăn nhanh"
+            },
+            {
+              "phrase": "fast-food consumption",
+              "vi": "mức tiêu thụ đồ ăn nhanh"
+            }
+          ],
+          "synonyms": [
+            "junk food",
+            "convenience food"
+          ],
+          "antonyms": [
+            "home-cooked food",
+            "whole food"
+          ],
+          "family": [
+            "fast-food (adj)"
+          ]
+        },
+        {
+          "word": "homemade",
+          "ipa": "/ˌhəʊmˈmeɪd/",
+          "pos": "adj",
+          "meaning": "nhà làm",
+          "example": "Homemade food is healthier.",
+          "example_vi": "Đồ nhà làm lành mạnh hơn.",
+          "img": "🏡",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Cũng có thể viết 'home-made'. Thường đứng trước danh từ (homemade meals, homemade bread, homemade sauces) để đối lập với thực phẩm công nghiệp.",
+          "ieltsUse": "Speaking Part 1–3 (so sánh nấu ăn tại nhà và ăn ngoài) — đi cặp rất ăn ý với 'home-cooked meals'.",
+          "examples": [
+            {
+              "en": "Homemade food is healthier.",
+              "vi": "Đồ nhà làm lành mạnh hơn."
+            },
+            {
+              "en": "Preparing homemade meals enables families to control salt, oil, and sugar levels far more effectively.",
+              "vi": "Tự chuẩn bị các bữa ăn nhà làm giúp các gia đình kiểm soát lượng muối, dầu và đường hiệu quả hơn nhiều."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "homemade meals",
+              "vi": "bữa ăn tự nấu tại nhà"
+            },
+            {
+              "phrase": "homemade remedies",
+              "vi": "bài thuốc/món bồi bổ tự làm tại nhà"
+            }
+          ],
+          "synonyms": [
+            "home-cooked",
+            "freshly made",
+            "crafted at home"
+          ],
+          "antonyms": [
+            "store-bought",
+            "mass-produced",
+            "ready-made"
+          ],
+          "family": [
+            "home-cooking (n)"
+          ]
+        },
+        {
+          "word": "takeaway",
+          "ipa": "/ˈteɪkəweɪ/",
+          "pos": "n",
+          "meaning": "đồ mang đi",
+          "example": "We ordered a takeaway last night.",
+          "example_vi": "Tối qua chúng tôi gọi đồ mang về.",
+          "img": "🥡",
+          "posVi": "Danh từ đếm được · Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Từ chuẩn Anh–Anh (Anh–Mỹ dùng 'takeout'). Dùng được cho cả bữa ăn mua mang về (order/get a takeaway) lẫn quán bán đồ mang đi (a Chinese takeaway).",
+          "ieltsUse": "Speaking Part 1/3 (thói quen đặt đồ ăn giao tận nơi) & Writing Task 2 về bao bì nhựa dùng một lần từ ngành giao đồ ăn.",
+          "examples": [
+            {
+              "en": "We ordered a takeaway last night.",
+              "vi": "Tối qua chúng tôi gọi đồ mang về."
+            },
+            {
+              "en": "The boom in delivery apps has dramatically increased plastic packaging waste from daily takeaway orders.",
+              "vi": "Sự bùng nổ của các ứng dụng giao đồ ăn đã làm tăng mạnh rác thải bao bì nhựa từ các đơn đồ mang về hằng ngày."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "order a takeaway",
+              "vi": "đặt đồ ăn mang về"
+            },
+            {
+              "phrase": "takeaway packaging",
+              "vi": "bao bì đồ ăn mang đi"
+            }
+          ],
+          "synonyms": [
+            "takeout",
+            "carry-out",
+            "delivery meal"
+          ],
+          "antonyms": [
+            "dine-in meal"
+          ],
+          "family": [
+            "take away (phr v)"
+          ],
+          "pitfall": "Phân biệt danh từ viết liền 'takeaway' (đồ ăn mua mang về) với cụm động từ viết rời 'take away' (mang đi, lấy đi)."
+        },
+        {
+          "word": "flavour",
+          "ipa": "/ˈfleɪvə/",
+          "pos": "n",
+          "meaning": "hương vị",
+          "example": "Fish sauce adds flavour to the dish.",
+          "example_vi": "Nước mắm làm món ăn đậm vị.",
+          "img": "🧂",
+          "posVi": "Danh từ đếm được / không đếm được · Ngoại động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Anh–Anh viết 'flavour', Anh–Mỹ viết 'flavor'. Hay đi với: enhance/bring out/add flavour; rich/delicate/distinctive flavour. Động từ: flavour sth with herbs.",
+          "ieltsUse": "Speaking Part 2 (mô tả món đặc sản) & Reading về công nghệ thực phẩm — cụ thể hơn 'taste' vì bao gồm cả mùi thơm lẫn vị giác.",
+          "pitfall": "Chọn nhất quán một chuẩn chính tả (flavour theo Anh–Anh hoặc flavor theo Anh–Mỹ) trong suốt bài Writing.",
+          "examples": [
+            {
+              "en": "Fish sauce adds flavour to the dish.",
+              "vi": "Nước mắm làm món ăn đậm vị."
+            },
+            {
+              "en": "Fresh herbs such as coriander and Thai basil bring out the distinctive flavour of Vietnamese noodle soups.",
+              "vi": "Các loại rau thơm tươi như ngò rí và húng quế giúp làm bật lên hương vị đặc trưng của các món bún phở Việt Nam."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "enhance the flavour",
+              "vi": "tăng cường hương vị"
+            },
+            {
+              "phrase": "a distinctive flavour",
+              "vi": "hương vị đặc trưng"
+            }
+          ],
+          "synonyms": [
+            "taste",
+            "aroma",
+            "savour"
+          ],
+          "family": [
+            "flavourful (adj)",
+            "flavourless (adj)",
+            "flavouring (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "a three-course meal",
+          "meaning": "bữa ăn ba món",
+          "example": "We had a three-course meal at the wedding.",
+          "example_vi": "Chúng tôi ăn bữa ba món ở đám cưới.",
+          "img": "🥂",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Chỉ bữa ăn kiểu Âu gồm 3 phần: món khai vị (starter), món chính (main course) và món tráng miệng (dessert). Chú ý 'course' ở số ít và có gạch nối 'three-course'.",
+          "ieltsUse": "Speaking Part 2 (miêu tả bữa tiệc đặc biệt hoặc bữa tối kỷ niệm) & Listening Section 1 (đặt tiệc nhà hàng).",
+          "pitfall": "Không thêm 's' vào 'course' trong cụm tính từ ghép: viết 'a three-course meal', KHÔNG viết 'a three-courses meal'.",
+          "examples": [
+            {
+              "en": "We had a three-course meal at the wedding.",
+              "vi": "Chúng tôi ăn bữa ba món ở đám cưới."
+            },
+            {
+              "en": "To celebrate my parents' anniversary, we booked a riverside restaurant offering a classic three-course meal.",
+              "vi": "Để kỷ niệm ngày cưới của bố mẹ, chúng tôi đã đặt bàn tại một nhà hàng ven sông phục vụ thực đơn ba món cổ điển."
+            }
+          ],
+          "synonyms": [
+            "a full-course dinner",
+            "a multi-course meal"
+          ]
+        },
+        {
+          "phrase": "skip breakfast",
+          "meaning": "bỏ bữa sáng",
+          "example": "Students often skip breakfast.",
+          "example_vi": "Học sinh hay bỏ bữa sáng.",
+          "img": "⏭️",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Động từ 'skip' dùng rất tự nhiên với các bữa ăn (skip breakfast / skip a meal) mang nghĩa bỏ qua bữa đó, thường do vội vã hoặc giảm cân.",
+          "ieltsUse": "Speaking Part 1/3 & Writing Task 2 về thói quen sinh hoạt thiếu lành mạnh của học sinh và người đi làm.",
+          "pitfall": "Không dùng 'miss breakfast' khi muốn nói chủ động bỏ bữa; 'skip breakfast' diễn đạt chính xác thói quen bỏ bữa.",
+          "examples": [
+            {
+              "en": "Students often skip breakfast.",
+              "vi": "Học sinh hay bỏ bữa sáng."
+            },
+            {
+              "en": "Habitually skipping breakfast can cause energy slumps and lead to overeating later in the day.",
+              "vi": "Thói quen bỏ bữa sáng thường xuyên có thể gây tụt năng lượng và dẫn đến ăn quá nhiều vào cuối ngày."
+            }
+          ],
+          "synonyms": [
+            "go without breakfast",
+            "miss the morning meal"
+          ]
+        },
+        {
+          "phrase": "a balanced meal",
+          "meaning": "bữa ăn cân đối",
+          "example": "A balanced meal has rice, meat and vegetables.",
+          "example_vi": "Bữa ăn cân đối có cơm, thịt và rau.",
+          "img": "🍱",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Chỉ bữa ăn có tỷ lệ hợp lý giữa tinh bột, đạm, chất béo lành mạnh và rau xanh. Song hành rất tốt với 'a balanced diet' (chế độ ăn cân bằng).",
+          "ieltsUse": "Writing Task 2 (dinh dưỡng và sức khỏe cộng đồng) & Speaking Part 1/3 về cách giữ gìn sức khỏe.",
+          "examples": [
+            {
+              "en": "A balanced meal has rice, meat and vegetables.",
+              "vi": "Bữa ăn cân đối có cơm, thịt và rau."
+            },
+            {
+              "en": "University canteens should offer affordable, balanced meals so students do not survive on instant noodles.",
+              "vi": "Căng-tin đại học nên cung cấp những bữa ăn cân đối với giá phải chăng để sinh viên không phải sống qua ngày bằng mì ăn liền."
+            }
+          ],
+          "synonyms": [
+            "a well-rounded meal",
+            "a nutritious meal"
+          ]
+        },
+        {
+          "phrase": "follow a recipe",
+          "meaning": "làm theo công thức",
+          "example": "Just follow the recipe step by step.",
+          "example_vi": "Cứ làm theo công thức từng bước.",
+          "img": "👩‍🍳",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Đi với trạng ngữ như 'closely / strictly / step by step / to the letter' (làm theo công thức từng li từng tí).",
+          "ieltsUse": "Speaking Part 1/2 (kinh nghiệm nấu ăn) — đối lập hay với 'improvise' (tự sáng tạo, nêm nếm theo cảm tính).",
+          "examples": [
+            {
+              "en": "Just follow the recipe step by step.",
+              "vi": "Cứ làm theo công thức từng bước."
+            },
+            {
+              "en": "Baking delicate French pastries requires cooks to follow a recipe precisely, since even small measurement errors matter.",
+              "vi": "Làm các loại bánh ngọt Pháp tinh tế đòi hỏi người nấu phải làm theo công thức thật chính xác, vì ngay cả sai số nhỏ cũng ảnh hưởng."
+            }
+          ],
+          "synonyms": [
+            "stick to a recipe",
+            "cook by the book"
+          ],
+          "antonyms": [
+            "improvise in the kitchen"
+          ]
+        },
+        {
+          "phrase": "a sweet tooth",
+          "meaning": "người hảo ngọt",
+          "example": "I have a sweet tooth.",
+          "example_vi": "Tôi rất hảo ngọt.",
+          "img": "🍭",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B1",
+          "register": "informal",
+          "usage": "Luôn dùng với động từ 'have' (have a sweet tooth / have a terrible sweet tooth) và giữ nguyên số ít 'tooth' (không bao giờ dùng 'teeth').",
+          "ieltsUse": "Speaking Part 1 (sở thích đồ ngọt) — thành ngữ cực tự nhiên giúp bài nói thân mật và đạt Band 7.0+.",
+          "pitfall": "Tuyệt đối không viết 'have sweet teeth' hay 'I am a sweet tooth'; cấu trúc đúng luôn là 'I have a sweet tooth'.",
+          "examples": [
+            {
+              "en": "I have a sweet tooth.",
+              "vi": "Tôi rất hảo ngọt."
+            },
+            {
+              "en": "Although I have a sweet tooth, I try to satisfy my cravings with fresh tropical fruit rather than sugary pastries.",
+              "vi": "Dù rất hảo ngọt, tôi vẫn cố thỏa mãn cơn thèm bằng trái cây nhiệt đới tươi thay vì bánh ngọt nhiều đường."
+            }
+          ],
+          "synonyms": [
+            "a fondness for sugary food",
+            "a craving for sweets"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Food & Cooking · B2",
+      "topic": "food",
+      "level": "B2",
+      "vocab": [
+        {
+          "word": "processed food",
+          "ipa": "/ˌprəʊsest ˈfuːd/",
+          "pos": "n",
+          "meaning": "thực phẩm chế biến sẵn",
+          "example": "Processed food often contains too much salt.",
+          "example_vi": "Thực phẩm chế biến sẵn thường nhiều muối.",
+          "img": "🥫",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ thực phẩm đã qua chế biến công nghiệp (đóng hộp, đông lạnh, thêm chất bảo quản/đường/muối). Mức cao hơn là 'ultra-processed food' (thực phẩm siêu chế biến).",
+          "ieltsUse": "Từ khóa trụ cột trong Writing Task 2 chủ đề Health & Diet — chính xác và học thuật hơn hẳn 'unhealthy food'.",
+          "examples": [
+            {
+              "en": "Processed food often contains too much salt.",
+              "vi": "Thực phẩm chế biến sẵn thường nhiều muối."
+            },
+            {
+              "en": "A diet dominated by heavily processed food is strongly linked to cardiovascular disease and type 2 diabetes.",
+              "vi": "Một chế độ ăn chủ yếu gồm thực phẩm chế biến sẵn có liên hệ mật thiết với bệnh tim mạch và tiểu đường tuýp 2."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "heavily processed food",
+              "vi": "thực phẩm chế biến sâu"
+            },
+            {
+              "phrase": "cut down on processed food",
+              "vi": "cắt giảm thực phẩm chế biến sẵn"
+            }
+          ],
+          "synonyms": [
+            "packaged food",
+            "refined food",
+            "ready meals"
+          ],
+          "antonyms": [
+            "whole food",
+            "fresh produce"
+          ],
+          "family": [
+            "process (v)",
+            "processing (n)"
+          ],
+          "pitfall": "Lỗi ngữ pháp hay gặp: viết thiếu đuôi '-ed' thành 'process food' — dạng đúng bắt buộc là 'processed food'."
+        },
+        {
+          "word": "organic",
+          "ipa": "/ɔːˈɡænɪk/",
+          "pos": "adj",
+          "meaning": "hữu cơ",
+          "example": "Organic vegetables are more expensive.",
+          "example_vi": "Rau hữu cơ đắt hơn.",
+          "img": "🌾",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Trong thực phẩm/nông nghiệp nghĩa là canh tác tự nhiên không dùng thuốc trừ sâu hóa học hay phân bón tổng hợp (organic farming, organic produce, certified organic).",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 (tranh luận liệu thực phẩm hữu cơ có đáng giá cao hơn và có nuôi nổi dân số toàn cầu không).",
+          "examples": [
+            {
+              "en": "Organic vegetables are more expensive.",
+              "vi": "Rau hữu cơ đắt hơn."
+            },
+            {
+              "en": "Although organic produce often carries a higher price tag, many families view it as a worthwhile investment in long-term health.",
+              "vi": "Dù nông sản hữu cơ thường có mức giá cao hơn, nhiều gia đình vẫn xem đó là khoản đầu tư xứng đáng cho sức khỏe lâu dài."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "organic farming",
+              "vi": "nông nghiệp hữu cơ"
+            },
+            {
+              "phrase": "organic produce",
+              "vi": "nông sản hữu cơ"
+            }
+          ],
+          "synonyms": [
+            "chemical-free",
+            "pesticide-free",
+            "natural"
+          ],
+          "antonyms": [
+            "synthetic",
+            "conventionally farmed"
+          ],
+          "family": [
+            "organically (adv)"
+          ],
+          "pitfall": "Không đánh đồng 'organic food' (canh tác không hóa chất tổng hợp) với 'fresh food' (thực phẩm tươi nói chung)."
+        },
+        {
+          "word": "nutritious",
+          "ipa": "/njuˈtrɪʃəs/",
+          "pos": "adj",
+          "meaning": "bổ dưỡng",
+          "example": "Eggs are cheap and nutritious.",
+          "example_vi": "Trứng rẻ và bổ dưỡng.",
+          "img": "🥚",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Mô tả thức ăn giàu dưỡng chất có lợi cho cơ thể (a nutritious meal, highly nutritious ingredients).",
+          "ieltsUse": "Writing Task 2 (sức khỏe học đường, bữa ăn gia đình) & Speaking Part 1–3 — thay thế cực tốt cho từ lặp lại 'healthy food'.",
+          "pitfall": "Phân biệt rõ: 'nutritious' (bổ dưỡng — nói về món ăn), 'nutritional' (thuộc về dinh dưỡng — dùng cho nutritional value/information), 'nutrient' (chất dinh dưỡng).",
+          "examples": [
+            {
+              "en": "Eggs are cheap and nutritious.",
+              "vi": "Trứng rẻ và bổ dưỡng."
+            },
+            {
+              "en": "Schools should subsidise nutritious hot lunches so children from low-income backgrounds do not miss out on essential vitamins.",
+              "vi": "Trường học nên trợ giá các bữa trưa nóng bổ dưỡng để trẻ em có hoàn cảnh thu nhập thấp không bị thiếu hụt vitamin thiết yếu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a highly nutritious meal",
+              "vi": "bữa ăn giàu dinh dưỡng"
+            },
+            {
+              "phrase": "nutritious yet affordable",
+              "vi": "bổ dưỡng nhưng giá cả phải chăng"
+            }
+          ],
+          "synonyms": [
+            "nourishing",
+            "wholesome",
+            "nutrient-rich"
+          ],
+          "antonyms": [
+            "unhealthy",
+            "empty-calorie"
+          ],
+          "family": [
+            "nutrition (n)",
+            "nutritional (adj)",
+            "nutrient (n)"
+          ]
+        },
+        {
+          "word": "food waste",
+          "ipa": "/ˈfuːd weɪst/",
+          "pos": "n",
+          "meaning": "lãng phí thực phẩm",
+          "example": "Supermarkets create a lot of food waste.",
+          "example_vi": "Siêu thị gây lãng phí nhiều thực phẩm.",
+          "img": "🗑️",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ lượng thực phẩm ăn được bị vứt bỏ từ hộ gia đình, nhà hàng hoặc siêu thị. Đi với động từ 'reduce/minimise/tackle/curb/generate food waste'.",
+          "ieltsUse": "Writing Task 2 (môi trường & tiêu dùng bền vững) — kết nối mượt với chủ đề khí thải nhà kính và an ninh lương thực.",
+          "examples": [
+            {
+              "en": "Supermarkets create a lot of food waste.",
+              "vi": "Siêu thị gây lãng phí nhiều thực phẩm."
+            },
+            {
+              "en": "Careful meal planning and proper refrigeration are two simple ways households can drastically cut food waste.",
+              "vi": "Lên kế hoạch bữa ăn cẩn thận và bảo quản lạnh đúng cách là hai cách đơn giản giúp các hộ gia đình giảm mạnh lãng phí thực phẩm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "tackle food waste",
+              "vi": "giải quyết vấn đề lãng phí thực phẩm"
+            },
+            {
+              "phrase": "household food waste",
+              "vi": "lãng phí thực phẩm tại hộ gia đình"
+            }
+          ],
+          "synonyms": [
+            "discarded food",
+            "surplus food loss"
+          ],
+          "family": [
+            "waste (n, v)",
+            "wasteful (adj)"
+          ]
+        },
+        {
+          "word": "appetising",
+          "ipa": "/ˈæpɪtaɪzɪŋ/",
+          "pos": "adj",
+          "meaning": "hấp dẫn, ngon mắt",
+          "example": "The dish looks very appetising.",
+          "example_vi": "Món ăn trông rất ngon mắt.",
+          "img": "🤤",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Anh–Anh viết 'appetising', Anh–Mỹ viết 'appetizing'. Nhấn mạnh vẻ ngoài hoặc mùi hương trông/ngửi cực kỳ ngon mắt, kích thích cảm giác thèm ăn.",
+          "ieltsUse": "Speaking Part 2 (miêu tả món ăn ấn tượng) — đi rất mượt với các động từ cảm giác: look/smell/sound appetising.",
+          "examples": [
+            {
+              "en": "The dish looks very appetising.",
+              "vi": "Món ăn trông rất ngon mắt."
+            },
+            {
+              "en": "Careful plating with vibrant herbs and colourful sauces makes even simple vegetable dishes look far more appetising.",
+              "vi": "Cách trình bày tinh tế với rau thơm xanh mướt và nước sốt bắt mắt khiến ngay cả các món rau đơn giản cũng trông hấp dẫn hơn nhiều."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "look/smell appetising",
+              "vi": "trông/ngửi rất ngon mắt"
+            },
+            {
+              "phrase": "an appetising aroma",
+              "vi": "mùi thơm kích thích vị giác"
+            }
+          ],
+          "synonyms": [
+            "mouth-watering",
+            "tempting",
+            "inviting"
+          ],
+          "antonyms": [
+            "unappetising",
+            "off-putting"
+          ],
+          "family": [
+            "appetite (n)",
+            "appetiser (n)"
+          ]
+        },
+        {
+          "word": "staple food",
+          "ipa": "/ˌsteɪpl ˈfuːd/",
+          "pos": "n",
+          "meaning": "lương thực chính",
+          "example": "Rice is the staple food in Asia.",
+          "example_vi": "Gạo là lương thực chính ở châu Á.",
+          "img": "🍚",
+          "posVi": "Cụm danh từ đếm được / không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ lương thực thiết yếu tạo nên nền tảng bữa ăn hằng ngày của một dân tộc (gạo ở châu Á, lúa mì ở châu Âu, ngô ở Mỹ Latinh). Có thể nói ngắn gọn 'a dietary staple'.",
+          "ieltsUse": "Writing Task 1/2 & Reading học thuật về nông nghiệp, văn hóa ẩm thực và biến đổi khí hậu.",
+          "examples": [
+            {
+              "en": "Rice is the staple food in Asia.",
+              "vi": "Gạo là lương thực chính ở châu Á."
+            },
+            {
+              "en": "Extreme droughts threaten the harvest of staple foods such as rice and wheat, driving up grocery prices globally.",
+              "vi": "Hạn hán cực đoan đe dọa mùa màng của các lương thực chính như lúa gạo và lúa mì, đẩy giá thực phẩm tăng trên toàn cầu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a dietary staple",
+              "vi": "lương thực thiết yếu trong khẩu phần"
+            },
+            {
+              "phrase": "staple crops",
+              "vi": "cây lương thực chính"
+            }
+          ],
+          "synonyms": [
+            "basic food",
+            "mainstay",
+            "dietary staple"
+          ],
+          "family": [
+            "staple (n, adj)"
+          ]
+        },
+        {
+          "word": "additive",
+          "ipa": "/ˈædətɪv/",
+          "pos": "n",
+          "meaning": "chất phụ gia",
+          "example": "Some additives may be harmful.",
+          "example_vi": "Một số phụ gia có thể có hại.",
+          "img": "🧪",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ chất thêm vào thực phẩm với lượng nhỏ để bảo quản, tạo màu hoặc tăng hương vị (food additives, artificial/chemical additives, free from additives).",
+          "ieltsUse": "Writing Task 2 & Reading về công nghiệp chế biến thực phẩm và sức khỏe người tiêu dùng.",
+          "pitfall": "Không nhầm 'additive' (chất phụ gia) với 'addictive' (gây nghiện — ví dụ: addictive sugary snacks).",
+          "examples": [
+            {
+              "en": "Some additives may be harmful.",
+              "vi": "Một số phụ gia có thể có hại."
+            },
+            {
+              "en": "Strict food safety authorities require manufacturers to list all chemical additives clearly on product packaging.",
+              "vi": "Các cơ quan an toàn thực phẩm nghiêm ngặt yêu cầu nhà sản xuất ghi rõ mọi chất phụ gia hóa học trên bao bì sản phẩm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "food additives",
+              "vi": "chất phụ gia thực phẩm"
+            },
+            {
+              "phrase": "free from artificial additives",
+              "vi": "không chứa phụ gia nhân tạo"
+            }
+          ],
+          "synonyms": [
+            "preservative",
+            "artificial agent",
+            "supplement"
+          ],
+          "family": [
+            "add (v)",
+            "addition (n)"
+          ]
+        },
+        {
+          "word": "gourmet",
+          "ipa": "/ˈɡʊəmeɪ/",
+          "pos": "adj, n",
+          "meaning": "sành ăn; cao cấp",
+          "example": "They opened a gourmet restaurant.",
+          "example_vi": "Họ mở một nhà hàng cao cấp.",
+          "img": "🧑‍🍳",
+          "posVi": "Tính từ · Danh từ đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Từ gốc Pháp phát âm /ˈɡʊəmeɪ/ (âm 't' câm!). Tính từ chỉ đồ ăn/nhà hàng thượng hạng (gourmet cuisine, gourmet burger); danh từ chỉ người sành ăn.",
+          "ieltsUse": "Speaking Part 2 (miêu tả trải nghiệm ăn uống đặc biệt) — phát âm đúng /ˈɡʊəmeɪ/ giúp ghi điểm ấn tượng về Pronunciation.",
+          "pitfall": "Âm 't' cuối là âm câm: đọc /ˈɡʊəmeɪ/, tuyệt đối không đọc âm /t/ ở cuối.",
+          "examples": [
+            {
+              "en": "They opened a gourmet restaurant.",
+              "vi": "Họ mở một nhà hàng cao cấp."
+            },
+            {
+              "en": "Several street-food stalls in Hanoi have been elevated into gourmet destinations praised by international critics.",
+              "vi": "Một số quán ăn đường phố ở Hà Nội đã được nâng tầm thành điểm đến ẩm thực cao cấp được giới phê bình quốc tế khen ngợi."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "gourmet cuisine",
+              "vi": "ẩm thực thượng hạng"
+            },
+            {
+              "phrase": "a gourmet chef",
+              "vi": "đầu bếp ẩm thực cao cấp"
+            }
+          ],
+          "synonyms": [
+            "fine-dining",
+            "haute cuisine",
+            "epicurean"
+          ],
+          "antonyms": [
+            "fast-food",
+            "everyday"
+          ],
+          "family": [
+            "gourmand (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "a healthy appetite",
+          "meaning": "ăn khoẻ, ăn ngon miệng",
+          "example": "Children who play sport have a healthy appetite.",
+          "example_vi": "Trẻ chơi thể thao ăn rất khoẻ.",
+          "img": "🍗",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B2",
+          "register": "neutral",
+          "usage": "Diễn đạt tích cực về sức ăn tốt và ngon miệng (have/work up a healthy appetite), thường sau khi vận động thể chất hoặc ngoài trời.",
+          "ieltsUse": "Speaking Part 1/2 (sức khỏe, thói quen ăn uống sau khi tập thể thao) — lịch sự và tự nhiên hơn nhiều so với 'eat a lot'.",
+          "examples": [
+            {
+              "en": "Children who play sport have a healthy appetite.",
+              "vi": "Trẻ chơi thể thao ăn rất khoẻ."
+            },
+            {
+              "en": "A brisk morning hike in the fresh mountain air always helps me work up a healthy appetite for lunch.",
+              "vi": "Một buổi leo núi buổi sáng trong không khí vùng cao trong lành luôn giúp tôi ăn trưa thật ngon miệng."
+            }
+          ],
+          "synonyms": [
+            "a hearty appetite",
+            "a good appetite"
+          ],
+          "antonyms": [
+            "a poor appetite",
+            "loss of appetite"
+          ]
+        },
+        {
+          "phrase": "whet your appetite",
+          "meaning": "kích thích vị giác",
+          "example": "The smell of grilled meat whets my appetite.",
+          "example_vi": "Mùi thịt nướng kích thích vị giác tôi.",
+          "img": "👃",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Động từ 'whet' (mài sắc, kích thích) viết có chữ 'h', KHÔNG phải 'wet' (làm ướt)! Dùng cho cả nghĩa đen (thèm ăn) và nghĩa bóng (khơi gợi hứng thú muốn tìm hiểu thêm).",
+          "ieltsUse": "Speaking Part 2 (miêu tả mùi hương món ăn hoặc ấn tượng ban đầu về một trải nghiệm) — collocation cao cấp cho Band 7.5+.",
+          "pitfall": "Lỗi chính tả cực dễ mắc: viết nhầm thành 'wet your appetite' — từ đúng phải là 'whet' (w-h-e-t).",
+          "examples": [
+            {
+              "en": "The smell of grilled meat whets my appetite.",
+              "vi": "Mùi thịt nướng kích thích vị giác tôi."
+            },
+            {
+              "en": "The tangy starter of green mango salad immediately whetted our appetite for the seafood feast that followed.",
+              "vi": "Món khai vị gỏi xoài xanh chua dịu lập tức kích thích vị giác của chúng tôi cho bữa tiệc hải sản tiếp theo."
+            }
+          ],
+          "synonyms": [
+            "stimulate one's appetite",
+            "arouse interest"
+          ]
+        },
+        {
+          "phrase": "a fussy eater",
+          "meaning": "người kén ăn",
+          "example": "My son is a fussy eater.",
+          "example_vi": "Con trai tôi kén ăn.",
+          "img": "🙅",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B2",
+          "register": "neutral",
+          "usage": "Anh–Anh chuộng 'a fussy eater', Anh–Mỹ chuộng 'a picky eater' — chỉ người (thường là trẻ em) rất kén chọn đồ ăn.",
+          "ieltsUse": "Speaking Part 1/2 (kể về thói quen ăn uống thời thơ ấu hoặc thành viên gia đình) — diễn đạt tự nhiên Band 7.0.",
+          "examples": [
+            {
+              "en": "My son is a fussy eater.",
+              "vi": "Con trai tôi kén ăn."
+            },
+            {
+              "en": "I used to be a fussy eater as a child, refusing almost every green vegetable until I started cooking for myself.",
+              "vi": "Hồi nhỏ tôi từng là đứa rất kén ăn, từ chối hầu hết mọi loại rau xanh cho đến khi tôi bắt đầu tự nấu ăn."
+            }
+          ],
+          "synonyms": [
+            "a picky eater",
+            "a choosy eater"
+          ],
+          "antonyms": [
+            "an adventurous eater"
+          ]
+        },
+        {
+          "phrase": "eat in moderation",
+          "meaning": "ăn điều độ",
+          "example": "You can eat sweets in moderation.",
+          "example_vi": "Bạn có thể ăn đồ ngọt điều độ.",
+          "img": "⚖️",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Cụm trạng ngữ 'in moderation' (có chừng mực, không thái quá) dùng chuẩn với 'eat/drink/consume sth in moderation'.",
+          "ieltsUse": "Writing Task 2 (lập luận cân bằng về dinh dưỡng: thay vì cấm tuyệt đối, hãy tiêu thụ điều độ) & Speaking Part 3.",
+          "examples": [
+            {
+              "en": "You can eat sweets in moderation.",
+              "vi": "Bạn có thể ăn đồ ngọt điều độ."
+            },
+            {
+              "en": "Dietitians generally agree that almost any traditional dish can be enjoyed safely if people eat in moderation.",
+              "vi": "Các chuyên gia dinh dưỡng nhìn chung đồng ý rằng hầu như món ăn truyền thống nào cũng có thể thưởng thức an toàn nếu ăn điều độ."
+            }
+          ],
+          "synonyms": [
+            "consume sensibly",
+            "practise portion control"
+          ],
+          "antonyms": [
+            "overindulge",
+            "binge-eat"
+          ]
+        },
+        {
+          "phrase": "locally grown produce",
+          "meaning": "nông sản địa phương",
+          "example": "Restaurants should use locally grown produce.",
+          "example_vi": "Nhà hàng nên dùng nông sản địa phương.",
+          "img": "🧑‍🌾",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Danh từ không đếm được 'produce' phát âm /ˈprɒdjuːs/ (nhấn âm đầu) chỉ nông sản tươi (rau củ quả), KHÔNG phải động từ /prəˈdjuːs/ (sản xuất).",
+          "ieltsUse": "Writing Task 2 về giảm khí thải vận chuyển thực phẩm (food miles) và hỗ trợ nông dân địa phương.",
+          "pitfall": "Không thêm 's' vào 'produce' khi dùng nghĩa nông sản và chú ý nhấn trọng âm âm tiết đầu /ˈprɒdjuːs/.",
+          "examples": [
+            {
+              "en": "Restaurants should use locally grown produce.",
+              "vi": "Nhà hàng nên dùng nông sản địa phương."
+            },
+            {
+              "en": "Buying locally grown produce not only supports nearby farmers but also cuts emissions from long-distance refrigerated transport.",
+              "vi": "Mua nông sản trồng tại địa phương không chỉ hỗ trợ nông dân lân cận mà còn giảm khí thải từ việc vận chuyển lạnh đường dài."
+            }
+          ],
+          "synonyms": [
+            "regional farm produce",
+            "local harvest"
+          ],
+          "antonyms": [
+            "imported food"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Food & Cooking · C1",
+      "topic": "food",
+      "level": "C1",
+      "vocab": [
+        {
+          "word": "food security",
+          "ipa": "/ˈfuːd sɪˌkjʊərəti/",
+          "pos": "n",
+          "meaning": "an ninh lương thực",
+          "example": "Climate change threatens food security.",
+          "example_vi": "Biến đổi khí hậu đe doạ an ninh lương thực.",
+          "img": "🌽",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ kinh tế – xã hội chỉ khả năng người dân luôn tiếp cận đủ thực phẩm an toàn và giàu dinh dưỡng. Đi với 'ensure/strengthen/threaten/undermine food security'.",
+          "ieltsUse": "Writing Task 2 Band 8.0+ cho các đề về biến đổi khí hậu, tăng dân số, công nghệ nông nghiệp và nhập khẩu lương thực.",
+          "examples": [
+            {
+              "en": "Climate change threatens food security.",
+              "vi": "Biến đổi khí hậu đe doạ an ninh lương thực."
+            },
+            {
+              "en": "Investing in drought-resistant crops is vital to safeguarding long-term food security in vulnerable regions.",
+              "vi": "Đầu tư vào các giống cây chịu hạn là yếu tố sống còn để bảo vệ an ninh lương thực lâu dài tại các khu vực dễ bị tổn thương."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "global food security",
+              "vi": "an ninh lương thực toàn cầu"
+            },
+            {
+              "phrase": "undermine food security",
+              "vi": "làm suy yếu an ninh lương thực"
+            }
+          ],
+          "synonyms": [
+            "reliable food supply",
+            "nutritional security"
+          ],
+          "antonyms": [
+            "food insecurity",
+            "famine"
+          ],
+          "family": [
+            "secure (adj, v)"
+          ]
+        },
+        {
+          "word": "genetically modified",
+          "ipa": "/dʒəˌnetɪkli ˈmɒdɪfaɪd/",
+          "pos": "adj",
+          "meaning": "biến đổi gen",
+          "example": "Genetically modified crops are controversial.",
+          "example_vi": "Cây trồng biến đổi gen gây tranh cãi.",
+          "img": "🧬",
+          "posVi": "Cụm tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thường viết tắt là GM (GM crops, GM foods, genetically modified organisms / GMOs). Dùng để thảo luận công nghệ chỉnh sửa gen trong nông nghiệp hiện đại.",
+          "ieltsUse": "Reading học thuật & Writing Task 2 về khoa học thực phẩm (lợi ích tăng năng suất vs lo ngại đa dạng sinh học).",
+          "examples": [
+            {
+              "en": "Genetically modified crops are controversial.",
+              "vi": "Cây trồng biến đổi gen gây tranh cãi."
+            },
+            {
+              "en": "Supporters argue that genetically modified grains can boost yields and reduce farmers' dependence on chemical pesticides.",
+              "vi": "Những người ủng hộ cho rằng ngũ cốc biến đổi gen có thể tăng năng suất và giảm sự phụ thuộc của nông dân vào thuốc trừ sâu hóa học."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "genetically modified crops",
+              "vi": "cây trồng biến đổi gen"
+            },
+            {
+              "phrase": "genetically modified organisms",
+              "vi": "sinh vật biến đổi gen"
+            }
+          ],
+          "synonyms": [
+            "bioengineered",
+            "gene-edited",
+            "GM"
+          ],
+          "antonyms": [
+            "organic",
+            "heirloom",
+            "non-GM"
+          ],
+          "family": [
+            "genetic modification (n)",
+            "genetics (n)"
+          ]
+        },
+        {
+          "word": "gastronomy",
+          "ipa": "/ɡæˈstrɒnəmi/",
+          "pos": "n",
+          "meaning": "nghệ thuật ẩm thực",
+          "example": "French gastronomy is world-famous.",
+          "example_vi": "Nghệ thuật ẩm thực Pháp nổi tiếng thế giới.",
+          "img": "🍷",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Mang nghĩa rộng và sâu hơn 'cooking' hay 'cuisine' — là nghệ thuật và khoa học về ẩm thực, kết nối giữa nguyên liệu, kỹ thuật chế biến và văn hóa thưởng thức.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về du lịch ẩm thực (gastronomic tourism) và bản sắc văn hóa dân tộc — nâng Lexical Resource lên C1.",
+          "examples": [
+            {
+              "en": "French gastronomy is world-famous.",
+              "vi": "Nghệ thuật ẩm thực Pháp nổi tiếng thế giới."
+            },
+            {
+              "en": "Culinary festivals play a pivotal role in showcasing regional gastronomy to overseas visitors.",
+              "vi": "Các lễ hội ẩm thực đóng vai trò then chốt trong việc giới thiệu nghệ thuật ẩm thực vùng miền tới du khách nước ngoài."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "molecular gastronomy",
+              "vi": "ẩm thực phân tử"
+            },
+            {
+              "phrase": "regional gastronomy",
+              "vi": "nghệ thuật ẩm thực vùng miền"
+            }
+          ],
+          "synonyms": [
+            "culinary art",
+            "fine cuisine"
+          ],
+          "family": [
+            "gastronomic (adj)",
+            "gastronome (n)"
+          ]
+        },
+        {
+          "word": "palatable",
+          "ipa": "/ˈpælətəbl/",
+          "pos": "adj",
+          "meaning": "ngon miệng, dễ chấp nhận",
+          "example": "Healthy food can be made more palatable.",
+          "example_vi": "Đồ ăn lành mạnh có thể được làm ngon miệng hơn.",
+          "img": "👅",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Có hai tầng nghĩa hay: (1) dễ ăn, hợp khẩu vị (make bitter medicine or plain vegetables more palatable); (2) nghĩa bóng là dễ chấp nhận về mặt tâm lý/chính trị (a palatable compromise).",
+          "ieltsUse": "Writing Task 2 & Reading Band 8.0 — rất đắt giá khi bàn cách cải thiện bữa ăn học đường hoặc đề xuất chính sách dễ được công chúng đón nhận.",
+          "examples": [
+            {
+              "en": "Healthy food can be made more palatable.",
+              "vi": "Đồ ăn lành mạnh có thể được làm ngon miệng hơn."
+            },
+            {
+              "en": "Roasting vegetables with olive oil and garlic makes nutritious dishes far more palatable to reluctant children.",
+              "vi": "Nướng rau củ với dầu ô-liu và tỏi khiến các món bổ dưỡng trở nên dễ ăn hơn hẳn đối với trẻ nhỏ kén rau."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "make sth more palatable",
+              "vi": "làm thứ gì dễ ăn / dễ chấp nhận hơn"
+            },
+            {
+              "phrase": "barely palatable",
+              "vi": "hầu như khó nuốt nổi"
+            }
+          ],
+          "synonyms": [
+            "appetising",
+            "edible",
+            "agreeable"
+          ],
+          "antonyms": [
+            "unpalatable",
+            "distasteful"
+          ],
+          "family": [
+            "palatability (n)",
+            "palate (n)"
+          ]
+        },
+        {
+          "word": "provenance",
+          "ipa": "/ˈprɒvənəns/",
+          "pos": "n",
+          "meaning": "nguồn gốc xuất xứ",
+          "example": "Diners care about the provenance of their food.",
+          "example_vi": "Thực khách quan tâm nguồn gốc món ăn.",
+          "img": "🏷️",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Từ học thuật chỉ nguồn gốc xuất xứ rõ ràng và lịch sử truy xuất của thực phẩm, rượu vang hoặc tác phẩm nghệ thuật (the provenance of ingredients / trace the provenance of).",
+          "ieltsUse": "Writing Task 2 & Reading về chuỗi cung ứng thực phẩm minh bạch, tiêu dùng có đạo đức (ethical consumption) — từ vựng C1 rất ấn tượng.",
+          "examples": [
+            {
+              "en": "Diners care about the provenance of their food.",
+              "vi": "Thực khách quan tâm nguồn gốc món ăn."
+            },
+            {
+              "en": "Ethical shoppers are willing to pay a premium when supermarkets guarantee the provenance of meat and seafood.",
+              "vi": "Người tiêu dùng có ý thức đạo đức sẵn sàng trả giá cao hơn khi siêu thị đảm bảo nguồn gốc xuất xứ của thịt và hải sản."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "trace the provenance of",
+              "vi": "truy xuất nguồn gốc của"
+            },
+            {
+              "phrase": "ethical provenance",
+              "vi": "nguồn gốc minh bạch và có đạo đức"
+            }
+          ],
+          "synonyms": [
+            "origin",
+            "source",
+            "pedigree"
+          ],
+          "family": [
+            "proven (adj)"
+          ]
+        },
+        {
+          "word": "indulgent",
+          "ipa": "/ɪnˈdʌldʒənt/",
+          "pos": "adj",
+          "meaning": "(món) xa xỉ, nuông chiều bản thân",
+          "example": "Chocolate cake is my indulgent treat.",
+          "example_vi": "Bánh sô-cô-la là món tôi tự thưởng.",
+          "img": "🍫",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Dùng cho món ăn béo ngậy, ngọt ngào mang tính tự thưởng (an indulgent dessert/treat), hoặc chỉ người hay chiều chuộng (indulgent parents).",
+          "ieltsUse": "Speaking Part 2 (mô tả món tráng miệng/đồ ăn yêu thích) & Writing về thói quen tiêu dùng và sức khỏe.",
+          "examples": [
+            {
+              "en": "Chocolate cake is my indulgent treat.",
+              "vi": "Bánh sô-cô-la là món tôi tự thưởng."
+            },
+            {
+              "en": "Nutritionists note that enjoying an occasional indulgent dessert is harmless as long as daily eating habits stay balanced.",
+              "vi": "Các chuyên gia dinh dưỡng nhận định rằng thỉnh thoảng thưởng thức một món tráng miệng béo ngọt là vô hại miễn là thói quen ăn hằng ngày vẫn cân bằng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "an indulgent treat",
+              "vi": "món ăn xa xỉ để tự thưởng"
+            },
+            {
+              "phrase": "self-indulgent",
+              "vi": "nuông chiều bản thân quá mức"
+            }
+          ],
+          "synonyms": [
+            "decadent",
+            "luxurious",
+            "rich"
+          ],
+          "antonyms": [
+            "austere",
+            "restrained",
+            "frugal"
+          ],
+          "family": [
+            "indulge (v)",
+            "indulgence (n)",
+            "indulgently (adv)"
+          ]
+        },
+        {
+          "word": "malnourished",
+          "ipa": "/ˌmælˈnʌrɪʃt/",
+          "pos": "adj",
+          "meaning": "suy dinh dưỡng",
+          "example": "Millions of children are malnourished.",
+          "example_vi": "Hàng triệu trẻ em bị suy dinh dưỡng.",
+          "img": "🥣",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ tình trạng thiếu hụt dinh dưỡng nghiêm trọng (có thể do thiếu ăn hoặc ăn chế độ nghèo dưỡng chất). Thường đi với trạng từ 'severely/chronically malnourished'.",
+          "ieltsUse": "Writing Task 2 về bất bình đẳng toàn cầu, viện trợ nhân đạo và sức khỏe trẻ em — chính xác hơn hẳn 'hungry'.",
+          "pitfall": "Lưu ý 'malnourished' không chỉ có nghĩa là 'bị đói' mà còn bao gồm việc ăn đủ calo nhưng thiếu vi chất dinh dưỡng thiết yếu.",
+          "examples": [
+            {
+              "en": "Millions of children are malnourished.",
+              "vi": "Hàng triệu trẻ em bị suy dinh dưỡng."
+            },
+            {
+              "en": "International relief programmes prioritise delivering fortified grains to severely malnourished infants in conflict zones.",
+              "vi": "Các chương trình cứu trợ quốc tế ưu tiên cung cấp ngũ cốc bổ sung vi chất cho trẻ sơ sinh suy dinh dưỡng nặng ở vùng xung đột."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "severely malnourished",
+              "vi": "suy dinh dưỡng nghiêm trọng"
+            },
+            {
+              "phrase": "malnourished populations",
+              "vi": "nhóm dân cư bị suy dinh dưỡng"
+            }
+          ],
+          "synonyms": [
+            "undernourished",
+            "starving",
+            "nutrient-deficient"
+          ],
+          "antonyms": [
+            "well-nourished",
+            "healthy"
+          ],
+          "family": [
+            "malnutrition (n)",
+            "nourish (v)"
+          ]
+        },
+        {
+          "word": "culinary",
+          "ipa": "/ˈkʌlɪnəri/",
+          "pos": "adj",
+          "meaning": "(thuộc) nấu nướng",
+          "example": "She has great culinary skills.",
+          "example_vi": "Cô ấy nấu ăn rất giỏi.",
+          "img": "🔪",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Tính từ luôn đứng trước danh từ (attributive adjective), không dùng sau 'be'. Hay ghép với: culinary skills, culinary traditions, culinary tourism, culinary delight.",
+          "ieltsUse": "Speaking Part 2/3 & Writing Task 2 chủ đề Food & Culture — nâng cấp trực tiếp từ 'cooking skills' lên 'culinary skills'.",
+          "pitfall": "Không viết 'This dish is very culinary'; 'culinary' chỉ đứng trước danh từ để bổ nghĩa (ví dụ: a culinary masterpiece).",
+          "examples": [
+            {
+              "en": "She has great culinary skills.",
+              "vi": "Cô ấy nấu ăn rất giỏi."
+            },
+            {
+              "en": "Teaching basic culinary skills at secondary school equips teenagers to eat healthily once they leave home.",
+              "vi": "Dạy kỹ năng nấu nướng cơ bản ở bậc trung học giúp thanh thiếu niên biết cách ăn uống lành mạnh khi sống tự lập."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "culinary skills",
+              "vi": "kỹ năng nấu nướng"
+            },
+            {
+              "phrase": "culinary tourism",
+              "vi": "du lịch ẩm thực"
+            }
+          ],
+          "synonyms": [
+            "gastronomic",
+            "cooking-related"
+          ],
+          "family": [
+            "cuisine (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "a culinary heritage",
+          "meaning": "di sản ẩm thực",
+          "example": "Pho is part of Vietnam's culinary heritage.",
+          "example_vi": "Phở là một phần di sản ẩm thực Việt.",
+          "img": "🏮",
+          "posVi": "Cụm danh từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Dùng để tôn vinh kho tàng ẩm thực truyền thống mang tính bản sắc của một quốc gia/vùng miền. Hay đi với động từ 'preserve/celebrate/safeguard/pass down'.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về bảo tồn văn hóa truyền thống trước làn sóng đồ ăn nhanh toàn cầu — cụm từ C1 rất sáng giá.",
+          "examples": [
+            {
+              "en": "Pho is part of Vietnam's culinary heritage.",
+              "vi": "Phở là một phần di sản ẩm thực Việt."
+            },
+            {
+              "en": "Documenting regional recipes from elderly villagers helps safeguard a nation's rich culinary heritage for future generations.",
+              "vi": "Ghi chép lại các công thức vùng miền từ những người cao tuổi ở làng quê giúp bảo vệ di sản ẩm thực phong phú của quốc gia cho thế hệ mai sau."
+            }
+          ],
+          "synonyms": [
+            "gastronomic tradition",
+            "food culture"
+          ]
+        },
+        {
+          "phrase": "impose a sugar tax",
+          "meaning": "đánh thuế đường",
+          "example": "Some countries impose a sugar tax on soft drinks.",
+          "example_vi": "Một số nước đánh thuế đường với nước ngọt.",
+          "img": "🥤",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Đi với giới từ 'on' để nêu mặt hàng chịu thuế: impose a sugar tax on fizzy drinks / sugary beverages.",
+          "ieltsUse": "Writing Task 2 (đề thi rất hay gặp: Chính phủ có nên đánh thuế đồ ăn/thức uống nhiều đường để chống béo phì?) — collocation chuẩn Band 8.0.",
+          "examples": [
+            {
+              "en": "Some countries impose a sugar tax on soft drinks.",
+              "vi": "Một số nước đánh thuế đường với nước ngọt."
+            },
+            {
+              "en": "Several public health bodies urge governments to impose a sugar tax on sweetened beverages and reinvest the funds in youth sports.",
+              "vi": "Nhiều tổ chức y tế công cộng kêu gọi chính phủ đánh thuế đường lên đồ uống có đường và tái đầu tư nguồn thu vào thể thao thanh thiếu niên."
+            }
+          ],
+          "synonyms": [
+            "levy a tax on sugary drinks",
+            "introduce a sugar levy"
+          ]
+        },
+        {
+          "phrase": "from farm to table",
+          "meaning": "từ nông trại đến bàn ăn",
+          "example": "The restaurant follows a farm-to-table approach.",
+          "example_vi": "Nhà hàng theo mô hình từ nông trại đến bàn ăn.",
+          "img": "🚜",
+          "posVi": "Cụm từ cố định",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Dùng làm trạng ngữ (track food from farm to table) hoặc tính từ ghép có gạch nối trước danh từ (a farm-to-table restaurant/movement).",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về xu hướng ẩm thực bền vững, truy xuất nguồn gốc và rút ngắn chuỗi cung ứng.",
+          "examples": [
+            {
+              "en": "The restaurant follows a farm-to-table approach.",
+              "vi": "Nhà hàng theo mô hình từ nông trại đến bàn ăn."
+            },
+            {
+              "en": "Transparent supply chains enable consumers to trace every step of their food's journey from farm to table.",
+              "vi": "Chuỗi cung ứng minh bạch cho phép người tiêu dùng theo dõi từng bước trong hành trình của thực phẩm từ nông trại đến bàn ăn."
+            }
+          ],
+          "synonyms": [
+            "from field to fork",
+            "paddock to plate"
+          ]
+        },
+        {
+          "phrase": "curb food waste",
+          "meaning": "hạn chế lãng phí thực phẩm",
+          "example": "Apps help curb food waste.",
+          "example_vi": "Ứng dụng giúp hạn chế lãng phí thực phẩm.",
+          "img": "🧊",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Động từ 'curb' mang nghĩa kiềm chế, ngăn chặn sự gia tăng của vấn đề tiêu cực — sắc nét và học thuật hơn nhiều so với 'reduce' hay 'stop'.",
+          "ieltsUse": "Writing Task 2 về bảo vệ môi trường và quản lý chuỗi cung ứng thực phẩm — nâng cấp trực tiếp từ 'reduce food waste' lên Band 7.5–8.0.",
+          "examples": [
+            {
+              "en": "Apps help curb food waste.",
+              "vi": "Ứng dụng giúp hạn chế lãng phí thực phẩm."
+            },
+            {
+              "en": "Supermarkets can curb food waste by discounting slightly blemished fruit instead of discarding it.",
+              "vi": "Các siêu thị có thể hạn chế lãng phí thực phẩm bằng cách giảm giá trái cây hơi xấu mã thay vì vứt bỏ chúng."
+            }
+          ],
+          "synonyms": [
+            "cut down on food waste",
+            "minimise food loss"
+          ]
+        },
+        {
+          "phrase": "dietary requirements",
+          "meaning": "yêu cầu ăn uống đặc biệt",
+          "example": "Please tell us about any dietary requirements.",
+          "example_vi": "Vui lòng báo các yêu cầu ăn uống đặc biệt.",
+          "img": "📋",
+          "posVi": "Cụm danh từ cố định",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Luôn dùng ở số nhiều khi chỉ các nhu cầu/kiêng cữ ăn uống đặc biệt (ăn chay, dị ứng hạt, không gluten, ăn Halal). Động từ chuẩn: cater for / accommodate / meet dietary requirements.",
+          "ieltsUse": "Listening Section 1/2 (đặt tiệc, hội nghị, suất ăn máy bay) & Writing về dịch vụ ăn uống hiện đại.",
+          "examples": [
+            {
+              "en": "Please tell us about any dietary requirements.",
+              "vi": "Vui lòng báo các yêu cầu ăn uống đặc biệt."
+            },
+            {
+              "en": "Modern airlines and conference venues are expected to cater for diverse dietary requirements, including vegan and gluten-free options.",
+              "vi": "Các hãng hàng không và trung tâm hội nghị hiện đại được kỳ vọng đáp ứng đa dạng yêu cầu ăn uống đặc biệt, bao gồm món thuần chay và không gluten."
+            }
+          ],
+          "synonyms": [
+            "dietary needs",
+            "dietary restrictions"
+          ]
+        }
+      ]
+    }
+  ]
+}

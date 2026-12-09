@@ -1,0 +1,2048 @@
+{
+  "topic": "transport",
+  "vi": "Giao thông và di chuyển",
+  "en": "Transport & Mobility",
+  "emoji": "🚄",
+  "lessons": [
+    {
+      "lesson": "Transport & Mobility · A2",
+      "topic": "transport",
+      "level": "A2",
+      "vocab": [
+        {
+          "word": "bus",
+          "ipa": "/bʌs/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "xe buýt",
+          "usage": "Dùng 'by bus' khi nói chung về phương tiện (không có mạo từ), nhưng dùng 'on the bus' hoặc 'take/catch a bus' khi nói một chuyến cụ thể.",
+          "ieltsUse": "Speaking Part 1 (Transport, Daily routine) khi mô tả cách bạn đi học hoặc đi làm hằng ngày.",
+          "pitfall": "Không viết 'go by a bus' hoặc 'go with bus' — đúng là 'go by bus' hoặc 'take a bus'.",
+          "example": "I go to school by bus every morning.",
+          "example_vi": "Tôi đi học bằng xe buýt mỗi sáng.",
+          "examples": [
+            {
+              "en": "I go to school by bus every morning.",
+              "vi": "Tôi đi học bằng xe buýt mỗi sáng."
+            },
+            {
+              "en": "Expanding electric bus routes is an affordable way for cities to encourage residents to leave their cars at home.",
+              "vi": "Mở rộng các tuyến xe buýt điện là cách tiết kiệm giúp thành phố khuyến khích cư dân để ô tô ở nhà."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a bus stop",
+              "vi": "trạm dừng xe buýt"
+            },
+            {
+              "phrase": "a bus route",
+              "vi": "tuyến xe buýt"
+            }
+          ],
+          "synonyms": [
+            "coach",
+            "shuttle"
+          ],
+          "family": [
+            "bus driver (n)",
+            "minibus (n)"
+          ],
+          "img": "🚌"
+        },
+        {
+          "word": "train",
+          "ipa": "/treɪn/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "tàu hỏa",
+          "usage": "Kết hợp chuẩn với các động từ 'catch/take/board/miss a train' và giới từ 'by train' (đi bằng tàu hỏa) hoặc 'on the train' (đang ở trên tàu).",
+          "ieltsUse": "Speaking Part 1–2 (Travel, Commuting) & Writing Task 2 khi so sánh vận tải đường sắt với hàng không.",
+          "pitfall": "Tránh nói 'ride a train' trong văn phong Anh-Anh trang trọng — 'take a train' hoặc 'travel by train' tự nhiên hơn nhiều.",
+          "example": "The train to Hanoi leaves at seven.",
+          "example_vi": "Chuyến tàu đi Hà Nội khởi hành lúc bảy giờ.",
+          "examples": [
+            {
+              "en": "The train to Hanoi leaves at seven.",
+              "vi": "Chuyến tàu đi Hà Nội khởi hành lúc bảy giờ."
+            },
+            {
+              "en": "Travelling by train between major cities produces far fewer carbon emissions than taking short-haul flights.",
+              "vi": "Di chuyển bằng tàu hỏa giữa các thành phố lớn thải ra ít khí cacbon hơn nhiều so với các chuyến bay chặng ngắn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a direct train",
+              "vi": "chuyến tàu đi thẳng không đổi tuyến"
+            },
+            {
+              "phrase": "catch a train",
+              "vi": "bắt chuyến tàu"
+            }
+          ],
+          "synonyms": [
+            "rail service",
+            "locomotive"
+          ],
+          "family": [
+            "trainee (n)",
+            "railway (n)"
+          ],
+          "img": "🚆"
+        },
+        {
+          "word": "bicycle",
+          "ipa": "/ˈbaɪsɪkl/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "xe đạp",
+          "usage": "Dạng đầy đủ và hơi trang trọng hơn 'bike'; đi với động từ 'ride a bicycle' hoặc giới từ 'by bicycle' (không dùng 'drive a bicycle').",
+          "ieltsUse": "Speaking Part 1 & Writing Task 2 về khuyến khích phương tiện xanh và cải thiện sức khỏe cộng đồng.",
+          "pitfall": "Không bao giờ dùng 'drive a bicycle' — với xe hai bánh phải dùng 'ride a bicycle/bike'.",
+          "example": "She rides her bicycle to the park.",
+          "example_vi": "Cô ấy đạp xe đến công viên.",
+          "examples": [
+            {
+              "en": "She rides her bicycle to the park.",
+              "vi": "Cô ấy đạp xe đến công viên."
+            },
+            {
+              "en": "Public bicycle-sharing schemes have made short urban journeys both healthier and more economical.",
+              "vi": "Các chương trình chia sẻ xe đạp công cộng đã giúp những chặng di chuyển ngắn trong đô thị vừa tốt cho sức khỏe vừa tiết kiệm hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a bicycle lane",
+              "vi": "làn đường xe đạp"
+            },
+            {
+              "phrase": "hire a bicycle",
+              "vi": "thuê xe đạp"
+            }
+          ],
+          "synonyms": [
+            "bike",
+            "cycle"
+          ],
+          "family": [
+            "cycle (v)",
+            "cyclist (n)",
+            "cycling (n)"
+          ],
+          "img": "🚲"
+        },
+        {
+          "word": "driver",
+          "ipa": "/ˈdraɪvə/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "tài xế, người lái xe",
+          "usage": "Chỉ người điều khiển ô tô, xe buýt, xe tải hoặc tàu hỏa; thường ghép trước bằng loại xe như 'bus driver', 'taxi driver', 'lorry driver'.",
+          "ieltsUse": "Speaking Part 1–3 & Writing Task 2 về an toàn giao thông và trách nhiệm của người lái xe.",
+          "example": "The taxi driver knows every street here.",
+          "example_vi": "Bác tài taxi biết mọi con đường ở đây.",
+          "examples": [
+            {
+              "en": "The taxi driver knows every street here.",
+              "vi": "Bác tài taxi biết mọi con đường ở đây."
+            },
+            {
+              "en": "Stricter penalties should be imposed on reckless drivers who exceed speed limits in residential neighbourhoods.",
+              "vi": "Cần áp dụng hình phạt nghiêm khắc hơn đối với những tài xế lái xe ẩu vượt quá tốc độ tại khu dân cư."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a reckless driver",
+              "vi": "người lái xe ẩu"
+            },
+            {
+              "phrase": "a learner driver",
+              "vi": "người đang tập lái xe"
+            }
+          ],
+          "synonyms": [
+            "motorist",
+            "chauffeur"
+          ],
+          "antonyms": [
+            "passenger",
+            "pedestrian"
+          ],
+          "family": [
+            "drive (v)",
+            "driving (n)"
+          ],
+          "img": "🧑‍✈️"
+        },
+        {
+          "word": "station",
+          "ipa": "/ˈsteɪʃn/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "nhà ga, trạm xe",
+          "usage": "Dùng cho nhà ga tàu hỏa ('train/railway station'), ga tàu điện ngầm ('underground/metro station') hoặc bến xe lớn ('bus/coach station').",
+          "ieltsUse": "Listening Section 1–2 (chỉ đường, mua vé) và Speaking Part 1 khi miêu tả hạ tầng giao thông gần nhà.",
+          "example": "Wait for me outside the train station.",
+          "example_vi": "Hãy đợi tôi bên ngoài ga tàu hỏa.",
+          "examples": [
+            {
+              "en": "Wait for me outside the train station.",
+              "vi": "Hãy đợi tôi bên ngoài ga tàu hỏa."
+            },
+            {
+              "en": "Modernising central railway stations improves passenger flow and boosts commercial activity in surrounding districts.",
+              "vi": "Hiện đại hóa các nhà ga đường sắt trung tâm giúp cải thiện luồng hành khách và thúc đẩy hoạt động thương mại ở các quận lân cận."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a railway station",
+              "vi": "nhà ga đường sắt"
+            },
+            {
+              "phrase": "a petrol station",
+              "vi": "trạm xăng"
+            }
+          ],
+          "synonyms": [
+            "terminal",
+            "depot",
+            "stop"
+          ],
+          "family": [
+            "stationary (adj)"
+          ],
+          "img": "🚉"
+        },
+        {
+          "word": "road",
+          "ipa": "/rəʊd/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "con đường",
+          "usage": "Dùng rộng hơn 'street' (đường phố có nhà hai bên), bao gồm cả đường liên tỉnh và đường cao tốc; thường đi với 'on the road', 'main road', 'road safety'.",
+          "ieltsUse": "Writing Task 2 về ngân sách xây đường mới so với đầu tư giao thông công cộng, và các bài về an toàn đường bộ.",
+          "pitfall": "Phân biệt 'on the road' (đang di chuyển trên đường) với 'in the road' (đứng chắn giữa lòng đường, gây cản trở xe cộ).",
+          "example": "This road is very busy in the evening.",
+          "example_vi": "Con đường này rất đông xe vào buổi tối.",
+          "examples": [
+            {
+              "en": "This road is very busy in the evening.",
+              "vi": "Con đường này rất đông xe vào buổi tối."
+            },
+            {
+              "en": "Simply widening existing roads rarely solves urban congestion because extra lanes tend to attract even more vehicles.",
+              "vi": "Chỉ mở rộng những con đường hiện có hiếm khi giải quyết được ùn tắc đô thị vì thêm làn đường thường kéo theo nhiều xe hơn nữa."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "road safety",
+              "vi": "an toàn đường bộ"
+            },
+            {
+              "phrase": "a main road",
+              "vi": "tuyến đường chính"
+            }
+          ],
+          "synonyms": [
+            "highway",
+            "avenue",
+            "lane"
+          ],
+          "family": [
+            "roadway (n)",
+            "roadside (n)",
+            "crossroads (n)"
+          ],
+          "img": "🛣️"
+        },
+        {
+          "word": "passenger",
+          "ipa": "/ˈpæsɪndʒə/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "hành khách",
+          "usage": "Chỉ người đi trên phương tiện giao thông nhưng không trực tiếp lái; hay kết hợp với 'rail/air/bus passenger' và 'passenger seat'.",
+          "ieltsUse": "Listening Section 1–2 (thông báo sân bay/nhà ga) & Writing Task 1 mô tả biểu đồ số lượng hành khách theo năm.",
+          "example": "All passengers must show their tickets.",
+          "example_vi": "Tất cả hành khách phải xuất trình vé.",
+          "examples": [
+            {
+              "en": "All passengers must show their tickets.",
+              "vi": "Tất cả hành khách phải xuất trình vé."
+            },
+            {
+              "en": "Annual passenger numbers on domestic rail lines rose sharply after contactless payment gates were installed.",
+              "vi": "Lượng hành khách hằng năm trên các tuyến đường sắt nội địa tăng mạnh sau khi cổng thanh toán không chạm được lắp đặt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a rail passenger",
+              "vi": "hành khách đi tàu hỏa"
+            },
+            {
+              "phrase": "passenger capacity",
+              "vi": "sức chứa hành khách"
+            }
+          ],
+          "synonyms": [
+            "traveller",
+            "commuter",
+            "rider"
+          ],
+          "antonyms": [
+            "driver",
+            "pilot"
+          ],
+          "family": [
+            "passage (n)"
+          ],
+          "img": "🧳"
+        },
+        {
+          "word": "fare",
+          "ipa": "/feə/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "tiền vé xe/tàu",
+          "usage": "Chỉ chi phí trả cho một chuyến đi bằng phương tiện giao thông (bus/train/taxi/air fare); khác với 'fee' (học phí, lệ phí dịch vụ) và 'ticket' (tờ vé).",
+          "ieltsUse": "Speaking Part 1–3 & Writing Task 2 khi bàn về việc giảm giá vé giao thông công cộng để thu hút người dân.",
+          "pitfall": "Đừng nhầm 'fare' (tiền vé di chuyển) với 'fee' (lệ phí, học phí) hay 'price' — hãy nói 'bus fare', 'train fare' thay vì 'bus fee'.",
+          "example": "The bus fare is very cheap here.",
+          "example_vi": "Tiền vé xe buýt ở đây rất rẻ.",
+          "examples": [
+            {
+              "en": "The bus fare is very cheap here.",
+              "vi": "Tiền vé xe buýt ở đây rất rẻ."
+            },
+            {
+              "en": "Keeping public transport fares affordable is essential for low-income workers who live in outer suburbs.",
+              "vi": "Giữ giá vé giao thông công cộng ở mức phải chăng là điều thiết yếu cho người lao động thu nhập thấp sống ở vùng ngoại ô."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a bus fare",
+              "vi": "tiền vé xe buýt"
+            },
+            {
+              "phrase": "a single fare",
+              "vi": "giá vé một chiều"
+            }
+          ],
+          "synonyms": [
+            "ticket price",
+            "charge"
+          ],
+          "family": [
+            "airfare (n)",
+            "fare-dodger (n)"
+          ],
+          "img": "🎟️"
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "get on a bus",
+          "ipa": "/ɡet ɒn ə bʌs/",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "lên xe buýt",
+          "usage": "Dùng 'get on/off' cho phương tiện lớn mà bạn có thể đứng hoặc đi lại bên trong (bus, train, plane, ferry), còn xe con dùng 'get into/out of a car'.",
+          "ieltsUse": "Speaking Part 1–2 khi kể lại hành trình di chuyển hằng ngày hoặc một chuyến đi đáng nhớ.",
+          "pitfall": "Tránh nói 'get in a bus' hay 'get on a car' — tiếng Anh phân biệt rõ: 'get on a bus/train' nhưng 'get into a car/taxi'.",
+          "example": "I got on the wrong bus this morning.",
+          "example_vi": "Sáng nay tôi đã lên nhầm xe buýt.",
+          "examples": [
+            {
+              "en": "I got on the wrong bus this morning.",
+              "vi": "Sáng nay tôi đã lên nhầm xe buýt."
+            },
+            {
+              "en": "Passengers are asked to tap their smart cards immediately when they get on a bus to speed up boarding.",
+              "vi": "Hành khách được yêu cầu chạm thẻ thông minh ngay khi lên xe buýt để rút ngắn thời gian lên xe."
+            }
+          ],
+          "synonyms": [
+            "board a bus",
+            "hop on a bus"
+          ],
+          "antonyms": [
+            "get off a bus"
+          ],
+          "img": "🚏"
+        },
+        {
+          "phrase": "cross the road",
+          "ipa": "/krɒs ðə rəʊd/",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "băng qua đường",
+          "usage": "Động từ 'cross' đi trực tiếp với tân ngữ 'the road/street' mà không cần giới từ; thường kèm trạng ngữ 'safely', 'at the zebra crossing'.",
+          "ieltsUse": "Speaking Part 1–2 (City life, Traffic) & Listening chỉ đường trong khu vực đô thị.",
+          "pitfall": "Không viết 'cross over the road' hay 'across the road' làm động từ — 'cross' là động từ, còn 'across' là giới từ ('walk across the road').",
+          "example": "Look both ways before you cross the road.",
+          "example_vi": "Hãy nhìn cả hai bên trước khi băng qua đường.",
+          "examples": [
+            {
+              "en": "Look both ways before you cross the road.",
+              "vi": "Hãy nhìn cả hai bên trước khi băng qua đường."
+            },
+            {
+              "en": "Installing pedestrian traffic lights near primary schools helps young children cross the road safely during busy mornings.",
+              "vi": "Lắp đặt đèn tín hiệu cho người đi bộ gần trường tiểu học giúp trẻ nhỏ băng qua đường an toàn vào những buổi sáng đông đúc."
+            }
+          ],
+          "synonyms": [
+            "walk across the street",
+            "go over the road"
+          ],
+          "img": "🚶"
+        },
+        {
+          "phrase": "ride a bike",
+          "ipa": "/raɪd ə baɪk/",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "đi xe đạp",
+          "usage": "Cụm thông dụng trong giao tiếp hằng ngày; quá khứ là 'rode a bike', phân từ hai là 'ridden a bike'. Có thể thay 'a bike' bằng 'my/his bike'.",
+          "ieltsUse": "Speaking Part 1 (Hobbies, Transport) & Part 2 khi kể về thói quen rèn luyện thể thao hoặc kỷ niệm học đi xe đạp.",
+          "example": "I learned to ride a bike when I was six.",
+          "example_vi": "Tôi học đi xe đạp khi lên sáu tuổi.",
+          "examples": [
+            {
+              "en": "I learned to ride a bike when I was six.",
+              "vi": "Tôi học đi xe đạp khi lên sáu tuổi."
+            },
+            {
+              "en": "More office workers would choose to ride a bike to work if cities provided safe lanes and secure bike racks.",
+              "vi": "Nhiều nhân viên văn phòng sẽ chọn đi xe đạp đi làm hơn nếu thành phố cung cấp làn đường an toàn và bãi gửi xe đảm bảo."
+            }
+          ],
+          "synonyms": [
+            "cycle",
+            "go by bicycle"
+          ],
+          "img": "🚴"
+        },
+        {
+          "phrase": "miss the train",
+          "ipa": "/mɪs ðə treɪn/",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "lỡ chuyến tàu",
+          "usage": "Dùng 'miss + the/my + bus/train/flight' để diễn tả đến trễ nên không kịp lên chuyến; trái nghĩa trực tiếp là 'catch the train'.",
+          "ieltsUse": "Speaking Part 2 (Describe a time you were late) & Listening hội thoại tại ga tàu.",
+          "pitfall": "Không dùng 'lose the train' — 'lose' là làm mất đồ vật, còn không bắt kịp chuyến xe/tàu luôn dùng 'miss'.",
+          "example": "Hurry up, or we will miss the train.",
+          "example_vi": "Nhanh lên, nếu không chúng ta sẽ lỡ tàu đấy.",
+          "examples": [
+            {
+              "en": "Hurry up, or we will miss the train.",
+              "vi": "Nhanh lên, nếu không chúng ta sẽ lỡ tàu đấy."
+            },
+            {
+              "en": "Because the morning bus arrived ten minutes late, several commuters missed the train and had to wait for the next service.",
+              "vi": "Vì chuyến xe buýt buổi sáng đến trễ mười phút, nhiều người đi làm đã lỡ tàu và phải đợi chuyến kế tiếp."
+            }
+          ],
+          "synonyms": [
+            "fail to catch the train",
+            "be late for the train"
+          ],
+          "antonyms": [
+            "catch the train"
+          ],
+          "img": "⏱️"
+        },
+        {
+          "phrase": "fasten your seatbelt",
+          "ipa": "/ˈfɑːsn jɔː ˈsiːtbelt/",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "formal",
+          "meaning": "thắt dây an toàn",
+          "usage": "Cụm chuẩn dùng trên ô tô lẫn máy bay; lưu ý chữ 't' trong 'fasten' là âm câm (/ˈfɑːsn/). Cũng có thể nói thân mật hơn là 'put on your seatbelt'.",
+          "ieltsUse": "Listening thông báo an toàn trên chuyến bay hoặc xe khách, và Speaking Part 3 về quy định an toàn giao thông.",
+          "example": "Please fasten your seatbelt before the car moves.",
+          "example_vi": "Vui lòng thắt dây an toàn trước khi xe chạy.",
+          "examples": [
+            {
+              "en": "Please fasten your seatbelt before the car moves.",
+              "vi": "Vui lòng thắt dây an toàn trước khi xe chạy."
+            },
+            {
+              "en": "Road safety campaigns remind rear-seat passengers to fasten their seatbelts, as doing so drastically lowers injury risk.",
+              "vi": "Các chiến dịch an toàn giao thông nhắc nhở hành khách ghế sau thắt dây an toàn, vì việc này giúp giảm mạnh nguy cơ chấn thương."
+            }
+          ],
+          "synonyms": [
+            "buckle up",
+            "put on your seatbelt"
+          ],
+          "antonyms": [
+            "unfasten your seatbelt"
+          ],
+          "img": "💺"
+        }
+      ]
+    },
+    {
+      "lesson": "Transport & Mobility · B1",
+      "topic": "transport",
+      "level": "B1",
+      "vocab": [
+        {
+          "word": "commute",
+          "ipa": "/kəˈmjuːt/",
+          "pos": "v",
+          "posVi": "Nội động từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "đi làm/đi học hằng ngày (quãng đường nhất định)",
+          "usage": "Thường dùng với cấu trúc 'commute from A to B (by + phương tiện)' hoặc làm danh từ đếm được ('a 40-minute daily commute').",
+          "ieltsUse": "Từ khóa cốt lõi cho Speaking Part 1–3 (Work, City life) và Writing Task 2 về làm việc từ xa giúp giảm thời gian di chuyển.",
+          "pitfall": "Không dùng 'commute' cho chuyến đi du lịch hay đi chợ ngắn — từ này chỉ hành trình lặp đi lặp lại giữa nhà và nơi làm việc/học tập.",
+          "example": "He commutes to the city centre by train.",
+          "example_vi": "Anh ấy đi làm vào trung tâm thành phố bằng tàu hỏa mỗi ngày.",
+          "examples": [
+            {
+              "en": "He commutes to the city centre by train.",
+              "vi": "Anh ấy đi làm vào trung tâm thành phố bằng tàu hỏa mỗi ngày."
+            },
+            {
+              "en": "Remote working has freed millions of employees from having to commute for over an hour each way.",
+              "vi": "Làm việc từ xa đã giải phóng hàng triệu nhân viên khỏi cảnh phải di chuyển đi làm hơn một tiếng mỗi lượt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "commute to work",
+              "vi": "đi làm hằng ngày"
+            },
+            {
+              "phrase": "the daily commute",
+              "vi": "chặng đường đi làm mỗi ngày"
+            }
+          ],
+          "synonyms": [
+            "travel regularly",
+            "shuttle back and forth"
+          ],
+          "family": [
+            "commuter (n)",
+            "commuting (n)"
+          ],
+          "img": "🚇"
+        },
+        {
+          "word": "motorbike",
+          "ipa": "/ˈməʊtəbaɪk/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "xe máy",
+          "usage": "Từ thông dụng trong Anh-Anh (Anh-Mỹ hay dùng 'motorcycle'); kết hợp với 'ride a motorbike', 'by motorbike' và 'motorbike helmet'.",
+          "ieltsUse": "Speaking Part 1–3 khi thí sinh Việt Nam mô tả đặc trưng giao thông trong nước hoặc đề xuất lộ trình hạn chế xe máy.",
+          "pitfall": "Tránh dùng 'drive a motorbike' — luôn nói 'ride a motorbike', và phân biệt với 'scooter' (xe tay ga).",
+          "example": "Most people in my hometown travel by motorbike.",
+          "example_vi": "Hầu hết người dân ở quê tôi di chuyển bằng xe máy.",
+          "examples": [
+            {
+              "en": "Most people in my hometown travel by motorbike.",
+              "vi": "Hầu hết người dân ở quê tôi di chuyển bằng xe máy."
+            },
+            {
+              "en": "While motorbikes offer unmatched flexibility in narrow alleys, their sheer numbers contribute heavily to urban air pollution.",
+              "vi": "Mặc dù xe máy mang lại sự linh hoạt khó sánh trong các con hẻm nhỏ, số lượng quá lớn của chúng lại góp phần đáng kể vào ô nhiễm không khí đô thị."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "ride a motorbike",
+              "vi": "lái xe máy"
+            },
+            {
+              "phrase": "an electric motorbike",
+              "vi": "xe máy điện"
+            }
+          ],
+          "synonyms": [
+            "motorcycle",
+            "moped",
+            "scooter"
+          ],
+          "family": [
+            "motorbiker (n)",
+            "motorcyclist (n)"
+          ],
+          "img": "🛵"
+        },
+        {
+          "word": "subway",
+          "ipa": "/ˈsʌbweɪ/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "tàu điện ngầm (Mỹ); đường hầm đi bộ (Anh)",
+          "usage": "Trong Anh-Mỹ chỉ hệ thống tàu điện ngầm ('take the subway'); trong Anh-Anh chuẩn, tàu điện ngầm là 'the underground/metro' còn 'subway' nghĩa là hầm đi bộ sang đường.",
+          "ieltsUse": "Speaking Part 1–3 & Listening IELTS — hiểu sự khác biệt Anh-Anh và Anh-Mỹ giúp tránh chọn nhầm đáp án khi nghe bản đồ.",
+          "pitfall": "Trong bài nghe IELTS giọng Anh-Anh, 'go through the subway' thường có nghĩa là đi qua đường hầm dành cho người đi bộ, không phải lên tàu điện ngầm!",
+          "example": "Taking the subway is the fastest way across town.",
+          "example_vi": "Đi tàu điện ngầm là cách nhanh nhất để đi xuyên thành phố.",
+          "examples": [
+            {
+              "en": "Taking the subway is the fastest way across town.",
+              "vi": "Đi tàu điện ngầm là cách nhanh nhất để đi xuyên thành phố."
+            },
+            {
+              "en": "A reliable subway network enables high-density cities to move hundreds of thousands of residents without clogging surface roads.",
+              "vi": "Một mạng lưới tàu điện ngầm đáng tin cậy giúp các đô thị mật độ cao vận chuyển hàng trăm nghìn cư dân mà không làm nghẽn đường mặt đất."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a subway line",
+              "vi": "tuyến tàu điện ngầm"
+            },
+            {
+              "phrase": "a subway network",
+              "vi": "mạng lưới tàu điện ngầm"
+            }
+          ],
+          "synonyms": [
+            "metro",
+            "underground",
+            "tube"
+          ],
+          "family": [
+            "subway station (n)"
+          ],
+          "img": "🚈"
+        },
+        {
+          "word": "junction",
+          "ipa": "/ˈdʒʌŋkʃn/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "giao lộ, nút giao thông",
+          "usage": "Dùng phổ biến trong Anh-Anh cho nơi hai hay nhiều tuyến đường (hoặc đường sắt) giao nhau; thường đi với giới từ 'at the junction (of A and B)'.",
+          "ieltsUse": "Rất hay xuất hiện trong IELTS Listening Part 2 dạng Map Labelling (gắn nhãn bản đồ) và miêu tả điểm hay kẹt xe.",
+          "example": "Turn left at the next road junction.",
+          "example_vi": "Rẽ trái ở giao lộ tiếp theo.",
+          "examples": [
+            {
+              "en": "Turn left at the next road junction.",
+              "vi": "Rẽ trái ở giao lộ tiếp theo."
+            },
+            {
+              "en": "Smart traffic signals installed at major junctions can adjust green-light duration according to real-time traffic volume.",
+              "vi": "Đèn tín hiệu thông minh lắp tại các giao lộ lớn có thể điều chỉnh thời lượng đèn xanh theo lưu lượng xe thực tế."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a busy junction",
+              "vi": "một giao lộ đông đúc"
+            },
+            {
+              "phrase": "a motorway junction",
+              "vi": "nút giao đường cao tốc"
+            }
+          ],
+          "synonyms": [
+            "intersection",
+            "crossroads"
+          ],
+          "family": [
+            "adjunct (n)",
+            "conjunction (n)"
+          ],
+          "img": "🚦"
+        },
+        {
+          "word": "roundabout",
+          "ipa": "/ˈraʊndəbaʊt/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "vòng xoay, bùng binh",
+          "usage": "Từ Anh-Anh chuẩn (Anh-Mỹ là 'traffic circle'); thường đi với cấu trúc chỉ đường 'take the second exit at the roundabout'.",
+          "ieltsUse": "Cực kỳ quen thuộc trong IELTS Listening Part 2 (Map/Directions) — cần nắm vững cách nghe 'first/second/third exit at the roundabout'.",
+          "example": "Take the second exit at the roundabout.",
+          "example_vi": "Đi theo lối ra thứ hai tại vòng xoay.",
+          "examples": [
+            {
+              "en": "Take the second exit at the roundabout.",
+              "vi": "Đi theo lối ra thứ hai tại vòng xoay."
+            },
+            {
+              "en": "Replacing conventional four-way intersections with roundabouts often reduces severe collisions by forcing drivers to slow down.",
+              "vi": "Thay thế các ngã tư truyền thống bằng vòng xoay thường giảm va chạm nghiêm trọng vì buộc tài xế phải giảm tốc độ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "approach a roundabout",
+              "vi": "tiến gần tới vòng xoay"
+            },
+            {
+              "phrase": "exit a roundabout",
+              "vi": "rời khỏi vòng xoay"
+            }
+          ],
+          "synonyms": [
+            "traffic circle",
+            "rotary"
+          ],
+          "family": [
+            "roundabout (adj)"
+          ],
+          "img": "🔄"
+        },
+        {
+          "word": "cyclist",
+          "ipa": "/ˈsaɪklɪst/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "người đi xe đạp",
+          "usage": "Chỉ cả người đi xe đạp đi làm hằng ngày lẫn vận động viên đua xe đạp; hay đi cùng 'pedestrians and cyclists' trong chủ đề quy hoạch đô thị.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về việc bảo vệ nhóm tham gia giao thông dễ bị tổn thương và xây dựng thành phố thân thiện xe đạp.",
+          "example": "Drivers should leave plenty of space for cyclists.",
+          "example_vi": "Tài xế nên chừa đủ khoảng trống cho người đi xe đạp.",
+          "examples": [
+            {
+              "en": "Drivers should leave plenty of space for cyclists.",
+              "vi": "Tài xế nên chừa đủ khoảng trống cho người đi xe đạp."
+            },
+            {
+              "en": "Physically separated lanes are necessary to protect urban cyclists from heavy commercial vehicles.",
+              "vi": "Các làn đường có dải phân cách cứng là cần thiết để bảo vệ người đi xe đạp trong đô thị khỏi xe tải thương mại cỡ lớn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "urban cyclists",
+              "vi": "người đi xe đạp trong đô thị"
+            },
+            {
+              "phrase": "protect cyclists",
+              "vi": "bảo vệ người đi xe đạp"
+            }
+          ],
+          "synonyms": [
+            "biker",
+            "bike rider"
+          ],
+          "antonyms": [
+            "motorist"
+          ],
+          "family": [
+            "cycle (v, n)",
+            "cycling (n)",
+            "bicycle (n)"
+          ],
+          "img": "🚵"
+        },
+        {
+          "word": "pavement",
+          "ipa": "/ˈpeɪvmənt/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "vỉa hè (Anh-Anh)",
+          "usage": "Trong Anh-Anh chỉ vỉa hè lát gạch/bê tông cho người đi bộ dọc đường phố ('walk on the pavement'); ở Mỹ dùng 'sidewalk' còn 'pavement' lại chỉ mặt đường nhựa.",
+          "ieltsUse": "Speaking Part 2–3 & Writing Task 2 về không gian công cộng, tình trạng lấn chiếm vỉa hè và khả năng đi bộ của đô thị.",
+          "pitfall": "Chú ý dùng giới từ 'on the pavement' (đi trên vỉa hè), và không nhầm với nghĩa Anh-Mỹ (mặt đường trải nhựa).",
+          "example": "Please do not park your motorbike on the pavement.",
+          "example_vi": "Xin đừng đỗ xe máy trên vỉa hè.",
+          "examples": [
+            {
+              "en": "Please do not park your motorbike on the pavement.",
+              "vi": "Xin đừng đỗ xe máy trên vỉa hè."
+            },
+            {
+              "en": "Wide, unobstructed pavements encourage elderly residents and parents with pushchairs to walk for daily errands.",
+              "vi": "Vỉa hè rộng rãi và thông thoáng khuyến khích người cao tuổi cũng như phụ huynh đẩy xe nôi đi bộ khi làm việc vặt hằng ngày."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "walk on the pavement",
+              "vi": "đi bộ trên vỉa hè"
+            },
+            {
+              "phrase": "narrow pavements",
+              "vi": "vỉa hè chật hẹp"
+            }
+          ],
+          "synonyms": [
+            "sidewalk",
+            "footpath"
+          ],
+          "family": [
+            "pave (v)",
+            "paved (adj)"
+          ],
+          "img": "🧱"
+        },
+        {
+          "word": "timetable",
+          "ipa": "/ˈtaɪmteɪbl/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "lịch trình giờ chạy xe/tàu",
+          "usage": "Chỉ bảng giờ chạy cố định của xe buýt, tàu hỏa, phà (Anh-Mỹ thường dùng 'schedule'); đi với 'check/follow/stick to a timetable' hoặc 'run on a strict timetable'.",
+          "ieltsUse": "Listening Section 1–2 (hỏi giờ khởi hành) & Speaking Part 3 bàn về độ đúng giờ của giao thông công cộng.",
+          "example": "Let's check the bus timetable before leaving.",
+          "example_vi": "Hãy kiểm tra giờ chạy xe buýt trước khi rời đi.",
+          "examples": [
+            {
+              "en": "Let's check the bus timetable before leaving.",
+              "vi": "Hãy kiểm tra giờ chạy xe buýt trước khi rời đi."
+            },
+            {
+              "en": "When commuter trains adhere strictly to their timetable, passengers gain confidence in public transport as a daily option.",
+              "vi": "Khi các chuyến tàu đi làm tuân thủ nghiêm ngặt lịch trình giờ chạy, hành khách sẽ tin tưởng chọn giao thông công cộng cho nhu cầu hằng ngày."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a train timetable",
+              "vi": "lịch chạy tàu hỏa"
+            },
+            {
+              "phrase": "a revised timetable",
+              "vi": "lịch trình đã điều chỉnh"
+            }
+          ],
+          "synonyms": [
+            "schedule",
+            "itinerary"
+          ],
+          "family": [
+            "timetable (v)"
+          ],
+          "img": "🗓️"
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "be stuck in traffic",
+          "ipa": "/bi stʌk ɪn ˈtræfɪk/",
+          "posVi": "Cụm từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "bị kẹt xe",
+          "usage": "Dùng với động từ 'be/get stuck in traffic' hoặc 'sit stuck in traffic for + khoảng thời gian'; 'traffic' là danh từ không đếm được nên không có 'a'.",
+          "ieltsUse": "Speaking Part 1–2 (Daily commute, Frustrating experience) & Writing Task 2 về tổn thất năng suất do tắc đường.",
+          "pitfall": "Không viết 'stuck in a traffic' — muốn dùng 'a' thì phải viết 'stuck in a traffic jam'.",
+          "example": "I was stuck in traffic for almost an hour.",
+          "example_vi": "Tôi đã bị kẹt xe suốt gần một tiếng đồng hồ.",
+          "examples": [
+            {
+              "en": "I was stuck in traffic for almost an hour.",
+              "vi": "Tôi đã bị kẹt xe suốt gần một tiếng đồng hồ."
+            },
+            {
+              "en": "Hours wasted being stuck in traffic each week not only erode worker productivity but also heighten daily stress levels.",
+              "vi": "Hàng giờ đồng hồ lãng phí vì kẹt xe mỗi tuần không chỉ bào mòn năng suất lao động mà còn làm tăng mức độ căng thẳng hằng ngày."
+            }
+          ],
+          "synonyms": [
+            "be caught in a traffic jam",
+            "be held up in traffic"
+          ],
+          "img": "🚗"
+        },
+        {
+          "phrase": "change trains",
+          "ipa": "/tʃeɪndʒ treɪnz/",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "chuyển tuyến tàu",
+          "usage": "Luôn dùng dạng số nhiều 'trains' (tương tự 'change buses/planes') kèm 'at + tên ga' khi phải xuống một chuyến để lên chuyến nối tiếp.",
+          "ieltsUse": "Listening Section 1 (mua vé, hỏi tuyến tàu) và Speaking Part 2 mô tả hành trình di chuyển phức tạp.",
+          "pitfall": "Hay bị viết sai thành 'change train' (thiếu 's') — vì bạn đổi từ chuyến này sang chuyến khác nên phải dùng số nhiều 'change trains'.",
+          "example": "You need to change trains at Central Station.",
+          "example_vi": "Bạn cần chuyển tuyến tàu ở Ga Trung tâm.",
+          "examples": [
+            {
+              "en": "You need to change trains at Central Station.",
+              "vi": "Bạn cần chuyển tuyến tàu ở Ga Trung tâm."
+            },
+            {
+              "en": "Well-designed interchange hubs allow commuters to change trains in under three minutes without leaving the station.",
+              "vi": "Các trung tâm trung chuyển thiết kế tốt cho phép người đi làm chuyển tuyến tàu trong chưa đầy ba phút mà không cần ra khỏi ga."
+            }
+          ],
+          "synonyms": [
+            "transfer to another train",
+            "make a connection"
+          ],
+          "img": "🔁"
+        },
+        {
+          "phrase": "take a shortcut",
+          "ipa": "/teɪk ə ˈʃɔːtkʌt/",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "đi đường tắt",
+          "usage": "Dùng nghĩa đen trong giao thông ('take a shortcut through the park/alley') để rút ngắn quãng đường; cũng có nghĩa bóng là làm tắt bỏ qua bước cần thiết.",
+          "ieltsUse": "Speaking Part 2 (A journey / Getting lost) giúp câu chuyện sinh động và tự nhiên ở Band 6.5–7.5.",
+          "example": "We took a shortcut through the park to save time.",
+          "example_vi": "Chúng tôi đi đường tắt xuyên qua công viên để tiết kiệm thời gian.",
+          "examples": [
+            {
+              "en": "We took a shortcut through the park to save time.",
+              "vi": "Chúng tôi đi đường tắt xuyên qua công viên để tiết kiệm thời gian."
+            },
+            {
+              "en": "Navigation apps often guide drivers to take a shortcut through quiet residential lanes, creating unexpected noise for local residents.",
+              "vi": "Các ứng dụng chỉ đường thường dẫn tài xế đi đường tắt qua những con ngõ dân cư yên tĩnh, gây ra tiếng ồn ngoài ý muốn cho cư dân địa phương."
+            }
+          ],
+          "synonyms": [
+            "cut through",
+            "take a quicker route"
+          ],
+          "antonyms": [
+            "take a detour"
+          ],
+          "img": "🧭"
+        },
+        {
+          "phrase": "obey traffic rules",
+          "ipa": "/əˈbeɪ ˈtræfɪk ruːlz/",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "formal",
+          "meaning": "tuân thủ luật giao thông",
+          "usage": "Động từ 'obey' đi trực tiếp với 'traffic rules/laws/signals' (không cần 'to'); trái nghĩa là 'break/violate traffic rules'.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về nguyên nhân tai nạn giao thông và cách nâng cao ý thức người tham gia giao thông.",
+          "pitfall": "Đừng viết 'obey to traffic rules' — 'obey' là ngoại động từ, đi thẳng với danh từ không cần giới từ 'to'.",
+          "example": "Everyone must obey traffic rules to stay safe.",
+          "example_vi": "Mọi người đều phải tuân thủ luật giao thông để đảm bảo an toàn.",
+          "examples": [
+            {
+              "en": "Everyone must obey traffic rules to stay safe.",
+              "vi": "Mọi người đều phải tuân thủ luật giao thông để đảm bảo an toàn."
+            },
+            {
+              "en": "Automated speed cameras have proven effective in encouraging motorists to obey traffic rules even on quiet stretches of road.",
+              "vi": "Camera bắn tốc độ tự động đã chứng tỏ hiệu quả trong việc khuyến khích tài xế tuân thủ luật giao thông ngay cả trên những đoạn đường vắng."
+            }
+          ],
+          "synonyms": [
+            "comply with traffic regulations",
+            "follow the highway code"
+          ],
+          "antonyms": [
+            "violate traffic laws"
+          ],
+          "img": "⚖️"
+        },
+        {
+          "phrase": "pay a toll",
+          "ipa": "/peɪ ə təʊl/",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "đóng phí qua trạm (cầu, đường cao tốc)",
+          "usage": "Dùng cho khoản phí bắt buộc khi xe đi qua đường cao tốc, cầu hoặc hầm thu phí ('toll road', 'toll booth', 'electronic toll collection').",
+          "ieltsUse": "Writing Task 2 về giải pháp tài chính nhằm bảo trì hạ tầng đường bộ và hạn chế lưu lượng xe cá nhân.",
+          "example": "Drivers have to pay a toll to cross the bridge.",
+          "example_vi": "Tài xế phải đóng phí qua trạm khi đi qua cây cầu này.",
+          "examples": [
+            {
+              "en": "Drivers have to pay a toll to cross the bridge.",
+              "vi": "Tài xế phải đóng phí qua trạm khi đi qua cây cầu này."
+            },
+            {
+              "en": "Electronic payment systems allow vehicles to pay a toll automatically without stopping, preventing long queues at highway entrances.",
+              "vi": "Hệ thống thu phí không dừng cho phép xe cộ đóng phí tự động mà không cần dừng lại, ngăn ngừa tình trạng xếp hàng dài tại cửa ngõ cao tốc."
+            }
+          ],
+          "synonyms": [
+            "pay a road charge",
+            "settle a highway fee"
+          ],
+          "img": "🛣️"
+        }
+      ],
+      "listening": [
+        {
+          "title": "Buying a monthly rail pass",
+          "text": "Commuter: Good morning. I've just started a new job downtown and I'll be travelling from Zone Three every day. Could you tell me how much a monthly rail pass costs? Clerk: Certainly. The standard adult pass for Zones One to Three is one hundred and fifteen pounds a month, or eighty pounds if you have a valid student ID. Commuter: That sounds reasonable. Does it work on local buses as well, or only on the metro? Clerk: It covers both the metro and all city buses within those zones. If you buy it today, it will start on the first day of next month, and you can easily renew it online after that.",
+          "questions": [
+            {
+              "q": "How much is a standard adult monthly pass for Zones One to Three?",
+              "options": [
+                "£80",
+                "£115",
+                "£150",
+                "£105"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Which forms of transport does the pass cover?",
+              "options": [
+                "Metro trains only",
+                "Local buses only",
+                "Both the metro and city buses",
+                "Taxis and river ferries"
+              ],
+              "answer": 2
+            },
+            {
+              "q": "When will the commuter's pass become active?",
+              "options": [
+                "On the first day of next month",
+                "Immediately today",
+                "Next Monday morning",
+                "In two weeks"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Transport & Mobility · B2",
+      "topic": "transport",
+      "level": "B2",
+      "vocab": [
+        {
+          "word": "gridlock",
+          "ipa": "/ˈɡrɪdlɒk/",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "tình trạng tắc nghẽn giao thông tê liệt hoàn toàn",
+          "usage": "Mức độ nghiêm trọng hơn 'traffic jam': xe cộ khóa chặt nhau ở mọi ngã đường không thể nhúc nhích; hay đi với 'bring the city to gridlock' hoặc 'severe gridlock'.",
+          "ieltsUse": "Từ vựng Band 7.5+ rất đắt giá cho Writing Task 2 và Speaking Part 3 khi mô tả hậu quả của quá tải xe cá nhân.",
+          "pitfall": "Không dùng mạo từ 'a' hay số nhiều 'gridlocks' — đây là danh từ không đếm được ('Severe gridlock paralysed the city').",
+          "example": "Heavy rain caused total gridlock across the city centre.",
+          "example_vi": "Mưa lớn gây ra tình trạng tê liệt giao thông toàn bộ khu trung tâm.",
+          "examples": [
+            {
+              "en": "Heavy rain caused total gridlock across the city centre.",
+              "vi": "Mưa lớn gây ra tình trạng tê liệt giao thông toàn bộ khu trung tâm."
+            },
+            {
+              "en": "Without bold investment in mass transit, rapidly expanding megacities risk facing daily gridlock within a decade.",
+              "vi": "Nếu không đầu tư mạnh tay vào vận tải công cộng khối lượng lớn, các siêu đô thị mở rộng nhanh chóng có nguy cơ đối mặt với tình trạng tê liệt giao thông hằng ngày trong vòng một thập kỷ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "total gridlock",
+              "vi": "tắc nghẽn tê liệt hoàn toàn"
+            },
+            {
+              "phrase": "rush-hour gridlock",
+              "vi": "tình trạng tắc cứng giờ cao điểm"
+            }
+          ],
+          "synonyms": [
+            "standstill",
+            "traffic paralysis"
+          ],
+          "antonyms": [
+            "free-flowing traffic"
+          ],
+          "family": [
+            "gridlocked (adj)"
+          ],
+          "img": "🚨"
+        },
+        {
+          "word": "carpool",
+          "ipa": "/ˈkɑːpuːl/",
+          "pos": "v",
+          "posVi": "Nội động từ",
+          "level": "B2",
+          "register": "neutral",
+          "meaning": "đi chung xe ô tô",
+          "usage": "Chỉ việc nhiều người cùng tuyến đường luân phiên lái xe hoặc chia tiền xăng đi chung một xe (Anh-Anh cũng gọi là 'car-share'); danh từ là 'carpooling' / 'carpool lane'.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 khi đề xuất giải pháp thực tế giúp cắt giảm lượng xe cá nhân trên đường.",
+          "example": "Four colleagues carpool together to save on fuel.",
+          "example_vi": "Bốn đồng nghiệp đi chung xe để tiết kiệm tiền xăng.",
+          "examples": [
+            {
+              "en": "Four colleagues carpool together to save on fuel.",
+              "vi": "Bốn đồng nghiệp đi chung xe để tiết kiệm tiền xăng."
+            },
+            {
+              "en": "Dedicated highway lanes for vehicles with multiple occupants motivate suburban commuters to carpool regularly.",
+              "vi": "Làn cao tốc dành riêng cho xe chở nhiều người tạo động lực để người đi làm ngoại ô thường xuyên đi chung xe."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a carpool lane",
+              "vi": "làn đường dành cho xe đi chung"
+            },
+            {
+              "phrase": "encourage carpooling",
+              "vi": "khuyến khích việc đi chung xe"
+            }
+          ],
+          "synonyms": [
+            "car-share",
+            "rideshare"
+          ],
+          "family": [
+            "carpooling (n)",
+            "carpooler (n)"
+          ],
+          "img": "🚙"
+        },
+        {
+          "word": "electric vehicle",
+          "ipa": "/ɪˌlektrɪk ˈviːəkl/",
+          "pos": "n",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "B2",
+          "register": "academic",
+          "meaning": "xe điện, phương tiện chạy điện",
+          "usage": "Thường viết tắt là 'EV' sau khi đã nêu đầy đủ lần đầu trong bài luận; kết hợp chặt với 'charging infrastructure', 'EV adoption', 'zero-emission'.",
+          "ieltsUse": "Chủ đề cực nóng trong Writing Task 2 & Reading IELTS về chuyển đổi năng lượng sạch trong giao thông vận tải.",
+          "pitfall": "Chú ý phát âm 'vehicle' là /ˈviːəkl/ (chữ 'h' câm), tránh đọc rõ âm /h/ làm giảm điểm phát âm Speaking.",
+          "example": "Sales of electric vehicles have doubled in three years.",
+          "example_vi": "Doanh số xe điện đã tăng gấp đôi trong vòng ba năm.",
+          "examples": [
+            {
+              "en": "Sales of electric vehicles have doubled in three years.",
+              "vi": "Doanh số xe điện đã tăng gấp đôi trong vòng ba năm."
+            },
+            {
+              "en": "Accelerating the transition to electric vehicles requires both purchase incentives and a dense network of fast-charging stations.",
+              "vi": "Đẩy nhanh quá trình chuyển đổi sang xe điện đòi hỏi cả chính sách hỗ trợ mua xe lẫn mạng lưới trạm sạc nhanh dày đặc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "electric vehicle charging stations",
+              "vi": "trạm sạc xe điện"
+            },
+            {
+              "phrase": "adopt electric vehicles",
+              "vi": "chuyển sang sử dụng xe điện"
+            }
+          ],
+          "synonyms": [
+            "EV",
+            "battery-powered car",
+            "zero-emission vehicle"
+          ],
+          "antonyms": [
+            "petrol car",
+            "internal combustion vehicle"
+          ],
+          "family": [
+            "electrify (v)",
+            "electrification (n)"
+          ],
+          "img": "🔋"
+        },
+        {
+          "word": "high-speed rail",
+          "ipa": "/ˌhaɪ spiːd ˈreɪl/",
+          "pos": "n",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "đường sắt cao tốc",
+          "usage": "Dùng dấu gạch nối ở 'high-speed' khi đứng trước danh từ ('high-speed rail network/corridor/train'); nhấn mạnh khả năng nối liền các đô thị lớn trong thời gian ngắn.",
+          "ieltsUse": "Writing Task 2 (đầu tư công, phát triển vùng miền) & Speaking Part 3 so sánh tàu cao tốc với máy bay nội địa.",
+          "example": "High-speed rail connects the two capitals in three hours.",
+          "example_vi": "Đường sắt cao tốc nối hai thủ đô chỉ trong ba giờ.",
+          "examples": [
+            {
+              "en": "High-speed rail connects the two capitals in three hours.",
+              "vi": "Đường sắt cao tốc nối hai thủ đô chỉ trong ba giờ."
+            },
+            {
+              "en": "Critics question the enormous upfront cost of high-speed rail, yet supporters emphasise its long-term economic and environmental returns.",
+              "vi": "Giới phê bình đặt dấu hỏi về chi phí đầu tư ban đầu khổng lồ của đường sắt cao tốc, nhưng người ủng hộ nhấn mạnh lợi ích kinh tế và môi trường dài hạn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a high-speed rail link",
+              "vi": "tuyến kết nối đường sắt cao tốc"
+            },
+            {
+              "phrase": "high-speed rail infrastructure",
+              "vi": "hạ tầng đường sắt cao tốc"
+            }
+          ],
+          "synonyms": [
+            "bullet train network",
+            "fast rail service"
+          ],
+          "family": [
+            "railway (n)",
+            "railroad (n)"
+          ],
+          "img": "🚅"
+        },
+        {
+          "word": "freight",
+          "ipa": "/freɪt/",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "hàng hóa vận chuyển (quy mô lớn)",
+          "usage": "Chỉ hàng hóa chở bằng tàu hỏa, tàu thủy, máy bay hoặc xe tải lớn (khác với hành khách); thường ghép 'rail/air/sea freight' và 'freight train/transport'.",
+          "ieltsUse": "Writing Task 1 (biểu đồ vận chuyển hàng hóa bằng đường bộ/đường sắt/đường thủy) & Reading IELTS về thương mại.",
+          "pitfall": "Phát âm 'freight' là /freɪt/ (vần với 'great'), và luôn là danh từ không đếm được (không thêm 's' thành 'freights').",
+          "example": "Most heavy freight is transported by rail or ship.",
+          "example_vi": "Hầu hết hàng hóa hạng nặng được vận chuyển bằng đường sắt hoặc tàu thủy.",
+          "examples": [
+            {
+              "en": "Most heavy freight is transported by rail or ship.",
+              "vi": "Hầu hết hàng hóa hạng nặng được vận chuyển bằng đường sắt hoặc tàu thủy."
+            },
+            {
+              "en": "Shifting long-distance freight from motorways onto electrified railways can dramatically cut diesel consumption and road wear.",
+              "vi": "Chuyển dịch vận tải hàng hóa đường dài từ đường cao tốc sang đường sắt điện khí hóa có thể giảm mạnh lượng tiêu thụ dầu diesel và hao mòn mặt đường."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "rail freight",
+              "vi": "vận tải hàng hóa bằng đường sắt"
+            },
+            {
+              "phrase": "freight transport",
+              "vi": "vận chuyển hàng hóa"
+            }
+          ],
+          "synonyms": [
+            "cargo",
+            "shipment",
+            "goods"
+          ],
+          "family": [
+            "freighter (n)"
+          ],
+          "img": "📦"
+        },
+        {
+          "word": "overpass",
+          "ipa": "/ˈəʊvəpɑːs/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "neutral",
+          "meaning": "cầu vượt",
+          "usage": "Chỉ cây cầu bắc ngang qua một tuyến đường khác hoặc đường sắt để tách luồng xe hay dành cho người đi bộ ('pedestrian overpass'); Anh-Anh cũng dùng 'flyover' cho cầu vượt ô tô.",
+          "ieltsUse": "Writing Task 1 dạng Map (mô tả sự thay đổi hạ tầng đô thị qua các năm) & Speaking Part 3 về giải pháp giao thông.",
+          "example": "A new overpass was built above the busy intersection.",
+          "example_vi": "Một cây cầu vượt mới đã được xây phía trên giao lộ đông đúc.",
+          "examples": [
+            {
+              "en": "A new overpass was built above the busy intersection.",
+              "vi": "Một cây cầu vượt mới đã được xây phía trên giao lộ đông đúc."
+            },
+            {
+              "en": "Constructing a steel overpass at the ring-road junction eliminated conflicting turns and halved waiting times for commuters.",
+              "vi": "Xây dựng cầu vượt thép tại nút giao đường vành đai đã xóa bỏ các luồng rẽ xung đột và giảm một nửa thời gian chờ cho người đi làm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a pedestrian overpass",
+              "vi": "cầu vượt cho người đi bộ"
+            },
+            {
+              "phrase": "construct an overpass",
+              "vi": "xây dựng một cây cầu vượt"
+            }
+          ],
+          "synonyms": [
+            "flyover",
+            "footbridge"
+          ],
+          "antonyms": [
+            "underpass"
+          ],
+          "family": [
+            "bypass (n)"
+          ],
+          "img": "🌉"
+        },
+        {
+          "word": "congestion charge",
+          "ipa": "/kənˈdʒestʃən tʃɑːdʒ/",
+          "pos": "n",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "phí chống ùn tắc giao thông",
+          "usage": "Khoản phí thu đối với ô tô cá nhân đi vào khu vực trung tâm thành phố vào giờ cao điểm (như mô hình London hay Singapore); đi với 'introduce/impose/levy a congestion charge'.",
+          "ieltsUse": "Cụm từ ăn điểm cực cao trong Writing Task 2 chủ đề giải pháp giảm tắc đường và ô nhiễm nội đô (Band 7.5+).",
+          "example": "London introduced a congestion charge in 2003.",
+          "example_vi": "London đã áp dụng phí chống ùn tắc vào năm 2003.",
+          "examples": [
+            {
+              "en": "London introduced a congestion charge in 2003.",
+              "vi": "London đã áp dụng phí chống ùn tắc vào năm 2003."
+            },
+            {
+              "en": "Revenue collected from a city-centre congestion charge can be reinvested directly into modernising bus fleets and metro lines.",
+              "vi": "Nguồn thu từ phí chống ùn tắc ở trung tâm thành phố có thể được tái đầu tư trực tiếp vào việc hiện đại hóa đội xe buýt và các tuyến tàu điện ngầm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "impose a congestion charge",
+              "vi": "áp đặt phí chống ùn tắc"
+            },
+            {
+              "phrase": "a congestion charge zone",
+              "vi": "vùng thu phí chống ùn tắc"
+            }
+          ],
+          "synonyms": [
+            "road pricing",
+            "urban toll"
+          ],
+          "family": [
+            "congested (adj)",
+            "congestion (n)"
+          ],
+          "img": "💳"
+        },
+        {
+          "word": "accessibility",
+          "ipa": "/əkˌsesəˈbɪləti/",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "meaning": "khả năng tiếp cận (hạ tầng, phương tiện)",
+          "usage": "Trong giao thông, vừa chỉ mức độ thuận tiện để đến một địa điểm, vừa chỉ sự thân thiện cho người khuyết tật và người cao tuổi ('wheelchair accessibility').",
+          "ieltsUse": "Writing Task 2 về công bằng xã hội trong quy hoạch đô thị và tiêu chuẩn của một hệ thống giao thông hiện đại.",
+          "pitfall": "Chú ý chính tả có hai chữ 'c' và hai chữ 's': 'accessibility' (thường bị thiếu một chữ 's' hoặc 'c').",
+          "example": "New metro stations are designed for full accessibility.",
+          "example_vi": "Các nhà ga tàu điện ngầm mới được thiết kế để đảm bảo khả năng tiếp cận toàn diện.",
+          "examples": [
+            {
+              "en": "New metro stations are designed for full accessibility.",
+              "vi": "Các nhà ga tàu điện ngầm mới được thiết kế để đảm bảo khả năng tiếp cận toàn diện."
+            },
+            {
+              "en": "Low-floor buses, tactile paving, and station lifts significantly enhance transport accessibility for passengers with reduced mobility.",
+              "vi": "Xe buýt sàn thấp, gạch lát dẫn hướng và thang máy nhà ga nâng cao đáng kể khả năng tiếp cận giao thông cho hành khách hạn chế vận động."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "improve accessibility",
+              "vi": "cải thiện khả năng tiếp cận"
+            },
+            {
+              "phrase": "wheelchair accessibility",
+              "vi": "khả năng tiếp cận cho xe lăn"
+            }
+          ],
+          "synonyms": [
+            "ease of access",
+            "reachability"
+          ],
+          "antonyms": [
+            "inaccessibility"
+          ],
+          "family": [
+            "access (n, v)",
+            "accessible (adj)",
+            "inaccessible (adj)"
+          ],
+          "img": "♿"
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "ease traffic congestion",
+          "ipa": "/iːz ˈtræfɪk kənˈdʒestʃən/",
+          "posVi": "Cụm động từ",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "giảm bớt ùn tắc giao thông",
+          "usage": "Động từ 'ease' mang sắc thái làm dịu đi một áp lực nặng nề, tự nhiên và học thuật hơn nhiều so với 'reduce traffic jams'.",
+          "ieltsUse": "Cụm chủ lực trong Writing Task 2 dạng Problem–Solution về giao thông đô thị.",
+          "example": "Staggered office hours can help ease traffic congestion.",
+          "example_vi": "Lệch giờ làm việc văn phòng có thể giúp giảm bớt ùn tắc giao thông.",
+          "examples": [
+            {
+              "en": "Staggered office hours can help ease traffic congestion.",
+              "vi": "Lệch giờ làm việc văn phòng có thể giúp giảm bớt ùn tắc giao thông."
+            },
+            {
+              "en": "Building park-and-ride hubs on urban fringes is a practical strategy to ease traffic congestion inside historic city centres.",
+              "vi": "Xây dựng các bãi gửi xe kết nối trung chuyển ở vùng ven đô là chiến lược thiết thực để giảm bớt ùn tắc giao thông bên trong các khu trung tâm lịch sử."
+            }
+          ],
+          "synonyms": [
+            "relieve traffic congestion",
+            "alleviate gridlock"
+          ],
+          "antonyms": [
+            "worsen congestion"
+          ],
+          "img": "🛣️"
+        },
+        {
+          "phrase": "invest in public transit",
+          "ipa": "/ɪnˈvest ɪn ˈpʌblɪk ˈtrænzɪt/",
+          "posVi": "Cụm động từ",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "đầu tư vào giao thông công cộng",
+          "usage": "Đi kèm giới từ 'in' ('invest heavily/substantially in public transit'); 'public transit' là cách nói trang trọng song hành với 'public transport'.",
+          "ieltsUse": "Writing Task 2 khi lập luận chính phủ nên ưu tiên ngân sách cho tàu điện và xe buýt thay vì mở rộng đường cao tốc.",
+          "pitfall": "Đừng viết 'invest on' hay 'invest to' — động từ 'invest' luôn đi với giới từ 'in'.",
+          "example": "Municipalities should invest in public transit rather than new highways.",
+          "example_vi": "Chính quyền thành phố nên đầu tư vào giao thông công cộng thay vì đường cao tốc mới.",
+          "examples": [
+            {
+              "en": "Municipalities should invest in public transit rather than new highways.",
+              "vi": "Chính quyền thành phố nên đầu tư vào giao thông công cộng thay vì đường cao tốc mới."
+            },
+            {
+              "en": "Cities that consistently invest in public transit enjoy cleaner air, lower commuting costs, and higher overall liveability.",
+              "vi": "Những thành phố đầu tư bền bỉ vào giao thông công cộng được hưởng bầu không khí sạch hơn, chi phí đi lại thấp hơn và mức độ đáng sống cao hơn."
+            }
+          ],
+          "synonyms": [
+            "fund mass transit",
+            "channel funds into public transport"
+          ],
+          "img": "🚆"
+        },
+        {
+          "phrase": "dedicated cycle lane",
+          "ipa": "/ˈdedɪkeɪtɪd ˈsaɪkl leɪn/",
+          "posVi": "Cụm danh từ",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "làn đường dành riêng cho xe đạp",
+          "usage": "Tính từ 'dedicated' ở đây mang nghĩa 'được thiết kế/phân tách riêng cho một mục đích duy nhất' (tương tự 'dedicated bus lane'), rất chuẩn văn phong quy hoạch.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 khi bàn cách khuyến khích người dân chuyển sang phương tiện xanh an toàn.",
+          "example": "The council added a dedicated cycle lane along the river.",
+          "example_vi": "Hội đồng thành phố đã bổ sung một làn đường dành riêng cho xe đạp dọc bờ sông.",
+          "examples": [
+            {
+              "en": "The council added a dedicated cycle lane along the river.",
+              "vi": "Hội đồng thành phố đã bổ sung một làn đường dành riêng cho xe đạp dọc bờ sông."
+            },
+            {
+              "en": "Creating a connected network of dedicated cycle lanes removes the fear of sharing narrow roads with fast-moving cars.",
+              "vi": "Tạo ra một mạng lưới liên hoàn các làn đường dành riêng cho xe đạp giúp xóa bỏ nỗi lo khi phải đi chung đường hẹp với ô tô chạy nhanh."
+            }
+          ],
+          "synonyms": [
+            "protected bike lane",
+            "segregated cycle track"
+          ],
+          "img": "🚴"
+        },
+        {
+          "phrase": "peak commuting hours",
+          "ipa": "/piːk kəˈmjuːtɪŋ ˈaʊəz/",
+          "posVi": "Cụm danh từ",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "khung giờ cao điểm đi làm",
+          "usage": "Cách diễn đạt học thuật hơn cho 'rush hour'; thường đi với giới từ 'during' ('during peak commuting hours') hoặc đối lập với 'off-peak hours'.",
+          "ieltsUse": "Writing Task 1 (biểu đồ mật độ giao thông theo giờ trong ngày) & Task 2 về áp lực quá tải hạ tầng.",
+          "example": "Trains run every three minutes during peak commuting hours.",
+          "example_vi": "Tàu chạy ba phút một chuyến trong khung giờ cao điểm đi làm.",
+          "examples": [
+            {
+              "en": "Trains run every three minutes during peak commuting hours.",
+              "vi": "Tàu chạy ba phút một chuyến trong khung giờ cao điểm đi làm."
+            },
+            {
+              "en": "Offering discounted fares outside peak commuting hours encourages flexible workers to travel when carriages are less crowded.",
+              "vi": "Cung cấp giá vé ưu đãi ngoài khung giờ cao điểm đi làm khuyến khích người lao động linh hoạt di chuyển vào lúc toa tàu ít đông hơn."
+            }
+          ],
+          "synonyms": [
+            "rush hour",
+            "peak travel times"
+          ],
+          "antonyms": [
+            "off-peak hours"
+          ],
+          "img": "⏰"
+        },
+        {
+          "phrase": "reduce reliance on private cars",
+          "ipa": "/rɪˈdjuːs rɪˈlaɪəns ɒn ˈpraɪvət kɑːz/",
+          "posVi": "Cụm động từ",
+          "level": "B2",
+          "register": "academic",
+          "meaning": "giảm sự phụ thuộc vào xe cá nhân",
+          "usage": "Danh từ 'reliance' luôn đi với giới từ 'on' (tương tự 'dependence on'); có thể thay 'reduce' bằng 'curb', 'lessen', hoặc 'wean commuters off'.",
+          "ieltsUse": "Cụm câu luận điểm (thesis/topic sentence) lý tưởng cho Writing Task 2 về đô thị bền vững (Band 7.5+).",
+          "pitfall": "Chú ý giới từ 'on' sau 'reliance' — không viết 'reliance to private cars' hay 'reliance in private cars'.",
+          "example": "Better metro coverage can reduce reliance on private cars.",
+          "example_vi": "Độ phủ tàu điện ngầm tốt hơn có thể giảm sự phụ thuộc vào xe cá nhân.",
+          "examples": [
+            {
+              "en": "Better metro coverage can reduce reliance on private cars.",
+              "vi": "Độ phủ tàu điện ngầm tốt hơn có thể giảm sự phụ thuộc vào xe cá nhân."
+            },
+            {
+              "en": "Combining reliable mass transit with higher inner-city parking fees is the surest way to reduce reliance on private cars.",
+              "vi": "Kết hợp vận tải công cộng đáng tin cậy với mức phí đỗ xe nội đô cao hơn là cách chắc chắn nhất để giảm sự phụ thuộc vào xe cá nhân."
+            }
+          ],
+          "synonyms": [
+            "curb car dependency",
+            "lessen dependence on personal vehicles"
+          ],
+          "img": "🚘"
+        }
+      ]
+    },
+    {
+      "lesson": "Transport & Mobility · C1",
+      "topic": "transport",
+      "level": "C1",
+      "vocab": [
+        {
+          "word": "autonomous vehicle",
+          "ipa": "/ɔːˈtɒnəməs ˈviːəkl/",
+          "pos": "n",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "xe tự hành, phương tiện không người lái",
+          "usage": "Thuật ngữ chuyên ngành trang trọng hơn 'self-driving car'; thường đi với 'deploy/regulate autonomous vehicles' và tranh luận về đạo đức AI, pháp lý tai nạn.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về tương lai giao thông và tác động của trí tuệ nhân tạo tới việc làm tài xế (Band 8.0+).",
+          "example": "Autonomous vehicles rely on sensors and real-time mapping.",
+          "example_vi": "Xe tự hành dựa vào cảm biến và bản đồ thời gian thực.",
+          "examples": [
+            {
+              "en": "Autonomous vehicles rely on sensors and real-time mapping.",
+              "vi": "Xe tự hành dựa vào cảm biến và bản đồ thời gian thực."
+            },
+            {
+              "en": "Although autonomous vehicles promise to eliminate human-error collisions, lawmakers still grapple with assigning legal liability when software fails.",
+              "vi": "Dù xe tự hành hứa hẹn xóa bỏ tai nạn do lỗi con người, các nhà lập pháp vẫn chật vật xác định trách nhiệm pháp lý khi phần mềm gặp sự cố."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "deploy autonomous vehicles",
+              "vi": "triển khai xe tự hành"
+            },
+            {
+              "phrase": "autonomous vehicle trials",
+              "vi": "các đợt thử nghiệm xe tự hành"
+            }
+          ],
+          "synonyms": [
+            "driverless car",
+            "self-driving vehicle"
+          ],
+          "antonyms": [
+            "human-driven vehicle"
+          ],
+          "family": [
+            "autonomy (n)",
+            "autonomously (adv)"
+          ],
+          "img": "🤖"
+        },
+        {
+          "word": "micromobility",
+          "ipa": "/ˌmaɪkrəʊməʊˈbɪləti/",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "phương tiện di chuyển vi mô (xe đạp điện, xe trượt điện cỡ nhỏ)",
+          "usage": "Chỉ hệ sinh thái các phương tiện cá nhân hạng nhẹ chạy tốc độ thấp dùng cho chặng ngắn dưới 5 km (e-scooters, e-bikes); hay kết hợp với 'shared micromobility schemes'.",
+          "ieltsUse": "Từ vựng cập nhật Band 8.0+ cho Writing Task 2 & Reading về quy hoạch đô thị thông minh và kết nối chặng cuối.",
+          "example": "Shared micromobility has transformed short trips in European cities.",
+          "example_vi": "Hệ thống phương tiện di chuyển vi mô dùng chung đã làm thay đổi các chuyến đi ngắn tại đô thị châu Âu.",
+          "examples": [
+            {
+              "en": "Shared micromobility has transformed short trips in European cities.",
+              "vi": "Hệ thống phương tiện di chuyển vi mô dùng chung đã làm thay đổi các chuyến đi ngắn tại đô thị châu Âu."
+            },
+            {
+              "en": "Clear parking regulations are essential to prevent shared micromobility fleets from cluttering narrow urban footpaths.",
+              "vi": "Các quy định đỗ xe rõ ràng là thiết yếu để ngăn đội phương tiện di chuyển vi mô dùng chung bày bừa bãi trên những vỉa hè đô thị chật hẹp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "shared micromobility",
+              "vi": "phương tiện di chuyển vi mô dùng chung"
+            },
+            {
+              "phrase": "micromobility options",
+              "vi": "các lựa chọn di chuyển cỡ nhỏ"
+            }
+          ],
+          "synonyms": [
+            "light electric transport",
+            "personal light mobility"
+          ],
+          "family": [
+            "mobility (n)",
+            "mobile (adj)"
+          ],
+          "img": "🛴"
+        },
+        {
+          "word": "intermodal",
+          "ipa": "/ˌɪntəˈməʊdl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "liên phương thức (kết nối nhiều loại hình vận tải)",
+          "usage": "Đứng trước danh từ ('intermodal hub/terminal/ticketing/freight') để chỉ sự chuyển tiếp liền mạch giữa tàu hỏa, xe buýt, tàu thủy hoặc xe đạp trong cùng một hành trình.",
+          "ieltsUse": "Writing Task 2 & Reading IELTS về hệ thống giao thông tích hợp và chuỗi cung ứng toàn cầu (Band 8.0+).",
+          "example": "An intermodal ticket lets passengers use trains, trams, and buses.",
+          "example_vi": "Vé liên phương thức cho phép hành khách đi tàu hỏa, tàu điện mặt đất và xe buýt.",
+          "examples": [
+            {
+              "en": "An intermodal ticket lets passengers use trains, trams, and buses.",
+              "vi": "Vé liên phương thức cho phép hành khách đi tàu hỏa, tàu điện mặt đất và xe buýt."
+            },
+            {
+              "en": "Seamless intermodal terminals that link suburban rail with city bus routes dramatically shorten door-to-door journey times.",
+              "vi": "Các nhà ga liên phương thức kết nối liền mạch giữa đường sắt ngoại ô và các tuyến xe buýt nội đô giúp rút ngắn đáng kể tổng thời gian di chuyển từ cửa tới cửa."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "an intermodal hub",
+              "vi": "trung tâm trung chuyển liên phương thức"
+            },
+            {
+              "phrase": "intermodal freight",
+              "vi": "vận tải hàng hóa đa phương thức"
+            }
+          ],
+          "synonyms": [
+            "multimodal",
+            "integrated"
+          ],
+          "family": [
+            "mode (n)",
+            "modal (adj)"
+          ],
+          "img": "🔀"
+        },
+        {
+          "word": "decarbonise",
+          "ipa": "/ˌdiːˈkɑːbənaɪz/",
+          "pos": "v",
+          "posVi": "Ngoại động từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "khử cacbon, loại bỏ phát thải khí cacbon",
+          "usage": "Dùng trực tiếp với tân ngữ chỉ ngành hoặc lĩnh vực ('decarbonise the transport sector/aviation/public fleets'); chính tả Anh-Anh là '-ise', Anh-Mỹ là '-ize'.",
+          "ieltsUse": "Động từ học thuật Band 8.0+ tuyệt vời trong Writing Task 2 về biến đổi khí hậu và chính sách giao thông xanh.",
+          "pitfall": "Giữ nhất quán chính tả trong cùng một bài viết: đã chọn Anh-Anh ('decarbonise', 'subsidise') thì không trộn lẫn với '-ize' ở câu khác.",
+          "example": "Governments are racing to decarbonise urban transport networks.",
+          "example_vi": "Các chính phủ đang chạy đua để khử cacbon cho mạng lưới giao thông đô thị.",
+          "examples": [
+            {
+              "en": "Governments are racing to decarbonise urban transport networks.",
+              "vi": "Các chính phủ đang chạy đua để khử cacbon cho mạng lưới giao thông đô thị."
+            },
+            {
+              "en": "While electrifying passenger cars is progressing swiftly, efforts to decarbonise maritime shipping and long-haul aviation remain far more complex.",
+              "vi": "Trong khi điện khí hóa ô tô con đang tiến triển nhanh chóng, nỗ lực khử cacbon cho vận tải biển và hàng không đường dài vẫn phức tạp hơn nhiều."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "decarbonise the transport sector",
+              "vi": "khử cacbon cho ngành giao thông vận tải"
+            },
+            {
+              "phrase": "decarbonise public fleets",
+              "vi": "xanh hóa đội phương tiện công cộng"
+            }
+          ],
+          "synonyms": [
+            "reduce carbon intensity",
+            "transition to net-zero"
+          ],
+          "family": [
+            "decarbonisation (n)",
+            "carbon (n)",
+            "low-carbon (adj)"
+          ],
+          "img": "🌿"
+        },
+        {
+          "word": "bottleneck",
+          "ipa": "/ˈbɒtlnek/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "điểm nghẽn giao thông, nút thắt cổ chai",
+          "usage": "Chỉ đoạn đường hẹp, cầu cũ hoặc nút giao quá tải làm chậm cả luồng di chuyển phía sau; đi với 'create/clear/eliminate a bottleneck'.",
+          "ieltsUse": "Writing Task 2 & Reading IELTS về quy hoạch hạ tầng, vận tải đường bộ và tắc nghẽn chuỗi cung ứng.",
+          "example": "The narrow two-lane bridge creates a major bottleneck every morning.",
+          "example_vi": "Cây cầu hẹp hai làn tạo ra một điểm nghẽn lớn mỗi buổi sáng.",
+          "examples": [
+            {
+              "en": "The narrow two-lane bridge creates a major bottleneck every morning.",
+              "vi": "Cây cầu hẹp hai làn tạo ra một điểm nghẽn lớn mỗi buổi sáng."
+            },
+            {
+              "en": "Upgrading port rail connections is critical to eliminating freight bottlenecks that delay essential imports.",
+              "vi": "Nâng cấp tuyến đường sắt kết nối cảng biển là yếu tố then chốt để xóa bỏ các điểm nghẽn vận tải làm chậm hàng hóa nhập khẩu thiết yếu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a traffic bottleneck",
+              "vi": "điểm nghẽn giao thông"
+            },
+            {
+              "phrase": "eliminate a bottleneck",
+              "vi": "xóa bỏ nút thắt cổ chai"
+            }
+          ],
+          "synonyms": [
+            "chokepoint",
+            "congestion point"
+          ],
+          "family": [
+            "bottlenecked (adj)"
+          ],
+          "img": "🍾"
+        },
+        {
+          "word": "subsidise",
+          "ipa": "/ˈsʌbsɪdaɪz/",
+          "pos": "v",
+          "posVi": "Ngoại động từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "trợ giá, trợ cấp bằng ngân sách",
+          "usage": "Chỉ việc nhà nước hoặc tổ chức chi tiền hỗ trợ để giữ giá dịch vụ thấp ('subsidise bus fares / rail operators / electric vehicle purchases'); thường dùng ở thể bị động ('heavily subsidised').",
+          "ieltsUse": "Từ vựng vàng cho Writing Task 2 dạng chính sách công: có nên miễn phí hoặc trợ giá giao thông công cộng không?",
+          "pitfall": "Đừng viết 'subsidise for public transport' — 'subsidise' là ngoại động từ đi thẳng với tân ngữ ('subsidise public transport').",
+          "example": "Many European capitals heavily subsidise their metro systems.",
+          "example_vi": "Nhiều thủ đô châu Âu trợ giá rất mạnh cho hệ thống tàu điện ngầm.",
+          "examples": [
+            {
+              "en": "Many European capitals heavily subsidise their metro systems.",
+              "vi": "Nhiều thủ đô châu Âu trợ giá rất mạnh cho hệ thống tàu điện ngầm."
+            },
+            {
+              "en": "Proponents argue that governments should subsidise rural bus routes so isolated communities remain connected to hospitals and jobs.",
+              "vi": "Những người ủng hộ lập luận rằng chính phủ nên trợ giá các tuyến xe buýt nông thôn để các cộng đồng biệt lập vẫn kết nối được với bệnh viện và việc làm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "heavily subsidised fares",
+              "vi": "giá vé được trợ giá mạnh"
+            },
+            {
+              "phrase": "subsidise public transport",
+              "vi": "trợ giá giao thông công cộng"
+            }
+          ],
+          "synonyms": [
+            "fund",
+            "underwrite",
+            "financially support"
+          ],
+          "family": [
+            "subsidy (n)",
+            "subsidised (adj)"
+          ],
+          "img": "🏛️"
+        },
+        {
+          "word": "logistics",
+          "ipa": "/ləˈdʒɪstɪks/",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được (dạng số nhiều)",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "hậu cần, tổ chức vận tải và phân phối",
+          "usage": "Khi chỉ ngành hoặc lĩnh vực hậu cần, chia động từ số ít ('Logistics is a vital industry'); khi chỉ các khâu tổ chức cụ thể, có thể chia số nhiều ('The logistics of the move are complex').",
+          "ieltsUse": "Writing Task 2 & Reading IELTS về thương mại điện tử, giao hàng chặng cuối và hạ tầng cảng biển.",
+          "pitfall": "Dù có đuôi '-s', đừng bỏ '-s' thành 'logistic' khi dùng làm danh từ — 'logistic' chỉ là tính từ (cùng với 'logistical').",
+          "example": "Efficient logistics keep supermarket shelves stocked daily.",
+          "example_vi": "Hệ thống hậu cần hiệu quả giúp kệ hàng siêu thị luôn đầy ắp mỗi ngày.",
+          "examples": [
+            {
+              "en": "Efficient logistics keep supermarket shelves stocked daily.",
+              "vi": "Hệ thống hậu cần hiệu quả giúp kệ hàng siêu thị luôn đầy ắp mỗi ngày."
+            },
+            {
+              "en": "The boom in same-day online deliveries has forced urban logistics firms to adopt compact electric vans to curb inner-city pollution.",
+              "vi": "Sự bùng nổ của dịch vụ giao hàng trực tuyến trong ngày đã buộc các hãng hậu cần đô thị phải dùng xe tải điện cỡ nhỏ nhằm kiềm chế ô nhiễm nội đô."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "urban logistics",
+              "vi": "hậu cần đô thị"
+            },
+            {
+              "phrase": "a logistics hub",
+              "vi": "trung tâm hậu cần"
+            }
+          ],
+          "synonyms": [
+            "supply-chain operations",
+            "distribution management"
+          ],
+          "family": [
+            "logistical (adj)",
+            "logistically (adv)"
+          ],
+          "img": "🚚"
+        },
+        {
+          "word": "transit-oriented",
+          "ipa": "/ˈtrænzɪt ˈɔːrientɪd/",
+          "pos": "adj",
+          "posVi": "Tính từ ghép",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "định hướng phát triển gắn với giao thông công cộng",
+          "usage": "Thuật ngữ quy hoạch đô thị (thường gặp trong cụm 'transit-oriented development' — TOD): xây nhà ở, văn phòng và cửa hàng mật độ cao trong bán kính đi bộ quanh nhà ga.",
+          "ieltsUse": "Từ vựng chuyên sâu Band 8.0–8.5 cho Writing Task 2 về quy hoạch đô thị bền vững và chống dàn trải đô thị.",
+          "example": "Transit-oriented neighbourhoods place housing within walking distance of rail hubs.",
+          "example_vi": "Các khu dân cư định hướng giao thông công cộng đặt nhà ở trong khoảng cách đi bộ tới nhà ga.",
+          "examples": [
+            {
+              "en": "Transit-oriented neighbourhoods place housing within walking distance of rail hubs.",
+              "vi": "Các khu dân cư định hướng giao thông công cộng đặt nhà ở trong khoảng cách đi bộ tới nhà ga."
+            },
+            {
+              "en": "Embracing transit-oriented urban design helps rapidly growing cities curb suburban sprawl while boosting daily rail ridership.",
+              "vi": "Áp dụng thiết kế đô thị định hướng giao thông công cộng giúp các thành phố phát triển nhanh kiềm chế sự dàn trải ngoại ô đồng thời tăng lượng hành khách đi tàu hằng ngày."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "transit-oriented development",
+              "vi": "phát triển đô thị gắn với giao thông công cộng"
+            },
+            {
+              "phrase": "transit-oriented planning",
+              "vi": "quy hoạch định hướng vận tải công cộng"
+            }
+          ],
+          "synonyms": [
+            "public-transport-centred",
+            "rail-integrated"
+          ],
+          "antonyms": [
+            "car-centric"
+          ],
+          "family": [
+            "transit (n)",
+            "orient (v)",
+            "orientation (n)"
+          ],
+          "img": "🏙️"
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "overhaul ageing infrastructure",
+          "ipa": "/ˌəʊvəˈhɔːl ˈeɪdʒɪŋ ˈɪnfrəstrʌktʃə/",
+          "posVi": "Cụm động từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "cải tổ toàn diện hạ tầng xuống cấp",
+          "usage": "Động từ 'overhaul' mang nghĩa đại tu, làm mới triệt để từ gốc chứ không chỉ vá víu tạm thời; kết hợp tự nhiên với 'ageing/outdated transport infrastructure'.",
+          "ieltsUse": "Writing Task 2 Band 8.0+ khi phân tích nhu cầu nâng cấp cầu đường, hệ thống tín hiệu và mạng lưới đường sắt cũ kỹ.",
+          "example": "Decades of underfunding have forced authorities to overhaul ageing infrastructure.",
+          "example_vi": "Nhiều thập kỷ thiếu vốn đã buộc chính quyền phải cải tổ toàn diện hạ tầng xuống cấp.",
+          "examples": [
+            {
+              "en": "Decades of underfunding have forced authorities to overhaul ageing infrastructure.",
+              "vi": "Nhiều thập kỷ thiếu vốn đã buộc chính quyền phải cải tổ toàn diện hạ tầng xuống cấp."
+            },
+            {
+              "en": "To remain economically competitive, regional governments must secure long-term financing to overhaul ageing rail and port infrastructure.",
+              "vi": "Để duy trì sức cạnh tranh kinh tế, chính quyền các khu vực phải bảo đảm nguồn vốn dài hạn nhằm cải tổ toàn diện hạ tầng đường sắt và cảng biển xuống cấp."
+            }
+          ],
+          "synonyms": [
+            "modernise outdated infrastructure",
+            "revamp decaying transport networks"
+          ],
+          "img": "🏗️"
+        },
+        {
+          "phrase": "curb vehicular emissions",
+          "ipa": "/kɜːb vɪˈhɪkjələ ɪˈmɪʃnz/",
+          "posVi": "Cụm động từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "kiểm soát khí thải từ phương tiện giao thông",
+          "usage": "Tính từ 'vehicular' (thuộc xe cộ) kết hợp với động từ 'curb' (kiềm chế, cắt giảm) tạo sắc thái cực kỳ chuẩn học thuật cho văn bản chính sách.",
+          "ieltsUse": "Writing Task 2 chủ đề ô nhiễm không khí đô thị và trách nhiệm của ngành vận tải (Band 8.0+).",
+          "pitfall": "Chú ý trọng âm 'vehicular' rơi vào âm tiết thứ hai (/vɪˈhɪkjələ/), khác với danh từ 'vehicle' nhấn âm đầu (/ˈviːəkl/).",
+          "example": "Stricter fuel standards were enacted to curb vehicular emissions.",
+          "example_vi": "Các tiêu chuẩn nhiên liệu khắt khe hơn đã được ban hành để kiểm soát khí thải xe cộ.",
+          "examples": [
+            {
+              "en": "Stricter fuel standards were enacted to curb vehicular emissions.",
+              "vi": "Các tiêu chuẩn nhiên liệu khắt khe hơn đã được ban hành để kiểm soát khí thải xe cộ."
+            },
+            {
+              "en": "Unless cities curb vehicular emissions alongside industrial smoke, respiratory illnesses among urban children will continue to climb.",
+              "vi": "Trừ phi các thành phố kiểm soát khí thải từ phương tiện giao thông song song với khói công nghiệp, các bệnh hô hấp ở trẻ em đô thị sẽ tiếp tục gia tăng."
+            }
+          ],
+          "synonyms": [
+            "cut tailpipe emissions",
+            "restrict transport pollution"
+          ],
+          "img": "💨"
+        },
+        {
+          "phrase": "last-mile connectivity",
+          "ipa": "/ˌlɑːst maɪl ˌkɒnekˈtɪvəti/",
+          "posVi": "Cụm danh từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "kết nối chặng cuối",
+          "usage": "Chỉ khả năng di chuyển thuận tiện trên quãng đường ngắn từ nhà ga/bến xe lớn tới tận cửa nhà hoặc nơi làm việc — yếu tố quyết định người dân có bỏ xe cá nhân hay không.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 khi giải thích vì sao có tàu điện ngầm nhưng nhiều người vẫn chưa chịu bỏ xe máy/ô tô (Band 8.0+).",
+          "example": "Weak last-mile connectivity deters commuters from using the new metro.",
+          "example_vi": "Kết nối chặng cuối yếu kém khiến người đi làm ngại sử dụng tuyến tàu điện ngầm mới.",
+          "examples": [
+            {
+              "en": "Weak last-mile connectivity deters commuters from using the new metro.",
+              "vi": "Kết nối chặng cuối yếu kém khiến người đi làm ngại sử dụng tuyến tàu điện ngầm mới."
+            },
+            {
+              "en": "Integrating feeder minibuses and bike-share docks outside rail stations is crucial for solving last-mile connectivity gaps.",
+              "vi": "Tích hợp xe buýt gom khách cỡ nhỏ và trạm xe đạp công cộng bên ngoài nhà ga là yếu tố then chốt để giải quyết khoảng trống kết nối chặng cuối."
+            }
+          ],
+          "synonyms": [
+            "first-and-last-mile access",
+            "feeder transport links"
+          ],
+          "img": "📍"
+        },
+        {
+          "phrase": "modal shift",
+          "ipa": "/ˌməʊdl ˈʃɪft/",
+          "posVi": "Cụm danh từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "sự chuyển dịch phương thức di chuyển",
+          "usage": "Thuật ngữ kinh tế vận tải dùng với giới từ 'from A to B' ('trigger/achieve a modal shift from private cars to public rail').",
+          "ieltsUse": "Cụm từ chuyên ngành Band 8.5 cho Writing Task 2 về chính sách khuyến khích người dân đổi từ xe cá nhân sang giao thông xanh.",
+          "example": "Free weekend buses encouraged a noticeable modal shift among shoppers.",
+          "example_vi": "Xe buýt miễn phí cuối tuần đã khuyến khích sự chuyển dịch phương thức di chuyển rõ rệt ở người đi mua sắm.",
+          "examples": [
+            {
+              "en": "Free weekend buses encouraged a noticeable modal shift among shoppers.",
+              "vi": "Xe buýt miễn phí cuối tuần đã khuyến khích sự chuyển dịch phương thức di chuyển rõ rệt ở người đi mua sắm."
+            },
+            {
+              "en": "Achieving a lasting modal shift from private motoring to rail and cycling demands both convenient alternatives and disincentives for car use.",
+              "vi": "Đạt được sự chuyển dịch phương thức di chuyển bền vững từ ô tô cá nhân sang đường sắt và xe đạp đòi hỏi cả lựa chọn thay thế tiện lợi lẫn biện pháp hạn chế dùng xe hơi."
+            }
+          ],
+          "synonyms": [
+            "transport transition",
+            "shift in travel mode"
+          ],
+          "img": "🔄"
+        },
+        {
+          "phrase": "impose low-emission zones",
+          "ipa": "/ɪmˈpəʊz ˌləʊ ɪˈmɪʃn zəʊnz/",
+          "posVi": "Cụm động từ",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "áp dụng các vùng phát thải thấp",
+          "usage": "Chỉ chính sách giới hạn hoặc thu phí cao đối với xe cũ chạy dầu/xăng gây ô nhiễm đi vào khu vực nội đô nhất định; 'low-emission' có gạch nối khi bổ nghĩa cho 'zones'.",
+          "ieltsUse": "Writing Task 2 khi đề xuất biện pháp chính sách cụ thể, có tính thực tiễn cao ở các đô thị lớn châu Âu và châu Á.",
+          "pitfall": "Đừng viết 'impose low-emission zones to drivers' — nếu nêu đối tượng chịu tác động, dùng 'on' ('impose restrictions on older vehicles').",
+          "example": "Several European mayors have moved to impose low-emission zones.",
+          "example_vi": "Nhiều thị trưởng châu Âu đã xúc tiến việc áp dụng các vùng phát thải thấp.",
+          "examples": [
+            {
+              "en": "Several European mayors have moved to impose low-emission zones.",
+              "vi": "Nhiều thị trưởng châu Âu đã xúc tiến việc áp dụng các vùng phát thải thấp."
+            },
+            {
+              "en": "When municipalities impose low-emission zones, they should pair the restriction with scrappage grants so lower-income motorists are not unfairly penalised.",
+              "vi": "Khi chính quyền thành phố áp dụng các vùng phát thải thấp, họ nên kết hợp quy định này với khoản hỗ trợ đổi xe cũ để người lái xe thu nhập thấp không bị thiệt thòi bất công."
+            }
+          ],
+          "synonyms": [
+            "enforce clean-air zones",
+            "establish ultra-low-emission areas"
+          ],
+          "img": "🛡️"
+        }
+      ]
+    }
+  ]
+}

@@ -1,1 +1,2059 @@
-{"topic":"science","vi":"Khoa học","en":"Science & Research","emoji":"🔬","lessons":[{"lesson":"Science & Research · A2","topic":"science","level":"A2","vocab":[{"word":"science","ipa":"/ˈsaɪəns/","pos":"n","meaning":"khoa học","example":"Science is my favourite subject.","example_vi":"Khoa học là môn tôi thích nhất.","img":"🧪"},{"word":"test","ipa":"/test/","pos":"n, v","meaning":"(sự) thử nghiệm","example":"We did a test in the lab.","example_vi":"Chúng tôi làm thí nghiệm trong phòng lab.","img":"🧫"},{"word":"space","ipa":"/speɪs/","pos":"n","meaning":"vũ trụ","example":"I want to travel into space.","example_vi":"Tôi muốn bay vào vũ trụ.","img":"🚀"},{"word":"planet","ipa":"/ˈplænɪt/","pos":"n","meaning":"hành tinh","example":"Mars is a red planet.","example_vi":"Sao Hoả là hành tinh đỏ.","img":"🪐"},{"word":"star","ipa":"/stɑː/","pos":"n","meaning":"ngôi sao","example":"We can see many stars tonight.","example_vi":"Tối nay thấy nhiều sao.","img":"⭐"},{"word":"machine","ipa":"/məˈʃiːn/","pos":"n","meaning":"máy móc","example":"This machine makes coffee.","example_vi":"Máy này pha cà phê.","img":"⚙️"},{"word":"idea","ipa":"/aɪˈdɪə/","pos":"n","meaning":"ý tưởng","example":"That's a great idea!","example_vi":"Ý tưởng tuyệt vời!","img":"💡"},{"word":"discover","ipa":"/dɪˈskʌvə/","pos":"v","meaning":"phát hiện","example":"Scientists discovered a new fish.","example_vi":"Các nhà khoa học phát hiện loài cá mới.","img":"🐠"}],"collocations":[{"phrase":"do an experiment","meaning":"làm thí nghiệm","example":"We did an experiment with water.","example_vi":"Chúng tôi làm thí nghiệm với nước.","img":"🧪"},{"phrase":"find out","meaning":"tìm ra","example":"Let's find out how it works.","example_vi":"Cùng tìm hiểu nó hoạt động thế nào.","img":"🔎"},{"phrase":"look through a telescope","meaning":"nhìn qua kính thiên văn","example":"I looked through a telescope at the moon.","example_vi":"Tôi nhìn mặt trăng qua kính thiên văn.","img":"🔭"},{"phrase":"solve a problem","meaning":"giải quyết vấn đề","example":"Science helps us solve problems.","example_vi":"Khoa học giúp ta giải quyết vấn đề.","img":"🧩"},{"phrase":"take notes","meaning":"ghi chép","example":"Take notes during the experiment.","example_vi":"Ghi chép trong lúc thí nghiệm.","img":"📝"}]},{"lesson":"Science & Research · B1","topic":"science","level":"B1","vocab":[{"word":"scientist","ipa":"/ˈsaɪəntɪst/","pos":"n","meaning":"nhà khoa học","example":"She wants to be a scientist.","example_vi":"Cô ấy muốn làm nhà khoa học.","img":"👩‍🔬"},{"word":"invention","ipa":"/ɪnˈvenʃn/","pos":"n","meaning":"phát minh","example":"The phone is a great invention.","example_vi":"Điện thoại là phát minh vĩ đại.","img":"📞"},{"word":"laboratory","ipa":"/ləˈbɒrətri/","pos":"n","meaning":"phòng thí nghiệm","example":"The laboratory is on the third floor.","example_vi":"Phòng thí nghiệm ở tầng ba.","img":"🏫"},{"word":"research","ipa":"/rɪˈsɜːtʃ/","pos":"n, v","meaning":"(sự) nghiên cứu","example":"They research new medicines.","example_vi":"Họ nghiên cứu thuốc mới.","img":"📚"},{"word":"result","ipa":"/rɪˈzʌlt/","pos":"n","meaning":"kết quả","example":"The results were surprising.","example_vi":"Kết quả thật bất ngờ.","img":"📊"},{"word":"theory","ipa":"/ˈθɪəri/","pos":"n","meaning":"học thuyết","example":"Einstein's theory changed physics.","example_vi":"Thuyết của Einstein thay đổi vật lý.","img":"🧠"},{"word":"evidence","ipa":"/ˈevɪdəns/","pos":"n","meaning":"bằng chứng","example":"There is no evidence for this idea.","example_vi":"Không có bằng chứng cho ý này.","img":"🧷"},{"word":"microscope","ipa":"/ˈmaɪkrəskəʊp/","pos":"n","meaning":"kính hiển vi","example":"Look at the cells under a microscope.","example_vi":"Quan sát tế bào dưới kính hiển vi.","img":"🔬"}],"collocations":[{"phrase":"carry out research","meaning":"tiến hành nghiên cứu","example":"The team carried out research on bees.","example_vi":"Nhóm tiến hành nghiên cứu về loài ong.","img":"🐝"},{"phrase":"make a discovery","meaning":"có phát hiện","example":"He made an important discovery.","example_vi":"Ông ấy có một phát hiện quan trọng.","img":"🌟"},{"phrase":"scientific progress","meaning":"tiến bộ khoa học","example":"Scientific progress improves our lives.","example_vi":"Tiến bộ khoa học cải thiện cuộc sống.","img":"📈"},{"phrase":"space exploration","meaning":"thám hiểm vũ trụ","example":"Space exploration is very expensive.","example_vi":"Thám hiểm vũ trụ rất tốn kém.","img":"🛰️"},{"phrase":"test a theory","meaning":"kiểm chứng học thuyết","example":"Scientists test a theory with experiments.","example_vi":"Nhà khoa học kiểm chứng thuyết bằng thí nghiệm.","img":"✔️"}],"listening":[{"title":"A radio talk about bees","text":"Speaker: Today I want to talk about our research on bees. Over two years, my team studied forty hives in three provinces. We found that bees near rice fields produced twenty percent less honey than bees near fruit farms. We think the main reason is pesticides. Next year, we will work with farmers to test natural ways to protect crops, and we hope the results will help both farmers and bees.","questions":[{"q":"How long did the research last?","options":["One year","Two years","Three years","Four years"],"answer":1},{"q":"Where did bees produce less honey?","options":["Near fruit farms","Near rice fields","In cities","In forests"],"answer":1},{"q":"What does the speaker think is the main reason?","options":["Hot weather","Pesticides","Small hives","Old bees"],"answer":1}]}]},{"lesson":"Science & Research · B2","topic":"science","level":"B2","vocab":[{"word":"breakthrough","ipa":"/ˈbreɪkθruː/","pos":"n","meaning":"bước đột phá","example":"Scientists made a breakthrough in cancer research.","example_vi":"Nhà khoa học có đột phá trong nghiên cứu ung thư.","img":"💥"},{"word":"hypothesis","ipa":"/haɪˈpɒθəsɪs/","pos":"n","meaning":"giả thuyết","example":"The data supported their hypothesis.","example_vi":"Dữ liệu ủng hộ giả thuyết của họ.","img":"❔"},{"word":"innovation","ipa":"/ˌɪnəˈveɪʃn/","pos":"n","meaning":"sự đổi mới","example":"Innovation drives economic growth.","example_vi":"Đổi mới thúc đẩy tăng trưởng kinh tế.","img":"🛠️"},{"word":"genetic","ipa":"/dʒəˈnetɪk/","pos":"adj","meaning":"(thuộc) di truyền","example":"Some diseases are genetic.","example_vi":"Một số bệnh có tính di truyền.","img":"🧬"},{"word":"funding","ipa":"/ˈfʌndɪŋ/","pos":"n","meaning":"kinh phí","example":"The project lost its funding.","example_vi":"Dự án mất kinh phí.","img":"💰"},{"word":"ethical","ipa":"/ˈeθɪkl/","pos":"adj","meaning":"(thuộc) đạo đức","example":"Animal testing raises ethical questions.","example_vi":"Thử nghiệm trên động vật đặt ra câu hỏi đạo đức.","img":"🤔"},{"word":"analyse","ipa":"/ˈænəlaɪz/","pos":"v","meaning":"phân tích","example":"We need to analyse the data.","example_vi":"Ta cần phân tích dữ liệu.","img":"📈"},{"word":"satellite","ipa":"/ˈsætəlaɪt/","pos":"n","meaning":"vệ tinh","example":"Satellites help forecast the weather.","example_vi":"Vệ tinh giúp dự báo thời tiết.","img":"📡"}],"collocations":[{"phrase":"conduct an experiment","meaning":"tiến hành thí nghiệm","example":"They conducted an experiment on mice.","example_vi":"Họ tiến hành thí nghiệm trên chuột.","img":"🐁"},{"phrase":"a major breakthrough","meaning":"bước đột phá lớn","example":"The vaccine was a major breakthrough.","example_vi":"Vắc-xin là bước đột phá lớn.","img":"💉"},{"phrase":"animal testing","meaning":"thử nghiệm trên động vật","example":"Many people oppose animal testing.","example_vi":"Nhiều người phản đối thử nghiệm trên động vật.","img":"🐇"},{"phrase":"the scientific community","meaning":"cộng đồng khoa học","example":"The scientific community agrees on climate change.","example_vi":"Cộng đồng khoa học đồng thuận về biến đổi khí hậu.","img":"🌐"},{"phrase":"push the boundaries of knowledge","meaning":"mở rộng giới hạn tri thức","example":"Research pushes the boundaries of knowledge.","example_vi":"Nghiên cứu mở rộng giới hạn tri thức.","img":"🧱"}]},{"lesson":"Science & Research · C1","topic":"science","level":"C1","vocab":[{"word":"empirical","ipa":"/ɪmˈpɪrɪkl/","pos":"adj","meaning":"thực nghiệm","example":"There is little empirical evidence for the claim.","example_vi":"Có ít bằng chứng thực nghiệm cho nhận định này.","img":"📐"},{"word":"peer review","ipa":"/ˌpɪə rɪˈvjuː/","pos":"n","meaning":"bình duyệt","example":"Papers must pass peer review.","example_vi":"Bài báo phải qua bình duyệt.","img":"👓"},{"word":"replicate","ipa":"/ˈreplɪkeɪt/","pos":"v","meaning":"lặp lại (kết quả)","example":"Other labs failed to replicate the results.","example_vi":"Các lab khác không lặp lại được kết quả.","img":"📑"},{"word":"cutting-edge","ipa":"/ˌkʌtɪŋ ˈedʒ/","pos":"adj","meaning":"tiên tiến nhất","example":"They use cutting-edge technology.","example_vi":"Họ dùng công nghệ tiên tiến nhất.","img":"🔪"},{"word":"cloning","ipa":"/ˈkləʊnɪŋ/","pos":"n","meaning":"nhân bản vô tính","example":"Human cloning is banned in many countries.","example_vi":"Nhân bản người bị cấm ở nhiều nước.","img":"🐑"},{"word":"paradigm","ipa":"/ˈpærədaɪm/","pos":"n","meaning":"mô hình tư duy","example":"The discovery caused a paradigm shift.","example_vi":"Phát hiện gây ra sự thay đổi mô hình tư duy.","img":"🔀"},{"word":"rigorous","ipa":"/ˈrɪɡərəs/","pos":"adj","meaning":"chặt chẽ, nghiêm ngặt","example":"The study used rigorous methods.","example_vi":"Nghiên cứu dùng phương pháp chặt chẽ.","img":"🧮"},{"word":"unprecedented","ipa":"/ʌnˈpresɪdentɪd/","pos":"adj","meaning":"chưa từng có","example":"AI is developing at an unprecedented pace.","example_vi":"AI phát triển với tốc độ chưa từng có.","img":"🌠"}],"collocations":[{"phrase":"allocate funding to","meaning":"phân bổ kinh phí cho","example":"Governments should allocate more funding to research.","example_vi":"Chính phủ nên phân bổ thêm kinh phí cho nghiên cứu.","img":"🏦"},{"phrase":"far-reaching implications","meaning":"hệ quả sâu rộng","example":"Gene editing has far-reaching implications.","example_vi":"Chỉnh sửa gen có hệ quả sâu rộng.","img":"🌊"},{"phrase":"draw conclusions from","meaning":"rút ra kết luận từ","example":"We cannot draw conclusions from one study.","example_vi":"Không thể rút kết luận từ một nghiên cứu.","img":"🖊️"},{"phrase":"a controlled experiment","meaning":"thí nghiệm có đối chứng","example":"A controlled experiment isolates one variable.","example_vi":"Thí nghiệm đối chứng tách riêng một biến.","img":"🎛️"},{"phrase":"the pursuit of knowledge","meaning":"việc theo đuổi tri thức","example":"Pure science is the pursuit of knowledge.","example_vi":"Khoa học thuần tuý là theo đuổi tri thức.","img":"🏹"}]}]}
+{
+  "topic": "science",
+  "vi": "Khoa học",
+  "en": "Science & Research",
+  "emoji": "🔬",
+  "lessons": [
+    {
+      "lesson": "Science & Research · A2",
+      "topic": "science",
+      "level": "A2",
+      "vocab": [
+        {
+          "word": "science",
+          "ipa": "/ˈsaɪəns/",
+          "pos": "n",
+          "meaning": "khoa học",
+          "example": "Science is my favourite subject.",
+          "example_vi": "Khoa học là môn tôi thích nhất.",
+          "img": "🧪",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Không đếm được khi chỉ khoa học nói chung (không dùng \"a science\" hay \"sciences\"); đếm được khi chỉ một ngành cụ thể (natural sciences, social sciences).",
+          "ieltsUse": "Speaking Part 1 (School subjects) & Writing Task 2 về đầu tư giáo dục STEM và tiến bộ khoa học.",
+          "pitfall": "Không dùng mạo từ \"the\" khi nói chung về khoa học — viết \"Science plays a vital role\" chứ không viết \"The science plays...\".",
+          "examples": [
+            {
+              "en": "Science is my favourite subject.",
+              "vi": "Khoa học là môn tôi thích nhất."
+            },
+            {
+              "en": "Modern science has transformed how doctors diagnose and treat serious illnesses.",
+              "vi": "Khoa học hiện đại đã thay đổi hoàn toàn cách bác sĩ chẩn đoán và điều trị các căn bệnh nghiêm trọng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "modern science",
+              "vi": "khoa học hiện đại"
+            },
+            {
+              "phrase": "natural sciences",
+              "vi": "các ngành khoa học tự nhiên"
+            }
+          ],
+          "synonyms": [
+            "scientific field",
+            "knowledge",
+            "discipline"
+          ],
+          "family": [
+            "scientific (adj)",
+            "scientist (n)",
+            "scientifically (adv)"
+          ]
+        },
+        {
+          "word": "test",
+          "ipa": "/test/",
+          "pos": "n, v",
+          "meaning": "(sự) thử nghiệm",
+          "example": "We did a test in the lab.",
+          "example_vi": "Chúng tôi làm thí nghiệm trong phòng lab.",
+          "img": "🧫",
+          "posVi": "Danh từ đếm được · Ngoại động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Danh từ đi với động từ \"do/run/conduct/carry out a test (on sth)\"; động từ theo sau trực tiếp là tân ngữ: test a product/hypothesis/sample.",
+          "ieltsUse": "Speaking Part 1–2 & Writing Task 2 về kiểm định dược phẩm, an toàn sản phẩm hoặc đánh giá học sinh.",
+          "pitfall": "Trong văn viết học thuật IELTS, thay \"do a test\" bằng \"conduct a test\" hoặc \"run clinical trials\" để nâng điểm Lexical Resource.",
+          "examples": [
+            {
+              "en": "We did a test in the lab.",
+              "vi": "Chúng tôi làm thí nghiệm trong phòng lab."
+            },
+            {
+              "en": "Pharmaceutical companies must test new vaccines thoroughly before releasing them to the public.",
+              "vi": "Các công ty dược phẩm phải kiểm nghiệm kỹ lưỡng vắc-xin mới trước khi đưa ra thị trường."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "conduct a test",
+              "vi": "tiến hành kiểm tra, thử nghiệm"
+            },
+            {
+              "phrase": "blood test",
+              "vi": "xét nghiệm máu"
+            }
+          ],
+          "synonyms": [
+            "trial",
+            "experiment",
+            "examine"
+          ],
+          "family": [
+            "testing (n)",
+            "tester (n)",
+            "untested (adj)"
+          ]
+        },
+        {
+          "word": "space",
+          "ipa": "/speɪs/",
+          "pos": "n",
+          "meaning": "vũ trụ",
+          "example": "I want to travel into space.",
+          "example_vi": "Tôi muốn bay vào vũ trụ.",
+          "img": "🚀",
+          "posVi": "Danh từ không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Khi mang nghĩa \"vũ trụ, không gian ngoài Trái Đất\", luôn KHÔNG có mạo từ \"the\": in space, travel into space, outer space.",
+          "ieltsUse": "Writing Task 2 kinh điển về ngân sách thám hiểm vũ trụ (space exploration vs. solving poverty on Earth).",
+          "pitfall": "Người học hay viết nhầm \"in the space\" khi nói về vũ trụ — ĐÚNG là \"in space\" (chỉ dùng \"the space\" khi chỉ một khoảng trống cụ thể).",
+          "examples": [
+            {
+              "en": "I want to travel into space.",
+              "vi": "Tôi muốn bay vào vũ trụ."
+            },
+            {
+              "en": "Billions of dollars are spent every year on sending satellites and astronauts into space.",
+              "vi": "Hàng tỷ đô la được chi mỗi năm để đưa vệ tinh và phi hành gia vào vũ trụ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "outer space",
+              "vi": "không gian vũ trụ bên ngoài"
+            },
+            {
+              "phrase": "space mission",
+              "vi": "sứ mệnh không gian"
+            }
+          ],
+          "synonyms": [
+            "outer space",
+            "the cosmos",
+            "the universe"
+          ],
+          "family": [
+            "spacecraft (n)",
+            "spaceship (n)",
+            "spatial (adj)"
+          ]
+        },
+        {
+          "word": "planet",
+          "ipa": "/ˈplænɪt/",
+          "pos": "n",
+          "meaning": "hành tinh",
+          "example": "Mars is a red planet.",
+          "example_vi": "Sao Hoả là hành tinh đỏ.",
+          "img": "🪐",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Đứng trước tên hành tinh không cần mạo từ (Mars, Venus), nhưng dùng \"the planet\" để chỉ Trái Đất (protect the planet, on the planet).",
+          "ieltsUse": "Writing Task 2 chủ đề môi trường (protecting our planet) và thiên văn học (habitable planets).",
+          "examples": [
+            {
+              "en": "Mars is a red planet.",
+              "vi": "Sao Hoả là hành tinh đỏ."
+            },
+            {
+              "en": "Astronomers are searching for another habitable planet outside our solar system.",
+              "vi": "Các nhà thiên văn học đang tìm kiếm một hành tinh khác có thể sinh sống ngoài hệ Mặt Trời."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "protect the planet",
+              "vi": "bảo vệ hành tinh Trái Đất"
+            },
+            {
+              "phrase": "habitable planet",
+              "vi": "hành tinh có thể sinh sống"
+            }
+          ],
+          "synonyms": [
+            "world",
+            "celestial body",
+            "globe"
+          ],
+          "family": [
+            "planetary (adj)",
+            "exoplanet (n)"
+          ]
+        },
+        {
+          "word": "star",
+          "ipa": "/stɑː/",
+          "pos": "n",
+          "meaning": "ngôi sao",
+          "example": "We can see many stars tonight.",
+          "example_vi": "Tối nay thấy nhiều sao.",
+          "img": "⭐",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ thiên thể tự phát sáng (khác với hành tinh); thường dùng trong cụm \"under the stars\", \"shooting star\", \"distant stars\".",
+          "ieltsUse": "Speaking Part 1/2 chủ đề Sky & Stars (hay hỏi về ngắm sao, ô nhiễm ánh sáng ở thành phố).",
+          "examples": [
+            {
+              "en": "We can see many stars tonight.",
+              "vi": "Tối nay thấy nhiều sao."
+            },
+            {
+              "en": "Light pollution in major cities makes it almost impossible to observe distant stars at night.",
+              "vi": "Ô nhiễm ánh sáng ở các thành phố lớn khiến việc quan sát những ngôi sao xa vào ban đêm gần như bất khả thi."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "distant stars",
+              "vi": "những ngôi sao ở xa"
+            },
+            {
+              "phrase": "under the stars",
+              "vi": "dưới bầu trời đầy sao"
+            }
+          ],
+          "synonyms": [
+            "celestial body",
+            "sun"
+          ],
+          "family": [
+            "starry (adj)",
+            "stargazing (n)",
+            "starlight (n)"
+          ]
+        },
+        {
+          "word": "machine",
+          "ipa": "/məˈʃiːn/",
+          "pos": "n",
+          "meaning": "máy móc",
+          "example": "This machine makes coffee.",
+          "example_vi": "Máy này pha cà phê.",
+          "img": "⚙️",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ thiết bị cơ khí hoặc điện tử làm một việc cụ thể (washing machine, vending machine); khi nói chung đến hệ thống máy móc công nghiệp, dùng danh từ không đếm được \"machinery\".",
+          "ieltsUse": "Writing Task 2 về tự động hóa (machines replacing human workers) & Task 1 mô tả quy trình sản xuất.",
+          "pitfall": "Phân biệt \"machine\" (đếm được: a machine, machines) với \"machinery\" (không đếm được: heavy machinery, KHÔNG thêm -s).",
+          "examples": [
+            {
+              "en": "This machine makes coffee.",
+              "vi": "Máy này pha cà phê."
+            },
+            {
+              "en": "Automated machines can now assemble car parts far faster and more accurately than human workers.",
+              "vi": "Các cỗ máy tự động hiện nay có thể lắp ráp linh kiện ô tô nhanh và chính xác hơn nhiều so với công nhân."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "automated machine",
+              "vi": "máy tự động"
+            },
+            {
+              "phrase": "operate a machine",
+              "vi": "vận hành máy móc"
+            }
+          ],
+          "synonyms": [
+            "device",
+            "apparatus",
+            "equipment"
+          ],
+          "family": [
+            "machinery (n)",
+            "mechanic (n)",
+            "mechanical (adj)"
+          ]
+        },
+        {
+          "word": "idea",
+          "ipa": "/aɪˈdɪə/",
+          "pos": "n",
+          "meaning": "ý tưởng",
+          "example": "That's a great idea!",
+          "example_vi": "Ý tưởng tuyệt vời!",
+          "img": "💡",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Đi với nhiều động từ tự nhiên: come up with an idea (nảy ra ý tưởng), have no idea (không biết gì), put an idea into practice (đưa vào thực tế).",
+          "ieltsUse": "Speaking Part 1–3; trong Writing Task 2 nên nâng cấp thành \"concept\", \"notion\" hoặc \"proposal\" để tránh lặp từ.",
+          "examples": [
+            {
+              "en": "That's a great idea!",
+              "vi": "Ý tưởng tuyệt vời!"
+            },
+            {
+              "en": "Great scientific discoveries often begin with a simple idea that challenges conventional wisdom.",
+              "vi": "Những khám phá khoa học vĩ đại thường bắt đầu từ một ý tưởng đơn giản thách thức quan niệm thông thường."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "come up with an idea",
+              "vi": "nảy ra một ý tưởng"
+            },
+            {
+              "phrase": "put an idea into practice",
+              "vi": "đưa ý tưởng vào thực tế"
+            }
+          ],
+          "synonyms": [
+            "concept",
+            "notion",
+            "thought"
+          ],
+          "family": [
+            "ideal (adj, n)",
+            "idealistic (adj)",
+            "ideology (n)"
+          ]
+        },
+        {
+          "word": "discover",
+          "ipa": "/dɪˈskʌvə/",
+          "pos": "v",
+          "meaning": "phát hiện",
+          "example": "Scientists discovered a new fish.",
+          "example_vi": "Các nhà khoa học phát hiện loài cá mới.",
+          "img": "🐠",
+          "posVi": "Ngoại động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Theo sau bởi danh từ (discover a cure/planet) hoặc mệnh đề \"that\" (discover that...); chỉ việc tìm ra thứ ĐÃ tồn tại sẵn trong tự nhiên.",
+          "ieltsUse": "Writing Task 2 & Reading chủ đề khoa học, lịch sử, y học — rất hay xuất hiện ở dạng bị động (was discovered by...).",
+          "pitfall": "Không nhầm \"discover\" (phát hiện ra cái đã có sẵn, như penicillin, hành tinh mới) với \"invent\" (phát minh ra cái chưa từng tồn tại, như điện thoại).",
+          "examples": [
+            {
+              "en": "Scientists discovered a new fish.",
+              "vi": "Các nhà khoa học phát hiện loài cá mới."
+            },
+            {
+              "en": "Marine biologists recently discovered several rare species living near deep-sea thermal vents.",
+              "vi": "Các nhà sinh vật học biển gần đây đã phát hiện một vài loài quý hiếm sống gần miệng phun thủy nhiệt dưới đáy biển."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "discover a cure",
+              "vi": "tìm ra phương pháp chữa bệnh"
+            },
+            {
+              "phrase": "newly discovered",
+              "vi": "mới được phát hiện"
+            }
+          ],
+          "synonyms": [
+            "uncover",
+            "detect",
+            "identify"
+          ],
+          "antonyms": [
+            "conceal",
+            "overlook"
+          ],
+          "family": [
+            "discovery (n)",
+            "discoverer (n)",
+            "undiscovered (adj)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "do an experiment",
+          "meaning": "làm thí nghiệm",
+          "example": "We did an experiment with water.",
+          "example_vi": "Chúng tôi làm thí nghiệm với nước.",
+          "img": "🧪",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Luôn dùng động từ \"do\" (ở mức A2–B1) hoặc \"conduct/carry out\" (ở mức B2–C1); không dùng \"make an experiment\".",
+          "ieltsUse": "Speaking Part 1–2 về môn Hóa/Lý ở trường; sang Writing Task 2 nên nâng cấp thành \"conduct an experiment\".",
+          "pitfall": "Lỗi dịch từng từ tiếng Việt \"làm thí nghiệm\" thành \"make an experiment\" — ĐÚNG phải là \"do/conduct an experiment\".",
+          "examples": [
+            {
+              "en": "We did an experiment with water.",
+              "vi": "Chúng tôi làm thí nghiệm với nước."
+            },
+            {
+              "en": "High school students learn science much better when they can do an experiment themselves.",
+              "vi": "Học sinh trung học học khoa học tốt hơn nhiều khi các em có thể tự tay làm thí nghiệm."
+            }
+          ],
+          "synonyms": [
+            "conduct an experiment",
+            "run a lab test"
+          ]
+        },
+        {
+          "phrase": "find out",
+          "meaning": "tìm ra",
+          "example": "Let's find out how it works.",
+          "example_vi": "Cùng tìm hiểu nó hoạt động thế nào.",
+          "img": "🔎",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Cụm động từ đa dụng mang nghĩa tìm hiểu thông tin/sự thật; thường đi với từ để hỏi (find out how/why/what...) hoặc mệnh đề \"that\".",
+          "ieltsUse": "Rất tự nhiên trong Speaking Part 1–2; trong Writing Task 2 nên thay bằng \"discover\", \"determine\" hoặc \"ascertain\".",
+          "examples": [
+            {
+              "en": "Let's find out how it works.",
+              "vi": "Cùng tìm hiểu nó hoạt động thế nào."
+            },
+            {
+              "en": "Researchers analysed soil samples to find out why the local crops were failing.",
+              "vi": "Các nhà nghiên cứu phân tích mẫu đất để tìm ra nguyên nhân khiến cây trồng địa phương mất mùa."
+            }
+          ],
+          "synonyms": [
+            "discover",
+            "uncover",
+            "determine"
+          ]
+        },
+        {
+          "phrase": "look through a telescope",
+          "meaning": "nhìn qua kính thiên văn",
+          "example": "I looked through a telescope at the moon.",
+          "example_vi": "Tôi nhìn mặt trăng qua kính thiên văn.",
+          "img": "🔭",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Đi với giới từ \"through\" (nhìn xuyên qua thấu kính) và \"at\" cho vật thể được quan sát: look through a telescope at the stars.",
+          "ieltsUse": "Speaking Part 1–2 chủ đề Sky, Space & Science museums — giúp miêu tả trải nghiệm trực quan, sinh động.",
+          "pitfall": "Không dùng \"look in/into a telescope\"; giới từ chuẩn khi quan sát qua dụng cụ quang học là \"through\".",
+          "examples": [
+            {
+              "en": "I looked through a telescope at the moon.",
+              "vi": "Tôi nhìn mặt trăng qua kính thiên văn."
+            },
+            {
+              "en": "When I first looked through a telescope at Saturn’s rings, I became fascinated by astronomy.",
+              "vi": "Khi lần đầu nhìn qua kính thiên văn thấy vành đai sao Thổ, tôi đã bị thiên văn học cuốn hút."
+            }
+          ],
+          "synonyms": [
+            "observe via a telescope",
+            "peer through a telescope"
+          ]
+        },
+        {
+          "phrase": "solve a problem",
+          "meaning": "giải quyết vấn đề",
+          "example": "Science helps us solve problems.",
+          "example_vi": "Khoa học giúp ta giải quyết vấn đề.",
+          "img": "🧩",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Động từ chuẩn đi với \"problem\" là \"solve/tackle/address/resolve\"; chú ý không nói \"solve a question\" (dùng \"answer a question\").",
+          "ieltsUse": "Dùng ở mọi bài Writing Task 2 dạng Problem–Solution; nâng cấp lên \"tackle/resolve complex problems\" cho Band 7.0+.",
+          "examples": [
+            {
+              "en": "Science helps us solve problems.",
+              "vi": "Khoa học giúp ta giải quyết vấn đề."
+            },
+            {
+              "en": "International cooperation is essential to solve global problems such as climate change and pandemics.",
+              "vi": "Hợp tác quốc tế là điều thiết yếu để giải quyết các vấn đề toàn cầu như biến đổi khí hậu và đại dịch."
+            }
+          ],
+          "synonyms": [
+            "resolve an issue",
+            "tackle a problem"
+          ]
+        },
+        {
+          "phrase": "take notes",
+          "meaning": "ghi chép",
+          "example": "Take notes during the experiment.",
+          "example_vi": "Ghi chép trong lúc thí nghiệm.",
+          "img": "📝",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Luôn để \"notes\" ở số nhiều (take notes on sth, make notes); không dùng \"write notes\" khi nói việc ghi chép bài giảng hay quan sát thí nghiệm.",
+          "ieltsUse": "Listening Section 1–3 (ngữ cảnh sinh viên thảo luận) & Speaking Part 1 về thói quen học tập.",
+          "pitfall": "Tránh viết \"take note\" (mang nghĩa khác: \"lưu tâm, để ý đến\"); muốn nói ghi chép phải có \"-s\": \"take notes\".",
+          "examples": [
+            {
+              "en": "Take notes during the experiment.",
+              "vi": "Ghi chép trong lúc thí nghiệm."
+            },
+            {
+              "en": "Students are advised to take detailed notes while observing chemical reactions in the laboratory.",
+              "vi": "Học sinh được khuyên nên ghi chép chi tiết trong khi quan sát các phản ứng hóa học trong phòng thí nghiệm."
+            }
+          ],
+          "synonyms": [
+            "make notes",
+            "jot down observations"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Science & Research · B1",
+      "topic": "science",
+      "level": "B1",
+      "vocab": [
+        {
+          "word": "scientist",
+          "ipa": "/ˈsaɪəntɪst/",
+          "pos": "n",
+          "meaning": "nhà khoa học",
+          "example": "She wants to be a scientist.",
+          "example_vi": "Cô ấy muốn làm nhà khoa học.",
+          "img": "👩‍🔬",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Có thể ghép với lĩnh vực phía trước để chỉ chuyên ngành: climate scientist, computer scientist, research scientist.",
+          "ieltsUse": "Speaking Part 2 (Describe a scientist you admire) & Writing Task 2 về vai trò của giới khoa học trong xã hội.",
+          "examples": [
+            {
+              "en": "She wants to be a scientist.",
+              "vi": "Cô ấy muốn làm nhà khoa học."
+            },
+            {
+              "en": "Leading climate scientists warn that global temperatures could rise faster than previously predicted.",
+              "vi": "Các nhà khoa học khí hậu hàng đầu cảnh báo rằng nhiệt độ toàn cầu có thể tăng nhanh hơn dự báo trước đây."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "leading scientist",
+              "vi": "nhà khoa học hàng đầu"
+            },
+            {
+              "phrase": "climate scientist",
+              "vi": "nhà khoa học khí hậu"
+            }
+          ],
+          "synonyms": [
+            "researcher",
+            "scholar",
+            "specialist"
+          ],
+          "family": [
+            "science (n)",
+            "scientific (adj)",
+            "scientifically (adv)"
+          ]
+        },
+        {
+          "word": "invention",
+          "ipa": "/ɪnˈvenʃn/",
+          "pos": "n",
+          "meaning": "phát minh",
+          "example": "The phone is a great invention.",
+          "example_vi": "Điện thoại là phát minh vĩ đại.",
+          "img": "📞",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Đếm được khi chỉ sản phẩm/phát minh cụ thể (a groundbreaking invention); không đếm được khi chỉ năng lực sáng chế hoặc sự bịa đặt.",
+          "ieltsUse": "Speaking Part 2 (An important invention) & Writing Task 2 về tác động của công nghệ đối với đời sống hiện đại.",
+          "pitfall": "Nhớ cặp phân biệt: \"the invention of the internet\" (tạo ra cái mới) nhưng \"the discovery of electricity/DNA\" (tìm ra thứ có sẵn).",
+          "examples": [
+            {
+              "en": "The phone is a great invention.",
+              "vi": "Điện thoại là phát minh vĩ đại."
+            },
+            {
+              "en": "The invention of the printing press allowed knowledge to spread rapidly across Europe.",
+              "vi": "Phát minh ra máy in đã giúp tri thức lan truyền nhanh chóng khắp châu Âu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "groundbreaking invention",
+              "vi": "phát minh mang tính đột phá"
+            },
+            {
+              "phrase": "the invention of",
+              "vi": "sự phát minh ra (cái gì)"
+            }
+          ],
+          "synonyms": [
+            "creation",
+            "innovation",
+            "device"
+          ],
+          "family": [
+            "invent (v)",
+            "inventor (n)",
+            "inventive (adj)"
+          ]
+        },
+        {
+          "word": "laboratory",
+          "ipa": "/ləˈbɒrətri/",
+          "pos": "n",
+          "meaning": "phòng thí nghiệm",
+          "example": "The laboratory is on the third floor.",
+          "example_vi": "Phòng thí nghiệm ở tầng ba.",
+          "img": "🏫",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Thường viết tắt là \"lab\" trong văn nói, nhưng nên viết đầy đủ \"laboratory\" trong IELTS Writing. Hay đi với giới từ \"in a laboratory\" hoặc đứng trước danh từ (laboratory tests/equipment).",
+          "ieltsUse": "Writing Task 2 về thử nghiệm khoa học, dược phẩm và giáo dục thực hành trong trường học.",
+          "pitfall": "Chú ý phát âm Anh-Anh /ləˈbɒrətri/ (nhấn âm 2, rút gọn 4 âm tiết) khác với Anh-Mỹ /ˈlæbrətɔːri/ (nhấn âm 1).",
+          "examples": [
+            {
+              "en": "The laboratory is on the third floor.",
+              "vi": "Phòng thí nghiệm ở tầng ba."
+            },
+            {
+              "en": "Under controlled laboratory conditions, the new solar cell achieved an impressive efficiency rate.",
+              "vi": "Trong điều kiện phòng thí nghiệm được kiểm soát, pin mặt trời mới đạt tỷ lệ hiệu suất ấn tượng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "laboratory conditions",
+              "vi": "điều kiện phòng thí nghiệm"
+            },
+            {
+              "phrase": "research laboratory",
+              "vi": "phòng thí nghiệm nghiên cứu"
+            }
+          ],
+          "synonyms": [
+            "lab",
+            "research facility",
+            "testing centre"
+          ],
+          "family": [
+            "lab (n)"
+          ]
+        },
+        {
+          "word": "research",
+          "ipa": "/rɪˈsɜːtʃ/",
+          "pos": "n, v",
+          "meaning": "(sự) nghiên cứu",
+          "example": "They research new medicines.",
+          "example_vi": "Họ nghiên cứu thuốc mới.",
+          "img": "📚",
+          "posVi": "Danh từ không đếm được · Ngoại động từ",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Danh từ KHÔNG đếm được (dùng \"a piece of research\", \"extensive research\", đi với giới từ \"into/on\"). Động từ dùng trực tiếp với tân ngữ: research a topic (KHÔNG cần \"about\").",
+          "ieltsUse": "Từ khóa cốt lõi của IELTS Reading, Listening Section 3–4 (bài thảo luận học thuật) và Writing Task 2.",
+          "pitfall": "Lỗi kinh điển của thí sinh Việt: viết \"a research\" hoặc \"researches\" — ĐÚNG là \"research\" (không \"a\", không \"-es\"), dùng \"studies\" nếu cần số nhiều.",
+          "examples": [
+            {
+              "en": "They research new medicines.",
+              "vi": "Họ nghiên cứu thuốc mới."
+            },
+            {
+              "en": "Extensive research into renewable energy is essential for reducing our reliance on fossil fuels.",
+              "vi": "Nghiên cứu sâu rộng về năng lượng tái tạo là điều thiết yếu để giảm sự phụ thuộc vào nhiên liệu hóa thạch."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "conduct research into",
+              "vi": "tiến hành nghiên cứu về"
+            },
+            {
+              "phrase": "extensive research",
+              "vi": "nghiên cứu sâu rộng"
+            }
+          ],
+          "synonyms": [
+            "investigation",
+            "study",
+            "inquiry"
+          ],
+          "family": [
+            "researcher (n)",
+            "well-researched (adj)"
+          ]
+        },
+        {
+          "word": "result",
+          "ipa": "/rɪˈzʌlt/",
+          "pos": "n",
+          "meaning": "kết quả",
+          "example": "The results were surprising.",
+          "example_vi": "Kết quả thật bất ngờ.",
+          "img": "📊",
+          "posVi": "Danh từ đếm được · Nội động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Danh từ hay dùng trong cụm \"as a result (of sth)\" (kết quả là), \"yield/produce results\". Động từ đi với \"in\" (dẫn đến kết quả) và \"from\" (bắt nguồn từ nguyên nhân).",
+          "ieltsUse": "Writing Task 1 & Task 2 để diễn đạt quan hệ nguyên nhân – kết quả cực kỳ mạch lạc (Band 7.0+).",
+          "pitfall": "Dễ nhầm hai giới từ: \"A results IN B\" (A gây ra B) ngược hẳn với \"B results FROM A\" (B xuất phát từ A).",
+          "examples": [
+            {
+              "en": "The results were surprising.",
+              "vi": "Kết quả thật bất ngờ."
+            },
+            {
+              "en": "Long-term exposure to air pollution can result in serious respiratory conditions.",
+              "vi": "Tiếp xúc lâu dài với ô nhiễm không khí có thể dẫn đến các bệnh hô hấp nghiêm trọng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "as a result of",
+              "vi": "do kết quả của"
+            },
+            {
+              "phrase": "promising results",
+              "vi": "những kết quả đầy hứa hẹn"
+            }
+          ],
+          "synonyms": [
+            "outcome",
+            "finding",
+            "consequence"
+          ],
+          "antonyms": [
+            "cause",
+            "origin"
+          ],
+          "family": [
+            "resultant (adj)",
+            "resulting (adj)"
+          ]
+        },
+        {
+          "word": "theory",
+          "ipa": "/ˈθɪəri/",
+          "pos": "n",
+          "meaning": "học thuyết",
+          "example": "Einstein's theory changed physics.",
+          "example_vi": "Thuyết của Einstein thay đổi vật lý.",
+          "img": "🧠",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Đếm được khi chỉ một học thuyết (put forward/develop/disprove a theory); không đếm được trong cụm \"in theory\" (về mặt lý thuyết, thường đối lập với \"in practice\").",
+          "ieltsUse": "Writing Task 2 (đối chiếu \"in theory\" vs. \"in practice\" giúp lập luận sắc bén đạt Band 7.5+) và Reading khoa học.",
+          "examples": [
+            {
+              "en": "Einstein's theory changed physics.",
+              "vi": "Thuyết của Einstein thay đổi vật lý."
+            },
+            {
+              "en": "In theory, the policy should lower carbon emissions, but in practice it is difficult to enforce.",
+              "vi": "Về mặt lý thuyết, chính sách này sẽ giảm khí thải carbon, nhưng trên thực tế rất khó thực thi."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "in theory",
+              "vi": "về mặt lý thuyết"
+            },
+            {
+              "phrase": "put forward a theory",
+              "vi": "đưa ra một học thuyết"
+            }
+          ],
+          "synonyms": [
+            "concept",
+            "principle",
+            "framework"
+          ],
+          "antonyms": [
+            "practice",
+            "fact"
+          ],
+          "family": [
+            "theoretical (adj)",
+            "theorist (n)",
+            "theorise (v)"
+          ],
+          "pitfall": "Tránh nhầm \"theory\" (học thuyết khoa học đã có cơ sở hệ thống) với \"hypothesis\" (giả thuyết ban đầu mới đặt ra để kiểm chứng)."
+        },
+        {
+          "word": "evidence",
+          "ipa": "/ˈevɪdəns/",
+          "pos": "n",
+          "meaning": "bằng chứng",
+          "example": "There is no evidence for this idea.",
+          "example_vi": "Không có bằng chứng cho ý này.",
+          "img": "🧷",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Danh từ KHÔNG đếm được: dùng \"clear/compelling/scientific evidence of/for sth\" hoặc \"evidence to suggest/show that...\". Muốn đếm dùng \"a piece of evidence\".",
+          "ieltsUse": "Từ vàng trong IELTS Writing Task 2 & Reading (câu hỏi TRUE/FALSE/NOT GIVEN thường kiểm tra lập luận có bằng chứng hay không).",
+          "pitfall": "Tuyệt đối KHÔNG viết \"an evidence\" hay \"evidences\" — động từ đi sau luôn chia số ít: \"The evidence shows that...\".",
+          "examples": [
+            {
+              "en": "There is no evidence for this idea.",
+              "vi": "Không có bằng chứng cho ý này."
+            },
+            {
+              "en": "There is compelling scientific evidence that regular sleep improves memory consolidation.",
+              "vi": "Có bằng chứng khoa học thuyết phục cho thấy giấc ngủ đều đặn giúp củng cố trí nhớ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "compelling evidence",
+              "vi": "bằng chứng thuyết phục"
+            },
+            {
+              "phrase": "scientific evidence",
+              "vi": "bằng chứng khoa học"
+            }
+          ],
+          "synonyms": [
+            "proof",
+            "data",
+            "indication"
+          ],
+          "family": [
+            "evident (adj)",
+            "evidently (adv)"
+          ]
+        },
+        {
+          "word": "microscope",
+          "ipa": "/ˈmaɪkrəskəʊp/",
+          "pos": "n",
+          "meaning": "kính hiển vi",
+          "example": "Look at the cells under a microscope.",
+          "example_vi": "Quan sát tế bào dưới kính hiển vi.",
+          "img": "🔬",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Đi với giới từ \"under\": examine/observe/view sth under a microscope; còn dùng nghĩa bóng \"put sth under the microscope\" (soi xét cực kỳ kỹ lưỡng).",
+          "ieltsUse": "Listening Section 3–4 (bài giảng sinh học/y học) & Speaking Part 1–2 về các tiết thực hành khoa học ở trường.",
+          "examples": [
+            {
+              "en": "Look at the cells under a microscope.",
+              "vi": "Quan sát tế bào dưới kính hiển vi."
+            },
+            {
+              "en": "Using a high-powered electron microscope, researchers were able to observe the structure of the virus.",
+              "vi": "Bằng kính hiển vi điện tử công suất cao, các nhà nghiên cứu đã quan sát được cấu trúc của vi-rút."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "under a microscope",
+              "vi": "dưới kính hiển vi"
+            },
+            {
+              "phrase": "electron microscope",
+              "vi": "kính hiển vi điện tử"
+            }
+          ],
+          "synonyms": [
+            "magnifying instrument",
+            "optical lens"
+          ],
+          "family": [
+            "microscopic (adj)",
+            "microscopy (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "carry out research",
+          "meaning": "tiến hành nghiên cứu",
+          "example": "The team carried out research on bees.",
+          "example_vi": "Nhóm tiến hành nghiên cứu về loài ong.",
+          "img": "🐝",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Cụm động từ học thuật chuẩn đi với giới từ \"into/on\" (carry out research into cancer/on marine life); tự nhiên và trang trọng hơn \"do research\".",
+          "ieltsUse": "Writing Task 2 & Listening Section 3–4 — giúp bài viết đạt văn phong học thuật chuẩn Band 7.0.",
+          "examples": [
+            {
+              "en": "The team carried out research on bees.",
+              "vi": "Nhóm tiến hành nghiên cứu về loài ong."
+            },
+            {
+              "en": "Universities should receive adequate funding to carry out independent research into clean energy.",
+              "vi": "Các trường đại học nên nhận đủ kinh phí để tiến hành nghiên cứu độc lập về năng lượng sạch."
+            }
+          ],
+          "synonyms": [
+            "conduct research",
+            "undertake a study"
+          ],
+          "pitfall": "Không thêm mạo từ \"a\" hay \"-es\" vào \"research\" — viết \"carry out research\", không viết \"carry out a research\"."
+        },
+        {
+          "phrase": "make a discovery",
+          "meaning": "có phát hiện",
+          "example": "He made an important discovery.",
+          "example_vi": "Ông ấy có một phát hiện quan trọng.",
+          "img": "🌟",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Luôn kết hợp động từ \"make\" với \"discovery\" (make a major/groundbreaking/accidental discovery), không dùng \"do\" hay \"find a discovery\".",
+          "ieltsUse": "Speaking Part 2–3 & Writing Task 2 chủ đề Science & History — cách danh từ hóa rất tốt cho động từ \"discover\".",
+          "pitfall": "Người học hay viết \"find a discovery\" (lặp nghĩa); chuẩn collocation luôn là \"make a discovery\".",
+          "examples": [
+            {
+              "en": "He made an important discovery.",
+              "vi": "Ông ấy có một phát hiện quan trọng."
+            },
+            {
+              "en": "Archaeologists recently made a remarkable discovery beneath an ancient temple in central Vietnam.",
+              "vi": "Các nhà khảo cổ học gần đây đã có một phát hiện đáng chú ý bên dưới một ngôi đền cổ ở miền Trung Việt Nam."
+            }
+          ],
+          "synonyms": [
+            "uncover something new",
+            "achieve a breakthrough"
+          ]
+        },
+        {
+          "phrase": "scientific progress",
+          "meaning": "tiến bộ khoa học",
+          "example": "Scientific progress improves our lives.",
+          "example_vi": "Tiến bộ khoa học cải thiện cuộc sống.",
+          "img": "📈",
+          "posVi": "Cụm danh từ",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Danh từ \"progress\" không đếm được (KHÔNG viết \"a scientific progress\"); thường đi với các động từ \"drive/accelerate/hinder scientific progress\".",
+          "ieltsUse": "Writing Task 2 về tác động của khoa học đến đạo đức, đời sống con người và môi trường.",
+          "pitfall": "Không thêm mạo từ \"a\" hay \"-s\" vào \"progress\" — viết \"Scientific progress has brought...\" chứ không viết \"A scientific progress...\".",
+          "examples": [
+            {
+              "en": "Scientific progress improves our lives.",
+              "vi": "Tiến bộ khoa học cải thiện cuộc sống."
+            },
+            {
+              "en": "While scientific progress has extended human life expectancy, it has also introduced complex ethical dilemmas.",
+              "vi": "Dù tiến bộ khoa học đã kéo dài tuổi thọ con người, nó cũng mang lại nhiều tình huống đạo đức phức tạp."
+            }
+          ],
+          "synonyms": [
+            "scientific advancement",
+            "technological evolution"
+          ]
+        },
+        {
+          "phrase": "space exploration",
+          "meaning": "thám hiểm vũ trụ",
+          "example": "Space exploration is very expensive.",
+          "example_vi": "Thám hiểm vũ trụ rất tốn kém.",
+          "img": "🛰️",
+          "posVi": "Cụm danh từ",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Danh từ không đếm được chỉ hoạt động nghiên cứu và khám phá vũ trụ; thường đi với \"invest in / fund / justify space exploration\".",
+          "ieltsUse": "Một trong những đề Writing Task 2 kinh điển nhất của IELTS (\"Is space exploration a waste of taxpayers’ money?\").",
+          "examples": [
+            {
+              "en": "Space exploration is very expensive.",
+              "vi": "Thám hiểm vũ trụ rất tốn kém."
+            },
+            {
+              "en": "Critics argue that governments should prioritise healthcare and education over costly space exploration.",
+              "vi": "Những người phản đối cho rằng chính phủ nên ưu tiên y tế và giáo dục hơn là việc thám hiểm vũ trụ tốn kém."
+            }
+          ],
+          "synonyms": [
+            "space research",
+            "space missions"
+          ]
+        },
+        {
+          "phrase": "test a theory",
+          "meaning": "kiểm chứng học thuyết",
+          "example": "Scientists test a theory with experiments.",
+          "example_vi": "Nhà khoa học kiểm chứng thuyết bằng thí nghiệm.",
+          "img": "✔️",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Dùng khi kiểm chứng xem một học thuyết có đúng với dữ liệu thực tế hay không (test a theory through experiments / against real-world data).",
+          "ieltsUse": "IELTS Reading về phương pháp khoa học & Listening Section 3–4 thảo luận đề tài nghiên cứu.",
+          "examples": [
+            {
+              "en": "Scientists test a theory with experiments.",
+              "vi": "Nhà khoa học kiểm chứng thuyết bằng thí nghiệm."
+            },
+            {
+              "en": "The research team designed a series of computer simulations to test their theory about ocean currents.",
+              "vi": "Nhóm nghiên cứu đã thiết kế hàng loạt mô phỏng máy tính để kiểm chứng học thuyết của họ về các dòng hải lưu."
+            }
+          ],
+          "synonyms": [
+            "verify a theory",
+            "evaluate a hypothesis"
+          ]
+        }
+      ],
+      "listening": [
+        {
+          "title": "A radio talk about bees",
+          "text": "Speaker: Today I want to talk about our research on bees. Over two years, my team studied forty hives in three provinces. We found that bees near rice fields produced twenty percent less honey than bees near fruit farms. We think the main reason is pesticides. Next year, we will work with farmers to test natural ways to protect crops, and we hope the results will help both farmers and bees.",
+          "questions": [
+            {
+              "q": "How long did the research last?",
+              "options": [
+                "One year",
+                "Two years",
+                "Three years",
+                "Four years"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Where did bees produce less honey?",
+              "options": [
+                "Near fruit farms",
+                "Near rice fields",
+                "In cities",
+                "In forests"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What does the speaker think is the main reason?",
+              "options": [
+                "Hot weather",
+                "Pesticides",
+                "Small hives",
+                "Old bees"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Science & Research · B2",
+      "topic": "science",
+      "level": "B2",
+      "vocab": [
+        {
+          "word": "breakthrough",
+          "ipa": "/ˈbreɪkθruː/",
+          "pos": "n",
+          "meaning": "bước đột phá",
+          "example": "Scientists made a breakthrough in cancer research.",
+          "example_vi": "Nhà khoa học có đột phá trong nghiên cứu ung thư.",
+          "img": "💥",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Thường đi với động từ \"make/achieve a breakthrough in + lĩnh vực\" (make a major breakthrough in medicine/AI).",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về y học, năng lượng sạch, trí tuệ nhân tạo — nâng cấp mạnh cho \"big discovery\".",
+          "examples": [
+            {
+              "en": "Scientists made a breakthrough in cancer research.",
+              "vi": "Nhà khoa học có đột phá trong nghiên cứu ung thư."
+            },
+            {
+              "en": "Recent breakthroughs in battery storage could make electric vehicles far more affordable.",
+              "vi": "Những bước đột phá gần đây trong công nghệ lưu trữ pin có thể khiến xe điện có giá phải chăng hơn nhiều."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "make a breakthrough in",
+              "vi": "tạo ra bước đột phá trong"
+            },
+            {
+              "phrase": "medical breakthrough",
+              "vi": "đột phá y học"
+            }
+          ],
+          "synonyms": [
+            "milestone",
+            "leap forward",
+            "advancement"
+          ],
+          "antonyms": [
+            "setback",
+            "deadlock"
+          ],
+          "family": [
+            "break through (phr v)"
+          ]
+        },
+        {
+          "word": "hypothesis",
+          "ipa": "/haɪˈpɒθəsɪs/",
+          "pos": "n",
+          "meaning": "giả thuyết",
+          "example": "The data supported their hypothesis.",
+          "example_vi": "Dữ liệu ủng hộ giả thuyết của họ.",
+          "img": "❔",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ giả thuyết khoa học cần được kiểm chứng bằng thực nghiệm; thường đi với \"formulate/test/confirm/reject a hypothesis\". Số nhiều bất quy tắc là \"hypotheses\" (/haɪˈpɒθəsiːz/).",
+          "ieltsUse": "IELTS Reading Passage 2–3 (các bài báo khoa học) & Listening Section 4 mô tả quy trình nghiên cứu.",
+          "pitfall": "Chú ý dạng số nhiều là \"hypotheses\" (đổi -is thành -es), KHÔNG viết \"hypothesises\".",
+          "examples": [
+            {
+              "en": "The data supported their hypothesis.",
+              "vi": "Dữ liệu ủng hộ giả thuyết của họ."
+            },
+            {
+              "en": "Before collecting field data, the researchers formulated a clear hypothesis about urban heat islands.",
+              "vi": "Trước khi thu thập dữ liệu thực địa, các nhà nghiên cứu đã xây dựng một giả thuyết rõ ràng về đảo nhiệt đô thị."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "test a hypothesis",
+              "vi": "kiểm chứng giả thuyết"
+            },
+            {
+              "phrase": "support a hypothesis",
+              "vi": "ủng hộ giả thuyết"
+            }
+          ],
+          "synonyms": [
+            "assumption",
+            "proposition",
+            "working theory"
+          ],
+          "family": [
+            "hypothetical (adj)",
+            "hypothesise (v)",
+            "hypotheses (n, pl)"
+          ]
+        },
+        {
+          "word": "innovation",
+          "ipa": "/ˌɪnəˈveɪʃn/",
+          "pos": "n",
+          "meaning": "sự đổi mới",
+          "example": "Innovation drives economic growth.",
+          "example_vi": "Đổi mới thúc đẩy tăng trưởng kinh tế.",
+          "img": "🛠️",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Không đếm được khi nói quá trình đổi mới sáng tạo nói chung (foster/encourage/stifle innovation); đếm được khi chỉ một cải tiến cụ thể (technological innovations).",
+          "ieltsUse": "Từ vựng chủ lực cho Writing Task 2 về công nghệ, kinh tế và giáo dục (Band 7.0–8.0).",
+          "pitfall": "Khác với \"invention\" (tạo ra thứ hoàn toàn mới), \"innovation\" bao gồm cả việc cải tiến hoặc ứng dụng mới giúp giải pháp hiệu quả hơn.",
+          "examples": [
+            {
+              "en": "Innovation drives economic growth.",
+              "vi": "Đổi mới thúc đẩy tăng trưởng kinh tế."
+            },
+            {
+              "en": "Excessive regulations can sometimes stifle technological innovation in emerging industries.",
+              "vi": "Các quy định quá khắt khe đôi khi có thể kìm hãm sự đổi mới công nghệ ở những ngành mới nổi."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "technological innovation",
+              "vi": "đổi mới công nghệ"
+            },
+            {
+              "phrase": "foster innovation",
+              "vi": "thúc đẩy sự đổi mới"
+            }
+          ],
+          "synonyms": [
+            "advancement",
+            "modernisation",
+            "novelty"
+          ],
+          "antonyms": [
+            "stagnation",
+            "tradition"
+          ],
+          "family": [
+            "innovate (v)",
+            "innovative (adj)",
+            "innovator (n)"
+          ]
+        },
+        {
+          "word": "genetic",
+          "ipa": "/dʒəˈnetɪk/",
+          "pos": "adj",
+          "meaning": "(thuộc) di truyền",
+          "example": "Some diseases are genetic.",
+          "example_vi": "Một số bệnh có tính di truyền.",
+          "img": "🧬",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Đứng trước danh từ để chỉ yếu tố thuộc về gen/di truyền: genetic engineering, genetic disorder, genetic makeup, genetic predisposition.",
+          "ieltsUse": "Writing Task 2 & Reading về biến đổi gen (GM crops), y học cá nhân hóa và tranh luận \"nature vs. nurture\".",
+          "examples": [
+            {
+              "en": "Some diseases are genetic.",
+              "vi": "Một số bệnh có tính di truyền."
+            },
+            {
+              "en": "Genetic engineering has enabled scientists to develop crops that are resistant to severe drought.",
+              "vi": "Kỹ thuật di truyền đã giúp các nhà khoa học phát triển những giống cây trồng chịu hạn khắc nghiệt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "genetic engineering",
+              "vi": "kỹ thuật di truyền"
+            },
+            {
+              "phrase": "genetic disorder",
+              "vi": "rối loạn di truyền"
+            }
+          ],
+          "synonyms": [
+            "hereditary",
+            "inherited",
+            "chromosomal"
+          ],
+          "antonyms": [
+            "environmental",
+            "acquired"
+          ],
+          "family": [
+            "gene (n)",
+            "genetics (n)",
+            "genetically (adv)"
+          ]
+        },
+        {
+          "word": "funding",
+          "ipa": "/ˈfʌndɪŋ/",
+          "pos": "n",
+          "meaning": "kinh phí",
+          "example": "The project lost its funding.",
+          "example_vi": "Dự án mất kinh phí.",
+          "img": "💰",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Chỉ nguồn tiền tài trợ từ chính phủ, tổ chức cho dự án/nghiên cứu; đi với: secure/receive/cut/allocate funding (for sth).",
+          "ieltsUse": "Writing Task 2 các đề \"Should governments fund space exploration / scientific research / the arts?\" — thay thế chuẩn học thuật cho \"money\".",
+          "pitfall": "\"Funding\" là danh từ không đếm được (không dùng \"a funding\" hay \"fundings\"); nếu cần đếm các quỹ cụ thể thì dùng \"funds\".",
+          "examples": [
+            {
+              "en": "The project lost its funding.",
+              "vi": "Dự án mất kinh phí."
+            },
+            {
+              "en": "Without sustained public funding, many vital medical studies would never reach clinical trials.",
+              "vi": "Nếu không có nguồn tài trợ công bền vững, nhiều nghiên cứu y học thiết yếu sẽ không bao giờ đến được giai đoạn thử nghiệm lâm sàng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "government funding",
+              "vi": "nguồn kinh phí từ chính phủ"
+            },
+            {
+              "phrase": "secure funding for",
+              "vi": "đảm bảo nguồn tài trợ cho"
+            }
+          ],
+          "synonyms": [
+            "financial support",
+            "grants",
+            "sponsorship"
+          ],
+          "family": [
+            "fund (n, v)",
+            "underfunded (adj)"
+          ]
+        },
+        {
+          "word": "ethical",
+          "ipa": "/ˈeθɪkl/",
+          "pos": "adj",
+          "meaning": "(thuộc) đạo đức",
+          "example": "Animal testing raises ethical questions.",
+          "example_vi": "Thử nghiệm trên động vật đặt ra câu hỏi đạo đức.",
+          "img": "🤔",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Thường đi với các danh từ trừu tượng trong bài luận tranh biện: ethical dilemma, ethical concerns, ethical standards, ethical implications.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về AI, chỉnh sửa gen, thử nghiệm trên động vật — cụm \"raise serious ethical concerns\" đạt Band 7.5+.",
+          "pitfall": "Phân biệt \"ethical\" (thuộc chuẩn mực đạo đức nghề nghiệp/xã hội) với \"ethnic\" (thuộc dân tộc, sắc tộc) — hai từ rất dễ viết nhầm chính tả.",
+          "examples": [
+            {
+              "en": "Animal testing raises ethical questions.",
+              "vi": "Thử nghiệm trên động vật đặt ra câu hỏi đạo đức."
+            },
+            {
+              "en": "The rapid rise of artificial intelligence has raised serious ethical concerns regarding data privacy.",
+              "vi": "Sự trỗi dậy nhanh chóng của trí tuệ nhân tạo đã làm dấy lên nhiều lo ngại đạo đức nghiêm trọng về quyền riêng tư dữ liệu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "ethical dilemma",
+              "vi": "tình huống tiến thoái lưỡng nan về đạo đức"
+            },
+            {
+              "phrase": "raise ethical concerns",
+              "vi": "làm dấy lên lo ngại đạo đức"
+            }
+          ],
+          "synonyms": [
+            "moral",
+            "principled",
+            "righteous"
+          ],
+          "antonyms": [
+            "unethical",
+            "immoral"
+          ],
+          "family": [
+            "ethics (n)",
+            "ethically (adv)",
+            "unethical (adj)"
+          ]
+        },
+        {
+          "word": "analyse",
+          "ipa": "/ˈænəlaɪz/",
+          "pos": "v",
+          "meaning": "phân tích",
+          "example": "We need to analyse the data.",
+          "example_vi": "Ta cần phân tích dữ liệu.",
+          "img": "📈",
+          "posVi": "Ngoại động từ",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Viết \"analyse\" theo chuẩn Anh-Anh (hoặc \"analyze\" theo Anh-Mỹ, cần nhất quán trong bài thi). Luôn là ngoại động từ đi thẳng với tân ngữ: analyse data/samples/trends.",
+          "ieltsUse": "Listening Section 3–4, Reading & Writing Task 2 về xử lý dữ liệu và tư duy phản biện.",
+          "pitfall": "Chú ý chính tả và cách đọc của danh từ \"analysis\" (/əˈnæləsɪs/, số nhiều \"analyses\") và tính từ \"analytical\" — không viết nhầm \"analise\".",
+          "examples": [
+            {
+              "en": "We need to analyse the data.",
+              "vi": "Ta cần phân tích dữ liệu."
+            },
+            {
+              "en": "Modern software allows biologists to analyse millions of DNA sequences within a few hours.",
+              "vi": "Phần mềm hiện đại cho phép các nhà sinh học phân tích hàng triệu trình tự DNA chỉ trong vài giờ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "analyse data",
+              "vi": "phân tích dữ liệu"
+            },
+            {
+              "phrase": "critically analyse",
+              "vi": "phân tích một cách phản biện"
+            }
+          ],
+          "synonyms": [
+            "examine",
+            "evaluate",
+            "scrutinise"
+          ],
+          "family": [
+            "analysis (n)",
+            "analytical (adj)",
+            "analyst (n)"
+          ]
+        },
+        {
+          "word": "satellite",
+          "ipa": "/ˈsætəlaɪt/",
+          "pos": "n",
+          "meaning": "vệ tinh",
+          "example": "Satellites help forecast the weather.",
+          "example_vi": "Vệ tinh giúp dự báo thời tiết.",
+          "img": "📡",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "neutral",
+          "usage": "Chỉ vệ tinh nhân tạo quay quanh hành tinh (launch/orbit a satellite) hoặc đứng trước danh từ khác (satellite imagery, satellite navigation).",
+          "ieltsUse": "Writing Task 2 về ứng dụng công nghệ vũ trụ vào đời sống thực tế (GPS, dự báo thiên tai, viễn thông).",
+          "examples": [
+            {
+              "en": "Satellites help forecast the weather.",
+              "vi": "Vệ tinh giúp dự báo thời tiết."
+            },
+            {
+              "en": "High-resolution satellite imagery helps environmentalists track deforestation in remote rainforests.",
+              "vi": "Hình ảnh vệ tinh độ phân giải cao giúp các nhà môi trường theo dõi nạn phá rừng ở những khu rừng mưa hẻo lánh."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "launch a satellite",
+              "vi": "phóng vệ tinh"
+            },
+            {
+              "phrase": "satellite imagery",
+              "vi": "hình ảnh vệ tinh"
+            }
+          ],
+          "synonyms": [
+            "orbiter",
+            "space probe"
+          ],
+          "family": [
+            "satellite dish (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "conduct an experiment",
+          "meaning": "tiến hành thí nghiệm",
+          "example": "They conducted an experiment on mice.",
+          "example_vi": "Họ tiến hành thí nghiệm trên chuột.",
+          "img": "🐁",
+          "posVi": "Cụm động từ",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Cách diễn đạt học thuật cao hơn hẳn \"do an experiment\"; thường đi với giới từ \"on\" (đối tượng thử nghiệm) hoặc \"to determine/investigate...\".",
+          "ieltsUse": "Writing Task 2 (đặc biệt chủ đề animal testing & khoa học) và Reading/Listening học thuật Band 7.0+.",
+          "examples": [
+            {
+              "en": "They conducted an experiment on mice.",
+              "vi": "Họ tiến hành thí nghiệm trên chuột."
+            },
+            {
+              "en": "Psychologists conducted an experiment to examine how background noise affects students’ concentration.",
+              "vi": "Các nhà tâm lý học đã tiến hành một thí nghiệm để kiểm tra tiếng ồn nền ảnh hưởng thế nào đến sự tập trung của học sinh."
+            }
+          ],
+          "synonyms": [
+            "carry out an experiment",
+            "perform a trial"
+          ]
+        },
+        {
+          "phrase": "a major breakthrough",
+          "meaning": "bước đột phá lớn",
+          "example": "The vaccine was a major breakthrough.",
+          "example_vi": "Vắc-xin là bước đột phá lớn.",
+          "img": "💉",
+          "posVi": "Cụm danh từ",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Thường đi với các động từ \"achieve/make/mark/represent a major breakthrough in + lĩnh vực\".",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về y tế, công nghệ sạch — cụm từ tự nhiên giúp tăng điểm Collocation (Band 7.5).",
+          "examples": [
+            {
+              "en": "The vaccine was a major breakthrough.",
+              "vi": "Vắc-xin là bước đột phá lớn."
+            },
+            {
+              "en": "Developing an affordable desalination method would represent a major breakthrough for drought-stricken regions.",
+              "vi": "Phát triển phương pháp khử mặn giá rẻ sẽ đánh dấu một bước đột phá lớn cho các khu vực hạn hán."
+            }
+          ],
+          "synonyms": [
+            "a significant milestone",
+            "a game-changing discovery"
+          ]
+        },
+        {
+          "phrase": "animal testing",
+          "meaning": "thử nghiệm trên động vật",
+          "example": "Many people oppose animal testing.",
+          "example_vi": "Nhiều người phản đối thử nghiệm trên động vật.",
+          "img": "🐇",
+          "posVi": "Cụm danh từ",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Danh từ không đếm được chỉ việc dùng động vật trong thí nghiệm y học/mỹ phẩm; hay đi với \"ban/outlaw/regulate/justify animal testing\".",
+          "ieltsUse": "Đề Writing Task 2 rất phổ biến về quyền động vật và nghiên cứu y khoa (cân bằng lợi ích cứu người và đạo đức).",
+          "examples": [
+            {
+              "en": "Many people oppose animal testing.",
+              "vi": "Nhiều người phản đối thử nghiệm trên động vật."
+            },
+            {
+              "en": "Advances in computer modelling may eventually allow scientists to replace animal testing with humane alternatives.",
+              "vi": "Những tiến bộ trong mô hình hóa máy tính rốt cuộc có thể giúp các nhà khoa học thay thế thử nghiệm trên động vật bằng giải pháp nhân đạo hơn."
+            }
+          ],
+          "synonyms": [
+            "animal experimentation",
+            "testing on animals"
+          ]
+        },
+        {
+          "phrase": "the scientific community",
+          "meaning": "cộng đồng khoa học",
+          "example": "The scientific community agrees on climate change.",
+          "example_vi": "Cộng đồng khoa học đồng thuận về biến đổi khí hậu.",
+          "img": "🌐",
+          "posVi": "Cụm danh từ",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ tập thể các nhà khoa học toàn cầu; động từ theo sau thường chia số ít (agree/agrees đều được chấp nhận ở Anh-Anh, nhưng số ít an toàn nhất trong bài thi).",
+          "ieltsUse": "Writing Task 2 về biến đổi khí hậu, đạo đức sinh học và y tế — giúp tránh lặp \"scientists\" quá nhiều lần.",
+          "examples": [
+            {
+              "en": "The scientific community agrees on climate change.",
+              "vi": "Cộng đồng khoa học đồng thuận về biến đổi khí hậu."
+            },
+            {
+              "en": "There is now an overwhelming consensus within the scientific community that human activity drives global warming.",
+              "vi": "Hiện nay đã có sự đồng thuận áp đảo trong cộng đồng khoa học rằng hoạt động của con người gây ra sự nóng lên toàn cầu."
+            }
+          ],
+          "synonyms": [
+            "researchers worldwide",
+            "the academic community"
+          ]
+        },
+        {
+          "phrase": "push the boundaries of knowledge",
+          "meaning": "mở rộng giới hạn tri thức",
+          "example": "Research pushes the boundaries of knowledge.",
+          "example_vi": "Nghiên cứu mở rộng giới hạn tri thức.",
+          "img": "🧱",
+          "posVi": "Cụm động từ",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Thành ngữ học thuật giàu hình ảnh mang nghĩa mở rộng giới hạn hiểu biết của nhân loại; có thể biến thể thành \"push the boundaries of science/medicine\".",
+          "ieltsUse": "Cụm từ ăn điểm Band 8.0 cho Writing Task 2 khi bảo vệ giá trị của nghiên cứu khoa học cơ bản hoặc thám hiểm vũ trụ.",
+          "examples": [
+            {
+              "en": "Research pushes the boundaries of knowledge.",
+              "vi": "Nghiên cứu mở rộng giới hạn tri thức."
+            },
+            {
+              "en": "Even when basic research has no immediate profit, it helps humanity push the boundaries of knowledge.",
+              "vi": "Ngay cả khi nghiên cứu cơ bản chưa mang lại lợi nhuận tức thì, nó vẫn giúp nhân loại mở rộng giới hạn tri thức."
+            }
+          ],
+          "synonyms": [
+            "expand human understanding",
+            "advance the frontiers of science"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Science & Research · C1",
+      "topic": "science",
+      "level": "C1",
+      "vocab": [
+        {
+          "word": "empirical",
+          "ipa": "/ɪmˈpɪrɪkl/",
+          "pos": "adj",
+          "meaning": "thực nghiệm",
+          "example": "There is little empirical evidence for the claim.",
+          "example_vi": "Có ít bằng chứng thực nghiệm cho nhận định này.",
+          "img": "📐",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Dùng trong văn phong học thuật để chỉ dữ liệu/kết luận rút ra từ quan sát và thực nghiệm thực tế, đối lập với suy đoán lý thuyết: empirical evidence/data/research.",
+          "ieltsUse": "IELTS Reading Passage 3 & Writing Task 2 Band 8.0+ khi nhấn mạnh lập luận dựa trên bằng chứng khoa học xác thực.",
+          "examples": [
+            {
+              "en": "There is little empirical evidence for the claim.",
+              "vi": "Có ít bằng chứng thực nghiệm cho nhận định này."
+            },
+            {
+              "en": "Public health policies should be grounded in empirical research rather than popular opinion.",
+              "vi": "Các chính sách y tế công cộng nên dựa trên nghiên cứu thực nghiệm thay vì dư luận nhất thời."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "empirical evidence",
+              "vi": "bằng chứng thực nghiệm"
+            },
+            {
+              "phrase": "empirical study",
+              "vi": "nghiên cứu thực nghiệm"
+            }
+          ],
+          "synonyms": [
+            "experimental",
+            "observational",
+            "evidence-based"
+          ],
+          "antonyms": [
+            "theoretical",
+            "speculative",
+            "anecdotal"
+          ],
+          "family": [
+            "empirically (adv)",
+            "empiricism (n)"
+          ],
+          "pitfall": "Tránh viết nhầm thành \"impirical\" và không nhầm với từ gần âm \"imperial\" (thuộc đế quốc, hoàng gia)."
+        },
+        {
+          "word": "peer review",
+          "ipa": "/ˌpɪə rɪˈvjuː/",
+          "pos": "n",
+          "meaning": "bình duyệt",
+          "example": "Papers must pass peer review.",
+          "example_vi": "Bài báo phải qua bình duyệt.",
+          "img": "👓",
+          "posVi": "Cụm danh từ (không đếm được)",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ quy trình các chuyên gia cùng lĩnh vực thẩm định độc lập một công trình khoa học trước khi xuất bản; dạng tính từ ghép là \"peer-reviewed\" (peer-reviewed journal).",
+          "ieltsUse": "Reading Passage 3 về độ tin cậy khoa học & Writing Task 2 bàn về tin giả khoa học trên mạng xã hội.",
+          "examples": [
+            {
+              "en": "Papers must pass peer review.",
+              "vi": "Bài báo phải qua bình duyệt."
+            },
+            {
+              "en": "Publishing findings in a peer-reviewed journal helps ensure that scientific claims are credible.",
+              "vi": "Công bố kết quả trên tạp chí có bình duyệt giúp đảm bảo các tuyên bố khoa học có độ tin cậy."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "peer-reviewed journal",
+              "vi": "tạp chí khoa học có bình duyệt"
+            },
+            {
+              "phrase": "undergo peer review",
+              "vi": "trải qua quy trình bình duyệt"
+            }
+          ],
+          "synonyms": [
+            "academic vetting",
+            "expert evaluation"
+          ],
+          "family": [
+            "peer-reviewed (adj)",
+            "peer reviewer (n)"
+          ]
+        },
+        {
+          "word": "replicate",
+          "ipa": "/ˈreplɪkeɪt/",
+          "pos": "v",
+          "meaning": "lặp lại (kết quả)",
+          "example": "Other labs failed to replicate the results.",
+          "example_vi": "Các lab khác không lặp lại được kết quả.",
+          "img": "📑",
+          "posVi": "Ngoại động từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Trong khoa học, mang nghĩa lặp lại chính xác một thí nghiệm để kiểm chứng kết quả (replicate a study/experiment/findings); trang trọng và chính xác hơn \"copy\" hay \"repeat\".",
+          "ieltsUse": "Reading học thuật & Writing Task 2 về nhân rộng mô hình thành công giữa các quốc gia (replicate a model/success).",
+          "pitfall": "Không dùng \"replicate\" cho việc nhắc lại lời nói hằng ngày (dùng \"repeat\"); \"replicate\" dùng cho thí nghiệm, mô hình hoặc quy trình.",
+          "examples": [
+            {
+              "en": "Other labs failed to replicate the results.",
+              "vi": "Các lab khác không lặp lại được kết quả."
+            },
+            {
+              "en": "Many cities are attempting to replicate Singapore’s public transport model to ease traffic congestion.",
+              "vi": "Nhiều thành phố đang nỗ lực nhân rộng mô hình giao thông công cộng của Singapore để giảm ùn tắc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "replicate a study",
+              "vi": "tái lập một nghiên cứu để kiểm chứng"
+            },
+            {
+              "phrase": "replicate the success of",
+              "vi": "nhân rộng thành công của"
+            }
+          ],
+          "synonyms": [
+            "reproduce",
+            "duplicate",
+            "emulate"
+          ],
+          "family": [
+            "replication (n)",
+            "replicable (adj)"
+          ]
+        },
+        {
+          "word": "cutting-edge",
+          "ipa": "/ˌkʌtɪŋ ˈedʒ/",
+          "pos": "adj",
+          "meaning": "tiên tiến nhất",
+          "example": "They use cutting-edge technology.",
+          "example_vi": "Họ dùng công nghệ tiên tiến nhất.",
+          "img": "🔪",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Luôn có dấu gạch nối khi đứng trước danh từ (cutting-edge technology/research/equipment); dùng với cụm \"at the cutting edge of sth\" (ở tuyến đầu của lĩnh vực nào đó).",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về công nghệ, y học và nghiên cứu — lựa chọn Band 8.0 thay thế \"very modern/advanced\".",
+          "examples": [
+            {
+              "en": "They use cutting-edge technology.",
+              "vi": "Họ dùng công nghệ tiên tiến nhất."
+            },
+            {
+              "en": "Universities that invest in cutting-edge facilities tend to attract top international researchers.",
+              "vi": "Các trường đại học đầu tư vào cơ sở vật chất tiên tiến nhất thường thu hút được những nhà nghiên cứu quốc tế hàng đầu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "cutting-edge technology",
+              "vi": "công nghệ tiên tiến bậc nhất"
+            },
+            {
+              "phrase": "at the cutting edge of",
+              "vi": "đi đầu trong lĩnh vực"
+            }
+          ],
+          "synonyms": [
+            "state-of-the-art",
+            "pioneering",
+            "leading-edge"
+          ],
+          "antonyms": [
+            "outdated",
+            "obsolete"
+          ],
+          "family": [
+            "cutting edge (n)"
+          ]
+        },
+        {
+          "word": "cloning",
+          "ipa": "/ˈkləʊnɪŋ/",
+          "pos": "n",
+          "meaning": "nhân bản vô tính",
+          "example": "Human cloning is banned in many countries.",
+          "example_vi": "Nhân bản người bị cấm ở nhiều nước.",
+          "img": "🐑",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Danh từ không đếm được chỉ kỹ thuật tạo bản sao di truyền giống hệt cá thể gốc (therapeutic cloning, reproductive cloning, animal cloning).",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về giới hạn đạo đức trong công nghệ sinh học và bảo tồn loài nguy cấp.",
+          "examples": [
+            {
+              "en": "Human cloning is banned in many countries.",
+              "vi": "Nhân bản người bị cấm ở nhiều nước."
+            },
+            {
+              "en": "While therapeutic cloning offers hope for organ regeneration, reproductive cloning sparks fierce ethical debate.",
+              "vi": "Trong khi nhân bản trị liệu mang lại hy vọng tái tạo nội tạng, nhân bản sinh sản lại châm ngòi cho tranh cãi đạo đức gay gắt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "therapeutic cloning",
+              "vi": "nhân bản phục vụ trị liệu"
+            },
+            {
+              "phrase": "human cloning",
+              "vi": "nhân bản con người"
+            }
+          ],
+          "synonyms": [
+            "genetic duplication",
+            "replication"
+          ],
+          "family": [
+            "clone (n, v)",
+            "cloned (adj)"
+          ]
+        },
+        {
+          "word": "paradigm",
+          "ipa": "/ˈpærədaɪm/",
+          "pos": "n",
+          "meaning": "mô hình tư duy",
+          "example": "The discovery caused a paradigm shift.",
+          "example_vi": "Phát hiện gây ra sự thay đổi mô hình tư duy.",
+          "img": "🔀",
+          "posVi": "Danh từ đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ hệ hình tư duy, khuôn mẫu lý thuyết chi phối một ngành khoa học; cực kỳ hay đi trong cụm cố định \"paradigm shift\" (sự thay đổi hệ hình căn bản).",
+          "ieltsUse": "IELTS Reading Passage 3 & Writing Task 2 Band 8.0+ khi phân tích bước ngoặt làm thay đổi hoàn toàn cách nhân loại vận hành.",
+          "pitfall": "Chú ý phát âm: chữ \"g\" câm, đọc là /ˈpærədaɪm/ (không đọc /ɡ/).",
+          "examples": [
+            {
+              "en": "The discovery caused a paradigm shift.",
+              "vi": "Phát hiện gây ra sự thay đổi mô hình tư duy."
+            },
+            {
+              "en": "The transition to generative artificial intelligence represents a major paradigm shift in higher education.",
+              "vi": "Sự chuyển dịch sang trí tuệ nhân tạo tạo sinh đánh dấu một cuộc thay đổi mô hình tư duy lớn trong giáo dục đại học."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "paradigm shift",
+              "vi": "sự thay đổi mô hình tư duy căn bản"
+            },
+            {
+              "phrase": "dominant paradigm",
+              "vi": "mô hình tư duy chủ đạo"
+            }
+          ],
+          "synonyms": [
+            "model",
+            "framework",
+            "archetype"
+          ],
+          "family": [
+            "paradigmatic (adj)"
+          ]
+        },
+        {
+          "word": "rigorous",
+          "ipa": "/ˈrɪɡərəs/",
+          "pos": "adj",
+          "meaning": "chặt chẽ, nghiêm ngặt",
+          "example": "The study used rigorous methods.",
+          "example_vi": "Nghiên cứu dùng phương pháp chặt chẽ.",
+          "img": "🧮",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Mô tả quy trình, tiêu chuẩn hoặc phương pháp khoa học được thực hiện cực kỳ chặt chẽ, tỉ mỉ, không bỏ sót sai số: rigorous testing/standards/methodology.",
+          "ieltsUse": "Writing Task 2 chủ đề kiểm định an toàn, chất lượng giáo dục và nghiên cứu khoa học (Band 7.5–8.5).",
+          "examples": [
+            {
+              "en": "The study used rigorous methods.",
+              "vi": "Nghiên cứu dùng phương pháp chặt chẽ."
+            },
+            {
+              "en": "Every new medical treatment must pass rigorous clinical trials to verify both its safety and effectiveness.",
+              "vi": "Mọi phương pháp điều trị y tế mới đều phải vượt qua các thử nghiệm lâm sàng nghiêm ngặt để xác minh cả độ an toàn lẫn hiệu quả."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "rigorous testing",
+              "vi": "quy trình kiểm nghiệm nghiêm ngặt"
+            },
+            {
+              "phrase": "rigorous standards",
+              "vi": "các tiêu chuẩn khắt khe"
+            }
+          ],
+          "synonyms": [
+            "stringent",
+            "thorough",
+            "meticulous"
+          ],
+          "antonyms": [
+            "lax",
+            "superficial",
+            "lenient"
+          ],
+          "family": [
+            "rigour (n)",
+            "rigorously (adv)"
+          ]
+        },
+        {
+          "word": "unprecedented",
+          "ipa": "/ʌnˈpresɪdentɪd/",
+          "pos": "adj",
+          "meaning": "chưa từng có",
+          "example": "AI is developing at an unprecedented pace.",
+          "example_vi": "AI phát triển với tốc độ chưa từng có.",
+          "img": "🌠",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Nhấn mạnh quy mô, tốc độ hoặc mức độ chưa từng xảy ra trong lịch sử: at an unprecedented rate/pace, on an unprecedented scale, unprecedented challenges.",
+          "ieltsUse": "Từ đắt giá cho mở bài Writing Task 2 (mô tả tốc độ biến đổi khí hậu, phát triển AI) giúp đạt Band 7.5–8.5.",
+          "pitfall": "Không dùng các phó từ chỉ mức độ kiểu \"very unprecedented\" vì bản thân từ này đã mang nghĩa tuyệt đối (chưa từng có).",
+          "examples": [
+            {
+              "en": "AI is developing at an unprecedented pace.",
+              "vi": "AI phát triển với tốc độ chưa từng có."
+            },
+            {
+              "en": "Global temperatures have risen on an unprecedented scale over the past five decades.",
+              "vi": "Nhiệt độ toàn cầu đã tăng trên một quy mô chưa từng có trong năm thập kỷ qua."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "at an unprecedented pace",
+              "vi": "với tốc độ chưa từng có"
+            },
+            {
+              "phrase": "on an unprecedented scale",
+              "vi": "trên quy mô chưa từng thấy"
+            }
+          ],
+          "synonyms": [
+            "unparalleled",
+            "unheard-of",
+            "extraordinary"
+          ],
+          "antonyms": [
+            "commonplace",
+            "familiar",
+            "routine"
+          ],
+          "family": [
+            "precedent (n)",
+            "unprecedentedly (adv)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "allocate funding to",
+          "meaning": "phân bổ kinh phí cho",
+          "example": "Governments should allocate more funding to research.",
+          "example_vi": "Chính phủ nên phân bổ thêm kinh phí cho nghiên cứu.",
+          "img": "🏦",
+          "posVi": "Cụm động từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Cấu trúc: allocate funding/resources/budget to + N/V-ing (phân bổ nguồn tiền có chủ đích cho hạng mục cụ thể); trang trọng hơn hẳn \"spend money on\".",
+          "ieltsUse": "Cụm từ đinh cho Writing Task 2 về ngân sách nhà nước (Band 8.0 Lexical Resource).",
+          "pitfall": "Giới từ chuẩn là \"allocate sth TO sth\" (hoặc \"for sth\"), tránh dùng sai thành \"allocate funding into\".",
+          "examples": [
+            {
+              "en": "Governments should allocate more funding to research.",
+              "vi": "Chính phủ nên phân bổ thêm kinh phí cho nghiên cứu."
+            },
+            {
+              "en": "Governments ought to allocate greater funding to preventative medicine rather than solely treating advanced diseases.",
+              "vi": "Chính phủ nên phân bổ nhiều kinh phí hơn cho y học dự phòng thay vì chỉ tập trung điều trị bệnh ở giai đoạn nặng."
+            }
+          ],
+          "synonyms": [
+            "direct resources toward",
+            "earmark funds for"
+          ]
+        },
+        {
+          "phrase": "far-reaching implications",
+          "meaning": "hệ quả sâu rộng",
+          "example": "Gene editing has far-reaching implications.",
+          "example_vi": "Chỉnh sửa gen có hệ quả sâu rộng.",
+          "img": "🌊",
+          "posVi": "Cụm danh từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thường đi với cấu trúc \"have far-reaching implications for + N\" (có những hệ quả sâu rộng và lâu dài đối với...); chú ý dấu gạch nối ở \"far-reaching\".",
+          "ieltsUse": "Cực kỳ ấn tượng trong câu kết đoạn hoặc kết bài Writing Task 2 Band 8.0+ cho mọi chủ đề công nghệ và khoa học.",
+          "examples": [
+            {
+              "en": "Gene editing has far-reaching implications.",
+              "vi": "Chỉnh sửa gen có hệ quả sâu rộng."
+            },
+            {
+              "en": "The widespread adoption of autonomous vehicles will have far-reaching implications for urban planning and employment.",
+              "vi": "Việc phổ biến rộng rãi xe tự lái sẽ có những hệ quả sâu rộng đối với quy hoạch đô thị và việc làm."
+            }
+          ],
+          "synonyms": [
+            "wide-ranging consequences",
+            "profound repercussions"
+          ]
+        },
+        {
+          "phrase": "draw conclusions from",
+          "meaning": "rút ra kết luận từ",
+          "example": "We cannot draw conclusions from one study.",
+          "example_vi": "Không thể rút kết luận từ một nghiên cứu.",
+          "img": "🖊️",
+          "posVi": "Cụm động từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Collocation chuẩn luôn là \"draw a conclusion / draw conclusions from sth\" (không dùng \"make/take a conclusion\"); hay đi với phó từ \"hasty/firm/valid\".",
+          "ieltsUse": "Reading & Writing Task 2 khi phê bình phương pháp nghiên cứu hoặc cảnh báo việc khái quát hóa vội vàng.",
+          "pitfall": "Người học thường viết nhầm \"make a conclusion\" hoặc \"give a conclusion\"; chuẩn học thuật là \"draw a conclusion\".",
+          "examples": [
+            {
+              "en": "We cannot draw conclusions from one study.",
+              "vi": "Không thể rút kết luận từ một nghiên cứu."
+            },
+            {
+              "en": "Scientists warn against drawing hasty conclusions from surveys with a small sample size.",
+              "vi": "Các nhà khoa học cảnh báo không nên rút ra kết luận vội vàng từ những khảo sát có cỡ mẫu nhỏ."
+            }
+          ],
+          "synonyms": [
+            "infer from",
+            "deduce from"
+          ]
+        },
+        {
+          "phrase": "a controlled experiment",
+          "meaning": "thí nghiệm có đối chứng",
+          "example": "A controlled experiment isolates one variable.",
+          "example_vi": "Thí nghiệm đối chứng tách riêng một biến.",
+          "img": "🎛️",
+          "posVi": "Cụm danh từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ phương pháp luận chỉ thí nghiệm giữ cố định mọi yếu tố trừ một biến số đang đo, kèm nhóm đối chứng (control group).",
+          "ieltsUse": "IELTS Reading Passage 2–3 & Listening Section 4 mô tả thiết kế nghiên cứu khoa học.",
+          "examples": [
+            {
+              "en": "A controlled experiment isolates one variable.",
+              "vi": "Thí nghiệm đối chứng tách riêng một biến."
+            },
+            {
+              "en": "To verify whether the new fertiliser truly worked, agricultural scientists set up a controlled experiment across ten plots.",
+              "vi": "Để xác minh loại phân bón mới có thực sự hiệu quả không, các nhà khoa học nông nghiệp đã thiết lập một thí nghiệm có đối chứng trên mười mảnh đất."
+            }
+          ],
+          "synonyms": [
+            "a controlled trial",
+            "a systematic experiment"
+          ]
+        },
+        {
+          "phrase": "the pursuit of knowledge",
+          "meaning": "việc theo đuổi tri thức",
+          "example": "Pure science is the pursuit of knowledge.",
+          "example_vi": "Khoa học thuần tuý là theo đuổi tri thức.",
+          "img": "🏹",
+          "posVi": "Cụm danh từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Cụm danh từ trang trọng thường dùng làm chủ ngữ hoặc đi sau \"in\" (\"in the pursuit of knowledge\" = trên hành trình theo đuổi tri thức).",
+          "ieltsUse": "Writing Task 2 Band 8.0+ chủ đề giáo dục đại học và khoa học thuần túy (đối lập với mục tiêu thương mại ngắn hạn).",
+          "examples": [
+            {
+              "en": "Pure science is the pursuit of knowledge.",
+              "vi": "Khoa học thuần tuý là theo đuổi tri thức."
+            },
+            {
+              "en": "Higher education should value the pursuit of knowledge for its own sake, not merely as a path to high-paying jobs.",
+              "vi": "Giáo dục đại học nên trân trọng việc theo đuổi tri thức vì chính giá trị của nó, chứ không chỉ xem như con đường dẫn tới công việc lương cao."
+            }
+          ],
+          "synonyms": [
+            "the quest for understanding",
+            "intellectual inquiry"
+          ]
+        }
+      ]
+    }
+  ]
+}

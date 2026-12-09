@@ -1,1 +1,2058 @@
-{"topic":"technology","vi":"Công nghệ","en":"Technology","emoji":"💻","lessons":[{"lesson":"Technology · A2","topic":"technology","level":"A2","vocab":[{"word":"computer","ipa":"/kəmˈpjuːtə/","pos":"n","meaning":"máy tính","example":"I use my computer for homework.","example_vi":"Tôi dùng máy tính để làm bài tập.","img":"💻"},{"word":"smartphone","ipa":"/ˈsmɑːtfəʊn/","pos":"n","meaning":"điện thoại thông minh","example":"Almost everyone has a smartphone.","example_vi":"Hầu như ai cũng có điện thoại thông minh.","img":"📱"},{"word":"website","ipa":"/ˈwebsaɪt/","pos":"n","meaning":"trang web","example":"This website has free English lessons.","example_vi":"Trang web này có bài tiếng Anh miễn phí.","img":"🌐"},{"word":"password","ipa":"/ˈpɑːswɜːd/","pos":"n","meaning":"mật khẩu","example":"Don't share your password with anyone.","example_vi":"Đừng chia sẻ mật khẩu với ai.","img":"🔑"},{"word":"screen","ipa":"/skriːn/","pos":"n","meaning":"màn hình","example":"The screen is too bright at night.","example_vi":"Màn hình quá sáng vào ban đêm.","img":"🖥️"},{"word":"message","ipa":"/ˈmesɪdʒ/","pos":"n","meaning":"tin nhắn","example":"I sent her a message.","example_vi":"Tôi đã gửi tin nhắn cho cô ấy.","img":"💬"},{"word":"download","ipa":"/ˌdaʊnˈləʊd/","pos":"v","meaning":"tải xuống","example":"You can download the app for free.","example_vi":"Bạn có thể tải ứng dụng miễn phí.","img":"⬇️"},{"word":"battery","ipa":"/ˈbætri/","pos":"n","meaning":"pin","example":"My phone battery is almost empty.","example_vi":"Pin điện thoại tôi gần hết.","img":"🔋"}],"collocations":[{"phrase":"go online","meaning":"lên mạng","example":"I go online to read the news.","example_vi":"Tôi lên mạng để đọc tin tức.","img":"🛜"},{"phrase":"send an email","meaning":"gửi email","example":"Please send an email to the teacher.","example_vi":"Hãy gửi email cho giáo viên.","img":"📧"},{"phrase":"charge your phone","meaning":"sạc điện thoại","example":"I charge my phone every night.","example_vi":"Tối nào tôi cũng sạc điện thoại.","img":"🔌"},{"phrase":"play video games","meaning":"chơi trò chơi điện tử","example":"My brother plays video games too much.","example_vi":"Em trai tôi chơi điện tử quá nhiều.","img":"🎮"},{"phrase":"take a photo","meaning":"chụp ảnh","example":"Can you take a photo of us?","example_vi":"Bạn chụp giúp chúng tôi một tấm ảnh nhé?","img":"📷"}]},{"lesson":"Technology · B1","topic":"technology","level":"B1","vocab":[{"word":"device","ipa":"/dɪˈvaɪs/","pos":"n","meaning":"thiết bị","example":"Children use digital devices from a young age.","example_vi":"Trẻ em dùng thiết bị số từ rất nhỏ.","img":"📟"},{"word":"social media","ipa":"/ˌsəʊʃl ˈmiːdiə/","pos":"n","meaning":"mạng xã hội","example":"Social media helps us stay connected.","example_vi":"Mạng xã hội giúp ta kết nối.","img":"📲"},{"word":"update","ipa":"/ˌʌpˈdeɪt/","pos":"v, n","meaning":"cập nhật","example":"Update your software regularly.","example_vi":"Hãy cập nhật phần mềm thường xuyên.","img":"🔄"},{"word":"invention","ipa":"/ɪnˈvenʃn/","pos":"n","meaning":"phát minh","example":"The internet is the greatest invention of our time.","example_vi":"Internet là phát minh vĩ đại nhất thời đại.","img":"💡"},{"word":"addicted","ipa":"/əˈdɪktɪd/","pos":"adj","meaning":"nghiện","example":"Many teenagers are addicted to their phones.","example_vi":"Nhiều thiếu niên nghiện điện thoại.","img":"🌀"},{"word":"convenient","ipa":"/kənˈviːniənt/","pos":"adj","meaning":"tiện lợi","example":"Online banking is very convenient.","example_vi":"Ngân hàng trực tuyến rất tiện lợi.","img":"👍"},{"word":"user-friendly","ipa":"/ˌjuːzə ˈfrendli/","pos":"adj","meaning":"dễ sử dụng","example":"The app is simple and user-friendly.","example_vi":"Ứng dụng đơn giản và dễ dùng.","img":"🙂"},{"word":"hacker","ipa":"/ˈhækə/","pos":"n","meaning":"tin tặc","example":"Hackers stole millions of passwords.","example_vi":"Tin tặc đánh cắp hàng triệu mật khẩu.","img":"🕵️"}],"collocations":[{"phrase":"screen time","meaning":"thời gian dùng thiết bị","example":"Parents should limit children's screen time.","example_vi":"Bố mẹ nên giới hạn thời gian dùng thiết bị của con.","img":"⏲️"},{"phrase":"keep up with technology","meaning":"theo kịp công nghệ","example":"Older people find it hard to keep up with technology.","example_vi":"Người lớn tuổi khó theo kịp công nghệ.","img":"🏃"},{"phrase":"surf the internet","meaning":"lướt mạng","example":"I surf the internet for two hours a day.","example_vi":"Tôi lướt mạng hai tiếng mỗi ngày.","img":"🏄"},{"phrase":"online shopping","meaning":"mua sắm trực tuyến","example":"Online shopping saves time.","example_vi":"Mua sắm trực tuyến tiết kiệm thời gian.","img":"🛒"},{"phrase":"a tech-savvy generation","meaning":"thế hệ thành thạo công nghệ","example":"Today's children are a tech-savvy generation.","example_vi":"Trẻ em ngày nay là thế hệ thành thạo công nghệ.","img":"🧑‍💻"}],"reading":[{"title":"Too much screen time?","text":"A recent survey in a city school asked 300 teenagers about their phone habits. Most students said they spent more than five hours a day on their smartphones, mainly on social media and video games. Around half admitted they often felt tired in class because they used their phones late at night. However, many students also said their phones helped them with homework, for example by looking up new words or watching study videos.","questions":[{"q":"How many teenagers took part in the survey?","options":["30","300","3,000","500"],"answer":1},{"q":"Why did many students feel tired in class?","options":["They studied too much","They used phones late at night","They played sport","They had no breakfast"],"answer":1},{"q":"How did phones help students?","options":["With homework","With cooking","With sleeping","With travelling"],"answer":0}]}]},{"lesson":"Technology · B2","topic":"technology","level":"B2","vocab":[{"word":"artificial intelligence","ipa":"/ˌɑːtɪfɪʃl ɪnˈtelɪdʒəns/","pos":"n","meaning":"trí tuệ nhân tạo","example":"Artificial intelligence is changing many industries.","example_vi":"Trí tuệ nhân tạo đang thay đổi nhiều ngành.","img":"🤖"},{"word":"cutting-edge","ipa":"/ˌkʌtɪŋ ˈedʒ/","pos":"adj","meaning":"tiên tiến nhất","example":"The lab uses cutting-edge equipment.","example_vi":"Phòng thí nghiệm dùng thiết bị tiên tiến nhất.","img":"🔬"},{"word":"obsolete","ipa":"/ˈɒbsəliːt/","pos":"adj","meaning":"lỗi thời","example":"Floppy disks are now obsolete.","example_vi":"Đĩa mềm giờ đã lỗi thời.","img":"🗑️"},{"word":"privacy","ipa":"/ˈprɪvəsi/","pos":"n","meaning":"quyền riêng tư","example":"Social media raises concerns about privacy.","example_vi":"Mạng xã hội làm dấy lên lo ngại về quyền riêng tư.","img":"🔏"},{"word":"cyberbullying","ipa":"/ˈsaɪbəbʊliɪŋ/","pos":"n","meaning":"bắt nạt trên mạng","example":"Schools must tackle cyberbullying.","example_vi":"Trường học phải xử lý nạn bắt nạt trên mạng.","img":"😢"},{"word":"innovative","ipa":"/ˈɪnəveɪtɪv/","pos":"adj","meaning":"đổi mới, sáng tạo","example":"It is an innovative way to learn languages.","example_vi":"Đó là cách học ngôn ngữ sáng tạo.","img":"✨"},{"word":"breakthrough","ipa":"/ˈbreɪkθruː/","pos":"n","meaning":"bước đột phá","example":"Scientists made a breakthrough in battery technology.","example_vi":"Các nhà khoa học tạo đột phá về công nghệ pin.","img":"💥"},{"word":"sedentary","ipa":"/ˈsedntri/","pos":"adj","meaning":"ít vận động","example":"Technology encourages a sedentary lifestyle.","example_vi":"Công nghệ khuyến khích lối sống ít vận động.","img":"🛋️"}],"collocations":[{"phrase":"have access to the internet","meaning":"được tiếp cận internet","example":"Not all rural students have access to the internet.","example_vi":"Không phải học sinh nông thôn nào cũng tiếp cận được internet.","img":"📶"},{"phrase":"rely heavily on","meaning":"phụ thuộc nhiều vào","example":"We rely heavily on smartphones.","example_vi":"Chúng ta phụ thuộc nhiều vào điện thoại.","img":"🪝"},{"phrase":"a double-edged sword","meaning":"con dao hai lưỡi","example":"Technology is a double-edged sword.","example_vi":"Công nghệ là con dao hai lưỡi.","img":"🗡️"},{"phrase":"face-to-face interaction","meaning":"giao tiếp trực tiếp","example":"Online chat cannot replace face-to-face interaction.","example_vi":"Trò chuyện trực tuyến không thể thay thế giao tiếp trực tiếp.","img":"🗣️"},{"phrase":"keep personal data safe","meaning":"giữ an toàn dữ liệu cá nhân","example":"Companies must keep personal data safe.","example_vi":"Các công ty phải giữ an toàn dữ liệu cá nhân.","img":"🛡️"}]},{"lesson":"Technology · C1","topic":"technology","level":"C1","vocab":[{"word":"digital divide","ipa":"/ˌdɪdʒɪtl dɪˈvaɪd/","pos":"n","meaning":"khoảng cách số","example":"The digital divide separates rich and poor communities.","example_vi":"Khoảng cách số chia cắt cộng đồng giàu và nghèo.","img":"🧱"},{"word":"surveillance","ipa":"/səˈveɪləns/","pos":"n","meaning":"sự giám sát","example":"Mass surveillance threatens civil liberties.","example_vi":"Giám sát đại trà đe doạ quyền tự do dân sự.","img":"📹"},{"word":"algorithm","ipa":"/ˈælɡərɪðəm/","pos":"n","meaning":"thuật toán","example":"Algorithms decide what news we see.","example_vi":"Thuật toán quyết định tin tức ta thấy.","img":"🧮"},{"word":"disinformation","ipa":"/ˌdɪsɪnfəˈmeɪʃn/","pos":"n","meaning":"thông tin sai lệch (cố ý)","example":"Disinformation spreads quickly online.","example_vi":"Tin sai lệch lan nhanh trên mạng.","img":"📰"},{"word":"ubiquitous","ipa":"/juːˈbɪkwɪtəs/","pos":"adj","meaning":"có mặt khắp nơi","example":"Smartphones have become ubiquitous.","example_vi":"Điện thoại thông minh đã có mặt khắp nơi.","img":"🌍"},{"word":"ethical","ipa":"/ˈeθɪkl/","pos":"adj","meaning":"(thuộc) đạo đức","example":"AI raises serious ethical questions.","example_vi":"AI đặt ra những câu hỏi đạo đức nghiêm túc.","img":"⚖️"},{"word":"encryption","ipa":"/ɪnˈkrɪpʃn/","pos":"n","meaning":"mã hoá","example":"Encryption protects online payments.","example_vi":"Mã hoá bảo vệ thanh toán trực tuyến.","img":"🔐"},{"word":"disruptive","ipa":"/dɪsˈrʌptɪv/","pos":"adj","meaning":"mang tính đột phá, gây xáo trộn","example":"Ride-hailing apps were a disruptive innovation.","example_vi":"Ứng dụng gọi xe là đổi mới gây xáo trộn thị trường.","img":"🌪️"}],"collocations":[{"phrase":"pose a threat to","meaning":"gây mối đe doạ cho","example":"Automation poses a threat to low-skilled jobs.","example_vi":"Tự động hoá đe doạ việc làm kỹ năng thấp.","img":"⚠️"},{"phrase":"at the forefront of","meaning":"đi đầu trong","example":"Korea is at the forefront of 5G technology.","example_vi":"Hàn Quốc đi đầu về công nghệ 5G.","img":"🚩"},{"phrase":"blur the line between","meaning":"làm mờ ranh giới giữa","example":"Smartphones blur the line between work and leisure.","example_vi":"Điện thoại làm mờ ranh giới giữa làm việc và nghỉ ngơi.","img":"🌫️"},{"phrase":"harness the power of","meaning":"khai thác sức mạnh của","example":"Schools should harness the power of AI.","example_vi":"Trường học nên khai thác sức mạnh của AI.","img":"🔌"},{"phrase":"an echo chamber","meaning":"buồng vang (chỉ nghe ý kiến giống mình)","example":"Social media can create an echo chamber.","example_vi":"Mạng xã hội có thể tạo ra buồng vang.","img":"🔊"}]}]}
+{
+  "topic": "technology",
+  "vi": "Công nghệ",
+  "en": "Technology",
+  "emoji": "💻",
+  "lessons": [
+    {
+      "lesson": "Technology · A2",
+      "topic": "technology",
+      "level": "A2",
+      "vocab": [
+        {
+          "word": "computer",
+          "ipa": "/kəmˈpjuːtə/",
+          "pos": "n",
+          "meaning": "máy tính",
+          "example": "I use my computer for homework.",
+          "example_vi": "Tôi dùng máy tính để làm bài tập.",
+          "img": "💻",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dùng với giới từ 'on' khi nói làm việc trên máy (work on a computer) và 'by' khi chỉ phương thức (generated by computer). Phân biệt desktop computer (máy bàn) và laptop.",
+          "ieltsUse": "Speaking Part 1 (Technology/Study) & Writing Task 1 khi mô tả tỷ lệ hộ gia đình sở hữu máy tính.",
+          "pitfall": "Nhiều bạn viết 'work in the computer' — giới từ đúng phải là 'on the computer' hoặc 'at the computer'.",
+          "examples": [
+            {
+              "en": "I use my computer for homework.",
+              "vi": "Tôi dùng máy tính để làm bài tập."
+            },
+            {
+              "en": "Many rural schools still lack enough computers for every student to practise coding.",
+              "vi": "Nhiều trường học ở nông thôn vẫn thiếu máy tính để mọi học sinh đều được thực hành lập trình."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "desktop computer",
+              "vi": "máy tính để bàn"
+            },
+            {
+              "phrase": "computer literacy",
+              "vi": "kỹ năng sử dụng máy tính cơ bản"
+            }
+          ],
+          "synonyms": [
+            "PC",
+            "machine",
+            "workstation"
+          ],
+          "family": [
+            "compute (v)",
+            "computing (n)",
+            "computerised (adj)"
+          ]
+        },
+        {
+          "word": "smartphone",
+          "ipa": "/ˈsmɑːtfəʊn/",
+          "pos": "n",
+          "meaning": "điện thoại thông minh",
+          "example": "Almost everyone has a smartphone.",
+          "example_vi": "Hầu như ai cũng có điện thoại thông minh.",
+          "img": "📱",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Viết liền thành một từ (smartphone). Thường đi với động từ sở hữu/sử dụng (own/use a smartphone) hoặc giới từ 'on' (read news on a smartphone).",
+          "ieltsUse": "Speaking Part 1–3 & Writing Task 2 về ảnh hưởng của điện thoại lên học sinh và giao tiếp gia đình.",
+          "examples": [
+            {
+              "en": "Almost everyone has a smartphone.",
+              "vi": "Hầu như ai cũng có điện thoại thông minh."
+            },
+            {
+              "en": "Checking notifications on a smartphone before bed often disrupts teenagers' sleep quality.",
+              "vi": "Kiểm tra thông báo trên điện thoại thông minh trước khi ngủ thường làm giảm chất lượng giấc ngủ của thanh thiếu niên."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "smartphone addiction",
+              "vi": "chứng nghiện điện thoại thông minh"
+            },
+            {
+              "phrase": "smartphone ownership",
+              "vi": "tỷ lệ sở hữu điện thoại thông minh"
+            }
+          ],
+          "synonyms": [
+            "mobile phone",
+            "handset"
+          ],
+          "family": [
+            "smart (adj)",
+            "phone (n)"
+          ]
+        },
+        {
+          "word": "website",
+          "ipa": "/ˈwebsaɪt/",
+          "pos": "n",
+          "meaning": "trang web",
+          "example": "This website has free English lessons.",
+          "example_vi": "Trang web này có bài tiếng Anh miễn phí.",
+          "img": "🌐",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Đi với giới từ 'on' (find information on a website) và động từ 'visit/browse/launch a website'.",
+          "ieltsUse": "Speaking Part 2 (Describe a useful website you often visit) — một đề tủ kinh điển của IELTS Speaking.",
+          "pitfall": "Tránh viết 'go to a website' quá nhiều; dùng 'visit a website' hoặc 'browse a website' sẽ tự nhiên hơn.",
+          "examples": [
+            {
+              "en": "This website has free English lessons.",
+              "vi": "Trang web này có bài tiếng Anh miễn phí."
+            },
+            {
+              "en": "Consumers should verify whether an e-commerce website is trustworthy before entering bank details.",
+              "vi": "Người tiêu dùng nên xác minh xem một trang thương mại điện tử có đáng tin cậy hay không trước khi nhập thông tin ngân hàng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "visit a website",
+              "vi": "truy cập một trang web"
+            },
+            {
+              "phrase": "official website",
+              "vi": "trang web chính thức"
+            }
+          ],
+          "synonyms": [
+            "site",
+            "web portal",
+            "online platform"
+          ],
+          "family": [
+            "web (n)",
+            "webpage (n)"
+          ]
+        },
+        {
+          "word": "password",
+          "ipa": "/ˈpɑːswɜːd/",
+          "pos": "n",
+          "meaning": "mật khẩu",
+          "example": "Don't share your password with anyone.",
+          "example_vi": "Đừng chia sẻ mật khẩu với ai.",
+          "img": "🔑",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Thường kết hợp với động từ: set/create/enter/type/reset a password; tính từ mô tả độ mạnh: a strong/weak password.",
+          "ieltsUse": "Speaking Part 1/3 & Writing Task 2 khi bàn về bảo mật cá nhân và an toàn không gian mạng.",
+          "examples": [
+            {
+              "en": "Don't share your password with anyone.",
+              "vi": "Đừng chia sẻ mật khẩu với ai."
+            },
+            {
+              "en": "Cybersecurity experts recommend changing passwords regularly and avoiding easy-to-guess birthdates.",
+              "vi": "Các chuyên gia an ninh mạng khuyên nên đổi mật khẩu thường xuyên và tránh dùng ngày sinh dễ đoán."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a strong password",
+              "vi": "mật khẩu mạnh"
+            },
+            {
+              "phrase": "reset a password",
+              "vi": "đặt lại mật khẩu"
+            }
+          ],
+          "synonyms": [
+            "passcode",
+            "access code",
+            "login credentials"
+          ],
+          "family": [
+            "password-protected (adj)"
+          ]
+        },
+        {
+          "word": "screen",
+          "ipa": "/skriːn/",
+          "pos": "n",
+          "meaning": "màn hình",
+          "example": "The screen is too bright at night.",
+          "example_vi": "Màn hình quá sáng vào ban đêm.",
+          "img": "🖥️",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Đi với giới từ 'on' (appear on the screen) và các động từ nhìn chăm chú: stare at a screen, look at a screen.",
+          "ieltsUse": "Writing Task 2 về tác hại của thiết bị điện tử lên thị lực và sức khỏe trẻ nhỏ.",
+          "pitfall": "Khi nói nhìn chằm chằm vào màn hình, dùng 'stare at the screen' hoặc 'look at the screen', không dùng 'see the screen'.",
+          "examples": [
+            {
+              "en": "The screen is too bright at night.",
+              "vi": "Màn hình quá sáng vào ban đêm."
+            },
+            {
+              "en": "Staring at a bright computer screen for eight hours a day can cause severe eye strain.",
+              "vi": "Nhìn chằm chằm vào màn hình máy tính sáng suốt tám tiếng mỗi ngày có thể gây mỏi mắt nghiêm trọng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "stare at a screen",
+              "vi": "nhìn chằm chằm vào màn hình"
+            },
+            {
+              "phrase": "touch screen",
+              "vi": "màn hình cảm ứng"
+            }
+          ],
+          "synonyms": [
+            "display",
+            "monitor"
+          ],
+          "family": [
+            "screenshot (n)",
+            "screening (n)"
+          ]
+        },
+        {
+          "word": "message",
+          "ipa": "/ˈmesɪdʒ/",
+          "pos": "n",
+          "meaning": "tin nhắn",
+          "example": "I sent her a message.",
+          "example_vi": "Tôi đã gửi tin nhắn cho cô ấy.",
+          "img": "💬",
+          "posVi": "Danh từ đếm được · Ngoại động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Danh từ đi với send/receive/leave a message (for sb); khi là động từ có nghĩa nhắn tin trực tiếp (message sb) mà không cần giới từ 'to'.",
+          "ieltsUse": "Speaking Part 1 (Communication) so sánh giữa nhắn tin nhanh (text message) và gọi điện trực tiếp.",
+          "pitfall": "Nếu dùng 'message' làm động từ, viết 'I messaged her' chứ không viết 'I messaged to her'.",
+          "examples": [
+            {
+              "en": "I sent her a message.",
+              "vi": "Tôi đã gửi tin nhắn cho cô ấy."
+            },
+            {
+              "en": "Instant messaging allows remote teams to exchange brief messages without interrupting their workflow.",
+              "vi": "Nhắn tin tức thời cho phép các nhóm làm việc từ xa trao đổi tin nhắn ngắn mà không làm gián đoạn luồng công việc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "text message",
+              "vi": "tin nhắn văn bản"
+            },
+            {
+              "phrase": "leave a message",
+              "vi": "để lại lời nhắn"
+            }
+          ],
+          "synonyms": [
+            "text",
+            "note",
+            "notification"
+          ],
+          "family": [
+            "messaging (n)",
+            "messenger (n)"
+          ]
+        },
+        {
+          "word": "download",
+          "ipa": "/ˌdaʊnˈləʊd/",
+          "pos": "v",
+          "meaning": "tải xuống",
+          "example": "You can download the app for free.",
+          "example_vi": "Bạn có thể tải ứng dụng miễn phí.",
+          "img": "⬇️",
+          "posVi": "Ngoại động từ · Danh từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Cấu trúc chuẩn: download sth from + nguồn (download a file from the internet). Trái nghĩa trực tiếp với 'upload' (tải lên).",
+          "ieltsUse": "Speaking Part 1 (Apps/Music) & Writing về bản quyền số (illegal downloads).",
+          "pitfall": "Đừng nhầm giới từ: 'download FROM a website' (tải về từ), còn 'upload TO a website' (tải lên).",
+          "examples": [
+            {
+              "en": "You can download the app for free.",
+              "vi": "Bạn có thể tải ứng dụng miễn phí."
+            },
+            {
+              "en": "Students can download lecture slides from the university portal to revise offline at home.",
+              "vi": "Sinh viên có thể tải bài giảng từ cổng thông tin đại học để ôn tập ngoại tuyến tại nhà."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "download an app",
+              "vi": "tải xuống một ứng dụng"
+            },
+            {
+              "phrase": "illegal download",
+              "vi": "hành vi tải xuống trái phép"
+            }
+          ],
+          "synonyms": [
+            "save",
+            "retrieve",
+            "install"
+          ],
+          "antonyms": [
+            "upload"
+          ],
+          "family": [
+            "downloadable (adj)"
+          ]
+        },
+        {
+          "word": "battery",
+          "ipa": "/ˈbætri/",
+          "pos": "n",
+          "meaning": "pin",
+          "example": "My phone battery is almost empty.",
+          "example_vi": "Pin điện thoại tôi gần hết.",
+          "img": "🔋",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Thường đi với các cụm diễn tả tình trạng pin: battery life (thời lượng pin), the battery runs out / dies / goes flat (hết pin).",
+          "ieltsUse": "Speaking Part 2 (Describe a piece of technology you own) & Writing về xe điện và công nghệ lưu trữ năng lượng.",
+          "pitfall": "Người Việt hay dịch 'hết pin' là 'finish battery' — cách nói tự nhiên là 'the battery is dead/flat' hoặc 'my phone ran out of battery'.",
+          "examples": [
+            {
+              "en": "My phone battery is almost empty.",
+              "vi": "Pin điện thoại tôi gần hết."
+            },
+            {
+              "en": "Longer battery life is one of the main factors consumers consider when buying an electric vehicle.",
+              "vi": "Thời lượng pin dài hơn là một trong những yếu tố chính người tiêu dùng cân nhắc khi mua xe điện."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "battery life",
+              "vi": "thời lượng sử dụng pin"
+            },
+            {
+              "phrase": "run out of battery",
+              "vi": "hết pin"
+            }
+          ],
+          "synonyms": [
+            "power cell",
+            "charge"
+          ],
+          "family": [
+            "battery-powered (adj)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "go online",
+          "meaning": "lên mạng",
+          "example": "I go online to read the news.",
+          "example_vi": "Tôi lên mạng để đọc tin tức.",
+          "img": "🛜",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Không dùng giới từ 'to' trước 'online' (go online, KHÔNG viết go to online). Thường đi với mục đích: go online to do sth.",
+          "ieltsUse": "Speaking Part 1 (Internet habits) — cách diễn đạt tự nhiên, chuẩn xác hơn 'use the internet' lặp đi lặp lại.",
+          "pitfall": "Nhiều người mới học viết 'go to online' hoặc 'get into online' — 'online' là trạng từ nên dùng trực tiếp 'go online'.",
+          "examples": [
+            {
+              "en": "I go online to read the news.",
+              "vi": "Tôi lên mạng để đọc tin tức."
+            },
+            {
+              "en": "Millions of older adults now go online every morning to video-call their grandchildren.",
+              "vi": "Hàng triệu người lớn tuổi hiện nay lên mạng mỗi sáng để gọi video cho các cháu."
+            }
+          ],
+          "synonyms": [
+            "connect to the internet",
+            "get online"
+          ]
+        },
+        {
+          "phrase": "send an email",
+          "meaning": "gửi email",
+          "example": "Please send an email to the teacher.",
+          "example_vi": "Hãy gửi email cho giáo viên.",
+          "img": "📧",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Cấu trúc đầy đủ: send an email to sb (hoặc send sb an email). Lưu ý 'email' khi đếm được đi với 'an', không viết 'a email'.",
+          "ieltsUse": "Speaking Part 1 (Work/Study) & Writing Task 1 General Training khi viết thư điện tử.",
+          "pitfall": "Lỗi mạo từ hay gặp: viết 'send a email' thay vì 'send an email'.",
+          "examples": [
+            {
+              "en": "Please send an email to the teacher.",
+              "vi": "Hãy gửi email cho giáo viên."
+            },
+            {
+              "en": "Job applicants usually send a follow-up email to thank interviewers after a meeting.",
+              "vi": "Ứng viên xin việc thường gửi một email theo dõi để cảm ơn người phỏng vấn sau buổi gặp."
+            }
+          ],
+          "synonyms": [
+            "email someone",
+            "drop an email"
+          ]
+        },
+        {
+          "phrase": "charge your phone",
+          "meaning": "sạc điện thoại",
+          "example": "I charge my phone every night.",
+          "example_vi": "Tối nào tôi cũng sạc điện thoại.",
+          "img": "🔌",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Động từ 'charge' mang nghĩa nạp điện; có thể biến đổi đại từ sở hữu (charge my/his phone) hoặc dùng 'recharge' (sạc lại).",
+          "ieltsUse": "Speaking Part 1/2 khi mô tả thói quen sử dụng thiết bị hằng ngày.",
+          "examples": [
+            {
+              "en": "I charge my phone every night.",
+              "vi": "Tối nào tôi cũng sạc điện thoại."
+            },
+            {
+              "en": "Many modern coffee shops provide power outlets so customers can charge their phones while studying.",
+              "vi": "Nhiều quán cà phê hiện đại cung cấp ổ cắm điện để khách hàng có thể sạc điện thoại trong lúc học."
+            }
+          ],
+          "synonyms": [
+            "recharge your phone",
+            "plug in your phone"
+          ]
+        },
+        {
+          "phrase": "play video games",
+          "meaning": "chơi trò chơi điện tử",
+          "example": "My brother plays video games too much.",
+          "example_vi": "Em trai tôi chơi điện tử quá nhiều.",
+          "img": "🎮",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Luôn dùng số nhiều 'video games' khi nói chung về sở thích; đi với 'for + khoảng thời gian' hoặc 'on + thiết bị'.",
+          "ieltsUse": "Speaking Part 1 (Hobbies) & Writing Task 2 về tác động tích cực/tiêu cực của trò chơi điện tử đối với trẻ em.",
+          "pitfall": "Tránh viết 'play game' (thiếu s) khi nói chung; hãy nói 'play video games' hoặc 'play online games'.",
+          "examples": [
+            {
+              "en": "My brother plays video games too much.",
+              "vi": "Em trai tôi chơi điện tử quá nhiều."
+            },
+            {
+              "en": "Some researchers argue that playing strategy video games in moderation can sharpen problem-solving skills.",
+              "vi": "Một số nhà nghiên cứu cho rằng chơi trò chơi điện tử chiến thuật ở mức độ vừa phải có thể mài sắc kỹ năng giải quyết vấn đề."
+            }
+          ],
+          "synonyms": [
+            "do gaming",
+            "play computer games"
+          ]
+        },
+        {
+          "phrase": "take a photo",
+          "meaning": "chụp ảnh",
+          "example": "Can you take a photo of us?",
+          "example_vi": "Bạn chụp giúp chúng tôi một tấm ảnh nhé?",
+          "img": "📷",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Cố định dùng động từ 'take' (take a photo/picture of sb/sth), KHÔNG dùng 'make a photo' hay 'capture' trong hội thoại đơn giản.",
+          "ieltsUse": "Speaking Part 1/2 chủ đề du lịch, kỷ niệm và nhiếp ảnh trên điện thoại.",
+          "pitfall": "Lỗi dịch sát tiếng Việt: viết 'shoot a photo' hoặc 'make a photo' — cụm chuẩn luôn là 'take a photo of...'.",
+          "examples": [
+            {
+              "en": "Can you take a photo of us?",
+              "vi": "Bạn chụp giúp chúng tôi một tấm ảnh nhé?"
+            },
+            {
+              "en": "Tourists are often so busy taking photos of famous landmarks that they forget to enjoy the atmosphere.",
+              "vi": "Du khách thường mải mê chụp ảnh các địa danh nổi tiếng đến mức quên tận hưởng bầu không khí xung quanh."
+            }
+          ],
+          "synonyms": [
+            "take a picture",
+            "snap a shot"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Technology · B1",
+      "topic": "technology",
+      "level": "B1",
+      "vocab": [
+        {
+          "word": "device",
+          "ipa": "/dɪˈvaɪs/",
+          "pos": "n",
+          "meaning": "thiết bị",
+          "example": "Children use digital devices from a young age.",
+          "example_vi": "Trẻ em dùng thiết bị số từ rất nhỏ.",
+          "img": "📟",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Danh từ bao quát cho các thiết bị điện tử/cơ khí (electronic/digital/mobile/wearable devices). Trang trọng hơn 'gadget'.",
+          "ieltsUse": "Writing Task 2 để paraphrase 'phones and laptops' thành 'digital/electronic devices' nhằm tránh lặp từ.",
+          "examples": [
+            {
+              "en": "Children use digital devices from a young age.",
+              "vi": "Trẻ em dùng thiết bị số từ rất nhỏ."
+            },
+            {
+              "en": "Portable medical devices now enable patients with heart conditions to monitor their pulse at home.",
+              "vi": "Các thiết bị y tế di động hiện nay cho phép bệnh nhân tim mạch theo dõi nhịp tim ngay tại nhà."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "electronic device",
+              "vi": "thiết bị điện tử"
+            },
+            {
+              "phrase": "wearable device",
+              "vi": "thiết bị đeo thông minh"
+            }
+          ],
+          "synonyms": [
+            "gadget",
+            "appliance",
+            "equipment"
+          ],
+          "family": [
+            "devise (v)"
+          ]
+        },
+        {
+          "word": "social media",
+          "ipa": "/ˌsəʊʃl ˈmiːdiə/",
+          "pos": "n",
+          "meaning": "mạng xã hội",
+          "example": "Social media helps us stay connected.",
+          "example_vi": "Mạng xã hội giúp ta kết nối.",
+          "img": "📲",
+          "posVi": "Cụm danh từ (thường dùng không đếm được)",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Dùng với giới từ 'on' (post sth on social media) và không thêm mạo từ 'the' ở trước. Động từ theo sau thường chia số ít (Social media has changed...).",
+          "ieltsUse": "Chủ đề trọng tâm trong Writing Task 2 và Speaking Part 3 về tin giả, sức khỏe tâm lý và kết nối xã hội.",
+          "pitfall": "Không viết 'social medias' (thêm s) và tránh dùng 'in social media' — đúng phải là 'on social media'.",
+          "examples": [
+            {
+              "en": "Social media helps us stay connected.",
+              "vi": "Mạng xã hội giúp ta kết nối."
+            },
+            {
+              "en": "Small local businesses increasingly rely on social media platforms to reach younger customers at low cost.",
+              "vi": "Các doanh nghiệp nhỏ tại địa phương ngày càng dựa vào các nền tảng mạng xã hội để tiếp cận khách hàng trẻ với chi phí thấp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "social media platform",
+              "vi": "nền tảng mạng xã hội"
+            },
+            {
+              "phrase": "social media influencer",
+              "vi": "người có ảnh hưởng trên mạng xã hội"
+            }
+          ],
+          "synonyms": [
+            "social networking sites",
+            "online platforms"
+          ],
+          "family": [
+            "social (adj)",
+            "media (n)"
+          ]
+        },
+        {
+          "word": "update",
+          "ipa": "/ˌʌpˈdeɪt/",
+          "pos": "v, n",
+          "meaning": "cập nhật",
+          "example": "Update your software regularly.",
+          "example_vi": "Hãy cập nhật phần mềm thường xuyên.",
+          "img": "🔄",
+          "posVi": "Ngoại động từ · Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Động từ có hai trọng âm (/ˌʌpˈdeɪt/): update software/a profile; danh từ đọc nhấn âm đầu (/ˈʌpdeɪt/): a software update, get an update on sth.",
+          "ieltsUse": "Speaking & Writing khi bàn về tốc độ thay đổi nhanh của phần mềm, ứng dụng và tin tức trực tuyến.",
+          "pitfall": "Lưu ý đổi trọng âm giữa danh từ (/ˈʌpdeɪt/) và động từ (/ˌʌpˈdeɪt/) để ăn điểm phát âm Speaking.",
+          "examples": [
+            {
+              "en": "Update your software regularly.",
+              "vi": "Hãy cập nhật phần mềm thường xuyên."
+            },
+            {
+              "en": "Installing regular security updates protects users' laptops against newly discovered viruses.",
+              "vi": "Cài đặt các bản cập nhật bảo mật thường xuyên giúp bảo vệ máy tính xách tay của người dùng trước các loại virus mới phát hiện."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "software update",
+              "vi": "bản cập nhật phần mềm"
+            },
+            {
+              "phrase": "keep someone updated",
+              "vi": "cập nhật thông tin cho ai"
+            }
+          ],
+          "synonyms": [
+            "upgrade",
+            "refresh",
+            "modernise"
+          ],
+          "antonyms": [
+            "outdate"
+          ],
+          "family": [
+            "updated (adj)",
+            "up-to-date (adj)"
+          ]
+        },
+        {
+          "word": "invention",
+          "ipa": "/ɪnˈvenʃn/",
+          "pos": "n",
+          "meaning": "phát minh",
+          "example": "The internet is the greatest invention of our time.",
+          "example_vi": "Internet là phát minh vĩ đại nhất thời đại.",
+          "img": "💡",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Chỉ thứ con người tạo ra hoàn toàn mới (the invention of the internet/printing press). Phân biệt rõ với 'discovery' (phát hiện thứ đã có sẵn trong tự nhiên).",
+          "ieltsUse": "Speaking Part 2 (Describe an important invention) & Writing Task 2 về lịch sử khoa học – công nghệ.",
+          "pitfall": "Đừng nhầm 'invention' (phát minh ra thứ chưa từng có, như bóng đèn) với 'discovery' (khám phá ra thứ có sẵn, như trọng lực).",
+          "examples": [
+            {
+              "en": "The internet is the greatest invention of our time.",
+              "vi": "Internet là phát minh vĩ đại nhất thời đại."
+            },
+            {
+              "en": "The invention of the printing press dramatically lowered the cost of sharing knowledge across Europe.",
+              "vi": "Phát minh ra máy in đã giảm mạnh chi phí chia sẻ tri thức trên khắp châu Âu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a groundbreaking invention",
+              "vi": "một phát minh mang tính đột phá"
+            },
+            {
+              "phrase": "the invention of",
+              "vi": "sự ra đời/phát minh của"
+            }
+          ],
+          "synonyms": [
+            "creation",
+            "innovation",
+            "breakthrough"
+          ],
+          "family": [
+            "invent (v)",
+            "inventor (n)",
+            "inventive (adj)"
+          ]
+        },
+        {
+          "word": "addicted",
+          "ipa": "/əˈdɪktɪd/",
+          "pos": "adj",
+          "meaning": "nghiện",
+          "example": "Many teenagers are addicted to their phones.",
+          "example_vi": "Nhiều thiếu niên nghiện điện thoại.",
+          "img": "🌀",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Luôn đi với giới từ 'to' + danh từ hoặc V-ing (be/become addicted to scrolling/video games). Không đứng trực tiếp trước danh từ.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về chứng nghiện game, mạng xã hội ở thanh thiếu niên.",
+          "pitfall": "Lỗi sai kinh điển: viết 'addicted with' hoặc 'addicted in' — bắt buộc phải dùng 'addicted TO + N/V-ing'.",
+          "examples": [
+            {
+              "en": "Many teenagers are addicted to their phones.",
+              "vi": "Nhiều thiếu niên nghiện điện thoại."
+            },
+            {
+              "en": "Short-video apps are carefully designed to keep viewers addicted to endlessly scrolling through clips.",
+              "vi": "Các ứng dụng video ngắn được thiết kế tinh vi để khiến người xem nghiện việc lướt clip không ngừng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "become addicted to",
+              "vi": "trở nên nghiện cái gì"
+            },
+            {
+              "phrase": "heavily addicted to",
+              "vi": "nghiện nặng cái gì"
+            }
+          ],
+          "synonyms": [
+            "hooked on",
+            "dependent on"
+          ],
+          "family": [
+            "addiction (n)",
+            "addictive (adj)",
+            "addict (n)"
+          ]
+        },
+        {
+          "word": "convenient",
+          "ipa": "/kənˈviːniənt/",
+          "pos": "adj",
+          "meaning": "tiện lợi",
+          "example": "Online banking is very convenient.",
+          "example_vi": "Ngân hàng trực tuyến rất tiện lợi.",
+          "img": "👍",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Thường dùng với chủ ngữ là vật/việc (It is convenient for sb to do sth; a convenient way to shop), KHÔNG dùng với chủ ngữ chỉ người theo nghĩa 'tôi thấy tiện'.",
+          "ieltsUse": "Speaking Part 1–3 & Writing Task 2 về mua sắm trực tuyến, thanh toán không tiền mặt, giao thông.",
+          "pitfall": "Không viết 'I am convenient to meet at 5' — phải viết 'It is convenient for me to meet at 5' hoặc '5 pm is convenient for me'.",
+          "examples": [
+            {
+              "en": "Online banking is very convenient.",
+              "vi": "Ngân hàng trực tuyến rất tiện lợi."
+            },
+            {
+              "en": "Contactless payment makes it far more convenient for commuters to pay bus fares during rush hour.",
+              "vi": "Thanh toán không chạm giúp người đi làm trả vé xe buýt vào giờ cao điểm tiện lợi hơn rất nhiều."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a convenient way to",
+              "vi": "một cách tiện lợi để"
+            },
+            {
+              "phrase": "highly convenient",
+              "vi": "vô cùng tiện lợi"
+            }
+          ],
+          "synonyms": [
+            "handy",
+            "practical",
+            "accessible"
+          ],
+          "antonyms": [
+            "inconvenient",
+            "cumbersome"
+          ],
+          "family": [
+            "convenience (n)",
+            "inconvenience (n)",
+            "conveniently (adv)"
+          ]
+        },
+        {
+          "word": "user-friendly",
+          "ipa": "/ˌjuːzə ˈfrendli/",
+          "pos": "adj",
+          "meaning": "dễ sử dụng",
+          "example": "The app is simple and user-friendly.",
+          "example_vi": "Ứng dụng đơn giản và dễ dùng.",
+          "img": "🙂",
+          "posVi": "Tính từ ghép",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Có dấu gạch nối khi đứng trước danh từ (a user-friendly interface) hoặc đứng sau động từ nối (become more user-friendly).",
+          "ieltsUse": "Speaking Part 2 (Describe an app/website) & Writing về thiết kế công nghệ cho người cao tuổi.",
+          "examples": [
+            {
+              "en": "The app is simple and user-friendly.",
+              "vi": "Ứng dụng đơn giản và dễ dùng."
+            },
+            {
+              "en": "Public transport apps need a user-friendly interface so that elderly passengers can book tickets without assistance.",
+              "vi": "Các ứng dụng giao thông công cộng cần giao diện dễ sử dụng để hành khách cao tuổi có thể đặt vé mà không cần trợ giúp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a user-friendly interface",
+              "vi": "giao diện thân thiện với người dùng"
+            },
+            {
+              "phrase": "user-friendly design",
+              "vi": "thiết kế dễ sử dụng"
+            }
+          ],
+          "synonyms": [
+            "intuitive",
+            "easy to navigate",
+            "accessible"
+          ],
+          "antonyms": [
+            "complicated",
+            "unintuitive"
+          ],
+          "family": [
+            "user (n)",
+            "usability (n)"
+          ]
+        },
+        {
+          "word": "hacker",
+          "ipa": "/ˈhækə/",
+          "pos": "n",
+          "meaning": "tin tặc",
+          "example": "Hackers stole millions of passwords.",
+          "example_vi": "Tin tặc đánh cắp hàng triệu mật khẩu.",
+          "img": "🕵️",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Chỉ người xâm nhập trái phép vào hệ thống máy tính/mạng; đi với động từ 'hack into + hệ thống' (hack into a bank account).",
+          "ieltsUse": "Writing Task 2 về an ninh mạng (cybersecurity) và rủi ro lưu trữ dữ liệu trên đám mây.",
+          "examples": [
+            {
+              "en": "Hackers stole millions of passwords.",
+              "vi": "Tin tặc đánh cắp hàng triệu mật khẩu."
+            },
+            {
+              "en": "Hospitals must strengthen their digital defences because hackers increasingly target patient records for ransom.",
+              "vi": "Các bệnh viện phải củng cố hàng rào bảo mật số vì tin tặc ngày càng nhắm vào hồ sơ bệnh nhân để đòi tiền chuộc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "ethical hacker",
+              "vi": "tin tặc mũ trắng (kiểm thử bảo mật)"
+            },
+            {
+              "phrase": "protect against hackers",
+              "vi": "bảo vệ khỏi tin tặc"
+            }
+          ],
+          "synonyms": [
+            "cybercriminal",
+            "online intruder"
+          ],
+          "family": [
+            "hack (v)",
+            "hacking (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "screen time",
+          "meaning": "thời gian dùng thiết bị",
+          "example": "Parents should limit children's screen time.",
+          "example_vi": "Bố mẹ nên giới hạn thời gian dùng thiết bị của con.",
+          "img": "⏲️",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Danh từ không đếm được. Thường đi với động từ: limit/reduce/monitor/cut down on screen time; excessive screen time.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về nuôi dạy con thời công nghệ và sức khỏe mắt/giấc ngủ.",
+          "examples": [
+            {
+              "en": "Parents should limit children's screen time.",
+              "vi": "Bố mẹ nên giới hạn thời gian dùng thiết bị của con."
+            },
+            {
+              "en": "Excessive screen time before bedtime interferes with the body's natural sleep cycle.",
+              "vi": "Thời gian dùng thiết bị quá mức trước giờ đi ngủ làm rối loạn chu kỳ giấc ngủ tự nhiên của cơ thể."
+            }
+          ],
+          "synonyms": [
+            "time spent on digital devices"
+          ]
+        },
+        {
+          "phrase": "keep up with technology",
+          "meaning": "theo kịp công nghệ",
+          "example": "Older people find it hard to keep up with technology.",
+          "example_vi": "Người lớn tuổi khó theo kịp công nghệ.",
+          "img": "🏃",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Cụm động từ 'keep up with + N' nghĩa là bắt kịp tốc độ phát triển. Thường đi với 'struggle to / find it hard to / try to'.",
+          "ieltsUse": "Writing Task 2 về khoảng cách thế hệ và nhu cầu đào tạo lại kỹ năng (reskilling) cho người lao động.",
+          "examples": [
+            {
+              "en": "Older people find it hard to keep up with technology.",
+              "vi": "Người lớn tuổi khó theo kịp công nghệ."
+            },
+            {
+              "en": "Mid-career workers must attend regular training courses to keep up with rapidly changing technology.",
+              "vi": "Người lao động giữa sự nghiệp phải tham gia các khóa đào tạo thường xuyên để theo kịp công nghệ thay đổi nhanh chóng."
+            }
+          ],
+          "synonyms": [
+            "stay abreast of technological advances",
+            "keep pace with technology"
+          ]
+        },
+        {
+          "phrase": "surf the internet",
+          "meaning": "lướt mạng",
+          "example": "I surf the internet for two hours a day.",
+          "example_vi": "Tôi lướt mạng hai tiếng mỗi ngày.",
+          "img": "🏄",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Luôn có mạo từ 'the' trước 'internet' (surf the internet/web). Diễn tả việc lướt xem nhiều trang mạng một cách thư giãn.",
+          "ieltsUse": "Speaking Part 1 (Free time/Internet) — tự nhiên, giàu hình ảnh hơn 'use the internet'.",
+          "pitfall": "Không bỏ mạo từ 'the': viết 'surf internet' là sai ngữ pháp, phải viết 'surf the internet'.",
+          "examples": [
+            {
+              "en": "I surf the internet for two hours a day.",
+              "vi": "Tôi lướt mạng hai tiếng mỗi ngày."
+            },
+            {
+              "en": "Without clear study goals, students can easily waste entire evenings mindlessly surfing the internet.",
+              "vi": "Nếu không có mục tiêu học tập rõ ràng, học sinh rất dễ lãng phí cả buổi tối chỉ để lướt mạng một cách vô định."
+            }
+          ],
+          "synonyms": [
+            "browse the web",
+            "scroll online"
+          ]
+        },
+        {
+          "phrase": "online shopping",
+          "meaning": "mua sắm trực tuyến",
+          "example": "Online shopping saves time.",
+          "example_vi": "Mua sắm trực tuyến tiết kiệm thời gian.",
+          "img": "🛒",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Danh từ không đếm được, chia động từ số ít (Online shopping has grown rapidly). Dùng 'do online shopping' khi cần động từ.",
+          "ieltsUse": "Writing Task 1 (biểu đồ doanh số thương mại điện tử) & Task 2 (tác động lên cửa hàng truyền thống).",
+          "examples": [
+            {
+              "en": "Online shopping saves time.",
+              "vi": "Mua sắm trực tuyến tiết kiệm thời gian."
+            },
+            {
+              "en": "The rapid growth of online shopping has forced many traditional high-street shops to close down.",
+              "vi": "Sự tăng trưởng nhanh chóng của mua sắm trực tuyến đã buộc nhiều cửa hàng mặt phố truyền thống phải đóng cửa."
+            }
+          ],
+          "synonyms": [
+            "e-commerce",
+            "internet shopping"
+          ],
+          "antonyms": [
+            "in-store shopping",
+            "brick-and-mortar retail"
+          ]
+        },
+        {
+          "phrase": "a tech-savvy generation",
+          "meaning": "thế hệ thành thạo công nghệ",
+          "example": "Today's children are a tech-savvy generation.",
+          "example_vi": "Trẻ em ngày nay là thế hệ thành thạo công nghệ.",
+          "img": "🧑‍💻",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "'Tech-savvy' là tính từ ghép có dấu gạch nối, nghĩa là am hiểu và dùng công nghệ thành thạo; cũng dùng được cho cá nhân (a tech-savvy consumer).",
+          "ieltsUse": "Speaking Part 3 & Writing Task 2 về Gen Z và sự chuyển dịch sang học tập/làm việc số — rất tự nhiên cho Band 7.0+.",
+          "examples": [
+            {
+              "en": "Today's children are a tech-savvy generation.",
+              "vi": "Trẻ em ngày nay là thế hệ thành thạo công nghệ."
+            },
+            {
+              "en": "Banks are redesigning their mobile apps to meet the expectations of a tech-savvy generation.",
+              "vi": "Các ngân hàng đang thiết kế lại ứng dụng di động nhằm đáp ứng kỳ vọng của một thế hệ thành thạo công nghệ."
+            }
+          ],
+          "synonyms": [
+            "digital natives",
+            "technologically literate youth"
+          ]
+        }
+      ],
+      "reading": [
+        {
+          "title": "Too much screen time?",
+          "text": "A recent survey in a city school asked 300 teenagers about their phone habits. Most students said they spent more than five hours a day on their smartphones, mainly on social media and video games. Around half admitted they often felt tired in class because they used their phones late at night. However, many students also said their phones helped them with homework, for example by looking up new words or watching study videos.",
+          "questions": [
+            {
+              "q": "How many teenagers took part in the survey?",
+              "options": [
+                "30",
+                "300",
+                "3,000",
+                "500"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Why did many students feel tired in class?",
+              "options": [
+                "They studied too much",
+                "They used phones late at night",
+                "They played sport",
+                "They had no breakfast"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "How did phones help students?",
+              "options": [
+                "With homework",
+                "With cooking",
+                "With sleeping",
+                "With travelling"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Technology · B2",
+      "topic": "technology",
+      "level": "B2",
+      "vocab": [
+        {
+          "word": "artificial intelligence",
+          "ipa": "/ˌɑːtɪfɪʃl ɪnˈtelɪdʒəns/",
+          "pos": "n",
+          "meaning": "trí tuệ nhân tạo",
+          "example": "Artificial intelligence is changing many industries.",
+          "example_vi": "Trí tuệ nhân tạo đang thay đổi nhiều ngành.",
+          "img": "🤖",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Danh từ không đếm được, không dùng 'an' hay số nhiều. Trong Writing nên viết đầy đủ 'artificial intelligence (AI)' ở lần đầu rồi mới viết tắt 'AI'.",
+          "ieltsUse": "Chủ đề nóng nhất của IELTS Writing Task 2 & Speaking Part 3 về tương lai việc làm, giáo dục và y tế.",
+          "pitfall": "Không viết 'an artificial intelligence' khi nói chung về lĩnh vực công nghệ này; dùng không mạo từ 'artificial intelligence'.",
+          "examples": [
+            {
+              "en": "Artificial intelligence is changing many industries.",
+              "vi": "Trí tuệ nhân tạo đang thay đổi nhiều ngành."
+            },
+            {
+              "en": "Doctors increasingly use artificial intelligence to detect early signs of cancer in medical scans.",
+              "vi": "Các bác sĩ ngày càng ứng dụng trí tuệ nhân tạo để phát hiện sớm dấu hiệu ung thư trên ảnh chụp y tế."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "artificial intelligence tools",
+              "vi": "các công cụ trí tuệ nhân tạo"
+            },
+            {
+              "phrase": "develop artificial intelligence",
+              "vi": "phát triển trí tuệ nhân tạo"
+            }
+          ],
+          "synonyms": [
+            "AI",
+            "machine intelligence"
+          ],
+          "family": [
+            "artificial (adj)",
+            "intelligent (adj)"
+          ]
+        },
+        {
+          "word": "cutting-edge",
+          "ipa": "/ˌkʌtɪŋ ˈedʒ/",
+          "pos": "adj",
+          "meaning": "tiên tiến nhất",
+          "example": "The lab uses cutting-edge equipment.",
+          "example_vi": "Phòng thí nghiệm dùng thiết bị tiên tiến nhất.",
+          "img": "🔬",
+          "posVi": "Tính từ ghép",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Thường đứng trước danh từ (cutting-edge technology/research/equipment). Có dấu gạch nối khi bổ nghĩa trực tiếp cho danh từ.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 2/3 — thay thế cực chất cho 'very modern' hoặc 'very advanced' (Band 7.5+).",
+          "examples": [
+            {
+              "en": "The lab uses cutting-edge equipment.",
+              "vi": "Phòng thí nghiệm dùng thiết bị tiên tiến nhất."
+            },
+            {
+              "en": "Universities require substantial government funding to conduct cutting-edge research in clean energy.",
+              "vi": "Các trường đại học cần nguồn tài trợ lớn từ chính phủ để tiến hành các nghiên cứu tiên tiến nhất về năng lượng sạch."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "cutting-edge technology",
+              "vi": "công nghệ tối tân nhất"
+            },
+            {
+              "phrase": "cutting-edge research",
+              "vi": "nghiên cứu đi đầu thời đại"
+            }
+          ],
+          "synonyms": [
+            "state-of-the-art",
+            "groundbreaking",
+            "advanced"
+          ],
+          "antonyms": [
+            "outdated",
+            "obsolete"
+          ],
+          "family": [
+            "at the cutting edge of (idiom)"
+          ]
+        },
+        {
+          "word": "obsolete",
+          "ipa": "/ˈɒbsəliːt/",
+          "pos": "adj",
+          "meaning": "lỗi thời",
+          "example": "Floppy disks are now obsolete.",
+          "example_vi": "Đĩa mềm giờ đã lỗi thời.",
+          "img": "🗑️",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Thường đi với các động từ nối: become/grow/render sth obsolete (trở nên / làm cho thứ gì trở nên lỗi thời hoàn toàn do có công nghệ mới thay thế).",
+          "ieltsUse": "Writing Task 2 về tự động hóa (making manual jobs obsolete) và vòng đời ngắn của đồ điện tử — từ vựng Band 7.5+.",
+          "pitfall": "Mạnh hơn 'old-fashioned': 'obsolete' nghĩa là không còn được dùng nữa vì đã có thứ mới hơn thay thế hẳn.",
+          "examples": [
+            {
+              "en": "Floppy disks are now obsolete.",
+              "vi": "Đĩa mềm giờ đã lỗi thời."
+            },
+            {
+              "en": "Rapid advances in automation may render certain repetitive factory jobs completely obsolete within a decade.",
+              "vi": "Những tiến bộ nhanh chóng của tự động hóa có thể khiến một số công việc lặp đi lặp lại trong nhà máy trở nên hoàn toàn lỗi thời trong vòng một thập kỷ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "become obsolete",
+              "vi": "trở nên lỗi thời"
+            },
+            {
+              "phrase": "render something obsolete",
+              "vi": "khiến thứ gì trở nên lỗi thời"
+            }
+          ],
+          "synonyms": [
+            "outdated",
+            "outmoded",
+            "redundant"
+          ],
+          "antonyms": [
+            "cutting-edge",
+            "up-to-date"
+          ],
+          "family": [
+            "obsolescence (n)",
+            "planned obsolescence (n)"
+          ]
+        },
+        {
+          "word": "privacy",
+          "ipa": "/ˈprɪvəsi/",
+          "pos": "n",
+          "meaning": "quyền riêng tư",
+          "example": "Social media raises concerns about privacy.",
+          "example_vi": "Mạng xã hội làm dấy lên lo ngại về quyền riêng tư.",
+          "img": "🔏",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Không đếm được (không có 'privacies'). Kết hợp động từ học thuật: protect/safeguard/violate/invade someone's privacy; privacy concerns.",
+          "ieltsUse": "Writing Task 2 về camera giám sát, thu thập dữ liệu người dùng và mạng xã hội.",
+          "pitfall": "Chú ý phát âm: giọng Anh là /ˈprɪvəsi/, giọng Mỹ là /ˈpraɪvəsi/; tránh dùng sai động từ như 'break privacy' (đúng là 'invade/violate privacy').",
+          "examples": [
+            {
+              "en": "Social media raises concerns about privacy.",
+              "vi": "Mạng xã hội làm dấy lên lo ngại về quyền riêng tư."
+            },
+            {
+              "en": "Stricter data protection laws are necessary to prevent tech giants from invading users' online privacy.",
+              "vi": "Các đạo luật bảo vệ dữ liệu nghiêm ngặt hơn là cần thiết để ngăn các tập đoàn công nghệ lớn xâm phạm quyền riêng tư trực tuyến của người dùng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "invade someone's privacy",
+              "vi": "xâm phạm quyền riêng tư của ai"
+            },
+            {
+              "phrase": "data privacy",
+              "vi": "quyền riêng tư dữ liệu"
+            }
+          ],
+          "synonyms": [
+            "confidentiality",
+            "personal space"
+          ],
+          "antonyms": [
+            "publicity",
+            "exposure"
+          ],
+          "family": [
+            "private (adj)",
+            "privately (adv)"
+          ]
+        },
+        {
+          "word": "cyberbullying",
+          "ipa": "/ˈsaɪbəbʊliɪŋ/",
+          "pos": "n",
+          "meaning": "bắt nạt trên mạng",
+          "example": "Schools must tackle cyberbullying.",
+          "example_vi": "Trường học phải xử lý nạn bắt nạt trên mạng.",
+          "img": "😢",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Danh từ không đếm được. Thường đi với động từ: tackle/combat/prevent cyberbullying; a victim of cyberbullying.",
+          "ieltsUse": "Writing Task 2 chủ đề mặt trái của internet đối với trẻ em và thanh thiếu niên.",
+          "examples": [
+            {
+              "en": "Schools must tackle cyberbullying.",
+              "vi": "Trường học phải xử lý nạn bắt nạt trên mạng."
+            },
+            {
+              "en": "Because online attackers can hide behind anonymous accounts, cyberbullying often causes lasting emotional distress for teenagers.",
+              "vi": "Vì kẻ tấn công trực tuyến có thể ẩn danh sau các tài khoản ảo, nạn bắt nạt trên mạng thường gây tổn thương tâm lý kéo dài cho thanh thiếu niên."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "combat cyberbullying",
+              "vi": "chống lại nạn bắt nạt trên mạng"
+            },
+            {
+              "phrase": "a victim of cyberbullying",
+              "vi": "nạn nhân của bắt nạt trực tuyến"
+            }
+          ],
+          "synonyms": [
+            "online harassment",
+            "digital abuse"
+          ],
+          "family": [
+            "bully (n, v)",
+            "bullying (n)"
+          ]
+        },
+        {
+          "word": "innovative",
+          "ipa": "/ˈɪnəveɪtɪv/",
+          "pos": "adj",
+          "meaning": "đổi mới, sáng tạo",
+          "example": "It is an innovative way to learn languages.",
+          "example_vi": "Đó là cách học ngôn ngữ sáng tạo.",
+          "img": "✨",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Bổ nghĩa cho danh từ chỉ giải pháp, phương pháp, sản phẩm (an innovative approach/solution/design) hoặc tổ chức (an innovative company).",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 — thay cho 'creative' hoặc 'new' trong bối cảnh công nghệ và kinh doanh.",
+          "examples": [
+            {
+              "en": "It is an innovative way to learn languages.",
+              "vi": "Đó là cách học ngôn ngữ sáng tạo."
+            },
+            {
+              "en": "Tech startups often succeed by offering innovative solutions to everyday urban challenges such as parking.",
+              "vi": "Các công ty khởi nghiệp công nghệ thường thành công nhờ đưa ra những giải pháp sáng tạo cho các vấn đề đô thị hằng ngày như đỗ xe."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "an innovative approach",
+              "vi": "một cách tiếp cận đổi mới"
+            },
+            {
+              "phrase": "innovative solutions",
+              "vi": "các giải pháp sáng tạo"
+            }
+          ],
+          "synonyms": [
+            "inventive",
+            "pioneering",
+            "original"
+          ],
+          "antonyms": [
+            "conventional",
+            "traditional"
+          ],
+          "family": [
+            "innovate (v)",
+            "innovation (n)",
+            "innovator (n)"
+          ]
+        },
+        {
+          "word": "breakthrough",
+          "ipa": "/ˈbreɪkθruː/",
+          "pos": "n",
+          "meaning": "bước đột phá",
+          "example": "Scientists made a breakthrough in battery technology.",
+          "example_vi": "Các nhà khoa học tạo đột phá về công nghệ pin.",
+          "img": "💥",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Kết hợp động từ chuẩn là 'make/achieve a breakthrough in + lĩnh vực' (KHÔNG dùng 'do a breakthrough').",
+          "ieltsUse": "Writing Task 2 về tiến bộ y học, công nghệ sạch và nghiên cứu khoa học — từ khóa ăn điểm Band 7.5.",
+          "pitfall": "Lỗi collocation phổ biến: viết 'do/create a breakthrough' — cụm tự nhiên nhất là 'make a major breakthrough in...'.",
+          "examples": [
+            {
+              "en": "Scientists made a breakthrough in battery technology.",
+              "vi": "Các nhà khoa học tạo đột phá về công nghệ pin."
+            },
+            {
+              "en": "A recent medical breakthrough in gene editing could eventually cure several inherited blood disorders.",
+              "vi": "Một bước đột phá y học gần đây trong chỉnh sửa gen cuối cùng có thể chữa khỏi nhiều chứng rối loạn máu di truyền."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "make a major breakthrough",
+              "vi": "tạo nên bước đột phá lớn"
+            },
+            {
+              "phrase": "a scientific breakthrough",
+              "vi": "bước đột phá khoa học"
+            }
+          ],
+          "synonyms": [
+            "milestone",
+            "leap forward",
+            "major advance"
+          ],
+          "antonyms": [
+            "setback"
+          ],
+          "family": [
+            "break through (phr v)"
+          ]
+        },
+        {
+          "word": "sedentary",
+          "ipa": "/ˈsedntri/",
+          "pos": "adj",
+          "meaning": "ít vận động",
+          "example": "Technology encourages a sedentary lifestyle.",
+          "example_vi": "Công nghệ khuyến khích lối sống ít vận động.",
+          "img": "🛋️",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Hầu như luôn đi trước danh từ chỉ lối sống/công việc (a sedentary lifestyle/job/occupation) để chỉ trạng thái ngồi nhiều, ít vận động thể chất.",
+          "ieltsUse": "Cầu nối tuyệt vời giữa chủ đề Technology và Health trong Writing Task 2 — giúp bài viết đạt độ học thuật Band 7.5+.",
+          "examples": [
+            {
+              "en": "Technology encourages a sedentary lifestyle.",
+              "vi": "Công nghệ khuyến khích lối sống ít vận động."
+            },
+            {
+              "en": "Office employees with sedentary jobs are advised to take short walking breaks every hour.",
+              "vi": "Nhân viên văn phòng làm các công việc ít vận động được khuyên nên đi bộ nghỉ ngắn mỗi giờ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a sedentary lifestyle",
+              "vi": "lối sống ít vận động"
+            },
+            {
+              "phrase": "sedentary behaviour",
+              "vi": "thói quen ngồi nhiều ít vận động"
+            }
+          ],
+          "synonyms": [
+            "inactive",
+            "desk-bound",
+            "stationary"
+          ],
+          "antonyms": [
+            "active",
+            "energetic"
+          ],
+          "family": [
+            "sedentariness (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "have access to the internet",
+          "meaning": "được tiếp cận internet",
+          "example": "Not all rural students have access to the internet.",
+          "example_vi": "Không phải học sinh nông thôn nào cũng tiếp cận được internet.",
+          "img": "📶",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Danh từ 'access' KHÔNG đi với mạo từ 'an' và luôn đi với giới từ 'to' (have/gain/lack access to sth).",
+          "ieltsUse": "Writing Task 2 về giáo dục trực tuyến, cơ sở hạ tầng và phát triển vùng sâu vùng xa.",
+          "pitfall": "Rất hay sai thành 'have an access to' hoặc 'access to' dùng như động từ — nhớ: 'access the internet' (động từ không có to) vs 'have access TO the internet' (danh từ có to).",
+          "examples": [
+            {
+              "en": "Not all rural students have access to the internet.",
+              "vi": "Không phải học sinh nông thôn nào cũng tiếp cận được internet."
+            },
+            {
+              "en": "Students in mountainous villages who do not have reliable access to the internet are at a serious academic disadvantage.",
+              "vi": "Học sinh ở các bản làng miền núi không có quyền tiếp cận internet ổn định phải chịu bất lợi nghiêm trọng về mặt học tập."
+            }
+          ],
+          "synonyms": [
+            "be connected to the internet",
+            "have internet connectivity"
+          ]
+        },
+        {
+          "phrase": "rely heavily on",
+          "meaning": "phụ thuộc nhiều vào",
+          "example": "We rely heavily on smartphones.",
+          "example_vi": "Chúng ta phụ thuộc nhiều vào điện thoại.",
+          "img": "🪝",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Cấu trúc: rely heavily on + N/V-ing. Phó từ 'heavily' (hoặc 'excessively/overly') đứng giữa động từ 'rely' và giới từ 'on'.",
+          "ieltsUse": "Writing Task 2 (mọi chủ đề công nghệ, năng lượng, kinh tế) — học thuật hơn hẳn 'depend a lot on'.",
+          "pitfall": "Không đặt 'heavily' sai vị trí như 'rely on heavily smartphones'; đặt ngay sau 'rely': 'rely heavily on smartphones'.",
+          "examples": [
+            {
+              "en": "We rely heavily on smartphones.",
+              "vi": "Chúng ta phụ thuộc nhiều vào điện thoại."
+            },
+            {
+              "en": "Drivers who rely heavily on GPS navigation apps often lose their ability to read traditional maps.",
+              "vi": "Những tài xế phụ thuộc quá nhiều vào ứng dụng định vị GPS thường mất dần khả năng đọc bản đồ truyền thống."
+            }
+          ],
+          "synonyms": [
+            "be overly dependent on",
+            "depend heavily upon"
+          ]
+        },
+        {
+          "phrase": "a double-edged sword",
+          "meaning": "con dao hai lưỡi",
+          "example": "Technology is a double-edged sword.",
+          "example_vi": "Công nghệ là con dao hai lưỡi.",
+          "img": "🗡️",
+          "posVi": "Cụm từ cố định (thành ngữ)",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Nghĩa bóng: thứ vừa mang lại lợi ích lớn vừa tiềm ẩn rủi ro song song. Thường dùng trong câu chủ đề (X is a double-edged sword / prove to be a double-edged sword).",
+          "ieltsUse": "Speaking Part 3 & Writing Task 2 dạng Advantages/Disadvantages — nên giải thích rõ cả hai mặt ngay câu sau thay vì dùng sáo rỗng.",
+          "examples": [
+            {
+              "en": "Technology is a double-edged sword.",
+              "vi": "Công nghệ là con dao hai lưỡi."
+            },
+            {
+              "en": "Remote work has proved to be a double-edged sword, offering flexibility while making many employees feel isolated.",
+              "vi": "Làm việc từ xa đã chứng tỏ là con dao hai lưỡi, vừa mang lại sự linh hoạt vừa khiến nhiều nhân viên cảm thấy cô lập."
+            }
+          ],
+          "synonyms": [
+            "a mixed blessing",
+            "both a boon and a bane"
+          ]
+        },
+        {
+          "phrase": "face-to-face interaction",
+          "meaning": "giao tiếp trực tiếp",
+          "example": "Online chat cannot replace face-to-face interaction.",
+          "example_vi": "Trò chuyện trực tuyến không thể thay thế giao tiếp trực tiếp.",
+          "img": "🗣️",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Tính từ ghép 'face-to-face' có gạch nối khi đứng trước danh từ (face-to-face interaction/communication). Thường đặt đối lập với 'online/virtual communication'.",
+          "ieltsUse": "Writing Task 2 về tác động của mạng xã hội và làm việc từ xa lên kỹ năng giao tiếp xã hội.",
+          "examples": [
+            {
+              "en": "Online chat cannot replace face-to-face interaction.",
+              "vi": "Trò chuyện trực tuyến không thể thay thế giao tiếp trực tiếp."
+            },
+            {
+              "en": "Young children need regular face-to-face interaction with peers to develop empathy and emotional intelligence.",
+              "vi": "Trẻ nhỏ cần sự giao tiếp trực tiếp thường xuyên với bạn bè cùng trang lứa để phát triển lòng thấu cảm và trí tuệ cảm xúc."
+            }
+          ],
+          "synonyms": [
+            "in-person communication",
+            "direct social contact"
+          ],
+          "antonyms": [
+            "virtual interaction",
+            "online messaging"
+          ]
+        },
+        {
+          "phrase": "keep personal data safe",
+          "meaning": "giữ an toàn dữ liệu cá nhân",
+          "example": "Companies must keep personal data safe.",
+          "example_vi": "Các công ty phải giữ an toàn dữ liệu cá nhân.",
+          "img": "🛡️",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Cấu trúc 'keep + O + adj' (keep personal data safe/secure). Trong văn viết trang trọng có thể nâng cấp thành 'safeguard personal data'.",
+          "ieltsUse": "Writing Task 2 về trách nhiệm của doanh nghiệp công nghệ và người dùng trong việc bảo mật thông tin.",
+          "examples": [
+            {
+              "en": "Companies must keep personal data safe.",
+              "vi": "Các công ty phải giữ an toàn dữ liệu cá nhân."
+            },
+            {
+              "en": "Banking apps now require fingerprint verification to keep customers' personal data safe from fraud.",
+              "vi": "Các ứng dụng ngân hàng hiện yêu cầu xác thực vân tay nhằm giữ an toàn dữ liệu cá nhân của khách hàng khỏi gian lận."
+            }
+          ],
+          "synonyms": [
+            "safeguard personal information",
+            "protect user data"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Technology · C1",
+      "topic": "technology",
+      "level": "C1",
+      "vocab": [
+        {
+          "word": "digital divide",
+          "ipa": "/ˌdɪdʒɪtl dɪˈvaɪd/",
+          "pos": "n",
+          "meaning": "khoảng cách số",
+          "example": "The digital divide separates rich and poor communities.",
+          "example_vi": "Khoảng cách số chia cắt cộng đồng giàu và nghèo.",
+          "img": "🧱",
+          "posVi": "Cụm danh từ (thường dùng với 'the')",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thường dùng với mạo từ 'the' (the digital divide) và các động từ: bridge/narrow/widen the digital divide.",
+          "ieltsUse": "Writing Task 2 về bất bình đẳng giáo dục trực tuyến giữa thành thị và nông thôn — cực mạnh cho Band 8.0+.",
+          "examples": [
+            {
+              "en": "The digital divide separates rich and poor communities.",
+              "vi": "Khoảng cách số chia cắt cộng đồng giàu và nghèo."
+            },
+            {
+              "en": "Subsidising affordable broadband in remote provinces is essential to bridge the digital divide in education.",
+              "vi": "Trợ giá internet băng thông rộng giá rẻ ở các tỉnh vùng sâu là điều thiết yếu để thu hẹp khoảng cách số trong giáo dục."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "bridge the digital divide",
+              "vi": "thu hẹp khoảng cách số"
+            },
+            {
+              "phrase": "widen the digital divide",
+              "vi": "nới rộng khoảng cách số"
+            }
+          ],
+          "synonyms": [
+            "technological gap",
+            "digital inequality"
+          ],
+          "family": [
+            "digital (adj)",
+            "divide (n, v)"
+          ]
+        },
+        {
+          "word": "surveillance",
+          "ipa": "/səˈveɪləns/",
+          "pos": "n",
+          "meaning": "sự giám sát",
+          "example": "Mass surveillance threatens civil liberties.",
+          "example_vi": "Giám sát đại trà đe doạ quyền tự do dân sự.",
+          "img": "📹",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Không đếm được. Đi với giới từ 'under' (be under constant surveillance) và các cụm danh từ: mass surveillance, surveillance cameras.",
+          "ieltsUse": "Writing Task 2 dạng thảo luận an ninh công cộng vs quyền tự do cá nhân (CCTV, nhận diện khuôn mặt).",
+          "pitfall": "Dễ viết sai chính tả thành 'surveilance' (thiếu một chữ l) — nhớ có hai chữ 'l' trong 'surveillance'.",
+          "examples": [
+            {
+              "en": "Mass surveillance threatens civil liberties.",
+              "vi": "Giám sát đại trà đe doạ quyền tự do dân sự."
+            },
+            {
+              "en": "While surveillance cameras can deter street crime, critics argue that constant monitoring erodes public trust.",
+              "vi": "Dù camera giám sát có thể răn đe tội phạm đường phố, giới phê bình cho rằng việc theo dõi liên tục làm xói mòn niềm tin xã hội."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "mass surveillance",
+              "vi": "giám sát diện rộng"
+            },
+            {
+              "phrase": "under constant surveillance",
+              "vi": "chịu sự giám sát liên tục"
+            }
+          ],
+          "synonyms": [
+            "monitoring",
+            "observation",
+            "scrutiny"
+          ],
+          "family": [
+            "surveil (v)"
+          ]
+        },
+        {
+          "word": "algorithm",
+          "ipa": "/ˈælɡərɪðəm/",
+          "pos": "n",
+          "meaning": "thuật toán",
+          "example": "Algorithms decide what news we see.",
+          "example_vi": "Thuật toán quyết định tin tức ta thấy.",
+          "img": "🧮",
+          "posVi": "Danh từ đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Dùng để chỉ chuỗi quy tắc toán học máy tính dùng để xử lý dữ liệu hoặc đề xuất nội dung (recommendation/search algorithms).",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về mạng xã hội, tin giả và quyền tự chủ của người dùng — từ học thuật chuẩn C1.",
+          "examples": [
+            {
+              "en": "Algorithms decide what news we see.",
+              "vi": "Thuật toán quyết định tin tức ta thấy."
+            },
+            {
+              "en": "Recommendation algorithms often prioritise sensational content because it keeps users engaged for longer.",
+              "vi": "Các thuật toán đề xuất thường ưu tiên nội dung giật gân vì chúng giữ chân người dùng lâu hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "recommendation algorithm",
+              "vi": "thuật toán đề xuất nội dung"
+            },
+            {
+              "phrase": "algorithmic bias",
+              "vi": "thiên lệch thuật toán"
+            }
+          ],
+          "synonyms": [
+            "computational rule",
+            "automated formula"
+          ],
+          "family": [
+            "algorithmic (adj)",
+            "algorithmically (adv)"
+          ]
+        },
+        {
+          "word": "disinformation",
+          "ipa": "/ˌdɪsɪnfəˈmeɪʃn/",
+          "pos": "n",
+          "meaning": "thông tin sai lệch (cố ý)",
+          "example": "Disinformation spreads quickly online.",
+          "example_vi": "Tin sai lệch lan nhanh trên mạng.",
+          "img": "📰",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ thông tin sai lệch được cố tình tung ra để đánh lừa; đi với động từ: spread/combat/counter disinformation. Khác với 'misinformation' (vô tình lan truyền tin sai).",
+          "ieltsUse": "Writing Task 2 về truyền thông số và bầu cử — phân biệt chính xác 'disinformation' thay cho 'fake news' giúp đạt Band 8.0.",
+          "pitfall": "Không thêm 's' hay mạo từ 'a' (không viết 'a disinformation'); dùng 'a piece of disinformation' nếu muốn đếm.",
+          "examples": [
+            {
+              "en": "Disinformation spreads quickly online.",
+              "vi": "Tin sai lệch lan nhanh trên mạng."
+            },
+            {
+              "en": "Teaching media literacy at school equips young citizens to identify online disinformation before sharing it.",
+              "vi": "Dạy kỹ năng đọc hiểu truyền thông ở trường trang bị cho công dân trẻ khả năng nhận diện thông tin sai lệch trên mạng trước khi chia sẻ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "spread disinformation",
+              "vi": "phát tán thông tin sai lệch"
+            },
+            {
+              "phrase": "disinformation campaign",
+              "vi": "chiến dịch tung tin sai lệch"
+            }
+          ],
+          "synonyms": [
+            "deliberate falsehood",
+            "propaganda",
+            "misinformation"
+          ],
+          "antonyms": [
+            "factual information",
+            "verified news"
+          ],
+          "family": [
+            "inform (v)",
+            "misinformation (n)"
+          ]
+        },
+        {
+          "word": "ubiquitous",
+          "ipa": "/juːˈbɪkwɪtəs/",
+          "pos": "adj",
+          "meaning": "có mặt khắp nơi",
+          "example": "Smartphones have become ubiquitous.",
+          "example_vi": "Điện thoại thông minh đã có mặt khắp nơi.",
+          "img": "🌍",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Dùng trong văn phong học thuật để nhấn mạnh thứ gì đó xuất hiện ở mọi ngóc ngách (become ubiquitous in modern life).",
+          "ieltsUse": "Writing Task 2 câu mở bài (Background statement) — thay thế đẳng cấp C1 cho 'everywhere' hoặc 'very common'.",
+          "pitfall": "Tránh lạm dụng trong Speaking Part 1 thông thường; chỉ dùng trong Writing Task 2 hoặc Speaking Part 3 mang tính khái quát.",
+          "examples": [
+            {
+              "en": "Smartphones have become ubiquitous.",
+              "vi": "Điện thoại thông minh đã có mặt khắp nơi."
+            },
+            {
+              "en": "Digital payment QR codes have become virtually ubiquitous across Vietnamese cafes and street markets.",
+              "vi": "Mã QR thanh toán số đã trở nên gần như phổ biến khắp nơi tại các quán cà phê và chợ truyền thống ở Việt Nam."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "become ubiquitous",
+              "vi": "trở nên phổ biến khắp nơi"
+            },
+            {
+              "phrase": "ubiquitous presence",
+              "vi": "sự hiện diện ở khắp mọi nơi"
+            }
+          ],
+          "synonyms": [
+            "omnipresent",
+            "pervasive",
+            "universal"
+          ],
+          "antonyms": [
+            "rare",
+            "scarce"
+          ],
+          "family": [
+            "ubiquity (n)",
+            "ubiquitously (adv)"
+          ]
+        },
+        {
+          "word": "ethical",
+          "ipa": "/ˈeθɪkl/",
+          "pos": "adj",
+          "meaning": "(thuộc) đạo đức",
+          "example": "AI raises serious ethical questions.",
+          "example_vi": "AI đặt ra những câu hỏi đạo đức nghiêm túc.",
+          "img": "⚖️",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Bổ nghĩa cho danh từ chỉ vấn đề/tiêu chuẩn đạo đức nghề nghiệp và xã hội (ethical concerns/dilemmas/guidelines/standards).",
+          "ieltsUse": "Writing Task 2 về AI, thí nghiệm khoa học, thu thập dữ liệu — cụm 'ethical dilemma' rất ăn điểm Lexical Resource.",
+          "pitfall": "Phân biệt 'ethical' (thuộc chuẩn mực đạo đức nghề nghiệp/xã hội) với 'ethnic' (thuộc dân tộc/sắc tộc) — rất nhiều thí sinh viết nhầm chính tả hai từ này.",
+          "examples": [
+            {
+              "en": "AI raises serious ethical questions.",
+              "vi": "AI đặt ra những câu hỏi đạo đức nghiêm túc."
+            },
+            {
+              "en": "Governments must establish clear ethical guidelines before deploying autonomous vehicles on public roads.",
+              "vi": "Chính phủ phải thiết lập các quy chuẩn đạo đức rõ ràng trước khi đưa xe tự lái vào lưu thông trên đường công cộng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "ethical dilemma",
+              "vi": "tình thế tiến thoái lưỡng nan về đạo đức"
+            },
+            {
+              "phrase": "ethical standards",
+              "vi": "các chuẩn mực đạo đức"
+            }
+          ],
+          "synonyms": [
+            "moral",
+            "principled",
+            "righteous"
+          ],
+          "antonyms": [
+            "unethical",
+            "immoral"
+          ],
+          "family": [
+            "ethics (n)",
+            "ethically (adv)",
+            "unethical (adj)"
+          ]
+        },
+        {
+          "word": "encryption",
+          "ipa": "/ɪnˈkrɪpʃn/",
+          "pos": "n",
+          "meaning": "mã hoá",
+          "example": "Encryption protects online payments.",
+          "example_vi": "Mã hoá bảo vệ thanh toán trực tuyến.",
+          "img": "🔐",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Danh từ kỹ thuật chỉ quá trình mã hóa dữ liệu; thường gặp trong cụm 'end-to-end encryption' (mã hóa đầu cuối) và 'data encryption'.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về an ninh mạng, ngân hàng số và bảo vệ quyền riêng tư tin nhắn.",
+          "examples": [
+            {
+              "en": "Encryption protects online payments.",
+              "vi": "Mã hoá bảo vệ thanh toán trực tuyến."
+            },
+            {
+              "en": "Modern messaging apps rely on end-to-end encryption so that third parties cannot read private conversations.",
+              "vi": "Các ứng dụng nhắn tin hiện đại dựa vào mã hóa đầu cuối để bên thứ ba không thể đọc được các cuộc trò chuyện riêng tư."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "end-to-end encryption",
+              "vi": "mã hóa đầu cuối"
+            },
+            {
+              "phrase": "data encryption",
+              "vi": "mã hóa dữ liệu"
+            }
+          ],
+          "synonyms": [
+            "coding",
+            "cryptography"
+          ],
+          "antonyms": [
+            "decryption"
+          ],
+          "family": [
+            "encrypt (v)",
+            "encrypted (adj)",
+            "decrypt (v)"
+          ]
+        },
+        {
+          "word": "disruptive",
+          "ipa": "/dɪsˈrʌptɪv/",
+          "pos": "adj",
+          "meaning": "mang tính đột phá, gây xáo trộn",
+          "example": "Ride-hailing apps were a disruptive innovation.",
+          "example_vi": "Ứng dụng gọi xe là đổi mới gây xáo trộn thị trường.",
+          "img": "🌪️",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Có hai sắc thái: trong công nghệ/kinh doanh nghĩa là đột phá làm thay đổi hoàn toàn thị trường cũ (disruptive technology); trong lớp học nghĩa là gây mất trật tự (disruptive behaviour).",
+          "ieltsUse": "Writing Task 2 về kinh tế số (AI, ứng dụng gọi xe, thương mại điện tử) hoặc kỷ luật học đường.",
+          "examples": [
+            {
+              "en": "Ride-hailing apps were a disruptive innovation.",
+              "vi": "Ứng dụng gọi xe là đổi mới gây xáo trộn thị trường."
+            },
+            {
+              "en": "Generative AI is widely regarded as a disruptive force that compels traditional media companies to rethink their business models.",
+              "vi": "AI tạo sinh được nhìn nhận rộng rãi là một lực lượng đột phá buộc các công ty truyền thông truyền thống phải suy nghĩ lại mô hình kinh doanh."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "disruptive technology",
+              "vi": "công nghệ mang tính đột phá làm thay đổi cuộc chơi"
+            },
+            {
+              "phrase": "a disruptive force",
+              "vi": "lực lượng gây xáo trộn thị trường"
+            }
+          ],
+          "synonyms": [
+            "game-changing",
+            "transformative",
+            "unsettling"
+          ],
+          "antonyms": [
+            "conventional",
+            "stabilising"
+          ],
+          "family": [
+            "disrupt (v)",
+            "disruption (n)",
+            "disruptively (adv)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "pose a threat to",
+          "meaning": "gây mối đe doạ cho",
+          "example": "Automation poses a threat to low-skilled jobs.",
+          "example_vi": "Tự động hoá đe doạ việc làm kỹ năng thấp.",
+          "img": "⚠️",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Cấu trúc học thuật chuẩn: pose a (serious/direct/growing) threat to + N. KHÔNG dùng 'make a threat to' theo nghĩa gây nguy cơ tiềm ẩn.",
+          "ieltsUse": "Writing Task 2 mọi đề tài (AI đe dọa việc làm, biến đổi khí hậu đe dọa hệ sinh thái) — chuẩn Band 7.5–8.5.",
+          "pitfall": "Tránh viết 'bring a threat to' hay 'cause a threat to' — động từ collocation tự nhiên nhất luôn là 'pose a threat to'.",
+          "examples": [
+            {
+              "en": "Automation poses a threat to low-skilled jobs.",
+              "vi": "Tự động hoá đe doạ việc làm kỹ năng thấp."
+            },
+            {
+              "en": "Unregulated deepfake videos pose a serious threat to public trust in journalism and legal evidence.",
+              "vi": "Các video deepfake không được kiểm soát gây ra mối đe dọa nghiêm trọng đối với niềm tin công chúng vào báo chí và bằng chứng pháp lý."
+            }
+          ],
+          "synonyms": [
+            "jeopardise",
+            "endanger",
+            "threaten"
+          ]
+        },
+        {
+          "phrase": "at the forefront of",
+          "meaning": "đi đầu trong",
+          "example": "Korea is at the forefront of 5G technology.",
+          "example_vi": "Hàn Quốc đi đầu về công nghệ 5G.",
+          "img": "🚩",
+          "posVi": "Cụm giới từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Cấu trúc: be/remain/stand at the forefront of + N (lĩnh vực nghiên cứu, đổi mới). Luôn có 'at the' ở đầu.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 khi nói về quốc gia, trường đại học hoặc tập đoàn dẫn đầu đổi mới công nghệ.",
+          "examples": [
+            {
+              "en": "Korea is at the forefront of 5G technology.",
+              "vi": "Hàn Quốc đi đầu về công nghệ 5G."
+            },
+            {
+              "en": "Universities that invest in open research hubs often remain at the forefront of medical innovation.",
+              "vi": "Những trường đại học đầu tư vào các trung tâm nghiên cứu mở thường duy trì vị thế đi đầu trong đổi mới y học."
+            }
+          ],
+          "synonyms": [
+            "leading the way in",
+            "at the cutting edge of"
+          ]
+        },
+        {
+          "phrase": "blur the line between",
+          "meaning": "làm mờ ranh giới giữa",
+          "example": "Smartphones blur the line between work and leisure.",
+          "example_vi": "Điện thoại làm mờ ranh giới giữa làm việc và nghỉ ngơi.",
+          "img": "🌫️",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Cấu trúc: blur the line(s) between A and B (làm nhòe ranh giới giữa hai khái niệm vốn tách biệt).",
+          "ieltsUse": "Writing Task 2 Band 8.0+ khi phân tích tác động tinh vi của công nghệ (work vs leisure, real vs AI-generated, news vs entertainment).",
+          "examples": [
+            {
+              "en": "Smartphones blur the line between work and leisure.",
+              "vi": "Điện thoại làm mờ ranh giới giữa làm việc và nghỉ ngơi."
+            },
+            {
+              "en": "Hyper-realistic AI images increasingly blur the line between authentic journalism and digital manipulation.",
+              "vi": "Hình ảnh AI siêu thực ngày càng làm mờ ranh giới giữa báo chí chân thực và sự dàn dựng kỹ thuật số."
+            }
+          ],
+          "synonyms": [
+            "erase the boundary between",
+            "make the distinction unclear"
+          ]
+        },
+        {
+          "phrase": "harness the power of",
+          "meaning": "khai thác sức mạnh của",
+          "example": "Schools should harness the power of AI.",
+          "example_vi": "Trường học nên khai thác sức mạnh của AI.",
+          "img": "🔌",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Động từ 'harness' vốn nghĩa là đóng yên cương để kiểm soát sức ngựa; nghĩa bóng là khai thác và kiểm soát một nguồn lực mạnh cho mục đích có ích.",
+          "ieltsUse": "Writing Task 2 đoạn kết luận hoặc thân bài đề xuất giải pháp về AI, dữ liệu lớn và năng lượng tái tạo (Band 8.0+).",
+          "examples": [
+            {
+              "en": "Schools should harness the power of AI.",
+              "vi": "Trường học nên khai thác sức mạnh của AI."
+            },
+            {
+              "en": "Developing nations can harness the power of mobile technology to expand healthcare access in remote areas.",
+              "vi": "Các quốc gia đang phát triển có thể khai thác sức mạnh của công nghệ di động để mở rộng tiếp cận y tế ở vùng xa."
+            }
+          ],
+          "synonyms": [
+            "leverage",
+            "tap into the potential of",
+            "utilise effectively"
+          ]
+        },
+        {
+          "phrase": "an echo chamber",
+          "meaning": "buồng vang (chỉ nghe ý kiến giống mình)",
+          "example": "Social media can create an echo chamber.",
+          "example_vi": "Mạng xã hội có thể tạo ra buồng vang.",
+          "img": "🔊",
+          "posVi": "Cụm danh từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Dùng theo nghĩa ẩn dụ chỉ môi trường thông tin khép kín nơi người dùng chỉ thấy quan điểm giống mình; hay đi với 'create/trap users in an echo chamber'.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về phân cực xã hội (social polarisation) do thuật toán mạng xã hội gây ra — từ vựng rất sắc bén ở mức C1.",
+          "examples": [
+            {
+              "en": "Social media can create an echo chamber.",
+              "vi": "Mạng xã hội có thể tạo ra buồng vang."
+            },
+            {
+              "en": "When news feeds only show agreeable opinions, voters become trapped in an echo chamber and grow less tolerant of opposing views.",
+              "vi": "Khi bảng tin chỉ hiển thị những quan điểm hợp ý, cử tri bị mắc kẹt trong một buồng vang thông tin và trở nên kém khoan dung hơn với góc nhìn trái chiều."
+            }
+          ],
+          "synonyms": [
+            "information bubble",
+            "filter bubble"
+          ]
+        }
+      ]
+    }
+  ]
+}

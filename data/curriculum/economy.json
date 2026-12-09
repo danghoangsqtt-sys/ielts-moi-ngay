@@ -1,1 +1,2055 @@
-{"topic":"economy","vi":"Tiền bạc và mua sắm","en":"Money & Shopping","emoji":"💰","lessons":[{"lesson":"Money & Shopping · A2","topic":"economy","level":"A2","vocab":[{"word":"money","ipa":"/ˈmʌni/","pos":"n","meaning":"tiền","example":"I don't have much money.","example_vi":"Tôi không có nhiều tiền.","img":"💵"},{"word":"price","ipa":"/praɪs/","pos":"n","meaning":"giá","example":"What's the price of this shirt?","example_vi":"Áo này giá bao nhiêu?","img":"🏷️"},{"word":"cheap","ipa":"/tʃiːp/","pos":"adj","meaning":"rẻ","example":"These shoes are cheap.","example_vi":"Đôi giày này rẻ.","img":"👟"},{"word":"expensive","ipa":"/ɪkˈspensɪv/","pos":"adj","meaning":"đắt","example":"The phone is too expensive.","example_vi":"Điện thoại đắt quá.","img":"💎"},{"word":"shop","ipa":"/ʃɒp/","pos":"n, v","meaning":"cửa hàng; mua sắm","example":"Let's shop at the mall.","example_vi":"Đi mua sắm ở trung tâm thương mại nhé.","img":"🏬"},{"word":"pay","ipa":"/peɪ/","pos":"v","meaning":"trả tiền","example":"Can I pay by card?","example_vi":"Tôi trả bằng thẻ được không?","img":"💳"},{"word":"save","ipa":"/seɪv/","pos":"v","meaning":"tiết kiệm","example":"I save money for a new laptop.","example_vi":"Tôi tiết kiệm tiền mua laptop mới.","img":"🐷"},{"word":"customer","ipa":"/ˈkʌstəmə/","pos":"n","meaning":"khách hàng","example":"The shop has many customers.","example_vi":"Cửa hàng có nhiều khách.","img":"🧍"}],"collocations":[{"phrase":"go shopping","meaning":"đi mua sắm","example":"We go shopping on Sundays.","example_vi":"Chúng tôi đi mua sắm vào Chủ nhật.","img":"🛍️"},{"phrase":"pay in cash","meaning":"trả tiền mặt","example":"Many people still pay in cash.","example_vi":"Nhiều người vẫn trả tiền mặt.","img":"💴"},{"phrase":"spend money on","meaning":"tiêu tiền vào","example":"I spend money on books.","example_vi":"Tôi tiêu tiền vào sách.","img":"📚"},{"phrase":"on sale","meaning":"đang giảm giá","example":"These jeans are on sale.","example_vi":"Quần jean này đang giảm giá.","img":"🔖"},{"phrase":"pocket money","meaning":"tiền tiêu vặt","example":"My parents give me pocket money.","example_vi":"Bố mẹ cho tôi tiền tiêu vặt.","img":"🪙"}],"reading":[{"title":"My first salary","text":"Last month Lan got her first salary from a part-time job in a café. She decided to make a plan. First, she put one third of the money in a savings account. Then she gave some money to her parents to thank them. With the rest, she bought a dictionary and a pair of trainers that were on sale. She says it felt great to pay for things with money she earned herself.","questions":[{"q":"Where does Lan work?","options":["In a shop","In a café","In a bank","At a school"],"answer":1},{"q":"How much did she save?","options":["Half","One third","All of it","None"],"answer":1},{"q":"What did she buy?","options":["A phone and a bag","A dictionary and trainers","A laptop","Concert tickets"],"answer":1}]}]},{"lesson":"Money & Shopping · B1","topic":"economy","level":"B1","vocab":[{"word":"budget","ipa":"/ˈbʌdʒɪt/","pos":"n","meaning":"ngân sách","example":"We have a small budget for the trip.","example_vi":"Chúng tôi có ngân sách nhỏ cho chuyến đi.","img":"📊"},{"word":"discount","ipa":"/ˈdɪskaʊnt/","pos":"n","meaning":"giảm giá","example":"Students get a ten percent discount.","example_vi":"Sinh viên được giảm mười phần trăm.","img":"✂️"},{"word":"receipt","ipa":"/rɪˈsiːt/","pos":"n","meaning":"hoá đơn","example":"Keep the receipt in case you return it.","example_vi":"Giữ hoá đơn phòng khi trả hàng.","img":"🧾"},{"word":"refund","ipa":"/ˈriːfʌnd/","pos":"n","meaning":"tiền hoàn lại","example":"I asked for a refund.","example_vi":"Tôi yêu cầu hoàn tiền.","img":"↩️"},{"word":"salary","ipa":"/ˈsæləri/","pos":"n","meaning":"lương","example":"Her salary is paid monthly.","example_vi":"Lương của cô ấy trả hàng tháng.","img":"💼"},{"word":"loan","ipa":"/ləʊn/","pos":"n","meaning":"khoản vay","example":"He took out a loan to buy a car.","example_vi":"Anh ấy vay tiền mua ô tô.","img":"🏦"},{"word":"bargain","ipa":"/ˈbɑːɡən/","pos":"n","meaning":"món hời","example":"This jacket was a real bargain.","example_vi":"Chiếc áo khoác này đúng là món hời.","img":"🤑"},{"word":"afford","ipa":"/əˈfɔːd/","pos":"v","meaning":"có đủ tiền","example":"I can't afford a new phone.","example_vi":"Tôi không đủ tiền mua điện thoại mới.","img":"🤷"}],"collocations":[{"phrase":"online shopping","meaning":"mua sắm trực tuyến","example":"Online shopping is fast and easy.","example_vi":"Mua sắm trực tuyến nhanh và dễ.","img":"🛒"},{"phrase":"save up for","meaning":"dành dụm để mua","example":"She is saving up for a holiday.","example_vi":"Cô ấy dành dụm cho kỳ nghỉ.","img":"🎯"},{"phrase":"a waste of money","meaning":"phí tiền","example":"That film was a waste of money.","example_vi":"Bộ phim đó thật phí tiền.","img":"🗑️"},{"phrase":"run out of money","meaning":"hết tiền","example":"I ran out of money at the end of the month.","example_vi":"Cuối tháng tôi hết tiền.","img":"🫙"},{"phrase":"shop around","meaning":"so sánh giá nhiều nơi","example":"It's wise to shop around before buying.","example_vi":"Nên so sánh giá trước khi mua.","img":"🔎"}]},{"lesson":"Money & Shopping · B2","topic":"economy","level":"B2","vocab":[{"word":"inflation","ipa":"/ɪnˈfleɪʃn/","pos":"n","meaning":"lạm phát","example":"Inflation makes food more expensive.","example_vi":"Lạm phát làm đồ ăn đắt hơn.","img":"🎈"},{"word":"debt","ipa":"/det/","pos":"n","meaning":"nợ","example":"Many students are in debt.","example_vi":"Nhiều sinh viên đang mắc nợ.","img":"⛓️"},{"word":"income","ipa":"/ˈɪnkʌm/","pos":"n","meaning":"thu nhập","example":"Income inequality is growing.","example_vi":"Bất bình đẳng thu nhập ngày càng tăng.","img":"💸"},{"word":"consumer","ipa":"/kənˈsjuːmə/","pos":"n","meaning":"người tiêu dùng","example":"Consumers want cheaper products.","example_vi":"Người tiêu dùng muốn sản phẩm rẻ hơn.","img":"🧑‍🤝‍🧑"},{"word":"impulse buying","ipa":"/ˈɪmpʌls ˌbaɪɪŋ/","pos":"n","meaning":"mua sắm bốc đồng","example":"Impulse buying is common online.","example_vi":"Mua sắm bốc đồng phổ biến trên mạng.","img":"⚡"},{"word":"materialistic","ipa":"/məˌtɪəriəˈlɪstɪk/","pos":"adj","meaning":"thực dụng, trọng vật chất","example":"Society is becoming more materialistic.","example_vi":"Xã hội ngày càng trọng vật chất.","img":"👜"},{"word":"recession","ipa":"/rɪˈseʃn/","pos":"n","meaning":"suy thoái kinh tế","example":"Many people lost jobs in the recession.","example_vi":"Nhiều người mất việc trong suy thoái.","img":"📉"},{"word":"investment","ipa":"/ɪnˈvestmənt/","pos":"n","meaning":"sự đầu tư","example":"Education is a good investment.","example_vi":"Giáo dục là khoản đầu tư tốt.","img":"🌱"}],"collocations":[{"phrase":"live beyond your means","meaning":"tiêu xài quá khả năng","example":"Credit cards make people live beyond their means.","example_vi":"Thẻ tín dụng khiến người ta tiêu quá khả năng.","img":"🎢"},{"phrase":"a cashless society","meaning":"xã hội không tiền mặt","example":"We are moving towards a cashless society.","example_vi":"Chúng ta đang tiến tới xã hội không tiền mặt.","img":"📲"},{"phrase":"cost an arm and a leg","meaning":"đắt cắt cổ","example":"That car cost an arm and a leg.","example_vi":"Chiếc xe đó đắt cắt cổ.","img":"🦵"},{"phrase":"make ends meet","meaning":"xoay xở đủ sống","example":"Many families struggle to make ends meet.","example_vi":"Nhiều gia đình chật vật xoay xở.","img":"🔗"},{"phrase":"value for money","meaning":"đáng đồng tiền","example":"This phone is good value for money.","example_vi":"Điện thoại này đáng đồng tiền.","img":"👍"}]},{"lesson":"Money & Shopping · C1","topic":"economy","level":"C1","vocab":[{"word":"disposable income","ipa":"/dɪˌspəʊzəbl ˈɪnkʌm/","pos":"n","meaning":"thu nhập khả dụng","example":"Young people have little disposable income.","example_vi":"Người trẻ có ít thu nhập khả dụng.","img":"👛"},{"word":"fiscal","ipa":"/ˈfɪskl/","pos":"adj","meaning":"(thuộc) tài khoá","example":"The government announced new fiscal policies.","example_vi":"Chính phủ công bố chính sách tài khoá mới.","img":"🏛️"},{"word":"austerity","ipa":"/ɒˈsterəti/","pos":"n","meaning":"thắt lưng buộc bụng","example":"Austerity measures cut public spending.","example_vi":"Biện pháp thắt lưng buộc bụng cắt giảm chi tiêu công.","img":"🪢"},{"word":"affluent","ipa":"/ˈæfluənt/","pos":"adj","meaning":"giàu có","example":"Affluent families spend more on education.","example_vi":"Gia đình giàu có chi nhiều hơn cho giáo dục.","img":"🏰"},{"word":"frugal","ipa":"/ˈfruːɡl/","pos":"adj","meaning":"tằn tiện","example":"My grandparents lived a frugal life.","example_vi":"Ông bà tôi sống tằn tiện.","img":"🥄"},{"word":"monopoly","ipa":"/məˈnɒpəli/","pos":"n","meaning":"độc quyền","example":"One company has a monopoly on the market.","example_vi":"Một công ty độc quyền thị trường.","img":"👑"},{"word":"globalisation","ipa":"/ˌɡləʊbəlaɪˈzeɪʃn/","pos":"n","meaning":"toàn cầu hoá","example":"Globalisation creates winners and losers.","example_vi":"Toàn cầu hoá tạo ra kẻ thắng người thua.","img":"🌐"},{"word":"conspicuous consumption","ipa":"/kənˌspɪkjuəs kənˈsʌmpʃn/","pos":"n","meaning":"tiêu dùng phô trương","example":"Luxury cars are a form of conspicuous consumption.","example_vi":"Xe sang là một dạng tiêu dùng phô trương.","img":"💍"}],"collocations":[{"phrase":"the gap between rich and poor","meaning":"khoảng cách giàu nghèo","example":"The gap between rich and poor is widening.","example_vi":"Khoảng cách giàu nghèo đang nới rộng.","img":"↔️"},{"phrase":"stimulate economic growth","meaning":"kích thích tăng trưởng kinh tế","example":"Tax cuts can stimulate economic growth.","example_vi":"Giảm thuế có thể kích thích tăng trưởng.","img":"🚀"},{"phrase":"fuel consumer spending","meaning":"thúc đẩy chi tiêu tiêu dùng","example":"Low interest rates fuel consumer spending.","example_vi":"Lãi suất thấp thúc đẩy chi tiêu.","img":"⛽"},{"phrase":"a throwaway culture","meaning":"văn hoá dùng một lần rồi vứt","example":"Fast fashion creates a throwaway culture.","example_vi":"Thời trang nhanh tạo ra văn hoá dùng rồi vứt.","img":"🚮"},{"phrase":"financial literacy","meaning":"hiểu biết tài chính","example":"Schools should teach financial literacy.","example_vi":"Trường học nên dạy hiểu biết tài chính.","img":"🧠"}]}]}
+{
+  "topic": "economy",
+  "vi": "Tiền bạc và mua sắm",
+  "en": "Money & Shopping",
+  "emoji": "💰",
+  "lessons": [
+    {
+      "lesson": "Money & Shopping · A2",
+      "topic": "economy",
+      "level": "A2",
+      "vocab": [
+        {
+          "word": "money",
+          "ipa": "/ˈmʌni/",
+          "pos": "n",
+          "meaning": "tiền",
+          "example": "I don't have much money.",
+          "example_vi": "Tôi không có nhiều tiền.",
+          "img": "💵",
+          "posVi": "Danh từ không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Danh từ không đếm được (không thêm '-s'), đi với 'much/little/a lot of money' và động từ số ít ('Money does not guarantee happiness').",
+          "ieltsUse": "Speaking Part 1/3 (thói quen chi tiêu) & Writing Task 2 — trong bài luận học thuật nên luân phiên với 'funds', 'finances' hoặc 'wealth'.",
+          "pitfall": "Lỗi rất hay gặp: viết 'many money' hoặc 'moneys' — phải viết 'a lot of money / much money' và chia động từ số ít.",
+          "examples": [
+            {
+              "en": "I don't have much money.",
+              "vi": "Tôi không có nhiều tiền."
+            },
+            {
+              "en": "Public money should be allocated carefully between healthcare, education, and essential infrastructure.",
+              "vi": "Ngân sách công nên được phân bổ cẩn trọng giữa y tế, giáo dục và cơ sở hạ tầng thiết yếu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "earn money",
+              "vi": "kiếm tiền"
+            },
+            {
+              "phrase": "public money",
+              "vi": "ngân sách công, tiền của nhà nước"
+            }
+          ],
+          "synonyms": [
+            "funds",
+            "cash",
+            "finances"
+          ],
+          "family": [
+            "monetary (adj)"
+          ]
+        },
+        {
+          "word": "price",
+          "ipa": "/praɪs/",
+          "pos": "n",
+          "meaning": "giá",
+          "example": "What's the price of this shirt?",
+          "example_vi": "Áo này giá bao nhiêu?",
+          "img": "🏷️",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ giá bán của hàng hóa/dịch vụ; đi với 'at a reasonable/affordable price', 'rising/soaring prices', 'price of + N'.",
+          "ieltsUse": "Writing Task 1 (mô tả biến động giá cả theo thời gian) & Task 2 về chi phí sinh hoạt và nhà ở.",
+          "pitfall": "Tránh viết 'the price is expensive/cheap' — giá cả thì 'high/low' ('high prices'), còn sản phẩm mới 'expensive/cheap' ('an expensive phone').",
+          "examples": [
+            {
+              "en": "What's the price of this shirt?",
+              "vi": "Áo này giá bao nhiêu?"
+            },
+            {
+              "en": "Soaring housing prices in major cities have forced many young couples to rent smaller apartments farther from the centre.",
+              "vi": "Giá nhà tăng vọt ở các thành phố lớn đã buộc nhiều cặp vợ chồng trẻ phải thuê căn hộ nhỏ hơn ở xa trung tâm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "rising prices",
+              "vi": "giá cả leo thang"
+            },
+            {
+              "phrase": "at an affordable price",
+              "vi": "ở mức giá phải chăng"
+            }
+          ],
+          "synonyms": [
+            "cost",
+            "rate",
+            "charge"
+          ],
+          "family": [
+            "pricey (adj)",
+            "pricing (n)",
+            "priceless (adj)"
+          ]
+        },
+        {
+          "word": "cheap",
+          "ipa": "/tʃiːp/",
+          "pos": "adj",
+          "meaning": "rẻ",
+          "example": "These shoes are cheap.",
+          "example_vi": "Đôi giày này rẻ.",
+          "img": "👟",
+          "posVi": "Tính từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ mức giá thấp ('cheap flights/goods'); lưu ý đôi khi mang sắc thái tiêu cực nghĩa là 'rẻ tiền, kém chất lượng' khi nói về đồ dùng hoặc vật liệu.",
+          "ieltsUse": "Speaking Part 1/2 — trong Writing Task 2 nên nâng cấp thành 'affordable', 'inexpensive' hoặc 'cost-effective' để trang trọng hơn.",
+          "pitfall": "Khi muốn khen giá hợp lý mà không chê chất lượng kém, hãy dùng 'affordable' hoặc 'reasonably priced' thay cho 'cheap'.",
+          "examples": [
+            {
+              "en": "These shoes are cheap.",
+              "vi": "Đôi giày này rẻ."
+            },
+            {
+              "en": "Cheap mass-produced clothing encourages shoppers to buy more items than they actually wear.",
+              "vi": "Quần áo giá rẻ sản xuất hàng loạt khuyến khích người mua sắm mua nhiều món hơn mức họ thực sự mặc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "cheap labour",
+              "vi": "nhân công giá rẻ"
+            },
+            {
+              "phrase": "cheap flights",
+              "vi": "chuyến bay giá rẻ"
+            }
+          ],
+          "synonyms": [
+            "inexpensive",
+            "affordable",
+            "low-cost"
+          ],
+          "antonyms": [
+            "expensive",
+            "costly",
+            "pricey"
+          ],
+          "family": [
+            "cheaply (adv)",
+            "cheapness (n)"
+          ]
+        },
+        {
+          "word": "expensive",
+          "ipa": "/ɪkˈspensɪv/",
+          "pos": "adj",
+          "meaning": "đắt",
+          "example": "The phone is too expensive.",
+          "example_vi": "Điện thoại đắt quá.",
+          "img": "💎",
+          "posVi": "Tính từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Mô tả đồ vật, dịch vụ hoặc lối sống tốn nhiều tiền ('expensive to maintain/produce'); không dùng trực tiếp để mô tả danh từ 'price'.",
+          "ieltsUse": "Speaking & Writing Task 2 về chi phí học đại học, y tế và năng lượng tái tạo — kết hợp với 'costly' hoặc 'prohibitively expensive' cho Band 7.5+.",
+          "examples": [
+            {
+              "en": "The phone is too expensive.",
+              "vi": "Điện thoại đắt quá."
+            },
+            {
+              "en": "Private medical care can be prohibitively expensive for families without comprehensive health insurance.",
+              "vi": "Dịch vụ y tế tư nhân có thể đắt đỏ đến mức ngoài tầm với đối với những gia đình không có bảo hiểm sức khỏe toàn diện."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "prohibitively expensive",
+              "vi": "đắt đỏ đến mức khó chi trả"
+            },
+            {
+              "phrase": "expensive lifestyle",
+              "vi": "lối sống tốn kém"
+            }
+          ],
+          "synonyms": [
+            "costly",
+            "pricey",
+            "high-priced"
+          ],
+          "antonyms": [
+            "cheap",
+            "affordable",
+            "inexpensive"
+          ],
+          "family": [
+            "expense (n)",
+            "expensively (adv)"
+          ],
+          "pitfall": "Không viết 'the price is expensive' — hãy viết 'the item is expensive' hoặc 'the price is high'."
+        },
+        {
+          "word": "shop",
+          "ipa": "/ʃɒp/",
+          "pos": "n, v",
+          "meaning": "cửa hàng; mua sắm",
+          "example": "Let's shop at the mall.",
+          "example_vi": "Đi mua sắm ở trung tâm thương mại nhé.",
+          "img": "🏬",
+          "posVi": "Danh từ đếm được · Nội động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Anh-Anh dùng phổ biến 'shop' (cửa hàng, tương đương 'store' ở Anh-Mỹ); động từ đi với 'shop for + món hàng', 'shop online', 'shop locally'.",
+          "ieltsUse": "Speaking Part 1/2 (thói quen mua sắm) & Writing Task 2 về sự cạnh tranh giữa cửa hàng nhỏ địa phương ('independent/local shops') và siêu thị lớn.",
+          "pitfall": "Phân biệt rõ: nói 'go to the shops / go shopping' (đi mua sắm), không nói 'go shop'.",
+          "examples": [
+            {
+              "en": "Let's shop at the mall.",
+              "vi": "Đi mua sắm ở trung tâm thương mại nhé."
+            },
+            {
+              "en": "Small independent shops often struggle to compete with giant e-commerce platforms on delivery speed and discounts.",
+              "vi": "Các cửa hàng độc lập nhỏ thường chật vật cạnh tranh với các sàn thương mại điện tử khổng lồ về tốc độ giao hàng và mức giảm giá."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "local shop",
+              "vi": "cửa hàng địa phương"
+            },
+            {
+              "phrase": "shop online",
+              "vi": "mua sắm trực tuyến"
+            }
+          ],
+          "synonyms": [
+            "store",
+            "retail outlet",
+            "boutique"
+          ],
+          "family": [
+            "shopper (n)",
+            "shopping (n)"
+          ]
+        },
+        {
+          "word": "pay",
+          "ipa": "/peɪ/",
+          "pos": "v",
+          "meaning": "trả tiền",
+          "example": "Can I pay by card?",
+          "example_vi": "Tôi trả bằng thẻ được không?",
+          "img": "💳",
+          "posVi": "Động từ · Danh từ không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Bất quy tắc: pay – paid – paid. Dùng 'pay for + món hàng/dịch vụ' ('pay for groceries'), nhưng KHÔNG dùng 'for' trước hóa đơn/tiền phạt/thuế ('pay a bill/tax/fine').",
+          "ieltsUse": "Speaking Part 1 & Writing Task 2 về thanh toán không tiền mặt ('pay by card/contactlessly') và tiền lương ('equal pay').",
+          "pitfall": "Lỗi rất phổ biến: viết 'pay a coffee' (thiếu 'for') hoặc 'pay for a bill' (dư 'for') — ĐÚNG là 'pay for a coffee' và 'pay a bill'.",
+          "examples": [
+            {
+              "en": "Can I pay by card?",
+              "vi": "Tôi trả bằng thẻ được không?"
+            },
+            {
+              "en": "Older shoppers sometimes feel uncomfortable when cafés only allow customers to pay by smartphone or card.",
+              "vi": "Người mua lớn tuổi đôi khi thấy bất tiện khi các quán cà phê chỉ cho phép khách thanh toán bằng điện thoại hoặc thẻ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "pay by card",
+              "vi": "thanh toán bằng thẻ"
+            },
+            {
+              "phrase": "pay bills",
+              "vi": "thanh toán hóa đơn"
+            }
+          ],
+          "synonyms": [
+            "settle",
+            "remunerate",
+            "compensate"
+          ],
+          "family": [
+            "payment (n)",
+            "payable (adj)"
+          ]
+        },
+        {
+          "word": "save",
+          "ipa": "/seɪv/",
+          "pos": "v",
+          "meaning": "tiết kiệm",
+          "example": "I save money for a new laptop.",
+          "example_vi": "Tôi tiết kiệm tiền mua laptop mới.",
+          "img": "🐷",
+          "posVi": "Động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Mang nghĩa để dành tiền bạc, thời gian hoặc năng lượng ('save money for the future', 'save time'); khác với 'store' (cất trữ hàng hóa/dữ liệu).",
+          "ieltsUse": "Speaking Part 1/3 (quản lý tài chính cá nhân) & Writing Task 2 về tiết kiệm năng lượng và tích lũy cho tuổi già.",
+          "examples": [
+            {
+              "en": "I save money for a new laptop.",
+              "vi": "Tôi tiết kiệm tiền mua laptop mới."
+            },
+            {
+              "en": "Cooking meals at home instead of ordering takeaways helps university students save a considerable amount of money each month.",
+              "vi": "Tự nấu ăn ở nhà thay vì đặt đồ mang về giúp sinh viên đại học tiết kiệm một khoản tiền đáng kể mỗi tháng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "save money",
+              "vi": "tiết kiệm tiền"
+            },
+            {
+              "phrase": "save for retirement",
+              "vi": "tích lũy cho tuổi nghỉ hưu"
+            }
+          ],
+          "synonyms": [
+            "set aside",
+            "economise",
+            "conserve"
+          ],
+          "antonyms": [
+            "spend",
+            "squander",
+            "waste"
+          ],
+          "family": [
+            "savings (n)",
+            "saver (n)"
+          ]
+        },
+        {
+          "word": "customer",
+          "ipa": "/ˈkʌstəmə/",
+          "pos": "n",
+          "meaning": "khách hàng",
+          "example": "The shop has many customers.",
+          "example_vi": "Cửa hàng có nhiều khách.",
+          "img": "🧍",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ người mua hàng hóa hoặc dùng dịch vụ tại cửa hàng/doanh nghiệp; phân biệt với 'client' (khách hàng dùng dịch vụ chuyên môn như luật sư, kiến trúc sư, tư vấn).",
+          "ieltsUse": "Speaking Part 1/2 (trải nghiệm dịch vụ tốt/tệ) & Writing Task 2 về chăm sóc khách hàng và hành vi mua sắm.",
+          "pitfall": "Phân biệt 'customer' (mua hàng ở siêu thị, quán ăn, sàn TMĐT) và 'client' (khách hàng của công ty luật, ngân hàng tư vấn, agency).",
+          "examples": [
+            {
+              "en": "The shop has many customers.",
+              "vi": "Cửa hàng có nhiều khách."
+            },
+            {
+              "en": "Reliable after-sales customer service is often what turns a first-time buyer into a loyal supporter.",
+              "vi": "Dịch vụ chăm sóc khách hàng hậu mãi đáng tin cậy thường là yếu tố biến người mua lần đầu thành khách hàng trung thành."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "customer service",
+              "vi": "dịch vụ chăm sóc khách hàng"
+            },
+            {
+              "phrase": "loyal customer",
+              "vi": "khách hàng trung thành"
+            }
+          ],
+          "synonyms": [
+            "buyer",
+            "shopper",
+            "patron"
+          ],
+          "family": [
+            "custom (n)",
+            "customise (v)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "go shopping",
+          "meaning": "đi mua sắm",
+          "example": "We go shopping on Sundays.",
+          "example_vi": "Chúng tôi đi mua sắm vào Chủ nhật.",
+          "img": "🛍️",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Cấu trúc 'go + V-ing' chỉ hoạt động đi mua sắm giải trí (quần áo, đồ dùng); khác với 'do the shopping' (đi mua nhu yếu phẩm hằng tuần ở siêu thị).",
+          "ieltsUse": "Speaking Part 1 (thói quen cuối tuần) — phân biệt được 'go shopping' và 'do the shopping' thể hiện sự tinh tế bản ngữ.",
+          "pitfall": "Không thêm 'to' ở giữa ('go to shopping' là sai ngữ pháp) — luôn viết 'go shopping'.",
+          "examples": [
+            {
+              "en": "We go shopping on Sundays.",
+              "vi": "Chúng tôi đi mua sắm vào Chủ nhật."
+            },
+            {
+              "en": "Many city residents go shopping at air-conditioned malls at weekends not just to buy things, but also to meet friends.",
+              "vi": "Nhiều cư dân thành phố đi mua sắm ở các trung tâm thương mại có máy lạnh vào cuối tuần không chỉ để mua đồ mà còn để gặp gỡ bạn bè."
+            }
+          ],
+          "synonyms": [
+            "browse the shops",
+            "hit the shops"
+          ]
+        },
+        {
+          "phrase": "pay in cash",
+          "meaning": "trả tiền mặt",
+          "example": "Many people still pay in cash.",
+          "example_vi": "Nhiều người vẫn trả tiền mặt.",
+          "img": "💴",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Giới từ chuẩn là 'in' cho tiền mặt ('pay in cash'), đối lập với 'by' cho thẻ hoặc chuyển khoản ('pay by card / by bank transfer').",
+          "ieltsUse": "Speaking Part 1/3 & Writing Task 2 về chuyển đổi sang thanh toán điện tử và thói quen tiêu dùng.",
+          "pitfall": "Lỗi giới từ rất phổ biến: viết 'pay by cash' — chuẩn tiếng Anh là 'pay in cash' (hoặc 'pay cash' không giới từ).",
+          "examples": [
+            {
+              "en": "Many people still pay in cash.",
+              "vi": "Nhiều người vẫn trả tiền mặt."
+            },
+            {
+              "en": "Some budget-conscious shoppers still prefer to pay in cash because handing over physical notes makes spending feel more real.",
+              "vi": "Một số người mua sắm có ý thức tiết kiệm vẫn thích trả tiền mặt vì việc đưa những tờ tiền thật khiến cảm giác tiêu tiền rõ ràng hơn."
+            }
+          ],
+          "synonyms": [
+            "use physical currency",
+            "settle in cash"
+          ],
+          "antonyms": [
+            "pay by card"
+          ]
+        },
+        {
+          "phrase": "spend money on",
+          "meaning": "tiêu tiền vào",
+          "example": "I spend money on books.",
+          "example_vi": "Tôi tiêu tiền vào sách.",
+          "img": "📚",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Cấu trúc chuẩn: 'spend + tiền/thời gian + on + danh từ' hoặc 'spend + tiền/thời gian + (on) V-ing' ('spend money on travelling / travelling').",
+          "ieltsUse": "Writing Task 1 (mô tả bảng chi tiêu hộ gia đình) & Task 2 về ưu tiên ngân sách chính phủ hoặc cá nhân.",
+          "pitfall": "Sai giới từ phổ biến: viết 'spend money for' hoặc 'spend money to buy' — chuẩn là 'spend money ON + N/V-ing'.",
+          "examples": [
+            {
+              "en": "I spend money on books.",
+              "vi": "Tôi tiêu tiền vào sách."
+            },
+            {
+              "en": "Governments should spend more money on preventive healthcare rather than waiting until chronic diseases require hospital treatment.",
+              "vi": "Chính phủ nên chi nhiều tiền hơn cho y tế dự phòng thay vì chờ đến khi bệnh mạn tính phải điều trị tại bệnh viện."
+            }
+          ],
+          "synonyms": [
+            "allocate funds to",
+            "expend money on"
+          ]
+        },
+        {
+          "phrase": "on sale",
+          "meaning": "đang giảm giá",
+          "example": "These jeans are on sale.",
+          "example_vi": "Quần jean này đang giảm giá.",
+          "img": "🔖",
+          "posVi": "Cụm giới từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Trong tiếng Anh hiện đại (đặc biệt Anh-Mỹ) nghĩa là đang được giảm giá ('buy a coat on sale'); lưu ý trong Anh-Anh 'on sale' đôi khi cũng có nghĩa 'đang bày bán' (khi cần rõ 'giảm giá' hãy thêm 'at a reduced price' hoặc 'in the sales').",
+          "ieltsUse": "Speaking Part 1/2 (mua sắm, săn ưu đãi theo mùa) — tự nhiên và quen thuộc trong giao tiếp hằng ngày.",
+          "examples": [
+            {
+              "en": "These jeans are on sale.",
+              "vi": "Quần jean này đang giảm giá."
+            },
+            {
+              "en": "I usually wait until winter jackets go on sale in February before upgrading my wardrobe.",
+              "vi": "Tôi thường đợi đến khi áo khoác mùa đông giảm giá vào tháng Hai rồi mới mua thêm đồ cho tủ quần áo."
+            }
+          ],
+          "synonyms": [
+            "discounted",
+            "at a reduced price"
+          ]
+        },
+        {
+          "phrase": "pocket money",
+          "meaning": "tiền tiêu vặt",
+          "example": "My parents give me pocket money.",
+          "example_vi": "Bố mẹ cho tôi tiền tiêu vặt.",
+          "img": "🪙",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Danh từ không đếm được (Anh-Anh; Anh-Mỹ gọi là 'allowance') chỉ khoản tiền nhỏ bố mẹ cho trẻ em định kỳ hằng tuần/tháng ('give/earn/save pocket money').",
+          "ieltsUse": "Speaking Part 1/3 & Writing Task 2 về việc dạy trẻ nhỏ kỹ năng quản lý tài chính từ sớm.",
+          "examples": [
+            {
+              "en": "My parents give me pocket money.",
+              "vi": "Bố mẹ cho tôi tiền tiêu vặt."
+            },
+            {
+              "en": "Giving children a fixed amount of pocket money helps them learn the difference between needs and wants.",
+              "vi": "Cho trẻ một khoản tiền tiêu vặt cố định giúp các em học cách phân biệt giữa nhu cầu thiết yếu và mong muốn nhất thời."
+            }
+          ],
+          "synonyms": [
+            "weekly allowance",
+            "spending money"
+          ]
+        }
+      ],
+      "reading": [
+        {
+          "title": "My first salary",
+          "text": "Last month Lan got her first salary from a part-time job in a café. She decided to make a plan. First, she put one third of the money in a savings account. Then she gave some money to her parents to thank them. With the rest, she bought a dictionary and a pair of trainers that were on sale. She says it felt great to pay for things with money she earned herself.",
+          "questions": [
+            {
+              "q": "Where does Lan work?",
+              "options": [
+                "In a shop",
+                "In a café",
+                "In a bank",
+                "At a school"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "How much did she save?",
+              "options": [
+                "Half",
+                "One third",
+                "All of it",
+                "None"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What did she buy?",
+              "options": [
+                "A phone and a bag",
+                "A dictionary and trainers",
+                "A laptop",
+                "Concert tickets"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Money & Shopping · B1",
+      "topic": "economy",
+      "level": "B1",
+      "vocab": [
+        {
+          "word": "budget",
+          "ipa": "/ˈbʌdʒɪt/",
+          "pos": "n",
+          "meaning": "ngân sách",
+          "example": "We have a small budget for the trip.",
+          "example_vi": "Chúng tôi có ngân sách nhỏ cho chuyến đi.",
+          "img": "📊",
+          "posVi": "Danh từ đếm được · Động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Chỉ kế hoạch thu chi hoặc hạn mức tiền bạc ('on a tight budget', 'stay within budget', 'household/government budget'); động từ: 'budget for + khoản chi'.",
+          "ieltsUse": "Speaking Part 1/2 (du lịch tiết kiệm, quản lý tiền) & Writing Task 2 về phân bổ ngân sách nhà nước ('national/public budget').",
+          "examples": [
+            {
+              "en": "We have a small budget for the trip.",
+              "vi": "Chúng tôi có ngân sách nhỏ cho chuyến đi."
+            },
+            {
+              "en": "Travelling on a tight budget teaches young people how to prioritise experiences over luxury accommodation.",
+              "vi": "Du lịch với ngân sách eo hẹp dạy người trẻ cách ưu tiên trải nghiệm hơn là nơi lưu trú xa xỉ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "on a tight budget",
+              "vi": "với ngân sách eo hẹp"
+            },
+            {
+              "phrase": "government budget",
+              "vi": "ngân sách chính phủ"
+            }
+          ],
+          "synonyms": [
+            "spending plan",
+            "financial allocation"
+          ],
+          "family": [
+            "budgetary (adj)",
+            "budgeting (n)"
+          ],
+          "pitfall": "Chú ý giới từ chuẩn là 'ON a tight budget' (không dùng 'in a tight budget') và phát âm đúng /ˈbʌdʒɪt/."
+        },
+        {
+          "word": "discount",
+          "ipa": "/ˈdɪskaʊnt/",
+          "pos": "n",
+          "meaning": "giảm giá",
+          "example": "Students get a ten percent discount.",
+          "example_vi": "Sinh viên được giảm mười phần trăm.",
+          "img": "✂️",
+          "posVi": "Danh từ đếm được · Ngoại động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Đi với giới từ 'on' ('a 20% discount on electronics') và 'at' ('buy goods at a discount'); động từ chuẩn: 'offer/give/get a discount'.",
+          "ieltsUse": "Speaking Part 1/2 (săn giảm giá, mua sắm) & Writing Task 2 về chiến lược kích cầu của các sàn thương mại điện tử.",
+          "pitfall": "Nhớ giới từ chuẩn: 'a discount ON + mặt hàng' và 'AT a discount', không dùng 'discount for a shirt'.",
+          "examples": [
+            {
+              "en": "Students get a ten percent discount.",
+              "vi": "Sinh viên được giảm mười phần trăm."
+            },
+            {
+              "en": "Frequent flash sales and steep discounts often tempt shoppers into buying clothes they rarely wear.",
+              "vi": "Các đợt giảm giá chớp nhoáng thường xuyên và mức chiết khấu sâu thường cám dỗ người mua sắm mua quần áo họ hiếm khi mặc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "at a discount",
+              "vi": "với mức giá chiết khấu, giảm giá"
+            },
+            {
+              "phrase": "student discount",
+              "vi": "ưu đãi giảm giá cho sinh viên"
+            }
+          ],
+          "synonyms": [
+            "price reduction",
+            "markdown",
+            "rebate"
+          ],
+          "family": [
+            "discounted (adj)"
+          ]
+        },
+        {
+          "word": "receipt",
+          "ipa": "/rɪˈsiːt/",
+          "pos": "n",
+          "meaning": "hoá đơn",
+          "example": "Keep the receipt in case you return it.",
+          "example_vi": "Giữ hoá đơn phòng khi trả hàng.",
+          "img": "🧾",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Biên lai chứng nhận ĐÃ thanh toán xong (khác với 'bill' là giấy báo số tiền CẦN trả ở nhà hàng/tiền điện, và 'invoice' là hóa đơn thương mại giữa doanh nghiệp).",
+          "ieltsUse": "Speaking Part 1/2 (mua sắm, đổi trả hàng) & Listening Part 1/2 rất hay xuất hiện trong tình huống dịch vụ khách hàng.",
+          "pitfall": "Chữ 'p' trong 'receipt' là ÂM CÂM — đọc đúng là /rɪˈsiːt/, tuyệt đối không phát âm âm /p/!",
+          "examples": [
+            {
+              "en": "Keep the receipt in case you return it.",
+              "vi": "Giữ hoá đơn phòng khi trả hàng."
+            },
+            {
+              "en": "Switching to digital receipts sent by email can significantly reduce the volume of thermal paper waste.",
+              "vi": "Chuyển sang biên lai điện tử gửi qua email có thể giảm đáng kể lượng rác thải giấy in nhiệt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "keep the receipt",
+              "vi": "giữ lại biên lai thanh toán"
+            },
+            {
+              "phrase": "digital receipt",
+              "vi": "hóa đơn / biên lai điện tử"
+            }
+          ],
+          "synonyms": [
+            "proof of purchase",
+            "sales slip"
+          ],
+          "family": [
+            "receive (v)"
+          ]
+        },
+        {
+          "word": "refund",
+          "ipa": "/ˈriːfʌnd/",
+          "pos": "n",
+          "meaning": "tiền hoàn lại",
+          "example": "I asked for a refund.",
+          "example_vi": "Tôi yêu cầu hoàn tiền.",
+          "img": "↩️",
+          "posVi": "Danh từ đếm được · Ngoại động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Chú ý trọng âm đổi theo từ loại: danh từ nhấn âm 1 /ˈriːfʌnd/ ('get/request a full refund'), động từ nhấn âm 2 /rɪˈfʌnd/ ('refund the full amount').",
+          "ieltsUse": "Speaking Part 2 (kể lần mua hàng lỗi) & Listening Part 1/2 về chính sách đổi trả sản phẩm và vé máy bay.",
+          "pitfall": "Phân biệt 'refund' (hoàn lại tiền mặt/chuyển khoản) với 'exchange' (đổi sang sản phẩm khác).",
+          "examples": [
+            {
+              "en": "I asked for a refund.",
+              "vi": "Tôi yêu cầu hoàn tiền."
+            },
+            {
+              "en": "Clear return policies that guarantee a full refund give online buyers greater confidence when ordering from new brands.",
+              "vi": "Chính sách đổi trả rõ ràng đảm bảo hoàn tiền toàn bộ mang lại cho người mua trực tuyến sự yên tâm lớn hơn khi đặt hàng từ thương hiệu mới."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a full refund",
+              "vi": "khoản hoàn tiền toàn bộ"
+            },
+            {
+              "phrase": "claim a refund",
+              "vi": "yêu cầu hoàn tiền"
+            }
+          ],
+          "synonyms": [
+            "reimbursement",
+            "repayment"
+          ],
+          "family": [
+            "refundable (adj)",
+            "non-refundable (adj)"
+          ]
+        },
+        {
+          "word": "salary",
+          "ipa": "/ˈsæləri/",
+          "pos": "n",
+          "meaning": "lương",
+          "example": "Her salary is paid monthly.",
+          "example_vi": "Lương của cô ấy trả hàng tháng.",
+          "img": "💼",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Chỉ tiền lương cố định trả theo tháng hoặc năm cho công việc văn phòng/chuyên môn; khác với 'wage(s)' (tiền công trả theo giờ/tuần, thường cho lao động phổ thông).",
+          "ieltsUse": "Speaking Part 1/3 & Writing Task 2 về chọn nghề (high salary vs job satisfaction) và chênh lệch thu nhập.",
+          "pitfall": "Động từ đi với 'salary' là 'earn/receive a salary' (không nói 'take a salary'), và tăng lương là 'a salary increase / pay rise'.",
+          "examples": [
+            {
+              "en": "Her salary is paid monthly.",
+              "vi": "Lương của cô ấy trả hàng tháng."
+            },
+            {
+              "en": "Although a high starting salary attracts graduates, long-term career satisfaction depends equally on workplace culture.",
+              "vi": "Dù mức lương khởi điểm cao thu hút sinh viên mới ra trường, sự hài lòng nghề nghiệp lâu dài còn phụ thuộc ngang bằng vào văn hóa nơi làm việc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "starting salary",
+              "vi": "mức lương khởi điểm"
+            },
+            {
+              "phrase": "earn a competitive salary",
+              "vi": "nhận mức lương cạnh tranh"
+            }
+          ],
+          "synonyms": [
+            "remuneration",
+            "pay",
+            "earnings"
+          ],
+          "family": [
+            "salaried (adj)"
+          ]
+        },
+        {
+          "word": "loan",
+          "ipa": "/ləʊn/",
+          "pos": "n",
+          "meaning": "khoản vay",
+          "example": "He took out a loan to buy a car.",
+          "example_vi": "Anh ấy vay tiền mua ô tô.",
+          "img": "🏦",
+          "posVi": "Danh từ đếm được · Ngoại động từ",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Khoản tiền vay có cam kết hoàn trả (thường kèm lãi suất); động từ chuẩn là 'take out/repay/apply for a loan', 'student/bank/business loan'.",
+          "ieltsUse": "Writing Task 2 về học phí đại học ('student loans'), khởi nghiệp và mua nhà của người trẻ.",
+          "pitfall": "Động từ chuẩn cho việc đi vay tiền là 'take out a loan' hoặc 'apply for a loan', không dùng 'make a loan' (vì 'make a loan' là ngân hàng cho vay).",
+          "examples": [
+            {
+              "en": "He took out a loan to buy a car.",
+              "vi": "Anh ấy vay tiền mua ô tô."
+            },
+            {
+              "en": "Heavy student loans can delay young graduates from buying a home or starting a family.",
+              "vi": "Các khoản vay sinh viên nặng nề có thể khiến sinh viên mới ra trường phải trì hoãn việc mua nhà hoặc lập gia đình."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "take out a loan",
+              "vi": "vay một khoản tiền"
+            },
+            {
+              "phrase": "student loan",
+              "vi": "khoản vay học phí sinh viên"
+            }
+          ],
+          "synonyms": [
+            "credit",
+            "advance",
+            "mortgage"
+          ],
+          "family": [
+            "loan (v)"
+          ]
+        },
+        {
+          "word": "bargain",
+          "ipa": "/ˈbɑːɡən/",
+          "pos": "n",
+          "meaning": "món hời",
+          "example": "This jacket was a real bargain.",
+          "example_vi": "Chiếc áo khoác này đúng là món hời.",
+          "img": "🤑",
+          "posVi": "Danh từ đếm được · Nội động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Danh từ chỉ món hàng mua được với giá hời hơn hẳn giá trị thực ('pick up/find a real bargain'); động từ nghĩa là mặc cả ('bargain over the price').",
+          "ieltsUse": "Speaking Part 1/2 (miêu tả món đồ mua hời hoặc chợ truyền thống) — tự nhiên và sinh động hơn 'a very cheap good thing'.",
+          "examples": [
+            {
+              "en": "This jacket was a real bargain.",
+              "vi": "Chiếc áo khoác này đúng là món hời."
+            },
+            {
+              "en": "Second-hand bookshops are wonderful places to pick up a bargain while supporting sustainable reading habits.",
+              "vi": "Các hiệu sách cũ là nơi tuyệt vời để săn được món hời đồng thời ủng hộ thói quen đọc sách bền vững."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a real bargain",
+              "vi": "một món hời thực sự"
+            },
+            {
+              "phrase": "bargain hunting",
+              "vi": "việc săn hàng giá hời"
+            }
+          ],
+          "synonyms": [
+            "good deal",
+            "steal",
+            "value buy"
+          ],
+          "family": [
+            "bargaining (n)"
+          ]
+        },
+        {
+          "word": "afford",
+          "ipa": "/əˈfɔːd/",
+          "pos": "v",
+          "meaning": "có đủ tiền",
+          "example": "I can't afford a new phone.",
+          "example_vi": "Tôi không đủ tiền mua điện thoại mới.",
+          "img": "🤷",
+          "posVi": "Ngoại động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Hầu như luôn đi với 'can/could/be able to' ('can't afford + N / to V'), dùng cho cả tiền bạc lẫn thời gian ('cannot afford to waste time').",
+          "ieltsUse": "Speaking & Writing Task 2 về khả năng chi trả nhà ở, y tế và giáo dục — rất hữu ích trong cấu trúc 'cannot afford to ignore'.",
+          "pitfall": "Sau 'afford' dùng 'to + V' ('afford to buy'), không dùng V-ing ('afford buying' là sai ngữ pháp).",
+          "examples": [
+            {
+              "en": "I can't afford a new phone.",
+              "vi": "Tôi không đủ tiền mua điện thoại mới."
+            },
+            {
+              "en": "Many low-income families cannot afford to send their children to private tutoring centres.",
+              "vi": "Nhiều gia đình thu nhập thấp không đủ khả năng tài chính để cho con theo học các trung tâm dạy thêm tư nhân."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "can't afford to",
+              "vi": "không đủ khả năng để làm gì"
+            },
+            {
+              "phrase": "afford housing",
+              "vi": "đủ tiền chi trả chỗ ở"
+            }
+          ],
+          "synonyms": [
+            "manage to pay for",
+            "have the means for"
+          ],
+          "family": [
+            "affordable (adj)",
+            "affordability (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "online shopping",
+          "meaning": "mua sắm trực tuyến",
+          "example": "Online shopping is fast and easy.",
+          "example_vi": "Mua sắm trực tuyến nhanh và dễ.",
+          "img": "🛒",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Danh từ không đếm được chỉ hoạt động mua bán hàng hóa qua Internet; có thể luân phiên với 'e-commerce' trong văn viết học thuật.",
+          "ieltsUse": "Chủ đề cực phổ biến trong IELTS Writing Task 2 (tác động của mua sắm trực tuyến lên cửa hàng truyền thống và rác thải bao bì).",
+          "examples": [
+            {
+              "en": "Online shopping is fast and easy.",
+              "vi": "Mua sắm trực tuyến nhanh và dễ."
+            },
+            {
+              "en": "While online shopping offers unmatched convenience, frequent deliveries have sharply increased packaging waste and urban traffic.",
+              "vi": "Dù mua sắm trực tuyến mang lại sự tiện lợi vượt trội, việc giao hàng thường xuyên đã làm tăng mạnh rác thải bao bì và lưu lượng giao thông đô thị."
+            }
+          ],
+          "synonyms": [
+            "e-commerce",
+            "internet retail"
+          ]
+        },
+        {
+          "phrase": "save up for",
+          "meaning": "dành dụm để mua",
+          "example": "She is saving up for a holiday.",
+          "example_vi": "Cô ấy dành dụm cho kỳ nghỉ.",
+          "img": "🎯",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Nhấn mạnh việc gom góp tiền dần dần qua một khoảng thời gian để hướng tới mục tiêu cụ thể ('save up for a deposit / a university course').",
+          "ieltsUse": "Speaking Part 1/2 (một mục tiêu tài chính hoặc món đồ bạn từng để dành tiền mua) — tự nhiên hơn chỉ nói 'save money'.",
+          "examples": [
+            {
+              "en": "She is saving up for a holiday.",
+              "vi": "Cô ấy dành dụm cho kỳ nghỉ."
+            },
+            {
+              "en": "It took my brother nearly three years of disciplined budgeting to save up for a deposit on his first apartment.",
+              "vi": "Anh trai tôi mất gần ba năm quản lý chi tiêu kỷ luật để dành dụm đủ tiền đặt cọc cho căn hộ đầu tiên."
+            }
+          ],
+          "synonyms": [
+            "put money aside for",
+            "set aside funds for"
+          ]
+        },
+        {
+          "phrase": "a waste of money",
+          "meaning": "phí tiền",
+          "example": "That film was a waste of money.",
+          "example_vi": "Bộ phim đó thật phí tiền.",
+          "img": "🗑️",
+          "posVi": "Cụm danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Dùng đánh giá khoản chi không đem lại giá trị tương xứng; cấu trúc hay gặp: 'be a complete/total waste of money', 'a waste of money to + V'.",
+          "ieltsUse": "Writing Task 2 (tranh luận liệu đầu tư vào không gian vũ trụ hay nghệ thuật có lãng phí không) & Speaking Part 3.",
+          "examples": [
+            {
+              "en": "That film was a waste of money.",
+              "vi": "Bộ phim đó thật phí tiền."
+            },
+            {
+              "en": "Some taxpayers argue that hosting mega sporting events is a waste of money when local schools remain underfunded.",
+              "vi": "Một số người đóng thuế cho rằng đăng cai các sự kiện thể thao khổng lồ là lãng phí tiền bạc trong khi trường học địa phương vẫn thiếu kinh phí."
+            }
+          ],
+          "synonyms": [
+            "money down the drain",
+            "an unwise expenditure"
+          ]
+        },
+        {
+          "phrase": "run out of money",
+          "meaning": "hết tiền",
+          "example": "I ran out of money at the end of the month.",
+          "example_vi": "Cuối tháng tôi hết tiền.",
+          "img": "🫙",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Chủ ngữ là NGƯỜI hoặc TỔ CHỨC bị cạn kiệt tiền ('We ran out of money'); nếu chủ ngữ là tiền thì dùng 'Money ran out' (không có 'of').",
+          "ieltsUse": "Speaking Part 2/3 về quản lý chi tiêu sinh viên hoặc khởi nghiệp gặp khó khăn tài chính.",
+          "pitfall": "Không viết 'My money ran out of' — đúng là 'I ran out of money' hoặc 'My money ran out'.",
+          "examples": [
+            {
+              "en": "I ran out of money at the end of the month.",
+              "vi": "Cuối tháng tôi hết tiền."
+            },
+            {
+              "en": "Many small start-ups run out of money within their first year because they underestimate operating expenses.",
+              "vi": "Nhiều công ty khởi nghiệp nhỏ cạn kiệt tiền ngay trong năm đầu tiên vì đánh giá thấp chi phí vận hành."
+            }
+          ],
+          "synonyms": [
+            "exhaust one's funds",
+            "go broke"
+          ]
+        },
+        {
+          "phrase": "shop around",
+          "meaning": "so sánh giá nhiều nơi",
+          "example": "It's wise to shop around before buying.",
+          "example_vi": "Nên so sánh giá trước khi mua.",
+          "img": "🔎",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Nghĩa là đi xem hoặc tra cứu giá và chất lượng ở nhiều nơi khác nhau trước khi chốt mua ('shop around for the best deal/insurance').",
+          "ieltsUse": "Speaking Part 1/3 (thói quen mua sắm thông minh) — cụm động từ bản ngữ rất tự nhiên cho Band 7.0+.",
+          "examples": [
+            {
+              "en": "It's wise to shop around before buying.",
+              "vi": "Nên so sánh giá trước khi mua."
+            },
+            {
+              "en": "Comparison websites make it much easier for travellers to shop around for affordable flights and hotels.",
+              "vi": "Các trang web so sánh giá giúp du khách dễ dàng khảo giá nhiều nơi hơn để tìm chuyến bay và khách sạn phải chăng."
+            }
+          ],
+          "synonyms": [
+            "compare prices",
+            "hunt for the best deal"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Money & Shopping · B2",
+      "topic": "economy",
+      "level": "B2",
+      "vocab": [
+        {
+          "word": "inflation",
+          "ipa": "/ɪnˈfleɪʃn/",
+          "pos": "n",
+          "meaning": "lạm phát",
+          "example": "Inflation makes food more expensive.",
+          "example_vi": "Lạm phát làm đồ ăn đắt hơn.",
+          "img": "🎈",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Danh từ không đếm được chỉ sự tăng giá chung của hàng hóa và dịch vụ làm giảm sức mua của đồng tiền; đi với 'rising/high inflation', 'curb/tame inflation', 'inflation rate'.",
+          "ieltsUse": "Writing Task 1/2 về chi phí sinh hoạt, chính sách tiền tệ và tác động kinh tế lên hộ gia đình.",
+          "examples": [
+            {
+              "en": "Inflation makes food more expensive.",
+              "vi": "Lạm phát làm đồ ăn đắt hơn."
+            },
+            {
+              "en": "Persistent inflation erodes household savings and hits retirees living on fixed pensions the hardest.",
+              "vi": "Lạm phát kéo dài làm xói mòn tiền tiết kiệm của hộ gia đình và giáng đòn mạnh nhất vào người nghỉ hưu sống bằng lương hưu cố định."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "curb inflation",
+              "vi": "kiềm chế lạm phát"
+            },
+            {
+              "phrase": "inflation rate",
+              "vi": "tỷ lệ lạm phát"
+            }
+          ],
+          "synonyms": [
+            "price surge",
+            "cost-of-living rise"
+          ],
+          "antonyms": [
+            "deflation"
+          ],
+          "family": [
+            "inflate (v)",
+            "inflationary (adj)"
+          ],
+          "pitfall": "Không dùng mạo từ 'an' hay dạng số nhiều 'inflations' — luôn dùng không đếm được ('high inflation', 'rising inflation')."
+        },
+        {
+          "word": "debt",
+          "ipa": "/det/",
+          "pos": "n",
+          "meaning": "nợ",
+          "example": "Many students are in debt.",
+          "example_vi": "Nhiều sinh viên đang mắc nợ.",
+          "img": "⛓️",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Không đếm được trong cụm 'in debt', 'out of debt', 'get into debt'; đếm được khi chỉ các khoản nợ cụ thể ('pay off one's debts', 'national/credit card debt').",
+          "ieltsUse": "Writing Task 2 về tín dụng tiêu dùng, nợ sinh viên và quản lý tài chính cá nhân — giúp lập luận kinh tế sắc bén hơn.",
+          "pitfall": "Chữ 'b' trong 'debt' là ÂM CÂM — phát âm đúng là /det/, không đọc thành /debt/.",
+          "examples": [
+            {
+              "en": "Many students are in debt.",
+              "vi": "Nhiều sinh viên đang mắc nợ."
+            },
+            {
+              "en": "Easy access to buy-now-pay-later apps has pushed many young consumers into unmanageable personal debt.",
+              "vi": "Việc tiếp cận quá dễ dàng với các ứng dụng mua trước trả sau đã đẩy nhiều người tiêu dùng trẻ vào cảnh nợ cá nhân mất kiểm soát."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "get into debt",
+              "vi": "rơi vào cảnh nợ nần"
+            },
+            {
+              "phrase": "pay off debts",
+              "vi": "trả hết các khoản nợ"
+            }
+          ],
+          "synonyms": [
+            "liability",
+            "arrears",
+            "financial obligation"
+          ],
+          "family": [
+            "debtor (n)",
+            "indebted (adj)"
+          ]
+        },
+        {
+          "word": "income",
+          "ipa": "/ˈɪnkʌm/",
+          "pos": "n",
+          "meaning": "thu nhập",
+          "example": "Income inequality is growing.",
+          "example_vi": "Bất bình đẳng thu nhập ngày càng tăng.",
+          "img": "💸",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Nghĩa rộng hơn 'salary', bao gồm mọi nguồn tiền thu về (lương, cho thuê nhà, đầu tư, kinh doanh); hay ghép 'household income', 'low-income/high-income', 'income inequality'.",
+          "ieltsUse": "Từ vựng chuẩn mực cho Writing Task 1 (biểu đồ thu nhập) & Task 2 về chênh lệch giàu nghèo và thuế.",
+          "examples": [
+            {
+              "en": "Income inequality is growing.",
+              "vi": "Bất bình đẳng thu nhập ngày càng tăng."
+            },
+            {
+              "en": "Progressive taxation systems are designed to narrow the income gap between the wealthiest and poorest citizens.",
+              "vi": "Hệ thống thuế lũy tiến được thiết kế nhằm thu hẹp khoảng cách thu nhập giữa nhóm công dân giàu nhất và nghèo nhất."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "household income",
+              "vi": "thu nhập hộ gia đình"
+            },
+            {
+              "phrase": "income inequality",
+              "vi": "bất bình đẳng thu nhập"
+            }
+          ],
+          "synonyms": [
+            "earnings",
+            "revenue",
+            "livelihood"
+          ],
+          "antonyms": [
+            "expenditure",
+            "outgoings"
+          ],
+          "family": [
+            "low-income (adj)",
+            "high-income (adj)"
+          ]
+        },
+        {
+          "word": "consumer",
+          "ipa": "/kənˈsjuːmə/",
+          "pos": "n",
+          "meaning": "người tiêu dùng",
+          "example": "Consumers want cheaper products.",
+          "example_vi": "Người tiêu dùng muốn sản phẩm rẻ hơn.",
+          "img": "🧑‍🤝‍🧑",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Thuật ngữ kinh tế chỉ người tiêu thụ cuối cùng của hàng hóa/dịch vụ (rộng và học thuật hơn 'customer'); đi trong 'consumer behaviour/rights/spending/confidence'.",
+          "ieltsUse": "Writing Task 2 về quảng cáo, thương mại điện tử và tiêu dùng xanh — ưu tiên 'consumers' thay cho 'buyers/shoppers' ở văn phong học thuật.",
+          "examples": [
+            {
+              "en": "Consumers want cheaper products.",
+              "vi": "Người tiêu dùng muốn sản phẩm rẻ hơn."
+            },
+            {
+              "en": "Environmentally conscious consumers are increasingly willing to boycott brands with poor sustainability records.",
+              "vi": "Những người tiêu dùng có ý thức môi trường ngày càng sẵn sàng tẩy chay các thương hiệu có hồ sơ bền vững yếu kém."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "consumer behaviour",
+              "vi": "hành vi người tiêu dùng"
+            },
+            {
+              "phrase": "consumer rights",
+              "vi": "quyền lợi người tiêu dùng"
+            }
+          ],
+          "synonyms": [
+            "end user",
+            "purchaser",
+            "buyer"
+          ],
+          "antonyms": [
+            "producer",
+            "manufacturer"
+          ],
+          "family": [
+            "consume (v)",
+            "consumption (n)",
+            "consumerism (n)"
+          ]
+        },
+        {
+          "word": "impulse buying",
+          "ipa": "/ˈɪmpʌls ˌbaɪɪŋ/",
+          "pos": "n",
+          "meaning": "mua sắm bốc đồng",
+          "example": "Impulse buying is common online.",
+          "example_vi": "Mua sắm bốc đồng phổ biến trên mạng.",
+          "img": "⚡",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Chỉ hành vi mua sắm ngẫu hứng theo cảm xúc nhất thời mà không có kế hoạch từ trước; đồng nghĩa với 'impulse purchasing' ('trigger/curb impulse buying').",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về tâm lý mua sắm trực tuyến, livestream bán hàng và quản lý tài chính cá nhân.",
+          "examples": [
+            {
+              "en": "Impulse buying is common online.",
+              "vi": "Mua sắm bốc đồng phổ biến trên mạng."
+            },
+            {
+              "en": "One-click checkout features and countdown timers are carefully engineered to trigger impulse buying.",
+              "vi": "Tính năng thanh toán một chạm và đồng hồ đếm ngược được thiết kế tinh vi nhằm kích thích hành vi mua sắm bốc đồng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "trigger impulse buying",
+              "vi": "kích thích việc mua sắm bốc đồng"
+            },
+            {
+              "phrase": "resist impulse buying",
+              "vi": "kiềm chế thói quen mua sắm bốc đồng"
+            }
+          ],
+          "synonyms": [
+            "unplanned purchasing",
+            "spontaneous shopping"
+          ],
+          "family": [
+            "impulsive (adj)",
+            "impulse (n)"
+          ]
+        },
+        {
+          "word": "materialistic",
+          "ipa": "/məˌtɪəriəˈlɪstɪk/",
+          "pos": "adj",
+          "meaning": "thực dụng, trọng vật chất",
+          "example": "Society is becoming more materialistic.",
+          "example_vi": "Xã hội ngày càng trọng vật chất.",
+          "img": "👜",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Mang sắc thái phê phán: quá coi trọng tiền bạc và tài sản vật chất hơn các giá trị tinh thần, tình cảm ('materialistic values/society/mindset').",
+          "ieltsUse": "Writing Task 2 về lối sống hiện đại, hạnh phúc có đến từ tiền bạc không và ảnh hưởng của quảng cáo lên giới trẻ.",
+          "examples": [
+            {
+              "en": "Society is becoming more materialistic.",
+              "vi": "Xã hội ngày càng trọng vật chất."
+            },
+            {
+              "en": "Critics argue that social media displays of luxury goods foster a materialistic mindset among impressionable teenagers.",
+              "vi": "Giới phê bình cho rằng việc khoe đồ xa xỉ trên mạng xã hội nuôi dưỡng tư duy trọng vật chất ở thanh thiếu niên dễ bị ảnh hưởng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "materialistic society",
+              "vi": "xã hội trọng vật chất"
+            },
+            {
+              "phrase": "materialistic values",
+              "vi": "các giá trị thiên về vật chất"
+            }
+          ],
+          "synonyms": [
+            "acquisitive",
+            "consumerist",
+            "money-oriented"
+          ],
+          "antonyms": [
+            "altruistic",
+            "spiritual"
+          ],
+          "family": [
+            "materialism (n)",
+            "materialist (n)"
+          ]
+        },
+        {
+          "word": "recession",
+          "ipa": "/rɪˈseʃn/",
+          "pos": "n",
+          "meaning": "suy thoái kinh tế",
+          "example": "Many people lost jobs in the recession.",
+          "example_vi": "Nhiều người mất việc trong suy thoái.",
+          "img": "📉",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ giai đoạn kinh tế suy giảm rõ rệt (thường tính từ 2 quý liên tiếp tăng trưởng âm); đi với 'economic recession', 'enter/slip into/recover from a recession'.",
+          "ieltsUse": "Writing Task 2 về kinh tế vĩ mô, thất nghiệp và vai trò điều tiết của chính phủ trong khủng hoảng.",
+          "examples": [
+            {
+              "en": "Many people lost jobs in the recession.",
+              "vi": "Nhiều người mất việc trong suy thoái."
+            },
+            {
+              "en": "During an economic recession, households typically cut back on non-essential spending such as dining out and holidays.",
+              "vi": "Trong giai đoạn suy thoái kinh tế, các hộ gia đình thường cắt giảm chi tiêu không thiết yếu như ăn ngoài và du lịch."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "economic recession",
+              "vi": "suy thoái kinh tế"
+            },
+            {
+              "phrase": "recover from a recession",
+              "vi": "phục hồi sau suy thoái"
+            }
+          ],
+          "synonyms": [
+            "economic downturn",
+            "slump",
+            "contraction"
+          ],
+          "antonyms": [
+            "economic boom",
+            "expansion"
+          ],
+          "family": [
+            "recessionary (adj)"
+          ]
+        },
+        {
+          "word": "investment",
+          "ipa": "/ɪnˈvestmənt/",
+          "pos": "n",
+          "meaning": "sự đầu tư",
+          "example": "Education is a good investment.",
+          "example_vi": "Giáo dục là khoản đầu tư tốt.",
+          "img": "🌱",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Đi với giới từ 'in' ('investment in renewable energy/education') và động từ 'make/attract/boost investment', 'return on investment' (lợi tức đầu tư).",
+          "ieltsUse": "Writing Task 2 mọi chủ đề chính sách công — cụm 'long-term investment in public infrastructure' rất giàu sức nặng học thuật.",
+          "pitfall": "Nhớ giới từ chuẩn là 'investment IN + lĩnh vực', không dùng 'investment on' hay 'investment into' (ít chuẩn hơn 'in').",
+          "examples": [
+            {
+              "en": "Education is a good investment.",
+              "vi": "Giáo dục là khoản đầu tư tốt."
+            },
+            {
+              "en": "Sustained government investment in public transport brings long-term economic and environmental dividends.",
+              "vi": "Sự đầu tư bền bỉ của chính phủ vào giao thông công cộng mang lại lợi ích kinh tế và môi trường lâu dài."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "foreign investment",
+              "vi": "đầu tư nước ngoài"
+            },
+            {
+              "phrase": "long-term investment",
+              "vi": "khoản đầu tư dài hạn"
+            }
+          ],
+          "synonyms": [
+            "capital outlay",
+            "funding",
+            "backing"
+          ],
+          "family": [
+            "invest (v)",
+            "investor (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "live beyond your means",
+          "meaning": "tiêu xài quá khả năng",
+          "example": "Credit cards make people live beyond their means.",
+          "example_vi": "Thẻ tín dụng khiến người ta tiêu quá khả năng.",
+          "img": "🎢",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "'Means' (luôn có '-s') ở đây nghĩa là khả năng tài chính/thu nhập; thay tính từ sở hữu theo chủ ngữ ('live beyond their/one's means'). Đối lập: 'live within one's means'.",
+          "ieltsUse": "Writing Task 2 Band 7.5+ về nợ thẻ tín dụng, lối sống tiêu dùng và giáo dục tài chính cá nhân.",
+          "pitfall": "Đừng bỏ '-s' của 'means' — 'live beyond your mean' là sai chính tả và sai nghĩa.",
+          "examples": [
+            {
+              "en": "Credit cards make people live beyond their means.",
+              "vi": "Thẻ tín dụng khiến người ta tiêu quá khả năng."
+            },
+            {
+              "en": "Social pressure to keep up with peers often tempts young professionals to live beyond their means.",
+              "vi": "Áp lực xã hội phải theo kịp bạn bè đồng trang lứa thường cám dỗ người đi làm trẻ tiêu xài vượt quá khả năng tài chính."
+            }
+          ],
+          "synonyms": [
+            "overspend one's income",
+            "spend more than one earns"
+          ],
+          "antonyms": [
+            "live within one's means"
+          ]
+        },
+        {
+          "phrase": "a cashless society",
+          "meaning": "xã hội không tiền mặt",
+          "example": "We are moving towards a cashless society.",
+          "example_vi": "Chúng ta đang tiến tới xã hội không tiền mặt.",
+          "img": "📲",
+          "posVi": "Cụm danh từ",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ mô hình xã hội mà hầu hết giao dịch tài chính được thực hiện qua thẻ, ví điện tử và chuyển khoản thay vì tiền giấy; đi với 'move/shift towards a cashless society'.",
+          "ieltsUse": "Đề Writing Task 2 rất hay gặp về ưu và nhược điểm của xã hội không tiền mặt (tiện lợi, minh bạch vs loại trừ người già, rủi ro an ninh mạng).",
+          "examples": [
+            {
+              "en": "We are moving towards a cashless society.",
+              "vi": "Chúng ta đang tiến tới xã hội không tiền mặt."
+            },
+            {
+              "en": "Although a cashless society reduces tax evasion, it can marginalise elderly citizens who lack smartphones or bank accounts.",
+              "vi": "Dù xã hội không tiền mặt giúp giảm tình trạng trốn thuế, nó có thể gạt ra bên lề những người cao tuổi không có điện thoại thông minh hay tài khoản ngân hàng."
+            }
+          ],
+          "synonyms": [
+            "a digital-payment economy",
+            "a cash-free economy"
+          ]
+        },
+        {
+          "phrase": "cost an arm and a leg",
+          "meaning": "đắt cắt cổ",
+          "example": "That car cost an arm and a leg.",
+          "example_vi": "Chiếc xe đó đắt cắt cổ.",
+          "img": "🦵",
+          "posVi": "Thành ngữ",
+          "level": "B2",
+          "register": "informal",
+          "usage": "Thành ngữ giàu hình ảnh diễn tả món đồ/dịch vụ cực kỳ đắt đỏ; chỉ nên dùng trong văn nói tự nhiên (Speaking), KHÔNG dùng trong bài luận học thuật Writing Task 2.",
+          "ieltsUse": "Speaking Part 1/2 (miêu tả món đồ đắt tiền hoặc chi phí sống đắt đỏ) giúp ghi điểm Lexical Resource về thành ngữ tự nhiên.",
+          "pitfall": "Tuyệt đối tránh đưa 'cost an arm and a leg' vào IELTS Writing Task 2 vì sắc thái quá suồng sã — trong Writing hãy dùng 'prohibitively expensive'.",
+          "examples": [
+            {
+              "en": "That car cost an arm and a leg.",
+              "vi": "Chiếc xe đó đắt cắt cổ."
+            },
+            {
+              "en": "Renting even a tiny studio flat near the city centre can cost an arm and a leg nowadays.",
+              "vi": "Thuê ngay cả một căn hộ studio nhỏ xíu gần trung tâm thành phố ngày nay cũng tốn đắt cắt cổ."
+            }
+          ],
+          "synonyms": [
+            "cost a fortune",
+            "be prohibitively expensive"
+          ]
+        },
+        {
+          "phrase": "make ends meet",
+          "meaning": "xoay xở đủ sống",
+          "example": "Many families struggle to make ends meet.",
+          "example_vi": "Nhiều gia đình chật vật xoay xở.",
+          "img": "🔗",
+          "posVi": "Thành ngữ · Cụm động từ",
+          "level": "B2",
+          "register": "neutral",
+          "usage": "Thường đi sau động từ 'struggle to / barely / manage to make ends meet', diễn tả việc vừa đủ tiền trang trải các chi phí sinh hoạt cơ bản hằng tháng.",
+          "ieltsUse": "Speaking Part 3 & Writing Task 2 về chi phí sinh hoạt tăng cao, lương tối thiểu và gia đình thu nhập thấp — rất tự nhiên và chuẩn Band 7.5.",
+          "examples": [
+            {
+              "en": "Many families struggle to make ends meet.",
+              "vi": "Nhiều gia đình chật vật xoay xở."
+            },
+            {
+              "en": "With food and energy bills rising faster than wages, single-income households increasingly struggle to make ends meet.",
+              "vi": "Khi hóa đơn thực phẩm và năng lượng tăng nhanh hơn tiền lương, các hộ gia đình chỉ có một nguồn thu nhập ngày càng chật vật xoay xở đủ sống."
+            }
+          ],
+          "synonyms": [
+            "cover basic living costs",
+            "get by financially"
+          ]
+        },
+        {
+          "phrase": "value for money",
+          "meaning": "đáng đồng tiền",
+          "example": "This phone is good value for money.",
+          "example_vi": "Điện thoại này đáng đồng tiền.",
+          "img": "👍",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "neutral",
+          "usage": "Chỉ mức độ xứng đáng giữa chất lượng nhận được so với số tiền bỏ ra; đi với 'offer/represent/be good/poor value for money'.",
+          "ieltsUse": "Speaking Part 1/2 (đánh giá sản phẩm, nhà hàng, khóa học) & Writing Task 2 về hiệu quả chi tiêu công.",
+          "examples": [
+            {
+              "en": "This phone is good value for money.",
+              "vi": "Điện thoại này đáng đồng tiền."
+            },
+            {
+              "en": "Public libraries represent exceptional value for money because they provide free access to books, internet, and study spaces for everyone.",
+              "vi": "Thư viện công cộng mang lại giá trị vượt trội so với chi phí vì chúng cung cấp quyền tiếp cận miễn phí tới sách, Internet và không gian học tập cho mọi người."
+            }
+          ],
+          "synonyms": [
+            "worth the cost",
+            "cost-effective quality"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Money & Shopping · C1",
+      "topic": "economy",
+      "level": "C1",
+      "vocab": [
+        {
+          "word": "disposable income",
+          "ipa": "/dɪˌspəʊzəbl ˈɪnkʌm/",
+          "pos": "n",
+          "meaning": "thu nhập khả dụng",
+          "example": "Young people have little disposable income.",
+          "example_vi": "Người trẻ có ít thu nhập khả dụng.",
+          "img": "👛",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ kinh tế chỉ phần thu nhập còn lại sau khi đã trừ thuế (và trong đời sống thường hiểu là sau chi phí thiết yếu), sẵn sàng để chi tiêu hoặc tiết kiệm.",
+          "ieltsUse": "Writing Task 1/2 về mức sống, du lịch, giải trí và tiêu dùng — chuẩn xác và cao cấp hơn hẳn 'extra money'.",
+          "examples": [
+            {
+              "en": "Young people have little disposable income.",
+              "vi": "Người trẻ có ít thu nhập khả dụng."
+            },
+            {
+              "en": "As urban workers earn higher disposable incomes, demand for leisure travel and wellness services continues to expand.",
+              "vi": "Khi người lao động đô thị có thu nhập khả dụng cao hơn, nhu cầu du lịch nghỉ dưỡng và dịch vụ chăm sóc sức khỏe tiếp tục mở rộng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "rising disposable income",
+              "vi": "thu nhập khả dụng gia tăng"
+            },
+            {
+              "phrase": "limited disposable income",
+              "vi": "thu nhập khả dụng hạn hẹp"
+            }
+          ],
+          "synonyms": [
+            "net spendable income",
+            "after-tax income"
+          ],
+          "family": [
+            "dispose (v)",
+            "disposable (adj)"
+          ]
+        },
+        {
+          "word": "fiscal",
+          "ipa": "/ˈfɪskl/",
+          "pos": "adj",
+          "meaning": "(thuộc) tài khoá",
+          "example": "The government announced new fiscal policies.",
+          "example_vi": "Chính phủ công bố chính sách tài khoá mới.",
+          "img": "🏛️",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuộc về ngân sách, thuế khóa và chi tiêu công của nhà nước ('fiscal policy', 'fiscal year', 'fiscal discipline'); khác với 'monetary' (thuộc về tiền tệ, lãi suất ngân hàng trung ương).",
+          "ieltsUse": "Writing Task 2 Band 8.0 về chính sách điều tiết kinh tế của chính phủ — thể hiện vốn từ kinh tế học chính xác.",
+          "pitfall": "Phân biệt 'fiscal policy' (chính sách thuế & chi tiêu của chính phủ) với 'monetary policy' (chính sách lãi suất & cung tiền của ngân hàng trung ương).",
+          "examples": [
+            {
+              "en": "The government announced new fiscal policies.",
+              "vi": "Chính phủ công bố chính sách tài khoá mới."
+            },
+            {
+              "en": "Responsible fiscal management enables governments to fund social safety nets without accumulating unsustainable public debt.",
+              "vi": "Quản lý tài khóa có trách nhiệm giúp chính phủ tài trợ mạng lưới an sinh xã hội mà không tích tụ nợ công mất bền vững."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "fiscal policy",
+              "vi": "chính sách tài khóa"
+            },
+            {
+              "phrase": "fiscal discipline",
+              "vi": "kỷ luật tài khóa"
+            }
+          ],
+          "synonyms": [
+            "budgetary",
+            "tax-related",
+            "public-finance"
+          ],
+          "family": [
+            "fiscally (adv)"
+          ]
+        },
+        {
+          "word": "austerity",
+          "ipa": "/ɒˈsterəti/",
+          "pos": "n",
+          "meaning": "thắt lưng buộc bụng",
+          "example": "Austerity measures cut public spending.",
+          "example_vi": "Biện pháp thắt lưng buộc bụng cắt giảm chi tiêu công.",
+          "img": "🪢",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ chính sách thắt chặt chi tiêu công và tăng thuế nhằm giảm thâm hụt ngân sách quốc gia ('austerity measures/policies', 'times of austerity').",
+          "ieltsUse": "Writing Task 2 về cắt giảm ngân sách nhà nước cho y tế, giáo dục hoặc nghệ thuật trong giai đoạn kinh tế khó khăn (Band 8.0).",
+          "examples": [
+            {
+              "en": "Austerity measures cut public spending.",
+              "vi": "Biện pháp thắt lưng buộc bụng cắt giảm chi tiêu công."
+            },
+            {
+              "en": "Severe austerity policies may shrink national deficits on paper, yet they often weaken essential public services.",
+              "vi": "Các chính sách thắt lưng buộc bụng khắc nghiệt có thể thu hẹp thâm hụt quốc gia trên sổ sách, nhưng thường làm suy yếu các dịch vụ công thiết yếu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "austerity measures",
+              "vi": "các biện pháp thắt lưng buộc bụng"
+            },
+            {
+              "phrase": "era of austerity",
+              "vi": "thời kỳ thắt chặt chi tiêu công"
+            }
+          ],
+          "synonyms": [
+            "spending cuts",
+            "belt-tightening",
+            "fiscal restraint"
+          ],
+          "antonyms": [
+            "stimulus",
+            "extravagance"
+          ],
+          "family": [
+            "austere (adj)"
+          ]
+        },
+        {
+          "word": "affluent",
+          "ipa": "/ˈæfluənt/",
+          "pos": "adj",
+          "meaning": "giàu có",
+          "example": "Affluent families spend more on education.",
+          "example_vi": "Gia đình giàu có chi nhiều hơn cho giáo dục.",
+          "img": "🏰",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Từ trang trọng chỉ sự giàu có, dư dả về kinh tế cho cá nhân, gia đình hoặc quốc gia ('affluent nations/societies/neighbourhoods').",
+          "ieltsUse": "Writing Task 2 Band 7.5–8.0 về khoảng cách giàu nghèo và trách nhiệm của nước giàu với biến đổi khí hậu — sang trọng hơn hẳn 'rich'.",
+          "examples": [
+            {
+              "en": "Affluent families spend more on education.",
+              "vi": "Gia đình giàu có chi nhiều hơn cho giáo dục."
+            },
+            {
+              "en": "Affluent nations are often urged to contribute greater financial support to help developing countries adapt to climate change.",
+              "vi": "Các quốc gia giàu có thường được kêu gọi đóng góp hỗ trợ tài chính lớn hơn nhằm giúp các nước đang phát triển thích ứng với biến đổi khí hậu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "affluent society",
+              "vi": "xã hội sung túc, giàu có"
+            },
+            {
+              "phrase": "affluent nations",
+              "vi": "các quốc gia giàu có"
+            }
+          ],
+          "synonyms": [
+            "wealthy",
+            "prosperous",
+            "well-off"
+          ],
+          "antonyms": [
+            "impoverished",
+            "underprivileged",
+            "destitute"
+          ],
+          "family": [
+            "affluence (n)"
+          ],
+          "pitfall": "Chú ý trọng âm rơi vào âm tiết đầu tiên /ˈæfluənt/, tránh đọc nhầm trọng âm sang âm tiết thứ hai."
+        },
+        {
+          "word": "frugal",
+          "ipa": "/ˈfruːɡl/",
+          "pos": "adj",
+          "meaning": "tằn tiện",
+          "example": "My grandparents lived a frugal life.",
+          "example_vi": "Ông bà tôi sống tằn tiện.",
+          "img": "🥄",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Chỉ lối sống tiết kiệm, chi tiêu chừng mực có tính toán (thường mang sắc thái tích cực hoặc trung tính, khác với 'stingy/mean' nghĩa là keo kiệt bủn xỉn).",
+          "ieltsUse": "Speaking Part 2/3 (miêu tả lối sống của ông bà/người tiết kiệm) & Writing Task 2 về tiêu dùng bền vững.",
+          "pitfall": "Không nhầm 'frugal' (tiết kiệm khôn ngoan, biết chi tiêu hợp lý) với 'stingy' (keo kiệt, bủn xỉn).",
+          "examples": [
+            {
+              "en": "My grandparents lived a frugal life.",
+              "vi": "Ông bà tôi sống tằn tiện."
+            },
+            {
+              "en": "Adopting frugal spending habits early in one's career builds a reliable financial cushion for unexpected emergencies.",
+              "vi": "Hình thành thói quen chi tiêu tiết kiệm sớm trong sự nghiệp giúp tạo ra lớp đệm tài chính vững vàng cho những tình huống khẩn cấp bất ngờ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "frugal lifestyle",
+              "vi": "lối sống tiết kiệm, giản dị"
+            },
+            {
+              "phrase": "frugal habits",
+              "vi": "thói quen chi tiêu chừng mực"
+            }
+          ],
+          "synonyms": [
+            "thrifty",
+            "economical",
+            "sparing"
+          ],
+          "antonyms": [
+            "extravagant",
+            "wasteful",
+            "lavish"
+          ],
+          "family": [
+            "frugality (n)",
+            "frugally (adv)"
+          ]
+        },
+        {
+          "word": "monopoly",
+          "ipa": "/məˈnɒpəli/",
+          "pos": "n",
+          "meaning": "độc quyền",
+          "example": "One company has a monopoly on the market.",
+          "example_vi": "Một công ty độc quyền thị trường.",
+          "img": "👑",
+          "posVi": "Danh từ đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ tình trạng một doanh nghiệp kiểm soát gần như toàn bộ thị trường; đi với giới từ 'on/over' ('have/hold a monopoly on + lĩnh vực', 'break up a monopoly').",
+          "ieltsUse": "Writing Task 2 về tập đoàn đa quốc gia, nền tảng công nghệ lớn và luật cạnh tranh bảo vệ người tiêu dùng (Band 8.0).",
+          "pitfall": "Đi với giới từ 'on' hoặc 'over' ('a monopoly on telecommunications'), không dùng 'monopoly of' khi đi sau động từ 'have'.",
+          "examples": [
+            {
+              "en": "One company has a monopoly on the market.",
+              "vi": "Một công ty độc quyền thị trường."
+            },
+            {
+              "en": "When a single corporation holds a monopoly over an essential service, consumers often face higher fees and weaker innovation.",
+              "vi": "Khi một tập đoàn duy nhất nắm độc quyền một dịch vụ thiết yếu, người tiêu dùng thường phải đối mặt với mức phí cao hơn và sự đổi mới yếu hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "hold a monopoly on",
+              "vi": "nắm thế độc quyền về"
+            },
+            {
+              "phrase": "break up a monopoly",
+              "vi": "phá vỡ thế độc quyền"
+            }
+          ],
+          "synonyms": [
+            "market dominance",
+            "exclusive control"
+          ],
+          "antonyms": [
+            "free competition"
+          ],
+          "family": [
+            "monopolise (v)",
+            "monopolistic (adj)"
+          ]
+        },
+        {
+          "word": "globalisation",
+          "ipa": "/ˌɡləʊbəlaɪˈzeɪʃn/",
+          "pos": "n",
+          "meaning": "toàn cầu hoá",
+          "example": "Globalisation creates winners and losers.",
+          "example_vi": "Toàn cầu hoá tạo ra kẻ thắng người thua.",
+          "img": "🌐",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ quá trình hội nhập sâu rộng về kinh tế, thương mại và văn hóa giữa các quốc gia (Anh-Anh: 'globalisation', Anh-Mỹ: 'globalization').",
+          "ieltsUse": "Chủ đề lớn xuyên suốt IELTS Writing Task 2 — từ việc làm, thương mại tự do đến nguy cơ mai một bản sắc văn hóa địa phương.",
+          "examples": [
+            {
+              "en": "Globalisation creates winners and losers.",
+              "vi": "Toàn cầu hoá tạo ra kẻ thắng người thua."
+            },
+            {
+              "en": "Economic globalisation has lifted millions out of poverty while simultaneously exposing local manufacturers to intense foreign competition.",
+              "vi": "Toàn cầu hóa kinh tế đã đưa hàng triệu người thoát nghèo đồng thời đặt các nhà sản xuất nội địa trước sức ép cạnh tranh gay gắt từ nước ngoài."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "economic globalisation",
+              "vi": "toàn cầu hóa kinh tế"
+            },
+            {
+              "phrase": "impact of globalisation",
+              "vi": "tác động của toàn cầu hóa"
+            }
+          ],
+          "synonyms": [
+            "global integration",
+            "internationalisation"
+          ],
+          "antonyms": [
+            "protectionism",
+            "localisation"
+          ],
+          "family": [
+            "global (adj)",
+            "globalise (v)",
+            "globally (adv)"
+          ]
+        },
+        {
+          "word": "conspicuous consumption",
+          "ipa": "/kənˌspɪkjuəs kənˈsʌmpʃn/",
+          "pos": "n",
+          "meaning": "tiêu dùng phô trương",
+          "example": "Luxury cars are a form of conspicuous consumption.",
+          "example_vi": "Xe sang là một dạng tiêu dùng phô trương.",
+          "img": "💍",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ kinh tế – xã hội học chỉ việc mua sắm hàng xa xỉ chủ yếu để phô bày địa vị và sự giàu có trước người khác thay vì vì nhu cầu sử dụng thực tế.",
+          "ieltsUse": "Biểu đạt C1–C2 cực ấn tượng cho IELTS Writing Task 2 Band 8.0+ về văn hóa hàng hiệu, quảng cáo và tiêu dùng quá mức.",
+          "examples": [
+            {
+              "en": "Luxury cars are a form of conspicuous consumption.",
+              "vi": "Xe sang là một dạng tiêu dùng phô trương."
+            },
+            {
+              "en": "Viral luxury unboxing videos have normalised conspicuous consumption even among young adults with modest incomes.",
+              "vi": "Các video đập hộp hàng hiệu lan truyền mạnh đã bình thường hóa lối tiêu dùng phô trương ngay cả trong nhóm người trẻ có thu nhập khiêm tốn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "culture of conspicuous consumption",
+              "vi": "văn hóa tiêu dùng phô trương"
+            },
+            {
+              "phrase": "drive conspicuous consumption",
+              "vi": "thúc đẩy lối tiêu dùng phô trương"
+            }
+          ],
+          "synonyms": [
+            "status-driven spending",
+            "ostentatious consumption"
+          ],
+          "antonyms": [
+            "minimalist living"
+          ],
+          "family": [
+            "conspicuous (adj)",
+            "consume (v)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "the gap between rich and poor",
+          "meaning": "khoảng cách giàu nghèo",
+          "example": "The gap between rich and poor is widening.",
+          "example_vi": "Khoảng cách giàu nghèo đang nới rộng.",
+          "img": "↔️",
+          "posVi": "Cụm danh từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thường đi với các động từ mô tả xu hướng rõ nét: 'widen/narrow/bridge the gap between rich and poor' (hoặc 'between the rich and the poor').",
+          "ieltsUse": "Cụm lập luận chủ lực cho Writing Task 2 về bất bình đẳng xã hội, toàn cầu hóa và chính sách phúc lợi.",
+          "examples": [
+            {
+              "en": "The gap between rich and poor is widening.",
+              "vi": "Khoảng cách giàu nghèo đang nới rộng."
+            },
+            {
+              "en": "Unequal access to quality education continues to widen the gap between rich and poor across generations.",
+              "vi": "Việc tiếp cận không bình đẳng với giáo dục chất lượng tiếp tục nới rộng khoảng cách giàu nghèo qua nhiều thế hệ."
+            }
+          ],
+          "synonyms": [
+            "the wealth gap",
+            "socioeconomic disparity"
+          ]
+        },
+        {
+          "phrase": "stimulate economic growth",
+          "meaning": "kích thích tăng trưởng kinh tế",
+          "example": "Tax cuts can stimulate economic growth.",
+          "example_vi": "Giảm thuế có thể kích thích tăng trưởng.",
+          "img": "🚀",
+          "posVi": "Cụm động từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Động từ 'stimulate' (kích thích) kết hợp cực chuẩn với 'economic growth / demand / innovation' trong văn phong kinh tế vĩ mô.",
+          "ieltsUse": "Writing Task 2 Band 7.5–8.0 về đầu tư hạ tầng, du lịch, giảm thuế hoặc hỗ trợ doanh nghiệp nhỏ.",
+          "examples": [
+            {
+              "en": "Tax cuts can stimulate economic growth.",
+              "vi": "Giảm thuế có thể kích thích tăng trưởng."
+            },
+            {
+              "en": "Upgrading high-speed rail links between regional hubs can stimulate economic growth and create thousands of skilled jobs.",
+              "vi": "Nâng cấp các tuyến đường sắt tốc độ cao kết nối các trung tâm vùng có thể kích thích tăng trưởng kinh tế và tạo ra hàng nghìn việc làm có tay nghề."
+            }
+          ],
+          "synonyms": [
+            "boost economic expansion",
+            "spur economic development"
+          ]
+        },
+        {
+          "phrase": "fuel consumer spending",
+          "meaning": "thúc đẩy chi tiêu tiêu dùng",
+          "example": "Low interest rates fuel consumer spending.",
+          "example_vi": "Lãi suất thấp thúc đẩy chi tiêu.",
+          "img": "⛽",
+          "posVi": "Cụm động từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Động từ 'fuel' (nghĩa bóng: tiếp thêm động lực, đẩy mạnh) kết hợp với 'consumer spending' diễn tả yếu tố thúc đẩy sức mua toàn thị trường.",
+          "ieltsUse": "Writing Task 2 Band 8.0 khi phân tích mối quan hệ giữa quảng cáo, tín dụng rẻ và tốc độ tiêu dùng xã hội.",
+          "examples": [
+            {
+              "en": "Low interest rates fuel consumer spending.",
+              "vi": "Lãi suất thấp thúc đẩy chi tiêu."
+            },
+            {
+              "en": "Aggressive seasonal promotions and flexible instalment plans continue to fuel consumer spending in the electronics sector.",
+              "vi": "Các đợt khuyến mãi theo mùa rầm rộ và gói trả góp linh hoạt tiếp tục thúc đẩy chi tiêu tiêu dùng trong ngành điện tử."
+            }
+          ],
+          "synonyms": [
+            "drive household consumption",
+            "accelerate retail spending"
+          ]
+        },
+        {
+          "phrase": "a throwaway culture",
+          "meaning": "văn hoá dùng một lần rồi vứt",
+          "example": "Fast fashion creates a throwaway culture.",
+          "example_vi": "Thời trang nhanh tạo ra văn hoá dùng rồi vứt.",
+          "img": "🚮",
+          "posVi": "Cụm danh từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ văn hóa chuộng đồ rẻ, dùng ngắn hạn rồi bỏ thay vì sửa chữa hay tái sử dụng; hay đi với 'foster/promote/challenge a throwaway culture' (cũng gọi là 'throwaway society').",
+          "ieltsUse": "Cụm tủ Band 8.0 kết nối xuất sắc hai chủ đề Economy & Environment trong IELTS Writing Task 2 (thời trang nhanh, rác thải điện tử).",
+          "examples": [
+            {
+              "en": "Fast fashion creates a throwaway culture.",
+              "vi": "Thời trang nhanh tạo ra văn hoá dùng rồi vứt."
+            },
+            {
+              "en": "Designing smartphones that are difficult to repair reinforces a throwaway culture and generates mountains of toxic e-waste.",
+              "vi": "Thiết kế điện thoại thông minh khó sửa chữa củng cố văn hóa dùng rồi bỏ và tạo ra hàng núi rác thải điện tử độc hại."
+            }
+          ],
+          "synonyms": [
+            "a disposable society",
+            "single-use mentality"
+          ],
+          "antonyms": [
+            "a circular economy"
+          ]
+        },
+        {
+          "phrase": "financial literacy",
+          "meaning": "hiểu biết tài chính",
+          "example": "Schools should teach financial literacy.",
+          "example_vi": "Trường học nên dạy hiểu biết tài chính.",
+          "img": "🧠",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ kiến thức và kỹ năng hiểu biết về lập ngân sách, tiết kiệm, lãi suất, thuế và phòng tránh nợ xấu; đi với 'improve/promote/teach financial literacy'.",
+          "ieltsUse": "Giải pháp cực thuyết phục cho Writing Task 2 về chương trình học phổ thông ('Should schools teach money management?') đạt Band 8.0+.",
+          "examples": [
+            {
+              "en": "Schools should teach financial literacy.",
+              "vi": "Trường học nên dạy hiểu biết tài chính."
+            },
+            {
+              "en": "Equipping teenagers with basic financial literacy before graduation helps them avoid high-interest debt traps in adulthood.",
+              "vi": "Trang bị cho thanh thiếu niên kiến thức tài chính cơ bản trước khi tốt nghiệp giúp các em tránh những cái bẫy nợ lãi suất cao khi trưởng thành."
+            }
+          ],
+          "synonyms": [
+            "money management skills",
+            "personal finance education"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,1 +1,2087 @@
-{"topic":"cities","vi":"Thành phố và nhà ở","en":"Cities & Housing","emoji":"🏙️","lessons":[{"lesson":"Cities & Housing · A2","topic":"cities","level":"A2","vocab":[{"word":"flat","ipa":"/flæt/","pos":"n","meaning":"căn hộ","example":"We live in a small flat.","example_vi":"Chúng tôi sống trong căn hộ nhỏ.","img":"🏢"},{"word":"neighbour","ipa":"/ˈneɪbə/","pos":"n","meaning":"hàng xóm","example":"Our neighbours are very kind.","example_vi":"Hàng xóm chúng tôi rất tốt.","img":"🏘️"},{"word":"noisy","ipa":"/ˈnɔɪzi/","pos":"adj","meaning":"ồn ào","example":"The street is noisy at night.","example_vi":"Con phố ồn ào vào ban đêm.","img":"📢"},{"word":"quiet","ipa":"/ˈkwaɪət/","pos":"adj","meaning":"yên tĩnh","example":"My village is very quiet.","example_vi":"Làng tôi rất yên tĩnh.","img":"🤫"},{"word":"traffic","ipa":"/ˈtræfɪk/","pos":"n","meaning":"giao thông","example":"There is a lot of traffic in the morning.","example_vi":"Buổi sáng xe cộ rất đông.","img":"🚦"},{"word":"park","ipa":"/pɑːk/","pos":"n","meaning":"công viên","example":"Children play in the park.","example_vi":"Trẻ em chơi trong công viên.","img":"🌳"},{"word":"market","ipa":"/ˈmɑːkɪt/","pos":"n","meaning":"chợ","example":"I buy fruit at the market.","example_vi":"Tôi mua hoa quả ở chợ.","img":"🧺"},{"word":"bedroom","ipa":"/ˈbedruːm/","pos":"n","meaning":"phòng ngủ","example":"My bedroom is small but cosy.","example_vi":"Phòng ngủ tôi nhỏ nhưng ấm cúng.","img":"🛏️"}],"collocations":[{"phrase":"move house","meaning":"chuyển nhà","example":"We moved house last summer.","example_vi":"Hè năm ngoái chúng tôi chuyển nhà.","img":"🚚"},{"phrase":"live in the city centre","meaning":"sống ở trung tâm thành phố","example":"I live in the city centre.","example_vi":"Tôi sống ở trung tâm thành phố.","img":"🏙️"},{"phrase":"a busy street","meaning":"con phố đông đúc","example":"The shop is on a busy street.","example_vi":"Cửa hàng nằm trên phố đông.","img":"🛵"},{"phrase":"a traffic jam","meaning":"tắc đường","example":"I was late because of a traffic jam.","example_vi":"Tôi muộn vì tắc đường.","img":"🚗"},{"phrase":"get lost","meaning":"bị lạc","example":"I got lost in the old town.","example_vi":"Tôi bị lạc trong phố cổ.","img":"❓"}]},{"lesson":"Cities & Housing · B1","topic":"cities","level":"B1","vocab":[{"word":"rent","ipa":"/rent/","pos":"n, v","meaning":"tiền thuê; thuê","example":"The rent here is very high.","example_vi":"Tiền thuê nhà ở đây rất cao.","img":"🔑"},{"word":"suburb","ipa":"/ˈsʌbɜːb/","pos":"n","meaning":"ngoại ô","example":"Many families live in the suburbs.","example_vi":"Nhiều gia đình sống ở ngoại ô.","img":"🏡"},{"word":"landlord","ipa":"/ˈlændlɔːd/","pos":"n","meaning":"chủ nhà (cho thuê)","example":"Our landlord fixed the window.","example_vi":"Chủ nhà đã sửa cửa sổ.","img":"🧔"},{"word":"crowded","ipa":"/ˈkraʊdɪd/","pos":"adj","meaning":"đông đúc","example":"Buses are crowded at rush hour.","example_vi":"Xe buýt đông vào giờ cao điểm.","img":"🚇"},{"word":"facilities","ipa":"/fəˈsɪlətiz/","pos":"n","meaning":"tiện ích, cơ sở vật chất","example":"The area has good facilities like schools and hospitals.","example_vi":"Khu vực có tiện ích tốt như trường và bệnh viện.","img":"🏫"},{"word":"skyscraper","ipa":"/ˈskaɪskreɪpə/","pos":"n","meaning":"nhà chọc trời","example":"New skyscrapers are built every year.","example_vi":"Mỗi năm lại có nhà chọc trời mới.","img":"🏙️"},{"word":"pedestrian","ipa":"/pəˈdestriən/","pos":"n","meaning":"người đi bộ","example":"This street is only for pedestrians.","example_vi":"Phố này chỉ dành cho người đi bộ.","img":"🚶"},{"word":"cost of living","ipa":"/ˌkɒst əv ˈlɪvɪŋ/","pos":"n","meaning":"chi phí sinh hoạt","example":"The cost of living in Ho Chi Minh City is rising.","example_vi":"Chi phí sinh hoạt ở TP.HCM đang tăng.","img":"🧾"}],"collocations":[{"phrase":"rush hour","meaning":"giờ cao điểm","example":"Avoid driving at rush hour.","example_vi":"Tránh lái xe giờ cao điểm.","img":"⏰"},{"phrase":"a residential area","meaning":"khu dân cư","example":"It's a quiet residential area.","example_vi":"Đó là khu dân cư yên tĩnh.","img":"🏘️"},{"phrase":"public spaces","meaning":"không gian công cộng","example":"Cities need more public spaces.","example_vi":"Thành phố cần nhiều không gian công cộng hơn.","img":"⛲"},{"phrase":"city life","meaning":"cuộc sống thành thị","example":"City life is exciting but stressful.","example_vi":"Cuộc sống thành thị sôi động nhưng căng thẳng.","img":"🌃"},{"phrase":"share a flat","meaning":"ở ghép","example":"I share a flat with two friends.","example_vi":"Tôi ở ghép với hai người bạn.","img":"👫"}],"listening":[{"title":"Looking for a flat","text":"Agent: This flat is on the fifth floor and it has two bedrooms. The rent is eight million dong a month, and that includes water but not electricity. Customer: Is there a lift? Agent: Yes, and there is a supermarket and a bus stop just across the road. Customer: It sounds good, but my office is in the suburbs. How long does it take to get there at rush hour? Agent: About forty minutes by bus.","questions":[{"q":"How many bedrooms does the flat have?","options":["One","Two","Three","Five"],"answer":1},{"q":"What is NOT included in the rent?","options":["Water","The lift","Electricity","Furniture"],"answer":2},{"q":"How long is the bus journey at rush hour?","options":["14 minutes","20 minutes","40 minutes","One hour"],"answer":2}]}]},{"lesson":"Cities & Housing · B2","topic":"cities","level":"B2","vocab":[{"word":"urbanisation","ipa":"/ˌɜːbənaɪˈzeɪʃn/","pos":"n","meaning":"đô thị hoá","example":"Rapid urbanisation causes housing shortages.","example_vi":"Đô thị hoá nhanh gây thiếu nhà ở.","img":"🏗️"},{"word":"affordable housing","ipa":"/əˌfɔːdəbl ˈhaʊzɪŋ/","pos":"n","meaning":"nhà ở giá rẻ","example":"Young people need affordable housing.","example_vi":"Người trẻ cần nhà ở giá phải chăng.","img":"🏠"},{"word":"congestion","ipa":"/kənˈdʒestʃən/","pos":"n","meaning":"sự tắc nghẽn","example":"Traffic congestion wastes millions of hours.","example_vi":"Tắc nghẽn giao thông lãng phí hàng triệu giờ.","img":"🚙"},{"word":"infrastructure","ipa":"/ˈɪnfrəstrʌktʃə/","pos":"n","meaning":"cơ sở hạ tầng","example":"The city must improve its infrastructure.","example_vi":"Thành phố phải cải thiện cơ sở hạ tầng.","img":"🌉"},{"word":"high-rise","ipa":"/ˈhaɪ raɪz/","pos":"adj, n","meaning":"cao tầng","example":"High-rise apartments save land.","example_vi":"Chung cư cao tầng tiết kiệm đất.","img":"🏢"},{"word":"vibrant","ipa":"/ˈvaɪbrənt/","pos":"adj","meaning":"sôi động","example":"Saigon has a vibrant nightlife.","example_vi":"Sài Gòn có đời sống về đêm sôi động.","img":"🎆"},{"word":"rural","ipa":"/ˈrʊərəl/","pos":"adj","meaning":"(thuộc) nông thôn","example":"Rural areas lack good hospitals.","example_vi":"Vùng nông thôn thiếu bệnh viện tốt.","img":"🌾"},{"word":"slum","ipa":"/slʌm/","pos":"n","meaning":"khu ổ chuột","example":"Millions of people live in slums.","example_vi":"Hàng triệu người sống trong khu ổ chuột.","img":"🏚️"}],"collocations":[{"phrase":"migrate to cities","meaning":"di cư ra thành phố","example":"Young people migrate to cities to find work.","example_vi":"Người trẻ di cư ra thành phố tìm việc.","img":"🧳"},{"phrase":"green spaces","meaning":"không gian xanh","example":"Green spaces improve residents' wellbeing.","example_vi":"Không gian xanh cải thiện sức khoẻ cư dân.","img":"🌿"},{"phrase":"a sense of community","meaning":"tinh thần cộng đồng","example":"Villages have a strong sense of community.","example_vi":"Làng quê có tinh thần cộng đồng mạnh.","img":"🤝"},{"phrase":"get on the property ladder","meaning":"mua được căn nhà đầu tiên","example":"It is hard for young people to get on the property ladder.","example_vi":"Người trẻ rất khó mua được căn nhà đầu tiên.","img":"🪜"},{"phrase":"the hustle and bustle","meaning":"sự hối hả nhộn nhịp","example":"I enjoy the hustle and bustle of the city.","example_vi":"Tôi thích sự nhộn nhịp của thành phố.","img":"🏃"}]},{"lesson":"Cities & Housing · C1","topic":"cities","level":"C1","vocab":[{"word":"gentrification","ipa":"/ˌdʒentrɪfɪˈkeɪʃn/","pos":"n","meaning":"quá trình cải tạo đẩy dân nghèo đi","example":"Gentrification forces long-term residents out.","example_vi":"Cải tạo đô thị đẩy cư dân lâu năm ra đi.","img":"🏛️"},{"word":"urban sprawl","ipa":"/ˌɜːbən ˈsprɔːl/","pos":"n","meaning":"đô thị lan rộng (thiếu quy hoạch)","example":"Urban sprawl destroys farmland.","example_vi":"Đô thị lan rộng phá huỷ đất nông nghiệp.","img":"🗺️"},{"word":"densely populated","ipa":"/ˌdensli ˈpɒpjuleɪtɪd/","pos":"adj","meaning":"dân cư đông đúc","example":"Hanoi is densely populated.","example_vi":"Hà Nội có dân cư đông đúc.","img":"👨‍👩‍👧‍👦"},{"word":"amenities","ipa":"/əˈmiːnətiz/","pos":"n","meaning":"tiện nghi, tiện ích","example":"The flat is close to local amenities.","example_vi":"Căn hộ gần các tiện ích.","img":"🏪"},{"word":"dilapidated","ipa":"/dɪˈlæpɪdeɪtɪd/","pos":"adj","meaning":"đổ nát, xuống cấp","example":"Many old buildings are dilapidated.","example_vi":"Nhiều toà nhà cũ đã xuống cấp.","img":"🧱"},{"word":"zoning","ipa":"/ˈzəʊnɪŋ/","pos":"n","meaning":"phân vùng quy hoạch","example":"Zoning laws separate homes from factories.","example_vi":"Luật phân vùng tách nhà ở khỏi nhà máy.","img":"📐"},{"word":"pedestrianise","ipa":"/pəˈdestriənaɪz/","pos":"v","meaning":"biến thành phố đi bộ","example":"The council pedestrianised the old quarter.","example_vi":"Chính quyền biến phố cổ thành phố đi bộ.","img":"🚸"},{"word":"commuter belt","ipa":"/kəˈmjuːtə belt/","pos":"n","meaning":"vùng ven đô (dân đi làm trong phố)","example":"House prices are rising in the commuter belt.","example_vi":"Giá nhà vùng ven đô đang tăng.","img":"🚆"}],"collocations":[{"phrase":"put pressure on public services","meaning":"gây áp lực lên dịch vụ công","example":"Population growth puts pressure on public services.","example_vi":"Gia tăng dân số gây áp lực lên dịch vụ công.","img":"🏥"},{"phrase":"a soaring property market","meaning":"thị trường bất động sản tăng vọt","example":"A soaring property market excludes first-time buyers.","example_vi":"Thị trường nhà đất tăng vọt loại người mua lần đầu ra ngoài.","img":"📈"},{"phrase":"alleviate traffic congestion","meaning":"giảm ùn tắc giao thông","example":"A metro line could alleviate traffic congestion.","example_vi":"Tuyến tàu điện có thể giảm ùn tắc.","img":"🚝"},{"phrase":"an urban heat island","meaning":"đảo nhiệt đô thị","example":"Concrete creates an urban heat island.","example_vi":"Bê tông tạo ra đảo nhiệt đô thị.","img":"🌡️"},{"phrase":"regenerate run-down areas","meaning":"tái thiết khu xuống cấp","example":"The plan aims to regenerate run-down areas.","example_vi":"Kế hoạch nhằm tái thiết các khu xuống cấp.","img":"🔨"}]}]}
+{
+  "topic": "cities",
+  "vi": "Thành phố và nhà ở",
+  "en": "Cities & Housing",
+  "emoji": "🏙️",
+  "lessons": [
+    {
+      "lesson": "Cities & Housing · A2",
+      "topic": "cities",
+      "level": "A2",
+      "vocab": [
+        {
+          "word": "flat",
+          "ipa": "/flæt/",
+          "pos": "n",
+          "meaning": "căn hộ",
+          "example": "We live in a small flat.",
+          "example_vi": "Chúng tôi sống trong căn hộ nhỏ.",
+          "img": "🏢",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Từ chuẩn Anh–Anh để chỉ căn hộ (Anh–Mỹ dùng 'apartment'). Thường đi với: rent/share/buy a flat, a two-bedroom flat, a block of flats.",
+          "ieltsUse": "Speaking Part 1 (Accommodation / Home) & Listening Section 1 (thuê nhà) — có thể dùng 'flat' hoặc 'apartment' nhưng nên nhất quán trong bài.",
+          "pitfall": "Không nhầm danh từ 'flat' (căn hộ) với tính từ 'flat' (bằng phẳng, xẹp lốp: a flat tyre) — ngữ cảnh luôn giúp phân biệt rõ.",
+          "examples": [
+            {
+              "en": "We live in a small flat.",
+              "vi": "Chúng tôi sống trong căn hộ nhỏ."
+            },
+            {
+              "en": "Many young graduates choose to rent a modest studio flat close to the metro line to save commuting time.",
+              "vi": "Nhiều sinh viên mới ra trường chọn thuê một căn hộ studio nhỏ gọn gần tuyến tàu điện để tiết kiệm thời gian đi làm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a block of flats",
+              "vi": "một tòa chung cư"
+            },
+            {
+              "phrase": "a furnished flat",
+              "vi": "căn hộ có sẵn nội thất"
+            }
+          ],
+          "synonyms": [
+            "apartment",
+            "unit",
+            "condominium"
+          ],
+          "family": [
+            "flatmate (n)"
+          ]
+        },
+        {
+          "word": "neighbour",
+          "ipa": "/ˈneɪbə/",
+          "pos": "n",
+          "meaning": "hàng xóm",
+          "example": "Our neighbours are very kind.",
+          "example_vi": "Hàng xóm chúng tôi rất tốt.",
+          "img": "🏘️",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Anh–Anh viết 'neighbour', Anh–Mỹ viết 'neighbor'. Thường đi với 'next-door neighbour', 'get on well with one's neighbours'.",
+          "ieltsUse": "Speaking Part 1/2 (Neighbors & Community) & Writing Task 2 về sự gắn kết cộng đồng trong đô thị hiện đại.",
+          "pitfall": "Phân biệt 'neighbour' (người hàng xóm) với 'neighbourhood' (khu dân cư, vùng lân cận nơi bạn sống).",
+          "examples": [
+            {
+              "en": "Our neighbours are very kind.",
+              "vi": "Hàng xóm chúng tôi rất tốt."
+            },
+            {
+              "en": "In densely built apartment towers, residents sometimes live side by side for years without ever knowing their neighbours' names.",
+              "vi": "Trong các tòa chung cư xây dày đặc, cư dân đôi khi sống cạnh nhau nhiều năm mà chẳng hề biết tên hàng xóm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "next-door neighbour",
+              "vi": "hàng xóm sát vách"
+            },
+            {
+              "phrase": "get on well with neighbours",
+              "vi": "hòa thuận với hàng xóm"
+            }
+          ],
+          "synonyms": [
+            "fellow resident",
+            "local resident"
+          ],
+          "family": [
+            "neighbourhood (n)",
+            "neighbouring (adj)",
+            "neighbourly (adj)"
+          ]
+        },
+        {
+          "word": "noisy",
+          "ipa": "/ˈnɔɪzi/",
+          "pos": "adj",
+          "meaning": "ồn ào",
+          "example": "The street is noisy at night.",
+          "example_vi": "Con phố ồn ào vào ban đêm.",
+          "img": "📢",
+          "posVi": "Tính từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dùng cho cả địa điểm (a noisy street/neighbourhood) và con người/máy móc (noisy neighbours, noisy construction work). So sánh hơn: noisier / the noisiest.",
+          "ieltsUse": "Speaking Part 1 (so sánh nơi ở hiện tại với quê) & Writing Task 2 về ô nhiễm tiếng ồn (noise pollution) ở thành phố.",
+          "pitfall": "Tránh viết 'more noisy' thay vì dạng chuẩn 'noisier', và đừng nhầm danh từ 'noise' (tiếng ồn) với tính từ 'noisy' (ồn ào).",
+          "examples": [
+            {
+              "en": "The street is noisy at night.",
+              "vi": "Con phố ồn ào vào ban đêm."
+            },
+            {
+              "en": "Living beside a major intersection can be unbearably noisy during peak commuting hours.",
+              "vi": "Sống cạnh một ngã tư lớn có thể ồn ào đến mức khó chịu trong các khung giờ đi làm cao điểm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "noisy traffic",
+              "vi": "tiếng ồn xe cộ"
+            },
+            {
+              "phrase": "a noisy neighbourhood",
+              "vi": "khu dân cư ồn ào"
+            }
+          ],
+          "synonyms": [
+            "loud",
+            "boisterous",
+            "deafening"
+          ],
+          "antonyms": [
+            "quiet",
+            "peaceful",
+            "tranquil"
+          ],
+          "family": [
+            "noise (n)",
+            "noisily (adv)"
+          ]
+        },
+        {
+          "word": "quiet",
+          "ipa": "/ˈkwaɪət/",
+          "pos": "adj",
+          "meaning": "yên tĩnh",
+          "example": "My village is very quiet.",
+          "example_vi": "Làng tôi rất yên tĩnh.",
+          "img": "🤫",
+          "posVi": "Tính từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Mô tả không gian yên tĩnh, ít tiếng ồn (a quiet suburb, a quiet lane) hoặc tính cách trầm lặng. Đi với động từ 'keep quiet', 'stay quiet'.",
+          "ieltsUse": "Speaking Part 1/2 (miêu tả nơi yên bình để học tập hoặc thư giãn) — ở Band 7.0+ có thể nâng lên 'peaceful' hoặc 'tranquil'.",
+          "pitfall": "Lỗi chính tả siêu hay gặp: nhầm 'quiet' /ˈkwaɪət/ (yên tĩnh) với 'quite' /kwaɪt/ (khá là — trạng từ).",
+          "examples": [
+            {
+              "en": "My village is very quiet.",
+              "vi": "Làng tôi rất yên tĩnh."
+            },
+            {
+              "en": "After retiring, many older couples prefer moving to a quiet coastal town away from urban congestion.",
+              "vi": "Sau khi nghỉ hưu, nhiều cặp vợ chồng lớn tuổi thích chuyển đến một thị trấn ven biển yên tĩnh tránh xa cảnh ùn tắc đô thị."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a quiet residential street",
+              "vi": "con phố dân cư yên tĩnh"
+            },
+            {
+              "phrase": "peace and quiet",
+              "vi": "sự bình yên và tĩnh lặng"
+            }
+          ],
+          "synonyms": [
+            "peaceful",
+            "tranquil",
+            "calm"
+          ],
+          "antonyms": [
+            "noisy",
+            "bustling",
+            "hectic"
+          ],
+          "family": [
+            "quietly (adv)",
+            "quietness (n)"
+          ]
+        },
+        {
+          "word": "traffic",
+          "ipa": "/ˈtræfɪk/",
+          "pos": "n",
+          "meaning": "giao thông",
+          "example": "There is a lot of traffic in the morning.",
+          "example_vi": "Buổi sáng xe cộ rất đông.",
+          "img": "🚦",
+          "posVi": "Danh từ không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Danh từ KHÔNG đếm được (không thêm 's', không dùng 'a traffic'). Đi với tính từ chỉ mật độ: heavy/dense/congested/light traffic và cụm 'be stuck in traffic'.",
+          "ieltsUse": "Speaking Part 1 (Transport) & Writing Task 2 về kẹt xe, phương tiện công cộng và quy hoạch giao thông.",
+          "pitfall": "Không dùng 'many traffics' hay 'a big traffic' — cách diễn đạt tự nhiên luôn là 'heavy traffic' hoặc 'a lot of traffic'.",
+          "examples": [
+            {
+              "en": "There is a lot of traffic in the morning.",
+              "vi": "Buổi sáng xe cộ rất đông."
+            },
+            {
+              "en": "Heavy traffic on arterial roads forces thousands of commuters to spend over two hours on the road every day.",
+              "vi": "Giao thông đông đúc trên các tuyến đường huyết mạch buộc hàng nghìn người đi làm phải mất hơn hai giờ trên đường mỗi ngày."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "heavy traffic",
+              "vi": "giao thông đông đúc"
+            },
+            {
+              "phrase": "be stuck in traffic",
+              "vi": "bị kẹt xe"
+            }
+          ],
+          "synonyms": [
+            "vehicles",
+            "road congestion"
+          ],
+          "family": [
+            "traffic jam (n)",
+            "traffic light (n)"
+          ]
+        },
+        {
+          "word": "park",
+          "ipa": "/pɑːk/",
+          "pos": "n",
+          "meaning": "công viên",
+          "example": "Children play in the park.",
+          "example_vi": "Trẻ em chơi trong công viên.",
+          "img": "🌳",
+          "posVi": "Danh từ đếm được · Ngoại/Nội động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Danh từ chỉ công viên (a public/national/urban park; go for a stroll in the park). Động từ nghĩa là đỗ xe (park a car, no parking).",
+          "ieltsUse": "Speaking Part 1/2 (không gian xanh gần nhà) & Writing Task 2 về vai trò của công viên đô thị với sức khỏe tinh thần.",
+          "examples": [
+            {
+              "en": "Children play in the park.",
+              "vi": "Trẻ em chơi trong công viên."
+            },
+            {
+              "en": "Well-maintained urban parks act as vital green lungs that cool down overheated city neighbourhoods.",
+              "vi": "Các công viên đô thị được chăm sóc tốt đóng vai trò như lá phổi xanh thiết yếu giúp làm mát các khu phố quá nóng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "an urban park",
+              "vi": "công viên đô thị"
+            },
+            {
+              "phrase": "stroll through the park",
+              "vi": "tản bộ qua công viên"
+            }
+          ],
+          "synonyms": [
+            "public garden",
+            "green space",
+            "recreation ground"
+          ],
+          "family": [
+            "parking (n)",
+            "parkland (n)"
+          ]
+        },
+        {
+          "word": "market",
+          "ipa": "/ˈmɑːkɪt/",
+          "pos": "n",
+          "meaning": "chợ",
+          "example": "I buy fruit at the market.",
+          "example_vi": "Tôi mua hoa quả ở chợ.",
+          "img": "🧺",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Nghĩa đời thường là khu chợ (a local/wet/night/farmers' market; at the market); nghĩa kinh tế là thị trường (the housing/property/job market).",
+          "ieltsUse": "Speaking Part 1/2 (mua sắm ở chợ truyền thống vs siêu thị) & Writing Task 2 về thị trường nhà đất (housing market).",
+          "examples": [
+            {
+              "en": "I buy fruit at the market.",
+              "vi": "Tôi mua hoa quả ở chợ."
+            },
+            {
+              "en": "Despite the rise of air-conditioned supermarkets, traditional wet markets remain central to daily life in Vietnamese cities.",
+              "vi": "Dù các siêu thị máy lạnh mọc lên ngày càng nhiều, chợ truyền thống vẫn giữ vai trò trung tâm trong đời sống hằng ngày ở các đô thị Việt Nam."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a traditional wet market",
+              "vi": "chợ truyền thống bán đồ tươi sống"
+            },
+            {
+              "phrase": "the property market",
+              "vi": "thị trường bất động sản"
+            }
+          ],
+          "synonyms": [
+            "bazaar",
+            "marketplace",
+            "trading hub"
+          ],
+          "family": [
+            "marketing (n)",
+            "marketable (adj)"
+          ]
+        },
+        {
+          "word": "bedroom",
+          "ipa": "/ˈbedruːm/",
+          "pos": "n",
+          "meaning": "phòng ngủ",
+          "example": "My bedroom is small but cosy.",
+          "example_vi": "Phòng ngủ tôi nhỏ nhưng ấm cúng.",
+          "img": "🛏️",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dùng chỉ phòng ngủ và làm tính từ ghép đếm số phòng của căn nhà/căn hộ: a three-bedroom house, a two-bedroom apartment (lưu ý không thêm 's' vào bedroom trong tính từ ghép).",
+          "ieltsUse": "Speaking Part 1/2 (miêu tả không gian sống lý tưởng) & Listening Section 1 (tìm thuê nhà theo số phòng ngủ).",
+          "pitfall": "Viết 'a two-bedroom flat' (không có 's' ở bedroom), KHÔNG viết 'a two-bedrooms flat'.",
+          "examples": [
+            {
+              "en": "My bedroom is small but cosy.",
+              "vi": "Phòng ngủ tôi nhỏ nhưng ấm cúng."
+            },
+            {
+              "en": "Having a quiet bedroom with ample natural light makes it far easier to sleep well and stay productive.",
+              "vi": "Có một phòng ngủ yên tĩnh với nhiều ánh sáng tự nhiên giúp ngủ ngon và duy trì năng suất dễ dàng hơn nhiều."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a two-bedroom apartment",
+              "vi": "căn hộ hai phòng ngủ"
+            },
+            {
+              "phrase": "the master bedroom",
+              "vi": "phòng ngủ chính"
+            }
+          ],
+          "synonyms": [
+            "sleeping quarters"
+          ],
+          "family": [
+            "bedding (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "move house",
+          "meaning": "chuyển nhà",
+          "example": "We moved house last summer.",
+          "example_vi": "Hè năm ngoái chúng tôi chuyển nhà.",
+          "img": "🚚",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Cụm chuẩn Anh–Anh nghĩa là chuyển sang chỗ ở mới (KHÔNG có mạo từ 'a/the' trước 'house', dù bạn chuyển từ căn hộ sang căn hộ khác vẫn nói 'move house').",
+          "ieltsUse": "Speaking Part 1/2 (kể về một lần chuyển chỗ ở hoặc thay đổi lớn trong cuộc sống).",
+          "pitfall": "Không viết 'move the house' (nghĩa là nhấc cả ngôi nhà đi!) hay 'change house' — chuẩn luôn là 'move house' hoặc 'relocate'.",
+          "examples": [
+            {
+              "en": "We moved house last summer.",
+              "vi": "Hè năm ngoái chúng tôi chuyển nhà."
+            },
+            {
+              "en": "Moving house can be stressful, especially when families have to find new schools for their children at the same time.",
+              "vi": "Chuyển nhà có thể rất căng thẳng, nhất là khi các gia đình đồng thời phải tìm trường mới cho con."
+            }
+          ],
+          "synonyms": [
+            "relocate",
+            "move to a new home"
+          ]
+        },
+        {
+          "phrase": "live in the city centre",
+          "meaning": "sống ở trung tâm thành phố",
+          "example": "I live in the city centre.",
+          "example_vi": "Tôi sống ở trung tâm thành phố.",
+          "img": "🏙️",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Anh–Anh viết 'city centre', Anh–Mỹ viết 'downtown' hoặc 'city center'. Luôn đi với giới từ 'in the' (live in the city centre).",
+          "ieltsUse": "Speaking Part 1 (Hometown & Accommodation) — nền tảng để so sánh với 'live on the outskirts' hoặc 'live in the suburbs'.",
+          "examples": [
+            {
+              "en": "I live in the city centre.",
+              "vi": "Tôi sống ở trung tâm thành phố."
+            },
+            {
+              "en": "Although living in the city centre offers unrivalled convenience, residents often have to tolerate constant traffic noise.",
+              "vi": "Dù sống ở trung tâm thành phố mang lại sự tiện lợi không gì sánh bằng, cư dân thường phải chịu đựng tiếng ồn giao thông liên miên."
+            }
+          ],
+          "synonyms": [
+            "reside downtown",
+            "live in the urban core"
+          ],
+          "antonyms": [
+            "live in the suburbs",
+            "live on the outskirts"
+          ]
+        },
+        {
+          "phrase": "a busy street",
+          "meaning": "con phố đông đúc",
+          "example": "The shop is on a busy street.",
+          "example_vi": "Cửa hàng nằm trên phố đông.",
+          "img": "🛵",
+          "posVi": "Cụm danh từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Đi với giới từ 'on' (live/located on a busy street), chỉ con phố nhộn nhịp nhiều xe cộ và người qua lại. Có thể nâng cấp lên 'a bustling thoroughfare' ở Band 7.5+.",
+          "ieltsUse": "Speaking Part 1/2 (miêu tả con phố nơi bạn sống hoặc khu mua sắm quen thuộc).",
+          "pitfall": "Chú ý giới từ: dùng 'on a busy street' (hoặc 'in a busy street' trong Anh–Anh), tránh nhầm thành 'at a busy street'.",
+          "examples": [
+            {
+              "en": "The shop is on a busy street.",
+              "vi": "Cửa hàng nằm trên phố đông."
+            },
+            {
+              "en": "Opening a bakery on a busy street guarantees steady foot traffic, though commercial rents are substantially higher.",
+              "vi": "Mở tiệm bánh trên một con phố đông đúc đảm bảo lượng khách qua lại đều đặn, dù tiền thuê mặt bằng cao hơn đáng kể."
+            }
+          ],
+          "synonyms": [
+            "a bustling street",
+            "a congested road"
+          ],
+          "antonyms": [
+            "a quiet lane",
+            "a deserted street"
+          ]
+        },
+        {
+          "phrase": "a traffic jam",
+          "meaning": "tắc đường",
+          "example": "I was late because of a traffic jam.",
+          "example_vi": "Tôi muộn vì tắc đường.",
+          "img": "🚗",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Khác với 'traffic' (không đếm được), 'a traffic jam' đếm được (traffic jams). Hay đi với động từ 'get stuck in / sit in / cause / avoid a traffic jam'.",
+          "ieltsUse": "Speaking Part 1/2 (phàn nàn về giao thông giờ cao điểm) — trong Writing Task 2 nên nâng cấp thành 'traffic congestion' hoặc 'gridlock'.",
+          "examples": [
+            {
+              "en": "I was late because of a traffic jam.",
+              "vi": "Tôi muộn vì tắc đường."
+            },
+            {
+              "en": "Checking real-time navigation apps before setting off helps drivers steer clear of major traffic jams.",
+              "vi": "Kiểm tra ứng dụng bản đồ thời gian thực trước khi xuất phát giúp tài xế tránh những điểm tắc đường lớn."
+            }
+          ],
+          "synonyms": [
+            "traffic congestion",
+            "a tailback",
+            "gridlock"
+          ],
+          "pitfall": "Tránh viết 'be caught by traffic jam' hay 'meet a traffic jam' — collocation chuẩn luôn là 'get stuck in a traffic jam'."
+        },
+        {
+          "phrase": "get lost",
+          "meaning": "bị lạc",
+          "example": "I got lost in the old town.",
+          "example_vi": "Tôi bị lạc trong phố cổ.",
+          "img": "❓",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dùng với 'get' để chỉ hành động bị lạc đường (get lost in + địa điểm). Trong Speaking cũng hay dùng nghĩa bóng tích cực: get lost in a good book / get lost in the narrow alleys.",
+          "ieltsUse": "Speaking Part 2 (kể kỷ niệm bị lạc đường ở một thành phố mới) — tự nhiên và dễ dùng đúng ngữ pháp.",
+          "examples": [
+            {
+              "en": "I got lost in the old town.",
+              "vi": "Tôi bị lạc trong phố cổ."
+            },
+            {
+              "en": "Because Hanoi's Old Quarter is a maze of winding lanes, first-time visitors can easily get lost without a map.",
+              "vi": "Vì Phố cổ Hà Nội như mê cung của những con ngõ uốn lượn, du khách lần đầu tới rất dễ bị lạc nếu không có bản đồ."
+            }
+          ],
+          "synonyms": [
+            "lose one's way",
+            "become disoriented"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Cities & Housing · B1",
+      "topic": "cities",
+      "level": "B1",
+      "vocab": [
+        {
+          "word": "rent",
+          "ipa": "/rent/",
+          "pos": "n, v",
+          "meaning": "tiền thuê; thuê",
+          "example": "The rent here is very high.",
+          "example_vi": "Tiền thuê nhà ở đây rất cao.",
+          "img": "🔑",
+          "posVi": "Danh từ không đếm được · Ngoại động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Danh từ không đếm được chỉ tiền thuê nhà (pay/afford/raise the rent; monthly rent). Động từ 'rent' dùng cho cả hai phía: thuê vào (rent a flat from sb) hoặc cho thuê (rent out a room to sb).",
+          "ieltsUse": "Speaking Part 1/3 & Writing Task 2 về giá nhà tăng cao và gánh nặng chi phí sinh hoạt của người trẻ thành thị.",
+          "pitfall": "Phân biệt: 'rent' thường dùng cho thuê nhà, căn hộ, xe dài hạn; 'hire' (Anh–Anh) hay dùng cho thuê ngắn hạn (hire a bicycle/boat).",
+          "examples": [
+            {
+              "en": "The rent here is very high.",
+              "vi": "Tiền thuê nhà ở đây rất cao."
+            },
+            {
+              "en": "Skyrocketing monthly rent in downtown districts forces many service workers to commute from distant outskirts.",
+              "vi": "Tiền thuê nhà hằng tháng tăng vọt ở các quận trung tâm buộc nhiều lao động ngành dịch vụ phải đi làm từ vùng ngoại ô xa xôi."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "pay monthly rent",
+              "vi": "trả tiền thuê nhà hằng tháng"
+            },
+            {
+              "phrase": "rent out a property",
+              "vi": "cho thuê bất động sản"
+            }
+          ],
+          "synonyms": [
+            "lease",
+            "hire",
+            "rental fee"
+          ],
+          "family": [
+            "rental (n, adj)",
+            "renter (n)"
+          ]
+        },
+        {
+          "word": "suburb",
+          "ipa": "/ˈsʌbɜːb/",
+          "pos": "n",
+          "meaning": "ngoại ô",
+          "example": "Many families live in the suburbs.",
+          "example_vi": "Nhiều gia đình sống ở ngoại ô.",
+          "img": "🏡",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Thường dùng ở số nhiều với 'in': live in the suburbs (sống ở vùng ngoại ô), hoặc số ít kèm tên thành phố (a leafy suburb of Melbourne).",
+          "ieltsUse": "Speaking Part 1/3 & Writing Task 2 so sánh ưu nhược điểm của việc sống ở trung tâm thành phố (city centre) với vùng ngoại ô (suburbs).",
+          "examples": [
+            {
+              "en": "Many families live in the suburbs.",
+              "vi": "Nhiều gia đình sống ở ngoại ô."
+            },
+            {
+              "en": "Families with young children frequently relocate to leafy suburbs in search of larger homes and safer streets.",
+              "vi": "Các gia đình có con nhỏ thường chuyển ra những khu ngoại ô nhiều cây xanh để tìm ngôi nhà rộng hơn và đường phố an toàn hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "live in the suburbs",
+              "vi": "sống ở vùng ngoại ô"
+            },
+            {
+              "phrase": "a leafy suburb",
+              "vi": "khu ngoại ô rợp bóng cây"
+            }
+          ],
+          "synonyms": [
+            "outskirts",
+            "residential fringe"
+          ],
+          "antonyms": [
+            "city centre",
+            "downtown",
+            "inner city"
+          ],
+          "family": [
+            "suburban (adj)",
+            "suburbanisation (n)"
+          ],
+          "pitfall": "Không nhầm 'suburb' (khu dân cư ngoại ô gần thành phố lớn) với 'countryside/village' (vùng nông thôn, làng quê)."
+        },
+        {
+          "word": "landlord",
+          "ipa": "/ˈlændlɔːd/",
+          "pos": "n",
+          "meaning": "chủ nhà (cho thuê)",
+          "example": "Our landlord fixed the window.",
+          "example_vi": "Chủ nhà đã sửa cửa sổ.",
+          "img": "🧔",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Chỉ chủ sở hữu cho thuê nhà/đất (nữ có thể gọi là 'landlady', hoặc dùng trung tính 'landlord' cho cả hai giới trong văn phong hiện đại).",
+          "ieltsUse": "Listening Section 1 (hội thoại giữa người thuê nhà và chủ nhà) & Writing Task 2 về chính sách bảo vệ người thuê nhà.",
+          "pitfall": "Không nhầm 'landlord' (chủ nhà cho thuê) với 'tenant' (người thuê nhà) — hai từ này là cặp đối nghĩa rất hay gặp trong Listening.",
+          "examples": [
+            {
+              "en": "Our landlord fixed the window.",
+              "vi": "Chủ nhà đã sửa cửa sổ."
+            },
+            {
+              "en": "Tenancy laws in many countries legally oblige landlords to maintain safe electrical and plumbing systems.",
+              "vi": "Luật thuê nhà ở nhiều quốc gia bắt buộc chủ nhà về mặt pháp lý phải duy trì hệ thống điện và ống nước an toàn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "private landlord",
+              "vi": "chủ nhà cho thuê tư nhân"
+            },
+            {
+              "phrase": "landlord and tenant",
+              "vi": "chủ nhà và người thuê nhà"
+            }
+          ],
+          "synonyms": [
+            "property owner",
+            "lessor"
+          ],
+          "antonyms": [
+            "tenant",
+            "renter"
+          ],
+          "family": [
+            "landlady (n)"
+          ]
+        },
+        {
+          "word": "crowded",
+          "ipa": "/ˈkraʊdɪd/",
+          "pos": "adj",
+          "meaning": "đông đúc",
+          "example": "Buses are crowded at rush hour.",
+          "example_vi": "Xe buýt đông vào giờ cao điểm.",
+          "img": "🚇",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Đi với giới từ 'with' (be crowded with shoppers/commuters) hoặc đứng trước danh từ (crowded pavements, crowded trains).",
+          "ieltsUse": "Speaking Part 1–3 & Writing Task 2 về mật độ dân cư đô thị và chất lượng giao thông công cộng giờ cao điểm.",
+          "examples": [
+            {
+              "en": "Buses are crowded at rush hour.",
+              "vi": "Xe buýt đông vào giờ cao điểm."
+            },
+            {
+              "en": "Expanding underground rail networks is essential to relieving pressure on crowded inner-city buses.",
+              "vi": "Mở rộng mạng lưới đường sắt ngầm là điều thiết yếu để giảm tải cho các tuyến xe buýt nội đô chật cứng người."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "be crowded with",
+              "vi": "đông nghịt người/vật gì"
+            },
+            {
+              "phrase": "crowded public transport",
+              "vi": "phương tiện công cộng đông đúc"
+            }
+          ],
+          "synonyms": [
+            "packed",
+            "congested",
+            "bustling"
+          ],
+          "antonyms": [
+            "empty",
+            "spacious",
+            "deserted"
+          ],
+          "family": [
+            "crowd (n, v)",
+            "overcrowded (adj)",
+            "overcrowding (n)"
+          ],
+          "pitfall": "Với đường sá kẹt cứng xe cộ, từ học thuật tự nhiên hơn là 'congested roads', còn 'crowded' hợp nhất khi chỉ nơi đông người."
+        },
+        {
+          "word": "facilities",
+          "ipa": "/fəˈsɪlətiz/",
+          "pos": "n",
+          "meaning": "tiện ích, cơ sở vật chất",
+          "example": "The area has good facilities like schools and hospitals.",
+          "example_vi": "Khu vực có tiện ích tốt như trường và bệnh viện.",
+          "img": "🏫",
+          "posVi": "Danh từ số nhiều",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Hầu như luôn dùng ở dạng số nhiều khi chỉ các công trình, trang thiết bị phục vụ công cộng (sports/medical/educational/leisure facilities; provide/upgrade facilities).",
+          "ieltsUse": "Writing Task 1 (mô tả bản đồ thêm công trình mới) & Task 2 (đầu tư công cho hạ tầng xã hội ở nông thôn vs thành thị).",
+          "pitfall": "Dùng dạng số nhiều 'facilities' khi nói chung về tiện ích/cơ sở vật chất (không viết 'good facility' để chỉ nhiều tiện ích như trường học, bệnh viện).",
+          "examples": [
+            {
+              "en": "The area has good facilities like schools and hospitals.",
+              "vi": "Khu vực có tiện ích tốt như trường và bệnh viện."
+            },
+            {
+              "en": "Disparities in healthcare and educational facilities continue to drive rural families toward metropolitan centres.",
+              "vi": "Sự chênh lệch về cơ sở y tế và giáo dục tiếp tục thúc đẩy các gia đình nông thôn chuyển về các trung tâm đô thị lớn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "recreational facilities",
+              "vi": "tiện ích giải trí"
+            },
+            {
+              "phrase": "public facilities",
+              "vi": "cơ sở vật chất công cộng"
+            }
+          ],
+          "synonyms": [
+            "amenities",
+            "services",
+            "installations"
+          ],
+          "family": [
+            "facilitate (v)"
+          ]
+        },
+        {
+          "word": "skyscraper",
+          "ipa": "/ˈskaɪskreɪpə/",
+          "pos": "n",
+          "meaning": "nhà chọc trời",
+          "example": "New skyscrapers are built every year.",
+          "example_vi": "Mỗi năm lại có nhà chọc trời mới.",
+          "img": "🏙️",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Chỉ tòa nhà siêu cao tầng mang tính biểu tượng trong khu tài chính/thương mại đô thị (glass-fronted skyscrapers, towering skyscrapers).",
+          "ieltsUse": "Speaking Part 2 (miêu tả tòa nhà hiện đại) & Writing Task 2 về tranh luận xây nhà cao tầng vs giữ gìn kiến trúc lịch sử.",
+          "examples": [
+            {
+              "en": "New skyscrapers are built every year.",
+              "vi": "Mỗi năm lại có nhà chọc trời mới."
+            },
+            {
+              "en": "While sleek skyscrapers maximise scarce urban land, critics argue they can rob historic districts of their unique character.",
+              "vi": "Dù những tòa nhà chọc trời hiện đại tối ưu hóa quỹ đất đô thị khan hiếm, giới phê bình cho rằng chúng có thể làm mất đi bản sắc riêng của các khu phố cổ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "towering skyscrapers",
+              "vi": "những tòa nhà chọc trời sừng sững"
+            },
+            {
+              "phrase": "a skyline of skyscrapers",
+              "vi": "đường chân trời đầy nhà chọc trời"
+            }
+          ],
+          "synonyms": [
+            "high-rise tower",
+            "tower block"
+          ],
+          "antonyms": [
+            "low-rise building",
+            "cottage"
+          ],
+          "family": [
+            "skyline (n)"
+          ],
+          "pitfall": "Chú ý chính tả: 'skyscraper' chỉ có MỘT chữ 'p' (gốc từ 'scrape' — cào/chạm trời), tránh viết nhầm thành 'skyscrapper'."
+        },
+        {
+          "word": "pedestrian",
+          "ipa": "/pəˈdestriən/",
+          "pos": "n",
+          "meaning": "người đi bộ",
+          "example": "This street is only for pedestrians.",
+          "example_vi": "Phố này chỉ dành cho người đi bộ.",
+          "img": "🚶",
+          "posVi": "Danh từ đếm được · Tính từ",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Danh từ chỉ người đi bộ (protect pedestrians). Tính từ đứng trước danh từ chỉ hạ tầng dành cho người đi bộ (pedestrian crossing, pedestrian zone, pedestrian-friendly).",
+          "ieltsUse": "Writing Task 1 (bản đồ quy hoạch phố đi bộ) & Task 2 về an toàn giao thông và khuyến khích đi bộ trong thành phố.",
+          "examples": [
+            {
+              "en": "This street is only for pedestrians.",
+              "vi": "Phố này chỉ dành cho người đi bộ."
+            },
+            {
+              "en": "Widening pavements and adding shaded walkways encourage city dwellers to become regular pedestrians.",
+              "vi": "Mở rộng vỉa hè và bổ sung lối đi có bóng mát khuyến khích cư dân thành phố đi bộ thường xuyên hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a pedestrian zone",
+              "vi": "khu vực dành riêng cho người đi bộ"
+            },
+            {
+              "phrase": "pedestrian-friendly streets",
+              "vi": "những tuyến phố thân thiện với người đi bộ"
+            }
+          ],
+          "synonyms": [
+            "walker",
+            "foot passenger"
+          ],
+          "antonyms": [
+            "motorist",
+            "driver"
+          ],
+          "family": [
+            "pedestrianise (v)",
+            "pedestrianisation (n)"
+          ],
+          "pitfall": "Nhấn trọng âm ở âm tiết thứ hai /pəˈdestriən/, và lưu ý 'pedestrian' chỉ người đi bộ (người đi xe đạp là 'cyclist')."
+        },
+        {
+          "word": "cost of living",
+          "ipa": "/ˌkɒst əv ˈlɪvɪŋ/",
+          "pos": "n",
+          "meaning": "chi phí sinh hoạt",
+          "example": "The cost of living in Ho Chi Minh City is rising.",
+          "example_vi": "Chi phí sinh hoạt ở TP.HCM đang tăng.",
+          "img": "🧾",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Thường có 'the' phía trước: the high/rising/soaring cost of living. Đi với động từ 'cope with / struggle with / drive up the cost of living'.",
+          "ieltsUse": "Cụm từ vàng cho Writing Task 2 & Speaking Part 3 về đời sống thành thị, tiền lương và lạm phát.",
+          "pitfall": "Không dùng số nhiều 'costs of living' trong cấu trúc chuẩn 'the cost of living is rising'.",
+          "examples": [
+            {
+              "en": "The cost of living in Ho Chi Minh City is rising.",
+              "vi": "Chi phí sinh hoạt ở TP.HCM đang tăng."
+            },
+            {
+              "en": "Even with higher salaries in megacities, the soaring cost of living often leaves young professionals unable to save.",
+              "vi": "Ngay cả khi lương ở các siêu đô thị cao hơn, chi phí sinh hoạt tăng vọt thường khiến người đi làm trẻ không thể tiết kiệm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "the soaring cost of living",
+              "vi": "chi phí sinh hoạt tăng vọt"
+            },
+            {
+              "phrase": "a cost-of-living crisis",
+              "vi": "khủng hoảng chi phí sinh hoạt"
+            }
+          ],
+          "synonyms": [
+            "living expenses",
+            "day-to-day outlays"
+          ],
+          "family": [
+            "living standards (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "rush hour",
+          "meaning": "giờ cao điểm",
+          "example": "Avoid driving at rush hour.",
+          "example_vi": "Tránh lái xe giờ cao điểm.",
+          "img": "⏰",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Chỉ khung giờ cao điểm sáng và chiều khi người dân đi làm, tan tầm. Dùng với 'during rush hour' hoặc 'at rush hour' (không cần mạo từ 'the' nhưng 'during the morning rush hour' cũng đúng).",
+          "ieltsUse": "Speaking Part 1/3 & Writing Task 2 (giải pháp phân bổ giờ làm linh hoạt để giảm kẹt xe giờ cao điểm).",
+          "examples": [
+            {
+              "en": "Avoid driving at rush hour.",
+              "vi": "Tránh lái xe giờ cao điểm."
+            },
+            {
+              "en": "Allowing employees to adopt flexible working hours could significantly reduce commuter stress during rush hour.",
+              "vi": "Cho phép nhân viên áp dụng giờ làm việc linh hoạt có thể giảm đáng kể căng thẳng đi lại trong giờ cao điểm."
+            }
+          ],
+          "synonyms": [
+            "peak hours",
+            "peak commuting time"
+          ],
+          "antonyms": [
+            "off-peak hours"
+          ],
+          "pitfall": "Giữ nguyên số ít 'during rush hour' (không thêm 's' thành 'during rush hours' khi nói chung về giờ cao điểm)."
+        },
+        {
+          "phrase": "a residential area",
+          "meaning": "khu dân cư",
+          "example": "It's a quiet residential area.",
+          "example_vi": "Đó là khu dân cư yên tĩnh.",
+          "img": "🏘️",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Chỉ khu vực quy hoạch chủ yếu cho nhà ở (khác với commercial area / industrial zone). Thường đi với tính từ 'quiet / leafy / densely populated / upscale residential area'.",
+          "ieltsUse": "Speaking Part 1 (miêu tả nơi sinh sống) & Writing Task 1 dạng Map (mô tả mở rộng khu dân cư).",
+          "examples": [
+            {
+              "en": "It's a quiet residential area.",
+              "vi": "Đó là khu dân cư yên tĩnh."
+            },
+            {
+              "en": "Strict noise regulations prohibit heavy construction work inside residential areas late at night.",
+              "vi": "Các quy định tiếng ồn nghiêm ngặt cấm thi công xây dựng hạng nặng trong khu dân cư vào đêm khuya."
+            }
+          ],
+          "synonyms": [
+            "a housing district",
+            "a neighbourhood"
+          ],
+          "antonyms": [
+            "an industrial zone",
+            "a commercial district"
+          ]
+        },
+        {
+          "phrase": "public spaces",
+          "meaning": "không gian công cộng",
+          "example": "Cities need more public spaces.",
+          "example_vi": "Thành phố cần nhiều không gian công cộng hơn.",
+          "img": "⛲",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Chỉ những không gian mở miễn phí cho mọi công dân (công viên, quảng trường, bờ hồ, thư viện công cộng). Đi với 'create / preserve / revitalise / design inclusive public spaces'.",
+          "ieltsUse": "Writing Task 2 về thiết kế đô thị bền vững và sự gắn kết cộng đồng — cụm từ rất học thuật và rộng nghĩa hơn 'parks'.",
+          "examples": [
+            {
+              "en": "Cities need more public spaces.",
+              "vi": "Thành phố cần nhiều không gian công cộng hơn."
+            },
+            {
+              "en": "Accessible public spaces such as waterfront promenades encourage people of all ages to socialise and stay active.",
+              "vi": "Những không gian công cộng dễ tiếp cận như lối dạo ven sông khuyến khích người dân mọi lứa tuổi giao lưu và vận động."
+            }
+          ],
+          "synonyms": [
+            "communal areas",
+            "civic spaces"
+          ],
+          "antonyms": [
+            "private property"
+          ]
+        },
+        {
+          "phrase": "city life",
+          "meaning": "cuộc sống thành thị",
+          "example": "City life is exciting but stressful.",
+          "example_vi": "Cuộc sống thành thị sôi động nhưng căng thẳng.",
+          "img": "🌃",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Không dùng mạo từ 'the' khi nói khái quát về lối sống thành thị (the fast pace of city life, adapt to city life). Thường đặt đối lập trực tiếp với 'rural life' hoặc 'country life'.",
+          "ieltsUse": "Speaking Part 1/3 & Writing Task 2 (so sánh đời sống thành thị và nông thôn).",
+          "examples": [
+            {
+              "en": "City life is exciting but stressful.",
+              "vi": "Cuộc sống thành thị sôi động nhưng căng thẳng."
+            },
+            {
+              "en": "While city life offers abundant career prospects and entertainment, its relentless pace can take a toll on mental wellbeing.",
+              "vi": "Dù cuộc sống thành thị mang lại cơ hội nghề nghiệp và giải trí dồi dào, nhịp sống không ngừng nghỉ của nó có thể ảnh hưởng xấu đến sức khỏe tinh thần."
+            }
+          ],
+          "synonyms": [
+            "urban living",
+            "metropolitan life"
+          ],
+          "antonyms": [
+            "country life",
+            "rural living"
+          ]
+        },
+        {
+          "phrase": "share a flat",
+          "meaning": "ở ghép",
+          "example": "I share a flat with two friends.",
+          "example_vi": "Tôi ở ghép với hai người bạn.",
+          "img": "👫",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Đi với giới từ 'with' (share a flat with flatmates/classmates). Anh–Mỹ hay nói 'share an apartment' với 'roommates'.",
+          "ieltsUse": "Speaking Part 1 (đời sống sinh viên, chia sẻ tiền thuê nhà) — diễn đạt tự nhiên hơn 'live together in one flat'.",
+          "examples": [
+            {
+              "en": "I share a flat with two friends.",
+              "vi": "Tôi ở ghép với hai người bạn."
+            },
+            {
+              "en": "Sharing a flat with two classmates helped me halve my living expenses and learn how to resolve everyday disagreements.",
+              "vi": "Ở ghép cùng hai bạn học giúp tôi giảm một nửa chi phí sinh hoạt và học cách giải quyết những bất đồng thường ngày."
+            }
+          ],
+          "synonyms": [
+            "flat-share",
+            "split an apartment"
+          ]
+        }
+      ],
+      "listening": [
+        {
+          "title": "Looking for a flat",
+          "text": "Agent: This flat is on the fifth floor and it has two bedrooms. The rent is eight million dong a month, and that includes water but not electricity. Customer: Is there a lift? Agent: Yes, and there is a supermarket and a bus stop just across the road. Customer: It sounds good, but my office is in the suburbs. How long does it take to get there at rush hour? Agent: About forty minutes by bus.",
+          "questions": [
+            {
+              "q": "How many bedrooms does the flat have?",
+              "options": [
+                "One",
+                "Two",
+                "Three",
+                "Five"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What is NOT included in the rent?",
+              "options": [
+                "Water",
+                "The lift",
+                "Electricity",
+                "Furniture"
+              ],
+              "answer": 2
+            },
+            {
+              "q": "How long is the bus journey at rush hour?",
+              "options": [
+                "14 minutes",
+                "20 minutes",
+                "40 minutes",
+                "One hour"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Cities & Housing · B2",
+      "topic": "cities",
+      "level": "B2",
+      "vocab": [
+        {
+          "word": "urbanisation",
+          "ipa": "/ˌɜːbənaɪˈzeɪʃn/",
+          "pos": "n",
+          "meaning": "đô thị hoá",
+          "example": "Rapid urbanisation causes housing shortages.",
+          "example_vi": "Đô thị hoá nhanh gây thiếu nhà ở.",
+          "img": "🏗️",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Anh–Anh viết 'urbanisation', Anh–Mỹ viết 'urbanization'. Chỉ quá trình dân cư dịch chuyển từ nông thôn vào thành thị và mở rộng khu đô thị. Hay đi với 'rapid / unchecked / accelerating urbanisation'.",
+          "ieltsUse": "Từ khóa trung tâm trong IELTS Writing Task 2 chủ đề Cities & Society — rất hợp cho câu mở bài và luận điểm nguyên nhân.",
+          "examples": [
+            {
+              "en": "Rapid urbanisation causes housing shortages.",
+              "vi": "Đô thị hoá nhanh gây thiếu nhà ở."
+            },
+            {
+              "en": "Unplanned urbanisation often outpaces municipal capacity to provide clean water, sewage treatment, and affordable schools.",
+              "vi": "Đô thị hóa thiếu quy hoạch thường vượt quá năng lực của chính quyền thành phố trong việc cung cấp nước sạch, xử lý nước thải và trường học giá hợp lý."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "rapid urbanisation",
+              "vi": "quá trình đô thị hóa nhanh chóng"
+            },
+            {
+              "phrase": "the pace of urbanisation",
+              "vi": "tốc độ đô thị hóa"
+            }
+          ],
+          "synonyms": [
+            "urban growth",
+            "metropolitan expansion"
+          ],
+          "antonyms": [
+            "counter-urbanisation",
+            "ruralisation"
+          ],
+          "family": [
+            "urban (adj)",
+            "urbanise (v)",
+            "urbanite (n)"
+          ],
+          "pitfall": "Không nhầm 'urbanisation' (đô thị hóa, mở rộng thành phố) với 'modernisation' (hiện đại hóa nói chung về công nghệ và thể chế)."
+        },
+        {
+          "word": "affordable housing",
+          "ipa": "/əˌfɔːdəbl ˈhaʊzɪŋ/",
+          "pos": "n",
+          "meaning": "nhà ở giá rẻ",
+          "example": "Young people need affordable housing.",
+          "example_vi": "Người trẻ cần nhà ở giá phải chăng.",
+          "img": "🏠",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Danh từ không đếm được chỉ nhà ở có mức giá phù hợp với khả năng chi trả của người thu nhập thấp và trung bình. Hay đi với 'a shortage of / invest in / build affordable housing'.",
+          "ieltsUse": "Writing Task 2 về khủng hoảng nhà ở đô thị và vai trò can thiệp của chính phủ — chính xác hơn nhiều so với 'cheap houses'.",
+          "pitfall": "'Cheap housing' nghe dễ gây cảm giác chất lượng kém; trong IELTS học thuật hãy luôn dùng 'affordable housing' (giá hợp túi tiền).",
+          "examples": [
+            {
+              "en": "Young people need affordable housing.",
+              "vi": "Người trẻ cần nhà ở giá phải chăng."
+            },
+            {
+              "en": "Governments can partner with private developers to ensure every new residential project allocates a quota for affordable housing.",
+              "vi": "Chính phủ có thể hợp tác với các chủ đầu tư tư nhân để đảm bảo mọi dự án nhà ở mới đều dành một tỷ lệ cho nhà ở giá phải chăng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a shortage of affordable housing",
+              "vi": "sự thiếu hụt nhà ở giá phải chăng"
+            },
+            {
+              "phrase": "subsidised affordable housing",
+              "vi": "nhà ở giá hợp lý được trợ giá"
+            }
+          ],
+          "synonyms": [
+            "social housing",
+            "low-cost accommodation"
+          ],
+          "antonyms": [
+            "luxury housing"
+          ],
+          "family": [
+            "afford (v)",
+            "affordability (n)"
+          ]
+        },
+        {
+          "word": "congestion",
+          "ipa": "/kənˈdʒestʃən/",
+          "pos": "n",
+          "meaning": "sự tắc nghẽn",
+          "example": "Traffic congestion wastes millions of hours.",
+          "example_vi": "Tắc nghẽn giao thông lãng phí hàng triệu giờ.",
+          "img": "🚙",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Trong chủ đề đô thị, đi phổ biến nhất là 'traffic congestion' hoặc 'road congestion', kết hợp động từ 'ease / alleviate / relieve / worsen congestion'.",
+          "ieltsUse": "Writing Task 2 về giải pháp giao thông đô thị (phí tắc đường 'congestion charge', làn xe buýt nhanh) — học thuật hơn hẳn 'traffic jams'.",
+          "examples": [
+            {
+              "en": "Traffic congestion wastes millions of hours.",
+              "vi": "Tắc nghẽn giao thông lãng phí hàng triệu giờ."
+            },
+            {
+              "en": "Introducing a congestion charge for private cars entering the city centre has significantly cut peak-hour delays in London.",
+              "vi": "Áp dụng phí chống ùn tắc đối với ô tô cá nhân đi vào trung tâm thành phố đã giảm đáng kể tình trạng kẹt xe giờ cao điểm ở London."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a congestion charge",
+              "vi": "phí chống ùn tắc giao thông"
+            },
+            {
+              "phrase": "ease road congestion",
+              "vi": "giảm bớt ùn tắc đường bộ"
+            }
+          ],
+          "synonyms": [
+            "gridlock",
+            "bottleneck",
+            "overcrowding"
+          ],
+          "family": [
+            "congested (adj)"
+          ]
+        },
+        {
+          "word": "infrastructure",
+          "ipa": "/ˈɪnfrəstrʌktʃə/",
+          "pos": "n",
+          "meaning": "cơ sở hạ tầng",
+          "example": "The city must improve its infrastructure.",
+          "example_vi": "Thành phố phải cải thiện cơ sở hạ tầng.",
+          "img": "🌉",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Trong quy hoạch đô thị, chỉ hệ thống nền tảng như cầu đường, tàu điện, cấp thoát nước, lưới điện và viễn thông. Đi với 'ageing / crumbling / robust / urban infrastructure'.",
+          "ieltsUse": "Writing Task 2 về đầu tư công và nâng cấp đô thị — giúp khái quát hóa nhiều hạng mục kỹ thuật trong một từ học thuật chuẩn xác.",
+          "pitfall": "Luôn giữ dạng không đếm được 'infrastructure' (không thêm 's', động từ theo sau chia số ít: Urban infrastructure requires constant maintenance).",
+          "examples": [
+            {
+              "en": "The city must improve its infrastructure.",
+              "vi": "Thành phố phải cải thiện cơ sở hạ tầng."
+            },
+            {
+              "en": "Without resilient drainage infrastructure, low-lying coastal cities face severe flooding whenever heavy monsoon rains strike.",
+              "vi": "Nếu thiếu hạ tầng thoát nước đủ sức chống chịu, các thành phố ven biển vùng trũng sẽ đối mặt ngập lụt nghiêm trọng mỗi khi mưa gió mùa lớn ập đến."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "ageing urban infrastructure",
+              "vi": "hạ tầng đô thị xuống cấp theo thời gian"
+            },
+            {
+              "phrase": "invest heavily in infrastructure",
+              "vi": "đầu tư mạnh vào cơ sở hạ tầng"
+            }
+          ],
+          "synonyms": [
+            "public works",
+            "municipal utilities"
+          ],
+          "family": [
+            "infrastructural (adj)"
+          ]
+        },
+        {
+          "word": "high-rise",
+          "ipa": "/ˈhaɪ raɪz/",
+          "pos": "adj, n",
+          "meaning": "cao tầng",
+          "example": "High-rise apartments save land.",
+          "example_vi": "Chung cư cao tầng tiết kiệm đất.",
+          "img": "🏢",
+          "posVi": "Tính từ · Danh từ đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Tính từ đứng trước danh từ (high-rise apartments/buildings/developments) luôn có gạch nối; danh từ chỉ cả tòa nhà cao tầng (live in a high-rise). Trái nghĩa là 'low-rise'.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 (tranh luận sống ở chung cư cao tầng vs nhà mặt đất) — từ vựng chuyên đề cực tự nhiên.",
+          "examples": [
+            {
+              "en": "High-rise apartments save land.",
+              "vi": "Chung cư cao tầng tiết kiệm đất."
+            },
+            {
+              "en": "High-rise residential complexes can house thousands of citizens efficiently, yet they often lack private gardens.",
+              "vi": "Các khu chung cư cao tầng có thể cung cấp chỗ ở hiệu quả cho hàng nghìn cư dân, nhưng thường thiếu sân vườn riêng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "high-rise residential blocks",
+              "vi": "các khối chung cư cao tầng"
+            },
+            {
+              "phrase": "high-rise development",
+              "vi": "dự án phát triển nhà cao tầng"
+            }
+          ],
+          "synonyms": [
+            "multi-storey",
+            "tall",
+            "towering"
+          ],
+          "antonyms": [
+            "low-rise",
+            "single-storey"
+          ],
+          "family": [
+            "rise (v, n)"
+          ]
+        },
+        {
+          "word": "vibrant",
+          "ipa": "/ˈvaɪbrənt/",
+          "pos": "adj",
+          "meaning": "sôi động",
+          "example": "Saigon has a vibrant nightlife.",
+          "example_vi": "Sài Gòn có đời sống về đêm sôi động.",
+          "img": "🎆",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Mang sắc thái rất tích cực: tràn đầy năng lượng, màu sắc và sức sống (a vibrant city/culture/arts scene/economy/community).",
+          "ieltsUse": "Speaking Part 1/2 (khen thành phố quê hương) & Writing về lợi ích văn hóa của đô thị lớn — nâng cấp xuất sắc cho 'exciting' hoặc 'lively'.",
+          "examples": [
+            {
+              "en": "Saigon has a vibrant nightlife.",
+              "vi": "Sài Gòn có đời sống về đêm sôi động."
+            },
+            {
+              "en": "With its independent cafés, street-art alleys, and night markets, the district boasts a remarkably vibrant cultural scene.",
+              "vi": "Với các quán cà phê độc lập, những con hẻm tranh tường và chợ đêm, khu phố này sở hữu đời sống văn hóa cực kỳ sôi động."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a vibrant cultural scene",
+              "vi": "đời sống văn hóa sôi động"
+            },
+            {
+              "phrase": "a vibrant community",
+              "vi": "cộng đồng đầy sức sống"
+            }
+          ],
+          "synonyms": [
+            "lively",
+            "dynamic",
+            "energetic"
+          ],
+          "antonyms": [
+            "dull",
+            "stagnant",
+            "lifeless"
+          ],
+          "family": [
+            "vibrancy (n)",
+            "vibrantly (adv)"
+          ]
+        },
+        {
+          "word": "rural",
+          "ipa": "/ˈrʊərəl/",
+          "pos": "adj",
+          "meaning": "(thuộc) nông thôn",
+          "example": "Rural areas lack good hospitals.",
+          "example_vi": "Vùng nông thôn thiếu bệnh viện tốt.",
+          "img": "🌾",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ mọi thứ thuộc về nông thôn, đồng quê (rural areas/communities/migration/depopulation). Cặp đối lập kinh điển trong IELTS với 'urban'.",
+          "ieltsUse": "Writing Task 1/2 & Speaking Part 3 về khoảng cách phát triển nông thôn – thành thị (the urban-rural divide).",
+          "pitfall": "Chú ý phát âm /ˈrʊərəl/ để rõ âm /r/ và /l/, đồng thời phân biệt với danh từ 'countryside' (không viết 'in the rural', phải viết 'in rural areas' hoặc 'in the countryside').",
+          "examples": [
+            {
+              "en": "Rural areas lack good hospitals.",
+              "vi": "Vùng nông thôn thiếu bệnh viện tốt."
+            },
+            {
+              "en": "Improving high-speed internet in rural regions allows skilled workers to work remotely without abandoning their hometowns.",
+              "vi": "Cải thiện mạng internet tốc độ cao ở các vùng nông thôn cho phép lao động có kỹ năng làm việc từ xa mà không phải rời bỏ quê hương."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "the urban-rural divide",
+              "vi": "khoảng cách giữa thành thị và nông thôn"
+            },
+            {
+              "phrase": "rural depopulation",
+              "vi": "tình trạng suy giảm dân số nông thôn"
+            }
+          ],
+          "synonyms": [
+            "countryside",
+            "agrarian",
+            "provincial"
+          ],
+          "antonyms": [
+            "urban",
+            "metropolitan"
+          ],
+          "family": [
+            "rurality (n)"
+          ]
+        },
+        {
+          "word": "slum",
+          "ipa": "/slʌm/",
+          "pos": "n",
+          "meaning": "khu ổ chuột",
+          "example": "Millions of people live in slums.",
+          "example_vi": "Hàng triệu người sống trong khu ổ chuột.",
+          "img": "🏚️",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Chỉ khu nhà ổ chuột chật chội, thiếu vệ sinh và hạ tầng cơ bản ở các thành phố đông dân. Thường đi với 'urban slums', 'slum dwellers', 'slum clearance'.",
+          "ieltsUse": "Writing Task 2 về hệ quả tiêu cực của đô thị hóa quá nhanh ở các nước đang phát triển — từ vựng trực diện và giàu sức nặng.",
+          "examples": [
+            {
+              "en": "Millions of people live in slums.",
+              "vi": "Hàng triệu người sống trong khu ổ chuột."
+            },
+            {
+              "en": "When urban job growth outstrips housing supply, impoverished migrants often end up settling in overcrowded urban slums.",
+              "vi": "Khi tăng trưởng việc làm ở đô thị vượt xa nguồn cung nhà ở, người di cư nghèo thường phải định cư tại các khu ổ chuột đông đúc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "slum dwellers",
+              "vi": "cư dân sống ở khu ổ chuột"
+            },
+            {
+              "phrase": "urban slums",
+              "vi": "khu ổ chuột đô thị"
+            }
+          ],
+          "synonyms": [
+            "shanty town",
+            "informal settlement",
+            "impoverished district"
+          ],
+          "antonyms": [
+            "affluent neighbourhood"
+          ],
+          "family": [
+            "slumlord (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "migrate to cities",
+          "meaning": "di cư ra thành phố",
+          "example": "Young people migrate to cities to find work.",
+          "example_vi": "Người trẻ di cư ra thành phố tìm việc.",
+          "img": "🧳",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Động từ 'migrate' dùng cho cả di cư trong nước (nông thôn lên thành thị: rural-to-urban migration) lẫn quốc tế. Đi với 'in search of work / for better prospects'.",
+          "ieltsUse": "Writing Task 2 về nguyên nhân và hệ quả của đô thị hóa — trang trọng và chuẩn xác hơn nhiều so với 'move to big cities'.",
+          "pitfall": "Phân biệt 'migrate' (di cư nói chung), 'immigrate to' (nhập cư vào nước mới), và 'emigrate from' (di cư rời khỏi quê hương).",
+          "examples": [
+            {
+              "en": "Young people migrate to cities to find work.",
+              "vi": "Người trẻ di cư ra thành phố tìm việc."
+            },
+            {
+              "en": "Every year, hundreds of thousands of rural workers migrate to cities in search of steadier wages and higher education for their children.",
+              "vi": "Mỗi năm, hàng trăm nghìn lao động nông thôn di cư ra thành phố tìm kiếm mức lương ổn định hơn và nền giáo dục tốt hơn cho con cái."
+            }
+          ],
+          "synonyms": [
+            "relocate to urban areas",
+            "flock to megacities"
+          ]
+        },
+        {
+          "phrase": "green spaces",
+          "meaning": "không gian xanh",
+          "example": "Green spaces improve residents' wellbeing.",
+          "example_vi": "Không gian xanh cải thiện sức khoẻ cư dân.",
+          "img": "🌿",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Chỉ mảng xanh tự nhiên trong đô thị (công viên, vườn hoa, hàng cây, bờ sông xanh). Hay đi với 'preserve / expand / integrate green spaces into urban planning'.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về môi trường đô thị và sức khỏe cộng đồng — từ khóa không thể thiếu cho chủ đề Cities.",
+          "examples": [
+            {
+              "en": "Green spaces improve residents' wellbeing.",
+              "vi": "Không gian xanh cải thiện sức khoẻ cư dân."
+            },
+            {
+              "en": "Urban planners increasingly recognise that integrating green spaces into high-density districts lowers stress and absorbs rainwater.",
+              "vi": "Các nhà quy hoạch đô thị ngày càng nhận thấy việc lồng ghép không gian xanh vào các quận mật độ cao giúp giảm căng thẳng và thấm hút nước mưa."
+            }
+          ],
+          "synonyms": [
+            "urban greenery",
+            "parkland",
+            "open green areas"
+          ],
+          "antonyms": [
+            "concrete jungle"
+          ]
+        },
+        {
+          "phrase": "a sense of community",
+          "meaning": "tinh thần cộng đồng",
+          "example": "Villages have a strong sense of community.",
+          "example_vi": "Làng quê có tinh thần cộng đồng mạnh.",
+          "img": "🤝",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Chỉ cảm giác gắn bó, tương trợ lẫn nhau giữa những người sống cùng khu vực. Đi với động từ 'foster / build / strengthen / lose a sense of community'.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 khi so sánh tình làng nghĩa xóm ở quê với sự cô lập ở các thành phố lớn — collocation rất tự nhiên cho Band 7.5.",
+          "examples": [
+            {
+              "en": "Villages have a strong sense of community.",
+              "vi": "Làng quê có tinh thần cộng đồng mạnh."
+            },
+            {
+              "en": "Neighbourhood clean-up days and local street markets help foster a strong sense of community even in sprawling cities.",
+              "vi": "Những ngày dọn vệ sinh khu phố và các phiên chợ địa phương giúp nuôi dưỡng tinh thần cộng đồng gắn kết ngay cả ở những đô thị rộng lớn."
+            }
+          ],
+          "synonyms": [
+            "community spirit",
+            "social cohesion"
+          ],
+          "antonyms": [
+            "social isolation",
+            "alienation"
+          ]
+        },
+        {
+          "phrase": "get on the property ladder",
+          "meaning": "mua được căn nhà đầu tiên",
+          "example": "It is hard for young people to get on the property ladder.",
+          "example_vi": "Người trẻ rất khó mua được căn nhà đầu tiên.",
+          "img": "🪜",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "neutral",
+          "usage": "Thành ngữ chuẩn Anh–Anh diễn tả cột mốc mua được căn nhà đầu tiên (thường nhỏ), làm bước đệm nâng cấp lên nhà lớn hơn sau này. Cũng hay nói 'climb the property ladder'.",
+          "ieltsUse": "Speaking Part 3 & Writing Task 2 về gánh nặng nhà ở của thế hệ trẻ — idiom cực đắt giá và đúng chuyên ngành nhà đất.",
+          "examples": [
+            {
+              "en": "It is hard for young people to get on the property ladder.",
+              "vi": "Người trẻ rất khó mua được căn nhà đầu tiên."
+            },
+            {
+              "en": "Without financial assistance from parents, many first-time buyers in their twenties struggle to get on the property ladder.",
+              "vi": "Nếu không có hỗ trợ tài chính từ cha mẹ, nhiều người mua nhà lần đầu ở độ tuổi hai mươi chật vật mới mua được căn nhà đầu tiên."
+            }
+          ],
+          "synonyms": [
+            "buy one's first home",
+            "enter the housing market"
+          ]
+        },
+        {
+          "phrase": "the hustle and bustle",
+          "meaning": "sự hối hả nhộn nhịp",
+          "example": "I enjoy the hustle and bustle of the city.",
+          "example_vi": "Tôi thích sự nhộn nhịp của thành phố.",
+          "img": "🏃",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B2",
+          "register": "neutral",
+          "usage": "Luôn đi cặp cố định theo đúng thứ tự 'the hustle and bustle of + địa điểm' (không đảo ngược). Vừa có thể mang sắc thái thích thú sự nhộn nhịp, vừa dùng khi muốn trốn chạy sự xô bồ (escape the hustle and bustle).",
+          "ieltsUse": "Speaking Part 1/2 (so sánh thành phố và nông thôn) — thành ngữ cực quen thuộc nhưng dùng đúng ngữ cảnh vẫn rất ghi điểm tự nhiên.",
+          "pitfall": "Tránh lạm dụng trong Writing Task 2 quá trang trọng; nên ưu tiên cho Speaking, còn trong Writing có thể thay bằng 'the fast-paced nature of urban life'.",
+          "examples": [
+            {
+              "en": "I enjoy the hustle and bustle of the city.",
+              "vi": "Tôi thích sự nhộn nhịp của thành phố."
+            },
+            {
+              "en": "Every weekend, many office workers head to nearby riverside villages to escape the hustle and bustle of downtown traffic.",
+              "vi": "Mỗi cuối tuần, nhiều nhân viên văn phòng tìm về các ngôi làng ven sông gần đó để thoát khỏi sự hối hả nhộn nhịp của giao thông trung tâm."
+            }
+          ],
+          "synonyms": [
+            "lively energy",
+            "hectic pace"
+          ],
+          "antonyms": [
+            "peace and quiet",
+            "tranquillity"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Cities & Housing · C1",
+      "topic": "cities",
+      "level": "C1",
+      "vocab": [
+        {
+          "word": "gentrification",
+          "ipa": "/ˌdʒentrɪfɪˈkeɪʃn/",
+          "pos": "n",
+          "meaning": "quá trình cải tạo đẩy dân nghèo đi",
+          "example": "Gentrification forces long-term residents out.",
+          "example_vi": "Cải tạo đô thị đẩy cư dân lâu năm ra đi.",
+          "img": "🏛️",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ quy hoạch đô thị C1 chỉ quá trình khu phố bình dân được cải tạo sang trọng hơn, thu hút người giàu nhưng làm giá thuê tăng vọt khiến cư dân cũ bị đẩy đi.",
+          "ieltsUse": "Writing Task 2 Band 8.0+ khi phân tích mặt trái của việc tái thiết khu phố cũ (urban renewal).",
+          "examples": [
+            {
+              "en": "Gentrification forces long-term residents out.",
+              "vi": "Cải tạo đô thị đẩy cư dân lâu năm ra đi."
+            },
+            {
+              "en": "While gentrification brings trendy cafés and lower crime rates, it frequently displaces working-class families who built the neighbourhood.",
+              "vi": "Dù quá trình chỉnh trang đô thị mang lại quán cà phê thời thượng và tỷ lệ tội phạm thấp hơn, nó thường đẩy đi các gia đình lao động vốn đã gây dựng khu phố."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "urban gentrification",
+              "vi": "quá trình chỉnh trang nâng cấp đô thị"
+            },
+            {
+              "phrase": "displaced by gentrification",
+              "vi": "bị đẩy khỏi nơi ở do quá trình chỉnh trang đô thị"
+            }
+          ],
+          "synonyms": [
+            "neighbourhood upscaling",
+            "socio-economic displacement"
+          ],
+          "family": [
+            "gentrify (v)",
+            "gentrified (adj)"
+          ]
+        },
+        {
+          "word": "urban sprawl",
+          "ipa": "/ˌɜːbən ˈsprɔːl/",
+          "pos": "n",
+          "meaning": "đô thị lan rộng (thiếu quy hoạch)",
+          "example": "Urban sprawl destroys farmland.",
+          "example_vi": "Đô thị lan rộng phá huỷ đất nông nghiệp.",
+          "img": "🗺️",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ sự mở rộng lan tràn, thiếu kiểm soát của các khu dân cư mật độ thấp ra vùng ven, kéo theo phụ thuộc ô tô và phá hủy đất nông nghiệp. Đi với 'curb/contain/halt urban sprawl'.",
+          "ieltsUse": "Writing Task 2 về quy hoạch đô thị bền vững (xây cao tầng nén chặt vs mở rộng dàn trải) — cụm từ C1 rất ghi điểm.",
+          "examples": [
+            {
+              "en": "Urban sprawl destroys farmland.",
+              "vi": "Đô thị lan rộng phá huỷ đất nông nghiệp."
+            },
+            {
+              "en": "Creating protected green belts around major cities is a proven planning policy to contain unchecked urban sprawl.",
+              "vi": "Thiết lập các vành đai xanh được bảo vệ quanh các thành phố lớn là chính sách quy hoạch hiệu quả nhằm kiềm chế tình trạng đô thị lan rộng mất kiểm soát."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "contain urban sprawl",
+              "vi": "kiềm chế sự lan rộng của đô thị"
+            },
+            {
+              "phrase": "unchecked urban sprawl",
+              "vi": "đô thị lan rộng không kiểm soát"
+            }
+          ],
+          "synonyms": [
+            "suburban spread",
+            "uncontrolled urban expansion"
+          ],
+          "antonyms": [
+            "compact city planning"
+          ],
+          "family": [
+            "sprawl (v, n)",
+            "sprawling (adj)"
+          ]
+        },
+        {
+          "word": "densely populated",
+          "ipa": "/ˌdensli ˈpɒpjuleɪtɪd/",
+          "pos": "adj",
+          "meaning": "dân cư đông đúc",
+          "example": "Hanoi is densely populated.",
+          "example_vi": "Hà Nội có dân cư đông đúc.",
+          "img": "👨‍👩‍👧‍👦",
+          "posVi": "Cụm tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Đứng trước danh từ (densely populated cities/districts) hoặc sau 'be' (Hong Kong is densely populated). Trái nghĩa chuẩn học thuật là 'sparsely populated' (dân cư thưa thớt).",
+          "ieltsUse": "Writing Task 1 (mô tả bản đồ/số liệu dân số) & Task 2 về nhà ở, giao thông và dịch bệnh ở đô thị lớn.",
+          "pitfall": "Không nối gạch nối khi trạng từ đuôi '-ly' đứng trước phân từ: viết 'densely populated areas', KHÔNG viết 'densely-populated areas'.",
+          "examples": [
+            {
+              "en": "Hanoi is densely populated.",
+              "vi": "Hà Nội có dân cư đông đúc."
+            },
+            {
+              "en": "Investing in vertical gardens and rooftop parks offers creative ways to bring nature into densely populated metropolises.",
+              "vi": "Đầu tư vào vườn thẳng đứng và công viên trên mái mang lại giải pháp sáng tạo để đưa thiên nhiên vào các siêu đô thị đông đúc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a densely populated metropolis",
+              "vi": "siêu đô thị đông dân cư"
+            },
+            {
+              "phrase": "densely populated districts",
+              "vi": "các quận huyện có mật độ dân số cao"
+            }
+          ],
+          "synonyms": [
+            "heavily populated",
+            "thickly settled"
+          ],
+          "antonyms": [
+            "sparsely populated",
+            "thinly populated"
+          ],
+          "family": [
+            "population density (n)",
+            "populate (v)"
+          ]
+        },
+        {
+          "word": "amenities",
+          "ipa": "/əˈmiːnətiz/",
+          "pos": "n",
+          "meaning": "tiện nghi, tiện ích",
+          "example": "The flat is close to local amenities.",
+          "example_vi": "Căn hộ gần các tiện ích.",
+          "img": "🏪",
+          "posVi": "Danh từ số nhiều",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Thường dùng ở số nhiều để chỉ các tiện ích đời sống quanh khu nhà (cửa hàng, thư viện, công viên, phòng gym, quán ăn). Đi với 'local/basic/essential/recreational amenities'.",
+          "ieltsUse": "Speaking Part 1/2 (mô tả khu dân cư bạn sống) & Writing Task 2 về chất lượng sống đô thị — nâng cấp từ 'facilities' lên Band 7.5+.",
+          "examples": [
+            {
+              "en": "The flat is close to local amenities.",
+              "vi": "Căn hộ gần các tiện ích."
+            },
+            {
+              "en": "Buyers are willing to pay more for homes within walking distance of essential amenities such as clinics, parks, and supermarkets.",
+              "vi": "Người mua sẵn sàng trả giá cao hơn cho những ngôi nhà nằm trong khoảng cách đi bộ tới các tiện ích thiết yếu như phòng khám, công viên và siêu thị."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "local amenities",
+              "vi": "các tiện ích quanh khu dân cư"
+            },
+            {
+              "phrase": "within walking distance of amenities",
+              "vi": "trong tầm đi bộ tới các tiện ích"
+            }
+          ],
+          "synonyms": [
+            "conveniences",
+            "facilities",
+            "services"
+          ],
+          "family": [
+            "amenity (n)"
+          ],
+          "pitfall": "Nên dùng dạng số nhiều 'local amenities' khi chỉ hệ thống tiện ích quanh khu dân cư, thay vì viết số ít 'local amenity'."
+        },
+        {
+          "word": "dilapidated",
+          "ipa": "/dɪˈlæpɪdeɪtɪd/",
+          "pos": "adj",
+          "meaning": "đổ nát, xuống cấp",
+          "example": "Many old buildings are dilapidated.",
+          "example_vi": "Nhiều toà nhà cũ đã xuống cấp.",
+          "img": "🧱",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Mô tả tòa nhà, nhà cửa hoặc cơ sở vật chất đã cũ nát, hư hỏng nặng do lâu ngày không được tu sửa (dilapidated warehouses, fall into a dilapidated state).",
+          "ieltsUse": "Speaking Part 2 (khu vực cũ đã được cải tạo) & Writing Task 2 về bảo tồn kiến trúc vs phá dỡ xây mới — từ vựng C1 rất giàu hình ảnh.",
+          "examples": [
+            {
+              "en": "Many old buildings are dilapidated.",
+              "vi": "Nhiều toà nhà cũ đã xuống cấp."
+            },
+            {
+              "en": "Creative architects have transformed dilapidated riverside factories into vibrant art galleries and community hubs.",
+              "vi": "Các kiến trúc sư sáng tạo đã biến những nhà máy ven sông đổ nát thành các phòng trưng bày nghệ thuật và trung tâm cộng đồng sôi động."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "dilapidated buildings",
+              "vi": "các tòa nhà cũ nát xuống cấp"
+            },
+            {
+              "phrase": "in a dilapidated state",
+              "vi": "trong tình trạng hư hại đổ nát"
+            }
+          ],
+          "synonyms": [
+            "run-down",
+            "derelict",
+            "crumbling"
+          ],
+          "antonyms": [
+            "renovated",
+            "well-maintained",
+            "pristine"
+          ],
+          "family": [
+            "dilapidation (n)"
+          ]
+        },
+        {
+          "word": "zoning",
+          "ipa": "/ˈzəʊnɪŋ/",
+          "pos": "n",
+          "meaning": "phân vùng quy hoạch",
+          "example": "Zoning laws separate homes from factories.",
+          "example_vi": "Luật phân vùng tách nhà ở khỏi nhà máy.",
+          "img": "📐",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ quy hoạch đô thị chỉ việc phân chia đất thành các khu chức năng riêng biệt (nhà ở, thương mại, công nghiệp). Đi với 'zoning laws / zoning regulations / mixed-use zoning'.",
+          "ieltsUse": "Writing Task 2 Band 8.0+ khi đề xuất giải pháp quy hoạch thành phố hợp lý nhằm giảm ô nhiễm và thời gian di chuyển.",
+          "examples": [
+            {
+              "en": "Zoning laws separate homes from factories.",
+              "vi": "Luật phân vùng tách nhà ở khỏi nhà máy."
+            },
+            {
+              "en": "Flexible mixed-use zoning enables residents to live closer to offices and shops, cutting daily reliance on private vehicles.",
+              "vi": "Quy hoạch phân vùng đa chức năng linh hoạt cho phép cư dân sống gần văn phòng và cửa hàng hơn, giảm sự phụ thuộc hằng ngày vào xe cá nhân."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "zoning regulations",
+              "vi": "quy định phân vùng quy hoạch"
+            },
+            {
+              "phrase": "mixed-use zoning",
+              "vi": "quy hoạch khu vực đa chức năng"
+            }
+          ],
+          "synonyms": [
+            "land-use planning",
+            "district allocation"
+          ],
+          "family": [
+            "zone (n, v)"
+          ]
+        },
+        {
+          "word": "pedestrianise",
+          "ipa": "/pəˈdestriənaɪz/",
+          "pos": "v",
+          "meaning": "biến thành phố đi bộ",
+          "example": "The council pedestrianised the old quarter.",
+          "example_vi": "Chính quyền biến phố cổ thành phố đi bộ.",
+          "img": "🚸",
+          "posVi": "Ngoại động từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Anh–Anh viết 'pedestrianise', Anh–Mỹ viết 'pedestrianize'. Mang nghĩa cấm xe cơ giới để biến một tuyến phố hay quảng trường thành khu dành riêng cho người đi bộ.",
+          "ieltsUse": "Writing Task 1 (mô tả thay đổi trên bản đồ thành phố) & Task 2 (giải pháp giảm khói bụi nội đô) — động từ cực sắc bén ở Band 8.0.",
+          "examples": [
+            {
+              "en": "The council pedestrianised the old quarter.",
+              "vi": "Chính quyền biến phố cổ thành phố đi bộ."
+            },
+            {
+              "en": "Pedestrianising historic shopping streets not only reduces local air pollution but also boosts footfall for small cafés.",
+              "vi": "Biến các tuyến phố mua sắm lịch sử thành phố đi bộ không chỉ giảm ô nhiễm không khí cục bộ mà còn tăng lượng khách ghé qua cho các quán cà phê nhỏ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "pedestrianise a city centre",
+              "vi": "biến trung tâm thành phố thành khu đi bộ"
+            },
+            {
+              "phrase": "a pedestrianised square",
+              "vi": "quảng trường dành cho người đi bộ"
+            }
+          ],
+          "synonyms": [
+            "make car-free",
+            "convert into a walking zone"
+          ],
+          "family": [
+            "pedestrianisation (n)",
+            "pedestrian (n, adj)"
+          ]
+        },
+        {
+          "word": "commuter belt",
+          "ipa": "/kəˈmjuːtə belt/",
+          "pos": "n",
+          "meaning": "vùng ven đô (dân đi làm trong phố)",
+          "example": "House prices are rising in the commuter belt.",
+          "example_vi": "Giá nhà vùng ven đô đang tăng.",
+          "img": "🚆",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Chỉ vành đai các thị trấn, khu dân cư ven đô bao quanh một thành phố lớn, nơi người dân sống nhưng hằng ngày đi tàu/xe vào trung tâm làm việc.",
+          "ieltsUse": "Writing Task 2 & Reading về mô hình đi lại đô thị, đường sắt ngoại ô và phân bố dân cư — thuật ngữ địa lý đô thị chuẩn C1.",
+          "examples": [
+            {
+              "en": "House prices are rising in the commuter belt.",
+              "vi": "Giá nhà vùng ven đô đang tăng."
+            },
+            {
+              "en": "High-speed suburban rail links have expanded the commuter belt, enabling office workers to afford larger homes outside the capital.",
+              "vi": "Các tuyến đường sắt ngoại ô tốc độ cao đã mở rộng vùng ven đô, giúp nhân viên văn phòng đủ khả năng mua nhà rộng hơn bên ngoài thủ đô."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a commuter belt town",
+              "vi": "thị trấn vệ tinh ven đô"
+            },
+            {
+              "phrase": "live in the commuter belt",
+              "vi": "sống ở vành đai ven đô"
+            }
+          ],
+          "synonyms": [
+            "suburban ring",
+            "satellite towns"
+          ],
+          "antonyms": [
+            "inner city"
+          ],
+          "family": [
+            "commute (v, n)",
+            "commuter (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "put pressure on public services",
+          "meaning": "gây áp lực lên dịch vụ công",
+          "example": "Population growth puts pressure on public services.",
+          "example_vi": "Gia tăng dân số gây áp lực lên dịch vụ công.",
+          "img": "🏥",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Có thể nhấn mạnh mức độ bằng tính từ: put immense / enormous / severe pressure on public services (hoặc thay 'put' bằng 'place' / 'exert' ở mức C1).",
+          "ieltsUse": "Writing Task 2 về hậu quả của tăng dân số đô thị hoặc nhập cư nhanh — cấu trúc nguyên nhân–hệ quả cực chuẩn cho Band 7.5–8.5.",
+          "examples": [
+            {
+              "en": "Population growth puts pressure on public services.",
+              "vi": "Gia tăng dân số gây áp lực lên dịch vụ công."
+            },
+            {
+              "en": "Rapid inward migration places immense pressure on public services, leading to overcrowded classrooms and longer hospital waiting times.",
+              "vi": "Làn sóng nhập cư nhanh chóng gây áp lực khổng lồ lên các dịch vụ công, dẫn tới lớp học quá tải và thời gian chờ khám bệnh kéo dài."
+            }
+          ],
+          "synonyms": [
+            "strain municipal services",
+            "overburden public infrastructure"
+          ]
+        },
+        {
+          "phrase": "a soaring property market",
+          "meaning": "thị trường bất động sản tăng vọt",
+          "example": "A soaring property market excludes first-time buyers.",
+          "example_vi": "Thị trường nhà đất tăng vọt loại người mua lần đầu ra ngoài.",
+          "img": "📈",
+          "posVi": "Cụm danh từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Phân từ hiện tại 'soaring' (tăng vọt rất nhanh) diễn tả đà tăng giá nhà đất nóng sốt. Có thể thay 'soaring' bằng 'booming' hoặc 'overheated' tùy sắc thái.",
+          "ieltsUse": "Writing Task 2 về bất bình đẳng giàu nghèo và khủng hoảng nhà ở đô thị — giàu sắc thái kinh tế học ở Band 8.0.",
+          "examples": [
+            {
+              "en": "A soaring property market excludes first-time buyers.",
+              "vi": "Thị trường nhà đất tăng vọt loại người mua lần đầu ra ngoài."
+            },
+            {
+              "en": "Speculative investment has fuelled a soaring property market, pricing essential workers such as nurses and teachers out of major cities.",
+              "vi": "Đầu tư đầu cơ đã thổi bùng thị trường bất động sản tăng vọt, khiến các lao động thiết yếu như y tá và giáo viên không đủ khả năng sống ở các thành phố lớn."
+            }
+          ],
+          "synonyms": [
+            "an overheated housing market",
+            "skyrocketing real estate prices"
+          ],
+          "antonyms": [
+            "a stagnant property market"
+          ]
+        },
+        {
+          "phrase": "alleviate traffic congestion",
+          "meaning": "giảm ùn tắc giao thông",
+          "example": "A metro line could alleviate traffic congestion.",
+          "example_vi": "Tuyến tàu điện có thể giảm ùn tắc.",
+          "img": "🚝",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Động từ C1 'alleviate' (làm dịu bớt, giảm nhẹ một vấn đề nan giải) kết hợp cực chuẩn với 'traffic congestion', 'housing shortages', 'poverty'.",
+          "ieltsUse": "Writing Task 2 (đề xuất giải pháp giao thông đô thị) — nâng cấp trực tiếp từ 'reduce traffic jams' lên Band 8.0+.",
+          "pitfall": "Dùng 'alleviate' cho vấn đề tiêu cực (congestion, pain, poverty), không dùng cho mục tiêu giảm số lượng trung tính như giá cả hay chi phí.",
+          "examples": [
+            {
+              "en": "A metro line could alleviate traffic congestion.",
+              "vi": "Tuyến tàu điện có thể giảm ùn tắc."
+            },
+            {
+              "en": "Expanding dedicated bus lanes and subsidising rail fares are among the most cost-effective ways to alleviate traffic congestion.",
+              "vi": "Mở rộng làn đường riêng cho xe buýt và trợ giá vé tàu điện nằm trong số những cách hiệu quả chi phí nhất để giảm ùn tắc giao thông."
+            }
+          ],
+          "synonyms": [
+            "ease gridlock",
+            "relieve road congestion"
+          ],
+          "antonyms": [
+            "exacerbate traffic congestion"
+          ]
+        },
+        {
+          "phrase": "an urban heat island",
+          "meaning": "đảo nhiệt đô thị",
+          "example": "Concrete creates an urban heat island.",
+          "example_vi": "Bê tông tạo ra đảo nhiệt đô thị.",
+          "img": "🌡️",
+          "posVi": "Cụm danh từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ khí hậu đô thị chỉ hiện tượng khu vực thành phố nóng hơn đáng kể so với vùng nông thôn xung quanh do bê tông, nhựa đường hấp thụ nhiệt và thiếu cây xanh. Hay dùng kèm 'effect' (the urban heat island effect).",
+          "ieltsUse": "Writing Task 2 & Reading học thuật về biến đổi khí hậu và kiến trúc xanh đô thị — thuật ngữ chuyên sâu cực ấn tượng ở Band 8.0+.",
+          "examples": [
+            {
+              "en": "Concrete creates an urban heat island.",
+              "vi": "Bê tông tạo ra đảo nhiệt đô thị."
+            },
+            {
+              "en": "Planting tree-lined boulevards and installing reflective roofs can noticeably mitigate the urban heat island effect during summer heatwaves.",
+              "vi": "Trồng đại lộ rợp bóng cây và lắp đặt mái nhà phản xạ nhiệt có thể giảm nhẹ đáng kể hiệu ứng đảo nhiệt đô thị trong các đợt nắng nóng mùa hè."
+            }
+          ],
+          "synonyms": [
+            "urban thermal buildup",
+            "city heat dome"
+          ]
+        },
+        {
+          "phrase": "regenerate run-down areas",
+          "meaning": "tái thiết khu xuống cấp",
+          "example": "The plan aims to regenerate run-down areas.",
+          "example_vi": "Kế hoạch nhằm tái thiết các khu xuống cấp.",
+          "img": "🔨",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Động từ 'regenerate' (tái thiết, hồi sinh cả về hạ tầng lẫn kinh tế – xã hội) đi rất chuẩn với 'run-down areas / inner-city districts / deprived neighbourhoods'.",
+          "ieltsUse": "Writing Task 2 về quy hoạch đô thị và đầu tư công (chính phủ nên đầu tư tái thiết khu cũ hay xây đô thị mới?) — collocation chuẩn Band 8.0.",
+          "examples": [
+            {
+              "en": "The plan aims to regenerate run-down areas.",
+              "vi": "Kế hoạch nhằm tái thiết các khu xuống cấp."
+            },
+            {
+              "en": "Targeted public grants can regenerate run-down areas by attracting small businesses while preserving affordable housing for long-standing locals.",
+              "vi": "Các khoản tài trợ công có mục tiêu có thể tái thiết những khu vực xuống cấp bằng cách thu hút doanh nghiệp nhỏ đồng thời vẫn giữ được nhà ở giá hợp lý cho cư dân lâu năm."
+            }
+          ],
+          "synonyms": [
+            "revitalise deprived districts",
+            "rejuvenate neglected neighbourhoods"
+          ]
+        }
+      ]
+    }
+  ]
+}

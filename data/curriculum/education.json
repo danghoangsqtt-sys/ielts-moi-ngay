@@ -1,1 +1,2056 @@
-{"topic":"education","vi":"Giáo dục và học tập","en":"Education","emoji":"🎓","lessons":[{"lesson":"Education · A2","topic":"education","level":"A2","vocab":[{"word":"subject","ipa":"/ˈsʌbdʒɪkt/","pos":"n","meaning":"môn học","example":"My favourite subject is maths.","example_vi":"Môn tôi thích nhất là toán.","img":"📚"},{"word":"homework","ipa":"/ˈhəʊmwɜːk/","pos":"n","meaning":"bài tập về nhà","example":"We get a lot of homework every day.","example_vi":"Ngày nào chúng tôi cũng có nhiều bài tập về nhà.","img":"📝"},{"word":"exam","ipa":"/ɪɡˈzæm/","pos":"n","meaning":"kỳ thi","example":"I have an English exam tomorrow.","example_vi":"Mai tôi có bài thi tiếng Anh.","img":"🧾"},{"word":"classmate","ipa":"/ˈklɑːsmeɪt/","pos":"n","meaning":"bạn cùng lớp","example":"My classmates are very friendly.","example_vi":"Các bạn cùng lớp tôi rất thân thiện.","img":"🧑‍🤝‍🧑"},{"word":"timetable","ipa":"/ˈtaɪmteɪbl/","pos":"n","meaning":"thời khoá biểu","example":"Our timetable starts at 7 a.m.","example_vi":"Thời khoá biểu của chúng tôi bắt đầu lúc 7 giờ.","img":"🗓️"},{"word":"uniform","ipa":"/ˈjuːnɪfɔːm/","pos":"n","meaning":"đồng phục","example":"Students wear a uniform on Mondays.","example_vi":"Học sinh mặc đồng phục vào thứ Hai.","img":"👔"},{"word":"library","ipa":"/ˈlaɪbrəri/","pos":"n","meaning":"thư viện","example":"I borrow books from the school library.","example_vi":"Tôi mượn sách ở thư viện trường.","img":"🏛️"},{"word":"break","ipa":"/breɪk/","pos":"n","meaning":"giờ ra chơi","example":"We play football during the break.","example_vi":"Chúng tôi đá bóng giờ ra chơi.","img":"⚽"}],"collocations":[{"phrase":"do homework","meaning":"làm bài tập về nhà","example":"I do my homework after dinner.","example_vi":"Tôi làm bài tập sau bữa tối.","img":"✏️"},{"phrase":"pass an exam","meaning":"thi đỗ","example":"She passed her exam with a high score.","example_vi":"Cô ấy thi đỗ với điểm cao.","img":"✅"},{"phrase":"fail a test","meaning":"trượt bài kiểm tra","example":"He failed the test because he didn't study.","example_vi":"Cậu ấy trượt vì không học bài.","img":"❌"},{"phrase":"take notes","meaning":"ghi chép","example":"Take notes during the lesson.","example_vi":"Hãy ghi chép trong giờ học.","img":"🗒️"},{"phrase":"go to university","meaning":"học đại học","example":"My brother wants to go to university in Hanoi.","example_vi":"Anh tôi muốn học đại học ở Hà Nội.","img":"🏫"}]},{"lesson":"Education · B1","topic":"education","level":"B1","vocab":[{"word":"curriculum","ipa":"/kəˈrɪkjələm/","pos":"n","meaning":"chương trình học","example":"The school curriculum includes art and music.","example_vi":"Chương trình học có cả mỹ thuật và âm nhạc.","img":"📋"},{"word":"tuition fee","ipa":"/tjuˈɪʃn fiː/","pos":"n","meaning":"học phí","example":"Tuition fees are rising every year.","example_vi":"Học phí tăng mỗi năm.","img":"💵"},{"word":"scholarship","ipa":"/ˈskɒləʃɪp/","pos":"n","meaning":"học bổng","example":"She won a scholarship to study abroad.","example_vi":"Cô ấy giành học bổng du học.","img":"🏅"},{"word":"graduate","ipa":"/ˈɡrædʒueɪt/","pos":"v, n","meaning":"tốt nghiệp; người đã tốt nghiệp","example":"He graduated from university in 2024.","example_vi":"Anh ấy tốt nghiệp đại học năm 2024.","img":"🎓"},{"word":"assignment","ipa":"/əˈsaɪnmənt/","pos":"n","meaning":"bài tập lớn","example":"The assignment is due on Friday.","example_vi":"Hạn nộp bài tập lớn là thứ Sáu.","img":"📂"},{"word":"strict","ipa":"/strɪkt/","pos":"adj","meaning":"nghiêm khắc","example":"Our maths teacher is strict but fair.","example_vi":"Thầy toán nghiêm nhưng công bằng.","img":"🧑‍🏫"},{"word":"revise","ipa":"/rɪˈvaɪz/","pos":"v","meaning":"ôn bài","example":"I revise for two hours every evening.","example_vi":"Tối nào tôi cũng ôn bài hai tiếng.","img":"🔁"},{"word":"distance learning","ipa":"/ˌdɪstəns ˈlɜːnɪŋ/","pos":"n","meaning":"học từ xa","example":"Distance learning became popular during the pandemic.","example_vi":"Học từ xa trở nên phổ biến trong đại dịch.","img":"💻"}],"collocations":[{"phrase":"attend classes","meaning":"đi học, dự lớp","example":"Students must attend classes regularly.","example_vi":"Sinh viên phải đi học đều đặn.","img":"🪑"},{"phrase":"make progress","meaning":"tiến bộ","example":"You have made great progress in English.","example_vi":"Bạn đã tiến bộ nhiều trong tiếng Anh.","img":"📈"},{"phrase":"learn by heart","meaning":"học thuộc lòng","example":"We had to learn the poem by heart.","example_vi":"Chúng tôi phải học thuộc bài thơ.","img":"🧠"},{"phrase":"sit an exam","meaning":"dự thi","example":"Thousands of students sit the exam every June.","example_vi":"Hàng nghìn học sinh dự thi mỗi tháng Sáu.","img":"🪪"},{"phrase":"drop out of school","meaning":"bỏ học","example":"Some teenagers drop out of school to work.","example_vi":"Một số thiếu niên bỏ học để đi làm.","img":"🚶"}],"listening":[{"title":"A study abroad plan","text":"Student: Hi, I'm calling about the scholarship for international students. I'm planning to study business next year. Could you tell me if the scholarship covers tuition fees only, or accommodation as well? Officer: It covers the full tuition fee and half of the accommodation cost. The deadline for applications is the fifteenth of March. You will also need two reference letters from your teachers.","questions":[{"q":"What does the student want to study?","options":["Medicine","Business","Engineering","Art"],"answer":1},{"q":"What does the scholarship pay for?","options":["Only food","Full tuition and half of accommodation","Only accommodation","Travel costs"],"answer":1},{"q":"When is the deadline?","options":["15th of March","5th of March","15th of May","50th day"],"answer":0}]}]},{"lesson":"Education · B2","topic":"education","level":"B2","vocab":[{"word":"rote learning","ipa":"/ˌrəʊt ˈlɜːnɪŋ/","pos":"n","meaning":"học vẹt","example":"Rote learning does not develop creativity.","example_vi":"Học vẹt không phát triển sự sáng tạo.","img":"🦜"},{"word":"vocational training","ipa":"/vəʊˌkeɪʃənl ˈtreɪnɪŋ/","pos":"n","meaning":"đào tạo nghề","example":"Vocational training prepares students for practical jobs.","example_vi":"Đào tạo nghề chuẩn bị cho học sinh những công việc thực tế.","img":"🔧"},{"word":"critical thinking","ipa":"/ˌkrɪtɪkl ˈθɪŋkɪŋ/","pos":"n","meaning":"tư duy phản biện","example":"Universities should teach critical thinking.","example_vi":"Đại học nên dạy tư duy phản biện.","img":"🤔"},{"word":"academic performance","ipa":"/ˌækəˈdemɪk pəˈfɔːməns/","pos":"n","meaning":"kết quả học tập","example":"Lack of sleep affects academic performance.","example_vi":"Thiếu ngủ ảnh hưởng tới kết quả học tập.","img":"📊"},{"word":"extracurricular","ipa":"/ˌekstrəkəˈrɪkjələ/","pos":"adj","meaning":"ngoại khoá","example":"Extracurricular activities build teamwork.","example_vi":"Hoạt động ngoại khoá rèn tinh thần đồng đội.","img":"🎭"},{"word":"literacy","ipa":"/ˈlɪtərəsi/","pos":"n","meaning":"khả năng đọc viết","example":"Adult literacy has improved in rural areas.","example_vi":"Tỉ lệ biết chữ ở người lớn vùng nông thôn đã cải thiện.","img":"🔤"},{"word":"compulsory","ipa":"/kəmˈpʌlsəri/","pos":"adj","meaning":"bắt buộc","example":"Primary education is compulsory in Vietnam.","example_vi":"Giáo dục tiểu học là bắt buộc ở Việt Nam.","img":"📌"},{"word":"self-study","ipa":"/ˌself ˈstʌdi/","pos":"n","meaning":"tự học","example":"Self-study requires strong discipline.","example_vi":"Tự học đòi hỏi kỷ luật cao.","img":"🧑‍💻"}],"collocations":[{"phrase":"acquire knowledge","meaning":"tiếp thu kiến thức","example":"Children acquire knowledge faster through play.","example_vi":"Trẻ tiếp thu kiến thức nhanh hơn qua trò chơi.","img":"🧩"},{"phrase":"a well-rounded education","meaning":"nền giáo dục toàn diện","example":"A well-rounded education includes sport and art.","example_vi":"Giáo dục toàn diện gồm cả thể thao và nghệ thuật.","img":"🌐"},{"phrase":"bridge the gap between theory and practice","meaning":"thu hẹp khoảng cách giữa lý thuyết và thực hành","example":"Internships bridge the gap between theory and practice.","example_vi":"Thực tập thu hẹp khoảng cách giữa lý thuyết và thực hành.","img":"🌉"},{"phrase":"meet the requirements","meaning":"đáp ứng yêu cầu","example":"Applicants must meet the language requirements.","example_vi":"Ứng viên phải đáp ứng yêu cầu ngoại ngữ.","img":"☑️"},{"phrase":"gain a qualification","meaning":"lấy được bằng cấp","example":"She gained a qualification in nursing.","example_vi":"Cô ấy lấy được bằng điều dưỡng.","img":"📜"}]},{"lesson":"Education · C1","topic":"education","level":"C1","vocab":[{"word":"pedagogy","ipa":"/ˈpedəɡɒdʒi/","pos":"n","meaning":"phương pháp sư phạm","example":"Modern pedagogy focuses on the learner.","example_vi":"Phương pháp sư phạm hiện đại lấy người học làm trung tâm.","img":"🧑‍🏫"},{"word":"meritocracy","ipa":"/ˌmerɪˈtɒkrəsi/","pos":"n","meaning":"chế độ trọng nhân tài","example":"Exams are meant to support a meritocracy.","example_vi":"Thi cử nhằm hỗ trợ chế độ trọng nhân tài.","img":"🏆"},{"word":"standardised testing","ipa":"/ˌstændədaɪzd ˈtestɪŋ/","pos":"n","meaning":"thi chuẩn hoá","example":"Critics say standardised testing narrows the curriculum.","example_vi":"Nhiều người cho rằng thi chuẩn hoá làm hẹp chương trình học.","img":"🧮"},{"word":"lifelong learning","ipa":"/ˌlaɪflɒŋ ˈlɜːnɪŋ/","pos":"n","meaning":"học tập suốt đời","example":"Lifelong learning is essential in a changing economy.","example_vi":"Học tập suốt đời là thiết yếu trong nền kinh tế biến động.","img":"♾️"},{"word":"inequality of access","ipa":"/ˌɪnɪˈkwɒləti əv ˈækses/","pos":"n","meaning":"bất bình đẳng trong tiếp cận","example":"Inequality of access to education remains a problem.","example_vi":"Bất bình đẳng trong tiếp cận giáo dục vẫn là vấn đề.","img":"🚧"},{"word":"cognitive","ipa":"/ˈkɒɡnətɪv/","pos":"adj","meaning":"(thuộc) nhận thức","example":"Reading aloud supports cognitive development.","example_vi":"Đọc to hỗ trợ phát triển nhận thức.","img":"🧠"},{"word":"brain drain","ipa":"/ˈbreɪn dreɪn/","pos":"n","meaning":"chảy máu chất xám","example":"Brain drain is a concern for developing countries.","example_vi":"Chảy máu chất xám là mối lo của các nước đang phát triển.","img":"✈️"},{"word":"holistic","ipa":"/həʊˈlɪstɪk/","pos":"adj","meaning":"toàn diện, tổng thể","example":"A holistic approach considers students' wellbeing.","example_vi":"Cách tiếp cận toàn diện chú ý tới sức khoẻ tinh thần học sinh.","img":"🌀"}],"collocations":[{"phrase":"foster independent thinking","meaning":"khuyến khích tư duy độc lập","example":"Teachers should foster independent thinking.","example_vi":"Giáo viên nên khuyến khích tư duy độc lập.","img":"💡"},{"phrase":"place too much emphasis on","meaning":"quá chú trọng vào","example":"Schools place too much emphasis on exam results.","example_vi":"Trường học quá chú trọng điểm thi.","img":"🔦"},{"phrase":"equip students with skills","meaning":"trang bị kỹ năng cho học sinh","example":"Education should equip students with life skills.","example_vi":"Giáo dục nên trang bị kỹ năng sống cho học sinh.","img":"🧰"},{"phrase":"widen the achievement gap","meaning":"nới rộng khoảng cách thành tích","example":"Private tutoring may widen the achievement gap.","example_vi":"Học thêm có thể nới rộng khoảng cách thành tích.","img":"↔️"},{"phrase":"a heavy academic workload","meaning":"khối lượng học tập nặng","example":"A heavy academic workload causes stress.","example_vi":"Khối lượng học nặng gây căng thẳng.","img":"🏋️"}]}]}
+{
+  "topic": "education",
+  "vi": "Giáo dục và học tập",
+  "en": "Education",
+  "emoji": "🎓",
+  "lessons": [
+    {
+      "lesson": "Education · A2",
+      "topic": "education",
+      "level": "A2",
+      "vocab": [
+        {
+          "word": "subject",
+          "ipa": "/ˈsʌbdʒɪkt/",
+          "pos": "n",
+          "meaning": "môn học",
+          "example": "My favourite subject is maths.",
+          "example_vi": "Môn tôi thích nhất là toán.",
+          "img": "📚",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ môn học ở trường phổ thông hoặc đại học; hay đi với tính từ 'compulsory/core/optional/elective subject' và động từ 'study/take/drop a subject'.",
+          "ieltsUse": "Speaking Part 1 (Studies, School) & Writing Task 2 về việc nên dạy môn nào trong chương trình phổ thông (ví dụ: nghệ thuật hay khoa học).",
+          "pitfall": "Tránh dùng 'learn a subject' — tiếng Anh tự nhiên là 'study/take a subject' (còn 'learn' đi với kỹ năng: learn to swim, learn English).",
+          "examples": [
+            {
+              "en": "My favourite subject is maths.",
+              "vi": "Môn tôi thích nhất là toán."
+            },
+            {
+              "en": "Many educators argue that financial literacy should be taught as a core subject in secondary schools.",
+              "vi": "Nhiều nhà giáo dục cho rằng kiến thức tài chính nên được giảng dạy như một môn học cốt lõi ở bậc trung học."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a compulsory subject",
+              "vi": "một môn học bắt buộc"
+            },
+            {
+              "phrase": "core subjects",
+              "vi": "các môn học cốt lõi"
+            }
+          ],
+          "synonyms": [
+            "course",
+            "discipline",
+            "module"
+          ],
+          "family": [
+            "subjective (adj)"
+          ]
+        },
+        {
+          "word": "homework",
+          "ipa": "/ˈhəʊmwɜːk/",
+          "pos": "n",
+          "meaning": "bài tập về nhà",
+          "example": "We get a lot of homework every day.",
+          "example_vi": "Ngày nào chúng tôi cũng có nhiều bài tập về nhà.",
+          "img": "📝",
+          "posVi": "Danh từ không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Luôn là danh từ không đếm được (không dùng 'a homework' hay 'homeworks'). Đi với động từ 'do/assign/set/hand in/complete homework'.",
+          "ieltsUse": "Speaking Part 1 (School) & Writing Task 2 về tranh luận có nên giao nhiều bài tập về nhà cho học sinh tiểu học không.",
+          "pitfall": "Lỗi cực kỳ phổ biến của người Việt: viết 'many homeworks' hoặc 'a homework' — ĐÚNG phải là 'a lot of homework' hoặc 'a piece of homework'.",
+          "examples": [
+            {
+              "en": "We get a lot of homework every day.",
+              "vi": "Ngày nào chúng tôi cũng có nhiều bài tập về nhà."
+            },
+            {
+              "en": "Excessive homework can deprive primary school children of free play and adequate sleep.",
+              "vi": "Lượng bài tập về nhà quá tải có thể tước đi thời gian vui chơi tự do và giấc ngủ đầy đủ của học sinh tiểu học."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "assign homework",
+              "vi": "giao bài tập về nhà"
+            },
+            {
+              "phrase": "hand in homework",
+              "vi": "nộp bài tập về nhà"
+            }
+          ],
+          "synonyms": [
+            "home assignment",
+            "schoolwork"
+          ],
+          "family": [
+            "work (n, v)"
+          ]
+        },
+        {
+          "word": "exam",
+          "ipa": "/ɪɡˈzæm/",
+          "pos": "n",
+          "meaning": "kỳ thi",
+          "example": "I have an English exam tomorrow.",
+          "example_vi": "Mai tôi có bài thi tiếng Anh.",
+          "img": "🧾",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dạng ngắn thông dụng của 'examination'; kết hợp động từ chuẩn: 'take/sit/pass/fail/revise for an exam' (Anh-Anh chuộng 'sit an exam').",
+          "ieltsUse": "Speaking Part 1–3 & Writing Task 2 về áp lực thi cử và đánh giá năng lực học sinh.",
+          "pitfall": "Không nói 'do an exam' hay 'attend an exam' trong văn phong chuẩn — hãy dùng 'take/sit an exam'.",
+          "examples": [
+            {
+              "en": "I have an English exam tomorrow.",
+              "vi": "Mai tôi có bài thi tiếng Anh."
+            },
+            {
+              "en": "High-stakes entrance exams put immense psychological pressure on final-year secondary students.",
+              "vi": "Những kỳ thi tuyển sinh mang tính quyết định tạo áp lực tâm lý khổng lồ lên học sinh cuối cấp trung học."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "entrance exam",
+              "vi": "kỳ thi tuyển sinh"
+            },
+            {
+              "phrase": "revise for an exam",
+              "vi": "ôn thi"
+            }
+          ],
+          "synonyms": [
+            "examination",
+            "test",
+            "assessment"
+          ],
+          "family": [
+            "examine (v)",
+            "examiner (n)",
+            "examinee (n)"
+          ]
+        },
+        {
+          "word": "classmate",
+          "ipa": "/ˈklɑːsmeɪt/",
+          "pos": "n",
+          "meaning": "bạn cùng lớp",
+          "example": "My classmates are very friendly.",
+          "example_vi": "Các bạn cùng lớp tôi rất thân thiện.",
+          "img": "🧑‍🤝‍🧑",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ bạn học chung một lớp; phân biệt với 'schoolmate' (bạn chung trường nhưng có thể khác lớp) và 'peer' (bạn đồng trang lứa nói chung).",
+          "ieltsUse": "Speaking Part 1/2 (School memories, Teamwork) — tự nhiên khi kể về việc học nhóm hoặc người bạn ấn tượng.",
+          "examples": [
+            {
+              "en": "My classmates are very friendly.",
+              "vi": "Các bạn cùng lớp tôi rất thân thiện."
+            },
+            {
+              "en": "Collaborating with classmates on science projects helped me overcome my shyness when speaking in public.",
+              "vi": "Hợp tác cùng các bạn cùng lớp trong các dự án khoa học đã giúp tôi vượt qua sự rụt rè khi nói trước đám đông."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "former classmate",
+              "vi": "bạn học cũ"
+            },
+            {
+              "phrase": "collaborate with classmates",
+              "vi": "hợp tác với bạn cùng lớp"
+            }
+          ],
+          "synonyms": [
+            "fellow student",
+            "peer"
+          ],
+          "family": [
+            "class (n)",
+            "classroom (n)"
+          ]
+        },
+        {
+          "word": "timetable",
+          "ipa": "/ˈtaɪmteɪbl/",
+          "pos": "n",
+          "meaning": "thời khoá biểu",
+          "example": "Our timetable starts at 7 a.m.",
+          "example_vi": "Thời khoá biểu của chúng tôi bắt đầu lúc 7 giờ.",
+          "img": "🗓️",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Từ Anh-Anh phổ biến chỉ thời khóa biểu học tập (hoặc lịch chạy tàu/xe); trong Anh-Mỹ thường dùng 'schedule'. Đi với 'follow/check/plan a timetable'.",
+          "ieltsUse": "Speaking Part 1 (Studies, Daily life) & Listening Part 1/2 (đăng ký khóa học, hỏi lịch học).",
+          "examples": [
+            {
+              "en": "Our timetable starts at 7 a.m.",
+              "vi": "Thời khoá biểu của chúng tôi bắt đầu lúc 7 giờ."
+            },
+            {
+              "en": "A well-balanced school timetable should allocate sufficient time to physical education alongside academic lessons.",
+              "vi": "Một thời khóa biểu hợp lý nên phân bổ đủ thời gian cho giáo dục thể chất bên cạnh các tiết học văn hóa."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a packed timetable",
+              "vi": "thời khóa biểu dày đặc"
+            },
+            {
+              "phrase": "stick to a study timetable",
+              "vi": "tuân thủ lịch học"
+            }
+          ],
+          "synonyms": [
+            "schedule",
+            "class schedule"
+          ],
+          "family": [
+            "time (n)"
+          ]
+        },
+        {
+          "word": "uniform",
+          "ipa": "/ˈjuːnɪfɔːm/",
+          "pos": "n",
+          "meaning": "đồng phục",
+          "example": "Students wear a uniform on Mondays.",
+          "example_vi": "Học sinh mặc đồng phục vào thứ Hai.",
+          "img": "👔",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Có thể dùng đếm được ('wear a school uniform') hoặc không đếm được sau giới từ 'in' ('students in uniform').",
+          "ieltsUse": "Writing Task 2 kinh điển về việc có nên bắt buộc học sinh mặc đồng phục hay không (bình đẳng vs cá tính cá nhân).",
+          "pitfall": "Chú ý phát âm bắt đầu bằng âm phụ âm /j/ (/ˈjuːnɪfɔːm/), nên mạo từ là 'A uniform', KHÔNG phải 'an uniform'!",
+          "examples": [
+            {
+              "en": "Students wear a uniform on Mondays.",
+              "vi": "Học sinh mặc đồng phục vào thứ Hai."
+            },
+            {
+              "en": "Supporters of school uniforms claim that they foster a sense of equality among students from different socioeconomic backgrounds.",
+              "vi": "Những người ủng hộ đồng phục học sinh cho rằng nó nuôi dưỡng cảm giác bình đẳng giữa học sinh đến từ các hoàn cảnh kinh tế khác nhau."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "wear a school uniform",
+              "vi": "mặc đồng phục học sinh"
+            },
+            {
+              "phrase": "uniform policy",
+              "vi": "quy định về đồng phục"
+            }
+          ],
+          "synonyms": [
+            "dress code",
+            "school attire"
+          ],
+          "family": [
+            "uniformity (n)",
+            "uniformly (adv)"
+          ]
+        },
+        {
+          "word": "library",
+          "ipa": "/ˈlaɪbrəri/",
+          "pos": "n",
+          "meaning": "thư viện",
+          "example": "I borrow books from the school library.",
+          "example_vi": "Tôi mượn sách ở thư viện trường.",
+          "img": "🏛️",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dùng với 'at/in the library', 'borrow books from the library', 'a public/university/digital library'.",
+          "ieltsUse": "Speaking Part 1/2 (Places to study) & Writing Task 2 về tương lai của thư viện công cộng trong kỷ nguyên sách điện tử.",
+          "pitfall": "Chú ý phát âm đủ hai âm /r/ trong /ˈlaɪbrəri/ (hoặc /ˈlaɪbri/ theo Anh-Anh), tránh đọc sai thành 'libary' và viết thiếu chữ 'r' đầu tiên.",
+          "examples": [
+            {
+              "en": "I borrow books from the school library.",
+              "vi": "Tôi mượn sách ở thư viện trường."
+            },
+            {
+              "en": "Even in the digital age, public libraries remain vital community hubs providing quiet study spaces and free internet access.",
+              "vi": "Ngay cả trong thời đại số, thư viện công cộng vẫn là không gian cộng đồng thiết yếu mang lại nơi học yên tĩnh và internet miễn phí."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "public library",
+              "vi": "thư viện công cộng"
+            },
+            {
+              "phrase": "library resources",
+              "vi": "nguồn tài liệu thư viện"
+            }
+          ],
+          "synonyms": [
+            "media centre",
+            "archive"
+          ],
+          "family": [
+            "librarian (n)"
+          ]
+        },
+        {
+          "word": "break",
+          "ipa": "/breɪk/",
+          "pos": "n",
+          "meaning": "giờ ra chơi",
+          "example": "We play football during the break.",
+          "example_vi": "Chúng tôi đá bóng giờ ra chơi.",
+          "img": "⚽",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ giờ nghỉ giữa các tiết học hoặc quãng nghỉ ngắn; đi với động từ 'take/have a break', giới từ 'during the break', 'a 15-minute break', 'lunch break'.",
+          "ieltsUse": "Speaking Part 1 (Study/Work habits) & Writing Task 2 về tầm quan trọng của nghỉ ngơi đối với khả năng tập trung.",
+          "examples": [
+            {
+              "en": "We play football during the break.",
+              "vi": "Chúng tôi đá bóng giờ ra chơi."
+            },
+            {
+              "en": "Taking short, regular breaks between study sessions allows the brain to consolidate new information more effectively.",
+              "vi": "Nghỉ ngắn đều đặn giữa các phiên học giúp não bộ củng cố thông tin mới hiệu quả hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "take a short break",
+              "vi": "nghỉ giải lao một lát"
+            },
+            {
+              "phrase": "lunch break",
+              "vi": "giờ nghỉ trưa"
+            }
+          ],
+          "synonyms": [
+            "recess",
+            "interval",
+            "pause"
+          ],
+          "family": [
+            "break time (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "do homework",
+          "meaning": "làm bài tập về nhà",
+          "example": "I do my homework after dinner.",
+          "example_vi": "Tôi làm bài tập sau bữa tối.",
+          "img": "✏️",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Động từ collocation duy nhất chuẩn tự nhiên là 'do' (không dùng 'make homework' hay 'write homework' khi nói chung việc làm bài tập).",
+          "ieltsUse": "Speaking Part 1 (Daily routine, School life) — dùng chính xác ngay từ nền tảng giúp tránh lỗi cơ bản làm tụt Lexical Resource.",
+          "pitfall": "Lỗi rất hay gặp ở trình độ A2–B1: viết 'make homework' thay vì 'do homework'.",
+          "examples": [
+            {
+              "en": "I do my homework after dinner.",
+              "vi": "Tôi làm bài tập sau bữa tối."
+            },
+            {
+              "en": "Setting up a quiet desk free from mobile notifications makes it much easier for teenagers to do their homework efficiently.",
+              "vi": "Bố trí một bàn học yên tĩnh không bị thông báo điện thoại làm phiền giúp học sinh làm bài tập về nhà hiệu quả hơn nhiều."
+            }
+          ],
+          "synonyms": [
+            "complete assignments",
+            "finish schoolwork"
+          ]
+        },
+        {
+          "phrase": "pass an exam",
+          "meaning": "thi đỗ",
+          "example": "She passed her exam with a high score.",
+          "example_vi": "Cô ấy thi đỗ với điểm cao.",
+          "img": "✅",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Nghĩa là thi đạt yêu cầu/đỗ kỳ thi; thường thêm trạng ngữ nhấn mức độ: 'pass an exam with flying colours' (đỗ xuất sắc) hoặc 'barely pass an exam' (vừa đủ qua).",
+          "ieltsUse": "Speaking Part 1/2 (Academic achievements) & Writing Task 2 về mục tiêu thực sự của việc học.",
+          "examples": [
+            {
+              "en": "She passed her exam with a high score.",
+              "vi": "Cô ấy thi đỗ với điểm cao."
+            },
+            {
+              "en": "Preparing solely to pass an exam rarely equips students with lasting curiosity about the subject.",
+              "vi": "Học chỉ cốt để thi đỗ hiếm khi trang bị cho học sinh niềm say mê lâu dài với môn học."
+            }
+          ],
+          "synonyms": [
+            "succeed in an exam",
+            "clear an exam"
+          ],
+          "antonyms": [
+            "fail an exam"
+          ]
+        },
+        {
+          "phrase": "fail a test",
+          "meaning": "trượt bài kiểm tra",
+          "example": "He failed the test because he didn't study.",
+          "example_vi": "Cậu ấy trượt vì không học bài.",
+          "img": "❌",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dùng trực tiếp không giới từ ('fail a test/exam/course'), không viết 'fail in a test' trong tiếng Anh tự nhiên hiện đại.",
+          "ieltsUse": "Speaking Part 2 (Describe a setback or mistake) & Writing Task 2 về cách giúp học sinh vượt qua thất bại học tập.",
+          "pitfall": "Không thêm giới từ 'in' ('failed in the test' là thừa); viết ngắn gọn và chuẩn xác: 'He failed the test'.",
+          "examples": [
+            {
+              "en": "He failed the test because he didn't study.",
+              "vi": "Cậu ấy trượt vì không học bài."
+            },
+            {
+              "en": "Instead of punishing pupils who fail a test, teachers should diagnose which concepts they misunderstood and offer targeted support.",
+              "vi": "Thay vì trừng phạt những học sinh trượt bài kiểm tra, giáo viên nên tìm ra phần kiến thức các em hiểu sai để hỗ trợ đúng trọng tâm."
+            }
+          ],
+          "synonyms": [
+            "flunk a test",
+            "fall short in a test"
+          ],
+          "antonyms": [
+            "pass a test"
+          ]
+        },
+        {
+          "phrase": "take notes",
+          "meaning": "ghi chép",
+          "example": "Take notes during the lesson.",
+          "example_vi": "Hãy ghi chép trong giờ học.",
+          "img": "🗒️",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Kết hợp chuẩn là 'take/make notes (during a lecture / on sth)', luôn dùng 'notes' ở số nhiều khi chỉ việc ghi chép bài học.",
+          "ieltsUse": "Speaking Part 1/3 (Study habits) & Listening Part 3 (phương pháp học tập trên giảng đường).",
+          "pitfall": "Phân biệt 'take notes' (ghi chép nội dung bài giảng) với 'take note of sth' (chú ý đặc biệt đến điều gì đó).",
+          "examples": [
+            {
+              "en": "Take notes during the lesson.",
+              "vi": "Hãy ghi chép trong giờ học."
+            },
+            {
+              "en": "Research indicates that students who take notes by hand often retain conceptual ideas better than those who type verbatim on laptops.",
+              "vi": "Nghiên cứu chỉ ra rằng sinh viên ghi chép bằng tay thường nhớ các ý tưởng khái niệm tốt hơn những bạn gõ từng chữ trên máy tính xách tay."
+            }
+          ],
+          "synonyms": [
+            "make notes",
+            "jot down key points"
+          ]
+        },
+        {
+          "phrase": "go to university",
+          "meaning": "học đại học",
+          "example": "My brother wants to go to university in Hanoi.",
+          "example_vi": "Anh tôi muốn học đại học ở Hà Nội.",
+          "img": "🏫",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Không dùng mạo từ 'the' khi nói đi học đại học với tư cách sinh viên (Anh-Anh: 'go to university'; Anh-Mỹ: 'go to college'). Dùng 'go to the university' chỉ khi đến tòa nhà đó vì việc khác.",
+          "ieltsUse": "Speaking Part 1 (Education) & Writing Task 2 về lựa chọn vào đại học hay đi làm/học nghề sớm.",
+          "pitfall": "Tránh viết 'go to the university' khi ý bạn là theo học bậc đại học — phải bỏ 'the': 'go to university'.",
+          "examples": [
+            {
+              "en": "My brother wants to go to university in Hanoi.",
+              "vi": "Anh tôi muốn học đại học ở Hà Nội."
+            },
+            {
+              "en": "While many school leavers feel pressured to go to university immediately, taking a gap year can clarify their career goals.",
+              "vi": "Dù nhiều học sinh tốt nghiệp phổ thông chịu áp lực phải vào đại học ngay, dành một năm trải nghiệm có thể giúp làm rõ mục tiêu nghề nghiệp."
+            }
+          ],
+          "synonyms": [
+            "attend university",
+            "pursue higher education"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Education · B1",
+      "topic": "education",
+      "level": "B1",
+      "vocab": [
+        {
+          "word": "curriculum",
+          "ipa": "/kəˈrɪkjələm/",
+          "pos": "n",
+          "meaning": "chương trình học",
+          "example": "The school curriculum includes art and music.",
+          "example_vi": "Chương trình học có cả mỹ thuật và âm nhạc.",
+          "img": "📋",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Chỉ toàn bộ chương trình giảng dạy của một trường hoặc hệ thống giáo dục quốc gia ('the national curriculum'); số nhiều là 'curricula' hoặc 'curriculums'. Đi với 'design/revise/broaden/narrow the curriculum'.",
+          "ieltsUse": "Từ khóa học thuật không thể thiếu trong Writing Task 2 chủ đề Education (Band 7.0+).",
+          "pitfall": "Phân biệt 'curriculum' (toàn bộ chương trình học nhiều môn của trường/quốc gia) với 'syllabus' (đề cương chi tiết của một môn học cụ thể).",
+          "examples": [
+            {
+              "en": "The school curriculum includes art and music.",
+              "vi": "Chương trình học có cả mỹ thuật và âm nhạc."
+            },
+            {
+              "en": "Many experts recommend updating the national curriculum to integrate coding and environmental awareness from primary level.",
+              "vi": "Nhiều chuyên gia khuyến nghị cập nhật chương trình giáo dục quốc gia để tích hợp lập trình và nhận thức môi trường từ bậc tiểu học."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "the national curriculum",
+              "vi": "chương trình giáo dục quốc gia"
+            },
+            {
+              "phrase": "broaden the curriculum",
+              "vi": "mở rộng chương trình học"
+            }
+          ],
+          "synonyms": [
+            "syllabus",
+            "programme of study",
+            "course of study"
+          ],
+          "family": [
+            "curricular (adj)",
+            "extracurricular (adj)"
+          ]
+        },
+        {
+          "word": "tuition fee",
+          "ipa": "/tjuˈɪʃn fiː/",
+          "pos": "n",
+          "meaning": "học phí",
+          "example": "Tuition fees are rising every year.",
+          "example_vi": "Học phí tăng mỗi năm.",
+          "img": "💵",
+          "posVi": "Cụm danh từ đếm được (thường số nhiều)",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Thường dùng ở số nhiều 'tuition fees' để chỉ học phí đại học hoặc trường tư; đi với động từ 'pay/charge/waive/abolish/raise tuition fees'.",
+          "ieltsUse": "Writing Task 2 kinh điển: Giáo dục đại học nên miễn phí hay sinh viên tự đóng học phí?",
+          "pitfall": "Không viết 'study fee' hay 'learning fee' (dịch từng chữ từ tiếng Việt) — cụm chuẩn IELTS là 'tuition fees'.",
+          "examples": [
+            {
+              "en": "Tuition fees are rising every year.",
+              "vi": "Học phí tăng mỗi năm."
+            },
+            {
+              "en": "Steep rises in university tuition fees can deter talented students from low-income backgrounds from pursuing higher education.",
+              "vi": "Học phí đại học tăng vọt có thể khiến những sinh viên tài năng có hoàn cảnh khó khăn chùn bước trước bậc học cao hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "abolish tuition fees",
+              "vi": "bãi bỏ học phí"
+            },
+            {
+              "phrase": "afford tuition fees",
+              "vi": "đủ khả năng chi trả học phí"
+            }
+          ],
+          "synonyms": [
+            "tuition",
+            "university fees",
+            "course fees"
+          ],
+          "family": [
+            "tuition (n)",
+            "tutor (n, v)"
+          ]
+        },
+        {
+          "word": "scholarship",
+          "ipa": "/ˈskɒləʃɪp/",
+          "pos": "n",
+          "meaning": "học bổng",
+          "example": "She won a scholarship to study abroad.",
+          "example_vi": "Cô ấy giành học bổng du học.",
+          "img": "🏅",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Đi với các động từ chuẩn: 'win/earn/receive/be awarded/apply for a scholarship (to do sth)'; tính từ hay gặp: 'full/partial/merit-based scholarship'.",
+          "ieltsUse": "Speaking Part 1/2 (Future plans, Achievements) & Writing Task 2 về hỗ trợ tài chính cho sinh viên giỏi.",
+          "pitfall": "Đừng dùng 'get' lặp đi lặp lại trong Writing — thay bằng 'be awarded a scholarship' hoặc 'secure a full scholarship' để nâng Band.",
+          "examples": [
+            {
+              "en": "She won a scholarship to study abroad.",
+              "vi": "Cô ấy giành học bổng du học."
+            },
+            {
+              "en": "Expanding merit-based scholarships ensures that academic potential, rather than family wealth, determines university access.",
+              "vi": "Mở rộng học bổng theo năng lực đảm bảo rằng tiềm năng học thuật, chứ không phải gia cảnh giàu có, quyết định cơ hội vào đại học."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "be awarded a scholarship",
+              "vi": "được trao học bổng"
+            },
+            {
+              "phrase": "a full scholarship",
+              "vi": "học bổng toàn phần"
+            }
+          ],
+          "synonyms": [
+            "grant",
+            "bursary",
+            "fellowship"
+          ],
+          "family": [
+            "scholar (n)",
+            "scholarly (adj)"
+          ]
+        },
+        {
+          "word": "graduate",
+          "ipa": "/ˈɡrædʒueɪt/",
+          "pos": "v, n",
+          "meaning": "tốt nghiệp; người đã tốt nghiệp",
+          "example": "He graduated from university in 2024.",
+          "example_vi": "Anh ấy tốt nghiệp đại học năm 2024.",
+          "img": "🎓",
+          "posVi": "Nội động từ · Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Động từ (phát âm /-eɪt/): 'graduate from + trường + in + chuyên ngành / with a degree in...'. Danh từ (phát âm /-ət/): 'a university/recent graduate'.",
+          "ieltsUse": "Speaking Part 1 (Studies) & Writing Task 2 về tỷ lệ thất nghiệp của sinh viên mới ra trường (graduate unemployment).",
+          "pitfall": "Lỗi cực hay gặp: viết 'graduate university' (thiếu 'from') hoặc 'was graduated' — ĐÚNG là nội động từ chủ động: 'He graduated FROM university'.",
+          "examples": [
+            {
+              "en": "He graduated from university in 2024.",
+              "vi": "Anh ấy tốt nghiệp đại học năm 2024."
+            },
+            {
+              "en": "Many university graduates discover that employers value adaptability and teamwork just as highly as academic grades.",
+              "vi": "Nhiều sinh viên tốt nghiệp đại học nhận ra rằng nhà tuyển dụng đánh giá cao khả năng thích nghi và làm việc nhóm không kém gì điểm số."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "graduate from university",
+              "vi": "tốt nghiệp đại học"
+            },
+            {
+              "phrase": "recent graduates",
+              "vi": "sinh viên mới ra trường"
+            }
+          ],
+          "synonyms": [
+            "complete a degree",
+            "degree holder"
+          ],
+          "antonyms": [
+            "undergraduate",
+            "dropout"
+          ],
+          "family": [
+            "graduation (n)",
+            "undergraduate (n)",
+            "postgraduate (n, adj)"
+          ]
+        },
+        {
+          "word": "assignment",
+          "ipa": "/əˈsaɪnmənt/",
+          "pos": "n",
+          "meaning": "bài tập lớn",
+          "example": "The assignment is due on Friday.",
+          "example_vi": "Hạn nộp bài tập lớn là thứ Sáu.",
+          "img": "📂",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Chỉ bài tập lớn, tiểu luận hoặc đồ án có hạn nộp ở bậc trung học/đại học; đi với 'submit/hand in/complete/mark an assignment', 'be due on + ngày'.",
+          "ieltsUse": "Listening Part 3 (thảo luận giữa sinh viên và giảng viên) & Speaking Part 1/2 về cuộc sống đại học.",
+          "examples": [
+            {
+              "en": "The assignment is due on Friday.",
+              "vi": "Hạn nộp bài tập lớn là thứ Sáu."
+            },
+            {
+              "en": "Continuous assessment through written assignments often reflects a student's true understanding better than a single final exam.",
+              "vi": "Đánh giá liên tục thông qua các bài tập lớn viết thường phản ánh đúng mức độ hiểu bài của sinh viên hơn một kỳ thi cuối kỳ duy nhất."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "submit an assignment",
+              "vi": "nộp bài tập lớn"
+            },
+            {
+              "phrase": "written assignment",
+              "vi": "bài tập viết / tiểu luận"
+            }
+          ],
+          "synonyms": [
+            "coursework",
+            "project",
+            "task"
+          ],
+          "family": [
+            "assign (v)"
+          ]
+        },
+        {
+          "word": "strict",
+          "ipa": "/strɪkt/",
+          "pos": "adj",
+          "meaning": "nghiêm khắc",
+          "example": "Our maths teacher is strict but fair.",
+          "example_vi": "Thầy toán nghiêm nhưng công bằng.",
+          "img": "🧑‍🏫",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Mô tả người hoặc quy định nghiêm khắc, chặt chẽ: 'be strict with sb' (nghiêm với ai), 'be strict about sth' (chặt chẽ về điều gì), 'strict rules/regulations/discipline'.",
+          "ieltsUse": "Speaking Part 2 (Describe a teacher) & Writing Task 2 về kỷ luật học đường và luật pháp.",
+          "pitfall": "Phân biệt giới từ: 'strict WITH students' (với người) nhưng 'strict ABOUT deadlines/attendance' (về quy định/việc gì).",
+          "examples": [
+            {
+              "en": "Our maths teacher is strict but fair.",
+              "vi": "Thầy toán nghiêm nhưng công bằng."
+            },
+            {
+              "en": "While strict classroom rules maintain order, excessive rigidity can discourage students from asking creative questions.",
+              "vi": "Dù nội quy lớp học nghiêm khắc giúp giữ trật tự, sự cứng nhắc quá mức có thể khiến học sinh ngại đặt câu hỏi sáng tạo."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "strict regulations",
+              "vi": "các quy định nghiêm ngặt"
+            },
+            {
+              "phrase": "be strict with",
+              "vi": "nghiêm khắc với ai"
+            }
+          ],
+          "synonyms": [
+            "rigorous",
+            "stringent",
+            "firm"
+          ],
+          "antonyms": [
+            "lenient",
+            "lax",
+            "permissive"
+          ],
+          "family": [
+            "strictly (adv)",
+            "strictness (n)"
+          ]
+        },
+        {
+          "word": "revise",
+          "ipa": "/rɪˈvaɪz/",
+          "pos": "v",
+          "meaning": "ôn bài",
+          "example": "I revise for two hours every evening.",
+          "example_vi": "Tối nào tôi cũng ôn bài hai tiếng.",
+          "img": "🔁",
+          "posVi": "Nội động từ · Ngoại động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Trong Anh-Anh (chuẩn IELTS): 'revise (for an exam)' là ôn bài thi; còn 'revise an essay/plan' mang nghĩa xem lại và chỉnh sửa cho tốt hơn (Anh-Mỹ dùng 'review/study for').",
+          "ieltsUse": "Speaking Part 1/2 (Exam preparation) & Listening Part 3 (kế hoạch ôn tập của sinh viên).",
+          "examples": [
+            {
+              "en": "I revise for two hours every evening.",
+              "vi": "Tối nào tôi cũng ôn bài hai tiếng."
+            },
+            {
+              "en": "Students who revise systematically throughout the semester experience far less anxiety than those who cram the night before.",
+              "vi": "Những học sinh ôn bài có hệ thống suốt học kỳ chịu ít lo âu hơn hẳn những bạn nhồi nhét ngay đêm trước kỳ thi."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "revise for an exam",
+              "vi": "ôn tập cho kỳ thi"
+            },
+            {
+              "phrase": "revise lecture notes",
+              "vi": "xem lại bài ghi trên lớp"
+            }
+          ],
+          "synonyms": [
+            "review",
+            "go over",
+            "brush up on"
+          ],
+          "family": [
+            "revision (n)",
+            "revised (adj)"
+          ]
+        },
+        {
+          "word": "distance learning",
+          "ipa": "/ˌdɪstəns ˈlɜːnɪŋ/",
+          "pos": "n",
+          "meaning": "học từ xa",
+          "example": "Distance learning became popular during the pandemic.",
+          "example_vi": "Học từ xa trở nên phổ biến trong đại dịch.",
+          "img": "💻",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Danh từ không đếm được; dùng để chỉ hình thức học từ xa qua nền tảng trực tuyến không cần đến lớp trực tiếp (thường đi với 'courses/programmes/platforms').",
+          "ieltsUse": "Writing Task 2 cực phổ biến: So sánh ưu nhược điểm giữa học trực tuyến/học từ xa và học trực tiếp trên lớp.",
+          "examples": [
+            {
+              "en": "Distance learning became popular during the pandemic.",
+              "vi": "Học từ xa trở nên phổ biến trong đại dịch."
+            },
+            {
+              "en": "Distance learning widens access to prestigious universities for working adults and residents of remote regions.",
+              "vi": "Học từ xa mở rộng cơ hội tiếp cận các trường đại học danh tiếng cho người đi làm và cư dân vùng sâu vùng xa."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "distance learning course",
+              "vi": "khóa học từ xa"
+            },
+            {
+              "phrase": "distance learning platform",
+              "vi": "nền tảng học từ xa"
+            }
+          ],
+          "synonyms": [
+            "online education",
+            "remote learning",
+            "e-learning"
+          ],
+          "antonyms": [
+            "face-to-face learning",
+            "in-person tuition"
+          ],
+          "family": [
+            "distant (adj)",
+            "learner (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "attend classes",
+          "meaning": "đi học, dự lớp",
+          "example": "Students must attend classes regularly.",
+          "example_vi": "Sinh viên phải đi học đều đặn.",
+          "img": "🪑",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Động từ 'attend' là ngoại động từ trực tiếp, KHÔNG đi kèm giới từ 'to' hay 'at' ('attend classes/lectures/seminars regularly').",
+          "ieltsUse": "Writing Task 2 về quy định điểm danh bắt buộc ở đại học (compulsory attendance) và học trực tuyến.",
+          "pitfall": "Lỗi kinh điển: viết 'attend to classes' hoặc 'attend in classes' — ĐÚNG là 'attend classes' trực tiếp không giới từ.",
+          "examples": [
+            {
+              "en": "Students must attend classes regularly.",
+              "vi": "Sinh viên phải đi học đều đặn."
+            },
+            {
+              "en": "Some universities argue that requiring undergraduates to attend classes in person encourages lively academic discussion.",
+              "vi": "Một số trường đại học cho rằng việc yêu cầu sinh viên đến lớp trực tiếp khuyến khích các cuộc thảo luận học thuật sôi nổi."
+            }
+          ],
+          "synonyms": [
+            "go to classes",
+            "participate in lectures"
+          ],
+          "antonyms": [
+            "skip classes",
+            "miss classes"
+          ]
+        },
+        {
+          "phrase": "make progress",
+          "meaning": "tiến bộ",
+          "example": "You have made great progress in English.",
+          "example_vi": "Bạn đã tiến bộ nhiều trong tiếng Anh.",
+          "img": "📈",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "'Progress' là danh từ không đếm được và luôn đi với động từ 'make' (make steady/rapid/significant progress in + N/V-ing).",
+          "ieltsUse": "Speaking Part 1–3 (Learning skills) & Writing Task 2 về đánh giá sự tiến bộ cá nhân của học sinh.",
+          "pitfall": "Hai lỗi hay gặp cùng lúc: không viết 'do progress' và không thêm 'a' ('make a great progress' là SAI — đúng là 'make great progress').",
+          "examples": [
+            {
+              "en": "You have made great progress in English.",
+              "vi": "Bạn đã tiến bộ nhiều trong tiếng Anh."
+            },
+            {
+              "en": "Constructive feedback from tutors enables language learners to make steady progress in both fluency and accuracy.",
+              "vi": "Phản hồi mang tính xây dựng từ giáo viên giúp người học ngoại ngữ tiến bộ vững chắc ở cả độ trôi chảy lẫn độ chính xác."
+            }
+          ],
+          "synonyms": [
+            "advance",
+            "improve steadily",
+            "make headway"
+          ]
+        },
+        {
+          "phrase": "learn by heart",
+          "meaning": "học thuộc lòng",
+          "example": "We had to learn the poem by heart.",
+          "example_vi": "Chúng tôi phải học thuộc bài thơ.",
+          "img": "🧠",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Cấu trúc 'learn/know sth by heart' (thuộc lòng vanh vách); mang sắc thái trung tính hơn 'rote learning' (thường chỉ thơ, công thức, từ vựng).",
+          "ieltsUse": "Speaking Part 1/2 (School memories) & Writing Task 2 so sánh giữa học thuộc lòng và tư duy phân tích.",
+          "pitfall": "Không viết 'learn by the heart' hay 'learn with heart' — cụm cố định chuẩn không có mạo từ: 'learn sth by heart'.",
+          "examples": [
+            {
+              "en": "We had to learn the poem by heart.",
+              "vi": "Chúng tôi phải học thuộc bài thơ."
+            },
+            {
+              "en": "Although learning basic multiplication tables by heart is practical, higher education demands deep comprehension rather than memorisation.",
+              "vi": "Dù học thuộc lòng bảng cửu chương cơ bản là thiết thực, giáo dục đại học đòi hỏi sự thấu hiểu sâu sắc thay vì ghi nhớ thuần túy."
+            }
+          ],
+          "synonyms": [
+            "memorise",
+            "commit to memory"
+          ]
+        },
+        {
+          "phrase": "sit an exam",
+          "meaning": "dự thi",
+          "example": "Thousands of students sit the exam every June.",
+          "example_vi": "Hàng nghìn học sinh dự thi mỗi tháng Sáu.",
+          "img": "🪪",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Collocation chuẩn Anh-Anh rất được ưa chuộng trong IELTS, dùng thay thế thanh lịch cho 'take an exam' (có thể dùng 'sit for an exam' nhưng 'sit an exam' phổ biến hơn).",
+          "ieltsUse": "Writing Task 2 & Reading/Listening IELTS về kỳ thi quốc gia, chứng chỉ quốc tế.",
+          "examples": [
+            {
+              "en": "Thousands of students sit the exam every June.",
+              "vi": "Hàng nghìn học sinh dự thi mỗi tháng Sáu."
+            },
+            {
+              "en": "Every year, millions of candidates worldwide sit an internationally recognised English exam to qualify for overseas study.",
+              "vi": "Mỗi năm, hàng triệu thí sinh trên toàn cầu dự một kỳ thi tiếng Anh được công nhận quốc tế để đủ điều kiện du học."
+            }
+          ],
+          "synonyms": [
+            "take an exam",
+            "undergo an examination"
+          ]
+        },
+        {
+          "phrase": "drop out of school",
+          "meaning": "bỏ học",
+          "example": "Some teenagers drop out of school to work.",
+          "example_vi": "Một số thiếu niên bỏ học để đi làm.",
+          "img": "🚶",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Cấu trúc 'drop out of + school/university/a course' (bỏ học giữa chừng trước khi tốt nghiệp); danh từ chỉ người bỏ học là 'a school/college dropout'.",
+          "ieltsUse": "Writing Task 2 về nguyên nhân bỏ học sớm (nghèo đói, áp lực học tập) và giải pháp giữ chân học sinh.",
+          "pitfall": "Đừng quên giới từ 'of' trước tên bậc học ('drop out school' là thiếu 'of'; đầy đủ là 'drop out OF school').",
+          "examples": [
+            {
+              "en": "Some teenagers drop out of school to work.",
+              "vi": "Một số thiếu niên bỏ học để đi làm."
+            },
+            {
+              "en": "Financial hardship and lack of academic guidance are two leading reasons why disadvantaged students drop out of school early.",
+              "vi": "Khó khăn tài chính và thiếu định hướng học tập là hai nguyên nhân hàng đầu khiến học sinh có hoàn cảnh khó khăn bỏ học sớm."
+            }
+          ],
+          "synonyms": [
+            "leave school prematurely",
+            "withdraw from education"
+          ],
+          "antonyms": [
+            "complete schooling",
+            "graduate"
+          ]
+        }
+      ],
+      "listening": [
+        {
+          "title": "A study abroad plan",
+          "text": "Student: Hi, I'm calling about the scholarship for international students. I'm planning to study business next year. Could you tell me if the scholarship covers tuition fees only, or accommodation as well? Officer: It covers the full tuition fee and half of the accommodation cost. The deadline for applications is the fifteenth of March. You will also need two reference letters from your teachers.",
+          "questions": [
+            {
+              "q": "What does the student want to study?",
+              "options": [
+                "Medicine",
+                "Business",
+                "Engineering",
+                "Art"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What does the scholarship pay for?",
+              "options": [
+                "Only food",
+                "Full tuition and half of accommodation",
+                "Only accommodation",
+                "Travel costs"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "When is the deadline?",
+              "options": [
+                "15th of March",
+                "5th of March",
+                "15th of May",
+                "50th day"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Education · B2",
+      "topic": "education",
+      "level": "B2",
+      "vocab": [
+        {
+          "word": "rote learning",
+          "ipa": "/ˌrəʊt ˈlɜːnɪŋ/",
+          "pos": "n",
+          "meaning": "học vẹt",
+          "example": "Rote learning does not develop creativity.",
+          "example_vi": "Học vẹt không phát triển sự sáng tạo.",
+          "img": "🦜",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Danh từ không đếm được mang sắc thái phê phán nhẹ: học thuộc lòng máy móc qua lặp lại mà không hiểu bản chất; hay đi với 'rely heavily on rote learning'.",
+          "ieltsUse": "Từ vựng Band 7.5+ siêu ăn điểm trong Writing Task 2 & Speaking Part 3 khi phê bình phương pháp học truyền thống.",
+          "examples": [
+            {
+              "en": "Rote learning does not develop creativity.",
+              "vi": "Học vẹt không phát triển sự sáng tạo."
+            },
+            {
+              "en": "An education system overly reliant on rote learning often produces students who excel at exams yet struggle with real-world problem solving.",
+              "vi": "Một hệ thống giáo dục quá phụ thuộc vào học vẹt thường tạo ra học sinh giỏi thi cử nhưng lúng túng khi giải quyết vấn đề thực tế."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "rely on rote learning",
+              "vi": "dựa dẫm vào cách học vẹt"
+            },
+            {
+              "phrase": "move away from rote learning",
+              "vi": "thoát khỏi lối học thuộc lòng máy móc"
+            }
+          ],
+          "synonyms": [
+            "rote memorisation",
+            "mechanical learning"
+          ],
+          "antonyms": [
+            "active learning",
+            "conceptual understanding"
+          ],
+          "family": [
+            "by rote (adv phr)"
+          ]
+        },
+        {
+          "word": "vocational training",
+          "ipa": "/vəʊˌkeɪʃənl ˈtreɪnɪŋ/",
+          "pos": "n",
+          "meaning": "đào tạo nghề",
+          "example": "Vocational training prepares students for practical jobs.",
+          "example_vi": "Đào tạo nghề chuẩn bị cho học sinh những công việc thực tế.",
+          "img": "🔧",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Danh từ không đếm được; chỉ đào tạo nghề gắn trực tiếp với kỹ năng thực hành (cơ khí, ẩm thực, điều dưỡng, CNTT). Hay đối lập với 'academic education / university degrees'.",
+          "ieltsUse": "Chủ đề trọng tâm của Writing Task 2: Nên khuyến khích học sinh học đại học hay học nghề?",
+          "examples": [
+            {
+              "en": "Vocational training prepares students for practical jobs.",
+              "vi": "Đào tạo nghề chuẩn bị cho học sinh những công việc thực tế."
+            },
+            {
+              "en": "Investing in high-quality vocational training can tackle youth unemployment while supplying industries with skilled technicians.",
+              "vi": "Đầu tư vào đào tạo nghề chất lượng cao có thể giải quyết nạn thất nghiệp ở người trẻ đồng thời cung cấp kỹ thuật viên lành nghề cho các ngành công nghiệp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "pursue vocational training",
+              "vi": "theo học đào tạo nghề"
+            },
+            {
+              "phrase": "vocational training college",
+              "vi": "trường cao đẳng nghề"
+            }
+          ],
+          "synonyms": [
+            "vocational education",
+            "technical training",
+            "apprenticeship"
+          ],
+          "antonyms": [
+            "academic study"
+          ],
+          "family": [
+            "vocation (n)",
+            "vocational (adj)"
+          ]
+        },
+        {
+          "word": "critical thinking",
+          "ipa": "/ˌkrɪtɪkl ˈθɪŋkɪŋ/",
+          "pos": "n",
+          "meaning": "tư duy phản biện",
+          "example": "Universities should teach critical thinking.",
+          "example_vi": "Đại học nên dạy tư duy phản biện.",
+          "img": "🤔",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Danh từ không đếm được; đi với các động từ học thuật: 'develop/foster/cultivate/sharpen/apply critical thinking (skills)'.",
+          "ieltsUse": "Từ khóa cốt lõi cho Writing Task 2 về mục tiêu giáo dục đại học, xử lý tin giả (fake news) và thích nghi với AI.",
+          "examples": [
+            {
+              "en": "Universities should teach critical thinking.",
+              "vi": "Đại học nên dạy tư duy phản biện."
+            },
+            {
+              "en": "In an era flooded with online misinformation, schools must prioritise critical thinking so students can evaluate sources objectively.",
+              "vi": "Trong kỷ nguyên tràn ngập thông tin sai lệch trực tuyến, trường học phải ưu tiên tư duy phản biện để học sinh biết đánh giá nguồn tin khách quan."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "foster critical thinking",
+              "vi": "nuôi dưỡng tư duy phản biện"
+            },
+            {
+              "phrase": "critical thinking skills",
+              "vi": "kỹ năng tư duy phản biện"
+            }
+          ],
+          "synonyms": [
+            "analytical thinking",
+            "independent judgement"
+          ],
+          "family": [
+            "critic (n)",
+            "critical (adj)",
+            "critically (adv)"
+          ]
+        },
+        {
+          "word": "academic performance",
+          "ipa": "/ˌækəˈdemɪk pəˈfɔːməns/",
+          "pos": "n",
+          "meaning": "kết quả học tập",
+          "example": "Lack of sleep affects academic performance.",
+          "example_vi": "Thiếu ngủ ảnh hưởng tới kết quả học tập.",
+          "img": "📊",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ kết quả, thành tích học tập nói chung (trang trọng hơn 'grades/marks'); đi với động từ 'improve/boost/hinder/assess academic performance'.",
+          "ieltsUse": "Writing Task 2 & Task 1 về yếu tố ảnh hưởng đến học sinh (giấc ngủ, dinh dưỡng, sĩ số lớp, công nghệ) — chuẩn Band 7.0+.",
+          "examples": [
+            {
+              "en": "Lack of sleep affects academic performance.",
+              "vi": "Thiếu ngủ ảnh hưởng tới kết quả học tập."
+            },
+            {
+              "en": "Numerous studies link regular physical exercise with sharper concentration and stronger academic performance.",
+              "vi": "Nhiều nghiên cứu cho thấy mối liên hệ giữa việc tập thể dục đều đặn với khả năng tập trung sắc bén hơn và kết quả học tập tốt hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "boost academic performance",
+              "vi": "cải thiện thành tích học tập"
+            },
+            {
+              "phrase": "poor academic performance",
+              "vi": "kết quả học tập kém"
+            }
+          ],
+          "synonyms": [
+            "academic achievement",
+            "scholastic attainment"
+          ],
+          "family": [
+            "academic (adj, n)",
+            "perform (v)"
+          ]
+        },
+        {
+          "word": "extracurricular",
+          "ipa": "/ˌekstrəkəˈrɪkjələ/",
+          "pos": "adj",
+          "meaning": "ngoại khoá",
+          "example": "Extracurricular activities build teamwork.",
+          "example_vi": "Hoạt động ngoại khoá rèn tinh thần đồng đội.",
+          "img": "🎭",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Hầu như luôn đứng trước danh từ ('extracurricular activities/programmes/clubs/pursuits') để chỉ hoạt động ngoài giờ học chính khóa.",
+          "ieltsUse": "Speaking Part 1/2 (School life) & Writing Task 2 về giáo dục toàn diện và phát triển kỹ năng mềm.",
+          "pitfall": "Viết liền một từ không có dấu cách ('extracurricular', không viết 'extra curricular' rời rạc trong văn phong học thuật chuẩn).",
+          "examples": [
+            {
+              "en": "Extracurricular activities build teamwork.",
+              "vi": "Hoạt động ngoại khoá rèn tinh thần đồng đội."
+            },
+            {
+              "en": "Joining extracurricular clubs such as debate or volunteering helps students build leadership skills that textbooks alone cannot teach.",
+              "vi": "Tham gia các câu lạc bộ ngoại khóa như tranh biện hay tình nguyện giúp học sinh rèn kỹ năng lãnh đạo mà sách giáo khoa đơn thuần không thể dạy."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "extracurricular activities",
+              "vi": "các hoạt động ngoại khóa"
+            },
+            {
+              "phrase": "extracurricular involvement",
+              "vi": "sự tham gia hoạt động ngoại khóa"
+            }
+          ],
+          "synonyms": [
+            "co-curricular",
+            "after-school"
+          ],
+          "antonyms": [
+            "curricular"
+          ],
+          "family": [
+            "curriculum (n)",
+            "curricular (adj)"
+          ]
+        },
+        {
+          "word": "literacy",
+          "ipa": "/ˈlɪtərəsi/",
+          "pos": "n",
+          "meaning": "khả năng đọc viết",
+          "example": "Adult literacy has improved in rural areas.",
+          "example_vi": "Tỉ lệ biết chữ ở người lớn vùng nông thôn đã cải thiện.",
+          "img": "🔤",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Nghĩa gốc là khả năng đọc và viết ('literacy rates', 'adult literacy'); nghĩa mở rộng hiện đại chỉ năng lực hiểu biết trong một lĩnh vực ('digital/financial/media literacy').",
+          "ieltsUse": "Writing Task 1 (biểu đồ tỷ lệ biết chữ giữa các nước) & Task 2 về xóa mù chữ và giáo dục kỹ năng số.",
+          "examples": [
+            {
+              "en": "Adult literacy has improved in rural areas.",
+              "vi": "Tỉ lệ biết chữ ở người lớn vùng nông thôn đã cải thiện."
+            },
+            {
+              "en": "Raising female literacy rates has been shown to boost household incomes and improve children's health across developing nations.",
+              "vi": "Nâng cao tỷ lệ biết chữ ở phụ nữ đã được chứng minh giúp tăng thu nhập hộ gia đình và cải thiện sức khỏe trẻ em tại các nước đang phát triển."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "literacy rates",
+              "vi": "tỷ lệ biết chữ"
+            },
+            {
+              "phrase": "digital literacy",
+              "vi": "năng lực hiểu biết và sử dụng công nghệ số"
+            }
+          ],
+          "synonyms": [
+            "reading and writing proficiency"
+          ],
+          "antonyms": [
+            "illiteracy"
+          ],
+          "family": [
+            "literate (adj)",
+            "illiterate (adj)",
+            "illiteracy (n)"
+          ]
+        },
+        {
+          "word": "compulsory",
+          "ipa": "/kəmˈpʌlsəri/",
+          "pos": "adj",
+          "meaning": "bắt buộc",
+          "example": "Primary education is compulsory in Vietnam.",
+          "example_vi": "Giáo dục tiểu học là bắt buộc ở Việt Nam.",
+          "img": "📌",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Nghĩa là bắt buộc theo luật hoặc quy định nhà trường ('compulsory education/subject/attendance', 'make sth compulsory for sb').",
+          "ieltsUse": "Writing Task 2 kinh điển: Có nên bắt buộc học ngoại ngữ, thể dục hoặc hoạt động cộng đồng ở trường không?",
+          "pitfall": "Phân biệt với 'necessary' (cần thiết nói chung): 'compulsory' nhấn mạnh tính bắt buộc bởi quy định/luật lệ; đồng nghĩa học thuật là 'mandatory'.",
+          "examples": [
+            {
+              "en": "Primary education is compulsory in Vietnam.",
+              "vi": "Giáo dục tiểu học là bắt buộc ở Việt Nam."
+            },
+            {
+              "en": "Whether community service should be made compulsory for high school students remains a fiercely debated issue.",
+              "vi": "Liệu hoạt động phục vụ cộng đồng có nên trở thành yêu cầu bắt buộc với học sinh trung học hay không vẫn là vấn đề gây tranh cãi gay gắt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "compulsory education",
+              "vi": "giáo dục bắt buộc (phổ cập)"
+            },
+            {
+              "phrase": "make sth compulsory",
+              "vi": "quy định điều gì là bắt buộc"
+            }
+          ],
+          "synonyms": [
+            "mandatory",
+            "obligatory",
+            "required"
+          ],
+          "antonyms": [
+            "optional",
+            "voluntary",
+            "elective"
+          ],
+          "family": [
+            "compulsion (n)",
+            "compulsorily (adv)"
+          ]
+        },
+        {
+          "word": "self-study",
+          "ipa": "/ˌself ˈstʌdi/",
+          "pos": "n",
+          "meaning": "tự học",
+          "example": "Self-study requires strong discipline.",
+          "example_vi": "Tự học đòi hỏi kỷ luật cao.",
+          "img": "🧑‍💻",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "neutral",
+          "usage": "Chỉ việc tự học không cần giáo viên kèm trực tiếp; dùng như danh từ ('engage in self-study') hoặc định ngữ ('self-study materials/habits').",
+          "ieltsUse": "Speaking Part 1–3 (Learning English) & Writing Task 2 về vai trò của giáo viên so với khả năng tự học của người học.",
+          "pitfall": "Không dùng 'self-study' như một động từ chính trong văn viết học thuật ('I self-study English' nghe chưa chuẩn) — hãy viết 'I study English independently' hoặc 'I rely on self-study'.",
+          "examples": [
+            {
+              "en": "Self-study requires strong discipline.",
+              "vi": "Tự học đòi hỏi kỷ luật cao."
+            },
+            {
+              "en": "Combining structured classroom instruction with dedicated self-study accelerates progress in mastering a foreign language.",
+              "vi": "Kết hợp giảng dạy bài bản trên lớp với việc tự học nghiêm túc giúp đẩy nhanh tiến độ làm chủ ngoại ngữ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "self-study materials",
+              "vi": "tài liệu tự học"
+            },
+            {
+              "phrase": "develop self-study habits",
+              "vi": "hình thành thói quen tự học"
+            }
+          ],
+          "synonyms": [
+            "independent study",
+            "autonomous learning",
+            "self-directed learning"
+          ],
+          "family": [
+            "study (n, v)",
+            "self-taught (adj)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "acquire knowledge",
+          "meaning": "tiếp thu kiến thức",
+          "example": "Children acquire knowledge faster through play.",
+          "example_vi": "Trẻ tiếp thu kiến thức nhanh hơn qua trò chơi.",
+          "img": "🧩",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Collocation trang trọng thay cho 'get/learn knowledge' ('knowledge' không đếm được, không dùng 'a knowledge' hay 'knowledges').",
+          "ieltsUse": "Writing Task 2 Band 7.0+ chủ đề Education, Science và Technology — nghe học thuật và tự nhiên hơn hẳn 'get knowledge'.",
+          "pitfall": "Không thêm 's' vào 'knowledge' và tránh ghép 'learn knowledge' (dịch từng chữ từ 'học kiến thức') — hãy dùng 'acquire/gain knowledge'.",
+          "examples": [
+            {
+              "en": "Children acquire knowledge faster through play.",
+              "vi": "Trẻ tiếp thu kiến thức nhanh hơn qua trò chơi."
+            },
+            {
+              "en": "Hands-on laboratory experiments allow learners to acquire scientific knowledge far more effectively than passive textbook reading.",
+              "vi": "Các thí nghiệm thực hành trong phòng lab cho phép người học tiếp thu kiến thức khoa học hiệu quả hơn nhiều so với việc đọc sách giáo khoa thụ động."
+            }
+          ],
+          "synonyms": [
+            "gain knowledge",
+            "absorb information"
+          ]
+        },
+        {
+          "phrase": "a well-rounded education",
+          "meaning": "nền giáo dục toàn diện",
+          "example": "A well-rounded education includes sport and art.",
+          "example_vi": "Giáo dục toàn diện gồm cả thể thao và nghệ thuật.",
+          "img": "🌐",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ nền giáo dục cân bằng, phát triển cả kiến thức hàn lâm, nghệ thuật, thể thao lẫn kỹ năng sống; thường đi với 'provide/receive/offer a well-rounded education'.",
+          "ieltsUse": "Cụm từ ăn điểm Band 7.5+ cho Writing Task 2 khi lập luận bảo vệ các môn nghệ thuật, âm nhạc, thể thao trong trường học.",
+          "examples": [
+            {
+              "en": "A well-rounded education includes sport and art.",
+              "vi": "Giáo dục toàn diện gồm cả thể thao và nghệ thuật."
+            },
+            {
+              "en": "Cutting art and music programmes to focus exclusively on maths and science deprives children of a well-rounded education.",
+              "vi": "Cắt giảm môn mỹ thuật và âm nhạc để chỉ tập trung vào toán và khoa học sẽ tước đi của trẻ một nền giáo dục toàn diện."
+            }
+          ],
+          "synonyms": [
+            "a holistic education",
+            "a balanced education"
+          ],
+          "antonyms": [
+            "a narrowly focused education"
+          ]
+        },
+        {
+          "phrase": "bridge the gap between theory and practice",
+          "meaning": "thu hẹp khoảng cách giữa lý thuyết và thực hành",
+          "example": "Internships bridge the gap between theory and practice.",
+          "example_vi": "Thực tập thu hẹp khoảng cách giữa lý thuyết và thực hành.",
+          "img": "🌉",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Động từ 'bridge' kết hợp cố định với 'the gap between A and B' để nói về việc kết nối kiến thức sách vở với ứng dụng nghề nghiệp thực tế.",
+          "ieltsUse": "Collocation Band 7.5–8.0 cực kỳ thuyết phục cho Writing Task 2 về giáo dục đại học, thực tập và đào tạo nghề.",
+          "examples": [
+            {
+              "en": "Internships bridge the gap between theory and practice.",
+              "vi": "Thực tập thu hẹp khoảng cách giữa lý thuyết và thực hành."
+            },
+            {
+              "en": "Universities should partner closely with local industries to bridge the gap between theory and practice before students graduate.",
+              "vi": "Các trường đại học nên hợp tác chặt chẽ với doanh nghiệp địa phương để thu hẹp khoảng cách giữa lý thuyết và thực hành trước khi sinh viên tốt nghiệp."
+            }
+          ],
+          "synonyms": [
+            "connect academic theory with practical application",
+            "narrow the divide between theory and practice"
+          ]
+        },
+        {
+          "phrase": "meet the requirements",
+          "meaning": "đáp ứng yêu cầu",
+          "example": "Applicants must meet the language requirements.",
+          "example_vi": "Ứng viên phải đáp ứng yêu cầu ngoại ngữ.",
+          "img": "☑️",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Động từ chuẩn đi với 'requirements' là 'meet/fulfil/satisfy' (đáp ứng yêu cầu đầu vào, điều kiện tốt nghiệp hoặc tuyển dụng).",
+          "ieltsUse": "Writing Task 2 & Listening/Reading học thuật về tuyển sinh đại học và chuẩn đầu ra nghề nghiệp.",
+          "pitfall": "Tránh viết 'answer the requirements' hay 'reach the requirements' — collocation chuẩn là 'MEET/FULFIL the requirements'.",
+          "examples": [
+            {
+              "en": "Applicants must meet the language requirements.",
+              "vi": "Ứng viên phải đáp ứng yêu cầu ngoại ngữ."
+            },
+            {
+              "en": "International applicants must meet the academic and language requirements set by the admissions committee before receiving an offer.",
+              "vi": "Ứng viên quốc tế phải đáp ứng các yêu cầu học thuật và ngoại ngữ do hội đồng tuyển sinh đề ra trước khi nhận thư mời nhập học."
+            }
+          ],
+          "synonyms": [
+            "fulfil the criteria",
+            "satisfy the entry requirements"
+          ]
+        },
+        {
+          "phrase": "gain a qualification",
+          "meaning": "lấy được bằng cấp",
+          "example": "She gained a qualification in nursing.",
+          "example_vi": "Cô ấy lấy được bằng điều dưỡng.",
+          "img": "📜",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Dùng với 'gain/obtain/earn a qualification in + lĩnh vực' để chỉ việc đạt được bằng cấp, chứng chỉ chính thức (bằng đại học, chứng chỉ nghề).",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về bằng cấp đại học so với kinh nghiệm làm việc thực tế.",
+          "pitfall": "Phân biệt 'qualification' (bằng cấp/chứng chỉ chính thức) với 'quality' (phẩm chất/chất lượng) — hai từ rất dễ viết nhầm trong bài thi.",
+          "examples": [
+            {
+              "en": "She gained a qualification in nursing.",
+              "vi": "Cô ấy lấy được bằng điều dưỡng."
+            },
+            {
+              "en": "Many mid-career workers enrol in evening programmes to gain a professional qualification and improve their promotion prospects.",
+              "vi": "Nhiều người đang ở giữa sự nghiệp đăng ký các lớp buổi tối để lấy chứng chỉ chuyên môn và cải thiện cơ hội thăng tiến."
+            }
+          ],
+          "synonyms": [
+            "obtain a degree or certificate",
+            "earn credentials"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Education · C1",
+      "topic": "education",
+      "level": "C1",
+      "vocab": [
+        {
+          "word": "pedagogy",
+          "ipa": "/ˈpedəɡɒdʒi/",
+          "pos": "n",
+          "meaning": "phương pháp sư phạm",
+          "example": "Modern pedagogy focuses on the learner.",
+          "example_vi": "Phương pháp sư phạm hiện đại lấy người học làm trung tâm.",
+          "img": "🧑‍🏫",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ học thuật chỉ lý thuyết và phương pháp giảng dạy sư phạm ('student-centred pedagogy', 'innovative pedagogy').",
+          "ieltsUse": "Từ vựng C1 cực kỳ đẳng cấp cho Writing Task 2 về đổi mới giáo dục, đào tạo giáo viên và ứng dụng công nghệ trong lớp học (Band 8.0+).",
+          "examples": [
+            {
+              "en": "Modern pedagogy focuses on the learner.",
+              "vi": "Phương pháp sư phạm hiện đại lấy người học làm trung tâm."
+            },
+            {
+              "en": "Technology alone cannot transform classrooms unless it is paired with sound pedagogy and continuous teacher training.",
+              "vi": "Công nghệ đơn lẻ không thể thay đổi lớp học trừ khi đi kèm phương pháp sư phạm vững vàng và đào tạo giáo viên liên tục."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "student-centred pedagogy",
+              "vi": "phương pháp sư phạm lấy người học làm trung tâm"
+            },
+            {
+              "phrase": "pedagogical approach",
+              "vi": "cách tiếp cận sư phạm"
+            }
+          ],
+          "synonyms": [
+            "teaching methodology",
+            "educational theory",
+            "didactics"
+          ],
+          "family": [
+            "pedagogical (adj)",
+            "pedagogue (n)"
+          ]
+        },
+        {
+          "word": "meritocracy",
+          "ipa": "/ˌmerɪˈtɒkrəsi/",
+          "pos": "n",
+          "meaning": "chế độ trọng nhân tài",
+          "example": "Exams are meant to support a meritocracy.",
+          "example_vi": "Thi cử nhằm hỗ trợ chế độ trọng nhân tài.",
+          "img": "🏆",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ hệ thống xã hội hoặc giáo dục nơi cơ hội và phần thưởng được quyết định bởi năng lực và nỗ lực thay vì xuất thân hay tài sản ('a true meritocracy').",
+          "ieltsUse": "Writing Task 2 & Reading C1 về bất bình đẳng giáo dục, tuyển sinh đại học và dịch chuyển xã hội (social mobility).",
+          "examples": [
+            {
+              "en": "Exams are meant to support a meritocracy.",
+              "vi": "Thi cử nhằm hỗ trợ chế độ trọng nhân tài."
+            },
+            {
+              "en": "Critics argue that unequal access to private tutoring undermines the ideal of education as a fair meritocracy.",
+              "vi": "Nhiều nhà phê bình cho rằng sự bất bình đẳng trong việc tiếp cận học thêm làm suy yếu lý tưởng coi giáo dục là chế độ trọng nhân tài công bằng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a true meritocracy",
+              "vi": "một chế độ trọng nhân tài thực thụ"
+            },
+            {
+              "phrase": "promote meritocracy",
+              "vi": "thúc đẩy cơ chế trọng năng lực"
+            }
+          ],
+          "synonyms": [
+            "merit-based system"
+          ],
+          "antonyms": [
+            "nepotism",
+            "elitism"
+          ],
+          "family": [
+            "merit (n)",
+            "meritocratic (adj)"
+          ]
+        },
+        {
+          "word": "standardised testing",
+          "ipa": "/ˌstændədaɪzd ˈtestɪŋ/",
+          "pos": "n",
+          "meaning": "thi chuẩn hoá",
+          "example": "Critics say standardised testing narrows the curriculum.",
+          "example_vi": "Nhiều người cho rằng thi chuẩn hoá làm hẹp chương trình học.",
+          "img": "🧮",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Danh từ không đếm được (Anh-Anh: 'standardised', Anh-Mỹ: 'standardized'); chỉ các kỳ thi đồng nhất theo chuẩn chung (IELTS, SAT, thi tốt nghiệp quốc gia).",
+          "ieltsUse": "Chủ đề rất hay gặp ở Writing Task 2 Band 7.5–8.5: Thi chuẩn hóa có đo lường chính xác năng lực học sinh không?",
+          "examples": [
+            {
+              "en": "Critics say standardised testing narrows the curriculum.",
+              "vi": "Nhiều người cho rằng thi chuẩn hoá làm hẹp chương trình học."
+            },
+            {
+              "en": "While standardised testing offers an objective benchmark across schools, it often encourages teachers to teach solely to the test.",
+              "vi": "Dù thi chuẩn hóa mang lại thước đo khách quan giữa các trường, nó thường khiến giáo viên chỉ dạy để đối phó với bài thi."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "over-reliance on standardised testing",
+              "vi": "sự quá phụ thuộc vào thi chuẩn hóa"
+            },
+            {
+              "phrase": "standardised test scores",
+              "vi": "điểm thi chuẩn hóa"
+            }
+          ],
+          "synonyms": [
+            "uniform assessment",
+            "national examinations"
+          ],
+          "family": [
+            "standard (n, adj)",
+            "standardise (v)"
+          ]
+        },
+        {
+          "word": "lifelong learning",
+          "ipa": "/ˌlaɪflɒŋ ˈlɜːnɪŋ/",
+          "pos": "n",
+          "meaning": "học tập suốt đời",
+          "example": "Lifelong learning is essential in a changing economy.",
+          "example_vi": "Học tập suốt đời là thiết yếu trong nền kinh tế biến động.",
+          "img": "♾️",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Danh từ không đếm được; nhấn mạnh việc liên tục cập nhật tri thức và kỹ năng suốt cuộc đời kể cả sau khi rời ghế nhà trường ('embrace/promote/pursue lifelong learning').",
+          "ieltsUse": "Cụm từ C1 rất thuyết phục trong Writing Task 2 về AI, tự động hóa thị trường lao động và giáo dục người trưởng thành.",
+          "examples": [
+            {
+              "en": "Lifelong learning is essential in a changing economy.",
+              "vi": "Học tập suốt đời là thiết yếu trong nền kinh tế biến động."
+            },
+            {
+              "en": "As automation reshapes entire industries, cultivating a mindset of lifelong learning is the surest safeguard against career obsolescence.",
+              "vi": "Khi tự động hóa tái định hình cả các ngành công nghiệp, nuôi dưỡng tư duy học tập suốt đời là tấm khiên vững chắc nhất chống lại nguy cơ lỗi thời nghề nghiệp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "embrace lifelong learning",
+              "vi": "đón nhận tinh thần học tập suốt đời"
+            },
+            {
+              "phrase": "lifelong learning opportunities",
+              "vi": "các cơ hội học tập suốt đời"
+            }
+          ],
+          "synonyms": [
+            "continuous learning",
+            "ongoing education"
+          ],
+          "family": [
+            "lifelong (adj)",
+            "learner (n)"
+          ]
+        },
+        {
+          "word": "inequality of access",
+          "ipa": "/ˌɪnɪˈkwɒləti əv ˈækses/",
+          "pos": "n",
+          "meaning": "bất bình đẳng trong tiếp cận",
+          "example": "Inequality of access to education remains a problem.",
+          "example_vi": "Bất bình đẳng trong tiếp cận giáo dục vẫn là vấn đề.",
+          "img": "🚧",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Cấu trúc chuẩn là 'inequality of access to + N' (to education, to digital resources, to higher education); đi với 'address/tackle/reduce/exacerbate'.",
+          "ieltsUse": "Writing Task 2 Band 8.0+ khi phân tích chênh lệch giáo dục giữa thành thị – nông thôn hoặc nhóm giàu – nghèo.",
+          "pitfall": "Nhớ dùng đúng giới từ 'TO' sau 'access' ('access TO quality schooling'), không viết 'access with' hay 'access into'.",
+          "examples": [
+            {
+              "en": "Inequality of access to education remains a problem.",
+              "vi": "Bất bình đẳng trong tiếp cận giáo dục vẫn là vấn đề."
+            },
+            {
+              "en": "Targeted public funding for rural schools is essential to narrow the inequality of access to modern laboratories and broadband internet.",
+              "vi": "Nguồn ngân sách công có trọng điểm cho trường học nông thôn là thiết yếu để thu hẹp bất bình đẳng trong tiếp cận phòng thí nghiệm hiện đại và internet băng thông rộng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "tackle inequality of access",
+              "vi": "giải quyết tình trạng bất bình đẳng tiếp cận"
+            },
+            {
+              "phrase": "inequality of access to education",
+              "vi": "bất bình đẳng trong tiếp cận giáo dục"
+            }
+          ],
+          "synonyms": [
+            "disparity in access",
+            "unequal access"
+          ],
+          "antonyms": [
+            "equal access",
+            "equitable access"
+          ],
+          "family": [
+            "equal (adj)",
+            "inequality (n)",
+            "accessible (adj)"
+          ]
+        },
+        {
+          "word": "cognitive",
+          "ipa": "/ˈkɒɡnətɪv/",
+          "pos": "adj",
+          "meaning": "(thuộc) nhận thức",
+          "example": "Reading aloud supports cognitive development.",
+          "example_vi": "Đọc to hỗ trợ phát triển nhận thức.",
+          "img": "🧠",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ những gì liên quan đến quá trình tư duy, trí nhớ, tiếp nhận và xử lý thông tin của não bộ; luôn đứng trước danh từ ('cognitive development/skills/load/abilities/decline').",
+          "ieltsUse": "Từ học thuật cực kỳ phổ biến trong IELTS Reading Passage 2/3 & Writing Task 2 về giáo dục sớm, song ngữ và sức khỏe não bộ.",
+          "examples": [
+            {
+              "en": "Reading aloud supports cognitive development.",
+              "vi": "Đọc to hỗ trợ phát triển nhận thức."
+            },
+            {
+              "en": "Early exposure to music and bilingual conversation has been linked to measurable gains in children's cognitive flexibility.",
+              "vi": "Tiếp xúc sớm với âm nhạc và giao tiếp song ngữ có liên quan đến sự cải thiện rõ rệt về độ linh hoạt nhận thức của trẻ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "cognitive development",
+              "vi": "sự phát triển nhận thức"
+            },
+            {
+              "phrase": "cognitive skills",
+              "vi": "các kỹ năng nhận thức"
+            }
+          ],
+          "synonyms": [
+            "mental",
+            "intellectual",
+            "perceptual"
+          ],
+          "family": [
+            "cognition (n)",
+            "cognitively (adv)"
+          ]
+        },
+        {
+          "word": "brain drain",
+          "ipa": "/ˈbreɪn dreɪn/",
+          "pos": "n",
+          "meaning": "chảy máu chất xám",
+          "example": "Brain drain is a concern for developing countries.",
+          "example_vi": "Chảy máu chất xám là mối lo của các nước đang phát triển.",
+          "img": "✈️",
+          "posVi": "Cụm danh từ không đếm được (thường dùng với 'a' hoặc không mạo từ)",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Chỉ hiện tượng nhân lực trình độ cao (bác sĩ, kỹ sư, học giả) rời bỏ quê hương sang nước phát triển làm việc; đi với 'suffer from / reverse / stem the brain drain'.",
+          "ieltsUse": "Writing Task 2 Band 7.5–8.5 về du học, toàn cầu hóa và phát triển kinh tế ở các nước đang phát triển.",
+          "examples": [
+            {
+              "en": "Brain drain is a concern for developing countries.",
+              "vi": "Chảy máu chất xám là mối lo của các nước đang phát triển."
+            },
+            {
+              "en": "Offering competitive research grants and transparent promotion pathways can help developing nations reverse the brain drain.",
+              "vi": "Cung cấp quỹ nghiên cứu cạnh tranh và lộ trình thăng tiến minh bạch có thể giúp các quốc gia đang phát triển đảo ngược tình trạng chảy máu chất xám."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "reverse the brain drain",
+              "vi": "đảo ngược tình trạng chảy máu chất xám"
+            },
+            {
+              "phrase": "suffer from brain drain",
+              "vi": "chịu cảnh chảy máu chất xám"
+            }
+          ],
+          "synonyms": [
+            "human capital flight",
+            "talent exodus"
+          ],
+          "antonyms": [
+            "brain gain"
+          ],
+          "family": [
+            "drain (v, n)"
+          ]
+        },
+        {
+          "word": "holistic",
+          "ipa": "/həʊˈlɪstɪk/",
+          "pos": "adj",
+          "meaning": "toàn diện, tổng thể",
+          "example": "A holistic approach considers students' wellbeing.",
+          "example_vi": "Cách tiếp cận toàn diện chú ý tới sức khoẻ tinh thần học sinh.",
+          "img": "🌀",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Mô tả cách nhìn hoặc phương pháp giáo dục toàn diện, xem xét tổng thể trí tuệ, cảm xúc, thể chất và xã hội thay vì chỉ một khía cạnh rời rạc ('a holistic approach/education/view').",
+          "ieltsUse": "Tính từ C1 sáng giá cho Writing Task 2 về cải cách giáo dục và chăm sóc sức khỏe tinh thần học sinh (Band 8.0+).",
+          "examples": [
+            {
+              "en": "A holistic approach considers students' wellbeing.",
+              "vi": "Cách tiếp cận toàn diện chú ý tới sức khoẻ tinh thần học sinh."
+            },
+            {
+              "en": "Adopting a holistic model of education ensures that emotional intelligence and physical health are valued alongside examination results.",
+              "vi": "Áp dụng mô hình giáo dục toàn diện đảm bảo trí tuệ cảm xúc và sức khỏe thể chất được coi trọng ngang hàng với kết quả thi cử."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a holistic approach",
+              "vi": "cách tiếp cận toàn diện"
+            },
+            {
+              "phrase": "holistic development",
+              "vi": "sự phát triển toàn diện"
+            }
+          ],
+          "synonyms": [
+            "comprehensive",
+            "all-round",
+            "integrated"
+          ],
+          "antonyms": [
+            "narrow",
+            "fragmented",
+            "piecemeal"
+          ],
+          "family": [
+            "holistically (adv)",
+            "holism (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "foster independent thinking",
+          "meaning": "khuyến khích tư duy độc lập",
+          "example": "Teachers should foster independent thinking.",
+          "example_vi": "Giáo viên nên khuyến khích tư duy độc lập.",
+          "img": "💡",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Động từ 'foster' (khuyến khích, ươm mầm phát triển bền vững) đi cặp học thuật rất chuẩn với 'independent thinking / intellectual curiosity'.",
+          "ieltsUse": "Writing Task 2 Band 8.0+ về cải cách giảng dạy, vai trò giáo viên và giáo dục đại học.",
+          "examples": [
+            {
+              "en": "Teachers should foster independent thinking.",
+              "vi": "Giáo viên nên khuyến khích tư duy độc lập."
+            },
+            {
+              "en": "Open-ended seminar debates are far more effective at fostering independent thinking than one-way lectures.",
+              "vi": "Những buổi thảo luận chuyên đề mở có hiệu quả vượt trội trong việc khuyến khích tư duy độc lập so với bài giảng một chiều."
+            }
+          ],
+          "synonyms": [
+            "encourage autonomous thought",
+            "cultivate independent judgement"
+          ]
+        },
+        {
+          "phrase": "place too much emphasis on",
+          "meaning": "quá chú trọng vào",
+          "example": "Schools place too much emphasis on exam results.",
+          "example_vi": "Trường học quá chú trọng điểm thi.",
+          "img": "🔦",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Cấu trúc chuẩn: 'place/put too much (or undue/excessive) emphasis on + N/V-ing' — diễn đạt ý phê bình sự thiên lệch một cách lịch sự, học thuật.",
+          "ieltsUse": "Mẫu câu lập luận C1 cực kỳ đa dụng cho Writing Task 2 (quá coi trọng điểm số, bằng cấp, lợi nhuận hay tốc độ tăng trưởng).",
+          "pitfall": "Chú ý giới từ luôn là 'ON' (không phải 'in' hay 'for'); còn khi dùng động từ 'emphasise' thì KHÔNG có 'on' ('emphasise exam results').",
+          "examples": [
+            {
+              "en": "Schools place too much emphasis on exam results.",
+              "vi": "Trường học quá chú trọng điểm thi."
+            },
+            {
+              "en": "Educational reformers warn that schools place too much emphasis on league-table rankings at the expense of student creativity.",
+              "vi": "Những nhà cải cách giáo dục cảnh báo rằng trường học đặt quá nhiều trọng tâm vào bảng xếp hạng mà đánh đổi sự sáng tạo của học sinh."
+            }
+          ],
+          "synonyms": [
+            "put undue weight on",
+            "overemphasise"
+          ]
+        },
+        {
+          "phrase": "equip students with skills",
+          "meaning": "trang bị kỹ năng cho học sinh",
+          "example": "Education should equip students with life skills.",
+          "example_vi": "Giáo dục nên trang bị kỹ năng sống cho học sinh.",
+          "img": "🧰",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Cấu trúc 'equip sb with sth (for sth / to do sth)' — trang bị cho học sinh nền tảng kỹ năng cần thiết cho tương lai.",
+          "ieltsUse": "Cụm động từ chủ lực trong Writing Task 2 chủ đề Education & Work (Band 7.5+); nghe sắc nét hơn hẳn 'give students skills'.",
+          "pitfall": "Nhớ đúng giới từ 'WITH' ('equip students WITH practical skills'), tránh viết sai thành 'equip students by/for skills'.",
+          "examples": [
+            {
+              "en": "Education should equip students with life skills.",
+              "vi": "Giáo dục nên trang bị kỹ năng sống cho học sinh."
+            },
+            {
+              "en": "Modern secondary schools must equip students with digital and interpersonal skills to thrive in a rapidly evolving job market.",
+              "vi": "Trường trung học hiện đại phải trang bị cho học sinh các kỹ năng số và kỹ năng giao tiếp để phát triển trong thị trường lao động biến đổi nhanh."
+            }
+          ],
+          "synonyms": [
+            "arm learners with competencies",
+            "prepare students with essential skills"
+          ]
+        },
+        {
+          "phrase": "widen the achievement gap",
+          "meaning": "nới rộng khoảng cách thành tích",
+          "example": "Private tutoring may widen the achievement gap.",
+          "example_vi": "Học thêm có thể nới rộng khoảng cách thành tích.",
+          "img": "↔️",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ việc làm gia tăng khoảng cách thành tích học tập giữa nhóm học sinh có điều kiện và nhóm yếu thế; trái nghĩa là 'narrow/close the achievement gap'.",
+          "ieltsUse": "Collocation C1 cực mạnh cho Writing Task 2 về học trực tuyến, học thêm (private tutoring) và phân bổ ngân sách giáo dục.",
+          "examples": [
+            {
+              "en": "Private tutoring may widen the achievement gap.",
+              "vi": "Học thêm có thể nới rộng khoảng cách thành tích."
+            },
+            {
+              "en": "Unequal access to high-speed internet during remote schooling threatened to widen the achievement gap between affluent and low-income pupils.",
+              "vi": "Sự tiếp cận không đồng đều với internet tốc độ cao trong giai đoạn học trực tuyến có nguy cơ nới rộng khoảng cách thành tích giữa học sinh khá giả và thu nhập thấp."
+            }
+          ],
+          "synonyms": [
+            "exacerbate educational disparities",
+            "deepen the attainment divide"
+          ],
+          "antonyms": [
+            "narrow the achievement gap",
+            "close the attainment gap"
+          ]
+        },
+        {
+          "phrase": "a heavy academic workload",
+          "meaning": "khối lượng học tập nặng",
+          "example": "A heavy academic workload causes stress.",
+          "example_vi": "Khối lượng học nặng gây căng thẳng.",
+          "img": "🏋️",
+          "posVi": "Cụm danh từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "'Workload' là danh từ đếm được (thường dùng số ít: 'a heavy/demanding/manageable academic workload'); đi với 'cope with', 'face', 'alleviate', 'reduce'.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về áp lực học đường, sức khỏe tâm thần thanh thiếu niên và cân bằng học tập – giải trí.",
+          "examples": [
+            {
+              "en": "A heavy academic workload causes stress.",
+              "vi": "Khối lượng học nặng gây căng thẳng."
+            },
+            {
+              "en": "Coping with a heavy academic workload alongside evening cram classes leaves many Asian teenagers chronically exhausted.",
+              "vi": "Vừa gồng gánh khối lượng học tập nặng vừa đi học thêm buổi tối khiến nhiều thanh thiếu niên châu Á rơi vào trạng thái kiệt sức kéo dài."
+            }
+          ],
+          "synonyms": [
+            "an intense study load",
+            "demanding coursework"
+          ],
+          "antonyms": [
+            "a manageable workload"
+          ]
+        }
+      ]
+    }
+  ]
+}

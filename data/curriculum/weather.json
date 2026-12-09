@@ -1,0 +1,2007 @@
+{
+  "topic": "weather",
+  "vi": "Thời tiết và thiên tai",
+  "en": "Weather & Natural Disasters",
+  "emoji": "⛈️",
+  "lessons": [
+    {
+      "lesson": "Weather & Natural Disasters · A2",
+      "topic": "weather",
+      "level": "A2",
+      "vocab": [
+        {
+          "word": "forecast",
+          "ipa": "/ˈfɔːkɑːst/",
+          "pos": "n, v",
+          "posVi": "Danh từ đếm được · Ngoại động từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "dự báo (thời tiết)",
+          "usage": "Thường dùng trong cụm: weather forecast (bản tin dự báo thời tiết), check/watch the forecast. Động từ: forecast + N/that.",
+          "ieltsUse": "Speaking Part 1 chủ đề Weather (thói quen xem dự báo thời tiết hằng ngày).",
+          "pitfall": "Quá khứ của động từ \"forecast\" thường giữ nguyên là \"forecast\" (không cần thêm -ed).",
+          "example": "I always check the weather forecast before leaving home.",
+          "example_vi": "Tôi luôn xem dự báo thời tiết trước khi ra khỏi nhà.",
+          "examples": [
+            {
+              "en": "I always check the weather forecast before leaving home.",
+              "vi": "Tôi luôn xem dự báo thời tiết trước khi ra khỏi nhà."
+            },
+            {
+              "en": "The local weather forecast predicts heavy rain across the northern provinces this weekend.",
+              "vi": "Bản tin dự báo thời tiết địa phương dự đoán mưa lớn ở các tỉnh phía Bắc cuối tuần này."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "weather forecast",
+              "vi": "dự báo thời tiết"
+            },
+            {
+              "phrase": "check the forecast",
+              "vi": "xem dự báo thời tiết"
+            }
+          ],
+          "synonyms": [
+            "prediction",
+            "outlook"
+          ],
+          "family": [
+            "forecaster (n)"
+          ],
+          "img": "🌤️"
+        },
+        {
+          "word": "storm",
+          "ipa": "/stɔːm/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "cơn bão, giông bão",
+          "usage": "Đi với tính từ mức độ: a heavy/severe/tropical storm; động từ: a storm hits/strikes/passes.",
+          "ieltsUse": "Speaking Part 1–2 khi kể về thời tiết khắc nghiệt ở quê hương.",
+          "example": "A sudden storm forced us to stay inside all afternoon.",
+          "example_vi": "Một cơn bão bất ngờ buộc chúng tôi phải ở trong nhà cả buổi chiều.",
+          "examples": [
+            {
+              "en": "A sudden storm forced us to stay inside all afternoon.",
+              "vi": "Một cơn bão bất ngờ buộc chúng tôi phải ở trong nhà cả buổi chiều."
+            },
+            {
+              "en": "Coastal towns often prepare early whenever a tropical storm approaches the mainland.",
+              "vi": "Các thị trấn ven biển thường chuẩn bị sớm mỗi khi bão nhiệt đới tiến vào đất liền."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "tropical storm",
+              "vi": "bão nhiệt đới"
+            },
+            {
+              "phrase": "severe storm",
+              "vi": "cơn bão dữ dội"
+            }
+          ],
+          "synonyms": [
+            "tempest",
+            "gale"
+          ],
+          "antonyms": [
+            "calm"
+          ],
+          "family": [
+            "stormy (adj)"
+          ],
+          "img": "🌩️"
+        },
+        {
+          "word": "flood",
+          "ipa": "/flʌd/",
+          "pos": "n, v",
+          "posVi": "Danh từ đếm được · Động từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "lũ lụt; làm ngập lụt",
+          "usage": "Danh từ chỉ hiện tượng ngập lụt (flash flood, severe floods). Động từ: rivers flood the town / streets are flooded.",
+          "ieltsUse": "Speaking & Writing Task 2 về thiên tai và hạ tầng thoát nước đô thị.",
+          "pitfall": "Chú ý phát âm /flʌd/ (nguyên âm /ʌ/ giống \"blood\"), không đọc thành /fluːd/.",
+          "example": "Heavy rain caused a serious flood in the city centre.",
+          "example_vi": "Mưa lớn đã gây ra trận lụt nghiêm trọng ở trung tâm thành phố.",
+          "examples": [
+            {
+              "en": "Heavy rain caused a serious flood in the city centre.",
+              "vi": "Mưa lớn đã gây ra trận lụt nghiêm trọng ở trung tâm thành phố."
+            },
+            {
+              "en": "Many low-lying neighbourhoods flood quickly whenever drainage systems are blocked by rubbish.",
+              "vi": "Nhiều khu dân cư vùng trũng bị ngập nhanh mỗi khi hệ thống thoát nước bị rác làm tắc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "flash flood",
+              "vi": "lũ quét"
+            },
+            {
+              "phrase": "severe flood",
+              "vi": "lũ lụt nghiêm trọng"
+            }
+          ],
+          "synonyms": [
+            "deluge",
+            "inundation"
+          ],
+          "antonyms": [
+            "drought"
+          ],
+          "family": [
+            "flooding (n)",
+            "flooded (adj)"
+          ],
+          "img": "🌊"
+        },
+        {
+          "word": "temperature",
+          "ipa": "/ˈtemprətʃə/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "nhiệt độ",
+          "usage": "Đi với động từ: rise, drop, fall, reach (temperatures rise above 38°C); cũng dùng cho sốt (have a high temperature).",
+          "ieltsUse": "Writing Task 1 (biểu đồ khí hậu) & Speaking Part 1 về mùa yêu thích.",
+          "pitfall": "Khi nói nhiệt độ tăng/giảm dùng \"high/low temperature\", tránh nói \"hot/cold temperature\".",
+          "example": "Summer temperatures often reach 38 degrees in Hanoi.",
+          "example_vi": "Nhiệt độ mùa hè ở Hà Nội thường lên tới 38 độ.",
+          "examples": [
+            {
+              "en": "Summer temperatures often reach 38 degrees in Hanoi.",
+              "vi": "Nhiệt độ mùa hè ở Hà Nội thường lên tới 38 độ."
+            },
+            {
+              "en": "Average global temperatures have risen steadily over the past fifty years.",
+              "vi": "Nhiệt độ trung bình toàn cầu đã tăng đều đặn trong suốt năm mươi năm qua."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "average temperature",
+              "vi": "nhiệt độ trung bình"
+            },
+            {
+              "phrase": "drop in temperature",
+              "vi": "sự giảm nhiệt độ"
+            }
+          ],
+          "synonyms": [
+            "heat level",
+            "warmth"
+          ],
+          "img": "🌡️"
+        },
+        {
+          "word": "humid",
+          "ipa": "/ˈhjuːmɪd/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "ẩm ướt, nồm ẩm",
+          "usage": "Mô tả không khí chứa nhiều hơi nước, đặc biệt khi nóng (hot and humid climate/summer).",
+          "ieltsUse": "Speaking Part 1 mô tả khí hậu nhiệt đới Việt Nam rất tự nhiên.",
+          "example": "The air feels very hot and humid in July.",
+          "example_vi": "Không khí tháng Bảy rất nóng và ẩm.",
+          "examples": [
+            {
+              "en": "The air feels very hot and humid in July.",
+              "vi": "Không khí tháng Bảy rất nóng và ẩm."
+            },
+            {
+              "en": "Living in a humid climate requires good ventilation to prevent mould inside houses.",
+              "vi": "Sống ở vùng khí hậu ẩm đòi hỏi thông gió tốt để ngăn nấm mốc trong nhà."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "hot and humid",
+              "vi": "nóng và ẩm"
+            },
+            {
+              "phrase": "humid climate",
+              "vi": "khí hậu ẩm ướt"
+            }
+          ],
+          "synonyms": [
+            "muggy",
+            "damp",
+            "steamy"
+          ],
+          "antonyms": [
+            "dry",
+            "arid"
+          ],
+          "family": [
+            "humidity (n)"
+          ],
+          "img": "💧"
+        },
+        {
+          "word": "breeze",
+          "ipa": "/briːz/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "làn gió nhẹ, gió mát",
+          "usage": "Chỉ gió nhẹ dễ chịu (cool/gentle/sea breeze), khác với \"gale/windstorm\" (gió giật mạnh).",
+          "ieltsUse": "Speaking Part 2 miêu tả buổi dạo chơi công viên hoặc bãi biển.",
+          "example": "A cool breeze blew from the sea in the evening.",
+          "example_vi": "Một làn gió mát thổi từ biển vào buổi tối.",
+          "examples": [
+            {
+              "en": "A cool breeze blew from the sea in the evening.",
+              "vi": "Một làn gió mát thổi từ biển vào buổi tối."
+            },
+            {
+              "en": "Walking by the river is refreshing when a gentle breeze cools the afternoon heat.",
+              "vi": "Đi dạo bên sông rất dễ chịu khi làn gió nhẹ làm dịu cái nóng buổi chiều."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "gentle breeze",
+              "vi": "làn gió nhẹ"
+            },
+            {
+              "phrase": "sea breeze",
+              "vi": "gió biển"
+            }
+          ],
+          "synonyms": [
+            "light wind",
+            "zephyr"
+          ],
+          "antonyms": [
+            "gale"
+          ],
+          "family": [
+            "breezy (adj)"
+          ],
+          "img": "🍃"
+        },
+        {
+          "word": "fog",
+          "ipa": "/fɒɡ/",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "sương mù dày",
+          "usage": "Danh từ không đếm được (thick/dense fog); dùng tính từ \"foggy\" để nói trời có sương mù (a foggy morning).",
+          "ieltsUse": "Speaking Part 1–2 về giao thông buổi sáng hoặc thời tiết vùng núi.",
+          "pitfall": "Không dùng \"a fog\" ở nghĩa chung; nói \"thick fog\" hoặc \"a patch of fog\".",
+          "example": "Thick fog made it difficult to see the road ahead.",
+          "example_vi": "Sương mù dày đặc khiến việc nhìn đường phía trước trở nên khó khăn.",
+          "examples": [
+            {
+              "en": "Thick fog made it difficult to see the road ahead.",
+              "vi": "Sương mù dày đặc khiến việc nhìn đường phía trước trở nên khó khăn."
+            },
+            {
+              "en": "Flights were delayed for three hours because dense fog covered the airport runway.",
+              "vi": "Các chuyến bay bị hoãn ba tiếng vì sương mù dày bao phủ đường băng sân bay."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "dense fog",
+              "vi": "sương mù dày đặc"
+            },
+            {
+              "phrase": "thick fog",
+              "vi": "sương mù dày"
+            }
+          ],
+          "synonyms": [
+            "mist",
+            "haze"
+          ],
+          "antonyms": [
+            "clear sky"
+          ],
+          "family": [
+            "foggy (adj)"
+          ],
+          "img": "🌫️"
+        },
+        {
+          "word": "shelter",
+          "ipa": "/ˈʃeltə/",
+          "pos": "n, v",
+          "posVi": "Danh từ · Động từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "nơi trú ẩn; che chở, trú",
+          "usage": "Dùng với động từ: take/seek/find shelter from + mưa/bão (trú khỏi cơn mưa/bão).",
+          "ieltsUse": "Speaking Part 2 (kể lần gặp mưa bất chợt) & Writing về cứu trợ thiên tai.",
+          "example": "We ran into a café to take shelter from the rain.",
+          "example_vi": "Chúng tôi chạy vào quán cà phê để trú mưa.",
+          "examples": [
+            {
+              "en": "We ran into a café to take shelter from the rain.",
+              "vi": "Chúng tôi chạy vào quán cà phê để trú mưa."
+            },
+            {
+              "en": "Local schools often serve as temporary shelters for families evacuated during typhoons.",
+              "vi": "Các trường học địa phương thường làm nơi trú ẩn tạm cho các gia đình sơ tán khi có bão."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "take shelter",
+              "vi": "tìm chỗ trú"
+            },
+            {
+              "phrase": "temporary shelter",
+              "vi": "nơi trú ẩn tạm thời"
+            }
+          ],
+          "synonyms": [
+            "refuge",
+            "safe haven"
+          ],
+          "family": [
+            "sheltered (adj)"
+          ],
+          "img": "⛺"
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "heavy rain",
+          "ipa": "/ˌhevi ˈreɪn/",
+          "posVi": "Cụm danh từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "mưa lớn, mưa như trút",
+          "usage": "Luôn dùng tính từ \"heavy\" (không dùng \"big rain\" hay \"strong rain\") để chỉ mưa to.",
+          "ieltsUse": "Speaking Part 1 & Writing về thời tiết và ngập lụt đô thị.",
+          "pitfall": "Lỗi người Việt hay gặp: nói \"big rain\" hoặc \"strong rain\" — chuẩn tiếng Anh là \"heavy rain\".",
+          "example": "Heavy rain caused traffic jams across the city.",
+          "example_vi": "Mưa lớn đã gây tắc đường khắp thành phố.",
+          "examples": [
+            {
+              "en": "Heavy rain caused traffic jams across the city.",
+              "vi": "Mưa lớn đã gây tắc đường khắp thành phố."
+            },
+            {
+              "en": "Drivers should slow down during heavy rain because wet roads reduce tyre grip.",
+              "vi": "Tài xế nên giảm tốc độ khi mưa lớn vì đường ướt làm giảm độ bám của lốp."
+            }
+          ],
+          "synonyms": [
+            "downpour",
+            "torrential rain"
+          ],
+          "img": "🌧️"
+        },
+        {
+          "phrase": "clear sky",
+          "ipa": "/ˌklɪə ˈskaɪ/",
+          "posVi": "Cụm danh từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "bầu trời quang đãng",
+          "usage": "Dùng số ít (a clear sky) hoặc số nhiều (clear skies) trong dự báo thời tiết.",
+          "ieltsUse": "Speaking Part 1–2 mô tả thời tiết đẹp để đi du lịch.",
+          "example": "We woke up to a bright, clear sky on Sunday morning.",
+          "example_vi": "Chúng tôi thức dậy với bầu trời sáng và quang đãng vào sáng Chủ nhật.",
+          "examples": [
+            {
+              "en": "We woke up to a bright, clear sky on Sunday morning.",
+              "vi": "Chúng tôi thức dậy với bầu trời sáng và quang đãng vào sáng Chủ nhật."
+            },
+            {
+              "en": "Autumn brings cool mornings and clear skies, making it ideal for outdoor photography.",
+              "vi": "Mùa thu mang đến những buổi sáng mát mẻ và trời quang, rất lý tưởng để chụp ảnh ngoài trời."
+            }
+          ],
+          "synonyms": [
+            "cloudless sky",
+            "blue sky"
+          ],
+          "img": "☀️"
+        },
+        {
+          "phrase": "strong wind",
+          "ipa": "/ˌstrɒŋ ˈwɪnd/",
+          "posVi": "Cụm danh từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "gió mạnh",
+          "usage": "Đi với \"strong/high winds\" (khác với mưa dùng \"heavy rain\").",
+          "ieltsUse": "Speaking & Listening về cảnh báo thời tiết xấu.",
+          "pitfall": "Mưa dùng \"heavy rain\", còn gió dùng \"strong wind\" — không đảo ngược thành \"heavy wind\".",
+          "example": "Strong winds knocked down several trees in the park.",
+          "example_vi": "Gió mạnh đã quật đổ vài cái cây trong công viên.",
+          "examples": [
+            {
+              "en": "Strong winds knocked down several trees in the park.",
+              "vi": "Gió mạnh đã quật đổ vài cái cây trong công viên."
+            },
+            {
+              "en": "Fishermen are advised to return to shore whenever strong winds are forecast.",
+              "vi": "Ngư dân được khuyến cáo quay vào bờ mỗi khi dự báo có gió mạnh."
+            }
+          ],
+          "synonyms": [
+            "high winds",
+            "gale-force winds"
+          ],
+          "img": "💨"
+        },
+        {
+          "phrase": "change suddenly",
+          "ipa": "/tʃeɪndʒ ˈsʌdənli/",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "thay đổi đột ngột",
+          "usage": "Thường dùng với chủ ngữ \"the weather\" (the weather can change suddenly).",
+          "ieltsUse": "Speaking Part 1 nói về thời tiết thất thường trong ngày.",
+          "example": "Mountain weather can change suddenly within minutes.",
+          "example_vi": "Thời tiết vùng núi có thể thay đổi đột ngột chỉ trong vài phút.",
+          "examples": [
+            {
+              "en": "Mountain weather can change suddenly within minutes.",
+              "vi": "Thời tiết vùng núi có thể thay đổi đột ngột chỉ trong vài phút."
+            },
+            {
+              "en": "Because the weather changes suddenly in spring, carrying a light umbrella is always wise.",
+              "vi": "Vì thời tiết mùa xuân thay đổi đột ngột, mang theo một chiếc ô nhẹ luôn là lựa chọn khôn ngoan."
+            }
+          ],
+          "synonyms": [
+            "shift abruptly",
+            "turn unexpectedly"
+          ],
+          "img": "🌦️"
+        },
+        {
+          "phrase": "get soaked",
+          "ipa": "/ɡet səʊkt/",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "informal",
+          "meaning": "bị ướt sũng",
+          "usage": "Cấu trúc: get soaked (to the skin) = ướt như chuột lột, rất tự nhiên trong văn nói.",
+          "ieltsUse": "Speaking Part 2 kể kỷ niệm bị mắc mưa.",
+          "example": "I forgot my raincoat and got soaked on the way home.",
+          "example_vi": "Tôi quên áo mưa nên bị ướt sũng trên đường về nhà.",
+          "examples": [
+            {
+              "en": "I forgot my raincoat and got soaked on the way home.",
+              "vi": "Tôi quên áo mưa nên bị ướt sũng trên đường về nhà."
+            },
+            {
+              "en": "Even though we waited under a tree, we still got soaked during the sudden downpour.",
+              "vi": "Dù đã đứng chờ dưới gốc cây, chúng tôi vẫn bị ướt sũng trong trận mưa rào bất chợt."
+            }
+          ],
+          "synonyms": [
+            "get drenched",
+            "be soaking wet"
+          ],
+          "img": "☔"
+        }
+      ]
+    },
+    {
+      "lesson": "Weather & Natural Disasters · B1",
+      "topic": "weather",
+      "level": "B1",
+      "vocab": [
+        {
+          "word": "drought",
+          "ipa": "/draʊt/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "meaning": "hạn hán kéo dài",
+          "usage": "Chỉ thời kỳ thiếu mưa kéo dài gây khô hạn (a severe/prolonged drought; suffer from drought).",
+          "ieltsUse": "Writing Task 2 về biến đổi khí hậu, nông nghiệp và khan hiếm nước.",
+          "pitfall": "Phát âm là /draʊt/ (vần với \"out\"), không đọc nhầm thành \"draft\" (/drɑːft/).",
+          "example": "Farmers lost half their crops because of the long drought.",
+          "example_vi": "Nông dân mất một nửa mùa màng vì đợt hạn hán kéo dài.",
+          "examples": [
+            {
+              "en": "Farmers lost half their crops because of the long drought.",
+              "vi": "Nông dân mất một nửa mùa màng vì đợt hạn hán kéo dài."
+            },
+            {
+              "en": "Prolonged droughts in southern regions have forced communities to adopt water-saving irrigation.",
+              "vi": "Hạn hán kéo dài ở các vùng phía Nam đã buộc cộng đồng áp dụng tưới tiêu tiết kiệm nước."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "prolonged drought",
+              "vi": "hạn hán kéo dài"
+            },
+            {
+              "phrase": "suffer from drought",
+              "vi": "chịu ảnh hưởng bởi hạn hán"
+            }
+          ],
+          "synonyms": [
+            "dry spell",
+            "water shortage"
+          ],
+          "antonyms": [
+            "flood"
+          ],
+          "img": "🏜️"
+        },
+        {
+          "word": "earthquake",
+          "ipa": "/ˈɜːθkweɪk/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "trận động đất",
+          "usage": "Động từ đi kèm: an earthquake strikes/hits/shakes + địa điểm; survive an earthquake.",
+          "ieltsUse": "Reading & Writing về quy hoạch xây dựng chống thiên tai.",
+          "example": "A powerful earthquake struck the island early this morning.",
+          "example_vi": "Một trận động đất mạnh đã xảy ra trên đảo sáng sớm nay.",
+          "examples": [
+            {
+              "en": "A powerful earthquake struck the island early this morning.",
+              "vi": "Một trận động đất mạnh đã xảy ra trên đảo sáng sớm nay."
+            },
+            {
+              "en": "Countries located along fault lines enforce strict building codes to withstand major earthquakes.",
+              "vi": "Các quốc gia nằm dọc đứt gãy địa chất áp dụng quy chuẩn xây dựng nghiêm ngặt để chống chọi động đất lớn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "major earthquake",
+              "vi": "trận động đất lớn"
+            },
+            {
+              "phrase": "earthquake-resistant building",
+              "vi": "tòa nhà chống động đất"
+            }
+          ],
+          "synonyms": [
+            "tremor",
+            "seismic event"
+          ],
+          "img": "🌋"
+        },
+        {
+          "word": "heatwave",
+          "ipa": "/ˈhiːtweɪv/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "đợt nắng nóng gay gắt kéo dài",
+          "usage": "Viết liền \"heatwave\" (Anh-Anh) hoặc tách \"heat wave\" (Anh-Mỹ); đi với experience/endure a heatwave.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về hiện tượng nóng lên toàn cầu và sức khỏe người già.",
+          "example": "Electricity demand soared during the week-long heatwave.",
+          "example_vi": "Nhu cầu điện tăng vọt trong đợt nắng nóng kéo dài một tuần.",
+          "examples": [
+            {
+              "en": "Electricity demand soared during the week-long heatwave.",
+              "vi": "Nhu cầu điện tăng vọt trong đợt nắng nóng kéo dài một tuần."
+            },
+            {
+              "en": "Urban heatwaves pose serious health risks to elderly residents living without air conditioning.",
+              "vi": "Các đợt nắng nóng đô thị gây rủi ro sức khỏe nghiêm trọng cho người cao tuổi sống không có điều hòa."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "extreme heatwave",
+              "vi": "đợt nắng nóng cực đoan"
+            },
+            {
+              "phrase": "endure a heatwave",
+              "vi": "chịu đựng đợt nắng nóng"
+            }
+          ],
+          "synonyms": [
+            "scorching spell",
+            "hot spell"
+          ],
+          "antonyms": [
+            "cold snap"
+          ],
+          "img": "🔥"
+        },
+        {
+          "word": "typhoon",
+          "ipa": "/taɪˈfuːn/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "bão lớn (khu vực Tây Thái Bình Dương)",
+          "usage": "Cùng bản chất với \"hurricane\" (Đại Tây Dương) và \"cyclone\" (Ấn Độ Dương), chuyên dùng cho châu Á.",
+          "ieltsUse": "Speaking & Writing khi nhắc đến bão tại Việt Nam, Nhật Bản, Philippines.",
+          "pitfall": "Nói về bão ở Việt Nam hoặc Đông Á nên dùng \"typhoon\" thay vì \"hurricane\" để chính xác địa lý.",
+          "example": "Schools closed for two days as the typhoon approached.",
+          "example_vi": "Trường học đóng cửa hai ngày khi cơn bão lớn tiến gần.",
+          "examples": [
+            {
+              "en": "Schools closed for two days as the typhoon approached.",
+              "vi": "Trường học đóng cửa hai ngày khi cơn bão lớn tiến gần."
+            },
+            {
+              "en": "Early warning systems have significantly reduced casualties caused by annual coastal typhoons.",
+              "vi": "Hệ thống cảnh báo sớm đã giảm đáng kể thương vong do các cơn bão ven biển hằng năm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "coastal typhoon",
+              "vi": "bão ven biển"
+            },
+            {
+              "phrase": "typhoon warning",
+              "vi": "cảnh báo bão"
+            }
+          ],
+          "synonyms": [
+            "hurricane",
+            "cyclone"
+          ],
+          "img": "🌀"
+        },
+        {
+          "word": "landslide",
+          "ipa": "/ˈlændslaɪd/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "sạt lở đất",
+          "usage": "Đi với động từ trigger/cause a landslide (gây sạt lở đất); cũng có nghĩa bóng trong chính trị (thắng áp đảo).",
+          "ieltsUse": "Writing Task 2 về phá rừng vùng núi và giao thông mùa mưa.",
+          "example": "Continuous rain triggered a landslide that blocked the mountain road.",
+          "example_vi": "Mưa liên tục đã gây ra sạt lở đất chắn ngang con đường núi.",
+          "examples": [
+            {
+              "en": "Continuous rain triggered a landslide that blocked the mountain road.",
+              "vi": "Mưa liên tục đã gây ra sạt lở đất chắn ngang con đường núi."
+            },
+            {
+              "en": "Deforestation on steep hillsides dramatically increases the likelihood of deadly landslides.",
+              "vi": "Nạn phá rừng trên sườn dốc làm tăng mạnh nguy cơ xảy ra những vụ sạt lở chết người."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "trigger a landslide",
+              "vi": "kích hoạt sạt lở đất"
+            },
+            {
+              "phrase": "deadly landslide",
+              "vi": "vụ sạt lở chết người"
+            }
+          ],
+          "synonyms": [
+            "mudslide",
+            "rockslide"
+          ],
+          "img": "⛰️"
+        },
+        {
+          "word": "evacuate",
+          "ipa": "/ɪˈvækjueɪt/",
+          "pos": "v",
+          "posVi": "Ngoại động từ · Nội động từ",
+          "level": "B1",
+          "register": "formal",
+          "meaning": "sơ tán, di dời khẩn cấp",
+          "usage": "Dùng được cho cả người lẫn địa điểm: evacuate residents from coastal areas / evacuate the building.",
+          "ieltsUse": "Listening & Reading về ứng phó khẩn cấp trước bão lũ.",
+          "pitfall": "Chú ý: \"evacuate people from X\" (đưa người ra khỏi X), không viết \"evacuate people to X\" nếu thiếu điểm đi.",
+          "example": "Authorities evacuated thousands of villagers before the river overflowed.",
+          "example_vi": "Chính quyền đã sơ tán hàng nghìn người dân trước khi sông tràn bờ.",
+          "examples": [
+            {
+              "en": "Authorities evacuated thousands of villagers before the river overflowed.",
+              "vi": "Chính quyền đã sơ tán hàng nghìn người dân trước khi sông tràn bờ."
+            },
+            {
+              "en": "Residents were ordered to evacuate immediately once the volcano showed signs of erupting.",
+              "vi": "Người dân được lệnh sơ tán ngay lập tức khi núi lửa có dấu hiệu phun trào."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "evacuate residents",
+              "vi": "sơ tán cư dân"
+            },
+            {
+              "phrase": "emergency evacuation",
+              "vi": "cuộc sơ tán khẩn cấp"
+            }
+          ],
+          "synonyms": [
+            "relocate",
+            "clear out"
+          ],
+          "antonyms": [
+            "remain"
+          ],
+          "family": [
+            "evacuation (n)",
+            "evacuee (n)"
+          ],
+          "img": "🚨"
+        },
+        {
+          "word": "seasonal",
+          "ipa": "/ˈsiːzənl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "formal",
+          "meaning": "theo mùa, mang tính thời vụ",
+          "usage": "Đứng trước danh từ: seasonal weather, seasonal rain, seasonal flu, seasonal jobs.",
+          "ieltsUse": "Writing Task 1 (mô tả biến động theo mùa) & Speaking Part 1.",
+          "example": "Northern Vietnam experiences clear seasonal changes in temperature.",
+          "example_vi": "Miền Bắc Việt Nam có sự thay đổi nhiệt độ rõ rệt theo mùa.",
+          "examples": [
+            {
+              "en": "Northern Vietnam experiences clear seasonal changes in temperature.",
+              "vi": "Miền Bắc Việt Nam có sự thay đổi nhiệt độ rõ rệt theo mùa."
+            },
+            {
+              "en": "Seasonal monsoon rains are vital for rice cultivation across Southeast Asia.",
+              "vi": "Mưa gió mùa theo mùa đóng vai trò sống còn đối với việc trồng lúa khắp Đông Nam Á."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "seasonal changes",
+              "vi": "sự thay đổi theo mùa"
+            },
+            {
+              "phrase": "seasonal rainfall",
+              "vi": "lượng mưa theo mùa"
+            }
+          ],
+          "synonyms": [
+            "periodic",
+            "cyclical"
+          ],
+          "antonyms": [
+            "year-round"
+          ],
+          "family": [
+            "season (n)",
+            "seasonally (adv)"
+          ],
+          "img": "🍂"
+        },
+        {
+          "word": "visibility",
+          "ipa": "/ˌvɪzəˈbɪləti/",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "meaning": "tầm nhìn (khi lái xe, bay)",
+          "usage": "Đi với tính từ: poor/low/reduced/zero visibility (tầm nhìn kém/bằng không).",
+          "ieltsUse": "Listening Part 1–2 về bản tin giao thông và thời tiết.",
+          "example": "Poor visibility in the fog caused several minor accidents.",
+          "example_vi": "Tầm nhìn kém trong sương mù đã gây ra vài vụ tai nạn nhỏ.",
+          "examples": [
+            {
+              "en": "Poor visibility in the fog caused several minor accidents.",
+              "vi": "Tầm nhìn kém trong sương mù đã gây ra vài vụ tai nạn nhỏ."
+            },
+            {
+              "en": "Heavy snowstorms reduced visibility on the motorway to less than twenty metres.",
+              "vi": "Bão tuyết lớn làm giảm tầm nhìn trên đường cao tốc xuống dưới hai mươi mét."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "poor visibility",
+              "vi": "tầm nhìn kém"
+            },
+            {
+              "phrase": "reduce visibility",
+              "vi": "làm giảm tầm nhìn"
+            }
+          ],
+          "synonyms": [
+            "clarity",
+            "sight range"
+          ],
+          "family": [
+            "visible (adj)",
+            "invisible (adj)"
+          ],
+          "img": "👁️"
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "extreme weather",
+          "ipa": "/ɪkˌstriːm ˈweðə/",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B1",
+          "register": "formal",
+          "meaning": "thời tiết cực đoan",
+          "usage": "Thường đi với \"events\": extreme weather events (các hiện tượng thời tiết cực đoan như bão lớn, hạn hán).",
+          "ieltsUse": "Cụm từ khóa cốt lõi cho Writing Task 2 về biến đổi khí hậu (Band 7.0+).",
+          "example": "Extreme weather is becoming more frequent around the world.",
+          "example_vi": "Thời tiết cực đoan đang ngày càng xuất hiện thường xuyên trên toàn thế giới.",
+          "examples": [
+            {
+              "en": "Extreme weather is becoming more frequent around the world.",
+              "vi": "Thời tiết cực đoan đang ngày càng xuất hiện thường xuyên trên toàn thế giới."
+            },
+            {
+              "en": "Developing nations often lack the financial resources needed to recover from extreme weather events.",
+              "vi": "Các quốc gia đang phát triển thường thiếu nguồn lực tài chính cần thiết để phục hồi sau các hiện tượng thời tiết cực đoan."
+            }
+          ],
+          "synonyms": [
+            "severe weather",
+            "harsh climate events"
+          ],
+          "img": "🌪️"
+        },
+        {
+          "phrase": "issue a warning",
+          "ipa": "/ˌɪʃuː ə ˈwɔːnɪŋ/",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "formal",
+          "meaning": "ban hành cảnh báo",
+          "usage": "Dùng động từ học thuật \"issue\" (cấp/ban hành) đi với warning/alert.",
+          "ieltsUse": "Reading & Writing về vai trò của chính phủ trong phòng chống thiên tai.",
+          "example": "The meteorological office issued a storm warning last night.",
+          "example_vi": "Cơ quan khí tượng đã ban hành cảnh báo bão tối qua.",
+          "examples": [
+            {
+              "en": "The meteorological office issued a storm warning last night.",
+              "vi": "Cơ quan khí tượng đã ban hành cảnh báo bão tối qua."
+            },
+            {
+              "en": "Governments must issue timely warnings via mobile alerts so citizens can protect their families.",
+              "vi": "Chính phủ phải phát đi cảnh báo kịp thời qua tin nhắn di động để người dân bảo vệ gia đình."
+            }
+          ],
+          "synonyms": [
+            "send out an alert",
+            "release a caution"
+          ],
+          "img": "📢"
+        },
+        {
+          "phrase": "cause widespread damage",
+          "ipa": "/kɔːz ˌwaɪdspred ˈdæmɪdʒ/",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "formal",
+          "meaning": "gây thiệt hại trên diện rộng",
+          "usage": "Chú ý \"damage\" là danh từ không đếm được — KHÔNG thêm \"s\" (chỉ có \"damages\" trong luật = tiền bồi thường).",
+          "ieltsUse": "Writing Task 2 mô tả hậu quả thiên tai với độ trang trọng cao.",
+          "pitfall": "Tuyệt đối không viết \"widespread damages\" khi nói về thiệt hại vật chất; dùng \"damage\" không đếm được.",
+          "example": "The typhoon caused widespread damage to bridges and homes.",
+          "example_vi": "Cơn bão đã gây thiệt hại trên diện rộng cho cầu cống và nhà cửa.",
+          "examples": [
+            {
+              "en": "The typhoon caused widespread damage to bridges and homes.",
+              "vi": "Cơn bão đã gây thiệt hại trên diện rộng cho cầu cống và nhà cửa."
+            },
+            {
+              "en": "Uncontrolled flooding can cause widespread damage to both agricultural land and public infrastructure.",
+              "vi": "Lũ lụt mất kiểm soát có thể gây thiệt hại diện rộng cho cả đất nông nghiệp lẫn hạ tầng công cộng."
+            }
+          ],
+          "synonyms": [
+            "inflict extensive destruction",
+            "lead to severe losses"
+          ],
+          "img": "🏚️"
+        },
+        {
+          "phrase": "emergency relief",
+          "ipa": "/ɪˌmɜːdʒənsi rɪˈliːf/",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B1",
+          "register": "formal",
+          "meaning": "cứu trợ khẩn cấp",
+          "usage": "Đi với động từ: provide/deliver/send emergency relief (cung cấp hàng cứu trợ khẩn cấp).",
+          "ieltsUse": "Writing Task 2 về hợp tác quốc tế hỗ trợ vùng thiên tai.",
+          "example": "Volunteers delivered emergency relief to the flooded villages.",
+          "example_vi": "Tình nguyện viên đã chuyển hàng cứu trợ khẩn cấp tới các ngôi làng bị ngập.",
+          "examples": [
+            {
+              "en": "Volunteers delivered emergency relief to the flooded villages.",
+              "vi": "Tình nguyện viên đã chuyển hàng cứu trợ khẩn cấp tới các ngôi làng bị ngập."
+            },
+            {
+              "en": "International agencies coordinate emergency relief to supply clean water, food, and medicine after earthquakes.",
+              "vi": "Các tổ chức quốc tế điều phối cứu trợ khẩn cấp để cung cấp nước sạch, lương thực và thuốc men sau động đất."
+            }
+          ],
+          "synonyms": [
+            "disaster aid",
+            "humanitarian assistance"
+          ],
+          "img": "🚑"
+        },
+        {
+          "phrase": "power outage",
+          "ipa": "/ˈpaʊə ˌaʊtɪdʒ/",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "mất điện diện rộng",
+          "usage": "Tương đương \"power cut\" (Anh-Anh); đi với experience/suffer a power outage.",
+          "ieltsUse": "Speaking Part 2 & Listening về sự cố sau bão lớn.",
+          "example": "The severe storm led to a six-hour power outage.",
+          "example_vi": "Cơn bão dữ dội đã dẫn đến tình trạng mất điện kéo dài sáu tiếng.",
+          "examples": [
+            {
+              "en": "The severe storm led to a six-hour power outage.",
+              "vi": "Cơn bão dữ dội đã dẫn đến tình trạng mất điện kéo dài sáu tiếng."
+            },
+            {
+              "en": "Hospitals rely on backup generators to operate safely during prolonged power outages.",
+              "vi": "Các bệnh viện dựa vào máy phát điện dự phòng để vận hành an toàn trong những đợt mất điện kéo dài."
+            }
+          ],
+          "synonyms": [
+            "power cut",
+            "blackout"
+          ],
+          "img": "🔌"
+        }
+      ],
+      "reading": [
+        {
+          "title": "Early Warnings Save Lives",
+          "text": "Over the past thirty years, weather forecasting technology has transformed how coastal communities prepare for typhoons. Satellites now track storm paths days before they reach land, allowing meteorological agencies to issue timely warnings via television, radio, and mobile text alerts.\n\nAlthough extreme weather events are becoming more intense, the number of casualties in many Asian countries has fallen sharply. When local authorities combine accurate forecasts with clear evacuation plans and sturdy community shelters, families have enough time to move to higher ground and protect essential supplies.",
+          "questions": [
+            {
+              "q": "How do satellites help coastal communities?",
+              "options": [
+                "They stop storms from forming",
+                "They track storm paths days in advance",
+                "They rebuild damaged houses",
+                "They lower sea temperatures"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What has happened to casualty numbers in many Asian countries?",
+              "options": [
+                "They have stayed unchanged",
+                "They have doubled",
+                "They have fallen sharply",
+                "They are no longer recorded"
+              ],
+              "answer": 2
+            },
+            {
+              "q": "What makes early warnings most effective according to the passage?",
+              "options": [
+                "Combining them with evacuation plans and shelters",
+                "Broadcasting only on television",
+                "Waiting until the storm arrives",
+                "Closing airports permanently"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Weather & Natural Disasters · B2",
+      "topic": "weather",
+      "level": "B2",
+      "vocab": [
+        {
+          "word": "catastrophic",
+          "ipa": "/ˌkætəˈstrɒfɪk/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "meaning": "mang tính thảm họa, tàn khốc",
+          "usage": "Mức độ rất mạnh, thường đi với danh từ: catastrophic consequences/flooding/impact/losses.",
+          "ieltsUse": "Writing Task 2 nâng cấp từ \"very bad/terrible\" lên Band 7.5+ khi phân tích thiên tai.",
+          "pitfall": "Không dùng \"very catastrophic\" vì bản thân tính từ này đã mang mức độ cực đại (extreme adjective).",
+          "example": "The tsunami had catastrophic consequences for coastal towns.",
+          "example_vi": "Sóng thần đã gây ra những hậu quả thảm khốc cho các thị trấn ven biển.",
+          "examples": [
+            {
+              "en": "The tsunami had catastrophic consequences for coastal towns.",
+              "vi": "Sóng thần đã gây ra những hậu quả thảm khốc cho các thị trấn ven biển."
+            },
+            {
+              "en": "Without urgent climate action, rising sea levels could trigger catastrophic displacement of millions of people.",
+              "vi": "Nếu không hành động khẩn cấp về khí hậu, mực nước biển dâng có thể gây ra cuộc di dời thảm khốc của hàng triệu người."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "catastrophic consequences",
+              "vi": "hậu quả thảm khốc"
+            },
+            {
+              "phrase": "catastrophic impact",
+              "vi": "tác động tàn khốc"
+            }
+          ],
+          "synonyms": [
+            "devastating",
+            "disastrous",
+            "calamitous"
+          ],
+          "antonyms": [
+            "minor",
+            "harmless"
+          ],
+          "family": [
+            "catastrophe (n)",
+            "catastrophically (adv)"
+          ],
+          "img": "💥"
+        },
+        {
+          "word": "resilient",
+          "ipa": "/rɪˈzɪliənt/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "meaning": "kiên cường, có sức chống chịu và phục hồi nhanh",
+          "usage": "Dùng cho cả con người, cộng đồng lẫn hạ tầng: resilient infrastructure / be resilient to climate shocks.",
+          "ieltsUse": "Writing Task 2 chủ đề phát triển bền vững và quy hoạch đô thị chống biến đổi khí hậu.",
+          "example": "Coastal cities must invest in resilient infrastructure.",
+          "example_vi": "Các thành phố ven biển phải đầu tư vào hạ tầng có sức chống chịu cao.",
+          "examples": [
+            {
+              "en": "Coastal cities must invest in resilient infrastructure.",
+              "vi": "Các thành phố ven biển phải đầu tư vào hạ tầng có sức chống chịu cao."
+            },
+            {
+              "en": "Farmers are planting drought-resilient rice varieties to safeguard harvests against unpredictable rainfall.",
+              "vi": "Nông dân đang trồng các giống lúa chịu hạn để bảo vệ mùa màng trước lượng mưa khó lường."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "resilient infrastructure",
+              "vi": "hạ tầng chống chịu tốt"
+            },
+            {
+              "phrase": "climate-resilient",
+              "vi": "thích ứng tốt với khí hậu"
+            }
+          ],
+          "synonyms": [
+            "adaptable",
+            "robust",
+            "hardy"
+          ],
+          "antonyms": [
+            "fragile",
+            "vulnerable"
+          ],
+          "family": [
+            "resilience (n)"
+          ],
+          "img": "🛡️"
+        },
+        {
+          "word": "vulnerable",
+          "ipa": "/ˈvʌlnərəbl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "meaning": "dễ bị tổn thương, dễ chịu tác động xấu",
+          "usage": "Luôn đi với giới từ \"to\": be vulnerable to floods/climate change/extreme heat.",
+          "ieltsUse": "Từ vựng vàng cho Writing Task 2 khi bàn về nhóm yếu thế hoặc vùng trũng ven biển.",
+          "pitfall": "Sai giới từ phổ biến: viết \"vulnerable with/for\" — chuẩn học thuật là \"vulnerable TO\".",
+          "example": "Low-lying delta regions are especially vulnerable to rising sea levels.",
+          "example_vi": "Các vùng đồng bằng trũng đặc biệt dễ bị tổn thương trước mực nước biển dâng.",
+          "examples": [
+            {
+              "en": "Low-lying delta regions are especially vulnerable to rising sea levels.",
+              "vi": "Các vùng đồng bằng trũng đặc biệt dễ bị tổn thương trước mực nước biển dâng."
+            },
+            {
+              "en": "Elderly citizens and outdoor workers remain the most vulnerable groups during prolonged summer heatwaves.",
+              "vi": "Người cao tuổi và lao động ngoài trời vẫn là những nhóm dễ tổn thương nhất trong các đợt nắng nóng mùa hè kéo dài."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "vulnerable to flooding",
+              "vi": "dễ bị tổn thương trước lũ lụt"
+            },
+            {
+              "phrase": "vulnerable communities",
+              "vi": "các cộng đồng dễ bị tổn thương"
+            }
+          ],
+          "synonyms": [
+            "susceptible",
+            "exposed",
+            "at risk"
+          ],
+          "antonyms": [
+            "protected",
+            "resilient"
+          ],
+          "family": [
+            "vulnerability (n)"
+          ],
+          "img": "⚠️"
+        },
+        {
+          "word": "unpredictable",
+          "ipa": "/ˌʌnprɪˈdɪktəbl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "khó lường, không thể đoán trước",
+          "usage": "Đi với danh từ: unpredictable weather/rainfall/patterns/climate.",
+          "ieltsUse": "Speaking Part 3 & Writing Task 2 về sự thất thường của thời tiết hiện đại.",
+          "example": "Climate change has made seasonal rainfall increasingly unpredictable.",
+          "example_vi": "Biến đổi khí hậu đã khiến lượng mưa theo mùa ngày càng khó lường.",
+          "examples": [
+            {
+              "en": "Climate change has made seasonal rainfall increasingly unpredictable.",
+              "vi": "Biến đổi khí hậu đã khiến lượng mưa theo mùa ngày càng khó lường."
+            },
+            {
+              "en": "Unpredictable weather patterns complicate long-term planning for both agriculture and tourism.",
+              "vi": "Các hình thái thời tiết khó lường làm phức tạp hóa việc lập kế hoạch dài hạn cho cả nông nghiệp lẫn du lịch."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "unpredictable weather",
+              "vi": "thời tiết khó lường"
+            },
+            {
+              "phrase": "unpredictable patterns",
+              "vi": "các quy luật khó đoán"
+            }
+          ],
+          "synonyms": [
+            "erratic",
+            "volatile",
+            "changeable"
+          ],
+          "antonyms": [
+            "predictable",
+            "stable"
+          ],
+          "family": [
+            "predict (v)",
+            "unpredictability (n)"
+          ],
+          "img": "🎲"
+        },
+        {
+          "word": "infrastructure",
+          "ipa": "/ˈɪnfrəstrʌktʃə/",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "meaning": "cơ sở hạ tầng (điện, đường, đê điều, thoát nước)",
+          "usage": "Danh từ không đếm được trong đa số ngữ cảnh học thuật (upgrade/strengthen/damage infrastructure).",
+          "ieltsUse": "Writing Task 2 mọi chủ đề đô thị, giao thông và phòng chống thiên tai.",
+          "pitfall": "Không thêm \"s\" thành \"infrastructures\" trong văn viết IELTS tiêu chuẩn.",
+          "example": "Modernising drainage infrastructure is essential to prevent urban floods.",
+          "example_vi": "Hiện đại hóa hạ tầng thoát nước là điều thiết yếu để ngăn ngập lụt đô thị.",
+          "examples": [
+            {
+              "en": "Modernising drainage infrastructure is essential to prevent urban floods.",
+              "vi": "Hiện đại hóa hạ tầng thoát nước là điều thiết yếu để ngăn ngập lụt đô thị."
+            },
+            {
+              "en": "Severe cyclones frequently destroy vital transport and communication infrastructure, delaying rescue efforts.",
+              "vi": "Bão lớn thường phá hủy hạ tầng giao thông và liên lạc thiết yếu, làm chậm nỗ lực cứu hộ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "drainage infrastructure",
+              "vi": "hạ tầng thoát nước"
+            },
+            {
+              "phrase": "public infrastructure",
+              "vi": "cơ sở hạ tầng công cộng"
+            }
+          ],
+          "synonyms": [
+            "public facilities",
+            "utilities"
+          ],
+          "img": "🏗️"
+        },
+        {
+          "word": "precipitation",
+          "ipa": "/prɪˌsɪpɪˈteɪʃn/",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "meaning": "lượng giáng thủy (mưa, tuyết, mưa đá rơi xuống)",
+          "usage": "Từ chuyên ngành khí tượng, bao quát cả mưa lẫn tuyết; rất hay xuất hiện trong Reading & Task 1 biểu đồ khí hậu.",
+          "ieltsUse": "Writing Task 1 biểu đồ lượng mưa theo tháng — thay thế học thuật cho \"rainfall\".",
+          "example": "Annual precipitation in the highlands exceeds 2,000 millimetres.",
+          "example_vi": "Lượng mưa hằng năm ở vùng cao nguyên vượt quá 2.000 milimét.",
+          "examples": [
+            {
+              "en": "Annual precipitation in the highlands exceeds 2,000 millimetres.",
+              "vi": "Lượng mưa hằng năm ở vùng cao nguyên vượt quá 2.000 milimét."
+            },
+            {
+              "en": "Changes in global precipitation patterns have left some regions parched while others face chronic flooding.",
+              "vi": "Sự thay đổi trong phân bố giáng thủy toàn cầu khiến một số vùng khô cằn trong khi vùng khác đối mặt ngập lụt triền miên."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "annual precipitation",
+              "vi": "lượng mưa hằng năm"
+            },
+            {
+              "phrase": "heavy precipitation",
+              "vi": "lượng giáng thủy lớn"
+            }
+          ],
+          "synonyms": [
+            "rainfall",
+            "downfall"
+          ],
+          "img": "📊"
+        },
+        {
+          "word": "aftermath",
+          "ipa": "/ˈɑːftəmæθ/",
+          "pos": "n",
+          "posVi": "Danh từ (thường dùng số ít)",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "hậu quả, tình cảnh ngay sau một biến cố/thiên tai",
+          "usage": "Luôn dùng trong cụm: in the aftermath of + thảm họa (sau cơn bão/động đất).",
+          "ieltsUse": "Writing Task 2 & Reading báo chí (Band 7.5+ collocation).",
+          "example": "Thousands were left homeless in the aftermath of the earthquake.",
+          "example_vi": "Hàng nghìn người mất nhà cửa sau trận động đất.",
+          "examples": [
+            {
+              "en": "Thousands were left homeless in the aftermath of the earthquake.",
+              "vi": "Hàng nghìn người mất nhà cửa sau trận động đất."
+            },
+            {
+              "en": "Mental health support is just as crucial as physical reconstruction in the aftermath of a major disaster.",
+              "vi": "Hỗ trợ sức khỏe tinh thần cũng quan trọng không kém tái thiết vật chất ngay sau một thảm họa lớn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "in the aftermath of",
+              "vi": "ngay sau hậu quả của"
+            },
+            {
+              "phrase": "immediate aftermath",
+              "vi": "giai đoạn ngay sau biến cố"
+            }
+          ],
+          "synonyms": [
+            "consequences",
+            "wake",
+            "fallout"
+          ],
+          "img": "🌫️"
+        },
+        {
+          "word": "erode",
+          "ipa": "/ɪˈrəʊd/",
+          "pos": "v",
+          "posVi": "Ngoại động từ · Nội động từ",
+          "level": "B2",
+          "register": "academic",
+          "meaning": "xói mòn, bào mòn (đất, bờ biển)",
+          "usage": "Dùng cả nghĩa đen (waves erode the coastline) và nghĩa bóng (erode public trust).",
+          "ieltsUse": "Writing Task 2 về xói lở bờ biển, sông ngòi do biến đổi khí hậu.",
+          "example": "Powerful ocean waves have gradually eroded the sandy coastline.",
+          "example_vi": "Những con sóng biển mạnh đã dần bào mòn bờ biển cát.",
+          "examples": [
+            {
+              "en": "Powerful ocean waves have gradually eroded the sandy coastline.",
+              "vi": "Những con sóng biển mạnh đã dần bào mòn bờ biển cát."
+            },
+            {
+              "en": "Removing mangrove forests leaves coastal soil exposed, allowing storms to erode farmland rapidly.",
+              "vi": "Chặt phá rừng ngập mặn khiến đất ven biển lộ thiên, để bão lũ nhanh chóng xói mòn đất canh tác."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "erode the coastline",
+              "vi": "xói mòn đường bờ biển"
+            },
+            {
+              "phrase": "soil erosion",
+              "vi": "xói mòn đất"
+            }
+          ],
+          "synonyms": [
+            "wear away",
+            "corrode"
+          ],
+          "antonyms": [
+            "fortify",
+            "build up"
+          ],
+          "family": [
+            "erosion (n)",
+            "erosive (adj)"
+          ],
+          "img": "🏖️"
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "natural calamity",
+          "ipa": "/ˌnætʃrəl kəˈlæməti/",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B2",
+          "register": "academic",
+          "meaning": "thiên tai thảm khốc",
+          "usage": "Cách paraphrase trang trọng cho \"natural disaster\" để tránh lặp từ trong bài viết.",
+          "ieltsUse": "Writing Task 2 chủ đề thiên tai & ngân sách ứng phó.",
+          "example": "No nation is completely immune to natural calamities.",
+          "example_vi": "Không quốc gia nào hoàn toàn miễn nhiễm với các thảm họa thiên nhiên.",
+          "examples": [
+            {
+              "en": "No nation is completely immune to natural calamities.",
+              "vi": "Không quốc gia nào hoàn toàn miễn nhiễm với các thảm họa thiên nhiên."
+            },
+            {
+              "en": "Preventive investment in seawalls costs far less than rebuilding cities after a natural calamity.",
+              "vi": "Đầu tư phòng ngừa vào đê chắn sóng tốn kém ít hơn nhiều so với xây lại thành phố sau một thiên tai thảm khốc."
+            }
+          ],
+          "synonyms": [
+            "natural disaster",
+            "environmental catastrophe"
+          ],
+          "img": "🌋"
+        },
+        {
+          "phrase": "early warning system",
+          "ipa": "/ˌɜːli ˈwɔːnɪŋ ˌsɪstəm/",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "hệ thống cảnh báo sớm",
+          "usage": "Đi với động từ: establish/upgrade/deploy an early warning system.",
+          "ieltsUse": "Writing Task 2 đề xuất giải pháp giảm thiểu thiệt hại thiên tai.",
+          "example": "An effective early warning system gives citizens crucial time to evacuate.",
+          "example_vi": "Một hệ thống cảnh báo sớm hiệu quả mang lại cho người dân thời gian quý báu để sơ tán.",
+          "examples": [
+            {
+              "en": "An effective early warning system gives citizens crucial time to evacuate.",
+              "vi": "Một hệ thống cảnh báo sớm hiệu quả mang lại cho người dân thời gian quý báu để sơ tán."
+            },
+            {
+              "en": "Wealthier countries should share satellite data to strengthen early warning systems in island nations.",
+              "vi": "Các nước giàu nên chia sẻ dữ liệu vệ tinh để củng cố hệ thống cảnh báo sớm ở các quốc đảo."
+            }
+          ],
+          "synonyms": [
+            "advance alert network",
+            "hazard detection system"
+          ],
+          "img": "📡"
+        },
+        {
+          "phrase": "disaster preparedness",
+          "ipa": "/dɪˌzɑːstə prɪˈpeədnes/",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B2",
+          "register": "academic",
+          "meaning": "sự sẵn sàng ứng phó thiên tai",
+          "usage": "Danh từ không đếm được; đi với invest in / improve / prioritise disaster preparedness.",
+          "ieltsUse": "Writing Task 2 lập luận phòng ngừa tốt hơn khắc phục hậu quả.",
+          "example": "Schools should teach basic disaster preparedness to every student.",
+          "example_vi": "Trường học nên dạy kỹ năng ứng phó thiên tai cơ bản cho mọi học sinh.",
+          "examples": [
+            {
+              "en": "Schools should teach basic disaster preparedness to every student.",
+              "vi": "Trường học nên dạy kỹ năng ứng phó thiên tai cơ bản cho mọi học sinh."
+            },
+            {
+              "en": "Investing in community disaster preparedness saves both lives and billions of dollars in recovery costs.",
+              "vi": "Đầu tư vào khả năng sẵn sàng ứng phó thiên tai của cộng đồng giúp cứu cả mạng người lẫn hàng tỷ đô la chi phí khắc phục."
+            }
+          ],
+          "synonyms": [
+            "emergency readiness",
+            "crisis planning"
+          ],
+          "img": "🎒"
+        },
+        {
+          "phrase": "rising sea levels",
+          "ipa": "/ˌraɪzɪŋ ˈsiː ˌlevlz/",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B2",
+          "register": "academic",
+          "meaning": "mực nước biển dâng cao",
+          "usage": "Thường dùng số nhiều \"levels\" trong văn phong khoa học và báo chí IELTS.",
+          "ieltsUse": "Writing Task 2 về biến đổi khí hậu và đồng bằng sông Cửu Long / các quốc đảo.",
+          "example": "Rising sea levels threaten coastal agriculture with saltwater intrusion.",
+          "example_vi": "Mực nước biển dâng đe dọa nông nghiệp ven biển bằng tình trạng xâm nhập mặn.",
+          "examples": [
+            {
+              "en": "Rising sea levels threaten coastal agriculture with saltwater intrusion.",
+              "vi": "Mực nước biển dâng đe dọa nông nghiệp ven biển bằng tình trạng xâm nhập mặn."
+            },
+            {
+              "en": "Melting polar ice sheets are the primary driver of rising sea levels worldwide.",
+              "vi": "Các tảng băng vùng cực tan chảy là nguyên nhân chính khiến mực nước biển dâng trên toàn cầu."
+            }
+          ],
+          "synonyms": [
+            "sea-level rise",
+            "elevated ocean levels"
+          ],
+          "img": "🌊"
+        },
+        {
+          "phrase": "freak weather",
+          "ipa": "/ˌfriːk ˈweðə/",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B2",
+          "register": "neutral",
+          "meaning": "thời tiết dị thường, bất thường hiếm gặp",
+          "usage": "Mô tả hiện tượng thời tiết trái mùa hoặc đột ngột bất thường (tuyết rơi mùa hè, mưa đá giữa nắng nóng).",
+          "ieltsUse": "Speaking Part 2–3 mô tả trải nghiệm thời tiết kỳ lạ gây ấn tượng.",
+          "example": "A freak weather event brought hailstones to the region in late May.",
+          "example_vi": "Một hiện tượng thời tiết dị thường đã mang mưa đá tới khu vực vào cuối tháng Năm.",
+          "examples": [
+            {
+              "en": "A freak weather event brought hailstones to the region in late May.",
+              "vi": "Một hiện tượng thời tiết dị thường đã mang mưa đá tới khu vực vào cuối tháng Năm."
+            },
+            {
+              "en": "Climatologists warn that what we currently call freak weather could soon become the new normal.",
+              "vi": "Các nhà khí hậu học cảnh báo điều ta hiện gọi là thời tiết dị thường có thể sớm trở thành bình thường mới."
+            }
+          ],
+          "synonyms": [
+            "unusual weather",
+            "anomalous weather"
+          ],
+          "img": "❄️"
+        }
+      ]
+    },
+    {
+      "lesson": "Weather & Natural Disasters · C1",
+      "topic": "weather",
+      "level": "C1",
+      "vocab": [
+        {
+          "word": "mitigate",
+          "ipa": "/ˈmɪtɪɡeɪt/",
+          "pos": "v",
+          "posVi": "Ngoại động từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "giảm nhẹ, làm dịu bớt (tác hại, rủi ro)",
+          "usage": "Luôn đi trực tiếp với tân ngữ tiêu cực: mitigate the impact/risks/effects/severity of + N (KHÔNG dùng giới từ).",
+          "ieltsUse": "Động từ Band 8.0+ không thể thiếu cho Writing Task 2 về giải pháp khí hậu và thiên tai.",
+          "pitfall": "Chỉ dùng \"mitigate\" với điều xấu (rủi ro, thiệt hại); không viết \"mitigate the problem\" bừa bãi bằng \"mitigate the effects of the problem\".",
+          "example": "Reforestation helps mitigate the destructive impact of flash floods.",
+          "example_vi": "Trồng lại rừng giúp giảm nhẹ tác động tàn phá của lũ quét.",
+          "examples": [
+            {
+              "en": "Reforestation helps mitigate the destructive impact of flash floods.",
+              "vi": "Trồng lại rừng giúp giảm nhẹ tác động tàn phá của lũ quét."
+            },
+            {
+              "en": "Urban planners can mitigate extreme summer heat by expanding shaded green corridors and reflective rooftops.",
+              "vi": "Nhà quy hoạch đô thị có thể giảm nhẹ cái nóng mùa hè bằng cách mở rộng hành lang xanh và mái nhà phản xạ nhiệt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "mitigate the impact",
+              "vi": "giảm nhẹ tác động"
+            },
+            {
+              "phrase": "mitigate disaster risks",
+              "vi": "giảm thiểu rủi ro thiên tai"
+            }
+          ],
+          "synonyms": [
+            "alleviate",
+            "lessen",
+            "curb"
+          ],
+          "antonyms": [
+            "aggravate",
+            "exacerbate"
+          ],
+          "family": [
+            "mitigation (n)"
+          ],
+          "img": "🌿"
+        },
+        {
+          "word": "exacerbate",
+          "ipa": "/ɪɡˈzæsəbeɪt/",
+          "pos": "v",
+          "posVi": "Ngoại động từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "làm trầm trọng thêm (một vấn đề vốn đã xấu)",
+          "usage": "Chỉ dùng cho tình huống tiêu cực: exacerbate flooding/drought/inequality/water scarcity.",
+          "ieltsUse": "Writing Task 2 phân tích nguyên nhân sâu xa (Band 8.0+ thay cho \"make worse\").",
+          "pitfall": "Không dùng \"exacerbate\" cho điều tốt; chỉ dùng khi một vấn đề tiêu cực sẵn có trở nên tồi tệ hơn.",
+          "example": "Rapid concreting of wetlands exacerbates seasonal urban flooding.",
+          "example_vi": "Việc bê tông hóa nhanh các vùng đất ngập nước làm trầm trọng thêm tình trạng ngập đô thị theo mùa.",
+          "examples": [
+            {
+              "en": "Rapid concreting of wetlands exacerbates seasonal urban flooding.",
+              "vi": "Việc bê tông hóa nhanh các vùng đất ngập nước làm trầm trọng thêm tình trạng ngập đô thị theo mùa."
+            },
+            {
+              "en": "Poor land management and illegal logging have severely exacerbated landslide risks in mountainous districts.",
+              "vi": "Quản lý đất yếu kém và khai thác gỗ trái phép đã làm trầm trọng thêm nghiêm trọng nguy cơ sạt lở ở các huyện miền núi."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "exacerbate flooding",
+              "vi": "làm trầm trọng thêm lũ lụt"
+            },
+            {
+              "phrase": "exacerbate climate risks",
+              "vi": "làm gia tăng rủi ro khí hậu"
+            }
+          ],
+          "synonyms": [
+            "aggravate",
+            "worsen",
+            "intensify"
+          ],
+          "antonyms": [
+            "mitigate",
+            "alleviate"
+          ],
+          "family": [
+            "exacerbation (n)"
+          ],
+          "img": "📈"
+        },
+        {
+          "word": "arid",
+          "ipa": "/ˈærɪd/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "khô cằn, hầu như không có mưa",
+          "usage": "Trang trọng và chính xác địa lý hơn \"dry\": arid regions/climate/landscapes.",
+          "ieltsUse": "Reading học thuật & Writing Task 2 về sa mạc hóa và nguồn nước.",
+          "example": "Cacti are uniquely adapted to survive in arid desert climates.",
+          "example_vi": "Xương rồng thích nghi độc đáo để sống sót ở vùng khí hậu sa mạc khô cằn.",
+          "examples": [
+            {
+              "en": "Cacti are uniquely adapted to survive in arid desert climates.",
+              "vi": "Xương rồng thích nghi độc đáo để sống sót ở vùng khí hậu sa mạc khô cằn."
+            },
+            {
+              "en": "Expanding irrigation carelessly in arid regions can rapidly deplete underground aquifers.",
+              "vi": "Mở rộng tưới tiêu thiếu kiểm soát ở các vùng khô cằn có thể nhanh chóng làm cạn kiệt tầng chứa nước ngầm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "arid climate",
+              "vi": "khí hậu khô cằn"
+            },
+            {
+              "phrase": "arid regions",
+              "vi": "các vùng đất khô cằn"
+            }
+          ],
+          "synonyms": [
+            "parched",
+            "barren",
+            "dry"
+          ],
+          "antonyms": [
+            "fertile",
+            "humid",
+            "lush"
+          ],
+          "family": [
+            "aridity (n)"
+          ],
+          "img": "🌵"
+        },
+        {
+          "word": "torrential",
+          "ipa": "/təˈrenʃl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "xối xả, như thác đổ (mưa)",
+          "usage": "Hầu như luôn đi với \"rain\" hoặc \"downpour\": torrential rain/downpours.",
+          "ieltsUse": "Speaking & Writing nâng cấp từ \"very heavy rain\" lên mức C1.",
+          "example": "Torrential rain turned narrow streets into fast-flowing streams.",
+          "example_vi": "Cơn mưa xối xả biến những con phố nhỏ thành dòng nước chảy xiết.",
+          "examples": [
+            {
+              "en": "Torrential rain turned narrow streets into fast-flowing streams.",
+              "vi": "Cơn mưa xối xả biến những con phố nhỏ thành dòng nước chảy xiết."
+            },
+            {
+              "en": "Three days of torrential downpours overwhelmed the reservoir and forced emergency spillway releases.",
+              "vi": "Ba ngày mưa như trút nước đã làm quá tải hồ chứa và buộc phải xả lũ khẩn cấp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "torrential rain",
+              "vi": "mưa xối xả"
+            },
+            {
+              "phrase": "torrential downpour",
+              "vi": "trận mưa như trút nước"
+            }
+          ],
+          "synonyms": [
+            "pouring",
+            "relentless",
+            "deluging"
+          ],
+          "antonyms": [
+            "drizzling",
+            "light"
+          ],
+          "family": [
+            "torrent (n)"
+          ],
+          "img": "⛈️"
+        },
+        {
+          "word": "salinity",
+          "ipa": "/səˈlɪnəti/",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "độ mặn, tình trạng nhiễm mặn (nước, đất)",
+          "usage": "Thuật ngữ môi trường – nông nghiệp rất hay gặp trong bài đọc và bài viết về đồng bằng ven biển.",
+          "ieltsUse": "Writing Task 2 & Reading về xâm nhập mặn ở vùng đồng bằng (như ĐBSCL).",
+          "example": "Rising soil salinity has reduced rice yields across the delta.",
+          "example_vi": "Độ mặn đất tăng cao đã làm giảm năng suất lúa khắp vùng đồng bằng.",
+          "examples": [
+            {
+              "en": "Rising soil salinity has reduced rice yields across the delta.",
+              "vi": "Độ mặn đất tăng cao đã làm giảm năng suất lúa khắp vùng đồng bằng."
+            },
+            {
+              "en": "Engineers are testing salt-tolerant crops to help farmers adapt to worsening river salinity.",
+              "vi": "Các kỹ sư đang thử nghiệm giống cây chịu mặn để giúp nông dân thích nghi với tình trạng nhiễm mặn sông ngòi ngày càng nặng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "soil salinity",
+              "vi": "độ mặn của đất"
+            },
+            {
+              "phrase": "salinity intrusion",
+              "vi": "xâm nhập mặn"
+            }
+          ],
+          "synonyms": [
+            "saltiness",
+            "salt content"
+          ],
+          "family": [
+            "saline (adj)"
+          ],
+          "img": "🧂"
+        },
+        {
+          "word": "microclimate",
+          "ipa": "/ˈmaɪkrəʊˌklaɪmət/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "vi khí hậu (khí hậu đặc trưng của một khu vực nhỏ)",
+          "usage": "Chỉ vùng khí hậu cục bộ khác với xung quanh (thành phố bê tông, thung lũng, công viên lớn).",
+          "ieltsUse": "Writing Task 2 về hiệu ứng đảo nhiệt đô thị và quy hoạch cây xanh (Band 8.0+).",
+          "example": "Large urban parks create a cooler microclimate for nearby residents.",
+          "example_vi": "Các công viên đô thị lớn tạo ra vi khí hậu mát mẻ hơn cho cư dân lân cận.",
+          "examples": [
+            {
+              "en": "Large urban parks create a cooler microclimate for nearby residents.",
+              "vi": "Các công viên đô thị lớn tạo ra vi khí hậu mát mẻ hơn cho cư dân lân cận."
+            },
+            {
+              "en": "Dense clusters of glass skyscrapers can trap heat and alter a city centre's microclimate dramatically.",
+              "vi": "Các cụm nhà chọc trời bằng kính dày đặc có thể giữ nhiệt và làm thay đổi mạnh vi khí hậu trung tâm thành phố."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "urban microclimate",
+              "vi": "vi khí hậu đô thị"
+            },
+            {
+              "phrase": "cooler microclimate",
+              "vi": "vi khí hậu mát mẻ hơn"
+            }
+          ],
+          "synonyms": [
+            "local climate",
+            "pocket climate"
+          ],
+          "img": "🏙️"
+        },
+        {
+          "word": "meteorological",
+          "ipa": "/ˌmiːtiərəˈlɒdʒɪkl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "thuộc về khí tượng học",
+          "usage": "Đứng trước danh từ: meteorological data/agency/station/conditions.",
+          "ieltsUse": "Reading học thuật & Writing khi trích dẫn cơ quan/dữ liệu khí tượng.",
+          "pitfall": "Chú ý chính tả có chữ \"e\" ở giữa: met-e-o-ro-log-i-cal (rất dễ viết thiếu chữ \"e\" thứ hai).",
+          "example": "Meteorological data confirms a sharp rise in summer heatwaves.",
+          "example_vi": "Dữ liệu khí tượng xác nhận sự gia tăng mạnh các đợt nắng nóng mùa hè.",
+          "examples": [
+            {
+              "en": "Meteorological data confirms a sharp rise in summer heatwaves.",
+              "vi": "Dữ liệu khí tượng xác nhận sự gia tăng mạnh các đợt nắng nóng mùa hè."
+            },
+            {
+              "en": "Regional meteorological agencies now share radar readings in real time to track super-typhoons.",
+              "vi": "Các cơ quan khí tượng khu vực hiện chia sẻ dữ liệu radar theo thời gian thực để theo dõi siêu bão."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "meteorological data",
+              "vi": "dữ liệu khí tượng"
+            },
+            {
+              "phrase": "meteorological agency",
+              "vi": "cơ quan khí tượng"
+            }
+          ],
+          "synonyms": [
+            "climatic",
+            "atmospheric"
+          ],
+          "family": [
+            "meteorology (n)",
+            "meteorologist (n)"
+          ],
+          "img": "🛰️"
+        },
+        {
+          "word": "precautionary",
+          "ipa": "/prɪˈkɔːʃənəri/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "mang tính phòng ngừa, đề phòng trước rủi ro",
+          "usage": "Hầu như luôn đi với \"measure\" hoặc \"step\": take precautionary measures.",
+          "ieltsUse": "Writing Task 2 về chính sách phòng chống thiên tai và y tế công cộng.",
+          "example": "Schools closed early as a precautionary measure before the storm.",
+          "example_vi": "Trường học cho nghỉ sớm như một biện pháp phòng ngừa trước cơn bão.",
+          "examples": [
+            {
+              "en": "Schools closed early as a precautionary measure before the storm.",
+              "vi": "Trường học cho nghỉ sớm như một biện pháp phòng ngừa trước cơn bão."
+            },
+            {
+              "en": "Adopting precautionary building standards today avoids astronomical reconstruction bills tomorrow.",
+              "vi": "Áp dụng các tiêu chuẩn xây dựng phòng ngừa ngay hôm nay giúp tránh hóa đơn tái thiết khổng lồ trong tương lai."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "precautionary measure",
+              "vi": "biện pháp phòng ngừa"
+            },
+            {
+              "phrase": "precautionary step",
+              "vi": "bước đi đề phòng"
+            }
+          ],
+          "synonyms": [
+            "preventive",
+            "protective",
+            "proactive"
+          ],
+          "antonyms": [
+            "reckless"
+          ],
+          "family": [
+            "precaution (n)"
+          ],
+          "img": "🦺"
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "climate adaptation",
+          "ipa": "/ˌklaɪmət ˌædæpˈteɪʃn/",
+          "posVi": "Cụm danh từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "thích ứng với biến đổi khí hậu",
+          "usage": "Phân biệt với \"climate mitigation\" (giảm phát thải để ngăn nóng lên); adaptation là điều chỉnh để sống chung an toàn.",
+          "ieltsUse": "Writing Task 2 chủ đề khí hậu — phân biệt rõ mitigation vs adaptation dễ đạt Band 8.0+.",
+          "example": "Funding for climate adaptation is vital for low-lying coastal nations.",
+          "example_vi": "Nguồn vốn cho thích ứng khí hậu là sống còn với các quốc gia ven biển vùng trũng.",
+          "examples": [
+            {
+              "en": "Funding for climate adaptation is vital for low-lying coastal nations.",
+              "vi": "Nguồn vốn cho thích ứng khí hậu là sống còn với các quốc gia ven biển vùng trũng."
+            },
+            {
+              "en": "Effective climate adaptation blends green infrastructure, resilient crops, and smart urban drainage.",
+              "vi": "Thích ứng khí hậu hiệu quả kết hợp hạ tầng xanh, giống cây chống chịu tốt và hệ thống thoát nước đô thị thông minh."
+            }
+          ],
+          "synonyms": [
+            "climate resilience strategy",
+            "environmental adjustment"
+          ],
+          "img": "🌍"
+        },
+        {
+          "phrase": "urban heat island",
+          "ipa": "/ˌɜːbən ˈhiːt ˌaɪlənd/",
+          "posVi": "Cụm danh từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "hiệu ứng đảo nhiệt đô thị",
+          "usage": "Thường đi với \"effect\": the urban heat island effect (khu đô thị nóng hơn vùng quê xung quanh do bê tông & nhựa đường).",
+          "ieltsUse": "Writing Task 2 về quy hoạch đô thị xanh và không gian công cộng (Band 8.0+).",
+          "example": "Planting street trees helps counter the urban heat island effect.",
+          "example_vi": "Trồng cây xanh dọc đường phố giúp chống lại hiệu ứng đảo nhiệt đô thị.",
+          "examples": [
+            {
+              "en": "Planting street trees helps counter the urban heat island effect.",
+              "vi": "Trồng cây xanh dọc đường phố giúp chống lại hiệu ứng đảo nhiệt đô thị."
+            },
+            {
+              "en": "Dark asphalt roads and dense concrete buildings intensify the urban heat island effect during summer nights.",
+              "vi": "Đường nhựa tối màu và các tòa nhà bê tông dày đặc làm gia tăng hiệu ứng đảo nhiệt đô thị vào ban đêm mùa hè."
+            }
+          ],
+          "synonyms": [
+            "city heat trap",
+            "metropolitan heat buildup"
+          ],
+          "img": "🌆"
+        },
+        {
+          "phrase": "weather the storm",
+          "ipa": "/ˌweðə ðə ˈstɔːm/",
+          "posVi": "Thành ngữ / Cụm động từ",
+          "level": "C1",
+          "register": "neutral",
+          "meaning": "vượt qua giai đoạn sóng gió, khó khăn",
+          "usage": "Dùng chủ yếu theo nghĩa bóng (kinh tế, doanh nghiệp, gia đình vượt qua khủng hoảng).",
+          "ieltsUse": "Speaking Part 2–3 & Reading báo chí tạo màu sắc ngôn ngữ tự nhiên.",
+          "example": "Small businesses with strong savings were able to weather the storm.",
+          "example_vi": "Các doanh nghiệp nhỏ có quỹ dự phòng vững đã có thể vượt qua sóng gió.",
+          "examples": [
+            {
+              "en": "Small businesses with strong savings were able to weather the storm.",
+              "vi": "Các doanh nghiệp nhỏ có quỹ dự phòng vững đã có thể vượt qua sóng gió."
+            },
+            {
+              "en": "Tight-knit communities often weather the storm more effectively during both natural and economic crises.",
+              "vi": "Những cộng đồng gắn kết thường vượt qua sóng gió hiệu quả hơn trong cả khủng hoảng thiên nhiên lẫn kinh tế."
+            }
+          ],
+          "synonyms": [
+            "ride out the crisis",
+            "survive hard times"
+          ],
+          "img": "⛵"
+        },
+        {
+          "phrase": "displace populations",
+          "ipa": "/dɪsˌpleɪs ˌpɒpjuˈleɪʃnz/",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "khiến dân cư phải rời bỏ nơi sinh sống",
+          "usage": "Dùng cho thiên tai, mực nước biển dâng hoặc xung đột buộc người dân di dời (climate-displaced populations).",
+          "ieltsUse": "Writing Task 2 về di cư khí hậu và trách nhiệm quốc tế (Band 8.0+).",
+          "example": "Severe coastal erosion could displace populations across small island states.",
+          "example_vi": "Xói lở bờ biển nghiêm trọng có thể buộc cư dân tại các quốc đảo nhỏ phải di dời.",
+          "examples": [
+            {
+              "en": "Severe coastal erosion could displace populations across small island states.",
+              "vi": "Xói lở bờ biển nghiêm trọng có thể buộc cư dân tại các quốc đảo nhỏ phải di dời."
+            },
+            {
+              "en": "When prolonged droughts destroy livelihoods, they frequently displace rural populations toward overcrowded megacities.",
+              "vi": "Khi hạn hán kéo dài phá hủy sinh kế, chúng thường đẩy cư dân nông thôn di cư về các siêu đô thị quá tải."
+            }
+          ],
+          "synonyms": [
+            "uproot communities",
+            "force mass migration"
+          ],
+          "img": "🧳"
+        },
+        {
+          "phrase": "brace for impact",
+          "ipa": "/ˌbreɪs fə ˈɪmpækt/",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "chuẩn bị sẵn sàng hứng chịu tác động mạnh",
+          "usage": "Thường dùng trong tin tức thiên tai (coastal towns brace for impact as the super-typhoon nears).",
+          "ieltsUse": "Reading & Listening tin tức quốc tế, cũng dùng ẩn dụ cho cú sốc kinh tế.",
+          "example": "Coastal provinces are bracing for impact ahead of the super-typhoon.",
+          "example_vi": "Các tỉnh ven biển đang gồng mình chuẩn bị đón tác động trước siêu bão.",
+          "examples": [
+            {
+              "en": "Coastal provinces are bracing for impact ahead of the super-typhoon.",
+              "vi": "Các tỉnh ven biển đang gồng mình chuẩn bị đón tác động trước siêu bão."
+            },
+            {
+              "en": "Emergency crews reinforced river embankments as downstream towns braced for the flood's full impact.",
+              "vi": "Lực lượng khẩn cấp gia cố đê sông trong khi các thị trấn hạ lưu chuẩn bị hứng chịu toàn bộ sức tàn phá của lũ."
+            }
+          ],
+          "synonyms": [
+            "prepare for the worst",
+            "steel oneself for a shock"
+          ],
+          "img": "⚡"
+        }
+      ]
+    }
+  ]
+}

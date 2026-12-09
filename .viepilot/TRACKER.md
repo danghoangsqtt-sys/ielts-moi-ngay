@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Ngoài lộ trình phase: nội dung học (4 gói) + sửa lỗi đợt vp-audit 2026-12-09
-- **Current Task**: v1.40.0 tác giả, bản quyền, chống sao chép an toàn (chữ ký ẩn); đã lên main/Vercel đại thế giới liền mạch + sandbox (khai thác, xây khối, ném đá), câu đố đồ chơi, túi đồ dạng lưới, hiệu ứng môi trường; đã đẩy main/Vercel cho mọi người dùng thử
-- **Last Activity**: 2026-12-09 · v1.40.0 (`ielts-v54`) đã lên main/Vercel; kiểm tra bản trực tuyến đạt (chữ ký tác giả có mặt), chờ người học cho phép đẩy main
+- **Current Phase**: Deep Vocab v2 (Giai đoạn 1–4 hoàn tất · `v1.46.0 → v1.49.0`)
+- **Current Task**: Hoàn tất `v1.49.0` (`ielts-v67`) — 25 chủ đề IELTS chuẩn 8 chiều (1.300 mục, 0 lỗi), vòng học 4 chế độ 10★, giọng đọc Neural HD (`/api/tts`), bảo mật timeout/origin `api/tts.py` và dọn `.gitignore`
+- **Last Activity**: 2026-12-09 · Chốt `v1.49.0` (`ielts-v67`) trên nhánh `feat/world3d`, chờ kiểm thử và xác nhận người học trước khi gộp/đẩy `main`
 
 ## Progress Overview
 ```
@@ -23,7 +23,7 @@ Overall (22 tasks):                      [█████████░] 86%
 
 ### Current Version
 ```
-1.43.0 (service worker ielts-v59, main = feat/world3d)
+1.49.0 (service worker ielts-v67, schema v7, nhánh feat/world3d)
 ```
 
 ### Version History
@@ -66,6 +66,11 @@ Theo docs/PLAN.md mục Việc tiếp theo; yêu cầu còn mở: ENH-1, 2, 3, 5
 | 2026-12-08 | Lộ trình nội dung theo CEFR (A2–C1) quy đổi band, 15 chủ đề, hình minh hoạ bằng emoji để không vướng bản quyền; nhập vào không cộng điểm | người học | v1.8.0 |
 | 2026-12-08 | Thay Band hạng bằng 11 bậc (0 Tân binh → 10 God): 7 chỉ số 0–100 mỗi bậc theo đúng kỹ năng đã làm, đủ 100 thì thi Thử thách thăng bậc có giờ, khó dần; vàng nhân theo bậc | người học | v1.7.0 |
 | 2026-12-08 | FEAT-1 logged by `/vp-request`: Hệ thống kỷ luật học tập — 3 phiên/ngày, nhắc 3 lần, trừ EXP/vàng/chỉ số, tụt bậc và bài kiểm tra trí nhớ bắt buộc (chờ trước khi đẩy `main`) | người học | Backlog |
+| 2026-12-09 | BUG-12 auto-logged by vp-audit Tier 1: TRACKER/HANDOFF/ROADMAP lệch trạng thái (v1.40–1.43 vs git v1.45 & working tree v1.48/25 chủ đề) | `vp-audit` | Backlog |
+| 2026-12-09 | BUG-13 auto-logged by vp-audit Tier 2: README (1.43.0) lệch phiên bản; thiếu mục v1.49.0 (10 chủ đề mới) trong CHANGELOG/APP_VERSION | `vp-audit` | Backlog |
+| 2026-12-09 | ENH-12 auto-logged by vp-audit Tier 2: ARCHITECTURE.md chưa phản ánh cấu trúc ES modules và Vercel API hiện tại | `vp-audit` | Backlog |
+| 2026-12-09 | BUG-14 auto-logged by vp-audit Tier 3: Thư mục log cục bộ `data/tts_cache/logs/` chưa có trong `.gitignore` | `vp-audit` | Backlog |
+| 2026-12-09 | ENH-13 auto-logged by vp-audit Tier 3: `api/tts.py` thiếu timeout tường minh và kiểm tra nguồn gọi Vercel | `vp-audit` | Backlog |
 
 ## Backlog
 
@@ -79,4 +84,4 @@ Theo docs/PLAN.md mục Việc tiếp theo; yêu cầu còn mở: ENH-1, 2, 3, 5
 - Câu hỏi mở chưa xác nhận: Band mục tiêu, Academic/General, giờ/ngày, ngày thi (không chặn Phase 1).
 
 ## Next Action
-**Chờ người học xác nhận gộp/đẩy `feat/vocab-bank` (v1.14.0, hoàn tất Kho từ 100% + Phase 1, 2, 3, 4 & 6) lên `main` để Vercel triển khai.** Phase 5 (máy chủ tuỳ chọn) đang bị chặn chờ quyết định riêng của người học.
+**Hoàn tất kiểm thử khói và commit `v1.49.0` (`ielts-v67`) trên nhánh `feat/world3d`, sau đó chờ người học xác nhận để gộp/đẩy lên `main` (Vercel).** Phase 5 (máy chủ đầy đủ/đồng bộ đa thiết bị) đã huỷ theo định hướng giữ dữ liệu học cục bộ trên máy.

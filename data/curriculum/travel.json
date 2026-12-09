@@ -1,1 +1,2068 @@
-{"topic":"travel","vi":"Du lịch","en":"Travel & Tourism","emoji":"✈️","lessons":[{"lesson":"Travel & Tourism · A2","topic":"travel","level":"A2","vocab":[{"word":"holiday","ipa":"/ˈhɒlədeɪ/","pos":"n","meaning":"kỳ nghỉ","example":"We went on holiday to Nha Trang.","example_vi":"Chúng tôi đi nghỉ ở Nha Trang.","img":"🏖️"},{"word":"ticket","ipa":"/ˈtɪkɪt/","pos":"n","meaning":"vé","example":"I bought a train ticket online.","example_vi":"Tôi mua vé tàu trên mạng.","img":"🎫"},{"word":"hotel","ipa":"/həʊˈtel/","pos":"n","meaning":"khách sạn","example":"The hotel is near the beach.","example_vi":"Khách sạn gần bãi biển.","img":"🏨"},{"word":"passport","ipa":"/ˈpɑːspɔːt/","pos":"n","meaning":"hộ chiếu","example":"Don't forget your passport.","example_vi":"Đừng quên hộ chiếu nhé.","img":"🛂"},{"word":"suitcase","ipa":"/ˈsuːtkeɪs/","pos":"n","meaning":"va li","example":"My suitcase is too heavy.","example_vi":"Va li của tôi nặng quá.","img":"🧳"},{"word":"map","ipa":"/mæp/","pos":"n","meaning":"bản đồ","example":"Look at the map to find the museum.","example_vi":"Xem bản đồ để tìm bảo tàng.","img":"🗺️"},{"word":"beach","ipa":"/biːtʃ/","pos":"n","meaning":"bãi biển","example":"We swam at the beach all day.","example_vi":"Chúng tôi bơi ở biển cả ngày.","img":"🌊"},{"word":"souvenir","ipa":"/ˌsuːvəˈnɪə/","pos":"n","meaning":"quà lưu niệm","example":"I bought a souvenir for my mum.","example_vi":"Tôi mua quà lưu niệm cho mẹ.","img":"🎁"}],"collocations":[{"phrase":"go sightseeing","meaning":"đi tham quan","example":"We went sightseeing in Hue.","example_vi":"Chúng tôi đi tham quan Huế.","img":"📸"},{"phrase":"book a room","meaning":"đặt phòng","example":"I booked a room for two nights.","example_vi":"Tôi đặt phòng hai đêm.","img":"🛏️"},{"phrase":"catch a bus","meaning":"bắt xe buýt","example":"We caught a bus to the airport.","example_vi":"Chúng tôi bắt xe buýt ra sân bay.","img":"🚌"},{"phrase":"pack your bags","meaning":"xếp hành lý","example":"Pack your bags the night before.","example_vi":"Xếp hành lý từ tối hôm trước.","img":"🎒"},{"phrase":"take a trip","meaning":"đi một chuyến","example":"Let's take a trip to the mountains.","example_vi":"Cùng đi một chuyến lên núi nào.","img":"🏔️"}]},{"lesson":"Travel & Tourism · B1","topic":"travel","level":"B1","vocab":[{"word":"destination","ipa":"/ˌdestɪˈneɪʃn/","pos":"n","meaning":"điểm đến","example":"Ha Long Bay is a popular destination.","example_vi":"Vịnh Hạ Long là điểm đến nổi tiếng.","img":"📍"},{"word":"accommodation","ipa":"/əˌkɒməˈdeɪʃn/","pos":"n","meaning":"chỗ ở","example":"Accommodation is expensive in summer.","example_vi":"Chỗ ở đắt vào mùa hè.","img":"🏠"},{"word":"journey","ipa":"/ˈdʒɜːni/","pos":"n","meaning":"hành trình","example":"The journey took ten hours.","example_vi":"Hành trình mất mười tiếng.","img":"🛤️"},{"word":"tourist attraction","ipa":"/ˈtʊərɪst əˌtrækʃn/","pos":"n","meaning":"điểm thu hút khách","example":"The old town is a major tourist attraction.","example_vi":"Phố cổ là điểm thu hút khách lớn.","img":"🏯"},{"word":"itinerary","ipa":"/aɪˈtɪnərəri/","pos":"n","meaning":"lịch trình","example":"Our itinerary includes three cities.","example_vi":"Lịch trình có ba thành phố.","img":"🗒️"},{"word":"abroad","ipa":"/əˈbrɔːd/","pos":"adv","meaning":"ở nước ngoài","example":"I'd love to travel abroad.","example_vi":"Tôi rất muốn đi nước ngoài.","img":"🌏"},{"word":"delay","ipa":"/dɪˈleɪ/","pos":"n, v","meaning":"(sự) trì hoãn","example":"Our flight was delayed by two hours.","example_vi":"Chuyến bay bị hoãn hai tiếng.","img":"⏱️"},{"word":"local","ipa":"/ˈləʊkl/","pos":"adj","meaning":"địa phương","example":"Try the local food.","example_vi":"Hãy thử đồ ăn địa phương.","img":"🍜"}],"collocations":[{"phrase":"a package holiday","meaning":"tour trọn gói","example":"A package holiday is easy to organise.","example_vi":"Tour trọn gói dễ sắp xếp.","img":"📦"},{"phrase":"off the beaten track","meaning":"nơi ít người biết","example":"We like places off the beaten track.","example_vi":"Chúng tôi thích những nơi ít người biết.","img":"🥾"},{"phrase":"travel on a budget","meaning":"du lịch tiết kiệm","example":"Students usually travel on a budget.","example_vi":"Sinh viên thường du lịch tiết kiệm.","img":"💸"},{"phrase":"check in","meaning":"làm thủ tục nhận phòng/lên máy bay","example":"We checked in at the hotel at 2 p.m.","example_vi":"Chúng tôi nhận phòng lúc 2 giờ chiều.","img":"🛎️"},{"phrase":"broaden your horizons","meaning":"mở mang tầm mắt","example":"Travelling broadens your horizons.","example_vi":"Du lịch giúp mở mang tầm mắt.","img":"🔭"}],"listening":[{"title":"Booking a homestay","text":"Receptionist: Good morning, Green Valley Homestay. Guest: Hi, I'd like to book a room for three nights, from the twelfth of July. Receptionist: Certainly. We have a double room with a mountain view for forty dollars a night, including breakfast. Guest: That sounds great. Is there a bus from the town centre? Receptionist: Yes, but we also offer free pick-up if you tell us your arrival time.","questions":[{"q":"How many nights does the guest want?","options":["Two","Three","Four","Twelve"],"answer":1},{"q":"How much is the room per night?","options":["$14","$30","$40","$400"],"answer":2},{"q":"What does the homestay offer for free?","options":["Dinner","Pick-up","A tour","Laundry"],"answer":1}]}]},{"lesson":"Travel & Tourism · B2","topic":"travel","level":"B2","vocab":[{"word":"mass tourism","ipa":"/ˌmæs ˈtʊərɪzəm/","pos":"n","meaning":"du lịch đại trà","example":"Mass tourism can damage historic sites.","example_vi":"Du lịch đại trà có thể làm hại di tích.","img":"👥"},{"word":"eco-tourism","ipa":"/ˈiːkəʊ ˌtʊərɪzəm/","pos":"n","meaning":"du lịch sinh thái","example":"Eco-tourism protects nature and local culture.","example_vi":"Du lịch sinh thái bảo vệ thiên nhiên và văn hoá địa phương.","img":"🌿"},{"word":"breathtaking","ipa":"/ˈbreθteɪkɪŋ/","pos":"adj","meaning":"đẹp ngoạn mục","example":"The view from the top was breathtaking.","example_vi":"Cảnh từ đỉnh núi đẹp ngoạn mục.","img":"🌄"},{"word":"hospitality","ipa":"/ˌhɒspɪˈtæləti/","pos":"n","meaning":"lòng hiếu khách; ngành khách sạn","example":"Vietnamese people are famous for their hospitality.","example_vi":"Người Việt nổi tiếng hiếu khách.","img":"🤗"},{"word":"overcrowded","ipa":"/ˌəʊvəˈkraʊdɪd/","pos":"adj","meaning":"quá đông đúc","example":"The beach was overcrowded in August.","example_vi":"Bãi biển quá đông vào tháng Tám.","img":"🏝️"},{"word":"heritage site","ipa":"/ˈherɪtɪdʒ saɪt/","pos":"n","meaning":"di sản","example":"Hoi An is a World Heritage Site.","example_vi":"Hội An là Di sản Thế giới.","img":"🏛️"},{"word":"culture shock","ipa":"/ˈkʌltʃə ʃɒk/","pos":"n","meaning":"sốc văn hoá","example":"Many students experience culture shock abroad.","example_vi":"Nhiều du học sinh bị sốc văn hoá.","img":"😵"},{"word":"revenue","ipa":"/ˈrevənjuː/","pos":"n","meaning":"doanh thu","example":"Tourism brings in huge revenue.","example_vi":"Du lịch mang lại doanh thu lớn.","img":"💹"}],"collocations":[{"phrase":"a once-in-a-lifetime experience","meaning":"trải nghiệm có một không hai","example":"Seeing the northern lights was a once-in-a-lifetime experience.","example_vi":"Ngắm cực quang là trải nghiệm có một không hai.","img":"🌌"},{"phrase":"soak up the atmosphere","meaning":"tận hưởng không khí","example":"We sat in a café to soak up the atmosphere.","example_vi":"Chúng tôi ngồi quán cà phê tận hưởng không khí.","img":"☕"},{"phrase":"get away from it all","meaning":"thoát khỏi mọi bộn bề","example":"I go to the countryside to get away from it all.","example_vi":"Tôi về quê để thoát khỏi mọi bộn bề.","img":"🏕️"},{"phrase":"boost the local economy","meaning":"thúc đẩy kinh tế địa phương","example":"Tourism boosts the local economy.","example_vi":"Du lịch thúc đẩy kinh tế địa phương.","img":"📈"},{"phrase":"experience a different culture","meaning":"trải nghiệm một nền văn hoá khác","example":"Travel lets us experience a different culture.","example_vi":"Du lịch cho ta trải nghiệm văn hoá khác.","img":"🎎"}]},{"lesson":"Travel & Tourism · C1","topic":"travel","level":"C1","vocab":[{"word":"overtourism","ipa":"/ˌəʊvəˈtʊərɪzəm/","pos":"n","meaning":"quá tải du lịch","example":"Venice suffers from overtourism.","example_vi":"Venice chịu cảnh quá tải du lịch.","img":"🚷"},{"word":"commodification","ipa":"/kəˌmɒdɪfɪˈkeɪʃn/","pos":"n","meaning":"thương mại hoá (văn hoá)","example":"Tourism can lead to the commodification of culture.","example_vi":"Du lịch có thể dẫn tới thương mại hoá văn hoá.","img":"🏷️"},{"word":"infrastructure","ipa":"/ˈɪnfrəstrʌktʃə/","pos":"n","meaning":"cơ sở hạ tầng","example":"Tourism requires investment in infrastructure.","example_vi":"Du lịch cần đầu tư cơ sở hạ tầng.","img":"🏗️"},{"word":"seasonal","ipa":"/ˈsiːzənl/","pos":"adj","meaning":"theo mùa","example":"Tourism jobs are often seasonal.","example_vi":"Việc làm du lịch thường theo mùa.","img":"🍂"},{"word":"authentic","ipa":"/ɔːˈθentɪk/","pos":"adj","meaning":"đích thực","example":"Travellers look for authentic experiences.","example_vi":"Du khách tìm kiếm trải nghiệm đích thực.","img":"🪷"},{"word":"wanderlust","ipa":"/ˈwɒndəlʌst/","pos":"n","meaning":"niềm đam mê xê dịch","example":"Her wanderlust took her to forty countries.","example_vi":"Đam mê xê dịch đưa cô đến bốn mươi nước.","img":"🧭"},{"word":"exploit","ipa":"/ɪkˈsplɔɪt/","pos":"v","meaning":"khai thác (quá mức)","example":"Resorts exploit natural resources.","example_vi":"Các khu nghỉ khai thác tài nguyên thiên nhiên.","img":"⛏️"},{"word":"tourist trap","ipa":"/ˈtʊərɪst træp/","pos":"n","meaning":"điểm chặt chém du khách","example":"That market is a tourist trap.","example_vi":"Cái chợ đó chuyên chặt chém du khách.","img":"🪤"}],"collocations":[{"phrase":"erode traditional ways of life","meaning":"làm xói mòn lối sống truyền thống","example":"Tourism can erode traditional ways of life.","example_vi":"Du lịch có thể làm xói mòn lối sống truyền thống.","img":"🏚️"},{"phrase":"impose a tourist tax","meaning":"áp thuế du lịch","example":"Some cities impose a tourist tax.","example_vi":"Một số thành phố áp thuế du lịch.","img":"🧾"},{"phrase":"leave a lasting impression","meaning":"để lại ấn tượng sâu đậm","example":"The trip left a lasting impression on me.","example_vi":"Chuyến đi để lại ấn tượng sâu đậm.","img":"💭"},{"phrase":"the influx of visitors","meaning":"dòng du khách đổ về","example":"The influx of visitors pushes up prices.","example_vi":"Dòng du khách đổ về đẩy giá lên cao.","img":"🌊"},{"phrase":"tread lightly","meaning":"đi nhẹ để lại ít dấu vết","example":"Responsible travellers tread lightly.","example_vi":"Du khách có trách nhiệm để lại ít dấu vết.","img":"👣"}]}]}
+{
+  "topic": "travel",
+  "vi": "Du lịch",
+  "en": "Travel & Tourism",
+  "emoji": "✈️",
+  "lessons": [
+    {
+      "lesson": "Travel & Tourism · A2",
+      "topic": "travel",
+      "level": "A2",
+      "vocab": [
+        {
+          "word": "holiday",
+          "ipa": "/ˈhɒlədeɪ/",
+          "pos": "n",
+          "meaning": "kỳ nghỉ",
+          "example": "We went on holiday to Nha Trang.",
+          "example_vi": "Chúng tôi đi nghỉ ở Nha Trang.",
+          "img": "🏖️",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dùng theo Anh–Anh (Anh–Mỹ dùng 'vacation'). Luôn đi với giới từ 'on': go on holiday / be on holiday (không thêm 'a' sau 'on' trong Anh–Anh chuẩn, nhưng có thể nói 'have a great holiday').",
+          "ieltsUse": "Speaking Part 1 (Holidays & Free time) — kết hợp tính từ như 'a relaxing beach holiday' hoặc 'a short city break' để mở rộng câu trả lời.",
+          "pitfall": "Tránh viết 'go to holiday' hoặc 'in holiday'; giới từ chuẩn luôn là 'on holiday'.",
+          "examples": [
+            {
+              "en": "We went on holiday to Nha Trang.",
+              "vi": "Chúng tôi đi nghỉ ở Nha Trang."
+            },
+            {
+              "en": "Many urban workers look forward to their annual summer holiday to recharge their batteries.",
+              "vi": "Nhiều nhân viên thành thị mong chờ kỳ nghỉ hè hằng năm để nạp lại năng lượng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "go on holiday",
+              "vi": "đi nghỉ mát"
+            },
+            {
+              "phrase": "a public holiday",
+              "vi": "ngày nghỉ lễ quốc gia"
+            }
+          ],
+          "synonyms": [
+            "vacation",
+            "break",
+            "getaway"
+          ],
+          "family": [
+            "holidaymaker (n)"
+          ]
+        },
+        {
+          "word": "ticket",
+          "ipa": "/ˈtɪkɪt/",
+          "pos": "n",
+          "meaning": "vé",
+          "example": "I bought a train ticket online.",
+          "example_vi": "Tôi mua vé tàu trên mạng.",
+          "img": "🎫",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Đi với giới từ 'for' (a ticket for a concert/show) hoặc 'to' khi chỉ điểm đến (a train ticket to Da Nang). Hay ghép với loại vé: single/one-way ticket, return/round-trip ticket.",
+          "ieltsUse": "Speaking Part 1/2 (Travel experiences) & Listening Section 1 (đặt vé máy bay, tàu hỏa, vé vào cổng bảo tàng).",
+          "examples": [
+            {
+              "en": "I bought a train ticket online.",
+              "vi": "Tôi mua vé tàu trên mạng."
+            },
+            {
+              "en": "Booking a return ticket several weeks in advance can significantly reduce travel costs.",
+              "vi": "Đặt vé khứ hồi trước vài tuần có thể giảm đáng kể chi phí đi lại."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "book a return ticket",
+              "vi": "đặt vé khứ hồi"
+            },
+            {
+              "phrase": "an admission ticket",
+              "vi": "vé vào cổng"
+            }
+          ],
+          "synonyms": [
+            "pass",
+            "fare",
+            "voucher"
+          ],
+          "family": [
+            "ticketing (n)"
+          ]
+        },
+        {
+          "word": "hotel",
+          "ipa": "/həʊˈtel/",
+          "pos": "n",
+          "meaning": "khách sạn",
+          "example": "The hotel is near the beach.",
+          "example_vi": "Khách sạn gần bãi biển.",
+          "img": "🏨",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dùng với 'stay at/in a hotel', 'check into/out of a hotel', 'book a hotel room'. Có thể phân hạng bằng tính từ ghép: a budget hotel, a five-star hotel, a boutique hotel.",
+          "ieltsUse": "Speaking Part 2 (miêu tả nơi từng lưu trú) & Listening Section 1 — nâng từ vựng bằng cách phân biệt 'budget hotel' với 'luxury resort'.",
+          "examples": [
+            {
+              "en": "The hotel is near the beach.",
+              "vi": "Khách sạn gần bãi biển."
+            },
+            {
+              "en": "Travellers who prefer comfort often choose a beachfront hotel with full facilities.",
+              "vi": "Du khách ưa sự tiện nghi thường chọn khách sạn ven biển có đầy đủ tiện ích."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a boutique hotel",
+              "vi": "khách sạn nhỏ mang phong cách riêng"
+            },
+            {
+              "phrase": "stay at a budget hotel",
+              "vi": "ở khách sạn bình dân"
+            }
+          ],
+          "synonyms": [
+            "inn",
+            "lodge",
+            "guesthouse"
+          ],
+          "family": [
+            "hotelier (n)"
+          ]
+        },
+        {
+          "word": "passport",
+          "ipa": "/ˈpɑːspɔːt/",
+          "pos": "n",
+          "meaning": "hộ chiếu",
+          "example": "Don't forget your passport.",
+          "example_vi": "Đừng quên hộ chiếu nhé.",
+          "img": "🛂",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Thường đi với động từ: apply for / renew / show / stamp a passport, hoặc cụm 'a valid passport' (hộ chiếu còn hạn).",
+          "ieltsUse": "Listening Section 1 (thủ tục sân bay, nhập cảnh) & Speaking Part 1/2 khi kể về chuyến xuất ngoại đầu tiên.",
+          "pitfall": "Không nhầm 'passport' (hộ chiếu do nước mình cấp) với 'visa' (thị thực nhập cảnh do nước đến cấp).",
+          "examples": [
+            {
+              "en": "Don't forget your passport.",
+              "vi": "Đừng quên hộ chiếu nhé."
+            },
+            {
+              "en": "International travellers must ensure their passport remains valid for at least six months before departure.",
+              "vi": "Du khách quốc tế phải đảm bảo hộ chiếu còn hạn ít nhất sáu tháng trước ngày khởi hành."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "passport control",
+              "vi": "quầy kiểm soát hộ chiếu"
+            },
+            {
+              "phrase": "renew a passport",
+              "vi": "gia hạn hộ chiếu"
+            }
+          ],
+          "synonyms": [
+            "travel document"
+          ],
+          "family": [
+            "passport-holder (n)"
+          ]
+        },
+        {
+          "word": "suitcase",
+          "ipa": "/ˈsuːtkeɪs/",
+          "pos": "n",
+          "meaning": "va li",
+          "example": "My suitcase is too heavy.",
+          "example_vi": "Va li của tôi nặng quá.",
+          "img": "🧳",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ chiếc va li riêng lẻ nên đếm được (one suitcase, two suitcases). Hay đi với động từ 'pack/unpack/drag a suitcase'.",
+          "ieltsUse": "Speaking Part 1/2 (chuẩn bị hành lý cho chuyến đi) & Listening khi nghe thông báo thất lạc hành lý ở sân bay.",
+          "pitfall": "Phân biệt: 'suitcase' đếm được (two suitcases), còn 'luggage/baggage' là danh từ KHÔNG đếm được (không viết 'luggages').",
+          "examples": [
+            {
+              "en": "My suitcase is too heavy.",
+              "vi": "Va li của tôi nặng quá."
+            },
+            {
+              "en": "She managed to fit everything she needed for a two-week tour into a single carry-on suitcase.",
+              "vi": "Cô ấy đã xoay xở xếp gọn mọi thứ cần cho chuyến đi hai tuần vào một chiếc va li xách tay duy nhất."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "pack a suitcase",
+              "vi": "đóng gói va li"
+            },
+            {
+              "phrase": "a carry-on suitcase",
+              "vi": "va li xách tay"
+            }
+          ],
+          "synonyms": [
+            "luggage",
+            "baggage",
+            "trunk"
+          ],
+          "family": [
+            "case (n)"
+          ]
+        },
+        {
+          "word": "map",
+          "ipa": "/mæp/",
+          "pos": "n",
+          "meaning": "bản đồ",
+          "example": "Look at the map to find the museum.",
+          "example_vi": "Xem bản đồ để tìm bảo tàng.",
+          "img": "🗺️",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dùng với giới từ 'on' khi chỉ vị trí hiển thị (find it on the map) và động từ 'read/follow/consult a map'.",
+          "ieltsUse": "Writing Task 1 dạng Map (mô tả sự thay đổi của một khu vực qua thời gian) & Listening Section 2 (nghe chỉ đường trên bản đồ).",
+          "examples": [
+            {
+              "en": "Look at the map to find the museum.",
+              "vi": "Xem bản đồ để tìm bảo tàng."
+            },
+            {
+              "en": "Even though digital maps on smartphones are convenient, a printed tourist map is still handy when battery runs low.",
+              "vi": "Dù bản đồ số trên điện thoại rất tiện lợi, bản đồ du lịch giấy vẫn hữu ích khi hết pin."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "read a map",
+              "vi": "đọc bản đồ"
+            },
+            {
+              "phrase": "a digital map",
+              "vi": "bản đồ số"
+            }
+          ],
+          "synonyms": [
+            "atlas",
+            "chart",
+            "plan"
+          ],
+          "family": [
+            "map out (phr v)",
+            "mapping (n)"
+          ]
+        },
+        {
+          "word": "beach",
+          "ipa": "/biːtʃ/",
+          "pos": "n",
+          "meaning": "bãi biển",
+          "example": "We swam at the beach all day.",
+          "example_vi": "Chúng tôi bơi ở biển cả ngày.",
+          "img": "🌊",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Đi với giới từ 'on' khi ở trên bãi cát (lie/sunbathe on the beach) và 'at' khi chỉ điểm đến nói chung (spend the day at the beach).",
+          "ieltsUse": "Speaking Part 1/2 (miêu tả nơi thư giãn hoặc điểm du lịch yêu thích) — ghép thêm tính từ như 'unspoilt/sandy/pristine beach' để lên Band 6.5+.",
+          "pitfall": "Chú ý phát âm nguyên âm dài /iː/ trong 'beach' /biːtʃ/ để tránh nhầm với từ nhạy cảm có âm ngắn /ɪ/.",
+          "examples": [
+            {
+              "en": "We swam at the beach all day.",
+              "vi": "Chúng tôi bơi ở biển cả ngày."
+            },
+            {
+              "en": "Phu Quoc is renowned for its sandy beaches and clear turquoise water.",
+              "vi": "Phú Quốc nổi tiếng với những bãi biển cát mịn và làn nước xanh ngọc trong vắt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a sandy beach",
+              "vi": "bãi biển đầy cát mịn"
+            },
+            {
+              "phrase": "an unspoilt beach",
+              "vi": "bãi biển hoang sơ"
+            }
+          ],
+          "synonyms": [
+            "shore",
+            "coast",
+            "seaside"
+          ],
+          "family": [
+            "beachfront (adj, n)"
+          ]
+        },
+        {
+          "word": "souvenir",
+          "ipa": "/ˌsuːvəˈnɪə/",
+          "pos": "n",
+          "meaning": "quà lưu niệm",
+          "example": "I bought a souvenir for my mum.",
+          "example_vi": "Tôi mua quà lưu niệm cho mẹ.",
+          "img": "🎁",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Thường đi với 'buy/pick up/bring back a souvenir for sb' hoặc 'a souvenir of + địa điểm/chuyến đi'.",
+          "ieltsUse": "Speaking Part 1/2 (mua sắm khi đi du lịch) — diễn đạt tự nhiên hơn nhiều so với cách nói chung chung 'a small gift from a trip'.",
+          "pitfall": "Chú ý trọng âm rơi vào âm tiết cuối: /ˌsuːvəˈnɪə/, không đọc nhấn âm đầu.",
+          "examples": [
+            {
+              "en": "I bought a souvenir for my mum.",
+              "vi": "Tôi mua quà lưu niệm cho mẹ."
+            },
+            {
+              "en": "Instead of mass-produced trinkets, I prefer buying handmade ceramics as meaningful souvenirs.",
+              "vi": "Thay vì những món đồ sản xuất hàng loạt, tôi thích mua đồ gốm thủ công làm quà lưu niệm ý nghĩa."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a souvenir shop",
+              "vi": "cửa hàng quà lưu niệm"
+            },
+            {
+              "phrase": "bring back souvenirs",
+              "vi": "mua quà lưu niệm mang về"
+            }
+          ],
+          "synonyms": [
+            "keepsake",
+            "memento",
+            "token"
+          ],
+          "family": [
+            "souvenir-hunting (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "go sightseeing",
+          "meaning": "đi tham quan",
+          "example": "We went sightseeing in Hue.",
+          "example_vi": "Chúng tôi đi tham quan Huế.",
+          "img": "📸",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Cấu trúc chuẩn là 'go + V-ing' (go sightseeing), KHÔNG dùng 'do sightseeing' hay 'go to sightseeing'.",
+          "ieltsUse": "Speaking Part 1/2 (hoạt động khi đi du lịch) — tự nhiên và chính xác hơn 'go to see famous places'.",
+          "pitfall": "Lỗi hay gặp: viết 'go to sightseeing' hoặc 'make sightseeing' — luôn dùng 'go sightseeing' hoặc 'do some sightseeing'.",
+          "examples": [
+            {
+              "en": "We went sightseeing in Hue.",
+              "vi": "Chúng tôi đi tham quan Huế."
+            },
+            {
+              "en": "Instead of spending the whole day at the resort pool, we hired bicycles to go sightseeing around the ancient citadel.",
+              "vi": "Thay vì ở bể bơi khu nghỉ dưỡng cả ngày, chúng tôi thuê xe đạp đi tham quan quanh kinh thành cổ."
+            }
+          ],
+          "synonyms": [
+            "tour the sights",
+            "explore landmarks"
+          ]
+        },
+        {
+          "phrase": "book a room",
+          "meaning": "đặt phòng",
+          "example": "I booked a room for two nights.",
+          "example_vi": "Tôi đặt phòng hai đêm.",
+          "img": "🛏️",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Động từ 'book' nghĩa là đặt chỗ trước (đồng nghĩa trang trọng hơn là 'reserve'). Thường đi kèm 'in advance', 'online', 'for + số đêm'.",
+          "ieltsUse": "Listening Section 1 (hội thoại đặt phòng khách sạn) & Speaking Part 1/2 về kế hoạch du lịch.",
+          "examples": [
+            {
+              "en": "I booked a room for two nights.",
+              "vi": "Tôi đặt phòng hai đêm."
+            },
+            {
+              "en": "It is advisable to book a room well in advance if you plan to visit Hoi An during the Lantern Festival.",
+              "vi": "Bạn nên đặt phòng từ sớm nếu định đến Hội An vào dịp Lễ hội Đèn lồng."
+            }
+          ],
+          "synonyms": [
+            "reserve a room",
+            "make a hotel reservation"
+          ]
+        },
+        {
+          "phrase": "catch a bus",
+          "meaning": "bắt xe buýt",
+          "example": "We caught a bus to the airport.",
+          "example_vi": "Chúng tôi bắt xe buýt ra sân bay.",
+          "img": "🚌",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dùng 'catch' với phương tiện công cộng có lịch chạy (catch a bus/train/flight/ferry); trái nghĩa là 'miss a bus' (lỡ chuyến xe buýt).",
+          "ieltsUse": "Speaking Part 1 (Transport) & Listening Section 1/2 khi mô tả lịch trình di chuyển.",
+          "pitfall": "Không dùng 'catch a car' hay 'catch a taxi' cho xe riêng; với taxi thường nói 'hail/take a taxi', còn 'catch' hợp nhất với bus/train/plane.",
+          "examples": [
+            {
+              "en": "We caught a bus to the airport.",
+              "vi": "Chúng tôi bắt xe buýt ra sân bay."
+            },
+            {
+              "en": "We had to wake up at five in the morning to catch the earliest bus to Sa Pa.",
+              "vi": "Chúng tôi phải thức dậy lúc năm giờ sáng để bắt chuyến xe khách sớm nhất đi Sa Pa."
+            }
+          ],
+          "synonyms": [
+            "take a bus",
+            "hop on a bus"
+          ],
+          "antonyms": [
+            "miss a bus"
+          ]
+        },
+        {
+          "phrase": "pack your bags",
+          "meaning": "xếp hành lý",
+          "example": "Pack your bags the night before.",
+          "example_vi": "Xếp hành lý từ tối hôm trước.",
+          "img": "🎒",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Thay đổi tính từ sở hữu theo chủ ngữ (pack my/his/their bags). Nghĩa đen là xếp hành lý chuẩn bị đi; nghĩa bóng đôi khi là chuẩn bị rời đi ngay.",
+          "ieltsUse": "Speaking Part 1/2 (thói quen chuẩn bị trước chuyến đi) — diễn đạt sinh động hơn 'prepare things for the trip'.",
+          "examples": [
+            {
+              "en": "Pack your bags the night before.",
+              "vi": "Xếp hành lý từ tối hôm trước."
+            },
+            {
+              "en": "Whenever I feel burnt out at work, I just want to pack my bags and head to the mountains for a weekend.",
+              "vi": "Mỗi khi thấy kiệt sức vì công việc, tôi chỉ muốn xếp hành lý và lên núi nghỉ một dịp cuối tuần."
+            }
+          ],
+          "synonyms": [
+            "pack one's luggage",
+            "get packed"
+          ],
+          "antonyms": [
+            "unpack your bags"
+          ]
+        },
+        {
+          "phrase": "take a trip",
+          "meaning": "đi một chuyến",
+          "example": "Let's take a trip to the mountains.",
+          "example_vi": "Cùng đi một chuyến lên núi nào.",
+          "img": "🏔️",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Kết hợp chuẩn là 'take/go on/make a trip to + địa điểm'. KHÔNG dùng 'do a trip'. Có thể thêm tính từ: take a day trip / a weekend trip.",
+          "ieltsUse": "Speaking Part 1/2 (kể về chuyến đi gần đây) — rất linh hoạt khi kết hợp với mục đích như 'take a road trip' hay 'take a business trip'.",
+          "pitfall": "Tránh dùng 'do a trip' hoặc 'travel a trip'; động từ tự nhiên nhất là 'take a trip' hoặc 'go on a trip'.",
+          "examples": [
+            {
+              "en": "Let's take a trip to the mountains.",
+              "vi": "Cùng đi một chuyến lên núi nào."
+            },
+            {
+              "en": "Last autumn, my university friends and I took a memorable road trip along the central coast.",
+              "vi": "Mùa thu năm ngoái, tôi cùng nhóm bạn đại học đã thực hiện một chuyến phượt đáng nhớ dọc bờ biển miền Trung."
+            }
+          ],
+          "synonyms": [
+            "go on a trip",
+            "make a journey"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Travel & Tourism · B1",
+      "topic": "travel",
+      "level": "B1",
+      "vocab": [
+        {
+          "word": "destination",
+          "ipa": "/ˌdestɪˈneɪʃn/",
+          "pos": "n",
+          "meaning": "điểm đến",
+          "example": "Ha Long Bay is a popular destination.",
+          "example_vi": "Vịnh Hạ Long là điểm đến nổi tiếng.",
+          "img": "📍",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Thường kết hợp với tính từ mô tả mức độ hấp dẫn (a popular/top/must-visit/ideal holiday destination) và động từ 'reach/arrive at a destination'.",
+          "ieltsUse": "Speaking Part 2/3 & Writing Task 2 về ngành du lịch — trang trọng và chính xác hơn 'a place to go'.",
+          "examples": [
+            {
+              "en": "Ha Long Bay is a popular destination.",
+              "vi": "Vịnh Hạ Long là điểm đến nổi tiếng."
+            },
+            {
+              "en": "Vietnam has rapidly emerged as a sought-after holiday destination for international backpackers.",
+              "vi": "Việt Nam đã nhanh chóng nổi lên như một điểm đến du lịch được săn đón bởi dân phượt quốc tế."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a tourist destination",
+              "vi": "điểm đến du lịch"
+            },
+            {
+              "phrase": "reach one's destination",
+              "vi": "đến được đích đến"
+            }
+          ],
+          "synonyms": [
+            "spot",
+            "resort",
+            "stop"
+          ],
+          "antonyms": [
+            "origin",
+            "point of departure"
+          ],
+          "family": [
+            "destined (adj)"
+          ]
+        },
+        {
+          "word": "accommodation",
+          "ipa": "/əˌkɒməˈdeɪʃn/",
+          "pos": "n",
+          "meaning": "chỗ ở",
+          "example": "Accommodation is expensive in summer.",
+          "example_vi": "Chỗ ở đắt vào mùa hè.",
+          "img": "🏠",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Trong tiếng Anh–Anh (chuẩn IELTS), 'accommodation' luôn KHÔNG đếm được: dùng 'book/find/provide accommodation' (không thêm 's', không dùng 'an').",
+          "ieltsUse": "Listening Section 1 (đặt phòng), Speaking Part 1 (nơi ở) & Writing Task 2 về chi phí du lịch và nhà ở.",
+          "pitfall": "Lỗi cực kỳ phổ biến của thí sinh Việt: viết 'an accommodation' hoặc 'accommodations' — hãy dùng 'a place to stay' hoặc 'types of accommodation'.",
+          "examples": [
+            {
+              "en": "Accommodation is expensive in summer.",
+              "vi": "Chỗ ở đắt vào mùa hè."
+            },
+            {
+              "en": "Affordable accommodation near the historic centre tends to sell out months before peak season.",
+              "vi": "Chỗ ở giá phải chăng gần khu phố cổ thường kín phòng nhiều tháng trước mùa cao điểm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "budget accommodation",
+              "vi": "chỗ ở giá bình dân"
+            },
+            {
+              "phrase": "book accommodation in advance",
+              "vi": "đặt chỗ ở trước"
+            }
+          ],
+          "synonyms": [
+            "lodging",
+            "housing",
+            "quarters"
+          ],
+          "family": [
+            "accommodate (v)",
+            "accommodating (adj)"
+          ]
+        },
+        {
+          "word": "journey",
+          "ipa": "/ˈdʒɜːni/",
+          "pos": "n",
+          "meaning": "hành trình",
+          "example": "The journey took ten hours.",
+          "example_vi": "Hành trình mất mười tiếng.",
+          "img": "🛤️",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Nhấn mạnh quãng đường và quá trình di chuyển từ điểm A đến điểm B (a long/tiring/scenic train journey), đi với động từ 'make/go on/embark on a journey'.",
+          "ieltsUse": "Speaking Part 2 (miêu tả một chuyến đi dài đáng nhớ) & Writing Task 2 về giao thông liên tỉnh.",
+          "pitfall": "Phân biệt: 'journey' chỉ chặng di chuyển; 'trip' chỉ cả chuyến đi ngắn cả đi lẫn về; 'travel' là danh từ không đếm được chỉ việc đi lại nói chung.",
+          "examples": [
+            {
+              "en": "The journey took ten hours.",
+              "vi": "Hành trình mất mười tiếng."
+            },
+            {
+              "en": "Although the overnight bus journey across the mountains was tiring, the sunrise view made it worthwhile.",
+              "vi": "Dù hành trình xe khách xuyên đêm qua vùng núi khá mệt, cảnh bình minh đã khiến chuyến đi thật xứng đáng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "embark on a journey",
+              "vi": "bắt đầu một hành trình"
+            },
+            {
+              "phrase": "a scenic journey",
+              "vi": "chuyến đi ngắm cảnh đẹp"
+            }
+          ],
+          "synonyms": [
+            "voyage",
+            "trek",
+            "expedition"
+          ],
+          "family": [
+            "journey (v)"
+          ]
+        },
+        {
+          "word": "tourist attraction",
+          "ipa": "/ˈtʊərɪst əˌtrækʃn/",
+          "pos": "n",
+          "meaning": "điểm thu hút khách",
+          "example": "The old town is a major tourist attraction.",
+          "example_vi": "Phố cổ là điểm thu hút khách lớn.",
+          "img": "🏯",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Chỉ địa điểm, công trình hoặc cảnh quan thu hút đông du khách. Hay đi với tính từ 'major/leading/popular/top tourist attraction'.",
+          "ieltsUse": "Speaking Part 1/2 (giới thiệu quê hương) & Writing Task 2 về bảo tồn di tích và quản lý khách du lịch.",
+          "pitfall": "Không nhầm 'tourist attraction' (địa điểm thu hút khách) với 'tourist trap' (nơi thương mại hóa quá mức, bán đắt đỏ cho khách).",
+          "examples": [
+            {
+              "en": "The old town is a major tourist attraction.",
+              "vi": "Phố cổ là điểm thu hút khách lớn."
+            },
+            {
+              "en": "Visiting major tourist attractions early in the morning helps visitors avoid long queues and intense heat.",
+              "vi": "Tham quan các điểm du lịch lớn vào sáng sớm giúp du khách tránh cảnh xếp hàng dài và nắng gắt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a major tourist attraction",
+              "vi": "điểm thu hút du khách lớn"
+            },
+            {
+              "phrase": "draw crowds to a tourist attraction",
+              "vi": "thu hút đám đông đến điểm tham quan"
+            }
+          ],
+          "synonyms": [
+            "landmark",
+            "sight",
+            "point of interest"
+          ],
+          "family": [
+            "attract (v)",
+            "attractive (adj)"
+          ]
+        },
+        {
+          "word": "itinerary",
+          "ipa": "/aɪˈtɪnərəri/",
+          "pos": "n",
+          "meaning": "lịch trình",
+          "example": "Our itinerary includes three cities.",
+          "example_vi": "Lịch trình có ba thành phố.",
+          "img": "🗒️",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Chỉ kế hoạch chi tiết từng ngày, từng điểm dừng của chuyến đi. Đi với động từ 'plan/follow/stick to/draw up an itinerary' và giới từ 'on' (on the itinerary).",
+          "ieltsUse": "Speaking Part 2 (kế hoạch du lịch) & Listening Section 1/2 (nghe hướng dẫn viên đọc lịch trình tour) — từ vựng ghi điểm Band 7.0.",
+          "examples": [
+            {
+              "en": "Our itinerary includes three cities.",
+              "vi": "Lịch trình có ba thành phố."
+            },
+            {
+              "en": "We left one free afternoon in our itinerary so we could wander around local markets spontaneously.",
+              "vi": "Chúng tôi để trống một buổi chiều trong lịch trình để có thể tự do dạo quanh các khu chợ địa phương."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a packed itinerary",
+              "vi": "lịch trình dày đặc"
+            },
+            {
+              "phrase": "plan an itinerary",
+              "vi": "lên lịch trình chuyến đi"
+            }
+          ],
+          "synonyms": [
+            "travel plan",
+            "schedule",
+            "route"
+          ],
+          "family": [
+            "itinerant (adj)"
+          ]
+        },
+        {
+          "word": "abroad",
+          "ipa": "/əˈbrɔːd/",
+          "pos": "adv",
+          "meaning": "ở nước ngoài",
+          "example": "I'd love to travel abroad.",
+          "example_vi": "Tôi rất muốn đi nước ngoài.",
+          "img": "🌏",
+          "posVi": "Trạng từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Đứng trực tiếp sau động từ mà KHÔNG có giới từ 'to' hay 'in': go abroad, travel abroad, study abroad, live abroad. Có thể dùng sau 'from' (return from abroad).",
+          "ieltsUse": "Speaking Part 1–3 & Writing Task 2 về du lịch quốc tế và du học.",
+          "pitfall": "Lỗi kinh điển: viết 'go to abroad' hoặc 'study in abroad' — 'abroad' đã là trạng từ nên tuyệt đối không thêm 'to' hay 'in' trước nó.",
+          "examples": [
+            {
+              "en": "I'd love to travel abroad.",
+              "vi": "Tôi rất muốn đi nước ngoài."
+            },
+            {
+              "en": "Living abroad for a year teaches young graduates how to adapt quickly to unfamiliar environments.",
+              "vi": "Sống ở nước ngoài một năm dạy sinh viên mới ra trường cách thích nghi nhanh với môi trường xa lạ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "study abroad",
+              "vi": "đi du học"
+            },
+            {
+              "phrase": "travel abroad",
+              "vi": "đi du lịch nước ngoài"
+            }
+          ],
+          "synonyms": [
+            "overseas",
+            "internationally"
+          ],
+          "antonyms": [
+            "domestically",
+            "at home"
+          ],
+          "family": [
+            "broad (adj)"
+          ]
+        },
+        {
+          "word": "delay",
+          "ipa": "/dɪˈleɪ/",
+          "pos": "n, v",
+          "meaning": "(sự) trì hoãn",
+          "example": "Our flight was delayed by two hours.",
+          "example_vi": "Chuyến bay bị hoãn hai tiếng.",
+          "img": "⏱️",
+          "posVi": "Danh từ đếm được · Ngoại động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Danh từ đi với 'without delay' (ngay lập tức), 'experience/face a delay'. Động từ bị động hay dùng trong du lịch: be delayed by + khoảng thời gian (do thời tiết, kỹ thuật).",
+          "ieltsUse": "Listening Section 1 (thông báo đổi giờ tàu/máy bay) & Speaking Part 2 (kể sự cố khi đi du lịch).",
+          "pitfall": "Phân biệt: 'delay' thường do sự cố ngoài ý muốn (thời tiết xấu làm trễ chuyến bay), còn 'postpone' là chủ động dời lịch sang ngày khác.",
+          "examples": [
+            {
+              "en": "Our flight was delayed by two hours.",
+              "vi": "Chuyến bay bị hoãn hai tiếng."
+            },
+            {
+              "en": "Severe tropical storms caused widespread flight delays across several coastal airports.",
+              "vi": "Những cơn bão nhiệt đới dữ dội đã gây ra tình trạng hoãn chuyến bay trên diện rộng tại nhiều sân bay ven biển."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "without delay",
+              "vi": "ngay lập tức, không chậm trễ"
+            },
+            {
+              "phrase": "suffer a flight delay",
+              "vi": "gặp sự cố trễ chuyến bay"
+            }
+          ],
+          "synonyms": [
+            "hold-up",
+            "postpone",
+            "setback"
+          ],
+          "antonyms": [
+            "punctuality",
+            "expedite"
+          ],
+          "family": [
+            "delayed (adj)"
+          ]
+        },
+        {
+          "word": "local",
+          "ipa": "/ˈləʊkl/",
+          "pos": "adj",
+          "meaning": "địa phương",
+          "example": "Try the local food.",
+          "example_vi": "Hãy thử đồ ăn địa phương.",
+          "img": "🍜",
+          "posVi": "Tính từ · Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Tính từ đứng trước danh từ (local cuisine, local customs, local residents). Dạng danh từ số nhiều 'the locals' dùng rất tự nhiên để chỉ người dân bản địa.",
+          "ieltsUse": "Speaking Part 1–3 & Writing Task 2 chủ đề du lịch — dùng 'interact with the locals' hoặc 'support local businesses' rất tự nhiên.",
+          "examples": [
+            {
+              "en": "Try the local food.",
+              "vi": "Hãy thử đồ ăn địa phương."
+            },
+            {
+              "en": "Chatting with the locals often leads travellers to hidden eateries that never appear in guidebooks.",
+              "vi": "Trò chuyện với người dân bản địa thường dẫn du khách đến những quán ăn ẩn mình chưa từng xuất hiện trong sách hướng dẫn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "local delicacies",
+              "vi": "đặc sản địa phương"
+            },
+            {
+              "phrase": "chat with the locals",
+              "vi": "trò chuyện với người bản địa"
+            }
+          ],
+          "synonyms": [
+            "native",
+            "regional",
+            "indigenous"
+          ],
+          "antonyms": [
+            "foreign",
+            "international"
+          ],
+          "family": [
+            "locally (adv)",
+            "locality (n)",
+            "localise (v)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "a package holiday",
+          "meaning": "tour trọn gói",
+          "example": "A package holiday is easy to organise.",
+          "example_vi": "Tour trọn gói dễ sắp xếp.",
+          "img": "📦",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Anh–Anh gọi là 'package holiday', Anh–Mỹ gọi là 'package tour' — tour đã bao gồm sẵn vé máy bay, khách sạn và lịch trình tham quan.",
+          "ieltsUse": "Speaking Part 3 & Writing Task 2 khi so sánh giữa du lịch theo tour trọn gói và du lịch tự túc (independent travel).",
+          "examples": [
+            {
+              "en": "A package holiday is easy to organise.",
+              "vi": "Tour trọn gói dễ sắp xếp."
+            },
+            {
+              "en": "Older travellers often prefer a package holiday because every transport transfer and meal is arranged in advance.",
+              "vi": "Du khách lớn tuổi thường thích tour trọn gói vì mọi khâu đưa đón và ăn uống đều được sắp xếp sẵn."
+            }
+          ],
+          "synonyms": [
+            "an all-inclusive tour",
+            "a guided package tour"
+          ],
+          "antonyms": [
+            "independent travel",
+            "backpacking"
+          ]
+        },
+        {
+          "phrase": "off the beaten track",
+          "meaning": "nơi ít người biết",
+          "example": "We like places off the beaten track.",
+          "example_vi": "Chúng tôi thích những nơi ít người biết.",
+          "img": "🥾",
+          "posVi": "Cụm từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Thường đứng sau động từ 'go/get/head' (go off the beaten track) hoặc sau danh từ (destinations off the beaten track) để chỉ nơi hoang sơ, ít du khách.",
+          "ieltsUse": "Thành ngữ vàng cho IELTS Speaking Part 1–3 chủ đề Travel — dễ dàng nâng tiêu chí Lexical Resource lên Band 7.5.",
+          "pitfall": "Nhớ đúng nguyên cụm là 'off the beaten track' (Anh–Anh) hoặc 'off the beaten path' (Anh–Mỹ); không đổi thành 'out of the beaten track'.",
+          "examples": [
+            {
+              "en": "We like places off the beaten track.",
+              "vi": "Chúng tôi thích những nơi ít người biết."
+            },
+            {
+              "en": "More young travellers are seeking destinations off the beaten track to escape crowded resorts and discover untouched nature.",
+              "vi": "Ngày càng nhiều du khách trẻ tìm đến những nơi ít người biết để tránh các khu nghỉ dưỡng đông đúc và khám phá thiên nhiên hoang sơ."
+            }
+          ],
+          "synonyms": [
+            "remote",
+            "undiscovered",
+            "unexplored"
+          ],
+          "antonyms": [
+            "well-trodden",
+            "touristy"
+          ]
+        },
+        {
+          "phrase": "travel on a budget",
+          "meaning": "du lịch tiết kiệm",
+          "example": "Students usually travel on a budget.",
+          "example_vi": "Sinh viên thường du lịch tiết kiệm.",
+          "img": "💸",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Cũng có thể mở rộng thành 'travel on a tight/shoestring budget' (du lịch với ngân sách eo hẹp).",
+          "ieltsUse": "Speaking Part 1–3 (thói quen du lịch của sinh viên/người trẻ) — diễn đạt tự nhiên hơn nhiều so với 'travel cheaply'.",
+          "examples": [
+            {
+              "en": "Students usually travel on a budget.",
+              "vi": "Sinh viên thường du lịch tiết kiệm."
+            },
+            {
+              "en": "Staying in hostels and cooking simple meals allow backpackers to travel on a budget for several months.",
+              "vi": "Ở nhà nghỉ tập thể và tự nấu những bữa ăn đơn giản giúp dân du lịch bụi đi du lịch tiết kiệm suốt nhiều tháng."
+            }
+          ],
+          "synonyms": [
+            "travel frugally",
+            "travel on a shoestring"
+          ],
+          "antonyms": [
+            "travel in luxury"
+          ]
+        },
+        {
+          "phrase": "check in",
+          "meaning": "làm thủ tục nhận phòng/lên máy bay",
+          "example": "We checked in at the hotel at 2 p.m.",
+          "example_vi": "Chúng tôi nhận phòng lúc 2 giờ chiều.",
+          "img": "🛎️",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Động từ viết rời 'check in' (check in at a hotel / check in for a flight); còn danh từ hoặc tính từ ghép viết gạch nối 'check-in' (check-in desk, online check-in).",
+          "ieltsUse": "Listening Section 1 (thủ tục nhận phòng, sân bay) & Speaking Part 2 kể trình tự chuyến đi.",
+          "pitfall": "Không dùng 'check in' để chỉ việc chụp ảnh đăng Facebook khoe địa điểm trong bài thi IELTS trang trọng — trong tiếng Anh chuẩn, 'check in' nghĩa là làm thủ tục nhận phòng/lên máy bay.",
+          "examples": [
+            {
+              "en": "We checked in at the hotel at 2 p.m.",
+              "vi": "Chúng tôi nhận phòng lúc 2 giờ chiều."
+            },
+            {
+              "en": "Passengers flying internationally are advised to check in online to avoid long queues at the airport counter.",
+              "vi": "Hành khách bay quốc tế được khuyên làm thủ tục trực tuyến để tránh xếp hàng dài tại quầy sân bay."
+            }
+          ],
+          "synonyms": [
+            "register",
+            "sign in"
+          ],
+          "antonyms": [
+            "check out"
+          ]
+        },
+        {
+          "phrase": "broaden your horizons",
+          "meaning": "mở mang tầm mắt",
+          "example": "Travelling broadens your horizons.",
+          "example_vi": "Du lịch giúp mở mang tầm mắt.",
+          "img": "🔭",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Thay tính từ sở hữu phù hợp chủ ngữ (broaden my/one's/students' horizons). Luôn dùng 'horizons' ở số nhiều.",
+          "ieltsUse": "Cụm học thuật kinh điển trong Writing Task 2 & Speaking Part 3 về lợi ích của du lịch, đọc sách hoặc du học.",
+          "pitfall": "Nhớ thêm 's' vào 'horizons' và không nhầm động từ thành 'open your horizons'.",
+          "examples": [
+            {
+              "en": "Travelling broadens your horizons.",
+              "vi": "Du lịch giúp mở mang tầm mắt."
+            },
+            {
+              "en": "Experiencing unfamiliar traditions and perspectives abroad can genuinely broaden young people's horizons.",
+              "vi": "Trải nghiệm những truyền thống và góc nhìn xa lạ ở nước ngoài thực sự có thể mở mang tầm mắt của người trẻ."
+            }
+          ],
+          "synonyms": [
+            "expand one's worldview",
+            "widen one's perspective"
+          ]
+        }
+      ],
+      "listening": [
+        {
+          "title": "Booking a homestay",
+          "text": "Receptionist: Good morning, Green Valley Homestay. Guest: Hi, I'd like to book a room for three nights, from the twelfth of July. Receptionist: Certainly. We have a double room with a mountain view for forty dollars a night, including breakfast. Guest: That sounds great. Is there a bus from the town centre? Receptionist: Yes, but we also offer free pick-up if you tell us your arrival time.",
+          "questions": [
+            {
+              "q": "How many nights does the guest want?",
+              "options": [
+                "Two",
+                "Three",
+                "Four",
+                "Twelve"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "How much is the room per night?",
+              "options": [
+                "$14",
+                "$30",
+                "$40",
+                "$400"
+              ],
+              "answer": 2
+            },
+            {
+              "q": "What does the homestay offer for free?",
+              "options": [
+                "Dinner",
+                "Pick-up",
+                "A tour",
+                "Laundry"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Travel & Tourism · B2",
+      "topic": "travel",
+      "level": "B2",
+      "vocab": [
+        {
+          "word": "mass tourism",
+          "ipa": "/ˌmæs ˈtʊərɪzəm/",
+          "pos": "n",
+          "meaning": "du lịch đại trà",
+          "example": "Mass tourism can damage historic sites.",
+          "example_vi": "Du lịch đại trà có thể làm hại di tích.",
+          "img": "👥",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Danh từ không đếm được chỉ mô hình du lịch quy mô lớn, đông đảo khách cùng lúc với chi phí thấp. Hay đi với động từ 'fuel/curb/regulate mass tourism'.",
+          "ieltsUse": "Từ khóa trụ cột trong Writing Task 2 & Speaking Part 3 về mặt trái của ngành du lịch đối với môi trường và văn hóa.",
+          "examples": [
+            {
+              "en": "Mass tourism can damage historic sites.",
+              "vi": "Du lịch đại trà có thể làm hại di tích."
+            },
+            {
+              "en": "Unchecked mass tourism has placed immense strain on fragile coastal ecosystems around the Mediterranean.",
+              "vi": "Du lịch đại trà thiếu kiểm soát đã đặt áp lực khổng lồ lên các hệ sinh thái ven biển mong manh quanh Địa Trung Hải."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "the rise of mass tourism",
+              "vi": "sự trỗi dậy của du lịch đại trà"
+            },
+            {
+              "phrase": "the adverse impacts of mass tourism",
+              "vi": "tác động tiêu cực của du lịch đại trà"
+            }
+          ],
+          "synonyms": [
+            "large-scale tourism",
+            "commercial tourism"
+          ],
+          "antonyms": [
+            "eco-tourism",
+            "sustainable tourism"
+          ],
+          "family": [
+            "tourist (n)",
+            "touristy (adj)"
+          ]
+        },
+        {
+          "word": "eco-tourism",
+          "ipa": "/ˈiːkəʊ ˌtʊərɪzəm/",
+          "pos": "n",
+          "meaning": "du lịch sinh thái",
+          "example": "Eco-tourism protects nature and local culture.",
+          "example_vi": "Du lịch sinh thái bảo vệ thiên nhiên và văn hoá địa phương.",
+          "img": "🌿",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Cũng có thể viết liền là 'ecotourism'. Chỉ du lịch có trách nhiệm tới vùng thiên nhiên nhằm bảo tồn môi trường và tạo sinh kế cho cộng đồng địa phương.",
+          "ieltsUse": "Writing Task 2 (đề xuất giải pháp phát triển du lịch bền vững) & Reading học thuật về bảo tồn đa dạng sinh học.",
+          "examples": [
+            {
+              "en": "Eco-tourism protects nature and local culture.",
+              "vi": "Du lịch sinh thái bảo vệ thiên nhiên và văn hoá địa phương."
+            },
+            {
+              "en": "Well-managed eco-tourism generates vital funding for wildlife conservation while educating visitors.",
+              "vi": "Du lịch sinh thái được quản lý tốt tạo nguồn kinh phí thiết yếu cho bảo tồn động vật hoang dã đồng thời nâng cao nhận thức cho du khách."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "promote eco-tourism",
+              "vi": "thúc đẩy du lịch sinh thái"
+            },
+            {
+              "phrase": "community-based eco-tourism",
+              "vi": "du lịch sinh thái dựa vào cộng đồng"
+            }
+          ],
+          "synonyms": [
+            "sustainable tourism",
+            "green tourism",
+            "responsible travel"
+          ],
+          "antonyms": [
+            "mass tourism"
+          ],
+          "family": [
+            "eco-tourist (n)",
+            "ecological (adj)"
+          ]
+        },
+        {
+          "word": "breathtaking",
+          "ipa": "/ˈbreθteɪkɪŋ/",
+          "pos": "adj",
+          "meaning": "đẹp ngoạn mục",
+          "example": "The view from the top was breathtaking.",
+          "example_vi": "Cảnh từ đỉnh núi đẹp ngoạn mục.",
+          "img": "🌄",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "neutral",
+          "usage": "Tính từ cực mạnh (extreme adjective) mang nghĩa đẹp đến nghẹt thở. Thường bổ nghĩa cho 'view, scenery, landscape, architecture'.",
+          "ieltsUse": "Speaking Part 2 (miêu tả phong cảnh/địa danh) — thay thế xuất sắc cho 'very beautiful' để nâng Lexical Resource lên Band 7.0+.",
+          "pitfall": "Không dùng 'very breathtaking' vì đây đã là tính từ cấp độ cực mạnh; hãy dùng 'truly/absolutely breathtaking'.",
+          "examples": [
+            {
+              "en": "The view from the top was breathtaking.",
+              "vi": "Cảnh từ đỉnh núi đẹp ngoạn mục."
+            },
+            {
+              "en": "Standing on the limestone ridge at dawn, we were rewarded with an absolutely breathtaking panorama of terraced rice fields.",
+              "vi": "Đứng trên sườn núi đá vôi lúc bình minh, chúng tôi được chiêm ngưỡng toàn cảnh ruộng bậc thang đẹp đến nghẹt thở."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "breathtaking scenery",
+              "vi": "phong cảnh đẹp ngoạn mục"
+            },
+            {
+              "phrase": "a breathtaking panoramic view",
+              "vi": "tầm nhìn toàn cảnh ngoạn mục"
+            }
+          ],
+          "synonyms": [
+            "stunning",
+            "awe-inspiring",
+            "spectacular"
+          ],
+          "antonyms": [
+            "ordinary",
+            "uninspiring"
+          ],
+          "family": [
+            "breathtakingly (adv)"
+          ]
+        },
+        {
+          "word": "hospitality",
+          "ipa": "/ˌhɒspɪˈtæləti/",
+          "pos": "n",
+          "meaning": "lòng hiếu khách; ngành khách sạn",
+          "example": "Vietnamese people are famous for their hospitality.",
+          "example_vi": "Người Việt nổi tiếng hiếu khách.",
+          "img": "🤗",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Có 2 nghĩa quan trọng: (1) lòng hiếu khách (warm/generous hospitality); (2) ngành dịch vụ nhà hàng – khách sạn (the hospitality industry/sector).",
+          "ieltsUse": "Speaking Part 2/3 (miêu tả con người địa phương) & Writing Task 2 về việc làm và dịch vụ du lịch.",
+          "pitfall": "Không nhầm 'hospitality' (hiếu khách, nhà hàng khách sạn) với 'hospital' (bệnh viện) dù cùng gốc từ.",
+          "examples": [
+            {
+              "en": "Vietnamese people are famous for their hospitality.",
+              "vi": "Người Việt nổi tiếng hiếu khách."
+            },
+            {
+              "en": "The hospitality industry provides millions of entry-level jobs for young people in developing nations.",
+              "vi": "Ngành dịch vụ nhà hàng – khách sạn cung cấp hàng triệu việc làm khởi điểm cho người trẻ ở các nước đang phát triển."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "the hospitality industry",
+              "vi": "ngành nhà hàng – khách sạn"
+            },
+            {
+              "phrase": "warm hospitality",
+              "vi": "sự đón tiếp nồng hậu"
+            }
+          ],
+          "synonyms": [
+            "warmth",
+            "friendliness",
+            "welcome"
+          ],
+          "antonyms": [
+            "hostility",
+            "aloofness"
+          ],
+          "family": [
+            "hospitable (adj)",
+            "inhospitable (adj)"
+          ]
+        },
+        {
+          "word": "overcrowded",
+          "ipa": "/ˌəʊvəˈkraʊdɪd/",
+          "pos": "adj",
+          "meaning": "quá đông đúc",
+          "example": "The beach was overcrowded in August.",
+          "example_vi": "Bãi biển quá đông vào tháng Tám.",
+          "img": "🏝️",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "neutral",
+          "usage": "Mang sắc thái tiêu cực mạnh hơn 'crowded' — đông đến mức chật chội, khó chịu và vượt sức chứa. Dùng cho địa điểm, phương tiện, thành phố.",
+          "ieltsUse": "Speaking Part 2/3 & Writing Task 2 về quá tải du lịch mùa cao điểm hoặc hạ tầng đô thị.",
+          "pitfall": "Không dùng 'overcrowded' khi muốn khen nơi nào đó 'nhộn nhịp vui vẻ' — lúc đó hãy dùng 'bustling' hoặc 'lively'.",
+          "examples": [
+            {
+              "en": "The beach was overcrowded in August.",
+              "vi": "Bãi biển quá đông vào tháng Tám."
+            },
+            {
+              "en": "During national holidays, popular coastal resorts become so overcrowded that visitors can barely relax.",
+              "vi": "Vào các dịp lễ quốc gia, các khu nghỉ dưỡng ven biển nổi tiếng trở nên quá tải đến mức du khách khó lòng thư giãn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "overcrowded tourist spots",
+              "vi": "điểm du lịch quá đông đúc"
+            },
+            {
+              "phrase": "become severely overcrowded",
+              "vi": "trở nên đông đúc nghiêm trọng"
+            }
+          ],
+          "synonyms": [
+            "congested",
+            "packed",
+            "crammed"
+          ],
+          "antonyms": [
+            "uncrowded",
+            "deserted",
+            "spacious"
+          ],
+          "family": [
+            "overcrowding (n)",
+            "crowd (n, v)"
+          ]
+        },
+        {
+          "word": "heritage site",
+          "ipa": "/ˈherɪtɪdʒ saɪt/",
+          "pos": "n",
+          "meaning": "di sản",
+          "example": "Hoi An is a World Heritage Site.",
+          "example_vi": "Hội An là Di sản Thế giới.",
+          "img": "🏛️",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Thường viết hoa 'UNESCO World Heritage Site' khi chỉ danh hiệu chính thức; dùng dạng thường 'cultural/natural heritage site' khi nói chung về di sản.",
+          "ieltsUse": "Writing Task 2 (bảo tồn di sản vs phát triển thương mại) & Speaking Part 2 (miêu tả di tích lịch sử ở quê hương).",
+          "examples": [
+            {
+              "en": "Hoi An is a World Heritage Site.",
+              "vi": "Hội An là Di sản Thế giới."
+            },
+            {
+              "en": "Strict visitor limits have been introduced to protect ancient heritage sites from physical wear and tear.",
+              "vi": "Các giới hạn nghiêm ngặt về lượng khách đã được áp dụng để bảo vệ các di sản cổ khỏi sự xuống cấp vật lý."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "preserve a heritage site",
+              "vi": "bảo tồn khu di sản"
+            },
+            {
+              "phrase": "a UNESCO World Heritage Site",
+              "vi": "Di sản Thế giới được UNESCO công nhận"
+            }
+          ],
+          "synonyms": [
+            "historic monument",
+            "cultural landmark"
+          ],
+          "family": [
+            "heritage (n)"
+          ]
+        },
+        {
+          "word": "culture shock",
+          "ipa": "/ˈkʌltʃə ʃɒk/",
+          "pos": "n",
+          "meaning": "sốc văn hoá",
+          "example": "Many students experience culture shock abroad.",
+          "example_vi": "Nhiều du học sinh bị sốc văn hoá.",
+          "img": "😵",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "neutral",
+          "usage": "Thường đi với động từ 'experience/suffer from/overcome/get over culture shock'. Không thêm 'a' trước 'culture shock' trong văn phong tự nhiên.",
+          "ieltsUse": "Speaking Part 2/3 & Writing Task 2 về trải nghiệm du học, di cư hoặc du lịch dài ngày ở nước ngoài.",
+          "examples": [
+            {
+              "en": "Many students experience culture shock abroad.",
+              "vi": "Nhiều du học sinh bị sốc văn hoá."
+            },
+            {
+              "en": "Researching local etiquette beforehand can help travellers minimise culture shock upon arrival.",
+              "vi": "Tìm hiểu trước phép lịch sự địa phương có thể giúp du khách giảm thiểu sốc văn hóa khi mới đặt chân đến."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "overcome culture shock",
+              "vi": "vượt qua cú sốc văn hóa"
+            },
+            {
+              "phrase": "reverse culture shock",
+              "vi": "sốc văn hóa ngược (khi trở về nước)"
+            }
+          ],
+          "synonyms": [
+            "cultural disorientation"
+          ],
+          "family": [
+            "cultural (adj)",
+            "culturally (adv)"
+          ]
+        },
+        {
+          "word": "revenue",
+          "ipa": "/ˈrevənjuː/",
+          "pos": "n",
+          "meaning": "doanh thu",
+          "example": "Tourism brings in huge revenue.",
+          "example_vi": "Du lịch mang lại doanh thu lớn.",
+          "img": "💹",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ tổng nguồn thu (thường của doanh nghiệp, ngành công nghiệp hoặc chính phủ). Đi với động từ 'generate/boost/increase/raise revenue'.",
+          "ieltsUse": "Writing Task 1 (biểu đồ doanh thu) & Task 2 (lợi ích kinh tế của du lịch) — trang trọng và chuẩn học thuật hơn nhiều so với 'money' hay 'income'.",
+          "pitfall": "Phân biệt: 'revenue' là tổng doanh thu chưa trừ chi phí, khác với 'profit' (lợi nhuận sau khi đã trừ chi phí).",
+          "examples": [
+            {
+              "en": "Tourism brings in huge revenue.",
+              "vi": "Du lịch mang lại doanh thu lớn."
+            },
+            {
+              "en": "Revenue generated from international tourism can be reinvested into improving public healthcare and schools.",
+              "vi": "Doanh thu tạo ra từ du lịch quốc tế có thể được tái đầu tư vào việc cải thiện y tế công và trường học."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "generate tourism revenue",
+              "vi": "tạo doanh thu du lịch"
+            },
+            {
+              "phrase": "tax revenue",
+              "vi": "nguồn thu từ thuế"
+            }
+          ],
+          "synonyms": [
+            "income",
+            "earnings",
+            "proceeds"
+          ],
+          "antonyms": [
+            "expenditure",
+            "outlay"
+          ],
+          "family": [
+            "revenue-generating (adj)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "a once-in-a-lifetime experience",
+          "meaning": "trải nghiệm có một không hai",
+          "example": "Seeing the northern lights was a once-in-a-lifetime experience.",
+          "example_vi": "Ngắm cực quang là trải nghiệm có một không hai.",
+          "img": "🌌",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B2",
+          "register": "neutral",
+          "usage": "Cụm tính từ ghép 'once-in-a-lifetime' luôn có dấu gạch nối khi đứng trước danh từ (experience, opportunity, trip).",
+          "ieltsUse": "Speaking Part 2 (miêu tả chuyến đi hoặc sự kiện đáng nhớ nhất đời) — gây ấn tượng mạnh về độ tự nhiên ở Band 7.0+.",
+          "examples": [
+            {
+              "en": "Seeing the northern lights was a once-in-a-lifetime experience.",
+              "vi": "Ngắm cực quang là trải nghiệm có một không hai."
+            },
+            {
+              "en": "Trekking inside Son Doong Cave is widely regarded as a once-in-a-lifetime experience for adventure lovers.",
+              "vi": "Thám hiểm bên trong hang Sơn Đoòng được nhiều người yêu mạo hiểm xem là trải nghiệm có một không hai trong đời."
+            }
+          ],
+          "synonyms": [
+            "an unforgettable experience",
+            "a rare opportunity"
+          ]
+        },
+        {
+          "phrase": "soak up the atmosphere",
+          "meaning": "tận hưởng không khí",
+          "example": "We sat in a café to soak up the atmosphere.",
+          "example_vi": "Chúng tôi ngồi quán cà phê tận hưởng không khí.",
+          "img": "☕",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "neutral",
+          "usage": "Nghĩa bóng của 'soak up' là hấp thụ trọn vẹn, đắm mình vào bầu không khí/văn hóa của một nơi (cũng hay dùng: soak up the sun / soak up the local culture).",
+          "ieltsUse": "Speaking Part 2 (miêu tả thành phố, khu chợ đêm, lễ hội) — giúp câu mô tả giàu cảm xúc và đạt Band 7.5 Lexical Resource.",
+          "examples": [
+            {
+              "en": "We sat in a café to soak up the atmosphere.",
+              "vi": "Chúng tôi ngồi quán cà phê tận hưởng không khí."
+            },
+            {
+              "en": "Rather than rushing from museum to museum, I prefer strolling through old neighbourhoods to soak up the atmosphere.",
+              "vi": "Thay vì vội vã chạy từ bảo tàng này sang bảo tàng khác, tôi thích tản bộ qua các khu phố cổ để tận hưởng không khí."
+            }
+          ],
+          "synonyms": [
+            "take in the vibe",
+            "immerse oneself in the ambience"
+          ]
+        },
+        {
+          "phrase": "get away from it all",
+          "meaning": "thoát khỏi mọi bộn bề",
+          "example": "I go to the countryside to get away from it all.",
+          "example_vi": "Tôi về quê để thoát khỏi mọi bộn bề.",
+          "img": "🏕️",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "informal",
+          "usage": "Chỉ nhu cầu tạm rời xa nhịp sống hối hả, công việc và áp lực hằng ngày để nghỉ ngơi nơi yên bình. Thường đi sau 'want to / need to / love to'.",
+          "ieltsUse": "Speaking Part 1–3 (lý do mọi người thích về quê hoặc đi du lịch thiên nhiên) — rất tự nhiên trong văn nói, nhưng tránh dùng trong Writing Task 2 học thuật.",
+          "pitfall": "Cụm này mang sắc thái thân mật (informal), hợp Speaking hơn là Writing Task 2 (trong Writing hãy dùng 'escape the pressures of urban life').",
+          "examples": [
+            {
+              "en": "I go to the countryside to get away from it all.",
+              "vi": "Tôi về quê để thoát khỏi mọi bộn bề."
+            },
+            {
+              "en": "After months of intense exam preparation, a quiet weekend in Da Lat was the perfect chance to get away from it all.",
+              "vi": "Sau nhiều tháng ôn thi căng thẳng, một cuối tuần yên tĩnh ở Đà Lạt là cơ hội tuyệt vời để thoát khỏi mọi bộn bề."
+            }
+          ],
+          "synonyms": [
+            "escape daily stress",
+            "unwind away from the city"
+          ]
+        },
+        {
+          "phrase": "boost the local economy",
+          "meaning": "thúc đẩy kinh tế địa phương",
+          "example": "Tourism boosts the local economy.",
+          "example_vi": "Du lịch thúc đẩy kinh tế địa phương.",
+          "img": "📈",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Động từ 'boost' mang nghĩa thúc đẩy tăng trưởng mạnh; có thể mở rộng thành 'significantly/substantially boost the local economy'.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 (lợi ích kinh tế của du lịch, lễ hội, sự kiện quốc tế) — collocation chuẩn mực cho Band 7.0+.",
+          "examples": [
+            {
+              "en": "Tourism boosts the local economy.",
+              "vi": "Du lịch thúc đẩy kinh tế địa phương."
+            },
+            {
+              "en": "When visitors spend money on family-run restaurants and crafts, they directly boost the local economy.",
+              "vi": "Khi du khách chi tiêu tại các quán ăn gia đình và mua đồ thủ công, họ trực tiếp thúc đẩy kinh tế địa phương."
+            }
+          ],
+          "synonyms": [
+            "stimulate local economic growth",
+            "bolster the regional economy"
+          ]
+        },
+        {
+          "phrase": "experience a different culture",
+          "meaning": "trải nghiệm một nền văn hoá khác",
+          "example": "Travel lets us experience a different culture.",
+          "example_vi": "Du lịch cho ta trải nghiệm văn hoá khác.",
+          "img": "🎎",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "neutral",
+          "usage": "Động từ 'experience' dùng trực tiếp với tân ngữ (không thêm giới từ). Có thể nâng cấp thành 'experience a different culture first-hand'.",
+          "ieltsUse": "Speaking Part 1–3 & Writing Task 2 (lợi ích của du lịch nước ngoài và trao đổi văn hóa).",
+          "examples": [
+            {
+              "en": "Travel lets us experience a different culture.",
+              "vi": "Du lịch cho ta trải nghiệm văn hoá khác."
+            },
+            {
+              "en": "Homestay programmes allow exchange students to experience a different culture first-hand rather than merely reading about it.",
+              "vi": "Các chương trình ở nhà dân cho phép sinh viên trao đổi trực tiếp trải nghiệm một nền văn hóa khác thay vì chỉ đọc qua sách vở."
+            }
+          ],
+          "synonyms": [
+            "immerse oneself in another culture",
+            "discover foreign traditions"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Travel & Tourism · C1",
+      "topic": "travel",
+      "level": "C1",
+      "vocab": [
+        {
+          "word": "overtourism",
+          "ipa": "/ˌəʊvəˈtʊərɪzəm/",
+          "pos": "n",
+          "meaning": "quá tải du lịch",
+          "example": "Venice suffers from overtourism.",
+          "example_vi": "Venice chịu cảnh quá tải du lịch.",
+          "img": "🚷",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ học thuật hiện đại chỉ tình trạng lượng du khách vượt xa khả năng chịu tải của hạ tầng và cư dân bản địa. Đi với 'tackle/combat/curb/suffer from overtourism'.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về chính sách quản lý du lịch — từ vựng C1 cực đắt giá cho Band 7.5–8.5.",
+          "examples": [
+            {
+              "en": "Venice suffers from overtourism.",
+              "vi": "Venice chịu cảnh quá tải du lịch."
+            },
+            {
+              "en": "To combat overtourism, several European capitals have restricted short-term holiday rentals in residential districts.",
+              "vi": "Để chống lại tình trạng quá tải du lịch, nhiều thủ đô châu Âu đã siết chặt dịch vụ cho thuê nhà nghỉ ngắn hạn tại các khu dân cư."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "combat overtourism",
+              "vi": "giải quyết nạn quá tải du lịch"
+            },
+            {
+              "phrase": "a hotspot plagued by overtourism",
+              "vi": "điểm nóng chịu ảnh hưởng nặng bởi quá tải du lịch"
+            }
+          ],
+          "synonyms": [
+            "excessive tourism",
+            "tourist congestion"
+          ],
+          "antonyms": [
+            "sustainable tourism"
+          ],
+          "family": [
+            "tourism (n)",
+            "tourist (n)"
+          ]
+        },
+        {
+          "word": "commodification",
+          "ipa": "/kəˌmɒdɪfɪˈkeɪʃn/",
+          "pos": "n",
+          "meaning": "thương mại hoá (văn hoá)",
+          "example": "Tourism can lead to the commodification of culture.",
+          "example_vi": "Du lịch có thể dẫn tới thương mại hoá văn hoá.",
+          "img": "🏷️",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Luôn đi theo cấu trúc 'the commodification of + N' (của văn hóa, di sản, nghi lễ truyền thống), mang nghĩa biến giá trị tinh thần thành hàng hóa để bán kiếm lời.",
+          "ieltsUse": "Writing Task 2 Band 8.0+ khi phân tích sâu tác động văn hóa của du lịch đại trà hoặc toàn cầu hóa.",
+          "pitfall": "Chỉ dùng trong ngữ cảnh phê phán hoặc phân tích học thuật; không dùng trong giao tiếp hằng ngày cho việc mua bán hàng hóa thông thường.",
+          "examples": [
+            {
+              "en": "Tourism can lead to the commodification of culture.",
+              "vi": "Du lịch có thể dẫn tới thương mại hoá văn hoá."
+            },
+            {
+              "en": "Critics warn that the commodification of sacred rituals strips them of their original spiritual meaning.",
+              "vi": "Giới phê bình cảnh báo rằng sự thương mại hóa các nghi lễ thiêng liêng làm mất đi ý nghĩa tâm linh nguyên bản của chúng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "the commodification of culture",
+              "vi": "sự thương mại hóa văn hóa"
+            },
+            {
+              "phrase": "resist commodification",
+              "vi": "chống lại sự thương mại hóa"
+            }
+          ],
+          "synonyms": [
+            "commercialisation",
+            "monetisation"
+          ],
+          "family": [
+            "commodify (v)",
+            "commodity (n)"
+          ]
+        },
+        {
+          "word": "infrastructure",
+          "ipa": "/ˈɪnfrəstrʌktʃə/",
+          "pos": "n",
+          "meaning": "cơ sở hạ tầng",
+          "example": "Tourism requires investment in infrastructure.",
+          "example_vi": "Du lịch cần đầu tư cơ sở hạ tầng.",
+          "img": "🏗️",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Danh từ không đếm được bao gồm hệ thống đường sá, sân bay, điện nước, viễn thông. Thường đi với 'invest in / upgrade / strain / modernise infrastructure'.",
+          "ieltsUse": "Writing Task 2 mọi chủ đề về phát triển kinh tế, du lịch và đô thị — rất hay dùng trong câu lập luận nguyên nhân/giải pháp.",
+          "pitfall": "Không thêm 's' thành 'infrastructures' trong tiếng Anh học thuật chuẩn IELTS.",
+          "examples": [
+            {
+              "en": "Tourism requires investment in infrastructure.",
+              "vi": "Du lịch cần đầu tư cơ sở hạ tầng."
+            },
+            {
+              "en": "Upgrading transport infrastructure such as high-speed railways makes remote scenic provinces far more accessible.",
+              "vi": "Nâng cấp cơ sở hạ tầng giao thông như đường sắt cao tốc giúp các tỉnh vùng xa giàu cảnh đẹp dễ tiếp cận hơn nhiều."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "transport infrastructure",
+              "vi": "hạ tầng giao thông"
+            },
+            {
+              "phrase": "upgrade public infrastructure",
+              "vi": "nâng cấp cơ sở hạ tầng công cộng"
+            }
+          ],
+          "synonyms": [
+            "public utilities",
+            "basic facilities"
+          ],
+          "family": [
+            "infrastructural (adj)"
+          ]
+        },
+        {
+          "word": "seasonal",
+          "ipa": "/ˈsiːzənl/",
+          "pos": "adj",
+          "meaning": "theo mùa",
+          "example": "Tourism jobs are often seasonal.",
+          "example_vi": "Việc làm du lịch thường theo mùa.",
+          "img": "🍂",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Mô tả hiện tượng, công việc hoặc nhu cầu chỉ diễn ra hoặc biến động theo mùa trong năm (seasonal employment, seasonal fluctuations, seasonal produce).",
+          "ieltsUse": "Writing Task 1 (mô tả biến động du khách theo mùa) & Task 2 (tính bấp bênh của việc làm ngành du lịch).",
+          "pitfall": "Phân biệt 'seasonal' (theo mùa) với 'seasoned' (dày dạn kinh nghiệm hoặc đã nêm gia vị).",
+          "examples": [
+            {
+              "en": "Tourism jobs are often seasonal.",
+              "vi": "Việc làm du lịch thường theo mùa."
+            },
+            {
+              "en": "Because coastal tourism is heavily seasonal, many local workers struggle with unstable incomes during the winter months.",
+              "vi": "Do du lịch biển mang tính mùa vụ rất cao, nhiều lao động địa phương chật vật với thu nhập bấp bênh vào các tháng mùa đông."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "seasonal employment",
+              "vi": "việc làm thời vụ"
+            },
+            {
+              "phrase": "seasonal fluctuations",
+              "vi": "biến động theo mùa"
+            }
+          ],
+          "synonyms": [
+            "periodic",
+            "cyclical",
+            "temporary"
+          ],
+          "antonyms": [
+            "year-round",
+            "permanent"
+          ],
+          "family": [
+            "season (n)",
+            "seasonality (n)",
+            "seasonally (adv)"
+          ]
+        },
+        {
+          "word": "authentic",
+          "ipa": "/ɔːˈθentɪk/",
+          "pos": "adj",
+          "meaning": "đích thực",
+          "example": "Travellers look for authentic experiences.",
+          "example_vi": "Du khách tìm kiếm trải nghiệm đích thực.",
+          "img": "🪷",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Chỉ điều gì đó nguyên bản, chân thực, đúng chất truyền thống chứ không phải hàng nhái hay dàn dựng cho du khách (authentic cuisine, authentic cultural exchange).",
+          "ieltsUse": "Speaking Part 2/3 & Writing Task 2 — từ vựng rất hay để đối lập trải nghiệm chân thực với sự thương mại hóa du lịch.",
+          "examples": [
+            {
+              "en": "Travellers look for authentic experiences.",
+              "vi": "Du khách tìm kiếm trải nghiệm đích thực."
+            },
+            {
+              "en": "Staying in a family-run homestay offers a far more authentic glimpse into rural life than a chain resort.",
+              "vi": "Ở homestay do gia đình vận hành mang lại cái nhìn chân thực về đời sống nông thôn hơn hẳn một khu nghỉ dưỡng thuộc chuỗi lớn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "an authentic experience",
+              "vi": "trải nghiệm chân thực"
+            },
+            {
+              "phrase": "authentic local cuisine",
+              "vi": "ẩm thực địa phương chuẩn vị"
+            }
+          ],
+          "synonyms": [
+            "genuine",
+            "original",
+            "unspoilt"
+          ],
+          "antonyms": [
+            "artificial",
+            "inauthentic",
+            "staged"
+          ],
+          "family": [
+            "authenticity (n)",
+            "authentically (adv)"
+          ]
+        },
+        {
+          "word": "wanderlust",
+          "ipa": "/ˈwɒndəlʌst/",
+          "pos": "n",
+          "meaning": "niềm đam mê xê dịch",
+          "example": "Her wanderlust took her to forty countries.",
+          "example_vi": "Đam mê xê dịch đưa cô đến bốn mươi nước.",
+          "img": "🧭",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "neutral",
+          "usage": "Danh từ mượn từ tiếng Đức mang sắc thái giàu hình ảnh, diễn tả khát khao mãnh liệt được chu du khắp nơi. Hay đi với 'satisfy/spark/fuel one's wanderlust'.",
+          "ieltsUse": "Speaking Part 1/2 (sở thích du lịch) — một từ vựng ấn tượng giúp thể hiện vốn từ phong phú ở Band 7.5+.",
+          "pitfall": "Không dùng 'a wanderlust' hoặc 'wanderlusts'; đây là danh từ không đếm được và mang sắc thái hơi văn chương nên hợp Speaking hơn Writing học thuật khô khan.",
+          "examples": [
+            {
+              "en": "Her wanderlust took her to forty countries.",
+              "vi": "Đam mê xê dịch đưa cô đến bốn mươi nước."
+            },
+            {
+              "en": "Reading travel memoirs as a teenager sparked a lifelong wanderlust that eventually led him to work as a photojournalist.",
+              "vi": "Đọc hồi ký du lịch từ thời niên thiếu đã khơi dậy niềm đam mê xê dịch suốt đời, cuối cùng đưa anh đến nghề phóng viên ảnh."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "satisfy one's wanderlust",
+              "vi": "thỏa mãn niềm đam mê xê dịch"
+            },
+            {
+              "phrase": "a strong sense of wanderlust",
+              "vi": "khao khát khám phá mãnh liệt"
+            }
+          ],
+          "synonyms": [
+            "travel bug",
+            "itchy feet",
+            "desire to roam"
+          ],
+          "family": [
+            "wander (v)",
+            "wanderer (n)"
+          ]
+        },
+        {
+          "word": "exploit",
+          "ipa": "/ɪkˈsplɔɪt/",
+          "pos": "v",
+          "meaning": "khai thác (quá mức)",
+          "example": "Resorts exploit natural resources.",
+          "example_vi": "Các khu nghỉ khai thác tài nguyên thiên nhiên.",
+          "img": "⛏️",
+          "posVi": "Ngoại động từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Mang hai sắc thái tùy ngữ cảnh: (1) bóc lột, khai thác quá mức gây hại (exploit workers / exploit natural resources); (2) tận dụng triệt để cơ hội/tiềm năng (exploit tourism potential).",
+          "ieltsUse": "Writing Task 2 về môi trường và kinh tế du lịch — cực kỳ hữu ích khi bàn về việc các tập đoàn khai thác tài nguyên hoặc nhân công giá rẻ.",
+          "pitfall": "Khi muốn nói tích cực là 'tận dụng', nên cân nhắc dùng 'harness' hoặc 'capitalise on' để tránh người đọc hiểu lầm sang nghĩa tiêu cực 'bóc lột' của 'exploit'.",
+          "examples": [
+            {
+              "en": "Resorts exploit natural resources.",
+              "vi": "Các khu nghỉ khai thác tài nguyên thiên nhiên."
+            },
+            {
+              "en": "Without strict regulations, commercial developers may exploit unspoilt coastlines purely for short-term profit.",
+              "vi": "Nếu thiếu quy định chặt chẽ, các nhà phát triển thương mại có thể khai thác kiệt quệ bờ biển hoang sơ chỉ vì lợi nhuận ngắn hạn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "exploit natural resources",
+              "vi": "khai thác quá mức tài nguyên thiên nhiên"
+            },
+            {
+              "phrase": "exploit cheap labour",
+              "vi": "bóc lột lao động giá rẻ"
+            }
+          ],
+          "synonyms": [
+            "abuse",
+            "overuse",
+            "take advantage of"
+          ],
+          "antonyms": [
+            "conserve",
+            "protect"
+          ],
+          "family": [
+            "exploitation (n)",
+            "exploitative (adj)"
+          ]
+        },
+        {
+          "word": "tourist trap",
+          "ipa": "/ˈtʊərɪst træp/",
+          "pos": "n",
+          "meaning": "điểm chặt chém du khách",
+          "example": "That market is a tourist trap.",
+          "example_vi": "Cái chợ đó chuyên chặt chém du khách.",
+          "img": "🪤",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "C1",
+          "register": "informal",
+          "usage": "Dùng để chê một địa điểm, nhà hàng hay khu chợ chuyên nhắm vào du khách với giá đắt đỏ nhưng chất lượng kém và thiếu bản sắc. Đi với 'avoid / fall into a tourist trap'.",
+          "ieltsUse": "Speaking Part 2/3 (những trải nghiệm du lịch không như ý hoặc lời khuyên cho du khách) — idiom-like collocation giúp bài nói rất tự nhiên.",
+          "examples": [
+            {
+              "en": "That market is a tourist trap.",
+              "vi": "Cái chợ đó chuyên chặt chém du khách."
+            },
+            {
+              "en": "Savvy travellers read reviews from local residents to avoid overpriced tourist traps near famous landmarks.",
+              "vi": "Du khách tinh ý thường đọc đánh giá của người dân địa phương để tránh những điểm chặt chém giá cao gần các danh thắng nổi tiếng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "avoid tourist traps",
+              "vi": "tránh các điểm chặt chém du khách"
+            },
+            {
+              "phrase": "an overpriced tourist trap",
+              "vi": "điểm du lịch bán giá cắt cổ"
+            }
+          ],
+          "synonyms": [
+            "rip-off spot",
+            "commercialised venue"
+          ],
+          "antonyms": [
+            "hidden gem"
+          ],
+          "family": [
+            "tourist (n)",
+            "touristy (adj)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "erode traditional ways of life",
+          "meaning": "làm xói mòn lối sống truyền thống",
+          "example": "Tourism can erode traditional ways of life.",
+          "example_vi": "Du lịch có thể làm xói mòn lối sống truyền thống.",
+          "img": "🏚️",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Động từ 'erode' (làm xói mòn dần dần) dùng nghĩa bóng cực hay cho giá trị văn hóa, bản sắc hoặc lối sống truyền thống chịu tác động của hiện đại hóa/du lịch.",
+          "ieltsUse": "Writing Task 2 Band 8.0+ khi thảo luận mặt trái của toàn cầu hóa và du lịch thương mại.",
+          "examples": [
+            {
+              "en": "Tourism can erode traditional ways of life.",
+              "vi": "Du lịch có thể làm xói mòn lối sống truyền thống."
+            },
+            {
+              "en": "Rapid commercial development around remote villages can gradually erode traditional ways of life passed down for centuries.",
+              "vi": "Sự phát triển thương mại quá nhanh quanh các ngôi làng vùng sâu có thể dần làm xói mòn lối sống truyền thống được truyền qua nhiều thế kỷ."
+            }
+          ],
+          "synonyms": [
+            "undermine cultural traditions",
+            "weaken indigenous lifestyles"
+          ],
+          "antonyms": [
+            "preserve traditional lifestyles"
+          ]
+        },
+        {
+          "phrase": "impose a tourist tax",
+          "meaning": "áp thuế du lịch",
+          "example": "Some cities impose a tourist tax.",
+          "example_vi": "Một số thành phố áp thuế du lịch.",
+          "img": "🧾",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Đi với giới từ 'on' khi nêu đối tượng bị đánh thuế: impose a tourist tax on overnight visitors / day-trippers. Có thể thay 'impose' bằng 'levy' ở mức C1+.",
+          "ieltsUse": "Writing Task 2 (giải pháp chính phủ kiểm soát quá tải du lịch và tạo quỹ bảo tồn di sản).",
+          "pitfall": "Không dùng 'make a tax' hay 'put a tax' trong văn viết học thuật; động từ chuẩn là 'impose/levy/introduce a tax'.",
+          "examples": [
+            {
+              "en": "Some cities impose a tourist tax.",
+              "vi": "Một số thành phố áp thuế du lịch."
+            },
+            {
+              "en": "Municipal authorities in Venice decided to impose a tourist tax on day-trippers to fund heritage restoration.",
+              "vi": "Chính quyền thành phố Venice đã quyết định áp thuế du lịch đối với khách tham quan trong ngày để gây quỹ trùng tu di sản."
+            }
+          ],
+          "synonyms": [
+            "levy a visitor fee",
+            "introduce a tourism surcharge"
+          ]
+        },
+        {
+          "phrase": "leave a lasting impression",
+          "meaning": "để lại ấn tượng sâu đậm",
+          "example": "The trip left a lasting impression on me.",
+          "example_vi": "Chuyến đi để lại ấn tượng sâu đậm.",
+          "img": "💭",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Luôn đi với giới từ 'on' khi nêu người cảm nhận: leave a lasting impression on sb. Có thể dùng biến thể 'make a lasting impression on sb'.",
+          "ieltsUse": "Speaking Part 2 (câu kết bài đầy cảm xúc cho cue card miêu tả chuyến đi/địa điểm) & Writing về giá trị văn hóa.",
+          "pitfall": "Tránh nhầm giới từ thành 'leave an impression to/for me' — chuẩn luôn là 'on me'.",
+          "examples": [
+            {
+              "en": "The trip left a lasting impression on me.",
+              "vi": "Chuyến đi để lại ấn tượng sâu đậm."
+            },
+            {
+              "en": "The warmth of the highland villagers and the mist-covered valleys left a lasting impression on everyone in our group.",
+              "vi": "Sự nồng hậu của người dân vùng cao cùng những thung lũng mờ sương đã để lại ấn tượng sâu đậm cho mọi thành viên trong đoàn chúng tôi."
+            }
+          ],
+          "synonyms": [
+            "make an indelible mark",
+            "remain etched in one's memory"
+          ]
+        },
+        {
+          "phrase": "the influx of visitors",
+          "meaning": "dòng du khách đổ về",
+          "example": "The influx of visitors pushes up prices.",
+          "example_vi": "Dòng du khách đổ về đẩy giá lên cao.",
+          "img": "🌊",
+          "posVi": "Cụm danh từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Danh từ 'influx' chỉ dòng người/tiền đổ dồn về số lượng lớn trong thời gian ngắn (a sudden/massive/seasonal influx of visitors/tourists).",
+          "ieltsUse": "Writing Task 1 & Task 2 về biến động du lịch và áp lực lên hạ tầng đô thị — giúp câu văn học thuật và súc tích hơn 'many tourists coming'.",
+          "pitfall": "'Influx' chỉ dùng cho chiều đổ VÀO (arrival), không dùng cho người rời đi (người rời đi là 'exodus' hoặc 'outflow').",
+          "examples": [
+            {
+              "en": "The influx of visitors pushes up prices.",
+              "vi": "Dòng du khách đổ về đẩy giá lên cao."
+            },
+            {
+              "en": "A sudden influx of visitors during peak festivals often strains water supplies and waste management systems.",
+              "vi": "Dòng du khách đổ về đột ngột vào các lễ hội cao điểm thường gây quá tải cho nguồn cấp nước và hệ thống xử lý rác thải."
+            }
+          ],
+          "synonyms": [
+            "a surge of tourists",
+            "a wave of arrivals"
+          ],
+          "antonyms": [
+            "an exodus of visitors"
+          ]
+        },
+        {
+          "phrase": "tread lightly",
+          "meaning": "đi nhẹ để lại ít dấu vết",
+          "example": "Responsible travellers tread lightly.",
+          "example_vi": "Du khách có trách nhiệm để lại ít dấu vết.",
+          "img": "👣",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Nghĩa bóng trong du lịch sinh thái là du lịch có ý thức, hạn chế tối đa rác thải, tiếng ồn và tác động xấu lên môi trường tự nhiên cũng như văn hóa bản địa.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về du lịch bền vững (sustainable travel) — cụm ẩn dụ tinh tế giúp bài nói/viết nổi bật ở Band 8.0.",
+          "examples": [
+            {
+              "en": "Responsible travellers tread lightly.",
+              "vi": "Du khách có trách nhiệm để lại ít dấu vết."
+            },
+            {
+              "en": "Eco-conscious travellers strive to tread lightly by minimising plastic waste and respecting wildlife habitats.",
+              "vi": "Du khách có ý thức sinh thái luôn nỗ lực đi nhẹ để lại ít dấu vết bằng cách giảm thiểu rác thải nhựa và tôn trọng môi trường sống của động vật hoang dã."
+            }
+          ],
+          "synonyms": [
+            "leave a minimal footprint",
+            "travel responsibly"
+          ]
+        }
+      ]
+    }
+  ]
+}

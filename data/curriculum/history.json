@@ -1,0 +1,1962 @@
+{
+  "topic": "history",
+  "vi": "Lịch sử và di sản",
+  "en": "History & Heritage",
+  "emoji": "🏺",
+  "lessons": [
+    {
+      "lesson": "History & Heritage · A2",
+      "topic": "history",
+      "level": "A2",
+      "vocab": [
+        {
+          "word": "ancient",
+          "ipa": "/ˈeɪnʃənt/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "cổ xưa, thuộc thời cổ đại",
+          "usage": "Đứng trước danh từ: \"ancient Egypt\", \"an ancient temple\"; chỉ thứ có từ hàng nghìn năm trước.",
+          "ieltsUse": "Speaking Part 1–2 (Places, Old buildings) và Writing Task 1/2 khi nói về các nền văn minh cổ.",
+          "pitfall": "Không dùng \"ancient\" để nói người già (\"an ancient man\" nghe thiếu lịch sự); hãy dùng \"elderly\".",
+          "example": "We visited an ancient temple in the mountains.",
+          "example_vi": "Chúng tôi đã tham quan một ngôi đền cổ trên núi.",
+          "examples": [
+            {
+              "en": "We visited an ancient temple in the mountains.",
+              "vi": "Chúng tôi đã tham quan một ngôi đền cổ trên núi."
+            },
+            {
+              "en": "Ancient Romans built roads that still exist today.",
+              "vi": "Người La Mã cổ đại đã xây những con đường vẫn còn tồn tại đến ngày nay."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "ancient history",
+              "vi": "lịch sử cổ đại"
+            },
+            {
+              "phrase": "ancient ruins",
+              "vi": "tàn tích cổ"
+            }
+          ],
+          "synonyms": [
+            "old",
+            "archaic"
+          ],
+          "family": [
+            "ancient (adj)",
+            "antiquity (n)"
+          ],
+          "img": "🏛️"
+        },
+        {
+          "word": "castle",
+          "ipa": "/ˈkɑːsl/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "lâu đài",
+          "usage": "Danh từ đếm được; ta nói \"a medieval castle\", \"castle walls\". Âm \"t\" trong castle là âm câm.",
+          "ieltsUse": "Speaking Part 1–2 (A place you visited) và Listening mô tả điểm tham quan.",
+          "example": "The castle stands on a hill above the village.",
+          "example_vi": "Lâu đài nằm trên ngọn đồi phía trên ngôi làng.",
+          "examples": [
+            {
+              "en": "The castle stands on a hill above the village.",
+              "vi": "Lâu đài nằm trên ngọn đồi phía trên ngôi làng."
+            },
+            {
+              "en": "Kings once lived in this castle during the winter.",
+              "vi": "Các vị vua từng sống trong lâu đài này vào mùa đông."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a medieval castle",
+              "vi": "lâu đài thời trung cổ"
+            },
+            {
+              "phrase": "castle walls",
+              "vi": "tường thành lâu đài"
+            }
+          ],
+          "synonyms": [
+            "fortress",
+            "palace"
+          ],
+          "family": [
+            "castle (n)"
+          ],
+          "img": "🏰"
+        },
+        {
+          "word": "museum",
+          "ipa": "/mjuˈziːəm/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "bảo tàng",
+          "usage": "Danh từ đếm được; đi với giới từ \"in/at the museum\" và \"go to a museum\".",
+          "ieltsUse": "Rất hay gặp trong Speaking Part 1 (Museums) và Listening Section 1–2 về giờ mở cửa.",
+          "pitfall": "Trọng âm rơi vào âm thứ hai /ziː/, không phải âm đầu; nhiều người đọc nhấn sai.",
+          "example": "The museum opens at nine o'clock every day.",
+          "example_vi": "Bảo tàng mở cửa lúc chín giờ mỗi ngày.",
+          "examples": [
+            {
+              "en": "The museum opens at nine o'clock every day.",
+              "vi": "Bảo tàng mở cửa lúc chín giờ mỗi ngày."
+            },
+            {
+              "en": "My class went to the national museum last week.",
+              "vi": "Lớp tôi đã đi bảo tàng quốc gia vào tuần trước."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "visit a museum",
+              "vi": "tham quan bảo tàng"
+            },
+            {
+              "phrase": "museum ticket",
+              "vi": "vé vào bảo tàng"
+            }
+          ],
+          "synonyms": [
+            "gallery",
+            "exhibition hall"
+          ],
+          "family": [
+            "museum (n)"
+          ],
+          "img": "🖼️"
+        },
+        {
+          "word": "tradition",
+          "ipa": "/trəˈdɪʃn/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "truyền thống",
+          "usage": "Có thể đếm được (\"a family tradition\") hoặc không đếm được (\"a country with tradition\"). Tính từ là \"traditional\".",
+          "ieltsUse": "Từ chủ đạo cho Speaking Part 2–3 (Festivals, Customs) và Writing Task 2 về bảo tồn văn hoá.",
+          "example": "Eating together at Tet is an important family tradition.",
+          "example_vi": "Cùng ăn tối vào dịp Tết là một truyền thống quan trọng của gia đình.",
+          "examples": [
+            {
+              "en": "Eating together at Tet is an important family tradition.",
+              "vi": "Cùng ăn tối vào dịp Tết là một truyền thống quan trọng của gia đình."
+            },
+            {
+              "en": "Many young people want to keep old traditions alive.",
+              "vi": "Nhiều bạn trẻ muốn giữ cho các truyền thống xưa được sống mãi."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "an old tradition",
+              "vi": "một truyền thống lâu đời"
+            },
+            {
+              "phrase": "follow a tradition",
+              "vi": "theo một truyền thống"
+            }
+          ],
+          "synonyms": [
+            "custom",
+            "convention"
+          ],
+          "family": [
+            "traditional (adj)",
+            "traditionally (adv)"
+          ],
+          "img": "🎎"
+        },
+        {
+          "word": "century",
+          "ipa": "/ˈsentʃəri/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "thế kỷ (100 năm)",
+          "usage": "Dùng số thứ tự: \"the 19th century\", \"in the twentieth century\"; luôn có \"the\" trước số thứ tự.",
+          "ieltsUse": "Writing Task 1 (mốc thời gian) và Listening khi người nói nêu niên đại công trình.",
+          "pitfall": "Không nói \"in 19th century\" thiếu \"the\"; đúng là \"in the 19th century\".",
+          "example": "This bridge was built in the 15th century.",
+          "example_vi": "Cây cầu này được xây vào thế kỷ 15.",
+          "examples": [
+            {
+              "en": "This bridge was built in the 15th century.",
+              "vi": "Cây cầu này được xây vào thế kỷ 15."
+            },
+            {
+              "en": "Life was very different a century ago.",
+              "vi": "Cuộc sống rất khác cách đây một thế kỷ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "the 20th century",
+              "vi": "thế kỷ 20"
+            },
+            {
+              "phrase": "a century ago",
+              "vi": "cách đây một thế kỷ"
+            }
+          ],
+          "family": [
+            "centuries (n)",
+            "centennial (adj)"
+          ],
+          "img": "📅"
+        },
+        {
+          "word": "ruins",
+          "ipa": "/ˈruːɪnz/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "tàn tích, phế tích",
+          "usage": "Thường ở dạng số nhiều \"the ruins of...\"; cụm \"in ruins\" nghĩa là đổ nát hoàn toàn.",
+          "ieltsUse": "Speaking Part 2 (A historic place) và Reading mô tả địa điểm khảo cổ.",
+          "example": "We walked around the ruins of an old city.",
+          "example_vi": "Chúng tôi đi dạo quanh tàn tích của một thành phố cổ.",
+          "examples": [
+            {
+              "en": "We walked around the ruins of an old city.",
+              "vi": "Chúng tôi đi dạo quanh tàn tích của một thành phố cổ."
+            },
+            {
+              "en": "After the war, many buildings were in ruins.",
+              "vi": "Sau chiến tranh, nhiều toà nhà đã đổ nát."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "ancient ruins",
+              "vi": "tàn tích cổ"
+            },
+            {
+              "phrase": "in ruins",
+              "vi": "trong tình trạng đổ nát"
+            }
+          ],
+          "synonyms": [
+            "remains",
+            "wreckage"
+          ],
+          "family": [
+            "ruin (v)",
+            "ruined (adj)"
+          ],
+          "img": "🏚️"
+        },
+        {
+          "word": "king",
+          "ipa": "/kɪŋ/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "nhà vua",
+          "usage": "Viết hoa khi đi kèm tên riêng: \"King Louis\"; nữ là \"queen\", hoàng đế là \"emperor\".",
+          "ieltsUse": "Dùng trong Reading/Listening lịch sử và Speaking khi kể về nhân vật lịch sử.",
+          "pitfall": "Không nhầm \"king\" với \"emperor\": emperor cai trị một đế chế, king cai trị một vương quốc.",
+          "example": "The king ruled the country for forty years.",
+          "example_vi": "Nhà vua đã cai trị đất nước suốt bốn mươi năm.",
+          "examples": [
+            {
+              "en": "The king ruled the country for forty years.",
+              "vi": "Nhà vua đã cai trị đất nước suốt bốn mươi năm."
+            },
+            {
+              "en": "A famous king built this palace.",
+              "vi": "Một vị vua nổi tiếng đã xây cung điện này."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "the king and queen",
+              "vi": "nhà vua và hoàng hậu"
+            },
+            {
+              "phrase": "a powerful king",
+              "vi": "một vị vua quyền lực"
+            }
+          ],
+          "synonyms": [
+            "monarch",
+            "ruler"
+          ],
+          "family": [
+            "kingdom (n)",
+            "kingly (adj)"
+          ],
+          "img": "👑"
+        },
+        {
+          "word": "past",
+          "ipa": "/pɑːst/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "quá khứ",
+          "usage": "Dùng \"the past\" (có mạo từ); cũng là giới từ (\"half past two\") và tính từ (\"past events\").",
+          "ieltsUse": "Speaking Part 1–3 (So sánh quá khứ và hiện tại) và Writing Task 2 về thay đổi xã hội.",
+          "example": "People in the past travelled mostly on foot.",
+          "example_vi": "Người ngày xưa chủ yếu đi bộ.",
+          "examples": [
+            {
+              "en": "People in the past travelled mostly on foot.",
+              "vi": "Người ngày xưa chủ yếu đi bộ."
+            },
+            {
+              "en": "We can learn a lot from the past.",
+              "vi": "Chúng ta có thể học được nhiều điều từ quá khứ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "in the past",
+              "vi": "trong quá khứ"
+            },
+            {
+              "phrase": "the distant past",
+              "vi": "quá khứ xa xưa"
+            }
+          ],
+          "synonyms": [
+            "history",
+            "yesteryear"
+          ],
+          "family": [
+            "future (antonym n)"
+          ],
+          "img": "⏳"
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "in the past",
+          "ipa": "/ɪn ðə pɑːst/",
+          "posVi": "Cụm từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "trong quá khứ, ngày xưa",
+          "usage": "Đặt đầu hoặc cuối câu để so sánh với hiện tại: \"In the past, people...\"; có \"the\".",
+          "ieltsUse": "Speaking Part 1–3 và Writing Task 2 khi so sánh hai thời kỳ.",
+          "pitfall": "Không viết \"in past\" thiếu \"the\".",
+          "example": "In the past, most families lived in small villages.",
+          "example_vi": "Ngày xưa, hầu hết các gia đình sống ở làng nhỏ.",
+          "examples": [
+            {
+              "en": "In the past, most families lived in small villages.",
+              "vi": "Ngày xưa, hầu hết các gia đình sống ở làng nhỏ."
+            },
+            {
+              "en": "Things were much harder in the past.",
+              "vi": "Mọi thứ khó khăn hơn nhiều trong quá khứ."
+            }
+          ],
+          "synonyms": [
+            "years ago",
+            "formerly"
+          ],
+          "img": "⌛"
+        },
+        {
+          "phrase": "a long time ago",
+          "ipa": "/ə lɒŋ taɪm əˈɡəʊ/",
+          "posVi": "Cụm từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "cách đây rất lâu",
+          "usage": "Dùng với thì quá khứ đơn để kể chuyện xa xưa; không dùng với hiện tại hoàn thành.",
+          "ieltsUse": "Speaking Part 2 (kể chuyện/sự kiện) và bài kể chuyện trong Listening.",
+          "example": "The temple was built a long time ago.",
+          "example_vi": "Ngôi đền được xây từ rất lâu rồi.",
+          "examples": [
+            {
+              "en": "The temple was built a long time ago.",
+              "vi": "Ngôi đền được xây từ rất lâu rồi."
+            },
+            {
+              "en": "A long time ago, a king lived here.",
+              "vi": "Rất lâu trước đây, một vị vua đã sống ở đây."
+            }
+          ],
+          "synonyms": [
+            "ages ago",
+            "long ago"
+          ],
+          "img": "🕰️"
+        },
+        {
+          "phrase": "visit a museum",
+          "ipa": "/ˈvɪzɪt ə mjuˈziːəm/",
+          "posVi": "Cụm từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "tham quan bảo tàng",
+          "usage": "Động từ \"visit\" đi thẳng với tân ngữ, không cần \"to\": \"visit a museum\".",
+          "ieltsUse": "Speaking Part 1 (Free time, Museums) và Listening về kế hoạch du lịch.",
+          "pitfall": "Không viết \"visit to a museum\" làm động từ; \"visit to\" chỉ dùng như danh từ.",
+          "example": "I like to visit a museum when I travel.",
+          "example_vi": "Tôi thích tham quan bảo tàng khi đi du lịch.",
+          "examples": [
+            {
+              "en": "I like to visit a museum when I travel.",
+              "vi": "Tôi thích tham quan bảo tàng khi đi du lịch."
+            },
+            {
+              "en": "Students often visit a museum on school trips.",
+              "vi": "Học sinh thường tham quan bảo tàng trong các chuyến dã ngoại."
+            }
+          ],
+          "synonyms": [
+            "go to a museum",
+            "tour a museum"
+          ],
+          "img": "🏛️"
+        },
+        {
+          "phrase": "historical site",
+          "ipa": "/hɪˈstɒrɪkl saɪt/",
+          "posVi": "Cụm từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "di tích lịch sử",
+          "usage": "\"Historical\" (liên quan đến lịch sử) khác \"historic\" (quan trọng trong lịch sử).",
+          "ieltsUse": "Speaking Part 2 (A place you visited) và Writing Task 2 về du lịch văn hoá.",
+          "example": "This historical site attracts thousands of visitors.",
+          "example_vi": "Di tích lịch sử này thu hút hàng nghìn du khách.",
+          "examples": [
+            {
+              "en": "This historical site attracts thousands of visitors.",
+              "vi": "Di tích lịch sử này thu hút hàng nghìn du khách."
+            },
+            {
+              "en": "We took photos at the historical site.",
+              "vi": "Chúng tôi chụp ảnh tại di tích lịch sử."
+            }
+          ],
+          "synonyms": [
+            "heritage site",
+            "landmark"
+          ],
+          "img": "📍"
+        },
+        {
+          "phrase": "go on a guided tour",
+          "ipa": "/ɡəʊ ɒn ə ˈɡaɪdɪd tʊə/",
+          "posVi": "Cụm từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "đi tham quan có hướng dẫn viên",
+          "usage": "Cấu trúc \"go on a tour\"; hướng dẫn viên là \"tour guide\".",
+          "ieltsUse": "Listening Section 1–2 (thông tin tour) và Speaking Part 2 về chuyến đi.",
+          "pitfall": "Không dùng \"go to a tour\"; giới từ đúng là \"on\".",
+          "example": "We went on a guided tour of the old castle.",
+          "example_vi": "Chúng tôi đi tham quan có hướng dẫn quanh lâu đài cổ.",
+          "examples": [
+            {
+              "en": "We went on a guided tour of the old castle.",
+              "vi": "Chúng tôi đi tham quan có hướng dẫn quanh lâu đài cổ."
+            },
+            {
+              "en": "You can go on a guided tour every morning.",
+              "vi": "Bạn có thể đi tour có hướng dẫn mỗi sáng."
+            }
+          ],
+          "synonyms": [
+            "take a guided tour",
+            "join a tour"
+          ],
+          "img": "🧭"
+        }
+      ]
+    },
+    {
+      "lesson": "History & Heritage · B1",
+      "topic": "history",
+      "level": "B1",
+      "vocab": [
+        {
+          "word": "heritage",
+          "ipa": "/ˈherɪtɪdʒ/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "di sản (giá trị văn hoá, lịch sử được truyền lại)",
+          "usage": "Danh từ không đếm được: \"cultural heritage\", \"national heritage\"; thường dùng khi nói về tài sản chung của cộng đồng.",
+          "ieltsUse": "Chủ đề trung tâm Speaking Part 3 và Writing Task 2 về bảo tồn văn hoá.",
+          "pitfall": "Không nhầm với \"inheritance\" (tài sản thừa kế cá nhân).",
+          "example": "Hoi An is part of Vietnam's cultural heritage.",
+          "example_vi": "Hội An là một phần di sản văn hoá của Việt Nam.",
+          "examples": [
+            {
+              "en": "Hoi An is part of Vietnam's cultural heritage.",
+              "vi": "Hội An là một phần di sản văn hoá của Việt Nam."
+            },
+            {
+              "en": "We must protect our heritage for future generations.",
+              "vi": "Chúng ta phải bảo vệ di sản cho các thế hệ tương lai."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "cultural heritage",
+              "vi": "di sản văn hoá"
+            },
+            {
+              "phrase": "heritage site",
+              "vi": "khu di sản"
+            }
+          ],
+          "synonyms": [
+            "legacy",
+            "birthright"
+          ],
+          "family": [
+            "heritage (n)",
+            "inherit (v)"
+          ],
+          "img": "🏺"
+        },
+        {
+          "word": "monument",
+          "ipa": "/ˈmɒnjumənt/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "đài tưởng niệm, công trình kỷ niệm",
+          "usage": "Danh từ đếm được; thường là công trình xây để tưởng nhớ người/sự kiện hoặc di tích quan trọng.",
+          "ieltsUse": "Speaking Part 2 (A famous place) và Reading về địa danh lịch sử.",
+          "example": "The monument honours soldiers who died in the war.",
+          "example_vi": "Đài tưởng niệm tôn vinh những người lính đã hy sinh trong chiến tranh.",
+          "examples": [
+            {
+              "en": "The monument honours soldiers who died in the war.",
+              "vi": "Đài tưởng niệm tôn vinh những người lính đã hy sinh trong chiến tranh."
+            },
+            {
+              "en": "Tourists gather around the monument at sunset.",
+              "vi": "Du khách tụ tập quanh đài tưởng niệm lúc hoàng hôn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a national monument",
+              "vi": "di tích quốc gia"
+            },
+            {
+              "phrase": "build a monument",
+              "vi": "xây dựng đài tưởng niệm"
+            }
+          ],
+          "synonyms": [
+            "memorial",
+            "landmark"
+          ],
+          "family": [
+            "monumental (adj)"
+          ],
+          "img": "🗿"
+        },
+        {
+          "word": "civilization",
+          "ipa": "/ˌsɪvəlaɪˈzeɪʃn/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "nền văn minh",
+          "usage": "Đếm được khi nói về từng nền văn minh: \"the Maya civilization\"; Anh-Anh cũng viết \"civilisation\".",
+          "ieltsUse": "Writing Task 2 (lịch sử, tiến bộ xã hội) và Reading khoa học xã hội.",
+          "pitfall": "Không dùng \"civilization\" cho một nhóm nhỏ; từ này nói về xã hội phát triển cao.",
+          "example": "The Indus Valley civilization was highly advanced.",
+          "example_vi": "Nền văn minh thung lũng Indus rất tiên tiến.",
+          "examples": [
+            {
+              "en": "The Indus Valley civilization was highly advanced.",
+              "vi": "Nền văn minh thung lũng Indus rất tiên tiến."
+            },
+            {
+              "en": "Rivers helped early civilizations to grow.",
+              "vi": "Những dòng sông đã giúp các nền văn minh sơ khai phát triển."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "ancient civilization",
+              "vi": "nền văn minh cổ đại"
+            },
+            {
+              "phrase": "the rise of a civilization",
+              "vi": "sự trỗi dậy của một nền văn minh"
+            }
+          ],
+          "synonyms": [
+            "culture",
+            "society"
+          ],
+          "family": [
+            "civilize (v)",
+            "civilized (adj)"
+          ],
+          "img": "🌍"
+        },
+        {
+          "word": "empire",
+          "ipa": "/ˈempaɪə/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "đế quốc, đế chế",
+          "usage": "Đếm được; thường kết hợp \"the Roman Empire\", \"build an empire\"; người cai trị là \"emperor\".",
+          "ieltsUse": "Reading lịch sử và Writing Task 2 về toàn cầu hoá.",
+          "example": "The Roman Empire controlled much of Europe.",
+          "example_vi": "Đế quốc La Mã kiểm soát phần lớn châu Âu.",
+          "examples": [
+            {
+              "en": "The Roman Empire controlled much of Europe.",
+              "vi": "Đế quốc La Mã kiểm soát phần lớn châu Âu."
+            },
+            {
+              "en": "The empire collapsed after years of war.",
+              "vi": "Đế chế sụp đổ sau nhiều năm chiến tranh."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "rule an empire",
+              "vi": "cai trị một đế chế"
+            },
+            {
+              "phrase": "the fall of an empire",
+              "vi": "sự sụp đổ của một đế chế"
+            }
+          ],
+          "synonyms": [
+            "dominion",
+            "realm"
+          ],
+          "family": [
+            "emperor (n)",
+            "imperial (adj)"
+          ],
+          "img": "🏛️"
+        },
+        {
+          "word": "artefact",
+          "ipa": "/ˈɑːtɪfækt/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "hiện vật (đồ vật do con người làm ra từ xưa)",
+          "usage": "Anh-Anh viết \"artefact\", Anh-Mỹ viết \"artifact\"; thường nói về đồ cổ khai quật được.",
+          "ieltsUse": "Reading về khảo cổ và Speaking Part 2 (Museum visit).",
+          "pitfall": "Không viết sai chính tả \"artifect\"; đúng là \"artefact\".",
+          "example": "The museum displays artefacts from the Bronze Age.",
+          "example_vi": "Bảo tàng trưng bày các hiện vật từ thời kỳ đồ đồng.",
+          "examples": [
+            {
+              "en": "The museum displays artefacts from the Bronze Age.",
+              "vi": "Bảo tàng trưng bày các hiện vật từ thời kỳ đồ đồng."
+            },
+            {
+              "en": "Archaeologists found a rare artefact near the river.",
+              "vi": "Các nhà khảo cổ tìm thấy một hiện vật hiếm gần bờ sông."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "ancient artefact",
+              "vi": "hiện vật cổ"
+            },
+            {
+              "phrase": "display an artefact",
+              "vi": "trưng bày một hiện vật"
+            }
+          ],
+          "synonyms": [
+            "relic",
+            "antique"
+          ],
+          "family": [
+            "artefacts (n)"
+          ],
+          "img": "🏺"
+        },
+        {
+          "word": "preserve",
+          "ipa": "/prɪˈzɜːv/",
+          "pos": "v",
+          "posVi": "Động từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "bảo tồn, giữ gìn",
+          "usage": "Ngoại động từ; thường đi với \"preserve + tân ngữ\" (di tích, ngôn ngữ, truyền thống).",
+          "ieltsUse": "Từ khoá Writing Task 2 (bảo tồn văn hoá, môi trường) và Speaking Part 3.",
+          "example": "We should preserve old buildings in our cities.",
+          "example_vi": "Chúng ta nên bảo tồn các toà nhà cũ trong thành phố.",
+          "examples": [
+            {
+              "en": "We should preserve old buildings in our cities.",
+              "vi": "Chúng ta nên bảo tồn các toà nhà cũ trong thành phố."
+            },
+            {
+              "en": "Volunteers work to preserve local languages.",
+              "vi": "Các tình nguyện viên nỗ lực bảo tồn ngôn ngữ địa phương."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "preserve heritage",
+              "vi": "bảo tồn di sản"
+            },
+            {
+              "phrase": "carefully preserved",
+              "vi": "được bảo tồn cẩn thận"
+            }
+          ],
+          "synonyms": [
+            "conserve",
+            "protect"
+          ],
+          "family": [
+            "preservation (n)",
+            "preserved (adj)"
+          ],
+          "img": "🛡️"
+        },
+        {
+          "word": "invade",
+          "ipa": "/ɪnˈveɪd/",
+          "pos": "v",
+          "posVi": "Động từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "xâm lược",
+          "usage": "Ngoại động từ, theo sau là tên nước/vùng: \"invade a country\"; danh từ là \"invasion\".",
+          "ieltsUse": "Reading lịch sử và Listening về các sự kiện chiến tranh.",
+          "pitfall": "Không dùng \"invade to\"; sau \"invade\" là tân ngữ trực tiếp.",
+          "example": "The army invaded the northern region in 1066.",
+          "example_vi": "Quân đội đã xâm lược vùng phía bắc vào năm 1066.",
+          "examples": [
+            {
+              "en": "The army invaded the northern region in 1066.",
+              "vi": "Quân đội đã xâm lược vùng phía bắc vào năm 1066."
+            },
+            {
+              "en": "Many tribes invaded the island over the centuries.",
+              "vi": "Nhiều bộ tộc đã xâm lược hòn đảo qua nhiều thế kỷ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "invade a country",
+              "vi": "xâm lược một quốc gia"
+            },
+            {
+              "phrase": "be invaded by",
+              "vi": "bị xâm lược bởi"
+            }
+          ],
+          "synonyms": [
+            "attack",
+            "occupy"
+          ],
+          "family": [
+            "invasion (n)",
+            "invader (n)"
+          ],
+          "img": "⚔️"
+        },
+        {
+          "word": "origin",
+          "ipa": "/ˈɒrɪdʒɪn/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "nguồn gốc, xuất xứ",
+          "usage": "Đếm được; thường dùng \"the origin of + N\" hoặc \"of + tính từ + origin\".",
+          "ieltsUse": "Speaking Part 3 và Reading về lịch sử từ ngữ, văn hoá.",
+          "example": "The origin of this festival is unclear.",
+          "example_vi": "Nguồn gốc của lễ hội này vẫn chưa rõ ràng.",
+          "examples": [
+            {
+              "en": "The origin of this festival is unclear.",
+              "vi": "Nguồn gốc của lễ hội này vẫn chưa rõ ràng."
+            },
+            {
+              "en": "Many words in English have Latin origins.",
+              "vi": "Nhiều từ tiếng Anh có nguồn gốc Latinh."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "the origin of",
+              "vi": "nguồn gốc của"
+            },
+            {
+              "phrase": "of foreign origin",
+              "vi": "có nguồn gốc nước ngoài"
+            }
+          ],
+          "synonyms": [
+            "source",
+            "roots"
+          ],
+          "family": [
+            "original (adj)",
+            "originate (v)"
+          ],
+          "img": "🌱"
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "World Heritage Site",
+          "ipa": "/ˌwɜːld ˈherɪtɪdʒ saɪt/",
+          "posVi": "Cụm từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "Di sản Thế giới (do UNESCO công nhận)",
+          "usage": "Danh từ riêng, viết hoa; thường dùng \"be listed as/designated a World Heritage Site\".",
+          "ieltsUse": "Speaking Part 2 (A famous place) và Writing Task 2 về du lịch di sản.",
+          "pitfall": "Không viết \"world heritage\" thường; nên viết hoa chữ cái đầu.",
+          "example": "Ha Long Bay is a World Heritage Site.",
+          "example_vi": "Vịnh Hạ Long là một Di sản Thế giới.",
+          "examples": [
+            {
+              "en": "Ha Long Bay is a World Heritage Site.",
+              "vi": "Vịnh Hạ Long là một Di sản Thế giới."
+            },
+            {
+              "en": "Thousands visit this World Heritage Site every year.",
+              "vi": "Hàng nghìn người đến thăm Di sản Thế giới này mỗi năm."
+            }
+          ],
+          "synonyms": [
+            "UNESCO site"
+          ],
+          "img": "🌐"
+        },
+        {
+          "phrase": "date back to",
+          "ipa": "/deɪt bæk tuː/",
+          "posVi": "Cụm từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "có từ (thời điểm nào), bắt nguồn từ",
+          "usage": "Cụm động từ; thì hiện tại: \"The church dates back to 1200\"; không dùng thì tiếp diễn.",
+          "ieltsUse": "Speaking Part 2 và Reading mô tả tuổi đời của công trình.",
+          "example": "The castle dates back to the 12th century.",
+          "example_vi": "Lâu đài có từ thế kỷ 12.",
+          "examples": [
+            {
+              "en": "The castle dates back to the 12th century.",
+              "vi": "Lâu đài có từ thế kỷ 12."
+            },
+            {
+              "en": "These customs date back to ancient times.",
+              "vi": "Những tập tục này bắt nguồn từ thời cổ đại."
+            }
+          ],
+          "synonyms": [
+            "go back to",
+            "originate from"
+          ],
+          "img": "📆"
+        },
+        {
+          "phrase": "pass down from generation to generation",
+          "ipa": "/pɑːs daʊn frɒm ˌdʒenəˈreɪʃn tə ˌdʒenəˈreɪʃn/",
+          "posVi": "Cụm từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "truyền lại từ thế hệ này sang thế hệ khác",
+          "usage": "Thường dùng bị động: \"be passed down\"; giữ nguyên \"generation to generation\" không có \"s\".",
+          "ieltsUse": "Speaking Part 3 (Traditions) và Writing Task 2 về văn hoá.",
+          "pitfall": "Không viết \"generations to generations\"; số ít cả hai vế.",
+          "example": "The recipe was passed down from generation to generation.",
+          "example_vi": "Công thức này được truyền lại qua nhiều thế hệ.",
+          "examples": [
+            {
+              "en": "The recipe was passed down from generation to generation.",
+              "vi": "Công thức này được truyền lại qua nhiều thế hệ."
+            },
+            {
+              "en": "Stories are passed down from generation to generation.",
+              "vi": "Những câu chuyện được truyền từ đời này sang đời khác."
+            }
+          ],
+          "synonyms": [
+            "hand down"
+          ],
+          "img": "👪"
+        },
+        {
+          "phrase": "play a key role in",
+          "ipa": "/pleɪ ə kiː rəʊl ɪn/",
+          "posVi": "Cụm từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "đóng vai trò then chốt trong",
+          "usage": "Cấu trúc \"play a (key/vital) role in + N/V-ing\"; giới từ là \"in\".",
+          "ieltsUse": "Writing Task 2 (nêu tầm quan trọng) và Speaking Part 3.",
+          "example": "Trade played a key role in the growth of ancient cities.",
+          "example_vi": "Thương mại đóng vai trò then chốt trong sự phát triển của các thành phố cổ.",
+          "examples": [
+            {
+              "en": "Trade played a key role in the growth of ancient cities.",
+              "vi": "Thương mại đóng vai trò then chốt trong sự phát triển của các thành phố cổ."
+            },
+            {
+              "en": "Museums play a key role in teaching history.",
+              "vi": "Bảo tàng đóng vai trò then chốt trong việc dạy lịch sử."
+            }
+          ],
+          "synonyms": [
+            "play a vital part in"
+          ],
+          "img": "🔑"
+        },
+        {
+          "phrase": "historical event",
+          "ipa": "/hɪˈstɒrɪkl ɪˈvent/",
+          "posVi": "Cụm từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "sự kiện lịch sử",
+          "usage": "Danh từ ghép; đi với \"mark/commemorate a historical event\".",
+          "ieltsUse": "Speaking Part 1–3 (History) và Reading lịch sử.",
+          "pitfall": "Không nhầm \"historical event\" (đã xảy ra) với \"historic event\" (rất trọng đại).",
+          "example": "The film is based on a real historical event.",
+          "example_vi": "Bộ phim dựa trên một sự kiện lịch sử có thật.",
+          "examples": [
+            {
+              "en": "The film is based on a real historical event.",
+              "vi": "Bộ phim dựa trên một sự kiện lịch sử có thật."
+            },
+            {
+              "en": "Students study major historical events at school.",
+              "vi": "Học sinh học các sự kiện lịch sử lớn ở trường."
+            }
+          ],
+          "synonyms": [
+            "past event"
+          ],
+          "img": "📜"
+        }
+      ],
+      "reading": [
+        {
+          "title": "The Lost City of Pompeii",
+          "text": "In the year 79 AD, a huge volcano called Vesuvius erupted near the Roman city of Pompeii. Within hours, ash and stone covered the streets, houses and shops, and thousands of people lost their lives. For almost 1,700 years the city lay hidden under metres of ash. Archaeologists began to excavate the site in the 18th century and discovered buildings that were remarkably well preserved, including homes with colourful paintings. Today Pompeii is a World Heritage Site, and visitors can walk along its ancient streets and see everyday artefacts such as cooking pots and coins.",
+          "questions": [
+            {
+              "q": "What happened to Pompeii in 79 AD?",
+              "options": [
+                "It was invaded by an army",
+                "It was buried by a volcanic eruption",
+                "It was destroyed by an earthquake",
+                "It was moved to a new place"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Why were the buildings still in good condition?",
+              "options": [
+                "They were restored in the 1700s",
+                "They were built from strong metal",
+                "They lay under ash for centuries",
+                "They were hidden underwater"
+              ],
+              "answer": 2
+            },
+            {
+              "q": "What can visitors see at Pompeii today?",
+              "options": [
+                "A modern museum only",
+                "Ancient streets and everyday objects",
+                "Only paintings",
+                "A working volcano laboratory"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "History & Heritage · B2",
+      "topic": "history",
+      "level": "B2",
+      "vocab": [
+        {
+          "word": "excavate",
+          "ipa": "/ˈekskəveɪt/",
+          "pos": "v",
+          "posVi": "Động từ",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "khai quật",
+          "usage": "Ngoại động từ trong khảo cổ: \"excavate a site/tomb\"; danh từ \"excavation\".",
+          "ieltsUse": "Reading học thuật về khảo cổ và Writing Task 1 mô tả quá trình.",
+          "pitfall": "Không dùng \"excavate\" cho đào bình thường như đào hố vườn; dùng \"dig\".",
+          "example": "Archaeologists excavated the burial site last summer.",
+          "example_vi": "Các nhà khảo cổ đã khai quật khu mộ vào mùa hè năm ngoái.",
+          "examples": [
+            {
+              "en": "Archaeologists excavated the burial site last summer.",
+              "vi": "Các nhà khảo cổ đã khai quật khu mộ vào mùa hè năm ngoái."
+            },
+            {
+              "en": "The team has excavated several Roman villas.",
+              "vi": "Nhóm đã khai quật nhiều biệt thự La Mã."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "excavate a site",
+              "vi": "khai quật một địa điểm"
+            },
+            {
+              "phrase": "excavate a tomb",
+              "vi": "khai quật một ngôi mộ"
+            }
+          ],
+          "synonyms": [
+            "dig up",
+            "unearth"
+          ],
+          "family": [
+            "excavation (n)",
+            "excavator (n)"
+          ],
+          "img": "⛏️"
+        },
+        {
+          "word": "restore",
+          "ipa": "/rɪˈstɔː/",
+          "pos": "v",
+          "posVi": "Động từ",
+          "level": "B2",
+          "register": "neutral",
+          "meaning": "phục hồi, trùng tu",
+          "usage": "Ngoại động từ; \"restore + building/painting\" hoặc \"restore + order/trust\".",
+          "ieltsUse": "Writing Task 2 về bảo tồn công trình và Speaking Part 3.",
+          "example": "The temple was restored after the earthquake.",
+          "example_vi": "Ngôi đền được trùng tu sau trận động đất.",
+          "examples": [
+            {
+              "en": "The temple was restored after the earthquake.",
+              "vi": "Ngôi đền được trùng tu sau trận động đất."
+            },
+            {
+              "en": "Experts restored the old painting carefully.",
+              "vi": "Các chuyên gia đã phục chế bức tranh cũ một cách cẩn thận."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "restore a building",
+              "vi": "trùng tu một toà nhà"
+            },
+            {
+              "phrase": "fully restored",
+              "vi": "được phục hồi hoàn toàn"
+            }
+          ],
+          "synonyms": [
+            "renovate",
+            "repair"
+          ],
+          "family": [
+            "restoration (n)",
+            "restored (adj)"
+          ],
+          "img": "🔧"
+        },
+        {
+          "word": "dynasty",
+          "ipa": "/ˈdɪnəsti/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "triều đại, vương triều",
+          "usage": "Đếm được: \"the Ming dynasty\", \"a ruling dynasty\"; chỉ chuỗi người cai trị cùng dòng họ.",
+          "ieltsUse": "Reading lịch sử châu Á và Speaking Part 2 về nhân vật lịch sử.",
+          "pitfall": "Không nhầm với \"era\"; \"dynasty\" gắn với dòng họ cai trị, không chỉ là thời gian.",
+          "example": "The Nguyen dynasty ruled Vietnam until 1945.",
+          "example_vi": "Triều Nguyễn cai trị Việt Nam đến năm 1945.",
+          "examples": [
+            {
+              "en": "The Nguyen dynasty ruled Vietnam until 1945.",
+              "vi": "Triều Nguyễn cai trị Việt Nam đến năm 1945."
+            },
+            {
+              "en": "The capital moved under a new dynasty.",
+              "vi": "Kinh đô được dời đi dưới một triều đại mới."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a ruling dynasty",
+              "vi": "một triều đại cai trị"
+            },
+            {
+              "phrase": "the fall of a dynasty",
+              "vi": "sự sụp đổ của một triều đại"
+            }
+          ],
+          "synonyms": [
+            "royal house",
+            "regime"
+          ],
+          "family": [
+            "dynastic (adj)"
+          ],
+          "img": "👑"
+        },
+        {
+          "word": "ancestor",
+          "ipa": "/ˈænsestə/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "B2",
+          "register": "neutral",
+          "meaning": "tổ tiên",
+          "usage": "Đếm được; thường số nhiều \"our ancestors\"; trái nghĩa là \"descendant\".",
+          "ieltsUse": "Speaking Part 1–3 (Family, Culture) và Writing Task 2 về truyền thống.",
+          "example": "We honour our ancestors during Tet.",
+          "example_vi": "Chúng tôi tưởng nhớ tổ tiên vào dịp Tết.",
+          "examples": [
+            {
+              "en": "We honour our ancestors during Tet.",
+              "vi": "Chúng tôi tưởng nhớ tổ tiên vào dịp Tết."
+            },
+            {
+              "en": "Our ancestors farmed this land for centuries.",
+              "vi": "Tổ tiên chúng tôi đã canh tác mảnh đất này hàng thế kỷ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "distant ancestors",
+              "vi": "tổ tiên xa xưa"
+            },
+            {
+              "phrase": "common ancestor",
+              "vi": "tổ tiên chung"
+            }
+          ],
+          "synonyms": [
+            "forefather",
+            "forebear"
+          ],
+          "family": [
+            "ancestral (adj)",
+            "ancestry (n)"
+          ],
+          "img": "🧬"
+        },
+        {
+          "word": "authentic",
+          "ipa": "/ɔːˈθentɪk/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "neutral",
+          "meaning": "chính gốc, xác thực",
+          "usage": "Đứng trước danh từ hoặc sau \"be\": \"authentic cuisine\", \"The document is authentic\".",
+          "ieltsUse": "Speaking Part 1–3 (Food, Travel) và Writing Task 2 về du lịch văn hoá.",
+          "pitfall": "Không nhầm với \"original\"; \"authentic\" nhấn mạnh thật, không giả.",
+          "example": "Tourists want to taste authentic local food.",
+          "example_vi": "Du khách muốn nếm thử món ăn địa phương chính gốc.",
+          "examples": [
+            {
+              "en": "Tourists want to taste authentic local food.",
+              "vi": "Du khách muốn nếm thử món ăn địa phương chính gốc."
+            },
+            {
+              "en": "Experts confirmed the manuscript was authentic.",
+              "vi": "Các chuyên gia xác nhận bản thảo là xác thực."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "an authentic experience",
+              "vi": "trải nghiệm chân thực"
+            },
+            {
+              "phrase": "authentic document",
+              "vi": "tài liệu xác thực"
+            }
+          ],
+          "synonyms": [
+            "genuine",
+            "real"
+          ],
+          "family": [
+            "authenticity (n)",
+            "authentically (adv)"
+          ],
+          "img": "✅"
+        },
+        {
+          "word": "commemorate",
+          "ipa": "/kəˈmeməreɪt/",
+          "pos": "v",
+          "posVi": "Động từ",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "tưởng niệm, kỷ niệm",
+          "usage": "Ngoại động từ; chủ ngữ có thể là lễ hội, tượng đài: \"A statue commemorates...\"; danh từ \"commemoration\".",
+          "ieltsUse": "Writing Task 2 (ngày lễ, văn hoá) và Reading về sự kiện lịch sử.",
+          "example": "A ceremony commemorates the heroes of the war.",
+          "example_vi": "Một buổi lễ tưởng niệm các anh hùng của cuộc chiến.",
+          "examples": [
+            {
+              "en": "A ceremony commemorates the heroes of the war.",
+              "vi": "Một buổi lễ tưởng niệm các anh hùng của cuộc chiến."
+            },
+            {
+              "en": "The stamp was issued to commemorate the anniversary.",
+              "vi": "Con tem được phát hành để kỷ niệm ngày thành lập."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "commemorate an event",
+              "vi": "kỷ niệm một sự kiện"
+            },
+            {
+              "phrase": "to commemorate the anniversary",
+              "vi": "để kỷ niệm ngày"
+            }
+          ],
+          "synonyms": [
+            "honour",
+            "remember"
+          ],
+          "family": [
+            "commemoration (n)",
+            "commemorative (adj)"
+          ],
+          "img": "🕯️"
+        },
+        {
+          "word": "legacy",
+          "ipa": "/ˈleɡəsi/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "di sản, tác động để lại",
+          "usage": "Đếm được; dùng \"leave a legacy\"; nghĩa rộng hơn \"heritage\", gồm cả ảnh hưởng của người/sự kiện.",
+          "ieltsUse": "Writing Task 2 và Speaking Part 3 khi thảo luận ảnh hưởng lâu dài.",
+          "pitfall": "Không nhầm với \"heritage\": legacy gắn với một người/thời kỳ cụ thể.",
+          "example": "The leader left a lasting legacy for the country.",
+          "example_vi": "Vị lãnh đạo đã để lại di sản lâu dài cho đất nước.",
+          "examples": [
+            {
+              "en": "The leader left a lasting legacy for the country.",
+              "vi": "Vị lãnh đạo đã để lại di sản lâu dài cho đất nước."
+            },
+            {
+              "en": "Colonial rule has a complex legacy today.",
+              "vi": "Thời kỳ thuộc địa vẫn để lại di sản phức tạp ngày nay."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "leave a legacy",
+              "vi": "để lại di sản"
+            },
+            {
+              "phrase": "a lasting legacy",
+              "vi": "di sản lâu dài"
+            }
+          ],
+          "synonyms": [
+            "inheritance",
+            "bequest"
+          ],
+          "family": [
+            "legacies (n)"
+          ],
+          "img": "🎁"
+        },
+        {
+          "word": "demolish",
+          "ipa": "/dɪˈmɒlɪʃ/",
+          "pos": "v",
+          "posVi": "Động từ",
+          "level": "B2",
+          "register": "neutral",
+          "meaning": "phá dỡ, đập bỏ",
+          "usage": "Ngoại động từ; thường dùng bị động \"be demolished\" nói về công trình.",
+          "ieltsUse": "Writing Task 2 (đô thị hoá vs bảo tồn) và Speaking Part 3.",
+          "example": "The old theatre was demolished in 2010.",
+          "example_vi": "Nhà hát cũ đã bị phá dỡ vào năm 2010.",
+          "examples": [
+            {
+              "en": "The old theatre was demolished in 2010.",
+              "vi": "Nhà hát cũ đã bị phá dỡ vào năm 2010."
+            },
+            {
+              "en": "Developers plan to demolish the historic market.",
+              "vi": "Các nhà phát triển định phá dỡ khu chợ lịch sử."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "demolish a building",
+              "vi": "phá dỡ toà nhà"
+            },
+            {
+              "phrase": "be demolished",
+              "vi": "bị phá dỡ"
+            }
+          ],
+          "synonyms": [
+            "tear down",
+            "destroy"
+          ],
+          "family": [
+            "demolition (n)"
+          ],
+          "img": "🏗️"
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "leave a lasting legacy",
+          "ipa": "/liːv ə ˈlɑːstɪŋ ˈleɡəsi/",
+          "posVi": "Cụm từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "để lại di sản lâu dài",
+          "usage": "\"leave\" là động từ chính; \"lasting\" thường đứng trước \"legacy/impression\".",
+          "ieltsUse": "Writing Task 2 (tác động của nhân vật/chính sách) và Speaking Part 3.",
+          "pitfall": "Không dùng \"left legacy\" thiếu \"a\".",
+          "example": "The ancient builders left a lasting legacy.",
+          "example_vi": "Những người xây dựng cổ đại đã để lại di sản lâu dài.",
+          "examples": [
+            {
+              "en": "The ancient builders left a lasting legacy.",
+              "vi": "Những người xây dựng cổ đại đã để lại di sản lâu dài."
+            },
+            {
+              "en": "The festival leaves a lasting legacy on the town.",
+              "vi": "Lễ hội để lại dấu ấn lâu dài cho thị trấn."
+            }
+          ],
+          "synonyms": [
+            "leave a mark"
+          ],
+          "img": "🎁"
+        },
+        {
+          "phrase": "cultural heritage",
+          "ipa": "/ˈkʌltʃərəl ˈherɪtɪdʒ/",
+          "posVi": "Cụm từ cố định",
+          "level": "B2",
+          "register": "academic",
+          "meaning": "di sản văn hoá",
+          "usage": "Danh từ ghép không đếm được; thường đi với \"preserve/protect/promote\".",
+          "ieltsUse": "Từ khoá Writing Task 2 (văn hoá, du lịch) và Speaking Part 3.",
+          "example": "The government invests in protecting cultural heritage.",
+          "example_vi": "Chính phủ đầu tư bảo vệ di sản văn hoá.",
+          "examples": [
+            {
+              "en": "The government invests in protecting cultural heritage.",
+              "vi": "Chính phủ đầu tư bảo vệ di sản văn hoá."
+            },
+            {
+              "en": "Tourism can both harm and help cultural heritage.",
+              "vi": "Du lịch vừa có thể làm hại vừa giúp ích di sản văn hoá."
+            }
+          ],
+          "synonyms": [
+            "cultural legacy"
+          ],
+          "img": "🎭"
+        },
+        {
+          "phrase": "historical significance",
+          "ipa": "/hɪˈstɒrɪkl sɪɡˈnɪfɪkəns/",
+          "posVi": "Cụm từ cố định",
+          "level": "B2",
+          "register": "academic",
+          "meaning": "ý nghĩa lịch sử",
+          "usage": "\"of historical significance\" là cách dùng tính từ: \"a site of great historical significance\".",
+          "ieltsUse": "Writing Task 2 và Reading học thuật về di tích.",
+          "pitfall": "Không viết \"historic significance\" nếu muốn nói liên quan lịch sử chung chung.",
+          "example": "The building is of great historical significance.",
+          "example_vi": "Toà nhà có ý nghĩa lịch sử to lớn.",
+          "examples": [
+            {
+              "en": "The building is of great historical significance.",
+              "vi": "Toà nhà có ý nghĩa lịch sử to lớn."
+            },
+            {
+              "en": "Experts debated the historical significance of the find.",
+              "vi": "Các chuyên gia tranh luận về ý nghĩa lịch sử của phát hiện."
+            }
+          ],
+          "synonyms": [
+            "historical importance"
+          ],
+          "img": "📖"
+        },
+        {
+          "phrase": "fall into ruin",
+          "ipa": "/fɔːl ˈɪntə ˈruːɪn/",
+          "posVi": "Cụm từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "rơi vào cảnh đổ nát",
+          "usage": "Thường đi với công trình bị bỏ bê: \"fall into ruin/disrepair\"; ruin ở số ít.",
+          "ieltsUse": "Writing Task 2 (bảo tồn) và Reading mô tả công trình bỏ hoang.",
+          "example": "Without funding, the palace fell into ruin.",
+          "example_vi": "Thiếu kinh phí, cung điện rơi vào cảnh đổ nát.",
+          "examples": [
+            {
+              "en": "Without funding, the palace fell into ruin.",
+              "vi": "Thiếu kinh phí, cung điện rơi vào cảnh đổ nát."
+            },
+            {
+              "en": "Many old temples have fallen into ruin.",
+              "vi": "Nhiều ngôi đền cổ đã đổ nát."
+            }
+          ],
+          "synonyms": [
+            "fall into disrepair"
+          ],
+          "img": "🏚️"
+        },
+        {
+          "phrase": "stand the test of time",
+          "ipa": "/stænd ðə test əv taɪm/",
+          "posVi": "Cụm từ cố định",
+          "level": "B2",
+          "register": "neutral",
+          "meaning": "trường tồn qua thời gian",
+          "usage": "Thành ngữ; chủ ngữ là vật/ý tưởng: \"These walls have stood the test of time\".",
+          "ieltsUse": "Speaking Part 2–3 và Writing Task 2 (đánh giá giá trị lâu dài).",
+          "pitfall": "Không dùng \"pass the test of time\"; cụm chuẩn là \"stand\".",
+          "example": "The pyramids have stood the test of time.",
+          "example_vi": "Các kim tự tháp đã trường tồn qua thời gian.",
+          "examples": [
+            {
+              "en": "The pyramids have stood the test of time.",
+              "vi": "Các kim tự tháp đã trường tồn qua thời gian."
+            },
+            {
+              "en": "Good design should stand the test of time.",
+              "vi": "Thiết kế tốt phải bền vững theo năm tháng."
+            }
+          ],
+          "synonyms": [
+            "endure over time"
+          ],
+          "img": "⏳"
+        }
+      ]
+    },
+    {
+      "lesson": "History & Heritage · C1",
+      "topic": "history",
+      "level": "C1",
+      "vocab": [
+        {
+          "word": "posterity",
+          "ipa": "/pɒˈsterəti/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "hậu thế, các thế hệ sau",
+          "usage": "Danh từ không đếm được; thường trong \"for posterity\", \"preserve sth for posterity\".",
+          "ieltsUse": "Writing Task 2 (bảo tồn cho tương lai) và Speaking Part 3 band cao.",
+          "pitfall": "Không dùng như \"descendants\" cho gia đình cụ thể; từ này mang nghĩa rộng.",
+          "example": "The photographs were saved for posterity.",
+          "example_vi": "Các bức ảnh được lưu lại cho hậu thế.",
+          "examples": [
+            {
+              "en": "The photographs were saved for posterity.",
+              "vi": "Các bức ảnh được lưu lại cho hậu thế."
+            },
+            {
+              "en": "Records were kept to inform posterity.",
+              "vi": "Các hồ sơ được lưu giữ để thông tin cho hậu thế."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "for posterity",
+              "vi": "cho hậu thế"
+            },
+            {
+              "phrase": "preserve for posterity",
+              "vi": "bảo tồn cho hậu thế"
+            }
+          ],
+          "synonyms": [
+            "future generations",
+            "descendants"
+          ],
+          "family": [
+            "posterity (n)"
+          ],
+          "img": "📚"
+        },
+        {
+          "word": "antiquity",
+          "ipa": "/ænˈtɪkwəti/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "thời cổ đại; cổ vật",
+          "usage": "Không đếm được khi chỉ thời kỳ: \"in antiquity\"; đếm được khi là cổ vật: \"antiquities\".",
+          "ieltsUse": "Reading học thuật về văn minh cổ và Writing Task 2.",
+          "example": "Roman roads were famous in antiquity.",
+          "example_vi": "Các con đường La Mã nổi tiếng thời cổ đại.",
+          "examples": [
+            {
+              "en": "Roman roads were famous in antiquity.",
+              "vi": "Các con đường La Mã nổi tiếng thời cổ đại."
+            },
+            {
+              "en": "The museum houses rare antiquities.",
+              "vi": "Bảo tàng lưu giữ những cổ vật hiếm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "classical antiquity",
+              "vi": "thời cổ đại cổ điển"
+            },
+            {
+              "phrase": "in antiquity",
+              "vi": "thời cổ đại"
+            }
+          ],
+          "synonyms": [
+            "ancient times",
+            "the classical era"
+          ],
+          "family": [
+            "antique (n/adj)"
+          ],
+          "img": "🏛️"
+        },
+        {
+          "word": "chronicle",
+          "ipa": "/ˈkrɒnɪkl/",
+          "pos": "v",
+          "posVi": "Động từ",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "ghi chép lại theo trình tự thời gian",
+          "usage": "Vừa là động từ vừa là danh từ (\"a chronicle\"); thường trong văn viết học thuật, báo chí.",
+          "ieltsUse": "Reading và Writing C1 khi nói về tài liệu lịch sử.",
+          "pitfall": "Không nhầm \"chronicle\" với \"chronic\" (mãn tính).",
+          "example": "The book chronicles the rise of the empire.",
+          "example_vi": "Cuốn sách ghi lại sự trỗi dậy của đế chế.",
+          "examples": [
+            {
+              "en": "The book chronicles the rise of the empire.",
+              "vi": "Cuốn sách ghi lại sự trỗi dậy của đế chế."
+            },
+            {
+              "en": "Monks chronicled daily life in the abbey.",
+              "vi": "Các tu sĩ ghi chép đời sống hằng ngày trong tu viện."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "chronicle events",
+              "vi": "ghi chép sự kiện"
+            },
+            {
+              "phrase": "a detailed chronicle",
+              "vi": "biên niên sử chi tiết"
+            }
+          ],
+          "synonyms": [
+            "record",
+            "document"
+          ],
+          "family": [
+            "chronicle (n)",
+            "chronicler (n)"
+          ],
+          "img": "📜"
+        },
+        {
+          "word": "vestige",
+          "ipa": "/ˈvestɪdʒ/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "dấu tích còn sót lại",
+          "usage": "Thường dùng trong \"a vestige of + N\"; thường trong văn học thuật.",
+          "ieltsUse": "Reading học thuật, Writing Task 2 khi nói về dấu vết văn hoá.",
+          "example": "Few vestiges of the old town remain.",
+          "example_vi": "Chỉ còn rất ít dấu tích của phố cổ.",
+          "examples": [
+            {
+              "en": "Few vestiges of the old town remain.",
+              "vi": "Chỉ còn rất ít dấu tích của phố cổ."
+            },
+            {
+              "en": "The ritual is a vestige of ancient belief.",
+              "vi": "Nghi lễ này là dấu tích của tín ngưỡng cổ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a vestige of",
+              "vi": "dấu tích của"
+            },
+            {
+              "phrase": "no vestige left",
+              "vi": "không còn dấu vết"
+            }
+          ],
+          "synonyms": [
+            "trace",
+            "remnant"
+          ],
+          "family": [
+            "vestigial (adj)"
+          ],
+          "img": "👣"
+        },
+        {
+          "word": "upheaval",
+          "ipa": "/ʌpˈhiːvl/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "biến động dữ dội, xáo trộn lớn",
+          "usage": "Danh từ đếm được/không đếm được; thường \"social/political upheaval\".",
+          "ieltsUse": "Writing Task 2 (thay đổi xã hội) và Reading lịch sử hiện đại.",
+          "pitfall": "Không dùng cho thay đổi nhỏ; từ này chỉ xáo trộn mạnh.",
+          "example": "The country suffered political upheaval.",
+          "example_vi": "Đất nước trải qua biến động chính trị.",
+          "examples": [
+            {
+              "en": "The country suffered political upheaval.",
+              "vi": "Đất nước trải qua biến động chính trị."
+            },
+            {
+              "en": "Industrialisation caused major social upheaval.",
+              "vi": "Công nghiệp hoá gây ra xáo trộn xã hội lớn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "social upheaval",
+              "vi": "biến động xã hội"
+            },
+            {
+              "phrase": "a period of upheaval",
+              "vi": "thời kỳ xáo trộn"
+            }
+          ],
+          "synonyms": [
+            "turmoil",
+            "disruption"
+          ],
+          "family": [
+            "upheave (v)"
+          ],
+          "img": "🌋"
+        },
+        {
+          "word": "hegemony",
+          "ipa": "/hɪˈɡeməni/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "quyền bá chủ, sự thống trị",
+          "usage": "Danh từ không đếm được; thường dùng trong chính trị/lịch sử: \"cultural hegemony\".",
+          "ieltsUse": "Writing/Reading học thuật về đế quốc và quyền lực.",
+          "example": "Rome established hegemony over the region.",
+          "example_vi": "La Mã thiết lập quyền bá chủ trên khu vực.",
+          "examples": [
+            {
+              "en": "Rome established hegemony over the region.",
+              "vi": "La Mã thiết lập quyền bá chủ trên khu vực."
+            },
+            {
+              "en": "Cultural hegemony shapes how history is told.",
+              "vi": "Bá quyền văn hoá chi phối cách kể lịch sử."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "cultural hegemony",
+              "vi": "bá quyền văn hoá"
+            },
+            {
+              "phrase": "maintain hegemony",
+              "vi": "duy trì bá quyền"
+            }
+          ],
+          "synonyms": [
+            "dominance",
+            "supremacy"
+          ],
+          "family": [
+            "hegemonic (adj)"
+          ],
+          "img": "♟️"
+        },
+        {
+          "word": "venerate",
+          "ipa": "/ˈvenəreɪt/",
+          "pos": "v",
+          "posVi": "Động từ",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "tôn kính, sùng kính",
+          "usage": "Ngoại động từ; thường dùng với người/biểu tượng tôn giáo, lịch sử: \"be venerated as\".",
+          "ieltsUse": "Writing/Speaking C1 khi nói về nhân vật được tôn thờ.",
+          "pitfall": "\"Venerate\" mang sắc thái tôn kính trang trọng, không dùng cho sở thích thông thường.",
+          "example": "The hero is still venerated today.",
+          "example_vi": "Vị anh hùng vẫn được tôn kính đến ngày nay.",
+          "examples": [
+            {
+              "en": "The hero is still venerated today.",
+              "vi": "Vị anh hùng vẫn được tôn kính đến ngày nay."
+            },
+            {
+              "en": "Villagers venerate the founder of the town.",
+              "vi": "Dân làng tôn kính người sáng lập thị trấn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "be venerated as",
+              "vi": "được tôn kính như"
+            },
+            {
+              "phrase": "venerate ancestors",
+              "vi": "tôn kính tổ tiên"
+            }
+          ],
+          "synonyms": [
+            "revere",
+            "honour"
+          ],
+          "family": [
+            "veneration (n)",
+            "venerable (adj)"
+          ],
+          "img": "🙏"
+        },
+        {
+          "word": "obliterate",
+          "ipa": "/əˈblɪtəreɪt/",
+          "pos": "v",
+          "posVi": "Động từ",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "xoá sổ hoàn toàn",
+          "usage": "Ngoại động từ; nhấn mạnh phá huỷ đến mức không còn dấu vết.",
+          "ieltsUse": "Writing Task 2 và Reading về chiến tranh, mất mát di sản.",
+          "example": "The bombing obliterated the medieval centre.",
+          "example_vi": "Cuộc ném bom xoá sổ trung tâm thời trung cổ.",
+          "examples": [
+            {
+              "en": "The bombing obliterated the medieval centre.",
+              "vi": "Cuộc ném bom xoá sổ trung tâm thời trung cổ."
+            },
+            {
+              "en": "Time cannot obliterate all memory of the past.",
+              "vi": "Thời gian không thể xoá sạch mọi ký ức về quá khứ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "obliterate evidence",
+              "vi": "xoá sạch bằng chứng"
+            },
+            {
+              "phrase": "be obliterated",
+              "vi": "bị xoá sổ"
+            }
+          ],
+          "synonyms": [
+            "wipe out",
+            "erase"
+          ],
+          "family": [
+            "obliteration (n)"
+          ],
+          "img": "💥"
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "bygone era",
+          "ipa": "/ˈbaɪɡɒn ˈɪərə/",
+          "posVi": "Cụm từ cố định",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "thời đã qua, kỷ nguyên xưa",
+          "usage": "Danh từ ghép giàu hình ảnh; thường \"a bygone era\" hoặc \"of a bygone era\".",
+          "ieltsUse": "Speaking Part 2–3 (Nostalgia) và Writing mở bài ấn tượng.",
+          "pitfall": "Không viết \"bygone time\"; cụm cố định là \"bygone era\".",
+          "example": "The castle is a relic of a bygone era.",
+          "example_vi": "Lâu đài là di tích của một thời đã qua.",
+          "examples": [
+            {
+              "en": "The castle is a relic of a bygone era.",
+              "vi": "Lâu đài là di tích của một thời đã qua."
+            },
+            {
+              "en": "The film evokes a bygone era.",
+              "vi": "Bộ phim gợi lại một thời đã xa."
+            }
+          ],
+          "synonyms": [
+            "past age"
+          ],
+          "img": "🕰️"
+        },
+        {
+          "phrase": "shed new light on",
+          "ipa": "/ʃed njuː laɪt ɒn/",
+          "posVi": "Cụm từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "làm sáng tỏ thêm điều gì",
+          "usage": "Cấu trúc \"shed light on + N\"; động từ \"shed\" bất quy tắc.",
+          "ieltsUse": "Writing Task 1–2 và Reading học thuật về phát hiện mới.",
+          "example": "The discovery sheds new light on ancient trade.",
+          "example_vi": "Phát hiện làm sáng tỏ thêm thương mại cổ đại.",
+          "examples": [
+            {
+              "en": "The discovery sheds new light on ancient trade.",
+              "vi": "Phát hiện làm sáng tỏ thêm thương mại cổ đại."
+            },
+            {
+              "en": "The diaries shed new light on the war.",
+              "vi": "Các cuốn nhật ký làm rõ thêm về cuộc chiến."
+            }
+          ],
+          "synonyms": [
+            "throw light on"
+          ],
+          "img": "💡"
+        },
+        {
+          "phrase": "a watershed moment",
+          "ipa": "/ə ˈwɔːtəʃed ˈməʊmənt/",
+          "posVi": "Cụm từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "bước ngoặt quan trọng",
+          "usage": "Danh từ ghép; \"watershed\" chỉ điểm phân chia lớn.",
+          "ieltsUse": "Writing Task 2 và Speaking Part 3 khi nói thay đổi lớn.",
+          "pitfall": "Không nhầm \"watershed\" với \"waterfall\".",
+          "example": "The revolution was a watershed moment in history.",
+          "example_vi": "Cuộc cách mạng là bước ngoặt trong lịch sử.",
+          "examples": [
+            {
+              "en": "The revolution was a watershed moment in history.",
+              "vi": "Cuộc cách mạng là bước ngoặt trong lịch sử."
+            },
+            {
+              "en": "The treaty marked a watershed moment.",
+              "vi": "Hiệp ước đánh dấu một bước ngoặt."
+            }
+          ],
+          "synonyms": [
+            "turning point"
+          ],
+          "img": "🧭"
+        },
+        {
+          "phrase": "the ravages of time",
+          "ipa": "/ðə ˈrævɪdʒɪz əv taɪm/",
+          "posVi": "Cụm từ cố định",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "sự tàn phá của thời gian",
+          "usage": "Luôn ở số nhiều \"ravages\"; thường dùng với \"withstand/survive\".",
+          "ieltsUse": "Writing Task 1–2, Reading mô tả di tích hư hại.",
+          "example": "The walls survived the ravages of time.",
+          "example_vi": "Những bức tường còn nguyên dù bị thời gian tàn phá.",
+          "examples": [
+            {
+              "en": "The walls survived the ravages of time.",
+              "vi": "Những bức tường còn nguyên dù bị thời gian tàn phá."
+            },
+            {
+              "en": "The statue shows the ravages of time.",
+              "vi": "Bức tượng cho thấy dấu vết thời gian."
+            }
+          ],
+          "synonyms": [
+            "the passage of time"
+          ],
+          "img": "⌛"
+        },
+        {
+          "phrase": "rewrite the historical record",
+          "ipa": "/ˌriːˈraɪt ðə hɪˈstɒrɪkl ˈrekɔːd/",
+          "posVi": "Cụm từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "viết lại sử liệu",
+          "usage": "Thường mang nghĩa phê phán hoặc xem xét lại; \"historical record\" là danh từ ghép.",
+          "ieltsUse": "Writing Task 2 (xét lại lịch sử) và Speaking Part 3.",
+          "pitfall": "Không nhầm \"rewrite\" với \"revise\" nhẹ; rewrite nghĩa viết lại hoàn toàn.",
+          "example": "New evidence may rewrite the historical record.",
+          "example_vi": "Bằng chứng mới có thể viết lại sử liệu.",
+          "examples": [
+            {
+              "en": "New evidence may rewrite the historical record.",
+              "vi": "Bằng chứng mới có thể viết lại sử liệu."
+            },
+            {
+              "en": "Some argue the regime tried to rewrite the historical record.",
+              "vi": "Có ý kiến cho rằng chế độ cố viết lại sử liệu."
+            }
+          ],
+          "synonyms": [
+            "revise history"
+          ],
+          "img": "📝"
+        }
+      ]
+    }
+  ]
+}

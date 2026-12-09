@@ -1,6 +1,6 @@
 {
- "version": 1,
- "built": "2026-12-07",
+ "version": 2,
+ "built": "2026-12-09",
  "levels": {
   "A2": {
    "band": "3.0–3.5",
@@ -1022,6 +1022,666 @@
       "🪨",
       "🤯",
       "🪑"
+     ]
+    }
+   }
+  },
+  {
+   "id": "transport",
+   "vi": "Giao thông và di chuyển",
+   "en": "Transport & Mobility",
+   "emoji": "🚄",
+   "color": "#3b82f6",
+   "file": "./data/curriculum/transport.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🚌",
+      "🚆",
+      "🚲",
+      "🧑‍✈️",
+      "🚉",
+      "🛣️"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 1,
+     "preview": [
+      "🚇",
+      "🛵",
+      "🚈",
+      "🚦",
+      "🔄",
+      "🚵"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🚨",
+      "🚙",
+      "🔋",
+      "🚅",
+      "📦",
+      "🌉"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🤖",
+      "🛴",
+      "🔀",
+      "🌿",
+      "🍾",
+      "🏛️"
+     ]
+    }
+   }
+  },
+  {
+   "id": "weather",
+   "vi": "Thời tiết và thiên tai",
+   "en": "Weather & Natural Disasters",
+   "emoji": "⛈️",
+   "color": "#0284c7",
+   "file": "./data/curriculum/weather.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🌤️",
+      "🌩️",
+      "🌊",
+      "🌡️",
+      "💧",
+      "🍃"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 1,
+     "listening": 0,
+     "preview": [
+      "🏜️",
+      "🌋",
+      "🔥",
+      "🌀",
+      "⛰️",
+      "🚨"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "💥",
+      "🛡️",
+      "⚠️",
+      "🎲",
+      "🏗️",
+      "📊"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🌿",
+      "📈",
+      "🌵",
+      "⛈️",
+      "🧂",
+      "🏙️"
+     ]
+    }
+   }
+  },
+  {
+   "id": "animals",
+   "vi": "Động vật và thiên nhiên hoang dã",
+   "en": "Animals & Wildlife",
+   "emoji": "🦁",
+   "color": "#16a34a",
+   "file": "./data/curriculum/animals.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🐶",
+      "🦒",
+      "🐘",
+      "🐄",
+      "🐦",
+      "🐝"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 1,
+     "listening": 0,
+     "preview": [
+      "🦋",
+      "🐋",
+      "🦎",
+      "🐆",
+      "🦅",
+      "🦜"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🦖",
+      "⛓️",
+      "🦏",
+      "🐻",
+      "🐎",
+      "🐣"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🦘",
+      "🐌",
+      "🐠",
+      "🦎",
+      "🦫",
+      "🧠"
+     ]
+    }
+   }
+  },
+  {
+   "id": "fashion",
+   "vi": "Thời trang và phong cách",
+   "en": "Fashion & Lifestyle",
+   "emoji": "👗",
+   "color": "#db2777",
+   "file": "./data/curriculum/fashion.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "👚",
+      "👕",
+      "📏",
+      "🎨",
+      "🧥",
+      "🧵"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 1,
+     "preview": [
+      "📈",
+      "😎",
+      "🏷️",
+      "💰",
+      "♻️",
+      "👜"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🌀",
+      "🧍",
+      "🌱",
+      "🗑️",
+      "🛒",
+      "✂️"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🎩",
+      "🫧",
+      "💹",
+      "🧵",
+      "💍",
+      "🔁"
+     ]
+    }
+   }
+  },
+  {
+   "id": "psychology",
+   "vi": "Tâm lý và cảm xúc",
+   "en": "Psychology & Emotions",
+   "emoji": "🧠",
+   "color": "#7c3aed",
+   "file": "./data/curriculum/psychology.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "💭",
+      "😟",
+      "😌",
+      "💪",
+      "🌧️",
+      "😬"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "😰",
+      "⚡",
+      "🎭",
+      "🧭",
+      "🚀",
+      "🧩"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 1,
+     "listening": 0,
+     "preview": [
+      "🌱",
+      "💛",
+      "🪞",
+      "🪫",
+      "👁️",
+      "🪷"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "⚙️",
+      "🩹",
+      "🏷️",
+      "🧬",
+      "⏳",
+      "🕊️"
+     ]
+    }
+   }
+  },
+  {
+   "id": "globalisation",
+   "vi": "Toàn cầu hoá và hội nhập",
+   "en": "Globalisation & World Affairs",
+   "emoji": "🌐",
+   "color": "#0d9488",
+   "file": "./data/curriculum/globalisation.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🌍",
+      "🚧",
+      "🛂",
+      "🗺️",
+      "🌐",
+      "📦"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🏮",
+      "🧳",
+      "🤝",
+      "🪪",
+      "💶",
+      "📝"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 1,
+     "listening": 0,
+     "preview": [
+      "🌐",
+      "🏭",
+      "🏢",
+      "🕊️",
+      "📑",
+      "🔗"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🏛️",
+      "🛡️",
+      "🧭",
+      "🌐",
+      "🗺️",
+      "👑"
+     ]
+    }
+   }
+  },
+  {
+   "id": "government",
+   "vi": "Chính phủ và dịch vụ công",
+   "en": "Government & Public Policy",
+   "emoji": "🏛️",
+   "color": "#475569",
+   "file": "./data/curriculum/government.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🏛️",
+      "⚖️",
+      "🧾",
+      "🪪",
+      "🗳️",
+      "🎖️"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "📑",
+      "🗓️",
+      "🤝",
+      "🛡️",
+      "🏦",
+      "📋"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 1,
+     "preview": [
+      "💸",
+      "⚖️",
+      "🗂️",
+      "🔍",
+      "📣",
+      "🗳️"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🧭",
+      "📑",
+      "📉",
+      "🕸️",
+      "👥",
+      "🌐"
+     ]
+    }
+   }
+  },
+  {
+   "id": "history",
+   "vi": "Lịch sử và di sản",
+   "en": "History & Heritage",
+   "emoji": "🏺",
+   "color": "#b45309",
+   "file": "./data/curriculum/history.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🏛️",
+      "🏰",
+      "🖼️",
+      "🎎",
+      "📅",
+      "🏚️"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 1,
+     "listening": 0,
+     "preview": [
+      "🏺",
+      "🗿",
+      "🌍",
+      "🏛️",
+      "🏺",
+      "🛡️"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "⛏️",
+      "🔧",
+      "👑",
+      "🧬",
+      "✅",
+      "🕯️"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "📚",
+      "🏛️",
+      "📜",
+      "👣",
+      "🌋",
+      "♟️"
+     ]
+    }
+   }
+  },
+  {
+   "id": "language",
+   "vi": "Ngôn ngữ và giao tiếp",
+   "en": "Language & Communication",
+   "emoji": "🗣️",
+   "color": "#ea580c",
+   "file": "./data/curriculum/language.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "💬",
+      "🎙️",
+      "✉️",
+      "🔄",
+      "💡",
+      "👄"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🌊",
+      "🗺️",
+      "👋",
+      "😕",
+      "🤝",
+      "🎭"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 1,
+     "listening": 0,
+     "preview": [
+      "🎤",
+      "🎨",
+      "🧩",
+      "😎",
+      "📋",
+      "🏊"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🌐",
+      "🏛️",
+      "🏘️",
+      "📢",
+      "🧭",
+      "⚙️"
+     ]
+    }
+   }
+  },
+  {
+   "id": "energy",
+   "vi": "Năng lượng và tài nguyên",
+   "en": "Energy & Resources",
+   "emoji": "⚡",
+   "color": "#ca8a04",
+   "file": "./data/curriculum/energy.json",
+   "levels": {
+    "A2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "💡",
+      "🔋",
+      "⛽",
+      "☀️",
+      "🌬️",
+      "⚫"
+     ]
+    },
+    "B1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "♻️",
+      "🛢️",
+      "🏭",
+      "🔌",
+      "📦",
+      "⚙️"
+     ]
+    },
+    "B2": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 1,
+     "preview": [
+      "🌿",
+      "💨",
+      "🔄",
+      "🔗",
+      "📉",
+      "🏗️"
+     ]
+    },
+    "C1": {
+     "vocab": 8,
+     "colloc": 5,
+     "reading": 0,
+     "listening": 0,
+     "preview": [
+      "🌐",
+      "🔀",
+      "🌤️",
+      "🔚",
+      "🛡️",
+      "✅"
      ]
     }
    }

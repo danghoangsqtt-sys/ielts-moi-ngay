@@ -29,9 +29,10 @@ export async function autoFeed(quiet = true, tier = 0) {
       for (const [w, pos, ipa, vi, ex, exvi, img, col] of await r.json()) {
         if (need <= 0) break;
         const vid = cardId('vocab', w);
-        if (!have.has(vid)) { have.add(vid); vocab.push({ word: w, pos, ipa, meaning: vi, example: ex, example_vi: exvi, img }); need--; }
+        const collocs = col ? [{ phrase: col[0], vi: col[1] || '', ex: col[2] || '' }] : [];
+        if (!have.has(vid)) { have.add(vid); vocab.push({ word: w, pos, ipa, meaning: vi, level: ch.lv, example: ex, example_vi: exvi, collocs, img }); need--; }
         const cid = col ? cardId('colloc', col[0]) : '';
-        if (col && need > 0 && !have.has(cid)) { have.add(cid); collocations.push({ phrase: col[0], meaning: col[1], example: col[2], img }); need--; }
+        if (col && need > 0 && !have.has(cid)) { have.add(cid); collocations.push({ phrase: col[0], meaning: col[1], level: ch.lv, example: col[2], img }); need--; }
       }
       if (vocab.length || collocations.length) added += (await importLesson({ lesson: `Kho từ ${ch.lv} · phần ${ch.part}`, vocab, collocations })).cards;
       if (need > 0) i++;

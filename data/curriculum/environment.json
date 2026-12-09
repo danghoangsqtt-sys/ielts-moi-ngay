@@ -1,1 +1,2075 @@
-{"topic":"environment","vi":"Môi trường","en":"Environment","emoji":"🌍","lessons":[{"lesson":"Environment · A2","topic":"environment","level":"A2","vocab":[{"word":"weather","ipa":"/ˈweðə/","pos":"n","meaning":"thời tiết","example":"The weather is hot today.","example_vi":"Hôm nay trời nóng.","img":"🌤️"},{"word":"rubbish","ipa":"/ˈrʌbɪʃ/","pos":"n","meaning":"rác","example":"Please put your rubbish in the bin.","example_vi":"Hãy bỏ rác vào thùng.","img":"🗑️"},{"word":"tree","ipa":"/triː/","pos":"n","meaning":"cây","example":"We planted ten trees at school.","example_vi":"Chúng tôi trồng mười cây ở trường.","img":"🌳"},{"word":"river","ipa":"/ˈrɪvə/","pos":"n","meaning":"sông","example":"The river is very dirty.","example_vi":"Dòng sông rất bẩn.","img":"🏞️"},{"word":"plastic","ipa":"/ˈplæstɪk/","pos":"n, adj","meaning":"nhựa","example":"Plastic bags are bad for the sea.","example_vi":"Túi nhựa có hại cho biển.","img":"🛍️"},{"word":"clean","ipa":"/kliːn/","pos":"adj, v","meaning":"sạch; dọn sạch","example":"Let's clean the beach.","example_vi":"Cùng dọn sạch bãi biển nào.","img":"🧽"},{"word":"animal","ipa":"/ˈænɪml/","pos":"n","meaning":"động vật","example":"Many animals live in the forest.","example_vi":"Nhiều loài vật sống trong rừng.","img":"🦌"},{"word":"energy","ipa":"/ˈenədʒi/","pos":"n","meaning":"năng lượng","example":"Turn off the lights to save energy.","example_vi":"Tắt đèn để tiết kiệm năng lượng.","img":"⚡"}],"collocations":[{"phrase":"save water","meaning":"tiết kiệm nước","example":"Take short showers to save water.","example_vi":"Tắm nhanh để tiết kiệm nước.","img":"💧"},{"phrase":"turn off the lights","meaning":"tắt đèn","example":"Turn off the lights when you leave.","example_vi":"Tắt đèn khi ra ngoài.","img":"💡"},{"phrase":"recycle bottles","meaning":"tái chế chai lọ","example":"We recycle bottles and cans.","example_vi":"Chúng tôi tái chế chai và lon.","img":"♻️"},{"phrase":"throw away","meaning":"vứt bỏ","example":"Don't throw away old clothes.","example_vi":"Đừng vứt quần áo cũ.","img":"🚮"},{"phrase":"plant trees","meaning":"trồng cây","example":"Students plant trees every spring.","example_vi":"Học sinh trồng cây mỗi mùa xuân.","img":"🌱"}]},{"lesson":"Environment · B1","topic":"environment","level":"B1","vocab":[{"word":"pollution","ipa":"/pəˈluːʃn/","pos":"n","meaning":"sự ô nhiễm","example":"Air pollution is serious in big cities.","example_vi":"Ô nhiễm không khí nghiêm trọng ở thành phố lớn.","img":"🏭"},{"word":"climate change","ipa":"/ˈklaɪmət tʃeɪndʒ/","pos":"n","meaning":"biến đổi khí hậu","example":"Climate change causes more storms.","example_vi":"Biến đổi khí hậu gây nhiều bão hơn.","img":"🌡️"},{"word":"flood","ipa":"/flʌd/","pos":"n, v","meaning":"lũ lụt","example":"The flood destroyed many houses.","example_vi":"Lũ phá huỷ nhiều ngôi nhà.","img":"🌊"},{"word":"drought","ipa":"/draʊt/","pos":"n","meaning":"hạn hán","example":"The drought killed the crops.","example_vi":"Hạn hán làm chết mùa màng.","img":"🏜️"},{"word":"protect","ipa":"/prəˈtekt/","pos":"v","meaning":"bảo vệ","example":"We must protect wild animals.","example_vi":"Chúng ta phải bảo vệ động vật hoang dã.","img":"🛡️"},{"word":"waste","ipa":"/weɪst/","pos":"n, v","meaning":"rác thải; lãng phí","example":"Factories produce a lot of waste.","example_vi":"Nhà máy thải ra nhiều rác.","img":"🛢️"},{"word":"solar power","ipa":"/ˌsəʊlə ˈpaʊə/","pos":"n","meaning":"năng lượng mặt trời","example":"Solar power is clean and cheap.","example_vi":"Năng lượng mặt trời sạch và rẻ.","img":"☀️"},{"word":"endangered","ipa":"/ɪnˈdeɪndʒəd/","pos":"adj","meaning":"có nguy cơ tuyệt chủng","example":"Tigers are an endangered species.","example_vi":"Hổ là loài có nguy cơ tuyệt chủng.","img":"🐅"}],"collocations":[{"phrase":"reduce waste","meaning":"giảm rác thải","example":"Bring your own bag to reduce waste.","example_vi":"Mang túi riêng để giảm rác.","img":"📉"},{"phrase":"global warming","meaning":"sự nóng lên toàn cầu","example":"Global warming is melting the ice.","example_vi":"Trái đất nóng lên làm băng tan.","img":"🔥"},{"phrase":"cut down trees","meaning":"chặt cây","example":"People cut down trees to build farms.","example_vi":"Người ta chặt cây để làm trang trại.","img":"🪓"},{"phrase":"public transport","meaning":"giao thông công cộng","example":"Use public transport to reduce pollution.","example_vi":"Dùng giao thông công cộng để giảm ô nhiễm.","img":"🚌"},{"phrase":"natural disaster","meaning":"thiên tai","example":"Vietnam often suffers from natural disasters.","example_vi":"Việt Nam thường hứng chịu thiên tai.","img":"🌀"}]},{"lesson":"Environment · B2","topic":"environment","level":"B2","vocab":[{"word":"renewable energy","ipa":"/rɪˌnjuːəbl ˈenədʒi/","pos":"n","meaning":"năng lượng tái tạo","example":"Governments should invest in renewable energy.","example_vi":"Chính phủ nên đầu tư năng lượng tái tạo.","img":"🌬️"},{"word":"deforestation","ipa":"/ˌdiːˌfɒrɪˈsteɪʃn/","pos":"n","meaning":"nạn phá rừng","example":"Deforestation destroys wildlife habitats.","example_vi":"Phá rừng huỷ hoại môi trường sống của động vật.","img":"🌲"},{"word":"emissions","ipa":"/ɪˈmɪʃnz/","pos":"n","meaning":"khí thải","example":"Cars are a major source of emissions.","example_vi":"Ô tô là nguồn khí thải lớn.","img":"💨"},{"word":"biodiversity","ipa":"/ˌbaɪəʊdaɪˈvɜːsəti/","pos":"n","meaning":"đa dạng sinh học","example":"Coral reefs are rich in biodiversity.","example_vi":"Rạn san hô giàu đa dạng sinh học.","img":"🪸"},{"word":"sustainable","ipa":"/səˈsteɪnəbl/","pos":"adj","meaning":"bền vững","example":"We need sustainable ways of farming.","example_vi":"Chúng ta cần cách canh tác bền vững.","img":"♻️"},{"word":"habitat","ipa":"/ˈhæbɪtæt/","pos":"n","meaning":"môi trường sống","example":"Elephants are losing their habitat.","example_vi":"Voi đang mất môi trường sống.","img":"🐘"},{"word":"fossil fuels","ipa":"/ˈfɒsl fjuːəlz/","pos":"n","meaning":"nhiên liệu hoá thạch","example":"Burning fossil fuels warms the planet.","example_vi":"Đốt nhiên liệu hoá thạch làm Trái đất nóng lên.","img":"⛽"},{"word":"conservation","ipa":"/ˌkɒnsəˈveɪʃn/","pos":"n","meaning":"sự bảo tồn","example":"Wildlife conservation needs funding.","example_vi":"Bảo tồn động vật hoang dã cần kinh phí.","img":"🦏"}],"collocations":[{"phrase":"reduce our carbon footprint","meaning":"giảm dấu chân carbon","example":"Cycling helps reduce our carbon footprint.","example_vi":"Đi xe đạp giúp giảm dấu chân carbon.","img":"👣"},{"phrase":"take drastic measures","meaning":"có biện pháp quyết liệt","example":"Governments must take drastic measures.","example_vi":"Chính phủ phải có biện pháp quyết liệt.","img":"🚨"},{"phrase":"raise awareness of","meaning":"nâng cao nhận thức về","example":"Campaigns raise awareness of plastic waste.","example_vi":"Chiến dịch nâng cao nhận thức về rác nhựa.","img":"📣"},{"phrase":"be on the verge of extinction","meaning":"đứng bên bờ tuyệt chủng","example":"Many species are on the verge of extinction.","example_vi":"Nhiều loài đang đứng bên bờ tuyệt chủng.","img":"🦤"},{"phrase":"single-use plastics","meaning":"đồ nhựa dùng một lần","example":"Many countries have banned single-use plastics.","example_vi":"Nhiều nước đã cấm đồ nhựa dùng một lần.","img":"🥤"}],"listening":[{"title":"A city clean-up campaign","text":"Presenter: Last weekend more than five hundred volunteers joined a campaign to clean the river banks in the city centre. They collected over two tonnes of rubbish, most of it single-use plastics such as bottles and food boxes. The organisers say the aim is to raise awareness of plastic waste. Next month, they plan to work with local schools to teach children how to recycle and reduce their carbon footprint.","questions":[{"q":"How many volunteers joined?","options":["Fifty","Five hundred","Five thousand","Two hundred"],"answer":1},{"q":"What was most of the rubbish?","options":["Paper","Metal","Single-use plastics","Glass"],"answer":2},{"q":"What will they do next month?","options":["Plant trees","Work with schools","Clean the beach","Build a factory"],"answer":1}]}]},{"lesson":"Environment · C1","topic":"environment","level":"C1","vocab":[{"word":"carbon neutral","ipa":"/ˌkɑːbən ˈnjuːtrəl/","pos":"adj","meaning":"trung hoà carbon","example":"The company aims to be carbon neutral by 2040.","example_vi":"Công ty đặt mục tiêu trung hoà carbon vào 2040.","img":"🟢"},{"word":"ecosystem","ipa":"/ˈiːkəʊsɪstəm/","pos":"n","meaning":"hệ sinh thái","example":"Pollution damages fragile ecosystems.","example_vi":"Ô nhiễm làm tổn hại các hệ sinh thái mong manh.","img":"🌿"},{"word":"irreversible","ipa":"/ˌɪrɪˈvɜːsəbl/","pos":"adj","meaning":"không thể đảo ngược","example":"Some environmental damage is irreversible.","example_vi":"Một số tổn hại môi trường là không thể đảo ngược.","img":"⏪"},{"word":"mitigate","ipa":"/ˈmɪtɪɡeɪt/","pos":"v","meaning":"giảm nhẹ","example":"Trees help mitigate the effects of heat.","example_vi":"Cây xanh giúp giảm nhẹ tác động của nắng nóng.","img":"🧯"},{"word":"depletion","ipa":"/dɪˈpliːʃn/","pos":"n","meaning":"sự cạn kiệt","example":"Overfishing leads to the depletion of fish stocks.","example_vi":"Đánh bắt quá mức gây cạn kiệt nguồn cá.","img":"🐟"},{"word":"green tax","ipa":"/ˌɡriːn ˈtæks/","pos":"n","meaning":"thuế môi trường","example":"A green tax on fuel could cut emissions.","example_vi":"Thuế môi trường với nhiên liệu có thể giảm khí thải.","img":"🧾"},{"word":"greenwashing","ipa":"/ˈɡriːnwɒʃɪŋ/","pos":"n","meaning":"tẩy xanh (quảng cáo xanh giả)","example":"Consumers should beware of greenwashing.","example_vi":"Người tiêu dùng nên cảnh giác với chiêu tẩy xanh.","img":"🎭"},{"word":"adverse","ipa":"/ˈædvɜːs/","pos":"adj","meaning":"bất lợi, có hại","example":"Mining has adverse effects on local communities.","example_vi":"Khai mỏ có tác động bất lợi tới cộng đồng địa phương.","img":"👎"}],"collocations":[{"phrase":"have devastating consequences","meaning":"gây hậu quả tàn khốc","example":"Rising sea levels will have devastating consequences.","example_vi":"Mực nước biển dâng sẽ gây hậu quả tàn khốc.","img":"🌋"},{"phrase":"strike a balance between growth and protection","meaning":"cân bằng giữa tăng trưởng và bảo vệ","example":"Developing nations must strike a balance between growth and protection.","example_vi":"Các nước đang phát triển phải cân bằng giữa tăng trưởng và bảo vệ.","img":"⚖️"},{"phrase":"curb greenhouse gas emissions","meaning":"kiềm chế khí nhà kính","example":"Every nation must curb greenhouse gas emissions.","example_vi":"Mọi quốc gia phải kiềm chế khí nhà kính.","img":"🧱"},{"phrase":"phase out coal","meaning":"loại bỏ dần than đá","example":"The plan is to phase out coal by 2050.","example_vi":"Kế hoạch là loại bỏ dần than đá vào 2050.","img":"🏚️"},{"phrase":"an ecological footprint","meaning":"dấu chân sinh thái","example":"Rich countries have a large ecological footprint.","example_vi":"Các nước giàu có dấu chân sinh thái lớn.","img":"🦶"}]}]}
+{
+  "topic": "environment",
+  "vi": "Môi trường",
+  "en": "Environment",
+  "emoji": "🌍",
+  "lessons": [
+    {
+      "lesson": "Environment · A2",
+      "topic": "environment",
+      "level": "A2",
+      "vocab": [
+        {
+          "word": "weather",
+          "ipa": "/ˈweðə/",
+          "pos": "n",
+          "meaning": "thời tiết",
+          "example": "The weather is hot today.",
+          "example_vi": "Hôm nay trời nóng.",
+          "img": "🌤️",
+          "posVi": "Danh từ không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Danh từ không đếm được — KHÔNG dùng 'a weather' hay 'weathers'. Thường đi với các cụm: extreme weather, weather forecast, mild/harsh weather.",
+          "ieltsUse": "Speaking Part 1 (Weather/Seasons) & Writing Task 2 khi bàn về các hiện tượng thời tiết cực đoan (extreme weather events).",
+          "pitfall": "Lỗi cực kỳ phổ biến của người Việt: viết 'a nice weather' — đúng phải là 'nice weather' (không có 'a'). Phân biệt với 'climate' (khí hậu dài hạn).",
+          "examples": [
+            {
+              "en": "The weather is hot today.",
+              "vi": "Hôm nay trời nóng."
+            },
+            {
+              "en": "Extreme weather events such as heatwaves and heavy storms are becoming more frequent across Southeast Asia.",
+              "vi": "Các hiện tượng thời tiết cực đoan như nắng nóng gay gắt và bão lớn đang ngày càng phổ biến hơn ở Đông Nam Á."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "extreme weather",
+              "vi": "thời tiết cực đoan"
+            },
+            {
+              "phrase": "weather forecast",
+              "vi": "dự báo thời tiết"
+            }
+          ],
+          "synonyms": [
+            "climate conditions",
+            "meteorological conditions"
+          ],
+          "family": [
+            "weathered (adj)"
+          ]
+        },
+        {
+          "word": "rubbish",
+          "ipa": "/ˈrʌbɪʃ/",
+          "pos": "n",
+          "meaning": "rác",
+          "example": "Please put your rubbish in the bin.",
+          "example_vi": "Hãy bỏ rác vào thùng.",
+          "img": "🗑️",
+          "posVi": "Danh từ không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Tiếng Anh-Anh (Anh-Mỹ hay dùng 'garbage' hoặc 'trash'), không đếm được (không thêm 's'). Đi với: throw away/collect/sort rubbish; rubbish bin.",
+          "ieltsUse": "Speaking Part 1/2 (Hometown/Environment) & IELTS Listening Section 1/2 chủ đề thu gom rác thải địa phương.",
+          "pitfall": "Không đếm 'rubbishes'; nếu muốn đếm, dùng 'a piece of rubbish' hoặc trong văn viết học thuật chuyển sang 'household waste'.",
+          "examples": [
+            {
+              "en": "Please put your rubbish in the bin.",
+              "vi": "Hãy bỏ rác vào thùng."
+            },
+            {
+              "en": "Local residents are encouraged to separate recyclable materials from general household rubbish before collection day.",
+              "vi": "Cư dân địa phương được khuyến khích phân loại vật liệu tái chế khỏi rác thải sinh hoạt thông thường trước ngày thu gom."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "household rubbish",
+              "vi": "rác thải sinh hoạt"
+            },
+            {
+              "phrase": "rubbish collection",
+              "vi": "việc thu gom rác"
+            }
+          ],
+          "synonyms": [
+            "garbage",
+            "trash",
+            "litter",
+            "waste"
+          ],
+          "family": [
+            "rubbish bin (n)"
+          ]
+        },
+        {
+          "word": "tree",
+          "ipa": "/triː/",
+          "pos": "n",
+          "meaning": "cây",
+          "example": "We planted ten trees at school.",
+          "example_vi": "Chúng tôi trồng mười cây ở trường.",
+          "img": "🌳",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Đi với các động từ hành động quen thuộc: plant trees (trồng cây), cut down/fell trees (chặt cây), water trees (tưới cây).",
+          "ieltsUse": "Speaking Part 1/2 (Parks/Nature) & Writing Task 2 về phủ xanh đô thị và chống xói mòn đất.",
+          "examples": [
+            {
+              "en": "We planted ten trees at school.",
+              "vi": "Chúng tôi trồng mười cây ở trường."
+            },
+            {
+              "en": "Planting shade trees along city avenues helps lower summer street temperatures by several degrees.",
+              "vi": "Trồng cây bóng mát dọc các đại lộ thành phố giúp giảm nhiệt độ đường phố mùa hè xuống vài độ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "plant trees",
+              "vi": "trồng cây"
+            },
+            {
+              "phrase": "shade trees",
+              "vi": "cây bóng mát"
+            }
+          ],
+          "synonyms": [
+            "timber",
+            "sapling",
+            "foliage"
+          ],
+          "family": [
+            "treeless (adj)",
+            "tree-lined (adj)"
+          ]
+        },
+        {
+          "word": "river",
+          "ipa": "/ˈrɪvə/",
+          "pos": "n",
+          "meaning": "sông",
+          "example": "The river is very dirty.",
+          "example_vi": "Dòng sông rất bẩn.",
+          "img": "🏞️",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Khi đi kèm tên riêng sông luôn có mạo từ 'the' (the Red River, the Mekong River). Các cụm hay gặp: river bank (bờ sông), river basin (lưu vực sông).",
+          "ieltsUse": "Writing Task 1 (mô tả bản đồ Map có dòng sông chảy qua) & Task 2 về ô nhiễm nguồn nước công nghiệp.",
+          "pitfall": "Quên mạo từ 'the' trước tên sông: viết 'Mekong River flows through...' nên sửa thành 'the Mekong River flows through...'.",
+          "examples": [
+            {
+              "en": "The river is very dirty.",
+              "vi": "Dòng sông rất bẩn."
+            },
+            {
+              "en": "Untreated factory wastewater discharged into local rivers severely threatens both fish stocks and drinking water.",
+              "vi": "Nước thải nhà máy chưa qua xử lý xả xuống các con sông địa phương đe dọa nghiêm trọng cả nguồn cá lẫn nước uống."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "river bank",
+              "vi": "bờ sông"
+            },
+            {
+              "phrase": "polluted river",
+              "vi": "con sông bị ô nhiễm"
+            }
+          ],
+          "synonyms": [
+            "waterway",
+            "stream",
+            "estuary"
+          ],
+          "family": [
+            "riverside (n, adj)"
+          ]
+        },
+        {
+          "word": "plastic",
+          "ipa": "/ˈplæstɪk/",
+          "pos": "n, adj",
+          "meaning": "nhựa",
+          "example": "Plastic bags are bad for the sea.",
+          "example_vi": "Túi nhựa có hại cho biển.",
+          "img": "🛍️",
+          "posVi": "Danh từ không đếm được / đếm được · Tính từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Không đếm được khi chỉ chất liệu (made of plastic); số nhiều 'plastics' khi chỉ nhiều loại nhựa khác nhau (single-use plastics).",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về ô nhiễm đại dương và giải pháp thay thế bao bì nhựa.",
+          "examples": [
+            {
+              "en": "Plastic bags are bad for the sea.",
+              "vi": "Túi nhựa có hại cho biển."
+            },
+            {
+              "en": "Supermarkets in many countries now charge a small fee for plastic bags to encourage shoppers to bring reusable totes.",
+              "vi": "Siêu thị ở nhiều quốc gia hiện thu một khoản phí nhỏ cho túi nhựa để khuyến khích người mua mang theo túi vải tái sử dụng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "plastic waste",
+              "vi": "rác thải nhựa"
+            },
+            {
+              "phrase": "plastic packaging",
+              "vi": "bao bì nhựa"
+            }
+          ],
+          "synonyms": [
+            "synthetic polymer",
+            "polythene"
+          ],
+          "family": [
+            "plasticity (n)",
+            "microplastics (n)"
+          ]
+        },
+        {
+          "word": "clean",
+          "ipa": "/kliːn/",
+          "pos": "adj, v",
+          "meaning": "sạch; dọn sạch",
+          "example": "Let's clean the beach.",
+          "example_vi": "Cùng dọn sạch bãi biển nào.",
+          "img": "🧽",
+          "posVi": "Tính từ · Ngoại động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Tính từ mang nghĩa sạch hoặc thân thiện môi trường (clean energy, clean water); động từ thường đi với 'up' khi nói dọn dẹp quy mô lớn (clean up a beach/river).",
+          "ieltsUse": "Speaking Part 1/2 (Community service) & Writing Task 2 về tiếp cận nước sạch và năng lượng sạch.",
+          "pitfall": "Phân biệt 'clean' (làm sạch vết bẩn) với 'clear' (dọn quang đãng, làm trong trẻo — ví dụ: clear skies, clear water).",
+          "examples": [
+            {
+              "en": "Let's clean the beach.",
+              "vi": "Cùng dọn sạch bãi biển nào."
+            },
+            {
+              "en": "Access to clean drinking water remains a daily struggle for millions of families in arid regions.",
+              "vi": "Việc tiếp cận nước uống sạch vẫn là cuộc vật lộn hằng ngày đối với hàng triệu gia đình ở các vùng khô hạn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "clean energy",
+              "vi": "năng lượng sạch"
+            },
+            {
+              "phrase": "clean up pollution",
+              "vi": "dọn sạch ô nhiễm"
+            }
+          ],
+          "synonyms": [
+            "unpolluted",
+            "sanitary",
+            "purify"
+          ],
+          "antonyms": [
+            "dirty",
+            "polluted",
+            "contaminated"
+          ],
+          "family": [
+            "cleanliness (n)",
+            "cleaner (n)"
+          ]
+        },
+        {
+          "word": "animal",
+          "ipa": "/ˈænɪml/",
+          "pos": "n",
+          "meaning": "động vật",
+          "example": "Many animals live in the forest.",
+          "example_vi": "Nhiều loài vật sống trong rừng.",
+          "img": "🦌",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dùng rộng rãi cho mọi loài động vật (wild/domestic/marine animals); đứng trước danh từ khác tạo cụm học thuật (animal welfare, animal testing).",
+          "ieltsUse": "Writing Task 2 về bảo tồn động vật hoang dã, sở thú và đạo đức thí nghiệm trên động vật.",
+          "examples": [
+            {
+              "en": "Many animals live in the forest.",
+              "vi": "Nhiều loài vật sống trong rừng."
+            },
+            {
+              "en": "Illegal hunting and rapid urban expansion have forced many wild animals into shrinking forest corridors.",
+              "vi": "Nạn săn bắt trái phép và đô thị hóa nhanh chóng đã đẩy nhiều loài động vật hoang dã vào những hành lang rừng ngày càng thu hẹp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "wild animals",
+              "vi": "động vật hoang dã"
+            },
+            {
+              "phrase": "animal welfare",
+              "vi": "phúc lợi động vật"
+            }
+          ],
+          "synonyms": [
+            "wildlife",
+            "creature",
+            "fauna"
+          ],
+          "family": [
+            "animalistic (adj)"
+          ]
+        },
+        {
+          "word": "energy",
+          "ipa": "/ˈenədʒi/",
+          "pos": "n",
+          "meaning": "năng lượng",
+          "example": "Turn off the lights to save energy.",
+          "example_vi": "Tắt đèn để tiết kiệm năng lượng.",
+          "img": "⚡",
+          "posVi": "Danh từ không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Không đếm được (không thêm 's'). Đi với động từ: save/conserve/consume/generate energy; nguồn năng lượng dùng 'energy sources'.",
+          "ieltsUse": "Writing Task 1 (biểu đồ sản lượng điện theo nguồn năng lượng) & Task 2 về tiết kiệm năng lượng.",
+          "pitfall": "Không viết 'renewable energies' trong hầu hết bài viết học thuật — dùng số ít không đếm được 'renewable energy' hoặc 'renewable energy sources'.",
+          "examples": [
+            {
+              "en": "Turn off the lights to save energy.",
+              "vi": "Tắt đèn để tiết kiệm năng lượng."
+            },
+            {
+              "en": "Designing buildings with natural daylight and better insulation significantly reduces energy consumption.",
+              "vi": "Thiết kế tòa nhà tận dụng ánh sáng tự nhiên và cách nhiệt tốt hơn giúp giảm đáng kể lượng tiêu thụ năng lượng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "energy consumption",
+              "vi": "mức tiêu thụ năng lượng"
+            },
+            {
+              "phrase": "conserve energy",
+              "vi": "tiết kiệm/bảo tồn năng lượng"
+            }
+          ],
+          "synonyms": [
+            "power",
+            "electricity",
+            "fuel"
+          ],
+          "family": [
+            "energetic (adj)",
+            "energise (v)",
+            "energy-efficient (adj)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "save water",
+          "meaning": "tiết kiệm nước",
+          "example": "Take short showers to save water.",
+          "example_vi": "Tắm nhanh để tiết kiệm nước.",
+          "img": "💧",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dùng động từ 'save' (hoặc trang trọng hơn là 'conserve') với danh từ không đếm được 'water'.",
+          "ieltsUse": "Speaking Part 1 (Environment/Home) khi kể các hành động đơn giản cá nhân làm hằng ngày để bảo vệ môi trường.",
+          "examples": [
+            {
+              "en": "Take short showers to save water.",
+              "vi": "Tắm nhanh để tiết kiệm nước."
+            },
+            {
+              "en": "Fixing leaking taps promptly is a simple household habit that helps families save water and reduce bills.",
+              "vi": "Sửa chữa ngay các vòi nước bị rò rỉ là một thói quen gia đình đơn giản giúp tiết kiệm nước và giảm hóa đơn."
+            }
+          ],
+          "synonyms": [
+            "conserve water",
+            "use water efficiently"
+          ]
+        },
+        {
+          "phrase": "turn off the lights",
+          "meaning": "tắt đèn",
+          "example": "Turn off the lights when you leave.",
+          "example_vi": "Tắt đèn khi ra ngoài.",
+          "img": "💡",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Cụm động từ tách được: turn off the lights = turn the lights off (với đại từ bắt buộc đặt giữa: turn them off).",
+          "ieltsUse": "Speaking Part 1 & Writing cơ bản về thói quen tiết kiệm điện trong gia đình và trường học.",
+          "pitfall": "Lỗi dịch sát tiếng Việt: viết 'close the lights' — với thiết bị điện luôn dùng 'turn off / switch off', KHÔNG dùng 'close'.",
+          "examples": [
+            {
+              "en": "Turn off the lights when you leave.",
+              "vi": "Tắt đèn khi ra ngoài."
+            },
+            {
+              "en": "Motion sensors in office corridors automatically turn off the lights when nobody is in the room.",
+              "vi": "Cảm biến chuyển động ở hành lang văn phòng tự động tắt đèn khi không có ai trong phòng."
+            }
+          ],
+          "synonyms": [
+            "switch off the lights"
+          ],
+          "antonyms": [
+            "turn on the lights",
+            "leave the lights on"
+          ]
+        },
+        {
+          "phrase": "recycle bottles",
+          "meaning": "tái chế chai lọ",
+          "example": "We recycle bottles and cans.",
+          "example_vi": "Chúng tôi tái chế chai và lon.",
+          "img": "♻️",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "'Recycle' là ngoại động từ đi thẳng với vật liệu tái chế (recycle plastic bottles/paper/glass), không cần giới từ.",
+          "ieltsUse": "Speaking Part 1/2 & IELTS Listening về các chương trình tái chế rác thải tại khu dân cư.",
+          "examples": [
+            {
+              "en": "We recycle bottles and cans.",
+              "vi": "Chúng tôi tái chế chai và lon."
+            },
+            {
+              "en": "Some European supermarkets offer small cash refunds whenever shoppers return and recycle glass or plastic bottles.",
+              "vi": "Một số siêu thị châu Âu hoàn lại một khoản tiền nhỏ mỗi khi người mua trả lại và tái chế chai thủy tinh hoặc chai nhựa."
+            }
+          ],
+          "synonyms": [
+            "reprocess bottles",
+            "sort bottles for recycling"
+          ]
+        },
+        {
+          "phrase": "throw away",
+          "meaning": "vứt bỏ",
+          "example": "Don't throw away old clothes.",
+          "example_vi": "Đừng vứt quần áo cũ.",
+          "img": "🚮",
+          "posVi": "Cụm động từ (phrasal verb)",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Cụm động từ tách được: throw away food = throw food away; với đại từ phải đặt giữa (throw it away). Trong Writing học thuật thay bằng 'dispose of' hoặc 'discard'.",
+          "ieltsUse": "Speaking Part 1–3 về thói quen tiêu dùng và văn hóa dùng một lần (throwaway culture).",
+          "pitfall": "Không đặt đại từ ở cuối: viết 'throw away it' là sai, phải là 'throw it away'.",
+          "examples": [
+            {
+              "en": "Don't throw away old clothes.",
+              "vi": "Đừng vứt quần áo cũ."
+            },
+            {
+              "en": "Households in wealthy nations throw away millions of tonnes of edible food every year simply because it looks imperfect.",
+              "vi": "Các hộ gia đình ở các quốc gia giàu có vứt bỏ hàng triệu tấn thực phẩm ăn được mỗi năm chỉ vì hình thức không hoàn hảo."
+            }
+          ],
+          "synonyms": [
+            "discard",
+            "dispose of",
+            "get rid of"
+          ],
+          "antonyms": [
+            "keep",
+            "reuse",
+            "recycle"
+          ]
+        },
+        {
+          "phrase": "plant trees",
+          "meaning": "trồng cây",
+          "example": "Students plant trees every spring.",
+          "example_vi": "Học sinh trồng cây mỗi mùa xuân.",
+          "img": "🌱",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dùng số nhiều 'trees' khi nói hoạt động chung (plant trees along streets / in deforested areas).",
+          "ieltsUse": "Speaking Part 2 (Describe an environmental activity) & Writing về giải pháp hấp thụ CO2 tự nhiên.",
+          "examples": [
+            {
+              "en": "Students plant trees every spring.",
+              "vi": "Học sinh trồng cây mỗi mùa xuân."
+            },
+            {
+              "en": "Volunteer groups gather every rainy season to plant native trees on bare hillsides and prevent landslides.",
+              "vi": "Các nhóm tình nguyện tụ họp vào mỗi mùa mưa để trồng cây bản địa trên những sườn đồi trọc nhằm ngăn sạt lở đất."
+            }
+          ],
+          "synonyms": [
+            "replant forests",
+            "carry out reforestation"
+          ],
+          "antonyms": [
+            "cut down trees",
+            "clear forests"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Environment · B1",
+      "topic": "environment",
+      "level": "B1",
+      "vocab": [
+        {
+          "word": "pollution",
+          "ipa": "/pəˈluːʃn/",
+          "pos": "n",
+          "meaning": "sự ô nhiễm",
+          "example": "Air pollution is serious in big cities.",
+          "example_vi": "Ô nhiễm không khí nghiêm trọng ở thành phố lớn.",
+          "img": "🏭",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Không đếm được. Ghép với loại môi trường đứng trước: air/water/noise/soil/light pollution; động từ đi kèm: cause/reduce/tackle/curb pollution.",
+          "ieltsUse": "Từ lõi của IELTS Writing Task 2 chủ đề Environment & Cities — nên chỉ rõ loại ô nhiễm thay vì nói chung chung.",
+          "pitfall": "Không viết 'pollutions' hay 'a serious pollution' — dùng 'serious air pollution' hoặc 'high levels of pollution'.",
+          "examples": [
+            {
+              "en": "Air pollution is serious in big cities.",
+              "vi": "Ô nhiễm không khí nghiêm trọng ở thành phố lớn."
+            },
+            {
+              "en": "Expanding underground metro networks is one of the most effective ways to tackle urban air pollution.",
+              "vi": "Mở rộng mạng lưới tàu điện ngầm là một trong những cách hiệu quả nhất để giải quyết ô nhiễm không khí đô thị."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "air/noise pollution",
+              "vi": "ô nhiễm không khí / tiếng ồn"
+            },
+            {
+              "phrase": "tackle pollution",
+              "vi": "giải quyết tình trạng ô nhiễm"
+            }
+          ],
+          "synonyms": [
+            "contamination",
+            "environmental degradation"
+          ],
+          "family": [
+            "pollute (v)",
+            "pollutant (n)",
+            "polluted (adj)"
+          ]
+        },
+        {
+          "word": "climate change",
+          "ipa": "/ˈklaɪmət tʃeɪndʒ/",
+          "pos": "n",
+          "meaning": "biến đổi khí hậu",
+          "example": "Climate change causes more storms.",
+          "example_vi": "Biến đổi khí hậu gây nhiều bão hơn.",
+          "img": "🌡️",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Không đếm được, không dùng 'the' trước cụm từ này. Kết hợp động từ học thuật: combat/address/tackle/mitigate climate change.",
+          "ieltsUse": "Chủ đề trọng yếu bậc nhất trong Writing Task 2 & Speaking Part 3 — chuẩn xác và bao quát hơn 'global warming'.",
+          "pitfall": "Tránh viết 'the climate change' khi nói khái quát; viết thẳng 'Climate change threatens coastal agriculture.'",
+          "examples": [
+            {
+              "en": "Climate change causes more storms.",
+              "vi": "Biến đổi khí hậu gây nhiều bão hơn."
+            },
+            {
+              "en": "Coastal cities must upgrade their drainage infrastructure to adapt to the long-term impacts of climate change.",
+              "vi": "Các thành phố ven biển phải nâng cấp hạ tầng thoát nước để thích ứng với những tác động dài hạn của biến đổi khí hậu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "combat climate change",
+              "vi": "chống biến đổi khí hậu"
+            },
+            {
+              "phrase": "impacts of climate change",
+              "vi": "những tác động của biến đổi khí hậu"
+            }
+          ],
+          "synonyms": [
+            "global warming",
+            "climatic shift"
+          ],
+          "family": [
+            "climate (n)",
+            "climatic (adj)"
+          ]
+        },
+        {
+          "word": "flood",
+          "ipa": "/flʌd/",
+          "pos": "n, v",
+          "meaning": "lũ lụt",
+          "example": "The flood destroyed many houses.",
+          "example_vi": "Lũ phá huỷ nhiều ngôi nhà.",
+          "img": "🌊",
+          "posVi": "Danh từ đếm được · Ngoại/Nội động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Danh từ đếm được (severe floods, flash flood); khi nói tình trạng ngập lụt kéo dài hay dùng 'flooding' (không đếm được). Động từ: Heavy rain flooded the streets.",
+          "ieltsUse": "Writing Task 2 về thiên tai và quy hoạch đô thị; Reading/Listening về biến đổi khí hậu.",
+          "examples": [
+            {
+              "en": "The flood destroyed many houses.",
+              "vi": "Lũ phá huỷ nhiều ngôi nhà."
+            },
+            {
+              "en": "Replacing natural wetlands with concrete housing estates has worsened seasonal flooding in low-lying districts.",
+              "vi": "Việc thay thế các vùng đất ngập nước tự nhiên bằng khu nhà bê tông đã làm trầm trọng thêm tình trạng ngập lụt theo mùa ở các quận trũng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "flash flood",
+              "vi": "lũ quét"
+            },
+            {
+              "phrase": "flood defences",
+              "vi": "hệ thống đê điều chống lũ"
+            }
+          ],
+          "synonyms": [
+            "deluge",
+            "inundation",
+            "overflow"
+          ],
+          "antonyms": [
+            "drought"
+          ],
+          "family": [
+            "flooding (n)",
+            "flooded (adj)"
+          ]
+        },
+        {
+          "word": "drought",
+          "ipa": "/draʊt/",
+          "pos": "n",
+          "meaning": "hạn hán",
+          "example": "The drought killed the crops.",
+          "example_vi": "Hạn hán làm chết mùa màng.",
+          "img": "🏜️",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Phát âm /draʊt/ (vần với 'out', KHÔNG đọc là /drɔːt/). Thường đi với: severe/prolonged drought, suffer from drought.",
+          "ieltsUse": "Writing Task 2 về an ninh lương thực và khan hiếm nước sạch do biến đổi khí hậu.",
+          "pitfall": "Rất dễ đọc sai hoặc nhầm chính tả với 'draught' (/drɑːft/ — gió lùa) — nhớ 'drought' có chữ 'o' và đọc là /draʊt/.",
+          "examples": [
+            {
+              "en": "The drought killed the crops.",
+              "vi": "Hạn hán làm chết mùa màng."
+            },
+            {
+              "en": "Prolonged droughts in major grain-producing regions can trigger sharp spikes in global food prices.",
+              "vi": "Những đợt hạn hán kéo dài tại các vùng trồng ngũ cốc trọng điểm có thể châm ngòi cho giá lương thực toàn cầu tăng vọt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "prolonged drought",
+              "vi": "hạn hán kéo dài"
+            },
+            {
+              "phrase": "drought-resistant crops",
+              "vi": "giống cây trồng chịu hạn"
+            }
+          ],
+          "synonyms": [
+            "dry spell",
+            "water shortage"
+          ],
+          "antonyms": [
+            "flood",
+            "rainfall"
+          ],
+          "family": [
+            "drought-stricken (adj)"
+          ]
+        },
+        {
+          "word": "protect",
+          "ipa": "/prəˈtekt/",
+          "pos": "v",
+          "meaning": "bảo vệ",
+          "example": "We must protect wild animals.",
+          "example_vi": "Chúng ta phải bảo vệ động vật hoang dã.",
+          "img": "🛡️",
+          "posVi": "Ngoại động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Cấu trúc chuẩn: protect sb/sth from/against + mối nguy hại (protect wildlife from poaching). Thường đi trong cụm 'protect the environment'.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về trách nhiệm bảo vệ môi trường; ở Band 7+ có thể luân phiên với 'preserve/safeguard/conserve'.",
+          "pitfall": "Không dùng giới từ 'with' sau 'protect' cho mối nguy hại — phải dùng 'protect X from/against Y'.",
+          "examples": [
+            {
+              "en": "We must protect wild animals.",
+              "vi": "Chúng ta phải bảo vệ động vật hoang dã."
+            },
+            {
+              "en": "Strict maritime patrols are needed to protect fragile coral reefs from destructive fishing practices.",
+              "vi": "Cần có các đợt tuần tra biển nghiêm ngặt để bảo vệ các rạn san hô mong manh khỏi những phương pháp đánh bắt hủy diệt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "protect the environment",
+              "vi": "bảo vệ môi trường"
+            },
+            {
+              "phrase": "protect wildlife from",
+              "vi": "bảo vệ động vật hoang dã khỏi"
+            }
+          ],
+          "synonyms": [
+            "safeguard",
+            "preserve",
+            "conserve"
+          ],
+          "antonyms": [
+            "harm",
+            "endanger",
+            "destroy"
+          ],
+          "family": [
+            "protection (n)",
+            "protective (adj)"
+          ]
+        },
+        {
+          "word": "waste",
+          "ipa": "/weɪst/",
+          "pos": "n, v",
+          "meaning": "rác thải; lãng phí",
+          "example": "Factories produce a lot of waste.",
+          "example_vi": "Nhà máy thải ra nhiều rác.",
+          "img": "🛢️",
+          "posVi": "Danh từ không đếm được · Ngoại động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Danh từ không đếm được chỉ rác thải công nghiệp/sinh hoạt (food/electronic/toxic/industrial waste) hoặc sự lãng phí (a waste of time/resources). Động từ: waste time/money + V-ing.",
+          "ieltsUse": "Writing Task 2 về quản lý rác thải đô thị, rác thải điện tử (e-waste) và lãng phí thực phẩm.",
+          "pitfall": "Sau động từ 'waste', động từ tiếp theo chia V-ing: 'waste money buying...', không viết 'waste money to buy'.",
+          "examples": [
+            {
+              "en": "Factories produce a lot of waste.",
+              "vi": "Nhà máy thải ra nhiều rác."
+            },
+            {
+              "en": "Electronic waste contains toxic heavy metals that can seep into groundwater if dumped in ordinary landfills.",
+              "vi": "Rác thải điện tử chứa các kim loại nặng độc hại có thể ngấm vào nước ngầm nếu bị chôn lấp ở bãi rác thông thường."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "food waste",
+              "vi": "lãng phí / rác thải thực phẩm"
+            },
+            {
+              "phrase": "waste management",
+              "vi": "quản lý rác thải"
+            }
+          ],
+          "synonyms": [
+            "refuse",
+            "rubbish",
+            "squander"
+          ],
+          "antonyms": [
+            "conserve",
+            "save"
+          ],
+          "family": [
+            "wasteful (adj)",
+            "wastage (n)"
+          ]
+        },
+        {
+          "word": "solar power",
+          "ipa": "/ˌsəʊlə ˈpaʊə/",
+          "pos": "n",
+          "meaning": "năng lượng mặt trời",
+          "example": "Solar power is clean and cheap.",
+          "example_vi": "Năng lượng mặt trời sạch và rẻ.",
+          "img": "☀️",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Không đếm được, không cần mạo từ. Đi với động từ: harness/generate/install/rely on solar power; thiết bị thu là 'solar panels'.",
+          "ieltsUse": "Writing Task 1 (mô tả quy trình sản xuất điện mặt trời trong Process) & Task 2 về chuyển dịch năng lượng xanh.",
+          "examples": [
+            {
+              "en": "Solar power is clean and cheap.",
+              "vi": "Năng lượng mặt trời sạch và rẻ."
+            },
+            {
+              "en": "Government tax rebates have encouraged thousands of homeowners to install rooftop panels that generate solar power.",
+              "vi": "Các khoản hoàn thuế của chính phủ đã khuyến khích hàng nghìn chủ nhà lắp đặt tấm pin áp mái tạo ra năng lượng mặt trời."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "generate solar power",
+              "vi": "tạo ra điện năng lượng mặt trời"
+            },
+            {
+              "phrase": "harness solar power",
+              "vi": "khai thác năng lượng mặt trời"
+            }
+          ],
+          "synonyms": [
+            "solar energy",
+            "photovoltaic power"
+          ],
+          "family": [
+            "solar (adj)",
+            "solar panel (n)"
+          ]
+        },
+        {
+          "word": "endangered",
+          "ipa": "/ɪnˈdeɪndʒəd/",
+          "pos": "adj",
+          "meaning": "có nguy cơ tuyệt chủng",
+          "example": "Tigers are an endangered species.",
+          "example_vi": "Hổ là loài có nguy cơ tuyệt chủng.",
+          "img": "🐅",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Hầu hết đứng trước 'species/animals/wildlife' (an endangered species) hoặc đứng sau 'become/be critically endangered'.",
+          "ieltsUse": "Writing Task 2 về bảo tồn động vật hoang dã và vai trò của vườn thú/khu bảo tồn thiên nhiên.",
+          "pitfall": "Nhớ rằng 'species' viết giống nhau ở cả số ít và số nhiều ('an endangered species' và 'many endangered species' — KHÔNG bỏ 's' thành 'specie').",
+          "examples": [
+            {
+              "en": "Tigers are an endangered species.",
+              "vi": "Hổ là loài có nguy cơ tuyệt chủng."
+            },
+            {
+              "en": "International treaties ban the commercial trade of ivory to save critically endangered elephants.",
+              "vi": "Các hiệp ước quốc tế cấm buôn bán ngà voi thương mại nhằm cứu loài voi đang ở mức cực kỳ nguy cấp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "endangered species",
+              "vi": "các loài có nguy cơ tuyệt chủng"
+            },
+            {
+              "phrase": "critically endangered",
+              "vi": "cực kỳ nguy cấp"
+            }
+          ],
+          "synonyms": [
+            "threatened",
+            "at risk of extinction",
+            "imperilled"
+          ],
+          "antonyms": [
+            "thriving",
+            "abundant"
+          ],
+          "family": [
+            "endanger (v)",
+            "danger (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "reduce waste",
+          "meaning": "giảm rác thải",
+          "example": "Bring your own bag to reduce waste.",
+          "example_vi": "Mang túi riêng để giảm rác.",
+          "img": "📉",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Nằm trong bộ nguyên tắc 3R (reduce, reuse, recycle); có thể chỉ rõ loại rác: reduce food/plastic/packaging waste.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 khi đề xuất giải pháp thực tế cho cá nhân và doanh nghiệp.",
+          "examples": [
+            {
+              "en": "Bring your own bag to reduce waste.",
+              "vi": "Mang túi riêng để giảm rác."
+            },
+            {
+              "en": "Buying groceries in bulk and planning weekly meals are practical ways for families to reduce household waste.",
+              "vi": "Mua thực phẩm với số lượng hợp lý và lên kế hoạch bữa ăn theo tuần là những cách thiết thực giúp gia đình giảm rác thải sinh hoạt."
+            }
+          ],
+          "synonyms": [
+            "minimise waste",
+            "cut down on rubbish"
+          ]
+        },
+        {
+          "phrase": "global warming",
+          "meaning": "sự nóng lên toàn cầu",
+          "example": "Global warming is melting the ice.",
+          "example_vi": "Trái đất nóng lên làm băng tan.",
+          "img": "🔥",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Không đếm được, không dùng 'the'. Chỉ riêng hiện tượng nhiệt độ trung bình toàn cầu tăng lên (là một phần của 'climate change').",
+          "ieltsUse": "Writing Task 2 & Academic Reading — nhớ phân biệt với 'climate change' để tránh dùng sai sắc thái.",
+          "examples": [
+            {
+              "en": "Global warming is melting the ice.",
+              "vi": "Trái đất nóng lên làm băng tan."
+            },
+            {
+              "en": "Rising ocean temperatures driven by global warming have caused widespread coral bleaching across the tropics.",
+              "vi": "Nhiệt độ đại dương tăng lên do sự nóng lên toàn cầu đã gây ra tình trạng tẩy trắng san hô diện rộng khắp vùng nhiệt đới."
+            }
+          ],
+          "synonyms": [
+            "global heating",
+            "planetary warming"
+          ]
+        },
+        {
+          "phrase": "cut down trees",
+          "meaning": "chặt cây",
+          "example": "People cut down trees to build farms.",
+          "example_vi": "Người ta chặt cây để làm trang trại.",
+          "img": "🪓",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Nghĩa là đốn hạ cây xanh; thường đi với mục đích 'to make way for + N' (để nhường chỗ cho). Trong Writing B2–C1 có thể thay bằng 'clear forests / fell trees'.",
+          "ieltsUse": "Speaking Part 3 & Writing Task 2 về nguyên nhân phá rừng và mở rộng đất nông nghiệp/đô thị.",
+          "pitfall": "Phân biệt 'cut down trees' (chặt cây) với 'cut down ON sth' (cắt giảm lượng tiêu thụ thứ gì, như cut down on plastic).",
+          "examples": [
+            {
+              "en": "People cut down trees to build farms.",
+              "vi": "Người ta chặt cây để làm trang trại."
+            },
+            {
+              "en": "Logging companies continue to cut down ancient rainforest trees to supply cheap timber for furniture exports.",
+              "vi": "Các công ty khai thác gỗ vẫn tiếp tục chặt hạ những cây rừng nhiệt đới cổ thụ để cung cấp gỗ giá rẻ cho xuất khẩu nội thất."
+            }
+          ],
+          "synonyms": [
+            "fell trees",
+            "clear timber"
+          ],
+          "antonyms": [
+            "plant trees"
+          ]
+        },
+        {
+          "phrase": "public transport",
+          "meaning": "giao thông công cộng",
+          "example": "Use public transport to reduce pollution.",
+          "example_vi": "Dùng giao thông công cộng để giảm ô nhiễm.",
+          "img": "🚌",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Không đếm được (Anh-Anh: public transport; Anh-Mỹ: public transportation). Đi với: use/take/invest in/expand public transport.",
+          "ieltsUse": "Writing Task 2 chủ đề kẹt xe và ô nhiễm đô thị — giải pháp quen thuộc nhưng luôn hiệu quả nếu phân tích sâu.",
+          "pitfall": "Không thêm 's' thành 'public transports' và không dùng 'a public transport' — dùng 'public transport' hoặc 'public transport systems'.",
+          "examples": [
+            {
+              "en": "Use public transport to reduce pollution.",
+              "vi": "Dùng giao thông công cộng để giảm ô nhiễm."
+            },
+            {
+              "en": "Making public transport punctual, affordable, and comfortable is the surest way to persuade commuters to leave cars at home.",
+              "vi": "Làm cho giao thông công cộng đúng giờ, giá cả phải chăng và thoải mái là cách chắc chắn nhất để thuyết phục người đi làm để xe hơi ở nhà."
+            }
+          ],
+          "synonyms": [
+            "mass transit",
+            "public transportation"
+          ],
+          "antonyms": [
+            "private vehicles"
+          ]
+        },
+        {
+          "phrase": "natural disaster",
+          "meaning": "thiên tai",
+          "example": "Vietnam often suffers from natural disasters.",
+          "example_vi": "Việt Nam thường hứng chịu thiên tai.",
+          "img": "🌀",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Đếm được (a natural disaster / natural disasters). Đi với động từ: suffer from / be hit by / recover from a natural disaster.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về ứng phó biến đổi khí hậu và viện trợ nhân đạo quốc tế.",
+          "examples": [
+            {
+              "en": "Vietnam often suffers from natural disasters.",
+              "vi": "Việt Nam thường hứng chịu thiên tai."
+            },
+            {
+              "en": "Early-warning mobile alerts have drastically reduced fatalities when sudden natural disasters strike coastal towns.",
+              "vi": "Các cảnh báo sớm qua điện thoại đã giảm mạnh số thương vong khi thiên tai bất ngờ ập vào các thị trấn ven biển."
+            }
+          ],
+          "synonyms": [
+            "natural catastrophe",
+            "environmental calamity"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Environment · B2",
+      "topic": "environment",
+      "level": "B2",
+      "vocab": [
+        {
+          "word": "renewable energy",
+          "ipa": "/rɪˌnjuːəbl ˈenədʒi/",
+          "pos": "n",
+          "meaning": "năng lượng tái tạo",
+          "example": "Governments should invest in renewable energy.",
+          "example_vi": "Chính phủ nên đầu tư năng lượng tái tạo.",
+          "img": "🌬️",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Không đếm được. Thường đi với: transition to / shift towards / invest in renewable energy; đặt đối lập trực tiếp với 'fossil fuels'.",
+          "ieltsUse": "Cụm từ học thuật cốt lõi trong Writing Task 2 về năng lượng sạch và giảm phát thải khí nhà kính.",
+          "examples": [
+            {
+              "en": "Governments should invest in renewable energy.",
+              "vi": "Chính phủ nên đầu tư năng lượng tái tạo."
+            },
+            {
+              "en": "Transitioning rapidly to renewable energy such as wind and solar reduces a country's dependence on imported oil.",
+              "vi": "Chuyển đổi nhanh sang năng lượng tái tạo như điện gió và điện mặt trời giúp giảm sự phụ thuộc của một quốc gia vào dầu nhập khẩu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "transition to renewable energy",
+              "vi": "chuyển dịch sang năng lượng tái tạo"
+            },
+            {
+              "phrase": "renewable energy sources",
+              "vi": "các nguồn năng lượng tái tạo"
+            }
+          ],
+          "synonyms": [
+            "clean energy",
+            "green power",
+            "sustainable energy"
+          ],
+          "antonyms": [
+            "fossil fuels",
+            "non-renewable energy"
+          ],
+          "family": [
+            "renew (v)",
+            "renewable (adj)"
+          ]
+        },
+        {
+          "word": "deforestation",
+          "ipa": "/ˌdiːˌfɒrɪˈsteɪʃn/",
+          "pos": "n",
+          "meaning": "nạn phá rừng",
+          "example": "Deforestation destroys wildlife habitats.",
+          "example_vi": "Phá rừng huỷ hoại môi trường sống của động vật.",
+          "img": "🌲",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Không đếm được. Đi với các động từ học thuật: halt/curb/combat/accelerate deforestation; rampant/widespread deforestation.",
+          "ieltsUse": "Writing Task 2 về mất đa dạng sinh học, xói mòn đất và nóng lên toàn cầu — thay thế chuẩn xác cho 'cutting down forests'.",
+          "examples": [
+            {
+              "en": "Deforestation destroys wildlife habitats.",
+              "vi": "Phá rừng huỷ hoại môi trường sống của động vật."
+            },
+            {
+              "en": "Widespread deforestation for cattle ranching and palm oil plantations accelerates both soil erosion and carbon release.",
+              "vi": "Nạn phá rừng tràn lan để chăn nuôi gia súc và trồng cọ dầu đẩy nhanh cả xói mòn đất lẫn phát thải carbon."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "halt deforestation",
+              "vi": "ngăn chặn nạn phá rừng"
+            },
+            {
+              "phrase": "widespread deforestation",
+              "vi": "nạn phá rừng trên diện rộng"
+            }
+          ],
+          "synonyms": [
+            "forest clearance",
+            "logging"
+          ],
+          "antonyms": [
+            "reforestation",
+            "afforestation"
+          ],
+          "family": [
+            "deforest (v)",
+            "forest (n)",
+            "reforestation (n)"
+          ]
+        },
+        {
+          "word": "emissions",
+          "ipa": "/ɪˈmɪʃnz/",
+          "pos": "n",
+          "meaning": "khí thải",
+          "example": "Cars are a major source of emissions.",
+          "example_vi": "Ô tô là nguồn khí thải lớn.",
+          "img": "💨",
+          "posVi": "Danh từ (thường dùng số nhiều)",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Luôn ở dạng số nhiều 'emissions' khi nói về khí thải ra khí quyển (carbon/greenhouse gas/vehicle emissions); đi với cut/curb/reduce/lower emissions.",
+          "ieltsUse": "Writing Task 1 (biểu đồ phát thải CO2) & Task 2 về giao thông và chính sách khí hậu.",
+          "pitfall": "Tránh dùng số ít 'carbon emission' khi nói chung — chuẩn học thuật là số nhiều 'carbon emissions'.",
+          "examples": [
+            {
+              "en": "Cars are a major source of emissions.",
+              "vi": "Ô tô là nguồn khí thải lớn."
+            },
+            {
+              "en": "Stricter fuel standards have helped European carmakers cut exhaust emissions from newly manufactured vehicles.",
+              "vi": "Các tiêu chuẩn nhiên liệu nghiêm ngặt hơn đã giúp các hãng xe châu Âu cắt giảm khí thải từ các phương tiện mới sản xuất."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "carbon emissions",
+              "vi": "khí thải carbon"
+            },
+            {
+              "phrase": "cut vehicle emissions",
+              "vi": "cắt giảm khí thải phương tiện"
+            }
+          ],
+          "synonyms": [
+            "exhaust fumes",
+            "discharges",
+            "pollutants"
+          ],
+          "family": [
+            "emit (v)",
+            "emitter (n)"
+          ]
+        },
+        {
+          "word": "biodiversity",
+          "ipa": "/ˌbaɪəʊdaɪˈvɜːsəti/",
+          "pos": "n",
+          "meaning": "đa dạng sinh học",
+          "example": "Coral reefs are rich in biodiversity.",
+          "example_vi": "Rạn san hô giàu đa dạng sinh học.",
+          "img": "🪸",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Không đếm được. Đi với: protect/preserve/threaten biodiversity; biodiversity loss (sự suy giảm đa dạng sinh học).",
+          "ieltsUse": "Writing Task 2 & Academic Reading về bảo tồn hệ sinh thái — từ khóa học thuật vững chắc cho Band 7.5+.",
+          "examples": [
+            {
+              "en": "Coral reefs are rich in biodiversity.",
+              "vi": "Rạn san hô giàu đa dạng sinh học."
+            },
+            {
+              "en": "Establishing marine sanctuaries is vital to halt biodiversity loss along heavily fished coastlines.",
+              "vi": "Thiết lập các khu bảo tồn biển đóng vai trò thiết yếu trong việc ngăn chặn sự suy giảm đa dạng sinh học dọc các vùng biển bị đánh bắt quá mức."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "biodiversity loss",
+              "vi": "sự suy giảm đa dạng sinh học"
+            },
+            {
+              "phrase": "preserve biodiversity",
+              "vi": "bảo tồn đa dạng sinh học"
+            }
+          ],
+          "synonyms": [
+            "ecological diversity",
+            "variety of life"
+          ],
+          "family": [
+            "biodiverse (adj)",
+            "diversity (n)"
+          ]
+        },
+        {
+          "word": "sustainable",
+          "ipa": "/səˈsteɪnəbl/",
+          "pos": "adj",
+          "meaning": "bền vững",
+          "example": "We need sustainable ways of farming.",
+          "example_vi": "Chúng ta cần cách canh tác bền vững.",
+          "img": "♻️",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Nghĩa là bền vững — duy trì được lâu dài mà không làm cạn kiệt tài nguyên thiên nhiên (sustainable development/agriculture/tourism/practices).",
+          "ieltsUse": "Một trong những tính từ ăn điểm nhất trong IELTS Writing Task 2 về kinh tế, du lịch, nông nghiệp và đô thị.",
+          "examples": [
+            {
+              "en": "We need sustainable ways of farming.",
+              "vi": "Chúng ta cần cách canh tác bền vững."
+            },
+            {
+              "en": "Ecotourism aims to promote sustainable travel that supports local incomes without damaging natural landscapes.",
+              "vi": "Du lịch sinh thái hướng tới thúc đẩy du lịch bền vững vừa nâng cao thu nhập địa phương vừa không hủy hoại cảnh quan thiên nhiên."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "sustainable development",
+              "vi": "phát triển bền vững"
+            },
+            {
+              "phrase": "sustainable practices",
+              "vi": "các phương thức canh tác/hoạt động bền vững"
+            }
+          ],
+          "synonyms": [
+            "eco-friendly",
+            "viable",
+            "long-lasting"
+          ],
+          "antonyms": [
+            "unsustainable",
+            "destructive"
+          ],
+          "family": [
+            "sustain (v)",
+            "sustainability (n)",
+            "unsustainable (adj)"
+          ]
+        },
+        {
+          "word": "habitat",
+          "ipa": "/ˈhæbɪtæt/",
+          "pos": "n",
+          "meaning": "môi trường sống",
+          "example": "Elephants are losing their habitat.",
+          "example_vi": "Voi đang mất môi trường sống.",
+          "img": "🐘",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ môi trường sống tự nhiên của động thực vật (natural habitat, marine habitat). Hay gặp trong cụm: habitat loss / habitat destruction.",
+          "ieltsUse": "Writing Task 2 về lý do loài vật tuyệt chủng và tranh luận về vườn thú (natural habitat vs captivity).",
+          "pitfall": "Không dùng 'habitat' cho nơi ở của con người (dùng 'living environment' hoặc 'home'); 'habitat' dành riêng cho sinh vật tự nhiên.",
+          "examples": [
+            {
+              "en": "Elephants are losing their habitat.",
+              "vi": "Voi đang mất môi trường sống."
+            },
+            {
+              "en": "Rapid highway construction often fragments natural habitats, making it harder for wild animals to find food and mates.",
+              "vi": "Việc xây dựng đường cao tốc nhanh chóng thường chia cắt môi trường sống tự nhiên, khiến động vật hoang dã khó tìm thức ăn và bạn tình hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "natural habitat",
+              "vi": "môi trường sống tự nhiên"
+            },
+            {
+              "phrase": "habitat destruction",
+              "vi": "sự phá hủy môi trường sống"
+            }
+          ],
+          "synonyms": [
+            "natural environment",
+            "ecosystem",
+            "home range"
+          ],
+          "family": [
+            "inhabit (v)",
+            "inhabitant (n)",
+            "habitable (adj)"
+          ]
+        },
+        {
+          "word": "fossil fuels",
+          "ipa": "/ˈfɒsl fjuːəlz/",
+          "pos": "n",
+          "meaning": "nhiên liệu hoá thạch",
+          "example": "Burning fossil fuels warms the planet.",
+          "example_vi": "Đốt nhiên liệu hoá thạch làm Trái đất nóng lên.",
+          "img": "⛽",
+          "posVi": "Cụm danh từ (thường dùng số nhiều)",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Thường dùng số nhiều để chỉ chung than đá, dầu mỏ, khí đốt tự nhiên (burn fossil fuels, reliance on fossil fuels).",
+          "ieltsUse": "Writing Task 2 & Task 1 về năng lượng và khí hậu — cụm từ nền tảng để đối chiếu với năng lượng tái tạo.",
+          "examples": [
+            {
+              "en": "Burning fossil fuels warms the planet.",
+              "vi": "Đốt nhiên liệu hoá thạch làm Trái đất nóng lên."
+            },
+            {
+              "en": "Heavy reliance on fossil fuels not only accelerates climate change but also leaves economies vulnerable to price shocks.",
+              "vi": "Sự phụ thuộc nặng nề vào nhiên liệu hóa thạch không chỉ thúc đẩy biến đổi khí hậu mà còn khiến các nền kinh tế dễ tổn thương trước cú sốc giá."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "burn fossil fuels",
+              "vi": "đốt nhiên liệu hóa thạch"
+            },
+            {
+              "phrase": "reliance on fossil fuels",
+              "vi": "sự phụ thuộc vào nhiên liệu hóa thạch"
+            }
+          ],
+          "synonyms": [
+            "non-renewable fuels",
+            "coal, oil, and gas"
+          ],
+          "antonyms": [
+            "renewable energy"
+          ],
+          "family": [
+            "fossil (n)",
+            "fossilised (adj)"
+          ]
+        },
+        {
+          "word": "conservation",
+          "ipa": "/ˌkɒnsəˈveɪʃn/",
+          "pos": "n",
+          "meaning": "sự bảo tồn",
+          "example": "Wildlife conservation needs funding.",
+          "example_vi": "Bảo tồn động vật hoang dã cần kinh phí.",
+          "img": "🦏",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Không đếm được. Chỉ nỗ lực bảo vệ và sử dụng hợp lý tài nguyên/sinh vật (wildlife/water/energy conservation; conservation efforts/programmes).",
+          "ieltsUse": "Writing Task 2 về bảo vệ thiên nhiên và nguồn tài trợ của chính phủ cho các dự án bảo tồn.",
+          "pitfall": "Đừng đọc hoặc viết nhầm thành 'conversation' (cuộc trò chuyện) — lỗi sai chính tả rất hay gặp khi viết nhanh!",
+          "examples": [
+            {
+              "en": "Wildlife conservation needs funding.",
+              "vi": "Bảo tồn động vật hoang dã cần kinh phí."
+            },
+            {
+              "en": "Community-led conservation programmes are often more effective because local people directly benefit from healthy forests.",
+              "vi": "Các chương trình bảo tồn do cộng đồng dẫn dắt thường hiệu quả hơn vì người dân địa phương trực tiếp hưởng lợi từ những cánh rừng khỏe mạnh."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "wildlife conservation",
+              "vi": "bảo tồn động vật hoang dã"
+            },
+            {
+              "phrase": "conservation efforts",
+              "vi": "các nỗ lực bảo tồn"
+            }
+          ],
+          "synonyms": [
+            "preservation",
+            "protection",
+            "stewardship"
+          ],
+          "antonyms": [
+            "exploitation",
+            "destruction"
+          ],
+          "family": [
+            "conserve (v)",
+            "conservationist (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "reduce our carbon footprint",
+          "meaning": "giảm dấu chân carbon",
+          "example": "Cycling helps reduce our carbon footprint.",
+          "example_vi": "Đi xe đạp giúp giảm dấu chân carbon.",
+          "img": "👣",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "'Carbon footprint' là lượng khí nhà kính do cá nhân/tổ chức thải ra; thay đại từ linh hoạt (reduce/lower/shrink one's carbon footprint).",
+          "ieltsUse": "Speaking Part 3 & Writing Task 2 — cụm collocation chuẩn Band 7.5 khi nói về hành động cá nhân chống biến đổi khí hậu.",
+          "examples": [
+            {
+              "en": "Cycling helps reduce our carbon footprint.",
+              "vi": "Đi xe đạp giúp giảm dấu chân carbon."
+            },
+            {
+              "en": "Eating more locally grown seasonal produce is an accessible step for consumers hoping to reduce their carbon footprint.",
+              "vi": "Ăn nhiều nông sản theo mùa trồng tại địa phương hơn là một bước đi dễ thực hiện cho người tiêu dùng muốn giảm dấu chân carbon của mình."
+            }
+          ],
+          "synonyms": [
+            "cut carbon emissions",
+            "lower one's environmental impact"
+          ]
+        },
+        {
+          "phrase": "take drastic measures",
+          "meaning": "có biện pháp quyết liệt",
+          "example": "Governments must take drastic measures.",
+          "example_vi": "Chính phủ phải có biện pháp quyết liệt.",
+          "img": "🚨",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Cấu trúc đầy đủ: take drastic/urgent/decisive measures to do sth. Luôn dùng động từ 'take', KHÔNG dùng 'do/make measures'.",
+          "ieltsUse": "Writing Task 2 đoạn giải pháp & kết luận cho các vấn đề cấp bách như ô nhiễm, biến đổi khí hậu hoặc tội phạm.",
+          "pitfall": "Tránh viết 'make measures' hay 'do measures' — collocation chuẩn duy nhất là 'take measures to + V'.",
+          "examples": [
+            {
+              "en": "Governments must take drastic measures.",
+              "vi": "Chính phủ phải có biện pháp quyết liệt."
+            },
+            {
+              "en": "City authorities must take drastic measures to curb industrial emissions before smog levels endanger public health.",
+              "vi": "Chính quyền thành phố phải có biện pháp quyết liệt để kiềm chế khí thải công nghiệp trước khi mức khói bụi đe dọa sức khỏe cộng đồng."
+            }
+          ],
+          "synonyms": [
+            "adopt strict policies",
+            "implement urgent action"
+          ]
+        },
+        {
+          "phrase": "raise awareness of",
+          "meaning": "nâng cao nhận thức về",
+          "example": "Campaigns raise awareness of plastic waste.",
+          "example_vi": "Chiến dịch nâng cao nhận thức về rác nhựa.",
+          "img": "📣",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Cấu trúc chuẩn: raise (public) awareness of/about + N (nâng cao nhận thức cộng đồng về điều gì). Tránh dùng 'rise awareness'.",
+          "ieltsUse": "Writing Task 2 về vai trò của giáo dục và truyền thông trong bảo vệ môi trường và sức khỏe cộng đồng.",
+          "pitfall": "Cực hay nhầm 'raise' (ngoại động từ, cần tân ngữ) với 'rise' (nội động từ) — ĐÚNG là 'raise awareness', SAI là 'rise awareness'.",
+          "examples": [
+            {
+              "en": "Campaigns raise awareness of plastic waste.",
+              "vi": "Chiến dịch nâng cao nhận thức về rác nhựa."
+            },
+            {
+              "en": "Documentaries about ocean pollution have helped raise public awareness of the harm caused by discarded fishing nets.",
+              "vi": "Các bộ phim tài liệu về ô nhiễm đại dương đã góp phần nâng cao nhận thức cộng đồng về tác hại của lưới đánh cá bị vứt bỏ."
+            }
+          ],
+          "synonyms": [
+            "promote public understanding of",
+            "educate the public about"
+          ]
+        },
+        {
+          "phrase": "be on the verge of extinction",
+          "meaning": "đứng bên bờ tuyệt chủng",
+          "example": "Many species are on the verge of extinction.",
+          "example_vi": "Nhiều loài đang đứng bên bờ tuyệt chủng.",
+          "img": "🦤",
+          "posVi": "Cụm từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Có thể thay 'verge' bằng 'brink' (be on the brink of extinction) hoặc dùng động từ 'push/drive a species to the verge of extinction'.",
+          "ieltsUse": "Writing Task 2 về bảo tồn động vật hoang dã — diễn đạt giàu sức nặng hơn nhiều so với 'might die out'.",
+          "examples": [
+            {
+              "en": "Many species are on the verge of extinction.",
+              "vi": "Nhiều loài đang đứng bên bờ tuyệt chủng."
+            },
+            {
+              "en": "Decades of illegal poaching and deforestation have pushed several Southeast Asian rhinoceros populations to the verge of extinction.",
+              "vi": "Hàng thập kỷ săn trộm trái phép và phá rừng đã đẩy nhiều quần thể tê giác ở Đông Nam Á đến bên bờ tuyệt chủng."
+            }
+          ],
+          "synonyms": [
+            "face imminent extinction",
+            "be on the brink of dying out"
+          ]
+        },
+        {
+          "phrase": "single-use plastics",
+          "meaning": "đồ nhựa dùng một lần",
+          "example": "Many countries have banned single-use plastics.",
+          "example_vi": "Nhiều nước đã cấm đồ nhựa dùng một lần.",
+          "img": "🥤",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Tính từ ghép 'single-use' có dấu gạch nối; thường đi với: ban/phase out/eliminate single-use plastics (ống hút, ly, túi nhựa dùng một lần).",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về chính sách môi trường — từ vựng thời sự rất được giám khảo đánh giá cao.",
+          "examples": [
+            {
+              "en": "Many countries have banned single-use plastics.",
+              "vi": "Nhiều nước đã cấm đồ nhựa dùng một lần."
+            },
+            {
+              "en": "Banning single-use plastics in restaurants and cafes forces businesses to switch to biodegradable alternatives.",
+              "vi": "Cấm đồ nhựa dùng một lần tại nhà hàng và quán cà phê buộc các doanh nghiệp chuyển sang các vật liệu thay thế phân hủy sinh học."
+            }
+          ],
+          "synonyms": [
+            "disposable plastic items",
+            "throwaway plastics"
+          ],
+          "antonyms": [
+            "reusable containers"
+          ]
+        }
+      ],
+      "listening": [
+        {
+          "title": "A city clean-up campaign",
+          "text": "Presenter: Last weekend more than five hundred volunteers joined a campaign to clean the river banks in the city centre. They collected over two tonnes of rubbish, most of it single-use plastics such as bottles and food boxes. The organisers say the aim is to raise awareness of plastic waste. Next month, they plan to work with local schools to teach children how to recycle and reduce their carbon footprint.",
+          "questions": [
+            {
+              "q": "How many volunteers joined?",
+              "options": [
+                "Fifty",
+                "Five hundred",
+                "Five thousand",
+                "Two hundred"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What was most of the rubbish?",
+              "options": [
+                "Paper",
+                "Metal",
+                "Single-use plastics",
+                "Glass"
+              ],
+              "answer": 2
+            },
+            {
+              "q": "What will they do next month?",
+              "options": [
+                "Plant trees",
+                "Work with schools",
+                "Clean the beach",
+                "Build a factory"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Environment · C1",
+      "topic": "environment",
+      "level": "C1",
+      "vocab": [
+        {
+          "word": "carbon neutral",
+          "ipa": "/ˌkɑːbən ˈnjuːtrəl/",
+          "pos": "adj",
+          "meaning": "trung hoà carbon",
+          "example": "The company aims to be carbon neutral by 2040.",
+          "example_vi": "Công ty đặt mục tiêu trung hoà carbon vào 2040.",
+          "img": "🟢",
+          "posVi": "Tính từ ghép",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Dùng sau động từ nối (become/go/achieve carbon neutral) hoặc có gạch nối khi đứng trước danh từ (a carbon-neutral economy/building).",
+          "ieltsUse": "Writing Task 2 chủ đề trách nhiệm doanh nghiệp và mục tiêu Net Zero của chính phủ (Band 8.0+).",
+          "examples": [
+            {
+              "en": "The company aims to be carbon neutral by 2040.",
+              "vi": "Công ty đặt mục tiêu trung hoà carbon vào 2040."
+            },
+            {
+              "en": "Several major airlines have pledged to become carbon neutral by investing in sustainable aviation fuel and forest restoration.",
+              "vi": "Một số hãng hàng không lớn đã cam kết đạt trung hòa carbon bằng cách đầu tư vào nhiên liệu hàng không bền vững và phục hồi rừng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "become carbon neutral",
+              "vi": "đạt trạng thái trung hòa carbon"
+            },
+            {
+              "phrase": "a carbon-neutral economy",
+              "vi": "nền kinh tế trung hòa carbon"
+            }
+          ],
+          "synonyms": [
+            "net-zero",
+            "climate-neutral"
+          ],
+          "family": [
+            "carbon neutrality (n)"
+          ]
+        },
+        {
+          "word": "ecosystem",
+          "ipa": "/ˈiːkəʊsɪstəm/",
+          "pos": "n",
+          "meaning": "hệ sinh thái",
+          "example": "Pollution damages fragile ecosystems.",
+          "example_vi": "Ô nhiễm làm tổn hại các hệ sinh thái mong manh.",
+          "img": "🌿",
+          "posVi": "Danh từ đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ mạng lưới tương tác giữa sinh vật và môi trường xung quanh (marine/forest/fragile ecosystem); đi với động từ: disrupt/restore/preserve an ecosystem.",
+          "ieltsUse": "Writing Task 2 về tác động dây chuyền khi một loài tuyệt chủng hoặc rừng bị tàn phá.",
+          "examples": [
+            {
+              "en": "Pollution damages fragile ecosystems.",
+              "vi": "Ô nhiễm làm tổn hại các hệ sinh thái mong manh."
+            },
+            {
+              "en": "Introducing an invasive predator can rapidly disrupt the delicate balance of an entire island ecosystem.",
+              "vi": "Việc đưa một loài săn mồi ngoại lai vào có thể nhanh chóng phá vỡ thế cân bằng mong manh của cả một hệ sinh thái đảo."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "fragile ecosystem",
+              "vi": "hệ sinh thái mong manh"
+            },
+            {
+              "phrase": "disrupt an ecosystem",
+              "vi": "phá vỡ một hệ sinh thái"
+            }
+          ],
+          "synonyms": [
+            "ecological system",
+            "biome",
+            "natural web"
+          ],
+          "family": [
+            "ecological (adj)",
+            "ecology (n)"
+          ]
+        },
+        {
+          "word": "irreversible",
+          "ipa": "/ˌɪrɪˈvɜːsəbl/",
+          "pos": "adj",
+          "meaning": "không thể đảo ngược",
+          "example": "Some environmental damage is irreversible.",
+          "example_vi": "Một số tổn hại môi trường là không thể đảo ngược.",
+          "img": "⏪",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thường bổ nghĩa cho danh từ chỉ tổn hại/biến đổi nghiêm trọng: irreversible damage/harm/consequences/loss.",
+          "ieltsUse": "Writing Task 2 để nhấn mạnh tính cấp bách của khủng hoảng khí hậu và mất đa dạng sinh học — cực sắc nét ở Band 8.0.",
+          "examples": [
+            {
+              "en": "Some environmental damage is irreversible.",
+              "vi": "Một số tổn hại môi trường là không thể đảo ngược."
+            },
+            {
+              "en": "Climate scientists warn that delayed policy action could inflict irreversible damage on polar ice sheets.",
+              "vi": "Các nhà khoa học khí hậu cảnh báo rằng sự chậm trễ trong hành động chính sách có thể gây ra tổn hại không thể đảo ngược lên các tảng băng ở hai cực."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "irreversible damage",
+              "vi": "tổn hại không thể đảo ngược"
+            },
+            {
+              "phrase": "irreversible biodiversity loss",
+              "vi": "mất mát đa dạng sinh học không thể khôi phục"
+            }
+          ],
+          "synonyms": [
+            "permanent",
+            "irreparable",
+            "unchangeable"
+          ],
+          "antonyms": [
+            "reversible",
+            "temporary"
+          ],
+          "family": [
+            "reverse (v)",
+            "irreversibly (adv)"
+          ]
+        },
+        {
+          "word": "mitigate",
+          "ipa": "/ˈmɪtɪɡeɪt/",
+          "pos": "v",
+          "meaning": "giảm nhẹ",
+          "example": "Trees help mitigate the effects of heat.",
+          "example_vi": "Cây xanh giúp giảm nhẹ tác động của nắng nóng.",
+          "img": "🧯",
+          "posVi": "Ngoại động từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Ngoại động từ đi trực tiếp với tân ngữ chỉ tác hại/rủi ro (mitigate climate change / mitigate the effects/risks/impact of sth). KHÔNG dùng cho vấn đề tích cực.",
+          "ieltsUse": "Động từ học thuật vàng cho Writing Task 2 — thay thế đẳng cấp C1 cho 'reduce the bad effects of'.",
+          "pitfall": "Không dùng 'mitigate' với vật trung tính như 'mitigate cars' — phải là 'mitigate the environmental impact of cars'.",
+          "examples": [
+            {
+              "en": "Trees help mitigate the effects of heat.",
+              "vi": "Cây xanh giúp giảm nhẹ tác động của nắng nóng."
+            },
+            {
+              "en": "Restoring coastal mangrove forests is a cost-effective way to mitigate the destructive impact of tropical storms.",
+              "vi": "Phục hồi rừng ngập mặn ven biển là giải pháp tiết kiệm chi phí để giảm nhẹ tác động tàn phá của các cơn bão nhiệt đới."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "mitigate the effects of",
+              "vi": "giảm nhẹ những tác động của"
+            },
+            {
+              "phrase": "mitigate climate risks",
+              "vi": "giảm thiểu rủi ro khí hậu"
+            }
+          ],
+          "synonyms": [
+            "alleviate",
+            "lessen",
+            "cushion"
+          ],
+          "antonyms": [
+            "exacerbate",
+            "aggravate",
+            "worsen"
+          ],
+          "family": [
+            "mitigation (n)",
+            "mitigating (adj)"
+          ]
+        },
+        {
+          "word": "depletion",
+          "ipa": "/dɪˈpliːʃn/",
+          "pos": "n",
+          "meaning": "sự cạn kiệt",
+          "example": "Overfishing leads to the depletion of fish stocks.",
+          "example_vi": "Đánh bắt quá mức gây cạn kiệt nguồn cá.",
+          "img": "🐟",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Luôn đi với giới từ 'of' + tài nguyên (the depletion of natural resources / groundwater / the ozone layer).",
+          "ieltsUse": "Writing Task 2 về khai thác quá mức tài nguyên, tăng trưởng dân số và tiêu dùng bền vững.",
+          "examples": [
+            {
+              "en": "Overfishing leads to the depletion of fish stocks.",
+              "vi": "Đánh bắt quá mức gây cạn kiệt nguồn cá."
+            },
+            {
+              "en": "Unsustainable irrigation methods are accelerating the depletion of underground aquifers across dry agricultural basins.",
+              "vi": "Các phương pháp tưới tiêu thiếu bền vững đang đẩy nhanh sự cạn kiệt của các tầng chứa nước ngầm khắp các lưu vực nông nghiệp khô hạn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "resource depletion",
+              "vi": "sự cạn kiệt tài nguyên"
+            },
+            {
+              "phrase": "the depletion of the ozone layer",
+              "vi": "sự suy giảm tầng ôzôn"
+            }
+          ],
+          "synonyms": [
+            "exhaustion",
+            "drain",
+            "reduction"
+          ],
+          "antonyms": [
+            "replenishment",
+            "restoration"
+          ],
+          "family": [
+            "deplete (v)",
+            "depleted (adj)"
+          ]
+        },
+        {
+          "word": "green tax",
+          "ipa": "/ˌɡriːn ˈtæks/",
+          "pos": "n",
+          "meaning": "thuế môi trường",
+          "example": "A green tax on fuel could cut emissions.",
+          "example_vi": "Thuế môi trường với nhiên liệu có thể giảm khí thải.",
+          "img": "🧾",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ khoản thuế đánh vào hoạt động gây ô nhiễm hoặc phát thải cao (impose/introduce/levy a green tax on sth).",
+          "ieltsUse": "Writing Task 2 dạng đề giải pháp chính phủ (thuế nhiên liệu, thuế nhựa, thuế bay) — giúp lập luận kinh tế-môi trường rất thuyết phục.",
+          "examples": [
+            {
+              "en": "A green tax on fuel could cut emissions.",
+              "vi": "Thuế môi trường với nhiên liệu có thể giảm khí thải."
+            },
+            {
+              "en": "Revenue collected from a green tax on aviation could be reinvested directly into high-speed electric rail networks.",
+              "vi": "Nguồn thu từ thuế môi trường đối với ngành hàng không có thể được tái đầu tư trực tiếp vào mạng lưới đường sắt điện cao tốc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "impose a green tax on",
+              "vi": "áp thuế môi trường lên"
+            },
+            {
+              "phrase": "green taxation",
+              "vi": "chính sách thuế xanh"
+            }
+          ],
+          "synonyms": [
+            "environmental tax",
+            "eco-tax",
+            "carbon levy"
+          ],
+          "family": [
+            "taxation (n)",
+            "taxpayer (n)"
+          ]
+        },
+        {
+          "word": "greenwashing",
+          "ipa": "/ˈɡriːnwɒʃɪŋ/",
+          "pos": "n",
+          "meaning": "tẩy xanh (quảng cáo xanh giả)",
+          "example": "Consumers should beware of greenwashing.",
+          "example_vi": "Người tiêu dùng nên cảnh giác với chiêu tẩy xanh.",
+          "img": "🎭",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ chiêu trò tiếp thị phóng đại hoặc giả tạo hình ảnh thân thiện môi trường của doanh nghiệp; hay đi với: engage in / accuse sb of / crack down on greenwashing.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về trách nhiệm doanh nghiệp và quyền người tiêu dùng — từ C1 cực hiện đại, gây ấn tượng mạnh với giám khảo.",
+          "examples": [
+            {
+              "en": "Consumers should beware of greenwashing.",
+              "vi": "Người tiêu dùng nên cảnh giác với chiêu tẩy xanh."
+            },
+            {
+              "en": "Regulators have begun fining fashion brands that engage in greenwashing by labelling synthetic fabrics as eco-friendly without proof.",
+              "vi": "Các cơ quan quản lý đã bắt đầu phạt những thương hiệu thời trang thực hiện hành vi tẩy xanh bằng cách gắn nhãn thân thiện môi trường cho vải tổng hợp mà không có bằng chứng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "engage in greenwashing",
+              "vi": "thực hiện hành vi tẩy xanh"
+            },
+            {
+              "phrase": "combat greenwashing",
+              "vi": "ngăn chặn quảng cáo xanh giả tạo"
+            }
+          ],
+          "synonyms": [
+            "misleading eco-marketing",
+            "false sustainability claims"
+          ],
+          "family": [
+            "greenwash (v)"
+          ]
+        },
+        {
+          "word": "adverse",
+          "ipa": "/ˈædvɜːs/",
+          "pos": "adj",
+          "meaning": "bất lợi, có hại",
+          "example": "Mining has adverse effects on local communities.",
+          "example_vi": "Khai mỏ có tác động bất lợi tới cộng đồng địa phương.",
+          "img": "👎",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thường đứng trước danh từ chỉ tác động/điều kiện: adverse effects/impacts/consequences/weather conditions; đi với giới từ 'on' (have an adverse effect on sth).",
+          "ieltsUse": "Writing Task 2 — thay thế học thuật chuẩn mực cho 'bad/negative' trong cụm 'have an adverse impact on'.",
+          "pitfall": "Đừng nhầm với 'averse' (miễn cưỡng, không thích — be averse to risk); 'adverse' mới mang nghĩa bất lợi, có hại.",
+          "examples": [
+            {
+              "en": "Mining has adverse effects on local communities.",
+              "vi": "Khai mỏ có tác động bất lợi tới cộng đồng địa phương."
+            },
+            {
+              "en": "Excessive use of chemical fertilisers has an adverse impact on soil microorganisms and nearby river ecosystems.",
+              "vi": "Việc lạm dụng phân bón hóa học gây tác động bất lợi lên vi sinh vật đất và các hệ sinh thái sông gần đó."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "adverse effects on",
+              "vi": "những tác động bất lợi đối với"
+            },
+            {
+              "phrase": "adverse weather conditions",
+              "vi": "điều kiện thời tiết bất lợi"
+            }
+          ],
+          "synonyms": [
+            "detrimental",
+            "harmful",
+            "unfavourable"
+          ],
+          "antonyms": [
+            "beneficial",
+            "favourable"
+          ],
+          "family": [
+            "adversely (adv)",
+            "adversity (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "have devastating consequences",
+          "meaning": "gây hậu quả tàn khốc",
+          "example": "Rising sea levels will have devastating consequences.",
+          "example_vi": "Mực nước biển dâng sẽ gây hậu quả tàn khốc.",
+          "img": "🌋",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Đi với giới từ 'for' (have devastating consequences for + N). Có thể thay 'devastating' bằng 'catastrophic/far-reaching/dire'.",
+          "ieltsUse": "Writing Task 2 khi phân tích hệ quả nghiêm trọng của ô nhiễm, biến đổi khí hậu hoặc khai thác quá mức (Band 7.5–8.5).",
+          "pitfall": "Chú ý giới từ theo sau 'consequences': dùng 'for' (consequences FOR local farmers), không dùng 'to' hay 'on'.",
+          "examples": [
+            {
+              "en": "Rising sea levels will have devastating consequences.",
+              "vi": "Mực nước biển dâng sẽ gây hậu quả tàn khốc."
+            },
+            {
+              "en": "Failure to protect tropical rainforests will have devastating consequences for global rainfall patterns and food security.",
+              "vi": "Việc không bảo vệ được rừng mưa nhiệt đới sẽ gây ra những hậu quả tàn khốc cho quy luật lượng mưa toàn cầu và an ninh lương thực."
+            }
+          ],
+          "synonyms": [
+            "result in catastrophic outcomes",
+            "bring about severe repercussions"
+          ]
+        },
+        {
+          "phrase": "strike a balance between growth and protection",
+          "meaning": "cân bằng giữa tăng trưởng và bảo vệ",
+          "example": "Developing nations must strike a balance between growth and protection.",
+          "example_vi": "Các nước đang phát triển phải cân bằng giữa tăng trưởng và bảo vệ.",
+          "img": "⚖️",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Mẫu cấu trúc linh hoạt: strike a (delicate/right) balance between A and B. Dùng động từ 'strike' (hoặc 'find/achieve').",
+          "ieltsUse": "Câu kết luận/lập luận cực mạnh trong Writing Task 2 dạng thảo luận Kinh tế vs Môi trường (Band 8.0+).",
+          "examples": [
+            {
+              "en": "Developing nations must strike a balance between growth and protection.",
+              "vi": "Các nước đang phát triển phải cân bằng giữa tăng trưởng và bảo vệ."
+            },
+            {
+              "en": "Policymakers must strike a delicate balance between rapid industrial growth and long-term environmental protection.",
+              "vi": "Các nhà hoạch định chính sách phải đạt được sự cân bằng tinh tế giữa tăng trưởng công nghiệp nhanh và bảo vệ môi trường dài hạn."
+            }
+          ],
+          "synonyms": [
+            "reconcile economic development with conservation",
+            "find a middle ground"
+          ]
+        },
+        {
+          "phrase": "curb greenhouse gas emissions",
+          "meaning": "kiềm chế khí nhà kính",
+          "example": "Every nation must curb greenhouse gas emissions.",
+          "example_vi": "Mọi quốc gia phải kiềm chế khí nhà kính.",
+          "img": "🧱",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "'Curb' là động từ học thuật nghĩa là kiềm chế/hạn chế thứ gì có hại đang tăng nhanh; đi chuẩn với emissions, pollution, inflation.",
+          "ieltsUse": "Writing Task 2 chủ đề khí hậu — học thuật và cô đọng hơn hẳn 'stop too much bad gas'.",
+          "examples": [
+            {
+              "en": "Every nation must curb greenhouse gas emissions.",
+              "vi": "Mọi quốc gia phải kiềm chế khí nhà kính."
+            },
+            {
+              "en": "Binding international agreements are essential to curb greenhouse gas emissions from heavy industry and maritime shipping.",
+              "vi": "Các thỏa thuận quốc tế có tính ràng buộc là điều thiết yếu để kiềm chế khí thải nhà kính từ công nghiệp nặng và vận tải biển."
+            }
+          ],
+          "synonyms": [
+            "rein in carbon output",
+            "limit greenhouse gases"
+          ]
+        },
+        {
+          "phrase": "phase out coal",
+          "meaning": "loại bỏ dần than đá",
+          "example": "The plan is to phase out coal by 2050.",
+          "example_vi": "Kế hoạch là loại bỏ dần than đá vào 2050.",
+          "img": "🏚️",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Phrasal verb 'phase out + N' nghĩa là loại bỏ từng bước theo lộ trình (không cắt đột ngột). Đối nghĩa là 'phase in' (áp dụng dần).",
+          "ieltsUse": "Writing Task 2 về lộ trình chuyển đổi năng lượng (phase out coal / petrol cars / fossil-fuel subsidies) — cực tự nhiên ở Band 8.0.",
+          "examples": [
+            {
+              "en": "The plan is to phase out coal by 2050.",
+              "vi": "Kế hoạch là loại bỏ dần than đá vào 2050."
+            },
+            {
+              "en": "To phase out coal without destabilising the electricity grid, governments must simultaneously invest in large-scale battery storage.",
+              "vi": "Để loại bỏ dần than đá mà không làm mất ổn định lưới điện, chính phủ phải đồng thời đầu tư vào hệ thống pin lưu trữ quy mô lớn."
+            }
+          ],
+          "synonyms": [
+            "gradually eliminate coal",
+            "wind down coal power"
+          ],
+          "antonyms": [
+            "phase in renewables"
+          ]
+        },
+        {
+          "phrase": "an ecological footprint",
+          "meaning": "dấu chân sinh thái",
+          "example": "Rich countries have a large ecological footprint.",
+          "example_vi": "Các nước giàu có dấu chân sinh thái lớn.",
+          "img": "🦶",
+          "posVi": "Cụm danh từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Rộng hơn 'carbon footprint': đo tổng diện tích đất, nước và tài nguyên cần để duy trì lối sống của cá nhân/quốc gia (shrink/minimise an ecological footprint).",
+          "ieltsUse": "Writing Task 2 về tiêu dùng bền vững và chênh lệch tài nguyên giữa nước phát triển và đang phát triển (Band 8.0+).",
+          "examples": [
+            {
+              "en": "Rich countries have a large ecological footprint.",
+              "vi": "Các nước giàu có dấu chân sinh thái lớn."
+            },
+            {
+              "en": "Adopting a circular economy model allows manufacturers to shrink their ecological footprint by reusing raw materials.",
+              "vi": "Áp dụng mô hình kinh tế tuần hoàn cho phép các nhà sản xuất thu nhỏ dấu chân sinh thái của mình thông qua tái sử dụng nguyên liệu thô."
+            }
+          ],
+          "synonyms": [
+            "environmental footprint",
+            "ecological impact"
+          ]
+        }
+      ]
+    }
+  ]
+}

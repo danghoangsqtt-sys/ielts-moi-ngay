@@ -1,0 +1,2114 @@
+{
+  "topic": "psychology",
+  "vi": "Tâm lý và cảm xúc",
+  "en": "Psychology & Emotions",
+  "emoji": "🧠",
+  "lessons": [
+    {
+      "lesson": "Psychology & Emotions · A2",
+      "topic": "psychology",
+      "level": "A2",
+      "vocab": [
+        {
+          "word": "feeling",
+          "ipa": "/ˈfiːlɪŋ/",
+          "pos": "n",
+          "meaning": "cảm giác, cảm xúc",
+          "example": "It is healthy to talk openly about your feelings.",
+          "example_vi": "Nói chuyện cởi mở về cảm xúc của mình là điều rất lành mạnh.",
+          "img": "💭",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Thường dùng ở dạng số nhiều 'feelings' khi nói đến cảm xúc cá nhân ('hurt someone's feelings', 'express your feelings'); số ít đi với 'a feeling of + N' (a feeling of relief).",
+          "ieltsUse": "Speaking Part 1/2 (Friends, Family, Stress) — diễn đạt tự nhiên về cảm xúc khi kể kỷ niệm hoặc nói về mối quan hệ.",
+          "pitfall": "Đừng viết 'express my feeling' ở số ít khi nói chung về tâm sự — tiếng Anh tự nhiên dùng số nhiều 'express my feelings'.",
+          "examples": [
+            {
+              "en": "It is healthy to talk openly about your feelings.",
+              "vi": "Nói chuyện cởi mở về cảm xúc của mình là điều rất lành mạnh."
+            },
+            {
+              "en": "Teaching children how to name and manage their feelings early can prevent many social conflicts later in school.",
+              "vi": "Dạy trẻ cách gọi tên và quản lý cảm xúc từ sớm có thể ngăn ngừa nhiều xung đột xã hội sau này ở trường."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "express your feelings",
+              "vi": "bày tỏ cảm xúc"
+            },
+            {
+              "phrase": "hurt someone's feelings",
+              "vi": "làm tổn thương cảm xúc ai đó"
+            }
+          ],
+          "synonyms": [
+            "emotion",
+            "sentiment",
+            "sensation"
+          ],
+          "family": [
+            "feel (v)",
+            "feelings (n)"
+          ]
+        },
+        {
+          "word": "worried",
+          "ipa": "/ˈwʌrid/",
+          "pos": "adj",
+          "meaning": "lo lắng",
+          "example": "She was worried about her university interview.",
+          "example_vi": "Cô ấy đã lo lắng về buổi phỏng vấn đại học.",
+          "img": "😟",
+          "posVi": "Tính từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Cấu trúc chuẩn: 'be/feel/get worried about + N/V-ing' hoặc 'worried that + mệnh đề'. Không dùng 'worried for' trừ khi chỉ sự an toàn của ai đó.",
+          "ieltsUse": "Speaking Part 1/2 (Exams, Future plans) & Listening Part 1/3 khi nhận diện thái độ lo âu của người nói.",
+          "pitfall": "Tránh nhầm 'worried' (cảm giác lo lắng của người) với 'worrying' (điều gây lo lắng): 'a worrying trend' chứ không phải 'a worried trend'.",
+          "examples": [
+            {
+              "en": "She was worried about her university interview.",
+              "vi": "Cô ấy đã lo lắng về buổi phỏng vấn đại học."
+            },
+            {
+              "en": "Many parents are increasingly worried about how constant social media comparison affects teenagers' happiness.",
+              "vi": "Nhiều phụ huynh ngày càng lo lắng về cách sự so sánh liên tục trên mạng xã hội ảnh hưởng đến hạnh phúc của thanh thiếu niên."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "be worried about",
+              "vi": "lo lắng về điều gì"
+            },
+            {
+              "phrase": "deeply worried",
+              "vi": "vô cùng lo lắng"
+            }
+          ],
+          "synonyms": [
+            "anxious",
+            "concerned",
+            "uneasy"
+          ],
+          "antonyms": [
+            "relaxed",
+            "unconcerned"
+          ],
+          "family": [
+            "worry (v, n)",
+            "worrying (adj)"
+          ]
+        },
+        {
+          "word": "calm",
+          "ipa": "/kɑːm/",
+          "pos": "adj, v",
+          "meaning": "bình tĩnh, làm dịu",
+          "example": "Try to stay calm during an emergency.",
+          "example_vi": "Hãy cố giữ bình tĩnh trong tình huống khẩn cấp.",
+          "img": "😌",
+          "posVi": "Tính từ · Ngoại/Nội động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Đi với động từ nối 'stay/keep/remain calm'. Khi là động từ: 'calm someone down' (làm ai bình tĩnh lại). Lưu ý âm 'l' câm trong phát âm /kɑːm/.",
+          "ieltsUse": "Speaking Part 2 (Describe a difficult situation) — mô tả cách giữ bình tĩnh và xử lý vấn đề hiệu quả.",
+          "pitfall": "Chú ý phát âm: chữ 'l' hoàn toàn câm (/kɑːm/), không đọc là /kɑːlm/.",
+          "examples": [
+            {
+              "en": "Try to stay calm during an emergency.",
+              "vi": "Hãy cố giữ bình tĩnh trong tình huống khẩn cấp."
+            },
+            {
+              "en": "Slow breathing exercises help people remain calm and think clearly before an important public speech.",
+              "vi": "Các bài tập hít thở chậm giúp con người giữ bình tĩnh và suy nghĩ sáng suốt trước một bài phát biểu quan trọng trước công chúng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "stay calm",
+              "vi": "giữ bình tĩnh"
+            },
+            {
+              "phrase": "a calm voice",
+              "vi": "giọng nói điềm tĩnh"
+            }
+          ],
+          "synonyms": [
+            "composed",
+            "serene",
+            "tranquil"
+          ],
+          "antonyms": [
+            "panicked",
+            "agitated"
+          ],
+          "family": [
+            "calmly (adv)",
+            "calmness (n)"
+          ]
+        },
+        {
+          "word": "confident",
+          "ipa": "/ˈkɒnfɪdənt/",
+          "pos": "adj",
+          "meaning": "tự tin",
+          "example": "Regular practice makes learners more confident in speaking.",
+          "example_vi": "Luyện tập đều đặn giúp người học tự tin hơn khi nói.",
+          "img": "💪",
+          "posVi": "Tính từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Đi với giới từ 'about' hoặc 'in' ('confident about the test', 'confident in your abilities') hoặc 'confident that + mệnh đề'.",
+          "ieltsUse": "Speaking Part 1–3 (Learning, Public speaking, Work) & Writing Task 2 về giáo dục kỹ năng mềm cho học sinh.",
+          "pitfall": "Không nhầm 'confident' (tự tin) với 'confidential' (bảo mật, tuyệt mật).",
+          "examples": [
+            {
+              "en": "Regular practice makes learners more confident in speaking.",
+              "vi": "Luyện tập đều đặn giúp người học tự tin hơn khi nói."
+            },
+            {
+              "en": "Supportive feedback from teachers helps shy pupils become more confident when expressing their own opinions in class.",
+              "vi": "Phản hồi mang tính khích lệ từ giáo viên giúp học sinh nhút nhát trở nên tự tin hơn khi bày tỏ quan điểm cá nhân trong lớp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "feel confident about",
+              "vi": "cảm thấy tự tin về"
+            },
+            {
+              "phrase": "a confident speaker",
+              "vi": "người nói chuyện tự tin"
+            }
+          ],
+          "synonyms": [
+            "self-assured",
+            "assured",
+            "poised"
+          ],
+          "antonyms": [
+            "insecure",
+            "shy"
+          ],
+          "family": [
+            "confidence (n)",
+            "confidently (adv)",
+            "self-confident (adj)"
+          ]
+        },
+        {
+          "word": "lonely",
+          "ipa": "/ˈləʊnli/",
+          "pos": "adj",
+          "meaning": "cô đơn",
+          "example": "Living far from home can make students feel lonely.",
+          "example_vi": "Sống xa nhà có thể khiến sinh viên cảm thấy cô đơn.",
+          "img": "🌧️",
+          "posVi": "Tính từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dù tận cùng bằng '-ly', 'lonely' là TÍNH TỪ (không phải trạng từ). Chỉ cảm giác buồn vì thiếu kết nối, khác với 'alone' (chỉ trạng thái ở một mình, trung tính).",
+          "ieltsUse": "Speaking Part 2/3 & Writing Task 2 về đời sống đô thị hiện đại và người cao tuổi sống một mình.",
+          "examples": [
+            {
+              "en": "Living far from home can make students feel lonely.",
+              "vi": "Sống xa nhà có thể khiến sinh viên cảm thấy cô đơn."
+            },
+            {
+              "en": "Even in crowded megacities, elderly residents often feel deeply lonely when community centres are scarce.",
+              "vi": "Ngay cả ở những siêu đô thị đông đúc, cư dân cao tuổi vẫn thường cảm thấy vô cùng cô đơn khi thiếu các trung tâm sinh hoạt cộng đồng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "feel deeply lonely",
+              "vi": "cảm thấy vô cùng cô đơn"
+            },
+            {
+              "phrase": "a lonely life",
+              "vi": "cuộc sống cô độc"
+            }
+          ],
+          "synonyms": [
+            "isolated",
+            "solitary",
+            "lonesome"
+          ],
+          "antonyms": [
+            "connected",
+            "accompanied"
+          ],
+          "family": [
+            "loneliness (n)",
+            "alone (adj, adv)"
+          ]
+        },
+        {
+          "word": "nervous",
+          "ipa": "/ˈnɜːvəs/",
+          "pos": "adj",
+          "meaning": "hồi hộp, bồn chồn",
+          "example": "I always get nervous before a job interview.",
+          "example_vi": "Tôi luôn thấy hồi hộp trước mỗi buổi phỏng vấn xin việc.",
+          "img": "😬",
+          "posVi": "Tính từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Đi với 'about' ('nervous about speaking on stage'). Thường mô tả sự hồi hộp ngắn hạn trước một sự kiện cụ thể, nhẹ hơn 'terrified'.",
+          "ieltsUse": "Speaking Part 1/2 (Exams, First impressions, Performing) — tự nhiên khi mô tả cảm xúc trước thử thách.",
+          "examples": [
+            {
+              "en": "I always get nervous before a job interview.",
+              "vi": "Tôi luôn thấy hồi hộp trước mỗi buổi phỏng vấn xin việc."
+            },
+            {
+              "en": "Preparing clear notes in advance can reduce nervous tension and help candidates answer interview questions smoothly.",
+              "vi": "Chuẩn bị ghi chú rõ ràng từ trước có thể giảm sự căng thẳng hồi hộp và giúp ứng viên trả lời phỏng vấn trôi chảy."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "nervous about",
+              "vi": "hồi hộp về điều gì"
+            },
+            {
+              "phrase": "nervous energy",
+              "vi": "sự bồn chồn, năng lượng căng thẳng"
+            }
+          ],
+          "synonyms": [
+            "anxious",
+            "tense",
+            "jittery"
+          ],
+          "antonyms": [
+            "calm",
+            "composed"
+          ],
+          "family": [
+            "nervously (adv)",
+            "nervousness (n)",
+            "nerve (n)"
+          ]
+        },
+        {
+          "word": "mood",
+          "ipa": "/muːd/",
+          "pos": "n",
+          "meaning": "tâm trạng",
+          "example": "Sunny weather usually puts me in a better mood.",
+          "example_vi": "Thời tiết nắng đẹp thường giúp tôi có tâm trạng tốt hơn.",
+          "img": "🌤️",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Thường đi với giới từ 'in' ('in a good/bad mood') hoặc động từ 'affect/improve/lift someone's mood'. Không dùng 'have a good mood'.",
+          "ieltsUse": "Speaking Part 1 (Weather, Music, Routine) & Writing Task 2 về ảnh hưởng của môi trường sống đến tâm lý.",
+          "examples": [
+            {
+              "en": "Sunny weather usually puts me in a better mood.",
+              "vi": "Thời tiết nắng đẹp thường giúp tôi có tâm trạng tốt hơn."
+            },
+            {
+              "en": "Listening to upbeat music during a morning commute can quickly lift a person's mood for the rest of the day.",
+              "vi": "Nghe nhạc vui tươi trên đường đi làm buổi sáng có thể nhanh chóng nâng cao tâm trạng của một người cho cả ngày."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "lift someone's mood",
+              "vi": "cải thiện tâm trạng ai đó"
+            },
+            {
+              "phrase": "mood swings",
+              "vi": "thay đổi tâm trạng thất thường"
+            }
+          ],
+          "synonyms": [
+            "frame of mind",
+            "temper",
+            "spirits"
+          ],
+          "family": [
+            "moody (adj)"
+          ]
+        },
+        {
+          "word": "memory",
+          "ipa": "/ˈmeməri/",
+          "pos": "n",
+          "meaning": "trí nhớ, ký ức",
+          "example": "That summer trip is my happiest childhood memory.",
+          "example_vi": "Chuyến đi mùa hè đó là ký ức tuổi thơ hạnh phúc nhất của tôi.",
+          "img": "📸",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Khi chỉ khả năng ghi nhớ nói chung thì có thể dùng số ít ('have a good/poor memory'); khi chỉ kỷ niệm cụ thể thì đếm được ('fond/vivid memories').",
+          "ieltsUse": "Speaking Part 1/2 (Childhood, Remembering things) & Reading học thuật về giấc ngủ và não bộ.",
+          "examples": [
+            {
+              "en": "That summer trip is my happiest childhood memory.",
+              "vi": "Chuyến đi mùa hè đó là ký ức tuổi thơ hạnh phúc nhất của tôi."
+            },
+            {
+              "en": "Adequate overnight sleep plays a crucial role in turning short-term classroom lessons into lasting long-term memory.",
+              "vi": "Giấc ngủ ban đêm đầy đủ đóng vai trò thiết yếu trong việc chuyển các bài học ngắn hạn trên lớp thành trí nhớ dài hạn bền vững."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "vivid memory",
+              "vi": "ký ức sống động"
+            },
+            {
+              "phrase": "short-term memory",
+              "vi": "trí nhớ ngắn hạn"
+            }
+          ],
+          "synonyms": [
+            "recollection",
+            "remembrance",
+            "recall"
+          ],
+          "family": [
+            "memorise (v)",
+            "memorable (adj)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "in a good mood",
+          "ipa": "/ɪn ə ɡʊd muːd/",
+          "meaning": "có tâm trạng tốt",
+          "example": "Everyone in the office is in a good mood on Friday afternoons.",
+          "example_vi": "Mọi người trong văn phòng đều có tâm trạng tốt vào chiều thứ Sáu.",
+          "img": "😊",
+          "posVi": "Cụm giới từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Luôn dùng với động từ 'be' hoặc 'put someone in a good mood'; trái nghĩa là 'in a bad/foul mood'.",
+          "ieltsUse": "Speaking Part 1 (Hobbies, Music, Weekends) — diễn đạt tự nhiên, ghi điểm mượt mà hơn 'feel very happy'.",
+          "pitfall": "Lỗi phổ biến: viết 'I have a good mood today' — đúng phải là 'I am in a good mood today'.",
+          "examples": [
+            {
+              "en": "Everyone in the office is in a good mood on Friday afternoons.",
+              "vi": "Mọi người trong văn phòng đều có tâm trạng tốt vào chiều thứ Sáu."
+            },
+            {
+              "en": "A brisk walk in the park before work often puts me in a good mood and sharpens my focus.",
+              "vi": "Đi bộ nhanh trong công viên trước giờ làm thường giúp tôi có tâm trạng tốt và tập trung sắc bén hơn."
+            }
+          ],
+          "synonyms": [
+            "in high spirits",
+            "cheerful"
+          ],
+          "antonyms": [
+            "in a bad mood"
+          ]
+        },
+        {
+          "phrase": "feel lonely",
+          "ipa": "/fiːl ˈləʊnli/",
+          "meaning": "cảm thấy cô đơn",
+          "example": "Newcomers sometimes feel lonely in a big city.",
+          "example_vi": "Người mới đến đôi khi cảm thấy cô đơn ở thành phố lớn.",
+          "img": "🏙️",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Động từ 'feel' nối trực tiếp với tính từ 'lonely' (không thêm 'like' trừ khi theo sau là danh từ).",
+          "ieltsUse": "Speaking Part 2/3 (Living alone, Moving abroad) & Writing Task 2 về tác động xã hội của đô thị hóa.",
+          "examples": [
+            {
+              "en": "Newcomers sometimes feel lonely in a big city.",
+              "vi": "Người mới đến đôi khi cảm thấy cô đơn ở thành phố lớn."
+            },
+            {
+              "en": "Joining a local sports club or volunteer group helps international students settle in and feel less lonely.",
+              "vi": "Tham gia câu lạc bộ thể thao địa phương hoặc nhóm tình nguyện giúp du học sinh hòa nhập và cảm thấy bớt cô đơn hơn."
+            }
+          ],
+          "synonyms": [
+            "feel isolated",
+            "experience loneliness"
+          ]
+        },
+        {
+          "phrase": "calm down",
+          "ipa": "/kɑːm daʊn/",
+          "meaning": "bình tĩnh lại",
+          "example": "Take a deep breath and calm down before you reply.",
+          "example_vi": "Hãy hít thở sâu và bình tĩnh lại trước khi trả lời.",
+          "img": "🌬️",
+          "posVi": "Cụm động từ (phrasal verb)",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Có thể dùng như nội động từ ('She finally calmed down') hoặc ngoại động từ tách được ('calm him down', không nói 'calm down him').",
+          "ieltsUse": "Speaking Part 2 (A time you had a disagreement) — cụm động từ cực kỳ tự nhiên trong giao tiếp thực tế.",
+          "pitfall": "Khi tân ngữ là đại từ (me, him, her, them), bắt buộc đặt giữa cụm: 'calm them down', KHÔNG viết 'calm down them'.",
+          "examples": [
+            {
+              "en": "Take a deep breath and calm down before you reply.",
+              "vi": "Hãy hít thở sâu và bình tĩnh lại trước khi trả lời."
+            },
+            {
+              "en": "Stepping outside for five minutes helped both colleagues calm down and resolve the disagreement politely.",
+              "vi": "Ra ngoài năm phút đã giúp cả hai đồng nghiệp bình tĩnh lại và giải quyết bất đồng một cách lịch sự."
+            }
+          ],
+          "synonyms": [
+            "cool down",
+            "compose oneself"
+          ]
+        },
+        {
+          "phrase": "lose your temper",
+          "ipa": "/luːz jɔː ˈtempə/",
+          "meaning": "mất bình tĩnh, nổi giận",
+          "example": "He rarely loses his temper, even in heavy traffic.",
+          "example_vi": "Anh ấy hiếm khi nổi nóng, ngay cả khi kẹt xe nặng.",
+          "img": "😡",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Luôn đi với tính từ sở hữu (lose my/his/her/their temper) và giới từ 'with + người' (lose your temper with a customer).",
+          "ieltsUse": "Speaking Part 2/3 (Patience, Anger management) — diễn đạt sinh động, tự nhiên hơn 'get very angry'.",
+          "examples": [
+            {
+              "en": "He rarely loses his temper, even in heavy traffic.",
+              "vi": "Anh ấy hiếm khi nổi nóng, ngay cả khi kẹt xe nặng."
+            },
+            {
+              "en": "Exhausted parents are far more likely to lose their temper over minor mistakes when they do not get enough rest.",
+              "vi": "Các bậc phụ huynh kiệt sức rất dễ mất bình tĩnh trước những lỗi nhỏ khi họ không được nghỉ ngơi đầy đủ."
+            }
+          ],
+          "synonyms": [
+            "blow up",
+            "fly off the handle"
+          ],
+          "antonyms": [
+            "keep your temper"
+          ]
+        },
+        {
+          "phrase": "share your feelings",
+          "ipa": "/ʃeə jɔː ˈfiːlɪŋz/",
+          "meaning": "chia sẻ cảm xúc",
+          "example": "Close friends make it easier to share your feelings.",
+          "example_vi": "Bạn thân giúp việc chia sẻ cảm xúc trở nên dễ dàng hơn.",
+          "img": "🤝",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Thường đi với giới từ 'with + người' ('share your feelings with a trusted friend/counsellor').",
+          "ieltsUse": "Speaking Part 1/3 (Friendship, Mental health) — dùng tốt khi bàn về giá trị của sự lắng nghe trong gia đình và bạn bè.",
+          "examples": [
+            {
+              "en": "Close friends make it easier to share your feelings.",
+              "vi": "Bạn thân giúp việc chia sẻ cảm xúc trở nên dễ dàng hơn."
+            },
+            {
+              "en": "Many young men still hesitate to share their feelings openly because of outdated ideas about emotional strength.",
+              "vi": "Nhiều nam giới trẻ vẫn ngại chia sẻ cảm xúc một cách cởi mở vì những quan niệm lỗi thời về sự mạnh mẽ tinh thần."
+            }
+          ],
+          "synonyms": [
+            "open up",
+            "confide in someone"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Psychology & Emotions · B1",
+      "topic": "psychology",
+      "level": "B1",
+      "vocab": [
+        {
+          "word": "anxiety",
+          "ipa": "/æŋˈzaɪəti/",
+          "pos": "n",
+          "meaning": "sự lo âu",
+          "example": "Exam anxiety can affect a student's sleep.",
+          "example_vi": "Sự lo âu thi cử có thể ảnh hưởng đến giấc ngủ của học sinh.",
+          "img": "😰",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Thường dùng không đếm được khi chỉ trạng thái tâm lý ('suffer from anxiety', 'reduce anxiety', 'anxiety disorder'). Đi với 'about/over'.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về sức khỏe tinh thần giới trẻ, áp lực học đường và mạng xã hội.",
+          "pitfall": "Chú ý chính tả và trọng âm: a-n-x-i-e-t-y, nhấn âm thứ hai /æŋˈzaɪəti/ (tính từ là 'anxious' /ˈæŋkʃəs/).",
+          "examples": [
+            {
+              "en": "Exam anxiety can affect a student's sleep.",
+              "vi": "Sự lo âu thi cử có thể ảnh hưởng đến giấc ngủ của học sinh."
+            },
+            {
+              "en": "Long-term financial uncertainty is one of the primary triggers of chronic anxiety among young working adults.",
+              "vi": "Sự bất ổn tài chính kéo dài là một trong những tác nhân chính gây ra chứng lo âu mãn tính ở người trưởng thành trẻ tuổi đi làm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "suffer from anxiety",
+              "vi": "mắc chứng lo âu"
+            },
+            {
+              "phrase": "social anxiety",
+              "vi": "chứng lo âu xã hội"
+            }
+          ],
+          "synonyms": [
+            "unease",
+            "apprehension",
+            "worry"
+          ],
+          "antonyms": [
+            "serenity",
+            "composure"
+          ],
+          "family": [
+            "anxious (adj)",
+            "anxiously (adv)"
+          ]
+        },
+        {
+          "word": "stressful",
+          "ipa": "/ˈstresfl/",
+          "pos": "adj",
+          "meaning": "gây căng thẳng",
+          "example": "Working in a busy emergency room is extremely stressful.",
+          "example_vi": "Làm việc trong phòng cấp cứu đông đúc vô cùng căng thẳng.",
+          "img": "⚡",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Dùng để mô tả SỰ VIỆC, công việc hoặc môi trường gây áp lực ('a stressful job/situation/exam'), KHÔNG dùng để tả cảm giác của con người.",
+          "ieltsUse": "Speaking Part 1–3 (Work, City life) & Writing Task 2 về cân bằng công việc và cuộc sống.",
+          "pitfall": "Lỗi cực phổ biến: nói 'I am stressful' — SAI! Người thì dùng 'I am stressed', còn công việc/tình huống mới là 'stressful'.",
+          "examples": [
+            {
+              "en": "Working in a busy emergency room is extremely stressful.",
+              "vi": "Làm việc trong phòng cấp cứu đông đúc vô cùng căng thẳng."
+            },
+            {
+              "en": "Commuting for two hours every day in congested traffic turns an ordinary workday into a deeply stressful routine.",
+              "vi": "Đi làm mất hai tiếng mỗi ngày trong giao thông ùn tắc biến một ngày làm việc bình thường thành thói quen vô cùng căng thẳng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a stressful environment",
+              "vi": "môi trường căng thẳng"
+            },
+            {
+              "phrase": "stressful situations",
+              "vi": "những tình huống căng thẳng"
+            }
+          ],
+          "synonyms": [
+            "pressurised",
+            "demanding",
+            "nerve-racking"
+          ],
+          "antonyms": [
+            "relaxing",
+            "peaceful"
+          ],
+          "family": [
+            "stress (n, v)",
+            "stressed (adj)"
+          ]
+        },
+        {
+          "word": "personality",
+          "ipa": "/ˌpɜːsəˈnæləti/",
+          "pos": "n",
+          "meaning": "tính cách, nhân cách",
+          "example": "Twins can look identical yet have very different personalities.",
+          "example_vi": "Cặp song sinh có thể trông giống hệt nhau nhưng lại có tính cách rất khác.",
+          "img": "🎭",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Chỉ tổng thể nét tính cách tạo nên bản sắc mỗi người ('an outgoing/warm personality', 'personality traits', 'shape a child's personality').",
+          "ieltsUse": "Speaking Part 2 (Describe a person) & Writing Task 2 về tranh luận 'nature vs nurture' (di truyền hay môi trường định hình tính cách).",
+          "examples": [
+            {
+              "en": "Twins can look identical yet have very different personalities.",
+              "vi": "Cặp song sinh có thể trông giống hệt nhau nhưng lại có tính cách rất khác."
+            },
+            {
+              "en": "Psychologists generally agree that both genetics and early family environment play key roles in shaping human personality.",
+              "vi": "Các nhà tâm lý học nhìn chung đồng ý rằng cả yếu tố di truyền lẫn môi trường gia đình thuở nhỏ đều đóng vai trò then chốt trong việc định hình nhân cách."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "personality traits",
+              "vi": "đặc điểm tính cách"
+            },
+            {
+              "phrase": "an outgoing personality",
+              "vi": "tính cách cởi mở, hướng ngoại"
+            }
+          ],
+          "synonyms": [
+            "character",
+            "temperament",
+            "disposition"
+          ],
+          "family": [
+            "personal (adj)",
+            "personally (adv)"
+          ]
+        },
+        {
+          "word": "attitude",
+          "ipa": "/ˈætɪtjuːd/",
+          "pos": "n",
+          "meaning": "thái độ",
+          "example": "A calm attitude helps teams solve problems faster.",
+          "example_vi": "Thái độ điềm tĩnh giúp cả nhóm giải quyết vấn đề nhanh hơn.",
+          "img": "🧭",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Đi với giới từ 'to' hoặc 'towards' ('public attitude towards mental health', 'adopt/change an attitude').",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 khi nói về sự thay đổi nhận thức xã hội qua các thế hệ.",
+          "pitfall": "Dùng đúng giới từ 'attitude TO / TOWARDS something', tránh dùng 'attitude about' trong văn viết học thuật.",
+          "examples": [
+            {
+              "en": "A calm attitude helps teams solve problems faster.",
+              "vi": "Thái độ điềm tĩnh giúp cả nhóm giải quyết vấn đề nhanh hơn."
+            },
+            {
+              "en": "Over the past decade, public attitudes towards seeking professional therapy have become noticeably more open and supportive.",
+              "vi": "Trong thập kỷ qua, thái độ của công chúng đối với việc tìm đến trị liệu chuyên nghiệp đã trở nên cởi mở và ủng hộ hơn rõ rệt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "attitude towards",
+              "vi": "thái độ đối với"
+            },
+            {
+              "phrase": "change public attitudes",
+              "vi": "thay đổi thái độ cộng đồng"
+            }
+          ],
+          "synonyms": [
+            "outlook",
+            "mindset",
+            "stance"
+          ],
+          "family": [
+            "attitudinal (adj)"
+          ]
+        },
+        {
+          "word": "motivation",
+          "ipa": "/ˌməʊtɪˈveɪʃn/",
+          "pos": "n",
+          "meaning": "động lực",
+          "example": "Clear goals keep students' motivation high.",
+          "example_vi": "Mục tiêu rõ ràng giúp duy trì động lực học tập của học sinh ở mức cao.",
+          "img": "🚀",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Thường không đếm được khi chỉ tinh thần quyết tâm ('lack motivation', 'boost/maintain motivation'). Đi với 'to do something' hoặc 'for + N'.",
+          "ieltsUse": "Writing Task 2 (Education, Work) về cách khuyến khích nhân viên làm việc hiệu quả hoặc giúp học sinh tự học.",
+          "examples": [
+            {
+              "en": "Clear goals keep students' motivation high.",
+              "vi": "Mục tiêu rõ ràng giúp duy trì động lực học tập của học sinh ở mức cao."
+            },
+            {
+              "en": "Without regular recognition from managers, even highly skilled employees can gradually lose motivation at work.",
+              "vi": "Nếu không có sự ghi nhận thường xuyên từ cấp quản lý, ngay cả những nhân viên lành nghề cũng có thể dần mất động lực làm việc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "lose motivation",
+              "vi": "mất động lực"
+            },
+            {
+              "phrase": "boost motivation",
+              "vi": "thúc đẩy động lực"
+            }
+          ],
+          "synonyms": [
+            "drive",
+            "incentive",
+            "ambition"
+          ],
+          "antonyms": [
+            "apathy",
+            "demotivation"
+          ],
+          "family": [
+            "motivate (v)",
+            "motivated (adj)",
+            "motivating (adj)"
+          ]
+        },
+        {
+          "word": "behaviour",
+          "ipa": "/bɪˈheɪvjə/",
+          "pos": "n",
+          "meaning": "hành vi, cách cư xử",
+          "example": "Parents strongly influence a child's behaviour.",
+          "example_vi": "Cha mẹ có ảnh hưởng mạnh mẽ đến hành vi của trẻ.",
+          "img": "🧩",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Trong tiếng Anh thông dụng là danh từ KHÔNG đếm được (không dùng 'a behaviour' hay 'behaviours', trừ một số ngữ cảnh tâm lý học chuyên sâu). Anh-Anh viết 'behaviour'.",
+          "ieltsUse": "Writing Task 2 về giáo dục trẻ em, hành vi tiêu dùng và ứng xử trên mạng xã hội.",
+          "pitfall": "Tránh viết 'many bad behaviours' trong văn viết phổ thông — dùng 'antisocial behaviour' hoặc 'patterns of behaviour'.",
+          "examples": [
+            {
+              "en": "Parents strongly influence a child's behaviour.",
+              "vi": "Cha mẹ có ảnh hưởng mạnh mẽ đến hành vi của trẻ."
+            },
+            {
+              "en": "Psychologists study how online anonymity encourages aggressive behaviour that people would rarely display face to face.",
+              "vi": "Các nhà tâm lý học nghiên cứu cách tính ẩn danh trên mạng khuyến khích hành vi hung hăng mà con người hiếm khi thể hiện trực tiếp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "antisocial behaviour",
+              "vi": "hành vi phản xã hội"
+            },
+            {
+              "phrase": "patterns of behaviour",
+              "vi": "các khuôn mẫu hành vi"
+            }
+          ],
+          "synonyms": [
+            "conduct",
+            "demeanour",
+            "actions"
+          ],
+          "family": [
+            "behave (v)",
+            "behavioural (adj)",
+            "misbehave (v)"
+          ]
+        },
+        {
+          "word": "frustrated",
+          "ipa": "/frʌˈstreɪtɪd/",
+          "pos": "adj",
+          "meaning": "nản lòng, bực bội",
+          "example": "Learners often feel frustrated when they cannot express an idea.",
+          "example_vi": "Người học thường thấy bực bội khi không thể diễn đạt được ý nghĩ của mình.",
+          "img": "😤",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Mô tả cảm giác bực tức hoặc bất lực của người khi gặp trở ngại ('frustrated with/by/at + N'). Còn thứ gây ra cảm giác đó là 'frustrating'.",
+          "ieltsUse": "Speaking Part 2 (Describe a challenge or delay) — từ chính xác hơn nhiều so với chỉ lặp lại 'angry' hay 'sad'.",
+          "examples": [
+            {
+              "en": "Learners often feel frustrated when they cannot express an idea.",
+              "vi": "Người học thường thấy bực bội khi không thể diễn đạt được ý nghĩ của mình."
+            },
+            {
+              "en": "Commuters understandably grow frustrated when public transport services suffer repeated delays without clear explanations.",
+              "vi": "Người đi lại dễ hiểu là cảm thấy bực bội khi dịch vụ giao thông công cộng liên tục chậm trễ mà không có lời giải thích rõ ràng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "grow frustrated with",
+              "vi": "ngày càng bực bội với"
+            },
+            {
+              "phrase": "deeply frustrated",
+              "vi": "vô cùng nản lòng"
+            }
+          ],
+          "synonyms": [
+            "exasperated",
+            "discouraged",
+            "disheartened"
+          ],
+          "antonyms": [
+            "satisfied",
+            "fulfilled"
+          ],
+          "family": [
+            "frustrate (v)",
+            "frustrating (adj)",
+            "frustration (n)"
+          ]
+        },
+        {
+          "word": "optimistic",
+          "ipa": "/ˌɒptɪˈmɪstɪk/",
+          "pos": "adj",
+          "meaning": "lạc quan",
+          "example": "She remains optimistic about finding a rewarding career.",
+          "example_vi": "Cô ấy vẫn lạc quan về việc tìm được một sự nghiệp đáng giá.",
+          "img": "🌅",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Đi với giới từ 'about' ('optimistic about the future') hoặc 'that + mệnh đề'. Trái nghĩa trực tiếp là 'pessimistic' (bi quan).",
+          "ieltsUse": "Speaking Part 3 (Future predictions) & Writing Task 2 khi đánh giá triển vọng xã hội hoặc công nghệ.",
+          "examples": [
+            {
+              "en": "She remains optimistic about finding a rewarding career.",
+              "vi": "Cô ấy vẫn lạc quan về việc tìm được một sự nghiệp đáng giá."
+            },
+            {
+              "en": "Research suggests that people with an optimistic outlook recover faster from setbacks and report stronger life satisfaction.",
+              "vi": "Nghiên cứu cho thấy những người có góc nhìn lạc quan phục hồi nhanh hơn sau vấp ngã và có mức độ hài lòng cuộc sống cao hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "an optimistic outlook",
+              "vi": "cái nhìn lạc quan"
+            },
+            {
+              "phrase": "cautiously optimistic",
+              "vi": "lạc quan một cách thận trọng"
+            }
+          ],
+          "synonyms": [
+            "hopeful",
+            "positive",
+            "upbeat"
+          ],
+          "antonyms": [
+            "pessimistic",
+            "cynical"
+          ],
+          "family": [
+            "optimism (n)",
+            "optimist (n)",
+            "optimistically (adv)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "cope with stress",
+          "ipa": "/kəʊp wɪð stres/",
+          "meaning": "đối phó với căng thẳng",
+          "example": "Regular exercise helps many people cope with stress.",
+          "example_vi": "Tập thể dục đều đặn giúp nhiều người đối phó với căng thẳng.",
+          "img": "🧘",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Động từ 'cope' luôn đi kèm giới từ 'with' (KHÔNG viết 'cope up with'). Thường đứng sau 'learn to / struggle to / help someone'.",
+          "ieltsUse": "Speaking Part 3 & Writing Task 2 chủ đề Health, Work và Education — cụm rất tự nhiên và chuẩn Band 7.0+.",
+          "pitfall": "Lỗi cực hay gặp: viết 'cope up with stress' — từ 'up' thừa hoàn toàn, chỉ viết 'cope with stress'.",
+          "examples": [
+            {
+              "en": "Regular exercise helps many people cope with stress.",
+              "vi": "Tập thể dục đều đặn giúp nhiều người đối phó với căng thẳng."
+            },
+            {
+              "en": "Schools should teach practical relaxation skills so that adolescents know how to cope with academic stress healthily.",
+              "vi": "Nhà trường nên dạy các kỹ năng thư giãn thực tế để thanh thiếu niên biết cách đối phó với căng thẳng học tập một cách lành mạnh."
+            }
+          ],
+          "synonyms": [
+            "manage stress",
+            "handle pressure"
+          ]
+        },
+        {
+          "phrase": "build self-confidence",
+          "ipa": "/bɪld ˌself ˈkɒnfɪdəns/",
+          "meaning": "xây dựng sự tự tin",
+          "example": "Team sports help shy children build self-confidence.",
+          "example_vi": "Thể thao đồng đội giúp trẻ nhút nhát xây dựng sự tự tin.",
+          "img": "🏗️",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Động từ collocation chuẩn đi với 'self-confidence' là 'build / boost / develop / undermine' ('self-confidence' là danh từ không đếm được).",
+          "ieltsUse": "Writing Task 2 về hoạt động ngoại khóa, thể thao học đường và kỹ năng sống cho trẻ em.",
+          "examples": [
+            {
+              "en": "Team sports help shy children build self-confidence.",
+              "vi": "Thể thao đồng đội giúp trẻ nhút nhát xây dựng sự tự tin."
+            },
+            {
+              "en": "Achieving small, realistic milestones each week allows learners to build lasting self-confidence in a new language.",
+              "vi": "Đạt được các cột mốc nhỏ và thực tế mỗi tuần giúp người học xây dựng sự tự tin bền vững với một ngôn ngữ mới."
+            }
+          ],
+          "synonyms": [
+            "boost confidence",
+            "develop self-assurance"
+          ],
+          "antonyms": [
+            "undermine self-confidence"
+          ]
+        },
+        {
+          "phrase": "a positive attitude",
+          "ipa": "/ə ˈpɒzətɪv ˈætɪtjuːd/",
+          "meaning": "thái độ tích cực",
+          "example": "She approached every obstacle with a positive attitude.",
+          "example_vi": "Cô ấy đối mặt với mọi trở ngại bằng thái độ tích cực.",
+          "img": "☀️",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Thường đi với các động từ 'maintain / adopt / foster / keep a positive attitude towards + N'.",
+          "ieltsUse": "Speaking Part 2/3 & Writing Task 2 về thành công trong học tập và môi trường làm việc.",
+          "examples": [
+            {
+              "en": "She approached every obstacle with a positive attitude.",
+              "vi": "Cô ấy đối mặt với mọi trở ngại bằng thái độ tích cực."
+            },
+            {
+              "en": "Maintaining a positive attitude towards constructive criticism is essential for continuous personal and professional growth.",
+              "vi": "Duy trì thái độ tích cực đối với những lời góp ý mang tính xây dựng là điều thiết yếu để phát triển bản thân và nghề nghiệp liên tục."
+            }
+          ],
+          "synonyms": [
+            "an upbeat mindset",
+            "a constructive outlook"
+          ],
+          "antonyms": [
+            "a negative attitude"
+          ]
+        },
+        {
+          "phrase": "emotional support",
+          "ipa": "/ɪˈməʊʃənl səˈpɔːt/",
+          "meaning": "sự hỗ trợ tinh thần",
+          "example": "Family members provide vital emotional support during hard times.",
+          "example_vi": "Các thành viên gia đình mang lại sự hỗ trợ tinh thần thiết yếu trong lúc khó khăn.",
+          "img": "🤗",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Không đếm được (không dùng 'an emotional support'). Động từ đi kèm chuẩn: 'provide / offer / receive / seek emotional support'.",
+          "ieltsUse": "Writing Task 2 về vai trò của gia đình hạt nhân, bạn bè hoặc dịch vụ tư vấn học đường.",
+          "pitfall": "Tránh thêm mạo từ 'a/an' hay số nhiều vào 'support' ('give emotional support', KHÔNG phải 'give an emotional support').",
+          "examples": [
+            {
+              "en": "Family members provide vital emotional support during hard times.",
+              "vi": "Các thành viên gia đình mang lại sự hỗ trợ tinh thần thiết yếu trong lúc khó khăn."
+            },
+            {
+              "en": "Community groups offer crucial emotional support to new parents who may otherwise feel overwhelmed and isolated.",
+              "vi": "Các nhóm cộng đồng mang đến sự hỗ trợ tinh thần quan trọng cho những bậc cha mẹ mới sinh, những người dễ cảm thấy quá tải và cô lập."
+            }
+          ],
+          "synonyms": [
+            "moral support",
+            "psychological backing"
+          ]
+        },
+        {
+          "phrase": "under pressure",
+          "ipa": "/ˈʌndə ˈpreʃə/",
+          "meaning": "chịu áp lực",
+          "example": "Some people perform better when they are under pressure.",
+          "example_vi": "Một số người làm việc tốt hơn khi chịu áp lực.",
+          "img": "⏱️",
+          "posVi": "Cụm giới từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Không có mạo từ giữa 'under' và 'pressure' (chỉ thêm tính từ nếu cần: 'under immense/enormous pressure'). Đi với 'be / work / stay calm under pressure'.",
+          "ieltsUse": "Speaking Part 2/3 & Writing Task 2 về áp lực thành tích ở học sinh và nhân viên văn phòng.",
+          "examples": [
+            {
+              "en": "Some people perform better when they are under pressure.",
+              "vi": "Một số người làm việc tốt hơn khi chịu áp lực."
+            },
+            {
+              "en": "Final-year students often study under intense pressure from both parents and competitive university entry standards.",
+              "vi": "Học sinh cuối cấp thường học tập dưới áp lực nặng nề từ cả phụ huynh lẫn tiêu chuẩn tuyển sinh đại học cạnh tranh."
+            }
+          ],
+          "synonyms": [
+            "under strain",
+            "under stress"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Psychology & Emotions · B2",
+      "topic": "psychology",
+      "level": "B2",
+      "vocab": [
+        {
+          "word": "resilience",
+          "ipa": "/rɪˈzɪliəns/",
+          "pos": "n",
+          "meaning": "khả năng phục hồi, sự kiên cường",
+          "example": "Emotional resilience helps people recover quickly after disappointment.",
+          "example_vi": "Sự kiên cường về cảm xúc giúp con người nhanh chóng phục hồi sau thất vọng.",
+          "img": "🌱",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Không đếm được. Chỉ năng lực đứng dậy và thích nghi sau nghịch cảnh; hay đi với 'build / develop / foster / demonstrate resilience'.",
+          "ieltsUse": "Từ khóa Band 7.5+ cực mạnh cho Writing Task 2 về giáo dục trẻ em, vượt qua thất bại và sức khỏe tâm lý.",
+          "pitfall": "Phân biệt 'resilience' (bền bỉ, phục hồi sau biến cố) với 'resistance' (sự kháng cự, chống lại).",
+          "examples": [
+            {
+              "en": "Emotional resilience helps people recover quickly after disappointment.",
+              "vi": "Sự kiên cường về cảm xúc giúp con người nhanh chóng phục hồi sau thất vọng."
+            },
+            {
+              "en": "Allowing children to experience manageable setbacks rather than shielding them from every failure helps build lifelong resilience.",
+              "vi": "Cho phép trẻ trải qua những vấp ngã trong tầm kiểm soát thay vì bao bọc khỏi mọi thất bại sẽ giúp xây dựng sự kiên cường suốt đời."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "emotional resilience",
+              "vi": "sự kiên cường về mặt cảm xúc"
+            },
+            {
+              "phrase": "build resilience",
+              "vi": "xây dựng khả năng phục hồi"
+            }
+          ],
+          "synonyms": [
+            "toughness",
+            "adaptability",
+            "fortitude"
+          ],
+          "antonyms": [
+            "fragility",
+            "vulnerability"
+          ],
+          "family": [
+            "resilient (adj)",
+            "resiliently (adv)"
+          ]
+        },
+        {
+          "word": "empathy",
+          "ipa": "/ˈempəθi/",
+          "pos": "n",
+          "meaning": "sự thấu cảm, đồng cảm",
+          "example": "Reading fiction can strengthen empathy towards people from different backgrounds.",
+          "example_vi": "Đọc tiểu thuyết có thể tăng cường sự thấu cảm với những người có xuất thân khác nhau.",
+          "img": "💛",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ khả năng đặt mình vào vị trí người khác để hiểu cảm xúc họ; đi với 'show / feel / lack empathy for/towards/with someone'.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về văn học, lãnh đạo nhân văn, giáo dục đạo đức và tác động của màn hình lên giao tiếp.",
+          "pitfall": "Phân biệt sắc thái: 'empathy' là thấu hiểu cảm xúc từ góc nhìn người khác, còn 'sympathy' là sự thương cảm, chia buồn từ bên ngoài.",
+          "examples": [
+            {
+              "en": "Reading fiction can strengthen empathy towards people from different backgrounds.",
+              "vi": "Đọc tiểu thuyết có thể tăng cường sự thấu cảm với những người có xuất thân khác nhau."
+            },
+            {
+              "en": "Healthcare professionals who combine clinical expertise with genuine empathy tend to earn much higher trust from their patients.",
+              "vi": "Các chuyên gia y tế kết hợp năng lực chuyên môn với sự thấu cảm chân thành thường nhận được sự tin tưởng cao hơn nhiều từ bệnh nhân."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "show empathy towards",
+              "vi": "thể hiện sự thấu cảm với"
+            },
+            {
+              "phrase": "lack of empathy",
+              "vi": "sự thiếu đồng cảm"
+            }
+          ],
+          "synonyms": [
+            "compassion",
+            "understanding",
+            "sensitivity"
+          ],
+          "antonyms": [
+            "indifference",
+            "apathy"
+          ],
+          "family": [
+            "empathetic (adj)",
+            "empathise (v)"
+          ]
+        },
+        {
+          "word": "self-esteem",
+          "ipa": "/ˌself ɪˈstiːm/",
+          "pos": "n",
+          "meaning": "lòng tự trọng, sự tự tin vào giá trị bản thân",
+          "example": "Constant online criticism can severely damage a teenager's self-esteem.",
+          "example_vi": "Những lời chỉ trích liên tục trên mạng có thể tổn hại nghiêm trọng đến lòng tự trọng của thanh thiếu niên.",
+          "img": "🪞",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Luôn có gạch nối 'self-esteem' và là danh từ không đếm được; đi với tính từ 'high / low / fragile' và động từ 'boost / damage / undermine'.",
+          "ieltsUse": "Writing Task 2 kinh điển về mạng xã hội, hình ảnh cơ thể (body image), bắt nạt học đường và giáo dục gia đình.",
+          "examples": [
+            {
+              "en": "Constant online criticism can severely damage a teenager's self-esteem.",
+              "vi": "Những lời chỉ trích liên tục trên mạng có thể tổn hại nghiêm trọng đến lòng tự trọng của thanh thiếu niên."
+            },
+            {
+              "en": "Unrealistic beauty standards promoted by edited social media photos often contribute to low self-esteem among adolescents.",
+              "vi": "Các tiêu chuẩn sắc đẹp phi thực tế do ảnh chỉnh sửa trên mạng xã hội lan truyền thường dẫn đến lòng tự ti ở thanh thiếu niên."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "low self-esteem",
+              "vi": "sự tự ti, lòng tự trọng thấp"
+            },
+            {
+              "phrase": "damage someone's self-esteem",
+              "vi": "làm tổn hại lòng tự trọng của ai"
+            }
+          ],
+          "synonyms": [
+            "self-worth",
+            "self-respect"
+          ],
+          "antonyms": [
+            "self-doubt",
+            "insecurity"
+          ],
+          "family": [
+            "esteem (n, v)"
+          ]
+        },
+        {
+          "word": "burnout",
+          "ipa": "/ˈbɜːnaʊt/",
+          "pos": "n",
+          "meaning": "sự kiệt sức tinh thần",
+          "example": "Working overtime every weekend eventually led to burnout.",
+          "example_vi": "Làm thêm giờ mọi cuối tuần cuối cùng đã dẫn đến kiệt sức tinh thần.",
+          "img": "🪫",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Chỉ trạng thái cạn kiệt năng lượng thể chất và tinh thần do căng thẳng kéo dài ở nơi làm việc/học tập ('experience / suffer from / prevent burnout').",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về văn hóa làm việc quá sức, làm việc từ xa và chính sách nghỉ phép.",
+          "examples": [
+            {
+              "en": "Working overtime every weekend eventually led to burnout.",
+              "vi": "Làm thêm giờ mọi cuối tuần cuối cùng đã dẫn đến kiệt sức tinh thần."
+            },
+            {
+              "en": "Employers who ignore signs of employee burnout often face rising staff turnover and declining overall productivity.",
+              "vi": "Các nhà tuyển dụng phớt lờ dấu hiệu kiệt sức của nhân viên thường phải đối mặt với tỷ lệ nghỉ việc tăng và năng suất giảm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "prevent burnout",
+              "vi": "ngăn ngừa tình trạng kiệt sức"
+            },
+            {
+              "phrase": "academic burnout",
+              "vi": "kiệt sức vì học tập"
+            }
+          ],
+          "synonyms": [
+            "exhaustion",
+            "emotional fatigue"
+          ],
+          "family": [
+            "burn out (phr v)",
+            "burnt-out (adj)"
+          ]
+        },
+        {
+          "word": "perception",
+          "ipa": "/pəˈsepʃn/",
+          "pos": "n",
+          "meaning": "nhận thức, cách nhìn nhận",
+          "example": "First impressions strongly shape our perception of strangers.",
+          "example_vi": "Ấn tượng đầu tiên định hình mạnh mẽ cách chúng ta nhìn nhận người lạ.",
+          "img": "👁️",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Đi với giới từ 'of' ('public perception of crime', 'alter/distort someone's perception'). Chỉ cách bộ não diễn giải thực tế, không chỉ là thấy bằng mắt.",
+          "ieltsUse": "Writing Task 2 & Reading B2–C1 về truyền thông, quảng cáo, tâm lý người tiêu dùng và định kiến xã hội.",
+          "examples": [
+            {
+              "en": "First impressions strongly shape our perception of strangers.",
+              "vi": "Ấn tượng đầu tiên định hình mạnh mẽ cách chúng ta nhìn nhận người lạ."
+            },
+            {
+              "en": "Sensational news headlines can distort the public's perception of safety, making people feel anxious even when crime rates fall.",
+              "vi": "Những tiêu đề tin tức giật gân có thể làm méo mó nhận thức của công chúng về sự an toàn, khiến người dân lo âu ngay cả khi tỷ lệ tội phạm giảm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "public perception",
+              "vi": "nhận thức của công chúng"
+            },
+            {
+              "phrase": "distort someone's perception",
+              "vi": "làm méo mó nhận thức của ai"
+            }
+          ],
+          "synonyms": [
+            "interpretation",
+            "awareness",
+            "viewpoint"
+          ],
+          "family": [
+            "perceive (v)",
+            "perceptive (adj)"
+          ]
+        },
+        {
+          "word": "mindfulness",
+          "ipa": "/ˈmaɪndflnəs/",
+          "pos": "n",
+          "meaning": "chánh niệm, sự chú tâm vào hiện tại",
+          "example": "Ten minutes of daily mindfulness can quiet a racing mind.",
+          "example_vi": "Mười phút thực hành chánh niệm mỗi ngày có thể làm dịu tâm trí bồn chồn.",
+          "img": "🪷",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Không đếm được; đi với động từ 'practise mindfulness' (Anh-Anh dùng 'practise' cho động từ). Thường xuất hiện trong ngữ cảnh chăm sóc sức khỏe tinh thần.",
+          "ieltsUse": "Speaking Part 3 & Reading/Writing về các phương pháp giảm stress không dùng thuốc ở trường học và công sở.",
+          "pitfall": "Lưu ý chính tả Anh-Anh khi ghép động từ: 'practise mindfulness' (động từ có 's'), còn danh từ là 'mindfulness practice' (có 'c').",
+          "examples": [
+            {
+              "en": "Ten minutes of daily mindfulness can quiet a racing mind.",
+              "vi": "Mười phút thực hành chánh niệm mỗi ngày có thể làm dịu tâm trí bồn chồn."
+            },
+            {
+              "en": "Several progressive secondary schools have introduced short mindfulness sessions to help pupils improve concentration and emotional balance.",
+              "vi": "Một số trường trung học tiên tiến đã đưa các buổi chánh niệm ngắn vào lịch học để giúp học sinh cải thiện sự tập trung và cân bằng cảm xúc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "practise mindfulness",
+              "vi": "thực hành chánh niệm"
+            },
+            {
+              "phrase": "mindfulness meditation",
+              "vi": "thiền chánh niệm"
+            }
+          ],
+          "synonyms": [
+            "present-moment awareness",
+            "attentiveness"
+          ],
+          "antonyms": [
+            "distraction",
+            "mindlessness"
+          ],
+          "family": [
+            "mindful (adj)",
+            "mindfully (adv)"
+          ]
+        },
+        {
+          "word": "introvert",
+          "ipa": "/ˈɪntrəvɜːt/",
+          "pos": "n",
+          "meaning": "người hướng nội",
+          "example": "As an introvert, she recharges best by spending quiet time alone.",
+          "example_vi": "Là người hướng nội, cô ấy nạp lại năng lượng tốt nhất bằng cách ở một mình yên tĩnh.",
+          "img": "📖",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "neutral",
+          "usage": "Danh từ đếm được chỉ người thiên về thế giới nội tâm và cần không gian riêng để hồi phục năng lượng; tính từ là 'introverted', trái nghĩa là 'extrovert'.",
+          "ieltsUse": "Speaking Part 1/2 (Personality, Friends, Workplaces) — dùng rất hay khi thảo luận văn phòng mở (open-plan offices) và làm việc nhóm.",
+          "pitfall": "Không nhầm 'introvert' (hướng nội) với 'shy' (nhút nhát/sợ giao tiếp) — người hướng nội vẫn có thể giao tiếp rất tự tin.",
+          "examples": [
+            {
+              "en": "As an introvert, she recharges best by spending quiet time alone.",
+              "vi": "Là người hướng nội, cô ấy nạp lại năng lượng tốt nhất bằng cách ở một mình yên tĩnh."
+            },
+            {
+              "en": "Open-plan offices can exhaust introverts who require quiet surroundings to concentrate on complex analytical tasks.",
+              "vi": "Các văn phòng không gian mở có thể khiến người hướng nội kiệt sức khi họ cần môi trường yên tĩnh để tập trung vào các nhiệm vụ phân tích phức tạp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a quiet introvert",
+              "vi": "một người hướng nội trầm lặng"
+            },
+            {
+              "phrase": "introverted personality",
+              "vi": "tính cách hướng nội"
+            }
+          ],
+          "synonyms": [
+            "reserved person",
+            "inward-looking individual"
+          ],
+          "antonyms": [
+            "extrovert"
+          ],
+          "family": [
+            "introverted (adj)",
+            "introversion (n)"
+          ]
+        },
+        {
+          "word": "subconscious",
+          "ipa": "/ˌsʌbˈkɒnʃəs/",
+          "pos": "adj, n",
+          "meaning": "tiềm thức",
+          "example": "Advertising often appeals to our subconscious desires.",
+          "example_vi": "Quảng cáo thường tác động vào những khao khát trong tiềm thức của chúng ta.",
+          "img": "🌊",
+          "posVi": "Tính từ · Danh từ",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ những suy nghĩ, thói quen hoặc định kiến diễn ra dưới ngưỡng ý thức rõ ràng ('subconscious mind/bias/habits').",
+          "ieltsUse": "Writing Task 2 & Reading về tâm lý quảng cáo, thói quen tiêu dùng và định kiến vô thức.",
+          "examples": [
+            {
+              "en": "Advertising often appeals to our subconscious desires.",
+              "vi": "Quảng cáo thường tác động vào những khao khát trong tiềm thức của chúng ta."
+            },
+            {
+              "en": "Background music in supermarkets is carefully chosen to influence shoppers' subconscious buying decisions without them noticing.",
+              "vi": "Nhạc nền trong siêu thị được chọn lọc kỹ lưỡng nhằm tác động đến quyết định mua sắm trong tiềm thức của khách hàng mà họ không hề nhận ra."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "subconscious mind",
+              "vi": "tâm trí tiềm thức"
+            },
+            {
+              "phrase": "subconscious bias",
+              "vi": "định kiến tiềm ẩn"
+            }
+          ],
+          "synonyms": [
+            "unconscious",
+            "latent",
+            "hidden"
+          ],
+          "antonyms": [
+            "conscious",
+            "deliberate"
+          ],
+          "family": [
+            "subconsciously (adv)",
+            "conscious (adj)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "suffer from burnout",
+          "ipa": "/ˈsʌfə frəm ˈbɜːnaʊt/",
+          "meaning": "bị kiệt sức tinh thần",
+          "example": "Many frontline nurses suffer from burnout after long shifts.",
+          "example_vi": "Nhiều y tá tuyến đầu bị kiệt sức tinh thần sau những ca trực dài.",
+          "img": "🩺",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Luôn đi với giới từ 'from' khi chỉ việc chịu đựng một tình trạng sức khỏe hay tâm lý ('suffer from burnout/anxiety/insomnia').",
+          "ieltsUse": "Writing Task 2 về áp lực nghề nghiệp, giờ làm việc linh hoạt và chăm sóc sức khỏe nhân viên.",
+          "pitfall": "Đừng bỏ quên giới từ 'from' — nói 'suffer burnout' ít tự nhiên hơn 'suffer from burnout' hoặc 'experience burnout'.",
+          "examples": [
+            {
+              "en": "Many frontline nurses suffer from burnout after long shifts.",
+              "vi": "Nhiều y tá tuyến đầu bị kiệt sức tinh thần sau những ca trực dài."
+            },
+            {
+              "en": "High-achieving university students may suffer from burnout if they sacrifice sleep and leisure for nonstop exam preparation.",
+              "vi": "Những sinh viên đại học có thành tích cao có thể bị kiệt sức tinh thần nếu hy sinh giấc ngủ và giải trí để ôn thi không ngừng nghỉ."
+            }
+          ],
+          "synonyms": [
+            "experience emotional exhaustion",
+            "burn out"
+          ]
+        },
+        {
+          "phrase": "boost self-esteem",
+          "ipa": "/buːst ˌself ɪˈstiːm/",
+          "meaning": "nâng cao lòng tự trọng",
+          "example": "Learning a practical new skill can significantly boost self-esteem.",
+          "example_vi": "Học một kỹ năng thực tế mới có thể nâng cao đáng kể lòng tự trọng.",
+          "img": "📈",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Động từ 'boost' kết hợp tự nhiên với 'self-esteem' (cũng có thể dùng 'enhance / improve / raise self-esteem').",
+          "ieltsUse": "Writing Task 2 về lợi ích của thể thao, nghệ thuật, hoạt động tình nguyện đối với thanh thiếu niên.",
+          "examples": [
+            {
+              "en": "Learning a practical new skill can significantly boost self-esteem.",
+              "vi": "Học một kỹ năng thực tế mới có thể nâng cao đáng kể lòng tự trọng."
+            },
+            {
+              "en": "Volunteering in community projects gives unemployed young people a sense of purpose and helps boost their self-esteem.",
+              "vi": "Tham gia tình nguyện trong các dự án cộng đồng mang lại cho người trẻ thất nghiệp cảm giác có mục đích và giúp nâng cao lòng tự trọng."
+            }
+          ],
+          "synonyms": [
+            "enhance self-worth",
+            "strengthen self-respect"
+          ],
+          "antonyms": [
+            "erode self-esteem"
+          ]
+        },
+        {
+          "phrase": "emotional intelligence",
+          "ipa": "/ɪˈməʊʃənl ɪnˈtelɪdʒəns/",
+          "meaning": "trí tuệ cảm xúc",
+          "example": "Good managers rely heavily on emotional intelligence to lead diverse teams.",
+          "example_vi": "Các nhà quản lý giỏi dựa nhiều vào trí tuệ cảm xúc để dẫn dắt các đội ngũ đa dạng.",
+          "img": "🤝",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ khả năng nhận diện, hiểu và quản lý cảm xúc của bản thân lẫn người khác (viết tắt EQ). Đi với 'develop / possess / demonstrate emotional intelligence'.",
+          "ieltsUse": "Writing Task 2 Band 7.5+ về yếu tố quyết định thành công: IQ vs EQ, giáo dục kỹ năng xã hội và lãnh đạo.",
+          "examples": [
+            {
+              "en": "Good managers rely heavily on emotional intelligence to lead diverse teams.",
+              "vi": "Các nhà quản lý giỏi dựa nhiều vào trí tuệ cảm xúc để dẫn dắt các đội ngũ đa dạng."
+            },
+            {
+              "en": "Many recruiters now value emotional intelligence just as highly as technical qualifications when selecting future leaders.",
+              "vi": "Nhiều nhà tuyển dụng hiện đánh giá trí tuệ cảm xúc cao ngang bằng với bằng cấp chuyên môn khi lựa chọn lãnh đạo tương lai."
+            }
+          ],
+          "synonyms": [
+            "EQ",
+            "emotional competence"
+          ]
+        },
+        {
+          "phrase": "psychological wellbeing",
+          "ipa": "/ˌsaɪkəˈlɒdʒɪkl ˌwelˈbiːɪŋ/",
+          "meaning": "sức khỏe tinh thần",
+          "example": "Access to green parks has a proven benefit for psychological wellbeing.",
+          "example_vi": "Việc tiếp cận các công viên xanh mang lại lợi ích đã được chứng minh cho sức khỏe tinh thần.",
+          "img": "🌿",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Cách diễn đạt học thuật, trang trọng hơn 'mental health' hoặc 'happiness'; đi với 'promote / protect / undermine / affect psychological wellbeing'.",
+          "ieltsUse": "Cụm ăn điểm Band 7.5–8.0 trong Writing Task 2 về quy hoạch đô thị, mạng xã hội, công việc và đời sống gia đình.",
+          "pitfall": "Chú ý chữ 'p' câm ở đầu 'psychological' (/ˌsaɪkəˈlɒdʒɪkl/) và đừng viết sai chính tả thiếu chữ 'h'.",
+          "examples": [
+            {
+              "en": "Access to green parks has a proven benefit for psychological wellbeing.",
+              "vi": "Việc tiếp cận các công viên xanh mang lại lợi ích đã được chứng minh cho sức khỏe tinh thần."
+            },
+            {
+              "en": "Governments should measure national progress not solely through GDP, but also through citizens' psychological wellbeing.",
+              "vi": "Các chính phủ nên đo lường sự tiến bộ quốc gia không chỉ bằng GDP mà còn thông qua sức khỏe tinh thần của công dân."
+            }
+          ],
+          "synonyms": [
+            "mental wellbeing",
+            "emotional health"
+          ]
+        },
+        {
+          "phrase": "peer pressure",
+          "ipa": "/ˈpɪə ˌpreʃə/",
+          "meaning": "áp lực đồng trang lứa",
+          "example": "Peer pressure can push teenagers into risky habits.",
+          "example_vi": "Áp lực đồng trang lứa có thể đẩy thanh thiếu niên vào những thói quen mạo hiểm.",
+          "img": "👥",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Không đếm được; thường đi với động từ 'resist / succumb to / give in to / face peer pressure'. Có thể mang nghĩa tích cực lẫn tiêu cực.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về hành vi thanh thiếu niên, tiêu dùng, thời trang và thành tích học tập.",
+          "examples": [
+            {
+              "en": "Peer pressure can push teenagers into risky habits.",
+              "vi": "Áp lực đồng trang lứa có thể đẩy thanh thiếu niên vào những thói quen mạo hiểm."
+            },
+            {
+              "en": "Positive peer pressure in a motivated study group can inspire students to read more widely and meet deadlines.",
+              "vi": "Áp lực đồng trang lứa tích cực trong một nhóm học tập có động lực có thể truyền cảm hứng để học sinh đọc rộng hơn và hoàn thành đúng hạn."
+            }
+          ],
+          "synonyms": [
+            "social conformity",
+            "group influence"
+          ]
+        }
+      ],
+      "reading": [
+        {
+          "title": "Why Taking Breaks Protects Emotional Resilience",
+          "text": "Many ambitious students and office workers believe that skipping breaks saves time and increases output. However, behavioural psychologists have repeatedly found the opposite. When the brain works continuously without pause, attention levels drop and emotional regulation weakens, leaving people irritable and prone to poor decisions. Short restorative breaks—such as stepping outside for ten minutes, stretching, or chatting briefly with a colleague—allow the nervous system to reset. Interestingly, scrolling endlessly through social media during a break rarely produces the same recovery, because rapid notifications keep the brain in a state of alert. Organisations that encourage regular micro-breaks report lower rates of burnout and stronger psychological wellbeing across their teams.",
+          "questions": [
+            {
+              "q": "According to behavioural psychologists, what happens when people work continuously without breaks?",
+              "options": [
+                "They complete tasks twice as fast",
+                "Their sleep quality improves immediately",
+                "Their focus drops and emotional control weakens",
+                "They feel more motivated to collaborate"
+              ],
+              "answer": 2
+            },
+            {
+              "q": "Why is scrolling through social media often ineffective as a break?",
+              "options": [
+                "Constant notifications keep the brain alert",
+                "It takes too long to load on office networks",
+                "Colleagues usually disapprove of phone use",
+                "It requires too much physical movement"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "What benefit do organisations see when they encourage regular micro-breaks?",
+              "options": [
+                "Longer working hours every evening",
+                "Reduced burnout and better mental wellbeing",
+                "Fewer meetings between different departments",
+                "Lower electricity costs in the workplace"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Psychology & Emotions · C1",
+      "topic": "psychology",
+      "level": "C1",
+      "vocab": [
+        {
+          "word": "cognitive",
+          "ipa": "/ˈkɒɡnətɪv/",
+          "pos": "adj",
+          "meaning": "thuộc về nhận thức",
+          "example": "Learning a second language supports long-term cognitive health.",
+          "example_vi": "Học ngôn ngữ thứ hai hỗ trợ sức khỏe nhận thức lâu dài.",
+          "img": "⚙️",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ tâm lý học/khoa học thần kinh chỉ các quá trình tư duy, ghi nhớ, chú ý và giải quyết vấn đề ('cognitive development/decline/load/function').",
+          "ieltsUse": "Từ vựng C1 cực kỳ đắt giá cho Writing Task 2 & Reading về giáo dục mầm non, lão hóa dân số và tác động của AI.",
+          "pitfall": "Chỉ đứng trước danh từ ('cognitive skills', không dùng 'This task is very cognitive').",
+          "examples": [
+            {
+              "en": "Learning a second language supports long-term cognitive health.",
+              "vi": "Học ngôn ngữ thứ hai hỗ trợ sức khỏe nhận thức lâu dài."
+            },
+            {
+              "en": "Early childhood play is far from trivial; it stimulates neural pathways that underpin lifelong cognitive development.",
+              "vi": "Trò chơi thời thơ ấu hoàn toàn không tầm thường; nó kích thích các đường dẫn thần kinh làm nền tảng cho sự phát triển nhận thức suốt đời."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "cognitive development",
+              "vi": "sự phát triển nhận thức"
+            },
+            {
+              "phrase": "cognitive decline",
+              "vi": "suy giảm nhận thức"
+            }
+          ],
+          "synonyms": [
+            "mental",
+            "intellectual",
+            "perceptual"
+          ],
+          "family": [
+            "cognition (n)",
+            "cognitively (adv)"
+          ]
+        },
+        {
+          "word": "trauma",
+          "ipa": "/ˈtrɔːmə/",
+          "pos": "n",
+          "meaning": "sang chấn tâm lý",
+          "example": "Unresolved childhood trauma can influence adult relationships.",
+          "example_vi": "Sang chấn tâm lý thời thơ ấu chưa được giải quyết có thể ảnh hưởng đến các mối quan hệ khi trưởng thành.",
+          "img": "🩹",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ vết thương tâm lý sâu sắc do biến cố nghiêm trọng (hoặc chấn thương thể chất trong y khoa). Đi với 'emotional/psychological trauma', 'heal from / process trauma'.",
+          "ieltsUse": "Writing Task 2 & Reading C1 về chăm sóc sức khỏe tâm thần, hỗ trợ nạn nhân thiên tai và tâm lý phát triển.",
+          "examples": [
+            {
+              "en": "Unresolved childhood trauma can influence adult relationships.",
+              "vi": "Sang chấn tâm lý thời thơ ấu chưa được giải quyết có thể ảnh hưởng đến các mối quan hệ khi trưởng thành."
+            },
+            {
+              "en": "Timely access to qualified counsellors is vital for helping disaster survivors process psychological trauma.",
+              "vi": "Việc tiếp cận kịp thời với các chuyên viên tư vấn có chuyên môn là thiết yếu để giúp người sống sót sau thiên tai vượt qua sang chấn tâm lý."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "psychological trauma",
+              "vi": "sang chấn tâm lý"
+            },
+            {
+              "phrase": "heal from trauma",
+              "vi": "chữa lành sau sang chấn"
+            }
+          ],
+          "synonyms": [
+            "psychological wound",
+            "shock",
+            "ordeal"
+          ],
+          "family": [
+            "traumatic (adj)",
+            "traumatise (v)"
+          ]
+        },
+        {
+          "word": "stigma",
+          "ipa": "/ˈstɪɡmə/",
+          "pos": "n",
+          "meaning": "sự kỳ thị",
+          "example": "Public campaigns aim to remove the stigma around depression.",
+          "example_vi": "Các chiến dịch cộng đồng nhằm xóa bỏ sự kỳ thị xoay quanh bệnh trầm cảm.",
+          "img": "🏷️",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ sự gắn mác xấu, định kiến xã hội khiến người trong cuộc cảm thấy xấu hổ; đi với 'social stigma', 'attach a stigma to', 'overcome / eliminate stigma'.",
+          "ieltsUse": "Từ vựng Band 8.0+ cực mạnh cho Writing Task 2 về sức khỏe tâm thần, thất nghiệp, giáo dục nghề và tái hòa nhập xã hội.",
+          "pitfall": "Đi với giới từ 'around / surrounding / attached to', ví dụ: 'the stigma surrounding mental illness'.",
+          "examples": [
+            {
+              "en": "Public campaigns aim to remove the stigma around depression.",
+              "vi": "Các chiến dịch cộng đồng nhằm xóa bỏ sự kỳ thị xoay quanh bệnh trầm cảm."
+            },
+            {
+              "en": "Fear of social stigma still discourages many struggling employees from requesting mental health leave at work.",
+              "vi": "Nỗi sợ bị xã hội kỳ thị vẫn khiến nhiều nhân viên đang gặp khó khăn ngần ngại xin nghỉ phép chăm sóc sức khỏe tâm thần."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "social stigma",
+              "vi": "sự kỳ thị xã hội"
+            },
+            {
+              "phrase": "overcome stigma",
+              "vi": "vượt qua sự kỳ thị"
+            }
+          ],
+          "synonyms": [
+            "prejudice",
+            "disgrace",
+            "social taboo"
+          ],
+          "antonyms": [
+            "acceptance",
+            "inclusion"
+          ],
+          "family": [
+            "stigmatise (v)",
+            "destigmatise (v)"
+          ]
+        },
+        {
+          "word": "neuroplasticity",
+          "ipa": "/ˌnjʊərəʊplæˈstɪsəti/",
+          "pos": "n",
+          "meaning": "tính khả biến thần kinh",
+          "example": "Neuroplasticity explains why adults can still learn new skills.",
+          "example_vi": "Tính khả biến thần kinh giải thích vì sao người trưởng thành vẫn có thể học kỹ năng mới.",
+          "img": "🧬",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ khoa học chỉ khả năng tự tái tổ chức và hình thành kết nối mới của não bộ xuyên suốt cuộc đời nhờ học tập và trải nghiệm.",
+          "ieltsUse": "IELTS Reading Passage 3 & Writing Task 2 về học tập suốt đời (lifelong learning) và phục hồi chức năng não bộ.",
+          "examples": [
+            {
+              "en": "Neuroplasticity explains why adults can still learn new skills.",
+              "vi": "Tính khả biến thần kinh giải thích vì sao người trưởng thành vẫn có thể học kỹ năng mới."
+            },
+            {
+              "en": "Modern discoveries in neuroplasticity have overturned the outdated belief that the human brain stops adapting after adolescence.",
+              "vi": "Những phát hiện hiện đại về tính khả biến thần kinh đã bác bỏ quan niệm lỗi thời rằng não người ngừng thích nghi sau tuổi vị thành niên."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "harness neuroplasticity",
+              "vi": "tận dụng tính khả biến thần kinh"
+            },
+            {
+              "phrase": "lifelong neuroplasticity",
+              "vi": "tính khả biến thần kinh suốt đời"
+            }
+          ],
+          "synonyms": [
+            "brain plasticity",
+            "neural adaptability"
+          ],
+          "family": [
+            "neuroplastic (adj)",
+            "neural (adj)"
+          ]
+        },
+        {
+          "word": "procrastination",
+          "ipa": "/prəˌkræstɪˈneɪʃn/",
+          "pos": "n",
+          "meaning": "sự trì hoãn",
+          "example": "Psychologists link procrastination more to fear of failure than to laziness.",
+          "example_vi": "Các nhà tâm lý học gắn sự trì hoãn với nỗi sợ thất bại hơn là sự lười biếng.",
+          "img": "⏳",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Không đếm được. Chỉ thói quen cố tình trì hoãn việc quan trọng dù biết hậu quả; đi với 'overcome / chronic / battle procrastination'.",
+          "ieltsUse": "Speaking Part 2/3 (Time management, Study habits) & Reading C1 về tâm lý năng suất và chủ nghĩa hoàn hảo.",
+          "pitfall": "Đừng viết 'delay' thay cho mọi ngữ cảnh — 'procrastination' nhấn mạnh yếu tố tâm lý tự nguyện né tránh việc cần làm.",
+          "examples": [
+            {
+              "en": "Psychologists link procrastination more to fear of failure than to laziness.",
+              "vi": "Các nhà tâm lý học gắn sự trì hoãn với nỗi sợ thất bại hơn là sự lười biếng."
+            },
+            {
+              "en": "Breaking an intimidating thesis into small daily targets is one of the most reliable strategies for overcoming chronic procrastination.",
+              "vi": "Chia nhỏ một luận văn đáng ngại thành các mục tiêu hằng ngày nhỏ gọn là một trong những chiến lược đáng tin cậy nhất để vượt qua sự trì hoãn mãn tính."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "chronic procrastination",
+              "vi": "thói quen trì hoãn mãn tính"
+            },
+            {
+              "phrase": "overcome procrastination",
+              "vi": "vượt qua sự trì hoãn"
+            }
+          ],
+          "synonyms": [
+            "stalling",
+            "putting things off"
+          ],
+          "antonyms": [
+            "promptness",
+            "decisiveness"
+          ],
+          "family": [
+            "procrastinate (v)",
+            "procrastinator (n)"
+          ]
+        },
+        {
+          "word": "altruism",
+          "ipa": "/ˈæltruɪzəm/",
+          "pos": "n",
+          "meaning": "lòng vị tha",
+          "example": "Acts of genuine altruism strengthen trust within a community.",
+          "example_vi": "Những hành động vị tha chân thành củng cố niềm tin trong cộng đồng.",
+          "img": "🕊️",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ sự quan tâm và giúp đỡ người khác một cách vô tư không màng lợi ích cá nhân; trái nghĩa là 'egoism' hoặc 'self-interest'.",
+          "ieltsUse": "Writing Task 2 Band 8.0+ về hoạt động tình nguyện, từ thiện và bản chất hợp tác của con người.",
+          "examples": [
+            {
+              "en": "Acts of genuine altruism strengthen trust within a community.",
+              "vi": "Những hành động vị tha chân thành củng cố niềm tin trong cộng đồng."
+            },
+            {
+              "en": "Behavioural studies reveal that practising altruism not only benefits recipients but also activates reward centres in the giver's brain.",
+              "vi": "Các nghiên cứu hành vi cho thấy việc thực hành lòng vị tha không chỉ có lợi cho người nhận mà còn kích hoạt vùng phần thưởng trong não người cho đi."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "genuine altruism",
+              "vi": "lòng vị tha chân thành"
+            },
+            {
+              "phrase": "motivated by altruism",
+              "vi": "xuất phát từ lòng vị tha"
+            }
+          ],
+          "synonyms": [
+            "selflessness",
+            "benevolence",
+            "philanthropy"
+          ],
+          "antonyms": [
+            "selfishness",
+            "self-interest"
+          ],
+          "family": [
+            "altruistic (adj)",
+            "altruist (n)"
+          ]
+        },
+        {
+          "word": "vulnerability",
+          "ipa": "/ˌvʌlnərəˈbɪləti/",
+          "pos": "n",
+          "meaning": "sự dễ bị tổn thương",
+          "example": "Showing emotional vulnerability can deepen mutual trust in friendships.",
+          "example_vi": "Thể hiện sự dễ tổn thương về cảm xúc có thể làm sâu sắc thêm niềm tin lẫn nhau trong tình bạn.",
+          "img": "🫧",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Trong tâm lý học vừa mang nghĩa nguy cơ dễ tổn thương trước rủi ro ('vulnerability to depression'), vừa mang nghĩa tích cực là dám thành thật bộc lộ điểm yếu ('emotional vulnerability').",
+          "ieltsUse": "Writing Task 2 & Reading C1 về bảo vệ trẻ em trực tuyến, nhóm yếu thế và giao tiếp chân thành.",
+          "pitfall": "Chú ý phát âm đủ âm /l/ trong /ˌvʌlnərəˈbɪləti/ (không đọc nuốt thành /vʌnə-/).",
+          "examples": [
+            {
+              "en": "Showing emotional vulnerability can deepen mutual trust in friendships.",
+              "vi": "Thể hiện sự dễ tổn thương về cảm xúc có thể làm sâu sắc thêm niềm tin lẫn nhau trong tình bạn."
+            },
+            {
+              "en": "Prolonged social isolation heightens adolescents' psychological vulnerability to online manipulation and depressive symptoms.",
+              "vi": "Sự cô lập xã hội kéo dài làm gia tăng tính dễ bị tổn thương tâm lý của thanh thiếu niên trước sự thao túng trực tuyến và triệu chứng trầm cảm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "emotional vulnerability",
+              "vi": "sự dễ tổn thương về cảm xúc"
+            },
+            {
+              "phrase": "vulnerability to stress",
+              "vi": "sự nhạy cảm, dễ tổn thương trước áp lực"
+            }
+          ],
+          "synonyms": [
+            "susceptibility",
+            "fragility",
+            "openness"
+          ],
+          "antonyms": [
+            "resilience",
+            "invulnerability"
+          ],
+          "family": [
+            "vulnerable (adj)"
+          ]
+        },
+        {
+          "word": "catharsis",
+          "ipa": "/kəˈθɑːsɪs/",
+          "pos": "n",
+          "meaning": "sự giải tỏa cảm xúc",
+          "example": "Writing in a private journal gave her a quiet sense of catharsis.",
+          "example_vi": "Viết nhật ký riêng tư mang lại cho cô cảm giác giải tỏa cảm xúc nhẹ nhàng.",
+          "img": "🍃",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ tâm lý học và nghệ thuật chỉ quá trình giải phóng những cảm xúc bị dồn nén (buồn bã, giận dữ) qua nghệ thuật, âm nhạc hoặc trò chuyện ('emotional catharsis').",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về vai trò của âm nhạc, nghệ thuật và viết lách đối với đời sống tinh thần.",
+          "examples": [
+            {
+              "en": "Writing in a private journal gave her a quiet sense of catharsis.",
+              "vi": "Viết nhật ký riêng tư mang lại cho cô cảm giác giải tỏa cảm xúc nhẹ nhàng."
+            },
+            {
+              "en": "For many listeners, sad music does not worsen grief; instead, it offers a safe form of emotional catharsis.",
+              "vi": "Với nhiều người nghe, nhạc buồn không làm nỗi đau trầm trọng hơn; trái lại, nó mang đến một hình thức giải tỏa cảm xúc an toàn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "emotional catharsis",
+              "vi": "sự giải tỏa cảm xúc"
+            },
+            {
+              "phrase": "a sense of catharsis",
+              "vi": "cảm giác được giải tỏa tinh thần"
+            }
+          ],
+          "synonyms": [
+            "emotional release",
+            "relief",
+            "purging"
+          ],
+          "family": [
+            "cathartic (adj)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "cognitive bias",
+          "ipa": "/ˈkɒɡnətɪv ˈbaɪəs/",
+          "meaning": "thiên kiến nhận thức",
+          "example": "Confirmation bias is a well-known type of cognitive bias.",
+          "example_vi": "Thiên kiến xác nhận là một dạng thiên kiến nhận thức rất nổi tiếng.",
+          "img": "🔍",
+          "posVi": "Cụm danh từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ lỗi tư duy có hệ thống làm lệch phán đoán lý trí; dùng cả đếm được ('a cognitive bias') và số nhiều ('cognitive biases').",
+          "ieltsUse": "IELTS Reading C1 & Writing Task 2 về tin giả (fake news), thuật toán mạng xã hội và tư duy phản biện.",
+          "pitfall": "Lưu ý danh từ 'bias' đi với giới từ 'towards/against' (bias against older applicants), không dùng 'bias with'.",
+          "examples": [
+            {
+              "en": "Confirmation bias is a well-known type of cognitive bias.",
+              "vi": "Thiên kiến xác nhận là một dạng thiên kiến nhận thức rất nổi tiếng."
+            },
+            {
+              "en": "Training students to recognise their own cognitive biases is essential for evaluating online news critically.",
+              "vi": "Đào tạo học sinh nhận diện các thiên kiến nhận thức của chính mình là điều thiết yếu để đánh giá tin tức trực tuyến một cách phản biện."
+            }
+          ],
+          "synonyms": [
+            "mental shortcut error",
+            "unconscious prejudice"
+          ]
+        },
+        {
+          "phrase": "destigmatise mental health",
+          "ipa": "/diːˈstɪɡmətaɪz ˈmentl helθ/",
+          "meaning": "xóa bỏ kỳ thị về sức khỏe tâm thần",
+          "example": "Open workplace conversations help destigmatise mental health.",
+          "example_vi": "Những cuộc trò chuyện cởi mở nơi công sở giúp xóa bỏ kỳ thị về sức khỏe tâm thần.",
+          "img": "💬",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Động từ 'destigmatise' (Anh-Anh: -ise) mang sắc thái chính sách và xã hội học rất cao, thường đi với 'efforts to / campaigns to'.",
+          "ieltsUse": "Cụm từ C1 ấn tượng cho Writing Task 2 về y tế cộng đồng, giáo dục sức khỏe và vai trò của người nổi tiếng.",
+          "examples": [
+            {
+              "en": "Open workplace conversations help destigmatise mental health.",
+              "vi": "Những cuộc trò chuyện cởi mở nơi công sở giúp xóa bỏ kỳ thị về sức khỏe tâm thần."
+            },
+            {
+              "en": "Public figures speaking candidly about therapy have played a decisive role in helping to destigmatise mental health challenges.",
+              "vi": "Những nhân vật công chúng chia sẻ thẳng thắn về trị liệu đã đóng vai trò quyết định trong việc xóa bỏ kỳ thị đối với các vấn đề sức khỏe tâm thần."
+            }
+          ],
+          "synonyms": [
+            "remove the taboo around mental illness",
+            "normalise mental healthcare"
+          ]
+        },
+        {
+          "phrase": "emotional regulation",
+          "ipa": "/ɪˈməʊʃənl ˌreɡjuˈleɪʃn/",
+          "meaning": "khả năng điều tiết cảm xúc",
+          "example": "Sleep deprivation rapidly impairs emotional regulation.",
+          "example_vi": "Thiếu ngủ nhanh chóng làm suy giảm khả năng điều tiết cảm xúc.",
+          "img": "🎚️",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ tâm lý học chuẩn chỉ năng lực kiểm soát cường độ và biểu hiện cảm xúc một cách lành mạnh (khác với kìm nén tiêu cực).",
+          "ieltsUse": "Writing Task 2 & Reading Passage 3 về nuôi dạy trẻ, trí tuệ cảm xúc và ứng phó áp lực hiện đại.",
+          "examples": [
+            {
+              "en": "Sleep deprivation rapidly impairs emotional regulation.",
+              "vi": "Thiếu ngủ nhanh chóng làm suy giảm khả năng điều tiết cảm xúc."
+            },
+            {
+              "en": "Early childhood programmes that focus on emotional regulation equip pupils to handle classroom conflicts constructively.",
+              "vi": "Các chương trình giáo dục mầm non chú trọng khả năng điều tiết cảm xúc giúp học sinh xử lý mâu thuẫn trong lớp một cách xây dựng."
+            }
+          ],
+          "synonyms": [
+            "emotional self-control",
+            "affect regulation"
+          ]
+        },
+        {
+          "phrase": "intrinsic motivation",
+          "ipa": "/ɪnˈtrɪnzɪk ˌməʊtɪˈveɪʃn/",
+          "meaning": "động lực nội tại",
+          "example": "Curiosity fosters strong intrinsic motivation in young learners.",
+          "example_vi": "Sự tò mò nuôi dưỡng động lực nội tại mạnh mẽ ở người học nhỏ tuổi.",
+          "img": "🔥",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ động lực xuất phát từ niềm yêu thích và giá trị tự thân của công việc; đối lập trực tiếp với 'extrinsic motivation' (động lực ngoại tại như tiền thưởng, điểm số).",
+          "ieltsUse": "Writing Task 2 Band 8.0+ khi tranh luận về thưởng phạt trong giáo dục và chính sách lương thưởng tại doanh nghiệp.",
+          "pitfall": "Nhớ cặp đối lập chuẩn: 'intrinsic' (bên trong, tự thân) vs 'extrinsic' (bên ngoài, vật chất/điểm số).",
+          "examples": [
+            {
+              "en": "Curiosity fosters strong intrinsic motivation in young learners.",
+              "vi": "Sự tò mò nuôi dưỡng động lực nội tại mạnh mẽ ở người học nhỏ tuổi."
+            },
+            {
+              "en": "Relying exclusively on cash bonuses can unintentionally weaken employees' intrinsic motivation and creative problem-solving.",
+              "vi": "Chỉ dựa vào tiền thưởng có thể vô tình làm suy yếu động lực nội tại và khả năng giải quyết vấn đề sáng tạo của nhân viên."
+            }
+          ],
+          "synonyms": [
+            "internal drive",
+            "self-motivation"
+          ],
+          "antonyms": [
+            "extrinsic motivation"
+          ]
+        },
+        {
+          "phrase": "alleviate psychological distress",
+          "ipa": "/əˈliːvieɪt ˌsaɪkəˈlɒdʒɪkl dɪˈstres/",
+          "meaning": "làm dịu nỗi đau khổ tâm lý",
+          "example": "Affordable community counselling can alleviate psychological distress.",
+          "example_vi": "Dịch vụ tư vấn cộng đồng chi phí hợp lý có thể làm dịu nỗi đau khổ tâm lý.",
+          "img": "🕊️",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Động từ 'alleviate' (làm giảm nhẹ cơn đau/gánh nặng) kết hợp rất trang trọng với 'psychological distress / suffering / symptoms'.",
+          "ieltsUse": "Collocation học thuật C1 dùng xuất sắc trong Writing Task 2 về đầu tư ngân sách cho dịch vụ sức khỏe tâm thần công cộng.",
+          "examples": [
+            {
+              "en": "Affordable community counselling can alleviate psychological distress.",
+              "vi": "Dịch vụ tư vấn cộng đồng chi phí hợp lý có thể làm dịu nỗi đau khổ tâm lý."
+            },
+            {
+              "en": "Integrating mental health clinics into primary care centres helps alleviate psychological distress before conditions become severe.",
+              "vi": "Tích hợp phòng khám tâm lý vào các trung tâm y tế cơ sở giúp làm dịu nỗi đau khổ tâm lý trước khi tình trạng trở nên nghiêm trọng."
+            }
+          ],
+          "synonyms": [
+            "ease emotional suffering",
+            "relieve mental strain"
+          ]
+        }
+      ]
+    }
+  ]
+}

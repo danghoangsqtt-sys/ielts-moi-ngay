@@ -1,0 +1,2081 @@
+{
+  "topic": "globalisation",
+  "vi": "Toàn cầu hoá và hội nhập",
+  "en": "Globalisation & World Affairs",
+  "emoji": "🌐",
+  "lessons": [
+    {
+      "lesson": "Globalisation & World Affairs · A2",
+      "topic": "globalisation",
+      "level": "A2",
+      "vocab": [
+        {
+          "word": "international",
+          "ipa": "/ˌɪntəˈnæʃnəl/",
+          "pos": "adj",
+          "meaning": "quốc tế",
+          "example": "She works for an international software company.",
+          "example_vi": "Cô ấy làm việc cho một công ty phần mềm quốc tế.",
+          "img": "🌍",
+          "posVi": "Tính từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Mô tả hoạt động, tổ chức hoặc sự kiện liên quan từ hai quốc gia trở lên ('international trade/flight/law/cooperation').",
+          "ieltsUse": "Speaking Part 1–3 (Travel, Work, Education) & Writing Task 2 về hợp tác quốc tế trong biến đổi khí hậu hoặc thương mại.",
+          "pitfall": "Phân biệt 'international' (giữa nhiều quốc gia) với 'foreign' (thuộc nước ngoài so với nước mình).",
+          "examples": [
+            {
+              "en": "She works for an international software company.",
+              "vi": "Cô ấy làm việc cho một công ty phần mềm quốc tế."
+            },
+            {
+              "en": "Hosting international sporting events can boost a city's global profile, although construction costs are often enormous.",
+              "vi": "Đăng cai các sự kiện thể thao quốc tế có thể nâng cao hình ảnh toàn cầu của một thành phố, dù chi phí xây dựng thường rất lớn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "international trade",
+              "vi": "thương mại quốc tế"
+            },
+            {
+              "phrase": "international cooperation",
+              "vi": "hợp tác quốc tế"
+            }
+          ],
+          "synonyms": [
+            "global",
+            "worldwide",
+            "cross-border"
+          ],
+          "antonyms": [
+            "domestic",
+            "local"
+          ],
+          "family": [
+            "internationally (adv)",
+            "nation (n)"
+          ]
+        },
+        {
+          "word": "border",
+          "ipa": "/ˈbɔːdə/",
+          "pos": "n",
+          "meaning": "biên giới",
+          "example": "Trucks carry fresh fruit across the border every morning.",
+          "example_vi": "Xe tải chở trái cây tươi qua biên giới mỗi sáng.",
+          "img": "🚧",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ đường ranh giới giữa hai quốc gia hoặc vùng lãnh thổ; đi với 'cross a border', 'border control', 'on the border between A and B'.",
+          "ieltsUse": "Speaking Part 2 (Travel) & Writing Task 2 về thương mại xuyên biên giới, di cư và an ninh quốc gia.",
+          "examples": [
+            {
+              "en": "Trucks carry fresh fruit across the border every morning.",
+              "vi": "Xe tải chở trái cây tươi qua biên giới mỗi sáng."
+            },
+            {
+              "en": "Digital communication allows teams to collaborate seamlessly across national borders without travelling by air.",
+              "vi": "Truyền thông số cho phép các nhóm hợp tác liền mạch xuyên biên giới quốc gia mà không cần di chuyển bằng máy bay."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "border control",
+              "vi": "kiểm soát biên giới"
+            },
+            {
+              "phrase": "across national borders",
+              "vi": "xuyên biên giới quốc gia"
+            }
+          ],
+          "synonyms": [
+            "frontier",
+            "boundary"
+          ],
+          "family": [
+            "border (v)",
+            "cross-border (adj)"
+          ]
+        },
+        {
+          "word": "passport",
+          "ipa": "/ˈpɑːspɔːt/",
+          "pos": "n",
+          "meaning": "hộ chiếu",
+          "example": "Remember to check your passport before booking a flight abroad.",
+          "example_vi": "Hãy nhớ kiểm tra hộ chiếu trước khi đặt vé bay ra nước ngoài.",
+          "img": "🛂",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Động từ chuẩn đi cùng: 'renew / apply for / hold / show a passport'. Nghĩa bóng còn chỉ 'tấm vé thông hành' ('a passport to success').",
+          "ieltsUse": "Listening Part 1 (Travel/Immigration) & Speaking Part 1/2 khi nói về du lịch nước ngoài và du học.",
+          "pitfall": "Phân biệt 'passport' (hộ chiếu do nước mình cấp) với 'visa' (thị thực nhập cảnh do nước đến cấp).",
+          "examples": [
+            {
+              "en": "Remember to check your passport before booking a flight abroad.",
+              "vi": "Hãy nhớ kiểm tra hộ chiếu trước khi đặt vé bay ra nước ngoài."
+            },
+            {
+              "en": "Electronic passport gates at major airports have significantly shortened waiting times for international passengers.",
+              "vi": "Các cổng kiểm soát hộ chiếu điện tử tại những sân bay lớn đã rút ngắn đáng kể thời gian chờ đợi cho hành khách quốc tế."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "renew a passport",
+              "vi": "gia hạn hộ chiếu"
+            },
+            {
+              "phrase": "passport control",
+              "vi": "khu vực kiểm tra hộ chiếu"
+            }
+          ],
+          "synonyms": [
+            "travel document"
+          ],
+          "family": [
+            "port (n)"
+          ]
+        },
+        {
+          "word": "foreign",
+          "ipa": "/ˈfɒrən/",
+          "pos": "adj",
+          "meaning": "nước ngoài, ngoại quốc",
+          "example": "Learning a foreign language opens doors to new cultures.",
+          "example_vi": "Học một ngoại ngữ mở ra cánh cửa đến những nền văn hóa mới.",
+          "img": "🗺️",
+          "posVi": "Tính từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Đứng trước danh từ ('foreign language/currency/investment/policy'). Chú ý chữ 'g' câm trong phát âm /ˈfɒrən/.",
+          "ieltsUse": "Writing Task 2 về học ngoại ngữ sớm, đầu tư nước ngoài và ảnh hưởng của phim ảnh ngoại nhập.",
+          "pitfall": "Lưu ý chính tả dễ sai: f-o-r-e-i-g-n (e đứng trước i, không viết 'foriegn') và chữ 'g' hoàn toàn câm.",
+          "examples": [
+            {
+              "en": "Learning a foreign language opens doors to new cultures.",
+              "vi": "Học một ngoại ngữ mở ra cánh cửa đến những nền văn hóa mới."
+            },
+            {
+              "en": "Foreign investment in manufacturing has created thousands of skilled engineering jobs in rapidly growing Asian economies.",
+              "vi": "Đầu tư nước ngoài vào lĩnh vực sản xuất đã tạo ra hàng nghìn việc làm kỹ thuật lành nghề tại các nền kinh tế châu Á đang tăng trưởng nhanh."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "foreign language",
+              "vi": "ngoại ngữ"
+            },
+            {
+              "phrase": "foreign currency",
+              "vi": "ngoại tệ"
+            }
+          ],
+          "synonyms": [
+            "overseas",
+            "external"
+          ],
+          "antonyms": [
+            "domestic",
+            "native"
+          ],
+          "family": [
+            "foreigner (n)"
+          ]
+        },
+        {
+          "word": "global",
+          "ipa": "/ˈɡləʊbl/",
+          "pos": "adj",
+          "meaning": "toàn cầu",
+          "example": "Climate change is a serious global problem.",
+          "example_vi": "Biến đổi khí hậu là một vấn đề toàn cầu nghiêm trọng.",
+          "img": "🌐",
+          "posVi": "Tính từ",
+          "level": "A2",
+          "register": "formal",
+          "usage": "Bao quát toàn thế giới ('global economy/warming/village/network'). Rất hay dùng trong mở bài và luận điểm Writing Task 2.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về các thách thức chung của nhân loại (khí hậu, y tế, kinh tế).",
+          "examples": [
+            {
+              "en": "Climate change is a serious global problem.",
+              "vi": "Biến đổi khí hậu là một vấn đề toàn cầu nghiêm trọng."
+            },
+            {
+              "en": "Because modern financial markets are deeply linked, an economic slowdown in one major country can quickly trigger a global recession.",
+              "vi": "Do các thị trường tài chính hiện đại liên kết sâu sắc, đà suy giảm kinh tế ở một nước lớn có thể nhanh chóng châm ngòi cho suy thoái toàn cầu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "global economy",
+              "vi": "nền kinh tế toàn cầu"
+            },
+            {
+              "phrase": "global issue",
+              "vi": "vấn đề toàn cầu"
+            }
+          ],
+          "synonyms": [
+            "worldwide",
+            "international",
+            "planetary"
+          ],
+          "antonyms": [
+            "local",
+            "regional"
+          ],
+          "family": [
+            "globe (n)",
+            "globally (adv)",
+            "globalisation (n)"
+          ]
+        },
+        {
+          "word": "import",
+          "ipa": "/ɪmˈpɔːt/",
+          "pos": "v, n",
+          "meaning": "nhập khẩu",
+          "example": "Many European countries import coffee and tea from Asia.",
+          "example_vi": "Nhiều nước châu Âu nhập khẩu cà phê và trà từ châu Á.",
+          "img": "📦",
+          "posVi": "Ngoại động từ · Danh từ đếm được",
+          "level": "A2",
+          "register": "formal",
+          "usage": "Động từ nhấn âm hai (/ɪmˈpɔːt/): 'import goods from + nước'; danh từ nhấn âm một (/ˈɪmpɔːt/): 'agricultural imports'.",
+          "ieltsUse": "Writing Task 1 (biểu đồ thương mại) & Writing Task 2 về thực phẩm nhập khẩu (food miles) vs sản phẩm nội địa.",
+          "pitfall": "Chú ý đổi trọng âm theo từ loại: ĐỘNG TỪ là im-PORT (/ɪmˈpɔːt/), DANH TỪ là IM-port (/ˈɪmpɔːt/).",
+          "examples": [
+            {
+              "en": "Many European countries import coffee and tea from Asia.",
+              "vi": "Nhiều nước châu Âu nhập khẩu cà phê và trà từ châu Á."
+            },
+            {
+              "en": "Relying too heavily on imported food can leave a nation vulnerable when international shipping routes are disrupted.",
+              "vi": "Phụ thuộc quá mức vào thực phẩm nhập khẩu có thể khiến một quốc gia dễ bị tổn thương khi các tuyến vận tải biển quốc tế bị gián đoạn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "import goods from",
+              "vi": "nhập khẩu hàng hóa từ"
+            },
+            {
+              "phrase": "imported food",
+              "vi": "thực phẩm nhập khẩu"
+            }
+          ],
+          "synonyms": [
+            "bring in",
+            "buy from abroad"
+          ],
+          "antonyms": [
+            "export"
+          ],
+          "family": [
+            "importer (n)",
+            "imported (adj)"
+          ]
+        },
+        {
+          "word": "export",
+          "ipa": "/ɪkˈspɔːt/",
+          "pos": "v, n",
+          "meaning": "xuất khẩu",
+          "example": "Vietnam exports rice, coffee, and electronics worldwide.",
+          "example_vi": "Việt Nam xuất khẩu gạo, cà phê và thiết bị điện tử ra toàn thế giới.",
+          "img": "🚢",
+          "posVi": "Ngoại động từ · Danh từ đếm được",
+          "level": "A2",
+          "register": "formal",
+          "usage": "Động từ nhấn âm hai (/ɪkˈspɔːt/): 'export products to + nước'; danh từ nhấn âm một (/ˈekspɔːt/): 'major exports', 'export market'.",
+          "ieltsUse": "Writing Task 1 (biểu đồ kim ngạch xuất khẩu) & Writing Task 2 về tăng trưởng kinh tế và thương mại toàn cầu.",
+          "examples": [
+            {
+              "en": "Vietnam exports rice, coffee, and electronics worldwide.",
+              "vi": "Việt Nam xuất khẩu gạo, cà phê và thiết bị điện tử ra toàn thế giới."
+            },
+            {
+              "en": "Diversifying export markets helps developing economies stay resilient if demand drops in a single trading partner.",
+              "vi": "Đa dạng hóa thị trường xuất khẩu giúp các nền kinh tế đang phát triển giữ vững sức chống chịu nếu nhu cầu giảm tại một đối tác thương mại."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "export market",
+              "vi": "thị trường xuất khẩu"
+            },
+            {
+              "phrase": "major exports",
+              "vi": "các mặt hàng xuất khẩu chủ lực"
+            }
+          ],
+          "synonyms": [
+            "ship abroad",
+            "sell overseas"
+          ],
+          "antonyms": [
+            "import"
+          ],
+          "family": [
+            "exporter (n)",
+            "exportation (n)"
+          ]
+        },
+        {
+          "word": "language",
+          "ipa": "/ˈlæŋɡwɪdʒ/",
+          "pos": "n",
+          "meaning": "ngôn ngữ",
+          "example": "English is widely used as a common language in business.",
+          "example_vi": "Tiếng Anh được sử dụng rộng rãi như một ngôn ngữ chung trong kinh doanh.",
+          "img": "🗣️",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Đếm được khi chỉ một ngôn ngữ cụ thể ('speak three languages', 'minority languages'); không đếm được khi chỉ ngôn ngữ nói chung ('language barrier').",
+          "ieltsUse": "Writing Task 2 kinh điển về sự mai một của các ngôn ngữ thiểu số và vai trò của tiếng Anh toàn cầu.",
+          "examples": [
+            {
+              "en": "English is widely used as a common language in business.",
+              "vi": "Tiếng Anh được sử dụng rộng rãi như một ngôn ngữ chung trong kinh doanh."
+            },
+            {
+              "en": "Preserving indigenous languages is essential because every language carries unique historical knowledge and cultural traditions.",
+              "vi": "Bảo tồn các ngôn ngữ bản địa là điều thiết yếu vì mỗi ngôn ngữ đều mang trong mình tri thức lịch sử và truyền thống văn hóa độc đáo."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "language barrier",
+              "vi": "rào cản ngôn ngữ"
+            },
+            {
+              "phrase": "minority language",
+              "vi": "ngôn ngữ thiểu số"
+            }
+          ],
+          "synonyms": [
+            "tongue",
+            "speech",
+            "dialect"
+          ],
+          "family": [
+            "linguistic (adj)",
+            "bilingual (adj)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "around the world",
+          "ipa": "/əˈraʊnd ðə wɜːld/",
+          "meaning": "trên khắp thế giới",
+          "example": "Students around the world can now attend free online lectures.",
+          "example_vi": "Học sinh trên khắp thế giới giờ đây có thể tham dự các bài giảng trực tuyến miễn phí.",
+          "img": "🌎",
+          "posVi": "Cụm giới từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dùng sau danh từ hoặc cuối câu ('people around the world', 'travel around the world'); dạng đồng nghĩa trang trọng hơn là 'across the globe'.",
+          "ieltsUse": "Speaking Part 1–3 & Writing Task 2 — cụm tự nhiên khi khái quát xu hướng toàn cầu.",
+          "examples": [
+            {
+              "en": "Students around the world can now attend free online lectures.",
+              "vi": "Học sinh trên khắp thế giới giờ đây có thể tham dự các bài giảng trực tuyến miễn phí."
+            },
+            {
+              "en": "Rapid internet expansion allows independent musicians to reach loyal listeners around the world without a major record label.",
+              "vi": "Sự mở rộng nhanh chóng của internet cho phép các nhạc sĩ độc lập tiếp cận khán giả trung thành trên khắp thế giới mà không cần hãng đĩa lớn."
+            }
+          ],
+          "synonyms": [
+            "across the globe",
+            "worldwide"
+          ]
+        },
+        {
+          "phrase": "cross the border",
+          "ipa": "/krɒs ðə ˈbɔːdə/",
+          "meaning": "vượt biên giới, qua biên giới",
+          "example": "Thousands of commuters cross the border every day for work.",
+          "example_vi": "Hàng nghìn người đi làm vượt biên giới mỗi ngày để làm việc.",
+          "img": "🚆",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Động từ 'cross' đi trực tiếp với tân ngữ 'the border' (KHÔNG thêm giới từ 'over' thừa; có thể nói 'cross the border into + nước').",
+          "ieltsUse": "Speaking Part 2 (Travel) & Writing/Reading về di cư lao động, thương mại vùng biên và du lịch.",
+          "pitfall": "Không dùng 'pass the border' khi nói đi qua biên giới — tiếng Anh chuẩn dùng 'cross the border'.",
+          "examples": [
+            {
+              "en": "Thousands of commuters cross the border every day for work.",
+              "vi": "Hàng nghìn người đi làm vượt biên giới mỗi ngày để làm việc."
+            },
+            {
+              "en": "Air pollution and river waste easily cross national borders, meaning environmental protection requires joint regional action.",
+              "vi": "Ô nhiễm không khí và rác thải sông ngòi dễ dàng vượt qua biên giới quốc gia, đồng nghĩa bảo vệ môi trường đòi hỏi hành động chung của cả khu vực."
+            }
+          ],
+          "synonyms": [
+            "pass through border control",
+            "travel across frontiers"
+          ]
+        },
+        {
+          "phrase": "foreign trade",
+          "ipa": "/ˈfɒrən treɪd/",
+          "meaning": "ngoại thương, thương mại nước ngoài",
+          "example": "Foreign trade brings cheaper goods and new technology to consumers.",
+          "example_vi": "Ngoại thương mang lại hàng hóa rẻ hơn và công nghệ mới cho người tiêu dùng.",
+          "img": "💱",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "A2",
+          "register": "formal",
+          "usage": "Không đếm được (không dùng 'a foreign trade'). Chỉ hoạt động trao đổi hàng hóa và dịch vụ giữa một nước với các nước khác.",
+          "ieltsUse": "Writing Task 2 về lợi ích và mặt trái của thương mại quốc tế đối với doanh nghiệp nhỏ trong nước.",
+          "examples": [
+            {
+              "en": "Foreign trade brings cheaper goods and new technology to consumers.",
+              "vi": "Ngoại thương mang lại hàng hóa rẻ hơn và công nghệ mới cho người tiêu dùng."
+            },
+            {
+              "en": "Expanding foreign trade has lifted millions of workers out of poverty, yet it can also challenge small local workshops.",
+              "vi": "Mở rộng ngoại thương đã đưa hàng triệu lao động thoát nghèo, nhưng nó cũng có thể tạo thách thức cho các xưởng sản xuất địa phương nhỏ."
+            }
+          ],
+          "synonyms": [
+            "international trade",
+            "overseas commerce"
+          ]
+        },
+        {
+          "phrase": "local products",
+          "ipa": "/ˈləʊkl ˈprɒdʌkts/",
+          "meaning": "sản phẩm địa phương",
+          "example": "Buying local products supports farmers in our own region.",
+          "example_vi": "Mua sản phẩm địa phương giúp hỗ trợ nông dân trong chính khu vực của chúng ta.",
+          "img": "🧺",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Thường dùng đối lập với 'imported goods' hoặc 'foreign brands' trong bài luận bàn về tiêu dùng bền vững và bảo vệ nghề truyền thống.",
+          "ieltsUse": "Writing Task 2 kinh điển: nên mua hàng nhập khẩu giá rẻ hay ủng hộ sản phẩm nội địa (local products)?",
+          "examples": [
+            {
+              "en": "Buying local products supports farmers in our own region.",
+              "vi": "Mua sản phẩm địa phương giúp hỗ trợ nông dân trong chính khu vực của chúng ta."
+            },
+            {
+              "en": "Choosing seasonal local products reduces transport emissions and keeps more income circulating inside small rural towns.",
+              "vi": "Lựa chọn sản phẩm địa phương theo mùa giúp giảm khí thải vận chuyển và giữ nhiều thu nhập hơn lưu thông trong các thị trấn nông thôn nhỏ."
+            }
+          ],
+          "synonyms": [
+            "domestic goods",
+            "locally made items"
+          ],
+          "antonyms": [
+            "imported goods"
+          ]
+        },
+        {
+          "phrase": "international travel",
+          "ipa": "/ˌɪntəˈnæʃnəl ˈtrævl/",
+          "meaning": "du lịch / đi lại quốc tế",
+          "example": "Affordable flights have made international travel much more common.",
+          "example_vi": "Các chuyến bay giá hợp lý đã khiến việc đi lại quốc tế phổ biến hơn nhiều.",
+          "img": "✈️",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "'Travel' là danh từ KHÔNG đếm được (không viết 'an international travel' — nếu muốn đếm được hãy dùng 'an international trip').",
+          "ieltsUse": "Speaking Part 1/3 & Writing Task 2 về tác động của du lịch quốc tế đến văn hóa và lượng khí thải hàng không.",
+          "pitfall": "Lỗi cực hay gặp: viết 'many international travels' — ĐÚNG là 'international travel' (không 's') hoặc 'international trips'.",
+          "examples": [
+            {
+              "en": "Affordable flights have made international travel much more common.",
+              "vi": "Các chuyến bay giá hợp lý đã khiến việc đi lại quốc tế phổ biến hơn nhiều."
+            },
+            {
+              "en": "While international travel fosters mutual understanding between cultures, frequent short-haul flying adds considerably to carbon emissions.",
+              "vi": "Dù du lịch quốc tế thúc đẩy sự hiểu biết lẫn nhau giữa các nền văn hóa, việc bay chặng ngắn thường xuyên lại làm tăng đáng kể lượng khí thải carbon."
+            }
+          ],
+          "synonyms": [
+            "overseas travel",
+            "global tourism"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Globalisation & World Affairs · B1",
+      "topic": "globalisation",
+      "level": "B1",
+      "vocab": [
+        {
+          "word": "multicultural",
+          "ipa": "/ˌmʌltiˈkʌltʃərəl/",
+          "pos": "adj",
+          "meaning": "đa văn hóa",
+          "example": "London is famous for its vibrant multicultural neighbourhoods.",
+          "example_vi": "Luân Đôn nổi tiếng với những khu phố đa văn hóa sôi động.",
+          "img": "🏮",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Mô tả xã hội, thành phố, lớp học hoặc nơi làm việc có nhiều cộng đồng văn hóa cùng chung sống ('a multicultural society/city/workplace').",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về nhập cư, sống tại thành phố đa văn hóa và lợi ích/thách thức hòa nhập.",
+          "examples": [
+            {
+              "en": "London is famous for its vibrant multicultural neighbourhoods.",
+              "vi": "Luân Đôn nổi tiếng với những khu phố đa văn hóa sôi động."
+            },
+            {
+              "en": "Growing up in a multicultural society teaches young people tolerance, curiosity, and respect for diverse traditions.",
+              "vi": "Lớn lên trong một xã hội đa văn hóa dạy cho người trẻ lòng bao dung, sự tò mò và tôn trọng các truyền thống đa dạng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a multicultural society",
+              "vi": "một xã hội đa văn hóa"
+            },
+            {
+              "phrase": "multicultural workplace",
+              "vi": "môi trường làm việc đa văn hóa"
+            }
+          ],
+          "synonyms": [
+            "culturally diverse",
+            "cosmopolitan"
+          ],
+          "antonyms": [
+            "monocultural"
+          ],
+          "family": [
+            "multiculturalism (n)",
+            "culture (n)"
+          ]
+        },
+        {
+          "word": "migration",
+          "ipa": "/maɪˈɡreɪʃn/",
+          "pos": "n",
+          "meaning": "sự di cư",
+          "example": "Economic opportunities are a major driver of global migration.",
+          "example_vi": "Cơ hội kinh tế là động lực lớn thúc đẩy sự di cư toàn cầu.",
+          "img": "🧳",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Từ bao quát chỉ sự di chuyển dân cư (cả trong nước 'rural-to-urban migration' lẫn xuyên quốc gia). Phân biệt với 'immigration' (nhập cư vào) và 'emigration' (di cư đi).",
+          "ieltsUse": "Writing Task 2 & Reading về đô thị hóa, thiếu hụt lao động và chính sách di trú quốc tế.",
+          "pitfall": "Phân biệt 3 từ cùng gốc: 'migration' (di cư nói chung), 'immigration' (nhập cư vào nước đến), 'emigration' (rời khỏi nước gốc).",
+          "examples": [
+            {
+              "en": "Economic opportunities are a major driver of global migration.",
+              "vi": "Cơ hội kinh tế là động lực lớn thúc đẩy sự di cư toàn cầu."
+            },
+            {
+              "en": "Skilled migration can ease labour shortages in ageing economies, provided that host countries recognise foreign qualifications fairly.",
+              "vi": "Di cư lao động có tay nghề có thể giảm bớt tình trạng thiếu hụt nhân lực ở các nền kinh tế già hóa, miễn là nước tiếp nhận công nhận bằng cấp nước ngoài công bằng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "skilled migration",
+              "vi": "di cư lao động lành nghề"
+            },
+            {
+              "phrase": "rural-to-urban migration",
+              "vi": "di cư từ nông thôn ra thành thị"
+            }
+          ],
+          "synonyms": [
+            "population movement",
+            "relocation"
+          ],
+          "family": [
+            "migrate (v)",
+            "migrant (n)",
+            "immigration (n)"
+          ]
+        },
+        {
+          "word": "cooperation",
+          "ipa": "/kəʊˌɒpəˈreɪʃn/",
+          "pos": "n",
+          "meaning": "sự hợp tác",
+          "example": "Solving ocean pollution demands close international cooperation.",
+          "example_vi": "Giải quyết ô nhiễm đại dương đòi hỏi sự hợp tác quốc tế chặt chẽ.",
+          "img": "🤝",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Không đếm được (không thêm 's'). Đi với giới từ 'between A and B' hoặc 'with + đối tác' ('in cooperation with').",
+          "ieltsUse": "Writing Task 2 về ứng phó đại dịch, biến đổi khí hậu, nghiên cứu không gian và thương mại khu vực.",
+          "pitfall": "Tránh viết 'cooperations' số nhiều hoặc 'a close cooperation' — hãy dùng 'close cooperation' (không mạo từ 'a').",
+          "examples": [
+            {
+              "en": "Solving ocean pollution demands close international cooperation.",
+              "vi": "Giải quyết ô nhiễm đại dương đòi hỏi sự hợp tác quốc tế chặt chẽ."
+            },
+            {
+              "en": "Scientific cooperation across universities worldwide accelerated the development of safe vaccines in record time.",
+              "vi": "Sự hợp tác khoa học giữa các trường đại học trên toàn thế giới đã đẩy nhanh quá trình phát triển vắc-xin an toàn trong thời gian kỷ lục."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "close cooperation",
+              "vi": "sự hợp tác chặt chẽ"
+            },
+            {
+              "phrase": "in cooperation with",
+              "vi": "phối hợp / hợp tác với"
+            }
+          ],
+          "synonyms": [
+            "collaboration",
+            "partnership",
+            "joint effort"
+          ],
+          "antonyms": [
+            "rivalry",
+            "confrontation"
+          ],
+          "family": [
+            "cooperate (v)",
+            "cooperative (adj)"
+          ]
+        },
+        {
+          "word": "citizen",
+          "ipa": "/ˈsɪtɪzn/",
+          "pos": "n",
+          "meaning": "công dân",
+          "example": "Every citizen has both legal rights and civic duties.",
+          "example_vi": "Mỗi công dân đều có cả quyền lợi pháp lý lẫn nghĩa vụ công dân.",
+          "img": "🪪",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Chỉ người mang quốc tịch hợp pháp của một nước hoặc cư dân một thành phố ('ordinary citizens', 'senior citizens', 'global citizen').",
+          "ieltsUse": "Writing Task 2 khi thay thế từ 'people' lặp đi lặp lại trong các bài luận về chính phủ, pháp luật và xã hội.",
+          "examples": [
+            {
+              "en": "Every citizen has both legal rights and civic duties.",
+              "vi": "Mỗi công dân đều có cả quyền lợi pháp lý lẫn nghĩa vụ công dân."
+            },
+            {
+              "en": "Transparent public institutions encourage ordinary citizens to participate actively in local decision-making.",
+              "vi": "Các thể chế công minh bạch khuyến khích người dân bình thường tham gia tích cực vào quá trình ra quyết định ở địa phương."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "ordinary citizens",
+              "vi": "người dân bình thường"
+            },
+            {
+              "phrase": "law-abiding citizen",
+              "vi": "công dân tuân thủ pháp luật"
+            }
+          ],
+          "synonyms": [
+            "resident",
+            "national",
+            "inhabitant"
+          ],
+          "family": [
+            "citizenship (n)",
+            "civic (adj)"
+          ]
+        },
+        {
+          "word": "currency",
+          "ipa": "/ˈkʌrənsi/",
+          "pos": "n",
+          "meaning": "tiền tệ",
+          "example": "You should exchange some local currency before arriving at the airport.",
+          "example_vi": "Bạn nên đổi một ít tiền tệ địa phương trước khi đến sân bay.",
+          "img": "💶",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Chỉ hệ thống tiền của một quốc gia hoặc khu vực ('foreign/local/single/digital currency', 'currency exchange rate').",
+          "ieltsUse": "Speaking Part 1/2 (Travel) & Writing Task 2 về thanh toán không tiền mặt, kinh tế toàn cầu và đồng tiền chung.",
+          "examples": [
+            {
+              "en": "You should exchange some local currency before arriving at the airport.",
+              "vi": "Bạn nên đổi một ít tiền tệ địa phương trước khi đến sân bay."
+            },
+            {
+              "en": "Sudden fluctuations in currency exchange rates can complicate long-term planning for export-oriented small businesses.",
+              "vi": "Những biến động đột ngột về tỷ giá tiền tệ có thể gây khó khăn cho việc lập kế hoạch dài hạn của các doanh nghiệp nhỏ hướng tới xuất khẩu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "exchange currency",
+              "vi": "đổi ngoại tệ"
+            },
+            {
+              "phrase": "digital currency",
+              "vi": "tiền tệ kỹ thuật số"
+            }
+          ],
+          "synonyms": [
+            "legal tender",
+            "money",
+            "monetary unit"
+          ],
+          "family": [
+            "current (adj)"
+          ]
+        },
+        {
+          "word": "agreement",
+          "ipa": "/əˈɡriːmənt/",
+          "pos": "n",
+          "meaning": "thỏa thuận, hiệp định",
+          "example": "The two governments signed a landmark trade agreement.",
+          "example_vi": "Hai chính phủ đã ký một hiệp định thương mại mang tính bước ngoặt.",
+          "img": "📝",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Khi đếm được chỉ văn bản hiệp định ('sign / reach / honour / breach an agreement'); không đếm được khi chỉ sự đồng thuận ('in agreement with').",
+          "ieltsUse": "Writing Task 2 & Reading về hiệp định khí hậu, thương mại tự do và đàm phán ngoại giao.",
+          "pitfall": "Động từ chuẩn đi với 'agreement' là 'reach/sign an agreement', tránh dịch sát thành 'make an agreement' trong văn bản trang trọng.",
+          "examples": [
+            {
+              "en": "The two governments signed a landmark trade agreement.",
+              "vi": "Hai chính phủ đã ký một hiệp định thương mại mang tính bước ngoặt."
+            },
+            {
+              "en": "Reaching a binding international agreement on plastic reduction requires compromises between wealthy and developing nations.",
+              "vi": "Đạt được một hiệp định quốc tế có tính ràng buộc về giảm nhựa đòi hỏi sự thỏa hiệp giữa các quốc gia giàu có và đang phát triển."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "reach an agreement",
+              "vi": "đạt được thỏa thuận"
+            },
+            {
+              "phrase": "sign an agreement",
+              "vi": "ký kết hiệp định"
+            }
+          ],
+          "synonyms": [
+            "treaty",
+            "accord",
+            "pact"
+          ],
+          "antonyms": [
+            "dispute",
+            "disagreement"
+          ],
+          "family": [
+            "agree (v)",
+            "agreeable (adj)",
+            "disagreement (n)"
+          ]
+        },
+        {
+          "word": "aid",
+          "ipa": "/eɪd/",
+          "pos": "n, v",
+          "meaning": "viện trợ, giúp đỡ",
+          "example": "Wealthy nations sent emergency aid after the earthquake.",
+          "example_vi": "Các quốc gia giàu có đã gửi viện trợ khẩn cấp sau trận động đất.",
+          "img": "🩹",
+          "posVi": "Danh từ không đếm được · Ngoại động từ",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Khi chỉ viện trợ quốc tế/tài chính là danh từ KHÔNG đếm được ('foreign/financial/humanitarian aid', 'provide/deliver aid to').",
+          "ieltsUse": "Writing Task 2 kinh điển: các nước phát triển nên viện trợ tài chính hay chuyển giao giáo dục và công nghệ cho nước nghèo?",
+          "pitfall": "Không viết 'financial aids' ở số nhiều khi nói về viện trợ — đúng phải là 'financial aid' (không đếm được).",
+          "examples": [
+            {
+              "en": "Wealthy nations sent emergency aid after the earthquake.",
+              "vi": "Các quốc gia giàu có đã gửi viện trợ khẩn cấp sau trận động đất."
+            },
+            {
+              "en": "Many economists argue that long-term investment in clean water and schools is more effective than short-term financial aid alone.",
+              "vi": "Nhiều nhà kinh tế cho rằng đầu tư dài hạn vào nước sạch và trường học hiệu quả hơn là chỉ viện trợ tài chính ngắn hạn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "foreign aid",
+              "vi": "viện trợ nước ngoài"
+            },
+            {
+              "phrase": "deliver emergency aid",
+              "vi": "chuyển giao viện trợ khẩn cấp"
+            }
+          ],
+          "synonyms": [
+            "assistance",
+            "relief",
+            "support"
+          ],
+          "family": [
+            "aide (n)"
+          ]
+        },
+        {
+          "word": "diversity",
+          "ipa": "/daɪˈvɜːsəti/",
+          "pos": "n",
+          "meaning": "sự đa dạng",
+          "example": "Cultural diversity makes international cities exciting places to live.",
+          "example_vi": "Sự đa dạng văn hóa khiến các thành phố quốc tế trở thành nơi đáng sống đầy thú vị.",
+          "img": "🌈",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Không đếm được; dùng rộng rãi cho văn hóa ('cultural diversity'), ngôn ngữ ('linguistic diversity') và sinh học ('biodiversity').",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về toàn cầu hóa, bảo tồn bản sắc văn hóa và đổi mới sáng tạo nơi công sở.",
+          "examples": [
+            {
+              "en": "Cultural diversity makes international cities exciting places to live.",
+              "vi": "Sự đa dạng văn hóa khiến các thành phố quốc tế trở thành nơi đáng sống đầy thú vị."
+            },
+            {
+              "en": "Companies that embrace diversity in hiring often generate more creative solutions because teams view problems from varied perspectives.",
+              "vi": "Các công ty đề cao sự đa dạng trong tuyển dụng thường tạo ra những giải pháp sáng tạo hơn vì đội ngũ nhìn nhận vấn đề từ nhiều góc độ khác nhau."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "cultural diversity",
+              "vi": "sự đa dạng văn hóa"
+            },
+            {
+              "phrase": "embrace diversity",
+              "vi": "đón nhận sự đa dạng"
+            }
+          ],
+          "synonyms": [
+            "variety",
+            "plurality",
+            "heterogeneity"
+          ],
+          "antonyms": [
+            "uniformity",
+            "homogeneity"
+          ],
+          "family": [
+            "diverse (adj)",
+            "diversify (v)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "cultural exchange",
+          "ipa": "/ˈkʌltʃərəl ɪksˈtʃeɪndʒ/",
+          "meaning": "giao lưu văn hóa",
+          "example": "Student programmes promote valuable cultural exchange between nations.",
+          "example_vi": "Các chương trình sinh viên thúc đẩy sự giao lưu văn hóa quý giá giữa các quốc gia.",
+          "img": "🎭",
+          "posVi": "Cụm danh từ không đếm được / đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Chỉ sự trao đổi hai chiều về ẩm thực, nghệ thuật, ngôn ngữ và lối sống; đi với 'promote / foster / encourage cultural exchange'.",
+          "ieltsUse": "Speaking Part 2/3 (Study abroad, Tourism) & Writing Task 2 về tác động tích cực của toàn cầu hóa.",
+          "examples": [
+            {
+              "en": "Student programmes promote valuable cultural exchange between nations.",
+              "vi": "Các chương trình sinh viên thúc đẩy sự giao lưu văn hóa quý giá giữa các quốc gia."
+            },
+            {
+              "en": "International film festivals create a welcoming space for cultural exchange, helping audiences appreciate unfamiliar ways of life.",
+              "vi": "Các liên hoan phim quốc tế tạo ra không gian cởi mở cho giao lưu văn hóa, giúp khán giả trân trọng những lối sống mới mẻ."
+            }
+          ],
+          "synonyms": [
+            "cross-cultural interaction",
+            "intercultural dialogue"
+          ]
+        },
+        {
+          "phrase": "global market",
+          "ipa": "/ˈɡləʊbl ˈmɑːkɪt/",
+          "meaning": "thị trường toàn cầu",
+          "example": "Small craft makers can now sell directly to the global market online.",
+          "example_vi": "Các nghệ nhân thủ công nhỏ giờ có thể bán thẳng ra thị trường toàn cầu qua mạng.",
+          "img": "📊",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Thường đi với mạo từ xác định 'the' ('compete in the global market', 'enter the global market', 'access to the global market').",
+          "ieltsUse": "Writing Task 2 về thương mại điện tử, cạnh tranh quốc tế và cơ hội cho doanh nghiệp vừa và nhỏ.",
+          "pitfall": "Luôn dùng mạo từ 'the' khi nói chung ('in the global market'), đừng bỏ trống thành 'in global market'.",
+          "examples": [
+            {
+              "en": "Small craft makers can now sell directly to the global market online.",
+              "vi": "Các nghệ nhân thủ công nhỏ giờ có thể bán thẳng ra thị trường toàn cầu qua mạng."
+            },
+            {
+              "en": "To remain competitive in the global market, domestic manufacturers must invest continuously in quality and green standards.",
+              "vi": "Để duy trì sức cạnh tranh trên thị trường toàn cầu, các nhà sản xuất trong nước phải liên tục đầu tư vào chất lượng và tiêu chuẩn xanh."
+            }
+          ],
+          "synonyms": [
+            "worldwide market",
+            "international marketplace"
+          ]
+        },
+        {
+          "phrase": "developing countries",
+          "ipa": "/dɪˈveləpɪŋ ˈkʌntriz/",
+          "meaning": "các nước đang phát triển",
+          "example": "Clean energy funding is urgently needed in developing countries.",
+          "example_vi": "Nguồn vốn cho năng lượng sạch đang rất cần thiết tại các nước đang phát triển.",
+          "img": "🏗️",
+          "posVi": "Cụm danh từ số nhiều",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Dùng thay cho cách nói kém trang trọng 'poor countries'; đối lập với 'developed countries / industrialised nations'.",
+          "ieltsUse": "Cụm chuẩn mực bắt buộc biết trong Writing Task 2 về bất bình đẳng toàn cầu, khí hậu, y tế và giáo dục.",
+          "pitfall": "Đừng nhầm 'developing countries' (đang phát triển) với 'developed countries' (đã phát triển) — sai một đuôi '-ing'/'-ed' là đảo ngược hoàn toàn ý câu!",
+          "examples": [
+            {
+              "en": "Clean energy funding is urgently needed in developing countries.",
+              "vi": "Nguồn vốn cho năng lượng sạch đang rất cần thiết tại các nước đang phát triển."
+            },
+            {
+              "en": "Many developing countries face the dual challenge of expanding industrial growth while simultaneously cutting carbon emissions.",
+              "vi": "Nhiều nước đang phát triển đối mặt với thách thức kép là vừa mở rộng tăng trưởng công nghiệp vừa đồng thời cắt giảm khí thải carbon."
+            }
+          ],
+          "synonyms": [
+            "emerging economies",
+            "low- and middle-income nations"
+          ],
+          "antonyms": [
+            "developed countries"
+          ]
+        },
+        {
+          "phrase": "humanitarian aid",
+          "ipa": "/hjuːˌmænɪˈteəriən eɪd/",
+          "meaning": "viện trợ nhân đạo",
+          "example": "Volunteers coordinated humanitarian aid for flood-affected villages.",
+          "example_vi": "Các tình nguyện viên điều phối viện trợ nhân đạo cho những ngôi làng bị ảnh hưởng bởi lũ lụt.",
+          "img": "🕊️",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Chỉ lương thực, thuốc men, nước sạch và nơi trú ẩn khẩn cấp sau thiên tai hoặc xung đột; đi với 'deliver / dispatch / coordinate humanitarian aid'.",
+          "ieltsUse": "Writing Task 2 & Listening/Reading học thuật về vai trò của các tổ chức quốc tế và ứng phó khủng hoảng.",
+          "examples": [
+            {
+              "en": "Volunteers coordinated humanitarian aid for flood-affected villages.",
+              "vi": "Các tình nguyện viên điều phối viện trợ nhân đạo cho những ngôi làng bị ảnh hưởng bởi lũ lụt."
+            },
+            {
+              "en": "International agencies work alongside local authorities to ensure humanitarian aid reaches remote communities quickly and fairly.",
+              "vi": "Các cơ quan quốc tế phối hợp cùng chính quyền địa phương để bảo đảm viện trợ nhân đạo đến được các cộng đồng hẻo lánh nhanh chóng và công bằng."
+            }
+          ],
+          "synonyms": [
+            "emergency relief",
+            "disaster assistance"
+          ]
+        },
+        {
+          "phrase": "global citizen",
+          "ipa": "/ˈɡləʊbl ˈsɪtɪzn/",
+          "meaning": "công dân toàn cầu",
+          "example": "Modern schools aim to prepare students to become responsible global citizens.",
+          "example_vi": "Trường học hiện đại hướng đến việc chuẩn bị cho học sinh trở thành những công dân toàn cầu có trách nhiệm.",
+          "img": "🎓",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Chỉ cá nhân có tư duy rộng mở, hiểu biết đa văn hóa và ý thức trách nhiệm với các vấn đề chung của thế giới.",
+          "ieltsUse": "Speaking Part 3 & Writing Task 2 về giáo dục hiện đại, học ngoại ngữ và du học.",
+          "examples": [
+            {
+              "en": "Modern schools aim to prepare students to become responsible global citizens.",
+              "vi": "Trường học hiện đại hướng đến việc chuẩn bị cho học sinh trở thành những công dân toàn cầu có trách nhiệm."
+            },
+            {
+              "en": "Studying world history alongside foreign languages helps teenagers see themselves as global citizens rather than isolated observers.",
+              "vi": "Học lịch sử thế giới song song với ngoại ngữ giúp thanh thiếu niên nhìn nhận bản thân như những công dân toàn cầu thay vì người ngoài cuộc tách biệt."
+            }
+          ],
+          "synonyms": [
+            "citizen of the world",
+            "cosmopolitan individual"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Globalisation & World Affairs · B2",
+      "topic": "globalisation",
+      "level": "B2",
+      "vocab": [
+        {
+          "word": "globalisation",
+          "ipa": "/ˌɡləʊbəlaɪˈzeɪʃn/",
+          "pos": "n",
+          "meaning": "toàn cầu hóa",
+          "example": "Globalisation has connected consumers with products from every continent.",
+          "example_vi": "Toàn cầu hóa đã kết nối người tiêu dùng với sản phẩm từ mọi châu lục.",
+          "img": "🌐",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Không đếm được; Anh-Anh viết 'globalisation' (Anh-Mỹ viết 'globalization' — giữ nhất quán một hệ chính tả trong bài thi IELTS).",
+          "ieltsUse": "Từ trung tâm của nhóm đề Writing Task 2 về hội nhập kinh tế, bản sắc văn hóa và chuỗi cung ứng toàn cầu.",
+          "pitfall": "Không viết 'the globalisation' khi nói chung về hiện tượng toàn cầu hóa (viết 'Globalisation has transformed...', KHÔNG dùng 'the').",
+          "examples": [
+            {
+              "en": "Globalisation has connected consumers with products from every continent.",
+              "vi": "Toàn cầu hóa đã kết nối người tiêu dùng với sản phẩm từ mọi châu lục."
+            },
+            {
+              "en": "Although globalisation has accelerated technological innovation and trade, critics warn that its financial rewards remain unevenly distributed.",
+              "vi": "Dù toàn cầu hóa đã đẩy nhanh đổi mới công nghệ và thương mại, giới phê bình cảnh báo rằng thành quả tài chính của nó vẫn phân bổ không đồng đều."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "economic globalisation",
+              "vi": "toàn cầu hóa kinh tế"
+            },
+            {
+              "phrase": "the pace of globalisation",
+              "vi": "tốc độ của quá trình toàn cầu hóa"
+            }
+          ],
+          "synonyms": [
+            "global integration",
+            "worldwide interconnectedness"
+          ],
+          "antonyms": [
+            "isolationism",
+            "localisation"
+          ],
+          "family": [
+            "global (adj)",
+            "globalise (v)",
+            "globalised (adj)"
+          ]
+        },
+        {
+          "word": "outsourcing",
+          "ipa": "/ˈaʊtsɔːsɪŋ/",
+          "pos": "n",
+          "meaning": "thuê ngoài (gia công nước ngoài)",
+          "example": "Many technology firms rely on outsourcing for customer support.",
+          "example_vi": "Nhiều hãng công nghệ dựa vào việc thuê ngoài cho bộ phận chăm sóc khách hàng.",
+          "img": "🏭",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ việc doanh nghiệp chuyển một phần sản xuất hoặc dịch vụ sang bên thứ ba, thường ở quốc gia có chi phí lao động thấp hơn.",
+          "ieltsUse": "Writing Task 2 & Reading về thị trường lao động toàn cầu, việc làm sản xuất và công ty đa quốc gia.",
+          "examples": [
+            {
+              "en": "Many technology firms rely on outsourcing for customer support.",
+              "vi": "Nhiều hãng công nghệ dựa vào việc thuê ngoài cho bộ phận chăm sóc khách hàng."
+            },
+            {
+              "en": "While outsourcing lowers production costs for multinational brands, it can cause sudden job losses in traditional manufacturing towns.",
+              "vi": "Trong khi thuê ngoài giúp giảm chi phí sản xuất cho các thương hiệu đa quốc gia, nó có thể gây mất việc đột ngột ở các thị trấn công nghiệp truyền thống."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "offshore outsourcing",
+              "vi": "thuê ngoài ở nước ngoài"
+            },
+            {
+              "phrase": "outsource manufacturing",
+              "vi": "thuê ngoài hoạt động sản xuất"
+            }
+          ],
+          "synonyms": [
+            "subcontracting",
+            "offshoring"
+          ],
+          "antonyms": [
+            "in-house production",
+            "reshoring"
+          ],
+          "family": [
+            "outsource (v)"
+          ]
+        },
+        {
+          "word": "multinational",
+          "ipa": "/ˌmʌltiˈnæʃnəl/",
+          "pos": "adj, n",
+          "meaning": "đa quốc gia",
+          "example": "Multinational corporations operate factories and offices across dozens of countries.",
+          "example_vi": "Các tập đoàn đa quốc gia vận hành nhà máy và văn phòng trên hàng chục quốc gia.",
+          "img": "🏢",
+          "posVi": "Tính từ · Danh từ đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Hay đi với 'corporation/company/firm' ('multinational corporations' = MNCs), hoặc dùng trực tiếp như danh từ ('major multinationals').",
+          "ieltsUse": "Writing Task 2 về trách nhiệm xã hội của doanh nghiệp lớn, thuế doanh nghiệp và ảnh hưởng tới cửa hàng địa phương.",
+          "pitfall": "Đừng viết gạch nối thừa trong tiếng Anh hiện đại chuẩn ('multinational corporation', không cần 'multi-national').",
+          "examples": [
+            {
+              "en": "Multinational corporations operate factories and offices across dozens of countries.",
+              "vi": "Các tập đoàn đa quốc gia vận hành nhà máy và văn phòng trên hàng chục quốc gia."
+            },
+            {
+              "en": "Governments should require multinational corporations to meet strict environmental and labour standards wherever they operate.",
+              "vi": "Các chính phủ nên yêu cầu các tập đoàn đa quốc gia tuân thủ nghiêm ngặt tiêu chuẩn môi trường và lao động ở bất cứ nơi nào họ hoạt động."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "multinational corporation",
+              "vi": "tập đoàn đa quốc gia"
+            },
+            {
+              "phrase": "multinational workforce",
+              "vi": "đội ngũ nhân sự đa quốc tịch"
+            }
+          ],
+          "synonyms": [
+            "transnational",
+            "global corporation"
+          ],
+          "antonyms": [
+            "domestic firm"
+          ],
+          "family": [
+            "nation (n)",
+            "national (adj)"
+          ]
+        },
+        {
+          "word": "diplomacy",
+          "ipa": "/dɪˈpləʊməsi/",
+          "pos": "n",
+          "meaning": "ngoại giao",
+          "example": "Patient diplomacy helped both countries resolve the trade dispute peacefully.",
+          "example_vi": "Ngoại giao kiên nhẫn đã giúp hai nước giải quyết tranh chấp thương mại một cách hòa bình.",
+          "img": "🕊️",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ nghệ thuật đàm phán và duy trì quan hệ giữa các quốc gia (hoặc sự khéo léo trong giao tiếp); đi với 'international/cultural/economic diplomacy'.",
+          "ieltsUse": "Writing Task 2 & Reading về quan hệ quốc tế, thể thao/văn hóa như cầu nối ngoại giao và giải quyết xung đột.",
+          "examples": [
+            {
+              "en": "Patient diplomacy helped both countries resolve the trade dispute peacefully.",
+              "vi": "Ngoại giao kiên nhẫn đã giúp hai nước giải quyết tranh chấp thương mại một cách hòa bình."
+            },
+            {
+              "en": "Cultural diplomacy through art exhibitions and student scholarships often builds trust where formal political talks stall.",
+              "vi": "Ngoại giao văn hóa thông qua triển lãm nghệ thuật và học bổng sinh viên thường xây dựng niềm tin ngay cả khi đàm phán chính trị chính thức bế tắc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "cultural diplomacy",
+              "vi": "ngoại giao văn hóa"
+            },
+            {
+              "phrase": "diplomatic relations",
+              "vi": "quan hệ ngoại giao"
+            }
+          ],
+          "synonyms": [
+            "international negotiation",
+            "statesmanship",
+            "tact"
+          ],
+          "family": [
+            "diplomat (n)",
+            "diplomatic (adj)"
+          ]
+        },
+        {
+          "word": "tariff",
+          "ipa": "/ˈtærɪf/",
+          "pos": "n",
+          "meaning": "thuế quan",
+          "example": "High tariffs on imported steel made construction materials more expensive.",
+          "example_vi": "Thuế quan cao đối với thép nhập khẩu khiến vật liệu xây dựng đắt đỏ hơn.",
+          "img": "📑",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ thuế đánh lên hàng hóa xuất nhập khẩu qua biên giới; đi với động từ chuẩn 'impose / lower / lift / remove tariffs on + hàng hóa'.",
+          "ieltsUse": "Writing Task 2 & Reading B2–C1 về thương mại tự do, bảo hộ sản xuất trong nước và giá cả tiêu dùng.",
+          "pitfall": "Chú ý chính tả: một chữ 'r' và hai chữ 'f' (t-a-r-i-f-f), không viết sai thành 'tarrif'.",
+          "examples": [
+            {
+              "en": "High tariffs on imported steel made construction materials more expensive.",
+              "vi": "Thuế quan cao đối với thép nhập khẩu khiến vật liệu xây dựng đắt đỏ hơn."
+            },
+            {
+              "en": "Reducing import tariffs on solar panels can speed up the transition to affordable renewable electricity.",
+              "vi": "Giảm thuế quan nhập khẩu đối với tấm pin mặt trời có thể đẩy nhanh quá trình chuyển đổi sang điện tái tạo giá hợp lý."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "impose tariffs on",
+              "vi": "áp thuế quan lên"
+            },
+            {
+              "phrase": "lift trade tariffs",
+              "vi": "dỡ bỏ thuế quan thương mại"
+            }
+          ],
+          "synonyms": [
+            "customs duty",
+            "import tax",
+            "levy"
+          ],
+          "family": [
+            "tariff-free (adj)"
+          ]
+        },
+        {
+          "word": "integration",
+          "ipa": "/ˌɪntɪˈɡreɪʃn/",
+          "pos": "n",
+          "meaning": "sự hội nhập",
+          "example": "Language classes speed up the social integration of newcomers.",
+          "example_vi": "Các lớp học ngôn ngữ đẩy nhanh quá trình hội nhập xã hội của người mới đến.",
+          "img": "🔗",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Dùng cho cả hội nhập kinh tế khu vực ('regional/economic integration') lẫn hòa nhập xã hội của người nhập cư ('social integration into + cộng đồng').",
+          "ieltsUse": "Writing Task 2 về liên minh kinh tế khu vực (EU, ASEAN) và chính sách hòa nhập cho người di cư.",
+          "examples": [
+            {
+              "en": "Language classes speed up the social integration of newcomers.",
+              "vi": "Các lớp học ngôn ngữ đẩy nhanh quá trình hội nhập xã hội của người mới đến."
+            },
+            {
+              "en": "Deeper regional economic integration allows neighbouring states to share transport networks and attract larger investors.",
+              "vi": "Hội nhập kinh tế khu vực sâu rộng hơn cho phép các quốc gia láng giềng chia sẻ mạng lưới giao thông và thu hút các nhà đầu tư lớn hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "economic integration",
+              "vi": "hội nhập kinh tế"
+            },
+            {
+              "phrase": "social integration",
+              "vi": "hòa nhập xã hội"
+            }
+          ],
+          "synonyms": [
+            "unification",
+            "inclusion",
+            "assimilation"
+          ],
+          "antonyms": [
+            "segregation",
+            "isolation"
+          ],
+          "family": [
+            "integrate (v)",
+            "integrated (adj)"
+          ]
+        },
+        {
+          "word": "supply chain",
+          "ipa": "/səˈplaɪ tʃeɪn/",
+          "pos": "n",
+          "meaning": "chuỗi cung ứng",
+          "example": "A single port closure can disrupt an entire global supply chain.",
+          "example_vi": "Chỉ một cảng biển đóng cửa cũng có thể làm gián đoạn cả chuỗi cung ứng toàn cầu.",
+          "img": "⛓️",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ toàn bộ mạng lưới từ nguyên liệu thô, nhà máy sản xuất, vận tải đến tay người tiêu dùng ('disrupt / strengthen / diversify a supply chain').",
+          "ieltsUse": "Writing Task 2 & Reading về rủi ro của toàn cầu hóa, sản xuất bền vững và minh bạch nguồn gốc hàng hóa.",
+          "examples": [
+            {
+              "en": "A single port closure can disrupt an entire global supply chain.",
+              "vi": "Chỉ một cảng biển đóng cửa cũng có thể làm gián đoạn cả chuỗi cung ứng toàn cầu."
+            },
+            {
+              "en": "Consumers increasingly expect clothing brands to guarantee fair wages and safe factories throughout their international supply chains.",
+              "vi": "Người tiêu dùng ngày càng kỳ vọng các thương hiệu thời trang bảo đảm mức lương công bằng và nhà máy an toàn xuyên suốt chuỗi cung ứng quốc tế."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "global supply chain",
+              "vi": "chuỗi cung ứng toàn cầu"
+            },
+            {
+              "phrase": "supply chain disruption",
+              "vi": "sự gián đoạn chuỗi cung ứng"
+            }
+          ],
+          "synonyms": [
+            "distribution network",
+            "logistics network"
+          ],
+          "family": [
+            "supply (v, n)",
+            "supplier (n)"
+          ]
+        },
+        {
+          "word": "inequality",
+          "ipa": "/ˌɪnɪˈkwɒləti/",
+          "pos": "n",
+          "meaning": "sự bất bình đẳng",
+          "example": "Unequal access to education widens economic inequality across regions.",
+          "example_vi": "Sự tiếp cận giáo dục không đồng đều làm nới rộng bất bình đẳng kinh tế giữa các vùng.",
+          "img": "⚖️",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ sự chênh lệch không công bằng về thu nhập, cơ hội hay quyền lợi ('income/wealth/gender inequality', 'widen / tackle / reduce inequality').",
+          "ieltsUse": "Writing Task 2 Band 7.5+ về mặt trái của toàn cầu hóa, khoảng cách giàu nghèo và chính sách phúc lợi xã hội.",
+          "pitfall": "Chú ý tiền tố phủ định là 'in-' ('inequality'), không dùng 'unequality'; còn tính từ trái nghĩa của 'equal' là 'unequal'.",
+          "examples": [
+            {
+              "en": "Unequal access to education widens economic inequality across regions.",
+              "vi": "Sự tiếp cận giáo dục không đồng đều làm nới rộng bất bình đẳng kinh tế giữa các vùng."
+            },
+            {
+              "en": "Progressive taxation and universal healthcare remain two of the most reliable tools for tackling rising wealth inequality.",
+              "vi": "Thuế lũy tiến và chăm sóc y tế toàn dân vẫn là hai trong những công cụ đáng tin cậy nhất để giải quyết bất bình đẳng tài sản gia tăng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "income inequality",
+              "vi": "bất bình đẳng thu nhập"
+            },
+            {
+              "phrase": "widen inequality",
+              "vi": "làm gia tăng bất bình đẳng"
+            }
+          ],
+          "synonyms": [
+            "disparity",
+            "imbalance",
+            "gap"
+          ],
+          "antonyms": [
+            "equality",
+            "parity"
+          ],
+          "family": [
+            "equal (adj)",
+            "unequal (adj)",
+            "equality (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "free trade agreement",
+          "ipa": "/friː treɪd əˈɡriːmənt/",
+          "meaning": "hiệp định thương mại tự do",
+          "example": "The free trade agreement lowered taxes on agricultural exports.",
+          "example_vi": "Hiệp định thương mại tự do đã giảm thuế đối với nông sản xuất khẩu.",
+          "img": "✍️",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Viết tắt là FTA; chỉ thỏa thuận giữa hai hay nhiều quốc gia nhằm cắt giảm thuế quan và rào cản thương mại ('sign / negotiate a free trade agreement').",
+          "ieltsUse": "Writing Task 2 & Reading về hợp tác kinh tế quốc tế, xuất khẩu và cạnh tranh nội địa.",
+          "examples": [
+            {
+              "en": "The free trade agreement lowered taxes on agricultural exports.",
+              "vi": "Hiệp định thương mại tự do đã giảm thuế đối với nông sản xuất khẩu."
+            },
+            {
+              "en": "Before signing a regional free trade agreement, governments should assess how sudden foreign competition might affect local farmers.",
+              "vi": "Trước khi ký hiệp định thương mại tự do khu vực, các chính phủ nên đánh giá tác động của cạnh tranh nước ngoài đột ngột lên nông dân nội địa."
+            }
+          ],
+          "synonyms": [
+            "trade pact",
+            "tariff-reduction accord"
+          ]
+        },
+        {
+          "phrase": "foreign direct investment",
+          "ipa": "/ˈfɒrən dəˈrekt ɪnˈvestmənt/",
+          "meaning": "đầu tư trực tiếp nước ngoài",
+          "example": "Stable infrastructure helps countries attract foreign direct investment.",
+          "example_vi": "Hạ tầng ổn định giúp các quốc gia thu hút đầu tư trực tiếp nước ngoài.",
+          "img": "🏦",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Thuật ngữ kinh tế chuẩn (viết tắt FDI); luôn không đếm được và kết hợp mạnh với động từ 'attract / encourage / draw foreign direct investment'.",
+          "ieltsUse": "Writing Task 2 Band 7.5+ về phát triển kinh tế, hạ tầng và giáo dục nhân lực ở các nước đang phát triển.",
+          "pitfall": "Không thêm 's' vào 'investment' trong cụm thuật ngữ cố định này ('attract foreign direct investment').",
+          "examples": [
+            {
+              "en": "Stable infrastructure helps countries attract foreign direct investment.",
+              "vi": "Hạ tầng ổn định giúp các quốc gia thu hút đầu tư trực tiếp nước ngoài."
+            },
+            {
+              "en": "Foreign direct investment can transfer advanced engineering expertise to host nations when local suppliers are included in projects.",
+              "vi": "Đầu tư trực tiếp nước ngoài có thể chuyển giao chuyên môn kỹ thuật tiên tiến cho nước tiếp nhận khi các nhà cung cấp nội địa được tham gia dự án."
+            }
+          ],
+          "synonyms": [
+            "FDI",
+            "overseas capital inflow"
+          ]
+        },
+        {
+          "phrase": "cultural homogenisation",
+          "ipa": "/ˈkʌltʃərəl həˌmɒdʒənaɪˈzeɪʃn/",
+          "meaning": "sự đồng nhất hóa văn hóa",
+          "example": "Critics fear that global fast-food chains accelerate cultural homogenisation.",
+          "example_vi": "Nhiều nhà phê bình lo ngại các chuỗi đồ ăn nhanh toàn cầu thúc đẩy sự đồng nhất hóa văn hóa.",
+          "img": "🍔",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ hiện tượng các thành phố và lối sống khắp thế giới trở nên na ná nhau dưới ảnh hưởng của các tập đoàn và truyền thông toàn cầu.",
+          "ieltsUse": "Cụm từ ăn điểm Band 8.0 cho đề Writing Task 2 kinh điển: toàn cầu hóa khiến các quốc gia ngày càng giống nhau là tích cực hay tiêu cực?",
+          "examples": [
+            {
+              "en": "Critics fear that global fast-food chains accelerate cultural homogenisation.",
+              "vi": "Nhiều nhà phê bình lo ngại các chuỗi đồ ăn nhanh toàn cầu thúc đẩy sự đồng nhất hóa văn hóa."
+            },
+            {
+              "en": "To counter cultural homogenisation, municipalities can subsidise independent bookshops, local theatres, and traditional craft markets.",
+              "vi": "Để chống lại sự đồng nhất hóa văn hóa, chính quyền đô thị có thể hỗ trợ các hiệu sách độc lập, nhà hát địa phương và chợ thủ công truyền thống."
+            }
+          ],
+          "synonyms": [
+            "loss of cultural distinctiveness",
+            "cultural uniformity"
+          ],
+          "antonyms": [
+            "cultural diversity"
+          ]
+        },
+        {
+          "phrase": "bridge the wealth gap",
+          "ipa": "/brɪdʒ ðə welθ ɡæp/",
+          "meaning": "thu hẹp khoảng cách giàu nghèo",
+          "example": "Fair access to high-speed internet can help bridge the wealth gap.",
+          "example_vi": "Tiếp cận công bằng với internet tốc độ cao có thể giúp thu hẹp khoảng cách giàu nghèo.",
+          "img": "🌉",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Động từ 'bridge' hoặc 'narrow' kết hợp chuẩn với 'the wealth/income gap between rich and poor nations'.",
+          "ieltsUse": "Writing Task 2 về công bằng kinh tế toàn cầu, viện trợ phát triển và chính sách giáo dục đại học.",
+          "pitfall": "Tránh viết 'shorten the wealth gap' — collocation chuẩn phải là 'bridge / narrow / close the wealth gap'.",
+          "examples": [
+            {
+              "en": "Fair access to high-speed internet can help bridge the wealth gap.",
+              "vi": "Tiếp cận công bằng với internet tốc độ cao có thể giúp thu hẹp khoảng cách giàu nghèo."
+            },
+            {
+              "en": "Without targeted investment in vocational training, rapid automation may widen rather than bridge the wealth gap.",
+              "vi": "Nếu không có đầu tư có trọng tâm vào đào tạo nghề, tự động hóa nhanh chóng có thể nới rộng thay vì thu hẹp khoảng cách giàu nghèo."
+            }
+          ],
+          "synonyms": [
+            "narrow the income divide",
+            "reduce economic disparity"
+          ],
+          "antonyms": [
+            "widen the wealth gap"
+          ]
+        },
+        {
+          "phrase": "interconnected world",
+          "ipa": "/ˌɪntəkəˈnektɪd wɜːld/",
+          "meaning": "thế giới kết nối chặt chẽ",
+          "example": "In today's interconnected world, local news can go viral within minutes.",
+          "example_vi": "Trong thế giới kết nối chặt chẽ ngày nay, tin tức địa phương có thể lan truyền rộng rãi chỉ trong vài phút.",
+          "img": "🕸️",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Rất hay mở đầu câu bằng 'In an increasingly interconnected world, ...' để thay thế mẫu câu sáo rỗng 'Nowadays, the world is becoming smaller'.",
+          "ieltsUse": "Writing Task 2 Band 7.5+ cho câu dẫn nhập (background sentence) trong các đề toàn cầu hóa, truyền thông và dịch bệnh.",
+          "examples": [
+            {
+              "en": "In today's interconnected world, local news can go viral within minutes.",
+              "vi": "Trong thế giới kết nối chặt chẽ ngày nay, tin tức địa phương có thể lan truyền rộng rãi chỉ trong vài phút."
+            },
+            {
+              "en": "In an increasingly interconnected world, no single nation can solve cybercrime or climate disruption acting entirely alone.",
+              "vi": "Trong một thế giới ngày càng kết nối chặt chẽ, không một quốc gia đơn lẻ nào có thể tự mình giải quyết tội phạm mạng hay biến đổi khí hậu."
+            }
+          ],
+          "synonyms": [
+            "global village",
+            "tightly linked global community"
+          ]
+        }
+      ],
+      "reading": [
+        {
+          "title": "Global Supply Chains and Local Resilience",
+          "text": "For decades, multinational companies designed their supply chains around a single goal: minimising production costs. A smartphone sold in Europe might contain microchips from East Asia, minerals from South America, and software developed in North America. This model kept consumer prices low and boosted export growth across developing countries. In recent years, however, extreme weather events, port congestion, and sudden trade tariffs have exposed the fragility of relying on just one distant supplier. In response, many firms are now adopting a 'China-plus-one' or regional diversification strategy, spreading factories across several countries while holding slightly larger emergency reserves. Economists note that while this shift may modestly raise retail prices, it builds far more reliable networks during global disruptions.",
+          "questions": [
+            {
+              "q": "What was the main priority when multinational firms built supply chains in past decades?",
+              "options": [
+                "Protecting small domestic shops",
+                "Keeping production costs as low as possible",
+                "Reducing maritime fuel consumption",
+                "Storing large emergency warehouses"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "How are many companies responding to recent supply chain disruptions?",
+              "options": [
+                "By halting all international exports completely",
+                "By relying on a single low-cost factory",
+                "By spreading production across multiple regions",
+                "By abandoning technology manufacturing"
+              ],
+              "answer": 2
+            },
+            {
+              "q": "According to economists, what is a likely trade-off of this diversification strategy?",
+              "options": [
+                "Slightly higher retail prices in exchange for greater reliability",
+                "Immediate collapse of developing-country exports",
+                "Lower product quality across all consumer electronics",
+                "Elimination of all international trade tariffs"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Globalisation & World Affairs · C1",
+      "topic": "globalisation",
+      "level": "C1",
+      "vocab": [
+        {
+          "word": "sovereignty",
+          "ipa": "/ˈsɒvrənti/",
+          "pos": "n",
+          "meaning": "chủ quyền quốc gia",
+          "example": "International treaties must respect each member state's national sovereignty.",
+          "example_vi": "Các hiệp ước quốc tế phải tôn trọng chủ quyền quốc gia của từng nước thành viên.",
+          "img": "🏛️",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ chính trị – pháp lý quốc tế chỉ quyền tự quyết tối cao của một quốc gia đối với lãnh thổ và luật pháp ('national/digital/data sovereignty').",
+          "ieltsUse": "Writing Task 2 & Reading Passage 3 về luật pháp quốc tế, liên minh khu vực và quản trị dữ liệu xuyên biên giới.",
+          "pitfall": "Chú ý chính tả và phát âm: chữ 'g' câm trong 'sovereignty' (/ˈsɒvrənti/, viết s-o-v-e-r-e-i-g-n-t-y).",
+          "examples": [
+            {
+              "en": "International treaties must respect each member state's national sovereignty.",
+              "vi": "Các hiệp ước quốc tế phải tôn trọng chủ quyền quốc gia của từng nước thành viên."
+            },
+            {
+              "en": "Balancing collective climate commitments with national economic sovereignty remains one of the toughest hurdles at global summits.",
+              "vi": "Cân bằng giữa các cam kết khí hậu tập thể với chủ quyền kinh tế quốc gia vẫn là một trong những trở ngại khó nhất tại các hội nghị thượng đỉnh toàn cầu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "national sovereignty",
+              "vi": "chủ quyền quốc gia"
+            },
+            {
+              "phrase": "data sovereignty",
+              "vi": "chủ quyền dữ liệu"
+            }
+          ],
+          "synonyms": [
+            "autonomy",
+            "self-governance",
+            "independence"
+          ],
+          "family": [
+            "sovereign (adj, n)"
+          ]
+        },
+        {
+          "word": "protectionism",
+          "ipa": "/prəˈtekʃənɪzəm/",
+          "pos": "n",
+          "meaning": "chủ nghĩa bảo hộ thương mại",
+          "example": "Rising protectionism can slow down cross-border trade and innovation.",
+          "example_vi": "Chủ nghĩa bảo hộ gia tăng có thể làm chậm thương mại xuyên biên giới và đổi mới sáng tạo.",
+          "img": "🛡️",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ chính sách bảo vệ ngành sản xuất nội địa bằng thuế quan cao, hạn ngạch hoặc trợ cấp; đối lập trực tiếp với 'free trade'.",
+          "ieltsUse": "Writing Task 2 Band 8.0+ khi tranh luận về bảo vệ doanh nghiệp nội địa so với mở cửa thương mại tự do.",
+          "examples": [
+            {
+              "en": "Rising protectionism can slow down cross-border trade and innovation.",
+              "vi": "Chủ nghĩa bảo hộ gia tăng có thể làm chậm thương mại xuyên biên giới và đổi mới sáng tạo."
+            },
+            {
+              "en": "While short-term protectionism may shield emerging industries, prolonged barriers often leave domestic consumers paying higher prices.",
+              "vi": "Dù chủ nghĩa bảo hộ ngắn hạn có thể che chắn cho các ngành non trẻ, rào cản kéo dài thường khiến người tiêu dùng nội địa phải trả giá cao hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "trade protectionism",
+              "vi": "chủ nghĩa bảo hộ thương mại"
+            },
+            {
+              "phrase": "protectionist policies",
+              "vi": "các chính sách bảo hộ"
+            }
+          ],
+          "synonyms": [
+            "economic nationalism",
+            "trade restriction"
+          ],
+          "antonyms": [
+            "free trade",
+            "liberalisation"
+          ],
+          "family": [
+            "protectionist (adj, n)",
+            "protect (v)"
+          ]
+        },
+        {
+          "word": "geopolitical",
+          "ipa": "/ˌdʒiːəʊpəˈlɪtɪkl/",
+          "pos": "adj",
+          "meaning": "thuộc địa chính trị",
+          "example": "Geopolitical tensions frequently disrupt global energy prices.",
+          "example_vi": "Căng thẳng địa chính trị thường xuyên làm biến động giá năng lượng toàn cầu.",
+          "img": "🧭",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Mô tả mối liên hệ giữa vị trí địa lý, tài nguyên và quan hệ quyền lực quốc tế ('geopolitical tensions/stability/shifts/landscape').",
+          "ieltsUse": "IELTS Reading Passage 3 & Writing Task 2 về an ninh năng lượng, tuyến vận tải biển và hợp tác quốc tế.",
+          "examples": [
+            {
+              "en": "Geopolitical tensions frequently disrupt global energy prices.",
+              "vi": "Căng thẳng địa chính trị thường xuyên làm biến động giá năng lượng toàn cầu."
+            },
+            {
+              "en": "Investing in domestic solar and wind power reduces a country's exposure to unpredictable geopolitical shocks in oil markets.",
+              "vi": "Đầu tư vào điện mặt trời và điện gió trong nước giúp giảm mức độ phụ thuộc của một quốc gia trước những cú sốc địa chính trị khó lường trên thị trường dầu mỏ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "geopolitical tensions",
+              "vi": "căng thẳng địa chính trị"
+            },
+            {
+              "phrase": "geopolitical stability",
+              "vi": "sự ổn định địa chính trị"
+            }
+          ],
+          "synonyms": [
+            "strategic",
+            "international-political"
+          ],
+          "family": [
+            "geopolitics (n)",
+            "geopolitically (adv)"
+          ]
+        },
+        {
+          "word": "multilateral",
+          "ipa": "/ˌmʌltiˈlætərəl/",
+          "pos": "adj",
+          "meaning": "đa phương",
+          "example": "Climate goals depend on strong multilateral institutions.",
+          "example_vi": "Các mục tiêu khí hậu phụ thuộc vào những thể chế đa phương vững mạnh.",
+          "img": "🌐",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ sự tham gia từ ba quốc gia trở lên ('multilateral talks/treaty/framework'); đối lập với 'bilateral' (song phương) và 'unilateral' (đơn phương).",
+          "ieltsUse": "Writing Task 2 Band 8.0+ về giải quyết biến đổi khí hậu, đại dịch và luật thương mại toàn cầu.",
+          "pitfall": "Phân biệt rõ 3 tiền tố: 'unilateral' (1 bên đơn phương), 'bilateral' (2 bên song phương), 'multilateral' (nhiều bên đa phương).",
+          "examples": [
+            {
+              "en": "Climate goals depend on strong multilateral institutions.",
+              "vi": "Các mục tiêu khí hậu phụ thuộc vào những thể chế đa phương vững mạnh."
+            },
+            {
+              "en": "Multilateral trade frameworks give smaller economies a fairer voice than isolated one-on-one negotiations with economic superpowers.",
+              "vi": "Các khuôn khổ thương mại đa phương mang lại cho các nền kinh tế nhỏ tiếng nói công bằng hơn so với đàm phán đơn lẻ với các siêu cường kinh tế."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "multilateral treaty",
+              "vi": "hiệp ước đa phương"
+            },
+            {
+              "phrase": "multilateral institutions",
+              "vi": "các thể chế đa phương"
+            }
+          ],
+          "synonyms": [
+            "multi-party",
+            "collective"
+          ],
+          "antonyms": [
+            "unilateral",
+            "bilateral"
+          ],
+          "family": [
+            "multilateralism (n)"
+          ]
+        },
+        {
+          "word": "diaspora",
+          "ipa": "/daɪˈæspərə/",
+          "pos": "n",
+          "meaning": "cộng đồng kiều bào, cộng đồng hải ngoại",
+          "example": "The overseas diaspora contributes both remittances and technical skills to its homeland.",
+          "example_vi": "Cộng đồng kiều bào hải ngoại đóng góp cả kiều hối lẫn kỹ năng chuyên môn cho quê hương.",
+          "img": "🗺️",
+          "posVi": "Danh từ đếm được (thường số ít)",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ cộng đồng người có chung nguồn gốc quốc gia/dân tộc sinh sống ở nước ngoài nhưng vẫn giữ gắn kết văn hóa với quê hương ('a thriving diaspora').",
+          "ieltsUse": "Writing Task 2 & Reading C1 về di cư quốc tế, kiều hối (remittances), giữ gìn bản sắc và chuyển giao tri thức.",
+          "examples": [
+            {
+              "en": "The overseas diaspora contributes both remittances and technical skills to its homeland.",
+              "vi": "Cộng đồng kiều bào hải ngoại đóng góp cả kiều hối lẫn kỹ năng chuyên môn cho quê hương."
+            },
+            {
+              "en": "Entrepreneurs from the Vietnamese diaspora have helped connect domestic technology start-ups with venture capital and mentors abroad.",
+              "vi": "Các doanh nhân trong cộng đồng kiều bào Việt Nam đã góp phần kết nối các công ty khởi nghiệp công nghệ trong nước với quỹ đầu tư và cố vấn nước ngoài."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "diaspora community",
+              "vi": "cộng đồng kiều bào"
+            },
+            {
+              "phrase": "diaspora network",
+              "vi": "mạng lưới kiều bào toàn cầu"
+            }
+          ],
+          "synonyms": [
+            "overseas community",
+            "expatriate network"
+          ],
+          "family": [
+            "diasporic (adj)"
+          ]
+        },
+        {
+          "word": "hegemony",
+          "ipa": "/hɪˈɡeməni/",
+          "pos": "n",
+          "meaning": "bá quyền, sự thống trị",
+          "example": "Scholars debate the cultural hegemony of English-language media.",
+          "example_vi": "Các học giả tranh luận về sự thống trị văn hóa của truyền thông tiếng Anh.",
+          "img": "👑",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ xã hội học và quan hệ quốc tế chỉ vị thế chi phối áp đảo về văn hóa, kinh tế hoặc chính trị của một nhóm hay quốc gia ('cultural/economic hegemony').",
+          "ieltsUse": "Writing Task 2 & Reading C1 về ảnh hưởng toàn cầu của điện ảnh, mạng xã hội và tiếng Anh đối với văn hóa bản địa.",
+          "pitfall": "Chú ý trọng âm Anh-Anh rơi vào âm hai /hɪˈɡeməni/ (hoặc /hɪˈdʒeməni/), không nhấn âm đầu.",
+          "examples": [
+            {
+              "en": "Scholars debate the cultural hegemony of English-language media.",
+              "vi": "Các học giả tranh luận về sự thống trị văn hóa của truyền thông tiếng Anh."
+            },
+            {
+              "en": "The rise of Korean cinema and Japanese animation proves that global audiences eagerly welcome alternatives to Western cultural hegemony.",
+              "vi": "Sự trỗi dậy của điện ảnh Hàn Quốc và hoạt hình Nhật Bản chứng minh khán giả toàn cầu hào hứng đón nhận những lựa chọn ngoài sự chi phối văn hóa phương Tây."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "cultural hegemony",
+              "vi": "sự chi phối / bá quyền văn hóa"
+            },
+            {
+              "phrase": "challenge hegemony",
+              "vi": "thách thức vị thế thống trị"
+            }
+          ],
+          "synonyms": [
+            "dominance",
+            "supremacy",
+            "predominance"
+          ],
+          "family": [
+            "hegemonic (adj)"
+          ]
+        },
+        {
+          "word": "interdependence",
+          "ipa": "/ˌɪntədɪˈpendəns/",
+          "pos": "n",
+          "meaning": "sự phụ thuộc lẫn nhau",
+          "example": "Modern supply chains have created deep economic interdependence among nations.",
+          "example_vi": "Chuỗi cung ứng hiện đại đã tạo ra sự phụ thuộc kinh tế sâu sắc lẫn nhau giữa các quốc gia.",
+          "img": "🔄",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Không đếm được; nhấn mạnh tính hai chiều khi quốc gia này cần quốc gia kia về thương mại, khí hậu hoặc công nghệ ('global/economic interdependence').",
+          "ieltsUse": "Từ vựng Band 8.0+ xuất sắc cho Writing Task 2 về lý do các nước phải hợp tác thay vì cô lập.",
+          "examples": [
+            {
+              "en": "Modern supply chains have created deep economic interdependence among nations.",
+              "vi": "Chuỗi cung ứng hiện đại đã tạo ra sự phụ thuộc kinh tế sâu sắc lẫn nhau giữa các quốc gia."
+            },
+            {
+              "en": "Growing ecological and financial interdependence makes unilateral isolation both impractical and economically costly.",
+              "vi": "Sự phụ thuộc lẫn nhau ngày càng lớn về sinh thái và tài chính khiến chủ nghĩa cô lập đơn phương trở nên phi thực tế và tốn kém về kinh tế."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "economic interdependence",
+              "vi": "sự phụ thuộc kinh tế lẫn nhau"
+            },
+            {
+              "phrase": "global interdependence",
+              "vi": "sự phụ thuộc lẫn nhau toàn cầu"
+            }
+          ],
+          "synonyms": [
+            "mutual reliance",
+            "interconnectedness"
+          ],
+          "antonyms": [
+            "self-sufficiency",
+            "isolation"
+          ],
+          "family": [
+            "interdependent (adj)",
+            "depend (v)"
+          ]
+        },
+        {
+          "word": "sanction",
+          "ipa": "/ˈsæŋkʃn/",
+          "pos": "n, v",
+          "meaning": "lệnh trừng phạt",
+          "example": "Economic sanctions are often used to pressure governments without military force.",
+          "example_vi": "Các lệnh trừng phạt kinh tế thường được dùng để gây sức ép lên chính phủ mà không dùng vũ lực.",
+          "img": "🚫",
+          "posVi": "Danh từ đếm được (thường số nhiều) · Ngoại động từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Khi mang nghĩa biện pháp trừng phạt quốc tế thường dùng số nhiều 'sanctions' ('impose / enforce / lift sanctions on + nước'). Lưu ý nghĩa thứ hai trang trọng là 'phê chuẩn'.",
+          "ieltsUse": "Reading Passage 3 & Writing Task 2 về luật pháp quốc tế, bảo vệ môi trường xuyên biên giới và quan hệ thương mại.",
+          "pitfall": "Cẩn thận từ hai nghĩa trái ngược: danh từ số nhiều 'sanctions' là lệnh trừng phạt, còn động từ 'sanction a plan' trong văn hành chính lại nghĩa là phê duyệt!",
+          "examples": [
+            {
+              "en": "Economic sanctions are often used to pressure governments without military force.",
+              "vi": "Các lệnh trừng phạt kinh tế thường được dùng để gây sức ép lên chính phủ mà không dùng vũ lực."
+            },
+            {
+              "en": "Environmental advocates argue that international wildlife treaties lack impact unless meaningful trade sanctions punish persistent violators.",
+              "vi": "Những người ủng hộ môi trường cho rằng các hiệp ước bảo vệ động vật hoang dã quốc tế thiếu sức nặng nếu không có biện pháp trừng phạt thương mại thực chất."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "trade sanctions",
+              "vi": "các lệnh trừng phạt thương mại"
+            },
+            {
+              "phrase": "lift sanctions",
+              "vi": "dỡ bỏ lệnh trừng phạt"
+            }
+          ],
+          "synonyms": [
+            "penalty",
+            "embargo",
+            "restrictive measure"
+          ],
+          "family": [
+            "sanctioned (adj)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "foster multilateral cooperation",
+          "ipa": "/ˈfɒstə ˌmʌltiˈlætərəl kəʊˌɒpəˈreɪʃn/",
+          "meaning": "thúc đẩy hợp tác đa phương",
+          "example": "Global summits aim to foster multilateral cooperation on climate targets.",
+          "example_vi": "Các hội nghị thượng đỉnh toàn cầu nhằm thúc đẩy hợp tác đa phương về mục tiêu khí hậu.",
+          "img": "🤝",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Động từ học thuật 'foster' (nuôi dưỡng, thúc đẩy lâu dài) kết hợp xuất sắc với 'multilateral cooperation' trong văn chính sách.",
+          "ieltsUse": "Collocation C1 đẳng cấp cho phần kết luận và giải pháp của Writing Task 2 về các vấn đề toàn cầu.",
+          "examples": [
+            {
+              "en": "Global summits aim to foster multilateral cooperation on climate targets.",
+              "vi": "Các hội nghị thượng đỉnh toàn cầu nhằm thúc đẩy hợp tác đa phương về mục tiêu khí hậu."
+            },
+            {
+              "en": "Joint scientific research funds are a practical mechanism to foster multilateral cooperation in clean-energy innovation.",
+              "vi": "Các quỹ nghiên cứu khoa học chung là cơ chế thực tế nhằm thúc đẩy hợp tác đa phương trong đổi mới năng lượng sạch."
+            }
+          ],
+          "synonyms": [
+            "strengthen international collaboration",
+            "promote collective action"
+          ]
+        },
+        {
+          "phrase": "erode cultural identity",
+          "ipa": "/ɪˈrəʊd ˈkʌltʃərəl aɪˈdentəti/",
+          "meaning": "làm xói mòn bản sắc văn hóa",
+          "example": "Unchecked commercialisation can gradually erode cultural identity.",
+          "example_vi": "Thương mại hóa thiếu kiểm soát có thể dần làm xói mòn bản sắc văn hóa.",
+          "img": "🏺",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Động từ 'erode' mang ẩn dụ xói mòn từ từ nhưng sâu sắc, rất tự nhiên khi đi với 'cultural identity / traditional values / public trust'.",
+          "ieltsUse": "Writing Task 2 Band 8.0+ cho lập luận phản biện về tác hại của toàn cầu hóa, du lịch đại trà và truyền thông ngoại nhập.",
+          "pitfall": "Đừng viết 'destroy cultural identity' quá cực đoan trong văn học thuật — dùng 'erode' hoặc 'undermine' tinh tế và khách quan hơn nhiều.",
+          "examples": [
+            {
+              "en": "Unchecked commercialisation can gradually erode cultural identity.",
+              "vi": "Thương mại hóa thiếu kiểm soát có thể dần làm xói mòn bản sắc văn hóa."
+            },
+            {
+              "en": "Many elders worry that replacing local heritage festivals with generic global consumer trends will erode cultural identity over time.",
+              "vi": "Nhiều người lớn tuổi lo ngại việc thay thế các lễ hội di sản địa phương bằng xu hướng tiêu dùng toàn cầu đại trà sẽ làm xói mòn bản sắc văn hóa theo thời gian."
+            }
+          ],
+          "synonyms": [
+            "undermine cultural heritage",
+            "weaken local identity"
+          ],
+          "antonyms": [
+            "preserve cultural identity"
+          ]
+        },
+        {
+          "phrase": "brain drain",
+          "ipa": "/ˈbreɪn dreɪn/",
+          "meaning": "chảy máu chất xám",
+          "example": "Low research salaries have triggered a serious brain drain among young scientists.",
+          "example_vi": "Mức lương nghiên cứu thấp đã châm ngòi cho tình trạng chảy máu chất xám nghiêm trọng ở các nhà khoa học trẻ.",
+          "img": "🧠",
+          "posVi": "Cụm danh từ cố định",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Chỉ hiện tượng nhân lực trình độ cao (bác sĩ, kỹ sư, học giả) rời bỏ nước nhà sang các nước giàu hơn làm việc; đi với 'suffer from / reverse / stem a brain drain'.",
+          "ieltsUse": "Writing Task 2 Band 7.5–8.0 cực hay cho chủ đề du học, di cư lao động lành nghề và phát triển quốc gia.",
+          "pitfall": "Nhớ dùng mạo từ 'a' hoặc 'the' khi làm danh từ đếm được số ít ('suffer from a severe brain drain', 'reverse the brain drain').",
+          "examples": [
+            {
+              "en": "Low research salaries have triggered a serious brain drain among young scientists.",
+              "vi": "Mức lương nghiên cứu thấp đã châm ngòi cho tình trạng chảy máu chất xám nghiêm trọng ở các nhà khoa học trẻ."
+            },
+            {
+              "en": "Improving university laboratories and transparent promotion paths can help emerging economies reverse the brain drain into 'brain gain'.",
+              "vi": "Cải thiện phòng thí nghiệm đại học và lộ trình thăng tiến minh bạch có thể giúp các nền kinh tế mới nổi đảo ngược chảy máu chất xám thành thu hút nhân tài."
+            }
+          ],
+          "synonyms": [
+            "human capital flight",
+            "emigration of skilled talent"
+          ],
+          "antonyms": [
+            "brain gain"
+          ]
+        },
+        {
+          "phrase": "impose economic sanctions",
+          "ipa": "/ɪmˈpəʊz ˌiːkəˈnɒmɪk ˈsæŋkʃnz/",
+          "meaning": "áp đặt các lệnh trừng phạt kinh tế",
+          "example": "International coalitions may impose economic sanctions to enforce treaties.",
+          "example_vi": "Các liên minh quốc tế có thể áp đặt lệnh trừng phạt kinh tế để thực thi hiệp ước.",
+          "img": "⚖️",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Động từ collocation chuẩn đi với 'sanctions' là 'impose ... on + đối tượng' (không dùng 'make' hay 'give sanctions').",
+          "ieltsUse": "Writing Task 2 & Reading Passage 3 về cơ chế thực thi luật quốc tế, thương mại công bằng và bảo vệ môi trường toàn cầu.",
+          "examples": [
+            {
+              "en": "International coalitions may impose economic sanctions to enforce treaties.",
+              "vi": "Các liên minh quốc tế có thể áp đặt lệnh trừng phạt kinh tế để thực thi hiệp ước."
+            },
+            {
+              "en": "Critics note that decisions to impose economic sanctions must be carefully targeted so they do not disproportionately harm ordinary civilians.",
+              "vi": "Giới phê bình lưu ý rằng quyết định áp đặt lệnh trừng phạt kinh tế cần nhắm mục tiêu thận trọng để không gây tổn hại nặng nề cho người dân bình thường."
+            }
+          ],
+          "synonyms": [
+            "levy trade penalties",
+            "enforce economic restrictions"
+          ]
+        },
+        {
+          "phrase": "transnational challenges",
+          "ipa": "/trænzˈnæʃnəl ˈtʃælɪndʒɪz/",
+          "meaning": "những thách thức xuyên quốc gia",
+          "example": "Pandemics and cyberattacks are classic examples of transnational challenges.",
+          "example_vi": "Đại dịch và tấn công mạng là những ví dụ điển hình về thách thức xuyên quốc gia.",
+          "img": "🌐",
+          "posVi": "Cụm danh từ đếm được (thường số nhiều)",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ những vấn đề vượt khỏi biên giới một quốc gia và không thể giải quyết đơn lẻ ('address / confront / tackle transnational challenges').",
+          "ieltsUse": "Cụm từ C1 cực kỳ sắc bén cho Writing Task 2 về biến đổi khí hậu, an ninh mạng, tội phạm tài chính và y tế toàn cầu.",
+          "examples": [
+            {
+              "en": "Pandemics and cyberattacks are classic examples of transnational challenges.",
+              "vi": "Đại dịch và tấn công mạng là những ví dụ điển hình về thách thức xuyên quốc gia."
+            },
+            {
+              "en": "Effectively tackling transnational challenges such as ocean acidification requires shared funding and binding accountability mechanisms.",
+              "vi": "Giải quyết hiệu quả các thách thức xuyên quốc gia như axit hóa đại dương đòi hỏi nguồn tài chính chung và cơ chế trách nhiệm ràng buộc."
+            }
+          ],
+          "synonyms": [
+            "cross-border issues",
+            "borderless threats"
+          ]
+        }
+      ]
+    }
+  ]
+}

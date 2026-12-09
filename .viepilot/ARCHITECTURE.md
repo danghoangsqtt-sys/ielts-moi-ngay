@@ -2,7 +2,7 @@
 
 ## System Overview
 
-Một PWA tĩnh duy nhất, chạy hoàn toàn trên điện thoại. Không có máy chủ ứng dụng: Vercel chỉ phát file tĩnh. Dữ liệu người học nằm trong IndexedDB; service worker cache mọi tài nguyên để chạy offline. Claude là tác nhân ngoài app, trao đổi qua JSON dán vào và báo cáo sao chép ra.
+Một PWA chạy trực tiếp trên trình duyệt điện thoại và máy tính, giữ **100% dữ liệu học tập cục bộ trong IndexedDB**. Vercel phục vụ tệp tĩnh kèm 2 Serverless Functions nhẹ không lưu dữ liệu người học: `/api/pulse` (đếm lượt học trực tuyến qua Upstash Redis) và `/api/tts` (tổng hợp giọng đọc Neural HD qua `edge-tts`, trình duyệt tự lưu đệm vào Cache Storage `ielts-tts-v1` để nghe offline). Claude là tác nhân ngoài app, trao đổi qua JSON dán vào và báo cáo sao chép ra.
 
 **Diagram source:** `.viepilot/architecture/system-overview.mermaid`
 
@@ -23,7 +23,7 @@ flowchart TD
 ## Architecture Diagram Applicability
 
 - **Complexity**: moderate
-- **Services/Modules signal**: một ứng dụng; nhiều miền trong một file `app.js` (1.802 dòng, ~105 hàm)
+- **Services/Modules signal**: một PWA dạng ES modules gốc (không bundler): `app.js` + 23 module trong `js/` (gồm `vocab-card.js`, `lesson-loop.js`, `speech.js`, `srs.js`, `path.js`, `world3d.js`, …), 15 module 3D trong `js/w3d/` và 2 Vercel Serverless Functions (`api/pulse.js`, `api/tts.py`)
 - **Event-driven signal**: không (chỉ vòng đời service worker, `periodicSync` Android không đảm bảo)
 - **Deployment signal**: một môi trường tĩnh trên Vercel
 - **User-flow signal**: multi-step, một người học + Claude ngoài app
@@ -40,16 +40,16 @@ flowchart TD
 
 ## Services
 
-### PWA (index.html + app.js + styles.css)
-- **Purpose**: toàn bộ giao diện và logic học
-- **Inputs**: thao tác người học, JSON bài học/kế hoạch tuần, file sao lưu
-- **Outputs**: thay đổi IndexedDB, báo cáo dạng chữ, file .ics, file sao lưu
-- **Dependencies**: IndexedDB, Web Speech, MediaRecorder, Cache Storage
-- **API**: không
-- **Scaling**: không cần (một người dùng)
+### PWA (`index.html` + `app.js` + `js/*.js` + `js/w3d/*.js` + `styles.css` + `world3d.css`)
+- **Purpose**: toàn bộ giao diện, vòng học Deep Vocab v2 (25 chủ đề, 10★), 4 kỹ năng, kiểm tra, kỷ luật học và Thế giới 3D
+- **Inputs**: thao tác người học, JSON bài học/kế hoạch tuần, file sao lưu, gói dữ liệu `data/`
+- **Outputs**: thay đổi IndexedDB (Schema v7), báo cáo dạng chữ, file `.ics`, xuất CSV/TSV và sao lưu JSON
+- **Dependencies**: IndexedDB, Web Speech, MediaRecorder, Cache Storage, Three.js (`vendor/three/`)
+- **API**: `/api/tts` (Neural HD TTS có fallback giọng máy), `/api/pulse` (đếm online)
+- **Scaling**: không cần (dữ liệu học cục bộ theo từng thiết bị)
 
-### Service worker (sw.js)
-- **Purpose**: cache-first `ASSETS`, cập nhật theo `VERSION`, huy hiệu số thẻ, `periodicSync`
+### Service worker (`sw.js`)
+- **Purpose**: cache-first `ASSETS` (`VERSION = ielts-v67`), kho hình/mô hình 3D tách riêng (`ielts-assets-v2`), kho âm thanh TTS bền vững (`ielts-tts-v1`), huy hiệu số thẻ và `periodicSync`
 - **Inputs**: sự kiện `install`, `activate`, `fetch`
 - **Outputs**: phản hồi từ cache
 - **Dependencies**: Cache Storage
@@ -153,7 +153,7 @@ flowchart TD
 | Claude | PWA | JSON dán tay | ⚙︎ "Thêm bài học"; kế hoạch tuần (Phase 4) |
 | PWA | Claude | văn bản sao chép | nút "Báo cáo cho Claude" |
 | PWA | Lịch | file .ics / URL | `icsFile`, `gcalLink` |
-| PWA | Vercel | HTTPS tĩnh | `/`, `/sw.js` (no-cache) |
+| PWA | Vercel | HTTPS tĩnh + Serverless | `/`, `/sw.js` (no-cache), `/api/tts` (Python `edge-tts`), `/api/pulse` (Node.js) |
 
 ## Technology Decisions
 
@@ -165,7 +165,7 @@ flowchart TD
 | Offline | Service worker cache-first | Dùng được khi không mạng | network-first |
 | Host | Vercel static, tự triển khai từ `main` | Miễn phí, HTTPS | GitHub Pages |
 | Kiểm thử | Playwright trên máy phát triển | Có sẵn, mô phỏng khung 390×844 | Kiểm tay |
-| Giọng đọc | Web Speech API | Không chi phí | TTS đám mây |
+| Giọng đọc | Neural HD (`/api/tts` `edge-tts`) + Cache API + fallback Web Speech API | Giọng chuẩn bản xứ Anh/Mỹ/Úc, nghe lại 0ms offline, tự hạ về giọng máy khi mất mạng | Chỉ Web Speech API |
 
 ## Database Architecture
 
@@ -175,8 +175,8 @@ flowchart TD
 - **Schema**: `.viepilot/schemas/indexeddb-schema.md`
 
 ### Cache
-- **Type**: Cache Storage `ielts-vN`
-- **Purpose**: tài nguyên tĩnh offline
+- **Type**: Cache Storage (`ielts-v67` cho mã nguồn/dữ liệu, `ielts-assets-v2` cho hình/mô hình 3D, `ielts-tts-v1` cho âm thanh Neural HD)
+- **Purpose**: chạy offline nhanh và không phải tải lại mô hình/âm thanh mỗi lần đổi phiên bản app
 
 ## Security Architecture
 

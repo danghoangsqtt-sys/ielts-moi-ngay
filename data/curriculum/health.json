@@ -1,1 +1,2056 @@
-{"topic":"health","vi":"Sức khoẻ","en":"Health","emoji":"🩺","lessons":[{"lesson":"Health · A2","topic":"health","level":"A2","vocab":[{"word":"healthy","ipa":"/ˈhelθi/","pos":"adj","meaning":"khoẻ mạnh, lành mạnh","example":"Vegetables are healthy food.","example_vi":"Rau là thực phẩm lành mạnh.","img":"🥦"},{"word":"headache","ipa":"/ˈhedeɪk/","pos":"n","meaning":"đau đầu","example":"I have a bad headache.","example_vi":"Tôi bị đau đầu nặng.","img":"🤕"},{"word":"doctor","ipa":"/ˈdɒktə/","pos":"n","meaning":"bác sĩ","example":"You should see a doctor.","example_vi":"Bạn nên đi khám bác sĩ.","img":"🧑‍⚕️"},{"word":"medicine","ipa":"/ˈmedsn/","pos":"n","meaning":"thuốc","example":"Take this medicine twice a day.","example_vi":"Uống thuốc này ngày hai lần.","img":"💊"},{"word":"exercise","ipa":"/ˈeksəsaɪz/","pos":"n, v","meaning":"(tập) thể dục","example":"I exercise every morning.","example_vi":"Tôi tập thể dục mỗi sáng.","img":"🏃"},{"word":"sleep","ipa":"/sliːp/","pos":"n, v","meaning":"(giấc) ngủ","example":"Children need ten hours of sleep.","example_vi":"Trẻ em cần ngủ mười tiếng.","img":"😴"},{"word":"fever","ipa":"/ˈfiːvə/","pos":"n","meaning":"sốt","example":"She has a high fever.","example_vi":"Cô ấy sốt cao.","img":"🤒"},{"word":"hospital","ipa":"/ˈhɒspɪtl/","pos":"n","meaning":"bệnh viện","example":"My grandfather is in hospital.","example_vi":"Ông tôi đang nằm viện.","img":"🏥"}],"collocations":[{"phrase":"catch a cold","meaning":"bị cảm lạnh","example":"I caught a cold in the rain.","example_vi":"Tôi bị cảm vì dầm mưa.","img":"🤧"},{"phrase":"feel sick","meaning":"thấy buồn nôn, khó chịu","example":"I feel sick after eating too much.","example_vi":"Tôi thấy khó chịu sau khi ăn quá no.","img":"🤢"},{"phrase":"stay in bed","meaning":"nằm nghỉ trên giường","example":"The doctor told me to stay in bed.","example_vi":"Bác sĩ bảo tôi nằm nghỉ.","img":"🛏️"},{"phrase":"drink enough water","meaning":"uống đủ nước","example":"Drink enough water every day.","example_vi":"Hãy uống đủ nước mỗi ngày.","img":"🚰"},{"phrase":"eat fruit and vegetables","meaning":"ăn rau quả","example":"Eat fruit and vegetables for good health.","example_vi":"Ăn rau quả để khoẻ mạnh.","img":"🍎"}]},{"lesson":"Health · B1","topic":"health","level":"B1","vocab":[{"word":"diet","ipa":"/ˈdaɪət/","pos":"n","meaning":"chế độ ăn","example":"A balanced diet keeps you healthy.","example_vi":"Chế độ ăn cân bằng giúp bạn khoẻ mạnh.","img":"🥗"},{"word":"junk food","ipa":"/ˈdʒʌŋk fuːd/","pos":"n","meaning":"đồ ăn vặt không lành mạnh","example":"Junk food is cheap but unhealthy.","example_vi":"Đồ ăn nhanh rẻ nhưng không lành mạnh.","img":"🍟"},{"word":"stress","ipa":"/stres/","pos":"n","meaning":"căng thẳng","example":"Exams cause a lot of stress.","example_vi":"Thi cử gây nhiều căng thẳng.","img":"😫"},{"word":"injury","ipa":"/ˈɪndʒəri/","pos":"n","meaning":"chấn thương","example":"He has a knee injury.","example_vi":"Anh ấy bị chấn thương đầu gối.","img":"🩹"},{"word":"symptom","ipa":"/ˈsɪmptəm/","pos":"n","meaning":"triệu chứng","example":"Coughing is a symptom of flu.","example_vi":"Ho là triệu chứng của cúm.","img":"🔍"},{"word":"treatment","ipa":"/ˈtriːtmənt/","pos":"n","meaning":"sự điều trị","example":"The treatment lasted three weeks.","example_vi":"Đợt điều trị kéo dài ba tuần.","img":"💉"},{"word":"overweight","ipa":"/ˌəʊvəˈweɪt/","pos":"adj","meaning":"thừa cân","example":"More children are overweight today.","example_vi":"Ngày nay nhiều trẻ thừa cân hơn.","img":"⚖️"},{"word":"fit","ipa":"/fɪt/","pos":"adj","meaning":"khoẻ mạnh, cân đối","example":"Swimming keeps me fit.","example_vi":"Bơi giúp tôi giữ dáng khoẻ.","img":"💪"}],"collocations":[{"phrase":"keep fit","meaning":"giữ dáng, giữ sức khoẻ","example":"I go jogging to keep fit.","example_vi":"Tôi chạy bộ để giữ sức khoẻ.","img":"🏋️"},{"phrase":"a balanced diet","meaning":"chế độ ăn cân bằng","example":"A balanced diet includes protein and fibre.","example_vi":"Chế độ ăn cân bằng gồm đạm và chất xơ.","img":"🍱"},{"phrase":"go on a diet","meaning":"ăn kiêng","example":"She went on a diet to lose weight.","example_vi":"Cô ấy ăn kiêng để giảm cân.","img":"🥒"},{"phrase":"get enough sleep","meaning":"ngủ đủ giấc","example":"Students should get enough sleep before exams.","example_vi":"Học sinh nên ngủ đủ giấc trước kỳ thi.","img":"🌙"},{"phrase":"see a specialist","meaning":"khám bác sĩ chuyên khoa","example":"You should see a specialist about your back.","example_vi":"Bạn nên khám chuyên khoa về bệnh lưng.","img":"🩻"}],"reading":[{"title":"Small habits, big changes","text":"Doctors say that small daily habits can make a big difference to our health. Walking for thirty minutes a day reduces the risk of heart disease. Drinking water instead of sweet drinks helps people control their weight. Getting enough sleep, at least seven hours for adults, improves memory and mood. Finally, eating dinner earlier, not right before bed, can help people sleep better.","questions":[{"q":"How long should people walk each day?","options":["Ten minutes","Thirty minutes","One hour","Two hours"],"answer":1},{"q":"What does enough sleep improve?","options":["Height","Memory and mood","Eyesight","Hair"],"answer":1},{"q":"Why should people eat dinner earlier?","options":["To lose money","To sleep better","To cook more","To walk faster"],"answer":1}]}]},{"lesson":"Health · B2","topic":"health","level":"B2","vocab":[{"word":"sedentary lifestyle","ipa":"/ˌsedntri ˈlaɪfstaɪl/","pos":"n","meaning":"lối sống ít vận động","example":"A sedentary lifestyle increases the risk of obesity.","example_vi":"Lối sống ít vận động làm tăng nguy cơ béo phì.","img":"🛋️"},{"word":"obesity","ipa":"/əʊˈbiːsəti/","pos":"n","meaning":"béo phì","example":"Childhood obesity is a growing problem.","example_vi":"Béo phì ở trẻ em là vấn đề ngày càng lớn.","img":"🍔"},{"word":"life expectancy","ipa":"/ˈlaɪf ɪkˌspektənsi/","pos":"n","meaning":"tuổi thọ trung bình","example":"Life expectancy has risen to 75.","example_vi":"Tuổi thọ trung bình đã tăng lên 75.","img":"📈"},{"word":"mental health","ipa":"/ˌmentl ˈhelθ/","pos":"n","meaning":"sức khoẻ tinh thần","example":"Social media can harm mental health.","example_vi":"Mạng xã hội có thể hại sức khoẻ tinh thần.","img":"🧠"},{"word":"chronic","ipa":"/ˈkrɒnɪk/","pos":"adj","meaning":"mãn tính","example":"Diabetes is a chronic disease.","example_vi":"Tiểu đường là bệnh mãn tính.","img":"⏳"},{"word":"preventive","ipa":"/prɪˈventɪv/","pos":"adj","meaning":"phòng ngừa","example":"Preventive medicine saves money.","example_vi":"Y học dự phòng tiết kiệm tiền.","img":"🧴"},{"word":"healthcare system","ipa":"/ˈhelθkeə ˌsɪstəm/","pos":"n","meaning":"hệ thống y tế","example":"The healthcare system is under pressure.","example_vi":"Hệ thống y tế đang chịu áp lực.","img":"🏥"},{"word":"nutrition","ipa":"/njuˈtrɪʃn/","pos":"n","meaning":"dinh dưỡng","example":"Good nutrition is vital for children.","example_vi":"Dinh dưỡng tốt rất quan trọng với trẻ.","img":"🥛"}],"collocations":[{"phrase":"lead a healthy lifestyle","meaning":"sống lành mạnh","example":"It is never too late to lead a healthy lifestyle.","example_vi":"Không bao giờ là quá muộn để sống lành mạnh.","img":"🚴"},{"phrase":"be prone to","meaning":"dễ mắc","example":"Office workers are prone to back pain.","example_vi":"Dân văn phòng dễ bị đau lưng.","img":"🪑"},{"phrase":"recover from an illness","meaning":"hồi phục sau bệnh","example":"It took him a month to recover from the illness.","example_vi":"Anh ấy mất một tháng để hồi phục.","img":"🌈"},{"phrase":"boost the immune system","meaning":"tăng cường hệ miễn dịch","example":"Vitamin C may boost the immune system.","example_vi":"Vitamin C có thể tăng cường miễn dịch.","img":"🛡️"},{"phrase":"cut down on sugar","meaning":"cắt giảm đường","example":"Doctors advise us to cut down on sugar.","example_vi":"Bác sĩ khuyên ta giảm đường.","img":"🍬"}]},{"lesson":"Health · C1","topic":"health","level":"C1","vocab":[{"word":"malnutrition","ipa":"/ˌmælnjuˈtrɪʃn/","pos":"n","meaning":"suy dinh dưỡng","example":"Malnutrition still affects children in poor regions.","example_vi":"Suy dinh dưỡng vẫn ảnh hưởng tới trẻ em vùng nghèo.","img":"🍚"},{"word":"epidemic","ipa":"/ˌepɪˈdemɪk/","pos":"n","meaning":"dịch bệnh","example":"An obesity epidemic is spreading across the world.","example_vi":"Dịch béo phì đang lan khắp thế giới.","img":"🦠"},{"word":"sanitation","ipa":"/ˌsænɪˈteɪʃn/","pos":"n","meaning":"vệ sinh môi trường","example":"Poor sanitation spreads disease.","example_vi":"Vệ sinh kém làm lây lan bệnh.","img":"🚿"},{"word":"holistic medicine","ipa":"/həʊˌlɪstɪk ˈmedsn/","pos":"n","meaning":"y học toàn diện","example":"Holistic medicine treats the whole person.","example_vi":"Y học toàn diện chữa trị con người như một tổng thể.","img":"🧘"},{"word":"pharmaceutical","ipa":"/ˌfɑːməˈsuːtɪkl/","pos":"adj","meaning":"(thuộc) dược phẩm","example":"Pharmaceutical companies earn huge profits.","example_vi":"Các công ty dược thu lợi nhuận khổng lồ.","img":"🧪"},{"word":"contagious","ipa":"/kənˈteɪdʒəs/","pos":"adj","meaning":"lây nhiễm","example":"Measles is highly contagious.","example_vi":"Sởi rất dễ lây.","img":"😷"},{"word":"debilitating","ipa":"/dɪˈbɪlɪteɪtɪŋ/","pos":"adj","meaning":"làm suy nhược","example":"Depression can be a debilitating condition.","example_vi":"Trầm cảm có thể làm suy nhược nặng nề.","img":"🥀"},{"word":"universal healthcare","ipa":"/ˌjuːnɪvɜːsl ˈhelθkeə/","pos":"n","meaning":"y tế toàn dân","example":"Universal healthcare should be a basic right.","example_vi":"Y tế toàn dân nên là quyền cơ bản.","img":"🌐"}],"collocations":[{"phrase":"place a strain on","meaning":"gây sức ép lên","example":"An ageing population places a strain on hospitals.","example_vi":"Dân số già gây sức ép lên bệnh viện.","img":"🏋️"},{"phrase":"the root cause of","meaning":"nguyên nhân gốc rễ của","example":"Poverty is the root cause of many health problems.","example_vi":"Nghèo đói là gốc rễ của nhiều vấn đề sức khoẻ.","img":"🌳"},{"phrase":"a wake-up call","meaning":"lời cảnh tỉnh","example":"The pandemic was a wake-up call for health systems.","example_vi":"Đại dịch là lời cảnh tỉnh cho hệ thống y tế.","img":"⏰"},{"phrase":"take a toll on","meaning":"gây tổn hại cho","example":"Night shifts take a toll on health.","example_vi":"Làm ca đêm gây hại cho sức khoẻ.","img":"💸"},{"phrase":"early diagnosis","meaning":"chẩn đoán sớm","example":"Early diagnosis saves lives.","example_vi":"Chẩn đoán sớm cứu sống nhiều người.","img":"🔬"}]}]}
+{
+  "topic": "health",
+  "vi": "Sức khoẻ",
+  "en": "Health",
+  "emoji": "🩺",
+  "lessons": [
+    {
+      "lesson": "Health · A2",
+      "topic": "health",
+      "level": "A2",
+      "vocab": [
+        {
+          "word": "healthy",
+          "ipa": "/ˈhelθi/",
+          "pos": "adj",
+          "meaning": "khoẻ mạnh, lành mạnh",
+          "example": "Vegetables are healthy food.",
+          "example_vi": "Rau là thực phẩm lành mạnh.",
+          "img": "🥦",
+          "posVi": "Tính từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Mô tả cả người khỏe mạnh (stay healthy) lẫn thứ tốt cho sức khỏe (healthy food/habits/lifestyle). So sánh hơn là 'healthier', so sánh nhất 'healthiest'.",
+          "ieltsUse": "Speaking Part 1 (Health/Food) & Writing Task 2 về thói quen sinh hoạt lành mạnh ở trẻ em và người lớn.",
+          "pitfall": "Phân biệt với 'healthful' (ít dùng, chỉ vật) và đừng nhầm danh từ 'health' (sức khỏe) với tính từ 'healthy' (khỏe mạnh): 'keep healthy' chứ không phải 'keep health'.",
+          "examples": [
+            {
+              "en": "Vegetables are healthy food.",
+              "vi": "Rau là thực phẩm lành mạnh."
+            },
+            {
+              "en": "School canteens should offer affordable, healthy meals instead of sugary snacks and fried food.",
+              "vi": "Căn tin trường học nên cung cấp các bữa ăn lành mạnh giá phải chăng thay vì đồ ăn vặt nhiều đường và đồ chiên rán."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "stay healthy",
+              "vi": "giữ gìn sức khỏe"
+            },
+            {
+              "phrase": "healthy eating habits",
+              "vi": "thói quen ăn uống lành mạnh"
+            }
+          ],
+          "synonyms": [
+            "nutritious",
+            "wholesome",
+            "well"
+          ],
+          "antonyms": [
+            "unhealthy",
+            "sickly"
+          ],
+          "family": [
+            "health (n)",
+            "healthily (adv)",
+            "unhealthy (adj)"
+          ]
+        },
+        {
+          "word": "headache",
+          "ipa": "/ˈhedeɪk/",
+          "pos": "n",
+          "meaning": "đau đầu",
+          "example": "I have a bad headache.",
+          "example_vi": "Tôi bị đau đầu nặng.",
+          "img": "🤕",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Danh từ đếm được — luôn dùng mạo từ 'a' ở số ít (have a bad/splitting/terrible headache). Có thể dùng nghĩa bóng chỉ điều đau đầu, rắc rối.",
+          "ieltsUse": "Speaking Part 1/2 (Health/Work stress) & IELTS Listening Section 1 hội thoại đặt lịch khám bệnh.",
+          "pitfall": "Quên mạo từ 'a': nói 'I have headache' là sai ngữ pháp — phải nói 'I have a headache'.",
+          "examples": [
+            {
+              "en": "I have a bad headache.",
+              "vi": "Tôi bị đau đầu nặng."
+            },
+            {
+              "en": "Dehydration and prolonged exposure to loud traffic noise often trigger frequent headaches in city commuters.",
+              "vi": "Mất nước và tiếp xúc kéo dài với tiếng ồn giao thông lớn thường gây ra những cơn đau đầu thường xuyên ở người đi làm trong thành phố."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a splitting headache",
+              "vi": "cơn đau đầu như búa bổ"
+            },
+            {
+              "phrase": "relieve a headache",
+              "vi": "làm dịu cơn đau đầu"
+            }
+          ],
+          "synonyms": [
+            "migraine",
+            "head pain"
+          ],
+          "family": [
+            "ache (n, v)"
+          ]
+        },
+        {
+          "word": "doctor",
+          "ipa": "/ˈdɒktə/",
+          "pos": "n",
+          "meaning": "bác sĩ",
+          "example": "You should see a doctor.",
+          "example_vi": "Bạn nên đi khám bác sĩ.",
+          "img": "🧑‍⚕️",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Cụm động từ tự nhiên là 'see a doctor / consult a doctor / go to the doctor's' (đi khám bác sĩ), KHÔNG dùng 'meet a doctor' cho việc đi khám.",
+          "ieltsUse": "Speaking Part 1/2 & Writing Task 2 về thiếu hụt nhân lực y tế ở vùng nông thôn.",
+          "pitfall": "Lỗi dịch sát tiếng Việt: nói 'meet a doctor' khi bị ốm — chuẩn tiếng Anh là 'see a doctor' hoặc 'consult a doctor'.",
+          "examples": [
+            {
+              "en": "You should see a doctor.",
+              "vi": "Bạn nên đi khám bác sĩ."
+            },
+            {
+              "en": "Many rural clinics struggle to attract qualified doctors because salaries and facilities are better in major cities.",
+              "vi": "Nhiều phòng khám nông thôn chật vật thu hút bác sĩ có trình độ vì lương và cơ sở vật chất ở các thành phố lớn tốt hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "consult a doctor",
+              "vi": "tham khảo ý kiến / đi khám bác sĩ"
+            },
+            {
+              "phrase": "family doctor",
+              "vi": "bác sĩ gia đình"
+            }
+          ],
+          "synonyms": [
+            "physician",
+            "GP (general practitioner)",
+            "clinician"
+          ],
+          "family": [
+            "medical (adj)",
+            "doctorate (n)"
+          ]
+        },
+        {
+          "word": "medicine",
+          "ipa": "/ˈmedsn/",
+          "pos": "n",
+          "meaning": "thuốc",
+          "example": "Take this medicine twice a day.",
+          "example_vi": "Uống thuốc này ngày hai lần.",
+          "img": "💊",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Luôn dùng động từ 'take medicine' (uống thuốc — KHÔNG dùng 'eat' hay 'drink' medicine). Khi chỉ ngành y học thì không đếm được (study medicine, modern medicine).",
+          "ieltsUse": "Writing Task 2 về y học hiện đại vs y học cổ truyền (traditional/alternative medicine) và chi phí thuốc men.",
+          "pitfall": "Lỗi kinh điển của người Việt: viết 'drink medicine' hoặc 'eat medicine' — bắt buộc phải dùng 'take medicine'.",
+          "examples": [
+            {
+              "en": "Take this medicine twice a day.",
+              "vi": "Uống thuốc này ngày hai lần."
+            },
+            {
+              "en": "Advances in modern medicine have turned once-fatal infections into easily treatable conditions.",
+              "vi": "Những tiến bộ của y học hiện đại đã biến các bệnh nhiễm trùng từng gây tử vong thành những căn bệnh dễ điều trị."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "take medicine",
+              "vi": "uống thuốc"
+            },
+            {
+              "phrase": "alternative medicine",
+              "vi": "y học thay thế / cổ truyền"
+            }
+          ],
+          "synonyms": [
+            "medication",
+            "remedy",
+            "drug"
+          ],
+          "family": [
+            "medical (adj)",
+            "medicinal (adj)"
+          ]
+        },
+        {
+          "word": "exercise",
+          "ipa": "/ˈeksəsaɪz/",
+          "pos": "n, v",
+          "meaning": "(tập) thể dục",
+          "example": "I exercise every morning.",
+          "example_vi": "Tôi tập thể dục mỗi sáng.",
+          "img": "🏃",
+          "posVi": "Danh từ không đếm được · Nội động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Khi chỉ việc tập thể dục nói chung thì KHÔNG đếm được (do regular exercise / get enough exercise — không thêm 's'). Số nhiều 'exercises' chỉ từng động tác hoặc bài tập giấy.",
+          "ieltsUse": "Speaking Part 1 (Sport/Routine) & Writing Task 2 về phòng ngừa béo phì và bệnh tim mạch.",
+          "pitfall": "Không viết 'do exercises' khi ý là tập thể dục hằng ngày nói chung — đúng là 'do regular exercise' hoặc 'take regular exercise'.",
+          "examples": [
+            {
+              "en": "I exercise every morning.",
+              "vi": "Tôi tập thể dục mỗi sáng."
+            },
+            {
+              "en": "Engaging in thirty minutes of moderate physical exercise each day significantly lowers the risk of heart disease.",
+              "vi": "Thực hiện ba mươi phút vận động thể chất cường độ vừa mỗi ngày giúp giảm đáng kể nguy cơ mắc bệnh tim."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "regular physical exercise",
+              "vi": "tập thể dục thể chất đều đặn"
+            },
+            {
+              "phrase": "lack of exercise",
+              "vi": "thiếu vận động thể chất"
+            }
+          ],
+          "synonyms": [
+            "workout",
+            "physical activity",
+            "work out"
+          ],
+          "family": [
+            "exerciser (n)"
+          ]
+        },
+        {
+          "word": "sleep",
+          "ipa": "/sliːp/",
+          "pos": "n, v",
+          "meaning": "(giấc) ngủ",
+          "example": "Children need ten hours of sleep.",
+          "example_vi": "Trẻ em cần ngủ mười tiếng.",
+          "img": "😴",
+          "posVi": "Danh từ không đếm được · Nội động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Danh từ không đếm được (get enough sleep, lack of sleep, sleep deprivation); động từ bất quy tắc: sleep – slept – slept.",
+          "ieltsUse": "Speaking Part 1 (Daily routine) & Writing Task 2 về tác động của áp lực học tập/màn hình đến giấc ngủ.",
+          "pitfall": "Phân biệt 'sleep' (hành động ngủ) với 'asleep' (tính từ: đang ngủ — fall asleep) và 'sleepy' (buồn ngủ).",
+          "examples": [
+            {
+              "en": "Children need ten hours of sleep.",
+              "vi": "Trẻ em cần ngủ mười tiếng."
+            },
+            {
+              "en": "Chronic lack of sleep weakens concentration, slows reaction times, and harms students' academic performance.",
+              "vi": "Thiếu ngủ kéo dài làm suy giảm khả năng tập trung, chậm phản xạ và gây hại cho kết quả học tập của học sinh."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "sleep deprivation",
+              "vi": "tình trạng thiếu ngủ trầm trọng"
+            },
+            {
+              "phrase": "sleep quality",
+              "vi": "chất lượng giấc ngủ"
+            }
+          ],
+          "synonyms": [
+            "slumber",
+            "rest",
+            "nap"
+          ],
+          "antonyms": [
+            "insomnia",
+            "wakefulness"
+          ],
+          "family": [
+            "sleepy (adj)",
+            "asleep (adj)",
+            "sleepless (adj)"
+          ]
+        },
+        {
+          "word": "fever",
+          "ipa": "/ˈfiːvə/",
+          "pos": "n",
+          "meaning": "sốt",
+          "example": "She has a high fever.",
+          "example_vi": "Cô ấy sốt cao.",
+          "img": "🤒",
+          "posVi": "Danh từ đếm được (thường số ít)",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Thường dùng với mạo từ 'a' và tính từ mức độ (have/run a high/mild fever). Anh-Anh cũng hay dùng 'have a temperature'.",
+          "ieltsUse": "Speaking Part 1/2 (Talking about an illness) & IELTS Listening chủ đề khám chữa bệnh.",
+          "examples": [
+            {
+              "en": "She has a high fever.",
+              "vi": "Cô ấy sốt cao."
+            },
+            {
+              "en": "Parents should seek immediate medical advice if an infant develops a persistent high fever.",
+              "vi": "Phụ huynh nên tìm kiếm tư vấn y tế ngay lập tức nếu trẻ sơ sinh bị sốt cao kéo dài."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "run a high fever",
+              "vi": "bị sốt cao"
+            },
+            {
+              "phrase": "bring down a fever",
+              "vi": "hạ sốt"
+            }
+          ],
+          "synonyms": [
+            "high temperature",
+            "pyrexia"
+          ],
+          "family": [
+            "feverish (adj)"
+          ]
+        },
+        {
+          "word": "hospital",
+          "ipa": "/ˈhɒspɪtl/",
+          "pos": "n",
+          "meaning": "bệnh viện",
+          "example": "My grandfather is in hospital.",
+          "example_vi": "Ông tôi đang nằm viện.",
+          "img": "🏥",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Trong tiếng Anh-Anh, 'in hospital' (không 'the') nghĩa là đang nằm viện điều trị; 'in the hospital' nghĩa là có mặt ở tòa nhà bệnh viện (ví dụ đến thăm hoặc làm việc).",
+          "ieltsUse": "Writing Task 2 về ngân sách đầu tư bệnh viện công và tình trạng quá tải y tế (overcrowded hospitals).",
+          "pitfall": "Lưu ý sắc thái Anh-Anh: 'He is in hospital' (anh ấy đang là bệnh nhân) vs 'He is at the hospital visiting a friend' (đến thăm).",
+          "examples": [
+            {
+              "en": "My grandfather is in hospital.",
+              "vi": "Ông tôi đang nằm viện."
+            },
+            {
+              "en": "Public hospitals in densely populated cities are frequently overcrowded during seasonal flu outbreaks.",
+              "vi": "Các bệnh viện công tại những thành phố đông dân thường xuyên quá tải trong các đợt bùng phát cúm mùa."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "public hospital",
+              "vi": "bệnh viện công"
+            },
+            {
+              "phrase": "be admitted to hospital",
+              "vi": "nhập viện điều trị"
+            }
+          ],
+          "synonyms": [
+            "medical centre",
+            "clinic",
+            "infirmary"
+          ],
+          "family": [
+            "hospitalise (v)",
+            "hospitalisation (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "catch a cold",
+          "meaning": "bị cảm lạnh",
+          "example": "I caught a cold in the rain.",
+          "example_vi": "Tôi bị cảm vì dầm mưa.",
+          "img": "🤧",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Luôn dùng động từ 'catch' (quá khứ: caught) với 'a cold' hoặc 'the flu'; KHÔNG dùng 'get cold' theo nghĩa bị cảm (get cold nghĩa là thấy lạnh người).",
+          "ieltsUse": "Speaking Part 1 (Weather/Health) — diễn đạt tự nhiên, tránh lỗi dịch từng chữ từ tiếng Việt.",
+          "pitfall": "Phân biệt 'catch a cold' (bị nhiễm cảm lạnh) với 'feel cold' (cảm thấy lạnh).",
+          "examples": [
+            {
+              "en": "I caught a cold in the rain.",
+              "vi": "Tôi bị cảm vì dầm mưa."
+            },
+            {
+              "en": "Office workers easily catch a cold in winter when crowded rooms lack proper fresh-air ventilation.",
+              "vi": "Nhân viên văn phòng dễ bị cảm lạnh vào mùa đông khi các căn phòng đông người thiếu thông gió tự nhiên."
+            }
+          ],
+          "synonyms": [
+            "come down with a cold",
+            "get a cold"
+          ]
+        },
+        {
+          "phrase": "feel sick",
+          "meaning": "thấy buồn nôn, khó chịu",
+          "example": "I feel sick after eating too much.",
+          "example_vi": "Tôi thấy khó chịu sau khi ăn quá no.",
+          "img": "🤢",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Trong Anh-Anh, 'feel sick' thường mang nghĩa buồn nôn (nauseous), còn Anh-Mỹ nghĩa rộng hơn là thấy không khỏe/bị ốm (feel unwell).",
+          "ieltsUse": "Speaking Part 1/2 & IELTS Listening (phân biệt sắc thái Anh-Anh và Anh-Mỹ trong hội thoại).",
+          "examples": [
+            {
+              "en": "I feel sick after eating too much.",
+              "vi": "Tôi thấy khó chịu sau khi ăn quá no."
+            },
+            {
+              "en": "Passengers who feel sick during long coach journeys are advised to sit near the front and look ahead.",
+              "vi": "Hành khách cảm thấy buồn nôn trong những chuyến xe đường dài được khuyên nên ngồi gần phía trước và nhìn thẳng."
+            }
+          ],
+          "synonyms": [
+            "feel unwell",
+            "feel nauseous"
+          ]
+        },
+        {
+          "phrase": "stay in bed",
+          "meaning": "nằm nghỉ trên giường",
+          "example": "The doctor told me to stay in bed.",
+          "example_vi": "Bác sĩ bảo tôi nằm nghỉ.",
+          "img": "🛏️",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Không dùng mạo từ 'the' trước 'bed' (stay in bed, go to bed) khi nói về việc nằm nghỉ/ngủ.",
+          "ieltsUse": "Speaking Part 1 (Weekends/Health) khi mô tả thói quen nghỉ ngơi hoặc lúc hồi phục sau cơn sốt.",
+          "pitfall": "Không thêm 'the' thành 'stay in the bed' khi nói nghĩa chung là nằm nghỉ ngơi dưỡng bệnh.",
+          "examples": [
+            {
+              "en": "The doctor told me to stay in bed.",
+              "vi": "Bác sĩ bảo tôi nằm nghỉ."
+            },
+            {
+              "en": "Employees who have a contagious flu should stay in bed rather than risk infecting colleagues at the office.",
+              "vi": "Nhân viên bị cúm lây nhiễm nên nằm nghỉ ở nhà thay vì mạo hiểm lây bệnh cho đồng nghiệp tại văn phòng."
+            }
+          ],
+          "synonyms": [
+            "rest in bed",
+            "get bed rest"
+          ]
+        },
+        {
+          "phrase": "drink enough water",
+          "meaning": "uống đủ nước",
+          "example": "Drink enough water every day.",
+          "example_vi": "Hãy uống đủ nước mỗi ngày.",
+          "img": "🚰",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "'Enough' đứng TRƯỚC danh từ (enough water — không viết 'water enough'). Trong văn viết trang trọng có thể nâng cấp thành 'stay adequately hydrated'.",
+          "ieltsUse": "Speaking Part 1 (Health habits) & Writing nền tảng về lối sống lành mạnh.",
+          "examples": [
+            {
+              "en": "Drink enough water every day.",
+              "vi": "Hãy uống đủ nước mỗi ngày."
+            },
+            {
+              "en": "Athletes training in tropical heat must drink enough water to prevent dizziness and dehydration.",
+              "vi": "Vận động viên tập luyện dưới cái nóng nhiệt đới phải uống đủ nước để tránh chóng mặt và mất nước."
+            }
+          ],
+          "synonyms": [
+            "stay hydrated",
+            "consume adequate fluids"
+          ]
+        },
+        {
+          "phrase": "eat fruit and vegetables",
+          "meaning": "ăn rau quả",
+          "example": "Eat fruit and vegetables for good health.",
+          "example_vi": "Ăn rau quả để khoẻ mạnh.",
+          "img": "🍎",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chú ý 'fruit' thường dùng dạng không đếm được (không 's') khi nói chung về khẩu phần ăn, còn 'vegetables' luôn ở số nhiều.",
+          "ieltsUse": "Speaking Part 1 (Food/Health) & Writing Task 2 về chế độ ăn phòng bệnh.",
+          "pitfall": "Rất nhiều bạn viết 'fruits and vegetables' — chuẩn Anh-Anh tự nhiên nhất trong IELTS là 'fruit and vegetables' (fruit không s).",
+          "examples": [
+            {
+              "en": "Eat fruit and vegetables for good health.",
+              "vi": "Ăn rau quả để khoẻ mạnh."
+            },
+            {
+              "en": "Nutritionists advise children to eat fresh fruit and vegetables daily to obtain essential vitamins and dietary fibre.",
+              "vi": "Các chuyên gia dinh dưỡng khuyên trẻ em nên ăn trái cây và rau củ tươi mỗi ngày để hấp thụ vitamin và chất xơ thiết yếu."
+            }
+          ],
+          "synonyms": [
+            "consume fresh produce",
+            "follow a plant-rich diet"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Health · B1",
+      "topic": "health",
+      "level": "B1",
+      "vocab": [
+        {
+          "word": "diet",
+          "ipa": "/ˈdaɪət/",
+          "pos": "n",
+          "meaning": "chế độ ăn",
+          "example": "A balanced diet keeps you healthy.",
+          "example_vi": "Chế độ ăn cân bằng giúp bạn khoẻ mạnh.",
+          "img": "🥗",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Có hai nghĩa: (1) chế độ ăn uống hằng ngày nói chung (a balanced/healthy/vegetarian diet); (2) chế độ ăn kiêng giảm cân (be/go on a diet).",
+          "ieltsUse": "Writing Task 2 & Speaking Part 1–3 về dinh dưỡng, béo phì và thay đổi thói quen ăn uống hiện đại.",
+          "pitfall": "Người học hay tưởng 'diet' chỉ có nghĩa ăn kiêng giảm cân — trong IELTS, 80% trường hợp 'diet' chỉ khẩu phần ăn hằng ngày nói chung (e.g. a diet rich in vegetables).",
+          "examples": [
+            {
+              "en": "A balanced diet keeps you healthy.",
+              "vi": "Chế độ ăn cân bằng giúp bạn khoẻ mạnh."
+            },
+            {
+              "en": "A diet high in processed meat and refined sugar substantially elevates the risk of cardiovascular disease.",
+              "vi": "Một chế độ ăn giàu thịt chế biến sẵn và đường tinh luyện làm tăng đáng kể nguy cơ mắc bệnh tim mạch."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a diet rich in",
+              "vi": "chế độ ăn giàu chất gì"
+            },
+            {
+              "phrase": "poor diet",
+              "vi": "chế độ ăn uống nghèo dinh dưỡng"
+            }
+          ],
+          "synonyms": [
+            "eating habits",
+            "nutrition",
+            "regimen"
+          ],
+          "family": [
+            "dietary (adj)",
+            "dietitian (n)"
+          ]
+        },
+        {
+          "word": "junk food",
+          "ipa": "/ˈdʒʌŋk fuːd/",
+          "pos": "n",
+          "meaning": "đồ ăn vặt không lành mạnh",
+          "example": "Junk food is cheap but unhealthy.",
+          "example_vi": "Đồ ăn nhanh rẻ nhưng không lành mạnh.",
+          "img": "🍟",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Không đếm được (không thêm 's'). Chỉ đồ ăn nhanh/ăn vặt nhiều calo, đường, muối nhưng nghèo dưỡng chất; hay đi với: consume/ban/tax junk food.",
+          "ieltsUse": "Writing Task 2 về việc đánh thuế đồ ăn vặt và cấm quảng cáo đồ ăn nhanh hướng tới trẻ em.",
+          "pitfall": "Không viết 'junk foods' ở dạng số nhiều thông thường; dùng 'junk food' (không đếm được) hoặc 'unhealthy snacks'.",
+          "examples": [
+            {
+              "en": "Junk food is cheap but unhealthy.",
+              "vi": "Đồ ăn nhanh rẻ nhưng không lành mạnh."
+            },
+            {
+              "en": "Health campaigners argue that taxing junk food could discourage teenagers from buying sugary drinks every day.",
+              "vi": "Các nhà vận động vì sức khỏe cho rằng đánh thuế đồ ăn vặt không lành mạnh có thể hạn chế thanh thiếu niên mua đồ uống có đường mỗi ngày."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "junk food advertising",
+              "vi": "quảng cáo đồ ăn vặt không lành mạnh"
+            },
+            {
+              "phrase": "consume junk food",
+              "vi": "tiêu thụ đồ ăn vặt kém lành mạnh"
+            }
+          ],
+          "synonyms": [
+            "fast food",
+            "ultra-processed food",
+            "unhealthy snacks"
+          ],
+          "antonyms": [
+            "whole foods",
+            "nutritious meals"
+          ],
+          "family": [
+            "junk (n)"
+          ]
+        },
+        {
+          "word": "stress",
+          "ipa": "/stres/",
+          "pos": "n",
+          "meaning": "căng thẳng",
+          "example": "Exams cause a lot of stress.",
+          "example_vi": "Thi cử gây nhiều căng thẳng.",
+          "img": "😫",
+          "posVi": "Danh từ không đếm được · Ngoại động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Danh từ không đếm được: under stress, cope with/relieve/reduce stress, work-related stress. Động từ còn mang nghĩa 'nhấn mạnh' (stress the importance of sth).",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về áp lực công việc/thi cử (work-related/academic stress) và cân bằng cuộc sống.",
+          "pitfall": "Không viết 'many stresses' khi nói áp lực tâm lý chung — dùng 'a great deal of stress' hoặc 'high levels of stress'.",
+          "examples": [
+            {
+              "en": "Exams cause a lot of stress.",
+              "vi": "Thi cử gây nhiều căng thẳng."
+            },
+            {
+              "en": "Persistent work-related stress can trigger both anxiety disorders and high blood pressure if left unmanaged.",
+              "vi": "Căng thẳng kéo dài liên quan đến công việc có thể gây ra cả rối loạn lo âu lẫn huyết áp cao nếu không được kiểm soát."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "cope with stress",
+              "vi": "đối phó với căng thẳng"
+            },
+            {
+              "phrase": "work-related stress",
+              "vi": "căng thẳng từ công việc"
+            }
+          ],
+          "synonyms": [
+            "pressure",
+            "strain",
+            "tension"
+          ],
+          "antonyms": [
+            "relaxation",
+            "calmness"
+          ],
+          "family": [
+            "stressful (adj)",
+            "stressed (adj)"
+          ]
+        },
+        {
+          "word": "injury",
+          "ipa": "/ˈɪndʒəri/",
+          "pos": "n",
+          "meaning": "chấn thương",
+          "example": "He has a knee injury.",
+          "example_vi": "Anh ấy bị chấn thương đầu gối.",
+          "img": "🩹",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Kết hợp động từ chuẩn: suffer/sustain an injury (bị chấn thương), prevent injuries, recover from an injury.",
+          "ieltsUse": "Speaking Part 2 (Sport) & Writing Task 2 về an toàn lao động, tai nạn giao thông và thể thao mạo hiểm.",
+          "pitfall": "Phân biệt 'injury' (chấn thương do tai nạn/va đập thể thao) với 'wound' (vết thương hở do dao/đạn) và 'illness' (bệnh tật bên trong).",
+          "examples": [
+            {
+              "en": "He has a knee injury.",
+              "vi": "Anh ấy bị chấn thương đầu gối."
+            },
+            {
+              "en": "Proper warm-up routines before running significantly lower the chance of sustaining a serious muscle injury.",
+              "vi": "Các bài khởi động đúng cách trước khi chạy giúp giảm đáng kể nguy cơ gặp chấn thương cơ nghiêm trọng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "suffer an injury",
+              "vi": "bị chấn thương"
+            },
+            {
+              "phrase": "injury prevention",
+              "vi": "phòng ngừa chấn thương"
+            }
+          ],
+          "synonyms": [
+            "trauma",
+            "harm",
+            "physical damage"
+          ],
+          "family": [
+            "injure (v)",
+            "injured (adj)",
+            "injurious (adj)"
+          ]
+        },
+        {
+          "word": "symptom",
+          "ipa": "/ˈsɪmptəm/",
+          "pos": "n",
+          "meaning": "triệu chứng",
+          "example": "Coughing is a symptom of flu.",
+          "example_vi": "Ho là triệu chứng của cúm.",
+          "img": "🔍",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Đi với giới từ 'of' (a symptom of + bệnh/vấn đề) và động từ: show/develop/experience/relieve/treat symptoms.",
+          "ieltsUse": "Writing Task 2 chủ đề y tế (chữa triệu chứng vs chữa nguyên nhân gốc) và các vấn đề xã hội theo nghĩa ẩn dụ.",
+          "examples": [
+            {
+              "en": "Coughing is a symptom of flu.",
+              "vi": "Ho là triệu chứng của cúm."
+            },
+            {
+              "en": "Painkillers may temporarily relieve symptoms, yet they do not cure the underlying cause of chronic back pain.",
+              "vi": "Thuốc giảm đau có thể tạm thời làm dịu triệu chứng, nhưng chúng không chữa khỏi nguyên nhân gốc rễ của chứng đau lưng mãn tính."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "relieve symptoms",
+              "vi": "làm dịu các triệu chứng"
+            },
+            {
+              "phrase": "early symptoms of",
+              "vi": "các triệu chứng sớm của"
+            }
+          ],
+          "synonyms": [
+            "sign",
+            "indication",
+            "warning signal"
+          ],
+          "family": [
+            "symptomatic (adj)",
+            "asymptomatic (adj)"
+          ]
+        },
+        {
+          "word": "treatment",
+          "ipa": "/ˈtriːtmənt/",
+          "pos": "n",
+          "meaning": "sự điều trị",
+          "example": "The treatment lasted three weeks.",
+          "example_vi": "Đợt điều trị kéo dài ba tuần.",
+          "img": "💉",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Đi với giới từ 'for' + tên bệnh (treatment for cancer) và động từ: receive/undergo/provide/afford medical treatment.",
+          "ieltsUse": "Writing Task 2 về chi phí y tế, bảo hiểm sức khỏe và so sánh giữa phòng bệnh (prevention) và chữa bệnh (treatment).",
+          "pitfall": "Giới từ chuẩn theo sau là 'FOR' (treatment for diabetes), không dùng 'treatment of' khi nói thuốc/phác đồ chữa một căn bệnh cụ thể.",
+          "examples": [
+            {
+              "en": "The treatment lasted three weeks.",
+              "vi": "Đợt điều trị kéo dài ba tuần."
+            },
+            {
+              "en": "Without public health insurance, low-income families can rarely afford specialised treatment for serious illnesses.",
+              "vi": "Nếu không có bảo hiểm y tế công, các gia đình thu nhập thấp hiếm khi đủ khả năng chi trả cho việc điều trị chuyên sâu các bệnh hiểm nghèo."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "undergo medical treatment",
+              "vi": "trải qua quá trình điều trị y tế"
+            },
+            {
+              "phrase": "treatment for",
+              "vi": "phương pháp điều trị cho bệnh"
+            }
+          ],
+          "synonyms": [
+            "therapy",
+            "medical care",
+            "cure"
+          ],
+          "family": [
+            "treat (v)",
+            "treatable (adj)"
+          ]
+        },
+        {
+          "word": "overweight",
+          "ipa": "/ˌəʊvəˈweɪt/",
+          "pos": "adj",
+          "meaning": "thừa cân",
+          "example": "More children are overweight today.",
+          "example_vi": "Ngày nay nhiều trẻ thừa cân hơn.",
+          "img": "⚖️",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Nhẹ và lịch sự hơn 'fat', đồng thời mức độ nhẹ hơn 'obese' (béo phì). Thường đi sau 'be/become slightly/severely overweight'.",
+          "ieltsUse": "Writing Task 1 (biểu đồ tỷ lệ thừa cân) & Task 2 về chế độ ăn uống và lối sống hiện đại — lịch sự và chuẩn học thuật hơn 'fat'.",
+          "pitfall": "Không dùng 'fat' trong IELTS Writing Task 2 vì mang sắc thái thiếu trang trọng; luôn dùng 'overweight' hoặc 'obese'.",
+          "examples": [
+            {
+              "en": "More children are overweight today.",
+              "vi": "Ngày nay nhiều trẻ thừa cân hơn."
+            },
+            {
+              "en": "Growing consumption of sugary beverages has contributed to a sharp rise in the number of overweight adults.",
+              "vi": "Việc tiêu thụ ngày càng nhiều đồ uống có đường đã góp phần làm tăng mạnh số lượng người trưởng thành bị thừa cân."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "become overweight",
+              "vi": "trở nên thừa cân"
+            },
+            {
+              "phrase": "overweight children",
+              "vi": "trẻ em thừa cân"
+            }
+          ],
+          "synonyms": [
+            "heavy",
+            "above a healthy weight"
+          ],
+          "antonyms": [
+            "underweight",
+            "slim",
+            "fit"
+          ],
+          "family": [
+            "weight (n)",
+            "underweight (adj)"
+          ]
+        },
+        {
+          "word": "fit",
+          "ipa": "/fɪt/",
+          "pos": "adj",
+          "meaning": "khoẻ mạnh, cân đối",
+          "example": "Swimming keeps me fit.",
+          "example_vi": "Bơi giúp tôi giữ dáng khoẻ.",
+          "img": "💪",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Chỉ trạng thái sung sức, dẻo dai về thể chất (keep/stay/get fit, physically fit). So sánh hơn gấp đôi phụ âm: fitter, fittest.",
+          "ieltsUse": "Speaking Part 1/2 (Sport & Health) — tự nhiên và chính xác khi nói về thể lực bền bỉ.",
+          "examples": [
+            {
+              "en": "Swimming keeps me fit.",
+              "vi": "Bơi giúp tôi giữ dáng khoẻ."
+            },
+            {
+              "en": "Cycling to the office three times a week helps busy professionals stay physically fit without paying for a gym membership.",
+              "vi": "Đạp xe đi làm ba lần một tuần giúp những người đi làm bận rộn duy trì thể lực cân đối mà không tốn phí thẻ tập gym."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "physically fit",
+              "vi": "khỏe khoắn về mặt thể chất"
+            },
+            {
+              "phrase": "get fit",
+              "vi": "rèn luyện để khỏe mạnh, săn chắc"
+            }
+          ],
+          "synonyms": [
+            "athletic",
+            "in good shape",
+            "healthy"
+          ],
+          "antonyms": [
+            "unfit",
+            "out of shape"
+          ],
+          "family": [
+            "fitness (n)",
+            "unfit (adj)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "keep fit",
+          "meaning": "giữ dáng, giữ sức khoẻ",
+          "example": "I go jogging to keep fit.",
+          "example_vi": "Tôi chạy bộ để giữ sức khoẻ.",
+          "img": "🏋️",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Dùng như cụm chỉ mục đích (exercise to keep fit) hoặc trạng thái duy trì lâu dài (stay/keep fit and healthy).",
+          "ieltsUse": "Speaking Part 1 (Sports/Hobbies) — ngắn gọn, tự nhiên và chuẩn bản xứ.",
+          "examples": [
+            {
+              "en": "I go jogging to keep fit.",
+              "vi": "Tôi chạy bộ để giữ sức khoẻ."
+            },
+            {
+              "en": "Public parks equipped with free outdoor exercise machines make it easier for retired people to keep fit.",
+              "vi": "Các công viên công cộng lắp đặt máy tập thể dục ngoài trời miễn phí giúp người nghỉ hưu dễ dàng giữ gìn sức khỏe hơn."
+            }
+          ],
+          "synonyms": [
+            "stay in shape",
+            "maintain physical fitness"
+          ]
+        },
+        {
+          "phrase": "a balanced diet",
+          "meaning": "chế độ ăn cân bằng",
+          "example": "A balanced diet includes protein and fibre.",
+          "example_vi": "Chế độ ăn cân bằng gồm đạm và chất xơ.",
+          "img": "🍱",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Thường đi với các động từ: follow/maintain/eat/have a balanced diet (duy trì chế độ ăn cân bằng dưỡng chất).",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về dinh dưỡng — collocation chuẩn mực không thể thiếu khi bàn về sức khỏe.",
+          "examples": [
+            {
+              "en": "A balanced diet includes protein and fibre.",
+              "vi": "Chế độ ăn cân bằng gồm đạm và chất xơ."
+            },
+            {
+              "en": "Maintaining a balanced diet alongside regular exercise is far more effective for long-term health than crash dieting.",
+              "vi": "Duy trì chế độ ăn cân bằng kết hợp tập thể dục đều đặn hiệu quả hơn nhiều cho sức khỏe dài lâu so với việc ăn kiêng cấp tốc."
+            }
+          ],
+          "synonyms": [
+            "a well-rounded diet",
+            "nutritious eating habits"
+          ]
+        },
+        {
+          "phrase": "go on a diet",
+          "meaning": "ăn kiêng",
+          "example": "She went on a diet to lose weight.",
+          "example_vi": "Cô ấy ăn kiêng để giảm cân.",
+          "img": "🥒",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "'Go on a diet' chỉ thời điểm bắt đầu ăn kiêng; 'be on a diet' chỉ trạng thái đang ăn kiêng. Không dùng giới từ 'in'.",
+          "ieltsUse": "Speaking Part 1–3 về kiểm soát cân nặng và áp lực ngoại hình trên mạng xã hội.",
+          "pitfall": "Dùng sai giới từ thành 'in a diet' hoặc 'do a diet' — đúng là 'go on / be on a diet'.",
+          "examples": [
+            {
+              "en": "She went on a diet to lose weight.",
+              "vi": "Cô ấy ăn kiêng để giảm cân."
+            },
+            {
+              "en": "Doctors caution teenagers against going on extreme diets promoted by unqualified social media influencers.",
+              "vi": "Các bác sĩ cảnh báo thanh thiếu niên không nên theo đuổi những chế độ ăn kiêng cực đoan do các nhân vật mạng thiếu chuyên môn quảng bá."
+            }
+          ],
+          "synonyms": [
+            "restrict calorie intake",
+            "follow a weight-loss plan"
+          ]
+        },
+        {
+          "phrase": "get enough sleep",
+          "meaning": "ngủ đủ giấc",
+          "example": "Students should get enough sleep before exams.",
+          "example_vi": "Học sinh nên ngủ đủ giấc trước kỳ thi.",
+          "img": "🌙",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Dùng động từ 'get' (get enough/adequate/sufficient sleep), tự nhiên hơn 'have enough sleep' trong tiếng Anh bản xứ.",
+          "ieltsUse": "Speaking Part 1/3 & Writing Task 2 về sức khỏe học sinh và năng suất làm việc.",
+          "examples": [
+            {
+              "en": "Students should get enough sleep before exams.",
+              "vi": "Học sinh nên ngủ đủ giấc trước kỳ thi."
+            },
+            {
+              "en": "Adolescents who fail to get enough sleep on school nights are more likely to experience mood swings and fatigue.",
+              "vi": "Thanh thiếu niên không ngủ đủ giấc vào các tối đi học có nhiều khả năng gặp tình trạng thay đổi tâm trạng và mệt mỏi hơn."
+            }
+          ],
+          "synonyms": [
+            "have sufficient rest",
+            "sleep adequately"
+          ]
+        },
+        {
+          "phrase": "see a specialist",
+          "meaning": "khám bác sĩ chuyên khoa",
+          "example": "You should see a specialist about your back.",
+          "example_vi": "Bạn nên khám chuyên khoa về bệnh lưng.",
+          "img": "🩻",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Dùng 'see/consult a specialist' khi cần bác sĩ chuyên khoa (tim mạch, da liễu, xương khớp); thường đi kèm 'be referred to a specialist' (được chuyển tuyến).",
+          "ieltsUse": "Speaking Part 2 & Writing Task 2 về thời gian chờ khám chuyên khoa trong hệ thống y tế công.",
+          "examples": [
+            {
+              "en": "You should see a specialist about your back.",
+              "vi": "Bạn nên khám chuyên khoa về bệnh lưng."
+            },
+            {
+              "en": "In some overburdened healthcare systems, patients have to wait several months before they can see a specialist.",
+              "vi": "Ở một số hệ thống y tế quá tải, bệnh nhân phải chờ vài tháng mới có thể được khám bác sĩ chuyên khoa."
+            }
+          ],
+          "synonyms": [
+            "consult a medical expert",
+            "visit a consultant"
+          ]
+        }
+      ],
+      "reading": [
+        {
+          "title": "Small habits, big changes",
+          "text": "Doctors say that small daily habits can make a big difference to our health. Walking for thirty minutes a day reduces the risk of heart disease. Drinking water instead of sweet drinks helps people control their weight. Getting enough sleep, at least seven hours for adults, improves memory and mood. Finally, eating dinner earlier, not right before bed, can help people sleep better.",
+          "questions": [
+            {
+              "q": "How long should people walk each day?",
+              "options": [
+                "Ten minutes",
+                "Thirty minutes",
+                "One hour",
+                "Two hours"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What does enough sleep improve?",
+              "options": [
+                "Height",
+                "Memory and mood",
+                "Eyesight",
+                "Hair"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Why should people eat dinner earlier?",
+              "options": [
+                "To lose money",
+                "To sleep better",
+                "To cook more",
+                "To walk faster"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Health · B2",
+      "topic": "health",
+      "level": "B2",
+      "vocab": [
+        {
+          "word": "sedentary lifestyle",
+          "ipa": "/ˌsedntri ˈlaɪfstaɪl/",
+          "pos": "n",
+          "meaning": "lối sống ít vận động",
+          "example": "A sedentary lifestyle increases the risk of obesity.",
+          "example_vi": "Lối sống ít vận động làm tăng nguy cơ béo phì.",
+          "img": "🛋️",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Đi với động từ học thuật: lead/adopt a sedentary lifestyle (sống lối sống ít vận động). Hay ghép làm nguyên nhân của béo phì và bệnh tim.",
+          "ieltsUse": "Cụm từ tủ cho Writing Task 2 chủ đề Health & Modern work — nâng điểm từ vựng lên Band 7.5+.",
+          "examples": [
+            {
+              "en": "A sedentary lifestyle increases the risk of obesity.",
+              "vi": "Lối sống ít vận động làm tăng nguy cơ béo phì."
+            },
+            {
+              "en": "Long hours spent commuting by car and working at desks have trapped millions of urbanites in a sedentary lifestyle.",
+              "vi": "Nhiều giờ đi làm bằng ô tô và làm việc tại bàn giấy đã khiến hàng triệu cư dân đô thị mắc kẹt trong lối sống ít vận động."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "lead a sedentary lifestyle",
+              "vi": "duy trì lối sống ít vận động"
+            },
+            {
+              "phrase": "combat a sedentary lifestyle",
+              "vi": "khắc phục lối sống ít vận động"
+            }
+          ],
+          "synonyms": [
+            "inactive lifestyle",
+            "desk-bound routine"
+          ],
+          "antonyms": [
+            "active lifestyle"
+          ],
+          "family": [
+            "sedentary (adj)"
+          ]
+        },
+        {
+          "word": "obesity",
+          "ipa": "/əʊˈbiːsəti/",
+          "pos": "n",
+          "meaning": "béo phì",
+          "example": "Childhood obesity is a growing problem.",
+          "example_vi": "Béo phì ở trẻ em là vấn đề ngày càng lớn.",
+          "img": "🍔",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Không đếm được. Các cụm học thuật chuẩn: childhood obesity, obesity rates, combat/tackle/curb obesity, obesity-related illnesses.",
+          "ieltsUse": "Chủ đề thường xuyên xuất hiện trong Writing Task 1 (tỷ lệ béo phì qua các năm) & Task 2 (trách nhiệm chính phủ vs cá nhân).",
+          "examples": [
+            {
+              "en": "Childhood obesity is a growing problem.",
+              "vi": "Béo phì ở trẻ em là vấn đề ngày càng lớn."
+            },
+            {
+              "en": "Public health experts warn that rising obesity rates will place an unprecedented financial burden on national hospitals.",
+              "vi": "Các chuyên gia y tế công cộng cảnh báo rằng tỷ lệ béo phì gia tăng sẽ đặt gánh nặng tài chính chưa từng có lên các bệnh viện quốc gia."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "childhood obesity",
+              "vi": "béo phì ở trẻ em"
+            },
+            {
+              "phrase": "obesity rates",
+              "vi": "tỷ lệ béo phì"
+            }
+          ],
+          "synonyms": [
+            "severe overweight",
+            "excessive body fat"
+          ],
+          "family": [
+            "obese (adj)"
+          ]
+        },
+        {
+          "word": "life expectancy",
+          "ipa": "/ˈlaɪf ɪkˌspektənsi/",
+          "pos": "n",
+          "meaning": "tuổi thọ trung bình",
+          "example": "Life expectancy has risen to 75.",
+          "example_vi": "Tuổi thọ trung bình đã tăng lên 75.",
+          "img": "📈",
+          "posVi": "Cụm danh từ không đếm được / đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ số năm sống trung bình dự kiến của dân số; thường đi với động từ xu hướng: increase/rise/decline/improve life expectancy.",
+          "ieltsUse": "Writing Task 1 (biểu đồ tuổi thọ giữa các nước) & Task 2 về dân số già hóa (ageing population) và quỹ hưu trí.",
+          "pitfall": "Không viết 'average life expectancy' nếu muốn tránh lặp nghĩa nhẹ (dù đôi khi vẫn gặp); chỉ cần 'life expectancy' đã mang nghĩa tuổi thọ trung bình rồi.",
+          "examples": [
+            {
+              "en": "Life expectancy has risen to 75.",
+              "vi": "Tuổi thọ trung bình đã tăng lên 75."
+            },
+            {
+              "en": "Improved sanitation, vaccines, and better nutrition have increased global life expectancy dramatically over the past century.",
+              "vi": "Vệ sinh môi trường cải thiện, vắc-xin và dinh dưỡng tốt hơn đã làm tăng mạnh tuổi thọ trung bình toàn cầu trong suốt thế kỷ qua."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "increase life expectancy",
+              "vi": "nâng cao tuổi thọ trung bình"
+            },
+            {
+              "phrase": "higher life expectancy",
+              "vi": "tuổi thọ trung bình cao hơn"
+            }
+          ],
+          "synonyms": [
+            "lifespan",
+            "longevity"
+          ],
+          "family": [
+            "expect (v)",
+            "expectancy (n)"
+          ]
+        },
+        {
+          "word": "mental health",
+          "ipa": "/ˌmentl ˈhelθ/",
+          "pos": "n",
+          "meaning": "sức khoẻ tinh thần",
+          "example": "Social media can harm mental health.",
+          "example_vi": "Mạng xã hội có thể hại sức khoẻ tinh thần.",
+          "img": "🧠",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Không đếm được. Đi với: mental health issues/problems/disorders/support; protect/prioritise/neglect mental health.",
+          "ieltsUse": "Chủ đề cực phổ biến trong Writing Task 2 & Speaking Part 3 về mạng xã hội, áp lực học đường và phúc lợi nhân viên.",
+          "examples": [
+            {
+              "en": "Social media can harm mental health.",
+              "vi": "Mạng xã hội có thể hại sức khoẻ tinh thần."
+            },
+            {
+              "en": "Forward-thinking companies now provide confidential counselling services to support employees' mental health.",
+              "vi": "Các doanh nghiệp tiến bộ hiện cung cấp dịch vụ tư vấn bảo mật để hỗ trợ sức khỏe tinh thần của nhân viên."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "mental health issues",
+              "vi": "các vấn đề sức khỏe tâm thần"
+            },
+            {
+              "phrase": "mental health support",
+              "vi": "hỗ trợ sức khỏe tinh thần"
+            }
+          ],
+          "synonyms": [
+            "psychological well-being",
+            "emotional health"
+          ],
+          "antonyms": [
+            "physical health"
+          ],
+          "family": [
+            "mental (adj)",
+            "mentally (adv)"
+          ]
+        },
+        {
+          "word": "chronic",
+          "ipa": "/ˈkrɒnɪk/",
+          "pos": "adj",
+          "meaning": "mãn tính",
+          "example": "Diabetes is a chronic disease.",
+          "example_vi": "Tiểu đường là bệnh mãn tính.",
+          "img": "⏳",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Nghĩa là kéo dài dai dẳng, khó chữa dứt điểm (chronic disease/illness/pain/stress/shortage). Trái nghĩa y khoa là 'acute' (cấp tính).",
+          "ieltsUse": "Writing Task 2 về bệnh không lây nhiễm (tiểu đường, cao huyết áp) do lối sống hiện đại — từ học thuật chuẩn Band 7.5.",
+          "pitfall": "'Chronic' nhấn mạnh thời gian kéo dài dai dẳng, không chỉ đơn thuần là 'nặng' (nặng đột ngột dùng 'acute' hoặc 'severe').",
+          "examples": [
+            {
+              "en": "Diabetes is a chronic disease.",
+              "vi": "Tiểu đường là bệnh mãn tính."
+            },
+            {
+              "en": "Managing chronic conditions such as asthma and hypertension requires continuous medical monitoring rather than one-off treatment.",
+              "vi": "Kiểm soát các bệnh mãn tính như hen suyễn và tăng huyết áp đòi hỏi theo dõi y tế liên tục thay vì điều trị một lần."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "chronic illness",
+              "vi": "bệnh mãn tính"
+            },
+            {
+              "phrase": "chronic pain",
+              "vi": "cơn đau mãn tính kéo dài"
+            }
+          ],
+          "synonyms": [
+            "long-term",
+            "persistent",
+            "ongoing"
+          ],
+          "antonyms": [
+            "acute",
+            "temporary"
+          ],
+          "family": [
+            "chronically (adv)"
+          ]
+        },
+        {
+          "word": "preventive",
+          "ipa": "/prɪˈventɪv/",
+          "pos": "adj",
+          "meaning": "phòng ngừa",
+          "example": "Preventive medicine saves money.",
+          "example_vi": "Y học dự phòng tiết kiệm tiền.",
+          "img": "🧴",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Đứng trước danh từ y tế/chính sách: preventive healthcare/medicine/measures/care. (Biến thể đồng nghĩa: 'preventative' cũng được chấp nhận).",
+          "ieltsUse": "Writing Task 2 dạng đề 'Prevention is better than cure' — dùng 'preventive healthcare' giúp câu luận rất sắc sảo.",
+          "examples": [
+            {
+              "en": "Preventive medicine saves money.",
+              "vi": "Y học dự phòng tiết kiệm tiền."
+            },
+            {
+              "en": "Investing in preventive healthcare such as free annual check-ups saves governments billions in emergency hospital costs.",
+              "vi": "Đầu tư vào chăm sóc sức khỏe phòng ngừa như khám định kỳ miễn phí giúp chính phủ tiết kiệm hàng tỷ đô la chi phí cấp cứu bệnh viện."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "preventive healthcare",
+              "vi": "chăm sóc y tế phòng ngừa"
+            },
+            {
+              "phrase": "preventive measures",
+              "vi": "các biện pháp phòng ngừa"
+            }
+          ],
+          "synonyms": [
+            "precautionary",
+            "proactive",
+            "preventative"
+          ],
+          "antonyms": [
+            "curative",
+            "remedial"
+          ],
+          "family": [
+            "prevent (v)",
+            "prevention (n)",
+            "preventable (adj)"
+          ]
+        },
+        {
+          "word": "healthcare system",
+          "ipa": "/ˈhelθkeə ˌsɪstəm/",
+          "pos": "n",
+          "meaning": "hệ thống y tế",
+          "example": "The healthcare system is under pressure.",
+          "example_vi": "Hệ thống y tế đang chịu áp lực.",
+          "img": "🏥",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ toàn bộ hệ thống chăm sóc sức khỏe quốc gia/địa phương (public/private/national healthcare system); đi với: fund/reform/strain the healthcare system.",
+          "ieltsUse": "Writing Task 2 về y tế công vs y tế tư và gánh nặng từ dân số già hóa.",
+          "examples": [
+            {
+              "en": "The healthcare system is under pressure.",
+              "vi": "Hệ thống y tế đang chịu áp lực."
+            },
+            {
+              "en": "A well-funded public healthcare system ensures that citizens do not fall into poverty because of unexpected surgery.",
+              "vi": "Một hệ thống y tế công được tài trợ tốt đảm bảo người dân không rơi vào cảnh nghèo đói vì những ca phẫu thuật bất ngờ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "public healthcare system",
+              "vi": "hệ thống y tế công lập"
+            },
+            {
+              "phrase": "strain the healthcare system",
+              "vi": "gây áp lực lên hệ thống y tế"
+            }
+          ],
+          "synonyms": [
+            "medical infrastructure",
+            "health service"
+          ],
+          "family": [
+            "healthcare (n)"
+          ]
+        },
+        {
+          "word": "nutrition",
+          "ipa": "/njuˈtrɪʃn/",
+          "pos": "n",
+          "meaning": "dinh dưỡng",
+          "example": "Good nutrition is vital for children.",
+          "example_vi": "Dinh dưỡng tốt rất quan trọng với trẻ.",
+          "img": "🥛",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Không đếm được (không có 'nutritions'). Thường đi với: proper/adequate/poor nutrition, nutritional value (giá trị dinh dưỡng).",
+          "ieltsUse": "Writing Task 2 về giáo dục dinh dưỡng học đường và an ninh lương thực ở các nước đang phát triển.",
+          "pitfall": "Đừng nhầm 'nutrition' (sự dinh dưỡng nói chung, không đếm được) với 'nutrient' (chất dinh dưỡng cụ thể như vitamin, protein — đếm được).",
+          "examples": [
+            {
+              "en": "Good nutrition is vital for children.",
+              "vi": "Dinh dưỡng tốt rất quan trọng với trẻ."
+            },
+            {
+              "en": "Clear food labels showing sugar and fat content help shoppers make better decisions about family nutrition.",
+              "vi": "Nhãn thực phẩm rõ ràng hiển thị hàm lượng đường và chất béo giúp người mua sắm đưa ra quyết định tốt hơn về dinh dưỡng gia đình."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "proper nutrition",
+              "vi": "dinh dưỡng đầy đủ, hợp lý"
+            },
+            {
+              "phrase": "poor nutrition",
+              "vi": "dinh dưỡng kém"
+            }
+          ],
+          "synonyms": [
+            "nourishment",
+            "dietary intake"
+          ],
+          "antonyms": [
+            "malnutrition"
+          ],
+          "family": [
+            "nutritious (adj)",
+            "nutritional (adj)",
+            "nutrient (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "lead a healthy lifestyle",
+          "meaning": "sống lành mạnh",
+          "example": "It is never too late to lead a healthy lifestyle.",
+          "example_vi": "Không bao giờ là quá muộn để sống lành mạnh.",
+          "img": "🚴",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Động từ collocation chuẩn với 'lifestyle' là 'lead' hoặc 'adopt/maintain' (lead a healthy/active/balanced lifestyle), KHÔNG dùng 'do a lifestyle'.",
+          "ieltsUse": "Writing Task 2 về vai trò của cá nhân và nhà nước trong việc nâng cao sức khỏe cộng đồng — chuẩn Band 7.5.",
+          "pitfall": "Tránh viết 'live a lifestyle' lặp từ hoặc 'do a healthy lifestyle' — dùng 'lead a healthy lifestyle' hoặc 'adopt a healthier lifestyle'.",
+          "examples": [
+            {
+              "en": "It is never too late to lead a healthy lifestyle.",
+              "vi": "Không bao giờ là quá muộn để sống lành mạnh."
+            },
+            {
+              "en": "Creating safe cycling lanes and walkable neighbourhoods encourages ordinary citizens to lead a healthier lifestyle.",
+              "vi": "Xây dựng làn đường xe đạp an toàn và khu dân cư thân thiện với người đi bộ khuyến khích người dân sống lành mạnh hơn."
+            }
+          ],
+          "synonyms": [
+            "adopt healthy habits",
+            "maintain a wholesome way of life"
+          ]
+        },
+        {
+          "phrase": "be prone to",
+          "meaning": "dễ mắc",
+          "example": "Office workers are prone to back pain.",
+          "example_vi": "Dân văn phòng dễ bị đau lưng.",
+          "img": "🪑",
+          "posVi": "Cụm tính từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Cấu trúc: be prone to + N / V-ing (thường dùng cho điều tiêu cực: bệnh tật, chấn thương, sai sót — be prone to anxiety/infections/making mistakes).",
+          "ieltsUse": "Writing Task 2 phân tích nhóm đối tượng dễ bị tổn thương về sức khỏe (trẻ nhỏ, người cao tuổi, dân văn phòng) — cực mạnh ở Band 7.5+.",
+          "pitfall": "Không dùng 'be prone to' cho kết quả tích cực (như 'prone to success'); chỉ dùng cho rủi ro, bệnh tật hoặc thói quen xấu.",
+          "examples": [
+            {
+              "en": "Office workers are prone to back pain.",
+              "vi": "Dân văn phòng dễ bị đau lưng."
+            },
+            {
+              "en": "Elderly people living alone during severe winters are particularly prone to respiratory infections and loneliness.",
+              "vi": "Người cao tuổi sống một mình trong những mùa đông khắc nghiệt đặc biệt dễ mắc các bệnh nhiễm trùng hô hấp và cảm giác cô đơn."
+            }
+          ],
+          "synonyms": [
+            "be susceptible to",
+            "be vulnerable to",
+            "be predisposed to"
+          ]
+        },
+        {
+          "phrase": "recover from an illness",
+          "meaning": "hồi phục sau bệnh",
+          "example": "It took him a month to recover from the illness.",
+          "example_vi": "Anh ấy mất một tháng để hồi phục.",
+          "img": "🌈",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Luôn đi với giới từ 'from' (make a full/speedy recovery from an illness/surgery).",
+          "ieltsUse": "Speaking Part 2 & Writing Task 2 về chế độ nghỉ ốm có lương và chăm sóc hậu phẫu.",
+          "examples": [
+            {
+              "en": "It took him a month to recover from the illness.",
+              "vi": "Anh ấy mất một tháng để hồi phục."
+            },
+            {
+              "en": "Paid sick leave gives employees the financial security they need to recover fully from an illness without rushing back to work.",
+              "vi": "Chế độ nghỉ ốm hưởng lương mang lại cho nhân viên sự an tâm tài chính cần thiết để hồi phục hoàn toàn sau bệnh mà không phải vội vàng đi làm lại."
+            }
+          ],
+          "synonyms": [
+            "recuperate from an illness",
+            "get over a sickness",
+            "make a full recovery"
+          ]
+        },
+        {
+          "phrase": "boost the immune system",
+          "meaning": "tăng cường hệ miễn dịch",
+          "example": "Vitamin C may boost the immune system.",
+          "example_vi": "Vitamin C có thể tăng cường miễn dịch.",
+          "img": "🛡️",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Động từ 'boost' hoặc 'strengthen' kết hợp chuẩn với 'the immune system'; trái nghĩa là 'weaken/suppress the immune system'.",
+          "ieltsUse": "Speaking Part 3 & Writing Task 2 về dinh dưỡng, vắc-xin và giấc ngủ — cụm collocation cực tự nhiên và học thuật.",
+          "examples": [
+            {
+              "en": "Vitamin C may boost the immune system.",
+              "vi": "Vitamin C có thể tăng cường miễn dịch."
+            },
+            {
+              "en": "Consistent sleep, moderate exercise, and a vitamin-rich diet work together to boost the immune system naturally.",
+              "vi": "Giấc ngủ đều đặn, vận động vừa phải và chế độ ăn giàu vitamin phối hợp cùng nhau giúp tăng cường hệ miễn dịch một cách tự nhiên."
+            }
+          ],
+          "synonyms": [
+            "strengthen immunity",
+            "enhance immune defences"
+          ],
+          "antonyms": [
+            "weaken the immune system"
+          ]
+        },
+        {
+          "phrase": "cut down on sugar",
+          "meaning": "cắt giảm đường",
+          "example": "Doctors advise us to cut down on sugar.",
+          "example_vi": "Bác sĩ khuyên ta giảm đường.",
+          "img": "🍬",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "neutral",
+          "usage": "Phrasal verb 'cut down on + N' nghĩa là cắt giảm dần lượng tiêu thụ (không bỏ hẳn 100%). Trong Writing trang trọng có thể dùng 'reduce sugar intake'.",
+          "ieltsUse": "Speaking Part 1–3 & Writing Task 2 về thuế đường (sugar tax) và phòng ngừa tiểu đường type 2.",
+          "pitfall": "Nhớ đủ cả hai giới từ 'down on' (cut down ON sugar) — thiếu 'on' sẽ sai nghĩa thành 'chặt hạ'.",
+          "examples": [
+            {
+              "en": "Doctors advise us to cut down on sugar.",
+              "vi": "Bác sĩ khuyên ta giảm đường."
+            },
+            {
+              "en": "Mandatory nutrition warnings on beverage bottles have motivated many consumers to cut down on added sugar.",
+              "vi": "Các cảnh báo dinh dưỡng bắt buộc trên chai đồ uống đã thúc đẩy nhiều người tiêu dùng cắt giảm lượng đường bổ sung."
+            }
+          ],
+          "synonyms": [
+            "reduce sugar intake",
+            "limit sugary foods"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Health · C1",
+      "topic": "health",
+      "level": "C1",
+      "vocab": [
+        {
+          "word": "malnutrition",
+          "ipa": "/ˌmælnjuˈtrɪʃn/",
+          "pos": "n",
+          "meaning": "suy dinh dưỡng",
+          "example": "Malnutrition still affects children in poor regions.",
+          "example_vi": "Suy dinh dưỡng vẫn ảnh hưởng tới trẻ em vùng nghèo.",
+          "img": "🍚",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Không đếm được. Bao gồm cả thiếu dinh dưỡng lẫn mất cân đối dinh dưỡng nghiêm trọng; đi với: suffer from / combat / eradicate malnutrition.",
+          "ieltsUse": "Writing Task 2 về viện trợ quốc tế, đói nghèo và chênh lệch y tế toàn cầu (Band 8.0).",
+          "examples": [
+            {
+              "en": "Malnutrition still affects children in poor regions.",
+              "vi": "Suy dinh dưỡng vẫn ảnh hưởng tới trẻ em vùng nghèo."
+            },
+            {
+              "en": "Early-childhood malnutrition can permanently impair both physical growth and cognitive development.",
+              "vi": "Tình trạng suy dinh dưỡng ở giai đoạn đầu đời có thể làm suy giảm vĩnh viễn cả sự phát triển thể chất lẫn nhận thức."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "suffer from malnutrition",
+              "vi": "bị suy dinh dưỡng"
+            },
+            {
+              "phrase": "eradicate malnutrition",
+              "vi": "xóa bỏ tình trạng suy dinh dưỡng"
+            }
+          ],
+          "synonyms": [
+            "undernourishment",
+            "nutritional deficiency"
+          ],
+          "antonyms": [
+            "proper nutrition"
+          ],
+          "family": [
+            "malnourished (adj)",
+            "nutrition (n)"
+          ]
+        },
+        {
+          "word": "epidemic",
+          "ipa": "/ˌepɪˈdemɪk/",
+          "pos": "n",
+          "meaning": "dịch bệnh",
+          "example": "An obesity epidemic is spreading across the world.",
+          "example_vi": "Dịch béo phì đang lan khắp thế giới.",
+          "img": "🦠",
+          "posVi": "Danh từ đếm được · Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ dịch bệnh lan rộng trong một vùng/quốc gia (flu epidemic) hoặc vấn nạn sức khỏe bùng phát mạnh (an obesity/loneliness epidemic). Lớn hơn phạm vi toàn cầu dùng 'pandemic'.",
+          "ieltsUse": "Writing Task 2 về khủng hoảng sức khỏe cộng đồng — phân biệt chính xác 'epidemic' (khu vực/ẩn dụ) và 'pandemic' (đại dịch toàn cầu).",
+          "pitfall": "Nhớ phân biệt: 'epidemic' (dịch trong một quốc gia/khu vực hoặc dùng ẩn dụ như obesity epidemic) vs 'pandemic' (đại dịch xuyên lục địa).",
+          "examples": [
+            {
+              "en": "An obesity epidemic is spreading across the world.",
+              "vi": "Dịch béo phì đang lan khắp thế giới."
+            },
+            {
+              "en": "Rapid vaccination campaigns and transparent public communication are critical for containing a viral epidemic early.",
+              "vi": "Các chiến dịch tiêm chủng nhanh chóng và truyền thông công khai minh bạch đóng vai trò then chốt trong việc khống chế sớm một đợt dịch virus."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "contain an epidemic",
+              "vi": "khống chế một đợt dịch bệnh"
+            },
+            {
+              "phrase": "an obesity epidemic",
+              "vi": "đại dịch/vấn nạn béo phì bùng phát"
+            }
+          ],
+          "synonyms": [
+            "outbreak",
+            "plague",
+            "widespread surge"
+          ],
+          "family": [
+            "epidemiology (n)",
+            "pandemic (n)"
+          ]
+        },
+        {
+          "word": "sanitation",
+          "ipa": "/ˌsænɪˈteɪʃn/",
+          "pos": "n",
+          "meaning": "vệ sinh môi trường",
+          "example": "Poor sanitation spreads disease.",
+          "example_vi": "Vệ sinh kém làm lây lan bệnh.",
+          "img": "🚿",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Không đếm được. Chỉ hệ thống nước sạch, thoát nước thải và vệ sinh công cộng (basic/proper/poor sanitation; sanitation facilities).",
+          "ieltsUse": "Writing Task 2 về y tế ở các nước đang phát triển và quy hoạch khu đô thị đông đúc — học thuật hơn hẳn 'being clean'.",
+          "examples": [
+            {
+              "en": "Poor sanitation spreads disease.",
+              "vi": "Vệ sinh kém làm lây lan bệnh."
+            },
+            {
+              "en": "Building reliable sewage and sanitation infrastructure prevents waterborne diseases far more effectively than emergency clinics alone.",
+              "vi": "Xây dựng hạ tầng thoát nước và vệ sinh môi trường đáng tin cậy giúp ngăn ngừa bệnh lây qua đường nước hiệu quả hơn nhiều so với chỉ mở phòng khám khẩn cấp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "poor sanitation",
+              "vi": "điều kiện vệ sinh kém"
+            },
+            {
+              "phrase": "sanitation facilities",
+              "vi": "cơ sở vật chất vệ sinh"
+            }
+          ],
+          "synonyms": [
+            "hygiene",
+            "public cleanliness",
+            "sewage management"
+          ],
+          "family": [
+            "sanitary (adj)",
+            "sanitise (v)",
+            "unsanitary (adj)"
+          ]
+        },
+        {
+          "word": "holistic medicine",
+          "ipa": "/həʊˌlɪstɪk ˈmedsn/",
+          "pos": "n",
+          "meaning": "y học toàn diện",
+          "example": "Holistic medicine treats the whole person.",
+          "example_vi": "Y học toàn diện chữa trị con người như một tổng thể.",
+          "img": "🧘",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Không đếm được. Chỉ phương pháp chăm sóc sức khỏe tổng thể cả thể chất, tinh thần và lối sống thay vì chỉ xử lý từng triệu chứng riêng lẻ.",
+          "ieltsUse": "Writing Task 2 về y học hiện đại kết hợp y học thay thế/chăm sóc toàn diện (holistic approach to health) — cực ăn điểm ở Band 8.0.",
+          "examples": [
+            {
+              "en": "Holistic medicine treats the whole person.",
+              "vi": "Y học toàn diện chữa trị con người như một tổng thể."
+            },
+            {
+              "en": "Advocates of holistic medicine emphasise combining conventional treatments with stress reduction, sleep hygiene, and balanced nutrition.",
+              "vi": "Những người ủng hộ y học toàn diện nhấn mạnh việc kết hợp điều trị thông thường với giảm căng thẳng, vệ sinh giấc ngủ và dinh dưỡng cân bằng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a holistic approach to health",
+              "vi": "cách tiếp cận toàn diện đối với sức khỏe"
+            },
+            {
+              "phrase": "practise holistic medicine",
+              "vi": "ứng dụng y học toàn diện"
+            }
+          ],
+          "synonyms": [
+            "integrative medicine",
+            "whole-person healthcare"
+          ],
+          "family": [
+            "holistic (adj)",
+            "holistically (adv)"
+          ]
+        },
+        {
+          "word": "pharmaceutical",
+          "ipa": "/ˌfɑːməˈsuːtɪkl/",
+          "pos": "adj",
+          "meaning": "(thuộc) dược phẩm",
+          "example": "Pharmaceutical companies earn huge profits.",
+          "example_vi": "Các công ty dược thu lợi nhuận khổng lồ.",
+          "img": "🧪",
+          "posVi": "Tính từ · Danh từ (thường số nhiều)",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Tính từ đứng trước danh từ chỉ ngành dược (the pharmaceutical industry, pharmaceutical companies/research); số nhiều 'pharmaceuticals' chỉ các sản phẩm thuốc.",
+          "ieltsUse": "Writing Task 2 về đạo đức kinh doanh ngành dược, giá thuốc và tài trợ nghiên cứu y sinh.",
+          "pitfall": "Chú ý chính tả: bắt đầu bằng 'ph-' và có '-ceu-' (pharmaceutical), dễ viết nhầm thiếu chữ 'a' hoặc 'u'.",
+          "examples": [
+            {
+              "en": "Pharmaceutical companies earn huge profits.",
+              "vi": "Các công ty dược thu lợi nhuận khổng lồ."
+            },
+            {
+              "en": "Governments often negotiate directly with pharmaceutical manufacturers to keep life-saving medications affordable for patients.",
+              "vi": "Chính phủ thường đàm phán trực tiếp với các nhà sản xuất dược phẩm để giữ cho các loại thuốc cứu mạng có mức giá phải chăng cho bệnh nhân."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "the pharmaceutical industry",
+              "vi": "ngành công nghiệp dược phẩm"
+            },
+            {
+              "phrase": "pharmaceutical research",
+              "vi": "nghiên cứu dược phẩm"
+            }
+          ],
+          "synonyms": [
+            "medicinal",
+            "drug-making",
+            "pharmacological"
+          ],
+          "family": [
+            "pharmacy (n)",
+            "pharmacist (n)",
+            "pharmaceuticals (n)"
+          ]
+        },
+        {
+          "word": "contagious",
+          "ipa": "/kənˈteɪdʒəs/",
+          "pos": "adj",
+          "meaning": "lây nhiễm",
+          "example": "Measles is highly contagious.",
+          "example_vi": "Sởi rất dễ lây.",
+          "img": "😷",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ bệnh dễ lây truyền trực tiếp từ người sang người (a highly contagious virus/disease); cũng dùng nghĩa bóng cho cảm xúc (contagious laughter/enthusiasm).",
+          "ieltsUse": "Writing Task 2 & Academic Reading về kiểm soát dịch bệnh và vai trò của tiêm chủng cộng đồng.",
+          "pitfall": "Phân biệt sắc thái: 'contagious' thường nhấn mạnh lây qua tiếp xúc/giọt bắn giữa người với người, còn 'infectious' rộng hơn (gồm cả bệnh truyền qua muỗi/nước như sốt rét).",
+          "examples": [
+            {
+              "en": "Measles is highly contagious.",
+              "vi": "Sởi rất dễ lây."
+            },
+            {
+              "en": "Patients diagnosed with highly contagious respiratory illnesses are advised to isolate at home to protect vulnerable colleagues.",
+              "vi": "Bệnh nhân được chẩn đoán mắc các bệnh hô hấp có tính lây nhiễm cao được khuyên cách ly tại nhà để bảo vệ các đồng nghiệp dễ tổn thương."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "highly contagious",
+              "vi": "có khả năng lây nhiễm rất cao"
+            },
+            {
+              "phrase": "contagious disease",
+              "vi": "bệnh truyền nhiễm lây lan nhanh"
+            }
+          ],
+          "synonyms": [
+            "infectious",
+            "communicable",
+            "transmissible"
+          ],
+          "antonyms": [
+            "non-contagious",
+            "non-communicable"
+          ],
+          "family": [
+            "contagion (n)",
+            "contagiously (adv)"
+          ]
+        },
+        {
+          "word": "debilitating",
+          "ipa": "/dɪˈbɪlɪteɪtɪŋ/",
+          "pos": "adj",
+          "meaning": "làm suy nhược",
+          "example": "Depression can be a debilitating condition.",
+          "example_vi": "Trầm cảm có thể làm suy nhược nặng nề.",
+          "img": "🥀",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Mô tả bệnh tật, cơn đau hoặc khủng hoảng làm suy kiệt nghiêm trọng sức lực và khả năng sinh hoạt (a debilitating illness/injury/condition).",
+          "ieltsUse": "Writing Task 2 về tác động của trầm cảm, bệnh mãn tính hoặc tai nạn lao động — tính từ C1 cực giàu sức gợi.",
+          "examples": [
+            {
+              "en": "Depression can be a debilitating condition.",
+              "vi": "Trầm cảm có thể làm suy nhược nặng nề."
+            },
+            {
+              "en": "Untreated chronic migraines can have a debilitating effect on an individual's career progression and family life.",
+              "vi": "Chứng đau nửa đầu mãn tính không được điều trị có thể gây tác động làm suy nhược nghiêm trọng đến sự thăng tiến nghề nghiệp và đời sống gia đình của một người."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a debilitating illness",
+              "vi": "căn bệnh gây suy nhược nặng nề"
+            },
+            {
+              "phrase": "a debilitating effect on",
+              "vi": "tác động làm suy kiệt lên"
+            }
+          ],
+          "synonyms": [
+            "crippling",
+            "weakening",
+            "incapacitating"
+          ],
+          "antonyms": [
+            "invigorating",
+            "restorative"
+          ],
+          "family": [
+            "debilitate (v)",
+            "debilitation (n)"
+          ]
+        },
+        {
+          "word": "universal healthcare",
+          "ipa": "/ˌjuːnɪvɜːsl ˈhelθkeə/",
+          "pos": "n",
+          "meaning": "y tế toàn dân",
+          "example": "Universal healthcare should be a basic right.",
+          "example_vi": "Y tế toàn dân nên là quyền cơ bản.",
+          "img": "🌐",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Không đếm được. Chỉ hệ thống bảo đảm mọi công dân đều được tiếp cận dịch vụ y tế thiết yếu không phân biệt thu nhập (provide/fund/guarantee universal healthcare).",
+          "ieltsUse": "Đề tủ kinh điển của Writing Task 2: 'Should healthcare be free for all citizens?' — cụm từ chính xác tuyệt đối cho Band 8.0+.",
+          "examples": [
+            {
+              "en": "Universal healthcare should be a basic right.",
+              "vi": "Y tế toàn dân nên là quyền cơ bản."
+            },
+            {
+              "en": "Supporters of universal healthcare contend that a healthier workforce ultimately boosts national productivity and economic stability.",
+              "vi": "Những người ủng hộ y tế toàn dân lập luận rằng một lực lượng lao động khỏe mạnh hơn cuối cùng sẽ thúc đẩy năng suất quốc gia và ổn định kinh tế."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "provide universal healthcare",
+              "vi": "cung cấp dịch vụ y tế toàn dân"
+            },
+            {
+              "phrase": "universal healthcare coverage",
+              "vi": "độ bao phủ chăm sóc y tế toàn dân"
+            }
+          ],
+          "synonyms": [
+            "free public healthcare",
+            "universal health coverage"
+          ],
+          "antonyms": [
+            "privatised healthcare"
+          ],
+          "family": [
+            "universal (adj)",
+            "healthcare (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "place a strain on",
+          "meaning": "gây sức ép lên",
+          "example": "An ageing population places a strain on hospitals.",
+          "example_vi": "Dân số già gây sức ép lên bệnh viện.",
+          "img": "🏋️",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Cấu trúc: place/put a (heavy/severe/growing) strain on + hệ thống/nguồn lực (hospitals, public finances, family budgets).",
+          "ieltsUse": "Writing Task 2 Band 8.0+ khi phân tích áp lực của dân số già hóa, dịch bệnh hoặc đô thị hóa lên hạ tầng y tế.",
+          "examples": [
+            {
+              "en": "An ageing population places a strain on hospitals.",
+              "vi": "Dân số già gây sức ép lên bệnh viện."
+            },
+            {
+              "en": "A surge in lifestyle-related chronic illnesses is placing an unsustainable strain on public healthcare budgets.",
+              "vi": "Sự gia tăng các bệnh mãn tính liên quan đến lối sống đang gây sức ép vượt ngưỡng bền vững lên ngân sách y tế công."
+            }
+          ],
+          "synonyms": [
+            "put pressure on",
+            "overburden",
+            "tax"
+          ]
+        },
+        {
+          "phrase": "the root cause of",
+          "meaning": "nguyên nhân gốc rễ của",
+          "example": "Poverty is the root cause of many health problems.",
+          "example_vi": "Nghèo đói là gốc rễ của nhiều vấn đề sức khoẻ.",
+          "img": "🌳",
+          "posVi": "Cụm danh từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thường đi với động từ học thuật: address/tackle/identify/eliminate the root cause(s) of + vấn đề.",
+          "ieltsUse": "Writing Task 2 dạng Problem–Solution — giúp lập luận chiều sâu thay vì chỉ đưa giải pháp bề nổi (Band 8.0).",
+          "examples": [
+            {
+              "en": "Poverty is the root cause of many health problems.",
+              "vi": "Nghèo đói là gốc rễ của nhiều vấn đề sức khoẻ."
+            },
+            {
+              "en": "Merely building more hospitals will not solve the obesity crisis unless governments address the root cause of unhealthy urban diets.",
+              "vi": "Chỉ xây thêm bệnh viện sẽ không giải quyết được khủng hoảng béo phì trừ khi chính phủ xử lý nguyên nhân gốc rễ của chế độ ăn đô thị thiếu lành mạnh."
+            }
+          ],
+          "synonyms": [
+            "the underlying cause of",
+            "the fundamental driver of"
+          ]
+        },
+        {
+          "phrase": "a wake-up call",
+          "meaning": "lời cảnh tỉnh",
+          "example": "The pandemic was a wake-up call for health systems.",
+          "example_vi": "Đại dịch là lời cảnh tỉnh cho hệ thống y tế.",
+          "img": "⏰",
+          "posVi": "Cụm danh từ cố định (thành ngữ)",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Thường dùng trong cấu trúc: serve as / act as / prove to be a wake-up call for sb (to do sth) — biến cố buộc ai đó phải tỉnh ngộ và hành động ngay.",
+          "ieltsUse": "Speaking Part 3 & Writing Task 2 đoạn mở hoặc kết khi nói về đại dịch, khủng hoảng y tế hoặc biến đổi khí hậu.",
+          "examples": [
+            {
+              "en": "The pandemic was a wake-up call for health systems.",
+              "vi": "Đại dịch là lời cảnh tỉnh cho hệ thống y tế."
+            },
+            {
+              "en": "Rising burnout rates among young doctors should serve as a wake-up call for ministries to reform hospital working hours.",
+              "vi": "Tỷ lệ kiệt sức gia tăng ở các bác sĩ trẻ nên là lời cảnh tỉnh để các bộ ngành cải cách giờ làm việc trong bệnh viện."
+            }
+          ],
+          "synonyms": [
+            "a stark warning",
+            "a catalyst for urgent change"
+          ]
+        },
+        {
+          "phrase": "take a toll on",
+          "meaning": "gây tổn hại cho",
+          "example": "Night shifts take a toll on health.",
+          "example_vi": "Làm ca đêm gây hại cho sức khoẻ.",
+          "img": "💸",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Cấu trúc: take a (heavy/serious/lasting) toll on + sức khỏe/tinh thần/mối quan hệ — diễn tả tổn hại tích tụ dần theo thời gian.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về làm thêm giờ, ô nhiễm không khí, căng thẳng kéo dài — cụm C1 rất mượt và giàu sắc thái.",
+          "pitfall": "Nhớ giới từ 'on' (take a toll ON mental health), không dùng 'to' hay 'for'.",
+          "examples": [
+            {
+              "en": "Night shifts take a toll on health.",
+              "vi": "Làm ca đêm gây hại cho sức khoẻ."
+            },
+            {
+              "en": "Prolonged exposure to fine urban air pollution takes a heavy toll on children's developing lungs.",
+              "vi": "Việc tiếp xúc kéo dài với bụi mịn ô nhiễm không khí đô thị gây tổn hại nặng nề cho lá phổi đang phát triển của trẻ em."
+            }
+          ],
+          "synonyms": [
+            "inflict lasting harm on",
+            "adversely affect",
+            "wear down"
+          ]
+        },
+        {
+          "phrase": "early diagnosis",
+          "meaning": "chẩn đoán sớm",
+          "example": "Early diagnosis saves lives.",
+          "example_vi": "Chẩn đoán sớm cứu sống nhiều người.",
+          "img": "🔬",
+          "posVi": "Cụm danh từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Danh từ đếm được/không đếm được (số nhiều của diagnosis là 'diagnoses' /ˌdaɪəɡˈnəʊsiːz/). Đi với: enable/facilitate/improve early diagnosis.",
+          "ieltsUse": "Writing Task 2 về công nghệ AI trong y tế và tầm soát ung thư định kỳ — từ học thuật chuẩn xác ở Band 8.0.",
+          "pitfall": "Chú ý số nhiều bất quy tắc: một chẩn đoán là 'diagnosis', nhiều chẩn đoán là 'diagnoses' (không thêm 'es' sau 'is').",
+          "examples": [
+            {
+              "en": "Early diagnosis saves lives.",
+              "vi": "Chẩn đoán sớm cứu sống nhiều người."
+            },
+            {
+              "en": "Regular community screening programmes facilitate the early diagnosis of breast and bowel cancers, dramatically improving survival rates.",
+              "vi": "Các chương trình tầm soát cộng đồng định kỳ tạo điều kiện cho việc chẩn đoán sớm ung thư vú và đại trực tràng, cải thiện vượt bậc tỷ lệ sống sót."
+            }
+          ],
+          "synonyms": [
+            "timely detection",
+            "prompt medical identification"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2039 @@
+{
+  "topic": "animals",
+  "vi": "Động vật và thiên nhiên hoang dã",
+  "en": "Animals & Wildlife",
+  "emoji": "🦁",
+  "lessons": [
+    {
+      "lesson": "Animals & Wildlife · A2",
+      "topic": "animals",
+      "level": "A2",
+      "vocab": [
+        {
+          "word": "pet",
+          "ipa": "/pet/",
+          "pos": "n",
+          "meaning": "thú cưng",
+          "example": "We have a pet cat called Milo.",
+          "example_vi": "Nhà chúng tôi có một con mèo cưng tên Milo.",
+          "img": "🐶",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ động vật được nuôi trong nhà làm bạn; thường đi với động từ 'have/keep/own/adopt a pet' hoặc đứng trước danh từ chỉ loài ('a pet dog/rabbit').",
+          "ieltsUse": "Speaking Part 1 (Pets & Animals) & Writing Task 2 về lợi ích tinh thần của việc nuôi thú cưng ở đô thị.",
+          "pitfall": "Tránh viết 'raise a pet' — tiếng Anh tự nhiên là 'keep a pet' hoặc 'have a pet' ('raise' dùng cho chăn nuôi gia súc trên trang trại hoặc nuôi con).",
+          "examples": [
+            {
+              "en": "We have a pet cat called Milo.",
+              "vi": "Nhà chúng tôi có một con mèo cưng tên Milo."
+            },
+            {
+              "en": "Caring for a pet teaches young children empathy, patience, and daily responsibility.",
+              "vi": "Chăm sóc một con thú cưng dạy cho trẻ nhỏ lòng trắc ẩn, sự kiên nhẫn và tinh thần trách nhiệm hằng ngày."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a household pet",
+              "vi": "thú cưng trong gia đình"
+            },
+            {
+              "phrase": "pet owner",
+              "vi": "người nuôi thú cưng"
+            }
+          ],
+          "synonyms": [
+            "companion animal",
+            "domestic pet"
+          ],
+          "antonyms": [
+            "wild animal",
+            "stray"
+          ],
+          "family": [
+            "pet (v)",
+            "pet-friendly (adj)"
+          ]
+        },
+        {
+          "word": "wildlife",
+          "ipa": "/ˈwaɪldlaɪf/",
+          "pos": "n",
+          "meaning": "động vật hoang dã, thế giới hoang dã",
+          "example": "This national park is famous for its rich wildlife.",
+          "example_vi": "Vườn quốc gia này nổi tiếng với thế giới động vật hoang dã phong phú.",
+          "img": "🦒",
+          "posVi": "Danh từ không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Luôn là danh từ không đếm được, không thêm '-s' và không đi với 'a/an'. Dùng để chỉ chung các loài động thực vật sống tự nhiên, hay kết hợp 'protect/conserve wildlife'.",
+          "ieltsUse": "Speaking Part 1–3 (Nature, Travel) & Writing Task 2 về du lịch sinh thái và bảo tồn thiên nhiên.",
+          "pitfall": "Lỗi phổ biến: viết 'many wildlifes' hoặc 'a wildlife' — ĐÚNG phải là 'diverse wildlife' hoặc 'wild animals' nếu muốn đếm được.",
+          "examples": [
+            {
+              "en": "This national park is famous for its rich wildlife.",
+              "vi": "Vườn quốc gia này nổi tiếng với thế giới động vật hoang dã phong phú."
+            },
+            {
+              "en": "Expanding highways through dense forests can severely disturb local wildlife and cut off migration paths.",
+              "vi": "Mở rộng đường cao tốc xuyên qua rừng rậm có thể làm xáo trộn nghiêm trọng động vật hoang dã địa phương và cắt đứt đường di cư."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "protect local wildlife",
+              "vi": "bảo vệ động vật hoang dã địa phương"
+            },
+            {
+              "phrase": "wildlife documentary",
+              "vi": "phim tài liệu về thiên nhiên hoang dã"
+            }
+          ],
+          "synonyms": [
+            "wild animals",
+            "fauna",
+            "wild creatures"
+          ],
+          "antonyms": [
+            "livestock",
+            "domestic animals"
+          ],
+          "family": [
+            "wild (adj)",
+            "wilderness (n)"
+          ]
+        },
+        {
+          "word": "zoo",
+          "ipa": "/zuː/",
+          "pos": "n",
+          "meaning": "sở thú, vườn thú",
+          "example": "Children love going to the zoo at weekends.",
+          "example_vi": "Trẻ em rất thích đi sở thú vào cuối tuần.",
+          "img": "🐘",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dạng rút gọn thông dụng của 'zoological garden'; thường đi với giới từ 'at the zoo' (ở sở thú) hoặc 'go to the zoo' (đi thăm sở thú).",
+          "ieltsUse": "Writing Task 2 kinh điển: Liệu sở thú có còn cần thiết hay nên đóng cửa vì lý do đạo đức?",
+          "examples": [
+            {
+              "en": "Children love going to the zoo at weekends.",
+              "vi": "Trẻ em rất thích đi sở thú vào cuối tuần."
+            },
+            {
+              "en": "Modern zoos increasingly focus on conservation education rather than simply displaying exotic animals for entertainment.",
+              "vi": "Các vườn thú hiện đại ngày càng tập trung vào giáo dục bảo tồn thay vì chỉ trưng bày động vật lạ để giải trí."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "go to the zoo",
+              "vi": "đi sở thú"
+            },
+            {
+              "phrase": "zoo keeper",
+              "vi": "nhân viên chăm sóc thú ở sở thú"
+            }
+          ],
+          "synonyms": [
+            "zoological park",
+            "wildlife park"
+          ],
+          "family": [
+            "zoology (n)",
+            "zoologist (n)"
+          ]
+        },
+        {
+          "word": "farm",
+          "ipa": "/fɑːm/",
+          "pos": "n",
+          "meaning": "trang trại, nông trại",
+          "example": "My grandparents keep chickens and cows on their farm.",
+          "example_vi": "Ông bà tôi nuôi gà và bò ở trang trại của họ.",
+          "img": "🐄",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Đi với giới từ 'on' khi chỉ địa điểm làm việc hoặc sinh sống ('on a farm', 'work on a farm'). Có thể ghép thành 'dairy farm', 'organic farm', 'factory farm'.",
+          "ieltsUse": "Speaking Part 1/2 (Countryside) & Writing Task 2 về chăn nuôi công nghiệp và phúc lợi gia súc.",
+          "pitfall": "Người học hay dùng sai giới từ thành 'in a farm' — tiếng Anh chuẩn luôn dùng 'ON a farm'.",
+          "examples": [
+            {
+              "en": "My grandparents keep chickens and cows on their farm.",
+              "vi": "Ông bà tôi nuôi gà và bò ở trang trại của họ."
+            },
+            {
+              "en": "Consumers are increasingly willing to pay more for eggs produced on free-range farms rather than crowded cages.",
+              "vi": "Người tiêu dùng ngày càng sẵn lòng trả giá cao hơn cho trứng từ các trang trại thả vườn thay vì nuôi nhốt chật chội."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "farm animals",
+              "vi": "vật nuôi trang trại"
+            },
+            {
+              "phrase": "organic farm",
+              "vi": "trang trại hữu cơ"
+            }
+          ],
+          "synonyms": [
+            "ranch",
+            "homestead",
+            "agricultural holding"
+          ],
+          "family": [
+            "farmer (n)",
+            "farming (n)"
+          ]
+        },
+        {
+          "word": "bird",
+          "ipa": "/bɜːd/",
+          "pos": "n",
+          "meaning": "chim",
+          "example": "We woke up early to listen to the birds singing.",
+          "example_vi": "Chúng tôi dậy sớm để nghe tiếng chim hót.",
+          "img": "🐦",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ chung các loài chim; đi với lượng từ tập hợp 'a flock of birds' (một đàn chim) và các cụm 'migratory bird' (chim di cư), 'bird of prey' (chim săn mồi).",
+          "ieltsUse": "Speaking Part 1/2 (Nature, Parks) & Listening/Reading về bảo tồn chim hoang dã ở khu vực đô thị.",
+          "examples": [
+            {
+              "en": "We woke up early to listen to the birds singing.",
+              "vi": "Chúng tôi dậy sớm để nghe tiếng chim hót."
+            },
+            {
+              "en": "Planting native trees in city parks provides essential food and nesting sites for urban birds.",
+              "vi": "Trồng cây bản địa trong công viên thành phố cung cấp nguồn thức ăn và nơi làm tổ thiết yếu cho các loài chim đô thị."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a flock of birds",
+              "vi": "một đàn chim"
+            },
+            {
+              "phrase": "bird watching",
+              "vi": "thú vui ngắm chim"
+            }
+          ],
+          "synonyms": [
+            "fowl",
+            "avian creature"
+          ],
+          "family": [
+            "birdcage (n)",
+            "birdhouse (n)"
+          ]
+        },
+        {
+          "word": "insect",
+          "ipa": "/ˈɪnsekt/",
+          "pos": "n",
+          "meaning": "côn trùng",
+          "example": "Bees are useful insects because they help plants grow.",
+          "example_vi": "Ong là loài côn trùng có ích vì chúng giúp cây cối phát triển.",
+          "img": "🐝",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ động vật không xương sống có sáu chân như ong, kiến, bướm; thường xuất hiện trong cụm 'insect bite' (vết côn trùng cắn), 'insect population' (quần thể côn trùng).",
+          "ieltsUse": "IELTS Reading chủ đề sinh học (vai trò thụ phấn của ong) & Writing Task 2 về tác động của thuốc trừ sâu.",
+          "pitfall": "Lưu ý về mặt sinh học nhện ('spider', 8 chân) không phải là 'insect' — tránh nhầm trong các bài đọc IELTS Reading.",
+          "examples": [
+            {
+              "en": "Bees are useful insects because they help plants grow.",
+              "vi": "Ong là loài côn trùng có ích vì chúng giúp cây cối phát triển."
+            },
+            {
+              "en": "Scientists warn that a sharp drop in pollinating insects could threaten global food supplies.",
+              "vi": "Các nhà khoa học cảnh báo rằng sự sụt giảm mạnh các loài côn trùng thụ phấn có thể đe dọa nguồn lương thực toàn cầu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "pollinating insects",
+              "vi": "côn trùng thụ phấn"
+            },
+            {
+              "phrase": "insect repellent",
+              "vi": "thuốc chống côn trùng"
+            }
+          ],
+          "synonyms": [
+            "bug",
+            "arthropod"
+          ],
+          "family": [
+            "insecticide (n)"
+          ]
+        },
+        {
+          "word": "feed",
+          "ipa": "/fiːd/",
+          "pos": "v",
+          "meaning": "cho ăn; ăn (về động vật)",
+          "example": "Please do not feed the monkeys in the park.",
+          "example_vi": "Xin đừng cho khỉ ăn trong công viên.",
+          "img": "🥕",
+          "posVi": "Ngoại động từ · Nội động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc: feed – fed – fed. Hai cấu trúc chuẩn: 'feed + động vật (+ on/with + thức ăn)' (cho ăn) và 'feed on sth' (sống nhờ ăn thứ gì — dùng cho loài vật).",
+          "ieltsUse": "Speaking Part 1/2 (Pets, Zoo visits) & IELTS Reading mô tả tập tính kiếm ăn của động vật hoang dã.",
+          "pitfall": "Phân biệt 'feed an animal' (cho vật ăn) với 'feed ON plants/insects' (động vật tự ăn gì để sống); thiếu giới từ 'on' sẽ làm sai nghĩa hoàn toàn.",
+          "examples": [
+            {
+              "en": "Please do not feed the monkeys in the park.",
+              "vi": "Xin đừng cho khỉ ăn trong công viên."
+            },
+            {
+              "en": "Giant pandas feed almost exclusively on bamboo, which makes them highly vulnerable when forests shrink.",
+              "vi": "Gấu trúc khổng lồ ăn gần như hoàn toàn bằng tre, điều này khiến chúng cực kỳ dễ tổn thương khi diện tích rừng thu hẹp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "feed on insects",
+              "vi": "ăn côn trùng để sống"
+            },
+            {
+              "phrase": "feeding habits",
+              "vi": "tập tính ăn uống của động vật"
+            }
+          ],
+          "synonyms": [
+            "nourish",
+            "provide food for"
+          ],
+          "antonyms": [
+            "starve"
+          ],
+          "family": [
+            "feeder (n)",
+            "feeding (n)"
+          ]
+        },
+        {
+          "word": "tail",
+          "ipa": "/teɪl/",
+          "pos": "n",
+          "meaning": "đuôi",
+          "example": "The dog wagged its tail when I came home.",
+          "example_vi": "Con chó vẫy đuôi khi tôi về đến nhà.",
+          "img": "🦊",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ phần đuôi ở phía sau cơ thể động vật; kết hợp động từ tự nhiên là 'wag its tail' (vẫy đuôi — chó), 'chase its tail' (đuổi theo đuôi).",
+          "ieltsUse": "Speaking Part 2 (Describe an animal) & IELTS Reading giải thích chức năng giữ thăng bằng hay giao tiếp ở động vật.",
+          "examples": [
+            {
+              "en": "The dog wagged its tail when I came home.",
+              "vi": "Con chó vẫy đuôi khi tôi về đến nhà."
+            },
+            {
+              "en": "Kangaroos use their long, muscular tails for balance while leaping across open plains at high speed.",
+              "vi": "Chuột túi dùng chiếc đuôi dài và khỏe để giữ thăng bằng khi nhảy băng qua những đồng bằng rộng lớn với tốc độ cao."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "wag its tail",
+              "vi": "vẫy đuôi"
+            },
+            {
+              "phrase": "bushy tail",
+              "vi": "cái đuôi xù rậm"
+            }
+          ],
+          "synonyms": [
+            "hind appendage"
+          ],
+          "family": [
+            "tailless (adj)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "keep a pet",
+          "ipa": "/kiːp ə pet/",
+          "meaning": "nuôi thú cưng",
+          "example": "Many families in cities keep a pet for company.",
+          "example_vi": "Nhiều gia đình ở thành phố nuôi thú cưng để bầu bạn.",
+          "img": "🐱",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Collocation tự nhiên nhất trong tiếng Anh để nói việc nuôi thú cưng trong nhà; có thể thay thế bằng 'own a pet' hoặc 'have a pet'.",
+          "ieltsUse": "Speaking Part 1 (Pets) & Writing Task 2 thảo luận việc có nên nuôi thú cưng trong căn hộ chung cư không.",
+          "pitfall": "Đừng dịch từng chữ thành 'feed a pet' hay 'raise a pet' khi muốn nói sở hữu và nuôi một con vật cưng trong nhà.",
+          "examples": [
+            {
+              "en": "Many families in cities keep a pet for company.",
+              "vi": "Nhiều gia đình ở thành phố nuôi thú cưng để bầu bạn."
+            },
+            {
+              "en": "Elderly people who keep a pet often report lower stress levels and a stronger sense of daily purpose.",
+              "vi": "Người cao tuổi nuôi thú cưng thường có mức độ căng thẳng thấp hơn và cảm thấy cuộc sống hằng ngày có mục đích rõ ràng hơn."
+            }
+          ],
+          "synonyms": [
+            "own a pet",
+            "have a companion animal"
+          ]
+        },
+        {
+          "phrase": "walk the dog",
+          "ipa": "/wɔːk ðə dɒɡ/",
+          "meaning": "dắt chó đi dạo",
+          "example": "I walk the dog in the park every morning.",
+          "example_vi": "Sáng nào tôi cũng dắt chó đi dạo trong công viên.",
+          "img": "🐕",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dùng ngoại động từ 'walk' trực tiếp với tân ngữ ('walk the dog' hoặc 'take the dog for a walk'), không thêm giới từ 'with' sau 'walk'.",
+          "ieltsUse": "Speaking Part 1 (Daily routine, Pets, Neighbourhood) — cách diễn đạt ngắn gọn, tự nhiên như người bản xứ.",
+          "pitfall": "Tránh nói 'go walking with the dog' quá dài dòng; ngắn gọn và chuẩn xác là 'walk the dog' hoặc 'take the dog for a walk'.",
+          "examples": [
+            {
+              "en": "I walk the dog in the park every morning.",
+              "vi": "Sáng nào tôi cũng dắt chó đi dạo trong công viên."
+            },
+            {
+              "en": "Walking the dog twice a day encourages busy office workers to get regular outdoor exercise.",
+              "vi": "Dắt chó đi dạo hai lần mỗi ngày khuyến khích những nhân viên văn phòng bận rộn vận động ngoài trời đều đặn."
+            }
+          ],
+          "synonyms": [
+            "take the dog for a walk"
+          ]
+        },
+        {
+          "phrase": "wild animal",
+          "ipa": "/waɪld ˈænɪml/",
+          "meaning": "động vật hoang dã",
+          "example": "You should never touch a wild animal.",
+          "example_vi": "Bạn không bao giờ nên chạm vào động vật hoang dã.",
+          "img": "🐅",
+          "posVi": "Cụm danh từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Cụm danh từ đếm được dùng để chỉ từng cá thể hoặc các loài động vật sống tự do trong thiên nhiên, đối lập với 'domestic/farm animal'.",
+          "ieltsUse": "Speaking Part 1–3 & Writing Task 2 về việc cấm nuôi động vật hoang dã làm thú cưng hoặc biểu diễn xiếc.",
+          "examples": [
+            {
+              "en": "You should never touch a wild animal.",
+              "vi": "Bạn không bao giờ nên chạm vào động vật hoang dã."
+            },
+            {
+              "en": "Keeping wild animals in tiny residential apartments is both cruel to the creatures and hazardous to neighbours.",
+              "vi": "Nuôi động vật hoang dã trong những căn hộ nhỏ hẹp vừa tàn nhẫn với con vật vừa gây nguy hiểm cho hàng xóm."
+            }
+          ],
+          "synonyms": [
+            "wild creature",
+            "untamed animal"
+          ],
+          "antonyms": [
+            "domestic animal",
+            "tame animal"
+          ]
+        },
+        {
+          "phrase": "look after animals",
+          "ipa": "/lʊk ˈɑːftər ˈænɪmlz/",
+          "meaning": "chăm sóc động vật",
+          "example": "Volunteers help look after animals at the local shelter.",
+          "example_vi": "Các tình nguyện viên giúp chăm sóc động vật tại trạm cứu hộ địa phương.",
+          "img": "🐾",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Cụm động từ Anh-Anh rất thông dụng mang nghĩa chăm nom, lo cho sức khỏe và ăn uống của động vật; đồng nghĩa với 'take care of animals'.",
+          "ieltsUse": "Speaking Part 1/2 (Pets, Volunteering) — giúp câu nói tự nhiên và giàu sắc thái hơn động từ đơn.",
+          "examples": [
+            {
+              "en": "Volunteers help look after animals at the local shelter.",
+              "vi": "Các tình nguyện viên giúp chăm sóc động vật tại trạm cứu hộ địa phương."
+            },
+            {
+              "en": "Before adopting a puppy, families need to make sure they have enough time and patience to look after animals properly.",
+              "vi": "Trước khi nhận nuôi một chú chó con, các gia đình cần đảm bảo mình có đủ thời gian và kiên nhẫn để chăm sóc vật nuôi chu đáo."
+            }
+          ],
+          "synonyms": [
+            "take care of animals",
+            "care for animals"
+          ]
+        },
+        {
+          "phrase": "visit a zoo",
+          "ipa": "/ˈvɪzɪt ə zuː/",
+          "meaning": "đi thăm sở thú",
+          "example": "Our class will visit a zoo next Friday.",
+          "example_vi": "Lớp chúng tôi sẽ đi thăm sở thú vào thứ Sáu tuần tới.",
+          "img": "🦓",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Động từ 'visit' là ngoại động từ trực tiếp, KHÔNG đi kèm giới từ 'to' ('visit a zoo/wildlife park', không viết 'visit to a zoo').",
+          "ieltsUse": "Speaking Part 1/2 (Childhood trips, Animals) & Writing Task 2 về vai trò giáo dục của vườn thú.",
+          "pitfall": "Lỗi ngữ pháp rất hay gặp: thêm 'to' sau động từ 'visit' ('visit to a zoo' là SAI — đúng là 'visit a zoo' hoặc 'pay a visit to a zoo').",
+          "examples": [
+            {
+              "en": "Our class will visit a zoo next Friday.",
+              "vi": "Lớp chúng tôi sẽ đi thăm sở thú vào thứ Sáu tuần tới."
+            },
+            {
+              "en": "Visiting a well-managed zoo can inspire urban children to care more deeply about endangered species around the world.",
+              "vi": "Thăm một vườn thú được quản lý tốt có thể truyền cảm hứng cho trẻ em thành thị quan tâm sâu sắc hơn đến các loài có nguy cơ tuyệt chủng trên thế giới."
+            }
+          ],
+          "synonyms": [
+            "go to a zoo",
+            "tour a wildlife park"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Animals & Wildlife · B1",
+      "topic": "animals",
+      "level": "B1",
+      "vocab": [
+        {
+          "word": "species",
+          "ipa": "/ˈspiːʃiːz/",
+          "pos": "n",
+          "meaning": "loài (sinh vật)",
+          "example": "Over two hundred bird species live in this wetland.",
+          "example_vi": "Hơn hai trăm loài chim sinh sống ở vùng đất ngập nước này.",
+          "img": "🦋",
+          "posVi": "Danh từ đếm được (số ít = số nhiều)",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Hình thức số ít và số nhiều GIỐNG HỆT NHAU ('a rare species' và 'many rare species'). Chú ý chia động từ theo ngữ cảnh số ít hay số nhiều.",
+          "ieltsUse": "Từ khóa bắt buộc trong Writing Task 2 & IELTS Reading về bảo tồn sinh học và tuyệt chủng.",
+          "pitfall": "Tuyệt đối KHÔNG bỏ '-s' để viết 'a specie' (sai hoàn toàn!) và không thêm '-es' thành 'specieses'.",
+          "examples": [
+            {
+              "en": "Over two hundred bird species live in this wetland.",
+              "vi": "Hơn hai trăm loài chim sinh sống ở vùng đất ngập nước này."
+            },
+            {
+              "en": "Protecting a single endangered species often safeguards hundreds of other organisms sharing the same forest.",
+              "vi": "Bảo vệ một loài đang gặp nguy hiểm thường đồng thời che chở cho hàng trăm sinh vật khác cùng sống trong khu rừng đó."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "endangered species",
+              "vi": "loài có nguy cơ tuyệt chủng"
+            },
+            {
+              "phrase": "native species",
+              "vi": "loài bản địa"
+            }
+          ],
+          "synonyms": [
+            "breed",
+            "kind",
+            "biological group"
+          ],
+          "family": [
+            "speciation (n)",
+            "subspecies (n)"
+          ]
+        },
+        {
+          "word": "mammal",
+          "ipa": "/ˈmæml/",
+          "pos": "n",
+          "meaning": "động vật có vú",
+          "example": "Whales and dolphins are marine mammals, not fish.",
+          "example_vi": "Cá voi và cá heo là động vật có vú sống ở biển, không phải cá.",
+          "img": "🐋",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Chỉ động vật máu nóng nuôi con bằng sữa như voi, hổ, dơi, cá voi; hay đi với tính từ chỉ môi trường sống như 'marine/terrestrial/large mammals'.",
+          "ieltsUse": "IELTS Reading & Listening Part 4 (bài giảng sinh học về động vật biển và quá trình tiến hóa).",
+          "examples": [
+            {
+              "en": "Whales and dolphins are marine mammals, not fish.",
+              "vi": "Cá voi và cá heo là động vật có vú sống ở biển, không phải cá."
+            },
+            {
+              "en": "Large land mammals such as elephants require vast, unbroken territories to find enough food throughout the year.",
+              "vi": "Các loài động vật có vú lớn trên cạn như voi đòi hỏi lãnh thổ rộng lớn, liền mạch để tìm đủ thức ăn quanh năm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "marine mammals",
+              "vi": "động vật có vú ở biển"
+            },
+            {
+              "phrase": "land mammals",
+              "vi": "động vật có vú trên cạn"
+            }
+          ],
+          "synonyms": [
+            "warm-blooded vertebrate"
+          ],
+          "family": [
+            "mammalian (adj)"
+          ]
+        },
+        {
+          "word": "reptile",
+          "ipa": "/ˈreptaɪl/",
+          "pos": "n",
+          "meaning": "loài bò sát",
+          "example": "Turtles, snakes, and lizards are all reptiles.",
+          "example_vi": "Rùa, rắn và thằn lằn đều là loài bò sát.",
+          "img": "🦎",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Chỉ động vật máu lạnh có vảy và thường đẻ trứng như rắn, cá sấu, rùa; hay xuất hiện song song với 'amphibian' (động vật lưỡng cư) trong bài khoa học.",
+          "ieltsUse": "IELTS Reading (sinh thái học, biến đổi khí hậu ảnh hưởng tới loài máu lạnh) & Speaking Part 2 (Describe an unusual animal).",
+          "examples": [
+            {
+              "en": "Turtles, snakes, and lizards are all reptiles.",
+              "vi": "Rùa, rắn và thằn lằn đều là loài bò sát."
+            },
+            {
+              "en": "Because reptiles rely on external temperatures to warm their bodies, sudden climate shifts can disrupt their breeding cycles.",
+              "vi": "Vì loài bò sát phụ thuộc vào nhiệt độ bên ngoài để làm ấm cơ thể, những biến động khí hậu đột ngột có thể làm xáo trộn chu kỳ sinh sản của chúng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "cold-blooded reptile",
+              "vi": "loài bò sát máu lạnh"
+            },
+            {
+              "phrase": "rare reptiles",
+              "vi": "các loài bò sát quý hiếm"
+            }
+          ],
+          "synonyms": [
+            "scaly vertebrate"
+          ],
+          "family": [
+            "reptilian (adj)"
+          ]
+        },
+        {
+          "word": "predator",
+          "ipa": "/ˈpredətə/",
+          "pos": "n",
+          "meaning": "động vật săn mồi",
+          "example": "Lions are powerful predators on the African savannah.",
+          "example_vi": "Sư tử là những kẻ săn mồi đầy uy lực trên thảo nguyên châu Phi.",
+          "img": "🐆",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Chỉ loài săn bắt và ăn thịt loài khác; hay dùng các cụm học thuật 'apex predator' (động vật săn mồi đầu bảng), 'natural predator' (thiên địch).",
+          "ieltsUse": "IELTS Reading chủ đề chuỗi thức ăn & Writing Task 2 về cân bằng hệ sinh thái tự nhiên.",
+          "examples": [
+            {
+              "en": "Lions are powerful predators on the African savannah.",
+              "vi": "Sư tử là những kẻ săn mồi đầy uy lực trên thảo nguyên châu Phi."
+            },
+            {
+              "en": "When apex predators such as wolves disappear from a valley, deer populations often surge and overgraze young trees.",
+              "vi": "Khi các loài săn mồi đầu bảng như sói biến mất khỏi một thung lũng, quần thể hươu thường bùng nổ và ăn trụi cây non."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "apex predator",
+              "vi": "loài săn mồi đầu bảng"
+            },
+            {
+              "phrase": "natural predator",
+              "vi": "thiên địch tự nhiên"
+            }
+          ],
+          "synonyms": [
+            "hunter",
+            "carnivore"
+          ],
+          "antonyms": [
+            "prey"
+          ],
+          "family": [
+            "predatory (adj)",
+            "predation (n)"
+          ]
+        },
+        {
+          "word": "prey",
+          "ipa": "/preɪ/",
+          "pos": "n",
+          "meaning": "con mồi",
+          "example": "The eagle spotted its prey from high in the sky.",
+          "example_vi": "Con đại bàng phát hiện con mồi từ trên bầu trời cao.",
+          "img": "🦅",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Danh từ KHÔNG đếm được (không viết 'a prey' hay 'preys'); hay đi với cụm 'bird of prey' (chim săn mồi), 'hunt/stalk/catch prey', 'fall prey to' (trở thành nạn nhân của).",
+          "ieltsUse": "IELTS Reading (quan hệ kẻ săn mồi – con mồi) & Writing Task 2 (nghĩa bóng: 'fall prey to scams/misinformation').",
+          "pitfall": "Đừng nhầm chính tả với động từ đồng âm 'pray' (/preɪ/ — cầu nguyện) và nhớ 'prey' là danh từ không đếm được.",
+          "examples": [
+            {
+              "en": "The eagle spotted its prey from high in the sky.",
+              "vi": "Con đại bàng phát hiện con mồi từ trên bầu trời cao."
+            },
+            {
+              "en": "Many small mammals have evolved keen hearing and dark fur to avoid becoming easy prey for owls at night.",
+              "vi": "Nhiều loài thú nhỏ đã tiến hóa thính giác nhạy bén và bộ lông sẫm màu để tránh trở thành con mồi dễ dàng của chim cú vào ban đêm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "bird of prey",
+              "vi": "chim săn mồi"
+            },
+            {
+              "phrase": "hunt for prey",
+              "vi": "săn tìm con mồi"
+            }
+          ],
+          "synonyms": [
+            "quarry",
+            "victim"
+          ],
+          "antonyms": [
+            "predator"
+          ],
+          "family": [
+            "prey on (phr v)"
+          ]
+        },
+        {
+          "word": "cage",
+          "ipa": "/keɪdʒ/",
+          "pos": "n",
+          "meaning": "lồng, chuồng",
+          "example": "Many people believe wild birds should not be kept in a cage.",
+          "example_vi": "Nhiều người tin rằng chim hoang dã không nên bị nhốt trong lồng.",
+          "img": "🦜",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Chỉ lồng sắt/gỗ nhốt chim hoặc thú; đi với 'keep an animal in a cage', 'escape from a cage', 'battery cage' (lồng nuôi công nghiệp chật hẹp).",
+          "ieltsUse": "Writing Task 2 về quyền động vật, sở thú và điều kiện chăn nuôi gia cầm công nghiệp.",
+          "examples": [
+            {
+              "en": "Many people believe wild birds should not be kept in a cage.",
+              "vi": "Nhiều người tin rằng chim hoang dã không nên bị nhốt trong lồng."
+            },
+            {
+              "en": "Animal rights groups have campaigned for decades to replace cramped cages with open, natural-style enclosures.",
+              "vi": "Các nhóm bảo vệ quyền động vật đã vận động hàng thập kỷ để thay thế những chiếc lồng chật hẹp bằng khu nuôi mở mô phỏng tự nhiên."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "keep in a cage",
+              "vi": "nhốt trong lồng"
+            },
+            {
+              "phrase": "bird cage",
+              "vi": "lồng chim"
+            }
+          ],
+          "synonyms": [
+            "enclosure",
+            "pen"
+          ],
+          "family": [
+            "caged (adj)",
+            "cage-free (adj)"
+          ]
+        },
+        {
+          "word": "migrate",
+          "ipa": "/maɪˈɡreɪt/",
+          "pos": "v",
+          "meaning": "di cư (theo mùa)",
+          "example": "Thousands of birds migrate south before winter arrives.",
+          "example_vi": "Hàng nghìn con chim di cư về phương nam trước khi mùa đông tới.",
+          "img": "🦢",
+          "posVi": "Nội động từ",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Nội động từ chỉ việc động vật (chim, cá, bướm, thú) di chuyển quãng đường dài theo mùa để tìm thức ăn hoặc sinh sản: 'migrate from A to B'.",
+          "ieltsUse": "IELTS Reading & Listening Part 4 về hành trình di cư của động vật và tác động của biến đổi khí hậu.",
+          "pitfall": "Phân biệt 'migrate' (di chuyển qua lại theo mùa ở động vật hoặc di cư chung) với 'immigrate' (nhập cư vào nước mới) và 'emigrate' (rời khỏi quê hương).",
+          "examples": [
+            {
+              "en": "Thousands of birds migrate south before winter arrives.",
+              "vi": "Hàng nghìn con chim di cư về phương nam trước khi mùa đông tới."
+            },
+            {
+              "en": "Monarch butterflies migrate thousands of kilometres across North America to reach warmer overwintering forests.",
+              "vi": "Bướm chúa di cư hàng nghìn ki-lô-mét xuyên qua Bắc Mỹ để đến những khu rừng trú đông ấm áp hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "migrate seasonally",
+              "vi": "di cư theo mùa"
+            },
+            {
+              "phrase": "migration route",
+              "vi": "tuyến đường di cư"
+            }
+          ],
+          "synonyms": [
+            "relocate seasonally",
+            "journey south"
+          ],
+          "family": [
+            "migration (n)",
+            "migratory (adj)",
+            "migrant (n)"
+          ]
+        },
+        {
+          "word": "shelter",
+          "ipa": "/ˈʃeltə/",
+          "pos": "n",
+          "meaning": "nơi trú ẩn; trạm cứu hộ thú cưng",
+          "example": "We adopted our dog from a local animal shelter.",
+          "example_vi": "Chúng tôi nhận nuôi chú chó từ một trạm cứu hộ động vật địa phương.",
+          "img": "🏠",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Không đếm được khi chỉ chỗ trú ẩn nói chung ('seek/find shelter from rain'); đếm được khi chỉ cơ sở cứu hộ ('an animal shelter').",
+          "ieltsUse": "Speaking Part 1/2 (Pets, Charity) & Writing Task 2 về trách nhiệm với chó mèo bị bỏ rơi.",
+          "examples": [
+            {
+              "en": "We adopted our dog from a local animal shelter.",
+              "vi": "Chúng tôi nhận nuôi chú chó từ một trạm cứu hộ động vật địa phương."
+            },
+            {
+              "en": "Dense coral reefs offer vital shelter for juvenile fish trying to escape larger ocean predators.",
+              "vi": "Các rạn san hô dày đặc mang lại nơi trú ẩn sống còn cho cá con đang cố trốn tránh những loài săn mồi lớn hơn ngoài đại dương."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "animal shelter",
+              "vi": "trạm cứu hộ động vật"
+            },
+            {
+              "phrase": "provide shelter for",
+              "vi": "cung cấp nơi trú ẩn cho"
+            }
+          ],
+          "synonyms": [
+            "refuge",
+            "rescue centre",
+            "haven"
+          ],
+          "family": [
+            "shelter (v)",
+            "sheltered (adj)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "natural habitat",
+          "ipa": "/ˌnætʃrəl ˈhæbɪtæt/",
+          "meaning": "môi trường sống tự nhiên",
+          "example": "Tigers need forests as their natural habitat.",
+          "example_vi": "Hổ cần rừng làm môi trường sống tự nhiên của chúng.",
+          "img": "🌿",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Đi với các động từ chuẩn học thuật: 'destroy/preserve/restore/protect an animal's natural habitat', hoặc 'live in its natural habitat'.",
+          "ieltsUse": "Writing Task 2 & Reading về đô thị hóa, phá rừng và tranh luận về vườn thú.",
+          "examples": [
+            {
+              "en": "Tigers need forests as their natural habitat.",
+              "vi": "Hổ cần rừng làm môi trường sống tự nhiên của chúng."
+            },
+            {
+              "en": "Releasing rescued orangutans back into their natural habitat requires months of survival training.",
+              "vi": "Thả đười ươi được giải cứu trở lại môi trường sống tự nhiên đòi hỏi nhiều tháng huấn luyện kỹ năng sinh tồn."
+            }
+          ],
+          "synonyms": [
+            "native environment",
+            "wild environment"
+          ]
+        },
+        {
+          "phrase": "endangered species",
+          "ipa": "/ɪnˌdeɪndʒəd ˈspiːʃiːz/",
+          "meaning": "loài có nguy cơ tuyệt chủng",
+          "example": "The saola is one of Vietnam's rarest endangered species.",
+          "example_vi": "Sao la là một trong những loài có nguy cơ tuyệt chủng quý hiếm nhất của Việt Nam.",
+          "img": "🐼",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Thường dùng với trạng từ mức độ: 'critically endangered species' (cực kỳ nguy cấp) và động từ 'protect/save/safeguard endangered species'.",
+          "ieltsUse": "Writing Task 2 kinh điển: Có nên chi ngân sách công để cứu các loài có nguy cơ tuyệt chủng hay không?",
+          "pitfall": "Chú ý dùng tính từ phân từ 'endangered' (có '-d'), KHÔNG viết 'endanger species' hay 'danger species'.",
+          "examples": [
+            {
+              "en": "The saola is one of Vietnam's rarest endangered species.",
+              "vi": "Sao la là một trong những loài có nguy cơ tuyệt chủng quý hiếm nhất của Việt Nam."
+            },
+            {
+              "en": "International treaties help governments coordinate efforts to protect endangered species that cross national borders.",
+              "vi": "Các hiệp ước quốc tế giúp chính phủ phối hợp nỗ lực bảo vệ những loài có nguy cơ tuyệt chủng di chuyển qua biên giới quốc gia."
+            }
+          ],
+          "synonyms": [
+            "threatened species",
+            "at-risk wildlife"
+          ]
+        },
+        {
+          "phrase": "animal welfare",
+          "ipa": "/ˌænɪml ˈwelfeə/",
+          "meaning": "phúc lợi động vật",
+          "example": "New laws aim to improve animal welfare on farms.",
+          "example_vi": "Các đạo luật mới nhằm cải thiện phúc lợi động vật tại các trang trại.",
+          "img": "❤️‍🩹",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Danh từ không đếm được chỉ sức khỏe thể chất, tinh thần và cách đối xử nhân đạo với động vật; hay đi với 'animal welfare standards/organisations/laws'.",
+          "ieltsUse": "Writing Task 2 về quyền động vật, chăn nuôi nhân đạo và thử nghiệm mỹ phẩm.",
+          "examples": [
+            {
+              "en": "New laws aim to improve animal welfare on farms.",
+              "vi": "Các đạo luật mới nhằm cải thiện phúc lợi động vật tại các trang trại."
+            },
+            {
+              "en": "Stricter animal welfare standards ensure that zoo enclosures provide enough space and mental stimulation for every resident.",
+              "vi": "Các tiêu chuẩn phúc lợi động vật nghiêm ngặt hơn đảm bảo chuồng trại sở thú cung cấp đủ không gian và kích thích tinh thần cho mọi cá thể."
+            }
+          ],
+          "synonyms": [
+            "animal well-being",
+            "humane treatment of animals"
+          ]
+        },
+        {
+          "phrase": "in the wild",
+          "ipa": "/ɪn ðə waɪld/",
+          "meaning": "trong tự nhiên hoang dã",
+          "example": "Very few Javan rhinos remain in the wild today.",
+          "example_vi": "Ngày nay còn lại rất ít tê giác Java ngoài tự nhiên hoang dã.",
+          "img": "🌳",
+          "posVi": "Cụm giới từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Luôn có mạo từ 'the' ('in the wild', đối lập trực tiếp với 'in captivity' — trong điều kiện nuôi nhốt). Dùng với 'live/survive/roam/exist in the wild'.",
+          "ieltsUse": "Speaking Part 2/3 & Writing Task 2 so sánh cuộc sống của động vật ở vườn thú và ngoài tự nhiên.",
+          "pitfall": "Đừng bỏ mạo từ 'the' thành 'in wild' — cụm chuẩn bắt buộc phải là 'in THE wild'.",
+          "examples": [
+            {
+              "en": "Very few Javan rhinos remain in the wild today.",
+              "vi": "Ngày nay còn lại rất ít tê giác Java ngoài tự nhiên hoang dã."
+            },
+            {
+              "en": "Animals born in zoos often lack the hunting skills required to survive independently in the wild.",
+              "vi": "Những con vật sinh ra trong sở thú thường thiếu kỹ năng săn mồi cần thiết để sinh tồn độc lập ngoài tự nhiên."
+            }
+          ],
+          "synonyms": [
+            "in natural surroundings",
+            "in the wilderness"
+          ],
+          "antonyms": [
+            "in captivity"
+          ]
+        },
+        {
+          "phrase": "adopt a stray dog",
+          "ipa": "/əˈdɒpt ə streɪ dɒɡ/",
+          "meaning": "nhận nuôi chó hoang",
+          "example": "Instead of buying from a shop, she decided to adopt a stray dog.",
+          "example_vi": "Thay vì mua ở cửa hàng, cô ấy quyết định nhận nuôi một chú chó hoang.",
+          "img": "🐕‍🦺",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "'Stray' dùng làm tính từ chỉ chó mèo đi lạc, không chủ ('stray dog/cat'); động từ 'adopt' mang sắc thái nhân văn hơn 'buy' khi nhận nuôi thú cưng.",
+          "ieltsUse": "Speaking Part 1/2 (Pets, Kindness) & Writing Task 2 về giải pháp xử lý tình trạng động vật bị bỏ rơi ở thành phố.",
+          "examples": [
+            {
+              "en": "Instead of buying from a shop, she decided to adopt a stray dog.",
+              "vi": "Thay vì mua ở cửa hàng, cô ấy quyết định nhận nuôi một chú chó hoang."
+            },
+            {
+              "en": "Encouraging residents to adopt a stray dog helps ease overcrowding at municipal rescue shelters.",
+              "vi": "Khuyến khích người dân nhận nuôi chó hoang giúp giảm tình trạng quá tải tại các trạm cứu hộ của thành phố."
+            }
+          ],
+          "synonyms": [
+            "rescue a homeless dog",
+            "rehome a stray"
+          ]
+        }
+      ],
+      "reading": [
+        {
+          "title": "Saving sea turtles on the coast",
+          "text": "Every summer, female sea turtles swim hundreds of kilometres back to the exact beaches where they were born to lay their eggs. However, bright lights from coastal hotels often confuse baby turtles after they hatch, leading them away from the ocean instead of towards the water. Floating plastic bags are another serious threat because turtles frequently mistake them for jellyfish and eat them. To protect these endangered marine reptiles, local conservation groups in several coastal towns now ask resorts to switch to dim, red-tinted lights during the nesting season. Trained volunteers also patrol the sand at dawn to clear rubbish and guard nests from predators. Thanks to these simple community actions, the number of hatchlings reaching the sea safely has risen steadily over the past five years.",
+          "questions": [
+            {
+              "q": "Why are bright hotel lights dangerous for newly hatched sea turtles?",
+              "options": [
+                "They make the sand too hot for eggs",
+                "They confuse baby turtles so they move away from the sea",
+                "They attract more jellyfish to the beach",
+                "They stop adult turtles from swimming"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "Why do sea turtles sometimes swallow plastic bags?",
+              "options": [
+                "They look similar to jellyfish",
+                "They smell like fish food",
+                "Tourists feed the bags to them",
+                "They are trapped inside fishing nets"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "What are coastal resorts asked to do during the nesting season?",
+              "options": [
+                "Close the beaches for five years",
+                "Move the turtle eggs into hotel pools",
+                "Use dim, red-tinted lighting",
+                "Build higher concrete walls along the shore"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Animals & Wildlife · B2",
+      "topic": "animals",
+      "level": "B2",
+      "vocab": [
+        {
+          "word": "extinct",
+          "ipa": "/ɪkˈstɪŋkt/",
+          "pos": "adj",
+          "meaning": "tuyệt chủng",
+          "example": "Dinosaurs became extinct millions of years ago.",
+          "example_vi": "Khủng long đã tuyệt chủng cách đây hàng triệu năm.",
+          "img": "🦖",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Đi với các động từ liên kết chuẩn: 'become extinct', 'go extinct', 'be declared extinct'; KHÔNG dùng ở dạng động từ ('extincted' là sai).",
+          "ieltsUse": "Writing Task 2 & Reading về bảo tồn đa dạng sinh học và tốc độ tuyệt chủng do con người gây ra.",
+          "pitfall": "Lỗi cực hay gặp: dùng 'extinct' như động từ ('Many species extincted') — ĐÚNG phải là 'Many species became/went extinct'.",
+          "examples": [
+            {
+              "en": "Dinosaurs became extinct millions of years ago.",
+              "vi": "Khủng long đã tuyệt chủng cách đây hàng triệu năm."
+            },
+            {
+              "en": "Biologists caution that hundreds of amphibian species could go extinct within decades if wetland drainage continues.",
+              "vi": "Các nhà sinh học cảnh báo rằng hàng trăm loài lưỡng cư có thể tuyệt chủng trong vài thập kỷ nếu việc rút cạn vùng đất ngập nước tiếp diễn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "become extinct",
+              "vi": "trở nên tuyệt chủng"
+            },
+            {
+              "phrase": "face extinction",
+              "vi": "đối mặt với nguy cơ tuyệt chủng"
+            }
+          ],
+          "synonyms": [
+            "wiped out",
+            "vanished",
+            "no longer in existence"
+          ],
+          "antonyms": [
+            "extant",
+            "thriving"
+          ],
+          "family": [
+            "extinction (n)"
+          ]
+        },
+        {
+          "word": "captivity",
+          "ipa": "/kæpˈtɪvəti/",
+          "pos": "n",
+          "meaning": "tình trạng bị nuôi nhốt, giam cầm",
+          "example": "Elephants often suffer from stress when kept in captivity.",
+          "example_vi": "Voi thường bị căng thẳng khi phải sống trong tình trạng nuôi nhốt.",
+          "img": "⛓️",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Danh từ không đếm được, gần như luôn đi trong các cụm giới từ cố định: 'in captivity' (trong môi trường nuôi nhốt), 'born/bred/held in captivity', 'release from captivity'.",
+          "ieltsUse": "Từ vựng ghi điểm Band 7.5+ cho đề Writing Task 2 về vườn thú, công viên hải dương và bảo tồn nhân tạo.",
+          "examples": [
+            {
+              "en": "Elephants often suffer from stress when kept in captivity.",
+              "vi": "Voi thường bị căng thẳng khi phải sống trong tình trạng nuôi nhốt."
+            },
+            {
+              "en": "Although life in captivity shields rare animals from poachers, it rarely replicates the social complexity of the wild.",
+              "vi": "Dù cuộc sống nuôi nhốt bảo vệ động vật quý hiếm khỏi kẻ săn trộm, nó hiếm khi tái hiện được sự phức tạp xã hội của tự nhiên."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "held in captivity",
+              "vi": "bị nuôi nhốt"
+            },
+            {
+              "phrase": "born in captivity",
+              "vi": "sinh ra trong môi trường nuôi nhốt"
+            }
+          ],
+          "synonyms": [
+            "confinement",
+            "enclosure"
+          ],
+          "antonyms": [
+            "freedom",
+            "the wild"
+          ],
+          "family": [
+            "captive (adj, n)",
+            "capture (v, n)"
+          ]
+        },
+        {
+          "word": "poaching",
+          "ipa": "/ˈpəʊtʃɪŋ/",
+          "pos": "n",
+          "meaning": "nạn săn bắt trộm trái phép",
+          "example": "Strict patrols have reduced elephant poaching in the reserve.",
+          "example_vi": "Các đợt tuần tra nghiêm ngặt đã làm giảm nạn săn trộm voi trong khu bảo tồn.",
+          "img": "🦏",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Danh từ không đếm được chỉ hành vi săn bắt động vật quý hiếm bất hợp pháp (lấy ngà, sừng, da); hay đi với 'combat/curb/tackle/crack down on poaching'.",
+          "ieltsUse": "Writing Task 2 & IELTS Reading về tội phạm môi trường và các biện pháp bảo vệ tê giác, voi, tê tê.",
+          "pitfall": "Phân biệt 'poaching' (săn bắt TRÁI PHÉP động vật được bảo vệ) với 'hunting' (săn bắn nói chung, có thể hợp pháp ở một số nơi).",
+          "examples": [
+            {
+              "en": "Strict patrols have reduced elephant poaching in the reserve.",
+              "vi": "Các đợt tuần tra nghiêm ngặt đã làm giảm nạn săn trộm voi trong khu bảo tồn."
+            },
+            {
+              "en": "Without reducing consumer demand for ivory and rhino horn, law enforcement alone cannot eradicate wildlife poaching.",
+              "vi": "Nếu không giảm nhu cầu tiêu thụ ngà voi và sừng tê giác, riêng việc thực thi pháp luật sẽ không thể xóa sổ nạn săn trộm động vật hoang dã."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "combat poaching",
+              "vi": "đấu tranh chống nạn săn trộm"
+            },
+            {
+              "phrase": "ivory poaching",
+              "vi": "săn trộm lấy ngà voi"
+            }
+          ],
+          "synonyms": [
+            "illegal hunting",
+            "unlawful trapping"
+          ],
+          "family": [
+            "poach (v)",
+            "poacher (n)"
+          ]
+        },
+        {
+          "word": "sanctuary",
+          "ipa": "/ˈsæŋktʃuəri/",
+          "pos": "n",
+          "meaning": "khu bảo tồn, nơi trú ẩn an toàn cho động vật",
+          "example": "The rescued bears now live peacefully in a mountain sanctuary.",
+          "example_vi": "Những chú gấu được giải cứu giờ đây sống yên bình trong một khu bảo tồn trên núi.",
+          "img": "🐻",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Chỉ khu vực được bảo vệ nghiêm ngặt nơi động vật bị thương hoặc có nguy cơ tuyệt chủng được chăm sóc lâu dài mà không bị săn bắt ('wildlife/bird/marine sanctuary').",
+          "ieltsUse": "Writing Task 2 (đề xuất khu bảo tồn làm giải pháp thay thế nhân đạo hơn sở thú truyền thống) & Speaking Part 2.",
+          "examples": [
+            {
+              "en": "The rescued bears now live peacefully in a mountain sanctuary.",
+              "vi": "Những chú gấu được giải cứu giờ đây sống yên bình trong một khu bảo tồn trên núi."
+            },
+            {
+              "en": "Establishing marine sanctuaries where commercial fishing is banned allows depleted fish stocks to recover naturally.",
+              "vi": "Thành lập các khu bảo tồn biển nơi cấm đánh bắt thương mại cho phép trữ lượng cá cạn kiệt phục hồi tự nhiên."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "wildlife sanctuary",
+              "vi": "khu bảo tồn động vật hoang dã"
+            },
+            {
+              "phrase": "bird sanctuary",
+              "vi": "khu bảo tồn chim"
+            }
+          ],
+          "synonyms": [
+            "reserve",
+            "refuge",
+            "haven"
+          ],
+          "family": [
+            "sanctify (v)"
+          ]
+        },
+        {
+          "word": "domesticate",
+          "ipa": "/dəˈmestɪkeɪt/",
+          "pos": "v",
+          "meaning": "thuần hóa (động vật hoang dã)",
+          "example": "Humans first domesticated dogs over fifteen thousand years ago.",
+          "example_vi": "Con người lần đầu thuần hóa loài chó cách đây hơn mười lăm nghìn năm.",
+          "img": "🐎",
+          "posVi": "Ngoại động từ",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ quá trình thuần hóa cả một loài qua nhiều thế hệ để sống cùng con người hoặc phục vụ nông nghiệp; phân biệt với 'tame' (thuần phục một cá thể riêng lẻ).",
+          "ieltsUse": "IELTS Reading (lịch sử nông nghiệp và tiến hóa) & Speaking Part 3 về mối quan hệ giữa con người và động vật.",
+          "pitfall": "Phân biệt sắc thái: 'domesticate' áp dụng cho cả loài qua nhiều thế hệ (chó, ngựa, bò), còn 'tame' là làm dịu một con vật hoang cụ thể.",
+          "examples": [
+            {
+              "en": "Humans first domesticated dogs over fifteen thousand years ago.",
+              "vi": "Con người lần đầu thuần hóa loài chó cách đây hơn mười lăm nghìn năm."
+            },
+            {
+              "en": "Archaeological evidence reveals that domesticating livestock transformed nomadic tribes into settled farming communities.",
+              "vi": "Bằng chứng khảo cổ cho thấy việc thuần hóa gia súc đã biến các bộ lạc du mục thành những cộng đồng nông nghiệp định cư."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "domesticated animals",
+              "vi": "động vật đã được thuần hóa"
+            },
+            {
+              "phrase": "domestication process",
+              "vi": "quá trình thuần hóa"
+            }
+          ],
+          "synonyms": [
+            "tame",
+            "train for human use"
+          ],
+          "antonyms": [
+            "rewild"
+          ],
+          "family": [
+            "domestication (n)",
+            "domesticated (adj)",
+            "domestic (adj)"
+          ]
+        },
+        {
+          "word": "breeding",
+          "ipa": "/ˈbriːdɪŋ/",
+          "pos": "n",
+          "meaning": "sự sinh sản, nhân giống",
+          "example": "The breeding programme helped double the number of giant pandas.",
+          "example_vi": "Chương trình nhân giống đã giúp tăng gấp đôi số lượng gấu trúc khổng lồ.",
+          "img": "🐣",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Dùng cho cả sinh sản tự nhiên ('breeding season/ground') lẫn nhân giống bảo tồn ('captive breeding programme', 'selective breeding').",
+          "ieltsUse": "Writing Task 2 (lập luận ủng hộ sở thú nhờ chương trình nhân giống bảo tồn) & IELTS Reading.",
+          "examples": [
+            {
+              "en": "The breeding programme helped double the number of giant pandas.",
+              "vi": "Chương trình nhân giống đã giúp tăng gấp đôi số lượng gấu trúc khổng lồ."
+            },
+            {
+              "en": "Coastal wetlands serve as indispensable breeding grounds for thousands of migratory waterfowl each spring.",
+              "vi": "Các vùng đất ngập nước ven biển đóng vai trò là nơi sinh sản không thể thiếu cho hàng nghìn loài chim nước di cư mỗi mùa xuân."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "breeding programme",
+              "vi": "chương trình nhân giống"
+            },
+            {
+              "phrase": "breeding ground",
+              "vi": "khu vực sinh sản"
+            }
+          ],
+          "synonyms": [
+            "reproduction",
+            "propagation"
+          ],
+          "family": [
+            "breed (v, n)",
+            "breeder (n)"
+          ]
+        },
+        {
+          "word": "nocturnal",
+          "ipa": "/nɒkˈtɜːnl/",
+          "pos": "adj",
+          "meaning": "hoạt động về đêm",
+          "example": "Owls and bats are nocturnal animals.",
+          "example_vi": "Cú và dơi là những loài động vật hoạt động về đêm.",
+          "img": "🦉",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Mô tả động vật ngủ ban ngày và kiếm ăn vào ban đêm ('nocturnal species/predators/habits'); trái nghĩa học thuật là 'diurnal' (hoạt động ban ngày).",
+          "ieltsUse": "IELTS Reading & Listening Part 4 về tập tính sinh học và tác động của ô nhiễm ánh sáng đô thị.",
+          "examples": [
+            {
+              "en": "Owls and bats are nocturnal animals.",
+              "vi": "Cú và dơi là những loài động vật hoạt động về đêm."
+            },
+            {
+              "en": "Excessive artificial lighting in expanding suburbs can disorient nocturnal insects and reduce pollination after sunset.",
+              "vi": "Ánh sáng nhân tạo quá mức ở các vùng ngoại ô đang mở rộng có thể làm mất phương hướng côn trùng hoạt động về đêm và làm giảm sự thụ phấn sau hoàng hôn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "nocturnal creatures",
+              "vi": "sinh vật hoạt động về đêm"
+            },
+            {
+              "phrase": "nocturnal hunting",
+              "vi": "săn mồi vào ban đêm"
+            }
+          ],
+          "synonyms": [
+            "night-active"
+          ],
+          "antonyms": [
+            "diurnal"
+          ],
+          "family": [
+            "nocturnally (adv)"
+          ]
+        },
+        {
+          "word": "cruelty",
+          "ipa": "/ˈkruːəlti/",
+          "pos": "n",
+          "meaning": "sự tàn nhẫn, hành vi ngược đãi",
+          "example": "Strict fines are needed to stop cruelty to animals.",
+          "example_vi": "Cần có mức phạt nghiêm khắc để chấm dứt hành vi ngược đãi động vật.",
+          "img": "🚫",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Thường đi với giới từ 'to/towards' ('cruelty to animals' — ngược đãi động vật) và các động từ 'prevent/report/condemn/outlaw animal cruelty'.",
+          "ieltsUse": "Writing Task 2 chủ đề quyền động vật, thử nghiệm mỹ phẩm ('cruelty-free cosmetics') và luật bảo vệ thú cưng.",
+          "pitfall": "Chú ý giới từ chuẩn là 'cruelty TO animals' (không dùng 'cruelty with animals').",
+          "examples": [
+            {
+              "en": "Strict fines are needed to stop cruelty to animals.",
+              "vi": "Cần có mức phạt nghiêm khắc để chấm dứt hành vi ngược đãi động vật."
+            },
+            {
+              "en": "Growing public outrage over animal cruelty has persuaded many cosmetic brands to switch to alternative testing methods.",
+              "vi": "Sự phẫn nộ ngày càng tăng của công chúng trước hành vi ngược đãi động vật đã thuyết phục nhiều hãng mỹ phẩm chuyển sang các phương pháp thử nghiệm thay thế."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "cruelty to animals",
+              "vi": "sự ngược đãi động vật"
+            },
+            {
+              "phrase": "cruelty-free products",
+              "vi": "sản phẩm không thử nghiệm trên động vật"
+            }
+          ],
+          "synonyms": [
+            "mistreatment",
+            "abuse",
+            "brutality"
+          ],
+          "antonyms": [
+            "compassion",
+            "kindness"
+          ],
+          "family": [
+            "cruel (adj)",
+            "cruelly (adv)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "breed in captivity",
+          "ipa": "/briːd ɪn kæpˈtɪvəti/",
+          "meaning": "nhân giống trong môi trường nuôi nhốt",
+          "example": "Some rare birds are difficult to breed in captivity.",
+          "example_vi": "Một số loài chim quý hiếm rất khó nhân giống trong môi trường nuôi nhốt.",
+          "img": "🦩",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Dùng cho cả chủ động ('Scientists breed pandas in captivity') và nội động từ ('Pandas rarely breed in captivity'). Quá khứ của 'breed' là 'bred'.",
+          "ieltsUse": "Writing Task 2 về hiệu quả và giới hạn của các chương trình bảo tồn tại vườn thú.",
+          "pitfall": "Động từ 'breed' bất quy tắc là 'bred – bred', KHÔNG viết 'breedED'.",
+          "examples": [
+            {
+              "en": "Some rare birds are difficult to breed in captivity.",
+              "vi": "Một số loài chim quý hiếm rất khó nhân giống trong môi trường nuôi nhốt."
+            },
+            {
+              "en": "Conservationists have successfully bred Arabian oryx in captivity and returned healthy herds to desert reserves.",
+              "vi": "Các nhà bảo tồn đã nhân giống thành công linh dương Ả Rập trong điều kiện nuôi nhốt và thả các đàn khỏe mạnh trở lại khu bảo tồn sa mạc."
+            }
+          ],
+          "synonyms": [
+            "reproduce in enclosures",
+            "raise in captive programmes"
+          ]
+        },
+        {
+          "phrase": "animal testing",
+          "ipa": "/ˈænɪml ˈtestɪŋ/",
+          "meaning": "thử nghiệm trên động vật",
+          "example": "Many countries have banned animal testing for cosmetics.",
+          "example_vi": "Nhiều quốc gia đã cấm thử nghiệm trên động vật đối với mỹ phẩm.",
+          "img": "🧪",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Cụm danh từ không đếm được chỉ việc dùng động vật thí nghiệm kiểm tra thuốc hoặc mỹ phẩm; đi với 'ban/phase out/justify/oppose animal testing'.",
+          "ieltsUse": "Đề Writing Task 2 siêu kinh điển: Thử nghiệm trên động vật trong nghiên cứu y học có thể chấp nhận được không?",
+          "examples": [
+            {
+              "en": "Many countries have banned animal testing for cosmetics.",
+              "vi": "Nhiều quốc gia đã cấm thử nghiệm trên động vật đối với mỹ phẩm."
+            },
+            {
+              "en": "While computer simulations can replace certain laboratory procedures, some medical researchers maintain that animal testing remains necessary for complex vaccines.",
+              "vi": "Dù mô phỏng máy tính có thể thay thế một số quy trình phòng thí nghiệm, một vài nhà nghiên cứu y khoa cho rằng thử nghiệm trên động vật vẫn cần thiết cho các loại vắc-xin phức tạp."
+            }
+          ],
+          "synonyms": [
+            "animal experimentation",
+            "laboratory testing on animals"
+          ]
+        },
+        {
+          "phrase": "wildlife reserve",
+          "ipa": "/ˈwaɪldlaɪf rɪˈzɜːv/",
+          "meaning": "khu bảo tồn thiên nhiên hoang dã",
+          "example": "Hunting is strictly forbidden inside the wildlife reserve.",
+          "example_vi": "Việc săn bắn bị nghiêm cấm tuyệt đối bên trong khu bảo tồn hoang dã.",
+          "img": "🏞️",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Chỉ vùng đất hoặc vùng biển được nhà nước quản lý để bảo vệ hệ sinh thái và động vật hoang dã; đồng nghĩa với 'nature reserve' hoặc 'game reserve'.",
+          "ieltsUse": "Writing Task 2 & Listening Part 2 (hướng dẫn tham quan khu bảo tồn và quy tắc du lịch sinh thái).",
+          "examples": [
+            {
+              "en": "Hunting is strictly forbidden inside the wildlife reserve.",
+              "vi": "Việc săn bắn bị nghiêm cấm tuyệt đối bên trong khu bảo tồn hoang dã."
+            },
+            {
+              "en": "Entrance fees collected at well-managed wildlife reserves can fund anti-poaching patrols and create jobs for local villagers.",
+              "vi": "Tiền vé thu được tại các khu bảo tồn được quản lý tốt có thể tài trợ cho lực lượng tuần tra chống săn trộm và tạo việc làm cho người dân địa phương."
+            }
+          ],
+          "synonyms": [
+            "nature reserve",
+            "protected wildlife area"
+          ]
+        },
+        {
+          "phrase": "habitat loss",
+          "ipa": "/ˈhæbɪtæt lɒs/",
+          "meaning": "sự mất môi trường sống",
+          "example": "Habitat loss is the main threat to tropical birds.",
+          "example_vi": "Mất môi trường sống là mối đe dọa chính đối với các loài chim nhiệt đới.",
+          "img": "🪓",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Thuật ngữ sinh thái học chuẩn mực chỉ việc rừng, đầm lầy hay rạn san hô bị thu hẹp do con người; hay ghép với 'habitat fragmentation' (phân mảnh sinh cảnh).",
+          "ieltsUse": "Writing Task 2 chủ đề môi trường & động vật hoang dã — giúp lập luận nguyên nhân chính xác và học thuật (Band 7.5+).",
+          "pitfall": "Không viết 'lose habitat' ở vị trí chủ ngữ — hãy dùng danh từ hóa 'Habitat loss is...' để đạt văn phong học thuật.",
+          "examples": [
+            {
+              "en": "Habitat loss is the main threat to tropical birds.",
+              "vi": "Mất môi trường sống là mối đe dọa chính đối với các loài chim nhiệt đới."
+            },
+            {
+              "en": "Rapid agricultural expansion and urban sprawl have accelerated habitat loss across Southeast Asia's lowland rainforests.",
+              "vi": "Sự mở rộng nông nghiệp nhanh chóng và đô thị hóa tràn lan đã đẩy nhanh tình trạng mất môi trường sống trên khắp các khu rừng mưa đất thấp Đông Nam Á."
+            }
+          ],
+          "synonyms": [
+            "habitat destruction",
+            "loss of natural environment"
+          ]
+        },
+        {
+          "phrase": "illegal wildlife trade",
+          "ipa": "/ɪˌliːɡl ˈwaɪldlaɪf treɪd/",
+          "meaning": "buôn bán động vật hoang dã trái phép",
+          "example": "Online platforms must do more to stop the illegal wildlife trade.",
+          "example_vi": "Các nền tảng trực tuyến phải hành động nhiều hơn để ngăn chặn nạn buôn bán động vật hoang dã trái phép.",
+          "img": "⚖️",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Thường đi kèm mạo từ 'the' ('the illegal wildlife trade') và các động từ mạnh: 'combat/disrupt/dismantle/curb the illegal wildlife trade'.",
+          "ieltsUse": "Writing Task 2 về tội phạm xuyên quốc gia và bảo vệ các loài động vật quý hiếm.",
+          "examples": [
+            {
+              "en": "Online platforms must do more to stop the illegal wildlife trade.",
+              "vi": "Các nền tảng trực tuyến phải hành động nhiều hơn để ngăn chặn nạn buôn bán động vật hoang dã trái phép."
+            },
+            {
+              "en": "Stronger border inspections and harsher prison sentences are vital to dismantle the multi-billion-dollar illegal wildlife trade.",
+              "vi": "Kiểm tra biên giới chặt chẽ hơn và án tù nghiêm khắc hơn là yếu tố then chốt để triệt phá đường dây buôn bán động vật hoang dã trái phép trị giá hàng tỷ đô la."
+            }
+          ],
+          "synonyms": [
+            "wildlife trafficking",
+            "illicit animal trade"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Animals & Wildlife · C1",
+      "topic": "animals",
+      "level": "C1",
+      "vocab": [
+        {
+          "word": "indigenous",
+          "ipa": "/ɪnˈdɪdʒənəs/",
+          "pos": "adj",
+          "meaning": "bản địa, có nguồn gốc tự nhiên tại địa phương",
+          "example": "Kangaroos are indigenous to Australia.",
+          "example_vi": "Chuột túi là loài động vật bản địa của Úc.",
+          "img": "🦘",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Đi với giới từ 'to' khi chỉ nguồn gốc địa lý ('be indigenous to + nơi chốn'); dùng được cho cả động thực vật ('indigenous fauna/flora') và cộng đồng người bản địa.",
+          "ieltsUse": "IELTS Reading học thuật & Writing Task 2 (Band 8.0+) khi bàn về bảo tồn loài bản địa trước loài ngoại lai.",
+          "pitfall": "Nhớ dùng giới từ 'TO' ('indigenous TO a region'), KHÔNG dùng 'indigenous in' hoặc 'indigenous of'.",
+          "examples": [
+            {
+              "en": "Kangaroos are indigenous to Australia.",
+              "vi": "Chuột túi là loài động vật bản địa của Úc."
+            },
+            {
+              "en": "Restoring indigenous plant species along riverbanks helps filter pollutants and provides familiar food for native birds.",
+              "vi": "Phục hồi các loài thực vật bản địa dọc bờ sông giúp lọc chất ô nhiễm và cung cấp nguồn thức ăn quen thuộc cho các loài chim địa phương."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "indigenous fauna",
+              "vi": "hệ động vật bản địa"
+            },
+            {
+              "phrase": "be indigenous to",
+              "vi": "có nguồn gốc bản địa tại"
+            }
+          ],
+          "synonyms": [
+            "native",
+            "endemic",
+            "original"
+          ],
+          "antonyms": [
+            "non-native",
+            "introduced",
+            "invasive"
+          ],
+          "family": [
+            "indigenously (adv)"
+          ]
+        },
+        {
+          "word": "invasive",
+          "ipa": "/ɪnˈveɪsɪv/",
+          "pos": "adj",
+          "meaning": "xâm lấn (loài ngoại lai gây hại hệ sinh thái)",
+          "example": "Invasive species can quickly crowd out native wildlife.",
+          "example_vi": "Các loài ngoại lai xâm lấn có thể nhanh chóng lấn át động vật bản địa.",
+          "img": "🐌",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Trong sinh thái học, ghép cực chuẩn với 'invasive species/plants/predators' để chỉ loài được du nhập từ nơi khác, sinh sôi mạnh và phá vỡ cân bằng tự nhiên.",
+          "ieltsUse": "IELTS Reading (chủ đề đảo sinh thái, kiểm soát dịch hại sinh học) & Writing Task 2 về tác động toàn cầu hóa lên hệ sinh thái.",
+          "examples": [
+            {
+              "en": "Invasive species can quickly crowd out native wildlife.",
+              "vi": "Các loài ngoại lai xâm lấn có thể nhanh chóng lấn át động vật bản địa."
+            },
+            {
+              "en": "Strict biosecurity checks at airports are essential to prevent invasive insects from devastating local orchards.",
+              "vi": "Kiểm tra an toàn sinh học nghiêm ngặt tại sân bay là thiết yếu để ngăn côn trùng xâm lấn tàn phá các vườn cây ăn quả địa phương."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "invasive species",
+              "vi": "loài ngoại lai xâm lấn"
+            },
+            {
+              "phrase": "curb invasive predators",
+              "vi": "kiểm soát loài săn mồi xâm lấn"
+            }
+          ],
+          "synonyms": [
+            "encroaching",
+            "aggressive non-native"
+          ],
+          "antonyms": [
+            "indigenous",
+            "native"
+          ],
+          "family": [
+            "invade (v)",
+            "invasion (n)"
+          ]
+        },
+        {
+          "word": "symbiosis",
+          "ipa": "/ˌsɪmbaɪˈəʊsɪs/",
+          "pos": "n",
+          "meaning": "mối quan hệ cộng sinh",
+          "example": "Clownfish and sea anemones live in close symbiosis.",
+          "example_vi": "Cá hề và hải quỳ sống trong mối quan hệ cộng sinh chặt chẽ.",
+          "img": "🐠",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ sinh học chỉ mối quan hệ gắn bó giữa hai loài cùng có lợi (hoặc phụ thuộc nhau); tính từ 'symbiotic' cũng hay dùng theo nghĩa bóng ('a symbiotic relationship between tourism and conservation').",
+          "ieltsUse": "IELTS Reading sinh học biển & Writing Task 2 Band 8.0+ (dùng nghĩa bóng mô tả mối quan hệ tương hỗ bền vững).",
+          "examples": [
+            {
+              "en": "Clownfish and sea anemones live in close symbiosis.",
+              "vi": "Cá hề và hải quỳ sống trong mối quan hệ cộng sinh chặt chẽ."
+            },
+            {
+              "en": "When managed responsibly, eco-tourism and wildlife conservation can develop a symbiotic relationship that benefits rural communities.",
+              "vi": "Khi được quản lý có trách nhiệm, du lịch sinh thái và bảo tồn động vật hoang dã có thể phát triển mối quan hệ cộng sinh mang lại lợi ích cho cộng đồng nông thôn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "live in symbiosis",
+              "vi": "sống cộng sinh"
+            },
+            {
+              "phrase": "symbiotic relationship",
+              "vi": "mối quan hệ cộng sinh / tương hỗ"
+            }
+          ],
+          "synonyms": [
+            "mutualism",
+            "interdependence"
+          ],
+          "family": [
+            "symbiotic (adj)",
+            "symbiotically (adv)"
+          ]
+        },
+        {
+          "word": "camouflage",
+          "ipa": "/ˈkæməflɑːʒ/",
+          "pos": "n, v",
+          "meaning": "sự ngụy trang; ngụy trang",
+          "example": "Arctic foxes use their white fur as camouflage in the snow.",
+          "example_vi": "Cáo Bắc Cực dùng bộ lông trắng để ngụy trang trên tuyết.",
+          "img": "🦎",
+          "posVi": "Danh từ không đếm được · Ngoại động từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Danh từ không đếm được ('natural camouflage', 'use sth as camouflage'); động từ thường ở dạng bị động hoặc phản thân ('be camouflaged against the bark', 'camouflage themselves').",
+          "ieltsUse": "IELTS Reading chủ đề tiến hóa và cơ chế thích nghi của động vật trong tự nhiên.",
+          "pitfall": "Chú ý chính tả có chữ 'u' sau 'o' ('camoUflage') và danh từ không đếm được (không dùng 'a camouflage').",
+          "examples": [
+            {
+              "en": "Arctic foxes use their white fur as camouflage in the snow.",
+              "vi": "Cáo Bắc Cực dùng bộ lông trắng để ngụy trang trên tuyết."
+            },
+            {
+              "en": "Octopuses can alter both the colour and texture of their skin within seconds to camouflage themselves against rocky reefs.",
+              "vi": "Bạch tuộc có thể thay đổi cả màu sắc lẫn kết cấu da chỉ trong vài giây để ngụy trang hòa vào các rạn đá."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "natural camouflage",
+              "vi": "khả năng ngụy trang tự nhiên"
+            },
+            {
+              "phrase": "camouflage themselves against",
+              "vi": "tự ngụy trang hòa vào"
+            }
+          ],
+          "synonyms": [
+            "disguise",
+            "protective colouring",
+            "concealment"
+          ],
+          "family": [
+            "camouflaged (adj)"
+          ]
+        },
+        {
+          "word": "reintroduce",
+          "ipa": "/ˌriːɪntrəˈdjuːs/",
+          "pos": "v",
+          "meaning": "tái thả, đưa loài trở lại môi trường tự nhiên",
+          "example": "Conservationists plan to reintroduce beavers to British rivers.",
+          "example_vi": "Các nhà bảo tồn dự định tái thả hải ly về các dòng sông ở Anh.",
+          "img": "🦫",
+          "posVi": "Ngoại động từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Cấu trúc chuẩn: 'reintroduce + loài vật + into/to + môi trường sống' (đưa một loài từng biến mất tại địa phương quay lại tự nhiên); danh từ là 'reintroduction'.",
+          "ieltsUse": "IELTS Reading (dự án tái hoang dã hóa — rewilding) & Writing Task 2 về phục hồi đa dạng sinh học.",
+          "examples": [
+            {
+              "en": "Conservationists plan to reintroduce beavers to British rivers.",
+              "vi": "Các nhà bảo tồn dự định tái thả hải ly về các dòng sông ở Anh."
+            },
+            {
+              "en": "Reintroducing grey wolves into Yellowstone Park triggered a remarkable recovery in riverbank vegetation and songbird numbers.",
+              "vi": "Việc tái thả sói xám vào Vườn quốc gia Yellowstone đã tạo ra sự phục hồi ngoạn mục của thảm thực vật ven sông và số lượng chim hót."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "reintroduce into the wild",
+              "vi": "tái thả về tự nhiên hoang dã"
+            },
+            {
+              "phrase": "reintroduction programme",
+              "vi": "chương trình tái thả loài"
+            }
+          ],
+          "synonyms": [
+            "restore to the wild",
+            "release back"
+          ],
+          "family": [
+            "reintroduction (n)"
+          ]
+        },
+        {
+          "word": "sentient",
+          "ipa": "/ˈsenʃnt/",
+          "pos": "adj",
+          "meaning": "có tri giác, có khả năng cảm nhận đau đớn và cảm xúc",
+          "example": "Many philosophers argue that animals are sentient beings deserving legal protection.",
+          "example_vi": "Nhiều triết gia lập luận rằng động vật là những sinh vật có tri giác xứng đáng được pháp luật bảo vệ.",
+          "img": "🧠",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Tính từ học thuật chuyên dùng trong tranh luận đạo đức sinh học và quyền động vật, kết hợp kinh điển nhất là 'sentient beings' hoặc 'sentient creatures'.",
+          "ieltsUse": "Writing Task 2 Band 8.0+ chủ đề quyền động vật, thử nghiệm y học và đạo đức tiêu dùng thịt.",
+          "pitfall": "Phân biệt 'sentient' (có cảm giác, cảm nhận vui buồn/đau đớn) với 'sapient' (có trí tuệ suy luận bậc cao như con người).",
+          "examples": [
+            {
+              "en": "Many philosophers argue that animals are sentient beings deserving legal protection.",
+              "vi": "Nhiều triết gia lập luận rằng động vật là những sinh vật có tri giác xứng đáng được pháp luật bảo vệ."
+            },
+            {
+              "en": "Recognising octopuses and lobsters as sentient creatures has prompted several governments to outlaw cruel cooking practices.",
+              "vi": "Việc công nhận bạch tuộc và tôm hùm là những sinh vật có tri giác đã thúc đẩy nhiều chính phủ cấm các phương pháp chế biến tàn nhẫn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "sentient beings",
+              "vi": "những sinh vật có tri giác"
+            },
+            {
+              "phrase": "animal sentience",
+              "vi": "tri giác của động vật"
+            }
+          ],
+          "synonyms": [
+            "conscious",
+            "perceptive",
+            "feeling"
+          ],
+          "antonyms": [
+            "insentient",
+            "inanimate"
+          ],
+          "family": [
+            "sentience (n)"
+          ]
+        },
+        {
+          "word": "biodiversity hotspot",
+          "ipa": "/ˌbaɪəʊdaɪˈvɜːsəti ˈhɒtspɒt/",
+          "pos": "n",
+          "meaning": "điểm nóng đa dạng sinh học",
+          "example": "Madagascar is recognised globally as a vital biodiversity hotspot.",
+          "example_vi": "Madagascar được công nhận toàn cầu là một điểm nóng đa dạng sinh học trọng yếu.",
+          "img": "🌴",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ sinh thái học chỉ khu vực chứa mật độ cực cao các loài đặc hữu nhưng đồng thời đang bị đe dọa nghiêm trọng bởi con người.",
+          "ieltsUse": "Writing Task 2 & IELTS Reading về ưu tiên phân bổ ngân sách bảo tồn toàn cầu.",
+          "examples": [
+            {
+              "en": "Madagascar is recognised globally as a vital biodiversity hotspot.",
+              "vi": "Madagascar được công nhận toàn cầu là một điểm nóng đa dạng sinh học trọng yếu."
+            },
+            {
+              "en": "Prioritising international funding for tropical biodiversity hotspots yields the greatest conservation return per dollar spent.",
+              "vi": "Ưu tiên nguồn vốn quốc tế cho các điểm nóng đa dạng sinh học nhiệt đới mang lại hiệu quả bảo tồn cao nhất trên mỗi đô la chi ra."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "global biodiversity hotspot",
+              "vi": "điểm nóng đa dạng sinh học toàn cầu"
+            },
+            {
+              "phrase": "safeguard a biodiversity hotspot",
+              "vi": "bảo vệ điểm nóng đa dạng sinh học"
+            }
+          ],
+          "synonyms": [
+            "ecological sanctuary",
+            "species-rich region"
+          ],
+          "family": [
+            "biodiversity (n)",
+            "biodiverse (adj)"
+          ]
+        },
+        {
+          "word": "keystone species",
+          "ipa": "/ˈkiːstəʊn ˈspiːʃiːz/",
+          "pos": "n",
+          "meaning": "loài chủ chốt (quyết định sự cân bằng hệ sinh thái)",
+          "example": "Sea otters are a keystone species that keep kelp forests healthy.",
+          "example_vi": "Rái cá biển là một loài chủ chốt giúp duy trì sự khỏe mạnh của các khu rừng tảo bẹ.",
+          "img": "🦦",
+          "posVi": "Cụm danh từ đếm được (số ít = số nhiều)",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ sinh thái học chỉ loài tuy số lượng không quá lớn nhưng nếu biến mất sẽ khiến toàn bộ hệ sinh thái sụp đổ dây chuyền (như ong, sói, rái cá, hải ly).",
+          "ieltsUse": "Từ vựng cực ấn tượng (Band 8.0+) trong Writing Task 2 để phản biện quan điểm 'một loài biến mất không ảnh hưởng tới con người'.",
+          "examples": [
+            {
+              "en": "Sea otters are a keystone species that keep kelp forests healthy.",
+              "vi": "Rái cá biển là một loài chủ chốt giúp duy trì sự khỏe mạnh của các khu rừng tảo bẹ."
+            },
+            {
+              "en": "Losing even a single keystone species can trigger an ecological collapse that ultimately harms human agriculture and fisheries.",
+              "vi": "Mất đi dù chỉ một loài chủ chốt có thể kích hoạt sự sụp đổ sinh thái và cuối cùng gây hại cho nông nghiệp cùng ngư nghiệp của con người."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "protect a keystone species",
+              "vi": "bảo vệ loài chủ chốt"
+            },
+            {
+              "phrase": "act as a keystone species",
+              "vi": "đóng vai trò là loài chủ chốt"
+            }
+          ],
+          "synonyms": [
+            "ecological linchpin",
+            "foundational species"
+          ],
+          "family": [
+            "keystone (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "disrupt the food chain",
+          "ipa": "/dɪsˈrʌpt ðə fuːd tʃeɪn/",
+          "meaning": "phá vỡ chuỗi thức ăn",
+          "example": "Overfishing can severely disrupt the marine food chain.",
+          "example_vi": "Đánh bắt quá mức có thể phá vỡ nghiêm trọng chuỗi thức ăn biển.",
+          "img": "⛓️‍💥",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Động từ 'disrupt' học thuật và chính xác hơn 'break' khi nói về sự xáo trộn hệ thống sinh thái; hay dùng kèm trạng từ 'severely/irreversibly disrupt'.",
+          "ieltsUse": "Writing Task 2 về hậu quả lâu dài của việc tuyệt chủng hàng loạt và ô nhiễm đại dương.",
+          "pitfall": "Tránh viết 'break the food chain' trong bài luận học thuật — dùng 'disrupt the food chain' hoặc 'upset the ecological balance'.",
+          "examples": [
+            {
+              "en": "Overfishing can severely disrupt the marine food chain.",
+              "vi": "Đánh bắt quá mức có thể phá vỡ nghiêm trọng chuỗi thức ăn biển."
+            },
+            {
+              "en": "Widespread pesticide use not only wipes out agricultural pests but also disrupts the food chain for insect-eating birds.",
+              "vi": "Việc sử dụng thuốc trừ sâu tràn lan không chỉ tiêu diệt sâu bệnh nông nghiệp mà còn phá vỡ chuỗi thức ăn của các loài chim ăn côn trùng."
+            }
+          ],
+          "synonyms": [
+            "upset the ecological balance",
+            "destabilise the food web"
+          ]
+        },
+        {
+          "phrase": "drive a species to extinction",
+          "ipa": "/draɪv ə ˈspiːʃiːz tuː ɪkˈstɪŋkʃn/",
+          "meaning": "đẩy một loài đến bờ vực tuyệt chủng",
+          "example": "Unchecked deforestation could drive several primate species to extinction.",
+          "example_vi": "Nạn phá rừng không được kiểm soát có thể đẩy nhiều loài linh trưởng đến tuyệt chủng.",
+          "img": "⚠️",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Cấu trúc nhấn mạnh nguyên nhân trực tiếp: 'drive/push a species to (the brink of) extinction'; thường dùng dạng bị động ('be driven to extinction by...').",
+          "ieltsUse": "Collocation Band 8.0+ cực mạnh cho Writing Task 2 chủ đề động vật hoang dã và môi trường.",
+          "examples": [
+            {
+              "en": "Unchecked deforestation could drive several primate species to extinction.",
+              "vi": "Nạn phá rừng không được kiểm soát có thể đẩy nhiều loài linh trưởng đến tuyệt chủng."
+            },
+            {
+              "en": "Centuries of commercial whaling nearly drove the blue whale to extinction before an international moratorium was enacted.",
+              "vi": "Hàng thế kỷ săn bắt cá voi thương mại suýt đẩy cá voi xanh đến tuyệt chủng trước khi lệnh tạm ngừng quốc tế được ban hành."
+            }
+          ],
+          "synonyms": [
+            "push a species to the brink of extinction",
+            "eradicate a species"
+          ]
+        },
+        {
+          "phrase": "curb illegal poaching",
+          "ipa": "/kɜːb ɪˈliːɡl ˈpəʊtʃɪŋ/",
+          "meaning": "kiềm chế, ngăn chặn nạn săn trộm trái phép",
+          "example": "Drone surveillance has helped rangers curb illegal poaching at night.",
+          "example_vi": "Giám sát bằng máy bay không người lái đã giúp kiểm lâm ngăn chặn nạn săn trộm vào ban đêm.",
+          "img": "🛡️",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Động từ 'curb' mang nghĩa kiềm chế, ngăn chặn một hiện tượng tiêu cực (sắc thái học thuật, súc tích hơn 'stop' hay 'control').",
+          "ieltsUse": "Writing Task 2 khi đề xuất giải pháp công nghệ và pháp lý bảo vệ động vật quý hiếm.",
+          "examples": [
+            {
+              "en": "Drone surveillance has helped rangers curb illegal poaching at night.",
+              "vi": "Giám sát bằng máy bay không người lái đã giúp kiểm lâm ngăn chặn nạn săn trộm vào ban đêm."
+            },
+            {
+              "en": "Offering alternative livelihoods to impoverished villagers living near parks is often the most sustainable way to curb illegal poaching.",
+              "vi": "Cung cấp sinh kế thay thế cho người dân nghèo sống gần vườn quốc gia thường là cách bền vững nhất để ngăn chặn nạn săn trộm trái phép."
+            }
+          ],
+          "synonyms": [
+            "clamp down on poaching",
+            "stem wildlife crime"
+          ]
+        },
+        {
+          "phrase": "rehabilitate injured wildlife",
+          "ipa": "/ˌriːəˈbɪlɪteɪt ˈɪndʒəd ˈwaɪldlaɪf/",
+          "meaning": "cứu chữa và phục hồi động vật hoang dã bị thương",
+          "example": "Specialist vets work tirelessly to rehabilitate injured wildlife after bushfires.",
+          "example_vi": "Các bác sĩ thú y chuyên khoa làm việc không mệt mỏi để cứu chữa và phục hồi động vật hoang dã bị thương sau cháy rừng.",
+          "img": "🩺",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "formal",
+          "usage": "'Rehabilitate' không chỉ là chữa vết thương mà còn bao gồm quá trình giúp con vật lấy lại sức khỏe và bản năng để trở về tự nhiên.",
+          "ieltsUse": "Speaking Part 2/3 & Writing Task 2 về vai trò tích cực của trung tâm cứu hộ và vườn thú hiện đại.",
+          "pitfall": "Lưu ý chính tả 'rehabilitate' (có chữ 'h' câm nhẹ giữa 're-' và '-abilitate') và kết hợp trực tiếp không giới từ với tân ngữ.",
+          "examples": [
+            {
+              "en": "Specialist vets work tirelessly to rehabilitate injured wildlife after bushfires.",
+              "vi": "Các bác sĩ thú y chuyên khoa làm việc không mệt mỏi để cứu chữa và phục hồi động vật hoang dã bị thương sau cháy rừng."
+            },
+            {
+              "en": "Dedicated rescue centres that rehabilitate injured wildlife play a crucial role when extreme weather devastates local habitats.",
+              "vi": "Các trung tâm cứu hộ chuyên biệt phục hồi động vật hoang dã bị thương đóng vai trò thiết yếu khi thời tiết cực đoan tàn phá môi trường sống địa phương."
+            }
+          ],
+          "synonyms": [
+            "nurse wild animals back to health",
+            "restore rescued wildlife"
+          ]
+        },
+        {
+          "phrase": "coexist with wildlife",
+          "ipa": "/ˌkəʊɪɡˈzɪst wɪð ˈwaɪldlaɪf/",
+          "meaning": "chung sống hòa bình với thiên nhiên hoang dã",
+          "example": "Urban planners must design greener cities that can coexist with wildlife.",
+          "example_vi": "Các nhà quy hoạch đô thị phải thiết kế những thành phố xanh hơn có thể chung sống hài hòa với động vật hoang dã.",
+          "img": "🤝",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Cấu trúc 'coexist (peacefully/harmoniously) with + đối tượng'; thể hiện quan điểm cân bằng giữa phát triển con người và bảo tồn tự nhiên.",
+          "ieltsUse": "Writing Task 2 Band 8.0+ (câu kết luận hoặc lập luận trung dung về xung đột giữa mở rộng đô thị và bảo tồn sinh cảnh).",
+          "examples": [
+            {
+              "en": "Urban planners must design greener cities that can coexist with wildlife.",
+              "vi": "Các nhà quy hoạch đô thị phải thiết kế những thành phố xanh hơn có thể chung sống hài hòa với động vật hoang dã."
+            },
+            {
+              "en": "Building wildlife bridges over busy motorways demonstrates how modern infrastructure can coexist peacefully with native wildlife.",
+              "vi": "Xây dựng cầu vượt cho động vật băng qua các tuyến cao tốc đông đúc minh họa cách hạ tầng hiện đại có thể chung sống hòa bình với thiên nhiên bản địa."
+            }
+          ],
+          "synonyms": [
+            "live in harmony with nature",
+            "share space with wild animals"
+          ]
+        }
+      ]
+    }
+  ]
+}

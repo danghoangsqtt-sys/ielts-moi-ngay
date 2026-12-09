@@ -1,0 +1,2074 @@
+{
+  "topic": "language",
+  "vi": "Ngôn ngữ và giao tiếp",
+  "en": "Language & Communication",
+  "emoji": "🗣️",
+  "lessons": [
+    {
+      "lesson": "Language & Communication · A2",
+      "topic": "language",
+      "level": "A2",
+      "vocab": [
+        {
+          "word": "conversation",
+          "ipa": "/ˌkɒnvəˈseɪʃn/",
+          "pos": "n",
+          "meaning": "cuộc trò chuyện",
+          "example": "We had a long conversation over coffee.",
+          "example_vi": "Chúng tôi đã có một cuộc trò chuyện dài bên tách cà phê.",
+          "img": "💬",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ cuộc trò chuyện trực tiếp hoặc qua điện thoại giữa hai hay nhiều người; đi với động từ chuẩn 'have/hold/start a conversation with someone'.",
+          "ieltsUse": "Speaking Part 1/2 (Communication, Friends) & Writing Task 2 về ảnh hưởng của điện thoại thông minh tới giao tiếp trực tiếp.",
+          "pitfall": "Không dùng 'make a conversation' khi ý là trò chuyện bình thường — chuẩn tự nhiên là 'have a conversation' (còn 'make conversation' nghĩa là bắt chuyện xã giao cho đỡ ngại).",
+          "examples": [
+            {
+              "en": "We had a long conversation over coffee.",
+              "vi": "Chúng tôi đã có một cuộc trò chuyện dài bên tách cà phê."
+            },
+            {
+              "en": "Many sociologists worry that constant smartphone use is replacing meaningful face-to-face conversations within families.",
+              "vi": "Nhiều nhà xã hội học lo ngại rằng việc dùng điện thoại liên tục đang thay thế những cuộc trò chuyện trực tiếp ý nghĩa trong gia đình."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "have a conversation",
+              "vi": "có một cuộc trò chuyện"
+            },
+            {
+              "phrase": "face-to-face conversation",
+              "vi": "cuộc trò chuyện trực tiếp"
+            }
+          ],
+          "synonyms": [
+            "chat",
+            "discussion",
+            "dialogue"
+          ],
+          "family": [
+            "converse (v)",
+            "conversational (adj)"
+          ]
+        },
+        {
+          "word": "accent",
+          "ipa": "/ˈæksent/",
+          "pos": "n",
+          "meaning": "giọng điệu (vùng miền, quốc gia)",
+          "example": "She speaks English with a clear British accent.",
+          "example_vi": "Cô ấy nói tiếng Anh với giọng Anh rất rõ ràng.",
+          "img": "🎙️",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ cách phát âm đặc trưng theo vùng miền hoặc tiếng mẹ đẻ; đi với tính từ 'strong/thick/slight/regional/foreign accent' và giới từ 'with an accent'.",
+          "ieltsUse": "Speaking Part 1/3 về việc học tiếng Anh và tiêu chí chấm điểm phát âm trong IELTS (giám khảo không trừ điểm accent nếu phát âm rõ ràng).",
+          "pitfall": "Đừng nhầm 'accent' (chất giọng vùng miền) với 'pronunciation' (độ chính xác khi phát âm âm vị và trọng âm) — người có accent vẫn có thể phát âm cực kỳ chuẩn xác.",
+          "examples": [
+            {
+              "en": "She speaks English with a clear British accent.",
+              "vi": "Cô ấy nói tiếng Anh với giọng Anh rất rõ ràng."
+            },
+            {
+              "en": "Listening to podcasts from diverse countries trains learners to understand regional accents without difficulty.",
+              "vi": "Nghe podcast từ nhiều quốc gia khác nhau giúp người học rèn khả năng hiểu các chất giọng vùng miền mà không gặp khó khăn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a strong accent",
+              "vi": "giọng địa phương/nước ngoài nặng"
+            },
+            {
+              "phrase": "regional accent",
+              "vi": "giọng vùng miền"
+            }
+          ],
+          "synonyms": [
+            "intonation",
+            "brogue"
+          ],
+          "family": [
+            "accented (adj)",
+            "accentuate (v)"
+          ]
+        },
+        {
+          "word": "message",
+          "ipa": "/ˈmesɪdʒ/",
+          "pos": "n",
+          "meaning": "tin nhắn, thông điệp",
+          "example": "I left a message on his phone.",
+          "example_vi": "Tôi đã để lại một tin nhắn trên điện thoại anh ấy.",
+          "img": "✉️",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Vừa chỉ tin nhắn gửi qua điện thoại/giấy ('send/leave/receive a message'), vừa chỉ thông điệp cốt lõi của bài nói hay tác phẩm ('convey a clear message').",
+          "ieltsUse": "Speaking Part 1 (Texting, Social media) & Listening Part 1 khi nhân viên tiếp tân ghi lại lời nhắn điện thoại.",
+          "examples": [
+            {
+              "en": "I left a message on his phone.",
+              "vi": "Tôi đã để lại một tin nhắn trên điện thoại anh ấy."
+            },
+            {
+              "en": "Public health campaigns must deliver a simple, memorable message to encourage citizens to change their habits.",
+              "vi": "Các chiến dịch y tế công cộng phải truyền tải một thông điệp đơn giản, dễ nhớ để khuyến khích người dân thay đổi thói quen."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "leave a message",
+              "vi": "để lại lời nhắn"
+            },
+            {
+              "phrase": "convey a message",
+              "vi": "truyền tải một thông điệp"
+            }
+          ],
+          "synonyms": [
+            "note",
+            "text",
+            "statement"
+          ],
+          "family": [
+            "messaging (n)",
+            "messenger (n)"
+          ]
+        },
+        {
+          "word": "translate",
+          "ipa": "/trænsˈleɪt/",
+          "pos": "v",
+          "meaning": "dịch thuật, biên dịch",
+          "example": "Can you translate this letter into English?",
+          "example_vi": "Bạn có thể dịch bức thư này sang tiếng Anh không?",
+          "img": "🔄",
+          "posVi": "Ngoại động từ / Nội động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Cấu trúc chuẩn: 'translate + văn bản + from [ngôn ngữ A] into [ngôn ngữ B]'. Nghĩa bóng: 'translate into + kết quả' (chuyển hóa thành kết quả cụ thể).",
+          "ieltsUse": "Speaking Part 3 & Writing Task 2 về ứng dụng dịch tự động bằng AI so với việc học ngoại ngữ truyền thống.",
+          "pitfall": "Giới từ chuẩn là 'translate INTO a language' (dịch sang ngôn ngữ nào), tránh viết 'translate to' trong văn viết học thuật; đồng thời phân biệt với 'interpret' (phiên dịch nói).",
+          "examples": [
+            {
+              "en": "Can you translate this letter into English?",
+              "vi": "Bạn có thể dịch bức thư này sang tiếng Anh không?"
+            },
+            {
+              "en": "Although automatic software can translate basic sentences instantly, it still struggles with poetry and humour.",
+              "vi": "Dù phần mềm tự động có thể dịch ngay lập tức các câu cơ bản, nó vẫn gặp khó khăn với thơ ca và sự hài hước."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "translate into English",
+              "vi": "dịch sang tiếng Anh"
+            },
+            {
+              "phrase": "translate literally",
+              "vi": "dịch sát từng chữ"
+            }
+          ],
+          "synonyms": [
+            "render",
+            "interpret"
+          ],
+          "family": [
+            "translation (n)",
+            "translator (n)"
+          ]
+        },
+        {
+          "word": "explain",
+          "ipa": "/ɪkˈspleɪn/",
+          "pos": "v",
+          "meaning": "giải thích",
+          "example": "The teacher explained the grammar rule clearly.",
+          "example_vi": "Giáo viên đã giải thích quy tắc ngữ pháp một cách rõ ràng.",
+          "img": "💡",
+          "posVi": "Ngoại động từ / Nội động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Cấu trúc chuẩn: 'explain something TO someone' hoặc 'explain to someone that/why/how...'. Có thể đi với trạng từ 'clearly/briefly/in detail'.",
+          "ieltsUse": "Speaking Part 1–3 & Writing Task 1/2 khi trình bày nguyên nhân hoặc mô tả cách một quy trình vận hành.",
+          "pitfall": "Lỗi ngữ pháp kinh điển: KHÔNG BAO GIỜ viết 'explain me this rule' — bắt buộc phải có giới từ 'to': 'explain this rule TO me'.",
+          "examples": [
+            {
+              "en": "The teacher explained the grammar rule clearly.",
+              "vi": "Giáo viên đã giải thích quy tắc ngữ pháp một cách rõ ràng."
+            },
+            {
+              "en": "Scientists need the ability to explain complex research findings to the general public in plain language.",
+              "vi": "Các nhà khoa học cần có khả năng giải thích những phát hiện nghiên cứu phức tạp cho công chúng bằng ngôn ngữ dễ hiểu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "explain in detail",
+              "vi": "giải thích chi tiết"
+            },
+            {
+              "phrase": "explain something to someone",
+              "vi": "giải thích điều gì cho ai"
+            }
+          ],
+          "synonyms": [
+            "clarify",
+            "illustrate",
+            "elaborate"
+          ],
+          "antonyms": [
+            "confuse",
+            "obscure"
+          ],
+          "family": [
+            "explanation (n)",
+            "explanatory (adj)"
+          ]
+        },
+        {
+          "word": "pronounce",
+          "ipa": "/prəˈnaʊns/",
+          "pos": "v",
+          "meaning": "phát âm",
+          "example": "How do you pronounce this street name?",
+          "example_vi": "Bạn phát âm tên con phố này như thế nào?",
+          "img": "👄",
+          "posVi": "Ngoại động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ việc tạo ra âm thanh của một từ hoặc chữ cái; hay đi với trạng từ 'correctly/properly/clearly/differently' và tính từ 'hard/easy to pronounce'.",
+          "ieltsUse": "Speaking Part 1/2 (Learning languages, Names) & Listening Part 1 khi đánh vần tên riêng khó đọc.",
+          "pitfall": "Danh từ của 'pronounce' là 'pronunciation' (/prəˌnʌnsiˈeɪʃn/, KHÔNG có chữ 'o' thứ hai — rất nhiều thí sinh viết sai thành 'pronounciation').",
+          "examples": [
+            {
+              "en": "How do you pronounce this street name?",
+              "vi": "Bạn phát âm tên con phố này như thế nào?"
+            },
+            {
+              "en": "English spelling often confuses learners because two words with similar letters may be pronounced completely differently.",
+              "vi": "Chính tả tiếng Anh thường khiến người học bối rối vì hai từ có chữ cái tương tự nhau có thể được phát âm hoàn toàn khác nhau."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "pronounce a word correctly",
+              "vi": "phát âm đúng một từ"
+            },
+            {
+              "phrase": "hard to pronounce",
+              "vi": "khó phát âm"
+            }
+          ],
+          "synonyms": [
+            "enunciate",
+            "articulate",
+            "say"
+          ],
+          "family": [
+            "pronunciation (n)",
+            "mispronounce (v)"
+          ]
+        },
+        {
+          "word": "foreign",
+          "ipa": "/ˈfɒrən/",
+          "pos": "adj",
+          "meaning": "nước ngoài, ngoại quốc",
+          "example": "Learning a foreign language takes patience.",
+          "example_vi": "Học một ngoại ngữ đòi hỏi sự kiên nhẫn.",
+          "img": "🌍",
+          "posVi": "Tính từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Đứng trước danh từ để chỉ ngôn ngữ, quốc gia, văn hóa hoặc du khách ngoài nước mình ('foreign language/country/visitors/policy').",
+          "ieltsUse": "Writing Task 2 kinh điển về việc có nên dạy ngoại ngữ cho trẻ ngay từ bậc tiểu học hay không.",
+          "pitfall": "Chú ý chữ 'g' là âm câm (/ˈfɒrən/) và tránh viết sai chính tả thành 'foriegn' (quy tắc e trước i: f-o-r-e-i-g-n).",
+          "examples": [
+            {
+              "en": "Learning a foreign language takes patience.",
+              "vi": "Học một ngoại ngữ đòi hỏi sự kiên nhẫn."
+            },
+            {
+              "en": "Introducing a foreign language in primary school helps children develop better listening skills and cultural awareness.",
+              "vi": "Đưa ngoại ngữ vào bậc tiểu học giúp trẻ phát triển kỹ năng nghe và nhận thức văn hóa tốt hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a foreign language",
+              "vi": "một ngoại ngữ"
+            },
+            {
+              "phrase": "foreign visitors",
+              "vi": "du khách nước ngoài"
+            }
+          ],
+          "synonyms": [
+            "overseas",
+            "international"
+          ],
+          "antonyms": [
+            "native",
+            "domestic"
+          ],
+          "family": [
+            "foreigner (n)"
+          ]
+        },
+        {
+          "word": "dictionary",
+          "ipa": "/ˈdɪkʃənri/",
+          "pos": "n",
+          "meaning": "từ điển",
+          "example": "I always check new words in an online dictionary.",
+          "example_vi": "Tôi luôn tra các từ mới trong từ điển trực tuyến.",
+          "img": "📖",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Đi với động từ 'use/consult a dictionary' hoặc 'look a word up in a dictionary'. Phổ biến với 'bilingual/monolingual/online dictionary'.",
+          "ieltsUse": "Speaking Part 1/2 (Study habits, Apps) — tự nhiên khi chia sẻ phương pháp tự học từ vựng hiệu quả.",
+          "examples": [
+            {
+              "en": "I always check new words in an online dictionary.",
+              "vi": "Tôi luôn tra các từ mới trong từ điển trực tuyến."
+            },
+            {
+              "en": "Switching from a bilingual to a monolingual dictionary encourages intermediate learners to think directly in English.",
+              "vi": "Chuyển từ từ điển song ngữ sang từ điển đơn ngữ khuyến khích người học trung cấp tư duy trực tiếp bằng tiếng Anh."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "online dictionary",
+              "vi": "từ điển trực tuyến"
+            },
+            {
+              "phrase": "bilingual dictionary",
+              "vi": "từ điển song ngữ"
+            }
+          ],
+          "synonyms": [
+            "lexicon",
+            "glossary"
+          ],
+          "family": [
+            "diction (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "speak fluently",
+          "ipa": "/spiːk ˈfluːəntli/",
+          "meaning": "nói trôi chảy",
+          "example": "My sister can speak French fluently.",
+          "example_vi": "Chị gái tôi có thể nói tiếng Pháp trôi chảy.",
+          "img": "🗣️",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Động từ 'speak' đi với trạng từ 'fluently' (thường đứng sau tên ngôn ngữ: speak English fluently) để mô tả khả năng nói mạch lạc, không ngập ngừng.",
+          "ieltsUse": "Speaking Part 1/2 khi nói về mục tiêu học ngoại ngữ hoặc mô tả một người giỏi giao tiếp.",
+          "pitfall": "Không viết 'speak English fluent' — phải dùng trạng từ 'fluently' để bổ nghĩa cho động từ 'speak' (hoặc dùng tính từ trước danh từ: 'speak fluent English').",
+          "examples": [
+            {
+              "en": "My sister can speak French fluently.",
+              "vi": "Chị gái tôi có thể nói tiếng Pháp trôi chảy."
+            },
+            {
+              "en": "Practising speaking for twenty minutes every day is one of the fastest ways to speak a new language fluently.",
+              "vi": "Luyện nói hai mươi phút mỗi ngày là một trong những cách nhanh nhất để nói trôi chảy một ngôn ngữ mới."
+            }
+          ],
+          "synonyms": [
+            "speak effortlessly",
+            "speak with ease"
+          ]
+        },
+        {
+          "phrase": "make a phone call",
+          "ipa": "/meɪk ə ˈfəʊn kɔːl/",
+          "meaning": "gọi điện thoại",
+          "example": "Please wait while I make a quick phone call.",
+          "example_vi": "Vui lòng đợi một lát trong khi tôi gọi nhanh một cuộc điện thoại.",
+          "img": "📞",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Động từ chuẩn đi với 'phone call' là 'make' (gọi đi) và 'receive/take/answer' (nhận cuộc gọi), KHÔNG dùng 'do a phone call'.",
+          "ieltsUse": "Speaking Part 1 (Communication preferences) & Listening Part 1/2 về liên hệ đặt lịch hoặc trao đổi công việc.",
+          "pitfall": "Lỗi dịch sát từ tiếng Việt: dùng 'do a phone call' hoặc 'call a phone call' — chuẩn tiếng Anh là 'make a phone call' hoặc dùng động từ 'call/ring someone'.",
+          "examples": [
+            {
+              "en": "Please wait while I make a quick phone call.",
+              "vi": "Vui lòng đợi một lát trong khi tôi gọi nhanh một cuộc điện thoại."
+            },
+            {
+              "en": "Many young adults prefer sending instant messages rather than making a phone call when arranging social plans.",
+              "vi": "Nhiều người trẻ thích gửi tin nhắn tức thời hơn là gọi điện thoại khi sắp xếp các buổi gặp gỡ xã hội."
+            }
+          ],
+          "synonyms": [
+            "place a call",
+            "ring someone up"
+          ]
+        },
+        {
+          "phrase": "send a text message",
+          "ipa": "/send ə ˈtekst mesɪdʒ/",
+          "meaning": "gửi tin nhắn văn bản",
+          "example": "I will send a text message when the train arrives.",
+          "example_vi": "Tôi sẽ gửi tin nhắn khi tàu đến nơi.",
+          "img": "📱",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Cụm động từ đầy đủ và rõ nghĩa dùng cho cả nói và viết ('send a text message to someone'); trong giao tiếp thân mật có thể rút gọn thành 'text someone'.",
+          "ieltsUse": "Speaking Part 1 (Mobile phones, Keeping in touch) & Writing Task 2 về sự thay đổi của thói quen giao tiếp hiện đại.",
+          "examples": [
+            {
+              "en": "I will send a text message when the train arrives.",
+              "vi": "Tôi sẽ gửi tin nhắn khi tàu đến nơi."
+            },
+            {
+              "en": "Sending a brief text message is often more polite than calling unexpectedly during working hours.",
+              "vi": "Gửi một tin nhắn ngắn gọn thường lịch sự hơn là gọi điện bất ngờ trong giờ làm việc."
+            }
+          ],
+          "synonyms": [
+            "text someone",
+            "message someone"
+          ]
+        },
+        {
+          "phrase": "look up a word",
+          "ipa": "/lʊk ʌp ə wɜːd/",
+          "meaning": "tra từ (trong từ điển)",
+          "example": "You can look up an unfamiliar word on your phone.",
+          "example_vi": "Bạn có thể tra một từ lạ trên điện thoại.",
+          "img": "🔍",
+          "posVi": "Cụm động từ tách được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Phrasal verb tách được: có thể viết 'look up a word' hoặc 'look a word up'; nếu tân ngữ là đại từ thì bắt buộc đặt ở giữa ('look it up').",
+          "ieltsUse": "Speaking Part 1/2 (Reading habits, Learning English) — cụm động từ cực tự nhiên thay vì lặp lại động từ 'find'.",
+          "pitfall": "Đừng nói 'find a word in the dictionary' khi ý là tra nghĩa — hãy dùng 'look up a word in the dictionary', và nhớ nói 'look it up' (KHÔNG nói 'look up it').",
+          "examples": [
+            {
+              "en": "You can look up an unfamiliar word on your phone.",
+              "vi": "Bạn có thể tra một từ lạ trên điện thoại."
+            },
+            {
+              "en": "Good readers try to guess meaning from context before stopping to look up every unfamiliar word.",
+              "vi": "Người đọc giỏi cố gắng đoán nghĩa từ ngữ cảnh trước khi dừng lại để tra từng từ chưa quen."
+            }
+          ],
+          "synonyms": [
+            "check a word",
+            "search for a definition"
+          ]
+        },
+        {
+          "phrase": "ask a question",
+          "ipa": "/ɑːsk ə ˈkwestʃən/",
+          "meaning": "đặt câu hỏi",
+          "example": "Students should not be afraid to ask a question.",
+          "example_vi": "Học sinh không nên ngại đặt câu hỏi.",
+          "img": "❓",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Động từ thông dụng nhất với 'question' là 'ask' ('ask someone a question', 'ask a question about sth'); trang trọng hơn trong văn viết có thể dùng 'raise/pose a question'.",
+          "ieltsUse": "Speaking Part 1–3 về văn hóa lớp học, phỏng vấn việc làm và cách giao tiếp chủ động.",
+          "examples": [
+            {
+              "en": "Students should not be afraid to ask a question.",
+              "vi": "Học sinh không nên ngại đặt câu hỏi."
+            },
+            {
+              "en": "Encouraging employees to ask open questions during meetings creates a transparent and collaborative workplace.",
+              "vi": "Khuyến khích nhân viên đặt câu hỏi mở trong các cuộc họp tạo nên một môi trường làm việc minh bạch và hợp tác."
+            }
+          ],
+          "synonyms": [
+            "pose a question",
+            "make an enquiry"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Language & Communication · B1",
+      "topic": "language",
+      "level": "B1",
+      "vocab": [
+        {
+          "word": "fluent",
+          "ipa": "/ˈfluːənt/",
+          "pos": "adj",
+          "meaning": "lưu loát, thành thạo",
+          "example": "After two years in Madrid, he became fluent in Spanish.",
+          "example_vi": "Sau hai năm ở Madrid, anh ấy đã nói tiếng Tây Ban Nha lưu loát.",
+          "img": "🌊",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Cấu trúc chuẩn: 'be fluent IN + ngôn ngữ' hoặc 'speak fluent + ngôn ngữ'. Mô tả khả năng giao tiếp tự nhiên, ít vấp váp và truyền đạt ý tưởng trơn tru.",
+          "ieltsUse": "Speaking Part 1/2 (Languages, Career goals) & Writing Task 2 về lợi thế cạnh tranh của người thông thạo nhiều thứ tiếng.",
+          "pitfall": "Giới từ chuẩn đi sau 'fluent' là 'IN' ('fluent in English'), KHÔNG dùng 'fluent at' hay 'fluent of'.",
+          "examples": [
+            {
+              "en": "After two years in Madrid, he became fluent in Spanish.",
+              "vi": "Sau hai năm ở Madrid, anh ấy đã nói tiếng Tây Ban Nha lưu loát."
+            },
+            {
+              "en": "Graduates who are fluent in at least two international languages enjoy broader career mobility in global corporations.",
+              "vi": "Sinh viên tốt nghiệp thông thạo ít nhất hai ngôn ngữ quốc tế có cơ hội luân chuyển nghề nghiệp rộng mở hơn tại các tập đoàn toàn cầu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "fluent in English",
+              "vi": "thông thạo tiếng Anh"
+            },
+            {
+              "phrase": "fluent speaker",
+              "vi": "người nói lưu loát"
+            }
+          ],
+          "synonyms": [
+            "proficient",
+            "smooth",
+            "commanding"
+          ],
+          "antonyms": [
+            "hesitant",
+            "halting"
+          ],
+          "family": [
+            "fluency (n)",
+            "fluently (adv)"
+          ]
+        },
+        {
+          "word": "dialect",
+          "ipa": "/ˈdaɪəlekt/",
+          "pos": "n",
+          "meaning": "phương ngữ, tiếng địa phương",
+          "example": "Each region of the country has its own local dialect.",
+          "example_vi": "Mỗi vùng của đất nước đều có phương ngữ riêng.",
+          "img": "🗺️",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Chỉ biến thể của một ngôn ngữ gắn với vùng địa lý hoặc nhóm xã hội, khác biệt không chỉ ở phát âm mà cả ở từ vựng và ngữ pháp ('local/regional dialect').",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về bảo tồn bản sắc văn hóa địa phương trước xu hướng chuẩn hóa ngôn ngữ trên truyền thông.",
+          "pitfall": "Phân biệt 'dialect' (khác cả từ vựng, ngữ pháp lẫn phát âm) với 'accent' (chỉ khác cách phát âm, dùng chung từ vựng và ngữ pháp).",
+          "examples": [
+            {
+              "en": "Each region of the country has its own local dialect.",
+              "vi": "Mỗi vùng của đất nước đều có phương ngữ riêng."
+            },
+            {
+              "en": "National television broadcasts have gradually reduced the everyday use of traditional regional dialects among younger generations.",
+              "vi": "Các chương trình truyền hình quốc gia đã dần làm giảm việc sử dụng hàng ngày các phương ngữ truyền thống ở thế hệ trẻ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "local dialect",
+              "vi": "phương ngữ địa phương"
+            },
+            {
+              "phrase": "regional dialect",
+              "vi": "tiếng vùng miền"
+            }
+          ],
+          "synonyms": [
+            "regional variety",
+            "vernacular"
+          ],
+          "family": [
+            "dialectal (adj)"
+          ]
+        },
+        {
+          "word": "gesture",
+          "ipa": "/ˈdʒestʃə/",
+          "pos": "n, v",
+          "meaning": "cử chỉ, điệu bộ; ra hiệu",
+          "example": "A simple hand gesture can mean different things across cultures.",
+          "example_vi": "Một cử chỉ tay đơn giản có thể mang ý nghĩa khác nhau giữa các nền văn hóa.",
+          "img": "👋",
+          "posVi": "Danh từ đếm được · Nội động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Danh từ chỉ chuyển động của tay, đầu hoặc cơ thể để biểu đạt ý ('make a gesture', 'hand/facial gesture'); nghĩa bóng chỉ hành động thiện chí ('a gesture of goodwill').",
+          "ieltsUse": "Speaking Part 2/3 & Writing Task 2 về giao tiếp liên văn hóa và vai trò của tín hiệu phi ngôn từ trong thuyết trình.",
+          "examples": [
+            {
+              "en": "A simple hand gesture can mean different things across cultures.",
+              "vi": "Một cử chỉ tay đơn giản có thể mang ý nghĩa khác nhau giữa các nền văn hóa."
+            },
+            {
+              "en": "Effective public speakers coordinate natural hand gestures with eye contact to keep their audience engaged.",
+              "vi": "Những diễn giả giỏi phối hợp cử chỉ tay tự nhiên với giao tiếp bằng mắt để giữ sự chú ý của khán giả."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "hand gesture",
+              "vi": "cử chỉ tay"
+            },
+            {
+              "phrase": "a gesture of goodwill",
+              "vi": "cử chỉ thiện chí"
+            }
+          ],
+          "synonyms": [
+            "signal",
+            "motion",
+            "sign"
+          ],
+          "family": [
+            "gesticulate (v)"
+          ]
+        },
+        {
+          "word": "misunderstand",
+          "ipa": "/ˌmɪsʌndəˈstænd/",
+          "pos": "v",
+          "meaning": "hiểu nhầm",
+          "example": "I completely misunderstood his instructions.",
+          "example_vi": "Tôi đã hiểu nhầm hoàn toàn hướng dẫn của anh ấy.",
+          "img": "😕",
+          "posVi": "Ngoại động từ / Nội động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc: misunderstand – misunderstood – misunderstood. Thường gặp ở bị động ('be easily misunderstood') hoặc dạng danh từ 'misunderstanding'.",
+          "ieltsUse": "Speaking Part 2 (A misunderstanding you experienced) & Writing Task 2 về giao tiếp qua tin nhắn và khoảng cách thế hệ.",
+          "pitfall": "Chú ý chia quá khứ bất quy tắc là 'misunderstood', không thêm '-ed'; danh từ đếm được là 'a misunderstanding' (một sự hiểu lầm).",
+          "examples": [
+            {
+              "en": "I completely misunderstood his instructions.",
+              "vi": "Tôi đã hiểu nhầm hoàn toàn hướng dẫn của anh ấy."
+            },
+            {
+              "en": "Without vocal tone or facial expressions, brief workplace emails can easily be misunderstood as rude or impatient.",
+              "vi": "Khi thiếu giọng điệu hay biểu cảm khuôn mặt, các email công việc ngắn gọn rất dễ bị hiểu nhầm là thô lỗ hoặc thiếu kiên nhẫn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "be easily misunderstood",
+              "vi": "dễ bị hiểu nhầm"
+            },
+            {
+              "phrase": "clear up a misunderstanding",
+              "vi": "hóa giải sự hiểu lầm"
+            }
+          ],
+          "synonyms": [
+            "misinterpret",
+            "misread",
+            "get the wrong idea"
+          ],
+          "antonyms": [
+            "understand",
+            "comprehend"
+          ],
+          "family": [
+            "misunderstanding (n)",
+            "understand (v)"
+          ]
+        },
+        {
+          "word": "persuade",
+          "ipa": "/pəˈsweɪd/",
+          "pos": "v",
+          "meaning": "thuyết phục",
+          "example": "She persuaded her colleagues to support the new plan.",
+          "example_vi": "Cô ấy đã thuyết phục đồng nghiệp ủng hộ kế hoạch mới.",
+          "img": "🤝",
+          "posVi": "Ngoại động từ",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Cấu trúc chuẩn: 'persuade someone TO DO something' (thuyết phục ai làm gì) hoặc 'persuade someone THAT + mệnh đề' (làm ai tin rằng).",
+          "ieltsUse": "Writing Task 2 về quảng cáo, truyền thông và chiến dịch vận động thay đổi hành vi người tiêu dùng.",
+          "pitfall": "Sau 'persuade someone' bắt buộc dùng động từ nguyên mẫu có 'to' ('persuade people TO recycle'), không dùng V-ing.",
+          "examples": [
+            {
+              "en": "She persuaded her colleagues to support the new plan.",
+              "vi": "Cô ấy đã thuyết phục đồng nghiệp ủng hộ kế hoạch mới."
+            },
+            {
+              "en": "Clear evidence and empathetic storytelling are far more likely to persuade voters than aggressive political slogans.",
+              "vi": "Bằng chứng rõ ràng và cách kể chuyện giàu thấu cảm có khả năng thuyết phục cử tri cao hơn nhiều so với những khẩu hiệu chính trị gay gắt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "persuade someone to act",
+              "vi": "thuyết phục ai hành động"
+            },
+            {
+              "phrase": "persuasive argument",
+              "vi": "lập luận đầy sức thuyết phục"
+            }
+          ],
+          "synonyms": [
+            "convince",
+            "win over",
+            "sway"
+          ],
+          "antonyms": [
+            "dissuade",
+            "discourage"
+          ],
+          "family": [
+            "persuasion (n)",
+            "persuasive (adj)",
+            "persuasively (adv)"
+          ]
+        },
+        {
+          "word": "express",
+          "ipa": "/ɪkˈspres/",
+          "pos": "v",
+          "meaning": "bày tỏ, diễn đạt",
+          "example": "Art helps children express their feelings.",
+          "example_vi": "Nghệ thuật giúp trẻ em bày tỏ cảm xúc của mình.",
+          "img": "🎭",
+          "posVi": "Ngoại động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Đi với danh từ trừu tượng ('express opinions/emotions/gratitude/concern') hoặc đại từ phản thân ('express oneself clearly in English').",
+          "ieltsUse": "Speaking Part 2/3 & Writing Task 2 về tự do ngôn luận, nghệ thuật và khả năng diễn đạt bằng ngoại ngữ.",
+          "examples": [
+            {
+              "en": "Art helps children express their feelings.",
+              "vi": "Nghệ thuật giúp trẻ em bày tỏ cảm xúc của mình."
+            },
+            {
+              "en": "Expanding one's vocabulary allows learners to express subtle shades of disagreement politely during academic debates.",
+              "vi": "Mở rộng vốn từ giúp người học diễn đạt những sắc thái bất đồng tinh tế một cách lịch sự trong các cuộc tranh luận học thuật."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "express oneself clearly",
+              "vi": "diễn đạt bản thân rõ ràng"
+            },
+            {
+              "phrase": "express concern about",
+              "vi": "bày tỏ lo ngại về"
+            }
+          ],
+          "synonyms": [
+            "convey",
+            "voice",
+            "articulate"
+          ],
+          "antonyms": [
+            "suppress",
+            "conceal"
+          ],
+          "family": [
+            "expression (n)",
+            "expressive (adj)"
+          ]
+        },
+        {
+          "word": "bilingual",
+          "ipa": "/ˌbaɪˈlɪŋɡwəl/",
+          "pos": "adj",
+          "meaning": "song ngữ",
+          "example": "Growing up in a bilingual family is a huge advantage.",
+          "example_vi": "Lớn lên trong một gia đình song ngữ là một lợi thế lớn.",
+          "img": "🌐",
+          "posVi": "Tính từ / Danh từ đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Mô tả người nói thành thạo hai ngôn ngữ ('be bilingual in English and French') hoặc tài liệu/trường học dùng hai ngôn ngữ ('bilingual education/signage').",
+          "ieltsUse": "Writing Task 2 & Reading học thuật về lợi ích nhận thức của giáo dục song ngữ đối với sự phát triển trí não trẻ em.",
+          "examples": [
+            {
+              "en": "Growing up in a bilingual family is a huge advantage.",
+              "vi": "Lớn lên trong một gia đình song ngữ là một lợi thế lớn."
+            },
+            {
+              "en": "Neuroscience research suggests that bilingual individuals often demonstrate stronger mental flexibility and problem-solving abilities.",
+              "vi": "Nghiên cứu thần kinh học cho thấy những người song ngữ thường thể hiện sự linh hoạt tinh thần và khả năng giải quyết vấn đề tốt hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "bilingual education",
+              "vi": "giáo dục song ngữ"
+            },
+            {
+              "phrase": "raise a bilingual child",
+              "vi": "nuôi dạy một đứa trẻ song ngữ"
+            }
+          ],
+          "synonyms": [
+            "dual-language",
+            "two-language"
+          ],
+          "antonyms": [
+            "monolingual"
+          ],
+          "family": [
+            "bilingualism (n)",
+            "multilingual (adj)"
+          ]
+        },
+        {
+          "word": "vocabulary",
+          "ipa": "/vəˈkæbjələri/",
+          "pos": "n",
+          "meaning": "từ vựng, vốn từ",
+          "example": "Reading widely is the best way to build your vocabulary.",
+          "example_vi": "Đọc rộng là cách tốt nhất để xây dựng vốn từ vựng của bạn.",
+          "img": "📚",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Chỉ tập hợp từ vựng của một cá nhân hoặc một ngôn ngữ ('expand/enrich/broaden one's vocabulary', 'a wide/limited vocabulary', 'active vs passive vocabulary').",
+          "ieltsUse": "Speaking Part 1/3 về cách học ngoại ngữ và trực tiếp nằm trong tiêu chí chấm điểm Lexical Resource của IELTS.",
+          "pitfall": "Lỗi cực phổ biến: nói 'learn many vocabularies' — 'vocabulary' là danh từ tập hợp; khi nói về từng từ riêng lẻ phải dùng 'learn new words / vocabulary items'.",
+          "examples": [
+            {
+              "en": "Reading widely is the best way to build your vocabulary.",
+              "vi": "Đọc rộng là cách tốt nhất để xây dựng vốn từ vựng của bạn."
+            },
+            {
+              "en": "Exposing young children to rich spoken vocabulary at home strongly predicts their reading comprehension in later school years.",
+              "vi": "Cho trẻ nhỏ tiếp xúc với vốn từ nói phong phú tại nhà dự báo mạnh mẽ khả năng đọc hiểu của trẻ ở các cấp học sau này."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "expand one's vocabulary",
+              "vi": "mở rộng vốn từ vựng"
+            },
+            {
+              "phrase": "active vocabulary",
+              "vi": "từ vựng chủ động (dùng được khi nói/viết)"
+            }
+          ],
+          "synonyms": [
+            "lexicon",
+            "word stock",
+            "terminology"
+          ],
+          "family": [
+            "vocab (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "body language",
+          "ipa": "/ˈbɒdi læŋɡwɪdʒ/",
+          "meaning": "ngôn ngữ cơ thể",
+          "example": "Her confident body language impressed the interviewers.",
+          "example_vi": "Ngôn ngữ cơ thể tự tin của cô ấy đã gây ấn tượng với hội đồng phỏng vấn.",
+          "img": "🧍",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Luôn là danh từ không đếm được; thường đi với động từ 'read/interpret/use body language' và tính từ 'open/defensive/positive body language'.",
+          "ieltsUse": "Speaking Part 2/3 (Job interviews, Public speaking) & Reading về tâm lý học giao tiếp.",
+          "pitfall": "Không thêm 's' thành 'body languages' dù nhắc đến nhiều cử chỉ khác nhau — hãy dùng 'body language' hoặc 'non-verbal cues'.",
+          "examples": [
+            {
+              "en": "Her confident body language impressed the interviewers.",
+              "vi": "Ngôn ngữ cơ thể tự tin của cô ấy đã gây ấn tượng với hội đồng phỏng vấn."
+            },
+            {
+              "en": "Experienced negotiators pay close attention to body language because posture and eye contact often reveal unspoken hesitation.",
+              "vi": "Các nhà đàm phán giàu kinh nghiệm rất chú ý đến ngôn ngữ cơ thể vì tư thế và ánh mắt thường bộc lộ sự do dự không nói ra lời."
+            }
+          ],
+          "synonyms": [
+            "non-verbal communication",
+            "physical cues"
+          ]
+        },
+        {
+          "phrase": "mother tongue",
+          "ipa": "/ˌmʌðə ˈtʌŋ/",
+          "meaning": "tiếng mẹ đẻ",
+          "example": "Vietnamese is my mother tongue.",
+          "example_vi": "Tiếng Việt là tiếng mẹ đẻ của tôi.",
+          "img": "🏡",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Chỉ ngôn ngữ đầu tiên mà một người học từ nhỏ trong gia đình; trang trọng và giàu sắc thái văn hóa hơn 'first language'.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về việc giữ gìn tiếng mẹ đẻ trong các cộng đồng nhập cư và trường quốc tế.",
+          "examples": [
+            {
+              "en": "Vietnamese is my mother tongue.",
+              "vi": "Tiếng Việt là tiếng mẹ đẻ của tôi."
+            },
+            {
+              "en": "Educational linguists advise immigrant families to preserve their mother tongue at home while children learn the host country's language at school.",
+              "vi": "Các nhà ngôn ngữ giáo dục khuyên các gia đình nhập cư nên gìn giữ tiếng mẹ đẻ ở nhà trong khi trẻ học ngôn ngữ nước sở tại ở trường."
+            }
+          ],
+          "synonyms": [
+            "native language",
+            "first language"
+          ]
+        },
+        {
+          "phrase": "get the message across",
+          "ipa": "/ɡet ðə ˈmesɪdʒ əˈkrɒs/",
+          "meaning": "truyền đạt thông điệp rõ ràng",
+          "example": "Visual charts help speakers get the message across quickly.",
+          "example_vi": "Biểu đồ trực quan giúp diễn giả truyền đạt thông điệp nhanh chóng.",
+          "img": "📡",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Cấu trúc: 'get a message/point/idea across (TO someone)' nghĩa là khiến người nghe thực sự hiểu ý mình muốn truyền đạt.",
+          "ieltsUse": "Speaking Part 2/3 rất tự nhiên (Band 7.0+) khi bàn về kỹ năng thuyết trình, giảng dạy hoặc truyền thông cộng đồng.",
+          "pitfall": "Nhớ đúng giới từ 'across' (truyền sang phía người nghe) và 'to someone' nếu nhắc đối tượng nhận thông điệp.",
+          "examples": [
+            {
+              "en": "Visual charts help speakers get the message across quickly.",
+              "vi": "Biểu đồ trực quan giúp diễn giả truyền đạt thông điệp nhanh chóng."
+            },
+            {
+              "en": "Even without perfect grammar, travellers who speak calmly and use clear examples can usually get their message across.",
+              "vi": "Ngay cả khi ngữ pháp chưa hoàn hảo, du khách nói chuyện bình tĩnh và dùng ví dụ rõ ràng thường vẫn có thể truyền đạt được ý mình."
+            }
+          ],
+          "synonyms": [
+            "communicate clearly",
+            "put an idea across"
+          ]
+        },
+        {
+          "phrase": "keep in touch",
+          "ipa": "/kiːp ɪn tʌtʃ/",
+          "meaning": "giữ liên lạc",
+          "example": "Video calls make it easy to keep in touch with relatives abroad.",
+          "example_vi": "Các cuộc gọi video giúp việc giữ liên lạc với người thân ở nước ngoài trở nên dễ dàng.",
+          "img": "🔗",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Đi với giới từ 'with' khi nêu người cụ thể ('keep/stay in touch with someone'); trái nghĩa là 'lose touch with someone' (mất liên lạc).",
+          "ieltsUse": "Speaking Part 1/2 (Friends, Technology) & Writing Task 2 về tác động tích cực của internet tới các mối quan hệ xa cách địa lý.",
+          "pitfall": "Tránh quên giới từ 'with' trước tên người ('keep in touch WITH old friends', không viết 'keep in touch old friends').",
+          "examples": [
+            {
+              "en": "Video calls make it easy to keep in touch with relatives abroad.",
+              "vi": "Các cuộc gọi video giúp việc giữ liên lạc với người thân ở nước ngoài trở nên dễ dàng."
+            },
+            {
+              "en": "Although social media allows former classmates to keep in touch effortlessly, online updates rarely replace deeper personal friendships.",
+              "vi": "Dù mạng xã hội giúp bạn học cũ giữ liên lạc dễ dàng, những dòng cập nhật trực tuyến hiếm khi thay thế được tình bạn sâu sắc ngoài đời."
+            }
+          ],
+          "synonyms": [
+            "stay in contact",
+            "maintain regular contact"
+          ],
+          "antonyms": [
+            "lose touch"
+          ]
+        },
+        {
+          "phrase": "express an opinion",
+          "ipa": "/ɪkˈspres ən əˈpɪnjən/",
+          "meaning": "bày tỏ quan điểm",
+          "example": "Every team member had a chance to express an opinion.",
+          "example_vi": "Mỗi thành viên trong nhóm đều có cơ hội bày tỏ quan điểm.",
+          "img": "🗳️",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Collocation chuẩn mực cho cả Speaking và Writing ('express/voice an opinion on/about sth'), trang trọng hơn nhiều so với 'say an opinion'.",
+          "ieltsUse": "Writing Task 2 về quyền tự do ngôn luận, mạng xã hội và sự tham gia của người dân vào quyết định cộng đồng.",
+          "examples": [
+            {
+              "en": "Every team member had a chance to express an opinion.",
+              "vi": "Mỗi thành viên trong nhóm đều có cơ hội bày tỏ quan điểm."
+            },
+            {
+              "en": "Online forums empower ordinary citizens to express their opinions on local policies, yet anonymous comment sections can also fuel hostility.",
+              "vi": "Các diễn đàn trực tuyến trao quyền cho công dân bày tỏ quan điểm về chính sách địa phương, song khu vực bình luận ẩn danh cũng có thể châm ngòi cho sự thù địch."
+            }
+          ],
+          "synonyms": [
+            "voice a view",
+            "state a standpoint"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Language & Communication · B2",
+      "topic": "language",
+      "level": "B2",
+      "vocab": [
+        {
+          "word": "articulate",
+          "ipa": "/ɑːˈtɪkjʊlət/",
+          "pos": "adj, v",
+          "meaning": "ăn nói mạch lạc; diễn đạt rõ ràng",
+          "example": "She is an articulate spokesperson for youth education.",
+          "example_vi": "Cô ấy là một người phát ngôn ăn nói mạch lạc về giáo dục thanh niên.",
+          "img": "🎤",
+          "posVi": "Tính từ · Ngoại động từ",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Với tư cách tính từ (/ɑːˈtɪkjʊlət/), mô tả người trình bày ý tưởng rõ ràng, thuyết phục; với tư cách động từ (/ɑːˈtɪkjʊleɪt/), nghĩa là diễn đạt thành lời ('articulate a vision/concern').",
+          "ieltsUse": "Speaking Part 2 (Describe a good speaker/leader) & Writing Task 2 về kỹ năng mềm trong giáo dục đại học — từ vựng Band 7.5+.",
+          "pitfall": "Chú ý hai cách phát âm khác nhau: tính từ kết thúc bằng /-lət/, còn động từ kết thúc bằng /-leɪt/ (tương tự 'separate' và 'graduate').",
+          "examples": [
+            {
+              "en": "She is an articulate spokesperson for youth education.",
+              "vi": "Cô ấy là một người phát ngôn ăn nói mạch lạc về giáo dục thanh niên."
+            },
+            {
+              "en": "Debate clubs train university students to articulate complex ethical arguments under time pressure.",
+              "vi": "Các câu lạc bộ tranh biện rèn luyện sinh viên đại học khả năng diễn đạt những lập luận đạo đức phức tạp dưới áp lực thời gian."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "articulate a vision",
+              "vi": "diễn đạt rõ một tầm nhìn"
+            },
+            {
+              "phrase": "an articulate speaker",
+              "vi": "một diễn giả ăn nói mạch lạc"
+            }
+          ],
+          "synonyms": [
+            "eloquent",
+            "well-spoken",
+            "coherent"
+          ],
+          "antonyms": [
+            "inarticulate",
+            "incoherent"
+          ],
+          "family": [
+            "articulation (n)",
+            "articulately (adv)"
+          ]
+        },
+        {
+          "word": "nuance",
+          "ipa": "/ˈnjuːɑːns/",
+          "pos": "n",
+          "meaning": "sắc thái tinh tế",
+          "example": "Subtitles sometimes miss the cultural nuances of a film.",
+          "example_vi": "Phụ đề đôi khi bỏ sót những sắc thái văn hóa tinh tế của bộ phim.",
+          "img": "🎨",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ sự khác biệt rất nhỏ nhưng quan trọng về ý nghĩa, cảm xúc hoặc giọng điệu ('subtle nuances of meaning/tone', 'capture/grasp the nuances').",
+          "ieltsUse": "Writing Task 2 & Reading về dịch thuật bằng máy, giao tiếp đa văn hóa và văn học (Band 7.5–8.0).",
+          "examples": [
+            {
+              "en": "Subtitles sometimes miss the cultural nuances of a film.",
+              "vi": "Phụ đề đôi khi bỏ sót những sắc thái văn hóa tinh tế của bộ phim."
+            },
+            {
+              "en": "Human translators remain indispensable in diplomacy because misreading a single diplomatic nuance can escalate international tensions.",
+              "vi": "Biên phiên dịch viên con người vẫn không thể thay thế trong ngoại giao bởi hiểu sai chỉ một sắc thái ngoại giao có thể làm leo thang căng thẳng quốc tế."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "subtle nuance",
+              "vi": "sắc thái tinh tế"
+            },
+            {
+              "phrase": "nuances of meaning",
+              "vi": "những sắc thái ý nghĩa"
+            }
+          ],
+          "synonyms": [
+            "subtlety",
+            "shade of meaning",
+            "fine distinction"
+          ],
+          "family": [
+            "nuanced (adj)"
+          ]
+        },
+        {
+          "word": "idiom",
+          "ipa": "/ˈɪdiəm/",
+          "pos": "n",
+          "meaning": "thành ngữ",
+          "example": "English idioms can be confusing if you translate them word for word.",
+          "example_vi": "Thành ngữ tiếng Anh có thể gây bối rối nếu bạn dịch từng chữ một.",
+          "img": "🧩",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "neutral",
+          "usage": "Chỉ cụm từ cố định có nghĩa tổng thể khác với nghĩa đen từng từ ('use an idiom naturally', 'idiomatic expression').",
+          "ieltsUse": "Speaking Part 3 về đặc trưng của ngôn ngữ và văn hóa (chỉ dùng thành ngữ tự nhiên trong Speaking, hạn chế trong Writing).",
+          "pitfall": "Nhiều thí sinh IELTS nhồi nhét thành ngữ lỗi thời vào Writing Task 2 — trong văn viết học thuật, thành ngữ thông tục (như 'every coin has two sides') có thể làm giảm độ trang trọng.",
+          "examples": [
+            {
+              "en": "English idioms can be confusing if you translate them word for word.",
+              "vi": "Thành ngữ tiếng Anh có thể gây bối rối nếu bạn dịch từng chữ một."
+            },
+            {
+              "en": "Many traditional idioms reflect the agricultural or maritime history of the societies in which they originated.",
+              "vi": "Nhiều thành ngữ truyền thống phản ánh lịch sử nông nghiệp hoặc hàng hải của những xã hội nơi chúng bắt nguồn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "common idiom",
+              "vi": "thành ngữ phổ biến"
+            },
+            {
+              "phrase": "idiomatic expression",
+              "vi": "cách diễn đạt mang tính thành ngữ"
+            }
+          ],
+          "synonyms": [
+            "idiomatic expression",
+            "figure of speech",
+            "saying"
+          ],
+          "family": [
+            "idiomatic (adj)",
+            "idiomatically (adv)"
+          ]
+        },
+        {
+          "word": "slang",
+          "ipa": "/slæŋ/",
+          "pos": "n",
+          "meaning": "tiếng lóng",
+          "example": "Teenagers frequently invent new internet slang.",
+          "example_vi": "Thanh thiếu niên thường xuyên sáng tạo tiếng lóng internet mới.",
+          "img": "😎",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "neutral",
+          "usage": "Luôn là danh từ không đếm được chỉ ngôn ngữ cực kỳ thân mật, thường phổ biến trong một nhóm tuổi hoặc cộng đồng cụ thể ('youth/internet/street slang', 'a slang word/term').",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về việc mạng xã hội làm biến đổi ngôn ngữ chuẩn của giới trẻ.",
+          "pitfall": "KHÔNG viết 'a slang' hay 'slangs' — vì 'slang' không đếm được, hãy dùng 'a slang word/expression' khi muốn đếm.",
+          "examples": [
+            {
+              "en": "Teenagers frequently invent new internet slang.",
+              "vi": "Thanh thiếu niên thường xuyên sáng tạo tiếng lóng internet mới."
+            },
+            {
+              "en": "While internet slang fosters a sense of belonging among young users, teachers caution against using it in formal essays.",
+              "vi": "Dù tiếng lóng internet nuôi dưỡng cảm giác gắn kết giữa người dùng trẻ, giáo viên cảnh báo không nên dùng nó trong các bài luận trang trọng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "internet slang",
+              "vi": "tiếng lóng trên mạng"
+            },
+            {
+              "phrase": "slang expression",
+              "vi": "cách nói tiếng lóng"
+            }
+          ],
+          "synonyms": [
+            "colloquialism",
+            "informal lingo"
+          ],
+          "antonyms": [
+            "formal language",
+            "standard English"
+          ],
+          "family": [
+            "slangy (adj)"
+          ]
+        },
+        {
+          "word": "jargon",
+          "ipa": "/ˈdʒɑːɡən/",
+          "pos": "n",
+          "meaning": "biệt ngữ chuyên ngành",
+          "example": "Good doctors explain diagnoses without unnecessary medical jargon.",
+          "example_vi": "Bác sĩ giỏi giải thích chẩn đoán mà không dùng biệt ngữ y khoa không cần thiết.",
+          "img": "📋",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Danh từ không đếm được chỉ từ ngữ chuyên môn khó hiểu đối với người ngoài ngành ('legal/medical/technical/corporate jargon'); thường mang sắc thái hơi phê phán khi bị lạm dụng.",
+          "ieltsUse": "Writing Task 2 & Reading về truyền thông khoa học, báo chí và tính minh bạch trong hợp đồng pháp lý.",
+          "pitfall": "Phân biệt 'jargon' (thuật ngữ chuyên ngành khó hiểu cho người ngoài) với 'slang' (tiếng lóng đời thường của giới trẻ/nhóm xã hội).",
+          "examples": [
+            {
+              "en": "Good doctors explain diagnoses without unnecessary medical jargon.",
+              "vi": "Bác sĩ giỏi giải thích chẩn đoán mà không dùng biệt ngữ y khoa không cần thiết."
+            },
+            {
+              "en": "Replacing dense legal jargon with plain language enables ordinary consumers to understand the terms of their insurance policies.",
+              "vi": "Thay thế biệt ngữ pháp lý dày đặc bằng ngôn ngữ dễ hiểu giúp người tiêu dùng bình thường nắm rõ các điều khoản bảo hiểm của họ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "technical jargon",
+              "vi": "thuật ngữ kỹ thuật khó hiểu"
+            },
+            {
+              "phrase": "jargon-free language",
+              "vi": "ngôn ngữ không dùng biệt ngữ rối rắm"
+            }
+          ],
+          "synonyms": [
+            "specialist terminology",
+            "cant"
+          ],
+          "antonyms": [
+            "plain English",
+            "everyday language"
+          ],
+          "family": [
+            "jargonistic (adj)"
+          ]
+        },
+        {
+          "word": "immersion",
+          "ipa": "/ɪˈmɜːʃn/",
+          "pos": "n",
+          "meaning": "sự đắm mình (trong môi trường ngôn ngữ)",
+          "example": "Language immersion accelerates listening and speaking progress.",
+          "example_vi": "Việc đắm mình trong môi trường ngôn ngữ giúp đẩy nhanh tiến bộ nghe và nói.",
+          "img": "🏊",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ phương pháp học ngôn ngữ thông qua việc sống hoặc học hoàn toàn trong môi trường sử dụng ngôn ngữ đích ('total/cultural/language immersion', 'immersion programme').",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về việc nên học ngoại ngữ ở trong nước hay du học nước ngoài (Band 7.5).",
+          "examples": [
+            {
+              "en": "Language immersion accelerates listening and speaking progress.",
+              "vi": "Việc đắm mình trong môi trường ngôn ngữ giúp đẩy nhanh tiến bộ nghe và nói."
+            },
+            {
+              "en": "Even without moving abroad, motivated learners can create daily immersion by switching their devices, podcasts, and reading materials to English.",
+              "vi": "Ngay cả khi không ra nước ngoài, người học có động lực vẫn có thể tự tạo môi trường đắm mình mỗi ngày bằng cách chuyển thiết bị, podcast và tài liệu đọc sang tiếng Anh."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "language immersion",
+              "vi": "đắm mình trong môi trường ngôn ngữ"
+            },
+            {
+              "phrase": "immersion programme",
+              "vi": "chương trình học toàn phần bằng ngoại ngữ"
+            }
+          ],
+          "synonyms": [
+            "deep engagement",
+            "absorption"
+          ],
+          "family": [
+            "immerse (v)",
+            "immersive (adj)"
+          ]
+        },
+        {
+          "word": "non-verbal",
+          "ipa": "/ˌnɒn ˈvɜːbl/",
+          "pos": "adj",
+          "meaning": "phi ngôn từ",
+          "example": "Eye contact is a powerful form of non-verbal communication.",
+          "example_vi": "Giao tiếp bằng mắt là một hình thức giao tiếp phi ngôn từ mạnh mẽ.",
+          "img": "👀",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Đứng trước danh từ để chỉ mọi tín hiệu giao tiếp không dùng lời nói như nét mặt, ánh mắt, tư thế hay khoảng cách đứng ('non-verbal cues/signals/behaviour').",
+          "ieltsUse": "Writing Task 2 & Reading học thuật về giao tiếp trực tiếp so với họp trực tuyến và trí tuệ nhân tạo giao tiếp.",
+          "examples": [
+            {
+              "en": "Eye contact is a powerful form of non-verbal communication.",
+              "vi": "Giao tiếp bằng mắt là một hình thức giao tiếp phi ngôn từ mạnh mẽ."
+            },
+            {
+              "en": "Remote video meetings often feel more exhausting because participants must work harder to interpret subtle non-verbal cues on a small screen.",
+              "vi": "Các cuộc họp video từ xa thường gây mệt mỏi hơn vì người tham gia phải nỗ lực nhiều hơn để giải mã những tín hiệu phi ngôn từ tinh tế trên màn hình nhỏ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "non-verbal cues",
+              "vi": "các tín hiệu phi ngôn từ"
+            },
+            {
+              "phrase": "non-verbal communication",
+              "vi": "giao tiếp phi ngôn từ"
+            }
+          ],
+          "synonyms": [
+            "unspoken",
+            "wordless",
+            "gestural"
+          ],
+          "antonyms": [
+            "verbal",
+            "spoken"
+          ],
+          "family": [
+            "verbal (adj)",
+            "verbally (adv)"
+          ]
+        },
+        {
+          "word": "literacy",
+          "ipa": "/ˈlɪtərəsi/",
+          "pos": "n",
+          "meaning": "khả năng đọc viết, trình độ hiểu biết",
+          "example": "Improving adult literacy lifts whole communities out of poverty.",
+          "example_vi": "Nâng cao khả năng đọc viết ở người lớn giúp cả cộng đồng thoát khỏi đói nghèo.",
+          "img": "✍️",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Không đếm được; nghĩa gốc là khả năng đọc và viết ('literacy rate'), nghĩa mở rộng chỉ kiến thức nền tảng trong một lĩnh vực ('digital/media/financial literacy').",
+          "ieltsUse": "Writing Task 2 chủ đề Education, Media và Development — đặc biệt cụm 'media literacy' cực kỳ hữu ích cho đề tin giả.",
+          "pitfall": "Đừng nhầm 'literacy' (khả năng đọc viết) với 'literature' (văn học) — hai từ gần mặt chữ nhưng khác hẳn nghĩa.",
+          "examples": [
+            {
+              "en": "Improving adult literacy lifts whole communities out of poverty.",
+              "vi": "Nâng cao khả năng đọc viết ở người lớn giúp cả cộng đồng thoát khỏi đói nghèo."
+            },
+            {
+              "en": "Teaching media literacy in secondary schools equips young people to distinguish credible journalism from online disinformation.",
+              "vi": "Giảng dạy năng lực hiểu biết truyền thông ở trường trung học trang bị cho giới trẻ khả năng phân biệt báo chí đáng tin cậy với thông tin sai lệch trên mạng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "literacy rate",
+              "vi": "tỷ lệ biết chữ"
+            },
+            {
+              "phrase": "media literacy",
+              "vi": "năng lực hiểu biết truyền thông"
+            }
+          ],
+          "synonyms": [
+            "reading and writing ability",
+            "proficiency"
+          ],
+          "antonyms": [
+            "illiteracy"
+          ],
+          "family": [
+            "literate (adj)",
+            "illiterate (adj)",
+            "illiteracy (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "language barrier",
+          "ipa": "/ˈlæŋɡwɪdʒ bæriə/",
+          "meaning": "rào cản ngôn ngữ",
+          "example": "Translation apps help tourists overcome the language barrier.",
+          "example_vi": "Các ứng dụng dịch thuật giúp du khách vượt qua rào cản ngôn ngữ.",
+          "img": "🧱",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Thường đi với các động từ collocation chuẩn: 'overcome / break down / bridge / face a language barrier' (vượt qua/phá bỏ/đối mặt với rào cản ngôn ngữ).",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về du lịch quốc tế, di cư lao động và hợp tác khoa học toàn cầu.",
+          "pitfall": "Tránh viết 'solve a language barrier' — động từ tự nhiên chuẩn Band 7.5 là 'overcome' hoặc 'break down a language barrier'.",
+          "examples": [
+            {
+              "en": "Translation apps help tourists overcome the language barrier.",
+              "vi": "Các ứng dụng dịch thuật giúp du khách vượt qua rào cản ngôn ngữ."
+            },
+            {
+              "en": "In multicultural hospitals, trained medical interpreters are essential to ensure that language barriers never compromise patient safety.",
+              "vi": "Tại các bệnh viện đa văn hóa, phiên dịch viên y tế được đào tạo bài bản là yếu tố thiết yếu để đảm bảo rào cản ngôn ngữ không bao giờ ảnh hưởng đến an toàn của bệnh nhân."
+            }
+          ],
+          "synonyms": [
+            "communication obstacle",
+            "linguistic divide"
+          ]
+        },
+        {
+          "phrase": "tone of voice",
+          "ipa": "/ˌtəʊn əv ˈvɔɪs/",
+          "meaning": "giọng điệu khi nói",
+          "example": "A calm tone of voice can quickly reduce tension.",
+          "example_vi": "Một giọng điệu bình tĩnh có thể nhanh chóng giảm bớt căng thẳng.",
+          "img": "🎵",
+          "posVi": "Cụm danh từ cố định",
+          "level": "B2",
+          "register": "neutral",
+          "usage": "Chỉ sắc thái cảm xúc và thái độ thể hiện qua âm lượng, cao độ giọng nói ('a warm/stern/sarcastic/reassuring tone of voice', 'in a polite tone of voice').",
+          "ieltsUse": "Speaking Part 2/3 & Writing Task 2 khi so sánh giao tiếp trực tiếp với nhắn tin văn bản.",
+          "examples": [
+            {
+              "en": "A calm tone of voice can quickly reduce tension.",
+              "vi": "Một giọng điệu bình tĩnh có thể nhanh chóng giảm bớt căng thẳng."
+            },
+            {
+              "en": "Because text messages lack a tone of voice, readers often rely on punctuation and emojis to infer the sender's mood.",
+              "vi": "Vì tin nhắn văn bản thiếu giọng điệu, người đọc thường phải dựa vào dấu câu và biểu tượng cảm xúc để suy đoán tâm trạng người gửi."
+            }
+          ],
+          "synonyms": [
+            "vocal tone",
+            "manner of speaking"
+          ]
+        },
+        {
+          "phrase": "lost in translation",
+          "ipa": "/ˌlɒst ɪn trænsˈleɪʃn/",
+          "meaning": "bị mất sắc thái khi dịch thuật",
+          "example": "Wordplay and jokes are often lost in translation.",
+          "example_vi": "Cách chơi chữ và truyện cười thường bị mất đi sắc thái khi dịch sang ngôn ngữ khác.",
+          "img": "🌫️",
+          "posVi": "Cụm tính từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Thường dùng với động từ 'be/get lost in translation' để diễn tả ý nghĩa tinh tế, sự hài hước hoặc giá trị nghệ thuật bị hao hụt khi chuyển ngữ.",
+          "ieltsUse": "Cụm diễn đạt cực kỳ tự nhiên cho Writing Task 2 & Speaking Part 3 về văn học dịch, phim phụ đề và giá trị của việc học ngoại ngữ.",
+          "examples": [
+            {
+              "en": "Wordplay and jokes are often lost in translation.",
+              "vi": "Cách chơi chữ và truyện cười thường bị mất đi sắc thái khi dịch sang ngôn ngữ khác."
+            },
+            {
+              "en": "Reading classic novels in their original language allows readers to appreciate poetic rhythms that are inevitably lost in translation.",
+              "vi": "Đọc tiểu thuyết kinh điển bằng ngôn ngữ gốc giúp người đọc cảm nhận được nhịp điệu thơ ca mà chắc chắn sẽ bị mất đi khi dịch thuật."
+            }
+          ],
+          "synonyms": [
+            "obscured during translation",
+            "diminished in another language"
+          ]
+        },
+        {
+          "phrase": "effective communication",
+          "ipa": "/ɪˈfektɪv kəˌmjuːnɪˈkeɪʃn/",
+          "meaning": "giao tiếp hiệu quả",
+          "example": "Effective communication requires active listening as well as clear speaking.",
+          "example_vi": "Giao tiếp hiệu quả đòi hỏi sự lắng nghe chủ động cũng như khả năng nói rõ ràng.",
+          "img": "🎯",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Không đếm được; thường đi với động từ 'foster/hinder/require/depend on effective communication' trong môi trường công việc, giáo dục và gia đình.",
+          "ieltsUse": "Collocation nền tảng Band 7.0–7.5 cho mọi bài Writing Task 2 liên quan đến làm việc nhóm, lãnh đạo và quan hệ gia đình.",
+          "pitfall": "Không viết 'an effective communication' khi nói chung về kỹ năng giao tiếp — 'communication' ở nghĩa này là danh từ không đếm được.",
+          "examples": [
+            {
+              "en": "Effective communication requires active listening as well as clear speaking.",
+              "vi": "Giao tiếp hiệu quả đòi hỏi sự lắng nghe chủ động cũng như khả năng nói rõ ràng."
+            },
+            {
+              "en": "Research in organisational psychology shows that effective communication between managers and staff significantly reduces employee turnover.",
+              "vi": "Nghiên cứu về tâm lý học tổ chức cho thấy giao tiếp hiệu quả giữa quản lý và nhân viên làm giảm đáng kể tỷ lệ nghỉ việc."
+            }
+          ],
+          "synonyms": [
+            "clear interaction",
+            "productive dialogue"
+          ]
+        },
+        {
+          "phrase": "pick up a language",
+          "ipa": "/pɪk ʌp ə ˈlæŋɡwɪdʒ/",
+          "meaning": "tiếp thu ngôn ngữ một cách tự nhiên",
+          "example": "Young children can pick up a second language effortlessly.",
+          "example_vi": "Trẻ nhỏ có thể tiếp thu ngôn ngữ thứ hai một cách nhẹ nhàng.",
+          "img": "🌱",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "neutral",
+          "usage": "Phrasal verb 'pick up' nhấn mạnh việc học được kỹ năng hoặc ngôn ngữ nhờ tiếp xúc thực tế hằng ngày thay vì chỉ học lý thuyết trong lớp.",
+          "ieltsUse": "Speaking Part 1–3 cực tự nhiên khi so sánh khả năng học ngoại ngữ của trẻ em và người lớn.",
+          "pitfall": "Cụm này thiên về văn nói hoặc bán trang trọng — trong Writing Task 2 trang trọng nên luân phiên với 'acquire a language'.",
+          "examples": [
+            {
+              "en": "Young children can pick up a second language effortlessly.",
+              "vi": "Trẻ nhỏ có thể tiếp thu ngôn ngữ thứ hai một cách nhẹ nhàng."
+            },
+            {
+              "en": "Working in an international café in Melbourne helped him pick up everyday Australian expressions within just a few months.",
+              "vi": "Làm việc tại một quán cà phê quốc tế ở Melbourne đã giúp anh ấy tiếp thu các cách diễn đạt đời thường của người Úc chỉ trong vài tháng."
+            }
+          ],
+          "synonyms": [
+            "acquire a language naturally",
+            "absorb a language"
+          ]
+        }
+      ],
+      "reading": [
+        {
+          "title": "Why minority languages matter",
+          "text": "Linguists estimate that nearly half of the world's seven thousand languages could disappear within the next century as global trade and digital media favour a handful of dominant tongues. When a minority language vanishes, humanity loses far more than a set of vocabulary and grammar rules. Many indigenous languages contain detailed knowledge about local medicinal plants, seasonal weather patterns, and sustainable farming methods that have never been written down in major languages. Fortunately, technology is no longer purely a threat to linguistic diversity. In several regions, local communities are recording elders' stories on smartphones, launching community radio broadcasts, and building interactive mobile apps so that younger generations can learn their ancestral tongue alongside global languages.",
+          "questions": [
+            {
+              "q": "According to linguists, why are many minority languages at risk of disappearing?",
+              "options": [
+                "They have too few grammar rules to be taught in schools.",
+                "Elders refuse to share their stories with younger people.",
+                "Global trade and digital media favour a small number of dominant languages.",
+                "Governments have banned community radio stations worldwide."
+              ],
+              "answer": 2
+            },
+            {
+              "q": "What valuable knowledge can be lost when an indigenous language vanishes?",
+              "options": [
+                "Unrecorded knowledge about local plants, weather patterns, and farming methods.",
+                "Financial records from international trading companies.",
+                "Instructions for designing mobile applications.",
+                "Historical maps of major global cities."
+              ],
+              "answer": 0
+            },
+            {
+              "q": "How are local communities currently using technology to protect their languages?",
+              "options": [
+                "By replacing global languages completely in all schools.",
+                "By recording elders' stories, running community radio, and creating learning apps.",
+                "By limiting young people's access to smartphones.",
+                "By translating all newspapers into a single international language."
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Language & Communication · C1",
+      "topic": "language",
+      "level": "C1",
+      "vocab": [
+        {
+          "word": "lingua franca",
+          "ipa": "/ˌlɪŋɡwə ˈfræŋkə/",
+          "pos": "n",
+          "meaning": "ngôn ngữ chung quốc tế",
+          "example": "English has become the undisputed lingua franca of global science.",
+          "example_vi": "Tiếng Anh đã trở thành ngôn ngữ chung không thể tranh cãi của khoa học toàn cầu.",
+          "img": "🌐",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ ngôn ngữ cầu nối được dùng giao tiếp giữa những người không chung tiếng mẹ đẻ ('serve/act/function as a global lingua franca').",
+          "ieltsUse": "Từ vựng C1 kinh điển cho Writing Task 2 đề 'Một ngôn ngữ toàn cầu duy nhất — lợi hay hại?' (Band 8.0+).",
+          "pitfall": "Luôn dùng mạo từ 'a' hoặc 'the' trước 'lingua franca' ('serve as a lingua franca'); chú ý không viết hoa trừ khi đứng đầu câu.",
+          "examples": [
+            {
+              "en": "English has become the undisputed lingua franca of global science.",
+              "vi": "Tiếng Anh đã trở thành ngôn ngữ chung không thể tranh cãi của khoa học toàn cầu."
+            },
+            {
+              "en": "While a shared lingua franca streamlines international commerce and aviation safety, it should not come at the expense of local linguistic heritage.",
+              "vi": "Dù một ngôn ngữ chung giúp tinh gọn thương mại quốc tế và an toàn hàng không, điều đó không nên đánh đổi bằng di sản ngôn ngữ địa phương."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "global lingua franca",
+              "vi": "ngôn ngữ chung toàn cầu"
+            },
+            {
+              "phrase": "serve as a lingua franca",
+              "vi": "đóng vai trò là ngôn ngữ cầu nối"
+            }
+          ],
+          "synonyms": [
+            "common language",
+            "bridge language",
+            "vehicular language"
+          ],
+          "family": [
+            "linguistic (adj)",
+            "linguist (n)"
+          ]
+        },
+        {
+          "word": "eloquent",
+          "ipa": "/ˈeləkwənt/",
+          "pos": "adj",
+          "meaning": "hùng biện, diễn đạt truyền cảm",
+          "example": "She delivered an eloquent speech in defence of press freedom.",
+          "example_vi": "Cô ấy đã có một bài phát biểu hùng biện bảo vệ tự do báo chí.",
+          "img": "🏛️",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Mô tả lời nói, bài viết hoặc diễn giả vừa sắc sảo, mượt mà vừa giàu sức lay động cảm xúc ('an eloquent speaker/speech/plea/defence').",
+          "ieltsUse": "Speaking Part 2 (Describe an inspiring speech/person) & Writing Task 2 về nghệ thuật diễn thuyết và lãnh đạo (Band 8.0).",
+          "examples": [
+            {
+              "en": "She delivered an eloquent speech in defence of press freedom.",
+              "vi": "Cô ấy đã có một bài phát biểu hùng biện bảo vệ tự do báo chí."
+            },
+            {
+              "en": "Throughout history, eloquent appeals for human dignity have united diverse citizens behind lasting social reforms.",
+              "vi": "Xuyên suốt lịch sử, những lời kêu gọi hùng hồn vì nhân phẩm con người đã đoàn kết nhiều tầng lớp công dân hướng tới cải cách xã hội bền vững."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "an eloquent speech",
+              "vi": "một bài phát biểu hùng hồn, truyền cảm"
+            },
+            {
+              "phrase": "eloquent defence",
+              "vi": "lời biện hộ đầy thuyết phục"
+            }
+          ],
+          "synonyms": [
+            "articulate",
+            "silver-tongued",
+            "persuasive"
+          ],
+          "antonyms": [
+            "inarticulate",
+            "tongue-tied"
+          ],
+          "family": [
+            "eloquence (n)",
+            "eloquently (adv)"
+          ]
+        },
+        {
+          "word": "vernacular",
+          "ipa": "/vəˈnækjʊlə/",
+          "pos": "n, adj",
+          "meaning": "tiếng bản địa, ngôn ngữ đời thường",
+          "example": "The poet chose to write in the local vernacular rather than classical Latin.",
+          "example_vi": "Nhà thơ đã chọn viết bằng tiếng bản địa thay vì tiếng La-tinh cổ điển.",
+          "img": "🏘️",
+          "posVi": "Danh từ / Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ ngôn ngữ nói tự nhiên của người dân thường tại một vùng hoặc quốc gia, đối lập với ngôn ngữ hàn lâm hay chính thức ('in the local vernacular', 'vernacular literature').",
+          "ieltsUse": "IELTS Reading học thuật về lịch sử ngôn ngữ, văn học và kiến trúc bản địa; nâng tầm Lexical Resource lên Band 8.0+.",
+          "examples": [
+            {
+              "en": "The poet chose to write in the local vernacular rather than classical Latin.",
+              "vi": "Nhà thơ đã chọn viết bằng tiếng bản địa thay vì tiếng La-tinh cổ điển."
+            },
+            {
+              "en": "Publishing medical advice in the regional vernacular ensures that elderly rural residents receive vital health warnings accurately.",
+              "vi": "Xuất bản khuyến cáo y tế bằng ngôn ngữ bản địa đảm bảo người cao tuổi vùng nông thôn tiếp nhận chính xác các cảnh báo sức khỏe thiết yếu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "local vernacular",
+              "vi": "ngôn ngữ bản địa"
+            },
+            {
+              "phrase": "vernacular speech",
+              "vi": "lời ăn tiếng nói bình dân"
+            }
+          ],
+          "synonyms": [
+            "everyday speech",
+            "native tongue",
+            "colloquial language"
+          ],
+          "antonyms": [
+            "literary language",
+            "formal register"
+          ],
+          "family": [
+            "vernacularism (n)"
+          ]
+        },
+        {
+          "word": "rhetoric",
+          "ipa": "/ˈretərɪk/",
+          "pos": "n",
+          "meaning": "thuật hùng biện; lời lẽ hoa mỹ sáo rỗng",
+          "example": "Voters are growing tired of empty political rhetoric.",
+          "example_vi": "Cử tri đang dần mệt mỏi với những lời lẽ chính trị sáo rỗng.",
+          "img": "📢",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Không đếm được với hai sắc thái: (1) nghệ thuật thuyết phục bằng ngôn từ ('classical rhetoric') và (2) lời hứa hẹn hoa mỹ nhưng thiếu hành động thực chất ('empty/divisive rhetoric').",
+          "ieltsUse": "Writing Task 2 & Reading về truyền thông chính trị, quảng cáo và tranh luận công chúng — từ học thuật chuẩn C1.",
+          "pitfall": "Lưu ý sắc thái nghĩa trong ngữ cảnh: 'political rhetoric' thường mang nghĩa phê phán (nói hay nhưng không làm), không đồng nghĩa hoàn toàn với 'public speaking'.",
+          "examples": [
+            {
+              "en": "Voters are growing tired of empty political rhetoric.",
+              "vi": "Cử tri đang dần mệt mỏi với những lời lẽ chính trị sáo rỗng."
+            },
+            {
+              "en": "Environmental pledges must move beyond inspiring rhetoric and translate into binding emissions targets.",
+              "vi": "Các cam kết môi trường phải vượt qua những lời lẽ hoa mỹ truyền cảm hứng để chuyển hóa thành mục tiêu cắt giảm phát thải có tính ràng buộc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "empty rhetoric",
+              "vi": "lời lẽ hoa mỹ sáo rỗng"
+            },
+            {
+              "phrase": "rhetorical question",
+              "vi": "câu hỏi tu từ"
+            }
+          ],
+          "synonyms": [
+            "oratory",
+            "grandiloquence",
+            "persuasive language"
+          ],
+          "family": [
+            "rhetorical (adj)",
+            "rhetorically (adv)"
+          ]
+        },
+        {
+          "word": "pragmatics",
+          "ipa": "/præɡˈmætɪks/",
+          "pos": "n",
+          "meaning": "ngữ dụng học (ý nghĩa theo ngữ cảnh)",
+          "example": "Pragmatics explains how context shapes what a sentence truly means.",
+          "example_vi": "Ngữ dụng học giải thích cách ngữ cảnh định hình ý nghĩa thực sự của một câu nói.",
+          "img": "🧭",
+          "posVi": "Danh từ không đếm được (chia số ít)",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Ngành ngôn ngữ học nghiên cứu cách người nói dùng ngôn ngữ trong tình huống xã hội thực tế (ví dụ: 'It's cold in here' có thể ngầm nhờ đóng cửa sổ).",
+          "ieltsUse": "IELTS Reading Passage 3 về ngôn ngữ học, tâm lý giao tiếp và thách thức của AI khi hiểu ẩn ý con người.",
+          "pitfall": "Dù tận cùng bằng '-s', 'pragmatics' là tên một ngành học nên LUÔN chia động từ số ít ('Pragmatics IS...', giống 'linguistics', 'economics').",
+          "examples": [
+            {
+              "en": "Pragmatics explains how context shapes what a sentence truly means.",
+              "vi": "Ngữ dụng học giải thích cách ngữ cảnh định hình ý nghĩa thực sự của một câu nói."
+            },
+            {
+              "en": "Mastering the pragmatics of politeness is often harder for advanced learners than memorising textbook grammar rules.",
+              "vi": "Làm chủ ngữ dụng học về sự lịch sự thường khó hơn đối với người học trình độ cao so với việc ghi nhớ các quy tắc ngữ pháp sách giáo khoa."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "pragmatic competence",
+              "vi": "năng lực sử dụng ngôn ngữ đúng ngữ cảnh"
+            },
+            {
+              "phrase": "pragmatic meaning",
+              "vi": "ý nghĩa ngữ dụng theo tình huống"
+            }
+          ],
+          "synonyms": [
+            "contextual linguistics",
+            "language in use"
+          ],
+          "family": [
+            "pragmatic (adj)",
+            "pragmatically (adv)"
+          ]
+        },
+        {
+          "word": "syntax",
+          "ipa": "/ˈsɪntæks/",
+          "pos": "n",
+          "meaning": "cú pháp, cấu trúc câu",
+          "example": "English syntax relies heavily on word order to show meaning.",
+          "example_vi": "Cú pháp tiếng Anh phụ thuộc nhiều vào trật tự từ để thể hiện ý nghĩa.",
+          "img": "⚙️",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Danh từ không đếm được chỉ hệ thống quy tắc sắp xếp từ và cụm từ thành câu đúng chuẩn trong ngôn ngữ học hoặc lập trình ('complex/varied syntax').",
+          "ieltsUse": "IELTS Reading học thuật về tiếp thu ngôn ngữ ở trẻ nhỏ, ngôn ngữ học so sánh và lập trình máy tính.",
+          "examples": [
+            {
+              "en": "English syntax relies heavily on word order to show meaning.",
+              "vi": "Cú pháp tiếng Anh phụ thuộc nhiều vào trật tự từ để thể hiện ý nghĩa."
+            },
+            {
+              "en": "Children absorb the fundamental syntax of their native language remarkably early, long before receiving any formal grammar instruction.",
+              "vi": "Trẻ em tiếp thu cú pháp nền tảng của tiếng mẹ đẻ từ rất sớm, trước rất lâu khi được học bất kỳ bài giảng ngữ pháp chính thức nào."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "complex syntax",
+              "vi": "cấu trúc cú pháp phức tạp"
+            },
+            {
+              "phrase": "syntactic structure",
+              "vi": "cấu trúc cú pháp"
+            }
+          ],
+          "synonyms": [
+            "sentence structure",
+            "grammatical structure"
+          ],
+          "family": [
+            "syntactic (adj)",
+            "syntactically (adv)"
+          ]
+        },
+        {
+          "word": "polyglot",
+          "ipa": "/ˈpɒliɡlɒt/",
+          "pos": "n, adj",
+          "meaning": "người thông thạo nhiều ngôn ngữ",
+          "example": "The diplomat is a remarkable polyglot who speaks six languages.",
+          "example_vi": "Nhà ngoại giao là một người đa ngôn ngữ xuất sắc nói được sáu thứ tiếng.",
+          "img": "🧠",
+          "posVi": "Danh từ đếm được · Tính từ",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Chỉ người biết và sử dụng được nhiều ngoại ngữ (thường từ 4 ngôn ngữ trở lên), hoặc xã hội/văn bản đa ngôn ngữ ('a polyglot city/community').",
+          "ieltsUse": "Speaking Part 2/3 (Languages, Role models) & Reading về khả năng học nhiều ngôn ngữ của não bộ con người.",
+          "examples": [
+            {
+              "en": "The diplomat is a remarkable polyglot who speaks six languages.",
+              "vi": "Nhà ngoại giao là một người đa ngôn ngữ xuất sắc nói được sáu thứ tiếng."
+            },
+            {
+              "en": "Interviews with accomplished polyglots reveal that consistent daily habits matter far more than any mythical innate talent.",
+              "vi": "Các cuộc phỏng vấn với những người thông thạo nhiều ngôn ngữ cho thấy thói quen duy trì hằng ngày quan trọng hơn nhiều so với bất kỳ tài năng bẩm sinh thần kỳ nào."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "accomplished polyglot",
+              "vi": "người đa ngôn ngữ xuất sắc"
+            },
+            {
+              "phrase": "polyglot community",
+              "vi": "cộng đồng đa ngôn ngữ"
+            }
+          ],
+          "synonyms": [
+            "multilingual speaker",
+            "linguist"
+          ],
+          "antonyms": [
+            "monoglot",
+            "monolingual"
+          ],
+          "family": [
+            "polyglotism (n)"
+          ]
+        },
+        {
+          "word": "ambiguity",
+          "ipa": "/ˌæmbɪˈɡjuːəti/",
+          "pos": "n",
+          "meaning": "tính mơ hồ, đa nghĩa",
+          "example": "Legal contracts should be drafted to eliminate ambiguity.",
+          "example_vi": "Hợp đồng pháp lý nên được soạn thảo nhằm loại bỏ sự mơ hồ.",
+          "img": "⚖️",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ tình trạng một câu chữ hoặc tuyên bố có thể hiểu theo nhiều cách khác nhau ('avoid/eliminate/leave room for ambiguity', 'linguistic/moral ambiguity').",
+          "ieltsUse": "Writing Task 2 & Reading học thuật về luật pháp, văn chương, báo chí và giao tiếp chính sách (Band 8.0+).",
+          "pitfall": "Phân biệt 'ambiguity' (có thể hiểu theo hai hay nhiều nghĩa cụ thể khác nhau) với 'vagueness' (chung chung, thiếu chi tiết rõ ràng).",
+          "examples": [
+            {
+              "en": "Legal contracts should be drafted to eliminate ambiguity.",
+              "vi": "Hợp đồng pháp lý nên được soạn thảo nhằm loại bỏ sự mơ hồ."
+            },
+            {
+              "en": "While deliberate ambiguity can enrich poetry and fiction, it creates costly disputes when it appears in workplace regulations.",
+              "vi": "Trong khi sự đa nghĩa có chủ đích có thể làm giàu cho thơ ca và tiểu thuyết, nó lại gây ra những tranh chấp tốn kém khi xuất hiện trong quy định công sở."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "eliminate ambiguity",
+              "vi": "loại bỏ sự mơ hồ"
+            },
+            {
+              "phrase": "leave room for ambiguity",
+              "vi": "để lại kẽ hở gây hiểu nhiều nghĩa"
+            }
+          ],
+          "synonyms": [
+            "equivocation",
+            "double meaning",
+            "uncertainty"
+          ],
+          "antonyms": [
+            "clarity",
+            "precision"
+          ],
+          "family": [
+            "ambiguous (adj)",
+            "unambiguous (adj)",
+            "ambiguously (adv)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "linguistic diversity",
+          "ipa": "/lɪŋˈɡwɪstɪk daɪˈvɜːsəti/",
+          "meaning": "sự đa dạng ngôn ngữ",
+          "example": "Protecting linguistic diversity is vital for human heritage.",
+          "example_vi": "Bảo vệ sự đa dạng ngôn ngữ là điều thiết yếu đối với di sản nhân loại.",
+          "img": "🌈",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Cụm danh từ học thuật chuẩn mực thường đi với động từ 'preserve/protect/threaten/erode linguistic diversity' khi thảo luận toàn cầu hóa.",
+          "ieltsUse": "Cụm từ tủ Band 8.0+ cho Writing Task 2 về ngôn ngữ toàn cầu, toàn cầu hóa và bảo tồn văn hóa bản địa.",
+          "examples": [
+            {
+              "en": "Protecting linguistic diversity is vital for human heritage.",
+              "vi": "Bảo vệ sự đa dạng ngôn ngữ là điều thiết yếu đối với di sản nhân loại."
+            },
+            {
+              "en": "Critics warn that unchecked economic globalisation could erode linguistic diversity as younger generations abandon minority languages for career advancement.",
+              "vi": "Giới phê bình cảnh báo rằng toàn cầu hóa kinh tế không kiểm soát có thể làm xói mòn sự đa dạng ngôn ngữ khi thế hệ trẻ từ bỏ ngôn ngữ thiểu số để thăng tiến sự nghiệp."
+            }
+          ],
+          "synonyms": [
+            "language variety",
+            "multilingual heritage"
+          ]
+        },
+        {
+          "phrase": "endangered language",
+          "ipa": "/ɪnˈdeɪndʒəd ˈlæŋɡwɪdʒ/",
+          "meaning": "ngôn ngữ có nguy cơ tuyệt chủng",
+          "example": "Universities are documenting endangered languages before they vanish.",
+          "example_vi": "Các trường đại học đang ghi chép lại các ngôn ngữ có nguy cơ tuyệt chủng trước khi chúng biến mất.",
+          "img": "🕯️",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Dùng song song với khái niệm 'endangered species'; hay đi với động từ 'revitalise / document / safeguard / rescue an endangered language'.",
+          "ieltsUse": "Writing Task 2 kinh điển về việc chính phủ có nên chi tiền bảo tồn các ngôn ngữ ít người nói hay không (Band 8.0).",
+          "examples": [
+            {
+              "en": "Universities are documenting endangered languages before they vanish.",
+              "vi": "Các trường đại học đang ghi chép lại các ngôn ngữ có nguy cơ tuyệt chủng trước khi chúng biến mất."
+            },
+            {
+              "en": "Funding bilingual primary schools is widely regarded as the most effective long-term strategy for revitalising an endangered language.",
+              "vi": "Tài trợ cho các trường tiểu học song ngữ được xem rộng rãi là chiến lược dài hạn hiệu quả nhất để hồi sinh một ngôn ngữ có nguy cơ tuyệt chủng."
+            }
+          ],
+          "synonyms": [
+            "threatened tongue",
+            "dying language"
+          ]
+        },
+        {
+          "phrase": "cultural preservation",
+          "ipa": "/ˈkʌltʃərəl ˌprezəˈveɪʃn/",
+          "meaning": "sự bảo tồn văn hóa",
+          "example": "Language education plays a central role in cultural preservation.",
+          "example_vi": "Giáo dục ngôn ngữ đóng vai trò trung tâm trong việc bảo tồn văn hóa.",
+          "img": "🏺",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Cụm danh từ học thuật kết nối ngôn ngữ với truyền thống, lịch sử và bản sắc; đi với 'contribute to / promote / invest in cultural preservation'.",
+          "ieltsUse": "Writing Task 2 chủ đề Language, Heritage & Globalisation — giúp lập luận sắc bén và gắn kết chặt chẽ.",
+          "examples": [
+            {
+              "en": "Language education plays a central role in cultural preservation.",
+              "vi": "Giáo dục ngôn ngữ đóng vai trò trung tâm trong việc bảo tồn văn hóa."
+            },
+            {
+              "en": "Because folk songs, proverbs, and oral histories are embedded in local speech, supporting minority tongues is inseparable from cultural preservation.",
+              "vi": "Vì dân ca, tục ngữ và lịch sử truyền miệng gắn chặt trong lời nói địa phương, việc hỗ trợ ngôn ngữ thiểu số không thể tách rời khỏi công cuộc bảo tồn văn hóa."
+            }
+          ],
+          "synonyms": [
+            "heritage conservation",
+            "safeguarding cultural identity"
+          ]
+        },
+        {
+          "phrase": "convey subtle meaning",
+          "ipa": "/kənˈveɪ ˈsʌtl ˈmiːnɪŋ/",
+          "meaning": "truyền tải ý nghĩa tinh tế",
+          "example": "Skilled writers choose verbs carefully to convey subtle meaning.",
+          "example_vi": "Những cây bút lành nghề chọn động từ cẩn thận để truyền tải ý nghĩa tinh tế.",
+          "img": "✒️",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Động từ học thuật 'convey' đi với 'subtle meaning/nuances/emotions' để diễn tả khả năng truyền đạt những lớp nghĩa sâu kín vượt ra ngoài nghĩa đen.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về nghệ thuật viết lách, dịch thuật và ưu thế của giao tiếp trực tiếp (Band 8.0+).",
+          "pitfall": "Chú ý chữ 'b' trong 'subtle' là âm câm — phát âm là /ˈsʌtl/, KHÔNG đọc âm /b/.",
+          "examples": [
+            {
+              "en": "Skilled writers choose verbs carefully to convey subtle meaning.",
+              "vi": "Những cây bút lành nghề chọn động từ cẩn thận để truyền tải ý nghĩa tinh tế."
+            },
+            {
+              "en": "Automated translation tools are improving rapidly, yet they still lag behind human interpreters in their ability to convey subtle meaning and irony.",
+              "vi": "Các công cụ dịch tự động đang tiến bộ nhanh chóng, nhưng chúng vẫn tụt hậu so với phiên dịch viên con người ở khả năng truyền tải ý nghĩa tinh tế và sự châm biếm."
+            }
+          ],
+          "synonyms": [
+            "express nuanced ideas",
+            "communicate delicate shades of meaning"
+          ]
+        },
+        {
+          "phrase": "cross-cultural dialogue",
+          "ipa": "/ˌkrɒs ˈkʌltʃərəl ˈdaɪəlɒɡ/",
+          "meaning": "đối thoại liên văn hóa",
+          "example": "Student exchange programmes promote genuine cross-cultural dialogue.",
+          "example_vi": "Các chương trình trao đổi sinh viên thúc đẩy đối thoại liên văn hóa thực chất.",
+          "img": "🕊️",
+          "posVi": "Cụm danh từ không đếm được / đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ sự trao đổi tôn trọng, cởi mở giữa các cộng đồng khác văn hóa và ngôn ngữ; đi với động từ 'foster/encourage/facilitate cross-cultural dialogue'.",
+          "ieltsUse": "Cụm từ học thuật đẳng cấp Band 8.0+ cho Writing Task 2 về du lịch, du học, ngoại giao và xã hội đa văn hóa.",
+          "pitfall": "Trong văn viết Anh-Anh dùng 'dialogue' (không cắt '-ue' thành 'dialog' vốn dùng trong thuật ngữ tin học hoặc Anh-Mỹ).",
+          "examples": [
+            {
+              "en": "Student exchange programmes promote genuine cross-cultural dialogue.",
+              "vi": "Các chương trình trao đổi sinh viên thúc đẩy đối thoại liên văn hóa thực chất."
+            },
+            {
+              "en": "Learning another nation's language opens the door to meaningful cross-cultural dialogue and helps dismantle long-standing stereotypes.",
+              "vi": "Học ngôn ngữ của một quốc gia khác mở ra cánh cửa cho đối thoại liên văn hóa sâu sắc và giúp xóa bỏ những định kiến tồn tại lâu đời."
+            }
+          ],
+          "synonyms": [
+            "intercultural exchange",
+            "intercultural communication"
+          ]
+        }
+      ]
+    }
+  ]
+}

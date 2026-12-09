@@ -100,10 +100,15 @@ try {
   const consoleErrors = [];
   const pageErrors = [];
   const failedNet = [];
+  const isLocalStatic = /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?\b/i.test(urlArg);
   cdp.on((method, params) => {
     if (method === 'Runtime.consoleAPICalled' && params.type === 'error') consoleErrors.push(params.args.map((a) => a.value ?? a.description).join(' '));
     if (method === 'Runtime.exceptionThrown') pageErrors.push(params.exceptionDetails?.exception?.description || params.exceptionDetails?.text || 'exception');
-    if (method === 'Network.responseReceived' && params.response.status >= 400) failedNet.push(`${params.response.status} ${params.response.url}`);
+    if (method === 'Network.responseReceived' && params.response.status >= 400) {
+      if (!(isLocalStatic && /\/api\/(pulse|tts)\b/.test(params.response.url))) {
+        failedNet.push(`${params.response.status} ${params.response.url}`);
+      }
+    }
   });
 
   await cdp.send('Page.enable');
@@ -137,7 +142,7 @@ try {
   await cdp.send('Page.navigate', { url: urlArg });
   await sleep(2200);
   const st0 = await idbMeta();
-  assert(st0.meta.schemaVersion === 5, 'schemaVersion phải là 5, thực tế: ' + st0.meta.schemaVersion);
+  assert(st0.meta.schemaVersion === 7, 'schemaVersion phải là 7, thực tế: ' + st0.meta.schemaVersion);
   assert(st0.meta.seenCorrect && typeof st0.meta.seenCorrect === 'object', 'Thiếu meta.seenCorrect sau migrate');
   assert(Array.isArray(st0.meta.writings) && Array.isArray(st0.meta.speakings), 'Thiếu meta.writings / speakings sau migrate');
   assert(Array.isArray(st0.meta.reports) && 'weekPlan' in st0.meta, 'Thiếu meta.reports / weekPlan sau migrate');
@@ -397,7 +402,7 @@ try {
   await cdp.reload();
   await sleep(1500);
   const stMig = await idbMeta();
-  assert(stMig.meta.schemaVersion === 5, 'Migration v1.3 -> schemaVersion 5 thất bại');
+  assert(stMig.meta.schemaVersion === 7, 'Migration v1.3 -> schemaVersion 7 thất bại');
   assert(stMig.meta.seenCorrect && typeof stMig.meta.seenCorrect === 'object', 'Migration thiếu seenCorrect');
   assert(Array.isArray(stMig.meta.writings) && Array.isArray(stMig.meta.speakings), 'Migration thiếu writings/speakings');
   assert(Array.isArray(stMig.meta.reports) && 'weekPlan' in stMig.meta, 'Migration thiếu reports/weekPlan');

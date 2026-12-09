@@ -87,10 +87,43 @@ export async function importLesson(obj) {
     if (old) for (const k of ['due', 'interval', 'ease', 'reps', 'lapses', 'seen', 'last', 'created']) if (old[k] !== undefined) merged[k] = old[k];
     const i = cards.findIndex((x) => x.id === c.id); i >= 0 ? (cards[i] = merged) : cards.push(merged);
   };
+  const normEx = (v) => {
+    if (Array.isArray(v.examples) && v.examples.length) {
+      return v.examples.map((x) => typeof x === 'string' ? { en: x, vi: '' } : { en: x.en || x.example || '', vi: x.vi || x.example_vi || '' }).filter((x) => x.en);
+    }
+    return v.example ? [{ en: v.example, vi: v.example_vi || v.exampleVi || '' }] : [];
+  };
+  const normCol = (v) => Array.isArray(v.collocs)
+    ? v.collocs.map((x) => typeof x === 'string' ? { phrase: x, vi: '' } : { phrase: x.phrase || x.en || '', vi: x.vi || x.meaning || '', ex: x.ex || x.example || '' }).filter((x) => x.phrase)
+    : [];
+  const normList = (a) => Array.isArray(a) ? a.map((x) => String(x || '').trim()).filter(Boolean) : [];
   for (const L of lessons) {
     const lesson = String(L.lesson || L.title || 'Bài ' + dstr()).trim();
-    for (const v of L.vocab || L.vocabulary || []) addCard({ type: 'vocab', lesson, front: v.word || v.term || v.front, back: v.meaning || v.vi || v.back, ipa: v.ipa || '', pos: v.pos || '', example: v.example || '', exampleVi: v.example_vi || v.exampleVi || '', note: v.note || '', img: v.img || '' });
-    for (const v of L.collocations || L.collocation || []) addCard({ type: 'colloc', lesson, front: v.phrase || v.collocation || v.front, back: v.meaning || v.vi || v.back, example: v.example || '', exampleVi: v.example_vi || v.exampleVi || '', note: v.note || '', img: v.img || '' });
+    const lvDef = L.level || '';
+    for (const v of L.vocab || L.vocabulary || []) {
+      const exs = normEx(v);
+      addCard({
+        type: 'vocab', lesson, front: v.word || v.term || v.front, back: v.meaning || v.vi || v.back,
+        ipa: v.ipa || '', pos: v.pos || '', posVi: v.posVi || v.pos_vi || '', level: v.level || lvDef,
+        register: v.register || '', usage: v.usage || v.explain || '', ieltsUse: v.ieltsUse || v.ielts_use || '',
+        pitfall: v.pitfall || '', examples: exs,
+        example: v.example || exs[0]?.en || '', exampleVi: v.example_vi || v.exampleVi || exs[0]?.vi || '',
+        collocs: normCol(v), synonyms: normList(v.synonyms), antonyms: normList(v.antonyms), family: normList(v.family || v.wordFamily),
+        note: v.note || '', img: v.img || '',
+      });
+    }
+    for (const v of L.collocations || L.collocation || []) {
+      const exs = normEx(v);
+      addCard({
+        type: 'colloc', lesson, front: v.phrase || v.collocation || v.front, back: v.meaning || v.vi || v.back,
+        ipa: v.ipa || '', pos: v.pos || 'colloc', posVi: v.posVi || v.pos_vi || 'Cụm từ cố định', level: v.level || lvDef,
+        register: v.register || '', usage: v.usage || v.explain || '', ieltsUse: v.ieltsUse || v.ielts_use || '',
+        pitfall: v.pitfall || '', examples: exs,
+        example: v.example || exs[0]?.en || '', exampleVi: v.example_vi || v.exampleVi || exs[0]?.vi || '',
+        collocs: normCol(v), synonyms: normList(v.synonyms), antonyms: normList(v.antonyms), family: normList(v.family),
+        note: v.note || '', img: v.img || '',
+      });
+    }
     for (const g of L.grammar || []) {
       const gid = 'grammar|' + norm(lesson + ' ' + g.title);
       texts.push({ id: gid, kind: 'grammar', lesson, title: g.title, text: g.rule || g.explain || '', examples: g.examples || [] });

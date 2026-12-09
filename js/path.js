@@ -10,6 +10,7 @@ import { all, getMeta, setMeta, putMany, settings } from './db.js';
 import { importLesson } from './srs.js';
 import { loadCourse } from './grammar.js';
 import { esc } from './utils.js';
+import { lessonStarTotal } from './lesson-loop.js';
 
 let IDX = null; const TOPICS = {};
 export async function curIndex() { if (!IDX) { const r = await fetch('./data/curriculum/index.json'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); } return IDX; }
@@ -32,6 +33,7 @@ export async function buildPath(tier = 0) {
   const idx = await curIndex(); let C = null; try { C = await loadCourse(); } catch { /* không tải được ngữ pháp: lộ trình chỉ có chủ đề */ }
   const start = await pathStart(tier); const lvs = Object.keys(idx.levels); const s0 = Math.max(0, lvs.indexOf(start));
   const P = { done: {}, ...(await getMeta('gcourse', {})) };
+  const starMap = (await getMeta('lessonStars', {})) || {};
   const by = {}; for (const c of await all('cards')) (by[c.lesson] ||= []).push(c);
   const steps = []; let carry = [];
   lvs.forEach((lv, li) => {
@@ -44,7 +46,8 @@ export async function buildPath(tier = 0) {
       while (gi < g.length && gi < Math.round((ti + 1) * ratio)) steps.push(gram(g[gi++]));
       const m = t.levels[lv]; const name = lessonName(t, lv); const cs = by[name] || [];
       const total = m.vocab + m.colloc; const learned = cs.filter((c) => c.seen).length;
-      steps.push({ kind: 'topic', key: `t:${t.id}:${lv}`, lv, t, name, title: t.vi, em: t.emoji, total, have: cs.length, learned, done: cs.length >= total && learned >= total });
+      const stars = lessonStarTotal(starMap[name]);
+      steps.push({ kind: 'topic', key: `t:${t.id}:${lv}`, lv, t, name, title: t.vi, em: t.emoji, total, have: cs.length, learned, stars, done: (cs.length >= total && learned >= total) || !!starMap[name]?.skipped });
     });
     while (gi < g.length) steps.push(gram(g[gi++]));
   });
@@ -93,7 +96,7 @@ export async function pathSummary(tier = 0) {
 }
 
 const stepSub = (s) => s.kind === 'gram' ? `Ngữ pháp · bài ${s.no}`
-  : s.have ? `${s.total} từ và cụm · đã học ${Math.min(s.learned, s.total)}/${s.total}` : `${s.total} từ và cụm · tự thêm khi tới lượt`;
+  : s.have ? `${s.total} từ và cụm · đã học ${Math.min(s.learned, s.total)}/${s.total}${s.stars ? ` · ★${s.stars}/10` : ''}` : `${s.total} từ và cụm · tự thêm khi tới lượt${s.stars ? ` · ★${s.stars}/10` : ''}`;
 const stepTag = (s) => s.done ? '<span class="tag green">✓ Xong</span>' : s.cur ? '<span class="tag blue">Đang học</span>' : s.have ? '<span class="tag">Đã thêm</span>' : '';
 
 // Màn Lộ trình học. ctx = { go, state, tier }

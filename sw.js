@@ -1,7 +1,9 @@
 // Service worker: chạy offline + nhắc học nền (Android Chrome, nếu máy cho phép).
-const VERSION = 'ielts-v63';
+const VERSION = 'ielts-v67';
 // Gói hình game lưu ở kho riêng: đổi mã app (VERSION) không phải tải lại hình. Sửa hình thì tăng số này.
 const ASSET_CACHE = 'ielts-assets-v2';
+// Kho âm thanh Neural HD lưu bền vững qua các bản cập nhật app
+const TTS_CACHE = 'ielts-tts-v1';
 // Mô hình 3D: lưu sẵn vào kho hình lúc cài (thiếu mới tải), không tải lại mỗi lần đổi VERSION
 const MODELS = [
   './assets/w3d/world.glb', './assets/w3d/weapons.glb', './assets/w3d/creatures.glb', './assets/w3d/mobanims.glb', './assets/w3d/mobarms.glb', './assets/w3d/skel_minion.glb', './assets/w3d/skel_warrior.glb', './assets/w3d/skel_rogue.glb', './assets/w3d/skel_mage.glb', './assets/w3d/anims.glb', './assets/w3d/knight.glb', './assets/w3d/barbarian.glb', './assets/w3d/mage.glb', './assets/w3d/rogue.glb', './assets/w3d/rogue_hooded.glb',
@@ -9,7 +11,7 @@ const MODELS = [
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './js/balance.js', './js/utils.js', './js/db.js', './js/migrate.js',
-  './js/speech.js', './js/srs.js', './js/reminders.js', './js/vocab-feed.js', './js/chart.js', './js/weekplan.js', './js/rpg-art.js', './js/rpg-data.js', './js/rpg-store.js', './js/grammar.js', './js/grammar-art.js', './js/path.js', './js/reading.js', './js/write-build.js', './js/pulse.js',
+  './js/speech.js', './js/srs.js', './js/reminders.js', './js/vocab-feed.js', './js/chart.js', './js/weekplan.js', './js/rpg-art.js', './js/rpg-data.js', './js/rpg-store.js', './js/grammar.js', './js/grammar-art.js', './js/path.js', './js/reading.js', './js/write-build.js', './js/pulse.js', './js/vocab-card.js', './js/lesson-loop.js',
   './js/world3d.js', './js/w3d/scenery.js', './js/w3d/input.js', './js/w3d/actors.js', './js/w3d/gear.js', './js/w3d/npcs.js', './js/w3d/looks.js', './js/w3d/fx.js', './js/w3d/puzzles.js', './js/w3d/adventure.js', './js/w3d/advmap.js', './js/w3d/beasts.js', './js/w3d/realms.js', './js/w3d/ambient.js', './js/w3d/sandbox.js', './js/w3d/story.js', './js/about.js', './world3d.css',
   './vendor/three/three.module.min.js', './vendor/three/three.core.js', './vendor/three/addons/utils/BufferGeometryUtils.js', './vendor/three/addons/loaders/GLTFLoader.js', './vendor/three/addons/utils/SkeletonUtils.js',
   './icons/favicon-64.png', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
@@ -28,7 +30,7 @@ self.addEventListener('install', (e) => {
 });
 self.addEventListener('message', (e) => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== ASSET_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== ASSET_CACHE && k !== TTS_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 // Lấy từ bộ nhớ đệm trước (nhanh, offline), đồng thời tải bản mới về cho lần mở sau.

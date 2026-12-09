@@ -4,18 +4,20 @@
   "source": [
     "docs/SPEC.md",
     "docs/PLAN.md",
-    "docs/brainstorm/session-2026-12-07.md"
+    "docs/SPEC-VOCAB-V2.md",
+    "docs/brainstorm/session-2026-12-07.md",
+    "docs/brainstorm/session-2026-12-08.md"
   ],
-  "current_phase": "content-packs",
-  "current_task": "done",
-  "status": "v1.43.0_deployed",
-  "next_action": "v1.43.0 (ielts-v59) da len main/Vercel: go xay khoi; Ban do the gioi (dich chuyen); cau do O chu & Cau ca chu; lam dep Cua hang + Lo ren 3D. Viec tiep: nguoi hoc trai nghiem, gom phan hoi.",
+  "current_phase": "deep-vocab-v2",
+  "current_task": "v1.49.0_ready",
+  "status": "v1.49.0_ready_for_main",
+  "next_action": "v1.49.0 (ielts-v67, schema v7) da hoan tat 25 chu de IELTS (1.300 muc chuan 8 chieu), vong hoc 10 sao, giong doc Neural HD (/api/tts) va sua 5 muc vp-audit (BUG-12..14, ENH-12..13). Cho nguoi hoc xac nhan gop/day main len Vercel.",
   "constraints": [
-    "100% tài nguyên điện thoại (IndexedDB + Cache Storage), KHÔNG đám mây, KHÔNG backend, KHÔNG API",
-    "Kết nối Claude chỉ qua trao đổi báo cáo & nhập JSON",
-    "Không đẩy main khi chưa hỏi người học",
-    "Tăng VERSION trong sw.js mỗi thay đổi",
-    "Không cộng điểm khi chưa làm xong việc"
+    "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse va /api/tts (khong luu du lieu nguoi hoc tren server)",
+    "Ket noi Claude qua trao doi bao cao & nhap JSON",
+    "Khong day main khi chua hoi nguoi hoc",
+    "Tang dong bo APP_VERSION (js/balance.js) va VERSION (sw.js) moi thay doi",
+    "Khong cong diem khi chua lam xong viec"
   ],
   "cancelled_phases": [
     "05-may-chu-tuy-chon"

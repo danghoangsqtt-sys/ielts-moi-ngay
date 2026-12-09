@@ -1,0 +1,2018 @@
+{
+  "topic": "fashion",
+  "vi": "Thời trang và phong cách",
+  "en": "Fashion & Lifestyle",
+  "emoji": "👗",
+  "lessons": [
+    {
+      "lesson": "Fashion & Lifestyle · A2",
+      "topic": "fashion",
+      "level": "A2",
+      "vocab": [
+        {
+          "word": "outfit",
+          "ipa": "/ˈaʊtfɪt/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "bộ quần áo phối với nhau cho một dịp",
+          "usage": "Danh từ đếm được: 'a new outfit', 'a casual outfit'; chỉ cả bộ đồ mặc cùng lúc chứ không phải một món lẻ.",
+          "ieltsUse": "Dùng trong Speaking Part 1 (Clothes) khi miêu tả bộ đồ yêu thích hoặc đồ mặc đi dự tiệc.",
+          "pitfall": "Không nói 'an outfits' hay dùng cho một chiếc áo đơn lẻ — một chiếc áo là 'a top/shirt'.",
+          "example": "She wore a lovely outfit to the wedding.",
+          "example_vi": "Cô ấy mặc một bộ đồ rất đẹp đến đám cưới.",
+          "examples": [
+            {
+              "en": "She wore a lovely outfit to the wedding.",
+              "vi": "Cô ấy mặc một bộ đồ rất đẹp đến đám cưới."
+            },
+            {
+              "en": "I spent an hour choosing an outfit for the interview.",
+              "vi": "Tôi mất một tiếng để chọn bộ đồ cho buổi phỏng vấn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a casual outfit",
+              "vi": "bộ đồ thường ngày"
+            },
+            {
+              "phrase": "pick an outfit",
+              "vi": "chọn bộ đồ"
+            }
+          ],
+          "synonyms": [
+            "clothes set",
+            "ensemble"
+          ],
+          "family": [
+            "outfitter (n)"
+          ],
+          "img": "👚"
+        },
+        {
+          "word": "sleeve",
+          "ipa": "/sliːv/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "tay áo",
+          "usage": "Danh từ đếm được, thường xuất hiện trong 'long/short sleeves' và tính từ ghép 'long-sleeved shirt'.",
+          "ieltsUse": "Hữu ích trong Speaking Part 1 để tả quần áo mình thích mặc theo mùa.",
+          "example": "This shirt has short sleeves, so it is perfect for summer.",
+          "example_vi": "Chiếc áo này có tay ngắn nên rất hợp với mùa hè.",
+          "examples": [
+            {
+              "en": "This shirt has short sleeves, so it is perfect for summer.",
+              "vi": "Chiếc áo này có tay ngắn nên rất hợp với mùa hè."
+            },
+            {
+              "en": "He rolled up his sleeves before washing the dishes.",
+              "vi": "Anh ấy xắn tay áo lên trước khi rửa bát."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "long sleeves",
+              "vi": "tay dài"
+            },
+            {
+              "phrase": "roll up your sleeves",
+              "vi": "xắn tay áo"
+            }
+          ],
+          "family": [
+            "sleeveless (adj)",
+            "sleeved (adj)"
+          ],
+          "img": "👕"
+        },
+        {
+          "word": "fit",
+          "ipa": "/fɪt/",
+          "pos": "v",
+          "posVi": "Ngoại động từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "vừa vặn (về kích cỡ)",
+          "usage": "Động từ không cần 'to be': 'This jacket fits me'. Quá khứ là 'fitted' (Anh) hoặc 'fit' (Mỹ); khác với 'suit' (hợp phong cách).",
+          "ieltsUse": "Dùng trong Speaking Part 1–2 khi kể về việc mua sắm quần áo hoặc đổi trả.",
+          "pitfall": "Dễ nhầm 'fit' (vừa kích cỡ) với 'suit' (hợp với vẻ ngoài); nói 'The colour suits you', không nói 'fits you'.",
+          "example": "These jeans do not fit me any more.",
+          "example_vi": "Chiếc quần jean này không còn vừa với tôi nữa.",
+          "examples": [
+            {
+              "en": "These jeans do not fit me any more.",
+              "vi": "Chiếc quần jean này không còn vừa với tôi nữa."
+            },
+            {
+              "en": "Does the dress fit you properly?",
+              "vi": "Chiếc váy này có vừa với bạn không?"
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "fit perfectly",
+              "vi": "vừa như in"
+            },
+            {
+              "phrase": "try on to see if it fits",
+              "vi": "mặc thử xem có vừa không"
+            }
+          ],
+          "synonyms": [
+            "be the right size"
+          ],
+          "antonyms": [
+            "be too tight"
+          ],
+          "family": [
+            "fitting (n)",
+            "fitted (adj)"
+          ],
+          "img": "📏"
+        },
+        {
+          "word": "pattern",
+          "ipa": "/ˈpætən/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "họa tiết trên vải",
+          "usage": "Danh từ đếm được: 'a floral pattern', 'a striped pattern'. Cũng có nghĩa 'mẫu thức' nói chung.",
+          "ieltsUse": "Dùng để miêu tả quần áo hoặc đồ vật trong Speaking Part 2 một cách chi tiết hơn.",
+          "example": "I like the blue pattern on your scarf.",
+          "example_vi": "Tôi thích họa tiết màu xanh trên chiếc khăn của bạn.",
+          "examples": [
+            {
+              "en": "I like the blue pattern on your scarf.",
+              "vi": "Tôi thích họa tiết màu xanh trên chiếc khăn của bạn."
+            },
+            {
+              "en": "The curtains have a bold flower pattern.",
+              "vi": "Những tấm rèm có họa tiết hoa nổi bật."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a floral pattern",
+              "vi": "họa tiết hoa"
+            },
+            {
+              "phrase": "a striped pattern",
+              "vi": "họa tiết kẻ sọc"
+            }
+          ],
+          "synonyms": [
+            "design",
+            "print"
+          ],
+          "antonyms": [
+            "plain"
+          ],
+          "family": [
+            "patterned (adj)"
+          ],
+          "img": "🎨"
+        },
+        {
+          "word": "wear",
+          "ipa": "/weə/",
+          "pos": "v",
+          "posVi": "Ngoại động từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "mặc, đeo, mang (quần áo, phụ kiện)",
+          "usage": "Bất quy tắc: wear – wore – worn. Dùng cho quần áo, giày, kính, đồng hồ, nước hoa; nhấn mạnh trạng thái đang mặc.",
+          "ieltsUse": "Cực kỳ cơ bản cho Speaking Part 1 (Clothes) khi nói thường mặc gì vào các dịp.",
+          "pitfall": "Phân biệt 'wear' (trạng thái đang mặc) và 'put on' (hành động mặc vào); không nói 'I am wearing on a coat'.",
+          "example": "I usually wear jeans and a T-shirt at weekends.",
+          "example_vi": "Cuối tuần tôi thường mặc quần jean và áo phông.",
+          "examples": [
+            {
+              "en": "I usually wear jeans and a T-shirt at weekends.",
+              "vi": "Cuối tuần tôi thường mặc quần jean và áo phông."
+            },
+            {
+              "en": "She never wears a watch.",
+              "vi": "Cô ấy không bao giờ đeo đồng hồ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "wear a uniform",
+              "vi": "mặc đồng phục"
+            },
+            {
+              "phrase": "wear glasses",
+              "vi": "đeo kính"
+            }
+          ],
+          "synonyms": [
+            "have on"
+          ],
+          "antonyms": [
+            "take off"
+          ],
+          "family": [
+            "wearer (n)",
+            "wearable (adj)"
+          ],
+          "img": "🧥"
+        },
+        {
+          "word": "cotton",
+          "ipa": "/ˈkɒtn/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "vải bông, cô-tông",
+          "usage": "Danh từ không đếm được khi chỉ chất liệu: 'made of cotton', '100% cotton'. Cũng dùng như tính từ: 'a cotton shirt'.",
+          "ieltsUse": "Dùng khi nói về chất liệu quần áo trong Speaking hoặc thông tin sản phẩm.",
+          "pitfall": "Không nói 'a cotton' để chỉ chất liệu; phải nói 'some cotton' hoặc 'made of cotton'.",
+          "example": "This T-shirt is made of soft cotton.",
+          "example_vi": "Chiếc áo phông này làm bằng cotton mềm.",
+          "examples": [
+            {
+              "en": "This T-shirt is made of soft cotton.",
+              "vi": "Chiếc áo phông này làm bằng cotton mềm."
+            },
+            {
+              "en": "Cotton is ideal for hot and humid weather.",
+              "vi": "Vải cotton rất lý tưởng cho thời tiết nóng ẩm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "pure cotton",
+              "vi": "cotton nguyên chất"
+            },
+            {
+              "phrase": "a cotton shirt",
+              "vi": "áo sơ mi cotton"
+            }
+          ],
+          "antonyms": [
+            "synthetic fabric"
+          ],
+          "family": [
+            "cottony (adj)"
+          ],
+          "img": "🧵"
+        },
+        {
+          "word": "sale",
+          "ipa": "/seɪl/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "đợt giảm giá, bán hạ giá",
+          "usage": "Dùng 'be on sale' (đang giảm giá – Anh/Mỹ có khác nghĩa) và 'the January sales'. Đếm được khi chỉ đợt giảm giá.",
+          "ieltsUse": "Thường gặp trong Speaking Part 1 (Shopping) và Listening khi nghe thông báo cửa hàng.",
+          "pitfall": "Ở Mỹ 'on sale' nghĩa là giảm giá, còn Anh thường nói 'in the sale'; 'for sale' chỉ là đang được rao bán.",
+          "example": "There is a big sale at my favourite shop this weekend.",
+          "example_vi": "Cuối tuần này cửa hàng yêu thích của tôi có đợt giảm giá lớn.",
+          "examples": [
+            {
+              "en": "There is a big sale at my favourite shop this weekend.",
+              "vi": "Cuối tuần này cửa hàng yêu thích của tôi có đợt giảm giá lớn."
+            },
+            {
+              "en": "I bought this coat in the winter sale.",
+              "vi": "Tôi mua chiếc áo khoác này trong đợt giảm giá mùa đông."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a summer sale",
+              "vi": "đợt giảm giá mùa hè"
+            },
+            {
+              "phrase": "in the sale",
+              "vi": "trong đợt giảm giá"
+            }
+          ],
+          "synonyms": [
+            "discount",
+            "reduction"
+          ],
+          "family": [
+            "sales assistant (n)"
+          ],
+          "img": "🏷️"
+        },
+        {
+          "word": "comfortable",
+          "ipa": "/ˈkʌmftəbl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "thoải mái, dễ chịu khi mặc",
+          "usage": "Tính từ 3 âm tiết phát âm gọn /ˈkʌmf-tə-bl/; dùng cho quần áo, giày, ghế: 'comfortable shoes'.",
+          "ieltsUse": "Dùng lập luận trong Speaking về lý do chọn quần áo: thích sự thoải mái hơn vẻ ngoài.",
+          "pitfall": "Dễ viết sai chính tả thành 'comfertable'; phát âm không đọc rõ âm 'or'.",
+          "example": "I prefer comfortable shoes to fashionable ones.",
+          "example_vi": "Tôi thích giày thoải mái hơn là giày hợp mốt.",
+          "examples": [
+            {
+              "en": "I prefer comfortable shoes to fashionable ones.",
+              "vi": "Tôi thích giày thoải mái hơn là giày hợp mốt."
+            },
+            {
+              "en": "This sweater is warm and very comfortable.",
+              "vi": "Chiếc áo len này ấm và rất dễ chịu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "feel comfortable",
+              "vi": "cảm thấy thoải mái"
+            },
+            {
+              "phrase": "comfortable clothes",
+              "vi": "quần áo thoải mái"
+            }
+          ],
+          "synonyms": [
+            "cosy",
+            "relaxed"
+          ],
+          "antonyms": [
+            "uncomfortable"
+          ],
+          "family": [
+            "comfort (n)",
+            "comfortably (adv)"
+          ],
+          "img": "🛋️"
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "try on",
+          "ipa": "/traɪ ɒn/",
+          "posVi": "Cụm từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "mặc thử (quần áo)",
+          "usage": "Cụm động từ tách được: 'try on a dress' hoặc 'try it on'; đại từ phải đứng giữa.",
+          "ieltsUse": "Hay gặp trong Speaking Part 1 khi kể về đi mua sắm, và trong hội thoại ở cửa hàng.",
+          "pitfall": "Không nói 'try on it' — đúng là 'try it on'.",
+          "example": "Can I try on this jacket, please?",
+          "example_vi": "Cho tôi mặc thử chiếc áo khoác này được không?",
+          "examples": [
+            {
+              "en": "Can I try on this jacket, please?",
+              "vi": "Cho tôi mặc thử chiếc áo khoác này được không?"
+            },
+            {
+              "en": "She tried on five dresses before choosing one.",
+              "vi": "Cô ấy thử năm chiếc váy trước khi chọn một chiếc."
+            }
+          ],
+          "synonyms": [
+            "test the fit"
+          ],
+          "img": "🪞"
+        },
+        {
+          "phrase": "go shopping",
+          "ipa": "/ɡəʊ ˈʃɒpɪŋ/",
+          "posVi": "Cụm từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "đi mua sắm",
+          "usage": "Dùng 'go shopping' cho hoạt động chung, 'go shopping for + món đồ', không thêm 'to'.",
+          "ieltsUse": "Cụm cơ bản cho Speaking Part 1 (Shopping): nói về tần suất và nơi hay đi.",
+          "pitfall": "Không nói 'go to shopping' — bỏ 'to'.",
+          "example": "We go shopping every Saturday afternoon.",
+          "example_vi": "Chúng tôi đi mua sắm vào mỗi chiều thứ Bảy.",
+          "examples": [
+            {
+              "en": "We go shopping every Saturday afternoon.",
+              "vi": "Chúng tôi đi mua sắm vào mỗi chiều thứ Bảy."
+            },
+            {
+              "en": "I went shopping for a gift yesterday.",
+              "vi": "Hôm qua tôi đi mua sắm để chọn quà."
+            }
+          ],
+          "synonyms": [
+            "do some shopping"
+          ],
+          "img": "🛍️"
+        },
+        {
+          "phrase": "in fashion",
+          "ipa": "/ɪn ˈfæʃn/",
+          "posVi": "Cụm từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "đang thịnh hành, hợp mốt",
+          "usage": "Dùng làm vị ngữ: 'Short skirts are in fashion'; trái nghĩa là 'out of fashion'. Không có 'a' phía trước 'fashion'.",
+          "ieltsUse": "Dùng trong Speaking Part 1–2 khi nói về xu hướng thời trang hiện nay.",
+          "pitfall": "Không nói 'in the fashion' khi muốn nói thịnh hành; dùng 'in fashion' hoặc 'in style'.",
+          "example": "Bright colours are in fashion this summer.",
+          "example_vi": "Màu sắc tươi sáng đang thịnh hành vào mùa hè này.",
+          "examples": [
+            {
+              "en": "Bright colours are in fashion this summer.",
+              "vi": "Màu sắc tươi sáng đang thịnh hành vào mùa hè này."
+            },
+            {
+              "en": "Wide trousers are back in fashion.",
+              "vi": "Quần ống rộng đang quay trở lại thời thượng."
+            }
+          ],
+          "synonyms": [
+            "in style",
+            "trendy"
+          ],
+          "img": "✨"
+        },
+        {
+          "phrase": "casual clothes",
+          "ipa": "/ˈkæʒuəl kləʊðz/",
+          "posVi": "Cụm từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "quần áo thường ngày, giản dị",
+          "usage": "'Clothes' luôn ở dạng số nhiều, đi với động từ số nhiều: 'casual clothes are comfortable'.",
+          "ieltsUse": "Dùng để so sánh với đồng phục hoặc đồ công sở trong Speaking và Writing Task 2 về đồng phục.",
+          "pitfall": "'Clothes' không có dạng số ít; không nói 'a clothes' — dùng 'a piece of clothing'.",
+          "example": "Students at my school wear casual clothes on Fridays.",
+          "example_vi": "Học sinh trường tôi mặc quần áo thường vào thứ Sáu.",
+          "examples": [
+            {
+              "en": "Students at my school wear casual clothes on Fridays.",
+              "vi": "Học sinh trường tôi mặc quần áo thường vào thứ Sáu."
+            },
+            {
+              "en": "I wear casual clothes when I am not at work.",
+              "vi": "Tôi mặc đồ giản dị khi không đi làm."
+            }
+          ],
+          "synonyms": [
+            "everyday clothes"
+          ],
+          "img": "👖"
+        },
+        {
+          "phrase": "a pair of",
+          "ipa": "/ə peər əv/",
+          "posVi": "Cụm từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "một đôi / một chiếc (quần, giày, kính)",
+          "usage": "Dùng với đồ có hai phần: 'a pair of jeans/shoes/glasses'; động từ chia theo 'pair' (số ít).",
+          "ieltsUse": "Cần để nói đúng khi miêu tả đồ mua sắm trong Speaking và Listening.",
+          "pitfall": "Không nói 'a jeans' hay 'a trousers'; phải nói 'a pair of jeans'.",
+          "example": "I bought a pair of trainers yesterday.",
+          "example_vi": "Hôm qua tôi mua một đôi giày thể thao.",
+          "examples": [
+            {
+              "en": "I bought a pair of trainers yesterday.",
+              "vi": "Hôm qua tôi mua một đôi giày thể thao."
+            },
+            {
+              "en": "She lost a pair of glasses on the bus.",
+              "vi": "Cô ấy làm mất một chiếc kính trên xe buýt."
+            }
+          ],
+          "synonyms": [],
+          "img": "👟"
+        }
+      ]
+    },
+    {
+      "lesson": "Fashion & Lifestyle · B1",
+      "topic": "fashion",
+      "level": "B1",
+      "vocab": [
+        {
+          "word": "trend",
+          "ipa": "/trend/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "xu hướng, trào lưu",
+          "usage": "Danh từ đếm được: 'a growing trend', 'follow the latest trends'; dùng được cả trong thời trang và dữ liệu thống kê.",
+          "ieltsUse": "Cực hữu ích cho Writing Task 1 (mô tả xu hướng) và Speaking Part 3 về thời trang.",
+          "pitfall": "Phân biệt 'trend' (xu hướng chung, kéo dài) với 'fad' (cơn sốt ngắn ngủi).",
+          "example": "Social media drives many fashion trends today.",
+          "example_vi": "Mạng xã hội thúc đẩy nhiều xu hướng thời trang ngày nay.",
+          "examples": [
+            {
+              "en": "Social media drives many fashion trends today.",
+              "vi": "Mạng xã hội thúc đẩy nhiều xu hướng thời trang ngày nay."
+            },
+            {
+              "en": "There is a growing trend towards second-hand clothing.",
+              "vi": "Có xu hướng ngày càng tăng là mua quần áo cũ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "follow the latest trends",
+              "vi": "chạy theo xu hướng mới nhất"
+            },
+            {
+              "phrase": "set a trend",
+              "vi": "khởi xướng xu hướng"
+            }
+          ],
+          "synonyms": [
+            "tendency",
+            "movement"
+          ],
+          "family": [
+            "trendy (adj)",
+            "trendsetter (n)"
+          ],
+          "img": "📈"
+        },
+        {
+          "word": "stylish",
+          "ipa": "/ˈstaɪlɪʃ/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "sành điệu, phong cách, hợp thời trang",
+          "usage": "Tính từ khen cả người lẫn đồ vật: 'a stylish coat', 'a stylish young man'; mạnh hơn 'nice'.",
+          "ieltsUse": "Dùng để nâng cấp từ vựng miêu tả người hoặc quần áo trong Speaking Part 2.",
+          "pitfall": "Không nhầm với 'style' (danh từ); 'stylish' luôn mang nghĩa tích cực.",
+          "example": "My aunt always looks very stylish.",
+          "example_vi": "Dì tôi lúc nào trông cũng rất sành điệu.",
+          "examples": [
+            {
+              "en": "My aunt always looks very stylish.",
+              "vi": "Dì tôi lúc nào trông cũng rất sành điệu."
+            },
+            {
+              "en": "He bought a stylish leather jacket.",
+              "vi": "Anh ấy mua một chiếc áo khoác da rất phong cách."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "look stylish",
+              "vi": "trông sành điệu"
+            },
+            {
+              "phrase": "a stylish outfit",
+              "vi": "bộ đồ phong cách"
+            }
+          ],
+          "synonyms": [
+            "chic",
+            "fashionable"
+          ],
+          "antonyms": [
+            "dowdy",
+            "scruffy"
+          ],
+          "family": [
+            "style (n)",
+            "stylishly (adv)"
+          ],
+          "img": "😎"
+        },
+        {
+          "word": "brand",
+          "ipa": "/brænd/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "thương hiệu, nhãn hiệu",
+          "usage": "Danh từ đếm được: 'a famous brand', 'brand name'; cũng dùng 'brand loyalty' (lòng trung thành thương hiệu).",
+          "ieltsUse": "Dùng trong Writing Task 2 về quảng cáo, tiêu dùng và tâm lý thích hàng hiệu.",
+          "pitfall": "Không nhầm 'brand' (nhãn hàng) với 'label' (nhãn mác trên sản phẩm) dù hay dùng thay nhau.",
+          "example": "Many teenagers only buy famous brands.",
+          "example_vi": "Nhiều thiếu niên chỉ mua những thương hiệu nổi tiếng.",
+          "examples": [
+            {
+              "en": "Many teenagers only buy famous brands.",
+              "vi": "Nhiều thiếu niên chỉ mua những thương hiệu nổi tiếng."
+            },
+            {
+              "en": "This brand is known for its high-quality sportswear.",
+              "vi": "Thương hiệu này nổi tiếng với đồ thể thao chất lượng cao."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a well-known brand",
+              "vi": "thương hiệu nổi tiếng"
+            },
+            {
+              "phrase": "brand loyalty",
+              "vi": "sự trung thành thương hiệu"
+            }
+          ],
+          "synonyms": [
+            "label",
+            "make"
+          ],
+          "family": [
+            "branded (adj)",
+            "rebrand (v)"
+          ],
+          "img": "🏷️"
+        },
+        {
+          "word": "afford",
+          "ipa": "/əˈfɔːd/",
+          "pos": "v",
+          "posVi": "Ngoại động từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "có đủ tiền để mua / có khả năng chi trả",
+          "usage": "Thường đi với 'can/could' và 'to V': 'I can't afford to buy it'. Không dùng ở thì tiếp diễn.",
+          "ieltsUse": "Hữu ích cho Writing Task 2 về giá cả, bất bình đẳng thu nhập và tiêu dùng.",
+          "pitfall": "Không nói 'afford for something' hay 'afford buying'; dùng 'afford to buy'.",
+          "example": "I cannot afford to buy designer clothes.",
+          "example_vi": "Tôi không đủ tiền mua quần áo hàng hiệu.",
+          "examples": [
+            {
+              "en": "I cannot afford to buy designer clothes.",
+              "vi": "Tôi không đủ tiền mua quần áo hàng hiệu."
+            },
+            {
+              "en": "Fast fashion lets people afford new outfits every week.",
+              "vi": "Thời trang nhanh giúp mọi người đủ tiền mua đồ mới mỗi tuần."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "can afford to",
+              "vi": "có đủ khả năng để"
+            },
+            {
+              "phrase": "hardly afford",
+              "vi": "khó mà đủ tiền"
+            }
+          ],
+          "synonyms": [
+            "pay for"
+          ],
+          "family": [
+            "affordable (adj)",
+            "affordability (n)"
+          ],
+          "img": "💰"
+        },
+        {
+          "word": "second-hand",
+          "ipa": "/ˌsekəndˈhænd/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "đã qua sử dụng, đồ cũ",
+          "usage": "Tính từ có gạch nối đứng trước danh từ: 'second-hand clothes'; làm trạng từ: 'buy it second-hand'.",
+          "ieltsUse": "Dùng trong Writing Task 2 về bảo vệ môi trường và tái sử dụng quần áo.",
+          "pitfall": "Không viết 'second hand' tách rời khi dùng như tính từ trước danh từ.",
+          "example": "I bought this jacket from a second-hand shop.",
+          "example_vi": "Tôi mua chiếc áo khoác này ở cửa hàng đồ cũ.",
+          "examples": [
+            {
+              "en": "I bought this jacket from a second-hand shop.",
+              "vi": "Tôi mua chiếc áo khoác này ở cửa hàng đồ cũ."
+            },
+            {
+              "en": "Second-hand clothes are cheaper and better for the planet.",
+              "vi": "Quần áo cũ rẻ hơn và tốt hơn cho hành tinh."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "second-hand clothes",
+              "vi": "quần áo cũ"
+            },
+            {
+              "phrase": "buy second-hand",
+              "vi": "mua đồ cũ"
+            }
+          ],
+          "synonyms": [
+            "used",
+            "pre-owned"
+          ],
+          "antonyms": [
+            "brand new"
+          ],
+          "img": "♻️"
+        },
+        {
+          "word": "accessory",
+          "ipa": "/əkˈsesəri/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "phụ kiện (túi, khăn, thắt lưng, trang sức)",
+          "usage": "Danh từ đếm được, số nhiều 'accessories'; nhấn mạnh trọng âm thứ hai /əkˈses/.",
+          "ieltsUse": "Dùng trong Speaking Part 2 khi miêu tả cách phối đồ hoặc một món quà.",
+          "pitfall": "Đừng viết sai thành 'accesory' (thiếu 's'); phát âm /æk/ hoặc /ək/ đều được nhưng trọng âm ở 'ses'.",
+          "example": "A scarf is a simple accessory for winter.",
+          "example_vi": "Khăn quàng là một phụ kiện đơn giản cho mùa đông.",
+          "examples": [
+            {
+              "en": "A scarf is a simple accessory for winter.",
+              "vi": "Khăn quàng là một phụ kiện đơn giản cho mùa đông."
+            },
+            {
+              "en": "She wears bold accessories to stand out.",
+              "vi": "Cô ấy đeo phụ kiện nổi bật để gây chú ý."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "fashion accessories",
+              "vi": "phụ kiện thời trang"
+            },
+            {
+              "phrase": "a useful accessory",
+              "vi": "phụ kiện hữu ích"
+            }
+          ],
+          "synonyms": [
+            "add-on",
+            "extra"
+          ],
+          "family": [
+            "accessorize (v)"
+          ],
+          "img": "👜"
+        },
+        {
+          "word": "tidy",
+          "ipa": "/ˈtaɪdi/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "gọn gàng, chỉnh tề",
+          "usage": "Tính từ chỉ ngoại hình hoặc phòng ốc: 'look tidy', 'a tidy appearance'; cũng là động từ 'tidy up'.",
+          "ieltsUse": "Dùng trong Speaking Part 1 và Writing Task 2 về ấn tượng đầu tiên trong phỏng vấn.",
+          "pitfall": "Không nhầm với 'clean' (sạch); quần áo có thể sạch nhưng vẫn không 'tidy'.",
+          "example": "He always looks neat and tidy at work.",
+          "example_vi": "Anh ấy lúc nào đi làm cũng trông gọn gàng.",
+          "examples": [
+            {
+              "en": "He always looks neat and tidy at work.",
+              "vi": "Anh ấy lúc nào đi làm cũng trông gọn gàng."
+            },
+            {
+              "en": "A tidy appearance helps you make a good impression.",
+              "vi": "Vẻ ngoài chỉnh tề giúp bạn tạo ấn tượng tốt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "look tidy",
+              "vi": "trông gọn gàng"
+            },
+            {
+              "phrase": "a tidy appearance",
+              "vi": "vẻ ngoài chỉnh tề"
+            }
+          ],
+          "synonyms": [
+            "neat",
+            "smart"
+          ],
+          "antonyms": [
+            "messy",
+            "untidy"
+          ],
+          "family": [
+            "tidiness (n)",
+            "tidily (adv)"
+          ],
+          "img": "🧼"
+        },
+        {
+          "word": "impression",
+          "ipa": "/ɪmˈpreʃn/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "ấn tượng",
+          "usage": "Thường dùng 'make/give a good impression on someone' và 'first impression'; 'on' đi sau.",
+          "ieltsUse": "Hay dùng trong Speaking Part 3 và Writing Task 2 về trang phục nơi công sở.",
+          "pitfall": "Giới từ đúng là 'impression on/of someone', không dùng 'to someone'.",
+          "example": "First impressions often depend on what people wear.",
+          "example_vi": "Ấn tượng đầu tiên thường phụ thuộc vào cách ăn mặc.",
+          "examples": [
+            {
+              "en": "First impressions often depend on what people wear.",
+              "vi": "Ấn tượng đầu tiên thường phụ thuộc vào cách ăn mặc."
+            },
+            {
+              "en": "She made a good impression on the interviewer.",
+              "vi": "Cô ấy gây ấn tượng tốt với người phỏng vấn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "make a good impression",
+              "vi": "tạo ấn tượng tốt"
+            },
+            {
+              "phrase": "a first impression",
+              "vi": "ấn tượng đầu tiên"
+            }
+          ],
+          "synonyms": [
+            "image",
+            "effect"
+          ],
+          "family": [
+            "impress (v)",
+            "impressive (adj)"
+          ],
+          "img": "🤝"
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "keep up with fashion",
+          "ipa": "/kiːp ʌp wɪð ˈfæʃn/",
+          "posVi": "Cụm từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "theo kịp thời trang",
+          "usage": "Cụm động từ 'keep up with + danh từ'; thường dùng với 'the latest fashion/trends'.",
+          "ieltsUse": "Dùng trong Speaking Part 3 (Do young people follow fashion?).",
+          "pitfall": "Không bỏ 'with': 'keep up fashion' sai nghĩa.",
+          "example": "It is expensive to keep up with fashion.",
+          "example_vi": "Theo kịp thời trang rất tốn kém.",
+          "examples": [
+            {
+              "en": "It is expensive to keep up with fashion.",
+              "vi": "Theo kịp thời trang rất tốn kém."
+            },
+            {
+              "en": "She likes to keep up with the latest fashion.",
+              "vi": "Cô ấy thích theo kịp thời trang mới nhất."
+            }
+          ],
+          "synonyms": [
+            "follow fashion",
+            "stay on trend"
+          ],
+          "img": "👠"
+        },
+        {
+          "phrase": "go out of style",
+          "ipa": "/ɡəʊ aʊt əv staɪl/",
+          "posVi": "Cụm từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "lỗi mốt, hết thời",
+          "usage": "Dùng với chủ ngữ là đồ vật hoặc kiểu dáng: 'Flares went out of style'.",
+          "ieltsUse": "Hữu ích khi nói về sự thay đổi của xu hướng trong Speaking Part 3.",
+          "pitfall": "Không nói 'go out the style'; 'out of' là cụm cố định.",
+          "example": "Those boots went out of style years ago.",
+          "example_vi": "Đôi bốt đó đã lỗi mốt từ nhiều năm trước.",
+          "examples": [
+            {
+              "en": "Those boots went out of style years ago.",
+              "vi": "Đôi bốt đó đã lỗi mốt từ nhiều năm trước."
+            },
+            {
+              "en": "Fast fashion goes out of style within weeks.",
+              "vi": "Thời trang nhanh hết mốt chỉ trong vài tuần."
+            }
+          ],
+          "synonyms": [
+            "go out of fashion"
+          ],
+          "img": "⌛"
+        },
+        {
+          "phrase": "dress up",
+          "ipa": "/dres ʌp/",
+          "posVi": "Cụm từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "ăn mặc chỉnh tề, diện đẹp",
+          "usage": "Cụm động từ nội động từ: 'dress up for a party'; trái nghĩa 'dress down'.",
+          "ieltsUse": "Dùng trong Speaking Part 1–2 khi kể về dịp đặc biệt.",
+          "pitfall": "Phân biệt 'dress up' (diện đẹp) với 'dress' (mặc quần áo).",
+          "example": "We dressed up for my sister’s wedding.",
+          "example_vi": "Chúng tôi diện đẹp đi đám cưới chị gái tôi.",
+          "examples": [
+            {
+              "en": "We dressed up for my sister’s wedding.",
+              "vi": "Chúng tôi diện đẹp đi đám cưới chị gái tôi."
+            },
+            {
+              "en": "I do not like to dress up for work.",
+              "vi": "Tôi không thích ăn diện đi làm."
+            }
+          ],
+          "synonyms": [
+            "smarten up"
+          ],
+          "img": "🎩"
+        },
+        {
+          "phrase": "wear out",
+          "ipa": "/weər aʊt/",
+          "posVi": "Cụm từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "mòn rách, dùng đến hỏng",
+          "usage": "Có thể là ngoại động từ ('wear out shoes') hoặc nội động từ ('shoes wear out'); chia 'wore out'.",
+          "ieltsUse": "Dùng khi nói về độ bền sản phẩm trong Writing Task 2 về thời trang nhanh.",
+          "pitfall": "Không nhầm với 'wear off' (hiệu quả mất dần).",
+          "example": "My sneakers wore out after one year.",
+          "example_vi": "Đôi giày thể thao của tôi mòn rách sau một năm.",
+          "examples": [
+            {
+              "en": "My sneakers wore out after one year.",
+              "vi": "Đôi giày thể thao của tôi mòn rách sau một năm."
+            },
+            {
+              "en": "Cheap clothes wear out quickly.",
+              "vi": "Quần áo rẻ tiền nhanh hỏng."
+            }
+          ],
+          "synonyms": [
+            "become worn"
+          ],
+          "img": "🥾"
+        },
+        {
+          "phrase": "designer label",
+          "ipa": "/dɪˈzaɪnə ˈleɪbl/",
+          "posVi": "Cụm từ cố định",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "nhãn hiệu hàng hiệu của nhà thiết kế",
+          "usage": "Danh từ ghép, thường đi với 'designer labels' để chỉ hàng hiệu đắt tiền.",
+          "ieltsUse": "Dùng trong Writing Task 2 về văn hóa tiêu dùng và địa vị xã hội.",
+          "pitfall": "Không nhầm với 'brand name' nói chung; 'designer' ám chỉ cao cấp.",
+          "example": "She only buys designer labels.",
+          "example_vi": "Cô ấy chỉ mua hàng hiệu.",
+          "examples": [
+            {
+              "en": "She only buys designer labels.",
+              "vi": "Cô ấy chỉ mua hàng hiệu."
+            },
+            {
+              "en": "Designer labels often cost ten times more.",
+              "vi": "Hàng hiệu thường đắt gấp mười lần."
+            }
+          ],
+          "synonyms": [
+            "luxury brand"
+          ],
+          "img": "💎"
+        }
+      ],
+      "listening": [
+        {
+          "title": "Returning a jacket to a shop",
+          "text": "Customer: Hi, I bought this jacket last week, but it's too tight around the shoulders. Can I exchange it? Assistant: Of course. Do you have the receipt? Customer: Yes, here it is. I'd like a larger size, if you have one. Assistant: We do. The medium is out of stock, but I can give you a large in the same navy colour. It's also on sale at twenty per cent off today, so I'll refund the difference. Customer: That's great. Could you put it on my card? Assistant: Certainly. You'll get the money back within three working days.",
+          "questions": [
+            {
+              "q": "Why does the customer want to exchange the jacket?",
+              "options": [
+                "It is the wrong colour",
+                "It is too tight",
+                "It is too expensive",
+                "It is damaged"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What will the assistant give the customer?",
+              "options": [
+                "A medium in red",
+                "A large in navy",
+                "A small in black",
+                "A gift voucher"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "When will the customer get the refund?",
+              "options": [
+                "Immediately in cash",
+                "Within three working days",
+                "Next month",
+                "After a week"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Fashion & Lifestyle · B2",
+      "topic": "fashion",
+      "level": "B2",
+      "vocab": [
+        {
+          "word": "fad",
+          "ipa": "/fæd/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "B2",
+          "register": "informal",
+          "meaning": "cơn sốt nhất thời",
+          "usage": "Danh từ đếm được, nghĩa hơi chê: 'a passing fad'; dùng khi nói về trào lưu ngắn hạn.",
+          "ieltsUse": "Dùng trong Speaking Part 3 và Writing Task 2 để phân biệt xu hướng lâu dài và nhất thời.",
+          "pitfall": "Không dùng 'fad' cho xu hướng bền vững — dùng 'trend'.",
+          "example": "Neon tracksuits were just a passing fad.",
+          "example_vi": "Đồ thể thao neon chỉ là cơn sốt nhất thời.",
+          "examples": [
+            {
+              "en": "Neon tracksuits were just a passing fad.",
+              "vi": "Đồ thể thao neon chỉ là cơn sốt nhất thời."
+            },
+            {
+              "en": "Many fashion fads vanish within a season.",
+              "vi": "Nhiều cơn sốt thời trang biến mất chỉ trong một mùa."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a passing fad",
+              "vi": "cơn sốt thoáng qua"
+            },
+            {
+              "phrase": "the latest fad",
+              "vi": "cơn sốt mới nhất"
+            }
+          ],
+          "synonyms": [
+            "craze",
+            "vogue"
+          ],
+          "antonyms": [
+            "classic"
+          ],
+          "family": [
+            "faddish (adj)"
+          ],
+          "img": "🌀"
+        },
+        {
+          "word": "conform",
+          "ipa": "/kənˈfɔːm/",
+          "pos": "v",
+          "posVi": "Nội động từ",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "tuân theo, làm theo chuẩn mực",
+          "usage": "Nội động từ đi với 'to/with': 'conform to expectations'; nhấn mạnh việc làm theo số đông.",
+          "ieltsUse": "Dùng trong Writing Task 2 về áp lực bạn bè và đồng phục.",
+          "pitfall": "Đi với 'to' hoặc 'with', không phải 'conform for'.",
+          "example": "Teenagers often feel pressure to conform to peer fashion.",
+          "example_vi": "Thanh thiếu niên thường chịu áp lực phải theo thời trang của bạn bè.",
+          "examples": [
+            {
+              "en": "Teenagers often feel pressure to conform to peer fashion.",
+              "vi": "Thanh thiếu niên thường chịu áp lực phải theo thời trang của bạn bè."
+            },
+            {
+              "en": "Uniforms require students to conform to school rules.",
+              "vi": "Đồng phục buộc học sinh tuân theo nội quy trường."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "conform to norms",
+              "vi": "tuân theo chuẩn mực"
+            },
+            {
+              "phrase": "refuse to conform",
+              "vi": "từ chối làm theo"
+            }
+          ],
+          "synonyms": [
+            "comply",
+            "follow"
+          ],
+          "antonyms": [
+            "rebel"
+          ],
+          "family": [
+            "conformity (n)",
+            "conformist (n)"
+          ],
+          "img": "🧍"
+        },
+        {
+          "word": "sustainable",
+          "ipa": "/səˈsteɪnəbl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "meaning": "bền vững",
+          "usage": "Tính từ đứng trước danh từ: 'sustainable fashion'; trái nghĩa 'unsustainable'.",
+          "ieltsUse": "Từ khóa cho Writing Task 2 về môi trường và sản xuất thời trang có trách nhiệm.",
+          "pitfall": "Không nhầm với 'sustained' (kéo dài, liên tục).",
+          "example": "Sustainable fashion uses recycled materials.",
+          "example_vi": "Thời trang bền vững sử dụng vật liệu tái chế.",
+          "examples": [
+            {
+              "en": "Sustainable fashion uses recycled materials.",
+              "vi": "Thời trang bền vững sử dụng vật liệu tái chế."
+            },
+            {
+              "en": "Few fast-fashion brands are truly sustainable.",
+              "vi": "Rất ít thương hiệu thời trang nhanh thực sự bền vững."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "sustainable fashion",
+              "vi": "thời trang bền vững"
+            },
+            {
+              "phrase": "sustainable materials",
+              "vi": "vật liệu bền vững"
+            }
+          ],
+          "synonyms": [
+            "eco-friendly"
+          ],
+          "antonyms": [
+            "unsustainable"
+          ],
+          "family": [
+            "sustainability (n)",
+            "sustain (v)"
+          ],
+          "img": "🌱"
+        },
+        {
+          "word": "disposable",
+          "ipa": "/dɪˈspəʊzəbl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "neutral",
+          "meaning": "dùng một lần, vứt đi nhanh",
+          "usage": "Tính từ, nghĩa bóng: 'disposable fashion' chỉ quần áo mặc vài lần rồi bỏ.",
+          "ieltsUse": "Dùng phê phán văn hóa tiêu dùng trong Writing Task 2.",
+          "pitfall": "Không nhầm với 'disposal' (danh từ: sự vứt bỏ).",
+          "example": "Cheap clothes have become almost disposable.",
+          "example_vi": "Quần áo rẻ tiền gần như trở thành đồ dùng một lần.",
+          "examples": [
+            {
+              "en": "Cheap clothes have become almost disposable.",
+              "vi": "Quần áo rẻ tiền gần như trở thành đồ dùng một lần."
+            },
+            {
+              "en": "A disposable culture damages the environment.",
+              "vi": "Văn hóa dùng rồi bỏ gây hại cho môi trường."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "disposable income",
+              "vi": "thu nhập khả dụng"
+            },
+            {
+              "phrase": "a disposable culture",
+              "vi": "văn hóa dùng một lần"
+            }
+          ],
+          "synonyms": [
+            "throwaway"
+          ],
+          "antonyms": [
+            "durable"
+          ],
+          "family": [
+            "dispose of (v)",
+            "disposal (n)"
+          ],
+          "img": "🗑️"
+        },
+        {
+          "word": "consumerism",
+          "ipa": "/kənˈsjuːmərɪzəm/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "B2",
+          "register": "academic",
+          "meaning": "chủ nghĩa tiêu dùng",
+          "usage": "Danh từ không đếm được, thường mang sắc thái phê phán sự mua sắm quá mức.",
+          "ieltsUse": "Chủ đề cốt lõi cho Writing Task 2 về xã hội hiện đại và quảng cáo.",
+          "pitfall": "Không nhầm với 'consumer' (người tiêu dùng).",
+          "example": "Fashion advertising fuels consumerism.",
+          "example_vi": "Quảng cáo thời trang thúc đẩy chủ nghĩa tiêu dùng.",
+          "examples": [
+            {
+              "en": "Fashion advertising fuels consumerism.",
+              "vi": "Quảng cáo thời trang thúc đẩy chủ nghĩa tiêu dùng."
+            },
+            {
+              "en": "Rising consumerism has increased textile waste.",
+              "vi": "Chủ nghĩa tiêu dùng gia tăng làm tăng rác thải dệt may."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "rampant consumerism",
+              "vi": "chủ nghĩa tiêu dùng tràn lan"
+            },
+            {
+              "phrase": "fuel consumerism",
+              "vi": "thúc đẩy tiêu dùng"
+            }
+          ],
+          "antonyms": [
+            "minimalism"
+          ],
+          "family": [
+            "consumer (n)",
+            "consume (v)"
+          ],
+          "img": "🛒"
+        },
+        {
+          "word": "tailored",
+          "ipa": "/ˈteɪləd/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "may đo vừa vặn; điều chỉnh theo nhu cầu",
+          "usage": "Tính từ: 'a tailored suit'; nghĩa bóng 'tailored to needs'. Gốc từ 'tailor' (thợ may).",
+          "ieltsUse": "Dùng nâng cao trong Speaking và Writing để miêu tả chiến lược hoặc quần áo.",
+          "pitfall": "Dùng 'tailored to' khi nói điều chỉnh cho ai, không dùng 'tailored for to'.",
+          "example": "He wore a beautifully tailored suit.",
+          "example_vi": "Anh ấy mặc bộ vest may đo rất đẹp.",
+          "examples": [
+            {
+              "en": "He wore a beautifully tailored suit.",
+              "vi": "Anh ấy mặc bộ vest may đo rất đẹp."
+            },
+            {
+              "en": "Services are tailored to each customer.",
+              "vi": "Dịch vụ được thiết kế riêng cho từng khách hàng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a tailored suit",
+              "vi": "bộ vest may đo"
+            },
+            {
+              "phrase": "tailored to",
+              "vi": "điều chỉnh theo"
+            }
+          ],
+          "synonyms": [
+            "custom-made",
+            "bespoke"
+          ],
+          "antonyms": [
+            "off-the-rack"
+          ],
+          "family": [
+            "tailor (n/v)"
+          ],
+          "img": "✂️"
+        },
+        {
+          "word": "self-expression",
+          "ipa": "/ˌself ɪkˈspreʃn/",
+          "pos": "n",
+          "posVi": "Danh từ",
+          "level": "B2",
+          "register": "neutral",
+          "meaning": "sự thể hiện bản thân",
+          "usage": "Danh từ không đếm được, thường xuất hiện với 'a form of self-expression'.",
+          "ieltsUse": "Lập luận mạnh cho Writing Task 2 về quyền lựa chọn trang phục.",
+          "pitfall": "Viết có gạch nối: 'self-expression', không viết 'self expression'.",
+          "example": "Clothes are a form of self-expression.",
+          "example_vi": "Quần áo là một hình thức thể hiện bản thân.",
+          "examples": [
+            {
+              "en": "Clothes are a form of self-expression.",
+              "vi": "Quần áo là một hình thức thể hiện bản thân."
+            },
+            {
+              "en": "Uniforms limit students’ self-expression.",
+              "vi": "Đồng phục hạn chế sự thể hiện bản thân của học sinh."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a form of self-expression",
+              "vi": "một hình thức thể hiện bản thân"
+            },
+            {
+              "phrase": "freedom of self-expression",
+              "vi": "tự do thể hiện bản thân"
+            }
+          ],
+          "synonyms": [
+            "individuality"
+          ],
+          "family": [
+            "express (v)",
+            "expression (n)"
+          ],
+          "img": "🎭"
+        },
+        {
+          "word": "ethical",
+          "ipa": "/ˈeθɪkl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "có đạo đức, có trách nhiệm xã hội",
+          "usage": "Tính từ: 'ethical fashion', 'ethical sourcing'; đi trước danh từ.",
+          "ieltsUse": "Dùng trong Writing Task 2 về điều kiện lao động trong ngành may mặc.",
+          "pitfall": "Không nhầm với 'moral' (thiên về cá nhân); 'ethical' thiên về tiêu chuẩn nghề nghiệp, xã hội.",
+          "example": "Consumers increasingly demand ethical fashion.",
+          "example_vi": "Người tiêu dùng ngày càng đòi hỏi thời trang có đạo đức.",
+          "examples": [
+            {
+              "en": "Consumers increasingly demand ethical fashion.",
+              "vi": "Người tiêu dùng ngày càng đòi hỏi thời trang có đạo đức."
+            },
+            {
+              "en": "Ethical brands pay workers a fair wage.",
+              "vi": "Các thương hiệu có đạo đức trả lương công bằng cho công nhân."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "ethical sourcing",
+              "vi": "tìm nguồn cung có đạo đức"
+            },
+            {
+              "phrase": "ethical standards",
+              "vi": "tiêu chuẩn đạo đức"
+            }
+          ],
+          "synonyms": [
+            "moral"
+          ],
+          "antonyms": [
+            "unethical"
+          ],
+          "family": [
+            "ethics (n)",
+            "ethically (adv)"
+          ],
+          "img": "⚖️"
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "fast fashion",
+          "ipa": "/fɑːst ˈfæʃn/",
+          "posVi": "Cụm từ cố định",
+          "level": "B2",
+          "register": "neutral",
+          "meaning": "thời trang nhanh",
+          "usage": "Cụm danh từ không đếm được: 'fast fashion brands'; chỉ quần áo rẻ, sản xuất nhanh theo trend.",
+          "ieltsUse": "Từ khóa lớn cho Writing Task 2 về môi trường và tiêu dùng.",
+          "pitfall": "Không dùng 'a fast fashion' như danh từ đếm được.",
+          "example": "Fast fashion creates huge amounts of waste.",
+          "example_vi": "Thời trang nhanh tạo ra lượng rác khổng lồ.",
+          "examples": [
+            {
+              "en": "Fast fashion creates huge amounts of waste.",
+              "vi": "Thời trang nhanh tạo ra lượng rác khổng lồ."
+            },
+            {
+              "en": "Critics blame fast fashion for pollution.",
+              "vi": "Giới phê bình đổ lỗi cho thời trang nhanh về ô nhiễm."
+            }
+          ],
+          "synonyms": [
+            "disposable fashion"
+          ],
+          "img": "⚡"
+        },
+        {
+          "phrase": "peer pressure",
+          "ipa": "/pɪə ˈpreʃə/",
+          "posVi": "Cụm từ cố định",
+          "level": "B2",
+          "register": "neutral",
+          "meaning": "áp lực từ bạn bè đồng trang lứa",
+          "usage": "Danh từ không đếm được: 'under peer pressure', 'succumb to peer pressure'.",
+          "ieltsUse": "Dùng trong Writing Task 2 về thanh thiếu niên và mua sắm.",
+          "pitfall": "Không nói 'a peer pressure' — là danh từ không đếm được.",
+          "example": "Many teens buy brands because of peer pressure.",
+          "example_vi": "Nhiều thiếu niên mua hàng hiệu vì áp lực bạn bè.",
+          "examples": [
+            {
+              "en": "Many teens buy brands because of peer pressure.",
+              "vi": "Nhiều thiếu niên mua hàng hiệu vì áp lực bạn bè."
+            },
+            {
+              "en": "He gave in to peer pressure.",
+              "vi": "Cậu ấy đã nhượng bộ trước áp lực bạn bè."
+            }
+          ],
+          "synonyms": [
+            "social pressure"
+          ],
+          "img": "👥"
+        },
+        {
+          "phrase": "make a statement",
+          "ipa": "/meɪk ə ˈsteɪtmənt/",
+          "posVi": "Cụm từ cố định",
+          "level": "B2",
+          "register": "neutral",
+          "meaning": "thể hiện quan điểm (qua cách ăn mặc)",
+          "usage": "Nghĩa bóng: 'make a fashion statement'; nghĩa là dùng quần áo để thể hiện cá tính hay quan điểm.",
+          "ieltsUse": "Dùng trong Speaking Part 2–3 khi bàn về ý nghĩa của thời trang.",
+          "pitfall": "Không nhầm với 'make a speech'.",
+          "example": "Her bright hair makes a bold statement.",
+          "example_vi": "Mái tóc rực rỡ của cô ấy thể hiện cá tính táo bạo.",
+          "examples": [
+            {
+              "en": "Her bright hair makes a bold statement.",
+              "vi": "Mái tóc rực rỡ của cô ấy thể hiện cá tính táo bạo."
+            },
+            {
+              "en": "Some designers use clothes to make a political statement.",
+              "vi": "Một số nhà thiết kế dùng quần áo để nêu quan điểm chính trị."
+            }
+          ],
+          "synonyms": [
+            "send a message"
+          ],
+          "img": "📣"
+        },
+        {
+          "phrase": "a wardrobe staple",
+          "ipa": "/ə ˈwɔːdrəʊb ˈsteɪpl/",
+          "posVi": "Cụm từ cố định",
+          "level": "B2",
+          "register": "neutral",
+          "meaning": "món đồ cơ bản không thể thiếu",
+          "usage": "Dùng cho món đồ luôn dùng được: 'A white shirt is a wardrobe staple'.",
+          "ieltsUse": "Dùng trong Speaking Part 2 khi mô tả món đồ yêu thích.",
+          "pitfall": "'Staple' là danh từ ở đây; đừng nhầm với 'stapler'.",
+          "example": "Jeans are a wardrobe staple for me.",
+          "example_vi": "Quần jean là món đồ cơ bản không thể thiếu của tôi.",
+          "examples": [
+            {
+              "en": "Jeans are a wardrobe staple for me.",
+              "vi": "Quần jean là món đồ cơ bản không thể thiếu của tôi."
+            },
+            {
+              "en": "A black coat is a timeless wardrobe staple.",
+              "vi": "Áo khoác đen là món đồ cơ bản vượt thời gian."
+            }
+          ],
+          "synonyms": [
+            "a basic item"
+          ],
+          "img": "🧥"
+        },
+        {
+          "phrase": "cater to",
+          "ipa": "/ˈkeɪtə tuː/",
+          "posVi": "Cụm từ cố định",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "đáp ứng nhu cầu của",
+          "usage": "'To' ở đây là giới từ, nên đi sau là danh từ/V-ing: 'cater to young buyers'.",
+          "ieltsUse": "Dùng trong Writing Task 2 khi bàn về doanh nghiệp và thị hiếu khách hàng.",
+          "pitfall": "Không nói 'cater for to'; 'cater to/for' đều được nhưng ngữ cảnh nghĩa bóng hay dùng 'to'.",
+          "example": "The brand caters to young professionals.",
+          "example_vi": "Thương hiệu này phục vụ giới trẻ đi làm.",
+          "examples": [
+            {
+              "en": "The brand caters to young professionals.",
+              "vi": "Thương hiệu này phục vụ giới trẻ đi làm."
+            },
+            {
+              "en": "Shops now cater to all body sizes.",
+              "vi": "Cửa hàng hiện đáp ứng mọi kích cỡ cơ thể."
+            }
+          ],
+          "synonyms": [
+            "serve",
+            "target"
+          ],
+          "img": "🎯"
+        }
+      ]
+    },
+    {
+      "lesson": "Fashion & Lifestyle · C1",
+      "topic": "fashion",
+      "level": "C1",
+      "vocab": [
+        {
+          "word": "sartorial",
+          "ipa": "/sɑːˈtɔːriəl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "thuộc về cách ăn mặc, may mặc (trang trọng)",
+          "usage": "Tính từ văn phong cao: 'sartorial elegance', 'sartorial choices'; chỉ dùng cho quần áo, đặc biệt đàn ông.",
+          "ieltsUse": "Dùng gây ấn tượng ở Writing Task 2 hoặc Speaking Part 3 khi bàn về phong cách.",
+          "pitfall": "Hiếm dùng đời thường; dùng trong văn nói thân mật sẽ nghe cầu kỳ.",
+          "example": "The prince was admired for his sartorial elegance.",
+          "example_vi": "Hoàng tử được ngưỡng mộ vì phong cách ăn mặc thanh lịch.",
+          "examples": [
+            {
+              "en": "The prince was admired for his sartorial elegance.",
+              "vi": "Hoàng tử được ngưỡng mộ vì phong cách ăn mặc thanh lịch."
+            },
+            {
+              "en": "Sartorial choices often reveal social status.",
+              "vi": "Lựa chọn trang phục thường phản ánh địa vị xã hội."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "sartorial elegance",
+              "vi": "sự thanh lịch trong ăn mặc"
+            },
+            {
+              "phrase": "sartorial choices",
+              "vi": "lựa chọn trang phục"
+            }
+          ],
+          "synonyms": [
+            "clothing-related"
+          ],
+          "family": [
+            "sartorially (adv)"
+          ],
+          "img": "🎩"
+        },
+        {
+          "word": "ephemeral",
+          "ipa": "/ɪˈfemərəl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "phù du, chóng tàn",
+          "usage": "Tính từ trang trọng: 'ephemeral trends'; chỉ điều tồn tại rất ngắn.",
+          "ieltsUse": "Dùng nâng cao khi phân tích trào lưu hoặc văn hóa đại chúng trong Writing Task 2.",
+          "pitfall": "Không nhầm với 'eternal' (vĩnh cửu), nghĩa trái ngược.",
+          "example": "Fashion crazes are often ephemeral.",
+          "example_vi": "Những cơn sốt thời trang thường chóng tàn.",
+          "examples": [
+            {
+              "en": "Fashion crazes are often ephemeral.",
+              "vi": "Những cơn sốt thời trang thường chóng tàn."
+            },
+            {
+              "en": "Social media fame can be ephemeral.",
+              "vi": "Sự nổi tiếng trên mạng xã hội có thể chỉ thoáng qua."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "ephemeral trends",
+              "vi": "xu hướng chóng tàn"
+            },
+            {
+              "phrase": "ephemeral nature",
+              "vi": "bản chất phù du"
+            }
+          ],
+          "synonyms": [
+            "fleeting",
+            "transient"
+          ],
+          "antonyms": [
+            "enduring",
+            "permanent"
+          ],
+          "family": [
+            "ephemerality (n)"
+          ],
+          "img": "🫧"
+        },
+        {
+          "word": "commodify",
+          "ipa": "/kəˈmɒdɪfaɪ/",
+          "pos": "v",
+          "posVi": "Ngoại động từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "thương mại hóa, biến thành hàng hóa",
+          "usage": "Ngoại động từ học thuật: 'commodify culture'; thường mang ý phê phán.",
+          "ieltsUse": "Dùng phân tích xã hội trong Writing Task 2 về văn hóa tiêu dùng.",
+          "pitfall": "Không dùng trong văn nói thường ngày; chỉ hợp ngữ cảnh học thuật.",
+          "example": "Brands commodify youth culture for profit.",
+          "example_vi": "Các thương hiệu biến văn hóa giới trẻ thành hàng hóa để kiếm lời.",
+          "examples": [
+            {
+              "en": "Brands commodify youth culture for profit.",
+              "vi": "Các thương hiệu biến văn hóa giới trẻ thành hàng hóa để kiếm lời."
+            },
+            {
+              "en": "Critics say fashion commodifies identity.",
+              "vi": "Giới phê bình cho rằng thời trang thương mại hóa bản sắc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "commodify culture",
+              "vi": "thương mại hóa văn hóa"
+            },
+            {
+              "phrase": "be commodified",
+              "vi": "bị thương mại hóa"
+            }
+          ],
+          "synonyms": [
+            "monetise"
+          ],
+          "family": [
+            "commodity (n)",
+            "commodification (n)"
+          ],
+          "img": "💹"
+        },
+        {
+          "word": "bespoke",
+          "ipa": "/bɪˈspəʊk/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "đặt may riêng, thiết kế riêng",
+          "usage": "Tính từ Anh-Anh: 'a bespoke suit', 'bespoke service'; nhấn mạnh làm riêng theo yêu cầu.",
+          "ieltsUse": "Dùng nâng cao trong Speaking Part 2 khi miêu tả món đồ đặc biệt.",
+          "pitfall": "Không dùng 'bespoke' cho hàng đại trà.",
+          "example": "He wore a bespoke suit from a London tailor.",
+          "example_vi": "Anh ấy mặc bộ vest đặt may của một thợ may ở London.",
+          "examples": [
+            {
+              "en": "He wore a bespoke suit from a London tailor.",
+              "vi": "Anh ấy mặc bộ vest đặt may của một thợ may ở London."
+            },
+            {
+              "en": "The firm offers a bespoke design service.",
+              "vi": "Công ty cung cấp dịch vụ thiết kế riêng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a bespoke suit",
+              "vi": "bộ vest đặt may"
+            },
+            {
+              "phrase": "bespoke service",
+              "vi": "dịch vụ riêng"
+            }
+          ],
+          "synonyms": [
+            "custom-made",
+            "tailor-made"
+          ],
+          "antonyms": [
+            "mass-produced"
+          ],
+          "img": "🧵"
+        },
+        {
+          "word": "ostentatious",
+          "ipa": "/ˌɒstenˈteɪʃəs/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "phô trương, khoe mẽ",
+          "usage": "Tính từ mang nghĩa chê: 'ostentatious jewellery'; chỉ sự khoe giàu có.",
+          "ieltsUse": "Dùng phê phán lối sống xa hoa trong Writing Task 2.",
+          "pitfall": "Không dùng để khen; luôn mang sắc thái tiêu cực.",
+          "example": "She wore ostentatious diamonds to the party.",
+          "example_vi": "Cô ấy đeo kim cương phô trương đến bữa tiệc.",
+          "examples": [
+            {
+              "en": "She wore ostentatious diamonds to the party.",
+              "vi": "Cô ấy đeo kim cương phô trương đến bữa tiệc."
+            },
+            {
+              "en": "Ostentatious spending can offend others.",
+              "vi": "Chi tiêu phô trương có thể làm người khác khó chịu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "ostentatious display",
+              "vi": "sự phô trương"
+            },
+            {
+              "phrase": "ostentatious wealth",
+              "vi": "sự giàu có khoe mẽ"
+            }
+          ],
+          "synonyms": [
+            "flashy",
+            "showy"
+          ],
+          "antonyms": [
+            "modest",
+            "understated"
+          ],
+          "family": [
+            "ostentation (n)",
+            "ostentatiously (adv)"
+          ],
+          "img": "💍"
+        },
+        {
+          "word": "homogenise",
+          "ipa": "/həˈmɒdʒənaɪz/",
+          "pos": "v",
+          "posVi": "Ngoại động từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "đồng nhất hóa, làm cho giống nhau",
+          "usage": "Ngoại động từ; Anh-Mỹ viết 'homogenize'. Dùng: 'globalisation homogenises culture'.",
+          "ieltsUse": "Dùng trong Writing Task 2 về toàn cầu hóa và bản sắc văn hóa.",
+          "pitfall": "Dễ viết sai chính tả; có dạng Anh 'homogenise' và Mỹ 'homogenize'.",
+          "example": "Global brands tend to homogenise local fashion.",
+          "example_vi": "Các thương hiệu toàn cầu có xu hướng làm đồng nhất thời trang địa phương.",
+          "examples": [
+            {
+              "en": "Global brands tend to homogenise local fashion.",
+              "vi": "Các thương hiệu toàn cầu có xu hướng làm đồng nhất thời trang địa phương."
+            },
+            {
+              "en": "Mass production has homogenised high streets.",
+              "vi": "Sản xuất hàng loạt làm các khu phố mua sắm giống hệt nhau."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "homogenise culture",
+              "vi": "đồng nhất hóa văn hóa"
+            },
+            {
+              "phrase": "increasingly homogenised",
+              "vi": "ngày càng đồng nhất"
+            }
+          ],
+          "synonyms": [
+            "standardise"
+          ],
+          "antonyms": [
+            "diversify"
+          ],
+          "family": [
+            "homogeneous (adj)",
+            "homogenisation (n)"
+          ],
+          "img": "🔁"
+        },
+        {
+          "word": "aspirational",
+          "ipa": "/ˌæspəˈreɪʃənl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "gợi khát vọng, tượng trưng cho điều đáng mơ ước",
+          "usage": "Tính từ: 'aspirational brands', 'aspirational lifestyle'; sản phẩm mà người ta muốn sở hữu để thăng hạng xã hội.",
+          "ieltsUse": "Dùng trong Writing Task 2 phân tích quảng cáo và tâm lý tiêu dùng.",
+          "pitfall": "Không nhầm với 'ambitious' (tham vọng, nói về người).",
+          "example": "Luxury labels sell an aspirational lifestyle.",
+          "example_vi": "Các nhãn hiệu cao cấp bán một lối sống đáng mơ ước.",
+          "examples": [
+            {
+              "en": "Luxury labels sell an aspirational lifestyle.",
+              "vi": "Các nhãn hiệu cao cấp bán một lối sống đáng mơ ước."
+            },
+            {
+              "en": "Aspirational advertising targets insecure buyers.",
+              "vi": "Quảng cáo gợi khát vọng nhắm vào người mua thiếu tự tin."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "aspirational brand",
+              "vi": "thương hiệu gợi khát vọng"
+            },
+            {
+              "phrase": "aspirational lifestyle",
+              "vi": "lối sống đáng mơ ước"
+            }
+          ],
+          "family": [
+            "aspire (v)",
+            "aspiration (n)"
+          ],
+          "img": "🌟"
+        },
+        {
+          "word": "superficial",
+          "ipa": "/ˌsuːpəˈfɪʃl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "hời hợt, bề ngoài",
+          "usage": "Tính từ: 'superficial judgements', 'a superficial interest'; thường mang nghĩa chê.",
+          "ieltsUse": "Dùng trong Writing Task 2 về việc đánh giá con người qua vẻ ngoài.",
+          "pitfall": "Không nhầm với 'superior'; 'superficial' nói về bề mặt.",
+          "example": "It is superficial to judge people by their clothes.",
+          "example_vi": "Đánh giá người khác qua quần áo là hời hợt.",
+          "examples": [
+            {
+              "en": "It is superficial to judge people by their clothes.",
+              "vi": "Đánh giá người khác qua quần áo là hời hợt."
+            },
+            {
+              "en": "Fashion can encourage superficial values.",
+              "vi": "Thời trang có thể khuyến khích các giá trị hời hợt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "superficial judgement",
+              "vi": "sự đánh giá hời hợt"
+            },
+            {
+              "phrase": "superficial values",
+              "vi": "giá trị hời hợt"
+            }
+          ],
+          "synonyms": [
+            "shallow",
+            "surface-level"
+          ],
+          "antonyms": [
+            "profound"
+          ],
+          "family": [
+            "superficially (adv)",
+            "superficiality (n)"
+          ],
+          "img": "🎭"
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "set the tone for",
+          "ipa": "/set ðə təʊn fə/",
+          "posVi": "Cụm từ cố định",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "tạo nên không khí / chuẩn mực cho",
+          "usage": "Thành ngữ: 'set the tone for + danh từ'; dùng cho cách ăn mặc, bài phát biểu hoặc sự kiện.",
+          "ieltsUse": "Dùng nâng cao trong Writing Task 2 và Speaking Part 3.",
+          "pitfall": "Không nói 'set a tone to'.",
+          "example": "Dress sets the tone for the whole meeting.",
+          "example_vi": "Cách ăn mặc tạo nên không khí cho cả cuộc họp.",
+          "examples": [
+            {
+              "en": "Dress sets the tone for the whole meeting.",
+              "vi": "Cách ăn mặc tạo nên không khí cho cả cuộc họp."
+            },
+            {
+              "en": "Her outfit set the tone for the evening.",
+              "vi": "Bộ đồ của cô ấy định hình không khí buổi tối."
+            }
+          ],
+          "synonyms": [
+            "establish the mood"
+          ],
+          "img": "🎼"
+        },
+        {
+          "phrase": "at the cutting edge of",
+          "ipa": "/ət ðə ˈkʌtɪŋ edʒ əv/",
+          "posVi": "Cụm từ cố định",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "ở vị trí tiên phong của",
+          "usage": "Thành ngữ: 'at the cutting edge of technology/fashion'; chỉ vị trí dẫn đầu.",
+          "ieltsUse": "Dùng nâng cao trong Speaking Part 3 và Writing Task 2.",
+          "pitfall": "Dùng 'of' sau cụm, không dùng 'in'.",
+          "example": "The label is at the cutting edge of fashion design.",
+          "example_vi": "Nhãn hiệu này đi đầu trong thiết kế thời trang.",
+          "examples": [
+            {
+              "en": "The label is at the cutting edge of fashion design.",
+              "vi": "Nhãn hiệu này đi đầu trong thiết kế thời trang."
+            },
+            {
+              "en": "Italy remains at the cutting edge of luxury fashion.",
+              "vi": "Ý vẫn dẫn đầu thời trang cao cấp."
+            }
+          ],
+          "synonyms": [
+            "at the forefront of"
+          ],
+          "img": "🚀"
+        },
+        {
+          "phrase": "a throwaway culture",
+          "ipa": "/ə ˈθrəʊəweɪ ˈkʌltʃə/",
+          "posVi": "Cụm từ cố định",
+          "level": "C1",
+          "register": "neutral",
+          "meaning": "văn hóa dùng rồi bỏ",
+          "usage": "Cụm danh từ đếm được: 'live in a throwaway culture'; chỉ thói quen vứt đồ nhanh.",
+          "ieltsUse": "Dùng trong Writing Task 2 về rác thải và môi trường.",
+          "pitfall": "Không nhầm với 'recycling culture' (văn hóa tái chế).",
+          "example": "Fast fashion promotes a throwaway culture.",
+          "example_vi": "Thời trang nhanh thúc đẩy văn hóa dùng rồi bỏ.",
+          "examples": [
+            {
+              "en": "Fast fashion promotes a throwaway culture.",
+              "vi": "Thời trang nhanh thúc đẩy văn hóa dùng rồi bỏ."
+            },
+            {
+              "en": "We must challenge a throwaway culture.",
+              "vi": "Chúng ta phải thách thức văn hóa dùng rồi bỏ."
+            }
+          ],
+          "synonyms": [
+            "disposable society"
+          ],
+          "img": "🗑️"
+        },
+        {
+          "phrase": "a carbon footprint",
+          "ipa": "/ə ˈkɑːbən ˈfʊtprɪnt/",
+          "posVi": "Cụm từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "lượng khí thải carbon",
+          "usage": "Cụm danh từ: 'reduce your carbon footprint'; dùng với 'large/small'.",
+          "ieltsUse": "Dùng trong Writing Task 2 về môi trường và sản xuất.",
+          "pitfall": "Đừng nói 'carbon foot'; 'footprint' là một từ.",
+          "example": "The fashion industry has a large carbon footprint.",
+          "example_vi": "Ngành thời trang có lượng khí thải carbon lớn.",
+          "examples": [
+            {
+              "en": "The fashion industry has a large carbon footprint.",
+              "vi": "Ngành thời trang có lượng khí thải carbon lớn."
+            },
+            {
+              "en": "Buying less reduces your carbon footprint.",
+              "vi": "Mua ít hơn làm giảm lượng khí thải carbon của bạn."
+            }
+          ],
+          "synonyms": [
+            "environmental impact"
+          ],
+          "img": "👣"
+        },
+        {
+          "phrase": "judge a book by its cover",
+          "ipa": "/dʒʌdʒ ə bʊk baɪ ɪts ˈkʌvə/",
+          "posVi": "Cụm từ cố định",
+          "level": "C1",
+          "register": "informal",
+          "meaning": "đánh giá qua vẻ bề ngoài",
+          "usage": "Thành ngữ thường dùng ở dạng phủ định: 'don't judge a book by its cover'.",
+          "ieltsUse": "Dùng ghi điểm Speaking Part 3 khi bàn về ấn tượng đầu tiên.",
+          "pitfall": "Thành ngữ cố định; không thay 'book' bằng từ khác.",
+          "example": "Never judge a book by its cover, even in fashion.",
+          "example_vi": "Đừng bao giờ đánh giá qua vẻ bề ngoài, kể cả trong thời trang.",
+          "examples": [
+            {
+              "en": "Never judge a book by its cover, even in fashion.",
+              "vi": "Đừng bao giờ đánh giá qua vẻ bề ngoài, kể cả trong thời trang."
+            },
+            {
+              "en": "Employers should not judge a book by its cover.",
+              "vi": "Nhà tuyển dụng không nên đánh giá qua vẻ bề ngoài."
+            }
+          ],
+          "synonyms": [
+            "judge by appearances"
+          ],
+          "img": "📘"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 // Toàn bộ hằng số cân bằng và cấu hình cốt lõi của IELTS Mỗi Ngày (Task 1.4).
-export const APP_VERSION = '1.45.0'; // tăng cùng VERSION trong sw.js
-export const SCHEMA_VERSION = 5;
+export const APP_VERSION = '1.49.0'; // tăng cùng VERSION trong sw.js
+export const SCHEMA_VERSION = 7;
 export const SEEN_CORRECT_DAYS = 14;
 export const QTYPE_LABEL = {
   match_heading: 'Matching headings',
@@ -21,11 +21,38 @@ export const DEFAULTS = {
   disciplineMode: 'vua',
   rate: 0.9,
   accent: 'en-GB',
+  ttsEngine: 'neural',
+  voice: 'en-GB-SoniaNeural',
   autoOpen: true,
+};
+
+// Danh mục giọng tiếng Anh Neural HD (Microsoft Edge Neural TTS — chuẩn từ Daily_Intel_English)
+export const NEURAL_VOICES = [
+  { id: 'en-GB-SoniaNeural', accent: 'en-GB', gender: 'f', name: 'Sonia (Nữ · Anh-Anh · chuẩn IELTS)' },
+  { id: 'en-GB-RyanNeural', accent: 'en-GB', gender: 'm', name: 'Ryan (Nam · Anh-Anh · BBC)' },
+  { id: 'en-GB-LibbyNeural', accent: 'en-GB', gender: 'f', name: 'Libby (Nữ · Anh-Anh · rõ chậm)' },
+  { id: 'en-US-JennyNeural', accent: 'en-US', gender: 'f', name: 'Jenny (Nữ · Anh-Mỹ · tự nhiên)' },
+  { id: 'en-US-GuyNeural', accent: 'en-US', gender: 'm', name: 'Guy (Nam · Anh-Mỹ · rõ ràng)' },
+  { id: 'en-US-AriaNeural', accent: 'en-US', gender: 'f', name: 'Aria (Nữ · Anh-Mỹ · biểu cảm)' },
+  { id: 'en-AU-NatashaNeural', accent: 'en-AU', gender: 'f', name: 'Natasha (Nữ · Anh-Úc · chuẩn IELTS)' },
+  { id: 'en-AU-WilliamMultilingualNeural', accent: 'en-AU', gender: 'm', name: 'William (Nam · Anh-Úc · tự nhiên)' },
+];
+export const DEFAULT_VOICE_BY_ACCENT = {
+  'en-GB': { f: 'en-GB-SoniaNeural', m: 'en-GB-RyanNeural' },
+  'en-US': { f: 'en-US-JennyNeural', m: 'en-US-GuyNeural' },
+  'en-AU': { f: 'en-AU-NatashaNeural', m: 'en-AU-WilliamMultilingualNeural' },
 };
 
 export const TYPE_LABEL = { vocab: 'Từ vựng', colloc: 'Collocation', grammar: 'Ngữ pháp' };
 export const TYPE_COLOR = { vocab: 'blue', colloc: 'purple', grammar: 'yellow' };
+export const POS_VI = {
+  n: 'Danh từ', v: 'Động từ', adj: 'Tính từ', adv: 'Trạng từ',
+  prep: 'Giới từ', conj: 'Liên từ', pron: 'Đại từ', det: 'Hạn định từ',
+  'phr v': 'Cụm động từ', idiom: 'Thành ngữ', colloc: 'Cụm từ cố định',
+};
+export const REGISTER_LABEL = {
+  formal: 'Trang trọng', academic: 'Học thuật', neutral: 'Thông dụng', informal: 'Giao tiếp',
+};
 
 // Ôn tập ngắt quãng (SRS)
 export const LADDER = [1, 3, 7, 14, 30, 60, 120, 240];

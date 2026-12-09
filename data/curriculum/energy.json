@@ -1,0 +1,2066 @@
+{
+  "topic": "energy",
+  "vi": "Năng lượng và tài nguyên",
+  "en": "Energy & Resources",
+  "emoji": "⚡",
+  "lessons": [
+    {
+      "lesson": "Energy & Resources · A2",
+      "topic": "energy",
+      "level": "A2",
+      "vocab": [
+        {
+          "word": "electricity",
+          "ipa": "/ɪˌlekˈtrɪsəti/",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "điện, nguồn điện",
+          "usage": "Danh từ không đếm được chỉ dòng điện dùng trong nhà; nói 'a lot of electricity', không nói 'electricities'.",
+          "ieltsUse": "Từ nền tảng cho Speaking Part 1 khi nói về đồ gia dụng và hóa đơn hằng tháng.",
+          "pitfall": "Không dùng 'an electricity' hay thêm -s; muốn đếm hãy nói 'a bill for electricity'.",
+          "example": "We use a lot of electricity in summer because of the air conditioner.",
+          "example_vi": "Chúng tôi dùng rất nhiều điện vào mùa hè vì máy điều hòa.",
+          "examples": [
+            {
+              "en": "We use a lot of electricity in summer because of the air conditioner.",
+              "vi": "Chúng tôi dùng rất nhiều điện vào mùa hè vì máy điều hòa."
+            },
+            {
+              "en": "The village finally got electricity last year.",
+              "vi": "Ngôi làng cuối cùng đã có điện vào năm ngoái."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "save electricity",
+              "vi": "tiết kiệm điện"
+            },
+            {
+              "phrase": "electricity bill",
+              "vi": "hóa đơn tiền điện"
+            }
+          ],
+          "synonyms": [
+            "power"
+          ],
+          "antonyms": [],
+          "family": [
+            "electric (adj)",
+            "electrical (adj)",
+            "electrician (n)"
+          ],
+          "img": "💡"
+        },
+        {
+          "word": "battery",
+          "ipa": "/ˈbætəri/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "pin, ắc quy",
+          "usage": "Vật chứa điện năng trong điện thoại, đồng hồ, xe điện; hay đi với 'run out' hoặc 'charge'.",
+          "ieltsUse": "Dùng để mô tả thiết bị hằng ngày ở Speaking Part 1 (phone, gadgets).",
+          "pitfall": "Số nhiều là 'batteries' (đổi y thành ies), đừng viết 'batterys'.",
+          "example": "My phone battery died during the exam.",
+          "example_vi": "Pin điện thoại của tôi hết sạch trong lúc thi.",
+          "examples": [
+            {
+              "en": "My phone battery died during the exam.",
+              "vi": "Pin điện thoại của tôi hết sạch trong lúc thi."
+            },
+            {
+              "en": "Electric cars need large batteries that can last for hundreds of kilometres.",
+              "vi": "Xe điện cần pin lớn có thể đi được hàng trăm km."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "flat battery",
+              "vi": "pin hết"
+            },
+            {
+              "phrase": "charge the battery",
+              "vi": "sạc pin"
+            }
+          ],
+          "synonyms": [
+            "cell"
+          ],
+          "antonyms": [],
+          "family": [
+            "rechargeable (adj)"
+          ],
+          "img": "🔋"
+        },
+        {
+          "word": "fuel",
+          "ipa": "/ˈfjuːəl/",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "nhiên liệu",
+          "usage": "Chất đốt như xăng, dầu, than, khí đốt để chạy máy móc; thường không đếm được.",
+          "ieltsUse": "Từ cơ bản cho chủ đề giao thông và năng lượng ở Speaking và Writing Task 1.",
+          "pitfall": "Chỉ dùng 'fuels' khi nói các loại nhiên liệu khác nhau (fossil fuels).",
+          "example": "Cars burn fuel and produce harmful gases.",
+          "example_vi": "Ô tô đốt nhiên liệu và thải ra khí độc hại.",
+          "examples": [
+            {
+              "en": "Cars burn fuel and produce harmful gases.",
+              "vi": "Ô tô đốt nhiên liệu và thải ra khí độc hại."
+            },
+            {
+              "en": "The price of fuel has risen sharply this year.",
+              "vi": "Giá nhiên liệu đã tăng mạnh trong năm nay."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "run out of fuel",
+              "vi": "hết nhiên liệu"
+            },
+            {
+              "phrase": "fuel tank",
+              "vi": "bình nhiên liệu"
+            }
+          ],
+          "synonyms": [
+            "petrol"
+          ],
+          "antonyms": [],
+          "family": [
+            "refuel (v)"
+          ],
+          "img": "⛽"
+        },
+        {
+          "word": "solar",
+          "ipa": "/ˈsəʊlə/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "(thuộc) mặt trời, dùng năng lượng mặt trời",
+          "usage": "Tính từ luôn đứng trước danh từ: solar panel, solar power, solar energy; không đứng một mình sau 'be'.",
+          "ieltsUse": "Xuất hiện thường xuyên trong Reading và Listening về năng lượng sạch.",
+          "pitfall": "Dễ nhầm với 'sun' (danh từ); nói 'solar power' chứ không nói 'sun power' trong văn viết.",
+          "example": "Many houses in the countryside now have solar panels on the roof.",
+          "example_vi": "Nhiều ngôi nhà ở nông thôn nay có tấm pin mặt trời trên mái.",
+          "examples": [
+            {
+              "en": "Many houses in the countryside now have solar panels on the roof.",
+              "vi": "Nhiều ngôi nhà ở nông thôn nay có tấm pin mặt trời trên mái."
+            },
+            {
+              "en": "Solar energy is free once the equipment is installed.",
+              "vi": "Năng lượng mặt trời là miễn phí khi thiết bị đã được lắp đặt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "solar panel",
+              "vi": "tấm pin mặt trời"
+            },
+            {
+              "phrase": "solar power",
+              "vi": "điện mặt trời"
+            }
+          ],
+          "synonyms": [
+            "sun-powered"
+          ],
+          "antonyms": [],
+          "family": [
+            "sun (n)"
+          ],
+          "img": "☀️"
+        },
+        {
+          "word": "wind",
+          "ipa": "/wɪnd/",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "gió (nguồn năng lượng)",
+          "usage": "Trong chủ đề năng lượng, 'wind' đi với turbine, farm, power; phát âm /wɪnd/ khác với động từ 'wind' /waɪnd/.",
+          "ieltsUse": "Cần cho các bài nói về năng lượng tái tạo ở Speaking Part 2 và Writing Task 2.",
+          "pitfall": "Đừng nhầm cách đọc: 'wind' (gió) /wɪnd/, còn 'wind' (quấn) /waɪnd/.",
+          "example": "A strong wind turns the blades of the turbine.",
+          "example_vi": "Một cơn gió mạnh làm quay cánh của tuabin.",
+          "examples": [
+            {
+              "en": "A strong wind turns the blades of the turbine.",
+              "vi": "Một cơn gió mạnh làm quay cánh của tuabin."
+            },
+            {
+              "en": "Wind power is popular in coastal regions.",
+              "vi": "Điện gió phổ biến ở các vùng ven biển."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "wind farm",
+              "vi": "trang trại điện gió"
+            },
+            {
+              "phrase": "wind power",
+              "vi": "điện gió"
+            }
+          ],
+          "synonyms": [
+            "breeze"
+          ],
+          "antonyms": [],
+          "family": [
+            "windy (adj)"
+          ],
+          "img": "🌬️"
+        },
+        {
+          "word": "coal",
+          "ipa": "/kəʊl/",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "than đá",
+          "usage": "Nhiên liệu hóa thạch màu đen dùng đốt lấy nhiệt hoặc phát điện; không đếm được.",
+          "ieltsUse": "Hay gặp trong biểu đồ Writing Task 1 so sánh nguồn điện theo quốc gia.",
+          "pitfall": "Không nói 'a coal'; nói 'a piece of coal' nếu muốn đếm.",
+          "example": "Some power stations still burn coal to make electricity.",
+          "example_vi": "Một số nhà máy điện vẫn đốt than để tạo ra điện.",
+          "examples": [
+            {
+              "en": "Some power stations still burn coal to make electricity.",
+              "vi": "Một số nhà máy điện vẫn đốt than để tạo ra điện."
+            },
+            {
+              "en": "Coal is cheap, but it pollutes the air.",
+              "vi": "Than đá rẻ nhưng làm ô nhiễm không khí."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "burn coal",
+              "vi": "đốt than"
+            },
+            {
+              "phrase": "coal mine",
+              "vi": "mỏ than"
+            }
+          ],
+          "synonyms": [],
+          "antonyms": [
+            "renewable energy"
+          ],
+          "family": [
+            "coal-fired (adj)"
+          ],
+          "img": "⚫"
+        },
+        {
+          "word": "waste",
+          "ipa": "/weɪst/",
+          "pos": "v",
+          "posVi": "Ngoại động từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "lãng phí",
+          "usage": "Động từ chỉ dùng thứ gì đó quá mức hoặc vô ích; thường đi với 'energy', 'water', 'time'.",
+          "ieltsUse": "Dùng trong Speaking Part 1 khi nói về thói quen tiết kiệm trong gia đình.",
+          "pitfall": "'Waste' vừa là động từ vừa là danh từ không đếm được; đừng nhầm với 'wasteful' (tính từ).",
+          "example": "Don't waste energy by leaving the lights on.",
+          "example_vi": "Đừng lãng phí năng lượng bằng cách để đèn sáng.",
+          "examples": [
+            {
+              "en": "Don't waste energy by leaving the lights on.",
+              "vi": "Đừng lãng phí năng lượng bằng cách để đèn sáng."
+            },
+            {
+              "en": "Many families waste a lot of water and electricity.",
+              "vi": "Nhiều gia đình lãng phí rất nhiều nước và điện."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "waste energy",
+              "vi": "lãng phí năng lượng"
+            },
+            {
+              "phrase": "waste time",
+              "vi": "lãng phí thời gian"
+            }
+          ],
+          "synonyms": [
+            "squander"
+          ],
+          "antonyms": [
+            "save",
+            "conserve"
+          ],
+          "family": [
+            "wasteful (adj)",
+            "waste (n)"
+          ],
+          "img": "🗑️"
+        },
+        {
+          "word": "save",
+          "ipa": "/seɪv/",
+          "pos": "v",
+          "posVi": "Ngoại động từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "tiết kiệm",
+          "usage": "Động từ chỉ việc dùng ít đi để giữ lại tiền hoặc tài nguyên: save energy, save money.",
+          "ieltsUse": "Dùng ngay trong Speaking Part 1 về thói quen sống và chi tiêu.",
+          "example": "We can save energy by turning off unused devices.",
+          "example_vi": "Chúng ta có thể tiết kiệm năng lượng bằng cách tắt các thiết bị không dùng.",
+          "examples": [
+            {
+              "en": "We can save energy by turning off unused devices.",
+              "vi": "Chúng ta có thể tiết kiệm năng lượng bằng cách tắt các thiết bị không dùng."
+            },
+            {
+              "en": "Using LED lamps helps families save money on bills.",
+              "vi": "Dùng đèn LED giúp các gia đình tiết kiệm tiền hóa đơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "save energy",
+              "vi": "tiết kiệm năng lượng"
+            },
+            {
+              "phrase": "save money",
+              "vi": "tiết kiệm tiền"
+            }
+          ],
+          "synonyms": [
+            "conserve"
+          ],
+          "antonyms": [
+            "waste"
+          ],
+          "family": [
+            "saving (n)",
+            "savings (n)"
+          ],
+          "img": "💰"
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "turn off the lights",
+          "ipa": "/tɜːn ɒf ðə laɪts/",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "tắt đèn",
+          "usage": "Cụm động từ rất thông dụng; tắt thiết bị dùng 'turn off', bật dùng 'turn on'.",
+          "ieltsUse": "Dùng làm ví dụ cụ thể khi nói cách tiết kiệm điện trong Speaking.",
+          "pitfall": "Nhớ 'the lights' dùng số nhiều trong cụm này; không nói 'turn off the light up'.",
+          "example": "Please turn off the lights when you leave the room.",
+          "example_vi": "Hãy tắt đèn khi bạn rời khỏi phòng.",
+          "examples": [
+            {
+              "en": "Please turn off the lights when you leave the room.",
+              "vi": "Hãy tắt đèn khi bạn rời khỏi phòng."
+            },
+            {
+              "en": "My mother always reminds us to turn off the lights.",
+              "vi": "Mẹ tôi luôn nhắc chúng tôi tắt đèn."
+            }
+          ],
+          "synonyms": [
+            "switch off the lights"
+          ],
+          "antonyms": [
+            "turn on the lights"
+          ],
+          "img": "🔦"
+        },
+        {
+          "phrase": "power cut",
+          "ipa": "/ˈpaʊə kʌt/",
+          "posVi": "Cụm danh từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "cắt điện, mất điện",
+          "usage": "Cụm danh từ chỉ lúc điện đột ngột ngừng; cách nói của người Anh, người Mỹ hay nói 'power outage'.",
+          "ieltsUse": "Hay xuất hiện khi kể một trải nghiệm bất tiện ở Speaking Part 2.",
+          "pitfall": "'Power cut' là danh từ, không dùng làm động từ ('The power cut' không có nghĩa 'điện bị cắt').",
+          "example": "There was a power cut during the storm last night.",
+          "example_vi": "Đêm qua có cắt điện trong lúc có bão.",
+          "examples": [
+            {
+              "en": "There was a power cut during the storm last night.",
+              "vi": "Đêm qua có cắt điện trong lúc có bão."
+            },
+            {
+              "en": "We lit candles because of the power cut.",
+              "vi": "Chúng tôi thắp nến vì mất điện."
+            }
+          ],
+          "synonyms": [
+            "power outage",
+            "blackout"
+          ],
+          "antonyms": [],
+          "img": "🕯️"
+        },
+        {
+          "phrase": "electricity bill",
+          "ipa": "/ɪˌlekˈtrɪsəti bɪl/",
+          "posVi": "Cụm danh từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "hóa đơn tiền điện",
+          "usage": "Khoản tiền phải trả hằng tháng cho điện đã dùng.",
+          "ieltsUse": "Dùng trong Speaking Part 1 về nhà cửa và chi phí sinh hoạt.",
+          "example": "Our electricity bill is higher in summer.",
+          "example_vi": "Hóa đơn tiền điện của chúng tôi cao hơn vào mùa hè.",
+          "examples": [
+            {
+              "en": "Our electricity bill is higher in summer.",
+              "vi": "Hóa đơn tiền điện của chúng tôi cao hơn vào mùa hè."
+            },
+            {
+              "en": "She checks the electricity bill carefully every month.",
+              "vi": "Cô ấy kiểm tra hóa đơn tiền điện cẩn thận mỗi tháng."
+            }
+          ],
+          "synonyms": [
+            "power bill"
+          ],
+          "antonyms": [],
+          "img": "🧾"
+        },
+        {
+          "phrase": "run out of",
+          "ipa": "/rʌn aʊt əv/",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "cạn kiệt, hết sạch",
+          "usage": "Cụm động từ có chủ ngữ là người; nếu chủ ngữ là vật thì dùng 'run out' (không có 'of').",
+          "ieltsUse": "Dùng để nói về tài nguyên đang cạn ở Speaking và Writing cơ bản.",
+          "pitfall": "'We ran out of oil' đúng, còn 'Oil ran out of' sai; hãy phân biệt hai cấu trúc.",
+          "example": "The car ran out of fuel on the highway.",
+          "example_vi": "Chiếc xe hết xăng trên đường cao tốc.",
+          "examples": [
+            {
+              "en": "The car ran out of fuel on the highway.",
+              "vi": "Chiếc xe hết xăng trên đường cao tốc."
+            },
+            {
+              "en": "Some experts say the world will run out of oil one day.",
+              "vi": "Một số chuyên gia nói thế giới một ngày nào đó sẽ cạn dầu."
+            }
+          ],
+          "synonyms": [
+            "use up"
+          ],
+          "antonyms": [],
+          "img": "⏳"
+        },
+        {
+          "phrase": "natural gas",
+          "ipa": "/ˌnætʃrəl ˈɡæs/",
+          "posVi": "Cụm danh từ",
+          "level": "A2",
+          "register": "neutral",
+          "meaning": "khí đốt tự nhiên",
+          "usage": "Nhiên liệu hóa thạch dạng khí dùng nấu ăn và sưởi ấm; không đếm được.",
+          "ieltsUse": "Thường thấy trong bài Reading về các nguồn năng lượng.",
+          "pitfall": "'Gas' ở Mỹ có thể là xăng; để rõ nghĩa hãy dùng 'natural gas'.",
+          "example": "Many homes use natural gas for cooking and heating.",
+          "example_vi": "Nhiều gia đình dùng khí đốt tự nhiên để nấu ăn và sưởi ấm.",
+          "examples": [
+            {
+              "en": "Many homes use natural gas for cooking and heating.",
+              "vi": "Nhiều gia đình dùng khí đốt tự nhiên để nấu ăn và sưởi ấm."
+            },
+            {
+              "en": "The country sells natural gas to its neighbours.",
+              "vi": "Quốc gia này bán khí đốt tự nhiên cho các nước láng giềng."
+            }
+          ],
+          "synonyms": [
+            "gas"
+          ],
+          "antonyms": [],
+          "img": "🔥"
+        }
+      ]
+    },
+    {
+      "lesson": "Energy & Resources · B1",
+      "topic": "energy",
+      "level": "B1",
+      "vocab": [
+        {
+          "word": "renewable",
+          "ipa": "/rɪˈnjuːəbl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "có thể tái tạo",
+          "usage": "Tính từ chỉ nguồn năng lượng tự bổ sung như gió, mặt trời; thường đi với 'energy' hoặc 'resources'.",
+          "ieltsUse": "Từ then chốt trong Writing Task 2 về môi trường và năng lượng, rất cao tần.",
+          "pitfall": "Đừng nhầm với 'recyclable' (có thể tái chế); 'renewable' dành cho nguồn năng lượng.",
+          "example": "Many countries are investing in renewable energy.",
+          "example_vi": "Nhiều quốc gia đang đầu tư vào năng lượng tái tạo.",
+          "examples": [
+            {
+              "en": "Many countries are investing in renewable energy.",
+              "vi": "Nhiều quốc gia đang đầu tư vào năng lượng tái tạo."
+            },
+            {
+              "en": "Renewable sources will never run out.",
+              "vi": "Các nguồn tái tạo sẽ không bao giờ cạn kiệt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "renewable energy",
+              "vi": "năng lượng tái tạo"
+            },
+            {
+              "phrase": "renewable resources",
+              "vi": "tài nguyên tái tạo"
+            }
+          ],
+          "synonyms": [
+            "sustainable"
+          ],
+          "antonyms": [
+            "non-renewable"
+          ],
+          "family": [
+            "renew (v)",
+            "renewal (n)"
+          ],
+          "img": "♻️"
+        },
+        {
+          "word": "fossil fuel",
+          "ipa": "/ˈfɒsl ˈfjuːəl/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "nhiên liệu hóa thạch",
+          "usage": "Than, dầu, khí đốt hình thành từ xác sinh vật cổ xưa; thường dùng số nhiều 'fossil fuels'.",
+          "ieltsUse": "Cụm gần như bắt buộc cho Writing Task 2 về biến đổi khí hậu.",
+          "pitfall": "Thường dùng số nhiều: 'rely on fossil fuels', ít khi 'a fossil fuel' trừ khi nói một loại cụ thể.",
+          "example": "Burning fossil fuels releases carbon dioxide.",
+          "example_vi": "Đốt nhiên liệu hóa thạch thải ra khí cacbonic.",
+          "examples": [
+            {
+              "en": "Burning fossil fuels releases carbon dioxide.",
+              "vi": "Đốt nhiên liệu hóa thạch thải ra khí cacbonic."
+            },
+            {
+              "en": "Governments want to depend less on fossil fuels.",
+              "vi": "Các chính phủ muốn phụ thuộc ít hơn vào nhiên liệu hóa thạch."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "burn fossil fuels",
+              "vi": "đốt nhiên liệu hóa thạch"
+            },
+            {
+              "phrase": "fossil fuel industry",
+              "vi": "ngành nhiên liệu hóa thạch"
+            }
+          ],
+          "synonyms": [
+            "hydrocarbon"
+          ],
+          "antonyms": [
+            "clean energy"
+          ],
+          "family": [
+            "fuel (n)"
+          ],
+          "img": "🛢️"
+        },
+        {
+          "word": "pollution",
+          "ipa": "/pəˈluːʃn/",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "sự ô nhiễm",
+          "usage": "Danh từ không đếm được chỉ chất độc hại trong không khí, nước, đất; đi với air, water, noise.",
+          "ieltsUse": "Từ nền cho mọi bài Task 2 về môi trường và đô thị.",
+          "pitfall": "Không đếm được: không nói 'a pollution' hay 'pollutions'.",
+          "example": "Air pollution is a serious problem in big cities.",
+          "example_vi": "Ô nhiễm không khí là vấn đề nghiêm trọng ở các thành phố lớn.",
+          "examples": [
+            {
+              "en": "Air pollution is a serious problem in big cities.",
+              "vi": "Ô nhiễm không khí là vấn đề nghiêm trọng ở các thành phố lớn."
+            },
+            {
+              "en": "Factories should reduce the pollution they cause.",
+              "vi": "Các nhà máy nên giảm ô nhiễm mà họ gây ra."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "air pollution",
+              "vi": "ô nhiễm không khí"
+            },
+            {
+              "phrase": "reduce pollution",
+              "vi": "giảm ô nhiễm"
+            }
+          ],
+          "synonyms": [
+            "contamination"
+          ],
+          "antonyms": [
+            "clean air"
+          ],
+          "family": [
+            "pollute (v)",
+            "pollutant (n)"
+          ],
+          "img": "🏭"
+        },
+        {
+          "word": "consume",
+          "ipa": "/kənˈsjuːm/",
+          "pos": "v",
+          "posVi": "Ngoại động từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "tiêu thụ",
+          "usage": "Động từ chỉ việc dùng hết năng lượng, thức ăn hay tài nguyên; danh từ là 'consumption'.",
+          "ieltsUse": "Dùng thay cho 'use' để trang trọng hơn trong Writing Task 1 và 2.",
+          "pitfall": "Đừng viết 'consumpt'; danh từ là 'consumption' và người tiêu dùng là 'consumer'.",
+          "example": "Air conditioners consume a great deal of electricity.",
+          "example_vi": "Máy điều hòa tiêu thụ rất nhiều điện.",
+          "examples": [
+            {
+              "en": "Air conditioners consume a great deal of electricity.",
+              "vi": "Máy điều hòa tiêu thụ rất nhiều điện."
+            },
+            {
+              "en": "The average household consumes more energy than before.",
+              "vi": "Hộ gia đình trung bình tiêu thụ nhiều năng lượng hơn trước."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "consume energy",
+              "vi": "tiêu thụ năng lượng"
+            },
+            {
+              "phrase": "consume resources",
+              "vi": "tiêu thụ tài nguyên"
+            }
+          ],
+          "synonyms": [
+            "use up"
+          ],
+          "antonyms": [
+            "produce",
+            "conserve"
+          ],
+          "family": [
+            "consumption (n)",
+            "consumer (n)"
+          ],
+          "img": "🔌"
+        },
+        {
+          "word": "supply",
+          "ipa": "/səˈplaɪ/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "nguồn cung cấp, sự cung ứng",
+          "usage": "Danh từ chỉ lượng hàng hoặc năng lượng được cung cấp; cụm 'energy supply', 'water supply'.",
+          "ieltsUse": "Dùng nhiều trong Writing Task 2 về an ninh năng lượng.",
+          "pitfall": "Cụm 'in short supply' nghĩa là khan hiếm, không dịch nghĩa đen.",
+          "example": "The city has a reliable supply of electricity.",
+          "example_vi": "Thành phố có nguồn cung điện ổn định.",
+          "examples": [
+            {
+              "en": "The city has a reliable supply of electricity.",
+              "vi": "Thành phố có nguồn cung điện ổn định."
+            },
+            {
+              "en": "A stable energy supply is vital for industry.",
+              "vi": "Nguồn cung năng lượng ổn định rất quan trọng với công nghiệp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "energy supply",
+              "vi": "nguồn cung năng lượng"
+            },
+            {
+              "phrase": "power supply",
+              "vi": "nguồn điện"
+            }
+          ],
+          "synonyms": [
+            "provision"
+          ],
+          "antonyms": [
+            "demand"
+          ],
+          "family": [
+            "supply (v)",
+            "supplier (n)"
+          ],
+          "img": "📦"
+        },
+        {
+          "word": "efficient",
+          "ipa": "/ɪˈfɪʃnt/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "hiệu quả, tiết kiệm năng lượng",
+          "usage": "Tính từ chỉ máy móc làm tốt việc với ít năng lượng hoặc công sức; hay đi với 'energy-efficient'.",
+          "ieltsUse": "Rất hữu ích để nói về thiết bị và chính sách trong Task 2.",
+          "pitfall": "Đừng nhầm với 'effective' (có tác dụng); 'efficient' nhấn mạnh ít lãng phí.",
+          "example": "LED bulbs are more efficient than old lamps.",
+          "example_vi": "Bóng đèn LED hiệu quả hơn đèn cũ.",
+          "examples": [
+            {
+              "en": "LED bulbs are more efficient than old lamps.",
+              "vi": "Bóng đèn LED hiệu quả hơn đèn cũ."
+            },
+            {
+              "en": "An efficient engine uses less fuel.",
+              "vi": "Một động cơ hiệu quả dùng ít nhiên liệu hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "energy-efficient",
+              "vi": "tiết kiệm năng lượng"
+            },
+            {
+              "phrase": "efficient use",
+              "vi": "sử dụng hiệu quả"
+            }
+          ],
+          "synonyms": [
+            "economical"
+          ],
+          "antonyms": [
+            "wasteful"
+          ],
+          "family": [
+            "efficiency (n)",
+            "efficiently (adv)"
+          ],
+          "img": "⚙️"
+        },
+        {
+          "word": "generate",
+          "ipa": "/ˈdʒenəreɪt/",
+          "pos": "v",
+          "posVi": "Ngoại động từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "tạo ra, phát (điện)",
+          "usage": "Động từ chỉ tạo ra điện hay nhiệt từ một nguồn; tân ngữ thường là electricity, power, heat.",
+          "ieltsUse": "Giúp bạn diễn đạt quy trình trong Writing Task 1 dạng sơ đồ.",
+          "pitfall": "Đừng nhầm với 'produce' trong mọi ngữ cảnh; 'generate' thiên về điện và ý tưởng.",
+          "example": "Wind turbines generate electricity without burning fuel.",
+          "example_vi": "Tuabin gió phát điện mà không cần đốt nhiên liệu.",
+          "examples": [
+            {
+              "en": "Wind turbines generate electricity without burning fuel.",
+              "vi": "Tuabin gió phát điện mà không cần đốt nhiên liệu."
+            },
+            {
+              "en": "The dam generates enough power for the whole region.",
+              "vi": "Con đập tạo ra đủ điện cho cả vùng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "generate electricity",
+              "vi": "phát điện"
+            },
+            {
+              "phrase": "generate power",
+              "vi": "tạo ra điện năng"
+            }
+          ],
+          "synonyms": [
+            "produce"
+          ],
+          "antonyms": [],
+          "family": [
+            "generator (n)",
+            "generation (n)"
+          ],
+          "img": "🏗️"
+        },
+        {
+          "word": "environment",
+          "ipa": "/ɪnˈvaɪrənmənt/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "môi trường",
+          "usage": "Tự nhiên xung quanh con người; 'the environment' luôn có 'the' khi nói về môi trường tự nhiên chung.",
+          "ieltsUse": "Từ cực kỳ cao tần trong Task 2, nên viết đúng chính tả.",
+          "pitfall": "Dễ sai chính tả: chữ 'n' trước 'm' (environment); đừng bỏ 'n'.",
+          "example": "Plastic bags harm the environment.",
+          "example_vi": "Túi ni lông gây hại cho môi trường.",
+          "examples": [
+            {
+              "en": "Plastic bags harm the environment.",
+              "vi": "Túi ni lông gây hại cho môi trường."
+            },
+            {
+              "en": "We must protect the environment for future generations.",
+              "vi": "Chúng ta phải bảo vệ môi trường cho các thế hệ tương lai."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "protect the environment",
+              "vi": "bảo vệ môi trường"
+            },
+            {
+              "phrase": "harm the environment",
+              "vi": "gây hại môi trường"
+            }
+          ],
+          "synonyms": [
+            "surroundings"
+          ],
+          "antonyms": [],
+          "family": [
+            "environmental (adj)",
+            "environmentalist (n)"
+          ],
+          "img": "🌍"
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "renewable energy source",
+          "ipa": "/rɪˈnjuːəbl ˈenədʒi sɔːs/",
+          "posVi": "Cụm danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "nguồn năng lượng tái tạo",
+          "usage": "Cụm danh từ chỉ gió, mặt trời, thủy điện; nên dùng số nhiều khi nói chung.",
+          "ieltsUse": "Dùng làm cụm chủ đề trong Writing Task 2 về chuyển đổi năng lượng.",
+          "pitfall": "Đừng nói 'renewable energies sources'; 'energy' đứng giữa luôn ở số ít.",
+          "example": "Hydropower is an important renewable energy source in Vietnam.",
+          "example_vi": "Thủy điện là nguồn năng lượng tái tạo quan trọng ở Việt Nam.",
+          "examples": [
+            {
+              "en": "Hydropower is an important renewable energy source in Vietnam.",
+              "vi": "Thủy điện là nguồn năng lượng tái tạo quan trọng ở Việt Nam."
+            },
+            {
+              "en": "Governments should invest more in renewable energy sources.",
+              "vi": "Chính phủ nên đầu tư nhiều hơn vào các nguồn năng lượng tái tạo."
+            }
+          ],
+          "synonyms": [
+            "clean energy source"
+          ],
+          "antonyms": [
+            "fossil fuel source"
+          ],
+          "img": "🌱"
+        },
+        {
+          "phrase": "reduce energy consumption",
+          "ipa": "/rɪˈdjuːs ˈenədʒi kənˈsʌmpʃn/",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "giảm mức tiêu thụ năng lượng",
+          "usage": "Cụm động từ + danh từ rất phổ biến; 'consumption' không đếm được nên không thêm -s.",
+          "ieltsUse": "Cụm chủ lực để trình bày giải pháp trong Task 2.",
+          "pitfall": "Không dùng 'decrease' + tân ngữ theo kiểu này; 'reduce' là ngoại động từ nên cần tân ngữ.",
+          "example": "Insulating homes can reduce energy consumption.",
+          "example_vi": "Cách nhiệt nhà cửa có thể giảm mức tiêu thụ năng lượng.",
+          "examples": [
+            {
+              "en": "Insulating homes can reduce energy consumption.",
+              "vi": "Cách nhiệt nhà cửa có thể giảm mức tiêu thụ năng lượng."
+            },
+            {
+              "en": "Schools are trying to reduce energy consumption.",
+              "vi": "Các trường học đang cố giảm mức tiêu thụ năng lượng."
+            }
+          ],
+          "synonyms": [
+            "cut energy use"
+          ],
+          "antonyms": [
+            "increase energy consumption"
+          ],
+          "img": "📉"
+        },
+        {
+          "phrase": "harmful gases",
+          "ipa": "/ˈhɑːmfl ˈɡæsɪz/",
+          "posVi": "Cụm danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "khí thải độc hại",
+          "usage": "Cụm danh từ số nhiều chỉ chất khí gây hại sức khỏe và môi trường, như khói xe và nhà máy.",
+          "ieltsUse": "Dùng để nêu hậu quả ô nhiễm trong Writing Task 2.",
+          "pitfall": "'Gas' có số nhiều 'gases' (hoặc 'gasses'); đừng viết 'gass'.",
+          "example": "Cars release harmful gases into the air.",
+          "example_vi": "Ô tô thải khí độc hại vào không khí.",
+          "examples": [
+            {
+              "en": "Cars release harmful gases into the air.",
+              "vi": "Ô tô thải khí độc hại vào không khí."
+            },
+            {
+              "en": "Factories must filter harmful gases before releasing smoke.",
+              "vi": "Nhà máy phải lọc khí độc hại trước khi xả khói."
+            }
+          ],
+          "synonyms": [
+            "toxic emissions"
+          ],
+          "antonyms": [
+            "clean air"
+          ],
+          "img": "☁️"
+        },
+        {
+          "phrase": "power station",
+          "ipa": "/ˈpaʊə ˈsteɪʃn/",
+          "posVi": "Cụm danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "nhà máy điện",
+          "usage": "Cơ sở sản xuất điện quy mô lớn; Anh-Anh dùng 'power station', Anh-Mỹ cũng dùng 'power plant'.",
+          "ieltsUse": "Hay xuất hiện trong sơ đồ quy trình Writing Task 1.",
+          "pitfall": "Đừng thêm 'electric' thừa: 'electric power station' nghe thừa trong tiếng Anh hiện đại.",
+          "example": "The new power station will supply electricity to a million homes.",
+          "example_vi": "Nhà máy điện mới sẽ cấp điện cho một triệu hộ gia đình.",
+          "examples": [
+            {
+              "en": "The new power station will supply electricity to a million homes.",
+              "vi": "Nhà máy điện mới sẽ cấp điện cho một triệu hộ gia đình."
+            },
+            {
+              "en": "A coal-fired power station was closed last year.",
+              "vi": "Một nhà máy nhiệt điện than đã đóng cửa năm ngoái."
+            }
+          ],
+          "synonyms": [
+            "power plant"
+          ],
+          "antonyms": [],
+          "img": "🏭"
+        },
+        {
+          "phrase": "global warming",
+          "ipa": "/ˌɡləʊbl ˈwɔːmɪŋ/",
+          "posVi": "Cụm danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "meaning": "sự nóng lên toàn cầu",
+          "usage": "Danh từ không đếm được chỉ nhiệt độ Trái Đất tăng do khí nhà kính; không dùng 'a'.",
+          "ieltsUse": "Cụm cao tần mở bài Task 2 về môi trường.",
+          "pitfall": "Không nói 'the global warming'; thường không có mạo từ.",
+          "example": "Burning fossil fuels contributes to global warming.",
+          "example_vi": "Đốt nhiên liệu hóa thạch góp phần gây nóng lên toàn cầu.",
+          "examples": [
+            {
+              "en": "Burning fossil fuels contributes to global warming.",
+              "vi": "Đốt nhiên liệu hóa thạch góp phần gây nóng lên toàn cầu."
+            },
+            {
+              "en": "Scientists warn that global warming is accelerating.",
+              "vi": "Các nhà khoa học cảnh báo sự nóng lên toàn cầu đang tăng tốc."
+            }
+          ],
+          "synonyms": [
+            "climate change"
+          ],
+          "antonyms": [],
+          "img": "🌡️"
+        }
+      ]
+    },
+    {
+      "lesson": "Energy & Resources · B2",
+      "topic": "energy",
+      "level": "B2",
+      "vocab": [
+        {
+          "word": "sustainable",
+          "ipa": "/səˈsteɪnəbl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "bền vững",
+          "usage": "Tính từ chỉ cách làm duy trì được lâu dài mà không phá hủy tài nguyên; hay đi với development, energy.",
+          "ieltsUse": "Từ Band 7 cho Writing Task 2; dùng thay 'good for the environment'.",
+          "pitfall": "Đừng dùng 'sustainable' chỉ với nghĩa 'tốt'; nó cần hàm ý lâu dài.",
+          "example": "Sustainable energy is the key to long-term growth.",
+          "example_vi": "Năng lượng bền vững là chìa khóa của tăng trưởng lâu dài.",
+          "examples": [
+            {
+              "en": "Sustainable energy is the key to long-term growth.",
+              "vi": "Năng lượng bền vững là chìa khóa của tăng trưởng lâu dài."
+            },
+            {
+              "en": "Cities need more sustainable ways to power their transport.",
+              "vi": "Các thành phố cần những cách bền vững hơn để cấp năng lượng cho giao thông."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "sustainable development",
+              "vi": "phát triển bền vững"
+            },
+            {
+              "phrase": "sustainable energy",
+              "vi": "năng lượng bền vững"
+            }
+          ],
+          "synonyms": [
+            "eco-friendly"
+          ],
+          "antonyms": [
+            "unsustainable"
+          ],
+          "family": [
+            "sustainability (n)",
+            "sustain (v)"
+          ],
+          "img": "🌿"
+        },
+        {
+          "word": "emission",
+          "ipa": "/ɪˈmɪʃn/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "sự thải ra, khí thải",
+          "usage": "Danh từ chỉ khí hoặc chất thải ra môi trường; thường dùng số nhiều 'emissions' (carbon emissions).",
+          "ieltsUse": "Từ then chốt cho Writing Task 2 và Reading về khí hậu.",
+          "pitfall": "Hay dùng số nhiều: 'carbon emissions'; đừng nhầm với 'omission' (sự bỏ sót).",
+          "example": "Strict rules aim to cut carbon emissions from factories.",
+          "example_vi": "Quy định nghiêm ngặt nhằm cắt giảm khí thải cacbon từ nhà máy.",
+          "examples": [
+            {
+              "en": "Strict rules aim to cut carbon emissions from factories.",
+              "vi": "Quy định nghiêm ngặt nhằm cắt giảm khí thải cacbon từ nhà máy."
+            },
+            {
+              "en": "Vehicle emissions are a major cause of urban smog.",
+              "vi": "Khí thải xe cộ là nguyên nhân chính gây sương khói đô thị."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "carbon emissions",
+              "vi": "khí thải cacbon"
+            },
+            {
+              "phrase": "cut emissions",
+              "vi": "cắt giảm khí thải"
+            }
+          ],
+          "synonyms": [
+            "discharge"
+          ],
+          "antonyms": [],
+          "family": [
+            "emit (v)"
+          ],
+          "img": "💨"
+        },
+        {
+          "word": "alternative",
+          "ipa": "/ɔːlˈtɜːnətɪv/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "giải pháp thay thế",
+          "usage": "Danh từ chỉ lựa chọn khác cho cái đang dùng; cấu trúc 'an alternative to + N'.",
+          "ieltsUse": "Dùng để đề xuất giải pháp trong Task 2: 'a viable alternative to coal'.",
+          "pitfall": "Giới từ đi kèm là 'to', không phải 'of' hay 'for'.",
+          "example": "Solar power is a clean alternative to coal.",
+          "example_vi": "Điện mặt trời là một giải pháp thay thế sạch cho than đá.",
+          "examples": [
+            {
+              "en": "Solar power is a clean alternative to coal.",
+              "vi": "Điện mặt trời là một giải pháp thay thế sạch cho than đá."
+            },
+            {
+              "en": "There is no realistic alternative to nuclear power in some regions.",
+              "vi": "Ở một số vùng không có giải pháp thay thế thực tế cho điện hạt nhân."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "viable alternative",
+              "vi": "giải pháp khả thi"
+            },
+            {
+              "phrase": "alternative source",
+              "vi": "nguồn thay thế"
+            }
+          ],
+          "synonyms": [
+            "substitute"
+          ],
+          "antonyms": [],
+          "family": [
+            "alternatively (adv)",
+            "alternative (adj)"
+          ],
+          "img": "🔄"
+        },
+        {
+          "word": "depend on",
+          "ipa": "/dɪˈpend ɒn/",
+          "pos": "v",
+          "posVi": "Cụm động từ",
+          "level": "B2",
+          "register": "neutral",
+          "meaning": "phụ thuộc vào",
+          "usage": "Giới từ bắt buộc là 'on'; có thể dùng 'rely on' hoặc 'be dependent on' để đa dạng cách diễn đạt.",
+          "ieltsUse": "Dùng để mô tả sự lệ thuộc năng lượng của một quốc gia trong Task 2.",
+          "pitfall": "Sai phổ biến: 'depend of' hoặc 'depend to'; luôn là 'depend on'.",
+          "example": "Many economies still depend on imported oil.",
+          "example_vi": "Nhiều nền kinh tế vẫn phụ thuộc vào dầu nhập khẩu.",
+          "examples": [
+            {
+              "en": "Many economies still depend on imported oil.",
+              "vi": "Nhiều nền kinh tế vẫn phụ thuộc vào dầu nhập khẩu."
+            },
+            {
+              "en": "The country depends heavily on hydropower.",
+              "vi": "Đất nước này phụ thuộc nhiều vào thủy điện."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "depend heavily on",
+              "vi": "phụ thuộc nặng nề vào"
+            },
+            {
+              "phrase": "depend entirely on",
+              "vi": "phụ thuộc hoàn toàn vào"
+            }
+          ],
+          "synonyms": [
+            "rely on"
+          ],
+          "antonyms": [
+            "be independent of"
+          ],
+          "family": [
+            "dependence (n)",
+            "dependent (adj)"
+          ],
+          "img": "🔗"
+        },
+        {
+          "word": "deplete",
+          "ipa": "/dɪˈpliːt/",
+          "pos": "v",
+          "posVi": "Ngoại động từ",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "làm cạn kiệt",
+          "usage": "Ngoại động từ trang trọng chỉ làm giảm mạnh lượng tài nguyên; tân ngữ thường là resources, reserves, stocks.",
+          "ieltsUse": "Từ học thuật gây ấn tượng khi nói về tài nguyên thiên nhiên cạn dần.",
+          "pitfall": "Cần tân ngữ trực tiếp; nói 'be depleted' khi dùng bị động, không dùng 'deplete out'.",
+          "example": "Overfishing and mining have depleted natural resources.",
+          "example_vi": "Đánh bắt quá mức và khai thác mỏ đã làm cạn kiệt tài nguyên thiên nhiên.",
+          "examples": [
+            {
+              "en": "Overfishing and mining have depleted natural resources.",
+              "vi": "Đánh bắt quá mức và khai thác mỏ đã làm cạn kiệt tài nguyên thiên nhiên."
+            },
+            {
+              "en": "Oil reserves are being depleted at an alarming rate.",
+              "vi": "Trữ lượng dầu đang bị cạn kiệt với tốc độ đáng báo động."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "deplete resources",
+              "vi": "làm cạn tài nguyên"
+            },
+            {
+              "phrase": "depleted reserves",
+              "vi": "trữ lượng cạn kiệt"
+            }
+          ],
+          "synonyms": [
+            "exhaust",
+            "use up"
+          ],
+          "antonyms": [
+            "replenish"
+          ],
+          "family": [
+            "depletion (n)"
+          ],
+          "img": "📉"
+        },
+        {
+          "word": "infrastructure",
+          "ipa": "/ˈɪnfrəstrʌktʃə/",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "cơ sở hạ tầng",
+          "usage": "Danh từ không đếm được chỉ hệ thống đường, lưới điện, đường ống; thường đi với 'energy infrastructure'.",
+          "ieltsUse": "Từ Band 7 cho Writing Task 2 về đầu tư công và năng lượng.",
+          "pitfall": "Không đếm được: không dùng 'infrastructures' hay 'an infrastructure' thông thường.",
+          "example": "The country needs better energy infrastructure to avoid blackouts.",
+          "example_vi": "Đất nước cần hạ tầng năng lượng tốt hơn để tránh mất điện diện rộng.",
+          "examples": [
+            {
+              "en": "The country needs better energy infrastructure to avoid blackouts.",
+              "vi": "Đất nước cần hạ tầng năng lượng tốt hơn để tránh mất điện diện rộng."
+            },
+            {
+              "en": "Investment in infrastructure creates jobs and growth.",
+              "vi": "Đầu tư vào hạ tầng tạo ra việc làm và tăng trưởng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "energy infrastructure",
+              "vi": "hạ tầng năng lượng"
+            },
+            {
+              "phrase": "invest in infrastructure",
+              "vi": "đầu tư hạ tầng"
+            }
+          ],
+          "synonyms": [
+            "facilities"
+          ],
+          "antonyms": [],
+          "family": [
+            "infrastructural (adj)"
+          ],
+          "img": "🏗️"
+        },
+        {
+          "word": "subsidy",
+          "ipa": "/ˈsʌbsədi/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "khoản trợ cấp",
+          "usage": "Danh từ chỉ tiền nhà nước hỗ trợ để giảm giá hoặc khuyến khích ngành nào đó; số nhiều 'subsidies'.",
+          "ieltsUse": "Dùng trong Task 2 về chính sách khuyến khích điện sạch.",
+          "pitfall": "Số nhiều là 'subsidies' (y đổi thành ies), không phải 'subsidys'.",
+          "example": "The government offers a subsidy for installing solar panels.",
+          "example_vi": "Chính phủ trợ cấp cho việc lắp tấm pin mặt trời.",
+          "examples": [
+            {
+              "en": "The government offers a subsidy for installing solar panels.",
+              "vi": "Chính phủ trợ cấp cho việc lắp tấm pin mặt trời."
+            },
+            {
+              "en": "Removing subsidies for fossil fuels could encourage cleaner choices.",
+              "vi": "Bỏ trợ cấp cho nhiên liệu hóa thạch có thể khuyến khích lựa chọn sạch hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "government subsidy",
+              "vi": "trợ cấp chính phủ"
+            },
+            {
+              "phrase": "remove subsidies",
+              "vi": "bỏ trợ cấp"
+            }
+          ],
+          "synonyms": [
+            "grant"
+          ],
+          "antonyms": [
+            "tax"
+          ],
+          "family": [
+            "subsidise (v)"
+          ],
+          "img": "🏦"
+        },
+        {
+          "word": "shortage",
+          "ipa": "/ˈʃɔːtɪdʒ/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "neutral",
+          "meaning": "sự thiếu hụt",
+          "usage": "Danh từ chỉ tình trạng không đủ; đi với giới từ 'of': a shortage of energy, a shortage of water.",
+          "ieltsUse": "Dùng khi nêu nguyên nhân của giá năng lượng tăng trong Task 2.",
+          "pitfall": "Giới từ là 'of': 'a shortage of oil', không dùng 'a shortage in oil' trong văn viết chuẩn.",
+          "example": "A shortage of gas pushed prices up last winter.",
+          "example_vi": "Tình trạng thiếu khí đốt đã đẩy giá lên vào mùa đông năm ngoái.",
+          "examples": [
+            {
+              "en": "A shortage of gas pushed prices up last winter.",
+              "vi": "Tình trạng thiếu khí đốt đã đẩy giá lên vào mùa đông năm ngoái."
+            },
+            {
+              "en": "Severe energy shortages forced factories to close.",
+              "vi": "Tình trạng thiếu năng lượng nghiêm trọng buộc nhà máy phải đóng cửa."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "energy shortage",
+              "vi": "thiếu hụt năng lượng"
+            },
+            {
+              "phrase": "severe shortage",
+              "vi": "thiếu hụt nghiêm trọng"
+            }
+          ],
+          "synonyms": [
+            "scarcity"
+          ],
+          "antonyms": [
+            "surplus"
+          ],
+          "family": [
+            "short (adj)"
+          ],
+          "img": "⚠️"
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "reduce reliance on",
+          "ipa": "/rɪˈdjuːs rɪˈlaɪəns ɒn/",
+          "posVi": "Cụm động từ",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "giảm sự phụ thuộc vào",
+          "usage": "Cụm trang trọng đi với giới từ 'on'; thay cho 'depend less on' trong văn viết học thuật.",
+          "ieltsUse": "Cụm đắt giá để nêu giải pháp trong Writing Task 2 về năng lượng.",
+          "pitfall": "Không dùng 'reliance of'; giới từ luôn là 'on'.",
+          "example": "Nations must reduce reliance on imported fuel.",
+          "example_vi": "Các quốc gia phải giảm sự phụ thuộc vào nhiên liệu nhập khẩu.",
+          "examples": [
+            {
+              "en": "Nations must reduce reliance on imported fuel.",
+              "vi": "Các quốc gia phải giảm sự phụ thuộc vào nhiên liệu nhập khẩu."
+            },
+            {
+              "en": "Diversifying supply can reduce reliance on a single source.",
+              "vi": "Đa dạng hóa nguồn cung có thể giảm sự phụ thuộc vào một nguồn duy nhất."
+            }
+          ],
+          "synonyms": [
+            "cut dependence on"
+          ],
+          "antonyms": [
+            "increase reliance on"
+          ],
+          "img": "⬇️"
+        },
+        {
+          "phrase": "switch to clean energy",
+          "ipa": "/swɪtʃ tə kliːn ˈenədʒi/",
+          "posVi": "Cụm động từ",
+          "level": "B2",
+          "register": "neutral",
+          "meaning": "chuyển sang năng lượng sạch",
+          "usage": "Cụm động từ chỉ việc đổi từ nguồn cũ sang nguồn sạch; giới từ là 'to', và 'to' ở đây là giới từ nên theo sau là danh từ.",
+          "ieltsUse": "Dùng trong Task 2 để trình bày hướng giải quyết dài hạn.",
+          "pitfall": "Vì 'to' là giới từ, sau nó dùng danh từ hoặc V-ing, không dùng động từ nguyên mẫu.",
+          "example": "The city plans to switch to clean energy by 2040.",
+          "example_vi": "Thành phố dự định chuyển sang năng lượng sạch vào năm 2040.",
+          "examples": [
+            {
+              "en": "The city plans to switch to clean energy by 2040.",
+              "vi": "Thành phố dự định chuyển sang năng lượng sạch vào năm 2040."
+            },
+            {
+              "en": "Households switching to clean energy can lower their bills.",
+              "vi": "Các hộ gia đình chuyển sang năng lượng sạch có thể giảm hóa đơn."
+            }
+          ],
+          "synonyms": [
+            "shift to renewables"
+          ],
+          "antonyms": [
+            "stay with fossil fuels"
+          ],
+          "img": "🔁"
+        },
+        {
+          "phrase": "carbon footprint",
+          "ipa": "/ˈkɑːbən ˈfʊtprɪnt/",
+          "posVi": "Cụm danh từ",
+          "level": "B2",
+          "register": "neutral",
+          "meaning": "lượng khí thải cacbon của một cá nhân hay tổ chức",
+          "usage": "Cụm danh từ đếm được chỉ tổng lượng CO2 do một người hoặc hoạt động tạo ra.",
+          "ieltsUse": "Dùng nhiều trong Speaking Part 3 và Writing Task 2 về lối sống xanh.",
+          "pitfall": "Thường đi với 'reduce' hoặc 'lower'; đừng dịch là 'dấu chân cacbon' nghĩa đen khi viết giải thích.",
+          "example": "Flying less is one way to cut your carbon footprint.",
+          "example_vi": "Đi máy bay ít hơn là một cách giảm lượng khí thải cacbon của bạn.",
+          "examples": [
+            {
+              "en": "Flying less is one way to cut your carbon footprint.",
+              "vi": "Đi máy bay ít hơn là một cách giảm lượng khí thải cacbon của bạn."
+            },
+            {
+              "en": "Companies are measuring their carbon footprint.",
+              "vi": "Các công ty đang đo lượng khí thải cacbon của mình."
+            }
+          ],
+          "synonyms": [
+            "carbon emissions"
+          ],
+          "antonyms": [],
+          "img": "👣"
+        },
+        {
+          "phrase": "meet energy demand",
+          "ipa": "/miːt ˈenədʒi dɪˈmɑːnd/",
+          "posVi": "Cụm động từ",
+          "level": "B2",
+          "register": "formal",
+          "meaning": "đáp ứng nhu cầu năng lượng",
+          "usage": "Cụm động từ đi với 'demand' nghĩa là cung cấp đủ cho nhu cầu; 'meet' nghĩa là đáp ứng, không phải gặp.",
+          "ieltsUse": "Cụm chính xác cho Writing Task 2 về dân số tăng và nhu cầu điện.",
+          "pitfall": "Không dùng 'satisfy' thay thế một cách máy móc; collocation tự nhiên là 'meet demand'.",
+          "example": "Solar farms alone cannot meet energy demand.",
+          "example_vi": "Riêng các trang trại điện mặt trời không thể đáp ứng nhu cầu năng lượng.",
+          "examples": [
+            {
+              "en": "Solar farms alone cannot meet energy demand.",
+              "vi": "Riêng các trang trại điện mặt trời không thể đáp ứng nhu cầu năng lượng."
+            },
+            {
+              "en": "Growing populations make it harder to meet energy demand.",
+              "vi": "Dân số tăng khiến việc đáp ứng nhu cầu năng lượng khó hơn."
+            }
+          ],
+          "synonyms": [
+            "satisfy demand"
+          ],
+          "antonyms": [
+            "fail to meet demand"
+          ],
+          "img": "📈"
+        },
+        {
+          "phrase": "power grid",
+          "ipa": "/ˈpaʊə ɡrɪd/",
+          "posVi": "Cụm danh từ",
+          "level": "B2",
+          "register": "neutral",
+          "meaning": "lưới điện quốc gia",
+          "usage": "Mạng lưới truyền tải điện đến mọi nơi; thường đi với 'national' hoặc 'connect to'.",
+          "ieltsUse": "Dùng khi mô tả hạ tầng và sự cố trong Reading và Listening.",
+          "pitfall": "Dùng 'grid' (không có 'the') khi nói chung chung như 'connected to the grid' cần có 'the'.",
+          "example": "The storm damaged the national power grid.",
+          "example_vi": "Cơn bão đã làm hư hại lưới điện quốc gia.",
+          "examples": [
+            {
+              "en": "The storm damaged the national power grid.",
+              "vi": "Cơn bão đã làm hư hại lưới điện quốc gia."
+            },
+            {
+              "en": "Wind farms must be connected to the power grid.",
+              "vi": "Các trang trại điện gió phải được kết nối với lưới điện."
+            }
+          ],
+          "synonyms": [
+            "electricity grid"
+          ],
+          "antonyms": [],
+          "img": "🗼"
+        }
+      ],
+      "listening": [
+        {
+          "title": "Planning a solar installation",
+          "text": "Homeowner: Hello, I'm thinking about putting solar panels on my roof, but I'm worried about the cost. Advisor: That's a common concern. A typical system for a family house costs around eight thousand pounds, although the government offers a subsidy that covers about a quarter of that. Homeowner: That helps. And what happens on cloudy days or at night? Advisor: Solar power is intermittent, so most customers add a battery to store extra electricity. Without one, you would still draw power from the national grid when the sun isn't shining. Homeowner: I see. How long before the system pays for itself? Advisor: Usually about nine years, and after that your electricity is almost free, which also reduces your carbon footprint.",
+          "questions": [
+            {
+              "q": "How much of the cost does the government subsidy cover?",
+              "options": [
+                "About half",
+                "About a quarter",
+                "About a third",
+                "All of it"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What do most customers add to deal with cloudy days or night?",
+              "options": [
+                "A second roof",
+                "A wind turbine",
+                "A battery",
+                "A diesel generator"
+              ],
+              "answer": 2
+            },
+            {
+              "q": "How long does it usually take for the system to pay for itself?",
+              "options": [
+                "About five years",
+                "About nine years",
+                "About twelve years",
+                "About twenty years"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Energy & Resources · C1",
+      "topic": "energy",
+      "level": "C1",
+      "vocab": [
+        {
+          "word": "decarbonise",
+          "ipa": "/diːˈkɑːbənaɪz/",
+          "pos": "v",
+          "posVi": "Ngoại động từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "khử cacbon, giảm phát thải cacbon",
+          "usage": "Ngoại động từ học thuật chỉ giảm hoặc loại bỏ khí CO2 khỏi nền kinh tế; tân ngữ thường là economy, industry, transport.",
+          "ieltsUse": "Từ Band 8 cho Writing Task 2 về chính sách khí hậu.",
+          "pitfall": "Anh-Mỹ viết 'decarbonize'; chọn một chuẩn chính tả và dùng nhất quán.",
+          "example": "Many nations have pledged to decarbonise their economies by 2050.",
+          "example_vi": "Nhiều quốc gia cam kết khử cacbon cho nền kinh tế vào năm 2050.",
+          "examples": [
+            {
+              "en": "Many nations have pledged to decarbonise their economies by 2050.",
+              "vi": "Nhiều quốc gia cam kết khử cacbon cho nền kinh tế vào năm 2050."
+            },
+            {
+              "en": "Steel production is hard to decarbonise without new technology.",
+              "vi": "Sản xuất thép khó khử cacbon nếu không có công nghệ mới."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "decarbonise the economy",
+              "vi": "khử cacbon nền kinh tế"
+            },
+            {
+              "phrase": "decarbonise transport",
+              "vi": "khử cacbon giao thông"
+            }
+          ],
+          "synonyms": [
+            "cut carbon"
+          ],
+          "antonyms": [],
+          "family": [
+            "decarbonisation (n)",
+            "carbon (n)"
+          ],
+          "img": "🌐"
+        },
+        {
+          "word": "transition",
+          "ipa": "/trænˈzɪʃn/",
+          "pos": "n",
+          "posVi": "Danh từ đếm được",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "sự chuyển đổi",
+          "usage": "Danh từ chỉ quá trình đi từ trạng thái này sang trạng thái khác; hay đi với 'energy transition', 'a transition to'.",
+          "ieltsUse": "Dùng trong Writing Task 2 để diễn tả bước chuyển sang năng lượng sạch.",
+          "pitfall": "Giới từ thường là 'to' hoặc 'from...to'; đừng dùng 'transition into' một cách tùy tiện.",
+          "example": "The energy transition will reshape the global economy.",
+          "example_vi": "Quá trình chuyển đổi năng lượng sẽ định hình lại nền kinh tế toàn cầu.",
+          "examples": [
+            {
+              "en": "The energy transition will reshape the global economy.",
+              "vi": "Quá trình chuyển đổi năng lượng sẽ định hình lại nền kinh tế toàn cầu."
+            },
+            {
+              "en": "A smooth transition to renewables requires careful planning.",
+              "vi": "Một sự chuyển đổi suôn sẻ sang năng lượng tái tạo đòi hỏi kế hoạch cẩn thận."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "energy transition",
+              "vi": "chuyển đổi năng lượng"
+            },
+            {
+              "phrase": "smooth transition",
+              "vi": "chuyển đổi suôn sẻ"
+            }
+          ],
+          "synonyms": [
+            "shift"
+          ],
+          "antonyms": [],
+          "family": [
+            "transition (v)",
+            "transitional (adj)"
+          ],
+          "img": "🔀"
+        },
+        {
+          "word": "intermittent",
+          "ipa": "/ˌɪntəˈmɪtənt/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "gián đoạn, không liên tục",
+          "usage": "Tính từ chỉ thứ lúc có lúc không, như gió và nắng; thường mô tả nhược điểm của năng lượng tái tạo.",
+          "ieltsUse": "Thể hiện hiểu biết kỹ thuật khi đánh giá ưu nhược điểm trong Task 2.",
+          "pitfall": "Đừng nhầm với 'intermittently' (trạng từ); đứng trước danh từ cần dạng tính từ.",
+          "example": "Solar power is intermittent because it depends on sunlight.",
+          "example_vi": "Điện mặt trời không liên tục vì phụ thuộc vào ánh sáng mặt trời.",
+          "examples": [
+            {
+              "en": "Solar power is intermittent because it depends on sunlight.",
+              "vi": "Điện mặt trời không liên tục vì phụ thuộc vào ánh sáng mặt trời."
+            },
+            {
+              "en": "Intermittent supply makes storage technology essential.",
+              "vi": "Nguồn cung gián đoạn khiến công nghệ lưu trữ trở nên thiết yếu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "intermittent supply",
+              "vi": "nguồn cung gián đoạn"
+            },
+            {
+              "phrase": "intermittent source",
+              "vi": "nguồn không liên tục"
+            }
+          ],
+          "synonyms": [
+            "sporadic"
+          ],
+          "antonyms": [
+            "constant",
+            "continuous"
+          ],
+          "family": [
+            "intermittently (adv)"
+          ],
+          "img": "🌤️"
+        },
+        {
+          "word": "finite",
+          "ipa": "/ˈfaɪnaɪt/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "hữu hạn",
+          "usage": "Tính từ chỉ thứ có giới hạn, sẽ cạn; thường đi với 'resources' và đối lập với 'infinite'.",
+          "ieltsUse": "Từ Band 8 để nhấn mạnh tài nguyên không vô tận trong Task 2.",
+          "pitfall": "Phát âm /ˈfaɪnaɪt/, đừng đọc là 'fi-nit'; cũng đừng nhầm với 'final'.",
+          "example": "Oil is a finite resource that will eventually run out.",
+          "example_vi": "Dầu là tài nguyên hữu hạn và cuối cùng sẽ cạn.",
+          "examples": [
+            {
+              "en": "Oil is a finite resource that will eventually run out.",
+              "vi": "Dầu là tài nguyên hữu hạn và cuối cùng sẽ cạn."
+            },
+            {
+              "en": "We cannot treat finite reserves as if they were unlimited.",
+              "vi": "Chúng ta không thể đối xử với trữ lượng hữu hạn như thể chúng vô tận."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "finite resources",
+              "vi": "tài nguyên hữu hạn"
+            },
+            {
+              "phrase": "finite supply",
+              "vi": "nguồn cung hữu hạn"
+            }
+          ],
+          "synonyms": [
+            "limited"
+          ],
+          "antonyms": [
+            "infinite",
+            "inexhaustible"
+          ],
+          "family": [
+            "finitely (adv)"
+          ],
+          "img": "🔚"
+        },
+        {
+          "word": "mitigate",
+          "ipa": "/ˈmɪtɪɡeɪt/",
+          "pos": "v",
+          "posVi": "Ngoại động từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "giảm nhẹ, hạn chế",
+          "usage": "Ngoại động từ học thuật chỉ làm bớt mức độ nghiêm trọng; tân ngữ là effects, impact, risk, climate change.",
+          "ieltsUse": "Cực hữu ích trong Task 2: 'mitigate the effects of climate change'.",
+          "pitfall": "Đừng nhầm với 'militate' (gây bất lợi cho); hai từ này khác nghĩa hoàn toàn.",
+          "example": "Planting forests can help mitigate climate change.",
+          "example_vi": "Trồng rừng có thể giúp giảm nhẹ biến đổi khí hậu.",
+          "examples": [
+            {
+              "en": "Planting forests can help mitigate climate change.",
+              "vi": "Trồng rừng có thể giúp giảm nhẹ biến đổi khí hậu."
+            },
+            {
+              "en": "Governments must act now to mitigate the impact of rising fuel prices.",
+              "vi": "Chính phủ phải hành động ngay để giảm nhẹ tác động của giá nhiên liệu tăng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "mitigate the effects",
+              "vi": "giảm nhẹ tác động"
+            },
+            {
+              "phrase": "mitigate risk",
+              "vi": "hạn chế rủi ro"
+            }
+          ],
+          "synonyms": [
+            "alleviate",
+            "lessen"
+          ],
+          "antonyms": [
+            "aggravate"
+          ],
+          "family": [
+            "mitigation (n)"
+          ],
+          "img": "🛡️"
+        },
+        {
+          "word": "viable",
+          "ipa": "/ˈvaɪəbl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "khả thi",
+          "usage": "Tính từ chỉ giải pháp có thể thực hiện được về kinh tế hoặc kỹ thuật; hay đi với alternative, option, solution.",
+          "ieltsUse": "Dùng để đánh giá giải pháp trong Task 2: 'a commercially viable option'.",
+          "pitfall": "Không dùng 'viable' cho người; nó chỉ dùng cho kế hoạch, giải pháp, doanh nghiệp.",
+          "example": "Nuclear power is seen as a viable alternative to coal.",
+          "example_vi": "Điện hạt nhân được xem là giải pháp thay thế khả thi cho than.",
+          "examples": [
+            {
+              "en": "Nuclear power is seen as a viable alternative to coal.",
+              "vi": "Điện hạt nhân được xem là giải pháp thay thế khả thi cho than."
+            },
+            {
+              "en": "Offshore wind is now economically viable in many countries.",
+              "vi": "Điện gió ngoài khơi nay đã khả thi về kinh tế ở nhiều nước."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "viable option",
+              "vi": "lựa chọn khả thi"
+            },
+            {
+              "phrase": "economically viable",
+              "vi": "khả thi về kinh tế"
+            }
+          ],
+          "synonyms": [
+            "feasible"
+          ],
+          "antonyms": [
+            "unviable",
+            "impractical"
+          ],
+          "family": [
+            "viability (n)"
+          ],
+          "img": "✅"
+        },
+        {
+          "word": "reserves",
+          "ipa": "/rɪˈzɜːvz/",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được (dạng số nhiều)",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "trữ lượng",
+          "usage": "Danh từ số nhiều chỉ lượng tài nguyên đã xác định còn trong lòng đất; đi với oil, gas, coal.",
+          "ieltsUse": "Dùng trong Reading và Task 1 về số liệu tài nguyên.",
+          "pitfall": "Trong nghĩa này luôn dùng số nhiều 'reserves'; 'reserve' số ít mang nghĩa khác (dự trữ, khu bảo tồn).",
+          "example": "The country holds vast reserves of natural gas.",
+          "example_vi": "Quốc gia này nắm giữ trữ lượng khí đốt tự nhiên rất lớn.",
+          "examples": [
+            {
+              "en": "The country holds vast reserves of natural gas.",
+              "vi": "Quốc gia này nắm giữ trữ lượng khí đốt tự nhiên rất lớn."
+            },
+            {
+              "en": "Proven oil reserves are shrinking in several regions.",
+              "vi": "Trữ lượng dầu đã được xác minh đang thu hẹp ở một số khu vực."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "oil reserves",
+              "vi": "trữ lượng dầu"
+            },
+            {
+              "phrase": "proven reserves",
+              "vi": "trữ lượng đã xác minh"
+            }
+          ],
+          "synonyms": [
+            "stocks"
+          ],
+          "antonyms": [],
+          "family": [
+            "reserve (v)"
+          ],
+          "img": "🏔️"
+        },
+        {
+          "word": "self-sufficient",
+          "ipa": "/ˌself səˈfɪʃnt/",
+          "pos": "adj",
+          "posVi": "Tính từ ghép",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "tự cung tự cấp",
+          "usage": "Tính từ ghép chỉ tự đáp ứng được nhu cầu mà không nhập khẩu; thường đi 'in' + danh từ: self-sufficient in energy.",
+          "ieltsUse": "Dùng để nói về an ninh năng lượng quốc gia trong Task 2.",
+          "pitfall": "Giới từ là 'in' (self-sufficient in food), không phải 'of' hay 'on'.",
+          "example": "Norway is almost self-sufficient in electricity.",
+          "example_vi": "Na Uy gần như tự cung tự cấp về điện.",
+          "examples": [
+            {
+              "en": "Norway is almost self-sufficient in electricity.",
+              "vi": "Na Uy gần như tự cung tự cấp về điện."
+            },
+            {
+              "en": "Few countries can become fully self-sufficient in energy.",
+              "vi": "Rất ít nước có thể hoàn toàn tự cung tự cấp về năng lượng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "self-sufficient in energy",
+              "vi": "tự cung cấp năng lượng"
+            },
+            {
+              "phrase": "become self-sufficient",
+              "vi": "trở nên tự cung tự cấp"
+            }
+          ],
+          "synonyms": [
+            "independent"
+          ],
+          "antonyms": [
+            "dependent"
+          ],
+          "family": [
+            "self-sufficiency (n)"
+          ],
+          "img": "🏡"
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "phase out fossil fuels",
+          "ipa": "/feɪz aʊt ˈfɒsl ˈfjuːəlz/",
+          "posVi": "Cụm động từ",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "loại bỏ dần nhiên liệu hóa thạch",
+          "usage": "Cụm động từ chỉ chấm dứt dần theo lộ trình, không dừng đột ngột; tân ngữ có thể đứng giữa 'phase' và 'out'.",
+          "ieltsUse": "Cụm Band 8 chuẩn cho Writing Task 2 về chính sách khí hậu.",
+          "pitfall": "'Phase out' khác 'ban': 'phase out' là dần dần, không phải cấm ngay.",
+          "example": "The government aims to phase out fossil fuels within thirty years.",
+          "example_vi": "Chính phủ đặt mục tiêu loại bỏ dần nhiên liệu hóa thạch trong ba mươi năm.",
+          "examples": [
+            {
+              "en": "The government aims to phase out fossil fuels within thirty years.",
+              "vi": "Chính phủ đặt mục tiêu loại bỏ dần nhiên liệu hóa thạch trong ba mươi năm."
+            },
+            {
+              "en": "Phasing out fossil fuels will require massive investment.",
+              "vi": "Loại bỏ dần nhiên liệu hóa thạch sẽ đòi hỏi đầu tư khổng lồ."
+            }
+          ],
+          "synonyms": [
+            "gradually abandon fossil fuels"
+          ],
+          "antonyms": [
+            "phase in renewables"
+          ],
+          "img": "🚫"
+        },
+        {
+          "phrase": "achieve net zero",
+          "ipa": "/əˈtʃiːv net ˈzɪərəʊ/",
+          "posVi": "Cụm động từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "đạt mức phát thải ròng bằng không",
+          "usage": "Cụm động từ học thuật: lượng khí thải thải ra bằng lượng hấp thụ; 'net zero' là danh từ cố định.",
+          "ieltsUse": "Cụm thời sự rất ăn điểm trong Task 2 và Speaking Part 3.",
+          "pitfall": "'Net zero' không có nghĩa là không thải gì; đó là cân bằng giữa thải và hấp thụ.",
+          "example": "Several countries have promised to achieve net zero by 2050.",
+          "example_vi": "Một số quốc gia đã hứa đạt phát thải ròng bằng không vào năm 2050.",
+          "examples": [
+            {
+              "en": "Several countries have promised to achieve net zero by 2050.",
+              "vi": "Một số quốc gia đã hứa đạt phát thải ròng bằng không vào năm 2050."
+            },
+            {
+              "en": "Reaching net zero depends on rapid technological change.",
+              "vi": "Đạt phát thải ròng bằng không phụ thuộc vào thay đổi công nghệ nhanh chóng."
+            }
+          ],
+          "synonyms": [
+            "reach net zero"
+          ],
+          "antonyms": [],
+          "img": "🎯"
+        },
+        {
+          "phrase": "pose a threat to",
+          "ipa": "/pəʊz ə θret tə/",
+          "posVi": "Cụm động từ",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "gây ra mối đe dọa cho",
+          "usage": "Cụm động từ trang trọng; 'pose' đi với threat, risk, challenge và giới từ 'to'.",
+          "ieltsUse": "Thay thế 'is dangerous for' để tăng điểm Lexical Resource.",
+          "pitfall": "'Pose' không phải 'put'; sai phổ biến là 'pose a threat for'.",
+          "example": "Rising emissions pose a serious threat to coastal cities.",
+          "example_vi": "Lượng khí thải tăng gây ra mối đe dọa nghiêm trọng cho các thành phố ven biển.",
+          "examples": [
+            {
+              "en": "Rising emissions pose a serious threat to coastal cities.",
+              "vi": "Lượng khí thải tăng gây ra mối đe dọa nghiêm trọng cho các thành phố ven biển."
+            },
+            {
+              "en": "Dependence on imports can pose a threat to national security.",
+              "vi": "Phụ thuộc vào nhập khẩu có thể gây đe dọa cho an ninh quốc gia."
+            }
+          ],
+          "synonyms": [
+            "present a risk to"
+          ],
+          "antonyms": [
+            "safeguard"
+          ],
+          "img": "☠️"
+        },
+        {
+          "phrase": "energy security",
+          "ipa": "/ˈenədʒi sɪˈkjʊərəti/",
+          "posVi": "Cụm danh từ",
+          "level": "C1",
+          "register": "academic",
+          "meaning": "an ninh năng lượng",
+          "usage": "Cụm danh từ không đếm được chỉ khả năng quốc gia có đủ năng lượng ổn định và giá hợp lý.",
+          "ieltsUse": "Cụm khái niệm hay xuất hiện trong Reading học thuật và Task 2.",
+          "pitfall": "Không thêm 'the' hay '-s'; thường dùng không có mạo từ.",
+          "example": "Diversifying suppliers strengthens energy security.",
+          "example_vi": "Đa dạng hóa nhà cung cấp làm tăng cường an ninh năng lượng.",
+          "examples": [
+            {
+              "en": "Diversifying suppliers strengthens energy security.",
+              "vi": "Đa dạng hóa nhà cung cấp làm tăng cường an ninh năng lượng."
+            },
+            {
+              "en": "The conflict raised concerns about energy security in Europe.",
+              "vi": "Cuộc xung đột làm dấy lên lo ngại về an ninh năng lượng ở châu Âu."
+            }
+          ],
+          "synonyms": [
+            "secure energy supply"
+          ],
+          "antonyms": [
+            "energy crisis"
+          ],
+          "img": "🔐"
+        },
+        {
+          "phrase": "harness renewable energy",
+          "ipa": "/ˈhɑːnɪs rɪˈnjuːəbl ˈenədʒi/",
+          "posVi": "Cụm động từ",
+          "level": "C1",
+          "register": "formal",
+          "meaning": "khai thác năng lượng tái tạo",
+          "usage": "Cụm động từ trang trọng: 'harness' nghĩa là tận dụng sức mạnh thiên nhiên để tạo ra lợi ích.",
+          "ieltsUse": "Cụm trang trọng thay cho 'use' ở Task 2 để tăng Band từ vựng.",
+          "pitfall": "'Harness' khác 'exploit' ở sắc thái tích cực hơn; 'exploit' có thể mang nghĩa bóc lột.",
+          "example": "Coastal nations can harness renewable energy from the waves.",
+          "example_vi": "Các quốc gia ven biển có thể khai thác năng lượng tái tạo từ sóng biển.",
+          "examples": [
+            {
+              "en": "Coastal nations can harness renewable energy from the waves.",
+              "vi": "Các quốc gia ven biển có thể khai thác năng lượng tái tạo từ sóng biển."
+            },
+            {
+              "en": "New technology allows us to harness renewable energy more efficiently.",
+              "vi": "Công nghệ mới cho phép chúng ta khai thác năng lượng tái tạo hiệu quả hơn."
+            }
+          ],
+          "synonyms": [
+            "tap into renewables"
+          ],
+          "antonyms": [
+            "waste energy"
+          ],
+          "img": "🌊"
+        }
+      ]
+    }
+  ]
+}

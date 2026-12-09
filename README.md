@@ -19,8 +19,10 @@ Web app tĩnh (HTML + JS, không cần máy chủ, không cần build). Dữ li�
 
 Tác giả: **Lê Bá Đăng Hoàng · DHsystem** (0343019101). Trang học tập phục vụ cộng đồng và giải trí. Bản quyền trí tuệ và ý tưởng thuộc về tác giả, xem [LICENSE](LICENSE).
 
-## Bản hiện tại (1.43.0): học theo lộ trình, 4 gói bài, bậc và Thế giới 3D
-- **Lộ trình học**: chủ đề từ vựng theo trình độ, xen kẽ 38 bài ngữ pháp (A2 → C1); thẻ mới tự vào Ôn tập mỗi ngày.
+## Bản hiện tại (1.49.0): Từ vựng Chuyên sâu 4 tầng, 25 chủ đề 10★ & Giọng Neural HD
+- **Hệ thống Từ vựng Chuyên sâu 4 tầng (Deep Vocab v2)**: 25 chủ đề IELTS (`A2 → C1`, **1.300 mục từ & collocation chuẩn 8 chiều**) với giải thích ngữ pháp, ứng dụng IELTS, cảnh báo lỗi hay nhầm, 2 câu ngữ cảnh tô đậm từ khóa, collocation/đồng nghĩa/trái nghĩa/họ từ, chế độ gõ che từ `•••`, luyện phát âm ngay trên thẻ và **Vòng học 4 chế độ 10★** (*Học thẻ · Bài tập 3 mức · Nghe viết Dictation 3→2→1 lượt · Phát âm 3 mức + Checklist*) kèm **Thi vượt cấp** & **Xuất CSV/TSV**.
+- **Giọng đọc tiếng Anh bản xứ Neural HD**: tích hợp 8 giọng Microsoft Edge Neural (Anh–Anh `Sonia/Ryan/Libby`, Anh–Mỹ `Jenny/Guy/Aria`, Anh–Úc `Natasha/William`) qua `/api/tts`, tự lưu đệm offline trên máy (`Cache API`) và tự fallback mượt sang giọng máy khi ngoại tuyến.
+- **Lộ trình học**: 25 chủ đề từ vựng theo trình độ, xen kẽ 38 bài ngữ pháp (A2 → C1); thẻ mới tự vào Ôn tập mỗi ngày.
 - **Luyện tập có sẵn bài, không cần nhập**:
   - Gói Đọc: 30 bài A2–B2 (chọn đáp án, True/False/Not Given, trả lời ngắn, đoạn nào).
   - Gói Nghe: 30 bài hội thoại/bài nói, đọc bằng 2 giọng, có chép chính tả.
@@ -107,7 +109,7 @@ Khi sửa mã, đổi `VERSION` trong `sw.js` để điện thoại tải bản 
 ```text
 Soạn giúp tôi JSON bài học cho app IELTS Mỗi Ngày từ ảnh/chủ đề sau: [DÁN CHỦ ĐỀ / GỬI ẢNH].
 Yêu cầu:
-- Trả về đúng 1 khối JSON gồm: lesson, vocab (8–12 từ có ipa/pos/meaning/example/example_vi), collocations (5–8 cụm), grammar (1–2 điểm có quiz), reading (1 bài), listening (1 bài), và khoá "bank" (4–6 câu theo đúng chủ đề: 2 vocab, 2 grammar, kèm 1 đoạn reading có match_heading hoặc sentence_completion, và 1 đoạn listening có form_completion).
+- Trả về đúng 1 khối JSON gồm: lesson, vocab (8–12 từ có ipa/pos/posVi/level/register/meaning/usage/ieltsUse/pitfall/examples/collocs/synonyms/family), collocations (5–8 cụm chuẩn 8 chiều), grammar (1–2 điểm có quiz), reading (1 bài), listening (1 bài), và khoá "bank" (4–6 câu theo đúng chủ đề: 2 vocab, 2 grammar, kèm 1 đoạn reading có match_heading hoặc sentence_completion, và 1 đoạn listening có form_completion).
 - Tất cả ví dụ và bài đọc/nghe tự soạn mới, không chép đề có bản quyền.
 ```
 

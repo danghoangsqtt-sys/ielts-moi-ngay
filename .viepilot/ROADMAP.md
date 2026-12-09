@@ -5,8 +5,8 @@
 ### Overview
 - **Version**: 1.3 → 2.0 (mỗi phase là một bản theo `docs/PLAN.md`)
 - **Goal**: Ổn định app đang chạy, mở rộng nội dung kiểm tra, thêm tiêu chí Nói/Viết, khép vòng lặp tuần với Claude; máy chủ chỉ khi người học đồng ý.
-- **Phases**: 6
-- **Status**: Planned (Phase 6 ưu tiên trước khi đẩy `main`)
+- **Phases**: 7 (6 hoàn tất, Phase 5 huỷ) + Deep Vocab v2 (`v1.46.0 → v1.49.0`)
+- **Status**: Completed (v1.49.0 sẵn sàng trên `feat/world3d`, chờ xác nhận đẩy `main`)
 - **Nguồn**: `docs/PLAN.md`, `docs/SPEC.md`, `docs/brainstorm/session-2026-12-07.md`
 
 > Đã xong trước milestone này (Phase 0): v1.0 → v1.3, xem `docs/PLAN.md` mục "Đã xong".
@@ -139,13 +139,14 @@
 
 | Phase | Status | Tasks | Completed | Progress |
 |-------|--------|-------|-----------|----------|
-| 1. Ổn định và kiểm thử | Done (v1.11.0) | 5 | 5 | 100% |
-| 2. Nội dung kiểm tra | Done (v1.12.0) | 4 | 4 | 100% |
-| 3. Nói và Viết có tiêu chí | Done (v1.13.0) | 3 | 3 | 100% |
-| 4. Vòng lặp với Claude | Done (v1.14.0) | 2 | 2 | 100% |
-| 5. Máy chủ tuỳ chọn | Cancelled (100% local, không backend/API) | 4 | 1 | 25% (5.4 xong; 5.1–5.3 huỷ) |
-| 6. Kỷ luật học tập (FEAT-1) | Done (v1.10.0) | 4 | 4 | 100% |
-| 7. Thế giới Phiêu lưu 2D (Maple × Pokémon) | Done (Chặng 1 + 2 · v1.16.0) | 2 | 2 | 100% |
+| 1. Ổn định và kiểm thử | ✅ Done (v1.11.0) | 5 | 5 | 100% |
+| 2. Nội dung kiểm tra | ✅ Done (v1.12.0) | 4 | 4 | 100% |
+| 3. Nói và Viết có tiêu chí | ✅ Done (v1.13.0) | 3 | 3 | 100% |
+| 4. Vòng lặp với Claude | ✅ Done (v1.14.0) | 2 | 2 | 100% |
+| 5. Máy chủ tuỳ chọn | ⛔ Cancelled (dữ liệu học 100% local) | 4 | 1 | 25% (5.4 xong; 5.1–5.3 huỷ) |
+| 6. Kỷ luật học tập (FEAT-1) | ✅ Done (v1.10.0) | 4 | 4 | 100% |
+| 7. Thế giới Phiêu lưu 2D (Maple × Pokémon) | ✅ Done (Chặng 1 + 2 · v1.16.0; thay bằng 3D từ v1.22.0) | 2 | 2 | 100% |
+| Deep Vocab v2 (Giai đoạn 1–4) | ✅ Done (v1.46.0 → v1.49.0 · 25 chủ đề, 10★, Neural HD TTS) | 4 | 4 | 100% |
 
 ---
 
@@ -156,5 +157,5 @@
 
 ## Notes
 - Created: 2026-12-07
-- Last Updated: 2026-12-07
+- Last Updated: 2026-12-09
 - Mỗi task xong: tăng `VERSION` trong `sw.js`, cập nhật SPEC/PLAN và bảng này.

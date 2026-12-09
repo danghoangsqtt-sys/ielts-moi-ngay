@@ -2,7 +2,7 @@
 
 ## Overview
 - **Started**: -
-- **Status**: not_started (blocked: cần người học đồng ý)
+- **Status**: cancelled (5.4 xong ở v1.3.1; 5.1–5.3 huỷ theo định hướng giữ dữ liệu học 100% cục bộ)
 - **Progress**: 1/4 tasks (25%)
 - **Current Task**: -
 

@@ -1,28 +1,260 @@
 {
   "lesson": "Bài mẫu - Family & Daily life",
   "vocab": [
-    { "word": "sibling", "ipa": "/ˈsɪblɪŋ/", "pos": "n", "meaning": "anh/chị/em ruột", "example": "I have two siblings: an older brother and a younger sister.", "example_vi": "Tôi có hai anh chị em: một anh trai và một em gái." },
-    { "word": "upbringing", "ipa": "/ˈʌpbrɪŋɪŋ/", "pos": "n", "meaning": "sự nuôi dạy, giáo dưỡng", "example": "She had a fairly strict upbringing.", "example_vi": "Cô ấy được nuôi dạy khá nghiêm khắc." },
-    { "word": "household", "ipa": "/ˈhaʊshəʊld/", "pos": "n", "meaning": "hộ gia đình", "example": "Most households in my city own a motorbike.", "example_vi": "Hầu hết các hộ gia đình ở thành phố tôi có xe máy." },
-    { "word": "commute", "ipa": "/kəˈmjuːt/", "pos": "v", "meaning": "đi lại hằng ngày (đi làm, đi học)", "example": "I commute to work by bus every day.", "example_vi": "Tôi đi làm bằng xe buýt mỗi ngày." },
-    { "word": "routine", "ipa": "/ruːˈtiːn/", "pos": "n", "meaning": "thói quen, lịch sinh hoạt hằng ngày", "example": "Exercise is part of my morning routine.", "example_vi": "Tập thể dục là một phần trong lịch buổi sáng của tôi." },
-    { "word": "elderly", "ipa": "/ˈeldəli/", "pos": "adj", "meaning": "cao tuổi, lớn tuổi", "example": "My grandparents are elderly but still very active.", "example_vi": "Ông bà tôi đã lớn tuổi nhưng vẫn rất năng động." },
-    { "word": "generation", "ipa": "/ˌdʒenəˈreɪʃn/", "pos": "n", "meaning": "thế hệ", "example": "Three generations live in the same house.", "example_vi": "Ba thế hệ sống chung một nhà." },
-    { "word": "independent", "ipa": "/ˌɪndɪˈpendənt/", "pos": "adj", "meaning": "độc lập, tự lập", "example": "Young people today want to be financially independent.", "example_vi": "Giới trẻ ngày nay muốn độc lập về tài chính." },
-    { "word": "responsibility", "ipa": "/rɪˌspɒnsəˈbɪləti/", "pos": "n", "meaning": "trách nhiệm", "example": "Looking after younger siblings is a big responsibility.", "example_vi": "Chăm sóc em nhỏ là một trách nhiệm lớn." },
-    { "word": "influence", "ipa": "/ˈɪnfluəns/", "pos": "n, v", "meaning": "(sự) ảnh hưởng", "example": "My parents had a strong influence on my career choice.", "example_vi": "Bố mẹ ảnh hưởng nhiều đến lựa chọn nghề nghiệp của tôi." },
-    { "word": "supportive", "ipa": "/səˈpɔːtɪv/", "pos": "adj", "meaning": "luôn ủng hộ, hỗ trợ", "example": "My family is very supportive of my plan to study abroad.", "example_vi": "Gia đình tôi rất ủng hộ kế hoạch du học của tôi." },
-    { "word": "leisure", "ipa": "/ˈleʒə/", "pos": "n", "meaning": "thời gian rảnh, giải trí", "example": "In my leisure time, I usually read or go jogging.", "example_vi": "Lúc rảnh tôi thường đọc sách hoặc chạy bộ." }
+    {
+      "word": "sibling", "ipa": "/ˈsɪblɪŋ/", "pos": "n", "posVi": "Danh từ đếm được", "level": "B1", "register": "neutral",
+      "meaning": "anh, chị hoặc em ruột (không phân biệt giới tính)",
+      "usage": "Thường dùng ở số nhiều (siblings) khi nói chung về anh chị em trong nhà mà không cần tách brother/sister.",
+      "ieltsUse": "Speaking Part 1 (Family) & Writing Task 2 — thay cho cụm dài 'brothers and sisters'.",
+      "pitfall": "Không dùng 'sibling' cho anh chị em họ (anh chị em họ là 'cousin').",
+      "examples": [
+        { "en": "I have two siblings: an older brother and a younger sister.", "vi": "Tôi có hai anh chị em ruột: một anh trai và một em gái." },
+        { "en": "Growing up with siblings helps children learn how to compromise early.", "vi": "Lớn lên cùng anh chị em giúp trẻ sớm học cách thỏa hiệp." }
+      ],
+      "collocs": [{ "phrase": "sibling rivalry", "vi": "sự ganh đua giữa anh chị em" }, { "phrase": "older/younger sibling", "vi": "anh chị / em ruột" }],
+      "synonyms": ["brother or sister"],
+      "family": ["siblinghood (n)"]
+    },
+    {
+      "word": "upbringing", "ipa": "/ˈʌpbrɪŋɪŋ/", "pos": "n", "posVi": "Danh từ đếm được (thường số ít)", "level": "B2", "register": "formal",
+      "meaning": "sự nuôi dạy, cách giáo dưỡng con cái từ nhỏ",
+      "usage": "Thường đứng sau tính từ mô tả (strict, supportive, traditional, sheltered) với động từ 'have/receive an upbringing'.",
+      "ieltsUse": "Writing Task 2 & Speaking Part 3 về chủ đề giáo dục gia đình — giúp nâng điểm từ vựng lên Band 7.0+.",
+      "pitfall": "Khác với 'education' (học ở trường); 'upbringing' nhấn mạnh cách bố mẹ dạy dỗ nhân cách tại nhà.",
+      "examples": [
+        { "en": "She had a fairly strict upbringing, which taught her strong self-discipline.", "vi": "Cô ấy được nuôi dạy khá nghiêm khắc, điều đó rèn cho cô tính tự giác cao." },
+        { "en": "A supportive upbringing plays a vital role in shaping a child's confidence.", "vi": "Cách nuôi dạy giàu sự ủng hộ đóng vai trò thiết yếu trong việc hình thành sự tự tin của trẻ." }
+      ],
+      "collocs": [{ "phrase": "a strict upbringing", "vi": "sự nuôi dạy nghiêm khắc" }, { "phrase": "a sheltered upbringing", "vi": "sự nuôi dạy được bao bọc kỹ" }],
+      "synonyms": ["rearing", "childhood training", "nurture"],
+      "family": ["bring up (phr v)"]
+    },
+    {
+      "word": "household", "ipa": "/ˈhaʊshəʊld/", "pos": "n", "posVi": "Danh từ đếm được", "level": "B1", "register": "academic",
+      "meaning": "hộ gia đình (những người sống chung dưới một mái nhà)",
+      "usage": "Dùng như danh từ chính hoặc đứng trước danh từ khác như tính từ (household income, household waste, household chores).",
+      "ieltsUse": "Writing Task 1 (mô tả bảng/biểu đồ chi tiêu hộ gia đình) & Task 2 (đời sống đô thị).",
+      "examples": [
+        { "en": "Most households in my city own at least one motorbike.", "vi": "Hầu hết các hộ gia đình ở thành phố tôi sở hữu ít nhất một chiếc xe máy." },
+        { "en": "Rising electricity bills have placed extra pressure on low-income households.", "vi": "Hóa đơn tiền điện tăng đã tạo thêm áp lực lên các hộ gia đình thu nhập thấp." }
+      ],
+      "collocs": [{ "phrase": "household income", "vi": "thu nhập hộ gia đình" }, { "phrase": "do household chores", "vi": "làm việc nhà" }],
+      "synonyms": ["family unit", "home"],
+      "family": ["householder (n)"]
+    },
+    {
+      "word": "commute", "ipa": "/kəˈmjuːt/", "pos": "v", "posVi": "Nội động từ · Danh từ", "level": "B1", "register": "neutral",
+      "meaning": "đi lại đều đặn hằng ngày giữa nhà và nơi làm việc/học tập",
+      "usage": "Đi với cấu trúc: commute to + nơi chốn + by + phương tiện (hoặc danh từ: a 40-minute daily commute).",
+      "ieltsUse": "Speaking Part 1 (Transport/Work) & Writing Task 2 về kẹt xe, làm việc từ xa (remote work).",
+      "pitfall": "Không dùng 'commute' cho chuyến đi du lịch một lần; chỉ dùng cho việc đi làm/đi học lặp lại hằng ngày.",
+      "examples": [
+        { "en": "I commute to work by bus every day, which takes nearly forty minutes.", "vi": "Tôi đi làm bằng xe buýt mỗi ngày, mất gần bốn mươi phút." },
+        { "en": "Working remotely saves employees from a stressful daily commute.", "vi": "Làm việc từ xa giúp nhân viên tránh cảnh đi làm hằng ngày căng thẳng." }
+      ],
+      "collocs": [{ "phrase": "daily commute", "vi": "chặng đi làm hằng ngày" }, { "phrase": "commute to work", "vi": "đi lại tới chỗ làm" }],
+      "synonyms": ["travel daily"],
+      "family": ["commuter (n)"]
+    },
+    {
+      "word": "routine", "ipa": "/ruːˈtiːn/", "pos": "n", "posVi": "Danh từ đếm được · Tính từ", "level": "A2", "register": "neutral",
+      "meaning": "lịch sinh hoạt quen thuộc, nếp sống lặp lại hằng ngày",
+      "usage": "Thường đi với: follow/stick to/break a routine, daily/morning routine.",
+      "ieltsUse": "Speaking Part 1 (Daily life) & Writing Task 2 về sức khỏe, năng suất làm việc.",
+      "examples": [
+        { "en": "Light exercise is an essential part of my morning routine.", "vi": "Tập thể dục nhẹ là một phần thiết yếu trong lịch buổi sáng của tôi." },
+        { "en": "Sticking to a consistent study routine helps learners remember vocabulary longer.", "vi": "Duy trì nếp học ổn định giúp người học nhớ từ vựng lâu hơn." }
+      ],
+      "collocs": [{ "phrase": "stick to a routine", "vi": "duy trì lịch sinh hoạt đều đặn" }, { "phrase": "daily routine", "vi": "lịch sinh hoạt hằng ngày" }],
+      "synonyms": ["habit", "schedule", "regimen"],
+      "family": ["routinely (adv)"]
+    },
+    {
+      "word": "elderly", "ipa": "/ˈeldəli/", "pos": "adj", "posVi": "Tính từ", "level": "B1", "register": "formal",
+      "meaning": "cao tuổi, lớn tuổi (cách nói lịch sự hơn 'old')",
+      "usage": "Dùng trước danh từ (elderly people/relatives) hoặc dùng 'the elderly' để chỉ nhóm người cao tuổi nói chung (động từ chia số nhiều).",
+      "ieltsUse": "Writing Task 2 về dân số già hóa (ageing population) — lịch sự và học thuật hơn hẳn 'old people'.",
+      "pitfall": "Không viết 'an elderly' đứng một mình; phải nói 'an elderly person' hoặc 'the elderly'.",
+      "examples": [
+        { "en": "My grandparents are elderly, yet they still walk in the park every morning.", "vi": "Ông bà tôi đã cao tuổi nhưng vẫn đi bộ trong công viên mỗi sáng." },
+        { "en": "Governments need to invest more in healthcare services for the elderly.", "vi": "Chính phủ cần đầu tư nhiều hơn vào dịch vụ y tế cho người cao tuổi." }
+      ],
+      "collocs": [{ "phrase": "the elderly", "vi": "người cao tuổi nói chung" }, { "phrase": "elderly relatives", "vi": "người thân lớn tuổi" }],
+      "synonyms": ["senior", "aged", "older adults"],
+      "antonyms": ["young", "youthful"]
+    },
+    {
+      "word": "generation", "ipa": "/ˌdʒenəˈreɪʃn/", "pos": "n", "posVi": "Danh từ đếm được", "level": "B1", "register": "neutral",
+      "meaning": "thế hệ (những người sinh ra và lớn lên trong cùng một giai đoạn)",
+      "usage": "Thường đi trong các cụm học thuật: younger/older generation, future generations, generation gap.",
+      "ieltsUse": "Rất hay dùng trong Writing Task 2 về khoảng cách thế hệ, môi trường và bảo tồn văn hóa.",
+      "examples": [
+        { "en": "Three generations still live together harmoniously in my hometown.", "vi": "Ba thế hệ vẫn chung sống hòa thuận ở quê tôi." },
+        { "en": "We must protect natural resources for future generations.", "vi": "Chúng ta phải bảo vệ tài nguyên thiên nhiên cho các thế hệ tương lai." }
+      ],
+      "collocs": [{ "phrase": "generation gap", "vi": "khoảng cách thế hệ" }, { "phrase": "future generations", "vi": "các thế hệ tương lai" }],
+      "synonyms": ["age group", "cohort"],
+      "family": ["generational (adj)", "intergenerational (adj)"]
+    },
+    {
+      "word": "independent", "ipa": "/ˌɪndɪˈpendənt/", "pos": "adj", "posVi": "Tính từ", "level": "B1", "register": "neutral",
+      "meaning": "độc lập, tự lập (không phụ thuộc tài chính hay quyết định vào người khác)",
+      "usage": "Đi với giới từ 'of' (independent of sb/sth) hoặc phó từ đứng trước (financially/emotionally independent).",
+      "ieltsUse": "Speaking Part 2/3 & Writing Task 2 về người trẻ sống riêng, giáo dục đại học.",
+      "pitfall": "Sai giới từ phổ biến: viết 'independent from' thay vì chuẩn học thuật 'independent of'.",
+      "examples": [
+        { "en": "Young people today want to become financially independent as early as possible.", "vi": "Giới trẻ ngày nay muốn tự lập tài chính càng sớm càng tốt." },
+        { "en": "Living away from home encourages students to develop independent thinking.", "vi": "Sống xa nhà khuyến khích sinh viên phát triển tư duy độc lập." }
+      ],
+      "collocs": [{ "phrase": "financially independent", "vi": "độc lập về tài chính" }, { "phrase": "independent thinking", "vi": "tư duy độc lập" }],
+      "synonyms": ["self-reliant", "autonomous"],
+      "antonyms": ["dependent", "reliant"],
+      "family": ["independence (n)", "independently (adv)"]
+    },
+    {
+      "word": "responsibility", "ipa": "/rɪˌspɒnsəˈbɪləti/", "pos": "n", "posVi": "Danh từ đếm được / không đếm được", "level": "B1", "register": "formal",
+      "meaning": "trách nhiệm, bổn phận phải đảm đương",
+      "usage": "Kết hợp động từ chuẩn: take/assume/shoulder responsibility for + V-ing/N; a sense of responsibility.",
+      "ieltsUse": "Writing Task 2 mọi chủ đề (Ai chịu trách nhiệm? Chính phủ hay cá nhân?) — cụm 'shoulder the responsibility' đạt Band 7.5+.",
+      "examples": [
+        { "en": "Looking after younger siblings is a meaningful responsibility for older children.", "vi": "Chăm sóc em nhỏ là một trách nhiệm ý nghĩa đối với anh chị lớn." },
+        { "en": "Both parents and schools share the responsibility for teaching digital safety.", "vi": "Cả phụ huynh và nhà trường cùng chia sẻ trách nhiệm dạy an toàn số." }
+      ],
+      "collocs": [{ "phrase": "take responsibility for", "vi": "chịu trách nhiệm về" }, { "phrase": "a sense of responsibility", "vi": "tinh thần trách nhiệm" }],
+      "synonyms": ["duty", "obligation", "accountability"],
+      "family": ["responsible (adj)", "responsibly (adv)", "irresponsible (adj)"]
+    },
+    {
+      "word": "influence", "ipa": "/ˈɪnfluəns/", "pos": "n, v", "posVi": "Danh từ · Ngoại động từ", "level": "B1", "register": "formal",
+      "meaning": "sự ảnh hưởng; tác động làm thay đổi suy nghĩ hoặc hành vi",
+      "usage": "Danh từ đi với giới từ 'on': have a profound/strong influence on sb/sth. Khi là động từ KHÔNG dùng giới từ 'on' (influence sb trực tiếp!).",
+      "ieltsUse": "Writing Task 2 (phân tích nguyên nhân – tác động) & Speaking Part 3.",
+      "pitfall": "Lỗi cực hay gặp: viết 'influence on someone' khi dùng như động từ — ĐÚNG là 'influence someone' hoặc 'have an influence on someone'.",
+      "examples": [
+        { "en": "My parents had a strong influence on my decision to study engineering.", "vi": "Bố mẹ ảnh hưởng mạnh mẽ đến quyết định theo học ngành kỹ thuật của tôi." },
+        { "en": "Social media algorithms heavily influence how teenagers form opinions.", "vi": "Thuật toán mạng xã hội tác động mạnh đến cách thanh thiếu niên hình thành quan điểm." }
+      ],
+      "collocs": [{ "phrase": "have a strong influence on", "vi": "có ảnh hưởng mạnh tới" }, { "phrase": "under the influence of", "vi": "chịu ảnh hưởng của" }],
+      "synonyms": ["impact", "effect", "shape"],
+      "family": ["influential (adj)"]
+    },
+    {
+      "word": "supportive", "ipa": "/səˈpɔːtɪv/", "pos": "adj", "posVi": "Tính từ", "level": "B2", "register": "neutral",
+      "meaning": "luôn ủng hộ, động viên và sẵn sàng hỗ trợ tinh thần",
+      "usage": "Đi với giới từ 'of': be supportive of sb/sth; hoặc đứng trước danh từ: a supportive environment/family.",
+      "ieltsUse": "Speaking Part 2 (miêu tả người bạn ngưỡng mộ / gia đình) & Writing về môi trường học tập.",
+      "examples": [
+        { "en": "My family has always been deeply supportive of my plan to study abroad.", "vi": "Gia đình tôi luôn hết lòng ủng hộ kế hoạch du học của tôi." },
+        { "en": "A supportive classroom environment makes shy learners more willing to speak.", "vi": "Môi trường lớp học giàu sự động viên giúp học viên rụt rè mạnh dạn nói hơn." }
+      ],
+      "collocs": [{ "phrase": "be supportive of", "vi": "ủng hộ điều gì" }, { "phrase": "a supportive environment", "vi": "môi trường giàu sự hỗ trợ" }],
+      "synonyms": ["encouraging", "helpful", "caring"],
+      "antonyms": ["unsupportive", "hostile"],
+      "family": ["support (n, v)", "supporter (n)"]
+    },
+    {
+      "word": "leisure", "ipa": "/ˈleʒə/", "pos": "n", "posVi": "Danh từ không đếm được", "level": "B1", "register": "formal",
+      "meaning": "thời gian rảnh rỗi, hoạt động giải trí ngoài giờ làm/học",
+      "usage": "Danh từ không đếm được (không thêm 's'). Hay ghép thành cụm: leisure time, leisure activities, leisure facilities.",
+      "ieltsUse": "Writing Task 1 (biểu đồ hoạt động giải trí) & Speaking Part 1 (Hobbies) — trang trọng hơn 'free time'.",
+      "examples": [
+        { "en": "In my leisure time, I usually read non-fiction books or go jogging.", "vi": "Trong thời gian rảnh, tôi thường đọc sách phi hư cấu hoặc chạy bộ." },
+        { "en": "Urban residents increasingly value outdoor leisure facilities such as parks.", "vi": "Cư dân đô thị ngày càng coi trọng các tiện ích giải trí ngoài trời như công viên." }
+      ],
+      "collocs": [{ "phrase": "leisure activities", "vi": "các hoạt động giải trí" }, { "phrase": "in one's leisure time", "vi": "trong thời gian rảnh của ai" }],
+      "synonyms": ["free time", "recreation", "pastime"],
+      "family": ["leisurely (adj, adv)"]
+    }
   ],
   "collocations": [
-    { "phrase": "make a decision", "meaning": "đưa ra quyết định", "example": "It took me a long time to make a decision about my major." },
-    { "phrase": "do household chores", "meaning": "làm việc nhà", "example": "Everyone in my family helps to do household chores." },
-    { "phrase": "spend quality time with", "meaning": "dành thời gian ý nghĩa bên ai", "example": "I try to spend quality time with my parents at weekends." },
-    { "phrase": "take responsibility for", "meaning": "chịu trách nhiệm về", "example": "Teenagers should take responsibility for their own actions." },
-    { "phrase": "have a close relationship with", "meaning": "có quan hệ thân thiết với", "example": "I have a close relationship with my older sister." },
-    { "phrase": "run in the family", "meaning": "(tính cách, năng khiếu) có tính gia truyền", "example": "Musical talent runs in the family." },
-    { "phrase": "nuclear family", "meaning": "gia đình hạt nhân (bố mẹ và con)", "example": "Nuclear families are becoming more common in big cities." },
-    { "phrase": "extended family", "meaning": "đại gia đình (gồm ông bà, cô chú…)", "example": "We see our extended family during Tet." }
+    {
+      "phrase": "make a decision", "ipa": "/meɪk ə dɪˈsɪʒn/", "level": "A2", "register": "neutral",
+      "meaning": "đưa ra quyết định",
+      "usage": "Luôn dùng động từ 'make' (không dùng 'do a decision'). Có thể thêm tính từ: make an informed/tough decision.",
+      "ieltsUse": "Dùng xuyên suốt Speaking & Writing — nâng cấp thành 'make an informed decision' cho Band 7.5+.",
+      "examples": [
+        { "en": "It took me a long time to make a decision about my university major.", "vi": "Tôi mất khá nhiều thời gian để đưa ra quyết định về chuyên ngành đại học." },
+        { "en": "Clear data helps consumers make more informed decisions.", "vi": "Dữ liệu rõ ràng giúp người tiêu dùng đưa ra quyết định sáng suốt hơn." }
+      ],
+      "synonyms": ["decide", "reach a decision"]
+    },
+    {
+      "phrase": "do household chores", "ipa": "/duː ˈhaʊshəʊld tʃɔːz/", "level": "B1", "register": "neutral",
+      "meaning": "làm công việc nhà hằng ngày",
+      "usage": "Kết hợp chuẩn là 'do/share household chores' (không dùng 'make chores').",
+      "ieltsUse": "Speaking Part 1/2 (Family life) & Writing Task 2 về chia sẻ việc nhà giữa các thành viên.",
+      "examples": [
+        { "en": "Everyone in my family takes turns to do household chores.", "vi": "Mọi người trong gia đình tôi thay phiên nhau làm việc nhà." },
+        { "en": "Teaching children to share household chores builds practical life skills.", "vi": "Dạy trẻ chia sẻ việc nhà giúp hình thành kỹ năng sống thiết thực." }
+      ],
+      "synonyms": ["do housework", "handle domestic tasks"]
+    },
+    {
+      "phrase": "spend quality time with", "ipa": "/spend ˈkwɒləti taɪm wɪð/", "level": "B1", "register": "neutral",
+      "meaning": "dành thời gian thực sự chất lượng, trọn vẹn bên ai",
+      "usage": "Nhấn mạnh việc tập trung trò chuyện/gắn kết không bị xao nhãng (khác với chỉ ở chung phòng nhưng bấm điện thoại).",
+      "ieltsUse": "Speaking Part 1–3 & Writing Task 2 về cân bằng công việc – gia đình (work-life balance).",
+      "examples": [
+        { "en": "I try to spend quality time with my parents every weekend.", "vi": "Tôi cố gắng dành thời gian thực sự ý nghĩa bên bố mẹ mỗi cuối tuần." },
+        { "en": "Long working hours leave parents with less energy to spend quality time with their children.", "vi": "Giờ làm việc kéo dài khiến phụ huynh còn ít năng lượng dành thời gian chất lượng cho con." }
+      ],
+      "synonyms": ["bond with", "devote meaningful time to"]
+    },
+    {
+      "phrase": "take responsibility for", "ipa": "/teɪk rɪˌspɒnsəˈbɪləti fɔː/", "level": "B1", "register": "formal",
+      "meaning": "chịu trách nhiệm về (hành động, hậu quả hoặc nhiệm vụ)",
+      "usage": "Theo sau 'for' là danh từ hoặc V-ing (take responsibility for doing sth).",
+      "ieltsUse": "Writing Task 2 chủ đề xã hội, môi trường, giáo dục (thay thế hay: 'assume/shoulder responsibility for').",
+      "examples": [
+        { "en": "Teenagers should learn to take responsibility for their own choices.", "vi": "Thanh thiếu niên nên học cách chịu trách nhiệm về lựa chọn của chính mình." },
+        { "en": "Companies must take responsibility for reducing plastic packaging.", "vi": "Các doanh nghiệp phải chịu trách nhiệm trong việc giảm bao bì nhựa." }
+      ],
+      "synonyms": ["be accountable for", "assume responsibility for"]
+    },
+    {
+      "phrase": "have a close relationship with", "ipa": "/hæv ə kləʊs rɪˈleɪʃnʃɪp wɪð/", "level": "B1", "register": "neutral",
+      "meaning": "có mối quan hệ gắn bó, thân thiết với ai",
+      "usage": "Chú ý phát âm 'close' là /kləʊs/ (âm /s/, tính từ: gần gũi), KHÔNG đọc /kləʊz/ (động từ: đóng cửa).",
+      "ieltsUse": "Speaking Part 1/2 (Family & Friends) — tự nhiên và ăn điểm phát âm nếu đọc đúng âm cuối /s/.",
+      "examples": [
+        { "en": "I have a close relationship with my older sister because we share similar interests.", "vi": "Tôi có mối quan hệ rất thân thiết với chị gái vì hai chị em chung sở thích." },
+        { "en": "Children who have a close relationship with grandparents often feel more emotionally secure.", "vi": "Trẻ có mối quan hệ gắn bó với ông bà thường cảm thấy vững vàng hơn về mặt cảm xúc." }
+      ],
+      "synonyms": ["be close to", "share a strong bond with"]
+    },
+    {
+      "phrase": "run in the family", "ipa": "/rʌn ɪn ðə ˈfæməli/", "level": "B2", "register": "informal",
+      "meaning": "có tính di truyền hoặc truyền thống trong gia đình (tài năng, tính cách, bệnh lý)",
+      "usage": "Chủ ngữ là đặc điểm/tài năng (Musical talent / Good eyesight runs in the family).",
+      "ieltsUse": "Thành ngữ siêu tự nhiên cho IELTS Speaking Part 1/2 giúp kéo tiêu chí Lexical Resource lên Band 7.5+.",
+      "examples": [
+        { "en": "Musical talent really runs in the family—both my mother and brother play piano.", "vi": "Năng khiếu âm nhạc đúng là có tính gia truyền—cả mẹ và anh trai tôi đều chơi piano." },
+        { "en": "A love of cooking seems to run in our family.", "vi": "Niềm yêu thích nấu ăn dường như là nét chung trong gia đình chúng tôi." }
+      ],
+      "synonyms": ["be hereditary", "be a family trait"]
+    },
+    {
+      "phrase": "nuclear family", "ipa": "/ˌnjuːkliə ˈfæməli/", "level": "B1", "register": "academic",
+      "meaning": "gia đình hạt nhân (chỉ gồm bố mẹ và con cái)",
+      "usage": "Danh từ đếm được; thường đặt đối lập trực tiếp với 'extended family' trong các bài luận xã hội học.",
+      "ieltsUse": "Từ khóa chuẩn mực cho IELTS Writing Task 2 chủ đề Family & Urbanisation.",
+      "examples": [
+        { "en": "Nuclear families are becoming far more common in rapidly growing cities.", "vi": "Gia đình hạt nhân đang ngày càng phổ biến hơn ở các thành phố phát triển nhanh." },
+        { "en": "Living in a nuclear family often gives young couples greater privacy.", "vi": "Sống trong gia đình hạt nhân thường mang lại sự riêng tư lớn hơn cho các cặp vợ chồng trẻ." }
+      ],
+      "antonyms": ["extended family"]
+    },
+    {
+      "phrase": "extended family", "ipa": "/ɪkˌstendɪd ˈfæməli/", "level": "B1", "register": "academic",
+      "meaning": "đại gia đình (nhiều thế hệ gồm ông bà, cô chú, anh chị em họ)",
+      "usage": "Dùng để mô tả mạng lưới họ hàng rộng lớn hoặc mô hình nhiều thế hệ sống cùng nhau.",
+      "ieltsUse": "Speaking Part 1/2 (Tet, Family gatherings) & Writing Task 2 về giá trị truyền thống.",
+      "examples": [
+        { "en": "We gather with our entire extended family every Lunar New Year.", "vi": "Chúng tôi sum họp cùng cả đại gia đình vào mỗi dịp Tết Nguyên đán." },
+        { "en": "Having an extended family nearby provides valuable support for working parents.", "vi": "Có đại gia đình ở gần mang lại sự hỗ trợ quý giá cho các bậc phụ huynh đi làm." }
+      ],
+      "antonyms": ["nuclear family"]
+    }
   ],
   "grammar": [
     {

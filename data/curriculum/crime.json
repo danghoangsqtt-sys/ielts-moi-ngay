@@ -1,1 +1,2070 @@
-{"topic":"crime","vi":"Pháp luật và xã hội","en":"Crime, Law & Society","emoji":"⚖️","lessons":[{"lesson":"Crime, Law & Society · A2","topic":"crime","level":"A2","vocab":[{"word":"police","ipa":"/pəˈliːs/","pos":"n","meaning":"cảnh sát","example":"Call the police!","example_vi":"Gọi cảnh sát đi!","img":"👮"},{"word":"thief","ipa":"/θiːf/","pos":"n","meaning":"kẻ trộm","example":"A thief took my bag.","example_vi":"Kẻ trộm lấy túi của tôi.","img":"🦹"},{"word":"steal","ipa":"/stiːl/","pos":"v","meaning":"ăn trộm","example":"Someone stole my bike.","example_vi":"Ai đó trộm xe đạp của tôi.","img":"🚲"},{"word":"rule","ipa":"/ruːl/","pos":"n","meaning":"quy định","example":"Follow the school rules.","example_vi":"Hãy tuân theo nội quy trường.","img":"📏"},{"word":"safe","ipa":"/seɪf/","pos":"adj","meaning":"an toàn","example":"This area is very safe.","example_vi":"Khu này rất an toàn.","img":"🛡️"},{"word":"danger","ipa":"/ˈdeɪndʒə/","pos":"n","meaning":"nguy hiểm","example":"There is danger on the roads.","example_vi":"Trên đường có nhiều nguy hiểm.","img":"⚠️"},{"word":"help","ipa":"/help/","pos":"n, v","meaning":"(sự) giúp đỡ","example":"He shouted for help.","example_vi":"Anh ấy kêu cứu.","img":"🆘"},{"word":"wrong","ipa":"/rɒŋ/","pos":"adj","meaning":"sai trái","example":"Stealing is wrong.","example_vi":"Ăn trộm là sai trái.","img":"🙅"}],"collocations":[{"phrase":"break the rules","meaning":"phạm quy","example":"He broke the rules and was punished.","example_vi":"Cậu ấy phạm quy và bị phạt.","img":"💔"},{"phrase":"call the police","meaning":"gọi cảnh sát","example":"We called the police after the accident.","example_vi":"Chúng tôi gọi cảnh sát sau tai nạn.","img":"☎️"},{"phrase":"tell the truth","meaning":"nói sự thật","example":"Always tell the truth.","example_vi":"Luôn nói sự thật.","img":"🤞"},{"phrase":"tell a lie","meaning":"nói dối","example":"He told a lie to his teacher.","example_vi":"Cậu ấy nói dối giáo viên.","img":"🤥"},{"phrase":"lock the door","meaning":"khoá cửa","example":"Lock the door when you go out.","example_vi":"Khoá cửa khi ra ngoài.","img":"🔐"}]},{"lesson":"Crime, Law & Society · B1","topic":"crime","level":"B1","vocab":[{"word":"crime","ipa":"/kraɪm/","pos":"n","meaning":"tội phạm, tội ác","example":"Crime is falling in the city.","example_vi":"Tội phạm đang giảm ở thành phố.","img":"🚔"},{"word":"criminal","ipa":"/ˈkrɪmɪnl/","pos":"n","meaning":"kẻ phạm tội","example":"The criminal was caught.","example_vi":"Kẻ phạm tội đã bị bắt.","img":"🕵️"},{"word":"prison","ipa":"/ˈprɪzn/","pos":"n","meaning":"nhà tù","example":"He spent five years in prison.","example_vi":"Anh ta ngồi tù năm năm.","img":"⛓️"},{"word":"fine","ipa":"/faɪn/","pos":"n, v","meaning":"tiền phạt; phạt tiền","example":"I got a fine for parking.","example_vi":"Tôi bị phạt vì đỗ xe.","img":"💵"},{"word":"witness","ipa":"/ˈwɪtnəs/","pos":"n","meaning":"nhân chứng","example":"The witness saw the robbery.","example_vi":"Nhân chứng thấy vụ cướp.","img":"👁️"},{"word":"judge","ipa":"/dʒʌdʒ/","pos":"n","meaning":"thẩm phán","example":"The judge gave him a fine.","example_vi":"Thẩm phán phạt tiền anh ta.","img":"👨‍⚖️"},{"word":"arrest","ipa":"/əˈrest/","pos":"v","meaning":"bắt giữ","example":"Police arrested two men.","example_vi":"Cảnh sát bắt hai người.","img":"🚓"},{"word":"robbery","ipa":"/ˈrɒbəri/","pos":"n","meaning":"vụ cướp","example":"There was a robbery at the bank.","example_vi":"Có vụ cướp ở ngân hàng.","img":"🏦"}],"collocations":[{"phrase":"commit a crime","meaning":"phạm tội","example":"Young people who commit crimes need support.","example_vi":"Thanh niên phạm tội cần được hỗ trợ.","img":"📛"},{"phrase":"break the law","meaning":"phạm pháp","example":"Driving without a licence is breaking the law.","example_vi":"Lái xe không bằng là phạm pháp.","img":"🚫"},{"phrase":"go to prison","meaning":"vào tù","example":"He went to prison for theft.","example_vi":"Anh ta vào tù vì trộm cắp.","img":"🏢"},{"phrase":"pay a fine","meaning":"nộp phạt","example":"She had to pay a fine.","example_vi":"Cô ấy phải nộp phạt.","img":"🧾"},{"phrase":"a victim of crime","meaning":"nạn nhân tội phạm","example":"Victims of crime need help.","example_vi":"Nạn nhân tội phạm cần giúp đỡ.","img":"💔"}],"listening":[{"title":"A report at the police station","text":"Officer: Good afternoon. How can I help? Woman: My phone was stolen on the bus this morning, at about eight thirty. Officer: Did you see the thief? Woman: Not clearly. He was tall and he was wearing a black jacket. Officer: Did anyone else see it? Woman: Yes, the bus driver did. Officer: All right. Please fill in this form, and we will check the cameras on the bus.","questions":[{"q":"What was stolen?","options":["A bag","A phone","A wallet","A jacket"],"answer":1},{"q":"What was the thief wearing?","options":["A red hat","A black jacket","A uniform","A blue shirt"],"answer":1},{"q":"What will the police check?","options":["The bus cameras","The driver's phone","The woman's house","The station"],"answer":0}]}]},{"lesson":"Crime, Law & Society · B2","topic":"crime","level":"B2","vocab":[{"word":"offender","ipa":"/əˈfendə/","pos":"n","meaning":"người phạm tội","example":"Young offenders should get education.","example_vi":"Người phạm tội trẻ nên được giáo dục.","img":"🧑"},{"word":"sentence","ipa":"/ˈsentəns/","pos":"n, v","meaning":"bản án; tuyên án","example":"He received a three-year sentence.","example_vi":"Anh ta nhận bản án ba năm.","img":"📜"},{"word":"deterrent","ipa":"/dɪˈterənt/","pos":"n","meaning":"biện pháp răn đe","example":"Prison is a deterrent to crime.","example_vi":"Nhà tù là biện pháp răn đe tội phạm.","img":"🛑"},{"word":"rehabilitation","ipa":"/ˌriːəˌbɪlɪˈteɪʃn/","pos":"n","meaning":"sự cải tạo","example":"Rehabilitation helps prisoners return to society.","example_vi":"Cải tạo giúp tù nhân tái hoà nhập.","img":"🌱"},{"word":"juvenile","ipa":"/ˈdʒuːvənaɪl/","pos":"adj","meaning":"(thuộc) vị thành niên","example":"Juvenile crime is rising.","example_vi":"Tội phạm vị thành niên đang tăng.","img":"🧒"},{"word":"surveillance","ipa":"/səˈveɪləns/","pos":"n","meaning":"sự giám sát","example":"CCTV surveillance reduces crime.","example_vi":"Giám sát bằng camera giảm tội phạm.","img":"📹"},{"word":"vandalism","ipa":"/ˈvændəlɪzəm/","pos":"n","meaning":"hành vi phá hoại","example":"Vandalism costs the city a lot.","example_vi":"Phá hoại khiến thành phố tốn kém.","img":"🖌️"},{"word":"legislation","ipa":"/ˌledʒɪsˈleɪʃn/","pos":"n","meaning":"luật pháp, pháp chế","example":"New legislation bans phone use while driving.","example_vi":"Luật mới cấm dùng điện thoại khi lái xe.","img":"📘"}],"collocations":[{"phrase":"serve a sentence","meaning":"thụ án","example":"He is serving a sentence for fraud.","example_vi":"Anh ta đang thụ án vì lừa đảo.","img":"⏳"},{"phrase":"a petty crime","meaning":"tội nhẹ","example":"Shoplifting is a petty crime.","example_vi":"Ăn cắp vặt là tội nhẹ.","img":"🍬"},{"phrase":"reoffend after release","meaning":"tái phạm sau khi ra tù","example":"Many prisoners reoffend after release.","example_vi":"Nhiều tù nhân tái phạm sau khi ra tù.","img":"🔁"},{"phrase":"community service","meaning":"lao động công ích","example":"He was given community service.","example_vi":"Anh ta bị phạt lao động công ích.","img":"🧹"},{"phrase":"law-abiding citizens","meaning":"công dân tuân thủ pháp luật","example":"Most people are law-abiding citizens.","example_vi":"Hầu hết mọi người là công dân tuân thủ luật.","img":"🙋"}]},{"lesson":"Crime, Law & Society · C1","topic":"crime","level":"C1","vocab":[{"word":"recidivism","ipa":"/rɪˈsɪdɪvɪzəm/","pos":"n","meaning":"sự tái phạm","example":"Education reduces recidivism.","example_vi":"Giáo dục làm giảm tái phạm.","img":"🔄"},{"word":"incarceration","ipa":"/ɪnˌkɑːsəˈreɪʃn/","pos":"n","meaning":"sự giam giữ","example":"Mass incarceration is expensive.","example_vi":"Giam giữ hàng loạt rất tốn kém.","img":"🔒"},{"word":"cybercrime","ipa":"/ˈsaɪbəkraɪm/","pos":"n","meaning":"tội phạm mạng","example":"Cybercrime is a global threat.","example_vi":"Tội phạm mạng là mối đe doạ toàn cầu.","img":"💻"},{"word":"fraud","ipa":"/frɔːd/","pos":"n","meaning":"sự lừa đảo","example":"Online fraud is increasing.","example_vi":"Lừa đảo trực tuyến đang tăng.","img":"🎭"},{"word":"leniency","ipa":"/ˈliːniənsi/","pos":"n","meaning":"sự khoan hồng","example":"Critics accuse judges of leniency.","example_vi":"Người phê bình cho rằng thẩm phán quá khoan hồng.","img":"🕊️"},{"word":"punitive","ipa":"/ˈpjuːnətɪv/","pos":"adj","meaning":"mang tính trừng phạt","example":"Punitive measures don't solve the root problem.","example_vi":"Biện pháp trừng phạt không giải quyết gốc rễ.","img":"🔨"},{"word":"corruption","ipa":"/kəˈrʌpʃn/","pos":"n","meaning":"tham nhũng","example":"Corruption undermines public trust.","example_vi":"Tham nhũng làm xói mòn niềm tin công chúng.","img":"💰"},{"word":"capital punishment","ipa":"/ˌkæpɪtl ˈpʌnɪʃmənt/","pos":"n","meaning":"án tử hình","example":"Capital punishment is a controversial issue.","example_vi":"Án tử hình là vấn đề gây tranh cãi.","img":"⚰️"}],"collocations":[{"phrase":"a custodial sentence","meaning":"án tù giam","example":"First-time offenders rarely get a custodial sentence.","example_vi":"Người phạm lần đầu hiếm khi bị án tù giam.","img":"🏛️"},{"phrase":"tackle the root causes of crime","meaning":"giải quyết gốc rễ tội phạm","example":"We must tackle the root causes of crime such as poverty.","example_vi":"Phải giải quyết gốc rễ tội phạm như nghèo đói.","img":"🌳"},{"phrase":"reintegrate into society","meaning":"tái hoà nhập xã hội","example":"Ex-prisoners struggle to reintegrate into society.","example_vi":"Người mãn hạn tù khó tái hoà nhập.","img":"🤝"},{"phrase":"act as a deterrent","meaning":"có tác dụng răn đe","example":"Harsh penalties may act as a deterrent.","example_vi":"Hình phạt nặng có thể có tác dụng răn đe.","img":"🚧"},{"phrase":"the rule of law","meaning":"nhà nước pháp quyền","example":"The rule of law applies to everyone.","example_vi":"Pháp quyền áp dụng với mọi người.","img":"🏛️"}]}]}
+{
+  "topic": "crime",
+  "vi": "Pháp luật và xã hội",
+  "en": "Crime, Law & Society",
+  "emoji": "⚖️",
+  "lessons": [
+    {
+      "lesson": "Crime, Law & Society · A2",
+      "topic": "crime",
+      "level": "A2",
+      "vocab": [
+        {
+          "word": "police",
+          "ipa": "/pəˈliːs/",
+          "pos": "n",
+          "meaning": "cảnh sát",
+          "example": "Call the police!",
+          "example_vi": "Gọi cảnh sát đi!",
+          "img": "👮",
+          "posVi": "Danh từ tập hợp (luôn chia số nhiều)",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Luôn đi với 'the' và chia động từ số nhiều ('The police are investigating...'). Khi chỉ một cá nhân cảnh sát phải dùng 'a police officer' hoặc 'a policeman/policewoman'.",
+          "ieltsUse": "Speaking Part 1/2 (kể sự cố mất đồ/giao thông) & Writing Task 2 về vai trò lực lượng thực thi pháp luật.",
+          "pitfall": "Lỗi cực phổ biến: viết 'The police is coming' hoặc 'a police' — ĐÚNG là 'The police are coming' và 'a police officer'.",
+          "examples": [
+            {
+              "en": "Call the police!",
+              "vi": "Gọi cảnh sát đi!"
+            },
+            {
+              "en": "The police are increasing evening patrols in residential neighbourhoods to prevent burglaries.",
+              "vi": "Cảnh sát đang tăng cường tuần tra buổi tối tại các khu dân cư để ngăn ngừa trộm cắp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "police officer",
+              "vi": "sĩ quan cảnh sát"
+            },
+            {
+              "phrase": "report to the police",
+              "vi": "trình báo với cảnh sát"
+            }
+          ],
+          "synonyms": [
+            "law enforcement",
+            "officers",
+            "authorities"
+          ],
+          "family": [
+            "policing (n)",
+            "police (v)"
+          ]
+        },
+        {
+          "word": "thief",
+          "ipa": "/θiːf/",
+          "pos": "n",
+          "meaning": "kẻ trộm",
+          "example": "A thief took my bag.",
+          "example_vi": "Kẻ trộm lấy túi của tôi.",
+          "img": "🦹",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ kẻ trộm tài sản nói chung (số nhiều bất quy tắc là 'thieves'). Phân biệt với 'burglar' (đột nhập nhà) và 'robber' (cướp có dùng vũ lực hoặc đe dọa).",
+          "ieltsUse": "Speaking Part 2 (kể chuyện bị mất đồ) & Writing Task 2 về an ninh đô thị và tội phạm tài sản.",
+          "pitfall": "Sai chính tả số nhiều thành 'thiefs' — dạng số nhiều đúng là 'thieves' /θiːvz/.",
+          "examples": [
+            {
+              "en": "A thief took my bag.",
+              "vi": "Kẻ trộm lấy túi của tôi."
+            },
+            {
+              "en": "Installing bright motion-sensor lights outside homes can discourage thieves from breaking in.",
+              "vi": "Lắp đặt đèn cảm biến chuyển động sáng bên ngoài nhà có thể khiến kẻ trộm chùn bước không dám đột nhập."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "car thief",
+              "vi": "kẻ trộm ô tô"
+            },
+            {
+              "phrase": "catch a thief",
+              "vi": "bắt giữ kẻ trộm"
+            }
+          ],
+          "synonyms": [
+            "burglar",
+            "pickpocket",
+            "shoplifter"
+          ],
+          "family": [
+            "theft (n)",
+            "thieving (n)"
+          ]
+        },
+        {
+          "word": "steal",
+          "ipa": "/stiːl/",
+          "pos": "v",
+          "meaning": "ăn trộm",
+          "example": "Someone stole my bike.",
+          "example_vi": "Ai đó trộm xe đạp của tôi.",
+          "img": "🚲",
+          "posVi": "Ngoại động từ · Nội động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc: steal – stole – stolen. Tân ngữ trực tiếp là ĐỒ VẬT bị lấy trộm ('steal money/a phone from someone'), KHÔNG phải người hay địa điểm.",
+          "ieltsUse": "Speaking & Writing Task 2 về tội phạm tài sản và đánh cắp danh tính trực tuyến ('steal personal data').",
+          "pitfall": "Nhầm lẫn kinh điển giữa 'steal' và 'rob': nói 'steal a bank' là SAI — đúng là 'rob a bank' (cướp ngân hàng) và 'steal money from a bank' (trộm tiền từ ngân hàng).",
+          "examples": [
+            {
+              "en": "Someone stole my bike.",
+              "vi": "Ai đó trộm xe đạp của tôi."
+            },
+            {
+              "en": "Online scammers often create fake banking websites to steal passwords and credit card details.",
+              "vi": "Những kẻ lừa đảo trực tuyến thường tạo trang web ngân hàng giả để đánh cắp mật khẩu và thông tin thẻ tín dụng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "steal personal data",
+              "vi": "đánh cắp dữ liệu cá nhân"
+            },
+            {
+              "phrase": "steal from someone",
+              "vi": "lấy trộm của ai"
+            }
+          ],
+          "synonyms": [
+            "take unlawfully",
+            "pilfer",
+            "shoplift"
+          ],
+          "family": [
+            "stolen (adj)",
+            "stealth (n)"
+          ]
+        },
+        {
+          "word": "rule",
+          "ipa": "/ruːl/",
+          "pos": "n",
+          "meaning": "quy định",
+          "example": "Follow the school rules.",
+          "example_vi": "Hãy tuân theo nội quy trường.",
+          "img": "📏",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ quy tắc, nội quy trong trường học, công ty, gia đình hoặc thể thao (mềm hơn 'law' do nhà nước ban hành); đi với 'follow/obey/enforce/break the rules'.",
+          "ieltsUse": "Speaking Part 1/2 (nội quy trường học/nơi làm việc) & Writing Task 2 về kỷ luật và giáo dục công dân.",
+          "pitfall": "Phân biệt: 'rules' dùng cho nội quy trường học, trò chơi, công sở; còn quy định pháp lý cấp quốc gia dùng 'laws' hoặc 'regulations'.",
+          "examples": [
+            {
+              "en": "Follow the school rules.",
+              "vi": "Hãy tuân theo nội quy trường."
+            },
+            {
+              "en": "Clear workplace rules help employees understand their rights and maintain a fair environment.",
+              "vi": "Những quy định nơi làm việc rõ ràng giúp nhân viên hiểu quyền lợi của mình và duy trì môi trường công bằng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "follow the rules",
+              "vi": "tuân thủ quy định"
+            },
+            {
+              "phrase": "strict rules",
+              "vi": "quy định nghiêm ngặt"
+            }
+          ],
+          "synonyms": [
+            "regulation",
+            "guideline",
+            "code of conduct"
+          ],
+          "family": [
+            "ruling (n)",
+            "ruler (n)",
+            "rule (v)"
+          ]
+        },
+        {
+          "word": "safe",
+          "ipa": "/seɪf/",
+          "pos": "adj",
+          "meaning": "an toàn",
+          "example": "This area is very safe.",
+          "example_vi": "Khu này rất an toàn.",
+          "img": "🛡️",
+          "posVi": "Tính từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Đi với giới từ 'from' khi nói an toàn khỏi mối nguy ('safe from crime/harm') hoặc 'safe to + V' ('safe to walk alone at night').",
+          "ieltsUse": "Speaking Part 1/2 (miêu tả khu phố bạn sống) & Writing Task 2 về an toàn giao thông và cộng đồng.",
+          "pitfall": "Hay nhầm giữa tính từ 'safe' và danh từ 'safety' (không viết 'keep the city safety' — phải viết 'keep the city safe' hoặc 'ensure public safety').",
+          "examples": [
+            {
+              "en": "This area is very safe.",
+              "vi": "Khu này rất an toàn."
+            },
+            {
+              "en": "Well-lit streets and active community centres make urban neighbourhoods feel much safer after dark.",
+              "vi": "Đường phố đủ ánh sáng và các trung tâm cộng đồng hoạt động sôi nổi giúp khu dân cư đô thị có cảm giác an toàn hơn nhiều khi trời tối."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "safe environment",
+              "vi": "môi trường an toàn"
+            },
+            {
+              "phrase": "feel safe",
+              "vi": "cảm thấy an toàn"
+            }
+          ],
+          "synonyms": [
+            "secure",
+            "protected",
+            "harmless"
+          ],
+          "antonyms": [
+            "dangerous",
+            "unsafe",
+            "hazardous"
+          ],
+          "family": [
+            "safety (n)",
+            "safely (adv)"
+          ]
+        },
+        {
+          "word": "danger",
+          "ipa": "/ˈdeɪndʒə/",
+          "pos": "n",
+          "meaning": "nguy hiểm",
+          "example": "There is danger on the roads.",
+          "example_vi": "Trên đường có nhiều nguy hiểm.",
+          "img": "⚠️",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Không đếm được trong các cụm cố định 'in danger (of)', 'out of danger'; đếm được khi chỉ từng mối nguy cụ thể ('the dangers of cybercrime').",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về rủi ro công nghệ, giao thông và bảo vệ trẻ em.",
+          "pitfall": "Đi sau 'in danger of' phải là danh từ hoặc V-ing ('in danger of losing'), không dùng 'to V'.",
+          "examples": [
+            {
+              "en": "There is danger on the roads.",
+              "vi": "Trên đường có nhiều nguy hiểm."
+            },
+            {
+              "en": "Parents should educate teenagers about the hidden dangers of sharing private details with strangers online.",
+              "vi": "Phụ huynh nên giáo dục thanh thiếu niên về những mối nguy tiềm ẩn khi chia sẻ thông tin riêng tư với người lạ trên mạng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "in danger of",
+              "vi": "đứng trước nguy cơ bị"
+            },
+            {
+              "phrase": "pose a danger to",
+              "vi": "gây ra mối nguy cho"
+            }
+          ],
+          "synonyms": [
+            "risk",
+            "hazard",
+            "threat"
+          ],
+          "antonyms": [
+            "safety",
+            "security"
+          ],
+          "family": [
+            "dangerous (adj)",
+            "endanger (v)"
+          ]
+        },
+        {
+          "word": "help",
+          "ipa": "/help/",
+          "pos": "n, v",
+          "meaning": "(sự) giúp đỡ",
+          "example": "He shouted for help.",
+          "example_vi": "Anh ấy kêu cứu.",
+          "img": "🆘",
+          "posVi": "Danh từ không đếm được · Động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Danh từ không đếm được (không viết 'a help' trừ cụm 'be a great help'). Động từ theo sau bởi '(to) + V nguyên mẫu' ('help victims recover' hoặc 'help victims to recover').",
+          "ieltsUse": "Speaking & Writing — nên linh hoạt nâng cấp sang 'assist', 'support' hoặc 'aid' trong Writing Task 2 để đa dạng từ vựng.",
+          "pitfall": "Tránh viết 'help someone doing something' — cấu trúc chuẩn là 'help someone (to) do something' hoặc 'help someone with something'.",
+          "examples": [
+            {
+              "en": "He shouted for help.",
+              "vi": "Anh ấy kêu cứu."
+            },
+            {
+              "en": "Community hotlines provide immediate help for residents who experience domestic disputes or scams.",
+              "vi": "Các đường dây nóng cộng đồng cung cấp sự hỗ trợ kịp thời cho cư dân gặp mâu thuẫn gia đình hoặc bị lừa đảo."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "seek help",
+              "vi": "tìm kiếm sự giúp đỡ"
+            },
+            {
+              "phrase": "offer help to",
+              "vi": "đề nghị giúp đỡ ai"
+            }
+          ],
+          "synonyms": [
+            "assistance",
+            "support",
+            "aid"
+          ],
+          "family": [
+            "helpful (adj)",
+            "helpless (adj)"
+          ]
+        },
+        {
+          "word": "wrong",
+          "ipa": "/rɒŋ/",
+          "pos": "adj",
+          "meaning": "sai trái",
+          "example": "Stealing is wrong.",
+          "example_vi": "Ăn trộm là sai trái.",
+          "img": "🙅",
+          "posVi": "Tính từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Mang nghĩa sai về đạo đức/pháp luật ('morally wrong') hoặc sai thực tế; thường dùng cấu trúc 'It is wrong (of sb) to do sth' hoặc 'do something wrong'.",
+          "ieltsUse": "Speaking Part 3 & Writing Task 2 về giáo dục đạo đức cho trẻ nhỏ ('tell right from wrong').",
+          "examples": [
+            {
+              "en": "Stealing is wrong.",
+              "vi": "Ăn trộm là sai trái."
+            },
+            {
+              "en": "Teaching children to distinguish right from wrong at an early age helps prevent antisocial behaviour later.",
+              "vi": "Dạy trẻ phân biệt đúng sai từ sớm giúp ngăn ngừa hành vi chống đối xã hội về sau."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "morally wrong",
+              "vi": "sai trái về mặt đạo đức"
+            },
+            {
+              "phrase": "tell right from wrong",
+              "vi": "phân biệt đúng sai"
+            }
+          ],
+          "synonyms": [
+            "immoral",
+            "unethical",
+            "unlawful"
+          ],
+          "antonyms": [
+            "right",
+            "ethical",
+            "lawful"
+          ],
+          "family": [
+            "wrongdoing (n)",
+            "wrongly (adv)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "break the rules",
+          "meaning": "phạm quy",
+          "example": "He broke the rules and was punished.",
+          "example_vi": "Cậu ấy phạm quy và bị phạt.",
+          "img": "💔",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ hành động cố tình làm trái nội quy trường học, công sở hoặc luật chơi; đối lập với 'follow/obey the rules'.",
+          "ieltsUse": "Speaking Part 1/2 (nội quy thời đi học) & Writing Task 2 về kỷ luật học đường.",
+          "examples": [
+            {
+              "en": "He broke the rules and was punished.",
+              "vi": "Cậu ấy phạm quy và bị phạt."
+            },
+            {
+              "en": "Students who repeatedly break the rules should be guided to understand the impact of their actions.",
+              "vi": "Học sinh nhiều lần phạm quy nên được hướng dẫn để hiểu rõ tác động từ hành vi của mình."
+            }
+          ],
+          "synonyms": [
+            "violate regulations",
+            "disobey the rules"
+          ],
+          "antonyms": [
+            "follow the rules"
+          ]
+        },
+        {
+          "phrase": "call the police",
+          "meaning": "gọi cảnh sát",
+          "example": "We called the police after the accident.",
+          "example_vi": "Chúng tôi gọi cảnh sát sau tai nạn.",
+          "img": "☎️",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Luôn giữ mạo từ 'the' trước 'police' khi nói gọi báo cảnh sát trong tình huống khẩn cấp ('call the police immediately').",
+          "ieltsUse": "Speaking Part 2 khi kể một tình huống khẩn cấp hoặc sự cố an toàn từng gặp.",
+          "examples": [
+            {
+              "en": "We called the police after the accident.",
+              "vi": "Chúng tôi gọi cảnh sát sau tai nạn."
+            },
+            {
+              "en": "If you witness someone breaking into a parked vehicle, you should call the police right away.",
+              "vi": "Nếu bạn chứng kiến ai đó đang cạy cửa một chiếc xe đang đỗ, bạn nên gọi cảnh sát ngay lập tức."
+            }
+          ],
+          "synonyms": [
+            "alert the police",
+            "contact law enforcement"
+          ]
+        },
+        {
+          "phrase": "tell the truth",
+          "meaning": "nói sự thật",
+          "example": "Always tell the truth.",
+          "example_vi": "Luôn nói sự thật.",
+          "img": "🤞",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Luôn dùng động từ 'tell' (KHÔNG dùng 'say the truth') và có mạo từ 'the' trước 'truth'.",
+          "ieltsUse": "Speaking Part 1–3 về sự trung thực trong đời sống, lời khai nhân chứng và giáo dục trẻ em.",
+          "pitfall": "Lỗi siêu phổ biến của người học Việt: viết/nói 'say the truth' — chuẩn tiếng Anh bắt buộc là 'tell the truth'.",
+          "examples": [
+            {
+              "en": "Always tell the truth.",
+              "vi": "Luôn nói sự thật."
+            },
+            {
+              "en": "Witnesses are legally required to tell the truth when giving evidence in a courtroom.",
+              "vi": "Nhân chứng có nghĩa vụ pháp lý phải nói sự thật khi cung cấp lời khai tại phòng xử án."
+            }
+          ],
+          "synonyms": [
+            "be honest",
+            "speak truthfully"
+          ],
+          "antonyms": [
+            "tell a lie"
+          ]
+        },
+        {
+          "phrase": "tell a lie",
+          "meaning": "nói dối",
+          "example": "He told a lie to his teacher.",
+          "example_vi": "Cậu ấy nói dối giáo viên.",
+          "img": "🤥",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Luôn dùng động từ 'tell' ('tell a lie / tell lies'), không dùng 'say a lie' hay 'speak a lie'. Số nhiều là 'tell lies' (không có 'a').",
+          "ieltsUse": "Speaking Part 2/3 về trung thực, lời nói dối vô hại ('white lies') và niềm tin xã hội.",
+          "pitfall": "Không nói 'say a lie' — phải dùng 'tell a lie' hoặc động từ ngắn gọn 'lie (to someone)'.",
+          "examples": [
+            {
+              "en": "He told a lie to his teacher.",
+              "vi": "Cậu ấy nói dối giáo viên."
+            },
+            {
+              "en": "Even when someone tells a lie with good intentions, discovering the deception can still damage trust.",
+              "vi": "Ngay cả khi ai đó nói dối với ý tốt, việc phát hiện ra sự lừa dối vẫn có thể làm tổn hại niềm tin."
+            }
+          ],
+          "synonyms": [
+            "lie",
+            "fabricate a story"
+          ],
+          "antonyms": [
+            "tell the truth"
+          ]
+        },
+        {
+          "phrase": "lock the door",
+          "meaning": "khoá cửa",
+          "example": "Lock the door when you go out.",
+          "example_vi": "Khoá cửa khi ra ngoài.",
+          "img": "🔐",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ hành động khóa cửa bằng chìa hoặc chốt (khác với 'close/shut the door' chỉ khép cửa lại); dạng ngược là 'unlock the door'.",
+          "ieltsUse": "Speaking Part 1/2 khi mô tả mức độ an ninh khu dân cư nơi bạn sống.",
+          "examples": [
+            {
+              "en": "Lock the door when you go out.",
+              "vi": "Khoá cửa khi ra ngoài."
+            },
+            {
+              "en": "In my grandparents' village, neighbours knew each other so well that few families felt the need to lock the door during the day.",
+              "vi": "Ở làng ông bà tôi, hàng xóm quen biết nhau rất rõ nên ít gia đình thấy cần phải khóa cửa vào ban ngày."
+            }
+          ],
+          "synonyms": [
+            "secure the entrance",
+            "bolt the door"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Crime, Law & Society · B1",
+      "topic": "crime",
+      "level": "B1",
+      "vocab": [
+        {
+          "word": "crime",
+          "ipa": "/kraɪm/",
+          "pos": "n",
+          "meaning": "tội phạm, tội ác",
+          "example": "Crime is falling in the city.",
+          "example_vi": "Tội phạm đang giảm ở thành phố.",
+          "img": "🚔",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Không đếm được khi nói chung về tình trạng tội phạm trong xã hội ('crime rate', 'prevent crime'); đếm được khi chỉ một hành vi phạm tội cụ thể ('a violent crime').",
+          "ieltsUse": "Từ khóa chủ đạo trong IELTS Writing Task 2 chủ đề Crime & Punishment — ghép với 'combat/curb/reduce crime' để đạt Band 7.0+.",
+          "pitfall": "Không dùng 'make a crime' hay 'do a crime' — động từ chuẩn duy nhất là 'commit a crime'.",
+          "examples": [
+            {
+              "en": "Crime is falling in the city.",
+              "vi": "Tội phạm đang giảm ở thành phố."
+            },
+            {
+              "en": "Investing in youth employment programmes is widely regarded as an effective way to reduce urban crime.",
+              "vi": "Đầu tư vào các chương trình việc làm cho thanh niên được xem rộng rãi là cách hiệu quả để giảm tội phạm đô thị."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "crime rate",
+              "vi": "tỷ lệ tội phạm"
+            },
+            {
+              "phrase": "violent crime",
+              "vi": "tội phạm bạo lực"
+            }
+          ],
+          "synonyms": [
+            "offence",
+            "lawbreaking",
+            "unlawful act"
+          ],
+          "family": [
+            "criminal (n, adj)",
+            "criminalise (v)"
+          ]
+        },
+        {
+          "word": "criminal",
+          "ipa": "/ˈkrɪmɪnl/",
+          "pos": "n",
+          "meaning": "kẻ phạm tội",
+          "example": "The criminal was caught.",
+          "example_vi": "Kẻ phạm tội đã bị bắt.",
+          "img": "🕵️",
+          "posVi": "Danh từ đếm được · Tính từ",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Dùng như danh từ chỉ người phạm tội nghiêm trọng ('hardened criminal') hoặc tính từ đứng trước danh từ ('criminal record', 'criminal justice system', 'criminal offence').",
+          "ieltsUse": "Writing Task 2 về xử phạt và tái hòa nhập — kết hợp 'criminal record' (tiền án) rất hữu ích khi phân tích khó khăn xin việc sau khi ra tù.",
+          "pitfall": "Trong văn phong học thuật cân bằng, nên thay đổi luân phiên 'criminal' với 'offender' (trung tính hơn) thay vì lặp đi lặp lại một từ.",
+          "examples": [
+            {
+              "en": "The criminal was caught.",
+              "vi": "Kẻ phạm tội đã bị bắt."
+            },
+            {
+              "en": "Having a criminal record makes it far harder for former prisoners to find stable employment.",
+              "vi": "Việc có tiền án khiến những người từng đi tù khó tìm được công việc ổn định hơn nhiều."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "criminal record",
+              "vi": "tiền án, lý lịch tư pháp"
+            },
+            {
+              "phrase": "criminal justice system",
+              "vi": "hệ thống tư pháp hình sự"
+            }
+          ],
+          "synonyms": [
+            "offender",
+            "lawbreaker",
+            "perpetrator"
+          ],
+          "antonyms": [
+            "law-abiding citizen"
+          ],
+          "family": [
+            "crime (n)",
+            "criminality (n)"
+          ]
+        },
+        {
+          "word": "prison",
+          "ipa": "/ˈprɪzn/",
+          "pos": "n",
+          "meaning": "nhà tù",
+          "example": "He spent five years in prison.",
+          "example_vi": "Anh ta ngồi tù năm năm.",
+          "img": "⛓️",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Không dùng mạo từ 'the' khi nói về việc thụ án ('in prison', 'go to prison', 'be released from prison'); dùng mạo từ khi nói đến tòa nhà cụ thể ('visit the local prison').",
+          "ieltsUse": "Writing Task 2 về tranh luận án tù hay cải tạo thay thế — đi kèm cụm 'prison sentence', 'prison overcrowding'.",
+          "pitfall": "Lỗi mạo từ: viết 'go to the prison' cho người bị phạt tù — ĐÚNG là 'go to prison' (không có 'the').",
+          "examples": [
+            {
+              "en": "He spent five years in prison.",
+              "vi": "Anh ta ngồi tù năm năm."
+            },
+            {
+              "en": "Many criminologists argue that short prison sentences fail to reform non-violent offenders.",
+              "vi": "Nhiều nhà tội phạm học cho rằng các bản án tù ngắn không giúp cải tạo được những người phạm tội phi bạo lực."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "prison sentence",
+              "vi": "bản án tù"
+            },
+            {
+              "phrase": "be released from prison",
+              "vi": "được trả tự do khỏi nhà tù"
+            }
+          ],
+          "synonyms": [
+            "jail",
+            "penitentiary",
+            "correctional facility"
+          ],
+          "family": [
+            "prisoner (n)",
+            "imprison (v)",
+            "imprisonment (n)"
+          ]
+        },
+        {
+          "word": "fine",
+          "ipa": "/faɪn/",
+          "pos": "n, v",
+          "meaning": "tiền phạt; phạt tiền",
+          "example": "I got a fine for parking.",
+          "example_vi": "Tôi bị phạt vì đỗ xe.",
+          "img": "💵",
+          "posVi": "Danh từ đếm được · Ngoại động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Danh từ đi với 'pay/impose/face a heavy fine (for + V-ing/N)'. Động từ ở dạng bị động rất tự nhiên: 'be fined + số tiền + for + lỗi vi phạm'.",
+          "ieltsUse": "Writing Task 2 về biện pháp xử phạt vi phạm giao thông, xả rác hoặc tội nhẹ thay cho án tù.",
+          "examples": [
+            {
+              "en": "I got a fine for parking.",
+              "vi": "Tôi bị phạt vì đỗ xe."
+            },
+            {
+              "en": "Drivers who exceed the speed limit in school zones should be fined heavily to protect children.",
+              "vi": "Tài xế chạy quá tốc độ tại khu vực trường học nên bị phạt tiền nặng để bảo vệ trẻ em."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "impose a heavy fine",
+              "vi": "áp đặt mức phạt tiền nặng"
+            },
+            {
+              "phrase": "parking fine",
+              "vi": "tiền phạt đỗ xe sai quy định"
+            }
+          ],
+          "synonyms": [
+            "financial penalty",
+            "monetary sanction"
+          ],
+          "family": [
+            "fine (v)"
+          ]
+        },
+        {
+          "word": "witness",
+          "ipa": "/ˈwɪtnəs/",
+          "pos": "n",
+          "meaning": "nhân chứng",
+          "example": "The witness saw the robbery.",
+          "example_vi": "Nhân chứng thấy vụ cướp.",
+          "img": "👁️",
+          "posVi": "Danh từ đếm được · Ngoại động từ",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Danh từ chỉ nhân chứng ('eyewitness', 'a key witness to the incident'). Động từ nghĩa là chứng kiến tận mắt ('witness a crime/a sharp rise') — dùng rất hay trong cả Task 1 và Task 2.",
+          "ieltsUse": "Speaking Part 2 (kể sự việc từng chứng kiến) & Writing Task 1/2 (động từ 'witness' mô tả xu hướng hoặc sự kiện xã hội).",
+          "examples": [
+            {
+              "en": "The witness saw the robbery.",
+              "vi": "Nhân chứng thấy vụ cướp."
+            },
+            {
+              "en": "Several bystanders who witnessed the hit-and-run accident quickly gave statements to the police.",
+              "vi": "Một vài người qua đường chứng kiến vụ tai nạn bỏ trốn đã nhanh chóng cung cấp lời khai cho cảnh sát."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "key witness",
+              "vi": "nhân chứng then chốt"
+            },
+            {
+              "phrase": "witness a crime",
+              "vi": "chứng kiến một vụ phạm tội"
+            }
+          ],
+          "synonyms": [
+            "eyewitness",
+            "bystander",
+            "observer"
+          ],
+          "family": [
+            "eyewitness (n)",
+            "witness (v)"
+          ],
+          "pitfall": "Không dùng 'witness' thay cho 'watch' khi xem giải trí (không nói 'witness a movie') — 'witness' chỉ dùng cho sự kiện, tai nạn, tội phạm hoặc biến động lớn."
+        },
+        {
+          "word": "judge",
+          "ipa": "/dʒʌdʒ/",
+          "pos": "n",
+          "meaning": "thẩm phán",
+          "example": "The judge gave him a fine.",
+          "example_vi": "Thẩm phán phạt tiền anh ta.",
+          "img": "👨‍⚖️",
+          "posVi": "Danh từ đếm được · Động từ",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Danh từ chỉ thẩm phán tại tòa án hoặc giám khảo cuộc thi; động từ 'judge' nghĩa là phán xét, đánh giá ('judge someone by appearances').",
+          "ieltsUse": "Writing Task 2 về hệ thống tư pháp và mức án công bằng — kết hợp tốt với 'pass judgement', 'impose a sentence'.",
+          "examples": [
+            {
+              "en": "The judge gave him a fine.",
+              "vi": "Thẩm phán phạt tiền anh ta."
+            },
+            {
+              "en": "Judges must weigh both the severity of the offence and the offender's personal circumstances before sentencing.",
+              "vi": "Thẩm phán phải cân nhắc cả mức độ nghiêm trọng của hành vi phạm tội lẫn hoàn cảnh cá nhân của bị cáo trước khi tuyên án."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "trial judge",
+              "vi": "thẩm phán xét xử"
+            },
+            {
+              "phrase": "judge fairly",
+              "vi": "xét xử / đánh giá công bằng"
+            }
+          ],
+          "synonyms": [
+            "magistrate",
+            "justice",
+            "adjudicator"
+          ],
+          "family": [
+            "judgement (n)",
+            "judicial (adj)"
+          ]
+        },
+        {
+          "word": "arrest",
+          "ipa": "/əˈrest/",
+          "pos": "v",
+          "meaning": "bắt giữ",
+          "example": "Police arrested two men.",
+          "example_vi": "Cảnh sát bắt hai người.",
+          "img": "🚓",
+          "posVi": "Ngoại động từ · Danh từ đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Cấu trúc chuẩn: 'arrest someone for + tội danh / V-ing' (thường gặp ở bị động: 'be arrested for theft'). Danh từ đi với 'make an arrest', 'under arrest'.",
+          "ieltsUse": "Speaking & Writing Task 2 về hoạt động thực thi pháp luật và phòng chống tội phạm.",
+          "pitfall": "Không nhầm giới từ: dùng 'arrest someone FOR a crime', không dùng 'arrest someone because of a crime'.",
+          "examples": [
+            {
+              "en": "Police arrested two men.",
+              "vi": "Cảnh sát bắt hai người."
+            },
+            {
+              "en": "Two suspects were arrested for selling counterfeit medicines through unlicensed social media pages.",
+              "vi": "Hai nghi phạm đã bị bắt giữ vì bán thuốc giả thông qua các trang mạng xã hội không phép."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "be arrested for",
+              "vi": "bị bắt giữ vì tội"
+            },
+            {
+              "phrase": "under arrest",
+              "vi": "đang bị bắt giữ"
+            }
+          ],
+          "synonyms": [
+            "apprehend",
+            "detain",
+            "take into custody"
+          ],
+          "antonyms": [
+            "release",
+            "acquit"
+          ],
+          "family": [
+            "arrest (n)"
+          ]
+        },
+        {
+          "word": "robbery",
+          "ipa": "/ˈrɒbəri/",
+          "pos": "n",
+          "meaning": "vụ cướp",
+          "example": "There was a robbery at the bank.",
+          "example_vi": "Có vụ cướp ở ngân hàng.",
+          "img": "🏦",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Chỉ hành vi cướp tài sản có sử dụng vũ lực hoặc đe dọa ('armed robbery', 'bank robbery'); khác với 'theft' (trộm lén) và 'burglary' (đột nhập nhà).",
+          "ieltsUse": "Writing Task 2 phân loại tội phạm bạo lực với tội nhẹ (petty crime) để đề xuất mức hình phạt tương xứng.",
+          "pitfall": "Phân biệt rõ: mất ví trên xe buýt không có bạo lực là 'theft' hoặc 'pickpocketing', không phải 'robbery'.",
+          "examples": [
+            {
+              "en": "There was a robbery at the bank.",
+              "vi": "Có vụ cướp ở ngân hàng."
+            },
+            {
+              "en": "Installing high-definition security cameras near ATMs has noticeably lowered rates of street robbery.",
+              "vi": "Việc lắp đặt camera an ninh độ phân giải cao gần cây ATM đã làm giảm đáng kể tỷ lệ cướp giật trên phố."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "armed robbery",
+              "vi": "vụ cướp có vũ trang"
+            },
+            {
+              "phrase": "commit a robbery",
+              "vi": "thực hiện hành vi cướp"
+            }
+          ],
+          "synonyms": [
+            "hold-up",
+            "mugging",
+            "heist"
+          ],
+          "family": [
+            "rob (v)",
+            "robber (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "commit a crime",
+          "meaning": "phạm tội",
+          "example": "Young people who commit crimes need support.",
+          "example_vi": "Thanh niên phạm tội cần được hỗ trợ.",
+          "img": "📛",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Kết hợp động từ – danh từ bắt buộc trong tiếng Anh trang trọng cho hành vi phạm tội ('commit a serious/violent/petty crime').",
+          "ieltsUse": "Cụm cốt lõi cho mọi bài Writing Task 2 chủ đề Crime — không thể thiếu để đạt độ tự nhiên về collocation.",
+          "pitfall": "Tuyệt đối không viết 'do a crime' hay 'make a crime' — chỉ dùng 'commit a crime / commit an offence'.",
+          "examples": [
+            {
+              "en": "Young people who commit crimes need support.",
+              "vi": "Thanh niên phạm tội cần được hỗ trợ."
+            },
+            {
+              "en": "Poverty and lack of schooling are often cited as major factors pushing young people to commit a crime.",
+              "vi": "Nghèo đói và thiếu học vấn thường được viện dẫn là những yếu tố chính đẩy người trẻ vào con đường phạm tội."
+            }
+          ],
+          "synonyms": [
+            "perpetrate an offence",
+            "break the law"
+          ]
+        },
+        {
+          "phrase": "break the law",
+          "meaning": "phạm pháp",
+          "example": "Driving without a licence is breaking the law.",
+          "example_vi": "Lái xe không bằng là phạm pháp.",
+          "img": "🚫",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Nghĩa rộng hơn 'commit a crime', bao gồm cả các vi phạm hành chính như vượt đèn đỏ hoặc trốn thuế; đối lập là 'obey/abide by the law'.",
+          "ieltsUse": "Speaking Part 3 & Writing Task 2 về ý thức tuân thủ pháp luật và mức xử phạt công bằng.",
+          "examples": [
+            {
+              "en": "Driving without a licence is breaking the law.",
+              "vi": "Lái xe không bằng là phạm pháp."
+            },
+            {
+              "en": "When penalties are too weak, some corporations may choose to break the law rather than pay for safer waste disposal.",
+              "vi": "Khi mức phạt quá nhẹ, một số doanh nghiệp có thể chọn cách phạm pháp thay vì chi tiền xử lý rác thải an toàn hơn."
+            }
+          ],
+          "synonyms": [
+            "violate the law",
+            "act unlawfully"
+          ],
+          "antonyms": [
+            "obey the law"
+          ]
+        },
+        {
+          "phrase": "go to prison",
+          "meaning": "vào tù",
+          "example": "He went to prison for theft.",
+          "example_vi": "Anh ta vào tù vì trộm cắp.",
+          "img": "🏢",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Không dùng 'the' trước 'prison'; cấu trúc nguyên nhân đi với 'for + danh từ/V-ing' ('go to prison for fraud').",
+          "ieltsUse": "Speaking & Writing Task 2 — trong bài luận học thuật cao nên đa dạng hóa bằng 'be imprisoned' hoặc 'receive a custodial sentence'.",
+          "examples": [
+            {
+              "en": "He went to prison for theft.",
+              "vi": "Anh ta vào tù vì trộm cắp."
+            },
+            {
+              "en": "Many experts question whether teenagers who commit minor offences should go to prison alongside adult criminals.",
+              "vi": "Nhiều chuyên gia đặt nghi vấn liệu thanh thiếu niên phạm tội nhẹ có nên vào tù chung với tội phạm trưởng thành hay không."
+            }
+          ],
+          "synonyms": [
+            "be imprisoned",
+            "be sent to jail"
+          ]
+        },
+        {
+          "phrase": "pay a fine",
+          "meaning": "nộp phạt",
+          "example": "She had to pay a fine.",
+          "example_vi": "Cô ấy phải nộp phạt.",
+          "img": "🧾",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "neutral",
+          "usage": "Diễn tả hành động nộp tiền phạt cho cơ quan chức năng ('pay a hefty/on-the-spot fine for + V-ing').",
+          "ieltsUse": "Writing Task 2 về xử phạt vi phạm giao thông, ô nhiễm môi trường hoặc bản quyền trực tuyến.",
+          "examples": [
+            {
+              "en": "She had to pay a fine.",
+              "vi": "Cô ấy phải nộp phạt."
+            },
+            {
+              "en": "Factories that dump untreated waste into rivers should be forced to pay a substantial fine and cover cleanup costs.",
+              "vi": "Các nhà máy xả thải chưa qua xử lý ra sông cần bị buộc nộp phạt nặng và chi trả chi phí làm sạch môi trường."
+            }
+          ],
+          "synonyms": [
+            "settle a penalty",
+            "face a monetary penalty"
+          ]
+        },
+        {
+          "phrase": "a victim of crime",
+          "meaning": "nạn nhân tội phạm",
+          "example": "Victims of crime need help.",
+          "example_vi": "Nạn nhân tội phạm cần giúp đỡ.",
+          "img": "💔",
+          "posVi": "Cụm danh từ",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Không dùng mạo từ trước 'crime' khi nói chung ('a victim of crime / fall victim to crime'). Số nhiều: 'victims of crime'.",
+          "ieltsUse": "Writing Task 2 về hỗ trợ nạn nhân, tâm lý hậu chấn và phòng ngừa tội phạm trong cộng đồng.",
+          "examples": [
+            {
+              "en": "Victims of crime need help.",
+              "vi": "Nạn nhân tội phạm cần giúp đỡ."
+            },
+            {
+              "en": "Legal systems should not only punish offenders but also provide psychological support for victims of crime.",
+              "vi": "Hệ thống pháp luật không chỉ nên trừng phạt người phạm tội mà còn cần hỗ trợ tâm lý cho các nạn nhân tội phạm."
+            }
+          ],
+          "synonyms": [
+            "crime victim",
+            "injured party"
+          ]
+        }
+      ],
+      "listening": [
+        {
+          "title": "A report at the police station",
+          "text": "Officer: Good afternoon. How can I help? Woman: My phone was stolen on the bus this morning, at about eight thirty. Officer: Did you see the thief? Woman: Not clearly. He was tall and he was wearing a black jacket. Officer: Did anyone else see it? Woman: Yes, the bus driver did. Officer: All right. Please fill in this form, and we will check the cameras on the bus.",
+          "questions": [
+            {
+              "q": "What was stolen?",
+              "options": [
+                "A bag",
+                "A phone",
+                "A wallet",
+                "A jacket"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What was the thief wearing?",
+              "options": [
+                "A red hat",
+                "A black jacket",
+                "A uniform",
+                "A blue shirt"
+              ],
+              "answer": 1
+            },
+            {
+              "q": "What will the police check?",
+              "options": [
+                "The bus cameras",
+                "The driver's phone",
+                "The woman's house",
+                "The station"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Crime, Law & Society · B2",
+      "topic": "crime",
+      "level": "B2",
+      "vocab": [
+        {
+          "word": "offender",
+          "ipa": "/əˈfendə/",
+          "pos": "n",
+          "meaning": "người phạm tội",
+          "example": "Young offenders should get education.",
+          "example_vi": "Người phạm tội trẻ nên được giáo dục.",
+          "img": "🧑",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Thuật ngữ pháp lý trang trọng, trung tính hơn 'criminal'; rất hay đi với tính từ phân loại: 'first-time offender', 'repeat offender', 'juvenile/young offender'.",
+          "ieltsUse": "Từ vựng cực chuẩn cho Writing Task 2 Band 7.5+ về chính sách hình sự — giúp tránh lặp từ 'criminal' suốt bài.",
+          "examples": [
+            {
+              "en": "Young offenders should get education.",
+              "vi": "Người phạm tội trẻ nên được giáo dục."
+            },
+            {
+              "en": "First-time offenders convicted of minor crimes often benefit more from community service than imprisonment.",
+              "vi": "Những người phạm tội lần đầu bị kết án các tội nhẹ thường nhận được nhiều lợi ích từ lao động công ích hơn là án tù."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "first-time offender",
+              "vi": "người phạm tội lần đầu"
+            },
+            {
+              "phrase": "repeat offender",
+              "vi": "người tái phạm nhiều lần"
+            }
+          ],
+          "synonyms": [
+            "lawbreaker",
+            "culprit",
+            "perpetrator"
+          ],
+          "family": [
+            "offend (v)",
+            "offence (n)",
+            "reoffend (v)"
+          ]
+        },
+        {
+          "word": "sentence",
+          "ipa": "/ˈsentəns/",
+          "pos": "n, v",
+          "meaning": "bản án; tuyên án",
+          "example": "He received a three-year sentence.",
+          "example_vi": "Anh ta nhận bản án ba năm.",
+          "img": "📜",
+          "posVi": "Danh từ đếm được · Ngoại động từ",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Trong pháp lý là bản án tòa tuyên (không chỉ nghĩa 'câu văn'). Động từ chuẩn: 'sentence someone to + mức án' ('be sentenced to five years in prison'); danh từ: 'receive/serve/hand down a sentence'.",
+          "ieltsUse": "Writing Task 2 về tính nghiêm khắc của bản án (fixed sentences vs flexible sentencing) — đạt Band 7.5+ khi dùng đúng giới từ 'to'.",
+          "pitfall": "Nhớ giới từ 'to' sau động từ 'sentence' ('sentenced to ten years'), không dùng 'for' hay 'with'.",
+          "examples": [
+            {
+              "en": "He received a three-year sentence.",
+              "vi": "Anh ta nhận bản án ba năm."
+            },
+            {
+              "en": "Advocates of judicial flexibility believe courts should not apply the same fixed sentence to every case.",
+              "vi": "Những người ủng hộ sự linh hoạt trong xét xử tin rằng tòa án không nên áp dụng cùng một mức án cố định cho mọi vụ việc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "life sentence",
+              "vi": "án tù chung thân"
+            },
+            {
+              "phrase": "hand down a sentence",
+              "vi": "tuyên bản án"
+            }
+          ],
+          "synonyms": [
+            "punishment",
+            "penalty",
+            "conviction term"
+          ],
+          "family": [
+            "sentencing (n)"
+          ]
+        },
+        {
+          "word": "deterrent",
+          "ipa": "/dɪˈterənt/",
+          "pos": "n",
+          "meaning": "biện pháp răn đe",
+          "example": "Prison is a deterrent to crime.",
+          "example_vi": "Nhà tù là biện pháp răn đe tội phạm.",
+          "img": "🛑",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ yếu tố hoặc hình phạt khiến người ta sợ mà không dám phạm tội; đi với giới từ 'to' ('a deterrent to crime') và động từ 'act/serve as a deterrent'.",
+          "ieltsUse": "Từ khóa không thể thiếu trong đề Writing Task 2 hỏi 'Liệu án tù/hình phạt nặng có ngăn chặn được tội phạm không?' (Band 7.5–8.0).",
+          "pitfall": "Chú ý chính tả có hai chữ 'r' ('deterrent') và đi với giới từ 'to' ('a deterrent to potential offenders').",
+          "examples": [
+            {
+              "en": "Prison is a deterrent to crime.",
+              "vi": "Nhà tù là biện pháp răn đe tội phạm."
+            },
+            {
+              "en": "Strict enforcement of traffic laws often proves a stronger deterrent than merely raising maximum fines on paper.",
+              "vi": "Việc thực thi nghiêm minh luật giao thông thường là biện pháp răn đe mạnh hơn so với việc chỉ tăng mức phạt tối đa trên giấy."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "an effective deterrent",
+              "vi": "một biện pháp răn đe hiệu quả"
+            },
+            {
+              "phrase": "a deterrent to crime",
+              "vi": "yếu tố răn đe tội phạm"
+            }
+          ],
+          "synonyms": [
+            "disincentive",
+            "preventive measure"
+          ],
+          "antonyms": [
+            "incentive",
+            "encouragement"
+          ],
+          "family": [
+            "deter (v)",
+            "deterrence (n)"
+          ]
+        },
+        {
+          "word": "rehabilitation",
+          "ipa": "/ˌriːəˌbɪlɪˈteɪʃn/",
+          "pos": "n",
+          "meaning": "sự cải tạo",
+          "example": "Rehabilitation helps prisoners return to society.",
+          "example_vi": "Cải tạo giúp tù nhân tái hoà nhập.",
+          "img": "🌱",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ quá trình giáo dục, đào tạo nghề và hỗ trợ tâm lý giúp phạm nhân cải tạo, quay lại đời sống bình thường ('rehabilitation programmes', 'focus on rehabilitation rather than punishment').",
+          "ieltsUse": "Từ khóa vàng trong mọi bài luận Writing Task 2 về mục đích của nhà tù (punishment vs rehabilitation) — nâng Band điểm từ vựng rõ rệt.",
+          "examples": [
+            {
+              "en": "Rehabilitation helps prisoners return to society.",
+              "vi": "Cải tạo giúp tù nhân tái hoà nhập."
+            },
+            {
+              "en": "Prisons that prioritise vocational training and rehabilitation generally report lower rates of reoffending.",
+              "vi": "Những nhà tù ưu tiên đào tạo nghề và cải tạo thường ghi nhận tỷ lệ tái phạm thấp hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "rehabilitation programme",
+              "vi": "chương trình cải tạo, phục hồi"
+            },
+            {
+              "phrase": "offender rehabilitation",
+              "vi": "sự cải tạo người phạm tội"
+            }
+          ],
+          "synonyms": [
+            "reform",
+            "reintegration",
+            "restoration"
+          ],
+          "antonyms": [
+            "retribution",
+            "punishment"
+          ],
+          "family": [
+            "rehabilitate (v)",
+            "rehabilitative (adj)"
+          ]
+        },
+        {
+          "word": "juvenile",
+          "ipa": "/ˈdʒuːvənaɪl/",
+          "pos": "adj",
+          "meaning": "(thuộc) vị thành niên",
+          "example": "Juvenile crime is rising.",
+          "example_vi": "Tội phạm vị thành niên đang tăng.",
+          "img": "🧒",
+          "posVi": "Tính từ · Danh từ đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Trong pháp lý dùng cho người chưa đủ tuổi thành niên ('juvenile delinquency', 'juvenile crime', 'juvenile detention centre'); trong đời thường đôi khi mang nghĩa 'trẻ con, non nớt'.",
+          "ieltsUse": "Writing Task 2 về tội phạm vị thành niên và trách nhiệm của phụ huynh — chuẩn học thuật hơn hẳn 'teenager crime'.",
+          "examples": [
+            {
+              "en": "Juvenile crime is rising.",
+              "vi": "Tội phạm vị thành niên đang tăng."
+            },
+            {
+              "en": "Early counselling and after-school sports clubs can significantly curb juvenile delinquency in low-income areas.",
+              "vi": "Tư vấn sớm và các câu lạc bộ thể thao sau giờ học có thể kiềm chế đáng kể tình trạng phạm pháp ở tuổi vị thành niên tại khu vực thu nhập thấp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "juvenile delinquency",
+              "vi": "tình trạng phạm pháp ở vị thành niên"
+            },
+            {
+              "phrase": "juvenile offender",
+              "vi": "người phạm tội vị thành niên"
+            }
+          ],
+          "synonyms": [
+            "underage",
+            "youth",
+            "adolescent"
+          ],
+          "antonyms": [
+            "adult",
+            "mature"
+          ],
+          "family": [
+            "juvenile (n)"
+          ],
+          "pitfall": "Chú ý trọng âm rơi vào âm tiết đầu tiên /ˈdʒuːvənaɪl/, tránh nhấn nhầm vào âm tiết thứ hai."
+        },
+        {
+          "word": "surveillance",
+          "ipa": "/səˈveɪləns/",
+          "pos": "n",
+          "meaning": "sự giám sát",
+          "example": "CCTV surveillance reduces crime.",
+          "example_vi": "Giám sát bằng camera giảm tội phạm.",
+          "img": "📹",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Danh từ không đếm được chỉ việc theo dõi, giám sát có hệ thống (bằng camera hoặc công nghệ số); đi với 'under surveillance', 'mass/CCTV surveillance'.",
+          "ieltsUse": "Writing Task 2 về camera an ninh nơi công cộng (cân bằng giữa an toàn và quyền riêng tư) — cụm 'constant surveillance' đạt Band 7.5+.",
+          "pitfall": "Hay viết sai chính tả đuôi '-ance' (viết nhầm thành 'surveillence') và sai phát âm: đọc /səˈveɪləns/ với âm /eɪ/.",
+          "examples": [
+            {
+              "en": "CCTV surveillance reduces crime.",
+              "vi": "Giám sát bằng camera giảm tội phạm."
+            },
+            {
+              "en": "While public surveillance cameras help investigators solve street crimes faster, citizens worry about excessive monitoring.",
+              "vi": "Dù camera giám sát công cộng giúp điều tra viên phá án đường phố nhanh hơn, người dân lại lo ngại về việc bị theo dõi quá mức."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "under surveillance",
+              "vi": "đang nằm trong diện giám sát"
+            },
+            {
+              "phrase": "mass surveillance",
+              "vi": "giám sát diện rộng"
+            }
+          ],
+          "synonyms": [
+            "monitoring",
+            "observation",
+            "oversight"
+          ],
+          "family": [
+            "surveil (v)"
+          ]
+        },
+        {
+          "word": "vandalism",
+          "ipa": "/ˈvændəlɪzəm/",
+          "pos": "n",
+          "meaning": "hành vi phá hoại",
+          "example": "Vandalism costs the city a lot.",
+          "example_vi": "Phá hoại khiến thành phố tốn kém.",
+          "img": "🖌️",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Danh từ không đếm được chỉ hành vi cố ý đập phá, vẽ bậy làm hư hại tài sản công cộng hoặc tư nhân ('acts of vandalism', 'combat vandalism').",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về tội phạm đô thị, ý thức cộng đồng và không gian công cộng.",
+          "examples": [
+            {
+              "en": "Vandalism costs the city a lot.",
+              "vi": "Phá hoại khiến thành phố tốn kém."
+            },
+            {
+              "en": "Local councils spend thousands of dollars every year repairing public benches and bus shelters damaged by vandalism.",
+              "vi": "Chính quyền địa phương chi hàng nghìn đô la mỗi năm để sửa chữa ghế công viên và nhà chờ xe buýt bị hư hại do phá hoại."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "acts of vandalism",
+              "vi": "các hành vi phá hoại tài sản"
+            },
+            {
+              "phrase": "prevent vandalism",
+              "vi": "ngăn chặn hành vi phá hoại"
+            }
+          ],
+          "synonyms": [
+            "property damage",
+            "deliberate destruction",
+            "defacement"
+          ],
+          "family": [
+            "vandal (n)",
+            "vandalise (v)"
+          ],
+          "pitfall": "Danh từ không đếm được — không viết 'a vandalism' hay 'vandalisms', hãy viết 'an act of vandalism' hoặc 'incidents of vandalism'."
+        },
+        {
+          "word": "legislation",
+          "ipa": "/ˌledʒɪsˈleɪʃn/",
+          "pos": "n",
+          "meaning": "luật pháp, pháp chế",
+          "example": "New legislation bans phone use while driving.",
+          "example_vi": "Luật mới cấm dùng điện thoại khi lái xe.",
+          "img": "📘",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Danh từ không đếm được (không thêm '-s', không dùng 'a legislation') chỉ hệ thống luật hoặc đạo luật do quốc hội ban hành; đi với 'pass/enact/introduce/tighten legislation'.",
+          "ieltsUse": "Writing Task 2 mọi chủ đề cần giải pháp từ chính phủ — thay thế cực sang cho 'new laws' để lên Band 7.5–8.0.",
+          "pitfall": "Không viết 'a legislation' hay 'legislations' — nếu muốn đếm một đạo luật cụ thể hãy dùng 'a piece of legislation'.",
+          "examples": [
+            {
+              "en": "New legislation bans phone use while driving.",
+              "vi": "Luật mới cấm dùng điện thoại khi lái xe."
+            },
+            {
+              "en": "Governments must introduce stricter legislation to hold technology companies accountable for online scams.",
+              "vi": "Chính phủ phải ban hành luật pháp nghiêm ngặt hơn để buộc các công ty công nghệ chịu trách nhiệm về nạn lừa đảo trực tuyến."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "pass legislation",
+              "vi": "thông qua đạo luật"
+            },
+            {
+              "phrase": "strict legislation",
+              "vi": "pháp chế nghiêm ngặt"
+            }
+          ],
+          "synonyms": [
+            "statutes",
+            "laws",
+            "legal framework"
+          ],
+          "family": [
+            "legislate (v)",
+            "legislative (adj)",
+            "legislator (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "serve a sentence",
+          "meaning": "thụ án",
+          "example": "He is serving a sentence for fraud.",
+          "example_vi": "Anh ta đang thụ án vì lừa đảo.",
+          "img": "⏳",
+          "posVi": "Cụm động từ",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Động từ 'serve' kết hợp chuẩn với 'sentence' (thụ án tù); có thể mở rộng thành 'serve a lengthy/prison/life sentence'.",
+          "ieltsUse": "Writing Task 2 Band 7.5+ về nhà tù và tái hòa nhập — tự nhiên và chính xác hơn 'stay in prison for a sentence'.",
+          "pitfall": "Không dùng 'do a sentence' hay 'spend a sentence' trong văn viết học thuật — chuẩn bản ngữ là 'serve a sentence'.",
+          "examples": [
+            {
+              "en": "He is serving a sentence for fraud.",
+              "vi": "Anh ta đang thụ án vì lừa đảo."
+            },
+            {
+              "en": "Offering literacy classes while inmates serve a sentence can significantly improve their job prospects after release.",
+              "vi": "Cung cấp các lớp xóa mù chữ trong thời gian phạm nhân thụ án có thể cải thiện đáng kể triển vọng việc làm của họ sau khi ra tù."
+            }
+          ],
+          "synonyms": [
+            "complete a prison term",
+            "do time"
+          ]
+        },
+        {
+          "phrase": "a petty crime",
+          "meaning": "tội nhẹ",
+          "example": "Shoplifting is a petty crime.",
+          "example_vi": "Ăn cắp vặt là tội nhẹ.",
+          "img": "🍬",
+          "posVi": "Cụm danh từ",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Chỉ các tội nhỏ, phi bạo lực như trộm vặt (shoplifting), móc túi hoặc phá hoại nhẹ; đối lập trực tiếp với 'serious/violent crime'.",
+          "ieltsUse": "Writing Task 2 khi lập luận rằng tội nhẹ nên áp dụng lao động công ích hoặc phạt tiền thay vì giam giữ.",
+          "examples": [
+            {
+              "en": "Shoplifting is a petty crime.",
+              "vi": "Ăn cắp vặt là tội nhẹ."
+            },
+            {
+              "en": "Sending someone to jail for a petty crime can expose them to hardened criminals and worsen future behaviour.",
+              "vi": "Đưa một người vào tù vì tội nhẹ có thể khiến họ tiếp xúc với tội phạm chuyên nghiệp và làm hành vi về sau tồi tệ hơn."
+            }
+          ],
+          "synonyms": [
+            "a minor offence",
+            "a misdemeanour"
+          ],
+          "antonyms": [
+            "a serious crime",
+            "a felony"
+          ]
+        },
+        {
+          "phrase": "reoffend after release",
+          "meaning": "tái phạm sau khi ra tù",
+          "example": "Many prisoners reoffend after release.",
+          "example_vi": "Nhiều tù nhân tái phạm sau khi ra tù.",
+          "img": "🔁",
+          "posVi": "Cụm động từ",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Động từ 'reoffend' (tái phạm) viết liền không cần gạch nối; 'release' chỉ thời điểm mãn hạn tù ('upon/after release').",
+          "ieltsUse": "Writing Task 2 về hiệu quả của án tù — cách diễn đạt rất mạch lạc, đồng nghĩa với khái niệm 'recidivism'.",
+          "examples": [
+            {
+              "en": "Many prisoners reoffend after release.",
+              "vi": "Nhiều tù nhân tái phạm sau khi ra tù."
+            },
+            {
+              "en": "Without housing assistance and vocational skills, former inmates are far more likely to reoffend after release.",
+              "vi": "Nếu thiếu hỗ trợ nhà ở và kỹ năng nghề, người mãn hạn tù có nguy cơ tái phạm sau khi ra tù cao hơn nhiều."
+            }
+          ],
+          "synonyms": [
+            "relapse into crime",
+            "commit further offences"
+          ]
+        },
+        {
+          "phrase": "community service",
+          "meaning": "lao động công ích",
+          "example": "He was given community service.",
+          "example_vi": "Anh ta bị phạt lao động công ích.",
+          "img": "🧹",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Danh từ không đếm được chỉ hình phạt buộc người phạm tội làm việc không lương phục vụ cộng đồng (dọn vệ sinh, sơn sửa công trình); đi với 'do/perform/be sentenced to community service'.",
+          "ieltsUse": "Giải pháp thay thế án tù rất phổ biến và dễ ghi điểm trong Writing Task 2 chủ đề Crime & Punishment.",
+          "examples": [
+            {
+              "en": "He was given community service.",
+              "vi": "Anh ta bị phạt lao động công ích."
+            },
+            {
+              "en": "Requiring young vandals to perform community service teaches accountability while directly benefiting the neighbourhood.",
+              "vi": "Yêu cầu thanh thiếu niên phá hoại tài sản phải lao động công ích vừa dạy tinh thần trách nhiệm vừa mang lại lợi ích trực tiếp cho khu phố."
+            }
+          ],
+          "synonyms": [
+            "unpaid public work",
+            "civic service penalty"
+          ],
+          "pitfall": "Không thêm mạo từ 'a' phía trước ('do a community service' là sai — chuẩn là 'do/perform community service')."
+        },
+        {
+          "phrase": "law-abiding citizens",
+          "meaning": "công dân tuân thủ pháp luật",
+          "example": "Most people are law-abiding citizens.",
+          "example_vi": "Hầu hết mọi người là công dân tuân thủ luật.",
+          "img": "🙋",
+          "posVi": "Cụm danh từ số nhiều",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Tính từ ghép 'law-abiding' có gạch nối khi đứng trước danh từ, chỉ những công dân sống lương thiện và tôn trọng pháp luật.",
+          "ieltsUse": "Writing Task 2 Band 7.5+ về mục tiêu cuối cùng của cải tạo phạm nhân ('become law-abiding citizens') hoặc quyền lợi của người dân lương thiện.",
+          "examples": [
+            {
+              "en": "Most people are law-abiding citizens.",
+              "vi": "Hầu hết mọi người là công dân tuân thủ luật."
+            },
+            {
+              "en": "Effective rehabilitation programmes aim to help former offenders transform into productive, law-abiding citizens.",
+              "vi": "Các chương trình cải tạo hiệu quả hướng tới việc giúp người từng phạm tội trở thành những công dân hữu ích và tuân thủ pháp luật."
+            }
+          ],
+          "synonyms": [
+            "upstanding citizens",
+            "lawful residents"
+          ],
+          "antonyms": [
+            "habitual offenders"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Crime, Law & Society · C1",
+      "topic": "crime",
+      "level": "C1",
+      "vocab": [
+        {
+          "word": "recidivism",
+          "ipa": "/rɪˈsɪdɪvɪzəm/",
+          "pos": "n",
+          "meaning": "sự tái phạm",
+          "example": "Education reduces recidivism.",
+          "example_vi": "Giáo dục làm giảm tái phạm.",
+          "img": "🔄",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ tội phạm học chỉ xu hướng phạm nhân quay lại con đường phạm tội sau khi thụ án ('recidivism rate', 'curb/reduce recidivism').",
+          "ieltsUse": "Từ vựng C1 sắc bén cho IELTS Writing Task 2 Band 8.0+ khi chứng minh hiệu quả của cải tạo và giáo dục trong tù.",
+          "examples": [
+            {
+              "en": "Education reduces recidivism.",
+              "vi": "Giáo dục làm giảm tái phạm."
+            },
+            {
+              "en": "Countries that invest heavily in post-release housing and job support consistently achieve lower recidivism rates.",
+              "vi": "Các quốc gia đầu tư mạnh vào hỗ trợ chỗ ở và việc làm sau mãn hạn tù luôn đạt tỷ lệ tái phạm thấp hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "recidivism rate",
+              "vi": "tỷ lệ tái phạm"
+            },
+            {
+              "phrase": "reduce recidivism",
+              "vi": "làm giảm tình trạng tái phạm"
+            }
+          ],
+          "synonyms": [
+            "reoffending",
+            "relapse into crime"
+          ],
+          "family": [
+            "recidivist (n, adj)"
+          ]
+        },
+        {
+          "word": "incarceration",
+          "ipa": "/ɪnˌkɑːsəˈreɪʃn/",
+          "pos": "n",
+          "meaning": "sự giam giữ",
+          "example": "Mass incarceration is expensive.",
+          "example_vi": "Giam giữ hàng loạt rất tốn kém.",
+          "img": "🔒",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Từ trang trọng, học thuật hơn 'imprisonment' để chỉ việc giam giữ trong nhà tù ('mass incarceration', 'alternatives to incarceration', 'incarceration rates').",
+          "ieltsUse": "Writing Task 2 về chính sách hình sự — giúp tránh lặp từ 'prison' và nâng tầm học thuật lên Band 8.0.",
+          "examples": [
+            {
+              "en": "Mass incarceration is expensive.",
+              "vi": "Giam giữ hàng loạt rất tốn kém."
+            },
+            {
+              "en": "Over-reliance on incarceration drains public budgets without necessarily making local communities safer.",
+              "vi": "Sự phụ thuộc quá mức vào hình phạt giam giữ làm cạn kiệt ngân sách công mà không nhất thiết giúp cộng đồng địa phương an toàn hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "mass incarceration",
+              "vi": "tình trạng giam giữ hàng loạt"
+            },
+            {
+              "phrase": "alternatives to incarceration",
+              "vi": "các biện pháp thay thế án tù giam"
+            }
+          ],
+          "synonyms": [
+            "imprisonment",
+            "detention",
+            "confinement"
+          ],
+          "antonyms": [
+            "release",
+            "parole"
+          ],
+          "family": [
+            "incarcerate (v)",
+            "incarcerated (adj)"
+          ]
+        },
+        {
+          "word": "cybercrime",
+          "ipa": "/ˈsaɪbəkraɪm/",
+          "pos": "n",
+          "meaning": "tội phạm mạng",
+          "example": "Cybercrime is a global threat.",
+          "example_vi": "Tội phạm mạng là mối đe doạ toàn cầu.",
+          "img": "💻",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Chỉ mọi loại tội phạm thực hiện qua Internet hoặc hệ thống máy tính (đánh cắp dữ liệu, tấn công mạng, lừa đảo trực tuyến); đi với 'combat/tackle cybercrime'.",
+          "ieltsUse": "Writing Task 2 về tội phạm hiện đại và an ninh mạng — rất hợp với đề so sánh tội phạm truyền thống và tội phạm công nghệ cao.",
+          "examples": [
+            {
+              "en": "Cybercrime is a global threat.",
+              "vi": "Tội phạm mạng là mối đe doạ toàn cầu."
+            },
+            {
+              "en": "Because cybercrime frequently crosses national borders, effective enforcement demands close international police cooperation.",
+              "vi": "Vì tội phạm mạng thường vượt qua biên giới quốc gia, việc thực thi hiệu quả đòi hỏi sự hợp tác chặt chẽ giữa cảnh sát quốc tế."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "combat cybercrime",
+              "vi": "đấu tranh chống tội phạm mạng"
+            },
+            {
+              "phrase": "victim of cybercrime",
+              "vi": "nạn nhân của tội phạm mạng"
+            }
+          ],
+          "synonyms": [
+            "online crime",
+            "digital offence",
+            "computer crime"
+          ],
+          "family": [
+            "cybercriminal (n)",
+            "cybersecurity (n)"
+          ]
+        },
+        {
+          "word": "fraud",
+          "ipa": "/frɔːd/",
+          "pos": "n",
+          "meaning": "sự lừa đảo",
+          "example": "Online fraud is increasing.",
+          "example_vi": "Lừa đảo trực tuyến đang tăng.",
+          "img": "🎭",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Chỉ hành vi gian lận có chủ đích nhằm trục lợi tài chính ('identity fraud', 'tax fraud', 'credit card fraud'); động từ chuẩn là 'commit fraud'.",
+          "ieltsUse": "Writing Task 2 về tội phạm cổ cồn trắng (white-collar crime) và an toàn giao dịch trực tuyến.",
+          "pitfall": "Không dùng 'make fraud' — kết hợp chuẩn là 'commit fraud' hoặc 'be convicted of fraud'.",
+          "examples": [
+            {
+              "en": "Online fraud is increasing.",
+              "vi": "Lừa đảo trực tuyến đang tăng."
+            },
+            {
+              "en": "Elderly citizens are disproportionately targeted by telephone fraud because scammers exploit unfamiliarity with digital banking.",
+              "vi": "Người cao tuổi thường là mục tiêu chủ yếu của lừa đảo qua điện thoại vì kẻ gian lợi dụng việc họ chưa quen với ngân hàng số."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "identity fraud",
+              "vi": "lừa đảo giả mạo danh tính"
+            },
+            {
+              "phrase": "commit fraud",
+              "vi": "thực hiện hành vi gian lận, lừa đảo"
+            }
+          ],
+          "synonyms": [
+            "scam",
+            "deception",
+            "swindle"
+          ],
+          "family": [
+            "fraudulent (adj)",
+            "fraudster (n)"
+          ]
+        },
+        {
+          "word": "leniency",
+          "ipa": "/ˈliːniənsi/",
+          "pos": "n",
+          "meaning": "sự khoan hồng",
+          "example": "Critics accuse judges of leniency.",
+          "example_vi": "Người phê bình cho rằng thẩm phán quá khoan hồng.",
+          "img": "🕊️",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ thái độ nương nhẹ, khoan hồng trong xét xử hoặc kỷ luật; hay đi với 'show leniency (towards sb)', 'excessive leniency'.",
+          "ieltsUse": "Writing Task 2 khi bàn về tranh cãi giữa mức án nghiêm khắc và sự khoan hồng đối với người phạm tội lần đầu hoặc vị thành niên.",
+          "examples": [
+            {
+              "en": "Critics accuse judges of leniency.",
+              "vi": "Người phê bình cho rằng thẩm phán quá khoan hồng."
+            },
+            {
+              "en": "Judges may show greater leniency when an offender demonstrates genuine remorse and cooperates fully with investigators.",
+              "vi": "Thẩm phán có thể tỏ ra khoan hồng hơn khi người phạm tội thể hiện sự hối lỗi chân thành và hợp tác đầy đủ với điều tra viên."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "show leniency towards",
+              "vi": "tỏ ra khoan hồng đối với"
+            },
+            {
+              "phrase": "excessive leniency",
+              "vi": "sự khoan hồng quá mức"
+            }
+          ],
+          "synonyms": [
+            "clemency",
+            "mercy",
+            "indulgence"
+          ],
+          "antonyms": [
+            "harshness",
+            "severity",
+            "strictness"
+          ],
+          "family": [
+            "lenient (adj)",
+            "leniently (adv)"
+          ]
+        },
+        {
+          "word": "punitive",
+          "ipa": "/ˈpjuːnətɪv/",
+          "pos": "adj",
+          "meaning": "mang tính trừng phạt",
+          "example": "Punitive measures don't solve the root problem.",
+          "example_vi": "Biện pháp trừng phạt không giải quyết gốc rễ.",
+          "img": "🔨",
+          "posVi": "Tính từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Mô tả chính sách, biện pháp hoặc hệ thống chỉ chú trọng trừng phạt (thay vì phòng ngừa hay cải tạo); đi kèm 'punitive measures/approach/damages'.",
+          "ieltsUse": "Writing Task 2 Band 8.0 khi đối chiếu 'a purely punitive approach' (cách tiếp cận thuần trừng phạt) với 'a rehabilitative approach'.",
+          "examples": [
+            {
+              "en": "Punitive measures don't solve the root problem.",
+              "vi": "Biện pháp trừng phạt không giải quyết gốc rễ."
+            },
+            {
+              "en": "A purely punitive justice system often alienates young offenders rather than helping them rebuild lawful lives.",
+              "vi": "Một hệ thống tư pháp thuần túy mang tính trừng phạt thường đẩy người phạm tội trẻ ra xa xã hội hơn là giúp họ làm lại cuộc đời lương thiện."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "punitive measures",
+              "vi": "các biện pháp mang tính trừng phạt"
+            },
+            {
+              "phrase": "punitive approach",
+              "vi": "cách tiếp cận thiên về trừng phạt"
+            }
+          ],
+          "synonyms": [
+            "disciplinary",
+            "penal",
+            "retributive"
+          ],
+          "antonyms": [
+            "rehabilitative",
+            "restorative"
+          ],
+          "family": [
+            "punish (v)",
+            "punishment (n)"
+          ]
+        },
+        {
+          "word": "corruption",
+          "ipa": "/kəˈrʌpʃn/",
+          "pos": "n",
+          "meaning": "tham nhũng",
+          "example": "Corruption undermines public trust.",
+          "example_vi": "Tham nhũng làm xói mòn niềm tin công chúng.",
+          "img": "💰",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Danh từ không đếm được chỉ hành vi lạm dụng quyền lực để trục lợi hoặc nhận hối lộ; đi với 'root out/tackle/fight corruption', 'widespread corruption'.",
+          "ieltsUse": "Writing Task 2 về quản trị công, phát triển kinh tế và niềm tin vào pháp luật.",
+          "examples": [
+            {
+              "en": "Corruption undermines public trust.",
+              "vi": "Tham nhũng làm xói mòn niềm tin công chúng."
+            },
+            {
+              "en": "Transparent public procurement systems are widely recognised as a crucial tool to curb institutional corruption.",
+              "vi": "Các hệ thống đấu thầu công minh bạch được công nhận rộng rãi là công cụ then chốt nhằm kiềm chế tham nhũng trong bộ máy."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "root out corruption",
+              "vi": "nhổ tận gốc nạn tham nhũng"
+            },
+            {
+              "phrase": "widespread corruption",
+              "vi": "nạn tham nhũng tràn lan"
+            }
+          ],
+          "synonyms": [
+            "bribery",
+            "graft",
+            "malfeasance"
+          ],
+          "antonyms": [
+            "integrity",
+            "transparency"
+          ],
+          "family": [
+            "corrupt (adj, v)",
+            "corruptible (adj)"
+          ]
+        },
+        {
+          "word": "capital punishment",
+          "ipa": "/ˌkæpɪtl ˈpʌnɪʃmənt/",
+          "pos": "n",
+          "meaning": "án tử hình",
+          "example": "Capital punishment is a controversial issue.",
+          "example_vi": "Án tử hình là vấn đề gây tranh cãi.",
+          "img": "⚰️",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ pháp lý trang trọng chỉ án tử hình (đồng nghĩa với 'the death penalty'); đi với 'abolish/retain/oppose capital punishment'.",
+          "ieltsUse": "Chủ đề tranh luận kinh điển trong Writing Task 2 — dùng 'capital punishment' luân phiên với 'the death penalty' để đạt điểm Lexical Resource cao.",
+          "pitfall": "Từ 'capital' ở đây xuất phát từ tiếng Latin nghĩa là 'đầu/tính mạng', KHÔNG liên quan đến 'thủ đô' hay 'vốn tiền tệ'.",
+          "examples": [
+            {
+              "en": "Capital punishment is a controversial issue.",
+              "vi": "Án tử hình là vấn đề gây tranh cãi."
+            },
+            {
+              "en": "Opponents of capital punishment stress that an irreversible judicial error can never be corrected once carried out.",
+              "vi": "Những người phản đối án tử hình nhấn mạnh rằng một sai sót tư pháp không thể đảo ngược sẽ chẳng bao giờ sửa chữa được một khi đã thi hành."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "abolish capital punishment",
+              "vi": "bãi bỏ án tử hình"
+            },
+            {
+              "phrase": "impose capital punishment",
+              "vi": "áp dụng án tử hình"
+            }
+          ],
+          "synonyms": [
+            "the death penalty",
+            "execution"
+          ],
+          "family": [
+            "capital offence (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "a custodial sentence",
+          "meaning": "án tù giam",
+          "example": "First-time offenders rarely get a custodial sentence.",
+          "example_vi": "Người phạm lần đầu hiếm khi bị án tù giam.",
+          "img": "🏛️",
+          "posVi": "Cụm danh từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ tư pháp chỉ bản án bắt buộc giam giữ trong tù (đối lập với 'non-custodial sentence' như phạt tiền, quản chế hoặc lao động công ích).",
+          "ieltsUse": "Cụm từ C1 đắt giá cho IELTS Writing Task 2 Band 8.0+ khi phân tích khi nào nên giam giữ và khi nào nên áp dụng án không giam giữ.",
+          "examples": [
+            {
+              "en": "First-time offenders rarely get a custodial sentence.",
+              "vi": "Người phạm lần đầu hiếm khi bị án tù giam."
+            },
+            {
+              "en": "Legal reformers argue that a custodial sentence should be reserved strictly for offenders who pose a genuine danger to society.",
+              "vi": "Những nhà cải cách pháp luật cho rằng án tù giam chỉ nên dành riêng cho những người phạm tội thực sự gây nguy hiểm cho xã hội."
+            }
+          ],
+          "synonyms": [
+            "a prison term",
+            "incarceration"
+          ],
+          "antonyms": [
+            "a non-custodial sentence"
+          ]
+        },
+        {
+          "phrase": "tackle the root causes of crime",
+          "meaning": "giải quyết gốc rễ tội phạm",
+          "example": "We must tackle the root causes of crime such as poverty.",
+          "example_vi": "Phải giải quyết gốc rễ tội phạm như nghèo đói.",
+          "img": "🌳",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Động từ 'tackle' (giải quyết quyết liệt) kết hợp 'root causes' (nguyên nhân gốc rễ như nghèo đói, thất nghiệp, thất học) — cụm lập luận cực chặt chẽ.",
+          "ieltsUse": "Cụm câu chủ đề kinh điển cho đoạn Solutions trong Writing Task 2 Band 8.0 về phòng ngừa tội phạm bền vững.",
+          "examples": [
+            {
+              "en": "We must tackle the root causes of crime such as poverty.",
+              "vi": "Phải giải quyết gốc rễ tội phạm như nghèo đói."
+            },
+            {
+              "en": "Long-term public safety depends on policies that tackle the root causes of crime, including inequality and youth unemployment.",
+              "vi": "An toàn công cộng lâu dài phụ thuộc vào các chính sách giải quyết tận gốc nguyên nhân tội phạm, bao gồm bất bình đẳng và thất nghiệp ở giới trẻ."
+            }
+          ],
+          "synonyms": [
+            "address the underlying drivers of crime",
+            "confront the origins of offending"
+          ]
+        },
+        {
+          "phrase": "reintegrate into society",
+          "meaning": "tái hoà nhập xã hội",
+          "example": "Ex-prisoners struggle to reintegrate into society.",
+          "example_vi": "Người mãn hạn tù khó tái hoà nhập.",
+          "img": "🤝",
+          "posVi": "Cụm động từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Động từ 'reintegrate' đi với giới từ 'into' ('reintegrate into society / reintegrate offenders into the community'), diễn tả quá trình hòa nhập trở lại cộng đồng.",
+          "ieltsUse": "Writing Task 2 Band 7.5–8.0 về khó khăn của người mãn hạn tù do định kiến xã hội và giải pháp hỗ trợ tái hòa nhập.",
+          "pitfall": "Nhớ giới từ 'into' ('reintegrate into society'), không dùng 'reintegrate with society' hay 'reintegrate to society'.",
+          "examples": [
+            {
+              "en": "Ex-prisoners struggle to reintegrate into society.",
+              "vi": "Người mãn hạn tù khó tái hoà nhập."
+            },
+            {
+              "en": "Social stigma often creates invisible barriers that prevent ex-offenders from fully reintegrating into society.",
+              "vi": "Định kiến xã hội thường tạo ra những rào cản vô hình ngăn cản người từng phạm tội tái hòa nhập trọn vẹn vào cộng đồng."
+            }
+          ],
+          "synonyms": [
+            "rejoin the community",
+            "rebuild a lawful life"
+          ]
+        },
+        {
+          "phrase": "act as a deterrent",
+          "meaning": "có tác dụng răn đe",
+          "example": "Harsh penalties may act as a deterrent.",
+          "example_vi": "Hình phạt nặng có thể có tác dụng răn đe.",
+          "img": "🚧",
+          "posVi": "Cụm động từ",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Cấu trúc 'sth acts as a deterrent (to sb/sth)'; có thể thay 'act' bằng 'serve' ('serve as a strong deterrent') để nâng độ trang trọng.",
+          "ieltsUse": "Writing Task 2 về hiệu quả răn đe của án tù, camera giám sát và hình phạt tài chính — rất tự nhiên và chuẩn học thuật.",
+          "examples": [
+            {
+              "en": "Harsh penalties may act as a deterrent.",
+              "vi": "Hình phạt nặng có thể có tác dụng răn đe."
+            },
+            {
+              "en": "Visible community policing and swift court hearings often act as a more reliable deterrent than harsher prison terms alone.",
+              "vi": "Lực lượng cảnh sát cộng đồng hiện diện thường xuyên và quá trình xét xử nhanh chóng thường có tác dụng răn đe đáng tin cậy hơn chỉ riêng mức án nặng."
+            }
+          ],
+          "synonyms": [
+            "serve as a disincentive",
+            "discourage potential offenders"
+          ]
+        },
+        {
+          "phrase": "the rule of law",
+          "meaning": "nhà nước pháp quyền",
+          "example": "The rule of law applies to everyone.",
+          "example_vi": "Pháp quyền áp dụng với mọi người.",
+          "img": "🏛️",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Nguyên tắc nền tảng rằng mọi cá nhân và cơ quan nhà nước đều bình đẳng trước pháp luật và phải tuân thủ luật pháp ('uphold/strengthen/undermine the rule of law').",
+          "ieltsUse": "Cụm C1 mang tầm vĩ mô cực ấn tượng cho Writing Task 2 về tham nhũng, công lý và quản trị quốc gia (Band 8.0+).",
+          "examples": [
+            {
+              "en": "The rule of law applies to everyone.",
+              "vi": "Pháp quyền áp dụng với mọi người."
+            },
+            {
+              "en": "Foreign investors look for countries that uphold the rule of law because predictable courts protect contracts and property.",
+              "vi": "Các nhà đầu tư nước ngoài tìm kiếm những quốc gia đề cao nhà nước pháp quyền vì tòa án minh bạch giúp bảo vệ hợp đồng và tài sản."
+            }
+          ],
+          "synonyms": [
+            "legal supremacy",
+            "constitutional order"
+          ]
+        }
+      ]
+    }
+  ]
+}

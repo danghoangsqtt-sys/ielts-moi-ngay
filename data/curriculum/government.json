@@ -1,0 +1,2076 @@
+{
+  "topic": "government",
+  "vi": "Chính phủ và dịch vụ công",
+  "en": "Government & Public Policy",
+  "emoji": "🏛️",
+  "lessons": [
+    {
+      "lesson": "Government & Public Policy · A2",
+      "topic": "government",
+      "level": "A2",
+      "vocab": [
+        {
+          "word": "government",
+          "ipa": "/ˈɡʌvənmənt/",
+          "pos": "n",
+          "meaning": "chính phủ",
+          "example": "The government builds new schools every year.",
+          "example_vi": "Chính phủ xây thêm trường học mới mỗi năm.",
+          "img": "🏛️",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Trong tiếng Anh-Anh có thể đi với động từ số ít ('the government is') hoặc số nhiều ('the government are'), nhưng IELTS Writing nên thống nhất dùng số ít cho trang trọng. Thường đi với 'the' khi chỉ chính phủ hiện tại.",
+          "ieltsUse": "Chủ từ xuất hiện dày đặc nhất trong Writing Task 2 về trách nhiệm nhà nước đối với giáo dục, y tế, môi trường và giao thông.",
+          "pitfall": "Lỗi chính tả cực phổ biến: quên chữ 'n' giữa từ và viết thành 'goverment' — ĐÚNG là 'goverNment' (nhưng khi đọc nhanh thường lược âm /n/ đầu tiên).",
+          "examples": [
+            {
+              "en": "The government builds new schools every year.",
+              "vi": "Chính phủ xây thêm trường học mới mỗi năm."
+            },
+            {
+              "en": "Many citizens believe the central government should invest more heavily in clean energy and rural clinics.",
+              "vi": "Nhiều công dân tin rằng chính phủ trung ương nên đầu tư mạnh tay hơn vào năng lượng sạch và trạm y tế nông thôn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "central government",
+              "vi": "chính phủ trung ương"
+            },
+            {
+              "phrase": "government spending",
+              "vi": "chi tiêu của chính phủ"
+            }
+          ],
+          "synonyms": [
+            "state",
+            "administration",
+            "authorities"
+          ],
+          "family": [
+            "govern (v)",
+            "governmental (adj)",
+            "governor (n)"
+          ]
+        },
+        {
+          "word": "law",
+          "ipa": "/lɔː/",
+          "pos": "n",
+          "meaning": "luật pháp, đạo luật",
+          "example": "Everyone must obey the law.",
+          "example_vi": "Mọi người đều phải tuân thủ pháp luật.",
+          "img": "⚖️",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dùng 'the law' (không đếm được) cho hệ thống pháp luật nói chung ('break/obey the law'), và đếm được ('a new law', 'strict laws') cho từng đạo luật cụ thể.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về an toàn giao thông, bảo vệ môi trường và quy định nơi công cộng.",
+          "pitfall": "Không viết 'do a law' hay 'make a law' khi nói ban hành chính thức — văn phong IELTS chuẩn dùng 'pass/enact/introduce a law' và 'enforce the law'.",
+          "examples": [
+            {
+              "en": "Everyone must obey the law.",
+              "vi": "Mọi người đều phải tuân thủ pháp luật."
+            },
+            {
+              "en": "Strict environmental laws are necessary to stop factories from dumping untreated waste into rivers.",
+              "vi": "Những đạo luật môi trường nghiêm ngặt là cần thiết để ngăn nhà máy xả chất thải chưa qua xử lý xuống sông."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "obey the law",
+              "vi": "tuân thủ pháp luật"
+            },
+            {
+              "phrase": "break the law",
+              "vi": "vi phạm pháp luật"
+            }
+          ],
+          "synonyms": [
+            "rule",
+            "statute",
+            "regulation"
+          ],
+          "family": [
+            "lawful (adj)",
+            "lawyer (n)",
+            "lawmaker (n)"
+          ]
+        },
+        {
+          "word": "tax",
+          "ipa": "/tæks/",
+          "pos": "n, v",
+          "meaning": "thuế; đánh thuế",
+          "example": "Workers pay income tax every month.",
+          "example_vi": "Người lao động đóng thuế thu nhập mỗi tháng.",
+          "img": "🧾",
+          "posVi": "Danh từ đếm được / không đếm được · Ngoại động từ",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dùng danh từ với giới từ 'on' ('a tax on sugary drinks/fuel') và động từ 'pay/raise/cut/collect tax(es)'. Khi làm động từ: 'tax sth heavily' (đánh thuế nặng lên cái gì).",
+          "ieltsUse": "Writing Task 2 về việc có nên tăng thuế đồ ăn nhanh, thuốc lá hay nhiên liệu để tài trợ cho dịch vụ công.",
+          "pitfall": "Tránh dịch sát tiếng Việt thành 'give tax' hay 'submit tax' — collocation tự nhiên phải là 'pay tax / pay taxes'.",
+          "examples": [
+            {
+              "en": "Workers pay income tax every month.",
+              "vi": "Người lao động đóng thuế thu nhập mỗi tháng."
+            },
+            {
+              "en": "A higher tax on single-use plastic bags has encouraged shoppers to bring reusable totes to supermarkets.",
+              "vi": "Mức thuế cao hơn đối với túi ni-lông dùng một lần đã khuyến khích người mua sắm mang túi tái sử dụng đến siêu thị."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "income tax",
+              "vi": "thuế thu nhập"
+            },
+            {
+              "phrase": "tax revenue",
+              "vi": "nguồn thu từ thuế"
+            }
+          ],
+          "synonyms": [
+            "levy",
+            "duty",
+            "tariff"
+          ],
+          "family": [
+            "taxation (n)",
+            "taxpayer (n)",
+            "taxable (adj)"
+          ]
+        },
+        {
+          "word": "citizen",
+          "ipa": "/ˈsɪtɪzn/",
+          "pos": "n",
+          "meaning": "công dân",
+          "example": "Every citizen has the right to education.",
+          "example_vi": "Mỗi công dân đều có quyền được học hành.",
+          "img": "🪪",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ người mang quốc tịch hợp pháp của một nước hoặc cư dân một thành phố ('a Vietnamese citizen', 'senior citizens', 'law-abiding citizens').",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 khi nói về quyền lợi, nghĩa vụ công dân và người cao tuổi ('senior citizens').",
+          "examples": [
+            {
+              "en": "Every citizen has the right to education.",
+              "vi": "Mỗi công dân đều có quyền được học hành."
+            },
+            {
+              "en": "Active citizens often volunteer in community clean-ups and attend public meetings to voice local concerns.",
+              "vi": "Những công dân tích cực thường tình nguyện tham gia dọn dẹp cộng đồng và dự các buổi họp công khai để nêu lên mối quan tâm địa phương."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "senior citizen",
+              "vi": "công dân cao tuổi"
+            },
+            {
+              "phrase": "law-abiding citizen",
+              "vi": "công dân tuân thủ pháp luật"
+            }
+          ],
+          "synonyms": [
+            "resident",
+            "national",
+            "inhabitant"
+          ],
+          "antonyms": [
+            "foreigner",
+            "non-citizen"
+          ],
+          "family": [
+            "citizenship (n)",
+            "civic (adj)"
+          ]
+        },
+        {
+          "word": "vote",
+          "ipa": "/vəʊt/",
+          "pos": "v, n",
+          "meaning": "bỏ phiếu; lá phiếu",
+          "example": "Adults can vote when they turn eighteen.",
+          "example_vi": "Người trưởng thành có thể đi bỏ phiếu khi đủ mười tám tuổi.",
+          "img": "🗳️",
+          "posVi": "Nội động từ · Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Động từ đi với giới từ 'for' (bỏ phiếu ủng hộ ai/cái gì), 'against' (bỏ phiếu chống) và 'in' (bỏ phiếu trong một cuộc bầu cử). Danh từ đi với 'cast a vote'.",
+          "ieltsUse": "Speaking Part 3 & Writing Task 2 về quyền bầu cử, hạ độ tuổi đi bầu và sự tham gia chính trị của giới trẻ.",
+          "pitfall": "Đừng viết 'vote someone' thiếu giới từ — bắt buộc phải có 'for' hoặc 'against': 'vote FOR a candidate'.",
+          "examples": [
+            {
+              "en": "Adults can vote when they turn eighteen.",
+              "vi": "Người trưởng thành có thể đi bỏ phiếu khi đủ mười tám tuổi."
+            },
+            {
+              "en": "Encouraging young people to vote helps ensure that public policies reflect the priorities of future generations.",
+              "vi": "Khuyến khích người trẻ đi bỏ phiếu giúp bảo đảm các chính sách công phản ánh đúng ưu tiên của các thế hệ tương lai."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "cast a vote",
+              "vi": "bỏ một lá phiếu"
+            },
+            {
+              "phrase": "the right to vote",
+              "vi": "quyền bầu cử"
+            }
+          ],
+          "synonyms": [
+            "ballot",
+            "elect",
+            "poll"
+          ],
+          "family": [
+            "voter (n)",
+            "voting (n)"
+          ]
+        },
+        {
+          "word": "mayor",
+          "ipa": "/meə/",
+          "pos": "n",
+          "meaning": "thị trưởng",
+          "example": "The mayor opened the new city park.",
+          "example_vi": "Thị trưởng đã khai trương công viên thành phố mới.",
+          "img": "🎖️",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Chỉ người đứng đầu chính quyền một thành phố hoặc thị xã ('the mayor of London', 'elect a mayor'). Viết hoa khi đứng trực tiếp trước tên riêng ('Mayor Chen').",
+          "ieltsUse": "Listening Part 1/2 (tin tức sự kiện thành phố) & Speaking Part 2/3 về cải thiện môi trường sống đô thị.",
+          "examples": [
+            {
+              "en": "The mayor opened the new city park.",
+              "vi": "Thị trưởng đã khai trương công viên thành phố mới."
+            },
+            {
+              "en": "Last month, the city mayor pledged to expand cycling lanes and plant ten thousand trees along main roads.",
+              "vi": "Tháng trước, thị trưởng thành phố cam kết mở rộng làn đường dành cho xe đạp và trồng mười nghìn cây xanh dọc các trục đường chính."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "city mayor",
+              "vi": "thị trưởng thành phố"
+            },
+            {
+              "phrase": "elect a mayor",
+              "vi": "bầu thị trưởng"
+            }
+          ],
+          "synonyms": [
+            "city leader",
+            "civic head"
+          ],
+          "family": [
+            "mayoral (adj)",
+            "mayoralty (n)"
+          ]
+        },
+        {
+          "word": "public service",
+          "ipa": "/ˌpʌblɪk ˈsɜːvɪs/",
+          "pos": "n",
+          "meaning": "dịch vụ công",
+          "example": "Clean water is an essential public service.",
+          "example_vi": "Nước sạch là một dịch vụ công thiết yếu.",
+          "img": "🏥",
+          "posVi": "Cụm danh từ đếm được / không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Thường dùng ở số nhiều ('public services') để chỉ chung y tế, giáo dục, cấp nước, thu gom rác, cảnh sát và giao thông do nhà nước cung cấp.",
+          "ieltsUse": "Writing Task 2 về thuế và chất lượng dịch vụ công (có nên tăng thuế để cải thiện bệnh viện, trường công không).",
+          "pitfall": "Khi nói chung về hệ thống các dịch vụ công do thuế chi trả, nên dùng số nhiều 'public services' ('fund public services') thay vì 'a public service'.",
+          "examples": [
+            {
+              "en": "Clean water is an essential public service.",
+              "vi": "Nước sạch là một dịch vụ công thiết yếu."
+            },
+            {
+              "en": "Citizens are generally more willing to pay higher taxes when they see clear improvements in public services.",
+              "vi": "Công dân nhìn chung sẵn sàng đóng thuế cao hơn khi họ thấy những cải thiện rõ rệt ở các dịch vụ công."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "fund public services",
+              "vi": "cấp kinh phí cho dịch vụ công"
+            },
+            {
+              "phrase": "essential public services",
+              "vi": "các dịch vụ công thiết yếu"
+            }
+          ],
+          "synonyms": [
+            "state service",
+            "municipal service"
+          ],
+          "antonyms": [
+            "private service"
+          ],
+          "family": [
+            "public (adj)",
+            "serve (v)"
+          ]
+        },
+        {
+          "word": "budget",
+          "ipa": "/ˈbʌdʒɪt/",
+          "pos": "n",
+          "meaning": "ngân sách",
+          "example": "The city has a small budget for road repairs.",
+          "example_vi": "Thành phố có ngân sách nhỏ cho việc sửa đường.",
+          "img": "💰",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Dùng cho cả ngân sách cá nhân lẫn ngân sách nhà nước ('the national/state/annual budget', 'on a tight budget', 'cut/increase the budget for sth').",
+          "ieltsUse": "Writing Task 2 về cách chính phủ nên phân bổ ngân sách giữa y tế, giáo dục, quốc phòng và nghệ thuật.",
+          "examples": [
+            {
+              "en": "The city has a small budget for road repairs.",
+              "vi": "Thành phố có ngân sách nhỏ cho việc sửa đường."
+            },
+            {
+              "en": "A larger share of the national budget should be directed towards preventive healthcare rather than emergency hospital treatment.",
+              "vi": "Một phần lớn hơn trong ngân sách quốc gia nên được hướng vào y tế dự phòng thay vì điều trị cấp cứu tại bệnh viện."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "national budget",
+              "vi": "ngân sách quốc gia"
+            },
+            {
+              "phrase": "cut the budget",
+              "vi": "cắt giảm ngân sách"
+            }
+          ],
+          "synonyms": [
+            "financial plan",
+            "spending allocation"
+          ],
+          "family": [
+            "budgetary (adj)",
+            "budgeting (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "pay taxes",
+          "ipa": "/peɪ ˈtæksɪz/",
+          "meaning": "đóng thuế",
+          "example": "All companies must pay taxes honestly.",
+          "example_vi": "Mọi công ty đều phải đóng thuế trung thực.",
+          "img": "💳",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Động từ collocation chuẩn duy nhất cho nghĩa đóng thuế là 'pay' ('pay taxes / pay income tax'); tránh dùng 'give' hay 'spend'.",
+          "ieltsUse": "Writing Task 2 về trách nhiệm xã hội của doanh nghiệp và nguồn thu ngân sách cho dịch vụ công.",
+          "pitfall": "Lỗi dịch sát tiếng Việt: viết 'give taxes to the government' — tiếng Anh chuẩn chỉ dùng 'pay taxes'.",
+          "examples": [
+            {
+              "en": "All companies must pay taxes honestly.",
+              "vi": "Mọi công ty đều phải đóng thuế trung thực."
+            },
+            {
+              "en": "When large corporations fail to pay taxes fairly, ordinary households end up carrying a heavier financial burden.",
+              "vi": "Khi các tập đoàn lớn không đóng thuế công bằng, các hộ gia đình bình thường cuối cùng phải gánh gánh nặng tài chính lớn hơn."
+            }
+          ],
+          "synonyms": [
+            "contribute tax revenue",
+            "settle tax obligations"
+          ],
+          "antonyms": [
+            "evade taxes"
+          ]
+        },
+        {
+          "phrase": "follow the law",
+          "ipa": "/ˈfɒləʊ ðə lɔː/",
+          "meaning": "tuân thủ pháp luật",
+          "example": "Drivers need to follow the law to keep streets safe.",
+          "example_vi": "Người lái xe cần tuân thủ luật để giữ đường phố an toàn.",
+          "img": "🚦",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Diễn đạt tự nhiên ở mức cơ bản tương đương 'obey/abide by the law'; luôn có mạo từ 'the' trước 'law' khi chỉ luật pháp nói chung.",
+          "ieltsUse": "Speaking Part 1/3 (Rules & Laws) & Writing Task 2 về ý thức chấp hành quy định giao thông và trật tự xã hội.",
+          "examples": [
+            {
+              "en": "Drivers need to follow the law to keep streets safe.",
+              "vi": "Người lái xe cần tuân thủ luật để giữ đường phố an toàn."
+            },
+            {
+              "en": "Public education campaigns are often just as effective as fines in persuading citizens to follow the law voluntarily.",
+              "vi": "Các chiến dịch tuyên truyền giáo dục thường hiệu quả không kém tiền phạt trong việc thuyết phục công dân tự giác tuân thủ pháp luật."
+            }
+          ],
+          "synonyms": [
+            "obey the law",
+            "abide by the law"
+          ],
+          "antonyms": [
+            "break the law"
+          ]
+        },
+        {
+          "phrase": "vote in an election",
+          "ipa": "/vəʊt ɪn ən ɪˈlekʃn/",
+          "meaning": "bỏ phiếu trong cuộc bầu cử",
+          "example": "Millions of people voted in the national election.",
+          "example_vi": "Hàng triệu người đã bỏ phiếu trong cuộc tổng tuyển cử.",
+          "img": "📮",
+          "posVi": "Cụm động từ cố định",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Luôn dùng giới từ 'in' trước 'an/the election' ('vote in local/general elections'), không dùng 'at' hay 'on'.",
+          "ieltsUse": "Speaking Part 3 & Writing Task 2 về dân chủ, nghĩa vụ công dân và tỷ lệ cử tri đi bầu.",
+          "pitfall": "Dùng sai giới từ thành 'vote at an election' hoặc 'vote for an election' — đúng phải là 'vote IN an election'.",
+          "examples": [
+            {
+              "en": "Millions of people voted in the national election.",
+              "vi": "Hàng triệu người đã bỏ phiếu trong cuộc tổng tuyển cử."
+            },
+            {
+              "en": "In countries where it is compulsory to vote in an election, turnout remains consistently above ninety percent.",
+              "vi": "Ở những quốc gia quy định bắt buộc bỏ phiếu trong cuộc bầu cử, tỷ lệ cử tri đi bầu luôn duy trì trên chín mươi phần trăm."
+            }
+          ],
+          "synonyms": [
+            "take part in a ballot",
+            "go to the polls"
+          ]
+        },
+        {
+          "phrase": "public transport",
+          "ipa": "/ˌpʌblɪk ˈtrænspɔːt/",
+          "meaning": "giao thông công cộng",
+          "example": "Using public transport reduces traffic jams.",
+          "example_vi": "Đi giao thông công cộng giúp giảm tắc đường.",
+          "img": "🚌",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Cụm từ chuẩn Anh-Anh (Anh-Mỹ hay dùng 'public transportation'); luôn là danh từ không đếm được và đi với 'use/take/invest in/improve public transport'.",
+          "ieltsUse": "Chủ đề cực quen thuộc trong Writing Task 2 & Speaking Part 1–3 về quy hoạch đô thị và giảm khí thải.",
+          "pitfall": "Lỗi sai kinh điển: viết 'a public transport' hoặc 'public transports' — KHÔNG được thêm 'a' hay '-s' (nếu cần đếm, dùng 'a form of public transport').",
+          "examples": [
+            {
+              "en": "Using public transport reduces traffic jams.",
+              "vi": "Đi giao thông công cộng giúp giảm tắc đường."
+            },
+            {
+              "en": "Affordable and reliable public transport is the most practical way for governments to curb urban air pollution.",
+              "vi": "Giao thông công cộng giá phải chăng và đáng tin cậy là cách thiết thực nhất để chính phủ kiềm chế ô nhiễm không khí đô thị."
+            }
+          ],
+          "synonyms": [
+            "mass transit",
+            "public transportation"
+          ],
+          "antonyms": [
+            "private vehicles"
+          ]
+        },
+        {
+          "phrase": "local council",
+          "ipa": "/ˌləʊkl ˈkaʊnsl/",
+          "meaning": "hội đồng địa phương",
+          "example": "The local council collects rubbish twice a week.",
+          "example_vi": "Hội đồng địa phương thu gom rác hai lần một tuần.",
+          "img": "🏘️",
+          "posVi": "Cụm danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "usage": "Thuật ngữ phổ biến trong tiếng Anh-Anh chỉ cơ quan chính quyền cấp quận/huyện/thành phố phụ trách thư viện, công viên, thu gom rác và cấp phép xây dựng.",
+          "ieltsUse": "Listening Part 1/2 (thông báo cộng đồng, góp ý quy hoạch) & Writing Task 2 về quản lý đô thị.",
+          "examples": [
+            {
+              "en": "The local council collects rubbish twice a week.",
+              "vi": "Hội đồng địa phương thu gom rác hai lần một tuần."
+            },
+            {
+              "en": "Residents petitioned the local council to install brighter street lamps near the primary school crossing.",
+              "vi": "Cư dân đã gửi kiến nghị lên hội đồng địa phương đề nghị lắp đèn đường sáng hơn gần lối sang đường trước trường tiểu học."
+            }
+          ],
+          "synonyms": [
+            "city council",
+            "municipal authority"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Government & Public Policy · B1",
+      "topic": "government",
+      "level": "B1",
+      "vocab": [
+        {
+          "word": "policy",
+          "ipa": "/ˈpɒləsi/",
+          "pos": "n",
+          "meaning": "chính sách",
+          "example": "The city introduced a new housing policy.",
+          "example_vi": "Thành phố đã ban hành một chính sách nhà ở mới.",
+          "img": "📑",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Chỉ kế hoạch, đường lối hành động chính thức của chính phủ hoặc tổ chức; đi với 'adopt/introduce/implement/reform a policy on sth'.",
+          "ieltsUse": "Từ vựng nền tảng của Writing Task 2 khi phân tích hiệu quả của các chính sách kinh tế, môi trường hay giáo dục.",
+          "pitfall": "Đừng nhầm ba từ gần âm: 'policy' (chính sách), 'politics' (chính trị — luôn có '-s' nhưng chia động từ số ít), và 'police' (cảnh sát — chia động từ số nhiều).",
+          "examples": [
+            {
+              "en": "The city introduced a new housing policy.",
+              "vi": "Thành phố đã ban hành một chính sách nhà ở mới."
+            },
+            {
+              "en": "Long-term energy policy should be guided by scientific evidence rather than short-term political popularity.",
+              "vi": "Chính sách năng lượng dài hạn nên được định hướng bởi bằng chứng khoa học thay vì sự yêu thích chính trị ngắn hạn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "public policy",
+              "vi": "chính sách công"
+            },
+            {
+              "phrase": "implement a policy",
+              "vi": "triển khai một chính sách"
+            }
+          ],
+          "synonyms": [
+            "strategy",
+            "directive",
+            "framework"
+          ],
+          "family": [
+            "policymaker (n)",
+            "policymaking (n)"
+          ]
+        },
+        {
+          "word": "election",
+          "ipa": "/ɪˈlekʃn/",
+          "pos": "n",
+          "meaning": "cuộc bầu cử",
+          "example": "The general election takes place in November.",
+          "example_vi": "Cuộc tổng tuyển cử diễn ra vào tháng Mười Một.",
+          "img": "🗓️",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Kết hợp động từ chuẩn: 'hold/call/win/lose/contest an election' và cụm 'general/local/presidential election'.",
+          "ieltsUse": "Reading & Writing Task 2 về chu kỳ bầu cử và tầm nhìn dài hạn của các chính trị gia.",
+          "pitfall": "Không viết 'do an election' hay 'make an election' — động từ tự nhiên để tổ chức bầu cử là 'hold an election'.",
+          "examples": [
+            {
+              "en": "The general election takes place in November.",
+              "vi": "Cuộc tổng tuyển cử diễn ra vào tháng Mười Một."
+            },
+            {
+              "en": "Critics argue that frequent election cycles tempt leaders to favour quick fixes over structural reforms.",
+              "vi": "Nhiều nhà phê bình cho rằng các chu kỳ bầu cử ngắn dễ khiến lãnh đạo thiên về giải pháp tình thế hơn là cải cách cơ cấu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "hold an election",
+              "vi": "tổ chức bầu cử"
+            },
+            {
+              "phrase": "general election",
+              "vi": "tổng tuyển cử"
+            }
+          ],
+          "synonyms": [
+            "ballot",
+            "poll",
+            "vote"
+          ],
+          "family": [
+            "elect (v)",
+            "electoral (adj)",
+            "electorate (n)"
+          ]
+        },
+        {
+          "word": "welfare",
+          "ipa": "/ˈwelfeə/",
+          "pos": "n",
+          "meaning": "phúc lợi xã hội",
+          "example": "The state provides welfare for families in need.",
+          "example_vi": "Nhà nước cung cấp phúc lợi cho các gia đình gặp khó khăn.",
+          "img": "🤝",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Không đếm được; dùng cho cả an sinh xã hội ('social welfare', 'welfare system', 'welfare benefits') lẫn phúc lợi động vật ('animal welfare').",
+          "ieltsUse": "Writing Task 2 kinh điển về hỗ trợ người thất nghiệp, trợ cấp xã hội và bảo vệ quyền lợi động vật.",
+          "pitfall": "'Welfare' là danh từ không đếm được nên KHÔNG dùng 'a welfare' hay 'welfares' — muốn đếm khoản trợ cấp, dùng 'welfare payments/benefits'.",
+          "examples": [
+            {
+              "en": "The state provides welfare for families in need.",
+              "vi": "Nhà nước cung cấp phúc lợi cho các gia đình gặp khó khăn."
+            },
+            {
+              "en": "A well-designed welfare system protects vulnerable households from poverty without discouraging people from seeking employment.",
+              "vi": "Một hệ thống phúc lợi được thiết kế tốt sẽ bảo vệ các hộ dễ tổn thương khỏi nghèo đói mà không làm giảm động lực tìm việc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "social welfare",
+              "vi": "phúc lợi xã hội"
+            },
+            {
+              "phrase": "welfare system",
+              "vi": "hệ thống an sinh xã hội"
+            }
+          ],
+          "synonyms": [
+            "social security",
+            "public assistance",
+            "well-being"
+          ],
+          "family": [
+            "welfare state (n)"
+          ]
+        },
+        {
+          "word": "authority",
+          "ipa": "/ɔːˈθɒrəti/",
+          "pos": "n",
+          "meaning": "chính quyền, cơ quan chức năng; thẩm quyền",
+          "example": "Local authorities closed the flooded bridge.",
+          "example_vi": "Chính quyền địa phương đã đóng cây cầu bị ngập.",
+          "img": "🛡️",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Ở số nhiều 'the authorities / local authorities' chỉ cơ quan chức năng, chính quyền; ở dạng không đếm được 'authority' chỉ quyền lực, thẩm quyền ('have the authority to do sth').",
+          "ieltsUse": "Writing Task 2 — từ đồng nghĩa trang trọng tuyệt vời thay thế cho 'the government' để tránh lặp từ.",
+          "pitfall": "Khi chỉ nhà chức trách nói chung, luôn dùng số nhiều kèm mạo từ: 'THE authorities' (chia động từ số nhiều: 'The authorities have announced...').",
+          "examples": [
+            {
+              "en": "Local authorities closed the flooded bridge.",
+              "vi": "Chính quyền địa phương đã đóng cây cầu bị ngập."
+            },
+            {
+              "en": "Municipal authorities must work closely with urban planners to prevent illegal construction on protected wetlands.",
+              "vi": "Chính quyền đô thị phải phối hợp chặt chẽ với các nhà quy hoạch để ngăn chặn xây dựng trái phép trên vùng đất ngập nước được bảo vệ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "local authorities",
+              "vi": "chính quyền địa phương"
+            },
+            {
+              "phrase": "abuse of authority",
+              "vi": "lạm dụng quyền lực"
+            }
+          ],
+          "synonyms": [
+            "officials",
+            "administration",
+            "jurisdiction"
+          ],
+          "family": [
+            "authorise (v)",
+            "authoritative (adj)",
+            "authoritarian (adj)"
+          ]
+        },
+        {
+          "word": "funding",
+          "ipa": "/ˈfʌndɪŋ/",
+          "pos": "n",
+          "meaning": "nguồn tài trợ, kinh phí",
+          "example": "Public hospitals need more government funding.",
+          "example_vi": "Các bệnh viện công cần thêm kinh phí từ chính phủ.",
+          "img": "🏦",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Danh từ không đếm được chỉ tiền cấp cho một mục đích cụ thể (y tế, nghiên cứu, nghệ thuật); hay đi với 'secure/provide/cut/increase funding for sth'.",
+          "ieltsUse": "Writing Task 2 cực kỳ hay gặp: liệu chính phủ nên cấp kinh phí cho nghệ thuật, thám hiểm vũ trụ hay giáo dục miễn phí.",
+          "pitfall": "Không viết 'fundings' hay 'a funding' — nếu muốn dùng danh từ đếm được cho quỹ tiền, hãy dùng 'fund / funds' ('public funds').",
+          "examples": [
+            {
+              "en": "Public hospitals need more government funding.",
+              "vi": "Các bệnh viện công cần thêm kinh phí từ chính phủ."
+            },
+            {
+              "en": "Without steady state funding, rural schools often struggle to attract qualified science teachers and update laboratory equipment.",
+              "vi": "Nếu không có nguồn kinh phí ổn định từ nhà nước, trường học nông thôn thường chật vật thu hút giáo viên khoa học giỏi và nâng cấp thiết bị phòng thí nghiệm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "government funding",
+              "vi": "kinh phí của chính phủ"
+            },
+            {
+              "phrase": "cut funding for",
+              "vi": "cắt giảm kinh phí cho"
+            }
+          ],
+          "synonyms": [
+            "financial support",
+            "backing",
+            "sponsorship"
+          ],
+          "family": [
+            "fund (n, v)",
+            "underfunded (adj)"
+          ]
+        },
+        {
+          "word": "regulation",
+          "ipa": "/ˌreɡjuˈleɪʃn/",
+          "pos": "n",
+          "meaning": "quy định, quy chế",
+          "example": "Food companies must follow strict safety regulations.",
+          "example_vi": "Các công ty thực phẩm phải tuân theo quy định an toàn nghiêm ngặt.",
+          "img": "📋",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Thường dùng số nhiều ('safety/environmental/planning regulations') khi chỉ các quy tắc cụ thể, và không đếm được ('state regulation') khi chỉ việc nhà nước kiểm soát một ngành.",
+          "ieltsUse": "Writing Task 2 về quản lý quảng cáo, an toàn thực phẩm, trí tuệ nhân tạo và tiêu chuẩn khí thải.",
+          "examples": [
+            {
+              "en": "Food companies must follow strict safety regulations.",
+              "vi": "Các công ty thực phẩm phải tuân theo quy định an toàn nghiêm ngặt."
+            },
+            {
+              "en": "Tighter government regulation of online advertising is essential to protect minors from misleading financial promotions.",
+              "vi": "Việc chính phủ siết chặt quản lý quảng cáo trực tuyến là cần thiết để bảo vệ trẻ vị thành niên khỏi các chương trình khuyến mãi tài chính gây hiểu lầm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "safety regulations",
+              "vi": "các quy định an toàn"
+            },
+            {
+              "phrase": "comply with regulations",
+              "vi": "tuân thủ các quy định"
+            }
+          ],
+          "synonyms": [
+            "rule",
+            "guideline",
+            "requirement"
+          ],
+          "antonyms": [
+            "deregulation"
+          ],
+          "family": [
+            "regulate (v)",
+            "regulatory (adj)",
+            "regulator (n)"
+          ]
+        },
+        {
+          "word": "infrastructure",
+          "ipa": "/ˈɪnfrəstrʌktʃə/",
+          "pos": "n",
+          "meaning": "cơ sở hạ tầng",
+          "example": "Good infrastructure helps the economy grow.",
+          "example_vi": "Cơ sở hạ tầng tốt giúp nền kinh tế tăng trưởng.",
+          "img": "🌉",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "academic",
+          "usage": "Chỉ hệ thống vật chất nền tảng của quốc gia (đường sá, cầu cống, lưới điện, viễn thông, cấp nước). Đi với 'invest in/upgrade/modernise infrastructure'.",
+          "ieltsUse": "Từ vựng chủ lực trong Writing Task 2 về phát triển đô thị, giao thông, du lịch và đầu tư công.",
+          "pitfall": "'Infrastructure' là danh từ KHÔNG đếm được — tránh viết 'infrastructures' hay 'an infrastructure'; hãy dùng 'transport infrastructure' hoặc 'infrastructure projects'.",
+          "examples": [
+            {
+              "en": "Good infrastructure helps the economy grow.",
+              "vi": "Cơ sở hạ tầng tốt giúp nền kinh tế tăng trưởng."
+            },
+            {
+              "en": "Rapid population growth has placed immense strain on outdated urban infrastructure such as drainage networks and metro lines.",
+              "vi": "Tốc độ tăng dân số nhanh đã đặt áp lực khổng lồ lên cơ sở hạ tầng đô thị lạc hậu như hệ thống thoát nước và các tuyến tàu điện."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "transport infrastructure",
+              "vi": "hạ tầng giao thông"
+            },
+            {
+              "phrase": "invest in infrastructure",
+              "vi": "đầu tư vào cơ sở hạ tầng"
+            }
+          ],
+          "synonyms": [
+            "public utilities",
+            "basic facilities"
+          ],
+          "family": [
+            "infrastructural (adj)"
+          ]
+        },
+        {
+          "word": "parliament",
+          "ipa": "/ˈpɑːləmənt/",
+          "pos": "n",
+          "meaning": "quốc hội, nghị viện",
+          "example": "Parliament debated the new education bill.",
+          "example_vi": "Quốc hội đã tranh luận về dự luật giáo dục mới.",
+          "img": "🏟️",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Trong tiếng Anh-Anh, khi chỉ quốc hội nước mình thường dùng không mạo từ ('Parliament passed the bill', 'a Member of Parliament / MP').",
+          "ieltsUse": "Reading & Listening về hệ thống lập pháp, quy trình thông qua luật và tranh luận chính sách công.",
+          "examples": [
+            {
+              "en": "Parliament debated the new education bill.",
+              "vi": "Quốc hội đã tranh luận về dự luật giáo dục mới."
+            },
+            {
+              "en": "After months of committee hearings, parliament approved landmark legislation to phase out petrol cars by 2035.",
+              "vi": "Sau nhiều tháng điều trần tại các uỷ ban, quốc hội đã thông qua đạo luật bước ngoặt nhằm loại bỏ dần xe chạy xăng trước năm 2035."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "member of parliament",
+              "vi": "nghị sĩ quốc hội"
+            },
+            {
+              "phrase": "act of parliament",
+              "vi": "đạo luật của quốc hội"
+            }
+          ],
+          "synonyms": [
+            "legislature",
+            "national assembly",
+            "congress"
+          ],
+          "family": [
+            "parliamentary (adj)",
+            "parliamentarian (n)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "pass a law",
+          "ipa": "/pɑːs ə lɔː/",
+          "meaning": "thông qua một đạo luật",
+          "example": "The government passed a law to ban smoking indoors.",
+          "example_vi": "Chính phủ đã thông qua đạo luật cấm hút thuốc trong nhà.",
+          "img": "📜",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Dùng cho bước biểu quyết chính thức biến dự luật thành luật; hay đi với mục đích 'pass a law to do sth / banning sth'.",
+          "ieltsUse": "Writing Task 2 khi đề xuất giải pháp pháp lý cho vấn đề xã hội hoặc môi trường.",
+          "pitfall": "Phân biệt 'pass a law' (ban hành/thông qua luật) với 'enforce a law' (thực thi, giám sát áp dụng luật trên thực tế).",
+          "examples": [
+            {
+              "en": "The government passed a law to ban smoking indoors.",
+              "vi": "Chính phủ đã thông qua đạo luật cấm hút thuốc trong nhà."
+            },
+            {
+              "en": "Passing a law is only the first step; authorities must also fund regular inspections to ensure compliance.",
+              "vi": "Thông qua đạo luật mới chỉ là bước đầu; cơ quan chức năng còn phải cấp kinh phí thanh tra định kỳ để bảo đảm việc tuân thủ."
+            }
+          ],
+          "synonyms": [
+            "enact legislation",
+            "approve a bill"
+          ],
+          "antonyms": [
+            "repeal a law"
+          ]
+        },
+        {
+          "phrase": "raise taxes",
+          "ipa": "/reɪz ˈtæksɪz/",
+          "meaning": "tăng thuế",
+          "example": "The ministry may raise taxes to fund healthcare.",
+          "example_vi": "Bộ có thể tăng thuế để tài trợ cho y tế.",
+          "img": "📈",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "formal",
+          "usage": "'Raise' là ngoại động từ cần tân ngữ trực tiếp ('raise taxes on fuel/luxury goods'); trái nghĩa là 'cut/lower taxes'.",
+          "ieltsUse": "Writing Task 2 về chính sách thuế đối với thực phẩm không lành mạnh, ô tô cá nhân hay nhóm thu nhập cao.",
+          "pitfall": "Tuyệt đối không viết 'rise taxes' — 'rise' là nội động từ (tự tăng: 'taxes rise'), còn chính phủ chủ động tăng phải dùng 'RAISE taxes'.",
+          "examples": [
+            {
+              "en": "The ministry may raise taxes to fund healthcare.",
+              "vi": "Bộ có thể tăng thuế để tài trợ cho y tế."
+            },
+            {
+              "en": "Politicians are often reluctant to raise taxes before an election, even when public hospitals urgently require extra revenue.",
+              "vi": "Các chính trị gia thường ngần ngại tăng thuế trước kỳ bầu cử, ngay cả khi bệnh viện công đang cấp bách cần thêm nguồn thu."
+            }
+          ],
+          "synonyms": [
+            "increase taxation",
+            "hike taxes"
+          ],
+          "antonyms": [
+            "cut taxes",
+            "lower taxes"
+          ]
+        },
+        {
+          "phrase": "public funding",
+          "ipa": "/ˌpʌblɪk ˈfʌndɪŋ/",
+          "meaning": "nguồn vốn công / ngân sách nhà nước",
+          "example": "Museums rely heavily on public funding.",
+          "example_vi": "Các bảo tàng phụ thuộc nhiều vào nguồn vốn công.",
+          "img": "💵",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Chỉ khoản tiền trích từ ngân sách nhà nước/thuế của dân; thường đi với 'receive/rely on/withdraw/deserve public funding'.",
+          "ieltsUse": "Writing Task 2 kinh điển về việc nghệ thuật, thể thao chuyên nghiệp hay thư viện có xứng đáng nhận tiền thuế của dân không.",
+          "examples": [
+            {
+              "en": "Museums rely heavily on public funding.",
+              "vi": "Các bảo tàng phụ thuộc nhiều vào nguồn vốn công."
+            },
+            {
+              "en": "Debates frequently arise over whether elite sports teams should receive public funding when community clinics remain under-resourced.",
+              "vi": "Tranh cãi thường nảy sinh xung quanh việc liệu các đội thể thao đỉnh cao có nên nhận ngân sách công khi các trạm y tế cộng đồng vẫn thiếu nguồn lực."
+            }
+          ],
+          "synonyms": [
+            "state financing",
+            "taxpayer funding"
+          ],
+          "antonyms": [
+            "private sponsorship"
+          ]
+        },
+        {
+          "phrase": "local government",
+          "ipa": "/ˌləʊkl ˈɡʌvənmənt/",
+          "meaning": "chính quyền địa phương",
+          "example": "Local government manages parks and public libraries.",
+          "example_vi": "Chính quyền địa phương quản lý công viên và thư viện công cộng.",
+          "img": "🏢",
+          "posVi": "Cụm danh từ không đếm được / đếm được",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Chỉ cấp quản lý nhà nước ở địa phương (tỉnh, thành phố, quận) đối lập với 'central/national government'.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 khi phân định trách nhiệm giữa trung ương và địa phương trong quy hoạch hay môi trường.",
+          "examples": [
+            {
+              "en": "Local government manages parks and public libraries.",
+              "vi": "Chính quyền địa phương quản lý công viên và thư viện công cộng."
+            },
+            {
+              "en": "Because neighbourhood needs vary widely, local governments are often better placed than national ministries to design housing schemes.",
+              "vi": "Vì nhu cầu từng khu dân cư rất khác nhau, chính quyền địa phương thường ở vị thế phù hợp hơn các bộ trung ương để thiết kế chương trình nhà ở."
+            }
+          ],
+          "synonyms": [
+            "municipal government",
+            "regional administration"
+          ],
+          "antonyms": [
+            "central government"
+          ]
+        },
+        {
+          "phrase": "provide essential services",
+          "ipa": "/prəˈvaɪd ɪˈsenʃl ˈsɜːvɪsɪz/",
+          "meaning": "cung cấp các dịch vụ thiết yếu",
+          "example": "Taxes help the state provide essential services.",
+          "example_vi": "Tiền thuế giúp nhà nước cung cấp các dịch vụ thiết yếu.",
+          "img": "🚰",
+          "posVi": "Cụm động từ cố định",
+          "level": "B1",
+          "register": "formal",
+          "usage": "Cấu trúc 'provide essential services to/for + đối tượng' hoặc 'provide citizens with essential services' (cấp nước, điện, y tế, cứu hỏa).",
+          "ieltsUse": "Writing Task 2 về vai trò cốt lõi của chính phủ và lý do người dân cần đóng thuế.",
+          "pitfall": "Chú ý giới từ của 'provide': viết 'provide citizens WITH services' hoặc 'provide services TO/FOR citizens' — đừng viết 'provide citizens services'.",
+          "examples": [
+            {
+              "en": "Taxes help the state provide essential services.",
+              "vi": "Tiền thuế giúp nhà nước cung cấp các dịch vụ thiết yếu."
+            },
+            {
+              "en": "Even during economic downturns, municipalities must prioritise budgets to provide essential services such as sanitation and emergency care.",
+              "vi": "Ngay cả trong thời kỳ suy thoái kinh tế, các đô thị vẫn phải ưu tiên ngân sách để cung cấp các dịch vụ thiết yếu như vệ sinh môi trường và cấp cứu."
+            }
+          ],
+          "synonyms": [
+            "deliver core public services",
+            "supply vital amenities"
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Government & Public Policy · B2",
+      "topic": "government",
+      "level": "B2",
+      "vocab": [
+        {
+          "word": "subsidy",
+          "ipa": "/ˈsʌbsədi/",
+          "pos": "n",
+          "meaning": "khoản trợ cấp, trợ giá",
+          "example": "Farmers received a government subsidy for solar pumps.",
+          "example_vi": "Nông dân nhận được khoản trợ giá của chính phủ cho máy bơm năng lượng mặt trời.",
+          "img": "💸",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Khoản tiền nhà nước hỗ trợ để giữ giá hàng hoá/dịch vụ thấp hoặc khuyến khích ngành xanh ('a subsidy for/on sth', số nhiều 'subsidies'). Đi với 'grant/offer/phase out/slash subsidies'.",
+          "ieltsUse": "Từ khóa Band 7.5+ cho Writing Task 2 về năng lượng tái tạo, giao thông công cộng, nông nghiệp và trợ giá vé xe buýt.",
+          "pitfall": "Phân biệt 'subsidy' (tiền nhà nước trợ giá cho doanh nghiệp/ngành hàng/dịch vụ) với 'welfare benefit' (trợ cấp an sinh cho cá nhân thu nhập thấp).",
+          "examples": [
+            {
+              "en": "Farmers received a government subsidy for solar pumps.",
+              "vi": "Nông dân nhận được khoản trợ giá của chính phủ cho máy bơm năng lượng mặt trời."
+            },
+            {
+              "en": "Phasing out fossil-fuel subsidies while subsidising electric public buses would accelerate the transition to cleaner cities.",
+              "vi": "Loại bỏ dần các khoản trợ giá nhiên liệu hoá thạch đồng thời trợ giá xe buýt điện công cộng sẽ thúc đẩy quá trình chuyển đổi sang đô thị sạch hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "government subsidy",
+              "vi": "trợ giá của chính phủ"
+            },
+            {
+              "phrase": "phase out subsidies",
+              "vi": "loại bỏ dần các khoản trợ cấp"
+            }
+          ],
+          "synonyms": [
+            "grant",
+            "financial aid",
+            "state support"
+          ],
+          "family": [
+            "subsidise (v)",
+            "subsidised (adj)"
+          ]
+        },
+        {
+          "word": "legislation",
+          "ipa": "/ˌledʒɪsˈleɪʃn/",
+          "pos": "n",
+          "meaning": "pháp chế, hệ thống đạo luật",
+          "example": "New legislation protects workers' personal data.",
+          "example_vi": "Đạo luật mới bảo vệ dữ liệu cá nhân của người lao động.",
+          "img": "⚖️",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Từ trang trọng chỉ một đạo luật hoặc hệ thống luật pháp do quốc hội ban hành; hay đi với 'introduce/enact/tighten/draft legislation on sth'.",
+          "ieltsUse": "Writing Task 2 Band 7.0+ thay thế đắt giá cho 'laws' khi nói về bảo vệ quyền riêng tư, môi trường và quyền người tiêu dùng.",
+          "pitfall": "'Legislation' KHÔNG ĐẾM ĐƯỢC — tuyệt đối không viết 'a legislation' hay 'legislations'; muốn đếm, viết 'a piece of legislation'.",
+          "examples": [
+            {
+              "en": "New legislation protects workers' personal data.",
+              "vi": "Đạo luật mới bảo vệ dữ liệu cá nhân của người lao động."
+            },
+            {
+              "en": "Rapid advances in artificial intelligence have outpaced existing legislation, leaving regulators struggling to address privacy risks.",
+              "vi": "Những bước tiến nhanh chóng của trí tuệ nhân tạo đã vượt xa hệ thống pháp luật hiện hành, khiến cơ quan quản lý chật vật xử lý các rủi ro quyền riêng tư."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "enact legislation",
+              "vi": "ban hành đạo luật"
+            },
+            {
+              "phrase": "a piece of legislation",
+              "vi": "một đạo luật"
+            }
+          ],
+          "synonyms": [
+            "statute law",
+            "legal framework",
+            "laws"
+          ],
+          "family": [
+            "legislate (v)",
+            "legislative (adj)",
+            "legislator (n)"
+          ]
+        },
+        {
+          "word": "bureaucracy",
+          "ipa": "/bjʊəˈrɒkrəsi/",
+          "pos": "n",
+          "meaning": "bộ máy hành chính, tệ quan liêu",
+          "example": "Excessive bureaucracy slows down small businesses.",
+          "example_vi": "Thủ tục hành chính rườm rà làm chậm trễ các doanh nghiệp nhỏ.",
+          "img": "🗂️",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Thường mang sắc thái phê phán nhẹ chỉ quy trình giấy tờ phức tạp, cứng nhắc của cơ quan nhà nước ('unnecessary bureaucracy', 'cut through bureaucracy').",
+          "ieltsUse": "Writing Task 2 & Reading về cải cách hành chính, dịch vụ công trực tuyến và môi trường kinh doanh.",
+          "pitfall": "Chú ý chính tả khó của cụm '-eau-' trong 'burEAUcracy' (/bjʊəˈrɒkrəsi/), rất hay bị viết sai trong bài thi viết tay.",
+          "examples": [
+            {
+              "en": "Excessive bureaucracy slows down small businesses.",
+              "vi": "Thủ tục hành chính rườm rà làm chậm trễ các doanh nghiệp nhỏ."
+            },
+            {
+              "en": "Digitising licensing portals has helped several cities streamline bureaucracy and shorten approval times from weeks to days.",
+              "vi": "Số hoá các cổng cấp phép đã giúp nhiều thành phố tinh gọn bộ máy hành chính và rút ngắn thời gian phê duyệt từ nhiều tuần xuống còn vài ngày."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "excessive bureaucracy",
+              "vi": "sự quan liêu quá mức"
+            },
+            {
+              "phrase": "streamline bureaucracy",
+              "vi": "tinh gọn thủ tục hành chính"
+            }
+          ],
+          "synonyms": [
+            "red tape",
+            "administrative machinery"
+          ],
+          "family": [
+            "bureaucratic (adj)",
+            "bureaucrat (n)"
+          ]
+        },
+        {
+          "word": "transparency",
+          "ipa": "/trænsˈpærənsi/",
+          "pos": "n",
+          "meaning": "tính minh bạch",
+          "example": "Greater transparency builds trust in public spending.",
+          "example_vi": "Tính minh bạch cao hơn xây dựng lòng tin vào chi tiêu công.",
+          "img": "🔍",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Trong bối cảnh chính sách công, chỉ việc công khai rõ ràng thông tin, ngân sách và quy trình ra quyết định để công chúng giám sát ('financial/political transparency').",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về chống tham nhũng, chính phủ điện tử và lòng tin xã hội.",
+          "examples": [
+            {
+              "en": "Greater transparency builds trust in public spending.",
+              "vi": "Tính minh bạch cao hơn xây dựng lòng tin vào chi tiêu công."
+            },
+            {
+              "en": "Publishing municipal procurement contracts online enhances transparency and deters the misuse of taxpayers' money.",
+              "vi": "Công khai các hợp đồng mua sắm công của thành phố lên mạng giúp nâng cao tính minh bạch và ngăn ngừa việc sử dụng sai tiền thuế của dân."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "financial transparency",
+              "vi": "minh bạch tài chính"
+            },
+            {
+              "phrase": "lack of transparency",
+              "vi": "sự thiếu minh bạch"
+            }
+          ],
+          "synonyms": [
+            "openness",
+            "clarity",
+            "public scrutiny"
+          ],
+          "antonyms": [
+            "secrecy",
+            "opacity"
+          ],
+          "family": [
+            "transparent (adj)",
+            "transparently (adv)"
+          ]
+        },
+        {
+          "word": "accountability",
+          "ipa": "/əˌkaʊntəˈbɪləti/",
+          "pos": "n",
+          "meaning": "trách nhiệm giải trình",
+          "example": "Voters demand accountability from elected leaders.",
+          "example_vi": "Cử tri đòi hỏi trách nhiệm giải trình từ các lãnh đạo được bầu.",
+          "img": "📣",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chỉ nghĩa vụ giải thích và chịu trách nhiệm cho các quyết định, đặc biệt khi dùng tiền công ('public/democratic accountability', 'ensure accountability').",
+          "ieltsUse": "Writing Task 2 Band 7.5+ về quản trị công, báo chí độc lập và trách nhiệm của cơ quan nhà nước.",
+          "pitfall": "Khi dùng tính từ tương ứng, luôn kết hợp với giới từ 'to' (trước ai) và 'for' (về việc gì): 'accountable TO voters FOR public funds'.",
+          "examples": [
+            {
+              "en": "Voters demand accountability from elected leaders.",
+              "vi": "Cử tri đòi hỏi trách nhiệm giải trình từ các lãnh đạo được bầu."
+            },
+            {
+              "en": "Independent audit offices play a vital role in strengthening accountability across government departments.",
+              "vi": "Các cơ quan kiểm toán độc lập đóng vai trò thiết yếu trong việc củng cố trách nhiệm giải trình tại các ban ngành chính phủ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "public accountability",
+              "vi": "trách nhiệm giải trình trước công chúng"
+            },
+            {
+              "phrase": "demand accountability",
+              "vi": "đòi hỏi trách nhiệm giải trình"
+            }
+          ],
+          "synonyms": [
+            "answerability",
+            "responsibility"
+          ],
+          "family": [
+            "accountable (adj)",
+            "account (n, v)"
+          ]
+        },
+        {
+          "word": "referendum",
+          "ipa": "/ˌrefəˈrendəm/",
+          "pos": "n",
+          "meaning": "cuộc trưng cầu dân ý",
+          "example": "Citizens voted in a referendum on the new tram line.",
+          "example_vi": "Công dân đã bỏ phiếu trong cuộc trưng cầu dân ý về tuyến tàu điện mới.",
+          "img": "🗳️",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Cuộc bỏ phiếu trực tiếp của toàn dân về một vấn đề chính sách hoặc hiến pháp cụ thể ('hold/call a referendum on sth'); số nhiều là 'referendums' hoặc 'referenda'.",
+          "ieltsUse": "Reading học thuật & Writing Task 2 về sự tham gia trực tiếp của người dân vào quyết sách lớn.",
+          "examples": [
+            {
+              "en": "Citizens voted in a referendum on the new tram line.",
+              "vi": "Công dân đã bỏ phiếu trong cuộc trưng cầu dân ý về tuyến tàu điện mới."
+            },
+            {
+              "en": "Holding a national referendum can settle contentious constitutional questions, though complex issues are easily oversimplified during campaigns.",
+              "vi": "Tổ chức trưng cầu dân ý toàn quốc có thể giải quyết các vấn đề hiến pháp gây tranh cãi, dù những chủ đề phức tạp rất dễ bị đơn giản hoá quá mức trong chiến dịch."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "hold a referendum",
+              "vi": "tổ chức trưng cầu dân ý"
+            },
+            {
+              "phrase": "referendum result",
+              "vi": "kết quả trưng cầu dân ý"
+            }
+          ],
+          "synonyms": [
+            "plebiscite",
+            "public ballot"
+          ],
+          "family": [
+            "refer (v)"
+          ]
+        },
+        {
+          "word": "privatisation",
+          "ipa": "/ˌpraɪvətaɪˈzeɪʃn/",
+          "pos": "n",
+          "meaning": "sự tư nhân hoá",
+          "example": "The privatisation of rail services sparked debate.",
+          "example_vi": "Việc tư nhân hoá dịch vụ đường sắt đã làm dấy lên tranh luận.",
+          "img": "🔑",
+          "posVi": "Danh từ không đếm được / đếm được",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Chuyển giao doanh nghiệp hoặc dịch vụ công (điện, nước, đường sắt, y tế) từ sở hữu nhà nước sang khu vực tư nhân. Anh-Anh viết 'privatisation', Anh-Mỹ viết 'privatization'.",
+          "ieltsUse": "Writing Task 2 kinh điển về việc dịch vụ thiết yếu như bệnh viện, trường học, cấp nước nên do nhà nước hay tư nhân vận hành.",
+          "examples": [
+            {
+              "en": "The privatisation of rail services sparked debate.",
+              "vi": "Việc tư nhân hoá dịch vụ đường sắt đã làm dấy lên tranh luận."
+            },
+            {
+              "en": "While privatisation may boost operational efficiency in competitive markets, natural monopolies like water supply often require public oversight.",
+              "vi": "Dù tư nhân hoá có thể nâng cao hiệu quả vận hành ở các thị trường cạnh tranh, các ngành độc quyền tự nhiên như cấp nước thường cần sự giám sát công."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "privatisation of public utilities",
+              "vi": "tư nhân hoá các tiện ích công cộng"
+            },
+            {
+              "phrase": "oppose privatisation",
+              "vi": "phản đối việc tư nhân hoá"
+            }
+          ],
+          "synonyms": [
+            "denationalisation",
+            "transfer to private ownership"
+          ],
+          "antonyms": [
+            "nationalisation",
+            "public ownership"
+          ],
+          "family": [
+            "privatise (v)",
+            "private (adj)"
+          ]
+        },
+        {
+          "word": "municipality",
+          "ipa": "/mjuːˌnɪsɪˈpæləti/",
+          "pos": "n",
+          "meaning": "đô thị tự quản, chính quyền thành phố",
+          "example": "The municipality manages local recycling centres.",
+          "example_vi": "Chính quyền thành phố quản lý các trung tâm tái chế địa phương.",
+          "img": "🏙️",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "formal",
+          "usage": "Chỉ thành phố hoặc thị trấn có hội đồng tự quản riêng, hoặc bản thân bộ máy chính quyền của đô thị đó ('urban/rural municipalities').",
+          "ieltsUse": "Writing Task 2 & Reading về quy hoạch thành phố thông minh, quản lý rác thải và nhà ở xã hội.",
+          "examples": [
+            {
+              "en": "The municipality manages local recycling centres.",
+              "vi": "Chính quyền thành phố quản lý các trung tâm tái chế địa phương."
+            },
+            {
+              "en": "Coastal municipalities are investing heavily in flood barriers to safeguard residential districts against rising sea levels.",
+              "vi": "Các chính quyền đô thị ven biển đang đầu tư mạnh vào đê ngăn lũ nhằm bảo vệ các khu dân cư trước mực nước biển dâng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "municipal budget",
+              "vi": "ngân sách đô thị"
+            },
+            {
+              "phrase": "coastal municipality",
+              "vi": "đô thị ven biển"
+            }
+          ],
+          "synonyms": [
+            "city authority",
+            "borough",
+            "township"
+          ],
+          "family": [
+            "municipal (adj)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "allocate public funds",
+          "ipa": "/ˈæləkeɪt ˈpʌblɪk fʌndz/",
+          "meaning": "phân bổ ngân sách công",
+          "example": "Lawmakers must decide how to allocate public funds.",
+          "example_vi": "Các nhà lập pháp phải quyết định cách phân bổ ngân sách công.",
+          "img": "📊",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Cấu trúc 'allocate public funds TO + lĩnh vực / FOR + mục đích' — diễn đạt học thuật cao hơn hẳn 'spend money on'.",
+          "ieltsUse": "Cụm từ ăn điểm Band 7.5+ cho mọi bài Writing Task 2 về ưu tiên ngân sách nhà nước (y tế vs nghệ thuật, giáo dục vs quốc phòng).",
+          "pitfall": "Chú ý giới từ: 'allocate funds TO healthcare' hoặc 'allocate funds FOR rural roads' — tránh viết 'allocate funds into'.",
+          "examples": [
+            {
+              "en": "Lawmakers must decide how to allocate public funds.",
+              "vi": "Các nhà lập pháp phải quyết định cách phân bổ ngân sách công."
+            },
+            {
+              "en": "Governments should allocate public funds transparently so that deprived regions receive adequate support for schools and clinics.",
+              "vi": "Chính phủ nên phân bổ ngân sách công một cách minh bạch để các vùng khó khăn nhận được hỗ trợ đầy đủ cho trường học và phòng khám."
+            }
+          ],
+          "synonyms": [
+            "distribute state revenue",
+            "earmark government budgets"
+          ]
+        },
+        {
+          "phrase": "enforce strict regulations",
+          "ipa": "/ɪnˈfɔːs strɪkt ˌreɡjuˈleɪʃnz/",
+          "meaning": "thực thi các quy định nghiêm ngặt",
+          "example": "Inspectors enforce strict regulations on factory emissions.",
+          "example_vi": "Thanh tra thực thi các quy định nghiêm ngặt về khí thải nhà máy.",
+          "img": "👮",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Động từ 'enforce' kết hợp cố định với 'laws/rules/regulations/standards' nghĩa là bảo đảm luật lệ được tuân thủ thực tế.",
+          "ieltsUse": "Writing Task 2 về kiểm soát ô nhiễm, an toàn xây dựng, an toàn thực phẩm và bảo vệ người tiêu dùng.",
+          "pitfall": "Đừng viết 'force regulations' — 'force' là ép buộc ai làm gì ('force sb to do sth'), còn thực thi luật bắt buộc phải là 'ENFORCE regulations'.",
+          "examples": [
+            {
+              "en": "Inspectors enforce strict regulations on factory emissions.",
+              "vi": "Thanh tra thực thi các quy định nghiêm ngặt về khí thải nhà máy."
+            },
+            {
+              "en": "Unless authorities enforce strict regulations on data harvesting, technology firms will continue to exploit user profiles unchecked.",
+              "vi": "Trừ khi cơ quan chức năng thực thi các quy định nghiêm ngặt về thu thập dữ liệu, các hãng công nghệ sẽ tiếp tục khai thác hồ sơ người dùng không bị kiểm soát."
+            }
+          ],
+          "synonyms": [
+            "uphold stringent rules",
+            "police compliance"
+          ],
+          "antonyms": [
+            "relax regulations"
+          ]
+        },
+        {
+          "phrase": "impose a tax on",
+          "ipa": "/ɪmˈpəʊz ə tæks ɒn/",
+          "meaning": "áp thuế lên",
+          "example": "Several nations impose a tax on sugary drinks.",
+          "example_vi": "Một số quốc gia áp thuế lên đồ uống có đường.",
+          "img": "🏷️",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Cấu trúc 'impose a tax/levy/fine/ban ON sth' dùng để diễn tả việc chính phủ chính thức áp đặt sắc thuế hoặc lệnh cấm.",
+          "ieltsUse": "Writing Task 2 Band 7.5+ về thuế đường, thuế carbon, thuế hàng xa xỉ và phí chống tắc nghẽn đô thị.",
+          "pitfall": "Giới từ đi kèm luôn là 'ON' ('impose a tax ON petrol'), không dùng 'for', 'to' hay 'with'.",
+          "examples": [
+            {
+              "en": "Several nations impose a tax on sugary drinks.",
+              "vi": "Một số quốc gia áp thuế lên đồ uống có đường."
+            },
+            {
+              "en": "Economists frequently recommend that governments impose a tax on carbon emissions to incentivise cleaner industrial technologies.",
+              "vi": "Các nhà kinh tế thường khuyến nghị chính phủ áp thuế lên khí thải carbon nhằm khuyến khích các công nghệ công nghiệp sạch hơn."
+            }
+          ],
+          "synonyms": [
+            "levy a duty on",
+            "introduce a charge on"
+          ],
+          "antonyms": [
+            "abolish a tax on"
+          ]
+        },
+        {
+          "phrase": "cut red tape",
+          "ipa": "/kʌt red teɪp/",
+          "meaning": "cắt giảm thủ tục hành chính rườm rà",
+          "example": "The reform aims to cut red tape for start-ups.",
+          "example_vi": "Cuộc cải cách nhằm cắt giảm thủ tục rườm rà cho các công ty khởi nghiệp.",
+          "img": "✂️",
+          "posVi": "Cụm động từ thành ngữ",
+          "level": "B2",
+          "register": "neutral",
+          "usage": "'Red tape' là danh từ không đếm được chỉ giấy tờ, thủ tục hành chính quá phức tạp; đi với 'cut/slash/eliminate red tape'. Phù hợp cho cả Speaking lẫn Writing.",
+          "ieltsUse": "Speaking Part 3 & Writing Task 2 về cải cách hành chính, hỗ trợ doanh nghiệp nhỏ và thu hút đầu tư.",
+          "examples": [
+            {
+              "en": "The reform aims to cut red tape for start-ups.",
+              "vi": "Cuộc cải cách nhằm cắt giảm thủ tục rườm rà cho các công ty khởi nghiệp."
+            },
+            {
+              "en": "Moving permit applications online has allowed municipal agencies to cut red tape without compromising building safety checks.",
+              "vi": "Chuyển việc nộp hồ sơ xin giấy phép lên trực tuyến đã giúp các cơ quan đô thị cắt giảm thủ tục rườm rà mà không làm giảm chất lượng kiểm định an toàn xây dựng."
+            }
+          ],
+          "synonyms": [
+            "reduce bureaucratic hurdles",
+            "simplify administrative procedures"
+          ]
+        },
+        {
+          "phrase": "bridge the urban-rural divide",
+          "ipa": "/brɪdʒ ði ˌɜːbən ˈrʊərəl dɪˈvaɪd/",
+          "meaning": "thu hẹp khoảng cách thành thị – nông thôn",
+          "example": "Broadband investment helps bridge the urban-rural divide.",
+          "example_vi": "Đầu tư mạng băng rộng giúp thu hẹp khoảng cách thành thị – nông thôn.",
+          "img": "🛤️",
+          "posVi": "Cụm động từ cố định",
+          "level": "B2",
+          "register": "academic",
+          "usage": "Động từ 'bridge' kết hợp cố định với 'the divide/gap' để diễn tả chính sách cân bằng phát triển hạ tầng, giáo dục và y tế giữa đô thị và nông thôn.",
+          "ieltsUse": "Writing Task 2 Band 7.5–8.0 cực kỳ ấn tượng khi bàn về di cư lên thành phố, phân bổ ngân sách vùng và phát triển đồng đều.",
+          "examples": [
+            {
+              "en": "Broadband investment helps bridge the urban-rural divide.",
+              "vi": "Đầu tư mạng băng rộng giúp thu hẹp khoảng cách thành thị – nông thôn."
+            },
+            {
+              "en": "Expanding regional universities and high-speed rail links is essential to bridge the urban-rural divide and ease overcrowding in megacities.",
+              "vi": "Mở rộng các trường đại học vùng và tuyến đường sắt tốc độ cao là điều thiết yếu để thu hẹp khoảng cách thành thị – nông thôn và giảm quá tải tại các siêu đô thị."
+            }
+          ],
+          "synonyms": [
+            "narrow regional disparities",
+            "close the gap between cities and the countryside"
+          ]
+        }
+      ],
+      "listening": [
+        {
+          "title": "City Council Public Consultation",
+          "text": "Resident: Good morning. I saw the poster about next year's municipal budget consultation and wanted to ask what the main funding priority is. Coordinator: Hello! This year, sixty percent of the new capital grant is going towards replacing diesel buses with electric models, supported by a national green-transport subsidy. The remaining forty percent will refurbish three neighbourhood libraries. Resident: That sounds encouraging. Do I have to attend the town hall meeting in person to submit feedback? Coordinator: Not at all. You can speak at the hall on Thursday evening, or upload your written comments through the council's online portal. Just make sure you send them before the twenty-second of October, as our planning committee reviews all submissions the following week.",
+          "questions": [
+            {
+              "q": "What will receive the largest share of the new capital grant?",
+              "options": [
+                "Building a new town hall",
+                "Refurbishing neighbourhood libraries",
+                "Replacing diesel buses with electric ones",
+                "Repairing residential street lamps"
+              ],
+              "answer": 2
+            },
+            {
+              "q": "How can residents submit their feedback without attending the meeting?",
+              "options": [
+                "By uploading comments on the council's online portal",
+                "By calling the national transport ministry",
+                "By dropping a form at a local library",
+                "By emailing the planning committee chair"
+              ],
+              "answer": 0
+            },
+            {
+              "q": "When is the deadline for submitting feedback?",
+              "options": [
+                "The 12th of October",
+                "The 22nd of October",
+                "The 2nd of November",
+                "The 29th of October"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson": "Government & Public Policy · C1",
+      "topic": "government",
+      "level": "C1",
+      "vocab": [
+        {
+          "word": "governance",
+          "ipa": "/ˈɡʌvənəns/",
+          "pos": "n",
+          "meaning": "sự quản trị (nhà nước / công)",
+          "example": "Good governance depends on independent courts.",
+          "example_vi": "Quản trị tốt phụ thuộc vào hệ thống toà án độc lập.",
+          "img": "🧭",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ phương thức, quy chuẩn và chất lượng điều hành đất nước hoặc tổ chức ('good/weak/corporate/global governance'), khác với cơ cấu bộ máy chính phủ.",
+          "ieltsUse": "Từ vựng C1 cực kỳ tinh tế cho Writing Task 2 về phát triển bền vững, quản lý đô thị và hợp tác quốc tế (Band 8.0+).",
+          "pitfall": "Phân biệt rõ 'government' (bộ máy/cơ quan chính phủ) với 'governance' (quá trình và chất lượng quản trị, điều hành) — không thay thế tuỳ tiện cho nhau.",
+          "examples": [
+            {
+              "en": "Good governance depends on independent courts.",
+              "vi": "Quản trị tốt phụ thuộc vào hệ thống toà án độc lập."
+            },
+            {
+              "en": "Even generous international aid rarely delivers lasting prosperity where weak governance allows public resources to be mismanaged.",
+              "vi": "Ngay cả viện trợ quốc tế hào phóng cũng hiếm khi mang lại thịnh vượng bền vững ở nơi năng lực quản trị yếu kém khiến nguồn lực công bị quản lý sai lệch."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "good governance",
+              "vi": "quản trị tốt"
+            },
+            {
+              "phrase": "global governance",
+              "vi": "quản trị toàn cầu"
+            }
+          ],
+          "synonyms": [
+            "public administration",
+            "stewardship",
+            "oversight"
+          ],
+          "family": [
+            "govern (v)",
+            "government (n)"
+          ]
+        },
+        {
+          "word": "fiscal",
+          "ipa": "/ˈfɪskl/",
+          "pos": "adj",
+          "meaning": "thuộc tài khoá, ngân sách nhà nước",
+          "example": "The treasury announced a cautious fiscal policy.",
+          "example_vi": "Bộ tài chính đã công bố một chính sách tài khoá thận trọng.",
+          "img": "📑",
+          "posVi": "Tính từ (chỉ đứng trước danh từ)",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ đứng trước danh từ ('fiscal policy/year/discipline/deficit/stimulus') để nói về thu thuế, chi tiêu công và nợ công của nhà nước.",
+          "ieltsUse": "Writing Task 2 & Reading C1 về khủng hoảng kinh tế, nợ công và kích thích tăng trưởng.",
+          "pitfall": "Phân biệt 'fiscal policy' (chính sách tài khoá: thuế và chi tiêu công của chính phủ) với 'monetary policy' (chính sách tiền tệ: lãi suất và cung tiền của ngân hàng trung ương).",
+          "examples": [
+            {
+              "en": "The treasury announced a cautious fiscal policy.",
+              "vi": "Bộ tài chính đã công bố một chính sách tài khoá thận trọng."
+            },
+            {
+              "en": "Ageing populations are forcing developed nations to rethink long-term fiscal sustainability as pension costs steadily outgrow tax receipts.",
+              "vi": "Dân số già hoá đang buộc các quốc gia phát triển phải xem xét lại tính bền vững tài khoá dài hạn khi chi phí lương hưu tăng nhanh hơn nguồn thu thuế."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "fiscal policy",
+              "vi": "chính sách tài khoá"
+            },
+            {
+              "phrase": "fiscal discipline",
+              "vi": "kỷ luật tài khoá"
+            }
+          ],
+          "synonyms": [
+            "budgetary",
+            "financial",
+            "public-finance"
+          ],
+          "family": [
+            "fiscally (adv)"
+          ]
+        },
+        {
+          "word": "austerity",
+          "ipa": "/ɒˈsterəti/",
+          "pos": "n",
+          "meaning": "chính sách thắt lưng buộc bụng",
+          "example": "Years of austerity reduced library opening hours.",
+          "example_vi": "Nhiều năm thắt lưng buộc bụng đã làm giảm giờ mở cửa của thư viện.",
+          "img": "📉",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ chính sách kinh tế hà khắc cắt giảm mạnh chi tiêu công và tăng thuế nhằm hạ nợ quốc gia ('austerity measures/policies', 'under austerity').",
+          "ieltsUse": "Reading học thuật & Writing Task 2 về tác động xã hội của việc cắt giảm ngân sách công trong thời kỳ suy thoái.",
+          "examples": [
+            {
+              "en": "Years of austerity reduced library opening hours.",
+              "vi": "Nhiều năm thắt lưng buộc bụng đã làm giảm giờ mở cửa của thư viện."
+            },
+            {
+              "en": "Economists remain divided over whether prolonged austerity measures restore investor confidence or deepen recession by suppressing public demand.",
+              "vi": "Các nhà kinh tế vẫn chia rẽ về việc liệu các biện pháp thắt lưng buộc bụng kéo dài có khôi phục niềm tin nhà đầu tư hay làm suy thoái trầm trọng hơn do kìm hãm tổng cầu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "austerity measures",
+              "vi": "các biện pháp thắt lưng buộc bụng"
+            },
+            {
+              "phrase": "impose austerity",
+              "vi": "áp đặt chính sách thắt chặt chi tiêu"
+            }
+          ],
+          "synonyms": [
+            "fiscal retrenchment",
+            "belt-tightening",
+            "budget cuts"
+          ],
+          "antonyms": [
+            "fiscal stimulus",
+            "public expansion"
+          ],
+          "family": [
+            "austere (adj)"
+          ]
+        },
+        {
+          "word": "decentralisation",
+          "ipa": "/ˌdiːˌsentrəlaɪˈzeɪʃn/",
+          "pos": "n",
+          "meaning": "sự phân cấp, phi tập trung hoá",
+          "example": "Decentralisation gives provinces more control over schools.",
+          "example_vi": "Sự phân cấp trao cho các tỉnh nhiều quyền tự chủ hơn đối với trường học.",
+          "img": "🕸️",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Chỉ quá trình chuyển giao quyền lực, ngân sách và trách nhiệm ra quyết định từ chính quyền trung ương về các cấp địa phương.",
+          "ieltsUse": "Writing Task 2 Band 8.0+ về quản trị vùng, cải cách hành chính và phát triển đồng đều giữa các địa phương.",
+          "examples": [
+            {
+              "en": "Decentralisation gives provinces more control over schools.",
+              "vi": "Sự phân cấp trao cho các tỉnh nhiều quyền tự chủ hơn đối với trường học."
+            },
+            {
+              "en": "Supporters of administrative decentralisation contend that regional councils respond faster to local infrastructure bottlenecks than distant ministries.",
+              "vi": "Những người ủng hộ phân cấp hành chính lập luận rằng hội đồng vùng phản ứng nhanh hơn với các điểm nghẽn hạ tầng địa phương so với các bộ ở xa."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "administrative decentralisation",
+              "vi": "phân cấp hành chính"
+            },
+            {
+              "phrase": "fiscal decentralisation",
+              "vi": "phân cấp tài khoá"
+            }
+          ],
+          "synonyms": [
+            "devolution",
+            "local autonomy"
+          ],
+          "antonyms": [
+            "centralisation"
+          ],
+          "family": [
+            "decentralise (v)",
+            "decentralised (adj)"
+          ]
+        },
+        {
+          "word": "constituent",
+          "ipa": "/kənˈstɪtʃuənt/",
+          "pos": "n",
+          "meaning": "cử tri trong đơn vị bầu cử",
+          "example": "The representative met constituents every Friday.",
+          "example_vi": "Vị đại biểu gặp gỡ cử tri địa phương vào mỗi thứ Sáu.",
+          "img": "👥",
+          "posVi": "Danh từ đếm được",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Chỉ công dân sinh sống và bỏ phiếu trong một khu vực bầu cử nhất định ('serve/consult one's constituents'); cũng có nghĩa học thuật là 'thành phần cấu tạo'.",
+          "ieltsUse": "Reading học thuật & Writing Task 2 về trách nhiệm đại diện của nghị sĩ và sự gắn kết giữa chính khách với người dân.",
+          "examples": [
+            {
+              "en": "The representative met constituents every Friday.",
+              "vi": "Vị đại biểu gặp gỡ cử tri địa phương vào mỗi thứ Sáu."
+            },
+            {
+              "en": "Lawmakers who lose touch with the daily economic pressures facing their constituents rarely retain their seats at the next ballot.",
+              "vi": "Những nhà lập pháp xa rời các áp lực kinh tế thường nhật của cử tri địa phương hiếm khi giữ được ghế ở kỳ bầu cử tiếp theo."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "consult constituents",
+              "vi": "lấy ý kiến cử tri"
+            },
+            {
+              "phrase": "constituency office",
+              "vi": "văn phòng đại biểu tại đơn vị bầu cử"
+            }
+          ],
+          "synonyms": [
+            "voter",
+            "elector"
+          ],
+          "family": [
+            "constituency (n)",
+            "constitute (v)"
+          ]
+        },
+        {
+          "word": "sovereignty",
+          "ipa": "/ˈsɒvrənti/",
+          "pos": "n",
+          "meaning": "chủ quyền quốc gia",
+          "example": "Treaties must respect each nation's sovereignty.",
+          "example_vi": "Các hiệp ước phải tôn trọng chủ quyền của mỗi quốc gia.",
+          "img": "🌐",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Quyền tối cao tự quản trị lãnh thổ và ban hành luật pháp của một quốc gia độc lập ('national/territorial/digital sovereignty', 'exercise/infringe sovereignty').",
+          "ieltsUse": "Writing Task 2 & Reading C1 về toàn cầu hoá, hợp tác quốc tế, quản trị dữ liệu xuyên biên giới và tổ chức đa phương.",
+          "pitfall": "Chú ý chữ 'g' câm trong phát âm /ˈsɒvrənti/ (KHÔNG đọc là /ɡ/) và chính tả chuẩn có 'ei' + 'g': 'soverEIGNty'.",
+          "examples": [
+            {
+              "en": "Treaties must respect each nation's sovereignty.",
+              "vi": "Các hiệp ước phải tôn trọng chủ quyền của mỗi quốc gia."
+            },
+            {
+              "en": "Tackling cross-border challenges such as climate change requires multilateral agreements that balance collective action with national sovereignty.",
+              "vi": "Giải quyết các thách thức xuyên biên giới như biến đổi khí hậu đòi hỏi các thoả thuận đa phương cân bằng giữa hành động chung và chủ quyền quốc gia."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "national sovereignty",
+              "vi": "chủ quyền quốc gia"
+            },
+            {
+              "phrase": "assert sovereignty",
+              "vi": "khẳng định chủ quyền"
+            }
+          ],
+          "synonyms": [
+            "self-determination",
+            "independence",
+            "autonomy"
+          ],
+          "family": [
+            "sovereign (adj, n)"
+          ]
+        },
+        {
+          "word": "paternalism",
+          "ipa": "/pəˈtɜːnəlɪzm/",
+          "pos": "n",
+          "meaning": "chủ nghĩa gia trưởng (nhà nước can thiệp sâu)",
+          "example": "Critics called the sugar ban state paternalism.",
+          "example_vi": "Các nhà phê bình gọi lệnh cấm đường là chủ nghĩa gia trưởng của nhà nước.",
+          "img": "🎩",
+          "posVi": "Danh từ không đếm được",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Thuật ngữ khoa học chính trị chỉ việc chính phủ hạn chế quyền tự do lựa chọn của cá nhân nhân danh lợi ích của chính họ (ví dụ: cấm thuốc lá, đánh thuế đồ ngọt, bắt đội mũ bảo hiểm).",
+          "ieltsUse": "Từ vựng Band 8.5 cực sắc bén cho Writing Task 2 tranh luận giữa can thiệp của nhà nước và tự do cá nhân trong y tế công cộng.",
+          "examples": [
+            {
+              "en": "Critics called the sugar ban state paternalism.",
+              "vi": "Các nhà phê bình gọi lệnh cấm đường là chủ nghĩa gia trưởng của nhà nước."
+            },
+            {
+              "en": "While opponents dismiss mandatory helmet laws as excessive paternalism, public health data clearly show dramatic declines in fatal head injuries.",
+              "vi": "Dù những người phản đối coi luật bắt buộc đội mũ bảo hiểm là sự can thiệp gia trưởng quá mức, dữ liệu y tế công cho thấy tỷ lệ chấn thương sọ não tử vong giảm mạnh rõ rệt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "state paternalism",
+              "vi": "sự can thiệp gia trưởng của nhà nước"
+            },
+            {
+              "phrase": "paternalistic policy",
+              "vi": "chính sách mang tính gia trưởng"
+            }
+          ],
+          "synonyms": [
+            "nanny-state intervention",
+            "overprotective governance"
+          ],
+          "antonyms": [
+            "individual autonomy",
+            "laissez-faire"
+          ],
+          "family": [
+            "paternalistic (adj)",
+            "paternal (adj)"
+          ]
+        },
+        {
+          "word": "mandate",
+          "ipa": "/ˈmændeɪt/",
+          "pos": "n, v",
+          "meaning": "sự uỷ nhiệm chính trị; bắt buộc theo luật",
+          "example": "The new government won a clear mandate for reform.",
+          "example_vi": "Chính phủ mới giành được sự uỷ nhiệm rõ ràng cho công cuộc cải cách.",
+          "img": "📜",
+          "posVi": "Danh từ đếm được · Ngoại động từ",
+          "level": "C1",
+          "register": "formal",
+          "usage": "Danh từ chỉ thẩm quyền mà cử tri trao cho chính phủ ('a democratic/clear mandate to do sth'); động từ chỉ việc luật pháp quy định bắt buộc ('mandate sth / mandate that...').",
+          "ieltsUse": "Writing Task 2 & Reading C1 về chính sách bắt buộc (ví dụ: bắt buộc lắp điện mặt trời, bắt buộc dán nhãn dinh dưỡng) và tính chính danh bầu cử.",
+          "examples": [
+            {
+              "en": "The new government won a clear mandate for reform.",
+              "vi": "Chính phủ mới giành được sự uỷ nhiệm rõ ràng cho công cuộc cải cách."
+            },
+            {
+              "en": "Several European cities now mandate that newly constructed office blocks incorporate green roofs or solar panels.",
+              "vi": "Một số thành phố châu Âu hiện quy định bắt buộc các toà nhà văn phòng xây mới phải tích hợp mái xanh hoặc tấm pin năng lượng mặt trời."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "electoral mandate",
+              "vi": "sự uỷ nhiệm từ cử tri"
+            },
+            {
+              "phrase": "statutory mandate",
+              "vi": "quy định bắt buộc theo luật"
+            }
+          ],
+          "synonyms": [
+            "authority",
+            "directive",
+            "require"
+          ],
+          "family": [
+            "mandatory (adj)"
+          ]
+        }
+      ],
+      "collocations": [
+        {
+          "phrase": "strike a balance between liberty and security",
+          "ipa": "/straɪk ə ˈbæləns bɪˈtwiːn ˈlɪbəti ənd sɪˈkjʊərəti/",
+          "meaning": "cân bằng giữa tự do và an ninh",
+          "example": "Democracies must strike a balance between liberty and security.",
+          "example_vi": "Các nền dân chủ phải cân bằng giữa tự do và an ninh.",
+          "img": "⚖️",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Động từ 'strike' đi cố định với 'a balance between A and B' — cấu trúc cực kỳ đa năng cho câu kết hoặc câu luận điểm mang tính dung hoà hai mặt.",
+          "ieltsUse": "Writing Task 2 Band 8.0+ về camera giám sát (CCTV), quyền riêng tư dữ liệu và an ninh công cộng.",
+          "pitfall": "Dùng sai động từ thành 'make a balance' hay 'do a balance' — collocation chuẩn bản xứ là 'STRIKE a balance'.",
+          "examples": [
+            {
+              "en": "Democracies must strike a balance between liberty and security.",
+              "vi": "Các nền dân chủ phải cân bằng giữa tự do và an ninh."
+            },
+            {
+              "en": "Expanding facial-recognition cameras across public squares forces lawmakers to strike a delicate balance between civil liberty and public security.",
+              "vi": "Việc mở rộng camera nhận diện khuôn mặt tại các quảng trường công cộng buộc các nhà lập pháp phải cân bằng tinh tế giữa tự do dân sự và an ninh công cộng."
+            }
+          ],
+          "synonyms": [
+            "reconcile freedom with safety",
+            "find middle ground between rights and order"
+          ]
+        },
+        {
+          "phrase": "curb bureaucratic inefficiency",
+          "ipa": "/kɜːb ˌbjʊərəˈkrætɪk ˌɪnɪˈfɪʃnsi/",
+          "meaning": "kiềm chế sự kém hiệu quả quan liêu",
+          "example": "Digital IDs help curb bureaucratic inefficiency.",
+          "example_vi": "Định danh số giúp kiềm chế sự kém hiệu quả quan liêu.",
+          "img": "⚙️",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "'Curb' nghĩa là kìm hãm, kiểm soát điều tiêu cực; kết hợp với 'bureaucratic inefficiency' tạo cụm học thuật sắc gọn cho cải cách khu vực công.",
+          "ieltsUse": "Writing Task 2 Band 8.0+ về chính phủ số, cắt giảm lãng phí ngân sách và nâng cao chất lượng dịch vụ công.",
+          "examples": [
+            {
+              "en": "Digital IDs help curb bureaucratic inefficiency.",
+              "vi": "Định danh số giúp kiềm chế sự kém hiệu quả quan liêu."
+            },
+            {
+              "en": "Performance audits and shared inter-agency databases are proving instrumental in efforts to curb bureaucratic inefficiency.",
+              "vi": "Kiểm toán hiệu quả hoạt động và cơ sở dữ liệu dùng chung liên ngành đang chứng tỏ vai trò then chốt trong nỗ lực kiềm chế sự kém hiệu quả quan liêu."
+            }
+          ],
+          "synonyms": [
+            "reign in administrative waste",
+            "eliminate institutional bottlenecks"
+          ]
+        },
+        {
+          "phrase": "hold officials accountable",
+          "ipa": "/həʊld əˈfɪʃlz əˈkaʊntəbl/",
+          "meaning": "buộc quan chức chịu trách nhiệm giải trình",
+          "example": "A free press helps hold officials accountable.",
+          "example_vi": "Báo chí tự do giúp buộc các quan chức phải chịu trách nhiệm giải trình.",
+          "img": "🔎",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Cấu trúc 'hold sb accountable (for sth / for doing sth)' — động từ luôn là 'hold', không dùng 'keep' hay 'take' trong ngữ cảnh truy cứu trách nhiệm.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về minh bạch quản trị, giám sát chi tiêu công và phòng chống tham nhũng.",
+          "pitfall": "Đừng viết 'take officials accountable' hay quên giới từ 'for' khi nêu lý do — chuẩn là 'hold officials accountable FOR their decisions'.",
+          "examples": [
+            {
+              "en": "A free press helps hold officials accountable.",
+              "vi": "Báo chí tự do giúp buộc các quan chức phải chịu trách nhiệm giải trình."
+            },
+            {
+              "en": "Open budget dashboards empower journalists and citizens alike to hold public officials accountable for delayed infrastructure projects.",
+              "vi": "Các bảng theo dõi ngân sách công khai trao quyền cho cả nhà báo lẫn công dân buộc quan chức công chịu trách nhiệm về các dự án hạ tầng chậm tiến độ."
+            }
+          ],
+          "synonyms": [
+            "call policymakers to account",
+            "ensure official responsibility"
+          ]
+        },
+        {
+          "phrase": "implement fiscal reforms",
+          "ipa": "/ˈɪmplɪment ˈfɪskl rɪˈfɔːmz/",
+          "meaning": "thực thi các cải cách tài khoá",
+          "example": "The cabinet voted to implement fiscal reforms next year.",
+          "example_vi": "Nội các đã biểu quyết thực thi các cải cách tài khoá vào năm tới.",
+          "img": "🧮",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Kết hợp động từ học thuật 'implement/enact/roll out' với 'fiscal/structural/tax reforms' để nói về điều chỉnh hệ thống thuế và ngân sách.",
+          "ieltsUse": "Writing Task 2 Band 8.0+ về ổn định kinh tế vĩ mô, già hoá dân số và bền vững hệ thống hưu trí.",
+          "examples": [
+            {
+              "en": "The cabinet voted to implement fiscal reforms next year.",
+              "vi": "Nội các đã biểu quyết thực thi các cải cách tài khoá vào năm tới."
+            },
+            {
+              "en": "Governments facing mounting public debt often struggle to implement fiscal reforms without triggering backlash from affected sectors.",
+              "vi": "Các chính phủ đối mặt với nợ công chồng chất thường gặp khó khăn khi thực thi cải cách tài khoá mà không vấp phải phản ứng gay gắt từ các lĩnh vực bị ảnh hưởng."
+            }
+          ],
+          "synonyms": [
+            "carry out budgetary overhauls",
+            "enact tax and spending reforms"
+          ]
+        },
+        {
+          "phrase": "erode public trust",
+          "ipa": "/ɪˈrəʊd ˈpʌblɪk trʌst/",
+          "meaning": "làm xói mòn lòng tin của công chúng",
+          "example": "Broken promises quickly erode public trust.",
+          "example_vi": "Những lời hứa suông nhanh chóng làm xói mòn lòng tin của công chúng.",
+          "img": "🏚️",
+          "posVi": "Cụm động từ cố định",
+          "level": "C1",
+          "register": "academic",
+          "usage": "Động từ hình tượng 'erode' (xói mòn dần theo thời gian) kết hợp cực chuẩn với 'public trust/confidence in institutions'. Trái nghĩa: 'restore/rebuild public trust'.",
+          "ieltsUse": "Writing Task 2 Band 8.0–8.5 về tham nhũng, tin giả trong chính trị và khủng hoảng niềm tin vào thể chế công.",
+          "examples": [
+            {
+              "en": "Broken promises quickly erode public trust.",
+              "vi": "Những lời hứa suông nhanh chóng làm xói mòn lòng tin của công chúng."
+            },
+            {
+              "en": "When high-profile procurement scandals go unpunished, they steadily erode public trust in democratic institutions and depress voter turnout.",
+              "vi": "Khi các bê bối đấu thầu công nghiêm trọng không bị xử lý, chúng dần làm xói mòn lòng tin của công chúng vào các thể chế dân chủ và kéo giảm tỷ lệ cử tri đi bầu."
+            }
+          ],
+          "synonyms": [
+            "undermine civic confidence",
+            "weaken faith in institutions"
+          ],
+          "antonyms": [
+            "restore public trust",
+            "bolster civic confidence"
+          ]
+        }
+      ]
+    }
+  ]
+}

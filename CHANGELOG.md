@@ -2,6 +2,32 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.49.0 · 2026-12-09
+- **Giai đoạn 4 — Hoàn tất hệ thống 25 chủ đề IELTS chuẩn Deep Vocab v2 (1.300 mục từ & collocation)**:
+  - Biên soạn mới **10 chủ đề IELTS trọng tâm** (`data/curriculum/{transport,weather,animals,fashion,psychology,globalisation,government,history,language,energy}.json`) gồm **520 mục từ & collocation chuẩn 8 chiều** cùng **10 bài Đọc/Nghe có câu hỏi trắc nghiệm** (nâng tổng giáo trình chủ đề lên **25 chủ đề × 4 bậc `A2–C1` = 1.300 mục, 710 cảnh báo lỗi hay nhầm**, kiểm định 0 lỗi qua `tools/vocab/validate-deep.mjs`).
+  - Cập nhật `data/curriculum/index.json` (version 2), hiển thị đủ `25 chủ đề · 10★/bài` trong Kho bài và cập nhật tài liệu hướng dẫn (`README.md`, `docs/SPEC-VOCAB-V2.md`).
+
+## 1.48.0 · 2026-12-09
+- **Giai đoạn 3 — Chuẩn hóa toàn bộ 15 chủ đề IELTS (780 mục từ & collocation) lên Deep Vocab v2 (`data/curriculum/*.json`, `tools/vocab/validate-deep.mjs`)**:
+  - Biên soạn mới 100% và bổ sung đầy đủ **8 chiều kiến thức** cho cả 15 chủ đề (*Family, Education, Work, Technology, Environment, Health, Travel, Food, Cities, Media, Crime, Economy, Science, Culture, Sport* — mỗi chủ đề 4 bậc `A2–C1`, tổng **480 từ vựng + 300 collocation = 780 mục**): từ loại tiếng Việt chi tiết (`posVi`), cấp độ CEFR, văn phong (`register`), giải thích ngữ pháp & sắc thái (`usage`), ứng dụng IELTS Writing/Speaking (`ieltsUse`), **408 cảnh báo lỗi hay nhầm** (`pitfall`), **2 câu ví dụ chuẩn IELTS** có dịch Việt, cụm **Collocation** đi kèm và mạng lưới **Đồng nghĩa / Trái nghĩa / Họ từ**.
+  - Thêm công cụ kiểm định tự động `tools/vocab/validate-deep.mjs` (`0 lỗi` trên cả 15 tệp) và cơ chế tự đồng bộ 1 lần (`curriculumV2`) giúp người học cũ nhận ngay dữ liệu 8 chiều cho các thẻ đã nạp mà không mất lịch ôn SRS.
+
+## 1.47.0 · 2026-12-09
+- **Giọng đọc tiếng Anh chuẩn bản xứ Neural HD (`api/tts.py`, `requirements.txt`, `js/speech.js`, Schema v7)**:
+  - Kế thừa bộ 8 giọng **Microsoft Edge Neural TTS** chất lượng phòng thu từ `Daily_Intel_English`: Anh–Anh (`Sonia`, `Ryan`, `Libby`), Anh–Mỹ (`Jenny`, `Guy`, `Aria`), Anh–Úc (`Natasha`, `William`), khắc phục tình trạng giọng Web Speech trên điện thoại bị rè hoặc phát âm thiếu chuẩn.
+  - Tự động lưu đệm MP3 vào `Cache API` (`ielts-tts-v1`, giữ bền vững qua bản cập nhật SW `ielts-v65`) kết hợp CDN cache 1 năm: nghe lại **0ms** kể cả khi mất mạng, phát chậm `🐢 0.75x` giữ nguyên tông giọng tự nhiên, đọc hội thoại tự tách cặp giọng Nam/Nữ, và tự động fallback mượt sang giọng thiết bị nếu mất mạng ở từ chưa tải.
+  - Thêm bộ chọn **Nguồn giọng đọc (Neural HD / Giọng máy)** và **Người đọc cụ thể** ngay trong **Cài đặt học**.
+- **Giai đoạn 2 — Vòng học 4 chế độ 10★, Thi vượt cấp & Duyệt/Xuất toàn bộ thẻ (`js/lesson-loop.js`)**:
+  - Mỗi chủ đề & bài học nay có **Hub Làm chủ 10★** gồm 4 chế độ: ① **Học thẻ 4 tầng (`1★`)**; ② **Bài tập 3 mức (`3★`: Trắc nghiệm · Điền ngữ cảnh `•••` · Gõ từ không gợi ý)**; ③ **Nghe viết Dictation 3 mức (`3★`, giới hạn `3 → 2 → 1` lượt nghe)**; ④ **Phát âm 3 mức (`3★`, ngưỡng `70% / 80% / 85%` + Checklist "Trước khi đọc")**.
+  - Thêm **⚡ Thi vượt cấp chủ đề (`≥85%`)** để người đã nắm vững bỏ qua bài dễ mà vẫn được ghi nhận tiến độ & đẩy lịch SRS sang 7 ngày.
+  - Thêm **📋 Trình duyệt toàn bộ thẻ & Xuất CSV (Excel UTF-8) / TSV (Anki, Quizlet)** trong cả trang Chủ đề và Kho bài.
+
+## 1.46.0 · 2026-12-09
+- **Giai đoạn 1 — Hệ thống Từ vựng Chuyên sâu 4 tầng (`js/vocab-card.js`, Schema v6, `docs/SPEC-VOCAB-V2.md`)**:
+  - Mặt sau thẻ **Ôn tập** & chi tiết từ trong **Kho bài** nay hiển thị đầy đủ 4 tầng: ① Nghĩa + IPA + Loại từ tiếng Việt + `🔊 Nghe` / `🐢 Chậm 0.75x` / `▶ Video YouGlish` / **🎙️ Đọc thử phát âm ngay trên thẻ** (cộng `+1 EXP Phát âm` khi đọc chuẩn); ② **`💡 Giải thích & Cách dùng`** (`usage`, `ieltsUse`, cảnh báo lỗi hay nhầm `pitfall`); ③ **2 câu ngữ cảnh IELTS** tô đậm từ khóa kèm nghe & shadowing từng câu; ④ **Collocation · Đồng nghĩa · Trái nghĩa · Họ từ** chạm để nghe ngay.
+  - Thêm chế độ **Gợi nhớ chủ động gõ từ che `•••`** (có `💡 Gợi ý`), nút **đảo chiều `Anh ↔ Việt`**, chế độ tập trung **🧘 Zen** và **phím tắt bàn phím** (`Space`, `A`, `S`, `1–4`).
+  - Làm giàu trọn bộ **20 mục từ & collocation** trong `data/sample-lesson.json` đạt chuẩn 8 chiều (tự cập nhật giữ nguyên tiến độ SRS cũ) và tự gắn collocation sẵn có từ `data/vocab/` vào thẻ từ.
+
 ## 1.45.0 · 2026-12-09
 - Thêm **Hồ sơ nhân vật đầy đủ**: đổi tên (kèm gợi ý tên theo giới tính), chọn giới tính **Nam / Nữ**, chọn **3 hình mẫu nhân vật** phù hợp từng giới tính (*Chiến binh / Nữ hiệp · Pháp sư / Nữ pháp sư · Xạ thủ / Nữ cung thủ*), khẩu hiệu mục tiêu và màn hình tạo nhân vật cho người mới.
 - Bổ sung trọn bộ **10 ảnh tiến hóa nhân vật Nữ** (`img/hero/female/hero-01.webp` → `hero-10.webp`) đồng bộ phong cách pixel-art chibi với bản Nam, tự động đồng bộ danh hiệu bậc, báo cáo tuần và ảnh đại diện + lớp nhân vật trong **Thế giới Phiêu lưu 3D**.
