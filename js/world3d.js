@@ -26,7 +26,8 @@ Object.assign(MATS, SB_MATS); MATS.wood.en ||= 'wood'; MATS.rope.en ||= 'rope';
 import { TIERS, SKILLS, STATS } from './balance.js';
 import { esc, dstr, shuffle, norm } from './utils.js';
 import { getMeta, setMeta } from './db.js';
-import { speak, SR, recognize } from './speech.js';
+import { speak, speakDialog, SR, recognize } from './speech.js';
+import { dialogLines } from './reading.js';
 import { weightedPick, queueInfo } from './srs.js';
 
 const HERO_H = 2.5;
@@ -664,8 +665,8 @@ async function mountInner(el, host) {
 
   // ---------- Bảng dưới (trận đánh, NPC, menu) ----------
   const openSheet = (html, cls = '') => { sheet.className = `w3d-sheet open ${cls}`; sheet.innerHTML = html; root.classList.add('sheet-on'); joy.reset(); };
-  const closeSheet = () => { sheet.className = 'w3d-sheet'; sheet.innerHTML = ''; root.classList.remove('sheet-on'); dialog = null; battle = null; };
-  sheet.addEventListener('click', (e) => { const s = e.target.closest('[data-say]'); if (s) speak(s.dataset.say); });
+  const closeSheet = () => { try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {} sheet.className = 'w3d-sheet'; sheet.innerHTML = ''; root.classList.remove('sheet-on'); dialog = null; battle = null; };
+  sheet.addEventListener('click', (e) => { const s = e.target.closest('[data-say]'); if (!s) return; if (s.dataset.dialog) speakDialog(dialogLines({ text: s.dataset.say, speakers: null })); else speak(s.dataset.say, undefined, s.dataset.voice || undefined); });
 
   // ---------- Phiêu lưu: hòm đồ, câu đố, chế tạo, hang, bẫy, chó rượt (js/w3d/adventure.js) ----------
   const fadeEl = document.createElement('div'); fadeEl.className = 'w3d-fade'; root.appendChild(fadeEl);
@@ -828,10 +829,10 @@ async function mountInner(el, host) {
     }
     const it = st.p.questions[st.left.shift()];
     const fresh = st.fresh; st.fresh = false;
-    if (mode === 'listen' && fresh) later(() => speak(st.p.say || st.p.text), 300);
+    if (mode === 'listen' && fresh) later(() => (st.p.speakers ? speakDialog(dialogLines(st.p)) : speak(st.p.say || st.p.text)), 300);
     const top = mode === 'read'
       ? `<div class="k">📖 Đọc đoạn văn · ${esc(st.p.title)}</div><div class="w3d-pass">${esc(st.p.text)}</div>`
-      : `<div class="k">🎧 Nghe đoạn hội thoại · ${esc(st.p.title)}</div><div class="w"><button class="say lg" data-say="${esc(st.p.say || st.p.text)}">🔊 ${fresh ? 'Nghe' : 'Nghe lại'}</button></div>`;
+      : `<div class="k">🎧 Nghe đoạn hội thoại · ${esc(st.p.title)}</div><div class="w"><button class="say lg"${st.p.speakers ? ` data-dialog="1" data-say="${esc(st.p.text)}"` : ` data-say="${esc(st.p.say || st.p.text)}"`}>🔊 ${fresh ? 'Nghe' : 'Nghe lại'}</button></div>`;
     // Điền từ (sentence/form completion): gõ đáp án
     if (!Array.isArray(it.options)) {
       const ans0 = String([].concat(it.answer)[0]);
@@ -841,7 +842,7 @@ async function mountInner(el, host) {
     const order = shuffle(it.options.map((_, i) => i));
     const head = mode === 'read'
       ? `<div class="k">📖 Đọc đoạn văn · ${esc(st.p.title)}</div><div class="w3d-pass">${esc(st.p.text)}</div><div class="w sm">${esc(it.q)}</div>`
-      : `<div class="k">🎧 Nghe đoạn hội thoại · ${esc(st.p.title)}</div><div class="w"><button class="say lg" data-say="${esc(st.p.say || st.p.text)}">🔊 ${fresh ? 'Nghe' : 'Nghe lại'}</button></div><div class="w sm">${esc(it.q)}</div>`;
+      : `<div class="k">🎧 Nghe đoạn hội thoại · ${esc(st.p.title)}</div><div class="w"><button class="say lg"${st.p.speakers ? ` data-dialog="1" data-say="${esc(st.p.text)}"` : ` data-say="${esc(st.p.say || st.p.text)}"`}>🔊 ${fresh ? 'Nghe' : 'Nghe lại'}</button></div><div class="w sm">${esc(it.q)}</div>`;
     return { mode, kind: 'mcq', opts: order.map((i) => it.options[i]), right: order.indexOf(it.answer), head, label: (o) => esc(o),
       reveal: `Đáp án: <b>${esc(it.options[it.answer])}</b>${it.explain ? ` · ${esc(it.explain)}` : ''}` };
   }
@@ -1092,6 +1093,7 @@ async function mountInner(el, host) {
 
   async function answer(ok, k) {
     const b = battle; if (!b || b.ans != null || b.done) return;
+    try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {}
     b.ans = k;
     const q = b.q, s = b.spec, m = b.m;
     if (q.c && q.kind !== 'listen' && q.kind !== 'speak' && q.kind !== 'mcq') speak(q.c.front);
@@ -1368,7 +1370,7 @@ async function mountInner(el, host) {
   // NPC nhiệm vụ của map: nhận (!), làm (? xám), báo cáo (? vàng); thưởng chỉ khi đã hạ đủ quái
   function openMapQ(n) {
     const mp = mapOf(n.data.map), N = MAP_NPC[mp.id], q = mqOf(rpg, mp.id), boss = specOf(mp.boss);
-    const head = (l) => `<div class="w3d-say"><b>${N.em} ${esc(N.name)}</b><div class="en">${esc(l.en)} <button class="say" data-say="${esc(l.en)}">🔊</button></div><div class="vi">${esc(l.vi)}</div></div>`;
+    const head = (l) => `<div class="w3d-say"><b>${N.em} ${esc(N.name)}</b><div class="en">${esc(l.en)} <button class="say" data-say="${esc(l.en)}" data-voice="npc:${esc(mp.id)}">🔊</button></div><div class="vi">${esc(l.vi)}</div></div>`;
     if (q.step >= 2) {
       openSheet(`${head({ en: 'Thank you, hero. This land is peaceful again.', vi: 'Cảm ơn anh hùng. Vùng đất này đã yên bình trở lại.' })}<div class="w3d-story rdy"><div class="k">✔ Đã xong 2 nhiệm vụ của ${mp.em} ${esc(mp.name)}</div></div><div class="w3d-row"><button class="w3d-btn" id="dClose">Tạm biệt</button></div>`);
       $('#dClose').onclick = closeSheet; return;
@@ -1380,7 +1382,7 @@ async function mountInner(el, host) {
       <div class="g">🎯 ${esc(goal)}${q.acc ? ` · <b>${Math.min(q.prog, need)}/${need}</b><span class="w3d-hpbar xp"><i style="width:${Math.min(100, (q.prog / need) * 100)}%"></i></span>` : ''}</div>
       <div class="g">🎁 ${rewardText(w)}</div>${tierIdx < mp.tier ? `<div class="g">⚠️ Vùng này dành cho Bậc ${mp.tier} trở lên, quái sẽ rất mạnh.</div>` : ''}</div>
       <div class="w3d-row"><button class="w3d-btn" id="dClose">Để sau</button>${!q.acc ? '<button class="w3d-btn pri" id="dAcc">❗ Nhận nhiệm vụ</button>' : ready ? '<button class="w3d-btn pri" id="dDone">🎁 Báo cáo và nhận thưởng</button>' : ''}</div>`);
-    speak(ln.en);
+    speak(ln.en, undefined, { key: 'npc:' + mp.id });
     $('#dClose').onclick = closeSheet;
     $('#dAcc')?.addEventListener('click', async () => {
       rpg = await saveRpg((r) => { r.mq = { ...(r.mq || {}), [mp.id]: { ...mqOf(r, mp.id), acc: true, prog: 0 } }; });
@@ -1477,7 +1479,7 @@ async function mountInner(el, host) {
       hud();
     }
     $('#dClose')?.addEventListener('click', closeSheet);
-    speak(d.en || '');
+    speak(d.en || '', undefined, { key: 'npc:elder', gender: 'm' });
   }
 
   // ---------- Menu dưới ----------

@@ -2,6 +2,11 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.42.2 · 2026-12-09
+- Sửa lỗi Thế giới 3D: bài nghe không còn phát tiếp khi người chơi chạy hoặc đã đánh xong quái — audio dừng ngay khi đóng bảng hoặc khi trả lời.
+- Giọng đọc rõ hơn (cả app, mọi bài tập): chọn giọng tiếng Anh đúng chất giọng đã cài (Anh/Mỹ/Úc), ưu tiên giọng tự nhiên (Google/Microsoft/Natural), tránh giọng máy thô.
+- Phân biệt người nói: bài nghe hội thoại (trong luyện tập và trong game) nay mỗi người một giọng theo giới tính; mỗi NPC trong game cũng có giọng riêng.
+
 ## 1.42.1 · 2026-12-09
 - Thêm khối ghi chú ở mục "Gói hình game" (Cài đặt): nói rõ bấm lưu để chơi khi không có mạng, chỉ ~52 KB, lưu một lần, cập nhật app không phải tải lại.
 

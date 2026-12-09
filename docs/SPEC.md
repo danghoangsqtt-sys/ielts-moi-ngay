@@ -260,6 +260,11 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Bản điện thoại dọc (mặc định, hướng dọc) không đổi. Thế giới 3D là lớp phủ toàn màn hình, HUD neo theo góc nên tự hợp màn hình ngang.
 - v1.42: `.list` thành lưới 2 cột khi tablet ngang; loại trừ `.toggle .list`, `.pathlv .list`, `.cbox/.lvbox .list` và `.list.one-col` (lộ trình tháng) để giữ thứ tự đọc.
 
+### 4.27 Giọng đọc và âm thanh (v1.42.2)
+- `js/speech.js`: `enRanked()` xếp hạng giọng tiếng Anh theo chất giọng đã cài + ưu tiên giọng tự nhiên; `pickVoice()` lấy giọng tốt nhất. `voiceFor(key, gender)` cho mỗi "key" (id nhân vật/người nói) một giọng ổn định, khác nhau khi máy có nhiều giọng, đổi cao độ nếu chỉ một giọng.
+- `speak(text, rate, opt)` nhận `opt` = chuỗi key hoặc `{ key, gender, voice }`. `speakDialog` gán mỗi người nói một giọng riêng.
+- Thế giới 3D: `closeSheet` và `answer` gọi `speechSynthesis.cancel()` để dừng bài nghe khi đóng bảng/trả lời. Bài nghe hội thoại (có `speakers`) đọc bằng `speakDialog`; mỗi NPC truyền `key` riêng.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |
