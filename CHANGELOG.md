@@ -2,6 +2,13 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.50.0 · 2026-12-09
+- **Phase 8 — Dòng game 3D thứ hai: Thủ Thành 3D · Ngôn Ngữ (`js/td3d.js`, `js/td/map.js`, `js/td/quiz.js`, `tests/td3d-play.mjs`)**:
+  - Sân khấu 3D Isometric góc nghiêng 45° tối ưu 1 tay trên `390×844` (54% sân khấu 3D trên + 46% bảng câu hỏi/xây tháp dưới, hỗ trợ cả tablet ngang), bản đồ chữ S với 8 ô xây tháp, cổng quái và Cổng Thành 10 tim.
+  - 3 hệ tháp (`Lv1–3`) tận dụng mô hình KayKit sẵn có: 🏹 **Tháp Cung** (Từ vựng/Collocation), ❄️ **Tháp Băng** (Nghe Neural HD TTS làm chậm 40%), 🔥 **Tháp Pháo** (Ngữ pháp điền từ nổ lan AOE) chặn **5 đợt quái `skel_*` & Boss Đợt 5** (tốc độ `1x/2x`).
+  - Vòng lặp **Hybrid**: trả lời đúng kiếm `+25 🪙` chiến trường + kích **Overcharge** tháp cùng hệ + nạp **⚡ Chiêu cuối** (Phát âm Micro kèm nút chuyển nhanh sang **Gõ 1 từ không gợi ý** cho nơi yên tĩnh); trả lời sai tăng tốc quái 2s và tự động `markWeak()` vào SRS.
+  - Chọn trực tiếp nguồn từ từ **Thẻ yếu/Đến hạn** hoặc bất kỳ chủ đề nào trong **25 chủ đề IELTS** ngay tại mục Trò chơi; thưởng EXP/Vàng tuân thủ `GAME_FULL_PER_DAY`.
+
 ## 1.49.0 · 2026-12-09
 - **Giai đoạn 4 — Hoàn tất hệ thống 25 chủ đề IELTS chuẩn Deep Vocab v2 (1.300 mục từ & collocation)**:
   - Biên soạn mới **10 chủ đề IELTS trọng tâm** (`data/curriculum/{transport,weather,animals,fashion,psychology,globalisation,government,history,language,energy}.json`) gồm **520 mục từ & collocation chuẩn 8 chiều** cùng **10 bài Đọc/Nghe có câu hỏi trắc nghiệm** (nâng tổng giáo trình chủ đề lên **25 chủ đề × 4 bậc `A2–C1` = 1.300 mục, 710 cảnh báo lỗi hay nhầm**, kiểm định 0 lỗi qua `tools/vocab/validate-deep.mjs`).

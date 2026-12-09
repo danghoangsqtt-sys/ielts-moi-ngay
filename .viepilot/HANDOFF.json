@@ -6,12 +6,13 @@
     "docs/PLAN.md",
     "docs/SPEC-VOCAB-V2.md",
     "docs/brainstorm/session-2026-12-07.md",
-    "docs/brainstorm/session-2026-12-08.md"
+    "docs/brainstorm/session-2026-12-08.md",
+    "docs/brainstorm/session-2026-12-09.md"
   ],
-  "current_phase": "deep-vocab-v2",
-  "current_task": "v1.49.0_ready",
-  "status": "v1.49.0_ready_for_main",
-  "next_action": "v1.49.0 (ielts-v67, schema v7) da hoan tat 25 chu de IELTS (1.300 muc chuan 8 chieu), vong hoc 10 sao, giong doc Neural HD (/api/tts) va sua 5 muc vp-audit (BUG-12..14, ENH-12..13). Cho nguoi hoc xac nhan gop/day main len Vercel.",
+  "current_phase": "08-tower-defense-3d",
+  "current_task": "done",
+  "status": "v1.50.0_ready_for_main",
+  "next_action": "Phase 8 (v1.50.0, ielts-v68 — Thu Thanh 3D Ngon Ngu) da hoan tat 4/4 tasks, vuot qua td3d-play.mjs (5/5) & smoke.mjs (11/11) va da day len origin/feat/world3d (tag ielts-vp-p8-complete). Cho nguoi hoc xac nhan gop/day main len Vercel.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse va /api/tts (khong luu du lieu nguoi hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",

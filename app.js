@@ -53,7 +53,8 @@ const TITLES = { today: 'Hôm nay', review: 'Ôn tập', games: 'Trò chơi', pr
 const PAGE_ICON = { today: '☀️', review: '🗂️', games: '🎲', practice: '🎧', library: '📚', more: '⚙️' };
 const PAGE_SUB = { review: 'Ôn đúng lúc sắp quên, nhớ lâu hơn.', games: 'Học từ mà không thấy chán.', practice: 'Nghe, đọc, phát âm, IPA, nói và viết.', library: 'Toàn bộ từ vựng, collocation và ngữ pháp của bạn.', more: 'Nhập bài mới, nhắc học, sao lưu.' };
 let W3D = null; // mô-đun Thế giới 3D, chỉ tải khi mở game
-function go(tab, sub = null, subTitle = '') { stopSpeech(); stopInlineMic(); W3D?.stopWorld3d(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
+let TD3D = null; // mô-đun Thủ Thành 3D (Phase 8), chỉ tải khi mở game
+function go(tab, sub = null, subTitle = '') { stopSpeech(); stopInlineMic(); W3D?.stopWorld3d(); TD3D?.stopTd3d(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
 document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => go(b.dataset.tab));
 $('#settingsBtn').onclick = () => go('more');
 $('#backBtn').onclick = () => { if (state.sub === 'test' && test && !test.done && !confirm('Thoát bài kiểm tra? Bài đang làm sẽ không được tính.')) return; if (state.sub === 'test') test = null; if (state.from === 'path' && /^(cur|gram):/.test(state.sub || '')) return go('library', 'path', 'Lộ trình học'); if (state.sub?.startsWith('cur:')) return go('library', 'cur', 'Lộ trình chủ đề'); if (state.sub?.startsWith('gram:')) return go('library', 'gram', 'Ngữ pháp nền tảng'); go(state.tab); };
@@ -445,6 +446,30 @@ async function viewGames(el) {
       fail: (msg) => { toast(msg, 3500); go('games'); },
     });
   }
+  if (state.sub === 'td3d') {
+    TD3D ||= await import('./js/td3d.js');
+    const source = await getMeta('tdSource', '__weak');
+    return TD3D.mountTd3d(el, {
+      source,
+      getCards: async () => (await all('cards')).filter((c) => c.type !== 'grammar'),
+      onWrongCard: (c) => markWeak(c),
+      onFinish: async ({ won, correct, ratio, bySk }) => {
+        if (!correct || ratio <= 0) return 'Chưa đạt điều kiện thưởng (cần vượt ≥3 đợt hoặc thắng và có câu đúng).';
+        const L = (await getMeta('log', {}))[dstr()] || {};
+        const played = (L.games || 0) + (L.linked || 0);
+        const dim = played < GAME_FULL_PER_DAY ? 1 : played < 2 * GAME_FULL_PER_DAY ? 0.5 : 0;
+        await tally('games'); await bump('games');
+        const gold = Math.round((won ? 24 : 12) * ratio * dim);
+        const totalExp = Math.round((won ? 18 : 9) * ratio * dim);
+        if (gold > 0) await earn(gold);
+        const mainSk = Object.entries(bySk || {}).sort((a, b) => b[1] - a[1])[0]?.[0] || 'voc';
+        if (totalExp > 0) await award(mainSk, totalExp, 'Thủ Thành 3D');
+        return dim === 0 ? 'Hôm nay đã chơi đủ lượt thưởng — đã ghi nhận tiến độ.' : `+${gold} 🪙 · +${totalExp} EXP`;
+      },
+      goBack: () => go('games'),
+      fail: (msg) => { toast(msg, 3500); go('games'); },
+    });
+  }
   if (state.sub && game) return game.render(el);
   game = null;
   const cards = (await all('cards')).filter((c) => c.type !== 'grammar');
@@ -469,11 +494,28 @@ async function viewGames(el) {
   const row = (k, em, t, d, ok) => `<div class="link-row" data-game="${k}" data-title="${t}" style="${ok ? '' : 'opacity:.4;pointer-events:none'}"><span class="em">${em}</span><div class="grow"><div class="t">${t}</div><div class="muted small">${d}</div></div><span class="muted">›</span></div>`;
   const rpgSt = await getMeta('rpg', null);
   const petN = Object.keys(rpgSt?.pets || {}).length;
+  const tdSrc = await getMeta('tdSource', '__weak');
+  let tdTopics = [];
+  try { tdTopics = (await curIndex())?.topics || []; } catch { tdTopics = []; }
   el.innerHTML = `<button class="rpgbanner" id="openW3d">
       <span class="cb-em">🏯</span>
       <div class="grow"><b>Thế giới Phiêu lưu 3D</b><div class="small">Đi khám phá làng, đồng cỏ, rừng trúc · đánh quái bằng câu hỏi, cộng EXP và chỉ số học · Linh thú ${petN}/10</div></div>
       <span class="cb-go">›</span>
     </button>
+    <div class="card" style="padding:10px 12px;margin-bottom:12px">
+      <button class="rpgbanner" id="openTd3d" style="margin:0;width:100%">
+        <span class="cb-em">🏰</span>
+        <div class="grow"><b>Thủ Thành 3D · Ngôn Ngữ</b><div class="small">Xây 3 hệ tháp (Cung · Băng · Pháo), chặn 5 đợt quái & Boss bằng 4 kỹ năng IELTS</div></div>
+        <span class="cb-go">›</span>
+      </button>
+      <div class="row" style="margin-top:8px;align-items:center">
+        <label for="tdsrc" class="small muted" style="margin:0;white-space:nowrap">Nguồn từ TD:</label>
+        <select id="tdsrc" style="margin:0;flex:1;padding:6px 8px;font-size:.82rem">
+          <option value="__weak" ${tdSrc === '__weak' ? 'selected' : ''}>⭐ Thẻ yếu & Đến hạn (${cards.length} thẻ)</option>
+          ${tdTopics.map((t) => `<option value="${esc(t.id)}" ${tdSrc === t.id ? 'selected' : ''}>${esc(t.em || '📘')} ${esc(t.vi || t.en)}</option>`).join('')}
+        </select>
+      </div>
+    </div>
     <label for="lsel" style="margin-top:0">Bài học</label><select id="lsel" style="margin-bottom:14px">
     <option value="">Tất cả bài (${cards.length} thẻ)</option><option value="__hard" ${pick === '__hard' ? 'selected' : ''}>⭐ Từ khó (${cards.filter((c) => c.hard || (c.lapses || 0) >= 2).length})</option><option value="__recent" ${pick === '__recent' ? 'selected' : ''}>🕘 Vừa học (${cards.filter((c) => c.seen && rungOf(c) <= 1).length})</option>
     ${lessons.map((l) => `<option ${l === pick ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
@@ -486,6 +528,8 @@ async function viewGames(el) {
     ${lessons.length < 2 ? '<p class="muted small">“Xếp từ theo chủ đề” mở khi bạn có từ 2 bài trở lên.</p>' : ''}
     <p class="muted small">Chọn sai từ nào, từ đó sẽ quay lại phần Ôn tập hôm nay.</p>`;
   $('#openW3d').onclick = () => go('games', 'w3d', 'Thế giới Phiêu lưu 3D');
+  $('#openTd3d').onclick = () => go('games', 'td3d', 'Thủ Thành 3D');
+  $('#tdsrc').onchange = async (e) => { await setMeta('tdSource', e.target.value); };
   $('#lsel').onchange = async (e) => { await setMeta('gameLesson', e.target.value); viewGames(el); };
   el.querySelectorAll('[data-game]').forEach((b) => b.onclick = () => b.dataset.game === 'gquiz' ? startGameAll('gquiz', b.dataset.title) : startGame(b.dataset.game, LINK_GAMES.some((x) => x[0] === b.dataset.game) ? linkPool : pool, b.dataset.title));
 }

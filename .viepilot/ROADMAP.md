@@ -5,8 +5,8 @@
 ### Overview
 - **Version**: 1.3 → 2.0 (mỗi phase là một bản theo `docs/PLAN.md`)
 - **Goal**: Ổn định app đang chạy, mở rộng nội dung kiểm tra, thêm tiêu chí Nói/Viết, khép vòng lặp tuần với Claude; máy chủ chỉ khi người học đồng ý.
-- **Phases**: 7 (6 hoàn tất, Phase 5 huỷ) + Deep Vocab v2 (`v1.46.0 → v1.49.0`)
-- **Status**: Completed (v1.49.0 sẵn sàng trên `feat/world3d`, chờ xác nhận đẩy `main`)
+- **Phases**: 8 (7 hoàn tất, Phase 5 huỷ) + Deep Vocab v2 (`v1.46.0 → v1.49.0`)
+- **Status**: Completed — Phase 8 (3D Tower Defense · `v1.50.0`) hoàn tất trên `feat/world3d`, chờ xác nhận đẩy `main`
 - **Nguồn**: `docs/PLAN.md`, `docs/SPEC.md`, `docs/brainstorm/session-2026-12-07.md`
 
 > Đã xong trước milestone này (Phase 0): v1.0 → v1.3, xem `docs/PLAN.md` mục "Đã xong".
@@ -129,6 +129,26 @@
 
 ---
 
+### Phase 8: 3D Tower Defense — Thủ Thành Ngôn Ngữ (`v1.50.0`)
+**Goal**: Xây dựng Vertical Slice dòng game 3D thứ hai tích hợp trong mục Trò chơi: bản đồ chữ S Isometric 3D (`world.glb`), 3 hệ tháp (`🏹 Cung`, `❄️ Băng`, `🔥 Pháo`), 5 đợt quái + Boss 3D, vòng lặp Hybrid gắn 4 kỹ năng IELTS và Chiêu cuối 🎙️ Phát âm (có fallback gõ từ).
+**Estimated Tasks**: 4 · **Thời lượng**: ~1–2 ngày
+**Dependencies**: `v1.49.0` (Deep Vocab v2 + Neural HD TTS + `assets/w3d/`)
+**Phase dir**: `.viepilot/phases/08-tower-defense-3d/`
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 8.1 | Khung sân khấu 3D Isometric & Bản đồ chữ S | Bản đồ chữ S + 6–8 ô tháp raycast chạm 1 tay trên `390×844`, HUD gọn, thoát sạch WebGL | M |
+| 8.2 | Hệ thống 3 loại Tháp, 5 đợt Quái & Boss 3D | Xây/nâng (`Lv1–3`)/bán 3 hệ tháp (`rogue`/`mage`/`barbarian`), 5 đợt `skel_*` + Boss Đợt 5, `1x/2x` | L |
+| 8.3 | Vòng lặp Hybrid IELTS 4 kỹ năng & Chiêu cuối | Từ vựng/Nghe Neural HD/Ngữ pháp cộng Vàng + Overcharge; sai `markWeak()`; Chiêu cuối Micro + fallback Gõ từ | L |
+| 8.4 | Tích hợp mục Trò chơi, Thưởng, SW & Kiểm thử `390×844` | Mở từ Trò chơi (25 chủ đề/Thẻ yếu), thưởng theo `GAME_FULL_PER_DAY`, `sw.js` `ielts-v68`, `td3d-play.mjs` & `smoke.mjs` đạt | M |
+
+**Verification**:
+- [ ] `node tests/td3d-play.mjs` và `node tests/smoke.mjs` đạt 100% trên `390×844` (0 lỗi console, 0 tràn ngang)
+- [ ] Đủ 3 hệ tháp, 5 đợt + Boss, Chiêu cuối Micro + fallback Gõ từ, `markWeak()` khi sai
+- [ ] `sw.js` chứa đủ module mới, chạy offline sau lần mở đầu
+
+---
+
 ## Dependencies giữa các phase
 
 - Phase 2, 3 cần Phase 1 (kiểm thử khói, migrate, module đã tách).
@@ -147,6 +167,7 @@
 | 6. Kỷ luật học tập (FEAT-1) | ✅ Done (v1.10.0) | 4 | 4 | 100% |
 | 7. Thế giới Phiêu lưu 2D (Maple × Pokémon) | ✅ Done (Chặng 1 + 2 · v1.16.0; thay bằng 3D từ v1.22.0) | 2 | 2 | 100% |
 | Deep Vocab v2 (Giai đoạn 1–4) | ✅ Done (v1.46.0 → v1.49.0 · 25 chủ đề, 10★, Neural HD TTS) | 4 | 4 | 100% |
+| 8. 3D Tower Defense — Thủ Thành Ngôn Ngữ | ✅ Done (`v1.50.0`) | 4 | 4 | 100% |
 
 ---
 

@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Deep Vocab v2 (Giai đoạn 1–4 hoàn tất · `v1.46.0 → v1.49.0`)
-- **Current Task**: Hoàn tất `v1.49.0` (`ielts-v67`) — 25 chủ đề IELTS chuẩn 8 chiều (1.300 mục, 0 lỗi), vòng học 4 chế độ 10★, giọng đọc Neural HD (`/api/tts`), bảo mật timeout/origin `api/tts.py` và dọn `.gitignore`
-- **Last Activity**: 2026-12-09 · Chốt `v1.49.0` (`ielts-v67`) trên nhánh `feat/world3d`, chờ kiểm thử và xác nhận người học trước khi gộp/đẩy `main`
+- **Current Phase**: Phase 8 — 3D Tower Defense: Thủ Thành Ngôn Ngữ (`v1.50.0` · Done)
+- **Current Task**: Hoàn tất 4/4 tasks (`ielts-vp-p8-complete`) — `td3d-play.mjs` (5/5) & `smoke.mjs` (11/11) đạt 100% trên `390×844`
+- **Last Activity**: 2026-12-09 · Hoàn tất Phase 8 (`v1.50.0`, `ielts-v68`) trên nhánh `feat/world3d`, chờ người học xác nhận gộp/đẩy `main`
 
 ## Progress Overview
 ```
@@ -15,15 +15,16 @@ Phase 4: Vòng lặp với Claude          [██████████] 100%
 Phase 5: Máy chủ tuỳ chọn             [CANCELLED ] (100% local, không backend/API)
 Phase 6: Kỷ luật học tập (FEAT-1)     [██████████] 100%
 Phase 7: Thế giới Phiêu lưu 2D (RPG)  [██████████] 100% (đã thay bằng Thế giới 3D ở v1.22.0)
+Phase 8: 3D Tower Defense (v1.50.0)   [██████████] 100% (4/4 tasks · ielts-vp-p8-complete)
 ─────────────────────────────────────────────────────
-Overall (22 tasks):                      [█████████░] 86%
+Overall (26 tasks):                      [█████████░] 88%
 ```
 
 ## Version Info
 
 ### Current Version
 ```
-1.49.0 (service worker ielts-v67, schema v7, nhánh feat/world3d)
+1.50.0 (service worker ielts-v68, schema v7, nhánh feat/world3d)
 ```
 
 ### Version History
@@ -33,7 +34,7 @@ Overall (22 tasks):                      [█████████░] 86%
 
 ### Next Version
 ```
-Theo docs/PLAN.md mục Việc tiếp theo; yêu cầu còn mở: ENH-1, 2, 3, 5, 6, 7
+1.51.0 (Phase 8B / Mở rộng 4 bản đồ A2–C1 + Linh Thú + Web Audio SFX theo session-2026-12-09.md)
 ```
 
 ## Decision Log
@@ -71,6 +72,7 @@ Theo docs/PLAN.md mục Việc tiếp theo; yêu cầu còn mở: ENH-1, 2, 3, 5
 | 2026-12-09 | ENH-12 auto-logged by vp-audit Tier 2: ARCHITECTURE.md chưa phản ánh cấu trúc ES modules và Vercel API hiện tại | `vp-audit` | Backlog |
 | 2026-12-09 | BUG-14 auto-logged by vp-audit Tier 3: Thư mục log cục bộ `data/tts_cache/logs/` chưa có trong `.gitignore` | `vp-audit` | Backlog |
 | 2026-12-09 | ENH-13 auto-logged by vp-audit Tier 3: `api/tts.py` thiếu timeout tường minh và kiểm tra nguồn gọi Vercel | `vp-audit` | Backlog |
+| 2026-12-09 | Lập Phase 8 (`v1.50.0`): 3D Tower Defense Vertical Slice (4 tasks: 8.1–8.4) từ `docs/brainstorm/session-2026-12-09.md` | `vp-evolve` | 8 |
 
 ## Backlog
 
@@ -84,4 +86,4 @@ Theo docs/PLAN.md mục Việc tiếp theo; yêu cầu còn mở: ENH-1, 2, 3, 5
 - Câu hỏi mở chưa xác nhận: Band mục tiêu, Academic/General, giờ/ngày, ngày thi (không chặn Phase 1).
 
 ## Next Action
-**Hoàn tất kiểm thử khói và commit `v1.49.0` (`ielts-v67`) trên nhánh `feat/world3d`, sau đó chờ người học xác nhận để gộp/đẩy lên `main` (Vercel).** Phase 5 (máy chủ đầy đủ/đồng bộ đa thiết bị) đã huỷ theo định hướng giữ dữ liệu học cục bộ trên máy.
+**Chờ người học xác nhận gộp/đẩy `feat/world3d` (`v1.50.0`, `ielts-v68`, Phase 8: Thủ Thành 3D) lên `main` để Vercel triển khai.**
