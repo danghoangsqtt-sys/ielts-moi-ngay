@@ -8,8 +8,8 @@
   ],
   "current_phase": "content-packs",
   "current_task": "done",
-  "status": "v1.42.0_committed",
-  "next_action": "v1.42.0 (ielts-v56) commit trên feat/world3d, chưa đẩy main: tinh chỉnh tablet ngang — danh sách 2 cột (trừ danh sách có thứ tự). Hỏi người học trước khi đẩy main.",
+  "status": "v1.42.0_deployed",
+  "next_action": "v1.42.0 (ielts-v56) đã lên main/Vercel: tinh chỉnh tablet ngang — danh sách 2 cột (trừ danh sách có thứ tự). Việc tiếp: gom phản hồi người dùng thử, thử trên tablet thật.",
   "constraints": [
     "100% tài nguyên điện thoại (IndexedDB + Cache Storage), KHÔNG đám mây, KHÔNG backend, KHÔNG API",
     "Kết nối Claude chỉ qua trao đổi báo cáo & nhập JSON",
