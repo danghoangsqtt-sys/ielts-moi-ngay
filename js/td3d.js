@@ -1,8 +1,11 @@
-// 3D Tower Defense — Thủ Thành Ngôn Ngữ (Phase 8 · v1.51.0).
-// Dùng chung hệ thống đồ hoạ 3D từ Thế giới 3D: KayKit Adventurers/Skeletons (assets/w3d/*.glb),
-// cảnh quan world.glb, kiến trúc tháp/cổng thành dựng bằng Blender (td_props.glb), ánh sáng ban ngày & đổ bóng mềm.
+// 3D Tower Defense — Thủ Thành Ngôn Ngữ (v1.52.0).
+// - 4 bản đồ 3D có hình dạng & chủ đề riêng (TD_MAPS), tự đổi màn khi thắng hoặc chọn trực tiếp.
+// - Đếm lùi tự động giữa các đợt (có nút gọi sớm +15 🪙).
+// - Giá tháp tăng theo số lượng & đợt; nâng cấp Lv.1→3 bằng 1 chạm; hiệu ứng skill 3D riêng từng hệ.
+// - 5 loại Bẫy & Đạo cụ chiến trường (Làm chậm, Đóng băng, Bẫy sập, Bom lửa, Đá lăn ngược đường).
+// - Chiêu cuối Phát âm hiển thị rõ đúng/sai/từ máy nghe được + nút chuyển nhanh Gõ 1 từ.
 import * as THREE from 'three';
-import { buildTdMap, SLOTS, samplePath, cloneTdProp } from './td/map.js';
+import { buildTdMap, TD_MAPS, getTdMapDef, cloneTdProp } from './td/map.js';
 import { loadTdPool, buildTdQuestion, buildUltimateChallenge, matchWordFuzzy } from './td/quiz.js';
 import { loadActors, loadMobs, makeActor } from './w3d/actors.js';
 import { blobTex, glowTex } from './w3d/scenery.js';
@@ -13,37 +16,45 @@ const TOWERS = {
   archer: {
     id: 'archer', em: '🏹', name: 'Tháp Cung', cls: 'rogue', baseProp: 'td_base_archer', heroY: 1.04,
     gear: { r: '2H_Crossbow' }, atkAnim: '1H_Ranged_Shoot', color: 0x38bdf8,
-    cost: 50, upCost: [60, 90], dmg: [18, 28, 42], range: [4.5, 5.0, 5.6], rate: [0.68, 0.55, 0.44],
-    skillLabel: 'Từ vựng', desc: 'Bắn nhanh · đơn mục tiêu',
+    baseCost: 50, upCost: [65, 105], dmg: [18, 30, 46], range: [4.6, 5.2, 5.8], rate: [0.68, 0.54, 0.42],
+    skillLabel: 'Từ vựng', skillDesc: 'Liên hoàn tiễn (Lv3/Overcharge bắn 2–3 mũi tên chí mạng)',
   },
   frost: {
     id: 'frost', em: '❄️', name: 'Tháp Băng', cls: 'mage', baseProp: 'td_base_frost', heroY: 1.02,
     gear: { r: '2H_Staff' }, atkAnim: 'Spellcast_Shoot', color: 0x60a5fa,
-    cost: 65, upCost: [70, 100], dmg: [13, 21, 32], range: [4.2, 4.7, 5.2], rate: [1.05, 0.9, 0.78],
-    slow: 0.42, slowSec: 2.5, skillLabel: 'Nghe HD', desc: 'Làm chậm đàn quái 40%',
+    baseCost: 65, upCost: [75, 115], dmg: [14, 24, 38], range: [4.3, 4.9, 5.5], rate: [1.02, 0.88, 0.74],
+    slow: 0.45, slowSec: 2.8, skillLabel: 'Nghe HD', skillDesc: 'Trụ băng chồi đất làm chậm 45% (Lv3 đóng băng cứng 0.8s)',
   },
   cannon: {
     id: 'cannon', em: '🔥', name: 'Tháp Pháo', cls: 'barbarian', baseProp: 'td_base_cannon', heroY: 1.02,
     gear: { r: '2H_Axe' }, atkAnim: '2H_Melee_Attack_Spin', color: 0xf97316,
-    cost: 80, upCost: [85, 115], dmg: [30, 48, 72], range: [4.0, 4.4, 4.9], rate: [1.45, 1.25, 1.05],
-    aoe: 1.9, skillLabel: 'Ngữ pháp', desc: 'Nổ lan AOE · phá giáp',
+    baseCost: 80, upCost: [90, 135], dmg: [32, 52, 82], range: [4.1, 4.6, 5.1], rate: [1.4, 1.2, 1.0],
+    aoe: 2.05, skillLabel: 'Ngữ pháp', skillDesc: 'Cầu lửa parabol nổ cột lửa AOE, phá giáp quái trâu',
   },
 };
 
+const TRAPS = {
+  slow:   { id: 'slow',   em: '🕸️', name: 'Bẫy Chậm',     cost: 30, desc: 'Làm chậm 55% trong 4s (3 lượt)' },
+  freeze: { id: 'freeze', em: '🧊', name: 'Bẫy Đóng Băng', cost: 45, desc: 'Đóng băng cứng 3s cả nhóm quái' },
+  pit:    { id: 'pit',    em: '🕳️', name: 'Bẫy Sập',       cost: 55, desc: 'Rơi hố mất 45% máu tối đa' },
+  bomb:   { id: 'bomb',   em: '💣', name: 'Bom Lửa',       cost: 60, desc: 'Ném nổ ngay 135 sát thương AOE' },
+  boulder:{ id: 'boulder',em: '🪨', name: 'Đá Lăn',        cost: 75, desc: 'Lăn ngược từ Thành nghiền cả đường' },
+};
+
 const MOB_TYPES = {
-  minion: { cls: 'skel_minion', gear: { r: 'Skeleton_Blade' }, hp: 58, speed: 2.05, gold: 10, dmg: 1, h: 1.55, color: 0xe2e8f0 },
-  rogue: { cls: 'skel_rogue', gear: { r: 'Skeleton_Crossbow' }, hp: 72, speed: 2.65, gold: 13, dmg: 1, h: 1.6, color: 0x94a3b8 },
-  warrior: { cls: 'skel_warrior', gear: { r: 'Skeleton_Axe', l: 'Skeleton_Shield_Large_B' }, hp: 145, speed: 1.45, gold: 18, dmg: 2, h: 1.85, color: 0xfbbf24, armor: 0.25 },
-  mage: { cls: 'skel_mage', gear: { r: 'Skeleton_Staff' }, hp: 110, speed: 1.85, gold: 16, dmg: 2, h: 1.75, color: 0xc084fc, tint: '#e4d4ff' },
-  boss: { cls: 'skel_warrior', gear: { r: 'Skeleton_Axe', l: 'Skeleton_Shield_Large_B' }, hp: 620, speed: 1.05, gold: 80, dmg: 5, h: 2.95, color: 0xef4444, tint: '#fca5a5', armor: 0.2, boss: true },
+  minion:  { cls: 'skel_minion',  gear: { r: 'Skeleton_Blade' }, hp: 62,  speed: 2.05, gold: 10, dmg: 1, h: 1.55, color: 0xe2e8f0 },
+  rogue:   { cls: 'skel_rogue',   gear: { r: 'Skeleton_Crossbow' }, hp: 78,  speed: 2.65, gold: 13, dmg: 1, h: 1.6,  color: 0x94a3b8 },
+  warrior: { cls: 'skel_warrior', gear: { r: 'Skeleton_Axe', l: 'Skeleton_Shield_Large_B' }, hp: 158, speed: 1.45, gold: 18, dmg: 2, h: 1.85, color: 0xfbbf24, armor: 0.25 },
+  mage:    { cls: 'skel_mage',    gear: { r: 'Skeleton_Staff' }, hp: 118, speed: 1.85, gold: 16, dmg: 2, h: 1.75, color: 0xc084fc, tint: '#e4d4ff' },
+  boss:    { cls: 'skel_warrior', gear: { r: 'Skeleton_Axe', l: 'Skeleton_Shield_Large_B' }, hp: 680, speed: 1.05, gold: 80, dmg: 5, h: 2.95, color: 0xef4444, tint: '#fca5a5', armor: 0.2, boss: true },
 };
 
 const WAVES = [
-  { name: 'Đợt 1 · Trinh sát xương', list: Array(6).fill('minion'), gap: 1.35 },
-  { name: 'Đợt 2 · Đột kích nhanh', list: ['minion', 'rogue', 'minion', 'rogue', 'minion', 'rogue', 'minion', 'minion'], gap: 1.15 },
-  { name: 'Đợt 3 · Vệ binh thiết giáp', list: ['warrior', 'minion', 'warrior', 'minion', 'warrior', 'warrior', 'minion', 'warrior'], gap: 1.25 },
-  { name: 'Đợt 4 · Binh đoàn ma thuật', list: ['warrior', 'mage', 'rogue', 'warrior', 'mage', 'rogue', 'warrior', 'mage', 'rogue', 'mage', 'warrior'], gap: 1.0 },
-  { name: 'Đợt 5 · BOSS Thành Cổ', list: ['warrior', 'mage', 'warrior', 'mage', 'boss', 'warrior', 'mage'], gap: 1.25 },
+  { name: 'Đợt 1 · Trinh sát xương', list: Array(6).fill('minion'), gap: 1.3 },
+  { name: 'Đợt 2 · Đột kích nhanh', list: ['minion', 'rogue', 'minion', 'rogue', 'minion', 'rogue', 'minion', 'minion'], gap: 1.1 },
+  { name: 'Đợt 3 · Vệ binh thiết giáp', list: ['warrior', 'minion', 'warrior', 'minion', 'warrior', 'warrior', 'minion', 'warrior'], gap: 1.2 },
+  { name: 'Đợt 4 · Binh đoàn ma thuật', list: ['warrior', 'mage', 'rogue', 'warrior', 'mage', 'rogue', 'warrior', 'mage', 'rogue', 'mage', 'warrior'], gap: 0.98 },
+  { name: 'Đợt 5 · BOSS Thành Cổ', list: ['warrior', 'mage', 'warrior', 'mage', 'boss', 'warrior', 'mage'], gap: 1.2 },
 ];
 
 let activeCleanup = null;
@@ -87,11 +98,16 @@ export async function mountTd3d(el, ctx) {
     return;
   }
 
+  const mapDef = getTdMapDef(ctx.mapId || TD_MAPS[0].id);
+  const mapIdx = TD_MAPS.findIndex((m) => m.id === mapDef.id);
+  const nextMap = TD_MAPS[(mapIdx + 1) % TD_MAPS.length];
+
   const st = {
     lives: 10,
-    gold: 110,
+    gold: 115,
     wave: 0,
     waveActive: false,
+    waveCountdown: 14, // Đếm lùi tự động giữa các đợt (giây)
     spawnQueue: [],
     spawnTimer: 0,
     speed: 1,
@@ -99,6 +115,7 @@ export async function mountTd3d(el, ctx) {
     over: false,
     won: false,
     selectedSlot: null,
+    panelMode: 'quiz', // 'quiz' | 'slot' | 'traps' | 'upgrades'
     ultCharge: 0,
     ultModal: false,
     ultMode: SR ? 'mic' : 'type',
@@ -113,16 +130,26 @@ export async function mountTd3d(el, ctx) {
     question: buildTdQuestion(pool),
     qLocked: false,
     rewarded: false,
-    toastText: '',
     toastUntil: 0,
   };
 
   const towers = new Map();
   const enemies = [];
   const projectiles = [];
+  const trapsOnPath = [];
+  const boulders = [];
   const effects = [];
   let actorsReady = false;
   let mobsReady = false;
+
+  // Giá tháp tăng dần theo số tháp cùng hệ đã xây + theo số đợt đã qua
+  function towerCost(type) {
+    const spec = TOWERS[type];
+    let same = 0;
+    for (const tw of towers.values()) if (tw.type === type) same++;
+    const waveTax = Math.max(0, st.wave - 1) * 10;
+    return Math.round(spec.baseCost * (1 + same * 0.25)) + waveTax;
+  }
 
   const wrap = document.createElement('div');
   wrap.className = 'td-wrap';
@@ -130,9 +157,9 @@ export async function mountTd3d(el, ctx) {
     <div class="td-stage" id="td-stage">
       <div class="td-hud">
         <span class="td-pill" id="td-lives">❤️ 10</span>
-        <span class="td-pill" id="td-gold">🪙 110</span>
+        <span class="td-pill" id="td-gold">🪙 115</span>
         <span class="td-pill" id="td-wave">🌊 0/${WAVES.length}</span>
-        <span class="td-pill" id="td-acc">🎯 0/0</span>
+        <span class="td-pill" id="td-map-pill">${mapDef.em} ${esc(mapDef.name)}</span>
         <span style="flex:1"></span>
         <button class="td-btn-sm" id="td-speed">1x</button>
         <button class="td-btn-sm" id="td-exit">← Thoát</button>
@@ -140,7 +167,7 @@ export async function mountTd3d(el, ctx) {
       <div class="td-toast" id="td-toast" style="display:none"></div>
       <div class="td-wave-bar">
         <button class="td-ult-btn" id="td-ult" disabled>⚡ Chiêu cuối 0%</button>
-        <button class="td-start-wave" id="td-start-wave">▶ Bắt đầu Đợt 1</button>
+        <button class="td-start-wave" id="td-start-wave">▶ Gọi Đợt 1 (14s)</button>
       </div>
     </div>
     <div class="td-panel" id="td-panel"></div>
@@ -154,27 +181,25 @@ export async function mountTd3d(el, ctx) {
   const livesEl = wrap.querySelector('#td-lives');
   const goldEl = wrap.querySelector('#td-gold');
   const waveEl = wrap.querySelector('#td-wave');
-  const accEl = wrap.querySelector('#td-acc');
   const speedBtn = wrap.querySelector('#td-speed');
   const exitBtn = wrap.querySelector('#td-exit');
   const ultBtn = wrap.querySelector('#td-ult');
   const startWaveBtn = wrap.querySelector('#td-start-wave');
 
-  function showToast(msg, ms = 1800) {
-    st.toastText = msg;
+  function showToast(msg, ms = 1900) {
     st.toastUntil = performance.now() + ms;
     toastEl.textContent = msg;
     toastEl.style.display = 'block';
   }
 
-  // Cảnh ban ngày tươi sáng đồng bộ Thế giới 3D (world3d.js)
+  // Cảnh 3D theo đúng chủ đề của bản đồ hiện tại
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xb9dbf2);
-  scene.fog = new THREE.Fog(0xc6e2f5, 25, 58);
+  scene.background = new THREE.Color(mapDef.sky);
+  scene.fog = new THREE.Fog(mapDef.fog, 25, 58);
 
   const camera = new THREE.PerspectiveCamera(40, Math.max(1, stageEl.clientWidth) / Math.max(1, stageEl.clientHeight), 0.1, 90);
-  camera.position.set(0, 17.8, 15.2);
-  camera.lookAt(0, 0.3, 0.1);
+  camera.position.set(0, 18.2, 15.6);
+  camera.lookAt(0, 0.2, 0.0);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -184,9 +209,9 @@ export async function mountTd3d(el, ctx) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   stageEl.insertBefore(renderer.domElement, stageEl.firstChild);
 
-  const hemi = new THREE.HemisphereLight(0xf0f7ff, 0x6b8e5a, 0.95);
+  const hemi = new THREE.HemisphereLight(mapDef.hemiTop, mapDef.hemiBot, 0.95);
   scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xfff5e0, 1.3);
+  const sun = new THREE.DirectionalLight(mapDef.sunColor, mapDef.sunInt);
   sun.position.set(11, 20, 12);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
@@ -201,11 +226,10 @@ export async function mountTd3d(el, ctx) {
 
   const shadowTex = blobTex();
   const spriteGlowTex = glowTex();
-  const map = buildTdMap(scene);
+  const map = buildTdMap(scene, mapDef.id);
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
 
-  // Nạp đầy đủ nhân vật & quái KayKit 3D giống world3d.js (loadMobs phải chạy sau loadActors để có CLIPS/ARMS)
   loadActors(['rogue', 'mage', 'barbarian']).then(() => {
     actorsReady = true;
     for (const tw of towers.values()) {
@@ -215,6 +239,10 @@ export async function mountTd3d(el, ctx) {
   }).then(() => {
     mobsReady = true;
   }).catch(() => {});
+
+  function tagSlotHit(obj, slotId) {
+    obj.traverse((m) => { if (m.isMesh) m.userData = { ...(m.userData || {}), slotId }; });
+  }
 
   function attachHeroToTower(tw) {
     const spec = TOWERS[tw.type];
@@ -233,21 +261,38 @@ export async function mountTd3d(el, ctx) {
     if (!actor?.obj) actor = makeFallbackMesh(spec.color, 1.45);
     if (tw.heroObj) tw.group.remove(tw.heroObj);
     actor.obj.position.set(0, spec.heroY, 0);
+    tagSlotHit(actor.obj, tw.slotId);
     tw.group.add(actor.obj);
     tw.heroObj = actor.obj;
     tw.actor = actor;
     tw.fallback = fallback;
   }
 
-  function createTower(slot, type) {
+  function updateTowerStars(tw) {
+    if (tw.starGroup) { tw.group.remove(tw.starGroup); tw.starGroup = null; }
+    if (tw.level < 2) return;
+    const sg = new THREE.Group();
+    const n = tw.level - 1;
+    const starMat = new THREE.MeshBasicMaterial({ color: tw.level === 3 ? 0xfacc15 : 0x38bdf8 });
+    for (let i = 0; i < n; i++) {
+      const s = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 0), starMat);
+      const a = (i / n) * Math.PI * 2;
+      s.position.set(Math.cos(a) * 0.55, 2.75, Math.sin(a) * 0.55);
+      sg.add(s);
+    }
+    tw.group.add(sg);
+    tw.starGroup = sg;
+  }
+
+  function createTower(slot, type, paidCost) {
     const spec = TOWERS[type];
     const group = new THREE.Group();
     group.position.set(slot.x, 0.08, slot.z);
     scene.add(group);
 
-    // Đế tháp 3D dựng bằng Blender (td_base_archer / td_base_frost / td_base_cannon)
     const baseMesh = cloneTdProp(spec.baseProp, 1.0);
     if (baseMesh) {
+      tagSlotHit(baseMesh, slot.id);
       group.add(baseMesh);
     } else {
       const fb = new THREE.Mesh(
@@ -256,10 +301,10 @@ export async function mountTd3d(el, ctx) {
       );
       fb.position.y = 0.48;
       fb.castShadow = true;
+      fb.userData = { slotId: slot.id };
       group.add(fb);
     }
 
-    // Vòng hào quang cấp độ / Overcharge dưới chân tháp
     const aura = new THREE.Mesh(
       new THREE.RingGeometry(0.86, 1.04, 24),
       new THREE.MeshBasicMaterial({ color: spec.color, side: THREE.DoubleSide, transparent: true, opacity: 0.78 }),
@@ -270,7 +315,7 @@ export async function mountTd3d(el, ctx) {
 
     const tw = {
       slotId: slot.id, x: slot.x, z: slot.z, type, level: 1, cd: 0,
-      group, heroObj: null, actor: null, aura, fallback: true, spent: spec.cost,
+      group, heroObj: null, actor: null, aura, starGroup: null, fallback: true, spent: paidCost,
     };
     attachHeroToTower(tw);
     towers.set(slot.id, tw);
@@ -279,6 +324,7 @@ export async function mountTd3d(el, ctx) {
 
   function spawnEnemy(kind) {
     const spec = MOB_TYPES[kind] || MOB_TYPES.minion;
+    const hpScale = 1 + mapIdx * 0.12; // Màn sau quái khoẻ hơn chút
     let actor = null;
     if (mobsReady) {
       try {
@@ -292,11 +338,10 @@ export async function mountTd3d(el, ctx) {
     if (!actor?.obj) actor = makeFallbackMesh(spec.color, spec.h, !!spec.boss);
 
     const root = new THREE.Group();
-    const start = samplePath(0);
+    const start = map.samplePath(0);
     root.position.copy(start.pos);
     root.add(actor.obj);
 
-    // Bóng tròn tiếp đất như world3d
     const sh = new THREE.Mesh(
       new THREE.PlaneGeometry(spec.boss ? 2.1 : 1.15, spec.boss ? 2.1 : 1.15),
       new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0.6 }),
@@ -317,35 +362,165 @@ export async function mountTd3d(el, ctx) {
 
     scene.add(root);
 
+    const maxHp = Math.round(spec.hp * hpScale);
     const hpBar = makeHpBar(!!spec.boss);
     hpBar.group.position.set(start.pos.x, spec.h + 0.5, start.pos.z);
     scene.add(hpBar.group);
 
     enemies.push({
-      kind, spec, dist: 0, hp: spec.hp, maxHp: spec.hp, slowTimer: 0, stunTimer: 0,
+      kind, spec, dist: 0, hp: maxHp, maxHp, slowTimer: 0, stunTimer: 0,
       mesh: root, actor, hpBar, dead: false,
     });
   }
 
+  // === Hệ thống Hiệu ứng 3D (VFX) ===
   function spawnFxRing(x, z, color, maxScale = 2.0, dur = 0.35) {
     const ring = new THREE.Mesh(
-      new THREE.RingGeometry(0.3, 0.55, 24),
-      new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, transparent: true, opacity: 0.9 }),
+      new THREE.RingGeometry(0.28, 0.55, 24),
+      new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, transparent: true, opacity: 0.92 }),
     );
     ring.rotation.x = -Math.PI / 2;
-    ring.position.set(x, 0.25, z);
+    ring.position.set(x, 0.22, z);
     scene.add(ring);
     effects.push({ mesh: ring, t: 0, dur, maxScale });
   }
 
+  function spawnIceSpikes(x, z) {
+    const g = new THREE.Group();
+    const mat = new THREE.MeshStandardMaterial({ color: 0x7dd3fc, emissive: 0x0284c7, emissiveIntensity: 0.65, transparent: true, opacity: 0.92 });
+    for (let i = 0; i < 4; i++) {
+      const a = (i / 4) * Math.PI * 2;
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.95, 5), mat);
+      cone.position.set(Math.cos(a) * 0.32, 0.45, Math.sin(a) * 0.32);
+      cone.rotation.z = Math.cos(a) * 0.28;
+      cone.rotation.x = Math.sin(a) * 0.28;
+      g.add(cone);
+    }
+    g.position.set(x, 0.05, z);
+    scene.add(g);
+    effects.push({ mesh: g, t: 0, dur: 0.55, isGroup: true, mat });
+  }
+
+  function spawnFirePillar(x, z, radius = 2.0) {
+    spawnFxRing(x, z, 0xf97316, radius, 0.36);
+    spawnFxRing(x, z, 0xfef08a, radius * 0.65, 0.28);
+    const mat = new THREE.MeshBasicMaterial({ color: 0xfb923c, transparent: true, opacity: 0.88 });
+    const pillar = new THREE.Mesh(new THREE.ConeGeometry(radius * 0.48, 2.8, 8), mat);
+    pillar.position.set(x, 1.35, z);
+    scene.add(pillar);
+    effects.push({ mesh: pillar, t: 0, dur: 0.36, maxScale: 0.4, isBeam: true });
+  }
+
+  function spawnCritStar(x, y, z) {
+    const sp = new THREE.Sprite(
+      new THREE.SpriteMaterial({ map: spriteGlowTex, color: 0xfef08a, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }),
+    );
+    sp.position.set(x, y, z);
+    sp.scale.setScalar(1.35);
+    scene.add(sp);
+    effects.push({ mesh: sp, t: 0, dur: 0.28, maxScale: 1.5 });
+  }
+
   function spawnLightningBeam(x, z) {
     const beam = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.14, 0.32, 9.5, 6),
-      new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.92 }),
+      new THREE.CylinderGeometry(0.14, 0.34, 10, 6),
+      new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.94 }),
     );
-    beam.position.set(x, 4.75, z);
+    beam.position.set(x, 5.0, z);
     scene.add(beam);
-    effects.push({ mesh: beam, t: 0, dur: 0.38, maxScale: 0.25, isBeam: true });
+    effects.push({ mesh: beam, t: 0, dur: 0.42, maxScale: 0.25, isBeam: true });
+  }
+
+  // === Hệ thống 5 Bẫy & Đạo cụ chiến trường ===
+  function deployTrap(trapId) {
+    const spec = TRAPS[trapId];
+    if (!spec || st.gold < spec.cost) return;
+    st.gold -= spec.cost;
+
+    if (trapId === 'boulder') {
+      // Thả Đá Lăn khổng lồ lăn ngược từ Cổng Thành dọc theo toàn bộ đường đi!
+      const bMesh = cloneTdProp('rockA', 1.35) || new THREE.Mesh(
+        new THREE.DodecahedronGeometry(0.75, 0),
+        new THREE.MeshStandardMaterial({ color: 0x78716c, roughness: 0.9 }),
+      );
+      const start = map.samplePath(map.totalLen - 0.5);
+      bMesh.position.set(start.pos.x, 0.72, start.pos.z);
+      scene.add(bMesh);
+      boulders.push({ mesh: bMesh, dist: map.totalLen - 0.5, speed: 6.2, hitIds: new Set() });
+      showToast('🪨 Thả Đá Lăn từ Cổng Thành nghiền nát đường đi!', 2000);
+      updateHud();
+      renderPanel();
+      return;
+    }
+
+    // Tìm vị trí mục tiêu: ưu tiên quái dẫn đầu, nếu chưa có quái thì đặt ở 45% đường đi
+    const alive = enemies.filter((e) => !e.dead).sort((a, b) => b.dist - a.dist);
+    const targetDist = alive.length ? Math.min(map.totalLen - 1.2, alive[0].dist + (trapId === 'bomb' ? 0.3 : 1.4)) : map.totalLen * 0.42;
+    const pt = map.samplePath(targetDist);
+
+    if (trapId === 'bomb') {
+      spawnFirePillar(pt.pos.x, pt.pos.z, 2.8);
+      let hits = 0;
+      for (const en of enemies) {
+        if (en.dead) continue;
+        if (Math.hypot(en.mesh.position.x - pt.pos.x, en.mesh.position.z - pt.pos.z) <= 2.9) {
+          hits++;
+          en.hp -= 135;
+          if (en.hp <= 0) killEnemy(en);
+        }
+      }
+      showToast(`💣 Bom Lửa nổ trúng ${hits} quái!`, 1800);
+      updateHud();
+      renderPanel();
+      return;
+    }
+
+    // Các bẫy đặt trên đường: slow / freeze / pit
+    const g = new THREE.Group();
+    if (trapId === 'slow') {
+      const pad = new THREE.Mesh(
+        new THREE.CircleGeometry(0.95, 18),
+        new THREE.MeshBasicMaterial({ color: 0x84cc16, transparent: true, opacity: 0.72, side: THREE.DoubleSide }),
+      );
+      pad.rotation.x = -Math.PI / 2;
+      pad.position.y = 0.11;
+      g.add(pad);
+    } else if (trapId === 'freeze') {
+      const pad = new THREE.Mesh(
+        new THREE.CircleGeometry(0.95, 6),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.8, side: THREE.DoubleSide }),
+      );
+      pad.rotation.x = -Math.PI / 2;
+      pad.position.y = 0.11;
+      const cry = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.35, 0),
+        new THREE.MeshStandardMaterial({ color: 0x7dd3fc, emissive: 0x0284c7, emissiveIntensity: 0.7 }),
+      );
+      cry.position.y = 0.4;
+      g.add(pad, cry);
+    } else {
+      // pit (Bẫy Sập hố chông)
+      const hole = new THREE.Mesh(
+        new THREE.BoxGeometry(1.35, 0.08, 1.35),
+        new THREE.MeshStandardMaterial({ color: 0x1e1b18, roughness: 1 }),
+      );
+      hole.position.y = 0.09;
+      g.add(hole);
+      const spikeMat = new THREE.MeshStandardMaterial({ color: 0xd6d3d1, metalness: 0.6, roughness: 0.3 });
+      for (const sx of [-0.35, 0.35]) {
+        for (const sz of [-0.35, 0.35]) {
+          const sp = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.38, 4), spikeMat);
+          sp.position.set(sx, 0.24, sz);
+          g.add(sp);
+        }
+      }
+    }
+    g.position.set(pt.pos.x, 0, pt.pos.z);
+    scene.add(g);
+    trapsOnPath.push({ type: trapId, mesh: g, x: pt.pos.x, z: pt.pos.z, charges: trapId === 'slow' ? 3 : 1, cooldown: 0 });
+    showToast(`${spec.em} Đã đặt ${spec.name} lên đường!`, 1600);
+    updateHud();
+    renderPanel();
   }
 
   function triggerUltimateStrike() {
@@ -354,11 +529,11 @@ export async function mountTd3d(el, ctx) {
     for (const en of enemies) {
       if (en.dead) continue;
       hitCount++;
-      const dmg = en.spec.boss ? 160 : 120;
+      const dmg = en.spec.boss ? 175 : 135;
       en.hp -= dmg;
-      en.stunTimer = Math.max(en.stunTimer, en.spec.boss ? 2.5 : 1.8);
+      en.stunTimer = Math.max(en.stunTimer, en.spec.boss ? 2.6 : 1.8);
       spawnLightningBeam(en.mesh.position.x, en.mesh.position.z);
-      spawnFxRing(en.mesh.position.x, en.mesh.position.z, 0xfacc15, 2.4, 0.45);
+      spawnFxRing(en.mesh.position.x, en.mesh.position.z, 0xfacc15, 2.5, 0.45);
       if (en.hp <= 0) killEnemy(en);
     }
     showToast(`⚡ Mưa Sét Chiêu Cuối! Trúng ${hitCount} quái`, 2200);
@@ -375,14 +550,18 @@ export async function mountTd3d(el, ctx) {
     updateHud();
   }
 
-  function startNextWave() {
+  function startNextWave(earlyBonus = false) {
     if (st.waveActive || st.over || st.wave >= WAVES.length) return;
+    if (earlyBonus && st.waveCountdown > 1.5) {
+      st.gold += 15;
+    }
     const w = WAVES[st.wave];
     st.wave += 1;
     st.waveActive = true;
+    st.waveCountdown = 0;
     st.spawnQueue = w.list.slice();
     st.spawnTimer = 0.2;
-    showToast(`${w.name}`, 2000);
+    showToast(earlyBonus ? `⚡ Gọi sớm +15 🪙 · ${w.name}` : `${w.name}`, 2000);
     updateHud();
   }
 
@@ -399,19 +578,22 @@ export async function mountTd3d(el, ctx) {
     modal.innerHTML = `
       <div class="td-card">
         <div style="font-size:2.3rem">${won ? '🏆' : '🛡️'}</div>
-        <h3 style="margin:0">${won ? 'Chiến thắng Thủ Thành 3D!' : `Dừng ở Đợt ${st.wave}/${WAVES.length}`}</h3>
+        <h3 style="margin:0">${won ? `Thắng ${mapDef.em} ${esc(mapDef.name)}!` : `Dừng ở Đợt ${st.wave}/${WAVES.length}`}</h3>
         <div class="small" style="color:#cbd5e1">
           Đúng <b>${st.correct}/${st.answered}</b> câu (${Math.round(acc * 100)}%) · Còn <b>${st.lives} ❤️</b>
         </div>
         <div id="td-reward-line" class="small" style="color:#fde047;font-weight:700">Đang tính thưởng…</div>
         <div class="row" style="margin-top:4px">
-          <button class="btn grow" id="td-replay">Chơi lại</button>
-          <button class="btn ghost grow" id="td-done">Về Trò chơi</button>
+          ${won ? `<button class="btn grow" id="td-next-map">🗺️ Màn tiếp: ${nextMap.em} ${esc(nextMap.name)}</button>` : '<button class="btn grow" id="td-replay">Chơi lại</button>'}
+          <button class="btn ghost" id="td-done">Về Trò chơi</button>
         </div>
       </div>
     `;
     wrap.appendChild(modal);
-    modal.querySelector('#td-replay').onclick = () => { stopTd3d(); mountTd3d(el, ctx); };
+    const nextBtn = modal.querySelector('#td-next-map');
+    if (nextBtn) nextBtn.onclick = () => { stopTd3d(); ctx.onMapChange?.(nextMap.id); mountTd3d(el, { ...ctx, mapId: nextMap.id }); };
+    const replayBtn = modal.querySelector('#td-replay');
+    if (replayBtn) replayBtn.onclick = () => { stopTd3d(); mountTd3d(el, ctx); };
     modal.querySelector('#td-done').onclick = () => { stopTd3d(); ctx.goBack?.(); };
 
     if (!st.rewarded && ctx.onFinish) {
@@ -428,7 +610,6 @@ export async function mountTd3d(el, ctx) {
     livesEl.textContent = `❤️ ${st.lives}`;
     goldEl.textContent = `🪙 ${st.gold}`;
     waveEl.textContent = `🌊 ${st.wave}/${WAVES.length}`;
-    accEl.textContent = `🎯 ${st.correct}/${st.answered}`;
     speedBtn.textContent = `${st.speed}x`;
     const pct = Math.min(100, Math.round(st.ultCharge));
     ultBtn.disabled = pct < 100 || st.over;
@@ -437,7 +618,8 @@ export async function mountTd3d(el, ctx) {
       startWaveBtn.style.display = 'none';
     } else if (st.wave < WAVES.length && !st.over) {
       startWaveBtn.style.display = 'inline-block';
-      startWaveBtn.textContent = `▶ Bắt đầu Đợt ${st.wave + 1}`;
+      const sec = Math.max(0, Math.ceil(st.waveCountdown));
+      startWaveBtn.textContent = `▶ Đợt ${st.wave + 1} (${sec}s · +15🪙)`;
     } else {
       startWaveBtn.style.display = 'none';
     }
@@ -445,37 +627,42 @@ export async function mountTd3d(el, ctx) {
 
   function renderPanel() {
     if (st.over) return;
-    if (st.selectedSlot) {
-      const slot = SLOTS.find((s) => s.id === st.selectedSlot);
+
+    // 1. Chế độ chọn Ô xây / Nâng cấp tháp
+    if (st.panelMode === 'slot' && st.selectedSlot) {
+      const slot = map.slots.find((s) => s.id === st.selectedSlot);
       const tw = towers.get(st.selectedSlot);
       if (!tw) {
         panelEl.innerHTML = `
           <div class="td-qhead">
-            <span class="td-qbadge">🏗️ Chọn tháp để xây (Ô ${slot.id.toUpperCase()})</span>
-            <button class="td-btn-sm" id="td-close-slot">Về câu hỏi</button>
+            <span class="td-qbadge">🏗️ Xây tháp (Ô ${slot.id.toUpperCase()})</span>
+            <button class="td-btn-sm" id="td-back-quiz">Về câu hỏi</button>
           </div>
           <div class="td-build-grid">
-            ${Object.values(TOWERS).map((t) => `
-              <button class="td-tower-btn" data-td-build="${t.id}" ${st.gold < t.cost ? 'disabled' : ''}>
-                <span style="font-size:1.35rem">${t.em}</span>
+            ${Object.values(TOWERS).map((t) => {
+              const cost = towerCost(t.id);
+              return `<button class="td-tower-btn" data-td-build="${t.id}" ${st.gold < cost ? 'disabled' : ''}>
+                <span style="font-size:1.3rem">${t.em}</span>
                 <b>${t.name}</b>
-                <small>🪙 ${t.cost} · ${t.skillLabel}</small>
-                <small>${t.desc}</small>
-              </button>`).join('')}
+                <small style="color:#fde047">🪙 ${cost}</small>
+                <small>${t.skillLabel}</small>
+              </button>`;
+            }).join('')}
           </div>
-          <div class="small" style="color:#94a3b8;text-align:center">Thiếu vàng? Đóng bảng này và trả lời nhanh câu hỏi IELTS để kiếm +25 🪙 mỗi câu!</div>
+          <div class="small" style="color:#94a3b8;text-align:center">Giá tháp tăng nhẹ theo số lượng & số đợt · Trả lời IELTS để kiếm +25 🪙/câu!</div>
         `;
-        panelEl.querySelector('#td-close-slot').onclick = () => { st.selectedSlot = null; map.hideRange(); renderPanel(); };
+        panelEl.querySelector('#td-back-quiz').onclick = () => { st.panelMode = 'quiz'; st.selectedSlot = null; map.hideRange(); renderPanel(); };
         panelEl.querySelectorAll('[data-td-build]').forEach((b) => {
           b.onclick = () => {
             const tId = b.dataset.tdBuild;
-            const spec = TOWERS[tId];
-            if (!spec || st.gold < spec.cost) return;
-            st.gold -= spec.cost;
-            createTower(slot, tId);
+            const cost = towerCost(tId);
+            if (st.gold < cost) return;
+            st.gold -= cost;
+            createTower(slot, tId, cost);
+            st.panelMode = 'quiz';
             st.selectedSlot = null;
             map.hideRange();
-            showToast(`Đã xây ${spec.em} ${spec.name}!`);
+            showToast(`Đã xây ${TOWERS[tId].em} ${TOWERS[tId].name} (-${cost} 🪙)`);
             updateHud();
             renderPanel();
           };
@@ -488,15 +675,16 @@ export async function mountTd3d(el, ctx) {
         panelEl.innerHTML = `
           <div class="td-qhead">
             <span class="td-qbadge">${spec.em} ${spec.name} · Lv.${tw.level}</span>
-            <button class="td-btn-sm" id="td-close-slot">Về câu hỏi</button>
+            <button class="td-btn-sm" id="td-back-quiz">Về câu hỏi</button>
           </div>
-          <div class="small" style="color:#cbd5e1">Sát thương: <b>${spec.dmg[tw.level - 1]}</b> · Tầm: <b>${spec.range[tw.level - 1]}m</b> · Hệ: <b>${spec.skillLabel}</b></div>
+          <div class="small" style="color:#cbd5e1">Sát thương: <b>${spec.dmg[tw.level - 1]}</b> · Tầm: <b>${spec.range[tw.level - 1]}m</b></div>
+          <div class="small" style="color:#7dd3fc">✨ Skill: ${spec.skillDesc}</div>
           <div class="row">
             ${canUp ? `<button class="btn grow" id="td-up" ${st.gold < upCost ? 'disabled' : ''}>⬆️ Nâng Lv.${tw.level + 1} (🪙 ${upCost})</button>` : '<button class="btn grow" disabled>⭐ Đã tối đa Lv.3</button>'}
             <button class="btn ghost" id="td-sell">💰 Bán (+${sellVal})</button>
           </div>
         `;
-        panelEl.querySelector('#td-close-slot').onclick = () => { st.selectedSlot = null; map.hideRange(); renderPanel(); };
+        panelEl.querySelector('#td-back-quiz').onclick = () => { st.panelMode = 'quiz'; st.selectedSlot = null; map.hideRange(); renderPanel(); };
         const upBtn = panelEl.querySelector('#td-up');
         if (upBtn) upBtn.onclick = () => {
           if (!canUp || st.gold < upCost) return;
@@ -504,6 +692,8 @@ export async function mountTd3d(el, ctx) {
           tw.spent += upCost;
           tw.level += 1;
           tw.group.scale.setScalar(1 + (tw.level - 1) * 0.1);
+          updateTowerStars(tw);
+          spawnFxRing(tw.x, tw.z, 0xfacc15, 2.2, 0.4);
           showToast(`⬆️ ${spec.name} lên Lv.${tw.level}!`);
           map.showRange(tw.x, tw.z, spec.range[tw.level - 1]);
           updateHud();
@@ -513,6 +703,7 @@ export async function mountTd3d(el, ctx) {
           st.gold += sellVal;
           scene.remove(tw.group);
           towers.delete(tw.slotId);
+          st.panelMode = 'quiz';
           st.selectedSlot = null;
           map.hideRange();
           showToast(`💰 Đã bán ${spec.name} (+${sellVal} 🪙)`);
@@ -523,14 +714,62 @@ export async function mountTd3d(el, ctx) {
       return;
     }
 
+    // 2. Chế độ nâng cấp nhanh mọi tháp đang có (1 chạm)
+    if (st.panelMode === 'upgrades') {
+      const list = [...towers.values()];
+      panelEl.innerHTML = `
+        <div class="td-qhead">
+          <span class="td-qbadge">⬆️ Nâng cấp Tháp (${list.length} tháp)</span>
+          <button class="td-btn-sm" id="td-back-quiz">Về câu hỏi</button>
+        </div>
+        ${list.length ? `<div class="td-opts">${list.map((tw) => {
+          const sp = TOWERS[tw.type];
+          const up = tw.level < 3 ? `⬆️ Lv.${tw.level + 1} (🪙 ${sp.upCost[tw.level - 1]})` : '⭐ MAX Lv.3';
+          return `<button class="td-opt" data-td-pick-tw="${tw.slotId}">${sp.em} ${sp.name} Lv.${tw.level}<br><small style="color:#fde047">${up}</small></button>`;
+        }).join('')}</div>` : '<div class="small" style="color:#94a3b8;text-align:center;padding:12px">Chưa có tháp nào — bấm 🏗️ Xây tháp để đặt tháp đầu tiên!</div>'}
+      `;
+      panelEl.querySelector('#td-back-quiz').onclick = () => { st.panelMode = 'quiz'; map.hideRange(); renderPanel(); };
+      panelEl.querySelectorAll('[data-td-pick-tw]').forEach((b) => {
+        b.onclick = () => selectSlot(b.dataset.tdPickTw);
+      });
+      return;
+    }
+
+    // 3. Chế độ mua Bẫy & Đạo cụ chiến trường (5 loại)
+    if (st.panelMode === 'traps') {
+      panelEl.innerHTML = `
+        <div class="td-qhead">
+          <span class="td-qbadge">💣 Bẫy & Đạo cụ (🪙 ${st.gold})</span>
+          <button class="td-btn-sm" id="td-back-quiz">Về câu hỏi</button>
+        </div>
+        <div class="td-trap-grid">
+          ${Object.values(TRAPS).map((tr) => `
+            <button class="td-tower-btn" data-td-trap="${tr.id}" ${st.gold < tr.cost ? 'disabled' : ''}>
+              <span style="font-size:1.2rem">${tr.em}</span>
+              <b>${tr.name}</b>
+              <small style="color:#fde047">🪙 ${tr.cost}</small>
+              <small>${tr.desc}</small>
+            </button>`).join('')}
+        </div>
+      `;
+      panelEl.querySelector('#td-back-quiz').onclick = () => { st.panelMode = 'quiz'; renderPanel(); };
+      panelEl.querySelectorAll('[data-td-trap]').forEach((b) => {
+        b.onclick = () => deployTrap(b.dataset.tdTrap);
+      });
+      return;
+    }
+
+    // 4. Mặc định: Bảng câu hỏi Hybrid IELTS 4 lựa chọn + thanh công cụ nhanh (Xây / Nâng / Bẫy)
     const q = st.question;
     if (!q) return;
     panelEl.innerHTML = `
       <div class="td-qhead">
         <span class="td-qbadge">${esc(q.badge)}</span>
-        <div style="display:flex;gap:6px">
-          ${q.speakText ? '<button class="td-btn-sm" id="td-say">🔊 Nghe</button>' : ''}
-          <button class="td-btn-sm" id="td-quick-slot">🏗️ Xây tháp</button>
+        <div style="display:flex;gap:5px">
+          ${q.speakText ? '<button class="td-btn-sm" id="td-say">🔊</button>' : ''}
+          <button class="td-btn-sm" id="td-quick-slot">🏗️ Xây</button>
+          <button class="td-btn-sm" id="td-open-up">⬆️ Nâng</button>
+          <button class="td-btn-sm" id="td-open-traps">💣 Bẫy</button>
         </div>
       </div>
       <div class="td-qprompt">${esc(q.prompt)}</div>
@@ -544,9 +783,11 @@ export async function mountTd3d(el, ctx) {
     if (q.kind === 'frost' && q.speakText) speak(q.speakText);
 
     panelEl.querySelector('#td-quick-slot').onclick = () => {
-      const free = SLOTS.find((s) => !towers.has(s.id)) || SLOTS[0];
+      const free = map.slots.find((s) => !towers.has(s.id)) || map.slots[0];
       selectSlot(free.id);
     };
+    panelEl.querySelector('#td-open-up').onclick = () => { st.panelMode = 'upgrades'; renderPanel(); };
+    panelEl.querySelector('#td-open-traps').onclick = () => { st.panelMode = 'traps'; renderPanel(); };
 
     panelEl.querySelectorAll('[data-td-opt]').forEach((b) => {
       b.onclick = () => {
@@ -576,26 +817,34 @@ export async function mountTd3d(el, ctx) {
           if (st.over) return;
           st.qLocked = false;
           st.question = buildTdQuestion(pool);
-          if (!st.selectedSlot) renderPanel();
+          if (st.panelMode === 'quiz') renderPanel();
         }, ok ? 450 : 1100);
       };
     });
   }
 
+  // === Chiêu cuối Phát âm (đã sửa đọc đúng rec.done.alts + phản hồi tức thì đúng/sai/lỗi micro) ===
   function openUltimateModal() {
     if (st.ultCharge < 100 || st.over || st.ultModal) return;
     st.ultModal = true;
     st.paused = true;
     st.ultChallenge = buildUltimateChallenge(pool);
     const ch = st.ultChallenge;
+    let feedbackHtml = '<span style="color:#94a3b8">Bấm nút Micro, đọc rõ 1 lần rồi dừng (ngưỡng ≥ 75%)</span>';
+    let micTimer = null;
 
     const modal = document.createElement('div');
     modal.className = 'td-modal';
     modal.id = 'td-ult-modal';
 
-    const closeModal = () => {
+    const stopActiveMic = () => {
+      if (micTimer) { clearTimeout(micTimer); micTimer = null; }
       if (st.micStop) { try { st.micStop(); } catch { } st.micStop = null; }
       st.ultListening = false;
+    };
+
+    const closeModal = () => {
+      stopActiveMic();
       st.ultModal = false;
       st.paused = false;
       modal.remove();
@@ -605,7 +854,7 @@ export async function mountTd3d(el, ctx) {
       const useMic = st.ultMode === 'mic' && SR;
       modal.innerHTML = `
         <div class="td-card">
-          <div style="font-size:1.7rem">⚡ CHIÊU CUỐI · MƯA SÉT</div>
+          <div style="font-size:1.55rem;font-weight:800">⚡ CHIÊU CUỐI · MƯA SÉT</div>
           <div class="small" style="color:#94a3b8">${useMic ? 'Đọc chuẩn từ dưới đây bằng Micro để gọi Sét dọn quái' : 'Chế độ yên tĩnh: Gõ chính xác từ tiếng Anh (không gợi ý)'}</div>
           <div style="font-size:1.45rem;font-weight:800;color:#fde047">${useMic ? esc(ch.front) : esc(ch.back || 'Gõ từ tiếng Anh')}</div>
           <div class="small" style="color:#cbd5e1">${useMic ? `${esc(ch.ipa)} · ${esc(ch.back)}` : `Nghe phát âm để nhớ mặt chữ (${ch.front.length} ký tự)`}</div>
@@ -614,12 +863,12 @@ export async function mountTd3d(el, ctx) {
             <button class="td-btn-sm" id="td-ult-toggle">${useMic ? '⌨️ Chuyển sang Gõ từ' : (SR ? '🎙️ Chuyển sang Micro' : '⌨️ Chế độ Gõ từ')}</button>
           </div>
           ${useMic ? `
-            <button class="btn" id="td-ult-mic">${st.ultListening ? '⏹️ Đang nghe…' : '🎙️ Bấm để đọc'}</button>
-            <div class="small" id="td-ult-msg" style="color:#94a3b8">Ngưỡng đạt: ≥ 75%</div>
+            <button class="btn" id="td-ult-mic">${st.ultListening ? '⏹️ Đang nghe… (bấm để dừng)' : '🎙️ Bấm để đọc'}</button>
+            <div class="small" id="td-ult-msg" style="min-height:34px;line-height:1.35">${feedbackHtml}</div>
           ` : `
             <input class="td-input" id="td-ult-input" placeholder="Gõ từ tiếng Anh..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
             <button class="btn" id="td-ult-submit">⚡ Kích hoạt Chiêu cuối</button>
-            <div class="small" id="td-ult-msg" style="color:#94a3b8"></div>
+            <div class="small" id="td-ult-msg" style="min-height:24px;color:#fda4af"></div>
           `}
           <button class="btn ghost" id="td-ult-cancel">Đóng</button>
         </div>
@@ -627,31 +876,57 @@ export async function mountTd3d(el, ctx) {
       modal.querySelector('#td-ult-say').onclick = () => speak(ch.front);
       modal.querySelector('#td-ult-cancel').onclick = closeModal;
       modal.querySelector('#td-ult-toggle').onclick = () => {
-        if (st.micStop) { try { st.micStop(); } catch { } st.micStop = null; }
-        st.ultListening = false;
+        stopActiveMic();
         st.ultMode = st.ultMode === 'mic' ? 'type' : (SR ? 'mic' : 'type');
         renderUlt();
       };
       if (useMic) {
-        modal.querySelector('#td-ult-mic').onclick = () => {
-          if (st.ultListening) { if (st.micStop) st.micStop(); st.ultListening = false; renderUlt(); return; }
+        modal.querySelector('#td-ult-mic').onclick = async () => {
+          if (st.ultListening) { stopActiveMic(); renderUlt(); return; }
+          stopSpeech();
           st.ultListening = true;
-          const msgEl = modal.querySelector('#td-ult-msg');
-          if (msgEl) msgEl.textContent = '🎙️ Đang nghe bạn đọc…';
-          const rec = recognize({
-            onText: (heard) => {
-              const m = matchWordFuzzy(heard, ch.front);
-              if (m.ok) {
-                st.bySk.pro += 1;
-                closeModal();
-                triggerUltimateStrike();
-              } else if (msgEl) {
-                msgEl.textContent = `🔄 Nghe được “${heard}” (${m.pct}%), đọc lại rõ hơn hoặc bấm ⌨️ Gõ từ!`;
-              }
-            },
-          });
-          st.micStop = rec?.stop || null;
-          rec?.done?.then(() => { st.ultListening = false; }).catch(() => { st.ultListening = false; });
+          feedbackHtml = `<span style="color:#7dd3fc">🎙️ Đang nghe bạn đọc <b>“${esc(ch.front)}”</b>… hãy nói rõ rồi dừng!</span>`;
+          renderUlt();
+          try {
+            const rec = recognize({ continuous: false });
+            st.micStop = rec.stop;
+            micTimer = setTimeout(() => { try { rec.stop(); } catch { } }, 6000);
+            const res = await rec.done;
+            stopActiveMic();
+            if (!st.ultModal) return;
+
+            if (res?.error === 'not-allowed' || res?.error === 'service-not-allowed') {
+              feedbackHtml = '<span style="color:#fda4af">🔒 Trình duyệt chưa cấp quyền Micro. Bấm <b>⌨️ Chuyển sang Gõ từ</b> ở trên để dùng ngay!</span>';
+              renderUlt();
+              return;
+            }
+            const alts = (res?.alts || []).filter(Boolean);
+            if (!alts.length) {
+              feedbackHtml = '<span style="color:#fde047">🔇 Chưa nghe rõ giọng bạn — thử đọc to hơn hoặc bấm <b>⌨️ Gõ từ</b>!</span>';
+              renderUlt();
+              return;
+            }
+            let best = { ok: false, pct: 0, heard: alts[0] };
+            for (const alt of alts) {
+              const m = matchWordFuzzy(alt, ch.front);
+              if (m.pct > best.pct) best = { ...m, heard: alt };
+            }
+            if (best.ok) {
+              feedbackHtml = `<span style="color:#86efac">✅ Chuẩn (${best.pct}%)! Máy nghe: <b>“${esc(best.heard)}”</b> — ⚡ KÍCH HOẠT MƯA SÉT!</span>`;
+              renderUlt();
+              st.bySk.pro += 1;
+              setTimeout(() => {
+                if (st.ultModal) { closeModal(); triggerUltimateStrike(); }
+              }, 550);
+            } else {
+              feedbackHtml = `<span style="color:#fda4af">❌ Chưa đúng (${best.pct}%) — máy nghe thành <b>“${esc(best.heard)}”</b>. Đọc lại rõ âm cuối hoặc bấm <b>⌨️ Gõ từ</b>!</span>`;
+              renderUlt();
+            }
+          } catch {
+            stopActiveMic();
+            feedbackHtml = '<span style="color:#fda4af">⚠️ Không mở được Micro lúc này — bấm <b>⌨️ Chuyển sang Gõ từ</b> để dùng ngay!</span>';
+            if (st.ultModal) renderUlt();
+          }
         };
       } else {
         const inp = modal.querySelector('#td-ult-input');
@@ -680,7 +955,8 @@ export async function mountTd3d(el, ctx) {
 
   function selectSlot(slotId) {
     st.selectedSlot = slotId;
-    const slot = SLOTS.find((s) => s.id === slotId);
+    st.panelMode = 'slot';
+    const slot = map.slots.find((s) => s.id === slotId);
     const tw = towers.get(slotId);
     if (slot) {
       const r = tw ? TOWERS[tw.type].range[tw.level - 1] : 2.1;
@@ -700,10 +976,14 @@ export async function mountTd3d(el, ctx) {
       hitTargets.push(s.pad, s.ring);
       if (s.visual) s.visual.traverse((m) => { if (m.isMesh) hitTargets.push(m); });
     }
+    for (const tw of towers.values()) {
+      tw.group.traverse((m) => { if (m.isMesh) hitTargets.push(m); });
+    }
     const hits = raycaster.intersectObjects(hitTargets, false);
     if (hits.length && hits[0].object.userData?.slotId) {
       selectSlot(hits[0].object.userData.slotId);
-    } else if (st.selectedSlot) {
+    } else if (st.panelMode === 'slot') {
+      st.panelMode = 'quiz';
       st.selectedSlot = null;
       map.hideRange();
       renderPanel();
@@ -721,14 +1001,55 @@ export async function mountTd3d(el, ctx) {
   window.addEventListener('resize', onResize);
 
   speedBtn.onclick = () => { st.speed = st.speed === 1 ? 2 : 1; updateHud(); };
-  startWaveBtn.onclick = startNextWave;
+  startWaveBtn.onclick = () => startNextWave(true);
   ultBtn.onclick = openUltimateModal;
   exitBtn.onclick = () => { stopTd3d(); ctx.goBack?.(); };
 
   let rafId = 0;
   let lastT = performance.now();
+  let lastHudSec = -1;
   const tmpPos = new THREE.Vector3();
   const tmpDir = new THREE.Vector3();
+
+  function fireProjectile(tw, target, spec, boosted, extraDelay = 0) {
+    const dmg = spec.dmg[tw.level - 1] * (boosted ? 1.8 : 1);
+    const projGroup = new THREE.Group();
+    if (tw.type === 'archer') {
+      // Mũi tên dài phát sáng
+      const shaft = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.05, 0.05, 0.85, 5),
+        new THREE.MeshBasicMaterial({ color: boosted ? 0xfef08a : 0x38bdf8 }),
+      );
+      shaft.rotation.x = Math.PI / 2;
+      projGroup.add(shaft);
+    } else if (tw.type === 'frost') {
+      // Tinh thể băng xoay
+      const cry = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.22, 0),
+        new THREE.MeshBasicMaterial({ color: 0x7dd3fc }),
+      );
+      projGroup.add(cry);
+    } else {
+      // Cầu lửa
+      const ball = new THREE.Mesh(
+        new THREE.SphereGeometry(0.26, 8, 8),
+        new THREE.MeshBasicMaterial({ color: 0xf97316 }),
+      );
+      projGroup.add(ball);
+    }
+    const halo = new THREE.Sprite(
+      new THREE.SpriteMaterial({ map: spriteGlowTex, color: boosted ? 0xfacc15 : spec.color, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }),
+    );
+    halo.scale.setScalar(tw.type === 'cannon' ? 1.25 : 0.8);
+    projGroup.add(halo);
+    projGroup.position.set(tw.x, spec.heroY + 1.1, tw.z);
+    scene.add(projGroup);
+    projectiles.push({
+      mesh: projGroup, target, dmg, type: tw.type, speed: tw.type === 'archer' ? 16 : 12.5,
+      spec, boosted, level: tw.level, delay: extraDelay, startY: spec.heroY + 1.1, progress: 0,
+      startPos: new THREE.Vector3(tw.x, spec.heroY + 1.1, tw.z),
+    });
+  }
 
   function tick(now) {
     rafId = requestAnimationFrame(tick);
@@ -743,13 +1064,20 @@ export async function mountTd3d(el, ctx) {
     if (!st.paused && !st.over) {
       const dt = rawDt * st.speed;
 
-      // Hiệu ứng tinh thể cổng thành, cổng quái & mây trôi
       map.gateCrystal.rotation.y += dt * 1.6;
       map.gateCrystal.position.y = 3.65 + Math.sin(now * 0.003) * 0.16;
       map.portal.material.opacity = 0.45 + Math.sin(now * 0.005) * 0.18;
       for (let i = 0; i < map.clouds.length; i++) {
         map.clouds[i].position.x += dt * (0.28 + i * 0.08);
         if (map.clouds[i].position.x > 16) map.clouds[i].position.x = -16;
+      }
+
+      // Đếm lùi tự động giữa các đợt
+      if (!st.waveActive && st.wave < WAVES.length) {
+        st.waveCountdown -= rawDt; // đếm theo thời gian thực để người chơi dễ căn
+        const sec = Math.max(0, Math.ceil(st.waveCountdown));
+        if (sec !== lastHudSec) { lastHudSec = sec; updateHud(); }
+        if (st.waveCountdown <= 0) startNextWave(false);
       }
 
       for (const k of ['archer', 'frost', 'cannon']) {
@@ -765,6 +1093,7 @@ export async function mountTd3d(el, ctx) {
         }
       }
 
+      // Cập nhật quái + kích hoạt Bẫy trên đường
       let aliveCount = 0;
       for (const en of enemies) {
         if (en.dead) continue;
@@ -775,10 +1104,10 @@ export async function mountTd3d(el, ctx) {
           en.stunTimer = Math.max(0, en.stunTimer - dt);
           continue;
         }
-        const slowMul = en.slowTimer > 0 ? 0.58 : 1;
+        const slowMul = en.slowTimer > 0 ? 0.52 : 1;
         const hasteMul = st.hasteTimer > 0 ? 1.35 : 1;
         en.dist += en.spec.speed * slowMul * hasteMul * dt;
-        const step = samplePath(en.dist, tmpPos, tmpDir);
+        const step = map.samplePath(en.dist, tmpPos, tmpDir);
         en.mesh.position.copy(step.pos);
         en.mesh.rotation.y = Math.atan2(step.dir.x, step.dir.z);
         en.hpBar.group.position.set(step.pos.x, en.spec.h + 0.5, step.pos.z);
@@ -798,19 +1127,97 @@ export async function mountTd3d(el, ctx) {
         }
       }
 
+      // Kiểm tra Bẫy đặt trên đường
+      for (let i = trapsOnPath.length - 1; i >= 0; i--) {
+        const tr = trapsOnPath[i];
+        if (tr.cooldown > 0) { tr.cooldown -= dt; continue; }
+        let triggered = false;
+        for (const en of enemies) {
+          if (en.dead) continue;
+          if (Math.hypot(en.mesh.position.x - tr.x, en.mesh.position.z - tr.z) <= 1.25) {
+            triggered = true;
+            break;
+          }
+        }
+        if (triggered) {
+          tr.charges -= 1;
+          tr.cooldown = 0.9;
+          if (tr.type === 'slow') {
+            spawnFxRing(tr.x, tr.z, 0x84cc16, 2.5, 0.38);
+            for (const en of enemies) {
+              if (!en.dead && Math.hypot(en.mesh.position.x - tr.x, en.mesh.position.z - tr.z) <= 2.6) {
+                en.slowTimer = Math.max(en.slowTimer, 4.0);
+              }
+            }
+          } else if (tr.type === 'freeze') {
+            spawnIceSpikes(tr.x, tr.z);
+            spawnFxRing(tr.x, tr.z, 0x38bdf8, 2.8, 0.42);
+            for (const en of enemies) {
+              if (!en.dead && Math.hypot(en.mesh.position.x - tr.x, en.mesh.position.z - tr.z) <= 2.8) {
+                en.stunTimer = Math.max(en.stunTimer, en.spec.boss ? 1.5 : 3.0);
+                en.slowTimer = Math.max(en.slowTimer, 4.0);
+              }
+            }
+          } else if (tr.type === 'pit') {
+            spawnFxRing(tr.x, tr.z, 0xef4444, 2.2, 0.35);
+            for (const en of enemies) {
+              if (!en.dead && Math.hypot(en.mesh.position.x - tr.x, en.mesh.position.z - tr.z) <= 1.65) {
+                const dmg = Math.round(en.maxHp * (en.spec.boss ? 0.15 : 0.45));
+                en.hp -= dmg;
+                if (en.spec.boss) en.stunTimer = Math.max(en.stunTimer, 1.5);
+                if (en.hp <= 0) killEnemy(en);
+              }
+            }
+          }
+          if (tr.charges <= 0) {
+            scene.remove(tr.mesh);
+            trapsOnPath.splice(i, 1);
+          }
+        }
+      }
+
+      // Cập nhật Đá Lăn ngược đường
+      for (let i = boulders.length - 1; i >= 0; i--) {
+        const b = boulders[i];
+        b.dist -= b.speed * dt;
+        const step = map.samplePath(Math.max(0, b.dist), tmpPos, tmpDir);
+        b.mesh.position.set(step.pos.x, 0.72, step.pos.z);
+        b.mesh.rotation.x -= dt * 5.2;
+        b.mesh.rotation.z += dt * 3.1;
+        for (const en of enemies) {
+          if (en.dead || b.hitIds.has(en)) continue;
+          if (Math.hypot(en.mesh.position.x - step.pos.x, en.mesh.position.z - step.pos.z) <= 1.55) {
+            b.hitIds.add(en);
+            en.hp -= 110;
+            en.stunTimer = Math.max(en.stunTimer, 1.2);
+            spawnFxRing(en.mesh.position.x, en.mesh.position.z, 0xd6d3d1, 1.6, 0.25);
+            if (en.hp <= 0) killEnemy(en);
+          }
+        }
+        if (b.dist <= 0.2) {
+          spawnFxRing(step.pos.x, step.pos.z, 0xa8a29e, 2.0, 0.35);
+          scene.remove(b.mesh);
+          boulders.splice(i, 1);
+        }
+      }
+
+      // Kết thúc đợt -> tự bật đếm lùi 10s cho đợt tiếp theo
       if (st.waveActive && !st.spawnQueue.length && aliveCount === 0 && !st.over) {
         st.waveActive = false;
         st.gold += 20;
         if (st.wave >= WAVES.length) {
           finishGame(true);
         } else {
-          showToast(`✨ Xong Đợt ${st.wave}! +20 🪙 chuẩn bị Đợt ${st.wave + 1}`, 2200);
+          st.waveCountdown = 10;
+          showToast(`✨ Xong Đợt ${st.wave}! +20 🪙 · Đợt ${st.wave + 1} sau 10s`, 2200);
           updateHud();
         }
       }
 
+      // Cập nhật Tháp + Skill đặc biệt từng hệ
       for (const tw of towers.values()) {
         tw.actor?.update?.(dt);
+        if (tw.starGroup) tw.starGroup.rotation.y += dt * 2.2;
         const spec = TOWERS[tw.type];
         const boosted = st.overcharge[tw.type] > 0;
         tw.aura.material.color.setHex(boosted ? 0xfacc15 : spec.color);
@@ -836,27 +1243,18 @@ export async function mountTd3d(el, ctx) {
             tw.heroObj.rotation.y = Math.atan2(target.mesh.position.x - tw.x, target.mesh.position.z - tw.z);
           }
           tw.actor?.play?.(spec.atkAnim, { once: true, speed: 1.5, then: () => tw.actor?.play?.('Idle') });
-          const dmg = spec.dmg[tw.level - 1] * (boosted ? 1.8 : 1);
-
-          // Đạn phát sáng (sprite glow + lõi 3D)
-          const projGroup = new THREE.Group();
-          const core = new THREE.Mesh(
-            new THREE.SphereGeometry(tw.type === 'cannon' ? 0.24 : 0.14, 8, 8),
-            new THREE.MeshBasicMaterial({ color: boosted ? 0xfef08a : spec.color }),
-          );
-          const halo = new THREE.Sprite(
-            new THREE.SpriteMaterial({ map: spriteGlowTex, color: boosted ? 0xfacc15 : spec.color, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }),
-          );
-          halo.scale.setScalar(tw.type === 'cannon' ? 1.15 : 0.75);
-          projGroup.add(core, halo);
-          projGroup.position.set(tw.x, spec.heroY + 1.1, tw.z);
-          scene.add(projGroup);
-          projectiles.push({ mesh: projGroup, target, dmg, type: tw.type, speed: 13.0, spec });
+          fireProjectile(tw, target, spec, boosted, 0);
+          // Skill Liên Hoàn Tiễn của Tháp Cung (Lv3 hoặc khi Overcharge bắn thêm mũi tên!)
+          if (tw.type === 'archer' && (tw.level >= 3 || boosted)) {
+            fireProjectile(tw, target, spec, boosted, 0.12);
+          }
         }
       }
 
+      // Cập nhật Đạn bay + Hiệu ứng trúng đích đặc trưng
       for (let i = projectiles.length - 1; i >= 0; i--) {
         const p = projectiles[i];
+        if (p.delay > 0) { p.delay -= dt; continue; }
         if (p.target.dead) {
           scene.remove(p.mesh);
           projectiles.splice(i, 1);
@@ -869,9 +1267,13 @@ export async function mountTd3d(el, ctx) {
         const dy = ty - p.mesh.position.y;
         const dz = tz - p.mesh.position.z;
         const d = Math.hypot(dx, dy, dz);
-        if (d < 0.45) {
+        if (p.type === 'archer') p.mesh.lookAt(tx, ty, tz);
+        if (p.type === 'frost') p.mesh.rotation.y += dt * 8;
+
+        if (d < 0.48) {
           if (p.spec.aoe) {
-            spawnFxRing(tx, tz, 0xf97316, p.spec.aoe, 0.32);
+            // Skill Tháp Pháo: Cột lửa + sóng nổ AOE
+            spawnFirePillar(tx, tz, p.spec.aoe);
             for (const en of enemies) {
               if (en.dead) continue;
               const ed = Math.hypot(en.mesh.position.x - tx, en.mesh.position.z - tz);
@@ -883,9 +1285,13 @@ export async function mountTd3d(el, ctx) {
           } else {
             const armorMul = p.target.spec.armor ? (1 - p.target.spec.armor) : 1;
             p.target.hp -= p.dmg * armorMul;
+            if (p.type === 'archer' && (p.boosted || p.level >= 3)) spawnCritStar(tx, ty + 0.3, tz);
             if (p.spec.slow) {
+              // Skill Tháp Băng: Trụ băng chồi đất + vòng tuyết (Lv3 đóng băng cứng)
               p.target.slowTimer = Math.max(p.target.slowTimer, p.spec.slowSec);
-              spawnFxRing(tx, tz, 0x7dd3fc, 1.1, 0.25);
+              if (p.level >= 3 || p.boosted) p.target.stunTimer = Math.max(p.target.stunTimer, 0.8);
+              spawnIceSpikes(tx, tz);
+              spawnFxRing(tx, tz, 0x7dd3fc, 1.35, 0.28);
             }
             if (p.target.hp <= 0) killEnemy(p.target);
           }
@@ -894,8 +1300,14 @@ export async function mountTd3d(el, ctx) {
         } else {
           const step = Math.min(d, p.speed * dt);
           p.mesh.position.x += (dx / d) * step;
-          p.mesh.position.y += (dy / d) * step;
           p.mesh.position.z += (dz / d) * step;
+          if (p.type === 'cannon') {
+            // Cầu lửa bay parabol cong đẹp mắt
+            p.progress = Math.min(1, p.progress + dt * 2.2);
+            p.mesh.position.y = THREE.MathUtils.lerp(p.startY, ty, p.progress) + Math.sin(p.progress * Math.PI) * 1.85;
+          } else {
+            p.mesh.position.y += (dy / d) * step;
+          }
         }
       }
 
@@ -903,12 +1315,16 @@ export async function mountTd3d(el, ctx) {
         const fx = effects[i];
         fx.t += dt;
         const k = Math.min(1, fx.t / fx.dur);
-        if (fx.isBeam) {
-          fx.mesh.scale.set(1 - k * 0.6, 1, 1 - k * 0.6);
+        if (fx.isGroup) {
+          fx.mesh.scale.setScalar(0.6 + k * 0.6);
+          if (fx.mat) fx.mat.opacity = 1 - k;
+        } else if (fx.isBeam) {
+          fx.mesh.scale.set(1 - k * 0.55, 1 + k * 0.2, 1 - k * 0.55);
+          fx.mesh.material.opacity = 1 - k;
         } else {
-          fx.mesh.scale.setScalar(1 + k * fx.maxScale);
+          fx.mesh.scale.setScalar(1 + k * (fx.maxScale || 1.5));
+          fx.mesh.material.opacity = 1 - k;
         }
-        fx.mesh.material.opacity = 1 - k;
         if (fx.t >= fx.dur) {
           scene.remove(fx.mesh);
           effects.splice(i, 1);

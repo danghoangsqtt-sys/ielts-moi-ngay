@@ -740,6 +740,7 @@ body.zen main{padding-top:8px;padding-bottom:32px}
 .td-opt.ok{background:#14532d;border-color:#22c55e;color:#dcfce7}
 .td-opt.bad{background:#7f1d1d;border-color:#ef4444;color:#fee2e2}
 .td-build-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.td-trap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .td-tower-btn{background:#1e293b;border:1px solid rgba(148,163,184,.3);color:#f8fafc;border-radius:12px;padding:9px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font-size:.8rem}
 .td-tower-btn:disabled{opacity:.42;cursor:default}
 .td-tower-btn b{font-size:.84rem}

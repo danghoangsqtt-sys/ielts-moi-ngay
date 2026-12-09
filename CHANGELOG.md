@@ -2,6 +2,14 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.52.0 · 2026-12-09
+- **Nâng cấp chiều sâu Thủ Thành 3D (`js/td/map.js`, `js/td3d.js`, `app.js`, `styles.css`)**:
+  - **Đếm lùi tự động giữa các đợt**: tự động thả đợt sau 14s (Đợt 1) / 10s (các đợt sau), kèm nút gọi sớm thưởng `+15 🪙`.
+  - **4 bản đồ 3D có chủ đề & hình dạng đường khác nhau**: *🌿 Làng Khởi Nguyên (chữ S)* · *🏜️ Hẻm Núi Hoàng Hôn (Zic-Zắc chữ M)* · *🌙 Rừng Sương Đêm (Xoắn Ốc)* · *❄️ Thành Cổ Băng Giá (chữ U)* — chọn trực tiếp hoặc tự chuyển màn tiếp theo khi thắng.
+  - **Nâng cấp Tháp 1 chạm, giá tăng động & Hiệu ứng Skill 3D**: chạm thẳng mô hình tháp hoặc bấm nút `⬆️ Nâng` để nâng `Lv.1 → Lv.3` (có sao quay 3D trên đầu tháp); giá tháp tăng theo số lượng cùng hệ & số đợt; bổ sung **Liên Hoàn Tiễn** (Cung), **Trụ băng chồi đất + Đóng băng** (Băng), **Cầu lửa parabol + Cột lửa AOE** (Pháo).
+  - **5 loại Bẫy & Đạo cụ chiến trường (`💣 Bẫy`)**: 🕸️ Bẫy Chậm (`30 🪙`), 🧊 Bẫy Đóng Băng (`45 🪙`), 🕳️ Bẫy Sập mất 45% máu (`55 🪙`), 💣 Bom Lửa AOE (`60 🪙`), 🪨 **Đá Lăn** ngược từ Cổng Thành nghiền nát cả đường đi (`75 🪙`).
+  - **Sửa triệt để Chiêu cuối Phát âm**: đọc trực tiếp `rec.done.alts` (tối đa 5 phương án) kèm timeout an toàn 6s, hiển thị rõ **✅ Chuẩn / ❌ Chưa đúng + từ máy nghe được** hoặc thông báo thiếu quyền Micro để chuyển nhanh sang Gõ từ.
+
 ## 1.51.0 · 2026-12-09
 - **Đại tu Đồ hoạ 3D cho Thủ Thành 3D (`assets/w3d/td_props.glb`, `tools/blender/build_td_glb.py`, `js/td/map.js`, `js/td3d.js`)**:
   - Dựng bằng **Blender 5.3** bộ 6 công trình kiến trúc Thủ Thành (`td_props.glb`, 85 KB): bệ đá bát giác `td_pad`, chòi vọng gác `td_base_archer`, đài tinh thể băng `td_base_frost`, pháo đài lò lửa `td_base_cannon`, cổng bóng tối `td_portal` và thành trì 2 tháp `td_citadel`.

@@ -449,8 +449,11 @@ async function viewGames(el) {
   if (state.sub === 'td3d') {
     TD3D ||= await import('./js/td3d.js');
     const source = await getMeta('tdSource', '__weak');
+    const mapId = await getMeta('tdMap', 'meadow');
     return TD3D.mountTd3d(el, {
       source,
+      mapId,
+      onMapChange: (id) => setMeta('tdMap', id),
       getCards: async () => (await all('cards')).filter((c) => c.type !== 'grammar'),
       onWrongCard: (c) => markWeak(c),
       onFinish: async ({ won, correct, ratio, bySk }) => {
@@ -495,8 +498,15 @@ async function viewGames(el) {
   const rpgSt = await getMeta('rpg', null);
   const petN = Object.keys(rpgSt?.pets || {}).length;
   const tdSrc = await getMeta('tdSource', '__weak');
+  const tdMap = await getMeta('tdMap', 'meadow');
   let tdTopics = [];
   try { tdTopics = (await curIndex())?.topics || []; } catch { tdTopics = []; }
+  const tdMaps = [
+    ['meadow', '🌿 Làng Khởi Nguyên (Chữ S)'],
+    ['canyon', '🏜️ Hẻm Núi Hoàng Hôn (Chữ M)'],
+    ['mist', '🌙 Rừng Sương Đêm (Xoắn Ốc)'],
+    ['frost', '❄️ Thành Cổ Băng Giá (Chữ U)'],
+  ];
   el.innerHTML = `<button class="rpgbanner" id="openW3d">
       <span class="cb-em">🏯</span>
       <div class="grow"><b>Thế giới Phiêu lưu 3D</b><div class="small">Đi khám phá làng, đồng cỏ, rừng trúc · đánh quái bằng câu hỏi, cộng EXP và chỉ số học · Linh thú ${petN}/10</div></div>
@@ -505,11 +515,17 @@ async function viewGames(el) {
     <div class="card" style="padding:10px 12px;margin-bottom:12px">
       <button class="rpgbanner" id="openTd3d" style="margin:0;width:100%">
         <span class="cb-em">🏰</span>
-        <div class="grow"><b>Thủ Thành 3D · Ngôn Ngữ</b><div class="small">Xây 3 hệ tháp (Cung · Băng · Pháo), chặn 5 đợt quái & Boss bằng 4 kỹ năng IELTS</div></div>
+        <div class="grow"><b>Thủ Thành 3D · Ngôn Ngữ</b><div class="small">4 bản đồ 3D · 3 hệ tháp nâng cấp Lv3 · 5 loại bẫy & Đá lăn · chặn 5 đợt quái & Boss</div></div>
         <span class="cb-go">›</span>
       </button>
       <div class="row" style="margin-top:8px;align-items:center">
-        <label for="tdsrc" class="small muted" style="margin:0;white-space:nowrap">Nguồn từ TD:</label>
+        <label for="tdmap" class="small muted" style="margin:0;white-space:nowrap">Bản đồ:</label>
+        <select id="tdmap" style="margin:0;flex:1;padding:6px 8px;font-size:.82rem">
+          ${tdMaps.map(([id, nm]) => `<option value="${id}" ${tdMap === id ? 'selected' : ''}>${nm}</option>`).join('')}
+        </select>
+      </div>
+      <div class="row" style="margin-top:6px;align-items:center">
+        <label for="tdsrc" class="small muted" style="margin:0;white-space:nowrap">Nguồn từ:</label>
         <select id="tdsrc" style="margin:0;flex:1;padding:6px 8px;font-size:.82rem">
           <option value="__weak" ${tdSrc === '__weak' ? 'selected' : ''}>⭐ Thẻ yếu & Đến hạn (${cards.length} thẻ)</option>
           ${tdTopics.map((t) => `<option value="${esc(t.id)}" ${tdSrc === t.id ? 'selected' : ''}>${esc(t.em || '📘')} ${esc(t.vi || t.en)}</option>`).join('')}
@@ -529,6 +545,7 @@ async function viewGames(el) {
     <p class="muted small">Chọn sai từ nào, từ đó sẽ quay lại phần Ôn tập hôm nay.</p>`;
   $('#openW3d').onclick = () => go('games', 'w3d', 'Thế giới Phiêu lưu 3D');
   $('#openTd3d').onclick = () => go('games', 'td3d', 'Thủ Thành 3D');
+  $('#tdmap').onchange = async (e) => { await setMeta('tdMap', e.target.value); };
   $('#tdsrc').onchange = async (e) => { await setMeta('tdSource', e.target.value); };
   $('#lsel').onchange = async (e) => { await setMeta('gameLesson', e.target.value); viewGames(el); };
   el.querySelectorAll('[data-game]').forEach((b) => b.onclick = () => b.dataset.game === 'gquiz' ? startGameAll('gquiz', b.dataset.title) : startGame(b.dataset.game, LINK_GAMES.some((x) => x[0] === b.dataset.game) ? linkPool : pool, b.dataset.title));
