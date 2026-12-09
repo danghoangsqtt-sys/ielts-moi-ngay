@@ -8,8 +8,8 @@
   ],
   "current_phase": "content-packs",
   "current_task": "done",
-  "status": "v1.40.0_committed",
-  "next_action": "v1.40.0 (ielts-v54) commit trên feat/world3d, chưa đẩy main: tác giả Lê Bá Đăng Hoàng · DHsystem, bản quyền, LICENSE, CREDITS.md, mục giới thiệu trong app và game, biển gỗ ở cổng làng. Hỏi người học trước khi đẩy main.",
+  "status": "v1.40.0_deployed",
+  "next_action": "v1.40.0 (ielts-v54) đã lên main/Vercel: thông tin tác giả Lê Bá Đăng Hoàng · DHsystem, bản quyền, chữ ký ẩn DHSYS-LBDH-2026-IMND-7F3A9C chống sao chép. Khuyên người học đăng ký bản quyền tại Cục Bản quyền. Việc tiếp: gom phản hồi người dùng thử, thử trên điện thoại thật.",
   "constraints": [
     "100% tài nguyên điện thoại (IndexedDB + Cache Storage), KHÔNG đám mây, KHÔNG backend, KHÔNG API",
     "Kết nối Claude chỉ qua trao đổi báo cáo & nhập JSON",
