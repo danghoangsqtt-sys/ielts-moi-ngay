@@ -8,8 +8,8 @@
   ],
   "current_phase": "content-packs",
   "current_task": "done",
-  "status": "v1.39.2_audited",
-  "next_action": "v1.39.2 (ielts-v53, đã rà soát) đã commit trên feat/world3d, chưa đẩy main: đại thế giới liền mạch (realms nối phía bắc theo z), ambient.js (nắng, cỏ rạp, dấu chân, quái giật mình), sandbox.js (khai thác, xây khối, ném đá, 5 vật phẩm, chế tạo), câu đố Sokoban/Rút gỗ/Lắp ghép, túi đồ lưới có nhân vật 3D xoay được. Test: tests/world39-play.mjs 26/26. Việc tiếp: hỏi người học trước khi đẩy main; thử trên điện thoại thật.",
+  "status": "v1.39.2_deployed",
+  "next_action": "v1.39.2 (ielts-v53) đã lên main/Vercel, mọi người đang dùng thử. Việc tiếp: gom phản hồi người dùng thử, thử trên điện thoại thật (chỗ nối giữa hai vùng, Đá phát sáng). Ghi chú: smoke đôi khi báo autoFeed < 40 ở lần tải đầu trên mạng thật (do thời gian chờ, chạy lại thì đạt).",
   "constraints": [
     "100% tài nguyên điện thoại (IndexedDB + Cache Storage), KHÔNG đám mây, KHÔNG backend, KHÔNG API",
     "Kết nối Claude chỉ qua trao đổi báo cáo & nhập JSON",

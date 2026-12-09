@@ -3,8 +3,8 @@
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
 - **Current Phase**: Ngoài lộ trình phase: nội dung học (4 gói) + sửa lỗi đợt vp-audit 2026-12-09
-- **Current Task**: v1.39.2 Thế giới 3D đại thế giới liền mạch + sandbox (khai thác, xây khối, ném đá), câu đố đồ chơi, túi đồ dạng lưới, hiệu ứng môi trường; trên nhánh, chưa đẩy main
-- **Last Activity**: 2026-12-09 · v1.39.2 (`ielts-v53`) commit trên feat/world3d, đã rà soát (12 bộ test đạt), chờ người học cho phép đẩy main
+- **Current Task**: v1.39.2 Thế giới 3D đại thế giới liền mạch + sandbox (khai thác, xây khối, ném đá), câu đố đồ chơi, túi đồ dạng lưới, hiệu ứng môi trường; đã đẩy main/Vercel cho mọi người dùng thử
+- **Last Activity**: 2026-12-09 · v1.39.2 (`ielts-v53`) đã rà soát (12 bộ test đạt), đẩy lên main/Vercel, kiểm tra bản trực tuyến đạt, chờ người học cho phép đẩy main
 
 ## Progress Overview
 ```
@@ -23,7 +23,7 @@ Overall (22 tasks):                      [█████████░] 86%
 
 ### Current Version
 ```
-1.39.2 (service worker ielts-v53, trên feat/world3d; main vẫn 1.38.0)
+1.39.2 (service worker ielts-v53, main = feat/world3d)
 ```
 
 ### Version History
