@@ -3,9 +3,10 @@
 // Đánh quái = trả lời câu hỏi Đọc, Nghe, Viết, Nói. Thắng trận cộng rất ít EXP + chỉ số đúng kỹ năng đã dùng; thua mất máu và một ít EXP.
 // 100% chạy trên máy: three.js tải từ vendor/, cảnh dựng bằng code, lưu vào IndexedDB như thế giới 2D.
 import * as THREE from 'three';
-import { buildWorld, collide, heightAt, zoneAt, PLACES, SPAWN, glowTex, blobTex, pathX, CASTLE_Z, TEMPLE_Z, ARENA } from './w3d/scenery.js';
+import { buildWorld, collide, heightAt, zoneAt, PLACES, SPAWN, glowTex, blobTex, pathX, CASTLE_Z, TEMPLE_Z, ARENA, U } from './w3d/scenery.js';
+import { makeAmbient } from './w3d/ambient.js';
 import { makeBeast } from './w3d/beasts.js';
-import { MAPS, mapOf, NEW_MOBS, NEW_MOB3D, BOSS_OVERRIDE, REALM_MOBS, realmAt, buildRealm, realmTheme, makePortal, MAP_NPC, MAPQ_NEED, mapqReward, mqOf, ARENA_R } from './w3d/realms.js';
+import { MAPS, mapOf, NEW_MOBS, NEW_MOB3D, BOSS_OVERRIDE, REALM_MOBS, realmAt, buildRealm, realmTheme, makePortal, MAP_NPC, MAPQ_NEED, mapqReward, mqOf, ARENA_R, REALM_Z, realmPath } from './w3d/realms.js';
 import { STORY, storyOf, curChapter, storyHit, rewardText } from './w3d/story.js';
 import { createJoystick } from './w3d/input.js';
 import { TALKERS, lineOf } from './w3d/npcs.js';
@@ -18,6 +19,9 @@ import { getRpg, saveRpg, catchProb } from './rpg-store.js';
 import { lookOf, makeWings } from './w3d/looks.js';
 import { makeFx, SKILL_FX, SKILL_MAX, SKILL_MUL, HIT_COLOR } from './w3d/fx.js';
 import { makeAdventure, advOf, MATS, RECIPES } from './w3d/adventure.js';
+import { makeSandbox, SB_MATS, BLOCKS, CONSUMABLES, bagOf } from './w3d/sandbox.js';
+import { runPuzzle, PUZZLES } from './w3d/puzzles.js';
+Object.assign(MATS, SB_MATS); MATS.wood.en ||= 'wood'; MATS.rope.en ||= 'rope';
 import { TIERS, SKILLS, STATS } from './balance.js';
 import { esc, dstr, shuffle, norm } from './utils.js';
 import { getMeta, setMeta } from './db.js';
@@ -186,7 +190,10 @@ async function mountInner(el, host) {
     </div>
     <div class="w3d-side">
       <button class="w3d-back w3d-glass" id="wBack">← Về app</button>
+      <div class="w3d-buffs" id="wBuffs"></div>
     </div>
+    <button class="w3d-bmode w3d-glass" id="wBuild" title="Xây khối">🧱</button>
+    <div class="w3d-build w3d-glass" id="wBuildBar" hidden></div>
     <div class="w3d-map"><canvas width="168" height="168"></canvas><div class="zone" id="wZone"></div></div>
     <div class="w3d-track w3d-glass" id="wTrack"></div>
     <div class="w3d-feed" id="wFeed"></div>
@@ -417,6 +424,7 @@ async function mountInner(el, host) {
   function realmOf(id) {
     if (realms[id]) return realms[id];
     const R = buildRealm(scene, id, S.quality); realms[id] = R;
+    world.colliders.circles.push(...R.colliders.circles); world.colliders.boxes.push(...R.colliders.boxes);
     R.group.traverse((o) => { if (!o.isMesh) return; o.receiveShadow = SHADOW; o.castShadow = SHADOW && !PHONE && !o.userData.noCast; });
     R.spots.forEach(([x, z], i) => mkMob(REALM_MOBS[id][i % 3], x, z, id));
     mkMob(mapOf(id).boss, R.boss[0], R.boss[1], id);
@@ -445,6 +453,17 @@ async function mountInner(el, host) {
   const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
   const dusts = Array.from({ length: 10 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: '#e6dbc3', transparent: true, depthWrite: false, opacity: 0 })); s.userData.t = 1; scene.add(s); return s; });
   let dustI = 0;
+  // Hiệu ứng môi trường: tia nắng, dấu chân trên cát/tuyết, lá bay khi lội cỏ (js/w3d/ambient.js)
+  const amb = makeAmbient(scene, { phone: PHONE });
+  const SURF = { desert: 'sand', fjord: 'snow', jungle: 'grass', marble: 'grass', fireland: 'dirt', skypalace: 'stone' };
+  const surfaceAt = (x, z) => {
+    if (adv.inCave) return 'stone';
+    const r = realmAt(z); if (r) return Math.abs(x - realmPath(z - REALM_Z[r])) < 1.3 && r !== 'desert' && r !== 'fjord' ? 'dirt' : SURF[r];
+    if (z > -12) return 'stone';
+    if (Math.abs(z + 41) < 2.6) return 'sand';
+    if (Math.abs(x - pathX(z)) < 1.3) return 'dirt';
+    return z > CASTLE_Z ? 'grass' : z > TEMPLE_Z ? 'dirt' : 'stone';
+  };
   const puff = (x, z, s = 0.6) => { const d = dusts[dustI++ % dusts.length]; d.position.set(x, 0.15, z); d.userData.t = 0; d.userData.s = s; };
 
   // ---------- Âm thanh tạo bằng WebAudio ----------
@@ -509,15 +528,6 @@ async function mountInner(el, host) {
     mx.clearRect(0, 0, s, s);
     mx.save(); mx.beginPath(); mx.arc(cx, cy, s / 2, 0, Math.PI * 2); mx.clip();
     const X = (x) => cx + (x - P.x) * k, Z = (z) => cy + (z - P.z) * k;
-    if (curRealm) { // vùng đất xa: nền, lối đi, đấu trường boss
-      const R = realms[curRealm], th = realmTheme(curRealm);
-      mx.fillStyle = th.edge; mx.fillRect(0, 0, s, s);
-      mx.fillStyle = th.g1; mx.fillRect(X(R.ox - 16), Z(-46), 32 * k, 58 * k);
-      mx.fillStyle = th.arena; mx.beginPath(); mx.arc(X(R.ox), Z(ARENA_R.z), ARENA_R.r * k, 0, 7); mx.fill();
-      mx.strokeStyle = th.path; mx.lineWidth = 1.6 * k; mx.beginPath();
-      for (let z = 10; z > -32; z -= 2) { const x = R.ox + 1.8 * Math.sin(z * 0.1); z === 10 ? mx.moveTo(X(x), Z(z)) : mx.lineTo(X(x), Z(z)); }
-      mx.stroke();
-    } else {
     mx.fillStyle = P.z < -41 ? '#3d6b40' : '#5d9a48'; mx.fillRect(0, 0, s, s);
     mx.fillStyle = '#4f8a43'; mx.fillRect(0, Z(-41) - 400, s, 400 + 0);
     mx.fillStyle = '#a08a68'; mx.fillRect(0, Z(TEMPLE_Z), s, Z(CASTLE_Z) - Z(TEMPLE_Z));
@@ -530,7 +540,17 @@ async function mountInner(el, host) {
     mx.stroke();
     mx.fillStyle = '#5fb6d8'; mx.fillRect(0, Z(-42.8), s, 3.6 * k);
     for (const w of adv.water) mx.fillRect(X(w.x0), Z(w.z0), (w.x1 - w.x0) * k, (w.z1 - w.z0) * k);
-    if (adv.inCave) { mx.fillStyle = '#2a2622'; mx.fillRect(0, 0, s, s); mx.fillStyle = '#4a443d'; mx.beginPath(); mx.arc(X(0), Z(-200), 9 * k, 0, 7); mx.fill(); }
+    if (adv.inCave) { mx.fillStyle = '#2a2622'; mx.fillRect(0, 0, s, s); mx.fillStyle = '#4a443d'; mx.beginPath(); mx.arc(X(0), Z(-1000), 9 * k, 0, 7); mx.fill(); }
+    // 6 vùng nối liền phía bắc: nền, lối đi, đấu trường boss
+    for (const R of Object.values(realms)) {
+      const th = realmTheme(R.id), z0 = Z(R.oz + 12), z1 = Z(R.oz - 46);
+      if (z1 > s || z0 < 0) continue;
+      mx.fillStyle = th.edge; mx.fillRect(0, z1, s, z0 - z1);
+      mx.fillStyle = th.g1; mx.fillRect(X(-17), z1, 34 * k, z0 - z1);
+      mx.fillStyle = th.arena; mx.beginPath(); mx.arc(X(0), Z(R.oz + ARENA_R.z), ARENA_R.r * k, 0, 7); mx.fill();
+      mx.strokeStyle = th.path; mx.lineWidth = 1.6 * k; mx.beginPath();
+      for (let z = 12; z >= -46; z -= 2) { const x = realmPath(z); z === 12 ? mx.moveTo(X(x), Z(R.oz + z)) : mx.lineTo(X(x), Z(R.oz + z)); }
+      mx.stroke();
     }
     for (const d of adv.mapDots()) { mx.fillStyle = d.c; if (d.sq) mx.fillRect(X(d.x) - 3, Z(d.z) - 3, 6, 6); else { mx.beginPath(); mx.arc(X(d.x), Z(d.z), d.r || 2.5, 0, 7); mx.fill(); } }
     for (const n of npcs) { mx.fillStyle = '#fde047'; mx.beginPath(); mx.arc(X(n.x), Z(n.z), 3.2, 0, 7); mx.fill(); }
@@ -576,6 +596,9 @@ async function mountInner(el, host) {
   $('#wAtk').addEventListener('click', () => {
     const ae = adv.near(2.2);
     if (ae) return adv.interact(ae);
+    if (!nearest('npc', REACH_NPC + 0.4) && nearToy()) return openToys();
+    const rn = !nearest('npc', REACH_NPC + 0.4) && sb.near();
+    if (rn) return sb.hit(rn);
     const n = nearest('npc', REACH_NPC + 0.4);
     if (n) return openNpc(n);
     const m = nearest('mob', 10);
@@ -622,6 +645,95 @@ async function mountInner(el, host) {
     relight() { lightT = 0; },
     onGear: () => gearChanged(),
     onChest: () => storyEvent('chest'),
+  });
+
+  // ---------- Sandbox: khai thác, xây khối, vật phẩm (js/w3d/sandbox.js) ----------
+  const sb = makeSandbox({
+    scene, colliders: world.colliders, quality: S.quality,
+    rpg: () => rpg, P: () => P, yaw: () => heroYaw, advOf,
+    saveRpg: async (fn) => { rpg = await saveRpg(fn); hud(); return rpg; },
+    later, sfx, feed: (h) => feed(h), speak: (w) => speak(w), dmgPop: (...a) => dmgPop(...a), heroAct: (n, sp) => heroAct(n, sp), puff: (x, z, k) => puff(x, z, k),
+    sparks: (x, y, z, c) => fx.sparks(V3(x, y, z), c, 10, 4), rise: (x, z, c) => fx.rise(V3(x, 0.3, z), c, 12, 0.7),
+    face(x, z) { heroYaw = Math.atan2(x - P.x, z - P.z); },
+    matEm: (m) => MATS[m]?.em || '📦',
+    inCave: () => adv.inCave, dark: () => adv.inCave || night > 0.45,
+    blocked(x, z) {
+      if (npcs.some((n) => Math.hypot(n.x - x, n.z - z) < 2)) return true;
+      if (Math.hypot(x - ARENA.x, z - ARENA.z) < ARENA.r + 1) return true;
+      for (const oz of Object.values(REALM_Z)) if (Math.hypot(x, z - (oz + ARENA_R.z)) < ARENA_R.r + 1) return true;
+      return false;
+    },
+    // một câu hỏi từ vựng nhanh khi chế đồ (chưa đủ 4 thẻ thì cho qua)
+    quiz(title) {
+      return new Promise((done) => {
+        if (cards.length < 4) return done(true);
+        const q = buildQ('vocab'); if (!q) return done(true);
+        const prev = dialog; dialog = { kind: 'quiz' };
+        openSheet(`<div class="w3d-brow"><span>${esc(title)}</span></div><div class="w3d-q">${q.head}</div>
+          <div class="w3d-opts">${q.opts.map((o, k) => `<button data-k="${k}">${q.label(o)}</button>`).join('')}</div>
+          <div class="w3d-msg">Trả lời đúng để nhóm lò. Sai thì không mất nguyên liệu.</div>`);
+        sheet.querySelectorAll('[data-k]').forEach((btn) => { btn.onclick = () => {
+          const ok = q.opts[+btn.dataset.k] === q.c;
+          speak(q.c.front);
+          if (ok) sfx.ok(); else { sfx.bad(); host.onWrongCard(q.c); }
+          dialog = prev; done(ok);
+        }; });
+      });
+    },
+  });
+
+  // Bàn đố vui ở làng: Đẩy đá chữ, Rút gỗ, Lắp ghép câu. Thắng lần đầu mỗi ngày mỗi trò: +2 nguyên liệu (không EXP, không vàng)
+  const TOY = { x: -3.6, z: 1.6 };
+  {
+    const g = new THREE.Group(); g.position.set(TOY.x, 0, TOY.z);
+    const wood = new THREE.MeshLambertMaterial({ color: '#b07c46', flatShading: true });
+    const top = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.12, 1), wood); top.position.y = 0.75; g.add(top);
+    for (const [x, z] of [[-0.6, -0.38], [0.6, -0.38], [-0.6, 0.38], [0.6, 0.38]]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.75, 0.1), wood); l.position.set(x, 0.37, z); g.add(l); }
+    const toys = [['#e5484d', -0.45, 0.86, 0], ['#3e9bd6', -0.2, 0.86, 0.1], ['#f2b630', -0.32, 1.0, 0.05]];
+    for (const [c, x, y, z] of toys) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.14, 0.14), new THREE.MeshLambertMaterial({ color: c })); b.position.set(x, y, z); g.add(b); }
+    for (let i = 0; i < 4; i++) { const st = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 0.1), wood); st.position.set(0.4, 0.84 + i * 0.07, 0); st.rotation.y = i % 2 ? Math.PI / 2 : 0; g.add(st); }
+    g.traverse((o) => { o.castShadow = S.quality !== 'low'; });
+    scene.add(g); world.colliders.circles.push({ x: TOY.x, z: TOY.z, r: 0.8 });
+  }
+  const nearToy = () => Math.hypot(P.x - TOY.x, P.z - TOY.z) < 2;
+  function openToys(msg = '') {
+    dialog = { kind: 'toy' };
+    const won = rpg.toys?.date === dstr() ? rpg.toys.won || {} : {};
+    openSheet(`<div class="w3d-say"><b>🎲 Bàn đố vui</b><div class="vi">Chơi như đồ chơi thật mà vẫn học từ. Thắng lần đầu mỗi ngày mỗi trò được +2 nguyên liệu.</div></div>
+      ${msg ? `<div class="w3d-msg">${msg}</div>` : ''}
+      <div class="w3d-list">${['sokoban', 'jenga', 'lego'].map((k) => `<button class="w3d-item" data-toy="${k}"><span>${PUZZLES[k].em}</span><span class="g"><b>${PUZZLES[k].name}</b><small>${{ sokoban: 'Đẩy tảng đá chữ tiếng Anh vào ô ghi nghĩa tiếng Việt.', jenga: 'Rút thanh gỗ đúng nghĩa mà tháp không đổ.', lego: 'Lắp các viên gạch chữ thành câu tiếng Anh đúng.' }[k]}</small></span><span class="p">${won[k] ? '✓ hôm nay' : '🎁'}</span></button>`).join('')}</div>
+      <div class="w3d-row"><button class="w3d-btn" id="dClose">Đóng</button></div>`);
+    sheet.querySelectorAll('[data-toy]').forEach((b2) => b2.addEventListener('click', async () => {
+      const k = b2.dataset.toy;
+      cards = await host.getCards();
+      const ok = await runPuzzle(k, { open: (h) => openSheet(h, 'puzzle'), sheet, later, sfx, say: (w) => speak(w) }, cards);
+      if (dead) return;
+      let note = ok ? '✨ Giỏi lắm!' : ok === false ? 'Chưa được, thử lại nhé.' : '';
+      if (ok && !(rpg.toys?.date === dstr() && rpg.toys.won?.[k])) {
+        const pick = ['wood', 'stone', 'herb', 'crystal'][Math.floor(Math.random() * 4)];
+        rpg = await saveRpg((r) => { if (r.toys?.date !== dstr()) r.toys = { date: dstr(), won: {} }; r.toys.won[k] = true; const A = advOf(r); A.mats[pick] = (A.mats[pick] || 0) + 2; });
+        note += ` Thưởng hôm nay: +2 ${MATS[pick].em} ${MATS[pick].name} (${MATS[pick].en}).`;
+        speak(MATS[pick].en); hud();
+      }
+      openToys(note);
+    }));
+    $('#dClose').onclick = closeSheet;
+  }
+
+  // Thanh xây khối: chọn loại khối, Đặt / Gỡ ô phía trước mặt
+  const drawBuild = (msg = '') => {
+    const A = advOf(rpg), bar = $('#wBuildBar');
+    bar.innerHTML = `<div class="kinds">${Object.entries(BLOCKS).map(([k, b]) => `<button class="${sb.build.kind === k ? 'on' : ''}" data-bk="${k}" title="${b.name} (${b.en})"><i class="bk-${k}"></i><small>${Object.entries(b.need).map(([m, q]) => `${q}${MATS[m].em}`).join('')}</small></button>`).join('')}</div>
+      <div class="acts"><button data-ba="place" ${sb.canAfford(sb.build.kind, A) ? '' : 'disabled'}>➕ Đặt</button><button data-ba="remove">➖ Gỡ</button><button data-ba="close">✖</button></div>
+      <div class="msg">${msg || `${BLOCKS[sb.build.kind].name} · <b>${BLOCKS[sb.build.kind].en}</b> · ${['wood', 'stone', 'crystal', 'herb'].map((m) => `${MATS[m].em}${A.mats[m] || 0}`).join(' ')}`}</div>`;
+  };
+  const setBuild = (on) => { sb.toggleBuild(on); $('#wBuildBar').hidden = !on; $('#wBuild').classList.toggle('on', on); root.classList.toggle('building', on); if (on) { drawBuild('Quay mặt về ô muốn xây: khung trắng là chỗ đặt, khung đỏ là không đặt được.'); speak(BLOCKS[sb.build.kind].en); } };
+  $('#wBuild').addEventListener('click', () => { if (battle || dialog) return; setBuild(!sb.build.on); sfx.tap(); });
+  $('#wBuildBar').addEventListener('click', async (e) => {
+    const k = e.target.closest('[data-bk]')?.dataset.bk, a = e.target.closest('[data-ba]')?.dataset.ba;
+    if (k) { sb.setKind(k); speak(BLOCKS[k].en); return drawBuild(); }
+    if (a === 'close') return setBuild(false);
+    if (a === 'place' || a === 'remove') { const why = await sb[a](); if (why) sfx.bad(); drawBuild(why); }
   });
 
   // Câu hỏi theo dạng
@@ -775,6 +887,10 @@ async function mountInner(el, host) {
         <button class="w3d-btn" id="bRun">Chạy</button>
         <button class="w3d-btn ${hpPct <= 45 && rpg.orbs > 0 ? 'pri' : ''}" id="bCatch" ${!rpg.orbs || b.catching || s.noCatch ? 'disabled' : ''}>${s.noCatch ? '🔮 Không thu phục được' : `🔮 Linh Cầu (${rpg.orbs || 0}) · ${prob}%`}</button>
         ${b.ans != null ? '<button class="w3d-btn pri" id="bNext">Tiếp →</button>' : ''}
+      </div>
+      <div class="w3d-row w3d-bitems">
+        <button class="w3d-btn" id="bStone" ${(advOf(rpg).mats.stone || 0) < 1 || (b.thrown || 0) >= 3 || b.hp <= 1 ? 'disabled' : ''} title="Ném đá: 10% máu quái, không bao giờ hạ gục, tối đa 3 lần mỗi trận">🪨 Ném đá (${advOf(rpg).mats.stone || 0})</button>
+        <button class="w3d-btn" id="bHeal" ${(bagOf(rpg).heal || 0) < 1 || P.hp >= P.maxHp ? 'disabled' : ''}>🧪 Hồi máu (${bagOf(rpg).heal || 0})</button>
       </div>`, 'battle');
     sheet.querySelectorAll('[data-k]').forEach((btn) => { btn.onclick = () => answer(isRight(q.opts[+btn.dataset.k], +btn.dataset.k), +btn.dataset.k); });
     sheet.querySelectorAll('[data-m]').forEach((btn) => { btn.onclick = () => { b.mode = btn.dataset.m; nextMode = b.mode; b.q = buildQ(b.mode); b.msg = ''; b.typed = ''; renderBattle(); }; });
@@ -791,6 +907,8 @@ async function mountInner(el, host) {
     $('#bRun').onclick = () => { b.m.cool = 3; closeSheet(); feed(`<span class="s">[Trận]</span> Bạn rút lui khỏi ${esc(s.name)}.`); };
     $('#bNext')?.addEventListener('click', nextTurn);
     $('#bCatch')?.addEventListener('click', throwOrb);
+    $('#bStone')?.addEventListener('click', throwStone);
+    $('#bHeal')?.addEventListener('click', async () => { if (await sb.use('heal') === true) { b.msg = '🧪 Uống thuốc hồi máu.'; hud(); renderBattle(); } });
     $('#bMic')?.addEventListener('click', async () => {
       const btn = $('#bMic'); btn.disabled = true; btn.textContent = '👂 Đang nghe…';
       try {
@@ -924,7 +1042,7 @@ async function mountInner(el, host) {
       b.sp = ult ? 0 : b.sp + 1;
       // mỗi đòn tối đa 40% máu quái: luôn cần ít nhất 3 câu đúng để hạ một con
       const ST = STYLE[b.style];
-      const dmg = Math.min(Math.ceil(b.maxHp * (isBoss(s.id) ? BOSS_CAP : 0.4)), Math.round((15 + tierIdx * 2 + T.atk + Math.min(b.combo, 5) * 3) * (crit ? 1.5 : 1) * (ult ? SKILL_MUL : 1) * ST.dmg));
+      const dmg = Math.min(Math.ceil(b.maxHp * (isBoss(s.id) ? BOSS_CAP : 0.4)), Math.round((15 + tierIdx * 2 + T.atk + Math.min(b.combo, 5) * 3) * (crit ? 1.5 : 1) * (ult ? SKILL_MUL : 1) * ST.dmg * (sb.on('circle') ? 1.1 : 1)));
       b.hp = Math.max(0, b.hp - dmg);
       // Phép thuật: mỗi câu đúng hồi một ít máu
       const heal = ST.heal && P.hp < P.maxHp ? Math.min(P.maxHp - P.hp, Math.ceil(P.maxHp * ST.heal)) : 0;
@@ -961,7 +1079,7 @@ async function mountInner(el, host) {
       b.combo = 0;
       // Tầm xa: đứng xa nên có thể né đòn phản công
       const dodge = STYLE[b.style].dodge && Math.random() < STYLE[b.style].dodge;
-      const hurt = dodge ? 0 : Math.max(1, Math.round(m.atk * (b.enraged ? 1.3 : 1)) - GT().def);
+      const hurt = dodge ? 0 : Math.max(1, Math.round((Math.round(m.atk * (b.enraged ? 1.3 : 1)) - GT().def) * (sb.on('shield') ? 0.7 : 1)));
       const fc = BOSS_FIRE[s.id];
       if (fc) { // boss phun lửa / phép từ miệng
         const mo = m.view.mouth?.(); if (mo) later(() => fx.bolt(mo.clone(), V3(P.x, HERO_H * 0.6, P.z), fc, { dur: 0.35, arc: 0.2, size: 1.1, onHit: () => { fx.sparks(V3(P.x, 1.2, P.z), fc, 18, 6); fx.ring(V3(P.x, 0, P.z), fc, { size: 3 }); } }), 350);
@@ -984,6 +1102,21 @@ async function mountInner(el, host) {
     }
     hud();
     renderBattle();
+  }
+
+  // Ném đá: chỉ làm quái mất 10% máu, không bao giờ hạ gục, không cho thưởng (thắng vẫn phải trả lời đúng)
+  async function throwStone() {
+    const b = battle; if (!b || b.done || b.hp <= 1 || (b.thrown || 0) >= 3) return;
+    if ((advOf(rpg).mats.stone || 0) < 1) return;
+    b.thrown = (b.thrown || 0) + 1;
+    rpg = await saveRpg((r) => { const A = advOf(r); A.mats.stone = Math.max(0, (A.mats.stone || 0) - 1); });
+    const m = b.m, d = Math.min(b.hp - 1, Math.ceil(b.maxHp * 0.1));
+    heroAct('Throw', 1.3);
+    fx.bolt(V3(P.x, HERO_H * 0.8, P.z), V3(m.x, m.tagH * 0.5, m.z), '#b8b2a6', { dur: 0.45, arc: 1.6, size: 0.5, onHit: () => { fx.sparks(V3(m.x, m.tagH * 0.5, m.z), '#cfcac0', 10, 4); m.view.act('hit', { once: true }); shake(0.15); } });
+    b.hp -= d;
+    later(() => dmgPop(`🪨${d}`, m.x, m.tagH + 0.3, m.z), 420);
+    b.msg = `🪨 Ném trúng, ${esc(specOf(m.id).name)} mất ${d} máu. Muốn hạ gục vẫn phải trả lời đúng!`;
+    sfx.hit(); renderBattle();
   }
 
   async function throwOrb() {
@@ -1241,6 +1374,7 @@ async function mountInner(el, host) {
         if (it.orbs) rpg = await saveRpg((r) => { r.orbs = (r.orbs || 0) + it.orbs; });
         if (it.heal) P.hp = P.maxHp;
         if (it.stones) rpg = await saveRpg((r) => { ensureGear(r).stones += it.stones; });
+        if (it.bag) rpg = await saveRpg((r) => { const bg = bagOf(r); bg[it.bag] = (bg[it.bag] || 0) + 1; });
         wall = await host.getWallet(); sfx.ok(); hud();
         feed(`<span class="s">[Cửa hàng]</span> Đã mua ${esc(it.name)}.`);
         openNpc(n);
@@ -1282,7 +1416,8 @@ async function mountInner(el, host) {
 
   // ---------- Menu dưới ----------
   // ---------- Trang bị ----------
-  const SHOP3D = [...RPG_SHOP, { id: 'stone2', em: '💠', name: 'Đá cường hoá (x2)', desc: 'Dùng ở Thợ rèn để nâng cấp trang bị.', price: 40, stones: 2 }];
+  const SHOP3D = [...RPG_SHOP, { id: 'stone2', em: '💠', name: 'Đá cường hoá (x2)', desc: 'Dùng ở Thợ rèn để nâng cấp trang bị.', price: 40, stones: 2 },
+    ...Object.entries(CONSUMABLES).map(([k, c]) => ({ id: `c-${k}`, em: c.em, name: c.name, desc: c.desc, price: c.price, bag: k }))];
   const statLine = (it) => { const t = itemStats(it); return [t.atk && `Công +${t.atk}`, t.def && `Thủ +${t.def}`, t.hp && `Máu +${t.hp}`, t.crit && `Chí mạng ${Math.round(t.crit * 100)}%`].filter(Boolean).join(' · '); };
   function itemRow(it, act) {
     const r = RARITY[it.rar], eq = isEquipped(rpg.gear, it.uid);
@@ -1347,6 +1482,59 @@ async function mountInner(el, host) {
     ask();
   }
 
+  // ---------- Túi đồ dạng lưới: Trang bị · Vật phẩm · Nguyên liệu · Chế tạo ----------
+  let bagTab = 'gear';
+  const BAG_TABS = { gear: '🛡️ Trang bị', items: '🎒 Vật phẩm', mats: '🧺 Nguyên liệu', craft: '⚒️ Chế tạo' };
+  function openBag(tab = 'gear', msg = '') {
+    bagTab = tab; dialog = { kind: 'bag' };
+    const g = rpg.gear, A = advOf(rpg), bag = bagOf(rpg), T = GT();
+    const wallet = `<div class="w3d-wallet"><span>🪙 <b>${(wall.gold || 0).toLocaleString('vi-VN')}</b></span><span>💎 <b>${wall.gems || 0}</b></span><span>🔮 <b>${rpg.orbs || 0}</b></span><span>💠 <b>${g.stones || 0}</b></span></div>`;
+    const tabs = `<div class="w3d-tabs">${Object.entries(BAG_TABS).map(([k, v]) => `<button class="${k === tab ? 'on' : ''}" data-tab="${k}">${v}</button>`).join('')}</div>`;
+    const cell = (inner, attrs = '', cls = '') => `<button class="w3d-cell ${cls}" ${attrs}>${inner}</button>`;
+    const pad = (arr, n) => arr.concat(Array.from({ length: Math.max(0, n - arr.length) }, () => '<span class="w3d-cell empty"></span>')).join('');
+    let body = '';
+    if (tab === 'gear') {
+      const slot = (sl) => { const d = SLOTS[sl], it = itemOf(g, g.eq[sl]); return `<button class="w3d-doll-s s-${sl}" ${it ? `data-it="${it.uid}"` : 'disabled'} style="${it ? `--rc:${RARITY[it.rar].color};--rb:${RARITY[it.rar].bg}` : ''}"><span>${it ? BASES[it.base].em : d.em}</span>${it?.plus ? `<sup>+${it.plus}</sup>` : ''}<small>${it ? esc(itemName(it)) : d.name}</small></button>`; };
+      const order = [...g.items].sort((x, y) => (isEquipped(g, y.uid) - isEquipped(g, x.uid)) || (y.rar - x.rar) || (y.plus - x.plus));
+      body = `<div class="w3d-doll"><div class="w3d-doll-l">${slot('weapon')}${slot('off')}</div>
+          <div class="w3d-doll-hero"><img src="${art.src}" alt="" width="96" height="96"><div class="nm">${esc(tier.name)}</div></div>
+          <div class="w3d-doll-l">${slot('charm')}<div class="w3d-doll-st"><span>⚔️ ${T.atk}</span><span>🛡️ ${T.def}</span><span>❤️ ${T.hp}</span><span>⚡ ${Math.round(T.crit * 100)}%</span></div></div></div>
+        <div class="w3d-grid-h">Hành trang ${g.items.length}/${BAG_MAX}</div>
+        <div class="w3d-grid">${pad(order.map((it) => cell(`<span>${BASES[it.base].em}</span>${it.plus ? `<sup>+${it.plus}</sup>` : ''}${isEquipped(g, it.uid) ? '<i class="eq">E</i>' : ''}`, `data-it="${it.uid}" style="--rc:${RARITY[it.rar].color};--rb:${RARITY[it.rar].bg}" title="${esc(itemName(it))}"`, 'r')), BAG_MAX)}</div>`;
+    } else if (tab === 'items') {
+      const ids = Object.keys(CONSUMABLES).filter((k) => (bag[k] || 0) > 0);
+      body = `<div class="w3d-grid">${pad([
+        cell(`<span>🔮</span><b>${rpg.orbs || 0}</b>`, 'data-info="orb"'),
+        ...ids.map((k) => cell(`<span>${CONSUMABLES[k].em}</span><b>${bag[k]}</b>${sb.on(k) ? '<i class="eq">✓</i>' : ''}`, `data-use="${k}" title="${CONSUMABLES[k].name}"`)),
+      ], 20)}</div>
+        <div class="w3d-ihelp">${ids.length ? 'Chạm một vật phẩm để dùng.' : 'Chưa có vật phẩm. Chế ở thẻ ⚒️ Chế tạo hoặc mua ở Thương nhân.'}</div>
+        <div class="w3d-list">${Object.entries(CONSUMABLES).map(([k, c]) => `<div class="w3d-item"><span>${c.em}</span><span class="g"><b>${c.name} <i class="en">${c.en}</i> · có ${bag[k] || 0}</b><small>${c.desc}</small></span>${bag[k] ? `<button class="w3d-btn pri" data-use="${k}">Dùng</button>` : ''}</div>`).join('')}</div>`;
+    } else if (tab === 'mats') {
+      body = `<div class="w3d-grid">${pad(Object.entries(MATS).map(([k, m]) => cell(`<span>${m.em}</span><b>${A.mats[k] || 0}</b>`, `data-say="${m.en}" title="${m.name} · ${m.en}"`, (A.mats[k] || 0) ? '' : 'dim')), 10)}</div>
+        <div class="w3d-list">${Object.entries(MATS).map(([k, m]) => `<div class="w3d-item"><span>${m.em}</span><span class="g"><b>${m.name} <i class="en">${m.en}</i> <button class="say" data-say="${m.en}">🔊</button></b><small>${{ wood: 'Chặt cây 🪓 khắp đại thế giới, hoặc nhặt khúc gỗ.', rope: 'Nhặt ở Đồng Cỏ và Rừng Trúc Sương.', stone: 'Đập đá ⛏️. Dùng để xây, ném vào quái trong trận.', crystal: 'Đào khối pha lê ở Thành Cổ, Đền Bóng Tối và phương bắc.', herb: 'Hái bụi cỏ thuốc 🌿. Dùng để chế thuốc.' }[k] || ''}</small></span><b class="n">${A.mats[k] || 0}</b></div>`).join('')}</div>
+        <p class="w3d-p">Đã chế tạo: ${Object.entries(RECIPES).filter(([k2]) => A.built[k2]).map(([, r2]) => `${r2.em} ${r2.name}`).join(', ') || 'chưa có'}. Bấm 🧱 trên màn hình để xây khối bằng nguyên liệu.</p>`;
+    } else {
+      body = `<div class="w3d-list">${Object.entries(CONSUMABLES).map(([k, c]) => {
+        const ok = Object.entries(c.need).every(([m, q]) => (A.mats[m] || 0) >= q);
+        return `<div class="w3d-item w3d-recipe"><span>${c.em}</span><span class="g"><b>${c.name} <i class="en">${c.en}</i></b><small>${Object.entries(c.need).map(([m, q]) => `<em class="${(A.mats[m] || 0) >= q ? 'ok' : 'no'}">${MATS[m].em}${A.mats[m] || 0}/${q}</em>`).join(' ')} · ${c.desc}</small></span><button class="w3d-btn ${ok ? 'pri' : ''}" data-craft="${k}" ${ok ? '' : 'disabled'}>Chế</button></div>`;
+      }).join('')}</div><p class="w3d-p">Mỗi lần chế cần trả lời đúng một câu từ vựng. Sai không mất nguyên liệu.</p>`;
+    }
+    openSheet(`${wallet}${tabs}${msg ? `<div class="w3d-msg">${msg}</div>` : ''}<div class="w3d-bagb">${body}</div><div class="w3d-row"><button class="w3d-btn pri" id="dClose">Đóng</button></div>`, 'bag');
+    sheet.querySelectorAll('[data-tab]').forEach((b2) => b2.addEventListener('click', () => { sfx.tap(); openBag(b2.dataset.tab); }));
+    sheet.querySelectorAll('[data-it]').forEach((b2) => b2.addEventListener('click', () => openItem(b2.dataset.it)));
+    sheet.querySelector('[data-info="orb"]')?.addEventListener('click', () => openBag('items', '🔮 Linh Cầu: ném khi quái yếu máu để thu phục Linh thú.'));
+    sheet.querySelectorAll('[data-use]').forEach((b2) => b2.addEventListener('click', async () => {
+      const k = b2.dataset.use, r = await sb.use(k);
+      hud(); openBag('items', r === true ? `${CONSUMABLES[k].em} Đã dùng ${CONSUMABLES[k].name}.` : r || '');
+    }));
+    sheet.querySelectorAll('[data-craft]').forEach((b2) => b2.addEventListener('click', async () => {
+      const k = b2.dataset.craft, why = await sb.craft(k);
+      if (!why) { heroAct('Use_Item', 1.2); fx.rise(V3(P.x, 0.3, P.z), '#ffe08a', 14, 0.8); sfx.win(); }
+      openBag('craft', why || `✨ Chế xong ${CONSUMABLES[k].em} ${CONSUMABLES[k].name}. Mở thẻ 🎒 Vật phẩm để dùng.`);
+    }));
+    $('#dClose')?.addEventListener('click', closeSheet);
+  }
+
   async function openMenu(kind) {
     if (battle) return;
     dialog = { kind };
@@ -1359,20 +1547,8 @@ async function mountInner(el, host) {
         <div class="w3d-row"><button class="w3d-btn pri" id="dClose">Đóng</button></div>`);
     } else if (kind === 'bag') {
       wall = await host.getWallet();
-      const g = rpg.gear;
-      const slotsHtml = Object.entries(SLOTS).map(([sl, d]) => { const it = itemOf(g, g.eq[sl]); return `<button class="w3d-slot" ${it ? `data-it="${it.uid}"` : 'disabled'} style="${it ? `border-color:${RARITY[it.rar].color}` : ''}"><span>${it ? BASES[it.base].em : d.em}</span><small>${it ? esc(itemName(it)) : d.name}</small></button>`; }).join('');
-      const T = GT();
-      const order = [...g.items].sort((a, b) => (isEquipped(g, b.uid) - isEquipped(g, a.uid)) || (b.rar - a.rar) || (b.plus - a.plus));
-      openSheet(`<div class="w3d-slots">${slotsHtml}</div>
-        <p class="w3d-p">Công +${T.atk} · Thủ +${T.def} · Máu +${T.hp} · Chí mạng ${Math.round(T.crit * 100)}% · 💠 ${g.stones || 0} đá · ${g.items.length}/${BAG_MAX} món</p>
-        <div class="w3d-list">${order.map((it) => itemRow(it, 'it')).join('')}</div>
-        <div class="w3d-list">
-        <div class="w3d-item"><span>🪙</span><span class="g"><b>${(wall.gold || 0).toLocaleString('vi-VN')} vàng</b><small>Kiếm từ trận đánh và việc học trong app.</small></span></div>
-        <div class="w3d-item"><span>💎</span><span class="g"><b>${wall.gems || 0} kim cương</b><small>Dùng chung với app.</small></span></div>
-        <div class="w3d-item"><span>🔮</span><span class="g"><b>${rpg.orbs || 0} Linh Cầu</b><small>Ném khi quái yếu máu để thu phục. Mua thêm ở Thương nhân.</small></span></div>
-        <div class="w3d-item"><span>🧺</span><span class="g"><b>Nguyên liệu: ${Object.entries(MATS).map(([k2, m2]) => `${m2.em} ${advOf(rpg).mats[k2] || 0}`).join(' · ')}</b><small>Nhặt ở Đồng Cỏ và Rừng Trúc Sương. Đã chế tạo: ${Object.entries(RECIPES).filter(([k2]) => advOf(rpg).built[k2]).map(([, r2]) => `${r2.em} ${r2.name}`).join(', ') || 'chưa có'}.</small></span></div>
-      </div><div class="w3d-row"><button class="w3d-btn pri" id="dClose">Đóng</button></div>`);
-      sheet.querySelectorAll('[data-it]').forEach((b2) => b2.addEventListener('click', () => openItem(b2.dataset.it)));
+      openBag(bagTab);
+      return;
     } else if (kind === 'pets') {
       const pets = Object.values(rpg.pets || {});
       const list = pets.length ? pets.map((p) => `<button class="w3d-item ${rpg.activePet === p.id ? 'on' : ''}" data-pet="${p.id}"><img src="${mobPreviewURL(p.id, evoStageOf(p.lv || 1))}" alt="" width="44" height="44"><span class="g"><b>${esc(RPG_MOBS[p.id]?.evoNames?.[evoStageOf(p.lv || 1) - 1] || p.id)}</b><small>Cấp ${p.lv} · ${rpg.activePet === p.id ? 'đang đi theo' : 'chạm để cho đi theo'}</small></span></button>`).join('') : '<p class="w3d-p">Chưa có Linh thú. Đánh quái yếu máu rồi ném 🔮 Linh Cầu để thu phục.</p>';
@@ -1436,14 +1612,14 @@ async function mountInner(el, host) {
     const th = curRealm && realmTheme(curRealm);
     if (th) { // vùng đất xa: màu trời, sương, nắng theo nền văn hoá
       fog.copy(L('fog')).lerp(cB.set(th.fog), 0.8);
-      sun.color.lerp(cB.set(th.sun), 0.6); hemi.color.lerp(cB.set(th.hemi), 0.5);
-      hemi.intensity = Math.max(hemi.intensity, 1.4); sun.intensity = Math.max(sun.intensity, 1.8) * (1 - th.night * 0.3);
+      sun.color.copy(L('dir')).lerp(cB.set(th.sun), 0.6); hemi.color.copy(L('sky')).lerp(cB.set(th.hemi), 0.5);
+      hemi.intensity = Math.max(a.hi + (b.hi - a.hi) * t, 1.4); sun.intensity = Math.max(a.di + (b.di - a.di) * t, 1.8) * (1 - th.night * 0.3);
     }
     scene.fog.color.copy(fog); scene.background.copy(fog);
     scene.fog.near = th ? 30 : 30 - fz * 6; scene.fog.far = th ? 64 : 62 - fz * 12;
     return th ? Math.max(a.n + (b.n - a.n) * t, th.night) : Math.max(a.n + (b.n - a.n) * t, tz * 0.85, cz * 0.35);
   }
-  let night = lighting(0), lightT = 0;
+  let night = lighting(0), lightT = 0, lastBuffs = '';
 
   function drawSprites(t) {
     const ms = t * 1000;
@@ -1479,10 +1655,14 @@ async function mountInner(el, host) {
       if (Math.abs(d - want) > 0.3) { const sgn = d < want ? 1 : -1; ix = (dx / d) * sgn * 0.6; iz = (dz / d) * sgn * 0.6; }
     }
     const k = 1 - Math.exp(-12 * dt);
-    P.vx += (ix * WALK - P.vx) * k; P.vz += (iz * WALK - P.vz) * k;
+    const walk = WALK * (sb.on('speed') ? 1.6 : 1);
+    P.vx += (ix * walk - P.vx) * k; P.vz += (iz * walk - P.vz) * k;
     P.x += P.vx * dt; P.z += P.vz * dt;
-    curRealm = realmAt(P.x);
-    collide(P, 0.45, adv.colliders() || (curRealm ? realms[curRealm].colliders : world.colliders));
+    curRealm = realmAt(P.z);
+    // đi tới gần vùng nào thì dựng vùng đó (đại thế giới liền mạch, không cần qua cổng)
+    for (const [id, oz] of Object.entries(REALM_Z)) if (!realms[id] && P.z < oz + 55 && !adv.inCave) realmOf(id);
+    for (const R of Object.values(realms)) if (!R.pruned) { R.pruned = true; sb.prune(R.colliders); }
+    collide(P, 0.45, adv.colliders() || world.colliders);
     const spd = Math.hypot(P.vx, P.vz);
     if (P.vx < -0.2) P.dir = -1; else if (P.vx > 0.2) P.dir = 1;
     if (spd > 0.4) { P.walkT += dt * (5 + spd); P.dust -= dt; if (P.dust <= 0) { P.dust = 0.24; puff(P.x - P.vx * 0.05, P.z + 0.1, 0.55); } }
@@ -1497,12 +1677,25 @@ async function mountInner(el, host) {
       }
       if (m.cool > 0) m.cool -= dt;
       m.moving = false;
+      // Đi vụt qua sát quái: quái giật mình, nhảy lùi, hiện dấu ❗ (boss thì gầm lên)
+      if (m.startle > 0) m.startle -= dt;
+      m.jump = Math.max(0, (m.jump || 0) - dt * 2.4);
+      if (!battle && !dialog && !(m.startle > 0) && spd > 2.2 && !m.view.busy()) {
+        const dx = m.x - P.x, dz = m.z - P.z, dh = Math.hypot(dx, dz);
+        if (dh < (isBoss(m.id) ? 5 : 3.2) && dh > 0.01) {
+          m.startle = isBoss(m.id) ? 15 : 8;
+          if (isBoss(m.id)) { m.view.act('taunt', { once: true }); shake(0.2); tone(120, 70, 260, 'sawtooth', 0.05); }
+          else { m.view.act('hit', { once: true, speed: 1.4 }); m.jump = 1; m.tx = m.x + (dx / dh) * 2.4; m.tz = m.z + (dz / dh) * 2.4; m.wait = 2; m.flee = 0.8; tone(900, 1400, 70, 'square', 0.04); }
+          dmgPop('❗', m.x, (m.tagH || 1.5) + 0.5, m.z, 'warn');
+        }
+      }
       if (battle?.m === m) { m.dir = P.x < m.x ? -1 : 1; }
       else {
         m.wait -= dt;
         if (m.wait <= 0) { m.wait = 2 + Math.random() * 3; const a = Math.random() * Math.PI * 2, r = Math.random() * (m.roam || 2.6); m.tx = m.home.x + Math.cos(a) * r; m.tz = m.home.z + Math.sin(a) * r; }
         const dx = m.tx - m.x, dz = m.tz - m.z, d = Math.hypot(dx, dz);
-        if (d > 0.05 && !m.view.busy()) { const s = Math.min(d, 1.1 * dt); m.x += (dx / d) * s; m.z += (dz / d) * s; m.moving = true; m.mvx = dx; m.mvz = dz; if (Math.abs(dx) > 0.05) m.dir = dx < 0 ? -1 : 1; }
+        if (m.flee > 0) m.flee -= dt;
+        if (d > 0.05 && (!m.view.busy() || m.flee > 0)) { const s = Math.min(d, (m.flee > 0 ? 3.6 : 1.1) * dt); m.x += (dx / d) * s; m.z += (dz / d) * s; m.moving = true; m.mvx = dx; m.mvz = dz; if (Math.abs(dx) > 0.05) m.dir = dx < 0 ? -1 : 1; }
       }
       m.flash = Math.max(0, m.flash - dt * 4); m.lunge = Math.max(0, m.lunge - dt * 3.2);
     }
@@ -1587,7 +1780,7 @@ async function mountInner(el, host) {
       if (m.lunge > 0) { const dx = P.x - m.x, dz = P.z - m.z, d = Math.hypot(dx, dz) || 1; const l = Math.sin(m.lunge * Math.PI) * 1.0; mx += (dx / d) * l; mz += (dz / d) * l; }
       const gy = heightAt(mx, mz);
       const fl = v.def.float ? v.def.float + Math.sin(t * 2 + m.home.x) * 0.12 : 0;
-      v.obj.position.set(mx, gy + fl, mz); m.sp.mesh.position.set(mx, gy, mz);
+      v.obj.position.set(mx, gy + fl + Math.sin((m.jump || 0) * Math.PI) * 0.55, mz); m.sp.mesh.position.set(mx, gy, mz);
       let want = m.yaw;
       if (battle?.m === m) want = Math.atan2(P.x - m.x, P.z - m.z);
       else if (m.moving) want = Math.atan2(m.mvx, m.mvz);
@@ -1660,12 +1853,13 @@ async function mountInner(el, host) {
   }
 
   function updateAtk() {
-    const ae = adv.near(2.2), lb = ae && adv.label(ae);
-    const n = ae ? null : nearest('npc', REACH_NPC + 0.4);
-    const m = ae || n ? null : nearest('mob', 10);
+    const ae = adv.near(2.2), n = ae ? null : nearest('npc', REACH_NPC + 0.4);
+    const toy = !ae && !n && nearToy();
+    const rn = ae || n || toy ? null : sb.near(), lb = ae ? adv.label(ae) : toy ? ['🎲', 'CHƠI'] : rn ? sb.label(rn) : null;
+    const m = ae || n || rn ? null : nearest('mob', 10);
     $('#wAtkEm').textContent = lb ? lb[0] : n ? '💬' : '⚔️';
     $('#wAtkTx').textContent = lb ? lb[1] : n ? 'NÓI' : 'ĐÁNH';
-    $('#wAtk').classList.toggle('dim', !ae && !n && !m);
+    $('#wAtk').classList.toggle('dim', !ae && !n && !m && !rn && !toy);
   }
 
   function frame() {
@@ -1686,7 +1880,12 @@ async function mountInner(el, host) {
     const fz = Math.min(1, Math.max(0, (-41 - P.z) / 6));
     lightT -= dt; if (lightT <= 0) { lightT = 0.5; night = lighting(fz); if (adv.light()) night = 1; }
     world.update(dt, t, curRealm ? SPAWN : P, night);
-    if (curRealm) realms[curRealm].update(dt, t, P);
+    U.hero.value.set(P.x, 0, P.z);
+    sb.update(dt, t);
+    if (sb.build.on && (battle || adv.inCave)) setBuild(false);
+    { const bh = sb.hud(); if (bh !== lastBuffs) { lastBuffs = bh; $('#wBuffs').innerHTML = bh; } }
+    amb.update(dt, t, P, { day: adv.inCave ? 0 : Math.max(0, 1 - night * 1.6), surface: surfaceAt(P.x, P.z), moving: Math.hypot(P.vx, P.vz) > 0.5, yaw: heroYaw, focus });
+    for (const R of Object.values(realms)) R.update(dt, t, P);
     cameraUpdate(dt);
     if (SHADOW) {
       // bám theo tâm nhìn, làm tròn theo ô bóng để bóng không rung khi đi
@@ -1733,7 +1932,7 @@ async function mountInner(el, host) {
   root.__mobs = () => mobs.map((m) => ({ id: m.id, zone: m.zoneId, x: +m.x.toFixed(1), z: +m.z.toFixed(1), alive: m.alive, lv: m.spec.lv })); // gỡ lỗi
   root.__dbg = { col: () => adv.colliders() || world.colliders, S, goTo: (e) => { auto = { kind: 'adv', ent: e }; }, hp: () => [P.hp, P.maxHp], adv, fx, hitFx, fight: (i) => startBattle(mobs[i]), battle: () => battle, answer,
     rpg: () => rpg, setRpg: async (fn) => { rpg = await saveRpg(fn); hud(); makePet(); updateMarks(); }, openNpc: (id) => openNpc(npcs.find((n) => n.id === id)),
-    travel, realm: () => curRealm, marks: () => npcs.filter((n) => n.markK).map((n) => [n.id, n.markK]), style: () => styleNow(), mobsOf: (z) => mobs.filter((m) => m.zoneId === z).map((m) => mobs.indexOf(m)) }; // gỡ lỗi: thử hiệu ứng đòn đánh
+    travel, realm: () => curRealm, marks: () => npcs.filter((n) => n.markK).map((n) => [n.id, n.markK]), style: () => styleNow(), mobsOf: (z) => mobs.filter((m) => m.zoneId === z).map((m) => mobs.indexOf(m)), sb, mobs, P, openBag: (t) => openBag(t), nearToy, openToys, setBuild }; // gỡ lỗi: thử hiệu ứng đòn đánh
   drawSprites(performance.now() / 1000);
   $('.w3d-load').classList.add('done');
   setTimeout(() => $('.w3d-load')?.remove(), 500);

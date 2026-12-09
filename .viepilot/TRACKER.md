@@ -3,8 +3,8 @@
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
 - **Current Phase**: Ngoài lộ trình phase: nội dung học (4 gói) + sửa lỗi đợt vp-audit 2026-12-09
-- **Current Task**: v1.38.0 Thế giới 3D 10 map (10 bậc, 10 nền văn hoá, 10 boss, Cổng Thời Không, cách đánh theo vũ khí, dấu nhiệm vụ ! ?) đẩy main theo yêu cầu người học
-- **Last Activity**: 2026-12-09 · v1.37.0 + v1.38.0 (`ielts-v50`) đẩy lên main/Vercel
+- **Current Task**: v1.39.0 Thế giới 3D đại thế giới liền mạch + sandbox (khai thác, xây khối, ném đá), câu đố đồ chơi, túi đồ dạng lưới, hiệu ứng môi trường; trên nhánh, chưa đẩy main
+- **Last Activity**: 2026-12-09 · v1.39.0 (`ielts-v51`) commit trên feat/world3d, chờ người học cho phép đẩy main
 
 ## Progress Overview
 ```
@@ -23,7 +23,7 @@ Overall (22 tasks):                      [█████████░] 86%
 
 ### Current Version
 ```
-1.38.0 (service worker ielts-v50, main = feat/world3d)
+1.39.0 (service worker ielts-v51, trên feat/world3d; main vẫn 1.38.0)
 ```
 
 ### Version History

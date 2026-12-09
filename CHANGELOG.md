@@ -2,6 +2,23 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.39.0 · 2026-12-09
+- Đại thế giới liền mạch: 10 map nối thành một con đường từ làng tới Thiên Cung, đi bộ được, Cổng Thời Không thành lối đi nhanh.
+- Hiệu ứng môi trường:
+  - Tia nắng ban ngày.
+  - Cỏ và bụi rạp khi đi qua.
+  - Dấu chân trên cát và tuyết; lá, cát bắn lên khi lội.
+  - Chạy vụt sát quái thì quái giật mình.
+- Khai thác và xây dựng:
+  - Chặt cây 🪵, đập đá 🪨, đào pha lê 🔷, hái lá thuốc 🌿; tên tiếng Anh được đọc to.
+  - Nút 🧱 xây khối 1 m bằng 5 loại khối điểm ảnh tự vẽ.
+  - Ném đá trong trận: trừ 10% máu quái, không bao giờ hạ gục.
+- Câu đố đồ chơi: Đẩy đá chữ (Sokoban), Rút gỗ, Lắp ghép câu. Có trong hòm đồ và ở 🎲 Bàn đố vui trong làng.
+- Túi đồ dạng lưới:
+  - 4 thẻ: Trang bị (hình nhân vật và ô đồ), Vật phẩm, Nguyên liệu, Chế tạo.
+  - 5 vật phẩm dùng được: chạy nhanh, đá phát sáng, vòng phép, thuốc hồi máu, bùa đá.
+  - Vật phẩm chế từ nguyên liệu (kèm một câu từ vựng) hoặc mua bằng vàng.
+
 ## 1.38.0 · 2026-12-09
 - Thế giới 3D có 10 map ứng với 10 bậc, mỗi map một nền văn hoá và một boss riêng:
   - Đồng Cỏ (làng quê Việt), Rừng Trúc Sương (Đông Á), Thành Cổ (châu Âu trung cổ), Đền Bóng Tối (Đông Nam Á cổ).

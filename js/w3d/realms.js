@@ -1,8 +1,9 @@
 // 10 map của Thế giới 3D (v1.38), mỗi map ứng với một bậc nhân vật và một nền văn hoá, có boss riêng.
-// Map 1–4 nằm trên con đường chính (scenery.js). Map 5–10 là vùng riêng ở xa (x ≥ 300), đi bằng Cổng Thời Không.
+// Map 1–4 nằm trên con đường chính (scenery.js). Map 5–10 nối tiếp về phía bắc thành một đại thế giới liền mạch (v1.39):
+// đi bộ thẳng từ làng tới Thiên Cung, Cổng Thời Không chỉ là lối đi nhanh.
 // Mọi công trình, cây, đá dựng bằng hình khối có màu (Builder), tự thiết kế, không dùng mô hình hay hình có bản quyền.
 import * as THREE from 'three';
-import { Builder, Inst, glowTex, blobTex, canvasTex, mute, pathX } from './scenery.js';
+import { Builder, Inst, glowTex, canvasTex, mute, swayMat } from './scenery.js';
 
 // ---------- Danh sách map: mở khi đạt Bậc (tier) ----------
 export const MAPS = [
@@ -18,9 +19,11 @@ export const MAPS = [
   { n: 10, id: 'skypalace', name: 'Thiên Cung Mây', culture: 'Cung điện trên mây Đông Á', lv: 'C2', tier: 9, boss: 'boss-dragon', em: '🐉' },
 ];
 export const mapOf = (id) => MAPS.find((m) => m.id === id);
-// Gốc toạ độ của từng vùng riêng (x xa đường chính, sương mù che hết nên không thấy nhau)
-export const REALM_X = { desert: 300, jungle: 500, fjord: 700, marble: 900, fireland: 1100, skypalace: 1300 };
-export const realmAt = (x) => { for (const [id, ox] of Object.entries(REALM_X)) if (Math.abs(x - ox) < 60) return id; return null; };
+// Gốc toạ độ (z) của từng vùng: mỗi vùng dài 58 m, nối tiếp phía bắc Đền Bóng Tối (z −117)
+const RLEN = 58;
+export const REALM_Z = Object.fromEntries(['desert', 'jungle', 'fjord', 'marble', 'fireland', 'skypalace'].map((id, i) => [id, -129 - i * RLEN]));
+export const WORLD_MIN_Z = REALM_Z.skypalace - 46;
+export const realmAt = (z) => { for (const [id, oz] of Object.entries(REALM_Z)) if (z <= oz + 12 && z > oz - 46) return id; return null; };
 export const REALM_SPAWN = [0, 7];
 
 // ---------- Quái và boss mới (chỉ ở 3D, không thu phục, trừ Rồng có tranh 2D) ----------
@@ -156,21 +159,22 @@ const ICO = new THREE.IcosahedronGeometry(1, 0), OCT = new THREE.OctahedronGeome
 const TAPER4 = new THREE.CylinderGeometry(0.6, 1, 1, 4); // cột vuông thon (tháp đài)
 
 const rng = (seed) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-const RX = 16, RZ0 = 12, RZ1 = -46; // biên đi lại (toạ độ cục bộ)
+const RX = 17, RZ0 = 12, RZ1 = -46; // biên đi lại (toạ độ cục bộ), khớp bề ngang con đường chính
 export const ARENA_R = { z: -38, r: 7 };
 export const REALM_SPOTS = [[-6, -4], [6.5, -7], [-7.5, -14], [7.5, -17.5], [-4.5, -24.5], [5.5, -27], [0.5, -12]];
-const rPath = (z) => 1.8 * Math.sin(z * 0.1);
+const rPath = (z) => 1.8 * Math.sin(((z - RZ0) * Math.PI) / 29); // = 0 ở hai đầu vùng nên lối đi nối liền vùng trước, vùng sau
+export const realmPath = rPath;
 
 export function buildRealm(scene, id, quality = 'high') {
-  const th = T[id], ox = REALM_X[id], R = rng(9000 + ox), pick = (a) => a[Math.floor(R() * a.length)];
+  const th = T[id], oz = REALM_Z[id], ox = 0, last = id === 'skypalace', R = rng(9000 - oz), pick = (a) => a[Math.floor(R() * a.length)];
   const hi = quality !== 'low';
-  const grp = new THREE.Group(); grp.position.x = ox; scene.add(grp);
-  const col = { circles: [], boxes: [], bounds: { minX: ox - RX, maxX: ox + RX, minZ: RZ1, maxZ: RZ0 } };
-  const circ = (x, z, r) => col.circles.push({ x: ox + x, z, r });
-  const boxC = (x0, z0, x1, z1) => col.boxes.push({ minX: ox + x0, minZ: z0, maxX: ox + x1, maxZ: z1 });
+  const grp = new THREE.Group(); grp.position.z = oz; scene.add(grp);
+  const col = { circles: [], boxes: [] }; // gộp vào va chạm của cả thế giới
+  const circ = (x, z, r) => col.circles.push({ x, z: oz + z, r });
+  const boxC = (x0, z0, x1, z1) => col.boxes.push({ minX: x0, minZ: oz + z0, maxX: x1, maxZ: oz + z1 });
   // vùng trống: lối đi, chỗ xuất hiện, đấu trường, chỗ quái đứng
   const free = (x, z, r = 1) => {
-    if (Math.abs(x - rPath(z)) < 2.2 + r && z < 10 && z > ARENA_R.z) return false;
+    if (Math.abs(x - rPath(z)) < 2.2 + r) return false;
     if (Math.hypot(x, z - 8) < 5.5 + r) return false;
     if (Math.hypot(x, z - ARENA_R.z) < ARENA_R.r + 1.5 + r) return false;
     if (REALM_SPOTS.some(([sx, sz]) => Math.hypot(x - sx, z - sz) < 2.6 + r)) return false;
@@ -178,17 +182,22 @@ export function buildRealm(scene, id, quality = 'high') {
   };
 
   // mặt đất: phẳng trong biên, dốc lên thành đồi ngoài biên
-  const gg = new THREE.PlaneGeometry(76, 92, 60, 72).rotateX(-Math.PI / 2).translate(0, 0, -17);
+  const gg = new THREE.PlaneGeometry(76, RZ0 - RZ1, 60, 46).rotateX(-Math.PI / 2).translate(0, 0, (RZ0 + RZ1) / 2);
   const p = gg.attributes.position, colr = new Float32Array(p.count * 3), c = new THREE.Color(), c1 = new THREE.Color(th.g1), c2 = new THREE.Color(th.g2), cp = new THREE.Color(th.path), ce = new THREE.Color(th.edge), ca = new THREE.Color(th.arena);
+  // hai đầu vùng pha dần sang màu đất vùng trước / vùng sau để chỗ nối không thành đường ranh gắt
+  const ORDER = Object.keys(REALM_Z), at = ORDER.indexOf(id);
+  const cPrev = new THREE.Color(at ? T[ORDER[at - 1]].g1 : '#5d5466'), cNext = at < ORDER.length - 1 ? new THREE.Color(T[ORDER[at + 1]].g1) : null;
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), z = p.getZ(i);
-    const ex = Math.max(0, Math.abs(x) - RX - 0.6), ez = Math.max(0, RZ1 - 0.6 - z) + Math.max(0, z - RZ0 - 0.6);
+    const ex = Math.max(0, Math.abs(x) - RX - 0.6), ez = last ? Math.max(0, RZ1 + 3 - z) * 1.6 : 0; // chỉ vùng cuối có đồi chắn phía bắc
     const n = Math.sin(x * 0.45 + 1.3) * Math.cos(z * 0.31) * 0.5 + Math.sin(x * 1.1 + z * 0.7) * 0.25;
     p.setY(i, (ex + ez > 0 ? 0.16 * (ex * ex + ez * ez) + n * 0.7 : n * 0.05) - 0.02);
     c.copy(c1).lerp(c2, n * 0.5 + 0.5);
     if (ex + ez > 0) c.lerp(ce, Math.min(1, (ex + ez) * 0.25));
+    if (z > RZ0 - 8) c.lerp(cPrev, Math.min(1, (z - (RZ0 - 8)) / 8) * 0.5);
+    if (cNext && z < RZ1 + 8) c.lerp(cNext, Math.min(1, (RZ1 + 8 - z) / 8) * 0.5);
     const dp = Math.abs(x - rPath(z));
-    if (dp < 1.6 && z < 11 && z > ARENA_R.z) c.lerp(cp, Math.max(0, Math.min(1, (1.6 - dp) / 0.8)) * 0.9);
+    if (dp < 1.6) c.lerp(cp, Math.max(0, Math.min(1, (1.6 - dp) / 0.8)) * 0.9);
     const da = Math.hypot(x, z - ARENA_R.z);
     if (da < ARENA_R.r + 0.5) c.lerp(ca, ((Math.floor(da * 1.3) & 1) ? 0.85 : 0.65));
     mute(c); colr[i * 3] = c.r; colr[i * 3 + 1] = c.g; colr[i * 3 + 2] = c.b;
@@ -204,7 +213,7 @@ export function buildRealm(scene, id, quality = 'high') {
   const arenaPillar = { desert: '#d9bd85', jungle: '#8a8a6e', fjord: '#8fa4b6', marble: '#f2efe6', fireland: '#c98a4c', skypalace: '#d8423a' }[id];
   for (let i = 0; i < 10; i++) {
     const a = (i / 10) * Math.PI * 2 + 0.31, x = Math.cos(a) * (ARENA_R.r + 0.9), z = ARENA_R.z + Math.sin(a) * (ARENA_R.r + 0.9);
-    if (z > ARENA_R.z + ARENA_R.r * 0.75 && Math.abs(x) < 3.2) continue;
+    if (Math.abs(z - ARENA_R.z) > ARENA_R.r * 0.75 && Math.abs(x) < 3.2) continue; // lối vào phía nam và lối ra phía bắc
     const h = i % 3 === 2 ? 1.6 : 3.2;
     add(id === 'fjord' ? OCT : id === 'jungle' ? CYL4 : CYL8, arenaPillar, x, h / 2, z, a, 0, 0, id === 'fjord' ? 0.5 : 0.38, h / (id === 'fjord' ? 2 : 1), id === 'fjord' ? 0.5 : 0.38);
     circ(x, z, 0.55);
@@ -244,7 +253,7 @@ export function buildRealm(scene, id, quality = 'high') {
     },
   }[id];
   for (let i = 0; i < 90; i++) {
-    const x = (R() * 2 - 1) * (RX + 6), z = RZ1 - 4 + R() * (RZ0 - RZ1 + 6);
+    const x = (R() * 2 - 1) * (RX + 6), z = RZ1 + 1 + R() * (RZ0 - RZ1 - 2);
     const inside = Math.abs(x) < RX && z > RZ1 && z < RZ0;
     if (inside && (!free(x, z, 1.2) || (Math.abs(x) < 11 && R() < 0.65))) continue;
     const r = flora(x, z, 0.85 + R() * 0.5);
@@ -254,8 +263,7 @@ export function buildRealm(scene, id, quality = 'high') {
   // công trình đặc trưng từng nền văn hoá
   const L = {
     desert() {
-      for (const [x, z, s] of [[-26, -58, 11], [10, -66, 14], [30, -40, 9], [-30, -20, 7]]) add(CONE4, '#e0c088', x, s / 2, z, Math.PI / 4, 0, 0, s * 0.95, s, s * 0.95); // kim tự tháp
-      add(CONE4, '#d4b27a', 0, 0.05, -56, Math.PI / 4, 0, 0, 0.1, 0.1, 0.1);
+      for (const [x, z, s] of [[-27, -36, 12], [26, -18, 11], [29, 4, 8], [-26, -8, 9]]) add(CONE4, '#e0c088', x, s / 2, z, Math.PI / 4, 0, 0, s * 0.95, s, s * 0.95); // kim tự tháp
       for (const sd of [-1, 1]) { add(TAPER4, '#cfa86c', sd * 5.2, 3, -31.5, Math.PI / 4, 0, 0, 0.42, 6, 0.42); add(CONE4, '#ffd36b', sd * 5.2, 6.25, -31.5, Math.PI / 4, 0, 0, 0.32, 0.5, 0.32); circ(sd * 5.2, -31.5, 0.6); } // tháp đài
       for (let z = 2; z > -28; z -= 7) for (const sd of [-1, 1]) { const x = rPath(z) + sd * 4.2; add(CYL8, '#e3c995', x, 1.5, z, 0, 0, 0, 0.32, 3, 0.32); add(CYL8, '#4f9ab0', x, 3.1, z, 0, 0, 0, 0.5, 0.25, 0.5); circ(x, z, 0.45); } // cột hoa sen
       for (const sd of [-1, 1]) { add(BOX, '#d6b67c', sd * 10, 0.6, -20, 0, 0, 0, 1.6, 1.2, 2.2); add(BOX, '#d6b67c', sd * 10, 2.0, -20.4, 0, 0, 0, 1.1, 1.8, 1.0); add(BOX, '#3f6aa0', sd * 10, 2.7, -20.4, 0, 0, 0, 1.25, 0.6, 1.1); circ(sd * 10, -20, 1.4); } // tượng ngồi
@@ -264,14 +272,14 @@ export function buildRealm(scene, id, quality = 'high') {
     },
     jungle() {
       const step = (x, z, s, n, col) => { for (let k = 0; k < n; k++) add(BOX, k % 2 ? col : '#9b9878', x, s * (k + 0.5) * 0.5, z, 0, 0, 0, s * (1 - k * 0.16), s * 0.5, s * (1 - k * 0.16)); add(BOX, '#c25a3a', x, s * n * 0.5 + s * 0.3, z, 0, 0, 0, s * 0.3, s * 0.6, s * 0.3); add(BOX, '#b9b394', x, s * n * 0.25, z + s * 0.5, 0, 0, 0, s * 0.22, s * n * 0.5, s * 0.25); };
-      step(0, -58, 14, 5, '#a8a486'); step(-11.5, -18, 5, 4, '#9c9a7c'); boxC(-14.5, -21, -8.5, -15);
+      step(-26, -28, 12, 5, '#a8a486'); step(-11.5, -18, 5, 4, '#9c9a7c'); boxC(-14.5, -21, -8.5, -15);
       for (const [x, z] of [[9.5, -10], [-9.5, -30], [10, -26]]) { add(BOX, '#8a8a72', x, 1.1, z, 0.3, 0, 0, 1.6, 2.2, 1.4); add(BOX, '#3a3a30', x, 1.4, z + 0.72, 0.3, 0, 0, 1.0, 0.18, 0.05); add(BOX, '#3a3a30', x, 0.85, z + 0.72, 0.3, 0, 0, 0.6, 0.12, 0.05); circ(x, z, 1.2); } // đầu tượng đá
     },
     fjord() {
       const house = (x, z, rot) => { add(BOX, '#7a5236', x, 1.1, z, rot, 0, 0, 3.4, 2.2, 6.4); add(CONE4, '#5a3a26', x, 3.2, z, rot + Math.PI / 4, 0, 0, 3.0, 2.2, 4.6); add(CONE4, '#ffffff', x, 3.55, z, rot + Math.PI / 4, 0, 0, 2.4, 1.5, 3.8); add(BOX, '#3a2a1e', x, 0.8, z + 3.2, rot, 0, 0, 1.0, 1.6, 0.1); };
       house(-10.5, -6, 0); boxC(-12.4, -9.4, -8.6, -2.6); house(10.5, -16, 0); boxC(8.6, -19.4, 12.4, -12.6);
       for (const [x, z] of [[-5.5, -30], [6, -2], [-12, -24]]) { add(ICO, '#8a9aa6', x, 1.2, z, R() * 3, 0, 0, 0.6, 1.5, 0.3); circ(x, z, 0.7); } // đá khắc
-      for (let k = 0; k < 10; k++) { const a = R() * 6.28, x = Math.cos(a) * (RX + 8), z = -17 + Math.sin(a) * 36; add(ICO, '#ffffff', x, 2, z, R() * 3, 0, 0, 5 + R() * 4, 4 + R() * 5, 5 + R() * 4); } // núi băng
+      for (let k = 0; k < 10; k++) { const x = (k % 2 ? 1 : -1) * (RX + 8 + R() * 4), z = -42 + R() * 50; add(ICO, '#ffffff', x, 2, z, R() * 3, 0, 0, 5 + R() * 4, 4 + R() * 5, 5 + R() * 4); } // núi băng
       for (let k = 0; k < 14; k++) { const x = (R() * 2 - 1) * 14, z = -42 + R() * 50; if (!free(x, z, 0.6)) continue; add(OCT, '#bfe8ff', x, 0.7, z, R() * 3, 0, 0, 0.35, 0.9, 0.35); glows.push(x, 0.9, z, '#9fdcff'); circ(x, z, 0.4); } // tinh thể băng
     },
     marble() {
@@ -282,11 +290,11 @@ export function buildRealm(scene, id, quality = 'high') {
         add(CONE4, '#e3ddcc', x, 5.9 * s, z, Math.PI / 4, 0, 0, 6.6 * s, 1.3 * s, 3.4 * s);
         add(BOX, '#5f86b8', x, 4.75 * s, z + 2.32 * s, 0, 0, 0, 8.6 * s, 0.22 * s, 0.05);
       };
-      temple(0, -55, 1.4);
+      temple(27, -22, 1.2);
       temple(-12.5, -20, 0.55); boxC(-15.5, -22, -9.5, -18);
       for (const [x, z, h] of [[9, -8, 2.2], [10.5, -12, 1.2], [-8, -33, 1.8], [9.5, -30, 3]]) { add(CYL8, '#f2efe6', x, h / 2, z, 0, 0, 0, 0.36, h, 0.36); circ(x, z, 0.5); } // cột đổ
       for (const [x, z] of [[-6.5, 4], [7, 0]]) { add(ICO, '#c8743c', x, 0.55, z, 0, 0, 0, 0.42, 0.55, 0.42); add(CYL8, '#c8743c', x, 1.15, z, 0, 0, 0, 0.15, 0.35, 0.15); circ(x, z, 0.5); } // vò gốm
-      const sea = new THREE.Mesh(new THREE.PlaneGeometry(30, 100).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ color: '#5fa8d8' })); sea.position.set(34, 0.5, -17); sea.userData.noCast = true; grp.add(sea);
+      const sea = new THREE.Mesh(new THREE.PlaneGeometry(30, RZ0 - RZ1).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ color: '#5fa8d8' })); sea.position.set(-36, 0.5, (RZ0 + RZ1) / 2); sea.userData.noCast = true; grp.add(sea);
     },
     fireland() {
       // cổng vòm nhọn lát gạch xanh ngọc
@@ -295,15 +303,15 @@ export function buildRealm(scene, id, quality = 'high') {
       // bệ lửa thiêng quanh đấu trường và dọc lối
       const altar = (x, z) => { add(BOX, '#8a5a3a', x, 0.4, z, 0, 0, 0, 1.2, 0.8, 1.2); add(CYL8, '#b07a4a', x, 1.2, z, 0, 0, 0, 0.35, 1.0, 0.35); add(CYL8, '#6a3a26', x, 1.8, z, 0, 0, 0, 0.6, 0.2, 0.6); glows.push(x, 2.2, z, '#ffa040'); circ(x, z, 0.8); };
       for (const [x, z] of [[-4.5, -15], [4.5, -15], [-5, -31], [5, -31]]) altar(x, z);
-      add(CONE8, '#5a3226', 0, 7, -66, 0, 0, 0, 16, 14, 16); add(CONE8, '#ff7a2a', 0, 13.6, -66, Math.PI, 0, 0, 2.2, 1.4, 2.2); glows.push(0, 14.5, -66, '#ff6a2a'); // núi lửa
+      add(CONE8, '#5a3226', -31, 6, -24, 0, 0, 0, 10, 12, 10); add(CONE8, '#ff7a2a', -31, 11.6, -24, Math.PI, 0, 0, 1.6, 1.2, 1.6); glows.push(-31, 12.5, -24, '#ff6a2a'); // núi lửa
     },
     skypalace() {
       const roof = (x, y, z, w, col) => { add(CONE4, col, x, y, z, Math.PI / 4, 0, 0, w, 0.9, w); add(BOX, '#d8b04a', x, y - 0.45, z, 0, 0, 0, w * 1.35, 0.1, w * 1.35); };
       const pagoda = (x, z, s) => { for (let k = 0; k < 3; k++) { const w = (3.6 - k * 0.8) * s; add(BOX, '#c8382e', x, (1 + k * 2.2) * s, z, 0, 0, 0, w * 0.9, 2 * s, w * 0.9); roof(x, (2.5 + k * 2.2) * s, z, w * 1.05, '#3a6a5e'); } add(CONE8, '#ffd46b', x, 8.4 * s, z, 0, 0, 0, 0.2 * s, 1.4 * s, 0.2 * s); };
-      pagoda(0, -56, 1.5); pagoda(-12, -14, 0.6); boxC(-14.2, -16.2, -9.8, -11.8);
+      pagoda(26, -24, 1.4); pagoda(-12, -14, 0.6); boxC(-14.2, -16.2, -9.8, -11.8);
       const gate = (z) => { for (const sd of [-1, 1]) { add(CYL8, '#d8423a', rPath(z) + sd * 2.8, 2.2, z, 0, 0, 0, 0.26, 4.4, 0.26); circ(rPath(z) + sd * 2.8, z, 0.4); } add(BOX, '#2a2a2a', rPath(z), 4.6, z, 0, 0, 0.04, 7.4, 0.35, 0.6); add(BOX, '#d8423a', rPath(z), 3.9, z, 0, 0, 0, 6.2, 0.25, 0.4); };
       gate(1.5); gate(-28.5);
-      for (let k = 0; k < 18; k++) { const a = R() * 6.28, x = Math.cos(a) * (RX + 7 + R() * 6), z = -17 + Math.sin(a) * 38; add(ICO, '#ffffff', x, 1 + R() * 2, z, R() * 3, 0, 0, 4 + R() * 3, 2 + R() * 1.5, 4 + R() * 3); } // biển mây
+      for (let k = 0; k < 18; k++) { const x = (k % 2 ? 1 : -1) * (RX + 7 + R() * 6), z = -44 + R() * 54; add(ICO, '#ffffff', x, 1 + R() * 2, z, R() * 3, 0, 0, 4 + R() * 3, 2 + R() * 1.5, 4 + R() * 3); } // biển mây
       for (const [x, z] of [[9, -6], [-7, -24], [10, -24]]) { add(BOX, '#d8423a', x, 1.3, z, 0, 0, 0, 0.5, 0.7, 0.5); add(CONE4, '#3a6a5e', x, 1.9, z, Math.PI / 4, 0, 0, 0.55, 0.45, 0.55); glows.push(x, 1.3, z, '#ffcf7a'); add(CYL6, '#5a3a2e', x, 0.5, z, 0, 0, 0, 0.08, 1, 0.08); circ(x, z, 0.4); } // đèn đá
     },
   };
@@ -312,6 +320,19 @@ export function buildRealm(scene, id, quality = 'high') {
   const rockC = { desert: '#caa06a', jungle: '#6e7a5a', fjord: '#9fb0bf', marble: '#d6d1c4', fireland: '#5a3a2e', skypalace: '#e6e2f4' }[id];
   for (let i = 0; i < 26; i++) { const x = (R() * 2 - 1) * RX, z = RZ1 + R() * (RZ0 - RZ1); if (!free(x, z, 0.8)) continue; const s = 0.4 + R() * 0.7; add(ICO, rockC, x, s * 0.4, z, R() * 3, 0, 0, s, s * 0.7, s); if (s > 0.8) circ(x, z, s * 0.8); }
   const mesh = B.mesh(); mesh.castShadow = hi; mesh.receiveShadow = true; grp.add(mesh);
+  // bụi cỏ có gió, rạp theo bước chân (toạ độ thế giới để shader so với vị trí nhân vật)
+  const GC = { desert: [['#b9a66a', '#cdb57a'], 0.2], jungle: [['#3f8f3a', '#58a845', '#4a9a3c'], 1], marble: [['#9fb46a', '#b5c47a'], 0.8], fireland: [['#a5733e', '#8a5e34'], 0.4], skypalace: [['#ffc7dc', '#f4f0e6', '#ffd8e6'], 0.7] }[id];
+  if (GC) {
+    const n = Math.round((hi ? 900 : 300) * GC[1]);
+    const gi = new Inst(new THREE.ConeGeometry(0.07, 0.42, 3).translate(0, 0.21, 0), swayMat(0.3, true), n);
+    for (let i = 0; i < n * 3 && gi.n < n; i++) {
+      const x = (R() * 2 - 1) * (RX - 0.5), z = RZ1 + R() * (RZ0 - RZ1);
+      if (Math.abs(x - rPath(z)) < 1.3 || Math.hypot(x, z - ARENA_R.z) < ARENA_R.r) continue;
+      const k = 0.8 + R() * 0.9;
+      for (let j = 0; j < 3; j++) gi.add(x + (R() - 0.5) * 0.4, 0, oz + z + (R() - 0.5) * 0.4, k, k * (0.8 + R() * 0.6), k, pick(GC[0]), R() * 6, (R() - 0.5) * 0.4);
+    }
+    const gm = gi.done(); gm.userData.noCast = true; scene.add(gm);
+  }
 
   // ánh sáng đèn/lửa
   let glowPts = null;
@@ -331,11 +352,11 @@ export function buildRealm(scene, id, quality = 'high') {
   pts.frustumCulled = false; scene.add(pts);
 
   return {
-    id, ox, colliders: col, group: grp,
-    spots: REALM_SPOTS.map(([x, z]) => [ox + x, z]),
-    boss: [ox, ARENA_R.z - 1], portal: [ox - 4.2, 9.2], npc: [ox + MAP_NPC[id].pos[0], MAP_NPC[id].pos[1]], spawn: [ox, 7],
+    id, oz, colliders: col, group: grp,
+    spots: REALM_SPOTS.map(([x, z]) => [x, oz + z]),
+    boss: [0, oz + ARENA_R.z - 1], portal: [-4.2, oz + 9.2], npc: [MAP_NPC[id].pos[0], oz + MAP_NPC[id].pos[1]], spawn: [0, oz + 7],
     update(dt, t, hero) {
-      const on = Math.abs(hero.x - ox) < 60;
+      const on = hero.z <= oz + 20 && hero.z > oz - 54;
       pts.visible = on; if (!on) return;
       const a = pg.attributes.position;
       for (let i = 0; i < NP; i++) {

@@ -214,3 +214,88 @@
 .w3d-story .g{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:6px}
 .w3d-story .w3d-hpbar.xp i{background:#2f9e6f}
 .w3d-story .w3d-btn{margin-top:8px;width:100%}
+/* v1.39 · Đẩy đá chữ, Rút gỗ, Lắp ghép câu */
+.w3d-soko{display:grid;grid-template-columns:repeat(var(--w),1fr);gap:2px;margin:8px auto;max-width:330px;background:#c9b48a;padding:4px;border-radius:10px}
+.w3d-soko span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;border-radius:4px;background:#e8d9b5;color:#6d5a3a;overflow:hidden;text-align:center;line-height:1.05;padding:1px;word-break:break-word}
+.w3d-soko span.w{background:repeating-linear-gradient(0deg,#8a7250 0 6px,#7a6446 6px 7px);}
+.w3d-soko span.g{background:#f5ecd6;outline:2px dashed #c79a3c;outline-offset:-3px;font-size:9px;color:#9a7a3c}
+.w3d-soko span.b{background:linear-gradient(#9aa0a8,#7b8189);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.w3d-soko span.b.on{background:linear-gradient(#5fbf72,#3f9c55)}
+.w3d-soko span.p{font-size:18px}
+.w3d-pad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,44px);gap:6px;justify-content:center;margin:6px 0}
+.w3d-pad button{border:1px solid var(--line,#e3e0da);border-radius:10px;background:#fff;font-size:20px}
+.w3d-pad button:nth-child(1){grid-column:2}
+.w3d-pad button:nth-child(2){grid-column:1;grid-row:2}.w3d-pad button:nth-child(3){grid-column:2;grid-row:2}.w3d-pad button:nth-child(4){grid-column:3;grid-row:2}
+.w3d-jenga{display:flex;flex-direction:column;align-items:center;gap:2px;margin:10px 0}
+.w3d-jenga.shake{animation:w3dWob .45s}
+@keyframes w3dWob{20%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}80%{transform:rotate(-1deg)}}
+.w3d-jenga .row{display:flex;gap:2px}
+.w3d-jenga button{width:92px;height:30px;border:0;border-radius:4px;background:linear-gradient(#e8c48a,#c99a5c);color:#5a3d1c;font-weight:700;font-size:12px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.w3d-jenga .row.b button{background:linear-gradient(#ddb87c,#bb8c50)}
+.w3d-jenga button.out{background:transparent;box-shadow:none}
+.w3d-jenga button:disabled:not(.out){opacity:.75}
+.w3d-lego{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.w3d-lego.base{min-height:46px;padding:8px;border-radius:8px;background:#46a758;background-image:radial-gradient(circle,#5bbd6d 4px,transparent 5px);background-size:16px 16px;align-items:center}
+.w3d-lego.base em{color:#eaf7ec;font-size:12px}
+.w3d-lego span,.w3d-lego button{position:relative;padding:7px 10px 6px;border:0;border-radius:5px;background:var(--c);color:#fff;font-weight:700;font-size:14px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22)}
+.w3d-lego span::before,.w3d-lego button::before{content:'';position:absolute;top:-5px;left:8px;width:10px;height:5px;border-radius:3px 3px 0 0;background:var(--c);box-shadow:14px 0 0 var(--c)}
+.w3d-lego button:disabled{opacity:.25}
+.w3d-lego button.bad{animation:w3dWob .4s}
+/* v1.39 · Bùa đang chạy, nút xây, thanh xây */
+.w3d-buffs{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap;max-width:150px}
+.w3d-buff{display:inline-flex;align-items:center;gap:2px;height:24px;padding:0 6px;border-radius:12px;background:var(--card);box-shadow:var(--sh);font-size:14px}
+.w3d-buff small{font-size:10px;font-weight:700;color:var(--mut)}
+.w3d-bmode{position:absolute;right:22px;top:calc(214px + var(--st));width:44px;height:44px;border:0;border-radius:12px;font-size:22px}
+.w3d-bmode.on{background:#ffe8b0;box-shadow:0 0 0 2px #e0a93c}
+.w3d-build{position:absolute;right:8px;bottom:calc(264px + var(--sb));width:min(300px,76vw);padding:8px;border-radius:12px;font-size:12px}
+.w3d-build .kinds{display:flex;gap:4px}
+.w3d-build .kinds button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;border:1px solid var(--line);border-radius:8px;background:#fff}
+.w3d-build .kinds button.on{border-color:var(--tx);box-shadow:0 0 0 1px var(--tx)}
+.w3d-build .kinds i{width:24px;height:24px;border-radius:3px;image-rendering:pixelated;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.w3d-build .kinds small{font-size:9.5px;color:var(--mut)}
+.bk-plank{background:repeating-linear-gradient(0deg,#c8945a 0 5px,#b07c46 5px 6px)}
+.bk-stone{background:#9a9a96;background-image:radial-gradient(#82827e 2px,transparent 3px);background-size:8px 8px}
+.bk-brick{background:repeating-linear-gradient(0deg,#b5543c 0 5px,#e8dccb 5px 6px)}
+.bk-glass{background:linear-gradient(135deg,#e8fbff,#8fe3ff);box-shadow:0 0 6px #8fe3ff!important}
+.bk-leaf{background:#5a9e44;background-image:radial-gradient(#6fb555 2px,transparent 3px);background-size:6px 6px}
+.w3d-build .acts{display:flex;gap:4px;margin-top:6px}
+.w3d-build .acts button{flex:1;height:36px;border:0;border-radius:8px;background:var(--tx);color:#fff;font-weight:600;font-size:13px}
+.w3d-build .acts button[data-ba="remove"]{background:#fff;color:var(--tx);border:1px solid var(--line)}
+.w3d-build .acts button[data-ba="close"]{flex:0 0 40px;background:#fff;color:var(--mut);border:1px solid var(--line)}
+.w3d-build .acts button:disabled{opacity:.4}
+.w3d-build .msg{margin-top:6px;color:var(--mut);line-height:1.35}
+.w3d.building .w3d-sk{opacity:.35}
+.w3d-bitems{margin-top:4px}
+.w3d-bitems .w3d-btn{font-size:12.5px}
+/* v1.39 · Túi đồ dạng lưới */
+.w3d-sheet.bag{max-height:82vh}
+.w3d-wallet{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.w3d-wallet span{flex:1;min-width:60px;text-align:center;padding:5px 0;border-radius:8px;background:#f7f6f3;font-size:13px}
+.w3d-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:10px;overflow-x:auto}
+.w3d-tabs button{flex:1;white-space:nowrap;padding:8px 4px;border:0;background:none;font-size:12.5px;font-weight:500;color:var(--mut);border-bottom:2px solid transparent}
+.w3d-tabs button.on{color:var(--tx);border-bottom-color:var(--tx);font-weight:600}
+.w3d-bagb{max-height:56vh;overflow-y:auto;padding-bottom:4px}
+.w3d-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.w3d-grid-h{font-size:12px;color:var(--mut);margin:10px 0 6px;font-weight:600}
+.w3d-cell{position:relative;aspect-ratio:1;border-radius:9px;border:1.5px solid var(--rc,#e3e0da);background:var(--rb,#faf9f7);display:flex;align-items:center;justify-content:center;font-size:24px;padding:0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.05)}
+.w3d-cell.empty{border-style:dashed;border-color:#ebe8e2;background:#fcfbf9;box-shadow:none}
+.w3d-cell.dim{opacity:.45}
+.w3d-cell sup{position:absolute;top:2px;right:4px;font-size:10px;font-weight:700;color:#d9730d}
+.w3d-cell b{position:absolute;right:4px;bottom:2px;font-size:11px;font-weight:700;color:var(--tx)}
+.w3d-cell .eq{position:absolute;left:3px;top:2px;font-size:9px;font-style:normal;font-weight:800;color:#fff;background:#448361;border-radius:4px;padding:0 3px}
+.w3d-doll{display:flex;align-items:stretch;gap:8px;padding:10px;border-radius:12px;background:linear-gradient(180deg,#f3efe6,#fbfaf7)}
+.w3d-doll-l{display:flex;flex-direction:column;gap:8px;flex:0 0 92px}
+.w3d-doll-s{position:relative;flex:1;min-height:70px;border-radius:10px;border:1.5px solid var(--rc,#e3e0da);background:var(--rb,#fff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:24px;padding:4px}
+.w3d-doll-s small{font-size:10px;line-height:1.2;color:var(--tx);text-align:center}
+.w3d-doll-s sup{position:absolute;top:3px;right:5px;font-size:10px;font-weight:700;color:#d9730d}
+.w3d-doll-s:disabled{opacity:.6}
+.w3d-doll-hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.w3d-doll-hero img{object-fit:contain;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
+.w3d-doll-hero .nm{font-size:12px;font-weight:600;margin-top:2px;text-align:center}
+.w3d-doll-st{display:grid;grid-template-columns:1fr 1fr;gap:3px;font-size:11px;font-weight:600}
+.w3d-doll-st span{background:#fff;border-radius:6px;padding:3px 0;text-align:center}
+.w3d-ihelp{font-size:12px;color:var(--mut);margin:8px 0}
+.w3d-item .en{font-style:normal;font-weight:400;color:var(--blue);font-size:12px}
+.w3d-item .n{margin-left:auto;font-size:15px}
+.w3d-recipe em{font-style:normal;font-weight:600}
+.w3d-recipe em.ok{color:var(--green)}.w3d-recipe em.no{color:var(--red)}

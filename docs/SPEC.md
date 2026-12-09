@@ -208,8 +208,8 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
   | 8 | Thành Đá Trắng | Hy Lạp cổ đại | Khổng Lồ Đồng |
   | 9 | Cao Nguyên Lửa Thiêng | Ba Tư cổ đại | Phượng Hoàng Lửa |
   | 10 | Thiên Cung Mây | Cung điện trên mây Đông Á | Rồng Cổ Đại |
-- Map 1–4 là con đường chính. Map 5–10 là vùng riêng ở xa (x = 300…1300), chỉ dựng khi đi tới lần đầu. Mỗi vùng có đất, cây, công trình, hạt bay, màu trời riêng, 3 loại quái riêng (7 chỗ) và đấu trường boss.
-- **Cổng Thời Không** (ngay ngoài cổng bắc của làng và ở mỗi vùng xa): danh sách 10 map; map chưa đủ bậc bị khoá 🔒. Vào vùng cao hơn bậc qua đường chính thì có cảnh báo.
+- Map 1–4 là con đường chính. Từ v1.39, map 5–10 nối tiếp phía bắc Đền Bóng Tối thành một đại thế giới liền mạch (mỗi vùng dài 58 m, z −129 → −463), dựng dần khi đi tới gần. Mỗi vùng có đất, cây, công trình, hạt bay, màu trời riêng, 3 loại quái riêng (7 chỗ) và đấu trường boss.
+- **Cổng Thời Không** (ngay ngoài cổng bắc của làng và ở mỗi vùng xa): danh sách 10 map; map chưa đủ bậc bị khoá 🔒. Từ v1.39 cổng chỉ là lối đi nhanh: đi bộ tới vùng nào cũng được, vào vùng cao hơn bậc thì có cảnh báo.
 - **Boss** (10 con): mỗi đòn tối đa 20% máu, nổi giận dưới 50% máu (phản đòn +30%), hồi sinh sau 3 phút, thắng lần đầu mỗi ngày thêm 2 🔮 và 3 💠 (`meta.rpg.bossDay[id]`). Boss có miệng (rồng, rắn, chim, thú) phun lửa/phép màu riêng khi phản đòn. Chương 9 cốt truyện đổi thành hạ Xà Vương; Rồng Cổ Đại dời lên map 10.
 - **Quái và boss tự dựng low-poly** (`js/w3d/beasts.js`, thay `dragon.js`): mặt phẳng góc cạnh kiểu xếp giấy. Rồng vẽ lại: ngực to, cổ chữ S, đầu nhiều góc với sừng cong, cánh màng dơi nhiều tấm có xương ngón, đuôi gai. Thêm thú bốn chân (sói, báo đốm, nhân sư), rắn ba đầu, chim lửa/hạc, người đá/băng. Quái thường dùng lại mô hình cũ đổi màu (`makeCreature` có `tint`).
 - **Cách đánh theo vũ khí** (hiện trong trận và ở màn xem vũ khí):
@@ -217,6 +217,33 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
   - Tầm xa (nỏ): tự lùi ra 6 m, 30% né được phản đòn khi trả lời sai.
   - Phép thuật (gậy, đũa): đứng 4,5 m, sát thương 95%, mỗi câu đúng hồi 6% máu.
 - **NPC nhiệm vụ của từng map** (10 người, `MAP_NPC`): 2 nhiệm vụ nối tiếp, hạ 4 quái thường của map rồi hạ boss của map. Dấu trên đầu: **!** vàng là có nhiệm vụ mới, **?** xám là đang làm, **?** vàng là đã xong, quay lại báo cáo. Trưởng làng cũng có dấu theo chương cốt truyện (! khi chưa xem chương). Thưởng (vàng, 🔮, 💠) chỉ trao khi bấm báo cáo lúc đã đủ tiến độ; không cộng EXP hay chỉ số. Lưu `meta.rpg.mq[mapId] = { step, acc, prog }`, `meta.rpg.story.seen`: trường mới có mặc định, không cần migration.
+
+### 4.24 Thế giới 3D: đại thế giới liền mạch, khai thác, xây khối, câu đố đồ chơi, túi đồ dạng lưới (v1.39)
+- **Đại thế giới liền mạch**: 10 map là một con đường dài từ làng (z 11) tới Thiên Cung (z −463), không bắt buộc đi qua cổng. Chỗ nối giữa hai vùng pha màu đất dần sang nhau. Hang đá dời tới z −1000.
+- **Hiệu ứng môi trường** (`js/w3d/ambient.js`): tia nắng mờ ban ngày; cỏ, hoa, bụi rạp sang hai bên khi nhân vật đi qua (shader `swayMat`, đồng phục `U.hero`); dấu chân in trên cát (Sa Mạc, bãi suối) và tuyết (Vịnh Băng), mờ dần sau 7 giây; lá và cát bắn lên khi lội cỏ, cát. Chạy vụt sát quái thì quái giật mình (dấu ❗, nhảy lùi rồi chạy ra xa); boss thì gầm lên.
+- **Khai thác** (`js/w3d/sandbox.js`): khoảng 90 điểm tài nguyên rải dọc đại thế giới theo vùng. Cây cho 🪵 gỗ (chặt 3 nhát), đá cho 🪨 đá (đập 3 nhát), khối pha lê cho 🔷 pha lê (4 nhát), bụi cỏ thuốc cho 🌿 lá thuốc (1 nhát). Đứng cạnh thì nút chính đổi thành CHẶT / ĐẬP / ĐÀO / HÁI. Nhặt xong đọc to tên tiếng Anh (wood, stone, crystal, herb). Mọc lại sau 4 phút.
+- **Xây khối** (nút 🧱): ô 1 m ngay trước mặt nhân vật, chồng tối đa 6 tầng, tối đa 400 khối. 5 loại khối, hoạ tiết điểm ảnh tự vẽ: ván gỗ (1 🪵), đá hộc (1 🪨), gạch (2 🪨), pha lê phát sáng (1 🔷), lá (1 🌿). Gỡ khối thì trả lại nguyên liệu. Mỗi cột khối là vật cản. Không xây trong hang, sát NPC hay trong đấu trường boss.
+- **Ném đá trong trận** (🪨): tốn 1 đá, quái mất 10% máu, tối đa 3 lần mỗi trận. Không bao giờ hạ gục quái và không cho thưởng: muốn thắng vẫn phải trả lời đúng.
+- **Vật phẩm dùng được** (`meta.rpg.bag`):
+  - 💨 Thuốc chạy nhanh: chạy ×1,6 trong 60 giây, có vệt gió.
+  - 🔆 Đá phát sáng: quả cầu sáng bay quanh vai 3 phút, soi đường trong hang và ban đêm.
+  - 🔯 Cuộn vòng phép: vòng rune xoay dưới chân 2 phút, sát thương +10%.
+  - 🧪 Thuốc hồi máu: hồi 50% máu, dùng được trong trận.
+  - 🪬 Bùa đá: giảm 30% sát thương nhận vào trong 2 phút.
+
+  Có được bằng hai cách: chế từ nguyên liệu (mỗi lần chế phải trả lời đúng một câu từ vựng; sai thì không mất nguyên liệu) hoặc mua bằng vàng ở Thương nhân. Bùa đang chạy hiện dưới nút "Về app".
+- **Túi đồ dạng lưới** với 4 thẻ:
+  - Trang bị: hình nhân vật ở giữa, 3 ô trang bị hai bên, chỉ số, lưới 30 ô hành trang theo màu độ hiếm, dấu E là đang mặc.
+  - Vật phẩm: lưới vật phẩm, chạm để dùng.
+  - Nguyên liệu: tên tiếng Anh, bấm 🔊 để nghe.
+  - Chế tạo: công thức, ô xanh/đỏ cho biết đủ hay thiếu.
+- **Câu đố đồ chơi** (`js/w3d/puzzles.js`), có trong hòm đồ và ở 🎲 Bàn đố vui trong làng (-3,6; 1,6):
+  - Đẩy đá chữ: Sokoban 3 màn tự soạn (đã kiểm tra giải được); đẩy đá chữ tiếng Anh vào ô ghi nghĩa tiếng Việt.
+  - Rút gỗ: tháp 6 tầng; rút đúng thanh mang nghĩa được hỏi; sai 3 lần hoặc làm tầng mất cân bằng thì tháp đổ; rút đủ 5 thanh là thắng.
+  - Lắp ghép câu: 12 câu tự soạn; ghép các viên gạch chữ đúng thứ tự câu tiếng Anh.
+
+  Từ lấy từ thẻ của người học, thiếu thì dùng danh sách tự soạn. Ở Bàn đố vui, thắng lần đầu mỗi ngày mỗi trò được +2 nguyên liệu (`meta.rpg.toys`). Không có EXP, vàng hay chỉ số.
+- Dữ liệu mới: `meta.rpg.sb = { cut: { id: thời điểm }, blocks: [[x, z, tầng, loại]] }`, `meta.rpg.bag`, `meta.rpg.toys`, `adv.mats` thêm `stone`, `crystal`, `herb`. Mọi trường mới đều có mặc định nên không cần migration.
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 

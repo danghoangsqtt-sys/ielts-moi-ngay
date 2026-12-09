@@ -181,12 +181,12 @@ try {
   check(!!cave && zoneTx.includes('Hang'), 'Ghép đuốc xong thì vào Hang Đá Cổ', zoneTx);
   await shot('hang-dong');
   const hp0 = await c.eval(`${D}.hp()[0]`);
-  await c.eval(`(() => { const t = ${D}.adv.debug.traps.find((t) => t.z < -150); ${R}.__tp(t.x, t.z); })()`);
+  await c.eval(`(() => { const t = ${D}.adv.debug.traps.find((t) => t.z < -900); ${R}.__tp(t.x, t.z); })()`);
   await sleep(1100);
   const hp1 = await c.eval(`${D}.hp()[0]`);
   check(hp1 < hp0, 'Giẫm bẫy chông thì mất máu', `${Math.round(hp0)} → ${Math.round(hp1)}`);
   await shot('bay-chong');
-  await c.eval(`${R}.__tp(0, -194.5)`); await sleep(500);
+  await c.eval(`${R}.__tp(0, -994.5)`); await sleep(500);
   await click('#wAtk');
   const out = await until(`!${D}.adv.inCave`, 4000);
   check(!!out, 'Bấm RA ở cổng sáng thì ra khỏi hang');

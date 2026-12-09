@@ -6,7 +6,7 @@ import { advBlocked } from './advmap.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-export const BOUNDS = { minX: -17, maxX: 17, minZ: -117, maxZ: 11.5 };
+export const BOUNDS = { minX: -17, maxX: 17, minZ: -463, maxZ: 11.5 }; // v1.39: nối liền 6 vùng phía bắc (realms.js)
 export const SPAWN = { x: 0, z: 3 };
 const STREAM_Z = -41;
 // v1.37 (Chặng 2): tường Thành Cổ ở z −62, cổng Đền Bóng Tối ở z −89, đấu trường Rồng ở giữa đền
@@ -44,7 +44,7 @@ export function heightAt(x, z) {
 
 function groundH(x, z) {
   const ex = Math.max(0, Math.abs(x) - 17.5);
-  const ez = Math.max(0, -117.5 - z) + Math.max(0, z - 12);
+  const ez = Math.max(0, z - 12); // phía bắc mở sang Sa Mạc, không còn đồi chắn
   let h = 0.18 * (ex * ex + ez * ez) + (ex + ez > 0 ? noise(x, z) * 0.6 : noise(x, z) * 0.06);
   if (Math.abs(z - STREAM_Z) < 1.9) h -= 0.45 * (1 - Math.abs(z - STREAM_Z) / 1.9);
   return h;
@@ -89,12 +89,12 @@ export const glowTex = () => canvasTex(64, (x, s) => { const g = x.createRadialG
 export const blobTex = () => canvasTex(64, (x, s) => { const g = x.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2); g.addColorStop(0, 'rgba(0,0,0,.5)'); g.addColorStop(0.6, 'rgba(0,0,0,.22)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, s, s); });
 
 // Vật liệu có gió: dịch đỉnh theo sin thời gian + vị trí cây (InstancedMesh)
-export const U = { time: { value: 0 } };
+export const U = { time: { value: 0 }, hero: { value: new THREE.Vector3(0, -99, 0) } }; // hero: cỏ rạp theo bước chân (v1.39)
 export function swayMat(amp, tip, extra = {}) {
   const m = new THREE.MeshLambertMaterial({ color: '#ffffff', flatShading: true, ...extra });
   m.onBeforeCompile = (sh) => {
-    sh.uniforms.uTime = U.time; sh.uniforms.uAmp = { value: amp };
-    sh.vertexShader = 'uniform float uTime;\nuniform float uAmp;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+    sh.uniforms.uTime = U.time; sh.uniforms.uAmp = { value: amp }; sh.uniforms.uHero = U.hero;
+    sh.vertexShader = 'uniform float uTime;\nuniform float uAmp;\nuniform vec3 uHero;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
       vec3 ip = vec3(0.0);
       #ifdef USE_INSTANCING
         ip = instanceMatrix[3].xyz;
@@ -102,7 +102,15 @@ export function swayMat(amp, tip, extra = {}) {
       float wv = sin(uTime * 1.7 + ip.x * 0.5 + ip.z * 0.37) + 0.4 * sin(uTime * 3.1 + ip.z * 0.8);
       float kk = ${tip ? 'max(position.y, 0.0)' : '1.0'};
       transformed.x += wv * uAmp * kk;
-      transformed.z += wv * uAmp * 0.4 * kk;`);
+      transformed.z += wv * uAmp * 0.4 * kk;
+      #ifdef USE_INSTANCING
+        // nhân vật đi qua: cỏ, hoa, bụi rạp ra hai bên rồi bật lại
+        vec2 dh = ip.xz - uHero.xz; float dd = length(dh);
+        float push = (1.0 - smoothstep(0.25, 1.35, dd)) * min(uAmp * 2.2, 0.7) * kk;
+        vec3 ld = transpose(mat3(instanceMatrix)) * vec3(dh.x, 0.0, dh.y); // đổi hướng sang toạ độ của từng bụi (bụi có xoay)
+        transformed.xz += normalize(ld.xz + vec2(0.001)) * push;
+        transformed.y -= push * 0.35;
+      #endif`);
   };
   m.customProgramCacheKey = () => (tip ? 'sway-tip' : 'sway-all');
   return m;
@@ -202,13 +210,14 @@ export async function buildWorld(scene, quality = 'high') {
   const hi = quality !== 'low';
 
   // ---------- Mặt đất ----------
-  const W = 64, D = 148;
-  const gg = new THREE.PlaneGeometry(W, D, 64, 148).rotateX(-Math.PI / 2).translate(0, 0, -53);
+  const W = 64, D = 138;
+  const gg = new THREE.PlaneGeometry(W, D, 64, 138).rotateX(-Math.PI / 2).translate(0, 0, -48); // z 21 → −117, nối với đất của Sa Mạc
   const pos = gg.attributes.position;
   const col = new Float32Array(pos.count * 3);
   const c = new THREE.Color(), cA = new THREE.Color('#86c25c'), cB = new THREE.Color('#6eae4c'), cF = new THREE.Color('#4c7f45'), cF2 = new THREE.Color('#3f6d3d');
   const cPath = new THREE.Color('#cdb88d'), cSand = new THREE.Color('#dccb9c'), cHill = new THREE.Color('#5e9a4a');
   const cC1 = new THREE.Color('#a8926f'), cC2 = new THREE.Color('#94805f'), cT1 = new THREE.Color('#544a62'), cT2 = new THREE.Color('#463d53');
+  const cDes = new THREE.Color('#e6c88d');
   const cFlag = new THREE.Color('#8d8576'), cTFlag = new THREE.Color('#6c6278'), cArena = new THREE.Color('#5d5268');
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), z = pos.getZ(i);
@@ -219,7 +228,8 @@ export async function buildWorld(scene, quality = 'high') {
     c.lerp(n > 0.5 ? cF : cF2, f);
     c.lerp(n > 0.5 ? cC1 : cC2, sstep(CASTLE_Z + 1.5, CASTLE_Z - 2, z)); // đất khô hoàng hôn
     c.lerp(n > 0.5 ? cT1 : cT2, sstep(TEMPLE_Z + 1.5, TEMPLE_Z - 2, z));  // đá tím sẫm
-    if (Math.abs(x) > 17.5 || z < -117.5 || z > 12) c.lerp(z < CASTLE_Z ? (z < TEMPLE_Z ? cT2 : cC2) : cHill, 0.5);
+    c.lerp(cDes, sstep(-109, -117, z) * 0.5); // pha sang cát của Sa Mạc (vùng nối tiếp phía bắc)
+    if (Math.abs(x) > 17.5 || z > 12) c.lerp(z < CASTLE_Z ? (z < TEMPLE_Z ? cT2 : cC2) : cHill, 0.5);
     if (Math.abs(x) < 9.7 && z > -9.7 && z < 9.7) c.set('#6f6658');
     const dp = Math.abs(x - pathX(z));
     if (z < -9 && dp < 1.5) c.lerp(z < TEMPLE_Z ? cTFlag : z < CASTLE_Z ? cFlag : cPath, sstep(1.5, 0.7, dp) * 0.92);
@@ -395,11 +405,11 @@ export async function buildWorld(scene, quality = 'high') {
   }
 
   // Viền đồi núi ngoài biên (tạo khung cảnh, không đi tới được)
-  for (let z = -128; z < 22; z += 8.5) for (const side of [-1, 1]) {
+  for (let z = -116; z < 22; z += 8.5) for (const side of [-1, 1]) {
     const x = side * (23 + R() * 3);
     st.add(z < -42 ? pick(['mtnA', 'mtnB', 'mtnC']) : pick(['hillsA', 'hillsB', 'hillsC', 'mtnC']), x, -0.3, z + R() * 2, R() * 6, 4.2 + R() * 1.6);
   }
-  for (let x = -24; x <= 24; x += 9) { st.add(pick(['mtnA', 'mtnB']), x + R() * 2, -0.3, -127 - R() * 3, R() * 6, 4.6 + R() * 1.4); st.add(pick(['hillsA', 'hillsB', 'hillsC']), x + R() * 2, -0.3, 19 + R() * 2, R() * 6, 4 + R()); }
+  for (let x = -24; x <= 24; x += 9) { st.add(pick(['hillsA', 'hillsB', 'hillsC']), x + R() * 2, -0.3, 19 + R() * 2, R() * 6, 4 + R()); }
 
   scene.add(st.mesh());
 

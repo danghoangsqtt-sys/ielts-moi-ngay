@@ -17,11 +17,46 @@ export const PUZZLES = {
   memory: { name: 'Nhớ thứ tự rune', em: '🔮' },
   pairs: { name: 'Lật cặp hình', em: '🃏' },
   dials: { name: 'Xoay khoá', em: '🔒' },
+  // v1.39: chơi như đồ chơi thật mà vẫn học từ
+  sokoban: { name: 'Đẩy đá chữ', em: '🪨', lang: true },
+  jenga: { name: 'Rút gỗ', em: '🪵', lang: true },
+  lego: { name: 'Lắp ghép câu', em: '🧱', lang: true },
 };
+
+// Từ và câu tự soạn, dùng khi người học chưa có đủ thẻ
+const WORDS = [['river', 'dòng sông'], ['forest', 'khu rừng'], ['bridge', 'cây cầu'], ['market', 'cái chợ'], ['ancient', 'cổ xưa'], ['journey', 'chuyến đi'],
+  ['library', 'thư viện'], ['weather', 'thời tiết'], ['healthy', 'khoẻ mạnh'], ['improve', 'cải thiện'], ['traffic', 'giao thông'], ['village', 'ngôi làng'],
+  ['careful', 'cẩn thận'], ['borrow', 'mượn'], ['quiet', 'yên tĩnh'], ['island', 'hòn đảo'], ['science', 'khoa học'], ['protect', 'bảo vệ']];
+const SENTENCES = [
+  ['I usually walk to school in the morning.', 'Tôi thường đi bộ đến trường vào buổi sáng.'],
+  ['My brother is reading a book about history.', 'Anh trai tôi đang đọc một cuốn sách về lịch sử.'],
+  ['We should protect the forests for the future.', 'Chúng ta nên bảo vệ rừng cho tương lai.'],
+  ['She has lived in this city for ten years.', 'Cô ấy đã sống ở thành phố này mười năm.'],
+  ['The museum is closed on Mondays.', 'Bảo tàng đóng cửa vào các ngày thứ Hai.'],
+  ['Learning English opens many doors.', 'Học tiếng Anh mở ra nhiều cánh cửa.'],
+  ['If it rains, we will stay at home.', 'Nếu trời mưa, chúng tôi sẽ ở nhà.'],
+  ['Public transport is cheaper than taxis.', 'Phương tiện công cộng rẻ hơn taxi.'],
+  ['He was cooking when the phone rang.', 'Anh ấy đang nấu ăn thì điện thoại reo.'],
+  ['Many young people work from home now.', 'Bây giờ nhiều người trẻ làm việc ở nhà.'],
+  ['The old bridge was built in 1920.', 'Cây cầu cũ được xây năm 1920.'],
+  ['Exercise is good for your mind and body.', 'Tập thể dục tốt cho cả tinh thần và cơ thể.'],
+];
+const wordPairs = (cards, n) => {
+  const own = shuffle(cards.filter((c) => /^[a-z]{3,8}$/i.test(c.front || '') && c.back && c.back.length < 24)).map((c) => [c.front.toLowerCase(), c.back]);
+  const out = []; const seen = new Set();
+  for (const w of [...own, ...shuffle(WORDS)]) { if (seen.has(w[0])) continue; seen.add(w[0]); out.push(w); if (out.length >= n) break; }
+  return out;
+};
+// Màn đẩy đá: # tường, chữ hoa A/B/C là đá chữ, chữ thường a/b/c là ô đích tương ứng, @ là người chơi (đã kiểm tra giải được)
+const SOKO = [
+  ['#######', '#a A  #', '#  @  #', '#  B b#', '#######'],
+  ['########', '#  a   #', '#  A## #', '# @ B b#', '#      #', '########'],
+  ['#######', '#a  # #', '# A   #', '## B  #', '#b @  #', '#######'],
+];
 
 // Chọn dạng câu đố: chế độ thư giãn bỏ dạng có chữ; không đủ thẻ thì không có Xếp chữ
 export function pickPuzzle({ relax = false, cards = [], seed = Math.random() } = {}) {
-  const ok = Object.keys(PUZZLES).filter((k) => !(PUZZLES[k].lang && (relax || !wordOf(cards))));
+  const ok = Object.keys(PUZZLES).filter((k) => !(PUZZLES[k].lang && (relax || (k === 'anagram' && !wordOf(cards)))));
   return ok[Math.floor(seed * ok.length) % ok.length];
 }
 function wordOf(cards) {
@@ -116,6 +151,105 @@ export function runPuzzle(kind, ui, cards = []) {
           if (first.e === t.e) { first.done = t.done = true; first = null; if (tiles.every((x) => x.done)) return result(true, 'Tìm đủ các cặp!'); return draw(); }
           lock = true; draw();
           ui.later(() => { first.open = t.open = false; first = null; lock = false; if (moves <= 0) return result(false, 'Hết lượt lật rồi!'); draw(); }, 650);
+        }; });
+      };
+      return draw();
+    }
+
+    // Đẩy đá chữ: đẩy mỗi tảng đá có chữ tiếng Anh vào đúng ô ghi nghĩa tiếng Việt
+    if (kind === 'sokoban') {
+      const lv = SOKO[ui.level ?? Math.floor(Math.random() * SOKO.length)];
+      const W = lv[0].length, H = lv.length;
+      const wall = new Set(), goals = {}, boxes = {};
+      let px = 0, py = 0;
+      lv.forEach((row, y) => [...row].forEach((ch, x) => {
+        if (ch === '#') wall.add(`${x},${y}`);
+        else if (ch === '@') { px = x; py = y; }
+        else if (/[A-C]/.test(ch)) boxes[ch] = [x, y];
+        else if (/[a-c]/.test(ch)) goals[ch.toUpperCase()] = [x, y];
+      }));
+      const ids = Object.keys(boxes), pairs = wordPairs(cards, ids.length);
+      const W2 = Object.fromEntries(ids.map((id, i) => [id, pairs[i]]));
+      const start = JSON.stringify({ px, py, boxes });
+      let moves = 0;
+      const boxAt = (x, y) => ids.find((id) => boxes[id][0] === x && boxes[id][1] === y);
+      const solved = () => ids.every((id) => boxes[id][0] === goals[id][0] && boxes[id][1] === goals[id][1]);
+      const draw = () => {
+        let cells = '';
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+          const k = `${x},${y}`, b = boxAt(x, y), g = ids.find((id) => goals[id][0] === x && goals[id][1] === y);
+          const cls = wall.has(k) ? 'w' : b ? `b ${goals[b][0] === x && goals[b][1] === y ? 'on' : ''}` : x === px && y === py ? 'p' : g ? 'g' : '';
+          cells += `<span class="${cls}">${b ? esc(W2[b][0]) : x === px && y === py ? '🧑' : g ? esc(W2[g][1]) : ''}</span>`;
+        }
+        frame(`<div class="k">Đẩy mỗi tảng đá chữ tiếng Anh vào ô ghi nghĩa của nó · ${moves} bước</div>
+          <div class="w3d-soko" style="--w:${W}">${cells}</div>
+          <div class="w3d-pad"><button data-mv="0,-1">⬆️</button><button data-mv="-1,0">⬅️</button><button data-mv="0,1">⬇️</button><button data-mv="1,0">➡️</button></div>`,
+          '<button class="w3d-btn" data-pz="reset">↺ Làm lại</button>');
+        skipBtn();
+        $('[data-pz="reset"]').onclick = () => { const s0 = JSON.parse(start); px = s0.px; py = s0.py; Object.assign(boxes, s0.boxes); moves = 0; draw(); };
+        all('[data-mv]').forEach((b) => { b.onclick = () => step(...b.dataset.mv.split(',').map(Number)); });
+      };
+      const step = (dx, dy) => {
+        const nx = px + dx, ny = py + dy;
+        if (wall.has(`${nx},${ny}`)) return ui.sfx?.bad?.();
+        const b = boxAt(nx, ny);
+        if (b) {
+          const bx = nx + dx, by = ny + dy;
+          if (wall.has(`${bx},${by}`) || boxAt(bx, by)) return ui.sfx?.bad?.();
+          boxes[b] = [bx, by]; ui.sfx?.tap?.();
+        }
+        px = nx; py = ny; moves++;
+        if (solved()) return result(true, `Khớp hết! ${ids.map((id) => `<b>${esc(W2[id][0])}</b> = ${esc(W2[id][1])}`).join(' · ')}`);
+        draw();
+      };
+      return draw();
+    }
+
+    // Rút gỗ: tháp 6 tầng, mỗi tầng 3 thanh có chữ; rút đúng thanh mang nghĩa được đọc, rút sai thì tháp rung, rung 3 lần là đổ
+    if (kind === 'jenga') {
+      const pairs = wordPairs(cards, 15);
+      const rows = Array.from({ length: 6 }, (_, r) => [0, 1, 2].map((i) => ({ w: pairs[(r * 3 + i) % pairs.length], out: false })));
+      let pulled = 0, wobble = 0, need = ui.hard ? 6 : 5, ask = null;
+      const safe = (r, i) => { const left = rows[r].filter((s2, j) => !s2.out && j !== i); return r < rows.length - 1 && (left.length >= 2 || (left.length === 1 && rows[r].indexOf(left[0]) === 1)); };
+      const pickAsk = () => { const c = []; rows.forEach((row, r) => row.forEach((s2, i) => { if (!s2.out && safe(r, i)) c.push(s2); })); ask = c.length ? c[Math.floor(Math.random() * c.length)] : null; };
+      const draw = (shake = false) => {
+        frame(`<div class="k">Rút thanh gỗ mang nghĩa: <b>${esc(ask.w[1])}</b> · đã rút ${pulled}/${need} · rung ${'💥'.repeat(wobble)}${'·'.repeat(3 - wobble)}</div>
+          <div class="w3d-jenga ${shake ? 'shake' : ''}">${rows.map((row, r) => `<div class="row ${r % 2 ? 'b' : 'a'}">${row.map((s2, i) => `<button data-j="${r},${i}" class="${s2.out ? 'out' : ''}" ${s2.out || r === rows.length - 1 ? 'disabled' : ''}>${s2.out ? '' : esc(s2.w[0])}</button>`).join('')}</div>`).reverse().join('')}</div>
+          <div class="k">Tầng trên cùng không rút được. Tầng nào chỉ còn một thanh ở mép thì tháp đổ.</div>`);
+        skipBtn();
+        all('[data-j]').forEach((b) => { b.onclick = () => {
+          const [r, i] = b.dataset.j.split(',').map(Number), s2 = rows[r][i];
+          if (s2 !== ask) { wobble++; ui.sfx?.bad?.(); if (wobble >= 3) return result(false, `Tháp đổ rồi! <b>${esc(ask.w[0])}</b> = ${esc(ask.w[1])}`); return draw(true); }
+          if (!safe(r, i)) { s2.out = true; return result(false, 'Rút đúng chữ nhưng tầng đó mất cân bằng, tháp đổ!'); }
+          s2.out = true; pulled++; ui.sfx?.tap?.();
+          if (pulled >= need) return result(true, `Rút được ${pulled} thanh mà tháp vẫn đứng vững!`);
+          pickAsk(); if (!ask) return result(true, 'Không còn thanh nào rút an toàn: bạn thắng!');
+          draw();
+        }; });
+      };
+      pickAsk(); return draw();
+    }
+
+    // Lắp ghép câu: ghép các viên gạch chữ lên tấm đế theo đúng thứ tự của câu tiếng Anh
+    if (kind === 'lego') {
+      const [en, vi] = SENTENCES[Math.floor(Math.random() * SENTENCES.length)];
+      const words = en.replace(/[.,!?]/g, '').split(' ');
+      const COLORS = ['#e5484d', '#3e9bd6', '#f2b630', '#46a758', '#8e6bd8', '#ef7d2d'];
+      const bricks = shuffle(words.map((w, i) => ({ w, i, c: COLORS[i % COLORS.length] })));
+      let placed = [], tries = ui.hard ? 2 : 3;
+      const draw = (bad = -1) => {
+        frame(`<div class="k">Ghép câu tiếng Anh nghĩa là: <b>${esc(vi)}</b> · còn ${tries} lần sai</div>
+          <div class="w3d-lego base">${placed.map((b) => `<span style="--c:${b.c}">${esc(b.w)}</span>`).join('') || '<em>Tấm đế trống: chạm gạch bên dưới để ghép</em>'}</div>
+          <div class="w3d-lego tray">${bricks.map((b, k) => `<button data-l="${k}" style="--c:${b.c}" class="${k === bad ? 'bad' : ''}" ${placed.includes(b) ? 'disabled' : ''}>${esc(b.w)}</button>`).join('')}</div>`,
+          '<button class="w3d-btn" data-pz="undo">⌫ Gỡ viên cuối</button>');
+        skipBtn();
+        $('[data-pz="undo"]').onclick = () => { placed.pop(); draw(); };
+        all('[data-l]').forEach((btn) => { btn.onclick = () => {
+          const b = bricks[+btn.dataset.l];
+          if (b.w.toLowerCase() !== words[placed.length].toLowerCase()) { tries--; ui.sfx?.bad?.(); if (tries <= 0) return result(false, `Câu đúng: <b>${esc(en)}</b>`); return draw(+btn.dataset.l); }
+          placed.push(b); ui.sfx?.tap?.();
+          if (placed.length === words.length) { ui.say?.(en); return result(true, `Lắp xong: <b>${esc(en)}</b>`); }
+          draw();
         }; });
       };
       return draw();

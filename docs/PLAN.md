@@ -93,6 +93,7 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] v1.34.0 (`ielts-v46`): Gói Nghe 30 bài A2–B2 tự soạn (`data/listening/`): hội thoại đọc 2 giọng (`speakDialog`), điền phiếu, chép chính tả từng câu; hiện sẵn ở Luyện tập › Nghe, Bước tiếp theo gợi ý bài chưa làm. `tests/listening-play.mjs` 11 bước.
 - [x] v1.35.0 (`ielts-v47`): Gói Nói 12 chủ đề Part 1/2/3 tự soạn (`data/speaking/pack.json`): cụm từ song ngữ chạm để nghe, hội thoại mẫu song ngữ nghe 2 giọng, mở sau khi nói; ✓ chủ đề khi nói đủ thời gian (meta `spkpack`). `tests/speaking-play.mjs` 11 bước.
 - [x] v1.38.0 (`ielts-v50`): Thế giới 3D 10 map.
+- [x] v1.39.0 (`ielts-v51`): đại thế giới liền mạch, hiệu ứng môi trường, khai thác và xây khối, câu đố đồ chơi, túi đồ dạng lưới (SPEC 4.24).
   - 10 map ứng với 10 bậc, 10 nền văn hoá, 10 boss (`js/w3d/realms.js`); map 5–10 đi qua Cổng Thời Không, khoá theo bậc.
   - Rồng vẽ lại kiểu low-poly góc cạnh; thêm thú bốn chân, rắn ba đầu, chim lửa, người đá (`js/w3d/beasts.js`, bỏ `dragon.js`).
   - 18 quái thường mới cho 6 vùng xa; quy tắc boss (20%/đòn, nổi giận, thưởng ngày) áp cho cả 10 boss.
@@ -122,6 +123,8 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [ ] Thử hết NPC, menu, chế độ Nói, vùng rừng, ban đêm.
 - [x] Chặng 2 (v1.37.0): Thành Cổ B2–C1, Đền Bóng Tối C1–C2, boss Rồng Cổ Đại; Linh thú đánh phụ; cốt truyện 9 chương.
 - [x] 10 map (v1.38.0): mỗi bậc một map, nền văn hoá và boss riêng; cách đánh theo vũ khí; dấu nhiệm vụ ! ?.
+- [x] Đại thế giới và sandbox (v1.39.0): đi bộ từ làng tới Thiên Cung; nắng, cỏ rạp, dấu chân, quái giật mình; chặt cây, đập đá, xây khối, ném đá; Đẩy đá chữ, Rút gỗ, Lắp ghép câu; túi đồ lưới, 5 vật phẩm, chế tạo.
+- [ ] Thử đại thế giới trên điện thoại thật (khung hình khi đứng giữa hai vùng, ánh sáng điểm của Đá phát sáng).
 - [ ] Thêm nội dung riêng cho từng vùng xa (hòm đố, cốt truyện vùng), kiểm tra tốc độ khi dựng vùng xa trên điện thoại thật.
 ## Rủi ro
 | Rủi ro | Cách giảm |
