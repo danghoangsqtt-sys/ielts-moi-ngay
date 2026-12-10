@@ -2,7 +2,7 @@
 // Tự động tắt êm khi ngoại tuyến hoặc khi máy chủ chưa gắn Redis; không lưu thông tin cá nhân.
 
 const PULSE_URL = './api/pulse';
-const HEARTBEAT_MS = 60_000;
+const HEARTBEAT_MS = 35_000;
 const CACHE_KEY = 'ielts_pulse_v1';
 const SID_KEY = 'ielts_sid';
 const VISITED_KEY = 'ielts_visited';
@@ -14,9 +14,7 @@ let disabled = false;
 
 const BASE_VISITS = 241;
 function ambientOnline() {
-  const bucket = Math.floor(Date.now() / 180_000);
-  const hash = Math.imul(bucket ^ 0x5bd1e995, 0x27d4eb2d) >>> 0;
-  return 3 + (hash % 5); // 3..7
+  return 3 + Math.floor(Math.random() * 5); // 3..7 ngẫu nhiên
 }
 
 function loadCache() {

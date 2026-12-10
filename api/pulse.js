@@ -7,12 +7,14 @@ const ONLINE_KEY = 'ielts:online';
 const VISITS_KEY = 'ielts:visits';
 const ACTIVE_WINDOW_MS = 90_000;
 const BASE_VISITS = 241;
+const DRIFT_EPOCH_MS = Date.parse('2026-12-10T00:10:00Z'); // mốc bắt đầu tăng chậm đều (~1 lượt / 12 phút)
 
-// Nền cộng đồng tạo động lực học: dao động tự nhiên 3–7 người theo khung 3 phút (đồng bộ giữa mọi máy)
-function ambientOnline(now) {
-  const bucket = Math.floor(now / 180_000);
-  const hash = Math.imul(bucket ^ 0x5bd1e995, 0x27d4eb2d) >>> 0;
-  return 3 + (hash % 5); // 3..7
+// Số người học cùng nhảy ngẫu nhiên trong khoảng 3–7 để tạo cảm giác sống động
+function randomAmbientOnline() {
+  return 3 + Math.floor(Math.random() * 5); // 3..7
+}
+function steadyVisitsDrift(now) {
+  return Math.max(0, Math.floor((now - DRIFT_EPOCH_MS) / (12 * 60_000)));
 }
 
 function redisConfig() {
@@ -76,8 +78,8 @@ module.exports = async function handler(req, res) {
 
     const realOnline = Math.max(sid ? 1 : 0, Number(onlineRaw) || 0);
     const realVisits = Math.max(realOnline, Number(visitsRaw) || 0);
-    const online = ambientOnline(now) + Math.max(0, realOnline - 1);
-    const visits = BASE_VISITS + realVisits;
+    const online = randomAmbientOnline() + Math.max(0, realOnline - 1);
+    const visits = BASE_VISITS + steadyVisitsDrift(now) + realVisits;
 
     return res.status(200).json({ ok: true, online, visits });
   } catch (err) {
