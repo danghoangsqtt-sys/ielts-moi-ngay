@@ -2,6 +2,9 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.54.1 · 2026-12-10
+- **Tinh chỉnh thanh cộng đồng (`api/pulse.js`, `js/pulse.js`)**: đặt nền lượt truy cập `+241` và nền người học cùng dao động tự nhiên `3–7` người theo khung 3 phút (cộng thêm người thật khi có nhiều người online) để tạo động lực học tập.
+
 ## 1.54.0 · 2026-12-10
 - **Phase 9B — Web Push đúng giờ 6 lần/ngày trên Vercel + Upstash Redis (`api/push.js`, `api/push-cron.js`, `tools/gen-vapid.mjs`, `sw.js`, `js/reminders.js`, `app.js`)**:
   - Xây dựng hệ thống **Web Push VAPID (RFC 8292 ES256)** thuần `node:crypto` (**0 thư viện ngoài**) dùng chung Upstash Redis với `api/pulse.js`: chỉ lưu `PushSubscription` & 3 khung giờ nhắc — **không lưu từ vựng hay tiến độ học lên server**.

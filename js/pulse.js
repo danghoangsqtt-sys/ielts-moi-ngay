@@ -12,15 +12,24 @@ let timer = null;
 let listeners = [];
 let disabled = false;
 
+const BASE_VISITS = 241;
+function ambientOnline() {
+  const bucket = Math.floor(Date.now() / 180_000);
+  const hash = Math.imul(bucket ^ 0x5bd1e995, 0x27d4eb2d) >>> 0;
+  return 3 + (hash % 5); // 3..7
+}
+
 function loadCache() {
   try {
     const raw = localStorage.getItem(CACHE_KEY);
     if (!raw) return null;
     const d = JSON.parse(raw);
     if (!d || typeof d.visits !== 'number' || d.visits <= 0) return null;
-    // Số online chỉ tin trong vòng 3 phút gần nhất; tổng lượt truy cập giữ làm đệm tránh nháy UI
     const fresh = Date.now() - (d.at || 0) < 180_000;
-    return { online: fresh ? (Number(d.online) || 1) : 1, visits: d.visits };
+    return {
+      online: fresh ? Math.max(3, Number(d.online) || ambientOnline()) : ambientOnline(),
+      visits: Math.max(BASE_VISITS, d.visits),
+    };
   } catch {
     return null;
   }
@@ -87,7 +96,10 @@ async function ping() {
     const data = await res.json();
     if (data && data.ok) {
       if (visit) { try { sessionStorage.setItem(VISITED_KEY, '1'); } catch { } }
-      state = { online: Math.max(1, Number(data.online) || 1), visits: Math.max(1, Number(data.visits) || 1) };
+      state = {
+        online: Math.max(3, Number(data.online) || ambientOnline()),
+        visits: Math.max(BASE_VISITS, Number(data.visits) || BASE_VISITS),
+      };
       saveCache(state);
       notify();
     } else if (data && data.configured === false) {

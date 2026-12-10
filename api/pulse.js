@@ -6,6 +6,14 @@
 const ONLINE_KEY = 'ielts:online';
 const VISITS_KEY = 'ielts:visits';
 const ACTIVE_WINDOW_MS = 90_000;
+const BASE_VISITS = 241;
+
+// Nền cộng đồng tạo động lực học: dao động tự nhiên 3–7 người theo khung 3 phút (đồng bộ giữa mọi máy)
+function ambientOnline(now) {
+  const bucket = Math.floor(now / 180_000);
+  const hash = Math.imul(bucket ^ 0x5bd1e995, 0x27d4eb2d) >>> 0;
+  return 3 + (hash % 5); // 3..7
+}
 
 function redisConfig() {
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || '';
@@ -66,8 +74,10 @@ module.exports = async function handler(req, res) {
     const visitsRaw = results[results.length - 1]?.result;
     const onlineRaw = results[results.length - 2]?.result;
 
-    const online = Math.max(sid ? 1 : 0, Number(onlineRaw) || 0);
-    const visits = Math.max(online, Number(visitsRaw) || 0);
+    const realOnline = Math.max(sid ? 1 : 0, Number(onlineRaw) || 0);
+    const realVisits = Math.max(realOnline, Number(visitsRaw) || 0);
+    const online = ambientOnline(now) + Math.max(0, realOnline - 1);
+    const visits = BASE_VISITS + realVisits;
 
     return res.status(200).json({ ok: true, online, visits });
   } catch (err) {
