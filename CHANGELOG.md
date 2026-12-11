@@ -2,6 +2,21 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.59.5 · 2026-12-11
+- **Nâng cấp Phòng Lab Khẩu hình 44 âm IPA sang minh họa giải phẫu vector mượt Hi-DPI (`js/ipa3d.js`, `styles.css`, `sw.js`)**:
+  - Thiết kế lại chuẩn theo giải phẫu mặt cắt dọc: **Lưỡi cơ vòm tròn dày** có vân cơ hình rẻ quạt + chấm vàng đầu lưỡi + vòng phát sáng điểm chạm; **Răng cửa trên/dưới** cắm gọn vào xương hàm & lợi; **Môi trên/dưới** bo tròn nối liền mặt & cằm; **Vòm cứng + Ngạc mềm (Uvula)** đóng mở khoang mũi rõ nét; **Cuống họng** rung đỏ cam + vòng sóng âm (`🔴 Họng RUNG` / `⚪ Họng TĨNH`); **Luồng khí** mượt 60fps và nhãn chú thích HTML sắc nét (`Mũi`, `Vòm trên`, `Môi`, `Răng`, `Lưỡi`, `Họng`).
+
+## 1.59.2 · 2026-12-11
+- **Chuyển mô phỏng khẩu hình 44 âm IPA sang phong cách Hoạt hình Pixel điểm ảnh nhỏ (`js/ipa3d.js`, `styles.css`, `sw.js`)**:
+  - Thiết kế lại hoàn toàn thành hoạt hình **Chibi Pixel sắc nét (`180×136`, `image-rendering: pixelated`)** thân thiện, dễ nhìn, đồng bộ phong cách game của app (bỏ cảm giác giải phẫu 3D "hơi ghê").
+  - Thể hiện chuẩn xác từng pixel: **Vòm trên** (lợi + vòm cứng), **Vòm dưới**, **Răng trên/dưới** đúng khớp cắn, **Môi trên/dưới**, **Lưỡi** uốn mượt 4 đốt, **Ngạc mềm** mở khoang mũi (`/m, n, ŋ/`), **Cuống họng** rung đỏ cam + vòng sóng âm (`Họng RUNG` / `Họng TĨNH`), **Luồng khí pixel** bay ra miệng hoặc khoang mũi và nút bật/tắt **🏷️ Nhãn chú thích**.
+
+## 1.59.1 · 2026-12-11
+- **Chỉnh chuẩn giải phẫu mô hình 3D IPA V2 bằng Blender 5.3 (`tools/blender/build_ipa_glb.py`, `assets/ipa/vocal_tract.glb`, `js/ipa3d.js`, `sw.js`)**:
+  - Dựng lại tỷ lệ chuẩn giải phẫu cho **Vòm trên** (Lợi + Gờ lợi + Vòm cứng), **Vòm dưới** (Lợi dưới + Sàn miệng + Cằm nối liền), **Răng trên/dưới** (khớp cắn tự nhiên) và **Môi trên/dưới** (cộng offset tương đối từ vị trí khớp gốc).
+  - Khoét rỗng hoàn toàn **Khoang mũi** để luồng khí xanh lá ở `/m, n, ŋ/` chảy rõ nét qua khoang mũi thoát ra lỗ mũi.
+  - Lùi camera (`dist = 6.45`, `cy = -0.18`) để **Cuống họng & vòng sóng rung đỏ cam** hiển thị trọn vẹn phía trên thanh nút điều khiển; căn lại luồng khí miệng thoát đúng khe giữa 2 hàm răng/môi và tăng độ chạm khít cho `/f, v, k, g, ŋ/`.
+
 ## 1.59.0 · 2026-12-11
 - **Phòng Lab Khẩu hình 3D cho đủ 44 âm IPA dựng bằng Blender 5.3 (`assets/ipa/vocal_tract.glb`, `tools/blender/build_ipa_glb.py`, `js/ipa-data.js`, `js/ipa3d.js`, `app.js`, `styles.css`, `sw.js`)**:
   - Dựng mô hình 3D mặt cắt khoang miệng – họng – mũi bằng **Blender 5.3** (`HeadShell`, `HardPalate`, `VelumPivot`, `UpperTeeth`, `UpperLip`, `LowerJawPivot`, `TongueMesh`, `Trachea`, `VocalFoldsPivot`) và tích hợp Three.js chạy 100% offline.
