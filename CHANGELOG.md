@@ -2,6 +2,15 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.64.0 · 2026-12-11
+- **Tái cấu trúc Hub Trang Cài đặt 6 nhóm kiểu Notion + Hồ sơ & Cài đặt học nâng cao (`app.js`, `js/srs.js`, `js/speech.js`, `js/utils.js`, `js/balance.js`, `styles.css`)**:
+  - Chuyển trang Cài đặt thành Hub gọn gồm Hồ sơ (`profileName`, `studyGoal`), 2 thẻ nổi bật (*Hình nền từ vựng* & *Đồng hồ Pomodoro*) và 5 mục con điều hướng sạch qua `#backBtn`.
+  - Bổ sung giới hạn thẻ ôn tối đa mỗi ngày (`maxReviewPerDay`), công tắc bài tập kèm thẻ mới (`newCardExercise`), 4 nút chọn nhanh tốc độ đọc (`0.7× / 0.85× / 1.0× / 1.15×`), công tắc Âm thanh hiệu ứng (`sfx`) & Rung (`haptic`).
+- **Studio Hình nền Từ vựng 6 bước + Tạo nhanh 1 chạm (`js/wallpaper.js`, `assets/fonts/patrick-hand-*.woff2`, `sw.js`)**:
+  - Wizard 6 bước phong cách Notion sáng kèm khung xem trước màn hình khóa `9:41`, Canvas 2D offline 100%, font viết tay tiếng Việt cục bộ (~35 KB, SIL OFL), mặc định có IPA, 4 kiểu vẽ (`Bình thường`, `Vẽ nguệch ngoạc`, `Tô sáng`, `Sổ ô ly`), xuất PNG ≥ 1080px, Chia sẻ/Tải xuống & nhắc đổi `07:00` (`?tab=more&wallpaper=quick`).
+- **Đồng hồ Pomodoro Lofi dọc `9:16` (`js/pomodoro.js`, `js/pomo-audio.js`, `img/pomodoro/study-poster.webp`)**:
+  - Màn hình tập trung dọc dùng nhân vật chính hoodie xám cài bút chì + chú Shiba ngồi bàn học (kèm hỗ trợ chọn thêm video/GIF dọc từ máy), lớp Canvas 60fps ánh đèn ấm/hơi trà + 5 chế độ thời tiết (`Tắt / Mưa / Tuyết / Lá / Đom đóm`), đồng hồ vòng tròn `-5/+1/+5/+10` & preset, nhạc nền Web Audio API 0 KB offline (`Lofi Piano`, `Mưa`, `Lửa trại`, `Tiếng ồn nâu`) + chọn MP3 cá nhân, thẻ mini Mục tiêu / Từ yếu, `Wake Lock`, lưu thống kê tập trung (không cộng EXP/vàng).
+
 ## 1.63.0 · 2026-12-11
 - **Tối ưu bố cục Bento Dashboard trang Hôm nay cho 3 thiết bị: Điện thoại · Máy tính bảng · Máy tính (`js/today-ui.js`, `app.js`, `styles.css`, `sw.js`)**:
   - **Điện thoại (`< 640px`)**: Gọn 4 ô KPI từ vựng trên 1 hàng + 2 nút hành động song song; Nhật ký GitHub tự khít **14 tuần không cuộn ngang** (có nút đổi `14T ⇄ 20T`); đưa Bảng Nhiệm Vụ lên ngay sau Nhật ký kèm thu gọn Top 5 việc ưu tiên (giảm ~45% chiều dài cuộn).

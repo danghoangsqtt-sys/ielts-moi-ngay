@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 17 — Tối ưu bố cục Bento Dashboard trang Hôm nay (Mobile · Tablet · Desktop) (`v1.63.0` · Done)
-- **Current Task**: Hoàn tất thiết kế Bento 3 thiết bị, Heatmap tự khít 14T/20T, hợp nhất Nhân vật+Ví, Dải tiện ích nhanh, Sidebar Desktop 196px & Nhiệm vụ 2 cột
-- **Last Activity**: 2026-12-11 · Hoàn tất `v1.63.0` (`ielts-v94`) trên nhánh `feat/world3d`
+- **Current Phase**: Phase 18 — Nâng Cấp Toàn Diện Trang Cài Đặt: Hub Menu Gọn, Studio Hình Nền Từ Vựng (6 Bước) & Đồng Hồ Pomodoro Lofi Dọc (`v1.64.0` · Done)
+- **Current Task**: Hoàn tất 4/4 tasks (18.1–18.4), PASS 5/5 settings-hub.mjs & 11/11 smoke.mjs trên 390×844
+- **Last Activity**: 2026-12-11 · Hoàn tất Phase 18 (`v1.64.0`, `ielts-v95`, `ielts-assets-v5`) trên nhánh `feat/world3d`
 
 ## Progress Overview
 ```
@@ -17,6 +17,8 @@ Phase 6: Kỷ luật học tập (FEAT-1)     [██████████] 1
 Phase 7: Thế giới Phiêu lưu 2D (RPG)  [██████████] 100% (đã thay bằng Thế giới 3D ở v1.22.0)
 Phase 8: 3D Tower Defense (v1.50–1.52) [██████████] 100% (4/4 tasks · ielts-vp-p8-complete)
 Phase 9: Từ Vựng Màn Hình Khóa (1.53)  [██████████] 100% (3/3 tasks · ielts-vp-p9-complete)
+Phase 10–17: Web Push → Bento (1.63)   [██████████] 100% (v1.54.0 → v1.63.0)
+Phase 18: Cài Đặt · Hình Nền · Pomo    [██████████] 100% (4/4 tasks · v1.64.0 · ielts-vp-p18-complete)
 ─────────────────────────────────────────────────────
 Overall (29 tasks):                      [█████████░] 90%
 ```
@@ -25,7 +27,7 @@ Overall (29 tasks):                      [█████████░] 90%
 
 ### Current Version
 ```
-1.63.0 (service worker ielts-v94, schema v7, nhánh feat/world3d)
+1.64.0 (service worker ielts-v95, ASSET_CACHE ielts-assets-v5, schema v7, nhánh feat/world3d)
 ```
 
 ### Version History
@@ -35,7 +37,7 @@ Overall (29 tasks):                      [█████████░] 90%
 
 ### Next Version
 ```
-1.54.0 (Phase 9B / Web Push đúng giờ 4–6 lần/ngày trên Vercel + Upstash Redis theo session-2026-12-09-lockscreen-vocab.md)
+1.64.0 (Phase 18 · ielts-v95 · ielts-assets-v5: Hub Cài Đặt 6 nhóm, Hồ sơ & Học tập nâng cao, Studio Hình nền Từ vựng 6 bước & Đồng hồ Pomodoro Lofi dọc)
 ```
 
 ## Decision Log
@@ -75,6 +77,7 @@ Overall (29 tasks):                      [█████████░] 90%
 | 2026-12-09 | ENH-13 auto-logged by vp-audit Tier 3: `api/tts.py` thiếu timeout tường minh và kiểm tra nguồn gọi Vercel | `vp-audit` | Backlog |
 | 2026-12-09 | Lập Phase 8 (`v1.50.0`): 3D Tower Defense Vertical Slice (4 tasks: 8.1–8.4) từ `docs/brainstorm/session-2026-12-09.md` | `vp-evolve` | 8 |
 | 2026-12-09 | Lập Phase 9 (`v1.53.0`): Từ Vựng Màn Hình Khóa, Sửa Icon Badge (`badge-96.png`) & Thông Báo Thông Minh (3 tasks: 9.1–9.3) từ `docs/brainstorm/session-2026-12-09-lockscreen-vocab.md` | `vp-evolve` | 9 |
+| 2026-12-11 | Lập Phase 18 (`v1.64.0`): Nâng Cấp Toàn Diện Trang Cài Đặt (Hub 6 nhóm, Hồ sơ/Học tập, Studio Hình nền Từ vựng 6 bước, Pomodoro Lofi dọc dùng video nhân vật chính + Shiba của người học) — 4 tasks (18.1–18.4) từ `docs/brainstorm/session-2026-12-11-settings-hub-upgrade.md` | `vp-evolve` | 18 |
 
 ## Backlog
 
@@ -88,4 +91,4 @@ Overall (29 tasks):                      [█████████░] 90%
 - Câu hỏi mở chưa xác nhận: Band mục tiêu, Academic/General, giờ/ngày, ngày thi (không chặn Phase 1).
 
 ## Next Action
-**Chờ người học xác nhận gộp/đẩy `feat/world3d` (`v1.54.0`, `ielts-v73`, Phase 9B: Web Push đúng giờ 6 lần/ngày) lên `main`, sau đó chạy `node tools/gen-vapid.mjs` để gắn 3 biến `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `CRON_SECRET` lên Vercel.**
+**Phase 18 (`v1.64.0`) đã hoàn tất và vượt 100% kiểm thử trên `feat/world3d`. Chờ người học kiểm tra thực tế (và gửi file `.mp4` gốc cho Pomodoro nếu muốn nhúng mặc định) rồi xác nhận trước khi đẩy lên `main` (Vercel auto-deploy).**

@@ -6,7 +6,7 @@
 - **Version**: 1.3 → 2.0 (mỗi phase là một bản theo `docs/PLAN.md`)
 - **Goal**: Ổn định app đang chạy, mở rộng nội dung kiểm tra, thêm tiêu chí Nói/Viết, khép vòng lặp tuần với Claude; máy chủ chỉ khi người học đồng ý.
 - **Phases**: 9 (8 hoàn tất, Phase 5 huỷ) + Deep Vocab v2 (`v1.46.0 → v1.49.0`)
-- **Status**: Completed — Phase 9 (Từ vựng Màn hình khóa & Thông báo thông minh · `v1.53.0`) hoàn tất trên `feat/world3d`, chờ xác nhận đẩy `main`
+- **Status**: Completed — Phase 18 (Nâng Cấp Toàn Diện Trang Cài Đặt: Hub Menu Gọn, Hình Nền Từ Vựng 6 Bước & Đồng Hồ Pomodoro Lofi Dọc · `v1.64.0`) hoàn tất trên `feat/world3d`, chờ xác nhận đẩy `main`
 - **Nguồn**: `docs/PLAN.md`, `docs/SPEC.md`, `docs/brainstorm/session-2026-12-07.md`
 
 > Đã xong trước milestone này (Phase 0): v1.0 → v1.3, xem `docs/PLAN.md` mục "Đã xong".
@@ -168,6 +168,27 @@
 
 ---
 
+### Phase 18: Nâng Cấp Toàn Diện Trang Cài Đặt — Hub Menu Gọn, Studio Hình Nền Từ Vựng (6 Bước) & Đồng Hồ Pomodoro Lofi Dọc (`v1.64.0`)
+**Goal**: Tái cấu trúc trang Cài đặt thành Hub Menu 6 nhóm kiểu Notion, bổ sung Hồ sơ & Cài đặt học nâng cao, Studio Hình nền Từ vựng 6 bước (Canvas 2D + font viết tay tiếng Việt offline + 1 chạm + nhắc `07:00`) và Đồng hồ Pomodoro Lofi toàn màn hình dọc `9:16` dùng video nhân vật chính + Shiba ngồi học, hiệu ứng thời tiết Canvas 60fps & nhạc nền Web Audio offline.
+**Estimated Tasks**: 4 · **Thời lượng**: ~1–2 buổi
+**Dependencies**: `v1.63.0` (`ielts-v94`)
+**Phase dir**: `.viepilot/phases/18-cai-dat-hinh-nen-pomodoro/`
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 18.1 | Tái cấu trúc Hub Cài đặt 6 nhóm + Hồ sơ & Cài đặt học tập nâng cao | `viewMore()` dùng `state.sub` (Hub + 5 mục con + 2 thẻ nổi bật), lưu `profileName`/`studyGoal`/`maxReviewPerDay`/`newCardExercise`/`sfx`/`haptic`, 4 nút tốc độ đọc | M |
+| 18.2 | Studio Hình nền Từ vựng 6 bước + Font viết tay tiếng Việt offline + Tạo nhanh 1 chạm | Wizard 6 bước khung `9:41`, font SIL OFL offline, 4 kiểu vẽ, IPA mặc định, tải PNG/Chia sẻ, 1 chạm & deep-link `?tab=more&wallpaper=quick` | L |
+| 18.3 | Đồng hồ Pomodoro Lofi dọc `9:16` (Video Nhân vật + Shiba & Web Audio offline) | Video nền dọc `<video autoplay loop muted playsinline>` + poster WebP, đồng hồ `-5/+1/+5/+10` + preset, 5 hiệu ứng thời tiết Canvas, Web Audio 4 kênh + MP3, thẻ mini Mục tiêu/Từ yếu, `Wake Lock`, không cộng EXP/vàng | L |
+| 18.4 | Đồng bộ Service Worker, Nhắc `07:00`, Tài liệu & Kiểm thử toàn diện `390×844` | `APP_VERSION = '1.64.0'`, `sw.js` `ielts-v95`, `ASSET_CACHE` `ielts-assets-v5`, `docs/SPEC.md`, `CHANGELOG.md`, `tests/settings-hub.mjs` & `tests/smoke.mjs` đạt 100% | M |
+
+**Verification**:
+- [ ] Hub Cài đặt gọn kiểu Notion, đủ 5 trang con, bảo toàn 100% tính năng cũ
+- [ ] Studio Hình nền xuất PNG sắc nét ≥ 1080px, font tiếng Việt offline chuẩn, 1 chạm hoạt động
+- [ ] Pomodoro phát video nền dọc mượt, Web Audio offline không lỗi, không cộng EXP/vàng
+- [ ] `node tests/settings-hub.mjs` và `node tests/smoke.mjs` đạt 100% trên `390×844` (0 lỗi console, 0 tràn ngang)
+
+---
+
 ## Dependencies giữa các phase
 
 - Phase 2, 3 cần Phase 1 (kiểm thử khói, migrate, module đã tách).
@@ -188,6 +209,8 @@
 | Deep Vocab v2 (Giai đoạn 1–4) | ✅ Done (v1.46.0 → v1.49.0 · 25 chủ đề, 10★, Neural HD TTS) | 4 | 4 | 100% |
 | 8. 3D Tower Defense — Thủ Thành Ngôn Ngữ | ✅ Done (`v1.50.0` → `v1.52.0`) | 4 | 4 | 100% |
 | 9. Từ Vựng Màn Hình Khóa & Thông Báo Thông Minh | ✅ Done (`v1.53.0`) | 3 | 3 | 100% |
+| 10–17. Web Push, IPA Lab, Writing, Sprint U1–4, Splash/Tour & Bento Dashboard | ✅ Done (`v1.54.0` → `v1.63.0`) | — | — | 100% |
+| 18. Nâng Cấp Trang Cài Đặt (Hub · Hình Nền Từ Vựng · Pomodoro Lofi) | ✅ Done (`v1.64.0`) | 4 | 4 | 100% |
 
 ---
 
@@ -198,5 +221,5 @@
 
 ## Notes
 - Created: 2026-12-07
-- Last Updated: 2026-12-09
+- Last Updated: 2026-12-11
 - Mỗi task xong: tăng `VERSION` trong `sw.js`, cập nhật SPEC/PLAN và bảng này.

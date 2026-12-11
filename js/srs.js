@@ -64,11 +64,15 @@ export function weightedPick(pool, n) {
 export async function queueInfo() {
   const cards = await all('cards'); const s = await settings();
   const end = sod() + DAY;
-  const due = cards.filter((c) => c.seen && c.due < end);
+  const dueAll = cards.filter((c) => c.seen && c.due < end).sort((a, b) =>
+    ((b.weak || 0) - (a.weak || 0)) || ((b.hard ? 1 : 0) - (a.hard ? 1 : 0)) || ((a.due || 0) - (b.due || 0))
+  );
+  const cap = Number(s.maxReviewPerDay) || 0;
+  const due = cap > 0 ? dueAll.slice(0, cap) : dueAll;
   const nt = await getMeta('newToday', { date: '', count: 0 });
   const left = Math.max(0, s.newPerDay - (nt.date === dstr() ? nt.count : 0));
   const fresh = cards.filter((c) => !c.seen).sort((a, b) => ((b.pri || 0) - (a.pri || 0)) || (a.created - b.created) || ((a.order || 0) - (b.order || 0))).slice(0, left); // thẻ của Lộ trình học (pri) học trước
-  return { cards, due, fresh };
+  return { cards, due, dueTotal: dueAll.length, fresh };
 }
 
 export async function updateBadge() {
@@ -149,7 +153,8 @@ export function parseQuick(text, type, lesson) {
 }
 
 export async function exportBackup(tag = '') {
-  const data = { app: 'ielts-app-backup', version: 1, schemaVersion: SCHEMA_VERSION, exported: new Date().toISOString(), cards: await all('cards'), texts: await all('texts'), meta: await all('meta') };
+  const metaAll = (await all('meta')).filter((m) => m.id !== 'wallpaperBg');
+  const data = { app: 'ielts-app-backup', version: 1, schemaVersion: SCHEMA_VERSION, exported: new Date().toISOString(), cards: await all('cards'), texts: await all('texts'), meta: metaAll };
   download(`ielts-sao-luu-${dstr()}${tag ? '-' + tag : ''}.json`, JSON.stringify(data), 'application/json');
 }
 

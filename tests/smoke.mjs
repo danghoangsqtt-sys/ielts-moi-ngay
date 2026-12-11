@@ -159,7 +159,12 @@ try {
   }
   await cdp.eval(`document.querySelector('#settingsBtn').click()`);
   await sleep(600);
-  await checkNoOverflow('Cài đặt');
+  await checkNoOverflow('Cài đặt (Hub)');
+  const hubCheck = await cdp.eval(`({ wp: !!document.querySelector('#openWallpaperWiz'), pomo: !!document.querySelector('#openPomodoro'), rows: document.querySelectorAll('[data-more]').length })`);
+  assert(hubCheck.wp && hubCheck.pomo && hubCheck.rows === 5, 'Thiếu Hub Cài đặt (v1.64.0): ' + JSON.stringify(hubCheck));
+  await cdp.eval(`document.querySelector('[data-more="discipline"]')?.click()`);
+  await sleep(500);
+  await checkNoOverflow('Cài đặt · Kỷ luật');
   const setCheck = await cdp.eval(`({ dmode: document.querySelector('#dmode')?.value, rtCount: ['#rt0','#rt1','#rt2'].filter(s => document.querySelector(s)).length })`);
   assert(setCheck.dmode === 'vua' && setCheck.rtCount === 3, 'Thiếu cài đặt kỷ luật / 3 giờ nhắc');
 

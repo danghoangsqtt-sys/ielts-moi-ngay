@@ -347,6 +347,7 @@ export async function recorder() {
   };
 }
 export function beep(freq = 880, ms = 180) {
+  if (speechS.sfx === false) return;
   try {
     const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
     const ctx = new Ctx(); const o = ctx.createOscillator(); const g = ctx.createGain();
