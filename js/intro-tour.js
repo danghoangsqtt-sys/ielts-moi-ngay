@@ -2,19 +2,11 @@
 import { getMeta, setMeta } from './db.js';
 
 /* ================= 1. MÀN HÌNH LOADING MỞ MÀN (TUA NHANH) ================= */
-const SPLASH_KEY = 'ieltsSplashSeen_v1';
-
-export function showSplashLoader(force = false) {
+export function showSplashLoader() {
   if (document.getElementById('ieltsSplash')) return Promise.resolve();
-  if (!force) {
-    try {
-      if (sessionStorage.getItem(SPLASH_KEY)) return Promise.resolve();
-      sessionStorage.setItem(SPLASH_KEY, '1');
-    } catch { }
-  }
 
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-  const DURATION = reduced ? 480 : 1420; // tua nhanh ~1.4s cho sinh động, không làm chờ lâu
+  const DURATION = reduced ? 450 : 1280; // tua nhanh ~1.28s mỗi lần mở/tải lại web, chạm để bỏ qua ngay
 
   return new Promise((resolve) => {
     const wrap = document.createElement('div');

@@ -2,6 +2,9 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.62.2 · 2026-12-11
+- **Hiển thị màn hình Loading mở màn mỗi khi mở/tải lại web (`js/intro-tour.js`, `sw.js`)**: Gỡ giới hạn `sessionStorage` từng khiến tải lại trang không hiện hoạt ảnh mở màn; chạy tua nhanh gọn ~1.28s (chạm để bỏ qua ngay).
+
 ## 1.62.1 · 2026-12-11
 - **Tinh chỉnh Loading mở màn & Hướng dẫn 6 bước (`index.html`, `js/intro-tour.js`, `app.js`, `styles.css`, `img/splash-boy.webp`, `img/splash-shiba.webp`)**:
   - Đưa nút Hướng dẫn (`?`) lên thẳng thanh trên cùng bên cạnh nút Cài đặt (`#tourBtn`), gọn gàng trên cả điện thoại lẫn máy tính bảng.
