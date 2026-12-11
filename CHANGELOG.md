@@ -2,6 +2,11 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.60.2 · 2026-12-11
+- **Viết lại thủ công 100% nội dung chuyên sâu cho đủ 113 thẻ từ vựng Complete IELTS Unit 1–4 (`data/sprint-u14-vocab.json`, `app.js`, `sw.js`)**:
+  - Loại bỏ toàn bộ câu giải thích khuôn mẫu chung chung (trước đó 95/113 thẻ bị lặp mẫu).
+  - Mỗi thẻ trong cả 113 thẻ đều có riêng: emoji đặc trưng, **Giải thích sắc thái & cấu trúc dùng thực tế**, **Ứng dụng IELTS cụ thể**, **Lưu ý bẫy hay nhầm**, **2 câu ví dụ song ngữ** (cơ bản + Band 6.5–7.0), **2 cụm Collocation kèm nghĩa**, **Đồng nghĩa** và **Họ từ**; tự động cập nhật lại vào Kho SRS (`sprintU14SeededV3`).
+
 ## 1.60.1 · 2026-12-11
 - **Đồng bộ 100% Flashcard Unit 1–4 với hệ thống Deep Vocab v2 4 tầng (`js/sprint.js`, `data/sprint-u14-vocab.json`, `app.js`, `sw.js`)**:
   - Chuyển toàn bộ giao diện Flashcard trong Chiến dịch Unit 1–4 sang dùng chung trực tiếp `cardMetaBadgesHTML`, `cardToolsHTML`, `deepCardSectionsHTML` và `bindDeepCard` từ `js/vocab-card.js`.
