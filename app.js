@@ -58,7 +58,7 @@ const PAGE_SUB = { review: 'Ôn đúng lúc sắp quên, nhớ lâu hơn.', game
 let W3D = null; // mô-đun Thế giới 3D, chỉ tải khi mở game
 let TD3D = null; // mô-đun Thủ Thành 3D (Phase 8), chỉ tải khi mở game
 let SPRINT = null; // mô-đun Chiến dịch Ôn Cấp Tốc Complete IELTS Unit 1–4 (v1.55.0)
-function go(tab, sub = null, subTitle = '') { stopSpeech(); stopInlineMic(); W3D?.stopWorld3d(); TD3D?.stopTd3d(); IPA3D?.unmountIpa3d(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
+function go(tab, sub = null, subTitle = '') { stopSpeech(); stopInlineMic(); W3D?.stopWorld3d(); TD3D?.stopTd3d(); IPA3D?.unmountIpa3d(); SPRINT?.resetSprint(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
 document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => go(b.dataset.tab));
 $('#settingsBtn').onclick = () => go('more');
 $('#backBtn').onclick = () => { if (state.sub === 'test' && test && !test.done && !confirm('Thoát bài kiểm tra? Bài đang làm sẽ không được tính.')) return; if (state.sub === 'test') test = null; if (state.from === 'path' && /^(cur|gram):/.test(state.sub || '')) return go('library', 'path', 'Lộ trình học'); if (state.sub?.startsWith('cur:')) return go('library', 'cur', 'Lộ trình chủ đề'); if (state.sub?.startsWith('gram:')) return go('library', 'gram', 'Ngữ pháp nền tảng'); go(state.tab); };
@@ -446,6 +446,11 @@ async function viewGames(el) {
   if (state.sub === 'sprint') {
     SPRINT ||= await import('./js/sprint.js');
     return SPRINT.viewSprint(el, {
+      syncToSRS: async (vocabObj) => {
+        const res = await importLesson(vocabObj);
+        await setMeta('sprintU14Seeded', true);
+        return res?.cards || 0;
+      },
       onQuestDone: async ({ sk, score, total, isBoss, passed }) => {
         const ratio = total ? score / total : 0;
         if (score <= 0) return 'Chưa có câu đúng — thử lại để nhận EXP và vàng nhé!';
@@ -3035,6 +3040,9 @@ async function boot() {
   if (!(await getMeta('seeded', false)) || !(await getMeta('sampleV2', false))) {
     try { const r = await fetch('./data/sample-lesson.json'); await importLesson(await r.json()); } catch (e) { console.warn('Không tải được bài mẫu', e); }
     await setMeta('seeded', true); await setMeta('sampleV2', true);
+  }
+  if (!(await getMeta('sprintU14Seeded', false))) {
+    try { const r = await fetch('./data/sprint-u14-vocab.json'); if (r.ok) { await importLesson(await r.json()); await setMeta('sprintU14Seeded', true); } } catch (e) { console.warn('Không nạp được từ vựng Unit 1–4', e); }
   }
   if (!(await getMeta('curriculumV2', false))) {
     // Nâng cấp 1 lần thẻ chủ đề đã nhập trước v1.48.0 lên chuẩn 8 chiều (giữ nguyên toàn bộ lịch ôn SRS cũ)

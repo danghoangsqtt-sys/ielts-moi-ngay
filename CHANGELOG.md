@@ -2,6 +2,11 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.60.0 · 2026-12-11
+- **Flashcard từ vựng từng Unit 1–4 & Tích hợp 113 từ vào Hệ thống SRS của web (`data/sprint-u14-vocab.json`, `js/sprint.js`, `app.js`, `sw.js`)**:
+  - Bổ sung chế độ **🃏 Flashcard Từ vựng** ngay đầu mỗi Unit trong **Chiến dịch Ôn Cấp Tốc (Unit 1–4)**: lật thẻ xem IPA, từ loại, phát âm Neural HD (`🔊 Nghe`), nghĩa tiếng Việt, ví dụ song ngữ, đồng nghĩa/paraphrase và ghi chú bẫy; hỗ trợ lọc *Chưa thuộc*, *Trộn thẻ* và phím tắt bàn phím tablet (`Space` lật · `←` ôn lại · `→` đã thuộc).
+  - Tự động nạp 1 lần toàn bộ **113 thẻ từ vựng cốt lõi** (chia thành 4 bài `Complete IELTS · Unit 1..4`, không trùng lặp, giữ nguyên lịch ôn cũ) vào Kho thẻ SRS (`cards`) của web để dùng luôn trong **Ôn tập**, **Kho bài**, **Tất cả trò chơi**, **Thủ Thành 3D**, **Thế giới 3D** và **Nhắc màn hình khóa**, kèm nút **📥 Đồng bộ Kho SRS**.
+
 ## 1.59.5 · 2026-12-11
 - **Nâng cấp Phòng Lab Khẩu hình 44 âm IPA sang minh họa giải phẫu vector mượt Hi-DPI (`js/ipa3d.js`, `styles.css`, `sw.js`)**:
   - Thiết kế lại chuẩn theo giải phẫu mặt cắt dọc: **Lưỡi cơ vòm tròn dày** có vân cơ hình rẻ quạt + chấm vàng đầu lưỡi + vòng phát sáng điểm chạm; **Răng cửa trên/dưới** cắm gọn vào xương hàm & lợi; **Môi trên/dưới** bo tròn nối liền mặt & cằm; **Vòm cứng + Ngạc mềm (Uvula)** đóng mở khoang mũi rõ nét; **Cuống họng** rung đỏ cam + vòng sóng âm (`🔴 Họng RUNG` / `⚪ Họng TĨNH`); **Luồng khí** mượt 60fps và nhãn chú thích HTML sắc nét (`Mũi`, `Vòm trên`, `Môi`, `Răng`, `Lưỡi`, `Họng`).

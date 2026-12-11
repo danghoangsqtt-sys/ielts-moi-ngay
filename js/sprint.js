@@ -14,36 +14,53 @@ const QUEST_ORDER = [
 ];
 
 let DATA = null;
+let VOCAB = null;
 async function loadData() {
-  if (DATA) return DATA;
-  const r = await fetch('./data/sprint-u14.json');
-  if (!r.ok) throw new Error('Không tải được dữ liệu Chiến dịch Unit 1–4.');
-  DATA = await r.json();
-  return DATA;
+  if (!DATA) {
+    const r = await fetch('./data/sprint-u14.json');
+    if (!r.ok) throw new Error('Không tải được dữ liệu Chiến dịch Unit 1–4.');
+    DATA = await r.json();
+  }
+  if (!VOCAB) {
+    try {
+      const rv = await fetch('./data/sprint-u14-vocab.json');
+      if (rv.ok) VOCAB = await rv.json();
+    } catch { VOCAB = { lessons: [] }; }
+  }
+  return { data: DATA, vocab: VOCAB || { lessons: [] } };
 }
 
 let activeRun = null; // { unit, qKey, quest, idx, score, hearts, answered, ctx }
+let activeFc = null;  // { unit, allCards, queue, idx, flipped, onlyUnseen, knownSet, ctx, onKey }
 
-export function resetSprint() { activeRun = null; }
+function clearFcKey() {
+  if (activeFc?.onKey) { window.removeEventListener('keydown', activeFc.onKey); activeFc.onKey = null; }
+}
+export function resetSprint() { clearFcKey(); activeRun = null; activeFc = null; }
 
 export async function viewSprint(el, ctx) {
-  let data;
+  let loaded;
   try {
-    data = await loadData();
+    loaded = await loadData();
   } catch (e) {
     el.innerHTML = `<div class="callout red"><div class="ci">⚠️</div><div class="grow small">${esc(e.message)}</div></div>`;
     return;
   }
-  const prog = (await getMeta('sprintU14', { done: {} })) || { done: {} };
+  const prog = (await getMeta('sprintU14', { done: {}, fc: {} })) || { done: {}, fc: {} };
+  if (activeFc) return renderFlashcard(el, activeFc);
   if (activeRun) return renderQuestion(el, activeRun);
-  renderHub(el, data, prog, ctx);
+  renderHub(el, loaded.data, loaded.vocab, prog, ctx);
 }
 
-function renderHub(el, data, prog, ctx) {
+function renderHub(el, data, vocab, prog, ctx) {
+  clearFcKey();
   const doneMap = prog.done || {};
+  const fcMap = prog.fc || {};
   const totalQuests = data.units.length * QUEST_ORDER.length;
   const doneCount = Object.values(doneMap).filter((x) => x && x.pass).length;
   const bossCount = data.units.filter((u) => doneMap[`${u.id}:boss`]?.pass).length;
+  const lessonsByUnit = Object.fromEntries((vocab.lessons || []).map((l) => [l.unitId, l.vocab || []]));
+  const totalVocab = Object.values(lessonsByUnit).reduce((s, a) => s + a.length, 0);
 
   el.innerHTML = `
   <div class="card">
@@ -55,27 +72,39 @@ function renderHub(el, data, prog, ctx) {
       <span class="tag blue">${doneCount}/${totalQuests} Quest</span>
     </div>
     <div class="progress" style="margin:10px 0 6px"><i style="width:${Math.round((doneCount / totalQuests) * 100)}%"></i></div>
-    <div class="row small muted">
+    <div class="row small muted" style="gap:8px">
       <span>🏆 Boss đã hạ: <b>${bossCount}/${data.units.length}</b></span>
+      <span>📚 Từ vựng: <b>${totalVocab} thẻ</b> (đã tích hợp SRS)</span>
       <span class="grow"></span>
-      <span>🔓 Mở tự do cả 4 Unit</span>
+      ${ctx?.syncToSRS ? `<button class="btn" id="spSyncSrs" style="min-height:28px;padding:2px 10px;font-size:.78rem">📥 Đồng bộ Kho SRS</button>` : ''}
     </div>
   </div>
   <div class="sprint-units">
     ${data.units.map((u) => {
       const uDone = QUEST_ORDER.filter((q) => doneMap[`${u.id}:${q.key}`]?.pass).length;
       const bossWin = !!doneMap[`${u.id}:boss`]?.pass;
+      const uCards = lessonsByUnit[u.id] || [];
+      const uKnown = Object.keys(fcMap[u.id] || {}).filter((k) => fcMap[u.id][k]).length;
       return `
       <section class="sprint-unit">
         <div class="sprint-uhead">
           <div class="sprint-uem">${u.em}</div>
           <div class="grow">
             <div style="font-weight:700;font-size:.98rem">Unit ${u.num}: ${esc(u.title)}</div>
-            <div class="muted small">${esc(u.vi)} · ${uDone}/5 hoàn thành</div>
+            <div class="muted small">${esc(u.vi)} · ${uDone}/5 Quest</div>
           </div>
           ${bossWin ? '<span class="tag green">🏆 Hạ Boss</span>' : `<span class="tag">${uDone}/5</span>`}
         </div>
         <div class="sprint-qlist">
+          ${uCards.length ? `
+          <button class="sprint-qcard ${uKnown >= uCards.length ? 'done' : ''}" data-fc="${u.id}" style="border-color:color-mix(in srgb,var(--blue) 35%,transparent);background:linear-gradient(90deg,var(--blue-bg),#fff)">
+            <span style="font-size:1.2rem;flex:none">🃏</span>
+            <div class="grow" style="min-width:0">
+              <div style="font-weight:700;font-size:.9rem;line-height:1.25;color:var(--blue-tx)">Flashcard Từ vựng Unit ${u.num}</div>
+              <div class="muted" style="font-size:.76rem;line-height:1.3;margin-top:1px">Lật thẻ có IPA, phát âm Neural HD, ví dụ song ngữ & đồng nghĩa</div>
+            </div>
+            <span class="tag ${uKnown >= uCards.length ? 'green' : 'blue'}" style="flex:none">${uKnown}/${uCards.length} thuộc</span>
+          </button>` : ''}
           ${QUEST_ORDER.map((meta) => {
             const q = u.quests[meta.key];
             const st = doneMap[`${u.id}:${meta.key}`];
@@ -96,6 +125,36 @@ function renderHub(el, data, prog, ctx) {
       </section>`;
     }).join('')}
   </div>`;
+
+  el.querySelector('#spSyncSrs')?.addEventListener('click', async (e) => {
+    e.currentTarget.disabled = true;
+    const n = await ctx.syncToSRS(vocab);
+    toast(`✅ Đã đồng bộ ${n} thẻ từ vựng Unit 1–4 vào Kho thẻ SRS của web!`, 3200);
+    e.currentTarget.disabled = false;
+  });
+
+  el.querySelectorAll('[data-fc]').forEach((btn) => {
+    btn.onclick = () => {
+      const uid = btn.dataset.fc;
+      const unit = data.units.find((x) => x.id === uid);
+      const allCards = lessonsByUnit[uid] || [];
+      if (!unit || !allCards.length) return;
+      const knownSet = new Set(Object.keys(fcMap[uid] || {}).filter((k) => fcMap[uid][k]));
+      activeFc = {
+        unit,
+        allCards,
+        queue: [...allCards],
+        idx: 0,
+        flipped: false,
+        onlyUnseen: false,
+        knownSet,
+        ctx,
+        onKey: null,
+      };
+      renderFlashcard(el, activeFc);
+      window.scrollTo?.(0, 0);
+    };
+  });
 
   el.querySelectorAll('[data-run]').forEach((btn) => {
     btn.onclick = () => {
@@ -485,4 +544,139 @@ async function finishRun(el, run) {
     activeRun = { unit, qKey, quest, idx: 0, score: 0, hearts: isBoss ? 3 : 99, maxHearts: 3, answered: false, ctx };
     renderQuestion(el, activeRun);
   };
+}
+
+function renderFlashcard(el, fc) {
+  clearFcKey();
+  const { unit, allCards, queue, idx, flipped, onlyUnseen, knownSet, ctx } = fc;
+  const totalAll = allCards.length;
+  const knownCount = knownSet.size;
+  const card = queue[idx];
+
+  const header = `
+  <div class="row" style="margin-bottom:8px;gap:6px">
+    <button class="btn" id="fcExit" style="min-height:34px;padding:4px 10px;font-size:.84rem">← Chiến dịch</button>
+    <span class="grow"></span>
+    <button class="btn ${onlyUnseen ? 'primary' : ''}" id="fcFilter" style="min-height:32px;padding:3px 9px;font-size:.78rem">${onlyUnseen ? 'Chỉ thẻ chưa thuộc' : 'Tất cả thẻ'}</button>
+    <button class="btn" id="fcShuffle" style="min-height:32px;padding:3px 9px;font-size:.78rem">🔀 Trộn</button>
+  </div>
+  <div class="row small muted" style="margin-bottom:4px">
+    <span>🃏 <b>Unit ${unit.num}: ${esc(unit.title)}</b></span>
+    <span class="grow"></span>
+    <span>Đã thuộc: <b>${knownCount}/${totalAll}</b></span>
+  </div>
+  <div class="progress"><i style="width:${Math.round((knownCount / Math.max(1, totalAll)) * 100)}%"></i></div>`;
+
+  if (!card) {
+    el.innerHTML = `${header}
+    <div class="card center" style="padding:26px 18px">
+      <div style="font-size:3rem;line-height:1">🎉</div>
+      <h2 style="margin:10px 0 4px">Hoàn thành lượt Flashcard Unit ${unit.num}!</h2>
+      <div class="muted">Bạn đã đánh dấu thuộc <b>${knownCount}/${totalAll}</b> từ vựng cốt lõi.</div>
+      <div class="row" style="margin-top:16px;justify-content:center">
+        <button class="btn primary" id="fcBack">← Về Chiến dịch làm Quest</button>
+        <button class="btn" id="fcRestart">Ôn lại từ đầu</button>
+      </div>
+    </div>`;
+    el.querySelector('#fcExit').onclick = () => { activeFc = null; viewSprint(el, ctx); };
+    el.querySelector('#fcBack').onclick = () => { activeFc = null; viewSprint(el, ctx); };
+    el.querySelector('#fcRestart').onclick = () => {
+      fc.onlyUnseen = false;
+      fc.queue = [...allCards];
+      fc.idx = 0;
+      fc.flipped = false;
+      renderFlashcard(el, fc);
+    };
+    el.querySelector('#fcFilter').onclick = () => {
+      fc.onlyUnseen = !fc.onlyUnseen;
+      fc.queue = fc.onlyUnseen ? allCards.filter((c) => !knownSet.has(c.word)) : [...allCards];
+      fc.idx = 0; fc.flipped = false;
+      renderFlashcard(el, fc);
+    };
+    el.querySelector('#fcShuffle').onclick = () => {
+      fc.queue = shuffle(fc.onlyUnseen ? allCards.filter((c) => !knownSet.has(c.word)) : [...allCards]);
+      fc.idx = 0; fc.flipped = false;
+      renderFlashcard(el, fc);
+    };
+    return;
+  }
+
+  const isKnown = knownSet.has(card.word);
+  const speakWord = card.word.split('→')[0].replace(/\s*\+.*$/, '').trim();
+
+  el.innerHTML = `${header}
+  <div class="card flash" id="fcCard" style="min-height:270px;justify-content:center;position:relative">
+    <div class="row" style="position:absolute;top:10px;left:12px;right:12px">
+      <span class="tag">${idx + 1}/${queue.length}</span>
+      ${card.pos ? `<span class="tag blue">${esc(card.pos)}</span>` : ''}
+      ${isKnown ? '<span class="tag green">✓ Đã thuộc</span>' : ''}
+      <span class="grow"></span>
+      <button class="btn" id="fcSay" style="min-height:30px;padding:2px 10px;font-size:.82rem">🔊 Nghe</button>
+    </div>
+    <div class="front" style="margin-top:26px">${esc(card.word)}</div>
+    ${card.ipa ? `<div class="muted" style="margin-top:4px;font-size:.95rem">${esc(card.ipa)}</div>` : ''}
+    ${flipped ? `
+      <div class="back" style="font-weight:700;color:var(--blue-tx);margin-top:14px">${esc(card.meaning)}</div>
+      ${card.example ? `<div class="ex" style="margin-top:10px;font-size:.94rem">"${esc(card.example)}"</div>` : ''}
+      ${card.example_vi ? `<div class="muted small" style="margin-top:3px">${esc(card.example_vi)}</div>` : ''}
+      ${card.synonyms?.length ? `<div style="margin-top:10px">${card.synonyms.map((s) => `<span class="tag purple">≈ ${esc(s)}</span>`).join(' ')}</div>` : ''}
+      ${card.note ? `<div class="note" style="margin-top:10px;text-align:left">💡 ${esc(card.note)}</div>` : ''}
+    ` : `<div class="muted small" style="margin-top:22px">Chạm vào thẻ (hoặc bấm <b>Space</b>) để lật xem nghĩa & ví dụ</div>`}
+  </div>
+  ${flipped ? `
+  <div class="row" style="margin-top:10px">
+    <button class="btn grow" id="fcAgain" style="border-color:var(--red);color:var(--red)">🔁 Cần ôn lại (←)</button>
+    <button class="btn primary grow" id="fcGood">✅ Đã thuộc (→)</button>
+  </div>` : `
+  <button class="btn primary block" id="fcFlipBtn" style="margin-top:10px">Lật thẻ xem nghĩa</button>`}`;
+
+  const saveKnown = async (word, val) => {
+    if (val) knownSet.add(word);
+    else knownSet.delete(word);
+    await updateMeta('sprintU14', (m) => ({
+      ...(m || {}),
+      fc: { ...(m?.fc || {}), [unit.id]: { ...(m?.fc?.[unit.id] || {}), [word]: val } },
+    }), { done: {}, fc: {} });
+  };
+
+  const doFlip = () => { fc.flipped = !fc.flipped; renderFlashcard(el, fc); };
+  const doAgain = async () => {
+    await saveKnown(card.word, false);
+    fc.queue.push(card);
+    fc.idx += 1;
+    fc.flipped = false;
+    renderFlashcard(el, fc);
+  };
+  const doGood = async () => {
+    await saveKnown(card.word, true);
+    fc.idx += 1;
+    fc.flipped = false;
+    renderFlashcard(el, fc);
+  };
+
+  el.querySelector('#fcExit').onclick = () => { activeFc = null; viewSprint(el, ctx); };
+  el.querySelector('#fcSay').onclick = (e) => { e.stopPropagation(); speak(speakWord); };
+  el.querySelector('#fcCard').onclick = doFlip;
+  el.querySelector('#fcFlipBtn')?.addEventListener('click', doFlip);
+  el.querySelector('#fcAgain')?.addEventListener('click', doAgain);
+  el.querySelector('#fcGood')?.addEventListener('click', doGood);
+  el.querySelector('#fcFilter').onclick = () => {
+    fc.onlyUnseen = !fc.onlyUnseen;
+    fc.queue = fc.onlyUnseen ? allCards.filter((c) => !knownSet.has(c.word)) : [...allCards];
+    fc.idx = 0; fc.flipped = false;
+    renderFlashcard(el, fc);
+  };
+  el.querySelector('#fcShuffle').onclick = () => {
+    fc.queue = shuffle(fc.onlyUnseen ? allCards.filter((c) => !knownSet.has(c.word)) : [...allCards]);
+    fc.idx = 0; fc.flipped = false;
+    renderFlashcard(el, fc);
+  };
+
+  fc.onKey = (e) => {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.code === 'Space') { e.preventDefault(); doFlip(); }
+    else if (fc.flipped && e.key === 'ArrowLeft') { e.preventDefault(); doAgain(); }
+    else if (fc.flipped && e.key === 'ArrowRight') { e.preventDefault(); doGood(); }
+  };
+  window.addEventListener('keydown', fc.onKey);
 }

@@ -10,10 +10,10 @@
     "docs/brainstorm/session-2026-12-09.md",
     "docs/brainstorm/session-2026-12-09-lockscreen-vocab.md"
   ],
-  "current_phase": "13-ipa-3d-blender",
+  "current_phase": "14-sprint-u14-flashcards-srs",
   "current_task": "done",
-  "status": "v1.59.0_deployed",
-  "next_action": "Da hoan tat v1.59.0 (ielts-v81): Mo phong 3D khau hinh 44 am IPA dung bang Blender 5.3 (assets/ipa/vocal_tract.glb + js/ipa3d.js).",
+  "status": "v1.60.0_deployed",
+  "next_action": "Da hoan tat v1.60.0 (ielts-v87): Flashcard tung Unit 1-4 trong js/sprint.js va tu dong nap 113 the tu vung Unit 1-4 vao he thong SRS (cards).",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",

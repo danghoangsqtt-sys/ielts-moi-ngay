@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 13 — Phòng Lab Khẩu hình 3D 44 âm IPA (`v1.59.0` · Done)
-- **Current Task**: Dựng `assets/ipa/vocal_tract.glb` bằng Blender 5.3 + tích hợp `js/ipa3d.js` & `js/ipa-data.js` vào mục IPA
-- **Last Activity**: 2026-12-11 · Hoàn tất `v1.59.0` (`ielts-v81`) trên nhánh `feat/world3d`
+- **Current Phase**: Phase 14 — Flashcard & Tích hợp 113 Từ vựng Complete IELTS Unit 1–4 vào SRS (`v1.60.0` · Done)
+- **Current Task**: Tạo `data/sprint-u14-vocab.json` (113 thẻ), thêm chế độ Flashcard từng Unit trong `js/sprint.js` và tự động nạp vào `cards` SRS trong `app.js`
+- **Last Activity**: 2026-12-11 · Hoàn tất `v1.60.0` (`ielts-v87`) trên nhánh `feat/world3d`
 
 ## Progress Overview
 ```
@@ -25,7 +25,7 @@ Overall (29 tasks):                      [█████████░] 90%
 
 ### Current Version
 ```
-1.59.0 (service worker ielts-v81, schema v7, nhánh feat/world3d)
+1.60.0 (service worker ielts-v87, schema v7, nhánh feat/world3d)
 ```
 
 ### Version History
