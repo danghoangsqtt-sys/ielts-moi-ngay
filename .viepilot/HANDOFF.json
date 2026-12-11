@@ -10,10 +10,10 @@
     "docs/brainstorm/session-2026-12-09.md",
     "docs/brainstorm/session-2026-12-09-lockscreen-vocab.md"
   ],
-  "current_phase": "16-intro-splash-spotlight-tour",
+  "current_phase": "17-today-bento-responsive",
   "current_task": "done",
-  "status": "v1.62.1_ready",
-  "next_action": "Da tinh chinh v1.62.1 (ielts-v92): dua nut Huong dan ? len thanh top canh Cai dat, dung sprite xoa nen tu anh goc cho Splash, va sua loi che chu o Buoc 3/6 Nhiem vu.",
+  "status": "v1.63.0_ready",
+  "next_action": "Da hoan tat v1.63.0 (ielts-v94): Bo cuc Bento Dashboard trang Hom nay cho Dien thoai, May tinh bang va May tinh. Cho xac nhan day main.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",

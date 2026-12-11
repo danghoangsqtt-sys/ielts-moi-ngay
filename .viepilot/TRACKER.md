@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 16 — Màn hình Loading mở màn & Hướng dẫn Spotlight 6 bước (`v1.62.0` · Done)
-- **Current Task**: Hoàn tất `js/intro-tour.js` (Hoạt ảnh mở màn nhân vật đuổi theo chú chó Shiba ngoạm sổ + Spotlight Guided Tour 6 bước + mục Hướng dẫn trong Cài đặt)
-- **Last Activity**: 2026-12-11 · Hoàn tất `v1.62.1` (`ielts-v92`) trên nhánh `feat/world3d`
+- **Current Phase**: Phase 17 — Tối ưu bố cục Bento Dashboard trang Hôm nay (Mobile · Tablet · Desktop) (`v1.63.0` · Done)
+- **Current Task**: Hoàn tất thiết kế Bento 3 thiết bị, Heatmap tự khít 14T/20T, hợp nhất Nhân vật+Ví, Dải tiện ích nhanh, Sidebar Desktop 196px & Nhiệm vụ 2 cột
+- **Last Activity**: 2026-12-11 · Hoàn tất `v1.63.0` (`ielts-v94`) trên nhánh `feat/world3d`
 
 ## Progress Overview
 ```
@@ -25,7 +25,7 @@ Overall (29 tasks):                      [█████████░] 90%
 
 ### Current Version
 ```
-1.62.1 (service worker ielts-v92, schema v7, nhánh feat/world3d)
+1.63.0 (service worker ielts-v94, schema v7, nhánh feat/world3d)
 ```
 
 ### Version History

@@ -203,6 +203,10 @@ async function viewToday(el) {
   const monthlyItems = MONTHLY_QUESTS.map((q) => { const v = q.v(log) || 0; return { q, val: v, done: mids.includes(q.id) || v >= q.need, rw: q.r || {}, key: '' }; });
 
   const todayLabel = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' });
+  const showNextBanner = nx && !(n > 0 && nx.t === `Ôn ${n} thẻ`);
+  const quickRoad = pl
+    ? `<button type="button" class="tq-btn" data-sub="road"><span>🧭</span><b>Band ${pl.overall} → ${S.target || 6.5}</b><small>${pl.focus.map((k) => SKILLS[k].name).slice(0, 2).join(', ')}</small></button>`
+    : `<button type="button" class="tq-btn is-hi" data-sub="road"><span>🧭</span><b>Đầu vào</b><small>+150 EXP · 🎁</small></button>`;
   el.innerHTML = `
   <div class="today-head">
     <div class="today-title">
@@ -214,29 +218,43 @@ async function viewToday(el) {
     </div>
     ${pulseBarHTML()}
   </div>
-  ${vocabTopCardHTML({ totalWords: wordCards.length, dueCount: due.length, freshCount: fresh.length, learned, inProgress, hard, lessonCount: lessonNames.length, activeLesson, sprintDone })}
-  ${githubHeatmapHTML(log, streak(log))}
-  <div class="today-grid">
-  <div class="today-main">
-  ${await heroCardHTML()}
-  ${await walletBar()}
+  <div class="today-bento-top">
+    ${vocabTopCardHTML({ totalWords: wordCards.length, dueCount: due.length, freshCount: fresh.length, learned, inProgress, hard, lessonCount: lessonNames.length, activeLesson, sprintDone })}
+    ${githubHeatmapHTML(log, streak(log), { weeks: state.todayGhWeeks || null })}
+  </div>
   ${disc.pendingTest?.active ? `<div class="callout red" id="retBanner" style="cursor:pointer;align-items:center"><div class="ci">🚨</div><div class="grow small"><b>Bắt buộc kiểm tra trí nhớ!</b> Bạn đã bỏ học ${disc.pendingTest.missedDays || 1} ngày. Làm ${R.testCount} câu (đạt ≥ ${Math.round(R.testPass * 100)}%); trượt bị phạt nặng -${Math.round(R.testFailStatPct * 100)}% chỉ số, -${R.testFailGold} 🪙, -${R.testFailExp} EXP. <i>Thưởng mới đang tạm khoá tới khi làm xong.</i></div><button class="btn danger" style="flex:none;align-self:center" id="goRet">Thi ngay</button></div>` : ''}
-  ${pl ? `<div class="callout" data-sub="road" style="cursor:pointer"><div class="ci">🧭</div><div class="grow small"><b>Lộ trình:</b> ước tính Band ${pl.overall} → mục tiêu ${S.target || 6.5} · trọng tâm ${pl.focus.map((k) => SKILLS[k].name).join(', ')}</div><span class="muted">›</span></div>`
-      : `<div class="callout yellow" data-sub="road" style="cursor:pointer"><div class="ci">🧭</div><div class="grow small"><b>Kiểm tra đầu vào</b> để đo trình độ, cộng EXP chỉ số và lập lộ trình riêng. Thưởng tới 150 EXP, 150 🪙, 1 🎁.</div><span class="muted">›</span></div>`}
-  ${slotsCardHTML(disc)}
   ${ms ? `<div class="callout yellow"><div class="ci">🎉</div><div class="grow small">${esc(ms)}</div></div>` : ''}
   ${gap >= 2 ? `<div class="callout"><div class="ci">👋</div><div class="grow small">Bạn đã nghỉ ${gap} ngày. ${n ? `Có ${n} thẻ đang chờ — ôn 5 phút thôi là bắt kịp.` : 'Học một chút để giữ nhịp nhé.'}</div></div>` : ''}
-  ${nextCard(nx)}
+  <div class="today-grid">
+  <div class="today-main">
+  <div class="hero-bundle">
+    ${await heroCardHTML()}
+    ${await walletBar()}
+  </div>
+  ${slotsCardHTML(disc)}
+  ${showNextBanner ? nextCard(nx) : ''}
   ${await warmupHTML()}
-  ${notify?.on ? '' : `<div class="callout yellow" style="margin-top:12px"><div class="ci">⏰</div><div class="grow small">Chưa đặt lời nhắc học mỗi ngày. <a href="#" data-go="more" style="color:inherit;font-weight:600">Đặt lời nhắc</a></div></div>`}
-  <button class="btn block" style="margin-top:10px" data-go="more">＋ Thêm bài học mới</button>
+  <div class="today-quick">
+    ${quickRoad}
+    ${notify?.on ? '' : '<button type="button" class="tq-btn is-warn" data-go="more"><span>⏰</span><b>Nhắc học</b><small>Chưa bật</small></button>'}
+    <button type="button" class="tq-btn" data-go="more"><span>＋</span><b>Thêm bài</b><small>JSON / Gõ nhanh</small></button>
+  </div>
   </div>
   <div class="today-side">
-  ${gameQuestBoardHTML({ tab: gqTab, dailyItems, weeklyItems, monthlyItems, chalItems })}
+  ${gameQuestBoardHTML({ tab: gqTab, dailyItems, weeklyItems, monthlyItems, chalItems, showAll: !!state.todayQAll })}
   </div>
   </div>`;
   $('#tdStudyNow') && ($('#tdStudyNow').onclick = () => go('review'));
   $('#openSprintToday') && ($('#openSprintToday').onclick = () => go('games', 'sprint', 'Ôn Cấp Tốc Unit 1–4'));
+  $('#ghToggleWeeks') && ($('#ghToggleWeeks').onclick = () => {
+    const cur = state.todayGhWeeks || (window.innerWidth < 560 ? 14 : 20);
+    state.todayGhWeeks = cur === 14 ? 20 : 14;
+    viewToday(el);
+  });
+  $('#gqToggleAll') && ($('#gqToggleAll').onclick = () => {
+    state.todayQAll = !state.todayQAll;
+    viewToday(el);
+  });
   el.querySelectorAll('[data-ghtip]').forEach((c) => {
     c.onclick = () => { const d = $('#ghDetail'); if (d) d.textContent = c.dataset.ghtip; };
   });

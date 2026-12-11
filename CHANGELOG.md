@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.63.0 · 2026-12-11
+- **Tối ưu bố cục Bento Dashboard trang Hôm nay cho 3 thiết bị: Điện thoại · Máy tính bảng · Máy tính (`js/today-ui.js`, `app.js`, `styles.css`, `sw.js`)**:
+  - **Điện thoại (`< 640px`)**: Gọn 4 ô KPI từ vựng trên 1 hàng + 2 nút hành động song song; Nhật ký GitHub tự khít **14 tuần không cuộn ngang** (có nút đổi `14T ⇄ 20T`); đưa Bảng Nhiệm Vụ lên ngay sau Nhật ký kèm thu gọn Top 5 việc ưu tiên (giảm ~45% chiều dài cuộn).
+  - **Máy tính bảng dọc & ngang (`640px–1239px`)**: Tablet dọc chia 2 cột cân bằng; Tablet ngang ghép Bento Tầng 1 (Từ vựng song song Nhật ký GitHub) và cột trái `sticky` (Nhân vật + Ví hợp nhất + 3 Phiên + Dải tiện ích nhanh) chống mảng trắng lệch cột.
+  - **Máy tính (`≥ 1240px`)**: Mở rộng sidebar trái `196px` kiểu Notion có nhãn rõ ràng bên cạnh icon, mở rộng nội dung `1280px` và chia Bảng Nhiệm Vụ dạng **lưới 2 cột thẻ** nhìn trọn Dashboard không phải cuộn nhiều.
+
 ## 1.62.2 · 2026-12-11
 - **Hiển thị màn hình Loading mở màn mỗi khi mở/tải lại web (`js/intro-tour.js`, `sw.js`)**: Gỡ giới hạn `sessionStorage` từng khiến tải lại trang không hiện hoạt ảnh mở màn; chạy tua nhanh gọn ~1.28s (chạm để bỏ qua ngay).
 
