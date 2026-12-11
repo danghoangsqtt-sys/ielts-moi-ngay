@@ -22,7 +22,11 @@ export function schedule(c, g, now = Date.now()) {
     if ((c.lapses || 0) >= 3) c.hard = true;
   } else if (learning) {
     const step = c.step || 0;
-    if (g === 1) { c.state = 'learning'; c.step = step; c.due = now + STEPS[step] * MIN; }
+    if (g === 1) {
+      // Khó trên thẻ mới (step 0): nhắc lại sau 5 phút (giữa 1 phút và 10 phút) để không trùng với nút Quên (1 phút)
+      const hardMin = step === 0 ? Math.max(STEPS[0] + 1, Math.floor((STEPS[0] + (STEPS[1] || 10)) / 2)) : STEPS[step];
+      c.state = 'learning'; c.step = step; c.due = now + hardMin * MIN;
+    }
     else if (g === 2) { if (step + 1 < STEPS.length) { c.state = 'learning'; c.step = step + 1; c.due = now + STEPS[step + 1] * MIN; } else graduate(c.rung + 1); }
     else graduate(c.rung + 2);
   } else graduate(g === 1 ? Math.max(0, c.rung) : g === 2 ? c.rung + 1 : c.rung + 2);
