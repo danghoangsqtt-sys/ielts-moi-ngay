@@ -8,7 +8,7 @@ import {
   tierTitle, tierImg, HERO_NAMES, HERO_PROFILES, profileOf,
   NEURAL_VOICES, DEFAULT_VOICE_BY_ACCENT,
 } from './js/balance.js';
-import { $, esc, DAY, pad, dstr, sod, parseDay, shuffle, norm, fb, wordsOf, seededShuffle, toast, download, pic, spk } from './js/utils.js';
+import { $, esc, DAY, pad, dstr, sod, parseDay, shuffle, norm, fb, wordsOf, seededShuffle, toast, download, pic, spk, setHapticEnabled, haptic } from './js/utils.js';
 import { all, get, put, putMany, delMany, clearStore, getMeta, setMeta, updateMeta, settings, remindTimesOf } from './js/db.js';
 import { migrate, bankKey } from './js/migrate.js';
 import { AUTHOR, aboutHtml, printBanner } from './js/about.js';
@@ -60,9 +60,36 @@ const PAGE_SUB = { review: 'Ôn đúng lúc sắp quên, nhớ lâu hơn.', game
 let W3D = null; // mô-đun Thế giới 3D, chỉ tải khi mở game
 let TD3D = null; // mô-đun Thủ Thành 3D (Phase 8), chỉ tải khi mở game
 let SPRINT = null; // mô-đun Chiến dịch Ôn Cấp Tốc Complete IELTS Unit 1–4 (v1.55.0)
-function go(tab, sub = null, subTitle = '') { stopSpeech(); stopInlineMic(); W3D?.stopWorld3d(); TD3D?.stopTd3d(); IPA3D?.unmountIpa3d(); SPRINT?.resetSprint(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
+let WP = null; // mô-đun Studio Hình nền Từ vựng (Phase 18 · v1.64.0)
+let POMO = null; // mô-đun Đồng hồ Pomodoro Lofi dọc (Phase 18 · v1.64.0)
+let DICT = null; // mô-đun Từ điển & Tra cứu từ vựng (Phase 19 · v1.65.0)
+async function openDictMod(initialQuery = '') {
+  try {
+    DICT ||= await import('./js/dict.js');
+    await DICT.openDict({ initialQuery, onSaved: () => { if (state.tab === 'library') render(); } });
+  } catch (e) { toast('Không mở được Từ điển: ' + (e?.message || e), 3500); }
+}
+async function openWallpaperMod(mode = 'wizard') {
+  try {
+    WP ||= await import('./js/wallpaper.js');
+    const onDone = () => { if (state.tab === 'more') render(); };
+    if (mode === 'quick') await WP.quickGenerateWallpaper({ onChange: onDone });
+    else await WP.openWallpaperWizard({ onChange: onDone });
+  } catch (e) { toast('Không mở được Studio Hình nền: ' + (e?.message || e), 3500); }
+}
+async function openPomodoroMod() {
+  try {
+    POMO ||= await import('./js/pomodoro.js');
+    await POMO.openPomodoro({ onClose: () => { if (state.tab === 'more') render(); } });
+  } catch (e) { toast('Không mở được Đồng hồ Pomodoro: ' + (e?.message || e), 3500); }
+}
+function go(tab, sub = null, subTitle = '') { stopSpeech(); stopInlineMic(); W3D?.stopWorld3d(); TD3D?.stopTd3d(); IPA3D?.unmountIpa3d(); SPRINT?.resetSprint(); WP?.closeWallpaper?.(); POMO?.closePomodoro?.(); DICT?.closeDict?.(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
 document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => go(b.dataset.tab));
 $('#settingsBtn').onclick = () => go('more');
+$('#dictBtn') && ($('#dictBtn').onclick = () => { haptic(8); openDictMod(); });
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openDictMod(); }
+});
 $('#tourBtn') && ($('#tourBtn').onclick = () => launchGuidedTour(true));
 $('#backBtn').onclick = () => { if (state.sub === 'test' && test && !test.done && !confirm('Thoát bài kiểm tra? Bài đang làm sẽ không được tính.')) return; if (state.sub === 'test') test = null; if (state.from === 'path' && /^(cur|gram):/.test(state.sub || '')) return go('library', 'path', 'Lộ trình học'); if (state.sub?.startsWith('cur:')) return go('library', 'cur', 'Lộ trình chủ đề'); if (state.sub?.startsWith('gram:')) return go('library', 'gram', 'Ngữ pháp nền tảng'); go(state.tab); };
 document.addEventListener('click', (e) => { const s = e.target.closest('[data-say]'); if (s) { e.stopPropagation(); speak(s.dataset.say); } }, true);
@@ -71,7 +98,9 @@ addEventListener('scroll', () => $('.top').classList.toggle('scrolled', scrollY 
 async function render() {
   S = await settings();
   setSpeechSettings(S);
+  setHapticEnabled(S.haptic !== false);
   document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === state.tab));
+  $('#settingsBtn')?.classList.toggle('active', state.tab === 'more');
   const sub = !!state.sub;
   $('#title').textContent = sub ? (state.subTitle || TITLES[state.tab]) : TITLES[state.tab];
   $('#backBtn').hidden = !sub;
@@ -445,7 +474,8 @@ async function viewReview(el) {
       await award(c.type === 'grammar' ? 'gra' : 'voc', g >= 2 ? 2 : 1);
       session.queue.shift(); session.shown = false; session.typed = ''; session.typeState = ''; session.hintLv = 0;
       if (g === 0) session.wrong++;
-      if (!c.seen && c.type !== 'grammar') { session.ex = buildExercise(n, session.pool); }
+      haptic(g === 0 ? 18 : 10);
+      if (!c.seen && c.type !== 'grammar' && S.newCardExercise !== false) { session.ex = buildExercise(n, session.pool); }
       if (n.state === 'learning') session.queue.splice(Math.min(session.queue.length, n.step === 0 ? 3 : 8), 0, n); // gặp lại ngay trong buổi
       else session.done++;
     } finally { session.busy = false; }
@@ -2758,7 +2788,8 @@ async function viewLibrary(el) {
         <button class="btn" style="margin-top:8px;min-height:32px;padding:4px 10px;font-size:.85rem" data-star="${esc(c.id)}">${c.hard ? '☆ Bỏ đánh dấu từ khó' : '⭐ Đánh dấu từ khó'}</button>
       </div></details>`).join('');
   }
-  el.innerHTML = `<button class="curbanner path" id="pathB"><span class="cb-em">🧭</span><span class="grow"><b>Lộ trình học IELTS</b><span class="small">${ps_ ? `${ps_.done}/${ps_.total} bước${ps_.cur ? ` · tiếp theo: ${esc(ps_.cur.title)}` : ' · đã xong 🎉'}` : 'Chủ đề + ngữ pháp, tự dẫn bạn đi'}</span></span><span class="cb-go">›</span></button>
+  el.innerHTML = `<button class="dict-lib-banner" id="openDictLib"><span style="font-size:1.5rem">🔍</span><span class="grow"><b style="display:block;font-size:.96rem">Từ điển Anh ↔ Việt <span class="tag green">16.250+ từ &amp; Online</span></b><span class="small muted">Tra từ đơn, cụm từ, thành ngữ, nghe phát âm &amp; lưu 1 chạm vào Kho ôn</span></span><span class="cb-go">›</span></button>
+  <button class="curbanner path" id="pathB"><span class="cb-em">🧭</span><span class="grow"><b>Lộ trình học IELTS</b><span class="small">${ps_ ? `${ps_.done}/${ps_.total} bước${ps_.cur ? ` · tiếp theo: ${esc(ps_.cur.title)}` : ' · đã xong 🎉'}` : 'Chủ đề + ngữ pháp, tự dẫn bạn đi'}</span></span><span class="cb-go">›</span></button>
   <div class="minirow"><button class="curbanner mini" id="cur"><span class="cb-em">🗺️</span><span class="grow"><b>Theo chủ đề</b><span class="small">25 chủ đề · 10★/bài</span></span></button>
   <button class="curbanner gram mini" id="gram"><span class="cb-em">📐</span><span class="grow"><b>Ngữ pháp</b><span class="small">${gs_ ? `${gs_.done}/${gs_.total} bài đã qua` : '20 bài'}</span></span></button></div>
   <div class="chips">${[['vocab', 'Từ vựng'], ['colloc', 'Collocation'], ['grammar', 'Ngữ pháp'], ['hard', '⭐ Từ khó'], ['lessons', 'Các bài']].map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
@@ -2769,6 +2800,7 @@ async function viewLibrary(el) {
   $('#q') && ($('#q').oninput = (e) => { state.libQuery = e.target.value; clearTimeout(viewLibrary._t); viewLibrary._t = setTimeout(async () => { await viewLibrary(el); const i = $('#q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250); });
   $('#libDeck') && ($('#libDeck').onclick = () => go('library', 'deck', 'Toàn bộ kho từ & Xuất CSV'));
   $('#add').onclick = () => go('more');
+  $('#openDictLib') && ($('#openDictLib').onclick = () => { haptic(8); openDictMod(); });
   $('#pathB').onclick = () => go('library', 'path', 'Lộ trình học');
   $('#cur').onclick = () => { state.from = null; go('library', 'cur', 'Lộ trình chủ đề'); };
   $('#gram').onclick = () => { state.from = null; go('library', 'gram', 'Ngữ pháp nền tảng'); };
@@ -2886,169 +2918,426 @@ const autoFeed = async (quiet = true) => {
 };
 const feedInfo = () => vocabFeedInfo(RANK.tier || 0);
 
-/* ---------------- Thêm bài & Cài đặt ---------------- */
+/* ---------------- Thêm bài & Cài đặt (Hub Menu 6 nhóm · v1.64.0) ---------------- */
 async function viewMore(el) {
-  const notify = await getMeta('notify', null);
-  const R = curRule();
-  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
-  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  el.innerHTML = `
-  <div class="section" style="margin-top:4px">📖 Hướng dẫn & Giới thiệu nhanh</div>
-  <div class="card" style="padding:12px 14px">
-    <p class="small" style="margin:0 0 8px"><b>IELTS Mỗi Ngày</b> giúp bạn học đều đặn như chơi game, lưu toàn bộ dữ liệu trực tiếp trên máy và dùng được cả khi ngoại tuyến:</p>
-    <ul class="small muted" style="margin:0 0 10px 18px;padding:0;line-height:1.55">
-      <li><b>Hôm nay:</b> Theo dõi số từ đến hạn, nhật ký xanh lá kiểu GitHub và hoàn thành nhiệm vụ Ngày / Tuần / Tháng để mở Rương thưởng.</li>
-      <li><b>Ôn tập & Trò chơi:</b> Thẻ SRS 4 tầng (kèm Video YouGlish & micro đọc thử), Chiến dịch Ôn Cấp Tốc Unit 1–4 và 5 minigame từ vựng.</li>
-      <li><b>Luyện tập:</b> Phòng Lab khẩu hình 44 âm IPA, lộ trình Viết từ gốc 6 Tầng và luyện Viết/Nói trực tiếp cùng <b>Google Gemini</b>.</li>
-    </ul>
-    <div class="row">
-      <button class="btn primary grow" id="startTourBtn">🧭 Xem hướng dẫn 6 bước</button>
-      <button class="btn grow" id="replaySplashBtn">🐾 Xem lại mở màn</button>
-    </div>
-  </div>
-
-  <div class="section">Thêm bài học & Kế hoạch tuần</div>
-  <div class="callout blue"><div class="ci">📸</div><div class="grow small">Gửi ảnh bài học hoặc báo cáo tuần cho Claude. Dán đoạn mã JSON bài học hoặc kế hoạch tuần <code>{week, focus, quests, lessons}</code> vào ô dưới và bấm <b>Nhập</b>.</div></div>
-  <textarea id="json" placeholder='{"lesson":"Unit 2","vocab":[...]} hoặc {"week":"${mondayOf()}","focus":["lis","wri"],"quests":[...]}'></textarea>
-  <div class="row" style="margin-top:8px"><button class="btn primary grow" id="doImport">Nhập</button>
-  <label class="btn grow" style="margin:0;color:var(--text)">Chọn tệp .json<input type="file" id="file" accept=".json,application/json" hidden></label></div>
-  <details class="toggle" style="margin-top:10px"><summary>Gõ nhanh từng dòng: <b>từ | nghĩa | ví dụ</b></summary>
-    <label>Tên bài</label><input type="text" id="qlesson" placeholder="Ví dụ: Unit 3 - Education">
-    <label>Loại</label><select id="qtype"><option value="vocab">Từ vựng</option><option value="colloc">Collocation</option></select>
-    <label>Nội dung</label><textarea id="qtext" placeholder="curriculum | chương trình học | The school changed its curriculum.&#10;tuition fee | học phí"></textarea>
-    <button class="btn primary block" id="doQuick" style="margin-top:8px">Thêm</button></details>
-
-  <div class="section">⏰ Kỷ luật & Nhắc học 3 phiên mỗi ngày</div>
-  <p class="small muted" style="margin-top:0">Mỗi ngày cần học đủ 3 phiên (Sáng &lt;12h, Chiều 12–18h, Tối ≥18h). Hiện tại: thiếu 1 phiên trừ <b>${R.missSlotExp} EXP &amp; ${R.missSlotGold} 🪙</b>; bỏ 1 ngày trừ <b>${R.absentExp} EXP, ${R.absentGold} 🪙, ${R.absentStat[0]} chỉ số</b> + bắt làm bài kiểm tra trí nhớ.</p>
-  <label for="dmode" style="margin-top:4px">Mức độ kỷ luật</label>
-  <select id="dmode">${Object.entries(DISCIPLINE_MODES).map(([k, m]) => `<option value="${k}" ${(S.disciplineMode || 'vua') === k ? 'selected' : ''}>${esc(m.label)}</option>`).join('')}</select>
-  <div class="rtimes">
-    <div><label for="rt0" style="margin-top:0">🌅 Sáng</label><input type="time" id="rt0" value="${remindTimesOf(S)[0]}"></div>
-    <div><label for="rt1" style="margin-top:0">☀️ Chiều</label><input type="time" id="rt1" value="${remindTimesOf(S)[1]}"></div>
-    <div><label for="rt2" style="margin-top:0">🌙 Tối</label><input type="time" id="rt2" value="${remindTimesOf(S)[2]}"></div>
-  </div>
-  <p class="small" style="margin:14px 0 6px"><b>Cách 1 · chắc chắn nhất:</b> thêm 3 lời nhắc lặp lại hằng ngày vào ứng dụng Lịch.</p>
-  <button class="btn block" id="ics">📅 Tải lịch nhắc 3 phiên/ngày (.ics)</button>
-  <div class="row" style="margin-top:6px"><a class="btn grow small" id="gcal0" target="_blank" rel="noopener">GCal Sáng</a><a class="btn grow small" id="gcal1" target="_blank" rel="noopener">GCal Chiều</a><a class="btn grow small" id="gcal2" target="_blank" rel="noopener">GCal Tối</a></div>
-  <p class="small" style="margin:14px 0 6px"><b>Cách 2 · Từ vựng màn hình khóa &amp; thông báo</b>${notify?.on ? ' <span class="tag green">Đã bật</span>' : ''}${notify?.lockPinned ? ' <span class="tag blue">Đang ghim</span>' : ''}${notify?.webPush ? ' <span class="tag green">Web Push</span>' : ''}</p>
-  <div class="row"><button class="btn grow" id="notif">🔔 Bật thông báo</button><button class="btn grow" id="testN">📘 Gửi thử từ vựng</button></div>
-  <button class="btn block ${notify?.lockPinned ? '' : 'primary'}" id="pinLock" style="margin-top:6px">${notify?.lockPinned ? '📌 Đang ghim từ vựng trên màn hình khóa (bấm để tắt)' : '📌 Ghim thẻ từ vựng lên màn hình khóa'}</button>
-  <div class="row" style="margin-top:6px">
-    <button class="btn grow ${notify?.webPush ? '' : 'primary'}" id="webPushBtn">${notify?.webPush ? '🚀 Đang bật Web Push đúng giờ (tắt)' : '🚀 Bật Web Push đúng giờ (6 lần/ngày)'}</button>
-    ${notify?.webPush ? '<button class="btn" id="testPushBtn">⚡ Thử Push</button>' : ''}
-  </div>
-  <p class="small muted" style="margin:6px 0 0">Thông báo hiển thị từ vựng kèm IPA, nghĩa, ví dụ &amp; phiên học còn thiếu; có nút <b>🔄 Từ khác</b> và <b>✅ Đã nhớ</b> lật từ ngay trên màn hình khóa. Web Push đánh thức app đúng giờ kể cả khi đóng app (Android &amp; iOS 16.4+).</p>
-  <details class="toggle" style="margin-top:10px"><summary>Giới hạn của nhắc nhở trên web</summary>
-  <div class="note warn small">Không có máy chủ thì web không thể báo đúng giờ.
-    Trên <b>Android (Chrome)</b>, app đã cài có thể tự nhắc nền nhưng máy quyết định giờ, thường 1–2 lần/ngày và có thể bỏ qua.
-    Trên <b>iPhone</b>, thông báo web chỉ có từ iOS 16.4 khi app đã thêm vào Màn hình chính, và cần máy chủ gửi. Bản này chưa có, nên iPhone hãy dùng Cách 1.
-    Biểu tượng app sẽ hiện số thẻ cần ôn nếu máy hỗ trợ.</div></details>
-
-  <div class="section">📱 Cài vào điện thoại</div>
-  ${standalone ? '<p class="small">Bạn đang dùng app đã cài ✓</p>' : isIOS
-      ? '<p class="small">Mở trang này bằng <b>Safari</b> → nút <b>Chia sẻ</b> (ô vuông có mũi tên) → <b>Thêm vào MH chính</b>.</p>'
-      : '<p class="small">Trên Chrome Android: menu <b>⋮</b> → <b>Cài đặt ứng dụng</b> (hoặc <b>Thêm vào màn hình chính</b>).</p>'}
-  <p class="small muted">Sau khi cài, app chạy được khi không có mạng.</p>
-
-  <div class="section">Cài đặt học</div>
-  <label class="row" style="color:var(--text);font-size:.94rem;margin:0 0 8px"><input type="checkbox" id="auto" ${S.autoOpen ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--blue)"> Vào app là mở ngay phần ôn nếu có thẻ đến hạn</label>
-  <label for="npd" style="margin-top:0">Số thẻ mới mỗi ngày</label><input type="number" id="npd" min="0" max="100" value="${S.newPerDay}">
-  <div id="feedBox" class="callout" style="margin-top:10px"><div class="ci">📦</div><div class="grow small">Đang tải Kho từ…</div></div>
-  <label for="ttsEng">Nguồn giọng đọc tiếng Anh</label>
-  <select id="ttsEng">
-    <option value="neural" ${(S.ttsEngine || 'neural') !== 'device' ? 'selected' : ''}>🎙️ Giọng AI chuẩn bản xứ (Neural HD · tự lưu offline)</option>
-    <option value="device" ${S.ttsEngine === 'device' ? 'selected' : ''}>📱 Giọng sẵn trên điện thoại/máy (offline 100%)</option>
-  </select>
-  <label for="acc">Chất giọng</label><select id="acc"><option value="en-GB" ${S.accent === 'en-GB' ? 'selected' : ''}>🇬🇧 Anh – Anh (IELTS UK)</option><option value="en-US" ${S.accent === 'en-US' ? 'selected' : ''}>🇺🇸 Anh – Mỹ (US)</option><option value="en-AU" ${S.accent === 'en-AU' ? 'selected' : ''}>🇦🇺 Anh – Úc (AU)</option></select>
-  <div id="voiceWrap" ${(S.ttsEngine || 'neural') === 'device' ? 'hidden' : ''}>
-    <label for="ttsVoice">Người đọc bản xứ (Neural HD)</label>
-    <select id="ttsVoice">${NEURAL_VOICES.filter((v) => v.accent === (S.accent || 'en-GB')).map((v) => `<option value="${v.id}" ${S.voice === v.id ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>
-    <div class="muted small" style="margin-top:4px">Âm thanh được tự động lưu vào bộ đệm máy sau lần nghe đầu tiên — nghe lại cực nhanh và dùng được khi mất mạng.</div>
-  </div>
-  <label for="rate">Tốc độ đọc: <span id="rv">${S.rate}</span>×</label><input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="${S.rate}">
-  <button class="btn block" style="margin-top:8px" id="testVoice">🔊 Thử giọng đọc hiện tại</button>
-
-  <div class="section">🎮 Gói hình game</div>
-  <p class="small muted" style="margin-top:0">Hình nhân vật, quái, vật phẩm, bản đồ cho phần chơi. Lưu một lần trên máy này, chơi được khi không có mạng.</p>
-  <div class="callout blue"><div class="ci">📶</div><div class="grow small"><b>Để chơi khi không có mạng.</b> Bấm "Lưu cả gói hình về máy" để tải sẵn toàn bộ hình (chỉ ~52 KB). Sau đó mở app lúc rớt mạng hay đang di chuyển, các trò chơi, hình thẻ và hình thưởng vẫn hiện đầy đủ và hiện lên tức thì. Hình lưu một lần, cập nhật app không phải tải lại.</div></div>
-  <details class="toggle" id="gal"><summary>Xem bộ hình và từ tiếng Anh</summary><div id="galBody" class="muted small">Đang tải…</div></details>
-
-  <div class="section">Sao lưu dữ liệu</div>
-  <p class="small muted" style="margin-top:0">Dữ liệu chỉ nằm trên máy này. Xoá app hoặc xoá dữ liệu trình duyệt là mất hết, nên thỉnh thoảng hãy xuất một bản sao lưu.</p>
-  <div class="row"><button class="btn grow" id="exp">Xuất dữ liệu</button><label class="btn grow" style="margin:0;color:var(--text)">Khôi phục<input type="file" id="restore" accept=".json" hidden></label></div>
-  <button class="btn danger block" style="margin-top:8px" id="wipe">Xoá toàn bộ dữ liệu</button>
-  <div class="section">ℹ️ Giới thiệu, giấy phép & ghi công</div>
-  <details class="toggle" id="aboutBox"><summary>Tác giả ${esc(AUTHOR.name)} · ${esc(AUTHOR.org)}</summary><div class="small">${aboutHtml()}</div></details>
-  <p class="muted small center" style="margin-top:28px">IELTS Mỗi Ngày · bản ${APP_VERSION}<br>© ${esc(AUTHOR.name)} · ${esc(AUTHOR.org)} · ${esc(AUTHOR.purpose)}</p>`;
-
+  const saveS = async (patch) => {
+    await updateMeta('settings', (x) => ({ ...x, ...patch }), {});
+    S = await settings();
+    setSpeechSettings(S);
+    setHapticEnabled(S.haptic !== false);
+  };
   const doImport = async (text) => {
     let obj; try { obj = JSON.parse(text.trim().replace(/^```(?:json)?|```$/g, '')); } catch { return toast('Mã JSON chưa đúng. Hãy sao chép lại toàn bộ đoạn Claude gửi.', 3500); }
     try {
       if (isWeekPlanJson(obj)) {
         const r = await importWeekPlan(obj);
         toast(`Đã nhập kế hoạch tuần ${r.plan.week} (${r.plan.quests.length} nhiệm vụ${r.cards ? `, +${r.cards} thẻ` : ''})`, 3800);
-        $('#json').value = ''; updateBadge();
+        const jt = $('#json'); if (jt) jt.value = '';
+        updateBadge();
         return;
       }
-      const r = await importLesson(obj); toast(`Đã nhập ${r.cards} thẻ và ${r.texts} bài`); $('#json').value = ''; updateBadge();
-    }
-    catch (e) { toast('Lỗi khi nhập: ' + e.message, 4000); }
+      const r = await importLesson(obj); toast(`Đã nhập ${r.cards} thẻ và ${r.texts} bài`);
+      const jt = $('#json'); if (jt) jt.value = '';
+      updateBadge();
+    } catch (e) { toast('Lỗi khi nhập: ' + e.message, 4000); }
   };
+
+  const notify = await getMeta('notify', null);
+  const wpCfg = await getMeta('wallpaperCfg', null);
+  const pomoSt = await getMeta('pomodoro', null);
+  const todayPomo = pomoSt?.byDay?.[dstr()] || { sessions: 0, minutes: 0 };
+  const R = curRule();
+  const sub = state.sub || '';
+
+  const wpStyleNames = { doodle: 'Vẽ nguệch ngoạc', normal: 'Bình thường', highlight: 'Tô sáng', grid: 'Sổ ô ly' };
+  const wpSrcNames = { weak: 'Từ yếu', due: 'Đến hạn', lesson: 'Theo bài', custom: 'Tự chọn' };
+  const wpSummary = wpCfg
+    ? `${wpSrcNames[wpCfg.source] || 'Từ yếu'} · ${wpCfg.count || 10} từ · ${wpStyleNames[wpCfg.style] || 'Vẽ nguệch ngoạc'}${wpCfg.showIpa === false ? '' : ' · IPA'}`
+    : 'Ôn từ yếu & từ đến hạn ngay trên màn hình khóa mỗi ngày';
+
+  /* ---------- HUB CHÍNH (Cài đặt) ---------- */
+  if (!sub) {
+    const h = await hero();
+    const displayName = (S.profileName || h.name || 'Bạn học IELTS').trim();
+    const displayGoal = (S.studyGoal || h.motto || 'Chưa đặt mục tiêu — chạm để viết mục tiêu IELTS của bạn').trim();
+    const tier = RANK?.tier || 0;
+    const activeVoice = NEURAL_VOICES.find((v) => v.id === S.voice)?.name?.split(' (')[0] || (S.ttsEngine === 'device' ? 'Giọng máy' : 'Neural HD');
+    const studySub = `${S.newPerDay} thẻ mới${S.maxReviewPerDay ? ` · tối đa ${S.maxReviewPerDay} ôn` : ''} · ${activeVoice} · ${S.rate}×`;
+    const passiveTags = [
+      wpCfg ? 'Hình nền ✓' : '',
+      notify?.lockPinned ? 'Đang ghim' : '',
+      notify?.webPush ? 'Web Push' : '',
+    ].filter(Boolean).join(' · ') || 'Hình nền từ vựng, ghim màn hình khóa & Web Push';
+    const discSub = `${DISCIPLINE_MODES[S.disciplineMode || 'vua']?.label || 'Nghiêm vừa'} · ${remindTimesOf(S).join(' · ')}`;
+
+    el.innerHTML = `
+    <div class="set-profile card" id="setProfileCard">
+      <img class="set-avatar" src="${tierImg(tier, h.gender)}" alt="" onerror="this.onerror=null;this.src='${tierImg(tier, 'male')}'">
+      <div class="grow">
+        <div class="set-name">${esc(displayName)} <span class="tag blue">Band ${fb(TIERS[tier]?.band || 0)}</span></div>
+        <div class="set-goal small muted">${esc(displayGoal)}</div>
+      </div>
+      <button class="btn small" id="editProfileBtn">Sửa</button>
+    </div>
+
+    <div class="set-featured-grid">
+      <div class="set-feat wp">
+        <div class="set-feat-head">
+          <span class="set-feat-ic">🖼️</span>
+          <div class="grow">
+            <div class="set-feat-t">Hình nền từ vựng <span class="tag green">NEW</span></div>
+            <div class="set-feat-sub">${esc(wpSummary)}</div>
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          ${wpCfg ? '<button class="btn primary grow small" id="quickWallpaperBtn">⚡ Tạo nhanh 1 chạm</button>' : ''}
+          <button class="btn ${wpCfg ? '' : 'primary'} grow small" id="openWallpaperWiz">🎨 ${wpCfg ? 'Tuỳ chỉnh 6 bước' : 'Thiết lập 6 bước'}</button>
+        </div>
+      </div>
+
+      <div class="set-feat pomo">
+        <div class="set-feat-head">
+          <span class="set-feat-ic">🍅</span>
+          <div class="grow">
+            <div class="set-feat-t">Đồng hồ Pomodoro <span class="tag purple">NEW</span></div>
+            <div class="set-feat-sub">${todayPomo.sessions ? `Hôm nay: ${todayPomo.sessions} phiên · ${todayPomo.minutes} phút tập trung` : 'Tập trung cùng nhân vật học bài, nhạc Lofi & thời tiết offline'}</div>
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn primary grow small" id="openPomodoro">▶ Bắt đầu tập trung (${pomoSt?.workMin || 25}p)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="set-menu">
+      <button class="set-row" data-more="passive">
+        <span class="set-row-ic">🎯</span>
+        <span class="grow"><span class="set-row-t">Tiện ích &amp; Học thụ động</span><span class="set-row-d">${esc(passiveTags)}</span></span>
+        <span class="set-row-arr" aria-hidden="true">›</span>
+      </button>
+      <button class="set-row" data-more="study">
+        <span class="set-row-ic">⚙️</span>
+        <span class="grow"><span class="set-row-t">Hồ sơ, Học tập &amp; Giọng đọc</span><span class="set-row-d">${esc(studySub)}</span></span>
+        <span class="set-row-arr" aria-hidden="true">›</span>
+      </button>
+      <button class="set-row" data-more="discipline">
+        <span class="set-row-ic">⏰</span>
+        <span class="grow"><span class="set-row-t">Kỷ luật &amp; Nhắc học 3 phiên</span><span class="set-row-d">${esc(discSub)}</span></span>
+        <span class="set-row-arr" aria-hidden="true">›</span>
+      </button>
+      <button class="set-row" data-more="import">
+        <span class="set-row-ic">📥</span>
+        <span class="grow"><span class="set-row-t">Nhập bài học &amp; Kế hoạch tuần</span><span class="set-row-d">Dán JSON từ Claude, chọn tệp hoặc gõ nhanh từng dòng</span></span>
+        <span class="set-row-arr" aria-hidden="true">›</span>
+      </button>
+      <button class="set-row" data-more="backup">
+        <span class="set-row-ic">💾</span>
+        <span class="grow"><span class="set-row-t">Sao lưu, Gói hình &amp; Giới thiệu</span><span class="set-row-d">Xuất/khôi phục JSON, cài PWA, hướng dẫn 6 bước · v${APP_VERSION}</span></span>
+        <span class="set-row-arr" aria-hidden="true">›</span>
+      </button>
+    </div>
+
+    <p class="muted small center" style="margin-top:24px">IELTS Mỗi Ngày · bản ${APP_VERSION}<br>© ${esc(AUTHOR.name)} · ${esc(AUTHOR.org)}</p>`;
+
+    $('#editProfileBtn').onclick = () => go('more', 'study', 'Hồ sơ & Cài đặt học');
+    $('#openWallpaperWiz').onclick = () => { haptic(10); openWallpaperMod('wizard'); };
+    $('#quickWallpaperBtn') && ($('#quickWallpaperBtn').onclick = () => { haptic(10); openWallpaperMod('quick'); });
+    $('#openPomodoro').onclick = () => { haptic(10); openPomodoroMod(); };
+    const subTitles = {
+      passive: 'Tiện ích & Học thụ động',
+      study: 'Hồ sơ & Cài đặt học',
+      discipline: 'Kỷ luật & Nhắc học',
+      import: 'Nhập bài & Kế hoạch tuần',
+      backup: 'Sao lưu & Giới thiệu',
+    };
+    el.querySelectorAll('[data-more]').forEach((b) => {
+      b.onclick = () => { haptic(8); go('more', b.dataset.more, subTitles[b.dataset.more] || 'Cài đặt'); };
+    });
+    return;
+  }
+
+  /* ---------- TRANG CON 1: TIỆN ÍCH & HỌC THỤ ĐỘNG ---------- */
+  if (sub === 'passive') {
+    el.innerHTML = `
+    <div class="section" style="margin-top:4px">🖼️ Hình nền từ vựng màn hình khóa</div>
+    <div class="card">
+      <p class="small" style="margin:0 0 8px"><b>${wpCfg ? 'Đã lưu cấu hình hình nền' : 'Tạo ảnh PNG từ vựng sắc nét 100% offline'}</b></p>
+      <p class="small muted" style="margin:0 0 10px">${esc(wpSummary)}</p>
+      <div class="row">
+        ${wpCfg ? '<button class="btn primary grow" id="quickWallpaperBtn">⚡ Tạo nhanh ảnh hôm nay</button>' : ''}
+        <button class="btn ${wpCfg ? '' : 'primary'} grow" id="openWallpaperWiz">🎨 ${wpCfg ? 'Tuỳ chỉnh 6 bước' : 'Mở Studio 6 bước'}</button>
+      </div>
+      <label class="row" style="color:var(--text);font-size:.9rem;margin:12px 0 0;cursor:pointer">
+        <input type="checkbox" id="wpRemind07" ${wpCfg?.remind07 ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--blue)">
+        <span>Nhắc đổi hình nền bộ từ mới lúc <b>07:00</b> (chạm thông báo mở ngay 1 chạm)</span>
+      </label>
+      <p class="small muted" style="margin:6px 0 0">Trên web (PWA), hệ điều hành không cho phép tự ghi đè ảnh màn hình khóa ngầm. Bấm <b>Tạo nhanh 1 chạm</b> rồi tải/chia sẻ để đặt làm màn hình khóa trong vài giây.</p>
+    </div>
+
+    <div class="section">📌 Thẻ từ màn hình khóa &amp; Web Push</div>
+    <div class="card">
+      <p class="small" style="margin:0 0 8px"><b>Trạng thái:</b>${notify?.on ? ' <span class="tag green">Thông báo bật</span>' : ' <span class="tag">Chưa bật</span>'}${notify?.lockPinned ? ' <span class="tag blue">Đang ghim</span>' : ''}${notify?.webPush ? ' <span class="tag green">Web Push</span>' : ''}</p>
+      <div class="row"><button class="btn grow" id="notif">🔔 Bật thông báo</button><button class="btn grow" id="testN">📘 Gửi thử từ vựng</button></div>
+      <button class="btn block ${notify?.lockPinned ? '' : 'primary'}" id="pinLock" style="margin-top:8px">${notify?.lockPinned ? '📌 Đang ghim từ vựng trên màn hình khóa (bấm để tắt)' : '📌 Ghim thẻ từ vựng lên màn hình khóa'}</button>
+      <div class="row" style="margin-top:8px">
+        <button class="btn grow ${notify?.webPush ? '' : 'primary'}" id="webPushBtn">${notify?.webPush ? '🚀 Đang bật Web Push đúng giờ (tắt)' : '🚀 Bật Web Push đúng giờ (6 lần/ngày)'}</button>
+        ${notify?.webPush ? '<button class="btn" id="testPushBtn">⚡ Thử Push</button>' : ''}
+      </div>
+      <p class="small muted" style="margin:8px 0 0">Thông báo hiển thị từ vựng kèm IPA, nghĩa, ví dụ &amp; phiên học còn thiếu; có nút <b>🔄 Từ khác</b> và <b>✅ Đã nhớ</b> lật từ ngay trên màn hình khóa.</p>
+      <details class="toggle" style="margin-top:10px"><summary>Giới hạn của nhắc nhở trên web</summary>
+      <div class="note warn small">Trên <b>Android (Chrome)</b>, app đã cài có thể tự nhắc nền nhưng máy quyết định giờ nếu không dùng Web Push. Trên <b>iPhone</b>, cần iOS ≥ 16.4 và đã Thêm vào Màn hình chính để bật Web Push; hoặc dùng lịch <code>.ics</code> / Google Calendar ở mục Kỷ luật.</div></details>
+    </div>`;
+
+    $('#openWallpaperWiz').onclick = () => { haptic(10); openWallpaperMod('wizard'); };
+    $('#quickWallpaperBtn') && ($('#quickWallpaperBtn').onclick = () => { haptic(10); openWallpaperMod('quick'); });
+    $('#wpRemind07').onchange = async (e) => {
+      await updateMeta('wallpaperCfg', (x) => ({ ...(x || {}), remind07: e.target.checked }), {});
+      toast(e.target.checked ? 'Đã bật nhắc đổi hình nền lúc 07:00' : 'Đã tắt nhắc đổi hình nền 07:00');
+    };
+    $('#notif').onclick = () => enableNotifications(render);
+    $('#testN').onclick = testNotification;
+    $('#pinLock').onclick = () => pinLockVocab(!notify?.lockPinned, render);
+    $('#webPushBtn').onclick = () => notify?.webPush ? disableWebPush(render) : enableWebPush(remindTimesOf(S), render);
+    $('#testPushBtn') && ($('#testPushBtn').onclick = testWebPush);
+    return;
+  }
+
+  /* ---------- TRANG CON 2: HỒ SƠ, HỌC TẬP & GIỌNG ĐỌC ---------- */
+  if (sub === 'study') {
+    const h = await hero();
+    const rateOpts = [0.7, 0.85, 1.0, 1.15];
+    const capOpts = [0, 20, 30, 50, 80, 100];
+    const curRate = Number(S.rate) || 0.9;
+    const closestRate = rateOpts.reduce((best, r) => Math.abs(r - curRate) < Math.abs(best - curRate) ? r : best, rateOpts[0]);
+
+    el.innerHTML = `
+    <div class="section" style="margin-top:4px">👤 Hồ sơ &amp; Mục tiêu IELTS</div>
+    <div class="card">
+      <label for="profName" style="margin-top:0">Tên của bạn</label>
+      <input type="text" id="profName" maxlength="40" placeholder="Ví dụ: Minh Anh" value="${esc(S.profileName || h.name || '')}">
+      <label for="profGoal">Mục tiêu học (hiển thị trong Cài đặt &amp; góc Pomodoro)</label>
+      <input type="text" id="profGoal" maxlength="110" placeholder="Ví dụ: Đạt IELTS 6.5 trước tháng 10/2027" value="${esc(S.studyGoal || h.motto || '')}">
+      <button class="btn primary block" id="saveProfBtn" style="margin-top:10px">💾 Lưu hồ sơ</button>
+    </div>
+
+    <div class="section">📚 Ôn tập &amp; Nhịp thẻ hằng ngày</div>
+    <div class="card">
+      <label class="row" style="color:var(--text);font-size:.93rem;margin:0 0 10px;cursor:pointer">
+        <input type="checkbox" id="auto" ${S.autoOpen ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--blue)">
+        <span>Vào app là mở ngay phần Ôn tập nếu có thẻ đến hạn</span>
+      </label>
+      <label class="row" style="color:var(--text);font-size:.93rem;margin:0 0 12px;cursor:pointer">
+        <input type="checkbox" id="newEx" ${S.newCardExercise !== false ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--blue)">
+        <span>Làm ngay 1 bài tập củng cố sau mỗi thẻ mới</span>
+      </label>
+      <label for="npd" style="margin-top:0">Số thẻ mới mỗi ngày</label>
+      <input type="number" id="npd" min="0" max="100" value="${S.newPerDay}">
+      <label style="margin-top:12px">Giới hạn số thẻ ôn tối đa mỗi ngày <span class="muted small">(tránh ngợp khi tồn thẻ)</span></label>
+      <div class="rate-pills" id="capPills">
+        ${capOpts.map((n) => `<button type="button" class="pill-opt ${(Number(S.maxReviewPerDay) || 0) === n ? 'active' : ''}" data-cap="${n}">${n === 0 ? 'Không giới hạn' : `${n} thẻ`}</button>`).join('')}
+      </div>
+      <div id="feedBox" class="callout" style="margin-top:12px;margin-bottom:0"><div class="ci">📦</div><div class="grow small">Đang tải Kho từ…</div></div>
+    </div>
+
+    <div class="section">🎙️ Giọng đọc, Âm thanh &amp; Rung</div>
+    <div class="card">
+      <label for="ttsEng" style="margin-top:0">Nguồn giọng đọc tiếng Anh</label>
+      <select id="ttsEng">
+        <option value="neural" ${(S.ttsEngine || 'neural') !== 'device' ? 'selected' : ''}>🎙️ Giọng AI chuẩn bản xứ (Neural HD · tự lưu offline)</option>
+        <option value="device" ${S.ttsEngine === 'device' ? 'selected' : ''}>📱 Giọng sẵn trên điện thoại/máy (offline 100%)</option>
+      </select>
+      <label for="acc">Chất giọng</label>
+      <select id="acc">
+        <option value="en-GB" ${S.accent === 'en-GB' ? 'selected' : ''}>🇬🇧 Anh – Anh (IELTS UK)</option>
+        <option value="en-US" ${S.accent === 'en-US' ? 'selected' : ''}>🇺🇸 Anh – Mỹ (US)</option>
+        <option value="en-AU" ${S.accent === 'en-AU' ? 'selected' : ''}>🇦🇺 Anh – Úc (AU)</option>
+      </select>
+      <div id="voiceWrap" ${(S.ttsEngine || 'neural') === 'device' ? 'hidden' : ''}>
+        <label for="ttsVoice">Người đọc bản xứ (Neural HD)</label>
+        <select id="ttsVoice">${NEURAL_VOICES.filter((v) => v.accent === (S.accent || 'en-GB')).map((v) => `<option value="${v.id}" ${S.voice === v.id ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select>
+        <div class="muted small" style="margin-top:4px">Âm thanh tự lưu vào bộ đệm máy sau lần nghe đầu tiên — dùng được cả khi mất mạng.</div>
+      </div>
+      <label style="margin-top:12px">Tốc độ đọc: <b id="rv">${curRate}×</b></label>
+      <div class="rate-pills" id="ratePills">
+        ${rateOpts.map((r) => `<button type="button" class="pill-opt ${closestRate === r ? 'active' : ''}" data-rate="${r}">${r}×</button>`).join('')}
+      </div>
+      <button class="btn block" style="margin-top:10px" id="testVoice">🔊 Thử giọng đọc hiện tại</button>
+      <div class="set-toggles">
+        <label class="row" style="color:var(--text);font-size:.92rem;cursor:pointer">
+          <input type="checkbox" id="sfxToggle" ${S.sfx !== false ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--blue)">
+          <span>🔔 Âm thanh hiệu ứng &amp; chuông</span>
+        </label>
+        <label class="row" style="color:var(--text);font-size:.92rem;cursor:pointer">
+          <input type="checkbox" id="hapticToggle" ${S.haptic !== false ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--blue)">
+          <span>📳 Rung nhẹ khi thao tác (Haptic)</span>
+        </label>
+      </div>
+    </div>`;
+
+    $('#saveProfBtn').onclick = async () => {
+      const profileName = $('#profName').value.trim();
+      const studyGoal = $('#profGoal').value.trim();
+      await saveS({ profileName, studyGoal });
+      if (profileName || studyGoal) {
+        const curH = await hero();
+        await saveHeroProfile({ name: profileName || curH.name, gender: curH.gender, profile: curH.profile, motto: studyGoal || curH.motto });
+      }
+      haptic(12);
+      toast('Đã lưu hồ sơ & mục tiêu IELTS ✓');
+    };
+    $('#auto').onchange = (e) => saveS({ autoOpen: e.target.checked });
+    $('#newEx').onchange = (e) => { saveS({ newCardExercise: e.target.checked }); toast(e.target.checked ? 'Đã bật bài tập củng cố sau thẻ mới' : 'Đã tắt bài tập thẻ mới (lướt thẻ nhanh hơn)'); };
+    el.querySelectorAll('[data-cap]').forEach((b) => {
+      b.onclick = async () => {
+        const cap = +b.dataset.cap;
+        await saveS({ maxReviewPerDay: cap });
+        el.querySelectorAll('[data-cap]').forEach((x) => x.classList.toggle('active', +x.dataset.cap === cap));
+        haptic(8);
+        updateBadge();
+        toast(cap ? `Giới hạn tối đa ${cap} thẻ ôn/ngày` : 'Đã bỏ giới hạn số thẻ ôn/ngày');
+      };
+    });
+    const renderFeed = () => feedInfo().then((f) => {
+      const box = $('#feedBox'); if (!box) return;
+      if (!f) { box.querySelector('.grow').textContent = 'Chưa tải được Kho từ. Có mạng lại thì app tự thêm từ mới.'; return; }
+      box.querySelector('.grow').innerHTML = `<b>Kho từ tự động</b>: ${f.idx.words.toLocaleString('vi')} từ + ${f.idx.colloc.toLocaleString('vi')} collocation, A1 → C2. Mỗi ngày app tự thêm thẻ mới cho đủ số ở trên.
+        <div style="margin-top:6px">${f.done ? 'Bạn đã đi hết kho 🎉' : `Đang ở: <b>${f.ch.lv}</b> · phần ${f.ch.part}/${f.ofLv}`}</div>
+        <label for="fst" style="margin-top:8px">Bắt đầu từ trình độ</label><select id="fst">${f.idx.levels.map((l) => `<option ${l === f.st.start ? 'selected' : ''}>${l}</option>`).join('')}</select>
+        <div class="muted" style="margin-top:4px">A1–A2 ≈ band 2–3.5 · B1 ≈ 4–5 · B2 ≈ 5.5–6.5 · C1 ≈ 7–8 · C2 ≈ 8.5+</div>
+        <div class="muted" style="margin-top:6px">${esc(f.idx.credits)}</div>`;
+      $('#fst').onchange = async (e) => { await setMeta('feed', { start: e.target.value, chunk: -1 }); toast('Từ mới tiếp theo sẽ lấy từ ' + e.target.value); await autoFeed(false); renderFeed(); };
+    });
+    $('#npd').onchange = async (e) => { await saveS({ newPerDay: Math.max(0, +e.target.value || 0) }); await autoFeed(false); renderFeed(); };
+    renderFeed();
+    $('#ttsEng').onchange = async (e) => {
+      await saveS({ ttsEngine: e.target.value });
+      $('#voiceWrap').hidden = e.target.value === 'device';
+      toast(e.target.value === 'neural' ? 'Đã bật Giọng AI chuẩn bản xứ (Neural HD)' : 'Đã chuyển sang giọng sẵn trên máy');
+    };
+    $('#acc').onchange = async (e) => {
+      const acc = e.target.value;
+      const defV = (DEFAULT_VOICE_BY_ACCENT[acc] || DEFAULT_VOICE_BY_ACCENT['en-GB']).f;
+      await saveS({ accent: acc, voice: defV });
+      const sel = $('#ttsVoice');
+      if (sel) sel.innerHTML = NEURAL_VOICES.filter((v) => v.accent === acc).map((v) => `<option value="${v.id}" ${v.id === defV ? 'selected' : ''}>${esc(v.name)}</option>`).join('');
+    };
+    $('#ttsVoice').onchange = (e) => saveS({ voice: e.target.value });
+    el.querySelectorAll('[data-rate]').forEach((b) => {
+      b.onclick = async () => {
+        const r = +b.dataset.rate;
+        await saveS({ rate: r });
+        $('#rv').textContent = `${r}×`;
+        el.querySelectorAll('[data-rate]').forEach((x) => x.classList.toggle('active', +x.dataset.rate === r));
+        haptic(8);
+      };
+    });
+    $('#testVoice').onclick = async () => {
+      await speak('Welcome to your daily IELTS practice. Clear pronunciation builds lasting confidence.');
+      const st = speechStatus();
+      toast(st.lastMode === 'neural' ? `🎙️ Đang phát giọng Neural HD (${st.voice})` : '📱 Đang phát giọng trên thiết bị', 2500);
+    };
+    $('#sfxToggle').onchange = async (e) => {
+      await saveS({ sfx: e.target.checked });
+      if (e.target.checked) beep(880, 90);
+      toast(e.target.checked ? 'Đã bật âm thanh hiệu ứng' : 'Đã tắt âm thanh hiệu ứng');
+    };
+    $('#hapticToggle').onchange = async (e) => {
+      await saveS({ haptic: e.target.checked });
+      if (e.target.checked) haptic(14);
+      toast(e.target.checked ? 'Đã bật rung nhẹ khi thao tác' : 'Đã tắt rung');
+    };
+    return;
+  }
+
+  /* ---------- TRANG CON 3: KỶ LUẬT & NHẮC HỌC 3 PHIÊN ---------- */
+  if (sub === 'discipline') {
+    el.innerHTML = `
+    <div class="section" style="margin-top:4px">⏰ Kỷ luật &amp; Nhắc học 3 phiên mỗi ngày</div>
+    <div class="card">
+      <p class="small muted" style="margin-top:0">Mỗi ngày cần học đủ 3 phiên (Sáng &lt;12h, Chiều 12–18h, Tối ≥18h). Hiện tại: thiếu 1 phiên trừ <b>${R.missSlotExp} EXP &amp; ${R.missSlotGold} 🪙</b>; bỏ 1 ngày trừ <b>${R.absentExp} EXP, ${R.absentGold} 🪙, ${R.absentStat[0]} chỉ số</b> + bắt làm bài kiểm tra trí nhớ.</p>
+      <label for="dmode" style="margin-top:4px">Mức độ kỷ luật</label>
+      <select id="dmode">${Object.entries(DISCIPLINE_MODES).map(([k, m]) => `<option value="${k}" ${(S.disciplineMode || 'vua') === k ? 'selected' : ''}>${esc(m.label)}</option>`).join('')}</select>
+      <div class="rtimes">
+        <div><label for="rt0" style="margin-top:0">🌅 Sáng</label><input type="time" id="rt0" value="${remindTimesOf(S)[0]}"></div>
+        <div><label for="rt1" style="margin-top:0">☀️ Chiều</label><input type="time" id="rt1" value="${remindTimesOf(S)[1]}"></div>
+        <div><label for="rt2" style="margin-top:0">🌙 Tối</label><input type="time" id="rt2" value="${remindTimesOf(S)[2]}"></div>
+      </div>
+      <p class="small" style="margin:14px 0 6px"><b>Lịch nhắc hằng ngày (chắc chắn nhất):</b> thêm 3 lời nhắc lặp lại vào ứng dụng Lịch.</p>
+      <button class="btn block" id="ics">📅 Tải lịch nhắc 3 phiên/ngày (.ics)</button>
+      <div class="row" style="margin-top:6px"><a class="btn grow small" id="gcal0" target="_blank" rel="noopener">GCal Sáng</a><a class="btn grow small" id="gcal1" target="_blank" rel="noopener">GCal Chiều</a><a class="btn grow small" id="gcal2" target="_blank" rel="noopener">GCal Tối</a></div>
+    </div>`;
+
+    $('#dmode').onchange = async (e) => { await saveS({ disciplineMode: e.target.value }); toast('Đã đổi chế độ kỷ luật: ' + DISCIPLINE_MODES[e.target.value].label); viewMore(el); };
+    const curTimes = () => [$('#rt0').value || '08:00', $('#rt1').value || '13:00', $('#rt2').value || '20:00'];
+    const setG = () => { const ts = curTimes(); DISCIPLINE.slots.forEach((sl, i) => { $(`#gcal${i}`).href = gcalLink(ts[i], sl.name); }); }; setG();
+    [0, 1, 2].forEach((i) => { $(`#rt${i}`).onchange = async () => { const ts = curTimes(); await saveS({ remindTimes: ts, remindTime: ts[2] }); setG(); syncWebPushTimes(ts); toast('Đã lưu 3 khung giờ nhắc'); }; });
+    $('#ics').onclick = () => download('nhac-hoc-ielts-3-phien.ics', icsFile(curTimes()), 'text/calendar');
+    return;
+  }
+
+  /* ---------- TRANG CON 4: NHẬP BÀI HỌC & KẾ HOẠCH TUẦN ---------- */
+  if (sub === 'import') {
+    el.innerHTML = `
+    <div class="section" style="margin-top:4px">📥 Nhập bài học &amp; Kế hoạch tuần</div>
+    <div class="callout blue"><div class="ci">📸</div><div class="grow small">Gửi ảnh bài học hoặc báo cáo tuần cho Claude. Dán đoạn mã JSON bài học hoặc kế hoạch tuần <code>{week, focus, quests, lessons}</code> vào ô dưới và bấm <b>Nhập</b>.</div></div>
+    <textarea id="json" placeholder='{"lesson":"Unit 2","vocab":[...]} hoặc {"week":"${mondayOf()}","focus":["lis","wri"],"quests":[...]}'></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn primary grow" id="doImport">Nhập</button>
+    <label class="btn grow" style="margin:0;color:var(--text)">Chọn tệp .json<input type="file" id="file" accept=".json,application/json" hidden></label></div>
+    <details class="toggle" style="margin-top:12px" open><summary>Gõ nhanh từng dòng: <b>từ | nghĩa | ví dụ</b></summary>
+      <label>Tên bài</label><input type="text" id="qlesson" placeholder="Ví dụ: Unit 3 - Education">
+      <label>Loại</label><select id="qtype"><option value="vocab">Từ vựng</option><option value="colloc">Collocation</option></select>
+      <label>Nội dung</label><textarea id="qtext" placeholder="curriculum | chương trình học | The school changed its curriculum.&#10;tuition fee | học phí"></textarea>
+      <button class="btn primary block" id="doQuick" style="margin-top:8px">Thêm</button></details>`;
+
+    $('#doImport').onclick = () => doImport($('#json').value);
+    $('#file').onchange = async (e) => { const f = e.target.files[0]; if (f) doImport(await f.text()); };
+    $('#doQuick').onclick = async () => {
+      const lesson = $('#qlesson').value.trim() || 'Gõ nhanh ' + dstr();
+      const obj = parseQuick($('#qtext').value, $('#qtype').value, lesson);
+      const n = (obj.vocab || obj.collocations).length; if (!n) return toast('Mỗi dòng cần dạng: từ | nghĩa');
+      const r = await importLesson(obj); toast(`Đã thêm ${r.cards} thẻ`); $('#qtext').value = '';
+    };
+    return;
+  }
+
+  /* ---------- TRANG CON 5: SAO LƯU, GÓI HÌNH & GIỚI THIỆU ---------- */
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  el.innerHTML = `
+  <div class="section" style="margin-top:4px">💾 Sao lưu dữ liệu</div>
+  <div class="card">
+    <p class="small muted" style="margin-top:0">Dữ liệu chỉ nằm trên máy này. Xoá app hoặc xoá dữ liệu trình duyệt là mất hết, nên thỉnh thoảng hãy xuất một bản sao lưu.</p>
+    <div class="row"><button class="btn grow" id="exp">Xuất dữ liệu</button><label class="btn grow" style="margin:0;color:var(--text)">Khôi phục<input type="file" id="restore" accept=".json" hidden></label></div>
+    <button class="btn danger block" style="margin-top:8px" id="wipe">Xoá toàn bộ dữ liệu</button>
+  </div>
+
+  <div class="section">📱 Cài vào điện thoại</div>
+  <div class="card">
+    ${standalone ? '<p class="small" style="margin:0">Bạn đang dùng app đã cài ✓</p>' : isIOS
+      ? '<p class="small" style="margin:0">Mở trang này bằng <b>Safari</b> → nút <b>Chia sẻ</b> (ô vuông có mũi tên) → <b>Thêm vào MH chính</b>.</p>'
+      : '<p class="small" style="margin:0">Trên Chrome Android: menu <b>⋮</b> → <b>Cài đặt ứng dụng</b> (hoặc <b>Thêm vào màn hình chính</b>).</p>'}
+    <p class="small muted" style="margin:6px 0 0">Sau khi cài, app chạy được khi không có mạng.</p>
+  </div>
+
+  <div class="section">🎮 Gói hình game</div>
+  <p class="small muted" style="margin-top:0">Hình nhân vật, quái, vật phẩm, bản đồ cho phần chơi. Lưu một lần trên máy này, chơi được khi không có mạng.</p>
+  <details class="toggle" id="gal"><summary>Xem bộ hình và lưu offline</summary><div id="galBody" class="muted small">Đang tải…</div></details>
+
+  <div class="section">📖 Hướng dẫn &amp; Giới thiệu</div>
+  <div class="card" style="padding:12px 14px">
+    <p class="small" style="margin:0 0 10px"><b>IELTS Mỗi Ngày</b> giúp bạn học đều đặn như chơi game, lưu toàn bộ dữ liệu trực tiếp trên máy và dùng được cả khi ngoại tuyến.</p>
+    <div class="row">
+      <button class="btn primary grow" id="startTourBtn">🧭 Xem hướng dẫn 6 bước</button>
+      <button class="btn grow" id="replaySplashBtn">🐾 Xem lại mở màn</button>
+    </div>
+  </div>
+  <details class="toggle" id="aboutBox" style="margin-top:10px"><summary>Tác giả ${esc(AUTHOR.name)} · ${esc(AUTHOR.org)}</summary><div class="small">${aboutHtml()}</div></details>
+  <p class="muted small center" style="margin-top:24px">IELTS Mỗi Ngày · bản ${APP_VERSION}<br>© ${esc(AUTHOR.name)} · ${esc(AUTHOR.org)} · ${esc(AUTHOR.purpose)}</p>`;
+
   $('#startTourBtn') && ($('#startTourBtn').onclick = () => launchGuidedTour(true));
   $('#replaySplashBtn') && ($('#replaySplashBtn').onclick = () => showSplashLoader(true));
-  $('#doImport').onclick = () => doImport($('#json').value);
-  $('#file').onchange = async (e) => { const f = e.target.files[0]; if (f) doImport(await f.text()); };
-  $('#restore').onchange = async (e) => { const f = e.target.files[0]; if (f) { await doImport(await f.text()); render(); } };
-  $('#doQuick').onclick = async () => {
-    const lesson = $('#qlesson').value.trim() || 'Gõ nhanh ' + dstr();
-    const obj = parseQuick($('#qtext').value, $('#qtype').value, lesson);
-    const n = (obj.vocab || obj.collocations).length; if (!n) return toast('Mỗi dòng cần dạng: từ | nghĩa');
-    const r = await importLesson(obj); toast(`Đã thêm ${r.cards} thẻ`); $('#qtext').value = '';
-  };
-  const saveS = async (patch) => { await updateMeta('settings', (x) => ({ ...x, ...patch }), {}); S = await settings(); setSpeechSettings(S); };
-  $('#dmode').onchange = async (e) => { await saveS({ disciplineMode: e.target.value }); toast('Đã đổi chế độ kỷ luật: ' + DISCIPLINE_MODES[e.target.value].label); viewMore(el); };
-  const curTimes = () => [$('#rt0').value || '08:00', $('#rt1').value || '13:00', $('#rt2').value || '20:00'];
-  const setG = () => { const ts = curTimes(); DISCIPLINE.slots.forEach((sl, i) => { $(`#gcal${i}`).href = gcalLink(ts[i], sl.name); }); }; setG();
-  [0, 1, 2].forEach((i) => { $(`#rt${i}`).onchange = async () => { const ts = curTimes(); await saveS({ remindTimes: ts, remindTime: ts[2] }); setG(); syncWebPushTimes(ts); toast('Đã lưu 3 khung giờ nhắc'); }; });
-  $('#ics').onclick = () => download('nhac-hoc-ielts-3-phien.ics', icsFile(curTimes()), 'text/calendar');
-  $('#notif').onclick = () => enableNotifications(render);
-  $('#testN').onclick = testNotification;
-  $('#pinLock').onclick = () => pinLockVocab(!notify?.lockPinned, render);
-  $('#webPushBtn').onclick = () => notify?.webPush ? disableWebPush(render) : enableWebPush(curTimes(), render);
-  $('#testPushBtn') && ($('#testPushBtn').onclick = testWebPush);
-  $('#auto').onchange = (e) => saveS({ autoOpen: e.target.checked });
-  const renderFeed = () => feedInfo().then((f) => {
-    const box = $('#feedBox'); if (!box) return;
-    if (!f) { box.querySelector('.grow').textContent = 'Chưa tải được Kho từ. Có mạng lại thì app tự thêm từ mới.'; return; }
-    box.querySelector('.grow').innerHTML = `<b>Kho từ tự động</b>: ${f.idx.words.toLocaleString('vi')} từ + ${f.idx.colloc.toLocaleString('vi')} collocation, A1 → C2. Mỗi ngày app tự thêm thẻ mới cho đủ số ở trên, bạn không cần nhập tay. Lộ trình học được ưu tiên: kho từ chỉ thêm khi lộ trình đã thêm hết chủ đề.
-      <div style="margin-top:6px">${f.done ? 'Bạn đã đi hết kho 🎉' : `Đang ở: <b>${f.ch.lv}</b> · phần ${f.ch.part}/${f.ofLv}`}</div>
-      <label for="fst" style="margin-top:8px">Bắt đầu từ trình độ</label><select id="fst">${f.idx.levels.map((l) => `<option ${l === f.st.start ? 'selected' : ''}>${l}</option>`).join('')}</select>
-      <div class="muted" style="margin-top:4px">A1–A2 ≈ band 2–3.5 · B1 ≈ 4–5 · B2 ≈ 5.5–6.5 · C1 ≈ 7–8 · C2 ≈ 8.5+</div>
-      <div class="muted" style="margin-top:6px">${esc(f.idx.credits)}</div>`;
-    $('#fst').onchange = async (e) => { await setMeta('feed', { start: e.target.value, chunk: -1 }); toast('Từ mới tiếp theo sẽ lấy từ ' + e.target.value); await autoFeed(false); renderFeed(); };
-  });
-  $('#npd').onchange = async (e) => { await saveS({ newPerDay: Math.max(0, +e.target.value || 0) }); await autoFeed(false); renderFeed(); };
-  renderFeed();
-  $('#ttsEng').onchange = async (e) => {
-    await saveS({ ttsEngine: e.target.value });
-    $('#voiceWrap').hidden = e.target.value === 'device';
-    toast(e.target.value === 'neural' ? 'Đã bật Giọng AI chuẩn bản xứ (Neural HD)' : 'Đã chuyển sang giọng sẵn trên máy');
-  };
-  $('#acc').onchange = async (e) => {
-    const acc = e.target.value;
-    const defV = (DEFAULT_VOICE_BY_ACCENT[acc] || DEFAULT_VOICE_BY_ACCENT['en-GB']).f;
-    await saveS({ accent: acc, voice: defV });
-    const sel = $('#ttsVoice');
-    if (sel) sel.innerHTML = NEURAL_VOICES.filter((v) => v.accent === acc).map((v) => `<option value="${v.id}" ${v.id === defV ? 'selected' : ''}>${esc(v.name)}</option>`).join('');
-  };
-  $('#ttsVoice').onchange = (e) => saveS({ voice: e.target.value });
-  $('#rate').oninput = (e) => { $('#rv').textContent = e.target.value; saveS({ rate: +e.target.value }); };
-  $('#testVoice').onclick = async () => {
-    await speak('Welcome to your daily IELTS practice. Clear pronunciation builds lasting confidence.');
-    const st = speechStatus();
-    toast(st.lastMode === 'neural' ? `🎙️ Đang phát giọng Neural HD (${st.voice})` : '📱 Đang phát giọng trên thiết bị', 2500);
-  };
   $('#exp').onclick = () => exportBackup();
+  $('#restore').onchange = async (e) => { const f = e.target.files[0]; if (f) { await doImport(await f.text()); render(); } };
   $('#gal').ontoggle = () => { if ($('#gal').open) viewGallery($('#galBody')); };
   $('#wipe').onclick = async () => { if (!confirm('Xoá toàn bộ từ vựng, bài học và tiến độ? Không thể hoàn tác.')) return; for (const s of ['cards', 'texts', 'meta']) await clearStore(s); await setMeta('seeded', true); toast('Đã xoá'); go('today'); };
 }
@@ -3103,7 +3392,7 @@ async function boot() {
   try { screen.orientation?.unlock?.(); } catch { }
   try { await navigator.storage?.persist?.(); } catch { }
   await migrate(); // nâng cấp cấu trúc dữ liệu cũ theo schemaVersion (idempotent)
-  S = await settings(); setSpeechSettings(S);
+  S = await settings(); setSpeechSettings(S); setHapticEnabled(S.haptic !== false);
   if (!(await getMeta('seeded', false)) || !(await getMeta('sampleV2', false))) {
     try { const r = await fetch('./data/sample-lesson.json'); await importLesson(await r.json()); } catch (e) { console.warn('Không tải được bài mẫu', e); }
     await setMeta('seeded', true); await setMeta('sampleV2', true);
@@ -3148,14 +3437,22 @@ async function boot() {
   registerSWUpdate();
   refreshSlotNotification();
   startPulse((html) => { const b = document.getElementById('pulseBar'); if (b) b.outerHTML = html; });
-  const p = new URLSearchParams(location.search).get('tab');
+  const qs = new URLSearchParams(location.search);
+  const p = qs.get('tab');
+  const wpParam = qs.get('wallpaper');
+  const pomoParam = qs.get('pomodoro');
   const disc0 = await disciplineState();
   if (p && TITLES[p]) state.tab = p;
+  else if (wpParam) state.tab = 'more';
   else if (!disc0.pendingTest?.active && (await settings()).autoOpen) { // tự mở phần ôn khi có thẻ đến hạn (trừ khi đang nợ bài kiểm tra trí nhớ)
     const { due } = await queueInfo();
     if (due.length) { state.tab = 'review'; setTimeout(() => toast(`Có ${due.length} thẻ đang chờ, ôn luôn nhé 💪`, 3000), 400); }
   }
-  render(); setTimeout(async () => { await maybeProfileOnboarding(); if (!document.querySelector('.onb-wrap')) rankIntro(); }, 600);
+  await render();
+  if (wpParam === 'quick') setTimeout(() => openWallpaperMod('quick'), 350);
+  else if (wpParam === '1') setTimeout(() => openWallpaperMod('wizard'), 350);
+  else if (pomoParam === '1') setTimeout(() => openPomodoroMod(), 350);
+  setTimeout(async () => { await maybeProfileOnboarding(); if (!document.querySelector('.onb-wrap') && !wpParam && !pomoParam) rankIntro(); }, 600);
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !session && !state.sub) render(); });
 boot();

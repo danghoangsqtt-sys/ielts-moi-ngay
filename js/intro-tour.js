@@ -1,12 +1,12 @@
-// Màn hình tải mở màn (nhân vật chính đuổi theo chú chó Shiba ngoạm cuốn sổ từ ảnh gốc đã xóa nền) & Hướng dẫn Spotlight 6 bước (v1.62.1).
+// Màn hình tải mở màn (hoạt ảnh WebP nhân vật chính đuổi theo chú chó Shiba ngoạm cuốn sổ) & Hướng dẫn Spotlight 6 bước (v1.64.1).
 import { getMeta, setMeta } from './db.js';
 
-/* ================= 1. MÀN HÌNH LOADING MỞ MÀN (TUA NHANH) ================= */
+/* ================= 1. MÀN HÌNH LOADING MỞ MÀN (HOẠT ẢNH WEBP) ================= */
 export function showSplashLoader() {
   if (document.getElementById('ieltsSplash')) return Promise.resolve();
 
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-  const DURATION = reduced ? 450 : 1280; // tua nhanh ~1.28s mỗi lần mở/tải lại web, chạm để bỏ qua ngay
+  const DURATION = reduced ? 450 : 1900; // chạy trọn nhịp hoạt ảnh ~1.9s mỗi lần mở/tải lại web, chạm để bỏ qua ngay
 
   return new Promise((resolve) => {
     const wrap = document.createElement('div');
@@ -16,17 +16,10 @@ export function showSplashLoader() {
     wrap.setAttribute('aria-label', 'Đang mở IELTS Mỗi Ngày');
     wrap.innerHTML = `
       <div class="splash-stage">
-        <div class="splash-track${reduced ? ' reduced' : ''}" aria-hidden="true">
-          <div class="splash-wind w1"></div>
-          <div class="splash-wind w2"></div>
-          <div class="splash-wind w3"></div>
-          <div class="splash-runner" id="splashRunner">
-            <img class="splash-boy" src="./img/splash-boy.webp" alt="" width="76" height="120" decoding="async">
-            <span class="splash-dust d1"></span>
-            <span class="splash-dust d2"></span>
-            <img class="splash-shiba" src="./img/splash-shiba.webp" alt="" width="110" height="76" decoding="async">
-          </div>
-          <div class="splash-ground"></div>
+        <div class="splash-media${reduced ? ' reduced' : ''}" aria-hidden="true">
+          ${reduced
+            ? `<div class="splash-runner"><img class="splash-boy" src="./img/splash-boy.webp" alt="" width="76" height="120" decoding="async"><img class="splash-shiba" src="./img/splash-shiba.webp" alt="" width="110" height="76" decoding="async"></div>`
+            : `<img class="splash-anim" src="./img/splash-loop.webp" alt="" width="320" height="180" decoding="async">`}
         </div>
         <div class="splash-brand">IELTS Mỗi Ngày</div>
         <div class="splash-sub">Đuổi kịp cuốn sổ từ vựng nào! 🐾📓</div>
@@ -37,7 +30,6 @@ export function showSplashLoader() {
     document.body.appendChild(wrap);
 
     const fill = wrap.querySelector('#splashFill');
-    const runner = wrap.querySelector('#splashRunner');
     let raf = 0;
     let closed = false;
     const t0 = performance.now();
@@ -56,11 +48,6 @@ export function showSplashLoader() {
       if (closed) return;
       const p = Math.min(1, (now - t0) / DURATION);
       if (fill) fill.style.width = `${Math.round(p * 100)}%`;
-      if (runner && !reduced) {
-        // Tua nhanh mượt từ trái qua phải (vào khung → lướt giữa → vút ra nhẹ)
-        const tx = -42 + p * 84;
-        runner.style.transform = `translate3d(${tx}%, 0, 0)`;
-      }
       if (p >= 1) close();
       else raf = requestAnimationFrame(tick);
     };
@@ -111,11 +98,11 @@ const TOUR_STEPS = [
     radius: 14,
   },
   {
-    selector: '#settingsBtn',
-    title: 'Cài đặt & Tiện ích',
-    desc: 'Chọn giọng đọc AI, đặt nhắc học 3 phiên, sao lưu dữ liệu và xem lại hướng dẫn này bất cứ lúc nào.',
+    selector: '.top-actions',
+    title: 'Từ điển · Hướng dẫn · Cài đặt',
+    desc: 'Tra từ điển 16.250+ từ (và tra mạng), xem lại hướng dẫn 6 bước, hoặc mở Cài đặt để dùng Hình nền từ vựng & Đồng hồ Pomodoro.',
     pad: 6,
-    radius: 999,
+    radius: 20,
   },
 ];
 
@@ -195,7 +182,7 @@ export async function startTour({ force = false, ensureToday = null, onDone = nu
 
     const left = Math.max(6, r.left - pad);
     const rawTop = r.top - pad;
-    const top = step.selector === '#settingsBtn' ? Math.max(4, rawTop) : Math.max(safeTop, rawTop);
+    const top = step.selector === '.top-actions' ? Math.max(4, rawTop) : Math.max(safeTop, rawTop);
     const width = Math.min(vw - 12, r.width + pad * 2);
 
     // Giới hạn chiều cao khung khoét sáng tối đa 36–44% chiều cao màn hình để KHÔNG BAO GIỜ che chữ giải thích
@@ -213,7 +200,7 @@ export async function startTour({ force = false, ensureToday = null, onDone = nu
     const isLast = idx === steps.length - 1;
     const spaceBelow = vh - (top + height);
     const spaceAbove = top - safeTop;
-    const isTopRightCorner = step.selector === '#settingsBtn';
+    const isTopRightCorner = step.selector === '.top-actions';
 
     const placeBelow = isTopRightCorner || spaceBelow >= 210 || spaceBelow >= spaceAbove;
     const arrowDir = isTopRightCorner ? 'up-right' : (placeBelow ? 'up' : 'down');
@@ -259,7 +246,7 @@ export async function startTour({ force = false, ensureToday = null, onDone = nu
     idx = nextIdx;
     const step = steps[idx];
     const target = document.querySelector(step.selector);
-    if (target && step.selector !== '.tabs' && step.selector !== '#settingsBtn') {
+    if (target && step.selector !== '.tabs' && step.selector !== '.top-actions') {
       const rect = target.getBoundingClientRect();
       const offsetTop = step.alignTop ? 70 : Math.max(76, Math.round((window.innerHeight - Math.min(rect.height, window.innerHeight * 0.42)) * 0.22));
       const targetY = Math.max(0, window.scrollY + rect.top - offsetTop);

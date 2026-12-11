@@ -273,11 +273,29 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - `speak(text, rate, opt)` nhận `opt` = chuỗi key hoặc `{ key, gender, voice }`. `speakDialog` gán mỗi người nói một giọng riêng.
 - Thế giới 3D: `closeSheet` và `answer` gọi `speechSynthesis.cancel()` để dừng bài nghe khi đóng bảng/trả lời. Bài nghe hội thoại (có `speakers`) đọc bằng `speakDialog`; mỗi NPC truyền `key` riêng.
 
+### 4.29 Nâng cấp Trang Cài đặt: Hub Menu 6 nhóm, Studio Hình nền Từ vựng (6 bước) & Đồng hồ Pomodoro Lofi dọc (v1.64.0)
+- **Hub Cài đặt gọn kiểu Notion (`app.js` · `viewMore`)**: Tái cấu trúc từ trang cuộn dài thành Hub gồm Thẻ Hồ sơ (`profileName`, `studyGoal`), 2 thẻ nổi bật (**🖼️ Hình nền từ vựng** & **🍅 Đồng hồ Pomodoro**) và 5 mục con điều hướng qua `state.sub` (`passive`, `study`, `discipline`, `import`, `backup`).
+- **Hồ sơ & Cài đặt học tập nâng cao (`meta.settings`)**: thêm `profileName`, `studyGoal`, giới hạn thẻ ôn tối đa/ngày (`maxReviewPerDay`, áp dụng trong `queueInfo()` của `js/srs.js` ưu tiên từ yếu & quá hạn lâu nhất), tùy chọn bài tập kèm thẻ mới (`newCardExercise`), 4 nút chọn nhanh tốc độ đọc (`0.7× / 0.85× / 1.0× / 1.15×`), công tắc Âm thanh hiệu ứng (`sfx`) và Rung (`haptic`).
+- **Studio Hình nền Từ vựng 6 bước (`js/wallpaper.js`)**: Render PNG độ phân giải điện thoại (`≥ 1080px` ngang) hoàn toàn offline bằng HTML5 Canvas 2D + font viết tay tiếng Việt SIL OFL cục bộ (`assets/fonts/patrick-hand-*.woff2`), mặc định hiển thị `Từ + IPA + Nghĩa 1 dòng`, 4 kiểu vẽ (`Bình thường`, `Vẽ nguệch ngoạc`, `Tô sáng`, `Sổ ô ly`), lớp đệm dễ đọc, 6 màu nền + chọn ảnh từ máy (nén lưu ở `meta.wallpaperBg`, loại khỏi file sao lưu JSON), 3 vị trí trong vùng an toàn màn hình khóa, nút **⚡ Tạo nhanh 1 chạm** (`meta.wallpaperCfg`) và công tắc nhắc đổi `07:00` mở deep-link `./?tab=more&wallpaper=quick`.
+- **Đồng hồ Pomodoro Lofi dọc `9:16` (`js/pomodoro.js`, `js/pomo-audio.js`)**: Overlay toàn màn hình dọc dùng ảnh/video nhân vật chính hoodie xám cài bút chì + chú Shiba ngồi bàn học (`img/pomodoro/study-poster.webp` + cho phép chọn video/GIF dọc từ máy), lớp Canvas 60fps (ánh đèn ấm, hơi trà, 5 chế độ thời tiết: Tắt / Mưa / Tuyết / Lá rơi / Đom đóm), đồng hồ vòng tròn `Pomodoro | Giờ`, chỉnh nhanh `-5/+1/+5/+10` & preset `15/25/35/45/60p`, nhạc nền tổng hợp 100% offline bằng Web Audio API (0 KB: Lofi Piano, Mưa, Lửa trại, Tiếng ồn nâu) + chọn MP3 cá nhân, thẻ mini góc xem Mục tiêu hoặc lật nhanh từ yếu lúc nghỉ, `Wake Lock`, lưu thống kê `meta.pomodoro`.
+- **Nguyên tắc kỷ luật**: Tạo hình nền từ vựng và chạy đồng hồ Pomodoro **không cộng EXP, vàng hay chỉ số**.
+
+### 4.30 Từ điển & Tra cứu Từ vựng Thông minh (v1.65.0)
+- **Mở nhanh toàn cục (`index.html`, `app.js`, `js/dict.js`)**: Nút kính lúp `🔍` (`#dictBtn`) trên thanh trên cùng (kèm phím tắt `Ctrl+K`) mở overlay Từ điển từ bất kỳ màn hình nào mà không làm mất bài đang học, cộng thêm thẻ lối tắt ở đầu tab **Kho bài**.
+- **Tra cứu 2 tầng tự động (Offline + Trực tuyến không cần API key)**:
+  - **Offline tức thì (< 15ms)**: Kho `data/dict.json` (16.250 mục biên dịch từ `data/vocab/*.json`, 25 chủ đề Deep Vocab & Unit 1–4, cache 1 lần vào `ASSET_CACHE`) kết hợp thẻ cá nhân IndexedDB và cache tra mạng; hỗ trợ 3 chiều tra (`Tự động`, `Anh → Việt`, `Việt → Anh`).
+  - **Tự động tra trên mạng**: Khi không có kết quả khớp chính xác (hoặc bấm *Tra ngay trên mạng*), gọi `api/dict.js` (Vercel Serverless, không cần API key, không lưu dữ liệu người dùng) hoặc fallback CORS trực tiếp (`dictionaryapi.dev` + `MyMemory`), tự lưu đệm tối đa 200 từ vào `meta.dictCache`.
+- **Thẻ sổ tay Notion & Lưu SRS 1 chạm**: Chip lọc từ loại động (`Tất cả / động từ / danh từ / tính từ / trạng từ / cụm từ / thành ngữ`), huy hiệu từ loại + CEFR + IPA, tô vàng từ khóa, nghĩa & giải thích, ví dụ song ngữ tô xanh, nút `🎧` nghe từ & nghe ví dụ (Neural HD), nút `🔖` lưu 1 chạm vào bài `"Từ điển đã lưu"`, lịch sử 20 từ gần nhất (`meta.dictHistory`), form tự tạo thẻ mới trong *"Không thấy đúng từ bạn cần?"*.
+- **Nguyên tắc kỷ luật**: Tra từ & lưu thẻ từ điển **không cộng EXP hay vàng**.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |
 |---|---|
-| `settings` | newPerDay, remindTime, remindTimes[3], disciplineMode, rate, accent, autoOpen, target |
+| `settings` | newPerDay, maxReviewPerDay, newCardExercise, profileName, studyGoal, sfx, haptic, remindTime, remindTimes[3], disciplineMode, rate, accent, autoOpen, target |
+| `wallpaperCfg`, `wallpaperBg` | cấu hình Studio Hình nền Từ vựng 6 bước và ảnh nền cá nhân đã nén (`wallpaperBg` không đưa vào file sao lưu JSON) |
+| `pomodoro` | cấu hình & thống kê Pomodoro (`workMin`, `breakMin`, `scene`, `weather`, `track`, `volume`, `noteColor`, `sessionsTotal`, `minutesTotal`, `byDay`) |
+| `dictHistory`, `dictCache` | lịch sử 20 từ khóa tra gần nhất và bộ đệm offline tối đa 200 kết quả tra từ trực tuyến |
 | `schemaVersion` | số phiên bản cấu trúc dữ liệu hiện tại (`5`), quản lý bởi `js/migrate.js` |
 | `seenCorrect` | bản đồ `id câu/bài → YYYY-MM-DD` đã làm đúng, tránh lặp trong 14 ngày |
 | `writings`, `speakings` | danh sách bài viết (kèm bảng tự chấm 4 tiêu chí; bài Viết từng bước có `build`) và bản ghi luyện nói cục bộ |

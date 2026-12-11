@@ -38,3 +38,10 @@ export function download(name, content, type) {
 
 export const pic = (img, cls = 'pic') => !img ? '' : /[/.]/.test(img) ? `<img class="${cls}" src="${esc(img)}" alt="" loading="lazy">` : `<span class="${cls}" aria-hidden="true">${esc(img)}</span>`;
 export const spk = (text) => `<button class="spk" data-say="${esc(text)}" aria-label="Nghe"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>`;
+
+let hapticOn = true;
+export function setHapticEnabled(on) { hapticOn = on !== false; }
+export function haptic(ms = 12) {
+  if (!hapticOn) return;
+  try { navigator.vibrate?.(ms); } catch {}
+}

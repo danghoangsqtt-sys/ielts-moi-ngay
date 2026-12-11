@@ -2,6 +2,50 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.65.1 · 2026-12-11
+- **Nâng cấp 3 nút thanh trên cùng thành nút viên thuốc có nhãn chữ rõ ràng (`index.html`, `styles.css`, `app.js`, `js/intro-tour.js`, `sw.js`)**:
+  - Thay 3 icon xám mờ không nhãn bằng 3 nút trực quan trên mọi thiết bị (Điện thoại · Tablet · Máy tính): **`🔍 Từ điển`** (nổi bật xanh nhẹ, kèm nhãn `Ctrl K` trên máy tính), **`❓ Hướng dẫn`** và **`⚙️ Cài đặt`** (đổi icon thanh trượt gây nhầm thành bánh răng chuẩn + tô đậm trạng thái khi đang ở Cài đặt).
+  - Cập nhật bước 6 của Hướng dẫn Spotlight khoanh trọn cụm `.top-actions`.
+
+## 1.65.0 · 2026-12-11
+- **Từ điển & Tra cứu Từ vựng thông minh (Offline 16.250+ mục + Tự động tra mạng · `js/dict.js`, `data/dict.json`, `api/dict.js`, `index.html`, `app.js`, `styles.css`, `sw.js`)**:
+  - Thêm nút kính lúp `🔍` (`#dictBtn`) ngay trên thanh trên cùng (kèm phím tắt `Ctrl+K`) để mở Từ điển tức thì từ mọi màn hình mà không làm mất bài đang học, cùng thẻ lối tắt đầu tab **Kho bài**.
+  - Biên dịch kho từ điển offline `data/dict.json` (**16.250 mục song ngữ Anh–Việt** hợp nhất từ kho CEFR A1–C2, 25 chủ đề Deep Vocab & Unit 1–4), tìm 2 chiều Anh↔Việt `< 15ms` + tự động tra trên mạng miễn phí không cần API key (`api/dict.js` + fallback CORS trực tiếp, lưu đệm offline 200 từ).
+  - Giao diện thẻ sổ tay Notion: lọc từ loại động (`động từ / danh từ / tính từ / trạng từ / cụm từ / thành ngữ`), tô vàng từ khóa, tô xanh cụm trong ví dụ song ngữ, nút `🎧` nghe từ & nghe câu ví dụ Neural HD, nút `🔖` lưu 1 chạm vào bài `"Từ điển đã lưu"` (không cộng EXP/vàng), lịch sử tra cứu & form tự thêm thẻ nhanh.
+
+## 1.64.4 · 2026-12-11
+- **Video Pomodoro khổ ngang 16:9 riêng cho Máy tính bảng ngang & Máy tính (`img/pomodoro/study-land-loop.mp4`, `study-land-night-loop.mp4`, `js/pomodoro.js`, `styles.css`, `sw.js`)**:
+  - Tối ưu 2 video khổ ngang 10s (`3.72 MB` & `3.80 MB`) xuống **`461 KB`** (Ban ngày) và **`434 KB`** (Buổi tối) kèm poster WebP (`41 KB` & `39 KB`), bỏ luồng tiếng thừa `-an`.
+  - Tự động chọn video **dọc `9:16`** trên điện thoại và **ngang `16:9`** trên máy tính bảng xoay ngang / máy tính (tự chuyển mượt khi xoay màn hình hoặc đổi kích thước cửa sổ); bố cục HUD ngang gọn 2 góc đáy để lộ trọn cảnh học tập.
+  - Lưu đệm on-demand trong `ASSET_CACHE` (hỗ trợ `Range / 206` trong `sw.js` `ielts-v99`) để điện thoại không tải thừa video ngang.
+
+## 1.64.3 · 2026-12-11
+- **Chế độ Cảnh Sáng / Buổi Tối / Tự Động cho Đồng hồ Pomodoro (`img/pomodoro/study-night-loop.mp4`, `img/pomodoro/study-night-poster.webp`, `js/pomodoro.js`, `sw.js`)**:
+  - Nén tối ưu `video buoi toi poromodo.gif` (`3.26 MB`) → **`study-night-loop.mp4` (`146 KB`, giảm 95.5%)** + poster WebP (`43 KB`), cache offline 100% trong `sw.js` (`ielts-v98`).
+  - Mặc định **`🌓 Tự động`** theo giờ máy (`06:00–17:59` cảnh nắng sáng, `18:00–05:59` cảnh ánh trăng buổi tối), kèm nút chuyển nhanh **`🌓 / ☀️ / 🌙`** ngay trên thanh hiệu ứng Pomodoro.
+
+## 1.64.2 · 2026-12-11
+- **Thư viện 10 bản nhạc Lofi/Piano/Mưa (3–6 phút · CC0 Public Domain) + Tiếng ồn trắng cho Pomodoro (`assets/audio/pomo/*.mp3`, `js/pomo-audio.js`, `js/pomodoro.js`, `sw.js`)**:
+  - Bổ sung 10 bản nhạc nền chất lượng cao 100% CC0 từ *Open Lo-Fi* (chuẩn hoá `-16 LUFS`, 64 kbps stereo, dài 3:04–5:55): *Phím Đàn Buổi Sáng, Cơn Mưa Sau Giờ Học, Vở Ghi Chép & Cà Phê, Góc Thư Viện Yên Tĩnh, Đèn Lồng & Mưa Đêm, Tách Trà Sương Sớm, Bên Lò Sưởi Ấm, Những Giờ Trôi Nhẹ, Ánh Đèn Bàn Đêm Khuya, Mùa Thu Ngoài Cửa Sổ*.
+  - Bổ sung thêm kênh **⚪ Tiếng Ồn Trắng Dịu (White Noise)** bên cạnh *Tiếng mưa thuần*, *Lửa trại thuần*, *Tiếng ồn nâu* (Web Audio 0 KB offline).
+  - Thêm bảng chọn danh sách 14 bài ngay trong thanh nhạc Pomodoro kèm nút **`🔁 Chuyển bài / 🔂 Lặp 1 bài`**.
+  - Kho đệm riêng `POMO_AUDIO_CACHE` (`ielts-pomo-audio-v1`, `sw.js` `ielts-v97`) tự lưu đệm offline từng bài sau lần nghe đầu tiên (không làm nặng lần cài app ban đầu) và hỗ trợ `Range / 206` cho iOS Safari.
+
+## 1.64.1 · 2026-12-11
+- **Tích hợp 2 hoạt ảnh chính thức cho Màn hình Loading & Đồng hồ Pomodoro (`img/splash-loop.webp`, `img/pomodoro/study-loop.mp4`, `js/intro-tour.js`, `js/pomodoro.js`, `sw.js`, `README.md`)**:
+  - Chuyển đổi tối ưu `video for loading.gif` (`1.99 MB`) → **`img/splash-loop.webp` (`199 KB`, giảm 90%)**, xử lý sạch nền xám `#EAEAEA → #FFFFFF` hòa liền mạch vào màn hình mở màn, chạy tức thì 100% mọi máy (kể cả iOS Chế độ nguồn điện thấp).
+  - Chuyển đổi tối ưu `vidoe for pomodoro.gif` (`3.69 MB`) → **`img/pomodoro/study-loop.mp4` (`173 KB`, H.264 Main `faststart`, giảm 95.3%)** phát lặp mặc định trong Pomodoro dọc `9:16` kèm `poster="./img/pomodoro/study-poster.webp"`.
+  - Bổ sung hỗ trợ **RFC 7233 `Range / 206 Partial Content`** trong `sw.js` (`ielts-v96`, `ielts-assets-v6`) để video MP4 phát lặp mượt offline trên cả iOS Safari lẫn Android Chrome; cập nhật phiên bản `README.md`.
+
+## 1.64.0 · 2026-12-11
+- **Tái cấu trúc Hub Trang Cài đặt 6 nhóm kiểu Notion + Hồ sơ & Cài đặt học nâng cao (`app.js`, `js/srs.js`, `js/speech.js`, `js/utils.js`, `js/balance.js`, `styles.css`)**:
+  - Chuyển trang Cài đặt thành Hub gọn gồm Hồ sơ (`profileName`, `studyGoal`), 2 thẻ nổi bật (*Hình nền từ vựng* & *Đồng hồ Pomodoro*) và 5 mục con điều hướng sạch qua `#backBtn`.
+  - Bổ sung giới hạn thẻ ôn tối đa mỗi ngày (`maxReviewPerDay`), công tắc bài tập kèm thẻ mới (`newCardExercise`), 4 nút chọn nhanh tốc độ đọc (`0.7× / 0.85× / 1.0× / 1.15×`), công tắc Âm thanh hiệu ứng (`sfx`) & Rung (`haptic`).
+- **Studio Hình nền Từ vựng 6 bước + Tạo nhanh 1 chạm (`js/wallpaper.js`, `assets/fonts/patrick-hand-*.woff2`, `sw.js`)**:
+  - Wizard 6 bước phong cách Notion sáng kèm khung xem trước màn hình khóa `9:41`, Canvas 2D offline 100%, font viết tay tiếng Việt cục bộ (~35 KB, SIL OFL), mặc định có IPA, 4 kiểu vẽ (`Bình thường`, `Vẽ nguệch ngoạc`, `Tô sáng`, `Sổ ô ly`), xuất PNG ≥ 1080px, Chia sẻ/Tải xuống & nhắc đổi `07:00` (`?tab=more&wallpaper=quick`).
+- **Đồng hồ Pomodoro Lofi dọc `9:16` (`js/pomodoro.js`, `js/pomo-audio.js`, `img/pomodoro/study-poster.webp`)**:
+  - Màn hình tập trung dọc dùng nhân vật chính hoodie xám cài bút chì + chú Shiba ngồi bàn học (kèm hỗ trợ chọn thêm video/GIF dọc từ máy), lớp Canvas 60fps ánh đèn ấm/hơi trà + 5 chế độ thời tiết (`Tắt / Mưa / Tuyết / Lá / Đom đóm`), đồng hồ vòng tròn `-5/+1/+5/+10` & preset, nhạc nền Web Audio API 0 KB offline (`Lofi Piano`, `Mưa`, `Lửa trại`, `Tiếng ồn nâu`) + chọn MP3 cá nhân, thẻ mini Mục tiêu / Từ yếu, `Wake Lock`, lưu thống kê tập trung (không cộng EXP/vàng).
+
 ## 1.63.0 · 2026-12-11
 - **Tối ưu bố cục Bento Dashboard trang Hôm nay cho 3 thiết bị: Điện thoại · Máy tính bảng · Máy tính (`js/today-ui.js`, `app.js`, `styles.css`, `sw.js`)**:
   - **Điện thoại (`< 640px`)**: Gọn 4 ô KPI từ vựng trên 1 hàng + 2 nút hành động song song; Nhật ký GitHub tự khít **14 tuần không cuộn ngang** (có nút đổi `14T ⇄ 20T`); đưa Bảng Nhiệm Vụ lên ngay sau Nhật ký kèm thu gọn Top 5 việc ưu tiên (giảm ~45% chiều dài cuộn).

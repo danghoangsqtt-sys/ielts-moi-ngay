@@ -1,9 +1,10 @@
 // Service worker: chạy offline + thông báo Từ vựng Màn hình khóa tương tác (Phase 9 · v1.53.0).
-const VERSION = 'ielts-v94';
+const VERSION = 'ielts-v101';
 // Gói hình game lưu ở kho riêng: đổi mã app (VERSION) không phải tải lại hình. Sửa hình thì tăng số này.
-const ASSET_CACHE = 'ielts-assets-v4';
-// Kho âm thanh Neural HD lưu bền vững qua các bản cập nhật app
+const ASSET_CACHE = 'ielts-assets-v7';
+// Kho âm thanh Neural HD & nhạc Lofi Pomodoro lưu bền vững qua các bản cập nhật app
 const TTS_CACHE = 'ielts-tts-v1';
+const POMO_AUDIO_CACHE = 'ielts-pomo-audio-v1';
 const BADGE_ICON = './icons/badge-96.png';
 // Mô hình 3D: lưu sẵn vào kho hình lúc cài (thiếu mới tải), không tải lại mỗi lần đổi VERSION
 const MODELS = [
@@ -12,11 +13,12 @@ const MODELS = [
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './js/balance.js', './js/utils.js', './js/db.js', './js/migrate.js',
-  './js/speech.js', './js/srs.js', './js/reminders.js', './js/vocab-feed.js', './js/chart.js', './js/weekplan.js', './js/rpg-art.js', './js/rpg-data.js', './js/rpg-store.js', './js/grammar.js', './js/grammar-art.js', './js/path.js', './js/reading.js', './js/write-build.js', './js/write-ladder.js', './js/write-daily.js', './js/write-check.js', './js/today-ui.js', './js/intro-tour.js', './js/pulse.js', './js/vocab-card.js', './js/lesson-loop.js',
+  './js/speech.js', './js/srs.js', './js/reminders.js', './js/vocab-feed.js', './js/chart.js', './js/weekplan.js', './js/rpg-art.js', './js/rpg-data.js', './js/rpg-store.js', './js/grammar.js', './js/grammar-art.js', './js/path.js', './js/reading.js', './js/write-build.js', './js/write-ladder.js', './js/write-daily.js', './js/write-check.js', './js/today-ui.js', './js/intro-tour.js', './js/pulse.js', './js/vocab-card.js', './js/lesson-loop.js', './js/wallpaper.js', './js/pomodoro.js', './js/pomo-audio.js', './js/dict.js',
   './js/world3d.js', './js/td3d.js', './js/td/map.js', './js/td/quiz.js', './js/sprint.js', './js/ipa-data.js', './js/ipa3d.js', './js/w3d/scenery.js', './js/w3d/input.js', './js/w3d/actors.js', './js/w3d/gear.js', './js/w3d/npcs.js', './js/w3d/looks.js', './js/w3d/fx.js', './js/w3d/puzzles.js', './js/w3d/adventure.js', './js/w3d/advmap.js', './js/w3d/beasts.js', './js/w3d/realms.js', './js/w3d/ambient.js', './js/w3d/sandbox.js', './js/w3d/story.js', './js/about.js', './world3d.css',
   './vendor/three/three.module.min.js', './vendor/three/three.core.js', './vendor/three/addons/utils/BufferGeometryUtils.js', './vendor/three/addons/loaders/GLTFLoader.js', './vendor/three/addons/utils/SkeletonUtils.js',
   './icons/favicon-64.png', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/badge-96.png',
-  './img/splash-boy.webp', './img/splash-shiba.webp',
+  './img/splash-boy.webp', './img/splash-shiba.webp', './img/splash-loop.webp', './img/pomodoro/study-poster.webp', './img/pomodoro/study-loop.mp4', './img/pomodoro/study-night-poster.webp', './img/pomodoro/study-night-loop.mp4',
+  './assets/fonts/patrick-hand-vietnamese.woff2', './assets/fonts/patrick-hand-latin.woff2',
   './data/sample-lesson.json', './data/sample-weekplan.json', './data/tests.json', './data/writing.json', './data/speaking.json', './data/sprint-u14.json', './data/sprint-u14-vocab.json', './data/curriculum/index.json', './data/vocab/index.json', './data/grammar/ch1.json', './data/grammar/ch2.json', './data/grammar/ch3.json', './data/grammar/ch4.json', './data/grammar/ch5.json', './data/grammar/ch6.json', './data/reading/a2.json', './data/reading/b1.json', './data/reading/b2.json', './data/writing/build.json', './data/writing/ladder.json', './data/writing/daily.json', './data/listening/a2.json', './data/listening/b1.json', './data/listening/b2.json', './data/speaking/pack.json',
   './img/hero/hero-01.webp', './img/hero/hero-02.webp', './img/hero/hero-03.webp', './img/hero/hero-04.webp', './img/hero/hero-05.webp',
   './img/hero/hero-06.webp', './img/hero/hero-07.webp', './img/hero/hero-08.webp', './img/hero/hero-09.webp', './img/hero/hero-10.webp',
@@ -32,13 +34,57 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== ASSET_CACHE && k !== TTS_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== ASSET_CACHE && k !== TTS_CACHE && k !== POMO_AUDIO_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
+
+async function serveRange(req, cacheName = VERSION) {
+  const range = req.headers.get('range');
+  const cache = await caches.open(cacheName);
+  let res = await cache.match(req.url, { ignoreVary: true });
+  if (!res) {
+    const net = await fetch(req.url);
+    if (net.ok) cache.put(req.url, net.clone());
+    res = net;
+  }
+  if (!range || !res.ok) return res;
+  const buf = await res.arrayBuffer();
+  const m = /bytes=(\d+)-(\d*)/.exec(range);
+  const start = m ? Number(m[1]) : 0;
+  const end = m && m[2] ? Math.min(Number(m[2]), buf.byteLength - 1) : buf.byteLength - 1;
+  if (start >= buf.byteLength || start > end) {
+    return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${buf.byteLength}` } });
+  }
+  const slice = buf.slice(start, end + 1);
+  return new Response(slice, {
+    status: 206,
+    statusText: 'Partial Content',
+    headers: {
+      'Content-Type': res.headers.get('Content-Type') || (req.url.endsWith('.mp3') ? 'audio/mpeg' : 'video/mp4'),
+      'Content-Range': `bytes ${start}-${end}/${buf.byteLength}`,
+      'Accept-Ranges': 'bytes',
+      'Content-Length': String(slice.byteLength),
+    },
+  });
+}
 
 self.addEventListener('fetch', (e) => {
   const req = e.request; const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
-  if ((url.pathname.includes('/assets/') && !url.pathname.endsWith('.json')) || url.pathname.includes('/img/hero/female/')) {
+  if (url.pathname.includes('/assets/audio/pomo/')) {
+    if (req.headers.has('range')) { e.respondWith(serveRange(req, POMO_AUDIO_CACHE)); return; }
+    e.respondWith(caches.open(POMO_AUDIO_CACHE).then(async (cache) => (await cache.match(req.url)) || fetch(req).then((res) => { if (res.ok) cache.put(req.url, res.clone()); return res; })));
+    return;
+  }
+  if (url.pathname.includes('/img/pomodoro/study-land-')) {
+    if (req.headers.has('range')) { e.respondWith(serveRange(req, ASSET_CACHE)); return; }
+    e.respondWith(caches.open(ASSET_CACHE).then(async (cache) => (await cache.match(req.url)) || fetch(req).then((res) => { if (res.ok) cache.put(req.url, res.clone()); return res; })));
+    return;
+  }
+  if (req.headers.has('range')) {
+    e.respondWith(serveRange(req, VERSION));
+    return;
+  }
+  if ((url.pathname.includes('/assets/') && !url.pathname.endsWith('.json')) || url.pathname.includes('/img/hero/female/') || url.pathname.endsWith('/data/dict.json')) {
     e.respondWith(caches.open(ASSET_CACHE).then(async (cache) => (await cache.match(req)) || fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()); return res; })));
     return;
   }
@@ -71,6 +117,7 @@ function readStudySnapshot() {
       const qn = tx.objectStore('meta').get('newToday');
       const qd = tx.objectStore('meta').get('discipline');
       const qnt = tx.objectStore('meta').get('notify');
+      const qwp = tx.objectStore('meta').get('wallpaperCfg');
       tx.oncomplete = () => {
         const now = new Date();
         const end = new Date(); end.setHours(24, 0, 0, 0);
@@ -91,6 +138,10 @@ function readStudySnapshot() {
         const doneSlots = ['m', 'a', 'e'].filter((k) => daySlots[k]).length;
         const curSlotDone = !!daySlots[slotKey];
         const pinned = !!qnt.result?.value?.lockPinned;
+        const wpCfg = qwp.result?.value || {};
+        const wpRemind07 = !!wpCfg.remind07;
+        const wpDate = wpCfg.updatedAt ? new Date(wpCfg.updatedAt) : null;
+        const wpUpdatedToday = !!(wpDate && `${wpDate.getFullYear()}-${String(wpDate.getMonth() + 1).padStart(2, '0')}-${String(wpDate.getDate()).padStart(2, '0')}` === today);
 
         // Xếp hạng thẻ từ ưu tiên cho màn hình khóa: từ khó/hay quên -> đến hạn -> mới
         const pool = cards
@@ -101,7 +152,7 @@ function readStudySnapshot() {
             return sb - sa;
           });
         d.close();
-        resolve({ dueCount, slotLabel, doneSlots, curSlotDone, pool, pinned });
+        resolve({ dueCount, slotLabel, doneSlots, curSlotDone, pool, pinned, wpRemind07, wpUpdatedToday, hr });
       };
       tx.onerror = () => { d.close(); resolve(fallback); };
     };
@@ -138,6 +189,13 @@ async function showLockVocabNotif({ mode = 'auto', pinned = null, excludeId = nu
     body = `${c.back}${ex ? `\n“${ex}”` : ''}\n📊 Phiên ${snap.slotLabel} ${snap.doneSlots}/3 · Còn ${snap.dueCount} thẻ`;
   }
 
+  let targetUrl = './?tab=review';
+  const wantWp = snap.wpRemind07 && !snap.wpUpdatedToday && snap.hr >= 7 && snap.hr < 10;
+  if (wantWp) {
+    body += '\n🖼️ Chạm để tạo nhanh hình nền từ vựng hôm nay (1 chạm).';
+    targetUrl = './?tab=more&wallpaper=quick';
+  }
+
   return self.registration.showNotification(title, {
     body,
     icon: './icons/icon-192.png',
@@ -146,7 +204,7 @@ async function showLockVocabNotif({ mode = 'auto', pinned = null, excludeId = nu
     requireInteraction: isPinned,
     silent: !!silent,
     renotify: !silent,
-    data: { cardId: c ? (c.id || c.front) : '', pinned: isPinned, url: './?tab=review' },
+    data: { cardId: c ? (c.id || c.front) : '', pinned: isPinned, url: targetUrl },
     actions: c ? [
       { action: 'next', title: '🔄 Từ khác' },
       { action: 'know', title: '✅ Đã nhớ' },
@@ -187,7 +245,10 @@ self.addEventListener('notificationclick', (e) => {
   e.notification.close();
   const targetUrl = data.url || './?tab=review';
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
-    if (list[0]) return list[0].focus();
+    if (list[0]) {
+      if (targetUrl.includes('wallpaper=quick') && 'navigate' in list[0]) return list[0].navigate(targetUrl).then((cl) => cl?.focus?.());
+      return list[0].focus();
+    }
     return self.clients.openWindow(targetUrl);
   }));
 });

@@ -1,5 +1,5 @@
 // Toàn bộ hằng số cân bằng và cấu hình cốt lõi của IELTS Mỗi Ngày (Task 1.4).
-export const APP_VERSION = '1.63.0'; // tăng cùng VERSION trong sw.js
+export const APP_VERSION = '1.65.1'; // tăng cùng VERSION trong sw.js
 export const SCHEMA_VERSION = 7;
 export const SEEN_CORRECT_DAYS = 14;
 export const QTYPE_LABEL = {
@@ -16,6 +16,12 @@ export const WRITING_RUBRIC = [
 
 export const DEFAULTS = {
   newPerDay: 40,
+  maxReviewPerDay: 0, // 0 = không giới hạn số thẻ ôn mỗi ngày
+  newCardExercise: true, // mặc định kèm 1 bài tập ngay sau thẻ mới
+  profileName: '',
+  studyGoal: '',
+  sfx: true,
+  haptic: true,
   remindTime: '20:00',
   remindTimes: ['08:00', '13:00', '20:00'],
   disciplineMode: 'vua',
@@ -66,7 +72,7 @@ export const GAME_FULL_PER_DAY = 8;
 export const SPEAK_MIN_WORDS = 25;
 
 // Gói hình game
-export const ASSET_CACHE = 'ielts-assets-v2'; // trùng tên trong sw.js
+export const ASSET_CACHE = 'ielts-assets-v7'; // trùng tên trong sw.js
 export const MODULE_NAMES = {
   characters: 'Nhân vật', npcs: 'NPC', monsters: 'Quái vật', weapons: 'Vũ khí',
   items: 'Vật phẩm', 'map-tiles': 'Ô bản đồ', plants: 'Thực vật',
