@@ -59,7 +59,7 @@ const PAGE_ICON = { today: '☀️', review: '🗂️', games: '🎲', practice:
 const PAGE_SUB = { review: 'Ôn đúng lúc sắp quên, nhớ lâu hơn.', games: 'Học từ mà không thấy chán.', practice: 'Nghe, đọc, phát âm, IPA, nói và viết.', library: 'Toàn bộ từ vựng, collocation và ngữ pháp của bạn.', more: 'Nhập bài mới, nhắc học, sao lưu.' };
 let W3D = null; // mô-đun Thế giới 3D, chỉ tải khi mở game
 let TD3D = null; // mô-đun Thủ Thành 3D (Phase 8), chỉ tải khi mở game
-let SPRINT = null; // mô-đun Chiến dịch Ôn Cấp Tốc Complete IELTS Unit 1–4 (v1.55.0)
+let BAND45 = null; // mô-đun Khóa Ôn Tập Trung Band 4–5 (Complete IELTS 10 Units + Writing Ref · v1.66.0)
 let WP = null; // mô-đun Studio Hình nền Từ vựng (Phase 18 · v1.64.0)
 let POMO = null; // mô-đun Đồng hồ Pomodoro Lofi dọc (Phase 18 · v1.64.0)
 let DICT = null; // mô-đun Từ điển & Tra cứu từ vựng (Phase 19 · v1.65.0)
@@ -83,7 +83,7 @@ async function openPomodoroMod() {
     await POMO.openPomodoro({ onClose: () => { if (state.tab === 'more') render(); } });
   } catch (e) { toast('Không mở được Đồng hồ Pomodoro: ' + (e?.message || e), 3500); }
 }
-function go(tab, sub = null, subTitle = '') { stopSpeech(); stopInlineMic(); W3D?.stopWorld3d(); TD3D?.stopTd3d(); IPA3D?.unmountIpa3d(); SPRINT?.resetSprint(); WP?.closeWallpaper?.(); POMO?.closePomodoro?.(); DICT?.closeDict?.(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
+function go(tab, sub = null, subTitle = '') { stopSpeech(); stopInlineMic(); W3D?.stopWorld3d(); TD3D?.stopTd3d(); IPA3D?.unmountIpa3d(); BAND45?.resetBand45?.(); WP?.closeWallpaper?.(); POMO?.closePomodoro?.(); DICT?.closeDict?.(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
 document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => go(b.dataset.tab));
 $('#settingsBtn').onclick = () => go('more');
 $('#dictBtn') && ($('#dictBtn').onclick = () => { haptic(8); openDictMod(); });
@@ -211,8 +211,10 @@ async function viewToday(el) {
   const disc = await disciplineState();
   PENDING_TEST = !!disc.pendingTest?.active;
   const nx = await nextStep();
-  const sprintProg = (await getMeta('sprintU14', { done: {} }))?.done || {};
-  const sprintDone = Object.values(sprintProg).filter((x) => x && x.pass).length;
+  const b45Meta = await getMeta('band45', null);
+  const b45DoneMap = b45Meta?.done || (await getMeta('sprintU14', { done: {} }))?.done || {};
+  const band45Done = Object.entries(b45DoneMap).filter(([k, x]) => ['vocab', 'grammar', 'writing', 'boss'].includes(k.split(':')[1]) && x && x.pass).length;
+  const band45Total = 40; // 10 Units × 4 mục (Từ vựng · Ngữ pháp · Viết · Boss Fight)
   const wordCards = cards.filter((c) => c.type !== 'grammar');
   const inProgress = wordCards.filter((c) => c.seen && (c.state === 'learning' || rungOf(c) < 3)).length;
   const lessonNames = [...new Set(wordCards.map((c) => c.lesson).filter(Boolean))];
@@ -248,7 +250,7 @@ async function viewToday(el) {
     ${pulseBarHTML()}
   </div>
   <div class="today-bento-top">
-    ${vocabTopCardHTML({ totalWords: wordCards.length, dueCount: due.length, freshCount: fresh.length, learned, inProgress, hard, lessonCount: lessonNames.length, activeLesson, sprintDone })}
+    ${vocabTopCardHTML({ totalWords: wordCards.length, dueCount: due.length, freshCount: fresh.length, learned, inProgress, hard, lessonCount: lessonNames.length, activeLesson, band45Done, band45Total })}
     ${githubHeatmapHTML(log, streak(log), { weeks: state.todayGhWeeks || null })}
   </div>
   ${disc.pendingTest?.active ? `<div class="callout red" id="retBanner" style="cursor:pointer;align-items:center"><div class="ci">🚨</div><div class="grow small"><b>Bắt buộc kiểm tra trí nhớ!</b> Bạn đã bỏ học ${disc.pendingTest.missedDays || 1} ngày. Làm ${R.testCount} câu (đạt ≥ ${Math.round(R.testPass * 100)}%); trượt bị phạt nặng -${Math.round(R.testFailStatPct * 100)}% chỉ số, -${R.testFailGold} 🪙, -${R.testFailExp} EXP. <i>Thưởng mới đang tạm khoá tới khi làm xong.</i></div><button class="btn danger" style="flex:none;align-self:center" id="goRet">Thi ngay</button></div>` : ''}
@@ -274,7 +276,7 @@ async function viewToday(el) {
   </div>
   </div>`;
   $('#tdStudyNow') && ($('#tdStudyNow').onclick = () => go('review'));
-  $('#openSprintToday') && ($('#openSprintToday').onclick = () => go('games', 'sprint', 'Ôn Cấp Tốc Unit 1–4'));
+  $('#openSprintToday') && ($('#openSprintToday').onclick = () => go('games', 'band45', 'Ôn Tập Trung Band 4–5'));
   $('#ghToggleWeeks') && ($('#ghToggleWeeks').onclick = () => {
     const cur = state.todayGhWeeks || (window.innerWidth < 560 ? 14 : 20);
     state.todayGhWeeks = cur === 14 ? 20 : 14;
@@ -504,12 +506,11 @@ const LINK_GAMES = [
   ['sort', '🗂️', 'Xếp từ theo chủ đề', 'Mỗi từ thuộc bài nào? Gắn từ vào chủ đề', 2],
 ];
 async function viewGames(el) {
-  if (state.sub === 'sprint') {
-    SPRINT ||= await import('./js/sprint.js');
-    return SPRINT.viewSprint(el, {
-      syncToSRS: async (vocabObj) => {
-        const res = await importLesson(vocabObj);
-        await setMeta('sprintU14Seeded', true);
+  if (state.sub === 'band45' || state.sub === 'sprint') {
+    BAND45 ||= await import('./js/band45.js');
+    return BAND45.viewBand45(el, {
+      syncUnitToSRS: async (lessonObj) => {
+        const res = await importLesson(lessonObj);
         return res?.cards || 0;
       },
       onQuestDone: async ({ sk, score, total, isBoss, passed }) => {
@@ -524,8 +525,15 @@ async function viewGames(el) {
         const gold = Math.round(baseGold * ratio * dim);
         const exp = Math.round(baseExp * ratio * dim);
         if (gold > 0) await earn(gold);
-        if (exp > 0) await award(sk || 'voc', exp, 'Ôn Cấp Tốc U1–4');
+        if (exp > 0) await award(sk || 'voc', exp, 'Ôn Tập Trung Band 4–5');
         return dim === 0 ? 'Hôm nay đã chơi đủ lượt thưởng — đã ghi nhận tiến độ.' : `+${gold} 🪙 · +${exp} EXP`;
+      },
+      onWritingSubmit: async ({ unitId, title, task, prompt, text, words }) => {
+        await updateMeta('writings', (w) => [...(w || []), { id: `b45_${Date.now()}`, at: Date.now(), date: dstr(), task, title, prompt, text, words, band45Unit: unitId }].slice(-50), []);
+        await bump('words', words);
+        const exp = Math.min(45, Math.round(words / 4));
+        await award('wri', exp, `${title} (${words} từ)`);
+        return `✅ Đã nộp bài (${words} từ) · +${exp} EXP Viết!`;
       },
     });
   }
@@ -611,11 +619,12 @@ async function viewGames(el) {
     ['mist', '🌙 Rừng Sương Đêm (Xoắn Ốc)'],
     ['frost', '❄️ Thành Cổ Băng Giá (Chữ U)'],
   ];
-  const sprintProg = (await getMeta('sprintU14', { done: {} }))?.done || {};
-  const sprintDone = Object.values(sprintProg).filter((x) => x && x.pass).length;
+  const b45Meta = await getMeta('band45', null);
+  const b45DoneMap = b45Meta?.done || (await getMeta('sprintU14', { done: {} }))?.done || {};
+  const band45Done = Object.entries(b45DoneMap).filter(([k, x]) => ['vocab', 'grammar', 'writing', 'boss'].includes(k.split(':')[1]) && x && x.pass).length;
   el.innerHTML = `<button class="sprint-banner" id="openSprint">
-      <span class="cb-em">⚡</span>
-      <div class="grow"><b>Ôn Cấp Tốc · Complete IELTS (Unit 1–4)</b><div class="small">4 Chương × 5 Quest: Từ vựng · Sửa lỗi Ngữ pháp · Phát âm · Viết & Boss 10 câu · ${sprintDone}/20 xong</div></div>
+      <span class="cb-em">🎯</span>
+      <div class="grow"><b>Ôn Tập Trung · Complete IELTS (Band 4–5)</b><div class="small">Đủ 10 Units · Từ vựng · Ngữ pháp Lý thuyết & Sửa lỗi · Viết 4 bước + Writing Ref · ${band45Done}/40 mục</div></div>
       <span class="cb-go">›</span>
     </button>
     <button class="rpgbanner" id="openW3d">
@@ -654,7 +663,7 @@ async function viewGames(el) {
     <div class="list">${LINK_GAMES.map(([k, em, t, d, min]) => row(k, em, t, d, avail[k] >= min)).join('')}</div>
     ${lessons.length < 2 ? '<p class="muted small">“Xếp từ theo chủ đề” mở khi bạn có từ 2 bài trở lên.</p>' : ''}
     <p class="muted small">Chọn sai từ nào, từ đó sẽ quay lại phần Ôn tập hôm nay.</p>`;
-  $('#openSprint').onclick = () => go('games', 'sprint', 'Ôn Cấp Tốc Unit 1–4');
+  $('#openSprint').onclick = () => go('games', 'band45', 'Ôn Tập Trung Band 4–5');
   $('#openW3d').onclick = () => go('games', 'w3d', 'Thế giới Phiêu lưu 3D');
   $('#openTd3d').onclick = () => go('games', 'td3d', 'Thủ Thành 3D');
   $('#tdmap').onchange = async (e) => { await setMeta('tdMap', e.target.value); };

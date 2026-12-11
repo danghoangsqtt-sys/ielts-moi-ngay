@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "title": "Writing Reference · Chuẩn Band 4–5",
+  "subtitle": "Bộ từ nối học thuật (Useful Language) và tiêu chí tự chấm chuẩn IELTS Task 1 & Task 2",
+  "usefulLanguage": [
+    {
+      "id": "opinions",
+      "title": "Nêu quan điểm cá nhân (Opinions)",
+      "em": "💬",
+      "items": [
+        { "phrase": "In my view, ...", "vi": "Theo quan điểm của tôi, ...", "example": "In my view, living in a small town is less stressful than living in a megacity." },
+        { "phrase": "In my opinion, ...", "vi": "Theo ý kiến của tôi, ...", "example": "In my opinion, governments should invest more heavily in public rail networks." },
+        { "phrase": "I believe / think that ...", "vi": "Tôi tin / nghĩ rằng ...", "example": "I believe that regular daily effort matters more than natural talent." },
+        { "phrase": "I largely agree / disagree that ...", "vi": "Tôi phần lớn đồng ý / không đồng ý rằng ...", "example": "I largely agree that screen-based entertainment reduces daily physical activity." }
+      ]
+    },
+    {
+      "id": "other_opinions",
+      "title": "Dẫn quan điểm của người khác (Other opinions)",
+      "em": "👥",
+      "items": [
+        { "phrase": "Some people say / argue that ...", "vi": "Một số người cho rằng ...", "example": "Some people argue that fast, low-cost housing solves urban shortages quickly." },
+        { "phrase": "Many people believe that ...", "vi": "Nhiều người tin rằng ...", "example": "Many people believe that traditional architecture preserves local identity." },
+        { "phrase": "It is often argued that ...", "vi": "Người ta thường tranh luận rằng ...", "example": "It is often argued that mass tourism brings more economic benefits than harm." }
+      ]
+    },
+    {
+      "id": "reasons_examples",
+      "title": "Nêu lý do & Ví dụ (Reasons & Examples)",
+      "em": "🔎",
+      "items": [
+        { "phrase": "For example, ... / For instance, ...", "vi": "Ví dụ như, ...", "example": "For example, students who walk to school tend to stay fitter." },
+        { "phrase": "Because + S + V / Because of + N", "vi": "Bởi vì ...", "example": "Air quality improved because of stricter rules on old diesel vehicles." },
+        { "phrase": "As + S + V, ...", "vi": "Vì / Do ...", "example": "As city rents continue to rise, young families often move to suburban areas." },
+        { "phrase": "As a result, ... / As a consequence, ...", "vi": "Kết quả là / Hệ quả là ...", "example": "Fewer commuters drove cars; as a result, peak-hour congestion dropped sharply." }
+      ]
+    },
+    {
+      "id": "adding",
+      "title": "Bổ sung ý (Adding ideas)",
+      "em": "➕",
+      "items": [
+        { "phrase": "Also, ... / S + also + V", "vi": "Ngoài ra / Cũng ...", "example": "Public buses are affordable. They also produce far less CO2 per passenger." },
+        { "phrase": "What is more, ...", "vi": "Hơn thế nữa, ...", "example": "What is more, green parks give residents a safe place to exercise." },
+        { "phrase": "In addition, ...", "vi": "Thêm vào đó, ...", "example": "In addition, online courses allow working adults to study flexibly." }
+      ]
+    },
+    {
+      "id": "contrast",
+      "title": "So sánh & Tương phản (Comparing & Contrasting)",
+      "em": "⚖️",
+      "items": [
+        { "phrase": "However, ...", "vi": "Tuy nhiên, ... (đứng đầu câu mới, có dấu phẩy)", "example": "Large families offered strong support. However, raising many children was costly." },
+        { "phrase": "..., but ...", "vi": "..., nhưng ... (nối 2 vế trong 1 câu, có dấu phẩy trước but)", "example": "The train is slightly slower, but it is far more comfortable." },
+        { "phrase": "Although / Even though + S + V, ...", "vi": "Mặc dù ..., ...", "example": "Although private cars offer convenience, they create severe urban smog." },
+        { "phrase": "On the other hand, ...", "vi": "Mặt khác, ...", "example": "On the other hand, modern apartments are easier to maintain." },
+        { "phrase": "While / Whereas + S + V, ...", "vi": "Trong khi ..., ...", "example": "Whereas Europe accounted for 37% of arrivals, Australia made up only 4%." },
+        { "phrase": "By comparison, ... / In the past, ... Nowadays, ...", "vi": "So sánh lại, ... / Trước kia ... Ngày nay ...", "example": "In the past, families lived together. Nowadays, smaller households are common." }
+      ]
+    },
+    {
+      "id": "personal",
+      "title": "Liên hệ trải nghiệm thực tế (Personal experience)",
+      "em": "🌍",
+      "items": [
+        { "phrase": "In my country / town / family, ...", "vi": "Ở đất nước / thị trấn / gia đình tôi, ...", "example": "In my country, many young people cycle or ride motorbikes to save time." },
+        { "phrase": "Where I live, ...", "vi": "Ở nơi tôi sinh sống, ...", "example": "Where I live, coastal resorts have created thousands of seasonal jobs." },
+        { "phrase": "As far as ... is concerned, ...", "vi": "Xét về khía cạnh ..., ...", "example": "As far as leisure time is concerned, teenagers spend too many hours indoors." }
+      ]
+    },
+    {
+      "id": "trends_process",
+      "title": "Mô tả Biểu đồ & Quy trình (Task 1 Trends & Process)",
+      "em": "📊",
+      "items": [
+        { "phrase": "The chart / table illustrates ...", "vi": "Biểu đồ / bảng minh họa ...", "example": "The pie chart and table illustrate international visitor numbers in 2008." },
+        { "phrase": "Overall, it is clear that ...", "vi": "Nhìn chung, rõ ràng là ...", "example": "Overall, it is clear that Asia and Europe supplied the majority of tourists." },
+        { "phrase": "rose steadily / increased sharply by ... / from ... to ...", "vi": "tăng đều / tăng mạnh thêm ... / từ ... lên ...", "example": "Library borrowing rose steadily from 12,000 to 18,500 books over four years." },
+        { "phrase": "First, ... → Next, ... → After that, ... → Finally, ...", "vi": "Đầu tiên ... → Tiếp theo ... → Sau đó ... → Cuối cùng ...", "example": "First, seawater is pumped into the plant. Next, it is filtered under high pressure." }
+      ]
+    },
+    {
+      "id": "concluding",
+      "title": "Kết bài & Tổng kết (Concluding)",
+      "em": "🏁",
+      "items": [
+        { "phrase": "In conclusion, ...", "vi": "Kết luận lại, ...", "example": "In conclusion, I believe the advantages of smaller families outweigh the drawbacks." },
+        { "phrase": "Overall, ...", "vi": "Nhìn chung, ...", "example": "Overall, well-designed buildings should balance durability with reasonable cost." },
+        { "phrase": "All in all, ...", "vi": "Tóm lại / Tựu trung lại, ...", "example": "All in all, sustainable tourism requires strict local rules and visitor awareness." }
+      ]
+    }
+  ],
+  "checklists": {
+    "task1": {
+      "title": "Checklist Tự Chấm · Writing Task 1",
+      "meta": "Tối thiểu 150 từ · 20 phút · Văn phong học thuật",
+      "items": [
+        "Đủ tối thiểu 150 từ (không quá ngắn) và viết thành đoạn hoàn chỉnh, không gạch đầu dòng.",
+        "Mở bài đã paraphrase đề bài (không chép nguyên câu đề).",
+        "Có đoạn Overview rõ ràng nêu xu hướng chung hoặc điểm nổi bật nhất (không nhồi số liệu vụn).",
+        "Chọn đủ tối thiểu 3 key points quan trọng và trích số liệu chính xác từ biểu đồ/bảng.",
+        "Có ít nhất 2 phép so sánh (while, whereas, by comparison, higher/lower than...).",
+        "Dùng đúng thì (quá khứ cho năm đã qua, hiện tại đơn cho quy trình/biểu đồ không ghi năm).",
+        "Đã soát lỗi chính tả, số nhiều, danh từ đếm được/không đếm được và giới từ (in/of/by/from...to/at)."
+      ]
+    },
+    "task2": {
+      "title": "Checklist Tự Chấm · Writing Task 2",
+      "meta": "Tối thiểu 250 từ · 40 phút · Lập luận nhất quán",
+      "items": [
+        "Đủ tối thiểu 250 từ và chia rõ 4 đoạn (Mở bài · Thân bài 1 · Thân bài 2 · Kết bài).",
+        "Trả lời đầy đủ mọi vế của câu hỏi đề bài (không bỏ sót vế nào, không lạc đề).",
+        "Quan điểm cá nhân rõ ràng và nhất quán xuyên suốt từ Mở bài đến Kết bài.",
+        "Mỗi đoạn thân bài tập trung 1 ý chính, có giải thích lý do và ví dụ/trải nghiệm thực tế.",
+        "Sử dụng từ nối tự nhiên (However, Although, As a result, For example...) và không lạm dụng đầu câu máy móc.",
+        "Kết bài tóm tắt lại quan điểm & ý chính (có thể kèm khuyến nghị), tuyệt đối không đưa ý mới vào kết bài.",
+        "Đã soát dấu phẩy (sau mệnh đề Although/If/When ở đầu câu, trước but), chính tả và lỗi chia thì."
+      ]
+    }
+  }
+}

@@ -1,0 +1,1876 @@
+{
+  "schemaVersion": 1,
+  "courseId": "complete-ielts-4-5",
+  "id": "u04",
+  "legacyId": "u4",
+  "num": 4,
+  "title": "It was all new once",
+  "vi": "Phát minh & Công nghệ",
+  "em": "💡",
+  "targetBand": "4.0–5.0",
+  "sources": [
+    "Complete IELTS 4–5 SB+WB U4",
+    "Cambridge Grammar U3 & U23",
+    "Cambridge Vocab U11 & U12"
+  ],
+  "lesson": {
+    "vocabulary": {
+      "title": "Từ vựng Phát minh, Thiết bị & Bẫy equipment",
+      "desc": "Word list cốt lõi Unit 4, danh từ không đếm được & cụm động từ",
+      "lessonName": "Complete IELTS 4–5 · Unit 4: It was all new once",
+      "cards": [
+        {
+          "word": "atmosphere",
+          "ipa": "/ˈæt.mə.sfɪər/",
+          "pos": "n",
+          "meaning": "bầu không khí",
+          "example": "Modern air conditioning keeps the indoor atmosphere cool and comfortable.",
+          "example_vi": "Máy điều hòa hiện đại giữ bầu không khí trong nhà mát mẻ và dễ chịu.",
+          "img": "🌤️",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Có 2 nghĩa rất hay gặp: (1) bầu khí quyển Trái Đất (carbon in the atmosphere); (2) bầu không khí/cảm giác của một căn phòng hay địa điểm (a friendly / relaxing atmosphere).",
+          "ieltsUse": "Speaking Part 1/2 (miêu tả quán cà phê, lễ hội: 'a lively atmosphere') & Reading/Writing về môi trường & điều hòa.",
+          "pitfall": "Khi chỉ bầu khí quyển Trái Đất luôn dùng 'the atmosphere' (số ít).",
+          "examples": [
+            {
+              "en": "Modern air conditioning keeps the indoor atmosphere cool and comfortable.",
+              "vi": "Máy điều hòa hiện đại giữ bầu không khí trong nhà mát mẻ và dễ chịu."
+            },
+            {
+              "en": "Burning fossil fuels releases harmful gases into the Earth's atmosphere.",
+              "vi": "Đốt nhiên liệu hóa thạch thải khí độc hại vào bầu khí quyển Trái Đất."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a lively atmosphere",
+              "vi": "bầu không khí sôi động"
+            },
+            {
+              "phrase": "indoor atmosphere",
+              "vi": "không khí trong nhà"
+            }
+          ],
+          "synonyms": [
+            "air",
+            "ambience",
+            "mood"
+          ],
+          "antonyms": [],
+          "family": [
+            "atmospheric (adj)"
+          ]
+        },
+        {
+          "word": "attractive",
+          "ipa": "/əˈtræk.tɪv/",
+          "pos": "adj",
+          "meaning": "hấp dẫn, thu hút",
+          "example": "Slim tablets look attractive and are far easier to carry than desktops.",
+          "example_vi": "Máy tính bảng mỏng trông hấp dẫn và dễ mang theo hơn nhiều so với máy bàn.",
+          "img": "✨",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "neutral",
+          "usage": "Không chỉ dùng cho ngoại hình đẹp, trong IELTS 'attractive' còn có nghĩa học thuật cực hay: hấp dẫn, lôi cuốn về thiết kế, mức giá hoặc lợi ích (an attractive option/design/salary).",
+          "ieltsUse": "Writing Task 2 (làm cho giao thông công cộng/thiết kế hấp dẫn hơn) & Speaking Part 2.",
+          "pitfall": "Đi với giới từ 'to' ('attractive to young buyers'), không dùng 'attractive with' ✗.",
+          "examples": [
+            {
+              "en": "Slim tablets look attractive and are far easier to carry than desktops.",
+              "vi": "Máy tính bảng mỏng trông hấp dẫn và dễ mang theo hơn nhiều so với máy bàn."
+            },
+            {
+              "en": "Faster trains make public transit a more attractive option for commuters.",
+              "vi": "Tàu nhanh hơn khiến giao thông công cộng trở thành lựa chọn hấp dẫn hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "an attractive option",
+              "vi": "một lựa chọn hấp dẫn"
+            },
+            {
+              "phrase": "attractive design",
+              "vi": "thiết kế bắt mắt"
+            }
+          ],
+          "synonyms": [
+            "appealing",
+            "desirable",
+            "inviting"
+          ],
+          "antonyms": [],
+          "family": [
+            "attract (v)",
+            "attraction (n)"
+          ]
+        },
+        {
+          "word": "cite",
+          "ipa": "/saɪt/",
+          "pos": "v",
+          "meaning": "trích dẫn",
+          "example": "The report cites several medical studies linking screen time to poor sleep.",
+          "example_vi": "Báo cáo trích dẫn nhiều nghiên cứu y học liên kết thời gian dùng màn hình với giấc ngủ kém.",
+          "img": "📑",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "academic",
+          "usage": "Động từ học thuật nghĩa là trích dẫn một nghiên cứu, số liệu hoặc lý do làm bằng chứng củng cố lập luận (cite a study, cite an example, cite X as the main reason).",
+          "ieltsUse": "Reading IELTS (nhận diện bằng chứng tác giả trích dẫn) & Writing Task 2 Band 7.0+.",
+          "pitfall": "Đừng nhầm chính tả 3 từ đồng âm /saɪt/: 'cite' (trích dẫn), 'site' (địa điểm/trang web), 'sight' (thị giác/cảnh tượng)!",
+          "examples": [
+            {
+              "en": "The report cites several medical studies linking screen time to poor sleep.",
+              "vi": "Báo cáo trích dẫn nhiều nghiên cứu y học liên kết thời gian dùng màn hình với giấc ngủ kém."
+            },
+            {
+              "en": "Many commuters cite unreliability as the main reason they avoid buses.",
+              "vi": "Nhiều người đi làm nêu sự thiếu tin cậy là lý do chính họ tránh xe buýt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "cite a study",
+              "vi": "trích dẫn nghiên cứu"
+            },
+            {
+              "phrase": "cite as a reason",
+              "vi": "nêu ra như một lý do"
+            }
+          ],
+          "synonyms": [
+            "quote",
+            "refer to",
+            "mention"
+          ],
+          "antonyms": [],
+          "family": [
+            "citation (n)"
+          ]
+        },
+        {
+          "word": "consist of",
+          "ipa": "/kənˈsɪst əv/",
+          "pos": "vp",
+          "meaning": "bao gồm, cấu tạo từ",
+          "example": "The cooling system consists of fans, copper pipes and an air filter.",
+          "example_vi": "Hệ thống làm mát bao gồm quạt, ống đồng và bộ lọc không khí.",
+          "img": "🧱",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "academic",
+          "usage": "Cụm động từ nghĩa là bao gồm, cấu tạo từ các bộ phận liệt kê đầy đủ. Rất hữu ích khi mô tả cấu tạo máy móc, quy trình hoặc cơ cấu biểu đồ.",
+          "ieltsUse": "Writing Task 1 (mô tả sơ đồ Process/thiết bị) & Reading kỹ thuật Unit 4.",
+          "pitfall": "TUYỆT ĐỐI KHÔNG chia bị động ('is consisted of' ✗) và KHÔNG chia tiếp diễn ('is consisting of' ✗) — chỉ dùng chủ động 'consists of'!",
+          "examples": [
+            {
+              "en": "The cooling system consists of fans, copper pipes and an air filter.",
+              "vi": "Hệ thống làm mát bao gồm quạt, ống đồng và bộ lọc không khí."
+            },
+            {
+              "en": "The IELTS Writing test consists of two distinct tasks lasting one hour.",
+              "vi": "Bài thi Viết IELTS gồm hai phần riêng biệt kéo dài một giờ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "consist mainly of",
+              "vi": "chủ yếu bao gồm"
+            },
+            {
+              "phrase": "be composed of",
+              "vi": "được cấu thành từ"
+            }
+          ],
+          "synonyms": [
+            "comprise",
+            "be made up of",
+            "contain"
+          ],
+          "antonyms": [],
+          "family": [
+            "consistent (adj)"
+          ]
+        },
+        {
+          "word": "demonstrate",
+          "ipa": "/ˈdem.ən.streɪt/",
+          "pos": "v",
+          "meaning": "minh họa, trình diễn, chứng minh",
+          "example": "The inventor demonstrated how the 3D printer built solid plastic parts.",
+          "example_vi": "Nhà phát minh trình diễn cách máy in 3D tạo ra các chi tiết nhựa cứng.",
+          "synonyms": [
+            "show",
+            "prove",
+            "illustrate"
+          ],
+          "img": "🖥️",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "academic",
+          "usage": "Có 2 nghĩa học thuật quan trọng: (1) trình diễn, minh họa cách một thiết bị hoạt động; (2) chứng minh rõ ràng bằng số liệu/bằng chứng (= prove / show clearly).",
+          "ieltsUse": "Writing Task 1 ('The chart demonstrates...') & Task 2 ('Studies demonstrate that...').",
+          "pitfall": "Không dùng 'demonstrate to sb about sth' — dùng trực tiếp 'demonstrate how sth works' hoặc 'demonstrate that + S + V'.",
+          "examples": [
+            {
+              "en": "The inventor demonstrated how the 3D printer built solid plastic parts.",
+              "vi": "Nhà phát minh trình diễn cách máy in 3D tạo ra các chi tiết nhựa cứng."
+            },
+            {
+              "en": "Recent surveys clearly demonstrate that regular exercise improves mood.",
+              "vi": "Các khảo sát gần đây chứng minh rõ rằng tập thể dục đều đặn cải thiện tâm trạng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "clearly demonstrate",
+              "vi": "chứng minh rõ ràng"
+            },
+            {
+              "phrase": "demonstrate how",
+              "vi": "minh họa cách thức"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "demonstration (n)"
+          ]
+        },
+        {
+          "word": "device",
+          "ipa": "/dɪˈvaɪs/",
+          "pos": "n [C]",
+          "meaning": "thiết bị (đếm được)",
+          "example": "Almost every student owns at least one electronic device for studying.",
+          "example_vi": "Hầu như mọi sinh viên đều sở hữu ít nhất một thiết bị điện tử để học.",
+          "note": "Khác 'equipment': 'device' ĐẾM ĐƯỢC (a device, electronic devices).",
+          "img": "📱",
+          "level": "B1",
+          "posVi": "Danh từ đếm được",
+          "register": "neutral",
+          "usage": "Danh từ ĐẾM ĐƯỢC chỉ một thiết bị, máy móc nhỏ gọn làm một nhiệm vụ cụ thể (điện thoại, máy tính bảng, đồng hồ thông minh, cảm biến). Là từ cốt lõi của Speaking Part 2 Unit 4.",
+          "ieltsUse": "Speaking Part 2 ('Describe an electronic device you use often') & Writing Task 2 về công nghệ.",
+          "pitfall": "Phân biệt rõ: 'device' ĐẾM ĐƯỢC (an electronic device, digital devices), còn 'equipment' KHÔNG ĐẾM ĐƯỢC!",
+          "examples": [
+            {
+              "en": "Almost every student owns at least one electronic device for studying.",
+              "vi": "Hầu như mọi sinh viên đều sở hữu ít nhất một thiết bị điện tử để học."
+            },
+            {
+              "en": "Handheld devices allow users to practise vocabulary anywhere on the go.",
+              "vi": "Thiết bị cầm tay cho phép người dùng luyện từ vựng mọi lúc mọi nơi."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "electronic device",
+              "vi": "thiết bị điện tử"
+            },
+            {
+              "phrase": "mobile device",
+              "vi": "thiết bị di động"
+            }
+          ],
+          "synonyms": [
+            "gadget",
+            "appliance",
+            "instrument"
+          ],
+          "antonyms": [],
+          "family": [
+            "devise (v)"
+          ]
+        },
+        {
+          "word": "diagonally",
+          "ipa": "/daɪˈæɡ.ən.əl.i/",
+          "pos": "adv",
+          "meaning": "theo đường chéo",
+          "example": "Television and tablet screen sizes are always measured diagonally.",
+          "example_vi": "Kích thước màn hình TV và máy tính bảng luôn được đo theo đường chéo.",
+          "img": "📐",
+          "level": "B1",
+          "posVi": "Trạng từ",
+          "register": "neutral",
+          "usage": "Trạng từ nghĩa là theo đường chéo (từ góc này sang góc đối diện). Xuất hiện trong mô tả kỹ thuật, kích thước màn hình và bố cục vật thể ở Unit 4.",
+          "ieltsUse": "Listening Section 2/3 (mô tả vị trí, sơ đồ) & Reading kỹ thuật.",
+          "pitfall": "Nhấn trọng âm âm 2: /daɪˈæɡ.ən.əl.i/; tính từ là 'diagonal' (a diagonal line).",
+          "examples": [
+            {
+              "en": "Television and tablet screen sizes are always measured diagonally.",
+              "vi": "Kích thước màn hình TV và máy tính bảng luôn được đo theo đường chéo."
+            },
+            {
+              "en": "A new footpath runs diagonally across the centre of the park.",
+              "vi": "Một lối đi bộ mới chạy chéo qua giữa công viên."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "measured diagonally",
+              "vi": "được đo theo đường chéo"
+            },
+            {
+              "phrase": "run diagonally across",
+              "vi": "chạy chéo qua"
+            }
+          ],
+          "synonyms": [
+            "at an angle",
+            "slantedly"
+          ],
+          "antonyms": [],
+          "family": [
+            "diagonal (adj/n)"
+          ]
+        },
+        {
+          "word": "end up with",
+          "ipa": "/end ʌp wɪð/",
+          "pos": "vp",
+          "meaning": "kết thúc với, rốt cuộc có được",
+          "example": "Without regular exercise, office workers may end up with chronic back pain.",
+          "example_vi": "Nếu không tập thể dục đều đặn, dân văn phòng có thể bị đau lưng mạn tính.",
+          "img": "🔚",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "neutral",
+          "usage": "Cụm động từ diễn tả kết cục cuối cùng (thường ngoài ý muốn hoặc là hậu quả tất yếu của một chuỗi hành động). Theo sau là Danh từ (end up with back pain / a huge bill).",
+          "ieltsUse": "Speaking Part 2/3 & Writing Task 2 (nêu hậu quả tự nhiên của lối sống ít vận động).",
+          "pitfall": "Phân biệt 'end up + V-ing' (rốt cuộc lại làm gì: end up sitting all day) với 'end up WITH + N' (rốt cuộc mắc phải/có cái gì).",
+          "examples": [
+            {
+              "en": "Without regular exercise, office workers may end up with chronic back pain.",
+              "vi": "Nếu không tập thể dục đều đặn, dân văn phòng có thể bị đau lưng mạn tính."
+            },
+            {
+              "en": "People who buy cheap gadgets often end up with higher repair costs.",
+              "vi": "Người mua thiết bị rẻ tiền thường rốt cuộc tốn chi phí sửa chữa cao hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "end up with problems",
+              "vi": "rốt cuộc gặp rắc rối"
+            },
+            {
+              "phrase": "end up V-ing",
+              "vi": "cuối cùng lại làm gì"
+            }
+          ],
+          "synonyms": [
+            "finish with",
+            "result in having"
+          ],
+          "antonyms": [],
+          "family": [
+            "end (n/v)"
+          ]
+        },
+        {
+          "word": "ensure",
+          "ipa": "/ɪnˈʃɔːr/",
+          "pos": "v",
+          "meaning": "đảm bảo",
+          "example": "Regular safety checks ensure that factory machines run smoothly.",
+          "example_vi": "Kiểm tra an toàn định kỳ đảm bảo máy móc nhà máy chạy trơn tru.",
+          "synonyms": [
+            "make sure",
+            "guarantee",
+            "secure"
+          ],
+          "img": "✅",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "academic",
+          "usage": "Động từ học thuật thay cho 'make sure', nghĩa là đảm bảo chắc chắn điều gì đó sẽ xảy ra (ensure that + S + V; ensure safety/quality).",
+          "ieltsUse": "Writing Task 2 (nêu giải pháp/trách nhiệm của chính phủ: 'Governments should ensure that...').",
+          "pitfall": "Phân biệt 'ensure' (đảm bảo) với 'insure' (mua bảo hiểm) và 'assure' (trấn an ai đó: assure sb).",
+          "examples": [
+            {
+              "en": "Regular safety checks ensure that factory machines run smoothly.",
+              "vi": "Kiểm tra an toàn định kỳ đảm bảo máy móc nhà máy chạy trơn tru."
+            },
+            {
+              "en": "Parents should set screen limits to ensure their children sleep enough.",
+              "vi": "Cha mẹ nên đặt giới hạn màn hình để đảm bảo con ngủ đủ giấc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "ensure that",
+              "vi": "đảm bảo rằng"
+            },
+            {
+              "phrase": "ensure safety",
+              "vi": "đảm bảo an toàn"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "sure (adj)"
+          ]
+        },
+        {
+          "word": "entrance",
+          "ipa": "/ˈen.trəns/",
+          "pos": "n",
+          "meaning": "lối vào",
+          "example": "Automatic sensors open the glass doors at the main entrance.",
+          "example_vi": "Cảm biến tự động mở cửa kính ở lối vào chính.",
+          "img": "🚪",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Lối vào của tòa nhà, công viên hay nhà ga (main entrance, entrance fee = vé vào cửa). Trái nghĩa là 'exit' (lối ra).",
+          "ieltsUse": "Listening Section 2 (bản đồ hướng dẫn đường đi) & Writing Task 1 Map.",
+          "pitfall": "Nhấn âm 1 khi là danh từ 'lối vào': /ˈen.trəns/. Đi với giới từ 'to' ('the entrance to the museum').",
+          "examples": [
+            {
+              "en": "Automatic sensors open the glass doors at the main entrance.",
+              "vi": "Cảm biến tự động mở cửa kính ở lối vào chính."
+            },
+            {
+              "en": "A new bike rack was installed right beside the south entrance to the park.",
+              "vi": "Một giá để xe đạp mới được lắp ngay cạnh lối vào phía nam công viên."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "main entrance",
+              "vi": "lối vào chính"
+            },
+            {
+              "phrase": "entrance to",
+              "vi": "lối vào của"
+            }
+          ],
+          "synonyms": [
+            "entry",
+            "doorway",
+            "gateway"
+          ],
+          "antonyms": [],
+          "family": [
+            "enter (v)",
+            "entry (n)"
+          ]
+        },
+        {
+          "word": "equipment",
+          "ipa": "/ɪˈkwɪp.mənt/",
+          "pos": "n [U]",
+          "meaning": "trang thiết bị (KHÔNG đếm được)",
+          "example": "Modern hospitals rely on advanced medical equipment to diagnose diseases.",
+          "example_vi": "Bệnh viện hiện đại dựa vào trang thiết bị y tế tiên tiến để chẩn đoán bệnh.",
+          "note": "Bẫy kinh điển Unit 4: KHÔNG BAO GIỜ thêm -s (equipments ✗) hay dùng a/an!",
+          "img": "🧰",
+          "level": "B1",
+          "posVi": "Danh từ không đếm được",
+          "register": "neutral",
+          "usage": "Danh từ KHÔNG ĐẾM ĐƯỢC chỉ tập hợp máy móc, dụng cụ cần cho một hoạt động chuyên môn (medical equipment, sports equipment, laboratory equipment). Muốn đếm dùng 'a piece of equipment'.",
+          "ieltsUse": "Writing Task 2 & Grammar Unit 4 (bẫy danh từ không đếm được rất hay bị chấm trừ điểm GRA).",
+          "pitfall": "Bẫy số 1 của thí sinh Việt Nam: TUYỆT ĐỐI KHÔNG viết 'equipments' ✗ hay 'an equipment' ✗ — chia động từ số ít ('The equipment IS expensive').",
+          "examples": [
+            {
+              "en": "Modern hospitals rely on advanced medical equipment to diagnose diseases.",
+              "vi": "Bệnh viện hiện đại dựa vào trang thiết bị y tế tiên tiến để chẩn đoán bệnh."
+            },
+            {
+              "en": "A piece of gym equipment at home can help busy people stay active.",
+              "vi": "Một dụng cụ tập thể dục tại nhà có thể giúp người bận rộn duy trì vận động."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "medical equipment",
+              "vi": "thiết bị y tế"
+            },
+            {
+              "phrase": "a piece of equipment",
+              "vi": "một món thiết bị"
+            }
+          ],
+          "synonyms": [
+            "apparatus",
+            "gear",
+            "machinery"
+          ],
+          "antonyms": [],
+          "family": [
+            "equip (v)",
+            "equipped (adj)"
+          ]
+        },
+        {
+          "word": "extent",
+          "ipa": "/ɪkˈstent/",
+          "pos": "n",
+          "meaning": "mức độ, phạm vi",
+          "example": "To what extent do you agree that electronic devices harm physical health?",
+          "example_vi": "Bạn đồng ý ở mức độ nào rằng thiết bị điện tử gây hại cho sức khỏe thể chất?",
+          "img": "📏",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "academic",
+          "usage": "Mức độ, phạm vi ảnh hưởng của một sự việc. Xuất hiện trực tiếp trong câu hỏi đề thi IELTS Task 2: 'To what extent do you agree or disagree?' và cấu trúc trả lời 'To a large/certain extent, ...'.",
+          "ieltsUse": "Writing Task 2 (hiểu đúng đề dạng Opinion và nêu mức độ đồng ý tinh tế: 'To a large extent, I agree...').",
+          "pitfall": "Nhớ cụm giới từ cố định 'to some/a large extent' (dùng 'to', không dùng 'in' hay 'at').",
+          "examples": [
+            {
+              "en": "To what extent do you agree that electronic devices harm physical health?",
+              "vi": "Bạn đồng ý ở mức độ nào rằng thiết bị điện tử gây hại cho sức khỏe thể chất?"
+            },
+            {
+              "en": "To a large extent, modern machines have freed workers from exhausting labour.",
+              "vi": "Ở mức độ lớn, máy móc hiện đại đã giải phóng người lao động khỏi việc nặng nhọc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "to a large extent",
+              "vi": "ở mức độ lớn"
+            },
+            {
+              "phrase": "to some extent",
+              "vi": "ở một chừng mực nào đó"
+            }
+          ],
+          "synonyms": [
+            "degree",
+            "scale",
+            "level"
+          ],
+          "antonyms": [],
+          "family": [
+            "extend (v)",
+            "extensive (adj)"
+          ]
+        },
+        {
+          "word": "factor",
+          "ipa": "/ˈfæk.tər/",
+          "pos": "n",
+          "meaning": "yếu tố, nhân tố",
+          "example": "Unhealthy diet is another major factor contributing to rising obesity rates.",
+          "example_vi": "Chế độ ăn không lành mạnh là một yếu tố lớn khác góp phần làm tăng béo phì.",
+          "img": "🧩",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "academic",
+          "usage": "Một yếu tố, nguyên nhân góp phần tạo nên một kết quả hay vấn đề. Rất hữu ích khi viết đoạn phản biện ở Task 2 (nêu yếu tố khác ngoài nguyên nhân đề bài đưa ra: 'another key factor').",
+          "ieltsUse": "Writing Task 2 Unit 4 ('Diet is another crucial factor affecting health besides screen time').",
+          "pitfall": "Đi với động từ 'play a role / be a key factor in + N/V-ing'.",
+          "examples": [
+            {
+              "en": "Unhealthy diet is another major factor contributing to rising obesity rates.",
+              "vi": "Chế độ ăn không lành mạnh là một yếu tố lớn khác góp phần làm tăng béo phì."
+            },
+            {
+              "en": "Price and battery life are decisive factors when choosing a new laptop.",
+              "vi": "Giá cả và thời lượng pin là các yếu tố quyết định khi chọn laptop mới."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a key factor",
+              "vi": "yếu tố then chốt"
+            },
+            {
+              "phrase": "contributing factor",
+              "vi": "yếu tố góp phần"
+            }
+          ],
+          "synonyms": [
+            "element",
+            "cause",
+            "determinant"
+          ],
+          "antonyms": [],
+          "family": [
+            "factor in (vp)"
+          ]
+        },
+        {
+          "word": "go on to do",
+          "ipa": "/ɡəʊ ɒn tuː duː/",
+          "pos": "vp",
+          "meaning": "tiếp tục làm việc khác sau đó",
+          "example": "After building the first prototype, he went on to design smaller air conditioners.",
+          "example_vi": "Sau khi dựng mẫu đầu tiên, ông tiếp tục thiết kế các máy điều hòa nhỏ hơn.",
+          "img": "⏭️",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "neutral",
+          "usage": "Cụm động từ chỉ việc sau khi hoàn thành một việc thì chuyển sang làm một việc MỚI tiếp theo (rất hay gặp trong tiểu sử nhà phát minh: 'He studied physics and went on to invent...').",
+          "ieltsUse": "Reading Unit 4 (tiểu sử nhà phát minh) & Speaking Part 2 kể chặng đường thành công.",
+          "pitfall": "Phân biệt: 'go on TO V' (chuyển sang làm việc mới) vs 'go on V-ing' (tiếp tục làm mãi việc cũ không dừng)!",
+          "examples": [
+            {
+              "en": "After building the first prototype, he went on to design smaller air conditioners.",
+              "vi": "Sau khi dựng mẫu đầu tiên, ông tiếp tục thiết kế các máy điều hòa nhỏ hơn."
+            },
+            {
+              "en": "She graduated in computer science and went on to found an education app.",
+              "vi": "Cô ấy tốt nghiệp khoa học máy tính rồi tiếp tục sáng lập một ứng dụng giáo dục."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "go on to become",
+              "vi": "sau đó trở thành"
+            },
+            {
+              "phrase": "go on to invent",
+              "vi": "tiếp tục phát minh ra"
+            }
+          ],
+          "synonyms": [
+            "proceed to",
+            "later do"
+          ],
+          "antonyms": [],
+          "family": [
+            "ongoing (adj)"
+          ]
+        },
+        {
+          "word": "humidity",
+          "ipa": "/hjuːˈmɪd.ə.ti/",
+          "pos": "n [U]",
+          "meaning": "độ ẩm (không khí)",
+          "example": "High humidity in the printing plant made paper expand and ruin ink alignment.",
+          "example_vi": "Độ ẩm cao trong xưởng in làm giấy giãn nở và hỏng độ khớp mực.",
+          "img": "💧",
+          "level": "B1",
+          "posVi": "Danh từ không đếm được",
+          "register": "academic",
+          "usage": "Danh từ không đếm được chỉ độ ẩm trong không khí (khác với 'moisture' = hơi ẩm đọng trên bề mặt/vật liệu). Là từ khóa chính trong bài đọc Unit 4 về phát minh máy điều hòa của Willis Carrier.",
+          "ieltsUse": "Reading IELTS (khoa học khí hậu, phát minh điều hòa) & Speaking Part 1 (miêu tả thời tiết mùa hè).",
+          "pitfall": "Tính từ là 'humid' (hot and humid weather — nhấn âm 1 /ˈhjuː.mɪd/), danh từ 'humidity' nhấn âm 2 (/hjuːˈmɪd.ə.ti/).",
+          "examples": [
+            {
+              "en": "High humidity in the printing plant made paper expand and ruin ink alignment.",
+              "vi": "Độ ẩm cao trong xưởng in làm giấy giãn nở và hỏng độ khớp mực."
+            },
+            {
+              "en": "Tropical summers are often uncomfortable due to intense heat and humidity.",
+              "vi": "Mùa hè nhiệt đới thường khó chịu do nắng nóng gắt và độ ẩm cao."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "high humidity",
+              "vi": "độ ẩm cao"
+            },
+            {
+              "phrase": "control humidity",
+              "vi": "kiểm soát độ ẩm"
+            }
+          ],
+          "synonyms": [
+            "dampness",
+            "muggy air"
+          ],
+          "antonyms": [],
+          "family": [
+            "humid (adj)",
+            "humidifier (n)"
+          ]
+        },
+        {
+          "word": "interior design",
+          "ipa": "/ɪnˈtɪə.ri.ər dɪˈzaɪn/",
+          "pos": "np",
+          "meaning": "thiết kế nội thất",
+          "example": "3D modelling software has transformed modern interior design.",
+          "example_vi": "Phần mềm dựng hình 3D đã thay đổi ngành thiết kế nội thất hiện đại.",
+          "img": "🛋️",
+          "level": "B1",
+          "posVi": "Cụm danh từ",
+          "register": "neutral",
+          "usage": "Cụm danh từ chỉ nghệ thuật và kỹ thuật thiết kế không gian bên trong tòa nhà/căn hộ (bố trí nội thất, ánh sáng, màu sắc). Trái nghĩa 'interior' (bên trong) là 'exterior' (bên ngoài).",
+          "ieltsUse": "Speaking Part 1/2 (miêu tả căn phòng/ngôi nhà yêu thích) & Reading Unit 4 (ứng dụng in 3D).",
+          "pitfall": "Không đếm được khi chỉ ngành nghề ('study interior design').",
+          "examples": [
+            {
+              "en": "3D modelling software has transformed modern interior design.",
+              "vi": "Phần mềm dựng hình 3D đã thay đổi ngành thiết kế nội thất hiện đại."
+            },
+            {
+              "en": "The library's bright interior design creates a calm space for studying.",
+              "vi": "Thiết kế nội thất sáng sủa của thư viện tạo không gian yên tĩnh để học."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "modern interior design",
+              "vi": "thiết kế nội thất hiện đại"
+            },
+            {
+              "phrase": "interior designer",
+              "vi": "nhà thiết kế nội thất"
+            }
+          ],
+          "synonyms": [
+            "indoor decoration",
+            "room layout"
+          ],
+          "antonyms": [],
+          "family": [
+            "interior (n/adj)",
+            "exterior (n/adj)"
+          ]
+        },
+        {
+          "word": "investigate",
+          "ipa": "/ɪnˈves.tɪ.ɡeɪt/",
+          "pos": "v",
+          "meaning": "điều tra, nghiên cứu kỹ",
+          "example": "Doctors are investigating the long-term effects of heavy smartphone use on eyesight.",
+          "example_vi": "Các bác sĩ đang nghiên cứu tác động lâu dài của việc dùng điện thoại nhiều lên thị lực.",
+          "synonyms": [
+            "examine",
+            "look into",
+            "probe"
+          ],
+          "img": "🔎",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "academic",
+          "usage": "Động từ học thuật chỉ việc điều tra, kiểm tra kỹ lưỡng nguyên nhân của một hiện tượng khoa học hoặc sự cố. Trang trọng hơn 'look into'.",
+          "ieltsUse": "Reading (nghiên cứu khoa học) & Writing Task 2 ('Scientists are investigating the long-term effects...').",
+          "pitfall": "KHÔNG thêm 'about' hay 'into' sau 'investigate' ('investigate into' ✗) — dùng trực tiếp 'investigate + N'.",
+          "examples": [
+            {
+              "en": "Doctors are investigating the long-term effects of heavy smartphone use on eyesight.",
+              "vi": "Các bác sĩ đang nghiên cứu tác động lâu dài của việc dùng điện thoại nhiều lên thị lực."
+            },
+            {
+              "en": "Engineers investigated why the prototype overheated during testing.",
+              "vi": "Các kỹ sư đã điều tra nguyên nhân mẫu thử bị quá nhiệt khi kiểm tra."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "investigate the cause",
+              "vi": "điều tra nguyên nhân"
+            },
+            {
+              "phrase": "investigate the effects",
+              "vi": "nghiên cứu các tác động"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "investigation (n)",
+            "investigator (n)"
+          ]
+        },
+        {
+          "word": "moisture",
+          "ipa": "/ˈmɔɪs.tʃər/",
+          "pos": "n [U]",
+          "meaning": "hơi ẩm",
+          "example": "The cooling coil condenses excess moisture from the warm room air.",
+          "example_vi": "Dàn lạnh ngưng tụ hơi ẩm dư thừa từ không khí ấm trong phòng.",
+          "img": "💦",
+          "level": "B1",
+          "posVi": "Danh từ không đếm được",
+          "register": "academic",
+          "usage": "Danh từ không đếm được chỉ hơi ẩm hoặc lượng nước cực nhỏ thấm trong không khí, đất hoặc bề mặt vật liệu (remove moisture, moisture levels).",
+          "ieltsUse": "Reading khoa học/kỹ thuật Unit 4 (nguyên lý hút ẩm của máy lạnh, bảo quản thực phẩm).",
+          "pitfall": "Không đếm được (không thêm '-s'). Tính từ là 'moist' (ẩm nhẹ).",
+          "examples": [
+            {
+              "en": "The cooling coil condenses excess moisture from the warm room air.",
+              "vi": "Dàn lạnh ngưng tụ hơi ẩm dư thừa từ không khí ấm trong phòng."
+            },
+            {
+              "en": "Keep electronic devices in a dry place to protect them from moisture.",
+              "vi": "Giữ thiết bị điện tử ở nơi khô ráo để bảo vệ khỏi hơi ẩm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "remove excess moisture",
+              "vi": "loại bỏ hơi ẩm dư thừa"
+            },
+            {
+              "phrase": "moisture level",
+              "vi": "mức độ ẩm"
+            }
+          ],
+          "synonyms": [
+            "dampness",
+            "wetness",
+            "humidity"
+          ],
+          "antonyms": [],
+          "family": [
+            "moist (adj)",
+            "moisturise (v)"
+          ]
+        },
+        {
+          "word": "money-conscious",
+          "ipa": "/ˈmʌn.iˌkɒn.ʃəs/",
+          "pos": "adj",
+          "meaning": "tiết kiệm tiền, cân nhắc chi tiêu",
+          "example": "Money-conscious buyers usually compare reviews and prices online first.",
+          "example_vi": "Người mua tiết kiệm thường so sánh đánh giá và giá trực tuyến trước.",
+          "img": "🪙",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "neutral",
+          "usage": "Tính từ ghép ('conscious' = có ý thức cao về điều gì): tiết kiệm, luôn cân nhắc kỹ giá trị trước khi chi tiền. Cũng có mẫu tương tự rất hay: health-conscious, environmentally-conscious!",
+          "ieltsUse": "Reading Unit 4 & Writing Task 2 / Speaking (mô tả thói quen tiêu dùng thông minh).",
+          "pitfall": "Giữ dấu gạch nối khi đứng trước danh từ ('money-conscious shoppers').",
+          "examples": [
+            {
+              "en": "Money-conscious buyers usually compare reviews and prices online first.",
+              "vi": "Người mua tiết kiệm thường so sánh đánh giá và giá trực tuyến trước."
+            },
+            {
+              "en": "Energy-saving appliances appeal strongly to money-conscious households.",
+              "vi": "Thiết bị tiết kiệm điện đặc biệt hấp dẫn các hộ gia đình tiết kiệm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "money-conscious consumers",
+              "vi": "người tiêu dùng tiết kiệm"
+            },
+            {
+              "phrase": "health-conscious",
+              "vi": "có ý thức về sức khỏe"
+            }
+          ],
+          "synonyms": [
+            "budget-minded",
+            "thrifty",
+            "cost-conscious"
+          ],
+          "antonyms": [],
+          "family": [
+            "conscious (adj)"
+          ]
+        },
+        {
+          "word": "permit",
+          "ipa": "/pəˈmɪt/",
+          "pos": "v",
+          "meaning": "cho phép",
+          "example": "Mobile apps permit learners to practise listening anytime, anywhere.",
+          "example_vi": "Ứng dụng di động cho phép người học luyện nghe mọi lúc mọi nơi.",
+          "synonyms": [
+            "allow",
+            "enable",
+            "authorise"
+          ],
+          "img": "🪪",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "academic",
+          "usage": "Động từ trang trọng hơn 'allow', nghĩa là cho phép chính thức (permit sb to V; permit + V-ing). Cũng là danh từ đếm được: giấy phép (a parking/work permit).",
+          "ieltsUse": "Writing Task 2 (quy định pháp luật, công nghệ cho phép học từ xa) & Reading.",
+          "pitfall": "Chú ý trọng âm đổi theo từ loại: ĐỘNG TỪ nhấn âm 2 (/pəˈmɪt/), DANH TỪ 'giấy phép' nhấn âm 1 (/ˈpɜː.mɪt/)!",
+          "examples": [
+            {
+              "en": "Mobile apps permit learners to practise listening anytime, anywhere.",
+              "vi": "Ứng dụng di động cho phép người học luyện nghe mọi lúc mọi nơi."
+            },
+            {
+              "en": "For safety reasons, the laboratory does not permit visitors to touch the machinery.",
+              "vi": "Vì lý do an toàn, phòng thí nghiệm không cho phép khách chạm vào máy móc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "permit sb to do sth",
+              "vi": "cho phép ai làm gì"
+            },
+            {
+              "phrase": "parking permit",
+              "vi": "giấy phép đỗ xe"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "permission (n)"
+          ]
+        },
+        {
+          "word": "persuade",
+          "ipa": "/pəˈsweɪd/",
+          "pos": "v",
+          "meaning": "thuyết phục",
+          "example": "Fitness trackers can persuade office workers to walk more steps every day.",
+          "example_vi": "Vòng tay sức khỏe có thể thuyết phục dân văn phòng đi bộ nhiều bước hơn mỗi ngày.",
+          "img": "🤝",
+          "level": "B1",
+          "posVi": "Ngoại động từ",
+          "register": "neutral",
+          "usage": "Động từ nghĩa là thuyết phục ai đó làm gì hoặc tin vào điều gì bằng lý lẽ (persuade sb to V / persuade sb that...). Mạnh hơn 'advise' vì nhấn mạnh đã làm đối phương đồng ý.",
+          "ieltsUse": "Writing Task 2 (thuyết phục người dân dùng giao thông xanh / tập thể dục) & Speaking.",
+          "pitfall": "Cấu trúc chuẩn là 'persuade sb TO V' (KHÔNG viết 'persuade sb V-ing' ✗).",
+          "examples": [
+            {
+              "en": "Fitness trackers can persuade office workers to walk more steps every day.",
+              "vi": "Vòng tay sức khỏe có thể thuyết phục dân văn phòng đi bộ nhiều bước hơn mỗi ngày."
+            },
+            {
+              "en": "Lower fares alone may not persuade drivers to leave their cars at home.",
+              "vi": "Chỉ giảm giá vé có thể chưa đủ thuyết phục tài xế để ô tô ở nhà."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "persuade sb to do sth",
+              "vi": "thuyết phục ai làm gì"
+            },
+            {
+              "phrase": "persuasive argument",
+              "vi": "lập luận thuyết phục"
+            }
+          ],
+          "synonyms": [
+            "convince",
+            "encourage",
+            "win over"
+          ],
+          "antonyms": [
+            "dissuade",
+            "discourage"
+          ],
+          "family": [
+            "persuasion (n)",
+            "persuasive (adj)"
+          ]
+        },
+        {
+          "word": "reasonable amount",
+          "ipa": "/ˈriː.zən.ə.bəl əˈmaʊnt/",
+          "pos": "np",
+          "meaning": "lượng hợp lý",
+          "example": "Using screens for a reasonable amount of time each day is completely harmless.",
+          "example_vi": "Dùng màn hình trong một lượng thời gian hợp lý mỗi ngày hoàn toàn vô hại.",
+          "img": "⚖️",
+          "level": "B1",
+          "posVi": "Cụm danh từ",
+          "register": "academic",
+          "usage": "Cụm danh từ diễn tả một lượng vừa phải, hợp lý (không quá ít cũng không quá nhiều). Dùng 'amount of' với DANH TỪ KHÔNG ĐẾM ĐƯỢC (time, money, exercise, screen time).",
+          "ieltsUse": "Writing Task 2 (lập luận cân bằng Band 7.0: dùng thiết bị trong mức hợp lý thì không có hại).",
+          "pitfall": "Chỉ dùng 'amount of' cho danh từ KHÔNG ĐẾM ĐƯỢC ('a reasonable amount of time'); danh từ đếm được dùng 'a reasonable number of'.",
+          "examples": [
+            {
+              "en": "Using screens for a reasonable amount of time each day is completely harmless.",
+              "vi": "Dùng màn hình trong một lượng thời gian hợp lý mỗi ngày hoàn toàn vô hại."
+            },
+            {
+              "en": "Even a reasonable amount of daily walking greatly lowers heart risks.",
+              "vi": "Ngay cả một lượng đi bộ hợp lý mỗi ngày cũng giảm mạnh nguy cơ tim mạch."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a reasonable amount of time",
+              "vi": "lượng thời gian hợp lý"
+            },
+            {
+              "phrase": "a reasonable price",
+              "vi": "mức giá hợp lý"
+            }
+          ],
+          "synonyms": [
+            "moderate amount",
+            "sensible level"
+          ],
+          "antonyms": [],
+          "family": [
+            "reasonable (adj)",
+            "reasonably (adv)"
+          ]
+        },
+        {
+          "word": "smoothly",
+          "ipa": "/ˈsmuːð.li/",
+          "pos": "adv",
+          "meaning": "trơn tru, suôn sẻ",
+          "example": "My tablet has worked smoothly for over two years without slowing down.",
+          "example_vi": "Máy tính bảng của tôi đã chạy trơn tru hơn hai năm mà không hề chậm lại.",
+          "img": "🛼",
+          "level": "B1",
+          "posVi": "Trạng từ",
+          "register": "neutral",
+          "usage": "Trạng từ mô tả máy móc, hệ thống hoặc kế hoạch vận hành trơn tru, êm ái, không gặp trục trặc (run / work / go smoothly).",
+          "ieltsUse": "Speaking Part 2 (miêu tả thiết bị dùng lâu vẫn chạy mượt: 'It has worked smoothly for two years') & Task 2.",
+          "pitfall": "Nhớ âm /ð/ hữu thanh ở giữa từ (/ˈsmuːð.li/) — kẹp nhẹ đầu lưỡi giữa 2 hàm răng và rung cuống họng!",
+          "examples": [
+            {
+              "en": "My tablet has worked smoothly for over two years without slowing down.",
+              "vi": "Máy tính bảng của tôi đã chạy trơn tru hơn hai năm mà không hề chậm lại."
+            },
+            {
+              "en": "Clear digital timetables help the underground network run smoothly.",
+              "vi": "Bảng giờ điện tử rõ ràng giúp mạng lưới tàu điện ngầm vận hành trơn tru."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "run / work smoothly",
+              "vi": "vận hành trơn tru"
+            },
+            {
+              "phrase": "go smoothly",
+              "vi": "diễn ra suôn sẻ"
+            }
+          ],
+          "synonyms": [
+            "effortlessly",
+            "seamlessly",
+            "efficiently"
+          ],
+          "antonyms": [],
+          "family": [
+            "smooth (adj)",
+            "smoothness (n)"
+          ]
+        },
+        {
+          "word": "take up space",
+          "ipa": "/teɪk ʌp speɪs/",
+          "pos": "vp",
+          "meaning": "chiếm không gian, chiếm diện tích",
+          "example": "Old desktop computers used to take up a huge amount of desk space.",
+          "example_vi": "Máy tính bàn thời xưa từng chiếm rất nhiều diện tích bàn làm việc.",
+          "img": "📦",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "neutral",
+          "usage": "Cụm động từ nghĩa là chiếm diện tích/không gian (cũng dùng 'take up time' = chiếm thời gian). Rất tự nhiên khi so sánh thiết bị cũ cồng kềnh với thiết bị hiện đại nhỏ gọn.",
+          "ieltsUse": "Speaking Part 2 (ưu điểm của laptop/tablet: 'It does not take up much space') & Reading Unit 4.",
+          "pitfall": "'space' (không gian) không đếm được nên dùng 'much / a lot of space' (không viết 'many spaces' ✗).",
+          "examples": [
+            {
+              "en": "Old desktop computers used to take up a huge amount of desk space.",
+              "vi": "Máy tính bàn thời xưa từng chiếm rất nhiều diện tích bàn làm việc."
+            },
+            {
+              "en": "Foldable bicycles are ideal for small flats because they take up little space.",
+              "vi": "Xe đạp gấp rất hợp căn hộ nhỏ vì chiếm rất ít không gian."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "take up little space",
+              "vi": "chiếm ít không gian"
+            },
+            {
+              "phrase": "take up time",
+              "vi": "chiếm thời gian"
+            }
+          ],
+          "synonyms": [
+            "occupy space",
+            "fill room"
+          ],
+          "antonyms": [],
+          "family": [
+            "space (n)",
+            "spacious (adj)"
+          ]
+        },
+        {
+          "word": "three-dimensional",
+          "ipa": "/ˌθriː.daɪˈmen.ʃən.əl/",
+          "pos": "adj",
+          "meaning": "ba chiều (3D)",
+          "example": "Engineers build three-dimensional models before mass-producing a new product.",
+          "example_vi": "Kỹ sư dựng mô hình ba chiều trước khi sản xuất hàng loạt sản phẩm mới.",
+          "img": "🧊",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "academic",
+          "usage": "Tính từ đầy đủ của '3D' — có đủ 3 chiều dài, rộng và sâu. Trong văn viết học thuật IELTS nên viết đầy đủ 'three-dimensional' ở lần nhắc đầu tiên.",
+          "ieltsUse": "Reading Unit 4 (công nghệ in 3D) & Writing Task 2 về công nghệ thiết kế/y học.",
+          "pitfall": "Nhớ có dấu gạch nối khi đứng trước danh từ ('a three-dimensional model').",
+          "examples": [
+            {
+              "en": "Engineers build three-dimensional models before mass-producing a new product.",
+              "vi": "Kỹ sư dựng mô hình ba chiều trước khi sản xuất hàng loạt sản phẩm mới."
+            },
+            {
+              "en": "Three-dimensional printing now enables doctors to create custom medical implants.",
+              "vi": "In ba chiều hiện cho phép bác sĩ chế tạo bộ phận cấy ghép y tế riêng biệt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "three-dimensional model",
+              "vi": "mô hình ba chiều"
+            },
+            {
+              "phrase": "three-dimensional printing",
+              "vi": "công nghệ in 3D"
+            }
+          ],
+          "synonyms": [
+            "3D",
+            "spatial"
+          ],
+          "antonyms": [],
+          "family": [
+            "dimension (n)",
+            "dimensional (adj)"
+          ]
+        },
+        {
+          "word": "transfer",
+          "ipa": "/trænsˈfɜːr/",
+          "pos": "v",
+          "meaning": "chuyển giao, truyền tải",
+          "example": "Wireless networks allow users to transfer large files in seconds.",
+          "example_vi": "Mạng không dây cho phép người dùng truyền tệp lớn chỉ trong vài giây.",
+          "img": "📡",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "academic",
+          "usage": "Động từ (và danh từ) nghĩa là chuyển giao, truyền tải dữ liệu/tiền/nhiệt hoặc chuyển tuyến tàu xe (transfer A from X to Y).",
+          "ieltsUse": "Reading kỹ thuật Unit 4 (truyền dữ liệu, truyền nhiệt) & Listening/Speaking.",
+          "pitfall": "Chú ý đổi trọng âm: ĐỘNG TỪ nhấn âm 2 (/trænsˈfɜːr/), DANH TỪ nhấn âm 1 (/ˈtræns.fɜːr/); chia quá khứ nhân đôi 'r' → 'transferred'.",
+          "examples": [
+            {
+              "en": "Wireless networks allow users to transfer large files in seconds.",
+              "vi": "Mạng không dây cho phép người dùng truyền tệp lớn chỉ trong vài giây."
+            },
+            {
+              "en": "Passengers can transfer smoothly from the airport train to the city metro.",
+              "vi": "Hành khách có thể chuyển tuyến trơn tru từ tàu sân bay sang metro nội đô."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "transfer data / files",
+              "vi": "truyền dữ liệu / tệp"
+            },
+            {
+              "phrase": "bank transfer",
+              "vi": "chuyển khoản ngân hàng"
+            }
+          ],
+          "synonyms": [
+            "transmit",
+            "move",
+            "shift"
+          ],
+          "antonyms": [],
+          "family": [
+            "transferable (adj)"
+          ]
+        },
+        {
+          "word": "widespread",
+          "ipa": "/ˌwaɪdˈspred/",
+          "pos": "adj",
+          "meaning": "rộng rãi, phổ biến khắp nơi",
+          "example": "Smartphone use has become widespread among people of all ages.",
+          "example_vi": "Việc sử dụng điện thoại thông minh đã phổ biến rộng rãi ở mọi lứa tuổi.",
+          "synonyms": [
+            "common",
+            "prevalent",
+            "extensive"
+          ],
+          "img": "🌐",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "academic",
+          "usage": "Tính từ học thuật cực hay mô tả thứ gì đó lan rộng, phổ biến ở rất nhiều nơi hoặc nhiều người (widespread use, widespread adoption, become widespread). Nâng band hơn hẳn 'very common'.",
+          "ieltsUse": "Writing Task 2 (mở bài/thân bài về công nghệ: 'The widespread use of smartphones has...').",
+          "pitfall": "Viết liền 1 từ 'widespread' (không tách 'wide spread').",
+          "examples": [
+            {
+              "en": "Smartphone use has become widespread among people of all ages.",
+              "vi": "Việc sử dụng điện thoại thông minh đã phổ biến rộng rãi ở mọi lứa tuổi."
+            },
+            {
+              "en": "Despite widespread concern about screen time, digital learning keeps growing.",
+              "vi": "Dù có lo ngại rộng rãi về thời gian dùng màn hình, học tập số vẫn tiếp tục tăng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "widespread use",
+              "vi": "sự sử dụng rộng rãi"
+            },
+            {
+              "phrase": "widespread concern",
+              "vi": "mối lo ngại phổ biến"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "spread (v/n)"
+          ]
+        },
+        {
+          "word": "worldwide",
+          "ipa": "/ˌwɜːldˈwaɪd/",
+          "pos": "adv / adj",
+          "meaning": "toàn cầu, khắp thế giới",
+          "example": "The invention quickly gained popularity worldwide within a decade.",
+          "example_vi": "Phát minh nhanh chóng trở nên phổ biến toàn cầu chỉ trong một thập kỷ.",
+          "synonyms": [
+            "globally",
+            "internationally",
+            "across the globe"
+          ],
+          "img": "🌎",
+          "level": "B1",
+          "posVi": "Trạng từ / Tính từ",
+          "register": "neutral",
+          "usage": "Vừa là trạng từ (đứng cuối câu: popular worldwide), vừa là tính từ (đứng trước danh từ: a worldwide phenomenon / reputation) — nghĩa là trên toàn thế giới, phạm vi toàn cầu.",
+          "ieltsUse": "Writing Task 1 & 2 (mở rộng bối cảnh toàn cầu thay cho lặp 'all over the world').",
+          "pitfall": "Khi làm trạng từ KHÔNG thêm giới từ 'in' phía trước ('used worldwide', KHÔNG viết 'in worldwide' ✗).",
+          "examples": [
+            {
+              "en": "The invention quickly gained popularity worldwide within a decade.",
+              "vi": "Phát minh nhanh chóng trở nên phổ biến toàn cầu chỉ trong một thập kỷ."
+            },
+            {
+              "en": "Rising obesity is now a serious worldwide health challenge.",
+              "vi": "Béo phì gia tăng hiện là thách thức sức khỏe nghiêm trọng trên toàn cầu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "popular worldwide",
+              "vi": "phổ biến khắp thế giới"
+            },
+            {
+              "phrase": "worldwide trend",
+              "vi": "xu hướng toàn cầu"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "world (n)"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "u04-v-1",
+          "type": "match",
+          "q": "Ghép từ vựng công nghệ / phát minh cốt lõi Unit 4:",
+          "pairs": [
+            [
+              "consist of",
+              "bao gồm"
+            ],
+            [
+              "take up space",
+              "chiếm không gian"
+            ],
+            [
+              "end up with",
+              "kết thúc với"
+            ],
+            [
+              "money-conscious",
+              "tiết kiệm tiền"
+            ],
+            [
+              "widespread",
+              "rộng rãi, phổ biến"
+            ]
+          ],
+          "explanation": "Các cụm động từ và tính từ ghép cực kỳ ăn điểm trong IELTS."
+        },
+        {
+          "id": "u04-v-2",
+          "type": "match",
+          "q": "Ghép tiếp từ vựng kỹ thuật & môi trường trong nhà Unit 4:",
+          "pairs": [
+            [
+              "humidity",
+              "độ ẩm"
+            ],
+            [
+              "moisture",
+              "hơi ẩm"
+            ],
+            [
+              "demonstrate",
+              "minh họa / trình diễn"
+            ],
+            [
+              "investigate",
+              "điều tra / nghiên cứu"
+            ],
+            [
+              "persuade",
+              "thuyết phục"
+            ]
+          ],
+          "explanation": "Bộ từ hay xuất hiện trong bài đọc về máy điều hòa & in 3D."
+        },
+        {
+          "id": "u04-v-3",
+          "type": "spot",
+          "q": "Bẫy kinh điển Unit 4 — chạm từ sai và sửa đúng:",
+          "s": "Modern hospitals need expensive medical equipments to save lives.",
+          "w": 5,
+          "fix": [
+            "equipment",
+            "an equipment",
+            "many equipments"
+          ],
+          "a": 0,
+          "explanation": "'equipment' là danh từ KHÔNG ĐẾM ĐƯỢC [U] → tuyệt đối không thêm -s hay dùng a/an."
+        },
+        {
+          "id": "u04-v-4",
+          "type": "mcq",
+          "q": "New 3D ___ allows engineers to ___ a ___ model smoothly.",
+          "opts": [
+            "printing / design / three-dimensional",
+            "entrance / twist / diagonally",
+            "drop / cool / worldwide",
+            "extent / cite / special occasion"
+          ],
+          "a": 0,
+          "explanation": "3D printing (in 3D), design (thiết kế), three-dimensional (ba chiều)."
+        },
+        {
+          "id": "u04-v-5",
+          "type": "mcq",
+          "q": "To ___ safety, the system does not ___ visitors to touch the electronic ___.",
+          "opts": [
+            "ensure / permit / device",
+            "transfer / cite / drop",
+            "cool / persuade / factor",
+            "twist / investigate / moisture"
+          ],
+          "a": 0,
+          "explanation": "ensure (đảm bảo), permit (cho phép), device (thiết bị — đếm được, khác equipment)."
+        },
+        {
+          "id": "u04-v-6",
+          "type": "mcq",
+          "q": "Which word is spelled CORRECTLY (chú ý quy tắc chữ cái đôi Unit 4)?",
+          "opts": [
+            "successfully",
+            "sucessfully",
+            "diferent",
+            "comunicate"
+          ],
+          "a": 0,
+          "explanation": "Chính tả chuẩn Unit 4: successfully (2 chữ c, 2 chữ s, 2 chữ l), different (2 chữ f), communicate (2 chữ m)."
+        },
+        {
+          "id": "u04-v-7",
+          "type": "fill",
+          "q": "Điền 1 từ (phổ biến rộng rãi): Mobile payment apps have become ___ across both cities and rural towns.",
+          "a": [
+            "widespread"
+          ],
+          "explanation": "widespread (adj): lan rộng, phổ biến khắp nơi — từ vựng đắt giá cho Writing Task 2 về công nghệ."
+        },
+        {
+          "id": "u04-v-8",
+          "type": "mcq",
+          "q": "What does \"end up with\" mean in: \"Without careful planning, buyers may end up with an expensive device they rarely use\"?",
+          "opts": [
+            "cuối cùng lại có / rơi vào tình cảnh có",
+            "từ bỏ ngay từ đầu",
+            "bắt đầu thiết kế lại",
+            "chia nhỏ ra từng phần"
+          ],
+          "a": 0,
+          "explanation": "end up with sth: kết cục / rốt cuộc lại nhận lấy cái gì (thường ngoài dự định)."
+        }
+      ]
+    },
+    "grammar": {
+      "title": "Hiện tại hoàn thành (for/since) & Linkers học thuật",
+      "desc": "Phân biệt Present Perfect vs Past Simple, for vs since & từ nối Task 2",
+      "theory": [
+        {
+          "heading": "1. Present perfect (Hiện tại hoàn thành) & for / since",
+          "summary": "Diễn tả hành động/xu hướng bắt đầu trong quá khứ và vẫn tiếp tục đến hiện tại, hoặc tác động của phát minh đối với cuộc sống ngày nay.",
+          "rules": [
+            {
+              "label": "Công thức & Dấu hiệu",
+              "formula": "S + have / has + V3/ed  (since + mốc thời gian · for + khoảng thời gian · in recent decades)",
+              "good": "Smartphones have transformed how people communicate since 2007.",
+              "bad": "Smartphones transformed how people communicate since 2007."
+            },
+            {
+              "label": "Phân biệt for vs. since",
+              "formula": "for + 10 years / decades / a long time  |  since + 1995 / last decade / the internet began",
+              "good": "Remote work has grown rapidly for the past ten years.",
+              "bad": "Remote work has grown rapidly since ten years."
+            }
+          ],
+          "tip": "Mẹo Cambridge Grammar U3: Không dùng Present perfect với mốc kết thúc hẳn trong quá khứ (in 1980 → Past simple). Chỉ dùng Present perfect khi vẫn nối tới hiện tại."
+        },
+        {
+          "heading": "2. Linkers đa chiều & Lỗi chính tả chữ cái đôi (Double letters)",
+          "summary": "Unit 4 rèn cách lập luận đa chiều cho Task 2 (Opinion) và tránh mất điểm chính tả ở các từ học thuật quen thuộc.",
+          "rules": [
+            {
+              "label": "Bộ từ nối chuyển khía cạnh & mở rộng",
+              "formula": "As far as ... is concerned, · What is more, · On the other hand, · For example / For instance, · In conclusion,",
+              "good": "As far as work is concerned, computers save hours. What is more, they reduce paper waste.",
+              "bad": "About work, computers save hours. Also they reduce paper."
+            },
+            {
+              "label": "Chữ cái đôi hay viết sai (Workbook U4)",
+              "formula": "CÓ chữ đôi: communicate, successfully, office, attention, different  |  KHÔNG chữ đôi: apart, benefit, physical, modern",
+              "good": "Office equipment has brought clear physical and communication benefits.",
+              "bad": "Ofice equipments has brought clear phisical bennefits."
+            }
+          ],
+          "tip": "Ghi nhớ thêm danh từ không đếm được kinh điển Unit 4: \"equipment\" KHÔNG có \"-s\" và KHÔNG dùng \"an equipment\" → dùng \"a piece of equipment\"."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "u04-g-1",
+          "type": "sort",
+          "q": "Phân loại cụm thời gian đi với FOR (khoảng thời gian) hay SINCE (mốc thời gian):",
+          "bins": [
+            "FOR + khoảng thời gian",
+            "SINCE + mốc thời gian"
+          ],
+          "items": [
+            [
+              "___ two years",
+              0
+            ],
+            [
+              "___ 2020",
+              1
+            ],
+            [
+              "___ six months",
+              0
+            ],
+            [
+              "___ I was a child",
+              1
+            ],
+            [
+              "___ a long time",
+              0
+            ],
+            [
+              "___ last September",
+              1
+            ]
+          ],
+          "explanation": "for + khoảng thời gian (two years, six months); since + mốc bắt đầu (2020, last September, I was a child)."
+        },
+        {
+          "id": "u04-g-2",
+          "type": "mcq",
+          "q": "I ___ this laptop ___ three years, and it still works smoothly.",
+          "opts": [
+            "have had / for",
+            "had / since",
+            "have / since",
+            "am having / for"
+          ],
+          "a": 0,
+          "explanation": "Bắt đầu trong quá khứ và kéo dài đến hiện tại + khoảng thời gian → have had ... for three years."
+        },
+        {
+          "id": "u04-g-3",
+          "type": "mcq",
+          "q": "New technologies ___ to better medicine, whereas the first computer ___ invented decades ago.",
+          "opts": [
+            "have led / was",
+            "led / has been",
+            "have led / has been",
+            "lead / were"
+          ],
+          "a": 0,
+          "explanation": "Kết quả kéo dài tới nay → Present Perfect (have led); sự kiện hoàn tất quá khứ có 'decades ago' → Past Simple (was)."
+        },
+        {
+          "id": "u04-g-4",
+          "type": "mcq",
+          "q": "___ work is concerned, machines save a huge amount of physical effort.",
+          "opts": [
+            "As far as",
+            "On the other hand",
+            "What is more",
+            "Even though"
+          ],
+          "a": 0,
+          "explanation": "Cụm mở ý theo khía cạnh: As far as [chủ đề] is concerned, ... (Xét về khía cạnh...)."
+        },
+        {
+          "id": "u04-g-5",
+          "type": "mcq",
+          "q": "___ people exercise less today, modern medicine helps them live longer.",
+          "opts": [
+            "Although",
+            "What is more",
+            "As a result",
+            "For instance"
+          ],
+          "a": 0,
+          "explanation": "Hai vế tương phản trong cùng 1 câu → dùng Although / Even though."
+        },
+        {
+          "id": "u04-g-6",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi Hiện tại hoàn thành với \"for / since\":",
+          "s": "People have used personal computers since more than thirty years.",
+          "w": 5,
+          "fix": [
+            "for",
+            "from",
+            "during"
+          ],
+          "a": 0,
+          "explanation": "\"more than thirty years\" là KHOẢNG thời gian → phải dùng \"for\", không dùng \"since\" (since đi với mốc thời gian như since 1990)."
+        },
+        {
+          "id": "u04-g-7",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi sai thì khi có \"since\":",
+          "s": "Since the internet arrived, daily communication becomes much faster worldwide.",
+          "w": 6,
+          "fix": [
+            "has become",
+            "became",
+            "is becoming"
+          ],
+          "a": 0,
+          "explanation": "Mệnh đề đi với \"Since + quá khứ\" diễn tả sự thay đổi kéo dài đến hiện tại → chia Hiện tại hoàn thành \"has become\"."
+        },
+        {
+          "id": "u04-g-8",
+          "type": "fill",
+          "q": "Điền chính tả ĐÚNG cho từ còn thiếu (lợi ích · 7 chữ cái): Regular exercise brings a clear ___ to mental health.",
+          "a": [
+            "benefit"
+          ],
+          "explanation": "benefit (CHỈ 1 chữ n, 1 chữ f, 1 chữ t — lỗi rất hay gặp là viết thừa chữ đôi \"bennefit\")."
+        }
+      ]
+    },
+    "writing": {
+      "task": "task2",
+      "subType": "opinion",
+      "title": "Writing Task 2 · Quan điểm (Agree or Disagree)",
+      "minWords": 250,
+      "timeMins": 40,
+      "prompt": "Electronic inventions such as computers, smartphones, and televisions have reduced the amount of physical activity people do, and this has damaged their health. To what extent do you agree or disagree?",
+      "visual": null,
+      "analysis": [
+        {
+          "label": "1. Lọc ý Relevant vs. Irrelevant",
+          "detail": "Đúng trọng tâm: ngồi nhiều ở văn phòng, giải trí màn hình thụ động, lối sống ít vận động, cách công nghệ hỗ trợ tập luyện. Lạc đề (tránh viết): giá bán TV, lịch sử phát minh máy tính."
+        },
+        {
+          "label": "2. Xác định mức độ quan điểm",
+          "detail": "\"To what extent...\" cho phép chọn đồng ý hoàn toàn hoặc đồng ý một phần (partly agree — ví dụ: thừa nhận tác hại ở công việc & giải trí, nhưng lưu ý chế độ ăn & công cụ theo dõi sức khỏe cũng góp phần)."
+        },
+        {
+          "label": "3. Phân bổ 4 đoạn sắc nét",
+          "detail": "Intro (paraphrase + mức độ đồng ý) → Body 1 (Công việc & thời gian rảnh ít vận động hơn) → Body 2 (Các nguyên nhân khác & mặt tích cực của công nghệ với sức khỏe) → Conclusion."
+        },
+        {
+          "label": "4. Ngữ pháp & Từ vựng Unit 4",
+          "detail": "Vận dụng Present perfect (have changed / have led to), equipment [U], widespread, As far as ... is concerned, What is more, On the other hand."
+        }
+      ],
+      "modelAnswer": {
+        "wordCount": 272,
+        "paragraphs": [
+          {
+            "role": "Introduction (Paraphrase + Mức độ đồng ý)",
+            "text": "Over the past few decades, electronic devices such as computers, televisions, and smartphones have become widespread in both workplaces and homes. While these inventions offer undeniable convenience, I largely agree that they have reduced physical exercise and harmed public health.",
+            "highlights": [
+              {
+                "phrase": "Over the past few decades, ... have become widespread",
+                "note": "Kết hợp Present perfect + từ vựng Unit 4 ngay câu mở bài."
+              },
+              {
+                "phrase": "I largely agree that",
+                "note": "Trả lời trực diện câu hỏi \"To what extent...\" ngay lập tức."
+              }
+            ]
+          },
+          {
+            "role": "Body 1 (Tác động tại nơi làm việc & thời gian rảnh)",
+            "text": "As far as work is concerned, modern office equipment has replaced many active tasks with hours of sitting in front of a screen. For example, employees now send emails and attend virtual meetings instead of walking to other departments. What is more, in their free time, both adults and children often choose streaming videos or video games rather than playing outdoor sports. As a consequence, daily calorie burning has dropped significantly, leading to higher rates of weight gain and back pain.",
+            "highlights": [
+              {
+                "phrase": "As far as work is concerned,",
+                "note": "Cấu trúc mở góc độ lập luận trọng tâm của Unit 4."
+              },
+              {
+                "phrase": "modern office equipment has",
+                "note": "Dùng đúng danh từ không đếm được \"equipment\" + động từ số ít \"has\"."
+              },
+              {
+                "phrase": "What is more,",
+                "note": "Từ nối bổ sung ý nâng cấp thay cho \"Also\"."
+              }
+            ]
+          },
+          {
+            "role": "Body 2 (Góc nhìn cân bằng: Nguyên nhân khác & Lợi ích)",
+            "text": "On the other hand, electronic technology is not the only factor behind poor health, and it can even encourage fitness when used wisely. Unhealthy fast food and stressful schedules also play a major role. In addition, fitness apps and online workout videos have helped many busy people exercise at home and track their daily steps effectively.",
+            "highlights": [
+              {
+                "phrase": "On the other hand,",
+                "note": "Đưa góc nhìn đối trọng giúp bài viết sâu sắc và không phiến diện."
+              },
+              {
+                "phrase": "have helped many busy people",
+                "note": "Present perfect diễn tả tác động kéo dài đến hiện tại."
+              }
+            ]
+          },
+          {
+            "role": "Conclusion (Kết bài)",
+            "text": "In conclusion, although diet and lifestyle habits also matter, I largely agree that electronic inventions have made everyday life far less active, so individuals need to make a conscious effort to stay physically fit.",
+            "highlights": [
+              {
+                "phrase": "although ... also matter, I largely agree that",
+                "note": "Kết bài nhất quán hoàn toàn với Mở bài, không đưa ý mới lạc đề."
+              }
+            ]
+          }
+        ]
+      },
+      "checklist": [
+        "Đạt tối thiểu 250 từ và trả lời rõ \"To what extent do you agree or disagree?\"",
+        "Mọi ý trong 2 đoạn thân bài đều bám sát sức khỏe & vận động (không lạc sang giá cả/lịch sử)?",
+        "Đã dùng đúng Present perfect (have/has + V3) với for/since/over the past decades?",
+        "Dùng đúng \"equipment\" (không thêm -s) và soát lỗi chữ cái đôi (communicate, successfully, different, benefit)?",
+        "Có sử dụng từ nối Unit 4 (As far as ... is concerned, What is more, On the other hand, In conclusion)?"
+      ],
+      "outlineExercises": [
+        {
+          "id": "u04-w-1",
+          "type": "sort",
+          "q": "Đề: 'Electronic inventions (computer/TV) → less physical activity → negative effect on health. To what extent do you agree?' — Lọc ý ĐÚNG trọng tâm vs LẠC ĐỀ:",
+          "bins": [
+            "Relevant (Gắn sức khỏe/vận động)",
+            "Irrelevant (Lạc đề)"
+          ],
+          "items": [
+            [
+              "For young people, computers have become a more popular form of entertainment than television.",
+              1
+            ],
+            [
+              "Sitting in front of screens in free time leads to weight gain and poor posture.",
+              0
+            ],
+            [
+              "Machines like tractors and washing machines reduce exhausting physical labour at work.",
+              0
+            ],
+            [
+              "Modern laptops are much lighter and cheaper to buy than twenty years ago.",
+              1
+            ],
+            [
+              "Other factors like unhealthy diets also harm health, while modern medicine increases life expectancy.",
+              0
+            ]
+          ],
+          "explanation": "Câu so sánh độ phổ biến của máy tính vs TV hay giá laptop KHÔNG gắn với sức khỏe/vận động → bị tính là Irrelevant (lạc đề)!"
+        },
+        {
+          "id": "u04-w-2",
+          "type": "order",
+          "q": "Sắp xếp đúng cấu trúc 5 đoạn mẫu cho bài Task 2 Opinion (Unit 4):",
+          "steps": [
+            "Para 1 (Intro): Paraphrase đề + nêu lập trường cân bằng (There is no doubt that... However...)",
+            "Para 2 (Body 1 – Công việc): As far as work is concerned... + ví dụ máy móc giúp giảm lao động nặng",
+            "Para 3 (Body 2 – Thời gian rảnh): On the other hand... + mặt trái ngồi màn hình nhiều gây ít vận động",
+            "Para 4 (Body 3 – Phản biện/Nguyên nhân khác): However... What is more... (ăn uống, y học giúp sống lâu hơn)",
+            "Para 5 (Conclusion): In conclusion, I believe... + tóm gọn quan điểm nhất quán với mở bài"
+          ],
+          "explanation": "Bố cục 5 đoạn (công việc → thời gian rảnh → yếu tố khác) giúp lập luận sâu sắc và tránh lặp ý."
+        },
+        {
+          "id": "u04-w-3",
+          "type": "mcq",
+          "q": "Trong bài Agree/Disagree về thiết bị điện tử ảnh hưởng sức khỏe, câu mở bài nào nêu quan điểm RÕ RÀNG & NHẤT QUÁN nhất?",
+          "opts": [
+            "Although electronic devices bring convenience, I partly agree that they harm health by reducing daily physical movement.",
+            "Electronic devices are very modern and invented by many famous scientists around the world.",
+            "Computers and televisions are expensive, so people should buy cheaper brands.",
+            "There are many types of technology today such as phones, laptops, and air conditioners."
+          ],
+          "a": 0,
+          "explanation": "Mở bài chuẩn Opinion cần paraphrase đề + chốt ngay mức độ đồng ý (fully agree / partly agree / disagree) bám sát trọng tâm sức khỏe & vận động."
+        },
+        {
+          "id": "u04-w-4",
+          "type": "mcq",
+          "q": "Cụm từ nối nào phù hợp nhất để chuyển sang góc độ khác (thời gian rảnh) ở Thân bài 2?",
+          "opts": [
+            "As far as leisure time is concerned,",
+            "In conclusion,",
+            "Since 2000,",
+            "Because of"
+          ],
+          "a": 0,
+          "explanation": "\"As far as [chủ đề] is concerned,\" là cấu trúc chuyển khía cạnh rất tự nhiên và học thuật của Unit 4."
+        }
+      ]
+    },
+    "boss": {
+      "title": "Boss Chương 4: Kiến Trúc Sư Tương Lai",
+      "desc": "10 câu tổng hợp Unit 4 · Đạt ≥ 70% để hạ Boss & Hoàn thành Chiến dịch!",
+      "passRate": 0.7,
+      "items": [
+        {
+          "id": "u04-b-1",
+          "type": "mcq",
+          "q": "Câu nào dùng 'equipment' ĐÚNG?",
+          "opts": [
+            "The lab has modern equipment.",
+            "The lab has many modern equipments.",
+            "The lab has a modern equipment.",
+            "These equipments are useful."
+          ],
+          "a": 0,
+          "explanation": "equipment là danh từ không đếm được [U]."
+        },
+        {
+          "id": "u04-b-2",
+          "type": "mcq",
+          "q": "Chọn cụm đúng: 'I have used this app ___ January.'",
+          "opts": [
+            "since",
+            "for",
+            "during",
+            "ago"
+          ],
+          "a": 0,
+          "explanation": "January là mốc thời gian → dùng since."
+        },
+        {
+          "id": "u04-b-3",
+          "type": "mcq",
+          "q": "Chọn thì đúng: 'Since 2010, smartphones ___ the way people communicate.'",
+          "opts": [
+            "have changed",
+            "changed",
+            "are changing",
+            "changes"
+          ],
+          "a": 0,
+          "explanation": "Có 'Since 2010' → Hiện tại hoàn thành (have changed)."
+        },
+        {
+          "id": "u04-b-4",
+          "type": "mcq",
+          "q": "'take up space' nghĩa là gì?",
+          "opts": [
+            "chiếm không gian",
+            "tiết kiệm tiền",
+            "chuyển giao dữ liệu",
+            "làm mát căn phòng"
+          ],
+          "a": 0,
+          "explanation": "take up space: chiếm diện tích/không gian."
+        },
+        {
+          "id": "u04-b-5",
+          "type": "mcq",
+          "q": "'money-conscious' mô tả người như thế nào?",
+          "opts": [
+            "tiết kiệm, cân nhắc kỹ khi tiêu tiền",
+            "rất giàu có",
+            "không quan tâm đến giá cả",
+            "làm việc trong ngân hàng"
+          ],
+          "a": 0,
+          "explanation": "money-conscious: có ý thức tiết kiệm tiền."
+        },
+        {
+          "id": "u04-b-6",
+          "type": "mcq",
+          "q": "Cụm từ nối nào mở đầu một khía cạnh mới rất hay trong Task 2?",
+          "opts": [
+            "As far as work is concerned,",
+            "In conclusion,",
+            "For example,",
+            "As a result,"
+          ],
+          "a": 0,
+          "explanation": "As far as ... is concerned: xét về khía cạnh..."
+        },
+        {
+          "id": "u04-b-7",
+          "type": "mcq",
+          "q": "Đề hỏi tác động của máy tính đến SỨC KHỎE. Ý nào bị LẠC ĐỀ?",
+          "opts": [
+            "Computers are more popular than TV among teenagers.",
+            "Long screen time causes eye strain and back pain.",
+            "People walk less because they shop online.",
+            "Poor diet is another cause of obesity."
+          ],
+          "a": 0,
+          "explanation": "Độ phổ biến giữa máy tính và TV không trả lời câu hỏi về sức khỏe."
+        },
+        {
+          "id": "u04-b-8",
+          "type": "mcq",
+          "q": "Từ nào đồng nghĩa gần nhất với 'allow'?",
+          "opts": [
+            "permit",
+            "persuade",
+            "cite",
+            "twist"
+          ],
+          "a": 0,
+          "explanation": "permit = allow (cho phép)."
+        },
+        {
+          "id": "u04-b-9",
+          "type": "mcq",
+          "q": "Kỹ thuật 'Chunking' trong IELTS Speaking là gì?",
+          "opts": [
+            "Ngắt nghỉ theo cụm nghĩa tự nhiên thay vì đọc rời từng từ",
+            "Nói thật nhanh không dừng",
+            "Lặp lại câu hỏi của giám khảo",
+            "Chỉ dùng câu đơn ngắn"
+          ],
+          "a": 0,
+          "explanation": "Chunking giúp giọng nói trôi chảy, tự nhiên và dễ hiểu."
+        },
+        {
+          "id": "u04-b-10",
+          "type": "mcq",
+          "q": "Chọn cụm từ nối dùng để bổ sung thêm 1 ý mạnh hơn:",
+          "opts": [
+            "What is more,",
+            "On the other hand,",
+            "However,",
+            "Although"
+          ],
+          "a": 0,
+          "explanation": "What is more (= Moreover / Furthermore) dùng để bổ sung ý."
+        }
+      ]
+    }
+  }
+}

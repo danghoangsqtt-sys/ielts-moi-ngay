@@ -1,0 +1,1623 @@
+{
+  "schemaVersion": 1,
+  "courseId": "complete-ielts-4-5",
+  "id": "u02",
+  "legacyId": "u2",
+  "num": 2,
+  "title": "People's lives",
+  "vi": "Cuộc sống & Quá khứ",
+  "em": "🕰️",
+  "targetBand": "4.0–5.0",
+  "sources": [
+    "Complete IELTS 4–5 SB+WB U2",
+    "Cambridge Grammar U2, U23 & App.1",
+    "Cambridge Vocab U1 & U8"
+  ],
+  "lesson": {
+    "vocabulary": {
+      "title": "Động từ Bất quy tắc, Khả năng & Cấu tạo từ",
+      "desc": "V2 cốt lõi, can/be able to & tiền tố/hậu tố (Affixes)",
+      "lessonName": "Complete IELTS 4–5 · Unit 2: People's lives",
+      "cards": [
+        {
+          "word": "spend → spent",
+          "ipa": "/spend → spent/",
+          "pos": "v (V1→V2)",
+          "meaning": "dành (thời gian) / tiêu (tiền)",
+          "example": "In the past, children spent more time playing outdoors with neighbours.",
+          "example_vi": "Trước đây trẻ em dành nhiều thời gian chơi ngoài trời với hàng xóm hơn.",
+          "img": "⏱️",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc (V2 & V3 đều là 'spent') dùng cho cả thời gian lẫn tiền bạc. Cấu trúc cực quan trọng: spend + time/money + V-ing (hoặc + on + N).",
+          "ieltsUse": "Writing Task 1 (chi tiêu/giờ học quá khứ: 'spent 40% on food') & Task 2 / Speaking kể quá khứ.",
+          "pitfall": "Sau 'spend time' phải dùng V-ing ('spent hours playing', KHÔNG viết 'spent hours to play' ✗).",
+          "examples": [
+            {
+              "en": "In the past, children spent more time playing outdoors with neighbours.",
+              "vi": "Trước đây trẻ em dành nhiều thời gian chơi ngoài trời với hàng xóm hơn."
+            },
+            {
+              "en": "Families in 1980 spent a much larger proportion of their income on basic food.",
+              "vi": "Các gia đình năm 1980 chi tỷ trọng thu nhập lớn hơn nhiều cho thực phẩm cơ bản."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "spend time V-ing",
+              "vi": "dành thời gian làm gì"
+            },
+            {
+              "phrase": "spend money on",
+              "vi": "chi tiền vào"
+            }
+          ],
+          "synonyms": [
+            "devote",
+            "allocate"
+          ],
+          "antonyms": [],
+          "family": [
+            "spending (n)"
+          ]
+        },
+        {
+          "word": "leave → left",
+          "ipa": "/liːv → left/",
+          "pos": "v (V1→V2)",
+          "meaning": "rời đi, bỏ lại",
+          "example": "Many young people left the village to find better-paid factory work.",
+          "example_vi": "Nhiều người trẻ đã rời làng để tìm việc nhà máy lương cao hơn.",
+          "img": "🧳",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc (V2/V3: 'left') nghĩa là rời khỏi một nơi (leave the village) hoặc rời đi đến nơi mới (leave FOR the city). Còn mang nghĩa bỏ học/nghỉ việc (leave school/work).",
+          "ieltsUse": "Writing Task 2 (di cư từ nông thôn lên thành phố) & Speaking kể về thời đi học.",
+          "pitfall": "Phân biệt 'leave Hanoi' (rời khỏi Hà Nội) với 'leave FOR Hanoi' (khởi hành đi tới Hà Nội).",
+          "examples": [
+            {
+              "en": "Many young people left the village to find better-paid factory work.",
+              "vi": "Nhiều người trẻ đã rời làng để tìm việc nhà máy lương cao hơn."
+            },
+            {
+              "en": "After she left university, she spent two years volunteering abroad.",
+              "vi": "Sau khi rời trường đại học, cô ấy dành hai năm làm tình nguyện ở nước ngoài."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "leave home",
+              "vi": "rời nhà ra ở riêng"
+            },
+            {
+              "phrase": "leave school",
+              "vi": "tốt nghiệp / rời ghế nhà trường"
+            }
+          ],
+          "synonyms": [
+            "depart",
+            "move away from"
+          ],
+          "antonyms": [],
+          "family": [
+            "leftover (n/adj)"
+          ]
+        },
+        {
+          "word": "forget → forgot",
+          "ipa": "/fəˈɡet → fəˈɡɒt/",
+          "pos": "v (V1→V2)",
+          "meaning": "quên",
+          "example": "He never forgot the practical lessons his grandfather taught him.",
+          "example_vi": "Anh ấy không bao giờ quên những bài học thực tế ông nội đã dạy.",
+          "img": "💭",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc (V2: forgot, V3: forgotten). Phân biệt: 'forget to V' (quên phải làm việc gì) vs 'forget V-ing' (quên mất một kỷ niệm đã làm trong quá khứ).",
+          "ieltsUse": "Speaking Part 2 (kể kỷ niệm đáng nhớ: 'I will never forget the day when...').",
+          "pitfall": "Không chia theo quy tắc 'forgetted' ✗; V2 là 'forgot', V3 là 'forgotten'.",
+          "examples": [
+            {
+              "en": "He never forgot the practical lessons his grandfather taught him.",
+              "vi": "Anh ấy không bao giờ quên những bài học thực tế ông nội đã dạy."
+            },
+            {
+              "en": "I completely forgot to bring my umbrella, so I got soaked on the way home.",
+              "vi": "Tôi hoàn toàn quên mang ô nên bị ướt sũng trên đường về."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "never forget",
+              "vi": "không bao giờ quên"
+            },
+            {
+              "phrase": "forget to do sth",
+              "vi": "quên làm việc gì"
+            }
+          ],
+          "synonyms": [
+            "fail to remember",
+            "overlook"
+          ],
+          "antonyms": [],
+          "family": [
+            "forgettable (adj)",
+            "unforgettable (adj)"
+          ]
+        },
+        {
+          "word": "give → gave",
+          "ipa": "/ɡɪv → ɡeɪv/",
+          "pos": "v (V1→V2)",
+          "meaning": "cho, tặng",
+          "example": "Older siblings often gave useful advice to younger brothers and sisters.",
+          "example_vi": "Anh chị lớn thường cho các em nhỏ những lời khuyên hữu ích.",
+          "img": "🎁",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc (V2: gave, V3: given). Ngoài nghĩa tặng/cho, cực hay dùng trong cụm học thuật: give advice, give support, give an example, give a presentation.",
+          "ieltsUse": "Writing Task 2 (gia đình hỗ trợ nhau: 'gave emotional support') & Speaking Part 1–3.",
+          "pitfall": "Không viết 'give an advice' ✗ vì 'advice' không đếm được — phải dùng 'give advice / give a piece of advice'.",
+          "examples": [
+            {
+              "en": "Older siblings often gave useful advice to younger brothers and sisters.",
+              "vi": "Anh chị lớn thường cho các em nhỏ những lời khuyên hữu ích."
+            },
+            {
+              "en": "The teacher gave clear feedback that helped me improve my essay structure.",
+              "vi": "Giáo viên đã góp ý rõ ràng giúp tôi cải thiện cấu trúc bài luận."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "give advice",
+              "vi": "đưa ra lời khuyên"
+            },
+            {
+              "phrase": "give support to",
+              "vi": "hỗ trợ, nâng đỡ"
+            }
+          ],
+          "synonyms": [
+            "offer",
+            "provide",
+            "grant"
+          ],
+          "antonyms": [],
+          "family": [
+            "gift (n)",
+            "given (adj)"
+          ]
+        },
+        {
+          "word": "ride → rode",
+          "ipa": "/raɪd → rəʊd/",
+          "pos": "v (V1→V2)",
+          "meaning": "đạp xe, cưỡi (ngựa/xe máy)",
+          "example": "She rode a bicycle to school every morning, even in winter.",
+          "example_vi": "Cô ấy đạp xe đi học mỗi sáng, kể cả vào mùa đông.",
+          "img": "🚲",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc (V2: rode, V3: ridden) dùng cho phương tiện 2 bánh hoặc động vật (ride a bicycle, ride a motorbike, ride a horse) — khác với 'drive' dùng cho ô tô/xe buýt.",
+          "ieltsUse": "Speaking Part 1/2 (thói quen đi lại thời đi học) & Unit 2/3 chủ đề giao thông.",
+          "pitfall": "Không dùng 'drive a bike' ✗ — xe đạp & xe máy luôn dùng 'ride' (ride a bicycle / motorbike).",
+          "examples": [
+            {
+              "en": "She rode a bicycle to school every morning, even in winter.",
+              "vi": "Cô ấy đạp xe đi học mỗi sáng, kể cả vào mùa đông."
+            },
+            {
+              "en": "When I was ten, my father taught me how to ride a bike in the park.",
+              "vi": "Khi tôi mười tuổi, bố đã dạy tôi cách đạp xe trong công viên."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "ride a bicycle",
+              "vi": "đạp xe đạp"
+            },
+            {
+              "phrase": "go for a bike ride",
+              "vi": "đi dạo bằng xe đạp"
+            }
+          ],
+          "synonyms": [
+            "cycle",
+            "pedal"
+          ],
+          "antonyms": [],
+          "family": [
+            "rider (n)",
+            "riding (n)"
+          ]
+        },
+        {
+          "word": "drive → drove",
+          "ipa": "/draɪv → drəʊv/",
+          "pos": "v (V1→V2)",
+          "meaning": "lái xe ô tô",
+          "example": "My father drove across the country in 1998 to visit our relatives.",
+          "example_vi": "Bố tôi đã lái xe xuyên quốc gia năm 1998 để thăm họ hàng.",
+          "img": "🚗",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc (V2: drove, V3: driven) dùng cho xe 4 bánh trở lên (drive a car, drive a bus/truck). Còn có nghĩa học thuật: thúc đẩy (drive economic growth).",
+          "ieltsUse": "Writing Task 1/2 (so sánh lái ô tô vs phương tiện công cộng) & Speaking kể kỷ niệm đi du lịch.",
+          "pitfall": "Không nhầm V2 'drove' (/drəʊv/) với V3 'driven' (/ˈdrɪv.ən/).",
+          "examples": [
+            {
+              "en": "My father drove across the country in 1998 to visit our relatives.",
+              "vi": "Bố tôi đã lái xe xuyên quốc gia năm 1998 để thăm họ hàng."
+            },
+            {
+              "en": "Fewer young adults drove private cars last year due to high fuel prices.",
+              "vi": "Ít người trẻ lái ô tô cá nhân hơn vào năm ngoái do giá xăng cao."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "drive to work",
+              "vi": "lái xe đi làm"
+            },
+            {
+              "phrase": "driving licence",
+              "vi": "bằng lái xe"
+            }
+          ],
+          "synonyms": [
+            "operate a vehicle",
+            "motor"
+          ],
+          "antonyms": [],
+          "family": [
+            "driver (n)",
+            "driving (n)"
+          ]
+        },
+        {
+          "word": "buy → bought",
+          "ipa": "/baɪ → bɔːt/",
+          "pos": "v (V1→V2)",
+          "meaning": "mua",
+          "example": "Large families bought basic food in bulk to save money.",
+          "example_vi": "Gia đình đông con mua thực phẩm cơ bản số lượng lớn để tiết kiệm tiền.",
+          "img": "🛒",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc (V2/V3: 'bought' /bɔːt/). Trong Writing học thuật có thể thay bằng 'purchase' để đa dạng từ vựng.",
+          "ieltsUse": "Writing Task 2 (chi tiêu gia đình xưa vs nay) & Speaking Part 1/2 (mua sắm).",
+          "pitfall": "Rất hay viết nhầm chính tả 'bought' (mua — buy) với 'brought' (mang tới — bring)!",
+          "examples": [
+            {
+              "en": "Large families bought basic food in bulk to save money.",
+              "vi": "Gia đình đông con mua thực phẩm cơ bản số lượng lớn để tiết kiệm tiền."
+            },
+            {
+              "en": "Parents in the past rarely bought expensive toys for each child.",
+              "vi": "Cha mẹ ngày xưa hiếm khi mua đồ chơi đắt tiền cho từng đứa trẻ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "buy in bulk",
+              "vi": "mua số lượng lớn"
+            },
+            {
+              "phrase": "buy online",
+              "vi": "mua sắm trực tuyến"
+            }
+          ],
+          "synonyms": [
+            "purchase",
+            "acquire"
+          ],
+          "antonyms": [],
+          "family": [
+            "buyer (n)"
+          ]
+        },
+        {
+          "word": "catch → caught",
+          "ipa": "/kætʃ → kɔːt/",
+          "pos": "v (V1→V2)",
+          "meaning": "bắt (xe buýt, cá), nắm lấy",
+          "example": "Workers caught the early train at 6 a.m. to avoid rush-hour traffic.",
+          "example_vi": "Công nhân bắt chuyến tàu sớm lúc 6 giờ sáng để tránh tắc đường giờ cao điểm.",
+          "img": "🚌",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc (V2/V3: 'caught' /kɔːt/). Rất tự nhiên khi nói về việc bắt kịp phương tiện công cộng (catch a bus/train/flight) hoặc bắt cá/bệnh (catch fish, catch a cold).",
+          "ieltsUse": "Speaking Part 1/2 (đi làm, đi học hằng ngày) & Listening Section 1/2 (lịch tàu xe).",
+          "pitfall": "Phát âm 'caught' là /kɔːt/ (gh câm), đừng nhầm cách viết với 'bought' hay 'taught'.",
+          "examples": [
+            {
+              "en": "Workers caught the early train at 6 a.m. to avoid rush-hour traffic.",
+              "vi": "Công nhân bắt chuyến tàu sớm lúc 6 giờ sáng để tránh tắc đường giờ cao điểm."
+            },
+            {
+              "en": "If you miss this bus, you can catch the next one in ten minutes.",
+              "vi": "Nếu lỡ chuyến xe buýt này, bạn có thể bắt chuyến tiếp theo sau mười phút."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "catch a train / bus",
+              "vi": "bắt tàu / xe buýt"
+            },
+            {
+              "phrase": "catch up with",
+              "vi": "bắt kịp ai/cái gì"
+            }
+          ],
+          "synonyms": [
+            "take",
+            "board"
+          ],
+          "antonyms": [],
+          "family": [
+            "catchy (adj)"
+          ]
+        },
+        {
+          "word": "write → wrote",
+          "ipa": "/raɪt → rəʊt/",
+          "pos": "v (V1→V2)",
+          "meaning": "viết",
+          "example": "Before emails existed, people wrote handwritten letters to stay in touch.",
+          "example_vi": "Trước khi có email, mọi người viết thư tay để giữ liên lạc.",
+          "img": "✍️",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc (V2: wrote /rəʊt/, V3: written /ˈrɪt.ən/). Dùng để kể thói quen liên lạc thời xưa (wrote letters) hoặc tác giả sáng tác sách/báo cáo.",
+          "ieltsUse": "Speaking Part 2 (kể về cuốn sách/lá thư) & Writing Task 2 so sánh giao tiếp xưa và nay.",
+          "pitfall": "Chữ 'w' đầu từ câm; V3 'written' có HAI chữ 't' (không viết 'writen' ✗).",
+          "examples": [
+            {
+              "en": "Before emails existed, people wrote handwritten letters to stay in touch.",
+              "vi": "Trước khi có email, mọi người viết thư tay để giữ liên lạc."
+            },
+            {
+              "en": "She wrote a detailed diary throughout her journey across Asia.",
+              "vi": "Cô ấy đã viết nhật ký chi tiết suốt hành trình xuyên châu Á."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "write a letter",
+              "vi": "viết thư"
+            },
+            {
+              "phrase": "handwritten notes",
+              "vi": "ghi chú viết tay"
+            }
+          ],
+          "synonyms": [
+            "compose",
+            "author"
+          ],
+          "antonyms": [],
+          "family": [
+            "writer (n)",
+            "writing (n)",
+            "written (adj)"
+          ]
+        },
+        {
+          "word": "rise → rose",
+          "ipa": "/raɪz → rəʊz/",
+          "pos": "v (V1→V2)",
+          "meaning": "tăng lên, mọc lên",
+          "example": "The population rose sharply in the 1960s before slowing down.",
+          "example_vi": "Dân số tăng mạnh vào thập niên 1960 trước khi chậm lại.",
+          "note": "Bẫy kinh điển: 'rise' là nội động từ, KHÔNG viết 'was risen'!",
+          "img": "📈",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "academic",
+          "usage": "Nội động từ bất quy tắc (V2: rose, V3: risen) nghĩa là tự tăng lên (dân số, giá cả, tỷ lệ). Luôn đi kèm trạng từ chỉ tốc độ trong Task 1: rose sharply / steadily / slightly.",
+          "ieltsUse": "Writing Task 1 (mô tả xu hướng tăng trong quá khứ: 'rose sharply from 10% to 45%').",
+          "pitfall": "Bẫy kinh điển Unit 2: 'rise' là NỘI ĐỘNG TỪ nên TUYỆT ĐỐI KHÔNG chia bị động ('was risen' ✗) — chỉ viết 'rose'!",
+          "examples": [
+            {
+              "en": "The population rose sharply in the 1960s before slowing down.",
+              "vi": "Dân số tăng mạnh vào thập niên 1960 trước khi chậm lại."
+            },
+            {
+              "en": "Housing prices rose steadily between 2010 and 2020 in most capital cities.",
+              "vi": "Giá nhà tăng đều đặn từ 2010 đến 2020 ở hầu hết các thủ đô."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "rise sharply",
+              "vi": "tăng mạnh"
+            },
+            {
+              "phrase": "rise steadily",
+              "vi": "tăng đều đặn"
+            }
+          ],
+          "synonyms": [
+            "increase",
+            "climb",
+            "grow"
+          ],
+          "antonyms": [],
+          "family": [
+            "rising (adj)"
+          ]
+        },
+        {
+          "word": "fall → fell",
+          "ipa": "/fɔːl → fel/",
+          "pos": "v (V1→V2)",
+          "meaning": "giảm xuống, ngã",
+          "example": "Average family sizes fell steadily after 1980 as cities expanded.",
+          "example_vi": "Quy mô gia đình trung bình giảm đều sau năm 1980 khi đô thị mở rộng.",
+          "img": "📉",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "academic",
+          "usage": "Nội động từ bất quy tắc (V2: fell, V3: fallen) nghĩa là giảm xuống (số liệu) hoặc ngã. Trong Task 1 dùng đối lập trực tiếp với 'rose' (fell dramatically / gradually).",
+          "ieltsUse": "Writing Task 1 (mô tả xu hướng giảm theo năm) & Reading.",
+          "pitfall": "Không nhầm 'fall → fell → fallen' (ngã/giảm) với 'feel → felt → felt' (cảm thấy)!",
+          "examples": [
+            {
+              "en": "Average family sizes fell steadily after 1980 as cities expanded.",
+              "vi": "Quy mô gia đình trung bình giảm đều sau năm 1980 khi đô thị mở rộng."
+            },
+            {
+              "en": "Coal usage fell from 65% to 18% over the twenty-year period.",
+              "vi": "Tỷ lệ dùng than đá giảm từ 65% xuống 18% trong giai đoạn hai mươi năm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "fall steadily",
+              "vi": "giảm đều đặn"
+            },
+            {
+              "phrase": "fall sharply",
+              "vi": "giảm mạnh"
+            }
+          ],
+          "synonyms": [
+            "drop",
+            "decline",
+            "decrease"
+          ],
+          "antonyms": [],
+          "family": [
+            "falling (adj)"
+          ]
+        },
+        {
+          "word": "build → built",
+          "ipa": "/bɪld → bɪlt/",
+          "pos": "v (V1→V2)",
+          "meaning": "xây dựng",
+          "example": "Early settlers built sturdy wooden boats to cross the open sea.",
+          "example_vi": "Người định cư xưa đóng những chiếc thuyền gỗ chắc chắn để vượt biển.",
+          "img": "🏗️",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc (V2/V3: 'built' /bɪlt/). Ngoài nghĩa xây dựng công trình/thuyền, còn dùng nghĩa bóng rất hay: build relationships, build confidence, build a career.",
+          "ieltsUse": "Writing Task 1 (bản đồ Map: 'a new bridge was built') & Task 2 (xây dựng hạ tầng, kỹ năng).",
+          "pitfall": "Phát âm 'build / built' không đọc âm 'u' (/bɪld/ - /bɪlt/).",
+          "examples": [
+            {
+              "en": "Early settlers built sturdy wooden boats to cross the open sea.",
+              "vi": "Người định cư xưa đóng những chiếc thuyền gỗ chắc chắn để vượt biển."
+            },
+            {
+              "en": "Growing up with several siblings helped children build strong social bonds.",
+              "vi": "Lớn lên cùng nhiều anh chị em giúp trẻ xây dựng gắn kết xã hội bền chặt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "build infrastructure",
+              "vi": "xây dựng hạ tầng"
+            },
+            {
+              "phrase": "build confidence",
+              "vi": "xây dựng sự tự tin"
+            }
+          ],
+          "synonyms": [
+            "construct",
+            "erect",
+            "develop"
+          ],
+          "antonyms": [],
+          "family": [
+            "builder (n)",
+            "building (n)"
+          ]
+        },
+        {
+          "word": "be able to",
+          "ipa": "/biː ˈeɪ.bəl tuː/",
+          "pos": "vp",
+          "meaning": "có khả năng làm gì",
+          "example": "She was able to speak three languages fluently by the age of ten.",
+          "example_vi": "Cô ấy đã có thể nói trôi chảy ba thứ tiếng lúc mười tuổi.",
+          "synonyms": [
+            "can",
+            "be capable of",
+            "manage to"
+          ],
+          "img": "💪",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "neutral",
+          "usage": "Cụm chỉ khả năng linh hoạt hơn 'can' vì chia được ở MỌI thì (was/were able to, will be able to, have been able to). Trong quá khứ, 'was able to' nhấn mạnh đã làm thành công một việc cụ thể.",
+          "ieltsUse": "Speaking Part 2 (kể việc khó từng làm được) & Writing Task 2 (dùng sau modal: 'might be able to').",
+          "pitfall": "Không bao giờ dùng 'can' chung với 'will' ('will can' ✗) — phải dùng 'will be able to'.",
+          "examples": [
+            {
+              "en": "She was able to speak three languages fluently by the age of ten.",
+              "vi": "Cô ấy đã có thể nói trôi chảy ba thứ tiếng lúc mười tuổi."
+            },
+            {
+              "en": "With better trains, commuters will be able to reach work much faster.",
+              "vi": "Nhờ tàu hỏa tốt hơn, người đi làm sẽ có thể đến cơ quan nhanh hơn nhiều."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "be able to afford",
+              "vi": "có khả năng chi trả"
+            },
+            {
+              "phrase": "be able to cope with",
+              "vi": "có thể xoay xở với"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "ability (n)",
+            "unable (adj)"
+          ]
+        },
+        {
+          "word": "know how to",
+          "ipa": "/nəʊ haʊ tuː/",
+          "pos": "vp",
+          "meaning": "biết cách làm gì",
+          "example": "Most teenagers in large families knew how to cook simple meals.",
+          "example_vi": "Hầu hết thanh thiếu niên trong gia đình đông con đều biết cách nấu bữa ăn đơn giản.",
+          "img": "🧠",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "neutral",
+          "usage": "Diễn tả việc biết cách thực hiện một kỹ năng cụ thể đã qua học hỏi (bơi, nấu ăn, sửa xe, sử dụng phần mềm). Luôn đi với động từ nguyên mẫu (know how to + V).",
+          "ieltsUse": "Speaking Part 1/2 (kỹ năng bản thân, học kỹ năng từ gia đình) & Writing Task 2 (kỹ năng sống).",
+          "pitfall": "Không bỏ chữ 'how' ('know to swim' ✗) — bắt buộc phải có 'how': 'know how to swim'.",
+          "examples": [
+            {
+              "en": "Most teenagers in large families knew how to cook simple meals.",
+              "vi": "Hầu hết thanh thiếu niên trong gia đình đông con đều biết cách nấu bữa ăn đơn giản."
+            },
+            {
+              "en": "Every student should know how to manage their time effectively.",
+              "vi": "Mọi học sinh nên biết cách quản lý thời gian hiệu quả."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "know how to manage",
+              "vi": "biết cách quản lý"
+            },
+            {
+              "phrase": "learn how to",
+              "vi": "học cách làm gì"
+            }
+          ],
+          "synonyms": [
+            "be able to",
+            "have the skill to"
+          ],
+          "antonyms": [],
+          "family": [
+            "knowledge (n)",
+            "know-how (n)"
+          ]
+        },
+        {
+          "word": "cyclist",
+          "ipa": "/ˈsaɪ.klɪst/",
+          "pos": "n",
+          "meaning": "người đi xe đạp",
+          "example": "Separate bike lanes keep cyclists safe from fast-moving traffic.",
+          "example_vi": "Làn xe đạp riêng giúp người đi xe đạp an toàn khỏi xe cộ chạy nhanh.",
+          "img": "🚴‍♂️",
+          "level": "B1",
+          "posVi": "Danh từ đếm được",
+          "register": "neutral",
+          "usage": "Danh từ chỉ người đi xe đạp (tạo bằng cách thêm hậu tố '-ist' chỉ người thực hiện hoạt động). Dùng nhiều trong chủ đề giao thông an toàn và quy hoạch đô thị.",
+          "ieltsUse": "Writing Task 1/2 (giao thông đô thị) & Listening Section 2 (bản đồ công viên, làn đường).",
+          "pitfall": "Phân biệt 'cyclist' (người đi xe đạp) với 'cycling' (môn/hoạt động đạp xe).",
+          "examples": [
+            {
+              "en": "Separate bike lanes keep cyclists safe from fast-moving traffic.",
+              "vi": "Làn xe đạp riêng giúp người đi xe đạp an toàn khỏi xe cộ chạy nhanh."
+            },
+            {
+              "en": "The city installed extra racks so cyclists can park near train stations.",
+              "vi": "Thành phố lắp thêm giá để người đi xe đạp gửi xe gần nhà ga."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "commuter cyclists",
+              "vi": "người đạp xe đi làm"
+            },
+            {
+              "phrase": "protect cyclists",
+              "vi": "bảo vệ người đi xe đạp"
+            }
+          ],
+          "synonyms": [
+            "bike rider",
+            "biker"
+          ],
+          "antonyms": [
+            "motorist"
+          ],
+          "family": [
+            "cycle (v/n)",
+            "cycling (n)",
+            "bicycle (n)"
+          ]
+        },
+        {
+          "word": "motorist",
+          "ipa": "/ˈməʊ.tər.ɪst/",
+          "pos": "n",
+          "meaning": "người lái ô tô",
+          "example": "Motorists faced long delays after the heavy snowstorm blocked the highway.",
+          "example_vi": "Người lái ô tô gặp kẹt xe kéo dài sau khi bão tuyết chặn đường cao tốc.",
+          "img": "🚘",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "academic",
+          "usage": "Danh từ trang trọng chỉ người lái ô tô (paraphrase rất hay cho 'car driver' trong IELTS Writing & Reading). Cũng mang hậu tố '-ist' giống 'cyclist'.",
+          "ieltsUse": "Writing Task 2 (chính sách giao thông, thu phí ô tô) & Reading/Listening.",
+          "pitfall": "Dùng cho người lái ô tô (không dùng cho người đi xe máy — xe máy gọi là 'motorcyclist').",
+          "examples": [
+            {
+              "en": "Motorists faced long delays after the heavy snowstorm blocked the highway.",
+              "vi": "Người lái ô tô gặp kẹt xe kéo dài sau khi bão tuyết chặn đường cao tốc."
+            },
+            {
+              "en": "Higher parking fees may encourage motorists to switch to public transit.",
+              "vi": "Phí đỗ xe cao hơn có thể khuyến khích người lái ô tô chuyển sang giao thông công cộng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "private motorists",
+              "vi": "người lái ô tô cá nhân"
+            },
+            {
+              "phrase": "fine motorists",
+              "vi": "phạt người lái xe"
+            }
+          ],
+          "synonyms": [
+            "car driver",
+            "driver"
+          ],
+          "antonyms": [],
+          "family": [
+            "motor (n)",
+            "motorway (n)"
+          ]
+        },
+        {
+          "word": "likeable",
+          "ipa": "/ˈlaɪ.kə.bəl/",
+          "pos": "adj",
+          "meaning": "dễ mến, dễ gần",
+          "example": "He was a warm and likeable leader who listened to everyone.",
+          "example_vi": "Ông ấy là một nhà lãnh đạo ấm áp và dễ mến, luôn lắng nghe mọi người.",
+          "synonyms": [
+            "pleasant",
+            "friendly",
+            "amiable"
+          ],
+          "img": "😊",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "neutral",
+          "usage": "Tính từ (thêm hậu tố '-able' = đáng được yêu mến) mô tả người dễ mến, hòa đồng, tạo thiện cảm ngay khi gặp. Có thể viết 'likeable' (Anh–Anh) hoặc 'likable' (Anh–Mỹ).",
+          "ieltsUse": "Speaking Part 2 (miêu tả người bạn quý mến, người nổi tiếng, giáo viên).",
+          "pitfall": "Đừng nhầm 'likeable' (dễ mến) với 'likely' (có khả năng xảy ra).",
+          "examples": [
+            {
+              "en": "He was a warm and likeable leader who listened to everyone.",
+              "vi": "Ông ấy là một nhà lãnh đạo ấm áp và dễ mến, luôn lắng nghe mọi người."
+            },
+            {
+              "en": "Her sense of humour makes her immediately likeable to new colleagues.",
+              "vi": "Khiếu hài hước khiến cô ấy lập tức tạo thiện cảm với đồng nghiệp mới."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "warm and likeable",
+              "vi": "ấm áp và dễ mến"
+            },
+            {
+              "phrase": "a likeable personality",
+              "vi": "tính cách dễ mến"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "like (v)",
+            "unlikeable (adj)"
+          ]
+        },
+        {
+          "word": "undoubtedly",
+          "ipa": "/ʌnˈdaʊ.tɪd.li/",
+          "pos": "adv",
+          "meaning": "chắc chắn, không nghi ngờ gì",
+          "example": "Growing up with many siblings was undoubtedly lively and memorable.",
+          "example_vi": "Lớn lên cùng nhiều anh chị em chắc chắn rất sôi động và đáng nhớ.",
+          "synonyms": [
+            "certainly",
+            "without doubt",
+            "unquestionably"
+          ],
+          "img": "💯",
+          "level": "B1",
+          "posVi": "Trạng từ",
+          "register": "academic",
+          "usage": "Trạng từ nhấn mạnh học thuật (tiền tố 'un-' + 'doubt' + '-edly' = chắc chắn không nghi ngờ gì), dùng cực mượt khi mở ý hoặc thừa nhận 1 khía cạnh trong Writing Task 2.",
+          "ieltsUse": "Writing Task 2 (đầu câu hoặc trước tính từ/động từ: 'Technology has undoubtedly changed...') & Speaking Part 3.",
+          "pitfall": "Chữ 'b' trong 'doubt' hoàn toàn câm (/ʌnˈdaʊ.tɪd.li/). Không dùng quá 1 lần mỗi bài.",
+          "examples": [
+            {
+              "en": "Growing up with many siblings was undoubtedly lively and memorable.",
+              "vi": "Lớn lên cùng nhiều anh chị em chắc chắn rất sôi động và đáng nhớ."
+            },
+            {
+              "en": "Undoubtedly, affordable public transport brings major benefits to urban life.",
+              "vi": "Không nghi ngờ gì, giao thông công cộng giá rẻ mang lại lợi ích lớn cho đời sống đô thị."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "undoubtedly true",
+              "vi": "chắc chắn đúng"
+            },
+            {
+              "phrase": "has undoubtedly improved",
+              "vi": "chắc chắn đã cải thiện"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "doubt (n/v)",
+            "doubtful (adj)"
+          ]
+        },
+        {
+          "word": "prehistoric voyagers",
+          "ipa": "/ˌpriː.hɪˈstɒr.ɪk ˈvɔɪ.ɪ.dʒəz/",
+          "pos": "np",
+          "meaning": "những người đi biển thời tiền sử",
+          "example": "Prehistoric voyagers crossed vast oceans using only the stars and winds.",
+          "example_vi": "Những người đi biển thời tiền sử vượt đại dương rộng lớn chỉ nhờ sao trời và gió.",
+          "img": "⛵",
+          "level": "B1",
+          "posVi": "Cụm danh từ",
+          "register": "academic",
+          "usage": "Cụm danh từ học thuật kết hợp tiền tố 'pre-' (trước lịch sử) và 'voyager' (người du hành đường biển dài ngày). Xuất hiện trực tiếp trong bài đọc Complete IELTS Unit 2 về thám hiểm Thái Bình Dương.",
+          "ieltsUse": "Reading IELTS (chủ đề lịch sử, khảo cổ học, di cư cổ đại — kỹ năng đoán nghĩa bằng tiền tố/hậu tố).",
+          "pitfall": "Nhớ tiền tố 'pre-' = trước (prehistoric = thời tiền sử, trước khi có chữ viết).",
+          "examples": [
+            {
+              "en": "Prehistoric voyagers crossed vast oceans using only the stars and winds.",
+              "vi": "Những người đi biển thời tiền sử vượt đại dương rộng lớn chỉ nhờ sao trời và gió."
+            },
+            {
+              "en": "Archaeologists found tools proving how skilled prehistoric voyagers were.",
+              "vi": "Các nhà khảo cổ tìm thấy công cụ chứng minh người đi biển tiền sử khéo léo thế nào."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "ancient voyagers",
+              "vi": "những nhà hàng hải cổ đại"
+            },
+            {
+              "phrase": "long sea voyage",
+              "vi": "chuyến hải trình dài"
+            }
+          ],
+          "synonyms": [
+            "ancient seafarers",
+            "early explorers"
+          ],
+          "antonyms": [],
+          "family": [
+            "voyage (n/v)",
+            "prehistory (n)"
+          ]
+        },
+        {
+          "word": "navigable",
+          "ipa": "/ˈnæv.ɪ.ɡə.bəl/",
+          "pos": "adj",
+          "meaning": "có thể đi tàu thuyền qua được",
+          "example": "The wide river is navigable all year round, boosting regional trade.",
+          "example_vi": "Con sông rộng có thể đi tàu qua quanh năm, thúc đẩy thương mại vùng.",
+          "img": "🚢",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "academic",
+          "usage": "Tính từ ghép từ 'navigate' + hậu tố '-able' (có thể đi tàu thuyền qua được — sông đủ sâu, đủ rộng và an toàn cho tàu bè). Trái nghĩa là 'unnavigable'.",
+          "ieltsUse": "Reading IELTS (địa lý, vận tải đường thủy, lịch sử thám hiểm) & nhận diện hậu tố '-able'.",
+          "pitfall": "Nhấn trọng âm âm 1: /ˈnæv.ɪ.ɡə.bəl/, chỉ dùng cho sông/kênh/vùng biển (không dùng cho đường bộ).",
+          "examples": [
+            {
+              "en": "The wide river is navigable all year round, boosting regional trade.",
+              "vi": "Con sông rộng có thể đi tàu qua quanh năm, thúc đẩy thương mại vùng."
+            },
+            {
+              "en": "During the dry season, parts of the canal become too shallow to be navigable.",
+              "vi": "Vào mùa khô, một số đoạn kênh trở nên quá nông không thể đi tàu qua."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "navigable river",
+              "vi": "con sông đi tàu qua được"
+            },
+            {
+              "phrase": "navigable waterway",
+              "vi": "tuyến đường thủy thông thương"
+            }
+          ],
+          "synonyms": [
+            "passable by ship",
+            "sailable"
+          ],
+          "antonyms": [],
+          "family": [
+            "navigate (v)",
+            "navigation (n)",
+            "navigator (n)"
+          ]
+        },
+        {
+          "word": "researcher",
+          "ipa": "/rɪˈsɜː.tʃər/",
+          "pos": "n",
+          "meaning": "nhà nghiên cứu",
+          "example": "The researcher studied ancient migration routes across the Pacific.",
+          "example_vi": "Nhà nghiên cứu đã khảo sát các tuyến di cư cổ đại khắp Thái Bình Dương.",
+          "img": "👩‍🔬",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "academic",
+          "usage": "Danh từ chỉ người làm công tác nghiên cứu (tạo bằng hậu tố '-er' sau 'research'). Rất hay dùng làm chủ ngữ dẫn chứng khoa học trong Writing Task 2.",
+          "ieltsUse": "Reading (tìm quan điểm của các nhà nghiên cứu) & Writing Task 2 ('Many researchers argue that...').",
+          "pitfall": "'research' không đếm được, NHƯNG 'researcher' (người nghiên cứu) ĐẾM ĐƯỢC (a researcher, researchers).",
+          "examples": [
+            {
+              "en": "The researcher studied ancient migration routes across the Pacific.",
+              "vi": "Nhà nghiên cứu đã khảo sát các tuyến di cư cổ đại khắp Thái Bình Dương."
+            },
+            {
+              "en": "Medical researchers have linked long hours of sitting to higher health risks.",
+              "vi": "Các nhà nghiên cứu y học đã liên kết việc ngồi lâu với nguy cơ sức khỏe cao hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "medical researchers",
+              "vi": "nhà nghiên cứu y học"
+            },
+            {
+              "phrase": "leading researcher",
+              "vi": "nhà nghiên cứu hàng đầu"
+            }
+          ],
+          "synonyms": [
+            "scientist",
+            "investigator",
+            "scholar"
+          ],
+          "antonyms": [],
+          "family": [
+            "research (n/v)"
+          ]
+        },
+        {
+          "word": "communicator",
+          "ipa": "/kəˈmjuː.nɪ.keɪ.tər/",
+          "pos": "n",
+          "meaning": "người giao tiếp",
+          "example": "Children in big families often grow into confident communicators.",
+          "example_vi": "Trẻ trong gia đình đông con thường trưởng thành thành những người giao tiếp tự tin.",
+          "img": "🗣️",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "academic",
+          "usage": "Danh từ chỉ người có khả năng truyền đạt, giao tiếp (thêm hậu tố '-or' vào 'communicate'). Thường đi với tính từ khen ngợi: a good / effective / confident communicator.",
+          "ieltsUse": "Writing Task 2 (kỹ năng giao tiếp từ gia đình/trường học) & Speaking Part 2 (miêu tả người giỏi ăn nói).",
+          "pitfall": "Đuôi là '-or' ('communicator'), không viết '-er' ✗.",
+          "examples": [
+            {
+              "en": "Children in big families often grow into confident communicators.",
+              "vi": "Trẻ trong gia đình đông con thường trưởng thành thành những người giao tiếp tự tin."
+            },
+            {
+              "en": "Being an effective communicator is vital in almost every modern career.",
+              "vi": "Là người giao tiếp hiệu quả rất quan trọng trong hầu hết nghề nghiệp hiện đại."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "effective communicator",
+              "vi": "người giao tiếp hiệu quả"
+            },
+            {
+              "phrase": "confident communicator",
+              "vi": "người giao tiếp tự tin"
+            }
+          ],
+          "synonyms": [
+            "speaker",
+            "presenter"
+          ],
+          "antonyms": [],
+          "family": [
+            "communicate (v)",
+            "communication (n)",
+            "communicative (adj)"
+          ]
+        },
+        {
+          "word": "as a consequence",
+          "ipa": "/æz ə ˈkɒn.sɪ.kwəns/",
+          "pos": "phrase",
+          "meaning": "kết quả là, do đó",
+          "example": "Parents worked long hours; as a consequence, older children helped cook meals.",
+          "example_vi": "Bố mẹ làm việc nhiều giờ; kết quả là các con lớn phụ nấu ăn.",
+          "synonyms": [
+            "as a result",
+            "consequently",
+            "therefore"
+          ],
+          "img": "➡️",
+          "level": "B1",
+          "posVi": "Cụm từ học thuật",
+          "register": "academic",
+          "usage": "Cụm từ nối học thuật chỉ kết quả (= as a result / therefore), đứng đầu câu thứ hai (có dấu phẩy ngay sau) hoặc sau dấu chấm phẩy. Có thể thêm 'of + N': as a consequence of sth.",
+          "ieltsUse": "Writing Task 2 (mục Coherence & Cohesion — nâng cấp từ 'so' để đạt Band 6.5–7.0).",
+          "pitfall": "KHÔNG dùng để nối 2 mệnh đề chỉ bằng dấu phẩy ('..., as a consequence ...' ✗) — phải đặt sau dấu chấm (.) hoặc chấm phẩy (;).",
+          "examples": [
+            {
+              "en": "Parents worked long hours; as a consequence, older children helped cook meals.",
+              "vi": "Bố mẹ làm việc nhiều giờ; kết quả là các con lớn phụ nấu ăn."
+            },
+            {
+              "en": "As a consequence of heavy traffic, air quality in the city centre has worsened.",
+              "vi": "Hậu quả của giao thông đông đúc là chất lượng không khí trung tâm đã xấu đi."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "as a consequence of",
+              "vi": "như một hệ quả của"
+            },
+            {
+              "phrase": "face the consequences",
+              "vi": "đối mặt với hậu quả"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "consequence (n)",
+            "consequent (adj)"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "u02-v-1",
+          "type": "match",
+          "q": "Ghép động từ nguyên thể với dạng Quá khứ (V2) đúng:",
+          "pairs": [
+            [
+              "spend",
+              "spent"
+            ],
+            [
+              "leave",
+              "left"
+            ],
+            [
+              "catch",
+              "caught"
+            ],
+            [
+              "rise",
+              "rose"
+            ],
+            [
+              "build",
+              "built"
+            ]
+          ],
+          "explanation": "spend→spent, leave→left, catch→caught, rise→rose, build→built."
+        },
+        {
+          "id": "u02-v-2",
+          "type": "match",
+          "q": "Ghép từ phái sinh (Word formation) với nghĩa tiếng Việt:",
+          "pairs": [
+            [
+              "cyclists",
+              "người đi xe đạp"
+            ],
+            [
+              "motorists",
+              "người lái ô tô"
+            ],
+            [
+              "likeable",
+              "dễ mến"
+            ],
+            [
+              "navigable",
+              "có thể đi tàu qua"
+            ],
+            [
+              "undoubtedly",
+              "chắc chắn, không nghi ngờ"
+            ]
+          ],
+          "explanation": "Nhận diện hậu tố: -ist (người làm gì), -able (có thể / đáng được), un- + -ly (trạng từ phủ định nghi ngờ)."
+        },
+        {
+          "id": "u02-v-3",
+          "type": "fill",
+          "q": "Điền V2 của 'buy' và 'write' (cách nhau dấu cách):",
+          "a": [
+            "bought wrote"
+          ],
+          "explanation": "buy → bought; write → wrote."
+        },
+        {
+          "id": "u02-v-4",
+          "type": "fill",
+          "q": "Điền V2 của 'fall' và 'put' (cách nhau dấu cách):",
+          "a": [
+            "fell put"
+          ],
+          "explanation": "fall → fell; put giữ nguyên → put."
+        },
+        {
+          "id": "u02-v-5",
+          "type": "mcq",
+          "q": "When she was six, she ___ ride a bike, and later she ___ drive a car.",
+          "opts": [
+            "learnt to / was able to",
+            "know how / can",
+            "was able / learnt",
+            "can / know how to"
+          ],
+          "a": 0,
+          "explanation": "Kể quá khứ dùng learnt to / was able to (chỉ khả năng đã làm được)."
+        },
+        {
+          "id": "u02-v-6",
+          "type": "mcq",
+          "q": "The ___ discovered evidence of ___ who crossed the ocean thousands of years ago.",
+          "opts": [
+            "researcher / prehistoric voyagers",
+            "communicator / motorists",
+            "cyclists / liquefying",
+            "likeable / navigable"
+          ],
+          "a": 0,
+          "explanation": "researcher (nhà nghiên cứu) và prehistoric voyagers (những người đi biển thời tiền sử)."
+        },
+        {
+          "id": "u02-v-7",
+          "type": "mcq",
+          "q": "Which word formed with a prefix/suffix means \"without any doubt\"?",
+          "opts": [
+            "undoubtedly",
+            "navigable",
+            "likeable",
+            "liquefying"
+          ],
+          "a": 0,
+          "explanation": "undoubtedly (chắc chắn, không nghi ngờ gì) = un- (phủ định) + doubt + -ed + -ly."
+        },
+        {
+          "id": "u02-v-8",
+          "type": "fill",
+          "q": "Điền dạng Quá khứ đơn (V2) của \"spend\" và \"leave\" (cách nhau dấu cách):",
+          "a": [
+            "spent left"
+          ],
+          "explanation": "Động từ bất quy tắc quen thuộc Unit 2: spend → spent, leave → left."
+        }
+      ]
+    },
+    "grammar": {
+      "title": "Sửa lỗi Quá khứ đơn & Từ nối (Linkers)",
+      "desc": "Tránh chia bị động sai & dùng đúng and / also / but / however",
+      "theory": [
+        {
+          "heading": "1. Past simple (Quá khứ đơn) & Động từ bất quy tắc",
+          "summary": "Dùng cho hành động, sự kiện đã xảy ra và kết thúc hoàn toàn trong quá khứ (thường đi với in the past, in 1995, fifty years ago, when I was a child).",
+          "rules": [
+            {
+              "label": "Tránh bẫy bị động với rise / fall / drop",
+              "formula": "rise → rose · fall → fell · drop → dropped (nội động từ — KHÔNG dùng was risen / was dropped)",
+              "good": "Family sizes fell steadily after the 1970s.",
+              "bad": "Family sizes were fallen steadily after the 1970s."
+            },
+            {
+              "label": "Không dùng Present perfect với mốc quá khứ cụ thể",
+              "formula": "in 1980 / last century / in the past → Past simple (V2), KHÔNG dùng have/has + V3",
+              "good": "In the past, people spent more time with their relatives.",
+              "bad": "In the past, people have spent more time with their relatives."
+            },
+            {
+              "label": "Chính tả thêm -ed",
+              "formula": "stop → stopped (nhân đôi phụ âm) · study → studied (phụ âm + y → ied) · play → played",
+              "good": "She studied navigation and travelled across the Pacific.",
+              "bad": "She studyed navigation and planed her journey."
+            }
+          ],
+          "tip": "Mẹo Cambridge Grammar U2: Học thuộc nhóm V2 hay viết sai nhất: spend→spent, leave→left, catch→caught, buy→bought, rise→rose, fall→fell, write→wrote, ride→rode."
+        },
+        {
+          "heading": "2. Linkers nối ý chuẩn Band 4–5 (and, also, but, however, because, so)",
+          "summary": "Dùng đúng vị trí dấu câu với từ nối giúp bài Writing Task 2 mạch lạc và tránh lỗi nối câu sai (comma splice).",
+          "rules": [
+            {
+              "label": "but vs. however (Đối lập)",
+              "formula": "Clause 1, but Clause 2.  |  Sentence 1. However, Sentence 2.",
+              "good": "Living together was noisy, but family members always helped each other. However, privacy was limited.",
+              "bad": "Living together was noisy, however family members helped each other."
+            },
+            {
+              "label": "and vs. also (Bổ sung)",
+              "formula": "and nối 2 mệnh đề; also KHÔNG nối 2 câu bằng dấu phẩy (đứng đầu câu sau hoặc trước động từ chính)",
+              "good": "Older siblings looked after younger ones. They also helped with cooking.",
+              "bad": "Older siblings looked after younger ones, also they helped with cooking."
+            },
+            {
+              "label": "because vs. so / as a result",
+              "formula": "Chỉ dùng MỘT trong hai (hoặc because, hoặc so) — tuyệt đối không viết \"Because ..., so ...\"",
+              "good": "Because living costs were high, parents worked long hours. As a result, children became independent early.",
+              "bad": "Because living costs were high, so parents worked long hours."
+            }
+          ],
+          "tip": "Mẹo Cambridge Grammar U23: Trong văn viết học thuật, thay vì mở câu bằng \"So,\", hãy dùng \"As a result,\" hoặc \"As a consequence,\"."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "u02-g-1",
+          "type": "spot",
+          "q": "Chạm phần sai trong câu quá khứ đơn:",
+          "s": "The explorers were reached the island in 1920.",
+          "w": 2,
+          "fix": [
+            "reached",
+            "reaching",
+            "was reached"
+          ],
+          "a": 0,
+          "explanation": "Hành động chủ động trong quá khứ: bỏ 'were', dùng 'reached'."
+        },
+        {
+          "id": "u02-g-2",
+          "type": "spot",
+          "q": "Sửa lỗi chia sai bị động với động từ 'rise':",
+          "s": "The population of the town was risen sharply in 1995.",
+          "w": 5,
+          "fix": [
+            "rose",
+            "rised",
+            "has risen"
+          ],
+          "a": 0,
+          "explanation": "'rise' là nội động từ (không có bị động) → dùng quá khứ đơn chủ động 'rose'."
+        },
+        {
+          "id": "u02-g-3",
+          "type": "spot",
+          "q": "Sửa lỗi dùng Hiện tại hoàn thành với mốc quá khứ đã kết thúc:",
+          "s": "Sales of bicycles has dropped significantly last year.",
+          "w": 3,
+          "fix": [
+            "dropped",
+            "have dropped",
+            "was dropped"
+          ],
+          "a": 0,
+          "explanation": "Có mốc thời gian đã kết thúc 'last year' → dùng Quá khứ đơn 'dropped'."
+        },
+        {
+          "id": "u02-g-4",
+          "type": "mcq",
+          "q": "Câu nào dùng từ nối 'however' ĐÚNG ngữ pháp và dấu câu?",
+          "opts": [
+            "Large families were lively. However, it was expensive to feed everyone.",
+            "Large families were lively, however it was expensive to feed everyone.",
+            "Large families were lively however, it was expensive.",
+            "However large families were lively, it was expensive."
+          ],
+          "a": 0,
+          "explanation": "'However' KHÔNG nối 2 mệnh đề thành 1 câu bằng dấu phẩy; đứng đầu câu thứ 2 và có dấu phẩy ngay sau."
+        },
+        {
+          "id": "u02-g-5",
+          "type": "mcq",
+          "q": "Câu nào dùng 'also' ĐÚNG?",
+          "opts": [
+            "Children helped with chores. They also looked after younger siblings.",
+            "Children helped with chores, also they looked after younger siblings.",
+            "Children helped with chores also looked after siblings.",
+            "Also, children helped, also they played."
+          ],
+          "a": 0,
+          "explanation": "'Also' KHÔNG dùng để nối 2 câu thành 1 câu; đứng đầu, giữa hoặc cuối câu thứ 2."
+        },
+        {
+          "id": "u02-g-6",
+          "type": "mcq",
+          "q": "Parents had less free time, ___ older children often helped cook meals.",
+          "opts": [
+            "so",
+            "because",
+            "however",
+            "also"
+          ],
+          "a": 0,
+          "explanation": "'so' dùng để nối nêu kết quả trong cùng 1 câu (trước 'so' có dấu phẩy)."
+        },
+        {
+          "id": "u02-g-7",
+          "type": "fill",
+          "q": "Chia dạng Quá khứ đơn đúng của \"plan\" và \"study\" (cách nhau dấu cách):",
+          "a": [
+            "planned studied"
+          ],
+          "explanation": "Quy tắc thêm -ed: 1 nguyên âm + 1 phụ âm nhấn trọng âm → nhân đôi phụ âm (planned); phụ âm + y → đổi y thành -ied (studied)."
+        },
+        {
+          "id": "u02-g-8",
+          "type": "mcq",
+          "q": "Chọn câu kết nối nguyên nhân – kết quả ĐÚNG ngữ pháp:",
+          "opts": [
+            "The weather was severe; as a consequence, the voyage was delayed.",
+            "The weather was severe, because the voyage was delayed.",
+            "Because the weather was severe, so the voyage was delayed.",
+            "The weather was severe, however the voyage was delayed."
+          ],
+          "a": 0,
+          "explanation": "Không bao giờ dùng cả \"because\" lẫn \"so\" trong cùng 1 câu; \"as a consequence\" đứng đầu vế sau (sau dấu chấm hoặc chấm phẩy) và có dấu phẩy theo sau."
+        }
+      ]
+    },
+    "writing": {
+      "task": "task2",
+      "subType": "adv_dis",
+      "title": "Writing Task 2 · Lợi ích & Bất lợi + Quan điểm",
+      "minWords": 250,
+      "timeMins": 40,
+      "prompt": "In the past, people usually lived in large families with many children and relatives under one roof. Do you think there were more advantages or disadvantages to living in a large family?",
+      "visual": null,
+      "analysis": [
+        {
+          "label": "1. Xác định câu hỏi & Thì",
+          "detail": "Đề hỏi về \"In the past\" (quá khứ) và yêu cầu đánh giá \"more advantages or disadvantages\" → Bắt buộc phân tích CẢ 2 mặt rồi chốt rõ mặt nào lớn hơn, dùng Past simple làm thì chủ đạo."
+        },
+        {
+          "label": "2. Bố cục 4 đoạn chuẩn",
+          "detail": "Intro (paraphrase + nêu quan điểm sơ bộ) → Body 1 (Advantages: hỗ trợ, chia việc, ít cô đơn) → Body 2 (Disadvantages: tốn kém, thiếu riêng tư, ít thời gian cá nhân) → Conclusion (khẳng định lại mặt mạnh hơn)."
+        },
+        {
+          "label": "3. Từ nối bắt buộc của Unit 2",
+          "detail": "Kết hợp khéo léo: Firstly, Secondly, Also, ..., but ..., However, As a result / As a consequence, In my view, In conclusion."
+        },
+        {
+          "label": "4. Độ dài & Ví dụ",
+          "detail": "Tối thiểu 250 từ (~50 từ Mở bài, 85 từ Thân bài 1, 85 từ Thân bài 2, 45 từ Kết bài). Thêm trải nghiệm gia đình/đất nước (\"In my country,...\")."
+        }
+      ],
+      "modelAnswer": {
+        "wordCount": 266,
+        "paragraphs": [
+          {
+            "role": "Introduction (Paraphrase + Quan điểm)",
+            "text": "Fifty years ago, it was very common for several generations to share one house and raise many children together. Although living in a large household created certain financial and personal difficulties, I believe that the advantages were greater overall.",
+            "highlights": [
+              {
+                "phrase": "Although ... created certain ... difficulties, I believe that",
+                "note": "Câu phức mở bài vừa thừa nhận mặt trái vừa nêu lập trường rõ ràng ngay từ đầu."
+              }
+            ]
+          },
+          {
+            "role": "Body 1 (Advantages · Lợi ích)",
+            "text": "Firstly, large families provided strong emotional and practical support in daily life. Older brothers and sisters often looked after younger children, and they also helped their parents with cooking or farming. As a result, nobody felt lonely, and elderly grandparents received care at home instead of living alone. Secondly, growing up with many siblings taught children valuable social skills, such as sharing, patience, and teamwork. In my country, people from big families often say that those early lessons helped them cooperate well with colleagues later in life.",
+            "highlights": [
+              {
+                "phrase": "and they also helped",
+                "note": "Dùng \"also\" đúng ngữ pháp (không gây lỗi comma splice)."
+              },
+              {
+                "phrase": "As a result,",
+                "note": "Từ nối chỉ hệ quả chuẩn học thuật thay cho \"So,\"."
+              },
+              {
+                "phrase": "In my country,",
+                "note": "Liên hệ trải nghiệm thực tế theo đúng Writing Reference Band 4–5."
+              }
+            ]
+          },
+          {
+            "role": "Body 2 (Disadvantages · Bất lợi)",
+            "text": "On the other hand, big households also had clear drawbacks. The main problem was money, because feeding and educating five or six children required a high income. Consequently, some families struggled to afford university education or private rooms for each child. In addition, crowded homes offered very little privacy, so teenagers sometimes found it hard to concentrate on their studies. However, in my view, these material limitations were less important than the warmth and security of a close-knit family.",
+            "highlights": [
+              {
+                "phrase": "On the other hand,",
+                "note": "Chuyển sang mặt đối lập mượt mà đầu đoạn Thân bài 2."
+              },
+              {
+                "phrase": "Consequently,",
+                "note": "Paraphrase tự nhiên của \"As a consequence\"."
+              },
+              {
+                "phrase": "However, in my view,",
+                "note": "Cân bằng lập luận và chốt lại quan điểm nhất quán với Mở bài."
+              }
+            ]
+          },
+          {
+            "role": "Conclusion (Kết bài)",
+            "text": "In conclusion, while large families in the past faced higher expenses and limited personal space, the daily support and strong lifelong bonds they built outweighed these disadvantages.",
+            "highlights": [
+              {
+                "phrase": "outweighed these disadvantages",
+                "note": "Động từ \"outweigh\" (vượt trội hơn) cực kỳ ăn điểm cho dạng Advantages/Disadvantages."
+              }
+            ]
+          }
+        ]
+      },
+      "checklist": [
+        "Đạt tối thiểu 250 từ và chia đủ 4 đoạn rõ ràng?",
+        "Đã phân tích cả Advantages và Disadvantages, đồng thời chốt rõ mặt nào nhiều hơn?",
+        "Dùng đúng thì Quá khứ đơn (Past simple) khi nói về gia đình trong quá khứ?",
+        "Dùng đúng dấu câu với however, also, but và không viết \"because ... so\"?",
+        "Kết bài tóm tắt quan điểm nhất quán và không thêm ý mới?"
+      ],
+      "outlineExercises": [
+        {
+          "id": "u02-w-1",
+          "type": "sort",
+          "q": "Đề: 'Were there more advantages or disadvantages to being part of a large family in the past?' — Lọc ý ĐÚNG trọng tâm vs LẠC ĐỀ:",
+          "bins": [
+            "Relevant (Đúng trọng tâm)",
+            "Irrelevant (Lạc đề)"
+          ],
+          "items": [
+            [
+              "Children never felt lonely because they always had siblings to play with.",
+              0
+            ],
+            [
+              "Actually, families in the past were not always larger than today.",
+              1
+            ],
+            [
+              "Parents had less money per child, so children had fewer clothes and toys.",
+              0
+            ],
+            [
+              "Today, many young couples prefer living in modern apartments.",
+              1
+            ]
+          ],
+          "explanation": "Không tranh luận lại giả định của đề bài (gia đình xưa có đông hơn thật không) và không lan man sang căn hộ hiện đại."
+        },
+        {
+          "id": "u02-w-2",
+          "type": "order",
+          "q": "Sắp xếp đúng cấu trúc 4 đoạn chuẩn cho bài Task 2 Advantages/Disadvantages + Opinion:",
+          "steps": [
+            "Para 1 (Intro): Paraphrase bối cảnh gia đình xưa đông con + khẳng định có cả ưu và nhược điểm",
+            "Para 2 (Advantages): Nêu 2–3 ưu điểm (Firstly... Also...) kèm kết quả (so / as a consequence)",
+            "Para 3 (Disadvantages): Nêu 2–3 nhược điểm (However, the biggest problem was...) kèm kết quả (As a result)",
+            "Para 4 (Conclusion): Nêu rõ bên nào lớn hơn (In my opinion, the advantages were greater...) + chốt 2 lý do"
+          ],
+          "explanation": "Cấu trúc 4 đoạn rõ ràng giúp đạt điểm Task Response và Coherence & Cohesion ổn định."
+        },
+        {
+          "id": "u02-w-3",
+          "type": "mcq",
+          "q": "Đề hỏi 'in the past'. Thì động từ chủ đạo khi viết về gia đình đông con trong quá khứ là gì?",
+          "opts": [
+            "Quá khứ đơn (were, had, learnt, meant)",
+            "Hiện tại tiếp diễn (are having, are living)",
+            "Tương lai đơn (will be, will have)",
+            "Hiện tại hoàn thành tiếp diễn (have been living)"
+          ],
+          "a": 0,
+          "explanation": "Đề yêu cầu bàn về quá khứ ('in the past') → dùng Quá khứ đơn nhất quán ở thân bài."
+        },
+        {
+          "id": "u02-w-4",
+          "type": "mcq",
+          "q": "Trong thân bài Advantages & Disadvantages, cách dùng từ nối nào ĐÚNG chuẩn?",
+          "opts": [
+            "Large families offered emotional support. However, raising many children was expensive.",
+            "Large families offered emotional support, however raising many children was expensive.",
+            "Large families offered emotional support, also children shared housework.",
+            "Because large families were noisy, so children lacked privacy."
+          ],
+          "a": 0,
+          "explanation": "\"However\" đứng đầu câu mới và có dấu phẩy theo sau; không dùng \"however\" hay \"also\" nối 2 mệnh đề chỉ bằng dấu phẩy (lỗi comma splice)."
+        }
+      ]
+    },
+    "boss": {
+      "title": "Boss Chương 2: Người Giữ Ký Ức",
+      "desc": "10 câu tổng hợp Unit 2 · Đạt ≥ 70% để hạ Boss",
+      "passRate": 0.7,
+      "items": [
+        {
+          "id": "u02-b-1",
+          "type": "fill",
+          "q": "Quá khứ (V2) của 'ride' và 'drive' (cách nhau dấu cách):",
+          "a": [
+            "rode drove"
+          ],
+          "explanation": "ride → rode; drive → drove."
+        },
+        {
+          "id": "u02-b-2",
+          "type": "fill",
+          "q": "Quá khứ (V2) của 'forget' và 'give' (cách nhau dấu cách):",
+          "a": [
+            "forgot gave"
+          ],
+          "explanation": "forget → forgot; give → gave."
+        },
+        {
+          "id": "u02-b-3",
+          "type": "mcq",
+          "q": "Từ nào có đuôi -ed đọc là /ɪd/?",
+          "opts": [
+            "invented",
+            "finished",
+            "enjoyed",
+            "watched"
+          ],
+          "a": 0,
+          "explanation": "invent kết thúc bằng âm /t/ → invented đọc /ɪd/."
+        },
+        {
+          "id": "u02-b-4",
+          "type": "mcq",
+          "q": "Từ nào có đuôi -ed đọc là /t/?",
+          "opts": [
+            "wished",
+            "ended",
+            "appeared",
+            "remembered"
+          ],
+          "a": 0,
+          "explanation": "wish kết thúc bằng âm vô thanh /ʃ/ → wished đọc /t/."
+        },
+        {
+          "id": "u02-b-5",
+          "type": "mcq",
+          "q": "Chọn câu sửa lỗi Quá khứ đơn ĐÚNG:",
+          "opts": [
+            "Prices rose last month.",
+            "Prices was risen last month.",
+            "Prices were rose last month.",
+            "Prices has risen last month."
+          ],
+          "a": 0,
+          "explanation": "rise là nội động từ, mốc 'last month' → dùng 'rose'."
+        },
+        {
+          "id": "u02-b-6",
+          "type": "mcq",
+          "q": "Từ nối nào có thể nối 2 mệnh đề trái ngược TRONG CÙNG 1 CÂU?",
+          "opts": [
+            "but",
+            "however",
+            "also",
+            "as a result"
+          ],
+          "a": 0,
+          "explanation": "'but' nối 2 ý trái ngược trong cùng 1 câu; 'however' bắt đầu câu mới."
+        },
+        {
+          "id": "u02-b-7",
+          "type": "mcq",
+          "q": "'navigable' nghĩa là gì?",
+          "opts": [
+            "có thể đi tàu thuyền qua được",
+            "không thể đo đếm",
+            "dễ mến, dễ gần",
+            "thuộc thời tiền sử"
+          ],
+          "a": 0,
+          "explanation": "navigate + -able → navigable (có thể đi tàu qua)."
+        },
+        {
+          "id": "u02-b-8",
+          "type": "mcq",
+          "q": "Cụm nào KHÔNG diễn tả khả năng?",
+          "opts": [
+            "tend to",
+            "be able to",
+            "know how to",
+            "learn to"
+          ],
+          "a": 0,
+          "explanation": "tend to (có xu hướng) không phải cụm chỉ khả năng."
+        },
+        {
+          "id": "u02-b-9",
+          "type": "mcq",
+          "q": "Writing Task 2 yêu cầu tối thiểu bao nhiêu từ và thời gian bao lâu?",
+          "opts": [
+            "250 từ · 40 phút",
+            "150 từ · 20 phút",
+            "200 từ · 30 phút",
+            "300 từ · 50 phút"
+          ],
+          "a": 0,
+          "explanation": "Task 2 yêu cầu tối thiểu 250 từ, phân bổ khoảng 40 phút."
+        },
+        {
+          "id": "u02-b-10",
+          "type": "mcq",
+          "q": "Câu nào kết bài đúng chuẩn cho đề Adv/Disadv + Opinion?",
+          "opts": [
+            "In my opinion, the advantages of a large family were greater than the disadvantages.",
+            "In conclusion, I will discuss both advantages and disadvantages.",
+            "Finally, families today are smaller than in the past.",
+            "To sum up, there were many children."
+          ],
+          "a": 0,
+          "explanation": "Kết bài phải khẳng định rõ quan điểm bên nào lớn hơn."
+        }
+      ]
+    }
+  }
+}

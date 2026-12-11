@@ -1,0 +1,1848 @@
+{
+  "schemaVersion": 1,
+  "courseId": "complete-ielts-4-5",
+  "id": "u07",
+  "num": 7,
+  "title": "Literacy skills",
+  "vi": "Kỹ năng Đọc viết & Học tập",
+  "em": "📈",
+  "targetBand": "4.0–5.0",
+  "sources": [
+    "Complete IELTS 4–5 SB+WB U7",
+    "Cambridge Grammar U19 & U25",
+    "Cambridge Vocab U5 & U23"
+  ],
+  "lesson": {
+    "vocabulary": {
+      "title": "Từ vựng Học thuật, Đọc viết & Trạng từ mô tả Xu hướng",
+      "desc": "Word list Unit 7, phân biệt rise vs. raise & chính tả trạng từ mô tả biểu đồ đường",
+      "lessonName": "Complete IELTS 4–5 · Unit 7: Literacy skills",
+      "cards": [
+        {
+          "word": "assignment",
+          "ipa": "/əˈsaɪn.mənt/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "academic",
+          "img": "📄",
+          "meaning": "bài tập lớn, bài luận được giao",
+          "example": "Students must submit their written assignment before Friday afternoon.",
+          "example_vi": "Sinh viên phải nộp bài luận trước chiều thứ Sáu.",
+          "usage": "Bài tập nghiên cứu hoặc bài viết mà sinh viên phải hoàn thành như một phần của khóa học.",
+          "ieltsUse": "Listening Section 3 & Speaking/Writing về cuộc sống đại học.",
+          "pitfall": "Chú ý chữ \"g\" câm và 2 chữ \"s\": a-s-s-i-g-n-m-e-n-t. Collocation: submit / hand in / complete an assignment.",
+          "examples": [
+            {
+              "en": "Students must submit their written assignment before Friday afternoon.",
+              "vi": "Sinh viên phải nộp bài luận trước chiều thứ Sáu."
+            },
+            {
+              "en": "Breaking a long assignment into smaller outlines reduces stress.",
+              "vi": "Chia bài tập lớn thành các dàn ý nhỏ giúp giảm căng thẳng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "submit an assignment",
+              "vi": "nộp bài tập lớn"
+            },
+            {
+              "phrase": "written assignment",
+              "vi": "bài tập viết"
+            }
+          ],
+          "synonyms": [
+            "coursework",
+            "project",
+            "task"
+          ],
+          "antonyms": [],
+          "family": [
+            "assign (v)"
+          ]
+        },
+        {
+          "word": "attend a lecture",
+          "ipa": "/əˈtend ə ˈlek.tʃər/",
+          "pos": "vp",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🏛️",
+          "meaning": "tham dự bài giảng (đại học)",
+          "example": "First-year students attend lectures on economics twice a week.",
+          "example_vi": "Sinh viên năm nhất tham dự các bài giảng kinh tế hai lần một tuần.",
+          "usage": "Có mặt tại buổi giảng bài chính thức của giáo sư/giảng viên tại giảng đường.",
+          "ieltsUse": "Listening & Reading về giáo dục đại học.",
+          "pitfall": "KHÔNG thêm \"to\" sau attend (\"attend to a lecture\" ✗) — dùng trực tiếp \"attend a lecture\".",
+          "examples": [
+            {
+              "en": "First-year students attend lectures on economics twice a week.",
+              "vi": "Sinh viên năm nhất tham dự các bài giảng kinh tế hai lần một tuần."
+            },
+            {
+              "en": "Even with online recordings, many learners prefer to attend lectures in person.",
+              "vi": "Dù có bản ghi trực tuyến, nhiều người học vẫn thích dự giảng trực tiếp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "attend a lecture",
+              "vi": "dự bài giảng"
+            },
+            {
+              "phrase": "lecture hall",
+              "vi": "giảng đường"
+            }
+          ],
+          "synonyms": [
+            "go to a class"
+          ],
+          "antonyms": [
+            "skip a lecture"
+          ],
+          "family": [
+            "attendance (n)",
+            "lecturer (n)"
+          ]
+        },
+        {
+          "word": "tutorial",
+          "ipa": "/tjuːˈtɔː.ri.əl/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "academic",
+          "img": "👩‍🏫",
+          "meaning": "buổi học phụ đạo nhóm nhỏ (với gia sư/giảng viên)",
+          "example": "During the weekly tutorial, our tutor gave helpful feedback on our essays.",
+          "example_vi": "Trong buổi học nhóm nhỏ hằng tuần, giảng viên hướng dẫn đã góp ý rất hữu ích cho bài luận của chúng tôi.",
+          "usage": "Lớp học nhóm nhỏ (đặc trưng đại học Anh) nơi sinh viên trao đổi trực tiếp bài tập với giảng viên hướng dẫn.",
+          "ieltsUse": "Rất phổ biến trong IELTS Listening Section 3.",
+          "pitfall": "Phân biệt: lecture (nghe giảng đông) vs. tutorial (hỏi đáp nhóm nhỏ cùng tutor).",
+          "examples": [
+            {
+              "en": "During the weekly tutorial, our tutor gave helpful feedback on our essays.",
+              "vi": "Trong buổi học nhóm nhỏ hằng tuần, giảng viên hướng dẫn đã góp ý rất hữu ích cho bài luận của chúng tôi."
+            },
+            {
+              "en": "Online courses often include live video tutorials for struggling students.",
+              "vi": "Các khóa học trực tuyến thường có buổi hướng dẫn trực tiếp cho học viên gặp khó khăn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "weekly tutorial",
+              "vi": "buổi phụ đạo hằng tuần"
+            }
+          ],
+          "synonyms": [
+            "small-group class"
+          ],
+          "antonyms": [],
+          "family": [
+            "tutor (n)"
+          ]
+        },
+        {
+          "word": "enrol",
+          "ipa": "/ɪnˈrəʊl/",
+          "pos": "v [I, T]",
+          "posVi": "Động từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "📝",
+          "meaning": "đăng ký nhập học, ghi danh",
+          "example": "More working adults now enrol on evening courses to improve their literacy skills.",
+          "example_vi": "Ngày càng nhiều người đi làm đăng ký khóa học buổi tối để nâng cao kỹ năng đọc viết.",
+          "usage": "Chính thức đăng ký trở thành học viên của một khóa học, trường học hay câu lạc bộ.",
+          "ieltsUse": "Listening Section 1 (đăng ký khóa học) & Reading về giáo dục.",
+          "pitfall": "Đi với giới từ \"on / in\" (enrol on/in a course). Anh–Anh viết 1 chữ l: enrol → enrolled (nhân đôi l khi thêm -ed).",
+          "examples": [
+            {
+              "en": "More working adults now enrol on evening courses to improve their literacy skills.",
+              "vi": "Ngày càng nhiều người đi làm đăng ký khóa học buổi tối để nâng cao kỹ năng đọc viết."
+            },
+            {
+              "en": "You need to fill out a form before you can enrol at the library.",
+              "vi": "Bạn cần điền mẫu đơn trước khi có thể đăng ký tại thư viện."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "enrol on/in a course",
+              "vi": "đăng ký một khóa học"
+            }
+          ],
+          "synonyms": [
+            "register",
+            "sign up"
+          ],
+          "antonyms": [
+            "withdraw",
+            "drop out"
+          ],
+          "family": [
+            "enrolment (n)"
+          ]
+        },
+        {
+          "word": "enrolment",
+          "ipa": "/ɪnˈrəʊl.mənt/",
+          "pos": "n [C, U]",
+          "posVi": "Danh từ",
+          "level": "B2",
+          "register": "academic",
+          "img": "📋",
+          "meaning": "sự ghi danh, số lượng nhập học",
+          "example": "Online course enrolment rose dramatically between 2018 and 2023.",
+          "example_vi": "Số lượt đăng ký khóa học trực tuyến tăng vọt từ năm 2018 đến 2023.",
+          "usage": "Quá trình đăng ký học hoặc tổng số học viên đăng ký một khóa học/trường học.",
+          "ieltsUse": "Writing Task 1 (biểu đồ số sinh viên đăng ký học) & Listening.",
+          "pitfall": "Anh–Anh: enrolment (1 chữ l); Anh–Mỹ: enrollment (2 chữ l).",
+          "examples": [
+            {
+              "en": "Online course enrolment rose dramatically between 2018 and 2023.",
+              "vi": "Số lượt đăng ký khóa học trực tuyến tăng vọt từ năm 2018 đến 2023."
+            },
+            {
+              "en": "Enrolment for the autumn term closes at the end of August.",
+              "vi": "Thời hạn ghi danh học kỳ mùa thu kết thúc vào cuối tháng Tám."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "course enrolment",
+              "vi": "lượt đăng ký khóa học"
+            },
+            {
+              "phrase": "student enrolment",
+              "vi": "sĩ số nhập học"
+            }
+          ],
+          "synonyms": [
+            "registration",
+            "intake"
+          ],
+          "antonyms": [],
+          "family": [
+            "enrol (v)"
+          ]
+        },
+        {
+          "word": "feedback",
+          "ipa": "/ˈfiːd.bæk/",
+          "pos": "n [U]",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "academic",
+          "img": "💬",
+          "meaning": "phản hồi, nhận xét góp ý",
+          "example": "Detailed feedback from tutors helps learners spot repeated grammar errors.",
+          "example_vi": "Nhận xét chi tiết từ giảng viên giúp người học nhận ra lỗi ngữ pháp lặp lại.",
+          "usage": "Ý kiến đánh giá từ giáo viên hoặc người khác về bài làm để bạn cải thiện tốt hơn.",
+          "ieltsUse": "Listening Section 3 & Writing/Speaking về học tập.",
+          "pitfall": "Danh từ KHÔNG đếm được [U] — KHÔNG viết \"feedbacks\" hay \"a feedback\" ✗; dùng \"constructive feedback / a piece of feedback\".",
+          "examples": [
+            {
+              "en": "Detailed feedback from tutors helps learners spot repeated grammar errors.",
+              "vi": "Nhận xét chi tiết từ giảng viên giúp người học nhận ra lỗi ngữ pháp lặp lại."
+            },
+            {
+              "en": "The college collects student feedback at the end of every semester.",
+              "vi": "Trường cao đẳng thu thập phản hồi sinh viên vào cuối mỗi học kỳ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "constructive feedback",
+              "vi": "phản hồi mang tính xây dựng"
+            },
+            {
+              "phrase": "give feedback on",
+              "vi": "nhận xét về"
+            }
+          ],
+          "synonyms": [
+            "comments",
+            "evaluation"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "be engaged in",
+          "ipa": "/bi ɪnˈɡeɪdʒd ɪn/",
+          "pos": "phrase",
+          "posVi": "Cụm từ",
+          "level": "B2",
+          "register": "academic",
+          "img": "🎯",
+          "meaning": "say mê tham gia, tập trung vào việc gì",
+          "example": "Young readers learn faster when they are actively engaged in choosing their own books.",
+          "example_vi": "Độc giả nhỏ tuổi học nhanh hơn khi được chủ động tham gia chọn sách của riêng mình.",
+          "usage": "Hứng thú sâu sắc và dành trọn sự chú ý, tâm sức cho một hoạt động.",
+          "ieltsUse": "Reading & Writing Task 2 về giáo dục tích cực.",
+          "pitfall": "Luôn dùng cấu trúc bị động trạng thái \"be engaged IN + N/V-ing\".",
+          "examples": [
+            {
+              "en": "Young readers learn faster when they are actively engaged in choosing their own books.",
+              "vi": "Độc giả nhỏ tuổi học nhanh hơn khi được chủ động tham gia chọn sách của riêng mình."
+            },
+            {
+              "en": "Students engaged in group projects often remember key facts longer.",
+              "vi": "Học sinh tập trung vào dự án nhóm thường nhớ kiến thức cốt lõi lâu hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "be actively engaged in",
+              "vi": "tích cực tham gia vào"
+            }
+          ],
+          "synonyms": [
+            "be involved in",
+            "be absorbed in"
+          ],
+          "antonyms": [
+            "be distracted from"
+          ],
+          "family": [
+            "engage (v)",
+            "engagement (n)"
+          ]
+        },
+        {
+          "word": "concentrate",
+          "ipa": "/ˈkɒn.sən.treɪt/",
+          "pos": "v [I]",
+          "posVi": "Nội động từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🧠",
+          "meaning": "tập trung tinh thần",
+          "example": "It is difficult to concentrate on reading in a noisy café.",
+          "example_vi": "Rất khó để tập trung đọc sách trong một quán cà phê ồn ào.",
+          "usage": "Dồn toàn bộ suy nghĩ và sự chú ý vào việc đang làm, không bị phân tâm.",
+          "ieltsUse": "Reading về kỹ năng đọc nhanh & Speaking về thói quen học.",
+          "pitfall": "Luôn đi với giới từ \"on\": concentrate ON something (KHÔNG \"concentrate in/at\" ✗).",
+          "examples": [
+            {
+              "en": "It is difficult to concentrate on reading in a noisy café.",
+              "vi": "Rất khó để tập trung đọc sách trong một quán cà phê ồn ào."
+            },
+            {
+              "en": "Short breaks help students concentrate more effectively during exams.",
+              "vi": "Những quãng nghỉ ngắn giúp học sinh tập trung hiệu quả hơn trong kỳ thi."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "concentrate on sth",
+              "vi": "tập trung vào"
+            }
+          ],
+          "synonyms": [
+            "focus on"
+          ],
+          "antonyms": [
+            "get distracted"
+          ],
+          "family": [
+            "concentration (n)"
+          ]
+        },
+        {
+          "word": "illiterate",
+          "ipa": "/ɪˈlɪt.ər.ət/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "img": "📖",
+          "meaning": "mù chữ, không biết đọc viết",
+          "example": "Free community classes have sharply reduced the number of illiterate adults.",
+          "example_vi": "Các lớp học cộng đồng miễn phí đã giảm mạnh số người lớn mù chữ.",
+          "usage": "Không có khả năng đọc hoặc viết cơ bản.",
+          "ieltsUse": "Reading & Writing Task 2 về xóa mù chữ và giáo dục.",
+          "pitfall": "Chú ý 2 chữ l, 1 chữ t: i-l-l-i-t-e-r-a-t-e. Trái nghĩa là \"literate\"; danh từ \"literacy / illiteracy\".",
+          "examples": [
+            {
+              "en": "Free community classes have sharply reduced the number of illiterate adults.",
+              "vi": "Các lớp học cộng đồng miễn phí đã giảm mạnh số người lớn mù chữ."
+            },
+            {
+              "en": "High literacy rates are closely linked to lower unemployment.",
+              "vi": "Tỷ lệ biết chữ cao gắn liền mật thiết với tỷ lệ thất nghiệp thấp hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "illiterate adults",
+              "vi": "người lớn mù chữ"
+            },
+            {
+              "phrase": "literacy skills",
+              "vi": "kỹ năng đọc viết"
+            }
+          ],
+          "synonyms": [
+            "unable to read or write"
+          ],
+          "antonyms": [
+            "literate",
+            "educated"
+          ],
+          "family": [
+            "literacy (n)",
+            "illiteracy (n)"
+          ]
+        },
+        {
+          "word": "make progress",
+          "ipa": "/meɪk ˈprəʊ.ɡres/",
+          "pos": "vp",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🚀",
+          "meaning": "tiến bộ, đạt bước tiến",
+          "example": "Learners who read for twenty minutes a day make steady progress in vocabulary.",
+          "example_vi": "Người học đọc 20 phút mỗi ngày tiến bộ đều đặn về từ vựng.",
+          "usage": "Phát triển và cải thiện dần kỹ năng, kiến thức hoặc kết quả học tập.",
+          "ieltsUse": "Collocation chuẩn cho Speaking & Writing về học tập.",
+          "pitfall": "Luôn dùng động từ \"MAKE\" (KHÔNG dùng \"do progress\" ✗) và \"progress\" là [U] (KHÔNG \"a progress\" ✗).",
+          "examples": [
+            {
+              "en": "Learners who read for twenty minutes a day make steady progress in vocabulary.",
+              "vi": "Người học đọc 20 phút mỗi ngày tiến bộ đều đặn về từ vựng."
+            },
+            {
+              "en": "The school made rapid progress in improving reading scores.",
+              "vi": "Nhà trường đã đạt tiến bộ nhanh trong việc nâng điểm đọc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "make steady progress",
+              "vi": "tiến bộ đều đặn"
+            },
+            {
+              "phrase": "make rapid progress",
+              "vi": "tiến bộ nhanh"
+            }
+          ],
+          "synonyms": [
+            "improve",
+            "advance"
+          ],
+          "antonyms": [
+            "fall behind"
+          ],
+          "family": [
+            "progressive (adj)"
+          ]
+        },
+        {
+          "word": "dramatically",
+          "ipa": "/drəˈmæt.ɪ.kəl.i/",
+          "pos": "adv",
+          "posVi": "Trạng từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "⚡",
+          "meaning": "một cách đột ngột, đáng kể, mạnh mẽ",
+          "example": "Ebook sales rose dramatically between 2010 and 2015.",
+          "example_vi": "Doanh số sách điện tử tăng vọt từ năm 2010 đến 2015.",
+          "usage": "Thay đổi rất nhanh, rõ rệt và ấn tượng (thường dùng mô tả biểu đồ tăng/giảm sốc).",
+          "ieltsUse": "Trạng từ vàng cho IELTS Writing Task 1 (Line graph).",
+          "pitfall": "Quy tắc chính tả trạng từ từ tính từ đuôi \"-ic\" (Unit 7): thêm \"-ally\" → dramatic + ally = dramatically (KHÔNG viết \"dramaticly\" ✗).",
+          "examples": [
+            {
+              "en": "Ebook sales rose dramatically between 2010 and 2015.",
+              "vi": "Doanh số sách điện tử tăng vọt từ năm 2010 đến 2015."
+            },
+            {
+              "en": "Library borrowing by boys dropped dramatically in the final year.",
+              "vi": "Lượt mượn sách thư viện của nam sinh giảm mạnh vào năm cuối."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "rise/fall dramatically",
+              "vi": "tăng/giảm mạnh mẽ"
+            }
+          ],
+          "synonyms": [
+            "sharply",
+            "considerably",
+            "significantly"
+          ],
+          "antonyms": [
+            "slightly",
+            "gently"
+          ],
+          "family": [
+            "dramatic (adj)"
+          ]
+        },
+        {
+          "word": "steadily",
+          "ipa": "/ˈsted.ɪ.li/",
+          "pos": "adv",
+          "posVi": "Trạng từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "📐",
+          "meaning": "đều đặn, ổn định từng bước",
+          "example": "The number of books borrowed by girls increased steadily from 2009 to 2012.",
+          "example_vi": "Số sách nữ sinh mượn tăng đều đặn từ năm 2009 đến 2012.",
+          "usage": "Thay đổi liên tục ở tốc độ đều nhau qua một khoảng thời gian mà không nhảy vọt bất thường.",
+          "ieltsUse": "Trạng từ cốt lõi cho Writing Task 1 biểu đồ đường.",
+          "pitfall": "Quy tắc chính tả: tính từ tận cùng phụ âm + y (steady) → đổi y thành i + ly = steadily.",
+          "examples": [
+            {
+              "en": "The number of books borrowed by girls increased steadily from 2009 to 2012.",
+              "vi": "Số sách nữ sinh mượn tăng đều đặn từ năm 2009 đến 2012."
+            },
+            {
+              "en": "Adult literacy rates have climbed steadily over the past thirty years.",
+              "vi": "Tỷ lệ biết chữ ở người lớn đã tăng đều suốt ba mươi năm qua."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "increase/decline steadily",
+              "vi": "tăng/giảm đều đặn"
+            }
+          ],
+          "synonyms": [
+            "gradually",
+            "consistently"
+          ],
+          "antonyms": [
+            "erratically",
+            "suddenly"
+          ],
+          "family": [
+            "steady (adj)"
+          ]
+        },
+        {
+          "word": "effectively",
+          "ipa": "/ɪˈfek.tɪv.li/",
+          "pos": "adv",
+          "posVi": "Trạng từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "✅",
+          "meaning": "một cách hiệu quả",
+          "example": "Highlighting key facts allows students to revise far more effectively.",
+          "example_vi": "Đánh dấu các thông tin cốt lõi giúp học sinh ôn tập hiệu quả hơn nhiều.",
+          "usage": "Theo cách đạt được kết quả mong muốn rõ ràng và tiết kiệm công sức.",
+          "ieltsUse": "Reading kỹ năng đọc & Writing Task 2 về giáo dục.",
+          "pitfall": "Phân biệt: effectively (hiệu quả — đạt kết quả) vs. efficiently (năng suất — ít lãng phí).",
+          "examples": [
+            {
+              "en": "Highlighting key facts allows students to revise far more effectively.",
+              "vi": "Đánh dấu các thông tin cốt lõi giúp học sinh ôn tập hiệu quả hơn nhiều."
+            },
+            {
+              "en": "Small classes enable teachers to support struggling readers effectively.",
+              "vi": "Lớp học sĩ số nhỏ giúp giáo viên hỗ trợ học sinh đọc yếu một cách hiệu quả."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "study/communicate effectively",
+              "vi": "học/giao tiếp hiệu quả"
+            }
+          ],
+          "synonyms": [
+            "successfully",
+            "productively"
+          ],
+          "antonyms": [
+            "ineffectively"
+          ],
+          "family": [
+            "effective (adj)",
+            "effect (n)"
+          ]
+        },
+        {
+          "word": "decrease",
+          "ipa": "/dɪˈkriːs/",
+          "pos": "v [I, T] / n",
+          "posVi": "Động từ / Danh từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "📉",
+          "meaning": "giảm xuống / sự sụt giảm",
+          "example": "Print newspaper readership decreased by nearly a third over the decade.",
+          "example_vi": "Lượng độc giả báo giấy giảm gần một phần ba trong thập kỷ qua.",
+          "usage": "Trở nên ít hơn về số lượng/tỷ lệ, hoặc làm cho cái gì giảm đi.",
+          "ieltsUse": "Cặp từ song hành cùng \"increase\" trong mọi bài Writing Task 1.",
+          "pitfall": "Động từ nhấn âm 2 (/dɪˈkriːs/), danh từ nhấn âm 1 (/ˈdiː.kriːs/). Dùng \"a decrease IN + N\" và \"decrease BY + mức giảm\".",
+          "examples": [
+            {
+              "en": "Print newspaper readership decreased by nearly a third over the decade.",
+              "vi": "Lượng độc giả báo giấy giảm gần một phần ba trong thập kỷ qua."
+            },
+            {
+              "en": "There was a gradual decrease in unemployment among university graduates.",
+              "vi": "Có sự sụt giảm dần về tỷ lệ thất nghiệp ở sinh viên tốt nghiệp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a gradual decrease in",
+              "vi": "sự giảm dần về"
+            },
+            {
+              "phrase": "decrease by + %",
+              "vi": "giảm đi bao nhiêu %"
+            }
+          ],
+          "synonyms": [
+            "fall",
+            "drop",
+            "decline"
+          ],
+          "antonyms": [
+            "increase",
+            "rise"
+          ],
+          "family": []
+        },
+        {
+          "word": "reduce",
+          "ipa": "/rɪˈdʒuːs/",
+          "pos": "v [T]",
+          "posVi": "Ngoại động từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "✂️",
+          "meaning": "cắt giảm, làm giảm bớt",
+          "example": "Better primary schools can dramatically reduce adult illiteracy.",
+          "example_vi": "Trường tiểu học tốt hơn có thể giảm mạnh tình trạng mù chữ ở người lớn.",
+          "usage": "Chủ động làm cho kích thước, số lượng hoặc mức độ của thứ gì đó nhỏ lại.",
+          "ieltsUse": "Writing Task 2 (giải pháp) & Reading.",
+          "pitfall": "Là NGOẠI động từ (cần tân ngữ: reduce costs / reduce pressure) — không viết \"Sales reduced\" ✗ (dùng \"Sales fell/decreased\" hoặc \"Sales were reduced\").",
+          "examples": [
+            {
+              "en": "Better primary schools can dramatically reduce adult illiteracy.",
+              "vi": "Trường tiểu học tốt hơn có thể giảm mạnh tình trạng mù chữ ở người lớn."
+            },
+            {
+              "en": "Careful planning reduces exam pressure for teenagers.",
+              "vi": "Lập kế hoạch cẩn thận giúp giảm áp lực thi cử cho thanh thiếu niên."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "reduce pressure/costs",
+              "vi": "giảm áp lực/chi phí"
+            }
+          ],
+          "synonyms": [
+            "cut down",
+            "lower",
+            "decrease"
+          ],
+          "antonyms": [
+            "increase",
+            "raise"
+          ],
+          "family": [
+            "reduction (n)"
+          ]
+        },
+        {
+          "word": "rise vs. raise",
+          "ipa": "/raɪz/ · /reɪz/",
+          "pos": "v [I] / v [T]",
+          "posVi": "Nội động từ vs. Ngoại động từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "⚖️",
+          "meaning": "tự tăng lên (rise) vs. nâng/làm tăng cái gì (raise)",
+          "example": "Library book loans rose sharply from 40 to 140 between 2009 and 2011.",
+          "example_vi": "Lượt mượn sách thư viện tự tăng mạnh từ 40 lên 140 trong giai đoạn 2009–2011.",
+          "usage": "Cặp động từ bẫy kinh điển của Unit 7: RISE tự nó tăng (không có tân ngữ), còn RAISE tác động lên một tân ngữ.",
+          "ieltsUse": "Trọng tâm ngữ pháp–từ vựng của Complete IELTS Unit 7 (Writing Task 1 & 2).",
+          "pitfall": "rise–rose–risen (KHÔNG có tân ngữ: Prices rose) vs. raise–raised–raised (BẮT BUỘC có tân ngữ: The shop raised prices).",
+          "examples": [
+            {
+              "en": "Library book loans rose sharply from 40 to 140 between 2009 and 2011.",
+              "vi": "Lượt mượn sách thư viện tự tăng mạnh từ 40 lên 140 trong giai đoạn 2009–2011."
+            },
+            {
+              "en": "The university raised tuition fees to fund a new digital library.",
+              "vi": "Trường đại học tăng học phí để tài trợ cho thư viện số mới."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "prices rise",
+              "vi": "giá tự tăng"
+            },
+            {
+              "phrase": "raise standards/funds",
+              "vi": "nâng cao tiêu chuẩn/gây quỹ"
+            }
+          ],
+          "synonyms": [
+            "go up (rise) / lift (raise)"
+          ],
+          "antonyms": [
+            "fall / lower"
+          ],
+          "family": []
+        },
+        {
+          "word": "trend",
+          "ipa": "/trend/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "academic",
+          "img": "📈",
+          "meaning": "xu hướng chung",
+          "example": "The graph highlights a clear upward trend in digital reading among teenagers.",
+          "example_vi": "Biểu đồ làm nổi bật xu hướng tăng rõ rệt trong việc đọc kỹ thuật số ở thanh thiếu niên.",
+          "usage": "Hướng phát triển hoặc thay đổi tổng quát của một số liệu hay hiện tượng xã hội.",
+          "ieltsUse": "Từ khóa quen thuộc cho Overview của Writing Task 1.",
+          "pitfall": "Collocation chuẩn: upward/downward trend (xu hướng tăng/giảm), reverse a trend (đảo ngược xu hướng).",
+          "examples": [
+            {
+              "en": "The graph highlights a clear upward trend in digital reading among teenagers.",
+              "vi": "Biểu đồ làm nổi bật xu hướng tăng rõ rệt trong việc đọc kỹ thuật số ở thanh thiếu niên."
+            },
+            {
+              "en": "Both groups showed an upward trend during the first two years.",
+              "vi": "Cả hai nhóm đều có xu hướng tăng trong hai năm đầu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "upward/downward trend",
+              "vi": "xu hướng tăng/giảm"
+            },
+            {
+              "phrase": "follow a trend",
+              "vi": "theo xu hướng"
+            }
+          ],
+          "synonyms": [
+            "pattern",
+            "tendency"
+          ],
+          "antonyms": [],
+          "family": [
+            "trendy (adj)"
+          ]
+        },
+        {
+          "word": "essential",
+          "ipa": "/ɪˈsen.ʃəl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "⭐",
+          "meaning": "thiết yếu, cực kỳ quan trọng",
+          "example": "Strong reading comprehension is essential for academic success at university.",
+          "example_vi": "Khả năng đọc hiểu vững là thiết yếu cho thành công học thuật ở đại học.",
+          "usage": "Hoàn toàn cần thiết đến mức không thể thiếu được.",
+          "ieltsUse": "Nâng cấp thay cho \"very important\" trong Writing Task 2.",
+          "pitfall": "Cấu trúc: It is essential to + V / essential for + N (không dùng \"very essential\" vì bản thân đã mang nghĩa cực đại).",
+          "examples": [
+            {
+              "en": "Strong reading comprehension is essential for academic success at university.",
+              "vi": "Khả năng đọc hiểu vững là thiết yếu cho thành công học thuật ở đại học."
+            },
+            {
+              "en": "Regular vocabulary review is essential if you want to remember new words.",
+              "vi": "Ôn từ vựng đều đặn là điều thiết yếu nếu bạn muốn nhớ từ mới."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "essential for sth",
+              "vi": "thiết yếu cho"
+            },
+            {
+              "phrase": "essential skill",
+              "vi": "kỹ năng thiết yếu"
+            }
+          ],
+          "synonyms": [
+            "vital",
+            "crucial",
+            "necessary"
+          ],
+          "antonyms": [
+            "unnecessary",
+            "optional"
+          ],
+          "family": [
+            "essentially (adv)"
+          ]
+        },
+        {
+          "word": "outline",
+          "ipa": "/ˈaʊt.laɪn/",
+          "pos": "n [C] / v",
+          "posVi": "Danh từ / Động từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🗒️",
+          "meaning": "dàn ý, phác thảo ý chính",
+          "example": "Spending five minutes on a clear outline prevents writers from going off-topic.",
+          "example_vi": "Dành năm phút lập dàn ý rõ ràng giúp người viết tránh lạc đề.",
+          "usage": "Bản tóm tắt ngắn gọn các ý tưởng hoặc điểm quan trọng nhất của một bài viết hay bài nói.",
+          "ieltsUse": "Reading & Writing Task 2 (lập dàn bài trước khi viết).",
+          "pitfall": "Viết liền 1 từ \"outline\".",
+          "examples": [
+            {
+              "en": "Spending five minutes on a clear outline prevents writers from going off-topic.",
+              "vi": "Dành năm phút lập dàn ý rõ ràng giúp người viết tránh lạc đề."
+            },
+            {
+              "en": "The brochure outlines the main requirements of the evening course.",
+              "vi": "Tờ rơi tóm tắt các yêu cầu chính của khóa học buổi tối."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "create an outline",
+              "vi": "lập dàn ý"
+            },
+            {
+              "phrase": "brief outline",
+              "vi": "bản phác thảo ngắn"
+            }
+          ],
+          "synonyms": [
+            "plan",
+            "summary",
+            "framework"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "brochure",
+          "ipa": "/ˈbrəʊ.ʃər/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "img": "📰",
+          "meaning": "tờ rơi giới thiệu, sách mỏng quảng bá",
+          "example": "The college brochure lists all available courses and tuition fees.",
+          "example_vi": "Tờ rơi giới thiệu của trường liệt kê mọi khóa học hiện có và mức học phí.",
+          "usage": "Cuốn sách mỏng có hình ảnh và thông tin giới thiệu khóa học, dịch vụ hoặc điểm du lịch.",
+          "ieltsUse": "Listening Section 1 & 2 (tìm thông tin khóa học/du lịch).",
+          "pitfall": "Phát âm chuẩn: /ˈbrəʊ.ʃər/ (\"ch\" đọc là /ʃ/ chứ không phải /tʃ/).",
+          "examples": [
+            {
+              "en": "The college brochure lists all available courses and tuition fees.",
+              "vi": "Tờ rơi giới thiệu của trường liệt kê mọi khóa học hiện có và mức học phí."
+            },
+            {
+              "en": "Students can download a digital brochure directly from the website.",
+              "vi": "Học viên có thể tải bản giới thiệu điện tử trực tiếp từ trang web."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "course brochure",
+              "vi": "tờ rơi khóa học"
+            },
+            {
+              "phrase": "travel brochure",
+              "vi": "tờ rơi du lịch"
+            }
+          ],
+          "synonyms": [
+            "leaflet",
+            "pamphlet",
+            "booklet"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "ebook",
+          "ipa": "/ˈiː.bʊk/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "img": "📱",
+          "meaning": "sách điện tử",
+          "example": "Ebooks are convenient for commuters because one device holds hundreds of titles.",
+          "example_vi": "Sách điện tử tiện lợi cho người đi làm vì một thiết bị chứa hàng trăm đầu sách.",
+          "usage": "Sách được phát hành ở định dạng số để đọc trên máy tính bảng, điện thoại hoặc máy đọc sách.",
+          "ieltsUse": "Reading & Writing Task 1/2 so sánh sách giấy và sách điện tử.",
+          "pitfall": "Có thể viết \"ebook\" hoặc \"e-book\" (nhất quán 1 kiểu trong cả bài viết).",
+          "examples": [
+            {
+              "en": "Ebooks are convenient for commuters because one device holds hundreds of titles.",
+              "vi": "Sách điện tử tiện lợi cho người đi làm vì một thiết bị chứa hàng trăm đầu sách."
+            },
+            {
+              "en": "Despite the rise of ebooks, many readers still prefer printed paper books.",
+              "vi": "Dù sách điện tử phát triển, nhiều độc giả vẫn thích sách giấy in."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "read ebooks",
+              "vi": "đọc sách điện tử"
+            }
+          ],
+          "synonyms": [
+            "digital book",
+            "electronic book"
+          ],
+          "antonyms": [
+            "printed book"
+          ],
+          "family": []
+        },
+        {
+          "word": "key facts",
+          "ipa": "/kiː fækts/",
+          "pos": "np",
+          "posVi": "Cụm danh từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "📌",
+          "meaning": "những sự thật/thông tin cốt lõi",
+          "example": "Skilled readers scan a page quickly to pick out the key facts first.",
+          "example_vi": "Người đọc thành thạo quét nhanh trang giấy để lọc ra các thông tin cốt lõi trước.",
+          "usage": "Những dữ kiện quan trọng nhất cần nắm khi đọc nhanh hoặc tóm tắt một văn bản.",
+          "ieltsUse": "Reading (skimming/scanning) & Task 1 (chọn số liệu chính).",
+          "pitfall": "Thường đi với động từ: identify / highlight / note down key facts.",
+          "examples": [
+            {
+              "en": "Skilled readers scan a page quickly to pick out the key facts first.",
+              "vi": "Người đọc thành thạo quét nhanh trang giấy để lọc ra các thông tin cốt lõi trước."
+            },
+            {
+              "en": "A good Task 1 summary focuses on key facts rather than every tiny detail.",
+              "vi": "Một bài tóm tắt Task 1 tốt tập trung vào dữ kiện cốt lõi thay vì mọi chi tiết nhỏ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "extract key facts",
+              "vi": "rút ra thông tin cốt lõi"
+            }
+          ],
+          "synonyms": [
+            "main points",
+            "essential details"
+          ],
+          "antonyms": [
+            "minor details"
+          ],
+          "family": []
+        },
+        {
+          "word": "expectations",
+          "ipa": "/ˌek.spekˈteɪ.ʃənz/",
+          "pos": "n plural",
+          "posVi": "Danh từ số nhiều",
+          "level": "B1",
+          "register": "academic",
+          "img": "🎯",
+          "meaning": "kỳ vọng, sự mong đợi",
+          "example": "Clear course outlines help ensure the class meets students' expectations.",
+          "example_vi": "Đề cương khóa học rõ ràng giúp đảm bảo lớp học đáp ứng kỳ vọng của học viên.",
+          "usage": "Những điều người học, cha mẹ hoặc nhà tuyển dụng mong chờ và hy vọng sẽ đạt được.",
+          "ieltsUse": "Listening & Writing về giáo dục và áp lực học tập.",
+          "pitfall": "Collocation chuẩn: meet / exceed / fall short of expectations.",
+          "examples": [
+            {
+              "en": "Clear course outlines help ensure the class meets students' expectations.",
+              "vi": "Đề cương khóa học rõ ràng giúp đảm bảo lớp học đáp ứng kỳ vọng của học viên."
+            },
+            {
+              "en": "Unrealistic family expectations can put teenagers under heavy pressure.",
+              "vi": "Kỳ vọng thiếu thực tế của gia đình có thể đặt thanh thiếu niên dưới áp lực nặng nề."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "meet expectations",
+              "vi": "đáp ứng kỳ vọng"
+            },
+            {
+              "phrase": "high expectations",
+              "vi": "kỳ vọng cao"
+            }
+          ],
+          "synonyms": [
+            "hopes",
+            "anticipations"
+          ],
+          "antonyms": [],
+          "family": [
+            "expect (v)"
+          ]
+        },
+        {
+          "word": "under pressure",
+          "ipa": "/ˈʌn.dər ˈpreʃ.ər/",
+          "pos": "np",
+          "posVi": "Cụm giới từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "⏳",
+          "meaning": "chịu áp lực, dưới sức ép",
+          "example": "Exam candidates often make careless spelling mistakes when writing under pressure.",
+          "example_vi": "Thí sinh đi thi thường mắc lỗi chính tả bất cẩn khi viết dưới áp lực thời gian.",
+          "usage": "Đang ở trong tình huống căng thẳng, gấp gáp khiến bạn lo lắng về kết quả hoặc thời hạn.",
+          "ieltsUse": "Speaking & Writing Task 2 về thi cử và công việc.",
+          "pitfall": "Dùng với động từ: be / work / perform under pressure.",
+          "examples": [
+            {
+              "en": "Exam candidates often make careless spelling mistakes when writing under pressure.",
+              "vi": "Thí sinh đi thi thường mắc lỗi chính tả bất cẩn khi viết dưới áp lực thời gian."
+            },
+            {
+              "en": "Regular timed practice helps learners stay calm under pressure.",
+              "vi": "Luyện tập bấm giờ đều đặn giúp người học giữ bình tĩnh dưới áp lực."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "work under pressure",
+              "vi": "làm việc dưới áp lực"
+            }
+          ],
+          "synonyms": [
+            "stressed",
+            "under strain"
+          ],
+          "antonyms": [
+            "relaxed",
+            "at ease"
+          ],
+          "family": [
+            "pressure (n)"
+          ]
+        },
+        {
+          "word": "unemployment rate",
+          "ipa": "/ˌʌn.ɪmˈplɔɪ.mənt reɪt/",
+          "pos": "np [C]",
+          "posVi": "Cụm danh từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "📉",
+          "meaning": "tỷ lệ thất nghiệp",
+          "example": "The unemployment rate among young adults fell steadily after vocational training expanded.",
+          "example_vi": "Tỷ lệ thất nghiệp ở thanh niên giảm đều sau khi đào tạo nghề được mở rộng.",
+          "usage": "Tỷ lệ phần trăm lực lượng lao động không có việc làm trong một khu vực ở một giai đoạn.",
+          "ieltsUse": "Writing Task 1 (Line graph) & Task 2 về giáo dục – việc làm.",
+          "pitfall": "Đi với động từ xu hướng: the unemployment rate rose/fell/peaked at...",
+          "examples": [
+            {
+              "en": "The unemployment rate among young adults fell steadily after vocational training expanded.",
+              "vi": "Tỷ lệ thất nghiệp ở thanh niên giảm đều sau khi đào tạo nghề được mở rộng."
+            },
+            {
+              "en": "Low literacy levels often lead to a higher local unemployment rate.",
+              "vi": "Trình độ đọc viết thấp thường dẫn đến tỷ lệ thất nghiệp địa phương cao hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "high/low unemployment rate",
+              "vi": "tỷ lệ thất nghiệp cao/thấp"
+            }
+          ],
+          "synonyms": [
+            "joblessness"
+          ],
+          "antonyms": [
+            "employment rate"
+          ],
+          "family": [
+            "unemployed (adj)"
+          ]
+        },
+        {
+          "word": "qualify",
+          "ipa": "/ˈkwɒl.ɪ.faɪ/",
+          "pos": "v [I, T]",
+          "posVi": "Động từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🎓",
+          "meaning": "đủ điều kiện, đạt chuẩn (bằng cấp/vào vòng trong)",
+          "example": "Students must pass an English test to qualify for the overseas degree programme.",
+          "example_vi": "Sinh viên phải vượt qua bài thi tiếng Anh để đủ điều kiện vào chương trình cử nhân nước ngoài.",
+          "usage": "Đạt yêu cầu về trình độ, điểm số hoặc bằng cấp để làm nghề hay tham gia cuộc thi.",
+          "ieltsUse": "Reading & Listening về bằng cấp và học tập.",
+          "pitfall": "Đi với giới từ \"for\" (qualify for a course) hoặc \"as\" (qualify as a teacher).",
+          "examples": [
+            {
+              "en": "Students must pass an English test to qualify for the overseas degree programme.",
+              "vi": "Sinh viên phải vượt qua bài thi tiếng Anh để đủ điều kiện vào chương trình cử nhân nước ngoài."
+            },
+            {
+              "en": "After four years of study, he qualified as a secondary school teacher.",
+              "vi": "Sau bốn năm học, anh ấy đạt chuẩn trở thành giáo viên trung học."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "qualify for sth",
+              "vi": "đủ điều kiện cho"
+            },
+            {
+              "phrase": "qualify as + nghề",
+              "vi": "đạt chuẩn làm nghề"
+            }
+          ],
+          "synonyms": [
+            "be eligible",
+            "graduate"
+          ],
+          "antonyms": [
+            "disqualify"
+          ],
+          "family": [
+            "qualification (n)",
+            "qualified (adj)"
+          ]
+        },
+        {
+          "word": "fill out a form",
+          "ipa": "/fɪl aʊt ə fɔːm/",
+          "pos": "vp",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "img": "✍️",
+          "meaning": "điền vào biểu mẫu / tờ đơn",
+          "example": "New library members need to fill out a form and show student identification.",
+          "example_vi": "Thành viên thư viện mới cần điền tờ đơn và xuất trình thẻ sinh viên.",
+          "usage": "Viết đầy đủ thông tin cá nhân vào các ô trống trên biểu mẫu giấy hoặc trực tuyến.",
+          "ieltsUse": "Listening Section 1 (Form completion).",
+          "pitfall": "Anh–Anh cũng hay dùng \"fill in a form\" (cả hai đều đúng).",
+          "examples": [
+            {
+              "en": "New library members need to fill out a form and show student identification.",
+              "vi": "Thành viên thư viện mới cần điền tờ đơn và xuất trình thẻ sinh viên."
+            },
+            {
+              "en": "Applicants can fill out the enrolment form online in five minutes.",
+              "vi": "Người đăng ký có thể điền đơn ghi danh trực tuyến trong năm phút."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "fill out an application form",
+              "vi": "điền đơn đăng ký"
+            }
+          ],
+          "synonyms": [
+            "complete a form",
+            "fill in a form"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "flow",
+          "ipa": "/fləʊ/",
+          "pos": "n [U] / v",
+          "posVi": "Danh từ / Động từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🌊",
+          "meaning": "dòng chảy, sự trôi chảy mạch lạc",
+          "example": "Good paragraph structure improves the logical flow of an academic essay.",
+          "example_vi": "Cấu trúc đoạn tốt cải thiện dòng chảy logic của một bài luận học thuật.",
+          "usage": "Sự chuyển động liên tục, mượt mà không bị ngắt quãng (của nước, thông tin hoặc bài viết).",
+          "ieltsUse": "Reading về tốc độ đọc & Writing về mạch văn.",
+          "pitfall": "Quá khứ có quy tắc: flow → flowed (KHÔNG nhầm với fly → flew!).",
+          "examples": [
+            {
+              "en": "Good paragraph structure improves the logical flow of an academic essay.",
+              "vi": "Cấu trúc đoạn tốt cải thiện dòng chảy logic của một bài luận học thuật."
+            },
+            {
+              "en": "Stopping to look up every single word interrupts the flow of reading.",
+              "vi": "Dừng lại tra từng từ một làm gián đoạn mạch đọc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "logical flow",
+              "vi": "mạch logic"
+            },
+            {
+              "phrase": "flow of reading",
+              "vi": "mạch đọc"
+            }
+          ],
+          "synonyms": [
+            "continuity",
+            "stream"
+          ],
+          "antonyms": [
+            "interruption"
+          ],
+          "family": []
+        }
+      ],
+      "exercises": [
+        {
+          "id": "u07-v1",
+          "type": "match",
+          "q": "Ghép từ vựng Học tập & Đọc viết Unit 7 với nghĩa tiếng Việt:",
+          "pairs": [
+            [
+              "assignment",
+              "bài tập lớn / bài luận được giao"
+            ],
+            [
+              "tutorial",
+              "buổi phụ đạo nhóm nhỏ"
+            ],
+            [
+              "enrolment",
+              "sự ghi danh / sĩ số nhập học"
+            ],
+            [
+              "illiterate",
+              "mù chữ, không biết đọc viết"
+            ],
+            [
+              "under pressure",
+              "chịu áp lực"
+            ]
+          ],
+          "explanation": "Bộ từ vựng trọng tâm của Unit 7 (Literacy skills) cho cả Listening Section 3, Reading và Writing."
+        },
+        {
+          "id": "u07-v2",
+          "type": "mcq",
+          "q": "Chọn câu phân biệt ĐÚNG giữa \"rise\" (nội động từ) và \"raise\" (ngoại động từ):",
+          "opts": [
+            "Book borrowing rose sharply after the school raised its library budget.",
+            "Book borrowing raised sharply after the school rose its library budget.",
+            "The library rose book loans by 40% last year.",
+            "Unemployment rate was raised from 4% to 6%."
+          ],
+          "a": 0,
+          "explanation": "rise → rose (tự tăng, KHÔNG có tân ngữ: borrowing rose) vs. raise → raised (nâng cái gì lên, BẮT BUỘC có tân ngữ: raised its budget)."
+        },
+        {
+          "id": "u07-v3",
+          "type": "fill",
+          "q": "Đổi 2 tính từ sau sang TRẠNG TỪ đúng chính tả Unit 7: \"dramatic\" và \"steady\" (cách nhau dấu cách):",
+          "a": [
+            "dramatically steadily"
+          ],
+          "explanation": "Đuôi -ic → thêm -ally (dramatically); phụ âm + y → đổi y thành i + ly (steadily)."
+        },
+        {
+          "id": "u07-v4",
+          "type": "fill",
+          "q": "Đổi 2 tính từ sau sang TRẠNG TỪ: \"easy\" và \"logical\" (cách nhau dấu cách):",
+          "a": [
+            "easily logically"
+          ],
+          "explanation": "easy → easily (y → ily); logical → logically (đuôi -l thêm -ly thành 2 chữ l)."
+        },
+        {
+          "id": "u07-v5",
+          "type": "mcq",
+          "q": "Students who read daily ___ steady ___ and receive helpful ___ from teachers.",
+          "opts": [
+            "make / progress / feedback",
+            "do / progresses / feedbacks",
+            "make / a progress / a feedback",
+            "do / progress / feedback"
+          ],
+          "a": 0,
+          "explanation": "Collocation chuẩn: MAKE progress (không \"do\", không \"a\"); feedback là danh từ không đếm được [U]."
+        },
+        {
+          "id": "u07-v6",
+          "type": "mcq",
+          "q": "Many working adults ___ on evening literacy courses to ___ for better jobs.",
+          "opts": [
+            "enrol / qualify",
+            "attend / reduce",
+            "concentrate / flow",
+            "outline / decrease"
+          ],
+          "a": 0,
+          "explanation": "enrol on a course (đăng ký khóa học) và qualify for a job (đủ điều kiện cho công việc)."
+        },
+        {
+          "id": "u07-v7",
+          "type": "spot",
+          "q": "Chạm vào từ sai và chọn cách sửa đúng (Collocation Unit 7):",
+          "s": "First-year students have to attend to two history lectures every week.",
+          "w": 5,
+          "fix": [
+            "(bỏ \"to\")",
+            "at",
+            "in"
+          ],
+          "a": 0,
+          "explanation": "\"attend\" là ngoại động từ đi thẳng với danh từ: \"attend two history lectures\" (không có \"to\")."
+        },
+        {
+          "id": "u07-v8",
+          "type": "sort",
+          "q": "Phân loại trạng từ theo mức độ thay đổi trong Writing Task 1 (Mạnh/Nhanh vs. Nhẹ/Từ từ):",
+          "bins": [
+            "Mạnh / Nhanh",
+            "Nhẹ / Từ từ"
+          ],
+          "items": [
+            [
+              "dramatically",
+              0
+            ],
+            [
+              "slightly",
+              1
+            ],
+            [
+              "rapidly",
+              0
+            ],
+            [
+              "gently",
+              1
+            ],
+            [
+              "sharply",
+              0
+            ],
+            [
+              "steadily",
+              1
+            ]
+          ],
+          "explanation": "Mạnh/nhanh: dramatically, rapidly, sharply. Nhẹ/từ từ: slightly, gently, steadily."
+        }
+      ]
+    },
+    "grammar": {
+      "title": "Giới từ mô tả Biểu đồ (in/of/by/from...to/at) & Danh từ hóa",
+      "desc": "Dùng chính xác giới từ đi kèm động từ/danh từ xu hướng, chọn đúng thì Task 1 & cấu trúc There was a...",
+      "theory": [
+        {
+          "heading": "1. Giới từ mô tả Xu hướng & Số liệu (Cambridge Grammar U19)",
+          "summary": "Sai 1 giới từ (nhầm \"by\" với \"to\" hoặc \"of\" với \"in\") có thể làm sai lệch hoàn toàn số liệu bài Writing Task 1.",
+          "rules": [
+            {
+              "label": "Danh từ + in (chủ đề)  vs.  Danh từ + of (mức chênh lệch)",
+              "formula": "a rise / fall IN + [đối tượng]  |  an increase / drop OF + [lượng tăng/giảm]",
+              "good": "There was a sharp rise IN book borrowing, with an increase OF 60 books.",
+              "bad": "There was a sharp rise OF book borrowing, with an increase BY 60 books."
+            },
+            {
+              "label": "Động từ + by (mức tăng/giảm)  vs.  Động từ + to / at (mốc đạt tới)",
+              "formula": "rose/fell BY [lượng chênh] · rose/fell FROM A TO B · peaked AT [đỉnh] · stood AT [mức]",
+              "good": "Loans rose from 50 to 140 (an increase of 90), peaking at 140 in 2011, then fell by 60 to 80.",
+              "bad": "Loans rose to 90 and peaked to 140 in 2011."
+            }
+          ],
+          "tip": "Mẹo nhớ cực nhanh: Tăng/giảm THÊM bao nhiêu → Động từ + BY | Danh từ + OF. Chạm MỐC bao nhiêu → Động từ + TO (di chuyển tới) / AT (đứng tại/đạt đỉnh)."
+        },
+        {
+          "heading": "2. Danh từ hóa (Nominalisation · Cambridge Grammar U25) & Thì trong Task 1",
+          "summary": "Kết hợp xen kẽ cấu trúc Động từ + Trạng từ với cấu trúc Danh từ (There was a + Adj + Noun) giúp bài Line Graph đạt điểm GRA & LR vượt trội.",
+          "rules": [
+            {
+              "label": "Cặp cấu trúc biến đổi linh hoạt",
+              "formula": "S + V + Adv  ↔  There was a/an + Adj + N + in + S  ↔  S + saw/experienced a/an + Adj + N",
+              "good": "Girls' reading rose steadily. ↔ There was a steady rise in girls' reading.",
+              "bad": "There was a steadily rise in girls' reading."
+            },
+            {
+              "label": "Chọn đúng thì cho Task 1",
+              "formula": "Mở bài mô tả biểu đồ: Present simple · Xu hướng đã kết thúc (2009–2012): Past simple · Từ quá khứ tới nay: Present perfect",
+              "good": "The graph shows library loans. Between 2009 and 2012, boys' borrowing fluctuated.",
+              "bad": "Between 2009 and 2012, boys' borrowing fluctuates."
+            }
+          ],
+          "tip": "Chú ý loại từ: đi với ĐỘNG TỪ là TRẠNG TỪ (rose dramatically); đi với DANH TỪ là TÍNH TỪ (a dramatic rise)."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "u07-g1",
+          "type": "spot",
+          "q": "Chạm vào giới từ sai và chọn bản sửa chuẩn (đạt đỉnh):",
+          "s": "The number of books read by girls peaked to 140 in 2011.",
+          "w": 8,
+          "fix": [
+            "at",
+            "by",
+            "of"
+          ],
+          "a": 0,
+          "explanation": "Động từ \"peak\" (đạt đỉnh tại mốc) luôn đi với giới từ \"at\": peaked AT 140."
+        },
+        {
+          "id": "u07-g2",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi giới từ sau DANH TỪ xu hướng:",
+          "s": "There was a sharp fall by 40% in printed book sales.",
+          "w": 5,
+          "fix": [
+            "of",
+            "to",
+            "at"
+          ],
+          "a": 0,
+          "explanation": "Sau ĐỘNG TỪ dùng \"by\" (fell by 40%), nhưng sau DANH TỪ phải dùng \"of\" (a sharp fall OF 40%)."
+        },
+        {
+          "id": "u07-g3",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi dùng trạng từ thay vì tính từ trong cụm danh từ hóa:",
+          "s": "The school saw a dramatically increase in ebook downloads last year.",
+          "w": 4,
+          "fix": [
+            "dramatic",
+            "drama",
+            "dramaticallys"
+          ],
+          "a": 0,
+          "explanation": "Trước danh từ \"increase\" phải là TÍNH TỪ \"dramatic\" (a dramatic increase)."
+        },
+        {
+          "id": "u07-g4",
+          "type": "mcq",
+          "q": "Library loans by boys rose ___ 50 ___ 100 in 2011, representing an increase ___ 50 books.",
+          "opts": [
+            "from / to / of",
+            "between / to / by",
+            "from / at / in",
+            "by / to / of"
+          ],
+          "a": 0,
+          "explanation": "Động từ: rose FROM 50 TO 100; Danh từ chỉ mức tăng: an increase OF 50 books."
+        },
+        {
+          "id": "u07-g5",
+          "type": "mcq",
+          "q": "Between 2011 and 2012, the figure for girls dropped ___ 60, falling ___ 80 books.",
+          "opts": [
+            "by / to",
+            "of / at",
+            "to / by",
+            "in / from"
+          ],
+          "a": 0,
+          "explanation": "Giảm đi 60 (lượng chênh) → dropped BY 60; giảm xuống mốc 80 → falling TO 80."
+        },
+        {
+          "id": "u07-g6",
+          "type": "mcq",
+          "q": "There was a steady rise ___ adult enrolment ___ 2015 and 2020.",
+          "opts": [
+            "in / between",
+            "of / from",
+            "by / between",
+            "at / during"
+          ],
+          "a": 0,
+          "explanation": "a rise IN + [đối tượng] (adult enrolment) và between ... and ..."
+        },
+        {
+          "id": "u07-g7",
+          "type": "fill",
+          "q": "Điền 1 giới từ đúng (đứng ở mức): In 2009, the number of books read by girls stood ___ 25.",
+          "a": [
+            "at"
+          ],
+          "explanation": "stand at (quá khứ: stood at) + số liệu = đứng ở mức bao nhiêu."
+        },
+        {
+          "id": "u07-g8",
+          "type": "mcq",
+          "q": "Chọn câu viết lại dạng Danh từ hóa ĐÚNG cho: \"Online enrolments grew rapidly.\"",
+          "opts": [
+            "There was a rapid growth in online enrolments.",
+            "There was a rapidly growth of online enrolments.",
+            "There is a rapid grow in online enrolments.",
+            "Online enrolments had a rapid grew."
+          ],
+          "a": 0,
+          "explanation": "grew rapidly (V + Adv) ↔ There was a rapid growth in... (Adj + N + in)."
+        }
+      ]
+    },
+    "writing": {
+      "task": "task1",
+      "subType": "line_graph",
+      "title": "Writing Task 1 · Biểu đồ đường & Xu hướng (Line Graph)",
+      "minWords": 150,
+      "timeMins": 20,
+      "prompt": "The line graph below shows the number of books borrowed by boys and girls at Starmouth School library between 2009 and 2012. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "visual": {
+        "chart": {
+          "kind": "line",
+          "title": "Số sách mượn tại thư viện Starmouth School (2009–2012)",
+          "unit": "",
+          "labels": [
+            "2009",
+            "2010",
+            "2011",
+            "2012"
+          ],
+          "series": [
+            {
+              "name": "Boys (Nam)",
+              "color": "#2383e2",
+              "values": [
+                50,
+                75,
+                100,
+                140
+              ]
+            },
+            {
+              "name": "Girls (Nữ)",
+              "color": "#e0607e",
+              "values": [
+                25,
+                40,
+                140,
+                80
+              ]
+            }
+          ]
+        },
+        "table": {
+          "headers": [
+            "Năm",
+            "Boys (cuốn)",
+            "Girls (cuốn)"
+          ],
+          "rows": [
+            [
+              "2009",
+              "50",
+              "25"
+            ],
+            [
+              "2010",
+              "75",
+              "40"
+            ],
+            [
+              "2011",
+              "100",
+              "140 (đỉnh)"
+            ],
+            [
+              "2012",
+              "140 (đỉnh)",
+              "80"
+            ]
+          ]
+        }
+      },
+      "analysis": [
+        {
+          "label": "1. Nhìn tổng thể 2 đường (Overview)",
+          "detail": "Đường Boys tăng liên tục, đều đặn suốt 4 năm (50 → 140); đường Girls tăng vọt lên đỉnh 140 năm 2011 (vượt mặt Boys) nhưng lại tụt mạnh xuống 80 năm 2012."
+        },
+        {
+          "label": "2. Chọn mốc giao cắt & cực trị",
+          "detail": "Khởi điểm 2009 (Boys gấp đôi Girls: 50 vs 25); bước ngoặt 2011 (Girls đạt đỉnh 140, cao hơn Boys 40 cuốn); kết thúc 2012 (Boys vượt lại đạt đỉnh 140, Girls rơi còn 80)."
+        },
+        {
+          "label": "3. Phân đoạn sạch sẽ",
+          "detail": "Body 1: Mô tả xu hướng tăng đều của Boys (kết hợp V+Adv và There was a...). Body 2: Mô tả cú tăng sốc rồi giảm mạnh của Girls & so sánh với Boys."
+        },
+        {
+          "label": "4. Kiểm soát Giới từ & Thì",
+          "detail": "Quá khứ đơn (2009–2012) + bộ giới từ Unit 7: from ... to, by, of, in, peaked at, stood at."
+        }
+      ],
+      "outlineExercises": [
+        {
+          "id": "u07-w1",
+          "type": "mcq",
+          "q": "Câu Overview nào tóm tắt chính xác nhất diễn biến của 2 đường Boys & Girls?",
+          "opts": [
+            "Overall, boys' borrowing rose steadily throughout the period, whereas girls' reading increased dramatically to a peak in 2011 before falling sharply in 2012.",
+            "Overall, both boys and girls read fewer books every year from 2009 to 2012.",
+            "Overall, girls always read more books than boys in every single year.",
+            "Overall, boys read 50 books in 2009, 75 in 2010, 100 in 2011, and 140 in 2012."
+          ],
+          "a": 0,
+          "explanation": "Overview chuẩn so sánh 2 xu hướng trái ngược: một đường tăng đều xuyên suốt, một đường tăng vọt đạt đỉnh rồi tụt mạnh."
+        },
+        {
+          "id": "u07-w2",
+          "type": "mcq",
+          "q": "Câu nào mô tả bước nhảy của Girls từ 40 (2010) lên 140 (2011) đúng giới từ & ấn tượng nhất?",
+          "opts": [
+            "Between 2010 and 2011, there was a dramatic rise of 100 books in girls' loans, peaking at 140.",
+            "Between 2010 to 2011, girls' loans raised dramatically at 140.",
+            "From 2010 and 2011, there was a dramatically rise by 100 books.",
+            "In 2011, girls peaked to 140 books."
+          ],
+          "a": 0,
+          "explanation": "Kết hợp hoàn hảo: between ... and, a dramatic rise OF 100 IN ..., peaking AT 140."
+        },
+        {
+          "id": "u07-w3",
+          "type": "sort",
+          "q": "Phân loại các câu mô tả vào đúng đoạn (Body 1: Boys vs. Body 2: Girls & So sánh):",
+          "bins": [
+            "Body 1 (Boys)",
+            "Body 2 (Girls & So sánh)"
+          ],
+          "items": [
+            [
+              "Khởi đầu 50 cuốn năm 2009, tăng đều lên 75 (2010) và 100 (2011)",
+              0
+            ],
+            [
+              "Năm 2009 chỉ mượn 25 cuốn — bằng một nửa so với nam sinh",
+              1
+            ],
+            [
+              "Năm 2012 tiếp tục tăng thêm 40 cuốn lên đỉnh 140 cuốn",
+              0
+            ],
+            [
+              "Đạt đỉnh 140 năm 2011 rồi giảm mạnh 60 cuốn xuống còn 80 năm 2012",
+              1
+            ]
+          ],
+          "explanation": "Tách 2 đường thành 2 đoạn thân bài kèm câu so sánh đối chiếu giúp bài Line Graph rõ ràng và dễ đọc."
+        },
+        {
+          "id": "u07-w4",
+          "type": "order",
+          "q": "Sắp xếp thứ tự 4 đoạn cho bài Writing Task 1 Line Graph:",
+          "steps": [
+            "Introduction: Paraphrase đề (line graph illustrates library book loans by boys and girls, 2009–2012)",
+            "Overview: Boys tăng đều liên tục vs. Girls vọt lên đỉnh 2011 rồi giảm mạnh 2012",
+            "Body 1: Xu hướng tăng ổn định của Boys (50 → 75 → 100 → 140)",
+            "Body 2: Biến động mạnh của Girls (25 → 40 → 140 → 80) kèm so sánh với Boys"
+          ],
+          "explanation": "Thứ tự Intro → Overview → Body 1 → Body 2 là cấu trúc chuẩn điểm cao cho Task 1."
+        }
+      ],
+      "modelAnswer": {
+        "wordCount": 169,
+        "paragraphs": [
+          {
+            "role": "Introduction (Paraphrase đề)",
+            "text": "The line graph illustrates the number of books borrowed from Starmouth School library by male and female students over a four-year period from 2009 to 2012.",
+            "highlights": [
+              {
+                "phrase": "male and female students",
+                "note": "Paraphrase học thuật cho \"boys and girls\"."
+              }
+            ]
+          },
+          {
+            "role": "Overview (Tổng quan)",
+            "text": "Overall, borrowing among boys increased steadily throughout the entire period, ending at its highest level in 2012. In contrast, girls' reading experienced a dramatic surge to a peak in 2011 before falling sharply in the final year.",
+            "highlights": [
+              {
+                "phrase": "increased steadily throughout the entire period",
+                "note": "Động từ + trạng từ xu hướng chuẩn Unit 7."
+              },
+              {
+                "phrase": "experienced a dramatic surge to a peak in 2011",
+                "note": "Cụm danh từ hóa (Nominalisation) nâng band LR & GRA."
+              }
+            ]
+          },
+          {
+            "role": "Body 1 (Xu hướng của Boys)",
+            "text": "In 2009, boys borrowed 50 books, which was double the figure for girls. Over the next two years, there was a consistent rise of 25 books per year, taking male borrowing to 75 in 2010 and 100 in 2011. This upward trend continued in 2012, when boys' loans grew by 40 to reach a peak of 140 books.",
+            "highlights": [
+              {
+                "phrase": "a consistent rise of 25 books per year",
+                "note": "Dùng chuẩn giới từ \"of\" sau danh từ xu hướng."
+              },
+              {
+                "phrase": "grew by 40 to reach a peak of 140",
+                "note": "Kết hợp hoàn hảo \"by\" (mức tăng) và \"reach a peak of\" (mốc đỉnh)."
+              }
+            ]
+          },
+          {
+            "role": "Body 2 (Xu hướng của Girls & So sánh)",
+            "text": "Meanwhile, girls started lower at just 25 books in 2009 and rose slightly to 40 in 2010. Between 2010 and 2011, however, female borrowing jumped dramatically by 100 books, peaking at 140 and surpassing boys. Nevertheless, this figure dropped sharply by 60 in 2012, falling to 80 books.",
+            "highlights": [
+              {
+                "phrase": "jumped dramatically by 100 books, peaking at 140",
+                "note": "Chuẩn giới từ động từ: \"by\" cho khoảng tăng và \"at\" cho đỉnh."
+              },
+              {
+                "phrase": "dropped sharply by 60 ... falling to 80",
+                "note": "Phân biệt chính xác \"by\" (mức giảm) và \"to\" (mốc kết thúc)."
+              }
+            ]
+          }
+        ]
+      },
+      "checklist": [
+        "Đạt tối thiểu 150 từ và có đoạn Overview so sánh rõ 2 đường xu hướng?",
+        "Dùng xen kẽ ít nhất 2 câu Động từ + Trạng từ (rose steadily, dropped sharply) và 2 cụm Danh từ hóa (a dramatic surge, a consistent rise)?",
+        "Dùng đúng 100% giới từ xu hướng (in, of, by, from...to, peaked at)?",
+        "Không nhầm giữa \"rise\" (nội động từ) và \"raise\" (ngoại động từ)?",
+        "Soát chính tả trạng từ (dramatically, steadily, sharply, slightly) và dùng đúng thì Quá khứ đơn?"
+      ]
+    },
+    "boss": {
+      "title": "Boss Fight Unit 7 (Literacy Skills)",
+      "desc": "10 câu tổng hợp Word list Unit 7 · rise vs. raise · Giới từ xu hướng · Danh từ hóa & Line Graph",
+      "passRate": 0.7,
+      "items": [
+        {
+          "id": "u07-b1",
+          "type": "mcq",
+          "q": "Book loans ___ from 40 to 140 in 2011.",
+          "opts": [
+            "rose",
+            "raised",
+            "were risen",
+            "raise"
+          ],
+          "a": 0,
+          "explanation": "rise → rose (nội động từ, tự tăng, không chia bị động)."
+        },
+        {
+          "id": "u07-b2",
+          "type": "mcq",
+          "q": "There was a gradual increase ___ 15% ___ online enrolments.",
+          "opts": [
+            "of / in",
+            "by / of",
+            "to / in",
+            "in / of"
+          ],
+          "a": 0,
+          "explanation": "Danh từ: an increase OF [mức tăng] IN [đối tượng]."
+        },
+        {
+          "id": "u07-b3",
+          "type": "fill",
+          "q": "Điền 1 giới từ: Sales peaked ___ 55 million in 2019 before falling ___ 40 million. (gõ 2 giới từ cách nhau dấu cách)",
+          "a": [
+            "at to"
+          ],
+          "explanation": "peaked AT (đạt đỉnh tại) và falling TO (giảm xuống mốc)."
+        },
+        {
+          "id": "u07-b4",
+          "type": "fill",
+          "q": "Viết trạng từ đúng chính tả của \"dramatic\" và \"thorough\" (cách nhau dấu cách):",
+          "a": [
+            "dramatically thoroughly"
+          ],
+          "explanation": "dramatic → dramatically (-ic + ally); thorough → thoroughly."
+        },
+        {
+          "id": "u07-b5",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi danh từ không đếm được Unit 7:",
+          "s": "Our tutor always gives helpful feedbacks on every written assignment.",
+          "w": 5,
+          "fix": [
+            "feedback",
+            "a feedback",
+            "feedbacking"
+          ],
+          "a": 0,
+          "explanation": "feedback là danh từ không đếm được [U], không thêm -s."
+        },
+        {
+          "id": "u07-b6",
+          "type": "mcq",
+          "q": "Collocation nào ĐÚNG?",
+          "opts": [
+            "make steady progress",
+            "do steady progress",
+            "attend to a lecture",
+            "a dramatically fall"
+          ],
+          "a": 0,
+          "explanation": "make progress (không dùng do); attend a lecture (không to); a dramatic fall (tính từ)."
+        },
+        {
+          "id": "u07-b7",
+          "type": "mcq",
+          "q": "Từ nào nhấn trọng âm ở ÂM TIẾT THỨ 2 (Pronunciation Unit 7 — Word stress 2)?",
+          "opts": [
+            "enrolment",
+            "brochure",
+            "outline",
+            "feedback"
+          ],
+          "a": 0,
+          "explanation": "en-ROL-ment nhấn âm 2 (/ɪnˈrəʊl.mənt/), còn BRO-chure, OUT-line, FEED-back đều nhấn âm 1."
+        },
+        {
+          "id": "u07-b8",
+          "type": "mcq",
+          "q": "\"illiterate\" có nghĩa là gì?",
+          "opts": [
+            "không biết đọc và viết",
+            "đọc sách rất nhanh",
+            "đã tốt nghiệp đại học",
+            "thích đọc sách điện tử"
+          ],
+          "a": 0,
+          "explanation": "illiterate (adj): mù chữ (trái nghĩa với literate)."
+        },
+        {
+          "id": "u07-b9",
+          "type": "mcq",
+          "q": "Câu nào biến đổi sang Danh từ hóa (Nominalisation) ĐÚNG cho \"Costs fell slightly\"?",
+          "opts": [
+            "There was a slight fall in costs.",
+            "There was a slightly fall in costs.",
+            "There were a slight fall of costs.",
+            "Costs made a slightly fall."
+          ],
+          "a": 0,
+          "explanation": "There was a + Adj (slight) + Noun (fall) + in + S."
+        },
+        {
+          "id": "u07-b10",
+          "type": "mcq",
+          "q": "Câu nào mô tả biểu đồ quá khứ (2009–2012) chia đúng thì?",
+          "opts": [
+            "The graph shows that borrowing fell in 2012.",
+            "The graph showed that borrowing falls in 2012.",
+            "The graph shows that borrowing has fallen in 2012.",
+            "The graph showing borrowing fell in 2012."
+          ],
+          "a": 0,
+          "explanation": "Mô tả bản thân biểu đồ dùng Present simple (\"shows\"); sự kiện kết thúc ở năm 2012 dùng Past simple (\"fell\")."
+        }
+      ]
+    }
+  }
+}
