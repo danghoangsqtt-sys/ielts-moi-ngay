@@ -10,10 +10,10 @@
     "docs/brainstorm/session-2026-12-09.md",
     "docs/brainstorm/session-2026-12-09-lockscreen-vocab.md"
   ],
-  "current_phase": "15-today-dashboard-heatmap-quests",
+  "current_phase": "16-intro-splash-spotlight-tour",
   "current_task": "done",
-  "status": "v1.61.0_deployed",
-  "next_action": "Da hoan tat v1.61.0 (ielts-v90): Tong quan tu vung dau trang Hom nay, GitHub Green Heatmap 20 tuan, Bang Nhiem vu Game Ngay/Tuan/Thang + 5 moc Ruong.",
+  "status": "v1.62.0_ready",
+  "next_action": "Da hoan tat v1.62.0 (ielts-v91): Man hinh Loading mo man tua nhanh (nhan vat chibi duoi theo cho Shiba ngoam so) va Huong dan Spotlight 6 buoc + muc Huong dan trong Cai dat. Cho xac nhan day main.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",

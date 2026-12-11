@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.62.0 · 2026-12-11
+- **Màn hình Loading mở màn hoạt hình + Hướng dẫn Spotlight 6 bước (`js/intro-tour.js`, `app.js`, `styles.css`, `sw.js`)**:
+  - Thêm màn hình **Splash Loading mở màn tua nhanh (~1.38s)** vẽ bằng Canvas 2D Hi-DPI 60fps (chạy mượt cả ngoại tuyến, chạm bất kỳ đâu để bỏ qua ngay, phát 1 lần/phiên): nhân vật chính chibi cài bút chì trên tai, đeo balo nâu chạy đuổi theo chú chó Shiba Inu vàng đang ngoạm cuốn sổ học gáy xoắn kèm hiệu ứng bụi chân và thanh tiến độ.
+  - Thêm **Hướng dẫn sử dụng Spotlight 6 bước** (overlay tối khoét khung viền trắng ôm sát từng phần tử thật + mũi tên cong vẽ tay chỉ vào mục tiêu + *Bước X/6* + *"Chạm màn hình để tiếp tục"*): giới thiệu lần lượt Bài học & Từ vựng → Nhật ký GitHub → Bảng Nhiệm vụ Game → Nhân vật & 3 Phiên → Thanh điều hướng 5 khu vực → Cài đặt & Tiện ích.
+  - Tự kích hoạt hướng dẫn sau khi người mới tạo nhân vật, kèm nút **`❓ Hướng dẫn`** ngay đầu trang Hôm nay và mục **📖 Hướng dẫn & Giới thiệu nhanh** (xem lại Tour 6 bước & hoạt ảnh mở màn) trong Cài đặt.
+
 ## 1.61.0 · 2026-12-11
 - **Nâng cấp trang Hôm nay: Tổng quan Từ vựng trên cùng + GitHub Green Heatmap + Bảng Nhiệm vụ Game Ngày/Tuần/Tháng (`js/today-ui.js`, `app.js`, `styles.css`, `sw.js`)**:
   - Đưa khối **📚 Bài học & Từ vựng của bạn** lên ngay đầu trang Hôm nay (thẻ cần ôn, thẻ đã nhớ chắc, đang làm quen, từ khó ⭐, thanh tiến độ tổng kho, nút *Ôn ngay* & *Ôn Cấp Tốc U1–4*).

@@ -26,6 +26,7 @@ import { viewLadder, resetLadder } from './js/write-ladder.js';
 import { viewDaily, resetDaily } from './js/write-daily.js';
 import { qualityReportHTML, openGeminiGrader, openGeminiSpeaking } from './js/write-check.js';
 import { vocabTopCardHTML, githubHeatmapHTML, gameQuestBoardHTML, MONTHLY_QUESTS, monthKey } from './js/today-ui.js';
+import { showSplashLoader, startTour } from './js/intro-tour.js';
 import { startPulse, pulseBarHTML } from './js/pulse.js';
 import {
   cardMetaBadgesHTML, cardToolsHTML, deepCardSectionsHTML, hintTextOf,
@@ -210,7 +211,10 @@ async function viewToday(el) {
         <div class="sub">${todayLabel}</div>
       </div>
     </div>
-    ${pulseBarHTML()}
+    <div class="today-head-right">
+      <button type="button" class="tour-help-btn" id="openTourToday" title="Xem hướng dẫn sử dụng 6 bước">❓ Hướng dẫn</button>
+      ${pulseBarHTML()}
+    </div>
   </div>
   ${vocabTopCardHTML({ totalWords: wordCards.length, dueCount: due.length, freshCount: fresh.length, learned, inProgress, hard, lessonCount: lessonNames.length, activeLesson, sprintDone })}
   ${githubHeatmapHTML(log, streak(log))}
@@ -235,6 +239,7 @@ async function viewToday(el) {
   </div>`;
   $('#tdStudyNow') && ($('#tdStudyNow').onclick = () => go('review'));
   $('#openSprintToday') && ($('#openSprintToday').onclick = () => go('games', 'sprint', 'Ôn Cấp Tốc Unit 1–4'));
+  $('#openTourToday') && ($('#openTourToday').onclick = () => launchGuidedTour(true));
   el.querySelectorAll('[data-ghtip]').forEach((c) => {
     c.onclick = () => { const d = $('#ghDetail'); if (d) d.textContent = c.dataset.ghtip; };
   });
@@ -1388,12 +1393,13 @@ async function maybeProfileOnboarding() {
       </div>
     </div>`;
     bindProfileForm(d, draft, draw);
-    d.querySelector('#onbSkip').onclick = async () => { await setMeta('profileDone', true); d.remove(); };
+    d.querySelector('#onbSkip').onclick = async () => { await setMeta('profileDone', true); d.remove(); setTimeout(() => launchGuidedTour(false), 260); };
     d.querySelector('#onbSave').onclick = async () => {
       await saveHeroProfile(draft);
       d.remove();
       toast(`✨ Chào mừng ${draft.name || (draft.gender === 'female' ? 'Linh' : 'Lin')}!`);
-      render();
+      await render();
+      setTimeout(() => launchGuidedTour(false), 320);
     };
   };
   draw();
@@ -2872,7 +2878,21 @@ async function viewMore(el) {
   const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   el.innerHTML = `
-  <div class="section" style="margin-top:4px">Thêm bài học & Kế hoạch tuần</div>
+  <div class="section" style="margin-top:4px">📖 Hướng dẫn & Giới thiệu nhanh</div>
+  <div class="card" style="padding:12px 14px">
+    <p class="small" style="margin:0 0 8px"><b>IELTS Mỗi Ngày</b> giúp bạn học đều đặn như chơi game, lưu toàn bộ dữ liệu trực tiếp trên máy và dùng được cả khi ngoại tuyến:</p>
+    <ul class="small muted" style="margin:0 0 10px 18px;padding:0;line-height:1.55">
+      <li><b>Hôm nay:</b> Theo dõi số từ đến hạn, nhật ký xanh lá kiểu GitHub và hoàn thành nhiệm vụ Ngày / Tuần / Tháng để mở Rương thưởng.</li>
+      <li><b>Ôn tập & Trò chơi:</b> Thẻ SRS 4 tầng (kèm Video YouGlish & micro đọc thử), Chiến dịch Ôn Cấp Tốc Unit 1–4 và 5 minigame từ vựng.</li>
+      <li><b>Luyện tập:</b> Phòng Lab khẩu hình 44 âm IPA, lộ trình Viết từ gốc 6 Tầng và luyện Viết/Nói trực tiếp cùng <b>Google Gemini</b>.</li>
+    </ul>
+    <div class="row">
+      <button class="btn primary grow" id="startTourBtn">🧭 Xem hướng dẫn 6 bước</button>
+      <button class="btn grow" id="replaySplashBtn">🐾 Xem lại mở màn</button>
+    </div>
+  </div>
+
+  <div class="section">Thêm bài học & Kế hoạch tuần</div>
   <div class="callout blue"><div class="ci">📸</div><div class="grow small">Gửi ảnh bài học hoặc báo cáo tuần cho Claude. Dán đoạn mã JSON bài học hoặc kế hoạch tuần <code>{week, focus, quests, lessons}</code> vào ô dưới và bấm <b>Nhập</b>.</div></div>
   <textarea id="json" placeholder='{"lesson":"Unit 2","vocab":[...]} hoặc {"week":"${mondayOf()}","focus":["lis","wri"],"quests":[...]}'></textarea>
   <div class="row" style="margin-top:8px"><button class="btn primary grow" id="doImport">Nhập</button>
@@ -2959,6 +2979,8 @@ async function viewMore(el) {
     }
     catch (e) { toast('Lỗi khi nhập: ' + e.message, 4000); }
   };
+  $('#startTourBtn') && ($('#startTourBtn').onclick = () => launchGuidedTour(true));
+  $('#replaySplashBtn') && ($('#replaySplashBtn').onclick = () => showSplashLoader(true));
   $('#doImport').onclick = () => doImport($('#json').value);
   $('#file').onchange = async (e) => { const f = e.target.files[0]; if (f) doImport(await f.text()); };
   $('#restore').onchange = async (e) => { const f = e.target.files[0]; if (f) { await doImport(await f.text()); render(); } };
@@ -3044,8 +3066,24 @@ async function viewGallery(el) {
   });
 }
 
+/* ---------------- Hướng dẫn Spotlight 6 bước ---------------- */
+async function launchGuidedTour(force = false) {
+  await startTour({
+    force,
+    ensureToday: async () => {
+      if (state.tab !== 'today' || state.sub) {
+        state.tab = 'today'; state.sub = null; state.subTitle = '';
+        await render();
+      }
+      window.scrollTo(0, 0);
+    },
+    onDone: () => toast('🎉 Đã hoàn tất hướng dẫn! Chúc bạn học IELTS thật vui mỗi ngày.', 3200),
+  });
+}
+
 /* ---------------- Khởi động ---------------- */
 async function boot() {
+  showSplashLoader();
   printBanner();
   try { screen.orientation?.unlock?.(); } catch { }
   try { await navigator.storage?.persist?.(); } catch { }
