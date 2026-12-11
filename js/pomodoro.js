@@ -7,6 +7,7 @@ import { POMO_TRACKS, getAudioState, startTrack, toggleAudio, setVolume, duckAud
 const POMO_DEFAULT = {
   workMin: 25,
   breakMin: 5,
+  scene: 'auto', // auto (06:00-17:59 sáng, 18:00-05:59 tối) | day | night
   weather: 'firefly', // off | rain | snow | leaf | firefly
   track: '01-morning-piano',
   repeatOne: false,
@@ -16,6 +17,16 @@ const POMO_DEFAULT = {
   minutesTotal: 0,
   byDay: {},
 };
+
+const SCENES = {
+  day: { video: './img/pomodoro/study-loop.mp4', poster: './img/pomodoro/study-poster.webp' },
+  night: { video: './img/pomodoro/study-night-loop.mp4', poster: './img/pomodoro/study-night-poster.webp' },
+};
+function resolveSceneKey(pref = 'auto') {
+  if (pref === 'day' || pref === 'night') return pref;
+  const h = new Date().getHours();
+  return (h >= 18 || h < 6) ? 'night' : 'day';
+}
 
 const WEATHERS = [
   { id: 'off', icon: '🚫', label: 'Tắt hiệu ứng' },
@@ -115,6 +126,7 @@ export async function openPomodoro({ onClose } = {}) {
     await setMeta('pomodoro', {
       workMin: st.workMin,
       breakMin: st.breakMin,
+      scene: st.scene || 'auto',
       weather: st.weather,
       track: st.track,
       repeatOne: !!st.repeatOne,
@@ -127,13 +139,15 @@ export async function openPomodoro({ onClose } = {}) {
   };
 
   const reduceMotionInit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const initSceneKey = resolveSceneKey(st.scene);
+  const initScene = SCENES[initSceneKey];
   const root = document.createElement('div');
   root.className = 'pomo-overlay';
   root.id = 'pomoOverlay';
   root.innerHTML = `
   <div class="pomo-bg-wrap">
-    <img class="pomo-bg-img" id="pomoPoster" src="./img/pomodoro/study-poster.webp" alt="Nhân vật đang ngồi học bài cùng Shiba">
-    <video class="pomo-bg-vid" id="pomoVid" src="./img/pomodoro/study-loop.mp4" poster="./img/pomodoro/study-poster.webp" autoplay loop muted playsinline preload="auto" ${reduceMotionInit ? 'hidden' : ''}></video>
+    <img class="pomo-bg-img" id="pomoPoster" src="${initScene.poster}" alt="Nhân vật đang ngồi học bài cùng Shiba">
+    <video class="pomo-bg-vid" id="pomoVid" src="${initScene.video}" poster="${initScene.poster}" autoplay loop muted playsinline preload="auto" ${reduceMotionInit ? 'hidden' : ''}></video>
     <div class="pomo-scrim"></div>
     <canvas class="pomo-fx" id="pomoFxCanvas" aria-hidden="true"></canvas>
   </div>
@@ -218,6 +232,7 @@ export async function openPomodoro({ onClose } = {}) {
 
     <div class="pomo-bottom">
       <div class="pomo-weather" id="pomoWeatherBar">
+        <button type="button" class="pomo-wbtn" id="pomoSceneBtn" title="Đổi cảnh Sáng / Tối / Tự động" aria-label="Đổi cảnh Sáng hoặc Tối">🌓</button>
         ${WEATHERS.map((w) => `<button type="button" class="pomo-wbtn ${st.weather === w.id ? 'active' : ''}" data-w="${w.id}" title="${esc(w.label)}" aria-label="${esc(w.label)}">${w.icon}</button>`).join('')}
         <button type="button" class="pomo-wbtn ${noteOpen ? 'active' : ''}" id="pomoNoteToggle" title="Ẩn/hiện thẻ ghi chú" aria-label="Thẻ ghi chú">📝</button>
       </div>
@@ -242,9 +257,30 @@ export async function openPomodoro({ onClose } = {}) {
 
   const $r = (s) => root.querySelector(s);
   const bgVid = $r('#pomoVid');
+  const bgPoster = $r('#pomoPoster');
   if (bgVid && !reduceMotionInit) {
     bgVid.onerror = () => { bgVid.hidden = true; };
     bgVid.play().catch(() => {});
+  }
+
+  function applyScene(showToast = false) {
+    const key = resolveSceneKey(st.scene);
+    const sc = SCENES[key];
+    const btn = $r('#pomoSceneBtn');
+    const ic = st.scene === 'day' ? '☀️' : st.scene === 'night' ? '🌙' : '🌓';
+    const label = st.scene === 'day' ? 'Cảnh Ban ngày' : st.scene === 'night' ? 'Cảnh Buổi tối' : `Tự động (${key === 'night' ? 'Buổi tối' : 'Ban ngày'})`;
+    if (btn) { btn.textContent = ic; btn.title = label; btn.classList.toggle('active', st.scene !== 'auto'); }
+    if (bgPoster) { bgPoster.src = sc.poster; bgPoster.hidden = false; }
+    if (bgVid && !reduceMotionInit) {
+      bgVid.poster = sc.poster;
+      if (!bgVid.getAttribute('src')?.endsWith(sc.video.slice(1))) {
+        bgVid.src = sc.video;
+        bgVid.load();
+      }
+      bgVid.hidden = false;
+      bgVid.play().catch(() => {});
+    }
+    if (showToast) toast(`${ic} ${label}`);
   }
   const ringFg = $r('#pomoRingFg');
   const CIRC = 2 * Math.PI * 106;
@@ -677,6 +713,14 @@ export async function openPomodoro({ onClose } = {}) {
     updateTimerUI();
   };
 
+  $r('#pomoSceneBtn').onclick = () => {
+    const order = ['auto', 'day', 'night'];
+    st.scene = order[(order.indexOf(st.scene || 'auto') + 1) % order.length];
+    saveSt();
+    haptic(8);
+    applyScene(true);
+  };
+
   root.querySelectorAll('[data-w]').forEach((b) => {
     b.onclick = () => {
       st.weather = b.dataset.w;
@@ -701,6 +745,7 @@ export async function openPomodoro({ onClose } = {}) {
     b.onclick = () => { st.noteColor = b.dataset.nc; saveSt(); haptic(6); updateNoteUI(); };
   });
 
+  applyScene(false);
   updateStatUI();
   updateMusicUI();
   updateNoteUI();

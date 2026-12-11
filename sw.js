@@ -1,5 +1,5 @@
 // Service worker: chạy offline + thông báo Từ vựng Màn hình khóa tương tác (Phase 9 · v1.53.0).
-const VERSION = 'ielts-v97';
+const VERSION = 'ielts-v98';
 // Gói hình game lưu ở kho riêng: đổi mã app (VERSION) không phải tải lại hình. Sửa hình thì tăng số này.
 const ASSET_CACHE = 'ielts-assets-v6';
 // Kho âm thanh Neural HD & nhạc Lofi Pomodoro lưu bền vững qua các bản cập nhật app
@@ -17,7 +17,7 @@ const ASSETS = [
   './js/world3d.js', './js/td3d.js', './js/td/map.js', './js/td/quiz.js', './js/sprint.js', './js/ipa-data.js', './js/ipa3d.js', './js/w3d/scenery.js', './js/w3d/input.js', './js/w3d/actors.js', './js/w3d/gear.js', './js/w3d/npcs.js', './js/w3d/looks.js', './js/w3d/fx.js', './js/w3d/puzzles.js', './js/w3d/adventure.js', './js/w3d/advmap.js', './js/w3d/beasts.js', './js/w3d/realms.js', './js/w3d/ambient.js', './js/w3d/sandbox.js', './js/w3d/story.js', './js/about.js', './world3d.css',
   './vendor/three/three.module.min.js', './vendor/three/three.core.js', './vendor/three/addons/utils/BufferGeometryUtils.js', './vendor/three/addons/loaders/GLTFLoader.js', './vendor/three/addons/utils/SkeletonUtils.js',
   './icons/favicon-64.png', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/badge-96.png',
-  './img/splash-boy.webp', './img/splash-shiba.webp', './img/splash-loop.webp', './img/pomodoro/study-poster.webp', './img/pomodoro/study-loop.mp4',
+  './img/splash-boy.webp', './img/splash-shiba.webp', './img/splash-loop.webp', './img/pomodoro/study-poster.webp', './img/pomodoro/study-loop.mp4', './img/pomodoro/study-night-poster.webp', './img/pomodoro/study-night-loop.mp4',
   './assets/fonts/patrick-hand-vietnamese.woff2', './assets/fonts/patrick-hand-latin.woff2',
   './data/sample-lesson.json', './data/sample-weekplan.json', './data/tests.json', './data/writing.json', './data/speaking.json', './data/sprint-u14.json', './data/sprint-u14-vocab.json', './data/curriculum/index.json', './data/vocab/index.json', './data/grammar/ch1.json', './data/grammar/ch2.json', './data/grammar/ch3.json', './data/grammar/ch4.json', './data/grammar/ch5.json', './data/grammar/ch6.json', './data/reading/a2.json', './data/reading/b1.json', './data/reading/b2.json', './data/writing/build.json', './data/writing/ladder.json', './data/writing/daily.json', './data/listening/a2.json', './data/listening/b1.json', './data/listening/b2.json', './data/speaking/pack.json',
   './img/hero/hero-01.webp', './img/hero/hero-02.webp', './img/hero/hero-03.webp', './img/hero/hero-04.webp', './img/hero/hero-05.webp',

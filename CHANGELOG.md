@@ -2,6 +2,11 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.64.3 · 2026-12-11
+- **Chế độ Cảnh Sáng / Buổi Tối / Tự Động cho Đồng hồ Pomodoro (`img/pomodoro/study-night-loop.mp4`, `img/pomodoro/study-night-poster.webp`, `js/pomodoro.js`, `sw.js`)**:
+  - Nén tối ưu `video buoi toi poromodo.gif` (`3.26 MB`) → **`study-night-loop.mp4` (`146 KB`, giảm 95.5%)** + poster WebP (`43 KB`), cache offline 100% trong `sw.js` (`ielts-v98`).
+  - Mặc định **`🌓 Tự động`** theo giờ máy (`06:00–17:59` cảnh nắng sáng, `18:00–05:59` cảnh ánh trăng buổi tối), kèm nút chuyển nhanh **`🌓 / ☀️ / 🌙`** ngay trên thanh hiệu ứng Pomodoro.
+
 ## 1.64.2 · 2026-12-11
 - **Thư viện 10 bản nhạc Lofi/Piano/Mưa (3–6 phút · CC0 Public Domain) + Tiếng ồn trắng cho Pomodoro (`assets/audio/pomo/*.mp3`, `js/pomo-audio.js`, `js/pomodoro.js`, `sw.js`)**:
   - Bổ sung 10 bản nhạc nền chất lượng cao 100% CC0 từ *Open Lo-Fi* (chuẩn hoá `-16 LUFS`, 64 kbps stereo, dài 3:04–5:55): *Phím Đàn Buổi Sáng, Cơn Mưa Sau Giờ Học, Vở Ghi Chép & Cà Phê, Góc Thư Viện Yên Tĩnh, Đèn Lồng & Mưa Đêm, Tách Trà Sương Sớm, Bên Lò Sưởi Ấm, Những Giờ Trôi Nhẹ, Ánh Đèn Bàn Đêm Khuya, Mùa Thu Ngoài Cửa Sổ*.
