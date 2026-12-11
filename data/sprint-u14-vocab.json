@@ -5,138 +5,3321 @@
       "unitId": "u1",
       "lesson": "Complete IELTS · Unit 1: Great places to be",
       "vocab": [
-        { "word": "access", "ipa": "/ˈæk.ses/", "pos": "n [U]", "meaning": "quyền tiếp cận, sự truy cập", "example": "Many rural areas still lack access to clean drinking water.", "example_vi": "Nhiều vùng nông thôn vẫn thiếu quyền tiếp cận nước sạch.", "synonyms": ["entry", "availability"], "note": "Danh từ không đếm được [U]; đi với giới từ 'to': have access to sth." },
-        { "word": "have access to", "ipa": "/hæv ˈæk.ses tuː/", "pos": "vp", "meaning": "có quyền tiếp cận / sử dụng cái gì", "example": "City residents usually have access to better healthcare facilities.", "example_vi": "Cư dân thành phố thường tiếp cận được cơ sở y tế tốt hơn.", "synonyms": ["be able to use"], "note": "Collocation ăn điểm cao cho Writing Task 2." },
-        { "word": "conclude", "ipa": "/kənˈkluːd/", "pos": "v", "meaning": "kết luận, đi đến kết luận", "example": "Researchers concluded that green parks improve mental health.", "example_vi": "Các nhà nghiên cứu kết luận rằng công viên xanh cải thiện sức khỏe tinh thần.", "synonyms": ["decide", "determine"] },
-        { "word": "conduct research", "ipa": "/kənˈdʌkt rɪˈsɜːtʃ/", "pos": "vp", "meaning": "tiến hành nghiên cứu", "example": "Scientists conducted research on urban living conditions.", "example_vi": "Các nhà khoa học tiến hành nghiên cứu về điều kiện sống đô thị.", "synonyms": ["carry out research"], "note": "Không dùng 'make research' — dùng conduct / carry out research." },
-        { "word": "consume", "ipa": "/kənˈsjuːm/", "pos": "v", "meaning": "tiêu thụ, sử dụng (năng lượng, thực phẩm)", "example": "Large cities consume huge amounts of electricity every day.", "example_vi": "Các thành phố lớn tiêu thụ lượng điện khổng lồ mỗi ngày.", "synonyms": ["use", "use up"], "note": "Paraphrase chuẩn trong Reading: uses = consumes." },
-        { "word": "crime rate", "ipa": "/ˈkraɪm reɪt/", "pos": "n", "meaning": "tỷ lệ tội phạm", "example": "A low crime rate makes a neighbourhood attractive to families.", "example_vi": "Tỷ lệ tội phạm thấp khiến khu dân cư hấp dẫn với các gia đình.", "synonyms": ["level of crime"] },
-        { "word": "culture", "ipa": "/ˈkʌl.tʃər/", "pos": "n", "meaning": "văn hóa", "example": "Visitors come to Edinburgh to experience its rich culture.", "example_vi": "Du khách đến Edinburgh để trải nghiệm nền văn hóa phong phú." },
-        { "word": "diverse", "ipa": "/daɪˈvɜːs/", "pos": "adj", "meaning": "đa dạng, phong phú", "example": "London is famous for its culturally diverse population.", "example_vi": "London nổi tiếng với dân số đa dạng văn hóa.", "synonyms": ["varied", "mixed"] },
-        { "word": "environment", "ipa": "/ɪnˈvaɪ.rən.mənt/", "pos": "n", "meaning": "môi trường", "example": "Industrial growth can harm the natural environment.", "example_vi": "Tăng trưởng công nghiệp có thể gây hại cho môi trường tự nhiên.", "synonyms": ["surroundings"] },
-        { "word": "feature", "ipa": "/ˈfiː.tʃər/", "pos": "n", "meaning": "đặc điểm, nét nổi bật", "example": "Friendly local people are the city's best feature.", "example_vi": "Người dân địa phương thân thiện là đặc điểm tuyệt nhất của thành phố.", "synonyms": ["characteristic", "quality"] },
-        { "word": "grow up", "ipa": "/ɡrəʊ ʌp/", "pos": "vp", "meaning": "lớn lên, trưởng thành", "example": "I grew up in a quiet coastal town.", "example_vi": "Tôi lớn lên ở một thị trấn ven biển yên tĩnh." },
-        { "word": "ignore", "ipa": "/ɪɡˈnɔːr/", "pos": "v", "meaning": "phớt lờ, bỏ qua", "example": "Governments cannot ignore the housing shortage.", "example_vi": "Chính phủ không thể phớt lờ tình trạng thiếu nhà ở.", "synonyms": ["don't pay attention to", "neglect"], "note": "Paraphrase chuẩn Reading: don't pay attention to = ignore." },
-        { "word": "impact", "ipa": "/ˈɪm.pækt/", "pos": "n", "meaning": "tác động, ảnh hưởng mạnh", "example": "Tourism has a positive impact on the local economy.", "example_vi": "Du lịch có tác động tích cực đến kinh tế địa phương.", "synonyms": ["effect", "influence"], "note": "Paraphrase chuẩn Reading: effect = impact." },
-        { "word": "income", "ipa": "/ˈɪŋ.kʌm/", "pos": "n", "meaning": "thu nhập", "example": "People move to big cities to earn a higher income.", "example_vi": "Mọi người chuyển lên thành phố lớn để có thu nhập cao hơn.", "synonyms": ["earnings", "salary"] },
-        { "word": "industrial", "ipa": "/ɪnˈdʌs.tri.əl/", "pos": "adj", "meaning": "thuộc công nghiệp", "example": "Air quality is often worse in heavily industrial areas.", "example_vi": "Chất lượng không khí thường tệ hơn ở các khu công nghiệp nặng." },
-        { "word": "influence", "ipa": "/ˈɪn.flu.əns/", "pos": "v", "meaning": "ảnh hưởng, tác động đến", "example": "Weather strongly influences people's daily lifestyle.", "example_vi": "Thời tiết ảnh hưởng mạnh đến lối sống hằng ngày của con người.", "synonyms": ["affect"] },
-        { "word": "inhabitants", "ipa": "/ɪnˈhæb.ɪ.tənts/", "pos": "n plural", "meaning": "cư dân, người dân sinh sống", "example": "Edinburgh's friendly inhabitants welcome tourists warmly.", "example_vi": "Cư dân thân thiện của Edinburgh chào đón du khách nồng hậu.", "synonyms": ["populations", "citizens", "residents"], "note": "Paraphrase kinh điển Unit 1: inhabitants = populations = citizens." },
-        { "word": "landscape", "ipa": "/ˈlænd.skeɪp/", "pos": "n", "meaning": "phong cảnh, cảnh quan", "example": "Nepal attracts travellers with its dramatic mountain landscape.", "example_vi": "Nepal thu hút du khách với cảnh quan núi non hùng vĩ.", "synonyms": ["scenery"] },
-        { "word": "lifestyle", "ipa": "/ˈlaɪf.staɪl/", "pos": "n", "meaning": "lối sống", "example": "Many people prefer a relaxed rural lifestyle.", "example_vi": "Nhiều người thích lối sống nông thôn thư thái.", "synonyms": ["way of life"], "note": "Paraphrase chuẩn: lifestyle = way of life." },
-        { "word": "local", "ipa": "/ˈləʊ.kəl/", "pos": "n / adj", "meaning": "người địa phương / thuộc địa phương", "example": "We asked a local for directions to the museum.", "example_vi": "Chúng tôi hỏi một người địa phương đường đến bảo tàng." },
-        { "word": "measurement", "ipa": "/ˈmeʒ.ə.mənt/", "pos": "n", "meaning": "phép đo, chỉ số đo lường", "example": "Accurate measurement of air quality helps protect public health.", "example_vi": "Đo lường chính xác chất lượng không khí giúp bảo vệ sức khỏe cộng đồng." },
-        { "word": "nutrition", "ipa": "/njuːˈtrɪʃ.ən/", "pos": "n [U]", "meaning": "dinh dưỡng", "example": "Good nutrition is essential for growing children.", "example_vi": "Dinh dưỡng tốt rất cần thiết cho trẻ đang lớn." },
-        { "word": "outcome", "ipa": "/ˈaʊt.kʌm/", "pos": "n", "meaning": "kết quả, hệ quả", "example": "The survey produced a surprising outcome.", "example_vi": "Cuộc khảo sát cho ra một kết quả bất ngờ.", "synonyms": ["result"] },
-        { "word": "rank", "ipa": "/ræŋk/", "pos": "v", "meaning": "xếp hạng", "example": "The magazine ranks the world's most liveable cities every year.", "example_vi": "Tạp chí xếp hạng các thành phố đáng sống nhất thế giới mỗi năm.", "synonyms": ["list", "rate"], "note": "Paraphrase chuẩn Reading: lists = ranks." },
-        { "word": "reaction", "ipa": "/riˈæk.ʃən/", "pos": "n", "meaning": "phản ứng", "example": "The public reaction to the new park was very positive.", "example_vi": "Phản ứng của công chúng với công viên mới rất tích cực.", "synonyms": ["response"] },
-        { "word": "reputation", "ipa": "/ˌrep.juˈteɪ.ʃən/", "pos": "n", "meaning": "danh tiếng", "example": "The city has a reputation for world-class arts festivals.", "example_vi": "Thành phố có danh tiếng về các lễ hội nghệ thuật đẳng cấp.", "synonyms": ["be known for"], "note": "Paraphrase: has a reputation for = is known for." },
-        { "word": "resources", "ipa": "/rɪˈzɔː.sɪz/", "pos": "n plural", "meaning": "tài nguyên, nguồn lực", "example": "Countries must manage their natural resources carefully.", "example_vi": "Các quốc gia phải quản lý tài nguyên thiên nhiên cẩn thận." },
-        { "word": "short of", "ipa": "/ʃɔːt əv/", "pos": "adjp", "meaning": "thiếu, không đủ", "example": "The town is short of affordable housing for young workers.", "example_vi": "Thị trấn đang thiếu nhà ở giá hợp lý cho lao động trẻ.", "synonyms": ["have little", "lack"], "note": "Paraphrase Reading: have little = be short of." },
-        { "word": "status", "ipa": "/ˈsteɪ.təs/", "pos": "n", "meaning": "địa vị, vị thế", "example": "Owning a house is often seen as a symbol of social status.", "example_vi": "Sở hữu nhà thường được xem là biểu tượng địa vị xã hội." },
-        { "word": "suburban", "ipa": "/səˈbɜː.bən/", "pos": "adj", "meaning": "thuộc ngoại ô", "example": "Suburban areas are usually quieter than the city centre.", "example_vi": "Khu ngoại ô thường yên tĩnh hơn trung tâm thành phố." },
-        { "word": "surround", "ipa": "/səˈraʊnd/", "pos": "v", "meaning": "bao quanh", "example": "Green hills surround the entire valley.", "example_vi": "Những ngọn đồi xanh bao quanh cả thung lũng." },
-        { "word": "tend to be", "ipa": "/tend tuː biː/", "pos": "vp", "meaning": "có xu hướng là", "example": "Big cities tend to be crowded and expensive.", "example_vi": "Thành phố lớn có xu hướng đông đúc và đắt đỏ.", "synonyms": ["are usually", "often are"] }
-      ]
+        {
+          "word": "access",
+          "ipa": "/ˈæk.ses/",
+          "pos": "n [U]",
+          "meaning": "quyền tiếp cận, sự truy cập",
+          "example": "Many rural areas still lack access to clean drinking water.",
+          "example_vi": "Nhiều vùng nông thôn vẫn thiếu quyền tiếp cận nước sạch.",
+          "synonyms": [
+            "entry",
+            "availability"
+          ],
+          "note": "Danh từ không đếm được [U]; đi với giới từ 'to': have access to sth.",
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Danh từ không đếm được",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Danh từ không đếm được [U]; đi với giới từ 'to': have access to sth.",
+          "examples": [
+            {
+              "en": "Many rural areas still lack access to clean drinking water.",
+              "vi": "Nhiều vùng nông thôn vẫn thiếu quyền tiếp cận nước sạch."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "have access to",
+          "ipa": "/hæv ˈæk.ses tuː/",
+          "pos": "vp",
+          "meaning": "có quyền tiếp cận / sử dụng cái gì",
+          "example": "City residents usually have access to better healthcare facilities.",
+          "example_vi": "Cư dân thành phố thường tiếp cận được cơ sở y tế tốt hơn.",
+          "synonyms": [
+            "be able to use"
+          ],
+          "note": "Collocation ăn điểm cao cho Writing Task 2.",
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "academic",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Collocation ăn điểm cao cho Writing Task 2.",
+          "examples": [
+            {
+              "en": "City residents usually have access to better healthcare facilities.",
+              "vi": "Cư dân thành phố thường tiếp cận được cơ sở y tế tốt hơn."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "conclude",
+          "ipa": "/kənˈkluːd/",
+          "pos": "v",
+          "meaning": "kết luận, đi đến kết luận",
+          "example": "Researchers concluded that green parks improve mental health.",
+          "example_vi": "Các nhà nghiên cứu kết luận rằng công viên xanh cải thiện sức khỏe tinh thần.",
+          "synonyms": [
+            "decide",
+            "determine"
+          ],
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ).",
+          "examples": [
+            {
+              "en": "Researchers concluded that green parks improve mental health.",
+              "vi": "Các nhà nghiên cứu kết luận rằng công viên xanh cải thiện sức khỏe tinh thần."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "conduct research",
+          "ipa": "/kənˈdʌkt rɪˈsɜːtʃ/",
+          "pos": "vp",
+          "meaning": "tiến hành nghiên cứu",
+          "example": "Scientists conducted research on urban living conditions.",
+          "example_vi": "Các nhà khoa học tiến hành nghiên cứu về điều kiện sống đô thị.",
+          "synonyms": [
+            "carry out research"
+          ],
+          "note": "Không dùng 'make research' — dùng conduct / carry out research.",
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "academic",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Không dùng 'make research' — dùng conduct / carry out research.",
+          "examples": [
+            {
+              "en": "Scientists conducted research on urban living conditions.",
+              "vi": "Các nhà khoa học tiến hành nghiên cứu về điều kiện sống đô thị."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "consume",
+          "ipa": "/kənˈsjuːm/",
+          "pos": "v",
+          "meaning": "tiêu thụ, sử dụng (năng lượng, thực phẩm)",
+          "example": "Large cities consume huge amounts of electricity every day.",
+          "example_vi": "Các thành phố lớn tiêu thụ lượng điện khổng lồ mỗi ngày.",
+          "synonyms": [
+            "use",
+            "use up"
+          ],
+          "note": "Paraphrase chuẩn trong Reading: uses = consumes.",
+          "img": "🔌",
+          "level": "B1",
+          "posVi": "Ngoại động từ",
+          "register": "neutral",
+          "usage": "Động từ chỉ việc dùng hết năng lượng, thức ăn hay tài nguyên; danh từ là 'consumption'.",
+          "ieltsUse": "Dùng thay cho 'use' để trang trọng hơn trong Writing Task 1 và 2.",
+          "pitfall": "Paraphrase chuẩn trong Reading: uses = consumes.",
+          "examples": [
+            {
+              "en": "Large cities consume huge amounts of electricity every day.",
+              "vi": "Các thành phố lớn tiêu thụ lượng điện khổng lồ mỗi ngày."
+            },
+            {
+              "en": "Air conditioners consume a great deal of electricity.",
+              "vi": "Máy điều hòa tiêu thụ rất nhiều điện."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "consume energy",
+              "vi": "tiêu thụ năng lượng"
+            },
+            {
+              "phrase": "consume resources",
+              "vi": "tiêu thụ tài nguyên"
+            }
+          ],
+          "antonyms": [
+            "produce",
+            "conserve"
+          ],
+          "family": [
+            "consumption (n)",
+            "consumer (n)"
+          ]
+        },
+        {
+          "word": "crime rate",
+          "ipa": "/ˈkraɪm reɪt/",
+          "pos": "n",
+          "meaning": "tỷ lệ tội phạm",
+          "example": "A low crime rate makes a neighbourhood attractive to families.",
+          "example_vi": "Tỷ lệ tội phạm thấp khiến khu dân cư hấp dẫn với các gia đình.",
+          "synonyms": [
+            "level of crime"
+          ],
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ).",
+          "examples": [
+            {
+              "en": "A low crime rate makes a neighbourhood attractive to families.",
+              "vi": "Tỷ lệ tội phạm thấp khiến khu dân cư hấp dẫn với các gia đình."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "culture",
+          "ipa": "/ˈkʌl.tʃər/",
+          "pos": "n",
+          "meaning": "văn hóa",
+          "example": "Visitors come to Edinburgh to experience its rich culture.",
+          "example_vi": "Du khách đến Edinburgh để trải nghiệm nền văn hóa phong phú.",
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ).",
+          "examples": [
+            {
+              "en": "Visitors come to Edinburgh to experience its rich culture.",
+              "vi": "Du khách đến Edinburgh để trải nghiệm nền văn hóa phong phú."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "diverse",
+          "ipa": "/daɪˈvɜːs/",
+          "pos": "adj",
+          "meaning": "đa dạng, phong phú",
+          "example": "London is famous for its culturally diverse population.",
+          "example_vi": "London nổi tiếng với dân số đa dạng văn hóa.",
+          "synonyms": [
+            "varied",
+            "mixed"
+          ],
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Tính từ).",
+          "examples": [
+            {
+              "en": "London is famous for its culturally diverse population.",
+              "vi": "London nổi tiếng với dân số đa dạng văn hóa."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "environment",
+          "ipa": "/ɪnˈvaɪ.rən.mənt/",
+          "pos": "n",
+          "meaning": "môi trường",
+          "example": "Industrial growth can harm the natural environment.",
+          "example_vi": "Tăng trưởng công nghiệp có thể gây hại cho môi trường tự nhiên.",
+          "synonyms": [
+            "surroundings"
+          ],
+          "img": "🌍",
+          "level": "B1",
+          "posVi": "Danh từ đếm được",
+          "register": "neutral",
+          "usage": "Tự nhiên xung quanh con người; 'the environment' luôn có 'the' khi nói về môi trường tự nhiên chung.",
+          "ieltsUse": "Từ cực kỳ cao tần trong Task 2, nên viết đúng chính tả.",
+          "pitfall": "Dễ sai chính tả: chữ 'n' trước 'm' (environment); đừng bỏ 'n'.",
+          "examples": [
+            {
+              "en": "Industrial growth can harm the natural environment.",
+              "vi": "Tăng trưởng công nghiệp có thể gây hại cho môi trường tự nhiên."
+            },
+            {
+              "en": "Plastic bags harm the environment.",
+              "vi": "Túi ni lông gây hại cho môi trường."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "protect the environment",
+              "vi": "bảo vệ môi trường"
+            },
+            {
+              "phrase": "harm the environment",
+              "vi": "gây hại môi trường"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "environmental (adj)",
+            "environmentalist (n)"
+          ]
+        },
+        {
+          "word": "feature",
+          "ipa": "/ˈfiː.tʃər/",
+          "pos": "n",
+          "meaning": "đặc điểm, nét nổi bật",
+          "example": "Friendly local people are the city's best feature.",
+          "example_vi": "Người dân địa phương thân thiện là đặc điểm tuyệt nhất của thành phố.",
+          "synonyms": [
+            "characteristic",
+            "quality"
+          ],
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ).",
+          "examples": [
+            {
+              "en": "Friendly local people are the city's best feature.",
+              "vi": "Người dân địa phương thân thiện là đặc điểm tuyệt nhất của thành phố."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "grow up",
+          "ipa": "/ɡrəʊ ʌp/",
+          "pos": "vp",
+          "meaning": "lớn lên, trưởng thành",
+          "example": "I grew up in a quiet coastal town.",
+          "example_vi": "Tôi lớn lên ở một thị trấn ven biển yên tĩnh.",
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "academic",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Cụm động từ).",
+          "examples": [
+            {
+              "en": "I grew up in a quiet coastal town.",
+              "vi": "Tôi lớn lên ở một thị trấn ven biển yên tĩnh."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "ignore",
+          "ipa": "/ɪɡˈnɔːr/",
+          "pos": "v",
+          "meaning": "phớt lờ, bỏ qua",
+          "example": "Governments cannot ignore the housing shortage.",
+          "example_vi": "Chính phủ không thể phớt lờ tình trạng thiếu nhà ở.",
+          "synonyms": [
+            "don't pay attention to",
+            "neglect"
+          ],
+          "note": "Paraphrase chuẩn Reading: don't pay attention to = ignore.",
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Paraphrase chuẩn Reading: don't pay attention to = ignore.",
+          "examples": [
+            {
+              "en": "Governments cannot ignore the housing shortage.",
+              "vi": "Chính phủ không thể phớt lờ tình trạng thiếu nhà ở."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "impact",
+          "ipa": "/ˈɪm.pækt/",
+          "pos": "n",
+          "meaning": "tác động, ảnh hưởng mạnh",
+          "example": "Tourism has a positive impact on the local economy.",
+          "example_vi": "Du lịch có tác động tích cực đến kinh tế địa phương.",
+          "synonyms": [
+            "effect",
+            "influence"
+          ],
+          "note": "Paraphrase chuẩn Reading: effect = impact.",
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Paraphrase chuẩn Reading: effect = impact.",
+          "examples": [
+            {
+              "en": "Tourism has a positive impact on the local economy.",
+              "vi": "Du lịch có tác động tích cực đến kinh tế địa phương."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "income",
+          "ipa": "/ˈɪŋ.kʌm/",
+          "pos": "n",
+          "meaning": "thu nhập",
+          "example": "People move to big cities to earn a higher income.",
+          "example_vi": "Mọi người chuyển lên thành phố lớn để có thu nhập cao hơn.",
+          "synonyms": [
+            "earnings",
+            "salary",
+            "revenue",
+            "livelihood"
+          ],
+          "img": "💸",
+          "level": "B2",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "register": "formal",
+          "usage": "Nghĩa rộng hơn 'salary', bao gồm mọi nguồn tiền thu về (lương, cho thuê nhà, đầu tư, kinh doanh); hay ghép 'household income', 'low-income/high-income', 'income inequality'.",
+          "ieltsUse": "Từ vựng chuẩn mực cho Writing Task 1 (biểu đồ thu nhập) & Task 2 về chênh lệch giàu nghèo và thuế.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ đếm được / không đếm được).",
+          "examples": [
+            {
+              "en": "People move to big cities to earn a higher income.",
+              "vi": "Mọi người chuyển lên thành phố lớn để có thu nhập cao hơn."
+            },
+            {
+              "en": "Income inequality is growing.",
+              "vi": "Bất bình đẳng thu nhập ngày càng tăng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "household income",
+              "vi": "thu nhập hộ gia đình"
+            },
+            {
+              "phrase": "income inequality",
+              "vi": "bất bình đẳng thu nhập"
+            }
+          ],
+          "antonyms": [
+            "expenditure",
+            "outgoings"
+          ],
+          "family": [
+            "low-income (adj)",
+            "high-income (adj)"
+          ]
+        },
+        {
+          "word": "industrial",
+          "ipa": "/ɪnˈdʌs.tri.əl/",
+          "pos": "adj",
+          "meaning": "thuộc công nghiệp",
+          "example": "Air quality is often worse in heavily industrial areas.",
+          "example_vi": "Chất lượng không khí thường tệ hơn ở các khu công nghiệp nặng.",
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Tính từ).",
+          "examples": [
+            {
+              "en": "Air quality is often worse in heavily industrial areas.",
+              "vi": "Chất lượng không khí thường tệ hơn ở các khu công nghiệp nặng."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "influence",
+          "ipa": "/ˈɪn.flu.əns/",
+          "pos": "v",
+          "meaning": "ảnh hưởng, tác động đến",
+          "example": "Weather strongly influences people's daily lifestyle.",
+          "example_vi": "Thời tiết ảnh hưởng mạnh đến lối sống hằng ngày của con người.",
+          "synonyms": [
+            "affect"
+          ],
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ).",
+          "examples": [
+            {
+              "en": "Weather strongly influences people's daily lifestyle.",
+              "vi": "Thời tiết ảnh hưởng mạnh đến lối sống hằng ngày của con người."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "inhabitants",
+          "ipa": "/ɪnˈhæb.ɪ.tənts/",
+          "pos": "n plural",
+          "meaning": "cư dân, người dân sinh sống",
+          "example": "Edinburgh's friendly inhabitants welcome tourists warmly.",
+          "example_vi": "Cư dân thân thiện của Edinburgh chào đón du khách nồng hậu.",
+          "synonyms": [
+            "populations",
+            "citizens",
+            "residents"
+          ],
+          "note": "Paraphrase kinh điển Unit 1: inhabitants = populations = citizens.",
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Danh từ số nhiều",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Paraphrase kinh điển Unit 1: inhabitants = populations = citizens.",
+          "examples": [
+            {
+              "en": "Edinburgh's friendly inhabitants welcome tourists warmly.",
+              "vi": "Cư dân thân thiện của Edinburgh chào đón du khách nồng hậu."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "landscape",
+          "ipa": "/ˈlænd.skeɪp/",
+          "pos": "n",
+          "meaning": "phong cảnh, cảnh quan",
+          "example": "Nepal attracts travellers with its dramatic mountain landscape.",
+          "example_vi": "Nepal thu hút du khách với cảnh quan núi non hùng vĩ.",
+          "synonyms": [
+            "scenery"
+          ],
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ).",
+          "examples": [
+            {
+              "en": "Nepal attracts travellers with its dramatic mountain landscape.",
+              "vi": "Nepal thu hút du khách với cảnh quan núi non hùng vĩ."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "lifestyle",
+          "ipa": "/ˈlaɪf.staɪl/",
+          "pos": "n",
+          "meaning": "lối sống",
+          "example": "Many people prefer a relaxed rural lifestyle.",
+          "example_vi": "Nhiều người thích lối sống nông thôn thư thái.",
+          "synonyms": [
+            "way of life"
+          ],
+          "note": "Paraphrase chuẩn: lifestyle = way of life.",
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Paraphrase chuẩn: lifestyle = way of life.",
+          "examples": [
+            {
+              "en": "Many people prefer a relaxed rural lifestyle.",
+              "vi": "Nhiều người thích lối sống nông thôn thư thái."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "local",
+          "ipa": "/ˈləʊ.kəl/",
+          "pos": "n / adj",
+          "meaning": "người địa phương / thuộc địa phương",
+          "example": "We asked a local for directions to the museum.",
+          "example_vi": "Chúng tôi hỏi một người địa phương đường đến bảo tàng.",
+          "img": "🍜",
+          "level": "B1",
+          "posVi": "Tính từ · Danh từ đếm được",
+          "register": "neutral",
+          "usage": "Tính từ đứng trước danh từ (local cuisine, local customs, local residents). Dạng danh từ số nhiều 'the locals' dùng rất tự nhiên để chỉ người dân bản địa.",
+          "ieltsUse": "Speaking Part 1–3 & Writing Task 2 chủ đề du lịch — dùng 'interact with the locals' hoặc 'support local businesses' rất tự nhiên.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Tính từ · Danh từ đếm được).",
+          "examples": [
+            {
+              "en": "We asked a local for directions to the museum.",
+              "vi": "Chúng tôi hỏi một người địa phương đường đến bảo tàng."
+            },
+            {
+              "en": "Try the local food.",
+              "vi": "Hãy thử đồ ăn địa phương."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "local delicacies",
+              "vi": "đặc sản địa phương"
+            },
+            {
+              "phrase": "chat with the locals",
+              "vi": "trò chuyện với người bản địa"
+            }
+          ],
+          "synonyms": [
+            "native",
+            "regional",
+            "indigenous"
+          ],
+          "antonyms": [
+            "foreign",
+            "international"
+          ],
+          "family": [
+            "locally (adv)",
+            "locality (n)",
+            "localise (v)"
+          ]
+        },
+        {
+          "word": "measurement",
+          "ipa": "/ˈmeʒ.ə.mənt/",
+          "pos": "n",
+          "meaning": "phép đo, chỉ số đo lường",
+          "example": "Accurate measurement of air quality helps protect public health.",
+          "example_vi": "Đo lường chính xác chất lượng không khí giúp bảo vệ sức khỏe cộng đồng.",
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ).",
+          "examples": [
+            {
+              "en": "Accurate measurement of air quality helps protect public health.",
+              "vi": "Đo lường chính xác chất lượng không khí giúp bảo vệ sức khỏe cộng đồng."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "nutrition",
+          "ipa": "/njuːˈtrɪʃ.ən/",
+          "pos": "n [U]",
+          "meaning": "dinh dưỡng",
+          "example": "Good nutrition is essential for growing children.",
+          "example_vi": "Dinh dưỡng tốt rất cần thiết cho trẻ đang lớn.",
+          "img": "🥛",
+          "level": "B2",
+          "posVi": "Danh từ không đếm được",
+          "register": "academic",
+          "usage": "Không đếm được (không có 'nutritions'). Thường đi với: proper/adequate/poor nutrition, nutritional value (giá trị dinh dưỡng).",
+          "ieltsUse": "Writing Task 2 về giáo dục dinh dưỡng học đường và an ninh lương thực ở các nước đang phát triển.",
+          "pitfall": "Đừng nhầm 'nutrition' (sự dinh dưỡng nói chung, không đếm được) với 'nutrient' (chất dinh dưỡng cụ thể như vitamin, protein — đếm được).",
+          "examples": [
+            {
+              "en": "Good nutrition is essential for growing children.",
+              "vi": "Dinh dưỡng tốt rất cần thiết cho trẻ đang lớn."
+            },
+            {
+              "en": "Good nutrition is vital for children.",
+              "vi": "Dinh dưỡng tốt rất quan trọng với trẻ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "proper nutrition",
+              "vi": "dinh dưỡng đầy đủ, hợp lý"
+            },
+            {
+              "phrase": "poor nutrition",
+              "vi": "dinh dưỡng kém"
+            }
+          ],
+          "synonyms": [
+            "nourishment",
+            "dietary intake"
+          ],
+          "antonyms": [
+            "malnutrition"
+          ],
+          "family": [
+            "nutritious (adj)",
+            "nutritional (adj)",
+            "nutrient (n)"
+          ]
+        },
+        {
+          "word": "outcome",
+          "ipa": "/ˈaʊt.kʌm/",
+          "pos": "n",
+          "meaning": "kết quả, hệ quả",
+          "example": "The survey produced a surprising outcome.",
+          "example_vi": "Cuộc khảo sát cho ra một kết quả bất ngờ.",
+          "synonyms": [
+            "result"
+          ],
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ).",
+          "examples": [
+            {
+              "en": "The survey produced a surprising outcome.",
+              "vi": "Cuộc khảo sát cho ra một kết quả bất ngờ."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "rank",
+          "ipa": "/ræŋk/",
+          "pos": "v",
+          "meaning": "xếp hạng",
+          "example": "The magazine ranks the world's most liveable cities every year.",
+          "example_vi": "Tạp chí xếp hạng các thành phố đáng sống nhất thế giới mỗi năm.",
+          "synonyms": [
+            "list",
+            "rate"
+          ],
+          "note": "Paraphrase chuẩn Reading: lists = ranks.",
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Paraphrase chuẩn Reading: lists = ranks.",
+          "examples": [
+            {
+              "en": "The magazine ranks the world's most liveable cities every year.",
+              "vi": "Tạp chí xếp hạng các thành phố đáng sống nhất thế giới mỗi năm."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "reaction",
+          "ipa": "/riˈæk.ʃən/",
+          "pos": "n",
+          "meaning": "phản ứng",
+          "example": "The public reaction to the new park was very positive.",
+          "example_vi": "Phản ứng của công chúng với công viên mới rất tích cực.",
+          "synonyms": [
+            "response"
+          ],
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ).",
+          "examples": [
+            {
+              "en": "The public reaction to the new park was very positive.",
+              "vi": "Phản ứng của công chúng với công viên mới rất tích cực."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "reputation",
+          "ipa": "/ˌrep.juˈteɪ.ʃən/",
+          "pos": "n",
+          "meaning": "danh tiếng",
+          "example": "The city has a reputation for world-class arts festivals.",
+          "example_vi": "Thành phố có danh tiếng về các lễ hội nghệ thuật đẳng cấp.",
+          "synonyms": [
+            "be known for"
+          ],
+          "note": "Paraphrase: has a reputation for = is known for.",
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Paraphrase: has a reputation for = is known for.",
+          "examples": [
+            {
+              "en": "The city has a reputation for world-class arts festivals.",
+              "vi": "Thành phố có danh tiếng về các lễ hội nghệ thuật đẳng cấp."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "resources",
+          "ipa": "/rɪˈzɔː.sɪz/",
+          "pos": "n plural",
+          "meaning": "tài nguyên, nguồn lực",
+          "example": "Countries must manage their natural resources carefully.",
+          "example_vi": "Các quốc gia phải quản lý tài nguyên thiên nhiên cẩn thận.",
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Danh từ số nhiều",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Thường dùng ở dạng số nhiều đi với động từ số nhiều (are / have).",
+          "examples": [
+            {
+              "en": "Countries must manage their natural resources carefully.",
+              "vi": "Các quốc gia phải quản lý tài nguyên thiên nhiên cẩn thận."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "short of",
+          "ipa": "/ʃɔːt əv/",
+          "pos": "adjp",
+          "meaning": "thiếu, không đủ",
+          "example": "The town is short of affordable housing for young workers.",
+          "example_vi": "Thị trấn đang thiếu nhà ở giá hợp lý cho lao động trẻ.",
+          "synonyms": [
+            "have little",
+            "lack"
+          ],
+          "note": "Paraphrase Reading: have little = be short of.",
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Cụm tính từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Paraphrase Reading: have little = be short of.",
+          "examples": [
+            {
+              "en": "The town is short of affordable housing for young workers.",
+              "vi": "Thị trấn đang thiếu nhà ở giá hợp lý cho lao động trẻ."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "status",
+          "ipa": "/ˈsteɪ.təs/",
+          "pos": "n",
+          "meaning": "địa vị, vị thế",
+          "example": "Owning a house is often seen as a symbol of social status.",
+          "example_vi": "Sở hữu nhà thường được xem là biểu tượng địa vị xã hội.",
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ).",
+          "examples": [
+            {
+              "en": "Owning a house is often seen as a symbol of social status.",
+              "vi": "Sở hữu nhà thường được xem là biểu tượng địa vị xã hội."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "suburban",
+          "ipa": "/səˈbɜː.bən/",
+          "pos": "adj",
+          "meaning": "thuộc ngoại ô",
+          "example": "Suburban areas are usually quieter than the city centre.",
+          "example_vi": "Khu ngoại ô thường yên tĩnh hơn trung tâm thành phố.",
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Tính từ).",
+          "examples": [
+            {
+              "en": "Suburban areas are usually quieter than the city centre.",
+              "vi": "Khu ngoại ô thường yên tĩnh hơn trung tâm thành phố."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "surround",
+          "ipa": "/səˈraʊnd/",
+          "pos": "v",
+          "meaning": "bao quanh",
+          "example": "Green hills surround the entire valley.",
+          "example_vi": "Những ngọn đồi xanh bao quanh cả thung lũng.",
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ).",
+          "examples": [
+            {
+              "en": "Green hills surround the entire valley.",
+              "vi": "Những ngọn đồi xanh bao quanh cả thung lũng."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "tend to be",
+          "ipa": "/tend tuː biː/",
+          "pos": "vp",
+          "meaning": "có xu hướng là",
+          "example": "Big cities tend to be crowded and expensive.",
+          "example_vi": "Thành phố lớn có xu hướng đông đúc và đắt đỏ.",
+          "synonyms": [
+            "are usually",
+            "often are"
+          ],
+          "img": "🏙️",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "academic",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Nơi ở & Lối sống (Complete IELTS Unit 1). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Reading (Paraphrase), Writing Task 1 (Pie/Table du lịch) & Speaking Part 1 (Hometown).",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Cụm động từ).",
+          "examples": [
+            {
+              "en": "Big cities tend to be crowded and expensive.",
+              "vi": "Thành phố lớn có xu hướng đông đúc và đắt đỏ."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        }
+      ],
+      "level": "B1"
     },
     {
       "unitId": "u2",
       "lesson": "Complete IELTS · Unit 2: People's lives",
       "vocab": [
-        { "word": "spend → spent", "ipa": "/spend → spent/", "pos": "v (V1→V2)", "meaning": "dành (thời gian) / tiêu (tiền)", "example": "In the past, children spent more time playing outdoors.", "example_vi": "Trước đây trẻ em dành nhiều thời gian chơi ngoài trời hơn." },
-        { "word": "leave → left", "ipa": "/liːv → left/", "pos": "v (V1→V2)", "meaning": "rời đi, bỏ lại", "example": "Many young people left the village to find factory work.", "example_vi": "Nhiều người trẻ đã rời làng để tìm việc nhà máy." },
-        { "word": "forget → forgot", "ipa": "/fəˈɡet → fəˈɡɒt/", "pos": "v (V1→V2)", "meaning": "quên", "example": "He never forgot the lessons his grandfather taught him.", "example_vi": "Anh ấy không bao giờ quên bài học ông nội đã dạy." },
-        { "word": "give → gave", "ipa": "/ɡɪv → ɡeɪv/", "pos": "v (V1→V2)", "meaning": "cho, tặng", "example": "Older siblings often gave advice to younger ones.", "example_vi": "Anh chị lớn thường cho các em nhỏ lời khuyên." },
-        { "word": "ride → rode", "ipa": "/raɪd → rəʊd/", "pos": "v (V1→V2)", "meaning": "đạp xe, cưỡi (ngựa/xe máy)", "example": "She rode a bicycle to school every morning.", "example_vi": "Cô ấy đạp xe đi học mỗi sáng." },
-        { "word": "drive → drove", "ipa": "/draɪv → drəʊv/", "pos": "v (V1→V2)", "meaning": "lái xe ô tô", "example": "My father drove across the country in 1998.", "example_vi": "Bố tôi đã lái xe xuyên quốc gia năm 1998." },
-        { "word": "buy → bought", "ipa": "/baɪ → bɔːt/", "pos": "v (V1→V2)", "meaning": "mua", "example": "Large families bought food in bulk to save money.", "example_vi": "Gia đình đông con mua thực phẩm số lượng lớn để tiết kiệm tiền." },
-        { "word": "catch → caught", "ipa": "/kætʃ → kɔːt/", "pos": "v (V1→V2)", "meaning": "bắt (xe buýt, cá), nắm lấy", "example": "Workers caught the early train at 6 a.m.", "example_vi": "Công nhân bắt chuyến tàu sớm lúc 6 giờ sáng." },
-        { "word": "write → wrote", "ipa": "/raɪt → rəʊt/", "pos": "v (V1→V2)", "meaning": "viết", "example": "Before emails, people wrote handwritten letters.", "example_vi": "Trước khi có email, mọi người viết thư tay." },
-        { "word": "rise → rose", "ipa": "/raɪz → rəʊz/", "pos": "v (V1→V2)", "meaning": "tăng lên, mọc lên", "example": "The population rose sharply in the 1960s.", "example_vi": "Dân số tăng mạnh vào thập niên 1960.", "note": "Bẫy kinh điển: 'rise' là nội động từ, KHÔNG viết 'was risen'!" },
-        { "word": "fall → fell", "ipa": "/fɔːl → fel/", "pos": "v (V1→V2)", "meaning": "giảm xuống, ngã", "example": "Family sizes fell steadily after 1980.", "example_vi": "Quy mô gia đình giảm đều sau năm 1980." },
-        { "word": "build → built", "ipa": "/bɪld → bɪlt/", "pos": "v (V1→V2)", "meaning": "xây dựng", "example": "Early settlers built wooden boats to cross the sea.", "example_vi": "Người định cư xưa đóng thuyền gỗ để vượt biển." },
-        { "word": "be able to", "ipa": "/biː ˈeɪ.bəl tuː/", "pos": "vp", "meaning": "có khả năng làm gì", "example": "She was able to speak three languages by age ten.", "example_vi": "Cô ấy đã có thể nói 3 thứ tiếng lúc 10 tuổi.", "synonyms": ["can", "know how to"] },
-        { "word": "know how to", "ipa": "/nəʊ haʊ tuː/", "pos": "vp", "meaning": "biết cách làm gì", "example": "Most teenagers knew how to cook simple meals.", "example_vi": "Hầu hết thanh thiếu niên đều biết cách nấu bữa ăn đơn giản." },
-        { "word": "cyclist", "ipa": "/ˈsaɪ.klɪst/", "pos": "n", "meaning": "người đi xe đạp", "example": "Separate lanes keep cyclists safe from heavy traffic.", "example_vi": "Làn riêng giúp người đi xe đạp an toàn khỏi xe cộ đông đúc." },
-        { "word": "motorist", "ipa": "/ˈməʊ.tər.ɪst/", "pos": "n", "meaning": "người lái ô tô", "example": "Motorists faced long delays during the storm.", "example_vi": "Người lái ô tô gặp kẹt xe kéo dài trong cơn bão." },
-        { "word": "likeable", "ipa": "/ˈlaɪ.kə.bəl/", "pos": "adj", "meaning": "dễ mến, dễ gần", "example": "He was a warm and likeable leader.", "example_vi": "Ông ấy là một nhà lãnh đạo ấm áp và dễ mến.", "synonyms": ["friendly", "pleasant"] },
-        { "word": "undoubtedly", "ipa": "/ʌnˈdaʊ.tɪd.li/", "pos": "adv", "meaning": "chắc chắn, không nghi ngờ gì", "example": "Growing up with siblings was undoubtedly lively.", "example_vi": "Lớn lên cùng anh chị em chắc chắn rất sôi động.", "synonyms": ["certainly", "without doubt"] },
-        { "word": "prehistoric voyagers", "ipa": "/ˌpriː.hɪˈstɒr.ɪk ˈvɔɪ.ɪ.dʒəz/", "pos": "np", "meaning": "những người đi biển thời tiền sử", "example": "Prehistoric voyagers crossed vast oceans using the stars.", "example_vi": "Những người đi biển tiền sử vượt đại dương bằng các vì sao." },
-        { "word": "navigable", "ipa": "/ˈnæv.ɪ.ɡə.bəl/", "pos": "adj", "meaning": "có thể đi tàu thuyền qua được", "example": "The wide river is navigable all year round.", "example_vi": "Con sông rộng có thể đi tàu qua quanh năm." },
-        { "word": "researcher", "ipa": "/rɪˈsɜː.tʃər/", "pos": "n", "meaning": "nhà nghiên cứu", "example": "The researcher studied ancient migration routes.", "example_vi": "Nhà nghiên cứu đã khảo sát các tuyến di cư cổ đại." },
-        { "word": "communicator", "ipa": "/kəˈmjuː.nɪ.keɪ.tər/", "pos": "n", "meaning": "người giao tiếp", "example": "Children in big families often become confident communicators.", "example_vi": "Trẻ trong gia đình đông con thường giao tiếp rất tự tin." },
-        { "word": "as a consequence", "ipa": "/æz ə ˈkɒn.sɪ.kwəns/", "pos": "phrase", "meaning": "kết quả là, do đó", "example": "Parents worked long hours; as a consequence, older children helped cook.", "example_vi": "Bố mẹ làm việc nhiều giờ; kết quả là các con lớn phụ nấu ăn.", "synonyms": ["as a result", "therefore"] }
-      ]
+        {
+          "word": "spend → spent",
+          "ipa": "/spend → spent/",
+          "pos": "v (V1→V2)",
+          "meaning": "dành (thời gian) / tiêu (tiền)",
+          "example": "In the past, children spent more time playing outdoors.",
+          "example_vi": "Trước đây trẻ em dành nhiều thời gian chơi ngoài trời hơn.",
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc cốt lõi trong Unit 2 (Quá khứ đơn). Khi kể lại sự việc đã kết thúc trong quá khứ, dùng trực tiếp dạng V2 thay vì thêm -ed.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ bất quy tắc).",
+          "examples": [
+            {
+              "en": "In the past, children spent more time playing outdoors.",
+              "vi": "Trước đây trẻ em dành nhiều thời gian chơi ngoài trời hơn."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "leave → left",
+          "ipa": "/liːv → left/",
+          "pos": "v (V1→V2)",
+          "meaning": "rời đi, bỏ lại",
+          "example": "Many young people left the village to find factory work.",
+          "example_vi": "Nhiều người trẻ đã rời làng để tìm việc nhà máy.",
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc cốt lõi trong Unit 2 (Quá khứ đơn). Khi kể lại sự việc đã kết thúc trong quá khứ, dùng trực tiếp dạng V2 thay vì thêm -ed.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ bất quy tắc).",
+          "examples": [
+            {
+              "en": "Many young people left the village to find factory work.",
+              "vi": "Nhiều người trẻ đã rời làng để tìm việc nhà máy."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "forget → forgot",
+          "ipa": "/fəˈɡet → fəˈɡɒt/",
+          "pos": "v (V1→V2)",
+          "meaning": "quên",
+          "example": "He never forgot the lessons his grandfather taught him.",
+          "example_vi": "Anh ấy không bao giờ quên bài học ông nội đã dạy.",
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc cốt lõi trong Unit 2 (Quá khứ đơn). Khi kể lại sự việc đã kết thúc trong quá khứ, dùng trực tiếp dạng V2 thay vì thêm -ed.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ bất quy tắc).",
+          "examples": [
+            {
+              "en": "He never forgot the lessons his grandfather taught him.",
+              "vi": "Anh ấy không bao giờ quên bài học ông nội đã dạy."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "give → gave",
+          "ipa": "/ɡɪv → ɡeɪv/",
+          "pos": "v (V1→V2)",
+          "meaning": "cho, tặng",
+          "example": "Older siblings often gave advice to younger ones.",
+          "example_vi": "Anh chị lớn thường cho các em nhỏ lời khuyên.",
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc cốt lõi trong Unit 2 (Quá khứ đơn). Khi kể lại sự việc đã kết thúc trong quá khứ, dùng trực tiếp dạng V2 thay vì thêm -ed.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ bất quy tắc).",
+          "examples": [
+            {
+              "en": "Older siblings often gave advice to younger ones.",
+              "vi": "Anh chị lớn thường cho các em nhỏ lời khuyên."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "ride → rode",
+          "ipa": "/raɪd → rəʊd/",
+          "pos": "v (V1→V2)",
+          "meaning": "đạp xe, cưỡi (ngựa/xe máy)",
+          "example": "She rode a bicycle to school every morning.",
+          "example_vi": "Cô ấy đạp xe đi học mỗi sáng.",
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc cốt lõi trong Unit 2 (Quá khứ đơn). Khi kể lại sự việc đã kết thúc trong quá khứ, dùng trực tiếp dạng V2 thay vì thêm -ed.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ bất quy tắc).",
+          "examples": [
+            {
+              "en": "She rode a bicycle to school every morning.",
+              "vi": "Cô ấy đạp xe đi học mỗi sáng."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "drive → drove",
+          "ipa": "/draɪv → drəʊv/",
+          "pos": "v (V1→V2)",
+          "meaning": "lái xe ô tô",
+          "example": "My father drove across the country in 1998.",
+          "example_vi": "Bố tôi đã lái xe xuyên quốc gia năm 1998.",
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc cốt lõi trong Unit 2 (Quá khứ đơn). Khi kể lại sự việc đã kết thúc trong quá khứ, dùng trực tiếp dạng V2 thay vì thêm -ed.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ bất quy tắc).",
+          "examples": [
+            {
+              "en": "My father drove across the country in 1998.",
+              "vi": "Bố tôi đã lái xe xuyên quốc gia năm 1998."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "buy → bought",
+          "ipa": "/baɪ → bɔːt/",
+          "pos": "v (V1→V2)",
+          "meaning": "mua",
+          "example": "Large families bought food in bulk to save money.",
+          "example_vi": "Gia đình đông con mua thực phẩm số lượng lớn để tiết kiệm tiền.",
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc cốt lõi trong Unit 2 (Quá khứ đơn). Khi kể lại sự việc đã kết thúc trong quá khứ, dùng trực tiếp dạng V2 thay vì thêm -ed.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ bất quy tắc).",
+          "examples": [
+            {
+              "en": "Large families bought food in bulk to save money.",
+              "vi": "Gia đình đông con mua thực phẩm số lượng lớn để tiết kiệm tiền."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "catch → caught",
+          "ipa": "/kætʃ → kɔːt/",
+          "pos": "v (V1→V2)",
+          "meaning": "bắt (xe buýt, cá), nắm lấy",
+          "example": "Workers caught the early train at 6 a.m.",
+          "example_vi": "Công nhân bắt chuyến tàu sớm lúc 6 giờ sáng.",
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc cốt lõi trong Unit 2 (Quá khứ đơn). Khi kể lại sự việc đã kết thúc trong quá khứ, dùng trực tiếp dạng V2 thay vì thêm -ed.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ bất quy tắc).",
+          "examples": [
+            {
+              "en": "Workers caught the early train at 6 a.m.",
+              "vi": "Công nhân bắt chuyến tàu sớm lúc 6 giờ sáng."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "write → wrote",
+          "ipa": "/raɪt → rəʊt/",
+          "pos": "v (V1→V2)",
+          "meaning": "viết",
+          "example": "Before emails, people wrote handwritten letters.",
+          "example_vi": "Trước khi có email, mọi người viết thư tay.",
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc cốt lõi trong Unit 2 (Quá khứ đơn). Khi kể lại sự việc đã kết thúc trong quá khứ, dùng trực tiếp dạng V2 thay vì thêm -ed.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ bất quy tắc).",
+          "examples": [
+            {
+              "en": "Before emails, people wrote handwritten letters.",
+              "vi": "Trước khi có email, mọi người viết thư tay."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "rise → rose",
+          "ipa": "/raɪz → rəʊz/",
+          "pos": "v (V1→V2)",
+          "meaning": "tăng lên, mọc lên",
+          "example": "The population rose sharply in the 1960s.",
+          "example_vi": "Dân số tăng mạnh vào thập niên 1960.",
+          "note": "Bẫy kinh điển: 'rise' là nội động từ, KHÔNG viết 'was risen'!",
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc cốt lõi trong Unit 2 (Quá khứ đơn). Khi kể lại sự việc đã kết thúc trong quá khứ, dùng trực tiếp dạng V2 thay vì thêm -ed.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Bẫy kinh điển: 'rise' là nội động từ, KHÔNG viết 'was risen'!",
+          "examples": [
+            {
+              "en": "The population rose sharply in the 1960s.",
+              "vi": "Dân số tăng mạnh vào thập niên 1960."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "fall → fell",
+          "ipa": "/fɔːl → fel/",
+          "pos": "v (V1→V2)",
+          "meaning": "giảm xuống, ngã",
+          "example": "Family sizes fell steadily after 1980.",
+          "example_vi": "Quy mô gia đình giảm đều sau năm 1980.",
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc cốt lõi trong Unit 2 (Quá khứ đơn). Khi kể lại sự việc đã kết thúc trong quá khứ, dùng trực tiếp dạng V2 thay vì thêm -ed.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ bất quy tắc).",
+          "examples": [
+            {
+              "en": "Family sizes fell steadily after 1980.",
+              "vi": "Quy mô gia đình giảm đều sau năm 1980."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "build → built",
+          "ipa": "/bɪld → bɪlt/",
+          "pos": "v (V1→V2)",
+          "meaning": "xây dựng",
+          "example": "Early settlers built wooden boats to cross the sea.",
+          "example_vi": "Người định cư xưa đóng thuyền gỗ để vượt biển.",
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Động từ bất quy tắc",
+          "register": "neutral",
+          "usage": "Động từ bất quy tắc cốt lõi trong Unit 2 (Quá khứ đơn). Khi kể lại sự việc đã kết thúc trong quá khứ, dùng trực tiếp dạng V2 thay vì thêm -ed.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ bất quy tắc).",
+          "examples": [
+            {
+              "en": "Early settlers built wooden boats to cross the sea.",
+              "vi": "Người định cư xưa đóng thuyền gỗ để vượt biển."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "be able to",
+          "ipa": "/biː ˈeɪ.bəl tuː/",
+          "pos": "vp",
+          "meaning": "có khả năng làm gì",
+          "example": "She was able to speak three languages by age ten.",
+          "example_vi": "Cô ấy đã có thể nói 3 thứ tiếng lúc 10 tuổi.",
+          "synonyms": [
+            "can",
+            "know how to"
+          ],
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "academic",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Cuộc sống & Quá khứ (Complete IELTS Unit 2). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Cụm động từ).",
+          "examples": [
+            {
+              "en": "She was able to speak three languages by age ten.",
+              "vi": "Cô ấy đã có thể nói 3 thứ tiếng lúc 10 tuổi."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "know how to",
+          "ipa": "/nəʊ haʊ tuː/",
+          "pos": "vp",
+          "meaning": "biết cách làm gì",
+          "example": "Most teenagers knew how to cook simple meals.",
+          "example_vi": "Hầu hết thanh thiếu niên đều biết cách nấu bữa ăn đơn giản.",
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "academic",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Cuộc sống & Quá khứ (Complete IELTS Unit 2). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Cụm động từ).",
+          "examples": [
+            {
+              "en": "Most teenagers knew how to cook simple meals.",
+              "vi": "Hầu hết thanh thiếu niên đều biết cách nấu bữa ăn đơn giản."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "cyclist",
+          "ipa": "/ˈsaɪ.klɪst/",
+          "pos": "n",
+          "meaning": "người đi xe đạp",
+          "example": "Separate lanes keep cyclists safe from heavy traffic.",
+          "example_vi": "Làn riêng giúp người đi xe đạp an toàn khỏi xe cộ đông đúc.",
+          "img": "🚵",
+          "level": "B1",
+          "posVi": "Danh từ đếm được",
+          "register": "neutral",
+          "usage": "Chỉ cả người đi xe đạp đi làm hằng ngày lẫn vận động viên đua xe đạp; hay đi cùng 'pedestrians and cyclists' trong chủ đề quy hoạch đô thị.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về việc bảo vệ nhóm tham gia giao thông dễ bị tổn thương và xây dựng thành phố thân thiện xe đạp.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ đếm được).",
+          "examples": [
+            {
+              "en": "Separate lanes keep cyclists safe from heavy traffic.",
+              "vi": "Làn riêng giúp người đi xe đạp an toàn khỏi xe cộ đông đúc."
+            },
+            {
+              "en": "Drivers should leave plenty of space for cyclists.",
+              "vi": "Tài xế nên chừa đủ khoảng trống cho người đi xe đạp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "urban cyclists",
+              "vi": "người đi xe đạp trong đô thị"
+            },
+            {
+              "phrase": "protect cyclists",
+              "vi": "bảo vệ người đi xe đạp"
+            }
+          ],
+          "synonyms": [
+            "biker",
+            "bike rider"
+          ],
+          "antonyms": [
+            "motorist"
+          ],
+          "family": [
+            "cycle (v, n)",
+            "cycling (n)",
+            "bicycle (n)"
+          ]
+        },
+        {
+          "word": "motorist",
+          "ipa": "/ˈməʊ.tər.ɪst/",
+          "pos": "n",
+          "meaning": "người lái ô tô",
+          "example": "Motorists faced long delays during the storm.",
+          "example_vi": "Người lái ô tô gặp kẹt xe kéo dài trong cơn bão.",
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Cuộc sống & Quá khứ (Complete IELTS Unit 2). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ).",
+          "examples": [
+            {
+              "en": "Motorists faced long delays during the storm.",
+              "vi": "Người lái ô tô gặp kẹt xe kéo dài trong cơn bão."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "likeable",
+          "ipa": "/ˈlaɪ.kə.bəl/",
+          "pos": "adj",
+          "meaning": "dễ mến, dễ gần",
+          "example": "He was a warm and likeable leader.",
+          "example_vi": "Ông ấy là một nhà lãnh đạo ấm áp và dễ mến.",
+          "synonyms": [
+            "friendly",
+            "pleasant"
+          ],
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Cuộc sống & Quá khứ (Complete IELTS Unit 2). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Tính từ).",
+          "examples": [
+            {
+              "en": "He was a warm and likeable leader.",
+              "vi": "Ông ấy là một nhà lãnh đạo ấm áp và dễ mến."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "undoubtedly",
+          "ipa": "/ʌnˈdaʊ.tɪd.li/",
+          "pos": "adv",
+          "meaning": "chắc chắn, không nghi ngờ gì",
+          "example": "Growing up with siblings was undoubtedly lively.",
+          "example_vi": "Lớn lên cùng anh chị em chắc chắn rất sôi động.",
+          "synonyms": [
+            "certainly",
+            "without doubt"
+          ],
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Trạng từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Cuộc sống & Quá khứ (Complete IELTS Unit 2). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Trạng từ).",
+          "examples": [
+            {
+              "en": "Growing up with siblings was undoubtedly lively.",
+              "vi": "Lớn lên cùng anh chị em chắc chắn rất sôi động."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "prehistoric voyagers",
+          "ipa": "/ˌpriː.hɪˈstɒr.ɪk ˈvɔɪ.ɪ.dʒəz/",
+          "pos": "np",
+          "meaning": "những người đi biển thời tiền sử",
+          "example": "Prehistoric voyagers crossed vast oceans using the stars.",
+          "example_vi": "Những người đi biển tiền sử vượt đại dương bằng các vì sao.",
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Cụm danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Cuộc sống & Quá khứ (Complete IELTS Unit 2). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Cụm danh từ).",
+          "examples": [
+            {
+              "en": "Prehistoric voyagers crossed vast oceans using the stars.",
+              "vi": "Những người đi biển tiền sử vượt đại dương bằng các vì sao."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "navigable",
+          "ipa": "/ˈnæv.ɪ.ɡə.bəl/",
+          "pos": "adj",
+          "meaning": "có thể đi tàu thuyền qua được",
+          "example": "The wide river is navigable all year round.",
+          "example_vi": "Con sông rộng có thể đi tàu qua quanh năm.",
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Cuộc sống & Quá khứ (Complete IELTS Unit 2). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Tính từ).",
+          "examples": [
+            {
+              "en": "The wide river is navigable all year round.",
+              "vi": "Con sông rộng có thể đi tàu qua quanh năm."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "researcher",
+          "ipa": "/rɪˈsɜː.tʃər/",
+          "pos": "n",
+          "meaning": "nhà nghiên cứu",
+          "example": "The researcher studied ancient migration routes.",
+          "example_vi": "Nhà nghiên cứu đã khảo sát các tuyến di cư cổ đại.",
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Cuộc sống & Quá khứ (Complete IELTS Unit 2). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ).",
+          "examples": [
+            {
+              "en": "The researcher studied ancient migration routes.",
+              "vi": "Nhà nghiên cứu đã khảo sát các tuyến di cư cổ đại."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "communicator",
+          "ipa": "/kəˈmjuː.nɪ.keɪ.tər/",
+          "pos": "n",
+          "meaning": "người giao tiếp",
+          "example": "Children in big families often become confident communicators.",
+          "example_vi": "Trẻ trong gia đình đông con thường giao tiếp rất tự tin.",
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Cuộc sống & Quá khứ (Complete IELTS Unit 2). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ).",
+          "examples": [
+            {
+              "en": "Children in big families often become confident communicators.",
+              "vi": "Trẻ trong gia đình đông con thường giao tiếp rất tự tin."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "as a consequence",
+          "ipa": "/æz ə ˈkɒn.sɪ.kwəns/",
+          "pos": "phrase",
+          "meaning": "kết quả là, do đó",
+          "example": "Parents worked long hours; as a consequence, older children helped cook.",
+          "example_vi": "Bố mẹ làm việc nhiều giờ; kết quả là các con lớn phụ nấu ăn.",
+          "synonyms": [
+            "as a result",
+            "therefore"
+          ],
+          "img": "🕰️",
+          "level": "B1",
+          "posVi": "Cụm từ học thuật",
+          "register": "academic",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Cuộc sống & Quá khứ (Complete IELTS Unit 2). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Advantages/Disadvantages quá khứ), Grammar Past Simple & Speaking kể chuyện.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Cụm từ học thuật).",
+          "examples": [
+            {
+              "en": "Parents worked long hours; as a consequence, older children helped cook.",
+              "vi": "Bố mẹ làm việc nhiều giờ; kết quả là các con lớn phụ nấu ăn."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        }
+      ],
+      "level": "B1"
     },
     {
       "unitId": "u3",
       "lesson": "Complete IELTS · Unit 3: Getting from A to B",
       "vocab": [
-        { "word": "aim to do something", "ipa": "/eɪm tuː duː/", "pos": "vp", "meaning": "nhắm tới, đặt mục tiêu làm gì", "example": "The new metro aims to cut commuting time in half.", "example_vi": "Tuyến metro mới nhắm tới giảm một nửa thời gian đi làm." },
-        { "word": "alternative", "ipa": "/ɔːlˈtɜː.nə.tɪv/", "pos": "adj / n", "meaning": "thay thế / lựa chọn thay thế", "example": "Cycling is a healthy alternative to driving.", "example_vi": "Đạp xe là lựa chọn thay thế lành mạnh cho việc lái ô tô." },
-        { "word": "at a reduced price", "ipa": "/æt ə rɪˈdjuːst praɪs/", "pos": "phrase", "meaning": "với giá giảm", "example": "Students can buy monthly bus passes at a reduced price.", "example_vi": "Sinh viên có thể mua vé xe buýt tháng với giá giảm." },
-        { "word": "avoid", "ipa": "/əˈvɔɪd/", "pos": "v", "meaning": "tránh, né tránh", "example": "Many drivers leave early to avoid rush hour.", "example_vi": "Nhiều tài xế đi sớm để tránh giờ cao điểm." },
-        { "word": "cancel", "ipa": "/ˈkæn.səl/", "pos": "v", "meaning": "hủy bỏ", "example": "Heavy snow forced the railway to cancel several trains.", "example_vi": "Tuyết dày buộc ngành đường sắt hủy nhiều chuyến tàu." },
-        { "word": "commuter", "ipa": "/kəˈmjuː.tər/", "pos": "n", "meaning": "người đi làm/đi học hằng ngày", "example": "Millions of commuters travel into the city centre each morning.", "example_vi": "Hàng triệu người đi làm di chuyển vào trung tâm mỗi sáng." },
-        { "word": "congestion", "ipa": "/kənˈdʒes.tʃən/", "pos": "n [U]", "meaning": "sự tắc nghẽn giao thông", "example": "Building metro lines helps reduce traffic congestion.", "example_vi": "Xây dựng tuyến tàu điện giúp giảm tắc nghẽn giao thông.", "synonyms": ["traffic jam"] },
-        { "word": "convenience", "ipa": "/kənˈviː.ni.əns/", "pos": "n", "meaning": "sự tiện lợi", "example": "Many people choose cars for their door-to-door convenience.", "example_vi": "Nhiều người chọn ô tô vì sự tiện lợi tận cửa." },
-        { "word": "convert", "ipa": "/kənˈvɜːt/", "pos": "v", "meaning": "chuyển đổi (thành)", "example": "The city plans to convert diesel buses into electric vehicles.", "example_vi": "Thành phố dự định chuyển đổi xe buýt dầu thành xe điện." },
-        { "word": "destination", "ipa": "/ˌdes.tɪˈneɪ.ʃən/", "pos": "n", "meaning": "điểm đến", "example": "High-speed trains help passengers reach their destination quickly.", "example_vi": "Tàu cao tốc giúp hành khách đến đích nhanh chóng." },
-        { "word": "environmentalist", "ipa": "/ɪnˌvaɪ.rənˈmen.təl.ɪst/", "pos": "n", "meaning": "nhà bảo vệ môi trường", "example": "Environmentalists urge cities to invest in clean public transport.", "example_vi": "Các nhà môi trường kêu gọi đầu tư giao thông công cộng sạch." },
-        { "word": "facilities", "ipa": "/fəˈsɪl.ə.tiz/", "pos": "n plural", "meaning": "cơ sở vật chất, tiện nghi", "example": "Modern stations offer better facilities for cyclists and wheelchairs.", "example_vi": "Nhà ga hiện đại có cơ sở vật chất tốt hơn cho xe đạp và xe lăn." },
-        { "word": "forward-thinking", "ipa": "/ˌfɔː.wədˈθɪŋ.kɪŋ/", "pos": "adj", "meaning": "có tầm nhìn xa, tiến bộ", "example": "Forward-thinking planners design streets for pedestrians first.", "example_vi": "Nhà quy hoạch có tầm nhìn xa thiết kế đường ưu tiên người đi bộ." },
-        { "word": "funding", "ipa": "/ˈfʌn.dɪŋ/", "pos": "n [U]", "meaning": "nguồn tài trợ, kinh phí", "example": "Public rail networks require long-term government funding.", "example_vi": "Mạng lưới đường sắt công cộng cần nguồn tài trợ dài hạn." },
-        { "word": "increase capacity", "ipa": "/ɪnˈkriːs kəˈpæs.ə.ti/", "pos": "vp", "meaning": "tăng sức chứa", "example": "Longer trains will increase capacity by 30 percent.", "example_vi": "Đoàn tàu dài hơn sẽ tăng sức chứa thêm 30%." },
-        { "word": "innovative", "ipa": "/ˈɪn.ə.və.tɪv/", "pos": "adj", "meaning": "mang tính đổi mới, sáng tạo", "example": "Bike-sharing schemes are an innovative urban transport solution.", "example_vi": "Hệ thống chia sẻ xe đạp là giải pháp giao thông sáng tạo." },
-        { "word": "off-peak", "ipa": "/ˌɒfˈpiːk/", "pos": "adj", "meaning": "giờ thấp điểm", "example": "Off-peak train tickets are significantly cheaper.", "example_vi": "Vé tàu giờ thấp điểm rẻ hơn đáng kể." },
-        { "word": "on average", "ipa": "/ɒn ˈæv.ər.ɪdʒ/", "pos": "phrase", "meaning": "trung bình", "example": "On average, bus commuters spend 49 minutes travelling to work.", "example_vi": "Trung bình người đi xe buýt tốn 49 phút đi làm." },
-        { "word": "passenger", "ipa": "/ˈpæs.ən.dʒər/", "pos": "n", "meaning": "hành khách", "example": "Trains can carry hundreds of passengers safely.", "example_vi": "Tàu hỏa có thể chở hàng trăm hành khách an toàn." },
-        { "word": "pedestrian", "ipa": "/pəˈdes.tri.ən/", "pos": "n", "meaning": "người đi bộ", "example": "Wide pavements protect pedestrians from fast vehicles.", "example_vi": "Vỉa hè rộng bảo vệ người đi bộ khỏi xe chạy nhanh." },
-        { "word": "privacy", "ipa": "/ˈprɪv.ə.si/", "pos": "n [U]", "meaning": "sự riêng tư", "example": "Some drivers value the privacy of travelling alone.", "example_vi": "Một số tài xế coi trọng sự riêng tư khi đi một mình." },
-        { "word": "revolutionary", "ipa": "/ˌrev.əˈluː.ʃən.ər.i/", "pos": "adj", "meaning": "mang tính cách mạng", "example": "Driverless electric shuttles could be a revolutionary change.", "example_vi": "Xe buýt điện tự lái có thể là thay đổi mang tính cách mạng." },
-        { "word": "rush hour", "ipa": "/ˈrʌʃ aʊər/", "pos": "n", "meaning": "giờ cao điểm", "example": "Driving during rush hour is slower than cycling.", "example_vi": "Lái ô tô giờ cao điểm chậm hơn đi xe đạp." },
-        { "word": "smog", "ipa": "/smɒɡ/", "pos": "n [U]", "meaning": "khói bụi ô nhiễm", "example": "Heavy traffic causes thick smog in large industrial cities.", "example_vi": "Giao thông đông đúc gây khói bụi dày ở các thành phố lớn." },
-        { "word": "toll", "ipa": "/təʊl/", "pos": "n", "meaning": "phí cầu đường", "example": "Charging a city-centre toll discourages unnecessary car trips.", "example_vi": "Thu phí vào trung tâm giúp hạn chế chuyến ô tô không cần thiết." },
-        { "word": "unwilling", "ipa": "/ʌnˈwɪl.ɪŋ/", "pos": "adj", "meaning": "không sẵn lòng, miễn cưỡng", "example": "Many drivers are unwilling to give up their cars.", "example_vi": "Nhiều tài xế không sẵn lòng từ bỏ ô tô cá nhân." },
-        { "word": "upgrade", "ipa": "/ʌpˈɡreɪd/", "pos": "v", "meaning": "nâng cấp", "example": "Authorities need to upgrade ageing railway stations.", "example_vi": "Chính quyền cần nâng cấp các nhà ga đã cũ." },
-        { "word": "vehicle", "ipa": "/ˈviː.ə.kəl/", "pos": "n", "meaning": "phương tiện giao thông", "example": "Electric vehicles produce zero exhaust emissions.", "example_vi": "Xe điện không thải khí từ ống xả." },
-        { "word": "cause + Noun", "ipa": "/kɔːz/", "pos": "vp", "meaning": "gây ra (khói bụi, tai nạn, tắc nghẽn)", "example": "Too many private cars cause pollution and traffic jams.", "example_vi": "Quá nhiều xe cá nhân gây ô nhiễm và tắc đường.", "note": "Bẫy IELTS: cause + Danh từ (cause smog/accidents); KHÔNG viết 'cause people angry'." },
-        { "word": "make + O + Adj", "ipa": "/meɪk/", "pos": "vp", "meaning": "làm cho ai/cái gì trở nên (mệt, giận, không lành mạnh)", "example": "Long delays make commuters tired and cities unhealthy.", "example_vi": "Trễ chuyến lâu làm người đi làm mệt mỏi và thành phố kém lành mạnh.", "note": "Bẫy IELTS: make + Tân ngữ + Tính từ (make people late / make transport popular)." }
-      ]
+        {
+          "word": "aim to do something",
+          "ipa": "/eɪm tuː duː/",
+          "pos": "vp",
+          "meaning": "nhắm tới, đặt mục tiêu làm gì",
+          "example": "The new metro aims to cut commuting time in half.",
+          "example_vi": "Tuyến metro mới nhắm tới giảm một nửa thời gian đi làm.",
+          "img": "🚆",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "academic",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Giao thông & Đi lại (Complete IELTS Unit 3). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 1 (Table Comparisons giao thông), Task 2 (Transport/Pollution) & Listening.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Cụm động từ).",
+          "examples": [
+            {
+              "en": "The new metro aims to cut commuting time in half.",
+              "vi": "Tuyến metro mới nhắm tới giảm một nửa thời gian đi làm."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "alternative",
+          "ipa": "/ɔːlˈtɜː.nə.tɪv/",
+          "pos": "adj / n",
+          "meaning": "thay thế / lựa chọn thay thế",
+          "example": "Cycling is a healthy alternative to driving.",
+          "example_vi": "Đạp xe là lựa chọn thay thế lành mạnh cho việc lái ô tô.",
+          "img": "🔄",
+          "level": "B2",
+          "posVi": "Danh từ đếm được",
+          "register": "formal",
+          "usage": "Danh từ chỉ lựa chọn khác cho cái đang dùng; cấu trúc 'an alternative to + N'.",
+          "ieltsUse": "Dùng để đề xuất giải pháp trong Task 2: 'a viable alternative to coal'.",
+          "pitfall": "Giới từ đi kèm là 'to', không phải 'of' hay 'for'.",
+          "examples": [
+            {
+              "en": "Cycling is a healthy alternative to driving.",
+              "vi": "Đạp xe là lựa chọn thay thế lành mạnh cho việc lái ô tô."
+            },
+            {
+              "en": "Solar power is a clean alternative to coal.",
+              "vi": "Điện mặt trời là một giải pháp thay thế sạch cho than đá."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "viable alternative",
+              "vi": "giải pháp khả thi"
+            },
+            {
+              "phrase": "alternative source",
+              "vi": "nguồn thay thế"
+            }
+          ],
+          "synonyms": [
+            "substitute"
+          ],
+          "antonyms": [],
+          "family": [
+            "alternatively (adv)",
+            "alternative (adj)"
+          ]
+        },
+        {
+          "word": "at a reduced price",
+          "ipa": "/æt ə rɪˈdjuːst praɪs/",
+          "pos": "phrase",
+          "meaning": "với giá giảm",
+          "example": "Students can buy monthly bus passes at a reduced price.",
+          "example_vi": "Sinh viên có thể mua vé xe buýt tháng với giá giảm.",
+          "img": "🚆",
+          "level": "B1",
+          "posVi": "Cụm từ học thuật",
+          "register": "academic",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Giao thông & Đi lại (Complete IELTS Unit 3). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 1 (Table Comparisons giao thông), Task 2 (Transport/Pollution) & Listening.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Cụm từ học thuật).",
+          "examples": [
+            {
+              "en": "Students can buy monthly bus passes at a reduced price.",
+              "vi": "Sinh viên có thể mua vé xe buýt tháng với giá giảm."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "avoid",
+          "ipa": "/əˈvɔɪd/",
+          "pos": "v",
+          "meaning": "tránh, né tránh",
+          "example": "Many drivers leave early to avoid rush hour.",
+          "example_vi": "Nhiều tài xế đi sớm để tránh giờ cao điểm.",
+          "img": "🚆",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Giao thông & Đi lại (Complete IELTS Unit 3). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 1 (Table Comparisons giao thông), Task 2 (Transport/Pollution) & Listening.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ).",
+          "examples": [
+            {
+              "en": "Many drivers leave early to avoid rush hour.",
+              "vi": "Nhiều tài xế đi sớm để tránh giờ cao điểm."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "cancel",
+          "ipa": "/ˈkæn.səl/",
+          "pos": "v",
+          "meaning": "hủy bỏ",
+          "example": "Heavy snow forced the railway to cancel several trains.",
+          "example_vi": "Tuyết dày buộc ngành đường sắt hủy nhiều chuyến tàu.",
+          "img": "🚆",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Giao thông & Đi lại (Complete IELTS Unit 3). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 1 (Table Comparisons giao thông), Task 2 (Transport/Pollution) & Listening.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ).",
+          "examples": [
+            {
+              "en": "Heavy snow forced the railway to cancel several trains.",
+              "vi": "Tuyết dày buộc ngành đường sắt hủy nhiều chuyến tàu."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "commuter",
+          "ipa": "/kəˈmjuː.tər/",
+          "pos": "n",
+          "meaning": "người đi làm/đi học hằng ngày",
+          "example": "Millions of commuters travel into the city centre each morning.",
+          "example_vi": "Hàng triệu người đi làm di chuyển vào trung tâm mỗi sáng.",
+          "img": "🚆",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Giao thông & Đi lại (Complete IELTS Unit 3). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 1 (Table Comparisons giao thông), Task 2 (Transport/Pollution) & Listening.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ).",
+          "examples": [
+            {
+              "en": "Millions of commuters travel into the city centre each morning.",
+              "vi": "Hàng triệu người đi làm di chuyển vào trung tâm mỗi sáng."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "congestion",
+          "ipa": "/kənˈdʒes.tʃən/",
+          "pos": "n [U]",
+          "meaning": "sự tắc nghẽn giao thông",
+          "example": "Building metro lines helps reduce traffic congestion.",
+          "example_vi": "Xây dựng tuyến tàu điện giúp giảm tắc nghẽn giao thông.",
+          "synonyms": [
+            "traffic jam",
+            "gridlock",
+            "bottleneck",
+            "overcrowding"
+          ],
+          "img": "🚙",
+          "level": "B2",
+          "posVi": "Danh từ không đếm được",
+          "register": "academic",
+          "usage": "Trong chủ đề đô thị, đi phổ biến nhất là 'traffic congestion' hoặc 'road congestion', kết hợp động từ 'ease / alleviate / relieve / worsen congestion'.",
+          "ieltsUse": "Writing Task 2 về giải pháp giao thông đô thị (phí tắc đường 'congestion charge', làn xe buýt nhanh) — học thuật hơn hẳn 'traffic jams'.",
+          "pitfall": "Danh từ không đếm được [U] — KHÔNG thêm -s/-es và KHÔNG dùng mạo từ a/an phía trước.",
+          "examples": [
+            {
+              "en": "Building metro lines helps reduce traffic congestion.",
+              "vi": "Xây dựng tuyến tàu điện giúp giảm tắc nghẽn giao thông."
+            },
+            {
+              "en": "Traffic congestion wastes millions of hours.",
+              "vi": "Tắc nghẽn giao thông lãng phí hàng triệu giờ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a congestion charge",
+              "vi": "phí chống ùn tắc giao thông"
+            },
+            {
+              "phrase": "ease road congestion",
+              "vi": "giảm bớt ùn tắc đường bộ"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "congested (adj)"
+          ]
+        },
+        {
+          "word": "convenience",
+          "ipa": "/kənˈviː.ni.əns/",
+          "pos": "n",
+          "meaning": "sự tiện lợi",
+          "example": "Many people choose cars for their door-to-door convenience.",
+          "example_vi": "Nhiều người chọn ô tô vì sự tiện lợi tận cửa.",
+          "img": "🚆",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Giao thông & Đi lại (Complete IELTS Unit 3). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 1 (Table Comparisons giao thông), Task 2 (Transport/Pollution) & Listening.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ).",
+          "examples": [
+            {
+              "en": "Many people choose cars for their door-to-door convenience.",
+              "vi": "Nhiều người chọn ô tô vì sự tiện lợi tận cửa."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "convert",
+          "ipa": "/kənˈvɜːt/",
+          "pos": "v",
+          "meaning": "chuyển đổi (thành)",
+          "example": "The city plans to convert diesel buses into electric vehicles.",
+          "example_vi": "Thành phố dự định chuyển đổi xe buýt dầu thành xe điện.",
+          "img": "🚆",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Giao thông & Đi lại (Complete IELTS Unit 3). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 1 (Table Comparisons giao thông), Task 2 (Transport/Pollution) & Listening.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ).",
+          "examples": [
+            {
+              "en": "The city plans to convert diesel buses into electric vehicles.",
+              "vi": "Thành phố dự định chuyển đổi xe buýt dầu thành xe điện."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "destination",
+          "ipa": "/ˌdes.tɪˈneɪ.ʃən/",
+          "pos": "n",
+          "meaning": "điểm đến",
+          "example": "High-speed trains help passengers reach their destination quickly.",
+          "example_vi": "Tàu cao tốc giúp hành khách đến đích nhanh chóng.",
+          "img": "📍",
+          "level": "B1",
+          "posVi": "Danh từ đếm được",
+          "register": "formal",
+          "usage": "Thường kết hợp với tính từ mô tả mức độ hấp dẫn (a popular/top/must-visit/ideal holiday destination) và động từ 'reach/arrive at a destination'.",
+          "ieltsUse": "Speaking Part 2/3 & Writing Task 2 về ngành du lịch — trang trọng và chính xác hơn 'a place to go'.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ đếm được).",
+          "examples": [
+            {
+              "en": "High-speed trains help passengers reach their destination quickly.",
+              "vi": "Tàu cao tốc giúp hành khách đến đích nhanh chóng."
+            },
+            {
+              "en": "Ha Long Bay is a popular destination.",
+              "vi": "Vịnh Hạ Long là điểm đến nổi tiếng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a tourist destination",
+              "vi": "điểm đến du lịch"
+            },
+            {
+              "phrase": "reach one's destination",
+              "vi": "đến được đích đến"
+            }
+          ],
+          "synonyms": [
+            "spot",
+            "resort",
+            "stop"
+          ],
+          "antonyms": [
+            "origin",
+            "point of departure"
+          ],
+          "family": [
+            "destined (adj)"
+          ]
+        },
+        {
+          "word": "environmentalist",
+          "ipa": "/ɪnˌvaɪ.rənˈmen.təl.ɪst/",
+          "pos": "n",
+          "meaning": "nhà bảo vệ môi trường",
+          "example": "Environmentalists urge cities to invest in clean public transport.",
+          "example_vi": "Các nhà môi trường kêu gọi đầu tư giao thông công cộng sạch.",
+          "img": "🚆",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Giao thông & Đi lại (Complete IELTS Unit 3). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 1 (Table Comparisons giao thông), Task 2 (Transport/Pollution) & Listening.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ).",
+          "examples": [
+            {
+              "en": "Environmentalists urge cities to invest in clean public transport.",
+              "vi": "Các nhà môi trường kêu gọi đầu tư giao thông công cộng sạch."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "facilities",
+          "ipa": "/fəˈsɪl.ə.tiz/",
+          "pos": "n plural",
+          "meaning": "cơ sở vật chất, tiện nghi",
+          "example": "Modern stations offer better facilities for cyclists and wheelchairs.",
+          "example_vi": "Nhà ga hiện đại có cơ sở vật chất tốt hơn cho xe đạp và xe lăn.",
+          "img": "🏫",
+          "level": "B1",
+          "posVi": "Danh từ số nhiều",
+          "register": "formal",
+          "usage": "Hầu như luôn dùng ở dạng số nhiều khi chỉ các công trình, trang thiết bị phục vụ công cộng (sports/medical/educational/leisure facilities; provide/upgrade facilities).",
+          "ieltsUse": "Writing Task 1 (mô tả bản đồ thêm công trình mới) & Task 2 (đầu tư công cho hạ tầng xã hội ở nông thôn vs thành thị).",
+          "pitfall": "Dùng dạng số nhiều 'facilities' khi nói chung về tiện ích/cơ sở vật chất (không viết 'good facility' để chỉ nhiều tiện ích như trường học, bệnh viện).",
+          "examples": [
+            {
+              "en": "Modern stations offer better facilities for cyclists and wheelchairs.",
+              "vi": "Nhà ga hiện đại có cơ sở vật chất tốt hơn cho xe đạp và xe lăn."
+            },
+            {
+              "en": "The area has good facilities like schools and hospitals.",
+              "vi": "Khu vực có tiện ích tốt như trường và bệnh viện."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "recreational facilities",
+              "vi": "tiện ích giải trí"
+            },
+            {
+              "phrase": "public facilities",
+              "vi": "cơ sở vật chất công cộng"
+            }
+          ],
+          "synonyms": [
+            "amenities",
+            "services",
+            "installations"
+          ],
+          "antonyms": [],
+          "family": [
+            "facilitate (v)"
+          ]
+        },
+        {
+          "word": "forward-thinking",
+          "ipa": "/ˌfɔː.wədˈθɪŋ.kɪŋ/",
+          "pos": "adj",
+          "meaning": "có tầm nhìn xa, tiến bộ",
+          "example": "Forward-thinking planners design streets for pedestrians first.",
+          "example_vi": "Nhà quy hoạch có tầm nhìn xa thiết kế đường ưu tiên người đi bộ.",
+          "img": "🚆",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Giao thông & Đi lại (Complete IELTS Unit 3). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 1 (Table Comparisons giao thông), Task 2 (Transport/Pollution) & Listening.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Tính từ).",
+          "examples": [
+            {
+              "en": "Forward-thinking planners design streets for pedestrians first.",
+              "vi": "Nhà quy hoạch có tầm nhìn xa thiết kế đường ưu tiên người đi bộ."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "funding",
+          "ipa": "/ˈfʌn.dɪŋ/",
+          "pos": "n [U]",
+          "meaning": "nguồn tài trợ, kinh phí",
+          "example": "Public rail networks require long-term government funding.",
+          "example_vi": "Mạng lưới đường sắt công cộng cần nguồn tài trợ dài hạn.",
+          "img": "🏦",
+          "level": "B1",
+          "posVi": "Danh từ không đếm được",
+          "register": "formal",
+          "usage": "Danh từ không đếm được chỉ tiền cấp cho một mục đích cụ thể (y tế, nghiên cứu, nghệ thuật); hay đi với 'secure/provide/cut/increase funding for sth'.",
+          "ieltsUse": "Writing Task 2 cực kỳ hay gặp: liệu chính phủ nên cấp kinh phí cho nghệ thuật, thám hiểm vũ trụ hay giáo dục miễn phí.",
+          "pitfall": "Không viết 'fundings' hay 'a funding' — nếu muốn dùng danh từ đếm được cho quỹ tiền, hãy dùng 'fund / funds' ('public funds').",
+          "examples": [
+            {
+              "en": "Public rail networks require long-term government funding.",
+              "vi": "Mạng lưới đường sắt công cộng cần nguồn tài trợ dài hạn."
+            },
+            {
+              "en": "Public hospitals need more government funding.",
+              "vi": "Các bệnh viện công cần thêm kinh phí từ chính phủ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "government funding",
+              "vi": "kinh phí của chính phủ"
+            },
+            {
+              "phrase": "cut funding for",
+              "vi": "cắt giảm kinh phí cho"
+            }
+          ],
+          "synonyms": [
+            "financial support",
+            "backing",
+            "sponsorship"
+          ],
+          "antonyms": [],
+          "family": [
+            "fund (n, v)",
+            "underfunded (adj)"
+          ]
+        },
+        {
+          "word": "increase capacity",
+          "ipa": "/ɪnˈkriːs kəˈpæs.ə.ti/",
+          "pos": "vp",
+          "meaning": "tăng sức chứa",
+          "example": "Longer trains will increase capacity by 30 percent.",
+          "example_vi": "Đoàn tàu dài hơn sẽ tăng sức chứa thêm 30%.",
+          "img": "🚆",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "academic",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Giao thông & Đi lại (Complete IELTS Unit 3). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 1 (Table Comparisons giao thông), Task 2 (Transport/Pollution) & Listening.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Cụm động từ).",
+          "examples": [
+            {
+              "en": "Longer trains will increase capacity by 30 percent.",
+              "vi": "Đoàn tàu dài hơn sẽ tăng sức chứa thêm 30%."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "innovative",
+          "ipa": "/ˈɪn.ə.və.tɪv/",
+          "pos": "adj",
+          "meaning": "mang tính đổi mới, sáng tạo",
+          "example": "Bike-sharing schemes are an innovative urban transport solution.",
+          "example_vi": "Hệ thống chia sẻ xe đạp là giải pháp giao thông sáng tạo.",
+          "img": "✨",
+          "level": "B2",
+          "posVi": "Tính từ",
+          "register": "academic",
+          "usage": "Bổ nghĩa cho danh từ chỉ giải pháp, phương pháp, sản phẩm (an innovative approach/solution/design) hoặc tổ chức (an innovative company).",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 — thay cho 'creative' hoặc 'new' trong bối cảnh công nghệ và kinh doanh.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Tính từ).",
+          "examples": [
+            {
+              "en": "Bike-sharing schemes are an innovative urban transport solution.",
+              "vi": "Hệ thống chia sẻ xe đạp là giải pháp giao thông sáng tạo."
+            },
+            {
+              "en": "It is an innovative way to learn languages.",
+              "vi": "Đó là cách học ngôn ngữ sáng tạo."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "an innovative approach",
+              "vi": "một cách tiếp cận đổi mới"
+            },
+            {
+              "phrase": "innovative solutions",
+              "vi": "các giải pháp sáng tạo"
+            }
+          ],
+          "synonyms": [
+            "inventive",
+            "pioneering",
+            "original"
+          ],
+          "antonyms": [
+            "conventional",
+            "traditional"
+          ],
+          "family": [
+            "innovate (v)",
+            "innovation (n)",
+            "innovator (n)"
+          ]
+        },
+        {
+          "word": "off-peak",
+          "ipa": "/ˌɒfˈpiːk/",
+          "pos": "adj",
+          "meaning": "giờ thấp điểm",
+          "example": "Off-peak train tickets are significantly cheaper.",
+          "example_vi": "Vé tàu giờ thấp điểm rẻ hơn đáng kể.",
+          "img": "🚆",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Giao thông & Đi lại (Complete IELTS Unit 3). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 1 (Table Comparisons giao thông), Task 2 (Transport/Pollution) & Listening.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Tính từ).",
+          "examples": [
+            {
+              "en": "Off-peak train tickets are significantly cheaper.",
+              "vi": "Vé tàu giờ thấp điểm rẻ hơn đáng kể."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "on average",
+          "ipa": "/ɒn ˈæv.ər.ɪdʒ/",
+          "pos": "phrase",
+          "meaning": "trung bình",
+          "example": "On average, bus commuters spend 49 minutes travelling to work.",
+          "example_vi": "Trung bình người đi xe buýt tốn 49 phút đi làm.",
+          "img": "🚆",
+          "level": "B1",
+          "posVi": "Cụm từ học thuật",
+          "register": "academic",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Giao thông & Đi lại (Complete IELTS Unit 3). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 1 (Table Comparisons giao thông), Task 2 (Transport/Pollution) & Listening.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Cụm từ học thuật).",
+          "examples": [
+            {
+              "en": "On average, bus commuters spend 49 minutes travelling to work.",
+              "vi": "Trung bình người đi xe buýt tốn 49 phút đi làm."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "passenger",
+          "ipa": "/ˈpæs.ən.dʒər/",
+          "pos": "n",
+          "meaning": "hành khách",
+          "example": "Trains can carry hundreds of passengers safely.",
+          "example_vi": "Tàu hỏa có thể chở hàng trăm hành khách an toàn.",
+          "img": "🧳",
+          "level": "A2",
+          "posVi": "Danh từ đếm được",
+          "register": "neutral",
+          "usage": "Chỉ người đi trên phương tiện giao thông nhưng không trực tiếp lái; hay kết hợp với 'rail/air/bus passenger' và 'passenger seat'.",
+          "ieltsUse": "Listening Section 1–2 (thông báo sân bay/nhà ga) & Writing Task 1 mô tả biểu đồ số lượng hành khách theo năm.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ đếm được).",
+          "examples": [
+            {
+              "en": "Trains can carry hundreds of passengers safely.",
+              "vi": "Tàu hỏa có thể chở hàng trăm hành khách an toàn."
+            },
+            {
+              "en": "All passengers must show their tickets.",
+              "vi": "Tất cả hành khách phải xuất trình vé."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a rail passenger",
+              "vi": "hành khách đi tàu hỏa"
+            },
+            {
+              "phrase": "passenger capacity",
+              "vi": "sức chứa hành khách"
+            }
+          ],
+          "synonyms": [
+            "traveller",
+            "commuter",
+            "rider"
+          ],
+          "antonyms": [
+            "driver",
+            "pilot"
+          ],
+          "family": [
+            "passage (n)"
+          ]
+        },
+        {
+          "word": "pedestrian",
+          "ipa": "/pəˈdes.tri.ən/",
+          "pos": "n",
+          "meaning": "người đi bộ",
+          "example": "Wide pavements protect pedestrians from fast vehicles.",
+          "example_vi": "Vỉa hè rộng bảo vệ người đi bộ khỏi xe chạy nhanh.",
+          "img": "🚶",
+          "level": "B1",
+          "posVi": "Danh từ đếm được · Tính từ",
+          "register": "formal",
+          "usage": "Danh từ chỉ người đi bộ (protect pedestrians). Tính từ đứng trước danh từ chỉ hạ tầng dành cho người đi bộ (pedestrian crossing, pedestrian zone, pedestrian-friendly).",
+          "ieltsUse": "Writing Task 1 (bản đồ quy hoạch phố đi bộ) & Task 2 về an toàn giao thông và khuyến khích đi bộ trong thành phố.",
+          "pitfall": "Nhấn trọng âm ở âm tiết thứ hai /pəˈdestriən/, và lưu ý 'pedestrian' chỉ người đi bộ (người đi xe đạp là 'cyclist').",
+          "examples": [
+            {
+              "en": "Wide pavements protect pedestrians from fast vehicles.",
+              "vi": "Vỉa hè rộng bảo vệ người đi bộ khỏi xe chạy nhanh."
+            },
+            {
+              "en": "This street is only for pedestrians.",
+              "vi": "Phố này chỉ dành cho người đi bộ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a pedestrian zone",
+              "vi": "khu vực dành riêng cho người đi bộ"
+            },
+            {
+              "phrase": "pedestrian-friendly streets",
+              "vi": "những tuyến phố thân thiện với người đi bộ"
+            }
+          ],
+          "synonyms": [
+            "walker",
+            "foot passenger"
+          ],
+          "antonyms": [
+            "motorist",
+            "driver"
+          ],
+          "family": [
+            "pedestrianise (v)",
+            "pedestrianisation (n)"
+          ]
+        },
+        {
+          "word": "privacy",
+          "ipa": "/ˈprɪv.ə.si/",
+          "pos": "n [U]",
+          "meaning": "sự riêng tư",
+          "example": "Some drivers value the privacy of travelling alone.",
+          "example_vi": "Một số tài xế coi trọng sự riêng tư khi đi một mình.",
+          "img": "🔒",
+          "level": "B2",
+          "posVi": "Danh từ không đếm được",
+          "register": "formal",
+          "usage": "Danh từ không đếm được chỉ quyền riêng tư cá nhân và bảo mật dữ liệu; kết hợp chuẩn: 'protect/respect/invade someone's privacy', 'data privacy', 'privacy settings'.",
+          "ieltsUse": "Writing Task 2 về người nổi tiếng, camera giám sát và dữ liệu cá nhân trên mạng — gần như không thể thiếu cho chủ đề Media & Tech.",
+          "pitfall": "Chú ý phát âm: Anh-Anh đọc /ˈprɪvəsi/ (âm /ɪ/), Anh-Mỹ đọc /ˈpraɪvəsi/ (âm /aɪ/) — cả hai đều đúng nhưng tránh đọc sai trọng âm.",
+          "examples": [
+            {
+              "en": "Some drivers value the privacy of travelling alone.",
+              "vi": "Một số tài xế coi trọng sự riêng tư khi đi một mình."
+            },
+            {
+              "en": "Celebrities complain about invasion of privacy.",
+              "vi": "Người nổi tiếng than phiền bị xâm phạm đời tư."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "data privacy",
+              "vi": "quyền riêng tư dữ liệu"
+            },
+            {
+              "phrase": "protect one's privacy",
+              "vi": "bảo vệ sự riêng tư của bản thân"
+            }
+          ],
+          "synonyms": [
+            "confidentiality",
+            "personal space",
+            "seclusion"
+          ],
+          "antonyms": [
+            "publicity",
+            "exposure"
+          ],
+          "family": [
+            "private (adj)",
+            "privately (adv)"
+          ]
+        },
+        {
+          "word": "revolutionary",
+          "ipa": "/ˌrev.əˈluː.ʃən.ər.i/",
+          "pos": "adj",
+          "meaning": "mang tính cách mạng",
+          "example": "Driverless electric shuttles could be a revolutionary change.",
+          "example_vi": "Xe buýt điện tự lái có thể là thay đổi mang tính cách mạng.",
+          "img": "🚆",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Giao thông & Đi lại (Complete IELTS Unit 3). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 1 (Table Comparisons giao thông), Task 2 (Transport/Pollution) & Listening.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Tính từ).",
+          "examples": [
+            {
+              "en": "Driverless electric shuttles could be a revolutionary change.",
+              "vi": "Xe buýt điện tự lái có thể là thay đổi mang tính cách mạng."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "rush hour",
+          "ipa": "/ˈrʌʃ aʊər/",
+          "pos": "n",
+          "meaning": "giờ cao điểm",
+          "example": "Driving during rush hour is slower than cycling.",
+          "example_vi": "Lái ô tô giờ cao điểm chậm hơn đi xe đạp.",
+          "img": "⏰",
+          "level": "B1",
+          "posVi": "Cụm danh từ cố định",
+          "register": "neutral",
+          "usage": "Chỉ khung giờ cao điểm sáng và chiều khi người dân đi làm, tan tầm. Dùng với 'during rush hour' hoặc 'at rush hour' (không cần mạo từ 'the' nhưng 'during the morning rush hour' cũng đúng).",
+          "ieltsUse": "Speaking Part 1/3 & Writing Task 2 (giải pháp phân bổ giờ làm linh hoạt để giảm kẹt xe giờ cao điểm).",
+          "pitfall": "Giữ nguyên số ít 'during rush hour' (không thêm 's' thành 'during rush hours' khi nói chung về giờ cao điểm).",
+          "examples": [
+            {
+              "en": "Driving during rush hour is slower than cycling.",
+              "vi": "Lái ô tô giờ cao điểm chậm hơn đi xe đạp."
+            },
+            {
+              "en": "Avoid driving at rush hour.",
+              "vi": "Tránh lái xe giờ cao điểm."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [
+            "peak hours",
+            "peak commuting time"
+          ],
+          "antonyms": [
+            "off-peak hours"
+          ],
+          "family": []
+        },
+        {
+          "word": "smog",
+          "ipa": "/smɒɡ/",
+          "pos": "n [U]",
+          "meaning": "khói bụi ô nhiễm",
+          "example": "Heavy traffic causes thick smog in large industrial cities.",
+          "example_vi": "Giao thông đông đúc gây khói bụi dày ở các thành phố lớn.",
+          "img": "🚆",
+          "level": "B1",
+          "posVi": "Danh từ không đếm được",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Giao thông & Đi lại (Complete IELTS Unit 3). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 1 (Table Comparisons giao thông), Task 2 (Transport/Pollution) & Listening.",
+          "pitfall": "Danh từ không đếm được [U] — KHÔNG thêm -s/-es và KHÔNG dùng mạo từ a/an phía trước.",
+          "examples": [
+            {
+              "en": "Heavy traffic causes thick smog in large industrial cities.",
+              "vi": "Giao thông đông đúc gây khói bụi dày ở các thành phố lớn."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "toll",
+          "ipa": "/təʊl/",
+          "pos": "n",
+          "meaning": "phí cầu đường",
+          "example": "Charging a city-centre toll discourages unnecessary car trips.",
+          "example_vi": "Thu phí vào trung tâm giúp hạn chế chuyến ô tô không cần thiết.",
+          "img": "🚆",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Giao thông & Đi lại (Complete IELTS Unit 3). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 1 (Table Comparisons giao thông), Task 2 (Transport/Pollution) & Listening.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ).",
+          "examples": [
+            {
+              "en": "Charging a city-centre toll discourages unnecessary car trips.",
+              "vi": "Thu phí vào trung tâm giúp hạn chế chuyến ô tô không cần thiết."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "unwilling",
+          "ipa": "/ʌnˈwɪl.ɪŋ/",
+          "pos": "adj",
+          "meaning": "không sẵn lòng, miễn cưỡng",
+          "example": "Many drivers are unwilling to give up their cars.",
+          "example_vi": "Nhiều tài xế không sẵn lòng từ bỏ ô tô cá nhân.",
+          "img": "🚆",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Giao thông & Đi lại (Complete IELTS Unit 3). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 1 (Table Comparisons giao thông), Task 2 (Transport/Pollution) & Listening.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Tính từ).",
+          "examples": [
+            {
+              "en": "Many drivers are unwilling to give up their cars.",
+              "vi": "Nhiều tài xế không sẵn lòng từ bỏ ô tô cá nhân."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "upgrade",
+          "ipa": "/ʌpˈɡreɪd/",
+          "pos": "v",
+          "meaning": "nâng cấp",
+          "example": "Authorities need to upgrade ageing railway stations.",
+          "example_vi": "Chính quyền cần nâng cấp các nhà ga đã cũ.",
+          "img": "🚆",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Giao thông & Đi lại (Complete IELTS Unit 3). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 1 (Table Comparisons giao thông), Task 2 (Transport/Pollution) & Listening.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ).",
+          "examples": [
+            {
+              "en": "Authorities need to upgrade ageing railway stations.",
+              "vi": "Chính quyền cần nâng cấp các nhà ga đã cũ."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "vehicle",
+          "ipa": "/ˈviː.ə.kəl/",
+          "pos": "n",
+          "meaning": "phương tiện giao thông",
+          "example": "Electric vehicles produce zero exhaust emissions.",
+          "example_vi": "Xe điện không thải khí từ ống xả.",
+          "img": "🚆",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Giao thông & Đi lại (Complete IELTS Unit 3). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 1 (Table Comparisons giao thông), Task 2 (Transport/Pollution) & Listening.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ).",
+          "examples": [
+            {
+              "en": "Electric vehicles produce zero exhaust emissions.",
+              "vi": "Xe điện không thải khí từ ống xả."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "cause + Noun",
+          "ipa": "/kɔːz/",
+          "pos": "vp",
+          "meaning": "gây ra (khói bụi, tai nạn, tắc nghẽn)",
+          "example": "Too many private cars cause pollution and traffic jams.",
+          "example_vi": "Quá nhiều xe cá nhân gây ô nhiễm và tắc đường.",
+          "note": "Bẫy IELTS: cause + Danh từ (cause smog/accidents); KHÔNG viết 'cause people angry'.",
+          "img": "🚆",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "academic",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Giao thông & Đi lại (Complete IELTS Unit 3). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 1 (Table Comparisons giao thông), Task 2 (Transport/Pollution) & Listening.",
+          "pitfall": "Bẫy IELTS: cause + Danh từ (cause smog/accidents); KHÔNG viết 'cause people angry'.",
+          "examples": [
+            {
+              "en": "Too many private cars cause pollution and traffic jams.",
+              "vi": "Quá nhiều xe cá nhân gây ô nhiễm và tắc đường."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "make + O + Adj",
+          "ipa": "/meɪk/",
+          "pos": "vp",
+          "meaning": "làm cho ai/cái gì trở nên (mệt, giận, không lành mạnh)",
+          "example": "Long delays make commuters tired and cities unhealthy.",
+          "example_vi": "Trễ chuyến lâu làm người đi làm mệt mỏi và thành phố kém lành mạnh.",
+          "note": "Bẫy IELTS: make + Tân ngữ + Tính từ (make people late / make transport popular).",
+          "img": "🚆",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "academic",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Giao thông & Đi lại (Complete IELTS Unit 3). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 1 (Table Comparisons giao thông), Task 2 (Transport/Pollution) & Listening.",
+          "pitfall": "Bẫy IELTS: make + Tân ngữ + Tính từ (make people late / make transport popular).",
+          "examples": [
+            {
+              "en": "Long delays make commuters tired and cities unhealthy.",
+              "vi": "Trễ chuyến lâu làm người đi làm mệt mỏi và thành phố kém lành mạnh."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        }
+      ],
+      "level": "B1"
     },
     {
       "unitId": "u4",
       "lesson": "Complete IELTS · Unit 4: It was all new once",
       "vocab": [
-        { "word": "atmosphere", "ipa": "/ˈæt.mə.sfɪər/", "pos": "n", "meaning": "bầu không khí", "example": "Air conditioning controls the indoor atmosphere comfortably.", "example_vi": "Máy điều hòa kiểm soát bầu không khí trong nhà dễ chịu." },
-        { "word": "attractive", "ipa": "/əˈtræk.tɪv/", "pos": "adj", "meaning": "hấp dẫn, thu hút", "example": "Slim laptops look attractive and are easy to carry.", "example_vi": "Laptop mỏng trông hấp dẫn và dễ mang theo." },
-        { "word": "cite", "ipa": "/saɪt/", "pos": "v", "meaning": "trích dẫn", "example": "The report cites several studies on screen time and health.", "example_vi": "Báo cáo trích dẫn nhiều nghiên cứu về thời gian dùng màn hình." },
-        { "word": "consist of", "ipa": "/kənˈsɪst əv/", "pos": "vp", "meaning": "bao gồm, cấu tạo từ", "example": "The cooling system consists of fans, pipes and a filter.", "example_vi": "Hệ thống làm mát bao gồm quạt, ống dẫn và bộ lọc." },
-        { "word": "demonstrate", "ipa": "/ˈdem.ən.streɪt/", "pos": "v", "meaning": "minh họa, trình diễn, chứng minh", "example": "The inventor demonstrated how the 3D printer worked.", "example_vi": "Nhà phát minh trình diễn cách máy in 3D hoạt động.", "synonyms": ["show", "prove"] },
-        { "word": "device", "ipa": "/dɪˈvaɪs/", "pos": "n [C]", "meaning": "thiết bị (đếm được)", "example": "Almost everyone owns at least one electronic device today.", "example_vi": "Hầu như ai ngày nay cũng sở hữu ít nhất một thiết bị điện tử.", "note": "Khác 'equipment': 'device' ĐẾM ĐƯỢC (a device, electronic devices)." },
-        { "word": "diagonally", "ipa": "/daɪˈæɡ.ən.əl.i/", "pos": "adv", "meaning": "theo đường chéo", "example": "Screen size is always measured diagonally.", "example_vi": "Kích thước màn hình luôn được đo theo đường chéo." },
-        { "word": "end up with", "ipa": "/end ʌp wɪð/", "pos": "vp", "meaning": "kết thúc với, rốt cuộc có được", "example": "Without exercise, people may end up with serious health problems.", "example_vi": "Nếu không tập thể dục, mọi người có thể gặp vấn đề sức khỏe nghiêm trọng." },
-        { "word": "ensure", "ipa": "/ɪnˈʃɔːr/", "pos": "v", "meaning": "đảm bảo", "example": "Regular checks ensure that the machines run safely.", "example_vi": "Kiểm tra định kỳ đảm bảo máy móc vận hành an toàn.", "synonyms": ["make sure", "guarantee"] },
-        { "word": "entrance", "ipa": "/ˈen.trəns/", "pos": "n", "meaning": "lối vào", "example": "Automatic sensors open the glass doors at the entrance.", "example_vi": "Cảm biến tự động mở cửa kính ở lối vào." },
-        { "word": "equipment", "ipa": "/ɪˈkwɪp.mənt/", "pos": "n [U]", "meaning": "trang thiết bị (KHÔNG đếm được)", "example": "Modern hospitals rely on advanced medical equipment.", "example_vi": "Bệnh viện hiện đại dựa vào trang thiết bị y tế tiên tiến.", "note": "Bẫy kinh điển Unit 4: KHÔNG BAO GIỜ thêm -s (equipments ✗) hay dùng a/an!" },
-        { "word": "extent", "ipa": "/ɪkˈstent/", "pos": "n", "meaning": "mức độ, phạm vi", "example": "To what extent do you agree that computers harm health?", "example_vi": "Bạn đồng ý ở mức độ nào rằng máy tính gây hại sức khỏe?" },
-        { "word": "factor", "ipa": "/ˈfæk.tər/", "pos": "n", "meaning": "yếu tố, nhân tố", "example": "Diet is another key factor affecting physical health.", "example_vi": "Chế độ ăn là một yếu tố then chốt khác ảnh hưởng sức khỏe." },
-        { "word": "go on to do", "ipa": "/ɡəʊ ɒn tuː duː/", "pos": "vp", "meaning": "tiếp tục làm việc khác sau đó", "example": "After inventing the first model, he went on to design smaller units.", "example_vi": "Sau khi sáng chế mẫu đầu, ông tiếp tục thiết kế các máy nhỏ hơn." },
-        { "word": "humidity", "ipa": "/hjuːˈmɪd.ə.ti/", "pos": "n [U]", "meaning": "độ ẩm (không khí)", "example": "High humidity made printing paper stick together.", "example_vi": "Độ ẩm cao khiến giấy in dính vào nhau." },
-        { "word": "interior design", "ipa": "/ɪnˈtɪə.ri.ər dɪˈzaɪn/", "pos": "np", "meaning": "thiết kế nội thất", "example": "3D software has transformed modern interior design.", "example_vi": "Phần mềm 3D đã thay đổi ngành thiết kế nội thất hiện đại." },
-        { "word": "investigate", "ipa": "/ɪnˈves.tɪ.ɡeɪt/", "pos": "v", "meaning": "điều tra, nghiên cứu kỹ", "example": "Doctors are investigating the effects of long screen hours.", "example_vi": "Các bác sĩ đang nghiên cứu tác động của việc nhìn màn hình lâu.", "synonyms": ["examine", "research"] },
-        { "word": "moisture", "ipa": "/ˈmɔɪs.tʃər/", "pos": "n [U]", "meaning": "hơi ẩm", "example": "The device removes excess moisture from the room.", "example_vi": "Thiết bị loại bỏ hơi ẩm dư thừa khỏi căn phòng." },
-        { "word": "money-conscious", "ipa": "/ˈmʌn.iˌkɒn.ʃəs/", "pos": "adj", "meaning": "tiết kiệm tiền, cân nhắc chi tiêu", "example": "Money-conscious buyers compare prices online first.", "example_vi": "Người mua tiết kiệm thường so sánh giá trực tuyến trước." },
-        { "word": "permit", "ipa": "/pəˈmɪt/", "pos": "v", "meaning": "cho phép", "example": "New apps permit users to learn anywhere, anytime.", "example_vi": "Các ứng dụng mới cho phép người dùng học mọi lúc mọi nơi.", "synonyms": ["allow"] },
-        { "word": "persuade", "ipa": "/pəˈsweɪd/", "pos": "v", "meaning": "thuyết phục", "example": "Smartwatches can persuade people to walk more each day.", "example_vi": "Đồng hồ thông minh có thể thuyết phục mọi người đi bộ nhiều hơn." },
-        { "word": "reasonable amount", "ipa": "/ˈriː.zən.ə.bəl əˈmaʊnt/", "pos": "np", "meaning": "lượng hợp lý", "example": "Using screens for a reasonable amount of time is harmless.", "example_vi": "Dùng màn hình trong lượng thời gian hợp lý là vô hại." },
-        { "word": "smoothly", "ipa": "/ˈsmuːð.li/", "pos": "adv", "meaning": "trơn tru, suôn sẻ", "example": "My tablet has worked smoothly for two years.", "example_vi": "Máy tính bảng của tôi chạy trơn tru suốt hai năm nay." },
-        { "word": "take up space", "ipa": "/teɪk ʌp speɪs/", "pos": "vp", "meaning": "chiếm không gian, chiếm diện tích", "example": "Old desktop computers used to take up a lot of space.", "example_vi": "Máy tính bàn cũ từng chiếm rất nhiều diện tích." },
-        { "word": "three-dimensional", "ipa": "/ˌθriː.daɪˈmen.ʃən.əl/", "pos": "adj", "meaning": "ba chiều (3D)", "example": "Engineers build three-dimensional models before manufacturing.", "example_vi": "Kỹ sư dựng mô hình ba chiều trước khi sản xuất." },
-        { "word": "transfer", "ipa": "/trænsˈfɜːr/", "pos": "v", "meaning": "chuyển giao, truyền tải", "example": "Wireless networks transfer files in seconds.", "example_vi": "Mạng không dây truyền tệp chỉ trong vài giây." },
-        { "word": "widespread", "ipa": "/ˌwaɪdˈspred/", "pos": "adj", "meaning": "rộng rãi, phổ biến khắp nơi", "example": "Smartphone use has become widespread worldwide.", "example_vi": "Việc dùng điện thoại thông minh đã phổ biến rộng rãi toàn cầu.", "synonyms": ["common", "extensive"] },
-        { "word": "worldwide", "ipa": "/ˌwɜːldˈwaɪd/", "pos": "adv / adj", "meaning": "toàn cầu, khắp thế giới", "example": "The invention quickly gained popularity worldwide.", "example_vi": "Phát minh nhanh chóng trở nên phổ biến toàn cầu.", "synonyms": ["globally"] }
-      ]
+        {
+          "word": "atmosphere",
+          "ipa": "/ˈæt.mə.sfɪər/",
+          "pos": "n",
+          "meaning": "bầu không khí",
+          "example": "Air conditioning controls the indoor atmosphere comfortably.",
+          "example_vi": "Máy điều hòa kiểm soát bầu không khí trong nhà dễ chịu.",
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ).",
+          "examples": [
+            {
+              "en": "Air conditioning controls the indoor atmosphere comfortably.",
+              "vi": "Máy điều hòa kiểm soát bầu không khí trong nhà dễ chịu."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "attractive",
+          "ipa": "/əˈtræk.tɪv/",
+          "pos": "adj",
+          "meaning": "hấp dẫn, thu hút",
+          "example": "Slim laptops look attractive and are easy to carry.",
+          "example_vi": "Laptop mỏng trông hấp dẫn và dễ mang theo.",
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Tính từ).",
+          "examples": [
+            {
+              "en": "Slim laptops look attractive and are easy to carry.",
+              "vi": "Laptop mỏng trông hấp dẫn và dễ mang theo."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "cite",
+          "ipa": "/saɪt/",
+          "pos": "v",
+          "meaning": "trích dẫn",
+          "example": "The report cites several studies on screen time and health.",
+          "example_vi": "Báo cáo trích dẫn nhiều nghiên cứu về thời gian dùng màn hình.",
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ).",
+          "examples": [
+            {
+              "en": "The report cites several studies on screen time and health.",
+              "vi": "Báo cáo trích dẫn nhiều nghiên cứu về thời gian dùng màn hình."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "consist of",
+          "ipa": "/kənˈsɪst əv/",
+          "pos": "vp",
+          "meaning": "bao gồm, cấu tạo từ",
+          "example": "The cooling system consists of fans, pipes and a filter.",
+          "example_vi": "Hệ thống làm mát bao gồm quạt, ống dẫn và bộ lọc.",
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "academic",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Cụm động từ).",
+          "examples": [
+            {
+              "en": "The cooling system consists of fans, pipes and a filter.",
+              "vi": "Hệ thống làm mát bao gồm quạt, ống dẫn và bộ lọc."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "demonstrate",
+          "ipa": "/ˈdem.ən.streɪt/",
+          "pos": "v",
+          "meaning": "minh họa, trình diễn, chứng minh",
+          "example": "The inventor demonstrated how the 3D printer worked.",
+          "example_vi": "Nhà phát minh trình diễn cách máy in 3D hoạt động.",
+          "synonyms": [
+            "show",
+            "prove"
+          ],
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ).",
+          "examples": [
+            {
+              "en": "The inventor demonstrated how the 3D printer worked.",
+              "vi": "Nhà phát minh trình diễn cách máy in 3D hoạt động."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "device",
+          "ipa": "/dɪˈvaɪs/",
+          "pos": "n [C]",
+          "meaning": "thiết bị (đếm được)",
+          "example": "Almost everyone owns at least one electronic device today.",
+          "example_vi": "Hầu như ai ngày nay cũng sở hữu ít nhất một thiết bị điện tử.",
+          "note": "Khác 'equipment': 'device' ĐẾM ĐƯỢC (a device, electronic devices).",
+          "img": "📟",
+          "level": "B1",
+          "posVi": "Danh từ đếm được",
+          "register": "formal",
+          "usage": "Danh từ bao quát cho các thiết bị điện tử/cơ khí (electronic/digital/mobile/wearable devices). Trang trọng hơn 'gadget'.",
+          "ieltsUse": "Writing Task 2 để paraphrase 'phones and laptops' thành 'digital/electronic devices' nhằm tránh lặp từ.",
+          "pitfall": "Khác 'equipment': 'device' ĐẾM ĐƯỢC (a device, electronic devices).",
+          "examples": [
+            {
+              "en": "Almost everyone owns at least one electronic device today.",
+              "vi": "Hầu như ai ngày nay cũng sở hữu ít nhất một thiết bị điện tử."
+            },
+            {
+              "en": "Children use digital devices from a young age.",
+              "vi": "Trẻ em dùng thiết bị số từ rất nhỏ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "electronic device",
+              "vi": "thiết bị điện tử"
+            },
+            {
+              "phrase": "wearable device",
+              "vi": "thiết bị đeo thông minh"
+            }
+          ],
+          "synonyms": [
+            "gadget",
+            "appliance",
+            "equipment"
+          ],
+          "antonyms": [],
+          "family": [
+            "devise (v)"
+          ]
+        },
+        {
+          "word": "diagonally",
+          "ipa": "/daɪˈæɡ.ən.əl.i/",
+          "pos": "adv",
+          "meaning": "theo đường chéo",
+          "example": "Screen size is always measured diagonally.",
+          "example_vi": "Kích thước màn hình luôn được đo theo đường chéo.",
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Trạng từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Trạng từ).",
+          "examples": [
+            {
+              "en": "Screen size is always measured diagonally.",
+              "vi": "Kích thước màn hình luôn được đo theo đường chéo."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "end up with",
+          "ipa": "/end ʌp wɪð/",
+          "pos": "vp",
+          "meaning": "kết thúc với, rốt cuộc có được",
+          "example": "Without exercise, people may end up with serious health problems.",
+          "example_vi": "Nếu không tập thể dục, mọi người có thể gặp vấn đề sức khỏe nghiêm trọng.",
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "academic",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Cụm động từ).",
+          "examples": [
+            {
+              "en": "Without exercise, people may end up with serious health problems.",
+              "vi": "Nếu không tập thể dục, mọi người có thể gặp vấn đề sức khỏe nghiêm trọng."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "ensure",
+          "ipa": "/ɪnˈʃɔːr/",
+          "pos": "v",
+          "meaning": "đảm bảo",
+          "example": "Regular checks ensure that the machines run safely.",
+          "example_vi": "Kiểm tra định kỳ đảm bảo máy móc vận hành an toàn.",
+          "synonyms": [
+            "make sure",
+            "guarantee"
+          ],
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ).",
+          "examples": [
+            {
+              "en": "Regular checks ensure that the machines run safely.",
+              "vi": "Kiểm tra định kỳ đảm bảo máy móc vận hành an toàn."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "entrance",
+          "ipa": "/ˈen.trəns/",
+          "pos": "n",
+          "meaning": "lối vào",
+          "example": "Automatic sensors open the glass doors at the entrance.",
+          "example_vi": "Cảm biến tự động mở cửa kính ở lối vào.",
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ).",
+          "examples": [
+            {
+              "en": "Automatic sensors open the glass doors at the entrance.",
+              "vi": "Cảm biến tự động mở cửa kính ở lối vào."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "equipment",
+          "ipa": "/ɪˈkwɪp.mənt/",
+          "pos": "n [U]",
+          "meaning": "trang thiết bị (KHÔNG đếm được)",
+          "example": "Modern hospitals rely on advanced medical equipment.",
+          "example_vi": "Bệnh viện hiện đại dựa vào trang thiết bị y tế tiên tiến.",
+          "note": "Bẫy kinh điển Unit 4: KHÔNG BAO GIỜ thêm -s (equipments ✗) hay dùng a/an!",
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Danh từ không đếm được",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Bẫy kinh điển Unit 4: KHÔNG BAO GIỜ thêm -s (equipments ✗) hay dùng a/an!",
+          "examples": [
+            {
+              "en": "Modern hospitals rely on advanced medical equipment.",
+              "vi": "Bệnh viện hiện đại dựa vào trang thiết bị y tế tiên tiến."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "extent",
+          "ipa": "/ɪkˈstent/",
+          "pos": "n",
+          "meaning": "mức độ, phạm vi",
+          "example": "To what extent do you agree that computers harm health?",
+          "example_vi": "Bạn đồng ý ở mức độ nào rằng máy tính gây hại sức khỏe?",
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ).",
+          "examples": [
+            {
+              "en": "To what extent do you agree that computers harm health?",
+              "vi": "Bạn đồng ý ở mức độ nào rằng máy tính gây hại sức khỏe?"
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "factor",
+          "ipa": "/ˈfæk.tər/",
+          "pos": "n",
+          "meaning": "yếu tố, nhân tố",
+          "example": "Diet is another key factor affecting physical health.",
+          "example_vi": "Chế độ ăn là một yếu tố then chốt khác ảnh hưởng sức khỏe.",
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Danh từ).",
+          "examples": [
+            {
+              "en": "Diet is another key factor affecting physical health.",
+              "vi": "Chế độ ăn là một yếu tố then chốt khác ảnh hưởng sức khỏe."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "go on to do",
+          "ipa": "/ɡəʊ ɒn tuː duː/",
+          "pos": "vp",
+          "meaning": "tiếp tục làm việc khác sau đó",
+          "example": "After inventing the first model, he went on to design smaller units.",
+          "example_vi": "Sau khi sáng chế mẫu đầu, ông tiếp tục thiết kế các máy nhỏ hơn.",
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "academic",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Cụm động từ).",
+          "examples": [
+            {
+              "en": "After inventing the first model, he went on to design smaller units.",
+              "vi": "Sau khi sáng chế mẫu đầu, ông tiếp tục thiết kế các máy nhỏ hơn."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "humidity",
+          "ipa": "/hjuːˈmɪd.ə.ti/",
+          "pos": "n [U]",
+          "meaning": "độ ẩm (không khí)",
+          "example": "High humidity made printing paper stick together.",
+          "example_vi": "Độ ẩm cao khiến giấy in dính vào nhau.",
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Danh từ không đếm được",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Danh từ không đếm được [U] — KHÔNG thêm -s/-es và KHÔNG dùng mạo từ a/an phía trước.",
+          "examples": [
+            {
+              "en": "High humidity made printing paper stick together.",
+              "vi": "Độ ẩm cao khiến giấy in dính vào nhau."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "interior design",
+          "ipa": "/ɪnˈtɪə.ri.ər dɪˈzaɪn/",
+          "pos": "np",
+          "meaning": "thiết kế nội thất",
+          "example": "3D software has transformed modern interior design.",
+          "example_vi": "Phần mềm 3D đã thay đổi ngành thiết kế nội thất hiện đại.",
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Cụm danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Cụm danh từ).",
+          "examples": [
+            {
+              "en": "3D software has transformed modern interior design.",
+              "vi": "Phần mềm 3D đã thay đổi ngành thiết kế nội thất hiện đại."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "investigate",
+          "ipa": "/ɪnˈves.tɪ.ɡeɪt/",
+          "pos": "v",
+          "meaning": "điều tra, nghiên cứu kỹ",
+          "example": "Doctors are investigating the effects of long screen hours.",
+          "example_vi": "Các bác sĩ đang nghiên cứu tác động của việc nhìn màn hình lâu.",
+          "synonyms": [
+            "examine",
+            "research"
+          ],
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ).",
+          "examples": [
+            {
+              "en": "Doctors are investigating the effects of long screen hours.",
+              "vi": "Các bác sĩ đang nghiên cứu tác động của việc nhìn màn hình lâu."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "moisture",
+          "ipa": "/ˈmɔɪs.tʃər/",
+          "pos": "n [U]",
+          "meaning": "hơi ẩm",
+          "example": "The device removes excess moisture from the room.",
+          "example_vi": "Thiết bị loại bỏ hơi ẩm dư thừa khỏi căn phòng.",
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Danh từ không đếm được",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Danh từ không đếm được [U] — KHÔNG thêm -s/-es và KHÔNG dùng mạo từ a/an phía trước.",
+          "examples": [
+            {
+              "en": "The device removes excess moisture from the room.",
+              "vi": "Thiết bị loại bỏ hơi ẩm dư thừa khỏi căn phòng."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "money-conscious",
+          "ipa": "/ˈmʌn.iˌkɒn.ʃəs/",
+          "pos": "adj",
+          "meaning": "tiết kiệm tiền, cân nhắc chi tiêu",
+          "example": "Money-conscious buyers compare prices online first.",
+          "example_vi": "Người mua tiết kiệm thường so sánh giá trực tuyến trước.",
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Tính từ).",
+          "examples": [
+            {
+              "en": "Money-conscious buyers compare prices online first.",
+              "vi": "Người mua tiết kiệm thường so sánh giá trực tuyến trước."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "permit",
+          "ipa": "/pəˈmɪt/",
+          "pos": "v",
+          "meaning": "cho phép",
+          "example": "New apps permit users to learn anywhere, anytime.",
+          "example_vi": "Các ứng dụng mới cho phép người dùng học mọi lúc mọi nơi.",
+          "synonyms": [
+            "allow"
+          ],
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ).",
+          "examples": [
+            {
+              "en": "New apps permit users to learn anywhere, anytime.",
+              "vi": "Các ứng dụng mới cho phép người dùng học mọi lúc mọi nơi."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "persuade",
+          "ipa": "/pəˈsweɪd/",
+          "pos": "v",
+          "meaning": "thuyết phục",
+          "example": "Smartwatches can persuade people to walk more each day.",
+          "example_vi": "Đồng hồ thông minh có thể thuyết phục mọi người đi bộ nhiều hơn.",
+          "img": "🤝",
+          "level": "B1",
+          "posVi": "Ngoại động từ",
+          "register": "formal",
+          "usage": "Cấu trúc chuẩn: 'persuade someone TO DO something' (thuyết phục ai làm gì) hoặc 'persuade someone THAT + mệnh đề' (làm ai tin rằng).",
+          "ieltsUse": "Writing Task 2 về quảng cáo, truyền thông và chiến dịch vận động thay đổi hành vi người tiêu dùng.",
+          "pitfall": "Sau 'persuade someone' bắt buộc dùng động từ nguyên mẫu có 'to' ('persuade people TO recycle'), không dùng V-ing.",
+          "examples": [
+            {
+              "en": "Smartwatches can persuade people to walk more each day.",
+              "vi": "Đồng hồ thông minh có thể thuyết phục mọi người đi bộ nhiều hơn."
+            },
+            {
+              "en": "She persuaded her colleagues to support the new plan.",
+              "vi": "Cô ấy đã thuyết phục đồng nghiệp ủng hộ kế hoạch mới."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "persuade someone to act",
+              "vi": "thuyết phục ai hành động"
+            },
+            {
+              "phrase": "persuasive argument",
+              "vi": "lập luận đầy sức thuyết phục"
+            }
+          ],
+          "synonyms": [
+            "convince",
+            "win over",
+            "sway"
+          ],
+          "antonyms": [
+            "dissuade",
+            "discourage"
+          ],
+          "family": [
+            "persuasion (n)",
+            "persuasive (adj)",
+            "persuasively (adv)"
+          ]
+        },
+        {
+          "word": "reasonable amount",
+          "ipa": "/ˈriː.zən.ə.bəl əˈmaʊnt/",
+          "pos": "np",
+          "meaning": "lượng hợp lý",
+          "example": "Using screens for a reasonable amount of time is harmless.",
+          "example_vi": "Dùng màn hình trong lượng thời gian hợp lý là vô hại.",
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Cụm danh từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Cụm danh từ).",
+          "examples": [
+            {
+              "en": "Using screens for a reasonable amount of time is harmless.",
+              "vi": "Dùng màn hình trong lượng thời gian hợp lý là vô hại."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "smoothly",
+          "ipa": "/ˈsmuːð.li/",
+          "pos": "adv",
+          "meaning": "trơn tru, suôn sẻ",
+          "example": "My tablet has worked smoothly for two years.",
+          "example_vi": "Máy tính bảng của tôi chạy trơn tru suốt hai năm nay.",
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Trạng từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Trạng từ).",
+          "examples": [
+            {
+              "en": "My tablet has worked smoothly for two years.",
+              "vi": "Máy tính bảng của tôi chạy trơn tru suốt hai năm nay."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "take up space",
+          "ipa": "/teɪk ʌp speɪs/",
+          "pos": "vp",
+          "meaning": "chiếm không gian, chiếm diện tích",
+          "example": "Old desktop computers used to take up a lot of space.",
+          "example_vi": "Máy tính bàn cũ từng chiếm rất nhiều diện tích.",
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "academic",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Cụm động từ).",
+          "examples": [
+            {
+              "en": "Old desktop computers used to take up a lot of space.",
+              "vi": "Máy tính bàn cũ từng chiếm rất nhiều diện tích."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "three-dimensional",
+          "ipa": "/ˌθriː.daɪˈmen.ʃən.əl/",
+          "pos": "adj",
+          "meaning": "ba chiều (3D)",
+          "example": "Engineers build three-dimensional models before manufacturing.",
+          "example_vi": "Kỹ sư dựng mô hình ba chiều trước khi sản xuất.",
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Tính từ).",
+          "examples": [
+            {
+              "en": "Engineers build three-dimensional models before manufacturing.",
+              "vi": "Kỹ sư dựng mô hình ba chiều trước khi sản xuất."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "transfer",
+          "ipa": "/trænsˈfɜːr/",
+          "pos": "v",
+          "meaning": "chuyển giao, truyền tải",
+          "example": "Wireless networks transfer files in seconds.",
+          "example_vi": "Mạng không dây truyền tệp chỉ trong vài giây.",
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Động từ).",
+          "examples": [
+            {
+              "en": "Wireless networks transfer files in seconds.",
+              "vi": "Mạng không dây truyền tệp chỉ trong vài giây."
+            }
+          ],
+          "collocs": [],
+          "synonyms": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "widespread",
+          "ipa": "/ˌwaɪdˈspred/",
+          "pos": "adj",
+          "meaning": "rộng rãi, phổ biến khắp nơi",
+          "example": "Smartphone use has become widespread worldwide.",
+          "example_vi": "Việc dùng điện thoại thông minh đã phổ biến rộng rãi toàn cầu.",
+          "synonyms": [
+            "common",
+            "extensive"
+          ],
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Tính từ).",
+          "examples": [
+            {
+              "en": "Smartphone use has become widespread worldwide.",
+              "vi": "Việc dùng điện thoại thông minh đã phổ biến rộng rãi toàn cầu."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "worldwide",
+          "ipa": "/ˌwɜːldˈwaɪd/",
+          "pos": "adv / adj",
+          "meaning": "toàn cầu, khắp thế giới",
+          "example": "The invention quickly gained popularity worldwide.",
+          "example_vi": "Phát minh nhanh chóng trở nên phổ biến toàn cầu.",
+          "synonyms": [
+            "globally"
+          ],
+          "img": "💡",
+          "level": "B1",
+          "posVi": "Trạng từ / Tính từ",
+          "register": "neutral",
+          "usage": "Từ/cụm từ học thuật trọng tâm thuộc chủ đề Phát minh & Công nghệ (Complete IELTS Unit 4). Dùng để diễn đạt ý tự nhiên và paraphrase tránh lặp từ.",
+          "ieltsUse": "Writing Task 2 (Opinion về công nghệ & sức khỏe), Speaking Part 2 (Describe a device) & Reading.",
+          "pitfall": "Chú ý phát âm chuẩn trọng âm (bấm 🎬 Video YouGlish để nghe người bản xứ đọc trong ngữ cảnh thật) và dùng đúng từ loại (Trạng từ / Tính từ).",
+          "examples": [
+            {
+              "en": "The invention quickly gained popularity worldwide.",
+              "vi": "Phát minh nhanh chóng trở nên phổ biến toàn cầu."
+            }
+          ],
+          "collocs": [],
+          "antonyms": [],
+          "family": []
+        }
+      ],
+      "level": "B1"
     }
   ]
 }

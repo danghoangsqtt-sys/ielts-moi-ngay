@@ -1,5 +1,5 @@
 // Service worker: chạy offline + thông báo Từ vựng Màn hình khóa tương tác (Phase 9 · v1.53.0).
-const VERSION = 'ielts-v87';
+const VERSION = 'ielts-v88';
 // Gói hình game lưu ở kho riêng: đổi mã app (VERSION) không phải tải lại hình. Sửa hình thì tăng số này.
 const ASSET_CACHE = 'ielts-assets-v4';
 // Kho âm thanh Neural HD lưu bền vững qua các bản cập nhật app

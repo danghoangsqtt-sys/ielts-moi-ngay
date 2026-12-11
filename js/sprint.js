@@ -4,6 +4,7 @@
 import { esc, shuffle, norm, toast } from './utils.js';
 import { getMeta, updateMeta } from './db.js';
 import { speak } from './speech.js';
+import { cardMetaBadgesHTML, cardToolsHTML, deepCardSectionsHTML, bindDeepCard, stopInlineMic } from './vocab-card.js';
 
 const QUEST_ORDER = [
   { key: 'vocab', icon: '📚', label: 'Từ vựng' },
@@ -34,6 +35,7 @@ let activeRun = null; // { unit, qKey, quest, idx, score, hearts, answered, ctx 
 let activeFc = null;  // { unit, allCards, queue, idx, flipped, onlyUnseen, knownSet, ctx, onKey }
 
 function clearFcKey() {
+  stopInlineMic();
   if (activeFc?.onKey) { window.removeEventListener('keydown', activeFc.onKey); activeFc.onKey = null; }
 }
 export function resetSprint() { clearFcKey(); activeRun = null; activeFc = null; }
@@ -603,32 +605,54 @@ function renderFlashcard(el, fc) {
 
   const isKnown = knownSet.has(card.word);
   const speakWord = card.word.split('→')[0].replace(/\s*\+.*$/, '').trim();
+  // Chuẩn hóa đối tượng thẻ sang đúng Deep Vocab v2 để dùng chung 100% thiết kế & Video YouGlish từ js/vocab-card.js
+  const deepCard = {
+    type: 'vocab',
+    front: speakWord,
+    back: card.meaning,
+    ipa: card.ipa || '',
+    pos: card.pos || '',
+    posVi: card.posVi || '',
+    level: card.level || 'B1',
+    register: card.register || 'neutral',
+    img: card.img || unit.em || '📘',
+    usage: card.usage || '',
+    ieltsUse: card.ieltsUse || '',
+    pitfall: card.pitfall || card.note || '',
+    examples: Array.isArray(card.examples) && card.examples.length ? card.examples : (card.example ? [{ en: card.example, vi: card.example_vi || '' }] : []),
+    collocs: card.collocs || [],
+    synonyms: card.synonyms || [],
+    antonyms: card.antonyms || [],
+    family: card.family || [],
+  };
 
   el.innerHTML = `${header}
-  <div class="card flash" id="fcCard" style="min-height:270px;justify-content:center;position:relative">
-    <div class="row" style="position:absolute;top:10px;left:12px;right:12px">
+  <div class="card flash ${flipped ? 'vc-open' : ''}" id="fcCard" style="min-height:260px;text-align:left;cursor:pointer">
+    <div class="row" style="margin-bottom:8px">
       <span class="tag">${idx + 1}/${queue.length}</span>
-      ${card.pos ? `<span class="tag blue">${esc(card.pos)}</span>` : ''}
       ${isKnown ? '<span class="tag green">✓ Đã thuộc</span>' : ''}
       <span class="grow"></span>
-      <button class="btn" id="fcSay" style="min-height:30px;padding:2px 10px;font-size:.82rem">🔊 Nghe</button>
+      ${cardMetaBadgesHTML(deepCard)}
     </div>
-    <div class="front" style="margin-top:26px">${esc(card.word)}</div>
-    ${card.ipa ? `<div class="muted" style="margin-top:4px;font-size:.95rem">${esc(card.ipa)}</div>` : ''}
+    <div class="center">
+      ${deepCard.img ? `<div style="font-size:2rem;line-height:1.1;margin-bottom:4px">${deepCard.img}</div>` : ''}
+      <div class="front">${esc(card.word)}</div>
+      ${deepCard.ipa ? `<div class="vc-ipa">${esc(deepCard.ipa)}</div>` : ''}
+    </div>
+    ${cardToolsHTML(deepCard, 'en-GB')}
     ${flipped ? `
-      <div class="back" style="font-weight:700;color:var(--blue-tx);margin-top:14px">${esc(card.meaning)}</div>
-      ${card.example ? `<div class="ex" style="margin-top:10px;font-size:.94rem">"${esc(card.example)}"</div>` : ''}
-      ${card.example_vi ? `<div class="muted small" style="margin-top:3px">${esc(card.example_vi)}</div>` : ''}
-      ${card.synonyms?.length ? `<div style="margin-top:10px">${card.synonyms.map((s) => `<span class="tag purple">≈ ${esc(s)}</span>`).join(' ')}</div>` : ''}
-      ${card.note ? `<div class="note" style="margin-top:10px;text-align:left">💡 ${esc(card.note)}</div>` : ''}
-    ` : `<div class="muted small" style="margin-top:22px">Chạm vào thẻ (hoặc bấm <b>Space</b>) để lật xem nghĩa & ví dụ</div>`}
+      <div class="back center" style="font-weight:700;color:var(--blue-tx);margin:10px 0 8px">${esc(card.meaning)}</div>
+      ${deepCardSectionsHTML(deepCard, [], { masked: false })}
+    ` : `<div class="muted small center" style="margin-top:16px">Chạm vào thẻ (hoặc bấm <b>Space</b>) để lật xem Giải thích · Ví dụ · Collocation · Video YouGlish</div>`}
   </div>
   ${flipped ? `
   <div class="row" style="margin-top:10px">
     <button class="btn grow" id="fcAgain" style="border-color:var(--red);color:var(--red)">🔁 Cần ôn lại (←)</button>
     <button class="btn primary grow" id="fcGood">✅ Đã thuộc (→)</button>
   </div>` : `
-  <button class="btn primary block" id="fcFlipBtn" style="margin-top:10px">Lật thẻ xem nghĩa</button>`}`;
+  <button class="btn primary block" id="fcFlipBtn" style="margin-top:10px">Lật thẻ xem giải thích 4 tầng</button>`}`;
+
+  bindDeepCard(el.querySelector('#fcCard'), deepCard);
 
   const saveKnown = async (word, val) => {
     if (val) knownSet.add(word);
@@ -655,8 +679,10 @@ function renderFlashcard(el, fc) {
   };
 
   el.querySelector('#fcExit').onclick = () => { activeFc = null; viewSprint(el, ctx); };
-  el.querySelector('#fcSay').onclick = (e) => { e.stopPropagation(); speak(speakWord); };
-  el.querySelector('#fcCard').onclick = doFlip;
+  el.querySelector('#fcCard').onclick = (e) => {
+    if (e.target.closest('button, a')) return;
+    doFlip();
+  };
   el.querySelector('#fcFlipBtn')?.addEventListener('click', doFlip);
   el.querySelector('#fcAgain')?.addEventListener('click', doAgain);
   el.querySelector('#fcGood')?.addEventListener('click', doGood);

@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.60.1 · 2026-12-11
+- **Đồng bộ 100% Flashcard Unit 1–4 với hệ thống Deep Vocab v2 4 tầng (`js/sprint.js`, `data/sprint-u14-vocab.json`, `app.js`, `sw.js`)**:
+  - Chuyển toàn bộ giao diện Flashcard trong Chiến dịch Unit 1–4 sang dùng chung trực tiếp `cardMetaBadgesHTML`, `cardToolsHTML`, `deepCardSectionsHTML` và `bindDeepCard` từ `js/vocab-card.js`.
+  - Bổ sung đầy đủ cho cả **113 thẻ**: **🔊 Nghe / 🐢 Chậm 0.75x / 🎬 Video YouGlish / 🎙️ Luyện phát âm micro tại chỗ**, **💡 Giải thích & Cách dùng**, **🎯 Ứng dụng IELTS**, **⚠️ Lưu ý hay nhầm**, **📖 Ngữ cảnh tô đậm (kèm Shadowing)** và **🔗 Collocation · Đồng nghĩa · Họ từ**.
+  - Tự động nâng cấp toàn bộ 113 thẻ trong IndexedDB (`sprintU14SeededV2`), giữ nguyên lịch ôn SRS cũ.
+
 ## 1.60.0 · 2026-12-11
 - **Flashcard từ vựng từng Unit 1–4 & Tích hợp 113 từ vào Hệ thống SRS của web (`data/sprint-u14-vocab.json`, `js/sprint.js`, `app.js`, `sw.js`)**:
   - Bổ sung chế độ **🃏 Flashcard Từ vựng** ngay đầu mỗi Unit trong **Chiến dịch Ôn Cấp Tốc (Unit 1–4)**: lật thẻ xem IPA, từ loại, phát âm Neural HD (`🔊 Nghe`), nghĩa tiếng Việt, ví dụ song ngữ, đồng nghĩa/paraphrase và ghi chú bẫy; hỗ trợ lọc *Chưa thuộc*, *Trộn thẻ* và phím tắt bàn phím tablet (`Space` lật · `←` ôn lại · `→` đã thuộc).
