@@ -2,6 +2,14 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.56.0 · 2026-12-11
+- **Lộ trình Viết từ gốc 4 Tầng cho người mới (`js/write-ladder.js`, `data/writing/ladder.json`, `app.js`, `styles.css`, `sw.js`)**:
+  - Thêm tab **`🌱 Viết từ gốc`** làm tab đầu tiên trong mục **Viết**, mở khóa tự do cả 4 Tầng (gắn nhãn *Nên làm trước* cho Tầng 1), mỗi nhiệm vụ chỉ 2–4 phút và thưởng EXP Viết + 🪙 vàng ngay khi hoàn thành:
+    - **Tầng 1 · Viết câu chuẩn**: xếp khối từ S–V–O–P–T, điền khung câu học thuật, sửa 4 lỗi câu kinh điển.
+    - **Tầng 2 · Nối câu & Paraphrase**: nối câu với `while / so / although / However,` và tự viết lại mở bài (có cảnh báo nếu chép quá giống đề gốc).
+    - **Tầng 3 · Paragraphing (PEEL)**: xếp đoạn chuẩn Point→Explain→Example→Link, lọc câu lạc đề (Unity Check), và tự viết đoạn đầu tiên theo 3 ô nhỏ `[Câu chủ đề]` + `[Giải thích]` + `[Ví dụ]` tự ghép thành đoạn văn hoàn chỉnh.
+    - **Tầng 4 · Làm quen 4 dạng IELTS (Micro-Tasks)**: viết đoạn ngắn 50–80 từ cho Pie/Table Overview, So sánh bảng giao thông, và Mở bài + phản biện Task 2 Opinion trước khi chuyển sang tab `🧱 Từng bước`.
+
 ## 1.55.1 · 2026-12-11
 - **Sửa dứt điểm lỗi WebAPK trên máy tính bảng Android bị khóa dọc (`manifest.webmanifest`, `index.html`, `sw.js`, `app.js`)**:
   - Bỏ hẳn trường `"orientation"` trong `manifest.webmanifest` để Android WebAPK dùng `SCREEN_ORIENTATION_UNSPECIFIED` (xoay tự do theo cảm biến & bàn phím ngang).

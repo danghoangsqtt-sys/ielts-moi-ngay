@@ -1,0 +1,465 @@
+{
+  "version": 1,
+  "title": "Luyện Viết từ gốc → IELTS",
+  "subtitle": "Đi từng nấc nhỏ 2–4 phút: viết câu chuẩn → nối câu & paraphrase → viết đoạn PEEL → làm quen từng dạng IELTS.",
+  "tiers": [
+    {
+      "id": "t1",
+      "num": 1,
+      "em": "🌱",
+      "badge": "Nên làm trước",
+      "title": "Tầng 1 · Viết câu chuẩn (Sentence Basics)",
+      "goal": "Làm chủ cấu trúc S–V–O–P–T, hết lỗi thiếu chủ ngữ, thiếu to-be và sai cụm từ cơ bản.",
+      "missions": [
+        {
+          "id": "t1_m1",
+          "icon": "🧩",
+          "title": "Xếp khối từ thành câu chuẩn",
+          "desc": "Sắp xếp đúng trật tự Ai → Làm gì → Cái gì → Ở đâu → Khi nào",
+          "minTime": "2 phút",
+          "exp": 10,
+          "gold": 10,
+          "steps": [
+            {
+              "type": "order",
+              "q": "Xếp các khối từ thành câu đơn chuẩn (S → V → O → P → T):",
+              "tokens": ["Many tourists", "visit", "Edinburgh", "every summer"],
+              "explain": "Trật tự chuẩn tiếng Anh: Chủ ngữ (Many tourists) → Động từ (visit) → Tân ngữ (Edinburgh) → Thời gian (every summer)."
+            },
+            {
+              "type": "order",
+              "q": "Xếp câu miêu tả xu hướng (Hiện tại tiếp diễn):",
+              "tokens": ["Young people", "are leaving", "small villages", "for big cities"],
+              "explain": "Xu hướng đang diễn ra: S (Young people) + are leaving + O + mục đích (for big cities)."
+            },
+            {
+              "type": "order",
+              "q": "Xếp câu về giao thông (dùng động từ cause + Danh từ):",
+              "tokens": ["Heavy traffic", "causes", "serious air pollution", "in rush hour"],
+              "explain": "Nhớ quy tắc: cause + Danh từ (serious air pollution); thời gian (in rush hour) đặt cuối câu."
+            },
+            {
+              "type": "order",
+              "q": "Xếp câu dùng cụm 'have access to':",
+              "tokens": ["Local citizens", "should have access to", "clean water", "and good healthcare"],
+              "explain": "have access to + danh từ (quyền tiếp cận cái gì)."
+            }
+          ]
+        },
+        {
+          "id": "t1_m2",
+          "icon": "✏️",
+          "title": "Điền khung câu học thuật",
+          "desc": "Luyện gõ đúng cụm từ cốt lõi: accounted for, causes, makes, have had",
+          "minTime": "2 phút",
+          "exp": 10,
+          "gold": 10,
+          "steps": [
+            {
+              "type": "fill",
+              "q": "Điền 1 động từ đúng (cause / make): Long traffic jams often ___ commuters tired and angry.",
+              "a": ["make"],
+              "hint": "Cấu trúc: ___ + người + tính từ (tired, angry)",
+              "explain": "make + Tân ngữ + Tính từ (make commuters tired). Còn cause đi với Danh từ."
+            },
+            {
+              "type": "fill",
+              "q": "Điền 1 cụm 2 từ (quá khứ đơn của account for): In 2008, Asian visitors ___ 38% of tourists in Nepal.",
+              "a": ["accounted for"],
+              "hint": "Nghĩa là 'chiếm tỷ lệ ...%' trong quá khứ",
+              "explain": "accounted for + % là cụm số 1 cho IELTS Writing Task 1 Pie Chart."
+            },
+            {
+              "type": "fill",
+              "q": "Điền 1 từ đúng (không thêm -s): Modern laboratories need expensive medical ___.",
+              "a": ["equipment"],
+              "hint": "Danh từ không đếm được nghĩa là 'thiết bị'",
+              "explain": "'equipment' là danh từ không đếm được [U] — tuyệt đối không viết equipments."
+            },
+            {
+              "type": "fill",
+              "q": "Điền 1 từ đúng (so sánh hơn của noisy): Cars are much ___ than bicycles on busy streets.",
+              "a": ["noisier"],
+              "hint": "noisy → đổi y thành ...",
+              "explain": "Tính từ tận cùng -y đổi thành -ier: noisy → noisier."
+            }
+          ]
+        },
+        {
+          "id": "t1_m3",
+          "icon": "🛠️",
+          "title": "Sửa 4 lỗi câu kinh điển của người mới",
+          "desc": "Chạm vào lỗi sai trong câu và chọn cách sửa chuẩn IELTS",
+          "minTime": "3 phút",
+          "exp": 12,
+          "gold": 12,
+          "steps": [
+            {
+              "type": "spot",
+              "q": "Chạm vào phần SAI trong câu thiếu động từ to-be:",
+              "s": "City life becoming more expensive every year.",
+              "w": 2,
+              "fix": ["is becoming", "becomes", "are becoming"],
+              "a": 0,
+              "explain": "Xu hướng đang thay đổi cần đủ 'to be + V-ing': City life is becoming..."
+            },
+            {
+              "type": "spot",
+              "q": "Chạm vào lỗi chia tiếp diễn sai với Stative Verb:",
+              "s": "This town is having a good reputation for safety.",
+              "w": 2,
+              "fix": ["has", "having", "is have"],
+              "a": 0,
+              "explain": "have mang nghĩa sở hữu là stative verb → dùng hiện tại đơn 'has'."
+            },
+            {
+              "type": "spot",
+              "q": "Chạm vào lỗi chia bị động sai với 'rise':",
+              "s": "The number of cars was risen sharply last year.",
+              "w": 5,
+              "fix": ["rose", "rised", "has risen"],
+              "a": 0,
+              "explain": "'rise' là nội động từ không có bị động → dùng quá khứ đơn chủ động 'rose'."
+            },
+            {
+              "type": "spot",
+              "q": "Chạm vào lỗi so sánh kép:",
+              "s": "Public transport is more better for the environment than private cars.",
+              "w": 3,
+              "fix": ["better", "best", "more good"],
+              "a": 0,
+              "explain": "'good' chuyển thành 'better', không thêm 'more' phía trước."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "num": 2,
+      "em": "🔗",
+      "badge": "Bước 2",
+      "title": "Tầng 2 · Nối câu & Paraphrase đề",
+      "goal": "Biết nối 2 ý đơn thành câu phức/ghép mượt và viết lại đề bài (Mở bài) không chép nguyên văn.",
+      "missions": [
+        {
+          "id": "t2_m1",
+          "icon": "🌉",
+          "title": "Nối 2 câu đơn bằng từ nối chuẩn",
+          "desc": "Phân biệt because / so / while / although / However, và dấu câu",
+          "minTime": "3 phút",
+          "exp": 12,
+          "gold": 12,
+          "steps": [
+            {
+              "type": "mcq",
+              "q": "Nối 2 ý: (1) Bicycles are quiet and clean. (2) Cars cause smog and noise. — Chọn câu nối ĐÚNG và tự nhiên nhất:",
+              "opts": [
+                "Bicycles are quiet and clean, while cars cause smog and noise.",
+                "Bicycles are quiet and clean, however cars cause smog and noise.",
+                "Bicycles are quiet and clean, also cars cause smog and noise.",
+                "Because bicycles are quiet and clean, so cars cause smog."
+              ],
+              "a": 0,
+              "explain": "'while' nối 2 mệnh đề đối lập trong cùng 1 câu rất hay trong IELTS. Không dùng 'however' hay 'also' để nối 2 câu bằng dấu phẩy."
+            },
+            {
+              "type": "mcq",
+              "q": "Nối 2 ý Nguyên nhân → Kết quả: (1) Large families had many children. (2) Parents spent less money on each child.",
+              "opts": [
+                "Large families had many children, so parents spent less money on each child.",
+                "Large families had many children, because parents spent less money on each child.",
+                "Although large families had many children, so parents spent less money.",
+                "Large families had many children. Because parents spent less money."
+              ],
+              "a": 0,
+              "explain": "Nguyên nhân đi trước, kết quả đi sau → dùng ', so'. Lưu ý không bao giờ dùng cả Although lẫn but/so trong cùng 1 câu."
+            },
+            {
+              "type": "write1",
+              "q": "Tự viết 1 câu ghép/phức nối 2 ý sau: 'Public transport is cheap.' + 'Many commuters still prefer driving cars.'",
+              "guide": "Gợi ý dùng: Although ... , ... HOẶC ... , but ... HOẶC ... . However, ...",
+              "minWords": 10,
+              "mustAny": ["although", "even though", "but", "however", "while", "whereas"],
+              "model": "Although public transport is cheap, many commuters still prefer driving private cars.",
+              "explain": "Mỗi câu nối ý tương phản tốt cần 1 từ nối đúng vị trí + viết hoa đầu câu + dấu chấm cuối câu."
+            }
+          ]
+        },
+        {
+          "id": "t2_m2",
+          "icon": "🔄",
+          "title": "Paraphrase Mở bài (Không chép đề)",
+          "desc": "Đổi từ đồng nghĩa để viết câu Mở bài Task 1 & Task 2 chuẩn band 6.0+",
+          "minTime": "3 phút",
+          "exp": 14,
+          "gold": 14,
+          "steps": [
+            {
+              "type": "mcq",
+              "q": "Đề Task 1: 'The pie chart shows the percentage of visitors to Edinburgh and what they liked best.' — Câu Paraphrase nào TỐT NHẤT?",
+              "opts": [
+                "The pie chart illustrates the proportion of tourists in Edinburgh and their favourite features of the city.",
+                "The pie chart shows the percentage of visitors to Edinburgh and what they liked best.",
+                "Edinburgh is a very nice city that has many tourists and festivals.",
+                "I will describe the pie chart about Edinburgh visitors."
+              ],
+              "a": 0,
+              "explain": "Paraphrase chuẩn: shows → illustrates, percentage → proportion, visitors → tourists, what they liked best → their favourite features."
+            },
+            {
+              "type": "write1",
+              "q": "Tự viết lại (Paraphrase) câu đề sau bằng từ của bạn: 'In the past, families were larger because people had more children.'",
+              "guide": "Gợi ý đổi từ: In the past → Decades ago / Previously · families were larger → households had more members · had more children → raised bigger families.",
+              "sourceText": "In the past, families were larger because people had more children.",
+              "minWords": 10,
+              "mustAny": ["decades", "previously", "formerly", "households", "bigger", "raised", "members", "past", "children"],
+              "model": "Decades ago, households were generally much bigger because parents tended to raise more children.",
+              "explain": "Chỉ cần đổi 3–4 từ khóa chính + đổi cấu trúc câu là bạn đã có 1 câu mở bài sạch sẽ, không bị trừ lỗi chép đề."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "num": 3,
+      "em": "🧱",
+      "badge": "Trọng tâm",
+      "title": "Tầng 3 · Paragraphing (Viết đoạn chuẩn PEEL)",
+      "goal": "Biết dựng 1 đoạn văn 40–60 từ chặt chẽ theo công thức Point → Explain → Example → Link, không lạc đề.",
+      "missions": [
+        {
+          "id": "t3_m1",
+          "icon": "📐",
+          "title": "Lắp ráp đoạn văn theo công thức PEEL",
+          "desc": "Xếp 4 câu thành 1 đoạn thân bài mạch lạc: Ý chính → Giải thích → Ví dụ → Kết quả",
+          "minTime": "3 phút",
+          "exp": 14,
+          "gold": 14,
+          "steps": [
+            {
+              "type": "order",
+              "q": "Xếp 4 câu sau thành 1 đoạn thân bài Task 2 chuẩn PEEL (Point → Explain → Example → Link):",
+              "tokens": [
+                "[P] Firstly, growing up in a large family helped children develop strong social skills.",
+                "[E] This was because they had to share rooms, toys and daily chores with many siblings.",
+                "[Ex] For example, older children often learnt how to look after their younger brothers and sisters.",
+                "[L] As a result, they became more patient and cooperative when they grew up."
+              ],
+              "explain": "Công thức vàng PEEL: (1) Point nêu ý chính → (2) Explain giải thích vì sao → (3) Example ví dụ cụ thể → (4) Link chốt hệ quả."
+            },
+            {
+              "type": "order",
+              "q": "Xếp 4 câu thành 1 đoạn thân bài về Tác hại của màn hình đến sức khỏe:",
+              "tokens": [
+                "[P] On the other hand, electronic devices often reduce physical activity during free time.",
+                "[E] Instead of playing sports outside, many people spend hours sitting in front of computers or televisions.",
+                "[Ex] For instance, teenagers frequently play online games all evening after school.",
+                "[L] Consequently, this sedentary lifestyle can lead to weight gain and back pain."
+              ],
+              "explain": "Mỗi câu đều có cầu nối rõ ràng: On the other hand → Instead of → For instance → Consequently."
+            }
+          ]
+        },
+        {
+          "id": "t3_m2",
+          "icon": "🎯",
+          "title": "Tìm & loại câu lạc đề (Unity Check)",
+          "desc": "Mỗi đoạn chỉ nên tập trung 1 ý chính — chạm vào câu làm hỏng đoạn văn",
+          "minTime": "2 phút",
+          "exp": 12,
+          "gold": 12,
+          "steps": [
+            {
+              "type": "mcq",
+              "q": "Đoạn văn đang bàn về 'Lợi ích của xe đạp đối với sức khỏe và môi trường'. Câu nào bị LẠC ĐỀ cần xóa bỏ?",
+              "opts": [
+                "Modern smartphones are also very useful for checking traffic maps.",
+                "Cycling to work every day helps commuters burn calories and stay fit.",
+                "In addition, bicycles do not produce smog or harmful greenhouse gases.",
+                "Therefore, encouraging cycling can make cities both healthier and cleaner."
+              ],
+              "a": 0,
+              "explain": "Câu về 'Modern smartphones' không liên quan đến lợi ích của xe đạp → phá vỡ tính thống nhất (Unity) của đoạn."
+            },
+            {
+              "type": "mcq",
+              "q": "Đoạn văn đang bàn về 'Tác động của máy tính/TV đến SỨC KHỎE'. Câu nào bị LẠC ĐỀ?",
+              "opts": [
+                "For young people, computers have become a more popular form of entertainment than television.",
+                "Sitting for long hours in front of a screen can cause eye strain and poor posture.",
+                "Moreover, people who watch TV all evening rarely find time to exercise.",
+                "As a consequence, their risk of obesity increases significantly."
+              ],
+              "a": 0,
+              "explain": "So sánh độ phổ biến giữa máy tính và TV không trả lời câu hỏi về sức khỏe (lỗi kinh điển Unit 4 Complete IELTS)."
+            }
+          ]
+        },
+        {
+          "id": "t3_m3",
+          "icon": "✍️",
+          "title": "Tự viết đoạn văn đầu tiên theo 3 ô nhỏ",
+          "desc": "Điền từng ô: [Câu chủ đề] + [Giải thích] + [Ví dụ] → App ghép thành đoạn 45–60 từ!",
+          "minTime": "4 phút",
+          "exp": 18,
+          "gold": 18,
+          "steps": [
+            {
+              "type": "peel",
+              "q": "Chủ đề: Viết 1 đoạn thân bài nêu LỢI ÍCH của phương tiện công cộng (xe buýt / tàu điện).",
+              "boxes": [
+                {
+                  "label": "1. Câu chủ đề (Point · 10–16 từ)",
+                  "placeholder": "Firstly, public transport helps reduce traffic congestion in big cities.",
+                  "starter": "Firstly, public transport ",
+                  "minWords": 8
+                },
+                {
+                  "label": "2. Giải thích (Explain · 10–18 từ)",
+                  "placeholder": "This is because one bus or train can carry dozens of commuters at the same time.",
+                  "starter": "This is because ",
+                  "minWords": 8
+                },
+                {
+                  "label": "3. Ví dụ / Kết quả (Example & Result · 10–18 từ)",
+                  "placeholder": "For example, if more people take the train, there are fewer cars on the road. As a result, air pollution decreases.",
+                  "starter": "For example, ",
+                  "minWords": 8
+                }
+              ],
+              "mustAny": ["because", "for example", "for instance", "as a result", "therefore", "so", "firstly"],
+              "model": "Firstly, public transport helps reduce traffic congestion in big cities. This is because one bus or train can carry dozens of commuters at the same time, replacing many private cars. For example, when workers take the subway during rush hour, roads become much quieter and air pollution decreases significantly.",
+              "explain": "Tách đoạn thành 3 ô nhỏ giúp bạn không bao giờ bị bí ý hay viết lan man. Khi quen tay, bạn sẽ tự viết liền mạch cả đoạn!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "num": 4,
+      "em": "🎓",
+      "badge": "Làm quen IELTS",
+      "title": "Tầng 4 · Làm quen 4 dạng IELTS (Micro-Tasks)",
+      "goal": "Viết đoạn ngắn 50–80 từ cho từng dạng đề thật trước khi lên bài dài 150–250 từ.",
+      "missions": [
+        {
+          "id": "t4_m1",
+          "icon": "📊",
+          "title": "Task 1 · Pie Chart: Viết Overview + 1 đoạn số liệu",
+          "desc": "Khảo sát du khách Edinburgh: 36% Lễ hội, 22% Người dân, 16% Bảo tàng, 16% Quán xá, 10% Khác",
+          "minTime": "4 phút",
+          "exp": 18,
+          "gold": 18,
+          "steps": [
+            {
+              "type": "peel",
+              "q": "Viết 2 phần cốt lõi cho bảng 'Edinburgh visitors survey (2008)':",
+              "table": {
+                "headers": ["Đặc điểm của Edinburgh", "Tỷ lệ (%)"],
+                "rows": [
+                  ["Summer arts festival", "36%"],
+                  ["Friendly inhabitants", "22%"],
+                  ["Museums / galleries", "16%"],
+                  ["Cafés / bars / restaurants", "16%"],
+                  ["Other", "10%"]
+                ]
+              },
+              "boxes": [
+                {
+                  "label": "1. Câu Overview (Tổng quan — KHÔNG ghi số % chi tiết)",
+                  "placeholder": "Overall, cultural events and friendly local people were the main attractions for visitors to Edinburgh.",
+                  "starter": "Overall, ",
+                  "minWords": 10
+                },
+                {
+                  "label": "2. Mô tả nhóm cao nhất & đứng nhì (có số % + Quá khứ đơn)",
+                  "placeholder": "The summer arts festival was the most popular feature, accounting for 36%, while friendly inhabitants ranked second at 22%.",
+                  "starter": "The summer arts festival ",
+                  "minWords": 14
+                }
+              ],
+              "mustAny": ["overall", "36%", "22%", "highest", "popular", "accounted", "while"],
+              "model": "Overall, cultural events and the friendliness of local people were the main attractions for visitors to Edinburgh, while other factors were less significant. Specifically, the summer arts festival was by far the most popular feature, accounting for 36% of responses, followed by friendly inhabitants at 22%.",
+              "explain": "Task 1 ăn điểm ở 2 chỗ: Overview rõ ràng (không liệt kê hết số) và câu Body có số liệu chính xác + từ so sánh."
+            }
+          ]
+        },
+        {
+          "id": "t4_m2",
+          "icon": "🚆",
+          "title": "Task 1 · Table: Viết 2 câu so sánh cực trị",
+          "desc": "Bảng đi làm tại 1 thành phố Mỹ: Ô tô chung nhanh/xa nhất vs Đi bộ/xe đạp ngắn/nhanh gọn nhất",
+          "minTime": "4 phút",
+          "exp": 18,
+          "gold": 18,
+          "steps": [
+            {
+              "type": "peel",
+              "q": "So sánh Khoảng cách & Thời gian từ bảng 'Travelling to work in one US city':",
+              "table": {
+                "headers": ["Phương tiện", "Khoảng cách TB", "Thời gian TB", "Tốc độ TB"],
+                "rows": [
+                  ["Car (>1 person)", "24 km", "42 phút", "34 km/h"],
+                  ["Train / Bus", "23 km", "49 phút", "28 km/h"],
+                  ["Cycle / Walk", "4 km", "20 phút", "12 km/h"]
+                ]
+              },
+              "boxes": [
+                {
+                  "label": "1. Câu so sánh Khoảng cách (dùng the longest / the shortest + while)",
+                  "placeholder": "People travelling by car with more than one person covered the longest distance at 24 km, while cyclists and walkers travelled the shortest at only 4 km.",
+                  "starter": "People travelling by car ",
+                  "minWords": 14
+                },
+                {
+                  "label": "2. Câu so sánh Thời gian (dùng the longest time / the least time + By comparison)",
+                  "placeholder": "By comparison, train and bus commuters spent the longest time travelling (49 minutes), whereas cycling or walking took only 20 minutes.",
+                  "starter": "By comparison, ",
+                  "minWords": 14
+                }
+              ],
+              "mustAny": ["longest", "shortest", "faster", "fastest", "while", "whereas", "comparison", "24", "49", "20"],
+              "model": "People sharing a car covered the longest average distance at 24 km, while those who cycled or walked travelled the shortest distance at just 4 km. By comparison, train and bus passengers spent the longest time commuting (49 minutes), whereas cycling or walking took the least time at only 20 minutes.",
+              "explain": "Khi gặp bảng số liệu, hãy gộp 2 cực trị (cao nhất vs thấp nhất) vào cùng 1 câu bằng while / whereas / By comparison."
+            }
+          ]
+        },
+        {
+          "id": "t4_m3",
+          "icon": "⚖️",
+          "title": "Task 2 · Opinion: Viết Mở bài lập trường + 1 đoạn phản biện",
+          "desc": "Đề: Máy tính & TV làm giảm vận động, ảnh hưởng xấu sức khỏe — Bạn đồng ý mức độ nào?",
+          "minTime": "4 phút",
+          "exp": 20,
+          "gold": 20,
+          "steps": [
+            {
+              "type": "peel",
+              "q": "Đề: 'Electronic inventions such as the computer and television lead to less physical activity and harm health. To what extent do you agree or disagree?'",
+              "boxes": [
+                {
+                  "label": "1. Mở bài (Paraphrase đề + nêu rõ mức độ đồng ý)",
+                  "placeholder": "There is no doubt that modern devices have reduced physical movement. However, I only partly agree that they are the main cause of poor health.",
+                  "starter": "There is no doubt that ",
+                  "minWords": 15
+                },
+                {
+                  "label": "2. Thân bài (Mở khía cạnh bằng 'As far as ... is concerned' + ví dụ)",
+                  "placeholder": "As far as work is concerned, machines such as tractors and washing machines save people from exhausting physical labour. What is more, modern medicine has helped people live longer.",
+                  "starter": "As far as work is concerned, ",
+                  "minWords": 18
+                }
+              ],
+              "mustAny": ["agree", "disagree", "opinion", "view", "concerned", "however", "what is more", "doubt"],
+              "model": "There is no doubt that electronic inventions such as computers and televisions have reduced physical activity. However, I only partly agree that this has caused an overall negative effect on health. As far as work is concerned, modern machines like tractors and washing machines protect people from exhausting physical labour. What is more, technological progress in medicine has helped people live much longer lives.",
+              "explain": "Khi bạn đã viết trôi chảy 2 phần này, bạn đã hoàn toàn sẵn sàng chuyển sang tab '🧱 Từng bước' để hoàn thiện trọn bài 250 từ!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

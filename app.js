@@ -22,6 +22,7 @@ import { viewCourse as gcCourse, viewLesson as gcLesson, courseSummary as gcSumm
 import { viewPath, pathFeed, pathNext, pathSummary, curIndex, curTopic, addTopic } from './js/path.js';
 import { textPack, packNext, withProgress, dialogLines, packTestBank, PACK_NAME, Q_TYPE } from './js/reading.js';
 import { viewBuild, resetBuild } from './js/write-build.js';
+import { viewLadder, resetLadder } from './js/write-ladder.js';
 import { startPulse, pulseBarHTML } from './js/pulse.js';
 import {
   cardMetaBadgesHTML, cardToolsHTML, deepCardSectionsHTML, hintTextOf,
@@ -2480,12 +2481,28 @@ function calcRubric(checks) {
   return out;
 }
 let wr = null;
-const WR_TABS = [['build', '🧱 Từng bước'], ['task1', 'Task 1 (≥150 từ)'], ['task2', 'Task 2 (≥250 từ)'], ['journal', 'Nhật ký']];
+const WR_TABS = [['ladder', '🌱 Viết từ gốc'], ['build', '🧱 Từng bước'], ['task1', 'Task 1 (≥150 từ)'], ['task2', 'Task 2 (≥250 từ)'], ['journal', 'Nhật ký']];
 async function viewWrite(el) {
-  const tabKey = state.wrTab || 'build';
+  const tabKey = state.wrTab || 'ladder';
+  if (tabKey === 'ladder') { // Lộ trình Viết từ gốc 4 Tầng (js/write-ladder.js)
+    el.innerHTML = `<div class="chips" style="margin-top:-4px">${WR_TABS.map(([k, lb]) => `<button class="chip ${tabKey === k ? 'on' : ''}" data-wt="${k}">${lb}</button>`).join('')}</div><div id="wlx"></div>`;
+    el.querySelectorAll('[data-wt]').forEach((b) => b.onclick = () => { state.wrTab = b.dataset.wt; wr = null; resetBuild(); resetLadder(); viewWrite(el); });
+    return viewLadder($('#wlx'), {
+      goTab: (k) => { state.wrTab = k; resetLadder(); viewWrite(el); },
+      onComplete: async ({ mission, wordsWritten }) => {
+        if (wordsWritten > 0) await bump('words', wordsWritten);
+        await tally('games'); await bump('games');
+        const gold = mission.gold || 12;
+        const exp = mission.exp || 12;
+        await earn(gold);
+        await award('wri', exp, `Viết từ gốc: ${mission.title}`);
+        return `+${gold} 🪙 · +${exp} EXP Viết`;
+      },
+    });
+  }
   if (tabKey === 'build') { // Viết từng bước: dựng bài theo đoạn (js/write-build.js)
     el.innerHTML = `<div class="chips" style="margin-top:-4px">${WR_TABS.map(([k, lb]) => `<button class="chip ${tabKey === k ? 'on' : ''}" data-wt="${k}">${lb}</button>`).join('')}</div><div id="wbx"></div>`;
-    el.querySelectorAll('[data-wt]').forEach((b) => b.onclick = () => { state.wrTab = b.dataset.wt; wr = null; resetBuild(); viewWrite(el); });
+    el.querySelectorAll('[data-wt]').forEach((b) => b.onclick = () => { state.wrTab = b.dataset.wt; wr = null; resetBuild(); resetLadder(); viewWrite(el); });
     return viewBuild($('#wbx'), {
       submit: async (it, text) => {
         const k = wordsOf(text).length;
@@ -2531,7 +2548,7 @@ async function viewWrite(el) {
       : `<button class="btn primary block" id="save" ${n < minW ? 'disabled' : ''}>${n < minW ? `Cần thêm ${minW - n} từ nữa để nộp` : `Nộp bài (${n} từ)`}</button>`}
   ${past.length ? `<details class="toggle" style="margin-top:12px"><summary>📚 Bài đã viết (${past.length})</summary><div class="list" style="margin-top:6px">${past.map((p) => `<details class="item"><summary class="row small"><span class="tag">${esc(p.task || 'Viết')}</span><span class="grow">${esc(p.date || dstr(p.at))} · ${p.words} từ${p.rubric ? ` · ~${fb(p.rubric.overall)}` : ''}</span></summary><div class="muted small" style="margin:6px 0">${esc(p.prompt)}</div><div class="small" style="white-space:pre-wrap;font-family:var(--serif)">${esc(p.text)}</div></details>`).join('')}</div></details>` : ''}`;
 
-  el.querySelectorAll('[data-wt]').forEach((b) => b.onclick = () => { state.wrTab = b.dataset.wt; wr = null; resetBuild(); viewWrite(el); });
+  el.querySelectorAll('[data-wt]').forEach((b) => b.onclick = () => { state.wrTab = b.dataset.wt; wr = null; resetBuild(); resetLadder(); viewWrite(el); });
   const newQ = async () => { wr = null; await setMeta('draft_' + tabKey, ''); viewWrite(el); };
   $('#newq').onclick = newQ; $('#newq2') && ($('#newq2').onclick = newQ);
   const refreshRub = () => {

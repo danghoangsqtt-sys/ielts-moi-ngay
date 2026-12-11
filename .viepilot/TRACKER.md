@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 10 — Ôn Cấp Tốc Unit 1–4 & Tối ưu Máy tính bảng (`v1.55.0` · Done)
-- **Current Task**: Hoàn tất `BUG-15` (mở khóa xoay ngang PWA), `ENH-14` (tối ưu giao diện tablet ngang/dọc + World 3D) và Chiến dịch `js/sprint.js` + `data/sprint-u14.json` (4 Chương × 5 Quest Complete IELTS Unit 1–4)
-- **Last Activity**: 2026-12-11 · Hoàn tất `v1.55.0` (`ielts-v75`) trên nhánh `feat/world3d`, chờ người học xác nhận gộp/đẩy `main`
+- **Current Phase**: Phase 11 — Lộ trình Viết từ gốc 4 Tầng (`v1.56.0` · Done)
+- **Current Task**: Hoàn tất tab `🌱 Viết từ gốc` (`js/write-ladder.js`, `data/writing/ladder.json`) — 4 Tầng từ Viết câu → Nối câu/Paraphrase → Paragraphing PEEL → Micro-Tasks IELTS
+- **Last Activity**: 2026-12-11 · Hoàn tất `v1.56.0` (`ielts-v77`) trên nhánh `feat/world3d`
 
 ## Progress Overview
 ```
@@ -25,7 +25,7 @@ Overall (29 tasks):                      [█████████░] 90%
 
 ### Current Version
 ```
-1.55.0 (service worker ielts-v75, schema v7, nhánh feat/world3d)
+1.56.0 (service worker ielts-v77, schema v7, nhánh feat/world3d)
 ```
 
 ### Version History

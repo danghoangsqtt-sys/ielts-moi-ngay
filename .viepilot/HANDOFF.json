@@ -10,10 +10,10 @@
     "docs/brainstorm/session-2026-12-09.md",
     "docs/brainstorm/session-2026-12-09-lockscreen-vocab.md"
   ],
-  "current_phase": "10-sprint-u14-tablet",
+  "current_phase": "11-writing-ladder",
   "current_task": "done",
-  "status": "v1.55.0_ready_for_main",
-  "next_action": "Da hoan tat v1.55.0 (ielts-v75): mo khoa xoay ngang PWA (BUG-15), toi uu giao dien may tinh bang (ENH-14), Chien dich On Cap Toc Complete IELTS Unit 1-4 (js/sprint.js + data/sprint-u14.json). Cho nguoi hoc xac nhan gop/day main.",
+  "status": "v1.56.0_ready_for_main",
+  "next_action": "Da hoan tat v1.56.0 (ielts-v77): Lo trinh Viet tu goc 4 Tang (js/write-ladder.js + data/writing/ladder.json). Cho nguoi hoc xac nhan gop/day main.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",

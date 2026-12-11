@@ -801,3 +801,10 @@ body.zen main{padding-top:8px;padding-bottom:32px}
 .sprint-order-item.picked{opacity:.42;text-decoration:line-through}
 .sprint-order-slot{display:flex;flex-direction:column;gap:5px;min-height:48px;padding:8px;border:1.5px dashed var(--line-2);border-radius:9px;background:var(--bg-2);margin-bottom:10px}
 .sprint-order-chip{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;background:#fff;border:1px solid var(--blue);font-size:.88rem;cursor:pointer}
+
+/* === Lộ trình Viết từ gốc 4 Tầng (v1.56.0 · js/write-ladder.js) === */
+.wl-tiers{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:14px}
+@media (min-width:840px) and (orientation:landscape){.wl-tiers{grid-template-columns:1fr 1fr;gap:16px}}
+.wl-peel-grid{display:flex;flex-direction:column;gap:10px}
+.wl-pbox{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2)}
+.wl-preview{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--blue-bg);border:1px solid color-mix(in srgb,var(--blue) 28%,transparent)}
