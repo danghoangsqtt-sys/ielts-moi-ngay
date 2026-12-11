@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 11 — Lộ trình Viết từ gốc 4 Tầng (`v1.56.0` · Done)
-- **Current Task**: Hoàn tất tab `🌱 Viết từ gốc` (`js/write-ladder.js`, `data/writing/ladder.json`) — 4 Tầng từ Viết câu → Nối câu/Paraphrase → Paragraphing PEEL → Micro-Tasks IELTS
-- **Last Activity**: 2026-12-11 · Hoàn tất `v1.56.0` (`ielts-v77`) trên nhánh `feat/world3d`
+- **Current Phase**: Phase 12 — Luyện Viết Hằng Ngày 14 ngày & Chấm bài Google Gemini (`v1.58.0` · Done)
+- **Current Task**: Hoàn tất tab `📆 Hằng ngày` (`js/write-daily.js`, `data/writing/daily.json`) + `openGeminiGrader()` điều hướng trực tiếp sang `gemini.google.com`
+- **Last Activity**: 2026-12-11 · Hoàn tất `v1.58.0` (`ielts-v79`) trên nhánh `feat/world3d`
 
 ## Progress Overview
 ```
@@ -25,7 +25,7 @@ Overall (29 tasks):                      [█████████░] 90%
 
 ### Current Version
 ```
-1.56.0 (service worker ielts-v77, schema v7, nhánh feat/world3d)
+1.58.0 (service worker ielts-v79, schema v7, nhánh feat/world3d)
 ```
 
 ### Version History

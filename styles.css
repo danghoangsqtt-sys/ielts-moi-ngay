@@ -808,3 +808,11 @@ body.zen main{padding-top:8px;padding-bottom:32px}
 .wl-peel-grid{display:flex;flex-direction:column;gap:10px}
 .wl-pbox{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2)}
 .wl-preview{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--blue-bg);border:1px solid color-mix(in srgb,var(--blue) 28%,transparent)}
+
+/* === Máy đánh giá chất lượng bài viết cục bộ (v1.57.0 · js/write-check.js) === */
+.wq-card{margin:10px 0;padding:12px 14px;border:1px solid var(--line-2);border-radius:10px;background:var(--bg);text-align:left}
+.wq-sec{margin-top:8px;padding:8px 10px;border-radius:8px;font-size:.84rem;line-height:1.45}
+.wq-sec.ok{background:var(--green-bg);border-left:3px solid var(--green)}
+.wq-sec.fix{background:var(--yellow-bg);border-left:3px solid var(--yellow-tx)}
+.wq-sec ul{margin:4px 0 0 18px;padding:0}
+.wq-sec li{margin-bottom:3px}

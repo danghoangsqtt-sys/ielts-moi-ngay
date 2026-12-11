@@ -1,0 +1,275 @@
+{
+  "version": 1,
+  "title": "Luyện Viết Hằng Ngày (Nâng dần Band 4.5 → 7.5)",
+  "subtitle": "Mỗi ngày 1 bài theo từng dạng đề từ ngắn đến đầy đủ · Tự đánh giá cục bộ & Chấm bài 1 chạm với Google Gemini.",
+  "days": [
+    {
+      "day": 1,
+      "stage": "Chặng 1 · Khởi động (Band 4.5–5.5)",
+      "level": "Band 4.5–5.5",
+      "task": "Mini Paragraph",
+      "type": "PEEL · Nơi ở & Lối sống (Unit 1)",
+      "title": "Vì sao nhiều người thích sống ở ngoại ô yên tĩnh?",
+      "prompt": "Write one clear paragraph (PEEL: Point – Explain – Example – Link) explaining why many families prefer living in quiet suburban towns instead of industrial cities.",
+      "minWords": 70,
+      "keywords": ["suburban", "quiet", "lifestyle", "crime rate", "environment", "because", "for example", "as a result"],
+      "outline": [
+        "Point: Nêu 1 lý do chính (môi trường yên tĩnh / an toàn hơn cho gia đình).",
+        "Explain: Giải thích vì sao (ít khói bụi công nghiệp, tỷ lệ tội phạm thấp).",
+        "Example: Cho ví dụ cụ thể (trẻ em có không gian chơi ngoài trời).",
+        "Link: Chốt lại hệ quả tích cực lên lối sống (lifestyle / way of life)."
+      ]
+    },
+    {
+      "day": 2,
+      "stage": "Chặng 1 · Khởi động (Band 4.5–5.5)",
+      "level": "Band 4.5–5.5",
+      "task": "Task 1 Mini",
+      "type": "Pie Chart / Table (Unit 1)",
+      "title": "Khảo sát du khách đến Edinburgh (2008)",
+      "prompt": "The table below shows the results of a 2008 survey asking visitors about Edinburgh's best features. Write an Introduction, an Overview, and one Body paragraph describing the highest and lowest figures.",
+      "minWords": 90,
+      "table": {
+        "headers": ["Đặc điểm của Edinburgh", "Tỷ lệ (%)"],
+        "rows": [
+          ["Summer arts festival", "36%"],
+          ["Friendly inhabitants", "22%"],
+          ["Museums and galleries", "16%"],
+          ["Cafés, bars and restaurants", "16%"],
+          ["Other", "10%"]
+        ]
+      },
+      "keywords": ["illustrates", "overall", "accounted for", "inhabitants", "while", "lowest"],
+      "outline": [
+        "Intro: Paraphrase đề (The table illustrates the proportion of tourists...).",
+        "Overview: Lễ hội nghệ thuật & người dân thân thiện là 2 điểm hút khách nhất (không ghi số %).",
+        "Body: Nêu cao nhất (36%), đứng nhì (22%), hai nhóm bằng nhau (16%) và thấp nhất (10%) dùng Quá khứ đơn."
+      ]
+    },
+    {
+      "day": 3,
+      "stage": "Chặng 1 · Khởi động (Band 4.5–5.5)",
+      "level": "Band 4.5–5.5",
+      "task": "Task 2 Mini",
+      "type": "Advantages · Past Simple (Unit 2)",
+      "title": "Ưu điểm của việc lớn lên trong gia đình đông con xưa",
+      "prompt": "In the past, families were often larger than today. Write one well-developed body paragraph explaining TWO advantages of growing up in a large family in the past (use Past Simple and clear linkers).",
+      "minWords": 90,
+      "keywords": ["firstly", "siblings", "also", "so", "as a result", "however"],
+      "outline": [
+        "Ưu điểm 1: Không bao giờ cô đơn vì luôn có anh chị em chơi cùng → học kỹ năng giao tiếp.",
+        "Ưu điểm 2: Chia sẻ việc nhà và giúp đỡ nhau → tự lập sớm.",
+        "Lưu ý: Chia toàn bộ động từ ở Quá khứ đơn (were, had, learnt, helped)."
+      ]
+    },
+    {
+      "day": 4,
+      "stage": "Chặng 1 · Khởi động (Band 4.5–5.5)",
+      "level": "Band 4.5–5.5",
+      "task": "Task 1 Mini",
+      "type": "Table Comparisons (Unit 3)",
+      "title": "So sánh phương tiện đi làm tại 1 thành phố Mỹ",
+      "prompt": "The table compares average commuting distance, time and speed by different transport modes in one US city. Write an Overview and one comparison paragraph highlighting the extremes.",
+      "minWords": 100,
+      "table": {
+        "headers": ["Phương tiện", "Khoảng cách TB", "Thời gian TB", "Tốc độ TB"],
+        "rows": [
+          ["Car (1 person)", "17 km", "33 phút", "31 km/h"],
+          ["Car (>1 person)", "24 km", "42 phút", "34 km/h"],
+          ["Cycle / Walk", "4 km", "20 phút", "12 km/h"],
+          ["Train / Bus", "23 km", "49 phút", "28 km/h"]
+        ]
+      },
+      "keywords": ["overall", "longest", "shortest", "quickest", "while", "by comparison"],
+      "outline": [
+        "Overview: Chặng dài đi ô tô chung nhanh nhất; chặng ngắn đi bộ/xe đạp tiện nhất.",
+        "Body: So sánh Car (>1) xa nhất & nhanh nhất (24 km, 34 km/h) đối chiếu Cycle/Walk ngắn & nhanh gọn nhất (4 km, 20 phút) và Train/Bus lâu nhất (49 phút)."
+      ]
+    },
+    {
+      "day": 5,
+      "stage": "Chặng 1 · Khởi động (Band 4.5–5.5)",
+      "level": "Band 4.5–5.5",
+      "task": "Task 2 Mini",
+      "type": "Opinion Paragraph (Unit 4)",
+      "title": "Thiết bị điện tử: Tiện lợi hay hại sức khỏe?",
+      "prompt": "Electronic devices such as computers and smartphones have changed daily life. Write an Introduction (with your opinion) and one Body paragraph explaining how they affect people's physical health.",
+      "minWords": 110,
+      "keywords": ["there is no doubt", "devices", "have led to", "on the other hand", "this trend", "as a consequence"],
+      "outline": [
+        "Intro: Paraphrase đề + nêu rõ lập trường (đồng ý một phần hay hoàn toàn).",
+        "Body: Dùng 'On the other hand' / 'This trend' giải thích việc ngồi màn hình lâu làm giảm vận động, ảnh hưởng sức khỏe."
+      ]
+    },
+    {
+      "day": 6,
+      "stage": "Chặng 2 · Vào khung IELTS (Band 5.5–6.5)",
+      "level": "Band 5.5–6.5",
+      "task": "Task 1 Full",
+      "type": "Bar Chart · Dynamic (So sánh 2 năm)",
+      "title": "Tỷ lệ sử dụng phương tiện tại thành phố Greenview (2010 vs 2024)",
+      "prompt": "The table/chart compares the percentage of commuters using four modes of transport in Greenview City in 2010 and 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "minWords": 150,
+      "table": {
+        "headers": ["Phương tiện", "2010 (%)", "2024 (%)", "Thay đổi"],
+        "rows": [
+          ["Car", "58%", "34%", "-24%"],
+          ["Bus", "22%", "24%", "+2%"],
+          ["Metro", "12%", "27%", "+15%"],
+          ["Bicycle", "8%", "15%", "+7%"]
+        ]
+      },
+      "keywords": ["compares", "overall", "declined", "more than doubled", "whereas", "remained"],
+      "outline": [
+        "Intro: Paraphrase đề (2010 và 2024).",
+        "Overview: Ô tô giảm mạnh nhất nhưng vẫn dẫn đầu; Metro và xe đạp tăng mạnh.",
+        "Body 1: Car (58% → 34%) và Bus (ổn định 22% → 24%).",
+        "Body 2: Metro (12% → 27%, hơn gấp đôi) và Bicycle (8% → 15%, gần gấp đôi)."
+      ]
+    },
+    {
+      "day": 7,
+      "stage": "Chặng 2 · Vào khung IELTS (Band 5.5–6.5)",
+      "level": "Band 5.5–6.5",
+      "task": "Task 2 Full",
+      "type": "Opinion (Agree or Disagree)",
+      "title": "Có nên miễn phí hoàn toàn phương tiện công cộng trong giờ cao điểm?",
+      "prompt": "Some people believe that governments should make public transport completely free during rush hour to reduce traffic congestion. To what extent do you agree or disagree?",
+      "minWords": 200,
+      "keywords": ["congestion", "commuters", "funding", "such measures", "however", "in conclusion"],
+      "outline": [
+        "Intro: Paraphrase đề + nêu rõ lập trường.",
+        "Body 1: Lợi ích (khuyến khích người đi làm bỏ xe cá nhân → giảm kẹt xe & smog).",
+        "Body 2: Hạn chế hoặc lý do thứ 2 (tốn ngân sách/funding, quá tải sức chứa nếu không nâng cấp hạ tầng).",
+        "Conclusion: Chốt lại quan điểm nhất quán với Mở bài."
+      ]
+    },
+    {
+      "day": 8,
+      "stage": "Chặng 2 · Vào khung IELTS (Band 5.5–6.5)",
+      "level": "Band 5.5–6.5",
+      "task": "Task 1 Full",
+      "type": "Line Graph · Xu hướng 20 năm",
+      "title": "Nguồn phát điện tại đảo Solaria (2005–2025)",
+      "prompt": "The data below shows electricity generation (%) from Coal, Solar, and Wind on Solaria Island between 2005 and 2025. Summarise the main trends and make comparisons.",
+      "minWords": 150,
+      "table": {
+        "headers": ["Nguồn điện", "2005", "2015", "2025"],
+        "rows": [
+          ["Coal (Than đá)", "65%", "46%", "18%"],
+          ["Solar (Mặt trời)", "5%", "22%", "48%"],
+          ["Wind (Gió)", "10%", "18%", "28%"]
+        ]
+      },
+      "keywords": ["over the period", "fell steadily", "overtook", "rose dramatically", "overall", "whereas"],
+      "outline": [
+        "Intro: Paraphrase biểu đồ nguồn điện 2005–2025.",
+        "Overview: Than đá giảm liên tục, điện mặt trời & gió tăng mạnh; mặt trời vượt than để đứng đầu năm 2025.",
+        "Body 1: Xu hướng giảm mạnh của Coal (65% → 46% → 18%).",
+        "Body 2: Xu hướng tăng của Solar (5% → 48%) và Wind (10% → 28%)."
+      ]
+    },
+    {
+      "day": 9,
+      "stage": "Chặng 2 · Vào khung IELTS (Band 5.5–6.5)",
+      "level": "Band 5.5–6.5",
+      "task": "Task 2 Full",
+      "type": "Advantages & Disadvantages",
+      "title": "Làm việc và học tập từ xa qua Internet",
+      "prompt": "More people are working and studying from home using digital technology. Do the advantages of this trend outweigh the disadvantages?",
+      "minWords": 220,
+      "keywords": ["this shift", "convenience", "commute", "isolation", "although", "outweigh"],
+      "outline": [
+        "Intro: Paraphrase xu hướng học/làm việc từ xa + nêu bên nào lớn hơn (outweigh).",
+        "Body 1: Mặt hạn chế (thiếu tương tác trực tiếp, dễ mất tập trung, ít vận động).",
+        "Body 2: Mặt lợi ích vượt trội (tiết kiệm thời gian di chuyển, linh hoạt, giảm chi phí).",
+        "Conclusion: Khẳng định lại lợi ích lớn hơn bất lợi."
+      ]
+    },
+    {
+      "day": 10,
+      "stage": "Chặng 2 · Vào khung IELTS (Band 5.5–6.5)",
+      "level": "Band 5.5–6.5",
+      "task": "Task 1 Full",
+      "type": "Process (Quy trình · Bị động)",
+      "title": "Quy trình tái chế chai nhựa thành sản phẩm mới",
+      "prompt": "The diagram describes the 6-stage process of recycling plastic bottles: (1) Used bottles collected in bins → (2) Transported by truck to recycling centre → (3) Sorted by hand → (4) Compressed into blocks → (5) Crushed & washed into small plastic pellets → (6) Heated to produce new items (bags, clothes, pencils). Summarise the process.",
+      "minWords": 150,
+      "keywords": ["first", "are collected", "are sorted", "following this", "is heated", "finally"],
+      "outline": [
+        "Intro: Paraphrase quy trình tái chế chai nhựa.",
+        "Overview: Quy trình tuyến tính gồm 6 bước chính, bắt đầu từ thu gom chai cũ và kết thúc bằng sản phẩm tiêu dùng mới.",
+        "Body 1: Bước 1–3 (thu gom, vận chuyển, phân loại — dùng bị động Hiện tại đơn).",
+        "Body 2: Bước 4–6 (ép khối, nghiền rửa thành hạt nhựa, nung chảy tạo sản phẩm mới)."
+      ]
+    },
+    {
+      "day": 11,
+      "stage": "Chặng 3 · Thực chiến (Band 6.5–7.5)",
+      "level": "Band 6.5–7.5",
+      "task": "Task 1 Full",
+      "type": "Map (Biến đổi không gian)",
+      "title": "Sự thay đổi của thị trấn ven biển Harborview (1995 vs 2025)",
+      "prompt": "The two maps show changes in Harborview Town between 1995 and 2025. In 1995: farmland in the north, small fishing port in the south, forest in the east, dirt road through the centre. By 2025: farmland was replaced by a university and apartments, the fishing port expanded into a tourist marina, the forest became a public park with cycling paths, and the dirt road was upgraded to a two-lane highway. Summarise the changes.",
+      "minWords": 150,
+      "keywords": ["underwent", "was replaced by", "expanded into", "to the north", "was upgraded", "overall"],
+      "outline": [
+        "Intro: Paraphrase 2 bản đồ Harborview (1995–2025).",
+        "Overview: Thị trấn chuyển mình từ vùng nông nghiệp/đánh cá sang đô thị giáo dục và du lịch hiện đại.",
+        "Body 1: Khu vực phía Bắc & Trung tâm (đất nông nghiệp → đại học & chung cư; đường đất → đại lộ 2 làn).",
+        "Body 2: Khu vực phía Nam & Đông (cảng cá → bến du thuyền; rừng → công viên có đường xe đạp)."
+      ]
+    },
+    {
+      "day": 12,
+      "stage": "Chặng 3 · Thực chiến (Band 6.5–7.5)",
+      "level": "Band 6.5–7.5",
+      "task": "Task 2 Full",
+      "type": "Discussion + Opinion",
+      "title": "Đầu tư vào đường sắt hay xây thêm đường bộ?",
+      "prompt": "Some people think governments should invest more money in railways and public transit, while others believe building wider roads for cars is more effective. Discuss both views and give your own opinion.",
+      "minWords": 250,
+      "keywords": ["on the one hand", "on the other hand", "doing so", "whereas", "in my view", "capacity"],
+      "outline": [
+        "Intro: Giới thiệu 2 quan điểm + nêu rõ hướng nghiêng về quan điểm nào.",
+        "Body 1: Lý do người ủng hộ xây đường bộ (linh hoạt, kết nối vùng xa, vận tải hàng hóa).",
+        "Body 2: Lý do ủng hộ đường sắt/giao thông công cộng + quan điểm cá nhân (tăng sức chứa, bền vững, giảm smog).",
+        "Conclusion: Tóm tắt 2 bên và chốt lập trường."
+      ]
+    },
+    {
+      "day": 13,
+      "stage": "Chặng 3 · Thực chiến (Band 6.5–7.5)",
+      "level": "Band 6.5–7.5",
+      "task": "Task 2 Full",
+      "type": "Problem & Solution",
+      "title": "Ô nhiễm không khí và tắc nghẽn tại các đô thị lớn",
+      "prompt": "Air pollution and traffic congestion have become major issues in many large cities. What are the main causes of these problems, and what practical solutions can governments and citizens adopt?",
+      "minWords": 250,
+      "keywords": ["due to", "such issues", "consequently", "implement", "environmentalist", "in conclusion"],
+      "outline": [
+        "Intro: Paraphrase vấn đề + nêu bài sẽ phân tích nguyên nhân và giải pháp.",
+        "Body 1 (Causes): Đô thị hóa nhanh + phụ thuộc xe cá nhân + hạ tầng công cộng chưa đồng bộ.",
+        "Body 2 (Solutions): Nâng cấp tàu điện/xe buýt, thu phí giờ cao điểm (toll), khuyến khích đi chung xe & xe đạp.",
+        "Conclusion: Tóm gọn nguyên nhân chính & giải pháp cốt lõi."
+      ]
+    },
+    {
+      "day": 14,
+      "stage": "Chặng 3 · Thực chiến (Band 6.5–7.5)",
+      "level": "Band 6.5–7.5",
+      "task": "Task 2 Full",
+      "type": "Two-Part Question",
+      "title": "Công nghệ thay đổi thói quen học tập và sức khỏe giới trẻ",
+      "prompt": "Today, young people spend far more time using computers and smartphones than previous generations did. Why is this happening? Is this a positive or negative development for their future?",
+      "minWords": 250,
+      "keywords": ["as far as", "despite", "this trend", "widespread", "what is more", "overall"],
+      "outline": [
+        "Intro: Paraphrase bối cảnh + trả lời ngắn gọn cả 2 câu hỏi.",
+        "Body 1 (Why): Học trực tuyến phổ biến, giải trí hấp dẫn, thiết bị giá hợp lý & kết nối toàn cầu.",
+        "Body 2 (Positive or Negative): Cân bằng 2 mặt (kỹ năng số & tiếp cận tri thức vs ít vận động) rồi khẳng định rõ xu hướng tích cực nếu quản lý tốt thời gian.",
+        "Conclusion: Tóm tắt ngắn gọn cả 2 vế câu hỏi."
+      ]
+    }
+  ]
+}

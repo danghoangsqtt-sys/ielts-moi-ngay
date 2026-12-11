@@ -2,6 +2,18 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.58.0 · 2026-12-11
+- **Luyện Viết Hằng Ngày nâng dần 14 ngày & Chấm bài 1 chạm với Google Gemini (`js/write-daily.js`, `data/writing/daily.json`, `js/write-check.js`, `js/write-build.js`, `app.js`, `sw.js`)**:
+  - Thêm tab **`📆 Hằng ngày`** gồm **14 ngày luyện viết nâng dần** qua 3 chặng: *Chặng 1 Khởi động (Band 4.5–5.5 · 70–110 từ)* → *Chặng 2 Vào khung IELTS (Band 5.5–6.5 · 150–220 từ, có Process)* → *Chặng 3 Thực chiến (Band 6.5–7.5 · 150–250 từ, có Map, Discussion, Problem–Solution, Two-Part)*. Tự đề xuất bài hôm nay, lưu nháp tự động, tô xanh từ khóa/từ nối khi gõ trúng, cộng EXP Viết + 🪙 vàng khi nộp.
+  - Bổ sung nút **`✨ Chấm bài với Google Gemini`** trên toàn bộ mục Viết (*Hằng ngày, Từng bước, Task 1, Task 2*): tự đóng gói đề + bài viết + lệnh chấm giám khảo IELTS 4 tiêu chí vào clipboard và điều hướng thẳng sang `https://gemini.google.com/app` để người học dán là nhận điểm Band & sửa chi tiết từng câu.
+
+## 1.57.0 · 2026-12-11
+- **Nâng cao Paragraphing, Phân biệt Dạng đề & Máy đánh giá chất lượng bài viết (`js/write-check.js`, `data/writing/ladder.json`, `js/write-ladder.js`, `js/write-build.js`, `app.js`, `sw.js`)**:
+  - Mở rộng **`🌱 Viết từ gốc`** lên **6 Tầng (17 nhiệm vụ · 41 bước)**:
+    - **Tầng 5 · Kết nối tự nhiên & Paragraphing nâng cao**: Cai bệnh lạm dụng từ nối bằng Referencing (`This expansion`, `Such measures`, `Doing so`), dùng đúng ngữ pháp/sắc thái (`Although` vs `Despite`, `Because` vs `Due to`, `Whereas`), và *Phẫu thuật đoạn văn* Band 5.0 → 7.0.
+    - **Tầng 6 · Phân biệt Dạng đề & Tập làm Giám khảo**: Phân biệt đủ 5 dạng Task 2, 6 dạng Task 1 (gồm Process bị động & Map biến đổi không gian), và tập chấm đoạn tốt vs chưa tốt theo 4 tiêu chí TR · CC · LR · GRA.
+  - Bổ sung công cụ **`🔍 Đánh giá chất lượng bài viết`** (`js/write-check.js`, 100% cục bộ) vào cả **Viết từ gốc**, **Từng bước** và **Task 1 / Task 2**: tự chấm điểm kỹ thuật `/100`, đo số đoạn, độ dài câu TB, tỷ lệ câu phức, Referencing & cảnh báo lạm dụng từ nối, phát hiện lặp từ & từ văn nói, liệt kê rõ **✅ Điểm mạnh** & **⚠️ Nên sửa ngay**.
+
 ## 1.56.0 · 2026-12-11
 - **Lộ trình Viết từ gốc 4 Tầng cho người mới (`js/write-ladder.js`, `data/writing/ladder.json`, `app.js`, `styles.css`, `sw.js`)**:
   - Thêm tab **`🌱 Viết từ gốc`** làm tab đầu tiên trong mục **Viết**, mở khóa tự do cả 4 Tầng (gắn nhãn *Nên làm trước* cho Tầng 1), mỗi nhiệm vụ chỉ 2–4 phút và thưởng EXP Viết + 🪙 vàng ngay khi hoàn thành:

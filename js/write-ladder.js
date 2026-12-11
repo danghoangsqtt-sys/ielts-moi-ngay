@@ -2,6 +2,7 @@
 // Mở khóa tự do cả 4 tầng (Tầng 1 gắn nhãn "Nên làm trước"); kiểm tra cục bộ thông minh + đối chiếu bài mẫu.
 import { esc, shuffle, norm, wordsOf, toast } from './utils.js';
 import { getMeta, updateMeta } from './db.js';
+import { qualityReportHTML } from './write-check.js';
 
 let DATA = null;
 async function loadData() {
@@ -43,7 +44,7 @@ function renderHub(el, data, prog, ctx) {
       <span class="tag blue">${doneCount}/${allMissions.length} nhiệm vụ</span>
     </div>
     <div class="progress" style="margin:10px 0 4px"><i style="width:${Math.round((doneCount / allMissions.length) * 100)}%"></i></div>
-    <div class="muted small">🔓 Mở tự do cả 4 tầng · Mỗi nhiệm vụ chỉ 2–4 phút và đều có thưởng EXP Viết + 🪙 vàng.</div>
+    <div class="muted small">🔓 Mở tự do cả 6 tầng (Tầng 1–4 cơ bản · Tầng 5–6 nâng cao & tự chấm bài) · Mỗi nhiệm vụ 2–4 phút.</div>
   </div>
   <div class="wl-tiers">
     ${data.tiers.map((t) => {
@@ -80,7 +81,7 @@ function renderHub(el, data, prog, ctx) {
   </div>
   <div class="callout blue" style="margin-top:4px;align-items:center">
     <div class="ci">🚀</div>
-    <div class="grow small"><b>Tầng 5 · Sẵn sàng viết bài đầy đủ?</b> Khi quen tay ở Tầng 1–4, chuyển ngay sang viết trọn bài 4 đoạn (150–250 từ) có khung gợi ý.</div>
+    <div class="grow small"><b>Sẵn sàng viết trọn bài 150–250 từ?</b> Khi quen tay ở các tầng trên, chuyển sang viết đủ 4 đoạn có khung gợi ý & máy đánh giá chất lượng tự động.</div>
     <button class="btn primary" id="wlGoBuild" style="flex:none">Sang Từng bước →</button>
   </div>`;
 
@@ -111,7 +112,7 @@ function renderStep(el, run) {
 
   el.innerHTML = `
   <div class="row" style="margin-bottom:8px">
-    <button class="btn" id="wlExit" style="min-height:34px;padding:4px 10px;font-size:.84rem">← Lộ trình 4 Tầng</button>
+    <button class="btn" id="wlExit" style="min-height:34px;padding:4px 10px;font-size:.84rem">← Lộ trình 6 Tầng</button>
     <span class="grow"></span>
     <span class="tag blue">Tầng ${tier.num} · Bước ${idx + 1}/${total}</span>
   </div>
@@ -368,8 +369,9 @@ function renderPeel(body, st, stepDone) {
     sub.disabled = true;
     body.querySelectorAll('[data-starter]').forEach((b) => { b.disabled = true; });
     const listHtml = res.checks.map((c) => `${c.ok ? '✅' : '⚠️'} ${esc(c.msg)}`).join('<br>');
+    const qualHtml = qualityReportHTML(combined, { mode: 'paragraph', minWords: totalMin });
     const modelHtml = `<div class="wbmodel" style="margin:8px 0 4px"><b>✨ Đoạn mẫu chuẩn tham khảo:</b><p style="margin-top:4px">${esc(st.model)}</p></div>`;
-    stepDone(res.allOk, listHtml + modelHtml, res.wc);
+    stepDone(res.allOk, listHtml + qualHtml + modelHtml, res.wc);
   };
 }
 
@@ -393,8 +395,8 @@ async function finishMission(el, run) {
     <div class="muted">${esc(tier.title)}${wordsWritten ? ` · Tự viết ${wordsWritten} từ` : ''}</div>
     ${rewardMsg ? `<div class="rwline">${esc(rewardMsg)}</div>` : ''}
     <div class="row" style="margin-top:16px;justify-content:center">
-      <button class="btn primary" id="wlBack">← Về Lộ trình 4 Tầng</button>
-      ${tier.num === 4 ? '<button class="btn" id="wlNextBuild">Thử viết trọn bài (Từng bước) →</button>' : ''}
+      <button class="btn primary" id="wlBack">← Về Lộ trình 6 Tầng</button>
+      ${tier.num >= 4 ? '<button class="btn" id="wlNextBuild">Thử viết trọn bài (Từng bước) →</button>' : ''}
     </div>
   </div>`;
   el.querySelector('#wlBack').onclick = () => viewLadder(el, ctx);

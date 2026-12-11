@@ -23,6 +23,8 @@ import { viewPath, pathFeed, pathNext, pathSummary, curIndex, curTopic, addTopic
 import { textPack, packNext, withProgress, dialogLines, packTestBank, PACK_NAME, Q_TYPE } from './js/reading.js';
 import { viewBuild, resetBuild } from './js/write-build.js';
 import { viewLadder, resetLadder } from './js/write-ladder.js';
+import { viewDaily, resetDaily } from './js/write-daily.js';
+import { qualityReportHTML, openGeminiGrader } from './js/write-check.js';
 import { startPulse, pulseBarHTML } from './js/pulse.js';
 import {
   cardMetaBadgesHTML, cardToolsHTML, deepCardSectionsHTML, hintTextOf,
@@ -2481,12 +2483,12 @@ function calcRubric(checks) {
   return out;
 }
 let wr = null;
-const WR_TABS = [['ladder', '🌱 Viết từ gốc'], ['build', '🧱 Từng bước'], ['task1', 'Task 1 (≥150 từ)'], ['task2', 'Task 2 (≥250 từ)'], ['journal', 'Nhật ký']];
+const WR_TABS = [['ladder', '🌱 Viết từ gốc'], ['daily', '📆 Hằng ngày'], ['build', '🧱 Từng bước'], ['task1', 'Task 1 (≥150 từ)'], ['task2', 'Task 2 (≥250 từ)'], ['journal', 'Nhật ký']];
 async function viewWrite(el) {
   const tabKey = state.wrTab || 'ladder';
-  if (tabKey === 'ladder') { // Lộ trình Viết từ gốc 4 Tầng (js/write-ladder.js)
+  if (tabKey === 'ladder') { // Lộ trình Viết từ gốc 6 Tầng (js/write-ladder.js)
     el.innerHTML = `<div class="chips" style="margin-top:-4px">${WR_TABS.map(([k, lb]) => `<button class="chip ${tabKey === k ? 'on' : ''}" data-wt="${k}">${lb}</button>`).join('')}</div><div id="wlx"></div>`;
-    el.querySelectorAll('[data-wt]').forEach((b) => b.onclick = () => { state.wrTab = b.dataset.wt; wr = null; resetBuild(); resetLadder(); viewWrite(el); });
+    el.querySelectorAll('[data-wt]').forEach((b) => b.onclick = () => { state.wrTab = b.dataset.wt; wr = null; resetBuild(); resetLadder(); resetDaily(); viewWrite(el); });
     return viewLadder($('#wlx'), {
       goTab: (k) => { state.wrTab = k; resetLadder(); viewWrite(el); },
       onComplete: async ({ mission, wordsWritten }) => {
@@ -2500,9 +2502,26 @@ async function viewWrite(el) {
       },
     });
   }
+  if (tabKey === 'daily') { // Luyện viết hằng ngày nâng dần 14 ngày + Chấm Gemini (js/write-daily.js)
+    el.innerHTML = `<div class="chips" style="margin-top:-4px">${WR_TABS.map(([k, lb]) => `<button class="chip ${tabKey === k ? 'on' : ''}" data-wt="${k}">${lb}</button>`).join('')}</div><div id="wdx"></div>`;
+    el.querySelectorAll('[data-wt]').forEach((b) => b.onclick = () => { state.wrTab = b.dataset.wt; wr = null; resetBuild(); resetLadder(); resetDaily(); viewWrite(el); });
+    return viewDaily($('#wdx'), {
+      onSubmit: async (it, text, isFirst) => {
+        const k = wordsOf(text).length;
+        await updateMeta('writings', (w) => [...(w || []), { id: 'wd_' + Date.now(), at: Date.now(), date: dstr(), task: it.task, title: `Ngày ${it.day}: ${it.title}`, prompt: it.prompt, text, words: k }].slice(-50), []);
+        await bump('words', k);
+        if (!isFirst) return 'Đã cập nhật bản lưu.';
+        const exp = Math.min(40, Math.max(14, Math.round(k / 5)));
+        const gold = Math.min(30, Math.max(12, Math.round(k / 7)));
+        await earn(gold);
+        await award('wri', exp, `Viết hằng ngày N${it.day} (${k} từ)`);
+        return `+${gold} 🪙 · +${exp} EXP Viết`;
+      },
+    });
+  }
   if (tabKey === 'build') { // Viết từng bước: dựng bài theo đoạn (js/write-build.js)
     el.innerHTML = `<div class="chips" style="margin-top:-4px">${WR_TABS.map(([k, lb]) => `<button class="chip ${tabKey === k ? 'on' : ''}" data-wt="${k}">${lb}</button>`).join('')}</div><div id="wbx"></div>`;
-    el.querySelectorAll('[data-wt]').forEach((b) => b.onclick = () => { state.wrTab = b.dataset.wt; wr = null; resetBuild(); resetLadder(); viewWrite(el); });
+    el.querySelectorAll('[data-wt]').forEach((b) => b.onclick = () => { state.wrTab = b.dataset.wt; wr = null; resetBuild(); resetLadder(); resetDaily(); viewWrite(el); });
     return viewBuild($('#wbx'), {
       submit: async (it, text) => {
         const k = wordsOf(text).length;
@@ -2533,7 +2552,8 @@ async function viewWrite(el) {
     ${it.outline?.length ? `<details class="toggle" style="margin-top:8px"><summary class="small muted">🧭 Dàn ý mẫu (${it.outline.length} bước)</summary><ol class="small muted" style="margin:6px 0 0 18px;padding:0">${it.outline.map((o) => `<li style="margin-bottom:4px">${esc(o)}</li>`).join('')}</ol></details>` : ''}
     <div class="small muted" style="margin-top:8px">Gợi ý từ đã học: ${wr.words.map((c) => `<span class="tag ${used.includes(c) ? 'green' : ''}">${esc(c.front)}</span>`).join(' ')}</div></div>
   <textarea id="wt" style="font-family:var(--serif);font-size:1rem;min-height:200px;line-height:1.6" placeholder="Viết bài tiếng Anh của bạn (tối thiểu ${minW} từ)…" ${wr.saved ? 'disabled' : ''}>${esc(wr.text)}</textarea>
-  <div class="row small" style="margin:6px 0 10px"><span id="wc" style="font-weight:600;color:${n >= minW ? 'var(--green)' : 'var(--muted)'}">${n}/${minW} từ</span><span class="grow"></span><span class="muted">${used.length}/${wr.words.length} từ gợi ý</span></div>
+  <div class="row small" style="margin:6px 0 10px"><span id="wc" style="font-weight:600;color:${n >= minW ? 'var(--green)' : 'var(--muted)'}">${n}/${minW} từ</span><span class="grow"></span><span class="muted">${used.length}/${wr.words.length} từ gợi ý</span><button class="btn" id="wqBtn" style="min-height:30px;padding:2px 10px;font-size:.82rem">🔍 Đánh giá bài viết</button></div>
+  <div id="wqOut"></div>
   <div class="card rubric">
     <div class="row" style="margin-bottom:6px"><b class="grow small">📋 Bảng tự chấm 4 tiêu chí IELTS</b><span class="tag yellow" id="rubEst">Ước tính ~${fb(rub.overall)}</span></div>
     <div class="rgrid">${WRITING_RUBRIC.map((c) => `<span class="rchip" id="rc_${c.id}">${c.id.toUpperCase()}: <b>${fb(rub[c.id])}</b></span>`).join('')}</div>
@@ -2544,12 +2564,16 @@ async function viewWrite(el) {
   }).join('')}`).join('')}
   </div>
   ${wr.saved ? `<div class="callout blue"><div class="ci">✅</div><div class="grow small">Đã nộp và lưu bài viết <b>${n} từ</b> (tự chấm ước tính Band <b>${fb(rub.overall)}</b>). Bài viết này cũng được tự động đính kèm trong nút <b>Báo cáo cho Claude</b>!</div></div>
-    <div class="row"><button class="btn grow" id="cp">Sao chép gửi Claude</button><button class="btn primary grow" id="newq2">Đề khác</button></div>`
-      : `<button class="btn primary block" id="save" ${n < minW ? 'disabled' : ''}>${n < minW ? `Cần thêm ${minW - n} từ nữa để nộp` : `Nộp bài (${n} từ)`}</button>`}
+    <div class="row"><button class="btn grow" id="gemW" style="border-color:var(--blue);color:var(--blue-tx);background:var(--blue-bg)">✨ Chấm bằng Gemini</button><button class="btn grow" id="cp">Sao chép gửi Claude</button><button class="btn primary grow" id="newq2">Đề khác</button></div>`
+      : `<div class="row"><button class="btn primary grow" id="save" ${n < minW ? 'disabled' : ''}>${n < minW ? `Cần thêm ${minW - n} từ nữa để nộp` : `Nộp bài (${n} từ)`}</button><button class="btn" id="gemWPre" style="border-color:var(--blue);color:var(--blue-tx);background:var(--blue-bg)" ${n < 15 ? 'disabled' : ''}>✨ Chấm Gemini</button></div>`}
   ${past.length ? `<details class="toggle" style="margin-top:12px"><summary>📚 Bài đã viết (${past.length})</summary><div class="list" style="margin-top:6px">${past.map((p) => `<details class="item"><summary class="row small"><span class="tag">${esc(p.task || 'Viết')}</span><span class="grow">${esc(p.date || dstr(p.at))} · ${p.words} từ${p.rubric ? ` · ~${fb(p.rubric.overall)}` : ''}</span></summary><div class="muted small" style="margin:6px 0">${esc(p.prompt)}</div><div class="small" style="white-space:pre-wrap;font-family:var(--serif)">${esc(p.text)}</div></details>`).join('')}</div></details>` : ''}`;
 
-  el.querySelectorAll('[data-wt]').forEach((b) => b.onclick = () => { state.wrTab = b.dataset.wt; wr = null; resetBuild(); resetLadder(); viewWrite(el); });
+  el.querySelectorAll('[data-wt]').forEach((b) => b.onclick = () => { state.wrTab = b.dataset.wt; wr = null; resetBuild(); resetLadder(); resetDaily(); viewWrite(el); });
   const newQ = async () => { wr = null; await setMeta('draft_' + tabKey, ''); viewWrite(el); };
+  $('#wqBtn') && ($('#wqBtn').onclick = () => { $('#wqOut').innerHTML = qualityReportHTML(wr.text, { mode: tabKey === 'journal' ? 'paragraph' : 'essay', minWords: minW }); });
+  const goGemW = () => openGeminiGrader({ task: it.task, type: it.type || '', prompt: it.prompt, text: wr.text }, toast);
+  $('#gemW') && ($('#gemW').onclick = goGemW);
+  $('#gemWPre') && ($('#gemWPre').onclick = goGemW);
   $('#newq').onclick = newQ; $('#newq2') && ($('#newq2').onclick = newQ);
   const refreshRub = () => {
     const r = calcRubric(wr.checks);
@@ -2561,6 +2585,7 @@ async function viewWrite(el) {
     wr.text = e.target.value; const k = wordsOf(wr.text).length;
     const wc = $('#wc'); if (wc) { wc.textContent = `${k}/${minW} từ`; wc.style.color = k >= minW ? 'var(--green)' : 'var(--muted)'; }
     const sb = $('#save'); if (sb) { sb.disabled = k < minW; sb.textContent = k < minW ? `Cần thêm ${minW - k} từ nữa để nộp` : `Nộp bài (${k} từ)`; }
+    const gb = $('#gemWPre'); if (gb) gb.disabled = k < 15;
     clearTimeout(wr.t); wr.t = setTimeout(() => setMeta('draft_' + tabKey, wr.text), 600);
   };
   $('#save') && ($('#save').onclick = async () => {

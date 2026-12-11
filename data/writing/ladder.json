@@ -1,7 +1,7 @@
 {
   "version": 1,
   "title": "Luyện Viết từ gốc → IELTS",
-  "subtitle": "Đi từng nấc nhỏ 2–4 phút: viết câu chuẩn → nối câu & paraphrase → viết đoạn PEEL → làm quen từng dạng IELTS.",
+  "subtitle": "Đi từng nấc từ cơ bản đến nâng cao (6 Tầng): viết câu → nối câu → đoạn PEEL → kết nối tự nhiên & Referencing → phân biệt dạng đề & tự chấm bài.",
   "tiers": [
     {
       "id": "t1",
@@ -456,6 +456,282 @@
               "mustAny": ["agree", "disagree", "opinion", "view", "concerned", "however", "what is more", "doubt"],
               "model": "There is no doubt that electronic inventions such as computers and televisions have reduced physical activity. However, I only partly agree that this has caused an overall negative effect on health. As far as work is concerned, modern machines like tractors and washing machines protect people from exhausting physical labour. What is more, technological progress in medicine has helped people live much longer lives.",
               "explain": "Khi bạn đã viết trôi chảy 2 phần này, bạn đã hoàn toàn sẵn sàng chuyển sang tab '🧱 Từng bước' để hoàn thiện trọn bài 250 từ!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "num": 5,
+      "em": "✨",
+      "badge": "Nâng cao · Band 6.5+",
+      "title": "Tầng 5 · Kết nối tự nhiên & Paragraphing nâng cao",
+      "goal": "Cai bệnh lạm dụng từ nối máy móc, dùng Referencing (this trend, such measures) & nâng cấp đoạn văn Band 5.0 → 7.0.",
+      "missions": [
+        {
+          "id": "t5_m1",
+          "icon": "🧲",
+          "title": "Cai bệnh lạm dụng từ nối bằng Referencing",
+          "desc": "Thay Firstly/Moreover/Besides lặp lại bằng 'This trend', 'Such policies', 'Doing so'",
+          "minTime": "3 phút",
+          "exp": 16,
+          "gold": 16,
+          "steps": [
+            {
+              "type": "mcq",
+              "q": "Đọc đoạn sau: 'Many cities are expanding subway lines. [___] helps reduce traffic congestion during rush hour.' — Cụm nào nối câu TỰ NHIÊN nhất (chuẩn Band 7.0)?",
+              "opts": [
+                "This expansion",
+                "Furthermore, expanding subway lines",
+                "Secondly, it",
+                "Also, many cities"
+              ],
+              "a": 0,
+              "explain": "Dùng 'This + Danh từ tóm ý' (This expansion / This trend / Such policies) giúp liên kết mạch văn cực kỳ mượt mà không cần spam từ nối đầu câu."
+            },
+            {
+              "type": "mcq",
+              "q": "Đoạn văn nào có tính kết nối (Cohesion) TỰ NHIÊN hơn theo tiêu chí giám khảo IELTS?",
+              "opts": [
+                "Governments should subsidise public transport tickets. Doing so encourages commuters to leave their cars at home, which in turn cuts urban smog.",
+                "Firstly, governments should subsidise tickets. Secondly, commuters leave cars at home. Moreover, urban smog decreases. Furthermore, air is clean.",
+                "Governments subsidise tickets. Commuters leave cars. Smog decreases. Air is clean.",
+                "However, governments should subsidise tickets. Besides, commuters leave cars. Therefore, air."
+              ],
+              "a": 0,
+              "explain": "Đoạn A dùng 'Doing so' (referencing) + mệnh đề quan hệ ', which in turn' → mượt tự nhiên. Đoạn B mắc bệnh lạm dụng từ nối máy móc (mechanical over-linking) khiến điểm CC bị kẹt ở Band 5.5–6.0."
+            },
+            {
+              "type": "fill",
+              "q": "Điền 2 từ (Gợi ý: Such ...) để nối tự nhiên: 'Cities can build bike lanes and raise parking fees. ___ measures persuade drivers to switch to greener travel.'",
+              "a": ["such"],
+              "hint": "Chỉ cần điền 1 từ đứng trước 'measures': S___",
+              "explain": "'Such measures' (= Những biện pháp như vậy) tóm gọn cả 2 giải pháp ở câu trước một cách cực kỳ học thuật."
+            }
+          ]
+        },
+        {
+          "id": "t5_m2",
+          "icon": "🎛️",
+          "title": "Dùng đúng Từ nối theo Ngữ pháp & Sắc thái",
+          "desc": "Phân biệt chuẩn Although vs Despite · Because vs Due to · However vs Whereas",
+          "minTime": "3 phút",
+          "exp": 16,
+          "gold": 16,
+          "steps": [
+            {
+              "type": "mcq",
+              "q": "Chọn câu dùng 'Despite' ĐÚNG ngữ pháp:",
+              "opts": [
+                "Despite the high cost of upgrading trains, long-term benefits are enormous.",
+                "Despite upgrading trains is very expensive, long-term benefits are enormous.",
+                "Despite of the high cost, long-term benefits are enormous.",
+                "Although the high cost of upgrading trains, benefits are enormous."
+              ],
+              "a": 0,
+              "explain": "Quy tắc bất di bất dịch: Despite / In spite of + Danh từ hoặc V-ing (KHÔNG có 'of' sau Despite); Although + Chủ ngữ + Động từ."
+            },
+            {
+              "type": "mcq",
+              "q": "Chọn câu dùng 'Due to' và 'Because' ĐÚNG:",
+              "opts": [
+                "Due to rapid urbanisation, many villages are losing young residents.",
+                "Due to urbanisation is rapid, many villages are losing young residents.",
+                "Because rapid urbanisation, many villages are losing young residents.",
+                "Because of villages are losing residents, cities grow."
+              ],
+              "a": 0,
+              "explain": "Due to / Because of + Cụm danh từ (rapid urbanisation); Because + Mệnh đề (S + V)."
+            },
+            {
+              "type": "mcq",
+              "q": "Khi muốn đối chiếu 2 số liệu/khía cạnh ngay TRONG CÙNG 1 CÂU, từ nối nào chuẩn nhất?",
+              "opts": [
+                "whereas / while",
+                "however",
+                "moreover",
+                "therefore"
+              ],
+              "a": 0,
+              "explain": "whereas / while nối 2 vế tương phản trong 1 câu phức (rất ăn điểm cả CC lẫn GRA). However đứng đầu câu mới + dấu phẩy."
+            }
+          ]
+        },
+        {
+          "id": "t5_m3",
+          "icon": "🩺",
+          "title": "Phẫu thuật đoạn văn (Band 5.0 → Band 7.0)",
+          "desc": "Tự nâng cấp 1 đoạn rời rạc thành đoạn mượt có Referencing + Câu phức + Kiểm tra chất lượng tự động",
+          "minTime": "4 phút",
+          "exp": 20,
+          "gold": 20,
+          "steps": [
+            {
+              "type": "peel",
+              "q": "Đoạn Band 5.0 (rời rạc, lặp từ): 'Cars are bad. Cars cause smog. Cars cause traffic jams. People should use buses.' — Hãy viết lại thành đoạn nâng cấp Band 6.5–7.0:",
+              "boxes": [
+                {
+                  "label": "1. Câu chủ đề + Câu phức (dùng while / which / although)",
+                  "placeholder": "Private cars are a major cause of urban air pollution, which seriously harms residents' health.",
+                  "starter": "Private cars are a major cause of ",
+                  "minWords": 12
+                },
+                {
+                  "label": "2. Phát triển ý dùng Referencing (This problem / Such congestion / Doing so)",
+                  "placeholder": "This problem worsens during rush hour because thousands of commuters drive alone, creating severe traffic jams.",
+                  "starter": "This problem ",
+                  "minWords": 12
+                },
+                {
+                  "label": "3. Giải pháp & Hệ quả tự nhiên (Therefore / As a result / Doing so)",
+                  "placeholder": "Investing in reliable buses and trains is therefore essential, as doing so encourages drivers to switch to cleaner transport.",
+                  "starter": "Investing in reliable public transport ",
+                  "minWords": 12
+                }
+              ],
+              "mustAny": ["this", "such", "doing so", "which", "because", "while", "although", "therefore"],
+              "model": "Private cars are a major cause of urban air pollution, which seriously harms residents' health. This problem worsens during rush hour because thousands of commuters drive alone, creating severe congestion across city centres. Investing in reliable buses and trains is therefore essential, as doing so encourages drivers to switch to cleaner alternatives.",
+              "explain": "So sánh sự khác biệt: đoạn mới không lặp chữ 'Cars' 3 lần, dùng 'This problem', 'doing so' và mệnh đề quan hệ ', which' — chất lượng tăng vọt từ Band 5.0 lên 7.0!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "num": 6,
+      "em": "⚖️",
+      "badge": "Làm chủ đề thi",
+      "title": "Tầng 6 · Phân biệt Dạng đề IELTS & Tập làm Giám khảo",
+      "goal": "Nhận diện chuẩn 5 dạng Task 2, 6 dạng Task 1 (kể cả Process & Map) và biết tự chấm bài mình tốt hay chưa tốt.",
+      "missions": [
+        {
+          "id": "t6_m1",
+          "icon": "🧭",
+          "title": "Phân biệt 5 dạng bài IELTS Writing Task 2",
+          "desc": "Đọc đề nhận diện ngay dạng bài & dàn ý để không bao giờ bị mất điểm Task Response",
+          "minTime": "3 phút",
+          "exp": 16,
+          "gold": 16,
+          "steps": [
+            {
+              "type": "mcq",
+              "q": "Đề: 'Some people think governments should spend money on railways, while others believe building new roads is better. Discuss both views and give your own opinion.' — Đây là dạng gì & cần làm đủ những gì?",
+              "opts": [
+                "Discussion + Opinion: Bàn CẢ 2 quan điểm (Body 1 & Body 2) VÀ phải nêu rõ quan điểm cá nhân của mình",
+                "Opinion (Agree/Disagree): Chỉ cần bảo vệ 1 bên mình thích, bỏ qua bên kia",
+                "Problem – Solution: Nêu nguyên nhân kẹt xe và giải pháp",
+                "Two-Part Question: Trả lời 2 câu hỏi tách biệt không cần ý kiến"
+              ],
+              "a": 0,
+              "explain": "Bẫy kinh điển: quên nêu quan điểm cá nhân ở đề 'Discuss both views AND give your opinion' sẽ bị giới hạn Task Response ở Band 5.0!"
+            },
+            {
+              "type": "mcq",
+              "q": "Đề: 'In many cities, traffic congestion is getting worse. Why is this happening? What measures can be taken to solve it?' — Dạng bài & bố cục chuẩn là:",
+              "opts": [
+                "Problem/Cause – Solution: Body 1 phân tích Nguyên nhân (Why) · Body 2 đề xuất Giải pháp (Measures)",
+                "Advantages – Disadvantages: Body 1 nêu ưu điểm kẹt xe · Body 2 nêu nhược điểm",
+                "Opinion: Nêu mức độ đồng ý hay không đồng ý",
+                "Discussion: Bàn 2 luồng ý kiến trái chiều"
+              ],
+              "a": 0,
+              "explain": "Mỗi câu hỏi trong đề tương ứng 1 đoạn thân bài: Why → Body 1 (Causes); What measures → Body 2 (Solutions)."
+            },
+            {
+              "type": "mcq",
+              "q": "Đề: 'More people are working from home today. Why is this trend occurring? Do you think it is a positive or negative development?' — Đây là dạng gì?",
+              "opts": [
+                "Two-Part Question (Đề 2 câu hỏi): Body 1 trả lời 'Why' · Body 2 trả lời 'Positive hay Negative'",
+                "Advantages – Disadvantages thuần túy",
+                "Discussion (Discuss both views)",
+                "Task 1 mô tả biểu đồ"
+              ],
+              "a": 0,
+              "explain": "Two-Part Question có 2 câu hỏi riêng biệt — phải trả lời ĐẦY ĐỦ cả 2 vế, mỗi vế 1 đoạn thân bài rõ ràng."
+            }
+          ]
+        },
+        {
+          "id": "t6_m2",
+          "icon": "🗺️",
+          "title": "Phân biệt 6 dạng Task 1 (Biểu đồ, Bảng, Process & Map)",
+          "desc": "Chọn đúng chiến lược Overview, thì động từ & ngôn ngữ đặc thù cho từng dạng Task 1",
+          "minTime": "3 phút",
+          "exp": 16,
+          "gold": 16,
+          "steps": [
+            {
+              "type": "mcq",
+              "q": "Gặp dạng Task 1: PROCESS (Quy trình tái chế chai nhựa hoặc sản xuất cà phê) — Bạn cần dùng ngôn ngữ & thì nào?",
+              "opts": [
+                "Hiện tại đơn thể BỊ ĐỘNG (are sorted, is heated, is washed) + từ nối trình tự (First, Next, After that, Finally)",
+                "Quá khứ đơn chủ động (sorted, heated) + từ miêu tả tăng giảm (rose sharply)",
+                "So sánh nhất (the highest percentage, accounted for 40%)",
+                "Đưa quan điểm cá nhân (In my opinion, recycling is very important)"
+              ],
+              "a": 0,
+              "explain": "Process nhân tạo luôn dùng Hiện tại đơn bị động (is/are + V3) và từ nối tuần tự. Overview nêu tổng số bước, điểm bắt đầu và sản phẩm cuối."
+            },
+            {
+              "type": "mcq",
+              "q": "Gặp dạng Task 1: MAP (Bản đồ 1 thị trấn năm 1995 so với năm 2020) — Bộ động từ nào ĐÚNG chuẩn nhất?",
+              "opts": [
+                "was demolished / was replaced by / expanded / was constructed to the north of",
+                "rose dramatically / reached a peak / fluctuated wildly",
+                "accounted for 30% / ranked second / by comparison",
+                "Firstly / Furthermore / In my opinion"
+              ],
+              "a": 0,
+              "explain": "Dạng Map dùng từ vựng thay đổi không gian (demolished, replaced by, converted into, expanded) + phương hướng (to the north/east of)."
+            },
+            {
+              "type": "mcq",
+              "q": "Phân biệt biểu đồ CÓ thời gian (Dynamic: Line graph 2000–2020) vs KHÔNG có thời gian (Static: Pie chart 2008) — Khác nhau cốt lõi ở đâu?",
+              "opts": [
+                "Dynamic tả XU HƯỚNG tăng/giảm theo năm (rose, fell); Static tập trung SO SÁNH cao/thấp giữa các nhóm (highest, twice as much as)",
+                "Cả hai đều chỉ cần chép lần lượt từng con số từ trái sang phải",
+                "Dynamic không cần viết Overview, Static mới cần Overview",
+                "Static bắt buộc dùng thì tương lai đơn"
+              ],
+              "a": 0,
+              "explain": "Nhận diện Dynamic (có mốc thời gian thay đổi) vs Static (1 mốc duy nhất) giúp bạn chọn đúng từ vựng tăng/giảm hay so sánh ngay từ giây đầu!"
+            }
+          ]
+        },
+        {
+          "id": "t6_m3",
+          "icon": "🏆",
+          "title": "Tập làm Giám khảo: Chấm đoạn Tốt vs Chưa tốt",
+          "desc": "Phân biệt chính xác chất lượng đoạn viết theo 4 tiêu chí TR · CC · LR · GRA",
+          "minTime": "3 phút",
+          "exp": 18,
+          "gold": 18,
+          "steps": [
+            {
+              "type": "mcq",
+              "q": "So sánh 2 đoạn mở đầu Task 1 về bảng giao thông Mỹ:\n• Đoạn A: 'Overall, travelling by car with more than one person was the quickest way for long distances, whereas cycling or walking was the most practical option for short trips.'\n• Đoạn B: 'Overall, car 1 person is 17km, car >1 person is 24km and 34km/h, cycle is 4km and train is 49 minutes. I think people should ride bikes.'\n— Vì sao Đoạn A đạt Band 7.0 còn Đoạn B bị kẹt Band 5.0?",
+              "opts": [
+                "Đoạn A khái quát bức tranh tổng thể không chép số chi tiết & khách quan; Đoạn B liệt kê số liệu vào Overview và chèn ý kiến cá nhân",
+                "Đoạn A dài hơn Đoạn B",
+                "Đoạn B dùng đúng hơn vì có đầy đủ tất cả con số trong bảng",
+                "Cả hai đoạn đều tốt ngang nhau"
+              ],
+              "a": 0,
+              "explain": "Hai lỗi chí mạng của Task 1: nhồi số liệu chi tiết vào Overview và đưa ý kiến cá nhân ('I think...'). Tránh được 2 lỗi này điểm TA tăng ngay!"
+            },
+            {
+              "type": "mcq",
+              "q": "Đọc đoạn thân bài Task 2 sau:\n'Computers are very bad for kids. A lot of kids play games. They don't do sport. So they get fat. Also computers are expensive.'\n— 3 lỗi lớn nhất khiến đoạn này dưới Band 5.5 là gì?",
+              "opts": [
+                "Văn nói & viết tắt (kids, a lot of, don't, get fat) + Toàn câu đơn cụt + Câu cuối lạc đề (expensive không liên quan sức khỏe)",
+                "Đoạn văn viết đúng chủ đề và từ vựng học thuật rất cao",
+                "Chỉ thiếu mỗi chữ 'Firstly' ở đầu đoạn",
+                "Chỉ bị lỗi chính tả chữ 'sport'"
+              ],
+              "a": 0,
+              "explain": "Khi tự kiểm tra bài của mình bằng nút '🔍 Đánh giá bài viết', hãy luôn soi 4 thứ: Văn phong học thuật · Độ đa dạng câu · Tính thống nhất 1 ý chính · Kết nối tự nhiên!"
             }
           ]
         }
