@@ -84,8 +84,11 @@ async function openPomodoroMod() {
   } catch (e) { toast('Không mở được Đồng hồ Pomodoro: ' + (e?.message || e), 3500); }
 }
 function go(tab, sub = null, subTitle = '') { stopSpeech(); stopInlineMic(); W3D?.stopWorld3d(); TD3D?.stopTd3d(); IPA3D?.unmountIpa3d(); BAND45?.resetBand45?.(); WP?.closeWallpaper?.(); POMO?.closePomodoro?.(); DICT?.closeDict?.(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
-document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => go(b.dataset.tab));
+document.querySelectorAll('.tabs button[data-tab]').forEach((b) => b.onclick = () => go(b.dataset.tab));
 $('#settingsBtn').onclick = () => go('more');
+$('#sbPomo') && ($('#sbPomo').onclick = () => { haptic(8); openPomodoroMod(); });
+$('#sbWall') && ($('#sbWall').onclick = () => { haptic(8); openWallpaperMod('wizard'); });
+$('#sbSet') && ($('#sbSet').onclick = () => go('more'));
 $('#dictBtn') && ($('#dictBtn').onclick = () => { haptic(8); openDictMod(); });
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openDictMod(); }
@@ -99,7 +102,7 @@ async function render() {
   S = await settings();
   setSpeechSettings(S);
   setHapticEnabled(S.haptic !== false);
-  document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === state.tab));
+  document.querySelectorAll('.tabs button[data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === state.tab));
   $('#settingsBtn')?.classList.toggle('active', state.tab === 'more');
   const sub = !!state.sub;
   $('#title').textContent = sub ? (state.subTitle || TITLES[state.tab]) : TITLES[state.tab];
@@ -211,10 +214,6 @@ async function viewToday(el) {
   const disc = await disciplineState();
   PENDING_TEST = !!disc.pendingTest?.active;
   const nx = await nextStep();
-  const b45Meta = await getMeta('band45', null);
-  const b45DoneMap = b45Meta?.done || (await getMeta('sprintU14', { done: {} }))?.done || {};
-  const band45Done = Object.entries(b45DoneMap).filter(([k, x]) => ['vocab', 'grammar', 'writing', 'boss'].includes(k.split(':')[1]) && x && x.pass).length;
-  const band45Total = 40; // 10 Units × 4 mục (Từ vựng · Ngữ pháp · Viết · Boss Fight)
   const wordCards = cards.filter((c) => c.type !== 'grammar');
   const inProgress = wordCards.filter((c) => c.seen && (c.state === 'learning' || rungOf(c) < 3)).length;
   const lessonNames = [...new Set(wordCards.map((c) => c.lesson).filter(Boolean))];
@@ -250,7 +249,7 @@ async function viewToday(el) {
     ${pulseBarHTML()}
   </div>
   <div class="today-bento-top">
-    ${vocabTopCardHTML({ totalWords: wordCards.length, dueCount: due.length, freshCount: fresh.length, learned, inProgress, hard, lessonCount: lessonNames.length, activeLesson, band45Done, band45Total })}
+    ${vocabTopCardHTML({ totalWords: wordCards.length, dueCount: due.length, freshCount: fresh.length, learned, inProgress, hard, lessonCount: lessonNames.length, activeLesson })}
     ${githubHeatmapHTML(log, streak(log), { weeks: state.todayGhWeeks || null })}
   </div>
   ${disc.pendingTest?.active ? `<div class="callout red" id="retBanner" style="cursor:pointer;align-items:center"><div class="ci">🚨</div><div class="grow small"><b>Bắt buộc kiểm tra trí nhớ!</b> Bạn đã bỏ học ${disc.pendingTest.missedDays || 1} ngày. Làm ${R.testCount} câu (đạt ≥ ${Math.round(R.testPass * 100)}%); trượt bị phạt nặng -${Math.round(R.testFailStatPct * 100)}% chỉ số, -${R.testFailGold} 🪙, -${R.testFailExp} EXP. <i>Thưởng mới đang tạm khoá tới khi làm xong.</i></div><button class="btn danger" style="flex:none;align-self:center" id="goRet">Thi ngay</button></div>` : ''}
@@ -276,7 +275,6 @@ async function viewToday(el) {
   </div>
   </div>`;
   $('#tdStudyNow') && ($('#tdStudyNow').onclick = () => go('review'));
-  $('#openSprintToday') && ($('#openSprintToday').onclick = () => go('games', 'band45', 'Ôn Tập Trung Band 4–5'));
   $('#ghToggleWeeks') && ($('#ghToggleWeeks').onclick = () => {
     const cur = state.todayGhWeeks || (window.innerWidth < 560 ? 14 : 20);
     state.todayGhWeeks = cur === 14 ? 20 : 14;
@@ -397,9 +395,10 @@ async function viewReview(el) {
     : '';
 
   const badge = !c.seen ? '<span class="tag green">Mới</span>' : c.state === 'learning' ? '<span class="tag yellow">Đang học lại</span>' : '';
-  el.innerHTML = `<div class="progress"><i style="width:${pct}%"></i></div>
+  el.innerHTML = `<div class="rev-stage">
+  <div class="progress rev-prog"><i style="width:${pct}%"></i></div>
   <div class="row small muted vc-bar">
-    <span class="tag ${TYPE_COLOR[c.type]}">${TYPE_LABEL[c.type]}</span>${badge}<span class="grow"></span><span>còn ${session.queue.length}</span>
+    <span class="tag ${TYPE_COLOR[c.type]}">${TYPE_LABEL[c.type]}</span>${badge}<span class="grow"></span><span class="rev-left">còn <b>${session.queue.length}</b></span>
     ${!isGram ? `<button type="button" class="vc-pill" id="revDir" title="Đổi chiều mặt trước thẻ">⇄ ${dirLabel}</button>
     <button type="button" class="vc-pill ${session.typeMode ? 'on' : ''}" id="revType" title="Bật/tắt ô gõ từ gợi nhớ">⌨️ Gõ từ</button>` : ''}
     <button type="button" class="vc-pill ${zenOn ? 'on' : ''}" id="revZen" title="Chế độ tập trung Zen">🧘</button>
@@ -421,8 +420,9 @@ async function viewReview(el) {
   ${session.shown
     ? `<div class="grades">${['Quên', 'Khó', 'Được', 'Dễ'].map((l, g) => `<button class="btn g${g}" data-g="${g}">${l}<small>${ivLabel(c, g)}</small></button>`).join('')}</div>
        <div class="vc-keys muted small center">Phím tắt: <b>A</b> nghe · <b>S</b> chậm · <b>1–4</b> chấm mức nhớ</div>`
-    : `<button class="btn primary block" id="show">Xem đáp án</button>
-       <div class="muted small center" style="margin-top:6px">Lật thẻ trước khi đánh dấu mức độ ghi nhớ · <b>Space</b> để lật</div>`}`;
+    : `<button class="btn primary block rev-flip" id="show">Xem đáp án</button>
+       <div class="muted small center" style="margin-top:8px">Lật thẻ trước khi đánh dấu mức độ ghi nhớ · <b>Space</b> để lật</div>`}
+  </div>`;
 
   bindDeepCard(el, c, { onPronPass: (card) => awardCardPron(card) });
   $('#star').onclick = async (e) => { e.stopPropagation(); const h = await toggleHard(c.id); c.hard = h; toast(h ? 'Đã đánh dấu từ khó ⭐' : 'Đã bỏ đánh dấu'); viewReview(el); };
@@ -507,35 +507,7 @@ const LINK_GAMES = [
 ];
 async function viewGames(el) {
   if (state.sub === 'band45' || state.sub === 'sprint') {
-    BAND45 ||= await import('./js/band45.js');
-    return BAND45.viewBand45(el, {
-      syncUnitToSRS: async (lessonObj) => {
-        const res = await importLesson(lessonObj);
-        return res?.cards || 0;
-      },
-      onQuestDone: async ({ sk, score, total, isBoss, passed }) => {
-        const ratio = total ? score / total : 0;
-        if (score <= 0) return 'Chưa có câu đúng — thử lại để nhận EXP và vàng nhé!';
-        const L = (await getMeta('log', {}))[dstr()] || {};
-        const played = (L.games || 0) + (L.linked || 0);
-        const dim = played < GAME_FULL_PER_DAY ? 1 : played < 2 * GAME_FULL_PER_DAY ? 0.5 : 0;
-        await tally('games'); await bump('games');
-        const baseGold = isBoss ? (passed ? 28 : 10) : (passed ? 14 : 6);
-        const baseExp = isBoss ? (passed ? 20 : 8) : (passed ? 12 : 5);
-        const gold = Math.round(baseGold * ratio * dim);
-        const exp = Math.round(baseExp * ratio * dim);
-        if (gold > 0) await earn(gold);
-        if (exp > 0) await award(sk || 'voc', exp, 'Ôn Tập Trung Band 4–5');
-        return dim === 0 ? 'Hôm nay đã chơi đủ lượt thưởng — đã ghi nhận tiến độ.' : `+${gold} 🪙 · +${exp} EXP`;
-      },
-      onWritingSubmit: async ({ unitId, title, task, prompt, text, words }) => {
-        await updateMeta('writings', (w) => [...(w || []), { id: `b45_${Date.now()}`, at: Date.now(), date: dstr(), task, title, prompt, text, words, band45Unit: unitId }].slice(-50), []);
-        await bump('words', words);
-        const exp = Math.min(45, Math.round(words / 4));
-        await award('wri', exp, `${title} (${words} từ)`);
-        return `✅ Đã nộp bài (${words} từ) · +${exp} EXP Viết!`;
-      },
-    });
+    return go('library', 'band45', 'Ôn Tập Trung Band 4–5');
   }
   if (state.sub === 'w3d') {
     W3D ||= await import('./js/world3d.js');
@@ -606,7 +578,11 @@ async function viewGames(el) {
     cloze: linkPool.filter((c) => findTerm(c.example, c.front)).length, cmatch: linkPool.filter((c) => c.type === 'colloc' && c.front.includes(' ')).length,
     write: linkPool.length, sort: lessons.length,
   };
-  const row = (k, em, t, d, ok) => `<div class="link-row" data-game="${k}" data-title="${t}" style="${ok ? '' : 'opacity:.4;pointer-events:none'}"><span class="em">${em}</span><div class="grow"><div class="t">${t}</div><div class="muted small">${d}</div></div><span class="muted">›</span></div>`;
+  const row = (k, em, t, d, ok) => `<button type="button" class="game-tile ${ok ? '' : 'is-lock'}" data-game="${k}" data-title="${t}" ${ok ? '' : 'disabled'}>
+    <span class="gt-ic">${em}</span>
+    <span class="gt-body"><b class="gt-t">${t}</b><span class="gt-d">${d}</span></span>
+    <span class="gt-go">${ok ? '›' : '🔒'}</span>
+  </button>`;
   const rpgSt = await getMeta('rpg', null);
   const petN = Object.keys(rpgSt?.pets || {}).length;
   const tdSrc = await getMeta('tdSource', '__weak');
@@ -619,51 +595,52 @@ async function viewGames(el) {
     ['mist', '🌙 Rừng Sương Đêm (Xoắn Ốc)'],
     ['frost', '❄️ Thành Cổ Băng Giá (Chữ U)'],
   ];
-  const b45Meta = await getMeta('band45', null);
-  const b45DoneMap = b45Meta?.done || (await getMeta('sprintU14', { done: {} }))?.done || {};
-  const band45Done = Object.entries(b45DoneMap).filter(([k, x]) => ['vocab', 'grammar', 'writing', 'boss'].includes(k.split(':')[1]) && x && x.pass).length;
-  el.innerHTML = `<button class="sprint-banner" id="openSprint">
-      <span class="cb-em">🎯</span>
-      <div class="grow"><b>Ôn Tập Trung · Complete IELTS (Band 4–5)</b><div class="small">Đủ 10 Units · Từ vựng · Ngữ pháp Lý thuyết & Sửa lỗi · Viết 4 bước + Writing Ref · ${band45Done}/40 mục</div></div>
-      <span class="cb-go">›</span>
-    </button>
-    <button class="rpgbanner" id="openW3d">
-      <span class="cb-em">🏯</span>
-      <div class="grow"><b>Thế giới Phiêu lưu 3D</b><div class="small">Đi khám phá làng, đồng cỏ, rừng trúc · đánh quái bằng câu hỏi, cộng EXP và chỉ số học · Linh thú ${petN}/10</div></div>
-      <span class="cb-go">›</span>
-    </button>
-    <div class="card" style="padding:10px 12px;margin-bottom:12px">
-      <button class="rpgbanner" id="openTd3d" style="margin:0;width:100%">
-        <span class="cb-em">🏰</span>
-        <div class="grow"><b>Thủ Thành 3D · Ngôn Ngữ</b><div class="small">4 bản đồ 3D · 3 hệ tháp nâng cấp Lv3 · 5 loại bẫy & Đá lăn · chặn 5 đợt quái & Boss</div></div>
-        <span class="cb-go">›</span>
-      </button>
-      <div class="row" style="margin-top:8px;align-items:center">
-        <label for="tdmap" class="small muted" style="margin:0;white-space:nowrap">Bản đồ:</label>
-        <select id="tdmap" style="margin:0;flex:1;padding:6px 8px;font-size:.82rem">
-          ${tdMaps.map(([id, nm]) => `<option value="${id}" ${tdMap === id ? 'selected' : ''}>${nm}</option>`).join('')}
-        </select>
+  el.innerHTML = `<div class="games-arena">
+      <div class="arena-card is-w3d">
+        <div class="arena-top">
+          <div class="arena-ic">🏯</div>
+          <div class="grow" style="min-width:0">
+            <div class="row" style="gap:6px;margin-bottom:3px"><span class="tag yellow">RPG 3D</span><span class="tag">🐾 Linh thú ${petN}/10</span></div>
+            <b class="arena-title">Thế giới Phiêu lưu 3D</b>
+          </div>
+        </div>
+        <p class="muted small arena-desc">Khám phá làng, đồng cỏ, rừng trúc · đánh quái bằng câu hỏi từ vựng, cộng EXP và 7 chỉ số học tập.</p>
+        <div class="arena-foot"><button type="button" class="btn primary block" id="openW3d">Vào Thế giới 3D →</button></div>
       </div>
-      <div class="row" style="margin-top:6px;align-items:center">
-        <label for="tdsrc" class="small muted" style="margin:0;white-space:nowrap">Nguồn từ:</label>
-        <select id="tdsrc" style="margin:0;flex:1;padding:6px 8px;font-size:.82rem">
-          <option value="__weak" ${tdSrc === '__weak' ? 'selected' : ''}>⭐ Thẻ yếu & Đến hạn (${cards.length} thẻ)</option>
-          ${tdTopics.map((t) => `<option value="${esc(t.id)}" ${tdSrc === t.id ? 'selected' : ''}>${esc(t.em || '📘')} ${esc(t.vi || t.en)}</option>`).join('')}
-        </select>
+      <div class="arena-card is-td3d">
+        <div class="arena-top">
+          <div class="arena-ic">🏰</div>
+          <div class="grow" style="min-width:0">
+            <div class="row" style="gap:6px;margin-bottom:3px"><span class="tag purple">Chiến thuật 3D</span><span class="tag">4 bản đồ · 5 đợt</span></div>
+            <b class="arena-title">Thủ Thành 3D · Ngôn Ngữ</b>
+          </div>
+        </div>
+        <p class="muted small arena-desc">3 hệ tháp nâng cấp Lv3 · 5 loại bẫy & Đá lăn · chặn quái và Boss bằng kiến thức IELTS.</p>
+        <div class="arena-opts">
+          <label class="arena-sel"><span>Bản đồ</span><select id="tdmap">${tdMaps.map(([id, nm]) => `<option value="${id}" ${tdMap === id ? 'selected' : ''}>${nm}</option>`).join('')}</select></label>
+          <label class="arena-sel"><span>Nguồn từ</span><select id="tdsrc"><option value="__weak" ${tdSrc === '__weak' ? 'selected' : ''}>⭐ Thẻ yếu & Đến hạn (${cards.length})</option>${tdTopics.map((t) => `<option value="${esc(t.id)}" ${tdSrc === t.id ? 'selected' : ''}>${esc(t.em || '📘')} ${esc(t.vi || t.en)}</option>`).join('')}</select></label>
+        </div>
+        <div class="arena-foot"><button type="button" class="btn primary block" id="openTd3d">Chơi Thủ Thành 3D →</button></div>
       </div>
     </div>
-    <label for="lsel" style="margin-top:0">Bài học</label><select id="lsel" style="margin-bottom:14px">
-    <option value="">Tất cả bài (${cards.length} thẻ)</option><option value="__hard" ${pick === '__hard' ? 'selected' : ''}>⭐ Từ khó (${cards.filter((c) => c.hard || (c.lapses || 0) >= 2).length})</option><option value="__recent" ${pick === '__recent' ? 'selected' : ''}>🕘 Vừa học (${cards.filter((c) => c.seen && rungOf(c) <= 1).length})</option>
-    ${lessons.map((l) => `<option ${l === pick ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
-    <div class="list">${G.map(([k, em, t, d, min, cnt]) => row(k, em, t, d, (cnt ? cnt(pool) : pool.length) >= min)).join('')}</div>
+    <div class="games-bar">
+      <div><b style="font-size:1rem">🎮 Mini-games Từ vựng</b><div class="muted small">Chọn sai từ nào, từ đó tự quay lại phần Ôn tập hôm nay.</div></div>
+      <select id="lsel" aria-label="Chọn bài học cho mini-game">
+        <option value="">Tất cả bài (${cards.length} thẻ)</option>
+        <option value="__hard" ${pick === '__hard' ? 'selected' : ''}>⭐ Từ khó (${cards.filter((c) => c.hard || (c.lapses || 0) >= 2).length})</option>
+        <option value="__recent" ${pick === '__recent' ? 'selected' : ''}>🕘 Vừa học (${cards.filter((c) => c.seen && rungOf(c) <= 1).length})</option>
+        ${lessons.map((l) => `<option ${l === pick ? 'selected' : ''}>${esc(l)}</option>`).join('')}
+      </select>
+    </div>
+    <div class="game-grid">
+      ${G.map(([k, em, t, d, min, cnt]) => row(k, em, t, d, (cnt ? cnt(pool) : pool.length) >= min)).join('')}
+      ${row('gquiz', '📐', 'Luyện ngữ pháp', 'Gõ dạng đúng của động từ, so sánh…', (await all('cards')).some((c) => c.type === 'grammar'))}
+    </div>
     ${pool.length < 4 ? '<p class="muted small">Cần ít nhất 4 từ để chơi trắc nghiệm và ghép từ.</p>' : ''}
-    <div class="list" style="border-top:0">${row('gquiz', '📐', 'Luyện ngữ pháp', 'Gõ dạng đúng của động từ, so sánh…', (await all('cards')).some((c) => c.type === 'grammar'))}</div>
-    <div class="section">Bài tập liên kết</div>
+    <div class="section" style="margin-top:18px">🔗 Bài tập liên kết</div>
     <p class="muted small" style="margin-top:0">Trộn từ của nhiều bài và nhiều chủ đề để não tạo liên kết giữa các từ, nhớ lâu hơn học từng từ riêng lẻ.</p>
-    <div class="list">${LINK_GAMES.map(([k, em, t, d, min]) => row(k, em, t, d, avail[k] >= min)).join('')}</div>
-    ${lessons.length < 2 ? '<p class="muted small">“Xếp từ theo chủ đề” mở khi bạn có từ 2 bài trở lên.</p>' : ''}
-    <p class="muted small">Chọn sai từ nào, từ đó sẽ quay lại phần Ôn tập hôm nay.</p>`;
-  $('#openSprint').onclick = () => go('games', 'band45', 'Ôn Tập Trung Band 4–5');
+    <div class="game-grid is-link">${LINK_GAMES.map(([k, em, t, d, min]) => row(k, em, t, d, avail[k] >= min)).join('')}</div>
+    ${lessons.length < 2 ? '<p class="muted small">“Xếp từ theo chủ đề” mở khi bạn có từ 2 bài trở lên.</p>' : ''}`;
   $('#openW3d').onclick = () => go('games', 'w3d', 'Thế giới Phiêu lưu 3D');
   $('#openTd3d').onclick = () => go('games', 'td3d', 'Thủ Thành 3D');
   $('#tdmap').onchange = async (e) => { await setMeta('tdMap', e.target.value); };
@@ -1143,7 +1120,7 @@ async function viewPractice(el) {
     const ps = pack.filter((p) => p.kind === kind && p.level === lv); if (!ps.length) return ''; const dn = ps.filter((p) => p.best != null).length;
     return `<div class="section">📚 ${PACK_NAME[kind]} ${lv} <span class="muted small">· ${dn}/${ps.length} bài</span></div><div class="list" style="border-top:0">${ps.map(row).join('')}</div>`;
   }).join('');
-  const chips = `<div class="chips">${[['listening', '🎧 Nghe'], ['reading', '📖 Đọc'], ['pron', '🗣️ Phát âm'], ['ipa', '🔤 IPA'], ['speak', '💬 Nói'], ['write', '✍️ Viết']].map(([k, l]) => `<button class="chip ${kind === k ? 'on' : ''}" data-k="${k}">${l}</button>`).join('')}</div>`;
+  const chips = `<div class="chips pr-skills">${[['listening', '🎧 Nghe'], ['reading', '📖 Đọc'], ['pron', '🗣️ Phát âm'], ['ipa', '🔤 IPA'], ['speak', '💬 Nói'], ['write', '✍️ Viết']].map(([k, l]) => `<button class="chip ${kind === k ? 'on' : ''}" data-k="${k}">${l}</button>`).join('')}</div>`;
   const sub = { pron: viewPron, ipa: viewIPA, speak: viewSpeak, write: viewWrite }[kind];
   if (sub) {
     el.innerHTML = chips + '<div id="pz"></div>';
@@ -2717,6 +2694,37 @@ async function viewWrite(el) {
 
 /* ---------------- Kho bài ---------------- */
 async function viewLibrary(el) {
+  if (state.sub === 'band45' || state.sub === 'sprint') {
+    BAND45 ||= await import('./js/band45.js');
+    return BAND45.viewBand45(el, {
+      syncUnitToSRS: async (lessonObj) => {
+        const res = await importLesson(lessonObj);
+        return res?.cards || 0;
+      },
+      onQuestDone: async ({ sk, score, total, isBoss, passed }) => {
+        const ratio = total ? score / total : 0;
+        if (score <= 0) return 'Chưa có câu đúng — thử lại để nhận EXP và vàng nhé!';
+        const L = (await getMeta('log', {}))[dstr()] || {};
+        const played = (L.games || 0) + (L.linked || 0);
+        const dim = played < GAME_FULL_PER_DAY ? 1 : played < 2 * GAME_FULL_PER_DAY ? 0.5 : 0;
+        await tally('games'); await bump('games');
+        const baseGold = isBoss ? (passed ? 28 : 10) : (passed ? 14 : 6);
+        const baseExp = isBoss ? (passed ? 20 : 8) : (passed ? 12 : 5);
+        const gold = Math.round(baseGold * ratio * dim);
+        const exp = Math.round(baseExp * ratio * dim);
+        if (gold > 0) await earn(gold);
+        if (exp > 0) await award(sk || 'voc', exp, 'Ôn Tập Trung Band 4–5');
+        return dim === 0 ? 'Hôm nay đã chơi đủ lượt thưởng — đã ghi nhận tiến độ.' : `+${gold} 🪙 · +${exp} EXP`;
+      },
+      onWritingSubmit: async ({ unitId, title, task, prompt, text, words }) => {
+        await updateMeta('writings', (w) => [...(w || []), { id: `b45_${Date.now()}`, at: Date.now(), date: dstr(), task, title, prompt, text, words, band45Unit: unitId }].slice(-50), []);
+        await bump('words', words);
+        const exp = Math.min(45, Math.round(words / 4));
+        await award('wri', exp, `${title} (${words} từ)`);
+        return `✅ Đã nộp bài (${words} từ) · +${exp} EXP Viết!`;
+      },
+    });
+  }
   if (state.sub === 'path') return viewPath(el, { go, state, tier: RANK.tier || 0, feed: () => autoFeed() });
   if (state.sub === 'cur') return viewCurriculum(el);
   if (state.sub?.startsWith('cur:')) return viewTopic(el, state.sub.slice(4));
@@ -2797,19 +2805,60 @@ async function viewLibrary(el) {
         <button class="btn" style="margin-top:8px;min-height:32px;padding:4px 10px;font-size:.85rem" data-star="${esc(c.id)}">${c.hard ? '☆ Bỏ đánh dấu từ khó' : '⭐ Đánh dấu từ khó'}</button>
       </div></details>`).join('');
   }
-  el.innerHTML = `<button class="dict-lib-banner" id="openDictLib"><span style="font-size:1.5rem">🔍</span><span class="grow"><b style="display:block;font-size:.96rem">Từ điển Anh ↔ Việt <span class="tag green">16.250+ từ &amp; Online</span></b><span class="small muted">Tra từ đơn, cụm từ, thành ngữ, nghe phát âm &amp; lưu 1 chạm vào Kho ôn</span></span><span class="cb-go">›</span></button>
-  <button class="curbanner path" id="pathB"><span class="cb-em">🧭</span><span class="grow"><b>Lộ trình học IELTS</b><span class="small">${ps_ ? `${ps_.done}/${ps_.total} bước${ps_.cur ? ` · tiếp theo: ${esc(ps_.cur.title)}` : ' · đã xong 🎉'}` : 'Chủ đề + ngữ pháp, tự dẫn bạn đi'}</span></span><span class="cb-go">›</span></button>
-  <div class="minirow"><button class="curbanner mini" id="cur"><span class="cb-em">🗺️</span><span class="grow"><b>Theo chủ đề</b><span class="small">25 chủ đề · 10★/bài</span></span></button>
-  <button class="curbanner gram mini" id="gram"><span class="cb-em">📐</span><span class="grow"><b>Ngữ pháp</b><span class="small">${gs_ ? `${gs_.done}/${gs_.total} bài đã qua` : '20 bài'}</span></span></button></div>
-  <div class="chips">${[['vocab', 'Từ vựng'], ['colloc', 'Collocation'], ['grammar', 'Ngữ pháp'], ['hard', '⭐ Từ khó'], ['lessons', 'Các bài']].map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
-  ${f !== 'lessons' ? `<div class="row" style="gap:6px;margin-bottom:6px"><input type="search" id="q" class="grow" placeholder="Tìm…" value="${esc(qv)}"><button type="button" class="btn small" id="libDeck" style="flex:none" title="Xem toàn bộ thẻ & xuất CSV/TSV">📋 Xuất CSV</button></div>` : ''}
-  <div class="list">${body || '<p class="muted">Chưa có mục nào.</p>'}</div>
-  <button class="btn block" id="add">＋ Thêm bài học</button>`;
+  const b45Meta = await getMeta('band45', null);
+  const b45DoneMap = b45Meta?.done || (await getMeta('sprintU14', { done: {} }))?.done || {};
+  const band45Done = Object.entries(b45DoneMap).filter(([k, x]) => ['vocab', 'grammar', 'writing', 'boss'].includes(k.split(':')[1]) && x && x.pass).length;
+  const b45Pct = Math.round((band45Done / 40) * 100);
+  const pathPct = ps_?.total ? Math.round((ps_.done / ps_.total) * 100) : 0;
+  el.innerHTML = `<div class="lib-bento">
+    <div class="lib-bento-main">
+      <button type="button" class="lib-card is-band45" id="openBand45Lib">
+        <div class="lib-c-top">
+          <span class="lib-c-ic">🎯</span>
+          <span class="grow" style="min-width:0">
+            <span class="row" style="gap:6px"><b class="lib-c-title">Ôn Tập Trung Band 4–5</b><span class="tag blue">10 Units</span></span>
+            <span class="muted small lib-c-sub">Complete IELTS · Từ vựng · Ngữ pháp · Viết 4 bước &amp; Writing Ref</span>
+          </span>
+          <span class="lib-c-go">›</span>
+        </div>
+        <div class="lib-c-prog">
+          <div class="td-v-bar grow"><i style="width:${b45Pct}%"></i></div>
+          <span class="small muted"><b>${band45Done}/40</b> mục</span>
+        </div>
+      </button>
+      <button type="button" class="lib-card is-path" id="pathB">
+        <div class="lib-c-top">
+          <span class="lib-c-ic">🧭</span>
+          <span class="grow" style="min-width:0">
+            <span class="row" style="gap:6px"><b class="lib-c-title">Lộ trình học IELTS</b><span class="tag green">Tự dẫn</span></span>
+            <span class="muted small lib-c-sub">${ps_ ? (ps_.cur ? `Tiếp theo: ${esc(ps_.cur.title)}` : 'Đã hoàn tất toàn bộ lộ trình 🎉') : 'Chủ đề + ngữ pháp, tự dẫn bạn đi'}</span>
+          </span>
+          <span class="lib-c-go">›</span>
+        </div>
+        <div class="lib-c-prog">
+          <div class="td-v-bar grow"><i style="width:${pathPct}%;background:var(--green)"></i></div>
+          <span class="small muted"><b>${ps_ ? `${ps_.done}/${ps_.total}` : '0'}</b> bước</span>
+        </div>
+      </button>
+    </div>
+    <div class="lib-bento-sub">
+      <button type="button" class="lib-mini" id="cur"><span class="lib-m-ic is-amber">🗺️</span><span class="grow" style="min-width:0"><b>Theo chủ đề</b><span class="muted small">25 chủ đề · 10★/bài</span></span><span class="muted">›</span></button>
+      <button type="button" class="lib-mini" id="gram"><span class="lib-m-ic is-purple">📐</span><span class="grow" style="min-width:0"><b>Ngữ pháp</b><span class="muted small">${gs_ ? `${gs_.done}/${gs_.total} bài đã qua` : '38 bài'}</span></span><span class="muted">›</span></button>
+      <button type="button" class="lib-mini" id="openDictLib"><span class="lib-m-ic is-green">🔍</span><span class="grow" style="min-width:0"><b>Từ điển Anh ↔ Việt</b><span class="muted small">16.250+ từ &amp; Online</span></span><span class="muted">›</span></button>
+    </div>
+  </div>
+  <section class="lib-panel">
+    <div class="chips">${[['vocab', 'Từ vựng'], ['colloc', 'Collocation'], ['grammar', 'Ngữ pháp'], ['hard', '⭐ Từ khó'], ['lessons', 'Các bài']].map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
+    ${f !== 'lessons' ? `<div class="row" style="gap:6px;margin-bottom:8px"><input type="search" id="q" class="grow" placeholder="Tìm từ vựng, nghĩa hoặc bài học…" value="${esc(qv)}"><button type="button" class="btn small" id="libDeck" style="flex:none" title="Xem toàn bộ thẻ & xuất CSV/TSV">📋 Xuất CSV</button></div>` : ''}
+    <div class="list">${body || '<p class="muted">Chưa có mục nào.</p>'}</div>
+    <button class="btn block" id="add">＋ Thêm bài học</button>
+  </section>`;
   el.querySelectorAll('[data-f]').forEach((b) => b.onclick = () => { state.libFilter = b.dataset.f; viewLibrary(el); });
   $('#q') && ($('#q').oninput = (e) => { state.libQuery = e.target.value; clearTimeout(viewLibrary._t); viewLibrary._t = setTimeout(async () => { await viewLibrary(el); const i = $('#q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250); });
   $('#libDeck') && ($('#libDeck').onclick = () => go('library', 'deck', 'Toàn bộ kho từ & Xuất CSV'));
   $('#add').onclick = () => go('more');
   $('#openDictLib') && ($('#openDictLib').onclick = () => { haptic(8); openDictMod(); });
+  $('#openBand45Lib') && ($('#openBand45Lib').onclick = () => go('library', 'band45', 'Ôn Tập Trung Band 4–5'));
   $('#pathB').onclick = () => go('library', 'path', 'Lộ trình học');
   $('#cur').onclick = () => { state.from = null; go('library', 'cur', 'Lộ trình chủ đề'); };
   $('#gram').onclick = () => { state.from = null; go('library', 'gram', 'Ngữ pháp nền tảng'); };

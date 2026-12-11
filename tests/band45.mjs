@@ -95,13 +95,21 @@ try {
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
 
   await cdp.send('Page.navigate', { url: urlArg });
-  const booted = await waitFor(cdp, `document.querySelector('#openSprintToday')`, 10000);
-  assert(booted, 'Trang Hôm nay không hiển thị nút #openSprintToday');
+  const booted = await waitFor(cdp, `document.querySelector('#tdStudyNow')`, 10000);
+  assert(booted, 'Trang Hôm nay không hiển thị nút #tdStudyNow');
 
-  // Test 1: Nút Hôm nay & Banner Trò chơi đã đổi sang Band 4–5
-  const todayBtnText = await cdp.eval(`document.querySelector('#openSprintToday')?.textContent?.trim()`);
-  assert(todayBtnText.includes('Band 4–5') && !todayBtnText.includes('U1–4'), `Nút Hôm nay sai nhãn: ${todayBtnText}`);
-  console.log('✓ 1. Nút Hôm nay:', todayBtnText);
+  // Test 1: Nút Hôm nay là "Khởi động học từ vựng ngay!", không còn nút Band 4–5 ở Hôm nay/Trò chơi, nằm gọn ở Kho bài
+  const todayBtnText = await cdp.eval(`document.querySelector('#tdStudyNow')?.textContent?.trim()`);
+  const hasOldTodayBandBtn = await cdp.eval(`Boolean(document.querySelector('#openSprintToday'))`);
+  assert(todayBtnText.includes('Khởi động học từ vựng ngay!'), `Nút Hôm nay sai nhãn: ${todayBtnText}`);
+  assert(!hasOldTodayBandBtn, 'Phải gỡ nút #openSprintToday khỏi trang Hôm nay');
+  await cdp.eval(`document.querySelector('.tabs button[data-tab="games"]').click()`);
+  assert(await waitFor(cdp, `document.querySelector('#openW3d')`, 4000), 'Tab Trò chơi không tải');
+  const inGames = await cdp.eval(`Boolean(document.querySelector('#openSprint') || document.querySelector('#openBand45Lib'))`);
+  assert(!inGames, 'Banner Band 4–5 không được nằm trong tab Trò chơi');
+  await cdp.eval(`document.querySelector('.tabs button[data-tab="library"]').click()`);
+  assert(await waitFor(cdp, `document.querySelector('#openBand45Lib')`, 4000), 'Tab Kho bài phải có banner #openBand45Lib');
+  console.log('✓ 1. Nút Hôm nay:', todayBtnText, '· Band 4–5 nằm duy nhất ở Kho bài');
 
   // Test 2: Di trú tiến độ cũ sprintU14 → band45 không mất dữ liệu
   await cdp.eval(`(async () => {
@@ -119,8 +127,8 @@ try {
     db.close();
   })()`);
 
-  // Mở Khóa học Band 4–5 từ nút Hôm nay
-  await cdp.eval(`document.querySelector('#openSprintToday').click()`);
+  // Mở Khóa học Band 4–5 từ tab Kho bài
+  await cdp.eval(`document.querySelector('#openBand45Lib').click()`);
   const hubReady = await waitFor(cdp, `document.querySelectorAll('[data-open-unit]').length === 10`, 6000);
   assert(hubReady, 'Hub Band 4–5 không hiển thị đủ 10 Units');
   const hubInfo = await cdp.eval(`(() => ({
