@@ -60,7 +60,7 @@ const TOUR_STEPS = [
   {
     selector: '.td-vocab-top',
     title: 'Bài học & Từ vựng hôm nay',
-    desc: 'Xem nhanh số thẻ đến hạn, số từ đã nhớ chắc và chạm Ôn ngay hoặc Ôn Cấp Tốc Unit 1–4 để vào học liền.',
+    desc: 'Xem nhanh số thẻ đến hạn, số từ đã nhớ chắc và chạm Ôn ngay hoặc Ôn Tập Trung Band 4–5 để vào học liền.',
     pad: 8,
     radius: 18,
     maxRatio: 0.42,

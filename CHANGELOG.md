@@ -2,6 +2,13 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.66.0 · 2026-12-11
+- **Khóa học Ôn Tập Trung Band 4–5 (Complete IELTS Bands 4–5 · Phase 20A · `js/band45.js`, `data/band45/*`, `app.js`, `js/today-ui.js`, `js/intro-tour.js`, `styles.css`, `sw.js`)**:
+  - Thay thế hoàn toàn "Ôn Cấp Tốc Unit 1–4" bằng khóa học cấu trúc chuẩn **10 Units độc lập** (`data/band45/index.json` + lazy-load từng Unit `u01.json`…`u04.json`, tách riêng Unit 9 *The Passive + Diagram* và Unit 10 *Modal Verbs + Discuss Both Views* cho Phase 20B).
+  - Bổ sung **Writing Reference Drawer** (`data/band45/writing-ref.json`): 8 nhóm *Useful Language* có nút chép 1 chạm + *Checklist tự chấm Task 1 & Task 2*.
+  - Nâng cấp trọn bộ **Unit 1–4** với 4 tab/Unit: **Từ vựng** (kế thừa 113 thẻ sâu 4 tầng + danh sách nghe nhanh + 8 bài tập/Unit + đồng bộ SRS từng Unit), **Ngữ pháp** (Lý thuyết tóm tắt tiếng Việt đối chiếu *Cambridge Grammar for IELTS* + 8 câu sửa lỗi kinh điển/Unit), **Viết 4 bước** (Biểu đồ SVG/Bảng + Phân tích đề + Dàn bài tương tác + Bài mẫu có highlight giải thích nâng Band + Tự viết lưu nháp + Checklist + Phân tích cục bộ & Chấm AI Gemini), và **Boss Fight 10 câu**.
+  - Tự động di trú tiến độ cũ từ `meta['sprintU14']` → `meta['band45']` không mất dữ liệu; cập nhật `APP_VERSION = '1.66.0'`, `sw.js` `ielts-v102`.
+
 ## 1.65.1 · 2026-12-11
 - **Nâng cấp 3 nút thanh trên cùng thành nút viên thuốc có nhãn chữ rõ ràng (`index.html`, `styles.css`, `app.js`, `js/intro-tour.js`, `sw.js`)**:
   - Thay 3 icon xám mờ không nhãn bằng 3 nút trực quan trên mọi thiết bị (Điện thoại · Tablet · Máy tính): **`🔍 Từ điển`** (nổi bật xanh nhẹ, kèm nhãn `Ctrl K` trên máy tính), **`❓ Hướng dẫn`** và **`⚙️ Cài đặt`** (đổi icon thanh trượt gây nhầm thành bánh răng chuẩn + tô đậm trạng thái khi đang ở Cài đặt).

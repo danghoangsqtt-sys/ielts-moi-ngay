@@ -1,0 +1,2172 @@
+{
+  "schemaVersion": 1,
+  "courseId": "complete-ielts-4-5",
+  "id": "u01",
+  "legacyId": "u1",
+  "num": 1,
+  "title": "Great places to be",
+  "vi": "Nơi ở & Lối sống",
+  "em": "🏙️",
+  "targetBand": "4.0–5.0",
+  "sources": [
+    "Complete IELTS 4–5 SB+WB U1",
+    "Cambridge Grammar U1 & U8",
+    "Cambridge Vocab U4 & U14"
+  ],
+  "lesson": {
+    "vocabulary": {
+      "title": "Từ vựng & Paraphrase Nơi ở",
+      "desc": "Ghép đồng nghĩa, từ cốt lõi & tính từ miêu tả nơi ở",
+      "lessonName": "Complete IELTS 4–5 · Unit 1: Great places to be",
+      "cards": [
+        {
+          "word": "access",
+          "ipa": "/ˈæk.ses/",
+          "pos": "n [U]",
+          "meaning": "quyền tiếp cận, sự truy cập",
+          "example": "Many rural areas still lack access to clean drinking water.",
+          "example_vi": "Nhiều vùng nông thôn vẫn thiếu quyền tiếp cận nước sạch.",
+          "synonyms": [
+            "entry",
+            "availability",
+            "admission"
+          ],
+          "note": "Danh từ không đếm được [U]; đi với giới từ 'to': have access to sth.",
+          "img": "🔑",
+          "level": "B1",
+          "posVi": "Danh từ không đếm được",
+          "register": "academic",
+          "usage": "Danh từ không đếm được chỉ quyền hoặc cơ hội tiếp cận, sử dụng một dịch vụ, nơi chốn hay thông tin. Luôn đi với giới từ 'to' (access to education / healthcare / the internet) và các động từ: have / gain / deny / restrict access to.",
+          "ieltsUse": "Writing Task 2 (bất bình đẳng nông thôn–đô thị, giáo dục, y tế) & Reading (paraphrase của 'can use / reach').",
+          "pitfall": "Không thêm '-s' ('accesses' ✗) và không viết 'access of' — phải dùng 'access to' (have access to clean water).",
+          "examples": [
+            {
+              "en": "Many rural areas still lack access to clean drinking water.",
+              "vi": "Nhiều vùng nông thôn vẫn thiếu quyền tiếp cận nước sạch."
+            },
+            {
+              "en": "Expanding public transport gives low-income residents better access to job opportunities.",
+              "vi": "Mở rộng giao thông công cộng giúp cư dân thu nhập thấp tiếp cận cơ hội việc làm tốt hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "gain access to",
+              "vi": "giành được quyền tiếp cận"
+            },
+            {
+              "phrase": "easy access to",
+              "vi": "dễ dàng tiếp cận"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "accessible (adj)",
+            "inaccessible (adj)"
+          ]
+        },
+        {
+          "word": "have access to",
+          "ipa": "/hæv ˈæk.ses tuː/",
+          "pos": "vp",
+          "meaning": "có quyền tiếp cận / sử dụng cái gì",
+          "example": "City residents usually have access to better healthcare facilities.",
+          "example_vi": "Cư dân thành phố thường tiếp cận được cơ sở y tế tốt hơn.",
+          "synonyms": [
+            "be able to use",
+            "enjoy access to"
+          ],
+          "note": "Collocation ăn điểm cao cho Writing Task 2.",
+          "img": "🚪",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "academic",
+          "usage": "Cụm động từ học thuật tự nhiên hơn hẳn 'can use', diễn tả việc ai đó có điều kiện sử dụng dịch vụ, tài nguyên hoặc thông tin. Thường đi với tính từ nhấn mạnh: free / direct / unlimited / limited access to.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 khi so sánh tiện ích giữa thành phố và nông thôn.",
+          "pitfall": "Không chen 'a' vào giữa ('have an access to' ✗) vì 'access' là danh từ không đếm được.",
+          "examples": [
+            {
+              "en": "City residents usually have access to better healthcare facilities.",
+              "vi": "Cư dân thành phố thường tiếp cận được cơ sở y tế tốt hơn."
+            },
+            {
+              "en": "Every child should have equal access to quality schooling regardless of family income.",
+              "vi": "Mọi trẻ em cần có quyền tiếp cận bình đẳng với giáo dục chất lượng bất kể thu nhập gia đình."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "have equal access to",
+              "vi": "có quyền tiếp cận bình đẳng"
+            },
+            {
+              "phrase": "have limited access to",
+              "vi": "bị hạn chế tiếp cận"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "access (n/v)",
+            "accessible (adj)"
+          ]
+        },
+        {
+          "word": "conclude",
+          "ipa": "/kənˈkluːd/",
+          "pos": "v",
+          "meaning": "kết luận, đi đến kết luận",
+          "example": "Researchers concluded that green parks significantly improve mental health.",
+          "example_vi": "Các nhà nghiên cứu kết luận rằng công viên xanh cải thiện rõ rệt sức khỏe tinh thần.",
+          "synonyms": [
+            "determine",
+            "deduce",
+            "infer"
+          ],
+          "img": "🏁",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "academic",
+          "usage": "Động từ học thuật nghĩa là đi đến kết luận sau khi xem xét dữ liệu hoặc lập luận. Cấu trúc phổ biến: conclude that + mệnh đề; conclude from sth that...; hoặc dùng ở câu kết: To conclude, ...",
+          "ieltsUse": "Writing Task 2 (mở đoạn Kết bài: 'To conclude, ...') & Reading (nhận diện kết luận của nhà nghiên cứu).",
+          "pitfall": "Không viết 'conclude about' khi muốn nêu nội dung kết luận — dùng 'conclude that + S + V'.",
+          "examples": [
+            {
+              "en": "Researchers concluded that green parks significantly improve mental health.",
+              "vi": "Các nhà nghiên cứu kết luận rằng công viên xanh cải thiện rõ rệt sức khỏe tinh thần."
+            },
+            {
+              "en": "To conclude, the benefits of living in a multicultural city outweigh the drawbacks.",
+              "vi": "Tóm lại, lợi ích của việc sống ở thành phố đa văn hóa vượt trội hơn bất lợi."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "conclude that",
+              "vi": "kết luận rằng"
+            },
+            {
+              "phrase": "reach a conclusion",
+              "vi": "đi đến kết luận"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "conclusion (n)",
+            "conclusive (adj)"
+          ]
+        },
+        {
+          "word": "conduct research",
+          "ipa": "/kənˈdʌkt rɪˈsɜːtʃ/",
+          "pos": "vp",
+          "meaning": "tiến hành nghiên cứu",
+          "example": "Scientists conducted research on how urban noise affects sleep quality.",
+          "example_vi": "Các nhà khoa học tiến hành nghiên cứu về tác động của tiếng ồn đô thị lên giấc ngủ.",
+          "synonyms": [
+            "carry out research",
+            "investigate"
+          ],
+          "note": "Không dùng 'make research' — dùng conduct / carry out research.",
+          "img": "🔬",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "academic",
+          "usage": "Collocation chuẩn học thuật thay cho 'do research' (ít trang trọng hơn), diễn tả việc tổ chức và thực hiện một nghiên cứu khoa học hoặc khảo sát có hệ thống. Đi với giới từ 'on' hoặc 'into' (conduct research on/into sth).",
+          "ieltsUse": "Writing Task 2 (dẫn chứng học thuật) & Reading/Listening (bài giảng đại học, khảo sát).",
+          "pitfall": "Tuyệt đối không dùng 'make research' ✗ và không thêm '-s' vào 'research' ('researches' ✗).",
+          "examples": [
+            {
+              "en": "Scientists conducted research on how urban noise affects sleep quality.",
+              "vi": "Các nhà khoa học tiến hành nghiên cứu về tác động của tiếng ồn đô thị lên giấc ngủ."
+            },
+            {
+              "en": "Before redesigning the city centre, planners should conduct extensive research into residents' needs.",
+              "vi": "Trước khi thiết kế lại trung tâm, nhà quy hoạch nên nghiên cứu sâu nhu cầu của cư dân."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "conduct extensive research",
+              "vi": "tiến hành nghiên cứu sâu rộng"
+            },
+            {
+              "phrase": "conduct a survey",
+              "vi": "thực hiện khảo sát"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "researcher (n)",
+            "research (n/v)"
+          ]
+        },
+        {
+          "word": "consume",
+          "ipa": "/kənˈsjuːm/",
+          "pos": "v",
+          "meaning": "tiêu thụ, sử dụng (năng lượng, thực phẩm)",
+          "example": "Large cities consume huge amounts of electricity every day.",
+          "example_vi": "Các thành phố lớn tiêu thụ lượng điện khổng lồ mỗi ngày.",
+          "synonyms": [
+            "use up",
+            "expend",
+            "absorb"
+          ],
+          "note": "Paraphrase chuẩn trong Reading: uses = consumes.",
+          "img": "⚡",
+          "level": "B1",
+          "posVi": "Ngoại động từ",
+          "register": "academic",
+          "usage": "Động từ trang trọng nghĩa là tiêu thụ tài nguyên (điện, nước, nhiên liệu), thực phẩm, hoặc thời gian. Trong bài đọc IELTS thường dùng để paraphrase 'use' hoặc 'eat/drink'.",
+          "ieltsUse": "Reading (paraphrase 'uses' → 'consumes') & Writing Task 1/2 chủ đề năng lượng, môi trường, dinh dưỡng.",
+          "pitfall": "Không nhầm 'consume' (tiêu thụ) với 'assume' (giả định) hay 'resume' (tiếp tục lại).",
+          "examples": [
+            {
+              "en": "Large cities consume huge amounts of electricity every day.",
+              "vi": "Các thành phố lớn tiêu thụ lượng điện khổng lồ mỗi ngày."
+            },
+            {
+              "en": "Modern electric buses consume far less energy per passenger than private cars.",
+              "vi": "Xe buýt điện hiện đại tiêu thụ ít năng lượng hơn nhiều trên mỗi hành khách so với ô tô cá nhân."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "consume energy",
+              "vi": "tiêu thụ năng lượng"
+            },
+            {
+              "phrase": "consume resources",
+              "vi": "tiêu thụ tài nguyên"
+            }
+          ],
+          "antonyms": [
+            "produce",
+            "conserve"
+          ],
+          "family": [
+            "consumption (n)",
+            "consumer (n)"
+          ]
+        },
+        {
+          "word": "crime rate",
+          "ipa": "/ˈkraɪm reɪt/",
+          "pos": "n",
+          "meaning": "tỷ lệ tội phạm",
+          "example": "A low crime rate makes a neighbourhood attractive to young families.",
+          "example_vi": "Tỷ lệ tội phạm thấp khiến khu dân cư hấp dẫn với các gia đình trẻ.",
+          "synonyms": [
+            "level of crime",
+            "offending rate"
+          ],
+          "img": "🚨",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Cụm danh từ chỉ mức độ tội phạm trong một thành phố hay giai đoạn. Thường đi với các tính từ: low / high / rising / falling crime rate và động từ: reduce / cut / tackle the crime rate.",
+          "ieltsUse": "Speaking Part 1/2 (miêu tả nơi ở an toàn) & Writing Task 2 (đô thị hóa, an ninh xã hội).",
+          "pitfall": "Chú ý chia động từ số ít với 'the crime rate' ('The crime rate is low', không phải 'are').",
+          "examples": [
+            {
+              "en": "A low crime rate makes a neighbourhood attractive to young families.",
+              "vi": "Tỷ lệ tội phạm thấp khiến khu dân cư hấp dẫn với các gia đình trẻ."
+            },
+            {
+              "en": "Better street lighting and community policing can help lower the local crime rate.",
+              "vi": "Chiếu sáng đường phố tốt hơn và tuần tra cộng đồng giúp giảm tỷ lệ tội phạm địa phương."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a low crime rate",
+              "vi": "tỷ lệ tội phạm thấp"
+            },
+            {
+              "phrase": "reduce the crime rate",
+              "vi": "giảm tỷ lệ tội phạm"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "criminal (n/adj)",
+            "crime (n)"
+          ]
+        },
+        {
+          "word": "culture",
+          "ipa": "/ˈkʌl.tʃər/",
+          "pos": "n",
+          "meaning": "văn hóa",
+          "example": "Visitors come to Edinburgh to experience its rich history and culture.",
+          "example_vi": "Du khách đến Edinburgh để trải nghiệm lịch sử và nền văn hóa phong phú.",
+          "img": "🎭",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Chỉ toàn bộ phong tục, nghệ thuật, ẩm thực và lối sống đặc trưng của một cộng đồng hoặc quốc gia. Có thể dùng không đếm được (local culture) hoặc đếm được khi chỉ nhiều nền văn hóa (different cultures).",
+          "ieltsUse": "Speaking Part 1/2 (du lịch, quê hương) & Writing Task 2 (toàn cầu hóa, bảo tồn văn hóa).",
+          "pitfall": "Phân biệt 'culture' (danh từ) với 'cultural' (tính từ: cultural events, cultural diversity).",
+          "examples": [
+            {
+              "en": "Visitors come to Edinburgh to experience its rich history and culture.",
+              "vi": "Du khách đến Edinburgh để trải nghiệm lịch sử và nền văn hóa phong phú."
+            },
+            {
+              "en": "Living abroad helps students appreciate different cultures and broaden their horizons.",
+              "vi": "Sống ở nước ngoài giúp sinh viên trân trọng các nền văn hóa khác nhau và mở rộng tầm nhìn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "local culture",
+              "vi": "văn hóa địa phương"
+            },
+            {
+              "phrase": "cultural diversity",
+              "vi": "đa dạng văn hóa"
+            }
+          ],
+          "synonyms": [
+            "heritage",
+            "tradition",
+            "customs"
+          ],
+          "antonyms": [],
+          "family": [
+            "cultural (adj)",
+            "multicultural (adj)"
+          ]
+        },
+        {
+          "word": "diverse",
+          "ipa": "/daɪˈvɜːs/",
+          "pos": "adj",
+          "meaning": "đa dạng, phong phú",
+          "example": "London is famous for its culturally diverse population.",
+          "example_vi": "London nổi tiếng với dân số đa dạng văn hóa.",
+          "synonyms": [
+            "varied",
+            "mixed",
+            "multicultural"
+          ],
+          "img": "🌈",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "academic",
+          "usage": "Tính từ trang trọng mô tả sự phong phú, gồm nhiều loại/nhóm khác nhau (dân cư, văn hóa, ẩm thực, hệ sinh thái). Thường đứng trước danh từ (a diverse society) hoặc sau 'be' (culturally diverse).",
+          "ieltsUse": "Writing Task 2 & Speaking Part 2/3 để thay cho 'many different' (nâng band Lexical Resource).",
+          "pitfall": "Không nhầm 'diverse' (đa dạng — tính từ) với 'diversity' (sự đa dạng — danh từ) hay 'divorce' (ly hôn).",
+          "examples": [
+            {
+              "en": "London is famous for its culturally diverse population.",
+              "vi": "London nổi tiếng với dân số đa dạng văn hóa."
+            },
+            {
+              "en": "The city offers a diverse range of leisure activities, from museums to street festivals.",
+              "vi": "Thành phố mang đến loạt hoạt động giải trí đa dạng, từ bảo tàng đến lễ hội đường phố."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "culturally diverse",
+              "vi": "đa dạng văn hóa"
+            },
+            {
+              "phrase": "a diverse range of",
+              "vi": "một loạt đa dạng các..."
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "diversity (n)",
+            "diversify (v)"
+          ]
+        },
+        {
+          "word": "environment",
+          "ipa": "/ɪnˈvaɪ.rən.mənt/",
+          "pos": "n",
+          "meaning": "môi trường",
+          "example": "Industrial growth can harm the natural environment if it is poorly regulated.",
+          "example_vi": "Tăng trưởng công nghiệp có thể gây hại cho môi trường tự nhiên nếu thiếu quản lý.",
+          "synonyms": [
+            "surroundings",
+            "habitat",
+            "setting"
+          ],
+          "img": "🌿",
+          "level": "B1",
+          "posVi": "Danh từ đếm được",
+          "register": "neutral",
+          "usage": "Có 2 nghĩa chính: (1) môi trường tự nhiên (luôn dùng 'the environment'); (2) môi trường sống/làm việc xung quanh (a safe / quiet / learning environment — dùng 'a/an').",
+          "ieltsUse": "Chủ đề cốt lõi của cả 4 kỹ năng IELTS (môi trường sống, bảo vệ thiên nhiên, môi trường học tập).",
+          "pitfall": "Hay viết thiếu chữ 'n' giữa từ: phải là 'enviroNment' (không phải 'enviroment' ✗).",
+          "examples": [
+            {
+              "en": "Industrial growth can harm the natural environment if it is poorly regulated.",
+              "vi": "Tăng trưởng công nghiệp có thể gây hại cho môi trường tự nhiên nếu thiếu quản lý."
+            },
+            {
+              "en": "Suburban towns often provide a safer and quieter environment for raising children.",
+              "vi": "Thị trấn ngoại ô thường mang lại môi trường an toàn và yên tĩnh hơn để nuôi dạy con cái."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "protect the environment",
+              "vi": "bảo vệ môi trường"
+            },
+            {
+              "phrase": "a safe environment",
+              "vi": "môi trường an toàn"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "environmental (adj)",
+            "environmentalist (n)"
+          ]
+        },
+        {
+          "word": "feature",
+          "ipa": "/ˈfiː.tʃər/",
+          "pos": "n",
+          "meaning": "đặc điểm, nét nổi bật",
+          "example": "Friendly local people are widely regarded as the city's best feature.",
+          "example_vi": "Người dân địa phương thân thiện được xem là đặc điểm tuyệt nhất của thành phố.",
+          "synonyms": [
+            "characteristic",
+            "attribute",
+            "highlight"
+          ],
+          "img": "✨",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Danh từ chỉ một đặc điểm quan trọng, nổi bật của địa điểm, sản phẩm hoặc biểu đồ. Trong Writing Task 1, cụm 'main features' (các đặc điểm chính) xuất hiện ngay trong đề thi IELTS!",
+          "ieltsUse": "Writing Task 1 ('select and report the main features') & Speaking Part 2 (miêu tả điểm nổi bật của thành phố).",
+          "pitfall": "Không nhầm 'feature' (đặc điểm — /ˈfiː.tʃər/) với 'future' (tương lai — /ˈfjuː.tʃər/).",
+          "examples": [
+            {
+              "en": "Friendly local people are widely regarded as the city's best feature.",
+              "vi": "Người dân địa phương thân thiện được xem là đặc điểm tuyệt nhất của thành phố."
+            },
+            {
+              "en": "A key feature of the new park is its car-free cycling path along the river.",
+              "vi": "Một điểm nổi bật chính của công viên mới là đường xe đạp không ô tô dọc bờ sông."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a key feature",
+              "vi": "đặc điểm then chốt"
+            },
+            {
+              "phrase": "unique feature",
+              "vi": "nét độc đáo riêng"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "featured (adj)"
+          ]
+        },
+        {
+          "word": "grow up",
+          "ipa": "/ɡrəʊ ʌp/",
+          "pos": "vp",
+          "meaning": "lớn lên, trưởng thành",
+          "example": "I grew up in a quiet coastal town surrounded by mountains.",
+          "example_vi": "Tôi lớn lên ở một thị trấn ven biển yên tĩnh được núi non bao quanh.",
+          "img": "🌱",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "neutral",
+          "usage": "Cụm động từ (nội động từ) nghĩa là lớn lên, trải qua thời thơ ấu ở đâu đó. Quá khứ là 'grew up', quá khứ phân từ 'grown up'.",
+          "ieltsUse": "Speaking Part 1/2 (kể về quê hương, tuổi thơ: 'I grew up in...') & Writing Task 2 về gia đình.",
+          "pitfall": "Không dùng 'grow up' với tân ngữ ('grow up children' ✗) — muốn nói nuôi dạy con phải dùng 'bring up / raise children'.",
+          "examples": [
+            {
+              "en": "I grew up in a quiet coastal town surrounded by mountains.",
+              "vi": "Tôi lớn lên ở một thị trấn ven biển yên tĩnh được núi non bao quanh."
+            },
+            {
+              "en": "Children who grow up in walkable neighbourhoods tend to be more physically active.",
+              "vi": "Trẻ em lớn lên ở khu dân cư đi bộ được thường năng động thể chất hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "grow up in",
+              "vi": "lớn lên tại"
+            },
+            {
+              "phrase": "growing up",
+              "vi": "trong quá trình trưởng thành"
+            }
+          ],
+          "synonyms": [
+            "be raised",
+            "be brought up"
+          ],
+          "antonyms": [],
+          "family": [
+            "grown-up (n/adj)",
+            "growth (n)"
+          ]
+        },
+        {
+          "word": "ignore",
+          "ipa": "/ɪɡˈnɔːr/",
+          "pos": "v",
+          "meaning": "phớt lờ, bỏ qua",
+          "example": "City authorities cannot ignore the growing shortage of affordable housing.",
+          "example_vi": "Chính quyền thành phố không thể phớt lờ tình trạng thiếu nhà ở giá hợp lý ngày càng tăng.",
+          "synonyms": [
+            "neglect",
+            "overlook",
+            "disregard"
+          ],
+          "note": "Paraphrase chuẩn Reading: don't pay attention to = ignore.",
+          "img": "🙈",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "neutral",
+          "usage": "Động từ chỉ việc cố tình phớt lờ, không để tâm tới một vấn đề, lời khuyên hay người nào đó. Trong IELTS Reading hay dùng để paraphrase 'don't pay attention to' hoặc 'take no notice of'.",
+          "ieltsUse": "Reading (paraphrase trực tiếp của 'don't pay attention to') & Writing Task 2 (nhấn mạnh vấn đề không thể làm ngơ).",
+          "pitfall": "Không thêm giới từ sau 'ignore' ('ignore to/about' ✗) — dùng trực tiếp 'ignore + N' (ignore the warning).",
+          "examples": [
+            {
+              "en": "City authorities cannot ignore the growing shortage of affordable housing.",
+              "vi": "Chính quyền thành phố không thể phớt lờ tình trạng thiếu nhà ở giá hợp lý ngày càng tăng."
+            },
+            {
+              "en": "Some tourists ignore local customs, which can upset residents.",
+              "vi": "Một số du khách phớt lờ phong tục địa phương, điều này có thể khiến cư dân khó chịu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "cannot ignore",
+              "vi": "không thể phớt lờ"
+            },
+            {
+              "phrase": "ignore advice",
+              "vi": "bỏ ngoài tai lời khuyên"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "ignorant (adj)",
+            "ignorance (n)"
+          ]
+        },
+        {
+          "word": "impact",
+          "ipa": "/ˈɪm.pækt/",
+          "pos": "n",
+          "meaning": "tác động, ảnh hưởng mạnh",
+          "example": "Tourism has a positive impact on the local economy by creating jobs.",
+          "example_vi": "Du lịch có tác động tích cực đến kinh tế địa phương nhờ tạo việc làm.",
+          "synonyms": [
+            "effect",
+            "influence",
+            "consequence"
+          ],
+          "note": "Paraphrase chuẩn Reading: effect = impact.",
+          "img": "💥",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "academic",
+          "usage": "Danh từ học thuật chỉ tác động mạnh mẽ lên cái gì đó, thay thế rất tốt cho 'effect'. Luôn đi với giới từ 'on' (have a positive/negative/significant impact on sth).",
+          "ieltsUse": "Reading (paraphrase của 'effect') & Writing Task 2 hầu như đề nào cũng dùng được (tác động của du lịch, công nghệ, đô thị hóa).",
+          "pitfall": "Nhớ dùng giới từ 'on' ('impact on the economy'), không dùng 'impact to' ✗.",
+          "examples": [
+            {
+              "en": "Tourism has a positive impact on the local economy by creating jobs.",
+              "vi": "Du lịch có tác động tích cực đến kinh tế địa phương nhờ tạo việc làm."
+            },
+            {
+              "en": "Air pollution has a severe long-term impact on residents' respiratory health.",
+              "vi": "Ô nhiễm không khí gây tác động nghiêm trọng lâu dài lên sức khỏe hô hấp của cư dân."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "have a major impact on",
+              "vi": "có tác động lớn lên"
+            },
+            {
+              "phrase": "environmental impact",
+              "vi": "tác động môi trường"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "impact (v)",
+            "impactful (adj)"
+          ]
+        },
+        {
+          "word": "income",
+          "ipa": "/ˈɪŋ.kʌm/",
+          "pos": "n",
+          "meaning": "thu nhập",
+          "example": "Many young people move to big cities to earn a higher income.",
+          "example_vi": "Nhiều người trẻ chuyển lên thành phố lớn để kiếm thu nhập cao hơn.",
+          "synonyms": [
+            "earnings",
+            "revenue",
+            "wages"
+          ],
+          "img": "💵",
+          "level": "B2",
+          "posVi": "Danh từ đếm được / không đếm được",
+          "register": "neutral",
+          "usage": "Tiền thu nhập nhận được đều đặn từ công việc hoặc đầu tư. Phân biệt: 'salary' là lương tháng cố định, còn 'income' bao quát mọi nguồn thu (household income, disposable income).",
+          "ieltsUse": "Writing Task 1 (bảng/biểu đồ thu nhập hộ gia đình) & Task 2 (chênh lệch giàu nghèo, chi phí sống).",
+          "pitfall": "Đi với động từ 'earn / generate an income', không dùng 'take an income' ✗.",
+          "examples": [
+            {
+              "en": "Many young people move to big cities to earn a higher income.",
+              "vi": "Nhiều người trẻ chuyển lên thành phố lớn để kiếm thu nhập cao hơn."
+            },
+            {
+              "en": "Rising rents consume a large share of household income in major capitals.",
+              "vi": "Giá thuê nhà tăng chiếm phần lớn thu nhập hộ gia đình ở các thủ đô lớn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "household income",
+              "vi": "thu nhập hộ gia đình"
+            },
+            {
+              "phrase": "low-income families",
+              "vi": "gia đình thu nhập thấp"
+            }
+          ],
+          "antonyms": [
+            "expenditure",
+            "outgoings"
+          ],
+          "family": [
+            "high-income (adj)",
+            "low-income (adj)"
+          ]
+        },
+        {
+          "word": "industrial",
+          "ipa": "/ɪnˈdʌs.tri.əl/",
+          "pos": "adj",
+          "meaning": "thuộc công nghiệp",
+          "example": "Air quality is often worse in heavily industrial areas.",
+          "example_vi": "Chất lượng không khí thường tệ hơn ở các khu công nghiệp nặng.",
+          "img": "🏭",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "academic",
+          "usage": "Tính từ chỉ những gì thuộc về công nghiệp, nhà máy và sản xuất quy mô lớn (industrial area, industrial city, industrial waste). Trái nghĩa thường gặp trong Unit 1 là 'rural' hoặc 'residential'.",
+          "ieltsUse": "Speaking Part 1 (miêu tả quê hương/thành phố) & Writing Task 1/2 (ô nhiễm công nghiệp, phát triển kinh tế).",
+          "pitfall": "Không nhầm 'industrial' (thuộc công nghiệp) với 'industrious' (chăm chỉ, cần cù).",
+          "examples": [
+            {
+              "en": "Air quality is often worse in heavily industrial areas.",
+              "vi": "Chất lượng không khí thường tệ hơn ở các khu công nghiệp nặng."
+            },
+            {
+              "en": "Over the past twenty years, the town has transformed from an industrial hub into a tourist destination.",
+              "vi": "Trong 20 năm qua, thị trấn đã chuyển mình từ trung tâm công nghiệp thành điểm du lịch."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "industrial area",
+              "vi": "khu công nghiệp"
+            },
+            {
+              "phrase": "industrial pollution",
+              "vi": "ô nhiễm công nghiệp"
+            }
+          ],
+          "synonyms": [
+            "manufacturing",
+            "commercial"
+          ],
+          "antonyms": [],
+          "family": [
+            "industry (n)",
+            "industrialise (v)"
+          ]
+        },
+        {
+          "word": "influence",
+          "ipa": "/ˈɪn.flu.əns/",
+          "pos": "v",
+          "meaning": "ảnh hưởng, tác động đến",
+          "example": "Local climate strongly influences people's daily lifestyle and architecture.",
+          "example_vi": "Khí hậu địa phương ảnh hưởng mạnh đến lối sống hằng ngày và kiến trúc.",
+          "synonyms": [
+            "affect",
+            "shape",
+            "sway"
+          ],
+          "img": "🧭",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "academic",
+          "usage": "Động từ (và danh từ) chỉ khả năng tác động làm thay đổi suy nghĩ, hành vi hoặc kết quả. Khi là động từ: influence + O (KHÔNG có 'on'); khi là danh từ: have an influence ON + O.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 (yếu tố ảnh hưởng đến lối sống, lựa chọn nghề nghiệp).",
+          "pitfall": "Lỗi rất hay gặp: viết 'influence on people' khi đang dùng như ĐỘNG TỪ ✗ — phải viết 'influence people' hoặc 'have an influence on people'.",
+          "examples": [
+            {
+              "en": "Local climate strongly influences people's daily lifestyle and architecture.",
+              "vi": "Khí hậu địa phương ảnh hưởng mạnh đến lối sống hằng ngày và kiến trúc."
+            },
+            {
+              "en": "Public parks have a calming influence on stressed city dwellers.",
+              "vi": "Công viên công cộng có tác động xoa dịu lên cư dân thành thị căng thẳng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "strongly influence",
+              "vi": "ảnh hưởng mạnh mẽ"
+            },
+            {
+              "phrase": "have an influence on",
+              "vi": "có sức ảnh hưởng lên"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "influential (adj)"
+          ]
+        },
+        {
+          "word": "inhabitants",
+          "ipa": "/ɪnˈhæb.ɪ.tənts/",
+          "pos": "n plural",
+          "meaning": "cư dân, người dân sinh sống",
+          "example": "Edinburgh's friendly inhabitants welcome millions of tourists warmly.",
+          "example_vi": "Cư dân thân thiện của Edinburgh chào đón hàng triệu du khách nồng hậu.",
+          "synonyms": [
+            "residents",
+            "citizens",
+            "populations"
+          ],
+          "note": "Paraphrase kinh điển Unit 1: inhabitants = populations = citizens.",
+          "img": "🏘️",
+          "level": "B1",
+          "posVi": "Danh từ số nhiều",
+          "register": "academic",
+          "usage": "Danh từ (thường dùng số nhiều) chỉ toàn bộ người dân sinh sống lâu dài tại một thành phố, vùng đất hay quốc gia. Là từ paraphrase Band 7.0 cho 'people living in...'.",
+          "ieltsUse": "Reading & Writing Task 1 (khảo sát Edinburgh: 'friendly inhabitants' = 'local citizens / residents').",
+          "pitfall": "Phát âm nhấn âm 2: /ɪnˈhæb.ɪ.tənts/, không nhầm với 'habitat' (môi trường sống của động vật).",
+          "examples": [
+            {
+              "en": "Edinburgh's friendly inhabitants welcome millions of tourists warmly.",
+              "vi": "Cư dân thân thiện của Edinburgh chào đón hàng triệu du khách nồng hậu."
+            },
+            {
+              "en": "The city now has over three million inhabitants, double the figure in 1990.",
+              "vi": "Thành phố hiện có hơn ba triệu cư dân, gấp đôi con số năm 1990."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "local inhabitants",
+              "vi": "cư dân địa phương"
+            },
+            {
+              "phrase": "friendly inhabitants",
+              "vi": "người dân thân thiện"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "inhabit (v)",
+            "inhabited (adj)"
+          ]
+        },
+        {
+          "word": "landscape",
+          "ipa": "/ˈlænd.skeɪp/",
+          "pos": "n",
+          "meaning": "phong cảnh, cảnh quan",
+          "example": "Nepal attracts travellers with its dramatic mountain landscape.",
+          "example_vi": "Nepal thu hút du khách với cảnh quan núi non hùng vĩ.",
+          "synonyms": [
+            "scenery",
+            "terrain",
+            "countryside"
+          ],
+          "img": "🏔️",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Chỉ toàn bộ khung cảnh thiên nhiên rộng lớn nhìn thấy ở một vùng (núi non, thung lũng, đồng quê) — khác với 'scenery' (không đếm được), 'landscape' ĐẾM ĐƯỢC (a dramatic landscape).",
+          "ieltsUse": "Speaking Part 2 (miêu tả nơi đẹp từng đến) & Writing Task 1/2 (du lịch, thay đổi cảnh quan đô thị).",
+          "pitfall": "Dùng 'landscape' cho cảnh rộng thiên nhiên hoặc đô thị (urban landscape), không dùng cho cảnh trong nhà.",
+          "examples": [
+            {
+              "en": "Nepal attracts travellers with its dramatic mountain landscape.",
+              "vi": "Nepal thu hút du khách với cảnh quan núi non hùng vĩ."
+            },
+            {
+              "en": "High-rise glass towers have completely changed the urban landscape.",
+              "vi": "Các tòa tháp kính cao tầng đã thay đổi hoàn toàn cảnh quan đô thị."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "natural landscape",
+              "vi": "cảnh quan thiên nhiên"
+            },
+            {
+              "phrase": "urban landscape",
+              "vi": "cảnh quan đô thị"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "landscaping (n)"
+          ]
+        },
+        {
+          "word": "lifestyle",
+          "ipa": "/ˈlaɪf.staɪl/",
+          "pos": "n",
+          "meaning": "lối sống",
+          "example": "Many retirees prefer a relaxed rural lifestyle away from traffic.",
+          "example_vi": "Nhiều người nghỉ hưu thích lối sống nông thôn thư thái xa khói xe.",
+          "synonyms": [
+            "way of life",
+            "daily routine"
+          ],
+          "note": "Paraphrase chuẩn: lifestyle = way of life.",
+          "img": "🚴",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Cách sống, thói quen sinh hoạt, làm việc và giải trí của một cá nhân hay cộng đồng. Đi rất tự nhiên với các tính từ: healthy / active / sedentary / stressful / relaxed lifestyle.",
+          "ieltsUse": "Reading (paraphrase trực tiếp của 'way of life') & Writing Task 2 / Speaking Part 1–3.",
+          "pitfall": "Viết liền thành 1 từ 'lifestyle' (không tách 'life style'). Đi với động từ 'lead / adopt a lifestyle'.",
+          "examples": [
+            {
+              "en": "Many retirees prefer a relaxed rural lifestyle away from traffic.",
+              "vi": "Nhiều người nghỉ hưu thích lối sống nông thôn thư thái xa khói xe."
+            },
+            {
+              "en": "Adopting an active lifestyle can prevent many chronic health problems.",
+              "vi": "Áp dụng lối sống năng động có thể phòng ngừa nhiều bệnh mạn tính."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "lead a healthy lifestyle",
+              "vi": "sống một lối sống lành mạnh"
+            },
+            {
+              "phrase": "sedentary lifestyle",
+              "vi": "lối sống ít vận động"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "life (n)",
+            "style (n)"
+          ]
+        },
+        {
+          "word": "local",
+          "ipa": "/ˈləʊ.kəl/",
+          "pos": "n / adj",
+          "meaning": "người địa phương / thuộc địa phương",
+          "example": "We asked a local for directions to the nearest underground station.",
+          "example_vi": "Chúng tôi hỏi một người địa phương đường đến ga tàu điện ngầm gần nhất.",
+          "img": "🏡",
+          "level": "B1",
+          "posVi": "Tính từ · Danh từ đếm được",
+          "register": "neutral",
+          "usage": "Vừa là tính từ (thuộc địa phương: local food, local government, local economy), vừa là danh từ đếm được (a local / locals = người dân bản địa).",
+          "ieltsUse": "Speaking Part 1/2 (giới thiệu quê hương, ẩm thực địa phương) & Writing Task 2 (du lịch tác động tới người dân bản địa).",
+          "pitfall": "Khi dùng như danh từ số nhiều phải có '-s': 'the locals are friendly' (không viết 'the local are' ✗).",
+          "examples": [
+            {
+              "en": "We asked a local for directions to the nearest underground station.",
+              "vi": "Chúng tôi hỏi một người địa phương đường đến ga tàu điện ngầm gần nhất."
+            },
+            {
+              "en": "Spending money at small markets directly supports the local economy.",
+              "vi": "Mua sắm ở chợ nhỏ giúp hỗ trợ trực tiếp cho kinh tế địa phương."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "local community",
+              "vi": "cộng đồng địa phương"
+            },
+            {
+              "phrase": "local residents",
+              "vi": "cư dân bản địa"
+            }
+          ],
+          "synonyms": [
+            "native",
+            "regional",
+            "resident"
+          ],
+          "antonyms": [
+            "foreign",
+            "international"
+          ],
+          "family": [
+            "locally (adv)",
+            "locality (n)"
+          ]
+        },
+        {
+          "word": "measurement",
+          "ipa": "/ˈmeʒ.ə.mənt/",
+          "pos": "n",
+          "meaning": "phép đo, chỉ số đo lường",
+          "example": "Accurate measurement of air quality helps cities warn residents early.",
+          "example_vi": "Đo lường chính xác chất lượng không khí giúp thành phố cảnh báo sớm cư dân.",
+          "img": "📏",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "academic",
+          "usage": "Phép đo hoặc số đo thu được bằng dụng cụ (nhiệt độ, diện tích, mức ô nhiễm). Khác với 'measure' (biện pháp giải quyết trong Task 2: take measures to solve).",
+          "ieltsUse": "Reading & Listening Section 4 (bài giảng khoa học, khảo sát môi trường).",
+          "pitfall": "Đừng nhầm 'measurement' (số đo) với 'measure' (biện pháp: government measures).",
+          "examples": [
+            {
+              "en": "Accurate measurement of air quality helps cities warn residents early.",
+              "vi": "Đo lường chính xác chất lượng không khí giúp thành phố cảnh báo sớm cư dân."
+            },
+            {
+              "en": "Scientists took regular measurements of water levels throughout the year.",
+              "vi": "Các nhà khoa học thực hiện đo đạc mực nước định kỳ suốt cả năm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "accurate measurement",
+              "vi": "phép đo chính xác"
+            },
+            {
+              "phrase": "take measurements",
+              "vi": "tiến hành đo đạc"
+            }
+          ],
+          "synonyms": [
+            "dimension",
+            "calculation",
+            "reading"
+          ],
+          "antonyms": [],
+          "family": [
+            "measure (v/n)",
+            "measurable (adj)"
+          ]
+        },
+        {
+          "word": "nutrition",
+          "ipa": "/njuːˈtrɪʃ.ən/",
+          "pos": "n [U]",
+          "meaning": "dinh dưỡng",
+          "example": "Good nutrition is essential for children's physical and mental development.",
+          "example_vi": "Dinh dưỡng tốt rất cần thiết cho sự phát triển thể chất và trí tuệ của trẻ.",
+          "img": "🥗",
+          "level": "B2",
+          "posVi": "Danh từ không đếm được",
+          "register": "academic",
+          "usage": "Danh từ không đếm được chỉ chất dinh dưỡng và quá trình cơ thể hấp thụ thức ăn để khỏe mạnh. Dùng trong bối cảnh khoa học/sức khỏe trang trọng hơn 'good food'.",
+          "ieltsUse": "Writing Task 2 (sức khỏe cộng đồng, béo phì, giáo dục học đường) & Reading.",
+          "pitfall": "Không đếm được (không thêm '-s'). Tính từ bổ dưỡng là 'nutritious' (nutritious meals), còn 'nutritional' là thuộc về dinh dưỡng (nutritional value).",
+          "examples": [
+            {
+              "en": "Good nutrition is essential for children's physical and mental development.",
+              "vi": "Dinh dưỡng tốt rất cần thiết cho sự phát triển thể chất và trí tuệ của trẻ."
+            },
+            {
+              "en": "Fast food often lacks essential nutrition despite being high in calories.",
+              "vi": "Đồ ăn nhanh thường thiếu dinh dưỡng thiết yếu dù chứa nhiều calo."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "poor nutrition",
+              "vi": "dinh dưỡng kém"
+            },
+            {
+              "phrase": "nutritional value",
+              "vi": "giá trị dinh dưỡng"
+            }
+          ],
+          "synonyms": [
+            "nourishment",
+            "diet"
+          ],
+          "antonyms": [
+            "malnutrition"
+          ],
+          "family": [
+            "nutritious (adj)",
+            "nutritional (adj)",
+            "nutrient (n)"
+          ]
+        },
+        {
+          "word": "outcome",
+          "ipa": "/ˈaʊt.kʌm/",
+          "pos": "n",
+          "meaning": "kết quả, hệ quả",
+          "example": "The city survey produced a surprising outcome regarding cycling.",
+          "example_vi": "Cuộc khảo sát thành phố cho ra kết quả bất ngờ về việc đi xe đạp.",
+          "synonyms": [
+            "result",
+            "consequence",
+            "upshot"
+          ],
+          "img": "🎯",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "academic",
+          "usage": "Kết quả cuối cùng của một quá trình, chính sách, cuộc khảo sát hoặc nỗ lực. Trang trọng và học thuật hơn 'result' trong IELTS Writing.",
+          "ieltsUse": "Writing Task 2 (phân tích hệ quả chính sách) & Reading (tóm tắt kết quả nghiên cứu).",
+          "pitfall": "Dùng 'outcome of + N' (the outcome of the survey), không dùng 'outcome from'.",
+          "examples": [
+            {
+              "en": "The city survey produced a surprising outcome regarding cycling.",
+              "vi": "Cuộc khảo sát thành phố cho ra kết quả bất ngờ về việc đi xe đạp."
+            },
+            {
+              "en": "Investing early in public education leads to far better social outcomes.",
+              "vi": "Đầu tư sớm vào giáo dục công mang lại kết quả xã hội tốt hơn nhiều."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "positive outcome",
+              "vi": "kết quả tích cực"
+            },
+            {
+              "phrase": "final outcome",
+              "vi": "kết cục cuối cùng"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "come out (vp)"
+          ]
+        },
+        {
+          "word": "rank",
+          "ipa": "/ræŋk/",
+          "pos": "v",
+          "meaning": "xếp hạng",
+          "example": "The magazine ranks the world's most liveable cities every year.",
+          "example_vi": "Tạp chí xếp hạng các thành phố đáng sống nhất thế giới mỗi năm.",
+          "synonyms": [
+            "list",
+            "rate",
+            "classify"
+          ],
+          "note": "Paraphrase chuẩn Reading: lists = ranks.",
+          "img": "🏆",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "academic",
+          "usage": "Động từ (và danh từ) nghĩa là xếp hạng theo thứ tự từ cao đến thấp. Dùng ở cả thể chủ động (rank first/second) và bị động (be ranked among the top cities).",
+          "ieltsUse": "Writing Task 1 (mô tả vị trí đứng đầu/thứ hai trong bảng biểu: 'ranked second at 22%') & Reading (paraphrase 'lists').",
+          "pitfall": "Khi nói 'xếp thứ hai' chỉ cần 'ranked second' (không cần 'ranked the second' hay 'was rank').",
+          "examples": [
+            {
+              "en": "The magazine ranks the world's most liveable cities every year.",
+              "vi": "Tạp chí xếp hạng các thành phố đáng sống nhất thế giới mỗi năm."
+            },
+            {
+              "en": "Friendly inhabitants ranked second in the Edinburgh visitor survey at 22%.",
+              "vi": "Người dân thân thiện xếp thứ hai trong khảo sát du khách Edinburgh với 22%."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "rank first / second",
+              "vi": "xếp hạng nhất / nhì"
+            },
+            {
+              "phrase": "be ranked among",
+              "vi": "được xếp trong nhóm"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "ranking (n)"
+          ]
+        },
+        {
+          "word": "reaction",
+          "ipa": "/riˈæk.ʃən/",
+          "pos": "n",
+          "meaning": "phản ứng",
+          "example": "The public reaction to the new pedestrian zone was overwhelmingly positive.",
+          "example_vi": "Phản ứng của công chúng với phố đi bộ mới vô cùng tích cực.",
+          "synonyms": [
+            "response",
+            "feedback"
+          ],
+          "img": "😮",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Phản ứng (cảm xúc, hành động hoặc ý kiến) trước một sự việc, chính sách hay thay đổi mới. Luôn đi với giới từ 'to' (reaction to sth).",
+          "ieltsUse": "Reading & Writing Task 2 (phản ứng của người dân trước chính sách giao thông, công nghệ).",
+          "pitfall": "Nhớ dùng giới từ 'to' ('public reaction to the plan'), không dùng 'reaction for/with'.",
+          "examples": [
+            {
+              "en": "The public reaction to the new pedestrian zone was overwhelmingly positive.",
+              "vi": "Phản ứng của công chúng với phố đi bộ mới vô cùng tích cực."
+            },
+            {
+              "en": "Some commuters had a mixed reaction to the introduction of congestion tolls.",
+              "vi": "Một số người đi làm có phản ứng trái chiều trước việc thu phí chống ùn tắc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "public reaction to",
+              "vi": "phản ứng của công chúng trước"
+            },
+            {
+              "phrase": "mixed reaction",
+              "vi": "phản ứng trái chiều"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "react (v)",
+            "reactive (adj)"
+          ]
+        },
+        {
+          "word": "reputation",
+          "ipa": "/ˌrep.juˈteɪ.ʃən/",
+          "pos": "n",
+          "meaning": "danh tiếng",
+          "example": "Edinburgh has a worldwide reputation for its summer arts festival.",
+          "example_vi": "Edinburgh có danh tiếng toàn cầu về lễ hội nghệ thuật mùa hè.",
+          "synonyms": [
+            "fame",
+            "standing",
+            "be known for"
+          ],
+          "note": "Paraphrase: has a reputation for = is known for.",
+          "img": "🌟",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "academic",
+          "usage": "Danh tiếng, tiếng tăm (tốt hoặc xấu) mà một địa điểm, trường học hay cá nhân được biết đến rộng rãi. Cấu trúc chuẩn: have a reputation for + N/V-ing (= be known for).",
+          "ieltsUse": "Reading (paraphrase trực tiếp của 'is known for') & Speaking Part 1/2 (kể điểm nổi tiếng của thành phố/trường).",
+          "pitfall": "Luôn đi với giới từ 'for' ('reputation for safety'), không dùng 'reputation about' ✗.",
+          "examples": [
+            {
+              "en": "Edinburgh has a worldwide reputation for its summer arts festival.",
+              "vi": "Edinburgh có danh tiếng toàn cầu về lễ hội nghệ thuật mùa hè."
+            },
+            {
+              "en": "The university has built a strong reputation for engineering research.",
+              "vi": "Trường đại học đã xây dựng danh tiếng vững chắc về nghiên cứu kỹ thuật."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "have a reputation for",
+              "vi": "nổi tiếng về điều gì"
+            },
+            {
+              "phrase": "build a reputation",
+              "vi": "xây dựng danh tiếng"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "reputable (adj)"
+          ]
+        },
+        {
+          "word": "resources",
+          "ipa": "/rɪˈzɔː.sɪz/",
+          "pos": "n plural",
+          "meaning": "tài nguyên, nguồn lực",
+          "example": "Countries must manage their natural resources carefully for future generations.",
+          "example_vi": "Các quốc gia phải quản lý tài nguyên thiên nhiên cẩn thận cho thế hệ tương lai.",
+          "img": "🌍",
+          "level": "B1",
+          "posVi": "Danh từ số nhiều",
+          "register": "academic",
+          "usage": "Thường dùng ở dạng số nhiều chỉ các nguồn tài nguyên thiên nhiên (dầu, nước, rừng) hoặc nguồn lực tài chính/con người (financial resources, human resources).",
+          "ieltsUse": "Writing Task 2 (bảo vệ tài nguyên thiên nhiên, phân bổ ngân sách) & Reading.",
+          "pitfall": "Khi nói chung về tài nguyên của một nước, nhớ thêm '-s' ('natural resources are limited').",
+          "examples": [
+            {
+              "en": "Countries must manage their natural resources carefully for future generations.",
+              "vi": "Các quốc gia phải quản lý tài nguyên thiên nhiên cẩn thận cho thế hệ tương lai."
+            },
+            {
+              "en": "Small rural schools often lack the financial resources to buy modern computers.",
+              "vi": "Các trường nông thôn nhỏ thường thiếu nguồn lực tài chính để mua máy tính hiện đại."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "natural resources",
+              "vi": "tài nguyên thiên nhiên"
+            },
+            {
+              "phrase": "limited resources",
+              "vi": "nguồn lực hữu hạn"
+            }
+          ],
+          "synonyms": [
+            "assets",
+            "supplies",
+            "reserves"
+          ],
+          "antonyms": [],
+          "family": [
+            "resourceful (adj)"
+          ]
+        },
+        {
+          "word": "short of",
+          "ipa": "/ʃɔːt əv/",
+          "pos": "adjp",
+          "meaning": "thiếu, không đủ",
+          "example": "The town is short of affordable housing for young workers.",
+          "example_vi": "Thị trấn đang thiếu nhà ở giá hợp lý cho lao động trẻ.",
+          "synonyms": [
+            "have little",
+            "lack",
+            "be low on"
+          ],
+          "note": "Paraphrase Reading: have little = be short of.",
+          "img": "⏳",
+          "level": "B1",
+          "posVi": "Cụm tính từ",
+          "register": "neutral",
+          "usage": "Cụm tính từ diễn tả việc đang thiếu hụt, không có đủ thứ gì đó (thời gian, tiền bạc, không gian, nước). Luôn đứng sau 'be / run' (be short of time, run short of space).",
+          "ieltsUse": "Reading (paraphrase trực tiếp của 'have little') & Speaking Part 1/2 (bận rộn, thiếu không gian sống).",
+          "pitfall": "Phải có động từ 'be' đi trước ('The city is short of parks'), không dùng như động từ thường ('The city short of' ✗).",
+          "examples": [
+            {
+              "en": "The town is short of affordable housing for young workers.",
+              "vi": "Thị trấn đang thiếu nhà ở giá hợp lý cho lao động trẻ."
+            },
+            {
+              "en": "Many busy commuters are constantly short of time to cook healthy meals.",
+              "vi": "Nhiều người đi làm bận rộn luôn thiếu thời gian để nấu bữa ăn lành mạnh."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "be short of space",
+              "vi": "thiếu không gian"
+            },
+            {
+              "phrase": "run short of time",
+              "vi": "sắp hết thời gian"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "shortage (n)"
+          ]
+        },
+        {
+          "word": "status",
+          "ipa": "/ˈsteɪ.təs/",
+          "pos": "n",
+          "meaning": "địa vị, vị thế",
+          "example": "Owning an expensive car is often seen as a symbol of social status.",
+          "example_vi": "Sở hữu ô tô đắt tiền thường được xem là biểu tượng địa vị xã hội.",
+          "img": "👑",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "academic",
+          "usage": "Địa vị xã hội, vị thế nghề nghiệp hoặc tình trạng pháp lý của một người/tổ chức. Thường gặp: social status, high/low status, status symbol (biểu tượng địa vị).",
+          "ieltsUse": "Writing Task 2 (chủ nghĩa tiêu dùng, xe sang/nhà lớn như biểu tượng địa vị) & Reading.",
+          "pitfall": "Không đếm được khi nói chung về địa vị xã hội ('gain status', không thêm 'a').",
+          "examples": [
+            {
+              "en": "Owning an expensive car is often seen as a symbol of social status.",
+              "vi": "Sở hữu ô tô đắt tiền thường được xem là biểu tượng địa vị xã hội."
+            },
+            {
+              "en": "Higher education can significantly improve a person's economic status.",
+              "vi": "Giáo dục đại học có thể cải thiện đáng kể vị thế kinh tế của một người."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "social status",
+              "vi": "địa vị xã hội"
+            },
+            {
+              "phrase": "status symbol",
+              "vi": "biểu tượng địa vị"
+            }
+          ],
+          "synonyms": [
+            "standing",
+            "prestige",
+            "position"
+          ],
+          "antonyms": [],
+          "family": [
+            "high-status (adj)"
+          ]
+        },
+        {
+          "word": "suburban",
+          "ipa": "/səˈbɜː.bən/",
+          "pos": "adj",
+          "meaning": "thuộc ngoại ô",
+          "example": "Suburban areas are usually much quieter and greener than the city centre.",
+          "example_vi": "Khu ngoại ô thường yên tĩnh và xanh mát hơn nhiều so với trung tâm thành phố.",
+          "img": "🏡",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "neutral",
+          "usage": "Tính từ mô tả khu vực ngoại ô — nằm ngoài trung tâm thành phố nhưng vẫn thuộc vùng đô thị, thường có nhà vườn yên tĩnh và nhiều gia đình sinh sống.",
+          "ieltsUse": "Speaking Part 1/2 (miêu tả nơi sống: 'I live in a quiet suburban area') & Writing Task 2 (giãn dân đô thị).",
+          "pitfall": "Nhấn trọng âm âm 2: /səˈbɜː.bən/; danh từ tương ứng là 'suburb' (nhấn âm 1: /ˈsʌb.ɜːb/ — live in the suburbs).",
+          "examples": [
+            {
+              "en": "Suburban areas are usually much quieter and greener than the city centre.",
+              "vi": "Khu ngoại ô thường yên tĩnh và xanh mát hơn nhiều so với trung tâm thành phố."
+            },
+            {
+              "en": "Good train links make suburban living convenient for office commuters.",
+              "vi": "Kết nối tàu hỏa tốt giúp cuộc sống ngoại ô thuận tiện cho dân văn phòng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "suburban area",
+              "vi": "khu vực ngoại ô"
+            },
+            {
+              "phrase": "live in the suburbs",
+              "vi": "sống ở ngoại ô"
+            }
+          ],
+          "synonyms": [
+            "outer-city",
+            "residential"
+          ],
+          "antonyms": [],
+          "family": [
+            "suburb (n)",
+            "suburbia (n)"
+          ]
+        },
+        {
+          "word": "surround",
+          "ipa": "/səˈraʊnd/",
+          "pos": "v",
+          "meaning": "bao quanh",
+          "example": "Green hills and rice fields surround the entire valley.",
+          "example_vi": "Những ngọn đồi xanh và cánh đồng lúa bao quanh cả thung lũng.",
+          "img": "⭕",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "neutral",
+          "usage": "Động từ nghĩa là bao quanh, vây quanh. Rất thường dùng ở thể bị động 'be surrounded by + N' để miêu tả cảnh quan xung quanh một địa điểm.",
+          "ieltsUse": "Speaking Part 1/2 (miêu tả quê hương/công viên: 'My hometown is surrounded by green hills') & Task 1 Map.",
+          "pitfall": "Khi dùng bị động phải đi với giới từ 'by' ('surrounded by trees'), không dùng 'with'.",
+          "examples": [
+            {
+              "en": "Green hills and rice fields surround the entire valley.",
+              "vi": "Những ngọn đồi xanh và cánh đồng lúa bao quanh cả thung lũng."
+            },
+            {
+              "en": "The historic castle is surrounded by a peaceful public park.",
+              "vi": "Lâu đài lịch sử được bao quanh bởi một công viên công cộng yên bình."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "be surrounded by",
+              "vi": "được bao quanh bởi"
+            },
+            {
+              "phrase": "surrounding area",
+              "vi": "khu vực lân cận"
+            }
+          ],
+          "synonyms": [
+            "encircle",
+            "enclose",
+            "border"
+          ],
+          "antonyms": [],
+          "family": [
+            "surroundings (n)",
+            "surrounding (adj)"
+          ]
+        },
+        {
+          "word": "tend to be",
+          "ipa": "/tend tuː biː/",
+          "pos": "vp",
+          "meaning": "có xu hướng là",
+          "example": "Big cities tend to be crowded and expensive, especially near the centre.",
+          "example_vi": "Thành phố lớn có xu hướng đông đúc và đắt đỏ, nhất là gần trung tâm.",
+          "synonyms": [
+            "are usually",
+            "are inclined to be"
+          ],
+          "img": "📊",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "academic",
+          "usage": "Cấu trúc 'hedging' (nói giảm nói tránh học thuật) cực kỳ ăn điểm trong IELTS, nghĩa là 'thường có xu hướng là…', giúp câu văn khách quan thay vì khẳng định tuyệt đối 'always'.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 (tránh lỗi over-generalisation khi khái quát hóa về con người/thành phố).",
+          "pitfall": "Sau 'tend' luôn là 'to + V nguyên mẫu' (tend to be / tend to live), không dùng V-ing.",
+          "examples": [
+            {
+              "en": "Big cities tend to be crowded and expensive, especially near the centre.",
+              "vi": "Thành phố lớn có xu hướng đông đúc và đắt đỏ, nhất là gần trung tâm."
+            },
+            {
+              "en": "Younger generations tend to prefer flexible jobs over lifelong office roles.",
+              "vi": "Thế hệ trẻ có xu hướng thích công việc linh hoạt hơn làm văn phòng cả đời."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "tend to be",
+              "vi": "thường có xu hướng là"
+            },
+            {
+              "phrase": "tend to prefer",
+              "vi": "có xu hướng thích hơn"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "tendency (n)"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "u01-v-1",
+          "type": "match",
+          "q": "Ghép cặp từ đồng nghĩa (Paraphrase cho Reading/Writing)",
+          "pairs": [
+            [
+              "inhabitants",
+              "populations / citizens"
+            ],
+            [
+              "lifestyle",
+              "way of life"
+            ],
+            [
+              "has reputation for",
+              "is known for"
+            ],
+            [
+              "be short of",
+              "have little"
+            ],
+            [
+              "ignore",
+              "don't pay attention to"
+            ]
+          ],
+          "explanation": "Các cặp paraphrase kinh điển Unit 1: inhabitants = citizens, lifestyle = way of life, has reputation for = is known for, be short of = have little, ignore = don't pay attention to."
+        },
+        {
+          "id": "u01-v-2",
+          "type": "match",
+          "q": "Ghép cặp động từ / danh từ đồng nghĩa trong bài đọc",
+          "pairs": [
+            [
+              "started",
+              "created"
+            ],
+            [
+              "lists",
+              "ranks"
+            ],
+            [
+              "effect",
+              "impact"
+            ],
+            [
+              "uses",
+              "consumes"
+            ],
+            [
+              "surround",
+              "bao quanh"
+            ]
+          ],
+          "explanation": "Trong Reading IELTS, đề bài thường thay effect → impact, uses → consumes, lists → ranks, started → created."
+        },
+        {
+          "id": "u01-v-3",
+          "type": "mcq",
+          "q": "Residents in remote areas often do not have ___ to clean water and healthcare.",
+          "opts": [
+            "access",
+            "outcome",
+            "reaction",
+            "status"
+          ],
+          "a": 0,
+          "speak": "Residents in remote areas often do not have access to clean water.",
+          "explanation": "Cụm động từ cố định: have access to something (có quyền tiếp cận cái gì)."
+        },
+        {
+          "id": "u01-v-4",
+          "type": "mcq",
+          "q": "Scientists will ___ research on how the local environment affects people's nutrition.",
+          "opts": [
+            "conduct",
+            "consume",
+            "rank",
+            "surround"
+          ],
+          "a": 0,
+          "explanation": "Collocation chuẩn học thuật: conduct research (tiến hành nghiên cứu)."
+        },
+        {
+          "id": "u01-v-5",
+          "type": "mcq",
+          "q": "Big cities ___ be noisy and expensive, whereas ___ towns are usually quiet.",
+          "opts": [
+            "tend to / suburban",
+            "grow up / industrial",
+            "short of / tiny",
+            "conclude / tall"
+          ],
+          "a": 0,
+          "explanation": "tend to be (có xu hướng là...); suburban (thuộc ngoại ô, trái ngược với khu trung tâm ồn ào)."
+        },
+        {
+          "id": "u01-v-6",
+          "type": "mcq",
+          "q": "Because the city has a low ___ and a ___ culture, many families choose to live there.",
+          "opts": [
+            "crime rate / diverse",
+            "income / industrial",
+            "measurement / tiny",
+            "feature / short of"
+          ],
+          "a": 0,
+          "explanation": "crime rate (tỷ lệ tội phạm) thấp và diverse culture (nền văn hóa đa dạng)."
+        },
+        {
+          "id": "u01-v-7",
+          "type": "fill",
+          "q": "Điền từ đúng (1 từ): Natural ___ such as oil and gas are running out. (tài nguyên, số nhiều)",
+          "a": [
+            "resources"
+          ],
+          "explanation": "resources (danh từ số nhiều): tài nguyên."
+        },
+        {
+          "id": "u01-v-8",
+          "type": "mcq",
+          "q": "Which adjective best describes an area full of factories and manufacturing?",
+          "opts": [
+            "industrial",
+            "pretty",
+            "quiet",
+            "tiny"
+          ],
+          "a": 0,
+          "explanation": "industrial (thuộc công nghiệp), ngược với pretty / quiet / suburban."
+        }
+      ]
+    },
+    "grammar": {
+      "title": "Sửa lỗi Hiện tại đơn / Tiếp diễn & Số nhiều",
+      "desc": "Bắt lỗi Stative Verbs, thiếu to-be & quy tắc chính tả số nhiều",
+      "theory": [
+        {
+          "heading": "1. Present simple vs. Present continuous & Stative verbs",
+          "summary": "Hiện tại đơn (Present simple) diễn tả sự thật, thói quen, đặc điểm ổn định; Hiện tại tiếp diễn (Present continuous: am/is/are + V-ing) diễn tả việc đang diễn ra lúc nói hoặc xu hướng đang thay đổi.",
+          "rules": [
+            {
+              "label": "Stative verbs (Động từ trạng thái)",
+              "formula": "believe, know, remember, think (quan điểm), feel, love, like, want, hate, prefer, have (sở hữu) → KHÔNG chia tiếp diễn",
+              "good": "Our city has a strong reputation for safety, and locals believe it is improving.",
+              "bad": "Our city is having a strong reputation, and locals are believing it improves."
+            },
+            {
+              "label": "Xu hướng đang thay đổi (Trends)",
+              "formula": "S + am/is/are + V-ing (bắt buộc phải có động từ to-be)",
+              "good": "Urban housing is becoming increasingly expensive these days.",
+              "bad": "Urban housing becoming increasingly expensive these days."
+            }
+          ],
+          "tip": "Mẹo Cambridge Grammar U1: \"have\" khi chỉ sở hữu (have a garden) dùng Hiện tại đơn; chỉ dùng \"be having\" cho hoạt động (having dinner / having a great time)."
+        },
+        {
+          "heading": "2. Quy tắc chính tả Danh từ số nhiều (Plural nouns)",
+          "summary": "Lỗi thiếu -s hoặc biến đổi sai đuôi danh từ số nhiều rất hay làm mất điểm GRA ở Band 4–5.",
+          "rules": [
+            {
+              "label": "Đuôi -ch, -o, -s, -sh, -x → thêm -es",
+              "formula": "beach → beaches · potato → potatoes · bus → buses · dish → dishes",
+              "good": "There are several quiet beaches and local dishes near the town.",
+              "bad": "There are several quiet beachs and local dishs."
+            },
+            {
+              "label": "Phụ âm + y → -ies | -f/-fe → -ves",
+              "formula": "city → cities · study → studies | knife → knives · life → lives (nhưng: boy → boys)",
+              "good": "Many families choose to live in quieter cities.",
+              "bad": "Many familys choose to live in quieter citys."
+            },
+            {
+              "label": "Bất quy tắc & Danh từ đặc biệt",
+              "formula": "man/men, woman/women, child/children, foot/feet, tooth/teeth · -ics (physics, politics) = SỐ ÍT · species/series/means = số ít & số nhiều giống nhau",
+              "good": "Politics is a popular topic, and many children play in local parks.",
+              "bad": "Politics are a popular topic, and many childs play in parks."
+            }
+          ],
+          "tip": "Chú ý thêm cặp dễ nhầm ở Unit 1: \"percent\" đi sau con số (38 percent / 38%), còn \"percentage\" là danh từ (a high percentage of visitors)."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "u01-g-1",
+          "type": "spot",
+          "q": "Chạm vào phần sai trong câu và chọn cách sửa đúng:",
+          "s": "Our city is having a very good reputation for safety.",
+          "w": 2,
+          "fix": [
+            "has",
+            "having",
+            "is have"
+          ],
+          "a": 0,
+          "explanation": "have mang nghĩa sở hữu là stative verb → dùng hiện tại đơn 'has', không chia tiếp diễn."
+        },
+        {
+          "id": "u01-g-2",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi Stative Verb:",
+          "s": "I am not liking living in an industrial area.",
+          "w": 1,
+          "fix": [
+            "don't like",
+            "not like",
+            "am hating"
+          ],
+          "a": 0,
+          "explanation": "like là động từ chỉ cảm xúc (stative verb) → dùng hiện tại đơn 'don't like'."
+        },
+        {
+          "id": "u01-g-3",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi động từ chỉ quan điểm:",
+          "s": "Many local people are believing that the town is changing fast.",
+          "w": 3,
+          "fix": [
+            "believe",
+            "believes",
+            "believing"
+          ],
+          "a": 0,
+          "explanation": "believe (tin rằng) không chia tiếp diễn → 'believe'."
+        },
+        {
+          "id": "u01-g-4",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi thiếu trợ động từ / sai V-ing:",
+          "s": "City life becoming more stressful these days.",
+          "w": 2,
+          "fix": [
+            "is becoming",
+            "becomes",
+            "are becoming"
+          ],
+          "a": 0,
+          "explanation": "Xu hướng đang thay đổi cần thì hiện tại tiếp diễn có đủ to-be: 'is becoming'."
+        },
+        {
+          "id": "u01-g-5",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi chia V-ing:",
+          "s": "Right now I am study economics at a large university.",
+          "w": 4,
+          "fix": [
+            "studying",
+            "studies",
+            "studied"
+          ],
+          "a": 0,
+          "explanation": "Hiện tại tiếp diễn: am/is/are + V-ing → 'I am studying'."
+        },
+        {
+          "id": "u01-g-6",
+          "type": "fill",
+          "q": "Viết dạng số nhiều của danh từ 'study' (phụ âm + y):",
+          "a": [
+            "studies"
+          ],
+          "explanation": "Phụ âm + y → đổi y thành -ies: study → studies (khác với toy → toys vì trước y là nguyên âm)."
+        },
+        {
+          "id": "u01-g-7",
+          "type": "fill",
+          "q": "Viết dạng số nhiều của 'knife' và 'child' (cách nhau bởi dấu cách, vd: knives children):",
+          "a": [
+            "knives children"
+          ],
+          "explanation": "Tận cùng -fe → -ves (knife → knives); bất quy tắc: child → children."
+        },
+        {
+          "id": "u01-g-8",
+          "type": "mcq",
+          "q": "Chọn câu chia động từ ĐÚNG với danh từ đặc biệt:",
+          "opts": [
+            "Politics is a popular subject, and many rare species live here.",
+            "Politics are a popular subject, and many rare specieses live here.",
+            "Physics are difficult, and there are two mans outside.",
+            "The childs are playing with their toies."
+          ],
+          "a": 0,
+          "explanation": "Danh từ tận cùng -ics (politics, physics) đi với động từ số ít (is); species có dạng số ít và số nhiều giống nhau."
+        }
+      ]
+    },
+    "writing": {
+      "task": "task1",
+      "subType": "pie_table",
+      "title": "Writing Task 1 · Biểu đồ tròn & Bảng số liệu",
+      "minWords": 150,
+      "timeMins": 20,
+      "prompt": "The pie chart and table below show the origin of international tourists visiting a Himalayan mountain destination in 2008 and the numerical increase from 2007. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "visual": {
+        "chart": {
+          "kind": "bar",
+          "title": "Tỷ trọng du khách quốc tế theo khu vực (2008 · %)",
+          "unit": "%",
+          "labels": [
+            "Asia",
+            "Europe",
+            "Other",
+            "Americas",
+            "Australia"
+          ],
+          "series": [
+            {
+              "name": "Tỷ lệ (%)",
+              "color": "#2383e2",
+              "values": [
+                38,
+                37,
+                11,
+                10,
+                4
+              ]
+            }
+          ]
+        },
+        "table": {
+          "headers": [
+            "Khu vực",
+            "Tỷ trọng 2008",
+            "Mức tăng so với 2007"
+          ],
+          "rows": [
+            [
+              "Asia",
+              "38%",
+              "+188 lượt"
+            ],
+            [
+              "Europe",
+              "37%",
+              "+3,321 lượt"
+            ],
+            [
+              "Other regions",
+              "11%",
+              "+932 lượt"
+            ],
+            [
+              "North & South America",
+              "10%",
+              "+1,043 lượt"
+            ],
+            [
+              "Australia",
+              "4%",
+              "+426 lượt"
+            ],
+            [
+              "Tổng cộng (Total)",
+              "100%",
+              "+5,910 lượt (+16%)"
+            ]
+          ]
+        }
+      },
+      "analysis": [
+        {
+          "label": "1. Loại biểu đồ & Thì",
+          "detail": "Gồm 2 nguồn dữ liệu (tỷ trọng % năm 2008 + số lượng tăng so với 2007). Vì mốc thời gian là quá khứ (2007–2008), dùng thì Quá khứ đơn (Past simple) xuyên suốt."
+        },
+        {
+          "label": "2. Câu mở bài (Paraphrase)",
+          "detail": "Đổi \"show\" → \"illustrate\", \"international tourists\" → \"overseas visitors\", \"origin\" → \"where visitors came from\". Tuyệt đối không chép nguyên đề."
+        },
+        {
+          "label": "3. Overview (Tổng quan bắt buộc)",
+          "detail": "Nêu 2 ý lớn nhất không nhồi số lẻ: (1) Châu Á và Châu Âu chiếm phần lớn tổng du khách (~3/4); (2) Tất cả các khu vực đều tăng, trong đó Châu Âu tăng mạnh nhất."
+        },
+        {
+          "label": "4. 3+ Key points có số liệu",
+          "detail": "Nhóm lớn nhất (Asia 38% & Europe 37%), nhóm nhỏ nhất (Australia 4%), và sự đối lập thú vị ở bảng tăng trưởng (Europe +3,321 so với Asia chỉ +188 dù tỷ trọng tương đương)."
+        }
+      ],
+      "modelAnswer": {
+        "wordCount": 168,
+        "paragraphs": [
+          {
+            "role": "Introduction (Paraphrase đề)",
+            "text": "The pie chart illustrates the proportion of overseas visitors arriving at a Himalayan mountain destination from different regions in 2008, while the table presents the increase in visitor numbers compared with 2007.",
+            "highlights": [
+              {
+                "phrase": "illustrates the proportion of",
+                "note": "Cụm paraphrase chuẩn cho \"shows the percentage of\" (Task 1)."
+              },
+              {
+                "phrase": "compared with",
+                "note": "Cụm so sánh tự nhiên và ngắn gọn hơn \"in comparison to\"."
+              }
+            ]
+          },
+          {
+            "role": "Overview (Tổng quan — Bắt buộc)",
+            "text": "Overall, it is clear that Asia and Europe supplied the vast majority of tourists in 2008. In addition, visitor arrivals rose across every region, with Europe recording by far the sharpest growth.",
+            "highlights": [
+              {
+                "phrase": "Overall, it is clear that",
+                "note": "Mở đầu đoạn Overview rõ ràng giúp giám khảo nhận diện ngay tiêu chí TA."
+              },
+              {
+                "phrase": "the vast majority of",
+                "note": "Diễn tả phần lớn áp đảo (38% + 37% = 75%) ở mức Band 6.0."
+              },
+              {
+                "phrase": "by far the sharpest growth",
+                "note": "Nhấn mạnh cực trị tăng trưởng (+3,321) mà không cần liệt kê hết bảng."
+              }
+            ]
+          },
+          {
+            "role": "Body 1 (Tỷ trọng % năm 2008)",
+            "text": "Looking at the pie chart, Asia accounted for the largest share at 38%, closely followed by Europe at 37%. By comparison, the remaining regions represented much smaller proportions: other regions made up 11% and the Americas contributed 10%, whereas Australia had the smallest share at just 4%.",
+            "highlights": [
+              {
+                "phrase": "accounted for the largest share",
+                "note": "Động từ mô tả tỷ trọng % ăn điểm LR tốt hơn lặp \"was\"."
+              },
+              {
+                "phrase": "closely followed by",
+                "note": "Nối 2 hạng mục sát nhau (38% và 37%) cực mượt."
+              },
+              {
+                "phrase": "whereas",
+                "note": "Câu phức tương phản giúp tăng điểm GRA."
+              }
+            ]
+          },
+          {
+            "role": "Body 2 (Mức tăng từ bảng số liệu)",
+            "text": "Regarding the table, total arrivals expanded by 5,910 people, or 16%. European visitors grew dramatically by 3,321, and arrivals from the Americas increased by 1,043. In contrast, although Asia ranked first in market share, it experienced the smallest numerical rise of only 188 tourists.",
+            "highlights": [
+              {
+                "phrase": "expanded by 5,910",
+                "note": "Dùng giới từ \"by\" đúng chuẩn cho mức chênh lệch tăng thêm."
+              },
+              {
+                "phrase": "In contrast, although",
+                "note": "Kết hợp từ nối tương phản + mệnh đề nhượng bộ tạo câu phức sắc nét."
+              }
+            ]
+          }
+        ]
+      },
+      "checklist": [
+        "Đạt tối thiểu 150 từ và trình bày thành 4 đoạn rõ ràng (không gạch đầu dòng)?",
+        "Mở bài đã paraphrase đề bài (không chép nguyên câu)?",
+        "Có đoạn Overview nêu bức tranh chung (nhóm chiếm đa số + xu hướng tăng)?",
+        "Đã nêu tối thiểu 3 key points kèm số liệu chính xác (38%, 37%, 4%, +3,321, +188)?",
+        "Đã dùng đúng thì Quá khứ đơn và kiểm tra chính tả số nhiều / percent vs percentage?"
+      ],
+      "outlineExercises": [
+        {
+          "id": "u01-w-1",
+          "type": "mcq",
+          "q": "Đề: 'Tourism in Nepal, South Asia, 2008' (Pie chart % du khách + Table mức tăng so với 2007). Bạn phải dùng thì động từ nào?",
+          "table": {
+            "headers": [
+              "Khu vực",
+              "Tỷ lệ năm 2008",
+              "Tăng so với 2007"
+            ],
+            "rows": [
+              [
+                "Asia",
+                "38%",
+                "+12%"
+              ],
+              [
+                "Western Europe",
+                "33%",
+                "+15%"
+              ],
+              [
+                "North America",
+                "14%",
+                "+8%"
+              ],
+              [
+                "Other",
+                "15%",
+                "+5%"
+              ]
+            ]
+          },
+          "opts": [
+            "Quá khứ đơn (Past simple: accounted for, rose, came from)",
+            "Hiện tại tiếp diễn (is rising, are coming)",
+            "Tương lai đơn (will increase)",
+            "Hiện tại hoàn thành (has increased)"
+          ],
+          "a": 0,
+          "explanation": "Mốc thời gian đã kết thúc rõ ràng trong quá khứ (2007–2008) → bắt buộc dùng Quá khứ đơn."
+        },
+        {
+          "id": "u01-w-2",
+          "type": "mcq",
+          "q": "Dựa vào khảo sát 'Edinburgh visitors survey: What are the city's best features?', đâu là 3 điểm nổi bật (Key Points) tốt nhất?",
+          "table": {
+            "headers": [
+              "Đặc điểm của Edinburgh",
+              "Tỷ lệ du khách chọn"
+            ],
+            "rows": [
+              [
+                "Summer arts festival",
+                "36%"
+              ],
+              [
+                "Friendly inhabitants",
+                "22%"
+              ],
+              [
+                "Museums / galleries",
+                "16%"
+              ],
+              [
+                "Cafés / bars / restaurants",
+                "16%"
+              ],
+              [
+                "Other",
+                "10%"
+              ]
+            ]
+          },
+          "opts": [
+            "Cao nhất là lễ hội nghệ thuật (36%), thứ hai là người dân thân thiện (22%), hai nhóm bảo tàng & quán xá bằng nhau (16%) và thấp nhất là nhóm khác (10%)",
+            "Chỉ cần chép lại tiêu đề biểu đồ và liệt kê 5 dòng y nguyên thứ tự",
+            "Đoán lý do tại sao du khách thích quán bar ở Edinburgh hơn London",
+            "Chỉ nhắc tới nhóm Other (10%) vì đó là con số thú vị nhất"
+          ],
+          "a": 0,
+          "explanation": "Luôn chọn: cao nhất (36%), đứng nhì/nhóm bằng nhau (22% & 16% = 16%), và thấp nhất (10%). Không suy đoán ngoài biểu đồ."
+        },
+        {
+          "id": "u01-w-3",
+          "type": "mcq",
+          "q": "Câu Overview nào ĐÚNG chuẩn IELTS Task 1 cho bảng khảo sát Edinburgh?",
+          "opts": [
+            "Overall, cultural events and the friendliness of local people were the main attractions for visitors to Edinburgh, while other factors played a smaller role.",
+            "Overall, 36% chose festival, 22% chose people, 16% chose museums, 16% chose bars and 10% chose other.",
+            "I think Edinburgh is a wonderful city and I want to visit it next summer.",
+            "The chart shows Edinburgh visitors survey: What are the city's best features?"
+          ],
+          "a": 0,
+          "explanation": "Overview tóm tắt bức tranh tổng thể, KHÔNG liệt kê chi tiết số liệu % và KHÔNG đưa ý kiến cá nhân."
+        },
+        {
+          "id": "u01-w-4",
+          "type": "order",
+          "q": "Sắp xếp đúng thứ tự cấu trúc 3 phần của bài Task 1 Pie Chart:",
+          "steps": [
+            "Introduction: Paraphrase đề bài (không chép nguyên văn)",
+            "Body: Nhóm thông tin từ cao nhất (36%, 22%) đối chiếu nhóm bằng nhau (16%) & thấp nhất (10%)",
+            "Overview: Tóm tắt bức tranh tổng thể, không liệt kê số liệu chi tiết"
+          ],
+          "explanation": "Cấu trúc chuẩn Complete IELTS Unit 1: Introduction (paraphrase) → Body (nhóm logic + số liệu chứng minh) → Overview (tổng quát)."
+        }
+      ]
+    },
+    "boss": {
+      "title": "Boss Chương 1: Thị Trưởng Thành Phố",
+      "desc": "10 câu tổng hợp Unit 1 · Đạt ≥ 70% để hạ Boss",
+      "passRate": 0.7,
+      "items": [
+        {
+          "id": "u01-b-1",
+          "type": "mcq",
+          "q": "Từ nào đồng nghĩa với 'have little'?",
+          "opts": [
+            "be short of",
+            "tend to be",
+            "grow up",
+            "surround"
+          ],
+          "a": 0,
+          "explanation": "be short of = have little (thiếu hụt)."
+        },
+        {
+          "id": "u01-b-2",
+          "type": "mcq",
+          "q": "Từ nào đồng nghĩa với 'uses' trong bài đọc học thuật?",
+          "opts": [
+            "consumes",
+            "concludes",
+            "ranks",
+            "ignores"
+          ],
+          "a": 0,
+          "explanation": "uses = consumes (tiêu thụ)."
+        },
+        {
+          "id": "u01-b-3",
+          "type": "mcq",
+          "q": "Chọn câu chia thì ĐÚNG:",
+          "opts": [
+            "I feel that this city has a great lifestyle.",
+            "I am feeling that this city is having a great lifestyle.",
+            "I feeling this city has great lifestyle.",
+            "I am feel this city have a great lifestyle."
+          ],
+          "a": 0,
+          "explanation": "feel (nghĩa là believe) và have (sở hữu) đều là stative verbs → hiện tại đơn."
+        },
+        {
+          "id": "u01-b-4",
+          "type": "mcq",
+          "q": "Chọn câu diễn tả xu hướng đang thay đổi ĐÚNG:",
+          "opts": [
+            "Young people are leaving the village.",
+            "Young people leaving the village.",
+            "Young people are leave the village.",
+            "Young people leaves the village."
+          ],
+          "a": 0,
+          "explanation": "Xu hướng đang diễn ra dùng hiện tại tiếp diễn: are leaving."
+        },
+        {
+          "id": "u01-b-5",
+          "type": "fill",
+          "q": "Số nhiều của 'match' và 'mass' đều thêm đuôi gì? (gõ: -es hoặc -s)",
+          "a": [
+            "-es",
+            "es"
+          ],
+          "explanation": "Danh từ tận cùng -ch, -o, -s, -sh thêm -es (matches, masses)."
+        },
+        {
+          "id": "u01-b-6",
+          "type": "mcq",
+          "q": "Cặp số ít → số nhiều nào SAI?",
+          "opts": [
+            "toy → toies",
+            "study → studies",
+            "foot → feet",
+            "woman → women"
+          ],
+          "a": 0,
+          "explanation": "Nguyên âm + y chỉ thêm -s: toy → toys."
+        },
+        {
+          "id": "u01-b-7",
+          "type": "mcq",
+          "q": "Collocation nào ĐÚNG?",
+          "opts": [
+            "conduct research",
+            "make research",
+            "rank research",
+            "ignore access"
+          ],
+          "a": 0,
+          "explanation": "conduct research: tiến hành nghiên cứu."
+        },
+        {
+          "id": "u01-b-8",
+          "type": "multi",
+          "q": "Chọn 3 từ cần NHẤN trọng âm câu trong: 'My brother is a doctor in Muttrah'",
+          "words": [
+            "My",
+            "brother",
+            "is",
+            "a",
+            "doctor",
+            "in",
+            "Muttrah"
+          ],
+          "a": [
+            1,
+            4,
+            6
+          ],
+          "explanation": "Nhấn các danh từ & tên riêng: brother, doctor, Muttrah."
+        },
+        {
+          "id": "u01-b-9",
+          "type": "mcq",
+          "q": "Trong Writing Task 1, phần Overview KHÔNG nên chứa điều gì?",
+          "opts": [
+            "Liệt kê chi tiết từng con số %",
+            "Điểm cao nhất tổng quát",
+            "Xu hướng nổi bật chung",
+            "Bức tranh toàn cảnh"
+          ],
+          "a": 0,
+          "explanation": "Overview chỉ nêu bức tranh tổng thể, không liệt kê số liệu chi tiết."
+        },
+        {
+          "id": "u01-b-10",
+          "type": "mcq",
+          "q": "Độ dài tối thiểu và thời gian chuẩn của IELTS Writing Task 1 là:",
+          "opts": [
+            "150 từ · 20 phút",
+            "250 từ · 40 phút",
+            "100 từ · 15 phút",
+            "200 từ · 30 phút"
+          ],
+          "a": 0,
+          "explanation": "Task 1 yêu cầu tối thiểu 150 từ trong khoảng 20 phút."
+        }
+      ]
+    }
+  }
+}

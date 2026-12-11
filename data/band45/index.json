@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "courseId": "complete-ielts-4-5",
+  "title": "Ôn Tập Trung Band 4–5",
+  "subtitle": "Complete IELTS (Bands 4–5) · 10 Units · Từ vựng · Ngữ pháp · Viết & Boss Fight",
+  "writingRefFile": "./data/band45/writing-ref.json",
+  "units": [
+    {
+      "id": "u01",
+      "legacyId": "u1",
+      "num": 1,
+      "title": "Great places to be",
+      "vi": "Nơi ở & Lối sống",
+      "em": "🏙️",
+      "grammarSummary": "Present simple/continuous · Stative verbs · Plural nouns",
+      "writingSummary": "Task 1 · Pie chart & Table (150+ từ)",
+      "writingTask": "task1",
+      "file": "./data/band45/u01.json",
+      "ready": true,
+      "autoSeedSrs": true,
+      "counts": {
+        "cards": 32,
+        "vocabEx": 8,
+        "grammarEx": 8,
+        "outlineEx": 4,
+        "boss": 10
+      }
+    },
+    {
+      "id": "u02",
+      "legacyId": "u2",
+      "num": 2,
+      "title": "People's lives",
+      "vi": "Con người & Quá khứ",
+      "em": "🧭",
+      "grammarSummary": "Past simple · Irregular verbs · Linkers (and, also, but, however)",
+      "writingSummary": "Task 2 · Advantages & Disadvantages (250+ từ)",
+      "writingTask": "task2",
+      "file": "./data/band45/u02.json",
+      "ready": true,
+      "autoSeedSrs": true,
+      "counts": {
+        "cards": 23,
+        "vocabEx": 8,
+        "grammarEx": 8,
+        "outlineEx": 4,
+        "boss": 10
+      }
+    },
+    {
+      "id": "u03",
+      "legacyId": "u3",
+      "num": 3,
+      "title": "Getting from A to B",
+      "vi": "Giao thông & Đô thị",
+      "em": "🚆",
+      "grammarSummary": "Making comparisons (-er/-est, more/most) · cause vs make",
+      "writingSummary": "Task 1 · Table & Chart Comparisons (150+ từ)",
+      "writingTask": "task1",
+      "file": "./data/band45/u03.json",
+      "ready": true,
+      "autoSeedSrs": true,
+      "counts": {
+        "cards": 30,
+        "vocabEx": 8,
+        "grammarEx": 8,
+        "outlineEx": 4,
+        "boss": 10
+      }
+    },
+    {
+      "id": "u04",
+      "legacyId": "u4",
+      "num": 4,
+      "title": "It was all new once",
+      "vi": "Phát minh & Công nghệ",
+      "em": "💡",
+      "grammarSummary": "Present perfect (for/since) · Linkers & Double-letter spelling",
+      "writingSummary": "Task 2 · Opinion / Agree or Disagree (250+ từ)",
+      "writingTask": "task2",
+      "file": "./data/band45/u04.json",
+      "ready": true,
+      "autoSeedSrs": true,
+      "counts": {
+        "cards": 28,
+        "vocabEx": 8,
+        "grammarEx": 8,
+        "outlineEx": 4,
+        "boss": 10
+      }
+    },
+    {
+      "id": "u05",
+      "num": 5,
+      "title": "Animal world",
+      "vi": "Thế giới Động vật",
+      "em": "🐝",
+      "grammarSummary": "Countable & Uncountable nouns · Prepositions in time phrases",
+      "writingSummary": "Task 1 · Summarising two charts / trends (150+ từ)",
+      "writingTask": "task1",
+      "file": "./data/band45/u05.json",
+      "ready": false,
+      "autoSeedSrs": false,
+      "counts": {
+        "cards": 28,
+        "vocabEx": 8,
+        "grammarEx": 8,
+        "outlineEx": 4,
+        "boss": 10
+      }
+    },
+    {
+      "id": "u06",
+      "num": 6,
+      "title": "Being human",
+      "vi": "Thành công & Tài năng",
+      "em": "🏆",
+      "grammarSummary": "Zero & First conditionals (if / unless) · Suffixes spelling",
+      "writingSummary": "Task 2 · Opinion & Discussing factors (250+ từ)",
+      "writingTask": "task2",
+      "file": "./data/band45/u06.json",
+      "ready": false,
+      "autoSeedSrs": false,
+      "counts": {
+        "cards": 28,
+        "vocabEx": 8,
+        "grammarEx": 8,
+        "outlineEx": 4,
+        "boss": 10
+      }
+    },
+    {
+      "id": "u07",
+      "num": 7,
+      "title": "Literacy skills",
+      "vi": "Kỹ năng Đọc viết & Học tập",
+      "em": "📈",
+      "grammarSummary": "Prepositions for trends (in/of/by/at/to) · raise vs rise · Nominalisation",
+      "writingSummary": "Task 1 · Line graph & Trends (150+ từ)",
+      "writingTask": "task1",
+      "file": "./data/band45/u07.json",
+      "ready": false,
+      "autoSeedSrs": false,
+      "counts": {
+        "cards": 30,
+        "vocabEx": 8,
+        "grammarEx": 8,
+        "outlineEx": 4,
+        "boss": 10
+      }
+    },
+    {
+      "id": "u08",
+      "num": 8,
+      "title": "Tourist attractions",
+      "vi": "Du lịch & Văn hóa",
+      "em": "✈️",
+      "grammarSummary": "Fact & Opinion adjectives · Relative pronouns (who, which, that, where)",
+      "writingSummary": "Task 2 · Two-part question / Impacts & Solutions (250+ từ)",
+      "writingTask": "task2",
+      "file": "./data/band45/u08.json",
+      "ready": false,
+      "autoSeedSrs": false,
+      "counts": {
+        "cards": 28,
+        "vocabEx": 8,
+        "grammarEx": 8,
+        "outlineEx": 4,
+        "boss": 10
+      }
+    },
+    {
+      "id": "u09",
+      "num": 9,
+      "title": "Every drop counts",
+      "vi": "Tài nguyên Nước & Quy trình",
+      "em": "💧",
+      "grammarSummary": "The Passive (Câu bị động) · Sequencers (when, after, next, then)",
+      "writingSummary": "Task 1 · Summarising & comparing diagrams (150+ từ)",
+      "writingTask": "task1",
+      "file": "./data/band45/u09.json",
+      "ready": false,
+      "autoSeedSrs": false,
+      "counts": {
+        "cards": 28,
+        "vocabEx": 8,
+        "grammarEx": 8,
+        "outlineEx": 4,
+        "boss": 10
+      }
+    },
+    {
+      "id": "u10",
+      "num": 10,
+      "title": "Building design",
+      "vi": "Kiến trúc & Nhà ở",
+      "em": "🏛️",
+      "grammarSummary": "Modal verbs (can/may/might/should/must/have to) · Commas & Proofreading",
+      "writingSummary": "Task 2 · Discuss opposing views + Opinion (250+ từ)",
+      "writingTask": "task2",
+      "file": "./data/band45/u10.json",
+      "ready": false,
+      "autoSeedSrs": false,
+      "counts": {
+        "cards": 28,
+        "vocabEx": 8,
+        "grammarEx": 8,
+        "outlineEx": 4,
+        "boss": 10
+      }
+    }
+  ]
+}

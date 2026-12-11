@@ -6,7 +6,7 @@
 - **Version**: 1.3 → 2.0 (mỗi phase là một bản theo `docs/PLAN.md`)
 - **Goal**: Ổn định app đang chạy, mở rộng nội dung kiểm tra, thêm tiêu chí Nói/Viết, khép vòng lặp tuần với Claude; máy chủ chỉ khi người học đồng ý.
 - **Phases**: 9 (8 hoàn tất, Phase 5 huỷ) + Deep Vocab v2 (`v1.46.0 → v1.49.0`)
-- **Status**: Completed — Phase 19 (Từ Điển & Tra Cứu Từ Vựng Thông Minh · `v1.65.0`) hoàn tất trên `feat/world3d`, chờ xác nhận đẩy `main`
+- **Status**: In Progress — Phase 20A (Ôn Tập Trung Band 4–5 · Engine + Writing Reference + Unit 1–4 · `v1.66.0`) đã hoàn tất trên `feat/world3d`; sẵn sàng chuyển tiếp Phase 20B (Unit 5–10 · `v1.67.0`)
 - **Nguồn**: `docs/PLAN.md`, `docs/SPEC.md`, `docs/brainstorm/session-2026-12-07.md`
 
 > Đã xong trước milestone này (Phase 0): v1.0 → v1.3, xem `docs/PLAN.md` mục "Đã xong".
@@ -203,6 +203,35 @@
 
 ---
 
+### Phase 20A: Ôn Tập Trung Band 4–5 — Kiến Trúc, Writing Reference & Unit 1–4 (`v1.66.0`)
+**Goal**: Thay thế "Ôn Cấp Tốc Unit 1–4" bằng khóa học có cấu trúc chuẩn **"Ôn Tập Trung Band 4–5"** (Complete IELTS Bands 4–5 · 10 Units + Writing Reference), với kiến trúc lazy-load `data/band45/`, engine mới `js/band45.js` (Vocabulary 4 tầng + bài tập, Grammar Lý thuyết + sửa lỗi, Writing Studio 4 bước có bài mẫu highlight + phân tích cục bộ & Gemini Grader, Boss Fight 10 câu, Writing Reference Drawer), seed data đầy đủ Unit 1–4 (kế thừa 113 thẻ sâu + bảo toàn tiến độ cũ `sprintU14`), và kiểm thử Playwright.
+**Estimated Tasks**: 4 · **Thời lượng**: ~1 buổi
+**Dependencies**: `v1.65.1` (`ielts-v101`)
+**Phase dir**: `.viepilot/phases/20a-band45-core/`
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 20A.1 | Khởi tạo `data/band45/index.json` (10 Units) & `data/band45/writing-ref.json` | JSON hợp lệ, đủ metadata 10 Units (tách riêng U9 The Passive/Diagram & U10 Modal Verbs/Discuss Both Views), Writing Reference đủ 8 nhóm Useful Language + Checklist Task 1/2 | M |
+| 20A.2 | Seed data đầy đủ Unit 1–4 (`data/band45/u01.json` → `u04.json`) | Kế thừa trọn vẹn 113 thẻ sâu 8 chiều, thêm Grammar Theory đối chiếu Cambridge Grammar, bài tập Vocab/Grammar/Boss có `explanation` tiếng Việt, Writing Studio đầy đủ (bảng/biểu đồ, dàn bài tương tác, bài mẫu highlight, checklist) | L |
+| 20A.3 | Engine `js/band45.js` + Giao diện responsive (`styles.css`) | Hub 10 Units + Writing Reference Drawer + 4 tab/Unit (Từ vựng · Ngữ pháp · Viết · Boss Fight) + đồng bộ SRS từng Unit + tích hợp `analyzeWriting()` & `openGeminiGrader()`, không lỗi tràn ngang mobile/tablet | L |
+| 20A.4 | Thay thế điểm gắn Sprint U1–4, Migrate tiến độ & Kiểm thử Playwright | Thay nhãn ở Hôm nay (`js/today-ui.js`), Trò chơi (`app.js`), migrate `sprintU14` → `band45`, `v1.66.0` (`ielts-v102`), `tests/band45.mjs` & `tests/smoke.mjs` PASS 100% | M |
+
+---
+
+### Phase 20B: Ôn Tập Trung Band 4–5 — Seed Data Đầy Đủ Unit 5–10 (`v1.67.0`)
+**Goal**: Hoàn thiện trọn bộ khóa học Complete IELTS (Bands 4–5) 10 Units bằng cách biên soạn seed data đầy đủ cho Unit 5–10 (Animal world, Being human, Literacy skills, Tourist attractions, Every drop counts [The Passive + Diagram], Building design [Modal Verbs + Commas + Discuss Both Views]) ~170+ thẻ sâu 8 chiều, Grammar Theory & Bug-Fix, Writing Studio, Boss Fight & cache offline.
+**Estimated Tasks**: 3 · **Thời lượng**: ~1 buổi
+**Dependencies**: Phase 20A (`v1.66.0`)
+**Phase dir**: `.viepilot/phases/20b-band45-u5-10/`
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 20B.1 | Seed data đầy đủ Unit 5, 6, 7 (`u05.json`, `u06.json`, `u07.json`) | ~90 thẻ sâu 8 chiều, Grammar Theory (C/U nouns, Conditionals, Trend Prepositions & Nominalisation), Writing Studio (2 Charts, Opinion, Line Graph) + Boss Fight | L |
+| 20B.2 | Seed data đầy đủ Unit 8, 9, 10 (`u08.json`, `u09.json`, `u10.json`) | ~90 thẻ sâu 8 chiều, Grammar Theory (Fact/Opinion adj & Relative pronouns, The Passive & Sequencers, Modal verbs & Commas), Writing Studio (Two-part, Diagram/Process, Discuss Both Views) + Boss Fight | L |
+| 20B.3 | Kích hoạt đủ 10 Units, Cache Offline `sw.js` & Kiểm thử trọn bộ | `ready: true` cả 10 Units, `v1.67.0`, `docs/SPEC.md` & `CHANGELOG.md`, Playwright test quét hợp lệ toàn bộ 10 Units PASS 100% | M |
+
+---
+
 ## Dependencies giữa các phase
 
 - Phase 2, 3 cần Phase 1 (kiểm thử khói, migrate, module đã tách).
@@ -225,7 +254,9 @@
 | 9. Từ Vựng Màn Hình Khóa & Thông Báo Thông Minh | ✅ Done (`v1.53.0`) | 3 | 3 | 100% |
 | 10–17. Web Push, IPA Lab, Writing, Sprint U1–4, Splash/Tour & Bento Dashboard | ✅ Done (`v1.54.0` → `v1.63.0`) | — | — | 100% |
 | 18. Nâng Cấp Trang Cài Đặt (Hub · Hình Nền Từ Vựng · Pomodoro Lofi) | ✅ Done (`v1.64.0` → `v1.64.4`) | 4 | 4 | 100% |
-| 19. Từ Điển & Tra Cứu Từ Vựng Thông Minh | ✅ Done (`v1.65.0`) | 3 | 3 | 100% |
+| 19. Từ Điển & Tra Cứu Từ Vựng Thông Minh | ✅ Done (`v1.65.0`–`v1.65.1`) | 3 | 3 | 100% |
+| 20A. Ôn Tập Trung Band 4–5 (Engine · Writing Ref · Unit 1–4) | ✅ Done (`v1.66.0`) | 4 | 4 | 100% |
+| 20B. Ôn Tập Trung Band 4–5 (Seed Data Unit 5–10) | ⏳ Planned (`v1.67.0`) | 3 | 0 | 0% |
 
 ---
 

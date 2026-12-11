@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 19 — Từ Điển & Tra Cứu Từ Vựng Thông Minh (`v1.65.0` · Done)
-- **Current Task**: Hoàn tất 3/3 tasks (19.1–19.3), PASS 6/6 dict.mjs & 11/11 smoke.mjs trên 390×844
-- **Last Activity**: 2026-12-11 · Hoàn tất `v1.65.1` (`ielts-v101`): nâng cấp 3 nút thanh trên cùng thành nút viên thuốc có nhãn rõ ràng (`Từ điển · Hướng dẫn · Cài đặt`) trên `feat/world3d`
+- **Current Phase**: Phase 20A — Ôn Tập Trung Band 4–5 (Engine · Writing Ref · Unit 1–4 · `v1.66.0` · Done)
+- **Current Task**: Hoàn tất 4/4 tasks (20A.1–20A.4), PASS 6/6 `tests/band45.mjs` & 11/11 `tests/smoke.mjs`; sẵn sàng chuyển sang Phase 20B (Unit 5–10 · `v1.67.0`)
+- **Last Activity**: 2026-12-11 · Hoàn tất Phase 20A (`v1.66.0` · `ielts-v102`): thay thế Ôn Cấp Tốc U1–4 bằng Khóa Ôn Tập Trung Band 4–5 (Hub 10 Units, Writing Reference, Engine `js/band45.js`, Seed Data Unit 1–4, migrate `sprintU14 → band45`) trên `feat/world3d`
 
 ## Progress Overview
 ```
@@ -19,16 +19,18 @@ Phase 8: 3D Tower Defense (v1.50–1.52) [██████████] 100% (
 Phase 9: Từ Vựng Màn Hình Khóa (1.53)  [██████████] 100% (3/3 tasks · ielts-vp-p9-complete)
 Phase 10–17: Web Push → Bento (1.63)   [██████████] 100% (v1.54.0 → v1.63.0)
 Phase 18: Cài Đặt · Hình Nền · Pomo    [██████████] 100% (4/4 tasks · v1.64.0–1.64.4)
-Phase 19: Từ Điển & Tra Cứu Từ Vựng    [██████████] 100% (3/3 tasks · v1.65.0 · ielts-vp-p19-complete)
+Phase 19: Từ Điển & Tra Cứu Từ Vựng    [██████████] 100% (3/3 tasks · v1.65.0–1.65.1 · main a37ba2b)
+Phase 20A: Band 4–5 Core + Unit 1–4    [██████████] 100% (4/4 tasks · v1.66.0)
+Phase 20B: Band 4–5 Unit 5–10          [░░░░░░░░░░]   0% (0/3 tasks · v1.67.0)
 ─────────────────────────────────────────────────────
-Overall (29 tasks):                      [█████████░] 90%
+Overall (36 tasks):                      [█████████░] 92%
 ```
 
 ## Version Info
 
 ### Current Version
 ```
-1.65.1 (service worker ielts-v101, ASSET_CACHE ielts-assets-v7, POMO_AUDIO_CACHE ielts-pomo-audio-v1, schema v7, nhánh feat/world3d)
+1.66.0 (service worker ielts-v102, ASSET_CACHE ielts-assets-v7, POMO_AUDIO_CACHE ielts-pomo-audio-v1, schema v7, nhánh feat/world3d)
 ```
 
 ### Version History
@@ -38,7 +40,7 @@ Overall (29 tasks):                      [█████████░] 90%
 
 ### Next Version
 ```
-1.64.0 (Phase 18 · ielts-v95 · ielts-assets-v5: Hub Cài Đặt 6 nhóm, Hồ sơ & Học tập nâng cao, Studio Hình nền Từ vựng 6 bước & Đồng hồ Pomodoro Lofi dọc)
+1.67.0 (Phase 20B · ielts-v103: Seed Data đầy đủ Unit 5–10 cho Khóa Ôn Tập Trung Band 4–5, tách riêng Unit 9 The Passive/Diagram & Unit 10 Modal Verbs/Discuss Both Views)
 ```
 
 ## Decision Log
@@ -80,6 +82,7 @@ Overall (29 tasks):                      [█████████░] 90%
 | 2026-12-09 | Lập Phase 9 (`v1.53.0`): Từ Vựng Màn Hình Khóa, Sửa Icon Badge (`badge-96.png`) & Thông Báo Thông Minh (3 tasks: 9.1–9.3) từ `docs/brainstorm/session-2026-12-09-lockscreen-vocab.md` | `vp-evolve` | 9 |
 | 2026-12-11 | Lập Phase 18 (`v1.64.0`): Nâng Cấp Toàn Diện Trang Cài Đặt (Hub 6 nhóm, Hồ sơ/Học tập, Studio Hình nền Từ vựng 6 bước, Pomodoro Lofi dọc dùng video nhân vật chính + Shiba của người học) — 4 tasks (18.1–18.4) từ `docs/brainstorm/session-2026-12-11-settings-hub-upgrade.md` | `vp-evolve` | 18 |
 | 2026-12-11 | Lập & hoàn tất Phase 19 (`v1.65.0`): Từ Điển & Tra Cứu Từ Vựng (16.250 mục offline + tự động tra mạng không API key qua `api/dict.js` & CORS fallback) — 3 tasks (19.1–19.3) | `vp-evolve` + `vp-auto` | 19 |
+| 2026-12-11 | Lập Phase 20A (`v1.66.0`, 4 tasks) & Phase 20B (`v1.67.0`, 3 tasks): Ôn Tập Trung Band 4–5 (10 Units độc lập tách riêng U9 The Passive/Diagram & U10 Modal Verbs/Discuss Both Views + Writing Reference + Lazy-load `data/band45/` + đồng bộ SRS thông minh) từ `docs/brainstorm/session-2026-12-11-band45-course.md` | `vp-evolve` | 20A–20B |
 
 ## Backlog
 
@@ -93,4 +96,4 @@ Overall (29 tasks):                      [█████████░] 90%
 - Câu hỏi mở chưa xác nhận: Band mục tiêu, Academic/General, giờ/ngày, ngày thi (không chặn Phase 1).
 
 ## Next Action
-**Phase 19 (`v1.65.0`) đã hoàn tất và vượt 100% kiểm thử trên `feat/world3d`. Chờ người học thử nghiệm tại `http://127.0.0.1:8080/` và xác nhận trước khi đẩy lên `main` (Vercel auto-deploy).**
+**Phase 20A (`v1.66.0`) đã hoàn tất và vượt 100% kiểm thử trên `feat/world3d`. Sẵn sàng triển khai tiếp Phase 20B (`v1.67.0` · Seed Data Unit 5–10) hoặc chạy thử nghiệm trước khi đẩy `main`.**

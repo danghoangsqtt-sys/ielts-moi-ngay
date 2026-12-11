@@ -1,0 +1,2047 @@
+{
+  "schemaVersion": 1,
+  "courseId": "complete-ielts-4-5",
+  "id": "u03",
+  "legacyId": "u3",
+  "num": 3,
+  "title": "Getting from A to B",
+  "vi": "Giao thông & Đi lại",
+  "em": "🚆",
+  "targetBand": "4.0–5.0",
+  "sources": [
+    "Complete IELTS 4–5 SB+WB U3",
+    "Cambridge Grammar U11",
+    "Cambridge Vocab U7 & U14"
+  ],
+  "lesson": {
+    "vocabulary": {
+      "title": "Từ vựng Giao thông & Bẫy cause / make",
+      "desc": "Từ cốt lõi Unit 3, giao thông đô thị & phân biệt cause vs make",
+      "lessonName": "Complete IELTS 4–5 · Unit 3: Getting from A to B",
+      "cards": [
+        {
+          "word": "aim to do something",
+          "ipa": "/eɪm tuː duː/",
+          "pos": "vp",
+          "meaning": "nhắm tới, đặt mục tiêu làm gì",
+          "example": "The new metro line aims to cut commuting time in half.",
+          "example_vi": "Tuyến metro mới nhắm tới giảm một nửa thời gian đi làm.",
+          "img": "🎯",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "academic",
+          "usage": "Cụm động từ diễn tả mục tiêu, kế hoạch rõ ràng của một dự án, chính sách hay cá nhân. Cấu trúc: aim to + V nguyên mẫu (hoặc aim at + V-ing).",
+          "ieltsUse": "Writing Task 2 (nêu mục đích giải pháp: 'This policy aims to reduce...') & Reading.",
+          "pitfall": "Không viết 'aim to + V-ing' ✗ — dùng 'aim to cut' hoặc 'aim at cutting'.",
+          "examples": [
+            {
+              "en": "The new metro line aims to cut commuting time in half.",
+              "vi": "Tuyến metro mới nhắm tới giảm một nửa thời gian đi làm."
+            },
+            {
+              "en": "City planners aim to make the downtown area completely car-free by 2030.",
+              "vi": "Các nhà quy hoạch đặt mục tiêu biến khu trung tâm thành vùng không ô tô vào năm 2030."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "aim to reduce",
+              "vi": "nhắm tới giảm thiểu"
+            },
+            {
+              "phrase": "primary aim",
+              "vi": "mục tiêu chính"
+            }
+          ],
+          "synonyms": [
+            "intend to",
+            "seek to",
+            "strive to"
+          ],
+          "antonyms": [],
+          "family": [
+            "aim (n/v)",
+            "aimless (adj)"
+          ]
+        },
+        {
+          "word": "alternative",
+          "ipa": "/ɔːlˈtɜː.nə.tɪv/",
+          "pos": "adj / n",
+          "meaning": "thay thế / lựa chọn thay thế",
+          "example": "Cycling is a healthy and affordable alternative to driving.",
+          "example_vi": "Đạp xe là lựa chọn thay thế lành mạnh và tiết kiệm cho việc lái ô tô.",
+          "img": "🔀",
+          "level": "B2",
+          "posVi": "Danh từ đếm được",
+          "register": "academic",
+          "usage": "Vừa là tính từ (alternative transport/energy = phương án thay thế), vừa là danh từ đếm được (a viable alternative TO + N/V-ing). Cực kỳ hữu ích khi đề xuất giải pháp thay thế ô tô cá nhân.",
+          "ieltsUse": "Writing Task 2 (đề xuất giải pháp giao thông, năng lượng sạch) & Speaking Part 3.",
+          "pitfall": "Khi là danh từ đi với giới từ 'to' ('an alternative to driving'), không dùng 'for' hay 'of'.",
+          "examples": [
+            {
+              "en": "Cycling is a healthy and affordable alternative to driving.",
+              "vi": "Đạp xe là lựa chọn thay thế lành mạnh và tiết kiệm cho việc lái ô tô."
+            },
+            {
+              "en": "Governments must invest in alternative fuels to cut carbon emissions.",
+              "vi": "Chính phủ cần đầu tư vào nhiên liệu thay thế để giảm khí thải carbon."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a viable alternative to",
+              "vi": "lựa chọn thay thế khả thi cho"
+            },
+            {
+              "phrase": "alternative transport",
+              "vi": "phương tiện thay thế"
+            }
+          ],
+          "synonyms": [
+            "substitute",
+            "option",
+            "replacement"
+          ],
+          "antonyms": [],
+          "family": [
+            "alternatively (adv)"
+          ]
+        },
+        {
+          "word": "at a reduced price",
+          "ipa": "/æt ə rɪˈdjuːst praɪs/",
+          "pos": "phrase",
+          "meaning": "với giá giảm",
+          "example": "Students and seniors can buy monthly bus passes at a reduced price.",
+          "example_vi": "Sinh viên và người cao tuổi có thể mua vé xe buýt tháng với giá giảm.",
+          "img": "🏷️",
+          "level": "B1",
+          "posVi": "Cụm từ học thuật",
+          "register": "neutral",
+          "usage": "Cụm giới từ diễn tả việc mua vé/hàng hóa với mức giá ưu đãi thấp hơn bình thường (ví dụ vé giờ thấp điểm, vé sinh viên). Tự nhiên và lịch sự hơn 'cheap'.",
+          "ieltsUse": "Listening Section 1/2 (đặt vé tàu, thẻ hội viên) & Writing Task 2 (khuyến khích dùng xe buýt bằng giảm giá vé).",
+          "pitfall": "Nhớ dùng đúng giới từ 'at' ('at a reduced price', không viết 'with/in a reduced price' ✗).",
+          "examples": [
+            {
+              "en": "Students and seniors can buy monthly bus passes at a reduced price.",
+              "vi": "Sinh viên và người cao tuổi có thể mua vé xe buýt tháng với giá giảm."
+            },
+            {
+              "en": "Offering rail tickets at a reduced price during off-peak hours helps ease crowding.",
+              "vi": "Bán vé tàu giá giảm vào giờ thấp điểm giúp giảm tình trạng quá tải."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "tickets at a reduced price",
+              "vi": "vé với giá ưu đãi"
+            },
+            {
+              "phrase": "offer at a discount",
+              "vi": "cung cấp với giá giảm"
+            }
+          ],
+          "synonyms": [
+            "at a discount",
+            "for less",
+            "subsidised"
+          ],
+          "antonyms": [],
+          "family": [
+            "reduce (v)",
+            "reduction (n)"
+          ]
+        },
+        {
+          "word": "avoid",
+          "ipa": "/əˈvɔɪd/",
+          "pos": "v",
+          "meaning": "tránh, né tránh",
+          "example": "Many drivers leave home early to avoid rush-hour congestion.",
+          "example_vi": "Nhiều tài xế rời nhà sớm để tránh tắc nghẽn giờ cao điểm.",
+          "img": "🚧",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "neutral",
+          "usage": "Động từ chỉ việc chủ động né tránh một tình huống xấu hoặc nguy cơ (tắc đường, tai nạn, chi phí cao). Theo sau luôn là Danh từ hoặc V-ing (avoid driving, avoid rush hour).",
+          "ieltsUse": "Writing Task 2 (đưa ra lý do/lời khuyên) & Speaking Part 1–3.",
+          "pitfall": "TUYỆT ĐỐI không dùng 'avoid to V' ✗ — sau 'avoid' bắt buộc là V-ing ('avoid sitting too long').",
+          "examples": [
+            {
+              "en": "Many drivers leave home early to avoid rush-hour congestion.",
+              "vi": "Nhiều tài xế rời nhà sớm để tránh tắc nghẽn giờ cao điểm."
+            },
+            {
+              "en": "To avoid getting stuck in traffic, I prefer taking the underground.",
+              "vi": "Để tránh bị kẹt xe, tôi thích đi tàu điện ngầm hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "avoid traffic jams",
+              "vi": "tránh tắc đường"
+            },
+            {
+              "phrase": "avoid V-ing",
+              "vi": "tránh làm việc gì"
+            }
+          ],
+          "synonyms": [
+            "evade",
+            "steer clear of",
+            "prevent"
+          ],
+          "antonyms": [],
+          "family": [
+            "avoidable (adj)",
+            "unavoidable (adj)"
+          ]
+        },
+        {
+          "word": "cancel",
+          "ipa": "/ˈkæn.səl/",
+          "pos": "v",
+          "meaning": "hủy bỏ",
+          "example": "Heavy snow forced the railway company to cancel several morning trains.",
+          "example_vi": "Tuyết dày buộc công ty đường sắt hủy nhiều chuyến tàu buổi sáng.",
+          "img": "❌",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "neutral",
+          "usage": "Động từ nghĩa là hủy bỏ hoàn toàn một chuyến tàu/bay, sự kiện hay lịch hẹn đã đặt trước (khác với 'postpone' = hoãn sang hôm khác). Quá khứ: cancelled (UK) / canceled (US).",
+          "ieltsUse": "Listening Section 1/2 (thông báo hủy chuyến) & Speaking kể trải nghiệm đi lại không suôn sẻ.",
+          "pitfall": "Phân biệt 'cancel' (hủy luôn) với 'delay' (chậm trễ) và 'postpone' (dời sang ngày khác).",
+          "examples": [
+            {
+              "en": "Heavy snow forced the railway company to cancel several morning trains.",
+              "vi": "Tuyết dày buộc công ty đường sắt hủy nhiều chuyến tàu buổi sáng."
+            },
+            {
+              "en": "Passengers received a full refund after their flight was cancelled.",
+              "vi": "Hành khách được hoàn tiền đầy đủ sau khi chuyến bay bị hủy."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "cancel a flight / train",
+              "vi": "hủy chuyến bay / tàu"
+            },
+            {
+              "phrase": "cancellation fee",
+              "vi": "phí hủy vé"
+            }
+          ],
+          "synonyms": [
+            "call off",
+            "scrap"
+          ],
+          "antonyms": [],
+          "family": [
+            "cancellation (n)"
+          ]
+        },
+        {
+          "word": "commuter",
+          "ipa": "/kəˈmjuː.tər/",
+          "pos": "n",
+          "meaning": "người đi làm/đi học hằng ngày",
+          "example": "Millions of commuters travel into the city centre each weekday morning.",
+          "example_vi": "Hàng triệu người đi làm di chuyển vào trung tâm thành phố mỗi sáng ngày thường.",
+          "img": "🚉",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "academic",
+          "usage": "Danh từ chỉ người di chuyển đều đặn hằng ngày giữa nhà và nơi làm việc/học tập (thường đi quãng đường đáng kể vào thành phố). Rất chuẩn cho Writing Task 1 & 2 chủ đề giao thông.",
+          "ieltsUse": "Writing Task 1 (bảng 'Commuters in Houston, Texas') & Task 2 (giao thông đô thị).",
+          "pitfall": "Không nhầm 'commuter' (người đi làm hằng ngày) với 'tourist' (khách du lịch) hay 'computer' (máy tính)!",
+          "examples": [
+            {
+              "en": "Millions of commuters travel into the city centre each weekday morning.",
+              "vi": "Hàng triệu người đi làm di chuyển vào trung tâm thành phố mỗi sáng ngày thường."
+            },
+            {
+              "en": "Reliable metro schedules save daily commuters hours of stress every week.",
+              "vi": "Lịch tàu điện ổn định giúp người đi làm tiết kiệm hàng giờ căng thẳng mỗi tuần."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "daily commuters",
+              "vi": "người đi làm hằng ngày"
+            },
+            {
+              "phrase": "commuter train",
+              "vi": "tàu dành cho người đi làm"
+            }
+          ],
+          "synonyms": [
+            "daily traveller",
+            "regular passenger"
+          ],
+          "antonyms": [],
+          "family": [
+            "commute (v/n)",
+            "commuting (n)"
+          ]
+        },
+        {
+          "word": "congestion",
+          "ipa": "/kənˈdʒes.tʃən/",
+          "pos": "n [U]",
+          "meaning": "sự tắc nghẽn giao thông",
+          "example": "Building underground rail lines is the most effective way to ease traffic congestion.",
+          "example_vi": "Xây tuyến tàu điện ngầm là cách hiệu quả nhất để giảm tắc nghẽn giao thông.",
+          "synonyms": [
+            "gridlock",
+            "traffic jam",
+            "overcrowding"
+          ],
+          "img": "🚦",
+          "level": "B2",
+          "posVi": "Danh từ không đếm được",
+          "register": "academic",
+          "usage": "Danh từ không đếm được trang trọng hơn 'traffic jam', mô tả tình trạng đường phố bị quá tải xe cộ di chuyển cực chậm. Cụm hay dùng: traffic congestion, ease/relieve congestion, congestion charge.",
+          "ieltsUse": "Writing Task 2 (chủ đề kẹt xe đô thị — nâng band LR so với lặp lại 'traffic jam').",
+          "pitfall": "Không đếm được: KHÔNG viết 'a congestion' hay 'congestions' ✗ — dùng 'traffic congestion' hoặc 'a traffic jam'.",
+          "examples": [
+            {
+              "en": "Building underground rail lines is the most effective way to ease traffic congestion.",
+              "vi": "Xây tuyến tàu điện ngầm là cách hiệu quả nhất để giảm tắc nghẽn giao thông."
+            },
+            {
+              "en": "London introduced a congestion charge to discourage cars from entering the centre.",
+              "vi": "London áp dụng phí chống ùn tắc để hạn chế ô tô vào trung tâm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "ease traffic congestion",
+              "vi": "giảm bớt tắc nghẽn giao thông"
+            },
+            {
+              "phrase": "congestion charge",
+              "vi": "phí chống ùn tắc"
+            }
+          ],
+          "antonyms": [],
+          "family": [
+            "congested (adj)"
+          ]
+        },
+        {
+          "word": "convenience",
+          "ipa": "/kənˈviː.ni.əns/",
+          "pos": "n",
+          "meaning": "sự tiện lợi",
+          "example": "Many drivers choose private cars mainly for their door-to-door convenience.",
+          "example_vi": "Nhiều tài xế chọn ô tô cá nhân chủ yếu vì sự tiện lợi tận cửa.",
+          "img": "👌",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Danh từ chỉ sự tiện lợi, dễ dàng và tiết kiệm công sức. Đi với 'for the convenience of' hoặc 'door-to-door convenience' (tiện lợi tận cửa — lý do chính khiến người ta chuộng ô tô).",
+          "ieltsUse": "Writing Task 2 (so sánh sự tiện lợi của ô tô cá nhân / mua sắm online với mặt trái của chúng).",
+          "pitfall": "Phân biệt 'convenience' (danh từ) với 'convenient' (tính từ: It is convenient to..., KHÔNG viết 'I am convenient' ✗).",
+          "examples": [
+            {
+              "en": "Many drivers choose private cars mainly for their door-to-door convenience.",
+              "vi": "Nhiều tài xế chọn ô tô cá nhân chủ yếu vì sự tiện lợi tận cửa."
+            },
+            {
+              "en": "Contactless payment cards add huge convenience for busy train passengers.",
+              "vi": "Thẻ thanh toán không chạm mang lại sự tiện lợi lớn cho hành khách đi tàu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "door-to-door convenience",
+              "vi": "tiện lợi tận cửa"
+            },
+            {
+              "phrase": "for the convenience of",
+              "vi": "vì sự tiện lợi của"
+            }
+          ],
+          "synonyms": [
+            "ease",
+            "comfort",
+            "practicality"
+          ],
+          "antonyms": [],
+          "family": [
+            "convenient (adj)",
+            "inconvenient (adj)"
+          ]
+        },
+        {
+          "word": "convert",
+          "ipa": "/kənˈvɜːt/",
+          "pos": "v",
+          "meaning": "chuyển đổi (thành)",
+          "example": "The city plans to convert diesel buses into zero-emission electric vehicles.",
+          "example_vi": "Thành phố dự định chuyển đổi xe buýt dầu thành xe điện không khí thải.",
+          "img": "🔄",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "academic",
+          "usage": "Động từ chỉ việc chuyển đổi hình thức, công năng hoặc hệ thống sang một dạng mới (chuyển xe dầu sang xe điện, cải tạo nhà kho thành công viên). Luôn đi với giới từ 'into' (convert A into B).",
+          "ieltsUse": "Writing Task 1 Map ('the old factory was converted into apartments') & Task 2 (năng lượng xanh).",
+          "pitfall": "Dùng đúng giới từ 'into' (hoặc 'to'): 'convert old buses into electric ones'.",
+          "examples": [
+            {
+              "en": "The city plans to convert diesel buses into zero-emission electric vehicles.",
+              "vi": "Thành phố dự định chuyển đổi xe buýt dầu thành xe điện không khí thải."
+            },
+            {
+              "en": "An abandoned railway line was converted into a popular green cycling path.",
+              "vi": "Một tuyến đường sắt bỏ hoang đã được chuyển đổi thành đường xe đạp xanh."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "convert A into B",
+              "vi": "chuyển đổi A thành B"
+            },
+            {
+              "phrase": "be converted into",
+              "vi": "được cải tạo thành"
+            }
+          ],
+          "synonyms": [
+            "transform",
+            "adapt",
+            "turn into"
+          ],
+          "antonyms": [],
+          "family": [
+            "conversion (n)"
+          ]
+        },
+        {
+          "word": "destination",
+          "ipa": "/ˌdes.tɪˈneɪ.ʃən/",
+          "pos": "n",
+          "meaning": "điểm đến",
+          "example": "High-speed trains help passengers reach their destination quickly and safely.",
+          "example_vi": "Tàu cao tốc giúp hành khách đến đích nhanh chóng và an toàn.",
+          "img": "📍",
+          "level": "B1",
+          "posVi": "Danh từ đếm được",
+          "register": "neutral",
+          "usage": "Điểm đến cuối cùng của một chuyến đi hoặc hành trình (công sở, thành phố du lịch). Thường đi với động từ: reach / arrive at one's destination; tourist destination.",
+          "ieltsUse": "Speaking Part 1/2 (du lịch) & Writing Task 1/2 (giao thông, du lịch).",
+          "pitfall": "Phân biệt 'destination' (điểm đến) với 'destiny' (số phận, định mệnh).",
+          "examples": [
+            {
+              "en": "High-speed trains help passengers reach their destination quickly and safely.",
+              "vi": "Tàu cao tốc giúp hành khách đến đích nhanh chóng và an toàn."
+            },
+            {
+              "en": "Nepal has become an increasingly popular destination for mountain trekkers.",
+              "vi": "Nepal đã trở thành điểm đến ngày càng nổi tiếng với người leo núi."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "reach a destination",
+              "vi": "đến điểm đích"
+            },
+            {
+              "phrase": "tourist destination",
+              "vi": "điểm đến du lịch"
+            }
+          ],
+          "synonyms": [
+            "final stop",
+            "goal",
+            "target"
+          ],
+          "antonyms": [
+            "origin",
+            "point of departure"
+          ],
+          "family": [
+            "destined (adj)"
+          ]
+        },
+        {
+          "word": "environmentalist",
+          "ipa": "/ɪnˌvaɪ.rənˈmen.təl.ɪst/",
+          "pos": "n",
+          "meaning": "nhà bảo vệ môi trường",
+          "example": "Environmentalists urge governments to invest more in clean public transport.",
+          "example_vi": "Các nhà bảo vệ môi trường kêu gọi chính phủ đầu tư nhiều hơn vào giao thông công cộng sạch.",
+          "img": "🌱",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "academic",
+          "usage": "Danh từ chỉ nhà bảo vệ môi trường hoặc người tích cực vận động bảo vệ thiên nhiên. Rất hay dùng làm chủ ngữ trong Writing Task 2 để nêu góc nhìn ủng hộ giao thông xanh.",
+          "ieltsUse": "Writing Task 2 ('Environmentalists argue that...') & Reading chủ đề biến đổi khí hậu.",
+          "pitfall": "Cẩn thận chính tả dài: 'enviro-n-mental-ist' (đủ chữ 'n' giữa từ).",
+          "examples": [
+            {
+              "en": "Environmentalists urge governments to invest more in clean public transport.",
+              "vi": "Các nhà bảo vệ môi trường kêu gọi chính phủ đầu tư nhiều hơn vào giao thông công cộng sạch."
+            },
+            {
+              "en": "Many environmentalists warn that building wider roads only encourages more cars.",
+              "vi": "Nhiều nhà môi trường cảnh báo rằng mở rộng đường chỉ khiến xe ô tô tăng thêm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "environmentalists argue that",
+              "vi": "các nhà môi trường cho rằng"
+            },
+            {
+              "phrase": "environmental group",
+              "vi": "tổ chức môi trường"
+            }
+          ],
+          "synonyms": [
+            "conservationist",
+            "eco-activist"
+          ],
+          "antonyms": [],
+          "family": [
+            "environment (n)",
+            "environmental (adj)"
+          ]
+        },
+        {
+          "word": "facilities",
+          "ipa": "/fəˈsɪl.ə.tiz/",
+          "pos": "n plural",
+          "meaning": "cơ sở vật chất, tiện nghi",
+          "example": "Modern stations provide better facilities for cyclists and wheelchair users.",
+          "example_vi": "Nhà ga hiện đại cung cấp cơ sở vật chất tốt hơn cho xe đạp và người đi xe lăn.",
+          "img": "🏟️",
+          "level": "B1",
+          "posVi": "Danh từ số nhiều",
+          "register": "neutral",
+          "usage": "Thường dùng ở dạng số nhiều chỉ các tòa nhà, trang thiết bị hoặc dịch vụ được xây dựng cho một mục đích cụ thể (sports facilities, healthcare facilities, transport facilities).",
+          "ieltsUse": "Speaking Part 1/2 (miêu tả trường học, khu dân cư) & Writing Task 2 (đầu tư hạ tầng công cộng).",
+          "pitfall": "Khi nói chung về cơ sở vật chất, luôn thêm '-s' ('good facilities', động từ số nhiều 'are').",
+          "examples": [
+            {
+              "en": "Modern stations provide better facilities for cyclists and wheelchair users.",
+              "vi": "Nhà ga hiện đại cung cấp cơ sở vật chất tốt hơn cho xe đạp và người đi xe lăn."
+            },
+            {
+              "en": "Rural towns often lack the medical and leisure facilities found in major cities.",
+              "vi": "Thị trấn nông thôn thường thiếu cơ sở y tế và giải trí như ở thành phố lớn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "public facilities",
+              "vi": "cơ sở vật chất công cộng"
+            },
+            {
+              "phrase": "sports facilities",
+              "vi": "tiện nghi thể thao"
+            }
+          ],
+          "synonyms": [
+            "amenities",
+            "infrastructure",
+            "services"
+          ],
+          "antonyms": [],
+          "family": [
+            "facilitate (v)"
+          ]
+        },
+        {
+          "word": "forward-thinking",
+          "ipa": "/ˌfɔː.wədˈθɪŋ.kɪŋ/",
+          "pos": "adj",
+          "meaning": "có tầm nhìn xa, tiến bộ",
+          "example": "Forward-thinking planners design city streets for pedestrians and bikes first.",
+          "example_vi": "Nhà quy hoạch có tầm nhìn xa thiết kế đường phố ưu tiên người đi bộ và xe đạp trước.",
+          "img": "🔭",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "academic",
+          "usage": "Tính từ ghép mang nghĩa tích cực: có tầm nhìn xa, luôn chuẩn bị và lên kế hoạch cho tương lai (dùng cho chính phủ, nhà quy hoạch, công ty, chính sách).",
+          "ieltsUse": "Reading Complete IELTS Unit 3 & Writing Task 2 (khen ngợi chính sách đô thị bền vững).",
+          "pitfall": "Nhớ có dấu gạch nối khi đứng trước danh từ ('forward-thinking planners').",
+          "examples": [
+            {
+              "en": "Forward-thinking planners design city streets for pedestrians and bikes first.",
+              "vi": "Nhà quy hoạch có tầm nhìn xa thiết kế đường phố ưu tiên người đi bộ và xe đạp trước."
+            },
+            {
+              "en": "Forward-thinking cities are already replacing petrol buses with electric fleets.",
+              "vi": "Các thành phố có tầm nhìn xa đã bắt đầu thay xe buýt xăng bằng đội xe điện."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "forward-thinking policy",
+              "vi": "chính sách có tầm nhìn xa"
+            },
+            {
+              "phrase": "forward-thinking city",
+              "vi": "thành phố tiến bộ"
+            }
+          ],
+          "synonyms": [
+            "progressive",
+            "visionary",
+            "far-sighted"
+          ],
+          "antonyms": [],
+          "family": [
+            "think forward"
+          ]
+        },
+        {
+          "word": "funding",
+          "ipa": "/ˈfʌn.dɪŋ/",
+          "pos": "n [U]",
+          "meaning": "nguồn tài trợ, kinh phí",
+          "example": "Public rail networks require steady, long-term government funding.",
+          "example_vi": "Mạng lưới đường sắt công cộng đòi hỏi nguồn tài trợ ổn định, dài hạn từ chính phủ.",
+          "img": "💰",
+          "level": "B1",
+          "posVi": "Danh từ không đếm được",
+          "register": "academic",
+          "usage": "Danh từ không đếm được chỉ nguồn tiền tài trợ (thường từ chính phủ hoặc tổ chức) dành cho một dự án cụ thể như đường sắt, giáo dục, nghiên cứu. Trang trọng hơn 'money'.",
+          "ieltsUse": "Writing Task 2 (bàn về việc nhà nước nên chi ngân sách vào đường sắt hay đường bộ).",
+          "pitfall": "Không đếm được: không viết 'fundings' ✗ — dùng 'government funding' hoặc 'lack of funding'.",
+          "examples": [
+            {
+              "en": "Public rail networks require steady, long-term government funding.",
+              "vi": "Mạng lưới đường sắt công cộng đòi hỏi nguồn tài trợ ổn định, dài hạn từ chính phủ."
+            },
+            {
+              "en": "Without adequate funding, bus services quickly become unreliable.",
+              "vi": "Nếu không có kinh phí đầy đủ, dịch vụ xe buýt sẽ nhanh chóng kém tin cậy."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "government funding",
+              "vi": "nguồn vốn nhà nước"
+            },
+            {
+              "phrase": "provide funding for",
+              "vi": "cấp kinh phí cho"
+            }
+          ],
+          "synonyms": [
+            "finance",
+            "investment",
+            "subsidy"
+          ],
+          "antonyms": [],
+          "family": [
+            "fund (v/n)"
+          ]
+        },
+        {
+          "word": "increase capacity",
+          "ipa": "/ɪnˈkriːs kəˈpæs.ə.ti/",
+          "pos": "vp",
+          "meaning": "tăng sức chứa",
+          "example": "Running longer trains will increase capacity by 30 percent during peak hours.",
+          "example_vi": "Chạy đoàn tàu dài hơn sẽ tăng sức chứa thêm 30% vào giờ cao điểm.",
+          "img": "🚆",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "academic",
+          "usage": "Collocation chuyên ngành giao thông & hạ tầng: tăng sức chứa / năng lực phục vụ (số hành khách, số chuyến tàu hoặc công suất bệnh viện/trường học).",
+          "ieltsUse": "Reading Unit 3 & Writing Task 2 (giải pháp chống quá tải giờ cao điểm).",
+          "pitfall": "Đừng nhầm 'capacity' (sức chứa tối đa) với 'capability' (năng lực làm việc của con người).",
+          "examples": [
+            {
+              "en": "Running longer trains will increase capacity by 30 percent during peak hours.",
+              "vi": "Chạy đoàn tàu dài hơn sẽ tăng sức chứa thêm 30% vào giờ cao điểm."
+            },
+            {
+              "en": "Upgrading old signalling systems helps railways increase capacity without new tracks.",
+              "vi": "Nâng cấp hệ thống tín hiệu cũ giúp đường sắt tăng công suất mà không cần ray mới."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "increase rail capacity",
+              "vi": "tăng sức chứa đường sắt"
+            },
+            {
+              "phrase": "at full capacity",
+              "vi": "hoạt động hết công suất"
+            }
+          ],
+          "synonyms": [
+            "expand volume",
+            "boost passenger load"
+          ],
+          "antonyms": [],
+          "family": [
+            "capacity (n)"
+          ]
+        },
+        {
+          "word": "innovative",
+          "ipa": "/ˈɪn.ə.və.tɪv/",
+          "pos": "adj",
+          "meaning": "mang tính đổi mới, sáng tạo",
+          "example": "Bike-sharing schemes are an innovative solution to short urban trips.",
+          "example_vi": "Hệ thống chia sẻ xe đạp là giải pháp đổi mới cho các chuyến đi ngắn trong đô thị.",
+          "img": "💡",
+          "level": "B2",
+          "posVi": "Tính từ",
+          "register": "academic",
+          "usage": "Tính từ mô tả ý tưởng, công nghệ hoặc giải pháp mới mẻ, sáng tạo và mang lại hiệu quả thực tế cao. Nâng band rất tốt so với 'new' hoặc 'creative'.",
+          "ieltsUse": "Writing Task 2 (giải pháp giao thông, công nghệ) & Speaking Part 2 (miêu tả phát minh/ứng dụng).",
+          "pitfall": "Chú ý 2 chữ 'n': 'iNNovative' (/ˈɪn.ə.və.tɪv/).",
+          "examples": [
+            {
+              "en": "Bike-sharing schemes are an innovative solution to short urban trips.",
+              "vi": "Hệ thống chia sẻ xe đạp là giải pháp đổi mới cho các chuyến đi ngắn trong đô thị."
+            },
+            {
+              "en": "Innovative battery technology has made electric cars far more practical.",
+              "vi": "Công nghệ pin đột phá đã khiến ô tô điện thực tiễn hơn nhiều."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "innovative solution",
+              "vi": "giải pháp sáng tạo"
+            },
+            {
+              "phrase": "innovative technology",
+              "vi": "công nghệ đổi mới"
+            }
+          ],
+          "synonyms": [
+            "creative",
+            "groundbreaking",
+            "original"
+          ],
+          "antonyms": [
+            "conventional",
+            "traditional"
+          ],
+          "family": [
+            "innovate (v)",
+            "innovation (n)"
+          ]
+        },
+        {
+          "word": "off-peak",
+          "ipa": "/ˌɒfˈpiːk/",
+          "pos": "adj",
+          "meaning": "giờ thấp điểm",
+          "example": "Off-peak train tickets are significantly cheaper than morning rush-hour fares.",
+          "example_vi": "Vé tàu giờ thấp điểm rẻ hơn đáng kể so với giá vé giờ cao điểm buổi sáng.",
+          "img": "🕒",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "neutral",
+          "usage": "Tính từ chỉ khung giờ thấp điểm (khi lượng hành khách đi tàu/xe hoặc tiêu thụ điện ít nhất, ngược với 'rush hour / peak hours'). Thường đi kèm giá vé rẻ hơn.",
+          "ieltsUse": "Listening Section 1/2 (mua vé tàu) & Writing Task 2 (chính sách giãn giờ cao điểm).",
+          "pitfall": "Nhớ viết gạch nối 'off-peak' khi đứng trước danh từ (off-peak hours, off-peak tickets).",
+          "examples": [
+            {
+              "en": "Off-peak train tickets are significantly cheaper than morning rush-hour fares.",
+              "vi": "Vé tàu giờ thấp điểm rẻ hơn đáng kể so với giá vé giờ cao điểm buổi sáng."
+            },
+            {
+              "en": "Travelling off-peak lets passengers find a seat easily.",
+              "vi": "Đi lại vào giờ thấp điểm giúp hành khách dễ dàng tìm được chỗ ngồi."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "off-peak hours",
+              "vi": "giờ thấp điểm"
+            },
+            {
+              "phrase": "off-peak fares",
+              "vi": "giá vé giờ thấp điểm"
+            }
+          ],
+          "synonyms": [
+            "quiet periods",
+            "non-peak"
+          ],
+          "antonyms": [],
+          "family": [
+            "peak (n/adj)"
+          ]
+        },
+        {
+          "word": "on average",
+          "ipa": "/ɒn ˈæv.ər.ɪdʒ/",
+          "pos": "phrase",
+          "meaning": "trung bình",
+          "example": "On average, bus commuters spend 49 minutes travelling to work.",
+          "example_vi": "Trung bình người đi xe buýt tốn 49 phút di chuyển đi làm.",
+          "img": "➗",
+          "level": "B1",
+          "posVi": "Cụm từ học thuật",
+          "register": "academic",
+          "usage": "Cụm trạng ngữ dùng để nêu con số trung bình (đặt đầu câu có dấu phẩy hoặc giữa/cuối câu). Cực kỳ hay dùng trong Writing Task 1 khi bảng có cột 'Average distance / time / speed'.",
+          "ieltsUse": "Writing Task 1 (bảng giao thông Mỹ: 'On average, bus commuters spend 49 minutes...').",
+          "pitfall": "Luôn dùng giới từ 'on' ('on average', không viết 'in average' ✗).",
+          "examples": [
+            {
+              "en": "On average, bus commuters spend 49 minutes travelling to work.",
+              "vi": "Trung bình người đi xe buýt tốn 49 phút di chuyển đi làm."
+            },
+            {
+              "en": "Cyclists covered only four kilometres per trip on average.",
+              "vi": "Người đi xe đạp di chuyển trung bình chỉ bốn kilômét mỗi lượt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "on average",
+              "vi": "tính trung bình"
+            },
+            {
+              "phrase": "above / below average",
+              "vi": "trên / dưới mức trung bình"
+            }
+          ],
+          "synonyms": [
+            "typically",
+            "as a mean"
+          ],
+          "antonyms": [],
+          "family": [
+            "average (n/adj)"
+          ]
+        },
+        {
+          "word": "passenger",
+          "ipa": "/ˈpæs.ən.dʒər/",
+          "pos": "n",
+          "meaning": "hành khách",
+          "example": "A single train can carry hundreds of passengers safely and efficiently.",
+          "example_vi": "Một đoàn tàu duy nhất có thể chở hàng trăm hành khách an toàn và hiệu quả.",
+          "img": "🧍",
+          "level": "A2",
+          "posVi": "Danh từ đếm được",
+          "register": "neutral",
+          "usage": "Người đi trên phương tiện giao thông (xe buýt, tàu hỏa, máy bay, ô tô) nhưng KHÔNG phải người lái. Phân biệt rõ với 'driver' (tài xế) và 'pedestrian' (người đi bộ).",
+          "ieltsUse": "Writing Task 1/2 (giao thông công cộng) & Listening Section 1/2.",
+          "pitfall": "Chú ý chính tả 2 chữ 's' và đuôi '-er': 'paSSenger'.",
+          "examples": [
+            {
+              "en": "A single train can carry hundreds of passengers safely and efficiently.",
+              "vi": "Một đoàn tàu duy nhất có thể chở hàng trăm hành khách an toàn và hiệu quả."
+            },
+            {
+              "en": "Clear digital signs help rail passengers find the right platform quickly.",
+              "vi": "Biển báo điện tử rõ ràng giúp hành khách đi tàu tìm đúng sân ga nhanh chóng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "rail passengers",
+              "vi": "hành khách đi tàu"
+            },
+            {
+              "phrase": "passenger numbers",
+              "vi": "lượng hành khách"
+            }
+          ],
+          "synonyms": [
+            "traveller",
+            "rider",
+            "commuter"
+          ],
+          "antonyms": [
+            "driver",
+            "pilot"
+          ],
+          "family": [
+            "passage (n)"
+          ]
+        },
+        {
+          "word": "pedestrian",
+          "ipa": "/pəˈdes.tri.ən/",
+          "pos": "n",
+          "meaning": "người đi bộ",
+          "example": "Wide pavements and safe crossings protect pedestrians from fast vehicles.",
+          "example_vi": "Vỉa hè rộng và lối sang đường an toàn bảo vệ người đi bộ khỏi xe chạy nhanh.",
+          "img": "🚶",
+          "level": "B1",
+          "posVi": "Danh từ đếm được · Tính từ",
+          "register": "academic",
+          "usage": "Danh từ chỉ người đi bộ trên đường phố (cũng dùng làm tính từ: pedestrian zone = phố đi bộ, pedestrian crossing = vạch sang đường). Từ vựng chủ lực cho quy hoạch đô thị.",
+          "ieltsUse": "Writing Task 1 Map ('pedestrianised area') & Task 2 (an toàn giao thông đô thị).",
+          "pitfall": "Không dùng 'walker' khi nói về giao thông đường phố học thuật — dùng 'pedestrian'.",
+          "examples": [
+            {
+              "en": "Wide pavements and safe crossings protect pedestrians from fast vehicles.",
+              "vi": "Vỉa hè rộng và lối sang đường an toàn bảo vệ người đi bộ khỏi xe chạy nhanh."
+            },
+            {
+              "en": "Turning the main street into a pedestrian zone boosted local café sales.",
+              "vi": "Biến con phố chính thành phố đi bộ đã thúc đẩy doanh thu quán cà phê địa phương."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "pedestrian zone",
+              "vi": "khu phố đi bộ"
+            },
+            {
+              "phrase": "pedestrian safety",
+              "vi": "an toàn cho người đi bộ"
+            }
+          ],
+          "synonyms": [
+            "walker",
+            "foot traveller"
+          ],
+          "antonyms": [
+            "motorist",
+            "driver"
+          ],
+          "family": [
+            "pedestrianise (v)"
+          ]
+        },
+        {
+          "word": "privacy",
+          "ipa": "/ˈprɪv.ə.si/",
+          "pos": "n [U]",
+          "meaning": "sự riêng tư",
+          "example": "Some commuters value the privacy and quiet of travelling alone by car.",
+          "example_vi": "Một số người đi làm coi trọng sự riêng tư và yên tĩnh khi đi một mình bằng ô tô.",
+          "img": "🔒",
+          "level": "B2",
+          "posVi": "Danh từ không đếm được",
+          "register": "neutral",
+          "usage": "Danh từ không đếm được chỉ sự riêng tư, không gian cá nhân không bị làm phiền hoặc theo dõi. Rất hay dùng khi so sánh ưu điểm của ô tô riêng với tàu xe đông đúc, hoặc nói về dữ liệu mạng.",
+          "ieltsUse": "Writing Task 2 (giao thông cá nhân vs công cộng; quyền riêng tư trên Internet).",
+          "pitfall": "Không đếm được ('value privacy', không thêm 'a'). Anh–Anh đọc /ˈprɪv.ə.si/, Anh–Mỹ đọc /ˈpraɪ.və.si/.",
+          "examples": [
+            {
+              "en": "Some commuters value the privacy and quiet of travelling alone by car.",
+              "vi": "Một số người đi làm coi trọng sự riêng tư và yên tĩnh khi đi một mình bằng ô tô."
+            },
+            {
+              "en": "Smart city cameras raise concerns about citizens' personal privacy.",
+              "vi": "Camera thành phố thông minh làm dấy lên lo ngại về quyền riêng tư cá nhân."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "personal privacy",
+              "vi": "quyền riêng tư cá nhân"
+            },
+            {
+              "phrase": "protect privacy",
+              "vi": "bảo vệ sự riêng tư"
+            }
+          ],
+          "synonyms": [
+            "solitude",
+            "confidentiality"
+          ],
+          "antonyms": [
+            "publicity",
+            "exposure"
+          ],
+          "family": [
+            "private (adj)",
+            "privately (adv)"
+          ]
+        },
+        {
+          "word": "revolutionary",
+          "ipa": "/ˌrev.əˈluː.ʃən.ər.i/",
+          "pos": "adj",
+          "meaning": "mang tính cách mạng",
+          "example": "Driverless electric shuttles could bring a revolutionary change to city travel.",
+          "example_vi": "Xe buýt điện tự lái có thể mang lại thay đổi mang tính cách mạng cho giao thông đô thị.",
+          "img": "🚀",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "academic",
+          "usage": "Tính từ chỉ phát minh, ý tưởng hay công nghệ tạo ra bước ngoặt thay đổi hoàn toàn cách mọi người sống hoặc làm việc (mạnh hơn 'innovative').",
+          "ieltsUse": "Reading Unit 3/4 (phát minh giao thông & công nghệ) & Speaking Part 2 (thiết bị thay đổi cuộc sống).",
+          "pitfall": "Đừng dùng từ này cho những cải tiến nhỏ — chỉ dùng cho bước nhảy vọt thực sự lớn.",
+          "examples": [
+            {
+              "en": "Driverless electric shuttles could bring a revolutionary change to city travel.",
+              "vi": "Xe buýt điện tự lái có thể mang lại thay đổi mang tính cách mạng cho giao thông đô thị."
+            },
+            {
+              "en": "The invention of the smartphone was revolutionary in how humans communicate.",
+              "vi": "Sự ra đời của điện thoại thông minh mang tính cách mạng trong cách con người giao tiếp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "revolutionary technology",
+              "vi": "công nghệ mang tính cách mạng"
+            },
+            {
+              "phrase": "revolutionary idea",
+              "vi": "ý tưởng đột phá"
+            }
+          ],
+          "synonyms": [
+            "groundbreaking",
+            "transformative"
+          ],
+          "antonyms": [],
+          "family": [
+            "revolution (n)",
+            "revolutionise (v)"
+          ]
+        },
+        {
+          "word": "rush hour",
+          "ipa": "/ˈrʌʃ aʊər/",
+          "pos": "n",
+          "meaning": "giờ cao điểm",
+          "example": "Driving a car during rush hour is often slower than riding a bicycle.",
+          "example_vi": "Lái ô tô vào giờ cao điểm thường chậm hơn đi xe đạp.",
+          "img": "⏰",
+          "level": "B1",
+          "posVi": "Cụm danh từ cố định",
+          "register": "neutral",
+          "usage": "Khung giờ cao điểm buổi sáng và chiều tối khi mọi người đồng loạt đi làm và tan tầm, khiến đường sá và tàu xe đông nghịt nhất trong ngày.",
+          "ieltsUse": "Speaking Part 1/2 (giao thông thành phố) & Writing Task 2 (kẹt xe, giờ làm linh hoạt).",
+          "pitfall": "Đi với giới từ 'during' hoặc 'in' ('during rush hour', 'in the rush hour').",
+          "examples": [
+            {
+              "en": "Driving a car during rush hour is often slower than riding a bicycle.",
+              "vi": "Lái ô tô vào giờ cao điểm thường chậm hơn đi xe đạp."
+            },
+            {
+              "en": "Flexible working hours help reduce crowding on trains in the morning rush hour.",
+              "vi": "Giờ làm việc linh hoạt giúp giảm chen chúc trên tàu vào giờ cao điểm sáng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "during rush hour",
+              "vi": "trong giờ cao điểm"
+            },
+            {
+              "phrase": "rush-hour traffic",
+              "vi": "giao thông giờ cao điểm"
+            }
+          ],
+          "synonyms": [
+            "peak hours",
+            "peak times"
+          ],
+          "antonyms": [
+            "off-peak hours"
+          ],
+          "family": [
+            "rush (v/n)"
+          ]
+        },
+        {
+          "word": "smog",
+          "ipa": "/smɒɡ/",
+          "pos": "n [U]",
+          "meaning": "khói bụi ô nhiễm",
+          "example": "Heavy traffic causes thick smog in many rapidly growing cities.",
+          "example_vi": "Giao thông đông đúc gây khói bụi dày ở nhiều thành phố đang phát triển nhanh.",
+          "img": "🌫️",
+          "level": "B1",
+          "posVi": "Danh từ không đếm được",
+          "register": "neutral",
+          "usage": "Danh từ không đếm được (ghép từ 'smoke' + 'fog') chỉ lớp khói bụi ô nhiễm dày đặc bao phủ các thành phố lớn do khí thải xe cộ và nhà máy.",
+          "ieltsUse": "Writing Task 2 (ô nhiễm không khí đô thị, lý do cần giảm ô tô xăng) & Reading.",
+          "pitfall": "Không đếm được ('thick smog', không thêm '-s'). Đi với động từ 'cause smog' (KHÔNG viết 'make smog' ✗).",
+          "examples": [
+            {
+              "en": "Heavy traffic causes thick smog in many rapidly growing cities.",
+              "vi": "Giao thông đông đúc gây khói bụi dày ở nhiều thành phố đang phát triển nhanh."
+            },
+            {
+              "en": "Switching to electric buses has visibly reduced winter smog.",
+              "vi": "Chuyển sang xe buýt điện đã làm giảm rõ rệt khói bụi mùa đông."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "cause thick smog",
+              "vi": "gây ra khói bụi dày đặc"
+            },
+            {
+              "phrase": "urban smog",
+              "vi": "khói bụi đô thị"
+            }
+          ],
+          "synonyms": [
+            "air pollution",
+            "haze",
+            "fumes"
+          ],
+          "antonyms": [],
+          "family": [
+            "smoggy (adj)"
+          ]
+        },
+        {
+          "word": "toll",
+          "ipa": "/təʊl/",
+          "pos": "n",
+          "meaning": "phí cầu đường",
+          "example": "Charging a city-centre toll discourages unnecessary private car trips.",
+          "example_vi": "Thu phí vào trung tâm giúp hạn chế các chuyến ô tô cá nhân không cần thiết.",
+          "img": "🛣️",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "neutral",
+          "usage": "Phí cầu đường hoặc phí đi qua đường cao tốc/khu vực trung tâm (toll road, road toll). Còn có cụm hay 'take a toll on' (gây tổn hại lên sức khỏe/môi trường).",
+          "ieltsUse": "Writing Task 2 (giải pháp thu phí vào nội đô để giảm kẹt xe) & Listening.",
+          "pitfall": "Phân biệt 'toll' (phí đường/cầu) với 'fare' (tiền vé tàu/xe buýt) và 'fine' (tiền phạt vi phạm).",
+          "examples": [
+            {
+              "en": "Charging a city-centre toll discourages unnecessary private car trips.",
+              "vi": "Thu phí vào trung tâm giúp hạn chế các chuyến ô tô cá nhân không cần thiết."
+            },
+            {
+              "en": "Revenue from road tolls can be reinvested directly into public bus lanes.",
+              "vi": "Nguồn thu từ phí cầu đường có thể tái đầu tư thẳng vào làn xe buýt công cộng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "road toll",
+              "vi": "phí cầu đường"
+            },
+            {
+              "phrase": "charge a toll",
+              "vi": "thu phí đường bộ"
+            }
+          ],
+          "synonyms": [
+            "road fee",
+            "charge",
+            "levy"
+          ],
+          "antonyms": [],
+          "family": [
+            "toll-free (adj)"
+          ]
+        },
+        {
+          "word": "unwilling",
+          "ipa": "/ʌnˈwɪl.ɪŋ/",
+          "pos": "adj",
+          "meaning": "không sẵn lòng, miễn cưỡng",
+          "example": "Many drivers are unwilling to give up their cars unless trains are reliable.",
+          "example_vi": "Nhiều tài xế không sẵn lòng từ bỏ ô tô trừ khi tàu hỏa thật đáng tin cậy.",
+          "img": "🙅",
+          "level": "B1",
+          "posVi": "Tính từ",
+          "register": "academic",
+          "usage": "Tính từ diễn tả sự không sẵn lòng, miễn cưỡng làm điều gì đó. Cấu trúc chuẩn: be unwilling to + V nguyên mẫu (trang trọng hơn 'don't want to').",
+          "ieltsUse": "Writing Task 2 (phân tích rào cản khiến người dân ngại bỏ ô tô cá nhân hoặc ngại đổi thói quen).",
+          "pitfall": "Luôn đi với 'to + V' ('unwilling to give up'), không dùng V-ing.",
+          "examples": [
+            {
+              "en": "Many drivers are unwilling to give up their cars unless trains are reliable.",
+              "vi": "Nhiều tài xế không sẵn lòng từ bỏ ô tô trừ khi tàu hỏa thật đáng tin cậy."
+            },
+            {
+              "en": "Some companies remain unwilling to pay for employees' public transit passes.",
+              "vi": "Một số công ty vẫn miễn cưỡng chi trả vé giao thông công cộng cho nhân viên."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "be unwilling to change",
+              "vi": "không sẵn lòng thay đổi"
+            },
+            {
+              "phrase": "unwilling to pay",
+              "vi": "ngại chi trả"
+            }
+          ],
+          "synonyms": [
+            "reluctant",
+            "hesitant"
+          ],
+          "antonyms": [],
+          "family": [
+            "willing (adj)",
+            "unwillingness (n)"
+          ]
+        },
+        {
+          "word": "upgrade",
+          "ipa": "/ʌpˈɡreɪd/",
+          "pos": "v",
+          "meaning": "nâng cấp",
+          "example": "Authorities need to upgrade ageing railway stations to attract more riders.",
+          "example_vi": "Chính quyền cần nâng cấp các nhà ga đã cũ để thu hút thêm hành khách.",
+          "img": "⬆️",
+          "level": "B1",
+          "posVi": "Động từ",
+          "register": "neutral",
+          "usage": "Động từ (và danh từ) nghĩa là nâng cấp hạ tầng, thiết bị hoặc hệ thống lên phiên bản hiện đại, mạnh mẽ và tốt hơn. Rất hay dùng cho giao thông (upgrade railways) và công nghệ (upgrade software).",
+          "ieltsUse": "Writing Task 1 Map ('the dirt road was upgraded to a highway') & Task 2 (giải pháp hạ tầng).",
+          "pitfall": "Khi nói nâng cấp lên mức nào dùng 'upgrade A to B' (upgrade the road to a two-lane highway).",
+          "examples": [
+            {
+              "en": "Authorities need to upgrade ageing railway stations to attract more riders.",
+              "vi": "Chính quyền cần nâng cấp các nhà ga đã cũ để thu hút thêm hành khách."
+            },
+            {
+              "en": "By 2025, the narrow dirt track had been upgraded to a paved cycling lane.",
+              "vi": "Đến năm 2025, con đường đất hẹp đã được nâng cấp thành làn xe đạp trải nhựa."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "upgrade infrastructure",
+              "vi": "nâng cấp hạ tầng"
+            },
+            {
+              "phrase": "upgrade to",
+              "vi": "nâng cấp lên"
+            }
+          ],
+          "synonyms": [
+            "modernise",
+            "improve",
+            "renovate"
+          ],
+          "antonyms": [],
+          "family": [
+            "upgraded (adj)"
+          ]
+        },
+        {
+          "word": "vehicle",
+          "ipa": "/ˈviː.ə.kəl/",
+          "pos": "n",
+          "meaning": "phương tiện giao thông",
+          "example": "Electric vehicles produce zero exhaust emissions on city streets.",
+          "example_vi": "Xe điện không thải khí từ ống xả trên đường phố.",
+          "img": "🚙",
+          "level": "B1",
+          "posVi": "Danh từ",
+          "register": "academic",
+          "usage": "Danh từ bao quát mọi loại phương tiện giao thông có bánh (ô tô, xe buýt, xe tải, xe máy, xe đạp). Dùng để paraphrase tránh lặp từ 'car' trong Writing.",
+          "ieltsUse": "Writing Task 1 & 2 (electric vehicles, private vehicles, motor vehicles).",
+          "pitfall": "Chữ 'h' trong 'vehicle' hoàn toàn câm: phát âm /ˈviː.ə.kəl/ (không đọc 'vi-hai-cồ'!).",
+          "examples": [
+            {
+              "en": "Electric vehicles produce zero exhaust emissions on city streets.",
+              "vi": "Xe điện không thải khí từ ống xả trên đường phố."
+            },
+            {
+              "en": "Banning private vehicles from historic centres makes towns safer to walk in.",
+              "vi": "Cấm phương tiện cá nhân ở khu phố cổ giúp thị trấn an toàn hơn khi đi bộ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "electric vehicles",
+              "vi": "xe điện"
+            },
+            {
+              "phrase": "private vehicles",
+              "vi": "phương tiện cá nhân"
+            }
+          ],
+          "synonyms": [
+            "transport",
+            "automobile",
+            "conveyance"
+          ],
+          "antonyms": [],
+          "family": [
+            "vehicular (adj)"
+          ]
+        },
+        {
+          "word": "cause + Noun",
+          "ipa": "/kɔːz/",
+          "pos": "vp",
+          "meaning": "gây ra (khói bụi, tai nạn, tắc nghẽn)",
+          "example": "Too many private cars cause air pollution and severe traffic jams.",
+          "example_vi": "Quá nhiều xe cá nhân gây ô nhiễm không khí và tắc đường nghiêm trọng.",
+          "note": "Bẫy IELTS: cause + Danh từ (cause smog/accidents); KHÔNG viết 'cause people angry'.",
+          "img": "⚠️",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "academic",
+          "usage": "Quy tắc cốt lõi Unit 3: 'cause' đi trực tiếp với DANH TỪ (thường mang nghĩa tiêu cực như vấn đề, ô nhiễm, tai nạn, kẹt xe): cause smog, cause pollution, cause traffic congestion, cause accidents.",
+          "ieltsUse": "Writing Task 2 (trình bày nguyên nhân – hệ quả chính xác tuyệt đối, không nhầm với 'make').",
+          "pitfall": "Bẫy kinh điển thí sinh IELTS: KHÔNG viết 'cause people angry' ✗ (phải dùng 'make people angry'); 'cause' chỉ đi với Danh từ hoặc 'cause sb to V'.",
+          "examples": [
+            {
+              "en": "Too many private cars cause air pollution and severe traffic jams.",
+              "vi": "Quá nhiều xe cá nhân gây ô nhiễm không khí và tắc đường nghiêm trọng."
+            },
+            {
+              "en": "Careless driving during wet weather frequently causes road accidents.",
+              "vi": "Lái xe bất cẩn khi trời mưa thường xuyên gây ra tai nạn giao thông."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "cause pollution / smog",
+              "vi": "gây ô nhiễm / khói bụi"
+            },
+            {
+              "phrase": "cause traffic congestion",
+              "vi": "gây tắc nghẽn giao thông"
+            }
+          ],
+          "synonyms": [
+            "lead to",
+            "trigger",
+            "result in"
+          ],
+          "antonyms": [],
+          "family": [
+            "cause (n)"
+          ]
+        },
+        {
+          "word": "make + O + Adj",
+          "ipa": "/meɪk/",
+          "pos": "vp",
+          "meaning": "làm cho ai/cái gì trở nên (mệt, giận, không lành mạnh)",
+          "example": "Long train delays make commuters frustrated and late for work.",
+          "example_vi": "Tàu trễ lâu khiến người đi làm bực bội và trễ giờ làm.",
+          "note": "Bẫy IELTS: make + Tân ngữ + Tính từ (make people late / make transport popular).",
+          "img": "🔧",
+          "level": "B1",
+          "posVi": "Cụm động từ",
+          "register": "neutral",
+          "usage": "Quy tắc đối chiếu với 'cause': 'make' đi với TÂN NGỮ + TÍNH TỪ để diễn tả làm ai/cái gì rơi vào trạng thái nào đó (make people angry/tired/late, make cities unhealthy, make public transport more popular).",
+          "ieltsUse": "Writing Task 2 & Speaking (diễn đạt tác động lên con người và chất lượng sống cực tự nhiên).",
+          "pitfall": "Đừng dùng trạng từ sau 'make + O' ('make people angrily' ✗) — luôn dùng TÍNH TỪ ('make people angry').",
+          "examples": [
+            {
+              "en": "Long train delays make commuters frustrated and late for work.",
+              "vi": "Tàu trễ lâu khiến người đi làm bực bội và trễ giờ làm."
+            },
+            {
+              "en": "Lower ticket prices would make public transport much more popular.",
+              "vi": "Giá vé thấp hơn sẽ khiến giao thông công cộng phổ biến hơn nhiều."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "make cities unhealthy",
+              "vi": "khiến thành phố kém lành mạnh"
+            },
+            {
+              "phrase": "make it impossible",
+              "vi": "làm cho điều đó bất khả thi"
+            }
+          ],
+          "synonyms": [
+            "render",
+            "cause sb to feel"
+          ],
+          "antonyms": [],
+          "family": [
+            "maker (n)"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "u03-v-1",
+          "type": "match",
+          "q": "Ghép từ vựng giao thông cốt lõi với nghĩa tiếng Việt:",
+          "pairs": [
+            [
+              "commuter",
+              "người đi làm hằng ngày"
+            ],
+            [
+              "pedestrian",
+              "người đi bộ"
+            ],
+            [
+              "congestion",
+              "tắc nghẽn giao thông"
+            ],
+            [
+              "rush hour",
+              "giờ cao điểm"
+            ],
+            [
+              "toll",
+              "phí cầu đường"
+            ]
+          ],
+          "explanation": "5 từ cực kỳ hay gặp trong IELTS Reading & Writing chủ đề giao thông."
+        },
+        {
+          "id": "u03-v-2",
+          "type": "match",
+          "q": "Ghép từ vựng học thuật Unit 3 với nghĩa:",
+          "pairs": [
+            [
+              "innovative",
+              "mang tính đổi mới"
+            ],
+            [
+              "forward-thinking",
+              "có tầm nhìn xa"
+            ],
+            [
+              "increase capacity",
+              "tăng sức chứa"
+            ],
+            [
+              "unwilling",
+              "không sẵn lòng"
+            ],
+            [
+              "at a reduced price",
+              "với giá giảm"
+            ]
+          ],
+          "explanation": "Các cụm học thuật nâng band Lexical Resource cho Unit 3."
+        },
+        {
+          "id": "u03-v-3",
+          "type": "sort",
+          "q": "Phân biệt chuẩn IELTS: cụm nào đi với CAUSE (+ Danh từ) và cụm nào đi với MAKE (+ Tân ngữ + Tính từ)?",
+          "bins": [
+            "CAUSE + Noun",
+            "MAKE + O + Adj"
+          ],
+          "items": [
+            [
+              "___ smog and pollution",
+              0
+            ],
+            [
+              "___ people angry or tired",
+              1
+            ],
+            [
+              "___ traffic congestion",
+              0
+            ],
+            [
+              "___ cities unhealthy",
+              1
+            ],
+            [
+              "___ accidents and problems",
+              0
+            ],
+            [
+              "___ public transport more popular",
+              1
+            ]
+          ],
+          "explanation": "Quy tắc vàng: cause + Danh từ (cause smog, cause a traffic jam); make + O + Tính từ (make people late, make cities unhealthy)."
+        },
+        {
+          "id": "u03-v-4",
+          "type": "mcq",
+          "q": "The city plans to ___ old buses into electric ___ to reduce smog.",
+          "opts": [
+            "convert / vehicles",
+            "cancel / souvenirs",
+            "avoid / destinations",
+            "upgrade / privacy"
+          ],
+          "a": 0,
+          "explanation": "convert ... into ... (chuyển đổi thành); vehicles (phương tiện)."
+        },
+        {
+          "id": "u03-v-5",
+          "type": "mcq",
+          "q": "Travelling during ___ hours is cheaper because trains offer tickets ___.",
+          "opts": [
+            "off-peak / at a reduced price",
+            "rush hour / on average",
+            "developing / unwilling",
+            "revolutionary / funding"
+          ],
+          "a": 0,
+          "explanation": "off-peak (giờ thấp điểm) thường bán vé at a reduced price (giá giảm)."
+        },
+        {
+          "id": "u03-v-6",
+          "type": "mcq",
+          "q": "An ___ argues that governments need more ___ for public transport ___.",
+          "opts": [
+            "environmentalist / funding / facilities",
+            "passenger / smog / range",
+            "pedestrian / data / structure",
+            "commuter / competition / installation"
+          ],
+          "a": 0,
+          "explanation": "environmentalist (nhà bảo vệ môi trường), funding (nguồn tài trợ), facilities (cơ sở vật chất)."
+        },
+        {
+          "id": "u03-v-7",
+          "type": "mcq",
+          "q": "Which sentence uses \"cause\" and \"make\" CORRECTLY?",
+          "opts": [
+            "Traffic jams cause severe air pollution and make commuters exhausted.",
+            "Traffic jams make severe air pollution and cause commuters exhausted.",
+            "Traffic jams cause people angry during rush hour.",
+            "Traffic jams make serious accidents on wet roads."
+          ],
+          "a": 0,
+          "explanation": "Công thức vàng Unit 3: cause + Danh từ (cause pollution/smog/accidents) vs. make + Tân ngữ + Tính từ (make commuters exhausted/angry)."
+        },
+        {
+          "id": "u03-v-8",
+          "type": "fill",
+          "q": "Điền 1 từ (người đi bộ): More cities are creating ___ zones where cars are not allowed.",
+          "a": [
+            "pedestrian"
+          ],
+          "explanation": "pedestrian (n/adj): người đi bộ / dành cho người đi bộ (pedestrian zone)."
+        }
+      ]
+    },
+    "grammar": {
+      "title": "Sửa lỗi So sánh hơn / So sánh nhất",
+      "desc": "Sửa lỗi kinh điển (more better, bigest, second large) & quy tắc -er/-est",
+      "theory": [
+        {
+          "heading": "1. So sánh hơn & So sánh nhất (Comparatives & Superlatives)",
+          "summary": "Chìa khóa ghi điểm trong IELTS Writing Task 1 (so sánh bảng số liệu, tốc độ, chi phí, lượng khí thải).",
+          "rules": [
+            {
+              "label": "Tính từ ngắn (1 âm tiết / 2 âm tiết đuôi -y)",
+              "formula": "-er than / the -est  (KHÔNG bao giờ dùng kép \"more easier\" hoặc \"most biggest\")",
+              "good": "Cycling is cheaper and healthier than driving a private car.",
+              "bad": "Cycling is more cheaper and more healthy than driving."
+            },
+            {
+              "label": "Tính từ dài (≥ 2 âm tiết) & Trạng từ đuôi -ly",
+              "formula": "more + adj/adv + than  |  the most + adj/adv  (Nhấn mạnh: much / far / slightly + so sánh hơn)",
+              "good": "The metro is far more reliable and runs more smoothly than older buses.",
+              "bad": "The metro is reliabler and runs smoothlier than buses."
+            },
+            {
+              "label": "Bất quy tắc & Quy tắc chính tả",
+              "formula": "good→better→best · bad→worse→worst · far→farther/further→farthest · fit→fitter · hot→hottest · noisy→noisier",
+              "good": "Public buses had the worst delay rate, whereas trains were the fastest option.",
+              "bad": "Public buses had the baddest delay rate and were hoter in summer."
+            }
+          ],
+          "tip": "Mẹo Cambridge Grammar U11: Khi viết thứ hạng trong Task 1, nhớ thêm \"the\" trước số thứ tự: \"the second most common form of transport\" (KHÔNG bỏ \"the\" hoặc \"most\")."
+        },
+        {
+          "heading": "2. Phân biệt dễ nhầm: cause vs. make",
+          "summary": "Hai động từ này xuất hiện liên tục trong chủ đề Giao thông & Môi trường nhưng cấu trúc hoàn toàn khác nhau.",
+          "rules": [
+            {
+              "label": "cause + Noun (gây ra vấn đề/hiện tượng)",
+              "formula": "cause smog / air pollution / traffic congestion / accidents / delays",
+              "good": "Heavy private car use causes severe congestion and urban smog.",
+              "bad": "Heavy private car use makes severe congestion and accidents."
+            },
+            {
+              "label": "make + Object + Adjective (khiến ai/cái gì trở nên...)",
+              "formula": "make people angry / tired / stressed · make cities cleaner / healthier",
+              "good": "Long delays make passengers frustrated, while bike lanes make cities cleaner.",
+              "bad": "Long delays cause passengers frustrated."
+            }
+          ],
+          "tip": "Mẹo nhớ nhanh: Sau \"cause\" là DANH TỪ (thứ xấu xảy ra); sau \"make + O\" là TÍNH TỪ (trạng thái/cảm xúc)."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "u03-g-1",
+          "type": "spot",
+          "q": "Chạm phần sai và sửa lỗi so sánh kép:",
+          "s": "Trains are much more better than cars for long trips.",
+          "w": 3,
+          "fix": [
+            "better",
+            "best",
+            "more good"
+          ],
+          "a": 0,
+          "explanation": "'good' là bất quy tắc → 'better', không thêm 'more' phía trước."
+        },
+        {
+          "id": "u03-g-2",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi so sánh nhất:",
+          "s": "This is the second large railway station in the country.",
+          "w": 4,
+          "fix": [
+            "largest",
+            "more large",
+            "larger"
+          ],
+          "a": 0,
+          "explanation": "Thứ hạng 'the second + so sánh nhất' → 'the second largest'."
+        },
+        {
+          "id": "u03-g-3",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi chính tả so sánh hơn:",
+          "s": "Buses are noisyer than bicycles on busy streets.",
+          "w": 2,
+          "fix": [
+            "noisier",
+            "more noisy",
+            "noisiest"
+          ],
+          "a": 0,
+          "explanation": "Tính từ 2 âm tiết tận cùng -y đổi thành -ier: noisy → noisier."
+        },
+        {
+          "id": "u03-g-4",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi chính tả nhân đôi phụ âm:",
+          "s": "July is the hotest month for commuters in Texas.",
+          "w": 3,
+          "fix": [
+            "hottest",
+            "hotter",
+            "most hot"
+          ],
+          "a": 0,
+          "explanation": "1 nguyên âm + 1 phụ âm cuối → nhân đôi phụ âm: hot → hottest (big → biggest, fit → fitter)."
+        },
+        {
+          "id": "u03-g-5",
+          "type": "fill",
+          "q": "Viết dạng so sánh hơn của 'fit' và 'friendly' (cách nhau dấu cách):",
+          "a": [
+            "fitter friendlier"
+          ],
+          "explanation": "fit → fitter (nhân đôi t); friendly → friendlier (y → ier)."
+        },
+        {
+          "id": "u03-g-6",
+          "type": "mcq",
+          "q": "Chọn câu so sánh trạng từ ĐÚNG:",
+          "opts": [
+            "Commuters can get to work more quickly by train than by bus.",
+            "Commuters can get to work quicklier by train than by bus.",
+            "Commuters can get to work most quickly by train than by bus.",
+            "Commuters can get to work more quick by train than by bus."
+          ],
+          "a": 0,
+          "explanation": "Trạng từ đuôi -ly chia so sánh hơn: more + adv + than → more quickly than."
+        },
+        {
+          "id": "u03-g-7",
+          "type": "mcq",
+          "q": "Sửa cụm sai 'second common' và 'most great' thành cặp đúng:",
+          "opts": [
+            "second most common / greatest",
+            "second commoner / greattest",
+            "second more common / more great",
+            "second common / the great"
+          ],
+          "a": 0,
+          "explanation": "second most common (phổ biến thứ 2) và greatest (chỉ 1 chữ t, không viết greattest)."
+        },
+        {
+          "id": "u03-g-8",
+          "type": "mcq",
+          "q": "Chọn câu so sánh trạng từ ĐÚNG chuẩn IELTS Task 1:",
+          "opts": [
+            "The express train travels far more quickly than the local bus.",
+            "The express train travels far quicklier than the local bus.",
+            "The express train travels more fast than the local bus.",
+            "The express train travels most quickly than the local bus."
+          ],
+          "a": 0,
+          "explanation": "Trạng từ đuôi -ly dùng \"more + adv + than\" (more quickly than); lưu ý \"fast\" là trạng từ ngắn → \"faster than\" (không viết \"more fast\")."
+        }
+      ]
+    },
+    "writing": {
+      "task": "task1",
+      "subType": "table_compare",
+      "title": "Writing Task 1 · So sánh Bảng số liệu Giao thông",
+      "minWords": 150,
+      "timeMins": 20,
+      "prompt": "The table below gives information about commuting methods in a large US city, including the percentage of travellers, average age, and CO2 emissions per passenger. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "visual": {
+        "chart": {
+          "kind": "bar",
+          "title": "Tỷ lệ người đi làm theo phương tiện (%)",
+          "unit": "%",
+          "labels": [
+            "Car (driver)",
+            "Car (pass.)",
+            "Bus/Train",
+            "Cycle/Walk"
+          ],
+          "series": [
+            {
+              "name": "Tỷ lệ (%)",
+              "color": "#0f7b6c",
+              "values": [
+                48,
+                11,
+                37,
+                4
+              ]
+            }
+          ]
+        },
+        "table": {
+          "headers": [
+            "Phương tiện",
+            "Tỷ lệ đi làm",
+            "Tuổi trung bình",
+            "CO2 / người / ngày"
+          ],
+          "rows": [
+            [
+              "Car (driver)",
+              "48%",
+              "43 tuổi",
+              "0.32 kg"
+            ],
+            [
+              "Bus / Train",
+              "37%",
+              "39 tuổi",
+              "0.09 kg"
+            ],
+            [
+              "Car (passenger)",
+              "11%",
+              "44 tuổi",
+              "0.08 kg"
+            ],
+            [
+              "Cycle / Walk",
+              "4%",
+              "37 tuổi",
+              "0.00 kg"
+            ]
+          ]
+        }
+      },
+      "analysis": [
+        {
+          "label": "1. Nhóm dữ liệu theo tiêu chí",
+          "detail": "Bảng có 3 cột số liệu khác đơn vị (%, tuổi, kg CO2) → Nên chia 2 đoạn thân bài rõ ràng: Body 1 so sánh mức độ phổ biến (%) & tuổi trung bình; Body 2 so sánh lượng khí thải CO2."
+        },
+        {
+          "label": "2. Chọn các cực trị nổi bật",
+          "detail": "Phổ biến nhất & ô nhiễm nhất: lái ô tô riêng (48%, 0.32 kg); ít phổ biến nhất & sạch nhất: đạp xe/đi bộ (4%, 0 kg); lớn tuổi nhất: hành khách ô tô (44), trẻ nhất: đạp xe/đi bộ (37)."
+        },
+        {
+          "label": "3. Overview súc tích",
+          "detail": "Ô tô riêng chiếm ưu thế và thải CO2 cao nhất, trong khi phương tiện xanh (đi bộ/đạp xe) ít được dùng nhất dù không thải khí."
+        },
+        {
+          "label": "4. Ngôn ngữ so sánh Unit 3",
+          "detail": "Vận dụng so sánh hơn/nhất (the most popular, four times higher than, the youngest), while / whereas, On the other hand, By comparison."
+        }
+      ],
+      "modelAnswer": {
+        "wordCount": 169,
+        "paragraphs": [
+          {
+            "role": "Introduction (Paraphrase đề)",
+            "text": "The table compares four ways of commuting in a major US city in terms of traveller share, average commuter age, and daily carbon dioxide emissions per person.",
+            "highlights": [
+              {
+                "phrase": "in terms of",
+                "note": "Cụm liệt kê 3 tiêu chí của bảng rất tự nhiên và gọn."
+              }
+            ]
+          },
+          {
+            "role": "Overview (Tổng quan)",
+            "text": "Overall, driving a private car is both the most common mode of transport and by far the largest source of CO2 emissions. By comparison, cycling and walking are the least popular choices, yet they produce no pollution at all.",
+            "highlights": [
+              {
+                "phrase": "the most common mode of transport",
+                "note": "So sánh nhất chuẩn kết hợp từ vựng chủ đề Unit 3."
+              },
+              {
+                "phrase": "by far the largest source",
+                "note": "Nhấn mạnh khoảng cách cực lớn giữa 0.32 kg và các nhóm còn lại."
+              }
+            ]
+          },
+          {
+            "role": "Body 1 (Tỷ lệ sử dụng & Tuổi trung bình)",
+            "text": "Nearly half of all commuters (48%) drive themselves to work, while public transport is the second most popular option at 37%. Car passengers represent a much smaller share of 11%, whereas only 4% of travellers cycle or walk. Regarding age, cyclists and pedestrians are the youngest group on average at 37 years old, compared with 43 for car drivers and 44 for car passengers.",
+            "highlights": [
+              {
+                "phrase": "the second most popular option",
+                "note": "Cấu trúc xếp hạng thứ hai chuẩn ngữ pháp (đủ \"the\" + \"most\")."
+              },
+              {
+                "phrase": "on average",
+                "note": "Cụm từ khóa chính thức trong danh sách từ vựng Unit 3."
+              }
+            ]
+          },
+          {
+            "role": "Body 2 (Lượng khí thải CO2)",
+            "text": "In terms of environmental impact, car drivers release 0.32 kg of CO2 per day, which is more than three times higher than bus and train users (0.09 kg) and four times higher than car passengers (0.08 kg). On the other hand, those who cycle or walk generate zero emissions.",
+            "highlights": [
+              {
+                "phrase": "more than three times higher than",
+                "note": "So sánh bội số (0.32 vs 0.09) giúp bài Task 1 bứt phá Band điểm."
+              },
+              {
+                "phrase": "On the other hand,",
+                "note": "Từ nối tương phản mở câu rõ ràng."
+              }
+            ]
+          }
+        ]
+      },
+      "checklist": [
+        "Đạt tối thiểu 150 từ và có đoạn Overview nêu điểm nổi bật nhất?",
+        "Đã so sánh đủ cả 3 cột (tỷ lệ %, tuổi trung bình, lượng CO2) thay vì chỉ liệt kê từng dòng?",
+        "Dùng đúng dạng so sánh hơn/nhất (không lặp \"more easier\" hay bỏ \"the\" trước \"second most\")?",
+        "Sử dụng ít nhất 2 từ nối so sánh (while, whereas, On the other hand, By comparison)?",
+        "Dùng đúng thì Hiện tại đơn (vì bảng không ghi năm quá khứ)?"
+      ],
+      "outlineExercises": [
+        {
+          "id": "u03-w-1",
+          "type": "mcq",
+          "q": "Dựa vào bảng 'Travelling to work in one US city', nhận xét nào CHÍNH XÁC nhất?",
+          "table": {
+            "headers": [
+              "Phương tiện",
+              "Khoảng cách TB",
+              "Thời gian TB",
+              "Tốc độ TB"
+            ],
+            "rows": [
+              [
+                "Car (1 person)",
+                "17 km",
+                "33 phút",
+                "31 km/h"
+              ],
+              [
+                "Car (>1 person)",
+                "24 km",
+                "42 phút",
+                "34 km/h"
+              ],
+              [
+                "Cycle / Walk",
+                "4 km",
+                "20 phút",
+                "12 km/h"
+              ],
+              [
+                "Train / Bus",
+                "23 km",
+                "49 phút",
+                "28 km/h"
+              ]
+            ]
+          },
+          "opts": [
+            "Đi ô tô chung (>1 người) nhanh nhất (34 km/h) và đi xa nhất (24 km), trong khi đi bộ/xe đạp ngắn nhất (4 km) và tốn ít thời gian nhất (20 phút).",
+            "Tàu/xe buýt là phương tiện nhanh nhất và tốn ít thời gian nhất.",
+            "Đi ô tô 1 mình tốn nhiều thời gian hơn đi tàu/xe buýt.",
+            "Đi bộ/xe đạp có tốc độ trung bình cao hơn đi tàu/xe buýt."
+          ],
+          "a": 0,
+          "explanation": "So sánh đúng các cực trị: Car (>1) xa nhất & nhanh nhất; Cycle/Walk ngắn nhất & ít thời gian nhất; Train/Bus lâu nhất (49 phút)."
+        },
+        {
+          "id": "u03-w-2",
+          "type": "mcq",
+          "q": "Chọn câu Overview chuẩn nhất cho bảng trên:",
+          "opts": [
+            "Overall, for long distances, the quickest way to travel is by car with more than one person, while cycling or walking is the best option for short trips.",
+            "Overall, car 1 person is 17 km, car >1 person is 24 km, cycle is 4 km and train is 23 km.",
+            "In my opinion, everyone should buy a bicycle to protect the environment.",
+            "Train and bus take 49 minutes which is too slow for commuters."
+          ],
+          "a": 0,
+          "explanation": "Overview kết luận so sánh tổng quát theo mục đích (đi xa vs đi ngắn), không liệt kê hết số liệu và không nêu ý kiến chủ quan."
+        },
+        {
+          "id": "u03-w-3",
+          "type": "order",
+          "q": "Sắp xếp cấu trúc 5 đoạn mẫu của bài Task 1 So sánh bảng giao thông:",
+          "steps": [
+            "Para 1 (Intro): Paraphrase tiêu đề bảng (The table gives information about different means of transport...)",
+            "Para 2 (Distance): So sánh khoảng cách dài nhất vs ngắn nhất (dùng while / By comparison)",
+            "Para 3 (Time): So sánh thời gian di chuyển lâu nhất vs ít nhất",
+            "Para 4 (Speed): So sánh tốc độ nhanh nhất vs chậm nhất",
+            "Para 5 (Overview): Kết luận tổng quát phương tiện tối ưu cho chặng dài và chặng ngắn"
+          ],
+          "explanation": "Tách mỗi tiêu chí (Distance → Time → Speed) thành 1 đoạn nhỏ giúp bài cực kỳ mạch lạc."
+        },
+        {
+          "id": "u03-w-4",
+          "type": "mcq",
+          "q": "Cụm từ nào dùng ĐÚNG để đối chiếu 2 số liệu trong cùng 1 câu Task 1?",
+          "opts": [
+            "Cars accounted for 48% of trips, whereas cycling made up only 4%.",
+            "Cars accounted for 48% of trips, by comparison cycling made up only 4%.",
+            "Cars accounted for 48% of trips, however cycling made up only 4%.",
+            "Cars accounted for 48% of trips, on the other hand cycling made up only 4%."
+          ],
+          "a": 0,
+          "explanation": "Trong cùng 1 câu (sau dấu phẩy), dùng liên từ \"while\" hoặc \"whereas\". Còn \"By comparison,\", \"However,\", \"On the other hand,\" phải đứng đầu câu mới (sau dấu chấm)."
+        }
+      ]
+    },
+    "boss": {
+      "title": "Boss Chương 3: Trạm Kiểm Soát Cao Tốc",
+      "desc": "10 câu tổng hợp Unit 3 · Đạt ≥ 70% để hạ Boss",
+      "passRate": 0.7,
+      "items": [
+        {
+          "id": "u03-b-1",
+          "type": "mcq",
+          "q": "Chọn động từ đúng: Heavy traffic can ___ serious air pollution.",
+          "opts": [
+            "cause",
+            "make",
+            "convert",
+            "cancel"
+          ],
+          "a": 0,
+          "explanation": "cause + Noun (cause pollution)."
+        },
+        {
+          "id": "u03-b-2",
+          "type": "mcq",
+          "q": "Chọn động từ đúng: Long delays ___ passengers angry.",
+          "opts": [
+            "make",
+            "cause",
+            "aim",
+            "upgrade"
+          ],
+          "a": 0,
+          "explanation": "make + O + Adj (make passengers angry)."
+        },
+        {
+          "id": "u03-b-3",
+          "type": "mcq",
+          "q": "So sánh hơn và so sánh nhất của 'bad' là:",
+          "opts": [
+            "worse / the worst",
+            "badder / the baddest",
+            "more bad / the most bad",
+            "less / the least"
+          ],
+          "a": 0,
+          "explanation": "Bất quy tắc: bad → worse → the worst."
+        },
+        {
+          "id": "u03-b-4",
+          "type": "mcq",
+          "q": "Từ nào viết ĐÚNG chính tả?",
+          "opts": [
+            "biggest",
+            "bigest",
+            "lowwest",
+            "greattest"
+          ],
+          "a": 0,
+          "explanation": "big → biggest (nhân đôi g); lowest (1 w); greatest (1 t)."
+        },
+        {
+          "id": "u03-b-5",
+          "type": "mcq",
+          "q": "Từ nào nhấn trọng âm ở ÂM TIẾT THỨ 2?",
+          "opts": [
+            "exciting",
+            "motorbike",
+            "holiday",
+            "interesting"
+          ],
+          "a": 0,
+          "explanation": "ex'citing nhấn âm 2; 3 từ còn lại nhấn âm 1."
+        },
+        {
+          "id": "u03-b-6",
+          "type": "mcq",
+          "q": "'commuter' là ai?",
+          "opts": [
+            "Người đi làm/đi học hằng ngày bằng phương tiện",
+            "Người đi bộ trên vỉa hè",
+            "Khách du lịch mua quà lưu niệm",
+            "Nhà bảo vệ môi trường"
+          ],
+          "a": 0,
+          "explanation": "commuter: người đi làm hằng ngày."
+        },
+        {
+          "id": "u03-b-7",
+          "type": "mcq",
+          "q": "Sửa lỗi: 'Cycling is more easier than driving in rush hour.'",
+          "opts": [
+            "easier",
+            "more easy",
+            "easiest",
+            "most easier"
+          ],
+          "a": 0,
+          "explanation": "easy → easier (không dùng more easier)."
+        },
+        {
+          "id": "u03-b-8",
+          "type": "mcq",
+          "q": "'on average' có nghĩa là gì?",
+          "opts": [
+            "trung bình",
+            "với giá giảm",
+            "không sẵn lòng",
+            "có tầm nhìn xa"
+          ],
+          "a": 0,
+          "explanation": "on average: trung bình (rất hay dùng trong Task 1)."
+        },
+        {
+          "id": "u03-b-9",
+          "type": "mcq",
+          "q": "Từ nào chỉ 'quốc gia đang phát triển'?",
+          "opts": [
+            "developing countries",
+            "developed countries",
+            "forward-thinking countries",
+            "alternative countries"
+          ],
+          "a": 0,
+          "explanation": "developing (đang phát triển) vs developed (đã phát triển)."
+        },
+        {
+          "id": "u03-b-10",
+          "type": "mcq",
+          "q": "Cụm từ nối nào dùng để so sánh đối chiếu số liệu giữa 2 hàng trong Task 1?",
+          "opts": [
+            "By comparison / while",
+            "Because of / so",
+            "Firstly / Finally",
+            "In my opinion"
+          ],
+          "a": 0,
+          "explanation": "By comparison và while là công cụ đối chiếu cực mạnh cho Task 1."
+        }
+      ]
+    }
+  }
+}

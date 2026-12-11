@@ -27,7 +27,7 @@ export const MONTHLY_QUESTS = [
 ];
 
 // 1. Khối Tổng quan Từ vựng & Hành động chính (gọn 1 hàng 4 ô KPI + 2 nút CTA)
-export function vocabTopCardHTML({ totalWords, dueCount, freshCount, learned, inProgress, hard, lessonCount, activeLesson, sprintDone }) {
+export function vocabTopCardHTML({ totalWords, dueCount, freshCount, learned, inProgress, hard, lessonCount, activeLesson, band45Done = 0, band45Total = 16 }) {
   const toStudy = dueCount + freshCount;
   const pct = totalWords ? Math.round((learned / totalWords) * 100) : 0;
   return `
@@ -78,7 +78,7 @@ export function vocabTopCardHTML({ totalWords, dueCount, freshCount, learned, in
         ${toStudy ? `Ôn ngay (${toStudy}) →` : 'Ôn thêm →'}
       </button>
       <button class="btn td-v-sprint" id="openSprintToday">
-        ⚡ Cấp Tốc U1–4 <b>${sprintDone}/20</b>
+        🎯 Band 4–5 <b>${band45Done}/${band45Total}</b>
       </button>
     </div>
   </section>`;
