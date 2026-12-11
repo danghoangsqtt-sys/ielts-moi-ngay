@@ -905,7 +905,7 @@ body.zen main{padding-top:8px;padding-bottom:32px}
 .td-v-bar{height:6px;border-radius:999px;background:var(--gray-bg);overflow:hidden;border:1px solid var(--line)}
 .td-v-bar i{display:block;height:100%;background:linear-gradient(90deg,#2383e2,#40c463);border-radius:999px;transition:width .3s}
 .td-v-actions{display:flex;gap:8px;align-items:center}
-.td-v-cta{flex:1.25;min-height:38px;padding:6px 12px;font-size:.88rem;font-weight:600;border-radius:9px}
+.td-v-cta{flex:1;width:100%;min-height:42px;padding:8px 16px;font-size:.94rem;font-weight:700;border-radius:10px}
 .td-v-sprint{flex:1;min-height:38px;padding:6px 10px;font-size:.8rem;font-weight:600;border-radius:9px;border-color:color-mix(in srgb,var(--blue) 36%,transparent);color:var(--blue-tx);background:var(--blue-bg);white-space:nowrap}
 .td-v-sprint b{font-size:.74rem;padding:1px 6px;border-radius:999px;background:#fff;color:var(--blue-tx)}
 

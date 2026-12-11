@@ -4,7 +4,7 @@
 - **Milestone**: Từ v1.3 đến v2.0
 - **Current Phase**: Phase 21 — Nâng Cấp Bố Cục & Hệ Thống Thiết Kế Notion Light Bento (`v1.68.0` · Done)
 - **Current Task**: Hoàn tất 4/4 tasks (21.1–21.4), vượt 4/4 bộ kiểm thử tự động (`band45` 6/6, `dict` 6/6, `settings-hub` 5/5, `smoke` 11/11) & kiểm duyệt trực quan Desktop/Mobile
-- **Last Activity**: 2026-12-11 · Hoàn tất Phase 21 (`v1.68.0` · `ielts-v105`): nâng cấp toàn diện bố cục Notion Light Bento cho 5 màn hình + Sidebar Desktop tiện ích nhanh trên `feat/world3d`
+- **Last Activity**: 2026-12-11 · Hoàn tất `v1.68.1` (`ielts-v106`): tinh gọn thẻ Từ vựng trang Hôm nay còn 1 nút chính toàn chiều rộng `🚀 Khởi động học từ vựng ngay!`, gỡ nút Band 4–5 khỏi Hôm nay (tập trung duy nhất tại Kho bài)
 
 ## Progress Overview
 ```
@@ -31,7 +31,7 @@ Overall (40 tasks):                      [██████████] 100%
 
 ### Current Version
 ```
-1.68.0 (service worker ielts-v105, ASSET_CACHE ielts-assets-v7, POMO_AUDIO_CACHE ielts-pomo-audio-v1, schema v7, nhánh feat/world3d)
+1.68.1 (service worker ielts-v106, ASSET_CACHE ielts-assets-v7, POMO_AUDIO_CACHE ielts-pomo-audio-v1, schema v7, nhánh feat/world3d)
 ```
 
 ### Version History

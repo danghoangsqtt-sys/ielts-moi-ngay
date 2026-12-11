@@ -2,6 +2,10 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.68.1 · 2026-12-11
+- **Tinh gọn nút hành động chính trên thẻ Từ vựng trang Hôm nay (`js/today-ui.js`, `app.js`, `styles.css`, `js/intro-tour.js`, `sw.js`)**:
+  - Gỡ nút phụ `Ôn Band 4–5` khỏi thẻ Từ vựng trang **Hôm nay** (Band 4–5 đặt tập trung tại **Kho bài**) và thay bằng 1 nút chính toàn chiều rộng **`🚀 Khởi động học từ vựng ngay!`** dẫn thẳng vào phiên ôn SRS (`v1.68.1`, `ielts-v106`).
+
 ## 1.68.0 · 2026-12-11
 - **Nâng cấp toàn diện bố cục & hệ thống thiết kế Notion Light Bento cho 3 thiết bị (Phase 21 · `index.html`, `styles.css`, `app.js`, `js/balance.js`, `sw.js`)**:
   - **Nền & Khung ứng dụng**: Nền workspace ấm `#f7f7f5` trên Tablet/Desktop làm nổi bật thẻ trắng `#ffffff` viền mảnh & bóng nhẹ; bỏ các dải gradient cầu vồng gắt; chuyển thông báo `"Có bản mới"` (`.sw-update`) xuống góc dưới-phải không còn che tiêu đề trang.

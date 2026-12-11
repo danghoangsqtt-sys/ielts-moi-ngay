@@ -214,10 +214,6 @@ async function viewToday(el) {
   const disc = await disciplineState();
   PENDING_TEST = !!disc.pendingTest?.active;
   const nx = await nextStep();
-  const b45Meta = await getMeta('band45', null);
-  const b45DoneMap = b45Meta?.done || (await getMeta('sprintU14', { done: {} }))?.done || {};
-  const band45Done = Object.entries(b45DoneMap).filter(([k, x]) => ['vocab', 'grammar', 'writing', 'boss'].includes(k.split(':')[1]) && x && x.pass).length;
-  const band45Total = 40; // 10 Units × 4 mục (Từ vựng · Ngữ pháp · Viết · Boss Fight)
   const wordCards = cards.filter((c) => c.type !== 'grammar');
   const inProgress = wordCards.filter((c) => c.seen && (c.state === 'learning' || rungOf(c) < 3)).length;
   const lessonNames = [...new Set(wordCards.map((c) => c.lesson).filter(Boolean))];
@@ -253,7 +249,7 @@ async function viewToday(el) {
     ${pulseBarHTML()}
   </div>
   <div class="today-bento-top">
-    ${vocabTopCardHTML({ totalWords: wordCards.length, dueCount: due.length, freshCount: fresh.length, learned, inProgress, hard, lessonCount: lessonNames.length, activeLesson, band45Done, band45Total })}
+    ${vocabTopCardHTML({ totalWords: wordCards.length, dueCount: due.length, freshCount: fresh.length, learned, inProgress, hard, lessonCount: lessonNames.length, activeLesson })}
     ${githubHeatmapHTML(log, streak(log), { weeks: state.todayGhWeeks || null })}
   </div>
   ${disc.pendingTest?.active ? `<div class="callout red" id="retBanner" style="cursor:pointer;align-items:center"><div class="ci">🚨</div><div class="grow small"><b>Bắt buộc kiểm tra trí nhớ!</b> Bạn đã bỏ học ${disc.pendingTest.missedDays || 1} ngày. Làm ${R.testCount} câu (đạt ≥ ${Math.round(R.testPass * 100)}%); trượt bị phạt nặng -${Math.round(R.testFailStatPct * 100)}% chỉ số, -${R.testFailGold} 🪙, -${R.testFailExp} EXP. <i>Thưởng mới đang tạm khoá tới khi làm xong.</i></div><button class="btn danger" style="flex:none;align-self:center" id="goRet">Thi ngay</button></div>` : ''}
@@ -279,7 +275,6 @@ async function viewToday(el) {
   </div>
   </div>`;
   $('#tdStudyNow') && ($('#tdStudyNow').onclick = () => go('review'));
-  $('#openSprintToday') && ($('#openSprintToday').onclick = () => go('library', 'band45', 'Ôn Tập Trung Band 4–5'));
   $('#ghToggleWeeks') && ($('#ghToggleWeeks').onclick = () => {
     const cur = state.todayGhWeeks || (window.innerWidth < 560 ? 14 : 20);
     state.todayGhWeeks = cur === 14 ? 20 : 14;
