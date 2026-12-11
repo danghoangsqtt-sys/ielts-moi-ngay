@@ -19,13 +19,25 @@ const POMO_DEFAULT = {
 };
 
 const SCENES = {
-  day: { video: './img/pomodoro/study-loop.mp4', poster: './img/pomodoro/study-poster.webp' },
-  night: { video: './img/pomodoro/study-night-loop.mp4', poster: './img/pomodoro/study-night-poster.webp' },
+  portrait: {
+    day: { video: './img/pomodoro/study-loop.mp4', poster: './img/pomodoro/study-poster.webp' },
+    night: { video: './img/pomodoro/study-night-loop.mp4', poster: './img/pomodoro/study-night-poster.webp' },
+  },
+  landscape: {
+    day: { video: './img/pomodoro/study-land-loop.mp4', poster: './img/pomodoro/study-land-poster.webp' },
+    night: { video: './img/pomodoro/study-land-night-loop.mp4', poster: './img/pomodoro/study-land-night-poster.webp' },
+  },
 };
+const isLandscapeView = () => window.innerWidth > window.innerHeight && window.innerWidth >= 640;
 function resolveSceneKey(pref = 'auto') {
   if (pref === 'day' || pref === 'night') return pref;
   const h = new Date().getHours();
   return (h >= 18 || h < 6) ? 'night' : 'day';
+}
+function pickSceneMedia(pref = 'auto') {
+  const key = resolveSceneKey(pref);
+  const ori = isLandscapeView() ? 'landscape' : 'portrait';
+  return { key, ori, ...SCENES[ori][key] };
 }
 
 const WEATHERS = [
@@ -49,6 +61,7 @@ let tickId = 0;
 let wakeLock = null;
 let customBgUrl = '';
 let onCloseCb = null;
+let onResizeCb = null;
 
 async function reqWakeLock() {
   try {
@@ -67,6 +80,11 @@ function relWakeLock() {
 export function closePomodoro() {
   if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
   if (tickId) { clearInterval(tickId); tickId = 0; }
+  if (onResizeCb) {
+    window.removeEventListener('resize', onResizeCb);
+    window.removeEventListener('orientationchange', onResizeCb);
+    onResizeCb = null;
+  }
   relWakeLock();
   stopAllAudio();
   if (customBgUrl) {
@@ -139,8 +157,8 @@ export async function openPomodoro({ onClose } = {}) {
   };
 
   const reduceMotionInit = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const initSceneKey = resolveSceneKey(st.scene);
-  const initScene = SCENES[initSceneKey];
+  const initScene = pickSceneMedia(st.scene);
+  let lastOri = initScene.ori;
   const root = document.createElement('div');
   root.className = 'pomo-overlay';
   root.id = 'pomoOverlay';
@@ -264,11 +282,11 @@ export async function openPomodoro({ onClose } = {}) {
   }
 
   function applyScene(showToast = false) {
-    const key = resolveSceneKey(st.scene);
-    const sc = SCENES[key];
+    const sc = pickSceneMedia(st.scene);
+    lastOri = sc.ori;
     const btn = $r('#pomoSceneBtn');
     const ic = st.scene === 'day' ? '☀️' : st.scene === 'night' ? '🌙' : '🌓';
-    const label = st.scene === 'day' ? 'Cảnh Ban ngày' : st.scene === 'night' ? 'Cảnh Buổi tối' : `Tự động (${key === 'night' ? 'Buổi tối' : 'Ban ngày'})`;
+    const label = st.scene === 'day' ? 'Cảnh Ban ngày' : st.scene === 'night' ? 'Cảnh Buổi tối' : `Tự động (${sc.key === 'night' ? 'Buổi tối' : 'Ban ngày'})`;
     if (btn) { btn.textContent = ic; btn.title = label; btn.classList.toggle('active', st.scene !== 'auto'); }
     if (bgPoster) { bgPoster.src = sc.poster; bgPoster.hidden = false; }
     if (bgVid && !reduceMotionInit) {
@@ -528,6 +546,15 @@ export async function openPomodoro({ onClose } = {}) {
   initParticles();
   rafId = requestAnimationFrame(drawFx);
 
+  onResizeCb = () => {
+    if (!activeRoot) return;
+    resizeFx();
+    const curOri = isLandscapeView() ? 'landscape' : 'portrait';
+    if (curOri !== lastOri && !customBgUrl) applyScene(false);
+  };
+  window.addEventListener('resize', onResizeCb);
+  window.addEventListener('orientationchange', onResizeCb);
+
   // Gắn sự kiện điều khiển
   $r('#pomoClose').onclick = () => {
     if (running && !confirm('Đồng hồ Pomodoro đang chạy. Bạn muốn dừng và thoát không?')) return;
@@ -714,6 +741,7 @@ export async function openPomodoro({ onClose } = {}) {
   };
 
   $r('#pomoSceneBtn').onclick = () => {
+    if (customBgUrl) { try { URL.revokeObjectURL(customBgUrl); } catch {} customBgUrl = ''; }
     const order = ['auto', 'day', 'night'];
     st.scene = order[(order.indexOf(st.scene || 'auto') + 1) % order.length];
     saveSt();

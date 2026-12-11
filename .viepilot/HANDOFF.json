@@ -14,8 +14,8 @@
   ],
   "current_phase": "18-cai-dat-hinh-nen-pomodoro",
   "current_task": "done",
-  "status": "v1.64.3_ready",
-  "next_action": "Da hoan tat v1.64.3 (ielts-v98): them video Pomodoro buoi toi study-night-loop.mp4 (146 KB) + tu dong chuyen Sang/Toi theo gio may. Cho xac nhan day main.",
+  "status": "v1.64.4_ready",
+  "next_action": "Da hoan tat v1.64.4 (ielts-v99): them 2 video Pomodoro kho ngang 16:9 (Ban ngay 461KB & Buoi toi 434KB) tu dong chuyen theo man hinh doc/ngang va bo cuc HUD ngang cho Tablet/Desktop. Cho xac nhan day main.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",

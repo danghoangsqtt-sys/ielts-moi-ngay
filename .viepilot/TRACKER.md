@@ -4,7 +4,7 @@
 - **Milestone**: Từ v1.3 đến v2.0
 - **Current Phase**: Phase 18 — Nâng Cấp Toàn Diện Trang Cài Đặt: Hub Menu Gọn, Studio Hình Nền Từ Vựng (6 Bước) & Đồng Hồ Pomodoro Lofi Dọc (`v1.64.0` · Done)
 - **Current Task**: Hoàn tất 4/4 tasks (18.1–18.4), PASS 5/5 settings-hub.mjs & 11/11 smoke.mjs trên 390×844
-- **Last Activity**: 2026-12-11 · Hoàn tất `v1.64.3` (`ielts-v98`): thêm video Pomodoro buổi tối (`146 KB`) + tự động chuyển Sáng/Tối theo giờ máy (`🌓 / ☀️ / 🌙`) trên `feat/world3d`
+- **Last Activity**: 2026-12-11 · Hoàn tất `v1.64.4` (`ielts-v99`): bổ sung 2 video Pomodoro khổ ngang `16:9` (Ban ngày `461 KB` & Buổi tối `434 KB`) tự động chuyển theo hướng màn hình trên `feat/world3d`
 
 ## Progress Overview
 ```
@@ -27,7 +27,7 @@ Overall (29 tasks):                      [█████████░] 90%
 
 ### Current Version
 ```
-1.64.3 (service worker ielts-v98, ASSET_CACHE ielts-assets-v6, POMO_AUDIO_CACHE ielts-pomo-audio-v1, schema v7, nhánh feat/world3d)
+1.64.4 (service worker ielts-v99, ASSET_CACHE ielts-assets-v6, POMO_AUDIO_CACHE ielts-pomo-audio-v1, schema v7, nhánh feat/world3d)
 ```
 
 ### Version History

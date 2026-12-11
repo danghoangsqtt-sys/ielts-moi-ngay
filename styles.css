@@ -1203,3 +1203,12 @@ body.zen main{padding-top:8px;padding-bottom:32px}
 .pomo-voc-ipa{font-weight:400;font-size:.78rem;color:rgba(31,35,40,.6)}
 .pomo-voc-m{font-size:.82rem;color:rgba(31,35,40,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pomo-voc-btn{width:32px;height:32px;border-radius:8px;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.75);color:#1f2328;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center}
+@media (min-width:720px) and (orientation:landscape){
+  .pomo-ui{max-width:1160px;padding:calc(16px + var(--safe-t)) 24px calc(18px + var(--safe-b))}
+  .pomo-music{flex:0 1 420px}
+  .pomo-playlist{left:24px;right:auto;width:390px}
+  .pomo-vol-pop{align-self:flex-start;width:320px}
+  .pomo-ring-box{width:min(264px,46vh)}
+  .pomo-bottom{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:16px}
+  .pomo-note{width:min(320px,36vw);flex:none}
+}

@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.64.4 · 2026-12-11
+- **Video Pomodoro khổ ngang 16:9 riêng cho Máy tính bảng ngang & Máy tính (`img/pomodoro/study-land-loop.mp4`, `study-land-night-loop.mp4`, `js/pomodoro.js`, `styles.css`, `sw.js`)**:
+  - Tối ưu 2 video khổ ngang 10s (`3.72 MB` & `3.80 MB`) xuống **`461 KB`** (Ban ngày) và **`434 KB`** (Buổi tối) kèm poster WebP (`41 KB` & `39 KB`), bỏ luồng tiếng thừa `-an`.
+  - Tự động chọn video **dọc `9:16`** trên điện thoại và **ngang `16:9`** trên máy tính bảng xoay ngang / máy tính (tự chuyển mượt khi xoay màn hình hoặc đổi kích thước cửa sổ); bố cục HUD ngang gọn 2 góc đáy để lộ trọn cảnh học tập.
+  - Lưu đệm on-demand trong `ASSET_CACHE` (hỗ trợ `Range / 206` trong `sw.js` `ielts-v99`) để điện thoại không tải thừa video ngang.
+
 ## 1.64.3 · 2026-12-11
 - **Chế độ Cảnh Sáng / Buổi Tối / Tự Động cho Đồng hồ Pomodoro (`img/pomodoro/study-night-loop.mp4`, `img/pomodoro/study-night-poster.webp`, `js/pomodoro.js`, `sw.js`)**:
   - Nén tối ưu `video buoi toi poromodo.gif` (`3.26 MB`) → **`study-night-loop.mp4` (`146 KB`, giảm 95.5%)** + poster WebP (`43 KB`), cache offline 100% trong `sw.js` (`ielts-v98`).

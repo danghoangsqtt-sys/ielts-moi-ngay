@@ -202,15 +202,29 @@ try {
   })()`);
   assert(pomoInit.open && pomoInit.posterOk && pomoInit.videoOk && pomoInit.time === '25:00' && pomoInit.goal.includes('Band 7.0'), 'Pomodoro khởi tạo lỗi: ' + JSON.stringify(pomoInit));
 
-  // Thử đổi cảnh Tự động -> Ban ngày -> Buổi tối
+  // Thử đổi cảnh Tự động -> Ban ngày -> Buổi tối (dọc 390x844)
   await cdp.eval(`document.querySelector('#pomoSceneBtn')?.click()`);
   await sleep(250);
   const daySrc = await cdp.eval(`document.querySelector('#pomoVid')?.src || ''`);
-  assert(daySrc.includes('study-loop.mp4'), 'Đổi cảnh Ban ngày lỗi: ' + daySrc);
+  assert(daySrc.includes('study-loop.mp4'), 'Đổi cảnh Ban ngày (dọc) lỗi: ' + daySrc);
   await cdp.eval(`document.querySelector('#pomoSceneBtn')?.click()`);
   await sleep(250);
   const nightSrc = await cdp.eval(`document.querySelector('#pomoVid')?.src || ''`);
-  assert(nightSrc.includes('study-night-loop.mp4'), 'Đổi cảnh Buổi tối lỗi: ' + nightSrc);
+  assert(nightSrc.includes('study-night-loop.mp4'), 'Đổi cảnh Buổi tối (dọc) lỗi: ' + nightSrc);
+
+  // Kiểm tra tự chuyển sang video khổ ngang 16:9 trên Máy tính bảng/Máy tính (1024x640)
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1024, height: 640, deviceScaleFactor: 1, mobile: false });
+  await sleep(350);
+  const landNight = await cdp.eval(`document.querySelector('#pomoVid')?.src || ''`);
+  assert(landNight.includes('study-land-night-loop.mp4'), 'Chưa tự đổi sang video Buổi tối ngang: ' + landNight);
+  await cdp.eval(`document.querySelector('#pomoSceneBtn')?.click(); document.querySelector('#pomoSceneBtn')?.click();`); // night -> auto -> day
+  await sleep(300);
+  const landDay = await cdp.eval(`document.querySelector('#pomoVid')?.src || ''`);
+  assert(landDay.includes('study-land-loop.mp4'), 'Chưa tự đổi sang video Ban ngày ngang: ' + landDay);
+  await checkNoOverflow('Pomodoro khổ ngang 1024x640');
+  // Trả về khung điện thoại 390x844
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  await sleep(250);
 
   // Chỉnh giờ +5 -> 30:00, đổi thời tiết, chuyển thẻ Từ yếu, bật nhạc offline, chạy 1s rồi dừng & đóng
   await cdp.eval(`document.querySelector('[data-adj="5"]')?.click()`);

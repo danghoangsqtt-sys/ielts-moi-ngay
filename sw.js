@@ -1,5 +1,5 @@
 // Service worker: chạy offline + thông báo Từ vựng Màn hình khóa tương tác (Phase 9 · v1.53.0).
-const VERSION = 'ielts-v98';
+const VERSION = 'ielts-v99';
 // Gói hình game lưu ở kho riêng: đổi mã app (VERSION) không phải tải lại hình. Sửa hình thì tăng số này.
 const ASSET_CACHE = 'ielts-assets-v6';
 // Kho âm thanh Neural HD & nhạc Lofi Pomodoro lưu bền vững qua các bản cập nhật app
@@ -73,6 +73,11 @@ self.addEventListener('fetch', (e) => {
   if (url.pathname.includes('/assets/audio/pomo/')) {
     if (req.headers.has('range')) { e.respondWith(serveRange(req, POMO_AUDIO_CACHE)); return; }
     e.respondWith(caches.open(POMO_AUDIO_CACHE).then(async (cache) => (await cache.match(req.url)) || fetch(req).then((res) => { if (res.ok) cache.put(req.url, res.clone()); return res; })));
+    return;
+  }
+  if (url.pathname.includes('/img/pomodoro/study-land-')) {
+    if (req.headers.has('range')) { e.respondWith(serveRange(req, ASSET_CACHE)); return; }
+    e.respondWith(caches.open(ASSET_CACHE).then(async (cache) => (await cache.match(req.url)) || fetch(req).then((res) => { if (res.ok) cache.put(req.url, res.clone()); return res; })));
     return;
   }
   if (req.headers.has('range')) {
