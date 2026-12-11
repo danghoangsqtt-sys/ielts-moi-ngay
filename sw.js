@@ -1,5 +1,5 @@
 // Service worker: chạy offline + thông báo Từ vựng Màn hình khóa tương tác (Phase 9 · v1.53.0).
-const VERSION = 'ielts-v75';
+const VERSION = 'ielts-v76';
 // Gói hình game lưu ở kho riêng: đổi mã app (VERSION) không phải tải lại hình. Sửa hình thì tăng số này.
 const ASSET_CACHE = 'ielts-assets-v3';
 // Kho âm thanh Neural HD lưu bền vững qua các bản cập nhật app
@@ -39,6 +39,10 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
   if ((url.pathname.includes('/assets/') && !url.pathname.endsWith('.json')) || url.pathname.includes('/img/hero/female/')) {
     e.respondWith(caches.open(ASSET_CACHE).then(async (cache) => (await cache.match(req)) || fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()); return res; })));
+    return;
+  }
+  if (url.pathname.endsWith('/manifest.webmanifest')) {
+    e.respondWith(caches.open(VERSION).then((cache) => fetch(req).then((res) => { if (res.ok) cache.put('./manifest.webmanifest', res.clone()); return res; }).catch(() => cache.match('./manifest.webmanifest'))));
     return;
   }
   const key = req.mode === 'navigate' ? './index.html' : req;

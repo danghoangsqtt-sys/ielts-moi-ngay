@@ -2954,6 +2954,7 @@ async function viewGallery(el) {
 /* ---------------- Khởi động ---------------- */
 async function boot() {
   printBanner();
+  try { screen.orientation?.unlock?.(); } catch { }
   try { await navigator.storage?.persist?.(); } catch { }
   await migrate(); // nâng cấp cấu trúc dữ liệu cũ theo schemaVersion (idempotent)
   S = await settings(); setSpeechSettings(S);

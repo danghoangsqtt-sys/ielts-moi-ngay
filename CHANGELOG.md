@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.55.1 · 2026-12-11
+- **Sửa dứt điểm lỗi WebAPK trên máy tính bảng Android bị khóa dọc (`manifest.webmanifest`, `index.html`, `sw.js`, `app.js`)**:
+  - Bỏ hẳn trường `"orientation"` trong `manifest.webmanifest` để Android WebAPK dùng `SCREEN_ORIENTATION_UNSPECIFIED` (xoay tự do theo cảm biến & bàn phím ngang).
+  - Chuyển `manifest.webmanifest` sang chiến lược **Network-First** trong `sw.js` (`ielts-v76`) và đổi link trong `index.html` thành `./manifest.webmanifest?v=2` để phá cache WebAPK cũ.
+  - Gọi an toàn `screen.orientation?.unlock?.()` lúc khởi động `boot()`.
+
 ## 1.55.0 · 2026-12-11
 - **Mở khóa xoay ngang & Tối ưu giao diện Máy tính bảng (`manifest.webmanifest`, `styles.css`, `world3d.css`, `js/world3d.js`, `app.js`)** (`BUG-15`, `ENH-14`):
   - Đổi `"orientation": "portrait"` → `"orientation": "any"` trong `manifest.webmanifest` để PWA cài trên máy tính bảng Android xoay ngang tự nhiên.
