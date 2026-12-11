@@ -2,13 +2,14 @@
 import { all, getMeta, setMeta, settings } from './db.js';
 import { speak } from './speech.js';
 import { esc, dstr, pad, toast, haptic } from './utils.js';
-import { POMO_TRACKS, getAudioState, startTrack, toggleAudio, setVolume, duckAudio, loadCustomAudio, playChime, stopAllAudio } from './pomo-audio.js';
+import { POMO_TRACKS, getAudioState, startTrack, toggleAudio, setVolume, duckAudio, loadCustomAudio, playChime, stopAllAudio, setAudioChangeHandler, setRepeatOne } from './pomo-audio.js';
 
 const POMO_DEFAULT = {
   workMin: 25,
   breakMin: 5,
   weather: 'firefly', // off | rain | snow | leaf | firefly
-  track: 'lofi',
+  track: '01-morning-piano',
+  repeatOne: false,
   volume: 0.45,
   noteColor: 'cream', // cream | sage | rose | white
   sessionsTotal: 0,
@@ -91,6 +92,8 @@ export async function openPomodoro({ onClose } = {}) {
   const S = await settings();
   const saved = await getMeta('pomodoro', null);
   const st = { ...POMO_DEFAULT, ...(saved || {}), byDay: { ...(saved?.byDay || {}) } };
+  if (!POMO_TRACKS.some((t) => t.id === st.track)) st.track = POMO_DEFAULT.track;
+  setRepeatOne(!!st.repeatOne);
   const allCards = (await all('cards')).filter((c) => c.front && c.back && c.type !== 'grammar');
   const weakPool = allCards.filter((c) => c.hard || (c.weak || 0) > 0 || (c.lapses || 0) > 0);
   const vocabPool = weakPool.length ? weakPool : allCards;
@@ -103,6 +106,7 @@ export async function openPomodoro({ onClose } = {}) {
   let endAt = 0;
   let presetOpen = false;
   let volOpen = false;
+  let listOpen = false;
   let noteOpen = true;
   let noteTab = 'goal'; // goal | vocab
   let vocabIdx = vocabPool.length ? Math.floor(Math.random() * vocabPool.length) : 0;
@@ -113,6 +117,7 @@ export async function openPomodoro({ onClose } = {}) {
       breakMin: st.breakMin,
       weather: st.weather,
       track: st.track,
+      repeatOne: !!st.repeatOne,
       volume: st.volume,
       noteColor: st.noteColor,
       sessionsTotal: st.sessionsTotal,
@@ -137,11 +142,11 @@ export async function openPomodoro({ onClose } = {}) {
     <div class="pomo-top">
       <div class="pomo-music">
         <button type="button" class="pomo-m-btn" id="pomoAudioToggle" aria-label="Bật hoặc tắt nhạc nền">▶</button>
-        <div class="pomo-m-meta">
-          <div class="pomo-m-sub" id="pomoTrackSub">Nhạc nền offline</div>
-          <div class="pomo-m-name" id="pomoTrackName">🎹 Lofi Piano êm</div>
-        </div>
-        <button type="button" class="pomo-m-ic" id="pomoNextTrack" title="Đổi nhạc nền" aria-label="Đổi nhạc nền">⏭</button>
+        <button type="button" class="pomo-m-meta pomo-m-pick" id="pomoListBtn" title="Mở danh sách 14 bản nhạc & âm thanh">
+          <span class="pomo-m-sub" id="pomoTrackSub">Danh sách nhạc Lofi ▾</span>
+          <span class="pomo-m-name" id="pomoTrackName">🎹 Phím Đàn Buổi Sáng</span>
+        </button>
+        <button type="button" class="pomo-m-ic" id="pomoNextTrack" title="Bài tiếp theo" aria-label="Bài tiếp theo">⏭</button>
         <button type="button" class="pomo-m-ic" id="pomoVolBtn" title="Âm lượng" aria-label="Âm lượng">🎚️</button>
         <label class="pomo-m-ic" title="Chọn file MP3 từ máy" aria-label="Chọn file MP3 từ máy">📁<input type="file" id="pomoMp3In" accept="audio/*" hidden></label>
         <label class="pomo-m-ic" title="Chọn video hoặc GIF dọc từ máy" aria-label="Chọn video nền">🎬<input type="file" id="pomoVidIn" accept="video/*,image/gif,image/webp" hidden></label>
@@ -152,6 +157,22 @@ export async function openPomodoro({ onClose } = {}) {
     <div class="pomo-vol-pop" id="pomoVolPop" hidden>
       <span class="small">🔊 Âm lượng</span>
       <input type="range" id="pomoVolRange" min="0" max="1" step="0.05" value="${st.volume}">
+      <button type="button" class="pomo-rep-btn ${st.repeatOne ? 'active' : ''}" id="pomoRepBtn" title="Lặp 1 bài hoặc tự chuyển bài">${st.repeatOne ? '🔂 Lặp 1' : '🔁 Chuyển'}</button>
+    </div>
+
+    <div class="pomo-playlist" id="pomoPlaylist" hidden>
+      <div class="pomo-pl-head">
+        <b>🎵 Nhạc Lofi &amp; Âm thanh tập trung (14)</b>
+        <button type="button" class="pomo-pl-x" id="pomoPlClose" aria-label="Đóng danh sách">✕</button>
+      </div>
+      <div class="pomo-pl-sec">Nhạc Lofi &amp; Piano (3–6 phút · tự lưu offline sau lần nghe đầu)</div>
+      <div class="pomo-pl-list">
+        ${POMO_TRACKS.filter((t) => t.kind === 'mp3').map((t) => `<button type="button" class="pomo-pl-item" data-tid="${t.id}"><span>${t.icon}</span><b class="grow">${esc(t.name)}</b><small>${t.dur}</small></button>`).join('')}
+      </div>
+      <div class="pomo-pl-sec">Âm thanh thiên nhiên &amp; Tiếng ồn tập trung (0 KB · offline ngay)</div>
+      <div class="pomo-pl-list">
+        ${POMO_TRACKS.filter((t) => t.kind === 'synth').map((t) => `<button type="button" class="pomo-pl-item" data-tid="${t.id}"><span>${t.icon}</span><b class="grow">${esc(t.name)}</b><small>${t.dur}</small></button>`).join('')}
+      </div>
     </div>
 
     <div class="pomo-center">
@@ -236,16 +257,22 @@ export async function openPomodoro({ onClose } = {}) {
 
   function updateMusicUI() {
     const a = getAudioState();
+    if (a.track && a.track !== 'custom' && a.track !== st.track && POMO_TRACKS.some((t) => t.id === a.track)) {
+      st.track = a.track;
+      saveSt();
+    }
     const tr = POMO_TRACKS.find((t) => t.id === st.track) || POMO_TRACKS[0];
     $r('#pomoAudioToggle').textContent = a.playing ? '⏸' : '▶';
     if (st.track === 'custom' && a.customName) {
-      $r('#pomoTrackSub').textContent = 'Nhạc MP3 cá nhân';
+      $r('#pomoTrackSub').textContent = 'Nhạc MP3 cá nhân ▾';
       $r('#pomoTrackName').textContent = '🎵 ' + a.customName;
     } else {
-      $r('#pomoTrackSub').textContent = a.playing ? 'Đang phát offline' : 'Nhạc nền offline';
+      $r('#pomoTrackSub').textContent = `${a.playing ? 'Đang phát' : 'Danh sách (14)'} · ${tr.dur} ▾`;
       $r('#pomoTrackName').textContent = `${tr.icon} ${tr.name}`;
     }
+    root.querySelectorAll('[data-tid]').forEach((b) => b.classList.toggle('active', b.dataset.tid === st.track));
   }
+  setAudioChangeHandler(() => { if (activeRoot) updateMusicUI(); });
 
   function updateNoteUI() {
     const card = $r('#pomoNoteCard');
@@ -489,14 +516,42 @@ export async function openPomodoro({ onClose } = {}) {
     updateMusicUI();
   };
 
+  $r('#pomoListBtn').onclick = () => {
+    listOpen = !listOpen;
+    if (listOpen) { volOpen = false; $r('#pomoVolPop').hidden = true; }
+    $r('#pomoPlaylist').hidden = !listOpen;
+    haptic(8);
+  };
+  $r('#pomoPlClose').onclick = () => { listOpen = false; $r('#pomoPlaylist').hidden = true; };
+  root.querySelectorAll('[data-tid]').forEach((b) => {
+    b.onclick = async () => {
+      st.track = b.dataset.tid;
+      await saveSt();
+      await startTrack(st.track, st.volume);
+      listOpen = false;
+      $r('#pomoPlaylist').hidden = true;
+      haptic(8);
+      updateMusicUI();
+    };
+  });
+
   $r('#pomoVolBtn').onclick = () => {
     volOpen = !volOpen;
+    if (volOpen) { listOpen = false; $r('#pomoPlaylist').hidden = true; }
     $r('#pomoVolPop').hidden = !volOpen;
   };
   $r('#pomoVolRange').oninput = (e) => {
     st.volume = +e.target.value;
     setVolume(st.volume);
     saveSt();
+  };
+  $r('#pomoRepBtn').onclick = () => {
+    st.repeatOne = !st.repeatOne;
+    setRepeatOne(st.repeatOne);
+    $r('#pomoRepBtn').classList.toggle('active', st.repeatOne);
+    $r('#pomoRepBtn').textContent = st.repeatOne ? '🔂 Lặp 1' : '🔁 Chuyển';
+    saveSt();
+    haptic(8);
   };
 
   $r('#pomoMp3In').onchange = async (e) => {

@@ -215,7 +215,15 @@ try {
   await sleep(250);
   const vocTxt = await cdp.eval(`document.querySelector('#pomoNoteBody')?.textContent || ''`);
   assert(vocTxt.trim().length > 2, 'Thẻ Từ yếu trong Pomodoro trống');
-  await cdp.eval(`document.querySelector('#pomoAudioToggle')?.click()`);
+  await cdp.eval(`document.querySelector('#pomoListBtn')?.click()`);
+  await sleep(250);
+  const plCount = await cdp.eval(`document.querySelectorAll('#pomoPlaylist [data-tid]').length`);
+  assert(plCount === 14, 'Danh sách nhạc Pomodoro phải đủ 14 kênh (10 Lofi + 4 âm thanh): ' + plCount);
+  await cdp.eval(`document.querySelector('[data-tid="02-after-school-rain"]')?.click()`);
+  await sleep(300);
+  await cdp.eval(`document.querySelector('#pomoListBtn')?.click()`);
+  await sleep(200);
+  await cdp.eval(`document.querySelector('[data-tid="white"]')?.click()`);
   await sleep(250);
   await cdp.eval(`document.querySelector('#pomoNextTrack')?.click()`);
   await sleep(250);

@@ -19,7 +19,7 @@ Web app tĩnh (HTML + JS, không cần máy chủ, không cần build). Dữ li�
 
 Tác giả: **Lê Bá Đăng Hoàng · DHsystem** (0343019101). Trang học tập phục vụ cộng đồng và giải trí. Bản quyền trí tuệ và ý tưởng thuộc về tác giả, xem [LICENSE](LICENSE).
 
-## Bản hiện tại (1.64.1): Hub Cài đặt 6 nhóm, Studio Hình nền Từ vựng 6 bước, Pomodoro Lofi dọc & Bento Dashboard
+## Bản hiện tại (1.64.2): Hub Cài đặt 6 nhóm, Studio Hình nền Từ vựng 6 bước, Pomodoro Lofi (10 bản nhạc CC0 + Tiếng ồn trắng) & Bento Dashboard
 - **Trang Cài đặt gọn kiểu Notion & Học thụ động (v1.64.0–1.64.1)**: Hub 6 nhóm kèm Hồ sơ học tập (tên, mục tiêu IELTS), giới hạn thẻ ôn/ngày, nút chọn nhanh tốc độ đọc, công tắc âm thanh/rung; **Studio Hình nền Từ vựng 6 bước** (Canvas 2D offline 100%, font viết tay tiếng Việt SIL OFL, mặc định có IPA, 4 kiểu vẽ, nút tạo nhanh 1 chạm & nhắc `07:00`); **Đồng hồ Pomodoro Lofi dọc `9:16`** (video lặp nhân vật chính + chú Shiba ngồi học nén gọn 173 KB, 5 hiệu ứng thời tiết 60fps, nhạc nền Web Audio offline 0 KB + chọn MP3 cá nhân, thẻ mini Mục tiêu / Từ yếu).
 - **Màn hình Loading mở màn hoạt ảnh & Hướng dẫn Spotlight 6 bước**: hoạt ảnh WebP nhân vật chính đuổi theo chú chó Shiba ngoạm cuốn sổ (`199 KB`, chạy mượt mọi máy kể cả iOS tiết kiệm pin).
 - **Từ vựng Màn hình khóa & Thông báo thông minh**: biểu tượng monochrome nền trong suốt (`icons/badge-96.png` hình cuốn sách mở + chữ `I`), hiển thị trực tiếp từ vựng (IPA, nghĩa, ví dụ) xen kẽ nhắc 3 phiên học Sáng/Chiều/Tối ngay trên màn hình khóa kèm nút **`🔄 Từ khác`**, **`✅ Đã nhớ`** và chế độ **📌 Ghim thẻ từ màn hình khóa**.

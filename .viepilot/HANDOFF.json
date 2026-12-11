@@ -14,8 +14,8 @@
   ],
   "current_phase": "18-cai-dat-hinh-nen-pomodoro",
   "current_task": "done",
-  "status": "v1.64.1_ready",
-  "next_action": "Da hoan tat v1.64.1 (ielts-v96, ielts-assets-v6): Hub Cai Dat 6 nhom, Studio Hinh nen Tu vung 6 buoc, Pomodoro Lofi doc dung video study-loop.mp4 (173 KB), Loading hoat anh splash-loop.webp (199 KB) va SW ho tro Range 206. Cho xac nhan day main.",
+  "status": "v1.64.2_ready",
+  "next_action": "Da hoan tat v1.64.2 (ielts-v97): them 10 ban nhac Lofi/Piano/Mua CC0 (3-6 phut) + Tieng on trang + Playlist 14 kenh cho Pomodoro va kho dem offline POMO_AUDIO_CACHE. Cho nguoi hoc thu nghiem & xac nhan day main.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",

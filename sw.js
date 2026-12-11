@@ -1,9 +1,10 @@
 // Service worker: chạy offline + thông báo Từ vựng Màn hình khóa tương tác (Phase 9 · v1.53.0).
-const VERSION = 'ielts-v96';
+const VERSION = 'ielts-v97';
 // Gói hình game lưu ở kho riêng: đổi mã app (VERSION) không phải tải lại hình. Sửa hình thì tăng số này.
 const ASSET_CACHE = 'ielts-assets-v6';
-// Kho âm thanh Neural HD lưu bền vững qua các bản cập nhật app
+// Kho âm thanh Neural HD & nhạc Lofi Pomodoro lưu bền vững qua các bản cập nhật app
 const TTS_CACHE = 'ielts-tts-v1';
+const POMO_AUDIO_CACHE = 'ielts-pomo-audio-v1';
 const BADGE_ICON = './icons/badge-96.png';
 // Mô hình 3D: lưu sẵn vào kho hình lúc cài (thiếu mới tải), không tải lại mỗi lần đổi VERSION
 const MODELS = [
@@ -33,14 +34,18 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== ASSET_CACHE && k !== TTS_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== ASSET_CACHE && k !== TTS_CACHE && k !== POMO_AUDIO_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
-async function serveRange(req) {
+async function serveRange(req, cacheName = VERSION) {
   const range = req.headers.get('range');
-  const cache = await caches.open(VERSION);
+  const cache = await caches.open(cacheName);
   let res = await cache.match(req.url, { ignoreVary: true });
-  if (!res) res = await fetch(req);
+  if (!res) {
+    const net = await fetch(req.url);
+    if (net.ok) cache.put(req.url, net.clone());
+    res = net;
+  }
   if (!range || !res.ok) return res;
   const buf = await res.arrayBuffer();
   const m = /bytes=(\d+)-(\d*)/.exec(range);
@@ -54,7 +59,7 @@ async function serveRange(req) {
     status: 206,
     statusText: 'Partial Content',
     headers: {
-      'Content-Type': res.headers.get('Content-Type') || 'video/mp4',
+      'Content-Type': res.headers.get('Content-Type') || (req.url.endsWith('.mp3') ? 'audio/mpeg' : 'video/mp4'),
       'Content-Range': `bytes ${start}-${end}/${buf.byteLength}`,
       'Accept-Ranges': 'bytes',
       'Content-Length': String(slice.byteLength),
@@ -65,8 +70,13 @@ async function serveRange(req) {
 self.addEventListener('fetch', (e) => {
   const req = e.request; const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
+  if (url.pathname.includes('/assets/audio/pomo/')) {
+    if (req.headers.has('range')) { e.respondWith(serveRange(req, POMO_AUDIO_CACHE)); return; }
+    e.respondWith(caches.open(POMO_AUDIO_CACHE).then(async (cache) => (await cache.match(req.url)) || fetch(req).then((res) => { if (res.ok) cache.put(req.url, res.clone()); return res; })));
+    return;
+  }
   if (req.headers.has('range')) {
-    e.respondWith(serveRange(req));
+    e.respondWith(serveRange(req, VERSION));
     return;
   }
   if ((url.pathname.includes('/assets/') && !url.pathname.endsWith('.json')) || url.pathname.includes('/img/hero/female/')) {

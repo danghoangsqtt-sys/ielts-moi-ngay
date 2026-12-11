@@ -2,6 +2,13 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.64.2 · 2026-12-11
+- **Thư viện 10 bản nhạc Lofi/Piano/Mưa (3–6 phút · CC0 Public Domain) + Tiếng ồn trắng cho Pomodoro (`assets/audio/pomo/*.mp3`, `js/pomo-audio.js`, `js/pomodoro.js`, `sw.js`)**:
+  - Bổ sung 10 bản nhạc nền chất lượng cao 100% CC0 từ *Open Lo-Fi* (chuẩn hoá `-16 LUFS`, 64 kbps stereo, dài 3:04–5:55): *Phím Đàn Buổi Sáng, Cơn Mưa Sau Giờ Học, Vở Ghi Chép & Cà Phê, Góc Thư Viện Yên Tĩnh, Đèn Lồng & Mưa Đêm, Tách Trà Sương Sớm, Bên Lò Sưởi Ấm, Những Giờ Trôi Nhẹ, Ánh Đèn Bàn Đêm Khuya, Mùa Thu Ngoài Cửa Sổ*.
+  - Bổ sung thêm kênh **⚪ Tiếng Ồn Trắng Dịu (White Noise)** bên cạnh *Tiếng mưa thuần*, *Lửa trại thuần*, *Tiếng ồn nâu* (Web Audio 0 KB offline).
+  - Thêm bảng chọn danh sách 14 bài ngay trong thanh nhạc Pomodoro kèm nút **`🔁 Chuyển bài / 🔂 Lặp 1 bài`**.
+  - Kho đệm riêng `POMO_AUDIO_CACHE` (`ielts-pomo-audio-v1`, `sw.js` `ielts-v97`) tự lưu đệm offline từng bài sau lần nghe đầu tiên (không làm nặng lần cài app ban đầu) và hỗ trợ `Range / 206` cho iOS Safari.
+
 ## 1.64.1 · 2026-12-11
 - **Tích hợp 2 hoạt ảnh chính thức cho Màn hình Loading & Đồng hồ Pomodoro (`img/splash-loop.webp`, `img/pomodoro/study-loop.mp4`, `js/intro-tour.js`, `js/pomodoro.js`, `sw.js`, `README.md`)**:
   - Chuyển đổi tối ưu `video for loading.gif` (`1.99 MB`) → **`img/splash-loop.webp` (`199 KB`, giảm 90%)**, xử lý sạch nền xám `#EAEAEA → #FFFFFF` hòa liền mạch vào màn hình mở màn, chạy tức thì 100% mọi máy (kể cả iOS Chế độ nguồn điện thấp).
