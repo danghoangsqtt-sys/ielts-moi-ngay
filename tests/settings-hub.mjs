@@ -191,14 +191,16 @@ try {
   await checkNoOverflow('Pomodoro Lofi dọc');
   const pomoInit = await cdp.eval(`(() => {
     const img = document.querySelector('#pomoPoster');
+    const vid = document.querySelector('#pomoVid');
     return {
       open: !!document.querySelector('#pomoOverlay'),
       posterOk: !!img && img.complete && img.naturalWidth > 0,
+      videoOk: !!vid && !vid.hidden && vid.src.includes('study-loop.mp4') && !vid.error,
       time: document.querySelector('#pomoTimeBtn')?.textContent?.trim(),
       goal: document.querySelector('#pomoNoteBody')?.textContent || '',
     };
   })()`);
-  assert(pomoInit.open && pomoInit.posterOk && pomoInit.time === '25:00' && pomoInit.goal.includes('Band 7.0'), 'Pomodoro khởi tạo lỗi: ' + JSON.stringify(pomoInit));
+  assert(pomoInit.open && pomoInit.posterOk && pomoInit.videoOk && pomoInit.time === '25:00' && pomoInit.goal.includes('Band 7.0'), 'Pomodoro khởi tạo lỗi: ' + JSON.stringify(pomoInit));
 
   // Chỉnh giờ +5 -> 30:00, đổi thời tiết, chuyển thẻ Từ yếu, bật nhạc offline, chạy 1s rồi dừng & đóng
   await cdp.eval(`document.querySelector('[data-adj="5"]')?.click()`);

@@ -1,12 +1,12 @@
-// Màn hình tải mở màn (nhân vật chính đuổi theo chú chó Shiba ngoạm cuốn sổ từ ảnh gốc đã xóa nền) & Hướng dẫn Spotlight 6 bước (v1.62.1).
+// Màn hình tải mở màn (hoạt ảnh WebP nhân vật chính đuổi theo chú chó Shiba ngoạm cuốn sổ) & Hướng dẫn Spotlight 6 bước (v1.64.1).
 import { getMeta, setMeta } from './db.js';
 
-/* ================= 1. MÀN HÌNH LOADING MỞ MÀN (TUA NHANH) ================= */
+/* ================= 1. MÀN HÌNH LOADING MỞ MÀN (HOẠT ẢNH WEBP) ================= */
 export function showSplashLoader() {
   if (document.getElementById('ieltsSplash')) return Promise.resolve();
 
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-  const DURATION = reduced ? 450 : 1280; // tua nhanh ~1.28s mỗi lần mở/tải lại web, chạm để bỏ qua ngay
+  const DURATION = reduced ? 450 : 1900; // chạy trọn nhịp hoạt ảnh ~1.9s mỗi lần mở/tải lại web, chạm để bỏ qua ngay
 
   return new Promise((resolve) => {
     const wrap = document.createElement('div');
@@ -16,17 +16,10 @@ export function showSplashLoader() {
     wrap.setAttribute('aria-label', 'Đang mở IELTS Mỗi Ngày');
     wrap.innerHTML = `
       <div class="splash-stage">
-        <div class="splash-track${reduced ? ' reduced' : ''}" aria-hidden="true">
-          <div class="splash-wind w1"></div>
-          <div class="splash-wind w2"></div>
-          <div class="splash-wind w3"></div>
-          <div class="splash-runner" id="splashRunner">
-            <img class="splash-boy" src="./img/splash-boy.webp" alt="" width="76" height="120" decoding="async">
-            <span class="splash-dust d1"></span>
-            <span class="splash-dust d2"></span>
-            <img class="splash-shiba" src="./img/splash-shiba.webp" alt="" width="110" height="76" decoding="async">
-          </div>
-          <div class="splash-ground"></div>
+        <div class="splash-media${reduced ? ' reduced' : ''}" aria-hidden="true">
+          ${reduced
+            ? `<div class="splash-runner"><img class="splash-boy" src="./img/splash-boy.webp" alt="" width="76" height="120" decoding="async"><img class="splash-shiba" src="./img/splash-shiba.webp" alt="" width="110" height="76" decoding="async"></div>`
+            : `<img class="splash-anim" src="./img/splash-loop.webp" alt="" width="320" height="180" decoding="async">`}
         </div>
         <div class="splash-brand">IELTS Mỗi Ngày</div>
         <div class="splash-sub">Đuổi kịp cuốn sổ từ vựng nào! 🐾📓</div>
@@ -37,7 +30,6 @@ export function showSplashLoader() {
     document.body.appendChild(wrap);
 
     const fill = wrap.querySelector('#splashFill');
-    const runner = wrap.querySelector('#splashRunner');
     let raf = 0;
     let closed = false;
     const t0 = performance.now();
@@ -56,11 +48,6 @@ export function showSplashLoader() {
       if (closed) return;
       const p = Math.min(1, (now - t0) / DURATION);
       if (fill) fill.style.width = `${Math.round(p * 100)}%`;
-      if (runner && !reduced) {
-        // Tua nhanh mượt từ trái qua phải (vào khung → lướt giữa → vút ra nhẹ)
-        const tx = -42 + p * 84;
-        runner.style.transform = `translate3d(${tx}%, 0, 0)`;
-      }
       if (p >= 1) close();
       else raf = requestAnimationFrame(tick);
     };

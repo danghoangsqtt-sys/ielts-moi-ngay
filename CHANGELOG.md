@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.64.1 · 2026-12-11
+- **Tích hợp 2 hoạt ảnh chính thức cho Màn hình Loading & Đồng hồ Pomodoro (`img/splash-loop.webp`, `img/pomodoro/study-loop.mp4`, `js/intro-tour.js`, `js/pomodoro.js`, `sw.js`, `README.md`)**:
+  - Chuyển đổi tối ưu `video for loading.gif` (`1.99 MB`) → **`img/splash-loop.webp` (`199 KB`, giảm 90%)**, xử lý sạch nền xám `#EAEAEA → #FFFFFF` hòa liền mạch vào màn hình mở màn, chạy tức thì 100% mọi máy (kể cả iOS Chế độ nguồn điện thấp).
+  - Chuyển đổi tối ưu `vidoe for pomodoro.gif` (`3.69 MB`) → **`img/pomodoro/study-loop.mp4` (`173 KB`, H.264 Main `faststart`, giảm 95.3%)** phát lặp mặc định trong Pomodoro dọc `9:16` kèm `poster="./img/pomodoro/study-poster.webp"`.
+  - Bổ sung hỗ trợ **RFC 7233 `Range / 206 Partial Content`** trong `sw.js` (`ielts-v96`, `ielts-assets-v6`) để video MP4 phát lặp mượt offline trên cả iOS Safari lẫn Android Chrome; cập nhật phiên bản `README.md`.
+
 ## 1.64.0 · 2026-12-11
 - **Tái cấu trúc Hub Trang Cài đặt 6 nhóm kiểu Notion + Hồ sơ & Cài đặt học nâng cao (`app.js`, `js/srs.js`, `js/speech.js`, `js/utils.js`, `js/balance.js`, `styles.css`)**:
   - Chuyển trang Cài đặt thành Hub gọn gồm Hồ sơ (`profileName`, `studyGoal`), 2 thẻ nổi bật (*Hình nền từ vựng* & *Đồng hồ Pomodoro*) và 5 mục con điều hướng sạch qua `#backBtn`.

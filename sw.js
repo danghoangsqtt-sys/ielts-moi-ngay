@@ -1,7 +1,7 @@
 // Service worker: chạy offline + thông báo Từ vựng Màn hình khóa tương tác (Phase 9 · v1.53.0).
-const VERSION = 'ielts-v95';
+const VERSION = 'ielts-v96';
 // Gói hình game lưu ở kho riêng: đổi mã app (VERSION) không phải tải lại hình. Sửa hình thì tăng số này.
-const ASSET_CACHE = 'ielts-assets-v5';
+const ASSET_CACHE = 'ielts-assets-v6';
 // Kho âm thanh Neural HD lưu bền vững qua các bản cập nhật app
 const TTS_CACHE = 'ielts-tts-v1';
 const BADGE_ICON = './icons/badge-96.png';
@@ -16,7 +16,7 @@ const ASSETS = [
   './js/world3d.js', './js/td3d.js', './js/td/map.js', './js/td/quiz.js', './js/sprint.js', './js/ipa-data.js', './js/ipa3d.js', './js/w3d/scenery.js', './js/w3d/input.js', './js/w3d/actors.js', './js/w3d/gear.js', './js/w3d/npcs.js', './js/w3d/looks.js', './js/w3d/fx.js', './js/w3d/puzzles.js', './js/w3d/adventure.js', './js/w3d/advmap.js', './js/w3d/beasts.js', './js/w3d/realms.js', './js/w3d/ambient.js', './js/w3d/sandbox.js', './js/w3d/story.js', './js/about.js', './world3d.css',
   './vendor/three/three.module.min.js', './vendor/three/three.core.js', './vendor/three/addons/utils/BufferGeometryUtils.js', './vendor/three/addons/loaders/GLTFLoader.js', './vendor/three/addons/utils/SkeletonUtils.js',
   './icons/favicon-64.png', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/badge-96.png',
-  './img/splash-boy.webp', './img/splash-shiba.webp', './img/pomodoro/study-poster.webp',
+  './img/splash-boy.webp', './img/splash-shiba.webp', './img/splash-loop.webp', './img/pomodoro/study-poster.webp', './img/pomodoro/study-loop.mp4',
   './assets/fonts/patrick-hand-vietnamese.woff2', './assets/fonts/patrick-hand-latin.woff2',
   './data/sample-lesson.json', './data/sample-weekplan.json', './data/tests.json', './data/writing.json', './data/speaking.json', './data/sprint-u14.json', './data/sprint-u14-vocab.json', './data/curriculum/index.json', './data/vocab/index.json', './data/grammar/ch1.json', './data/grammar/ch2.json', './data/grammar/ch3.json', './data/grammar/ch4.json', './data/grammar/ch5.json', './data/grammar/ch6.json', './data/reading/a2.json', './data/reading/b1.json', './data/reading/b2.json', './data/writing/build.json', './data/writing/ladder.json', './data/writing/daily.json', './data/listening/a2.json', './data/listening/b1.json', './data/listening/b2.json', './data/speaking/pack.json',
   './img/hero/hero-01.webp', './img/hero/hero-02.webp', './img/hero/hero-03.webp', './img/hero/hero-04.webp', './img/hero/hero-05.webp',
@@ -36,9 +36,39 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION && k !== ASSET_CACHE && k !== TTS_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
+async function serveRange(req) {
+  const range = req.headers.get('range');
+  const cache = await caches.open(VERSION);
+  let res = await cache.match(req.url, { ignoreVary: true });
+  if (!res) res = await fetch(req);
+  if (!range || !res.ok) return res;
+  const buf = await res.arrayBuffer();
+  const m = /bytes=(\d+)-(\d*)/.exec(range);
+  const start = m ? Number(m[1]) : 0;
+  const end = m && m[2] ? Math.min(Number(m[2]), buf.byteLength - 1) : buf.byteLength - 1;
+  if (start >= buf.byteLength || start > end) {
+    return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${buf.byteLength}` } });
+  }
+  const slice = buf.slice(start, end + 1);
+  return new Response(slice, {
+    status: 206,
+    statusText: 'Partial Content',
+    headers: {
+      'Content-Type': res.headers.get('Content-Type') || 'video/mp4',
+      'Content-Range': `bytes ${start}-${end}/${buf.byteLength}`,
+      'Accept-Ranges': 'bytes',
+      'Content-Length': String(slice.byteLength),
+    },
+  });
+}
+
 self.addEventListener('fetch', (e) => {
   const req = e.request; const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
+  if (req.headers.has('range')) {
+    e.respondWith(serveRange(req));
+    return;
+  }
   if ((url.pathname.includes('/assets/') && !url.pathname.endsWith('.json')) || url.pathname.includes('/img/hero/female/')) {
     e.respondWith(caches.open(ASSET_CACHE).then(async (cache) => (await cache.match(req)) || fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()); return res; })));
     return;

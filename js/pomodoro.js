@@ -62,6 +62,8 @@ export function closePomodoro() {
     customBgUrl = '';
   }
   if (activeRoot) {
+    const v = activeRoot.querySelector('#pomoVid');
+    if (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch {} }
     activeRoot.remove();
     activeRoot = null;
   }
@@ -119,13 +121,14 @@ export async function openPomodoro({ onClose } = {}) {
     });
   };
 
+  const reduceMotionInit = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.createElement('div');
   root.className = 'pomo-overlay';
   root.id = 'pomoOverlay';
   root.innerHTML = `
   <div class="pomo-bg-wrap">
     <img class="pomo-bg-img" id="pomoPoster" src="./img/pomodoro/study-poster.webp" alt="Nhân vật đang ngồi học bài cùng Shiba">
-    <video class="pomo-bg-vid" id="pomoVid" autoplay loop muted playsinline hidden></video>
+    <video class="pomo-bg-vid" id="pomoVid" src="./img/pomodoro/study-loop.mp4" poster="./img/pomodoro/study-poster.webp" autoplay loop muted playsinline preload="auto" ${reduceMotionInit ? 'hidden' : ''}></video>
     <div class="pomo-scrim"></div>
     <canvas class="pomo-fx" id="pomoFxCanvas" aria-hidden="true"></canvas>
   </div>
@@ -217,6 +220,11 @@ export async function openPomodoro({ onClose } = {}) {
   activeRoot = root;
 
   const $r = (s) => root.querySelector(s);
+  const bgVid = $r('#pomoVid');
+  if (bgVid && !reduceMotionInit) {
+    bgVid.onerror = () => { bgVid.hidden = true; };
+    bgVid.play().catch(() => {});
+  }
   const ringFg = $r('#pomoRingFg');
   const CIRC = 2 * Math.PI * 106;
   ringFg.setAttribute('stroke-dasharray', String(CIRC));
