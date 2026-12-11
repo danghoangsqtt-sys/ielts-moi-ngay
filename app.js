@@ -24,7 +24,7 @@ import { textPack, packNext, withProgress, dialogLines, packTestBank, PACK_NAME,
 import { viewBuild, resetBuild } from './js/write-build.js';
 import { viewLadder, resetLadder } from './js/write-ladder.js';
 import { viewDaily, resetDaily } from './js/write-daily.js';
-import { qualityReportHTML, openGeminiGrader } from './js/write-check.js';
+import { qualityReportHTML, openGeminiGrader, openGeminiSpeaking } from './js/write-check.js';
 import { startPulse, pulseBarHTML } from './js/pulse.js';
 import {
   cardMetaBadgesHTML, cardToolsHTML, deepCardSectionsHTML, hintTextOf,
@@ -2390,6 +2390,10 @@ async function viewSpeak(el) {
     <button class="btn primary grow" id="rec">${spk2.busy ? '⏹ Dừng & lưu' : '🎙️ Ghi âm để nghe lại'}</button>
     ${SR ? `<button class="btn ${spk2.busy ? '' : ''}" id="recSR" ${spk2.busy ? 'disabled' : ''} title="Nhận giọng nói thành chữ">📝 Chuyển chữ</button>` : ''}
   </div>
+  <button class="btn block" id="gemSpk" style="margin-bottom:8px;border-color:var(--blue);color:var(--blue-tx);background:var(--blue-bg)">
+    🗣️ Luyện nói giao tiếp trực tiếp với Google Gemini
+  </button>
+  <p class="muted small" style="margin:0 0 10px">💡 Bấm nút trên để tự sao chép đề & vai Giám khảo IELTS rồi mở <b>Google Gemini</b> — dán xong bật <b>Gemini Live</b> để trò chuyện 2 chiều cực thú vị!</p>
   ${spk2.text ? `<div class="note" id="live" style="min-height:54px">${esc(spk2.text)}</div>` : (spk2.busy && spk2.mode === 'sr' ? '<div class="note" id="live" style="min-height:54px"><span class="muted">Đang nghe giọng nói…</span></div>' : '')}
   ${spk2.audio ? `<div class="card" style="margin-top:8px"><div class="small muted" style="margin-bottom:6px">🔊 Bản ghi vừa thu (${spk2.sec} giây)</div><audio controls src="${spk2.audio}" style="width:100%"></audio><button class="btn danger small block" id="delCurAudio" style="margin-top:6px">🗑️ Xoá bản ghi này</button></div>` : ''}
   ${spk2.done ? `<div class="callout blue" style="margin-top:10px"><div class="ci">💬</div><div class="grow small">Đã nói <b>${spk2.sec} giây</b>${spk2.text ? `, khoảng ${wordsOf(spk2.text).length} từ` : ''}. ${spk2.sec >= minSec ? 'Đủ thời gian tính nhiệm vụ Nói ✓' : `Cần ít nhất ${minSec} giây để tính EXP Nói.`}</div></div>
@@ -2450,6 +2454,14 @@ async function viewSpeak(el) {
   };
   $('#rec').onclick = () => spk2.busy ? finishSpeak() : startSpeak('rec');
   $('#recSR') && ($('#recSR').onclick = () => !spk2.busy && startSpeak('sr'));
+  $('#gemSpk') && ($('#gemSpk').onclick = () => openGeminiSpeaking({
+    part: it.part,
+    topic: it.topic || '',
+    q: it.q,
+    bullets: it.bullets || [],
+    words: spk2.words.map((c) => c.front),
+    transcript: spk2.text || '',
+  }, toast));
   $('#delCurAudio') && ($('#delCurAudio').onclick = async () => {
     spk2.audio = null; spk2.audioData = '';
     if (spk2.savedId) await updateMeta('speakings', (arr) => (arr || []).map((x) => x.id === spk2.savedId ? { ...x, audioData: '' } : x), []);

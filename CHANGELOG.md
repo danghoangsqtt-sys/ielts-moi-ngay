@@ -2,6 +2,10 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.58.1 · 2026-12-11
+- **Luyện nói giao tiếp trực tiếp với Google Gemini (`js/write-check.js`, `app.js`, `sw.js`)**:
+  - Thêm nút **`🗣️ Luyện nói giao tiếp trực tiếp với Google Gemini`** ngay trong mục **Luyện tập → Nói** (Part 1, Part 2, Part 3 & Gói mẫu): tự sao chép kịch bản đóng vai giám khảo IELTS Speaking (kèm câu hỏi, ý gợi ý, 3 từ vựng mục tiêu và bản ghi chữ nếu có) rồi mở thẳng `https://gemini.google.com/app` để người học dán và bật **Gemini Live** trò chuyện 2 chiều.
+
 ## 1.58.0 · 2026-12-11
 - **Luyện Viết Hằng Ngày nâng dần 14 ngày & Chấm bài 1 chạm với Google Gemini (`js/write-daily.js`, `data/writing/daily.json`, `js/write-check.js`, `js/write-build.js`, `app.js`, `sw.js`)**:
   - Thêm tab **`📆 Hằng ngày`** gồm **14 ngày luyện viết nâng dần** qua 3 chặng: *Chặng 1 Khởi động (Band 4.5–5.5 · 70–110 từ)* → *Chặng 2 Vào khung IELTS (Band 5.5–6.5 · 150–220 từ, có Process)* → *Chặng 3 Thực chiến (Band 6.5–7.5 · 150–250 từ, có Map, Discussion, Problem–Solution, Two-Part)*. Tự đề xuất bài hôm nay, lưu nháp tự động, tô xanh từ khóa/từ nối khi gõ trúng, cộng EXP Viết + 🪙 vàng khi nộp.

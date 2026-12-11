@@ -220,3 +220,59 @@ export async function openGeminiGrader(opts, toastFn) {
   window.open('https://gemini.google.com/app', '_blank', 'noopener');
   return copied;
 }
+
+export function buildGeminiSpeakingPrompt({ part = 'Part 2', topic = '', q = '', bullets = [], words = [], transcript = '' }) {
+  const lines = [
+    'Hãy đóng vai giám khảo IELTS Speaking thân thiện và luyện nói giao tiếp 1-1 với tôi bằng TIẾNG ANH (nói rõ, tốc độ vừa phải).',
+    '',
+    `• Phần thi: IELTS Speaking ${part}${topic ? ` · Chủ đề: ${topic}` : ''}`,
+    `• Câu hỏi chính: ${q}`,
+  ];
+  if (bullets?.length) {
+    lines.push('• Các ý gợi ý cần nói:');
+    bullets.forEach((b) => lines.push(`  - ${b}`));
+  }
+  if (words?.length) {
+    lines.push(`• Từ vựng tôi đang muốn luyện dùng trong lúc nói: ${words.join(', ')}`);
+  }
+  if ((transcript || '').trim()) {
+    lines.push('', '--- CÂU TRẢ LỜI TÔI VỪA NÓI ---', transcript.trim(), '--- HẾT ---');
+    lines.push('Hãy nhận xét câu trả lời trên bằng tiếng Việt (Phát âm/Trôi chảy, Từ vựng, Ngữ pháp, ước lượng Band) rồi hỏi tiếp tôi 2 câu follow-up bằng tiếng Anh để luyện giao tiếp tiếp!');
+  } else {
+    lines.push(
+      '',
+      'Cách tương tác:',
+      '1. Bắt đầu bằng việc chào ngắn gọn và đặt câu hỏi trên bằng tiếng Anh để tôi trả lời (chờ tôi nói xong, KHÔNG nói thay tôi).',
+      '2. Sau mỗi lượt tôi trả lời, phản hồi tự nhiên và hỏi tiếp 2–3 câu follow-up giống thi thật.',
+      '3. Khi tôi nói "Feedback" hoặc kết thúc buổi, hãy nhận xét ngắn gọn bằng TIẾNG VIỆT theo 4 tiêu chí IELTS Speaking (FC, LR, GRA, PR), sửa 3 lỗi chính và gợi ý 3 câu trả lời tự nhiên nâng Band.',
+    );
+  }
+  return lines.join('\n');
+}
+
+export async function openGeminiSpeaking(opts, toastFn) {
+  const payload = buildGeminiSpeakingPrompt(opts);
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(payload);
+    copied = true;
+  } catch {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = payload;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      copied = document.execCommand('copy');
+      ta.remove();
+    } catch { copied = false; }
+  }
+  toastFn?.(
+    copied
+      ? '🗣️ Đã sao chép kịch bản giám khảo IELTS! Dán vào Google Gemini rồi bật Gemini Live (sóng âm) để trò chuyện trực tiếp!'
+      : 'Đang mở Google Gemini để luyện nói giao tiếp!',
+    4500,
+  );
+  window.open('https://gemini.google.com/app', '_blank', 'noopener');
+  return copied;
+}
