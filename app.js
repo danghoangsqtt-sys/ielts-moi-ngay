@@ -395,15 +395,32 @@ async function viewReview(el) {
     : '';
 
   const badge = !c.seen ? '<span class="tag green">Mới</span>' : c.state === 'learning' ? '<span class="tag yellow">Đang học lại</span>' : '';
+  const curNum = Math.min(session.total, session.done + 1);
+  const hasCustomOpts = session.dir !== 'en' || session.typeMode || zenOn;
+  const gradeMeta = [
+    { label: 'Quên', hint: 'Hỏi lại sau' },
+    { label: 'Khó', hint: 'Ôn lại sau' },
+    { label: 'Được', hint: 'Nhắc sau' },
+    { label: 'Dễ', hint: 'Hẹn sau' },
+  ];
   el.innerHTML = `<div class="rev-stage">
   <div class="progress rev-prog"><i style="width:${pct}%"></i></div>
-  <div class="row small muted vc-bar">
-    <span class="tag ${TYPE_COLOR[c.type]}">${TYPE_LABEL[c.type]}</span>${badge}<span class="grow"></span><span class="rev-left">còn <b>${session.queue.length}</b></span>
-    ${!isGram ? `<button type="button" class="vc-pill" id="revDir" title="Đổi chiều mặt trước thẻ">⇄ ${dirLabel}</button>
-    <button type="button" class="vc-pill ${session.typeMode ? 'on' : ''}" id="revType" title="Bật/tắt ô gõ từ gợi nhớ">⌨️ Gõ từ</button>` : ''}
-    <button type="button" class="vc-pill ${zenOn ? 'on' : ''}" id="revZen" title="Chế độ tập trung Zen">🧘</button>
-    <button type="button" class="icon-btn" id="star" aria-label="Đánh dấu từ khó" title="Đánh dấu từ khó" style="color:${c.hard ? '#cb912f' : 'var(--faint)'};font-size:1.2rem;min-width:30px;min-height:30px">${c.hard ? '★' : '☆'}</button>
+  <div class="vc-bar">
+    <div class="vc-bar-l">
+      <span class="tag ${TYPE_COLOR[c.type]}">${TYPE_LABEL[c.type]}</span>${badge}
+      <span class="rev-left small muted">Thẻ <b>${curNum}/${session.total}</b></span>
+    </div>
+    <div class="vc-bar-r">
+      <button type="button" class="vc-pill ${c.hard ? 'is-star' : ''}" id="star" aria-label="Lưu vào mục Từ khó" title="Đánh dấu để ôn riêng ở mục Từ khó">${c.hard ? '★ Từ khó' : '☆ Từ khó'}</button>
+      <button type="button" class="vc-pill ${session.optsOpen || hasCustomOpts ? 'on' : ''}" id="revOptsBtn" aria-expanded="${session.optsOpen ? 'true' : 'false'}">⚙️ Tùy chọn${hasCustomOpts ? ' •' : ''}</button>
+    </div>
   </div>
+  ${session.optsOpen ? `
+  <div class="rev-opts">
+    ${!isGram ? `<button type="button" class="rev-opt" id="revDir"><span>⇄ Chiều học</span><b>${dirLabel}</b></button>
+    <button type="button" class="rev-opt ${session.typeMode ? 'on' : ''}" id="revType"><span>⌨️ Tập gõ từ</span><b>${session.typeMode ? 'Đang bật' : 'Đang tắt'}</b></button>` : ''}
+    <button type="button" class="rev-opt ${zenOn ? 'on' : ''}" id="revZen"><span>🖥️ Ẩn thanh menu</span><b>${zenOn ? 'Đang bật' : 'Đang tắt'}</b></button>
+  </div>` : ''}
   <div class="card flash vc-card" id="flash">
     <div class="vc-head">
       <span class="muted small">${isGram ? 'Điền dạng đúng' : askEn ? 'Từ tiếng Anh nào nghĩa là' : 'Nghĩa là gì?'}</span>
@@ -415,17 +432,33 @@ async function viewReview(el) {
     ${typingBox}
     ${answerHeader}
     ${deepSections}
-    ${!session.shown && !useTyping ? '<div class="muted small center" style="margin-top:16px">Nghĩ ra câu trả lời trước, rồi chạm hoặc bấm <b>Space</b> để xem</div>' : ''}
+    ${!session.shown && !useTyping ? '<div class="muted small center" style="margin-top:16px">Nghĩ ra nghĩa của từ trước, rồi chạm vào thẻ để xem đáp án</div>' : ''}
   </div>
   ${session.shown
-    ? `<div class="grades">${['Quên', 'Khó', 'Được', 'Dễ'].map((l, g) => `<button class="btn g${g}" data-g="${g}">${l}<small>${ivLabel(c, g)}</small></button>`).join('')}</div>
-       <div class="vc-keys muted small center">Phím tắt: <b>A</b> nghe · <b>S</b> chậm · <b>1–4</b> chấm mức nhớ</div>`
+    ? `<div class="rev-grade-wrap">
+         <div class="rev-grade-head">
+           <span class="small" style="font-weight:700">Bạn nhớ từ này ở mức nào?</span>
+           <button type="button" class="vc-link" id="revHelpBtn">${session.helpOpen ? 'Ẩn giải thích' : '❓ Quy luật 4 nút'}</button>
+         </div>
+         ${session.helpOpen ? `
+         <div class="rev-help">
+           <div class="small" style="margin-bottom:6px">Mức bạn chọn quyết định <b>bao lâu sau app sẽ nhắc lại từ này</b> (phương pháp lặp ngắt quãng SRS):</div>
+           <div><b style="color:var(--red)">• Quên:</b> Chưa nhớ → hỏi lại gần như ngay lập tức (1 phút) trong chính phiên này.</div>
+           <div><b style="color:var(--yellow-tx)">• Khó:</b> Nhớ lờ mờ hoặc nghĩ lâu → hỏi lại sớm (5 phút) để củng cố.</div>
+           <div><b style="color:var(--blue-tx)">• Được:</b> Nhớ đúng → giãn dần lịch ôn (10 phút → 1 → 3 → 7 → 14 → 30 ngày).</div>
+           <div><b style="color:var(--green)">• Dễ:</b> Quá quen thuộc → nhảy cóc sang ngày xa hơn (3 ngày+) để tiết kiệm thời gian.</div>
+         </div>` : ''}
+         <div class="grades">${gradeMeta.map((m, g) => `<button class="btn g${g}" data-g="${g}"><b>${m.label}</b><small>${m.hint} ${ivLabel(c, g)}</small></button>`).join('')}</div>
+         <div class="vc-keys muted small center">Phím tắt máy tính: <b>A</b> nghe · <b>S</b> chậm · <b>1–4</b> chọn mức nhớ</div>
+       </div>`
     : `<button class="btn primary block rev-flip" id="show">Xem đáp án</button>
-       <div class="muted small center" style="margin-top:8px">Lật thẻ trước khi đánh dấu mức độ ghi nhớ · <b>Space</b> để lật</div>`}
+       <div class="muted small center" style="margin-top:8px">Chạm thẻ hoặc bấm <b>Space</b> để xem nghĩa &amp; chấm mức nhớ</div>`}
   </div>`;
 
   bindDeepCard(el, c, { onPronPass: (card) => awardCardPron(card) });
-  $('#star').onclick = async (e) => { e.stopPropagation(); const h = await toggleHard(c.id); c.hard = h; toast(h ? 'Đã đánh dấu từ khó ⭐' : 'Đã bỏ đánh dấu'); viewReview(el); };
+  $('#star').onclick = async (e) => { e.stopPropagation(); const h = await toggleHard(c.id); c.hard = h; toast(h ? 'Đã lưu vào mục ⭐ Từ khó' : 'Đã bỏ khỏi Từ khó'); viewReview(el); };
+  $('#revOptsBtn').onclick = () => { session.optsOpen = !session.optsOpen; viewReview(el); };
+  $('#revHelpBtn') && ($('#revHelpBtn').onclick = () => { session.helpOpen = !session.helpOpen; viewReview(el); });
   $('#revDir') && ($('#revDir').onclick = async () => {
     const order = ['en', 'vi', 'auto'];
     session.dir = order[(order.indexOf(session.dir) + 1) % order.length];
@@ -439,7 +472,7 @@ async function viewReview(el) {
     await updateMeta('settings', (x) => ({ ...x, reviewType: session.typeMode }), {});
     viewReview(el);
   });
-  $('#revZen').onclick = () => { document.body.classList.toggle('zen'); viewReview(el); };
+  $('#revZen') && ($('#revZen').onclick = () => { document.body.classList.toggle('zen'); viewReview(el); });
 
   const show = () => { session.shown = true; if (!isGram) speak(c.front); viewReview(el); };
   if (!session.shown) {

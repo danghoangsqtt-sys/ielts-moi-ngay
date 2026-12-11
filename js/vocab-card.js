@@ -147,12 +147,12 @@ export function cardToolsHTML(c, { accent = 'en-GB', masked = false, showMic = t
   const dis = masked ? 'disabled' : '';
   const vidUrl = youglishURL(c.front, accent);
   return `<div class="vc-tools">
-    <button type="button" class="vc-tbtn" data-vc-say="${esc(c.front)}" ${dis} title="Nghe phát âm (A)">🔊 Nghe</button>
-    <button type="button" class="vc-tbtn" data-vc-slow="${esc(c.front)}" ${dis} title="Nghe chậm 0.75x (S)">🐢 0.75x</button>
+    <button type="button" class="vc-tbtn" data-vc-say="${esc(c.front)}" ${dis} title="Nghe phát âm chuẩn (phím A)">🔊 Nghe chuẩn</button>
+    <button type="button" class="vc-tbtn" data-vc-slow="${esc(c.front)}" ${dis} title="Nghe đọc chậm 0.75x (phím S)">🐢 Nghe chậm</button>
     ${showMic && SR ? `<button type="button" class="vc-tbtn mic" data-vc-mic="${esc(c.front)}" data-vc-kind="word" ${dis} title="Đọc thử từ này bằng micro">🎙️ Đọc thử</button>` : ''}
     ${masked
-      ? '<span class="vc-tbtn dis" title="Mở đáp án để xem video bản xứ">▶ Video</span>'
-      : `<a class="vc-tbtn" href="${vidUrl}" target="_blank" rel="noopener noreferrer" title="Nghe người bản xứ nói cụm từ này trên YouGlish">▶ Video</a>`}
+      ? '<span class="vc-tbtn dis" title="Mở đáp án để xem video bản xứ">🎬 Xem bản xứ</span>'
+      : `<a class="vc-tbtn" href="${vidUrl}" target="_blank" rel="noopener noreferrer" title="Xem video người bản xứ nói từ này trên YouGlish">🎬 Xem bản xứ</a>`}
   </div>`;
 }
 
@@ -181,9 +181,9 @@ export function deepCardSectionsHTML(c, { pool = [], masked = false, compact = f
             <div class="vc-exhead">
               <span class="vc-num">0${idx + 1}</span>
               <div class="vc-exacts">
-                ${masked ? '' : `<button type="button" class="vc-mini" data-vc-say="${esc(x.en)}" title="Nghe câu ví dụ">🔊</button>
-                <button type="button" class="vc-mini" data-vc-slow="${esc(x.en)}" title="Nghe chậm 0.75x">🐢</button>
-                ${SR ? `<button type="button" class="vc-mini" data-vc-mic="${esc(x.en)}" data-vc-kind="sent" title="Đọc theo câu này (Shadowing)">🎙️</button>` : ''}`}
+                ${masked ? '' : `<button type="button" class="vc-mini" data-vc-say="${esc(x.en)}" title="Nghe câu ví dụ">🔊 Nghe</button>
+                <button type="button" class="vc-mini" data-vc-slow="${esc(x.en)}" title="Nghe chậm 0.75x">🐢 Chậm</button>
+                ${SR ? `<button type="button" class="vc-mini" data-vc-mic="${esc(x.en)}" data-vc-kind="sent" title="Đọc theo câu này để luyện nói">🎙️ Đọc theo</button>` : ''}`}
               </div>
             </div>
             <div class="vc-exen">${highlightOrMask(x.en, c.front, masked)}</div>

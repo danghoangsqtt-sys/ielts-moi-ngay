@@ -677,13 +677,22 @@ mark.w{background:var(--yellow-bg);color:inherit;border-radius:3px;padding:0 2px
 body.zen .tabs,body.zen #pagehead{display:none!important}
 body.zen{padding-left:0!important}
 body.zen main{padding-top:8px;padding-bottom:32px}
-.vc-bar{margin-bottom:8px;gap:6px}
+.vc-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.vc-bar-l,.vc-bar-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .vc-pill{
-  border:1px solid var(--line-2);background:var(--bg);color:var(--text);
-  border-radius:999px;padding:4px 10px;font-size:.76rem;font-weight:600;cursor:pointer;
-  min-height:28px;display:inline-flex;align-items:center;gap:4px;
+  border:1px solid var(--line-2);background:#fff;color:var(--text);
+  border-radius:999px;padding:5px 11px;font-size:.78rem;font-weight:600;cursor:pointer;
+  min-height:32px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
 }
 .vc-pill.on{background:var(--blue-bg);border-color:var(--blue);color:var(--blue-tx)}
+.vc-pill.is-star{background:var(--yellow-bg);border-color:color-mix(in srgb,var(--yellow-tx) 40%,transparent);color:var(--yellow-tx)}
+.rev-opts{display:grid;grid-template-columns:1fr;gap:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:10px;box-shadow:0 2px 8px rgba(15,18,26,.04)}
+@media (min-width:540px){.rev-opts{grid-template-columns:repeat(3,1fr)}}
+.rev-opt{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg-2);font-size:.8rem;cursor:pointer;text-align:left}
+.rev-opt span{color:var(--muted);font-weight:500}
+.rev-opt b{color:var(--text);font-weight:700}
+.rev-opt.on{background:var(--blue-bg);border-color:color-mix(in srgb,var(--blue) 35%,transparent)}
+.rev-opt.on b{color:var(--blue-tx)}
 .vc-card{text-align:left;padding:18px 18px 20px}
 .vc-card .front{text-align:center;margin:10px 0 4px}
 .vc-card .back{text-align:center}
@@ -694,12 +703,13 @@ body.zen main{padding-top:8px;padding-bottom:32px}
 .vc-badge.lv{background:var(--green-bg);color:var(--green)}
 .vc-badge.reg{background:var(--purple-bg);color:var(--purple-tx)}
 .vc-ipa{text-align:center;color:var(--muted);font-size:.94rem;font-family:var(--font);margin-bottom:4px}
-.vc-tools{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:10px 0 4px}
+.vc-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:460px;margin:14px auto 4px}
+@media (min-width:560px){.vc-tools{grid-template-columns:repeat(4,minmax(0,1fr));max-width:540px}}
 .vc-tbtn{
-  display:inline-flex;align-items:center;gap:5px;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;
   border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);
-  border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:600;cursor:pointer;
-  min-height:34px;transition:background .12s,border-color .12s;
+  border-radius:10px;padding:7px 8px;font-size:.82rem;font-weight:600;cursor:pointer;
+  min-height:38px;white-space:nowrap;transition:background .12s,border-color .12s;
 }
 .vc-tbtn:hover{background:var(--hover)}
 .vc-tbtn.mic{border-color:color-mix(in srgb,var(--green) 40%,transparent);background:var(--green-bg);color:var(--green)}
@@ -724,8 +734,9 @@ body.zen main{padding-top:8px;padding-bottom:32px}
 .vc-excard{background:var(--bg-2);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
 .vc-exhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
 .vc-num{font-size:.72rem;font-weight:700;color:var(--blue-tx);background:var(--blue-bg);padding:1px 7px;border-radius:999px}
-.vc-exacts{display:flex;gap:4px}
-.vc-mini{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:2px 7px;font-size:.82rem;cursor:pointer;min-height:26px}
+.vc-exacts{display:flex;gap:5px;flex-wrap:wrap}
+.vc-mini{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;font-size:.76rem;font-weight:600;color:var(--muted);cursor:pointer;min-height:28px;display:inline-flex;align-items:center;gap:3px}
+.vc-mini:hover{color:var(--text);border-color:var(--line-2)}
 .vc-mini:active{background:var(--hover)}
 .vc-exen{font-size:.93rem;line-height:1.5;color:var(--text)}
 .vc-exvi{font-size:.84rem;color:var(--muted);margin-top:3px;line-height:1.4}
@@ -1356,8 +1367,18 @@ body.zen main{padding-top:8px;padding-bottom:32px}
 .rev-stage .vc-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 20px 22px;box-shadow:0 4px 18px rgba(15,18,26,.05)}
 .rev-stage .vc-card .front{font-size:clamp(1.65rem,3.4vw,2.25rem);font-weight:800;letter-spacing:-.02em;margin:12px 0 4px}
 .rev-stage .rev-flip{min-height:48px;border-radius:12px;font-size:.96rem;font-weight:600}
-.rev-stage .grades{gap:8px}
-.rev-stage .grades .btn{border-radius:12px;min-height:56px;background:#fff}
+.rev-grade-wrap{margin-top:4px}
+.rev-grade-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding:0 2px}
+.rev-help{background:#fff;border:1px solid color-mix(in srgb,var(--blue) 28%,transparent);border-radius:12px;padding:11px 13px;font-size:.82rem;line-height:1.5;color:var(--text);margin-bottom:10px;display:flex;flex-direction:column;gap:4px;box-shadow:0 2px 8px rgba(15,18,26,.04)}
+.rev-stage .grades{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media (min-width:540px){.rev-stage .grades{grid-template-columns:repeat(4,1fr)}}
+.rev-stage .grades .btn{border-radius:12px;min-height:58px;padding:8px 6px;gap:2px;background:#fff;border-width:1.5px}
+.rev-stage .grades .btn b{font-size:.94rem}
+.rev-stage .grades .btn small{font-size:.73rem;font-weight:500}
+.rev-stage .grades .g0{background:var(--red-bg);border-color:color-mix(in srgb,var(--red) 35%,transparent);color:var(--red)!important}
+.rev-stage .grades .g1{background:var(--yellow-bg);border-color:color-mix(in srgb,var(--yellow-tx) 35%,transparent);color:var(--yellow-tx)!important}
+.rev-stage .grades .g2{background:var(--blue-bg);border-color:color-mix(in srgb,var(--blue) 35%,transparent);color:var(--blue-tx)!important}
+.rev-stage .grades .g3{background:var(--green-bg);border-color:color-mix(in srgb,var(--green) 35%,transparent);color:var(--green)!important}
 
 /* 2. Kho bài: Notion Bento Hub 2 hàng (bỏ gradient cầu vồng gắt) */
 .lib-bento{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}

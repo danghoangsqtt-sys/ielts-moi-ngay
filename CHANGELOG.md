@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.68.2 · 2026-12-11
+- **Tái thiết kế trang Ôn tập dễ hiểu 100% & sửa quy luật 4 nút chấm SRS (`js/srs.js`, `js/vocab-card.js`, `app.js`, `styles.css`, `sw.js`)**:
+  - **Sửa lỗi trùng thời gian 4 nút chấm**: Trên thẻ mới, nút **`Khó`** giờ hẹn **`5 phút`** thay vì trùng `1 phút` với nút **`Quên`** → cả 4 nút luôn tăng dần rạch ròi (`Quên 1 phút` · `Khó 5 phút` · `Được 10 phút` · `Dễ 3 ngày`), tô màu phân cấp 4 sắc thái rõ ràng (đỏ · cam · xanh dương · xanh lá), bố cục 2×2 trên điện thoại / 4 cột trên máy tính kèm hộp **`❓ Quy luật 4 nút`** giải thích dễ hiểu bằng tiếng Việt.
+  - **Dọn gọn thanh trên thẻ thành 1 hàng duy nhất**: Gỡ icon `🧘` và `☆` bí ẩn; giữ **`☆ Từ khó`** (có chữ rõ) + **`⚙️ Tùy chọn`** mở panel gọn chứa đủ 3 chế độ có nhãn tiếng Việt (`Chiều học`, `Tập gõ từ`, `Ẩn thanh menu`), đổi `còn 40` → `Thẻ 1/40`.
+  - **Cân xứng 4 nút công cụ thẻ & 3 nút câu ví dụ**: Lưới 2×2 đều tăm tắp trên điện thoại / 1 hàng 4 nút trên máy tính (`🔊 Nghe chuẩn`, `🐢 Nghe chậm`, `🎙️ Đọc thử`, `🎬 Xem bản xứ`); 3 nút trên mỗi câu ví dụ có nhãn chữ rõ (`🔊 Nghe · 🐢 Chậm · 🎙️ Đọc theo`).
+
 ## 1.68.1 · 2026-12-11
 - **Tinh gọn nút hành động chính trên thẻ Từ vựng trang Hôm nay (`js/today-ui.js`, `app.js`, `styles.css`, `js/intro-tour.js`, `sw.js`)**:
   - Gỡ nút phụ `Ôn Band 4–5` khỏi thẻ Từ vựng trang **Hôm nay** (Band 4–5 đặt tập trung tại **Kho bài**) và thay bằng 1 nút chính toàn chiều rộng **`🚀 Khởi động học từ vựng ngay!`** dẫn thẳng vào phiên ôn SRS (`v1.68.1`, `ielts-v106`).
