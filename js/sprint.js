@@ -635,15 +635,15 @@ function renderFlashcard(el, fc) {
       ${cardMetaBadgesHTML(deepCard)}
     </div>
     <div class="center">
-      ${deepCard.img ? `<div style="font-size:2rem;line-height:1.1;margin-bottom:4px">${deepCard.img}</div>` : ''}
       <div class="front">${esc(card.word)}</div>
       ${deepCard.ipa ? `<div class="vc-ipa">${esc(deepCard.ipa)}</div>` : ''}
+      ${cardToolsHTML(deepCard, 'en-GB')}
     </div>
-    ${cardToolsHTML(deepCard, 'en-GB')}
     ${flipped ? `
+      ${deepCard.img ? `<div class="pic big">${deepCard.img}</div>` : ''}
       <div class="back center" style="font-weight:700;color:var(--blue-tx);margin:10px 0 8px">${esc(card.meaning)}</div>
       ${deepCardSectionsHTML(deepCard, [], { masked: false })}
-    ` : `<div class="muted small center" style="margin-top:16px">Chạm vào thẻ (hoặc bấm <b>Space</b>) để lật xem Giải thích · Ví dụ · Collocation · Video YouGlish</div>`}
+    ` : `<div class="muted small center" style="margin-top:16px">Nghĩ ra câu trả lời trước, rồi chạm hoặc bấm <b>Space</b> để xem</div>`}
   </div>
   ${flipped ? `
   <div class="row" style="margin-top:10px">
