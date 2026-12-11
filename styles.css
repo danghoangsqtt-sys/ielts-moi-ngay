@@ -922,38 +922,54 @@ body.zen main{padding-top:8px;padding-bottom:32px}
 .gq-done-pill{flex:none;padding:4px 10px;border-radius:999px;background:var(--green-bg);color:var(--green);font-size:.76rem;font-weight:700;white-space:nowrap}
 .gq-subhead{font-size:.82rem;font-weight:700;color:#854d0e;margin:12px 0 6px}
 
-/* Nút hướng dẫn gọn trên đầu trang Hôm nay */
-.today-head-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.tour-help-btn{border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:999px;padding:5px 11px;font-size:.78rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:border-color .15s,color .15s,background .15s}
-.tour-help-btn:hover{border-color:var(--blue);color:var(--blue-tx);background:var(--blue-bg)}
+/* Nhóm nút bên phải thanh top (Hướng dẫn ? + Cài đặt) */
+.top-actions{display:flex;align-items:center;gap:2px;flex:none}
 
-/* Màn hình Splash Loading mở màn (nhân vật đuổi theo chó Shiba ngoạm sổ) */
-.splash-wrap{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 42%,#ffffff 0%,#f5f6f8 75%,#eef1f5 100%);display:flex;align-items:center;justify-content:center;padding:24px;cursor:pointer;opacity:1;transition:opacity .26s ease}
+/* Màn hình Splash Loading mở màn dùng nhân vật & chó Shiba đã xóa nền */
+.splash-wrap{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 42%,#ffffff 0%,#f7f8fa 76%,#eef1f5 100%);display:flex;align-items:center;justify-content:center;padding:24px;cursor:pointer;opacity:1;transition:opacity .25s ease}
 .splash-wrap.out{opacity:0;pointer-events:none}
-.splash-stage{width:100%;max-width:460px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.splash-cv{width:100%;max-width:440px;height:auto;display:block;margin-bottom:6px}
-.splash-brand{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+.splash-stage{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.splash-track{position:relative;width:100%;height:146px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;margin-bottom:10px}
+.splash-runner{position:relative;display:flex;align-items:flex-end;gap:24px;padding-bottom:10px;will-change:transform}
+.splash-track.reduced .splash-runner{transform:none!important}
+.splash-boy{height:112px;width:auto;display:block;animation:splashBoyBob .26s ease-in-out infinite alternate;transform-origin:bottom center;filter:drop-shadow(0 4px 6px rgba(30,35,45,.12))}
+.splash-shiba{height:76px;width:auto;display:block;animation:splashDogHop .23s ease-in-out infinite alternate;transform-origin:bottom center;filter:drop-shadow(0 4px 6px rgba(30,35,45,.12))}
+.splash-track.reduced .splash-boy,.splash-track.reduced .splash-shiba{animation:none}
+@keyframes splashBoyBob{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-7px) rotate(2.5deg)}}
+@keyframes splashDogHop{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-9px) rotate(3deg)}}
+.splash-dust{position:absolute;bottom:14px;width:9px;height:9px;border-radius:50%;background:rgba(156,163,175,.35);animation:splashDust .42s linear infinite}
+.splash-dust.d1{left:-8px}
+.splash-dust.d2{left:86px;animation-delay:.18s}
+@keyframes splashDust{0%{transform:translate(0,0) scale(.6);opacity:.65}100%{transform:translate(-26px,-12px) scale(1.4);opacity:0}}
+.splash-wind{position:absolute;height:2px;border-radius:999px;background:rgba(148,163,184,.36);animation:splashWind .55s linear infinite}
+.splash-wind.w1{top:34px;width:36px;right:-40px}
+.splash-wind.w2{top:68px;width:26px;right:-30px;animation-delay:.18s}
+.splash-wind.w3{top:98px;width:42px;right:-44px;animation-delay:.34s}
+@keyframes splashWind{from{transform:translateX(0);opacity:0}20%{opacity:.8}to{transform:translateX(-460px);opacity:0}}
+.splash-ground{position:absolute;left:12px;right:12px;bottom:8px;height:2px;border-radius:999px;background:linear-gradient(90deg,transparent,#dce1e8 18%,#dce1e8 82%,transparent)}
+.splash-brand{font-size:1.28rem;font-weight:800;letter-spacing:-.02em;color:var(--text)}
 .splash-sub{font-size:.86rem;color:var(--muted);margin-top:3px;font-weight:500}
-.splash-bar{width:180px;height:5px;border-radius:999px;background:#e5e7eb;overflow:hidden;margin-top:12px}
+.splash-bar{width:176px;height:5px;border-radius:999px;background:#e5e7eb;overflow:hidden;margin-top:12px}
 .splash-bar i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#2383e2);transition:width .06s linear}
 .splash-skip{font-size:.74rem;color:#9ca3af;margin-top:10px}
 
 /* Hướng dẫn Spotlight 6 bước */
 .tour-root{position:fixed;inset:0;z-index:9990;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;animation:tourFade .2s ease}
 @keyframes tourFade{from{opacity:0}to{opacity:1}}
-.tour-hole{position:fixed;border:2.5px solid #ffffff;box-shadow:0 0 0 9999px rgba(15,18,26,.74),0 0 0 4px rgba(255,255,255,.18);pointer-events:none;transition:left .24s ease,top .24s ease,width .24s ease,height .24s ease,border-radius .24s ease}
-.tour-bar{position:fixed;top:max(14px,env(safe-area-inset-top));left:14px;z-index:2;display:flex;gap:8px}
-.tour-pill{border:1px solid rgba(255,255,255,.36);background:rgba(17,24,39,.58);color:#fff;border-radius:999px;padding:6px 13px;font-size:.8rem;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
-.tour-pill:hover{background:rgba(17,24,39,.82)}
-.tour-tip{position:fixed;z-index:2;color:#fff;text-align:center;pointer-events:none;text-shadow:0 2px 10px rgba(0,0,0,.65);animation:tourPop .22s ease}
+.tour-hole{position:fixed;border:2.5px solid #ffffff;box-shadow:0 0 0 9999px rgba(15,18,26,.76),0 0 0 4px rgba(255,255,255,.18);pointer-events:none;transition:left .22s ease,top .22s ease,width .22s ease,height .22s ease,border-radius .22s ease}
+.tour-bar{position:fixed;top:max(12px,env(safe-area-inset-top));left:14px;z-index:4;display:flex;gap:8px}
+.tour-pill{border:1px solid rgba(255,255,255,.36);background:rgba(15,18,26,.78);color:#fff;border-radius:999px;padding:6px 13px;font-size:.8rem;font-weight:600;cursor:pointer;backdrop-filter:blur(8px)}
+.tour-pill:hover{background:rgba(15,18,26,.94)}
+.tour-tip{position:fixed;z-index:3;color:#fff;text-align:center;pointer-events:none;animation:tourPop .22s ease}
 .tour-tip.corner-tr{text-align:right}
+.tour-card{background:rgba(15,18,26,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:13px 16px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
 @keyframes tourPop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 .tour-arrow-wrap{display:flex;justify-content:center;margin:0 0 4px}
-.tour-tip.above .tour-arrow-wrap{margin:6px 0 0}
+.tour-tip.above .tour-arrow-wrap{margin:4px 0 0}
 .tour-arrow-wrap.right{justify-content:flex-end;padding-right:16px}
-.tour-arrow{filter:drop-shadow(0 2px 6px rgba(0,0,0,.45));animation:tourBob 1.3s ease-in-out infinite}
+.tour-arrow{filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));animation:tourBob 1.3s ease-in-out infinite}
 @keyframes tourBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.tour-step{font-size:.82rem;font-weight:700;color:rgba(255,255,255,.84);letter-spacing:.02em;margin-bottom:4px}
-.tour-title{font-size:1.32rem;font-weight:800;line-height:1.25;margin-bottom:6px;letter-spacing:-.01em}
-.tour-desc{font-size:.94rem;line-height:1.5;color:rgba(255,255,255,.94);margin:0 auto}
-.tour-tap{font-size:.8rem;color:rgba(255,255,255,.68);margin-top:12px;font-weight:500}
+.tour-step{font-size:.8rem;font-weight:700;color:rgba(255,255,255,.8);letter-spacing:.02em;margin-bottom:3px}
+.tour-title{font-size:1.22rem;font-weight:800;line-height:1.25;margin-bottom:5px;letter-spacing:-.01em}
+.tour-desc{font-size:.9rem;line-height:1.48;color:rgba(255,255,255,.94);margin:0 auto}
+.tour-tap{font-size:.76rem;color:rgba(255,255,255,.68);margin-top:9px;font-weight:500}

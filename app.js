@@ -63,6 +63,7 @@ let SPRINT = null; // mô-đun Chiến dịch Ôn Cấp Tốc Complete IELTS Uni
 function go(tab, sub = null, subTitle = '') { stopSpeech(); stopInlineMic(); W3D?.stopWorld3d(); TD3D?.stopTd3d(); IPA3D?.unmountIpa3d(); SPRINT?.resetSprint(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
 document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => go(b.dataset.tab));
 $('#settingsBtn').onclick = () => go('more');
+$('#tourBtn') && ($('#tourBtn').onclick = () => launchGuidedTour(true));
 $('#backBtn').onclick = () => { if (state.sub === 'test' && test && !test.done && !confirm('Thoát bài kiểm tra? Bài đang làm sẽ không được tính.')) return; if (state.sub === 'test') test = null; if (state.from === 'path' && /^(cur|gram):/.test(state.sub || '')) return go('library', 'path', 'Lộ trình học'); if (state.sub?.startsWith('cur:')) return go('library', 'cur', 'Lộ trình chủ đề'); if (state.sub?.startsWith('gram:')) return go('library', 'gram', 'Ngữ pháp nền tảng'); go(state.tab); };
 document.addEventListener('click', (e) => { const s = e.target.closest('[data-say]'); if (s) { e.stopPropagation(); speak(s.dataset.say); } }, true);
 addEventListener('scroll', () => $('.top').classList.toggle('scrolled', scrollY > 40), { passive: true });
@@ -211,10 +212,7 @@ async function viewToday(el) {
         <div class="sub">${todayLabel}</div>
       </div>
     </div>
-    <div class="today-head-right">
-      <button type="button" class="tour-help-btn" id="openTourToday" title="Xem hướng dẫn sử dụng 6 bước">❓ Hướng dẫn</button>
-      ${pulseBarHTML()}
-    </div>
+    ${pulseBarHTML()}
   </div>
   ${vocabTopCardHTML({ totalWords: wordCards.length, dueCount: due.length, freshCount: fresh.length, learned, inProgress, hard, lessonCount: lessonNames.length, activeLesson, sprintDone })}
   ${githubHeatmapHTML(log, streak(log))}
@@ -239,7 +237,6 @@ async function viewToday(el) {
   </div>`;
   $('#tdStudyNow') && ($('#tdStudyNow').onclick = () => go('review'));
   $('#openSprintToday') && ($('#openSprintToday').onclick = () => go('games', 'sprint', 'Ôn Cấp Tốc Unit 1–4'));
-  $('#openTourToday') && ($('#openTourToday').onclick = () => launchGuidedTour(true));
   el.querySelectorAll('[data-ghtip]').forEach((c) => {
     c.onclick = () => { const d = $('#ghDetail'); if (d) d.textContent = c.dataset.ghtip; };
   });

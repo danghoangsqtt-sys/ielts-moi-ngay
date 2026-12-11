@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.62.1 · 2026-12-11
+- **Tinh chỉnh Loading mở màn & Hướng dẫn 6 bước (`index.html`, `js/intro-tour.js`, `app.js`, `styles.css`, `img/splash-boy.webp`, `img/splash-shiba.webp`)**:
+  - Đưa nút Hướng dẫn (`?`) lên thẳng thanh trên cùng bên cạnh nút Cài đặt (`#tourBtn`), gọn gàng trên cả điện thoại lẫn máy tính bảng.
+  - Xóa nền sạch sẽ ảnh nhân vật chibi & chú chó Shiba ngoạm sổ người học gửi, xuất sprite WebP trong suốt thu nhỏ (`~18.8 KB`) và ghép chạy tua nhanh trên màn hình mở màn.
+  - Sửa triệt để lỗi chữ bị che ở Bước 3/6 (*Nhiệm vụ Ngày · Tuần · Tháng*): giới hạn chiều cao vùng khoét spotlight (`36–44%` màn hình) và thêm thẻ kính mờ tối `.tour-card` để chữ luôn đọc rõ 100%.
+
 ## 1.62.0 · 2026-12-11
 - **Màn hình Loading mở màn hoạt hình + Hướng dẫn Spotlight 6 bước (`js/intro-tour.js`, `app.js`, `styles.css`, `sw.js`)**:
   - Thêm màn hình **Splash Loading mở màn tua nhanh (~1.38s)** vẽ bằng Canvas 2D Hi-DPI 60fps (chạy mượt cả ngoại tuyến, chạm bất kỳ đâu để bỏ qua ngay, phát 1 lần/phiên): nhân vật chính chibi cài bút chì trên tai, đeo balo nâu chạy đuổi theo chú chó Shiba Inu vàng đang ngoạm cuốn sổ học gáy xoắn kèm hiệu ứng bụi chân và thanh tiến độ.
