@@ -1,0 +1,1718 @@
+{
+  "schemaVersion": 1,
+  "courseId": "complete-ielts-4-5",
+  "id": "u08",
+  "num": 8,
+  "title": "Tourist attractions",
+  "vi": "Du lịch & Văn hóa",
+  "em": "✈️",
+  "targetBand": "4.0–5.0",
+  "sources": [
+    "Complete IELTS 4–5 SB+WB U8",
+    "Cambridge Grammar U9, U10 & U20",
+    "Cambridge Vocab U7 & U15"
+  ],
+  "lesson": {
+    "vocabulary": {
+      "title": "Từ vựng Du lịch, Văn hóa & Phân biệt tourism vs. tourist",
+      "desc": "Word list Unit 8, tính từ miêu tả điểm đến, mass tourism & chính tả cụm từ nối",
+      "lessonName": "Complete IELTS 4–5 · Unit 8: Tourist attractions",
+      "cards": [
+        {
+          "word": "mass tourism",
+          "ipa": "/mæs ˈtʊə.rɪ.zəm/",
+          "pos": "np [U]",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "img": "🏖️",
+          "meaning": "du lịch đại chúng (lượng khách ồ ạt)",
+          "example": "Mass tourism has brought steady income to coastal towns, yet it also damages coral reefs.",
+          "example_vi": "Du lịch đại chúng mang lại thu nhập ổn định cho thị trấn ven biển nhưng cũng gây hại rạn san hô.",
+          "usage": "Hình thức du lịch thu hút hàng triệu du khách đổ về cùng một địa điểm với chi phí thấp, thường gây quá tải hạ tầng.",
+          "ieltsUse": "Từ khóa vàng cho Writing Task 2 & Reading về tác động của ngành du lịch.",
+          "pitfall": "Phân biệt: \"tourism\" [U] là NGÀNH du lịch (không đếm được, không -s); \"tourist\" [C] là NGƯỜI đi du lịch (a tourist / tourists).",
+          "examples": [
+            {
+              "en": "Mass tourism has brought steady income to coastal towns, yet it also damages coral reefs.",
+              "vi": "Du lịch đại chúng mang lại thu nhập ổn định cho thị trấn ven biển nhưng cũng gây hại rạn san hô."
+            },
+            {
+              "en": "Some historic cities now charge entry fees to control mass tourism.",
+              "vi": "Một số thành phố lịch sử nay thu phí tham quan để kiểm soát du lịch đại chúng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "negative effects of mass tourism",
+              "vi": "tác động tiêu cực của du lịch đại chúng"
+            }
+          ],
+          "synonyms": [
+            "large-scale tourism"
+          ],
+          "antonyms": [
+            "ecotourism"
+          ],
+          "family": [
+            "tourist (n)",
+            "tourism (n)"
+          ]
+        },
+        {
+          "word": "resort",
+          "ipa": "/rɪˈzɔːt/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🏨",
+          "meaning": "khu nghỉ dưỡng",
+          "example": "Visitors who stay exclusively inside a beach resort rarely interact with local residents.",
+          "example_vi": "Du khách chỉ ở hoàn toàn trong khu nghỉ dưỡng biển hiếm khi giao tiếp với người dân địa phương.",
+          "usage": "Khu tổ hợp khách sạn, hồ bơi và tiện ích khép kín nơi đông du khách đến nghỉ mát.",
+          "ieltsUse": "Đề Writing Task 2 Unit 8 (du khách chỉ ở trong resort thay vì trải nghiệm văn hóa bản địa).",
+          "pitfall": "Collocation chuẩn: beach/coastal/ski/luxury resort.",
+          "examples": [
+            {
+              "en": "Visitors who stay exclusively inside a beach resort rarely interact with local residents.",
+              "vi": "Du khách chỉ ở hoàn toàn trong khu nghỉ dưỡng biển hiếm khi giao tiếp với người dân địa phương."
+            },
+            {
+              "en": "Building huge resorts along quiet shorelines can disrupt local fishing villages.",
+              "vi": "Xây khu nghỉ dưỡng lớn dọc bờ biển yên tĩnh có thể làm xáo trộn làng chài địa phương."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "luxury resort",
+              "vi": "khu nghỉ dưỡng sang trọng"
+            },
+            {
+              "phrase": "seaside resort",
+              "vi": "khu nghỉ dưỡng ven biển"
+            }
+          ],
+          "synonyms": [
+            "holiday complex",
+            "retreat"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "local culture",
+          "ipa": "/ˈləʊ.kəl ˈkʌl.tʃər/",
+          "pos": "np [U]",
+          "posVi": "Cụm danh từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🏮",
+          "meaning": "văn hóa bản địa, văn hóa địa phương",
+          "example": "Responsible travellers make an effort to learn about and respect local culture.",
+          "example_vi": "Du khách có trách nhiệm luôn nỗ lực tìm hiểu và tôn trọng văn hóa bản địa.",
+          "usage": "Tập quán, lễ hội, ẩm thực, ngôn ngữ và truyền thống đặc trưng của cư dân vùng đất đó.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 2/3 về du lịch và toàn cầu hóa.",
+          "pitfall": "Dùng với động từ: experience / respect / preserve / threaten local culture.",
+          "examples": [
+            {
+              "en": "Responsible travellers make an effort to learn about and respect local culture.",
+              "vi": "Du khách có trách nhiệm luôn nỗ lực tìm hiểu và tôn trọng văn hóa bản địa."
+            },
+            {
+              "en": "When hotels serve only international fast food, tourists miss out on authentic local culture.",
+              "vi": "Khi khách sạn chỉ phục vụ đồ ăn nhanh quốc tế, du khách bỏ lỡ nét văn hóa bản địa chân thực."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "experience local culture",
+              "vi": "trải nghiệm văn hóa địa phương"
+            },
+            {
+              "phrase": "preserve local culture",
+              "vi": "bảo tồn văn hóa bản địa"
+            }
+          ],
+          "synonyms": [
+            "native traditions",
+            "heritage"
+          ],
+          "antonyms": [],
+          "family": [
+            "cultural (adj)"
+          ]
+        },
+        {
+          "word": "luxury",
+          "ipa": "/ˈlʌk.ʃər.i/",
+          "pos": "n [C, U] / adj",
+          "posVi": "Danh từ / Dùng như tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "💎",
+          "meaning": "xa hoa, sang trọng, cao cấp",
+          "example": "Luxury resorts often consume far more water per guest than ordinary households.",
+          "example_vi": "Các khu nghỉ dưỡng sang trọng thường tiêu thụ nước trên mỗi khách nhiều hơn hẳn hộ gia đình bình thường.",
+          "usage": "Mức độ tiện nghi, đắt đỏ cao cấp; thường đứng trước danh từ như một tính từ (a luxury hotel/car/resort).",
+          "ieltsUse": "Reading & Writing Task 2 Unit 8 (cảnh giác lỗi dùng sai \"luxurious\" vs \"luxury\").",
+          "pitfall": "Khi ghép với danh từ khách sạn/xe/du thuyền: dùng \"a luxury hotel / luxury resort\" (hoặc \"a luxurious room\").",
+          "examples": [
+            {
+              "en": "Luxury resorts often consume far more water per guest than ordinary households.",
+              "vi": "Các khu nghỉ dưỡng sang trọng thường tiêu thụ nước trên mỗi khách nhiều hơn hẳn hộ gia đình bình thường."
+            },
+            {
+              "en": "Not every holiday needs luxury accommodation to be memorable.",
+              "vi": "Không phải kỳ nghỉ nào cũng cần chỗ ở xa hoa mới trở nên đáng nhớ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "luxury hotel/resort",
+              "vi": "khách sạn/khu nghỉ dưỡng sang trọng"
+            }
+          ],
+          "synonyms": [
+            "high-end",
+            "upscale"
+          ],
+          "antonyms": [
+            "budget",
+            "basic"
+          ],
+          "family": [
+            "luxurious (adj)"
+          ]
+        },
+        {
+          "word": "overcrowded",
+          "ipa": "/ˌəʊ.vəˈkraʊ.dɪd/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🧑‍🤝‍🧑",
+          "meaning": "quá tải, đông đúc ngột ngạt",
+          "example": "Popular European landmarks become severely overcrowded during peak summer months.",
+          "example_vi": "Các địa danh nổi tiếng châu Âu trở nên quá tải nghiêm trọng vào các tháng cao điểm mùa hè.",
+          "usage": "Quá nhiều người tập trung trong một không gian vượt mức sức chứa thoải mái.",
+          "ieltsUse": "Writing Task 2 về bất lợi của du lịch đại chúng và đô thị lớn.",
+          "pitfall": "Viết liền 1 từ, không tách \"over crowded\".",
+          "examples": [
+            {
+              "en": "Popular European landmarks become severely overcrowded during peak summer months.",
+              "vi": "Các địa danh nổi tiếng châu Âu trở nên quá tải nghiêm trọng vào các tháng cao điểm mùa hè."
+            },
+            {
+              "en": "Overcrowded beaches often suffer from litter and noise pollution.",
+              "vi": "Những bãi biển quá đông đúc thường chịu cảnh xả rác và ô nhiễm tiếng ồn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "severely overcrowded",
+              "vi": "quá tải nghiêm trọng"
+            }
+          ],
+          "synonyms": [
+            "congested",
+            "packed"
+          ],
+          "antonyms": [
+            "peaceful",
+            "uncrowded"
+          ],
+          "family": [
+            "crowd (n)",
+            "crowded (adj)"
+          ]
+        },
+        {
+          "word": "undesirable impacts",
+          "ipa": "/ˌʌn.dɪˈzaɪə.rə.bəl ˈɪm.pækts/",
+          "pos": "np",
+          "posVi": "Cụm danh từ học thuật",
+          "level": "B2",
+          "register": "academic",
+          "img": "⚠️",
+          "meaning": "những tác động không mong muốn",
+          "example": "Strict visitor limits can reduce the undesirable impacts of tourism on fragile ruins.",
+          "example_vi": "Giới hạn lượng khách nghiêm ngặt giúp giảm tác động tiêu cực của du lịch lên di tích mong manh.",
+          "usage": "Những hậu quả tiêu cực, gây hại phát sinh từ một hoạt động như du lịch ồ ạt.",
+          "ieltsUse": "Cụm paraphrase nâng band thay cho \"bad effects\" trong Writing Task 2.",
+          "pitfall": "Động từ đi kèm: have / cause / minimise / reduce undesirable impacts ON sth.",
+          "examples": [
+            {
+              "en": "Strict visitor limits can reduce the undesirable impacts of tourism on fragile ruins.",
+              "vi": "Giới hạn lượng khách nghiêm ngặt giúp giảm tác động tiêu cực của du lịch lên di tích mong manh."
+            },
+            {
+              "en": "Governments must weigh economic gains against undesirable environmental impacts.",
+              "vi": "Chính phủ phải cân nhắc lợi ích kinh tế với những tác động môi trường không mong muốn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "minimise undesirable impacts",
+              "vi": "giảm thiểu tác động tiêu cực"
+            }
+          ],
+          "synonyms": [
+            "negative effects",
+            "adverse consequences"
+          ],
+          "antonyms": [
+            "positive impacts"
+          ],
+          "family": [
+            "desirable (adj)"
+          ]
+        },
+        {
+          "word": "abroad",
+          "ipa": "/əˈbrɔːd/",
+          "pos": "adv",
+          "posVi": "Trạng từ",
+          "level": "A2",
+          "register": "neutral",
+          "img": "🌍",
+          "meaning": "ở nước ngoài, ra nước ngoài",
+          "example": "Affordable flights have enabled millions of families to holiday abroad.",
+          "example_vi": "Các chuyến bay giá hợp lý đã giúp hàng triệu gia đình đi nghỉ ở nước ngoài.",
+          "usage": "Ở hoặc đi tới một quốc gia khác ngoài quê hương của mình.",
+          "ieltsUse": "Speaking & Writing Task 2 về du lịch quốc tế và du học.",
+          "pitfall": "Là TRẠNG TỪ → KHÔNG đặt \"to\" hay \"in\" trước abroad! Viết \"travel abroad / live abroad\" (KHÔNG \"go to abroad\" ✗).",
+          "examples": [
+            {
+              "en": "Affordable flights have enabled millions of families to holiday abroad.",
+              "vi": "Các chuyến bay giá hợp lý đã giúp hàng triệu gia đình đi nghỉ ở nước ngoài."
+            },
+            {
+              "en": "Living abroad exposes young people to diverse traditions and languages.",
+              "vi": "Sống ở nước ngoài giúp người trẻ tiếp xúc với các truyền thống và ngôn ngữ đa dạng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "travel/go abroad",
+              "vi": "đi nước ngoài"
+            },
+            {
+              "phrase": "study abroad",
+              "vi": "du học"
+            }
+          ],
+          "synonyms": [
+            "overseas"
+          ],
+          "antonyms": [
+            "domestically",
+            "at home"
+          ],
+          "family": []
+        },
+        {
+          "word": "sightseeing",
+          "ipa": "/ˈsaɪtˌsiː.ɪŋ/",
+          "pos": "n [U]",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "img": "📸",
+          "meaning": "hoạt động tham quan ngắm cảnh",
+          "example": "We spent the first two mornings sightseeing around the ancient quarter.",
+          "example_vi": "Chúng tôi dành hai buổi sáng đầu đi tham quan quanh khu phố cổ.",
+          "usage": "Việc đi thăm các di tích lịch sử, công trình nổi tiếng và thắng cảnh tại điểm du lịch.",
+          "ieltsUse": "Listening & Speaking Part 1/2 về kỳ nghỉ.",
+          "pitfall": "Collocation chuẩn: go sightseeing (KHÔNG nói \"do a sightseeing\" ✗).",
+          "examples": [
+            {
+              "en": "We spent the first two mornings sightseeing around the ancient quarter.",
+              "vi": "Chúng tôi dành hai buổi sáng đầu đi tham quan quanh khu phố cổ."
+            },
+            {
+              "en": "Guided sightseeing tours explain the history behind each monument.",
+              "vi": "Các tour tham quan có hướng dẫn viên giải thích lịch sử sau mỗi công trình."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "go sightseeing",
+              "vi": "đi tham quan ngắm cảnh"
+            }
+          ],
+          "synonyms": [
+            "touring",
+            "visiting landmarks"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "package deal",
+          "ipa": "/ˈpæk.ɪdʒ diːl/",
+          "pos": "np [C]",
+          "posVi": "Cụm danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🧳",
+          "meaning": "gói du lịch trọn gói (vé + khách sạn + ăn uống)",
+          "example": "Many busy families choose a package deal because it saves planning time and money.",
+          "example_vi": "Nhiều gia đình bận rộn chọn tour trọn gói vì tiết kiệm thời gian lên kế hoạch và tiền bạc.",
+          "usage": "Kỳ nghỉ mà du khách trả một mức giá cố định bao gồm vé máy bay, chỗ ở và đôi khi cả bữa ăn.",
+          "ieltsUse": "Reading & Writing Task 2 Unit 8 (so sánh du lịch trọn gói vs. du lịch tự túc).",
+          "pitfall": "Cũng hay gặp dạng \"package holiday / package tour\".",
+          "examples": [
+            {
+              "en": "Many busy families choose a package deal because it saves planning time and money.",
+              "vi": "Nhiều gia đình bận rộn chọn tour trọn gói vì tiết kiệm thời gian lên kế hoạch và tiền bạc."
+            },
+            {
+              "en": "Critics say all-inclusive package deals keep tourist money away from small local cafés.",
+              "vi": "Giới phê bình cho rằng tour trọn gói khiến tiền du khách không chảy về các quán nhỏ địa phương."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "book a package deal",
+              "vi": "đặt gói du lịch trọn gói"
+            }
+          ],
+          "synonyms": [
+            "all-inclusive holiday"
+          ],
+          "antonyms": [
+            "independent travel"
+          ],
+          "family": []
+        },
+        {
+          "word": "backpacking",
+          "ipa": "/ˈbækˌpæk.ɪŋ/",
+          "pos": "n [U]",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🎒",
+          "meaning": "du lịch bụi (đeo ba lô tự túc)",
+          "example": "Backpacking allows university students to explore several countries on a modest budget.",
+          "example_vi": "Du lịch bụi cho phép sinh viên khám phá nhiều quốc gia với ngân sách vừa phải.",
+          "usage": "Hình thức du lịch tiết kiệm, tự do mang theo ba lô và ở nhà nghỉ bình dân hoặc cắm trại.",
+          "ieltsUse": "Speaking & Reading so sánh các phong cách du lịch.",
+          "pitfall": "Người đi du lịch bụi là \"backpacker\" [C]; hoạt động là \"backpacking\" [U].",
+          "examples": [
+            {
+              "en": "Backpacking allows university students to explore several countries on a modest budget.",
+              "vi": "Du lịch bụi cho phép sinh viên khám phá nhiều quốc gia với ngân sách vừa phải."
+            },
+            {
+              "en": "Compared with luxury cruises, backpacking brings travellers closer to everyday local life.",
+              "vi": "So với du thuyền xa hoa, du lịch bụi đưa du khách gần đời sống bản địa thường ngày hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "go backpacking",
+              "vi": "đi du lịch bụi"
+            }
+          ],
+          "synonyms": [
+            "budget travel"
+          ],
+          "antonyms": [
+            "luxury travel"
+          ],
+          "family": [
+            "backpacker (n)"
+          ]
+        },
+        {
+          "word": "breathtaking",
+          "ipa": "/ˈbreθˌteɪ.kɪŋ/",
+          "pos": "adj",
+          "posVi": "Tính từ (quan điểm)",
+          "level": "B2",
+          "register": "academic",
+          "img": "🏔️",
+          "meaning": "đẹp ngoạn mục, đẹp đến nghẹt thở",
+          "example": "From the mountain pass, visitors enjoy breathtaking views of the emerald valley.",
+          "example_vi": "Từ đèo núi, du khách chiêm ngưỡng khung cảnh đẹp ngoạn mục của thung lũng xanh ngọc.",
+          "usage": "Cực kỳ đẹp đẽ, hùng vĩ hoặc gây choáng ngợp khó quên.",
+          "ieltsUse": "Opinion adjective ăn điểm cao cho Speaking Part 2 (tả danh lam thắng cảnh).",
+          "pitfall": "Là tính từ chỉ QUAN ĐIỂM (opinion) nên luôn đứng TRƯỚC tính từ sự thật (vd: a breathtaking, snow-capped mountain).",
+          "examples": [
+            {
+              "en": "From the mountain pass, visitors enjoy breathtaking views of the emerald valley.",
+              "vi": "Từ đèo núi, du khách chiêm ngưỡng khung cảnh đẹp ngoạn mục của thung lũng xanh ngọc."
+            },
+            {
+              "en": "The ancient temple looked breathtaking at sunrise.",
+              "vi": "Ngôi đền cổ trông đẹp đến nghẹt thở vào lúc bình minh."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "breathtaking scenery/views",
+              "vi": "khung cảnh đẹp ngoạn mục"
+            }
+          ],
+          "synonyms": [
+            "stunning",
+            "spectacular",
+            "magnificent"
+          ],
+          "antonyms": [
+            "ordinary",
+            "dull"
+          ],
+          "family": []
+        },
+        {
+          "word": "impressive",
+          "ipa": "/ɪmˈpres.ɪv/",
+          "pos": "adj",
+          "posVi": "Tính từ (quan điểm)",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🏛️",
+          "meaning": "ấn tượng, đáng ngưỡng mộ",
+          "example": "The science museum houses an impressive collection of early flying machines.",
+          "example_vi": "Bảo tàng khoa học lưu giữ bộ sưu tập ấn tượng các cỗ máy bay sơ khai.",
+          "usage": "Khiến người xem phải trầm trồ, thán phục vì quy mô, vẻ đẹp hoặc kỹ thuật xuất sắc.",
+          "ieltsUse": "Speaking Part 2 & Reading miêu tả kiến trúc, bảo tàng, di tích.",
+          "pitfall": "Chú ý 2 chữ s: i-m-p-r-e-s-s-i-v-e. Đứng trước fact adjective (an impressive, stone bridge).",
+          "examples": [
+            {
+              "en": "The science museum houses an impressive collection of early flying machines.",
+              "vi": "Bảo tàng khoa học lưu giữ bộ sưu tập ấn tượng các cỗ máy bay sơ khai."
+            },
+            {
+              "en": "Tourists were struck by the impressive scale of the ancient stone amphitheatre.",
+              "vi": "Du khách kinh ngạc trước quy mô ấn tượng của đấu trường đá cổ đại."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "impressive monument",
+              "vi": "di tích ấn tượng"
+            }
+          ],
+          "synonyms": [
+            "remarkable",
+            "striking",
+            "grand"
+          ],
+          "antonyms": [
+            "unimpressive"
+          ],
+          "family": [
+            "impress (v)",
+            "impression (n)"
+          ]
+        },
+        {
+          "word": "memorable",
+          "ipa": "/ˈmem.ər.ə.bəl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🌟",
+          "meaning": "đáng nhớ, khó quên",
+          "example": "Sharing a traditional meal with a village family made our trip truly memorable.",
+          "example_vi": "Dùng bữa cơm truyền thống cùng gia đình làng quê khiến chuyến đi thật sự khó quên.",
+          "usage": "Đặc biệt tốt đẹp hoặc giàu cảm xúc khiến bạn nhớ mãi trong thời gian dài.",
+          "ieltsUse": "Speaking Part 2 (kể về một chuyến đi đáng nhớ).",
+          "pitfall": "Chính tả: m-e-m-o-r-a-b-l-e (KHÔNG viết \"memoryable\" ✗).",
+          "examples": [
+            {
+              "en": "Sharing a traditional meal with a village family made our trip truly memorable.",
+              "vi": "Dùng bữa cơm truyền thống cùng gia đình làng quê khiến chuyến đi thật sự khó quên."
+            },
+            {
+              "en": "Watching wild elephants at dusk was the most memorable part of the safari.",
+              "vi": "Ngắm voi hoang dã lúc hoàng hôn là phần đáng nhớ nhất của chuyến thám hiểm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a memorable experience",
+              "vi": "trải nghiệm đáng nhớ"
+            }
+          ],
+          "synonyms": [
+            "unforgettable"
+          ],
+          "antonyms": [
+            "forgettable",
+            "unremarkable"
+          ],
+          "family": [
+            "memory (n)"
+          ]
+        },
+        {
+          "word": "monument",
+          "ipa": "/ˈmɒn.jə.mənt/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "academic",
+          "img": "🗿",
+          "meaning": "đài tưởng niệm, di tích lịch sử",
+          "example": "Thousands of visitors photograph the famous stone monument every afternoon.",
+          "example_vi": "Hàng nghìn du khách chụp ảnh di tích đá nổi tiếng mỗi buổi chiều.",
+          "usage": "Công trình kiến trúc được xây dựng để tưởng nhớ một nhân vật hoặc sự kiện lịch sử quan trọng.",
+          "ieltsUse": "Reading & Listening về du lịch di sản.",
+          "pitfall": "Collocation: historic/ancient monument; preserve monuments.",
+          "examples": [
+            {
+              "en": "Thousands of visitors photograph the famous stone monument every afternoon.",
+              "vi": "Hàng nghìn du khách chụp ảnh di tích đá nổi tiếng mỗi buổi chiều."
+            },
+            {
+              "en": "Acid rain and heavy foot traffic slowly wear down ancient monuments.",
+              "vi": "Mưa axit và mật độ bước chân dày đặc dần bào mòn các di tích cổ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "historic monument",
+              "vi": "di tích lịch sử"
+            }
+          ],
+          "synonyms": [
+            "memorial",
+            "historic landmark"
+          ],
+          "antonyms": [],
+          "family": [
+            "monumental (adj)"
+          ]
+        },
+        {
+          "word": "tour guide",
+          "ipa": "/tʊə ɡaɪd/",
+          "pos": "np [C]",
+          "posVi": "Cụm danh từ",
+          "level": "A2",
+          "register": "neutral",
+          "img": "🚩",
+          "meaning": "hướng dẫn viên du lịch",
+          "example": "An experienced tour guide brings historic streets to life with local stories.",
+          "example_vi": "Hướng dẫn viên giàu kinh nghiệm làm sống dậy những con phố cổ qua các câu chuyện địa phương.",
+          "usage": "Người làm nghề dẫn du khách đi tham quan các điểm thú vị và thuyết minh thông tin.",
+          "ieltsUse": "Listening Section 2 (hướng dẫn viên giới thiệu bảo tàng/điểm đến).",
+          "pitfall": "Phân biệt với \"guidebook\" (sách hướng dẫn du lịch).",
+          "examples": [
+            {
+              "en": "An experienced tour guide brings historic streets to life with local stories.",
+              "vi": "Hướng dẫn viên giàu kinh nghiệm làm sống dậy những con phố cổ qua các câu chuyện địa phương."
+            },
+            {
+              "en": "Our tour guide reminded everyone to dress respectfully before entering the temple.",
+              "vi": "Hướng dẫn viên nhắc mọi người ăn mặc lịch sự trước khi vào đền."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "local tour guide",
+              "vi": "hướng dẫn viên bản địa"
+            }
+          ],
+          "synonyms": [
+            "guide"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "cruise",
+          "ipa": "/kruːz/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🚢",
+          "meaning": "chuyến du lịch bằng du thuyền",
+          "example": "Large cruise ships unload thousands of passengers onto tiny islands at once.",
+          "example_vi": "Các tàu du lịch lớn đưa hàng nghìn hành khách lên những hòn đảo nhỏ cùng lúc.",
+          "usage": "Kỳ nghỉ đi trên tàu biển lớn ghé thăm nhiều cảng và hòn đảo khác nhau.",
+          "ieltsUse": "Reading & Speaking về các loại hình du lịch.",
+          "pitfall": "Phát âm: /kruːz/ (chú ý ui viết đúng thứ tự c-r-u-i-s-e).",
+          "examples": [
+            {
+              "en": "Large cruise ships unload thousands of passengers onto tiny islands at once.",
+              "vi": "Các tàu du lịch lớn đưa hàng nghìn hành khách lên những hòn đảo nhỏ cùng lúc."
+            },
+            {
+              "en": "My grandparents took a scenic river cruise through central Europe.",
+              "vi": "Ông bà tôi đã đi một chuyến du thuyền ngắm cảnh trên sông qua Trung Âu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "go on a cruise",
+              "vi": "đi du lịch du thuyền"
+            },
+            {
+              "phrase": "cruise ship",
+              "vi": "tàu du lịch"
+            }
+          ],
+          "synonyms": [
+            "sea voyage"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "safari",
+          "ipa": "/səˈfɑː.ri/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🦒",
+          "meaning": "chuyến thám hiểm ngắm thú hoang dã",
+          "example": "Guided wildlife safaris help fund national park rangers and anti-poaching patrols.",
+          "example_vi": "Các chuyến safari có hướng dẫn giúp gây quỹ cho kiểm lâm và tuần tra chống săn trộm.",
+          "usage": "Hành trình (thường ở châu Phi) đi quan sát và chụp ảnh động vật hoang dã trong môi trường tự nhiên.",
+          "ieltsUse": "Reading & Speaking về du lịch sinh thái.",
+          "pitfall": "Collocation: go on a safari (đi thám hiểm thú hoang).",
+          "examples": [
+            {
+              "en": "Guided wildlife safaris help fund national park rangers and anti-poaching patrols.",
+              "vi": "Các chuyến safari có hướng dẫn giúp gây quỹ cho kiểm lâm và tuần tra chống săn trộm."
+            },
+            {
+              "en": "Tourists on safari must stay inside the vehicle for their own safety.",
+              "vi": "Du khách đi safari phải ở trong xe vì sự an toàn của chính mình."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "go on a safari",
+              "vi": "đi thám hiểm safari"
+            }
+          ],
+          "synonyms": [
+            "wildlife expedition"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "aircraft",
+          "ipa": "/ˈeə.krɑːft/",
+          "pos": "n [C]",
+          "posVi": "Danh từ (số ít = số nhiều)",
+          "level": "B1",
+          "register": "academic",
+          "img": "🛩️",
+          "meaning": "máy bay, phương tiện hàng không",
+          "example": "Modern aircraft burn less fuel per passenger than older models from the 1980s.",
+          "example_vi": "Máy bay hiện đại tiêu thụ ít nhiên liệu trên mỗi hành khách hơn các mẫu cũ thập niên 1980.",
+          "usage": "Phương tiện có thể bay trên không (máy bay chở khách, trực thăng).",
+          "ieltsUse": "Reading về hàng không & khí thải du lịch.",
+          "pitfall": "SỐ ÍT = SỐ NHIỀU: one aircraft / fifty aircraft (KHÔNG thêm \"-s\" thành \"aircrafts\" ✗).",
+          "examples": [
+            {
+              "en": "Modern aircraft burn less fuel per passenger than older models from the 1980s.",
+              "vi": "Máy bay hiện đại tiêu thụ ít nhiên liệu trên mỗi hành khách hơn các mẫu cũ thập niên 1980."
+            },
+            {
+              "en": "Expanding airports allows more commercial aircraft to land each hour.",
+              "vi": "Mở rộng sân bay cho phép nhiều máy bay thương mại hạ cánh hơn mỗi giờ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "commercial aircraft",
+              "vi": "máy bay thương mại"
+            }
+          ],
+          "synonyms": [
+            "aeroplane",
+            "plane"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "global warming",
+          "ipa": "/ˌɡləʊ.bəl ˈwɔː.mɪŋ/",
+          "pos": "np [U]",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B1",
+          "register": "academic",
+          "img": "🌡️",
+          "meaning": "sự nóng lên toàn cầu",
+          "example": "Frequent long-haul flights contribute significantly to global warming.",
+          "example_vi": "Các chuyến bay đường dài thường xuyên góp phần đáng kể vào sự nóng lên toàn cầu.",
+          "usage": "Hiện tượng nhiệt độ trung bình của khí quyển Trái Đất tăng dần do khí thải gây hiệu ứng nhà kính.",
+          "ieltsUse": "Reading & Writing Task 2 về tác động môi trường của hàng không & du lịch.",
+          "pitfall": "Đi với động từ: contribute to / accelerate / combat global warming.",
+          "examples": [
+            {
+              "en": "Frequent long-haul flights contribute significantly to global warming.",
+              "vi": "Các chuyến bay đường dài thường xuyên góp phần đáng kể vào sự nóng lên toàn cầu."
+            },
+            {
+              "en": "Rising sea levels caused by global warming threaten low-lying island resorts.",
+              "vi": "Nước biển dâng do nóng lên toàn cầu đe dọa các khu nghỉ dưỡng đảo thấp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "contribute to global warming",
+              "vi": "góp phần gây nóng lên toàn cầu"
+            }
+          ],
+          "synonyms": [
+            "climate change"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "evidence",
+          "ipa": "/ˈev.ɪ.dəns/",
+          "pos": "n [U]",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "academic",
+          "img": "🔎",
+          "meaning": "bằng chứng, chứng cứ",
+          "example": "There is clear evidence that ecotourism creates steady jobs for rural villages.",
+          "example_vi": "Có bằng chứng rõ ràng rằng du lịch sinh thái tạo việc làm ổn định cho các làng quê.",
+          "usage": "Dữ liệu, dấu vết hoặc sự kiện chứng minh điều gì đó là đúng hoặc tồn tại.",
+          "ieltsUse": "Reading học thuật & Writing Task 2.",
+          "pitfall": "Danh từ KHÔNG đếm được [U] — KHÔNG viết \"evidences\" hay \"an evidence\" ✗; dùng \"clear evidence / a piece of evidence\".",
+          "examples": [
+            {
+              "en": "There is clear evidence that ecotourism creates steady jobs for rural villages.",
+              "vi": "Có bằng chứng rõ ràng rằng du lịch sinh thái tạo việc làm ổn định cho các làng quê."
+            },
+            {
+              "en": "Scientists found evidence of coral damage near busy dive sites.",
+              "vi": "Các nhà khoa học tìm thấy bằng chứng san hô bị hư hại gần điểm lặn đông đúc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "clear/strong evidence that",
+              "vi": "bằng chứng rõ ràng rằng"
+            }
+          ],
+          "synonyms": [
+            "proof",
+            "data"
+          ],
+          "antonyms": [],
+          "family": [
+            "evident (adj)"
+          ]
+        },
+        {
+          "word": "expand",
+          "ipa": "/ɪkˈspænd/",
+          "pos": "v [I, T]",
+          "posVi": "Động từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "📈",
+          "meaning": "mở rộng quy mô, phát triển lớn hơn",
+          "example": "The tourism industry has expanded rapidly since budget airlines appeared.",
+          "example_vi": "Ngành du lịch mở rộng nhanh chóng từ khi các hãng hàng không giá rẻ xuất hiện.",
+          "usage": "Tăng lên về kích thước, số lượng, doanh thu hoặc phạm vi hoạt động.",
+          "ieltsUse": "Reading & Writing Task 1/2 về tăng trưởng ngành du lịch.",
+          "pitfall": "Danh từ là \"expansion\" (sự mở rộng).",
+          "examples": [
+            {
+              "en": "The tourism industry has expanded rapidly since budget airlines appeared.",
+              "vi": "Ngành du lịch mở rộng nhanh chóng từ khi các hãng hàng không giá rẻ xuất hiện."
+            },
+            {
+              "en": "Local authorities plan to expand the coastal railway to ease road congestion.",
+              "vi": "Chính quyền địa phương dự định mở rộng tuyến đường sắt ven biển để giảm tắc đường."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "expand rapidly",
+              "vi": "mở rộng nhanh chóng"
+            }
+          ],
+          "synonyms": [
+            "grow",
+            "enlarge",
+            "increase"
+          ],
+          "antonyms": [
+            "shrink",
+            "contract"
+          ],
+          "family": [
+            "expansion (n)"
+          ]
+        },
+        {
+          "word": "delay",
+          "ipa": "/dɪˈleɪ/",
+          "pos": "v [I, T] / n [C, U]",
+          "posVi": "Động từ / Danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "⏰",
+          "meaning": "làm chậm trễ / sự trì hoãn",
+          "example": "Severe storms delayed dozens of international flights at the airport.",
+          "example_vi": "Bão lớn làm chậm hàng chục chuyến bay quốc tế tại sân bay.",
+          "usage": "Khiến chuyến bay, kế hoạch hoặc sự kiện diễn ra muộn hơn dự định ban đầu.",
+          "ieltsUse": "Listening & Speaking về sự cố khi đi du lịch.",
+          "pitfall": "Động từ theo sau bằng V-ing (delay leaving) hoặc danh từ (delay the flight).",
+          "examples": [
+            {
+              "en": "Severe storms delayed dozens of international flights at the airport.",
+              "vi": "Bão lớn làm chậm hàng chục chuyến bay quốc tế tại sân bay."
+            },
+            {
+              "en": "Passengers received meal vouchers after a four-hour flight delay.",
+              "vi": "Hành khách nhận phiếu ăn sau sự cố chậm chuyến bốn tiếng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "flight delay",
+              "vi": "chậm chuyến bay"
+            },
+            {
+              "phrase": "cause delays",
+              "vi": "gây chậm trễ"
+            }
+          ],
+          "synonyms": [
+            "postpone",
+            "hold up"
+          ],
+          "antonyms": [
+            "speed up",
+            "hasten"
+          ],
+          "family": []
+        },
+        {
+          "word": "outdated",
+          "ipa": "/ˌaʊtˈdeɪ.tɪd/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "img": "📼",
+          "meaning": "lỗi thời, cũ kỹ không còn hợp thời",
+          "example": "Some traditional museums seem outdated unless they add interactive displays.",
+          "example_vi": "Một số bảo tàng truyền thống có vẻ lỗi thời nếu không bổ sung khu trưng bày tương tác.",
+          "usage": "Cũ kỹ và không còn hiện đại, hữu ích hay hấp dẫn như những phương án mới.",
+          "ieltsUse": "Reading & Speaking so sánh điểm tham quan cũ và mới.",
+          "pitfall": "Trái nghĩa trực tiếp với \"fashionable / modern / up-to-date\".",
+          "examples": [
+            {
+              "en": "Some traditional museums seem outdated unless they add interactive displays.",
+              "vi": "Một số bảo tàng truyền thống có vẻ lỗi thời nếu không bổ sung khu trưng bày tương tác."
+            },
+            {
+              "en": "Outdated transport maps can easily confuse first-time foreign visitors.",
+              "vi": "Bản đồ giao thông lỗi thời dễ làm du khách nước ngoài đi lần đầu bối rối."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "seem outdated",
+              "vi": "có vẻ lỗi thời"
+            }
+          ],
+          "synonyms": [
+            "old-fashioned",
+            "obsolete"
+          ],
+          "antonyms": [
+            "modern",
+            "fashionable",
+            "up-to-date"
+          ],
+          "family": []
+        },
+        {
+          "word": "fashionable",
+          "ipa": "/ˈfæʃ.ən.ə.bəl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "✨",
+          "meaning": "thịnh hành, hợp mốt, được ưa chuộng",
+          "example": "Eco-friendly homestays have become increasingly fashionable among young travellers.",
+          "example_vi": "Nhà nghỉ thân thiện môi trường ngày càng trở nên thịnh hành trong giới du khách trẻ.",
+          "usage": "Đang rất phổ biến và được nhiều người yêu thích ở một thời điểm.",
+          "ieltsUse": "Reading & Speaking về xu hướng điểm đến du lịch.",
+          "pitfall": "Tính từ quan điểm (opinion) → đặt trước tính từ sự thật (a fashionable, coastal town).",
+          "examples": [
+            {
+              "en": "Eco-friendly homestays have become increasingly fashionable among young travellers.",
+              "vi": "Nhà nghỉ thân thiện môi trường ngày càng trở nên thịnh hành trong giới du khách trẻ."
+            },
+            {
+              "en": "That narrow street is packed with fashionable cafés and craft shops.",
+              "vi": "Con phố nhỏ đó san sát các quán cà phê và cửa hàng thủ công hợp mốt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "fashionable destination",
+              "vi": "điểm đến thịnh hành"
+            }
+          ],
+          "synonyms": [
+            "trendy",
+            "popular",
+            "stylish"
+          ],
+          "antonyms": [
+            "outdated",
+            "unfashionable"
+          ],
+          "family": [
+            "fashion (n)"
+          ]
+        },
+        {
+          "word": "accompany",
+          "ipa": "/əˈkʌm.pə.ni/",
+          "pos": "v [T]",
+          "posVi": "Ngoại động từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🤝",
+          "meaning": "đi cùng, hộ tống ai",
+          "example": "Children under twelve must be accompanied by an adult inside the gallery.",
+          "example_vi": "Trẻ dưới mười hai tuổi phải có người lớn đi cùng trong phòng trưng bày.",
+          "usage": "Đi chung hành trình với ai đó để hỗ trợ, bảo vệ hoặc bầu bạn.",
+          "ieltsUse": "Listening & Reading về chuyến đi và quy định tham quan.",
+          "pitfall": "Là ngoại động từ → KHÔNG dùng \"with\" ở thể chủ động (\"accompany sb\" ✓; chỉ dùng \"be accompanied BY sb\" ở bị động).",
+          "examples": [
+            {
+              "en": "Children under twelve must be accompanied by an adult inside the gallery.",
+              "vi": "Trẻ dưới mười hai tuổi phải có người lớn đi cùng trong phòng trưng bày."
+            },
+            {
+              "en": "A local translator accompanied the research team through the mountain villages.",
+              "vi": "Một phiên dịch viên địa phương đi cùng nhóm nghiên cứu qua các bản làng miền núi."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "be accompanied by",
+              "vi": "được đi cùng bởi"
+            }
+          ],
+          "synonyms": [
+            "go with",
+            "escort"
+          ],
+          "antonyms": [],
+          "family": [
+            "accompaniment (n)"
+          ]
+        },
+        {
+          "word": "capable of",
+          "ipa": "/ˈkeɪ.pə.bəl əv/",
+          "pos": "adjp",
+          "posVi": "Cụm tính từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "💪",
+          "meaning": "có khả năng làm được việc gì",
+          "example": "Modern double-decker aircraft are capable of carrying over five hundred passengers.",
+          "example_vi": "Máy bay hai tầng hiện đại có khả năng chở hơn năm trăm hành khách.",
+          "usage": "Sở hữu năng lực hoặc điều kiện đủ để thực hiện một việc cụ thể.",
+          "ieltsUse": "Reading & Writing nâng cấp thay cho \"can / be able to\".",
+          "pitfall": "LUÔN đi với giới từ \"of + V-ing / Noun\" (capable of carrying — KHÔNG viết \"capable to carry\" ✗).",
+          "examples": [
+            {
+              "en": "Modern double-decker aircraft are capable of carrying over five hundred passengers.",
+              "vi": "Máy bay hai tầng hiện đại có khả năng chở hơn năm trăm hành khách."
+            },
+            {
+              "en": "Well-managed tourism is capable of lifting entire rural communities out of poverty.",
+              "vi": "Du lịch quản lý tốt có khả năng đưa cả cộng đồng nông thôn thoát nghèo."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "be capable of + V-ing",
+              "vi": "có khả năng làm gì"
+            }
+          ],
+          "synonyms": [
+            "able to"
+          ],
+          "antonyms": [
+            "incapable of"
+          ],
+          "family": [
+            "capability (n)"
+          ]
+        },
+        {
+          "word": "within reach",
+          "ipa": "/wɪˈðɪn riːtʃ/",
+          "pos": "phrase",
+          "posVi": "Cụm giới từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "📍",
+          "meaning": "trong tầm với, ở khoảng cách gần dễ đi tới",
+          "example": "Low-cost railways have put remote mountain towns within reach of weekend travellers.",
+          "example_vi": "Đường sắt giá rẻ đã đưa các thị trấn miền núi xa xôi vào tầm tay du khách cuối tuần.",
+          "usage": "Đủ gần về địa lý hoặc đủ hợp lý về chi phí để có thể dễ dàng tiếp cận.",
+          "ieltsUse": "Reading & Speaking mô tả vị trí thuận tiện của điểm du lịch.",
+          "pitfall": "Trái nghĩa: \"out of reach\" (ngoài tầm với).",
+          "examples": [
+            {
+              "en": "Low-cost railways have put remote mountain towns within reach of weekend travellers.",
+              "vi": "Đường sắt giá rẻ đã đưa các thị trấn miền núi xa xôi vào tầm tay du khách cuối tuần."
+            },
+            {
+              "en": "The hotel is within easy reach of both the beach and the historic market.",
+              "vi": "Khách sạn nằm rất gần cả bãi biển lẫn khu chợ lịch sử."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "within easy reach of",
+              "vi": "rất gần, dễ tiếp cận với"
+            }
+          ],
+          "synonyms": [
+            "accessible",
+            "nearby"
+          ],
+          "antonyms": [
+            "out of reach"
+          ],
+          "family": []
+        },
+        {
+          "word": "stressful",
+          "ipa": "/ˈstres.fəl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "😣",
+          "meaning": "gây căng thẳng, áp lực",
+          "example": "Long airport queues and cancelled flights can turn a holiday into a stressful ordeal.",
+          "example_vi": "Hàng dài ở sân bay và chuyến bay bị hủy có thể biến kỳ nghỉ thành trải nghiệm căng thẳng.",
+          "usage": "Làm cho bạn cảm thấy lo lắng, mệt mỏi và chịu sức ép tinh thần.",
+          "ieltsUse": "Speaking & Writing (lý do con người cần đi nghỉ dưỡng).",
+          "pitfall": "Phân biệt: \"stressful\" (bản chất việc đó gây căng thẳng: a stressful job/journey) vs. \"stressed\" (cảm giác của người: I feel stressed).",
+          "examples": [
+            {
+              "en": "Long airport queues and cancelled flights can turn a holiday into a stressful ordeal.",
+              "vi": "Hàng dài ở sân bay và chuyến bay bị hủy có thể biến kỳ nghỉ thành trải nghiệm căng thẳng."
+            },
+            {
+              "en": "Taking short nature breaks helps office workers recover from stressful routines.",
+              "vi": "Những chuyến đi ngắn về thiên nhiên giúp nhân viên văn phòng hồi phục khỏi guồng quay căng thẳng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a stressful lifestyle",
+              "vi": "lối sống căng thẳng"
+            }
+          ],
+          "synonyms": [
+            "demanding",
+            "tense"
+          ],
+          "antonyms": [
+            "relaxing",
+            "peaceful"
+          ],
+          "family": [
+            "stress (n/v)",
+            "stressed (adj)"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "u08-v1",
+          "type": "match",
+          "q": "Ghép từ vựng Du lịch Unit 8 với nghĩa tiếng Việt chuẩn:",
+          "pairs": [
+            [
+              "mass tourism",
+              "du lịch đại chúng"
+            ],
+            [
+              "package deal",
+              "gói du lịch trọn gói"
+            ],
+            [
+              "overcrowded",
+              "quá tải, đông đúc ngột ngạt"
+            ],
+            [
+              "breathtaking",
+              "đẹp ngoạn mục"
+            ],
+            [
+              "within reach",
+              "trong tầm với / dễ tiếp cận"
+            ]
+          ],
+          "explanation": "5 từ/cụm chủ đạo giúp xử lý nhanh cả Reading và Writing Task 2 về chủ đề Tourist attractions."
+        },
+        {
+          "id": "u08-v2",
+          "type": "mcq",
+          "q": "Chọn câu phân biệt ĐÚNG giữa \"tourism\" và \"tourist\":",
+          "opts": [
+            "Tourism creates jobs, but too many tourists can harm local monuments.",
+            "Tourisms create jobs, but too many tourist can harm monuments.",
+            "Many tourism visit the luxury resort every summer.",
+            "Tourist is an important industry in my country."
+          ],
+          "a": 0,
+          "explanation": "\"tourism\" [U] = ngành du lịch (số ít, không -s); \"tourist\" [C] = du khách (a tourist / many tourists)."
+        },
+        {
+          "id": "u08-v3",
+          "type": "spot",
+          "q": "Chạm vào phần sai trong câu và sửa cho chuẩn ngữ pháp (Unit 8):",
+          "s": "More young people now choose to travel to abroad during their summer vacation.",
+          "w": 7,
+          "fix": [
+            "(bỏ \"to\")",
+            "in",
+            "at"
+          ],
+          "a": 0,
+          "explanation": "\"abroad\" là trạng từ nên đi thẳng sau động từ: \"travel abroad / go abroad\" (không có giới từ \"to\")."
+        },
+        {
+          "id": "u08-v4",
+          "type": "mcq",
+          "q": "Modern passenger ___ are ___ carrying hundreds of travellers across continents.",
+          "opts": [
+            "aircraft / capable of",
+            "aircrafts / capable to",
+            "aircraft / capable to",
+            "aircrafts / capable of"
+          ],
+          "a": 0,
+          "explanation": "\"aircraft\" số ít = số nhiều (không -s); \"capable OF + V-ing\"."
+        },
+        {
+          "id": "u08-v5",
+          "type": "mcq",
+          "q": "Which sentence has NO spelling mistake (chính tả từ nối & từ học thuật Unit 8)?",
+          "opts": [
+            "Nowadays, although tourism brings income, unfortunately it can also cause problems.",
+            "Nowdays, althought tourism brings income, unfortunatly it causes problms.",
+            "In the 21st centry, therefor many people have the same oppinion.",
+            "Finaly, in conclution, sumtimes resorts are too crowded."
+          ],
+          "a": 0,
+          "explanation": "Chính tả chuẩn Unit 8 hay bị viết sai: nowadays, although, unfortunately, century, therefore, opinion, conclusion, finally, sometimes."
+        },
+        {
+          "id": "u08-v6",
+          "type": "fill",
+          "q": "Điền 2 từ nối viết ĐÚNG chính tả Unit 8: \"tuy nhiên/mặc dù\" (8 chữ cái, bắt đầu bằng al-) và \"do đó\" (9 chữ cái, bắt đầu bằng th-), cách nhau dấu cách:",
+          "a": [
+            "although therefore"
+          ],
+          "explanation": "although (không có chữ t cuối) và therefore (có chữ e ở giữa và cuối)."
+        },
+        {
+          "id": "u08-v7",
+          "type": "mcq",
+          "q": "There is strong ___ that staying in a ___ hotel isolates travellers from ___.",
+          "opts": [
+            "evidence / luxury / local culture",
+            "evidences / luxurious / locals culture",
+            "an evidence / luxury / local culture",
+            "evidence / luxury / sightseeing"
+          ],
+          "a": 0,
+          "explanation": "evidence [U] (không -s, không a/an); luxury hotel (dùng luxury như tính từ); local culture."
+        },
+        {
+          "id": "u08-v8",
+          "type": "fill",
+          "q": "Điền đúng giới từ: Children under 10 must be accompanied ___ an adult when visiting the museum.",
+          "a": [
+            "by"
+          ],
+          "explanation": "Thể bị động: be accompanied BY someone (có ai đi cùng)."
+        }
+      ]
+    },
+    "grammar": {
+      "title": "Trật tự Tính từ (Opinion + Fact) & Đại từ Quan hệ (who, which, that, where)",
+      "desc": "Đặt tính từ quan điểm trước sự thật & nối câu học thuật bằng mệnh đề quan hệ không bỏ sót đại từ",
+      "theory": [
+        {
+          "heading": "1. Fact and Opinion Adjectives (Trật tự Tính từ · Cambridge Grammar U10)",
+          "summary": "Trong tiếng Anh, tính từ thể hiện QUAN ĐIỂM cá nhân (opinion) luôn đứng TRƯỚC tính từ chỉ SỰ THẬT khách quan (fact).",
+          "rules": [
+            {
+              "label": "Quy tắc vàng: Opinion → Fact + Noun",
+              "formula": "Opinion (beautiful, attractive, impressive, interesting, relaxing) + , + Fact (tall, red, ancient, stone, academic, coastal) + Noun",
+              "good": "Visitors admired the breathtaking, ancient monument and stayed in a comfortable, coastal resort.",
+              "bad": "Visitors admired the ancient, breathtaking monument and an academic, interesting essay."
+            }
+          ],
+          "tip": "Kiểm tra nhanh: Nếu 2 người có thể tranh cãi về tính từ đó (đẹp/xấu, thú vị/chán) → đó là Opinion → đặt TRƯỚC!"
+        },
+        {
+          "heading": "2. Relative Pronouns: who, which, that, where (Cambridge Grammar U20)",
+          "summary": "Mệnh đề quan hệ giúp ghép 2 câu đơn thành 1 câu phức mượt mà (yếu tố bắt buộc để đạt GRA Band 5.5–6.5).",
+          "rules": [
+            {
+              "label": "Chọn đúng đại từ quan hệ",
+              "formula": "who / that → người · which / that → vật/sự việc · where → nơi chốn (= in/at which)",
+              "good": "Tourists who stay only in resorts miss the villages where local craftspeople live.",
+              "bad": "Tourists which stay in resorts miss the villages who craftspeople live."
+            },
+            {
+              "label": "Tránh 2 lỗi kinh điển ở Band 4–5",
+              "formula": "1) Thiếu đại từ quan hệ làm chủ ngữ (visitors travel ✗ → visitors who travel ✓)  |  2) Lặp đại từ thừa (the hotel which we stayed in it ✗)",
+              "good": "Countries that depend heavily on tourism need strict environmental laws.",
+              "bad": "Countries depend heavily on tourism need strict laws. / The resort which they visited it was huge."
+            }
+          ],
+          "tip": "Mẹo dấu phẩy: Không dùng \"that\" sau dấu phẩy trong mệnh đề quan hệ không xác định (vd: Venice, which attracts millions..., KHÔNG dùng \", that\")."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "u08-g1",
+          "type": "spot",
+          "q": "Chạm vào lỗi thiếu đại từ quan hệ và chọn cách sửa đúng:",
+          "s": "Visitors travel abroad on package deals often stay inside their resorts.",
+          "w": 1,
+          "fix": [
+            "who travel",
+            "which travel",
+            "where travel"
+          ],
+          "a": 0,
+          "explanation": "Câu đã có động từ chính \"stay\" → mệnh đề bổ nghĩa cho \"Visitors\" (người) bắt buộc cần đại từ quan hệ \"who travel\" (hoặc \"that travel\")."
+        },
+        {
+          "id": "u08-g2",
+          "type": "spot",
+          "q": "Tìm và sửa đại từ quan hệ dùng sai cho NGƯỜI:",
+          "s": "Local guides which speak foreign languages earn a much higher income.",
+          "w": 2,
+          "fix": [
+            "who",
+            "where",
+            "what"
+          ],
+          "a": 0,
+          "explanation": "\"Local guides\" chỉ NGƯỜI → dùng \"who\" (hoặc \"that\"), không dùng \"which\"."
+        },
+        {
+          "id": "u08-g3",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi lặp đại từ thừa trong mệnh đề quan hệ:",
+          "s": "The coastal town where my family visited it last summer has become overcrowded.",
+          "w": 7,
+          "fix": [
+            "(bỏ \"it\")",
+            "there",
+            "them"
+          ],
+          "a": 0,
+          "explanation": "Đại từ quan hệ đã thay thế cho tân ngữ → không lặp lại \"it\" (và vì \"visited\" là ngoại động từ, câu chuẩn là \"which my family visited\")."
+        },
+        {
+          "id": "u08-g4",
+          "type": "mcq",
+          "q": "Chọn cụm danh từ xếp đúng trật tự Opinion → Fact adjective:",
+          "opts": [
+            "a breathtaking, ancient stone temple",
+            "an ancient, breathtaking stone temple",
+            "a stone, ancient breathtaking temple",
+            "a red, attractive traditional shirt"
+          ],
+          "a": 0,
+          "explanation": "Opinion (breathtaking) đứng trước Fact (ancient, stone); tương tự phải là \"an attractive, red shirt\"."
+        },
+        {
+          "id": "u08-g5",
+          "type": "mcq",
+          "q": "Kyoto is a historic city ___ travellers can experience traditional tea ceremonies.",
+          "opts": [
+            "where",
+            "who",
+            "which",
+            "what"
+          ],
+          "a": 0,
+          "explanation": "Mệnh đề sau đã đủ chủ–vị–tân ngữ (\"travellers can experience...\"), cần trạng từ quan hệ chỉ nơi chốn \"where\" (= in which)."
+        },
+        {
+          "id": "u08-g6",
+          "type": "mcq",
+          "q": "Chọn câu đặt trật tự tính từ ĐÚNG chuẩn:",
+          "opts": [
+            "She wrote an interesting, academic essay about sustainable tourism.",
+            "She wrote an academic, interesting essay about sustainable tourism.",
+            "They booked a coastal, luxury relaxing resort.",
+            "We crossed a tall, beautiful modern bridge."
+          ],
+          "a": 0,
+          "explanation": "\"interesting\" (quan điểm) đứng trước \"academic\" (sự thật); phải là \"beautiful, tall\" chứ không phải \"tall, beautiful\"."
+        },
+        {
+          "id": "u08-g7",
+          "type": "fill",
+          "q": "Điền 1 đại từ quan hệ phù hợp (dùng cho vật, có dấu phẩy phía trước): Mass tourism, ___ generates billions of dollars, also puts pressure on local water supplies.",
+          "a": [
+            "which"
+          ],
+          "explanation": "Sau dấu phẩy (mệnh đề quan hệ không xác định chỉ vật/sự việc) BẮT BUỘC dùng \"which\" (không được dùng \"that\")."
+        },
+        {
+          "id": "u08-g8",
+          "type": "sort",
+          "q": "Phân loại các tính từ sau thành nhóm Quan điểm (Opinion — đứng trước) hay Sự thật (Fact — đứng sau):",
+          "bins": [
+            "Opinion (Quan điểm)",
+            "Fact (Sự thật)"
+          ],
+          "items": [
+            [
+              "impressive",
+              0
+            ],
+            [
+              "wooden",
+              1
+            ],
+            [
+              "breathtaking",
+              0
+            ],
+            [
+              "coastal",
+              1
+            ],
+            [
+              "memorable",
+              0
+            ],
+            [
+              "medieval",
+              1
+            ]
+          ],
+          "explanation": "Opinion (cảm nhận): impressive, breathtaking, memorable. Fact (đặc tính khách quan): wooden, coastal, medieval."
+        }
+      ]
+    },
+    "writing": {
+      "task": "task2",
+      "subType": "two_part",
+      "title": "Writing Task 2 · Đề 2 câu hỏi (Two-part · Du lịch & Văn hóa)",
+      "minWords": 250,
+      "timeMins": 40,
+      "prompt": "Today, many international tourists stay only in all-inclusive resorts and rarely interact with local culture. Why does this happen, and what problems can it cause for local communities?",
+      "visual": null,
+      "analysis": [
+        {
+          "label": "1. Trả lời đủ CẢ 2 câu hỏi (Two-part)",
+          "detail": "Câu hỏi 1: Tại sao du khách chỉ ở trong resort? (tiện lợi trọn gói, rào cản ngôn ngữ, tâm lý an toàn). Câu hỏi 2: Gây ra vấn đề gì cho cộng đồng địa phương? (tiền chảy về tập đoàn lớn thay vì dân bản địa, mai một văn hóa & hiểu lầm lẫn nhau)."
+        },
+        {
+          "label": "2. Phân bổ 4 đoạn cân đối",
+          "detail": "Intro (paraphrase + giới thiệu sẽ trả lời cả 2 vế) → Body 1 (Nguyên nhân: 2 lý do rõ + ví dụ) → Body 2 (Vấn đề gây ra cho địa phương: kinh tế & văn hóa) → Conclusion (tóm tắt + khuyến nghị ngắn, KHÔNG thêm ý mới)."
+        },
+        {
+          "label": "3. Kỹ năng viết Kết bài chuẩn Unit 8",
+          "detail": "Tóm gọn cả 2 vế đã bàn và kết bằng 1 câu khuyến nghị thực tế (vd: khuyến khích tour văn hóa địa phương), tuyệt đối không mở ra luận điểm mới lạ."
+        },
+        {
+          "label": "4. Ngữ pháp & Từ vựng Unit 8",
+          "detail": "Vận dụng mệnh đề quan hệ (tourists who..., resorts which..., areas where...), tính từ Opinion+Fact, mass tourism, package deal, local culture, undesirable impacts."
+        }
+      ],
+      "outlineExercises": [
+        {
+          "id": "u08-w1",
+          "type": "sort",
+          "q": "Phân loại các ý sau vào đúng đoạn thân bài (Body 1: Nguyên nhân vs. Body 2: Vấn đề cho cộng đồng):",
+          "bins": [
+            "Body 1 (Nguyên nhân)",
+            "Body 2 (Vấn đề địa phương)"
+          ],
+          "items": [
+            [
+              "Tour trọn gói tiện lợi, du khách không phải lo ngôn ngữ hay đi lại",
+              0
+            ],
+            [
+              "Doanh thu tập trung vào chuỗi khách sạn lớn, quán ăn nhỏ địa phương ít hưởng lợi",
+              1
+            ],
+            [
+              "Nhiều du khách mệt mỏi vì công việc nên chỉ muốn nghỉ ngơi khép kín",
+              0
+            ],
+            [
+              "Thiếu giao lưu khiến văn hóa bản địa ít được thấu hiểu và dễ mai một",
+              1
+            ]
+          ],
+          "explanation": "Trả lời tách bạch mỗi câu hỏi trong 1 đoạn thân bài giúp giám khảo chấm điểm TR rất cao."
+        },
+        {
+          "id": "u08-w2",
+          "type": "mcq",
+          "q": "Câu kết bài nào ĐẠT CHUẨN IELTS Task 2 cho đề 2 câu hỏi trên?",
+          "opts": [
+            "In conclusion, convenience and language barriers keep many visitors inside resorts, which limits local economic benefits and cultural exchange; therefore, resorts should partner more closely with nearby communities.",
+            "In conclusion, airports should also build faster trains and lower ticket taxes for students.",
+            "In conclusion, tourists only stay in resorts because resorts have nice swimming pools.",
+            "Finally, I think travelling by plane is very fun and everyone should go abroad."
+          ],
+          "a": 0,
+          "explanation": "Kết bài chuẩn tóm tắt ĐỦ cả 2 vế (nguyên nhân + vấn đề) và đưa ra 1 khuyến nghị gắn trực tiếp với bài, không lạc sang ý mới."
+        },
+        {
+          "id": "u08-w3",
+          "type": "mcq",
+          "q": "Câu nào sử dụng Mệnh đề quan hệ ĐÚNG và tự nhiên nhất cho Body 2?",
+          "opts": [
+            "Small family businesses, which rely on tourist spending, often struggle when visitors never leave their resorts.",
+            "Small family businesses, that rely on tourist spending, struggle.",
+            "Small family businesses rely on tourist spending often struggle.",
+            "Small family businesses who rely on tourist spending struggle."
+          ],
+          "a": 0,
+          "explanation": "Mệnh đề quan hệ không xác định cho vật/tổ chức dùng \", which ...,\" (không dùng \"that\" sau dấu phẩy, không dùng \"who\" cho doanh nghiệp)."
+        },
+        {
+          "id": "u08-w4",
+          "type": "order",
+          "q": "Sắp xếp 4 đoạn chuẩn cho bài Writing Task 2 dạng Two-part Question:",
+          "steps": [
+            "Introduction: Paraphrase hiện tượng du khách chỉ ở resort và nêu rõ bài sẽ bàn nguyên nhân & hệ quả",
+            "Body 1: Giải thích 2 nguyên nhân chính (sự tiện lợi của package deals & rào cản ngôn ngữ/an toàn)",
+            "Body 2: Phân tích 2 vấn đề cho cộng đồng (thất thu của hộ kinh doanh nhỏ & thiếu kết nối văn hóa)",
+            "Conclusion: Tóm tắt cả 2 phần + khuyến nghị hợp tác giữa resort và cộng đồng địa phương"
+          ],
+          "explanation": "Bố cục 4 đoạn 1-1 cho đề Two-part đảm bảo không bao giờ bị sót vế câu hỏi."
+        }
+      ],
+      "modelAnswer": {
+        "wordCount": 267,
+        "paragraphs": [
+          {
+            "role": "Introduction (Paraphrase + Định hướng 2 vế)",
+            "text": "Nowadays, a growing number of overseas holidaymakers choose all-inclusive resorts and spend their entire trip without exploring the surrounding area. This essay will examine the main reasons behind this trend and the undesirable impacts it can have on local communities.",
+            "highlights": [
+              {
+                "phrase": "undesirable impacts",
+                "note": "Cụm từ học thuật chuẩn Unit 8 thay cho \"bad effects\"."
+              }
+            ]
+          },
+          {
+            "role": "Body 1 (Nguyên nhân — Trả lời vế 1)",
+            "text": "There are two primary reasons why tourists remain inside enclosed resorts. Firstly, package deals offer remarkable convenience for people who have stressful jobs and simply want a relaxing, worry-free break. Because meals, pools, and entertainment are already paid for, visitors feel little need to venture outside. Secondly, language barriers and fear of the unfamiliar often discourage travellers from exploring nearby towns where English is not widely spoken. As a result, staying within a comfortable, modern hotel complex feels much safer and easier.",
+            "highlights": [
+              {
+                "phrase": "people who have stressful jobs",
+                "note": "Mệnh đề quan hệ với \"who\" chuẩn ngữ pháp Unit 8."
+              },
+              {
+                "phrase": "nearby towns where English is not widely spoken",
+                "note": "Dùng chính xác trạng từ quan hệ \"where\" cho địa điểm."
+              },
+              {
+                "phrase": "a comfortable, modern hotel complex",
+                "note": "Đặt đúng trật tự Opinion (comfortable) trước Fact (modern)."
+              }
+            ]
+          },
+          {
+            "role": "Body 2 (Vấn đề cho địa phương — Trả lời vế 2)",
+            "text": "However, this pattern creates serious problems for host regions. Economically, large luxury resorts, which are frequently owned by foreign companies, capture most of the tourist revenue, leaving small local restaurants, markets, and independent tour guides with very little benefit. Culturally, when guests never meet residents or try regional food, valuable opportunities for mutual understanding are lost, and traditional crafts may slowly disappear due to lack of support.",
+            "highlights": [
+              {
+                "phrase": "large luxury resorts, which are frequently owned by foreign companies,",
+                "note": "Mệnh đề quan hệ không xác định dùng \", which ...,\" chuẩn xác."
+              }
+            ]
+          },
+          {
+            "role": "Conclusion (Tóm tắt 2 vế + Khuyến nghị)",
+            "text": "In conclusion, convenience and concerns about unfamiliar environments explain why many travellers stay inside resorts, yet this habit limits local income and weakens cultural exchange. Therefore, resorts should work closely with local guides and artisans to encourage more meaningful visits.",
+            "highlights": [
+              {
+                "phrase": "Therefore, resorts should work closely with",
+                "note": "Chốt bài bằng khuyến nghị tự nhiên, gắn chặt nội dung đã phân tích."
+              }
+            ]
+          }
+        ]
+      },
+      "checklist": [
+        "Đạt tối thiểu 250 từ và trả lời ĐẦY ĐỦ cả 2 câu hỏi (Why + What problems)?",
+        "Dùng đúng mệnh đề quan hệ (who, which, that, where) không thiếu đại từ hay lặp \"it\"?",
+        "Đặt đúng trật tự tính từ Opinion trước Fact (vd: comfortable, modern / breathtaking, ancient)?",
+        "Phân biệt chuẩn tourism [U] vs. tourist [C] và soát chính tả (nowadays, although, therefore, opinion, conclusion)?",
+        "Kết bài tóm tắt đủ 2 vế kèm khuyến nghị ngắn, không đưa ý mới?"
+      ]
+    },
+    "boss": {
+      "title": "Boss Fight Unit 8 (Tourist Attractions)",
+      "desc": "10 câu tổng hợp Từ vựng Du lịch · Opinion/Fact Adjectives · Relative Pronouns & Task 2",
+      "passRate": 0.7,
+      "items": [
+        {
+          "id": "u08-b1",
+          "type": "mcq",
+          "q": "Chọn câu dùng đại từ quan hệ ĐÚNG:",
+          "opts": [
+            "Tourists who respect local culture are always welcomed.",
+            "Tourists which respect local culture are welcomed.",
+            "Tourists respect local culture are always welcomed.",
+            "The resort where we visited it was huge."
+          ],
+          "a": 0,
+          "explanation": "Chỉ người dùng who/that làm chủ ngữ mệnh đề quan hệ."
+        },
+        {
+          "id": "u08-b2",
+          "type": "mcq",
+          "q": "Cụm từ nào xếp đúng trật tự Opinion + Fact adjective?",
+          "opts": [
+            "an impressive, historic monument",
+            "a historic, impressive monument",
+            "a stone, breathtaking bridge",
+            "a coastal, fashionable town"
+          ],
+          "a": 0,
+          "explanation": "Opinion (impressive, breathtaking, fashionable) luôn đứng TRƯỚC Fact (historic, stone, coastal)."
+        },
+        {
+          "id": "u08-b3",
+          "type": "mcq",
+          "q": "Câu nào KHÔNG sai lỗi \"tourism / tourist\" hoặc \"abroad\"?",
+          "opts": [
+            "Mass tourism helps the economy when people travel abroad.",
+            "Mass tourisms help when people travel to abroad.",
+            "Many tourism stay at a luxury hotel.",
+            "I want to go to abroad next century."
+          ],
+          "a": 0,
+          "explanation": "tourism [U] không -s; travel abroad không có \"to\"."
+        },
+        {
+          "id": "u08-b4",
+          "type": "fill",
+          "q": "Điền 1 đại từ quan hệ: Venice is a famous city ___ canals replace normal streets.",
+          "a": [
+            "where"
+          ],
+          "explanation": "Mệnh đề sau đủ chủ–vị (\"canals replace normal streets\") → dùng \"where\" (= in which)."
+        },
+        {
+          "id": "u08-b5",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi sai chính tả từ nối kinh điển Unit 8:",
+          "s": "Nowdays, budget flights allow families to visit distant continents easily.",
+          "w": 0,
+          "fix": [
+            "Nowadays,",
+            "Nowaday,",
+            "Nowdays"
+          ],
+          "a": 0,
+          "explanation": "Chính tả chuẩn: Nowadays (có chữ \"a\" ở giữa)."
+        },
+        {
+          "id": "u08-b6",
+          "type": "mcq",
+          "q": "Cấu trúc đúng với \"capable\":",
+          "opts": [
+            "capable of carrying 400 passengers",
+            "capable to carry 400 passengers",
+            "capable for carry 400 passengers",
+            "capable in carrying"
+          ],
+          "a": 0,
+          "explanation": "be capable OF + V-ing / Noun."
+        },
+        {
+          "id": "u08-b7",
+          "type": "mcq",
+          "q": "Từ nào có dạng số ít và số nhiều GIỐNG HỆT NHAU?",
+          "opts": [
+            "aircraft",
+            "monument",
+            "resort",
+            "continent"
+          ],
+          "a": 0,
+          "explanation": "one aircraft / ten aircraft (không thêm -s)."
+        },
+        {
+          "id": "u08-b8",
+          "type": "mcq",
+          "q": "Kỹ thuật Chunking (Pronunciation Unit 8) giúp cải thiện tiêu chí nào mạnh nhất trong IELTS Speaking?",
+          "opts": [
+            "Độ trôi chảy & mạch lạc (Fluency & Coherence) bằng cách ngắt nghỉ theo cụm nghĩa tự nhiên",
+            "Đọc từng chữ rời rạc như robot",
+            "Nói càng nhanh càng tốt không lấy hơi",
+            "Chỉ nhấn vào giới từ"
+          ],
+          "a": 0,
+          "explanation": "Chunking là nói theo từng cụm ý tự nhiên có điểm dừng hợp lý giúp người nghe dễ hiểu và tăng Fluency."
+        },
+        {
+          "id": "u08-b9",
+          "type": "fill",
+          "q": "Viết ĐÚNG chính tả 2 từ sau (thế kỷ & kết luận), cách nhau dấu cách:",
+          "a": [
+            "century conclusion"
+          ],
+          "explanation": "century (c-e-n-t-u-r-y) và conclusion (c-o-n-c-l-u-s-i-o-n)."
+        },
+        {
+          "id": "u08-b10",
+          "type": "mcq",
+          "q": "Với đề Task 2 có 2 câu hỏi (\"Why...? What problems...?\"), điều gì quan trọng nhất để không bị mất điểm Task Response?",
+          "opts": [
+            "Trả lời đầy đủ và cân đối cả 2 câu hỏi (mỗi câu 1 đoạn thân bài) rồi tóm tắt lại ở Kết bài",
+            "Chỉ trả lời câu hỏi thứ nhất thật dài",
+            "Đưa thêm 3 ý mới hoàn toàn vào đoạn Kết bài",
+            "Không cần viết Mở bài"
+          ],
+          "a": 0,
+          "explanation": "Bỏ sót 1 trong 2 vế câu hỏi sẽ kéo điểm Task Response xuống tối đa Band 5.0."
+        }
+      ]
+    }
+  }
+}

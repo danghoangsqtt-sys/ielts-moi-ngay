@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 20A — Ôn Tập Trung Band 4–5 (Engine · Writing Ref · Unit 1–4 · `v1.66.0` · Done)
-- **Current Task**: Hoàn tất 4/4 tasks (20A.1–20A.4), PASS 6/6 `tests/band45.mjs` & 11/11 `tests/smoke.mjs`; sẵn sàng chuyển sang Phase 20B (Unit 5–10 · `v1.67.0`)
-- **Last Activity**: 2026-12-11 · Hoàn tất Phase 20A (`v1.66.0` · `ielts-v102`): thay thế Ôn Cấp Tốc U1–4 bằng Khóa Ôn Tập Trung Band 4–5 (Hub 10 Units, Writing Reference, Engine `js/band45.js`, Seed Data Unit 1–4, migrate `sprintU14 → band45`) trên `feat/world3d`
+- **Current Phase**: Phase 20B — Ôn Tập Trung Band 4–5 Full 10 Units (`v1.67.0` · Done)
+- **Current Task**: Hoàn tất 3/3 tasks (20B.1–20B.3), mở đủ 10/10 Units (281 thẻ sâu, 300 câu bài tập, 10 Writing Studios), PASS 6/6 `tests/band45.mjs` & 11/11 `tests/smoke.mjs`
+- **Last Activity**: 2026-12-11 · Hoàn tất Phase 20B (`v1.67.0` · `ielts-v103`): trọn bộ 10 Units Complete IELTS Bands 4–5 (tách riêng U9 The Passive/Diagram & U10 Modal Verbs/Discuss Both Views) trên `feat/world3d`
 
 ## Progress Overview
 ```
@@ -21,16 +21,16 @@ Phase 10–17: Web Push → Bento (1.63)   [██████████] 100%
 Phase 18: Cài Đặt · Hình Nền · Pomo    [██████████] 100% (4/4 tasks · v1.64.0–1.64.4)
 Phase 19: Từ Điển & Tra Cứu Từ Vựng    [██████████] 100% (3/3 tasks · v1.65.0–1.65.1 · main a37ba2b)
 Phase 20A: Band 4–5 Core + Unit 1–4    [██████████] 100% (4/4 tasks · v1.66.0)
-Phase 20B: Band 4–5 Unit 5–10          [░░░░░░░░░░]   0% (0/3 tasks · v1.67.0)
+Phase 20B: Band 4–5 Unit 5–10          [██████████] 100% (3/3 tasks · v1.67.0)
 ─────────────────────────────────────────────────────
-Overall (36 tasks):                      [█████████░] 92%
+Overall (36 tasks):                      [██████████] 100%
 ```
 
 ## Version Info
 
 ### Current Version
 ```
-1.66.0 (service worker ielts-v102, ASSET_CACHE ielts-assets-v7, POMO_AUDIO_CACHE ielts-pomo-audio-v1, schema v7, nhánh feat/world3d)
+1.67.0 (service worker ielts-v103, ASSET_CACHE ielts-assets-v7, POMO_AUDIO_CACHE ielts-pomo-audio-v1, schema v7, nhánh feat/world3d)
 ```
 
 ### Version History
@@ -40,7 +40,7 @@ Overall (36 tasks):                      [█████████░] 92%
 
 ### Next Version
 ```
-1.67.0 (Phase 20B · ielts-v103: Seed Data đầy đủ Unit 5–10 cho Khóa Ôn Tập Trung Band 4–5, tách riêng Unit 9 The Passive/Diagram & Unit 10 Modal Verbs/Discuss Both Views)
+Chờ người học thử nghiệm khóa Ôn Tập Trung Band 4–5 (10 Units) trên feat/world3d và xác nhận trước khi đẩy lên main (Vercel auto-deploy).
 ```
 
 ## Decision Log
@@ -96,4 +96,4 @@ Overall (36 tasks):                      [█████████░] 92%
 - Câu hỏi mở chưa xác nhận: Band mục tiêu, Academic/General, giờ/ngày, ngày thi (không chặn Phase 1).
 
 ## Next Action
-**Phase 20A (`v1.66.0`) đã hoàn tất và vượt 100% kiểm thử trên `feat/world3d`. Sẵn sàng triển khai tiếp Phase 20B (`v1.67.0` · Seed Data Unit 5–10) hoặc chạy thử nghiệm trước khi đẩy `main`.**
+**Phase 20A & 20B (`v1.67.0`) đã hoàn tất trọn bộ 10 Units và vượt 100% kiểm thử trên `feat/world3d`. Chờ người học xem bản chạy thử hoặc xác nhận đẩy lên `main`.**

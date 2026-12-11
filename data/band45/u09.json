@@ -1,0 +1,1769 @@
+{
+  "schemaVersion": 1,
+  "courseId": "complete-ielts-4-5",
+  "id": "u09",
+  "num": 9,
+  "title": "Every drop counts",
+  "vi": "Tài nguyên Nước & Quy trình",
+  "em": "💧",
+  "targetBand": "4.0–5.0",
+  "sources": [
+    "Complete IELTS 4–5 SB+WB U9",
+    "Cambridge Grammar U22 (The Passive)",
+    "Cambridge Vocab U15 & U23"
+  ],
+  "lesson": {
+    "vocabulary": {
+      "title": "Từ vựng Tài nguyên Nước, Quy trình lọc & Phân biệt effect/benefit/advantage",
+      "desc": "Word list Unit 9, từ vựng kỹ thuật lọc nước & phân biệt cặp từ dễ nhầm trong Reading/Writing",
+      "lessonName": "Complete IELTS 4–5 · Unit 9: Every drop counts",
+      "cards": [
+        {
+          "word": "water purification",
+          "ipa": "/ˈwɔː.tər ˌpjʊə.rɪ.fɪˈkeɪ.ʃən/",
+          "pos": "np [U]",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "img": "🧪",
+          "meaning": "quy trình lọc sạch nước",
+          "example": "Solar water purification offers a low-cost way to produce safe drinking water in dry regions.",
+          "example_vi": "Lọc nước bằng năng lượng mặt trời mang lại cách chi phí thấp để tạo nước uống an toàn ở vùng khô hạn.",
+          "usage": "Quá trình loại bỏ cặn bẩn, muối và vi khuẩn có hại để nước trở nên an toàn cho sinh hoạt.",
+          "ieltsUse": "Từ khóa trung tâm của Unit 9 (Listening về khử mặn & Writing Task 1 Process Diagram).",
+          "pitfall": "Động từ là \"purify\" (làm sạch/tinh khiết); tính từ là \"pure\" (tinh khiết).",
+          "examples": [
+            {
+              "en": "Solar water purification offers a low-cost way to produce safe drinking water in dry regions.",
+              "vi": "Lọc nước bằng năng lượng mặt trời mang lại cách chi phí thấp để tạo nước uống an toàn ở vùng khô hạn."
+            },
+            {
+              "en": "Without proper water purification, waterborne diseases spread rapidly.",
+              "vi": "Thiếu quy trình lọc nước đúng chuẩn, các bệnh lây qua nước lan rất nhanh."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "water purification system",
+              "vi": "hệ thống lọc nước"
+            }
+          ],
+          "synonyms": [
+            "water treatment",
+            "filtration"
+          ],
+          "antonyms": [
+            "contamination"
+          ],
+          "family": [
+            "purify (v)",
+            "pure (adj)"
+          ]
+        },
+        {
+          "word": "filter",
+          "ipa": "/ˈfɪl.tər/",
+          "pos": "v [T] / n [C]",
+          "posVi": "Động từ / Danh từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🚰",
+          "meaning": "lọc (chất lỏng/không khí) / bộ lọc",
+          "example": "Rainwater is filtered through fine sand and charcoal before entering the storage tank.",
+          "example_vi": "Nước mưa được lọc qua lớp cát mịn và than củi trước khi chảy vào bể chứa.",
+          "usage": "Cho chất lỏng chảy qua màng hoặc lớp vật liệu (cát, sỏi, than) để giữ lại tạp chất và lấy phần sạch.",
+          "ieltsUse": "Động từ vàng để chia bị động (is filtered through...) trong Writing Task 1 Process.",
+          "pitfall": "Thường dùng bị động với giới từ \"through\": Water is filtered through layers of sand and gravel.",
+          "examples": [
+            {
+              "en": "Rainwater is filtered through fine sand and charcoal before entering the storage tank.",
+              "vi": "Nước mưa được lọc qua lớp cát mịn và than củi trước khi chảy vào bể chứa."
+            },
+            {
+              "en": "Replacing the water filter regularly keeps tap water fresh and clean.",
+              "vi": "Thay bộ lọc nước định kỳ giúp nước máy luôn tươi sạch."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "be filtered through",
+              "vi": "được lọc qua"
+            },
+            {
+              "phrase": "water filter",
+              "vi": "bộ lọc nước"
+            }
+          ],
+          "synonyms": [
+            "strain",
+            "purify",
+            "screen"
+          ],
+          "antonyms": [],
+          "family": [
+            "filtration (n)"
+          ]
+        },
+        {
+          "word": "pressure",
+          "ipa": "/ˈpreʃ.ər/",
+          "pos": "n [U]",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "academic",
+          "img": "⚙️",
+          "meaning": "áp suất, áp lực (nước/khí)",
+          "example": "During desalination, seawater is forced through special membranes under high pressure.",
+          "example_vi": "Trong quá trình khử mặn, nước biển bị ép qua màng lọc đặc biệt dưới áp suất cao.",
+          "usage": "Lực đẩy mạnh tác động lên bề mặt hoặc đẩy chất lỏng đi qua đường ống, màng lọc.",
+          "ieltsUse": "Task 1 Process (khử mặn áp suất cao) & Reading kỹ thuật.",
+          "pitfall": "Collocation kỹ thuật: under high pressure (dưới áp suất cao); water pressure (áp lực nước).",
+          "examples": [
+            {
+              "en": "During desalination, seawater is forced through special membranes under high pressure.",
+              "vi": "Trong quá trình khử mặn, nước biển bị ép qua màng lọc đặc biệt dưới áp suất cao."
+            },
+            {
+              "en": "Low water pressure makes it hard to pump water to upper floors.",
+              "vi": "Áp lực nước thấp khiến việc bơm nước lên các tầng cao trở nên khó khăn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "under high pressure",
+              "vi": "dưới áp suất cao"
+            },
+            {
+              "phrase": "water pressure",
+              "vi": "áp lực nước"
+            }
+          ],
+          "synonyms": [
+            "force",
+            "compression"
+          ],
+          "antonyms": [],
+          "family": [
+            "pressurise (v)"
+          ]
+        },
+        {
+          "word": "marine",
+          "ipa": "/məˈriːn/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "img": "🐠",
+          "meaning": "thuộc về biển, đại dương",
+          "example": "Concentrated salt returned to the ocean can harm delicate marine life.",
+          "example_vi": "Nước muối đậm đặc xả lại đại dương có thể gây hại cho sinh vật biển nhạy cảm.",
+          "usage": "Liên quan trực tiếp đến biển, hệ sinh thái đại dương hoặc các loài sinh vật sống dưới biển.",
+          "ieltsUse": "Reading & Listening Unit 9 (tác động của nhà máy khử mặn lên sinh vật biển).",
+          "pitfall": "Chỉ dùng đứng trước danh từ (marine life / marine ecosystem), KHÔNG dùng sau \"be\" (\"The fish is marine\" ✗).",
+          "examples": [
+            {
+              "en": "Concentrated salt returned to the ocean can harm delicate marine life.",
+              "vi": "Nước muối đậm đặc xả lại đại dương có thể gây hại cho sinh vật biển nhạy cảm."
+            },
+            {
+              "en": "Protected marine reserves allow fish stocks to recover naturally.",
+              "vi": "Các khu bảo tồn biển giúp trữ lượng cá phục hồi tự nhiên."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "marine life",
+              "vi": "sinh vật biển"
+            },
+            {
+              "phrase": "marine ecosystem",
+              "vi": "hệ sinh thái biển"
+            }
+          ],
+          "synonyms": [
+            "oceanic",
+            "sea"
+          ],
+          "antonyms": [
+            "freshwater",
+            "terrestrial"
+          ],
+          "family": []
+        },
+        {
+          "word": "drought",
+          "ipa": "/draʊt/",
+          "pos": "n [C, U]",
+          "posVi": "Danh từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🏜️",
+          "meaning": "hạn hán kéo dài",
+          "example": "A severe three-year drought forced farmers to abandon thousands of acres of crops.",
+          "example_vi": "Đợt hạn hán nghiêm trọng kéo dài ba năm buộc nông dân bỏ hoang hàng nghìn mẫu hoa màu.",
+          "usage": "Thời kỳ kéo dài không có mưa dẫn tới thiếu nước nghiêm trọng cho sinh hoạt và nông nghiệp.",
+          "ieltsUse": "Reading & Writing Task 2 về biến đổi khí hậu và khan hiếm nước.",
+          "pitfall": "Phát âm /draʊt/ (KHÔNG nhầm với \"draught\" /drɑːft/ nghĩa là luồng gió lùa!).",
+          "examples": [
+            {
+              "en": "A severe three-year drought forced farmers to abandon thousands of acres of crops.",
+              "vi": "Đợt hạn hán nghiêm trọng kéo dài ba năm buộc nông dân bỏ hoang hàng nghìn mẫu hoa màu."
+            },
+            {
+              "en": "Storing rainwater during wet months helps villages survive seasonal droughts.",
+              "vi": "Tích trữ nước mưa vào mùa mưa giúp các ngôi làng vượt qua hạn hán theo mùa."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "severe drought",
+              "vi": "hạn hán nghiêm trọng"
+            }
+          ],
+          "synonyms": [
+            "dry spell",
+            "water shortage"
+          ],
+          "antonyms": [
+            "flood"
+          ],
+          "family": []
+        },
+        {
+          "word": "irrigation",
+          "ipa": "/ˌɪr.ɪˈɡeɪ.ʃən/",
+          "pos": "n [U]",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "img": "🌾",
+          "meaning": "hệ thống tưới tiêu (nông nghiệp)",
+          "example": "Drip irrigation uses far less water than flooding entire fields.",
+          "example_vi": "Tưới nhỏ giọt dùng ít nước hơn rất nhiều so với cách xả ngập cả cánh đồng.",
+          "usage": "Việc dẫn và cung cấp nước nhân tạo cho đất trồng giúp cây cối sinh trưởng ở vùng ít mưa.",
+          "ieltsUse": "Reading & Task 1 Process về nông nghiệp và quản lý nước.",
+          "pitfall": "Danh từ không đếm được [U]; động từ là \"irrigate\".",
+          "examples": [
+            {
+              "en": "Drip irrigation uses far less water than flooding entire fields.",
+              "vi": "Tưới nhỏ giọt dùng ít nước hơn rất nhiều so với cách xả ngập cả cánh đồng."
+            },
+            {
+              "en": "Ancient civilisations built canals for large-scale crop irrigation.",
+              "vi": "Các nền văn minh cổ đại đã đào kênh mương cho việc tưới tiêu quy mô lớn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "irrigation system",
+              "vi": "hệ thống tưới tiêu"
+            },
+            {
+              "phrase": "drip irrigation",
+              "vi": "tưới nhỏ giọt"
+            }
+          ],
+          "synonyms": [
+            "watering crops"
+          ],
+          "antonyms": [],
+          "family": [
+            "irrigate (v)"
+          ]
+        },
+        {
+          "word": "cultivate crops",
+          "ipa": "/ˈkʌl.tɪ.veɪt krɒps/",
+          "pos": "vp",
+          "posVi": "Cụm động từ học thuật",
+          "level": "B2",
+          "register": "academic",
+          "img": "🌱",
+          "meaning": "trồng trọt, canh tác hoa màu",
+          "example": "With reliable water supplies, villagers can cultivate crops even during dry seasons.",
+          "example_vi": "Với nguồn nước ổn định, dân làng có thể canh tác hoa màu ngay cả trong mùa khô.",
+          "usage": "Chuẩn bị đất và chăm sóc các loại cây lương thực, rau quả với quy mô lớn.",
+          "ieltsUse": "Reading & Writing nâng cấp thay cho \"grow plants\".",
+          "pitfall": "Danh từ là \"cultivation\" (sự canh tác).",
+          "examples": [
+            {
+              "en": "With reliable water supplies, villagers can cultivate crops even during dry seasons.",
+              "vi": "Với nguồn nước ổn định, dân làng có thể canh tác hoa màu ngay cả trong mùa khô."
+            },
+            {
+              "en": "Farmers in hilly areas cultivate crops on stepped terraces to retain rainwater.",
+              "vi": "Nông dân vùng đồi trồng trọt trên ruộng bậc thang để giữ nước mưa."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "cultivate crops",
+              "vi": "canh tác mùa màng"
+            }
+          ],
+          "synonyms": [
+            "grow crops",
+            "farm"
+          ],
+          "antonyms": [],
+          "family": [
+            "cultivation (n)"
+          ]
+        },
+        {
+          "word": "rainwater",
+          "ipa": "/ˈreɪn.wɔː.tər/",
+          "pos": "n [U]",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🌧️",
+          "meaning": "nước mưa",
+          "example": "First, rainwater is collected from the roof and directed through a gutter into a tank.",
+          "example_vi": "Đầu tiên, nước mưa được thu từ mái nhà và dẫn qua máng xối vào bồn chứa.",
+          "usage": "Nước rơi xuống từ mây mưa, khác với nước máy qua hệ thống đường ống.",
+          "ieltsUse": "Writing Task 1 Process (hệ thống thu gom và lọc nước mưa hộ gia đình).",
+          "pitfall": "Viết liền 1 từ \"rainwater\", không đếm được [U].",
+          "examples": [
+            {
+              "en": "First, rainwater is collected from the roof and directed through a gutter into a tank.",
+              "vi": "Đầu tiên, nước mưa được thu từ mái nhà và dẫn qua máng xối vào bồn chứa."
+            },
+            {
+              "en": "Collecting rainwater for garden watering reduces household water bills.",
+              "vi": "Hứng nước mưa tưới vườn giúp giảm hóa đơn nước sinh hoạt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "collect/harvest rainwater",
+              "vi": "thu gom nước mưa"
+            }
+          ],
+          "synonyms": [
+            "precipitation"
+          ],
+          "antonyms": [
+            "tap water"
+          ],
+          "family": []
+        },
+        {
+          "word": "running water",
+          "ipa": "/ˌrʌn.ɪŋ ˈwɔː.tər/",
+          "pos": "np [U]",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🚿",
+          "meaning": "nước máy (dẫn qua đường ống vào nhà)",
+          "example": "Millions of rural residents still live in homes without clean running water.",
+          "example_vi": "Hàng triệu cư dân nông thôn vẫn sống trong những ngôi nhà chưa có nước máy sạch.",
+          "usage": "Nguồn nước sạch được cấp trực tiếp qua hệ thống ống dẫn và vòi trong nhà.",
+          "ieltsUse": "Reading về khan hiếm nước ở các nước đang phát triển.",
+          "pitfall": "Dùng với \"have access to running water\".",
+          "examples": [
+            {
+              "en": "Millions of rural residents still live in homes without clean running water.",
+              "vi": "Hàng triệu cư dân nông thôn vẫn sống trong những ngôi nhà chưa có nước máy sạch."
+            },
+            {
+              "en": "Installing piped running water dramatically improves public hygiene.",
+              "vi": "Lắp đặt nước máy theo đường ống cải thiện rõ rệt vệ sinh cộng đồng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "clean running water",
+              "vi": "nước máy sạch"
+            }
+          ],
+          "synonyms": [
+            "piped water",
+            "tap water"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "water supplies",
+          "ipa": "/ˈwɔː.tər səˈplaɪz/",
+          "pos": "np plural",
+          "posVi": "Cụm danh từ số nhiều",
+          "level": "B1",
+          "register": "academic",
+          "img": "🚰",
+          "meaning": "nguồn cung cấp nước, trữ lượng nước",
+          "example": "Rapid population growth puts heavy strain on urban water supplies.",
+          "example_vi": "Tăng trưởng dân số nhanh tạo sức ép lớn lên nguồn cung cấp nước đô thị.",
+          "usage": "Lượng nước có sẵn để cung cấp cho sinh hoạt, nông nghiệp và công nghiệp của một vùng.",
+          "ieltsUse": "Reading & Writing Task 1/2 về bảo vệ nguồn nước.",
+          "pitfall": "Thường dùng số nhiều \"water supplies\" khi nói chung các nguồn nước của khu vực.",
+          "examples": [
+            {
+              "en": "Rapid population growth puts heavy strain on urban water supplies.",
+              "vi": "Tăng trưởng dân số nhanh tạo sức ép lớn lên nguồn cung cấp nước đô thị."
+            },
+            {
+              "en": "Factory chemicals must be treated before they can contaminate underground water supplies.",
+              "vi": "Hóa chất nhà máy phải được xử lý trước khi có thể làm ô nhiễm nguồn nước ngầm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "fresh water supplies",
+              "vi": "nguồn cung nước ngọt"
+            },
+            {
+              "phrase": "protect water supplies",
+              "vi": "bảo vệ nguồn nước"
+            }
+          ],
+          "synonyms": [
+            "water resources"
+          ],
+          "antonyms": [],
+          "family": [
+            "supply (n/v)"
+          ]
+        },
+        {
+          "word": "water source",
+          "ipa": "/ˈwɔː.tər sɔːs/",
+          "pos": "np [C]",
+          "posVi": "Cụm danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "⛲",
+          "meaning": "nguồn nước (sông, giếng, mạch ngầm)",
+          "example": "In remote dry villages, families may walk several kilometres to reach the nearest water source.",
+          "example_vi": "Ở các làng khô hạn xa xôi, nhiều gia đình phải đi bộ vài km tới nguồn nước gần nhất.",
+          "usage": "Địa điểm tự nhiên nơi nước bắt nguồn và có thể khai thác (sông, hồ, giếng khoan).",
+          "ieltsUse": "Reading & Task 1 Diagram Unit 9.",
+          "pitfall": "Chú ý chính tả \"source\" (không nhầm \"sauce\").",
+          "examples": [
+            {
+              "en": "In remote dry villages, families may walk several kilometres to reach the nearest water source.",
+              "vi": "Ở các làng khô hạn xa xôi, nhiều gia đình phải đi bộ vài km tới nguồn nước gần nhất."
+            },
+            {
+              "en": "Underground aquifers serve as the primary water source for desert towns.",
+              "vi": "Các tầng chứa nước ngầm đóng vai trò nguồn nước chính cho thị trấn sa mạc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "underground water source",
+              "vi": "nguồn nước ngầm"
+            }
+          ],
+          "synonyms": [
+            "water origin",
+            "well / spring"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "hygiene",
+          "ipa": "/ˈhaɪ.dʒiːn/",
+          "pos": "n [U]",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "academic",
+          "img": "🧼",
+          "meaning": "vệ sinh (phòng bệnh)",
+          "example": "Access to clean water and soap is the foundation of good personal hygiene.",
+          "example_vi": "Tiếp cận nước sạch và xà phòng là nền tảng của vệ sinh cá nhân tốt.",
+          "usage": "Thực hành giữ gìn sạch sẽ cơ thể, nguồn nước và môi trường sống để ngăn ngừa dịch bệnh.",
+          "ieltsUse": "Reading & Writing về nước sạch và sức khỏe cộng đồng.",
+          "pitfall": "Chính tả hay sai nhất Unit 9: h-y-g-i-e-n-e (nhớ \"ie\", không viết \"hygeine\" ✗).",
+          "examples": [
+            {
+              "en": "Access to clean water and soap is the foundation of good personal hygiene.",
+              "vi": "Tiếp cận nước sạch và xà phòng là nền tảng của vệ sinh cá nhân tốt."
+            },
+            {
+              "en": "Poor sanitation and hygiene remain leading causes of preventable illness.",
+              "vi": "Điều kiện vệ sinh kém vẫn là nguyên nhân hàng đầu gây ra các bệnh có thể phòng tránh."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "personal/public hygiene",
+              "vi": "vệ sinh cá nhân/cộng đồng"
+            }
+          ],
+          "synonyms": [
+            "sanitation",
+            "cleanliness"
+          ],
+          "antonyms": [],
+          "family": [
+            "hygienic (adj)"
+          ]
+        },
+        {
+          "word": "polluted",
+          "ipa": "/pəˈluː.tɪd/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "☣️",
+          "meaning": "bị ô nhiễm",
+          "example": "Drinking from a polluted river can quickly cause serious stomach infections.",
+          "example_vi": "Uống nước từ dòng sông bị ô nhiễm có thể nhanh chóng gây bệnh đường ruột nghiêm trọng.",
+          "usage": "Nước, không khí hoặc đất bị làm bẩn bởi rác thải, hóa chất độc hại gây nguy hiểm cho sức khỏe.",
+          "ieltsUse": "Reading & Writing về môi trường và nước sạch.",
+          "pitfall": "Phân biệt: pollute (v), pollution (n [U]), polluted (adj: bị ô nhiễm), pollutant (n [C]: chất gây ô nhiễm).",
+          "examples": [
+            {
+              "en": "Drinking from a polluted river can quickly cause serious stomach infections.",
+              "vi": "Uống nước từ dòng sông bị ô nhiễm có thể nhanh chóng gây bệnh đường ruột nghiêm trọng."
+            },
+            {
+              "en": "Simple solar stills can turn polluted water into safe drinking water.",
+              "vi": "Bộ chưng cất mặt trời đơn giản có thể biến nước ô nhiễm thành nước uống an toàn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "heavily polluted",
+              "vi": "bị ô nhiễm nặng"
+            }
+          ],
+          "synonyms": [
+            "contaminated",
+            "dirty"
+          ],
+          "antonyms": [
+            "clean",
+            "pure"
+          ],
+          "family": [
+            "pollute (v)",
+            "pollution (n)"
+          ]
+        },
+        {
+          "word": "human consumption",
+          "ipa": "/ˈhjuː.mən kənˈsʌmp.ʃən/",
+          "pos": "np [U]",
+          "posVi": "Cụm danh từ học thuật",
+          "level": "B2",
+          "register": "academic",
+          "img": "🥤",
+          "meaning": "sự tiêu thụ của con người (ăn uống)",
+          "example": "Once the water passes through the final UV stage, it is safe for human consumption.",
+          "example_vi": "Khi nước đi qua giai đoạn tia UV cuối cùng, nó an toàn cho con người sử dụng.",
+          "usage": "Việc con người ăn, uống hoặc sử dụng một tài nguyên (thường dùng \"fit/safe for human consumption\").",
+          "ieltsUse": "Writing Task 1 Process (kết quả cuối quy trình lọc nước) & Reading.",
+          "pitfall": "Cụm cố định ăn điểm cao: safe / suitable for human consumption.",
+          "examples": [
+            {
+              "en": "Once the water passes through the final UV stage, it is safe for human consumption.",
+              "vi": "Khi nước đi qua giai đoạn tia UV cuối cùng, nó an toàn cho con người sử dụng."
+            },
+            {
+              "en": "Only a tiny fraction of Earth's water is directly suitable for human consumption.",
+              "vi": "Chỉ một phần rất nhỏ lượng nước trên Trái Đất phù hợp trực tiếp cho con người uống."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "safe for human consumption",
+              "vi": "an toàn cho người dùng"
+            }
+          ],
+          "synonyms": [
+            "drinking and domestic use"
+          ],
+          "antonyms": [],
+          "family": [
+            "consume (v)"
+          ]
+        },
+        {
+          "word": "drain away",
+          "ipa": "/dreɪn əˈweɪ/",
+          "pos": "vp",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🕳️",
+          "meaning": "chảy thoát đi, rút đi (chất lỏng)",
+          "example": "Without storage basins, heavy storm rainwater quickly drains away into the sea.",
+          "example_vi": "Nếu không có bể chứa, nước mưa lớn nhanh chóng chảy thoát hết ra biển.",
+          "usage": "Chất lỏng chảy dần ra khỏi một bề mặt hoặc khu vực qua ống thoát hay đất đá.",
+          "ieltsUse": "Task 1 Process Diagram & Reading về thu gom nước mưa.",
+          "pitfall": "Dùng nội động từ (Excess water drains away through pipes).",
+          "examples": [
+            {
+              "en": "Without storage basins, heavy storm rainwater quickly drains away into the sea.",
+              "vi": "Nếu không có bể chứa, nước mưa lớn nhanh chóng chảy thoát hết ra biển."
+            },
+            {
+              "en": "The sloped floor allows wastewater to drain away smoothly.",
+              "vi": "Mặt sàn dốc giúp nước thải thoát đi dễ dàng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "drain away into",
+              "vi": "chảy thoát vào"
+            }
+          ],
+          "synonyms": [
+            "flow out",
+            "run off"
+          ],
+          "antonyms": [
+            "collect",
+            "accumulate"
+          ],
+          "family": [
+            "drainage (n)"
+          ]
+        },
+        {
+          "word": "pour",
+          "ipa": "/pɔːr/",
+          "pos": "v [T, I]",
+          "posVi": "Động từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🫗",
+          "meaning": "rót, đổ (chất lỏng)",
+          "example": "First, untreated water is poured into the top chamber of the clay filter.",
+          "example_vi": "Đầu tiên, nước chưa xử lý được rót vào ngăn trên cùng của bình lọc gốm.",
+          "usage": "Làm cho chất lỏng chảy từ vật chứa này sang vật chứa khác hoặc rơi xuống như trút.",
+          "ieltsUse": "Task 1 Process Diagram (mô tả bước đổ nước vào bình lọc) & Reading.",
+          "pitfall": "Phát âm đồng âm với \"poor\" (/pɔːr/ Anh–Anh) — không nhầm chính tả!",
+          "examples": [
+            {
+              "en": "First, untreated water is poured into the top chamber of the clay filter.",
+              "vi": "Đầu tiên, nước chưa xử lý được rót vào ngăn trên cùng của bình lọc gốm."
+            },
+            {
+              "en": "Clean water is then poured from the tap at the bottom of the drum.",
+              "vi": "Nước sạch sau đó được rót ra từ vòi ở đáy thùng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "be poured into",
+              "vi": "được rót vào"
+            }
+          ],
+          "synonyms": [
+            "tip",
+            "stream"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "fetch",
+          "ipa": "/fetʃ/",
+          "pos": "v [T]",
+          "posVi": "Ngoại động từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🪣",
+          "meaning": "đi lấy rồi mang về",
+          "example": "In some arid regions, girls spend hours every morning fetching water for their families.",
+          "example_vi": "Ở vài vùng khô cằn, các bé gái mất nhiều giờ mỗi sáng đi gánh nước cho gia đình.",
+          "usage": "Đi tới một nơi khác (như giếng, suối) để lấy thứ gì đó rồi mang quay trở lại.",
+          "ieltsUse": "Reading Unit 9 về gánh nặng đi lấy nước ở vùng khô hạn.",
+          "pitfall": "Khác với \"bring\" (chỉ mang tới) — \"fetch\" gồm cả lượt ĐI lẫn lượt MANG VỀ.",
+          "examples": [
+            {
+              "en": "In some arid regions, girls spend hours every morning fetching water for their families.",
+              "vi": "Ở vài vùng khô cằn, các bé gái mất nhiều giờ mỗi sáng đi gánh nước cho gia đình."
+            },
+            {
+              "en": "Building a village well saves residents from walking miles to fetch drinking water.",
+              "vi": "Xây giếng làng giúp cư dân không phải đi bộ hàng dặm để lấy nước uống."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "fetch water",
+              "vi": "đi lấy nước"
+            }
+          ],
+          "synonyms": [
+            "go and get",
+            "collect"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "turn on a tap",
+          "ipa": "/tɜːn ɒn ə tæp/",
+          "pos": "vp",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "img": "🚰",
+          "meaning": "mở vòi nước",
+          "example": "Many city dwellers take clean water for granted whenever they turn on a tap.",
+          "example_vi": "Nhiều cư dân thành phố coi nước sạch là hiển nhiên mỗi khi mở vòi.",
+          "usage": "Xoay khóa vòi để nước chảy ra (trái nghĩa: turn off a tap — khóa vòi nước).",
+          "ieltsUse": "Reading & Speaking về thói quen tiết kiệm nước.",
+          "pitfall": "Anh–Anh dùng \"tap\" (Anh–Mỹ: \"faucet\").",
+          "examples": [
+            {
+              "en": "Many city dwellers take clean water for granted whenever they turn on a tap.",
+              "vi": "Nhiều cư dân thành phố coi nước sạch là hiển nhiên mỗi khi mở vòi."
+            },
+            {
+              "en": "Turning off the tap while brushing your teeth saves litres of water daily.",
+              "vi": "Tắt vòi nước khi đánh răng tiết kiệm hàng lít nước mỗi ngày."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "turn on/off a tap",
+              "vi": "mở/tắt vòi nước"
+            }
+          ],
+          "synonyms": [
+            "open the faucet"
+          ],
+          "antonyms": [
+            "turn off a tap"
+          ],
+          "family": []
+        },
+        {
+          "word": "construct",
+          "ipa": "/kənˈstrʌkt/",
+          "pos": "v [T]",
+          "posVi": "Ngoại động từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🏗️",
+          "meaning": "xây dựng, kiến tạo (công trình lớn)",
+          "example": "Engineers constructed a network of underground pipes to supply rural farms.",
+          "example_vi": "Các kỹ sư đã xây dựng mạng lưới đường ống ngầm để cấp nước cho trang trại nông thôn.",
+          "usage": "Xây dựng các công trình quy mô như đập nước, đường ống, nhà máy lọc nước hay tòa nhà.",
+          "ieltsUse": "Nâng cấp học thuật thay cho \"build\" trong cả Unit 9 & Unit 10.",
+          "pitfall": "Thường dùng bị động trong Task 1: A concrete dam is constructed across the valley.",
+          "examples": [
+            {
+              "en": "Engineers constructed a network of underground pipes to supply rural farms.",
+              "vi": "Các kỹ sư đã xây dựng mạng lưới đường ống ngầm để cấp nước cho trang trại nông thôn."
+            },
+            {
+              "en": "Desalination plants are expensive to construct and require substantial electricity.",
+              "vi": "Nhà máy khử mặn tốn kém để xây dựng và đòi hỏi lượng điện lớn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "construct a dam/plant",
+              "vi": "xây đập/nhà máy"
+            }
+          ],
+          "synonyms": [
+            "build",
+            "erect"
+          ],
+          "antonyms": [
+            "demolish",
+            "knock down"
+          ],
+          "family": [
+            "construction (n)"
+          ]
+        },
+        {
+          "word": "accessible",
+          "ipa": "/əkˈses.ə.bəl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🔓",
+          "meaning": "dễ tiếp cận, có thể sử dụng được",
+          "example": "Solar pumps make groundwater accessible to remote farming communities.",
+          "example_vi": "Máy bơm năng lượng mặt trời giúp nước ngầm trở nên dễ tiếp cận với cộng đồng nông thôn xa xôi.",
+          "usage": "Dễ dàng tìm thấy, đi tới hoặc sử dụng đối với mọi người (kể cả vùng sâu vùng xa).",
+          "ieltsUse": "Reading & Writing về cung cấp nước sạch và dịch vụ công.",
+          "pitfall": "Đi với giới từ \"to\" (accessible TO rural families). Chú ý 2 chữ c, 2 chữ s.",
+          "examples": [
+            {
+              "en": "Solar pumps make groundwater accessible to remote farming communities.",
+              "vi": "Máy bơm năng lượng mặt trời giúp nước ngầm trở nên dễ tiếp cận với cộng đồng nông thôn xa xôi."
+            },
+            {
+              "en": "Clean drinking water should be affordable and accessible to every citizen.",
+              "vi": "Nước uống sạch nên có giá hợp lý và dễ tiếp cận với mọi công dân."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "accessible to everyone",
+              "vi": "dễ tiếp cận với mọi người"
+            }
+          ],
+          "synonyms": [
+            "available",
+            "reachable"
+          ],
+          "antonyms": [
+            "inaccessible"
+          ],
+          "family": [
+            "access (n/v)"
+          ]
+        },
+        {
+          "word": "rural",
+          "ipa": "/ˈrʊə.rəl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🌾",
+          "meaning": "thuộc về nông thôn, vùng quê",
+          "example": "Rural communities often rely on rainwater tanks rather than central city pipes.",
+          "example_vi": "Cộng đồng nông thôn thường dựa vào bồn nước mưa hơn là đường ống trung tâm thành phố.",
+          "usage": "Liên quan đến miền quê, làng mạc (trái nghĩa trực tiếp với \"urban\" — đô thị).",
+          "ieltsUse": "Cặp đối lập kinh điển \"rural vs. urban\" trong mọi kỹ năng IELTS.",
+          "pitfall": "Phát âm chuẩn: /ˈrʊə.rəl/.",
+          "examples": [
+            {
+              "en": "Rural communities often rely on rainwater tanks rather than central city pipes.",
+              "vi": "Cộng đồng nông thôn thường dựa vào bồn nước mưa hơn là đường ống trung tâm thành phố."
+            },
+            {
+              "en": "Lack of reliable irrigation slows economic growth in rural provinces.",
+              "vi": "Thiếu hệ thống tưới tiêu ổn định làm chậm tăng trưởng kinh tế ở các tỉnh nông thôn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "rural areas/communities",
+              "vi": "vùng/cộng đồng nông thôn"
+            }
+          ],
+          "synonyms": [
+            "countryside"
+          ],
+          "antonyms": [
+            "urban"
+          ],
+          "family": []
+        },
+        {
+          "word": "the developing world",
+          "ipa": "/ðə dɪˈvel.ə.pɪŋ wɜːld/",
+          "pos": "np",
+          "posVi": "Cụm danh từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🌍",
+          "meaning": "các nước đang phát triển",
+          "example": "Simple sand filters have saved countless lives across the developing world.",
+          "example_vi": "Bộ lọc cát đơn giản đã cứu vô số sinh mạng khắp các nước đang phát triển.",
+          "usage": "Nhóm các quốc gia có thu nhập trung bình/thấp đang trong quá trình công nghiệp hóa.",
+          "ieltsUse": "Reading & Writing Task 2 về nước sạch, y tế và giáo dục toàn cầu.",
+          "pitfall": "Luôn dùng dạng V-ing \"developing\" (đang phát triển), phân biệt với \"developed countries\" (các nước phát triển).",
+          "examples": [
+            {
+              "en": "Simple sand filters have saved countless lives across the developing world.",
+              "vi": "Bộ lọc cát đơn giản đã cứu vô số sinh mạng khắp các nước đang phát triển."
+            },
+            {
+              "en": "Investment in clean water brings huge health returns in the developing world.",
+              "vi": "Đầu tư nước sạch mang lại lợi ích sức khỏe to lớn ở các nước đang phát triển."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "across the developing world",
+              "vi": "khắp các nước đang phát triển"
+            }
+          ],
+          "synonyms": [
+            "developing nations"
+          ],
+          "antonyms": [
+            "the developed world"
+          ],
+          "family": [
+            "develop (v)"
+          ]
+        },
+        {
+          "word": "treat someone for a disease",
+          "ipa": "/triːt ˈsʌm.wʌn fɔːr ə dɪˈziːz/",
+          "pos": "vp",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🩺",
+          "meaning": "điều trị bệnh cho ai",
+          "example": "Hospitals spend far less treating children for waterborne diseases once villages get clean taps.",
+          "example_vi": "Bệnh viện tốn ít chi phí điều trị bệnh đường nước cho trẻ hơn hẳn khi làng có vòi nước sạch.",
+          "usage": "Cung cấp chăm sóc y tế, thuốc men để chữa khỏi bệnh cho người bệnh.",
+          "ieltsUse": "Reading Unit 9 (mối liên hệ giữa nước sạch và giảm chi phí y tế).",
+          "pitfall": "Dùng giới từ \"FOR\" (treat patients FOR cholera). Còn \"treat water\" nghĩa là xử lý/lọc nước.",
+          "examples": [
+            {
+              "en": "Hospitals spend far less treating children for waterborne diseases once villages get clean taps.",
+              "vi": "Bệnh viện tốn ít chi phí điều trị bệnh đường nước cho trẻ hơn hẳn khi làng có vòi nước sạch."
+            },
+            {
+              "en": "Municipal plants treat wastewater before releasing it back into rivers.",
+              "vi": "Nhà máy thành phố xử lý nước thải trước khi xả lại ra sông."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "treat water",
+              "vi": "xử lý nước"
+            },
+            {
+              "phrase": "treat sb for a disease",
+              "vi": "chữa bệnh cho ai"
+            }
+          ],
+          "synonyms": [
+            "cure",
+            "provide medical care"
+          ],
+          "antonyms": [],
+          "family": [
+            "treatment (n)"
+          ]
+        },
+        {
+          "word": "account for",
+          "ipa": "/əˈkaʊnt fɔːr/",
+          "pos": "vp",
+          "posVi": "Cụm động từ",
+          "level": "B2",
+          "register": "academic",
+          "img": "📊",
+          "meaning": "chiếm tỷ trọng / là nguyên nhân giải thích cho",
+          "example": "Agriculture accounts for roughly seventy percent of global freshwater consumption.",
+          "example_vi": "Nông nghiệp chiếm khoảng bảy mươi phần trăm lượng tiêu thụ nước ngọt toàn cầu.",
+          "usage": "Chiếm một tỷ lệ phần trăm trong tổng số (Task 1) hoặc lý giải nguyên nhân của một hiện tượng (Reading).",
+          "ieltsUse": "Cực kỳ đa năng cho cả Writing Task 1 lẫn Reading học thuật.",
+          "pitfall": "Luôn đi kèm giới từ \"for\": Agriculture accounts for 70% of global freshwater use.",
+          "examples": [
+            {
+              "en": "Agriculture accounts for roughly seventy percent of global freshwater consumption.",
+              "vi": "Nông nghiệp chiếm khoảng bảy mươi phần trăm lượng tiêu thụ nước ngọt toàn cầu."
+            },
+            {
+              "en": "Leaking old pipes account for a large share of wasted city water.",
+              "vi": "Đường ống cũ rò rỉ là nguyên nhân chiếm phần lớn lượng nước thất thoát đô thị."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "account for + %",
+              "vi": "chiếm bao nhiêu %"
+            }
+          ],
+          "synonyms": [
+            "make up",
+            "represent",
+            "explain"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "benefit vs. advantage",
+          "ipa": "/ˈben.ɪ.fɪt/ · /ədˈvɑːn.tɪdʒ/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "academic",
+          "img": "⚖️",
+          "meaning": "lợi ích thiết thực vs. ưu thế/điểm mạnh",
+          "example": "One clear advantage of solar filters is low running cost, offering major health benefits to villages.",
+          "example_vi": "Một ưu thế rõ rệt của bộ lọc mặt trời là chi phí vận hành thấp, mang lại lợi ích sức khỏe lớn cho làng quê.",
+          "usage": "Hai danh từ gần nghĩa của Unit 9: benefit nhấn vào điều tốt đẹp nhận được (health benefits), advantage nhấn vào ưu thế so với phương án khác.",
+          "ieltsUse": "Phân biệt cặp effect / benefit / advantage / disadvantage (Vocabulary Unit 9 SB & WB).",
+          "pitfall": "Chú ý giới từ: have an effect ON sth · the benefit/advantage OF sth · benefit FROM sth.",
+          "examples": [
+            {
+              "en": "One clear advantage of solar filters is low running cost, offering major health benefits to villages.",
+              "vi": "Một ưu thế rõ rệt của bộ lọc mặt trời là chi phí vận hành thấp, mang lại lợi ích sức khỏe lớn cho làng quê."
+            },
+            {
+              "en": "Water shortages have a direct negative effect on local farming.",
+              "vi": "Thiếu nước gây tác động tiêu cực trực tiếp đến nông nghiệp địa phương."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "have an effect on",
+              "vi": "có tác động lên"
+            },
+            {
+              "phrase": "the advantage of",
+              "vi": "ưu điểm của"
+            }
+          ],
+          "synonyms": [
+            "merit",
+            "gain"
+          ],
+          "antonyms": [
+            "disadvantage",
+            "drawback"
+          ],
+          "family": [
+            "beneficial (adj)"
+          ]
+        },
+        {
+          "word": "the pros and cons",
+          "ipa": "/ðə prəʊz ənd kɒnz/",
+          "pos": "np",
+          "posVi": "Cụm danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "⚖️",
+          "meaning": "những ưu điểm và nhược điểm",
+          "example": "The students discussed the pros and cons of building a coastal desalination plant.",
+          "example_vi": "Nhóm sinh viên thảo luận ưu và nhược điểm của việc xây nhà máy khử mặn ven biển.",
+          "usage": "Cả hai mặt thuận lợi và bất lợi của một phương án, công nghệ hay quyết định.",
+          "ieltsUse": "Listening Section 3 & Speaking Part 3 (trong Writing trang trọng hơn nên dùng \"advantages and disadvantages\").",
+          "pitfall": "Luôn dùng đầy đủ dạng số nhiều: \"the pros and cons of sth\".",
+          "examples": [
+            {
+              "en": "The students discussed the pros and cons of building a coastal desalination plant.",
+              "vi": "Nhóm sinh viên thảo luận ưu và nhược điểm của việc xây nhà máy khử mặn ven biển."
+            },
+            {
+              "en": "Every irrigation method has its own pros and cons depending on local climate.",
+              "vi": "Mỗi phương pháp tưới tiêu có ưu nhược điểm riêng tùy theo khí hậu địa phương."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "weigh the pros and cons",
+              "vi": "cân nhắc ưu nhược điểm"
+            }
+          ],
+          "synonyms": [
+            "advantages and disadvantages"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "geological",
+          "ipa": "/ˌdʒiː.əˈlɒdʒ.ɪ.kəl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "img": "🪨",
+          "meaning": "thuộc về địa chất (đất đá, tầng ngầm)",
+          "example": "Engineers conducted a geological survey before drilling the deep community well.",
+          "example_vi": "Kỹ sư tiến hành khảo sát địa chất trước khi khoan giếng sâu cho cộng đồng.",
+          "usage": "Liên quan đến cấu trúc đất đá, tầng ngầm và lịch sử hình thành vỏ Trái Đất.",
+          "ieltsUse": "Reading khoa học về mạch nước ngầm và đập chứa.",
+          "pitfall": "Danh từ: geology (địa chất học); người nghiên cứu: geologist.",
+          "examples": [
+            {
+              "en": "Engineers conducted a geological survey before drilling the deep community well.",
+              "vi": "Kỹ sư tiến hành khảo sát địa chất trước khi khoan giếng sâu cho cộng đồng."
+            },
+            {
+              "en": "Natural geological layers of sand and rock act as giant underground water filters.",
+              "vi": "Các lớp địa chất tự nhiên bằng cát và đá đóng vai trò bộ lọc nước ngầm khổng lồ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "geological layers",
+              "vi": "các tầng địa chất"
+            }
+          ],
+          "synonyms": [
+            "earth-structure"
+          ],
+          "antonyms": [],
+          "family": [
+            "geology (n)",
+            "geologist (n)"
+          ]
+        },
+        {
+          "word": "specialist",
+          "ipa": "/ˈspeʃ.əl.ɪst/",
+          "pos": "n [C] / adj",
+          "posVi": "Danh từ / Tính từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🧑‍🔬",
+          "meaning": "chuyên gia / chuyên dụng, chuyên sâu",
+          "example": "Water engineers use specialist equipment to test for microscopic bacteria.",
+          "example_vi": "Kỹ sư nguồn nước dùng thiết bị chuyên dụng để kiểm tra vi khuẩn siêu nhỏ.",
+          "usage": "Người có trình độ chuyên môn sâu trong một lĩnh vực, hoặc thiết bị thiết kế cho mục đích riêng.",
+          "ieltsUse": "Reading & Listening về kỹ thuật và y tế.",
+          "pitfall": "Dùng như tính từ: specialist equipment / specialist knowledge.",
+          "examples": [
+            {
+              "en": "Water engineers use specialist equipment to test for microscopic bacteria.",
+              "vi": "Kỹ sư nguồn nước dùng thiết bị chuyên dụng để kiểm tra vi khuẩn siêu nhỏ."
+            },
+            {
+              "en": "A medical specialist advised the village on safe water storage.",
+              "vi": "Một chuyên gia y tế đã tư vấn cho ngôi làng về cách trữ nước an toàn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "specialist equipment",
+              "vi": "thiết bị chuyên dụng"
+            }
+          ],
+          "synonyms": [
+            "expert",
+            "specialised"
+          ],
+          "antonyms": [
+            "amateur",
+            "general"
+          ],
+          "family": [
+            "specialise (v)"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "u09-v1",
+          "type": "match",
+          "q": "Ghép từ vựng Tài nguyên Nước & Quy trình Unit 9 với nghĩa tiếng Việt:",
+          "pairs": [
+            [
+              "water purification",
+              "quy trình lọc sạch nước"
+            ],
+            [
+              "drought",
+              "hạn hán kéo dài"
+            ],
+            [
+              "irrigation",
+              "hệ thống tưới tiêu"
+            ],
+            [
+              "hygiene",
+              "vệ sinh (phòng bệnh)"
+            ],
+            [
+              "drain away",
+              "chảy thoát đi, rút đi"
+            ]
+          ],
+          "explanation": "Bộ từ vựng trọng tâm của Unit 9 (Every drop counts) dùng xuyên suốt Reading, Listening và Task 1 Process."
+        },
+        {
+          "id": "u09-v2",
+          "type": "mcq",
+          "q": "During desalination, seawater is forced through fine ___ under high ___.",
+          "opts": [
+            "filters / pressure",
+            "droughts / hygiene",
+            "taps / irrigation",
+            "crops / consumption"
+          ],
+          "a": 0,
+          "explanation": "filter (màng/bộ lọc) và under high pressure (dưới áp suất cao) là 2 từ khóa kỹ thuật cốt lõi Unit 9."
+        },
+        {
+          "id": "u09-v3",
+          "type": "mcq",
+          "q": "Chọn câu dùng ĐÚNG cụm từ \"effect / benefit / advantage / disadvantage\":",
+          "opts": [
+            "Dirty water has a severe effect on health, while one advantage of sand filters is low cost.",
+            "Dirty water has a severe effect to health, while sand filters have a benefit for cheap.",
+            "One disadvantage on desalination is high energy use.",
+            "Villagers benefit on clean running water."
+          ],
+          "a": 0,
+          "explanation": "Giới từ chuẩn: have an effect ON sth · advantage/disadvantage OF sth · benefit FROM sth."
+        },
+        {
+          "id": "u09-v4",
+          "type": "mcq",
+          "q": "Agriculture ___ around 70% of global freshwater use, mainly for crop ___.",
+          "opts": [
+            "accounts for / irrigation",
+            "drains away / hygiene",
+            "turns on / drought",
+            "fetches / pressure"
+          ],
+          "a": 0,
+          "explanation": "account for + % (chiếm tỷ trọng); crop irrigation (tưới tiêu mùa màng)."
+        },
+        {
+          "id": "u09-v5",
+          "type": "fill",
+          "q": "Điền từ viết ĐÚNG chính tả (vệ sinh · 7 chữ cái, chú ý \"ie\"): Clean running water is vital for public ___.",
+          "a": [
+            "hygiene"
+          ],
+          "explanation": "hygiene (h-y-g-i-e-n-e) là từ rất dễ viết nhầm thành \"hygeine\"."
+        },
+        {
+          "id": "u09-v6",
+          "type": "mcq",
+          "q": "Discharging salty brine back into the sea can harm fragile ___ ecosystems.",
+          "opts": [
+            "marine",
+            "rural",
+            "geological",
+            "polluted"
+          ],
+          "a": 0,
+          "explanation": "marine ecosystem = hệ sinh thái biển."
+        },
+        {
+          "id": "u09-v7",
+          "type": "fill",
+          "q": "Điền 1 động từ học thuật (xây dựng — nâng cấp của \"build\"): A concrete reservoir is ___ed to store seasonal rainwater. (gõ dạng nguyên thể)",
+          "a": [
+            "construct"
+          ],
+          "explanation": "construct (v): xây dựng công trình lớn (quá khứ/phân từ: constructed)."
+        },
+        {
+          "id": "u09-v8",
+          "type": "mcq",
+          "q": "After passing through the final UV tube, the water is safe for ___.",
+          "opts": [
+            "human consumption",
+            "human waste",
+            "water sports",
+            "the pros and cons"
+          ],
+          "a": 0,
+          "explanation": "safe for human consumption = an toàn cho con người uống/sử dụng."
+        }
+      ]
+    },
+    "grammar": {
+      "title": "Câu Bị Động (The Passive) & Từ nối Trình tự (Sequencers)",
+      "desc": "Cấu trúc bị động Present simple passive cho Task 1 Quy trình & chuỗi từ nối First, Next, Then, Once, Finally",
+      "theory": [
+        {
+          "heading": "1. The Passive (Câu bị động · Cambridge Grammar U22)",
+          "summary": "Trong IELTS Writing Task 1 dạng Quy trình (Process/Diagram), ta tập trung vào QUÁ TRÌNH xảy ra với nước/vật liệu hơn là người thực hiện → **Thì Hiện tại đơn bị động (Present simple passive)** là cấu trúc bắt buộc!",
+          "rules": [
+            {
+              "label": "Công thức Hiện tại đơn Bị động (Process Diagram)",
+              "formula": "S + is / are + V3/ed  (số ít & không đếm được như \"water\" dùng IS; số nhiều dùng ARE)",
+              "good": "First, rainwater is collected from the roof and is filtered through sand layers.",
+              "bad": "First, rainwater collects from the roof and filtering through sand layers."
+            },
+            {
+              "label": "Bị động với Động từ khuyết thiếu (can / must / should)",
+              "formula": "S + modal + be + V3/ed  (vd: can be stored / must be boiled)",
+              "good": "Once purified, the clean water can be stored in sealed tanks for drinking.",
+              "bad": "Once purified, the clean water can store in sealed tanks."
+            },
+            {
+              "label": "Khi nào KHÔNG dùng bị động? (Nội động từ)",
+              "formula": "flow, pass, enter, evaporate, drain away, fall → KHÔNG chia bị động (nước tự chảy/bốc hơi)",
+              "good": "The water flows down a pipe and enters the storage tank.",
+              "bad": "The water is flowed down a pipe and is entered the tank."
+            }
+          ],
+          "tip": "Mẹo Cambridge Grammar U22: Đừng viết tất cả 100% câu bị động một cách máy móc — hãy kết hợp bị động cho bước tác động (is pumped / is filtered / is heated) và chủ động cho chuyển động tự nhiên (flows / passes / evaporates)."
+        },
+        {
+          "heading": "2. Sequencers (Từ nối Trình tự quy trình)",
+          "summary": "Các từ nối trình tự dẫn dắt giám khảo đi qua từng bước của sơ đồ một cách mạch lạc (tiêu chí CC).",
+          "rules": [
+            {
+              "label": "Mở đầu → Giữa quy trình → Kết thúc",
+              "formula": "First / Initially, ... → Next / Then / After that, ... → Once / When / After + S + V, ... → Finally, ...",
+              "good": "First, seawater is pumped in. Once it is filtered under pressure, fresh water flows to the tap.",
+              "bad": "Seawater is pumped in. It is filtered. Fresh water flows to the tap."
+            }
+          ],
+          "tip": "Dùng \"Once + S + is/are + V3, ...\" (Một khi đã được...) giúp tạo câu phức tự nhiên mà không lặp \"Then... Then... Then...\"."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "u09-g1",
+          "type": "spot",
+          "q": "Chạm vào động từ sai và chuyển sang dạng Bị động chuẩn cho quy trình lọc nước:",
+          "s": "First, dirty rainwater collects in a plastic drum at the top of the system.",
+          "w": 3,
+          "fix": [
+            "is collected",
+            "are collected",
+            "collecting"
+          ],
+          "a": 0,
+          "explanation": "Nước mưa không tự thu gom mình mà ĐƯỢC thu gom; \"rainwater\" là danh từ [U] (số ít) → \"is collected\"."
+        },
+        {
+          "id": "u09-g2",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi chia sai bị động với NỘI ĐỘNG TỪ (\"flow\"):",
+          "s": "Next, the filtered water is flowed through a narrow pipe into a clean tank.",
+          "w": 4,
+          "fix": [
+            "flows",
+            "are flowed",
+            "flowing"
+          ],
+          "a": 0,
+          "explanation": "\"flow\" (chảy) là nội động từ — nước tự chảy, KHÔNG chia bị động → dùng chủ động \"flows\"."
+        },
+        {
+          "id": "u09-g3",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi hòa hợp chủ ngữ – động từ bị động:",
+          "s": "All harmful bacteria is removed during the boiling stage.",
+          "w": 3,
+          "fix": [
+            "are removed",
+            "remove",
+            "is removing"
+          ],
+          "a": 0,
+          "explanation": "\"bacteria\" là danh từ số nhiều (số ít là bacterium) → dùng \"are removed\"."
+        },
+        {
+          "id": "u09-g4",
+          "type": "mcq",
+          "q": "After seawater ___ into the plant, it ___ through fine membranes under high pressure.",
+          "opts": [
+            "is pumped / is forced",
+            "pumps / forces",
+            "are pumped / is forcing",
+            "was pumped / forced"
+          ],
+          "a": 0,
+          "explanation": "Quy trình diễn ra thường xuyên dùng Hiện tại đơn bị động: is pumped ... is forced."
+        },
+        {
+          "id": "u09-g5",
+          "type": "mcq",
+          "q": "Once the purification process ___, the clean water ___ to local homes.",
+          "opts": [
+            "is completed / is delivered",
+            "completes / delivers",
+            "is completed / delivers",
+            "will complete / is delivered"
+          ],
+          "a": 0,
+          "explanation": "\"Once + Present simple passive, Present simple passive\" tạo câu phức cực mượt cho Task 1 Diagram."
+        },
+        {
+          "id": "u09-g6",
+          "type": "fill",
+          "q": "Chia dạng Bị động Hiện tại đơn đúng của động từ trong ngoặc (2 từ): Clean rainwater ___ (store) in an underground tank.",
+          "a": [
+            "is stored"
+          ],
+          "explanation": "rainwater [U] (số ít) + is + V3 (stored) → \"is stored\"."
+        },
+        {
+          "id": "u09-g7",
+          "type": "mcq",
+          "q": "Chọn câu bị động với động từ khuyết thiếu ĐÚNG:",
+          "opts": [
+            "Filtered rainwater can be used safely for drinking and cooking.",
+            "Filtered rainwater can used safely for drinking.",
+            "Filtered rainwater can be use safely for drinking.",
+            "Filtered rainwater is can be used safely."
+          ],
+          "a": 0,
+          "explanation": "Công thức bị động với modal verb: modal + be + V3/ed (\"can be used\")."
+        },
+        {
+          "id": "u09-g8",
+          "type": "sort",
+          "q": "Phân loại động từ khi mô tả quy trình nước (Nên dùng BỊ ĐỘNG vs. Dùng CHỦ ĐỘNG):",
+          "bins": [
+            "Dùng Bị động (is/are + V3)",
+            "Dùng Chủ động (V-s/es)"
+          ],
+          "items": [
+            [
+              "filter (lọc)",
+              0
+            ],
+            [
+              "flow (chảy)",
+              1
+            ],
+            [
+              "pump (bơm)",
+              0
+            ],
+            [
+              "evaporate (bốc hơi)",
+              1
+            ],
+            [
+              "store (lưu trữ)",
+              0
+            ],
+            [
+              "pass through (đi qua)",
+              1
+            ]
+          ],
+          "explanation": "Các tác động của thiết bị (filter, pump, store) dùng bị động; chuyển động tự nhiên của nước (flow, evaporate, pass through) dùng chủ động."
+        }
+      ]
+    },
+    "writing": {
+      "task": "task1",
+      "subType": "diagram",
+      "title": "Writing Task 1 · Mô tả Quy trình & Sơ đồ (Process Diagram)",
+      "minWords": 150,
+      "timeMins": 20,
+      "prompt": "The diagram below shows a simple household rainwater harvesting and filtration system used to supply clean drinking water in rural homes. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "visual": {
+        "chart": null,
+        "diagramSteps": [
+          {
+            "title": "Bước 1 · Roof & Gutter (Mái nhà & Máng xối)",
+            "detail": "Nước mưa rơi xuống mái nghiêng, chảy vào máng xối có lưới chắn lá cây lớn."
+          },
+          {
+            "title": "Bước 2 · Multi-layer Filter (Bình lọc 3 lớp)",
+            "detail": "Nước đi qua 3 lớp lọc từ trên xuống: Sỏi (gravel) → Cát mịn (fine sand) → Than hoạt tính (charcoal)."
+          },
+          {
+            "title": "Bước 3 · Storage Tank (Bể chứa kín)",
+            "detail": "Nước đã lọc chảy qua ống dẫn vào bể chứa kín đặt dưới mặt đất hoặc trong bóng râm (có ống tràn overflow pipe)."
+          },
+          {
+            "title": "Bước 4 · UV / Boiling & Tap (Khử khuẩn & Vòi dùng)",
+            "detail": "Nước được bơm lên bình xử lý UV (hoặc đun sôi) để diệt vi khuẩn trước khi dẫn ra vòi sinh hoạt."
+          }
+        ],
+        "table": {
+          "headers": [
+            "Giai đoạn",
+            "Thiết bị chính",
+            "Chức năng xử lý"
+          ],
+          "rows": [
+            [
+              "1. Thu gom",
+              "Mái nhà, máng xối, lưới chắn",
+              "Hứng nước mưa, loại bỏ lá cây & rác thô"
+            ],
+            [
+              "2. Lọc vật lý",
+              "Lớp sỏi, cát mịn, than củi",
+              "Giữ lại bùn đất, cặn nhỏ và mùi khó chịu"
+            ],
+            [
+              "3. Lưu trữ",
+              "Bể chứa kín & ống tràn",
+              "Trữ nước mát, tránh bụi bẩn và xả nước dư"
+            ],
+            [
+              "4. Khử khuẩn",
+              "Máy bơm, đèn UV & vòi nước",
+              "Diệt vi khuẩn, cung cấp nước uống an toàn"
+            ]
+          ]
+        }
+      },
+      "analysis": [
+        {
+          "label": "1. Đặc thù của Task 1 Diagram",
+          "detail": "Không có số liệu % hay năm tháng → Dùng thì Hiện tại đơn (chủ yếu là Bị động: is collected, is filtered, is stored, is pumped) kết hợp động từ chủ động cho nước chảy (flows, passes through)."
+        },
+        {
+          "label": "2. Overview cho Process Diagram",
+          "detail": "Luôn nêu 3 ý ngắn gọn: (1) Tổng số bước chính (4 giai đoạn), (2) Điểm bắt đầu (nước mưa trên mái) → Điểm kết thúc (nước uống sạch tại vòi), (3) Đặc điểm nổi bật (đơn giản, dựa vào lọc tự nhiên kết hợp khử khuẩn)."
+        },
+        {
+          "label": "3. Chia 2 đoạn thân bài logic",
+          "detail": "Body 1: Giai đoạn thu gom & lọc vật lý (Bước 1 & 2 — mái, máng, 3 lớp sỏi/cát/than). Body 2: Giai đoạn lưu trữ, xử lý khử khuẩn & cấp ra vòi (Bước 3 & 4)."
+        },
+        {
+          "label": "4. Tránh liệt kê rời rạc",
+          "detail": "Nối mượt các bước bằng First, Next, After passing through, Once, Finally — không gạch đầu dòng!"
+        }
+      ],
+      "outlineExercises": [
+        {
+          "id": "u09-w1",
+          "type": "mcq",
+          "q": "Câu Overview nào CHUẨN nhất cho sơ đồ quy trình thu gom và lọc nước mưa gồm 4 giai đoạn?",
+          "opts": [
+            "Overall, the system converts rainwater into safe drinking water through four main stages, moving from roof collection and natural filtration to sealed storage and final disinfection.",
+            "Overall, the diagram has four boxes and some pipes drawn in blue.",
+            "Overall, rainwater increased by 40% between Step 1 and Step 4.",
+            "Overall, first rainwater falls on the roof, then it goes to sand, then charcoal, then UV."
+          ],
+          "a": 0,
+          "explanation": "Overview chuẩn Process nêu tổng số giai đoạn, điểm đầu → điểm cuối và bản chất quy trình mà không kể chi tiết từng bước."
+        },
+        {
+          "id": "u09-w2",
+          "type": "mcq",
+          "q": "Câu nào mô tả Bước 2 (lọc qua 3 lớp vật liệu) đúng cả Bị động lẫn Chủ động?",
+          "opts": [
+            "Next, the water passes through a three-layer filter, where dirt and odours are removed by gravel, fine sand, and charcoal.",
+            "Next, the water is passed through a filter, where dirt removes by sand.",
+            "Next, the water filtering gravel and sand and charcoal.",
+            "Next, gravel and sand are flowed into the water."
+          ],
+          "a": 0,
+          "explanation": "Nước tự đi qua (\"passes through\" — chủ động), còn cặn bẩn ĐƯỢC loại bỏ (\"are removed\" — bị động)."
+        },
+        {
+          "id": "u09-w3",
+          "type": "sort",
+          "q": "Sắp xếp các bước vào đúng đoạn Thân bài (Body 1: Thu & Lọc vs. Body 2: Trữ & Khử khuẩn):",
+          "bins": [
+            "Body 1 (Bước 1–2)",
+            "Body 2 (Bước 3–4)"
+          ],
+          "items": [
+            [
+              "Nước mưa từ mái chảy qua máng có lưới chắn lá cây",
+              0
+            ],
+            [
+              "Nước sạch được trữ trong bể kín có ống xả tràn (overflow pipe)",
+              1
+            ],
+            [
+              "Nước chảy qua 3 lớp sỏi, cát mịn và than hoạt tính",
+              0
+            ],
+            [
+              "Nước được bơm qua đèn UV khử khuẩn rồi dẫn ra vòi dùng",
+              1
+            ]
+          ],
+          "explanation": "Chia đôi quy trình 4 bước thành 2 đoạn thân bài (2 bước/đoạn) giúp bố cục cân đối hoàn hảo."
+        },
+        {
+          "id": "u09-w4",
+          "type": "order",
+          "q": "Sắp xếp đúng trình tự 4 bước của hệ thống lọc nước mưa:",
+          "steps": [
+            "First, rainwater is collected on the sloped roof and directed through a mesh-covered gutter.",
+            "Next, the water flows down into a filter drum containing layers of gravel, fine sand, and charcoal.",
+            "After filtration, the water is stored in a sealed underground tank fitted with an overflow pipe.",
+            "Finally, it is pumped through a UV purifier so that it becomes safe for household taps."
+          ],
+          "explanation": "Chuỗi First → Next → After filtration → Finally dẫn mạch quy trình từ đầu đến cuối cực rõ ràng."
+        }
+      ],
+      "modelAnswer": {
+        "wordCount": 168,
+        "paragraphs": [
+          {
+            "role": "Introduction (Paraphrase đề)",
+            "text": "The diagram illustrates how a simple domestic rainwater harvesting and purification system turns rainfall into clean drinking water for rural households.",
+            "highlights": [
+              {
+                "phrase": "turns rainfall into clean drinking water",
+                "note": "Paraphrase tự nhiên cho \"supply clean drinking water\"."
+              }
+            ]
+          },
+          {
+            "role": "Overview (Tổng quan quy trình)",
+            "text": "Overall, the process consists of four main stages, beginning with roof collection and multi-layer natural filtration, and ending with sealed storage and disinfection before the water reaches household taps.",
+            "highlights": [
+              {
+                "phrase": "consists of four main stages, beginning with ... and ending with",
+                "note": "Khung câu Overview chuẩn mực cho mọi đề Task 1 Process Diagram."
+              }
+            ]
+          },
+          {
+            "role": "Body 1 (Bước 1 & 2 · Thu gom & Lọc 3 lớp)",
+            "text": "First, rainwater falls onto a sloped roof and is channelled into a gutter equipped with a wire screen, where leaves and large debris are blocked. Next, the water flows down a vertical pipe into a filtration unit. Inside this chamber, it passes sequentially through gravel, fine sand, and activated charcoal so that mud, tiny particles, and unpleasant odours are removed.",
+            "highlights": [
+              {
+                "phrase": "is channelled into ... where leaves ... are blocked",
+                "note": "Dùng Hiện tại đơn bị động kết hợp mệnh đề quan hệ \"where\" mượt mà."
+              },
+              {
+                "phrase": "passes sequentially through ... so that ... are removed",
+                "note": "Phối hợp nhịp nhàng động từ chủ động (\"passes\") và bị động (\"are removed\")."
+              }
+            ]
+          },
+          {
+            "role": "Body 2 (Bước 3 & 4 · Lưu trữ & Khử khuẩn)",
+            "text": "Once filtration is complete, the clean water drains into a sealed underground tank where it is kept cool and protected from dust; excess water drains away through an overflow pipe. Finally, the stored water is pumped through a UV unit to eliminate harmful bacteria, making it safe for human consumption whenever residents turn on a tap.",
+            "highlights": [
+              {
+                "phrase": "Once filtration is complete,",
+                "note": "Từ nối trình tự nâng cao tránh lặp \"Then\"."
+              },
+              {
+                "phrase": "safe for human consumption whenever residents turn on a tap",
+                "note": "Vận dụng 2 cụm từ vựng chuẩn Unit 9 ngay câu kết."
+              }
+            ]
+          }
+        ]
+      },
+      "checklist": [
+        "Đạt tối thiểu 150 từ và viết thành 4 đoạn hoàn chỉnh (không gạch đầu dòng)?",
+        "Overview đã nêu đủ số giai đoạn, điểm bắt đầu và điểm kết thúc của sơ đồ?",
+        "Dùng đúng thì Hiện tại đơn Bị động (is collected, is filtered, is stored, is pumped) cho các bước xử lý?",
+        "Không chia bị động sai cho nội động từ (flows, passes, drains away)?",
+        "Nối mượt các bước bằng sequencers (First, Next, Once, After that, Finally)?"
+      ]
+    },
+    "boss": {
+      "title": "Boss Fight Unit 9 (Every Drop Counts)",
+      "desc": "10 câu tổng hợp Từ vựng Nước · The Passive · Sequencers & Task 1 Diagram",
+      "passRate": 0.7,
+      "items": [
+        {
+          "id": "u09-b1",
+          "type": "mcq",
+          "q": "Câu bị động nào ĐÚNG chuẩn cho Task 1 quy trình lọc nước?",
+          "opts": [
+            "Seawater is pumped into the plant and filtered under high pressure.",
+            "Seawater pumps into the plant and filtering under pressure.",
+            "Seawater are pumped into the plant.",
+            "Seawater is flowed into the plant."
+          ],
+          "a": 0,
+          "explanation": "seawater [U] → is pumped (and is filtered); không chia bị động với \"flow\"."
+        },
+        {
+          "id": "u09-b2",
+          "type": "mcq",
+          "q": "Từ nào viết ĐÚNG chính tả 100%?",
+          "opts": [
+            "hygiene",
+            "hygeine",
+            "drougt",
+            "irigation"
+          ],
+          "a": 0,
+          "explanation": "hygiene (ie), drought (gh), irrigation (2 chữ r)."
+        },
+        {
+          "id": "u09-b3",
+          "type": "fill",
+          "q": "Chia dạng bị động Hiện tại đơn (2 từ): Harmful salts ___ (remove) during the desalination stage.",
+          "a": [
+            "are removed"
+          ],
+          "explanation": "\"Harmful salts\" số nhiều → are + V3 (removed)."
+        },
+        {
+          "id": "u09-b4",
+          "type": "mcq",
+          "q": "Cụm từ nối nào phù hợp nhất để nối liền 2 bước liên tiếp thành 1 câu phức?",
+          "opts": [
+            "Once the water is boiled, it can be stored safely.",
+            "However the water is boiled, it stored safely.",
+            "Although the water is boiled, finally it stored.",
+            "Because of the water is boiled, then it is stored."
+          ],
+          "a": 0,
+          "explanation": "\"Once + S + V, S + V\" (Một khi bước A xong, bước B diễn ra) cực chuẩn cho Process."
+        },
+        {
+          "id": "u09-b5",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi giới từ đi với \"effect\":",
+          "s": "Severe droughts have a devastating effect to rural crop harvests.",
+          "w": 6,
+          "fix": [
+            "on",
+            "in",
+            "with"
+          ],
+          "a": 0,
+          "explanation": "Cụm cố định: have an effect ON something."
+        },
+        {
+          "id": "u09-b6",
+          "type": "mcq",
+          "q": "Động từ nào KHÔNG ĐƯỢC chia bị động khi mô tả dòng nước?",
+          "opts": [
+            "flow",
+            "filter",
+            "collect",
+            "store"
+          ],
+          "a": 0,
+          "explanation": "flow (chảy) là nội động từ — nước tự chảy."
+        },
+        {
+          "id": "u09-b7",
+          "type": "mcq",
+          "q": "\"safe for human consumption\" có nghĩa là gì?",
+          "opts": [
+            "an toàn cho con người ăn/uống",
+            "chỉ dùng tưới cây",
+            "đắt tiền để xây dựng",
+            "gây hại cho sinh vật biển"
+          ],
+          "a": 0,
+          "explanation": "human consumption = sự tiêu thụ (ăn/uống) của con người."
+        },
+        {
+          "id": "u09-b8",
+          "type": "mcq",
+          "q": "Mẹo Ngữ điệu (Intonation 2 · Unit 9) trong IELTS Speaking: Khi bạn giới thiệu một thông tin MỚI hoặc THÚ VỊ rồi kết thúc luận điểm, ngữ điệu chuẩn là:",
+          "opts": [
+            "Nhấn rõ từ chứa thông tin mới, sau đó hạ giọng (falling tone) ở cuối ý để chốt điểm",
+            "Đọc đều một tông giọng phẳng từ đầu đến cuối",
+            "Lên giọng cao ở mọi từ cuối câu như đặt câu hỏi",
+            "Nói nhỏ dần ở những từ khóa quan trọng"
+          ],
+          "a": 0,
+          "explanation": "Nhấn từ mới/thú vị giúp câu trả lời sống động; hạ giọng ở cuối ý báo hiệu bạn đã hoàn tất luận điểm."
+        },
+        {
+          "id": "u09-b9",
+          "type": "fill",
+          "q": "Điền 1 động từ (đi lấy nước rồi mang về): Villagers used to walk three miles to ___ fresh water.",
+          "a": [
+            "fetch"
+          ],
+          "explanation": "fetch = đi tới nơi lấy rồi mang quay về."
+        },
+        {
+          "id": "u09-b10",
+          "type": "mcq",
+          "q": "Thì động từ chủ đạo khi mô tả một Sơ đồ Quy trình (Process Diagram) không ghi mốc năm là thì nào?",
+          "opts": [
+            "Hiện tại đơn (Present simple — chủ yếu dạng Bị động)",
+            "Quá khứ đơn (Past simple)",
+            "Tương lai đơn (Future simple)",
+            "Quá khứ hoàn thành"
+          ],
+          "a": 0,
+          "explanation": "Quy trình diễn ra lặp lại thường xuyên luôn dùng Present simple (chủ yếu Passive)."
+        }
+      ]
+    }
+  }
+}

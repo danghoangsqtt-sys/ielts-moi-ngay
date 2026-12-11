@@ -1,4 +1,4 @@
-// Kiểm thử chuyên sâu Phase 20A (v1.66.0): Khóa Ôn Tập Trung Band 4–5 (10 Units + Writing Reference + Unit 1–4).
+// Kiểm thử chuyên sâu Phase 20A–20B (v1.67.0): Khóa Ôn Tập Trung Band 4–5 (Full 10 Units + Writing Reference).
 // Chạy: node tests/band45.mjs [--url http://127.0.0.1:8080/]
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -129,7 +129,7 @@ try {
     bossText: document.body.innerText.includes('Boss đã hạ: 1/10'),
     overflow: document.documentElement.scrollWidth > window.innerWidth + 2
   }))()`);
-  assert(hubInfo.units === 10 && hubInfo.ready === 4, `Số Unit sai: ${JSON.stringify(hubInfo)}`);
+  assert(hubInfo.units === 10 && hubInfo.ready === 10, `Số Unit sai (cần 10/10 sẵn sàng): ${JSON.stringify(hubInfo)}`);
   assert(hubInfo.bossText, 'Tiến độ Boss cũ từ sprintU14 (u3:boss) không được migrate sang band45');
   assert(!hubInfo.overflow, 'Hub Band 4–5 bị tràn ngang trên 390×844');
   console.log('✓ 2. Hub 10 Units + Migrate tiến độ cũ sprintU14 → band45 chuẩn xác');
@@ -184,15 +184,28 @@ try {
   assert(!wriCheck.overflow, 'Tab Viết Unit 1 bị tràn ngang trên 390×844');
   console.log('✓ 5. Unit 1 Writing Studio (Chart/Table · Highlight · Phân tích cục bộ · Khóa nộp <150 từ)');
 
-  // Test 6: Kiểm tra nhanh Unit 2, 3, 4 + Tablet landscape (1024×768)
+  // Test 6: Quét đủ Unit 2 → Unit 10 (kể cả Line Graph U7, Process Diagram U9, đồng bộ SRS U5) trên Tablet 1024×768
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1024, height: 768, deviceScaleFactor: 1, mobile: false });
   await cdp.eval(`document.querySelector('#b45BackHub').click()`);
   assert(await waitFor(cdp, `document.querySelectorAll('[data-open-unit]').length === 10`, 3000), 'Không về được Hub trên Tablet');
-  for (const uid of ['u02', 'u03', 'u04']) {
+  for (const uid of ['u02', 'u03', 'u04', 'u05', 'u06', 'u07', 'u08', 'u09', 'u10']) {
     await cdp.eval(`document.querySelector('[data-open-unit="${uid}"]').click()`);
     assert(await waitFor(cdp, `document.querySelector('#b45StartFc')`, 4000), `Không mở được ${uid}`);
+    if (uid === 'u05') {
+      // Kiểm tra nút đồng bộ SRS theo từng Unit cho Unit 5–10
+      await cdp.eval(`document.querySelector('#b45SyncUnit').click()`);
+      assert(await waitFor(cdp, `document.querySelector('#b45SyncUnit')?.textContent?.includes('Đã trong SRS')`, 4000), 'Đồng bộ SRS cho Unit 5 thất bại');
+    }
+    await cdp.eval(`document.querySelector('[data-utab="grammar"]').click()`);
+    assert(await waitFor(cdp, `document.querySelectorAll('.b45-theory').length >= 2`, 3000), `${uid} thiếu lý thuyết Ngữ pháp`);
     await cdp.eval(`document.querySelector('[data-utab="writing"]').click()`);
     assert(await waitFor(cdp, `document.querySelector('#b45ToggleModel')`, 3000), `${uid} thiếu tab Viết`);
+    if (uid === 'u07') {
+      assert(await waitFor(cdp, `document.querySelector('.chartbox svg polyline')`, 3000), 'Unit 7 thiếu biểu đồ đường Line Graph SVG');
+    }
+    if (uid === 'u09') {
+      assert(await waitFor(cdp, `document.querySelectorAll('.b45-dstep').length === 4`, 3000), 'Unit 9 thiếu sơ đồ quy trình 4 bước Process Diagram');
+    }
     await cdp.eval(`document.querySelector('[data-utab="boss"]').click()`);
     assert(await waitFor(cdp, `document.querySelector('#b45StartBoss')`, 3000), `${uid} thiếu tab Boss`);
     const ov = await cdp.eval(`document.documentElement.scrollWidth > window.innerWidth + 2`);
@@ -200,7 +213,7 @@ try {
     await cdp.eval(`document.querySelector('#b45BackHub').click()`);
     await waitFor(cdp, `document.querySelectorAll('[data-open-unit]').length === 10`, 3000);
   }
-  console.log('✓ 6. Unit 2, 3, 4 đầy đủ 4 tab & không tràn ngang trên Tablet 1024×768');
+  console.log('✓ 6. Toàn bộ 10 Units (U1–U10) đầy đủ 4 tab, SRS U5, Line Graph U7, Process Diagram U9 & 0 tràn ngang');
 
   assert(errors.length === 0, 'Có lỗi console/runtime: ' + errors.join(' | '));
   console.log('\nALL PASS (6/6) · 0 console errors!');

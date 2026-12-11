@@ -6,7 +6,7 @@
 - **Version**: 1.3 → 2.0 (mỗi phase là một bản theo `docs/PLAN.md`)
 - **Goal**: Ổn định app đang chạy, mở rộng nội dung kiểm tra, thêm tiêu chí Nói/Viết, khép vòng lặp tuần với Claude; máy chủ chỉ khi người học đồng ý.
 - **Phases**: 9 (8 hoàn tất, Phase 5 huỷ) + Deep Vocab v2 (`v1.46.0 → v1.49.0`)
-- **Status**: In Progress — Phase 20A (Ôn Tập Trung Band 4–5 · Engine + Writing Reference + Unit 1–4 · `v1.66.0`) đã hoàn tất trên `feat/world3d`; sẵn sàng chuyển tiếp Phase 20B (Unit 5–10 · `v1.67.0`)
+- **Status**: Completed — Phase 20A & 20B (Ôn Tập Trung Band 4–5 trọn bộ 10 Units + Writing Reference · `v1.66.0` → `v1.67.0`) hoàn tất 100% trên `feat/world3d`, chờ xác nhận đẩy `main`
 - **Nguồn**: `docs/PLAN.md`, `docs/SPEC.md`, `docs/brainstorm/session-2026-12-07.md`
 
 > Đã xong trước milestone này (Phase 0): v1.0 → v1.3, xem `docs/PLAN.md` mục "Đã xong".
@@ -256,7 +256,7 @@
 | 18. Nâng Cấp Trang Cài Đặt (Hub · Hình Nền Từ Vựng · Pomodoro Lofi) | ✅ Done (`v1.64.0` → `v1.64.4`) | 4 | 4 | 100% |
 | 19. Từ Điển & Tra Cứu Từ Vựng Thông Minh | ✅ Done (`v1.65.0`–`v1.65.1`) | 3 | 3 | 100% |
 | 20A. Ôn Tập Trung Band 4–5 (Engine · Writing Ref · Unit 1–4) | ✅ Done (`v1.66.0`) | 4 | 4 | 100% |
-| 20B. Ôn Tập Trung Band 4–5 (Seed Data Unit 5–10) | ⏳ Planned (`v1.67.0`) | 3 | 0 | 0% |
+| 20B. Ôn Tập Trung Band 4–5 (Seed Data Unit 5–10) | ✅ Done (`v1.67.0`) | 3 | 3 | 100% |
 
 ---
 

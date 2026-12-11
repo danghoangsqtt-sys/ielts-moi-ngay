@@ -2,6 +2,18 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.67.0 · 2026-12-11
+- **Hoàn thiện trọn bộ 10 Units Khóa Ôn Tập Trung Band 4–5 (Phase 20B · `data/band45/u05.json`–`u10.json`, `data/band45/index.json`, `app.js`, `js/today-ui.js`, `js/balance.js`, `sw.js`)**:
+  - Biên soạn đầy đủ **6 Units còn lại (Unit 5–10)** đối chiếu từ 4 cuốn *Complete IELTS (Bands 4–5) SB/WB*, *Cambridge Grammar for IELTS* & *Cambridge Vocabulary for IELTS*:
+    - **Unit 5 (*Animal world*)**: 28 thẻ sâu · Countable/Uncountable & Giới từ thời gian · Task 1 So sánh 2 Biểu đồ (Ong & Mật ong).
+    - **Unit 6 (*Being human*)**: 28 thẻ sâu · Zero & First Conditionals (`if/unless`) & Chính tả hậu tố · Task 2 Opinion (Hard work vs. Talent).
+    - **Unit 7 (*Literacy skills*)**: 28 thẻ sâu · `rise vs. raise`, Giới từ xu hướng (`in/of/by/from...to/at`) & Danh từ hóa · Task 1 Line Graph SVG (Starmouth School Library).
+    - **Unit 8 (*Tourist attractions*)**: 28 thẻ sâu · Opinion/Fact Adjectives & Relative Pronouns (`who, which, that, where`) · Task 2 Two-part Question (Resorts vs. Local Culture).
+    - **Unit 9 (*Every drop counts*)**: Tách riêng chuẩn sách — 28 thẻ sâu · **The Passive (Câu bị động)** & Sequencers · Task 1 Process Diagram 4 bước (Hệ thống thu & lọc nước mưa).
+    - **Unit 10 (*Building design*)**: 28 thẻ sâu · Paraphrase nâng Band, **Modal Verbs**, Quy tắc Dấu phẩy & Proofreading · Task 2 Discuss Both Views + Opinion.
+  - Tổng khóa học đạt **281 thẻ từ vựng sâu 8 chiều**, **20 chuyên đề Lý thuyết Ngữ pháp**, **300 câu bài tập tương tác có giải thích tiếng Việt**, **10 Writing Studios** (bài mẫu highlight + phân tích cục bộ & Gemini Grader) + **Writing Reference**, đồng bộ SRS theo từng Unit.
+  - Mở khóa đủ `10/10 Units` (`0/40 mục`), đăng ký cache offline `sw.js` (`ielts-v103`), nâng `APP_VERSION = '1.67.0'`, sửa chuẩn 4 chỉ số từ lỗi `spot` qua kiểm toán tự động; vượt `tests/band45.mjs` (6/6 quét đủ cả 10 Units) & `tests/smoke.mjs` (11/11).
+
 ## 1.66.0 · 2026-12-11
 - **Khóa học Ôn Tập Trung Band 4–5 (Complete IELTS Bands 4–5 · Phase 20A · `js/band45.js`, `data/band45/*`, `app.js`, `js/today-ui.js`, `js/intro-tour.js`, `styles.css`, `sw.js`)**:
   - Thay thế hoàn toàn "Ôn Cấp Tốc Unit 1–4" bằng khóa học cấu trúc chuẩn **10 Units độc lập** (`data/band45/index.json` + lazy-load từng Unit `u01.json`…`u04.json`, tách riêng Unit 9 *The Passive + Diagram* và Unit 10 *Modal Verbs + Discuss Both Views* cho Phase 20B).

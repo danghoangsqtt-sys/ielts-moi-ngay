@@ -1,0 +1,1750 @@
+{
+  "schemaVersion": 1,
+  "courseId": "complete-ielts-4-5",
+  "id": "u10",
+  "num": 10,
+  "title": "Building design",
+  "vi": "Kiến trúc & Nhà ở",
+  "em": "🏛️",
+  "targetBand": "4.0–5.0",
+  "sources": [
+    "Complete IELTS 4–5 SB+WB U10",
+    "Cambridge Grammar U13, U14 & U24",
+    "Cambridge Vocab U11 & U14"
+  ],
+  "lesson": {
+    "vocabulary": {
+      "title": "Từ vựng Kiến trúc, Paraphrase nâng Band & Proofreading",
+      "desc": "Word list Unit 10, bảng nâng cấp từ cơ bản → học thuật & soát lỗi chính tả hay mất điểm nhất",
+      "lessonName": "Complete IELTS 4–5 · Unit 10: Building design",
+      "cards": [
+        {
+          "word": "accommodation",
+          "ipa": "/əˌkɒm.əˈdeɪ.ʃən/",
+          "pos": "n [U]",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "academic",
+          "img": "🏠",
+          "meaning": "chỗ ở, nhà ở",
+          "example": "Rapidly growing cities urgently need affordable accommodation for young workers.",
+          "example_vi": "Các thành phố tăng trưởng nhanh cần gấp chỗ ở giá hợp lý cho lao động trẻ.",
+          "usage": "Nơi để sinh sống, thuê ở hoặc lưu trú (nhà, căn hộ, ký túc xá).",
+          "ieltsUse": "Từ khóa trọng tâm của đề Writing Task 2 Unit 10 (quick and cheap accommodation).",
+          "pitfall": "Bẫy kinh điển: 2 chữ c + 2 chữ m (a-c-c-o-m-m-o-d-a-t-i-o-n) VÀ là danh từ KHÔNG đếm được [U] (KHÔNG thêm -s, KHÔNG \"an accommodation\" ✗).",
+          "examples": [
+            {
+              "en": "Rapidly growing cities urgently need affordable accommodation for young workers.",
+              "vi": "Các thành phố tăng trưởng nhanh cần gấp chỗ ở giá hợp lý cho lao động trẻ."
+            },
+            {
+              "en": "Student accommodation near the campus is always in high demand.",
+              "vi": "Chỗ ở cho sinh viên gần khuôn viên trường luôn có nhu cầu cao."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "affordable accommodation",
+              "vi": "chỗ ở giá phải chăng"
+            },
+            {
+              "phrase": "student accommodation",
+              "vi": "chỗ ở sinh viên"
+            }
+          ],
+          "synonyms": [
+            "housing",
+            "lodging"
+          ],
+          "antonyms": [],
+          "family": [
+            "accommodate (v)"
+          ]
+        },
+        {
+          "word": "architecture",
+          "ipa": "/ˈɑː.kɪ.tek.tʃər/",
+          "pos": "n [U]",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "academic",
+          "img": "🏛️",
+          "meaning": "kiến trúc, phong cách thiết kế công trình",
+          "example": "Traditional wooden architecture reflects the climate and history of each region.",
+          "example_vi": "Kiến trúc gỗ truyền thống phản ánh khí hậu và lịch sử của từng vùng miền.",
+          "usage": "Nghệ thuật và kỹ thuật thiết kế, xây dựng các tòa nhà và không gian đô thị.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 2 (miêu tả tòa nhà ấn tượng).",
+          "pitfall": "Phân biệt: architecture [U] (kiến trúc), architect [C] (kiến trúc sư), architectural (adj).",
+          "examples": [
+            {
+              "en": "Traditional wooden architecture reflects the climate and history of each region.",
+              "vi": "Kiến trúc gỗ truyền thống phản ánh khí hậu và lịch sử của từng vùng miền."
+            },
+            {
+              "en": "Bold modern architecture can turn a quiet district into a famous landmark.",
+              "vi": "Kiến trúc hiện đại táo bạo có thể biến một khu yên tĩnh thành biểu tượng nổi tiếng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "traditional/modern architecture",
+              "vi": "kiến trúc truyền thống/hiện đại"
+            }
+          ],
+          "synonyms": [
+            "building design"
+          ],
+          "antonyms": [],
+          "family": [
+            "architect (n)",
+            "architectural (adj)"
+          ]
+        },
+        {
+          "word": "timber",
+          "ipa": "/ˈtɪm.bər/",
+          "pos": "n [U]",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "img": "🪵",
+          "meaning": "gỗ xây dựng (paraphrase của wood)",
+          "example": "Sustainably sourced timber is a lightweight, flexible material for low-rise houses.",
+          "example_vi": "Gỗ xây dựng khai thác bền vững là vật liệu nhẹ, linh hoạt cho nhà thấp tầng.",
+          "usage": "Gỗ đã được xẻ và xử lý để dùng làm khung nhà, sàn, mái hoặc đồ nội thất.",
+          "ieltsUse": "Paraphrase nâng band trực tiếp của Unit 10: wood → timber.",
+          "pitfall": "Danh từ không đếm được [U] (không thêm -s).",
+          "examples": [
+            {
+              "en": "Sustainably sourced timber is a lightweight, flexible material for low-rise houses.",
+              "vi": "Gỗ xây dựng khai thác bền vững là vật liệu nhẹ, linh hoạt cho nhà thấp tầng."
+            },
+            {
+              "en": "Many traditional houses in earthquake zones rely on strong timber frames.",
+              "vi": "Nhiều ngôi nhà truyền thống ở vùng động đất dựa vào khung gỗ vững chắc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "timber frame",
+              "vi": "khung gỗ xây dựng"
+            }
+          ],
+          "synonyms": [
+            "wood",
+            "lumber"
+          ],
+          "antonyms": [
+            "concrete",
+            "steel"
+          ],
+          "family": []
+        },
+        {
+          "word": "earthquake-resistant",
+          "ipa": "/ˈɜːθ.kweɪk rɪˈzɪs.tənt/",
+          "pos": "adj",
+          "posVi": "Tính từ ghép",
+          "level": "B2",
+          "register": "academic",
+          "img": "🛡️",
+          "meaning": "chống chịu động đất",
+          "example": "Modern earthquake-resistant buildings use steel springs and shock absorbers in their foundations.",
+          "example_vi": "Các tòa nhà chống động đất hiện đại dùng lò xo thép và bộ giảm chấn ở phần móng.",
+          "usage": "Được thiết kế đặc biệt với móng linh hoạt hoặc khung gia cố để đứng vững khi xảy ra động đất.",
+          "ieltsUse": "Từ khóa chuyên biệt của Unit 10 (Task 1 Diagram & Reading kiến trúc an toàn).",
+          "pitfall": "Luôn có dấu gạch ngang khi đứng trước danh từ: earthquake-resistant buildings.",
+          "examples": [
+            {
+              "en": "Modern earthquake-resistant buildings use steel springs and shock absorbers in their foundations.",
+              "vi": "Các tòa nhà chống động đất hiện đại dùng lò xo thép và bộ giảm chấn ở phần móng."
+            },
+            {
+              "en": "Governments in seismic zones must require earthquake-resistant housing.",
+              "vi": "Chính phủ ở vùng địa chấn phải bắt buộc xây nhà ở chống động đất."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "earthquake-resistant structure",
+              "vi": "công trình chống động đất"
+            }
+          ],
+          "synonyms": [
+            "quake-proof"
+          ],
+          "antonyms": [
+            "fragile"
+          ],
+          "family": [
+            "resist (v)",
+            "resistance (n)"
+          ]
+        },
+        {
+          "word": "affordable",
+          "ipa": "/əˈfɔː.də.bəl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "💵",
+          "meaning": "có giá phải chăng, vừa túi tiền",
+          "example": "While quick construction provides affordable housing, safety standards must never be ignored.",
+          "example_vi": "Dù xây dựng nhanh tạo ra nhà ở giá phải chăng, tiêu chuẩn an toàn không bao giờ được bỏ qua.",
+          "usage": "Đủ rẻ để phần đông người dân bình thường có khả năng chi trả được.",
+          "ieltsUse": "Paraphrase học thuật thay cho \"cheap\" (vốn dễ mang sắc thái kém chất lượng) trong Writing Task 2.",
+          "pitfall": "Trái nghĩa: \"unaffordable\" (quá đắt không kham nổi).",
+          "examples": [
+            {
+              "en": "While quick construction provides affordable housing, safety standards must never be ignored.",
+              "vi": "Dù xây dựng nhanh tạo ra nhà ở giá phải chăng, tiêu chuẩn an toàn không bao giờ được bỏ qua."
+            },
+            {
+              "en": "Rising land prices have made central apartments unaffordable for average families.",
+              "vi": "Giá đất tăng khiến căn hộ trung tâm vượt quá khả năng chi trả của gia đình trung bình."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "affordable housing",
+              "vi": "nhà ở giá phải chăng"
+            }
+          ],
+          "synonyms": [
+            "reasonably priced",
+            "inexpensive"
+          ],
+          "antonyms": [
+            "expensive",
+            "unaffordable"
+          ],
+          "family": [
+            "afford (v)"
+          ]
+        },
+        {
+          "word": "appearance",
+          "ipa": "/əˈpɪə.rəns/",
+          "pos": "n [C, U]",
+          "posVi": "Danh từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🎨",
+          "meaning": "diện mạo, vẻ bề ngoài (paraphrase của look)",
+          "example": "Glass skyscrapers completely transform the visual appearance of a historic city centre.",
+          "example_vi": "Những tòa chọc trời bằng kính thay đổi hoàn toàn diện mạo thị giác của trung tâm phố cổ.",
+          "usage": "Cách một tòa nhà, con phố hay sự vật trông như thế nào khi nhìn từ bên ngoài.",
+          "ieltsUse": "Paraphrase nâng band chính thức của Unit 10: look → appearance.",
+          "pitfall": "Chú ý 2 chữ p, đuôi -ance (KHÔNG viết \"appearence\" ✗).",
+          "examples": [
+            {
+              "en": "Glass skyscrapers completely transform the visual appearance of a historic city centre.",
+              "vi": "Những tòa chọc trời bằng kính thay đổi hoàn toàn diện mạo thị giác của trung tâm phố cổ."
+            },
+            {
+              "en": "A building's practical function should be balanced with its external appearance.",
+              "vi": "Công năng thực tế của tòa nhà nên cân bằng với diện mạo bên ngoài của nó."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "external appearance",
+              "vi": "diện mạo bên ngoài"
+            }
+          ],
+          "synonyms": [
+            "look",
+            "design",
+            "exterior"
+          ],
+          "antonyms": [],
+          "family": [
+            "appear (v)"
+          ]
+        },
+        {
+          "word": "wealthy areas",
+          "ipa": "/ˈwel.θi ˈeə.ri.əz/",
+          "pos": "np",
+          "posVi": "Cụm danh từ học thuật",
+          "level": "B1",
+          "register": "academic",
+          "img": "🏙️",
+          "meaning": "khu vực giàu có (paraphrase của rich places)",
+          "example": "In wealthy areas, authorities can afford to preserve centuries-old stone buildings.",
+          "example_vi": "Ở những khu vực giàu có, chính quyền có đủ khả năng bảo tồn các tòa nhà đá hàng trăm năm tuổi.",
+          "usage": "Những khu dân cư, thành phố hoặc quốc gia có mức thu nhập và nguồn lực tài chính cao.",
+          "ieltsUse": "Paraphrase nâng band trực tiếp của Unit 10: rich places → wealthy areas.",
+          "pitfall": "Tránh lặp \"rich places\" hay \"rich people\" trong Writing Task 2.",
+          "examples": [
+            {
+              "en": "In wealthy areas, authorities can afford to preserve centuries-old stone buildings.",
+              "vi": "Ở những khu vực giàu có, chính quyền có đủ khả năng bảo tồn các tòa nhà đá hàng trăm năm tuổi."
+            },
+            {
+              "en": "There is often a sharp contrast in housing quality between wealthy areas and poorer districts.",
+              "vi": "Thường có sự tương phản rõ rệt về chất lượng nhà ở giữa khu giàu có và quận nghèo hơn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "wealthy urban areas",
+              "vi": "khu đô thị giàu có"
+            }
+          ],
+          "synonyms": [
+            "affluent districts",
+            "prosperous regions"
+          ],
+          "antonyms": [
+            "deprived areas"
+          ],
+          "family": [
+            "wealth (n)"
+          ]
+        },
+        {
+          "word": "housing",
+          "ipa": "/ˈhaʊ.zɪŋ/",
+          "pos": "n [U]",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "academic",
+          "img": "🏘️",
+          "meaning": "nhà ở (nói chung cho cư dân)",
+          "example": "Governments should invest in durable public housing rather than temporary shelters.",
+          "example_vi": "Chính phủ nên đầu tư vào nhà ở công cộng bền vững thay vì nơi trú tạm.",
+          "usage": "Hệ thống các tòa nhà, căn hộ được xây để người dân sinh sống trong một thành phố/quốc gia.",
+          "ieltsUse": "Paraphrase hoàn hảo cho \"accommodation / places to live\" trong Writing Task 2.",
+          "pitfall": "Danh từ không đếm được [U] — luôn đi với động từ số ít (Housing IS expensive).",
+          "examples": [
+            {
+              "en": "Governments should invest in durable public housing rather than temporary shelters.",
+              "vi": "Chính phủ nên đầu tư vào nhà ở công cộng bền vững thay vì nơi trú tạm."
+            },
+            {
+              "en": "A shortage of quality housing is one of the biggest challenges in megacities.",
+              "vi": "Thiếu hụt nhà ở chất lượng là một trong những thách thức lớn nhất ở siêu đô thị."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "public housing",
+              "vi": "nhà ở công cộng"
+            },
+            {
+              "phrase": "housing shortage",
+              "vi": "tình trạng thiếu nhà ở"
+            }
+          ],
+          "synonyms": [
+            "accommodation",
+            "dwellings"
+          ],
+          "antonyms": [],
+          "family": [
+            "house (n)"
+          ]
+        },
+        {
+          "word": "tower block",
+          "ipa": "/ˈtaʊə blɒk/",
+          "pos": "np [C]",
+          "posVi": "Cụm danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🏢",
+          "meaning": "tòa chung cư cao tầng",
+          "example": "Building tall tower blocks allows cities to house thousands of residents on limited land.",
+          "example_vi": "Xây các tòa chung cư cao tầng cho phép thành phố bố trí chỗ ở cho hàng nghìn cư dân trên quỹ đất hẹp.",
+          "usage": "Tòa nhà rất cao chia thành nhiều căn hộ nhỏ hoặc văn phòng (phổ biến ở đô thị đông dân).",
+          "ieltsUse": "Reading & Writing về nhà ở đô thị hiện đại.",
+          "pitfall": "Thường đi cùng \"high-rise apartments / flats\".",
+          "examples": [
+            {
+              "en": "Building tall tower blocks allows cities to house thousands of residents on limited land.",
+              "vi": "Xây các tòa chung cư cao tầng cho phép thành phố bố trí chỗ ở cho hàng nghìn cư dân trên quỹ đất hẹp."
+            },
+            {
+              "en": "Poorly maintained tower blocks from the 1960s are gradually being knocked down.",
+              "vi": "Các tòa chung cư xuống cấp từ thập niên 1960 đang dần bị phá dỡ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "high-rise tower block",
+              "vi": "tòa chung cư cao tầng"
+            }
+          ],
+          "synonyms": [
+            "apartment block",
+            "high-rise"
+          ],
+          "antonyms": [
+            "cottage",
+            "bungalow"
+          ],
+          "family": []
+        },
+        {
+          "word": "foundations",
+          "ipa": "/faʊnˈdeɪ.ʃənz/",
+          "pos": "n plural",
+          "posVi": "Danh từ số nhiều",
+          "level": "B1",
+          "register": "academic",
+          "img": "🧱",
+          "meaning": "nền móng (công trình)",
+          "example": "Deep concrete foundations prevent tall structures from sinking in soft coastal soil.",
+          "example_vi": "Móng bê tông sâu ngăn các công trình cao bị lún trên nền đất ven biển mềm.",
+          "usage": "Phần cấu trúc kiên cố nằm dưới lòng đất nâng đỡ toàn bộ trọng lượng của tòa nhà hoặc cây cầu.",
+          "ieltsUse": "Reading & Task 1 Diagram (nhà chống động đất).",
+          "pitfall": "Khi nói về móng công trình, thường dùng số nhiều \"foundations\" (lay/strengthen the foundations).",
+          "examples": [
+            {
+              "en": "Deep concrete foundations prevent tall structures from sinking in soft coastal soil.",
+              "vi": "Móng bê tông sâu ngăn các công trình cao bị lún trên nền đất ven biển mềm."
+            },
+            {
+              "en": "Without solid foundations, a cheaply built house will crack within a few years.",
+              "vi": "Không có nền móng vững chắc, ngôi nhà xây rẻ sẽ nứt chỉ sau vài năm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "solid/deep foundations",
+              "vi": "nền móng vững chắc/sâu"
+            }
+          ],
+          "synonyms": [
+            "base",
+            "footings"
+          ],
+          "antonyms": [
+            "roof"
+          ],
+          "family": [
+            "found (v)"
+          ]
+        },
+        {
+          "word": "building materials",
+          "ipa": "/ˈbɪl.dɪŋ məˈtɪə.ri.əlz/",
+          "pos": "np",
+          "posVi": "Cụm danh từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🪨",
+          "meaning": "vật liệu xây dựng",
+          "example": "Using locally available building materials cuts transport costs and carbon emissions.",
+          "example_vi": "Dùng vật liệu xây dựng sẵn có tại địa phương giảm chi phí vận chuyển và khí thải carbon.",
+          "usage": "Các chất liệu rắn như gạch, đá, thép, gỗ, bê tông dùng để xây dựng công trình.",
+          "ieltsUse": "Reading & Writing Task 2 Unit 10.",
+          "pitfall": "Collocation: durable / sustainable / local building materials.",
+          "examples": [
+            {
+              "en": "Using locally available building materials cuts transport costs and carbon emissions.",
+              "vi": "Dùng vật liệu xây dựng sẵn có tại địa phương giảm chi phí vận chuyển và khí thải carbon."
+            },
+            {
+              "en": "Durable building materials cost more upfront but save money on repairs over decades.",
+              "vi": "Vật liệu xây dựng bền tốn kém ban đầu nhưng tiết kiệm tiền sửa chữa suốt nhiều thập kỷ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "durable building materials",
+              "vi": "vật liệu xây dựng bền bỉ"
+            }
+          ],
+          "synonyms": [
+            "construction materials"
+          ],
+          "antonyms": [],
+          "family": [
+            "material (n)"
+          ]
+        },
+        {
+          "word": "steel",
+          "ipa": "/stiːl/",
+          "pos": "n [U]",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🔩",
+          "meaning": "thép (kim loại cứng xây dựng)",
+          "example": "Reinforced steel beams allow skyscrapers to sway safely in strong winds.",
+          "example_vi": "Các dầm thép gia cố cho phép tòa nhà chọc trời rung lắc an toàn trong gió mạnh.",
+          "usage": "Hợp kim cực kỳ cứng làm từ sắt dùng làm khung nhà cao tầng, cầu và kết cấu chịu lực.",
+          "ieltsUse": "Reading & Task 1 Diagram về kiến trúc hiện đại.",
+          "pitfall": "Không nhầm chính tả với động từ \"steal\" (ăn trộm) — phát âm giống hệt nhau /stiːl/!",
+          "examples": [
+            {
+              "en": "Reinforced steel beams allow skyscrapers to sway safely in strong winds.",
+              "vi": "Các dầm thép gia cố cho phép tòa nhà chọc trời rung lắc an toàn trong gió mạnh."
+            },
+            {
+              "en": "Modern bridges combine concrete piers with flexible steel cables.",
+              "vi": "Cầu hiện đại kết hợp trụ bê tông với dây cáp thép dẻo dai."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "steel frame/beam",
+              "vi": "khung/dầm thép"
+            }
+          ],
+          "synonyms": [
+            "structural metal"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "flexible",
+          "ipa": "/ˈflek.sə.bəl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🤸",
+          "meaning": "linh hoạt, mềm dẻo (dễ thích ứng/uốn nhẹ)",
+          "example": "Flexible interior spaces allow an office floor to be converted into apartments later.",
+          "example_vi": "Không gian nội thất linh hoạt cho phép tầng văn phòng sau này chuyển đổi thành căn hộ.",
+          "usage": "Có thể thay đổi dễ dàng theo nhu cầu mới (không gian) hoặc uốn nhẹ mà không gãy (kết cấu chống động đất).",
+          "ieltsUse": "Reading Unit 10 (kiến trúc hiện đại thích ứng công năng & động đất).",
+          "pitfall": "Trái nghĩa: \"inflexible / rigid\" (cứng nhắc).",
+          "examples": [
+            {
+              "en": "Flexible interior spaces allow an office floor to be converted into apartments later.",
+              "vi": "Không gian nội thất linh hoạt cho phép tầng văn phòng sau này chuyển đổi thành căn hộ."
+            },
+            {
+              "en": "A flexible timber roof bends slightly during tremors instead of collapsing.",
+              "vi": "Mái gỗ linh hoạt uốn nhẹ khi rung chấn thay vì sụp đổ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "flexible design/space",
+              "vi": "thiết kế/không gian linh hoạt"
+            }
+          ],
+          "synonyms": [
+            "adaptable",
+            "versatile"
+          ],
+          "antonyms": [
+            "rigid",
+            "inflexible"
+          ],
+          "family": [
+            "flexibility (n)"
+          ]
+        },
+        {
+          "word": "landmark",
+          "ipa": "/ˈlænd.mɑːk/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🗼",
+          "meaning": "công trình biểu tượng, địa danh nổi bật",
+          "example": "A well-designed museum can become an iconic landmark that attracts global visitors.",
+          "example_vi": "Một bảo tàng thiết kế đẹp có thể trở thành công trình biểu tượng thu hút du khách toàn cầu.",
+          "usage": "Tòa nhà hoặc tượng đài dễ nhận ra ngay lập tức, thường đại diện cho bản sắc của cả thành phố.",
+          "ieltsUse": "Speaking Part 2 (tả tòa nhà nổi tiếng) & Reading Unit 10.",
+          "pitfall": "Collocation: iconic/famous/historic landmark.",
+          "examples": [
+            {
+              "en": "A well-designed museum can become an iconic landmark that attracts global visitors.",
+              "vi": "Một bảo tàng thiết kế đẹp có thể trở thành công trình biểu tượng thu hút du khách toàn cầu."
+            },
+            {
+              "en": "Citizens often oppose knocking down familiar landmarks to build shopping malls.",
+              "vi": "Người dân thường phản đối phá bỏ các công trình biểu tượng quen thuộc để xây trung tâm thương mại."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "iconic landmark",
+              "vi": "công trình biểu tượng"
+            }
+          ],
+          "synonyms": [
+            "famous building",
+            "monument"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "stand out",
+          "ipa": "/stænd aʊt/",
+          "pos": "vp",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🌟",
+          "meaning": "nổi bật hẳn lên, dễ dàng nhận thấy",
+          "example": "Its bright glass roof makes the cultural centre stand out against the grey skyline.",
+          "example_vi": "Mái kính sáng khiến trung tâm văn hóa nổi bật hẳn trên đường chân trời xám.",
+          "usage": "Trở nên cực kỳ nổi bật và khác biệt rõ rệt so với những công trình xung quanh.",
+          "ieltsUse": "Reading & Speaking Part 2 miêu tả kiến trúc độc đáo.",
+          "pitfall": "Quá khứ: stood out. Thường đi với \"from the crowd / against the skyline\".",
+          "examples": [
+            {
+              "en": "Its bright glass roof makes the cultural centre stand out against the grey skyline.",
+              "vi": "Mái kính sáng khiến trung tâm văn hóa nổi bật hẳn trên đường chân trời xám."
+            },
+            {
+              "en": "Unique architecture helps a city stand out from other modern capitals.",
+              "vi": "Kiến trúc độc đáo giúp một thành phố nổi bật so với các thủ đô hiện đại khác."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "stand out from",
+              "vi": "nổi bật hơn so với"
+            }
+          ],
+          "synonyms": [
+            "be prominent",
+            "catch the eye"
+          ],
+          "antonyms": [
+            "blend in"
+          ],
+          "family": [
+            "outstanding (adj)"
+          ]
+        },
+        {
+          "word": "knock down",
+          "ipa": "/nɒk daʊn/",
+          "pos": "vp",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🚧",
+          "meaning": "phá dỡ, đập bỏ (tòa nhà)",
+          "example": "Councils should renovate sturdy old buildings rather than knock them down.",
+          "example_vi": "Hội đồng thành phố nên cải tạo các tòa nhà cũ vững chắc thay vì phá bỏ chúng.",
+          "usage": "Phá hủy một tòa nhà cũ hoặc công trình để giải phóng mặt bằng xây mới.",
+          "ieltsUse": "Reading & Writing Task 2 (bảo tồn nhà cổ vs. phá đi xây mới).",
+          "pitfall": "Paraphrase học thuật hơn trong Writing: \"demolish\".",
+          "examples": [
+            {
+              "en": "Councils should renovate sturdy old buildings rather than knock them down.",
+              "vi": "Hội đồng thành phố nên cải tạo các tòa nhà cũ vững chắc thay vì phá bỏ chúng."
+            },
+            {
+              "en": "Cheaply built blocks often have to be knocked down after only thirty years.",
+              "vi": "Những khối nhà xây cẩu thả thường phải bị phá dỡ chỉ sau ba mươi năm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "knock down an old building",
+              "vi": "phá dỡ tòa nhà cũ"
+            }
+          ],
+          "synonyms": [
+            "demolish",
+            "pull down"
+          ],
+          "antonyms": [
+            "construct",
+            "preserve"
+          ],
+          "family": []
+        },
+        {
+          "word": "occupant",
+          "ipa": "/ˈɒk.jə.pənt/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "academic",
+          "img": "🧑‍💼",
+          "meaning": "người cư ngụ, người sử dụng tòa nhà",
+          "example": "Good natural lighting improves both the mood and productivity of building occupants.",
+          "example_vi": "Ánh sáng tự nhiên tốt cải thiện cả tâm trạng lẫn năng suất của người sử dụng tòa nhà.",
+          "usage": "Người sinh sống trong một căn nhà hoặc làm việc bên trong một tòa văn phòng.",
+          "ieltsUse": "Reading & Writing học thuật nâng cấp thay cho \"people who live/work in a building\".",
+          "pitfall": "Động từ gốc: occupy (chiếm chỗ / cư ngụ).",
+          "examples": [
+            {
+              "en": "Good natural lighting improves both the mood and productivity of building occupants.",
+              "vi": "Ánh sáng tự nhiên tốt cải thiện cả tâm trạng lẫn năng suất của người sử dụng tòa nhà."
+            },
+            {
+              "en": "Earthquake-safe exits protect occupants during emergencies.",
+              "vi": "Lối thoát hiểm chống động đất bảo vệ người bên trong tòa nhà khi khẩn cấp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "building occupants",
+              "vi": "người sống/làm việc trong tòa nhà"
+            }
+          ],
+          "synonyms": [
+            "resident",
+            "inhabitant",
+            "tenant"
+          ],
+          "antonyms": [],
+          "family": [
+            "occupy (v)"
+          ]
+        },
+        {
+          "word": "traditional",
+          "ipa": "/trəˈdɪʃ.ən.əl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🏯",
+          "meaning": "truyền thống, lâu đời",
+          "example": "Traditional Samoan houses have open sides that let cool sea breezes flow through.",
+          "example_vi": "Nhà truyền thống Samoa có các mặt mở cho gió biển mát thổi xuyên qua.",
+          "usage": "Tuân theo phong cách, kỹ thuật và tập quán đã lưu truyền qua nhiều thế hệ.",
+          "ieltsUse": "Unit 10 (so sánh kiến trúc truyền thống vs. hiện đại).",
+          "pitfall": "Trái nghĩa: modern / contemporary.",
+          "examples": [
+            {
+              "en": "Traditional Samoan houses have open sides that let cool sea breezes flow through.",
+              "vi": "Nhà truyền thống Samoa có các mặt mở cho gió biển mát thổi xuyên qua."
+            },
+            {
+              "en": "Blending traditional features with modern insulation creates comfortable homes.",
+              "vi": "Kết hợp nét truyền thống với cách nhiệt hiện đại tạo nên những ngôi nhà dễ chịu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "traditional features",
+              "vi": "đặc điểm truyền thống"
+            }
+          ],
+          "synonyms": [
+            "conventional",
+            "classic",
+            "heritage"
+          ],
+          "antonyms": [
+            "modern",
+            "contemporary"
+          ],
+          "family": [
+            "tradition (n)"
+          ]
+        },
+        {
+          "word": "old-fashioned",
+          "ipa": "/ˌəʊldˈfæʃ.ənd/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🕰️",
+          "meaning": "cũ kỹ, cổ lỗ sĩ, không hiện đại",
+          "example": "Some residents feel brick terraces look old-fashioned compared with sleek glass flats.",
+          "example_vi": "Một số cư dân thấy nhà gạch liền kề trông cũ kỹ so với căn hộ kính hiện đại.",
+          "usage": "Có kiểu dáng hoặc phương pháp thuộc về quá khứ, không còn hợp thị hiếu hiện đại.",
+          "ieltsUse": "Speaking & Writing (phân biệt sắc thái với \"traditional\" vốn tích cực/trung tính hơn).",
+          "pitfall": "Nhớ có dấu gạch ngang và đuôi \"-ed\": old-fashioned.",
+          "examples": [
+            {
+              "en": "Some residents feel brick terraces look old-fashioned compared with sleek glass flats.",
+              "vi": "Một số cư dân thấy nhà gạch liền kề trông cũ kỹ so với căn hộ kính hiện đại."
+            },
+            {
+              "en": "Even if an old-fashioned design looks simple, it can still be remarkably durable.",
+              "vi": "Dù một thiết kế cũ trông đơn giản, nó vẫn có thể bền bỉ đáng kinh ngạc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "look old-fashioned",
+              "vi": "trông lỗi thời"
+            }
+          ],
+          "synonyms": [
+            "outdated",
+            "dated"
+          ],
+          "antonyms": [
+            "modern",
+            "contemporary"
+          ],
+          "family": []
+        },
+        {
+          "word": "external surroundings",
+          "ipa": "/ɪkˈstɜː.nəl səˈraʊn.dɪŋz/",
+          "pos": "np",
+          "posVi": "Cụm danh từ học thuật",
+          "level": "B2",
+          "register": "academic",
+          "img": "🌳",
+          "meaning": "cảnh quan, môi trường bao quanh bên ngoài",
+          "example": "Thoughtful architects design homes that blend naturally with their external surroundings.",
+          "example_vi": "Các kiến trúc sư tinh tế thiết kế ngôi nhà hòa quyện tự nhiên với cảnh quan bên ngoài.",
+          "usage": "Không gian thiên nhiên, đường phố và các công trình xung quanh bên ngoài một tòa nhà.",
+          "ieltsUse": "Reading & Writing về sự hài hòa giữa tòa nhà và cảnh quan.",
+          "pitfall": "\"surroundings\" luôn ở dạng SỐ NHIỀU (có -s).",
+          "examples": [
+            {
+              "en": "Thoughtful architects design homes that blend naturally with their external surroundings.",
+              "vi": "Các kiến trúc sư tinh tế thiết kế ngôi nhà hòa quyện tự nhiên với cảnh quan bên ngoài."
+            },
+            {
+              "en": "Large windows connect indoor living rooms with the external surroundings.",
+              "vi": "Cửa sổ lớn kết nối phòng khách bên trong với không gian xung quanh bên ngoài."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "blend with external surroundings",
+              "vi": "hòa hợp với cảnh quan bên ngoài"
+            }
+          ],
+          "synonyms": [
+            "environment",
+            "setting"
+          ],
+          "antonyms": [
+            "interior"
+          ],
+          "family": [
+            "surround (v)"
+          ]
+        },
+        {
+          "word": "decorate",
+          "ipa": "/ˈdek.ə.reɪt/",
+          "pos": "v [T]",
+          "posVi": "Ngoại động từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🖌️",
+          "meaning": "trang trí, làm đẹp không gian",
+          "example": "Local artists decorated the entrance hall with colourful ceramic tiles.",
+          "example_vi": "Các nghệ sĩ địa phương trang trí sảnh vào bằng gạch gốm đầy màu sắc.",
+          "usage": "Sơn sửa hoặc bày biện nội ngoại thất để công trình trở nên bắt mắt và ấm cúng hơn.",
+          "ieltsUse": "Speaking Part 1/2 (tả căn phòng/ngôi nhà) & Reading.",
+          "pitfall": "Cấu trúc: decorate sth WITH sth (trang trí cái gì bằng thứ gì).",
+          "examples": [
+            {
+              "en": "Local artists decorated the entrance hall with colourful ceramic tiles.",
+              "vi": "Các nghệ sĩ địa phương trang trí sảnh vào bằng gạch gốm đầy màu sắc."
+            },
+            {
+              "en": "Simple wooden carvings decorate the roof beams of traditional halls.",
+              "vi": "Những họa tiết khắc gỗ giản dị trang trí dầm mái của các hội trường truyền thống."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "decorate with",
+              "vi": "trang trí bằng"
+            }
+          ],
+          "synonyms": [
+            "adorn",
+            "furnish"
+          ],
+          "antonyms": [],
+          "family": [
+            "decoration (n)",
+            "decorative (adj)"
+          ]
+        },
+        {
+          "word": "thatched",
+          "ipa": "/θætʃt/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B2",
+          "register": "academic",
+          "img": "🛖",
+          "meaning": "lợp bằng tranh/lá/rơm khô",
+          "example": "A thick thatched roof keeps the interior cool under intense tropical sunlight.",
+          "example_vi": "Mái lá lợp dày giữ cho bên trong mát mẻ dưới ánh nắng nhiệt đới gay gắt.",
+          "usage": "Có mái nhà được lợp từ thân rơm, lá cọ hoặc cỏ khô bện dày tự nhiên.",
+          "ieltsUse": "Listening Section 4 Unit 10 (kiến trúc nhà truyền thống Samoa).",
+          "pitfall": "Thường đi trong cụm \"a thatched roof / thatched cottage\".",
+          "examples": [
+            {
+              "en": "A thick thatched roof keeps the interior cool under intense tropical sunlight.",
+              "vi": "Mái lá lợp dày giữ cho bên trong mát mẻ dưới ánh nắng nhiệt đới gay gắt."
+            },
+            {
+              "en": "Local villagers regularly weave palm leaves to repair thatched roofs.",
+              "vi": "Dân làng địa phương thường đan lá cọ để sửa chữa mái lá."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "thatched roof",
+              "vi": "mái tranh/mái lá"
+            }
+          ],
+          "synonyms": [
+            "straw-roofed"
+          ],
+          "antonyms": [
+            "tiled",
+            "metal-roofed"
+          ],
+          "family": []
+        },
+        {
+          "word": "engineer",
+          "ipa": "/ˌen.dʒɪˈnɪər/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "A2",
+          "register": "neutral",
+          "img": "👷",
+          "meaning": "kỹ sư (xây dựng, kết cấu)",
+          "example": "Structural engineers test every beam to ensure the bridge can carry heavy trains.",
+          "example_vi": "Kỹ sư kết cấu kiểm tra từng dầm để đảm bảo cây cầu chịu được tàu nặng.",
+          "usage": "Người có chuyên môn thiết kế, tính toán kết cấu và giám sát xây dựng nhà cửa, cầu đường, máy móc.",
+          "ieltsUse": "Listening & Reading Unit 10.",
+          "pitfall": "Nhấn trọng âm ở âm cuối (-eer: /ˌen.dʒɪˈnɪər/).",
+          "examples": [
+            {
+              "en": "Structural engineers test every beam to ensure the bridge can carry heavy trains.",
+              "vi": "Kỹ sư kết cấu kiểm tra từng dầm để đảm bảo cây cầu chịu được tàu nặng."
+            },
+            {
+              "en": "Architects and engineers must collaborate closely on earthquake-resistant designs.",
+              "vi": "Kiến trúc sư và kỹ sư phải phối hợp chặt chẽ trong các thiết kế chống động đất."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "structural/civil engineer",
+              "vi": "kỹ sư kết cấu/xây dựng"
+            }
+          ],
+          "synonyms": [
+            "designer",
+            "builder"
+          ],
+          "antonyms": [],
+          "family": [
+            "engineering (n)"
+          ]
+        },
+        {
+          "word": "escalator",
+          "ipa": "/ˈes.kə.leɪ.tər/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🪜",
+          "meaning": "thang cuốn",
+          "example": "Transparent glass escalators on the outside of the museum offer sweeping city views.",
+          "example_vi": "Thang cuốn kính trong suốt bên ngoài bảo tàng mang lại tầm nhìn bao quát thành phố.",
+          "usage": "Cầu thang chuyển động bằng điện đưa người lên xuống giữa các tầng trong trung tâm thương mại, bảo tàng.",
+          "ieltsUse": "Reading Unit 10 (kiến trúc Trung tâm Pompidou đặt thang cuốn bên ngoài).",
+          "pitfall": "Phân biệt với \"lift / elevator\" (thang máy buồng kín).",
+          "examples": [
+            {
+              "en": "Transparent glass escalators on the outside of the museum offer sweeping city views.",
+              "vi": "Thang cuốn kính trong suốt bên ngoài bảo tàng mang lại tầm nhìn bao quát thành phố."
+            },
+            {
+              "en": "Wide escalators move large crowds smoothly between underground train platforms.",
+              "vi": "Thang cuốn rộng giúp dòng người di chuyển nhịp nhàng giữa các sân ga tàu điện ngầm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "glass escalator",
+              "vi": "thang cuốn kính"
+            }
+          ],
+          "synonyms": [
+            "moving staircase"
+          ],
+          "antonyms": [
+            "stairs",
+            "lift"
+          ],
+          "family": []
+        },
+        {
+          "word": "citizen",
+          "ipa": "/ˈsɪt.ɪ.zən/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "academic",
+          "img": "🧑",
+          "meaning": "công dân, cư dân thành phố",
+          "example": "Safe, attractive public squares improve daily life for all citizens.",
+          "example_vi": "Các quảng trường công cộng an toàn và đẹp mắt cải thiện đời sống hằng ngày cho mọi công dân.",
+          "usage": "Người dân sinh sống hợp pháp trong một thành phố hoặc quốc gia.",
+          "ieltsUse": "Paraphrase học thuật thay cho \"people\" trong Writing Task 2.",
+          "pitfall": "Collocation: ordinary/local citizens; benefit citizens.",
+          "examples": [
+            {
+              "en": "Safe, attractive public squares improve daily life for all citizens.",
+              "vi": "Các quảng trường công cộng an toàn và đẹp mắt cải thiện đời sống hằng ngày cho mọi công dân."
+            },
+            {
+              "en": "Governments have a duty to ensure basic housing is available to every citizen.",
+              "vi": "Chính phủ có trách nhiệm đảm bảo nhà ở cơ bản luôn sẵn có cho mọi công dân."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "ordinary citizens",
+              "vi": "người dân bình thường"
+            }
+          ],
+          "synonyms": [
+            "resident",
+            "inhabitant"
+          ],
+          "antonyms": [],
+          "family": [
+            "citizenship (n)"
+          ]
+        },
+        {
+          "word": "available",
+          "ipa": "/əˈveɪ.lə.bəl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "✅",
+          "meaning": "sẵn có, có thể sử dụng được",
+          "example": "Affordable flats are rarely available near major business centres.",
+          "example_vi": "Căn hộ giá phải chăng hiếm khi có sẵn gần các trung tâm thương mại lớn.",
+          "usage": "Hiện đang có sẵn để mọi người có thể mua, thuê hoặc sử dụng.",
+          "ieltsUse": "Writing Task 2 về nguồn cung nhà ở và vật liệu.",
+          "pitfall": "Chú ý chính tả: a-v-a-i-l-a-b-l-e (có \"ai\", đuôi \"-able\").",
+          "examples": [
+            {
+              "en": "Affordable flats are rarely available near major business centres.",
+              "vi": "Căn hộ giá phải chăng hiếm khi có sẵn gần các trung tâm thương mại lớn."
+            },
+            {
+              "en": "When land is scarce, architects must make clever use of every available metre.",
+              "vi": "Khi đất đai khan hiếm, kiến trúc sư phải tận dụng khéo léo từng mét sẵn có."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "readily available",
+              "vi": "luôn sẵn có"
+            }
+          ],
+          "synonyms": [
+            "accessible",
+            "obtainable"
+          ],
+          "antonyms": [
+            "unavailable",
+            "scarce"
+          ],
+          "family": [
+            "availability (n)"
+          ]
+        },
+        {
+          "word": "benefit from",
+          "ipa": "/ˈben.ɪ.fɪt frɒm/",
+          "pos": "vp",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🌱",
+          "meaning": "hưởng lợi từ điều gì",
+          "example": "Future generations will benefit from well-constructed schools and libraries built today.",
+          "example_vi": "Các thế hệ tương lai sẽ hưởng lợi từ trường học và thư viện xây bền vững hôm nay.",
+          "usage": "Nhận được sự giúp đỡ, cải thiện hoặc giá trị tích cực từ một thiết kế hay chính sách.",
+          "ieltsUse": "Writing Task 2 Unit 10 (ai hưởng lợi từ kiến trúc bền vững?).",
+          "pitfall": "Luôn dùng giới từ \"FROM\" (benefit FROM sth — KHÔNG \"benefit of/with\" ✗).",
+          "examples": [
+            {
+              "en": "Future generations will benefit from well-constructed schools and libraries built today.",
+              "vi": "Các thế hệ tương lai sẽ hưởng lợi từ trường học và thư viện xây bền vững hôm nay."
+            },
+            {
+              "en": "Low-income families benefit greatly from government housing schemes.",
+              "vi": "Các gia đình thu nhập thấp hưởng lợi lớn từ chương trình nhà ở của chính phủ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "benefit greatly from",
+              "vi": "hưởng lợi lớn từ"
+            }
+          ],
+          "synonyms": [
+            "gain from",
+            "profit from"
+          ],
+          "antonyms": [
+            "suffer from"
+          ],
+          "family": [
+            "beneficial (adj)"
+          ]
+        },
+        {
+          "word": "enjoyable / attractive",
+          "ipa": "/ɪnˈdʒɔɪ.ə.bəl/ · /əˈtræk.tɪv/",
+          "pos": "adj",
+          "posVi": "Tính từ nâng Band",
+          "level": "B1",
+          "register": "academic",
+          "img": "✨",
+          "meaning": "thú vị dễ chịu (thay fun) / thu hút đẹp mắt (thay nice)",
+          "example": "Trees and wide pavements create an attractive, enjoyable neighbourhood for families.",
+          "example_vi": "Cây xanh và vỉa hè rộng tạo nên khu dân cư đẹp mắt, dễ chịu cho các gia đình.",
+          "usage": "Cặp tính từ nâng cấp chính thức của Unit 10 giúp thay thế các từ quá sơ cấp như \"fun\" và \"nice\" trong Writing.",
+          "ieltsUse": "Writing Task 2 Unit 10 (Improving vocabulary use).",
+          "pitfall": "Đừng viết \"nice buildings\" hay \"fun spaces\" — hãy dùng \"attractive buildings\" và \"enjoyable public spaces\"!",
+          "examples": [
+            {
+              "en": "Trees and wide pavements create an attractive, enjoyable neighbourhood for families.",
+              "vi": "Cây xanh và vỉa hè rộng tạo nên khu dân cư đẹp mắt, dễ chịu cho các gia đình."
+            },
+            {
+              "en": "Long-lasting stone bridges often look far more attractive than rushed concrete blocks.",
+              "vi": "Những cây cầu đá bền vững thường trông thu hút hơn hẳn các khối bê tông xây vội."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "attractive appearance",
+              "vi": "diện mạo thu hút"
+            },
+            {
+              "phrase": "enjoyable environment",
+              "vi": "môi trường dễ chịu"
+            }
+          ],
+          "synonyms": [
+            "appealing / pleasant"
+          ],
+          "antonyms": [
+            "unattractive / unpleasant"
+          ],
+          "family": [
+            "enjoy (v)",
+            "attract (v)"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "u10-v1",
+          "type": "match",
+          "q": "Ghép cặp Paraphrase nâng Band chính thức của Unit 10 (Từ cơ bản → Từ học thuật):",
+          "pairs": [
+            [
+              "flats",
+              "apartments"
+            ],
+            [
+              "look",
+              "appearance"
+            ],
+            [
+              "rich places",
+              "wealthy areas"
+            ],
+            [
+              "wood",
+              "timber"
+            ],
+            [
+              "build",
+              "construct"
+            ]
+          ],
+          "explanation": "Bộ paraphrase cốt lõi của Unit 10 giúp nâng điểm Lexical Resource ngay lập tức."
+        },
+        {
+          "id": "u10-v2",
+          "type": "match",
+          "q": "Ghép tiếp cặp nâng cấp từ vựng cho Writing Task 2 Unit 10:",
+          "pairs": [
+            [
+              "very important",
+              "essential"
+            ],
+            [
+              "make",
+              "create"
+            ],
+            [
+              "nice",
+              "attractive"
+            ],
+            [
+              "fun",
+              "enjoyable"
+            ],
+            [
+              "demolish",
+              "knock down"
+            ]
+          ],
+          "explanation": "Tránh các từ quá đơn giản (nice, fun, very important, make) bằng attractive, enjoyable, essential, create."
+        },
+        {
+          "id": "u10-v3",
+          "type": "spot",
+          "q": "Tìm và sửa 2 bẫy kinh điển của \"accommodation\" (Chính tả & Đếm được):",
+          "s": "Growing cities need many cheap accommodations for university students.",
+          "w": 5,
+          "fix": [
+            "accommodation",
+            "accomodation",
+            "accomodations"
+          ],
+          "a": 0,
+          "explanation": "\"accommodation\" có 2 chữ c, 2 chữ m và là danh từ KHÔNG đếm được [U] (không thêm -s; nên đi với \"much / affordable accommodation\")."
+        },
+        {
+          "id": "u10-v4",
+          "type": "mcq",
+          "q": "Which sentence has ZERO spelling mistakes (Proofreading Unit 10)?",
+          "opts": [
+            "Many governments believe that their country should spend more money on durable housing.",
+            "Many goverments beleive that there contry should spend mony on housing.",
+            "Tall buildings cost more then small houses, wich is to expensive.",
+            "Citizens benifit form flexable timbers and steels."
+          ],
+          "a": 0,
+          "explanation": "8 từ hay viết sai nhất khi soát bài (Unit 10): governments (có n), believe (ie), their (sở hữu), country (ou), money (ey), than (so sánh), which (wh), too (quá mức)."
+        },
+        {
+          "id": "u10-v5",
+          "type": "fill",
+          "q": "Điền 2 từ viết ĐÚNG chính tả Unit 10 (chính phủ số nhiều & tin rằng), cách nhau dấu cách:",
+          "a": [
+            "governments believe"
+          ],
+          "explanation": "governments (g-o-v-e-r-n-m-e-n-t-s — đừng quên chữ n!) và believe (b-e-l-i-e-v-e — nhớ \"ie\")."
+        },
+        {
+          "id": "u10-v6",
+          "type": "mcq",
+          "q": "In seismic regions, engineers design ___ buildings with deep ___ and flexible ___ frames.",
+          "opts": [
+            "earthquake-resistant / foundations / timber",
+            "old-fashioned / escalators / appearance",
+            "thatched / landmarks / citizens",
+            "outdated / tower blocks / accommodation"
+          ],
+          "a": 0,
+          "explanation": "earthquake-resistant (chống động đất), foundations (nền móng), timber frames (khung gỗ)."
+        },
+        {
+          "id": "u10-v7",
+          "type": "mcq",
+          "q": "Future generations will ___ sturdy schools that blend with their ___.",
+          "opts": [
+            "benefit from / external surroundings",
+            "benefit of / external surrounding",
+            "stand out / tower blocks",
+            "knock down / wealthy areas"
+          ],
+          "a": 0,
+          "explanation": "benefit FROM sth (hưởng lợi từ) và external surroundings (luôn số nhiều có -s)."
+        },
+        {
+          "id": "u10-v8",
+          "type": "fill",
+          "q": "Sửa lỗi chính tả từ dễ nhầm (so sánh hơn \"hơn là\" và \"quá mức\"): Durable stone lasts much longer ___ cheap concrete, though it may seem ___ costly at first. (gõ 2 từ cách nhau dấu cách)",
+          "a": [
+            "than too"
+          ],
+          "explanation": "So sánh dùng \"than\" (không phải \"then\"); nghĩa \"quá mức\" dùng \"too\" (2 chữ o, không phải \"to\")."
+        }
+      ]
+    },
+    "grammar": {
+      "title": "Động từ Khuyết thiếu (Modal Verbs) & Quy tắc Dấu phẩy (Commas)",
+      "desc": "Phân biệt must/have to vs. mustn't vs. don't have to, may/might/should & đặt dấu phẩy chuẩn câu phức",
+      "theory": [
+        {
+          "heading": "1. Modal Verbs (Cambridge Grammar U13 & U14)",
+          "summary": "Động từ khuyết thiếu (`can, could, may, might, must, should` + V-inf; `have to` + V-inf) giúp diễn đạt lời khuyên, khả năng, nghĩa vụ và sắc thái học thuật tinh tế trong Writing Task 2.",
+          "rules": [
+            {
+              "label": "Khả năng / Dự đoán (Possibility) & Năng lực (Ability)",
+              "formula": "may / might / could + V-inf (có thể xảy ra — tránh khẳng định cực đoan)  |  can (hiện tại) · could (quá khứ)",
+              "good": "Cheaply built flats might deteriorate quickly, whereas stone homes can last for centuries.",
+              "bad": "Cheaply built flats might to deteriorate quickly."
+            },
+            {
+              "label": "Lời khuyên (Advice) vs. Bắt buộc (Obligation)",
+              "formula": "should + V-inf (nên)  |  must / have to + V-inf (bắt buộc phải)",
+              "good": "Governments should fund affordable housing, and builders must follow strict safety codes.",
+              "bad": "Builders must following strict safety codes."
+            },
+            {
+              "label": "Bẫy kinh điển: mustn't (CẤM) vs. don't have to (KHÔNG CẦN THIẾT)",
+              "formula": "mustn't = bị cấm tuyệt đối  ≠  don't/doesn't have to = không bắt buộc (làm cũng được)",
+              "good": "Architects mustn't ignore fire rules, though a home doesn't have to be luxurious to be safe.",
+              "bad": "A home mustn't be luxurious to be comfortable. (sai nghĩa — phải dùng doesn't have to!)"
+            }
+          ],
+          "tip": "Mẹo Cambridge Grammar U13–14: Sau modal verbs (trừ \"have to\") LUÔN là V nguyên thể không \"to\", không thêm \"-s/-ed/-ing\"."
+        },
+        {
+          "heading": "2. Punctuation — Khi nào PHẢI dùng dấu phẩy (Commas)?",
+          "summary": "Dùng đúng dấu phẩy giúp câu phức tương phản dễ đọc và giữ vững tiêu chí GRA ở Band 5–6.",
+          "rules": [
+            {
+              "label": "Sau mệnh đề trạng ngữ đứng ĐẦU câu",
+              "formula": "Although / Even though / While / Whereas / If / Unless / When / As + S + V,  S + V.",
+              "good": "Even though durable buildings cost more initially, they save money over time.",
+              "bad": "Even though durable buildings cost more initially they save money over time."
+            },
+            {
+              "label": "Trước \"but\" khi nối 2 mệnh đề độc lập",
+              "formula": "Clause 1, but Clause 2.  (Và sau từ nối đầu câu: However, / Therefore, / In conclusion,)",
+              "good": "Quickly built flats solve urgent shortages, but they often look unattractive.",
+              "bad": "Quickly built flats solve urgent shortages but, they often look unattractive."
+            }
+          ],
+          "tip": "Cảnh giác: TUYỆT ĐỐI không viết \"Although ..., but ...\" trong cùng một câu! Chỉ dùng một trong hai."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "u10-g1",
+          "type": "spot",
+          "q": "Chạm vào lỗi sai sau động từ khuyết thiếu và chọn bản sửa:",
+          "s": "City planners should to design flexible apartments that adapt to changing family needs.",
+          "w": 3,
+          "fix": [
+            "design",
+            "designing",
+            "designed"
+          ],
+          "a": 0,
+          "explanation": "Sau \"should\" dùng trực tiếp động từ nguyên thể không \"to\": \"should design\"."
+        },
+        {
+          "id": "u10-g2",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi sai nghĩa kinh điển giữa \"mustn't\" và \"don't have to\":",
+          "s": "Public housing mustn't be expensive in order to look attractive and welcoming.",
+          "w": 2,
+          "fix": [
+            "doesn't have to",
+            "cannot",
+            "must"
+          ],
+          "a": 0,
+          "explanation": "Ý câu là \"không cần thiết phải đắt\" (không phải \"bị cấm đắt\") → dùng \"doesn't have to\", không dùng \"mustn't\"."
+        },
+        {
+          "id": "u10-g3",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi dùng thừa \"but\" cùng với \"Although\":",
+          "s": "Although wooden houses are cheaper to construct, but they require regular maintenance.",
+          "w": 7,
+          "fix": [
+            "(bỏ \"but\")",
+            "however",
+            "so"
+          ],
+          "a": 0,
+          "explanation": "Trong tiếng Anh không bao giờ dùng cả \"Although/Even though\" lẫn \"but\" trong cùng một câu — bỏ \"but\" và giữ dấu phẩy."
+        },
+        {
+          "id": "u10-g4",
+          "type": "mcq",
+          "q": "Construction companies ___ cut corners on earthquake safety — it is strictly illegal.",
+          "opts": [
+            "mustn't",
+            "don't have to",
+            "might not to",
+            "shouldn't to"
+          ],
+          "a": 0,
+          "explanation": "Cấm đoán tuyệt đối (strictly illegal) → dùng \"mustn't\"."
+        },
+        {
+          "id": "u10-g5",
+          "type": "mcq",
+          "q": "Chọn câu đặt DẤU PHẨY đúng chuẩn ngữ pháp:",
+          "opts": [
+            "Whereas traditional stone homes last for centuries, cheap blocks may need repairs quickly.",
+            "Whereas traditional stone homes last for centuries cheap blocks may need repairs quickly.",
+            "Traditional stone homes cost more but, they last longer.",
+            "Even though, stone homes cost more they are very attractive."
+          ],
+          "a": 0,
+          "explanation": "Khi mệnh đề trạng ngữ (Whereas/Although/If/When...) đứng đầu câu, BẮT BUỘC có 1 dấu phẩy ngăn cách với mệnh đề chính."
+        },
+        {
+          "id": "u10-g6",
+          "type": "mcq",
+          "q": "Rapidly built housing ___ help solve homelessness today, ___ it ___ create costly repairs later.",
+          "opts": [
+            "can / but / might",
+            "can to / but / might",
+            "must / although / should",
+            "could / whereas / have to"
+          ],
+          "a": 0,
+          "explanation": "can (khả năng hiện tại), \", but\" nối 2 vế đối lập, might (dự đoán thận trọng mang sắc thái học thuật)."
+        },
+        {
+          "id": "u10-g7",
+          "type": "sort",
+          "q": "Phân loại ý nghĩa đúng của các Modal Verbs sau:",
+          "bins": [
+            "Khả năng / Dự đoán",
+            "Lời khuyên",
+            "Bắt buộc / Cấm đoán",
+            "Không cần thiết"
+          ],
+          "items": [
+            [
+              "may / might",
+              0
+            ],
+            [
+              "should",
+              1
+            ],
+            [
+              "must / mustn't",
+              2
+            ],
+            [
+              "don't have to",
+              3
+            ]
+          ],
+          "explanation": "Nắm chắc 4 nhóm sắc thái modal verbs giúp câu lập luận Task 2 chính xác và thuyết phục hơn hẳn."
+        },
+        {
+          "id": "u10-g8",
+          "type": "fill",
+          "q": "Điền 1 liên từ tương phản (gồm 2 từ, bắt đầu bằng Even...) cho câu phức: ___ durable architecture costs more initially, it reduces long-term waste.",
+          "a": [
+            "Even though"
+          ],
+          "explanation": "\"Even though + S + V, S + V\" nhấn mạnh sự tương phản mạnh mẽ hơn cả \"Although\"."
+        }
+      ]
+    },
+    "writing": {
+      "task": "task2",
+      "subType": "discuss_both",
+      "title": "Writing Task 2 · Thảo luận 2 Quan điểm + Ý kiến (Discuss Both Views)",
+      "minWords": 250,
+      "timeMins": 40,
+      "prompt": "Some people think that buildings should be designed to last a long time, while others believe it is more important to provide quick and cheap accommodation. Discuss both these views and give your own opinion.",
+      "visual": null,
+      "analysis": [
+        {
+          "label": "1. Xác định đủ 3 yêu cầu đề bài",
+          "detail": "(1) Phân tích quan điểm A: xây bền vững lâu dài (an toàn, tiết kiệm sửa chữa, giữ di sản & giảm rác xây dựng). (2) Phân tích quan điểm B: xây nhanh và rẻ (giải quyết gấp thiếu nhà ở, vừa túi tiền người trẻ/thu nhập thấp). (3) Nêu rõ quan điểm cá nhân."
+        },
+        {
+          "label": "2. Bố cục 4 đoạn chuẩn Discuss Both Views",
+          "detail": "Intro (paraphrase 2 quan điểm + nêu quan điểm cá nhân) → Body 1 (Quan điểm bạn ít nghiêng về hơn: xây nhanh & rẻ) → Body 2 (Quan điểm bạn ủng hộ: xây bền vững lâu dài + lập luận bảo vệ) → Conclusion."
+        },
+        {
+          "label": "3. Từ nối tương phản & Modal verbs Unit 10",
+          "detail": "Dùng chuẩn Even though / Although / While / Whereas (kèm dấu phẩy đúng!), kết hợp should / must / might / can để lập luận tinh tế."
+        },
+        {
+          "label": "4. Bước Proofreading bắt buộc (3 phút cuối)",
+          "detail": "Soát các từ hay sai: accommodation [U], governments, their, country, money, believe, than, which, too, và dấu phẩy câu phức."
+        }
+      ],
+      "outlineExercises": [
+        {
+          "id": "u10-w1",
+          "type": "sort",
+          "q": "Phân loại các lập luận sau thuộc về \"Xây nhanh & rẻ\" hay \"Xây bền vững lâu dài\":",
+          "bins": [
+            "Xây nhanh & rẻ (View A)",
+            "Xây bền vững lâu dài (View B)"
+          ],
+          "items": [
+            [
+              "Đáp ứng khẩn cấp tình trạng thiếu nhà ở khi dân số đô thị tăng vọt",
+              0
+            ],
+            [
+              "Giảm chi phí sửa chữa và tránh rác thải xây dựng do phải phá dỡ sớm",
+              1
+            ],
+            [
+              "Tạo ra căn hộ giá phải chăng cho gia đình trẻ và sinh viên",
+              0
+            ],
+            [
+              "Bảo vệ an toàn người ở trước thiên tai và tạo công trình biểu tượng bền đẹp",
+              1
+            ]
+          ],
+          "explanation": "Mỗi quan điểm có 2 luận điểm chắc chắn sẽ giúp cả 2 đoạn thân bài cân đối và giàu chiều sâu."
+        },
+        {
+          "id": "u10-w2",
+          "type": "mcq",
+          "q": "Câu mở bài nào ĐẠT CHUẨN nhất cho dạng Discuss both views + Opinion?",
+          "opts": [
+            "While some argue that cities should focus on constructing quick, affordable housing, others believe durability must come first. In my view, although urgent housing needs matter, long-lasting design is far wiser overall.",
+            "I think durable buildings are very nice and cheap flats are bad.",
+            "Buildings are made of steel, timber, and concrete in many countries around the world.",
+            "Although quick housing is cheap, but durable buildings are better."
+          ],
+          "a": 0,
+          "explanation": "Mở bài xuất sắc giới thiệu ĐỦ cả 2 quan điểm bằng \"While...\" và chốt rõ quan điểm cá nhân ngay lập tức (không mắc lỗi \"Although... but\")."
+        },
+        {
+          "id": "u10-w3",
+          "type": "mcq",
+          "q": "Câu nào dùng từ nối tương phản + Modal verbs ĐÚNG ngữ pháp nhất?",
+          "opts": [
+            "Even though low-cost blocks can house residents quickly, they might require expensive repairs within a few decades.",
+            "Even though low-cost blocks can to house residents quickly, but they might repairs.",
+            "Whereas low-cost blocks house residents quickly they mustn't be luxurious.",
+            "Low-cost blocks can house residents quickly however they look old-fashioned."
+          ],
+          "a": 0,
+          "explanation": "Chuẩn dấu phẩy sau mệnh đề Even though, chuẩn modal + V-inf (\"can house\", \"might require\")."
+        },
+        {
+          "id": "u10-w4",
+          "type": "order",
+          "q": "Sắp xếp 4 đoạn chuẩn cho bài Writing Task 2 dạng Discuss Both Views + Opinion:",
+          "steps": [
+            "Introduction: Paraphrase 2 quan điểm đối lập và nêu rõ lập trường cá nhân",
+            "Body 1: Phân tích lý do một số người ủng hộ xây nhà nhanh & rẻ (giải quyết thiếu chỗ ở, vừa túi tiền)",
+            "Body 2: Phân tích lý do xây bền vững lâu dài quan trọng hơn + khẳng định quan điểm cá nhân",
+            "Conclusion: Tóm tắt 2 góc nhìn và chốt lại ưu tiên chất lượng bền vững kết hợp hiệu quả chi phí"
+          ],
+          "explanation": "Đặt quan điểm bạn ủng hộ ở Body 2 ngay trước Kết bài tạo hiệu ứng thuyết phục mạnh nhất."
+        }
+      ],
+      "modelAnswer": {
+        "wordCount": 274,
+        "paragraphs": [
+          {
+            "role": "Introduction (Paraphrase 2 quan điểm + Ý kiến)",
+            "text": "As urban populations grow rapidly, people disagree over whether new buildings should be constructed to last for generations or built quickly and cheaply to supply immediate accommodation. While I understand the urgent need for affordable housing, I believe that prioritising durability and quality is far more beneficial in the long run.",
+            "highlights": [
+              {
+                "phrase": "constructed to last for generations ... supply immediate accommodation",
+                "note": "Paraphrase học thuật chuẩn Unit 10 (build→construct, accommodation [U])."
+              },
+              {
+                "phrase": "While I understand ..., I believe that",
+                "note": "Đặt dấu phẩy chuẩn sau mệnh đề While và chốt rõ quan điểm."
+              }
+            ]
+          },
+          {
+            "role": "Body 1 (Quan điểm 1: Xây nhanh & rẻ)",
+            "text": "On the one hand, supporters of fast, low-cost construction point out that many cities face severe housing shortages. When thousands of workers and students move to urban centres each year, governments must provide affordable apartments quickly so that ordinary citizens are not priced out of the city. Moreover, modern prefabricated materials mean that simple tower blocks do not have to be luxurious in order to offer basic comfort.",
+            "highlights": [
+              {
+                "phrase": "governments must provide affordable apartments",
+                "note": "Dùng đúng chính tả \"governments\", paraphrase \"flats→apartments\" và modal \"must\"."
+              },
+              {
+                "phrase": "do not have to be luxurious",
+                "note": "Dùng chuẩn \"do not have to\" (không cần thiết) thay vì nhầm sang \"mustn't\"."
+              }
+            ]
+          },
+          {
+            "role": "Body 2 (Quan điểm 2: Xây bền vững + Bảo vệ lập trường)",
+            "text": "On the other hand, I strongly support designing buildings that can endure for many decades. Even though durable building materials such as steel, stone, and quality timber cost more initially, they save a country enormous money on repairs and prevent structures from being knocked down prematurely. Furthermore, solid foundations and earthquake-resistant designs protect occupants during natural disasters, while attractive, flexible architecture creates enjoyable neighbourhoods that enrich a city's appearance.",
+            "highlights": [
+              {
+                "phrase": "Even though durable building materials ... cost more initially, they save",
+                "note": "Câu phức tương phản chuẩn dấu phẩy + paraphrase \"wood→timber\"."
+              },
+              {
+                "phrase": "earthquake-resistant designs protect occupants",
+                "note": "Cụm từ chuyên ngành đắt giá của Unit 10."
+              },
+              {
+                "phrase": "attractive, flexible architecture creates enjoyable neighbourhoods",
+                "note": "Thay hoàn toàn \"nice/fun/make\" bằng \"attractive/enjoyable/create\"."
+              }
+            ]
+          },
+          {
+            "role": "Conclusion (Kết bài)",
+            "text": "In conclusion, whereas quick and cheap housing can relieve short-term pressure, poorly built structures may become costly and unsafe later. Therefore, planners should invest in well-constructed, lasting buildings that serve both present and future citizens.",
+            "highlights": [
+              {
+                "phrase": "whereas ... can relieve ..., ... may become",
+                "note": "Kết hợp liên từ tương phản + cặp modal \"can / may\" cực chuẩn Band 6.0."
+              }
+            ]
+          }
+        ]
+      },
+      "checklist": [
+        "Đạt tối thiểu 250 từ và thảo luận CẢ 2 quan điểm + nêu rõ quan điểm cá nhân?",
+        "Vận dụng đa dạng Modal verbs (should, must, can, might, do not have to) không nhầm mustn't vs. don't have to?",
+        "Đặt dấu phẩy chính xác sau mệnh đề Even though / Although / While / Whereas ở đầu câu và trước \"but\"?",
+        "Đã nâng cấp từ vựng Unit 10 (apartments, appearance, timber, construct, attractive, enjoyable, accommodation [U])?",
+        "Đã soát chính tả 8 từ hay sai nhất (governments, their, country, money, believe, than, which, too)?"
+      ]
+    },
+    "boss": {
+      "title": "Boss Fight Unit 10 (Building Design · Final Boss)",
+      "desc": "10 câu tổng hợp Paraphrase Kiến trúc · Modal Verbs · Dấu phẩy · Proofreading & Discuss Both Views",
+      "passRate": 0.7,
+      "items": [
+        {
+          "id": "u10-b1",
+          "type": "mcq",
+          "q": "Câu nào phân biệt ĐÚNG giữa \"mustn't\" và \"don't have to\"?",
+          "opts": [
+            "A house doesn't have to be huge to feel comfortable, but it mustn't break safety laws.",
+            "A house mustn't be huge to feel comfortable, and it doesn't have to break laws.",
+            "Builders don't have to follow earthquake rules — it is forbidden.",
+            "Architects mustn't to ignore local surroundings."
+          ],
+          "a": 0,
+          "explanation": "doesn't have to = không cần thiết; mustn't = bị cấm."
+        },
+        {
+          "id": "u10-b2",
+          "type": "mcq",
+          "q": "Cặp Paraphrase nâng Band nào ĐÚNG chuẩn Unit 10?",
+          "opts": [
+            "wood → timber · look → appearance · build → construct",
+            "wood → steel · look → escalator · build → knock down",
+            "flats → foundations · rich places → thatched",
+            "nice → outdated · fun → stressful"
+          ],
+          "a": 0,
+          "explanation": "wood→timber, look→appearance, build→construct là 3 cặp paraphrase đắt giá của Unit 10."
+        },
+        {
+          "id": "u10-b3",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi ngữ pháp thừa từ trong câu phức tương phản:",
+          "s": "Even though steel frames are costly, but they make tall towers safer.",
+          "w": 6,
+          "fix": [
+            "(bỏ \"but\")",
+            "however",
+            "whereas"
+          ],
+          "a": 0,
+          "explanation": "Không dùng cả \"Even though\" lẫn \"but\" trong cùng một câu."
+        },
+        {
+          "id": "u10-b4",
+          "type": "fill",
+          "q": "Điền đúng chính tả từ không đếm được (chỗ ở · 13 chữ cái, 2 chữ c & 2 chữ m): The city needs affordable ___.",
+          "a": [
+            "accommodation"
+          ],
+          "explanation": "a-c-c-o-m-m-o-d-a-t-i-o-n [U] — không bao giờ thêm -s."
+        },
+        {
+          "id": "u10-b5",
+          "type": "mcq",
+          "q": "Câu nào đặt DẤU PHẨY đúng 100%?",
+          "opts": [
+            "Although quick flats are cheaper, they often need repairs sooner.",
+            "Although quick flats are cheaper they often need repairs sooner.",
+            "Quick flats are cheaper but, they need repairs sooner.",
+            "However quick flats are cheaper, they look plain."
+          ],
+          "a": 0,
+          "explanation": "Có dấu phẩy sau mệnh đề Although đầu câu; trước \"but\" (không phải sau \"but\"); sau \"However,\"."
+        },
+        {
+          "id": "u10-b6",
+          "type": "fill",
+          "q": "Sửa 2 lỗi chính tả kinh điển (của họ & quốc gia): Citizens want ___ ___ to invest in durable public housing. (gõ 2 từ cách nhau dấu cách)",
+          "a": [
+            "their country"
+          ],
+          "explanation": "their (sở hữu, không phải there) và country (có chữ o-u)."
+        },
+        {
+          "id": "u10-b7",
+          "type": "mcq",
+          "q": "Mẹo Sentence Stress 3 (Pronunciation Unit 10 — Showing a contrast): Trong câu \"I prefer TRADITIONAL houses, not MODERN ones\", ta nhấn mạnh từ nào để làm rõ sự tương phản?",
+          "opts": [
+            "Cặp từ đối lập: TRADITIONAL và MODERN",
+            "Chỉ nhấn từ \"I\" và \"not\"",
+            "Đọc nhỏ cặp từ đối lập đi",
+            "Chỉ nhấn từ \"ones\""
+          ],
+          "a": 0,
+          "explanation": "Khi tạo tương phản trong Speaking, nhấn rõ 2 từ mang nghĩa đối lập (traditional ↔ modern) giúp câu nói tự nhiên và giàu biểu cảm."
+        },
+        {
+          "id": "u10-b8",
+          "type": "mcq",
+          "q": "Từ nào đồng nghĩa với \"demolish\" (phá dỡ tòa nhà)?",
+          "opts": [
+            "knock down",
+            "stand out",
+            "benefit from",
+            "turn on"
+          ],
+          "a": 0,
+          "explanation": "knock down = demolish (phá dỡ công trình)."
+        },
+        {
+          "id": "u10-b9",
+          "type": "mcq",
+          "q": "Trong câu \"Earthquake-resistant buildings ___ protect thousands of occupants\", modal verb nào diễn đạt khả năng mạnh mẽ tự nhiên nhất?",
+          "opts": [
+            "can",
+            "can to",
+            "mustn't",
+            "have"
+          ],
+          "a": 0,
+          "explanation": "can + V-inf (có thể bảo vệ); không bao giờ viết \"can to\"."
+        },
+        {
+          "id": "u10-b10",
+          "type": "mcq",
+          "q": "Với đề Task 2 \"Discuss both these views and give your own opinion\", cấu trúc nào đảm bảo không mất điểm TR?",
+          "opts": [
+            "Bàn đầy đủ cả 2 quan điểm ở 2 đoạn thân bài VÀ nêu rõ quan điểm cá nhân nhất quán ở Mở bài, Thân bài & Kết bài",
+            "Chỉ bàn quan điểm mình thích và bỏ qua quan điểm kia",
+            "Bàn cả 2 quan điểm nhưng không nói mình ủng hộ bên nào",
+            "Viết ngắn dưới 200 từ bằng gạch đầu dòng"
+          ],
+          "a": 0,
+          "explanation": "Discuss both views + Opinion bắt buộc có đủ 3 thành phần: View A, View B, và Own Opinion rõ ràng."
+        }
+      ]
+    }
+  }
+}

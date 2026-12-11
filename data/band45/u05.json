@@ -1,0 +1,1919 @@
+{
+  "schemaVersion": 1,
+  "courseId": "complete-ielts-4-5",
+  "id": "u05",
+  "num": 5,
+  "title": "Animal world",
+  "vi": "Thế giới Động vật",
+  "em": "🐝",
+  "targetBand": "4.0–5.0",
+  "sources": [
+    "Complete IELTS 4–5 SB+WB U5",
+    "Cambridge Grammar U7 & U19",
+    "Cambridge Vocab U9"
+  ],
+  "lesson": {
+    "vocabulary": {
+      "title": "Từ vựng Động vật, Môi trường sống & Xu hướng",
+      "desc": "Từ vựng sinh thái, di cư, cụm động từ và từ miêu tả tăng/giảm",
+      "lessonName": "Complete IELTS 4–5 · Unit 5: Animal world",
+      "cards": [
+        {
+          "word": "migrate",
+          "ipa": "/maɪˈɡreɪt/",
+          "pos": "v [I]",
+          "posVi": "Nội động từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🦅",
+          "meaning": "di cư (theo mùa)",
+          "example": "Millions of songbirds migrate south before the freezing winter arrives.",
+          "example_vi": "Hàng triệu loài chim hót di cư về phương nam trước khi mùa đông giá rét tới.",
+          "usage": "Diễn tả loài chim, cá hoặc động vật di chuyển đường dài từ vùng này sang vùng khác theo mùa để tìm thức ăn hoặc sinh sản.",
+          "ieltsUse": "Reading & Listening về động vật hoang dã; Writing/Speaking về thiên nhiên.",
+          "pitfall": "Không nhầm với \"emigrate\" (người rời quê hương định cư lâu dài) — động vật luôn dùng \"migrate\".",
+          "examples": [
+            {
+              "en": "Millions of songbirds migrate south before the freezing winter arrives.",
+              "vi": "Hàng triệu loài chim hót di cư về phương nam trước khi mùa đông giá rét tới."
+            },
+            {
+              "en": "Whales migrate thousands of kilometres between feeding and breeding waters.",
+              "vi": "Cá voi di cư hàng nghìn km giữa vùng kiếm ăn và vùng sinh sản."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "migrate south/north",
+              "vi": "di cư về phương nam/bắc"
+            },
+            {
+              "phrase": "seasonal migration",
+              "vi": "sự di cư theo mùa"
+            }
+          ],
+          "synonyms": [
+            "travel seasonally",
+            "relocate"
+          ],
+          "antonyms": [
+            "stay",
+            "settle"
+          ],
+          "family": [
+            "migration (n)",
+            "migratory (adj)"
+          ]
+        },
+        {
+          "word": "habitat",
+          "ipa": "/ˈhæb.ɪ.tæt/",
+          "pos": "n [C, U]",
+          "posVi": "Danh từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🌿",
+          "meaning": "môi trường sống tự nhiên",
+          "example": "Rapid farming expansion has destroyed the natural habitat of many wild bees.",
+          "example_vi": "Việc mở rộng nông nghiệp nhanh chóng đã phá hủy môi trường sống tự nhiên của nhiều loài ong hoang dã.",
+          "usage": "Nơi sinh sống tự nhiên của một loài động vật hoặc thực vật cụ thể (rừng, thảo nguyên, rạn san hô).",
+          "ieltsUse": "Rất hay gặp trong IELTS Reading & Writing Task 2 về bảo tồn thiên nhiên.",
+          "pitfall": "Phân biệt với \"habit\" (thói quen) — lỗi chính tả cực phổ biến ở Band 4–5.",
+          "examples": [
+            {
+              "en": "Rapid farming expansion has destroyed the natural habitat of many wild bees.",
+              "vi": "Việc mở rộng nông nghiệp nhanh chóng đã phá hủy môi trường sống tự nhiên của nhiều loài ong hoang dã."
+            },
+            {
+              "en": "Protecting coastal wetlands preserves vital habitats for seabirds.",
+              "vi": "Bảo vệ vùng đất ngập nước ven biển gìn giữ môi trường sống thiết yếu cho chim biển."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "natural habitat",
+              "vi": "môi trường sống tự nhiên"
+            },
+            {
+              "phrase": "loss of habitat",
+              "vi": "mất môi trường sống"
+            }
+          ],
+          "synonyms": [
+            "natural environment",
+            "home"
+          ],
+          "antonyms": [],
+          "family": [
+            "inhabit (v)",
+            "inhabitant (n)"
+          ]
+        },
+        {
+          "word": "species",
+          "ipa": "/ˈspiː.ʃiːz/",
+          "pos": "n [C]",
+          "posVi": "Danh từ (số ít = số nhiều)",
+          "level": "B1",
+          "register": "academic",
+          "img": "🦎",
+          "meaning": "loài (sinh vật)",
+          "example": "Scientists estimate that dozens of insect species live in a single woodland.",
+          "example_vi": "Các nhà khoa học ước tính hàng chục loài côn trùng sống trong một khu rừng nhỏ.",
+          "usage": "Một nhóm sinh vật có đặc điểm chung và có thể sinh sản cùng nhau.",
+          "ieltsUse": "Từ khóa cốt lõi của mọi bài Reading/Writing chủ đề Animal World.",
+          "pitfall": "Số ít và số nhiều ĐỀU viết là \"species\" (a rare species / many rare species) — KHÔNG bỏ \"-s\" thành \"specie\" ✗.",
+          "examples": [
+            {
+              "en": "Scientists estimate that dozens of insect species live in a single woodland.",
+              "vi": "Các nhà khoa học ước tính hàng chục loài côn trùng sống trong một khu rừng nhỏ."
+            },
+            {
+              "en": "Strict hunting bans helped an endangered species recover quickly.",
+              "vi": "Lệnh cấm săn bắn nghiêm ngặt giúp một loài có nguy cơ tuyệt chủng phục hồi nhanh."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "endangered species",
+              "vi": "loài có nguy cơ tuyệt chủng"
+            },
+            {
+              "phrase": "native species",
+              "vi": "loài bản địa"
+            }
+          ],
+          "synonyms": [
+            "kind",
+            "breed",
+            "type"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "wildlife",
+          "ipa": "/ˈwaɪld.laɪf/",
+          "pos": "n [U]",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🦊",
+          "meaning": "động thực vật hoang dã",
+          "example": "Plastic waste in rivers poses a direct threat to local wildlife.",
+          "example_vi": "Rác thải nhựa trên sông đe dọa trực tiếp đến động thực vật hoang dã địa phương.",
+          "usage": "Các loài chim, thú và thực vật sống tự nhiên ngoài môi trường hoang dã, không do con người nuôi.",
+          "ieltsUse": "Reading, Listening & Writing Task 2 về môi trường và bảo vệ động vật.",
+          "pitfall": "Danh từ KHÔNG đếm được [U] — không thêm \"-s\" (\"wildlifes\" ✗) và luôn chia động từ số ít.",
+          "examples": [
+            {
+              "en": "Plastic waste in rivers poses a direct threat to local wildlife.",
+              "vi": "Rác thải nhựa trên sông đe dọa trực tiếp đến động thực vật hoang dã địa phương."
+            },
+            {
+              "en": "National parks provide safe spaces where wildlife can breed undisturbed.",
+              "vi": "Vườn quốc gia tạo không gian an toàn để động vật hoang dã sinh sản yên ổn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "protect wildlife",
+              "vi": "bảo vệ động vật hoang dã"
+            },
+            {
+              "phrase": "wildlife reserve",
+              "vi": "khu bảo tồn thiên nhiên"
+            }
+          ],
+          "synonyms": [
+            "wild animals",
+            "fauna"
+          ],
+          "antonyms": [
+            "domestic animals"
+          ],
+          "family": []
+        },
+        {
+          "word": "colony",
+          "ipa": "/ˈkɒl.ə.ni/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "academic",
+          "img": "🐝",
+          "meaning": "đàn, bầy (ong, kiến, chim cánh cụt)",
+          "example": "A single honeybee colony can contain more than forty thousand insects.",
+          "example_vi": "Một đàn ong mật duy nhất có thể chứa hơn bốn mươi nghìn cá thể.",
+          "usage": "Một nhóm lớn động vật hoặc côn trùng cùng loài sống chung và tổ chức cùng nhau tại một địa điểm.",
+          "ieltsUse": "Từ khóa trực tiếp trong đề Writing Task 1 Unit 5 (bee colonies).",
+          "pitfall": "Số nhiều đổi -y thành -ies: colony → colonies.",
+          "examples": [
+            {
+              "en": "A single honeybee colony can contain more than forty thousand insects.",
+              "vi": "Một đàn ong mật duy nhất có thể chứa hơn bốn mươi nghìn cá thể."
+            },
+            {
+              "en": "The number of commercial bee colonies fell sharply between 1970 and 2010.",
+              "vi": "Số lượng đàn ong nuôi thương mại đã giảm mạnh từ năm 1970 đến 2010."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "bee colony",
+              "vi": "đàn ong"
+            },
+            {
+              "phrase": "breeding colony",
+              "vi": "đàn sinh sản"
+            }
+          ],
+          "synonyms": [
+            "group",
+            "swarm",
+            "community"
+          ],
+          "antonyms": [],
+          "family": [
+            "colonise (v)"
+          ]
+        },
+        {
+          "word": "beehive",
+          "ipa": "/ˈbiː.haɪv/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🍯",
+          "meaning": "tổ ong (nhân tạo hoặc tự nhiên)",
+          "example": "Farmers place wooden beehives near fruit orchards to help pollinate blossoms.",
+          "example_vi": "Nông dân đặt các thùng ong bằng gỗ gần vườn cây ăn quả để giúp thụ phấn cho hoa.",
+          "usage": "Chiếc thùng hoặc tổ nơi ong mật sinh sống và tạo mật.",
+          "ieltsUse": "Reading & Task 1 Unit 5 về sản xuất mật ong.",
+          "pitfall": "Viết liền 1 từ \"beehive\" (số nhiều: beehives).",
+          "examples": [
+            {
+              "en": "Farmers place wooden beehives near fruit orchards to help pollinate blossoms.",
+              "vi": "Nông dân đặt các thùng ong bằng gỗ gần vườn cây ăn quả để giúp thụ phấn cho hoa."
+            },
+            {
+              "en": "Cold springs can reduce honey stores inside each beehive.",
+              "vi": "Mùa xuân lạnh có thể làm giảm lượng mật dự trữ trong mỗi tổ ong."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "wooden beehive",
+              "vi": "thùng ong gỗ"
+            },
+            {
+              "phrase": "keep beehives",
+              "vi": "nuôi thùng ong"
+            }
+          ],
+          "synonyms": [
+            "hive"
+          ],
+          "antonyms": [],
+          "family": [
+            "bee (n)"
+          ]
+        },
+        {
+          "word": "agricultural land",
+          "ipa": "/ˌæɡ.rɪˈkʌl.tʃər.əl lænd/",
+          "pos": "np [U]",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B1",
+          "register": "academic",
+          "img": "🌾",
+          "meaning": "đất nông nghiệp",
+          "example": "Expanding highways has converted large areas of agricultural land into concrete.",
+          "example_vi": "Việc mở rộng đường cao tốc đã biến nhiều diện tích đất nông nghiệp thành bê tông.",
+          "usage": "Khu vực đất được sử dụng hoặc phù hợp cho trồng trọt và chăn nuôi.",
+          "ieltsUse": "Reading & Writing Task 2 về đô thị hóa thu hẹp đất canh tác.",
+          "pitfall": "\"land\" là danh từ không đếm được → không dùng \"an agricultural land\" ✗.",
+          "examples": [
+            {
+              "en": "Expanding highways has converted large areas of agricultural land into concrete.",
+              "vi": "Việc mở rộng đường cao tốc đã biến nhiều diện tích đất nông nghiệp thành bê tông."
+            },
+            {
+              "en": "Healthy soil is essential for productive agricultural land.",
+              "vi": "Đất màu mỡ là yếu tố thiết yếu cho đất nông nghiệp năng suất cao."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "fertile agricultural land",
+              "vi": "đất nông nghiệp màu mỡ"
+            }
+          ],
+          "synonyms": [
+            "farmland"
+          ],
+          "antonyms": [
+            "urban area"
+          ],
+          "family": [
+            "agriculture (n)"
+          ]
+        },
+        {
+          "word": "farmland",
+          "ipa": "/ˈfɑːm.lænd/",
+          "pos": "n [U]",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🚜",
+          "meaning": "đất canh tác, đất trang trại",
+          "example": "Birds that nest on open farmland often struggle when chemicals are sprayed.",
+          "example_vi": "Các loài chim làm tổ trên đất trang trại rộng thường gặp khó khăn khi hóa chất bị phun.",
+          "usage": "Đất dùng để trồng cây lương thực hoặc chăn thả gia súc.",
+          "ieltsUse": "Paraphrase trực tiếp cho \"agricultural land\" trong Reading/Writing.",
+          "pitfall": "Không đếm được [U] — luôn dùng \"much farmland / a large amount of farmland\".",
+          "examples": [
+            {
+              "en": "Birds that nest on open farmland often struggle when chemicals are sprayed.",
+              "vi": "Các loài chim làm tổ trên đất trang trại rộng thường gặp khó khăn khi hóa chất bị phun."
+            },
+            {
+              "en": "Flooding damaged thousands of hectares of lowland farmland.",
+              "vi": "Lũ lụt làm hư hại hàng nghìn hecta đất canh tác vùng trũng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "open farmland",
+              "vi": "đất canh tác rộng mở"
+            }
+          ],
+          "synonyms": [
+            "agricultural land"
+          ],
+          "antonyms": [],
+          "family": [
+            "farm (n/v)"
+          ]
+        },
+        {
+          "word": "grassland",
+          "ipa": "/ˈɡræs.lænd/",
+          "pos": "n [U, C]",
+          "posVi": "Danh từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🌾",
+          "meaning": "đồng cỏ, thảo nguyên",
+          "example": "Wild herds travel across the African grassland in search of fresh shoots.",
+          "example_vi": "Các đàn thú hoang di chuyển qua thảo nguyên châu Phi để tìm chồi cỏ non.",
+          "usage": "Vùng đất rộng lớn chủ yếu phủ cỏ tự nhiên, ít cây thân gỗ lớn.",
+          "ieltsUse": "Reading & Listening về môi trường sống động vật.",
+          "pitfall": "Chú ý viết liền thành 1 từ \"grassland\".",
+          "examples": [
+            {
+              "en": "Wild herds travel across the African grassland in search of fresh shoots.",
+              "vi": "Các đàn thú hoang di chuyển qua thảo nguyên châu Phi để tìm chồi cỏ non."
+            },
+            {
+              "en": "Converting grassland into factories reduces native bird populations.",
+              "vi": "Biến đồng cỏ thành nhà máy làm suy giảm số lượng chim bản địa."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "vast grassland",
+              "vi": "thảo nguyên rộng lớn"
+            }
+          ],
+          "synonyms": [
+            "meadow",
+            "plain",
+            "savannah"
+          ],
+          "antonyms": [
+            "forest",
+            "desert"
+          ],
+          "family": []
+        },
+        {
+          "word": "ecology",
+          "ipa": "/iˈkɒl.ə.dʒi/",
+          "pos": "n [U]",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "img": "🌍",
+          "meaning": "sinh thái học, hệ sinh thái",
+          "example": "Oil spills can disrupt marine ecology for several decades.",
+          "example_vi": "Sự cố tràn dầu có thể phá vỡ hệ sinh thái biển trong nhiều thập kỷ.",
+          "usage": "Mối quan hệ giữa các sinh vật sống với môi trường xung quanh hoặc ngành khoa học nghiên cứu mối quan hệ này.",
+          "ieltsUse": "Reading học thuật & Writing Task 2 về môi trường.",
+          "pitfall": "Không đếm được [U], không thêm \"-s\". Tính từ là \"ecological\".",
+          "examples": [
+            {
+              "en": "Oil spills can disrupt marine ecology for several decades.",
+              "vi": "Sự cố tràn dầu có thể phá vỡ hệ sinh thái biển trong nhiều thập kỷ."
+            },
+            {
+              "en": "She studied desert ecology to understand how reptiles survive extreme heat.",
+              "vi": "Cô ấy nghiên cứu sinh thái học sa mạc để hiểu cách loài bò sát sống sót dưới cái nóng khắc nghiệt."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "marine ecology",
+              "vi": "sinh thái biển"
+            },
+            {
+              "phrase": "delicate ecology",
+              "vi": "hệ sinh thái mong manh"
+            }
+          ],
+          "synonyms": [
+            "ecosystem"
+          ],
+          "antonyms": [],
+          "family": [
+            "ecological (adj)",
+            "ecologist (n)"
+          ]
+        },
+        {
+          "word": "pesticide",
+          "ipa": "/ˈpes.tɪ.saɪd/",
+          "pos": "n [C, U]",
+          "posVi": "Danh từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🧪",
+          "meaning": "thuốc trừ sâu",
+          "example": "Heavy pesticide use is considered a major cause of declining bee numbers.",
+          "example_vi": "Sử dụng nhiều thuốc trừ sâu được coi là nguyên nhân chính khiến số lượng ong suy giảm.",
+          "usage": "Hóa chất dùng trong nông nghiệp để tiêu diệt côn trùng gây hại mùa màng.",
+          "ieltsUse": "Reading & Writing về suy giảm đàn ong và ô nhiễm nông nghiệp.",
+          "pitfall": "Có thể dùng không đếm được (chemical pesticide) hoặc số nhiều (pesticides) khi nói chung các loại.",
+          "examples": [
+            {
+              "en": "Heavy pesticide use is considered a major cause of declining bee numbers.",
+              "vi": "Sử dụng nhiều thuốc trừ sâu được coi là nguyên nhân chính khiến số lượng ong suy giảm."
+            },
+            {
+              "en": "Organic farms grow vegetables without spraying synthetic pesticides.",
+              "vi": "Các trang trại hữu cơ trồng rau mà không phun thuốc trừ sâu tổng hợp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "spray pesticides",
+              "vi": "phun thuốc trừ sâu"
+            },
+            {
+              "phrase": "pesticide-free",
+              "vi": "không thuốc trừ sâu"
+            }
+          ],
+          "synonyms": [
+            "insecticide",
+            "farm chemical"
+          ],
+          "antonyms": [],
+          "family": [
+            "pest (n)"
+          ]
+        },
+        {
+          "word": "poison",
+          "ipa": "/ˈpɔɪ.zən/",
+          "pos": "n [C, U] / v",
+          "posVi": "Danh từ / Động từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "☠️",
+          "meaning": "chất độc / đầu độc",
+          "example": "Some brightly coloured frogs carry strong poison in their skin for defence.",
+          "example_vi": "Một số loài ếch màu sắc sặc sỡ mang chất độc mạnh trên da để tự vệ.",
+          "usage": "Chất có thể gây bệnh hoặc giết chết sinh vật nếu xâm nhập vào cơ thể.",
+          "ieltsUse": "Reading về chuỗi thức ăn, côn trùng có độc và ô nhiễm nước.",
+          "pitfall": "Phân biệt danh từ \"poison\" và tính từ \"poisonous\" (có độc).",
+          "examples": [
+            {
+              "en": "Some brightly coloured frogs carry strong poison in their skin for defence.",
+              "vi": "Một số loài ếch màu sắc sặc sỡ mang chất độc mạnh trên da để tự vệ."
+            },
+            {
+              "en": "Industrial waste can poison underground water supplies.",
+              "vi": "Chất thải công nghiệp có thể đầu độc nguồn nước ngầm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "deadly poison",
+              "vi": "chất độc chết người"
+            },
+            {
+              "phrase": "poisonous snake",
+              "vi": "rắn độc"
+            }
+          ],
+          "synonyms": [
+            "toxin",
+            "venom"
+          ],
+          "antonyms": [
+            "antidote"
+          ],
+          "family": [
+            "poisonous (adj)"
+          ]
+        },
+        {
+          "word": "soil",
+          "ipa": "/sɔɪl/",
+          "pos": "n [U]",
+          "posVi": "Danh từ không đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🪴",
+          "meaning": "đất trồng, lớp đất mặt",
+          "example": "Earthworms keep garden soil healthy by allowing air and rainwater to pass through.",
+          "example_vi": "Giun đất giữ cho đất vườn khỏe mạnh bằng cách giúp không khí và nước mưa thấm qua.",
+          "usage": "Lớp đất trên cùng nơi cây cối mọc rễ và hấp thụ chất dinh dưỡng.",
+          "ieltsUse": "Reading về nông nghiệp, xói mòn và hệ sinh thái.",
+          "pitfall": "Danh từ không đếm được khi nói chung (\"rich soil\", không dùng \"a soil\" ✗).",
+          "examples": [
+            {
+              "en": "Earthworms keep garden soil healthy by allowing air and rainwater to pass through.",
+              "vi": "Giun đất giữ cho đất vườn khỏe mạnh bằng cách giúp không khí và nước mưa thấm qua."
+            },
+            {
+              "en": "Without tree roots, heavy rain washes away fertile topsoil.",
+              "vi": "Không có rễ cây, mưa lớn cuốn trôi lớp đất mặt màu mỡ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "fertile soil",
+              "vi": "đất màu mỡ"
+            },
+            {
+              "phrase": "soil erosion",
+              "vi": "xói mòn đất"
+            }
+          ],
+          "synonyms": [
+            "earth",
+            "ground"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "near-extinction",
+          "ipa": "/ˌnɪər ɪkˈstɪŋk.ʃən/",
+          "pos": "n [U]",
+          "posVi": "Danh từ không đếm được",
+          "level": "B2",
+          "register": "academic",
+          "img": "🦏",
+          "meaning": "tình trạng gần tuyệt chủng",
+          "example": "Overfishing pushed several whale populations to near-extinction in the twentieth century.",
+          "example_vi": "Đánh bắt quá mức đã đẩy nhiều quần thể cá voi đến bờ vực tuyệt chủng trong thế kỷ 20.",
+          "usage": "Trạng thái khi một loài sinh vật hiếm đến mức có nguy cơ biến mất hoàn toàn trong tương lai gần.",
+          "ieltsUse": "Reading & Writing Task 2 về bảo tồn các loài quý hiếm.",
+          "pitfall": "Dùng với động từ: bring a species to near-extinction / recover from near-extinction.",
+          "examples": [
+            {
+              "en": "Overfishing pushed several whale populations to near-extinction in the twentieth century.",
+              "vi": "Đánh bắt quá mức đã đẩy nhiều quần thể cá voi đến bờ vực tuyệt chủng trong thế kỷ 20."
+            },
+            {
+              "en": "Conservation laws saved the mountain gorilla from near-extinction.",
+              "vi": "Luật bảo tồn đã cứu khỉ đột núi khỏi nguy cơ tuyệt chủng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "save from near-extinction",
+              "vi": "cứu khỏi nguy cơ tuyệt chủng"
+            }
+          ],
+          "synonyms": [
+            "brink of extinction"
+          ],
+          "antonyms": [
+            "recovery",
+            "survival"
+          ],
+          "family": [
+            "extinct (adj)",
+            "extinction (n)"
+          ]
+        },
+        {
+          "word": "hostile environment",
+          "ipa": "/ˈhɒs.taɪl ɪnˈvaɪ.rən.mənt/",
+          "pos": "np [C]",
+          "posVi": "Cụm danh từ",
+          "level": "B2",
+          "register": "academic",
+          "img": "❄️",
+          "meaning": "môi trường khắc nghiệt, thù địch",
+          "example": "Penguins possess thick feathers that help them survive in a hostile environment.",
+          "example_vi": "Chim cánh cụt có bộ lông dày giúp chúng sống sót trong môi trường khắc nghiệt.",
+          "usage": "Nơi có thời tiết hoặc điều kiện sống cực kỳ khó khăn, nguy hiểm cho sinh vật tồn tại.",
+          "ieltsUse": "Reading về động vật vùng cực, sa mạc hoặc đại dương sâu.",
+          "pitfall": "Trọng âm rơi vào âm đầu của \"hostile\" (/ˈhɒs.taɪl/).",
+          "examples": [
+            {
+              "en": "Penguins possess thick feathers that help them survive in a hostile environment.",
+              "vi": "Chim cánh cụt có bộ lông dày giúp chúng sống sót trong môi trường khắc nghiệt."
+            },
+            {
+              "en": "Few plants can grow in the hostile environment of an arid desert.",
+              "vi": "Rất ít loài cây sống được trong môi trường khắc nghiệt của sa mạc khô cằn."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "survive in a hostile environment",
+              "vi": "sống sót trong môi trường khắc nghiệt"
+            }
+          ],
+          "synonyms": [
+            "harsh habitat",
+            "extreme conditions"
+          ],
+          "antonyms": [
+            "mild climate"
+          ],
+          "family": [
+            "hostility (n)"
+          ]
+        },
+        {
+          "word": "harmless",
+          "ipa": "/ˈhɑːm.ləs/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🦋",
+          "meaning": "vô hại",
+          "example": "Although the lizard looks frightening, it is completely harmless to humans.",
+          "example_vi": "Dù con thằn lằn trông đáng sợ, nó hoàn toàn vô hại với con người.",
+          "usage": "Không có khả năng hoặc không có xu hướng gây tổn thương hay thiệt hại.",
+          "ieltsUse": "Reading & Listening về động vật dễ gây hiểu nhầm (nhện, ong, rắn không độc).",
+          "pitfall": "Đuôi \"-less\" nghĩa là \"không có\", trái nghĩa với \"harmful\" (có hại).",
+          "examples": [
+            {
+              "en": "Although the lizard looks frightening, it is completely harmless to humans.",
+              "vi": "Dù con thằn lằn trông đáng sợ, nó hoàn toàn vô hại với con người."
+            },
+            {
+              "en": "Most garden spiders are harmless and help control mosquitoes.",
+              "vi": "Hầu hết nhện vườn đều vô hại và giúp kiểm soát muỗi."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "completely harmless",
+              "vi": "hoàn toàn vô hại"
+            },
+            {
+              "phrase": "harmless to humans",
+              "vi": "vô hại với con người"
+            }
+          ],
+          "synonyms": [
+            "safe",
+            "benign"
+          ],
+          "antonyms": [
+            "harmful",
+            "dangerous"
+          ],
+          "family": [
+            "harm (n/v)",
+            "harmful (adj)"
+          ]
+        },
+        {
+          "word": "risky",
+          "ipa": "/ˈrɪs.ki/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "⚠️",
+          "meaning": "mạo hiểm, đầy rủi ro",
+          "example": "Crossing open roads is extremely risky for slow-moving tortoises.",
+          "example_vi": "Băng qua đường lớn cực kỳ rủi ro đối với các loài rùa di chuyển chậm.",
+          "usage": "Nguy hiểm vì rất có thể xảy ra điều xấu hoặc thất bại.",
+          "ieltsUse": "Reading & Speaking về hành vi săn mồi, di cư hoặc quyết định cuộc sống.",
+          "pitfall": "So sánh hơn: riskier (đổi -y → -ier), không viết \"more risky\" trong văn chuẩn ngắn gọn.",
+          "examples": [
+            {
+              "en": "Crossing open roads is extremely risky for slow-moving tortoises.",
+              "vi": "Băng qua đường lớn cực kỳ rủi ro đối với các loài rùa di chuyển chậm."
+            },
+            {
+              "en": "Migrating without enough body fat is a risky journey for young birds.",
+              "vi": "Di cư khi chưa đủ mỡ dự trữ là hành trình đầy rủi ro cho chim non."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a risky journey",
+              "vi": "chuyến đi đầy rủi ro"
+            }
+          ],
+          "synonyms": [
+            "dangerous",
+            "hazardous"
+          ],
+          "antonyms": [
+            "safe",
+            "secure"
+          ],
+          "family": [
+            "risk (n/v)"
+          ]
+        },
+        {
+          "word": "estimate",
+          "ipa": "/ˈes.tɪ.meɪt/",
+          "pos": "v [T] / n",
+          "posVi": "Động từ / Danh từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "📏",
+          "meaning": "ước tính, ước lượng",
+          "example": "Biologists estimate that fewer than five thousand snow leopards remain in the wild.",
+          "example_vi": "Các nhà sinh học ước tính còn chưa tới năm nghìn con báo tuyết ngoài tự nhiên.",
+          "usage": "Đưa ra con số gần đúng về số lượng, kích thước hoặc chi phí dựa trên dữ liệu sẵn có.",
+          "ieltsUse": "Reading khoa học & Writing Task 1 khi nói về số liệu xấp xỉ.",
+          "pitfall": "Phân biệt động từ đọc /-meɪt/ và danh từ đọc /-mət/.",
+          "examples": [
+            {
+              "en": "Biologists estimate that fewer than five thousand snow leopards remain in the wild.",
+              "vi": "Các nhà sinh học ước tính còn chưa tới năm nghìn con báo tuyết ngoài tự nhiên."
+            },
+            {
+              "en": "It is difficult to estimate the exact number of insects in a rainforest.",
+              "vi": "Rất khó để ước lượng chính xác số lượng côn trùng trong rừng mưa."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "estimate that + S + V",
+              "vi": "ước tính rằng"
+            },
+            {
+              "phrase": "rough estimate",
+              "vi": "ước tính sơ bộ"
+            }
+          ],
+          "synonyms": [
+            "calculate roughly",
+            "approximate"
+          ],
+          "antonyms": [
+            "measure exactly"
+          ],
+          "family": [
+            "estimation (n)",
+            "underestimate (v/n)"
+          ]
+        },
+        {
+          "word": "underestimate",
+          "ipa": "/ˌʌn.dərˈes.tɪ.meɪt/",
+          "pos": "v / n [C]",
+          "posVi": "Động từ / Danh từ",
+          "level": "B2",
+          "register": "academic",
+          "img": "📉",
+          "meaning": "đánh giá thấp, ước tính thấp hơn thực tế",
+          "example": "Early surveys turned out to be an underestimate of the true whale population.",
+          "example_vi": "Các khảo sát ban đầu hóa ra là sự ước tính thấp hơn quần thể cá voi thực tế.",
+          "usage": "Đoán một con số, mức độ hoặc khả năng thấp hơn so với thực tế.",
+          "ieltsUse": "Reading học thuật & Writing Task 2 về rủi ro môi trường.",
+          "pitfall": "Viết liền 1 từ, không có dấu gạch ngang.",
+          "examples": [
+            {
+              "en": "Early surveys turned out to be an underestimate of the true whale population.",
+              "vi": "Các khảo sát ban đầu hóa ra là sự ước tính thấp hơn quần thể cá voi thực tế."
+            },
+            {
+              "en": "Never underestimate how quickly pollution can damage a river.",
+              "vi": "Đừng bao giờ đánh giá thấp tốc độ ô nhiễm hủy hoại một dòng sông."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "underestimate the impact",
+              "vi": "đánh giá thấp tác động"
+            }
+          ],
+          "synonyms": [
+            "underrate"
+          ],
+          "antonyms": [
+            "overestimate"
+          ],
+          "family": [
+            "estimate (v/n)"
+          ]
+        },
+        {
+          "word": "observe",
+          "ipa": "/əbˈzɜːv/",
+          "pos": "v [T]",
+          "posVi": "Ngoại động từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🔭",
+          "meaning": "quan sát kỹ lưỡng",
+          "example": "Researchers spent six months observing how dolphins cooperate while hunting.",
+          "example_vi": "Các nhà nghiên cứu dành sáu tháng quan sát cách cá heo hợp tác khi săn mồi.",
+          "usage": "Theo dõi ai đó hoặc điều gì đó một cách cẩn thận để học hỏi hoặc thu thập dữ liệu khoa học.",
+          "ieltsUse": "Reading nghiên cứu động vật & Listening về chuyến đi thực địa.",
+          "pitfall": "Trang trọng và học thuật hơn \"watch\" trong IELTS.",
+          "examples": [
+            {
+              "en": "Researchers spent six months observing how dolphins cooperate while hunting.",
+              "vi": "Các nhà nghiên cứu dành sáu tháng quan sát cách cá heo hợp tác khi săn mồi."
+            },
+            {
+              "en": "Visitors can observe rare waterbirds quietly from the wooden shelter.",
+              "vi": "Du khách có thể lặng lẽ quan sát các loài chim nước quý từ chòi gỗ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "observe closely",
+              "vi": "quan sát kỹ"
+            },
+            {
+              "phrase": "observe behaviour",
+              "vi": "quan sát hành vi"
+            }
+          ],
+          "synonyms": [
+            "watch carefully",
+            "monitor"
+          ],
+          "antonyms": [
+            "ignore"
+          ],
+          "family": [
+            "observation (n)",
+            "observer (n)"
+          ]
+        },
+        {
+          "word": "spot",
+          "ipa": "/spɒt/",
+          "pos": "v [T]",
+          "posVi": "Ngoại động từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "👀",
+          "meaning": "phát hiện ra, nhìn thấy bất ngờ",
+          "example": "From the hilltop, our guide spotted a golden eagle circling above the valley.",
+          "example_vi": "Từ đỉnh đồi, hướng dẫn viên phát hiện một con đại bàng vàng đang lượn trên thung lũng.",
+          "usage": "Nhận ra hoặc nhìn thấy ai đó/con vật nào đó, đặc biệt khi chúng khó thấy hoặc ở xa.",
+          "ieltsUse": "Reading & Listening về du lịch thiên nhiên và theo dõi động vật.",
+          "pitfall": "Quá khứ nhân đôi phụ âm: spot → spotted (không viết \"spoted\" ✗).",
+          "examples": [
+            {
+              "en": "From the hilltop, our guide spotted a golden eagle circling above the valley.",
+              "vi": "Từ đỉnh đồi, hướng dẫn viên phát hiện một con đại bàng vàng đang lượn trên thung lũng."
+            },
+            {
+              "en": "It takes sharp eyes to spot camouflaged insects on tree bark.",
+              "vi": "Cần đôi mắt tinh tường để phát hiện côn trùng ngụy trang trên vỏ cây."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "spot wildlife",
+              "vi": "phát hiện thú hoang"
+            },
+            {
+              "phrase": "easy to spot",
+              "vi": "dễ nhận ra"
+            }
+          ],
+          "synonyms": [
+            "notice",
+            "detect",
+            "catch sight of"
+          ],
+          "antonyms": [
+            "miss",
+            "overlook"
+          ],
+          "family": []
+        },
+        {
+          "word": "indicate",
+          "ipa": "/ˈɪn.dɪ.keɪt/",
+          "pos": "v [T]",
+          "posVi": "Ngoại động từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "📊",
+          "meaning": "chỉ ra, cho thấy",
+          "example": "The two charts clearly indicate that honey production fell alongside colony numbers.",
+          "example_vi": "Hai biểu đồ chỉ rõ rằng sản lượng mật ong giảm cùng với số lượng đàn ong.",
+          "usage": "Cho thấy điều gì đó tồn tại, đúng hoặc đang xảy ra (thường đi với dữ liệu/biểu đồ).",
+          "ieltsUse": "Động từ thay thế cực chuẩn cho \"show\" trong Writing Task 1 và Reading.",
+          "pitfall": "Cấu trúc: data/chart indicates that + S + V (KHÔNG viết \"indicate about\" ✗).",
+          "examples": [
+            {
+              "en": "The two charts clearly indicate that honey production fell alongside colony numbers.",
+              "vi": "Hai biểu đồ chỉ rõ rằng sản lượng mật ong giảm cùng với số lượng đàn ong."
+            },
+            {
+              "en": "Tracks in the mud indicate that deer visited the stream overnight.",
+              "vi": "Dấu chân trên bùn cho thấy hươu đã tới suối vào ban đêm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "clearly indicate that",
+              "vi": "chỉ rõ rằng"
+            }
+          ],
+          "synonyms": [
+            "show",
+            "suggest",
+            "reveal"
+          ],
+          "antonyms": [
+            "hide"
+          ],
+          "family": [
+            "indication (n)",
+            "indicator (n)"
+          ]
+        },
+        {
+          "word": "pattern",
+          "ipa": "/ˈpæt.ən/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "academic",
+          "img": "🔁",
+          "meaning": "quy luật, mô hình lặp lại, hoa văn",
+          "example": "Climate change is altering traditional weather patterns across both hemispheres.",
+          "example_vi": "Biến đổi khí hậu đang làm thay đổi các quy luật thời tiết truyền thống ở cả hai bán cầu.",
+          "usage": "Cách thức diễn ra thường xuyên, lặp lại của một hiện tượng (thời tiết, di cư, dữ liệu).",
+          "ieltsUse": "Reading & Writing Task 1 khi tổng hợp xu hướng lặp lại theo mùa.",
+          "pitfall": "Chú ý 2 chữ t: \"pattern\" (không viết \"patern\" ✗).",
+          "examples": [
+            {
+              "en": "Climate change is altering traditional weather patterns across both hemispheres.",
+              "vi": "Biến đổi khí hậu đang làm thay đổi các quy luật thời tiết truyền thống ở cả hai bán cầu."
+            },
+            {
+              "en": "Scientists tracked the migration pattern of seabirds using tiny GPS tags.",
+              "vi": "Các nhà khoa học theo dõi quy luật di cư của chim biển bằng thẻ GPS siêu nhỏ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "weather pattern",
+              "vi": "quy luật thời tiết"
+            },
+            {
+              "phrase": "follow a pattern",
+              "vi": "tuân theo một quy luật"
+            }
+          ],
+          "synonyms": [
+            "trend",
+            "regularity",
+            "design"
+          ],
+          "antonyms": [
+            "chaos"
+          ],
+          "family": []
+        },
+        {
+          "word": "shift",
+          "ipa": "/ʃɪft/",
+          "pos": "v [I, T] / n",
+          "posVi": "Động từ / Danh từ",
+          "level": "B2",
+          "register": "academic",
+          "img": "🔄",
+          "meaning": "dịch chuyển, thay đổi hướng/vị trí",
+          "example": "As ocean temperatures rise, some fish populations shift toward cooler northern waters.",
+          "example_vi": "Khi nhiệt độ đại dương tăng, một số quần thể cá dịch chuyển về vùng biển lạnh phía bắc.",
+          "usage": "Thay đổi dần vị trí, hướng đi hoặc trọng tâm từ điểm này sang điểm khác.",
+          "ieltsUse": "Reading về biến đổi khí hậu & Writing Task 1/2.",
+          "pitfall": "Khác với \"ship\" (con tàu) — chú ý âm cuối /ft/.",
+          "examples": [
+            {
+              "en": "As ocean temperatures rise, some fish populations shift toward cooler northern waters.",
+              "vi": "Khi nhiệt độ đại dương tăng, một số quần thể cá dịch chuyển về vùng biển lạnh phía bắc."
+            },
+            {
+              "en": "There has been a noticeable shift toward eco-friendly farming methods.",
+              "vi": "Đã có sự dịch chuyển rõ rệt sang các phương pháp canh tác thân thiện môi trường."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "shift toward",
+              "vi": "dịch chuyển về phía"
+            },
+            {
+              "phrase": "a major shift",
+              "vi": "sự thay đổi lớn"
+            }
+          ],
+          "synonyms": [
+            "change",
+            "move",
+            "alter"
+          ],
+          "antonyms": [
+            "remain fixed"
+          ],
+          "family": []
+        },
+        {
+          "word": "extend",
+          "ipa": "/ɪkˈstend/",
+          "pos": "v [I, T]",
+          "posVi": "Động từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "↔️",
+          "meaning": "kéo dài, trải rộng ra",
+          "example": "The coastal nature reserve extends for forty kilometres along the bay.",
+          "example_vi": "Khu bảo tồn thiên nhiên ven biển trải dài bốn mươi km dọc theo vịnh.",
+          "usage": "Vươn dài ra một khoảng cách hoặc kéo dài thêm về thời gian.",
+          "ieltsUse": "Reading về địa lý, bản đồ, phạm vi sinh sống của loài vật.",
+          "pitfall": "Phân biệt \"extend\" (kéo dài diện tích/thời gian) với \"expand\" (phình to quy mô/số lượng).",
+          "examples": [
+            {
+              "en": "The coastal nature reserve extends for forty kilometres along the bay.",
+              "vi": "Khu bảo tồn thiên nhiên ven biển trải dài bốn mươi km dọc theo vịnh."
+            },
+            {
+              "en": "Tree roots can extend deep underground in search of moisture.",
+              "vi": "Rễ cây có thể vươn sâu dưới lòng đất để tìm hơi ẩm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "extend for + khoảng cách",
+              "vi": "trải dài bao nhiêu km"
+            }
+          ],
+          "synonyms": [
+            "stretch",
+            "reach",
+            "lengthen"
+          ],
+          "antonyms": [
+            "shorten",
+            "shrink"
+          ],
+          "family": [
+            "extension (n)",
+            "extensive (adj)"
+          ]
+        },
+        {
+          "word": "hemisphere",
+          "ipa": "/ˈhem.ɪ.sfɪər/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "B2",
+          "register": "academic",
+          "img": "🌐",
+          "meaning": "bán cầu (Bắc bán cầu / Nam bán cầu)",
+          "example": "Many shorebirds spend summer in the Northern Hemisphere before flying south.",
+          "example_vi": "Nhiều loài chim ven biển trải qua mùa hè ở Bắc bán cầu trước khi bay về nam.",
+          "usage": "Một nửa của Trái Đất (thường là Northern Hemisphere hoặc Southern Hemisphere).",
+          "ieltsUse": "Reading về di cư động vật và mùa màng trái ngược nhau giữa hai bán cầu.",
+          "pitfall": "Chú ý chính tả: hemi- + sphere (ph đọc là /f/).",
+          "examples": [
+            {
+              "en": "Many shorebirds spend summer in the Northern Hemisphere before flying south.",
+              "vi": "Nhiều loài chim ven biển trải qua mùa hè ở Bắc bán cầu trước khi bay về nam."
+            },
+            {
+              "en": "Winter in the Southern Hemisphere occurs during June and July.",
+              "vi": "Mùa đông ở Nam bán cầu diễn ra vào tháng Sáu và tháng Bảy."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "the Northern Hemisphere",
+              "vi": "Bắc bán cầu"
+            },
+            {
+              "phrase": "the Southern Hemisphere",
+              "vi": "Nam bán cầu"
+            }
+          ],
+          "synonyms": [
+            "half of the globe"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "source of food",
+          "ipa": "/sɔːs əv fuːd/",
+          "pos": "np [C]",
+          "posVi": "Cụm danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🍎",
+          "meaning": "nguồn thức ăn",
+          "example": "Wildflowers provide an essential source of food for honeybees in spring.",
+          "example_vi": "Hoa dại cung cấp nguồn thức ăn thiết yếu cho ong mật vào mùa xuân.",
+          "usage": "Thứ mà con người hoặc động vật dùng để ăn và duy trì sự sống.",
+          "ieltsUse": "Reading & Writing chủ đề chuỗi thức ăn và bảo tồn.",
+          "pitfall": "Không nhầm chính tả \"source\" (nguồn) với \"sauce\" (nước sốt)!",
+          "examples": [
+            {
+              "en": "Wildflowers provide an essential source of food for honeybees in spring.",
+              "vi": "Hoa dại cung cấp nguồn thức ăn thiết yếu cho ong mật vào mùa xuân."
+            },
+            {
+              "en": "Melting sea ice threatens the main source of food for Arctic seals.",
+              "vi": "Băng biển tan đe dọa nguồn thức ăn chính của hải cẩu Bắc Cực."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "main source of food",
+              "vi": "nguồn thức ăn chính"
+            },
+            {
+              "phrase": "reliable food source",
+              "vi": "nguồn thức ăn ổn định"
+            }
+          ],
+          "synonyms": [
+            "food supply",
+            "nourishment"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "get rid of",
+          "ipa": "/ɡet rɪd əv/",
+          "pos": "vp",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🧹",
+          "meaning": "loại bỏ, tống khứ cái gì gây khó chịu",
+          "example": "Farmers sometimes use natural predators to get rid of crop-eating insects.",
+          "example_vi": "Nông dân đôi khi dùng thiên địch tự nhiên để loại bỏ côn trùng ăn hoa màu.",
+          "usage": "Làm cho thứ gì đó phiền toái, có hại hoặc không mong muốn biến mất hoàn toàn.",
+          "ieltsUse": "Reading & Speaking về diệt sâu bệnh, giảm rác thải.",
+          "pitfall": "Luôn đủ 3 từ \"get rid of\" + Danh từ (không bỏ \"of\" ✗).",
+          "examples": [
+            {
+              "en": "Farmers sometimes use natural predators to get rid of crop-eating insects.",
+              "vi": "Nông dân đôi khi dùng thiên địch tự nhiên để loại bỏ côn trùng ăn hoa màu."
+            },
+            {
+              "en": "It takes years to get rid of toxic chemicals from polluted rivers.",
+              "vi": "Phải mất nhiều năm để loại bỏ hóa chất độc hại khỏi sông bị ô nhiễm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "get rid of pests",
+              "vi": "diệt sâu hại"
+            },
+            {
+              "phrase": "get rid of waste",
+              "vi": "loại bỏ rác thải"
+            }
+          ],
+          "synonyms": [
+            "eliminate",
+            "remove"
+          ],
+          "antonyms": [
+            "keep",
+            "retain"
+          ],
+          "family": []
+        }
+      ],
+      "exercises": [
+        {
+          "id": "u05-v1",
+          "type": "match",
+          "q": "Ghép từ vựng chủ đề Động vật & Sinh thái Unit 5 với nghĩa tiếng Việt chuẩn:",
+          "pairs": [
+            [
+              "migrate",
+              "di cư theo mùa"
+            ],
+            [
+              "habitat",
+              "môi trường sống tự nhiên"
+            ],
+            [
+              "colony",
+              "đàn / bầy (ong, kiến)"
+            ],
+            [
+              "pesticide",
+              "thuốc trừ sâu"
+            ],
+            [
+              "near-extinction",
+              "tình trạng gần tuyệt chủng"
+            ]
+          ],
+          "explanation": "Bộ 5 từ khóa xương sống của Unit 5: migrate (di cư), habitat (môi trường sống), colony (đàn), pesticide (thuốc trừ sâu), near-extinction (gần tuyệt chủng)."
+        },
+        {
+          "id": "u05-v2",
+          "type": "match",
+          "q": "Ghép cặp Paraphrase học thuật cho Reading & Writing Task 1 Unit 5:",
+          "pairs": [
+            [
+              "rise / increase",
+              "go up"
+            ],
+            [
+              "fall / decrease",
+              "drop"
+            ],
+            [
+              "agricultural land",
+              "farmland"
+            ],
+            [
+              "indicate",
+              "show / suggest"
+            ],
+            [
+              "get rid of",
+              "remove / eliminate"
+            ]
+          ],
+          "explanation": "Trong Reading và Task 1, việc luân phiên rise/increase/go up và fall/drop/decrease giúp bài viết đa dạng từ vựng (tiêu chí LR)."
+        },
+        {
+          "id": "u05-v3",
+          "type": "mcq",
+          "q": "Cutting down rainforests destroys the natural ___ of thousands of rare ___.",
+          "opts": [
+            "habitat / species",
+            "habit / specie",
+            "beehive / wildlifes",
+            "soil / colonys"
+          ],
+          "a": 0,
+          "explanation": "habitat (môi trường sống — khác với habit: thói quen); species giữ nguyên dạng ở cả số ít lẫn số nhiều."
+        },
+        {
+          "id": "u05-v4",
+          "type": "mcq",
+          "q": "Heavy ___ spraying on farms can harm honeybee ___ and reduce honey output.",
+          "opts": [
+            "pesticide / colonies",
+            "ecology / archives",
+            "hemisphere / patterns",
+            "grassland / beehives"
+          ],
+          "a": 0,
+          "explanation": "pesticide (thuốc trừ sâu) ảnh hưởng trực tiếp tới bee colonies (đàn ong — số nhiều đổi -y → -ies)."
+        },
+        {
+          "id": "u05-v5",
+          "type": "mcq",
+          "q": "Although the spider looks scary, it is completely ___ to humans.",
+          "opts": [
+            "harmless",
+            "risky",
+            "hostile",
+            "poisonous"
+          ],
+          "a": 0,
+          "explanation": "harmless (vô hại) phù hợp với mạch tương phản \"Although ... looks scary\"."
+        },
+        {
+          "id": "u05-v6",
+          "type": "fill",
+          "q": "Điền 1 động từ (quan sát kỹ): Scientists spent months ___ing how whales feed in cold waters. (gõ dạng nguyên thể)",
+          "a": [
+            "observe"
+          ],
+          "explanation": "observe (quan sát kỹ lưỡng) — động từ học thuật phổ biến trong Reading khoa học."
+        },
+        {
+          "id": "u05-v7",
+          "type": "sort",
+          "q": "Phân loại động từ miêu tả xu hướng cho Writing Task 1 (Tăng vs. Giảm):",
+          "bins": [
+            "Tăng (Up)",
+            "Giảm (Down)"
+          ],
+          "items": [
+            [
+              "rise",
+              0
+            ],
+            [
+              "drop",
+              1
+            ],
+            [
+              "increase",
+              0
+            ],
+            [
+              "fall",
+              1
+            ],
+            [
+              "go up",
+              0
+            ],
+            [
+              "decrease",
+              1
+            ]
+          ],
+          "explanation": "Nhóm tăng: rise, go up, increase. Nhóm giảm: fall, drop, decrease."
+        },
+        {
+          "id": "u05-v8",
+          "type": "fill",
+          "q": "Điền từ đúng chính tả (nguồn thức ăn — không nhầm với nước sốt): Wildflowers are a vital ___ of food for bees.",
+          "a": [
+            "source"
+          ],
+          "explanation": "source (nguồn — s-o-u-r-c-e), tránh nhầm chính tả với \"sauce\" (nước sốt)."
+        }
+      ]
+    },
+    "grammar": {
+      "title": "Danh từ Đếm được / Không đếm được & Giới từ thời gian",
+      "desc": "Phân biệt [C] vs [U], lượng từ many/much/number/amount & giới từ in/on/between/from/during/over",
+      "theory": [
+        {
+          "heading": "1. Countable [C] & Uncountable [U] Nouns (Cambridge Grammar U7)",
+          "summary": "Lỗi thêm \"-s\" hoặc dùng \"a/an/many\" cho danh từ không đếm được là một trong những lỗi bị trừ điểm nặng nhất ở IELTS Band 4–5.",
+          "rules": [
+            {
+              "label": "Danh từ đếm được [C]",
+              "formula": "Dùng a/an, có số nhiều (-s/-es), đi với: many · a few / few · a large number of",
+              "good": "A large number of bee colonies disappeared, leaving few hives in the valley.",
+              "bad": "A large amount of bee colonies disappeared, leaving little hives."
+            },
+            {
+              "label": "Danh từ không đếm được [U]",
+              "formula": "KHÔNG a/an, KHÔNG số nhiều (động từ luôn số ít), đi với: much · a little / little · a large amount of",
+              "good": "A large amount of research shows that air pollution harms wildlife.",
+              "bad": "Many researches show that air pollutions harm wildlifes."
+            },
+            {
+              "label": "11 danh từ [U] hay dùng sai nhất trong IELTS",
+              "formula": "advice · behaviour · education · equipment · information · knowledge · pollution · research · stuff · traffic · work",
+              "good": "The report provides useful information and practical advice on farming.",
+              "bad": "The report provides useful informations and an advice on farming."
+            }
+          ],
+          "tip": "Mẹo nhớ nhanh: Đếm được → NUMBER (số lượng) & MANY/FEW. Không đếm được → AMOUNT (khối lượng/lượng) & MUCH/LITTLE."
+        },
+        {
+          "heading": "2. Giới từ trong cụm thời gian (Prepositions in time phrases)",
+          "summary": "Dùng chuẩn cặp giới từ thời gian giúp câu mô tả xu hướng Writing Task 1 chính xác tuyệt đối.",
+          "rules": [
+            {
+              "label": "in / on / at",
+              "formula": "in + tháng/năm/mùa (in July, in 2010, in winter) · on + ngày/thứ (on 5 May, on Monday)",
+              "good": "Rainfall in Dubai is highest in February and drops to zero in summer.",
+              "bad": "Rainfall in Dubai is highest on February and drops in Monday."
+            },
+            {
+              "label": "between ... and ...  vs.  from ... to ...",
+              "formula": "between 1970 AND 2010 (KHÔNG viết between 1970 to 2010) · from 1970 TO 2010",
+              "good": "Honey production fell from 130,000 tonnes to 70,000 tonnes between 1970 and 2010.",
+              "bad": "Honey production fell between 1970 to 2010."
+            },
+            {
+              "label": "over vs. during",
+              "formula": "over a 40-year period (suốt cả giai đoạn) · during the summer / during the 1990s (trong một phần thời gian)",
+              "good": "Colony numbers declined steadily over the 40-year period, especially during the 1990s.",
+              "bad": "Colony numbers declined steadily during 40 years period."
+            }
+          ],
+          "tip": "Cảnh giác cặp lai ghép sai kinh điển: tuyệt đối không trộn \"between ... to ...\" hoặc \"from ... and ...\"!"
+        }
+      ],
+      "exercises": [
+        {
+          "id": "u05-g1",
+          "type": "spot",
+          "q": "Chạm vào từ sai và chọn cách sửa đúng (Danh từ không đếm được):",
+          "s": "Scientists collected many useful informations about whale migration patterns.",
+          "w": 4,
+          "fix": [
+            "information",
+            "an information",
+            "informative"
+          ],
+          "a": 0,
+          "explanation": "\"information\" là danh từ không đếm được [U] — không bao giờ thêm \"-s\" (và nên đi với \"much / a lot of\" thay cho \"many\")."
+        },
+        {
+          "id": "u05-g2",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi lượng từ đi với danh từ đếm được:",
+          "s": "A large amount of wild species live in tropical forests.",
+          "w": 2,
+          "fix": [
+            "number",
+            "much",
+            "little"
+          ],
+          "a": 0,
+          "explanation": "\"species\" đếm được → phải dùng \"a large number of\", không dùng \"a large amount of\" (chỉ dành cho [U])."
+        },
+        {
+          "id": "u05-g3",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi cặp giới từ thời gian kinh điển trong Task 1:",
+          "s": "Bee colonies dropped steadily between 1970 to 2010 in the US.",
+          "w": 6,
+          "fix": [
+            "and",
+            "until",
+            "for"
+          ],
+          "a": 0,
+          "explanation": "Cặp cố định: \"between ... and ...\" (hoặc \"from ... to ...\"). Không bao giờ viết \"between ... to ...\"."
+        },
+        {
+          "id": "u05-g4",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi danh từ không đếm được [U]:",
+          "s": "The new lab bought an expensive equipment to study insect behaviour.",
+          "w": 4,
+          "fix": [
+            "some",
+            "many",
+            "a few"
+          ],
+          "a": 0,
+          "explanation": "\"equipment\" là danh từ không đếm được [U] — không dùng \"an equipment\", dùng \"some equipment\" hoặc \"a piece of equipment\"."
+        },
+        {
+          "id": "u05-g5",
+          "type": "sort",
+          "q": "Phân loại các danh từ IELTS hay gặp sau vào nhóm Đếm được [C] hoặc Không đếm được [U]:",
+          "bins": [
+            "Đếm được [C]",
+            "Không đếm được [U]"
+          ],
+          "items": [
+            [
+              "advice",
+              1
+            ],
+            [
+              "colony",
+              0
+            ],
+            [
+              "research",
+              1
+            ],
+            [
+              "beehive",
+              0
+            ],
+            [
+              "traffic",
+              1
+            ],
+            [
+              "pollution",
+              1
+            ]
+          ],
+          "explanation": "advice, research, traffic, pollution đều là danh từ KHÔNG đếm được [U] trong tiếng Anh chuẩn IELTS."
+        },
+        {
+          "id": "u05-g6",
+          "type": "mcq",
+          "q": "There is very ___ rainfall in Dubai ___ June and September.",
+          "opts": [
+            "little / between",
+            "few / between",
+            "little / from",
+            "many / during"
+          ],
+          "a": 0,
+          "explanation": "\"rainfall\" là [U] → dùng \"little\"; cặp giới từ có \"and\" → dùng \"between June and September\"."
+        },
+        {
+          "id": "u05-g7",
+          "type": "mcq",
+          "q": "Honey output declined gradually ___ the forty-year period from 1970 ___ 2010.",
+          "opts": [
+            "over / to",
+            "on / and",
+            "at / to",
+            "during / and"
+          ],
+          "a": 0,
+          "explanation": "Cụm chuẩn Task 1: \"over the [X]-year period\" và \"from ... to ...\"."
+        },
+        {
+          "id": "u05-g8",
+          "type": "fill",
+          "q": "Sửa từ sai chính tả (những từ ngắn hay viết nhầm Unit 5): Bees build ___ own nests carefully. (của chúng)",
+          "a": [
+            "their"
+          ],
+          "explanation": "their (tính từ sở hữu: của chúng) — không nhầm với \"there\" (ở đó) hoặc \"they're\" (họ là)."
+        }
+      ]
+    },
+    "writing": {
+      "task": "task1",
+      "subType": "two_charts",
+      "title": "Writing Task 1 · So sánh 2 Biểu đồ theo thời gian",
+      "minWords": 150,
+      "timeMins": 20,
+      "prompt": "The charts below show the number of honeybee colonies (in millions) and total honey production (in thousand tonnes) in the United States between 1970 and 2010. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "visual": {
+        "chart": {
+          "kind": "bar",
+          "title": "Sản lượng mật ong Mỹ (nghìn tấn · 1970–2010)",
+          "unit": "k",
+          "labels": [
+            "1970",
+            "1980",
+            "1990",
+            "2000",
+            "2010"
+          ],
+          "series": [
+            {
+              "name": "Sản lượng (nghìn tấn)",
+              "color": "#d97706",
+              "values": [
+                130,
+                110,
+                120,
+                100,
+                70
+              ]
+            }
+          ]
+        },
+        "table": {
+          "headers": [
+            "Năm",
+            "Số đàn ong (triệu đàn)",
+            "Sản lượng mật (nghìn tấn)"
+          ],
+          "rows": [
+            [
+              "1970",
+              "4.0 triệu",
+              "130 nghìn tấn"
+            ],
+            [
+              "1980",
+              "4.2 triệu",
+              "110 nghìn tấn"
+            ],
+            [
+              "1990",
+              "3.2 triệu",
+              "120 nghìn tấn"
+            ],
+            [
+              "2000",
+              "2.6 triệu",
+              "100 nghìn tấn"
+            ],
+            [
+              "2010",
+              "1.8 triệu",
+              "70 nghìn tấn"
+            ]
+          ]
+        }
+      },
+      "analysis": [
+        {
+          "label": "1. Xác định mối liên hệ 2 biểu đồ",
+          "detail": "Biểu đồ 1: Số đàn ong (triệu); Biểu đồ 2: Sản lượng mật (nghìn tấn) cùng giai đoạn 1970–2010 → Dùng thì Quá khứ đơn (Past simple) và liên kết nguyên nhân/xu hướng giữa 2 biểu đồ."
+        },
+        {
+          "label": "2. Overview bắt buộc",
+          "detail": "Cả hai chỉ số đều giảm mạnh suốt giai đoạn 40 năm, tuy nhiên diễn biến từng thập kỷ không hoàn toàn trùng khớp (vd: 1980 đàn ong tăng nhẹ nhưng mật giảm; 1990 đàn ong giảm mạnh nhưng mật lại tăng lên)."
+        },
+        {
+          "label": "3. Cách nhóm đoạn mạch lạc",
+          "detail": "Body 1: Diễn biến số lượng đàn ong (đỉnh 4.2 triệu năm 1980 → giảm liên tục xuống 1.8 triệu năm 2010). Body 2: Diễn biến sản lượng mật & đối chiếu điểm khác biệt ở năm 1980 và 1990."
+        },
+        {
+          "label": "4. Ngữ pháp trọng tâm Unit 5",
+          "detail": "Dùng chuẩn \"the number of colonies\" [C] vs \"the amount of honey\" [U] + giới từ thời gian (between ... and, from ... to, over the 40-year period)."
+        }
+      ],
+      "outlineExercises": [
+        {
+          "id": "u05-w1",
+          "type": "mcq",
+          "q": "Câu mở bài nào dùng ĐÚNG danh từ đếm được/không đếm được cho 2 biểu đồ trên?",
+          "opts": [
+            "The charts illustrate the number of bee colonies and the amount of honey produced in the US between 1970 and 2010.",
+            "The charts illustrate the amount of bee colonies and the number of honey produced between 1970 to 2010.",
+            "The charts illustrate many honey and much bee colonies from 1970 and 2010.",
+            "The charts show honeys and bee colony in 1970–2010."
+          ],
+          "a": 0,
+          "explanation": "\"colonies\" đếm được → \"the number of\"; \"honey\" không đếm được → \"the amount of\"; cặp giới từ \"between 1970 and 2010\"."
+        },
+        {
+          "id": "u05-w2",
+          "type": "mcq",
+          "q": "Đâu là câu Overview chính xác và súc tích nhất cho 2 biểu đồ đàn ong & sản lượng mật?",
+          "opts": [
+            "Overall, both the number of bee colonies and honey output fell significantly over the 40-year period, although they did not follow the exact same pattern each decade.",
+            "Overall, in 1970 there were 4.0 million colonies and 130,000 tonnes of honey, and in 1980 it was 4.2 million.",
+            "Overall, bee colonies increased every single year from 1970 to 2010.",
+            "Overall, honey is sweet and comes from beehives in America."
+          ],
+          "a": 0,
+          "explanation": "Overview tốt nêu xu hướng tổng thể (cả hai đều giảm mạnh) + nhận xét so sánh chung mà không nhồi nhét số liệu chi tiết."
+        },
+        {
+          "id": "u05-w3",
+          "type": "sort",
+          "q": "Sắp xếp các chi tiết sau vào đúng đoạn Thân bài (Body 1: Đàn ong vs. Body 2: Sản lượng mật & đối chiếu):",
+          "bins": [
+            "Body 1 (Đàn ong)",
+            "Body 2 (Sản lượng mật & So sánh)"
+          ],
+          "items": [
+            [
+              "Đàn ong đạt đỉnh 4.2 triệu năm 1980 rồi giảm liên tục",
+              0
+            ],
+            [
+              "Sản lượng mật giảm từ 130k (1970) xuống 110k (1980) dù đàn ong tăng",
+              1
+            ],
+            [
+              "Đến năm 2010, số đàn ong chỉ còn 1.8 triệu (chưa tới một nửa năm 1970)",
+              0
+            ],
+            [
+              "Năm 1990 mật tăng lên 120k trước khi rơi xuống đáy 70k năm 2010",
+              1
+            ]
+          ],
+          "explanation": "Chia rõ Body 1 mô tả biểu đồ 1, Body 2 mô tả biểu đồ 2 kết hợp so sánh chéo sẽ giúp bài Task 1 mạch lạc (CC cao)."
+        },
+        {
+          "id": "u05-w4",
+          "type": "order",
+          "q": "Sắp xếp 4 phần chuẩn của bài Writing Task 1 so sánh 2 biểu đồ:",
+          "steps": [
+            "Introduction: Paraphrase đề bài (number of colonies & amount of honey, 1970–2010)",
+            "Overview: Cả hai cùng giảm mạnh trong 40 năm nhưng biến động ngược chiều ở vài mốc",
+            "Body 1: Chi tiết xu hướng số lượng đàn ong (đỉnh 1980 → giảm sâu tới 2010)",
+            "Body 2: Chi tiết sản lượng mật ong & đối chiếu sự trái ngược năm 1980, 1990"
+          ],
+          "explanation": "Bố cục 4 đoạn chuẩn mực giúp giám khảo dễ chấm cả TA và CC."
+        }
+      ],
+      "modelAnswer": {
+        "wordCount": 171,
+        "paragraphs": [
+          {
+            "role": "Introduction (Paraphrase đề)",
+            "text": "The two charts compare the number of honeybee colonies and the amount of honey produced in the United States over a 40-year period from 1970 to 2010.",
+            "highlights": [
+              {
+                "phrase": "the number of honeybee colonies and the amount of honey",
+                "note": "Phân biệt chính xác [C] (number of) và [U] (amount of) — điểm nhấn ngữ pháp Unit 5."
+              },
+              {
+                "phrase": "over a 40-year period from 1970 to 2010",
+                "note": "Cụm giới từ thời gian chuẩn xác tuyệt đối."
+              }
+            ]
+          },
+          {
+            "role": "Overview (Tổng quan)",
+            "text": "Overall, both figures declined substantially between 1970 and 2010. However, while colony numbers fell steadily after 1980, honey production fluctuated before dropping to its lowest level in 2010.",
+            "highlights": [
+              {
+                "phrase": "declined substantially between 1970 and 2010",
+                "note": "Động từ + trạng từ xu hướng sắc nét kết hợp đúng cặp \"between ... and\"."
+              },
+              {
+                "phrase": "fluctuated before dropping to its lowest level",
+                "note": "Tóm tắt chính xác biến động khác nhau giữa 2 biểu đồ."
+              }
+            ]
+          },
+          {
+            "role": "Body 1 (Số lượng đàn ong)",
+            "text": "In 1970, there were 4.0 million bee colonies in the US, and this figure rose slightly to a peak of 4.2 million in 1980. After that point, the population fell continuously, dropping to 3.2 million in 1990 and 2.6 million in 2000. By 2010, only 1.8 million colonies remained, less than half the initial total.",
+            "highlights": [
+              {
+                "phrase": "rose slightly to a peak of",
+                "note": "Mô tả điểm cao nhất năm 1980 rất tự nhiên."
+              },
+              {
+                "phrase": "less than half the initial total",
+                "note": "So sánh tỉ lệ (1.8 vs 4.0) nâng điểm Task Achievement."
+              }
+            ]
+          },
+          {
+            "role": "Body 2 (Sản lượng mật & So sánh chéo)",
+            "text": "By contrast, honey production started at its highest point of 130,000 tonnes in 1970, then fell to 110,000 tonnes in 1980 even though there were more colonies. Interestingly, during the 1980s, output rose again to 120,000 tonnes in 1990 despite fewer bees. Over the final two decades, however, production decreased sharply to 100,000 tonnes in 2000 and ended at just 70,000 tonnes in 2010.",
+            "highlights": [
+              {
+                "phrase": "even though there were more colonies",
+                "note": "So sánh đối chiếu chéo giữa 2 biểu đồ — dấu hiệu nổi bật của bài viết tốt."
+              },
+              {
+                "phrase": "during the 1980s",
+                "note": "Dùng đúng giới từ \"during\" cho một giai đoạn cụ thể trong quá khứ."
+              }
+            ]
+          }
+        ]
+      },
+      "checklist": [
+        "Đạt tối thiểu 150 từ và mô tả đủ cả 2 biểu đồ (không bỏ quên biểu đồ nào)?",
+        "Phân biệt đúng \"the number of colonies\" [C] và \"the amount of honey\" [U]?",
+        "Có đoạn Overview nêu xu hướng giảm chung và sự khác biệt về nhịp biến động?",
+        "Dùng đúng giới từ thời gian (between ... and, from ... to, over, during, in)?",
+        "Dùng đúng thì Quá khứ đơn (fell, rose, dropped, decreased) cho giai đoạn 1970–2010?"
+      ]
+    },
+    "boss": {
+      "title": "Boss Fight Unit 5 (Animal World)",
+      "desc": "10 câu tổng hợp Từ vựng Sinh thái · [C]/[U] Nouns · Giới từ thời gian & Task 1 Hai biểu đồ",
+      "passRate": 0.7,
+      "items": [
+        {
+          "id": "u05-b1",
+          "type": "mcq",
+          "q": "Câu nào dùng danh từ KHÔNG đếm được [U] ĐÚNG ngữ pháp?",
+          "opts": [
+            "We need much more research on urban wildlife.",
+            "We need many researches on urban wildlifes.",
+            "She gave me an useful advice about birds.",
+            "There are too many pollutions in this river."
+          ],
+          "a": 0,
+          "explanation": "research, wildlife, advice, pollution đều là [U] → không dùng a/an, many hay thêm -s."
+        },
+        {
+          "id": "u05-b2",
+          "type": "mcq",
+          "q": "Chọn cụm giới từ thời gian ĐÚNG:",
+          "opts": [
+            "between 1980 and 2000",
+            "between 1980 to 2000",
+            "from 1980 and 2000",
+            "on July 2010"
+          ],
+          "a": 0,
+          "explanation": "Cặp chuẩn: between ... and ... | from ... to ... | in + tháng/năm."
+        },
+        {
+          "id": "u05-b3",
+          "type": "fill",
+          "q": "Viết dạng số nhiều của \"colony\" và \"species\" (cách nhau dấu cách):",
+          "a": [
+            "colonies species"
+          ],
+          "explanation": "colony → colonies (phụ âm + y → ies); species giữ nguyên dạng ở số nhiều."
+        },
+        {
+          "id": "u05-b4",
+          "type": "mcq",
+          "q": "A ___ environment has extreme weather that makes survival very hard.",
+          "opts": [
+            "hostile",
+            "harmless",
+            "fertile",
+            "brilliant"
+          ],
+          "a": 0,
+          "explanation": "hostile environment: môi trường khắc nghiệt, khó sinh tồn."
+        },
+        {
+          "id": "u05-b5",
+          "type": "mcq",
+          "q": "Which phrase correctly describes honey (không đếm được)?",
+          "opts": [
+            "a large amount of honey",
+            "a large number of honey",
+            "many honeys",
+            "few honey"
+          ],
+          "a": 0,
+          "explanation": "honey là [U] → đi với \"a large amount of / much / little\"."
+        },
+        {
+          "id": "u05-b6",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi sai trong câu mô tả biểu đồ:",
+          "s": "Temperature in Dubai stays very high on August every year.",
+          "w": 6,
+          "fix": [
+            "in",
+            "at",
+            "between"
+          ],
+          "a": 0,
+          "explanation": "Tháng dùng giới từ \"in\" (in August), không dùng \"on\"."
+        },
+        {
+          "id": "u05-b7",
+          "type": "mcq",
+          "q": "\"get rid of pests\" có nghĩa là gì?",
+          "opts": [
+            "loại bỏ sâu bọ gây hại",
+            "nuôi thêm sâu bọ",
+            "quan sát sâu bọ",
+            "ước tính số sâu bọ"
+          ],
+          "a": 0,
+          "explanation": "get rid of sth = remove / eliminate sth (loại bỏ thứ gây phiền toái/có hại)."
+        },
+        {
+          "id": "u05-b8",
+          "type": "mcq",
+          "q": "Trong câu \"Many rare birds migrate south in winter\", từ nào mang nghĩa chính (content words) cần nhấn trọng âm câu?",
+          "opts": [
+            "rare, birds, migrate, south, winter",
+            "in, many, the",
+            "chỉ nhấn từ \"in\"",
+            "không nhấn từ nào"
+          ],
+          "a": 0,
+          "explanation": "Mẹo Pronunciation Unit 5 (Sentence stress 2): Nhấn vào các từ mang nghĩa (tính từ, danh từ, động từ chính) để giọng nói tự nhiên."
+        },
+        {
+          "id": "u05-b9",
+          "type": "mcq",
+          "q": "Từ nào trái nghĩa với \"overestimate\" (ước tính quá cao)?",
+          "opts": [
+            "underestimate",
+            "indicate",
+            "observe",
+            "extend"
+          ],
+          "a": 0,
+          "explanation": "underestimate (ước tính thấp hơn thực tế) ↔ overestimate."
+        },
+        {
+          "id": "u05-b10",
+          "type": "mcq",
+          "q": "Khi gặp 2 biểu đồ trong Writing Task 1, điều gì giúp bài đạt điểm cao hơn?",
+          "opts": [
+            "Chỉ ra mối liên hệ / điểm giống và khác giữa 2 biểu đồ trong Overview & Body",
+            "Chỉ mô tả biểu đồ 1 và bỏ qua biểu đồ 2",
+            "Liệt kê từng số bằng gạch đầu dòng",
+            "Đoán thêm lý do ngoài biểu đồ không có căn cứ"
+          ],
+          "a": 0,
+          "explanation": "Task 1 hai biểu đồ luôn đòi hỏi tổng hợp cả hai nguồn dữ liệu và làm nổi bật mối liên hệ giữa chúng."
+        }
+      ]
+    }
+  }
+}

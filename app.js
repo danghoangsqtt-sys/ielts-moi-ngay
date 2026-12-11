@@ -214,7 +214,7 @@ async function viewToday(el) {
   const b45Meta = await getMeta('band45', null);
   const b45DoneMap = b45Meta?.done || (await getMeta('sprintU14', { done: {} }))?.done || {};
   const band45Done = Object.entries(b45DoneMap).filter(([k, x]) => ['vocab', 'grammar', 'writing', 'boss'].includes(k.split(':')[1]) && x && x.pass).length;
-  const band45Total = 16; // 4 Units sẵn sàng × 4 mục (Phase 20B sẽ mở 40/40 cho 10 Units)
+  const band45Total = 40; // 10 Units × 4 mục (Từ vựng · Ngữ pháp · Viết · Boss Fight)
   const wordCards = cards.filter((c) => c.type !== 'grammar');
   const inProgress = wordCards.filter((c) => c.seen && (c.state === 'learning' || rungOf(c) < 3)).length;
   const lessonNames = [...new Set(wordCards.map((c) => c.lesson).filter(Boolean))];
@@ -624,7 +624,7 @@ async function viewGames(el) {
   const band45Done = Object.entries(b45DoneMap).filter(([k, x]) => ['vocab', 'grammar', 'writing', 'boss'].includes(k.split(':')[1]) && x && x.pass).length;
   el.innerHTML = `<button class="sprint-banner" id="openSprint">
       <span class="cb-em">🎯</span>
-      <div class="grow"><b>Ôn Tập Trung · Complete IELTS (Band 4–5)</b><div class="small">10 Units · Từ vựng · Ngữ pháp Lý thuyết & Sửa lỗi · Viết 4 bước + Writing Ref · ${band45Done}/16 mục U1–4</div></div>
+      <div class="grow"><b>Ôn Tập Trung · Complete IELTS (Band 4–5)</b><div class="small">Đủ 10 Units · Từ vựng · Ngữ pháp Lý thuyết & Sửa lỗi · Viết 4 bước + Writing Ref · ${band45Done}/40 mục</div></div>
       <span class="cb-go">›</span>
     </button>
     <button class="rpgbanner" id="openW3d">

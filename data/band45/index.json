@@ -99,7 +99,7 @@
       "writingSummary": "Task 1 · Summarising two charts / trends (150+ từ)",
       "writingTask": "task1",
       "file": "./data/band45/u05.json",
-      "ready": false,
+      "ready": true,
       "autoSeedSrs": false,
       "counts": {
         "cards": 28,
@@ -119,7 +119,7 @@
       "writingSummary": "Task 2 · Opinion & Discussing factors (250+ từ)",
       "writingTask": "task2",
       "file": "./data/band45/u06.json",
-      "ready": false,
+      "ready": true,
       "autoSeedSrs": false,
       "counts": {
         "cards": 28,
@@ -139,10 +139,10 @@
       "writingSummary": "Task 1 · Line graph & Trends (150+ từ)",
       "writingTask": "task1",
       "file": "./data/band45/u07.json",
-      "ready": false,
+      "ready": true,
       "autoSeedSrs": false,
       "counts": {
-        "cards": 30,
+        "cards": 28,
         "vocabEx": 8,
         "grammarEx": 8,
         "outlineEx": 4,
@@ -159,7 +159,7 @@
       "writingSummary": "Task 2 · Two-part question / Impacts & Solutions (250+ từ)",
       "writingTask": "task2",
       "file": "./data/band45/u08.json",
-      "ready": false,
+      "ready": true,
       "autoSeedSrs": false,
       "counts": {
         "cards": 28,
@@ -179,7 +179,7 @@
       "writingSummary": "Task 1 · Summarising & comparing diagrams (150+ từ)",
       "writingTask": "task1",
       "file": "./data/band45/u09.json",
-      "ready": false,
+      "ready": true,
       "autoSeedSrs": false,
       "counts": {
         "cards": 28,
@@ -199,7 +199,7 @@
       "writingSummary": "Task 2 · Discuss opposing views + Opinion (250+ từ)",
       "writingTask": "task2",
       "file": "./data/band45/u10.json",
-      "ready": false,
+      "ready": true,
       "autoSeedSrs": false,
       "counts": {
         "cards": 28,

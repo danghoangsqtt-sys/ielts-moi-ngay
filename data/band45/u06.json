@@ -1,0 +1,1774 @@
+{
+  "schemaVersion": 1,
+  "courseId": "complete-ielts-4-5",
+  "id": "u06",
+  "num": 6,
+  "title": "Being human",
+  "vi": "Thành công & Tài năng",
+  "em": "🏆",
+  "targetBand": "4.0–5.0",
+  "sources": [
+    "Complete IELTS 4–5 SB+WB U6",
+    "Cambridge Grammar U17",
+    "Cambridge Vocab U2 & U17"
+  ],
+  "lesson": {
+    "vocabulary": {
+      "title": "Từ vựng Thành công, Tài năng & Hậu tố (Word building)",
+      "desc": "Từ vựng nỗ lực, tài năng, hậu tố hình thành từ và lỗi chính tả kinh điển",
+      "lessonName": "Complete IELTS 4–5 · Unit 6: Being human",
+      "cards": [
+        {
+          "word": "succeed",
+          "ipa": "/səkˈsiːd/",
+          "pos": "v [I]",
+          "posVi": "Nội động từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🎯",
+          "meaning": "thành công, đạt được mục tiêu",
+          "example": "Students who practise every day are far more likely to succeed in the exam.",
+          "example_vi": "Học viên luyện tập mỗi ngày có khả năng thành công trong kỳ thi cao hơn nhiều.",
+          "usage": "Đạt được kết quả mong muốn sau quá trình cố gắng hoặc làm tốt trong sự nghiệp.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 3 về yếu tố dẫn tới thành công.",
+          "pitfall": "Đi với giới từ \"in + V-ing\" (succeed in passing). Không viết \"I am succeed\" ✗ (tính từ là \"successful\").",
+          "examples": [
+            {
+              "en": "Students who practise every day are far more likely to succeed in the exam.",
+              "vi": "Học viên luyện tập mỗi ngày có khả năng thành công trong kỳ thi cao hơn nhiều."
+            },
+            {
+              "en": "Few athletes succeed without years of disciplined training.",
+              "vi": "Rất ít vận động viên thành công mà không có nhiều năm tập luyện kỷ luật."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "succeed in doing sth",
+              "vi": "thành công làm việc gì"
+            }
+          ],
+          "synonyms": [
+            "achieve success",
+            "triumph"
+          ],
+          "antonyms": [
+            "fail"
+          ],
+          "family": [
+            "success (n)",
+            "successful (adj)",
+            "successfully (adv)"
+          ]
+        },
+        {
+          "word": "achievement",
+          "ipa": "/əˈtʃiːv.mənt/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "academic",
+          "img": "🏅",
+          "meaning": "thành tựu, thành tích",
+          "example": "Completing her first marathon was a proud personal achievement.",
+          "example_vi": "Hoàn thành giải marathon đầu tiên là một thành tựu cá nhân đáng tự hào của cô ấy.",
+          "usage": "Điều tốt đẹp hoặc khó khăn mà bạn đạt được nhờ nỗ lực và kỹ năng của bản thân.",
+          "ieltsUse": "Writing Task 2 & Speaking Part 2 (mô tả thành công đáng nhớ).",
+          "pitfall": "Chính tả hay sai: a-c-h-i-e-v-e-m-e-n-t (giữ nguyên chữ \"e\" trước \"-ment\", nhớ \"ie\" không phải \"ei\").",
+          "examples": [
+            {
+              "en": "Completing her first marathon was a proud personal achievement.",
+              "vi": "Hoàn thành giải marathon đầu tiên là một thành tựu cá nhân đáng tự hào của cô ấy."
+            },
+            {
+              "en": "Great scientific achievements usually require teamwork as well as talent.",
+              "vi": "Những thành tựu khoa học lớn thường đòi hỏi tinh thần đồng đội cũng như tài năng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a great achievement",
+              "vi": "thành tựu lớn"
+            },
+            {
+              "phrase": "sense of achievement",
+              "vi": "cảm giác đạt được thành tựu"
+            }
+          ],
+          "synonyms": [
+            "accomplishment",
+            "success"
+          ],
+          "antonyms": [
+            "failure"
+          ],
+          "family": [
+            "achieve (v)",
+            "achievable (adj)"
+          ]
+        },
+        {
+          "word": "determined",
+          "ipa": "/dɪˈtɜː.mɪnd/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "💪",
+          "meaning": "quyết tâm, kiên định",
+          "example": "She was determined to win a scholarship despite coming from a poor background.",
+          "example_vi": "Cô ấy quyết tâm giành học bổng dù xuất thân từ hoàn cảnh khó khăn.",
+          "usage": "Có ý chí mạnh mẽ, nhất quyết thực hiện mục tiêu dù gặp nhiều trở ngại.",
+          "ieltsUse": "Speaking & Writing Task 2 mô tả tính cách người thành công.",
+          "pitfall": "Cấu trúc: be determined to + V-inf (quyết tâm làm gì).",
+          "examples": [
+            {
+              "en": "She was determined to win a scholarship despite coming from a poor background.",
+              "vi": "Cô ấy quyết tâm giành học bổng dù xuất thân từ hoàn cảnh khó khăn."
+            },
+            {
+              "en": "Determined learners rarely give up after a single mistake.",
+              "vi": "Những người học kiên định hiếm khi bỏ cuộc sau một lần mắc lỗi."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "be determined to do sth",
+              "vi": "quyết tâm làm gì"
+            }
+          ],
+          "synonyms": [
+            "resolute",
+            "persistent"
+          ],
+          "antonyms": [
+            "hesitant",
+            "weak-willed"
+          ],
+          "family": [
+            "determination (n)"
+          ]
+        },
+        {
+          "word": "talented",
+          "ipa": "/ˈtæl.ən.tɪd/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🌟",
+          "meaning": "có tài năng, tài giỏi",
+          "example": "Even the most talented footballers must train for hours every week.",
+          "example_vi": "Ngay cả những cầu thủ bóng đá tài năng nhất cũng phải tập nhiều giờ mỗi tuần.",
+          "usage": "Sở hữu năng khiếu bẩm sinh nổi trội trong một lĩnh vực như âm nhạc, thể thao hay nghệ thuật.",
+          "ieltsUse": "Từ khóa trung tâm của đề Writing Task 2 Unit 6 (talent vs. hard work).",
+          "pitfall": "Phân biệt danh từ \"talent\" (have talent) và tính từ \"talented\" (be talented).",
+          "examples": [
+            {
+              "en": "Even the most talented footballers must train for hours every week.",
+              "vi": "Ngay cả những cầu thủ bóng đá tài năng nhất cũng phải tập nhiều giờ mỗi tuần."
+            },
+            {
+              "en": "Television talent shows discover gifted young singers across the country.",
+              "vi": "Các chương trình tìm kiếm tài năng trên truyền hình phát hiện nhiều ca sĩ trẻ có năng khiếu."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "naturally talented",
+              "vi": "có tài năng thiên bẩm"
+            },
+            {
+              "phrase": "talented musician",
+              "vi": "nhạc sĩ tài năng"
+            }
+          ],
+          "synonyms": [
+            "gifted",
+            "skilful"
+          ],
+          "antonyms": [
+            "untalented"
+          ],
+          "family": [
+            "talent (n)"
+          ]
+        },
+        {
+          "word": "natural ability",
+          "ipa": "/ˈnætʃ.ər.əl əˈbɪl.ə.ti/",
+          "pos": "np [C]",
+          "posVi": "Cụm danh từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🧬",
+          "meaning": "năng khiếu bẩm sinh",
+          "example": "Natural ability alone is rarely enough to reach the top of a profession.",
+          "example_vi": "Chỉ riêng năng khiếu bẩm sinh hiếm khi đủ để vươn lên đỉnh cao nghề nghiệp.",
+          "usage": "Kỹ năng hoặc phẩm chất mà một người có sẵn từ khi sinh ra mà không cần học từ đầu.",
+          "ieltsUse": "Paraphrase hoàn hảo cho \"talent\" trong Writing Task 2 Unit 6.",
+          "pitfall": "Không viết \"nature ability\" ✗ — phải dùng tính từ \"natural\".",
+          "examples": [
+            {
+              "en": "Natural ability alone is rarely enough to reach the top of a profession.",
+              "vi": "Chỉ riêng năng khiếu bẩm sinh hiếm khi đủ để vươn lên đỉnh cao nghề nghiệp."
+            },
+            {
+              "en": "Some children show a natural ability for languages at an early age.",
+              "vi": "Một số trẻ bộc lộ năng khiếu ngôn ngữ bẩm sinh từ rất sớm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "show natural ability",
+              "vi": "bộc lộ năng khiếu bẩm sinh"
+            }
+          ],
+          "synonyms": [
+            "inborn talent",
+            "aptitude"
+          ],
+          "antonyms": [
+            "learned skill"
+          ],
+          "family": [
+            "naturally (adv)"
+          ]
+        },
+        {
+          "word": "skilful",
+          "ipa": "/ˈskɪl.fəl/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🎨",
+          "meaning": "khéo léo, thành thạo, có kỹ năng cao",
+          "example": "Becoming a skilful surgeon takes more than a decade of dedicated study.",
+          "example_vi": "Để trở thành bác sĩ phẫu thuật lành nghề cần hơn một thập kỷ học tập tận tâm.",
+          "usage": "Làm việc gì đó rất tốt nhờ luyện tập và kinh nghiệm lâu năm.",
+          "ieltsUse": "Writing & Speaking mô tả tay nghề hoặc năng lực chuyên môn.",
+          "pitfall": "Anh–Anh viết 1 chữ L ở giữa và cuối: \"skilful\" (Anh–Mỹ: \"skillful\"). Nhớ hậu tố \"-ful\" luôn chỉ có 1 chữ L (careful, useful, successful)!",
+          "examples": [
+            {
+              "en": "Becoming a skilful surgeon takes more than a decade of dedicated study.",
+              "vi": "Để trở thành bác sĩ phẫu thuật lành nghề cần hơn một thập kỷ học tập tận tâm."
+            },
+            {
+              "en": "Skilful communication helps managers inspire their teams.",
+              "vi": "Giao tiếp khéo léo giúp nhà quản lý truyền cảm hứng cho đội ngũ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "skilful player",
+              "vi": "người chơi điêu luyện"
+            }
+          ],
+          "synonyms": [
+            "skilled",
+            "proficient",
+            "adept"
+          ],
+          "antonyms": [
+            "clumsy",
+            "unskilled"
+          ],
+          "family": [
+            "skill (n)",
+            "skilfully (adv)"
+          ]
+        },
+        {
+          "word": "practise",
+          "ipa": "/ˈpræk.tɪs/",
+          "pos": "v [I, T]",
+          "posVi": "Động từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🎹",
+          "meaning": "luyện tập, thực hành",
+          "example": "If musicians practise regularly, their technique improves noticeably.",
+          "example_vi": "Nếu nhạc công luyện tập đều đặn, kỹ thuật của họ tiến bộ rõ rệt.",
+          "usage": "Lặp đi lặp lại một kỹ năng thường xuyên để ngày càng thành thạo hơn.",
+          "ieltsUse": "Writing Task 2 & Speaking về bí quyết giỏi kỹ năng.",
+          "pitfall": "Chuẩn Anh–Anh (IELTS): động từ là \"practise\" (chữ s), danh từ là \"practice\" (chữ c). Vd: practise regularly / daily practice.",
+          "examples": [
+            {
+              "en": "If musicians practise regularly, their technique improves noticeably.",
+              "vi": "Nếu nhạc công luyện tập đều đặn, kỹ thuật của họ tiến bộ rõ rệt."
+            },
+            {
+              "en": "Speaking practice with a partner builds confidence quickly.",
+              "vi": "Thực hành nói cùng bạn học giúp xây dựng sự tự tin nhanh chóng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "practise regularly",
+              "vi": "luyện tập đều đặn"
+            },
+            {
+              "phrase": "daily practice",
+              "vi": "sự luyện tập hằng ngày"
+            }
+          ],
+          "synonyms": [
+            "train",
+            "rehearse"
+          ],
+          "antonyms": [
+            "neglect"
+          ],
+          "family": [
+            "practice (n)",
+            "practical (adj)"
+          ]
+        },
+        {
+          "word": "key to success",
+          "ipa": "/kiː tə səkˈses/",
+          "pos": "np [C]",
+          "posVi": "Cụm danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🔑",
+          "meaning": "chìa khóa dẫn đến thành công",
+          "example": "Many business leaders agree that persistence is the true key to success.",
+          "example_vi": "Nhiều lãnh đạo doanh nghiệp đồng ý rằng sự kiên trì là chìa khóa thật sự của thành công.",
+          "usage": "Yếu tố quan trọng nhất quyết định việc bạn có đạt được thành công hay không.",
+          "ieltsUse": "Cụm mở câu cực hay cho Writing Task 2 Unit 6.",
+          "pitfall": "Luôn dùng giới từ \"to\" (the key TO success), KHÔNG dùng \"key of success\" ✗.",
+          "examples": [
+            {
+              "en": "Many business leaders agree that persistence is the true key to success.",
+              "vi": "Nhiều lãnh đạo doanh nghiệp đồng ý rằng sự kiên trì là chìa khóa thật sự của thành công."
+            },
+            {
+              "en": "Good time management is often the key to academic success.",
+              "vi": "Quản lý thời gian tốt thường là chìa khóa dẫn đến thành công học thuật."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "the key to success",
+              "vi": "chìa khóa thành công"
+            }
+          ],
+          "synonyms": [
+            "secret of success",
+            "crucial factor"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "get to the top",
+          "ipa": "/ɡet tə ðə tɒp/",
+          "pos": "vp",
+          "posVi": "Cụm động từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "⛰️",
+          "meaning": "vươn tới đỉnh cao (sự nghiệp/lĩnh vực)",
+          "example": "Only athletes who combine talent with hard work can get to the top.",
+          "example_vi": "Chỉ những vận động viên kết hợp tài năng với sự chăm chỉ mới vươn lên đỉnh cao được.",
+          "usage": "Trở nên cực kỳ thành công và đạt vị trí cao nhất trong công việc hoặc môn thể thao.",
+          "ieltsUse": "Speaking & Writing Task 2 về cạnh tranh và nỗ lực.",
+          "pitfall": "Cụm tự nhiên, hay đi với \"in + lĩnh vực\" (get to the top in sport / business).",
+          "examples": [
+            {
+              "en": "Only athletes who combine talent with hard work can get to the top.",
+              "vi": "Chỉ những vận động viên kết hợp tài năng với sự chăm chỉ mới vươn lên đỉnh cao được."
+            },
+            {
+              "en": "It took her fifteen years of effort to get to the top of her profession.",
+              "vi": "Cô ấy mất mười lăm năm nỗ lực để đứng đầu trong ngành của mình."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "get to the top of one's field",
+              "vi": "đứng đầu lĩnh vực"
+            }
+          ],
+          "synonyms": [
+            "reach the peak",
+            "excel"
+          ],
+          "antonyms": [
+            "fall behind"
+          ],
+          "family": []
+        },
+        {
+          "word": "vital element",
+          "ipa": "/ˈvaɪ.təl ˈel.ɪ.mənt/",
+          "pos": "np [C]",
+          "posVi": "Cụm danh từ",
+          "level": "B2",
+          "register": "academic",
+          "img": "🧩",
+          "meaning": "yếu tố thiết yếu, thành phần sống còn",
+          "example": "Self-discipline is a vital element in achieving long-term career goals.",
+          "example_vi": "Kỷ luật bản thân là yếu tố thiết yếu để đạt mục tiêu sự nghiệp lâu dài.",
+          "usage": "Một phần cực kỳ cần thiết mà thiếu nó thì không thể thành công hoặc hoàn chỉnh.",
+          "ieltsUse": "Writing Task 2 nâng cấp thay cho \"very important part\".",
+          "pitfall": "Đi với giới từ \"in / of\" (a vital element of success).",
+          "examples": [
+            {
+              "en": "Self-discipline is a vital element in achieving long-term career goals.",
+              "vi": "Kỷ luật bản thân là yếu tố thiết yếu để đạt mục tiêu sự nghiệp lâu dài."
+            },
+            {
+              "en": "Clear feedback is a vital element of effective coaching.",
+              "vi": "Phản hồi rõ ràng là yếu tố sống còn của việc huấn luyện hiệu quả."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "a vital element of",
+              "vi": "yếu tố thiết yếu của"
+            }
+          ],
+          "synonyms": [
+            "essential component",
+            "crucial part"
+          ],
+          "antonyms": [
+            "minor detail"
+          ],
+          "family": [
+            "vital (adj)"
+          ]
+        },
+        {
+          "word": "background",
+          "ipa": "/ˈbæk.ɡraʊnd/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🏡",
+          "meaning": "xuất thân, nền tảng (gia đình/học vấn)",
+          "example": "People from any social background can succeed if they receive equal education.",
+          "example_vi": "Người từ bất kỳ xuất thân xã hội nào cũng có thể thành công nếu được giáo dục bình đẳng.",
+          "usage": "Gia đình, học vấn và trải nghiệm sống tạo nên nền tảng của một người.",
+          "ieltsUse": "Writing Task 2 & Speaking về cơ hội thành công của người từ hoàn cảnh khác nhau.",
+          "pitfall": "Collocation chuẩn: come from a wealthy/humble/academic background.",
+          "examples": [
+            {
+              "en": "People from any social background can succeed if they receive equal education.",
+              "vi": "Người từ bất kỳ xuất thân xã hội nào cũng có thể thành công nếu được giáo dục bình đẳng."
+            },
+            {
+              "en": "Her strong musical background helped her learn the violin quickly.",
+              "vi": "Nền tảng âm nhạc vững chắc giúp cô ấy học đàn violin nhanh chóng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "family background",
+              "vi": "xuất thân gia đình"
+            },
+            {
+              "phrase": "educational background",
+              "vi": "nền tảng học vấn"
+            }
+          ],
+          "synonyms": [
+            "upbringing",
+            "origin"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "encourage",
+          "ipa": "/ɪnˈkʌr.ɪdʒ/",
+          "pos": "v [T]",
+          "posVi": "Ngoại động từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "📣",
+          "meaning": "khuyến khích, động viên",
+          "example": "Supportive teachers encourage students to learn from their mistakes.",
+          "example_vi": "Giáo viên tận tâm khuyến khích học sinh học từ lỗi sai của mình.",
+          "usage": "Tiếp thêm tự tin hoặc thúc đẩy ai đó làm điều gì đó tích cực.",
+          "ieltsUse": "Writing Task 2 (vai trò cha mẹ, thầy cô, chính phủ).",
+          "pitfall": "Cấu trúc bắt buộc: encourage someone TO DO something (không dùng \"encourage doing\" khi có tân ngữ).",
+          "examples": [
+            {
+              "en": "Supportive teachers encourage students to learn from their mistakes.",
+              "vi": "Giáo viên tận tâm khuyến khích học sinh học từ lỗi sai của mình."
+            },
+            {
+              "en": "Public sports facilities encourage residents to stay active.",
+              "vi": "Cơ sở thể thao công cộng khuyến khích cư dân duy trì vận động."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "encourage sb to do sth",
+              "vi": "khuyến khích ai làm gì"
+            }
+          ],
+          "synonyms": [
+            "motivate",
+            "inspire",
+            "support"
+          ],
+          "antonyms": [
+            "discourage"
+          ],
+          "family": [
+            "encouragement (n)",
+            "encouraging (adj)"
+          ]
+        },
+        {
+          "word": "reject",
+          "ipa": "/rɪˈdʒekt/",
+          "pos": "v [T]",
+          "posVi": "Ngoại động từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🙅",
+          "meaning": "từ chối, bác bỏ",
+          "example": "Several publishers rejected the author's first novel before it became a bestseller.",
+          "example_vi": "Nhiều nhà xuất bản từ chối cuốn tiểu thuyết đầu tay của tác giả trước khi nó bán chạy nhất.",
+          "usage": "Không chấp nhận một đề nghị, ý tưởng, đơn đăng ký hoặc cơ hội nào đó.",
+          "ieltsUse": "Reading tiểu sử người thành công & Writing Task 2.",
+          "pitfall": "Động từ nhấn âm 2 (/rɪˈdʒekt/); danh từ \"rejection\" (sự từ chối).",
+          "examples": [
+            {
+              "en": "Several publishers rejected the author's first novel before it became a bestseller.",
+              "vi": "Nhiều nhà xuất bản từ chối cuốn tiểu thuyết đầu tay của tác giả trước khi nó bán chạy nhất."
+            },
+            {
+              "en": "The committee rejected the plan because the budget was unrealistic.",
+              "vi": "Ủy ban bác bỏ kế hoạch vì ngân sách không thực tế."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "reject an offer/idea",
+              "vi": "từ chối lời mời/ý tưởng"
+            }
+          ],
+          "synonyms": [
+            "refuse",
+            "turn down",
+            "dismiss"
+          ],
+          "antonyms": [
+            "accept",
+            "approve"
+          ],
+          "family": [
+            "rejection (n)"
+          ]
+        },
+        {
+          "word": "identify",
+          "ipa": "/aɪˈden.tɪ.faɪ/",
+          "pos": "v [T]",
+          "posVi": "Ngoại động từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🔍",
+          "meaning": "nhận diện, xác định",
+          "example": "Good coaches can identify a young athlete's strengths early on.",
+          "example_vi": "Huấn luyện viên giỏi có thể nhận diện sớm điểm mạnh của vận động viên trẻ.",
+          "usage": "Tìm ra, nhận biết chính xác ai đó, vấn đề gì hoặc tiềm năng nào đó.",
+          "ieltsUse": "Reading học thuật & Writing Task 2.",
+          "pitfall": "Chia quá khứ: identified (phụ âm + y → ied).",
+          "examples": [
+            {
+              "en": "Good coaches can identify a young athlete's strengths early on.",
+              "vi": "Huấn luyện viên giỏi có thể nhận diện sớm điểm mạnh của vận động viên trẻ."
+            },
+            {
+              "en": "The first step to improvement is to identify your own weaknesses.",
+              "vi": "Bước đầu để tiến bộ là xác định đúng điểm yếu của chính mình."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "identify strengths/problems",
+              "vi": "xác định điểm mạnh/vấn đề"
+            }
+          ],
+          "synonyms": [
+            "recognise",
+            "pinpoint",
+            "detect"
+          ],
+          "antonyms": [
+            "overlook"
+          ],
+          "family": [
+            "identification (n)",
+            "identity (n)"
+          ]
+        },
+        {
+          "word": "wealthy",
+          "ipa": "/ˈwel.θi/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "💰",
+          "meaning": "giàu có, khá giả",
+          "example": "Being born into a wealthy family does not automatically guarantee happiness.",
+          "example_vi": "Sinh ra trong gia đình giàu có không tự động đảm bảo hạnh phúc.",
+          "usage": "Sở hữu rất nhiều tiền bạc, tài sản hoặc nguồn lực.",
+          "ieltsUse": "Paraphrase học thuật thay cho \"rich\" trong Writing Task 2.",
+          "pitfall": "So sánh hơn: wealthier (đổi -y → -ier). Danh từ là \"wealth\" [U].",
+          "examples": [
+            {
+              "en": "Being born into a wealthy family does not automatically guarantee happiness.",
+              "vi": "Sinh ra trong gia đình giàu có không tự động đảm bảo hạnh phúc."
+            },
+            {
+              "en": "Some wealthy businesspeople donate millions to local schools.",
+              "vi": "Một số doanh nhân giàu có quyên góp hàng triệu đô cho trường học địa phương."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "wealthy background",
+              "vi": "xuất thân giàu có"
+            },
+            {
+              "phrase": "wealthy nations",
+              "vi": "các quốc gia giàu có"
+            }
+          ],
+          "synonyms": [
+            "rich",
+            "affluent",
+            "prosperous"
+          ],
+          "antonyms": [
+            "poor",
+            "impoverished"
+          ],
+          "family": [
+            "wealth (n)"
+          ]
+        },
+        {
+          "word": "well-paid job",
+          "ipa": "/ˌwelˈpeɪd dʒɒb/",
+          "pos": "np [C]",
+          "posVi": "Cụm danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "💼",
+          "meaning": "công việc lương cao",
+          "example": "Many graduates work hard to secure a well-paid job in technology or finance.",
+          "example_vi": "Nhiều sinh viên tốt nghiệp nỗ lực để có công việc lương cao trong ngành công nghệ hay tài chính.",
+          "usage": "Nghề nghiệp mang lại mức thu nhập cao và ổn định.",
+          "ieltsUse": "Writing Task 2 & Speaking về giáo dục và thành công nghề nghiệp.",
+          "pitfall": "Nhớ có dấu gạch ngang khi đứng trước danh từ: \"a well-paid job\".",
+          "examples": [
+            {
+              "en": "Many graduates work hard to secure a well-paid job in technology or finance.",
+              "vi": "Nhiều sinh viên tốt nghiệp nỗ lực để có công việc lương cao trong ngành công nghệ hay tài chính."
+            },
+            {
+              "en": "A well-paid job alone cannot bring satisfaction if you dislike the work.",
+              "vi": "Chỉ riêng công việc lương cao không mang lại sự hài lòng nếu bạn ghét công việc đó."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "find/secure a well-paid job",
+              "vi": "tìm được việc lương cao"
+            }
+          ],
+          "synonyms": [
+            "lucrative career",
+            "high-income job"
+          ],
+          "antonyms": [
+            "low-paid job"
+          ],
+          "family": []
+        },
+        {
+          "word": "quality of life",
+          "ipa": "/ˌkwɒl.ə.ti əv ˈlaɪf/",
+          "pos": "np [U]",
+          "posVi": "Cụm danh từ không đếm được",
+          "level": "B1",
+          "register": "academic",
+          "img": "🌈",
+          "meaning": "chất lượng cuộc sống",
+          "example": "Balance between career and family greatly improves overall quality of life.",
+          "example_vi": "Sự cân bằng giữa sự nghiệp và gia đình cải thiện rõ rệt chất lượng cuộc sống chung.",
+          "usage": "Mức độ thoải mái, sức khỏe, hạnh phúc và hài lòng trong đời sống của một người hay cộng đồng.",
+          "ieltsUse": "Cụm từ ăn điểm cao ở cả Writing Task 2 lẫn Speaking Part 3.",
+          "pitfall": "Dùng với động từ: improve / enhance / enjoy a high quality of life.",
+          "examples": [
+            {
+              "en": "Balance between career and family greatly improves overall quality of life.",
+              "vi": "Sự cân bằng giữa sự nghiệp và gia đình cải thiện rõ rệt chất lượng cuộc sống chung."
+            },
+            {
+              "en": "Fame can bring money, yet it sometimes lowers a celebrity's quality of life.",
+              "vi": "Danh tiếng có thể mang lại tiền bạc nhưng đôi khi làm giảm chất lượng sống của người nổi tiếng."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "improve quality of life",
+              "vi": "cải thiện chất lượng cuộc sống"
+            }
+          ],
+          "synonyms": [
+            "standard of living",
+            "well-being"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "charity",
+          "ipa": "/ˈtʃær.ə.ti/",
+          "pos": "n [C, U]",
+          "posVi": "Danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "❤️",
+          "meaning": "tổ chức từ thiện, lòng nhân ái",
+          "example": "Several famous singers organise concerts to raise money for children's charities.",
+          "example_vi": "Nhiều ca sĩ nổi tiếng tổ chức hòa nhạc gây quỹ cho các tổ chức từ thiện trẻ em.",
+          "usage": "Tổ chức chính thức gây quỹ, thực phẩm hoặc hỗ trợ cho người có hoàn cảnh khó khăn.",
+          "ieltsUse": "Reading & Writing về người giàu đóng góp cho xã hội.",
+          "pitfall": "Dùng \"donate money to charity\" (không cần \"a\") hoặc \"a local charity\" (1 tổ chức cụ thể).",
+          "examples": [
+            {
+              "en": "Several famous singers organise concerts to raise money for children's charities.",
+              "vi": "Nhiều ca sĩ nổi tiếng tổ chức hòa nhạc gây quỹ cho các tổ chức từ thiện trẻ em."
+            },
+            {
+              "en": "Volunteering for a charity teaches young people empathy and leadership.",
+              "vi": "Làm tình nguyện cho tổ chức từ thiện dạy người trẻ lòng thấu cảm và kỹ năng lãnh đạo."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "donate to charity",
+              "vi": "quyên góp từ thiện"
+            },
+            {
+              "phrase": "raise money for charity",
+              "vi": "gây quỹ từ thiện"
+            }
+          ],
+          "synonyms": [
+            "aid organisation",
+            "non-profit"
+          ],
+          "antonyms": [],
+          "family": [
+            "charitable (adj)"
+          ]
+        },
+        {
+          "word": "generous",
+          "ipa": "/ˈdʒen.ər.əs/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🎁",
+          "meaning": "hào phóng, rộng lượng",
+          "example": "The entrepreneur was generous with both his money and his mentorship.",
+          "example_vi": "Vị doanh nhân rất hào phóng cả về tiền bạc lẫn việc dìu dắt thế hệ trẻ.",
+          "usage": "Sẵn lòng chia sẻ tiền bạc, thời gian hoặc sự giúp đỡ một cách tử tế.",
+          "ieltsUse": "Speaking Part 1–3 & Reading về nhân vật truyền cảm hứng.",
+          "pitfall": "Chính tả dễ sai: g-e-n-e-r-o-u-s (có 2 chữ e).",
+          "examples": [
+            {
+              "en": "The entrepreneur was generous with both his money and his mentorship.",
+              "vi": "Vị doanh nhân rất hào phóng cả về tiền bạc lẫn việc dìu dắt thế hệ trẻ."
+            },
+            {
+              "en": "It was generous of our neighbour to lend us his tools.",
+              "vi": "Hàng xóm của chúng tôi thật rộng lượng khi cho mượn dụng cụ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "be generous with sth",
+              "vi": "hào phóng với điều gì"
+            }
+          ],
+          "synonyms": [
+            "kind",
+            "giving",
+            "charitable"
+          ],
+          "antonyms": [
+            "selfish",
+            "stingy"
+          ],
+          "family": [
+            "generosity (n)",
+            "generously (adv)"
+          ]
+        },
+        {
+          "word": "graduate",
+          "ipa": "/ˈɡrædʒ.u.ət/",
+          "pos": "n [C] / v",
+          "posVi": "Danh từ / Động từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "🎓",
+          "meaning": "sinh viên tốt nghiệp / tốt nghiệp",
+          "example": "Competition among university graduates for top positions is fiercer than ever.",
+          "example_vi": "Sự cạnh tranh giữa sinh viên tốt nghiệp đại học cho các vị trí hàng đầu khốc liệt hơn bao giờ hết.",
+          "usage": "Người đã hoàn thành chương trình đại học và nhận bằng cấp.",
+          "ieltsUse": "Writing Task 2 về giáo dục và thị trường lao động.",
+          "pitfall": "Động từ đi với \"from\": graduate from university (không nói \"graduate university\" ✗).",
+          "examples": [
+            {
+              "en": "Competition among university graduates for top positions is fiercer than ever.",
+              "vi": "Sự cạnh tranh giữa sinh viên tốt nghiệp đại học cho các vị trí hàng đầu khốc liệt hơn bao giờ hết."
+            },
+            {
+              "en": "She graduated from medical school with top honours.",
+              "vi": "Cô ấy tốt nghiệp trường y với danh hiệu xuất sắc."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "university graduate",
+              "vi": "sinh viên tốt nghiệp đại học"
+            },
+            {
+              "phrase": "graduate from",
+              "vi": "tốt nghiệp từ"
+            }
+          ],
+          "synonyms": [
+            "degree holder"
+          ],
+          "antonyms": [
+            "undergraduate"
+          ],
+          "family": [
+            "graduation (n)"
+          ]
+        },
+        {
+          "word": "demand",
+          "ipa": "/dɪˈmɑːnd/",
+          "pos": "n [U] / v",
+          "posVi": "Danh từ / Động từ",
+          "level": "B1",
+          "register": "academic",
+          "img": "📈",
+          "meaning": "nhu cầu (thị trường) / đòi hỏi",
+          "example": "Skilled software engineers remain in high demand across global markets.",
+          "example_vi": "Kỹ sư phần mềm giỏi vẫn đang có nhu cầu rất cao trên thị trường toàn cầu.",
+          "usage": "Mức độ cần thiết hoặc mong muốn của xã hội/khách hàng đối với một kỹ năng hay sản phẩm.",
+          "ieltsUse": "Writing Task 2 & Reading về việc làm và kinh tế.",
+          "pitfall": "Collocation vàng: be in high demand (được săn đón nhiều); demand FOR something (nhu cầu về cái gì).",
+          "examples": [
+            {
+              "en": "Skilled software engineers remain in high demand across global markets.",
+              "vi": "Kỹ sư phần mềm giỏi vẫn đang có nhu cầu rất cao trên thị trường toàn cầu."
+            },
+            {
+              "en": "Success in professional sport demands extraordinary patience.",
+              "vi": "Thành công trong thể thao chuyên nghiệp đòi hỏi sự kiên nhẫn phi thường."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "in high demand",
+              "vi": "có nhu cầu cao"
+            },
+            {
+              "phrase": "demand for sth",
+              "vi": "nhu cầu về"
+            }
+          ],
+          "synonyms": [
+            "need",
+            "requirement"
+          ],
+          "antonyms": [
+            "supply"
+          ],
+          "family": [
+            "demanding (adj)"
+          ]
+        },
+        {
+          "word": "keen on",
+          "ipa": "/kiːn ɒn/",
+          "pos": "adjp",
+          "posVi": "Cụm tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "✨",
+          "meaning": "say mê, rất thích thú làm gì",
+          "example": "He has been keen on playing chess since he was eight years old.",
+          "example_vi": "Cậu ấy say mê chơi cờ vua từ năm tám tuổi.",
+          "usage": "Rất hào hứng, quan tâm và muốn làm một hoạt động nào đó.",
+          "ieltsUse": "Speaking Part 1/2 tự nhiên thay cho việc lặp \"like\".",
+          "pitfall": "Sau giới từ \"on\" luôn là Danh từ hoặc V-ing: keen on playing football (KHÔNG \"keen on play\" ✗).",
+          "examples": [
+            {
+              "en": "He has been keen on playing chess since he was eight years old.",
+              "vi": "Cậu ấy say mê chơi cờ vua từ năm tám tuổi."
+            },
+            {
+              "en": "Many teenagers are keen on entering televised singing contests.",
+              "vi": "Nhiều thanh thiếu niên rất hào hứng tham gia các cuộc thi hát truyền hình."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "be keen on + V-ing/N",
+              "vi": "say mê làm gì"
+            }
+          ],
+          "synonyms": [
+            "enthusiastic about",
+            "fond of"
+          ],
+          "antonyms": [
+            "indifferent to"
+          ],
+          "family": []
+        },
+        {
+          "word": "familiar",
+          "ipa": "/fəˈmɪl.i.ər/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "👋",
+          "meaning": "quen thuộc, thông thạo",
+          "example": "Viewers around the world are familiar with television talent competitions.",
+          "example_vi": "Khán giả khắp thế giới đều quen thuộc với các cuộc thi tài năng trên truyền hình.",
+          "usage": "Dễ nhận ra vì đã từng gặp, nghe hoặc học trước đó.",
+          "ieltsUse": "Reading & Speaking về thói quen, trí nhớ và kỹ năng.",
+          "pitfall": "Phân biệt: be familiar WITH sth (tôi quen thuộc với cái gì) vs. sth is familiar TO sb (cái gì quen với ai).",
+          "examples": [
+            {
+              "en": "Viewers around the world are familiar with television talent competitions.",
+              "vi": "Khán giả khắp thế giới đều quen thuộc với các cuộc thi tài năng trên truyền hình."
+            },
+            {
+              "en": "Her voice sounded familiar, though I could not recall her name.",
+              "vi": "Giọng cô ấy nghe quen quen dù tôi không nhớ nổi tên."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "be familiar with sth",
+              "vi": "quen thuộc với"
+            }
+          ],
+          "synonyms": [
+            "well-known",
+            "recognisable"
+          ],
+          "antonyms": [
+            "unfamiliar",
+            "strange"
+          ],
+          "family": [
+            "familiarity (n)"
+          ]
+        },
+        {
+          "word": "unexpected",
+          "ipa": "/ˌʌn.ɪkˈspek.tɪd/",
+          "pos": "adj",
+          "posVi": "Tính từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "😮",
+          "meaning": "bất ngờ, ngoài dự kiến",
+          "example": "Winning the regional competition was a completely unexpected turning point in his life.",
+          "example_vi": "Chiến thắng cuộc thi cấp vùng là một bước ngoặt hoàn toàn bất ngờ trong đời anh ấy.",
+          "usage": "Xảy ra đột ngột khiến bạn ngạc nhiên vì không lường trước được.",
+          "ieltsUse": "Reading & Speaking Part 2 kể chuyện trải nghiệm.",
+          "pitfall": "Tiền tố phủ định un- + expected.",
+          "examples": [
+            {
+              "en": "Winning the regional competition was a completely unexpected turning point in his life.",
+              "vi": "Chiến thắng cuộc thi cấp vùng là một bước ngoặt hoàn toàn bất ngờ trong đời anh ấy."
+            },
+            {
+              "en": "Successful people adapt calmly when they face unexpected obstacles.",
+              "vi": "Người thành công thích nghi bình tĩnh khi đối mặt trở ngại bất ngờ."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "unexpected obstacle",
+              "vi": "trở ngại bất ngờ"
+            },
+            {
+              "phrase": "unexpected success",
+              "vi": "thành công bất ngờ"
+            }
+          ],
+          "synonyms": [
+            "surprising",
+            "unforeseen"
+          ],
+          "antonyms": [
+            "expected",
+            "predictable"
+          ],
+          "family": [
+            "expect (v)",
+            "expectation (n)"
+          ]
+        },
+        {
+          "word": "seminar",
+          "ipa": "/ˈsem.ɪ.nɑːr/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "academic",
+          "img": "🗣️",
+          "meaning": "buổi hội thảo chuyên đề, lớp thảo luận",
+          "example": "The university invited a famous entrepreneur to lead a career seminar.",
+          "example_vi": "Trường đại học mời một doanh nhân nổi tiếng chủ trì buổi hội thảo nghề nghiệp.",
+          "usage": "Buổi họp nhóm học thuật cùng giảng viên hoặc chuyên gia để thảo luận sâu về một chủ đề.",
+          "ieltsUse": "Listening Section 3 & Reading về môi trường đại học.",
+          "pitfall": "Phân biệt: lecture (bài giảng đông sinh viên) vs. seminar (lớp thảo luận tương tác nhóm).",
+          "examples": [
+            {
+              "en": "The university invited a famous entrepreneur to lead a career seminar.",
+              "vi": "Trường đại học mời một doanh nhân nổi tiếng chủ trì buổi hội thảo nghề nghiệp."
+            },
+            {
+              "en": "Active participation in seminars helps students sharpen critical thinking.",
+              "vi": "Tham gia tích cực vào các buổi thảo luận giúp sinh viên rèn tư duy phản biện."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "attend a seminar",
+              "vi": "tham dự hội thảo"
+            },
+            {
+              "phrase": "lead a seminar",
+              "vi": "chủ trì hội thảo"
+            }
+          ],
+          "synonyms": [
+            "workshop",
+            "discussion class"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "presentation",
+          "ipa": "/ˌprez.ənˈteɪ.ʃən/",
+          "pos": "n [C]",
+          "posVi": "Danh từ đếm được",
+          "level": "B1",
+          "register": "academic",
+          "img": "📽️",
+          "meaning": "bài thuyết trình",
+          "example": "Practising in front of friends helped her deliver a confident presentation.",
+          "example_vi": "Tập dượt trước bạn bè giúp cô ấy thực hiện bài thuyết trình tự tin.",
+          "usage": "Buổi nói chuyện trình bày thông tin hoặc ý tưởng trước người nghe.",
+          "ieltsUse": "Listening Section 3 & Speaking về học tập, công việc.",
+          "pitfall": "Động từ đi kèm chuẩn: give / deliver / make a presentation (KHÔNG nói \"do a presentation\" trong văn học thuật).",
+          "examples": [
+            {
+              "en": "Practising in front of friends helped her deliver a confident presentation.",
+              "vi": "Tập dượt trước bạn bè giúp cô ấy thực hiện bài thuyết trình tự tin."
+            },
+            {
+              "en": "Visual slides make a complex presentation much easier to follow.",
+              "vi": "Trang chiếu trực quan giúp bài thuyết trình phức tạp dễ theo dõi hơn nhiều."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "give/deliver a presentation",
+              "vi": "thuyết trình"
+            }
+          ],
+          "synonyms": [
+            "talk",
+            "speech"
+          ],
+          "antonyms": [],
+          "family": [
+            "present (v)"
+          ]
+        },
+        {
+          "word": "image",
+          "ipa": "/ˈɪm.ɪdʒ/",
+          "pos": "n [C, U]",
+          "posVi": "Danh từ",
+          "level": "B1",
+          "register": "neutral",
+          "img": "🪞",
+          "meaning": "hình ảnh (công chúng), ấn tượng",
+          "example": "Television shows often care more about a contestant's public image than musical skill.",
+          "example_vi": "Các chương trình TV thường quan tâm đến hình ảnh công chúng của thí sinh hơn kỹ năng âm nhạc.",
+          "usage": "Cách công chúng hoặc người khác nhìn nhận, đánh giá về một cá nhân hay tổ chức.",
+          "ieltsUse": "Reading & Writing Task 2 về người nổi tiếng và truyền thông.",
+          "pitfall": "Collocation chuẩn: public image (hình ảnh trước công chúng), damage/protect one's image.",
+          "examples": [
+            {
+              "en": "Television shows often care more about a contestant's public image than musical skill.",
+              "vi": "Các chương trình TV thường quan tâm đến hình ảnh công chúng của thí sinh hơn kỹ năng âm nhạc."
+            },
+            {
+              "en": "Charitable work can build a positive image for a company.",
+              "vi": "Hoạt động từ thiện có thể xây dựng hình ảnh tích cực cho doanh nghiệp."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "public image",
+              "vi": "hình ảnh công chúng"
+            },
+            {
+              "phrase": "positive image",
+              "vi": "hình ảnh tích cực"
+            }
+          ],
+          "synonyms": [
+            "reputation",
+            "perception"
+          ],
+          "antonyms": [],
+          "family": []
+        },
+        {
+          "word": "try hard",
+          "ipa": "/traɪ hɑːd/",
+          "pos": "vp",
+          "posVi": "Cụm động từ",
+          "level": "A2",
+          "register": "neutral",
+          "img": "🔥",
+          "meaning": "cố gắng hết sức, nỗ lực chăm chỉ",
+          "example": "Even if you lack natural talent, you can improve dramatically if you try hard.",
+          "example_vi": "Ngay cả khi thiếu năng khiếu bẩm sinh, bạn vẫn tiến bộ vượt bậc nếu cố gắng hết sức.",
+          "usage": "Dốc toàn bộ sức lực và quyết tâm để làm tốt nhất một việc gì đó.",
+          "ieltsUse": "Nền tảng Band 4–5 (nâng cấp trong Writing sang \"make a concerted effort / work diligently\").",
+          "pitfall": "Lưu ý \"hard\" vừa là tính từ vừa là trạng từ (try hard — KHÔNG viết \"try hardly\" vì \"hardly\" nghĩa là \"hầu như không\"!).",
+          "examples": [
+            {
+              "en": "Even if you lack natural talent, you can improve dramatically if you try hard.",
+              "vi": "Ngay cả khi thiếu năng khiếu bẩm sinh, bạn vẫn tiến bộ vượt bậc nếu cố gắng hết sức."
+            },
+            {
+              "en": "She tried hard to balance university assignments with part-time work.",
+              "vi": "Cô ấy cố gắng hết sức cân bằng bài tập đại học với việc làm thêm."
+            }
+          ],
+          "collocs": [
+            {
+              "phrase": "try hard to do sth",
+              "vi": "nỗ lực làm gì"
+            }
+          ],
+          "synonyms": [
+            "work hard",
+            "strive",
+            "make an effort"
+          ],
+          "antonyms": [
+            "give up"
+          ],
+          "family": [
+            "hard work (np)"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "u06-v1",
+          "type": "match",
+          "q": "Ghép cặp từ vựng Thành công & Tài năng Unit 6 với nghĩa tiếng Việt:",
+          "pairs": [
+            [
+              "natural ability",
+              "năng khiếu bẩm sinh"
+            ],
+            [
+              "determined",
+              "quyết tâm, kiên định"
+            ],
+            [
+              "vital element",
+              "yếu tố thiết yếu"
+            ],
+            [
+              "quality of life",
+              "chất lượng cuộc sống"
+            ],
+            [
+              "reject",
+              "từ chối, bác bỏ"
+            ]
+          ],
+          "explanation": "Đây là 5 cụm/từ cốt lõi xuất hiện xuyên suốt bài Reading & Writing chủ đề Being human."
+        },
+        {
+          "id": "u06-v2",
+          "type": "match",
+          "q": "Ghép cặp Paraphrase nâng Band cho Writing Task 2 Unit 6:",
+          "pairs": [
+            [
+              "rich",
+              "wealthy"
+            ],
+            [
+              "born talent",
+              "natural ability"
+            ],
+            [
+              "very important part",
+              "vital element"
+            ],
+            [
+              "reach the highest level",
+              "get to the top"
+            ],
+            [
+              "refuse",
+              "reject"
+            ]
+          ],
+          "explanation": "Thay rich → wealthy, refuse → reject, very important part → vital element giúp bài viết đạt văn phong học thuật."
+        },
+        {
+          "id": "u06-v3",
+          "type": "mcq",
+          "q": "Which sentence distinguishes \"practise\" (verb) and \"practice\" (noun) CORRECTLY in British English?",
+          "opts": [
+            "Athletes who practise every morning benefit from regular practice.",
+            "Athletes who practice every morning benefit from regular practise.",
+            "Athletes who are practise every morning win easily.",
+            "Daily practise is the key of success."
+          ],
+          "a": 0,
+          "explanation": "Chuẩn Anh–Anh: practise (động từ, có chữ s) vs. practice (danh từ, có chữ c); và \"key TO success\"."
+        },
+        {
+          "id": "u06-v4",
+          "type": "mcq",
+          "q": "Which sentence has NO spelling mistake (bẫy chính tả hậu tố Unit 6)?",
+          "opts": [
+            "Her achievement was the result of careful development and successful planning.",
+            "Her acheivement was the result of carefull developement and sucessful planning.",
+            "Beginning a new career is unecessary if you have lazyness.",
+            "Good atendance really hapened to help his arguement."
+          ],
+          "a": 0,
+          "explanation": "Chính tả chuẩn Unit 6: achievement, careful (1 chữ l), development (không có e giữa p-m), successful (1 chữ l cuối), argument (bỏ e), laziness (y→i), beginning (2 chữ n), unnecessary (2 chữ n, 2 chữ s)."
+        },
+        {
+          "id": "u06-v5",
+          "type": "fill",
+          "q": "Điền 1 giới từ đúng: Hard work and discipline are the true key ___ success.",
+          "a": [
+            "to"
+          ],
+          "explanation": "Cụm cố định: the key TO success (chìa khóa dẫn đến thành công)."
+        },
+        {
+          "id": "u06-v6",
+          "type": "fill",
+          "q": "Viết danh từ đúng chính tả của \"lazy\" (sự lười biếng · đổi -y thành -i + ness) và \"argue\" (cuộc tranh luận · bỏ e + ment), cách nhau dấu cách:",
+          "a": [
+            "laziness argument"
+          ],
+          "explanation": "Quy tắc hậu tố Unit 6: lazy → laziness; argue → argument (bỏ e trước -ment)."
+        },
+        {
+          "id": "u06-v7",
+          "type": "mcq",
+          "q": "Many young people are keen ___ entering TV talent shows, hoping to ___ in becoming famous.",
+          "opts": [
+            "on / succeed",
+            "in / success",
+            "at / successful",
+            "for / achieve"
+          ],
+          "a": 0,
+          "explanation": "keen ON + V-ing (say mê làm gì) và succeed IN + V-ing (thành công làm gì)."
+        },
+        {
+          "id": "u06-v8",
+          "type": "mcq",
+          "q": "Supportive parents ___ their children ___ keep trying after failure.",
+          "opts": [
+            "encourage / to",
+            "encourage / for",
+            "reject / to",
+            "identify / on"
+          ],
+          "a": 0,
+          "explanation": "Cấu trúc chuẩn: encourage somebody TO do something."
+        }
+      ]
+    },
+    "grammar": {
+      "title": "Câu điều kiện Loại 0 & Loại 1 (if / unless)",
+      "desc": "Phân biệt Zero vs. First conditional, dùng \"unless\" không phủ định kép & tránh dùng \"will\" trong mệnh đề if",
+      "theory": [
+        {
+          "heading": "1. Zero Conditional & First Conditional (Cambridge Grammar U17)",
+          "summary": "Câu điều kiện giúp lập luận nhân–quả sắc bén trong Writing Task 2 (đặc biệt khi bàn về điều kiện để thành công).",
+          "rules": [
+            {
+              "label": "Zero conditional (Sự thật hiển nhiên / Quy luật chung)",
+              "formula": "If / Unless + Present simple,  Present simple",
+              "good": "If athletes train consistently, their stamina improves over time.",
+              "bad": "If athletes will train consistently, their stamina improving."
+            },
+            {
+              "label": "First conditional (Tình huống có thể xảy ra ở tương lai)",
+              "formula": "If / Unless + Present simple,  will / can / should / must / may + V-inf",
+              "good": "If a talented singer practises daily, she will build a lasting career.",
+              "bad": "If a talented singer will practise daily, she will build a career."
+            },
+            {
+              "label": "Dấu phẩy & Đảo vị trí mệnh đề",
+              "formula": "Mệnh đề If đứng đầu → CÓ dấu phẩy (,). Mệnh đề If đứng sau → KHÔNG cần dấu phẩy.",
+              "good": "You can reach the top if you stay determined.",
+              "bad": "If you stay determined you can reach the top."
+            }
+          ],
+          "tip": "Quy tắc vàng: TUYỆT ĐỐI không đặt \"will\" ngay sau \"if\" hoặc \"unless\" trong mệnh đề điều kiện!"
+        },
+        {
+          "heading": "2. Cách dùng \"Unless\" (Trừ khi = If ... not)",
+          "summary": "Dùng \"unless\" giúp nâng cấp ngữ pháp GRA ở Band 5–6, nhưng rất dễ mắc lỗi phủ định kép.",
+          "rules": [
+            {
+              "label": "Unless = If ... not (KHÔNG thêm \"not\" vào mệnh đề unless)",
+              "formula": "Unless + S + V (khẳng định), S + won't / can't + V-inf",
+              "good": "Unless you work hard, natural talent alone will not make you successful.",
+              "bad": "Unless you do not work hard, you will not succeed."
+            }
+          ],
+          "tip": "Kiểm tra nhanh: Thay \"unless\" bằng \"if ... not\" — nếu câu dịch ra có 2 chữ \"không\" trong cùng mệnh đề thì chắc chắn bị sai phủ định kép."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "u06-g1",
+          "type": "spot",
+          "q": "Chạm vào phần sai trong câu điều kiện loại 1 và chọn cách sửa:",
+          "s": "If young players will practise regularly, they will improve their teamwork.",
+          "w": 3,
+          "fix": [
+            "practise",
+            "practised",
+            "practising"
+          ],
+          "a": 0,
+          "explanation": "Không dùng \"will\" trong mệnh đề \"If\" — mệnh đề điều kiện loại 1 luôn chia Hiện tại đơn (\"practise\")."
+        },
+        {
+          "id": "u06-g2",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi phủ định kép với \"unless\":",
+          "s": "Unless a businessperson does not adapt quickly, their company may fail.",
+          "w": 3,
+          "fix": [
+            "adapts",
+            "will adapt",
+            "did not adapt"
+          ],
+          "a": 0,
+          "explanation": "\"Unless\" đã mang nghĩa \"If ... not\" → động từ sau \"unless\" phải ở thể khẳng định: \"Unless a businessperson adapts quickly\"."
+        },
+        {
+          "id": "u06-g3",
+          "type": "mcq",
+          "q": "Unless contestants ___ genuine musical ability, their fame from TV shows ___ last long.",
+          "opts": [
+            "have / will not",
+            "don't have / will not",
+            "will have / won't",
+            "had / does not"
+          ],
+          "a": 0,
+          "explanation": "First conditional với unless: Unless + Hiện tại đơn khẳng định (have), S + will not + V-inf (will not last)."
+        },
+        {
+          "id": "u06-g4",
+          "type": "mcq",
+          "q": "Which sentence is a correct Zero Conditional expressing a general truth?",
+          "opts": [
+            "If people sleep poorly, they find it harder to concentrate.",
+            "If people will sleep poorly, they found it harder to concentrate.",
+            "If people sleep poorly, they would find it harder.",
+            "Unless people don't sleep well, they feel tired."
+          ],
+          "a": 0,
+          "explanation": "Zero conditional (sự thật hiển nhiên): If + Present simple, Present simple."
+        },
+        {
+          "id": "u06-g5",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi chia động từ sau động từ khuyết thiếu trong câu điều kiện:",
+          "s": "If students manage their time well, they can achieves high marks.",
+          "w": 8,
+          "fix": [
+            "achieve",
+            "achieving",
+            "achieved"
+          ],
+          "a": 0,
+          "explanation": "Sau modal verb (will / can / should / must) luôn là động từ nguyên thể không \"to\": \"can achieve\"."
+        },
+        {
+          "id": "u06-g6",
+          "type": "fill",
+          "q": "Điền 1 liên từ điều kiện (nghĩa là \"trừ khi\"): ___ you practise speaking aloud, your fluency will not improve.",
+          "a": [
+            "Unless"
+          ],
+          "explanation": "Unless = If ... not (Trừ khi bạn luyện nói thành tiếng...)."
+        },
+        {
+          "id": "u06-g7",
+          "type": "mcq",
+          "q": "Chọn câu viết lại ĐÚNG của: \"If you do not stay focused, you might miss your chance.\"",
+          "opts": [
+            "Unless you stay focused, you might miss your chance.",
+            "Unless you do not stay focused, you might miss your chance.",
+            "Unless you will stay focused, you might miss your chance.",
+            "If you stay focused, you might miss your chance."
+          ],
+          "a": 0,
+          "explanation": "If + phủ định (do not stay) ↔ Unless + khẳng định (stay)."
+        },
+        {
+          "id": "u06-g8",
+          "type": "fill",
+          "q": "Sửa lỗi chính tả từ trong ngoặc (bắt buộc / không cần thiết — Unit 6): Comparing yourself to celebrities all day is completely ___ (unecessary).",
+          "a": [
+            "unnecessary"
+          ],
+          "explanation": "unnecessary = un- + necessary (2 chữ n, 1 chữ c, 2 chữ s)."
+        }
+      ]
+    },
+    "writing": {
+      "task": "task2",
+      "subType": "opinion",
+      "title": "Writing Task 2 · Bàn luận Yếu tố Thành công (Hard work vs. Talent)",
+      "minWords": 250,
+      "timeMins": 40,
+      "prompt": "Some people believe that natural talent is the most important factor for success in sport, music, or business, while others argue that hard work matters much more. What is your opinion?",
+      "visual": null,
+      "analysis": [
+        {
+          "label": "1. Xác định câu hỏi & Quan điểm nhất quán",
+          "detail": "Đề hỏi trực tiếp \"What is your opinion?\" → Bạn có thể chọn: (a) Hard work quan trọng hơn, hoặc (b) Cả hai đều cần nhưng nỗ lực quyết định lâu dài — và giữ vững lập trường từ Mở bài đến Kết bài."
+        },
+        {
+          "label": "2. Ví dụ thực tế đắt giá (Unit 6)",
+          "detail": "Dẫn chứng cụ thể từ đời thực: footballers (luyện tập thể lực hàng ngày), singers/musicians (luyện thanh/đàn hàng nghìn giờ), businesspeople (kiên trì sau khi bị từ chối), TV talent shows (nổi nhanh nhưng dễ chìm nếu lười rèn luyện)."
+        },
+        {
+          "label": "3. Bố cục 4 đoạn chuẩn",
+          "detail": "Intro (paraphrase + nêu quan điểm) → Body 1 (Vai trò của tài năng bẩm sinh — khởi đầu thuận lợi nhưng chưa đủ) → Body 2 (Vì sao nỗ lực bền bỉ quyết định thành công thực sự) → Conclusion."
+        },
+        {
+          "label": "4. Ngữ pháp & Từ vựng Unit 6",
+          "detail": "Vận dụng Zero/First conditional (if / unless), natural ability, determined, practise regularly, key to success, get to the top, achievement."
+        }
+      ],
+      "outlineExercises": [
+        {
+          "id": "u06-w1",
+          "type": "sort",
+          "q": "Phân loại các lập luận sau thuộc về \"Vai trò của Tài năng\" hay \"Vai trò của Nỗ lực (Hard work)\":",
+          "bins": [
+            "Vai trò của Tài năng",
+            "Vai trò của Nỗ lực"
+          ],
+          "items": [
+            [
+              "Một số ca sĩ có chất giọng thiên bẩm giúp họ nổi bật ngay từ nhỏ",
+              0
+            ],
+            [
+              "Cầu thủ chuyên nghiệp phải tập luyện nhiều giờ mỗi ngày mới giữ phong độ",
+              1
+            ],
+            [
+              "Nhiều doanh nhân thành đạt từng bị từ chối nhiều lần nhưng không bỏ cuộc",
+              1
+            ],
+            [
+              "Năng khiếu giúp rút ngắn thời gian học kỹ thuật cơ bản ở giai đoạn đầu",
+              0
+            ]
+          ],
+          "explanation": "Phân chia ý rõ theo 2 vế giúp bài Task 2 cân bằng, không lặp ý và thuyết phục hơn."
+        },
+        {
+          "id": "u06-w2",
+          "type": "mcq",
+          "q": "Câu điều kiện nào dùng ĐÚNG và ăn điểm nhất để chứng minh ý \"tài năng thôi là chưa đủ\"?",
+          "opts": [
+            "Unless talented singers practise regularly, they will struggle to maintain a long career.",
+            "Unless talented singers do not practise regularly, they will struggle.",
+            "If talented singers will not practise, they struggling.",
+            "Talent is good because singers are rich."
+          ],
+          "a": 0,
+          "explanation": "Dùng chuẩn First conditional với \"Unless\" kết hợp động từ \"practise\" và trạng từ \"regularly\"."
+        },
+        {
+          "id": "u06-w3",
+          "type": "mcq",
+          "q": "Trong đoạn Kết bài (Conclusion), điều nào TUYỆT ĐỐI KHÔNG nên làm?",
+          "opts": [
+            "Đưa thêm một luận điểm hoàn toàn mới chưa từng nhắc tới ở thân bài",
+            "Tóm tắt lại 2 ý chính đã bàn bằng cách diễn đạt khác",
+            "Khẳng định lại quan điểm cá nhân nhất quán với Mở bài",
+            "Mở đầu bằng \"In conclusion,\" hoặc \"All in all,\""
+          ],
+          "a": 0,
+          "explanation": "Kết bài IELTS chỉ tóm tắt và khẳng định lại quan điểm; đưa ý mới vào kết bài sẽ làm giảm điểm Coherence & Cohesion."
+        },
+        {
+          "id": "u06-w4",
+          "type": "order",
+          "q": "Sắp xếp 4 đoạn chuẩn cho bài Writing Task 2 về Hard work vs. Talent:",
+          "steps": [
+            "Introduction: Paraphrase 2 quan điểm và khẳng định hard work là yếu tố quyết định hơn",
+            "Body 1: Thừa nhận lợi thế khởi đầu của natural ability (vd: âm nhạc, thể thao) nhưng chỉ ra giới hạn của nó",
+            "Body 2: Phân tích sức mạnh của hard work & determination (vd: vận động viên, doanh nhân, thí sinh TV show)",
+            "Conclusion: Tóm gọn và tái khẳng định nỗ lực bền bỉ là chìa khóa thành công lâu dài"
+          ],
+          "explanation": "Đi từ \"mặt đối lập (thừa nhận có chừng mực)\" sang \"mặt bạn ủng hộ (phân tích sâu)\" tạo mạch lập luận cực thuyết phục."
+        }
+      ],
+      "modelAnswer": {
+        "wordCount": 268,
+        "paragraphs": [
+          {
+            "role": "Introduction (Paraphrase + Quan điểm)",
+            "text": "People have long debated whether reaching the top in fields such as sport, music, or business depends mainly on natural ability or on dedicated effort. While I agree that inborn talent provides a helpful head start, I firmly believe that hard work is the true key to lasting success.",
+            "highlights": [
+              {
+                "phrase": "natural ability or on dedicated effort",
+                "note": "Paraphrase mượt mà cho \"natural talent\" và \"hard work\"."
+              },
+              {
+                "phrase": "I firmly believe that hard work is the true key to lasting success",
+                "note": "Nêu quan điểm rõ ràng, nhất quán ngay từ Mở bài."
+              }
+            ]
+          },
+          {
+            "role": "Body 1 (Thừa nhận vai trò của Tài năng — có giới hạn)",
+            "text": "Admittedly, natural talent is a valuable advantage at the beginning of a career. For example, a child with an instinctive sense of rhythm may learn to play the piano much faster than classmates who lack that gift. Similarly, certain television talent shows quickly turn gifted young singers into household names. However, unless talented individuals practise regularly and stay disciplined, their early success rarely lasts for long.",
+            "highlights": [
+              {
+                "phrase": "Admittedly,",
+                "note": "Từ nối nhượng bộ tự nhiên giúp bài viết cân bằng, khách quan."
+              },
+              {
+                "phrase": "unless talented individuals practise regularly",
+                "note": "Vận dụng chuẩn câu điều kiện Unit 6 (Zero conditional với unless)."
+              }
+            ]
+          },
+          {
+            "role": "Body 2 (Chứng minh Nỗ lực quyết định thành công bền vững)",
+            "text": "In contrast, consistent hard work and determination can overcome almost any limitation. Take professional footballers as an example: even the world's most skilful players spend hours every day refining their fitness and tactics. In the business world as well, many wealthy entrepreneurs had their first ideas rejected, yet they succeeded because they kept learning from failure. If ordinary people set clear goals and work patiently every day, they can achieve remarkable results in any profession.",
+            "highlights": [
+              {
+                "phrase": "Take professional footballers as an example:",
+                "note": "Cách dẫn ví dụ thực tế tự nhiên thay vì lặp \"For example,\"."
+              },
+              {
+                "phrase": "had their first ideas rejected",
+                "note": "Dùng từ vựng Unit 6 (\"reject\") cực tự nhiên trong ngữ cảnh doanh nhân."
+              },
+              {
+                "phrase": "If ordinary people set clear goals ... they can achieve",
+                "note": "Câu điều kiện loại 1 chuẩn ngữ pháp Unit 6."
+              }
+            ]
+          },
+          {
+            "role": "Conclusion (Kết bài)",
+            "text": "In conclusion, although natural talent can open the first door, it is a vital element only when combined with daily effort. Overall, determined hard work remains far more important for long-term achievement.",
+            "highlights": [
+              {
+                "phrase": "a vital element",
+                "note": "Tái sử dụng cụm từ khóa đắt giá của Unit 6 ở kết bài."
+              }
+            ]
+          }
+        ]
+      },
+      "checklist": [
+        "Đạt tối thiểu 250 từ và giữ vững 1 quan điểm nhất quán từ đầu tới cuối?",
+        "Có đưa ít nhất 2 ví dụ thực tế cụ thể (vận động viên, ca sĩ, doanh nhân, TV talent shows)?",
+        "Vận dụng ít nhất 1 câu điều kiện Zero/First conditional (if hoặc unless) không lỗi \"will\" hay phủ định kép?",
+        "Phân biệt chuẩn practise (v) vs. practice (n) và soát lỗi chính tả hậu tố (achievement, successful, careful, development)?",
+        "Kết bài tóm tắt gọn gàng và không thêm ý mới?"
+      ]
+    },
+    "boss": {
+      "title": "Boss Fight Unit 6 (Being Human)",
+      "desc": "10 câu tổng hợp Từ vựng Thành công · Chính tả Hậu tố · Câu điều kiện 0/1 & Task 2",
+      "passRate": 0.7,
+      "items": [
+        {
+          "id": "u06-b1",
+          "type": "mcq",
+          "q": "Câu điều kiện loại 1 nào ĐÚNG?",
+          "opts": [
+            "If she trains hard, she will qualify for the finals.",
+            "If she will train hard, she qualifies.",
+            "Unless she doesn't train, she will lose.",
+            "If she trains hard, she will qualifies."
+          ],
+          "a": 0,
+          "explanation": "First conditional: If + Present simple, S + will + V-inf (không \"will\" trong mệnh đề If, không thêm -s sau will)."
+        },
+        {
+          "id": "u06-b2",
+          "type": "mcq",
+          "q": "Từ nào viết ĐÚNG chính tả 100%?",
+          "opts": [
+            "achievement",
+            "acheivement",
+            "developement",
+            "arguement"
+          ],
+          "a": 0,
+          "explanation": "achievement (giữ e, ie); development (không có e giữa p-m); argument (bỏ e)."
+        },
+        {
+          "id": "u06-b3",
+          "type": "fill",
+          "q": "Điền 1 từ (hậu tố -ful chỉ có 1 chữ l): You must be ___ (cẩn thận) when proofreading your essay.",
+          "a": [
+            "careful"
+          ],
+          "explanation": "Mọi tính từ đuôi -ful đều chỉ có 1 chữ l: careful, skilful, successful, useful."
+        },
+        {
+          "id": "u06-b4",
+          "type": "mcq",
+          "q": "Cụm nào dùng giới từ SAI?",
+          "opts": [
+            "the key of success",
+            "the key to success",
+            "succeed in winning",
+            "keen on singing"
+          ],
+          "a": 0,
+          "explanation": "Phải dùng \"the key TO success\", không dùng \"of\"."
+        },
+        {
+          "id": "u06-b5",
+          "type": "spot",
+          "q": "Tìm và sửa lỗi ngữ pháp với \"unless\":",
+          "s": "Unless you do not practise daily, you cannot master a musical instrument.",
+          "w": 3,
+          "fix": [
+            "practise",
+            "will practise",
+            "practised"
+          ],
+          "a": 0,
+          "explanation": "\"Unless\" đã mang nghĩa phủ định → bỏ \"do not\", viết \"Unless you practise daily\"."
+        },
+        {
+          "id": "u06-b6",
+          "type": "mcq",
+          "q": "Trong tiếng Anh–Anh chuẩn IELTS, từ nào là ĐỘNG TỪ?",
+          "opts": [
+            "practise",
+            "practice",
+            "success",
+            "achievement"
+          ],
+          "a": 0,
+          "explanation": "practise (v) vs. practice (n)."
+        },
+        {
+          "id": "u06-b7",
+          "type": "mcq",
+          "q": "Từ nào đồng nghĩa học thuật của \"rich\"?",
+          "opts": [
+            "wealthy",
+            "generous",
+            "familiar",
+            "determined"
+          ],
+          "a": 0,
+          "explanation": "wealthy = rich (giàu có)."
+        },
+        {
+          "id": "u06-b8",
+          "type": "mcq",
+          "q": "Mẹo Ngữ điệu (Intonation 1 · Unit 6) khi nói Speaking: Khi muốn báo hiệu bạn CHƯA nói xong ý (còn vế tiếp theo), giọng ở cuối vế trước thường thế nào?",
+          "opts": [
+            "Lên giọng nhẹ hoặc giữ ngang (rising/level tone)",
+            "Hạ giọng sâu rồi im lặng hẳn",
+            "Nói thật nhanh không ngắt nghỉ",
+            "Đọc đều đều không nhấn trọng âm"
+          ],
+          "a": 0,
+          "explanation": "Lên giọng nhẹ ở giữa câu báo hiệu còn ý tiếp theo; hạ giọng (falling tone) báo hiệu bạn đã hoàn tất câu trả lời."
+        },
+        {
+          "id": "u06-b9",
+          "type": "fill",
+          "q": "Điền đúng dạng quá khứ (nhân đôi phụ âm hay không?): Something unexpected ___ (happen) during the final match.",
+          "a": [
+            "happened"
+          ],
+          "explanation": "happen nhấn âm 1 (/ˈhæp.ən/) → KHÔNG nhân đôi n: happened (khác với plan → planned, begin → beginning)."
+        },
+        {
+          "id": "u06-b10",
+          "type": "mcq",
+          "q": "Câu nào có sự nhất quán quan điểm TỐT NHẤT trong Task 2?",
+          "opts": [
+            "Mở bài nêu rõ \"hard work matters more\" → Thân bài chứng minh → Kết bài khẳng định lại \"hard work is more important\"",
+            "Mở bài chọn hard work → Kết bài đổi ý sang talent quan trọng nhất",
+            "Không nêu quan điểm cho tới câu cuối cùng",
+            "Chỉ nói về một vế và quên hẳn vế kia"
+          ],
+          "a": 0,
+          "explanation": "Tiêu chí Task Response đòi hỏi quan điểm rõ ràng và nhất quán xuyên suốt từ Mở bài đến Kết bài."
+        }
+      ]
+    }
+  }
+}
