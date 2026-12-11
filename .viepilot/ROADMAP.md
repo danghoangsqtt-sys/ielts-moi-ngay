@@ -6,7 +6,7 @@
 - **Version**: 1.3 → 2.0 (mỗi phase là một bản theo `docs/PLAN.md`)
 - **Goal**: Ổn định app đang chạy, mở rộng nội dung kiểm tra, thêm tiêu chí Nói/Viết, khép vòng lặp tuần với Claude; máy chủ chỉ khi người học đồng ý.
 - **Phases**: 9 (8 hoàn tất, Phase 5 huỷ) + Deep Vocab v2 (`v1.46.0 → v1.49.0`)
-- **Status**: Completed — Phase 18 (Nâng Cấp Toàn Diện Trang Cài Đặt: Hub Menu Gọn, Hình Nền Từ Vựng 6 Bước & Đồng Hồ Pomodoro Lofi Dọc · `v1.64.0`) hoàn tất trên `feat/world3d`, chờ xác nhận đẩy `main`
+- **Status**: Completed — Phase 19 (Từ Điển & Tra Cứu Từ Vựng Thông Minh · `v1.65.0`) hoàn tất trên `feat/world3d`, chờ xác nhận đẩy `main`
 - **Nguồn**: `docs/PLAN.md`, `docs/SPEC.md`, `docs/brainstorm/session-2026-12-07.md`
 
 > Đã xong trước milestone này (Phase 0): v1.0 → v1.3, xem `docs/PLAN.md` mục "Đã xong".
@@ -189,6 +189,20 @@
 
 ---
 
+### Phase 19: Từ Điển & Tra Cứu Từ Vựng Thông Minh (`v1.65.0`)
+**Goal**: Thêm tính năng Từ điển Anh ↔ Việt thông minh mở từ mọi màn hình (nút `🔍` thanh trên cùng + `Ctrl+K` + lối tắt Kho bài), kết hợp kho Offline hợp nhất ~15.000+ mục (`data/dict.json`) với tra cứu trực tuyến tự động không cần API key (`api/dict.js` + CORS fallback), thẻ kết quả sổ tay Notion, lọc từ loại, nghe phát âm từ & ví dụ, lưu 1 chạm vào Kho SRS và lịch sử tra cứu.
+**Estimated Tasks**: 3 · **Thời lượng**: ~1 buổi
+**Dependencies**: `v1.64.4` (`ielts-v99`)
+**Phase dir**: `.viepilot/phases/19-tu-dien-tra-cuu/`
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 19.1 | Biên dịch kho Từ điển Offline (`data/dict.json`) & Serverless Proxy (`api/dict.js`) | `data/dict.json` ≥ 14.000 mục song ngữ hợp lệ, `api/dict.js` sạch cú pháp không cần API key | M |
+| 19.2 | Module Từ điển sổ tay Notion, Lọc từ loại, Tra mạng tự động & Lưu SRS 1 chạm | Tra 2 chiều `< 15ms`, tự động tra mạng cho từ/cụm ngoài kho, tô vàng/xanh, nghe từ & ví dụ, `🔖 Lưu` không cộng EXP/vàng | L |
+| 19.3 | Tích hợp nút `🔍` toàn cục, Lối tắt Kho bài, Đồng bộ SW & Kiểm thử `390×844` | Nút `#dictBtn`, `Ctrl+K`, lối tắt Kho bài, `v1.65.0` (`ielts-v100`), `tests/dict.mjs` & `tests/smoke.mjs` PASS 100% | M |
+
+---
+
 ## Dependencies giữa các phase
 
 - Phase 2, 3 cần Phase 1 (kiểm thử khói, migrate, module đã tách).
@@ -210,7 +224,8 @@
 | 8. 3D Tower Defense — Thủ Thành Ngôn Ngữ | ✅ Done (`v1.50.0` → `v1.52.0`) | 4 | 4 | 100% |
 | 9. Từ Vựng Màn Hình Khóa & Thông Báo Thông Minh | ✅ Done (`v1.53.0`) | 3 | 3 | 100% |
 | 10–17. Web Push, IPA Lab, Writing, Sprint U1–4, Splash/Tour & Bento Dashboard | ✅ Done (`v1.54.0` → `v1.63.0`) | — | — | 100% |
-| 18. Nâng Cấp Trang Cài Đặt (Hub · Hình Nền Từ Vựng · Pomodoro Lofi) | ✅ Done (`v1.64.0`) | 4 | 4 | 100% |
+| 18. Nâng Cấp Trang Cài Đặt (Hub · Hình Nền Từ Vựng · Pomodoro Lofi) | ✅ Done (`v1.64.0` → `v1.64.4`) | 4 | 4 | 100% |
+| 19. Từ Điển & Tra Cứu Từ Vựng Thông Minh | ✅ Done (`v1.65.0`) | 3 | 3 | 100% |
 
 ---
 

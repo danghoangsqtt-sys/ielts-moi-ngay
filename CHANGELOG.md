@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.65.0 · 2026-12-11
+- **Từ điển & Tra cứu Từ vựng thông minh (Offline 16.250+ mục + Tự động tra mạng · `js/dict.js`, `data/dict.json`, `api/dict.js`, `index.html`, `app.js`, `styles.css`, `sw.js`)**:
+  - Thêm nút kính lúp `🔍` (`#dictBtn`) ngay trên thanh trên cùng (kèm phím tắt `Ctrl+K`) để mở Từ điển tức thì từ mọi màn hình mà không làm mất bài đang học, cùng thẻ lối tắt đầu tab **Kho bài**.
+  - Biên dịch kho từ điển offline `data/dict.json` (**16.250 mục song ngữ Anh–Việt** hợp nhất từ kho CEFR A1–C2, 25 chủ đề Deep Vocab & Unit 1–4), tìm 2 chiều Anh↔Việt `< 15ms` + tự động tra trên mạng miễn phí không cần API key (`api/dict.js` + fallback CORS trực tiếp, lưu đệm offline 200 từ).
+  - Giao diện thẻ sổ tay Notion: lọc từ loại động (`động từ / danh từ / tính từ / trạng từ / cụm từ / thành ngữ`), tô vàng từ khóa, tô xanh cụm trong ví dụ song ngữ, nút `🎧` nghe từ & nghe câu ví dụ Neural HD, nút `🔖` lưu 1 chạm vào bài `"Từ điển đã lưu"` (không cộng EXP/vàng), lịch sử tra cứu & form tự thêm thẻ nhanh.
+
 ## 1.64.4 · 2026-12-11
 - **Video Pomodoro khổ ngang 16:9 riêng cho Máy tính bảng ngang & Máy tính (`img/pomodoro/study-land-loop.mp4`, `study-land-night-loop.mp4`, `js/pomodoro.js`, `styles.css`, `sw.js`)**:
   - Tối ưu 2 video khổ ngang 10s (`3.72 MB` & `3.80 MB`) xuống **`461 KB`** (Ban ngày) và **`434 KB`** (Buổi tối) kèm poster WebP (`41 KB` & `39 KB`), bỏ luồng tiếng thừa `-an`.

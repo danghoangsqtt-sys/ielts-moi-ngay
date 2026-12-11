@@ -62,6 +62,13 @@ let TD3D = null; // mô-đun Thủ Thành 3D (Phase 8), chỉ tải khi mở gam
 let SPRINT = null; // mô-đun Chiến dịch Ôn Cấp Tốc Complete IELTS Unit 1–4 (v1.55.0)
 let WP = null; // mô-đun Studio Hình nền Từ vựng (Phase 18 · v1.64.0)
 let POMO = null; // mô-đun Đồng hồ Pomodoro Lofi dọc (Phase 18 · v1.64.0)
+let DICT = null; // mô-đun Từ điển & Tra cứu từ vựng (Phase 19 · v1.65.0)
+async function openDictMod(initialQuery = '') {
+  try {
+    DICT ||= await import('./js/dict.js');
+    await DICT.openDict({ initialQuery, onSaved: () => { if (state.tab === 'library') render(); } });
+  } catch (e) { toast('Không mở được Từ điển: ' + (e?.message || e), 3500); }
+}
 async function openWallpaperMod(mode = 'wizard') {
   try {
     WP ||= await import('./js/wallpaper.js');
@@ -76,9 +83,13 @@ async function openPomodoroMod() {
     await POMO.openPomodoro({ onClose: () => { if (state.tab === 'more') render(); } });
   } catch (e) { toast('Không mở được Đồng hồ Pomodoro: ' + (e?.message || e), 3500); }
 }
-function go(tab, sub = null, subTitle = '') { stopSpeech(); stopInlineMic(); W3D?.stopWorld3d(); TD3D?.stopTd3d(); IPA3D?.unmountIpa3d(); SPRINT?.resetSprint(); WP?.closeWallpaper?.(); POMO?.closePomodoro?.(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
+function go(tab, sub = null, subTitle = '') { stopSpeech(); stopInlineMic(); W3D?.stopWorld3d(); TD3D?.stopTd3d(); IPA3D?.unmountIpa3d(); SPRINT?.resetSprint(); WP?.closeWallpaper?.(); POMO?.closePomodoro?.(); DICT?.closeDict?.(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
 document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => go(b.dataset.tab));
 $('#settingsBtn').onclick = () => go('more');
+$('#dictBtn') && ($('#dictBtn').onclick = () => { haptic(8); openDictMod(); });
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openDictMod(); }
+});
 $('#tourBtn') && ($('#tourBtn').onclick = () => launchGuidedTour(true));
 $('#backBtn').onclick = () => { if (state.sub === 'test' && test && !test.done && !confirm('Thoát bài kiểm tra? Bài đang làm sẽ không được tính.')) return; if (state.sub === 'test') test = null; if (state.from === 'path' && /^(cur|gram):/.test(state.sub || '')) return go('library', 'path', 'Lộ trình học'); if (state.sub?.startsWith('cur:')) return go('library', 'cur', 'Lộ trình chủ đề'); if (state.sub?.startsWith('gram:')) return go('library', 'gram', 'Ngữ pháp nền tảng'); go(state.tab); };
 document.addEventListener('click', (e) => { const s = e.target.closest('[data-say]'); if (s) { e.stopPropagation(); speak(s.dataset.say); } }, true);
@@ -2776,7 +2787,8 @@ async function viewLibrary(el) {
         <button class="btn" style="margin-top:8px;min-height:32px;padding:4px 10px;font-size:.85rem" data-star="${esc(c.id)}">${c.hard ? '☆ Bỏ đánh dấu từ khó' : '⭐ Đánh dấu từ khó'}</button>
       </div></details>`).join('');
   }
-  el.innerHTML = `<button class="curbanner path" id="pathB"><span class="cb-em">🧭</span><span class="grow"><b>Lộ trình học IELTS</b><span class="small">${ps_ ? `${ps_.done}/${ps_.total} bước${ps_.cur ? ` · tiếp theo: ${esc(ps_.cur.title)}` : ' · đã xong 🎉'}` : 'Chủ đề + ngữ pháp, tự dẫn bạn đi'}</span></span><span class="cb-go">›</span></button>
+  el.innerHTML = `<button class="dict-lib-banner" id="openDictLib"><span style="font-size:1.5rem">🔍</span><span class="grow"><b style="display:block;font-size:.96rem">Từ điển Anh ↔ Việt <span class="tag green">16.250+ từ &amp; Online</span></b><span class="small muted">Tra từ đơn, cụm từ, thành ngữ, nghe phát âm &amp; lưu 1 chạm vào Kho ôn</span></span><span class="cb-go">›</span></button>
+  <button class="curbanner path" id="pathB"><span class="cb-em">🧭</span><span class="grow"><b>Lộ trình học IELTS</b><span class="small">${ps_ ? `${ps_.done}/${ps_.total} bước${ps_.cur ? ` · tiếp theo: ${esc(ps_.cur.title)}` : ' · đã xong 🎉'}` : 'Chủ đề + ngữ pháp, tự dẫn bạn đi'}</span></span><span class="cb-go">›</span></button>
   <div class="minirow"><button class="curbanner mini" id="cur"><span class="cb-em">🗺️</span><span class="grow"><b>Theo chủ đề</b><span class="small">25 chủ đề · 10★/bài</span></span></button>
   <button class="curbanner gram mini" id="gram"><span class="cb-em">📐</span><span class="grow"><b>Ngữ pháp</b><span class="small">${gs_ ? `${gs_.done}/${gs_.total} bài đã qua` : '20 bài'}</span></span></button></div>
   <div class="chips">${[['vocab', 'Từ vựng'], ['colloc', 'Collocation'], ['grammar', 'Ngữ pháp'], ['hard', '⭐ Từ khó'], ['lessons', 'Các bài']].map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
@@ -2787,6 +2799,7 @@ async function viewLibrary(el) {
   $('#q') && ($('#q').oninput = (e) => { state.libQuery = e.target.value; clearTimeout(viewLibrary._t); viewLibrary._t = setTimeout(async () => { await viewLibrary(el); const i = $('#q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250); });
   $('#libDeck') && ($('#libDeck').onclick = () => go('library', 'deck', 'Toàn bộ kho từ & Xuất CSV'));
   $('#add').onclick = () => go('more');
+  $('#openDictLib') && ($('#openDictLib').onclick = () => { haptic(8); openDictMod(); });
   $('#pathB').onclick = () => go('library', 'path', 'Lộ trình học');
   $('#cur').onclick = () => { state.from = null; go('library', 'cur', 'Lộ trình chủ đề'); };
   $('#gram').onclick = () => { state.from = null; go('library', 'gram', 'Ngữ pháp nền tảng'); };

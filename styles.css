@@ -1212,3 +1212,56 @@ body.zen main{padding-top:8px;padding-bottom:32px}
   .pomo-bottom{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:16px}
   .pomo-note{width:min(320px,36vw);flex:none}
 }
+
+/* Từ điển & Tra cứu từ vựng (Phase 19 · v1.65.0) */
+.dict-overlay{position:fixed;inset:0;z-index:68;background:var(--bg-2);display:flex;justify-content:center;overflow-y:auto;padding:calc(10px + var(--safe-t)) 12px calc(18px + var(--safe-b))}
+.dict-shell{width:100%;max-width:620px;display:flex;flex-direction:column;gap:10px}
+.dict-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:4px 0 6px;background:var(--bg-2)}
+.dict-search{flex:1;display:flex;align-items:center;gap:4px;background:#fff;border:1.5px solid var(--line-2);border-radius:999px;padding:4px 6px 4px 8px;box-shadow:0 2px 8px rgba(15,18,26,.05)}
+.dict-search:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-bg)}
+.dict-dir{border:0;background:var(--bg-2);border-radius:50%;width:32px;height:32px;font-size:1rem;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.dict-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:6px 4px;font-size:.95rem;color:var(--text)}
+.dict-go{border:0;background:transparent;width:34px;height:34px;border-radius:50%;font-size:1rem;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.dict-go:active{background:var(--hover)}
+.dict-bar{display:flex;flex-direction:column;gap:8px}
+.dict-bar[hidden],.dict-help-box[hidden]{display:none}
+.dict-bar-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px}
+.dict-res-lbl{font-size:1.02rem;font-weight:700}
+.dict-help-link{border:0;background:none;color:var(--blue);font-size:.82rem;text-decoration:underline;cursor:pointer;padding:2px 0}
+.dict-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.dict-chips::-webkit-scrollbar{display:none}
+.dict-chip{border:1px solid var(--line-2);background:#fff;color:var(--muted);border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap;flex:none}
+.dict-chip.active{background:var(--green);border-color:var(--green);color:#fff}
+.dict-help-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.dict-add-form{display:grid;gap:8px;margin-top:8px}
+.dict-add-form input,.dict-add-form select{width:100%;padding:8px 10px;border:1px solid var(--line-2);border-radius:8px;background:#fff;font-size:.88rem}
+.dict-body{display:flex;flex-direction:column;gap:12px;padding-bottom:20px}
+.dict-empty{padding:8px 2px}
+.dict-stat-pill{display:inline-block;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.8rem;color:var(--muted);margin-bottom:12px}
+.dict-sec-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.dict-clr-btn{border:0;background:none;color:var(--red);font-size:.78rem;cursor:pointer}
+.dict-sug-chips{display:flex;gap:6px;flex-wrap:wrap}
+.dict-online-note{text-align:center;font-size:.84rem;color:var(--blue-tx);background:var(--blue-bg);border-radius:10px;padding:8px 12px}
+.dict-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px 14px;box-shadow:0 3px 12px rgba(15,18,26,.04)}
+.dict-holes{position:absolute;top:-5px;left:22px;right:22px;display:flex;justify-content:space-between;pointer-events:none}
+.dict-holes span{width:9px;height:9px;border-radius:50%;background:var(--bg-2);border:1.5px solid var(--line-2)}
+.dict-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.dict-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dict-pos-tag{display:inline-block;padding:2px 9px;border-radius:6px;background:var(--green);color:#fff;font-size:.76rem;font-weight:700}
+.dict-ipa-tag{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--green-bg);color:var(--green);font-size:.78rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.dict-acts{display:flex;flex-direction:column;gap:6px;flex:none}
+.dict-round-btn{width:36px;height:36px;border-radius:50%;border:1px solid color-mix(in srgb,var(--green) 24%,transparent);background:var(--green-bg);color:var(--green);font-size:.98rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none;transition:transform .1s}
+.dict-round-btn:active{transform:scale(.94)}
+.dict-round-btn.saved{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}
+.dict-word{font-size:1.45rem;font-weight:800;line-height:1.25;letter-spacing:-.015em;margin:6px 0 4px;padding-right:42px}
+.dict-hl{background:#fde68a;color:#1f2328;padding:0 2px;border-radius:4px}
+.dict-mean{font-size:1.02rem;font-weight:700;color:var(--text);margin-bottom:6px}
+.dict-usage{background:#faf8f0;border:1px solid #ede8d4;border-radius:10px;padding:8px 11px;font-size:.86rem;color:var(--text);line-height:1.45;margin-bottom:8px}
+.dict-ex-wrap{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-2)}
+.dict-ex-head{display:flex;align-items:flex-start;gap:8px}
+.dict-ex-lbl{font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.04em;margin-bottom:2px}
+.dict-ex-en{font-size:.94rem;color:var(--text);line-height:1.45}
+.dict-ex-hl{background:var(--green-bg);color:var(--green);font-weight:700;padding:0 3px;border-radius:4px}
+.dict-ex-vi{margin-top:7px;padding:7px 10px;background:#faf8f0;border-left:3px solid var(--green);border-radius:0 8px 8px 0;font-size:.86rem;color:var(--muted);line-height:1.42}
+.dict-lib-banner{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid #d8e5cc;background:linear-gradient(135deg,#fcfbf5 0%,#eef6e6 100%);margin:0 0 12px;cursor:pointer;text-align:left;width:100%}
+.dict-lib-banner:active{filter:brightness(.97)}
