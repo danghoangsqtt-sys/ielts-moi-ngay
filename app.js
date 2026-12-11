@@ -100,6 +100,7 @@ async function render() {
   setSpeechSettings(S);
   setHapticEnabled(S.haptic !== false);
   document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === state.tab));
+  $('#settingsBtn')?.classList.toggle('active', state.tab === 'more');
   const sub = !!state.sub;
   $('#title').textContent = sub ? (state.subTitle || TITLES[state.tab]) : TITLES[state.tab];
   $('#backBtn').hidden = !sub;

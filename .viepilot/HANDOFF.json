@@ -15,8 +15,8 @@
   ],
   "current_phase": "19-tu-dien-tra-cuu",
   "current_task": "done",
-  "status": "v1.65.0_ready",
-  "next_action": "Da hoan tat Phase 19 (v1.65.0, ielts-v100, ielts-assets-v7): Tu dien Anh-Viet thong minh (16.250 muc offline + tu dong tra mang khong can API key, nut kinh lup toan cuc & Kho bai). Cho xac nhan day main.",
+  "status": "v1.65.1_ready",
+  "next_action": "Da hoan tat v1.65.1 (ielts-v101): nang cap 3 nut thanh tren cung thanh vien thuoc co nhan ro rang (Tu dien, Huong dan, Cai dat) cho Dien thoai, Tablet va May tinh. Cho xac nhan day main.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",

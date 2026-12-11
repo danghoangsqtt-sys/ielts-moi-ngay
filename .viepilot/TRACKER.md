@@ -4,7 +4,7 @@
 - **Milestone**: Từ v1.3 đến v2.0
 - **Current Phase**: Phase 19 — Từ Điển & Tra Cứu Từ Vựng Thông Minh (`v1.65.0` · Done)
 - **Current Task**: Hoàn tất 3/3 tasks (19.1–19.3), PASS 6/6 dict.mjs & 11/11 smoke.mjs trên 390×844
-- **Last Activity**: 2026-12-11 · Hoàn tất Phase 19 (`v1.65.0`, `ielts-v100`, `ielts-assets-v7`): 16.250 mục offline + tự động tra mạng không API key trên `feat/world3d`
+- **Last Activity**: 2026-12-11 · Hoàn tất `v1.65.1` (`ielts-v101`): nâng cấp 3 nút thanh trên cùng thành nút viên thuốc có nhãn rõ ràng (`Từ điển · Hướng dẫn · Cài đặt`) trên `feat/world3d`
 
 ## Progress Overview
 ```
@@ -28,7 +28,7 @@ Overall (29 tasks):                      [█████████░] 90%
 
 ### Current Version
 ```
-1.65.0 (service worker ielts-v100, ASSET_CACHE ielts-assets-v7, POMO_AUDIO_CACHE ielts-pomo-audio-v1, schema v7, nhánh feat/world3d)
+1.65.1 (service worker ielts-v101, ASSET_CACHE ielts-assets-v7, POMO_AUDIO_CACHE ielts-pomo-audio-v1, schema v7, nhánh feat/world3d)
 ```
 
 ### Version History

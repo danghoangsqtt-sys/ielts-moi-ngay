@@ -98,11 +98,11 @@ const TOUR_STEPS = [
     radius: 14,
   },
   {
-    selector: '#settingsBtn',
-    title: 'Cài đặt & Tiện ích',
-    desc: 'Chọn giọng đọc AI, đặt nhắc học 3 phiên, sao lưu dữ liệu và xem lại hướng dẫn này bất cứ lúc nào.',
+    selector: '.top-actions',
+    title: 'Từ điển · Hướng dẫn · Cài đặt',
+    desc: 'Tra từ điển 16.250+ từ (và tra mạng), xem lại hướng dẫn 6 bước, hoặc mở Cài đặt để dùng Hình nền từ vựng & Đồng hồ Pomodoro.',
     pad: 6,
-    radius: 999,
+    radius: 20,
   },
 ];
 
@@ -182,7 +182,7 @@ export async function startTour({ force = false, ensureToday = null, onDone = nu
 
     const left = Math.max(6, r.left - pad);
     const rawTop = r.top - pad;
-    const top = step.selector === '#settingsBtn' ? Math.max(4, rawTop) : Math.max(safeTop, rawTop);
+    const top = step.selector === '.top-actions' ? Math.max(4, rawTop) : Math.max(safeTop, rawTop);
     const width = Math.min(vw - 12, r.width + pad * 2);
 
     // Giới hạn chiều cao khung khoét sáng tối đa 36–44% chiều cao màn hình để KHÔNG BAO GIỜ che chữ giải thích
@@ -200,7 +200,7 @@ export async function startTour({ force = false, ensureToday = null, onDone = nu
     const isLast = idx === steps.length - 1;
     const spaceBelow = vh - (top + height);
     const spaceAbove = top - safeTop;
-    const isTopRightCorner = step.selector === '#settingsBtn';
+    const isTopRightCorner = step.selector === '.top-actions';
 
     const placeBelow = isTopRightCorner || spaceBelow >= 210 || spaceBelow >= spaceAbove;
     const arrowDir = isTopRightCorner ? 'up-right' : (placeBelow ? 'up' : 'down');
@@ -246,7 +246,7 @@ export async function startTour({ force = false, ensureToday = null, onDone = nu
     idx = nextIdx;
     const step = steps[idx];
     const target = document.querySelector(step.selector);
-    if (target && step.selector !== '.tabs' && step.selector !== '#settingsBtn') {
+    if (target && step.selector !== '.tabs' && step.selector !== '.top-actions') {
       const rect = target.getBoundingClientRect();
       const offsetTop = step.alignTop ? 70 : Math.max(76, Math.round((window.innerHeight - Math.min(rect.height, window.innerHeight * 0.42)) * 0.22));
       const targetY = Math.max(0, window.scrollY + rect.top - offsetTop);

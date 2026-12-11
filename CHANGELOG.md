@@ -2,6 +2,11 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.65.1 · 2026-12-11
+- **Nâng cấp 3 nút thanh trên cùng thành nút viên thuốc có nhãn chữ rõ ràng (`index.html`, `styles.css`, `app.js`, `js/intro-tour.js`, `sw.js`)**:
+  - Thay 3 icon xám mờ không nhãn bằng 3 nút trực quan trên mọi thiết bị (Điện thoại · Tablet · Máy tính): **`🔍 Từ điển`** (nổi bật xanh nhẹ, kèm nhãn `Ctrl K` trên máy tính), **`❓ Hướng dẫn`** và **`⚙️ Cài đặt`** (đổi icon thanh trượt gây nhầm thành bánh răng chuẩn + tô đậm trạng thái khi đang ở Cài đặt).
+  - Cập nhật bước 6 của Hướng dẫn Spotlight khoanh trọn cụm `.top-actions`.
+
 ## 1.65.0 · 2026-12-11
 - **Từ điển & Tra cứu Từ vựng thông minh (Offline 16.250+ mục + Tự động tra mạng · `js/dict.js`, `data/dict.json`, `api/dict.js`, `index.html`, `app.js`, `styles.css`, `sw.js`)**:
   - Thêm nút kính lúp `🔍` (`#dictBtn`) ngay trên thanh trên cùng (kèm phím tắt `Ctrl+K`) để mở Từ điển tức thì từ mọi màn hình mà không làm mất bài đang học, cùng thẻ lối tắt đầu tab **Kho bài**.
