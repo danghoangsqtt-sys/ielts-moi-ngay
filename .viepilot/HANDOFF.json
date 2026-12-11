@@ -10,10 +10,10 @@
     "docs/brainstorm/session-2026-12-09.md",
     "docs/brainstorm/session-2026-12-09-lockscreen-vocab.md"
   ],
-  "current_phase": "09-tu-vung-man-hinh-khoa",
-  "current_task": "phase_9b_done",
-  "status": "v1.54.0_ready_for_main",
-  "next_action": "Phase 9B (v1.54.0, ielts-v73 — Web Push VAPID dung gio 6 lan/ngay tren Vercel + Upstash Redis) da hoan tat va vuot qua smoke.mjs (11/11). Cho nguoi hoc xac nhan gop/day main, sau do gan VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, CRON_SECRET len Vercel va dat cron goi /api/push-cron.",
+  "current_phase": "10-sprint-u14-tablet",
+  "current_task": "done",
+  "status": "v1.55.0_ready_for_main",
+  "next_action": "Da hoan tat v1.55.0 (ielts-v75): mo khoa xoay ngang PWA (BUG-15), toi uu giao dien may tinh bang (ENH-14), Chien dich On Cap Toc Complete IELTS Unit 1-4 (js/sprint.js + data/sprint-u14.json). Cho nguoi hoc xac nhan gop/day main.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",
@@ -30,5 +30,5 @@
     "daily_hours",
     "exam_date"
   ],
-  "updated_at": "2026-12-10"
+  "updated_at": "2026-12-11"
 }

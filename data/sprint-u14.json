@@ -1,0 +1,1001 @@
+{
+  "version": 1,
+  "title": "Complete IELTS (Bands 4–5) · Unit 1–4",
+  "subtitle": "Chiến dịch ôn cấp tốc Từ vựng · Ngữ pháp · Phát âm · Viết & Boss Fight",
+  "units": [
+    {
+      "id": "u1",
+      "num": 1,
+      "title": "Great places to be",
+      "vi": "Nơi ở & Lối sống",
+      "em": "🏙️",
+      "quests": {
+        "vocab": {
+          "title": "Từ vựng & Paraphrase Nơi ở",
+          "desc": "Ghép đồng nghĩa, từ cốt lõi & tính từ miêu tả nơi ở",
+          "sk": "voc",
+          "items": [
+            {
+              "type": "match",
+              "q": "Ghép cặp từ đồng nghĩa (Paraphrase cho Reading/Writing)",
+              "pairs": [
+                ["inhabitants", "populations / citizens"],
+                ["lifestyle", "way of life"],
+                ["has reputation for", "is known for"],
+                ["be short of", "have little"],
+                ["ignore", "don't pay attention to"]
+              ],
+              "explain": "Các cặp paraphrase kinh điển Unit 1: inhabitants = citizens, lifestyle = way of life, has reputation for = is known for, be short of = have little, ignore = don't pay attention to."
+            },
+            {
+              "type": "match",
+              "q": "Ghép cặp động từ / danh từ đồng nghĩa trong bài đọc",
+              "pairs": [
+                ["started", "created"],
+                ["lists", "ranks"],
+                ["effect", "impact"],
+                ["uses", "consumes"],
+                ["surround", "bao quanh"]
+              ],
+              "explain": "Trong Reading IELTS, đề bài thường thay effect → impact, uses → consumes, lists → ranks, started → created."
+            },
+            {
+              "type": "mcq",
+              "q": "Residents in remote areas often do not have ___ to clean water and healthcare.",
+              "opts": ["access", "outcome", "reaction", "status"],
+              "a": 0,
+              "speak": "Residents in remote areas often do not have access to clean water.",
+              "explain": "Cụm động từ cố định: have access to something (có quyền tiếp cận cái gì)."
+            },
+            {
+              "type": "mcq",
+              "q": "Scientists will ___ research on how the local environment affects people's nutrition.",
+              "opts": ["conduct", "consume", "rank", "surround"],
+              "a": 0,
+              "explain": "Collocation chuẩn học thuật: conduct research (tiến hành nghiên cứu)."
+            },
+            {
+              "type": "mcq",
+              "q": "Big cities ___ be noisy and expensive, whereas ___ towns are usually quiet.",
+              "opts": ["tend to / suburban", "grow up / industrial", "short of / tiny", "conclude / tall"],
+              "a": 0,
+              "explain": "tend to be (có xu hướng là...); suburban (thuộc ngoại ô, trái ngược với khu trung tâm ồn ào)."
+            },
+            {
+              "type": "mcq",
+              "q": "Because the city has a low ___ and a ___ culture, many families choose to live there.",
+              "opts": ["crime rate / diverse", "income / industrial", "measurement / tiny", "feature / short of"],
+              "a": 0,
+              "explain": "crime rate (tỷ lệ tội phạm) thấp và diverse culture (nền văn hóa đa dạng)."
+            },
+            {
+              "type": "fill",
+              "q": "Điền từ đúng (1 từ): Natural ___ such as oil and gas are running out. (tài nguyên, số nhiều)",
+              "a": ["resources"],
+              "explain": "resources (danh từ số nhiều): tài nguyên."
+            },
+            {
+              "type": "mcq",
+              "q": "Which adjective best describes an area full of factories and manufacturing?",
+              "opts": ["industrial", "pretty", "quiet", "tiny"],
+              "a": 0,
+              "explain": "industrial (thuộc công nghiệp), ngược với pretty / quiet / suburban."
+            }
+          ]
+        },
+        "grammar": {
+          "title": "Sửa lỗi Hiện tại đơn / Tiếp diễn & Số nhiều",
+          "desc": "Bắt lỗi Stative Verbs, thiếu to-be & quy tắc chính tả số nhiều",
+          "sk": "gra",
+          "items": [
+            {
+              "type": "spot",
+              "q": "Chạm vào phần sai trong câu và chọn cách sửa đúng:",
+              "s": "Our city is having a very good reputation for safety.",
+              "w": 2,
+              "fix": ["has", "having", "is have"],
+              "a": 0,
+              "explain": "have mang nghĩa sở hữu là stative verb → dùng hiện tại đơn 'has', không chia tiếp diễn."
+            },
+            {
+              "type": "spot",
+              "q": "Tìm và sửa lỗi Stative Verb:",
+              "s": "I am not liking living in an industrial area.",
+              "w": 1,
+              "fix": ["don't like", "not like", "am hating"],
+              "a": 0,
+              "explain": "like là động từ chỉ cảm xúc (stative verb) → dùng hiện tại đơn 'don't like'."
+            },
+            {
+              "type": "spot",
+              "q": "Tìm và sửa lỗi động từ chỉ quan điểm:",
+              "s": "Many local people are believing that the town is changing fast.",
+              "w": 3,
+              "fix": ["believe", "believes", "believing"],
+              "a": 0,
+              "explain": "believe (tin rằng) không chia tiếp diễn → 'believe'."
+            },
+            {
+              "type": "spot",
+              "q": "Tìm và sửa lỗi thiếu trợ động từ / sai V-ing:",
+              "s": "City life becoming more stressful these days.",
+              "w": 2,
+              "fix": ["is becoming", "becomes", "are becoming"],
+              "a": 0,
+              "explain": "Xu hướng đang thay đổi cần thì hiện tại tiếp diễn có đủ to-be: 'is becoming'."
+            },
+            {
+              "type": "spot",
+              "q": "Tìm và sửa lỗi chia V-ing:",
+              "s": "Right now I am study economics at a large university.",
+              "w": 4,
+              "fix": ["studying", "studies", "studied"],
+              "a": 0,
+              "explain": "Hiện tại tiếp diễn: am/is/are + V-ing → 'I am studying'."
+            },
+            {
+              "type": "fill",
+              "q": "Viết dạng số nhiều của danh từ 'study' (phụ âm + y):",
+              "a": ["studies"],
+              "explain": "Phụ âm + y → đổi y thành -ies: study → studies (khác với toy → toys vì trước y là nguyên âm)."
+            },
+            {
+              "type": "fill",
+              "q": "Viết dạng số nhiều của 'knife' và 'child' (cách nhau bởi dấu cách, vd: knives children):",
+              "a": ["knives children"],
+              "explain": "Tận cùng -fe → -ves (knife → knives); bất quy tắc: child → children."
+            },
+            {
+              "type": "mcq",
+              "q": "Chọn câu chia động từ ĐÚNG với danh từ đặc biệt:",
+              "opts": [
+                "Politics is a popular subject, and many rare species live here.",
+                "Politics are a popular subject, and many rare specieses live here.",
+                "Physics are difficult, and there are two mans outside.",
+                "The childs are playing with their toies."
+              ],
+              "a": 0,
+              "explain": "Danh từ tận cùng -ics (politics, physics) đi với động từ số ít (is); species có dạng số ít và số nhiều giống nhau."
+            }
+          ]
+        },
+        "pronunciation": {
+          "title": "Trọng âm câu (Sentence Stress)",
+          "desc": "Nhấn mạnh vào Content Words (từ mang nghĩa chính)",
+          "sk": "spe",
+          "items": [
+            {
+              "type": "multi",
+              "q": "Chọn tất cả các từ cần NHẤN TRỌNG ÂM (content words) trong câu sau:",
+              "words": ["I", "am", "a", "student", "of", "medicine", "in", "Oman"],
+              "a": [3, 5, 7],
+              "speak": "I am a student of medicine in Oman.",
+              "explain": "Nhấn vào danh từ & tên riêng mang thông tin chính: student, medicine, Oman. Không nhấn I, am, a, of, in."
+            },
+            {
+              "type": "multi",
+              "q": "Chọn các từ mang nội dung chính cần nhấn mạnh:",
+              "words": ["I", "come", "from", "a", "quiet", "village", "in", "Korea"],
+              "a": [1, 4, 5, 7],
+              "speak": "I come from a quiet village in Korea.",
+              "explain": "Động từ chính (come), tính từ (quiet), danh từ (village) và tên riêng (Korea) được nhấn mạnh."
+            },
+            {
+              "type": "multi",
+              "q": "Chọn các từ cần nhấn mạnh khi giới thiệu nơi học:",
+              "words": ["She", "studies", "economics", "at", "Chonju", "University"],
+              "a": [1, 2, 4, 5],
+              "speak": "She studies economics at Chonju University.",
+              "explain": "Nhấn động từ chính (studies), danh từ (economics) và tên trường (Chonju University); lướt qua She, at."
+            },
+            {
+              "type": "mcq",
+              "q": "Trong tiếng Anh, nhóm từ nào thường ĐƯỢC NHẤN mạnh trong câu?",
+              "opts": [
+                "Danh từ, động từ chính, tính từ, tên riêng (content words)",
+                "Giới từ, mạo từ a/an/the, đại từ (function words)",
+                "Chỉ nhấn từ đầu tiên và từ cuối cùng của câu",
+                "Đọc đều tất cả các từ với độ mạnh bằng nhau"
+              ],
+              "a": 0,
+              "explain": "Trọng âm câu rơi vào content words (từ mang nội dung), giúp câu nói tự nhiên và đạt điểm Pronunciation cao."
+            }
+          ]
+        },
+        "writing": {
+          "title": "Writing Task 1: Pie Chart & Table",
+          "desc": "Đọc biểu đồ Nepal 2008 & Edinburgh, chọn 3 Key Points & Overview",
+          "sk": "wri",
+          "items": [
+            {
+              "type": "mcq",
+              "q": "Đề: 'Tourism in Nepal, South Asia, 2008' (Pie chart % du khách + Table mức tăng so với 2007). Bạn phải dùng thì động từ nào?",
+              "table": {
+                "headers": ["Khu vực", "Tỷ lệ năm 2008", "Tăng so với 2007"],
+                "rows": [
+                  ["Asia", "38%", "+12%"],
+                  ["Western Europe", "33%", "+15%"],
+                  ["North America", "14%", "+8%"],
+                  ["Other", "15%", "+5%"]
+                ]
+              },
+              "opts": [
+                "Quá khứ đơn (Past simple: accounted for, rose, came from)",
+                "Hiện tại tiếp diễn (is rising, are coming)",
+                "Tương lai đơn (will increase)",
+                "Hiện tại hoàn thành (has increased)"
+              ],
+              "a": 0,
+              "explain": "Mốc thời gian đã kết thúc rõ ràng trong quá khứ (2007–2008) → bắt buộc dùng Quá khứ đơn."
+            },
+            {
+              "type": "mcq",
+              "q": "Dựa vào khảo sát 'Edinburgh visitors survey: What are the city's best features?', đâu là 3 điểm nổi bật (Key Points) tốt nhất?",
+              "table": {
+                "headers": ["Đặc điểm của Edinburgh", "Tỷ lệ du khách chọn"],
+                "rows": [
+                  ["Summer arts festival", "36%"],
+                  ["Friendly inhabitants", "22%"],
+                  ["Museums / galleries", "16%"],
+                  ["Cafés / bars / restaurants", "16%"],
+                  ["Other", "10%"]
+                ]
+              },
+              "opts": [
+                "Cao nhất là lễ hội nghệ thuật (36%), thứ hai là người dân thân thiện (22%), hai nhóm bảo tàng & quán xá bằng nhau (16%) và thấp nhất là nhóm khác (10%)",
+                "Chỉ cần chép lại tiêu đề biểu đồ và liệt kê 5 dòng y nguyên thứ tự",
+                "Đoán lý do tại sao du khách thích quán bar ở Edinburgh hơn London",
+                "Chỉ nhắc tới nhóm Other (10%) vì đó là con số thú vị nhất"
+              ],
+              "a": 0,
+              "explain": "Luôn chọn: cao nhất (36%), đứng nhì/nhóm bằng nhau (22% & 16% = 16%), và thấp nhất (10%). Không suy đoán ngoài biểu đồ."
+            },
+            {
+              "type": "mcq",
+              "q": "Câu Overview nào ĐÚNG chuẩn IELTS Task 1 cho bảng khảo sát Edinburgh?",
+              "opts": [
+                "Overall, cultural events and the friendliness of local people were the main attractions for visitors to Edinburgh, while other factors played a smaller role.",
+                "Overall, 36% chose festival, 22% chose people, 16% chose museums, 16% chose bars and 10% chose other.",
+                "I think Edinburgh is a wonderful city and I want to visit it next summer.",
+                "The chart shows Edinburgh visitors survey: What are the city's best features?"
+              ],
+              "a": 0,
+              "explain": "Overview tóm tắt bức tranh tổng thể, KHÔNG liệt kê chi tiết số liệu % và KHÔNG đưa ý kiến cá nhân."
+            },
+            {
+              "type": "order",
+              "q": "Sắp xếp đúng thứ tự cấu trúc 3 phần của bài Task 1 Pie Chart:",
+              "steps": [
+                "Introduction: Paraphrase đề bài (không chép nguyên văn)",
+                "Body: Nhóm thông tin từ cao nhất (36%, 22%) đối chiếu nhóm bằng nhau (16%) & thấp nhất (10%)",
+                "Overview: Tóm tắt bức tranh tổng thể, không liệt kê số liệu chi tiết"
+              ],
+              "explain": "Cấu trúc chuẩn Complete IELTS Unit 1: Introduction (paraphrase) → Body (nhóm logic + số liệu chứng minh) → Overview (tổng quát)."
+            }
+          ]
+        },
+        "boss": {
+          "title": "Boss Chương 1: Thị Trưởng Thành Phố",
+          "desc": "10 câu tổng hợp Unit 1 · Đạt ≥ 70% để hạ Boss",
+          "hp": 10,
+          "passRate": 0.7,
+          "items": [
+            { "type": "mcq", "q": "Từ nào đồng nghĩa với 'have little'?", "opts": ["be short of", "tend to be", "grow up", "surround"], "a": 0, "explain": "be short of = have little (thiếu hụt)." },
+            { "type": "mcq", "q": "Từ nào đồng nghĩa với 'uses' trong bài đọc học thuật?", "opts": ["consumes", "concludes", "ranks", "ignores"], "a": 0, "explain": "uses = consumes (tiêu thụ)." },
+            { "type": "mcq", "q": "Chọn câu chia thì ĐÚNG:", "opts": ["I feel that this city has a great lifestyle.", "I am feeling that this city is having a great lifestyle.", "I feeling this city has great lifestyle.", "I am feel this city have a great lifestyle."], "a": 0, "explain": "feel (nghĩa là believe) và have (sở hữu) đều là stative verbs → hiện tại đơn." },
+            { "type": "mcq", "q": "Chọn câu diễn tả xu hướng đang thay đổi ĐÚNG:", "opts": ["Young people are leaving the village.", "Young people leaving the village.", "Young people are leave the village.", "Young people leaves the village."], "a": 0, "explain": "Xu hướng đang diễn ra dùng hiện tại tiếp diễn: are leaving." },
+            { "type": "fill", "q": "Số nhiều của 'match' và 'mass' đều thêm đuôi gì? (gõ: -es hoặc -s)", "a": ["-es", "es"], "explain": "Danh từ tận cùng -ch, -o, -s, -sh thêm -es (matches, masses)." },
+            { "type": "mcq", "q": "Cặp số ít → số nhiều nào SAI?", "opts": ["toy → toies", "study → studies", "foot → feet", "woman → women"], "a": 0, "explain": "Nguyên âm + y chỉ thêm -s: toy → toys." },
+            { "type": "mcq", "q": "Collocation nào ĐÚNG?", "opts": ["conduct research", "make research", "rank research", "ignore access"], "a": 0, "explain": "conduct research: tiến hành nghiên cứu." },
+            { "type": "multi", "q": "Chọn 3 từ cần NHẤN trọng âm câu trong: 'My brother is a doctor in Muttrah'", "words": ["My", "brother", "is", "a", "doctor", "in", "Muttrah"], "a": [1, 4, 6], "explain": "Nhấn các danh từ & tên riêng: brother, doctor, Muttrah." },
+            { "type": "mcq", "q": "Trong Writing Task 1, phần Overview KHÔNG nên chứa điều gì?", "opts": ["Liệt kê chi tiết từng con số %", "Điểm cao nhất tổng quát", "Xu hướng nổi bật chung", "Bức tranh toàn cảnh"], "a": 0, "explain": "Overview chỉ nêu bức tranh tổng thể, không liệt kê số liệu chi tiết." },
+            { "type": "mcq", "q": "Độ dài tối thiểu và thời gian chuẩn của IELTS Writing Task 1 là:", "opts": ["150 từ · 20 phút", "250 từ · 40 phút", "100 từ · 15 phút", "200 từ · 30 phút"], "a": 0, "explain": "Task 1 yêu cầu tối thiểu 150 từ trong khoảng 20 phút." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "u2",
+      "num": 2,
+      "title": "People's lives",
+      "vi": "Cuộc sống & Quá khứ",
+      "em": "🕰️",
+      "quests": {
+        "vocab": {
+          "title": "Động từ Bất quy tắc, Khả năng & Cấu tạo từ",
+          "desc": "V2 cốt lõi, can/be able to & tiền tố/hậu tố (Affixes)",
+          "sk": "voc",
+          "items": [
+            {
+              "type": "match",
+              "q": "Ghép động từ nguyên thể với dạng Quá khứ (V2) đúng:",
+              "pairs": [
+                ["spend", "spent"],
+                ["leave", "left"],
+                ["catch", "caught"],
+                ["rise", "rose"],
+                ["build", "built"]
+              ],
+              "explain": "spend→spent, leave→left, catch→caught, rise→rose, build→built."
+            },
+            {
+              "type": "match",
+              "q": "Ghép từ phái sinh (Word formation) với nghĩa tiếng Việt:",
+              "pairs": [
+                ["cyclists", "người đi xe đạp"],
+                ["motorists", "người lái ô tô"],
+                ["likeable", "dễ mến"],
+                ["navigable", "có thể đi tàu qua"],
+                ["undoubtedly", "chắc chắn, không nghi ngờ"]
+              ],
+              "explain": "Nhận diện hậu tố: -ist (người làm gì), -able (có thể / đáng được), un- + -ly (trạng từ phủ định nghi ngờ)."
+            },
+            {
+              "type": "fill",
+              "q": "Điền V2 của 'buy' và 'write' (cách nhau dấu cách):",
+              "a": ["bought wrote"],
+              "explain": "buy → bought; write → wrote."
+            },
+            {
+              "type": "fill",
+              "q": "Điền V2 của 'fall' và 'put' (cách nhau dấu cách):",
+              "a": ["fell put"],
+              "explain": "fall → fell; put giữ nguyên → put."
+            },
+            {
+              "type": "mcq",
+              "q": "When she was six, she ___ ride a bike, and later she ___ drive a car.",
+              "opts": ["learnt to / was able to", "know how / can", "was able / learnt", "can / know how to"],
+              "a": 0,
+              "explain": "Kể quá khứ dùng learnt to / was able to (chỉ khả năng đã làm được)."
+            },
+            {
+              "type": "mcq",
+              "q": "The ___ discovered evidence of ___ who crossed the ocean thousands of years ago.",
+              "opts": ["researcher / prehistoric voyagers", "communicator / motorists", "cyclists / liquefying", "likeable / navigable"],
+              "a": 0,
+              "explain": "researcher (nhà nghiên cứu) và prehistoric voyagers (những người đi biển thời tiền sử)."
+            }
+          ]
+        },
+        "grammar": {
+          "title": "Sửa lỗi Quá khứ đơn & Từ nối (Linkers)",
+          "desc": "Tránh chia bị động sai & dùng đúng and / also / but / however",
+          "sk": "gra",
+          "items": [
+            {
+              "type": "spot",
+              "q": "Chạm phần sai trong câu quá khứ đơn:",
+              "s": "The explorers were reached the island in 1920.",
+              "w": 2,
+              "fix": ["reached", "reaching", "was reached"],
+              "a": 0,
+              "explain": "Hành động chủ động trong quá khứ: bỏ 'were', dùng 'reached'."
+            },
+            {
+              "type": "spot",
+              "q": "Sửa lỗi chia sai bị động với động từ 'rise':",
+              "s": "The population of the town was risen sharply in 1995.",
+              "w": 5,
+              "fix": ["rose", "rised", "has risen"],
+              "a": 0,
+              "explain": "'rise' là nội động từ (không có bị động) → dùng quá khứ đơn chủ động 'rose'."
+            },
+            {
+              "type": "spot",
+              "q": "Sửa lỗi dùng Hiện tại hoàn thành với mốc quá khứ đã kết thúc:",
+              "s": "Sales of bicycles has dropped significantly last year.",
+              "w": 3,
+              "fix": ["dropped", "have dropped", "was dropped"],
+              "a": 0,
+              "explain": "Có mốc thời gian đã kết thúc 'last year' → dùng Quá khứ đơn 'dropped'."
+            },
+            {
+              "type": "mcq",
+              "q": "Câu nào dùng từ nối 'however' ĐÚNG ngữ pháp và dấu câu?",
+              "opts": [
+                "Large families were lively. However, it was expensive to feed everyone.",
+                "Large families were lively, however it was expensive to feed everyone.",
+                "Large families were lively however, it was expensive.",
+                "However large families were lively, it was expensive."
+              ],
+              "a": 0,
+              "explain": "'However' KHÔNG nối 2 mệnh đề thành 1 câu bằng dấu phẩy; đứng đầu câu thứ 2 và có dấu phẩy ngay sau."
+            },
+            {
+              "type": "mcq",
+              "q": "Câu nào dùng 'also' ĐÚNG?",
+              "opts": [
+                "Children helped with chores. They also looked after younger siblings.",
+                "Children helped with chores, also they looked after younger siblings.",
+                "Children helped with chores also looked after siblings.",
+                "Also, children helped, also they played."
+              ],
+              "a": 0,
+              "explain": "'Also' KHÔNG dùng để nối 2 câu thành 1 câu; đứng đầu, giữa hoặc cuối câu thứ 2."
+            },
+            {
+              "type": "mcq",
+              "q": "Parents had less free time, ___ older children often helped cook meals.",
+              "opts": ["so", "because", "however", "also"],
+              "a": 0,
+              "explain": "'so' dùng để nối nêu kết quả trong cùng 1 câu (trước 'so' có dấu phẩy)."
+            }
+          ]
+        },
+        "pronunciation": {
+          "title": "Phân loại Phát âm đuôi -ed (/t/ · /ɪd/ · /d/)",
+          "desc": "Phân biệt chuẩn 3 nhóm phát âm đuôi quá khứ -ed",
+          "sk": "spe",
+          "items": [
+            {
+              "type": "sort",
+              "q": "Phân loại các động từ sau vào đúng nhóm phát âm đuôi -ed (nhóm 1):",
+              "bins": ["/t/", "/ɪd/", "/d/"],
+              "items": [
+                ["asked", 0],
+                ["ended", 1],
+                ["appeared", 2],
+                ["finished", 0],
+                ["invented", 1],
+                ["enjoyed", 2]
+              ],
+              "explain": "Tận cùng /t, d/ → đọc /ɪd/ (ended, invented). Âm vô thanh /k, ʃ, p, tʃ/ → đọc /t/ (asked, finished). Âm hữu thanh → đọc /d/ (appeared, enjoyed)."
+            },
+            {
+              "type": "sort",
+              "q": "Phân loại tiếp các động từ cốt lõi Unit 2 vào đúng nhóm -ed (nhóm 2):",
+              "bins": ["/t/", "/ɪd/", "/d/"],
+              "items": [
+                ["hoped", 0],
+                ["needed", 1],
+                ["improved", 2],
+                ["watched", 0],
+                ["started", 1],
+                ["occurred", 2]
+              ],
+              "explain": "hoped, watched → /t/; needed, started → /ɪd/; improved, occurred → /d/."
+            },
+            {
+              "type": "sort",
+              "q": "Phân loại nốt nhóm từ cuối cùng của Unit 2:",
+              "bins": ["/t/", "/ɪd/", "/d/"],
+              "items": [
+                ["liked", 0],
+                ["looked", 0],
+                ["wished", 0],
+                ["wanted", 1],
+                ["played", 2],
+                ["remembered", 2]
+              ],
+              "explain": "liked, looked, wished → /t/; wanted → /ɪd/; played, remembered → /d/."
+            }
+          ]
+        },
+        "writing": {
+          "title": "Writing Task 2: Advantages & Disadvantages",
+          "desc": "Đề gia đình đông con xưa: tránh lạc đề & xếp dàn bài 4 đoạn",
+          "sk": "wri",
+          "items": [
+            {
+              "type": "sort",
+              "q": "Đề: 'Were there more advantages or disadvantages to being part of a large family in the past?' — Lọc ý ĐÚNG trọng tâm vs LẠC ĐỀ:",
+              "bins": ["Relevant (Đúng trọng tâm)", "Irrelevant (Lạc đề)"],
+              "items": [
+                ["Children never felt lonely because they always had siblings to play with.", 0],
+                ["Actually, families in the past were not always larger than today.", 1],
+                ["Parents had less money per child, so children had fewer clothes and toys.", 0],
+                ["Today, many young couples prefer living in modern apartments.", 1]
+              ],
+              "explain": "Không tranh luận lại giả định của đề bài (gia đình xưa có đông hơn thật không) và không lan man sang căn hộ hiện đại."
+            },
+            {
+              "type": "order",
+              "q": "Sắp xếp đúng cấu trúc 4 đoạn chuẩn cho bài Task 2 Advantages/Disadvantages + Opinion:",
+              "steps": [
+                "Para 1 (Intro): Paraphrase bối cảnh gia đình xưa đông con + khẳng định có cả ưu và nhược điểm",
+                "Para 2 (Advantages): Nêu 2–3 ưu điểm (Firstly... Also...) kèm kết quả (so / as a consequence)",
+                "Para 3 (Disadvantages): Nêu 2–3 nhược điểm (However, the biggest problem was...) kèm kết quả (As a result)",
+                "Para 4 (Conclusion): Nêu rõ bên nào lớn hơn (In my opinion, the advantages were greater...) + chốt 2 lý do"
+              ],
+              "explain": "Cấu trúc 4 đoạn rõ ràng giúp đạt điểm Task Response và Coherence & Cohesion ổn định."
+            },
+            {
+              "type": "mcq",
+              "q": "Đề hỏi 'in the past'. Thì động từ chủ đạo khi viết về gia đình đông con trong quá khứ là gì?",
+              "opts": [
+                "Quá khứ đơn (were, had, learnt, meant)",
+                "Hiện tại tiếp diễn (are having, are living)",
+                "Tương lai đơn (will be, will have)",
+                "Hiện tại hoàn thành tiếp diễn (have been living)"
+              ],
+              "a": 0,
+              "explain": "Đề yêu cầu bàn về quá khứ ('in the past') → dùng Quá khứ đơn nhất quán ở thân bài."
+            }
+          ]
+        },
+        "boss": {
+          "title": "Boss Chương 2: Người Giữ Ký Ức",
+          "desc": "10 câu tổng hợp Unit 2 · Đạt ≥ 70% để hạ Boss",
+          "hp": 10,
+          "passRate": 0.7,
+          "items": [
+            { "type": "fill", "q": "Quá khứ (V2) của 'ride' và 'drive' (cách nhau dấu cách):", "a": ["rode drove"], "explain": "ride → rode; drive → drove." },
+            { "type": "fill", "q": "Quá khứ (V2) của 'forget' và 'give' (cách nhau dấu cách):", "a": ["forgot gave"], "explain": "forget → forgot; give → gave." },
+            { "type": "mcq", "q": "Từ nào có đuôi -ed đọc là /ɪd/?", "opts": ["invented", "finished", "enjoyed", "watched"], "a": 0, "explain": "invent kết thúc bằng âm /t/ → invented đọc /ɪd/." },
+            { "type": "mcq", "q": "Từ nào có đuôi -ed đọc là /t/?", "opts": ["wished", "ended", "appeared", "remembered"], "a": 0, "explain": "wish kết thúc bằng âm vô thanh /ʃ/ → wished đọc /t/." },
+            { "type": "mcq", "q": "Chọn câu sửa lỗi Quá khứ đơn ĐÚNG:", "opts": ["Prices rose last month.", "Prices was risen last month.", "Prices were rose last month.", "Prices has risen last month."], "a": 0, "explain": "rise là nội động từ, mốc 'last month' → dùng 'rose'." },
+            { "type": "mcq", "q": "Từ nối nào có thể nối 2 mệnh đề trái ngược TRONG CÙNG 1 CÂU?", "opts": ["but", "however", "also", "as a result"], "a": 0, "explain": "'but' nối 2 ý trái ngược trong cùng 1 câu; 'however' bắt đầu câu mới." },
+            { "type": "mcq", "q": "'navigable' nghĩa là gì?", "opts": ["có thể đi tàu thuyền qua được", "không thể đo đếm", "dễ mến, dễ gần", "thuộc thời tiền sử"], "a": 0, "explain": "navigate + -able → navigable (có thể đi tàu qua)." },
+            { "type": "mcq", "q": "Cụm nào KHÔNG diễn tả khả năng?", "opts": ["tend to", "be able to", "know how to", "learn to"], "a": 0, "explain": "tend to (có xu hướng) không phải cụm chỉ khả năng." },
+            { "type": "mcq", "q": "Writing Task 2 yêu cầu tối thiểu bao nhiêu từ và thời gian bao lâu?", "opts": ["250 từ · 40 phút", "150 từ · 20 phút", "200 từ · 30 phút", "300 từ · 50 phút"], "a": 0, "explain": "Task 2 yêu cầu tối thiểu 250 từ, phân bổ khoảng 40 phút." },
+            { "type": "mcq", "q": "Câu nào kết bài đúng chuẩn cho đề Adv/Disadv + Opinion?", "opts": ["In my opinion, the advantages of a large family were greater than the disadvantages.", "In conclusion, I will discuss both advantages and disadvantages.", "Finally, families today are smaller than in the past.", "To sum up, there were many children."], "a": 0, "explain": "Kết bài phải khẳng định rõ quan điểm bên nào lớn hơn." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "u3",
+      "num": 3,
+      "title": "Getting from A to B",
+      "vi": "Giao thông & Đi lại",
+      "em": "🚆",
+      "quests": {
+        "vocab": {
+          "title": "Từ vựng Giao thông & Bẫy cause / make",
+          "desc": "Từ cốt lõi Unit 3, giao thông đô thị & phân biệt cause vs make",
+          "sk": "voc",
+          "items": [
+            {
+              "type": "match",
+              "q": "Ghép từ vựng giao thông cốt lõi với nghĩa tiếng Việt:",
+              "pairs": [
+                ["commuter", "người đi làm hằng ngày"],
+                ["pedestrian", "người đi bộ"],
+                ["congestion", "tắc nghẽn giao thông"],
+                ["rush hour", "giờ cao điểm"],
+                ["toll", "phí cầu đường"]
+              ],
+              "explain": "5 từ cực kỳ hay gặp trong IELTS Reading & Writing chủ đề giao thông."
+            },
+            {
+              "type": "match",
+              "q": "Ghép từ vựng học thuật Unit 3 với nghĩa:",
+              "pairs": [
+                ["innovative", "mang tính đổi mới"],
+                ["forward-thinking", "có tầm nhìn xa"],
+                ["increase capacity", "tăng sức chứa"],
+                ["unwilling", "không sẵn lòng"],
+                ["at a reduced price", "với giá giảm"]
+              ],
+              "explain": "Các cụm học thuật nâng band Lexical Resource cho Unit 3."
+            },
+            {
+              "type": "sort",
+              "q": "Phân biệt chuẩn IELTS: cụm nào đi với CAUSE (+ Danh từ) và cụm nào đi với MAKE (+ Tân ngữ + Tính từ)?",
+              "bins": ["CAUSE + Noun", "MAKE + O + Adj"],
+              "items": [
+                ["___ smog and pollution", 0],
+                ["___ people angry or tired", 1],
+                ["___ traffic congestion", 0],
+                ["___ cities unhealthy", 1],
+                ["___ accidents and problems", 0],
+                ["___ public transport more popular", 1]
+              ],
+              "explain": "Quy tắc vàng: cause + Danh từ (cause smog, cause a traffic jam); make + O + Tính từ (make people late, make cities unhealthy)."
+            },
+            {
+              "type": "mcq",
+              "q": "The city plans to ___ old buses into electric ___ to reduce smog.",
+              "opts": ["convert / vehicles", "cancel / souvenirs", "avoid / destinations", "upgrade / privacy"],
+              "a": 0,
+              "explain": "convert ... into ... (chuyển đổi thành); vehicles (phương tiện)."
+            },
+            {
+              "type": "mcq",
+              "q": "Travelling during ___ hours is cheaper because trains offer tickets ___.",
+              "opts": ["off-peak / at a reduced price", "rush hour / on average", "developing / unwilling", "revolutionary / funding"],
+              "a": 0,
+              "explain": "off-peak (giờ thấp điểm) thường bán vé at a reduced price (giá giảm)."
+            },
+            {
+              "type": "mcq",
+              "q": "An ___ argues that governments need more ___ for public transport ___.",
+              "opts": ["environmentalist / funding / facilities", "passenger / smog / range", "pedestrian / data / structure", "commuter / competition / installation"],
+              "a": 0,
+              "explain": "environmentalist (nhà bảo vệ môi trường), funding (nguồn tài trợ), facilities (cơ sở vật chất)."
+            }
+          ]
+        },
+        "grammar": {
+          "title": "Sửa lỗi So sánh hơn / So sánh nhất",
+          "desc": "Sửa lỗi kinh điển (more better, bigest, second large) & quy tắc -er/-est",
+          "sk": "gra",
+          "items": [
+            {
+              "type": "spot",
+              "q": "Chạm phần sai và sửa lỗi so sánh kép:",
+              "s": "Trains are much more better than cars for long trips.",
+              "w": 3,
+              "fix": ["better", "best", "more good"],
+              "a": 0,
+              "explain": "'good' là bất quy tắc → 'better', không thêm 'more' phía trước."
+            },
+            {
+              "type": "spot",
+              "q": "Tìm và sửa lỗi so sánh nhất:",
+              "s": "This is the second large railway station in the country.",
+              "w": 4,
+              "fix": ["largest", "more large", "larger"],
+              "a": 0,
+              "explain": "Thứ hạng 'the second + so sánh nhất' → 'the second largest'."
+            },
+            {
+              "type": "spot",
+              "q": "Tìm và sửa lỗi chính tả so sánh hơn:",
+              "s": "Buses are noisyer than bicycles on busy streets.",
+              "w": 2,
+              "fix": ["noisier", "more noisy", "noisiest"],
+              "a": 0,
+              "explain": "Tính từ 2 âm tiết tận cùng -y đổi thành -ier: noisy → noisier."
+            },
+            {
+              "type": "spot",
+              "q": "Tìm và sửa lỗi chính tả nhân đôi phụ âm:",
+              "s": "July is the hotest month for commuters in Texas.",
+              "w": 3,
+              "fix": ["hottest", "hotter", "most hot"],
+              "a": 0,
+              "explain": "1 nguyên âm + 1 phụ âm cuối → nhân đôi phụ âm: hot → hottest (big → biggest, fit → fitter)."
+            },
+            {
+              "type": "fill",
+              "q": "Viết dạng so sánh hơn của 'fit' và 'friendly' (cách nhau dấu cách):",
+              "a": ["fitter friendlier"],
+              "explain": "fit → fitter (nhân đôi t); friendly → friendlier (y → ier)."
+            },
+            {
+              "type": "mcq",
+              "q": "Chọn câu so sánh trạng từ ĐÚNG:",
+              "opts": [
+                "Commuters can get to work more quickly by train than by bus.",
+                "Commuters can get to work quicklier by train than by bus.",
+                "Commuters can get to work most quickly by train than by bus.",
+                "Commuters can get to work more quick by train than by bus."
+              ],
+              "a": 0,
+              "explain": "Trạng từ đuôi -ly chia so sánh hơn: more + adv + than → more quickly than."
+            },
+            {
+              "type": "mcq",
+              "q": "Sửa cụm sai 'second common' và 'most great' thành cặp đúng:",
+              "opts": [
+                "second most common / greatest",
+                "second commoner / greattest",
+                "second more common / more great",
+                "second common / the great"
+              ],
+              "a": 0,
+              "explain": "second most common (phổ biến thứ 2) và greatest (chỉ 1 chữ t, không viết greattest)."
+            }
+          ]
+        },
+        "pronunciation": {
+          "title": "Trọng âm từ đa âm tiết (Word Stress)",
+          "desc": "Phân loại nhấn âm 1, âm 2, âm 3 kèm phát âm chuẩn",
+          "sk": "spe",
+          "items": [
+            {
+              "type": "sort",
+              "q": "Phân loại các từ Unit 3 vào đúng vị trí TRỌNG ÂM:",
+              "bins": ["Âm tiết 1 (Oo)", "Âm tiết 2 (oO)", "Âm tiết 3 (ooO)"],
+              "items": [
+                ["motorbike", 0],
+                ["exciting", 1],
+                ["independent", 2],
+                ["transport (n)", 0],
+                ["expensive", 1],
+                ["university", 2]
+              ],
+              "explain": "Âm 1: 'motorbike, 'transport; Âm 2: ex'citing, ex'pensive; Âm 3: inde'pendent, uni'versity."
+            },
+            {
+              "type": "sort",
+              "q": "Phân loại tiếp các từ 3 âm tiết hay nhầm trọng âm:",
+              "bins": ["Âm tiết 1 (Ooo)", "Âm tiết 2 (oOo)"],
+              "items": [
+                ["studying", 0],
+                ["holiday", 0],
+                ["powerful", 0],
+                ["memories", 0],
+                ["interesting", 0],
+                ["expensive", 1]
+              ],
+              "explain": "'studying, 'holiday, 'powerful, 'memories, 'interesting đều nhấn âm 1; ex'pensive nhấn âm 2."
+            },
+            {
+              "type": "mcq",
+              "q": "Nghe và chọn cách đánh trọng âm ĐÚNG cho từ 'university':",
+              "opts": ["u-ni-VER-si-ty (âm 3)", "U-ni-ver-si-ty (âm 1)", "u-NI-ver-si-ty (âm 2)", "u-ni-ver-si-TY (âm 5)"],
+              "a": 0,
+              "speak": "university",
+              "explain": "Từ tận cùng -ity luôn nhấn âm tiết ngay trước nó → uni'versity (âm 3)."
+            }
+          ]
+        },
+        "writing": {
+          "title": "Writing Task 1: Table Comparisons",
+          "desc": "So sánh khoảng cách, thời gian, tốc độ & CO2 (US City & Houston)",
+          "sk": "wri",
+          "items": [
+            {
+              "type": "mcq",
+              "q": "Dựa vào bảng 'Travelling to work in one US city', nhận xét nào CHÍNH XÁC nhất?",
+              "table": {
+                "headers": ["Phương tiện", "Khoảng cách TB", "Thời gian TB", "Tốc độ TB"],
+                "rows": [
+                  ["Car (1 person)", "17 km", "33 phút", "31 km/h"],
+                  ["Car (>1 person)", "24 km", "42 phút", "34 km/h"],
+                  ["Cycle / Walk", "4 km", "20 phút", "12 km/h"],
+                  ["Train / Bus", "23 km", "49 phút", "28 km/h"]
+                ]
+              },
+              "opts": [
+                "Đi ô tô chung (>1 người) nhanh nhất (34 km/h) và đi xa nhất (24 km), trong khi đi bộ/xe đạp ngắn nhất (4 km) và tốn ít thời gian nhất (20 phút).",
+                "Tàu/xe buýt là phương tiện nhanh nhất và tốn ít thời gian nhất.",
+                "Đi ô tô 1 mình tốn nhiều thời gian hơn đi tàu/xe buýt.",
+                "Đi bộ/xe đạp có tốc độ trung bình cao hơn đi tàu/xe buýt."
+              ],
+              "a": 0,
+              "explain": "So sánh đúng các cực trị: Car (>1) xa nhất & nhanh nhất; Cycle/Walk ngắn nhất & ít thời gian nhất; Train/Bus lâu nhất (49 phút)."
+            },
+            {
+              "type": "mcq",
+              "q": "Chọn câu Overview chuẩn nhất cho bảng trên:",
+              "opts": [
+                "Overall, for long distances, the quickest way to travel is by car with more than one person, while cycling or walking is the best option for short trips.",
+                "Overall, car 1 person is 17 km, car >1 person is 24 km, cycle is 4 km and train is 23 km.",
+                "In my opinion, everyone should buy a bicycle to protect the environment.",
+                "Train and bus take 49 minutes which is too slow for commuters."
+              ],
+              "a": 0,
+              "explain": "Overview kết luận so sánh tổng quát theo mục đích (đi xa vs đi ngắn), không liệt kê hết số liệu và không nêu ý kiến chủ quan."
+            },
+            {
+              "type": "order",
+              "q": "Sắp xếp cấu trúc 5 đoạn mẫu của bài Task 1 So sánh bảng giao thông:",
+              "steps": [
+                "Para 1 (Intro): Paraphrase tiêu đề bảng (The table gives information about different means of transport...)",
+                "Para 2 (Distance): So sánh khoảng cách dài nhất vs ngắn nhất (dùng while / By comparison)",
+                "Para 3 (Time): So sánh thời gian di chuyển lâu nhất vs ít nhất",
+                "Para 4 (Speed): So sánh tốc độ nhanh nhất vs chậm nhất",
+                "Para 5 (Overview): Kết luận tổng quát phương tiện tối ưu cho chặng dài và chặng ngắn"
+              ],
+              "explain": "Tách mỗi tiêu chí (Distance → Time → Speed) thành 1 đoạn nhỏ giúp bài cực kỳ mạch lạc."
+            }
+          ]
+        },
+        "boss": {
+          "title": "Boss Chương 3: Trạm Kiểm Soát Cao Tốc",
+          "desc": "10 câu tổng hợp Unit 3 · Đạt ≥ 70% để hạ Boss",
+          "hp": 10,
+          "passRate": 0.7,
+          "items": [
+            { "type": "mcq", "q": "Chọn động từ đúng: Heavy traffic can ___ serious air pollution.", "opts": ["cause", "make", "convert", "cancel"], "a": 0, "explain": "cause + Noun (cause pollution)." },
+            { "type": "mcq", "q": "Chọn động từ đúng: Long delays ___ passengers angry.", "opts": ["make", "cause", "aim", "upgrade"], "a": 0, "explain": "make + O + Adj (make passengers angry)." },
+            { "type": "mcq", "q": "So sánh hơn và so sánh nhất của 'bad' là:", "opts": ["worse / the worst", "badder / the baddest", "more bad / the most bad", "less / the least"], "a": 0, "explain": "Bất quy tắc: bad → worse → the worst." },
+            { "type": "mcq", "q": "Từ nào viết ĐÚNG chính tả?", "opts": ["biggest", "bigest", "lowwest", "greattest"], "a": 0, "explain": "big → biggest (nhân đôi g); lowest (1 w); greatest (1 t)." },
+            { "type": "mcq", "q": "Từ nào nhấn trọng âm ở ÂM TIẾT THỨ 2?", "opts": ["exciting", "motorbike", "holiday", "interesting"], "a": 0, "explain": "ex'citing nhấn âm 2; 3 từ còn lại nhấn âm 1." },
+            { "type": "mcq", "q": "'commuter' là ai?", "opts": ["Người đi làm/đi học hằng ngày bằng phương tiện", "Người đi bộ trên vỉa hè", "Khách du lịch mua quà lưu niệm", "Nhà bảo vệ môi trường"], "a": 0, "explain": "commuter: người đi làm hằng ngày." },
+            { "type": "mcq", "q": "Sửa lỗi: 'Cycling is more easier than driving in rush hour.'", "opts": ["easier", "more easy", "easiest", "most easier"], "a": 0, "explain": "easy → easier (không dùng more easier)." },
+            { "type": "mcq", "q": "'on average' có nghĩa là gì?", "opts": ["trung bình", "với giá giảm", "không sẵn lòng", "có tầm nhìn xa"], "a": 0, "explain": "on average: trung bình (rất hay dùng trong Task 1)." },
+            { "type": "mcq", "q": "Từ nào chỉ 'quốc gia đang phát triển'?", "opts": ["developing countries", "developed countries", "forward-thinking countries", "alternative countries"], "a": 0, "explain": "developing (đang phát triển) vs developed (đã phát triển)." },
+            { "type": "mcq", "q": "Cụm từ nối nào dùng để so sánh đối chiếu số liệu giữa 2 hàng trong Task 1?", "opts": ["By comparison / while", "Because of / so", "Firstly / Finally", "In my opinion"], "a": 0, "explain": "By comparison và while là công cụ đối chiếu cực mạnh cho Task 1." }
+          ]
+        }
+      }
+    },
+    {
+      "id": "u4",
+      "num": 4,
+      "title": "It was all new once",
+      "vi": "Phát minh & Công nghệ",
+      "em": "💡",
+      "quests": {
+        "vocab": {
+          "title": "Từ vựng Phát minh, Thiết bị & Bẫy equipment",
+          "desc": "Word list cốt lõi Unit 4, danh từ không đếm được & cụm động từ",
+          "sk": "voc",
+          "items": [
+            {
+              "type": "match",
+              "q": "Ghép từ vựng công nghệ / phát minh cốt lõi Unit 4:",
+              "pairs": [
+                ["consist of", "bao gồm"],
+                ["take up space", "chiếm không gian"],
+                ["end up with", "kết thúc với"],
+                ["money-conscious", "tiết kiệm tiền"],
+                ["widespread", "rộng rãi, phổ biến"]
+              ],
+              "explain": "Các cụm động từ và tính từ ghép cực kỳ ăn điểm trong IELTS."
+            },
+            {
+              "type": "match",
+              "q": "Ghép tiếp từ vựng kỹ thuật & môi trường trong nhà Unit 4:",
+              "pairs": [
+                ["humidity", "độ ẩm"],
+                ["moisture", "hơi ẩm"],
+                ["demonstrate", "minh họa / trình diễn"],
+                ["investigate", "điều tra / nghiên cứu"],
+                ["persuade", "thuyết phục"]
+              ],
+              "explain": "Bộ từ hay xuất hiện trong bài đọc về máy điều hòa & in 3D."
+            },
+            {
+              "type": "spot",
+              "q": "Bẫy kinh điển Unit 4 — chạm từ sai và sửa đúng:",
+              "s": "Modern hospitals need expensive medical equipments to save lives.",
+              "w": 4,
+              "fix": ["equipment", "an equipment", "many equipments"],
+              "a": 0,
+              "explain": "'equipment' là danh từ KHÔNG ĐẾM ĐƯỢC [U] → tuyệt đối không thêm -s hay dùng a/an."
+            },
+            {
+              "type": "mcq",
+              "q": "New 3D ___ allows engineers to ___ a ___ model smoothly.",
+              "opts": ["printing / design / three-dimensional", "entrance / twist / diagonally", "drop / cool / worldwide", "extent / cite / special occasion"],
+              "a": 0,
+              "explain": "3D printing (in 3D), design (thiết kế), three-dimensional (ba chiều)."
+            },
+            {
+              "type": "mcq",
+              "q": "To ___ safety, the system does not ___ visitors to touch the electronic ___.",
+              "opts": ["ensure / permit / device", "transfer / cite / drop", "cool / persuade / factor", "twist / investigate / moisture"],
+              "a": 0,
+              "explain": "ensure (đảm bảo), permit (cho phép), device (thiết bị — đếm được, khác equipment)."
+            }
+          ]
+        },
+        "grammar": {
+          "title": "Hiện tại hoàn thành (for/since) & Linkers học thuật",
+          "desc": "Phân biệt Present Perfect vs Past Simple, for vs since & từ nối Task 2",
+          "sk": "gra",
+          "items": [
+            {
+              "type": "sort",
+              "q": "Phân loại cụm thời gian đi với FOR (khoảng thời gian) hay SINCE (mốc thời gian):",
+              "bins": ["FOR + khoảng thời gian", "SINCE + mốc thời gian"],
+              "items": [
+                ["___ two years", 0],
+                ["___ 2020", 1],
+                ["___ six months", 0],
+                ["___ I was a child", 1],
+                ["___ a long time", 0],
+                ["___ last September", 1]
+              ],
+              "explain": "for + khoảng thời gian (two years, six months); since + mốc bắt đầu (2020, last September, I was a child)."
+            },
+            {
+              "type": "mcq",
+              "q": "I ___ this laptop ___ three years, and it still works smoothly.",
+              "opts": ["have had / for", "had / since", "have / since", "am having / for"],
+              "a": 0,
+              "explain": "Bắt đầu trong quá khứ và kéo dài đến hiện tại + khoảng thời gian → have had ... for three years."
+            },
+            {
+              "type": "mcq",
+              "q": "New technologies ___ to better medicine, whereas the first computer ___ invented decades ago.",
+              "opts": ["have led / was", "led / has been", "have led / has been", "lead / were"],
+              "a": 0,
+              "explain": "Kết quả kéo dài tới nay → Present Perfect (have led); sự kiện hoàn tất quá khứ có 'decades ago' → Past Simple (was)."
+            },
+            {
+              "type": "mcq",
+              "q": "___ work is concerned, machines save a huge amount of physical effort.",
+              "opts": ["As far as", "On the other hand", "What is more", "Even though"],
+              "a": 0,
+              "explain": "Cụm mở ý theo khía cạnh: As far as [chủ đề] is concerned, ... (Xét về khía cạnh...)."
+            },
+            {
+              "type": "mcq",
+              "q": "___ people exercise less today, modern medicine helps them live longer.",
+              "opts": ["Although", "What is more", "As a result", "For instance"],
+              "a": 0,
+              "explain": "Hai vế tương phản trong cùng 1 câu → dùng Although / Even though."
+            }
+          ]
+        },
+        "pronunciation": {
+          "title": "Ngắt nhịp (Chunking) & Speaking Part 2",
+          "desc": "Ngắt nghỉ theo cụm nghĩa tự nhiên khi miêu tả thiết bị điện tử",
+          "sk": "spe",
+          "items": [
+            {
+              "type": "mcq",
+              "q": "Chọn cách ngắt nhịp (/) TỰ NHIÊN nhất khi nói Speaking Part 2:",
+              "opts": [
+                "I'd like to talk about my tablet / which I have had / for about two years.",
+                "I'd like / to talk / about / my tablet which I / have had for / about two years.",
+                "I'd like to talk about my / tablet which I have / had for about / two years.",
+                "Đọc một hơi không ngắt nghỉ chỗ nào cho nhanh hết 2 phút."
+              ],
+              "a": 0,
+              "speak": "I'd like to talk about my tablet, which I have had for about two years.",
+              "explain": "Ngắt nghỉ theo cụm nghĩa (thought groups): mệnh đề chính / mệnh đề quan hệ / cụm thời gian."
+            },
+            {
+              "type": "multi",
+              "q": "Chọn các từ khóa cần NHẤN mạnh trong câu Speaking Part 2:",
+              "words": ["I", "use", "it", "every", "day", "to", "study", "IELTS", "vocabulary"],
+              "a": [1, 3, 4, 6, 7, 8],
+              "speak": "I use it every day to study IELTS vocabulary.",
+              "explain": "Nhấn từ mang nghĩa chính (use, every day, study, IELTS, vocabulary); lướt nhẹ I, it, to."
+            },
+            {
+              "type": "mcq",
+              "q": "Khi nói đề 'Describe an electronic device you use often', câu hỏi 'how long you have had it' đòi hỏi thì nào?",
+              "opts": [
+                "Hiện tại hoàn thành (I have had it for / since...)",
+                "Hiện tại đơn (I have it for two years)",
+                "Quá khứ đơn (I had it since 2022)",
+                "Tương lai đơn (I will have it)"
+              ],
+              "a": 0,
+              "explain": "Trả lời câu hỏi 'how long you have had it' phải dùng Present Perfect + for/since."
+            }
+          ]
+        },
+        "writing": {
+          "title": "Writing Task 2: Lọc ý Relevant & Opinion",
+          "desc": "Đề thiết bị điện tử & sức khỏe: lọc ý lạc đề & xếp 5 đoạn chuẩn",
+          "sk": "wri",
+          "items": [
+            {
+              "type": "sort",
+              "q": "Đề: 'Electronic inventions (computer/TV) → less physical activity → negative effect on health. To what extent do you agree?' — Lọc ý ĐÚNG trọng tâm vs LẠC ĐỀ:",
+              "bins": ["Relevant (Gắn sức khỏe/vận động)", "Irrelevant (Lạc đề)"],
+              "items": [
+                ["For young people, computers have become a more popular form of entertainment than television.", 1],
+                ["Sitting in front of screens in free time leads to weight gain and poor posture.", 0],
+                ["Machines like tractors and washing machines reduce exhausting physical labour at work.", 0],
+                ["Modern laptops are much lighter and cheaper to buy than twenty years ago.", 1],
+                ["Other factors like unhealthy diets also harm health, while modern medicine increases life expectancy.", 0]
+              ],
+              "explain": "Câu so sánh độ phổ biến của máy tính vs TV hay giá laptop KHÔNG gắn với sức khỏe/vận động → bị tính là Irrelevant (lạc đề)!"
+            },
+            {
+              "type": "order",
+              "q": "Sắp xếp đúng cấu trúc 5 đoạn mẫu cho bài Task 2 Opinion (Unit 4):",
+              "steps": [
+                "Para 1 (Intro): Paraphrase đề + nêu lập trường cân bằng (There is no doubt that... However...)",
+                "Para 2 (Body 1 – Công việc): As far as work is concerned... + ví dụ máy móc giúp giảm lao động nặng",
+                "Para 3 (Body 2 – Thời gian rảnh): On the other hand... + mặt trái ngồi màn hình nhiều gây ít vận động",
+                "Para 4 (Body 3 – Phản biện/Nguyên nhân khác): However... What is more... (ăn uống, y học giúp sống lâu hơn)",
+                "Para 5 (Conclusion): In conclusion, I believe... + tóm gọn quan điểm nhất quán với mở bài"
+              ],
+              "explain": "Bố cục 5 đoạn (công việc → thời gian rảnh → yếu tố khác) giúp lập luận sâu sắc và tránh lặp ý."
+            }
+          ]
+        },
+        "boss": {
+          "title": "Boss Chương 4: Kiến Trúc Sư Tương Lai",
+          "desc": "10 câu tổng hợp Unit 4 · Đạt ≥ 70% để hạ Boss & Hoàn thành Chiến dịch!",
+          "hp": 10,
+          "passRate": 0.7,
+          "items": [
+            { "type": "mcq", "q": "Câu nào dùng 'equipment' ĐÚNG?", "opts": ["The lab has modern equipment.", "The lab has many modern equipments.", "The lab has a modern equipment.", "These equipments are useful."], "a": 0, "explain": "equipment là danh từ không đếm được [U]." },
+            { "type": "mcq", "q": "Chọn cụm đúng: 'I have used this app ___ January.'", "opts": ["since", "for", "during", "ago"], "a": 0, "explain": "January là mốc thời gian → dùng since." },
+            { "type": "mcq", "q": "Chọn thì đúng: 'Since 2010, smartphones ___ the way people communicate.'", "opts": ["have changed", "changed", "are changing", "changes"], "a": 0, "explain": "Có 'Since 2010' → Hiện tại hoàn thành (have changed)." },
+            { "type": "mcq", "q": "'take up space' nghĩa là gì?", "opts": ["chiếm không gian", "tiết kiệm tiền", "chuyển giao dữ liệu", "làm mát căn phòng"], "a": 0, "explain": "take up space: chiếm diện tích/không gian." },
+            { "type": "mcq", "q": "'money-conscious' mô tả người như thế nào?", "opts": ["tiết kiệm, cân nhắc kỹ khi tiêu tiền", "rất giàu có", "không quan tâm đến giá cả", "làm việc trong ngân hàng"], "a": 0, "explain": "money-conscious: có ý thức tiết kiệm tiền." },
+            { "type": "mcq", "q": "Cụm từ nối nào mở đầu một khía cạnh mới rất hay trong Task 2?", "opts": ["As far as work is concerned,", "In conclusion,", "For example,", "As a result,"], "a": 0, "explain": "As far as ... is concerned: xét về khía cạnh..." },
+            { "type": "mcq", "q": "Đề hỏi tác động của máy tính đến SỨC KHỎE. Ý nào bị LẠC ĐỀ?", "opts": ["Computers are more popular than TV among teenagers.", "Long screen time causes eye strain and back pain.", "People walk less because they shop online.", "Poor diet is another cause of obesity."], "a": 0, "explain": "Độ phổ biến giữa máy tính và TV không trả lời câu hỏi về sức khỏe." },
+            { "type": "mcq", "q": "Từ nào đồng nghĩa gần nhất với 'allow'?", "opts": ["permit", "persuade", "cite", "twist"], "a": 0, "explain": "permit = allow (cho phép)." },
+            { "type": "mcq", "q": "Kỹ thuật 'Chunking' trong IELTS Speaking là gì?", "opts": ["Ngắt nghỉ theo cụm nghĩa tự nhiên thay vì đọc rời từng từ", "Nói thật nhanh không dừng", "Lặp lại câu hỏi của giám khảo", "Chỉ dùng câu đơn ngắn"], "a": 0, "explain": "Chunking giúp giọng nói trôi chảy, tự nhiên và dễ hiểu." },
+            { "type": "mcq", "q": "Chọn cụm từ nối dùng để bổ sung thêm 1 ý mạnh hơn:", "opts": ["What is more,", "On the other hand,", "However,", "Although"], "a": 0, "explain": "What is more (= Moreover / Furthermore) dùng để bổ sung ý." }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -230,8 +230,8 @@ async function mountInner(el, host) {
     host.fail('Không mở được đồ hoạ 3D trên máy này.');
     return;
   }
-  // Điện thoại (màn cảm ứng): giảm độ phân giải tối đa, bóng nhẹ hơn, ẩn vật ở xa sớm hơn
-  const PHONE = window.matchMedia?.('(pointer: coarse)').matches || window.innerWidth < 820;
+  // Điện thoại (màn nhỏ): giảm độ phân giải tối đa, bóng nhẹ hơn, ẩn vật ở xa sớm hơn (tablet giữ chất lượng tốt)
+  const PHONE = Math.min(window.innerWidth, window.innerHeight) < 600;
   const FAR = PHONE ? 24 : 30;
   let pr = Math.min(window.devicePixelRatio || 1, S.quality === 'low' ? 1 : PHONE ? 1.4 : 1.6);
   renderer.setPixelRatio(pr);

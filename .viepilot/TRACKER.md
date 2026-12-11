@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 9B — Web Push đúng giờ 6 lần/ngày (`v1.54.0` · Done)
-- **Current Task**: Hoàn tất Phase 9B (`api/push.js`, `api/push-cron.js`, `tools/gen-vapid.mjs`, `sw.js` `push` listener) — `smoke.mjs` 11/11 đạt
-- **Last Activity**: 2026-12-10 · Hoàn tất Phase 9B (`v1.54.0`, `ielts-v73`) trên nhánh `feat/world3d`, chờ người học xác nhận gộp/đẩy `main` và gắn 3 biến môi trường VAPID trên Vercel
+- **Current Phase**: Phase 10 — Ôn Cấp Tốc Unit 1–4 & Tối ưu Máy tính bảng (`v1.55.0` · Done)
+- **Current Task**: Hoàn tất `BUG-15` (mở khóa xoay ngang PWA), `ENH-14` (tối ưu giao diện tablet ngang/dọc + World 3D) và Chiến dịch `js/sprint.js` + `data/sprint-u14.json` (4 Chương × 5 Quest Complete IELTS Unit 1–4)
+- **Last Activity**: 2026-12-11 · Hoàn tất `v1.55.0` (`ielts-v75`) trên nhánh `feat/world3d`, chờ người học xác nhận gộp/đẩy `main`
 
 ## Progress Overview
 ```
@@ -25,7 +25,7 @@ Overall (29 tasks):                      [█████████░] 90%
 
 ### Current Version
 ```
-1.54.0 (service worker ielts-v73, schema v7, nhánh feat/world3d)
+1.55.0 (service worker ielts-v75, schema v7, nhánh feat/world3d)
 ```
 
 ### Version History

@@ -2,6 +2,13 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.55.0 · 2026-12-11
+- **Mở khóa xoay ngang & Tối ưu giao diện Máy tính bảng (`manifest.webmanifest`, `styles.css`, `world3d.css`, `js/world3d.js`, `app.js`)** (`BUG-15`, `ENH-14`):
+  - Đổi `"orientation": "portrait"` → `"orientation": "any"` trong `manifest.webmanifest` để PWA cài trên máy tính bảng Android xoay ngang tự nhiên.
+  - Nâng cấp bố cục tablet ngang (`≥ 840px`): trang **Hôm nay** chia Dashboard 2 cột (`max-width: 1120px`), mở rộng lưới chủ đề 3–4 cột, lưới bậc nhân vật / thẻ nhớ / IPA nhiều cột hơn, thêm trạng thái `:hover` cho bàn phím/chuột, sửa lệch `#toast` ở chế độ Zen và tối ưu HUD/joystick/sheet trong **Thế giới 3D**.
+- **Chiến dịch Ôn Cấp Tốc Complete IELTS (Bands 4–5) — Unit 1–4 (`js/sprint.js`, `data/sprint-u14.json`, `app.js`, `sw.js`)**:
+  - 4 Chương mở khóa tự do × 5 Nhiệm vụ = 20 Quest: **Vocab Quest** (ghép đồng nghĩa/paraphrase, `cause` vs `make`, `equipment`), **Grammar Bug-Fix** (chạm sửa lỗi stative verbs, số nhiều, quá khứ đơn, linkers, so sánh, `for/since`), **Pronunciation Sort** (trọng âm câu, đuôi `-ed` `/t/ /ɪd/ /d/`, trọng âm từ, ngắt cụm Chunking kèm Neural HD TTS), **Writing Analyzer** (bảng số liệu Task 1, lọc ý Relevant/Irrelevant & xếp dàn bài Task 2) và **Boss Fight 10 câu** (HP Boss + 3 Tim, giải thích tiếng Việt ngay khi sai).
+
 ## 1.54.1 · 2026-12-10
 - **Tinh chỉnh thanh cộng đồng (`api/pulse.js`, `js/pulse.js`)**: đặt nền lượt truy cập `+241` và nền người học cùng dao động tự nhiên `3–7` người theo khung 3 phút (cộng thêm người thật khi có nhiều người online) để tạo động lực học tập.
 

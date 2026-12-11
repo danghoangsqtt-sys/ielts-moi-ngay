@@ -54,6 +54,7 @@ const PAGE_ICON = { today: '☀️', review: '🗂️', games: '🎲', practice:
 const PAGE_SUB = { review: 'Ôn đúng lúc sắp quên, nhớ lâu hơn.', games: 'Học từ mà không thấy chán.', practice: 'Nghe, đọc, phát âm, IPA, nói và viết.', library: 'Toàn bộ từ vựng, collocation và ngữ pháp của bạn.', more: 'Nhập bài mới, nhắc học, sao lưu.' };
 let W3D = null; // mô-đun Thế giới 3D, chỉ tải khi mở game
 let TD3D = null; // mô-đun Thủ Thành 3D (Phase 8), chỉ tải khi mở game
+let SPRINT = null; // mô-đun Chiến dịch Ôn Cấp Tốc Complete IELTS Unit 1–4 (v1.55.0)
 function go(tab, sub = null, subTitle = '') { stopSpeech(); stopInlineMic(); W3D?.stopWorld3d(); TD3D?.stopTd3d(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
 document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => go(b.dataset.tab));
 $('#settingsBtn').onclick = () => go('more');
@@ -175,6 +176,8 @@ async function viewToday(el) {
   const disc = await disciplineState();
   PENDING_TEST = !!disc.pendingTest?.active;
   const nx = await nextStep();
+  const sprintProg = (await getMeta('sprintU14', { done: {} }))?.done || {};
+  const sprintDone = Object.values(sprintProg).filter((x) => x && x.pass).length;
   const todayLabel = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' });
   el.innerHTML = `
   <div class="today-head">
@@ -187,8 +190,15 @@ async function viewToday(el) {
     </div>
     ${pulseBarHTML()}
   </div>
+  <div class="today-grid">
+  <div class="today-main">
   ${await heroCardHTML()}
   ${await walletBar()}
+  <button class="sprint-banner" id="openSprintToday">
+    <span class="cb-em">⚡</span>
+    <div class="grow"><b>Ôn Cấp Tốc · Complete IELTS (Unit 1–4)</b><div class="small">Từ vựng · Sửa lỗi Ngữ pháp · Phát âm · Viết & Boss Fight · Đã xong ${sprintDone}/20 Quest</div></div>
+    <span class="cb-go">›</span>
+  </button>
   ${disc.pendingTest?.active ? `<div class="callout red" id="retBanner" style="cursor:pointer;align-items:center"><div class="ci">🚨</div><div class="grow small"><b>Bắt buộc kiểm tra trí nhớ!</b> Bạn đã bỏ học ${disc.pendingTest.missedDays || 1} ngày. Làm ${R.testCount} câu (đạt ≥ ${Math.round(R.testPass * 100)}%); trượt bị phạt nặng -${Math.round(R.testFailStatPct * 100)}% chỉ số, -${R.testFailGold} 🪙, -${R.testFailExp} EXP. <i>Thưởng mới đang tạm khoá tới khi làm xong.</i></div><button class="btn danger" style="flex:none;align-self:center" id="goRet">Thi ngay</button></div>` : ''}
   ${pl ? `<div class="callout" data-sub="road" style="cursor:pointer"><div class="ci">🧭</div><div class="grow small"><b>Lộ trình:</b> ước tính Band ${pl.overall} → mục tiêu ${S.target || 6.5} · trọng tâm ${pl.focus.map((k) => SKILLS[k].name).join(', ')}</div><span class="muted">›</span></div>`
       : `<div class="callout yellow" data-sub="road" style="cursor:pointer"><div class="ci">🧭</div><div class="grow small"><b>Kiểm tra đầu vào</b> để đo trình độ, cộng EXP chỉ số và lập lộ trình riêng. Thưởng tới 150 EXP, 150 🪙, 1 🎁.</div><span class="muted">›</span></div>`}
@@ -198,6 +208,8 @@ async function viewToday(el) {
   ${gap >= 2 ? `<div class="callout"><div class="ci">👋</div><div class="grow small">Bạn đã nghỉ ${gap} ngày. ${n ? `Có ${n} thẻ đang chờ — ôn 5 phút thôi là bắt kịp.` : 'Học một chút để giữ nhịp nhé.'}</div></div>` : ''}
   ${nextCard(nx)}
   ${await warmupHTML()}
+  </div>
+  <div class="today-side">
   <div class="row" style="margin:22px 0 6px"><div class="section grow" style="margin:0">Nhiệm vụ hằng ngày</div><span class="muted small">${doneN}/${tasks.length}</span></div>
   <div class="progress"><i style="width:${(doneN / tasks.length) * 100}%"></i></div>
   ${doneN === tasks.length ? '<div class="callout blue"><div class="ci">🏆</div><div class="grow small">Hoàn thành tất cả nhiệm vụ hôm nay, đã nhận 🎁 rương và 100 🪙. Mở rương trong Túi đồ!</div></div>' : '<p class="muted small" style="margin:4px 0 8px">Xong hết nhận thêm 🎁 rương + 100 🪙. Ô chỉ tự đánh dấu khi bạn làm xong.</p>'}
@@ -211,7 +223,10 @@ async function viewToday(el) {
     <div class="stat"><b>${count('vocab')}</b><span>Từ vựng</span></div><div class="stat"><b>${count('colloc')}</b><span>Collocation</span></div>
     <div class="stat"><b>${learned}</b><span>Thẻ đã nhớ chắc</span></div><div class="stat" data-hard style="cursor:pointer"><b>${hard}</b><span>⭐ Từ khó</span></div>
   </div>
-  <button class="btn block" style="margin-top:12px" data-go="more">＋ Thêm bài học mới</button>`;
+  <button class="btn block" style="margin-top:12px" data-go="more">＋ Thêm bài học mới</button>
+  </div>
+  </div>`;
+  $('#openSprintToday') && ($('#openSprintToday').onclick = () => go('games', 'sprint', 'Ôn Cấp Tốc Unit 1–4'));
   el.querySelectorAll('[data-go]').forEach((b) => b.onclick = (e) => { e.preventDefault(); go(b.dataset.go); });
   el.querySelectorAll('[data-qk]').forEach((r) => r.onclick = () => { const [t, id] = r.dataset.qk.split(':'); (t === 'd' ? QUESTS : CHALLENGES).find((q) => q.id === id)?.go(); });
   const SUBT = { quests: 'Nhiệm vụ', road: 'Lộ trình', bag: 'Túi đồ', shop: 'Cửa hàng' };
@@ -425,6 +440,26 @@ const LINK_GAMES = [
   ['sort', '🗂️', 'Xếp từ theo chủ đề', 'Mỗi từ thuộc bài nào? Gắn từ vào chủ đề', 2],
 ];
 async function viewGames(el) {
+  if (state.sub === 'sprint') {
+    SPRINT ||= await import('./js/sprint.js');
+    return SPRINT.viewSprint(el, {
+      onQuestDone: async ({ sk, score, total, isBoss, passed }) => {
+        const ratio = total ? score / total : 0;
+        if (score <= 0) return 'Chưa có câu đúng — thử lại để nhận EXP và vàng nhé!';
+        const L = (await getMeta('log', {}))[dstr()] || {};
+        const played = (L.games || 0) + (L.linked || 0);
+        const dim = played < GAME_FULL_PER_DAY ? 1 : played < 2 * GAME_FULL_PER_DAY ? 0.5 : 0;
+        await tally('games'); await bump('games');
+        const baseGold = isBoss ? (passed ? 28 : 10) : (passed ? 14 : 6);
+        const baseExp = isBoss ? (passed ? 20 : 8) : (passed ? 12 : 5);
+        const gold = Math.round(baseGold * ratio * dim);
+        const exp = Math.round(baseExp * ratio * dim);
+        if (gold > 0) await earn(gold);
+        if (exp > 0) await award(sk || 'voc', exp, 'Ôn Cấp Tốc U1–4');
+        return dim === 0 ? 'Hôm nay đã chơi đủ lượt thưởng — đã ghi nhận tiến độ.' : `+${gold} 🪙 · +${exp} EXP`;
+      },
+    });
+  }
   if (state.sub === 'w3d') {
     W3D ||= await import('./js/world3d.js');
     return W3D.mountWorld3d(el, {
@@ -507,7 +542,14 @@ async function viewGames(el) {
     ['mist', '🌙 Rừng Sương Đêm (Xoắn Ốc)'],
     ['frost', '❄️ Thành Cổ Băng Giá (Chữ U)'],
   ];
-  el.innerHTML = `<button class="rpgbanner" id="openW3d">
+  const sprintProg = (await getMeta('sprintU14', { done: {} }))?.done || {};
+  const sprintDone = Object.values(sprintProg).filter((x) => x && x.pass).length;
+  el.innerHTML = `<button class="sprint-banner" id="openSprint">
+      <span class="cb-em">⚡</span>
+      <div class="grow"><b>Ôn Cấp Tốc · Complete IELTS (Unit 1–4)</b><div class="small">4 Chương × 5 Quest: Từ vựng · Sửa lỗi Ngữ pháp · Phát âm · Viết & Boss 10 câu · ${sprintDone}/20 xong</div></div>
+      <span class="cb-go">›</span>
+    </button>
+    <button class="rpgbanner" id="openW3d">
       <span class="cb-em">🏯</span>
       <div class="grow"><b>Thế giới Phiêu lưu 3D</b><div class="small">Đi khám phá làng, đồng cỏ, rừng trúc · đánh quái bằng câu hỏi, cộng EXP và chỉ số học · Linh thú ${petN}/10</div></div>
       <span class="cb-go">›</span>
@@ -543,6 +585,7 @@ async function viewGames(el) {
     <div class="list">${LINK_GAMES.map(([k, em, t, d, min]) => row(k, em, t, d, avail[k] >= min)).join('')}</div>
     ${lessons.length < 2 ? '<p class="muted small">“Xếp từ theo chủ đề” mở khi bạn có từ 2 bài trở lên.</p>' : ''}
     <p class="muted small">Chọn sai từ nào, từ đó sẽ quay lại phần Ôn tập hôm nay.</p>`;
+  $('#openSprint').onclick = () => go('games', 'sprint', 'Ôn Cấp Tốc Unit 1–4');
   $('#openW3d').onclick = () => go('games', 'w3d', 'Thế giới Phiêu lưu 3D');
   $('#openTd3d').onclick = () => go('games', 'td3d', 'Thủ Thành 3D');
   $('#tdmap').onchange = async (e) => { await setMeta('tdMap', e.target.value); };

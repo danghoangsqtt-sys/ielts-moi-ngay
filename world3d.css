@@ -314,3 +314,13 @@
 .w3d-about ul{padding-left:18px;margin:4px 0}
 .w3d-about .tm{color:var(--mut)}
 .w3d-about a{color:var(--blue)}
+
+/* ===== v1.55 · Thế giới 3D tối ưu cho máy tính bảng nằm ngang ===== */
+@media (min-width:840px) and (orientation:landscape){
+  .w3d-joy{left:108px;top:auto;bottom:102px;margin:0}
+  .w3d-skills{right:24px;bottom:calc(74px + var(--sb))}
+  .w3d-hint{left:20px;right:auto;max-width:380px;bottom:calc(82px + var(--sb))}
+  .w3d-menu{left:50%;right:auto;transform:translateX(-50%);width:min(540px,calc(100% - 32px));border-radius:12px 12px 0 0;border:1px solid #e9e9e7;border-bottom:0;box-shadow:0 -2px 12px rgba(15,15,15,.08)}
+  .w3d-sheet{left:50%;right:auto;width:min(620px,calc(100% - 32px));transform:translate(-50%,105%);border:1px solid #e9e9e7;border-bottom:0}
+  .w3d-sheet.open{transform:translate(-50%,0)}
+}
