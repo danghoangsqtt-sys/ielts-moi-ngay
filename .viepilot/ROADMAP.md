@@ -6,7 +6,7 @@
 - **Version**: 1.3 → 2.0 (mỗi phase là một bản theo `docs/PLAN.md`)
 - **Goal**: Ổn định app đang chạy, mở rộng nội dung kiểm tra, thêm tiêu chí Nói/Viết, khép vòng lặp tuần với Claude; máy chủ chỉ khi người học đồng ý.
 - **Phases**: 9 (8 hoàn tất, Phase 5 huỷ) + Deep Vocab v2 (`v1.46.0 → v1.49.0`)
-- **Status**: Completed — Phase 20A & 20B (Ôn Tập Trung Band 4–5 trọn bộ 10 Units + Writing Reference · `v1.66.0` → `v1.67.0`) hoàn tất 100% trên `feat/world3d`, chờ xác nhận đẩy `main`
+- **Status**: Completed — Phase 21 (Nâng Cấp Bố Cục & Hệ Thống Thiết Kế Notion Light Bento · `v1.68.0`) hoàn tất 100% trên `feat/world3d`, chờ xác nhận đẩy `main`
 - **Nguồn**: `docs/PLAN.md`, `docs/SPEC.md`, `docs/brainstorm/session-2026-12-07.md`
 
 > Đã xong trước milestone này (Phase 0): v1.0 → v1.3, xem `docs/PLAN.md` mục "Đã xong".
@@ -232,6 +232,21 @@
 
 ---
 
+### Phase 21: Nâng Cấp Toàn Diện Bố Cục & Hệ Thống Thiết Kế Notion Light Bento (`v1.68.0`)
+**Goal**: Chuẩn hóa toàn bộ 5 màn hình chính và Sidebar Desktop theo phong cách Notion Light tinh tế (nền `#f7f7f5`, thẻ nổi `#ffffff` viền mảnh, bỏ gradient cầu vồng gắt): Focus Stage `680px` cho Ôn tập, Bento Hub 2 hàng cho Kho bài (Band 4–5 + Lộ trình + 3 ô phụ), Bento 2 cột Game 3D + lưới 3 cột Mini-game cho Trò chơi, Segmented Skill Bar 2 cấp cho Luyện tập, và lối tắt nhanh ở đáy Sidebar Desktop.
+**Estimated Tasks**: 4 · **Thời lượng**: ~1 buổi
+**Dependencies**: `v1.67.1` (`ielts-v104`)
+**Phase dir**: `.viepilot/phases/21-ui-bento-redesign/`
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 21.1 | Global Notion Canvas, Desktop Sidebar Quick Tools & vị trí `.sw-update` | Nền `#f7f7f5` + thẻ nổi `#fff`, đáy Sidebar Desktop có `Pomodoro · Hình nền · Cài đặt`, `.sw-update` góc dưới-phải không đè tiêu đề | M |
+| 21.2 | Tái thiết kế Kho bài (Bento Hub 2 hàng) & Trò chơi (2-col 3D + 3-col Mini-game) | Không còn dải gradient cầu vồng 1000px; Band 4–5 nổi bật ở Kho bài; 2 Game 3D song song & mini-games lưới 3 cột Desktop | L |
+| 21.3 | Focus Stage `680px` cho Ôn tập & Segmented 2-tier Tabs cho Luyện tập | Thẻ Flashcard căn giữa `680px` sắc nét, nút chấm cân đối; Luyện tập phân tách rõ hàng Kỹ năng chính vs Chế độ phụ | M |
+| 21.4 | Kiểm thử 4 bộ test tự động & kiểm duyệt ảnh chụp 3 thiết bị (`390×844`, `1024×768`, `1440×900`) | `smoke.mjs`, `band45.mjs`, `dict.mjs`, `settings-hub.mjs` PASS 100%, 0 tràn ngang, 0 lỗi console | M |
+
+---
+
 ## Dependencies giữa các phase
 
 - Phase 2, 3 cần Phase 1 (kiểm thử khói, migrate, module đã tách).
@@ -257,6 +272,7 @@
 | 19. Từ Điển & Tra Cứu Từ Vựng Thông Minh | ✅ Done (`v1.65.0`–`v1.65.1`) | 3 | 3 | 100% |
 | 20A. Ôn Tập Trung Band 4–5 (Engine · Writing Ref · Unit 1–4) | ✅ Done (`v1.66.0`) | 4 | 4 | 100% |
 | 20B. Ôn Tập Trung Band 4–5 (Seed Data Unit 5–10) | ✅ Done (`v1.67.0`) | 3 | 3 | 100% |
+| 21. Nâng Cấp Bố Cục & Thiết Kế Notion Light Bento | ✅ Done (`v1.68.0`) | 4 | 4 | 100% |
 
 ---
 

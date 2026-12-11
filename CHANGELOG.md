@@ -2,6 +2,14 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.68.0 · 2026-12-11
+- **Nâng cấp toàn diện bố cục & hệ thống thiết kế Notion Light Bento cho 3 thiết bị (Phase 21 · `index.html`, `styles.css`, `app.js`, `js/balance.js`, `sw.js`)**:
+  - **Nền & Khung ứng dụng**: Nền workspace ấm `#f7f7f5` trên Tablet/Desktop làm nổi bật thẻ trắng `#ffffff` viền mảnh & bóng nhẹ; bỏ các dải gradient cầu vồng gắt; chuyển thông báo `"Có bản mới"` (`.sw-update`) xuống góc dưới-phải không còn che tiêu đề trang.
+  - **Sidebar Desktop (`212px`)**: Nền trắng tinh sạch, mục đang chọn nhấn xanh pastel dịu, bổ sung nhóm **Tiện ích nhanh** cố định ở đáy Sidebar (`⏱️ Pomodoro Lofi`, `🖼️ Hình nền từ vựng`, `⚙️ Cài đặt`).
+  - **Kho bài**: Tái thiết kế 4 banner xếp dọc thành **Bento Hub 2 hàng** (Hàng 1: `🎯 Ôn Tập Trung Band 4–5` & `🧭 Lộ trình IELTS` kèm thanh tiến độ; Hàng 2: `🗺️ 25 Chủ đề`, `📐 Ngữ pháp`, `🔍 Từ điển`), danh sách từ vựng bọc trong panel trắng sắc nét.
+  - **Trò chơi**: Xếp 2 Game 3D (*Thế giới Phiêu lưu 3D* & *Thủ Thành 3D*) thành **Bento 2 cột song song** (gọn bộ chọn Bản đồ/Nguồn từ trong thẻ Thủ Thành), nâng cấp 10 mini-games & 4 bài liên kết thành **lưới thẻ Bento 3 cột (Desktop) / 2 cột (Tablet)**.
+  - **Ôn tập & Luyện tập**: Căn giữa thẻ Flashcard vào **Focus Stage `680px`** (thanh tiến độ `6px`, từ khóa lớn sắc nét, nút chấm cân đối); nâng cấp thanh chọn 6 kỹ năng ở Luyện tập thành **Segmented Skill Bar** tách bạch rõ 2 cấp điều hướng.
+
 ## 1.67.1 · 2026-12-11
 - **Chuyển Khóa Ôn Tập Trung Band 4–5 sang tab Kho bài (`app.js`, `js/today-ui.js`, `js/balance.js`, `sw.js`)**:
   - Gỡ banner Ôn Tập Trung Band 4–5 khỏi tab **Trò chơi** và đặt trang trọng ngay đầu tab **Kho bài** (`#openBand45Lib`), đồng bộ nút quay lại về Kho bài; cập nhật nhãn nút trên trang Hôm nay thành **`🎯 Ôn Band 4–5 0/40`** (`v1.67.1`, `ielts-v104`).

@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 20B — Ôn Tập Trung Band 4–5 Full 10 Units (`v1.67.0` · Done)
-- **Current Task**: Hoàn tất 3/3 tasks (20B.1–20B.3), mở đủ 10/10 Units (281 thẻ sâu, 300 câu bài tập, 10 Writing Studios), PASS 6/6 `tests/band45.mjs` & 11/11 `tests/smoke.mjs`
-- **Last Activity**: 2026-12-11 · Hoàn tất `v1.67.1` (`ielts-v104`): chuyển Khóa Ôn Tập Trung Band 4–5 từ tab Trò chơi sang tab Kho bài (`#openBand45Lib`) & cập nhật nút Hôm nay thành `🎯 Ôn Band 4–5 0/40`
+- **Current Phase**: Phase 21 — Nâng Cấp Bố Cục & Hệ Thống Thiết Kế Notion Light Bento (`v1.68.0` · Done)
+- **Current Task**: Hoàn tất 4/4 tasks (21.1–21.4), vượt 4/4 bộ kiểm thử tự động (`band45` 6/6, `dict` 6/6, `settings-hub` 5/5, `smoke` 11/11) & kiểm duyệt trực quan Desktop/Mobile
+- **Last Activity**: 2026-12-11 · Hoàn tất Phase 21 (`v1.68.0` · `ielts-v105`): nâng cấp toàn diện bố cục Notion Light Bento cho 5 màn hình + Sidebar Desktop tiện ích nhanh trên `feat/world3d`
 
 ## Progress Overview
 ```
@@ -21,16 +21,17 @@ Phase 10–17: Web Push → Bento (1.63)   [██████████] 100%
 Phase 18: Cài Đặt · Hình Nền · Pomo    [██████████] 100% (4/4 tasks · v1.64.0–1.64.4)
 Phase 19: Từ Điển & Tra Cứu Từ Vựng    [██████████] 100% (3/3 tasks · v1.65.0–1.65.1 · main a37ba2b)
 Phase 20A: Band 4–5 Core + Unit 1–4    [██████████] 100% (4/4 tasks · v1.66.0)
-Phase 20B: Band 4–5 Unit 5–10          [██████████] 100% (3/3 tasks · v1.67.0)
+Phase 20B: Band 4–5 Unit 5–10          [██████████] 100% (3/3 tasks · v1.67.0–1.67.1)
+Phase 21: Notion Light Bento Redesign  [██████████] 100% (4/4 tasks · v1.68.0)
 ─────────────────────────────────────────────────────
-Overall (36 tasks):                      [██████████] 100%
+Overall (40 tasks):                      [██████████] 100%
 ```
 
 ## Version Info
 
 ### Current Version
 ```
-1.67.1 (service worker ielts-v104, ASSET_CACHE ielts-assets-v7, POMO_AUDIO_CACHE ielts-pomo-audio-v1, schema v7, nhánh feat/world3d)
+1.68.0 (service worker ielts-v105, ASSET_CACHE ielts-assets-v7, POMO_AUDIO_CACHE ielts-pomo-audio-v1, schema v7, nhánh feat/world3d)
 ```
 
 ### Version History
@@ -96,4 +97,4 @@ Chờ người học thử nghiệm khóa Ôn Tập Trung Band 4–5 (10 Units) 
 - Câu hỏi mở chưa xác nhận: Band mục tiêu, Academic/General, giờ/ngày, ngày thi (không chặn Phase 1).
 
 ## Next Action
-**Phase 20A & 20B (`v1.67.0`) đã hoàn tất trọn bộ 10 Units và vượt 100% kiểm thử trên `feat/world3d`. Chờ người học xem bản chạy thử hoặc xác nhận đẩy lên `main`.**
+**Phase 21 (`v1.68.0`) đã hoàn tất và vượt 100% cả 4 bộ kiểm thử tự động trên `feat/world3d` (gộp sẵn `v1.67.1` chuyển Band 4–5 vào Kho bài). Chờ người học xác nhận đẩy lên `main`.**

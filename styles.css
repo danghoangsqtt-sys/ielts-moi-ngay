@@ -563,24 +563,27 @@ mark.w{background:var(--yellow-bg);color:inherit;border-radius:3px;padding:0 2px
   main{max-width:780px;padding:0 24px calc(96px + var(--safe-b))}
 }
 @media (min-width:840px) and (orientation:landscape){
-  /* Chừa chỗ cho thanh điều hướng dọc bên trái */
-  body{padding-left:84px}
+  /* Chừa chỗ cho thanh điều hướng dọc bên trái + nền canvas ấm kiểu Notion */
+  body{padding-left:84px;background:var(--bg-2)}
+  .top{background:rgba(247,247,245,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .card,.td-vocab-top,.gh-card,.gq-card,.sprint-unit,.b45-ucard,.hero,.herocard,.lib-panel{background:#fff;box-shadow:0 1px 3px rgba(15,18,26,.04)}
   /* Thanh tab: chuyển từ đáy sang cạnh trái, xếp dọc */
   .tabs{
     top:0;bottom:0;right:auto;width:84px;
     flex-direction:column;justify-content:center;gap:4px;
-    border-top:0;border-right:1px solid var(--line);
+    border-top:0;border-right:1px solid var(--line);background:#fff;
     padding:calc(10px + var(--safe-t)) 6px calc(10px + var(--safe-b));
   }
-  .tabs button{flex:0 0 auto;width:100%;padding:11px 4px;font-size:.68rem;gap:5px;border-radius:12px;transition:background .12s,color .12s}
-  .tabs button svg.i{width:25px;height:25px}
-  .tabs button.active{background:var(--gray-bg)}
+  .tabs button[data-tab]{flex:0 0 auto;width:100%;padding:11px 4px;font-size:.68rem;gap:5px;border-radius:12px;transition:background .12s,color .12s}
+  .tabs button[data-tab] svg.i{width:25px;height:25px}
+  .tabs button[data-tab].active{background:var(--blue-bg);color:var(--blue-tx)}
   /* Nội dung rộng hơn, canh giữa phần còn lại; bỏ khoảng chừa thanh dưới */
   main{max-width:1160px;padding:0 28px 44px}
   .top{padding-left:24px;padding-right:24px}
-  /* Thông báo canh giữa vùng nội dung (bù nửa bề rộng thanh trái); trừ chế độ Zen */
-  #toast,.sw-update{left:calc(50% + 42px)}
-  body.zen #toast,body.zen .sw-update{left:50%}
+  /* Toast canh giữa vùng nội dung; hộp "Có bản mới" đặt gọn góc dưới-phải không đè tiêu đề */
+  #toast{left:calc(50% + 42px)}
+  .sw-update{top:auto;bottom:20px;left:auto;right:20px;transform:none}
+  body.zen #toast{left:50%}
   /* Bento Tầng 1: Từ vựng bên trái + GitHub Heatmap bên phải song song */
   .today-bento-top{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:16px;align-items:stretch;margin-bottom:16px}
   /* Dashboard 2 cột trên trang Hôm nay: Cột trái sticky chống trống trắng */
@@ -603,16 +606,20 @@ mark.w{background:var(--yellow-bg);color:inherit;border-radius:3px;padding:0 2px
 @media (min-width:1160px) and (orientation:landscape){
   .topicgrid{grid-template-columns:repeat(4,1fr)}
 }
-/* Máy tính màn hình rộng (Desktop ≥ 1240px): Sidebar 196px kiểu Notion + Nhiệm vụ 2 cột */
+/* Máy tính màn hình rộng (Desktop ≥ 1240px): Sidebar 212px kiểu Notion + Tiện ích nhanh ở đáy */
 @media (min-width:1240px){
-  body{padding-left:196px}
-  .tabs{width:196px;justify-content:flex-start;padding:18px 12px;gap:4px;background:var(--bg-2)}
-  .tabs::before{content:"☀️ IELTS Mỗi Ngày";display:block;font-size:.94rem;font-weight:800;letter-spacing:-.02em;color:var(--text);padding:6px 10px 14px;margin-bottom:6px;border-bottom:1px solid var(--line)}
-  .tabs button{flex-direction:row;justify-content:flex-start;padding:10px 12px;font-size:.88rem;gap:10px;border-radius:10px;color:var(--muted)}
-  .tabs button svg.i{width:20px;height:20px}
-  .tabs button.active{background:#fff;color:var(--text);font-weight:700;box-shadow:0 1px 3px rgba(15,15,15,.08)}
-  main{max-width:1280px;padding:0 32px 44px}
-  #toast,.sw-update{left:calc(50% + 98px)}
+  body{padding-left:212px}
+  .tabs{width:212px;justify-content:flex-start;padding:18px 12px 16px;gap:4px;background:#fff;border-right:1px solid var(--line)}
+  .tabs::before{content:"☀️ IELTS Mỗi Ngày";display:block;font-size:.96rem;font-weight:800;letter-spacing:-.02em;color:var(--text);padding:6px 10px 14px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+  .tabs button[data-tab]{flex-direction:row;justify-content:flex-start;padding:10px 12px;font-size:.88rem;gap:10px;border-radius:10px;color:var(--muted)}
+  .tabs button[data-tab] svg.i{width:20px;height:20px}
+  .tabs button[data-tab].active{background:var(--blue-bg);color:var(--blue-tx);font-weight:700;box-shadow:none}
+  .sb-tools{display:flex;flex-direction:column;gap:3px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);width:100%}
+  .sb-label{font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);padding:0 10px 4px}
+  .tabs .sb-tool{display:flex;align-items:center;justify-content:flex-start;flex-direction:row;flex:0 0 auto;gap:9px;width:100%;padding:8px 10px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:.84rem;font-weight:500;cursor:pointer;text-align:left;transition:background .12s,color .12s}
+  .tabs .sb-tool:hover{background:var(--hover);color:var(--text)}
+  main{max-width:1280px;padding:0 32px 48px}
+  #toast{left:calc(50% + 106px)}
   .today-bento-top{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:18px}
   .today-grid{grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);gap:20px}
   .gq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -1338,3 +1345,91 @@ body.zen main{padding-top:8px;padding-bottom:32px}
 .b45-diagram{display:flex;flex-direction:column;gap:6px;margin:8px 0}
 .b45-dstep{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border-radius:9px;background:var(--bg-2);border:1px solid var(--line)}
 .b45-dnum{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none}
+
+/* Phase 21 (v1.68.0): Notion Light Bento Redesign — Sidebar Tools · Focus Stage · Library Bento · Games Grid · Practice Switcher */
+.sb-tools{display:none}
+@media (min-width:1240px){.sb-tools{display:flex}}
+/* 1. Ôn tập: Focus Stage căn giữa 680px */
+.rev-stage{max-width:680px;margin:0 auto}
+.rev-prog{height:6px;border-radius:99px;margin:2px 0 12px;background:rgba(55,53,47,.09)}
+.rev-left b{color:var(--text)}
+.rev-stage .vc-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 20px 22px;box-shadow:0 4px 18px rgba(15,18,26,.05)}
+.rev-stage .vc-card .front{font-size:clamp(1.65rem,3.4vw,2.25rem);font-weight:800;letter-spacing:-.02em;margin:12px 0 4px}
+.rev-stage .rev-flip{min-height:48px;border-radius:12px;font-size:.96rem;font-weight:600}
+.rev-stage .grades{gap:8px}
+.rev-stage .grades .btn{border-radius:12px;min-height:56px;background:#fff}
+
+/* 2. Kho bài: Notion Bento Hub 2 hàng (bỏ gradient cầu vồng gắt) */
+.lib-bento{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.lib-bento-main{display:grid;grid-template-columns:1fr;gap:10px}
+.lib-bento-sub{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lib-bento-sub .lib-mini:nth-child(3){grid-column:1 / -1}
+@media (min-width:760px){
+  .lib-bento-main{grid-template-columns:1fr 1fr;gap:12px}
+  .lib-bento-sub{grid-template-columns:repeat(3,1fr);gap:10px}
+  .lib-bento-sub .lib-mini:nth-child(3){grid-column:auto}
+}
+.lib-card{display:flex;flex-direction:column;gap:11px;width:100%;text-align:left;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer;box-shadow:0 1px 3px rgba(15,18,26,.04);transition:border-color .15s,box-shadow .15s,transform .12s}
+.lib-card:hover{border-color:var(--line-2);box-shadow:0 4px 14px rgba(15,18,26,.07);transform:translateY(-1px)}
+.lib-card:active{transform:scale(.99)}
+.lib-card.is-band45{background:linear-gradient(180deg,#ffffff 0%,#f5f9ff 100%);border-color:color-mix(in srgb,var(--blue) 26%,transparent)}
+.lib-card.is-path{background:linear-gradient(180deg,#ffffff 0%,#f4faf6 100%);border-color:color-mix(in srgb,var(--green) 26%,transparent)}
+.lib-c-top{display:flex;align-items:center;gap:12px;width:100%}
+.lib-c-ic{width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:1.45rem;flex:none;background:var(--bg-2);border:1px solid var(--line)}
+.lib-card.is-band45 .lib-c-ic{background:var(--blue-bg);border-color:color-mix(in srgb,var(--blue) 22%,transparent)}
+.lib-card.is-path .lib-c-ic{background:var(--green-bg);border-color:color-mix(in srgb,var(--green) 22%,transparent)}
+.lib-c-title{font-size:1rem;font-weight:700;color:var(--text)}
+.lib-c-sub{display:block;margin-top:2px;line-height:1.35}
+.lib-c-go{font-size:1.35rem;color:var(--faint);flex:none}
+.lib-c-prog{display:flex;align-items:center;gap:10px;width:100%}
+.lib-mini{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;box-shadow:0 1px 2px rgba(15,18,26,.03);transition:border-color .15s,box-shadow .15s,transform .12s}
+.lib-mini:hover{border-color:var(--line-2);box-shadow:0 3px 10px rgba(15,18,26,.06);transform:translateY(-1px)}
+.lib-mini b{display:block;font-size:.9rem;line-height:1.25;color:var(--text)}
+.lib-mini .small{display:block;font-size:.76rem;margin-top:1px}
+.lib-m-ic{width:36px;height:36px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:1.15rem;flex:none;background:var(--bg-2)}
+.lib-m-ic.is-amber{background:var(--yellow-bg)}
+.lib-m-ic.is-purple{background:var(--purple-bg)}
+.lib-m-ic.is-green{background:var(--green-bg)}
+.lib-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px 14px}
+.lib-panel .chips{margin-bottom:10px}
+.lib-panel input[type=search]{background:var(--bg-2)}
+
+/* 3. Trò chơi: Bento 2 cột Game 3D + Lưới thẻ Mini-game 3 cột */
+.games-arena{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:18px}
+@media (min-width:840px){.games-arena{grid-template-columns:1fr 1fr;gap:14px}}
+.arena-card{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:14px;border:1px solid var(--line);background:#fff;box-shadow:0 1px 3px rgba(15,18,26,.04)}
+.arena-card.is-w3d{background:linear-gradient(180deg,#ffffff 0%,#fffaf2 100%);border-color:color-mix(in srgb,#d97706 24%,transparent)}
+.arena-card.is-td3d{background:linear-gradient(180deg,#ffffff 0%,#f7f5ff 100%);border-color:color-mix(in srgb,#7c3aed 24%,transparent)}
+.arena-top{display:flex;align-items:center;gap:12px}
+.arena-ic{width:46px;height:46px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:1.55rem;flex:none;background:var(--bg-2);border:1px solid var(--line)}
+.arena-card.is-w3d .arena-ic{background:var(--yellow-bg);border-color:color-mix(in srgb,#d97706 22%,transparent)}
+.arena-card.is-td3d .arena-ic{background:var(--purple-bg);border-color:color-mix(in srgb,#7c3aed 22%,transparent)}
+.arena-title{font-size:1.04rem;font-weight:700;color:var(--text)}
+.arena-desc{margin:0;line-height:1.45}
+.arena-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:440px){.arena-opts{grid-template-columns:1fr}}
+.arena-sel{margin:0;display:flex;flex-direction:column;gap:3px}
+.arena-sel span{font-size:.74rem;font-weight:600;color:var(--muted)}
+.arena-sel select{margin:0;padding:6px 8px;min-height:36px;font-size:.82rem;background:#fff}
+.arena-foot{margin-top:auto;padding-top:4px}
+.games-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 10px}
+.games-bar select{width:auto;min-width:210px;max-width:100%;margin:0;background:#fff;min-height:38px;font-size:.86rem}
+@media (max-width:560px){.games-bar select{width:100%}}
+.game-grid{display:grid;grid-template-columns:1fr;gap:9px;margin-bottom:8px}
+@media (min-width:640px){.game-grid{grid-template-columns:1fr 1fr;gap:10px}}
+@media (min-width:1100px){.game-grid{grid-template-columns:repeat(3,1fr);gap:11px}.game-grid.is-link{grid-template-columns:repeat(2,1fr)}}
+.game-tile{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;box-shadow:0 1px 2px rgba(15,18,26,.03);transition:border-color .15s,box-shadow .15s,transform .1s}
+.game-tile:hover:not(:disabled){border-color:color-mix(in srgb,var(--blue) 40%,transparent);box-shadow:0 3px 10px rgba(35,131,226,.08);transform:translateY(-1px)}
+.game-tile:active:not(:disabled){transform:scale(.99)}
+.game-tile.is-lock{opacity:.45;cursor:not-allowed;box-shadow:none}
+.gt-ic{width:38px;height:38px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:1.25rem;flex:none}
+.gt-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gt-t{font-size:.92rem;font-weight:700;color:var(--text);line-height:1.25}
+.gt-d{font-size:.77rem;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gt-go{font-size:1.2rem;color:var(--faint);flex:none}
+
+/* 4. Luyện tập: Segmented Skill Bar phân cấp rõ 2 tầng */
+.chips.pr-skills{background:rgba(55,53,47,.06);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin:0 0 14px;border-bottom:1px solid var(--line)}
+.chips.pr-skills .chip{border:0;border-radius:9px;padding:7px 13px;font-size:.88rem;font-weight:600;color:var(--muted);margin:0;transition:background .12s,color .12s,box-shadow .12s}
+.chips.pr-skills .chip:hover{color:var(--text)}
+.chips.pr-skills .chip.on{background:#fff;color:var(--text);font-weight:700;box-shadow:0 1px 3px rgba(15,18,26,.1);border-bottom:0}
