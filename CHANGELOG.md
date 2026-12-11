@@ -2,6 +2,13 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.59.0 · 2026-12-11
+- **Phòng Lab Khẩu hình 3D cho đủ 44 âm IPA dựng bằng Blender 5.3 (`assets/ipa/vocal_tract.glb`, `tools/blender/build_ipa_glb.py`, `js/ipa-data.js`, `js/ipa3d.js`, `app.js`, `styles.css`, `sw.js`)**:
+  - Dựng mô hình 3D mặt cắt khoang miệng – họng – mũi bằng **Blender 5.3** (`HeadShell`, `HardPalate`, `VelumPivot`, `UpperTeeth`, `UpperLip`, `LowerJawPivot`, `TongueMesh`, `Trachea`, `VocalFoldsPivot`) và tích hợp Three.js chạy 100% offline.
+  - Biến dạng mượt **lưỡi 3D**, chuyển động **răng/môi/hàm**, **ngạc mềm hạ mở khoang mũi** cho `/m, n, ŋ/`, trượt liên tục 2 khẩu hình cho **8 nguyên âm đôi**.
+  - Mô phỏng **cuống họng (dây thanh quản)** phát sáng đỏ cam + rung lắc + vòng sóng rung (hữu thanh) vs tĩnh (vô thanh) và **36 hạt luồng khí 3D** (chảy miệng, xát khe hẹp, nén bật hơi, rẽ nhánh qua khoang mũi).
+  - Đặt tab **`👄 Khẩu hình 3D (44 âm)`** làm tab mặc định trong **Luyện tập → IPA** (Tablet ngang 2 cột · hỗ trợ kéo xoay 3D, nút `🔊 Nghe`, `🐢 Chậm 0.5x`, `🎥 Góc 3/4`).
+
 ## 1.58.1 · 2026-12-11
 - **Luyện nói giao tiếp trực tiếp với Google Gemini (`js/write-check.js`, `app.js`, `sw.js`)**:
   - Thêm nút **`🗣️ Luyện nói giao tiếp trực tiếp với Google Gemini`** ngay trong mục **Luyện tập → Nói** (Part 1, Part 2, Part 3 & Gói mẫu): tự sao chép kịch bản đóng vai giám khảo IELTS Speaking (kèm câu hỏi, ý gợi ý, 3 từ vựng mục tiêu và bản ghi chữ nếu có) rồi mở thẳng `https://gemini.google.com/app` để người học dán và bật **Gemini Live** trò chuyện 2 chiều.

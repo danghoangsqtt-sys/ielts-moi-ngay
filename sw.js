@@ -1,5 +1,5 @@
 // Service worker: chạy offline + thông báo Từ vựng Màn hình khóa tương tác (Phase 9 · v1.53.0).
-const VERSION = 'ielts-v80';
+const VERSION = 'ielts-v81';
 // Gói hình game lưu ở kho riêng: đổi mã app (VERSION) không phải tải lại hình. Sửa hình thì tăng số này.
 const ASSET_CACHE = 'ielts-assets-v3';
 // Kho âm thanh Neural HD lưu bền vững qua các bản cập nhật app
@@ -7,13 +7,13 @@ const TTS_CACHE = 'ielts-tts-v1';
 const BADGE_ICON = './icons/badge-96.png';
 // Mô hình 3D: lưu sẵn vào kho hình lúc cài (thiếu mới tải), không tải lại mỗi lần đổi VERSION
 const MODELS = [
-  './assets/w3d/world.glb', './assets/w3d/td_props.glb', './assets/w3d/weapons.glb', './assets/w3d/creatures.glb', './assets/w3d/mobanims.glb', './assets/w3d/mobarms.glb', './assets/w3d/skel_minion.glb', './assets/w3d/skel_warrior.glb', './assets/w3d/skel_rogue.glb', './assets/w3d/skel_mage.glb', './assets/w3d/anims.glb', './assets/w3d/knight.glb', './assets/w3d/barbarian.glb', './assets/w3d/mage.glb', './assets/w3d/rogue.glb', './assets/w3d/rogue_hooded.glb',
+  './assets/w3d/world.glb', './assets/w3d/td_props.glb', './assets/w3d/weapons.glb', './assets/w3d/creatures.glb', './assets/w3d/mobanims.glb', './assets/w3d/mobarms.glb', './assets/w3d/skel_minion.glb', './assets/w3d/skel_warrior.glb', './assets/w3d/skel_rogue.glb', './assets/w3d/skel_mage.glb', './assets/w3d/anims.glb', './assets/w3d/knight.glb', './assets/w3d/barbarian.glb', './assets/w3d/mage.glb', './assets/w3d/rogue.glb', './assets/w3d/rogue_hooded.glb', './assets/ipa/vocal_tract.glb',
 ];
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './js/balance.js', './js/utils.js', './js/db.js', './js/migrate.js',
   './js/speech.js', './js/srs.js', './js/reminders.js', './js/vocab-feed.js', './js/chart.js', './js/weekplan.js', './js/rpg-art.js', './js/rpg-data.js', './js/rpg-store.js', './js/grammar.js', './js/grammar-art.js', './js/path.js', './js/reading.js', './js/write-build.js', './js/write-ladder.js', './js/write-daily.js', './js/write-check.js', './js/pulse.js', './js/vocab-card.js', './js/lesson-loop.js',
-  './js/world3d.js', './js/td3d.js', './js/td/map.js', './js/td/quiz.js', './js/sprint.js', './js/w3d/scenery.js', './js/w3d/input.js', './js/w3d/actors.js', './js/w3d/gear.js', './js/w3d/npcs.js', './js/w3d/looks.js', './js/w3d/fx.js', './js/w3d/puzzles.js', './js/w3d/adventure.js', './js/w3d/advmap.js', './js/w3d/beasts.js', './js/w3d/realms.js', './js/w3d/ambient.js', './js/w3d/sandbox.js', './js/w3d/story.js', './js/about.js', './world3d.css',
+  './js/world3d.js', './js/td3d.js', './js/td/map.js', './js/td/quiz.js', './js/sprint.js', './js/ipa-data.js', './js/ipa3d.js', './js/w3d/scenery.js', './js/w3d/input.js', './js/w3d/actors.js', './js/w3d/gear.js', './js/w3d/npcs.js', './js/w3d/looks.js', './js/w3d/fx.js', './js/w3d/puzzles.js', './js/w3d/adventure.js', './js/w3d/advmap.js', './js/w3d/beasts.js', './js/w3d/realms.js', './js/w3d/ambient.js', './js/w3d/sandbox.js', './js/w3d/story.js', './js/about.js', './world3d.css',
   './vendor/three/three.module.min.js', './vendor/three/three.core.js', './vendor/three/addons/utils/BufferGeometryUtils.js', './vendor/three/addons/loaders/GLTFLoader.js', './vendor/three/addons/utils/SkeletonUtils.js',
   './icons/favicon-64.png', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/badge-96.png',
   './data/sample-lesson.json', './data/sample-weekplan.json', './data/tests.json', './data/writing.json', './data/speaking.json', './data/sprint-u14.json', './data/curriculum/index.json', './data/vocab/index.json', './data/grammar/ch1.json', './data/grammar/ch2.json', './data/grammar/ch3.json', './data/grammar/ch4.json', './data/grammar/ch5.json', './data/grammar/ch6.json', './data/reading/a2.json', './data/reading/b1.json', './data/reading/b2.json', './data/writing/build.json', './data/writing/ladder.json', './data/writing/daily.json', './data/listening/a2.json', './data/listening/b1.json', './data/listening/b2.json', './data/speaking/pack.json',

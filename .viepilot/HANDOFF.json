@@ -10,10 +10,10 @@
     "docs/brainstorm/session-2026-12-09.md",
     "docs/brainstorm/session-2026-12-09-lockscreen-vocab.md"
   ],
-  "current_phase": "12-writing-daily-gemini",
+  "current_phase": "13-ipa-3d-blender",
   "current_task": "done",
-  "status": "v1.58.0_ready_for_main",
-  "next_action": "Da hoan tat v1.58.0 (ielts-v79): Luyen viet hang ngay 14 ngay (js/write-daily.js + data/writing/daily.json) va nut cham bai 1 cham voi Google Gemini.",
+  "status": "v1.59.0_deployed",
+  "next_action": "Da hoan tat v1.59.0 (ielts-v81): Mo phong 3D khau hinh 44 am IPA dung bang Blender 5.3 (assets/ipa/vocal_tract.glb + js/ipa3d.js).",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",

@@ -58,7 +58,7 @@ const PAGE_SUB = { review: 'Ôn đúng lúc sắp quên, nhớ lâu hơn.', game
 let W3D = null; // mô-đun Thế giới 3D, chỉ tải khi mở game
 let TD3D = null; // mô-đun Thủ Thành 3D (Phase 8), chỉ tải khi mở game
 let SPRINT = null; // mô-đun Chiến dịch Ôn Cấp Tốc Complete IELTS Unit 1–4 (v1.55.0)
-function go(tab, sub = null, subTitle = '') { stopSpeech(); stopInlineMic(); W3D?.stopWorld3d(); TD3D?.stopTd3d(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
+function go(tab, sub = null, subTitle = '') { stopSpeech(); stopInlineMic(); W3D?.stopWorld3d(); TD3D?.stopTd3d(); IPA3D?.unmountIpa3d(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
 document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => go(b.dataset.tab));
 $('#settingsBtn').onclick = () => go('more');
 $('#backBtn').onclick = () => { if (state.sub === 'test' && test && !test.done && !confirm('Thoát bài kiểm tra? Bài đang làm sẽ không được tính.')) return; if (state.sub === 'test') test = null; if (state.from === 'path' && /^(cur|gram):/.test(state.sub || '')) return go('library', 'path', 'Lộ trình học'); if (state.sub?.startsWith('cur:')) return go('library', 'cur', 'Lộ trình chủ đề'); if (state.sub?.startsWith('gram:')) return go('library', 'gram', 'Ngữ pháp nền tảng'); go(state.tab); };
@@ -2304,7 +2304,26 @@ const IPA_CHART = [
   ['ʃ', 'she', 'c'], ['ʒ', 'vision', 'c'], ['h', 'hat', 'c'], ['tʃ', 'chair', 'c'], ['dʒ', 'jam', 'c'], ['m', 'man', 'c'], ['n', 'no', 'c'], ['ŋ', 'sing', 'c'], ['l', 'leg', 'c'], ['r', 'red', 'c'], ['j', 'yes', 'c'], ['w', 'wet', 'c'],
 ];
 let ipaQ = null;
+let IPA3D = null;
 async function viewIPA(el) {
+  const mode = state.ipaTab || '3d';
+  const tabs = `<div class="chips" style="margin-top:-4px">
+    <button class="chip ${mode === '3d' ? 'on' : ''}" data-ipat="3d">👄 Khẩu hình 3D (44 âm)</button>
+    <button class="chip ${mode === 'quiz' ? 'on' : ''}" data-ipat="quiz">🎯 Trắc nghiệm IPA</button>
+  </div>`;
+  const bindTabs = () => el.querySelectorAll('[data-ipat]').forEach((b) => b.onclick = () => {
+    if (IPA3D) IPA3D.unmountIpa3d();
+    state.ipaTab = b.dataset.ipat;
+    viewIPA(el);
+  });
+  if (mode === '3d') {
+    el.innerHTML = `${tabs}<div id="ipa3dHost"></div>`;
+    bindTabs();
+    IPA3D ||= await import('./js/ipa3d.js');
+    IPA3D.mountIpa3d($('#ipa3dHost'), state.ipaSym || 'θ');
+    return;
+  }
+  if (IPA3D) IPA3D.unmountIpa3d();
   const cards = (await all('cards')).filter((c) => c.ipa && c.type !== 'grammar');
   if (!ipaQ || ipaQ.done) {
     const qs = [];
@@ -2315,11 +2334,12 @@ async function viewIPA(el) {
   const q = ipaQ.qs[ipaQ.i];
   const chart = `<details class="toggle" style="margin-top:14px" ${ipaQ.chart ? 'open' : ''} id="chartd"><summary>Bảng IPA 44 âm (chạm để nghe từ ví dụ)</summary>
     ${[['v', 'Nguyên âm đơn'], ['d', 'Nguyên âm đôi'], ['c', 'Phụ âm']].map(([k, n]) => `<div class="muted small" style="margin:8px 0 4px">${n}</div><div class="ipagrid">${IPA_CHART.filter((x) => x[2] === k).map(([s, w]) => `<button class="ipa" data-say="${w}"><b>${s}</b><span>${w}</span></button>`).join('')}</div>`).join('')}</details>`;
-  if (!q) { ipaQ.done = true; el.innerHTML = `<div class="hero center"><div style="font-size:2rem">🔤</div><b>Đúng ${ipaQ.score}/${ipaQ.qs.length}</b><p class="muted small">Đọc được phiên âm giúp bạn tự phát âm đúng từ mới.</p><button class="btn primary" id="again">Làm bộ khác</button></div>${chart}`; $('#again').onclick = () => viewIPA(el); return; }
-  el.innerHTML = `<div class="progress"><i style="width:${(ipaQ.i / ipaQ.qs.length) * 100}%"></i></div>
+  if (!q) { ipaQ.done = true; el.innerHTML = `${tabs}<div class="hero center"><div style="font-size:2rem">🔤</div><b>Đúng ${ipaQ.score}/${ipaQ.qs.length}</b><p class="muted small">Đọc được phiên âm giúp bạn tự phát âm đúng từ mới.</p><button class="btn primary" id="again">Làm bộ khác</button></div>${chart}`; bindTabs(); $('#again').onclick = () => viewIPA(el); return; }
+  el.innerHTML = `${tabs}<div class="progress"><i style="width:${(ipaQ.i / ipaQ.qs.length) * 100}%"></i></div>
   <div class="card flash" style="min-height:140px;cursor:default">${q.p}</div>
   <div class="opts">${q.opts.map((o, k) => `<button class="btn opt ${ipaQ.picked == null ? '' : o === q.a ? 'right' : k === ipaQ.picked ? 'wrong' : ''}" data-k="${k}" ${ipaQ.picked != null ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
   ${ipaQ.picked != null ? '<button class="btn primary block" style="margin-top:10px" id="nx">Tiếp</button>' : ''}${chart}`;
+  bindTabs();
   $('#chartd').ontoggle = (e) => { ipaQ.chart = e.target.open; };
   el.querySelectorAll('[data-k]').forEach((b) => b.onclick = async () => { ipaQ.picked = +b.dataset.k; speak(q.say); if (q.opts[ipaQ.picked] === q.a) { ipaQ.score++; await bump('ipa'); await award('pro', 2); } viewIPA(el); });
   $('#nx') && ($('#nx').onclick = () => { ipaQ.i++; ipaQ.picked = null; viewIPA(el); });

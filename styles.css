@@ -816,3 +816,24 @@ body.zen main{padding-top:8px;padding-bottom:32px}
 .wq-sec.fix{background:var(--yellow-bg);border-left:3px solid var(--yellow-tx)}
 .wq-sec ul{margin:4px 0 0 18px;padding:0}
 .wq-sec li{margin-bottom:3px}
+
+/* === Phòng Lab Khẩu hình 3D 44 âm IPA (v1.59.0 · js/ipa3d.js) === */
+.ipa3d-layout{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media (min-width:840px) and (orientation:landscape){
+  .ipa3d-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px}
+  .ipa3d-left{position:sticky;top:58px}
+}
+.ipa3d-stage{position:relative;width:100%;height:280px;border-radius:14px;overflow:hidden;border:1px solid var(--line-2);background:#f6f7fb;touch-action:none}
+@media (min-width:840px) and (orientation:landscape){.ipa3d-stage{height:340px}}
+.ipa3d-stage canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
+.ipa3d-stage canvas:active{cursor:grabbing}
+.ipa3d-badges{position:absolute;top:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.ipa3d-sym{background:#1e293b;color:#fff;padding:3px 10px;border-radius:999px;font-weight:700;font-size:.82rem}
+.ipa3d-vbadge{padding:3px 10px;border-radius:999px;font-weight:600;font-size:.76rem;border:1px solid var(--line)}
+.ipa3d-vbadge.voiced{background:#fff1ee;color:#d4380d;border-color:#ffa39e}
+.ipa3d-vbadge.voiceless{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
+.ipa3d-abadge{background:#e7f3f8;color:#1f6c9f;padding:3px 10px;border-radius:999px;font-weight:600;font-size:.76rem;border:1px solid #bae0ff}
+.ipa3d-hint{position:absolute;right:10px;bottom:52px;font-size:.7rem;color:var(--muted);background:rgba(255,255,255,.78);padding:2px 8px;border-radius:999px;pointer-events:none}
+.ipa3d-ctrls{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap}
+.ipa3d-info{margin-top:10px}
+.ipa.on{border-color:var(--blue);background:var(--blue-bg);color:var(--blue-tx);box-shadow:0 0 0 1px var(--blue) inset}
