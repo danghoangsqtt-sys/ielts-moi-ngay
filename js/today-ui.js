@@ -78,7 +78,7 @@ export function vocabTopCardHTML({ totalWords, dueCount, freshCount, learned, in
         ${toStudy ? `Ôn ngay (${toStudy}) →` : 'Ôn thêm →'}
       </button>
       <button class="btn td-v-sprint" id="openSprintToday">
-        🎯 Band 4–5 <b>${band45Done}/${band45Total}</b>
+        🎯 Ôn Band 4–5 <b>${band45Done}/${band45Total}</b>
       </button>
     </div>
   </section>`;

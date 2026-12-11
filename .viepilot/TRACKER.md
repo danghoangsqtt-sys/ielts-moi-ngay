@@ -4,7 +4,7 @@
 - **Milestone**: Từ v1.3 đến v2.0
 - **Current Phase**: Phase 20B — Ôn Tập Trung Band 4–5 Full 10 Units (`v1.67.0` · Done)
 - **Current Task**: Hoàn tất 3/3 tasks (20B.1–20B.3), mở đủ 10/10 Units (281 thẻ sâu, 300 câu bài tập, 10 Writing Studios), PASS 6/6 `tests/band45.mjs` & 11/11 `tests/smoke.mjs`
-- **Last Activity**: 2026-12-11 · Hoàn tất Phase 20B (`v1.67.0` · `ielts-v103`): trọn bộ 10 Units Complete IELTS Bands 4–5 (tách riêng U9 The Passive/Diagram & U10 Modal Verbs/Discuss Both Views) trên `feat/world3d`
+- **Last Activity**: 2026-12-11 · Hoàn tất `v1.67.1` (`ielts-v104`): chuyển Khóa Ôn Tập Trung Band 4–5 từ tab Trò chơi sang tab Kho bài (`#openBand45Lib`) & cập nhật nút Hôm nay thành `🎯 Ôn Band 4–5 0/40`
 
 ## Progress Overview
 ```
@@ -30,7 +30,7 @@ Overall (36 tasks):                      [██████████] 100%
 
 ### Current Version
 ```
-1.67.0 (service worker ielts-v103, ASSET_CACHE ielts-assets-v7, POMO_AUDIO_CACHE ielts-pomo-audio-v1, schema v7, nhánh feat/world3d)
+1.67.1 (service worker ielts-v104, ASSET_CACHE ielts-assets-v7, POMO_AUDIO_CACHE ielts-pomo-audio-v1, schema v7, nhánh feat/world3d)
 ```
 
 ### Version History

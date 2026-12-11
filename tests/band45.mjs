@@ -98,10 +98,18 @@ try {
   const booted = await waitFor(cdp, `document.querySelector('#openSprintToday')`, 10000);
   assert(booted, 'Trang Hôm nay không hiển thị nút #openSprintToday');
 
-  // Test 1: Nút Hôm nay & Banner Trò chơi đã đổi sang Band 4–5
+  // Test 1: Nút Hôm nay, banner ở Kho bài & đã gỡ khỏi Trò chơi
   const todayBtnText = await cdp.eval(`document.querySelector('#openSprintToday')?.textContent?.trim()`);
-  assert(todayBtnText.includes('Band 4–5') && !todayBtnText.includes('U1–4'), `Nút Hôm nay sai nhãn: ${todayBtnText}`);
-  console.log('✓ 1. Nút Hôm nay:', todayBtnText);
+  assert(todayBtnText.includes('Ôn Band 4–5') && !todayBtnText.includes('U1–4'), `Nút Hôm nay sai nhãn: ${todayBtnText}`);
+  await cdp.eval(`document.querySelector('.tabs button[data-tab="games"]').click()`);
+  assert(await waitFor(cdp, `document.querySelector('#openW3d')`, 4000), 'Tab Trò chơi không tải');
+  const inGames = await cdp.eval(`Boolean(document.querySelector('#openSprint') || document.querySelector('#openBand45Lib'))`);
+  assert(!inGames, 'Banner Band 4–5 không được nằm trong tab Trò chơi');
+  await cdp.eval(`document.querySelector('.tabs button[data-tab="library"]').click()`);
+  assert(await waitFor(cdp, `document.querySelector('#openBand45Lib')`, 4000), 'Tab Kho bài phải có banner #openBand45Lib');
+  await cdp.eval(`document.querySelector('.tabs button[data-tab="today"]').click()`);
+  assert(await waitFor(cdp, `document.querySelector('#openSprintToday')`, 4000), 'Không quay lại trang Hôm nay');
+  console.log('✓ 1. Nút Hôm nay:', todayBtnText, '· Đã chuyển vào Kho bài & gỡ khỏi Trò chơi');
 
   // Test 2: Di trú tiến độ cũ sprintU14 → band45 không mất dữ liệu
   await cdp.eval(`(async () => {

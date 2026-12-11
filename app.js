@@ -276,7 +276,7 @@ async function viewToday(el) {
   </div>
   </div>`;
   $('#tdStudyNow') && ($('#tdStudyNow').onclick = () => go('review'));
-  $('#openSprintToday') && ($('#openSprintToday').onclick = () => go('games', 'band45', 'Ôn Tập Trung Band 4–5'));
+  $('#openSprintToday') && ($('#openSprintToday').onclick = () => go('library', 'band45', 'Ôn Tập Trung Band 4–5'));
   $('#ghToggleWeeks') && ($('#ghToggleWeeks').onclick = () => {
     const cur = state.todayGhWeeks || (window.innerWidth < 560 ? 14 : 20);
     state.todayGhWeeks = cur === 14 ? 20 : 14;
@@ -507,35 +507,7 @@ const LINK_GAMES = [
 ];
 async function viewGames(el) {
   if (state.sub === 'band45' || state.sub === 'sprint') {
-    BAND45 ||= await import('./js/band45.js');
-    return BAND45.viewBand45(el, {
-      syncUnitToSRS: async (lessonObj) => {
-        const res = await importLesson(lessonObj);
-        return res?.cards || 0;
-      },
-      onQuestDone: async ({ sk, score, total, isBoss, passed }) => {
-        const ratio = total ? score / total : 0;
-        if (score <= 0) return 'Chưa có câu đúng — thử lại để nhận EXP và vàng nhé!';
-        const L = (await getMeta('log', {}))[dstr()] || {};
-        const played = (L.games || 0) + (L.linked || 0);
-        const dim = played < GAME_FULL_PER_DAY ? 1 : played < 2 * GAME_FULL_PER_DAY ? 0.5 : 0;
-        await tally('games'); await bump('games');
-        const baseGold = isBoss ? (passed ? 28 : 10) : (passed ? 14 : 6);
-        const baseExp = isBoss ? (passed ? 20 : 8) : (passed ? 12 : 5);
-        const gold = Math.round(baseGold * ratio * dim);
-        const exp = Math.round(baseExp * ratio * dim);
-        if (gold > 0) await earn(gold);
-        if (exp > 0) await award(sk || 'voc', exp, 'Ôn Tập Trung Band 4–5');
-        return dim === 0 ? 'Hôm nay đã chơi đủ lượt thưởng — đã ghi nhận tiến độ.' : `+${gold} 🪙 · +${exp} EXP`;
-      },
-      onWritingSubmit: async ({ unitId, title, task, prompt, text, words }) => {
-        await updateMeta('writings', (w) => [...(w || []), { id: `b45_${Date.now()}`, at: Date.now(), date: dstr(), task, title, prompt, text, words, band45Unit: unitId }].slice(-50), []);
-        await bump('words', words);
-        const exp = Math.min(45, Math.round(words / 4));
-        await award('wri', exp, `${title} (${words} từ)`);
-        return `✅ Đã nộp bài (${words} từ) · +${exp} EXP Viết!`;
-      },
-    });
+    return go('library', 'band45', 'Ôn Tập Trung Band 4–5');
   }
   if (state.sub === 'w3d') {
     W3D ||= await import('./js/world3d.js');
@@ -619,15 +591,7 @@ async function viewGames(el) {
     ['mist', '🌙 Rừng Sương Đêm (Xoắn Ốc)'],
     ['frost', '❄️ Thành Cổ Băng Giá (Chữ U)'],
   ];
-  const b45Meta = await getMeta('band45', null);
-  const b45DoneMap = b45Meta?.done || (await getMeta('sprintU14', { done: {} }))?.done || {};
-  const band45Done = Object.entries(b45DoneMap).filter(([k, x]) => ['vocab', 'grammar', 'writing', 'boss'].includes(k.split(':')[1]) && x && x.pass).length;
-  el.innerHTML = `<button class="sprint-banner" id="openSprint">
-      <span class="cb-em">🎯</span>
-      <div class="grow"><b>Ôn Tập Trung · Complete IELTS (Band 4–5)</b><div class="small">Đủ 10 Units · Từ vựng · Ngữ pháp Lý thuyết & Sửa lỗi · Viết 4 bước + Writing Ref · ${band45Done}/40 mục</div></div>
-      <span class="cb-go">›</span>
-    </button>
-    <button class="rpgbanner" id="openW3d">
+  el.innerHTML = `<button class="rpgbanner" id="openW3d">
       <span class="cb-em">🏯</span>
       <div class="grow"><b>Thế giới Phiêu lưu 3D</b><div class="small">Đi khám phá làng, đồng cỏ, rừng trúc · đánh quái bằng câu hỏi, cộng EXP và chỉ số học · Linh thú ${petN}/10</div></div>
       <span class="cb-go">›</span>
@@ -663,7 +627,6 @@ async function viewGames(el) {
     <div class="list">${LINK_GAMES.map(([k, em, t, d, min]) => row(k, em, t, d, avail[k] >= min)).join('')}</div>
     ${lessons.length < 2 ? '<p class="muted small">“Xếp từ theo chủ đề” mở khi bạn có từ 2 bài trở lên.</p>' : ''}
     <p class="muted small">Chọn sai từ nào, từ đó sẽ quay lại phần Ôn tập hôm nay.</p>`;
-  $('#openSprint').onclick = () => go('games', 'band45', 'Ôn Tập Trung Band 4–5');
   $('#openW3d').onclick = () => go('games', 'w3d', 'Thế giới Phiêu lưu 3D');
   $('#openTd3d').onclick = () => go('games', 'td3d', 'Thủ Thành 3D');
   $('#tdmap').onchange = async (e) => { await setMeta('tdMap', e.target.value); };
@@ -2717,6 +2680,37 @@ async function viewWrite(el) {
 
 /* ---------------- Kho bài ---------------- */
 async function viewLibrary(el) {
+  if (state.sub === 'band45' || state.sub === 'sprint') {
+    BAND45 ||= await import('./js/band45.js');
+    return BAND45.viewBand45(el, {
+      syncUnitToSRS: async (lessonObj) => {
+        const res = await importLesson(lessonObj);
+        return res?.cards || 0;
+      },
+      onQuestDone: async ({ sk, score, total, isBoss, passed }) => {
+        const ratio = total ? score / total : 0;
+        if (score <= 0) return 'Chưa có câu đúng — thử lại để nhận EXP và vàng nhé!';
+        const L = (await getMeta('log', {}))[dstr()] || {};
+        const played = (L.games || 0) + (L.linked || 0);
+        const dim = played < GAME_FULL_PER_DAY ? 1 : played < 2 * GAME_FULL_PER_DAY ? 0.5 : 0;
+        await tally('games'); await bump('games');
+        const baseGold = isBoss ? (passed ? 28 : 10) : (passed ? 14 : 6);
+        const baseExp = isBoss ? (passed ? 20 : 8) : (passed ? 12 : 5);
+        const gold = Math.round(baseGold * ratio * dim);
+        const exp = Math.round(baseExp * ratio * dim);
+        if (gold > 0) await earn(gold);
+        if (exp > 0) await award(sk || 'voc', exp, 'Ôn Tập Trung Band 4–5');
+        return dim === 0 ? 'Hôm nay đã chơi đủ lượt thưởng — đã ghi nhận tiến độ.' : `+${gold} 🪙 · +${exp} EXP`;
+      },
+      onWritingSubmit: async ({ unitId, title, task, prompt, text, words }) => {
+        await updateMeta('writings', (w) => [...(w || []), { id: `b45_${Date.now()}`, at: Date.now(), date: dstr(), task, title, prompt, text, words, band45Unit: unitId }].slice(-50), []);
+        await bump('words', words);
+        const exp = Math.min(45, Math.round(words / 4));
+        await award('wri', exp, `${title} (${words} từ)`);
+        return `✅ Đã nộp bài (${words} từ) · +${exp} EXP Viết!`;
+      },
+    });
+  }
   if (state.sub === 'path') return viewPath(el, { go, state, tier: RANK.tier || 0, feed: () => autoFeed() });
   if (state.sub === 'cur') return viewCurriculum(el);
   if (state.sub?.startsWith('cur:')) return viewTopic(el, state.sub.slice(4));
@@ -2797,7 +2791,11 @@ async function viewLibrary(el) {
         <button class="btn" style="margin-top:8px;min-height:32px;padding:4px 10px;font-size:.85rem" data-star="${esc(c.id)}">${c.hard ? '☆ Bỏ đánh dấu từ khó' : '⭐ Đánh dấu từ khó'}</button>
       </div></details>`).join('');
   }
+  const b45Meta = await getMeta('band45', null);
+  const b45DoneMap = b45Meta?.done || (await getMeta('sprintU14', { done: {} }))?.done || {};
+  const band45Done = Object.entries(b45DoneMap).filter(([k, x]) => ['vocab', 'grammar', 'writing', 'boss'].includes(k.split(':')[1]) && x && x.pass).length;
   el.innerHTML = `<button class="dict-lib-banner" id="openDictLib"><span style="font-size:1.5rem">🔍</span><span class="grow"><b style="display:block;font-size:.96rem">Từ điển Anh ↔ Việt <span class="tag green">16.250+ từ &amp; Online</span></b><span class="small muted">Tra từ đơn, cụm từ, thành ngữ, nghe phát âm &amp; lưu 1 chạm vào Kho ôn</span></span><span class="cb-go">›</span></button>
+  <button class="sprint-banner" id="openBand45Lib" style="margin-bottom:10px"><span class="cb-em">🎯</span><span class="grow"><b>Ôn Tập Trung · Complete IELTS (Band 4–5)</b><span class="small">Đủ 10 Units · Từ vựng · Ngữ pháp Lý thuyết &amp; Sửa lỗi · Viết 4 bước + Writing Ref · ${band45Done}/40 mục</span></span><span class="cb-go">›</span></button>
   <button class="curbanner path" id="pathB"><span class="cb-em">🧭</span><span class="grow"><b>Lộ trình học IELTS</b><span class="small">${ps_ ? `${ps_.done}/${ps_.total} bước${ps_.cur ? ` · tiếp theo: ${esc(ps_.cur.title)}` : ' · đã xong 🎉'}` : 'Chủ đề + ngữ pháp, tự dẫn bạn đi'}</span></span><span class="cb-go">›</span></button>
   <div class="minirow"><button class="curbanner mini" id="cur"><span class="cb-em">🗺️</span><span class="grow"><b>Theo chủ đề</b><span class="small">25 chủ đề · 10★/bài</span></span></button>
   <button class="curbanner gram mini" id="gram"><span class="cb-em">📐</span><span class="grow"><b>Ngữ pháp</b><span class="small">${gs_ ? `${gs_.done}/${gs_.total} bài đã qua` : '20 bài'}</span></span></button></div>
@@ -2810,6 +2808,7 @@ async function viewLibrary(el) {
   $('#libDeck') && ($('#libDeck').onclick = () => go('library', 'deck', 'Toàn bộ kho từ & Xuất CSV'));
   $('#add').onclick = () => go('more');
   $('#openDictLib') && ($('#openDictLib').onclick = () => { haptic(8); openDictMod(); });
+  $('#openBand45Lib') && ($('#openBand45Lib').onclick = () => go('library', 'band45', 'Ôn Tập Trung Band 4–5'));
   $('#pathB').onclick = () => go('library', 'path', 'Lộ trình học');
   $('#cur').onclick = () => { state.from = null; go('library', 'cur', 'Lộ trình chủ đề'); };
   $('#gram').onclick = () => { state.from = null; go('library', 'gram', 'Ngữ pháp nền tảng'); };

@@ -2,6 +2,10 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.67.1 · 2026-12-11
+- **Chuyển Khóa Ôn Tập Trung Band 4–5 sang tab Kho bài (`app.js`, `js/today-ui.js`, `js/balance.js`, `sw.js`)**:
+  - Gỡ banner Ôn Tập Trung Band 4–5 khỏi tab **Trò chơi** và đặt trang trọng ngay đầu tab **Kho bài** (`#openBand45Lib`), đồng bộ nút quay lại về Kho bài; cập nhật nhãn nút trên trang Hôm nay thành **`🎯 Ôn Band 4–5 0/40`** (`v1.67.1`, `ielts-v104`).
+
 ## 1.67.0 · 2026-12-11
 - **Hoàn thiện trọn bộ 10 Units Khóa Ôn Tập Trung Band 4–5 (Phase 20B · `data/band45/u05.json`–`u10.json`, `data/band45/index.json`, `app.js`, `js/today-ui.js`, `js/balance.js`, `sw.js`)**:
   - Biên soạn đầy đủ **6 Units còn lại (Unit 5–10)** đối chiếu từ 4 cuốn *Complete IELTS (Bands 4–5) SB/WB*, *Cambridge Grammar for IELTS* & *Cambridge Vocabulary for IELTS*:
