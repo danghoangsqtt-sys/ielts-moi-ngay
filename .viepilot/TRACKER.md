@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 14 — Flashcard & Tích hợp 113 Từ vựng Complete IELTS Unit 1–4 vào SRS (`v1.60.0` · Done)
-- **Current Task**: Tạo `data/sprint-u14-vocab.json` (113 thẻ), thêm chế độ Flashcard từng Unit trong `js/sprint.js` và tự động nạp vào `cards` SRS trong `app.js`
-- **Last Activity**: 2026-12-11 · Hoàn tất `v1.60.0` (`ielts-v87`) trên nhánh `feat/world3d`
+- **Current Phase**: Phase 15 — Nâng cấp trang Hôm nay (Vocab Top + GitHub Heatmap + Game Quest Board) (`v1.61.0` · Done)
+- **Current Task**: Hoàn tất `js/today-ui.js` (Tổng quan từ vựng, Heatmap 20 tuần 5 cấp xanh lá, Bảng Nhiệm vụ Game Ngày/Tuần/Tháng + 5 mốc Rương)
+- **Last Activity**: 2026-12-11 · Hoàn tất `v1.61.0` (`ielts-v90`) trên nhánh `feat/world3d`
 
 ## Progress Overview
 ```
@@ -25,7 +25,7 @@ Overall (29 tasks):                      [█████████░] 90%
 
 ### Current Version
 ```
-1.60.0 (service worker ielts-v87, schema v7, nhánh feat/world3d)
+1.61.0 (service worker ielts-v90, schema v7, nhánh feat/world3d)
 ```
 
 ### Version History

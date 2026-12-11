@@ -10,10 +10,10 @@
     "docs/brainstorm/session-2026-12-09.md",
     "docs/brainstorm/session-2026-12-09-lockscreen-vocab.md"
   ],
-  "current_phase": "14-sprint-u14-flashcards-srs",
+  "current_phase": "15-today-dashboard-heatmap-quests",
   "current_task": "done",
-  "status": "v1.60.0_deployed",
-  "next_action": "Da hoan tat v1.60.0 (ielts-v87): Flashcard tung Unit 1-4 trong js/sprint.js va tu dong nap 113 the tu vung Unit 1-4 vao he thong SRS (cards).",
+  "status": "v1.61.0_deployed",
+  "next_action": "Da hoan tat v1.61.0 (ielts-v90): Tong quan tu vung dau trang Hom nay, GitHub Green Heatmap 20 tuan, Bang Nhiem vu Game Ngay/Tuan/Thang + 5 moc Ruong.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",

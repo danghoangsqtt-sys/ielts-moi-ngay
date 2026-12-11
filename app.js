@@ -25,6 +25,7 @@ import { viewBuild, resetBuild } from './js/write-build.js';
 import { viewLadder, resetLadder } from './js/write-ladder.js';
 import { viewDaily, resetDaily } from './js/write-daily.js';
 import { qualityReportHTML, openGeminiGrader, openGeminiSpeaking } from './js/write-check.js';
+import { vocabTopCardHTML, githubHeatmapHTML, gameQuestBoardHTML, MONTHLY_QUESTS, monthKey } from './js/today-ui.js';
 import { startPulse, pulseBarHTML } from './js/pulse.js';
 import {
   cardMetaBadgesHTML, cardToolsHTML, deepCardSectionsHTML, hintTextOf,
@@ -181,6 +182,24 @@ async function viewToday(el) {
   const nx = await nextStep();
   const sprintProg = (await getMeta('sprintU14', { done: {} }))?.done || {};
   const sprintDone = Object.values(sprintProg).filter((x) => x && x.pass).length;
+  const wordCards = cards.filter((c) => c.type !== 'grammar');
+  const inProgress = wordCards.filter((c) => c.seen && (c.state === 'learning' || rungOf(c) < 3)).length;
+  const lessonNames = [...new Set(wordCards.map((c) => c.lesson).filter(Boolean))];
+  const activeLesson = due[0]?.lesson || fresh[0]?.lesson || lessonNames[lessonNames.length - 1] || '';
+
+  // Dữ liệu Bảng Nhiệm vụ Game: Ngày / Tuần / Tháng
+  const weeklyList = await activeWeekly();
+  const wd = await getMeta('weeklyDone', { week: '', ids: [] });
+  const wids = wd.week === dstr(weekStart()) ? wd.ids : [];
+  const md = await getMeta('monthlyDone', { month: '', ids: [] });
+  const mids = md.month === monthKey() ? md.ids : [];
+  const gqTab = state.todayQTab || 'day';
+
+  const dailyItems = daily.map((q) => ({ q, val: q.v(L) || 0, done: isDone(q), rw: questReward(q, focus), key: 'd:' + q.id }));
+  const chalItems = chal.map((q) => ({ q, val: q.v(L) || 0, done: isDone(q), rw: questReward(q, focus), key: 'c:' + q.id }));
+  const weeklyItems = weeklyList.map((q) => { const v = q.v(log) || 0; return { q, val: v, done: wids.includes(q.id) || v >= q.need, rw: q.r || {}, key: '' }; });
+  const monthlyItems = MONTHLY_QUESTS.map((q) => { const v = q.v(log) || 0; return { q, val: v, done: mids.includes(q.id) || v >= q.need, rw: q.r || {}, key: '' }; });
+
   const todayLabel = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' });
   el.innerHTML = `
   <div class="today-head">
@@ -193,43 +212,35 @@ async function viewToday(el) {
     </div>
     ${pulseBarHTML()}
   </div>
+  ${vocabTopCardHTML({ totalWords: wordCards.length, dueCount: due.length, freshCount: fresh.length, learned, inProgress, hard, lessonCount: lessonNames.length, activeLesson, sprintDone })}
+  ${githubHeatmapHTML(log, streak(log))}
   <div class="today-grid">
   <div class="today-main">
   ${await heroCardHTML()}
   ${await walletBar()}
-  <button class="sprint-banner" id="openSprintToday">
-    <span class="cb-em">⚡</span>
-    <div class="grow"><b>Ôn Cấp Tốc · Complete IELTS (Unit 1–4)</b><div class="small">Từ vựng · Sửa lỗi Ngữ pháp · Phát âm · Viết & Boss Fight · Đã xong ${sprintDone}/20 Quest</div></div>
-    <span class="cb-go">›</span>
-  </button>
   ${disc.pendingTest?.active ? `<div class="callout red" id="retBanner" style="cursor:pointer;align-items:center"><div class="ci">🚨</div><div class="grow small"><b>Bắt buộc kiểm tra trí nhớ!</b> Bạn đã bỏ học ${disc.pendingTest.missedDays || 1} ngày. Làm ${R.testCount} câu (đạt ≥ ${Math.round(R.testPass * 100)}%); trượt bị phạt nặng -${Math.round(R.testFailStatPct * 100)}% chỉ số, -${R.testFailGold} 🪙, -${R.testFailExp} EXP. <i>Thưởng mới đang tạm khoá tới khi làm xong.</i></div><button class="btn danger" style="flex:none;align-self:center" id="goRet">Thi ngay</button></div>` : ''}
   ${pl ? `<div class="callout" data-sub="road" style="cursor:pointer"><div class="ci">🧭</div><div class="grow small"><b>Lộ trình:</b> ước tính Band ${pl.overall} → mục tiêu ${S.target || 6.5} · trọng tâm ${pl.focus.map((k) => SKILLS[k].name).join(', ')}</div><span class="muted">›</span></div>`
       : `<div class="callout yellow" data-sub="road" style="cursor:pointer"><div class="ci">🧭</div><div class="grow small"><b>Kiểm tra đầu vào</b> để đo trình độ, cộng EXP chỉ số và lập lộ trình riêng. Thưởng tới 150 EXP, 150 🪙, 1 🎁.</div><span class="muted">›</span></div>`}
-  <div class="week">${days.map((d) => `<div class="${d.on ? 'on' : ''} ${d.today ? 'today' : ''}"><i></i><span>${d.lab}</span></div>`).join('')}<div class="streak">🔥 <b>${streak(log)}</b> ngày</div></div>
   ${slotsCardHTML(disc)}
   ${ms ? `<div class="callout yellow"><div class="ci">🎉</div><div class="grow small">${esc(ms)}</div></div>` : ''}
   ${gap >= 2 ? `<div class="callout"><div class="ci">👋</div><div class="grow small">Bạn đã nghỉ ${gap} ngày. ${n ? `Có ${n} thẻ đang chờ — ôn 5 phút thôi là bắt kịp.` : 'Học một chút để giữ nhịp nhé.'}</div></div>` : ''}
   ${nextCard(nx)}
   ${await warmupHTML()}
+  ${notify?.on ? '' : `<div class="callout yellow" style="margin-top:12px"><div class="ci">⏰</div><div class="grow small">Chưa đặt lời nhắc học mỗi ngày. <a href="#" data-go="more" style="color:inherit;font-weight:600">Đặt lời nhắc</a></div></div>`}
+  <button class="btn block" style="margin-top:10px" data-go="more">＋ Thêm bài học mới</button>
   </div>
   <div class="today-side">
-  <div class="row" style="margin:22px 0 6px"><div class="section grow" style="margin:0">Nhiệm vụ hằng ngày</div><span class="muted small">${doneN}/${tasks.length}</span></div>
-  <div class="progress"><i style="width:${(doneN / tasks.length) * 100}%"></i></div>
-  ${doneN === tasks.length ? '<div class="callout blue"><div class="ci">🏆</div><div class="grow small">Hoàn thành tất cả nhiệm vụ hôm nay, đã nhận 🎁 rương và 100 🪙. Mở rương trong Túi đồ!</div></div>' : '<p class="muted small" style="margin:4px 0 8px">Xong hết nhận thêm 🎁 rương + 100 🪙. Ô chỉ tự đánh dấu khi bạn làm xong.</p>'}
-  ${daily.map((q) => questRow(q, q.v(L), isDone(q), questReward(q, focus), 'd:' + q.id)).join('')}
-  <div class="row" style="margin:22px 0 6px"><div class="section grow" style="margin:0">⚔️ Thử thách hôm nay</div><span class="muted small">${chal.filter(isDone).length}/${chal.length}</span></div>
-  ${chal.map((q) => questRow(q, q.v(L), isDone(q), questReward(q, focus), 'c:' + q.id)).join('')}
-  <button class="btn block" style="margin-top:8px" data-sub="quests">📋 Nhiệm vụ tuần & thành tích</button>
-  ${notify?.on ? '' : `<div class="callout yellow" style="margin-top:14px"><div class="ci">⏰</div><div class="grow small">Chưa đặt lời nhắc học mỗi ngày. <a href="#" data-go="more" style="color:inherit;font-weight:600">Đặt lời nhắc</a></div></div>`}
-  <div class="section">Kho của bạn</div>
-  <div class="stats">
-    <div class="stat"><b>${count('vocab')}</b><span>Từ vựng</span></div><div class="stat"><b>${count('colloc')}</b><span>Collocation</span></div>
-    <div class="stat"><b>${learned}</b><span>Thẻ đã nhớ chắc</span></div><div class="stat" data-hard style="cursor:pointer"><b>${hard}</b><span>⭐ Từ khó</span></div>
-  </div>
-  <button class="btn block" style="margin-top:12px" data-go="more">＋ Thêm bài học mới</button>
+  ${gameQuestBoardHTML({ tab: gqTab, dailyItems, weeklyItems, monthlyItems, chalItems })}
   </div>
   </div>`;
+  $('#tdStudyNow') && ($('#tdStudyNow').onclick = () => go('review'));
   $('#openSprintToday') && ($('#openSprintToday').onclick = () => go('games', 'sprint', 'Ôn Cấp Tốc Unit 1–4'));
+  el.querySelectorAll('[data-ghtip]').forEach((c) => {
+    c.onclick = () => { const d = $('#ghDetail'); if (d) d.textContent = c.dataset.ghtip; };
+  });
+  el.querySelectorAll('[data-gqtab]').forEach((b) => {
+    b.onclick = () => { state.todayQTab = b.dataset.gqtab; viewToday(el); };
+  });
   el.querySelectorAll('[data-go]').forEach((b) => b.onclick = (e) => { e.preventDefault(); go(b.dataset.go); });
   el.querySelectorAll('[data-qk]').forEach((r) => r.onclick = () => { const [t, id] = r.dataset.qk.split(':'); (t === 'd' ? QUESTS : CHALLENGES).find((q) => q.id === id)?.go(); });
   const SUBT = { quests: 'Nhiệm vụ', road: 'Lộ trình', bag: 'Túi đồ', shop: 'Cửa hàng' };
@@ -1729,6 +1740,9 @@ async function checkQuests() {
     const weeklyList = await activeWeekly();
     for (const q of weeklyList) if (!wd.ids.includes(q.id) && q.v(log2) >= q.need) { wd.ids.push(q.id); await setMeta('weeklyDone', wd); await grant(q.r, `📅 Nhiệm vụ tuần: ${q.t}`, { em: q.em, title: 'NHIỆM VỤ TUẦN' }); }
     await setMeta('weeklyDone', wd);
+    const md = await getMeta('monthlyDone', { month: '', ids: [] }); const mk = monthKey(); if (md.month !== mk) { md.month = mk; md.ids = []; }
+    for (const q of MONTHLY_QUESTS) if (!md.ids.includes(q.id) && q.v(log2) >= q.need) { md.ids.push(q.id); await setMeta('monthlyDone', md); await grant(q.r, `🏆 Nhiệm vụ tháng: ${q.t}`, { em: q.em, title: 'NHIỆM VỤ THÁNG', kind: 'gold' }); }
+    await setMeta('monthlyDone', md);
     const ac = await achCtx(log2, ctx.cards); const got = await getMeta('achGot', {});
     for (const a of ACH) { const v = a.v(ac); let i = got[a.id] ?? -1; while (i + 1 < a.tiers.length && v >= a.tiers[i + 1]) { i++; got[a.id] = i; await setMeta('achGot', got); await grant(achReward(i), `🏅 ${a.t}: ${a.tiers[i]}`, { em: a.em, title: 'THÀNH TÍCH', kind: i >= 3 ? 'evo' : 'gold' }); } }
   } finally { checkQuests.run = false; if (checkQuests.again) { checkQuests.again = false; checkQuests(); } }

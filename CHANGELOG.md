@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.61.0 · 2026-12-11
+- **Nâng cấp trang Hôm nay: Tổng quan Từ vựng trên cùng + GitHub Green Heatmap + Bảng Nhiệm vụ Game Ngày/Tuần/Tháng (`js/today-ui.js`, `app.js`, `styles.css`, `sw.js`)**:
+  - Đưa khối **📚 Bài học & Từ vựng của bạn** lên ngay đầu trang Hôm nay (thẻ cần ôn, thẻ đã nhớ chắc, đang làm quen, từ khó ⭐, thanh tiến độ tổng kho, nút *Ôn ngay* & *Ôn Cấp Tốc U1–4*).
+  - Bổ sung **🟩 Nhật ký cường độ học tập kiểu GitHub** (20 tuần gần nhất × 7 hàng T2–CN, 5 cấp xanh lá `#ebedf0 → #216e39`, tổng số ngày đã học, chuỗi `🔥 streak`, chạm từng ô xem chi tiết hoạt động ngày đó).
+  - Thiết kế lại **⚔️ Bảng Nhiệm Vụ kiểu Game RPG** (nền sáng Notion kết hợp viền vàng ấm) gồm 3 tab **☀️ Ngày · 📅 Tuần · 🏆 Tháng** (thêm 5 nhiệm vụ Tháng tự tính & tự thưởng), **Thanh mốc 5 Rương báu vật (`20..100 điểm`)**, huy hiệu khiên điểm, thanh tiến độ và nút `Đi làm →`.
+
 ## 1.60.2 · 2026-12-11
 - **Viết lại thủ công 100% nội dung chuyên sâu cho đủ 113 thẻ từ vựng Complete IELTS Unit 1–4 (`data/sprint-u14-vocab.json`, `app.js`, `sw.js`)**:
   - Loại bỏ toàn bộ câu giải thích khuôn mẫu chung chung (trước đó 95/113 thẻ bị lặp mẫu).

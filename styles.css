@@ -843,3 +843,81 @@ body.zen main{padding-top:8px;padding-bottom:32px}
 .ipa-lbl{position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.92);color:#1e293b;border:1px solid rgba(51,65,85,.18);border-radius:999px;padding:1px 7px;font-size:.72rem;font-weight:700;line-height:1.35;white-space:nowrap;box-shadow:0 1px 4px rgba(15,23,42,.1)}
 .ipa-lbl.tongue{color:#be123c;border-color:#fda4af;background:#fff1f2}
 .ipa-lbl.voiced{color:#dc2626;border-color:#fca5a5;background:#fef2f2}
+
+/* === Trang Hôm nay mới: Tổng quan Từ vựng + GitHub Heatmap + Bảng Nhiệm vụ Game (v1.61.0) === */
+.td-vocab-top{padding:14px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--blue) 26%,var(--line));background:linear-gradient(180deg,#f5faff 0%,#ffffff 62%);margin:0 0 12px;box-shadow:0 2px 10px rgba(35,131,226,.06)}
+.td-v-ic{width:40px;height:40px;border-radius:10px;background:var(--blue-bg);display:grid;place-items:center;font-size:1.35rem;flex:none}
+.td-v-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+@media (min-width:600px){.td-v-grid{grid-template-columns:repeat(4,1fr)}}
+.td-v-stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;transition:border-color .12s,background .12s}
+.td-v-stat:hover{border-color:var(--line-2);background:var(--bg-2)}
+.td-v-stat b{display:block;font-size:1.28rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.td-v-stat span{display:block;font-size:.78rem;font-weight:600;color:var(--text);margin-top:2px}
+.td-v-stat small{display:block;font-size:.7rem;color:var(--muted)}
+.td-v-bar{height:7px;border-radius:999px;background:var(--gray-bg);overflow:hidden;border:1px solid var(--line)}
+.td-v-bar i{display:block;height:100%;background:linear-gradient(90deg,#2383e2,#40c463);border-radius:999px;transition:width .3s}
+
+/* Biểu đồ Cường độ Học tập kiểu GitHub (5 cấp xanh lá) */
+.gh-card{padding:12px 14px;border-radius:12px;margin:0 0 14px}
+.gh-scroll{overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.gh-inner{display:inline-flex;flex-direction:column;min-width:100%}
+.gh-months{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;padding-left:26px;margin-bottom:4px;font-size:.68rem;color:var(--muted)}
+.gh-body{display:flex;gap:6px;align-items:stretch}
+.gh-days{display:grid;grid-template-rows:repeat(7,1fr);gap:4px;width:20px;font-size:.66rem;color:var(--faint);text-align:right}
+.gh-days span{display:flex;align-items:center;justify-content:flex-end}
+.gh-grid{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;flex:1}
+.gh-col{display:grid;grid-template-rows:repeat(7,1fr);gap:4px}
+.gh-cell{display:block;width:13px;height:13px;min-width:13px;border-radius:3px;border:1px solid rgba(27,31,35,.06);padding:0;cursor:pointer;transition:transform .1s}
+.gh-cell:hover{transform:scale(1.18);outline:1.5px solid #216e39}
+.gh-cell.empty{background:transparent;border-color:transparent;pointer-events:none}
+.gh-cell.lv0{background:#ebedf0}
+.gh-cell.lv1{background:#9be9a8}
+.gh-cell.lv2{background:#40c463}
+.gh-cell.lv3{background:#30a14e}
+.gh-cell.lv4{background:#216e39}
+.gh-cell.today{outline:1.5px solid #2383e2;outline-offset:1px}
+.gh-legend{display:inline-flex;align-items:center;gap:3px;font-size:.72rem;white-space:nowrap}
+.gh-legend .gh-cell{width:11px;height:11px;min-width:11px;cursor:default;pointer-events:none}
+
+/* Bảng Nhiệm vụ Game RPG (Notion sáng + viền vàng ấm + Thanh mốc 5 Rương) */
+.gq-board{padding:14px;border-radius:14px;border:1.5px solid #e7c97a;background:linear-gradient(180deg,#fffdf5 0%,#ffffff 38%);box-shadow:0 4px 16px rgba(180,130,30,.08)}
+.gq-head{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.gq-h-title{font-weight:800;font-size:1.08rem;letter-spacing:-.01em;color:#5c3d0e}
+.gq-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#f5efe0;padding:4px;border-radius:10px;border:1px solid #eadbb6}
+.gq-tabs button{border:0;background:transparent;border-radius:7px;padding:7px 4px;font-size:.82rem;font-weight:600;color:#7a5e2c;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;transition:all .15s}
+.gq-tabs button b{font-size:.72rem;padding:0 5px;border-radius:999px;background:rgba(122,94,44,.12)}
+.gq-tabs button.on{background:#fff;color:#3d2908;box-shadow:0 2px 6px rgba(122,94,44,.15)}
+.gq-tabs button.on b{background:#fef3c7;color:#b45309}
+
+.gq-milestone{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;background:linear-gradient(90deg,#fef8e6,#fffbf0);border:1px solid #f0d78c;margin-bottom:12px}
+.gq-m-badge{width:42px;height:42px;flex:none;border-radius:10px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:0 2px 8px rgba(217,119,6,.3)}
+.gq-m-badge span{font-size:.9rem}.gq-m-badge b{font-size:.82rem;margin-top:2px}
+.gq-m-track{flex:1;min-width:0}
+.gq-m-fill{height:8px;border-radius:999px;background:#ece3cc;overflow:hidden;margin-bottom:6px;border:1px solid #e3d3a9}
+.gq-m-fill i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#22c55e);border-radius:999px;transition:width .35s}
+.gq-chests{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.gq-chest{display:flex;flex-direction:column;align-items:center;line-height:1.1;opacity:.48;transition:all .2s}
+.gq-chest span{font-size:1rem}.gq-chest small{font-size:.66rem;font-weight:700;color:#7a5e2c}
+.gq-chest.on{opacity:1;transform:scale(1.08)}
+.gq-chest.on small{color:#15803d}
+
+.gq-list{display:flex;flex-direction:column;gap:8px}
+.gq-item{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:11px;border:1px solid #ece3ce;background:#fff;cursor:pointer;transition:transform .1s,border-color .15s,box-shadow .15s}
+.gq-item:hover{border-color:#dfb85b;box-shadow:0 2px 8px rgba(180,130,30,.08)}
+.gq-item.done{background:#f3faf5;border-color:#b8e3c7}
+.gq-shield{width:42px;height:44px;flex:none;border-radius:10px;background:linear-gradient(180deg,#fff7dc,#fde9ad);border:1.5px solid #e6bf5e;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.gq-shield .gq-em{font-size:1.15rem}
+.gq-shield small{font-size:.66rem;font-weight:800;color:#92400e;margin-top:2px}
+.gq-shield.done{background:linear-gradient(180deg,#dcfce7,#bbf7d0);border-color:#4ade80}
+.gq-shield.done small{color:#15803d}
+.gq-title{font-weight:700;font-size:.9rem;line-height:1.25;color:var(--text)}
+.gq-item.done .gq-title{color:var(--muted)}
+.gq-pbar{position:relative;height:14px;border-radius:999px;background:#f1eee4;border:1px solid #e4dcc8;overflow:hidden;margin:5px 0 3px}
+.gq-pbar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24);border-radius:999px;transition:width .3s}
+.gq-item.done .gq-pbar i{background:linear-gradient(90deg,#22c55e,#4ade80)}
+.gq-pbar span{position:absolute;inset:0;display:grid;place-items:center;font-size:.68rem;font-weight:700;color:#4a3714}
+.gq-rw{font-size:.74rem;font-weight:600;color:#9a6b16}
+.gq-go-btn{flex:none;border:0;border-radius:8px;background:linear-gradient(180deg,#3b9eff,#2383e2);color:#fff;font-size:.78rem;font-weight:700;padding:7px 11px;cursor:pointer;box-shadow:0 2px 0 #1863b0;white-space:nowrap}
+.gq-go-btn:active{transform:translateY(1px);box-shadow:none}
+.gq-done-pill{flex:none;padding:4px 10px;border-radius:999px;background:var(--green-bg);color:var(--green);font-size:.76rem;font-weight:700;white-space:nowrap}
+.gq-subhead{font-size:.82rem;font-weight:700;color:#854d0e;margin:12px 0 6px}
