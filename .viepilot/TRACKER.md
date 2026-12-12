@@ -100,4 +100,4 @@ Chờ người học thử nghiệm khóa Ôn Tập Trung Band 4–5 (10 Units) 
 - Câu hỏi mở chưa xác nhận: Band mục tiêu, Academic/General, giờ/ngày, ngày thi (không chặn Phase 1).
 
 ## Next Action
-**Phase 24A (`v1.73.0` · `ielts-v117`) đã hoàn tất (`tests/phase24a.mjs` 5/5 + 3 bộ cũ PASS 31/31). Sẵn sàng đẩy lên `main` hoặc tiếp tục sang Phase 24B (Obfuscate build production).**
+**Phase 24B (`v1.74.0` · `ielts-v118`) đã hoàn tất (`tests/phase24b.mjs` 5/5 + 4 bộ cũ PASS 36/36; `dist/` nén giảm 28%, 0 sourcemap, mã hóa chuỗi nhạy cảm). Sẵn sàng đẩy lên `main` để Vercel tự động build bản bảo vệ.**

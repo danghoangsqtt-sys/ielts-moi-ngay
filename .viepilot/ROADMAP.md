@@ -329,7 +329,7 @@
 | 23B. Đấu Trường Chiến Đấu Linh Thú PvP 2 Người (WebRTC QR + AI) | ✅ Done (`v1.71.0`) | 4 | 4 | 100% |
 | 23C. Mở Rộng 20 Loài Linh Thú & PetDex | ✅ Done (`v1.72.0`) | 3 | 3 | 100% |
 | 24A. Bảo Vệ Bản Quyền, Chống Chụp/Bot, Anti-Cheat & Từ Điển Nổi (Khóa PvP) | ✅ Done (`v1.73.0`) | 5 | 5 | 100% |
-| 24B. Đóng Gói Obfuscate Frontend Production | ⏳ Planned (`v1.74.0`) | 2 | 0 | 0% |
+| 24B. Đóng Gói Obfuscate Frontend Production | ✅ Done (`v1.74.0`) | 2 | 2 | 100% |
 
 ---
 
