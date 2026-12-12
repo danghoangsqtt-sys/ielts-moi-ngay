@@ -85,6 +85,7 @@ Chờ người học thử nghiệm khóa Ôn Tập Trung Band 4–5 (10 Units) 
 | 2026-12-11 | Lập Phase 18 (`v1.64.0`): Nâng Cấp Toàn Diện Trang Cài Đặt (Hub 6 nhóm, Hồ sơ/Học tập, Studio Hình nền Từ vựng 6 bước, Pomodoro Lofi dọc dùng video nhân vật chính + Shiba của người học) — 4 tasks (18.1–18.4) từ `docs/brainstorm/session-2026-12-11-settings-hub-upgrade.md` | `vp-evolve` | 18 |
 | 2026-12-11 | Lập & hoàn tất Phase 19 (`v1.65.0`): Từ Điển & Tra Cứu Từ Vựng (16.250 mục offline + tự động tra mạng không API key qua `api/dict.js` & CORS fallback) — 3 tasks (19.1–19.3) | `vp-evolve` + `vp-auto` | 19 |
 | 2026-12-12 | Lập Phase 22 (`v1.69.0`, 6 tasks 22.1–22.6) từ `docs/brainstorm/session-2026-12-12-tester-feedback.md`: D1 Kiểm tra đầu vào đặt bậc nhân vật (Band ≤ ước tính, chỉ nâng) + đồng bộ 7 STAT; D2 Thi thử cộng STAT theo phần có trần/ngày; D3 Hợp đồng JSON gắn báo cáo + validator tự sửa alias + báo đủ lỗi; sửa layout Studio Hình nền (flex-shrink) | `vp-evolve` | 22 |
+| 2026-12-12 | Hoàn tất & đẩy Phase 22 (`v1.69.0`) lên `main`. Lập Phase 23A–23C (`v1.70.0`→`v1.72.0`) từ `docs/brainstorm/session-2026-12-12-spirit-pets-economy.md` (D1 Pixel-art viền đậm, D2 PvP WebRTC 4 số + QR + AI Bot, D3 Chăm sóc nhẹ nhàng, D4 3 Phase); bắt đầu triển khai Phase 23A | `vp-evolve` + `vp-auto` | 23A |
 | 2026-12-11 | Lập Phase 20A (`v1.66.0`, 4 tasks) & Phase 20B (`v1.67.0`, 3 tasks): Ôn Tập Trung Band 4–5 (10 Units độc lập tách riêng U9 The Passive/Diagram & U10 Modal Verbs/Discuss Both Views + Writing Reference + Lazy-load `data/band45/` + đồng bộ SRS thông minh) từ `docs/brainstorm/session-2026-12-11-band45-course.md` | `vp-evolve` | 20A–20B |
 
 ## Backlog
@@ -99,4 +100,4 @@ Chờ người học thử nghiệm khóa Ôn Tập Trung Band 4–5 (10 Units) 
 - Câu hỏi mở chưa xác nhận: Band mục tiêu, Academic/General, giờ/ngày, ngày thi (không chặn Phase 1).
 
 ## Next Action
-**Phase 22 (`v1.69.0`) đã hoàn tất trên `feat/world3d` (chưa commit). Chờ người học kiểm tra lại 3 lỗi tester và xác nhận đẩy lên `main`.**
+**Hoàn tất trọn bộ Phase 23A + 23B + 23C (`v1.72.0` · `ielts-v115` · 20/20 Linh Thú = 80 sprite pixel-art + 60 kỹ năng riêng + 4 nền cảnh + Kinh tế RPG + Điểm danh 7 ngày + Bảo mật Donate SHA-256 + Đấu trường PvP 2 người WebRTC QR & AI). Sẵn sàng đẩy lên `main` khi người học xác nhận.**

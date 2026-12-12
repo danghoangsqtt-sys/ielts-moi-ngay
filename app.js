@@ -16,6 +16,11 @@ import { setSpeechSettings, speak, stopSpeech, prefetchSpeech, speakDialog, spee
 import { chartSVG, bandChartSVG } from './js/chart.js';
 import { isWeekPlanJson, validateWeekPlan, isPlanActive, buildPlanQuests, mondayOf, aiContractText, fixRequestText, extractJsonObject } from './js/weekplan.js';
 import { seedRankFromPlacement, applyMockStats, tierForBand } from './js/rank-sync.js';
+import { awardActivePetExp, getCheckinState, addPetItem, rollRareEggDrop } from './js/pet-engine.js';
+import { openCheckinModal, renderRpgBag, renderRpgShop } from './js/checkin-shop.js';
+import { mountPetHabitatCard } from './js/pet-widget.js';
+import { openPetPvpArena } from './js/pet-pvp-ui.js';
+import { readJoinCodeFromHash } from './js/pet-pvp-net.js';
 import { cardId, rungOf, schedule, ivLabel, strength, meter, markWeak, markRight, toggleHard, weightedPick, queueInfo, updateBadge, importLesson, parseQuick, exportBackup, restoreBackup, findTerm, buildExercise, exerciseHTML } from './js/srs.js';
 import { icsFile, gcalLink, enableNotifications, testNotification, pinLockVocab, refreshSlotNotification, enableWebPush, disableWebPush, syncWebPushTimes, testWebPush, registerSWUpdate } from './js/reminders.js';
 import { autoFeed as feedVocab, feedInfo as vocabFeedInfo } from './js/vocab-feed.js';
@@ -234,6 +239,15 @@ async function viewToday(el) {
   const monthlyItems = MONTHLY_QUESTS.map((q) => { const v = q.v(log) || 0; return { q, val: v, done: mids.includes(q.id) || v >= q.need, rw: q.r || {}, key: '' }; });
 
   const todayLabel = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' });
+  const ckSt = await getCheckinState();
+  const checkinTopHTML = `<button type="button" class="ck-top-bar ${ckSt.canClaim ? 'is-hot' : 'is-done'}" id="dailyCheckinTop">
+    <span class="ck-top-ico">${ckSt.canClaim ? '📅' : '✅'}</span>
+    <span class="ck-top-txt">
+      <b>${ckSt.canClaim ? `Nhiệm vụ ngày: Điểm danh Ngày ${ckSt.nextDay}` : `Đã điểm danh hôm nay (Chuỗi ${ckSt.streak} ngày)`}</b>
+      <small>${ckSt.canClaim ? 'Nhận Vàng & Thức ăn nuôi Linh Thú · Ngày 7 có cơ hội hên xui rớt 🥚 Trứng hiếm!' : 'Chạm để xem lịch quà 7 ngày'}</small>
+    </span>
+    <span class="ck-top-cta">${ckSt.canClaim ? '🎁 Nhận ngay' : 'Xem lịch ›'}</span>
+  </button>`;
   const showNextBanner = nx && !(n > 0 && nx.t === `Ôn ${n} thẻ`);
   const quickRoad = pl
     ? `<button type="button" class="tq-btn" data-sub="road"><span>🧭</span><b>Band ${pl.overall} → ${S.target || 6.5}</b><small>${pl.focus.map((k) => SKILLS[k].name).slice(0, 2).join(', ')}</small></button>`
@@ -249,6 +263,7 @@ async function viewToday(el) {
     </div>
     ${pulseBarHTML()}
   </div>
+  ${checkinTopHTML}
   <div class="today-bento-top">
     ${vocabTopCardHTML({ totalWords: wordCards.length, dueCount: due.length, freshCount: fresh.length, learned, inProgress, hard, lessonCount: lessonNames.length, activeLesson })}
     ${githubHeatmapHTML(log, streak(log), { weeks: state.todayGhWeeks || null })}
@@ -260,6 +275,7 @@ async function viewToday(el) {
   <div class="today-main">
   <div class="hero-bundle">
     ${await heroCardHTML()}
+    <div id="petHabitatMount"></div>
     ${await walletBar()}
   </div>
   ${slotsCardHTML(disc)}
@@ -298,7 +314,41 @@ async function viewToday(el) {
   el.querySelector('[data-hero]').onclick = () => go('today', 'hero', 'Nhân vật');
   el.querySelector('[data-hard]').onclick = () => { state.libFilter = 'hard'; go('library'); };
   $('#retBanner') && ($('#retBanner').onclick = () => startTest('retention'));
+  $('#dailyCheckinTop') && ($('#dailyCheckinTop').onclick = () => openCheckinModal({
+    grantGold: (g) => earn(g, 0),
+    grantGems: (g) => earn(0, g),
+    grantItem: (k, q) => addItem(k, q),
+    toast,
+    onDone: () => viewToday(el),
+  }));
   bindNext(el, nx); bindWarm(el);
+  bindWallet(el);
+  mountPetHabitatCard($('#petHabitatMount'), {
+    toast, go,
+    earnGold: async (g) => { await earn(g, 0); },
+    onOpenPvp: async () => {
+      const bank = await testBank().catch(() => null);
+      openPetPvpArena({
+        cards,
+        testBank: bank,
+        playerName: S.profileName || 'Bạn',
+        speak,
+        earnGold: async (g) => { await earn(g, 0); },
+        toast,
+        onExit: () => viewToday(el),
+      });
+    },
+  });
+  // Nếu mở từ mã QR mời vào phòng PvP (#pvp=XXXX) -> tự mở thẳng Đấu trường!
+  if (readJoinCodeFromHash() && !viewToday._pvpAutoOpened) {
+    viewToday._pvpAutoOpened = true;
+    const bank = await testBank().catch(() => null);
+    openPetPvpArena({
+      cards, testBank: bank, playerName: S.profileName || 'Bạn', speak,
+      earnGold: async (g) => { await earn(g, 0); }, toast,
+      onExit: () => { history.replaceState(null, '', location.pathname); viewToday(el); },
+    });
+  }
 }
 
 /* ---------------- Ôn tập (Thẻ 4 tầng + Gõ che từ ••• + Phát âm tại chỗ + Zen · v1.46) ---------------- */
@@ -1515,6 +1565,7 @@ async function grant(r, why = '', big = null) {
     if (typeof r.sk === 'object') { const tot = Object.values(r.sk).reduce((a, b) => a + b, 0) || 1; for (const [k, v] of Object.entries(r.sk)) if (v) await award(k, Math.round((r.exp * v) / tot)); }
     else if (r.sk === 'all') { for (const k of Object.keys(SKILLS)) await award(k, Math.round(r.exp / 7)); }
     else await award(r.sk, r.exp);
+    awardActivePetExp(Math.max(2, Math.round(r.exp * 0.35))).catch(() => {});
   }
   await earn(r.gold || 0, r.gems || 0);
   if (r.chest) await addItem('chest', r.chest);
@@ -1524,11 +1575,13 @@ async function grant(r, why = '', big = null) {
 const boostOn = async () => (await getMeta('boost', 0)) > Date.now();
 function rollChest() {
   const x = Math.random();
-  if (x < 0.42) return { gold: 30 + Math.floor(Math.random() * 91) };
-  if (x < 0.58) return { item: 'hint', n: 3 };
-  if (x < 0.70) return { item: 'potion', n: 1 };
-  if (x < 0.81) return { item: 'heart', n: 2 };
-  if (x < 0.91) return { item: 'freeze', n: 1 };
+  if (x < 0.34) return { gold: 45 + Math.floor(Math.random() * 95) };
+  if (x < 0.48) return { petItem: 'food_meat', n: 2, em: '🍖', name: 'Thịt nướng thơm' };
+  if (x < 0.58) return { petItem: 'water_milk', n: 2, em: '🥛', name: 'Sữa linh quả' };
+  if (x < 0.66) return { petItem: 'evo_cake', n: 1, em: '🧁', name: 'Bánh Tăng Cấp' };
+  if (x < 0.76) return { item: 'hint', n: 3 };
+  if (x < 0.84) return { item: 'potion', n: 1 };
+  if (x < 0.92) return { item: 'freeze', n: 1 };
   return { gems: 1 + Math.floor(Math.random() * 3) };
 }
 function modal(html, o = {}) { return celebrate({ body: html, ...o }); }
@@ -1537,6 +1590,7 @@ async function openChest() {
   const r = rollChest(); let em, txt;
   if (r.gold) { await earn(r.gold); em = '🪙'; txt = `+${Math.round(r.gold * goldMul())} vàng`; }
   else if (r.gems) { await earn(0, r.gems); em = '💎'; txt = `+${r.gems} kim cương`; }
+  else if (r.petItem) { await addPetItem(r.petItem, r.n); em = r.em; txt = `${r.name} x${r.n}`; }
   else { await addItem(r.item, r.n); em = ITEMS[r.item].em; txt = `${ITEMS[r.item].name} x${r.n}`; }
   celebrate({ kind: r.gems ? 'evo' : 'gold', title: 'MỞ RƯƠNG', icon: `<div class="chest"><img class="c0" src="./assets/items/kd-chest.png" alt=""><span class="loot">${em}</span></div>`, head: txt });
 }
@@ -1828,10 +1882,20 @@ async function checkQuests() {
     const wd = await getMeta('weeklyDone', { week: '', ids: [] }); const wk = dstr(weekStart()); if (wd.week !== wk) { wd.week = wk; wd.ids = []; }
     const log2 = await getMeta('log', {});
     const weeklyList = await activeWeekly();
-    for (const q of weeklyList) if (!wd.ids.includes(q.id) && q.v(log2) >= q.need) { wd.ids.push(q.id); await setMeta('weeklyDone', wd); await grant(q.r, `📅 Nhiệm vụ tuần: ${q.t}`, { em: q.em, title: 'NHIỆM VỤ TUẦN' }); }
+    for (const q of weeklyList) if (!wd.ids.includes(q.id) && q.v(log2) >= q.need) {
+      wd.ids.push(q.id); await setMeta('weeklyDone', wd);
+      await grant(q.r, `📅 Nhiệm vụ tuần: ${q.t}`, { em: q.em, title: 'NHIỆM VỤ TUẦN' });
+      const drop = await rollRareEggDrop('weekly');
+      if (drop.dropped) toast('🎊 HÊN XUI CỰC ĐỈNH! Nhiệm vụ tuần vừa rớt 1x 🥚 Trứng Linh Thú Bí Ẩn vào Túi đồ!', 5000);
+    }
     await setMeta('weeklyDone', wd);
     const md = await getMeta('monthlyDone', { month: '', ids: [] }); const mk = monthKey(); if (md.month !== mk) { md.month = mk; md.ids = []; }
-    for (const q of MONTHLY_QUESTS) if (!md.ids.includes(q.id) && q.v(log2) >= q.need) { md.ids.push(q.id); await setMeta('monthlyDone', md); await grant(q.r, `🏆 Nhiệm vụ tháng: ${q.t}`, { em: q.em, title: 'NHIỆM VỤ THÁNG', kind: 'gold' }); }
+    for (const q of MONTHLY_QUESTS) if (!md.ids.includes(q.id) && q.v(log2) >= q.need) {
+      md.ids.push(q.id); await setMeta('monthlyDone', md);
+      await grant(q.r, `🏆 Nhiệm vụ tháng: ${q.t}`, { em: q.em, title: 'NHIỆM VỤ THÁNG', kind: 'gold' });
+      const drop = await rollRareEggDrop('monthly');
+      if (drop.dropped) toast('🎊 HÊN XUI CỰC ĐỈNH! Nhiệm vụ tháng vừa rớt 1x 🥚 Trứng Linh Thú Bí Ẩn vào Túi đồ!', 5000);
+    }
     await setMeta('monthlyDone', md);
     const ac = await achCtx(log2, ctx.cards); const got = await getMeta('achGot', {});
     for (const a of ACH) { const v = a.v(ac); let i = got[a.id] ?? -1; while (i + 1 < a.tiers.length && v >= a.tiers[i + 1]) { i++; got[a.id] = i; await setMeta('achGot', got); await grant(achReward(i), `🏅 ${a.t}: ${a.tiers[i]}`, { em: a.em, title: 'THÀNH TÍCH', kind: i >= 3 ? 'evo' : 'gold' }); } }
@@ -1893,43 +1957,31 @@ async function viewQuests(el) {
 
 /* ================= Túi đồ & cửa hàng ================= */
 async function walletBar() {
-  const w = await wallet(); const v = await inv(); const b = await boostOn();
-  return `<div class="wbar"><button data-sub="shop"><span>🪙</span><b>${w.gold}</b></button><button data-sub="shop"><span>💎</span><b>${w.gems}</b></button>
-    <button data-sub="bag"><span>🎒</span>Túi đồ${v.chest ? ` <span class="dot">${v.chest}</span>` : ''}</button><button data-sub="shop"><span>🛒</span>Cửa hàng</button></div>
-    ${b ? `<div class="muted small" style="margin:-6px 0 10px">⚗️ Đang tăng 50% EXP tới ${new Date(await getMeta('boost', 0)).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</div>` : ''}`;
+  const [w, v, b] = await Promise.all([wallet(), inv(), boostOn()]);
+  return `<div class="wbar wbar-4">
+    <button data-sub="shop"><span>🪙</span><b>${w.gold}</b></button>
+    <button data-sub="shop"><span>💎</span><b>${w.gems}</b></button>
+    <button data-sub="bag"><span>🎒</span>Túi đồ${v.chest ? ` <span class="dot">${v.chest}</span>` : ''}</button>
+    <button data-sub="shop"><span>🛒</span>Cửa hàng</button>
+  </div>
+  ${b ? `<div class="muted small" style="margin:-6px 0 10px">⚗️ Đang tăng 50% EXP tới ${new Date(await getMeta('boost', 0)).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</div>` : ''}`;
 }
-function bindWallet(el) { el.querySelectorAll('.wbar [data-sub]').forEach((b) => b.onclick = () => go('today', b.dataset.sub, b.dataset.sub === 'bag' ? 'Túi đồ' : 'Cửa hàng')); }
+function bindWallet(el) {
+  el.querySelectorAll('.wbar [data-sub]').forEach((b) => b.onclick = () => go('today', b.dataset.sub, b.dataset.sub === 'bag' ? 'Túi đồ' : 'Cửa hàng'));
+}
 async function viewBag(el) {
-  const v = await inv(); const owned = await getMeta('owned', []); const eq = await getMeta('equip', {});
-  el.innerHTML = `${await walletBar()}
-  <div class="section" style="margin-top:6px">Vật phẩm</div>
-  <div class="list">${Object.entries(ITEMS).map(([k, it]) => `<div class="item row"><span style="font-size:1.4rem">${it.em}</span><div class="grow"><div style="font-weight:600">${it.name} <span class="muted">x${v[k] || 0}</span></div><div class="muted small">${it.d}</div></div>
-    ${k === 'chest' && v[k] ? '<button class="btn primary" data-use="chest">Mở</button>' : k === 'potion' && v[k] ? '<button class="btn" data-use="potion">Dùng</button>' : ''}</div>`).join('')}</div>
-  <div class="section">Thú cưng & danh hiệu</div>
-  ${owned.length ? `<div class="list">${COSMETICS.filter((c) => owned.includes(c.id)).map((c) => { const on = eq[c.kind] === c.id; return `<div class="item row"><span style="font-size:1.4rem">${c.em || '🏷️'}</span><span class="grow">${c.name}</span><button class="btn ${on ? 'primary' : ''}" data-eq="${c.id}">${on ? 'Đang dùng' : 'Trang bị'}</button></div>`; }).join('')}</div>` : '<p class="muted small">Chưa có. Mua ở Cửa hàng bằng vàng hoặc kim cương.</p>'}
-  <p class="muted small">Rương nhận được khi xong hết nhiệm vụ ngày, nhiệm vụ tuần, thắng boss và vượt ải Band.</p>`;
-  bindWallet(el);
-  el.querySelectorAll('[data-use]').forEach((b) => b.onclick = async () => {
-    if (b.dataset.use === 'chest') await openChest();
-    if (b.dataset.use === 'potion' && (await useItem('potion'))) { await updateMeta('boost', (b) => Math.max(Date.now(), b || 0) + 30 * 60e3, 0); toast('⚗️ EXP +50% trong 30 phút!'); }
-    viewBag(el);
+  await renderRpgBag(el, {
+    walletBar,
+    bindWallet: (root) => bindWallet(root, () => viewBag(el)),
+    inv, openChest, useItem, toast, go,
   });
-  el.querySelectorAll('[data-eq]').forEach((b) => b.onclick = async () => { const c = COSMETICS.find((x) => x.id === b.dataset.eq); const e = await getMeta('equip', {}); e[c.kind] = e[c.kind] === c.id ? null : c.id; await setMeta('equip', e); viewBag(el); });
 }
 async function viewShop(el) {
-  const w = await wallet(); const owned = await getMeta('owned', []);
-  const price = (p, cur) => `${p} ${cur === 'gems' ? '💎' : '🪙'}`;
-  el.innerHTML = `${await walletBar()}
-  <div class="section" style="margin-top:6px">Vật phẩm</div>
-  <div class="list">${Object.entries(ITEMS).map(([k, it]) => `<div class="item row"><span style="font-size:1.4rem">${it.em}</span><div class="grow"><div style="font-weight:600">${it.name}</div><div class="muted small">${it.d}</div></div><button class="btn" data-buy="${k}" ${w.gold < it.price ? 'disabled' : ''}>${price(it.price, 'gold')}</button></div>`).join('')}</div>
-  <div class="section">Thú cưng đi cùng nhân vật</div>
-  <div class="list">${COSMETICS.filter((c) => c.kind === 'pet').map((c) => `<div class="item row"><span style="font-size:1.4rem">${c.em}</span><span class="grow">${c.name}</span>${owned.includes(c.id) ? '<span class="tag green">Đã có</span>' : `<button class="btn" data-cos="${c.id}" ${w[c.cur] < c.price ? 'disabled' : ''}>${price(c.price, c.cur)}</button>`}</div>`).join('')}</div>
-  <div class="section">Danh hiệu</div>
-  <div class="list">${COSMETICS.filter((c) => c.kind === 'title').map((c) => `<div class="item row"><span>🏷️</span><span class="grow">${c.name}</span>${owned.includes(c.id) ? '<span class="tag green">Đã có</span>' : `<button class="btn" data-cos="${c.id}" ${w[c.cur] < c.price ? 'disabled' : ''}>${price(c.price, c.cur)}</button>`}</div>`).join('')}</div>
-  <p class="muted small">Vàng 🪙 có từ nhiệm vụ, game và bài kiểm tra. Kim cương 💎 có từ thử thách, nhiệm vụ tuần, thành tích và ải Band.</p>`;
-  bindWallet(el);
-  el.querySelectorAll('[data-buy]').forEach((b) => b.onclick = async () => { const it = ITEMS[b.dataset.buy]; if (!(await spend('gold', it.price))) return toast('Chưa đủ vàng'); await addItem(b.dataset.buy); toast(`Đã mua ${it.em} ${it.name}`); viewShop(el); });
-  el.querySelectorAll('[data-cos]').forEach((b) => b.onclick = async () => { const c = COSMETICS.find((x) => x.id === b.dataset.cos); if (!(await spend(c.cur, c.price))) return toast('Chưa đủ'); await updateMeta('owned', (o) => { if (!o.includes(c.id)) o.push(c.id); }, []); const e = await getMeta('equip', {}); e[c.kind] = c.id; await setMeta('equip', e); toast(`Đã có ${c.em || '🏷️'} ${c.name} và trang bị luôn`); viewShop(el); });
+  await renderRpgShop(el, {
+    walletBar,
+    bindWallet: (root) => bindWallet(root, () => viewShop(el)),
+    wallet, spend, addItem, toast,
+  });
 }
 
 /* ================= Kiểm tra đầu vào, ải Band, thi thử ================= */
@@ -2117,6 +2169,10 @@ async function finishTest(el) {
   const p = (k) => (sc[k] ? sc[k][0] / sc[k][1] : null);
   const raw = Object.values(sc).reduce((a, s) => a + s[2], 0), tot = Object.values(sc).reduce((a, s) => a + s[3], 0);
   t.score = tot ? raw / tot : 0; t.raw = raw; t.tot = tot; t.sc = sc;
+  if (t.kind !== 'placement' && t.tot >= 6 && t.score >= 0.75) {
+    const drop = await rollRareEggDrop('hard_test');
+    if (drop.dropped) toast('🎊 HÊN XUI CỰC ĐỈNH! Vượt bài test khó rớt ngay 1x 🥚 Trứng Linh Thú Bí Ẩn vào Túi đồ!', 5200);
+  }
   const res = await getMeta('tests', {});
   const sk = { voc: sc.voc?.[2] || 0, gra: sc.gra?.[2] || 0, rea: sc.rea?.[2] || 0, lis: sc.lis?.[2] || 0 }; sk.voc += sc.own?.[2] || 0;
   if (t.kind === 'placement') {
