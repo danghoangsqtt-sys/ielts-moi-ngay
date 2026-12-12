@@ -247,6 +247,24 @@
 
 ---
 
+### Phase 22: Sửa Lỗi Từ Tester — Đồng Bộ Nhân Vật, Hợp Đồng JSON Cho AI & Bố Cục Studio Hình Nền (`v1.69.0`)
+**Goal**: Xóa mâu thuẫn "2 hệ Band" (Kiểm tra đầu vào Band 5.5 nhưng nhân vật Bậc 0 · Band 0.0), cho Thi thử góp chỉ số STAT, giúp AI ngoài trả về JSON kế hoạch tuần đúng ngay lần đầu (hợp đồng JSON + validator tự sửa + báo đủ lỗi), và sửa ô lựa chọn Studio Hình nền bị khung mô phỏng đè.
+**Estimated Tasks**: 6 · **Thời lượng**: ~1 buổi
+**Dependencies**: `v1.68.2` (`ielts-v107`)
+**Source**: `docs/brainstorm/session-2026-12-12-tester-feedback.md` (D1–D3 đã chốt)
+**Phase dir**: `.viepilot/phases/22-tester-feedback/`
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 22.1 | Placement Seeding: đặt bậc nhân vật theo Band ước tính + đồng bộ 7 STAT theo band từng kỹ năng | `tier = max i có TIERS[i].band ≤ overall` (5.5 → Bậc 7), chỉ nâng không hạ; `st[k] = clamp(50 + (bands[k] − overall)·40, 10, 90)` khi nâng bậc; ghi `rank.seededFrom`; màn hình kết quả báo "Nhân vật thức tỉnh → Bậc N" | M |
+| 22.2 | Thi thử cộng STAT theo phần + Band hiển thị thống nhất | Mỗi phần Voc/Gra/Rea/Lis cộng `round(pct·12)` điểm STAT (trần 15 điểm/kỹ năng/ngày, lưu `rank.mockDay`); thẻ nhân vật kèm dòng "Ước tính kiểm tra: Band X"; chưa kiểm tra → CTA đặt bậc | M |
+| 22.3 | Hợp đồng JSON cho AI gắn cuối báo cáo + nút "📜 Chỉ sao chép luật JSON" | Luật sinh tự động từ `STATS`, `WEEKLY_METRICS` (kèm `max`), `DIFF`; có schema `lessons {lesson, vocab[], collocations[]}`, 1 ví dụ hợp lệ theo trọng tâm người học; quy tắc "chỉ 1 khối ```json" | M |
+| 22.4 | Validator kế hoạch tuần thông minh + xem trước + sao chép lỗi gửi lại AI | Alias `d` (easy/medium/hard/challenge, dễ/vừa/khó…) & `metric` (writing_words→words, listen→listening…); `need` vượt trần → kẹp; `week` sai → thứ Hai tuần này; `lessons` dạng chuỗi không chặn ("Complete IELTS · Unit N" → ghi chú link Unit N); báo **tất cả** lỗi một lần; nút "📋 Sao chép lỗi gửi lại AI" | L |
+| 22.5 | Sửa bố cục Studio Hình nền 6 bước | `.wp-shell > *{flex-shrink:0}`, `.wp-stage{flex:1 0 auto}`, khung mô phỏng co theo `dvh`; đáy `.wp-ctrl` ≤ đỉnh `.wp-stage` ở `360×640`, `412×892`, `768×1024` cả 6 bước | S |
+| 22.6 | Kiểm thử & phát hành `v1.69.0` | Bộ mới `tests/phase22.mjs` (seed bậc, STAT thi thử, contract, validator alias/đủ lỗi, layout wallpaper) PASS; 4 bộ cũ PASS; bump `APP_VERSION`, SW `ielts-v108`, CHANGELOG | M |
+
+---
+
 ## Dependencies giữa các phase
 
 - Phase 2, 3 cần Phase 1 (kiểm thử khói, migrate, module đã tách).

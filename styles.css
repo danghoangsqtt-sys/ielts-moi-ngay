@@ -1125,12 +1125,14 @@ body.zen main{padding-top:8px;padding-bottom:32px}
 /* Studio Hình nền Từ vựng 6 bước (Phase 18 · v1.64.0) */
 .wp-overlay{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;justify-content:center;overflow-y:auto;padding:calc(10px + var(--safe-t)) 14px calc(14px + var(--safe-b))}
 .wp-shell{width:100%;max-width:440px;display:flex;flex-direction:column;min-height:100%;gap:10px}
+/* Phase 22.5: không cho flex co các khối điều khiển → khung mô phỏng không bao giờ đè ô lựa chọn */
+.wp-shell>*{flex-shrink:0}
 .wp-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .wp-rem-pill{border:1px solid var(--line-2);background:var(--bg-2);color:var(--text);border-radius:999px;padding:6px 12px;font-size:.82rem;cursor:pointer}
 .wp-rem-pill.on{background:var(--green-bg);border-color:color-mix(in srgb,var(--green) 40%,transparent);color:var(--green)}
 .wp-x{width:36px;height:36px;border-radius:999px;border:1px solid var(--line);background:var(--bg-2);color:var(--text);font-size:1rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .wp-title{margin:2px 0 0;text-align:center;font-size:1.15rem;font-weight:700;letter-spacing:-.01em}
-.wp-ctrl{min-height:44px}
+.wp-ctrl{min-height:44px;position:relative;z-index:2}
 .wp-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .wp-dot{width:12px;height:12px;border-radius:50%;display:inline-block;vertical-align:-1px;margin-right:4px}
 .wp-bg-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
@@ -1144,8 +1146,8 @@ body.zen main{padding-top:8px;padding-bottom:32px}
 .wp-pick-item b{font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wp-pick-item span{font-size:.73rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wp-pick-item.on{border-color:var(--blue);background:var(--blue-bg)}
-.wp-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:4px 0}
-.wp-phone{position:relative;width:min(242px,62vw);aspect-ratio:9/19.5;border-radius:30px;border:5px solid #2b2d31;overflow:hidden;box-shadow:0 12px 30px rgba(15,18,26,.14);background:#fcfbf5}
+.wp-stage{flex:1 0 auto;display:flex;align-items:center;justify-content:center;padding:4px 0;position:relative;z-index:1}
+.wp-phone{position:relative;width:min(242px,62vw,calc((100dvh - var(--wp-ctrl-h,220px) - 150px) * 9 / 19.5));min-width:150px;aspect-ratio:9/19.5;border-radius:30px;border:5px solid #2b2d31;overflow:hidden;box-shadow:0 12px 30px rgba(15,18,26,.14);background:#fcfbf5}
 .wp-phone canvas{width:100%;height:100%;display:block}
 .wp-lock-hud{position:absolute;top:9%;left:0;right:0;text-align:center;pointer-events:none;color:#1f2328}
 .wp-lock-hud.light{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.45)}
@@ -1154,6 +1156,12 @@ body.zen main{padding-top:8px;padding-bottom:32px}
 .wp-lock-btns{position:absolute;bottom:4.5%;left:11%;right:11%;display:flex;justify-content:space-between;pointer-events:none}
 .wp-lock-btns span{width:24px;height:24px;border-radius:50%;background:rgba(15,18,26,.34);color:#fff;font-size:.66rem;display:inline-flex;align-items:center;justify-content:center}
 .wp-foot{display:flex;gap:8px;padding-top:4px}
+/* Phase 22.4: hộp kiểm tra JSON kế hoạch tuần */
+.wp-check{margin-top:8px;display:flex;flex-direction:column;gap:6px;font-size:.84rem}
+.wp-check ul{margin:4px 0 0;padding-left:18px}
+.wp-check li{margin:2px 0}
+.wp-err{background:var(--red-bg,#fdecec);border:1px solid color-mix(in srgb,var(--red,#d44c47) 35%,transparent);color:var(--red,#d44c47);border-radius:10px;padding:8px 10px}
+.wp-fix{background:var(--green-bg,#e9f6ee);border:1px solid color-mix(in srgb,var(--green,#2f9e5c) 35%,transparent);color:var(--green,#2f9e5c);border-radius:10px;padding:8px 10px}
 .wp-modal-backdrop{position:fixed;inset:0;z-index:75;background:rgba(15,18,26,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
 .wp-done-card{position:relative;width:100%;max-width:360px;background:#fff;border-radius:16px;padding:18px 16px;box-shadow:0 18px 44px rgba(0,0,0,.22);text-align:center}
 .wp-done-card .wp-x{position:absolute;top:12px;right:12px}

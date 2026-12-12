@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 21 — Nâng Cấp Bố Cục & Hệ Thống Thiết Kế Notion Light Bento (`v1.68.0` · Done)
-- **Current Task**: Hoàn tất 4/4 tasks (21.1–21.4), vượt 4/4 bộ kiểm thử tự động (`band45` 6/6, `dict` 6/6, `settings-hub` 5/5, `smoke` 11/11) & kiểm duyệt trực quan Desktop/Mobile
-- **Last Activity**: 2026-12-11 · Hoàn tất `v1.68.2` (`ielts-v107`): tái thiết kế trang Ôn tập rõ nghĩa 100% (1 hàng thanh trên thẻ, lưới 2×2 công cụ thẻ, nhãn rõ câu ví dụ) & sửa quy luật 4 nút chấm SRS (`1 phút · 5 phút · 10 phút · 3 ngày`) kèm hộp giải thích trên `feat/world3d`
+- **Current Phase**: Phase 22 — Sửa Lỗi Từ Tester: Đồng Bộ Nhân Vật, Hợp Đồng JSON Cho AI & Bố Cục Studio Hình Nền (`v1.69.0` · Done)
+- **Current Task**: Hoàn tất 6/6 tasks (22.1–22.6): `tests/phase22.mjs` 13/13, kiểm thử giao diện trình duyệt 17/17, 4 bộ cũ PASS (`smoke` 11/11, `band45` 6/6, `dict` 6/6, `settings-hub` 5/5)
+- **Last Activity**: 2026-12-12 · Hoàn tất `v1.69.0` (`ielts-v108`) trên `feat/world3d`: đặt bậc nhân vật theo Kiểm tra đầu vào + đồng bộ 7 STAT, Thi thử cộng STAT có trần, hợp đồng JSON cho AI + validator tự sửa/báo đủ lỗi, sửa bố cục Studio Hình nền
 
 ## Progress Overview
 ```
@@ -23,15 +23,16 @@ Phase 19: Từ Điển & Tra Cứu Từ Vựng    [█████████�
 Phase 20A: Band 4–5 Core + Unit 1–4    [██████████] 100% (4/4 tasks · v1.66.0)
 Phase 20B: Band 4–5 Unit 5–10          [██████████] 100% (3/3 tasks · v1.67.0–1.67.1)
 Phase 21: Notion Light Bento Redesign  [██████████] 100% (4/4 tasks · v1.68.0)
+Phase 22: Tester Feedback Fixes        [██████████] 100% (6/6 tasks · v1.69.0)
 ─────────────────────────────────────────────────────
-Overall (40 tasks):                      [██████████] 100%
+Overall (46 tasks):                      [██████████] 100%
 ```
 
 ## Version Info
 
 ### Current Version
 ```
-1.68.2 (service worker ielts-v107, ASSET_CACHE ielts-assets-v7, POMO_AUDIO_CACHE ielts-pomo-audio-v1, schema v7, nhánh feat/world3d)
+1.69.0 (service worker ielts-v108, ASSET_CACHE ielts-assets-v7, POMO_AUDIO_CACHE ielts-pomo-audio-v1, schema v7, nhánh feat/world3d)
 ```
 
 ### Version History
@@ -83,6 +84,7 @@ Chờ người học thử nghiệm khóa Ôn Tập Trung Band 4–5 (10 Units) 
 | 2026-12-09 | Lập Phase 9 (`v1.53.0`): Từ Vựng Màn Hình Khóa, Sửa Icon Badge (`badge-96.png`) & Thông Báo Thông Minh (3 tasks: 9.1–9.3) từ `docs/brainstorm/session-2026-12-09-lockscreen-vocab.md` | `vp-evolve` | 9 |
 | 2026-12-11 | Lập Phase 18 (`v1.64.0`): Nâng Cấp Toàn Diện Trang Cài Đặt (Hub 6 nhóm, Hồ sơ/Học tập, Studio Hình nền Từ vựng 6 bước, Pomodoro Lofi dọc dùng video nhân vật chính + Shiba của người học) — 4 tasks (18.1–18.4) từ `docs/brainstorm/session-2026-12-11-settings-hub-upgrade.md` | `vp-evolve` | 18 |
 | 2026-12-11 | Lập & hoàn tất Phase 19 (`v1.65.0`): Từ Điển & Tra Cứu Từ Vựng (16.250 mục offline + tự động tra mạng không API key qua `api/dict.js` & CORS fallback) — 3 tasks (19.1–19.3) | `vp-evolve` + `vp-auto` | 19 |
+| 2026-12-12 | Lập Phase 22 (`v1.69.0`, 6 tasks 22.1–22.6) từ `docs/brainstorm/session-2026-12-12-tester-feedback.md`: D1 Kiểm tra đầu vào đặt bậc nhân vật (Band ≤ ước tính, chỉ nâng) + đồng bộ 7 STAT; D2 Thi thử cộng STAT theo phần có trần/ngày; D3 Hợp đồng JSON gắn báo cáo + validator tự sửa alias + báo đủ lỗi; sửa layout Studio Hình nền (flex-shrink) | `vp-evolve` | 22 |
 | 2026-12-11 | Lập Phase 20A (`v1.66.0`, 4 tasks) & Phase 20B (`v1.67.0`, 3 tasks): Ôn Tập Trung Band 4–5 (10 Units độc lập tách riêng U9 The Passive/Diagram & U10 Modal Verbs/Discuss Both Views + Writing Reference + Lazy-load `data/band45/` + đồng bộ SRS thông minh) từ `docs/brainstorm/session-2026-12-11-band45-course.md` | `vp-evolve` | 20A–20B |
 
 ## Backlog
@@ -97,4 +99,4 @@ Chờ người học thử nghiệm khóa Ôn Tập Trung Band 4–5 (10 Units) 
 - Câu hỏi mở chưa xác nhận: Band mục tiêu, Academic/General, giờ/ngày, ngày thi (không chặn Phase 1).
 
 ## Next Action
-**Phase 21 (`v1.68.0`) đã hoàn tất và vượt 100% cả 4 bộ kiểm thử tự động trên `feat/world3d` (gộp sẵn `v1.67.1` chuyển Band 4–5 vào Kho bài). Chờ người học xác nhận đẩy lên `main`.**
+**Phase 22 (`v1.69.0`) đã hoàn tất trên `feat/world3d` (chưa commit). Chờ người học kiểm tra lại 3 lỗi tester và xác nhận đẩy lên `main`.**
