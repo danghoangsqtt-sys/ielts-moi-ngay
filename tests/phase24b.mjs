@@ -57,10 +57,18 @@ await test('24B.4 Module trong dist/ vẫn chạy đúng chức năng sau khi ob
   ok(!verifySealEntry('wallet', { gold: 999999, gems: 3 }, { sig }).valid, 'Anti-cheat seal trong dist/ phát hiện hack');
 });
 
-await test('24B.5 vercel.json đã cấu hình buildCommand & outputDirectory = dist', () => {
+await test('24B.5 vercel.json đã cấu hình buildCommand, outputDirectory = dist & CSP cho phép đúng SHA-256 importmap Three.js', async () => {
+  const { default: crypto } = await import('node:crypto');
   const vj = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
   ok(vj.buildCommand === 'npm run build:prod', 'buildCommand chuẩn');
   ok(vj.outputDirectory === 'dist', 'outputDirectory = dist');
+  const html = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
+  const m = html.match(/<script type="importmap">([\s\S]*?)<\/script>/);
+  ok(m && m[1], 'dist/index.html phải giữ nguyên <script type="importmap">');
+  const hash = 'sha256-' + crypto.createHash('sha256').update(m[1]).digest('base64');
+  const csp = vj.headers.flatMap((h) => h.headers).find((x) => x.key === 'Content-Security-Policy')?.value || '';
+  ok(csp.includes(`'${hash}'`), `CSP thiếu SHA-256 importmap (${hash}) — sẽ chặn Three.js!`);
+  ok(csp.includes('blob:') && csp.includes('worker-src'), 'CSP phải cho phép blob: & worker-src cho GLTFLoader');
 });
 
 console.log(`\nPhase 24B Tests: ${pass}/${results.length} PASS`);
