@@ -2228,3 +2228,85 @@ body.zen main{padding-top:8px;padding-bottom:32px}
   font-size: .78rem; font-weight: 700; color: #0f172a;
 }
 .pvp-loot-pill.exp { border-color: #8b5cf6; color: #6d28d9; }
+
+
+/* ================= Phase 24A: Bảo vệ UI · Chống chụp · Watermark · Từ điển nổi không che ================= */
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea, select, [contenteditable="true"], [data-allow-copy="1"] { -webkit-user-select: text; user-select: text; }
+
+/* Chặn in trang hoàn toàn */
+@media print {
+  body * { display: none !important; visibility: hidden !important; }
+  body::after {
+    content: "© 2026 Lê Bá Đăng Hoàng · DHsystem — Nội dung IELTS Mỗi Ngày được bảo vệ bản quyền, không cho phép in ấn.";
+    display: block; padding: 40px; font-size: 16px; color: #0f172a; text-align: center;
+  }
+}
+
+/* Thủy vân bản quyền động siêu mờ */
+.dh-watermark {
+  position: fixed; inset: 0; z-index: 9990;
+  pointer-events: none; background-repeat: repeat;
+}
+
+/* Privacy Curtain che mờ khi mất focus / mở công cụ chụp màn hình */
+.dh-curtain {
+  position: fixed; inset: 0; z-index: 9999;
+  display: none; align-items: center; justify-content: center; padding: 20px;
+  background: rgba(15, 23, 42, .82); backdrop-filter: blur(22px);
+  color: #fff; text-align: center; cursor: pointer;
+}
+body.dh-curtain-on .dh-curtain { display: flex; }
+body.dh-curtain-on #main,
+body.dh-curtain-on header.top,
+body.dh-curtain-on nav.tabs { filter: blur(18px); }
+.dh-curtain-card {
+  max-width: 340px; padding: 22px 20px; border-radius: 18px;
+  background: rgba(30, 41, 59, .92); border: 1.5px solid rgba(148, 163, 184, .35);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .45);
+}
+
+/* Nút Từ điển khi bị khóa trong PvP */
+.top-pill.dict.is-locked {
+  opacity: .55; background: #fee2e2 !important; color: #991b1b !important;
+  border-color: #fca5a5 !important;
+}
+.top-pill.dict.is-locked span::before { content: "🔒 "; }
+
+/* Từ điển nổi gọn nhẹ (Floating Non-blocking) — KHÔNG che bài học / màn hình game phía sau */
+.dict-overlay.dict-floating {
+  position: fixed !important;
+  inset: auto 14px 72px auto !important;
+  width: min(380px, calc(100vw - 24px)) !important;
+  height: auto !important;
+  max-height: 54dvh !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  pointer-events: none !important;
+  padding: 0 !important;
+  display: block !important;
+  z-index: 140 !important;
+}
+.dict-overlay.dict-floating .dict-shell {
+  pointer-events: auto !important;
+  width: 100% !important;
+  max-height: 54dvh !important;
+  border-radius: 18px !important;
+  border: 1.5px solid #93c5fd !important;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, .24) !important;
+}
+.dict-overlay.dict-floating.is-minimized .dict-bar,
+.dict-overlay.dict-floating.is-minimized .dict-help-box,
+.dict-overlay.dict-floating.is-minimized .dict-body {
+  display: none !important;
+}
+@media (max-width: 679px) {
+  .dict-overlay.dict-floating {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 66px !important;
+    width: auto !important;
+    max-height: 44dvh !important;
+  }
+  .dict-overlay.dict-floating .dict-shell { max-height: 44dvh !important; }
+}

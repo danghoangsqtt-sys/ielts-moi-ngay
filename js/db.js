@@ -30,21 +30,29 @@ export const put = (s, v) => tx(s, 'readwrite', (st) => st.put(v));
 export const putMany = (s, arr) => tx(s, 'readwrite', (st) => { arr.forEach((v) => st.put(v)); });
 export const delMany = (s, ids) => tx(s, 'readwrite', (st) => { ids.forEach((id) => st.delete(id)); });
 export const clearStore = (s) => tx(s, 'readwrite', (st) => st.clear());
+let _metaWriteHook = null;
+export function onMetaWrite(fn) { _metaWriteHook = fn; }
+
 export const getMeta = async (id, def) => { const v = await get('meta', id); return v ? v.value : def; };
-export const setMeta = (id, value) => put('meta', { id, value });
+export const setMeta = async (id, value) => {
+  await put('meta', { id, value });
+  if (_metaWriteHook && !String(id).startsWith('__')) _metaWriteHook(id, value);
+};
 
 // Đọc-sửa-ghi một khoá meta trong CÙNG một transaction: hai thao tác chạy song song không ghi đè nhau.
 export async function updateMeta(id, fn, def) {
   const d = await db();
-  return new Promise((res, rej) => {
-    const t = d.transaction('meta', 'readwrite'); const st = t.objectStore('meta'); let out;
+  const out = await new Promise((res, rej) => {
+    const t = d.transaction('meta', 'readwrite'); const st = t.objectStore('meta'); let resVal;
     const r = st.get(id);
     r.onsuccess = () => {
       const cur = r.result ? r.result.value : (def && typeof def === 'object' ? structuredClone(def) : def);
-      const nv = fn(cur); out = nv === undefined ? cur : nv; st.put({ id, value: out });
+      const nv = fn(cur); resVal = nv === undefined ? cur : nv; st.put({ id, value: resVal });
     };
-    t.oncomplete = () => res(out); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('updateMeta bị huỷ'));
+    t.oncomplete = () => res(resVal); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('updateMeta bị huỷ'));
   });
+  if (_metaWriteHook && !String(id).startsWith('__')) _metaWriteHook(id, out);
+  return out;
 }
 
 export async function settings() { return { ...DEFAULTS, ...(await getMeta('settings', {})) }; }

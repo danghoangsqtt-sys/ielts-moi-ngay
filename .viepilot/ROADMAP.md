@@ -287,6 +287,15 @@
 **Goal**: Hoàn thiện bộ asset pixel-art & kỹ năng cho 15 loài còn lại và giao diện Bách Khoa Linh Thú (PetDex 20/20).
 **Estimated Tasks**: 3 · **Dependencies**: Phase 23B (`v1.71.0`)
 
+### Phase 24A: Bảo Vệ Bản Quyền, Chống Chụp/Sao Chép, Anti-Cheat & Từ Điển Nổi Khóa Khi PvP (`v1.73.0`)
+**Goal**: Dựng hàng rào bảo vệ web nhiều lớp (Privacy Curtain + Watermark bản quyền + chặn phím tắt chụp/in/DevTools + Domain Lock + chống bot clone web `robots.txt`/`middleware.js`), niêm phong SHA-256 chống sửa tay IndexedDB + chống tua đồng hồ, và nâng cấp Từ điển sang dạng nổi không che bài học/game nhưng khóa cứng khi đang Chiến Đấu Linh Thú PvP.
+**Estimated Tasks**: 5 · **Dependencies**: Phase 23C (`v1.72.1`)
+**Source**: `docs/brainstorm/session-2026-12-12-security-drm-dict.md` (D1–D4 đã chốt)
+
+### Phase 24B: Đóng Gói Obfuscate Frontend Tự Động Khi Deploy (`v1.74.0`)
+**Goal**: Tạo script build `tools/build-protected.mjs` làm rối mã nguồn JS và loại bỏ sourcemap khi xuất bản production.
+**Estimated Tasks**: 2 · **Dependencies**: Phase 24A (`v1.73.0`)
+
 ---
 
 ## Dependencies giữa các phase
@@ -319,6 +328,8 @@
 | 23A. Kinh Tế RPG, Điểm Danh, Túi/Cửa Hàng Mới & Linh Thú (5 Bộ Asset) | ✅ Done (`v1.70.0`) | 6 | 6 | 100% |
 | 23B. Đấu Trường Chiến Đấu Linh Thú PvP 2 Người (WebRTC QR + AI) | ✅ Done (`v1.71.0`) | 4 | 4 | 100% |
 | 23C. Mở Rộng 20 Loài Linh Thú & PetDex | ✅ Done (`v1.72.0`) | 3 | 3 | 100% |
+| 24A. Bảo Vệ Bản Quyền, Chống Chụp/Bot, Anti-Cheat & Từ Điển Nổi (Khóa PvP) | ✅ Done (`v1.73.0`) | 5 | 5 | 100% |
+| 24B. Đóng Gói Obfuscate Frontend Production | ⏳ Planned (`v1.74.0`) | 2 | 0 | 0% |
 
 ---
 
