@@ -1,0 +1,15 @@
+{
+  "name": "ielts-moi-ngay",
+  "version": "1.74.0",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE-PROPRIETARY.txt",
+  "author": "Lê Bá Đăng Hoàng · DHsystem",
+  "scripts": {
+    "build:prod": "node tools/build-protected.mjs",
+    "test:all": "node tests/phase24b.mjs && node tests/phase24a.mjs && node tests/phase23b.mjs && node tests/phase23a.mjs && node tests/phase22.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
