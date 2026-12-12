@@ -1,5 +1,5 @@
 // Service worker: chạy offline + thông báo Từ vựng Màn hình khóa tương tác (Phase 9 · v1.53.0).
-const VERSION = 'ielts-v123';
+const VERSION = 'ielts-v124';
 // Gói hình game lưu ở kho riêng: đổi mã app (VERSION) không phải tải lại hình. Sửa hình thì tăng số này.
 const ASSET_CACHE = 'ielts-assets-v10';
 // Kho âm thanh Neural HD & nhạc Lofi Pomodoro lưu bền vững qua các bản cập nhật app
@@ -29,7 +29,7 @@ self.addEventListener('install', (e) => {
     for (const m of MODELS) if (!(await c.match(m))) await c.add(m).catch(() => {});
   }).then(async () => {
     const clients = await self.clients.matchAll({ includeUncontrolled: true });
-    if (!clients.length) self.skipWaiting();
+    self.skipWaiting(); void clients;
   }));
 });
 
@@ -92,9 +92,26 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(caches.open(VERSION).then((cache) => fetch(req).then((res) => { if (res.ok) cache.put('./manifest.webmanifest', res.clone()); return res; }).catch(() => cache.match('./manifest.webmanifest'))));
     return;
   }
-  const key = req.mode === 'navigate' ? './index.html' : req;
+  // Trang HTML: ưu tiên mạng (luôn nhận header bảo mật/CSP mới nhất), mất mạng mới dùng bản lưu.
+  // Bản lưu bỏ header CSP cũ để không bao giờ chặn nhầm tài nguyên 3D khi offline.
+  if (req.mode === 'navigate') {
+    e.respondWith(caches.open(VERSION).then(async (cache) => {
+      try {
+        const res = await fetch(req, { cache: 'no-store' });
+        if (res.ok) {
+          const body = await res.clone().blob();
+          cache.put('./index.html', new Response(body, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+        }
+        return res;
+      } catch {
+        return (await cache.match('./index.html', { ignoreSearch: true })) || Response.error();
+      }
+    }));
+    return;
+  }
+  const key = req;
   e.respondWith(caches.open(VERSION).then(async (cache) => {
-    const hit = await cache.match(key, { ignoreSearch: req.mode === 'navigate' });
+    const hit = await cache.match(key);
     const net = fetch(req).then((res) => { if (res.ok) cache.put(key, res.clone()); return res; }).catch(() => hit);
     return hit || net;
   }));

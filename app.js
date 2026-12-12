@@ -258,11 +258,9 @@ async function viewToday(el) {
         <div class="sub">${todayLabel}</div>
       </div>
     </div>
-    <div class="today-head-right">
-      ${checkinFlameHTML}
-      ${pulseBarHTML()}
-    </div>
+    ${checkinFlameHTML}
   </div>
+  ${pulseBarHTML()}
   <div class="today-bento-top">
     ${vocabTopCardHTML({ totalWords: wordCards.length, dueCount: due.length, freshCount: fresh.length, learned, inProgress, hard, lessonCount: lessonNames.length, activeLesson })}
     ${githubHeatmapHTML(log, streak(log), { weeks: state.todayGhWeeks || null })}

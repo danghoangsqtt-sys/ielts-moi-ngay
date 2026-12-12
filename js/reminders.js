@@ -213,7 +213,19 @@ export function showUpdateBar(waiting) {
 
 export function registerSWUpdate() {
   if (!('serviceWorker' in navigator)) return;
-  navigator.serviceWorker.register('./sw.js').then((reg) => {
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || reloaded) return;
+    try {
+      if (sessionStorage.getItem('sw_auto_reloaded')) return;
+      sessionStorage.setItem('sw_auto_reloaded', '1');
+    } catch { }
+    reloaded = true;
+    location.reload();
+  });
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+    reg.update().catch(() => {});
     if (reg.waiting && navigator.serviceWorker.controller) showUpdateBar(reg.waiting);
     reg.addEventListener('updatefound', () => {
       const nw = reg.installing; if (!nw) return;
