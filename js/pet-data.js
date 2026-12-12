@@ -542,10 +542,10 @@ export const PET_ITEMS = {
 // Lịch Điểm danh 7 ngày lặp vòng (Ngày 7 có thêm 10% cơ hội hên xui nổ Trứng Linh Thú!)
 export const DAILY_CHECKIN_REWARDS = [
   { day: 1, title: 'Khởi hành', gold: 50, gems: 0, petItems: { food_rice: 2 }, label: '50 🪙 + 2 Cơm nắm' },
-  { day: 2, title: 'Tiếp sức', gold: 60, gems: 0, petItems: { water_spring: 2 }, label: '60 🪙 + 2 Nước suối' },
-  { day: 3, title: 'Sạch thơm', gold: 80, gems: 0, petItems: { soap_foam: 2 }, items: { hint: 1 }, label: '80 🪙 + 2 Xà phòng + 1 Gợi ý' },
+  { day: 2, title: 'Tiếp sức', gold: 60, gems: 0, petItems: { food_rice: 2, water_spring: 2 }, label: '60 🪙 + 2 Cơm nắm + 2 Nước suối' },
+  { day: 3, title: 'Sạch thơm', gold: 80, gems: 0, petItems: { food_meat: 1, soap_foam: 2 }, items: { hint: 1 }, label: '80 🪙 + 1 Thịt nướng + 2 Xà phòng + 1 Gợi ý' },
   { day: 4, title: 'Bữa ngon', gold: 100, gems: 0, petItems: { food_meat: 2, toy_ball: 1 }, label: '100 🪙 + 2 Thịt nướng + 1 Bóng' },
-  { day: 5, title: 'Tăng tốc', gold: 120, gems: 0, petItems: { water_milk: 2 }, items: { potion: 1 }, label: '120 🪙 + 2 Sữa + 1 Bình EXP' },
-  { day: 6, title: 'Kiên trì', gold: 150, gems: 0, items: { freeze: 1, chest: 1 }, label: '150 🪙 + 1 Bùa chuỗi + 1 Rương' },
-  { day: 7, title: 'Đại Lễ Ngày 7', gold: 250, gems: 2, petItems: { evo_cake: 2 }, luckyEggChance: 0.10, label: '250 🪙 + 2 💎 + 2 Bánh EXP (+10% hên xui 🥚)', big: true },
+  { day: 5, title: 'Tăng tốc', gold: 120, gems: 0, petItems: { food_meat: 2, water_milk: 2 }, items: { potion: 1 }, label: '120 🪙 + 2 Thịt nướng + 2 Sữa + 1 Bình EXP' },
+  { day: 6, title: 'Kiên trì', gold: 150, gems: 0, petItems: { food_feast: 1 }, items: { freeze: 1, chest: 1 }, label: '150 🪙 + 1 Tiệc Linh Quả + 1 Bùa chuỗi + 1 Rương' },
+  { day: 7, title: 'Đại Lễ Ngày 7', gold: 250, gems: 2, petItems: { food_feast: 2, evo_cake: 2 }, luckyEggChance: 0.10, label: '250 🪙 + 2 💎 + 2 Tiệc Linh Quả + 2 Bánh EXP (+10% 🥚)', big: true },
 ];

@@ -11,6 +11,7 @@ import {
 import {
   petExpNeed, petStageOf, petVisualScale, petDisplayInfo, createPetInstance,
   RARE_EGG_RATES, applyTimeDecay, petDrainMultiplier, petPortionDivisor,
+  computeCheckinState,
 } from '../js/pet-engine.js';
 import { DONATE_INFO, EXPECTED_QR_SHA256 } from '../js/donate-guard.js';
 
@@ -57,6 +58,20 @@ test('23A.2 Tái cân bằng kinh tế DIFF, vật phẩm chăm thú & Điểm d
   ok(DAILY_CHECKIN_REWARDS[6].gold >= 200 && DAILY_CHECKIN_REWARDS[6].gems >= 2, 'Ngày 7 phải là mốc quà lớn');
   const cats = new Set(Object.values(PET_ITEMS).map((x) => x.cat));
   for (const c of ['food', 'water', 'bath', 'toy', 'egg']) ok(cats.has(c), `Thiếu nhóm vật phẩm ${c}`);
+  // Tất cả 7 ngày điểm danh đều thưởng đồ ăn cho Linh Thú
+  for (const r of DAILY_CHECKIN_REWARDS) {
+    const hasFood = Object.keys(r.petItems || {}).some((id) => PET_ITEMS[id]?.cat === 'food');
+    ok(hasFood, `Điểm danh Ngày ${r.day} phải có thưởng đồ ăn cho Linh Thú`);
+  }
+  // Bỏ lỡ ngày sẽ trừ chuỗi dần và về 0 (lửa xám)
+  const ckYest = computeCheckinState({ streak: 5, lastDate: '2026-12-11', cycleDay: 5 }, '2026-12-12');
+  eq([ckYest.streak, ckYest.missedDays, ckYest.isZero], [5, 0, false], 'Hôm qua vừa điểm danh -> giữ nguyên 5');
+  const ckMiss1 = computeCheckinState({ streak: 5, lastDate: '2026-12-10', cycleDay: 5 }, '2026-12-12');
+  eq([ckMiss1.streak, ckMiss1.missedDays, ckMiss1.decayedBy, ckMiss1.isZero], [4, 1, 1, false], 'Nghỉ 1 ngày -> trừ còn 4');
+  const ckMiss3 = computeCheckinState({ streak: 5, lastDate: '2026-12-08', cycleDay: 5 }, '2026-12-12');
+  eq([ckMiss3.streak, ckMiss3.missedDays, ckMiss3.decayedBy, ckMiss3.isZero], [2, 3, 3, false], 'Nghỉ 3 ngày -> trừ còn 2');
+  const ckDead = computeCheckinState({ streak: 5, lastDate: '2026-12-05', cycleDay: 5 }, '2026-12-12');
+  eq([ckDead.streak, ckDead.isZero], [0, true], 'Nghỉ lâu -> trừ về 0 (lửa xám)');
 });
 
 test('23A.3 Quy luật Nở trứng (Lv1→2→3) & 3 Bậc tiến hóa (Lv10, Lv30, Lv100)', () => {
@@ -115,8 +130,8 @@ test('23A.3 petDisplayInfo mở khóa kỹ năng theo Lv, EXP khó hơn, Thiện
   ok(PET_ITEMS.revive_amulet && PET_ITEMS.revive_amulet.effect.revive, 'Phải có vật phẩm Trường Sinh Linh Giá');
 });
 
-test('23A.6 Đồng bộ APP_VERSION (1.74.6), SW (ielts-v124), Trứng giá siêu cao & Bảo mật Donate SHA-256 + CSP', () => {
-  eq(APP_VERSION, '1.74.6', 'APP_VERSION');
+test('23A.6 Đồng bộ APP_VERSION (1.74.7), SW (ielts-v125), Trứng giá siêu cao & Bảo mật Donate SHA-256 + CSP', () => {
+  eq(APP_VERSION, '1.74.7', 'APP_VERSION');
   eq(ASSET_CACHE, 'ielts-assets-v10', 'ASSET_CACHE');
   ok(!PET_ITEMS.egg_choice, 'Không còn Trứng tự chọn');
   eq(PET_ITEMS.egg_mystery.price, 2500, 'Trứng bí ẩn giá siêu cao 2500 vàng');
@@ -137,13 +152,17 @@ test('23A.6 Đồng bộ APP_VERSION (1.74.6), SW (ielts-v124), Trứng giá si�
   ok(vj.includes('Content-Security-Policy') && vj.includes('X-Frame-Options') && vj.includes('Strict-Transport-Security'), 'vercel.json phải có đủ CSP/HSTS/X-Frame-Options');
 
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  ok(sw.includes("const VERSION = 'ielts-v124'"), 'sw.js phải là ielts-v124');
+  ok(sw.includes("const VERSION = 'ielts-v125'"), 'sw.js phải là ielts-v125');
   ok(sw.includes("req.mode === 'navigate'") && sw.includes("cache: 'no-store'"), 'Trang HTML phải ưu tiên mạng để luôn nhận CSP mới');
   ok(sw.includes("const ASSET_CACHE = 'ielts-assets-v10'"), 'sw.js ASSET_CACHE phải khớp');
   const rem = fs.readFileSync(path.join(ROOT, 'js/reminders.js'), 'utf8');
   ok(rem.includes("updateViaCache: 'none'") && rem.includes('sw_auto_reloaded'), 'registerSWUpdate phải bỏ cache SW và tự reload 1 lần khi nâng cấp');
   const pulse = fs.readFileSync(path.join(ROOT, 'js/pulse.js'), 'utf8');
   ok(pulse.indexOf('const BASE_VISITS') < pulse.indexOf('let state = loadCache()'), 'BASE_VISITS phải khai báo trước loadCache() tránh TDZ');
+  const css = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
+  ok(css.includes('.today-bento-top{display:grid;grid-template-columns:minmax(0,1fr)'), 'today-bento-top dùng minmax(0,1fr) chống tràn ngang');
+  const appSrc = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
+  ok(!appSrc.includes('warmupHTML()') && appSrc.includes('buildCheckinWarmup'), '3 câu khởi động đã gộp vào điểm danh Streak, không còn ở cuối trang');
   for (const mod of ['./js/pet-data.js', './js/pet-engine.js', './js/donate-guard.js', './js/checkin-shop.js', './js/pet-widget.js', './img/donate-qr.jpg']) {
     ok(sw.includes(mod), `sw.js thiếu ${mod}`);
   }

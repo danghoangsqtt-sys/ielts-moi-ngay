@@ -158,31 +158,16 @@ const nextCard = (nx) => `<div class="hero next" data-next style="cursor:pointer
   <button class="btn primary" style="flex:none">Học tiếp →</button></div></div>`;
 function bindNext(el, nx) { const b = el.querySelector('[data-next]'); if (b) b.onclick = () => nx.act(); }
 
-/* ---------------- Khởi động nhanh 3 câu ---------------- */
-let warm = null;
-async function warmupHTML() {
-  if ((await getMeta('warmup', '')) === dstr()) return '';
-  if (!warm || warm.date !== dstr()) {
-    const seen = (await all('cards')).filter((c) => c.type !== 'grammar' && c.seen);
-    if (seen.length < 4) return '';
-    warm = { date: dstr(), i: 0, score: 0, picked: null, qs: weightedPick(seen, 3).map((c) => ({ c, opts: shuffle([c, ...shuffle(seen.filter((x) => x.id !== c.id)).slice(0, 3)]) })) };
-  }
-  const q = warm.qs[warm.i]; if (!q) return '';
-  return `<div class="card" id="warm"><div class="row small muted" style="margin-bottom:6px"><span class="tag yellow">⚡ Khởi động</span><span class="grow">Câu ${warm.i + 1}/3 · nhớ lại từ đã học</span></div>
-    <div style="font-weight:600;margin-bottom:8px">${esc(q.c.front)} ${spk(q.c.front)} <span class="muted" style="font-weight:400">nghĩa là?</span></div>
-    <div class="opts">${q.opts.map((o, k) => `<button class="btn opt ${warm.picked == null ? '' : o === q.c ? 'right' : k === warm.picked ? 'wrong' : ''}" data-w="${k}" ${warm.picked != null ? 'disabled' : ''}>${esc(o.back)}</button>`).join('')}</div></div>`;
-}
-function bindWarm(el) {
-  el.querySelectorAll('[data-w]').forEach((b) => b.onclick = async () => {
-    const q = warm.qs[warm.i]; warm.picked = +b.dataset.w;
-    if (q.opts[warm.picked] === q.c) { warm.score++; markRight(q.c); } else markWeak(q.c);
-    render();
-    setTimeout(async () => {
-      warm.i++; warm.picked = null;
-      if (warm.i >= warm.qs.length) { await setMeta('warmup', dstr()); await bump('warmup'); await award('voc', 5); toast(`Khởi động xong: đúng ${warm.score}/3${warm.score < 3 ? '. Từ sai đã vào phần ôn.' : ' 🎉'}`, 3000); }
-      if (state.tab === 'today') render();
-    }, 900);
-  });
+/* ---------------- Khởi động nhanh 3 câu (gộp vào Điểm danh Streak · v1.74.7) ---------------- */
+async function buildCheckinWarmup() {
+  const vocab = (await all('cards')).filter((c) => c.type !== 'grammar' && c.front && c.back);
+  const seen = vocab.filter((c) => c.seen);
+  const pool = seen.length >= 4 ? seen : vocab;
+  if (pool.length < 4) return [];
+  return weightedPick(pool, 3).map((c) => ({
+    c,
+    opts: shuffle([c, ...shuffle(pool.filter((x) => x.id !== c.id)).slice(0, 3)]),
+  }));
 }
 
 /* ---------------- Mốc thưởng ---------------- */
@@ -242,8 +227,14 @@ async function viewToday(el) {
 
   const todayLabel = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' });
   const ckSt = await getCheckinState();
-  const checkinFlameHTML = `<button type="button" class="ck-flame-pill ${ckSt.canClaim ? 'is-hot' : ''}" id="dailyCheckinTop" title="${ckSt.canClaim ? `Điểm danh Ngày ${ckSt.nextDay}` : `Chuỗi điểm danh: ${ckSt.streak} ngày · Chạm để xem lịch`}">
-    <span class="ck-f-ico">🔥</span><b>${ckSt.streak || 0}</b>${ckSt.canClaim ? '<span class="ck-f-dot">!</span>' : ''}
+  const warmupDoneToday = (await getMeta('warmup', '')) === dstr();
+  const ckTitle = ckSt.canClaim
+    ? (ckSt.decayedBy > 0
+      ? `Chuỗi đã giảm -${ckSt.decayedBy} do nghỉ ${ckSt.missedDays} ngày · Chạm để điểm danh Ngày ${ckSt.nextDay}`
+      : `Điểm danh Ngày ${ckSt.nextDay} · Trả lời 3 câu nhận đồ ăn Linh Thú`)
+    : `Chuỗi điểm danh: ${ckSt.streak} ngày · Chạm để xem lịch`;
+  const checkinFlameHTML = `<button type="button" class="ck-flame-pill ${ckSt.isZero ? 'is-zero' : 'is-lit'} ${ckSt.canClaim ? 'is-hot' : ''}" id="dailyCheckinTop" title="${esc(ckTitle)}" aria-label="${esc(ckTitle)}">
+    <span class="ck-f-ico" aria-hidden="true">🔥</span><b>${ckSt.streak || 0}</b>${ckSt.canClaim ? '<span class="ck-f-cta">Điểm danh</span><span class="ck-f-dot">!</span>' : ''}
   </button>`;
   const showNextBanner = nx && !(n > 0 && nx.t === `Ôn ${n} thẻ`);
   const quickRoad = pl
@@ -277,7 +268,6 @@ async function viewToday(el) {
   </div>
   ${slotsCardHTML(disc)}
   ${showNextBanner ? nextCard(nx) : ''}
-  ${await warmupHTML()}
   <div class="today-quick">
     ${quickRoad}
     ${notify?.on ? '' : '<button type="button" class="tq-btn is-warn" data-go="more"><span>⏰</span><b>Nhắc học</b><small>Chưa bật</small></button>'}
@@ -316,9 +306,21 @@ async function viewToday(el) {
     grantGems: (g) => earn(0, g),
     grantItem: (k, q) => addItem(k, q),
     toast,
+    speak,
+    warmupDoneToday,
+    buildWarmupQuestions: buildCheckinWarmup,
+    onWarmupAnswer: async (card, isRight) => {
+      if (isRight) { if (card.seen) await markRight(card); }
+      else await markWeak(card);
+    },
+    onWarmupComplete: async () => {
+      await setMeta('warmup', dstr());
+      await bump('warmup');
+      await award('voc', 5);
+    },
     onDone: () => viewToday(el),
   }));
-  bindNext(el, nx); bindWarm(el);
+  bindNext(el, nx);
   bindWallet(el);
   mountPetHabitatCard($('#petHabitatMount'), {
     toast, go,
@@ -336,6 +338,16 @@ async function viewToday(el) {
       });
     },
   });
+  // Nhắc nhẹ điểm danh đầu ngày 1 lần/phiên nếu hôm nay chưa điểm danh
+  if (ckSt.canClaim && !viewToday._ckNudged) {
+    viewToday._ckNudged = true;
+    const nudgeMsg = ckSt.decayedBy > 0
+      ? `⚠️ Nghỉ ${ckSt.missedDays} ngày nên chuỗi giảm -${ckSt.decayedBy} còn ${ckSt.streak}. Chạm 🔥 Điểm danh ngay để giữ chuỗi & nhận đồ ăn Linh Thú!`
+      : (ckSt.isZero
+        ? '🩶 Ngọn lửa chuỗi đang tắt (0 ngày). Chạm 🔥 Điểm danh góc phải để trả lời 3 câu & nhận đồ ăn Linh Thú!'
+        : `🔥 Đừng quên điểm danh đầu ngày (Chuỗi ${ckSt.streak} ngày)! Chạm 🔥 góc phải trả lời 3 câu nhận đồ ăn Linh Thú.`);
+    setTimeout(() => { if (!document.querySelector('.onb-wrap') && !document.querySelector('.pet-modal-backdrop')) toast(nudgeMsg, 4600); }, 1100);
+  }
   // Nếu mở từ mã QR mời vào phòng PvP (#pvp=XXXX) -> tự mở thẳng Đấu trường!
   if (readJoinCodeFromHash() && !viewToday._pvpAutoOpened) {
     viewToday._pvpAutoOpened = true;

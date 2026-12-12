@@ -81,41 +81,165 @@ export async function openRandomEggModal({ isStarter = true, eggItemId = null, p
   });
 }
 
-// === MODAL ĐIỂM DANH 7 NGÀY ===
+// === MODAL ĐIỂM DANH 7 NGÀY GỘP 3 CÂU HỎI KHỞI ĐỘNG ĐẦU NGÀY (v1.74.7) ===
 export async function openCheckinModal(ctx) {
-  const { grantGold, grantGems, grantItem, toast, onDone } = ctx;
-  const st = await getCheckinState();
+  const {
+    grantGold, grantGems, grantItem, toast, onDone,
+    buildWarmupQuestions, onWarmupAnswer, onWarmupComplete,
+    warmupDoneToday = false, speak,
+  } = ctx;
+  let st = await getCheckinState();
 
+  const dayIcon = (r) => (r.big ? '🧁' : r.day === 6 ? '🎁' : r.day === 5 ? '⚗️' : r.day === 4 ? '🍖' : r.day === 3 ? '🧼' : r.day === 2 ? '💧' : '🍙');
   const renderGrid = (c) => DAILY_CHECKIN_REWARDS.map((r) => {
     const done = (!c.canClaim && r.day <= c.cycleDay) || (c.canClaim && r.day <= (c.cycleDay % 7));
     const isToday = c.canClaim && r.day === c.nextDay;
     return `<div class="ck-card ${done ? 'done' : ''} ${isToday ? 'today' : ''} ${r.big ? 'big' : ''}">
       <div class="ck-day">Ngày ${r.day}${r.big ? ' 👑' : ''}</div>
-      <div class="ck-ico">${r.big ? '🧁' : r.day === 6 ? '🎁' : r.day === 5 ? '⚗️' : r.day === 4 ? '🍖' : r.day === 3 ? '🧼' : r.day === 2 ? '💧' : '🍙'}</div>
+      <div class="ck-ico">${dayIcon(r)}</div>
       <div class="ck-lbl">${esc(r.label)}</div>
       ${done ? '<div class="ck-mark">✓ Đã nhận</div>' : isToday ? '<div class="ck-mark now">Hôm nay</div>' : ''}
     </div>`;
   }).join('');
 
-  openModal(`
-    <div class="pet-modal-head">
-      <div>
-        <div class="pet-modal-title">📅 Điểm Danh Hàng Ngày</div>
-        <div class="muted small">Chuỗi điểm danh: <b>${st.streak} ngày</b> · Tổng cộng: <b>${st.totalDays || 0} ngày</b></div>
+  const renderStrip = (c) => `<div class="ck-strip">${DAILY_CHECKIN_REWARDS.map((r) => {
+    const done = (!c.canClaim && r.day <= c.cycleDay) || (c.canClaim && r.day <= (c.cycleDay % 7));
+    const isToday = c.canClaim && r.day === c.nextDay;
+    return `<div class="ck-dot ${done ? 'done' : isToday ? 'today' : ''}"><span>N${r.day}</span><b>${done ? '✓' : dayIcon(r)}</b></div>`;
+  }).join('')}</div>`;
+
+  // Chuẩn bị 3 câu khởi động nếu hôm nay chưa điểm danh (nhấn điểm danh là trả lời 3 câu ngay!)
+  let qs = [];
+  if (buildWarmupQuestions && (st.canClaim || !warmupDoneToday)) {
+    try { qs = (await buildWarmupQuestions()) || []; } catch { qs = []; }
+  }
+
+  let mode = (st.canClaim && qs.length > 0) ? 'quiz' : 'calendar';
+  let idx = 0;
+  let score = 0;
+  let picked = null;
+  let stepMarks = []; // 'ok' | 'bad'
+  let doneSummary = null;
+  let warmDone = warmupDoneToday;
+
+  const { bd, close } = openModal('<div id="ckModalBody"></div>', () => {});
+  const body = bd.querySelector('#ckModalBody');
+
+  const finishQuiz = async () => {
+    if (onWarmupComplete) await onWarmupComplete(score);
+    warmDone = true;
+    if (st.canClaim) {
+      const res = await claimDailyCheckin({ grantGold, grantGems, grantItem, quizScore: score });
+      if (res.ok) {
+        st = await getCheckinState();
+        const extraFood = res.bonusFood ? ` · Thưởng khởi động: <b>${res.bonusFood}</b>` : '';
+        const extra = res.luckyEgg ? ' 🎊 Hên xui nổ thêm 1 Trứng Linh Thú Bí Ẩn!' : '';
+        doneSummary = `🎉 <b>Điểm danh Ngày ${res.day} thành công!</b> Chuỗi <b>🔥 ${res.streak} ngày</b>.<br>Khởi động đúng <b>${score}/${qs.length}</b> (+5 EXP Từ vựng) · Nhận <b>${esc(res.reward.label)}</b>${extraFood}.${score < qs.length ? ' <i>Từ sai đã đưa vào phần ôn.</i>' : ''}${extra}`;
+        toast?.(`🔥 Điểm danh Ngày ${res.day}: Đúng ${score}/${qs.length} · Nhận đồ ăn Linh Thú & ${res.reward.label}!${extra}`, res.luckyEgg ? 4500 : 3600);
+        onDone?.(res);
+      } else {
+        toast?.(res.reason || 'Đã hoàn thành khởi động!');
+      }
+    } else {
+      await addPetItem('food_rice', 1);
+      doneSummary = `⚡ <b>Khởi động xong!</b> Đúng <b>${score}/${qs.length}</b> câu (+5 EXP Từ vựng · <b>🍙 +1 Cơm nắm Linh Thú</b>).${score < qs.length ? ' <i>Từ sai đã đưa vào phần ôn.</i>' : ' 🎉'}`;
+      toast?.(`⚡ Khởi động xong: đúng ${score}/${qs.length} · +1 Cơm nắm Linh Thú!`, 3200);
+      onDone?.({ warmupOnly: true, score });
+    }
+    mode = 'calendar';
+    draw();
+  };
+
+  const draw = () => {
+    const todayReward = DAILY_CHECKIN_REWARDS[(st.nextDay || 1) - 1];
+    const decayWarn = st.canClaim && st.decayedBy > 0
+      ? `<div class="ck-decay-warn">⚠️ Bạn đã bỏ lỡ <b>${st.missedDays} ngày</b> nên chuỗi bị trừ <b>-${st.decayedBy}</b> (còn <b>${st.streak} ngày</b>${st.streak === 0 ? ' · lửa đã tắt xám' : ''}). Hoàn thành 3 câu ngay để thắp lại chuỗi!</div>`
+      : (st.canClaim && st.isZero
+        ? '<div class="ck-decay-warn is-zero">🩶 Ngọn lửa chuỗi đang ở <b>0 ngày</b>. Trả lời 3 câu bên dưới để thắp lửa & nhận <b>đồ ăn Linh Thú</b>!</div>'
+        : '');
+    if (mode === 'quiz' && qs[idx]) {
+      const q = qs[idx];
+      body.innerHTML = `
+        <div class="pet-modal-head">
+          <div>
+            <div class="pet-modal-title">${st.canClaim ? `🔥 Điểm Danh Ngày ${st.nextDay}` : '⚡ Khởi Động Đầu Ngày'}</div>
+            <div class="muted small">Trả lời nhanh <b>${qs.length} câu từ vựng</b> để ${st.canClaim ? 'giữ chuỗi & nhận đồ ăn cho Linh Thú' : 'khởi động (+5 EXP & 🍙 Cơm nắm)'}</div>
+          </div>
+          <button class="icon-btn" data-close aria-label="Đóng">✕</button>
+        </div>
+        ${decayWarn}
+        ${renderStrip(st)}
+        <div class="ck-quiz-box">
+          <div class="ck-quiz-top">
+            <span class="tag yellow">⚡ Câu ${idx + 1}/${qs.length}</span>
+            ${st.canClaim && todayReward ? `<span class="ck-quiz-rw">🎁 ${esc(todayReward.label)}</span>` : '<span class="ck-quiz-rw">🍙 +1 Cơm nắm · +5 EXP</span>'}
+          </div>
+          <div class="ck-quiz-steps">
+            ${qs.map((_, i) => `<i class="${stepMarks[i] || (i === idx ? 'cur' : '')}"></i>`).join('')}
+          </div>
+          <div class="ck-quiz-word">
+            <span>${esc(q.c.front)}</span>
+            ${speak ? '<button type="button" class="ck-spk" id="ckSpkBtn" aria-label="Nghe phát âm">🔊</button>' : ''}
+            <span class="ck-q-ask">nghĩa là gì?</span>
+          </div>
+          <div class="opts">
+            ${q.opts.map((o, k) => `<button type="button" class="btn opt ${picked == null ? '' : o === q.c ? 'right' : k === picked ? 'wrong' : ''}" data-ckopt="${k}" ${picked != null ? 'disabled' : ''}>${esc(o.back)}</button>`).join('')}
+          </div>
+        </div>
+        <div class="row" style="margin-top:12px;justify-content:space-between;gap:8px">
+          <button type="button" class="btn small" id="ckShowCal">📅 Xem lịch 7 ngày</button>
+          <button type="button" class="btn small" data-close>Để sau</button>
+        </div>`;
+      body.querySelectorAll('[data-close]').forEach((b) => { b.onclick = close; });
+      const spkBtn = body.querySelector('#ckSpkBtn');
+      if (spkBtn) spkBtn.onclick = () => speak(q.c.front);
+      body.querySelector('#ckShowCal').onclick = () => { mode = 'calendar'; draw(); };
+      body.querySelectorAll('[data-ckopt]').forEach((b) => {
+        b.onclick = async () => {
+          if (picked != null) return;
+          picked = +b.dataset.ckopt;
+          const isRight = q.opts[picked] === q.c;
+          if (isRight) score++;
+          stepMarks[idx] = isRight ? 'ok' : 'bad';
+          if (onWarmupAnswer) await onWarmupAnswer(q.c, isRight);
+          draw();
+          setTimeout(async () => {
+            idx++;
+            picked = null;
+            if (idx >= qs.length) await finishQuiz();
+            else draw();
+          }, 720);
+        };
+      });
+      return;
+    }
+
+    body.innerHTML = `
+      <div class="pet-modal-head">
+        <div>
+          <div class="pet-modal-title">📅 Điểm Danh Hàng Ngày</div>
+          <div class="muted small">Chuỗi điểm danh: <b>🔥 ${st.streak} ngày</b> · Tổng cộng: <b>${st.totalDays || 0} ngày</b></div>
+        </div>
+        <button class="icon-btn" data-close aria-label="Đóng">✕</button>
       </div>
-      <button class="icon-btn" data-close aria-label="Đóng">✕</button>
-    </div>
-    <div class="ck-grid">${renderGrid(st)}</div>
-    <div class="row" style="margin-top:14px;justify-content:flex-end;gap:8px">
-      <button class="btn" data-close>Đóng</button>
-      <button class="btn primary" id="ck-claim-btn" ${st.canClaim ? '' : 'disabled'}>
-        ${st.canClaim ? `🎁 Nhận quà Ngày ${st.nextDay}` : '✅ Hôm nay đã điểm danh'}
-      </button>
-    </div>
-  `, (bd, close) => {
-    const btn = bd.querySelector('#ck-claim-btn');
-    if (btn) {
-      btn.onclick = async () => {
+      ${doneSummary ? `<div class="ck-done-banner">${doneSummary}</div>` : ''}
+      <div class="ck-grid">${renderGrid(st)}</div>
+      <div class="row" style="margin-top:14px;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" data-close>Đóng</button>
+        ${st.canClaim
+          ? (qs.length > 0
+            ? `<button type="button" class="btn primary" id="ck-start-quiz">⚡ Trả lời 3 câu & Nhận quà Ngày ${st.nextDay}</button>`
+            : `<button type="button" class="btn primary" id="ck-claim-btn">🎁 Nhận quà Ngày ${st.nextDay}</button>`)
+          : (!warmDone && qs.length > 0
+            ? '<button type="button" class="btn primary" id="ck-start-quiz">⚡ Làm 3 câu khởi động (+5 EXP)</button>'
+            : '<button type="button" class="btn primary" disabled>✅ Hôm nay đã điểm danh</button>')}
+      </div>`;
+    body.querySelectorAll('[data-close]').forEach((b) => { b.onclick = close; });
+    const startBtn = body.querySelector('#ck-start-quiz');
+    if (startBtn) startBtn.onclick = () => { mode = 'quiz'; idx = 0; score = 0; picked = null; stepMarks = []; draw(); };
+    const claimBtn = body.querySelector('#ck-claim-btn');
+    if (claimBtn) {
+      claimBtn.onclick = async () => {
         const res = await claimDailyCheckin({ grantGold, grantGems, grantItem });
         if (!res.ok) return toast?.(res.reason);
         const extra = res.luckyEgg ? ' 🎊 HÊN XUI NỔ THÊM 1 TRỨNG LINH THÚ BÍ ẨN!' : '';
@@ -124,7 +248,9 @@ export async function openCheckinModal(ctx) {
         onDone?.(res);
       };
     }
-  });
+  };
+
+  draw();
 }
 
 // === GIAO DIỆN TÚI ĐỒ RPG (5 TAB) ===
