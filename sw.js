@@ -1,5 +1,5 @@
 // Service worker: chạy offline + thông báo Từ vựng Màn hình khóa tương tác (Phase 9 · v1.53.0).
-const VERSION = 'ielts-v124';
+const VERSION = 'ielts-v125';
 // Gói hình game lưu ở kho riêng: đổi mã app (VERSION) không phải tải lại hình. Sửa hình thì tăng số này.
 const ASSET_CACHE = 'ielts-assets-v10';
 // Kho âm thanh Neural HD & nhạc Lofi Pomodoro lưu bền vững qua các bản cập nhật app
@@ -121,7 +121,7 @@ self.addEventListener('fetch', (e) => {
 const NEW_PER_DAY = 40;
 function readStudySnapshot() {
   return new Promise((resolve) => {
-    const fallback = { dueCount: 0, slotLabel: 'Hôm nay', doneSlots: 0, curSlotDone: false, pool: [], pinned: false };
+    const fallback = { dueCount: 0, slotLabel: 'Hôm nay', doneSlots: 0, curSlotDone: false, pool: [], pinned: false, checkinDoneToday: true };
     const r = indexedDB.open('ielts-app');
     r.onerror = () => resolve(fallback);
     r.onupgradeneeded = () => { r.transaction.abort(); resolve(fallback); };
@@ -135,6 +135,7 @@ function readStudySnapshot() {
       const qd = tx.objectStore('meta').get('discipline');
       const qnt = tx.objectStore('meta').get('notify');
       const qwp = tx.objectStore('meta').get('wallpaperCfg');
+      const qck = tx.objectStore('meta').get('checkin');
       tx.oncomplete = () => {
         const now = new Date();
         const end = new Date(); end.setHours(24, 0, 0, 0);
@@ -159,6 +160,8 @@ function readStudySnapshot() {
         const wpRemind07 = !!wpCfg.remind07;
         const wpDate = wpCfg.updatedAt ? new Date(wpCfg.updatedAt) : null;
         const wpUpdatedToday = !!(wpDate && `${wpDate.getFullYear()}-${String(wpDate.getMonth() + 1).padStart(2, '0')}-${String(wpDate.getDate()).padStart(2, '0')}` === today);
+        const ckVal = qck.result?.value || {};
+        const checkinDoneToday = ckVal.lastDate === today;
 
         // Xếp hạng thẻ từ ưu tiên cho màn hình khóa: từ khó/hay quên -> đến hạn -> mới
         const pool = cards
@@ -169,7 +172,7 @@ function readStudySnapshot() {
             return sb - sa;
           });
         d.close();
-        resolve({ dueCount, slotLabel, doneSlots, curSlotDone, pool, pinned, wpRemind07, wpUpdatedToday, hr });
+        resolve({ dueCount, slotLabel, doneSlots, curSlotDone, pool, pinned, wpRemind07, wpUpdatedToday, checkinDoneToday, hr });
       };
       tx.onerror = () => { d.close(); resolve(fallback); };
     };
@@ -207,6 +210,10 @@ async function showLockVocabNotif({ mode = 'auto', pinned = null, excludeId = nu
   }
 
   let targetUrl = './?tab=review';
+  if (!snap.checkinDoneToday) {
+    body += '\n🔥 Nhắc điểm danh đầu ngày: vào trả lời 3 câu giữ chuỗi & nhận đồ ăn Linh Thú!';
+    targetUrl = './?tab=today';
+  }
   const wantWp = snap.wpRemind07 && !snap.wpUpdatedToday && snap.hr >= 7 && snap.hr < 10;
   if (wantWp) {
     body += '\n🖼️ Chạm để tạo nhanh hình nền từ vựng hôm nay (1 chạm).';

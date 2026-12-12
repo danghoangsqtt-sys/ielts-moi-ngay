@@ -483,16 +483,55 @@ export async function rollRareEggDrop(source = 'weekly', rng = Math.random) {
 // === ĐIỂM DANH 7 NGÀY ===
 const DEFAULT_CHECKIN = () => ({ streak: 0, lastDate: '', cycleDay: 0, totalDays: 0 });
 
-export async function getCheckinState() {
-  const c = await getMeta('checkin', null);
-  const st = c && typeof c === 'object' ? { ...DEFAULT_CHECKIN(), ...c } : DEFAULT_CHECKIN();
-  const today = todayKey();
-  st.canClaim = st.lastDate !== today;
-  st.nextDay = st.canClaim ? ((st.cycleDay % 7) + 1) : (st.cycleDay || 1);
-  return st;
+function parseDayMs(key) {
+  if (!key || typeof key !== 'string') return NaN;
+  const [y, m, d] = key.split('-').map(Number);
+  if (!y || !m || !d) return NaN;
+  return Date.UTC(y, m - 1, d);
 }
 
-export async function claimDailyCheckin({ grantGold, grantGems, grantItem }) {
+// Tính chuỗi điểm danh thực tế: bỏ lỡ mỗi ngày sẽ trừ dần 1 chuỗi (tối thiểu về 0 -> đốm lửa xám)
+export function computeCheckinState(raw, today = todayKey()) {
+  const st = raw && typeof raw === 'object' ? { ...DEFAULT_CHECKIN(), ...raw } : DEFAULT_CHECKIN();
+  const rawStreak = Math.max(0, Number(st.streak) || 0);
+  const canClaim = st.lastDate !== today;
+  let missedDays = 0;
+  let effectiveStreak = rawStreak;
+  let decayedBy = 0;
+
+  if (st.lastDate && canClaim) {
+    const tToday = parseDayMs(today);
+    const tLast = parseDayMs(st.lastDate);
+    if (Number.isFinite(tToday) && Number.isFinite(tLast)) {
+      const diffDays = Math.round((tToday - tLast) / 86400_000);
+      if (diffDays >= 2) {
+        missedDays = diffDays - 1;
+        effectiveStreak = Math.max(0, rawStreak - missedDays);
+        decayedBy = rawStreak - effectiveStreak;
+      }
+    }
+  } else if (!st.lastDate) {
+    effectiveStreak = 0;
+  }
+
+  return {
+    ...st,
+    rawStreak,
+    streak: effectiveStreak,
+    missedDays,
+    decayedBy,
+    isZero: effectiveStreak <= 0,
+    canClaim,
+    nextDay: canClaim ? ((st.cycleDay % 7) + 1) : (st.cycleDay || 1),
+  };
+}
+
+export async function getCheckinState() {
+  const c = await getMeta('checkin', null);
+  return computeCheckinState(c, todayKey());
+}
+
+export async function claimDailyCheckin({ grantGold, grantGems, grantItem, quizScore = 0 }) {
   const today = todayKey();
   const cur = await getCheckinState();
   if (!cur.canClaim) return { ok: false, reason: 'Bạn đã điểm danh hôm nay rồi!' };
@@ -500,11 +539,8 @@ export async function claimDailyCheckin({ grantGold, grantGems, grantItem }) {
   const dayNum = (cur.cycleDay % 7) + 1;
   const reward = DAILY_CHECKIN_REWARDS[dayNum - 1];
 
-  // Kiểm tra chuỗi liên tiếp (hôm qua)
-  const yd = new Date();
-  yd.setDate(yd.getDate() - 1);
-  const yKey = todayKey(yd);
-  const newStreak = cur.lastDate === yKey ? (cur.streak || 0) + 1 : 1;
+  // Chuỗi mới = chuỗi hiện tại (đã trừ dần theo số ngày bỏ lỡ) + 1
+  const newStreak = (cur.streak || 0) + 1;
 
   await setMeta('checkin', {
     streak: newStreak,
@@ -521,11 +557,20 @@ export async function claimDailyCheckin({ grantGold, grantGems, grantItem }) {
   if (reward.petItems) {
     for (const [k, q] of Object.entries(reward.petItems)) await addPetItem(k, q);
   }
+  // Thưởng thêm đồ ăn Linh Thú khi làm đúng khởi động đầu ngày (đúng 3/3 tặng Thịt nướng, >=1/3 tặng Cơm nắm)
+  let bonusFood = null;
+  if (quizScore >= 3) {
+    await addPetItem('food_meat', 1);
+    bonusFood = '🍖 +1 Thịt nướng thơm';
+  } else if (quizScore >= 1) {
+    await addPetItem('food_rice', 1);
+    bonusFood = '🍙 +1 Cơm nắm Linh Thú';
+  }
   let luckyEgg = false;
   if (reward.luckyEggChance && Math.random() < reward.luckyEggChance) {
     await addPetItem('egg_mystery', 1);
     luckyEgg = true;
   }
 
-  return { ok: true, day: dayNum, streak: newStreak, reward, luckyEgg };
+  return { ok: true, day: dayNum, streak: newStreak, reward, bonusFood, luckyEgg };
 }
