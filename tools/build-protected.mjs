@@ -39,6 +39,19 @@ function obfuscateSensitiveLiterals(code) {
   return out;
 }
 
+function rewriteBareThreeImports(code, relPath) {
+  const dir = path.posix.dirname(relPath.replace(/\\/g, '/'));
+  let relThree = path.posix.relative(dir, 'vendor/three/three.module.min.js');
+  if (!relThree.startsWith('.')) relThree = './' + relThree;
+  let relAddons = path.posix.relative(dir, 'vendor/three/addons');
+  if (!relAddons.startsWith('.')) relAddons = './' + relAddons;
+  return code
+    .replace(/from\s*["']three["']/g, `from"${relThree}"`)
+    .replace(/from\s*["']three\/addons\/([^"']+)["']/g, (_, sub) => `from"${relAddons}/${sub}"`)
+    .replace(/import\(\s*["']three["']\s*\)/g, `import("${relThree}")`)
+    .replace(/import\(\s*["']three\/addons\/([^"']+)["']\s*\)/g, (_, sub) => `import("${relAddons}/${sub}")`);
+}
+
 function copyDir(src, dst) {
   if (!fs.existsSync(src)) return;
   fs.mkdirSync(dst, { recursive: true });
@@ -112,7 +125,7 @@ async function run() {
       target: 'es2022',
       charset: 'utf8',
     });
-    let code = res.code;
+    let code = rewriteBareThreeImports(res.code, rel);
     if (SENSITIVE_MODULES.has(rel)) {
       code = obfuscateSensitiveLiterals(code);
     }
@@ -121,6 +134,13 @@ async function run() {
     const dst = path.join(DIST, rel);
     fs.mkdirSync(path.dirname(dst), { recursive: true });
     fs.writeFileSync(dst, finalJs, 'utf8');
+  }
+
+  // 5) Viết lại bare import 'three' trong dist/vendor/three/addons/**/*.js (để KHÔNG phụ thuộc importmap!)
+  const addonJs = walkJs(path.join(DIST, 'vendor/three/addons'), 'vendor/three/addons');
+  for (const { full, rel } of addonJs) {
+    const src = fs.readFileSync(full, 'utf8');
+    fs.writeFileSync(full, rewriteBareThreeImports(src, rel), 'utf8');
   }
 
   const savedPct = rawBytes ? Math.round((1 - outBytes / rawBytes) * 100) : 0;

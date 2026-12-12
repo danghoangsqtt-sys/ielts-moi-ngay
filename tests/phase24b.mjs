@@ -69,6 +69,20 @@ await test('24B.5 vercel.json đã cấu hình buildCommand, outputDirectory = d
   const csp = vj.headers.flatMap((h) => h.headers).find((x) => x.key === 'Content-Security-Policy')?.value || '';
   ok(csp.includes(`'${hash}'`), `CSP thiếu SHA-256 importmap (${hash}) — sẽ chặn Three.js!`);
   ok(csp.includes('blob:') && csp.includes('worker-src'), 'CSP phải cho phép blob: & worker-src cho GLTFLoader');
+
+  // Xác nhận 0 còn bare import "three" ở bất kỳ file nào trong dist/js và dist/vendor/three/addons!
+  const checkNoBare = (dir) => {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) checkNoBare(p);
+      else if (ent.name.endsWith('.js')) {
+        const s = fs.readFileSync(p, 'utf8');
+        ok(!/from\s*["']three(?:\/addons\/[^"']+)["']/.test(s) && !/from\s*["']three["']/.test(s), `Còn bare import "three" trong ${p}`);
+      }
+    }
+  };
+  checkNoBare(path.join(DIST, 'js'));
+  checkNoBare(path.join(DIST, 'vendor/three/addons'));
 });
 
 console.log(`\nPhase 24B Tests: ${pass}/${results.length} PASS`);
