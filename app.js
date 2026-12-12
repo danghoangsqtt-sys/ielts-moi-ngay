@@ -242,13 +242,8 @@ async function viewToday(el) {
 
   const todayLabel = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' });
   const ckSt = await getCheckinState();
-  const checkinTopHTML = `<button type="button" class="ck-top-bar ${ckSt.canClaim ? 'is-hot' : 'is-done'}" id="dailyCheckinTop">
-    <span class="ck-top-ico">${ckSt.canClaim ? '📅' : '✅'}</span>
-    <span class="ck-top-txt">
-      <b>${ckSt.canClaim ? `Nhiệm vụ ngày: Điểm danh Ngày ${ckSt.nextDay}` : `Đã điểm danh hôm nay (Chuỗi ${ckSt.streak} ngày)`}</b>
-      <small>${ckSt.canClaim ? 'Nhận Vàng & Thức ăn nuôi Linh Thú · Ngày 7 có cơ hội hên xui rớt 🥚 Trứng hiếm!' : 'Chạm để xem lịch quà 7 ngày'}</small>
-    </span>
-    <span class="ck-top-cta">${ckSt.canClaim ? '🎁 Nhận ngay' : 'Xem lịch ›'}</span>
+  const checkinFlameHTML = `<button type="button" class="ck-flame-pill ${ckSt.canClaim ? 'is-hot' : ''}" id="dailyCheckinTop" title="${ckSt.canClaim ? `Điểm danh Ngày ${ckSt.nextDay}` : `Chuỗi điểm danh: ${ckSt.streak} ngày · Chạm để xem lịch`}">
+    <span class="ck-f-ico">🔥</span><b>${ckSt.streak || 0}</b>${ckSt.canClaim ? '<span class="ck-f-dot">!</span>' : ''}
   </button>`;
   const showNextBanner = nx && !(n > 0 && nx.t === `Ôn ${n} thẻ`);
   const quickRoad = pl
@@ -263,9 +258,11 @@ async function viewToday(el) {
         <div class="sub">${todayLabel}</div>
       </div>
     </div>
-    ${pulseBarHTML()}
+    <div class="today-head-right">
+      ${checkinFlameHTML}
+      ${pulseBarHTML()}
+    </div>
   </div>
-  ${checkinTopHTML}
   <div class="today-bento-top">
     ${vocabTopCardHTML({ totalWords: wordCards.length, dueCount: due.length, freshCount: fresh.length, learned, inProgress, hard, lessonCount: lessonNames.length, activeLesson })}
     ${githubHeatmapHTML(log, streak(log), { weeks: state.todayGhWeeks || null })}

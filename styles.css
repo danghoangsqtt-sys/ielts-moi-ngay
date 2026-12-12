@@ -2359,3 +2359,50 @@ body.dh-curtain-on nav.tabs { filter: blur(18px); }
   0% { transform: translateX(-110%); }
   100% { transform: translateX(250%); }
 }
+
+
+/* Pill Điểm danh ngọn lửa siêu gọn cạnh pulseBar (v1.74.5) */
+.today-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.ck-flame-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1.5px solid #fed7aa;
+  background: #fff7ed;
+  color: #c2410c;
+  font-size: .86rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform .12s;
+}
+.ck-flame-pill:active { transform: scale(.95); }
+.ck-flame-pill.is-hot {
+  border-color: #f59e0b;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #9a3412;
+  box-shadow: 0 2px 10px rgba(245, 158, 11, .28);
+}
+.ck-f-ico { font-size: 1rem; line-height: 1; }
+.ck-f-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 99px;
+  background: #ef4444;
+  color: #fff;
+  font-size: .68rem;
+  font-weight: 900;
+  margin-left: 2px;
+}
