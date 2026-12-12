@@ -1,8 +1,7 @@
 {
   "name": "ielts-moi-ngay",
-  "version": "1.74.0",
+  "version": "1.74.5",
   "private": true,
-  "type": "module",
   "license": "SEE LICENSE IN LICENSE-PROPRIETARY.txt",
   "author": "Lê Bá Đăng Hoàng · DHsystem",
   "scripts": {
