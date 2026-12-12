@@ -1,5 +1,5 @@
 // Toàn bộ hằng số cân bằng và cấu hình cốt lõi của IELTS Mỗi Ngày (Task 1.4).
-export const APP_VERSION = '1.69.0'; // tăng cùng VERSION trong sw.js
+export const APP_VERSION = '1.72.1'; // tăng cùng VERSION trong sw.js
 export const SCHEMA_VERSION = 7;
 export const SEEN_CORRECT_DAYS = 14;
 export const QTYPE_LABEL = {
@@ -72,7 +72,7 @@ export const GAME_FULL_PER_DAY = 8;
 export const SPEAK_MIN_WORDS = 25;
 
 // Gói hình game
-export const ASSET_CACHE = 'ielts-assets-v7'; // trùng tên trong sw.js
+export const ASSET_CACHE = 'ielts-assets-v10'; // trùng tên trong sw.js
 export const MODULE_NAMES = {
   characters: 'Nhân vật', npcs: 'NPC', monsters: 'Quái vật', weapons: 'Vũ khí',
   items: 'Vật phẩm', 'map-tiles': 'Ô bản đồ', plants: 'Thực vật',
@@ -168,12 +168,12 @@ export const ESSAYS = [
   'As technology increasingly replaces human workers, some people say a universal basic income is inevitable. To what extent do you agree or disagree?',
 ];
 
-// Kinh tế game
+// Kinh tế game (Phase 23A: tái cân bằng để đủ vàng nuôi 1–3 Linh Thú mỗi ngày)
 export const DIFF = {
-  de: { name: 'Dễ', cls: 'green', exp: 10, gold: 10 },
-  vua: { name: 'Vừa', cls: 'blue', exp: 20, gold: 25 },
-  kho: { name: 'Khó', cls: 'yellow', exp: 35, gold: 60 },
-  tt: { name: 'Thử thách', cls: 'purple', exp: 60, gold: 120, gems: 1 },
+  de: { name: 'Dễ', cls: 'green', exp: 12, gold: 25 },
+  vua: { name: 'Vừa', cls: 'blue', exp: 22, gold: 50 },
+  kho: { name: 'Khó', cls: 'yellow', exp: 38, gold: 90 },
+  tt: { name: 'Thử thách', cls: 'purple', exp: 65, gold: 160, gems: 1 },
 };
 
 // Phần thưởng nhiệm vụ tuần cố định theo độ khó (không cho JSON kế hoạch tự đặt EXP/vàng tuỳ ý · Task 4.1)
@@ -202,11 +202,11 @@ export const WEEKLY_METRICS = {
 };
 
 export const ITEMS = {
-  chest: { em: '🎁', name: 'Rương thưởng', d: 'Mở ra vàng, vật phẩm, đôi khi có kim cương.', price: 80 },
-  freeze: { em: '🧊', name: 'Bùa giữ chuỗi', d: 'Tự dùng khi bạn lỡ nghỉ 1 ngày, chuỗi ngày không bị đứt và miễn phạt kỷ luật.', price: 120 },
-  potion: { em: '⚗️', name: 'Bình EXP x1.5', d: 'EXP nhận được tăng 50% trong 30 phút.', price: 200 },
-  hint: { em: '💡', name: 'Thẻ gợi ý', d: 'Loại 2 đáp án sai trong Trắc nghiệm và Đánh boss.', price: 20 },
-  heart: { em: '❤️', name: 'Bình máu', d: 'Hồi 1 tim khi đánh boss.', price: 35 },
+  chest: { em: '🎁', name: 'Rương thưởng', d: 'Mở ra vàng, vật phẩm chăm thú, đôi khi có kim cương.', price: 80, rarity: 'epic' },
+  freeze: { em: '🧊', name: 'Bùa giữ chuỗi', d: 'Tự dùng khi bạn lỡ nghỉ 1 ngày, chuỗi ngày không bị đứt và miễn phạt kỷ luật.', price: 120, rarity: 'rare' },
+  potion: { em: '⚗️', name: 'Bình EXP x1.5', d: 'EXP nhận được tăng 50% trong 30 phút.', price: 180, rarity: 'epic' },
+  hint: { em: '💡', name: 'Thẻ gợi ý', d: 'Loại 2 đáp án sai trong Trắc nghiệm và Đánh boss.', price: 20, rarity: 'common' },
+  heart: { em: '❤️', name: 'Bình máu', d: 'Hồi 1 tim khi đánh boss.', price: 35, rarity: 'common' },
 };
 
 export const COSMETICS = [

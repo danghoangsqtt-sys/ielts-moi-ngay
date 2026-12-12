@@ -265,6 +265,30 @@
 
 ---
 
+### Phase 23A: Kinh Tế RPG, Điểm Danh, Túi/Cửa Hàng Mới & Hệ Thống Linh Thú + 5 Bộ Asset Đầu Tiên (`v1.70.0`)
+**Goal**: Tái cân bằng thưởng vàng/EXP, bổ sung Điểm danh 7 ngày & Hộp quà, thiết kế lại Túi đồ/Cửa hàng chuẩn RPG có tab & độ hiếm, tạo bộ asset pixel-art (5 loài × 4 dạng + trứng Lv1/Lv2 + 4 nền cảnh), và tích hợp Thẻ Linh Thú tương tác ngang ngay dưới Thẻ Nhân Vật (3 ô, đảo nhanh góc trái trên, ăn/uống/tắm/chơi, nở trứng Lv1–3, tiến hóa Lv10/30/100).
+**Estimated Tasks**: 6 · **Dependencies**: `v1.69.0` (`ielts-v108`)
+**Source**: `docs/brainstorm/session-2026-12-12-spirit-pets-economy.md` (D1–D4 đã chốt)
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 23A.1 | Tạo bộ asset pixel-art (5 Linh Thú × 4 dạng + Trứng Lv1/Lv2 + 4 Nền cảnh Habitat) & tách nền sạch alpha | 20 sprite pet nền trong suốt sạch (`assets/pets/`), 2 sprite trứng (`egg-crack.png`, `egg-half.png`), 4 nền cảnh ngang (`assets/pets/bg/`), không dính nền giả | L |
+| 23A.2 | Tái cân bằng kinh tế (`js/balance.js`) & `js/pet-data.js` (20 loài schema, 5 loài full asset/skills, vật phẩm chăm thú, điểm danh 7 ngày) | `DIFF` nâng lên `25/50/90/160 🪙`, danh mục thức ăn/nước/xà phòng/đồ chơi/trứng/nền cảnh đầy đủ | M |
+| 23A.3 | Engine nuôi Linh Thú (`js/pet-engine.js`) | Quản lý tối đa 3 ô; thanh EXP/No/Khát/Sạch/Vui giảm mượt theo thời gian thực (chế độ nhẹ nhàng, không chết); Lv1 trứng nứt → Lv2 nở 1/2 → Lv3 con non lớn dần theo Lv → Lv10/30/100 tiến hóa; tương thích ngược `meta` | L |
+| 23A.4 | Điểm danh 7 ngày, Hộp quà & Thiết kế lại Túi đồ / Cửa hàng RPG (`js/checkin-shop.js`, `app.js`) | Nút Điểm danh có chấm đỏ trên `Hôm nay`; modal 7 ngày tặng vàng + đồ ăn/nước/trứng; Túi đồ & Cửa hàng dạng lưới 5 tab với viền độ hiếm & mua x1/x5 | L |
+| 23A.5 | Thẻ Linh Thú ngang tương tác ngay dưới Hero Card (`js/pet-widget.js`, `styles.css`, `app.js`) | Nằm ngay dưới `.herocard`; nút đảo nhanh `[1][2][3]` góc trái trên; linh thú đi qua đi lại, chạm tương tác, dọn 💩, ăn/uống/tắm/chơi có hiệu ứng, đổi nền cảnh | L |
+| 23A.6 | Cập nhật SW (`ielts-v109`), `APP_VERSION` (`1.70.0`) & kiểm thử `tests/phase23a.mjs` | Suite `tests/phase23a.mjs` PASS + 4 suite cũ PASS, 0 lỗi console trên mobile/desktop | M |
+
+### Phase 23B: Đấu Trường Chiến Đấu Linh Thú PvP 2 Người (`v1.71.0`)
+**Goal**: Đấu trường 2D đối kháng phong cách *Monster Battle* cho 2 thiết bị gần nhau (Phòng 4 số + Mã QR qua WebRTC P2P chạy cả iOS & Android + Đấu Máy AI offline); chung bộ câu hỏi IELTS có đếm ngược theo dạng câu, đúng trước đánh trước, sai/lụi tự trừ HP, kỹ năng riêng từng loài.
+**Estimated Tasks**: 4 · **Dependencies**: Phase 23A (`v1.70.0`)
+
+### Phase 23C: Mở Rộng Đủ 20 Loài Linh Thú & Bách Khoa Linh Thú (`v1.72.0`)
+**Goal**: Hoàn thiện bộ asset pixel-art & kỹ năng cho 15 loài còn lại và giao diện Bách Khoa Linh Thú (PetDex 20/20).
+**Estimated Tasks**: 3 · **Dependencies**: Phase 23B (`v1.71.0`)
+
+---
+
 ## Dependencies giữa các phase
 
 - Phase 2, 3 cần Phase 1 (kiểm thử khói, migrate, module đã tách).
@@ -291,6 +315,10 @@
 | 20A. Ôn Tập Trung Band 4–5 (Engine · Writing Ref · Unit 1–4) | ✅ Done (`v1.66.0`) | 4 | 4 | 100% |
 | 20B. Ôn Tập Trung Band 4–5 (Seed Data Unit 5–10) | ✅ Done (`v1.67.0`) | 3 | 3 | 100% |
 | 21. Nâng Cấp Bố Cục & Thiết Kế Notion Light Bento | ✅ Done (`v1.68.0`) | 4 | 4 | 100% |
+| 22. Sửa Lỗi Tester (Đồng Bộ Nhân Vật · Hợp Đồng JSON · Studio Hình Nền) | ✅ Done (`v1.69.0`) | 6 | 6 | 100% |
+| 23A. Kinh Tế RPG, Điểm Danh, Túi/Cửa Hàng Mới & Linh Thú (5 Bộ Asset) | ✅ Done (`v1.70.0`) | 6 | 6 | 100% |
+| 23B. Đấu Trường Chiến Đấu Linh Thú PvP 2 Người (WebRTC QR + AI) | ✅ Done (`v1.71.0`) | 4 | 4 | 100% |
+| 23C. Mở Rộng 20 Loài Linh Thú & PetDex | ✅ Done (`v1.72.0`) | 3 | 3 | 100% |
 
 ---
 
