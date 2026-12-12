@@ -100,4 +100,4 @@ Chờ người học thử nghiệm khóa Ôn Tập Trung Band 4–5 (10 Units) 
 - Câu hỏi mở chưa xác nhận: Band mục tiêu, Academic/General, giờ/ngày, ngày thi (không chặn Phase 1).
 
 ## Next Action
-**Hoàn tất trọn bộ Phase 23A + 23B + 23C (`v1.72.0` · `ielts-v115` · 20/20 Linh Thú = 80 sprite pixel-art + 60 kỹ năng riêng + 4 nền cảnh + Kinh tế RPG + Điểm danh 7 ngày + Bảo mật Donate SHA-256 + Đấu trường PvP 2 người WebRTC QR & AI). Sẵn sàng đẩy lên `main` khi người học xác nhận.**
+**Phase 24A (`v1.73.0` · `ielts-v117`) đã hoàn tất (`tests/phase24a.mjs` 5/5 + 3 bộ cũ PASS 31/31). Sẵn sàng đẩy lên `main` hoặc tiếp tục sang Phase 24B (Obfuscate build production).**

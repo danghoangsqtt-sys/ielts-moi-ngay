@@ -11,6 +11,7 @@ import {
 import {
   createPvpSession, renderQrDataUrl, roomJoinUrl, readJoinCodeFromHash,
 } from './pet-pvp-net.js';
+import { setDictLocked } from './dict.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -39,6 +40,7 @@ export async function openPetPvpArena(ctx) {
 
   const cleanup = () => {
     closed = true;
+    setDictLocked(false);
     clearInterval(roundTimer);
     clearTimeout(aiTimer);
     try { netSession?.destroy(); } catch {}
@@ -53,6 +55,7 @@ export async function openPetPvpArena(ctx) {
 
   // === 1. MÀN HÌNH SẢNH ĐẤU TRƯỜNG (LOBBY) ===
   const renderLobby = (prefillCode = '') => {
+    setDictLocked(false);
     clearInterval(roundTimer);
     clearTimeout(aiTimer);
     try { netSession?.destroy(); } catch {}
@@ -222,6 +225,8 @@ export async function openPetPvpArena(ctx) {
 
   // === 3. SÀN ĐẤU 2D TRỰC TIẾP (MONSTER BATTLE) ===
   const startMatch = ({ mode, p1, p2, deck, setMsgHandler }) => {
+    // Khóa cứng Từ điển trong suốt trận Chiến Đấu Linh Thú PvP!
+    setDictLocked(true, '🔒 Không được tra từ điển khi đang Chiến Đấu Linh Thú!');
     let roundIdx = 0;
     let myAns = null;
     let oppAns = null;
@@ -381,6 +386,7 @@ export async function openPetPvpArena(ctx) {
     };
 
     const finishMatch = async () => {
+      setDictLocked(false);
       clearInterval(roundTimer);
       clearTimeout(aiTimer);
       const won = p1.hp > p2.hp || (p1.hp === p2.hp && totalCorrect >= Math.ceil(deck.length / 2));

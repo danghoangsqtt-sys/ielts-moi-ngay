@@ -1,0 +1,18 @@
+BẢN QUYỀN THƯƠNG MẠI ĐỘC QUYỀN — PROPRIETARY COMMERCIAL LICENSE
+================================================================
+
+Sản phẩm: IELTS Mỗi Ngày (Web App / PWA)
+Chủ sở hữu bản quyền: Lê Bá Đăng Hoàng · DHsystem
+Mã định danh bản quyền: DHSYS-LBDH-2026-IMND-7F3A9C
+Liên hệ: 0344.851.713
+© 2026 Lê Bá Đăng Hoàng · DHsystem. Bảo lưu mọi quyền (All Rights Reserved).
+
+ĐIỀU KHOẢN BẢO VỆ QUYỀN THƯƠNG MẠI:
+1. Toàn bộ mã nguồn, giao diện, cơ sở dữ liệu bài học, hình ảnh Linh Thú pixel-art,
+   nền cảnh, âm thanh, thuật toán SRS và thiết kế game thuộc quyền sở hữu độc quyền
+   của Lê Bá Đăng Hoàng · DHsystem.
+2. NGHIÊM CẤM mọi hành vi sao chép, nhân bản (clone), cào dữ liệu (scraping),
+   dịch ngược (reverse engineering), phát tán lại hoặc khai thác thương mại dưới
+   bất kỳ hình thức nào nếu không có văn bản chấp thuận từ chủ sở hữu.
+3. Người học được cấp quyền sử dụng cá nhân miễn phí trên tên miền chính thức của
+   IELTS Mỗi Ngày. Mọi hành vi vi phạm bản quyền sẽ bị xử lý theo quy định pháp luật.

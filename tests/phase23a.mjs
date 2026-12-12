@@ -115,8 +115,8 @@ test('23A.3 petDisplayInfo mở khóa kỹ năng theo Lv, EXP khó hơn, Thiện
   ok(PET_ITEMS.revive_amulet && PET_ITEMS.revive_amulet.effect.revive, 'Phải có vật phẩm Trường Sinh Linh Giá');
 });
 
-test('23A.6 Đồng bộ APP_VERSION (1.72.1), SW (ielts-v116), Trứng giá siêu cao & Bảo mật Donate SHA-256 + CSP', () => {
-  eq(APP_VERSION, '1.72.1', 'APP_VERSION');
+test('23A.6 Đồng bộ APP_VERSION (1.73.0), SW (ielts-v117), Trứng giá siêu cao & Bảo mật Donate SHA-256 + CSP', () => {
+  eq(APP_VERSION, '1.73.0', 'APP_VERSION');
   eq(ASSET_CACHE, 'ielts-assets-v10', 'ASSET_CACHE');
   ok(!PET_ITEMS.egg_choice, 'Không còn Trứng tự chọn');
   eq(PET_ITEMS.egg_mystery.price, 2500, 'Trứng bí ẩn giá siêu cao 2500 vàng');
@@ -137,7 +137,7 @@ test('23A.6 Đồng bộ APP_VERSION (1.72.1), SW (ielts-v116), Trứng giá si�
   ok(vj.includes('Content-Security-Policy') && vj.includes('X-Frame-Options') && vj.includes('Strict-Transport-Security'), 'vercel.json phải có đủ CSP/HSTS/X-Frame-Options');
 
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  ok(sw.includes("const VERSION = 'ielts-v116'"), 'sw.js phải là ielts-v116');
+  ok(sw.includes("const VERSION = 'ielts-v117'"), 'sw.js phải là ielts-v117');
   ok(sw.includes("const ASSET_CACHE = 'ielts-assets-v10'"), 'sw.js ASSET_CACHE phải khớp');
   for (const mod of ['./js/pet-data.js', './js/pet-engine.js', './js/donate-guard.js', './js/checkin-shop.js', './js/pet-widget.js', './img/donate-qr.jpg']) {
     ok(sw.includes(mod), `sw.js thiếu ${mod}`);

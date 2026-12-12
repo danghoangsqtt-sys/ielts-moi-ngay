@@ -9,7 +9,7 @@ import {
   NEURAL_VOICES, DEFAULT_VOICE_BY_ACCENT,
 } from './js/balance.js';
 import { $, esc, DAY, pad, dstr, sod, parseDay, shuffle, norm, fb, wordsOf, seededShuffle, toast, download, pic, spk, setHapticEnabled, haptic } from './js/utils.js';
-import { all, get, put, putMany, delMany, clearStore, getMeta, setMeta, updateMeta, settings, remindTimesOf } from './js/db.js';
+import { all, get, put, putMany, delMany, clearStore, getMeta, setMeta, updateMeta, settings, remindTimesOf, onMetaWrite } from './js/db.js';
 import { migrate, bankKey } from './js/migrate.js';
 import { AUTHOR, aboutHtml, printBanner } from './js/about.js';
 import { setSpeechSettings, speak, stopSpeech, prefetchSpeech, speakDialog, speechStatus, SR, recognize, recorder, beep, SR_NOTE } from './js/speech.js';
@@ -21,6 +21,8 @@ import { openCheckinModal, renderRpgBag, renderRpgShop } from './js/checkin-shop
 import { mountPetHabitatCard } from './js/pet-widget.js';
 import { openPetPvpArena } from './js/pet-pvp-ui.js';
 import { readJoinCodeFromHash } from './js/pet-pvp-net.js';
+import { initFrontendGuard } from './js/guard-ui.js';
+import { recordSeal, verifyAndHealProtectedData, checkClockIntegrity } from './js/anti-cheat.js';
 import { cardId, rungOf, schedule, ivLabel, strength, meter, markWeak, markRight, toggleHard, weightedPick, queueInfo, updateBadge, importLesson, parseQuick, exportBackup, restoreBackup, findTerm, buildExercise, exerciseHTML } from './js/srs.js';
 import { icsFile, gcalLink, enableNotifications, testNotification, pinLockVocab, refreshSlotNotification, enableWebPush, disableWebPush, syncWebPushTimes, testWebPush, registerSWUpdate } from './js/reminders.js';
 import { autoFeed as feedVocab, feedInfo as vocabFeedInfo } from './js/vocab-feed.js';
@@ -3604,6 +3606,16 @@ async function boot() {
   try { await navigator.storage?.persist?.(); } catch { }
   await migrate(); // nâng cấp cấu trúc dữ liệu cũ theo schemaVersion (idempotent)
   S = await settings(); setSpeechSettings(S); setHapticEnabled(S.haptic !== false);
+  // Phase 24A: Bảo vệ bản quyền, chống chụp/sao chép, Domain Lock & Anti-Cheat IndexedDB
+  const guard = initFrontendGuard({ userLabel: S.profileName || '', toast });
+  if (!guard.ok) return;
+  const acRes = await verifyAndHealProtectedData().catch(() => ({ ok: true, healedKeys: [] }));
+  if (!acRes.ok) {
+    setTimeout(() => toast(`🛡️ Phát hiện chỉnh sửa dữ liệu trái phép (${acRes.healedKeys.join(', ')}). Đã khôi phục bản hợp lệ gần nhất!`, 5000), 1200);
+  }
+  const clkRes = await checkClockIntegrity().catch(() => ({ ok: true }));
+  if (!clkRes.ok) setTimeout(() => toast(`⏰ ${clkRes.reason}`, 4500), 1800);
+  onMetaWrite((k, v) => { recordSeal(k, v).catch(() => {}); });
   if (!(await getMeta('seeded', false)) || !(await getMeta('sampleV2', false))) {
     try { const r = await fetch('./data/sample-lesson.json'); await importLesson(await r.json()); } catch (e) { console.warn('Không tải được bài mẫu', e); }
     await setMeta('seeded', true); await setMeta('sampleV2', true);

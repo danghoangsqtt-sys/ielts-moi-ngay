@@ -241,6 +241,25 @@ async function pushHistory(q) {
   await setMeta('dictHistory', next);
 }
 
+let dictLocked = false;
+let dictLockReason = '';
+
+export function isDictLocked() { return dictLocked; }
+
+export function setDictLocked(locked, reason = '🔒 Không được tra từ điển khi đang Chiến Đấu Linh Thú!') {
+  dictLocked = !!locked;
+  dictLockReason = locked ? reason : '';
+  if (dictLocked) closeDict();
+  if (typeof document !== 'undefined') {
+    const btn = document.getElementById('dictBtn');
+    if (btn) {
+      btn.classList.toggle('is-locked', dictLocked);
+      btn.setAttribute('aria-disabled', dictLocked ? 'true' : 'false');
+      btn.title = dictLocked ? dictLockReason : 'Từ điển Anh ↔ Việt (Ctrl+K)';
+    }
+  }
+}
+
 export function closeDict() {
   if (activeRoot) {
     activeRoot.remove();
@@ -249,10 +268,14 @@ export function closeDict() {
 }
 
 export async function openDict({ initialQuery = '', onSaved } = {}) {
+  if (dictLocked) {
+    toast(dictLockReason || '🔒 Không được tra từ điển khi đang Chiến Đấu Linh Thú!', 2600);
+    return;
+  }
   closeDict();
 
   const root = document.createElement('div');
-  root.className = 'dict-overlay';
+  root.className = 'dict-overlay dict-floating';
   root.id = 'dictOverlay';
   root.innerHTML = `
   <div class="dict-shell">
@@ -262,6 +285,7 @@ export async function openDict({ initialQuery = '', onSaved } = {}) {
         <input type="search" id="dictInput" autocomplete="off" spellcheck="false" placeholder="Nhập từ hoặc cụm từ để tra cứu…" value="${esc(initialQuery)}">
         <button type="button" class="dict-go" id="dictGoBtn" aria-label="Tra cứu">🔍</button>
       </div>
+      <button type="button" class="wp-x" id="dictMiniBtn" title="Thu gọn / Mở rộng" aria-label="Thu gọn">–</button>
       <button type="button" class="wp-x" id="dictCloseBtn" aria-label="Đóng từ điển">✕</button>
     </div>
 
@@ -494,6 +518,10 @@ export async function openDict({ initialQuery = '', onSaved } = {}) {
   }
 
   $r('#dictCloseBtn').onclick = () => closeDict();
+  $r('#dictMiniBtn').onclick = () => {
+    const mini = root.classList.toggle('is-minimized');
+    $r('#dictMiniBtn').textContent = mini ? '⤢' : '–';
+  };
   $r('#dictDirBtn').onclick = () => {
     const order = ['auto', 'en', 'vi'];
     dir = order[(order.indexOf(dir) + 1) % order.length];
