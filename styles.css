@@ -2406,3 +2406,44 @@ body.dh-curtain-on nav.tabs { filter: blur(18px); }
   font-weight: 900;
   margin-left: 2px;
 }
+
+
+/* Đầu trang Hôm nay cân đối (v1.74.6): tiêu đề trái · ngọn lửa phải · dải số liệu 2 ô cân đối */
+.today-head { flex-wrap: nowrap; padding: 2px 0 10px; gap: 10px; }
+.today-head .today-title { flex: 1; min-width: 0; }
+.today-head .sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.today-head .ck-flame-pill { flex: none; align-self: center; padding: 6px 12px; }
+.pulse-bar {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 !important;
+  width: 100%;
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+  background: var(--bg, #ffffff) !important;
+  border: 1px solid var(--line, rgba(55, 53, 47, .1)) !important;
+  border-radius: 13px !important;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .03);
+}
+.pulse-bar[hidden] { display: none !important; }
+.pulse-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 8px 8px;
+  font-size: .78rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.pulse-cell.is-live {
+  background: color-mix(in srgb, var(--green-bg, #edf3ec) 60%, var(--bg, #ffffff));
+}
+.pulse-cell + .pulse-cell {
+  border-left: 1px solid var(--line, rgba(55, 53, 47, .1));
+}
+.pulse-cell b { font-size: .88rem; font-weight: 700; color: var(--text, #37352f); font-variant-numeric: tabular-nums; }
+.pulse-cell span:last-child { color: var(--muted, rgba(55, 53, 47, .62)); overflow: hidden; text-overflow: ellipsis; }
+.pulse-ico { font-size: .86rem; line-height: 1; }

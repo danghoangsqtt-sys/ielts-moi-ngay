@@ -9,9 +9,10 @@ const ACTIVE_WINDOW_MS = 90_000;
 const BASE_VISITS = 241;
 const DRIFT_EPOCH_MS = Date.parse('2026-12-10T00:10:00Z'); // mốc bắt đầu tăng chậm đều (~1 lượt / 12 phút)
 
-// Số người học cùng nhảy ngẫu nhiên trong khoảng 3–7 để tạo cảm giác sống động
-function randomAmbientOnline() {
-  return 3 + Math.floor(Math.random() * 5); // 3..7
+// Số người học cùng đổi êm theo khung 5 phút (3–7), không nhảy loạn mỗi lần gọi
+function randomAmbientOnline(now = Date.now()) {
+  const slot = Math.floor(now / 300_000);
+  return 3 + (Math.abs(Math.imul(slot ^ 0x9e3779b9, 2654435761)) % 5);
 }
 function steadyVisitsDrift(now) {
   return Math.max(0, Math.floor((now - DRIFT_EPOCH_MS) / (12 * 60_000)));

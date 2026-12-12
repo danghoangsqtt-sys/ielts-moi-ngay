@@ -6,15 +6,18 @@ const HEARTBEAT_MS = 35_000;
 const CACHE_KEY = 'ielts_pulse_v1';
 const SID_KEY = 'ielts_sid';
 const VISITED_KEY = 'ielts_visited';
+const BASE_VISITS = 241;
 
 let state = loadCache();
 let timer = null;
 let listeners = [];
 let disabled = false;
 
-const BASE_VISITS = 241;
-function ambientOnline() {
-  return 3 + Math.floor(Math.random() * 5); // 3..7 ngẫu nhiên
+// Số người học cùng đổi êm theo khung 5 phút (không nhảy loạn mỗi lần tải trang)
+function ambientOnline(now = Date.now()) {
+  const slot = Math.floor(now / 300_000);
+  const h = Math.abs(Math.imul(slot ^ 0x9e3779b9, 2654435761)) % 5;
+  return 3 + h; // 3..7, ổn định trong 5 phút
 }
 
 function loadCache() {
@@ -56,14 +59,9 @@ const fmt = (n) => Number(n || 0).toLocaleString('vi-VN');
 
 export function pulseBarHTML() {
   if (!state || !state.visits) return '<div class="pulse-bar" id="pulseBar" hidden></div>';
-  const liveText = state.online >= 2
-    ? `<b>${fmt(state.online)}</b> người đang học cùng bạn`
-    : 'Cộng đồng <b>IELTS Mỗi Ngày</b>';
   return `<div class="pulse-bar" id="pulseBar" role="status" aria-live="polite">
-    <span class="pulse-dot" aria-hidden="true"></span>
-    <span>${liveText}</span>
-    <span class="pulse-sep" aria-hidden="true">·</span>
-    <span class="muted"><b>${fmt(state.visits)}</b> lượt truy cập</span>
+    <div class="pulse-cell is-live"><span class="pulse-dot" aria-hidden="true"></span><b>${fmt(state.online)}</b><span>đang học cùng</span></div>
+    <div class="pulse-cell"><span class="pulse-ico" aria-hidden="true">👥</span><b>${fmt(state.visits)}</b><span>lượt truy cập</span></div>
   </div>`;
 }
 
