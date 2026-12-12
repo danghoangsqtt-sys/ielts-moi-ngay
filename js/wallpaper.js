@@ -649,6 +649,10 @@ export async function openWallpaperWizard({ onChange } = {}) {
       </div>
     </div>`;
 
+    // Phase 22.5: khung mô phỏng co theo chiều cao còn lại sau khối điều khiển (không đè ô lựa chọn)
+    const ctrlEl = root.querySelector('.wp-ctrl');
+    if (ctrlEl) root.style.setProperty('--wp-ctrl-h', `${Math.ceil(ctrlEl.getBoundingClientRect().height)}px`);
+
     const cv = root.querySelector('#wpPrevCanvas');
     await renderWallpaperCanvas(cv, cfg, cards, bgImg, false);
 

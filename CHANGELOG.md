@@ -2,6 +2,16 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.69.0 · 2026-12-12
+- **Phase 22 · Sửa lỗi từ tester (`js/rank-sync.js` mới, `js/weekplan.js`, `app.js`, `js/wallpaper.js`, `styles.css`, `sw.js`)**:
+  - **Kiểm tra đầu vào đặt bậc nhân vật**: Band ước tính 5.5 → nhân vật lên thẳng **Bậc 7 · Kiếm thánh đa ngữ** (bậc cao nhất có Band ≤ kết quả, chỉ nâng không hạ). 7 chỉ số STAT đồng bộ theo band từng kỹ năng (mạnh ~90, yếu ~10) nên chỉ số thấp nhất trùng "Trọng tâm". Người đã làm kiểm tra trước bản này được đặt bậc bù 1 lần kèm hộp **"Nhân vật thức tỉnh"**.
+  - **Thi thử cộng chỉ số**: mỗi phần Từ vựng/Ngữ pháp/Đọc/Nghe cộng tới 12 điểm theo % đúng, trần 15 điểm/kỹ năng/ngày (chống cày); màn hình kết quả hiện số điểm vừa cộng.
+  - **Thẻ nhân vật thống nhất Band**: thêm dòng "🧭 Ước tính kiểm tra: Band X (ngày)" hoặc gợi ý làm Kiểm tra đầu vào; báo cáo gửi AI dùng số liệu đã đồng bộ.
+  - **Hợp đồng JSON cho mọi AI**: báo cáo tự kèm khối "LUẬT TRẢ VỀ JSON" sinh từ mã nguồn (mã kỹ năng, 13 chỉ số + trần `need`, 4 độ khó, cấu trúc `lessons`, ví dụ hợp lệ theo trọng tâm người học) + nút **"📜 Chỉ sao chép luật JSON"**.
+  - **Nhập kế hoạch tuần thông minh**: tự lọc khối JSON trong câu trả lời của AI, tự sửa lỗi phổ biến (`medium`→`vua`, `hard`→`kho`, `writing_words`→`words`, `need` vượt trần, `week` sai), `lessons` dạng chuỗi "Unit N" → nút **"📘 Học Unit N · Band 4–5"**; báo **tất cả** lỗi cùng lúc + nút **"📋 Sao chép lỗi để gửi lại AI"**.
+  - **Studio Hình nền**: sửa ô lựa chọn bị khung mô phỏng đè (flex co khối điều khiển); khung điện thoại tự co theo chiều cao màn hình — đã kiểm tra `360×640`, `412×892`, `768×1024` × 6 bước.
+  - Kiểm thử mới `tests/phase22.mjs` (13/13) + 4 bộ cũ PASS; SW `ielts-v108`.
+
 ## 1.68.2 · 2026-12-11
 - **Tái thiết kế trang Ôn tập dễ hiểu 100% & sửa quy luật 4 nút chấm SRS (`js/srs.js`, `js/vocab-card.js`, `app.js`, `styles.css`, `sw.js`)**:
   - **Sửa lỗi trùng thời gian 4 nút chấm**: Trên thẻ mới, nút **`Khó`** giờ hẹn **`5 phút`** thay vì trùng `1 phút` với nút **`Quên`** → cả 4 nút luôn tăng dần rạch ròi (`Quên 1 phút` · `Khó 5 phút` · `Được 10 phút` · `Dễ 3 ngày`), tô màu phân cấp 4 sắc thái rõ ràng (đỏ · cam · xanh dương · xanh lá), bố cục 2×2 trên điện thoại / 4 cột trên máy tính kèm hộp **`❓ Quy luật 4 nút`** giải thích dễ hiểu bằng tiếng Việt.
