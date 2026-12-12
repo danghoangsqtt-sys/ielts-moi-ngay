@@ -2312,32 +2312,3 @@ body.dh-curtain-on nav.tabs { filter: blur(18px); }
 }
 
 
-/* Chữ bản quyền to chéo ở chính giữa màn hình (mờ tinh tế ~7.5%, dính rõ khi chụp màn hình) */
-.dh-watermark-center {
-  position: fixed;
-  inset: 0;
-  z-index: 9991;
-  pointer-events: none;
-  user-select: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  transform: rotate(-24deg);
-  opacity: .075;
-  color: #0f172a;
-}
-.dh-wm-big {
-  font-size: clamp(2.2rem, 11vw, 5.2rem);
-  font-weight: 900;
-  letter-spacing: .08em;
-  line-height: 1.05;
-  white-space: nowrap;
-}
-.dh-wm-sub {
-  font-size: clamp(.85rem, 3.6vw, 1.5rem);
-  font-weight: 800;
-  letter-spacing: .04em;
-  margin-top: 6px;
-}
