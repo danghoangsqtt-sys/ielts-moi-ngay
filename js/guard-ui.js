@@ -18,15 +18,15 @@ function isEditableTarget(target) {
   return !!target.closest('input, textarea, select, [contenteditable="true"], [data-allow-copy="1"]');
 }
 
-// Tạo lớp thủy vân bản quyền siêu mờ + chữ bản quyền to chéo ở chính giữa màn hình
+// Tạo lớp thủy vân bản quyền siêu mờ nhẹ nhàng (không gây khó chịu khi đọc bài)
 export function mountWatermark(userLabel = '') {
   if (typeof document === 'undefined') return;
   document.getElementById('dhWatermark')?.remove();
   document.getElementById('dhWatermarkCenter')?.remove();
   const tag = userLabel ? `© DHsystem · ${userLabel}` : '© DHsystem · IELTS Mỗi Ngày';
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200">
-    <text x="16" y="110" transform="rotate(-24 160 100)" fill="#0f172a" fill-opacity="0.032"
-      font-family="system-ui,sans-serif" font-size="13" font-weight="700">${tag.replace(/[<>&"]/g, '')}</text>
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240">
+    <text x="20" y="120" transform="rotate(-24 180 120)" fill="#0f172a" fill-opacity="0.016"
+      font-family="system-ui,sans-serif" font-size="12" font-weight="600">${tag.replace(/[<>&"]/g, '')}</text>
   </svg>`;
   const el = document.createElement('div');
   el.id = 'dhWatermark';
@@ -34,14 +34,6 @@ export function mountWatermark(userLabel = '') {
   el.setAttribute('aria-hidden', 'true');
   el.style.backgroundImage = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
   document.body.appendChild(el);
-
-  // Chữ bản quyền to chéo giữa màn hình (mờ ~7% không mỏi mắt, chụp màn hình là dính rõ ngay!)
-  const center = document.createElement('div');
-  center.id = 'dhWatermarkCenter';
-  center.className = 'dh-watermark-center';
-  center.setAttribute('aria-hidden', 'true');
-  center.innerHTML = `<div class="dh-wm-big">IELTS MỖI NGÀY</div><div class="dh-wm-sub">© DHsystem · Bản quyền Lê Bá Đăng Hoàng</div>`;
-  document.body.appendChild(center);
 }
 
 // Màn che bảo mật tức thì khi mất focus / mở công cụ chụp màn hình (Privacy Curtain)
