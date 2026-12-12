@@ -2312,3 +2312,50 @@ body.dh-curtain-on nav.tabs { filter: blur(18px); }
 }
 
 
+
+
+/* Trang Loading mượt khi vào Game 3D (Thế giới 3D & Thủ Thành 3D · v1.74.3) */
+.g3d-loading {
+  min-height: 62dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.g3d-load-card {
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+  padding: 24px 20px;
+  border-radius: 20px;
+  background: var(--card, #fff);
+  border: 1.5px solid var(--border, #e2e8f0);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, .08);
+}
+.g3d-load-img {
+  width: 150px;
+  height: auto;
+  border-radius: 14px;
+  display: block;
+  margin: 0 auto 12px;
+}
+.g3d-load-title { font-weight: 800; font-size: 1.02rem; color: #0f172a; margin-bottom: 4px; }
+.g3d-load-sub { font-size: .82rem; color: #64748b; margin-bottom: 14px; }
+.g3d-load-bar {
+  height: 7px;
+  border-radius: 99px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+.g3d-load-bar i {
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6, #f59e0b);
+  animation: g3dLoadSlide 1.2s ease-in-out infinite;
+}
+@keyframes g3dLoadSlide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(250%); }
+}

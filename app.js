@@ -595,53 +595,79 @@ async function viewGames(el) {
   if (state.sub === 'band45' || state.sub === 'sprint') {
     return go('library', 'band45', 'Ôn Tập Trung Band 4–5');
   }
+  const gameLoadHTML = (em, title, sub) => `
+    <div class="g3d-loading">
+      <div class="g3d-load-card">
+        <img class="g3d-load-img" src="./img/splash-loop.webp" alt="" />
+        <div class="g3d-load-title">${em} ${title}</div>
+        <div class="g3d-load-sub">${sub}</div>
+        <div class="g3d-load-bar"><i></i></div>
+      </div>
+    </div>`;
+
   if (state.sub === 'w3d') {
-    W3D ||= await import('./js/world3d.js');
-    return W3D.mountWorld3d(el, {
-      getCards: async () => (await all('cards')).filter((c) => c.type !== 'grammar'),
-      getRank: () => RANK,
-      getHero: () => hero(),
-      getWallet: () => wallet(),
-      spendGold: (n) => spend('gold', n),
-      rewardBattle: async ({ sk, exp, gold, logKind }) => {
-        if (logKind) { await tally('games'); await bump(logKind); }
-        if (gold > 0) await earn(gold);
-        if (exp > 0) await award(sk || 'voc', exp, 'Phiêu lưu 3D');
-      },
-      loseBattle: ({ sk, exp }) => loseExp(sk, exp),
-      onWrongCard: (c) => markWeak(c),
-      celebrate: (o) => celebrate(o),
-      goBack: () => go('games'),
-      goTab: (tab) => go(tab),
-      fail: (msg) => { toast(msg, 3500); go('games'); },
-    });
+    el.innerHTML = gameLoadHTML('⚔️', 'Đang vào Thế Giới Phiêu Lưu 3D', 'Đang nạp bản đồ, nhân vật & quái vật 3D…');
+    try {
+      W3D ||= await import('./js/world3d.js');
+      return await W3D.mountWorld3d(el, {
+        getCards: async () => (await all('cards')).filter((c) => c.type !== 'grammar'),
+        getRank: () => RANK,
+        getHero: () => hero(),
+        getWallet: () => wallet(),
+        spendGold: (n) => spend('gold', n),
+        rewardBattle: async ({ sk, exp, gold, logKind }) => {
+          if (logKind) { await tally('games'); await bump(logKind); }
+          if (gold > 0) await earn(gold);
+          if (exp > 0) await award(sk || 'voc', exp, 'Phiêu lưu 3D');
+        },
+        loseBattle: ({ sk, exp }) => loseExp(sk, exp),
+        onWrongCard: (c) => markWeak(c),
+        celebrate: (o) => celebrate(o),
+        goBack: () => go('games'),
+        goTab: (tab) => go(tab),
+        fail: (msg) => { toast(msg, 3500); go('games'); },
+      });
+    } catch (err) {
+      el.innerHTML = `<div class="g3d-loading"><div class="g3d-load-card"><div style="font-size:2rem">⚠️</div><div class="g3d-load-title">Không tải được Thế giới 3D</div><div class="g3d-load-sub">${esc(err?.message || 'Lỗi nạp mô-đun 3D')}</div><button class="btn primary" id="retryG3d" style="margin-top:12px">Thử lại</button> <button class="btn" id="backG3d" style="margin-top:12px">Quay lại</button></div></div>`;
+      $('#retryG3d').onclick = () => render();
+      $('#backG3d').onclick = () => go('games');
+      return;
+    }
   }
   if (state.sub === 'td3d') {
-    TD3D ||= await import('./js/td3d.js');
-    const source = await getMeta('tdSource', '__weak');
-    const mapId = await getMeta('tdMap', 'meadow');
-    return TD3D.mountTd3d(el, {
-      source,
-      mapId,
-      onMapChange: (id) => setMeta('tdMap', id),
-      getCards: async () => (await all('cards')).filter((c) => c.type !== 'grammar'),
-      onWrongCard: (c) => markWeak(c),
-      onFinish: async ({ won, correct, ratio, bySk }) => {
-        if (!correct || ratio <= 0) return 'Chưa đạt điều kiện thưởng (cần vượt ≥3 đợt hoặc thắng và có câu đúng).';
-        const L = (await getMeta('log', {}))[dstr()] || {};
-        const played = (L.games || 0) + (L.linked || 0);
-        const dim = played < GAME_FULL_PER_DAY ? 1 : played < 2 * GAME_FULL_PER_DAY ? 0.5 : 0;
-        await tally('games'); await bump('games');
-        const gold = Math.round((won ? 24 : 12) * ratio * dim);
-        const totalExp = Math.round((won ? 18 : 9) * ratio * dim);
-        if (gold > 0) await earn(gold);
-        const mainSk = Object.entries(bySk || {}).sort((a, b) => b[1] - a[1])[0]?.[0] || 'voc';
-        if (totalExp > 0) await award(mainSk, totalExp, 'Thủ Thành 3D');
-        return dim === 0 ? 'Hôm nay đã chơi đủ lượt thưởng — đã ghi nhận tiến độ.' : `+${gold} 🪙 · +${totalExp} EXP`;
-      },
-      goBack: () => go('games'),
-      fail: (msg) => { toast(msg, 3500); go('games'); },
-    });
+    el.innerHTML = gameLoadHTML('🏰', 'Đang vào Thủ Thành Ngôn Ngữ 3D', 'Đang dựng pháo đài, trụ phép & đợt quái 3D…');
+    try {
+      TD3D ||= await import('./js/td3d.js');
+      const source = await getMeta('tdSource', '__weak');
+      const mapId = await getMeta('tdMap', 'meadow');
+      return await TD3D.mountTd3d(el, {
+        source,
+        mapId,
+        onMapChange: (id) => setMeta('tdMap', id),
+        getCards: async () => (await all('cards')).filter((c) => c.type !== 'grammar'),
+        onWrongCard: (c) => markWeak(c),
+        onFinish: async ({ won, correct, ratio, bySk }) => {
+          if (!correct || ratio <= 0) return 'Chưa đạt điều kiện thưởng (cần vượt ≥3 đợt hoặc thắng và có câu đúng).';
+          const L = (await getMeta('log', {}))[dstr()] || {};
+          const played = (L.games || 0) + (L.linked || 0);
+          const dim = played < GAME_FULL_PER_DAY ? 1 : played < 2 * GAME_FULL_PER_DAY ? 0.5 : 0;
+          await tally('games'); await bump('games');
+          const gold = Math.round((won ? 24 : 12) * ratio * dim);
+          const totalExp = Math.round((won ? 18 : 9) * ratio * dim);
+          if (gold > 0) await earn(gold);
+          const mainSk = Object.entries(bySk || {}).sort((a, b) => b[1] - a[1])[0]?.[0] || 'voc';
+          if (totalExp > 0) await award(mainSk, totalExp, 'Thủ Thành 3D');
+          return dim === 0 ? 'Hôm nay đã chơi đủ lượt thưởng — đã ghi nhận tiến độ.' : `+${gold} 🪙 · +${totalExp} EXP`;
+        },
+        goBack: () => go('games'),
+        fail: (msg) => { toast(msg, 3500); go('games'); },
+      });
+    } catch (err) {
+      el.innerHTML = `<div class="g3d-loading"><div class="g3d-load-card"><div style="font-size:2rem">⚠️</div><div class="g3d-load-title">Không tải được Thủ Thành 3D</div><div class="g3d-load-sub">${esc(err?.message || 'Lỗi nạp mô-đun 3D')}</div><button class="btn primary" id="retryG3d" style="margin-top:12px">Thử lại</button> <button class="btn" id="backG3d" style="margin-top:12px">Quay lại</button></div></div>`;
+      $('#retryG3d').onclick = () => render();
+      $('#backG3d').onclick = () => go('games');
+      return;
+    }
   }
   if (state.sub && game) return game.render(el);
   game = null;
