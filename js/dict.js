@@ -3,6 +3,7 @@ import { all, getMeta, setMeta } from './db.js';
 import { importLesson, updateBadge } from './srs.js';
 import { speak } from './speech.js';
 import { esc, norm, toast, haptic } from './utils.js';
+import { emitStudy } from './study-src.js';
 
 const HAS_VI = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
 const POS_VI_MAP = {
@@ -465,6 +466,7 @@ export async function openDict({ initialQuery = '', onSaved } = {}) {
           : { lesson: 'Từ điển đã lưu', vocab: [{ word: item.word, pos: item.pos || '', ipa: item.ipa || '', meaning: item.meaning, example: item.exEn || '', example_vi: item.exVi || '', usage: item.usage || '', level: item.level || '' }] };
         await importLesson(payload);
         savedSet.add(key);
+        emitStudy('dictSaved', 1, 'dict');
         b.classList.add('saved');
         b.textContent = '✓';
         haptic(12);
@@ -502,6 +504,20 @@ export async function openDict({ initialQuery = '', onSaved } = {}) {
     renderResults();
   }
 
+  // Phase 25A: đếm 1 lượt tra cứu khi người học dừng gõ ≥ 1,2 giây (mỗi từ chỉ tính 1 lần/lần mở)
+  const countedQueries = new Set();
+  let lookupTimer = null;
+  function countLookupLater(explicit) {
+    clearTimeout(lookupTimer);
+    const q = norm(curQuery);
+    if (q.length < 2 || countedQueries.has(q)) return;
+    lookupTimer = setTimeout(() => {
+      if (norm(curQuery) !== q || countedQueries.has(q) || !curResults.length) return;
+      countedQueries.add(q);
+      emitStudy('lookups', 1, 'dict');
+    }, explicit ? 0 : 1200);
+  }
+
   async function runSearch(explicit = false) {
     curQuery = input.value.trim();
     activeChip = 'all';
@@ -509,6 +525,7 @@ export async function openDict({ initialQuery = '', onSaved } = {}) {
     if (explicit) pushHistory(curQuery);
     curResults = searchPool(curQuery, dir, combinedPool());
     renderResults();
+    countLookupLater(explicit);
 
     const qn = norm(curQuery);
     const hasExact = curResults.some((r) => r.nw === qn || r.nm === qn);

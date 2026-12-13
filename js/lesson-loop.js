@@ -5,6 +5,7 @@
 // - Phát âm 3 mức 70% / 80% / 85% kèm checklist "Trước khi đọc" (3★)
 // - Thi vượt cấp chủ đề (≥85%) & Trình duyệt toàn bộ thẻ + Xuất CSV / TSV
 import { esc, norm, shuffle, toast, dstr } from './utils.js';
+import { emitStudy } from './study-src.js';
 import { getMeta, updateMeta } from './db.js';
 import { speak, stopSpeech, prefetchSpeech, SR, recognize, recorder } from './speech.js';
 import {
@@ -261,6 +262,7 @@ function runFlashMode(el, ctx) {
     if (!c) {
       return (async () => {
         await saveStars(ctx.lessonKey, { flash: 1 });
+        emitStudy('reviews', st.total, 'lesson');
         const paid = await rewardOncePerDay(ctx.lessonKey, 'flash', () => ctx.award('voc', 10, `Học thẻ · ${ctx.title}`));
         renderSummary(el, {
           icon: '🌟',
@@ -366,6 +368,8 @@ function runQuizMode(el, ctx, initialTier = null) {
       const pct = Math.round((st.score / Math.max(1, items.length)) * 100);
       const pass = pct >= 80;
       return (async () => {
+        emitStudy('reviews', items.length, 'lesson');
+        if (pass) emitStudy('linked', 1, 'lesson');
         let starsNow = (await getLessonStars(ctx.lessonKey)).quiz || 0;
         let paid = false;
         if (pass) {
@@ -502,6 +506,7 @@ function runDictMode(el, ctx, initialTier = null) {
       const pct = Math.round((st.score / Math.max(1, items.length)) * 100);
       const pass = pct >= 80;
       return (async () => {
+        emitStudy('reviews', items.length, 'lesson');
         let starsNow = (await getLessonStars(ctx.lessonKey)).dict || 0;
         let paid = false;
         if (pass) {

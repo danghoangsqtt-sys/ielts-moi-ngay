@@ -199,7 +199,7 @@ export function githubHeatmapHTML(log, streakN, { weeks = null } = {}) {
 
 // 3. Bảng Nhiệm vụ Game RPG (Ngày · Tuần · Tháng + Thanh mốc 5 Rương báu vật)
 function gameQuestCardHTML(item) {
-  const { q, val, done, rw, key, pts } = item;
+  const { q, val, done, rw, key, pts, src } = item;
   const v = Math.min(q.need, val || 0);
   const pct = Math.min(100, Math.round((v / Math.max(1, q.need)) * 100));
   const rewards = [
@@ -218,6 +218,7 @@ function gameQuestCardHTML(item) {
     <div class="grow" style="min-width:0">
       <div class="gq-title">${esc(q.t)}${rw.focus ? ' <span class="tag purple" style="font-size:.66rem">🎯 x1.5</span>' : ''}</div>
       <div class="gq-pbar"><i style="width:${pct}%"></i><span>${v}/${q.need}</span></div>
+      ${src ? `<div class="gq-src" title="Nguồn đã tính hôm nay">📍 ${esc(src)}</div>` : (q.h && !done ? `<div class="gq-src is-hint">${esc(q.h)}</div>` : '')}
       ${rewards ? `<div class="gq-rw">${rewards}</div>` : ''}
     </div>
     ${done
@@ -297,6 +298,6 @@ export function gameQuestBoardHTML({ tab = 'day', dailyItems, weeklyItems, month
       ${chalItems.map((it) => gameQuestCardHTML({ ...it, pts: 15 })).join('')}
     </div>` : ''}
 
-    <div class="muted gq-note">Ô chỉ tự đánh dấu khi bạn làm xong thật sự.</div>
+    <div class="muted gq-note">Ô tự đánh dấu khi bạn làm xong thật sự — học ở Ôn tập, Band 4–5 hay Kho bài đều được tính.</div>
   </section>`;
 }

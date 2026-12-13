@@ -298,6 +298,45 @@
 
 ---
 
+### Phase 25A: Nhiệm Vụ Linh Hoạt — "Học ở đâu trong app cũng tính" (`v1.75.0`)
+**Goal**: Gỡ ràng buộc nhiệm vụ gắn chặt với màn hình. Mọi nơi học trong app (Ôn tập, Ôn Tập Trung Band 4–5, Kho bài học theo bài, Từ điển, Pomodoro) đều cộng vào cùng bộ đếm kỹ năng; mỗi nhiệm vụ hiển thị nguồn đã tính.
+**Estimated Tasks**: 6 · **Dependencies**: `v1.74.7` (`ielts-v125`)
+**Source**: `docs/brainstorm/session-2026-12-13-flexible-quests.md` (D1–D4 đã chốt)
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 25A.1 | Bộ ghi học tập chung `recordStudy(kind, n, source)` + sổ nguồn `studySrc` theo ngày + cầu nối sự kiện `ielts:study` cho mô-đun độc lập | `bump()` cũ vẫn chạy (nguồn `core`); `studySrc[ngày][kind][source]` cộng dồn; sự kiện `window` `ielts:study` ghi đúng và gọi `checkQuests()` | M |
+| 25A.2 | Band 4–5 tính đúng kỹ năng | Từ vựng → `reviews` (số câu) + `linked` (khi đạt); Ngữ pháp → `grammar` (số câu đúng); Boss → `boss`/`bossPerfect` + `games`; trần thưởng vàng/EXP dùng bộ đếm riêng `b45` | M |
+| 25A.3 | Kho bài học theo bài (Thẻ 4 tầng, Bài tập 3 mức, Nghe viết) tính vào nhiệm vụ | `ctx.onStudy` trong `js/lesson-loop.js`: xong Thẻ → `reviews` += số thẻ; xong Bài tập → `reviews` += số câu (+`linked` khi đạt); xong Nghe viết → `reviews` += số câu | M |
+| 25A.4 | Từ điển & Pomodoro ghi nhận học tập | Tra từ → `lookups`; lưu từ vào kho → `dictSaved`; xong 1 phiên Pomodoro → `focus` += số phút (chuẩn bị cho nhiệm vụ 25B) | S |
+| 25A.5 | Giao diện Bảng Nhiệm vụ hiển thị nguồn & chữ "mọi nguồn" | Nhiệm vụ có dòng nguồn ví dụ "12/20 · 8 Band 4–5 · 4 Ôn tập"; tiêu đề "Ôn 20 lượt từ vựng", "Đúng 5 câu ngữ pháp" kèm gợi ý nơi học; không tràn ở 360px | M |
+| 25A.6 | Kiểm thử & phát hành `v1.75.0` | Bộ mới `tests/phase25a.mjs` PASS + 5 bộ cũ PASS; bump `APP_VERSION`, SW `ielts-v126`; chụp kiểm chứng trình duyệt 0 lỗi console | M |
+
+### Phase 25B: Ghi Nhận Tự Học Ngoài App Có Kiểm Chứng + Nhiệm Vụ "Học Tập Trung" (`v1.76.0`)
+**Goal**: Nút "＋ Ghi nhận tự học" cho học ngoài app (sách, PDF Band 4–5, YouTube, lớp học) với bằng chứng nhẹ theo loại + 3 câu kiểm tra nhanh; từ học ngoài thành thẻ SRS; trần 3 lần/ngày, vàng 50%, không tính Bảng xếp hạng; thêm nhiệm vụ "Học tập trung 25 phút" (Pomodoro).
+**Estimated Tasks**: 5 · **Dependencies**: Phase 25A (`v1.75.0`)
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 25B.1 | Modal "＋ Ghi nhận tự học" (loại kỹ năng, nguồn, số phút) | 6 loại: Từ vựng · Ngữ pháp · Nghe · Đọc · Viết · Nói; 5 nguồn (Sách, PDF, YouTube, Lớp học, Khác) | M |
+| 25B.2 | Bằng chứng theo loại + 3 câu kiểm tra | Từ vựng: ≥ 5 từ → thành thẻ SRS + 3 câu; Viết: đếm từ thật; Nghe/Đọc: tóm tắt ≥ 15 từ tiếng Anh; Ngữ pháp: 3 câu cùng chủ điểm; Nói: ghi âm 30s | L |
+| 25B.3 | Trần chống gian lận & ghi sổ | Tối đa 3 lần/ngày; vàng 50%; nguồn `self` không tính Bảng xếp hạng/Thi thử; có cộng Nhật ký cường độ học | M |
+| 25B.4 | Nhiệm vụ "Học tập trung 25 phút" | Đếm `focus` từ Pomodoro (kể cả khi học sách ngoài) | S |
+| 25B.5 | Kiểm thử & phát hành `v1.76.0` | `tests/phase25b.mjs` PASS + bộ cũ PASS | M |
+
+### Phase 25C: Nhiệm Vụ Tự Chọn Theo Mục Tiêu (`v1.77.0`)
+**Goal**: Mỗi ngày 5 nhiệm vụ cốt lõi theo điểm yếu + người học tự chọn thêm 5 + 1 lượt đổi/ngày; chế độ "Đang tập trung Band 4–5" ưu tiên gợi ý mục Band 4–5.
+**Estimated Tasks**: 4 · **Dependencies**: Phase 25A (`v1.75.0`)
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 25C.1 | 5 nhiệm vụ cốt lõi tự động theo kỹ năng yếu | Chọn theo STAT thấp nhất, ổn định trong ngày | M |
+| 25C.2 | Chọn thêm 5 nhiệm vụ + 1 lượt đổi/ngày | Lưu `questPick[ngày]`; không đổi nhiệm vụ đã xong | M |
+| 25C.3 | Chế độ "Đang tập trung Band 4–5" | Nút "Làm →" mở thẳng Unit Band 4–5 đang học | M |
+| 25C.4 | Kiểm thử & phát hành `v1.77.0` | `tests/phase25c.mjs` PASS + bộ cũ PASS | M |
+
+---
+
 ## Dependencies giữa các phase
 
 - Phase 2, 3 cần Phase 1 (kiểm thử khói, migrate, module đã tách).
@@ -330,6 +369,9 @@
 | 23C. Mở Rộng 20 Loài Linh Thú & PetDex | ✅ Done (`v1.72.0`) | 3 | 3 | 100% |
 | 24A. Bảo Vệ Bản Quyền, Chống Chụp/Bot, Anti-Cheat & Từ Điển Nổi (Khóa PvP) | ✅ Done (`v1.73.0`) | 5 | 5 | 100% |
 | 24B. Đóng Gói Obfuscate Frontend Production | ✅ Done (`v1.74.0`) | 2 | 2 | 100% |
+| 25A. Nhiệm Vụ Linh Hoạt — Học Ở Đâu Trong App Cũng Tính | ✅ Done (`v1.75.0`) | 6 | 6 | 100% |
+| 25B. Ghi Nhận Tự Học Ngoài App + Học Tập Trung | ⏳ Pending (`v1.76.0`) | 5 | 0 | 0% |
+| 25C. Nhiệm Vụ Tự Chọn Theo Mục Tiêu | ⏳ Pending (`v1.77.0`) | 4 | 0 | 0% |
 
 ---
 
@@ -340,5 +382,5 @@
 
 ## Notes
 - Created: 2026-12-07
-- Last Updated: 2026-12-11
+- Last Updated: 2026-12-13
 - Mỗi task xong: tăng `VERSION` trong `sw.js`, cập nhật SPEC/PLAN và bảng này.
