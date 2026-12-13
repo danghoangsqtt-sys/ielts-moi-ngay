@@ -309,6 +309,11 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - v1.83.1: các đoạn đường xếp độ cao lệch 6 mm (hết nhấp nháy ở chỗ giao nhau), camera near 1 m, vùng bóng đổ chỉ dời khi nhân vật đi xa > 8 m.
 - Sổ tay hoang dã: `meta.wildDex` ghi ngày gặp lần đầu từng loài, trận gặp loài mới hiện "🆕 Loài mới! · Sổ tay x/30". Chỉ ghi nhận, không cộng điểm.
 
+### 4.34 Vào trong nhà & sửa nước hồ (v1.84.0)
+- 5 ngôi nhà vào được (`js/pet-world-interior.js`): Nhà của bạn, Thư viện làng, Nhà nghỉ, Kho nông trại, Chuồng ngủ heo. Phòng dựng tại `INTERIOR_ORIGIN` (0, 170), 3 tường + mặt trước mở về camera, sàn gỗ, đèn ấm, đồ đạc low-poly. Đứng trong bán kính `r + 1.5` quanh nhà → nút 🚪 Vào nhà (Trạm Linh Thú giữ nút Khám như cũ). Trong phòng: giới hạn đi lại & vật cản riêng, camera gần hơn; thảm cửa → Ra ngoài (về chỗ đã đứng). Bấm thanh đi nhanh cũng tự ra khỏi nhà.
+- Đồ vật tương tác: Ngủ (đổi ngày ↔ đêm), Đọc sách (3 câu từ vựng, mỗi câu đúng +6 EXP Linh Thú và tính lượt học), Rương / Kho hạt (bảng nông trại), Bếp lò (tab nấu ăn), Ổ rơm (bảng chuồng heo). Không có hành động nào tự cộng điểm.
+- Nước hồ: y = 0.052 ± 0.004 (bờ cát 0.03, mặt đường ≥ 0.06), hết chìm dưới cát gây nhấp nháy.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

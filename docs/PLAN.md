@@ -11,6 +11,7 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 6. Gộp vào `main`. Vercel tự triển khai.
 
 ## Đã xong
+- [x] v1.84.0 Vào trong 5 ngôi nhà (Nhà của bạn, Thư viện, Nhà nghỉ, Kho nông trại, Chuồng ngủ heo) với đồ vật tương tác; sửa nước hồ nhấp nháy. Kiểm thử `tests/phase29.mjs` mục 3c.
 - [x] v1.83.1 Sửa đường nhấp nháy ở ngã tư làng (đoạn đường chồng cùng độ cao) và mép bóng rung khi chạy.
 - [x] v1.83.0 Bản đồ Thảo Nguyên mượt hơn (DPR 1.5, gộp cỏ & vật đứng yên, bóng cách khung, dừng vẽ khi đấu: ~625 → ~267 lệnh vẽ), vào trận Solo nhanh (tải trước kho đề & ảnh), 30 Linh Thú hoang dã đổi màu từ loài gốc + Sổ tay hoang dã. Kiểm thử `tests/phase29.mjs`. **Tiếp theo:** nông trại thực tế (rau/củ/cây ăn trái, tưới hằng ngày, sâu bọ, gà/heo/bò có sức khỏe, xuất chuồng lấy thịt, bếp nhiều món).
 - [x] v1.82.0 Thảo Nguyên giai đoạn 2: bản đồ 3 vùng (Làng · Nông Trại Nắng · Trang Trại Heo + Đồi Heo Rừng), trồng trọt trên ruộng 12 luống Cuốc → Gieo → Tưới → Bón phân → Thu, bắt heo bằng câu từ vựng → nuôi 3 ngày → Nấm cục → Súp Nấm Cục, HUD một màu nhấn + thanh đi nhanh 5 vùng. Kiểm thử `tests/phase28.mjs`. **Còn mở:** gom 11 bộ test vào `npm run test:all` (BUG-17).

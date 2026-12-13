@@ -1,4 +1,4 @@
-// Phase 29 (v1.83.1): hiệu năng bản đồ, vào trận nhanh, 30 loài Linh Thú hoang dã mới
+// Phase 29 (v1.84.0): hiệu năng bản đồ, vào trận nhanh, 30 loài Linh Thú hoang dã mới
 import { readFileSync } from 'node:fs';
 import { WILD_SPECIES, WILD_ELEM_SKILLS, wildSpeciesForZone, wildSkillsAt } from '../js/pet-wild-species.js';
 import { PET_SPECIES, PET_ELEMENTS } from '../js/pet-data.js';
@@ -43,14 +43,31 @@ ok(world.includes('function loadDeckSource') && world.includes('preloadImg(enemy
 ok(!world.includes('__pwDbg'), 'Không còn móc gỡ lỗi');
 ok(world.includes("getMeta('wildDex'"), 'Có Sổ tay hoang dã');
 
-console.log('3b. v1.83.1: đường không nhấp nháy');
+console.log('3b. v1.84.0: đường không nhấp nháy');
 ok(world.includes('0.02 + pathLevel * 0.006'), 'Mỗi đoạn đường một độ cao riêng (hết tranh mặt ở ngã tư)');
 ok(world.includes('PerspectiveCamera(54, 9 / 16, 1.0, 140)'), 'Near plane 1 m');
 ok(world.includes('Math.abs(phx - sunCx) > 8'), 'Vùng bóng chỉ dời khi đi xa');
 
+console.log('3c. v1.84.0: nước hồ & vào nhà');
+ok(world.includes('w.position.y = 0.052 + Math.sin(wt * 0.8) * 0.004'), 'Nước hồ luôn trên bờ cát (0.03)');
+ok(world.includes('async function enterHouse') && world.includes('async function exitHouse'), 'Có vào/ra nhà');
+ok(world.includes("label = 'Vào nhà'") && world.includes("label = 'Ra ngoài'"), 'Nút ngữ cảnh Vào nhà / Ra ngoài');
+ok(world.includes('indoor ? indoor.bounds : BOUNDS') && world.includes('indoor ? indoor.obstacles : obstacles'), 'Giới hạn & vật cản trong phòng');
+ok(world.includes('if (indoor) { indoor.dispose(); indoor = null; }'), 'Đi nhanh bằng thanh dưới thì tự ra khỏi nhà');
+{
+  const { HOUSES, ROOMS, houseAt, INTERIOR_ORIGIN } = await import('../js/pet-world-interior.js');
+  ok(HOUSES.length === 5 && HOUSES.every((h) => ROOMS[h.room]), '5 ngôi nhà đều có phòng');
+  ok(HOUSES.every((h) => houseAt(h.x, h.z + h.r + 0.8)?.id === h.id), 'Đứng trước nhà thì nhận đúng nhà');
+  ok(houseAt(0, 5.2) === null, 'Quảng trường không phải cửa nhà');
+  ok(INTERIOR_ORIGIN.z > 150, 'Phòng dựng xa làng');
+  ok(art.includes("placeKit('homeG', FARM_FIELD.x + 1.0, FARM_FIELD.z - 7.4") && art.includes("placeKit('homeBl', RANCH_PEN.x - 8.2, RANCH_PEN.z + 0.4"), 'Tọa độ kho & chuồng ngủ khớp bản đồ');
+  const acts = new Set(Object.values(ROOMS).flatMap((r) => r.items.filter((i) => i.act).map((i) => i.act)));
+  for (const a of ['sleep', 'read', 'bag', 'seeds', 'cook', 'ranch']) ok(acts.has(a) && world.includes(`act === '${a}'`), `Hành động ${a} có xử lý`);
+}
+
 console.log('4. Phiên bản');
-ok(read('js/balance.js').includes("APP_VERSION = '1.83.1'"), 'APP_VERSION 1.83.1');
-ok(read('sw.js').includes("'ielts-v137'") && read('sw.js').includes('./js/pet-wild-species.js'), 'sw.js v136 + file mới');
+ok(read('js/balance.js').includes("APP_VERSION = '1.84.0'"), 'APP_VERSION 1.84.0');
+ok(read('sw.js').includes("'ielts-v138'") && read('sw.js').includes('./js/pet-wild-species.js') && read('sw.js').includes('./js/pet-world-interior.js'), 'sw.js v138 + file mới');
 
 console.log(`\nPhase 29: ${pass} đạt, ${fail} lỗi`);
 if (fail) process.exit(1);
