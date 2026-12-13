@@ -16,6 +16,9 @@ import {
   COOK_RECIPES, MEADOW_QUESTS, normalizeFarm, farmBonusOfPets,
   plotStatus, plantOnPlot, waterBoostPlot, harvestPlot, canCookRecipe, cookRecipe,
 } from './pet-farm-core.js';
+import {
+  makeTallGrassTex, makeCropTextures, createTallGrassMesh, populateKayKitWorld,
+} from './pet-world-art.js';
 
 let activeCleanup = null;
 
@@ -158,67 +161,15 @@ function buildPokopiaWorld(scene) {
     scene.add(m);
   };
   addPath(0, 2, 4.4, 22);       // trục Bắc-Nam trung tâm
-  addPath(0, -7.5, 22, 3.2);    // trục ngang nối Thảo Nguyên Xanh ↔ Rừng Sương Mù
-  addPath(0, 4.5, 18, 3.0);     // trục ngang nối Hồ Nước ↔ Vườn Rau
-  addPath(0, -13, 3.6, 8);      // lối lên Đỉnh Bão Tố
+  addPath(0, -3.2, 22, 2.6);    // trục ngang trước Trạm nối về 2 bãi cỏ (không cắt ngang bụi cỏ)
+  addPath(0, 4.8, 17, 2.8);     // trục ngang nối Hồ Nước ↔ Vườn Rau
+  addPath(0, -11.5, 3.4, 5.5);  // lối lên Đỉnh Bão Tố
 
-  // 3. Địa hình bậc thang kiểu Pokopia bao quanh viền thế giới
-  const cliffMat = new THREE.MeshLambertMaterial({ color: 0xd9b382 });
-  const capMat = new THREE.MeshLambertMaterial({ color: 0x62c445 });
-  const addTerrace = (x, z, w, d, h) => {
-    const body = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), cliffMat);
-    body.position.set(x, h / 2, z);
-    body.castShadow = true; body.receiveShadow = true;
-    scene.add(body);
-    const cap = new THREE.Mesh(new THREE.BoxGeometry(w + 0.16, 0.34, d + 0.16), capMat);
-    cap.position.set(x, h + 0.12, z);
-    cap.receiveShadow = true;
-    scene.add(cap);
-  };
-  addTerrace(0, -23.5, 42, 6, 3.4);
-  addTerrace(-14, -21, 14, 5, 2.0);
-  addTerrace(14, -21, 14, 5, 2.0);
-  addTerrace(-21, -2, 6, 38, 2.6);
-  addTerrace(21, -2, 6, 38, 2.6);
-  addTerrace(0, 17, 42, 6, 1.8);
+  // 3. Viền cỏ xanh tự nhiên (đồi núi & đá 3D low-poly nạp từ Blender world.glb ở populateKayKitWorld)
 
-  // 4. Cây tán tròn kiểu Pokopia
-  const trunkMat = new THREE.MeshLambertMaterial({ color: 0x8b5a2b });
-  const leafMats = [
-    new THREE.MeshLambertMaterial({ color: 0x3eb849 }),
-    new THREE.MeshLambertMaterial({ color: 0x2ea043 }),
-    new THREE.MeshLambertMaterial({ color: 0x52c45a }),
-  ];
-  const addTree = (x, z, s = 1) => {
-    const g = new THREE.Group();
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.32 * s, 0.44 * s, 1.5 * s, 7), trunkMat);
-    trunk.position.y = 0.75 * s; trunk.castShadow = true; g.add(trunk);
-    const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(1.35 * s, 1), leafMats[Math.abs(Math.round(x + z)) % leafMats.length]);
-    crown.position.y = 2.1 * s; crown.scale.y = 0.88; crown.castShadow = true; g.add(crown);
-    g.position.set(x, 0, z);
-    scene.add(g);
-    obstacles.push({ x, z, r: 0.9 * s });
-  };
-  [
-    [-15, 2, 1.15], [-15, 11, 1.0], [-7, 11.5, 0.95], [15, 11, 1.1],
-    [15.5, -1, 1.05], [-16, -14, 1.2], [16, -15, 1.2], [-9, -18, 1.0], [9, -18, 1.0],
-  ].forEach(([x, z, s]) => addTree(x, z, s));
-
-  // 5. Trạm Linh Thú mái đỏ-trắng dễ thương (Bắc quảng trường)
-  const center = new THREE.Group();
-  const wall = new THREE.Mesh(new THREE.BoxGeometry(4.8, 2.4, 3.6), new THREE.MeshLambertMaterial({ color: 0xfff8f0 }));
-  wall.position.y = 1.2; wall.castShadow = true; wall.receiveShadow = true; center.add(wall);
-  const roof = new THREE.Mesh(new THREE.BoxGeometry(5.4, 1.15, 4.2), new THREE.MeshLambertMaterial({ color: 0xef4444 }));
-  roof.position.y = 2.9; roof.castShadow = true; center.add(roof);
-  const door = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.4, 0.15), new THREE.MeshLambertMaterial({ color: 0x38bdf8 }));
-  door.position.set(0, 0.7, 1.82); center.add(door);
-  const badge = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.14, 14), new THREE.MeshLambertMaterial({ color: 0xfef08a }));
-  badge.rotation.x = Math.PI / 2; badge.position.set(0, 2.9, 2.12); center.add(badge);
-  center.position.set(0, 0, -1.2);
-  scene.add(center);
-  obstacles.push({ x: 0, z: -1.2, r: 2.8 });
+  // 4. Bảng chỉ dẫn Trạm Linh Thú (mô hình nhà KayKit tavern nạp ở populateKayKitWorld)
   const centerSign = makeSignSprite('🏥 Trạm Linh Thú', '#fff1f2', '#fb7185', '#9f1239');
-  centerSign.position.set(0, 4.3, -1.2);
+  centerSign.position.set(0, 4.9, -2.2);
   scene.add(centerSign);
 
   // 6. Hồ Nước Xanh bên trái (Tây quảng trường)
@@ -229,100 +180,75 @@ function buildPokopiaWorld(scene) {
   pond.position.set(-10.5, 0.03, 5.2);
   scene.add(pond);
   waterMeshes.push(pond);
-  const lilyMat = new THREE.MeshLambertMaterial({ color: 0x22c55e });
-  [[-11.8, 4.4], [-9.2, 6.0], [-10.6, 5.4]].forEach(([lx, lz]) => {
-    const lily = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.06, 10), lilyMat);
-    lily.position.set(lx, 0.12, lz);
-    scene.add(lily);
-  });
-  obstacles.push({ x: -10.5, z: 5.2, r: 2.7 });
+  // Hoa súng & cầu gỗ 3D thật nạp từ Blender world.glb ở populateKayKitWorld
+  obstacles.push({ x: -10.5, z: 5.2, r: 2.6 });
 
-  // 7. Vườn Rau Củ 3D bên phải (6 luống sống cập nhật 3D theo trạng thái trồng/lớn/chín · Phase 27B)
-  const fenceMat = new THREE.MeshLambertMaterial({ color: 0xb47b47 });
+  // 7. Vườn Rau Củ 2.5D bên phải (6 luống sống vẽ 5 loại rau 2.5D sắc nét · Phase 27D)
   const soilMat = new THREE.MeshLambertMaterial({ color: 0x6b4423 });
-  const sproutMat = new THREE.MeshLambertMaterial({ color: 0x4ade80 });
-  const cropColors = { carrot: 0xf97316, tomato: 0xef4444, corn: 0xfacc15, berry: 0xec4899, shroom: 0xa855f7 };
+  const rimMat = new THREE.MeshLambertMaterial({ color: 0x8b5a2b });
+  const cropTex = makeCropTextures();
   const garden = new THREE.Group();
   garden.position.set(10.5, 0, 5.2);
   const plotVisuals = [];
   for (let row = 0; row < 2; row++) {
     for (let col = 0; col < 3; col++) {
-      const bx = (col - 1) * 2.1;
-      const bz = (row - 0.5) * 2.0;
-      const bed = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.22, 1.3), soilMat);
-      bed.position.set(bx, 0.11, bz);
+      const bx = (col - 1) * 2.15;
+      const bz = (row - 0.5) * 2.15;
+      // Khung gỗ + luống đất tơi
+      const rim = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.22, 1.48), rimMat);
+      rim.position.set(bx, 0.11, bz);
+      rim.receiveShadow = true;
+      garden.add(rim);
+      const bed = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.26, 1.26), soilMat);
+      bed.position.set(bx, 0.13, bz);
+      bed.receiveShadow = true;
       garden.add(bed);
+      // 2 Sprite rau 2.5D sắc nét trên mỗi luống (mầm non → quả chín từng loại!)
       const plantGroup = new THREE.Group();
-      plantGroup.position.set(bx, 0.22, bz);
-      const sprouts = [];
-      const fruits = [];
-      const fruitMat = new THREE.MeshLambertMaterial({ color: 0xef4444 });
-      for (let k = -1; k <= 1; k++) {
-        const sp = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.45, 6), sproutMat);
-        sp.position.set(k * 0.42, 0.22, 0);
-        plantGroup.add(sp);
-        sprouts.push(sp);
-        const fr = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 8), fruitMat);
-        fr.position.set(k * 0.42, 0.34, 0.16);
-        plantGroup.add(fr);
-        fruits.push(fr);
-      }
+      plantGroup.position.set(bx, 0.26, bz);
+      const mat = new THREE.SpriteMaterial({ map: cropTex.sprout, transparent: true, alphaTest: 0.1 });
+      const spA = new THREE.Sprite(mat); spA.position.set(-0.34, 0.52, -0.1); spA.scale.set(0.95, 0.95, 1);
+      const spB = new THREE.Sprite(mat); spB.position.set(0.34, 0.52, 0.14); spB.scale.set(0.95, 0.95, 1);
+      plantGroup.add(spA, spB);
       garden.add(plantGroup);
-      plotVisuals.push({ plantGroup, sprouts, fruits, fruitMat, cropColors });
+      plotVisuals.push({ plantGroup, mat, sprites: [spA, spB], cropTex, isReady: false });
     }
   }
-  // Hàng rào gỗ quanh vườn
-  const addFence = (x, z, w, d) => {
-    const f = new THREE.Mesh(new THREE.BoxGeometry(w, 0.65, d), fenceMat);
-    f.position.set(x, 0.32, z); f.castShadow = true; garden.add(f);
-  };
-  addFence(0, -2.2, 6.8, 0.22);
-  addFence(0, 2.2, 6.8, 0.22);
-  addFence(3.4, 0, 0.22, 4.4);
+  // Hàng rào gỗ 3D thật (fenceW) nạp từ Blender world.glb ở populateKayKitWorld
   scene.add(garden);
   const gardenSign = makeSignSprite('🥕 Vườn Rau Củ', '#fefce8', '#eab308', '#854d0e');
-  gardenSign.position.set(10.5, 2.2, 2.6);
+  gardenSign.position.set(10.5, 2.4, 2.5);
   scene.add(gardenSign);
 
-  // 8. Cổng Đấu Trường PvP (Nam-Đông)
-  const gate = new THREE.Group();
-  const pillarMat = new THREE.MeshLambertMaterial({ color: 0xe2e8f0 });
-  const pL = new THREE.Mesh(new THREE.BoxGeometry(0.7, 2.8, 0.7), pillarMat); pL.position.set(-1.6, 1.4, 0); gate.add(pL);
-  const pR = new THREE.Mesh(new THREE.BoxGeometry(0.7, 2.8, 0.7), pillarMat); pR.position.set(1.6, 1.4, 0); gate.add(pR);
-  const topBar = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.65, 0.8), new THREE.MeshLambertMaterial({ color: 0x3b82f6 }));
-  topBar.position.set(0, 2.95, 0); gate.add(topBar);
-  gate.position.set(6.5, 0, 10.6);
-  scene.add(gate);
+  // 8. Bảng Cổng Đấu Trường PvP (cổng đá KayKit wallGate + flag nạp ở populateKayKitWorld)
   const pvpSign = makeSignSprite('⚔️ Cổng Đấu PvP', '#eff6ff', '#3b82f6', '#1e40af');
-  pvpSign.position.set(6.5, 4.1, 10.6);
+  pvpSign.position.set(6.5, 4.6, 11.4);
   scene.add(pvpSign);
 
-  // 9. 3 Khu Bãi Cỏ Cao Hoang Dã (Tall Grass) rung gió
-  const grassBladeGeo = new THREE.ConeGeometry(0.28, 0.92, 5);
+  // 9. 3 Khu Bãi Cỏ Cao 2.5D Nhiều Lớp (Crossed-plane 2.5D Tall Grass) rung gió & rạp theo bước chân
   for (const zDef of GRASS_ZONES) {
     const pad = new THREE.Mesh(
       new THREE.PlaneGeometry(zDef.hw * 2, zDef.hd * 2),
-      new THREE.MeshLambertMaterial({ color: zDef.id === 'storm' ? 0x4c1d95 : zDef.id === 'forest' ? 0x115e59 : 0x15803d }),
+      new THREE.MeshLambertMaterial({ color: zDef.id === 'storm' ? 0x4c1d95 : zDef.id === 'forest' ? 0x115e59 : 0x166534 }),
     );
     pad.rotation.x = -Math.PI / 2;
     pad.position.set(zDef.x, 0.03, zDef.z);
     scene.add(pad);
 
-    const tuftColor = zDef.id === 'storm' ? 0x8b5cf6 : zDef.id === 'forest' ? 0x14b8a6 : 0x22c55e;
-    const tuftMat = new THREE.MeshLambertMaterial({ color: tuftColor });
-    const cols = 7; const rows = 5;
+    const gTex = makeTallGrassTex(zDef.id);
+    const cols = 6; const rows = 4;
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
-        const gx = zDef.x - zDef.hw + 0.7 + (c / (cols - 1)) * (zDef.hw * 2 - 1.4) + ((r % 2) * 0.25 - 0.12);
-        const gz = zDef.z - zDef.hd + 0.6 + (r / (rows - 1)) * (zDef.hd * 2 - 1.2);
-        const tuft = new THREE.Mesh(grassBladeGeo, tuftMat);
-        tuft.position.set(gx, 0.42, gz);
+        const gx = zDef.x - zDef.hw + 0.85 + (c / (cols - 1)) * (zDef.hw * 2 - 1.7) + ((r % 2) * 0.35 - 0.17);
+        const gz = zDef.z - zDef.hd + 0.75 + (r / (rows - 1)) * (zDef.hd * 2 - 1.5);
+        const tuft = createTallGrassMesh(gTex, 1.7, 1.28);
+        tuft.position.set(gx, 0.02, gz);
         scene.add(tuft);
-        grassTufts.push({ mesh: tuft, baseX: gx, phase: (r * 1.3 + c * 0.9), zoneId: zDef.id });
+        grassTufts.push({ mesh: tuft, baseX: gx, baseZ: gz, phase: (r * 1.3 + c * 0.9), zoneId: zDef.id });
       }
     }
     const zSign = makeSignSprite(`${zDef.em} ${zDef.name}`, '#ffffff', zDef.color, '#0f172a');
-    zSign.position.set(zDef.x, 2.35, zDef.z - zDef.hd - 0.4);
+    zSign.position.set(zDef.x, 2.5, zDef.z - zDef.hd - 0.4);
     scene.add(zSign);
   }
 
@@ -429,12 +355,16 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       const st = plotStatus(pl, now);
       if (st.state === 'empty') {
         pv.plantGroup.visible = false;
+        pv.isReady = false;
       } else {
         pv.plantGroup.visible = true;
-        const sc = st.state === 'ready' ? 1.15 : (0.35 + (st.pct / 100) * 0.72);
-        pv.sprouts.forEach((s) => s.scale.set(sc, sc, sc));
-        pv.fruitMat.color.setHex(pv.cropColors[pl.seedId] || 0xef4444);
-        pv.fruits.forEach((f) => { f.visible = st.state === 'ready' || st.pct >= 65; });
+        pv.isReady = st.state === 'ready';
+        const wantTex = (st.state === 'ready' || st.pct >= 65)
+          ? (pv.cropTex[pl.seedId] || pv.cropTex.carrot)
+          : pv.cropTex.sprout;
+        if (pv.mat.map !== wantTex) { pv.mat.map = wantTex; pv.mat.needsUpdate = true; }
+        const sc = st.state === 'ready' ? 1.16 : (0.55 + (st.pct / 100) * 0.52);
+        pv.sprites.forEach((s) => { s.scale.set(sc, sc, 1); s.position.y = sc * 0.46; });
       }
     }
     const rCnt = readyPlotsCount();
@@ -446,10 +376,24 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   syncPlots3d();
   const shadowTex = makeShadowTexture();
 
-  // Nhân vật chính 2.5D + Linh Thú đồng hành chạy theo sau
+  // Nạp kiến trúc KayKit 3D thật, cây cối, 3 NPC & Chiến binh Hero Low-Poly 3D có hoạt ảnh chạy tay chân
+  const clsMap = { warrior: 'knight', scholar: 'mage', speed: 'rogue', tank: 'barbarian' };
+  const heroClass = clsMap[heroData?.profile] || 'knight';
+  const kitWorld = await populateKayKitWorld(scene, obstacles, {
+    heroClass,
+    heroTier: Number(rankData?.tier) || 0,
+    makeSign: makeSignSprite,
+  });
+  const hero3d = kitWorld.hero3d;
+  const npcs = kitWorld.npcs || [];
+  const clouds = kitWorld.clouds || [];
+
+  // Nhân vật dự phòng 2.5D (chỉ hiện nếu chưa nạp được mô hình chiến binh 3D)
   const heroActor = makeBillboardActor(heroImgUrl, 2.35, shadowTex, { pixelArt: false, fallbackColor: '#3b82f6' });
   heroActor.group.position.set(0, 0, 5.2);
+  heroActor.group.visible = !hero3d;
   scene.add(heroActor.group);
+  let heroYaw = 0;
 
   let petActor = null;
   if (activeInfo?.img) {
@@ -1073,7 +1017,11 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     const curZ = detectGrassZone(heroActor.group.position.x, heroActor.group.position.z);
     if (curZ) return startWildBattle(curZ);
     // Nếu đang ở làng → dịch chuyển nhanh tới Thảo Nguyên Xanh gần nhất & báo nhẹ
-    heroActor.group.position.set(GRASS_ZONES[0].x + 2, 0, GRASS_ZONES[0].z + 1.5);
+    const gx = GRASS_ZONES[0].x + 2;
+    const gz = GRASS_ZONES[0].z + 1.5;
+    heroActor.group.position.set(gx, 0, gz);
+    if (hero3d) hero3d.obj.position.set(gx, 0, gz);
+    if (petActor) petActor.group.position.set(gx - 1.4, 0, gz + 0.8);
     toast('🌿 Đã chạy vào Thảo Nguyên Xanh — đi thêm vài bước hoặc bấm Tìm thú!', 2400);
   };
 
@@ -1123,6 +1071,20 @@ export async function mountPetWorld(hostEl, ctx = {}) {
         walkPhase += dt * 11;
         heroActor.sprite.position.y = heroActor.size * 0.48 + Math.abs(Math.sin(walkPhase)) * 0.24;
 
+        // Cập nhật vị trí, xoay hướng & hoạt ảnh tay chân chạy mượt cho Chiến binh Low-Poly 3D
+        if (hero3d) {
+          hero3d.obj.position.set(tx, 0, tz);
+          const targetYaw = Math.atan2(nx, nz);
+          let diff = targetYaw - heroYaw;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          heroYaw += diff * Math.min(1, dt * 14);
+          hero3d.obj.rotation.y = heroYaw;
+          const spd = moved / Math.max(0.001, dt);
+          if (spd > 3.2) hero3d.play('Running_A', { speed: Math.min(1.5, spd / 5.2) });
+          else hero3d.play('Walking_A', { speed: 1.0 });
+        }
+
         // Kiểm tra đi trong Bãi Cỏ Cao → kích hoạt đụng độ
         const z = detectGrassZone(tx, tz);
         if (z) {
@@ -1147,6 +1109,22 @@ export async function mountPetWorld(hostEl, ctx = {}) {
         }
       } else {
         heroActor.sprite.position.y += (heroActor.size * 0.48 - heroActor.sprite.position.y) * Math.min(1, dt * 10);
+        if (hero3d) hero3d.play('Idle');
+      }
+
+      // Cập nhật xương hoạt ảnh cho Hero 3D & 3 NPC làng (vẫy chào khi lại gần)
+      if (hero3d) hero3d.update(dt);
+      const hx = heroActor.group.position.x;
+      const hz = heroActor.group.position.z;
+      for (const n of npcs) {
+        n.act.update(dt);
+        const nd = Math.hypot(hx - n.x, hz - n.z);
+        if (nd < 3.4 && !n._greeted) {
+          n._greeted = true;
+          n.act.play('Cheer', { once: true, then: () => n.act.play('Idle') });
+        } else if (nd > 5.0) {
+          n._greeted = false;
+        }
       }
 
       // Linh Thú đồng hành chạy lon ton theo sau nhân vật
@@ -1177,10 +1155,23 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       }
     }
 
-    // Cỏ rung rinh nhẹ trong gió + gợn nước
+    // Cỏ 2.5D rung rinh trong gió + rạp nhẹ theo bước chân nhân vật + mây 3D trôi + rau chín nhún nhảy
     const wt = now * 0.003;
+    for (const cl of clouds) {
+      cl.mesh.position.x += cl.spd * dt;
+      if (cl.mesh.position.x > 26) cl.mesh.position.x = -26;
+    }
+    const phx = heroActor.group.position.x;
+    const phz = heroActor.group.position.z;
     for (const g of grassTufts) {
-      g.mesh.rotation.z = Math.sin(wt + g.phase) * 0.12;
+      const dist = Math.hypot(phx - g.baseX, phz - g.baseZ);
+      const bend = dist < 1.6 ? (1 - dist / 1.6) * 0.55 : 0;
+      g.mesh.rotation.z = Math.sin(wt + g.phase) * 0.1 + bend * (phx < g.baseX ? -1 : 1);
+      g.mesh.rotation.x = bend * (phz < g.baseZ ? 1 : -1) * 0.6;
+    }
+    for (const pv of plotVisuals) {
+      if (pv.isReady) pv.plantGroup.position.y = 0.26 + Math.abs(Math.sin(wt * 1.4)) * 0.1;
+      else pv.plantGroup.position.y = 0.26;
     }
     for (const w of waterMeshes) {
       w.position.y = 0.03 + Math.sin(wt * 0.8) * 0.025;
