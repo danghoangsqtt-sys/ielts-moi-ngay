@@ -9,6 +9,7 @@ import { getPetState, petDisplayInfo, awardActivePetExp, addPetItem } from './pe
 import { buildPvpDeck, makeFighter, PVP_TIMERS, PVP_TYPE_LABEL } from './pet-pvp-core.js';
 import { emitStudy } from './study-src.js';
 import { WILD_SPECIES } from './pet-wild-species.js';
+import { houseAt, buildRoom } from './pet-world-interior.js';
 import {
   GRASS_ZONES, FARM_SEEDS, detectGrassZone,
   rollWildEncounter, resolveWildTurn, rollWildReward,
@@ -255,12 +256,12 @@ function buildPokopiaWorld(scene, makeSign = makeSignSprite) {
   };
   const shore = new THREE.Mesh(blobShape(3.45, 0.06, 1.3), new THREE.MeshLambertMaterial({ color: 0xd8c79a }));
   shore.rotation.x = -Math.PI / 2;
-  shore.position.set(-10.5, 0.035, 5.2);
+  shore.position.set(-10.5, 0.03, 5.2);
   shore.receiveShadow = true;
   scene.add(shore);
   const pond = new THREE.Mesh(blobShape(3.0, 0.06, 1.3), new THREE.MeshLambertMaterial({ color: 0x4aa3c7, transparent: true, opacity: 0.92 }));
   pond.rotation.x = -Math.PI / 2;
-  pond.position.set(-10.5, 0.06, 5.2);
+  pond.position.set(-10.5, 0.052, 5.2);
   scene.add(pond);
   waterMeshes.push(pond);
   // Hoa súng & cầu gỗ 3D thật nạp từ Blender world.glb ở populateKayKitWorld
@@ -1361,16 +1362,77 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     if (hero3d) hero3d.obj.position.set(x, 0, z);
     if (pet3d) pet3d.obj.position.set(x - 1.5, 0, z + 0.9);
     if (petActor) petActor.group.position.set(x - 1.5, 0, z + 0.9);
-    const cp = CAM_PRESETS[camIdx];
+    const cp = indoor ? INDOOR_CAM : CAM_PRESETS[camIdx];
     camera.position.set(x, cp.y, z + cp.dz);
   };
   let traveling = false;
+  // v1.84.0: đang ở trong nhà → { def, house, bounds, obstacles, spots, exit, dispose }
+  let indoor = null;
+  const INDOOR_CAM = { y: 10.5, dz: 9.6, lookZ: 1.3 };
+  async function enterHouse(h) {
+    if (inBattle || traveling || indoor) return;
+    traveling = true;
+    resetJoy();
+    fadeEl.classList.add('on');
+    await new Promise((r) => setTimeout(r, 300));
+    const back = { x: heroActor.group.position.x, z: heroActor.group.position.z };
+    indoor = buildRoom(scene, h.room);
+    indoor.house = h;
+    indoor.back = back; // ra ngoài thì về đúng chỗ đã đứng trước cửa
+    placeHero(indoor.entry.x, indoor.entry.z);
+    ctxKey = null;
+    fadeEl.classList.remove('on');
+    traveling = false;
+    toast(`${indoor.def.name} · đi tới đồ vật rồi bấm nút tròn`, 2200);
+  }
+  async function exitHouse() {
+    if (!indoor || traveling) return;
+    traveling = true;
+    resetJoy();
+    fadeEl.classList.add('on');
+    await new Promise((r) => setTimeout(r, 300));
+    const back = indoor.back;
+    indoor.dispose();
+    indoor = null;
+    placeHero(back.x, back.z);
+    ctxKey = null;
+    fadeEl.classList.remove('on');
+    traveling = false;
+  }
+  function doIndoor(act) {
+    if (act === 'sleep') {
+      const next = worldMode === 'day' ? 'starglade' : 'day';
+      applyWorldTheme(next);
+      if (themeBtn) themeBtn.textContent = next === 'starglade' ? '☀️' : '🌙';
+      haptic?.(12);
+      return toast(next === 'starglade' ? '🌙 Chúc ngủ ngon · trời đã tối' : '☀️ Chào buổi sáng · trời đã sáng', 2200);
+    }
+    if (act === 'read') {
+      return openQuizSheet({
+        title: '📖 Đọc sách', tag: 'Từ vựng', count: 3,
+        onFinish: async (okCnt) => {
+          if (okCnt > 0) {
+            await awardActivePetExp(okCnt * 6);
+            toast(`📖 Đúng ${okCnt}/3 câu · Linh Thú +${okCnt * 6} EXP`, 2400);
+          } else {
+            toast('📖 Chưa đúng câu nào · đọc lại lần sau nhé', 2200);
+          }
+          ctxKey = null;
+        },
+      });
+    }
+    if (act === 'bag' || act === 'seeds') return openFarmSheet('plots');
+    if (act === 'cook') return openFarmSheet('cook');
+    if (act === 'ranch') return openRanchSheet();
+    return null;
+  }
   async function travelTo(x, z, msg) {
     if (inBattle || traveling) return;
     traveling = true;
     resetJoy();
     fadeEl.classList.add('on');
     await new Promise((r) => setTimeout(r, 300));
+    if (indoor) { indoor.dispose(); indoor = null; }
     placeHero(x, z);
     ctxKey = null;
     fadeEl.classList.remove('on');
@@ -1518,6 +1580,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     return 'village';
   }
   function updateContext(x, z) {
+    if (indoor) return updateIndoorContext(x, z);
     const now = Date.now();
     const zone = detectGrassZone(x, z);
     const region = regionOf(x, z);
@@ -1580,6 +1643,12 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       if (todo.dig > 0) { key = `pen:dig:${todo.dig}`; ic = '🌰'; label = `Nhặt nấm`; banner = `🌰 ${todo.dig} con heo lớn đã ủi ra Nấm cục`; act = runAction(() => doRanch('dig')); }
       else if (todo.canFeed) { key = `pen:feed:${todo.hungry}`; ic = '🥕'; label = 'Cho ăn'; banner = `🐷 ${todo.hungry} con đang đói · mỗi con ăn 1 rau củ`; act = runAction(() => doRanch('feed')); }
       else { key = 'pen:view'; ic = '🐷'; label = 'Chuồng'; banner = farmMeta.ranch.pigs.length ? `🐷 Chuồng ${farmMeta.ranch.pigs.length}/${RANCH_CAP} · ${todo.hungry ? 'cần rau củ để cho ăn' : 'heo đã no hôm nay'}` : '🐷 Chuồng trống · lên Đồi Heo Rừng phía Bắc để bắt heo'; act = () => openRanchSheet(); }
+    } else if (houseAt(x, z) && !(Math.hypot(x, z + 1.2) < 3.8)) {
+      const h = houseAt(x, z);
+      ringTarget = { x: h.x, z: h.z, s: 2.2 };
+      key = `house:${h.id}`; ic = '🚪'; label = 'Vào nhà';
+      banner = `${h.name} · bấm Vào nhà`;
+      act = () => enterHouse(h);
     } else if (Math.hypot(x, z + 1.2) < 3.8) {
       key = 'heal'; ic = '💖'; label = 'Khám'; dockOn = 'heal';
       banner = '🏥 Trạm Linh Thú · Khám cho Linh Thú, nhận nhiệm vụ Thảo Nguyên';
@@ -1592,6 +1661,32 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     ctxAct = act;
     zoneBanner.textContent = banner;
     for (const b of dockBtns) b.classList.toggle('on', b.dataset.region === dockOn);
+    if (key === ctxKey) return;
+    ctxKey = key;
+    ctxBtn.hidden = !act;
+    if (act) {
+      ctxIcEl.textContent = ic;
+      ctxTEl.textContent = label;
+      ctxBtn.classList.remove('pop'); void ctxBtn.offsetWidth; ctxBtn.classList.add('pop');
+    }
+  }
+  function updateIndoorContext(x, z) {
+    let key = `in:${indoor.house.id}`; let ic = ''; let label = ''; let act = null;
+    let banner = `${indoor.def.name} · Đi xuống thảm cửa để ra ngoài`;
+    ringTarget = null;
+    let best = null; let bd = Infinity;
+    for (const sp of indoor.spots) { const d = Math.hypot(x - sp.x, z - sp.z); if (d < sp.r && d < bd) { bd = d; best = sp; } }
+    if (best) {
+      ringTarget = { x: best.x, z: best.z, s: 1.2 };
+      key = `in:${indoor.house.id}:${best.act}:${best.x}`; ic = best.ic; label = best.label; banner = best.hint;
+      act = () => doIndoor(best.act);
+    } else if (Math.hypot(x - indoor.exit.x, z - indoor.exit.z) < indoor.exit.r + 0.6) {
+      key = `in:${indoor.house.id}:exit`; ic = '🚪'; label = 'Ra ngoài'; banner = `${indoor.def.name} · bấm Ra ngoài để về làng`;
+      act = () => exitHouse();
+    }
+    ctxAct = act;
+    zoneBanner.textContent = banner;
+    for (const b of dockBtns) b.classList.remove('on');
     if (key === ctxKey) return;
     ctxKey = key;
     ctxBtn.hidden = !act;
@@ -1663,10 +1758,11 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       if (mag > 0.08) {
         const nx = (mx / Math.max(1, mag)) * SPEED * dt;
         const nz = (mz / Math.max(1, mag)) * SPEED * dt;
-        let tx = Math.max(BOUNDS.minX, Math.min(BOUNDS.maxX, heroActor.group.position.x + nx));
-        let tz = Math.max(BOUNDS.minZ, Math.min(BOUNDS.maxZ, heroActor.group.position.z + nz));
+        const B = indoor ? indoor.bounds : BOUNDS;
+        let tx = Math.max(B.minX, Math.min(B.maxX, heroActor.group.position.x + nx));
+        let tz = Math.max(B.minZ, Math.min(B.maxZ, heroActor.group.position.z + nz));
         // Va chạm mềm với vật cản
-        for (const o of obstacles) {
+        for (const o of (indoor ? indoor.obstacles : obstacles)) {
           const dx = tx - o.x; const dz = tz - o.z;
           const d = Math.hypot(dx, dz);
           if (d < o.r + 0.7 && d > 0.001) {
@@ -1869,7 +1965,8 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       renderer.shadowMap.needsUpdate = true;
     }
     for (const w of waterMeshes) {
-      w.position.y = 0.03 + Math.sin(wt * 0.8) * 0.025;
+      // v1.83.2: nước luôn nằm giữa bờ cát (0.035) và mặt đường (≥ 0.06+) — trước đây chìm dưới cát nửa thời gian → nhấp nháy
+      w.position.y = 0.052 + Math.sin(wt * 0.8) * 0.004;
     }
     if (sgDecor?.fireflies) {
       for (const f of sgDecor.fireflies) {
@@ -1879,7 +1976,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     }
 
     // Camera góc 3/4 rộng rãi chuẩn màn dọc 9:16 (chuyển đổi mượt giữa Rộng / Toàn cảnh / Cận cảnh)
-    const cp = CAM_PRESETS[camIdx];
+    const cp = indoor ? INDOOR_CAM : CAM_PRESETS[camIdx];
     const camTx = heroActor.group.position.x;
     const camTz = heroActor.group.position.z + cp.dz;
     camera.position.x += (camTx - camera.position.x) * Math.min(1, dt * 6);

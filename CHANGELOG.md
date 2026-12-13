@@ -2,6 +2,10 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.84.0 · 2026-12-13
+- **Vào trong nhà (`js/pet-world-interior.js`, `js/pet-world.js`)**: 5 ngôi nhà có phòng riêng kiểu nhà búp bê — 🏠 Nhà của bạn (giường Ngủ đổi ngày ↔ đêm, giá sách Đọc sách 3 câu từ vựng → EXP Linh Thú theo số câu đúng, rương đồ), 📚 Thư viện làng, 🛏️ Nhà nghỉ, 🧺 Kho nông trại (kho hạt, bếp lò nấu ăn), 🐷 Chuồng ngủ heo (xem đàn heo). Đứng trước nhà bấm 🚪 Vào nhà, xuống thảm cửa bấm Ra ngoài; ra ngoài về đúng chỗ đã đứng.
+- **Sửa nước hồ nhấp nháy**: mặt nước trước đây nhấp nhô xuống dưới bờ cát nửa thời gian; nay luôn nằm trên bờ cát và dưới mặt đường.
+
 ## 1.83.1 · 2026-12-13
 - **Sửa đường nhấp nháy ở ngã tư làng (`js/pet-world.js`)**: các đoạn đường chồng nhau có mặt trên cùng độ cao nên tranh nhau hiện khi camera di chuyển; nay mỗi đoạn cao hơn đoạn trước 6 mm, camera near 1 m. Vùng bóng đổ chỉ dời khi nhân vật đi xa hơn 8 m nên mép bóng không còn rung theo bước chạy.
 
