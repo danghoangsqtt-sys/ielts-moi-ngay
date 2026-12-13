@@ -1,24 +1,25 @@
 // Kết nối PvP 2 thiết bị qua WebRTC P2P (Phòng 4 số + Mã QR · iOS & Android · Phase 23B)
 // Chỉ tải PeerJS & QRCode động khi người dùng mở chế độ 2 Người (không ảnh hưởng tốc độ khởi động hay chế độ offline).
+// Phase 26A (S3): thư viện đóng gói cục bộ trong vendor/ (không tải từ CDN lúc chạy).
 
 const PEER_PREFIX = 'ielts-imn-pvp-';
 let peerModPromise = null;
 let qrModPromise = null;
 
-async function loadPeerClass() {
+export async function loadPeerClass() {
   if (!peerModPromise) {
-    peerModPromise = import('https://esm.sh/peerjs@1.5.4?bundle').then((m) => m.Peer || m.default);
+    peerModPromise = import('../vendor/peerjs/peerjs.esm.js').then((m) => m.Peer || m.default);
   }
   return peerModPromise;
 }
 
-export async function renderQrDataUrl(text) {
+export async function renderQrDataUrl(text, width = 220) {
   try {
     if (!qrModPromise) {
-      qrModPromise = import('https://esm.sh/qrcode@1.5.4?bundle').then((m) => m.default || m);
+      qrModPromise = import('../vendor/qrcode/qrcode.esm.js').then((m) => m.default || m);
     }
     const QR = await qrModPromise;
-    return await QR.toDataURL(text, { width: 220, margin: 1, color: { dark: '#0f172a', light: '#ffffff' } });
+    return await QR.toDataURL(text, { width, margin: 1, color: { dark: '#0f172a', light: '#ffffff' } });
   } catch {
     return null;
   }

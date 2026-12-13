@@ -1,0 +1,23 @@
+{
+  "generated": "2026-12-13T10:06:00.953Z",
+  "libs": {
+    "peerjs": {
+      "version": "1.5.4",
+      "file": "vendor/peerjs/peerjs.esm.js",
+      "bytes": 94406,
+      "sha256": "53b25bc80a5423d04c043c77a870a5a5c50fb78ddbc353d99f7cdc9ac2dc3f56"
+    },
+    "qrcode": {
+      "version": "1.5.4",
+      "file": "vendor/qrcode/qrcode.esm.js",
+      "bytes": 24836,
+      "sha256": "554e4acb8bee2d39963ed048b4a299f48c2ee5480049152691631982890357a3"
+    },
+    "jsqr": {
+      "version": "1.4.0",
+      "file": "vendor/jsqr/jsqr.esm.js",
+      "bytes": 131049,
+      "sha256": "538be2159f696d02518b5b17ab11f2ea1bd9c7c65ee877f182f058e17950bb41"
+    }
+  }
+}

@@ -37,6 +37,7 @@ import { vocabTopCardHTML, githubHeatmapHTML, gameQuestBoardHTML, MONTHLY_QUESTS
 import { showSplashLoader, startTour } from './js/intro-tour.js';
 import { startPulse, pulseBarHTML } from './js/pulse.js';
 import { mergeSrc, srcBreakdown, sanitizeStudyEvent } from './js/study-src.js';
+import { reportText as syncReportText } from './js/sync-guard.js';
 import {
   cardMetaBadgesHTML, cardToolsHTML, deepCardSectionsHTML, hintTextOf,
   bindDeepCard, stopInlineMic,
@@ -113,6 +114,13 @@ async function openPomodoroMod() {
     POMO ||= await import('./js/pomodoro.js');
     await POMO.openPomodoro({ onClose: () => { if (state.tab === 'more') render(); } });
   } catch (e) { toast('Không mở được Đồng hồ Pomodoro: ' + (e?.message || e), 3500); }
+}
+let SYNCUI = null; // mô-đun Chuyển dữ liệu giữa các máy (Phase 26A · v1.76.0)
+async function openSyncMod(prefill = null) {
+  try {
+    SYNCUI ||= await import('./js/sync-ui.js');
+    await SYNCUI.openSyncHub({ toast, prefill });
+  } catch (e) { toast('Không mở được Chuyển dữ liệu: ' + (e?.message || e), 3500); }
 }
 function go(tab, sub = null, subTitle = '') { stopSpeech(); stopInlineMic(); W3D?.stopWorld3d(); TD3D?.stopTd3d(); IPA3D?.unmountIpa3d(); BAND45?.resetBand45?.(); WP?.closeWallpaper?.(); POMO?.closePomodoro?.(); DICT?.closeDict?.(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
 document.querySelectorAll('.tabs button[data-tab]').forEach((b) => b.onclick = () => go(b.dataset.tab));
@@ -277,6 +285,12 @@ async function viewToday(el) {
     ${checkinFlameHTML}
   </div>
   ${pulseBarHTML()}
+  ${(learned + inProgress === 0 && !Object.keys(log).filter((k) => k !== dstr()).length && !(await getMeta('syncBannerOff', false))) ? `<div class="sync-banner" id="syncBanner">
+    <div class="sync-banner-ic">📲</div>
+    <div class="grow"><b>Bạn đã học trên điện thoại?</b><div class="small">Chuyển toàn bộ kết quả học sang máy này trong 30 giây — chỉ cần gõ 6 số.</div></div>
+    <button type="button" class="btn primary small" id="syncBannerGo">Chuyển ngay</button>
+    <button type="button" class="icon-btn" id="syncBannerX" aria-label="Ẩn gợi ý">✕</button>
+  </div>` : ''}
   <div class="today-bento-top">
     ${vocabTopCardHTML({ totalWords: wordCards.length, dueCount: due.length, freshCount: fresh.length, learned, inProgress, hard, lessonCount: lessonNames.length, activeLesson })}
     ${githubHeatmapHTML(log, streak(log), { weeks: state.todayGhWeeks || null })}
@@ -373,7 +387,16 @@ async function viewToday(el) {
         : `🔥 Đừng quên điểm danh đầu ngày (Chuỗi ${ckSt.streak} ngày)! Chạm 🔥 góc phải trả lời 3 câu nhận đồ ăn Linh Thú.`);
     setTimeout(() => { if (!document.querySelector('.onb-wrap') && !document.querySelector('.pet-modal-backdrop')) toast(nudgeMsg, 4600); }, 1100);
   }
+  $('#syncBannerGo') && ($('#syncBannerGo').onclick = () => openSyncMod());
+  $('#syncBannerX') && ($('#syncBannerX').onclick = async () => { await setMeta('syncBannerOff', true); $('#syncBanner')?.remove(); });
   // Nếu mở từ mã QR mời vào phòng PvP (#pvp=XXXX) -> tự mở thẳng Đấu trường!
+  if (/#sync=/.test(location.hash) && !viewToday._syncAutoOpened) {
+    viewToday._syncAutoOpened = true;
+    SYNCUI ||= await import('./js/sync-ui.js');
+    const pre = SYNCUI.readSyncFromHash();
+    history.replaceState(null, '', location.pathname + location.search);
+    if (pre) openSyncMod(pre);
+  }
   if (readJoinCodeFromHash() && !viewToday._pvpAutoOpened) {
     viewToday._pvpAutoOpened = true;
     const bank = await testBank().catch(() => null);
@@ -3221,6 +3244,7 @@ async function viewMore(el) {
         return;
       }
       const r = await importLesson(obj); toast(`Đã nhập ${r.cards} thẻ và ${r.texts} bài`);
+      if (r.report) { const warn = syncReportText(r.report); if (warn) setTimeout(() => toast(`⚠️ ${warn}`, 5000), 2400); if (obj.app === 'ielts-app-backup') setTimeout(() => location.reload(), warn ? 6000 : 1600); }
       const jt = $('#json'); if (jt) jt.value = '';
       updateBadge();
     } catch (e) { toast('Lỗi khi nhập: ' + e.message, 4000); }
@@ -3294,6 +3318,11 @@ async function viewMore(el) {
     </div>
 
     <div class="set-menu">
+      <button class="set-row is-sync" data-more="sync">
+        <span class="set-row-ic">📲</span>
+        <span class="grow"><span class="set-row-t">Thiết bị &amp; Đồng bộ</span><span class="set-row-d">Chuyển kết quả học điện thoại ↔ máy tính bằng mã 6 số / quét QR</span></span>
+        <span class="set-row-arr" aria-hidden="true">›</span>
+      </button>
       <button class="set-row" data-more="passive">
         <span class="set-row-ic">🎯</span>
         <span class="grow"><span class="set-row-t">Tiện ích &amp; Học thụ động</span><span class="set-row-d">${esc(passiveTags)}</span></span>
@@ -3335,7 +3364,11 @@ async function viewMore(el) {
       backup: 'Sao lưu & Giới thiệu',
     };
     el.querySelectorAll('[data-more]').forEach((b) => {
-      b.onclick = () => { haptic(8); go('more', b.dataset.more, subTitles[b.dataset.more] || 'Cài đặt'); };
+      b.onclick = () => {
+        haptic(8);
+        if (b.dataset.more === 'sync') return openSyncMod();
+        go('more', b.dataset.more, subTitles[b.dataset.more] || 'Cài đặt');
+      };
     });
     return;
   }

@@ -80,10 +80,11 @@ test('25A.5 Nhiệm vụ gắn kỹ năng (k) + gợi ý nơi học, bảng nhi�
   ok(read('styles.css').includes('.gq-src{'), 'CSS .gq-src');
 });
 
-test('25A.6 Phiên bản v1.75.0 · SW ielts-v126 precache study-src.js', () => {
-  eq(APP_VERSION, '1.75.0', 'APP_VERSION');
+test('25A.6 Phiên bản ≥ v1.75.0 · SW precache study-src.js', () => {
+  const [ma, mi] = APP_VERSION.split('.').map(Number);
+  ok(ma > 1 || (ma === 1 && mi >= 75), `APP_VERSION ${APP_VERSION} phải ≥ 1.75.0`);
   const sw = read('sw.js');
-  ok(sw.includes("const VERSION = 'ielts-v126'"), 'SW ielts-v126');
+  ok(/const VERSION = 'ielts-v1\d\d'/.test(sw), 'SW có VERSION');
   ok(sw.includes("'./js/study-src.js'"), 'SW precache study-src.js');
 });
 

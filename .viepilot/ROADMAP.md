@@ -337,6 +337,30 @@
 
 ---
 
+### Phase 26A: Nền Bảo Mật Nhập Dữ Liệu + Chuyển Máy P2P Bằng Mã 6 Số / QR (`v1.76.0`)
+**Goal**: Người ít rành công nghệ chuyển toàn bộ kết quả học từ điện thoại sang máy tính/máy tính bảng chỉ bằng **gõ 6 số hoặc quét QR trong app**, dữ liệu đi **thẳng máy ↔ máy (WebRTC)**, không backend, mã hóa đầu-cuối; đồng thời vá lỗ hổng gian lận qua đường nhập tệp.
+**Estimated Tasks**: 6 · **Dependencies**: `v1.75.0` (`ielts-v126`)
+**Source**: `docs/brainstorm/session-2026-12-13-device-sync.md` (D1–D4 + S1–S3 đã chốt; ràng buộc chỉ frontend)
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 26A.1 | Bộ lọc gói dữ liệu an toàn `js/sync-guard.js` + vá `restoreBackup()` (S2) | Danh sách trắng store (`cards`,`texts`,`meta`), loại khóa riêng thiết bị (`notify`, `__clock__`, `wallpaperBg`…), giới hạn kích thước/chuỗi; khóa bảo vệ (`wallet`,`rank`,`spiritPets`,`petBag`,`checkin`,`inv`) thiếu/sai niêm phong → giữ giá trị & niêm phong máy nhận; đặt lại mốc chống tua giờ | M |
+| 26A.2 | Đóng gói cục bộ PeerJS + QRCode + jsQR vào `vendor/` (S3) | `vendor/peerjs/`, `vendor/qrcode/`, `vendor/jsqr/` ESM 1 tệp; Đấu Linh Thú dùng bản cục bộ; không còn `import('https://esm.sh/...')` cho 3 thư viện này; SW precache | M |
+| 26A.3 | Giao thức chuyển máy mã hóa `js/device-sync.js` | Mã 6 số dùng 1 lần, hết hạn 5 phút, khóa phòng sau người đầu tiên; QR mang thêm bí mật 128-bit; ECDH P-256 → HKDF → AES-GCM; mã xác minh 4 ký tự 2 phía; nén gzip, chia khúc 64KB, ≤ 25MB, timeout 60s; SHA-256 toàn gói | L |
+| 26A.4 | Áp dụng gói an toàn + Hoàn tác 7 ngày | Tóm tắt 2 máy (tên, Bậc, số thẻ, nhớ chắc, chuỗi, lần học cuối); tự chụp bản cũ vào kho riêng trước khi ghi; nút Hoàn tác 7 ngày, tự xóa sau hạn; cảnh báo lần 2 khi máy gửi ít tiến độ hơn hẳn | M |
+| 26A.5 | Giao diện: Cài đặt "Thiết bị & Đồng bộ", Nhận (mã to + QR + đếm ngược), Gửi (gõ 6 số / 📷 quét QR trong app), banner máy mới, CSP `camera=(self)` | Chữ to, 3 bước, cảnh báo "chỉ gửi sang máy của chính bạn"; camera tắt ngay khi quét xong; không tràn ở 360px | L |
+| 26A.6 | Kiểm thử & phát hành `v1.76.0` | `tests/phase26a.mjs` (niêm phong thiếu/sai, gói bị sửa 1 byte, gói quá lớn, khóa riêng thiết bị, mã hóa/giải mã, mã xác minh trùng 2 phía) + bộ cũ PASS; thử chuyển thật giữa 2 trình duyệt | M |
+
+### Phase 26B: Gửi Qua Zalo (Tệp Mã Hóa PIN) + Kéo-Thả + Hướng Dẫn Có Hình (`v1.77.0`)
+**Goal**: Đường dự phòng khi P2P không thông: chia sẻ tệp qua Zalo/Messenger (`navigator.share`) mã hóa AES-GCM bằng PIN 6 số (PBKDF2 ≥ 200.000 vòng), ô kéo-thả trên máy tính, trang hướng dẫn 3 bước có hình, gợi ý cùng Wi-Fi.
+**Estimated Tasks**: 4 · **Dependencies**: Phase 26A (`v1.76.0`)
+
+### Phase 26C: Ghép Đôi Thiết Bị + Gộp Thông Minh (`v1.78.0`)
+**Goal**: 2 máy nhớ nhau sau lần chuyển đầu, tự nhắc đồng bộ khi máy kia có tiến độ mới; gộp SRS lấy bản mới hơn, nhật ký lấy max theo ngày, tiền tệ theo sổ giao dịch.
+**Estimated Tasks**: 4 · **Dependencies**: Phase 26B (`v1.77.0`)
+
+---
+
 ## Dependencies giữa các phase
 
 - Phase 2, 3 cần Phase 1 (kiểm thử khói, migrate, module đã tách).
@@ -370,8 +394,11 @@
 | 24A. Bảo Vệ Bản Quyền, Chống Chụp/Bot, Anti-Cheat & Từ Điển Nổi (Khóa PvP) | ✅ Done (`v1.73.0`) | 5 | 5 | 100% |
 | 24B. Đóng Gói Obfuscate Frontend Production | ✅ Done (`v1.74.0`) | 2 | 2 | 100% |
 | 25A. Nhiệm Vụ Linh Hoạt — Học Ở Đâu Trong App Cũng Tính | ✅ Done (`v1.75.0`) | 6 | 6 | 100% |
-| 25B. Ghi Nhận Tự Học Ngoài App + Học Tập Trung | ⏳ Pending (`v1.76.0`) | 5 | 0 | 0% |
-| 25C. Nhiệm Vụ Tự Chọn Theo Mục Tiêu | ⏳ Pending (`v1.77.0`) | 4 | 0 | 0% |
+| 25B. Ghi Nhận Tự Học Ngoài App + Học Tập Trung | ⏳ Pending (sau Phase 26) | 5 | 0 | 0% |
+| 25C. Nhiệm Vụ Tự Chọn Theo Mục Tiêu | ⏳ Pending (sau Phase 26) | 4 | 0 | 0% |
+| 26A. Bảo Mật Nhập Dữ Liệu + Chuyển Máy P2P Mã 6 Số / QR | ✅ Done (`v1.76.0`) | 6 | 6 | 100% |
+| 26B. Gửi Qua Zalo (PIN) + Kéo-Thả + Hướng Dẫn | ⏳ Pending (`v1.77.0`) | 4 | 0 | 0% |
+| 26C. Ghép Đôi Thiết Bị + Gộp Thông Minh | ⏳ Pending (`v1.78.0`) | 4 | 0 | 0% |
 
 ---
 
