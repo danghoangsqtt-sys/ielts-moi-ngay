@@ -2,6 +2,17 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.85.0 · 2026-12-13
+- **Cây trồng (`js/pet-world-core.js`, `js/pet-farm-core.js`)**: 10 loại cây ruộng chia nhóm rau (cải thìa, rau muống), củ (cà rốt, hành tây, khoai tây), quả (cà chua, ngô, dâu rừng, bí ngô) và nấm; mỗi loại có thời gian chín và sản lượng riêng. Thêm 3 cây ăn trái (táo, cam, xoài) trồng ở **Vườn Cây Ăn Trái** phía Nam ruộng.
+- **Tưới hằng ngày**: đất ẩm tới hết ngày; sang ngày mới đất khô, cây úa vàng và ngừng lớn tới khi tưới lại. Gieo trên đất đã tưới thì hạt nảy mầm ngay. Cây ăn trái tưới đủ 2–3 ngày thì trưởng thành, sau đó mỗi ngày tưới là có một lứa quả để hái.
+- **Sâu bọ**: mỗi ngày một luống đang lớn có thể bị sâu; luống có sâu ngừng lớn và hiện sâu xanh bò trên lá. Bấm 🐛 Bắt sâu để cây lớn tiếp; sâu bắt được cất vào kho làm thức ăn cho gà.
+- **Chăn nuôi gia súc**: thêm 🐔 Chuồng Gà (Nam đường lớn phía Tây) và 🐄 Đồng Cỏ Bò (Nam chuồng heo), có mô hình 3D gà, gà con, bò, bê đi lại trong rào. Gà ăn sâu hoặc ngô và đẻ trứng; bò ăn 2 rau củ mỗi bữa và cho sữa. Đổi nông sản lấy gà con (3) hoặc bê (6).
+- **Sức khỏe**: heo, gà, bò có thanh sức khỏe; mỗi ngày bỏ đói mất 25 điểm, dưới 50 là ốm (con ốm không lớn, không cho sản phẩm). Chữa bằng 2 câu từ vựng, đúng ít nhất 1 câu là khỏi.
+- **Xuất chuồng lấy thịt**: con trưởng thành, khỏe mạnh được xuất chuồng (bấm 2 lần để xác nhận): heo → 3 thịt heo, gà → 2 thịt gà, bò → 4 thịt bò.
+- **Bếp 17 món**: thêm salad, rau xào, trứng chiên, súp bí ngô sữa, thịt heo kho, gà nướng, bít tết bò, sữa tươi, nước ép táo / cam, sinh tố xoài… Món nấu xong vào Túi Linh Thú; các món chỉ tự nấu được, cửa hàng không bán.
+- Bảng Trang Trại có 3 tab Heo / Gà / Bò; huy hiệu thanh dưới đếm việc của cả 3 loài. Mở bản đồ đầu ngày có thông báo con ốm và luống bị sâu.
+- Dữ liệu cũ (`meta.petFarm`) được giữ nguyên và bổ sung trường mới khi mở. Kiểm thử: `tests/phase30.mjs`.
+
 ## 1.84.0 · 2026-12-13
 - **Vào trong nhà (`js/pet-world-interior.js`, `js/pet-world.js`)**: 5 ngôi nhà có phòng riêng kiểu nhà búp bê — 🏠 Nhà của bạn (giường Ngủ đổi ngày ↔ đêm, giá sách Đọc sách 3 câu từ vựng → EXP Linh Thú theo số câu đúng, rương đồ), 📚 Thư viện làng, 🛏️ Nhà nghỉ, 🧺 Kho nông trại (kho hạt, bếp lò nấu ăn), 🐷 Chuồng ngủ heo (xem đàn heo). Đứng trước nhà bấm 🚪 Vào nhà, xuống thảm cửa bấm Ra ngoài; ra ngoài về đúng chỗ đã đứng.
 - **Sửa nước hồ nhấp nháy**: mặt nước trước đây nhấp nhô xuống dưới bờ cát nửa thời gian; nay luôn nằm trên bờ cát và dưới mặt đường.

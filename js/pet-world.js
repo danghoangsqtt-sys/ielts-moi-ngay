@@ -20,16 +20,21 @@ import {
   FARM_PLOT_COUNT, CROP_STAGES, cropInfo, nextPlotStep, tillPlot, sowPlot, waterPlot,
   PIG_KINDS, RANCH_CAP, MAX_PIG_CATCH_PER_DAY, PIG_FEEDS_TO_ADULT,
   canCatchPig, catchPig, pigIsAdult, feedPig, digTruffle, ranchTodo,
+  FIELD_SEED_IDS, TREE_SEED_IDS, PRODUCE_ORDER, ANIMALS, ANIMAL_IDS, ORCHARD_SLOTS, TREE_STAGES,
+  rollPests, catchBugs, ranchDaily, treeStatus, nextTreeStep, plantTree, waterTree, pickFruit,
+  animalIsAdult, feedAnimal, collectProduct, treatAnimal, butcherAnimal, buyAnimal, animalTodo,
 } from './pet-farm-core.js';
 import {
   makeTallGrassTex, makeCropTextures, createGrassField, populateKayKitWorld,
   makeStonePathTex, populateStargladeDecor,
   createMeadowGround, makeSoftPatchTex, PVP_GATE,
   FARM_FIELD, COOK_SPOT, RANCH_PEN, PIG_FIELD, WORLD_BOUNDS, farmPlotPos,
+  ORCHARD_SPOTS, COOP, PASTURE,
 } from './pet-world-art.js';
 import {
   createChibiHero3D, createPetModel3D,
   createShibaPet3D, createFireFoxPet3D, createWaterDragonPet3D, createPig3D,
+  createChicken3D, createCow3D, createFruitTree3D,
 } from './pet-world-3d-models.js';
 
 // Icon nét đơn sắc cho thanh di chuyển (tự vẽ, stroke = currentColor)
@@ -273,6 +278,25 @@ function buildPokopiaWorld(scene, makeSign = makeSignSprite) {
   const furrowTex = makeFurrowTex();
   const seedTex = makeSeedDotsTex();
   const cropTex = makeCropTextures();
+  // v1.85.0: cây mới chưa có tranh vẽ riêng → vẽ biểu tượng cây lên canvas làm texture
+  for (const id of FIELD_SEED_IDS) {
+    if (cropTex[id]) continue;
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 128;
+    const g2 = c.getContext('2d');
+    g2.fillStyle = '#3f8f45';
+    g2.beginPath(); g2.ellipse(64, 108, 34, 10, 0, 0, Math.PI * 2); g2.fill();
+    g2.font = '84px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
+    g2.textAlign = 'center'; g2.textBaseline = 'middle';
+    g2.fillText(FARM_SEEDS[id].em, 64, 62);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    cropTex[id] = t;
+  }
+  const bugBodyMat = new THREE.MeshLambertMaterial({ color: 0xa3e635, emissive: 0x365314 });
+  const bugHeadMat = new THREE.MeshLambertMaterial({ color: 0xdc2626 });
+  const bugGeo = new THREE.SphereGeometry(0.16, 7, 5);
+  const bugHeadGeo = new THREE.SphereGeometry(0.09, 6, 4);
   const plotVisuals = [];
   for (let i = 0; i < FARM_PLOT_COUNT; i++) {
     const { x, z } = farmPlotPos(i);
@@ -304,8 +328,22 @@ function buildPokopiaWorld(scene, makeSign = makeSignSprite) {
       return sp;
     });
     g.add(plantGroup);
+    // 🐛 Sâu bò trên lá (hiện khi luống bị sâu)
+    const bugGroup = new THREE.Group();
+    const bugs = [[-0.35, 0.2], [0.3, -0.25], [0.05, 0.4]].map(([bx, bz]) => {
+      const b = new THREE.Group();
+      const bb = new THREE.Mesh(bugGeo, bugBodyMat); bb.scale.set(1, 0.6, 1.5);
+      const bh = new THREE.Mesh(bugHeadGeo, bugHeadMat); bh.position.z = 0.24;
+      b.add(bb, bh);
+      b.position.set(bx, 0.62, bz);
+      b.userData.base = [bx, bz];
+      bugGroup.add(b);
+      return b;
+    });
+    bugGroup.visible = false;
+    g.add(bugGroup);
     scene.add(g);
-    plotVisuals.push({ x, z, group: g, grass, soil, soilMat, seeds, plantGroup, mat, sprites, cropTex, isReady: false });
+    plotVisuals.push({ x, z, group: g, grass, soil, soilMat, seeds, plantGroup, mat, sprites, cropTex, isReady: false, bugGroup, bugs });
   }
   const farmSign = makeSign('🌾 Nông Trại Nắng', '#ffffff', '#1f7a4d', '#14532d');
   farmSign.position.set(FARM_FIELD.x, 2.4, FARM_FIELD.z - 4.4);
@@ -389,9 +427,17 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   const activePet = petSt.slots[petSt.activeIdx] || petSt.slots.find(Boolean) || null;
   const activeInfo = activePet ? petDisplayInfo(activePet) : null;
   const farmMeta = normalizeFarm(await getMeta('petFarm', null), dstr());
+  // v1.85.0: mỗi ngày mới — khám sức khỏe đàn vật nuôi & sâu bọ có thể xuất hiện trên luống đang lớn
+  const dailyNews = { sick: ranchDaily(farmMeta, dstr()).sickNew, pests: rollPests(farmMeta, Date.now()) };
   await setMeta('petFarm', farmMeta);
   const totalSeeds = () => Object.values(farmMeta.seeds || {}).reduce((a, b) => a + (Number(b) || 0), 0);
-  const readyPlotsCount = () => farmMeta.plots.filter((p) => p && plotStatus(p).state === 'ready').length;
+  // Việc ở nông trại: luống chín / có sâu / khô cần tưới + cây ăn trái chờ tưới hoặc hái
+  const readyPlotsCount = () => {
+    const now = Date.now(); const today = dstr();
+    const plots = farmMeta.plots.filter((p) => p?.seedId && ['harvest', 'pest', 'water'].includes(nextPlotStep(p, now))).length;
+    const trees = farmMeta.orchard.filter((t) => t && ['water', 'pick'].includes(nextTreeStep(t, today))).length;
+    return plots + trees;
+  };
 
   hostEl.innerHTML = `
   <div class="pw-root" id="pwRoot">
@@ -495,11 +541,16 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       pv.grass.visible = !tilled;
       pv.soil.visible = tilled;
       pv.seeds.visible = st.state === 'dry';
-      // Đất ướt sẫm màu sau khi tưới, đất khô sáng màu
-      pv.soilMat.color.setHex(st.state === 'growing' || st.state === 'ready' ? 0x9c8a7e : 0xffffff);
+      // Đất ướt sẫm màu sau khi tưới, đất khô sáng màu (v1.85: sang ngày mới đất khô lại)
+      const wet = st.state === 'ready' || (st.state === 'growing' && !st.thirsty) || (st.state === 'tilled' && st.wet);
+      pv.soilMat.color.setHex(wet ? 0x9c8a7e : 0xffffff);
       const growing = st.state === 'growing' || st.state === 'ready';
       pv.plantGroup.visible = growing;
       pv.isReady = st.state === 'ready';
+      // Cây khát nước thì úa vàng · có sâu thì hiện sâu bò trên lá
+      pv.mat.color.setHex(growing && st.thirsty ? 0xd9c27a : 0xffffff);
+      pv.bugGroup.visible = growing && st.bugs > 0;
+      pv.bugs.forEach((b, k) => { b.visible = k < (st.bugs || 0); });
       if (growing) {
         const wantTex = st.stage >= 2 ? (pv.cropTex[pl.seedId] || pv.cropTex.carrot) : pv.cropTex.sprout;
         if (pv.mat.map !== wantTex) { pv.mat.map = wantTex; pv.mat.needsUpdate = true; }
@@ -512,8 +563,12 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       readyBadgeEl.hidden = rCnt <= 0;
       readyBadgeEl.textContent = String(rCnt);
     }
-    const todo = ranchTodo(farmMeta, dstr());
-    const rTodo = todo.dig + (todo.canFeed ? todo.hungry : 0);
+    // Việc ở trang trại: sản phẩm chờ nhặt + con đói có sẵn thức ăn + con ốm (cả heo, gà, bò)
+    let rTodo = 0;
+    for (const type of ANIMAL_IDS) {
+      const t = animalTodo(farmMeta, type, dstr());
+      rTodo += t.ready + (t.canFeed ? t.hungry : 0) + t.sick;
+    }
     const rb = root.querySelector('#pwRanchBadge');
     if (rb) { rb.hidden = rTodo <= 0; rb.textContent = String(rTodo); }
   };
@@ -624,6 +679,84 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     });
   };
   syncPenPigs();
+
+  // ============================================================
+  // v1.85.0: VƯỜN CÂY ĂN TRÁI · CHUỒNG GÀ · ĐỒNG CỎ BÒ
+  // ============================================================
+  const orchardVis = ORCHARD_SPOTS.map((sp) => {
+    const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.85, 0.12, 10), new THREE.MeshLambertMaterial({ color: 0x7a4f2e }));
+    hole.position.set(sp.x, 0.06, sp.z);
+    hole.receiveShadow = true;
+    scene.add(hole);
+    obstacles.push({ x: sp.x, z: sp.z, r: 0.55 });
+    return { ...sp, hole, model: null, fruit: null };
+  });
+  const syncOrchard = () => {
+    const today = dstr();
+    orchardVis.forEach((ov, i) => {
+      const t = farmMeta.orchard[i];
+      const st = treeStatus(t, today);
+      const fruit = t ? FARM_SEEDS[t.seedId]?.fruit : null;
+      if (ov.model && ov.fruit !== fruit) { scene.remove(ov.model.obj); ov.model = null; }
+      if (!t) { ov.hole.visible = true; return; }
+      if (!ov.model) {
+        ov.model = createFruitTree3D(fruit);
+        ov.model.obj.position.set(ov.x, 0, ov.z);
+        scene.add(ov.model.obj);
+        ov.fruit = fruit;
+      }
+      ov.hole.visible = false;
+      ov.model.set({ stage: st.stage, fruiting: st.fruiting, watered: st.watered });
+    });
+  };
+  syncOrchard();
+  const orchardSign = makeLabel('🍎 Vườn Cây Ăn Trái', '#ffffff', '#1f7a4d', '#14532d');
+  orchardSign.position.set((ORCHARD_SPOTS[0].x + ORCHARD_SPOTS[3].x) / 2, 1.5, ORCHARD_SPOTS[0].z + 1.9);
+  scene.add(orchardSign);
+  const coopSign = makeLabel('🐔 Chuồng Gà', '#ffffff', '#1f7a4d', '#14532d');
+  coopSign.position.set(COOP.x + 1.2, 2.2, COOP.z - COOP.hd);
+  scene.add(coopSign);
+  const pastureSign = makeLabel('🐄 Đồng Cỏ Bò', '#ffffff', '#1f7a4d', '#14532d');
+  pastureSign.position.set(PASTURE.x + 1.5, 1.6, PASTURE.z + PASTURE.hd);
+  scene.add(pastureSign);
+  // Chòi gà nhỏ trong góc chuồng gà
+  {
+    const hut = new THREE.Group();
+    const wood = new THREE.MeshLambertMaterial({ color: 0xb07a45 });
+    const roofM = new THREE.MeshLambertMaterial({ color: 0xb91c1c });
+    const box = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.9, 1.0), wood);
+    box.position.y = 0.75; box.castShadow = true;
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(1.1, 0.6, 4), roofM);
+    roof.position.y = 1.5; roof.rotation.y = Math.PI / 4; roof.castShadow = true;
+    for (const [lx, lz] of [[-0.6, -0.4], [0.6, -0.4], [-0.6, 0.4], [0.6, 0.4]]) {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.3, 0.1), wood);
+      leg.position.set(lx, 0.15, lz);
+      hut.add(leg);
+    }
+    hut.add(box, roof);
+    hut.position.set(COOP.x - 1.3, 0, COOP.z + 0.8);
+    scene.add(hut);
+    obstacles.push({ x: hut.position.x, z: hut.position.z, r: 0.8 });
+  }
+  const PEN_AREA = { chicken: COOP, cow: PASTURE };
+  const penAnimals = { chicken: [], cow: [] };
+  const syncPenAnimals = () => {
+    for (const type of ['chicken', 'cow']) {
+      for (const pa of penAnimals[type]) scene.remove(pa.model.obj);
+      penAnimals[type].length = 0;
+      const area = PEN_AREA[type];
+      farmMeta.ranch[ANIMALS[type].listKey].forEach((a, i) => {
+        const adult = animalIsAdult(type, a);
+        const m = type === 'chicken' ? createChicken3D({ chick: !adult }) : createCow3D({ calf: !adult });
+        const x = area.x + (((i * 37) % 7) / 6 - 0.5) * (area.hw * 1.4);
+        const z = area.z + (((i * 53) % 5) / 4 - 0.5) * (area.hd * 1.2);
+        m.obj.position.set(x, 0, z);
+        scene.add(m.obj);
+        penAnimals[type].push({ model: m, a, x, z, tx: x, tz: z, wait: Math.random() * 2 });
+      });
+    }
+  };
+  syncPenAnimals();
 
   // Vòng sáng chỉ luống / con heo đang nhắm tới
   const targetRing = new THREE.Mesh(
@@ -1013,7 +1146,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     resetJoy();
     const curPetSt = await getPetState();
     const bonus = farmBonusOfPets(curPetSt.slots);
-    const seedList = Object.values(FARM_SEEDS);
+    const seedList = FIELD_SEED_IDS.map((id) => FARM_SEEDS[id]);
     const activeSeed = selectedSeed || farmMeta.selSeed || seedList.find((s) => (farmMeta.seeds[s.id] || 0) > 0)?.id || 'carrot';
 
     const bonusChips = [
@@ -1034,7 +1167,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       </div>
       <div class="sg-tabs">
         <button type="button" class="${tab === 'plots' ? 'on' : ''}" data-ftab="plots">🌱 Hạt &amp; ${FARM_PLOT_COUNT} luống</button>
-        <button type="button" class="${tab === 'cook' ? 'on' : ''}" data-ftab="cook">🍳 Bàn Chế Biến</button>
+        <button type="button" class="${tab === 'cook' ? 'on' : ''}" data-ftab="cook">🍳 Bếp (${COOK_RECIPES.length} món)</button>
       </div>
       <div id="pwFarmBody"></div>
     </div>`;
@@ -1063,9 +1196,10 @@ export async function mountPetWorld(hostEl, ctx = {}) {
           ${farmMeta.plots.map((pl, idx) => {
             const st = plotStatus(pl);
             if (st.state === 'growing') {
-              return `<div class="pw-plot is-grow">
+              const flag = st.bugs ? `🐛 ${st.bugs} sâu` : st.thirsty ? '🥀 Đất khô' : '';
+              return `<div class="pw-plot is-grow ${st.bugs ? 'is-bugs' : st.thirsty ? 'is-thirsty' : ''}">
                 <div class="pw-plot-ico">${st.seed.em}</div>
-                <b>${CROP_STAGES[st.stage]} · ${fmtLeft(st.leftMs)}</b>
+                <b>${flag || `${CROP_STAGES[st.stage]} · ${fmtLeft(st.leftMs)}`}</b>
                 <div class="pw-pbar"><i style="width:${st.pct}%"></i></div>
                 <button type="button" class="btn small" data-water="${idx}">📖 Bón phân (2 câu)</button>
               </div>`;
@@ -1076,7 +1210,8 @@ export async function mountPetWorld(hostEl, ctx = {}) {
             return `<div class="pw-plot is-empty"><div class="pw-plot-ico">${st.state === 'empty' ? '🌿' : st.state === 'dry' ? '🫘' : '🟫'}</div><b>Luống ${idx + 1}</b><small class="muted">${stepTxt[st.state]}</small></div>`;
           }).join('')}
         </div>
-        <div class="muted small" style="margin-top:8px;text-align:center">Đi tới luống trên ruộng rồi bấm nút tròn bên phải. Hết hạt? Thắng trận ở <b>Bụi Cỏ</b> để nhận thêm.</div>`;
+        <div class="pw-tree-bar">🌳 Cây giống: ${TREE_SEED_IDS.map((id) => `${FARM_SEEDS[id].em} ${farmMeta.seeds[id] || 0}`).join(' · ')} — trồng ở <b>Vườn Cây Ăn Trái</b> phía Nam ruộng, tưới mỗi ngày để ra quả</div>
+        <div class="muted small" style="margin-top:8px;text-align:center">Đi tới luống trên ruộng rồi bấm nút tròn bên phải. Mỗi ngày tưới 1 lần, thấy sâu thì bắt ngay. Hết hạt? Thắng trận ở <b>Bụi Cỏ</b> để nhận thêm.</div>`;
 
       body.querySelectorAll('[data-pickseed]').forEach((b) => {
         b.onclick = async () => {
@@ -1093,17 +1228,18 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     }
 
     // Tab Bàn Chế Biến
-    const cropSummary = [...seedList.map((sd) => sd.id), 'truffle'].map((id) => `${cropInfo(id).em} ${farmMeta.crops[id] || 0}`).join(' · ');
+    const have = PRODUCE_ORDER.filter((id) => (farmMeta.crops[id] || 0) > 0);
+    const cropSummary = have.length ? have.map((id) => `${cropInfo(id).em} ${farmMeta.crops[id]}`).join(' · ') : 'chưa có · thu hoạch, hái quả, nhặt trứng, vắt sữa để có nguyên liệu';
     body.innerHTML = `
       <div class="pw-crop-bar"><b>🧺 Nông sản đang có:</b> ${cropSummary}</div>
       <div class="pw-rec-list">
-        ${COOK_RECIPES.map((rec) => {
+        ${[...COOK_RECIPES].sort((a, b) => canCookRecipe(farmMeta, b.id) - canCookRecipe(farmMeta, a.id)).map((rec) => {
           const ok = canCookRecipe(farmMeta, rec.id);
           const reqTxt = Object.entries(rec.need).map(([cid, q]) => `${cropInfo(cid).em} ${farmMeta.crops[cid] || 0}/${q}`).join(' + ');
           return `<div class="pw-rec ${ok ? 'can' : ''}">
             <div class="pw-rec-ico">${rec.em}</div>
             <div class="grow" style="min-width:0">
-              <b>${esc(rec.name)}</b>
+              <b>${esc(rec.name)}</b> <span class="muted small">→ ${PET_ITEMS[rec.outItem]?.em || ''} ×${rec.qty}</span>
               <div class="muted small">Cần: ${reqTxt}</div>
             </div>
             <button type="button" class="btn small ${ok ? 'primary' : ''}" data-cook="${rec.id}" ${ok ? '' : 'disabled'}>🍳 Nấu</button>
@@ -1187,43 +1323,119 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     });
   }
 
-  // 🐷 Chuồng heo: danh sách heo, tiến độ lớn, việc hôm nay
-  function openRanchSheet() {
+  // v1.85.0: Bảng Trang Trại 3 loài — sức khỏe, lớn, sản phẩm; chữa bệnh (câu hỏi) · xuất chuồng · đổi con giống
+  function openRanchSheet(type = 'pig', confirmIdx = -1) {
     inBattle = true;
     resetJoy();
     const today = dstr();
-    const pigs = farmMeta.ranch.pigs;
+    const A = ANIMALS[type] || ANIMALS.pig;
+    const list = farmMeta.ranch[A.listKey];
+    const P = cropInfo(A.product);
+    const M = cropInfo(A.meat);
+    const tabs = ANIMAL_IDS.map((t) => {
+      const X = ANIMALS[t];
+      const c = farmMeta.ranch[X.listKey].length;
+      const sick = animalTodo(farmMeta, t, today).sick;
+      return `<button type="button" class="${t === type ? 'on' : ''}" data-rtab="${t}">${X.em} ${X.name} ${c}/${X.cap}${sick ? ' 💊' : ''}</button>`;
+    }).join('');
+    const rows = list.map((a, i) => {
+      const adult = animalIsAdult(type, a);
+      const hp = Math.round(a.health ?? 100);
+      const fed = a.lastFed === today;
+      const prodDone = (type === 'pig' ? a.lastDig : a.lastProduce) === today;
+      const kindTxt = type === 'pig' ? ` · ${esc(kindOf(a.kind).name)}` : '';
+      const status = a.sick ? '🤒 Đang ốm · không lớn, không cho sản phẩm'
+        : adult ? (prodDone ? `Đã cho ${P.em} hôm nay` : `Sẵn sàng cho ${P.em} ${P.name.toLowerCase()}`)
+          : `Lớn ${Math.min(a.feeds || 0, A.adultFeeds)}/${A.adultFeeds} ngày`;
+      const hpCol = hp >= 70 ? '#1f7a4d' : hp >= 50 ? '#d97706' : '#dc2626';
+      const btns = [];
+      if (a.sick || hp < 100) btns.push(`<button type="button" class="btn small" data-treat="${i}">💊 Chữa (2 câu)</button>`);
+      if (adult && !a.sick) {
+        btns.push(confirmIdx === i
+          ? `<button type="button" class="btn small danger" data-butcher="${i}">Xác nhận · +${A.meatQty} ${M.em}</button>`
+          : `<button type="button" class="btn small" data-askbutcher="${i}">${M.em} Xuất chuồng</button>`);
+      }
+      return `<div class="pw-pig">
+        <div class="pw-pig-ico">${adult ? A.adultEm : A.em}</div>
+        <div class="grow" style="min-width:0">
+          <b>${esc(a.name)}</b> <span class="muted small">${kindTxt} · ${fed ? 'đã no hôm nay' : 'đang đói'}</span>
+          <div class="muted small">${status}</div>
+          ${adult ? '' : `<div class="pw-pbar"><i style="width:${Math.round(((a.feeds || 0) / A.adultFeeds) * 100)}%"></i></div>`}
+          <div class="pw-hp"><span>Sức khỏe</span><div class="pw-pbar"><i style="width:${hp}%;background:${hpCol}"></i></div><b style="color:${hpCol}">${hp}</b></div>
+          ${btns.length ? `<div class="pw-pig-btns">${btns.join('')}</div>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+    const empty = type === 'pig'
+      ? 'Chuồng còn trống. Đi lên <b>🐗 Đồi Heo Rừng</b> phía Bắc, đuổi theo một chú heo rồi bấm <b>Bắt</b> và trả lời đúng 1 câu từ vựng.'
+      : `Chưa có con nào. Đổi ${A.buyCost} nông sản rau củ quả lấy 1 ${type === 'chicken' ? 'gà con' : 'bê con'} ở nút bên dưới.`;
+    const foot = type === 'pig'
+      ? `Mỗi ngày bắt tối đa ${MAX_PIG_CATCH_PER_DAY} heo rừng. Heo lớn ủi ra ${P.em} Nấm cục mỗi ngày.`
+      : `<button type="button" class="btn primary" id="pwBuyAnimal" ${list.length >= A.cap ? 'disabled' : ''}>🛒 Đổi ${A.buyCost} nông sản lấy 1 ${type === 'chicken' ? 'gà con' : 'bê con'}</button>`;
     sheetEl.hidden = false;
     sheetEl.innerHTML = `
     <div class="pw-sheet" role="dialog" aria-modal="true">
       <div class="pet-modal-head">
         <div>
-          <div class="pet-modal-title">🐷 Trang Trại Heo · ${pigs.length}/${RANCH_CAP}</div>
-          <div class="muted small">Cho ăn 1 rau/ngày · đủ ${PIG_FEEDS_TO_ADULT} ngày heo lớn · heo lớn tìm 1 🌰 Nấm cục mỗi ngày</div>
+          <div class="pet-modal-title">🏡 Trang Trại · ${A.em} ${A.name} ${list.length}/${A.cap}</div>
+          <div class="muted small">Ăn ${A.food} mỗi ngày · ${A.adultFeeds} ngày thì lớn · lớn rồi cho ${P.em} ${P.name.toLowerCase()} mỗi ngày · bỏ đói thì mất sức khỏe, dưới 50 là ốm</div>
         </div>
         <button type="button" class="icon-btn" id="pwSheetX" aria-label="Đóng">✕</button>
       </div>
-      <div class="pw-pig-list">
-        ${pigs.length ? pigs.map((pig) => {
-          const adult = pigIsAdult(pig);
-          const fed = pig.lastFed === today;
-          const status = adult
-            ? (pig.lastDig === today ? 'Đã tìm nấm hôm nay' : 'Sẵn sàng tìm 🌰 Nấm cục')
-            : `Lớn ${Math.min(pig.feeds, PIG_FEEDS_TO_ADULT)}/${PIG_FEEDS_TO_ADULT} ngày${fed ? ' · đã no hôm nay' : ' · đang đói'}`;
-          return `<div class="pw-pig">
-            <div class="pw-pig-ico">${adult ? '🐖' : '🐷'}</div>
-            <div class="grow" style="min-width:0">
-              <b>${esc(pig.name)}</b> <span class="muted small">· ${esc(kindOf(pig.kind).name)}</span>
-              <div class="muted small">${status}</div>
-              ${adult ? '' : `<div class="pw-pbar"><i style="width:${Math.round((pig.feeds / PIG_FEEDS_TO_ADULT) * 100)}%"></i></div>`}
-            </div>
-          </div>`;
-        }).join('') : '<div class="muted" style="text-align:center;padding:14px 6px">Chuồng còn trống. Đi lên <b>🐗 Đồi Heo Rừng</b> phía Bắc, đuổi theo một chú heo rồi bấm <b>Bắt</b> và trả lời đúng 1 câu từ vựng.</div>'}
-      </div>
-      <div class="muted small" style="margin-top:10px;text-align:center">Mỗi ngày bắt tối đa ${MAX_PIG_CATCH_PER_DAY} con. Nấm cục dùng để nấu 🍲 Súp Nấm Cục ở Bàn Chế Biến.</div>
+      <div class="sg-tabs">${tabs}</div>
+      <div class="pw-pig-list">${rows || `<div class="muted" style="text-align:center;padding:14px 6px">${empty}</div>`}</div>
+      <div class="muted small" style="margin-top:10px;text-align:center">${foot}</div>
     </div>`;
     sheetEl.querySelector('#pwSheetX').onclick = closeSheet;
     sheetEl.onclick = (e) => { if (e.target === sheetEl) closeSheet(); };
+    sheetEl.querySelectorAll('[data-rtab]').forEach((b) => { b.onclick = () => openRanchSheet(b.dataset.rtab); });
+    sheetEl.querySelectorAll('[data-askbutcher]').forEach((b) => { b.onclick = () => openRanchSheet(type, Number(b.dataset.askbutcher)); });
+    sheetEl.querySelectorAll('[data-butcher]').forEach((b) => {
+      b.onclick = async () => {
+        const r = butcherAnimal(farmMeta, type, Number(b.dataset.butcher));
+        if (!r.ok) return toast(r.reason, 2200);
+        await saveFarmMeta();
+        if (type === 'pig') syncPenPigs(); else syncPenAnimals();
+        syncPlots3d();
+        haptic?.(16);
+        toast(`${M.em} ${r.name} đã xuất chuồng · +${r.qty} ${M.name} · nấu món ở Bếp`, 3000);
+        openRanchSheet(type);
+      };
+    });
+    sheetEl.querySelectorAll('[data-treat]').forEach((b) => {
+      b.onclick = () => {
+        const idx = Number(b.dataset.treat);
+        const name = list[idx]?.name || '';
+        openQuizSheet({
+          title: `💊 Khám bệnh cho ${name}`, tag: 'Từ vựng', count: 2,
+          onFinish: async (okCnt) => {
+            if (okCnt >= 1) {
+              const r = treatAnimal(farmMeta, type, idx);
+              await saveFarmMeta();
+              syncPlots3d();
+              toast(r.ok ? `💚 ${name} đã khỏe lại (đúng ${okCnt}/2)` : r.reason, 2600);
+            } else {
+              toast('Chưa đúng câu nào · thử chữa lại nhé', 2200);
+            }
+            ctxKey = null;
+            openRanchSheet(type);
+          },
+        });
+      };
+    });
+    const buyBtn = sheetEl.querySelector('#pwBuyAnimal');
+    if (buyBtn) {
+      buyBtn.onclick = async () => {
+        const r = buyAnimal(farmMeta, type);
+        if (!r.ok) return toast(r.reason, 2600);
+        await saveFarmMeta();
+        syncPenAnimals();
+        syncPlots3d();
+        haptic?.(16);
+        toast(`${A.em} Chào mừng ${r.animal.name} về trang trại!`, 2600);
+        openRanchSheet(type);
+      };
+    }
   }
 
   // ============================================================
@@ -1476,7 +1688,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
 
   const pickSeed = () => {
     if ((farmMeta.seeds[farmMeta.selSeed] || 0) > 0) return farmMeta.selSeed;
-    return Object.keys(FARM_SEEDS).find((id) => (farmMeta.seeds[id] || 0) > 0) || null;
+    return FIELD_SEED_IDS.find((id) => (farmMeta.seeds[id] || 0) > 0) || null;
   };
   // Quay người về phía luống + vung tay làm việc 0.45 s
   async function heroWork(x, z) {
@@ -1507,12 +1719,19 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       const r = sowPlot(farmMeta, idx, seedId, { slots: (await getPetState()).slots });
       if (!r.ok) return toast(r.reason, 2200);
       burst(pv.x, pv.z, 0xf3e1b6, 8, 1.8);
+      if (r.sprouted) toast('🌱 Đất đã tưới hôm nay · hạt nảy mầm ngay', 1800);
     } else if (step === 'water') {
       await heroWork(pv.x, pv.z);
       const r = waterPlot(farmMeta, idx);
       if (!r.ok) return toast(r.reason, 2000);
       burst(pv.x, pv.z, 0x60a5fa, 18, 2.2);
-      toast(`💧 Đã tưới · chín sau ${fmtLeft(r.leftMs)}`, 1800);
+      toast(`💧 Đã tưới · đất ẩm tới hết hôm nay · chín sau ${fmtLeft(r.leftMs)}`, 2200);
+    } else if (step === 'pest') {
+      await heroWork(pv.x, pv.z);
+      const r = catchBugs(farmMeta, idx);
+      if (!r.ok) return toast(r.reason, 2000);
+      burst(pv.x, pv.z, 0x65a30d, 14, 2.4);
+      toast(`🐛 Bắt được ${r.n} con sâu · cây lớn tiếp · sâu để dành cho gà ăn`, 2400);
     } else if (step === 'boost') {
       return boostPlotQuiz(idx);
     } else if (step === 'harvest') {
@@ -1553,6 +1772,57 @@ export async function mountPetWorld(hostEl, ctx = {}) {
         ctxKey = null;
       },
     });
+  }
+
+  // v1.85.0: Vườn cây ăn trái — trồng · tưới hằng ngày · hái quả
+  async function doOrchard(slot, step, seedId) {
+    const ov = orchardVis[slot];
+    const today = dstr();
+    await heroWork(ov.x, ov.z);
+    if (step === 'plant') {
+      const r = plantTree(farmMeta, slot, seedId, today);
+      if (!r.ok) return toast(r.reason, 2200);
+      burst(ov.x, ov.z, 0x7a4f2e, 14, 2);
+      toast(`🌱 Đã trồng ${FARM_SEEDS[seedId].name} · tưới mỗi ngày, ${FARM_SEEDS[seedId].growDays} ngày sau ra quả`, 2800);
+    } else if (step === 'water') {
+      const r = waterTree(farmMeta, slot, today);
+      if (!r.ok) return toast(r.reason, 2000);
+      burst(ov.x, ov.z, 0x60a5fa, 18, 2.6);
+      toast(r.fruiting ? (r.grewUp ? '🌳 Cây đã trưởng thành và ra quả · hái thôi!' : '💧 Đã tưới · cây ra quả rồi, hái thôi!') : `💧 Đã tưới · còn ${r.left} ngày nữa cây ra quả`, 2600);
+    } else if (step === 'pick') {
+      const r = pickFruit(farmMeta, slot, today);
+      if (!r.ok) return toast(r.reason, 2200);
+      await awardActivePetExp(r.petExp);
+      burst(ov.x, ov.z, 0xfacc15, 16, 3.4);
+      toast(`${cropInfo(r.fruit).em} +${r.qty} ${cropInfo(r.fruit).name} · +${r.petExp} EXP Linh Thú`, 2600);
+    }
+    await saveFarmMeta();
+    syncOrchard();
+    syncPlots3d();
+    haptic?.(12);
+  }
+
+  // v1.85.0: Chuồng gà / đồng cỏ bò — cho ăn cả đàn · nhặt trứng / vắt sữa
+  async function doAnimals(type, kind) {
+    const A = ANIMALS[type];
+    const today = dstr();
+    const list = farmMeta.ranch[A.listKey];
+    const area = type === 'chicken' ? COOP : PASTURE;
+    let n = 0; let grew = 0;
+    if (kind === 'feed') {
+      list.forEach((_, i) => { const r = feedAnimal(farmMeta, type, i, today); if (r.ok) { n++; if (r.grewUp) grew++; } });
+      burst(area.x, area.z, type === 'chicken' ? 0xfacc15 : 0x65a30d, 14, 2);
+      toast(n ? `${A.em} Đã cho ${n} con ăn${grew ? ` · ${grew} con đã lớn!` : ''}` : `Chưa đủ ${A.food} để cho ăn.`, 2600);
+    } else if (kind === 'collect') {
+      list.forEach((_, i) => { if (collectProduct(farmMeta, type, i, today).ok) n++; });
+      const P = cropInfo(A.product);
+      burst(area.x, area.z, 0xfef3c7, 14, 2.6);
+      toast(`${P.em} +${n} ${P.name} · dùng nấu món ở Bếp`, 2400);
+    }
+    await saveFarmMeta();
+    if (grew) syncPenAnimals();
+    syncPlots3d();
+    haptic?.(12);
   }
 
   async function doRanch(kind) {
@@ -1601,6 +1871,11 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     const inField = Math.hypot(x - PIG_FIELD.x, z - PIG_FIELD.z) < PIG_FIELD.r + 1;
     const nearPen = inRect(x, z, RANCH_PEN.x, RANCH_PEN.z, RANCH_PEN.hw + 0.4, RANCH_PEN.hd + 0.4)
       || Math.hypot(x - RANCH_PEN.x, z - (RANCH_PEN.z - RANCH_PEN.hd)) < 2.2;
+    // v1.85.0: hố cây ăn trái gần nhất · chuồng gà · đồng cỏ bò
+    let treeIdx = -1; let treeD = 2.1;
+    orchardVis.forEach((ov, i) => { const d = Math.hypot(x - ov.x, z - ov.z); if (d < treeD) { treeD = d; treeIdx = i; } });
+    const penType = inRect(x, z, COOP.x, COOP.z, COOP.hw + 1.3, COOP.hd + 1.3) ? 'chicken'
+      : inRect(x, z, PASTURE.x, PASTURE.z, PASTURE.hw + 1.3, PASTURE.hd + 1.3) ? 'cow' : null;
 
     if (zone) {
       key = `hunt:${zone.id}`; ic = '🌿'; label = 'Tìm thú'; dockOn = 'hunt';
@@ -1616,12 +1891,43 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       const L = {
         till: ['⛏️', 'Cuốc đất', `Luống ${plotIdx + 1} · Cỏ mọc — cuốc đất để gieo hạt`],
         sow: ['🌱', seedId ? `Gieo ${cropInfo(seedId).em}` : 'Hết hạt', seedId ? `Luống ${plotIdx + 1} · Đất tơi — gieo ${FARM_SEEDS[seedId].name} (còn ${farmMeta.seeds[seedId]}) · chạm 🌱 trên cùng để đổi hạt` : 'Hết hạt giống · thắng trận ở Bụi Cỏ để nhận thêm'],
-        water: ['💧', 'Tưới', `Luống ${plotIdx + 1} · Đã gieo — tưới nước để cây bắt đầu lớn`],
-        boost: ['📖', 'Bón phân', st.seed ? `${st.seed.em} ${CROP_STAGES[st.stage]} · chín sau ${fmtLeft(st.leftMs)} · bón phân (2 câu) để lớn nhanh` : ''],
+        water: ['💧', 'Tưới', st.state === 'dry' ? `Luống ${plotIdx + 1} · Đã gieo — tưới nước để cây bắt đầu lớn` : `${st.seed?.em || ''} Luống ${plotIdx + 1} · Đất khô, cây ngừng lớn — tưới nước (mỗi ngày 1 lần)`],
+        pest: ['🐛', 'Bắt sâu', `${st.seed?.em || ''} Luống ${plotIdx + 1} · ${st.bugs} con sâu đang ăn lá, cây ngừng lớn — bắt sâu ngay!`],
+        boost: ['📖', 'Bón phân', st.seed ? `${st.seed.em} ${CROP_STAGES[st.stage]} · chín sau ${fmtLeft(st.leftMs)} · đất ẩm tới hết hôm nay · bón phân (2 câu) để lớn nhanh` : ''],
         harvest: ['🧺', 'Thu', st.seed ? `${st.seed.em} Luống ${plotIdx + 1} đã chín · thu hoạch!` : ''],
       }[step];
       key = `plot:${plotIdx}:${step}:${seedId}`; ic = L[0]; label = L[1]; banner = L[2];
       act = runAction(() => doPlot(plotIdx, step));
+    } else if (treeIdx >= 0) {
+      const today = dstr();
+      const t = farmMeta.orchard[treeIdx];
+      const st = treeStatus(t, today);
+      const step = nextTreeStep(t, today);
+      const ov = orchardVis[treeIdx];
+      ringTarget = { x: ov.x, z: ov.z, s: 1.1 };
+      dockOn = 'farm';
+      if (step === 'plant') {
+        const sid = TREE_SEED_IDS.find((id) => (farmMeta.seeds[id] || 0) > 0);
+        key = `tree:${treeIdx}:plant:${sid}`;
+        if (sid) { ic = FARM_SEEDS[sid].em; label = 'Trồng cây'; banner = `🕳️ Hố ${treeIdx + 1} · trồng ${FARM_SEEDS[sid].name} (còn ${farmMeta.seeds[sid]})`; act = runAction(() => doOrchard(treeIdx, 'plant', sid)); }
+        else banner = `🕳️ Hố ${treeIdx + 1} trống · cần cây giống 🍎🍊🥭 (thắng trận ở Rừng Sương Mù / Đỉnh Bão Tố)`;
+      } else {
+        const name = `${st.seed.em} ${st.seed.crop}`;
+        key = `tree:${treeIdx}:${step}`;
+        if (step === 'pick') { ic = '🧺'; label = 'Hái quả'; banner = `${name} trĩu quả · hái thôi!`; act = runAction(() => doOrchard(treeIdx, 'pick')); }
+        else if (step === 'water') { ic = '💧'; label = 'Tưới cây'; banner = st.stage < 2 ? `${name} · ${TREE_STAGES[st.stage]} · tưới thêm ${st.need - st.days} ngày nữa là ra quả` : `${name} · tưới hôm nay để cây ra quả`; act = runAction(() => doOrchard(treeIdx, 'water')); }
+        else banner = st.stage < 2 ? `${name} · ${TREE_STAGES[st.stage]} · đã tưới hôm nay, mai tưới tiếp (${st.days}/${st.need} ngày)` : `${name} · đã hái hôm nay, mai tưới để ra lứa mới`;
+      }
+    } else if (penType) {
+      const A = ANIMALS[penType];
+      const td = animalTodo(farmMeta, penType, dstr());
+      dockOn = 'ranch';
+      const place = penType === 'chicken' ? '🐔 Chuồng Gà' : '🐄 Đồng Cỏ Bò';
+      if (td.sick) { key = `pen2:${penType}:sick`; ic = '💊'; label = 'Chữa bệnh'; banner = `${place} · ${td.sick} con đang ốm — khám & chữa bằng câu từ vựng`; act = () => openRanchSheet(penType); }
+      else if (td.ready) { key = `pen2:${penType}:collect`; ic = cropInfo(A.product).em; label = A.productVerb; banner = `${place} · ${td.ready} con có ${cropInfo(A.product).name.toLowerCase()}`; act = runAction(() => doAnimals(penType, 'collect')); }
+      else if (td.canFeed) { key = `pen2:${penType}:feed`; ic = penType === 'chicken' ? '🌽' : '🥬'; label = 'Cho ăn'; banner = `${place} · ${td.hungry} con đang đói · ăn ${A.food}`; act = runAction(() => doAnimals(penType, 'feed')); }
+      else if (!td.count) { key = `pen2:${penType}:buy`; ic = '🛒'; label = 'Con giống'; banner = `${place} trống · đổi ${A.buyCost} nông sản lấy 1 ${penType === 'chicken' ? 'gà con' : 'bê con'}`; act = () => openRanchSheet(penType); }
+      else { key = `pen2:${penType}:view`; ic = A.em; label = 'Xem chuồng'; banner = `${place} ${td.count}/${A.cap} · ${td.hungry ? `cần ${A.food} để cho ăn` : 'đã no hôm nay'}`; act = () => openRanchSheet(penType); }
     } else if (Math.hypot(x - COOK_SPOT.x, z - COOK_SPOT.z) < 3) {
       key = 'cook'; ic = '🍳'; label = 'Nấu ăn';
       banner = '🍳 Bàn Chế Biến · Nấu rau và nấm cục thành đồ ăn Linh Thú';
@@ -1639,10 +1945,12 @@ export async function mountPetWorld(hostEl, ctx = {}) {
         : '🐗 Hôm nay đã bắt đủ heo · mai heo rừng lại về';
     } else if (nearPen) {
       const todo = ranchTodo(farmMeta, dstr());
+      const pigSick = animalTodo(farmMeta, 'pig', dstr()).sick;
       dockOn = 'ranch';
-      if (todo.dig > 0) { key = `pen:dig:${todo.dig}`; ic = '🌰'; label = `Nhặt nấm`; banner = `🌰 ${todo.dig} con heo lớn đã ủi ra Nấm cục`; act = runAction(() => doRanch('dig')); }
+      if (pigSick) { key = `pen:sick:${pigSick}`; ic = '💊'; label = 'Chữa bệnh'; banner = `🐷 ${pigSick} con heo đang ốm — khám & chữa bằng câu từ vựng`; act = () => openRanchSheet('pig'); }
+      else if (todo.dig > 0) { key = `pen:dig:${todo.dig}`; ic = '🌰'; label = `Nhặt nấm`; banner = `🌰 ${todo.dig} con heo lớn đã ủi ra Nấm cục`; act = runAction(() => doRanch('dig')); }
       else if (todo.canFeed) { key = `pen:feed:${todo.hungry}`; ic = '🥕'; label = 'Cho ăn'; banner = `🐷 ${todo.hungry} con đang đói · mỗi con ăn 1 rau củ`; act = runAction(() => doRanch('feed')); }
-      else { key = 'pen:view'; ic = '🐷'; label = 'Chuồng'; banner = farmMeta.ranch.pigs.length ? `🐷 Chuồng ${farmMeta.ranch.pigs.length}/${RANCH_CAP} · ${todo.hungry ? 'cần rau củ để cho ăn' : 'heo đã no hôm nay'}` : '🐷 Chuồng trống · lên Đồi Heo Rừng phía Bắc để bắt heo'; act = () => openRanchSheet(); }
+      else { key = 'pen:view'; ic = '🐷'; label = 'Chuồng'; act = () => openRanchSheet('pig'); banner = farmMeta.ranch.pigs.length ? `🐷 Chuồng ${farmMeta.ranch.pigs.length}/${RANCH_CAP} · ${todo.hungry ? 'cần rau củ để cho ăn' : 'heo đã no hôm nay'}` : '🐷 Chuồng trống · lên Đồi Heo Rừng phía Bắc để bắt heo'; act = () => openRanchSheet(); }
     } else if (houseAt(x, z) && !(Math.hypot(x, z + 1.2) < 3.8)) {
       const h = houseAt(x, z);
       ringTarget = { x: h.x, z: h.z, s: 2.2 };
@@ -1911,6 +2219,29 @@ export async function mountPetWorld(hostEl, ctx = {}) {
         pp.model.obj.position.set(pp.x, 0, pp.z);
         pp.model.update(dt, spd);
       }
+      // v1.85.0: gà lăng xăng trong chuồng gà, bò thong thả gặm cỏ
+      for (const type of ['chicken', 'cow']) {
+        const area = PEN_AREA[type];
+        const speedT = type === 'chicken' ? 1.4 : 0.6;
+        for (const pa of penAnimals[type]) {
+          pa.wait -= dt;
+          if (pa.wait <= 0) {
+            pa.tx = area.x + (Math.random() * 2 - 1) * (area.hw - 0.8);
+            pa.tz = area.z + (Math.random() * 2 - 1) * (area.hd - 0.7);
+            pa.wait = (type === 'chicken' ? 1.5 : 4) + Math.random() * 3;
+          }
+          const dx = pa.tx - pa.x; const dz = pa.tz - pa.z; const d = Math.hypot(dx, dz);
+          let spd = 0;
+          if (d > 0.15) {
+            spd = speedT;
+            pa.x += (dx / d) * spd * dt; pa.z += (dz / d) * spd * dt;
+            pa.model.obj.rotation.y = Math.atan2(dx, dz);
+          }
+          pa.model.obj.position.set(pa.x, 0, pa.z);
+          pa.model.update(dt, spd);
+        }
+      }
+      for (const ov of orchardVis) ov.model?.update(dt);
 
       // Linh Thú trong làng đi dạo nhẹ nhàng
       for (const rp of roamPets) {
@@ -1938,6 +2269,13 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     }
     for (const pv of plotVisuals) {
       pv.plantGroup.position.y = pv.isReady ? 0.22 + Math.abs(Math.sin(wt * 1.4)) * 0.08 : 0.22;
+      if (pv.bugGroup.visible) {
+        pv.bugs.forEach((b, k) => {
+          b.position.x = b.userData.base[0] + Math.sin(wt * 1.7 + k * 2) * 0.12;
+          b.position.z = b.userData.base[1] + Math.cos(wt * 1.3 + k) * 0.1;
+          b.rotation.y = wt * 1.5 + k;
+        });
+      }
     }
     // Hạt hiệu ứng làm việc
     for (let i = bursts.length - 1; i >= 0; i--) {
@@ -1984,7 +2322,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     camera.position.y += (cp.y - camera.position.y) * Math.min(1, dt * 6);
     camera.lookAt(camera.position.x, 0.5, heroActor.group.position.z - cp.lookZ);
 
-    if (now - plotSyncAt > 3000) { plotSyncAt = now; syncPlots3d(); }
+    if (now - plotSyncAt > 3000) { plotSyncAt = now; syncPlots3d(); syncOrchard(); }
     if (!inBattle && now - ctxCheckAt > 220) {
       ctxCheckAt = now;
       updateContext(heroActor.group.position.x, heroActor.group.position.z);
@@ -1996,6 +2334,13 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   }
   rafId = requestAnimationFrame(loop);
   setTimeout(() => loadDeckSource(), 1500); // đọc ngầm kho câu hỏi để trận đầu tiên vào ngay
+  // v1.85.0: tin nông trại đầu ngày (con ốm, luống bị sâu)
+  {
+    const news = [];
+    if (dailyNews.sick.length) news.push(`🤒 ${dailyNews.sick.map((x) => x.name).join(', ')} bị ốm · vào Trang Trại chữa nhé`);
+    if (dailyNews.pests.length) news.push(`🐛 Sâu xuất hiện ở ${dailyNews.pests.length} luống · ra ruộng bắt sâu`);
+    if (news.length) setTimeout(() => toast(news.join(' · '), 4200), 2200);
+  }
 
   activeCleanup = () => {
     stopped = true;

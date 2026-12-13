@@ -314,6 +314,16 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Đồ vật tương tác: Ngủ (đổi ngày ↔ đêm), Đọc sách (3 câu từ vựng, mỗi câu đúng +6 EXP Linh Thú và tính lượt học), Rương / Kho hạt (bảng nông trại), Bếp lò (tab nấu ăn), Ổ rơm (bảng chuồng heo). Không có hành động nào tự cộng điểm.
 - Nước hồ: y = 0.052 ± 0.004 (bờ cát 0.03, mặt đường ≥ 0.06), hết chìm dưới cát gây nhấp nháy.
 
+### 4.35 Nông trại kiểu game thật (v1.85.0)
+- Cây ruộng (`FIELD_SEED_IDS`, 10 loại, nhóm `rau` / `cu` / `qua` / `nam`): Cuốc → Gieo → Tưới → (Bón phân 2 câu) → Thu hoạch. Luống lưu `grownMs`, `tickAt`, `wetUntil`: cây chỉ lớn khi đất ẩm và không có sâu. Tưới 1 lần/ngày, đất ẩm tới 0h. Luống cũ không có `tickAt` vẫn lớn liên tục như trước.
+- Sâu bọ: `rollPests` chạy khi mở bản đồ, mỗi luống tung 1 lần/ngày (`PEST_CHANCE` 0.35, chỉ khi cây đã lớn ≥ 10%). Bắt sâu → `crops.bug`.
+- Vườn cây ăn trái (`ORCHARD_SLOTS` 4, `ORCHARD_SPOTS` ở z 11.6): trồng cây giống rơi ở Rừng Sương Mù / Đỉnh Bão Tố, tưới mỗi ngày; đủ `growDays` ngày tưới thì trưởng thành, ngày nào tưới thì hái được 1 lứa quả (+12 EXP Linh Thú).
+- Vật nuôi (`ANIMALS`): heo (bắt ở Đồi Heo Rừng, tối đa 4), gà (`COOP`, tối đa 6, ăn sâu/ngô, 2 ngày lớn, đẻ trứng), bò (`PASTURE`, tối đa 3, ăn 2 rau củ/bữa, 4 ngày lớn, cho sữa). Gà con / bê đổi bằng nông sản rau củ quả, không dùng vàng.
+- Sức khỏe: `ranchDaily` chạy 1 lần/ngày khi mở bản đồ; mỗi ngày bị bỏ đói −25, dưới 50 là ốm, thêm 6% ốm ngẫu nhiên. Con ốm không lớn, không cho sản phẩm, không xuất chuồng. Chữa: 2 câu từ vựng, đúng ≥ 1 câu → khỏi, sức khỏe 100. Cho ăn +10 sức khỏe.
+- Xuất chuồng (`butcherAnimal`): chỉ con trưởng thành, khỏe mạnh, cần bấm xác nhận; nhận thịt heo ×3 / thịt gà ×2 / thịt bò ×4.
+- Bếp: 17 công thức (`COOK_RECIPES`); món mới trong `PET_ITEMS` có `farmOnly: true`, ẩn khỏi cửa hàng, chỉ hiện trong túi khi đang có.
+- Không hành động nào tự cộng điểm: EXP chỉ đến từ thu hoạch, hái quả và câu trả lời đúng.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

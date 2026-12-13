@@ -11,6 +11,7 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 6. Gộp vào `main`. Vercel tự triển khai.
 
 ## Đã xong
+- [x] v1.85.0 Nông trại kiểu game thật: 10 cây ruộng + 3 cây ăn trái, tưới hằng ngày, sâu bọ, chuồng gà & đồng cỏ bò, sức khỏe vật nuôi (chữa bằng câu từ vựng), xuất chuồng lấy thịt, bếp 17 món. Kiểm thử `tests/phase30.mjs`.
 - [x] v1.84.0 Vào trong 5 ngôi nhà (Nhà của bạn, Thư viện, Nhà nghỉ, Kho nông trại, Chuồng ngủ heo) với đồ vật tương tác; sửa nước hồ nhấp nháy. Kiểm thử `tests/phase29.mjs` mục 3c.
 - [x] v1.83.1 Sửa đường nhấp nháy ở ngã tư làng (đoạn đường chồng cùng độ cao) và mép bóng rung khi chạy.
 - [x] v1.83.0 Bản đồ Thảo Nguyên mượt hơn (DPR 1.5, gộp cỏ & vật đứng yên, bóng cách khung, dừng vẽ khi đấu: ~625 → ~267 lệnh vẽ), vào trận Solo nhanh (tải trước kho đề & ảnh), 30 Linh Thú hoang dã đổi màu từ loài gốc + Sổ tay hoang dã. Kiểm thử `tests/phase29.mjs`. **Tiếp theo:** nông trại thực tế (rau/củ/cây ăn trái, tưới hằng ngày, sâu bọ, gà/heo/bò có sức khỏe, xuất chuồng lấy thịt, bếp nhiều món).

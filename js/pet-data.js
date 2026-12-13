@@ -448,6 +448,38 @@ export const PET_ITEMS = {
     effect: { hunger: 180, mood: 30, exp: 95 },
   },
 
+  // === v1.85.0: MÓN TỰ NẤU Ở NÔNG TRẠI (farmOnly: không bán ở cửa hàng, chỉ có khi tự nấu) ===
+  food_salad: {
+    id: 'food_salad', cat: 'food', em: '🥗', name: 'Salad rau củ', rarity: 'common', farmOnly: true,
+    price: 16, cur: 'gold',
+    desc: 'Rau tươi tự trồng. +40 No (theo Lv) · +8 Vui · +14 Pet EXP.',
+    effect: { hunger: 40, mood: 8, exp: 14 },
+  },
+  food_omelet: {
+    id: 'food_omelet', cat: 'food', em: '🍳', name: 'Trứng chiên hành', rarity: 'common', farmOnly: true,
+    price: 24, cur: 'gold',
+    desc: 'Trứng gà nhà nuôi chiên hành thơm. +55 No (theo Lv) · +8 Vui · +18 Pet EXP.',
+    effect: { hunger: 55, mood: 8, exp: 18 },
+  },
+  food_pumpkin_soup: {
+    id: 'food_pumpkin_soup', cat: 'food', em: '🥣', name: 'Súp bí ngô sữa', rarity: 'rare', farmOnly: true,
+    price: 40, cur: 'gold',
+    desc: 'Súp bí ngô nấu sữa bò tươi. +70 No (theo Lv) · +12 Vui · +26 Pet EXP.',
+    effect: { hunger: 70, mood: 12, exp: 26 },
+  },
+  food_stew: {
+    id: 'food_stew', cat: 'food', em: '🍲', name: 'Thịt heo kho khoai', rarity: 'rare', farmOnly: true,
+    price: 50, cur: 'gold',
+    desc: 'Thịt heo nhà nuôi kho khoai tây. +85 No (theo Lv) · +12 Vui · +32 Pet EXP.',
+    effect: { hunger: 85, mood: 12, exp: 32 },
+  },
+  food_roast_chicken: {
+    id: 'food_roast_chicken', cat: 'food', em: '🍗', name: 'Gà nướng mật ong', rarity: 'rare', farmOnly: true,
+    price: 52, cur: 'gold',
+    desc: 'Gà nhà nuôi nướng vàng giòn. +80 No (theo Lv) · +15 Vui · +30 Pet EXP.',
+    effect: { hunger: 80, mood: 15, exp: 30 },
+  },
+
   // === NƯỚC UỐNG RIÊNG (4 món — chỉ dùng giải khát) ===
   water_spring: {
     id: 'water_spring', cat: 'water', em: '💧', name: 'Nước suối uống', rarity: 'common',
@@ -472,6 +504,13 @@ export const PET_ITEMS = {
     price: 75, cur: 'gold',
     desc: 'Thức uống hảo hạng cho Linh Thú cấp cao. +150 Nước · +25 Vui · +48 Pet EXP.',
     effect: { thirst: 150, mood: 25, exp: 48 },
+  },
+  // v1.85.0: đồ uống tự làm từ vườn trái cây
+  water_smoothie: {
+    id: 'water_smoothie', cat: 'water', em: '🥭', name: 'Sinh tố xoài sữa', rarity: 'rare', farmOnly: true,
+    price: 42, cur: 'gold',
+    desc: 'Xoài chín xay sữa bò tươi. +85 Nước (theo Lv) · +14 Vui · +26 Pet EXP.',
+    effect: { thirst: 85, mood: 14, exp: 26 },
   },
 
   // === NƯỚC TẮM & XÀ PHÒNG RIÊNG (4 món — hoàn toàn tách biệt với nước uống) ===

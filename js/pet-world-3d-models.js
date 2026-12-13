@@ -598,3 +598,193 @@ export function createPig3D(color = 0xf3a5b6, { spots = false } = {}) {
     },
   };
 }
+
+// ============================================================
+// v1.85.0: GÀ & BÒ LOW-POLY cho chuồng gà / đồng cỏ (cùng giao diện { obj, update(dt, speed) } như heo)
+// ============================================================
+export function createChicken3D({ color = 0xfdfbf5, chick = false } = {}) {
+  const root = new THREE.Group();
+  const body = new THREE.Group();
+  root.add(body);
+  const mBody = mat(chick ? 0xfde047 : color);
+  const mRed = mat(0xdc2626);
+  const mBeak = mat(0xf59e0b);
+  const mEye = mat(0x111827, { flat: false, roughness: 0.3 });
+  const torso = new THREE.Mesh(new THREE.SphereGeometry(0.28, 9, 7), mBody);
+  torso.scale.set(0.9, 0.85, 1.15);
+  torso.position.y = 0.42;
+  body.add(torso);
+  const tailF = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.3, 5), mBody);
+  tailF.position.set(0, 0.56, -0.3); tailF.rotation.x = -0.9;
+  body.add(tailF);
+  const head = new THREE.Group();
+  head.position.set(0, 0.66, 0.22);
+  body.add(head);
+  head.add(new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), mBody));
+  const beak = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.12, 4), mBeak);
+  beak.rotation.x = Math.PI / 2; beak.position.set(0, -0.02, 0.17);
+  head.add(beak);
+  if (!chick) {
+    const comb = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.1, 0.16), mRed);
+    comb.position.set(0, 0.15, 0.02);
+    head.add(comb);
+    const wattle = new THREE.Mesh(new THREE.SphereGeometry(0.035, 5, 4), mRed);
+    wattle.position.set(0, -0.1, 0.13);
+    head.add(wattle);
+  }
+  for (const sx of [-1, 1]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.028, 5, 4), mEye);
+    eye.position.set(sx * 0.09, 0.04, 0.12);
+    head.add(eye);
+    const wing = new THREE.Mesh(new THREE.SphereGeometry(0.16, 6, 5), mBody);
+    wing.scale.set(0.35, 0.7, 1.0); wing.position.set(sx * 0.24, 0.44, -0.02);
+    body.add(wing);
+  }
+  const legs = [];
+  for (const sx of [-0.09, 0.09]) {
+    const piv = new THREE.Group();
+    piv.position.set(sx, 0.2, 0);
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.2, 4), mBeak);
+    leg.position.y = -0.1;
+    const foot = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.02, 0.12), mBeak);
+    foot.position.set(0, -0.2, 0.03);
+    piv.add(leg, foot);
+    body.add(piv);
+    legs.push(piv);
+  }
+  if (chick) root.scale.setScalar(0.7);
+  addShadow(root);
+  let phase = Math.random() * 6;
+  let peck = 0;
+  return {
+    obj: root,
+    update(dt, speed = 0) {
+      const moving = speed > 0.2;
+      phase += dt * (moving ? 12 : 3);
+      legs.forEach((l, i) => { l.rotation.x = moving ? Math.sin(phase + i * Math.PI) * 0.6 : 0; });
+      body.position.y = moving ? Math.abs(Math.sin(phase)) * 0.05 : 0;
+      // Đứng yên thì thỉnh thoảng cúi mổ thóc
+      peck = moving ? 0 : (Math.sin(phase * 0.9) > 0.6 ? 1 : 0);
+      head.rotation.x += ((peck ? 0.9 : 0) - head.rotation.x) * Math.min(1, dt * 12);
+      head.position.z = 0.22 + head.rotation.x * 0.08;
+    },
+  };
+}
+
+export function createCow3D({ calf = false } = {}) {
+  const root = new THREE.Group();
+  const body = new THREE.Group();
+  root.add(body);
+  const mWhite = mat(0xf8fafc);
+  const mBlack = mat(0x1f2937);
+  const mPink = mat(0xf4b6c2);
+  const mHorn = mat(0xe7dcc4);
+  const mEye = mat(0x111827, { flat: false, roughness: 0.3 });
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.62, 1.35), mWhite);
+  torso.position.y = 0.92;
+  body.add(torso);
+  for (const [x, y, z, w, h, d] of [[0.41, 0.98, 0.15, 0.02, 0.34, 0.46], [-0.41, 0.9, -0.3, 0.02, 0.3, 0.4], [0.1, 1.24, -0.35, 0.44, 0.02, 0.36]]) {
+    const sp = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mBlack);
+    sp.position.set(x, y, z);
+    body.add(sp);
+  }
+  const head = new THREE.Group();
+  head.position.set(0, 1.12, 0.78);
+  body.add(head);
+  head.add(new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.42, 0.42), mWhite));
+  const muzzle = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.22, 0.16), mPink);
+  muzzle.position.set(0, -0.12, 0.26);
+  head.add(muzzle);
+  for (const sx of [-1, 1]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.04, 6, 5), mEye);
+    eye.position.set(sx * 0.14, 0.06, 0.21);
+    head.add(eye);
+    const ear = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.08, 0.12), mWhite);
+    ear.position.set(sx * 0.3, 0.1, -0.02);
+    head.add(ear);
+    if (!calf) {
+      const horn = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.18, 5), mHorn);
+      horn.position.set(sx * 0.18, 0.28, -0.04);
+      horn.rotation.z = sx * -0.5;
+      head.add(horn);
+    }
+  }
+  const udder = new THREE.Mesh(new THREE.SphereGeometry(0.15, 7, 5), mPink);
+  udder.scale.set(1, 0.6, 1); udder.position.set(0, 0.58, -0.3);
+  if (!calf) body.add(udder);
+  const legs = [];
+  for (const [x, z] of [[-0.28, 0.5], [0.28, 0.5], [-0.28, -0.5], [0.28, -0.5]]) {
+    const piv = new THREE.Group();
+    piv.position.set(x, 0.64, z);
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.58, 0.16), mWhite);
+    leg.position.y = -0.29;
+    const hoof = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.08, 0.17), mBlack);
+    hoof.position.y = -0.6;
+    piv.add(leg, hoof);
+    body.add(piv);
+    legs.push(piv);
+  }
+  const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.55, 4), mWhite);
+  tail.position.set(0, 0.9, -0.72);
+  body.add(tail);
+  if (calf) root.scale.setScalar(0.65);
+  addShadow(root);
+  let phase = Math.random() * 6;
+  return {
+    obj: root,
+    update(dt, speed = 0) {
+      const moving = speed > 0.15;
+      phase += dt * (moving ? 5 : 1.4);
+      legs.forEach((l, i) => { l.rotation.x = moving ? Math.sin(phase + (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI : 0)) * 0.4 : 0; });
+      head.rotation.x = moving ? 0 : 0.45 + Math.sin(phase) * 0.1; // đứng yên thì cúi gặm cỏ
+      tail.rotation.z = Math.sin(phase * 2) * 0.35;
+    },
+  };
+}
+
+// v1.85.0: Cây ăn trái low-poly theo giai đoạn (0 cây giống · 1 cây non · 2 trưởng thành) + quả khi tới mùa
+export function createFruitTree3D(fruit = 'apple') {
+  const root = new THREE.Group();
+  const mTrunk = mat(0x8b5a2b);
+  const mLeaf = mat(fruit === 'mango' ? 0x2f7d3b : fruit === 'orange' ? 0x3f8f45 : 0x4c9a3f);
+  const mFruit = mat({ apple: 0xdc2626, orange: 0xf97316, mango: 0xfacc15 }[fruit] || 0xdc2626);
+  const mound = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.05, 0.16, 10), mat(0x7a4f2e));
+  mound.position.y = 0.08;
+  mound.receiveShadow = true;
+  root.add(mound);
+  const tree = new THREE.Group();
+  root.add(tree);
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 1.6, 6), mTrunk);
+  trunk.position.y = 0.8; trunk.castShadow = true;
+  tree.add(trunk);
+  const crowns = [];
+  for (const [x, y, z, r] of [[0, 2.0, 0, 0.95], [0.55, 1.7, 0.15, 0.62], [-0.5, 1.75, -0.1, 0.66], [0.05, 2.5, -0.1, 0.6]]) {
+    const c = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), mLeaf);
+    c.position.set(x, y, z); c.castShadow = true;
+    tree.add(c); crowns.push(c);
+  }
+  const fruits = new THREE.Group();
+  tree.add(fruits);
+  for (let i = 0; i < 9; i++) {
+    const a = i * 2.4;
+    const f = new THREE.Mesh(new THREE.SphereGeometry(0.13, 7, 5), mFruit);
+    f.position.set(Math.cos(a) * 0.85, 1.55 + (i % 3) * 0.32, Math.sin(a) * 0.85);
+    fruits.add(f);
+  }
+  const water = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.02, 12), new THREE.MeshLambertMaterial({ color: 0x3b6e8f, transparent: true, opacity: 0.45 }));
+  water.position.y = 0.17;
+  root.add(water);
+  let t = Math.random() * 6;
+  return {
+    obj: root,
+    set({ stage = 0, fruiting = false, watered = false } = {}) {
+      tree.scale.setScalar([0.32, 0.62, 1][stage] ?? 1);
+      fruits.visible = !!fruiting;
+      water.visible = !!watered;
+    },
+    update(dt) {
+      t += dt;
+      tree.rotation.z = Math.sin(t * 0.9) * 0.015;
+    },
+  };
+}
