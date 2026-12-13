@@ -157,6 +157,18 @@ export function createChibiHero3D({ tier = 0, gender = 'male', profile = 'warrio
     obj: root,
     play(name) { mode = name; },
     update(dt) {
+      // v1.82.0: 'Work' = vung tay cuốc đất / tưới nước tại chỗ
+      if (mode === 'Work') {
+        phase += dt * 11;
+        const swing = Math.sin(phase);
+        armR.rotation.x = -1.1 + swing * 0.9;
+        armL.rotation.x = -0.8 + swing * 0.7;
+        legL.rotation.x *= 0.8;
+        legR.rotation.x *= 0.8;
+        bodyPivot.position.y = Math.max(0, swing) * 0.05;
+        head.rotation.z = 0;
+        return;
+      }
       const running = mode === 'Running_A' || mode === 'Walking_A';
       const spd = mode === 'Running_A' ? 12.5 : mode === 'Walking_A' ? 8.5 : 2.6;
       phase += dt * spd;
@@ -508,4 +520,81 @@ export function createPetModel3D(pet, info) {
   if (id === 'hoa_ho' || id === 'chim_lua' || info?.elem === 'fire') return createFireFoxPet3D();
   if (id === 'thuy_long' || info?.elem === 'water') return createWaterDragonPet3D();
   return null;
+}
+
+// ============================================================
+// v1.82.0: HEO LOW-POLY (heo rừng ngoài đồng & heo nuôi trong chuồng) — tự dựng bằng khối cơ bản
+// ============================================================
+export function createPig3D(color = 0xf3a5b6, { spots = false } = {}) {
+  const root = new THREE.Group();
+  const body = new THREE.Group();
+  root.add(body);
+  const mSkin = mat(color);
+  const mDark = mat(new THREE.Color(color).multiplyScalar(0.72).getHex());
+  const mEye = mat(0x1f2937, { flat: false, roughness: 0.3 });
+  const mHoof = mat(0x5b4636);
+
+  const torso = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8), mSkin);
+  torso.scale.set(0.95, 0.82, 1.25);
+  torso.position.y = 0.55;
+  body.add(torso);
+  if (spots) {
+    for (const [x, y, z, r] of [[0.32, 0.72, 0.1, 0.16], [-0.28, 0.66, -0.3, 0.13], [0.05, 0.9, -0.2, 0.12]]) {
+      const sp = new THREE.Mesh(new THREE.SphereGeometry(r, 6, 5), mat(0x5b4636));
+      sp.scale.set(1, 0.35, 1);
+      sp.position.set(x, y, z);
+      body.add(sp);
+    }
+  }
+  const head = new THREE.Group();
+  head.position.set(0, 0.72, 0.6);
+  body.add(head);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.34, 10, 8), mSkin);
+  head.add(skull);
+  const snout = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.14, 10), mDark);
+  snout.rotation.x = Math.PI / 2;
+  snout.position.set(0, -0.05, 0.32);
+  head.add(snout);
+  for (const sx of [-1, 1]) {
+    const nostril = new THREE.Mesh(new THREE.SphereGeometry(0.03, 5, 4), mEye);
+    nostril.position.set(sx * 0.06, -0.05, 0.4);
+    head.add(nostril);
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 6, 5), mEye);
+    eye.position.set(sx * 0.15, 0.09, 0.26);
+    head.add(eye);
+    const ear = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.2, 4), mDark);
+    ear.position.set(sx * 0.2, 0.3, 0.02);
+    ear.rotation.set(0.5, 0, sx * -0.35);
+    head.add(ear);
+  }
+  const legs = [];
+  for (const [x, z] of [[-0.24, 0.34], [0.24, 0.34], [-0.24, -0.34], [0.24, -0.34]]) {
+    const piv = new THREE.Group();
+    piv.position.set(x, 0.32, z);
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.3, 6), mSkin);
+    leg.position.y = -0.15;
+    const hoof = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.09, 0.07, 6), mHoof);
+    hoof.position.y = -0.3;
+    piv.add(leg, hoof);
+    body.add(piv);
+    legs.push(piv);
+  }
+  const tail = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.025, 4, 8, Math.PI * 1.5), mSkin);
+  tail.position.set(0, 0.68, -0.62);
+  body.add(tail);
+  addShadow(root);
+
+  let phase = Math.random() * 6;
+  return {
+    obj: root,
+    update(dt, speed = 0) {
+      const moving = speed > 0.2;
+      phase += dt * (moving ? 6 + speed * 2.2 : 2);
+      const amp = moving ? Math.min(0.7, 0.25 + speed * 0.1) : 0;
+      legs.forEach((l, i) => { l.rotation.x = Math.sin(phase + (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI : 0)) * amp; });
+      body.position.y = moving ? Math.abs(Math.sin(phase)) * 0.06 : 0;
+      head.rotation.x = moving ? Math.sin(phase * 0.5) * 0.08 : 0.12 + Math.sin(phase * 0.7) * 0.12; // đứng yên thì cúi ủi đất
+      tail.rotation.z = Math.sin(phase * 2.2) * 0.5;
+    },
+  };
 }

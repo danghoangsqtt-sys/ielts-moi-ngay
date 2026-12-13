@@ -2,6 +2,25 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.82.0 · 2026-12-13
+- **Thảo Nguyên giai đoạn 2: bản đồ rộng, trồng trọt & chăn nuôi (`js/pet-world.js`, `js/pet-world-art.js`, `js/pet-farm-core.js`, `js/pet-world-3d-models.js`, `styles.css`, `sw.js`)**:
+  - Bản đồ gấp đôi chiều ngang: Làng · 🌾 Nông Trại Nắng (Đông) · 🐷 Trang Trại Heo + 🐗 Đồi Heo Rừng (Tây), nối bằng đường lát đá; hồ nước mép cong có bờ cát.
+  - Ruộng 12 luống làm trực tiếp trong thế giới: ⛏️ Cuốc → 🌱 Gieo → 💧 Tưới → cây lớn 4 giai đoạn → 🧺 Thu; 📖 Bón phân bằng 2 câu từ vựng.
+  - Heo rừng chạy trốn; áp sát + đúng 1 câu từ vựng để bắt (2 con/ngày, chuồng 4 con); cho ăn rau 3 ngày heo lớn, mỗi ngày tìm 1 🌰 Nấm cục → món 🍲 Súp Nấm Cục.
+  - HUD một màu nhấn xanh lá: thanh dưới 5 nút icon nét đơn sắc để đi nhanh giữa các vùng, nút hành động theo chỗ đứng, thanh trên gọn không tràn.
+  - Migration `petFarm`: 6 luống cũ giữ nguyên trong 12 luống mới, thêm `ranch` và `selSeed`; không xoá dữ liệu.
+  - Kiểm thử mới `tests/phase28.mjs` (6/6); SW `ielts-v135`.
+
+## 1.81.0 · 2026-12-13
+- **Thảo Nguyên giai đoạn 1: bố cục cân đối & cảnh tự nhiên (`js/pet-world.js`, `js/pet-world-art.js`, `styles.css`, `sw.js`)**:
+  - Thẻ Linh Thú trên điện thoại: 4 nút chăm sóc một hàng + 2 nút rộng Thảo Nguyên / Đấu (hết cảnh nút "Đấu" đứng lẻ một hàng).
+  - Đồng cỏ 260 m có đồi thoải và rừng thưa bao quanh, sương cùng màu trời: không còn tấm đất vuông lơ lửng giữa trời xanh.
+  - Nắng ấm chiếu xiên; cỏ hoang màu tự nhiên (bỏ tím và xanh ngọc), bụi cỏ mọc lộn xộn trên mảng đất mép mềm; đom đóm chỉ hiện ban đêm.
+  - Cổng Đấu dời về cuối trục Bắc–Nam; bỏ tinh thể giữa làng.
+  - Biển tên cỡ cố định (chữ ~14 px), tự ẩn khi xa, khi đè nhau hoặc lệch ra ngoài màn hình.
+  - Thay 6 nút viên thuốc bên phải bằng thanh dưới 4 nút + nút hành động theo chỗ đứng (Vườn / Thu / Nấu ăn / Khám / Tìm thú / Đấu); nút góc nhìn và Ngày/Đêm lên thanh đầu.
+  - SW `ielts-v134`.
+
 ## 1.69.0 · 2026-12-12
 - **Phase 22 · Sửa lỗi từ tester (`js/rank-sync.js` mới, `js/weekplan.js`, `app.js`, `js/wallpaper.js`, `styles.css`, `sw.js`)**:
   - **Kiểm tra đầu vào đặt bậc nhân vật**: Band ước tính 5.5 → nhân vật lên thẳng **Bậc 7 · Kiếm thánh đa ngữ** (bậc cao nhất có Band ≤ kết quả, chỉ nâng không hạ). 7 chỉ số STAT đồng bộ theo band từng kỹ năng (mạnh ~90, yếu ~10) nên chỉ số thấp nhất trùng "Trọng tâm". Người đã làm kiểm tra trước bản này được đặt bậc bù 1 lần kèm hộp **"Nhân vật thức tỉnh"**.

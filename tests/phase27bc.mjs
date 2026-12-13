@@ -42,7 +42,7 @@ test('27B.2 Trồng hạt → Tưới tăng tốc bằng từ vựng (2 lần ch
   const w2 = waterBoostPlot(f, 0, t0 + 2000);
   ok(w2.ok && w2.readyNow, 'Tưới lần 2 chín tức thì');
   const h = harvestPlot(f, 0, { slots: [{ speciesId: 'moc_mieu', dead: false }], now: t0 + 2000, rng: () => 0.1 });
-  ok(h.ok && h.doubled && h.qty === 2 && f.crops.carrot === 2 && f.plots[0] === null && f.harvests === 1, 'Thu hoạch x2 Thảo hệ & làm trống ô đất');
+  ok(h.ok && h.doubled && h.qty === 2 && f.crops.carrot === 2 && f.plots[0]?.tilled === true && !f.plots[0].seedId && f.harvests === 1, 'Thu hoạch x2 Thảo hệ, đất vẫn tơi để gieo lại');
 });
 
 test('27B.3 Bàn Chế Biến: nấu rau củ thành đồ ăn/nước uống hợp lệ trong PET_ITEMS', () => {
@@ -57,14 +57,14 @@ test('27B.3 Bàn Chế Biến: nấu rau củ thành đồ ăn/nước uống h�
 
 test('27C.1 Trạm Linh Thú, 3 Nhiệm vụ Thảo Nguyên & Hiệu ứng 5 hệ cho cả Solo + PvP', () => {
   eq(MEADOW_QUESTS.length, 3, '3 nhiệm vụ Thảo Nguyên');
-  eq(APP_VERSION, '1.80.0', 'APP_VERSION 1.80.0');
+  eq(APP_VERSION, '1.82.0', 'APP_VERSION 1.82.0');
   const pw = read('js/pet-world.js');
-  ok(pw.includes('openFarmSheet') && pw.includes('runWaterVocabQuiz') && pw.includes('openHealStation'), 'pet-world.js đủ Vườn, Tưới từ vựng & Trạm');
+  ok(pw.includes('openFarmSheet') && pw.includes('boostPlotQuiz') && pw.includes('openHealStation'), 'pet-world.js đủ Vườn, Bón phân từ vựng & Trạm');
   ok(pw.includes('populateKayKitWorld') && pw.includes('makeCropTextures') && pw.includes('makeTallGrassTex'), 'pet-world.js dùng kiến trúc/nhân vật/NPC KayKit 3D + rau & cỏ 2.5D');
   ok(pw.includes('pwb-stage-fx') && pw.includes('is-lunge'), 'pet-world.js có hiệu ứng 5 hệ & lao tới');
   ok(read('js/pet-pvp-ui.js').includes('el-thunder') && read('js/pet-pvp-ui.js').includes('arenaEl.classList.add'), 'PvP Arena có hiệu ứng 5 hệ');
   const sw = read('sw.js');
-  ok(sw.includes("const VERSION = 'ielts-v133'") && sw.includes('./js/pet-farm-core.js') && sw.includes('./js/pet-world-art.js') && sw.includes('./js/pet-world-3d-models.js'), 'SW precache pet-farm-core.js, pet-world-art.js & pet-world-3d-models.js');
+  ok(sw.includes("const VERSION = 'ielts-v135'") && sw.includes('./js/pet-farm-core.js') && sw.includes('./js/pet-world-art.js') && sw.includes('./js/pet-world-3d-models.js'), 'SW precache pet-farm-core.js, pet-world-art.js & pet-world-3d-models.js');
 });
 
 console.log(`\nPhase 27BC Tests: ${pass}/${results.length} PASS`);
