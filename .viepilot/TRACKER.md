@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 25A — Nhiệm Vụ Linh Hoạt: Học Ở Đâu Trong App Cũng Tính (`v1.75.0` · Done)
-- **Current Task**: Hoàn tất 6/6 tasks (25A.1–25A.6): `tests/phase25a.mjs` 7/7 + 5 bộ cũ PASS (tổng 43/43); kiểm chứng trình duyệt 0 lỗi console
-- **Last Activity**: 2026-12-13 · `v1.75.0` (`ielts-v126`): `recordStudy()` + sổ nguồn `studySrc` + sự kiện `ielts:study`; Band 4–5, Kho bài, Từ điển, Pomodoro đều tính vào nhiệm vụ; nhiệm vụ hiển thị nguồn "12 Band 4–5 · 6 Kho bài"
+- **Current Phase**: Phase 26B — Gửi Qua Zalo (Tệp Mã Hóa PIN) + Kéo-Thả + Hướng Dẫn Có Hình (`v1.77.0` · Done)
+- **Current Task**: Hoàn tất 5/5 tasks (26B.1–26B.5): `tests/phase26b.mjs` 8/8 + 7 bộ cũ PASS (tổng 62/62); thử thật 2 trình duyệt: xuất tệp mã hóa (không chứa PIN/dữ liệu rõ) → nhập sai PIN bị chặn → đúng PIN nhận đủ 25 thẻ/nhật ký/555 vàng, 0 lỗi console
+- **Last Activity**: 2026-12-13 · `v1.76.0` (`ielts-v127`): vá lỗ hổng nhập tệp thiếu niêm phong (S2), đóng gói `vendor/` PeerJS/QRCode/jsQR (S3), chuyển máy P2P ECDH + AES-GCM, so sánh 2 máy, Hoàn tác 7 ngày, quét QR trong app, banner máy mới, CSP `camera=(self)`
 
 ## Progress Overview
 ```
@@ -26,8 +26,11 @@ Phase 21: Notion Light Bento Redesign  [██████████] 100% (4/
 Phase 22: Tester Feedback Fixes        [██████████] 100% (6/6 tasks · v1.69.0)
 Phase 23A–24B: Linh Thú · PvP · Bảo vệ [██████████] 100% (v1.70.0 → v1.74.7)
 Phase 25A: Nhiệm vụ linh hoạt        [██████████] 100% (6/6 tasks · v1.75.0)
-Phase 25B: Tự học ngoài app          [░░░░░░░░░░] 0%   (0/5 tasks · v1.76.0)
-Phase 25C: Nhiệm vụ tự chọn           [░░░░░░░░░░] 0%   (0/4 tasks · v1.77.0)
+Phase 25B: Tự học ngoài app          [░░░░░░░░░░] 0%   (0/5 tasks · sau Phase 26)
+Phase 25C: Nhiệm vụ tự chọn           [░░░░░░░░░░] 0%   (0/4 tasks · sau Phase 26)
+Phase 26A: Bảo mật + Chuyển máy P2P    [██████████] 100% (6/6 tasks · v1.76.0)
+Phase 26B: Gửi Zalo PIN + Hướng dẫn   [██████████] 100% (5/5 tasks · v1.77.0)
+Phase 26C: Ghép đôi + Gộp thông minh  [░░░░░░░░░░] 0%   (0/4 tasks · v1.78.0)
 ─────────────────────────────────────────────────────
 Overall (46 tasks):                      [██████████] 100%
 ```
@@ -90,6 +93,7 @@ Chờ người học thử nghiệm khóa Ôn Tập Trung Band 4–5 (10 Units) 
 | 2026-12-11 | Lập & hoàn tất Phase 19 (`v1.65.0`): Từ Điển & Tra Cứu Từ Vựng (16.250 mục offline + tự động tra mạng không API key qua `api/dict.js` & CORS fallback) — 3 tasks (19.1–19.3) | `vp-evolve` + `vp-auto` | 19 |
 | 2026-12-12 | Lập Phase 22 (`v1.69.0`, 6 tasks 22.1–22.6) từ `docs/brainstorm/session-2026-12-12-tester-feedback.md`: D1 Kiểm tra đầu vào đặt bậc nhân vật (Band ≤ ước tính, chỉ nâng) + đồng bộ 7 STAT; D2 Thi thử cộng STAT theo phần có trần/ngày; D3 Hợp đồng JSON gắn báo cáo + validator tự sửa alias + báo đủ lỗi; sửa layout Studio Hình nền (flex-shrink) | `vp-evolve` | 22 |
 | 2026-12-12 | Hoàn tất & đẩy Phase 22 (`v1.69.0`) lên `main`. Lập Phase 23A–23C (`v1.70.0`→`v1.72.0`) từ `docs/brainstorm/session-2026-12-12-spirit-pets-economy.md` (D1 Pixel-art viền đậm, D2 PvP WebRTC 4 số + QR + AI Bot, D3 Chăm sóc nhẹ nhàng, D4 3 Phase); bắt đầu triển khai Phase 23A | `vp-evolve` + `vp-auto` | 23A |
+| 2026-12-13 | Lập Phase 26A–26C (`v1.76.0`→`v1.78.0`, 14 tasks) từ `docs/brainstorm/session-2026-12-13-device-sync.md`: chuyển máy thuần frontend (P2P mã 6 số + QR quét trong app, không relay máy chủ), so sánh 2 máy + Hoàn tác 7 ngày; bảo mật S1 tệp Zalo mã hóa PIN, S2 vá lỗ hổng nhập tệp thiếu niêm phong, S3 đóng gói cục bộ PeerJS/QR. 25B–25C dời sau Phase 26. Bắt đầu Phase 26A | `vp-evolve` + `vp-auto` | 26A |
 | 2026-12-13 | Lập Phase 25A–25C (`v1.75.0`→`v1.77.0`, 15 tasks) từ `docs/brainstorm/session-2026-12-13-flexible-quests.md`: D1 làm đủ A+B+C+D; D2 tự học ngoài app cần bằng chứng nhẹ + 3 câu kiểm tra; D3 tối đa 3 lần/ngày, vàng 50%, không tính xếp hạng; D4 5 nhiệm vụ cốt lõi + tự chọn 5 + 1 lượt đổi. Bắt đầu triển khai Phase 25A | `vp-evolve` + `vp-auto` | 25A |
 | 2026-12-11 | Lập Phase 20A (`v1.66.0`, 4 tasks) & Phase 20B (`v1.67.0`, 3 tasks): Ôn Tập Trung Band 4–5 (10 Units độc lập tách riêng U9 The Passive/Diagram & U10 Modal Verbs/Discuss Both Views + Writing Reference + Lazy-load `data/band45/` + đồng bộ SRS thông minh) từ `docs/brainstorm/session-2026-12-11-band45-course.md` | `vp-evolve` | 20A–20B |
 

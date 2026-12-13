@@ -3,6 +3,7 @@ import { LADDER, STEPS, SCHEMA_VERSION } from './balance.js';
 import { STORES, db, all, get, put, putMany, getMeta, updateMeta, settings } from './db.js';
 import { DAY, dstr, sod, shuffle, norm, esc, download, spk } from './utils.js';
 import { mergeBank, migrate } from './migrate.js';
+import { packageProblem, sanitizePackage } from './sync-guard.js';
 
 export const cardId = (type, front) => type + '|' + norm(front);
 
@@ -156,35 +157,40 @@ export function parseQuick(text, type, lesson) {
   return { lesson, [key]: items.filter((p) => p.length >= 2).map(([a, b, ex]) => type === 'colloc' ? { phrase: a, meaning: b, example: ex || '' } : { word: a, meaning: b, example: ex || '' }) };
 }
 
-export async function exportBackup(tag = '') {
+export async function buildBackupData() {
   const metaAll = (await all('meta')).filter((m) => m.id !== 'wallpaperBg');
-  const data = { app: 'ielts-app-backup', version: 1, schemaVersion: SCHEMA_VERSION, exported: new Date().toISOString(), cards: await all('cards'), texts: await all('texts'), meta: metaAll };
+  return { app: 'ielts-app-backup', version: 1, schemaVersion: SCHEMA_VERSION, exported: new Date().toISOString(), cards: await all('cards'), texts: await all('texts'), meta: metaAll };
+}
+
+export async function exportBackup(tag = '') {
+  const data = await buildBackupData();
   download(`ielts-sao-luu-${dstr()}${tag ? '-' + tag : ''}.json`, JSON.stringify(data), 'application/json');
 }
 
 export function backupProblem(b) {
-  for (const s of STORES) {
-    if (!Array.isArray(b[s])) return `thiếu mục "${s}"`;
-    const i = b[s].findIndex((x) => !x || typeof x !== 'object' || typeof x.id !== 'string' || !x.id);
-    if (i >= 0) return `${s}[${i}] không có id`;
-  }
-  if (!b.cards.length && !b.meta.length) return 'tệp không có dữ liệu';
-  return '';
+  return packageProblem(b);
+}
+
+// Ghi đè toàn bộ 3 kho trong 1 giao dịch (lỗi giữa chừng → dữ liệu cũ còn nguyên)
+export async function writeAllStores(data) {
+  const d = await db();
+  await new Promise((res, rej) => {
+    const t = d.transaction(STORES, 'readwrite');
+    t.oncomplete = res; t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('Khôi phục bị huỷ, dữ liệu cũ còn nguyên'));
+    try { for (const s of STORES) { const st = t.objectStore(s); st.clear(); (data[s] || []).forEach((v) => st.put(v)); } } catch (e) { t.abort(); rej(e); }
+  });
+  await migrate(); // nâng cấp dữ liệu bản cũ (vd v1.3 chưa có schemaVersion)
 }
 
 export async function restoreBackup(b) {
   const bad = backupProblem(b);
   if (bad) throw new Error(`Tệp sao lưu không hợp lệ (${bad}). Dữ liệu hiện tại chưa bị thay đổi.`);
   if (!confirm(`Khôi phục ${b.cards.length} thẻ, ${b.texts.length} bài từ bản sao lưu ngày ${String(b.exported || '').slice(0, 10) || '?'}? Dữ liệu hiện tại sẽ được tự lưu ra tệp trước.`)) return { cards: 0, texts: 0 };
+  // Phase 26A (S2): lọc gói — khóa bảo vệ thiếu/sai niêm phong giữ dữ liệu máy này, bỏ khóa riêng thiết bị
+  const { data, report } = sanitizePackage(b, await all('meta'));
   await exportBackup('truoc-khoi-phuc');
-  const d = await db();
-  await new Promise((res, rej) => {
-    const t = d.transaction(STORES, 'readwrite');
-    t.oncomplete = res; t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('Khôi phục bị huỷ, dữ liệu cũ còn nguyên'));
-    try { for (const s of STORES) { const st = t.objectStore(s); st.clear(); b[s].forEach((v) => st.put(v)); } } catch (e) { t.abort(); rej(e); }
-  });
-  await migrate(); // nâng cấp dữ liệu bản cũ (vd v1.3 chưa có schemaVersion)
-  return { cards: b.cards.length, texts: b.texts.length };
+  await writeAllStores(data);
+  return { cards: data.cards.length, texts: data.texts.length, report };
 }
 
 // Bài tập nhanh sau khi học thẻ mới
