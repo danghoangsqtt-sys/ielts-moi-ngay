@@ -3116,3 +3116,12 @@ body.dh-curtain-on nav.tabs { filter: blur(18px); }
 .pw-pig { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; }
 .pw-pig-ico { font-size: 1.7rem; width: 36px; text-align: center; }
 .pw-pig .pw-pbar { margin-top: 4px; }
+.pw-pig { align-items: flex-start; }
+.pw-hp { display: flex; align-items: center; gap: 6px; margin-top: 5px; font-size: .72rem; color: #64748b; }
+.pw-hp .pw-pbar { flex: 1; margin-top: 0; }
+.pw-hp b { min-width: 24px; text-align: right; }
+.pw-pig-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.pw-seed-group { font-size: .74rem; color: #64748b; margin: 8px 0 4px; font-weight: 600; }
+.pw-tree-bar { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 7px 10px; font-size: .78rem; margin: 8px 0; color: #14532d; }
+.pw-plot.is-thirsty { border-color: #fcd34d; background: #fffbeb; }
+.pw-plot.is-bugs { border-color: #fca5a5; background: #fef2f2; }

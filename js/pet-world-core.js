@@ -11,13 +11,25 @@ export const MAX_WILD_REWARDS_PER_DAY = 12;
 // v1.83.0: tỉ lệ gặp loài hoang dã riêng của bãi cỏ (30 loài mới) thay vì 20 loài nuôi được
 export const WILD_SPECIES_CHANCE = 0.7;
 
+// v1.85.0: danh mục cây trồng kiểu game nông trại. cat: rau · cu (củ) · qua (quả) · nam (nấm) · tree (cây ăn trái).
+// growMin: phút đất ẩm cần để chín (đất khô hoặc có sâu thì cây ngừng lớn) · yieldQty: [ít, nhiều]
+// Cây ăn trái (tree) trồng ở Vườn Cây Ăn Trái: lớn theo SỐ NGÀY được tưới; trưởng thành thì ngày nào tưới cũng cho quả.
 export const FARM_SEEDS = Object.freeze({
-  carrot: { id: 'carrot', em: '🥕', name: 'Hạt Cà rốt', growMin: 12, yield: 'food_rice', rarity: 'common' },
-  tomato: { id: 'tomato', em: '🍅', name: 'Hạt Cà chua', growMin: 18, yield: 'food_burger', rarity: 'common' },
-  corn:   { id: 'corn',   em: '🌽', name: 'Hạt Ngô ngọt', growMin: 25, yield: 'food_meat', rarity: 'rare' },
-  berry:  { id: 'berry',  em: '🍓', name: 'Hạt Dâu Linh Quả', growMin: 35, yield: 'water_milk', rarity: 'rare' },
-  shroom: { id: 'shroom', em: '🍄', name: 'Bào tử Nấm Sáng', growMin: 45, yield: 'food_feast', rarity: 'epic' },
+  bokchoy: { id: 'bokchoy', em: '🥬', name: 'Hạt Cải xanh', crop: 'Cải xanh', cat: 'rau', growMin: 8, yieldQty: [1, 2], rarity: 'common' },
+  spinach: { id: 'spinach', em: '🌿', name: 'Hạt Rau muống', crop: 'Rau muống', cat: 'rau', growMin: 10, yieldQty: [1, 2], rarity: 'common' },
+  carrot:  { id: 'carrot', em: '🥕', name: 'Hạt Cà rốt', crop: 'Cà rốt', cat: 'cu', growMin: 12, yieldQty: [1, 1], yield: 'food_rice', rarity: 'common' },
+  onion:   { id: 'onion', em: '🧅', name: 'Hạt Hành tây', crop: 'Hành tây', cat: 'cu', growMin: 16, yieldQty: [1, 2], rarity: 'common' },
+  potato:  { id: 'potato', em: '🥔', name: 'Củ giống Khoai tây', crop: 'Khoai tây', cat: 'cu', growMin: 22, yieldQty: [2, 3], rarity: 'rare' },
+  tomato:  { id: 'tomato', em: '🍅', name: 'Hạt Cà chua', crop: 'Cà chua', cat: 'qua', growMin: 18, yieldQty: [1, 2], yield: 'food_burger', rarity: 'common' },
+  corn:    { id: 'corn', em: '🌽', name: 'Hạt Ngô ngọt', crop: 'Ngô ngọt', cat: 'qua', growMin: 25, yieldQty: [1, 2], yield: 'food_meat', rarity: 'rare' },
+  berry:   { id: 'berry', em: '🍓', name: 'Hạt Dâu Linh Quả', crop: 'Dâu tây', cat: 'qua', growMin: 35, yieldQty: [1, 2], yield: 'water_milk', rarity: 'rare' },
+  pumpkin: { id: 'pumpkin', em: '🎃', name: 'Hạt Bí ngô', crop: 'Bí ngô', cat: 'qua', growMin: 40, yieldQty: [1, 1], rarity: 'epic' },
+  shroom:  { id: 'shroom', em: '🍄', name: 'Bào tử Nấm Sáng', crop: 'Nấm sáng', cat: 'nam', growMin: 45, yieldQty: [1, 2], yield: 'food_feast', rarity: 'epic' },
+  tree_apple:  { id: 'tree_apple', em: '🍎', name: 'Cây giống Táo', crop: 'Táo', fruit: 'apple', cat: 'tree', growDays: 2, yieldQty: [2, 3], rarity: 'rare' },
+  tree_orange: { id: 'tree_orange', em: '🍊', name: 'Cây giống Cam', crop: 'Cam', fruit: 'orange', cat: 'tree', growDays: 2, yieldQty: [2, 3], rarity: 'rare' },
+  tree_mango:  { id: 'tree_mango', em: '🥭', name: 'Cây giống Xoài', crop: 'Xoài', fruit: 'mango', cat: 'tree', growDays: 3, yieldQty: [2, 4], rarity: 'epic' },
 });
+export const SEED_CATS = Object.freeze({ rau: '🥬 Rau', cu: '🥕 Củ', qua: '🍅 Quả', nam: '🍄 Nấm', tree: '🌳 Cây ăn trái' });
 
 // 3 khu bụi cỏ trên bản đồ (tọa độ thế giới 3D: x, z, bán kính nửa w/d)
 export const GRASS_ZONES = Object.freeze([
@@ -26,7 +38,7 @@ export const GRASS_ZONES = Object.freeze([
     em: '🌿', color: '#22c55e', lvMin: 2, lvMax: 14,
     x: -9.5, z: -7.5, hw: 5.2, hd: 4.0,
     expWin: 38, eggChance: 0.03,
-    seeds: ['carrot', 'tomato'],
+    seeds: ['carrot', 'tomato', 'bokchoy', 'spinach', 'onion'],
     foods: ['food_rice', 'water_spring'],
   },
   {
@@ -34,7 +46,7 @@ export const GRASS_ZONES = Object.freeze([
     em: '🌲', color: '#0d9488', lvMin: 15, lvMax: 42,
     x: 9.5, z: -8.5, hw: 5.2, hd: 4.2,
     expWin: 68, eggChance: 0.06,
-    seeds: ['tomato', 'corn', 'berry'],
+    seeds: ['tomato', 'corn', 'berry', 'potato', 'onion', 'tree_apple', 'tree_orange'],
     foods: ['food_burger', 'food_meat', 'water_milk'],
   },
   {
@@ -42,7 +54,7 @@ export const GRASS_ZONES = Object.freeze([
     em: '⚡', color: '#7c3aed', lvMin: 45, lvMax: 95,
     x: 0, z: -16.5, hw: 6.2, hd: 3.6,
     expWin: 110, eggChance: 0.10,
-    seeds: ['corn', 'berry', 'shroom'],
+    seeds: ['corn', 'berry', 'shroom', 'pumpkin', 'potato', 'tree_mango'],
     foods: ['food_meat', 'food_feast', 'water_milk'],
   },
 ]);

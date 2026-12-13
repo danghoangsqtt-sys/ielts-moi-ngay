@@ -289,7 +289,7 @@ export async function renderRpgBag(el, ctx) {
             : '<span>Chưa có Linh Thú nào. Hãy nhận trứng ngẫu nhiên miễn phí ở tab <b>Linh thú</b>!</span>'}
         </div>
         ${groups.map((g) => {
-          const list = Object.values(PET_ITEMS).filter((it) => it.cat === g.cat);
+          const list = Object.values(PET_ITEMS).filter((it) => it.cat === g.cat && (!it.farmOnly || (petBag[it.id] || 0) > 0));
           return `<div class="section" style="margin:10px 0 6px">${g.title}</div>
           <div class="rpg-grid">${list.map((it) => {
             const qty = petBag[it.id] || 0;
@@ -500,7 +500,7 @@ export async function renderRpgShop(el, ctx) {
         { cat: 'revive', title: '🏮 Thần vật Hồi sinh' },
       ];
       body = groups.map((g) => {
-        const list = Object.values(PET_ITEMS).filter((it) => it.cat === g.cat);
+        const list = Object.values(PET_ITEMS).filter((it) => it.cat === g.cat && !it.farmOnly);
         return `<div class="section" style="margin:10px 0 6px">${g.title}</div>
         <div class="rpg-grid">${list.map((it) => {
           const r = RARITY_META[it.rarity || 'common'];

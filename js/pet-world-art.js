@@ -16,6 +16,12 @@ export const COOK_SPOT = Object.freeze({ x: 24.6, z: -1.4 });
 export const RANCH_PEN = Object.freeze({ x: -30, z: 4.2, hw: 4.6, hd: 3.0 });
 export const PIG_FIELD = Object.freeze({ x: -30, z: -12.5, r: 7.2 });
 export const WORLD_BOUNDS = Object.freeze({ minX: -40, maxX: 40, minZ: -22, maxZ: 14 });
+// v1.85.0: Vườn Cây Ăn Trái (Nam nông trại), Chuồng Gà (bãi cỏ trống Nam đường lớn phía Tây), Đồng Cỏ Bò (Nam chuồng heo)
+export const ORCHARD_SPOTS = Object.freeze([
+  { x: 27.4, z: 11.6 }, { x: 30.6, z: 11.6 }, { x: 33.8, z: 11.6 }, { x: 37.0, z: 11.6 },
+]);
+export const COOP = Object.freeze({ x: -21, z: 0.3, hw: 2.4, hd: 1.8 });
+export const PASTURE = Object.freeze({ x: -30, z: 11.2, hw: 4.4, hd: 2.3 });
 export function farmPlotPos(i) {
   const c = i % FARM_FIELD.cols;
   const r = Math.floor(i / FARM_FIELD.cols);
@@ -411,6 +417,11 @@ export async function populateKayKitWorld(scene, obstacles, { heroClass = 'knigh
     fenceRect(FARM_FIELD.x, FARM_FIELD.z, FARM_FIELD.gap * 2 + 1.4, FARM_FIELD.gap * 1.5 + 1.2, { side: 'w', at: 0.6, w: 3.6 });
     // Chuồng heo: rào chắn thật, cổng phía Bắc nối với đường lớn
     fenceRect(RANCH_PEN.x, RANCH_PEN.z, RANCH_PEN.hw, RANCH_PEN.hd, { side: 'n', at: 0, w: 2.6 }, true);
+    // v1.85.0: chuồng gà (cổng phía Bắc ra đường lớn) & đồng cỏ bò (cổng phía Đông)
+    fenceRect(COOP.x, COOP.z, COOP.hw, COOP.hd, { side: 'n', at: 0, w: 2.2 }, true);
+    fenceRect(PASTURE.x, PASTURE.z, PASTURE.hw, PASTURE.hd, { side: 'e', at: 0, w: 2.4 }, true);
+    placeKit('barrel', PASTURE.x - 3.4, PASTURE.z - 1.4, 0, 3.0, 0);   // máng nước bò
+    placeKit('sack', COOP.x + 1.7, COOP.z + 1.0, 0.3, 3.0, 0);         // bao thóc
 
     // --- CẦU GỖ + HOA SÚNG + CÂY THỦY SINH TRÊN HỒ NƯỚC (-10.5, 5.2) ---
     placeKit('bridge', -7.6, 5.2, Math.PI / 2, 1.55, 0, 0.05);
