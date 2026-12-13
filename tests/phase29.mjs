@@ -1,4 +1,4 @@
-// Phase 29 (v1.85.0): hiệu năng bản đồ, vào trận nhanh, 30 loài Linh Thú hoang dã mới
+// Phase 29 (v1.86.0): hiệu năng bản đồ, vào trận nhanh, 30 loài Linh Thú hoang dã mới
 import { readFileSync } from 'node:fs';
 import { WILD_SPECIES, WILD_ELEM_SKILLS, wildSpeciesForZone, wildSkillsAt } from '../js/pet-wild-species.js';
 import { PET_SPECIES, PET_ELEMENTS } from '../js/pet-data.js';
@@ -43,12 +43,12 @@ ok(world.includes('function loadDeckSource') && world.includes('preloadImg(enemy
 ok(!world.includes('__pwDbg'), 'Không còn móc gỡ lỗi');
 ok(world.includes("getMeta('wildDex'"), 'Có Sổ tay hoang dã');
 
-console.log('3b. v1.85.0: đường không nhấp nháy');
+console.log('3b. v1.86.0: đường không nhấp nháy');
 ok(world.includes('0.02 + pathLevel * 0.006'), 'Mỗi đoạn đường một độ cao riêng (hết tranh mặt ở ngã tư)');
 ok(world.includes('PerspectiveCamera(54, 9 / 16, 1.0, 140)'), 'Near plane 1 m');
 ok(world.includes('Math.abs(phx - sunCx) > 8'), 'Vùng bóng chỉ dời khi đi xa');
 
-console.log('3c. v1.85.0: nước hồ & vào nhà');
+console.log('3c. v1.86.0: nước hồ & vào nhà');
 ok(world.includes('w.position.y = 0.052 + Math.sin(wt * 0.8) * 0.004'), 'Nước hồ luôn trên bờ cát (0.03)');
 ok(world.includes('async function enterHouse') && world.includes('async function exitHouse'), 'Có vào/ra nhà');
 ok(world.includes("label = 'Vào nhà'") && world.includes("label = 'Ra ngoài'"), 'Nút ngữ cảnh Vào nhà / Ra ngoài');
@@ -66,8 +66,8 @@ ok(world.includes('if (indoor) { indoor.dispose(); indoor = null; }'), 'Đi nhan
 }
 
 console.log('4. Phiên bản');
-ok(read('js/balance.js').includes("APP_VERSION = '1.85.0'"), 'APP_VERSION 1.85.0');
-ok(read('sw.js').includes("'ielts-v139'") && read('sw.js').includes('./js/pet-wild-species.js') && read('sw.js').includes('./js/pet-world-interior.js'), 'sw.js v138 + file mới');
+ok(read('js/balance.js').includes("APP_VERSION = '1.86.0'"), 'APP_VERSION 1.86.0');
+ok(read('sw.js').includes("'ielts-v140'") && read('sw.js').includes('./js/pet-wild-species.js') && read('sw.js').includes('./js/pet-world-interior.js'), 'sw.js v138 + file mới');
 
 console.log(`\nPhase 29: ${pass} đạt, ${fail} lỗi`);
 if (fail) process.exit(1);

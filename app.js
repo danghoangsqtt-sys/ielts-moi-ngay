@@ -102,6 +102,14 @@ async function openDictMod(initialQuery = '') {
     await DICT.openDict({ initialQuery, onSaved: () => { if (state.tab === 'library') render(); } });
   } catch (e) { toast('Không mở được Từ điển: ' + (e?.message || e), 3500); }
 }
+// Lấy từ cần tra từ chữ được chia sẻ: bỏ đường link, dấu câu đầu/cuối, cắt tối đa 6 từ / 60 ký tự
+function sharedDictQuery(qs) {
+  const raw = qs.get('q') ?? qs.get('text');
+  if (raw === null) return qs.has('title') || qs.has('url') ? '' : null; // chỉ chia sẻ link → mở Từ điển trống
+  const t = String(raw).replace(/https?:\/\/\S+/g, ' ').replace(/\s+/g, ' ').trim()
+    .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+  return t.split(' ').slice(0, 6).join(' ').slice(0, 60);
+}
 async function openWallpaperMod(mode = 'wizard') {
   try {
     WP ||= await import('./js/wallpaper.js');
@@ -3826,9 +3834,14 @@ async function boot() {
   const p = qs.get('tab');
   const wpParam = qs.get('wallpaper');
   const pomoParam = qs.get('pomodoro');
+  // v1.86.0: mở thẳng Từ điển — lối tắt "Tra từ điển" (?dict=1) hoặc Chia sẻ chữ từ app khác (?q=… / ?text=…)
+  const dictQ = sharedDictQuery(qs);
+  const dictParam = qs.get('dict') === '1' || dictQ !== null;
+  if (dictParam) history.replaceState(null, '', location.pathname);
   const disc0 = await disciplineState();
   if (p && TITLES[p]) state.tab = p;
   else if (wpParam) state.tab = 'more';
+  else if (dictParam) { /* giữ tab Hôm nay, không tự nhảy sang Ôn tập */ }
   else if (!disc0.pendingTest?.active && (await settings()).autoOpen) { // tự mở phần ôn khi có thẻ đến hạn (trừ khi đang nợ bài kiểm tra trí nhớ)
     const { due } = await queueInfo();
     if (due.length) { state.tab = 'review'; setTimeout(() => toast(`Có ${due.length} thẻ đang chờ, ôn luôn nhé 💪`, 3000), 400); }
@@ -3839,7 +3852,8 @@ async function boot() {
   if (wpParam === 'quick') setTimeout(() => openWallpaperMod('quick'), 350);
   else if (wpParam === '1') setTimeout(() => openWallpaperMod('wizard'), 350);
   else if (pomoParam === '1') setTimeout(() => openPomodoroMod(), 350);
-  setTimeout(async () => { await maybeProfileOnboarding(); if (!document.querySelector('.onb-wrap') && !wpParam && !pomoParam) rankIntro(); }, 600);
+  else if (dictParam) setTimeout(() => openDictMod(dictQ || ''), 150);
+  if (!dictParam) setTimeout(async () => { await maybeProfileOnboarding(); if (!document.querySelector('.onb-wrap') && !wpParam && !pomoParam) rankIntro(); }, 600);
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !session && !state.sub) render(); });
 boot();

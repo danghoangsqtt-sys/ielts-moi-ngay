@@ -11,6 +11,7 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 6. Gộp vào `main`. Vercel tự triển khai.
 
 ## Đã xong
+- [x] v1.86.0 Từ điển trên điện thoại không còn bị bàn phím che: màn hình tra từ riêng bám mép bàn phím, thu gọn thành thanh tra; mở thẳng từ lối tắt app hoặc Chia sẻ chữ từ app khác.
 - [x] v1.85.0 Nông trại kiểu game thật: 10 cây ruộng + 3 cây ăn trái, tưới hằng ngày, sâu bọ, chuồng gà & đồng cỏ bò, sức khỏe vật nuôi (chữa bằng câu từ vựng), xuất chuồng lấy thịt, bếp 17 món. Kiểm thử `tests/phase30.mjs`.
 - [x] v1.84.0 Vào trong 5 ngôi nhà (Nhà của bạn, Thư viện, Nhà nghỉ, Kho nông trại, Chuồng ngủ heo) với đồ vật tương tác; sửa nước hồ nhấp nháy. Kiểm thử `tests/phase29.mjs` mục 3c.
 - [x] v1.83.1 Sửa đường nhấp nháy ở ngã tư làng (đoạn đường chồng cùng độ cao) và mép bóng rung khi chạy.

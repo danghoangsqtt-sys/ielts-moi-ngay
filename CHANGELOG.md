@@ -2,6 +2,11 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.86.0 · 2026-12-13
+- **Từ điển trên điện thoại (`js/dict.js`, `styles.css`)**: thay khung nổi nhỏ ở đáy (bị bàn phím che, lộ trang phía sau) bằng màn hình tra từ riêng, nền đặc; chiều cao bám theo phần còn nhìn thấy phía trên bàn phím (đo `visualViewport`). Ô tìm ghim trên cùng, kết quả cuộn bên dưới, chữ nghĩa to hơn. Bấm 🔍 / Enter thì bàn phím tự hạ để đọc trọn kết quả.
+- Nút **–** thu Từ điển thành thanh tra từ nhỏ ở đầu màn hình để vẫn nhìn bài phía sau; bấm tra là tự mở rộng lại. Máy tính giữ khung nổi như cũ.
+- **Tra khi làm bài ở app khác (`manifest.webmanifest`, `app.js`)**: nhấn giữ biểu tượng app → **Tra từ điển**; hoặc bôi đen chữ ở app khác → **Chia sẻ** → IELTS Mỗi Ngày, app mở thẳng Từ điển với từ đó (bỏ link, dấu câu, tối đa 6 từ). Cần cài app ra màn hình chính.
+
 ## 1.85.0 · 2026-12-13
 - **Cây trồng (`js/pet-world-core.js`, `js/pet-farm-core.js`)**: 10 loại cây ruộng chia nhóm rau (cải thìa, rau muống), củ (cà rốt, hành tây, khoai tây), quả (cà chua, ngô, dâu rừng, bí ngô) và nấm; mỗi loại có thời gian chín và sản lượng riêng. Thêm 3 cây ăn trái (táo, cam, xoài) trồng ở **Vườn Cây Ăn Trái** phía Nam ruộng.
 - **Tưới hằng ngày**: đất ẩm tới hết ngày; sang ngày mới đất khô, cây úa vàng và ngừng lớn tới khi tưới lại. Gieo trên đất đã tưới thì hạt nảy mầm ngay. Cây ăn trái tưới đủ 2–3 ngày thì trưởng thành, sau đó mỗi ngày tưới là có một lứa quả để hái.
