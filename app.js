@@ -90,6 +90,7 @@ const TITLES = { today: 'Hôm nay', review: 'Ôn tập', games: 'Trò chơi', pr
 const PAGE_ICON = { today: '☀️', review: '🗂️', games: '🎲', practice: '🎧', library: '📚', more: '⚙️' };
 const PAGE_SUB = { review: 'Ôn đúng lúc sắp quên, nhớ lâu hơn.', games: 'Học từ mà không thấy chán.', practice: 'Nghe, đọc, phát âm, IPA, nói và viết.', library: 'Toàn bộ từ vựng, collocation và ngữ pháp của bạn.', more: 'Nhập bài mới, nhắc học, sao lưu.' };
 let W3D = null; // mô-đun Thế giới 3D, chỉ tải khi mở game
+let PETW = null; // mô-đun Thảo Nguyên Linh Thú HD-2.5D màn hình dọc (Phase 27A · v1.78.0)
 let TD3D = null; // mô-đun Thủ Thành 3D (Phase 8), chỉ tải khi mở game
 let BAND45 = null; // mô-đun Khóa Ôn Tập Trung Band 4–5 (Complete IELTS 10 Units + Writing Ref · v1.66.0)
 let WP = null; // mô-đun Studio Hình nền Từ vựng (Phase 18 · v1.64.0)
@@ -122,7 +123,7 @@ async function openSyncMod(prefill = null, extra = {}) {
     await SYNCUI.openSyncHub({ toast, prefill, ...extra });
   } catch (e) { toast('Không mở được Chuyển dữ liệu: ' + (e?.message || e), 3500); }
 }
-function go(tab, sub = null, subTitle = '') { stopSpeech(); stopInlineMic(); W3D?.stopWorld3d(); TD3D?.stopTd3d(); IPA3D?.unmountIpa3d(); BAND45?.resetBand45?.(); WP?.closeWallpaper?.(); POMO?.closePomodoro?.(); DICT?.closeDict?.(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
+function go(tab, sub = null, subTitle = '') { stopSpeech(); stopInlineMic(); W3D?.stopWorld3d(); PETW?.stopPetWorld?.(); TD3D?.stopTd3d(); IPA3D?.unmountIpa3d(); BAND45?.resetBand45?.(); WP?.closeWallpaper?.(); POMO?.closePomodoro?.(); DICT?.closeDict?.(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
 document.querySelectorAll('.tabs button[data-tab]').forEach((b) => b.onclick = () => go(b.dataset.tab));
 $('#settingsBtn').onclick = () => go('more');
 $('#sbPomo') && ($('#sbPomo').onclick = () => { haptic(8); openPomodoroMod(); });
@@ -364,6 +365,7 @@ async function viewToday(el) {
   mountPetHabitatCard($('#petHabitatMount'), {
     toast, go,
     earnGold: async (g) => { await earn(g, 0); },
+    onOpenPetWorld: () => go('games', 'petworld', 'Thảo Nguyên Linh Thú 2.5D'),
     onOpenPvp: async () => {
       const bank = await testBank().catch(() => null);
       openPetPvpArena({
@@ -660,6 +662,50 @@ async function viewGames(el) {
       </div>
     </div>`;
 
+  if (state.sub === 'petworld') {
+    el.innerHTML = gameLoadHTML('🐾', 'Đang vào Thảo Nguyên Linh Thú 2.5D', 'Đang chuẩn bị bản đồ 2.5D, bụi cỏ & Linh Thú đồng hành…');
+    try {
+      PETW ||= await import('./js/pet-world.js');
+      const h = await hero();
+      const g = h?.gender === 'female' ? 'female' : 'male';
+      return await PETW.mountPetWorld(el, {
+        heroImgUrl: tierImg(tierOf(), g),
+        getHero: () => hero(),
+        getRank: () => RANK,
+        getCards: async () => (await all('cards')).filter((c) => c.type !== 'grammar'),
+        getTestBank: () => testBank().catch(() => null),
+        speak,
+        toast,
+        onOpenPvp: async () => {
+          const allCards = await all('cards');
+          const bank = await testBank().catch(() => null);
+          openPetPvpArena({
+            cards: allCards,
+            testBank: bank,
+            playerName: S.profileName || h?.name || 'Bạn',
+            speak,
+            earnGold: async (gold) => { await earn(gold, 0); },
+            toast,
+            onExit: () => go('games', 'petworld', 'Thảo Nguyên Linh Thú 2.5D'),
+          });
+        },
+        goBack: () => go('games'),
+      });
+    } catch (err) {
+      el.innerHTML = `<div class="card center" style="padding:24px 16px;margin-top:20px">
+        <div style="font-size:2.4rem">⚠️</div>
+        <h3 style="margin:8px 0 6px">Không tải được Thảo Nguyên 2.5D</h3>
+        <p class="muted small">${esc(err?.message || String(err))}</p>
+        <div class="row" style="justify-content:center;gap:8px;margin-top:12px">
+          <button type="button" class="btn primary" id="retryPw">Thử lại</button>
+          <button type="button" class="btn" id="backPw">Quay lại</button>
+        </div>
+      </div>`;
+      el.querySelector('#retryPw').onclick = () => go('games', 'petworld', 'Thảo Nguyên Linh Thú 2.5D');
+      el.querySelector('#backPw').onclick = () => go('games');
+      return;
+    }
+  }
   if (state.sub === 'w3d') {
     el.innerHTML = gameLoadHTML('⚔️', 'Đang vào Thế Giới Phiêu Lưu 3D', 'Đang nạp bản đồ, nhân vật & quái vật 3D…');
     try {
@@ -763,6 +809,17 @@ async function viewGames(el) {
     ['frost', '❄️ Thành Cổ Băng Giá (Chữ U)'],
   ];
   el.innerHTML = `<div class="games-arena">
+      <div class="arena-card is-petw">
+        <div class="arena-top">
+          <div class="arena-ic">🐾</div>
+          <div class="grow" style="min-width:0">
+            <div class="row" style="gap:6px;margin-bottom:3px"><span class="tag green">MỚI · 2.5D Dọc</span><span class="tag">🌿 3 khu bụi cỏ</span></div>
+            <b class="arena-title">Thảo Nguyên Linh Thú 2.5D</b>
+          </div>
+        </div>
+        <p class="muted small arena-desc">Chạy cùng Linh Thú trên thảo nguyên bậc thang · chui bụi cỏ Solo câu hỏi IELTS săn EXP, hạt giống &amp; đồ ăn.</p>
+        <div class="arena-foot"><button type="button" class="btn primary block" id="openPetWorld">Vào Thảo Nguyên 2.5D →</button></div>
+      </div>
       <div class="arena-card is-w3d">
         <div class="arena-top">
           <div class="arena-ic">🏯</div>
@@ -808,6 +865,7 @@ async function viewGames(el) {
     <p class="muted small" style="margin-top:0">Trộn từ của nhiều bài và nhiều chủ đề để não tạo liên kết giữa các từ, nhớ lâu hơn học từng từ riêng lẻ.</p>
     <div class="game-grid is-link">${LINK_GAMES.map(([k, em, t, d, min]) => row(k, em, t, d, avail[k] >= min)).join('')}</div>
     ${lessons.length < 2 ? '<p class="muted small">“Xếp từ theo chủ đề” mở khi bạn có từ 2 bài trở lên.</p>' : ''}`;
+  $('#openPetWorld').onclick = () => go('games', 'petworld', 'Thảo Nguyên Linh Thú 2.5D');
   $('#openW3d').onclick = () => go('games', 'w3d', 'Thế giới Phiêu lưu 3D');
   $('#openTd3d').onclick = () => go('games', 'td3d', 'Thủ Thành 3D');
   $('#tdmap').onchange = async (e) => { await setMeta('tdMap', e.target.value); };

@@ -369,6 +369,29 @@
 
 ---
 
+### Phase 27A: Thảo Nguyên Linh Thú HD-2.5D Màn Hình Dọc + Bụi Cỏ Hoang Dã Solo (`v1.78.0`)
+**Goal**: Xây dựng chế độ riêng **"🐾 Thảo Nguyên Linh Thú 2.5D"** tối ưu **màn hình dọc 1 tay (9:16)** phong cách *Pokopia* × *Pokémon 3D*: bản đồ 3D bậc thang tươi sáng (Three.js), nhân vật đại diện của app + Linh Thú đồng hành chạy theo sau, 3 khu **Bụi Cỏ Hoang Dã (Tall Grass)** theo band IELTS, đụng độ Solo hỏi đáp IELTS (thưởng EXP Linh Thú + hạt giống rau củ + đồ ăn/nước + tỷ lệ hên xui rớt Trứng Bí Ẩn, cộng vào Bảng Nhiệm Vụ).
+**Estimated Tasks**: 5 · **Dependencies**: `v1.77.0` (`ielts-v128`)
+**Source**: `docs/brainstorm/session-2026-12-13-pet-world-25d.md` (D1–D4 + màn hình dọc đã chốt)
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 27A.1 | Lõi dữ liệu Thảo Nguyên & Bụi Cỏ (`js/pet-world-core.js`) | 3 khu Bụi Cỏ (Thảo Nguyên Xanh Band 4–5 / Rừng Sương Mù Band 5.5–6.5 / Đỉnh Bão Tố Band 7+), hàm chọn Linh Thú hoang dã ngẫu nhiên từ 20 loài, phần thưởng (EXP, hạt giống, đồ ăn, trần 1 trứng/ngày) thuần hàm để test | M |
+| 27A.2 | Thế giới 3D bậc thang kiểu *Pokopia* + Nhân vật & Linh Thú 2.5D chạy theo sau (`js/pet-world.js`) | Three.js địa hình bậc thang, cây tán tròn, hàng rào, hồ nước, Trạm Linh Thú, Cổng PvP, khu đất chờ Vườn Rau, 3 bãi cỏ cao rung gió; Hero Bậc 0–10 + Linh Thú đồng hành billboard 2.5D có bóng đổ & bước đi nhún nhảy; Joystick 1 tay + chạm di chuyển + WASD | L |
+| 27A.3 | Cơ chế Bụi Cỏ Hoang Dã + Sân đấu Solo 2.5D Màn Hình Dọc | Chạy trong bãi cỏ → hiệu ứng `!` → mở trận Solo dọc (nửa trên sân đấu 2.5D có hiệu ứng skill 5 nguyên tố + HP, nửa dưới 3 nút chiêu + câu hỏi IELTS đếm ngược); thắng cộng EXP Linh Thú, hạt giống, đồ ăn, `emitStudy` | L |
+| 27A.4 | Tích hợp điểm vào (Thẻ Linh Thú + Tab Trò chơi), CSS màn dọc, SW `ielts-v129`, `v1.78.0` | Nút `🌿 Thảo Nguyên` trên Thẻ Linh Thú; thẻ game nổi bật ở tab Trò chơi; Cổng PvP trong bản đồ mở thẳng PvP 2 người | M |
+| 27A.5 | Kiểm thử `tests/phase27a.mjs` + Build `dist/` + Chụp kiểm chứng Chrome 390×844 | `tests/phase27a.mjs` PASS + 8 bộ cũ PASS; chụp xác minh bản đồ 2.5D & trận Solo dọc lên màu đầy đủ, 0 lỗi console | M |
+
+### Phase 27B: Vườn Rau Củ 3D + Linh Thú Hỗ Trợ + Bàn Chế Biến Đồ Ăn (`v1.79.0`)
+**Goal**: Kích hoạt 6–9 luống rau củ 3D ngay trong Thảo Nguyên: trồng hạt giống, lớn theo thời gian thực + trả lời nhanh 2 câu từ vựng để tưới nước/tăng tốc chín, Linh Thú trong vườn hỗ trợ theo hệ, Bàn Chế Biến rau củ thành đồ ăn/nước uống đưa vào `petBag`.
+**Estimated Tasks**: 4 · **Dependencies**: Phase 27A (`v1.78.0`)
+
+### Phase 27C: Sân Đấu 2.5D Nâng Cao Cho PvP 2 Người + Hiệu Ứng Skill 5 Hệ + Trạm Hồi Phục (`v1.80.0`)
+**Goal**: Đưa sân đấu 2.5D hiệu ứng 5 nguyên tố rực rỡ vào cả PvP 2 người WebRTC (mở từ Cổng Đấu Trường trong Thảo Nguyên), bổ sung Trạm Hồi Phục & nhiệm vụ hàng ngày trong Thảo Nguyên.
+**Estimated Tasks**: 4 · **Dependencies**: Phase 27B (`v1.79.0`)
+
+---
+
 ## Dependencies giữa các phase
 
 - Phase 2, 3 cần Phase 1 (kiểm thử khói, migrate, module đã tách).
@@ -406,7 +429,10 @@
 | 25C. Nhiệm Vụ Tự Chọn Theo Mục Tiêu | ⏳ Pending (sau Phase 26) | 4 | 0 | 0% |
 | 26A. Bảo Mật Nhập Dữ Liệu + Chuyển Máy P2P Mã 6 Số / QR | ✅ Done (`v1.76.0`) | 6 | 6 | 100% |
 | 26B. Gửi Qua Zalo (PIN) + Kéo-Thả + Hướng Dẫn | ✅ Done (`v1.77.0`) | 5 | 5 | 100% |
-| 26C. Ghép Đôi Thiết Bị + Gộp Thông Minh | ⏳ Pending (`v1.78.0`) | 4 | 0 | 0% |
+| 26C. Ghép Đôi Thiết Bị + Gộp Thông Minh | ⏳ Pending (sau Phase 27) | 4 | 0 | 0% |
+| 27A. Thảo Nguyên Linh Thú HD-2.5D Dọc + Bụi Cỏ Solo | ✅ Done (`v1.78.0`) | 5 | 5 | 100% |
+| 27B. Vườn Rau Củ 3D + Bàn Chế Biến Đồ Ăn Linh Thú | ⏳ Pending (`v1.79.0`) | 4 | 0 | 0% |
+| 27C. Sân Đấu 2.5D PvP + Hiệu Ứng 5 Hệ + Trạm Hồi Phục | ⏳ Pending (`v1.80.0`) | 4 | 0 | 0% |
 
 ---
 
