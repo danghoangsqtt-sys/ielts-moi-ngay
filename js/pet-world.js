@@ -19,6 +19,10 @@ import {
 import {
   makeTallGrassTex, makeCropTextures, createTallGrassMesh, populateKayKitWorld,
 } from './pet-world-art.js';
+import {
+  createChibiHero3D, createPetModel3D,
+  createShibaPet3D, createFireFoxPet3D, createWaterDragonPet3D,
+} from './pet-world-3d-models.js';
 
 let activeCleanup = null;
 
@@ -301,6 +305,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
         <div class="pw-joy-knob" id="pwKnob"></div>
       </div>
       <div class="pw-actions">
+        <button type="button" class="pw-act-btn is-cam" id="pwCamBtn" style="background:rgba(15,23,42,.72);color:#fff">🔭 Góc: Rộng</button>
         <button type="button" class="pw-act-btn is-farm" id="pwFarmBtn">🥕 Vườn &amp; Bếp <span class="pw-badge" id="pwReadyBadge" hidden>0</span></button>
         <button type="button" class="pw-act-btn is-heal" id="pwHealBtn">🏥 Trạm</button>
         <button type="button" class="pw-act-btn is-hunt" id="pwHuntBtn">🌿 Tìm thú</button>
@@ -332,10 +337,10 @@ export async function mountPetWorld(hostEl, ctx = {}) {
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x9be2ff);
-  scene.fog = new THREE.Fog(0xbfeaff, 34, 68);
+  scene.fog = new THREE.Fog(0xbfeaff, 46, 96);
 
-  const camera = new THREE.PerspectiveCamera(46, 9 / 16, 0.5, 110);
-  camera.position.set(0, 14.5, 18);
+  const camera = new THREE.PerspectiveCamera(54, 9 / 16, 0.5, 130);
+  camera.position.set(0, 21.5, 24);
 
   const hemi = new THREE.HemisphereLight(0xffffff, 0x6ab04c, 1.05);
   scene.add(hemi);
@@ -376,7 +381,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   syncPlots3d();
   const shadowTex = makeShadowTexture();
 
-  // Nạp kiến trúc KayKit 3D thật, cây cối, 3 NPC & Chiến binh Hero Low-Poly 3D có hoạt ảnh chạy tay chân
+  // Nạp kiến trúc KayKit 3D thật, cây cối & 3 NPC từ Blender world.glb
   const clsMap = { warrior: 'knight', scholar: 'mage', speed: 'rogue', tank: 'barbarian' };
   const heroClass = clsMap[heroData?.profile] || 'knight';
   const kitWorld = await populateKayKitWorld(scene, obstacles, {
@@ -384,22 +389,49 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     heroTier: Number(rankData?.tier) || 0,
     makeSign: makeSignSprite,
   });
-  const hero3d = kitWorld.hero3d;
+  // Thay nhân vật chính bằng Chiến binh / Huấn luyện viên Chibi 3D Low-Poly (khớp tay chân + ba lô + mũ + áo choàng)
+  if (kitWorld.hero3d?.obj) scene.remove(kitWorld.hero3d.obj);
+  const hero3d = createChibiHero3D({
+    tier: Number(rankData?.tier) || 0,
+    gender: heroData?.gender || 'male',
+    profile: heroData?.profile || 'warrior',
+  });
+  hero3d.obj.position.set(0, 0, 5.2);
+  hero3d.play('Idle');
+  scene.add(hero3d.obj);
   const npcs = kitWorld.npcs || [];
   const clouds = kitWorld.clouds || [];
 
-  // Nhân vật dự phòng 2.5D (chỉ hiện nếu chưa nạp được mô hình chiến binh 3D)
+  // Nhân vật dự phòng 2.5D (ẩn vì đã dùng Chibi Hero 3D)
   const heroActor = makeBillboardActor(heroImgUrl, 2.35, shadowTex, { pixelArt: false, fallbackColor: '#3b82f6' });
   heroActor.group.position.set(0, 0, 5.2);
-  heroActor.group.visible = !hero3d;
+  heroActor.group.visible = false;
   scene.add(heroActor.group);
   let heroYaw = 0;
 
+  // Linh Thú đồng hành 3D thật (Shiba / Hỏa Hồ / Thủy Long / Trứng 3D) hoặc sprite 2.5D cho loài khác
   let petActor = null;
+  let pet3d = createPetModel3D(activePet, activeInfo);
+  if (pet3d) {
+    pet3d.obj.position.set(-1.7, 0, 6.0);
+    scene.add(pet3d.obj);
+  }
   if (activeInfo?.img) {
     petActor = makeBillboardActor(activeInfo.img, 1.85, shadowTex, { pixelArt: true, fallbackColor: '#f59e0b' });
-    petActor.group.position.set(-1.5, 0, 6.2);
+    petActor.group.position.set(-1.7, 0, 6.0);
+    petActor.group.visible = !pet3d;
     scene.add(petActor.group);
+  }
+
+  // 3 Linh Thú 3D tiêu biểu dạo chơi sống động quanh quảng trường (Quang Khuyển, Hỏa Hồ, Thủy Long)
+  const roamPets3d = [
+    { model: createShibaPet3D(),       homeX: 3.6,  homeZ: 6.2, phase: 0.4, r: 1.5, name: '🐕 Quang Khuyển 3D' },
+    { model: createFireFoxPet3D(),     homeX: -3.8, homeZ: 6.8, phase: 2.1, r: 1.6, name: '🦊 Hỏa Hồ 3D' },
+    { model: createWaterDragonPet3D(), homeX: -6.8, homeZ: 4.8, phase: 4.0, r: 1.4, name: '🐉 Thủy Long 3D' },
+  ];
+  for (const rp of roamPets3d) {
+    rp.model.obj.position.set(rp.homeX, 0, rp.homeZ);
+    scene.add(rp.model.obj);
   }
 
   // Các Linh Thú ở ô khác dạo chơi quanh vườn
@@ -1004,6 +1036,21 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     stopPetWorld();
     ctx.goBack?.();
   };
+  // Chế độ góc nhìn Camera (Rộng / Toàn cảnh / Cận cảnh) tối ưu cho màn hình dọc 9:16
+  const CAM_PRESETS = [
+    { label: '🔭 Góc: Rộng',      y: 21.5, dz: 18.8, lookZ: 2.2 },
+    { label: '🔭 Góc: Toàn cảnh', y: 27.5, dz: 23.5, lookZ: 2.0 },
+    { label: '🔭 Góc: Cận cảnh',  y: 13.8, dz: 11.4, lookZ: 1.6 },
+  ];
+  let camIdx = 0;
+  const camBtn = root.querySelector('#pwCamBtn');
+  if (camBtn) {
+    camBtn.onclick = () => {
+      camIdx = (camIdx + 1) % CAM_PRESETS.length;
+      camBtn.textContent = CAM_PRESETS[camIdx].label;
+      haptic?.(10);
+    };
+  }
   root.querySelector('#pwFarmBtn').onclick = () => openFarmSheet('plots');
   root.querySelector('#pwSeedPill').onclick = () => openFarmSheet('plots');
   root.querySelector('#pwHealBtn').onclick = () => openHealStation();
@@ -1021,7 +1068,8 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     const gz = GRASS_ZONES[0].z + 1.5;
     heroActor.group.position.set(gx, 0, gz);
     if (hero3d) hero3d.obj.position.set(gx, 0, gz);
-    if (petActor) petActor.group.position.set(gx - 1.4, 0, gz + 0.8);
+    if (pet3d) pet3d.obj.position.set(gx - 1.5, 0, gz + 0.9);
+    if (petActor) petActor.group.position.set(gx - 1.5, 0, gz + 0.9);
     toast('🌿 Đã chạy vào Thảo Nguyên Xanh — đi thêm vài bước hoặc bấm Tìm thú!', 2400);
   };
 
@@ -1127,20 +1175,40 @@ export async function mountPetWorld(hostEl, ctx = {}) {
         }
       }
 
-      // Linh Thú đồng hành chạy lon ton theo sau nhân vật
-      if (petActor) {
-        const dx = heroActor.group.position.x - petActor.group.position.x;
-        const dz = heroActor.group.position.z - petActor.group.position.z;
+      // Linh Thú đồng hành chạy lon ton theo sau nhân vật (3D thật hoặc sprite 2.5D)
+      if (petActor || pet3d) {
+        const curPos = pet3d ? pet3d.obj.position : petActor.group.position;
+        const dx = heroActor.group.position.x - curPos.x;
+        const dz = heroActor.group.position.z - curPos.z;
         const dist = Math.hypot(dx, dz);
-        if (dist > 1.75) {
-          const step = Math.min(dist - 1.55, SPEED * 0.96 * dt);
-          petActor.group.position.x += (dx / dist) * step;
-          petActor.group.position.z += (dz / dist) * step;
-          petActor.setFlip(dx);
-          petActor.sprite.position.y = petActor.size * 0.48 + Math.abs(Math.sin(now * 0.013)) * 0.26;
-        } else {
+        let petMoving = false;
+        if (dist > 1.85) {
+          petMoving = true;
+          const step = Math.min(dist - 1.65, SPEED * 0.96 * dt);
+          curPos.x += (dx / dist) * step;
+          curPos.z += (dz / dist) * step;
+          if (pet3d) pet3d.obj.rotation.y = Math.atan2(dx, dz);
+          if (petActor) {
+            petActor.group.position.set(curPos.x, 0, curPos.z);
+            petActor.setFlip(dx);
+            petActor.sprite.position.y = petActor.size * 0.48 + Math.abs(Math.sin(now * 0.013)) * 0.26;
+          }
+        } else if (petActor) {
           petActor.sprite.position.y = petActor.size * 0.48 + Math.sin(now * 0.004) * 0.07;
         }
+        if (pet3d) pet3d.update(dt, petMoving);
+      }
+
+      // 3 Linh Thú 3D tiêu biểu dạo chơi quanh quảng trường
+      for (const rp of roamPets3d) {
+        const t = now * 0.00075 + rp.phase;
+        const nx = rp.homeX + Math.cos(t) * rp.r;
+        const nz = rp.homeZ + Math.sin(t * 1.25) * (rp.r * 0.8);
+        const vx = nx - rp.model.obj.position.x;
+        const vz = nz - rp.model.obj.position.z;
+        rp.model.obj.position.set(nx, 0, nz);
+        if (Math.hypot(vx, vz) > 0.001) rp.model.obj.rotation.y = Math.atan2(vx, vz);
+        rp.model.update(dt, true);
       }
 
       // Linh Thú trong làng đi dạo nhẹ nhàng
@@ -1177,13 +1245,14 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       w.position.y = 0.03 + Math.sin(wt * 0.8) * 0.025;
     }
 
-    // Camera góc 3/4 ấm áp theo sát nhân vật (màn dọc nhìn rộng lên phía trước)
+    // Camera góc 3/4 rộng rãi chuẩn màn dọc 9:16 (chuyển đổi mượt giữa Rộng / Toàn cảnh / Cận cảnh)
+    const cp = CAM_PRESETS[camIdx];
     const camTx = heroActor.group.position.x;
-    const camTz = heroActor.group.position.z + 11.2;
+    const camTz = heroActor.group.position.z + cp.dz;
     camera.position.x += (camTx - camera.position.x) * Math.min(1, dt * 6);
     camera.position.z += (camTz - camera.position.z) * Math.min(1, dt * 6);
-    camera.position.y = 13.8;
-    camera.lookAt(camera.position.x, 0.4, heroActor.group.position.z - 2.2);
+    camera.position.y += (cp.y - camera.position.y) * Math.min(1, dt * 6);
+    camera.lookAt(camera.position.x, 0.5, heroActor.group.position.z - cp.lookZ);
 
     renderer.render(scene, camera);
   }
