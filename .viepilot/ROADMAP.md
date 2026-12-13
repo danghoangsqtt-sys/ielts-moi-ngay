@@ -353,7 +353,15 @@
 
 ### Phase 26B: Gửi Qua Zalo (Tệp Mã Hóa PIN) + Kéo-Thả + Hướng Dẫn Có Hình (`v1.77.0`)
 **Goal**: Đường dự phòng khi P2P không thông: chia sẻ tệp qua Zalo/Messenger (`navigator.share`) mã hóa AES-GCM bằng PIN 6 số (PBKDF2 ≥ 200.000 vòng), ô kéo-thả trên máy tính, trang hướng dẫn 3 bước có hình, gợi ý cùng Wi-Fi.
-**Estimated Tasks**: 4 · **Dependencies**: Phase 26A (`v1.76.0`)
+**Estimated Tasks**: 5 · **Dependencies**: Phase 26A (`v1.76.0`)
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 26B.1 | Định dạng tệp chuyển máy mã hóa `js/sync-file.js` (S1) | PIN 6 số ngẫu nhiên hiện to lúc xuất; PBKDF2-SHA256 600.000 vòng + muối 16 byte → AES-GCM; nén gzip; sai PIN bị từ chối; khóa thử sau 5 lần sai liên tiếp (chờ 30 giây) | M |
+| 26B.2 | Gửi qua Zalo / Messenger (`navigator.share` tệp) + tải xuống dự phòng | Không bao giờ đưa PIN vào nội dung chia sẻ; máy không hỗ trợ chia sẻ tệp → tải tệp + hướng dẫn gửi Zalo "Cloud của tôi" | S |
+| 26B.3 | Nhận bằng tệp: kéo-thả toàn màn hình + nút chọn tệp + nhập PIN | Kéo tệp vào cửa sổ hiện lớp phủ "Thả tệp vào đây"; nhận dạng tệp chuyển máy / tệp sao lưu cũ; dùng chung bộ lọc an toàn + Hoàn tác 7 ngày | M |
+| 26B.4 | Trang hướng dẫn 3 bước có hình (SVG minh họa) + gợi ý khi P2P không thông | 2 cách (mã 6 số / qua Zalo), chữ to; màn lỗi P2P có nút "Gửi qua Zalo thay thế" | M |
+| 26B.5 | Kiểm thử & phát hành `v1.77.0` | `tests/phase26b.mjs` (khứ hồi PIN, sai PIN, sửa tệp, không lộ PIN trong chia sẻ) + bộ cũ PASS; thử kéo-thả trong trình duyệt | M |
 
 ### Phase 26C: Ghép Đôi Thiết Bị + Gộp Thông Minh (`v1.78.0`)
 **Goal**: 2 máy nhớ nhau sau lần chuyển đầu, tự nhắc đồng bộ khi máy kia có tiến độ mới; gộp SRS lấy bản mới hơn, nhật ký lấy max theo ngày, tiền tệ theo sổ giao dịch.
@@ -397,7 +405,7 @@
 | 25B. Ghi Nhận Tự Học Ngoài App + Học Tập Trung | ⏳ Pending (sau Phase 26) | 5 | 0 | 0% |
 | 25C. Nhiệm Vụ Tự Chọn Theo Mục Tiêu | ⏳ Pending (sau Phase 26) | 4 | 0 | 0% |
 | 26A. Bảo Mật Nhập Dữ Liệu + Chuyển Máy P2P Mã 6 Số / QR | ✅ Done (`v1.76.0`) | 6 | 6 | 100% |
-| 26B. Gửi Qua Zalo (PIN) + Kéo-Thả + Hướng Dẫn | ⏳ Pending (`v1.77.0`) | 4 | 0 | 0% |
+| 26B. Gửi Qua Zalo (PIN) + Kéo-Thả + Hướng Dẫn | ✅ Done (`v1.77.0`) | 5 | 5 | 100% |
 | 26C. Ghép Đôi Thiết Bị + Gộp Thông Minh | ⏳ Pending (`v1.78.0`) | 4 | 0 | 0% |
 
 ---

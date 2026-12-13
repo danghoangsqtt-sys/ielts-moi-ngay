@@ -116,10 +116,10 @@ async function openPomodoroMod() {
   } catch (e) { toast('Không mở được Đồng hồ Pomodoro: ' + (e?.message || e), 3500); }
 }
 let SYNCUI = null; // mô-đun Chuyển dữ liệu giữa các máy (Phase 26A · v1.76.0)
-async function openSyncMod(prefill = null) {
+async function openSyncMod(prefill = null, extra = {}) {
   try {
     SYNCUI ||= await import('./js/sync-ui.js');
-    await SYNCUI.openSyncHub({ toast, prefill });
+    await SYNCUI.openSyncHub({ toast, prefill, ...extra });
   } catch (e) { toast('Không mở được Chuyển dữ liệu: ' + (e?.message || e), 3500); }
 }
 function go(tab, sub = null, subTitle = '') { stopSpeech(); stopInlineMic(); W3D?.stopWorld3d(); TD3D?.stopTd3d(); IPA3D?.unmountIpa3d(); BAND45?.resetBand45?.(); WP?.closeWallpaper?.(); POMO?.closePomodoro?.(); DICT?.closeDict?.(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
@@ -3776,6 +3776,8 @@ async function boot() {
     if (due.length) { state.tab = 'review'; setTimeout(() => toast(`Có ${due.length} thẻ đang chờ, ôn luôn nhé 💪`, 3000), 400); }
   }
   await render();
+  // Phase 26B: máy tính/máy tính bảng có chuột → cho kéo-thả tệp chuyển máy vào bất kỳ đâu trên trang
+  if (matchMedia('(pointer: fine)').matches) setTimeout(async () => { try { SYNCUI ||= await import('./js/sync-ui.js'); SYNCUI.installSyncDropZone((f) => openSyncMod(null, { file: f })); } catch { /* bỏ qua */ } }, 2500);
   if (wpParam === 'quick') setTimeout(() => openWallpaperMod('quick'), 350);
   else if (wpParam === '1') setTimeout(() => openWallpaperMod('wizard'), 350);
   else if (pomoParam === '1') setTimeout(() => openPomodoroMod(), 350);

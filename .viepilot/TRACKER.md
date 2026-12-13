@@ -2,8 +2,8 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 26A — Nền Bảo Mật Nhập Dữ Liệu + Chuyển Máy P2P Bằng Mã 6 Số / QR (`v1.76.0` · Done)
-- **Current Task**: Hoàn tất 6/6 tasks (26A.1–26A.6): `tests/phase26a.mjs` 11/11 + 6 bộ cũ PASS (tổng 54/54); thử chuyển thật giữa 2 trình duyệt (WebRTC qua PeerJS): mã xác minh trùng, 30 thẻ/nhật ký/vàng có niêm phong sang đủ, khóa riêng thiết bị không sang, 0 lỗi console
+- **Current Phase**: Phase 26B — Gửi Qua Zalo (Tệp Mã Hóa PIN) + Kéo-Thả + Hướng Dẫn Có Hình (`v1.77.0` · Done)
+- **Current Task**: Hoàn tất 5/5 tasks (26B.1–26B.5): `tests/phase26b.mjs` 8/8 + 7 bộ cũ PASS (tổng 62/62); thử thật 2 trình duyệt: xuất tệp mã hóa (không chứa PIN/dữ liệu rõ) → nhập sai PIN bị chặn → đúng PIN nhận đủ 25 thẻ/nhật ký/555 vàng, 0 lỗi console
 - **Last Activity**: 2026-12-13 · `v1.76.0` (`ielts-v127`): vá lỗ hổng nhập tệp thiếu niêm phong (S2), đóng gói `vendor/` PeerJS/QRCode/jsQR (S3), chuyển máy P2P ECDH + AES-GCM, so sánh 2 máy, Hoàn tác 7 ngày, quét QR trong app, banner máy mới, CSP `camera=(self)`
 
 ## Progress Overview
@@ -29,7 +29,7 @@ Phase 25A: Nhiệm vụ linh hoạt        [██████████] 100%
 Phase 25B: Tự học ngoài app          [░░░░░░░░░░] 0%   (0/5 tasks · sau Phase 26)
 Phase 25C: Nhiệm vụ tự chọn           [░░░░░░░░░░] 0%   (0/4 tasks · sau Phase 26)
 Phase 26A: Bảo mật + Chuyển máy P2P    [██████████] 100% (6/6 tasks · v1.76.0)
-Phase 26B: Gửi Zalo PIN + Hướng dẫn   [░░░░░░░░░░] 0%   (0/4 tasks · v1.77.0)
+Phase 26B: Gửi Zalo PIN + Hướng dẫn   [██████████] 100% (5/5 tasks · v1.77.0)
 Phase 26C: Ghép đôi + Gộp thông minh  [░░░░░░░░░░] 0%   (0/4 tasks · v1.78.0)
 ─────────────────────────────────────────────────────
 Overall (46 tasks):                      [██████████] 100%
