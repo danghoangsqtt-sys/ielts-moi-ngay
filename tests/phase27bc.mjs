@@ -57,14 +57,14 @@ test('27B.3 Bàn Chế Biến: nấu rau củ thành đồ ăn/nước uống h�
 
 test('27C.1 Trạm Linh Thú, 3 Nhiệm vụ Thảo Nguyên & Hiệu ứng 5 hệ cho cả Solo + PvP', () => {
   eq(MEADOW_QUESTS.length, 3, '3 nhiệm vụ Thảo Nguyên');
-  eq(APP_VERSION, '1.82.0', 'APP_VERSION 1.82.0');
+  eq(APP_VERSION, '1.83.0', 'APP_VERSION 1.83.0');
   const pw = read('js/pet-world.js');
   ok(pw.includes('openFarmSheet') && pw.includes('boostPlotQuiz') && pw.includes('openHealStation'), 'pet-world.js đủ Vườn, Bón phân từ vựng & Trạm');
   ok(pw.includes('populateKayKitWorld') && pw.includes('makeCropTextures') && pw.includes('makeTallGrassTex'), 'pet-world.js dùng kiến trúc/nhân vật/NPC KayKit 3D + rau & cỏ 2.5D');
   ok(pw.includes('pwb-stage-fx') && pw.includes('is-lunge'), 'pet-world.js có hiệu ứng 5 hệ & lao tới');
   ok(read('js/pet-pvp-ui.js').includes('el-thunder') && read('js/pet-pvp-ui.js').includes('arenaEl.classList.add'), 'PvP Arena có hiệu ứng 5 hệ');
   const sw = read('sw.js');
-  ok(sw.includes("const VERSION = 'ielts-v135'") && sw.includes('./js/pet-farm-core.js') && sw.includes('./js/pet-world-art.js') && sw.includes('./js/pet-world-3d-models.js'), 'SW precache pet-farm-core.js, pet-world-art.js & pet-world-3d-models.js');
+  ok(sw.includes("const VERSION = 'ielts-v136'") && sw.includes('./js/pet-farm-core.js') && sw.includes('./js/pet-world-art.js') && sw.includes('./js/pet-world-3d-models.js'), 'SW precache pet-farm-core.js, pet-world-art.js & pet-world-3d-models.js');
 });
 
 console.log(`\nPhase 27BC Tests: ${pass}/${results.length} PASS`);

@@ -3,6 +3,7 @@
 // - Tái dùng toàn bộ kiến trúc & cây cối Low-Poly KayKit từ `assets/w3d/world.glb` (loadKit)
 // - Tái dùng nhân vật chiến binh Low-Poly 3D có xương & hoạt ảnh chạy tay chân + 3 NPC làng
 import * as THREE from '../vendor/three/three.module.min.js';
+import { mergeGeometries } from '../vendor/three/addons/utils/BufferGeometryUtils.js';
 import { loadKit } from './w3d/scenery.js';
 import { loadActors, makeActor } from './w3d/actors.js';
 import { lookOf } from './w3d/looks.js';
@@ -254,6 +255,80 @@ export function createTallGrassMesh(tex, w = 1.65, h = 1.25) {
   return g;
 }
 
+// v1.83.0 HIỆU NĂNG: gộp cỏ cao 1 bãi thành 1 khối duy nhất (1 lệnh vẽ thay vì 60).
+// Gió lay & cỏ rạp theo bước chân được tính trong shader (uTime, uHero) — không xoay từng bụi trên CPU.
+export function createGrassField(tex, tufts) {
+  const geos = [];
+  for (const t of tufts) {
+    for (const yaw of [0.35, -1.2]) {
+      const g = new THREE.PlaneGeometry(t.w, t.h);
+      g.translate(0, t.h * 0.46, 0);
+      g.rotateY(t.ry + yaw);
+      g.translate(t.x, t.y ?? 0.02, t.z);
+      geos.push(g);
+    }
+  }
+  const geo = mergeGeometries(geos, false);
+  geos.forEach((g) => g.dispose());
+  const uniforms = { uTime: { value: 0 }, uHero: { value: new THREE.Vector2(999, 999) } };
+  const mat = new THREE.MeshLambertMaterial({ map: tex, transparent: true, alphaTest: 0.25, side: THREE.DoubleSide });
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uTime = uniforms.uTime;
+    sh.uniforms.uHero = uniforms.uHero;
+    sh.vertexShader = 'uniform float uTime;\nuniform vec2 uHero;\n' + sh.vertexShader.replace(
+      '#include <begin_vertex>',
+      `#include <begin_vertex>
+      float hW = clamp(uv.y, 0.0, 1.0);
+      transformed.x += sin(uTime * 1.6 + position.x * 0.7 + position.z * 0.45) * 0.13 * hW;
+      vec2 dH = position.xz - uHero;
+      float dl = length(dH);
+      float bend = (1.0 - clamp(dl / 1.7, 0.0, 1.0)) * 0.6 * hW;
+      transformed.xz += (dH / max(dl, 0.001)) * bend;
+      transformed.y -= bend * 0.35;`,
+    );
+  };
+  const mesh = new THREE.Mesh(geo, mat);
+  return { mesh, uniforms };
+}
+
+// v1.83.0 HIỆU NĂNG: gộp các vật đứng yên cùng chất liệu thành vài khối theo ô lưới (giữ được cắt khung nhìn).
+// Trả về số mesh đã gộp. Mesh nào khác thuộc tính hình học thì để riêng.
+export function batchStaticMeshes(scene, meshes, cell = 26) {
+  const groups = new Map();
+  for (const m of meshes) {
+    if (!m || !m.parent || Array.isArray(m.material)) continue;
+    m.updateMatrixWorld(true);
+    const g = m.geometry;
+    const sig = Object.keys(g.attributes).sort().join(',') + (g.index ? '|i' : '|n');
+    const p = new THREE.Vector3().setFromMatrixPosition(m.matrixWorld);
+    const key = `${m.material.uuid}|${sig}|${m.castShadow ? 1 : 0}|${Math.floor(p.x / cell)}|${Math.floor(p.z / cell)}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(m);
+  }
+  let merged = 0;
+  for (const list of groups.values()) {
+    if (list.length < 2) continue;
+    const geos = list.map((m) => {
+      const c = m.geometry.clone();
+      for (const k of Object.keys(c.morphAttributes)) delete c.morphAttributes[k];
+      c.applyMatrix4(m.matrixWorld);
+      return c;
+    });
+    let geo = null;
+    try { geo = mergeGeometries(geos, false); } catch { geo = null; }
+    geos.forEach((g) => g.dispose());
+    if (!geo) continue;
+    const out = new THREE.Mesh(geo, list[0].material);
+    out.castShadow = list[0].castShadow;
+    out.receiveShadow = list[0].receiveShadow;
+    out.matrixAutoUpdate = false;
+    for (const m of list) m.parent.remove(m);
+    scene.add(out);
+    merged += list.length;
+  }
+  return merged;
+}
+
 // ============================================================
 // 4. NẠP KAYKIT 3D KIẾN TRÚC + CÂY CỐI + CHIẾN BINH HERO & 3 NPC
 // ============================================================
@@ -266,6 +341,7 @@ export async function populateKayKitWorld(scene, obstacles, { heroClass = 'knigh
     ]);
 
     const mat = new THREE.MeshLambertMaterial({ map: kit.map });
+    const staticKit = []; // v1.83.0: gộp lại sau khi dựng xong
     const placeKit = (key, x, z, ry = 0, s = 1, colR = 0, y = 0) => {
       const geo = kit.geos[key];
       if (!geo) return null;
@@ -277,6 +353,7 @@ export async function populateKayKitWorld(scene, obstacles, { heroClass = 'knigh
       m.castShadow = true;
       m.receiveShadow = true;
       scene.add(m);
+      staticKit.push(m);
       if (colR > 0) obstacles.push({ x, z, r: colR });
       return m;
     };
@@ -428,11 +505,9 @@ export async function populateKayKitWorld(scene, obstacles, { heroClass = 'knigh
       [-3.2, 1.2], [3.1, 1.0], [-3.4, 7.6], [3.2, 7.8], [-6.8, 2.4],
       [6.4, 7.6], [-6.2, -4.4], [6.4, -4.2], [-2.8, -11.5], [2.9, -11.8],
     ];
-    for (const [fx, fz] of flowerSpots) {
-      const fMesh = createTallGrassMesh(flowerTex, 1.15, 0.85);
-      fMesh.position.set(fx, 0, fz);
-      scene.add(fMesh);
-    }
+    const flowers = createGrassField(flowerTex, flowerSpots.map(([fx, fz], i) => ({ x: fx, z: fz, y: 0, w: 1.15, h: 0.85, ry: i * 1.7 })));
+    scene.add(flowers.mesh);
+    result.grassFields = [flowers];
 
     // --- NHÂN VẬT CHÍNH CHIẾN BINH LOW-POLY 3D (CHẠY TAY CHÂN MƯỢT MÀ) ---
     const hero3d = makeActor(heroClass, { height: 2.15, look: lookOf(heroTier) });
@@ -461,6 +536,10 @@ export async function populateKayKitWorld(scene, obstacles, { heroClass = 'knigh
       }
       result.npcs.push({ ...n, act });
     }
+
+    // v1.83.0 HIỆU NĂNG: nhà, cây, đá, rào… đứng yên → gộp theo ô 26 m (mây vẫn trôi nên giữ riêng)
+    const moving = new Set(result.clouds.map((c) => c.mesh));
+    result.batched = batchStaticMeshes(scene, staticKit.filter((m) => !moving.has(m)));
   } catch (err) {
     console.warn('pet-world-art: dùng bản dựng cơ bản', err);
   }

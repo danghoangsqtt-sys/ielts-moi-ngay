@@ -302,6 +302,12 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - **Dữ liệu** `meta.petFarm`: `plots` 12 ô (`null` = cỏ, `{tilled}`, `{tilled, seedId, plantedAt: 0}` = đã gieo chưa tưới); thêm `selSeed`, `ranch: { pigs[{id, kind, name, caughtAt, feeds, lastFed, lastDig}], catchDay, caught }`, `crops.truffle`. Migration trong `normalizeFarm`: 6 luống cũ giữ ở ô 1–6, luống cũ có `plantedAt` coi như đã tưới, không xoá gì.
 - **HUD một bảng màu**: nền trắng, chữ xám, một màu nhấn xanh lá rừng `#1f7a4d` (nút hành động, cần điều khiển, mục đang đứng). Thanh dưới 5 nút **icon nét đơn sắc**: Nông trại · Trang trại · Trạm · Bụi cỏ · Đấu = **đi nhanh** tới vùng đó (màn mờ 0,3 s); badge đỏ báo luống chín / việc ở chuồng. Nút ← thoát tròn gọn, thanh trên không còn tràn.
 
+### 4.33 Bản đồ mượt hơn, vào trận nhanh & 30 Linh Thú hoang dã (v1.83.0)
+- Hiệu năng: độ phân giải vẽ tối đa 1.5× (trước 2×); bóng đổ vẽ lại cách 1 khung hình; không vẽ bản đồ 3D khi màn đấu đang che kín; cỏ cao mỗi bãi gộp thành 1 khối, gió lay & cỏ rạp tính trong shader (`createGrassField`); nhà, cây, đá, rào đứng yên gộp theo ô 26 m (`batchStaticMeshes`). Lệnh vẽ mỗi khung giảm từ ~625 xuống ~267.
+- Vào trận: chọn đối thủ, tải & giải mã ảnh hai bên song song với dấu "!" (tối đa 1.2 s); kho câu hỏi đọc ngầm khi mở bản đồ, làm mới sau 2 phút. Màn đấu hiện sau ~0.45 s, ảnh đối thủ có ngay.
+- 30 loài hoang dã (`js/pet-wild-species.js`), 10 loài mỗi bãi cỏ, có tên, hệ, độ hiếm, hệ số máu và bộ chiêu theo hệ mở dần theo cấp. Mỗi loài mượn dáng một loài gốc có sẵn ảnh và đổi màu bằng `hue-rotate`, không thêm ảnh mới. 70% đụng độ là loài hoang dã, 30% là 1 trong 20 loài nuôi được. Loài hoang dã chỉ để đánh Solo, không bắt về nuôi (giữ quyết định D2).
+- Sổ tay hoang dã: `meta.wildDex` ghi ngày gặp lần đầu từng loài, trận gặp loài mới hiện "🆕 Loài mới! · Sổ tay x/30". Chỉ ghi nhận, không cộng điểm.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

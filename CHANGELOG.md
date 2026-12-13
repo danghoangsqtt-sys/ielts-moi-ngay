@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.83.0 · 2026-12-13
+- **Bản đồ Thảo Nguyên mượt hơn (`js/pet-world.js`, `js/pet-world-art.js`)**: độ phân giải vẽ tối đa 1.5×, bóng đổ vẽ lại cách khung, không vẽ bản đồ khi đang đấu; cỏ cao gộp 1 khối mỗi bãi (gió lay trong shader), nhà/cây/đá/rào gộp theo ô. Lệnh vẽ mỗi khung ~625 → ~267.
+- **Vào trận nhanh**: đối thủ và ảnh được tải trong lúc hiện dấu "!", kho câu hỏi đọc ngầm từ trước. Màn đấu hiện sau ~0.45 s, Linh Thú đối thủ có ngay.
+- **30 Linh Thú hoang dã mới (`js/pet-wild-species.js`)**: 10 loài mỗi bãi cỏ, tên, hệ, chiêu riêng, đổi màu từ loài gốc; Sổ tay hoang dã ghi loài gặp lần đầu.
+- Kiểm thử `tests/phase29.mjs`; `sw.js` ielts-v136.
+
 ## 1.82.0 · 2026-12-13
 - **Thảo Nguyên giai đoạn 2: bản đồ rộng, trồng trọt & chăn nuôi (`js/pet-world.js`, `js/pet-world-art.js`, `js/pet-farm-core.js`, `js/pet-world-3d-models.js`, `styles.css`, `sw.js`)**:
   - Bản đồ gấp đôi chiều ngang: Làng · 🌾 Nông Trại Nắng (Đông) · 🐷 Trang Trại Heo + 🐗 Đồi Heo Rừng (Tây), nối bằng đường lát đá; hồ nước mép cong có bờ cát.

@@ -8,6 +8,7 @@ import { PET_ELEMENTS, PET_ITEMS } from './pet-data.js';
 import { getPetState, petDisplayInfo, awardActivePetExp, addPetItem } from './pet-engine.js';
 import { buildPvpDeck, makeFighter, PVP_TIMERS, PVP_TYPE_LABEL } from './pet-pvp-core.js';
 import { emitStudy } from './study-src.js';
+import { WILD_SPECIES } from './pet-wild-species.js';
 import {
   GRASS_ZONES, FARM_SEEDS, detectGrassZone,
   rollWildEncounter, resolveWildTurn, rollWildReward,
@@ -20,7 +21,7 @@ import {
   canCatchPig, catchPig, pigIsAdult, feedPig, digTruffle, ranchTodo,
 } from './pet-farm-core.js';
 import {
-  makeTallGrassTex, makeCropTextures, createTallGrassMesh, populateKayKitWorld,
+  makeTallGrassTex, makeCropTextures, createGrassField, populateKayKitWorld,
   makeStonePathTex, populateStargladeDecor,
   createMeadowGround, makeSoftPatchTex, PVP_GATE,
   FARM_FIELD, COOK_SPOT, RANCH_PEN, PIG_FIELD, WORLD_BOUNDS, farmPlotPos,
@@ -200,7 +201,7 @@ function makeBillboardActor(imgUrl, size, shadowTex, { pixelArt = false, fallbac
 // Dựng thế giới Thảo Nguyên 3D bậc thang phong cách Pokopia
 function buildPokopiaWorld(scene, makeSign = makeSignSprite) {
   const obstacles = []; // { x, z, r }
-  const grassTufts = []; // { mesh, baseX, phase, zoneId }
+  const grassTufts = []; // v1.83.0: các khối cỏ gộp { mesh, uniforms }
   const waterMeshes = [];
 
   // 1. Đồng cỏ trải tới chân trời (v1.81.0): làng phẳng, ngoài làng đồi thoải, sương che phần xa
@@ -350,21 +351,18 @@ function buildPokopiaWorld(scene, makeSign = makeSignSprite) {
     const gTex = makeTallGrassTex(zDef.id);
     let seed = zDef.id.length * 977 + 13;
     const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
-    let placed = 0;
-    for (let i = 0; i < 90 && placed < 30; i++) {
+    const tufts = [];
+    for (let i = 0; i < 90 && tufts.length < 30; i++) {
       const ux = rnd() * 2 - 1;
       const uz = rnd() * 2 - 1;
       if (ux * ux + uz * uz > 1) continue; // hình bầu dục, mép không thẳng
-      const gx = zDef.x + ux * (zDef.hw - 0.3);
-      const gz = zDef.z + uz * (zDef.hd - 0.3);
       const sc = 0.8 + rnd() * 0.45;
-      const tuft = createTallGrassMesh(gTex, 1.7 * sc, 1.28 * sc);
-      tuft.position.set(gx, 0.02, gz);
-      tuft.rotation.y = rnd() * Math.PI;
-      scene.add(tuft);
-      grassTufts.push({ mesh: tuft, baseX: gx, baseZ: gz, phase: rnd() * 6.28, zoneId: zDef.id });
-      placed++;
+      tufts.push({ x: zDef.x + ux * (zDef.hw - 0.3), z: zDef.z + uz * (zDef.hd - 0.3), w: 1.7 * sc, h: 1.28 * sc, ry: rnd() * Math.PI });
     }
+    // v1.83.0: cả bãi cỏ là 1 khối, gió lay trong shader (trước đây 60 mesh rung từng cái trên CPU)
+    const field = createGrassField(gTex, tufts);
+    scene.add(field.mesh);
+    grassTufts.push(field);
     const zSign = makeSign(`${zDef.em} ${zDef.name}`, '#ffffff', zDef.color, '#0f172a');
     zSign.position.set(zDef.x, 2.2, zDef.z - zDef.hd + 0.6);
     scene.add(zSign);
@@ -450,10 +448,12 @@ export async function mountPetWorld(hostEl, ctx = {}) {
 
   // Khởi tạo Three.js tối ưu cho màn hình dọc mobile 60fps
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  // v1.83.0: giới hạn 1.5× (điện thoại DPR 3 trước đây vẽ gấp 4 lần số điểm ảnh cần thiết → giật)
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false; // v1.83.0: vẽ lại bóng cách 1 khung hình (xem vòng lặp)
 
   const scene = new THREE.Scene();
   // v1.81.0: nền trời = màu sương ở chân trời, sương bắt đầu gần hơn để đồng cỏ tan dần vào xa (không lộ mép)
@@ -535,6 +535,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   scene.add(hero3d.obj);
   const npcs = kitWorld.npcs || [];
   const clouds = kitWorld.clouds || [];
+  const grassFields = [...grassTufts, ...(kitWorld.grassFields || [])];
 
   // Nhân vật dự phòng 2.5D (ẩn vì đã dùng Chibi Hero 3D)
   const heroActor = makeBillboardActor(heroImgUrl, 2.35, shadowTex, { pixelArt: false, fallbackColor: '#3b82f6' });
@@ -707,15 +708,40 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     if (seedCntEl) seedCntEl.textContent = String(totalSeeds());
   }
 
+  // v1.83.0: kho câu hỏi cho trận Solo đọc 1 lần khi vào bản đồ (đọc ngầm), làm mới sau mỗi trận
+  let deckSrc = null;
+  let deckSrcAt = 0;
+  function loadDeckSource(force = false) {
+    if (!deckSrc || force || Date.now() - deckSrcAt > 120000) {
+      deckSrcAt = Date.now();
+      deckSrc = Promise.all([
+        ctx.getCards ? ctx.getCards().catch(() => []) : [],
+        ctx.getTestBank ? ctx.getTestBank().catch(() => null) : null,
+      ]).then(([cards, testBank]) => ({ cards, testBank }));
+    }
+    return deckSrc;
+  }
+  // Tải & giải mã ảnh trước khi dựng màn đấu (tối đa 1.2 s để không bị treo nếu mạng chậm)
+  const imgCache = new Map();
+  function preloadImg(src) {
+    if (!src) return Promise.resolve();
+    if (!imgCache.has(src)) {
+      const im = new Image();
+      im.src = src;
+      imgCache.set(src, (im.decode ? im.decode() : Promise.resolve()).catch(() => {}));
+    }
+    return Promise.race([imgCache.get(src), new Promise((r) => setTimeout(r, 1200))]);
+  }
+
   async function startWildBattle(zone) {
     if (inBattle) return;
     inBattle = true;
     resetJoy();
     haptic?.(25);
     exclaimEl.hidden = false;
-    await new Promise((r) => setTimeout(r, 480));
-    exclaimEl.hidden = true;
 
+    // v1.83.0: chọn đối thủ & tải ảnh 2 bên NGAY trong lúc hiện dấu "!" (trước đây chờ xong dấu "!"
+    // rồi mới đọc kho đề + tải ảnh → Linh Thú đối thủ hiện rất chậm)
     const latestPetSt = await getPetState();
     const myPet = latestPetSt.slots[latestPetSt.activeIdx] || latestPetSt.slots.find(Boolean);
     const player = myPet
@@ -723,9 +749,13 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       : makeFighter({ speciesId: 'quang_khuyen', lv: 3 }, heroData?.name || 'Bạn');
     const enc = rollWildEncounter(zone.id, player.lv);
     const enemy = enc.fighter;
-
-    const cards = ctx.getCards ? await ctx.getCards() : [];
-    const testBank = ctx.getTestBank ? await ctx.getTestBank() : null;
+    const [{ cards, testBank }] = await Promise.all([
+      loadDeckSource(),
+      preloadImg(enemy.img),
+      preloadImg(player.img),
+      new Promise((r) => setTimeout(r, 420)),
+    ]);
+    exclaimEl.hidden = true;
     const deck = buildPvpDeck({ cards, testBank, topic: 'all', count: 14, seed: Date.now() });
 
     let qIdx = 0;
@@ -733,6 +763,15 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     let locked = false;
     let qStartAt = 0;
     let battleLog = `${zone.em} ${enc.info.name} hoang dã (Lv.${enemy.lv}) xuất hiện!`;
+    // v1.83.0: Sổ tay hoang dã — ghi nhận loài mới gặp lần đầu (chỉ ghi tên đã thấy, không cộng điểm)
+    if (enc.wild) {
+      const dex = await getMeta('wildDex', {});
+      if (!dex[enc.wild.id]) {
+        dex[enc.wild.id] = dstr(new Date());
+        await setMeta('wildDex', dex);
+        battleLog = `🆕 Loài mới! ${battleLog} · Sổ tay ${Object.keys(dex).length}/${WILD_SPECIES.length}`;
+      }
+    }
 
     const closeBattle = () => {
       clearInterval(battleTimer); battleTimer = null;
@@ -770,7 +809,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
             </div>
             <div class="pwb-sprite-wrap is-enemy" id="pwbEnemySpr">
               <div class="pwb-pad"></div>
-              <img class="pet-pixel-img pwb-spr" src="${esc(enemy.img)}" alt="${esc(enemy.name)}" />
+              <img class="pet-pixel-img pwb-spr" src="${esc(enemy.img)}" alt="${esc(enemy.name)}"${enemy.imgFilter ? ` style="filter:${esc(enemy.imgFilter)}"` : ''} />
               <div class="pwb-fx" id="pwbEnemyFx"></div>
             </div>
           </div>
@@ -1599,11 +1638,14 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   const SPEED = 7.4;
   const BOUNDS = WORLD_BOUNDS;
 
+  let frameNo = 0;
   function loop(now) {
     if (stopped) return;
     rafId = requestAnimationFrame(loop);
     const dt = Math.min(0.05, (now - lastT) / 1000);
     lastT = now;
+    // v1.83.0: màn đấu che kín bản đồ → không vẽ 3D để máy dành sức cho trận đấu
+    if (inBattle && !battleEl.hidden) return;
 
     if (!inBattle) {
       let mx = joy.x;
@@ -1789,11 +1831,9 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     }
     const phx = heroActor.group.position.x;
     const phz = heroActor.group.position.z;
-    for (const g of grassTufts) {
-      const dist = Math.hypot(phx - g.baseX, phz - g.baseZ);
-      const bend = dist < 1.6 ? (1 - dist / 1.6) * 0.55 : 0;
-      g.mesh.rotation.z = Math.sin(wt + g.phase) * 0.1 + bend * (phx < g.baseX ? -1 : 1);
-      g.mesh.rotation.x = bend * (phz < g.baseZ ? 1 : -1) * 0.6;
+    for (const g of grassFields) {
+      g.uniforms.uTime.value = now * 0.001;
+      g.uniforms.uHero.value.set(phx, phz);
     }
     for (const pv of plotVisuals) {
       pv.plantGroup.position.y = pv.isReady ? 0.22 + Math.abs(Math.sin(wt * 1.4)) * 0.08 : 0.22;
@@ -1843,9 +1883,12 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       updateContext(heroActor.group.position.x, heroActor.group.position.z);
     }
     updateLabels(dt);
+    frameNo++;
+    if (frameNo % 2 === 0) renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
   }
   rafId = requestAnimationFrame(loop);
+  setTimeout(() => loadDeckSource(), 1500); // đọc ngầm kho câu hỏi để trận đầu tiên vào ngay
 
   activeCleanup = () => {
     stopped = true;
