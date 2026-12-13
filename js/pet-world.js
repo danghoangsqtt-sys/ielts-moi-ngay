@@ -12,6 +12,10 @@ import {
   GRASS_ZONES, FARM_SEEDS, detectGrassZone,
   rollWildEncounter, resolveWildTurn, rollWildReward,
 } from './pet-world-core.js';
+import {
+  COOK_RECIPES, MEADOW_QUESTS, normalizeFarm, farmBonusOfPets,
+  plotStatus, plantOnPlot, waterBoostPlot, harvestPlot, canCookRecipe, cookRecipe,
+} from './pet-farm-core.js';
 
 let activeCleanup = null;
 
@@ -233,14 +237,14 @@ function buildPokopiaWorld(scene) {
   });
   obstacles.push({ x: -10.5, z: 5.2, r: 2.7 });
 
-  // 7. Vườn Rau Củ 3D bên phải (Đông quảng trường — sẵn sàng thu hoạch ở 27B)
+  // 7. Vườn Rau Củ 3D bên phải (6 luống sống cập nhật 3D theo trạng thái trồng/lớn/chín · Phase 27B)
   const fenceMat = new THREE.MeshLambertMaterial({ color: 0xb47b47 });
   const soilMat = new THREE.MeshLambertMaterial({ color: 0x6b4423 });
   const sproutMat = new THREE.MeshLambertMaterial({ color: 0x4ade80 });
-  const tomatoMat = new THREE.MeshLambertMaterial({ color: 0xef4444 });
+  const cropColors = { carrot: 0xf97316, tomato: 0xef4444, corn: 0xfacc15, berry: 0xec4899, shroom: 0xa855f7 };
   const garden = new THREE.Group();
   garden.position.set(10.5, 0, 5.2);
-  // 6 luống đất có mầm rau & cà chua trang trí
+  const plotVisuals = [];
   for (let row = 0; row < 2; row++) {
     for (let col = 0; col < 3; col++) {
       const bx = (col - 1) * 2.1;
@@ -248,16 +252,23 @@ function buildPokopiaWorld(scene) {
       const bed = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.22, 1.3), soilMat);
       bed.position.set(bx, 0.11, bz);
       garden.add(bed);
+      const plantGroup = new THREE.Group();
+      plantGroup.position.set(bx, 0.22, bz);
+      const sprouts = [];
+      const fruits = [];
+      const fruitMat = new THREE.MeshLambertMaterial({ color: 0xef4444 });
       for (let k = -1; k <= 1; k++) {
-        const sp = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.38, 6), sproutMat);
-        sp.position.set(bx + k * 0.42, 0.36, bz);
-        garden.add(sp);
-        if ((row + col + k) % 2 === 0) {
-          const fruit = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), tomatoMat);
-          fruit.position.set(bx + k * 0.42, 0.32, bz + 0.16);
-          garden.add(fruit);
-        }
+        const sp = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.45, 6), sproutMat);
+        sp.position.set(k * 0.42, 0.22, 0);
+        plantGroup.add(sp);
+        sprouts.push(sp);
+        const fr = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 8), fruitMat);
+        fr.position.set(k * 0.42, 0.34, 0.16);
+        plantGroup.add(fr);
+        fruits.push(fr);
       }
+      garden.add(plantGroup);
+      plotVisuals.push({ plantGroup, sprouts, fruits, fruitMat, cropColors });
     }
   }
   // Hàng rào gỗ quanh vườn
@@ -315,7 +326,7 @@ function buildPokopiaWorld(scene) {
     scene.add(zSign);
   }
 
-  return { obstacles, grassTufts, waterMeshes };
+  return { obstacles, grassTufts, waterMeshes, plotVisuals };
 }
 
 // ============================================================
@@ -330,8 +341,10 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   const petSt = await getPetState();
   const activePet = petSt.slots[petSt.activeIdx] || petSt.slots.find(Boolean) || null;
   const activeInfo = activePet ? petDisplayInfo(activePet) : null;
-  const farmMeta = (await getMeta('petFarm', null)) || { seeds: {}, wildDay: '', wildWins: 0, wildEggs: 0 };
+  const farmMeta = normalizeFarm(await getMeta('petFarm', null), dstr());
+  await setMeta('petFarm', farmMeta);
   const totalSeeds = () => Object.values(farmMeta.seeds || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+  const readyPlotsCount = () => farmMeta.plots.filter((p) => p && plotStatus(p).state === 'ready').length;
 
   hostEl.innerHTML = `
   <div class="pw-root" id="pwRoot">
@@ -362,6 +375,8 @@ export async function mountPetWorld(hostEl, ctx = {}) {
         <div class="pw-joy-knob" id="pwKnob"></div>
       </div>
       <div class="pw-actions">
+        <button type="button" class="pw-act-btn is-farm" id="pwFarmBtn">🥕 Vườn &amp; Bếp <span class="pw-badge" id="pwReadyBadge" hidden>0</span></button>
+        <button type="button" class="pw-act-btn is-heal" id="pwHealBtn">🏥 Trạm</button>
         <button type="button" class="pw-act-btn is-hunt" id="pwHuntBtn">🌿 Tìm thú</button>
         <button type="button" class="pw-act-btn is-pvp" id="pwPvpBtn">⚔️ Đấu PvP</button>
       </div>
@@ -369,6 +384,8 @@ export async function mountPetWorld(hostEl, ctx = {}) {
 
     <!-- LỚP TRẬN SOLO 2.5D MÀN HÌNH DỌC -->
     <div class="pwb-overlay" id="pwBattle" hidden></div>
+    <!-- LỚP MODAL VƯỜN RAU / BẾP / TRẠM LINH THÚ -->
+    <div class="pw-sheet-bd" id="pwSheet" hidden></div>
   </div>`;
 
   const root = hostEl.querySelector('#pwRoot');
@@ -376,7 +393,9 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   const zoneBanner = root.querySelector('#pwZoneBanner');
   const exclaimEl = root.querySelector('#pwExclaim');
   const battleEl = root.querySelector('#pwBattle');
+  const sheetEl = root.querySelector('#pwSheet');
   const seedCntEl = root.querySelector('#pwSeedCnt');
+  const readyBadgeEl = root.querySelector('#pwReadyBadge');
 
   // Khởi tạo Three.js tối ưu cho màn hình dọc mobile 60fps
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -402,7 +421,29 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   sun.shadow.camera.top = 26; sun.shadow.camera.bottom = -26;
   scene.add(sun);
 
-  const { obstacles, grassTufts, waterMeshes } = buildPokopiaWorld(scene);
+  const { obstacles, grassTufts, waterMeshes, plotVisuals } = buildPokopiaWorld(scene);
+  const syncPlots3d = (now = Date.now()) => {
+    for (let i = 0; i < plotVisuals.length; i++) {
+      const pv = plotVisuals[i];
+      const pl = farmMeta.plots[i];
+      const st = plotStatus(pl, now);
+      if (st.state === 'empty') {
+        pv.plantGroup.visible = false;
+      } else {
+        pv.plantGroup.visible = true;
+        const sc = st.state === 'ready' ? 1.15 : (0.35 + (st.pct / 100) * 0.72);
+        pv.sprouts.forEach((s) => s.scale.set(sc, sc, sc));
+        pv.fruitMat.color.setHex(pv.cropColors[pl.seedId] || 0xef4444);
+        pv.fruits.forEach((f) => { f.visible = st.state === 'ready' || st.pct >= 65; });
+      }
+    }
+    const rCnt = readyPlotsCount();
+    if (readyBadgeEl) {
+      readyBadgeEl.hidden = rCnt <= 0;
+      readyBadgeEl.textContent = String(rCnt);
+    }
+  };
+  syncPlots3d();
   const shadowTex = makeShadowTexture();
 
   // Nhân vật chính 2.5D + Linh Thú đồng hành chạy theo sau
@@ -541,7 +582,8 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       battleEl.innerHTML = `
       <div class="pwb-shell">
         <!-- NỬA TRÊN: SÂN ĐẤU THẢO NGUYÊN 2.5D -->
-        <div class="pwb-stage is-${zone.id}">
+        <div class="pwb-stage is-${zone.id}" id="pwbStage">
+          <div class="pwb-stage-fx" id="pwbStageFx"></div>
           <div class="pwb-toprow">
             <span class="pwb-ztag">${zone.em} ${esc(zone.name)} · ${esc(zone.band)}</span>
             <button type="button" class="pwb-flee" id="pwbFlee">🏃 Rút lui</button>
@@ -669,12 +711,20 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       const logEl = battleEl.querySelector('#pwbLog');
       if (logEl) logEl.textContent = battleLog;
 
-      // Hiệu ứng rung + tung chiêu theo nguyên tố
+      // Hiệu ứng 5 nguyên tố toàn sân đấu + lao tới + rung đòn (Phase 27C)
+      const atkElem = turn.skill?.elem || (turn.actor === 'player' ? player.elem : enemy.elem) || 'light';
+      const atkEl = battleEl.querySelector(turn.actor === 'player' ? '#pwbPlayerSpr' : '#pwbEnemySpr');
       const hitTarget = battleEl.querySelector(turn.actor === 'player' ? '#pwbEnemySpr' : '#pwbPlayerSpr');
       const fxSlot = battleEl.querySelector(turn.actor === 'player' ? '#pwbEnemyFx' : '#pwbPlayerFx');
+      const stageFx = battleEl.querySelector('#pwbStageFx');
       const elMap = { fire: '🔥', water: '💧', wood: '🌿', thunder: '⚡', light: '✨' };
-      const fxIco = elMap[turn.skill?.elem || (turn.actor === 'player' ? player.elem : enemy.elem)] || '💥';
-      if (fxSlot) fxSlot.innerHTML = `<span class="pwb-boom">${fxIco} -${turn.dmg}</span>`;
+      const fxIco = elMap[atkElem] || '💥';
+      if (atkEl) atkEl.classList.add('is-lunge');
+      if (stageFx) {
+        stageFx.className = `pwb-stage-fx is-on el-${atkElem}`;
+        stageFx.innerHTML = `<span class="pwb-el-burst">${fxIco} ${fxIco} ${fxIco}</span>`;
+      }
+      if (fxSlot) fxSlot.innerHTML = `<span class="pwb-boom el-${atkElem}">${fxIco} -${turn.dmg}</span>`;
       if (hitTarget) hitTarget.classList.add('is-hit');
       haptic?.(turn.actor === 'player' ? 16 : 30);
 
@@ -729,11 +779,290 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     renderBattle();
   }
 
+  // ============================================================
+  // MODAL VƯỜN RAU CỦ 3D & BÀN CHẾ BIẾN ĐỒ ĂN (PHASE 27B)
+  // ============================================================
+  const fmtLeft = (ms) => {
+    const m = Math.ceil(ms / 60000);
+    return m <= 1 ? '< 1 phút' : `${m} phút`;
+  };
+  const closeSheet = () => {
+    sheetEl.hidden = true;
+    sheetEl.innerHTML = '';
+    inBattle = false;
+  };
+
+  async function openFarmSheet(tab = 'plots', selectedSeed = null) {
+    if (inBattle && sheetEl.hidden) return;
+    inBattle = true;
+    resetJoy();
+    const curPetSt = await getPetState();
+    const bonus = farmBonusOfPets(curPetSt.slots);
+    const seedList = Object.values(FARM_SEEDS);
+    const activeSeed = selectedSeed || seedList.find((s) => (farmMeta.seeds[s.id] || 0) > 0)?.id || 'carrot';
+
+    const bonusChips = [
+      bonus.hasWater ? '💧 Thủy: -25% thời gian chín' : '',
+      bonus.hasWood ? '🌿 Thảo: +35% thu hoạch x2' : '',
+      bonus.hasLight ? '✨ Quang: +15% EXP thu hoạch' : '',
+    ].filter(Boolean);
+
+    sheetEl.hidden = false;
+    sheetEl.innerHTML = `
+    <div class="pw-sheet" role="dialog" aria-modal="true">
+      <div class="pet-modal-head">
+        <div>
+          <div class="pet-modal-title">🥕 Vườn Rau Củ &amp; Bàn Chế Biến</div>
+          <div class="muted small">${bonusChips.length ? bonusChips.join(' · ') : 'Trồng rau, học từ vựng tăng tốc chín & nấu đồ ăn cho Linh Thú!'}</div>
+        </div>
+        <button type="button" class="icon-btn" id="pwSheetX" aria-label="Đóng">✕</button>
+      </div>
+      <div class="sg-tabs">
+        <button type="button" class="${tab === 'plots' ? 'on' : ''}" data-ftab="plots">🌱 6 Luống Rau</button>
+        <button type="button" class="${tab === 'cook' ? 'on' : ''}" data-ftab="cook">🍳 Bàn Chế Biến</button>
+      </div>
+      <div id="pwFarmBody"></div>
+    </div>`;
+
+    sheetEl.querySelector('#pwSheetX').onclick = closeSheet;
+    sheetEl.onclick = (e) => { if (e.target === sheetEl) closeSheet(); };
+    sheetEl.querySelectorAll('[data-ftab]').forEach((b) => {
+      b.onclick = () => openFarmSheet(b.dataset.ftab, activeSeed);
+    });
+    const body = sheetEl.querySelector('#pwFarmBody');
+
+    if (tab === 'plots') {
+      body.innerHTML = `
+        <div class="pw-seed-bar">
+          ${seedList.map((s) => {
+            const cnt = farmMeta.seeds[s.id] || 0;
+            return `<button type="button" class="pw-seed-chip ${activeSeed === s.id ? 'on' : ''} ${cnt <= 0 ? 'zero' : ''}" data-pickseed="${s.id}">
+              <span>${s.em}</span><b>${cnt}</b><small>${esc(s.name.replace(/^Hạt |^Bào tử /, ''))}</small>
+            </button>`;
+          }).join('')}
+        </div>
+        <div class="pw-plots-grid">
+          ${farmMeta.plots.map((pl, idx) => {
+            const st = plotStatus(pl);
+            if (st.state === 'empty') {
+              return `<div class="pw-plot is-empty">
+                <div class="pw-plot-ico">🟫</div>
+                <b>Ô #${idx + 1} trống</b>
+                <button type="button" class="btn small primary" data-plant="${idx}">🌱 Trồng ${FARM_SEEDS[activeSeed].em}</button>
+              </div>`;
+            }
+            if (st.state === 'ready') {
+              return `<div class="pw-plot is-ready">
+                <div class="pw-plot-ico">${st.seed.em}</div>
+                <b>${esc(st.seed.name.replace(/^Hạt |^Bào tử /, ''))} chín!</b>
+                <button type="button" class="btn small primary" data-harv="${idx}">✨ Thu hoạch</button>
+              </div>`;
+            }
+            return `<div class="pw-plot is-grow">
+              <div class="pw-plot-ico">${st.seed.em}</div>
+              <b>${st.pct}% · còn ${fmtLeft(st.leftMs)}</b>
+              <div class="pw-pbar"><i style="width:${st.pct}%"></i></div>
+              <button type="button" class="btn small" data-water="${idx}">💧 Tưới (2 câu)</button>
+            </div>`;
+          }).join('')}
+        </div>
+        <div class="muted small" style="margin-top:8px;text-align:center">Hết hạt giống? Chui vào <b>Bụi Cỏ</b> thắng trận Solo để săn thêm hạt giống!</div>`;
+
+      body.querySelectorAll('[data-pickseed]').forEach((b) => { b.onclick = () => openFarmSheet('plots', b.dataset.pickseed); });
+      body.querySelectorAll('[data-plant]').forEach((b) => {
+        b.onclick = async () => {
+          const res = plantOnPlot(farmMeta, Number(b.dataset.plant), activeSeed, { slots: curPetSt.slots });
+          if (!res.ok) return toast(res.reason, 2400);
+          await saveFarmMeta();
+          syncPlots3d();
+          haptic?.(12);
+          openFarmSheet('plots', activeSeed);
+        };
+      });
+      body.querySelectorAll('[data-harv]').forEach((b) => {
+        b.onclick = async () => {
+          const res = harvestPlot(farmMeta, Number(b.dataset.harv), { slots: curPetSt.slots });
+          if (!res.ok) return toast(res.reason, 2200);
+          await awardActivePetExp(res.petExp);
+          await saveFarmMeta();
+          syncPlots3d();
+          haptic?.(18);
+          toast(`${FARM_SEEDS[res.seedId]?.em || '🥕'} Thu hoạch +${res.qty}${res.doubled ? ' (x2 Thảo hệ!)' : ''} · +${res.petExp} EXP Linh Thú!`, 3000);
+          openFarmSheet('plots', activeSeed);
+        };
+      });
+      body.querySelectorAll('[data-water]').forEach((b) => {
+        b.onclick = () => runWaterVocabQuiz(Number(b.dataset.water), activeSeed);
+      });
+      return;
+    }
+
+    // Tab Bàn Chế Biến
+    const cropSummary = seedList.map((s) => `${s.em} ${farmMeta.crops[s.id] || 0}`).join(' · ');
+    body.innerHTML = `
+      <div class="pw-crop-bar"><b>🧺 Nông sản đang có:</b> ${cropSummary}</div>
+      <div class="pw-rec-list">
+        ${COOK_RECIPES.map((rec) => {
+          const ok = canCookRecipe(farmMeta, rec.id);
+          const reqTxt = Object.entries(rec.need).map(([cid, q]) => `${FARM_SEEDS[cid]?.em || '🌱'} ${farmMeta.crops[cid] || 0}/${q}`).join(' + ');
+          return `<div class="pw-rec ${ok ? 'can' : ''}">
+            <div class="pw-rec-ico">${rec.em}</div>
+            <div class="grow" style="min-width:0">
+              <b>${esc(rec.name)}</b>
+              <div class="muted small">Cần: ${reqTxt}</div>
+            </div>
+            <button type="button" class="btn small ${ok ? 'primary' : ''}" data-cook="${rec.id}" ${ok ? '' : 'disabled'}>🍳 Nấu</button>
+          </div>`;
+        }).join('')}
+      </div>`;
+    body.querySelectorAll('[data-cook]').forEach((b) => {
+      b.onclick = async () => {
+        const res = cookRecipe(farmMeta, b.dataset.cook);
+        if (!res.ok) return toast(res.reason, 2200);
+        await addPetItem(res.outItem, res.qty);
+        await saveFarmMeta();
+        haptic?.(20);
+        toast(`🍳 Đã nấu ${res.recipe.em} ${res.recipe.name} — cất vào Túi Linh Thú!`, 3000);
+        openFarmSheet('cook', activeSeed);
+      };
+    });
+  }
+
+  // Trả lời nhanh 2 câu từ vựng để tưới tăng tốc chín luống rau (đúng D3)
+  async function runWaterVocabQuiz(plotIdx, activeSeed) {
+    const cards = ctx.getCards ? await ctx.getCards() : [];
+    const deck = buildPvpDeck({ cards, topic: 'vocab', count: 4, seed: Date.now() });
+    let qi = 0; let okCnt = 0;
+    const drawQ = () => {
+      const q = deck[qi % deck.length];
+      const body = sheetEl.querySelector('#pwFarmBody');
+      if (!body) return;
+      body.innerHTML = `
+        <div class="pw-wquiz">
+          <div class="row" style="justify-content:space-between;margin-bottom:8px">
+            <span class="tag blue">💧 Tưới tăng tốc · Câu ${qi + 1}/2</span>
+            <button type="button" class="btn small" id="pwWqBack">← Về vườn</button>
+          </div>
+          <div class="pwb-qtxt" style="margin-bottom:10px">${esc(q.q)}</div>
+          <div class="pwb-opts">
+            ${(q.opts || []).map((o, k) => `<button type="button" class="pwb-opt" data-wq="${k}">${esc(o)}</button>`).join('')}
+          </div>
+        </div>`;
+      body.querySelector('#pwWqBack').onclick = () => openFarmSheet('plots', activeSeed);
+      body.querySelectorAll('[data-wq]').forEach((b) => {
+        b.onclick = async () => {
+          const picked = Number(b.dataset.wq);
+          const right = picked === q.ans;
+          body.querySelectorAll('[data-wq]').forEach((x) => {
+            x.disabled = true;
+            if (Number(x.dataset.wq) === q.ans) x.classList.add('right');
+            else if (Number(x.dataset.wq) === picked) x.classList.add('wrong');
+          });
+          if (right) { okCnt++; emitStudy('reviews', 1, 'game'); }
+          await new Promise((r) => setTimeout(r, 550));
+          qi++;
+          if (qi < 2) return drawQ();
+          if (okCnt >= 1) {
+            const res = waterBoostPlot(farmMeta, plotIdx);
+            await saveFarmMeta();
+            syncPlots3d();
+            toast(res.readyNow ? '💧 Rau đã chín tức thì — thu hoạch ngay!' : `💧 Tưới thành công (đúng ${okCnt}/2) · rút ngắn 60% thời gian chín!`, 2800);
+          } else {
+            toast('Chưa đúng câu nào — thử tưới lại nhé!', 2200);
+          }
+          openFarmSheet('plots', activeSeed);
+        };
+      });
+    };
+    drawQ();
+  }
+
+  // ============================================================
+  // MODAL TRẠM LINH THÚ & 3 NHIỆM VỤ THẢO NGUYÊN (PHASE 27C)
+  // ============================================================
+  async function openHealStation() {
+    if (inBattle && sheetEl.hidden) return;
+    inBattle = true;
+    resetJoy();
+    const today = dstr();
+    const canHeal = farmMeta.healDay !== today;
+    sheetEl.hidden = false;
+    sheetEl.innerHTML = `
+    <div class="pw-sheet" role="dialog" aria-modal="true">
+      <div class="pet-modal-head">
+        <div>
+          <div class="pet-modal-title">🏥 Trạm Linh Thú &amp; Nhiệm Vụ Thảo Nguyên</div>
+          <div class="muted small">Chăm sóc miễn phí mỗi ngày &amp; nhận hạt giống hiếm</div>
+        </div>
+        <button type="button" class="icon-btn" id="pwSheetX" aria-label="Đóng">✕</button>
+      </div>
+      <div class="pw-heal-box">
+        <div>
+          <b>💖 Thăm khám &amp; Hồi phục hằng ngày</b>
+          <div class="muted small">Tăng +15 Vui vẻ &amp; +15 Thiện cảm cho Linh Thú đang đồng hành (miễn phí 1 lần/ngày).</div>
+        </div>
+        <button type="button" class="btn small ${canHeal ? 'primary' : ''}" id="pwDoHeal" ${canHeal ? '' : 'disabled'}>${canHeal ? '✨ Hồi phục' : '✓ Đã khám'}</button>
+      </div>
+      <div class="section" style="margin:12px 0 6px">🌿 Nhiệm vụ Thảo Nguyên hôm nay</div>
+      <div class="pw-rec-list">
+        ${MEADOW_QUESTS.map((mq) => {
+          const val = Math.min(mq.need, farmMeta[mq.key] || 0);
+          const claimed = (farmMeta.claimedQuests || []).includes(mq.id);
+          const ready = val >= mq.need && !claimed;
+          const seed = FARM_SEEDS[mq.rewardSeed];
+          return `<div class="pw-rec ${ready ? 'can' : ''}">
+            <div class="pw-rec-ico">${mq.em}</div>
+            <div class="grow" style="min-width:0">
+              <b>${esc(mq.title)} (${val}/${mq.need})</b>
+              <div class="muted small">Thưởng: ${seed?.em || '🌱'} +${mq.rewardQty} ${esc(seed?.name || '')} · +${mq.petExp} Pet EXP</div>
+            </div>
+            <button type="button" class="btn small ${ready ? 'primary' : ''}" data-mq="${mq.id}" ${ready ? '' : 'disabled'}>${claimed ? '✓ Xong' : ready ? '🎁 Nhận' : `${val}/${mq.need}`}</button>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+    sheetEl.querySelector('#pwSheetX').onclick = closeSheet;
+    sheetEl.onclick = (e) => { if (e.target === sheetEl) closeSheet(); };
+    const hb = sheetEl.querySelector('#pwDoHeal');
+    if (hb && canHeal) {
+      hb.onclick = async () => {
+        const st = await getPetState();
+        const p = st.slots[st.activeIdx];
+        if (p && !p.dead) {
+          p.mood = Math.min(100, (p.mood || 50) + 15);
+          p.affection = Math.min(100, (p.affection || 50) + 15);
+          await setMeta('spiritPets', st);
+        }
+        farmMeta.healDay = today;
+        await saveFarmMeta();
+        haptic?.(16);
+        toast('💖 Linh Thú đã được thăm khám: +15 Vui vẻ & +15 Thiện cảm!', 2800);
+        openHealStation();
+      };
+    }
+    sheetEl.querySelectorAll('[data-mq]').forEach((b) => {
+      b.onclick = async () => {
+        const mq = MEADOW_QUESTS.find((x) => x.id === b.dataset.mq);
+        if (!mq || (farmMeta.claimedQuests || []).includes(mq.id)) return;
+        farmMeta.claimedQuests = [...(farmMeta.claimedQuests || []), mq.id];
+        farmMeta.seeds[mq.rewardSeed] = (farmMeta.seeds[mq.rewardSeed] || 0) + mq.rewardQty;
+        await awardActivePetExp(mq.petExp);
+        await saveFarmMeta();
+        haptic?.(20);
+        toast(`🎁 Đã nhận +${mq.rewardQty} ${FARM_SEEDS[mq.rewardSeed]?.name || 'hạt giống'} & +${mq.petExp} Pet EXP!`, 3000);
+        openHealStation();
+      };
+    });
+  }
+
   // Nút HUD
   root.querySelector('#pwBack').onclick = () => {
     stopPetWorld();
     ctx.goBack?.();
   };
+  root.querySelector('#pwFarmBtn').onclick = () => openFarmSheet('plots');
+  root.querySelector('#pwSeedPill').onclick = () => openFarmSheet('plots');
+  root.querySelector('#pwHealBtn').onclick = () => openHealStation();
   root.querySelector('#pwPvpBtn').onclick = () => {
     if (inBattle) return;
     stopPetWorld();
@@ -811,7 +1140,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
           const nearGarden = Math.hypot(tx - 10.5, tz - 5.2) < 4.5;
           const nearPvp = Math.hypot(tx - 6.5, tz - 10.6) < 3.2;
           zoneBanner.textContent = nearGarden
-            ? `🥕 Vườn Rau Củ · Đang có ${totalSeeds()} hạt giống (mở trồng & thu hoạch ở bản kế tiếp)`
+            ? `🥕 Vườn Rau Củ · Bấm “🥕 Vườn & Bếp” để trồng, tưới & nấu đồ ăn!`
             : nearPvp
               ? '⚔️ Cổng Đấu Trường PvP · Bấm nút “⚔️ Đấu PvP” để thách đấu!'
               : '🏡 Quảng trường Thảo Nguyên · Đi vào bụi cỏ để gặp Linh Thú!';

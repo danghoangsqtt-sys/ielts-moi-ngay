@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 27A — Thảo Nguyên Linh Thú HD-2.5D Màn Hình Dọc + Bụi Cỏ Hoang Dã Solo (`v1.78.0` · Done)
-- **Current Task**: Hoàn tất 5/5 tasks (27A.1–27A.5): `tests/phase27a.mjs` 5/5 + 8 bộ cũ PASS (tổng 67/67); chụp kiểm chứng Chrome dọc 390×844 bản đồ 2.5D + trận Solo hoạt động mượt mà
-- **Last Activity**: 2026-12-13 · `v1.78.0` (`ielts-v129`): Thảo Nguyên Linh Thú HD-2.5D màn hình dọc (Three.js bậc thang Pokopia + Hero & Linh Thú đồng hành 2.5D + 3 khu Bụi Cỏ Hoang Dã + Trận Solo 2.5D hỏi đáp IELTS)
+- **Current Phase**: Phase 27B + 27C — Vườn Rau Củ 3D, Bàn Chế Biến, Trạm Linh Thú & Hiệu Ứng 5 Hệ (`v1.79.0` · Done)
+- **Current Task**: Hoàn tất trọn bộ Phase 27A–27C (`v1.79.0` · `ielts-v130`): 10 bộ test tự động PASS (71/71) + mở bản chạy thử cho người dùng kiểm tra
+- **Last Activity**: 2026-12-13 · `v1.79.0` (`ielts-v130`): Vườn Rau Củ 3D 6 luống sống + tưới tăng tốc bằng 2 câu từ vựng + Bàn Chế Biến rau củ → đồ ăn Linh Thú + Trạm Linh Thú hồi phục/3 nhiệm vụ Thảo Nguyên + Hiệu ứng 5 hệ cho cả Solo 2.5D & PvP 2 người
 
 ## Progress Overview
 ```
@@ -32,8 +32,8 @@ Phase 26A: Bảo mật + Chuyển máy P2P    [██████████] 1
 Phase 26B: Gửi Zalo PIN + Hướng dẫn   [██████████] 100% (5/5 tasks · v1.77.0)
 Phase 26C: Ghép đôi + Gộp thông minh  [░░░░░░░░░░] 0%   (0/4 tasks · sau Phase 27)
 Phase 27A: Thảo Nguyên Linh Thú 2.5D  [██████████] 100% (5/5 tasks · v1.78.0)
-Phase 27B: Vườn Rau Củ + Chế biến     [░░░░░░░░░░] 0%   (0/4 tasks · v1.79.0)
-Phase 27C: Sân Đấu 2.5D PvP + 5 Hệ    [░░░░░░░░░░] 0%   (0/4 tasks · v1.80.0)
+Phase 27B: Vườn Rau Củ + Chế biến     [██████████] 100% (4/4 tasks · v1.79.0)
+Phase 27C: Sân Đấu 2.5D PvP + 5 Hệ    [██████████] 100% (4/4 tasks · v1.79.0)
 ─────────────────────────────────────────────────────
 Overall (46 tasks):                      [██████████] 100%
 ```

@@ -431,8 +431,8 @@
 | 26B. Gửi Qua Zalo (PIN) + Kéo-Thả + Hướng Dẫn | ✅ Done (`v1.77.0`) | 5 | 5 | 100% |
 | 26C. Ghép Đôi Thiết Bị + Gộp Thông Minh | ⏳ Pending (sau Phase 27) | 4 | 0 | 0% |
 | 27A. Thảo Nguyên Linh Thú HD-2.5D Dọc + Bụi Cỏ Solo | ✅ Done (`v1.78.0`) | 5 | 5 | 100% |
-| 27B. Vườn Rau Củ 3D + Bàn Chế Biến Đồ Ăn Linh Thú | ⏳ Pending (`v1.79.0`) | 4 | 0 | 0% |
-| 27C. Sân Đấu 2.5D PvP + Hiệu Ứng 5 Hệ + Trạm Hồi Phục | ⏳ Pending (`v1.80.0`) | 4 | 0 | 0% |
+| 27B. Vườn Rau Củ 3D + Bàn Chế Biến Đồ Ăn Linh Thú | ✅ Done (`v1.79.0`) | 4 | 4 | 100% |
+| 27C. Sân Đấu 2.5D PvP + Hiệu Ứng 5 Hệ + Trạm Hồi Phục | ✅ Done (`v1.79.0`) | 4 | 4 | 100% |
 
 ---
 

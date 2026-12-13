@@ -2988,3 +2988,75 @@ body.dh-curtain-on nav.tabs { filter: blur(18px); }
 .pwb-res-card h3 { margin: 8px 0 4px; font-size: 1.15rem; color: #0f172a; }
 .pwb-rw-list { text-align: left; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; margin: 12px 0 14px; display: flex; flex-direction: column; gap: 6px; font-size: .84rem; color: #1e293b; }
 .pwb-egg-hit { color: #b45309; font-weight: 800; background: #fef3c7; padding: 6px 8px; border-radius: 8px; }
+/* ===== Phase 27B & 27C · Vườn Rau Củ, Bàn Chế Biến, Trạm Linh Thú & Hiệu Ứng 5 Hệ ===== */
+.pw-act-btn.is-farm { background: linear-gradient(135deg, #f97316, #ea580c); position: relative; }
+.pw-act-btn.is-heal { background: linear-gradient(135deg, #ec4899, #db2777); }
+.pw-badge {
+  display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px;
+  border-radius: 99px; background: #fef08a; color: #7c2d12; font-size: .7rem; font-weight: 900; margin-left: 3px;
+}
+.pw-badge[hidden] { display: none; }
+.pw-sheet-bd {
+  position: absolute; inset: 0; z-index: 25;
+  background: rgba(15, 23, 42, .56); backdrop-filter: blur(3px);
+  display: flex; align-items: flex-end; justify-content: center; padding: 12px;
+}
+.pw-sheet-bd[hidden] { display: none; }
+.pw-sheet {
+  width: 100%; max-width: 500px; max-height: 84vh; overflow-y: auto;
+  background: #fff; color: #0f172a; border-radius: 20px; padding: 14px;
+  box-shadow: 0 -10px 40px rgba(15, 23, 42, .32);
+}
+.pw-seed-bar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-bottom: 10px; }
+.pw-seed-chip {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 6px 3px; border-radius: 11px; border: 1.5px solid #e2e8f0; background: #f8fafc; cursor: pointer;
+}
+.pw-seed-chip.on { border-color: #f97316; background: #fff7ed; box-shadow: 0 0 0 2px rgba(249, 115, 22, .18); }
+.pw-seed-chip.zero { opacity: .52; }
+.pw-seed-chip span { font-size: 1.15rem; line-height: 1; }
+.pw-seed-chip b { font-size: .82rem; color: #0f172a; }
+.pw-seed-chip small { font-size: .62rem; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.pw-plots-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pw-plot {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 10px 8px; border-radius: 13px; border: 1.5px solid #e2e8f0; background: #f8fafc; text-align: center;
+}
+.pw-plot.is-ready { border-color: #22c55e; background: linear-gradient(180deg, #f0fdf4, #dcfce7); }
+.pw-plot.is-grow { border-color: #93c5fd; background: #f0f9ff; }
+.pw-plot-ico { font-size: 1.6rem; line-height: 1; }
+.pw-plot b { font-size: .78rem; color: #0f172a; }
+.pw-pbar { width: 100%; height: 6px; border-radius: 99px; background: #dbeafe; overflow: hidden; }
+.pw-pbar i { display: block; height: 100%; background: linear-gradient(90deg, #38bdf8, #22c55e); }
+.pw-crop-bar { background: #fefce8; border: 1px solid #fde047; border-radius: 10px; padding: 7px 10px; font-size: .78rem; margin-bottom: 10px; color: #713f12; }
+.pw-rec-list { display: flex; flex-direction: column; gap: 7px; }
+.pw-rec {
+  display: flex; align-items: center; gap: 9px;
+  padding: 9px 10px; border-radius: 12px; border: 1.5px solid #e2e8f0; background: #f8fafc;
+}
+.pw-rec.can { border-color: #86efac; background: #f0fdf4; }
+.pw-rec-ico { font-size: 1.55rem; flex: none; }
+.pw-heal-box {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; border-radius: 13px; border: 1.5px solid #fbcfe8; background: linear-gradient(135deg, #fdf2f8, #fff1f2);
+}
+.pwb-pass { font-size: .76rem; color: #334155; background: #f1f5f9; border-radius: 8px; padding: 6px 8px; margin-bottom: 6px; line-height: 1.4; }
+.pwb-sprite-wrap.is-lunge { animation: pwbLunge .36s ease-out; }
+@keyframes pwbLunge { 0% { transform: translate(0, 0) scale(1); } 45% { transform: translate(18px, -12px) scale(1.14); } 100% { transform: translate(0, 0) scale(1); } }
+.pwb-stage-fx {
+  position: absolute; inset: 0; pointer-events: none; z-index: 6;
+  display: grid; place-items: center; opacity: 0; transition: opacity .15s;
+}
+.pwb-stage-fx.is-on { opacity: 1; animation: pwbFlash .55s ease-out; }
+.pwb-stage-fx.el-fire    { background: radial-gradient(circle, rgba(249, 115, 22, .45), transparent 70%); }
+.pwb-stage-fx.el-water   { background: radial-gradient(circle, rgba(14, 165, 233, .45), transparent 70%); }
+.pwb-stage-fx.el-wood    { background: radial-gradient(circle, rgba(34, 197, 94, .45), transparent 70%); }
+.pwb-stage-fx.el-thunder { background: radial-gradient(circle, rgba(250, 204, 21, .55), transparent 70%); }
+.pwb-stage-fx.el-light   { background: radial-gradient(circle, rgba(254, 240, 138, .55), transparent 70%); }
+.pwb-el-burst { font-size: 2.2rem; letter-spacing: .2em; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .35)); animation: pwPop .35s ease-out; }
+@keyframes pwbFlash { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+.pvp-arena.el-fire    { box-shadow: inset 0 0 44px rgba(249, 115, 22, .75); }
+.pvp-arena.el-water   { box-shadow: inset 0 0 44px rgba(14, 165, 233, .75); }
+.pvp-arena.el-wood    { box-shadow: inset 0 0 44px rgba(34, 197, 94, .75); }
+.pvp-arena.el-thunder { box-shadow: inset 0 0 50px rgba(250, 204, 21, .85); }
+.pvp-arena.el-light   { box-shadow: inset 0 0 50px rgba(254, 240, 138, .85); }

@@ -57,14 +57,15 @@ test('27A.3 Phần thưởng Solo (D2: không bắt trực tiếp — EXP + hạ
 });
 
 test('27A.4 Tích hợp điểm vào (Thẻ Linh Thú + Tab Trò chơi), SW precache & không bare import three', () => {
-  eq(APP_VERSION, '1.78.0', 'APP_VERSION');
+  const [ma, mi] = APP_VERSION.split('.').map(Number);
+  ok(ma > 1 || (ma === 1 && mi >= 78), `APP_VERSION ${APP_VERSION} phải ≥ 1.78.0`);
   ok(read('js/pet-widget.js').includes('id="petWorldBtn"'), 'Thẻ Linh Thú có nút Thảo Nguyên');
   ok(read('app.js').includes("state.sub === 'petworld'") && read('app.js').includes('id="openPetWorld"'), 'app.js có route petworld & thẻ ở Tab Trò chơi');
   const pw = read('js/pet-world.js');
   ok(pw.includes("../vendor/three/three.module.min.js") && !pw.includes("from 'three'"), 'pet-world.js import trực tiếp vendor/three');
   ok(pw.includes('emitStudy('), 'Trận Solo cộng vào Bảng Nhiệm Vụ');
   const sw = read('sw.js');
-  ok(sw.includes("const VERSION = 'ielts-v129'") && sw.includes('./js/pet-world.js') && sw.includes('./js/pet-world-core.js'), 'SW precache Phase 27A');
+  ok(sw.includes('./js/pet-world.js') && sw.includes('./js/pet-world-core.js'), 'SW precache Phase 27A');
 });
 
 console.log(`\nPhase 27A Tests: ${pass}/${results.length} PASS`);
