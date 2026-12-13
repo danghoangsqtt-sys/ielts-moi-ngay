@@ -4,9 +4,12 @@
 import { PET_SPECIES, ALL_SPECIES_LIST, PET_ELEMENTS } from './pet-data.js';
 import { petDisplayInfo, createPetInstance } from './pet-engine.js';
 import { elemMultiplier, makeFighter } from './pet-pvp-core.js';
+import { wildSpeciesForZone, wildSkillsAt, wildImgFilter } from './pet-wild-species.js';
 
 export const MAX_WILD_EGGS_PER_DAY = 1;
 export const MAX_WILD_REWARDS_PER_DAY = 12;
+// v1.83.0: tỉ lệ gặp loài hoang dã riêng của bãi cỏ (30 loài mới) thay vì 20 loài nuôi được
+export const WILD_SPECIES_CHANCE = 0.7;
 
 export const FARM_SEEDS = Object.freeze({
   carrot: { id: 'carrot', em: '🥕', name: 'Hạt Cà rốt', growMin: 12, yield: 'food_rice', rarity: 'common' },
@@ -59,24 +62,41 @@ export function detectGrassZone(x, z) {
 // Sinh Linh Thú hoang dã ngẫu nhiên từ 20 loài theo khu vực
 export function rollWildEncounter(zoneId, playerLv = 3, rng = Math.random) {
   const z = zoneById(zoneId);
-  const idx = Math.floor(rng() * ALL_SPECIES_LIST.length) % ALL_SPECIES_LIST.length;
-  const sp = ALL_SPECIES_LIST[idx] || PET_SPECIES.quang_khuyen;
   const baseLv = Math.round(z.lvMin + rng() * (z.lvMax - z.lvMin));
   // Khéo léo kéo gần cấp người chơi ở Thảo Nguyên Xanh để tân thủ đánh thắng được
   const lv = z.id === 'meadow'
     ? Math.max(2, Math.min(z.lvMax, Math.max(playerLv - 1, Math.min(baseLv, playerLv + 4))))
     : baseLv;
+  // v1.83.0: 70% gặp loài hoang dã riêng của bãi cỏ, 30% gặp 1 trong 20 loài nuôi được
+  const wilds = wildSpeciesForZone(z.id);
+  const wild = wilds.length && rng() < WILD_SPECIES_CHANCE
+    ? wilds[Math.floor(rng() * wilds.length) % wilds.length]
+    : null;
+  const sp = wild
+    ? (PET_SPECIES[wild.base] || PET_SPECIES.quang_khuyen)
+    : (ALL_SPECIES_LIST[Math.floor(rng() * ALL_SPECIES_LIST.length) % ALL_SPECIES_LIST.length] || PET_SPECIES.quang_khuyen);
   const inst = createPetInstance(sp.id);
   inst.lv = lv;
   const info = petDisplayInfo(inst);
   const fighter = makeFighter(inst, 'Hoang dã');
+  if (wild) {
+    fighter.speciesId = wild.id;
+    fighter.name = wild.name;
+    fighter.elem = wild.elem;
+    fighter.skills = wildSkillsAt(wild.elem, lv);
+    fighter.cooldowns = fighter.skills.map(() => 0);
+    fighter.imgFilter = wildImgFilter(wild);
+    info.name = wild.name;
+  }
   // Cân chỉnh HP quái hoang dã cho trận Solo nhanh gọn (~3-4 câu hỏi)
-  fighter.maxHp = Math.max(60, Math.round(fighter.maxHp * 0.72));
+  fighter.maxHp = Math.max(60, Math.round(fighter.maxHp * 0.72 * (wild?.hp || 1)));
   fighter.hp = fighter.maxHp;
+  const elem = wild ? wild.elem : sp.elem;
   return {
     zone: z,
     species: sp,
-    elemMeta: PET_ELEMENTS[sp.elem] || PET_ELEMENTS.light,
+    wild,
+    elemMeta: PET_ELEMENTS[elem] || PET_ELEMENTS.light,
     pet: inst,
     info,
     fighter,

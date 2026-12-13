@@ -1,4 +1,4 @@
-// Kiểm thử Phase 28 (v1.82.0) — Thảo Nguyên mở rộng: Nông Trại 12 luống (Cuốc → Gieo → Tưới → Thu),
+// Kiểm thử Phase 28 (v1.83.0) — Thảo Nguyên mở rộng: Nông Trại 12 luống (Cuốc → Gieo → Tưới → Thu),
 // Trang Trại Heo (bắt heo bằng câu từ vựng → nuôi 3 ngày → tìm Nấm cục), migration dữ liệu vườn cũ.
 // Chạy: node tests/phase28.mjs
 import fs from 'node:fs';
@@ -102,8 +102,8 @@ test('28.6 Bản đồ & HUD: 3 vùng, thanh 5 nút giữ id cũ, nút ngữ c�
   const w = read('js/pet-world.js');
   for (const id of ['pwFarmBtn', 'pwRanchBtn', 'pwHealBtn', 'pwHuntBtn', 'pwPvpBtn', 'pwCtxBtn', 'pwReadyBadge']) ok(w.includes(`id="${id}"`), `Có #${id}`);
   ok(read('js/pet-world-3d-models.js').includes('export function createPig3D'), 'Có mô hình heo');
-  eq(APP_VERSION, '1.82.0', 'APP_VERSION');
-  ok(read('sw.js').includes("const VERSION = 'ielts-v135'"), 'SW ielts-v135');
+  eq(APP_VERSION, '1.83.0', 'APP_VERSION');
+  ok(read('sw.js').includes("const VERSION = 'ielts-v136'"), 'SW ielts-v136');
 });
 
 console.log(`\nPhase 28 Tests: ${pass}/${results.length} PASS`);
