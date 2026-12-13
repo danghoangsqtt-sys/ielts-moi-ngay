@@ -306,6 +306,7 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Hiệu năng: độ phân giải vẽ tối đa 1.5× (trước 2×); bóng đổ vẽ lại cách 1 khung hình; không vẽ bản đồ 3D khi màn đấu đang che kín; cỏ cao mỗi bãi gộp thành 1 khối, gió lay & cỏ rạp tính trong shader (`createGrassField`); nhà, cây, đá, rào đứng yên gộp theo ô 26 m (`batchStaticMeshes`). Lệnh vẽ mỗi khung giảm từ ~625 xuống ~267.
 - Vào trận: chọn đối thủ, tải & giải mã ảnh hai bên song song với dấu "!" (tối đa 1.2 s); kho câu hỏi đọc ngầm khi mở bản đồ, làm mới sau 2 phút. Màn đấu hiện sau ~0.45 s, ảnh đối thủ có ngay.
 - 30 loài hoang dã (`js/pet-wild-species.js`), 10 loài mỗi bãi cỏ, có tên, hệ, độ hiếm, hệ số máu và bộ chiêu theo hệ mở dần theo cấp. Mỗi loài mượn dáng một loài gốc có sẵn ảnh và đổi màu bằng `hue-rotate`, không thêm ảnh mới. 70% đụng độ là loài hoang dã, 30% là 1 trong 20 loài nuôi được. Loài hoang dã chỉ để đánh Solo, không bắt về nuôi (giữ quyết định D2).
+- v1.83.1: các đoạn đường xếp độ cao lệch 6 mm (hết nhấp nháy ở chỗ giao nhau), camera near 1 m, vùng bóng đổ chỉ dời khi nhân vật đi xa > 8 m.
 - Sổ tay hoang dã: `meta.wildDex` ghi ngày gặp lần đầu từng loài, trận gặp loài mới hiện "🆕 Loài mới! · Sổ tay x/30". Chỉ ghi nhận, không cộng điểm.
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)

@@ -1,4 +1,4 @@
-// Phase 29 (v1.83.0): hiệu năng bản đồ, vào trận nhanh, 30 loài Linh Thú hoang dã mới
+// Phase 29 (v1.83.1): hiệu năng bản đồ, vào trận nhanh, 30 loài Linh Thú hoang dã mới
 import { readFileSync } from 'node:fs';
 import { WILD_SPECIES, WILD_ELEM_SKILLS, wildSpeciesForZone, wildSkillsAt } from '../js/pet-wild-species.js';
 import { PET_SPECIES, PET_ELEMENTS } from '../js/pet-data.js';
@@ -43,9 +43,14 @@ ok(world.includes('function loadDeckSource') && world.includes('preloadImg(enemy
 ok(!world.includes('__pwDbg'), 'Không còn móc gỡ lỗi');
 ok(world.includes("getMeta('wildDex'"), 'Có Sổ tay hoang dã');
 
+console.log('3b. v1.83.1: đường không nhấp nháy');
+ok(world.includes('0.02 + pathLevel * 0.006'), 'Mỗi đoạn đường một độ cao riêng (hết tranh mặt ở ngã tư)');
+ok(world.includes('PerspectiveCamera(54, 9 / 16, 1.0, 140)'), 'Near plane 1 m');
+ok(world.includes('Math.abs(phx - sunCx) > 8'), 'Vùng bóng chỉ dời khi đi xa');
+
 console.log('4. Phiên bản');
-ok(read('js/balance.js').includes("APP_VERSION = '1.83.0'"), 'APP_VERSION 1.83.0');
-ok(read('sw.js').includes("'ielts-v136'") && read('sw.js').includes('./js/pet-wild-species.js'), 'sw.js v136 + file mới');
+ok(read('js/balance.js').includes("APP_VERSION = '1.83.1'"), 'APP_VERSION 1.83.1');
+ok(read('sw.js').includes("'ielts-v137'") && read('sw.js').includes('./js/pet-wild-species.js'), 'sw.js v136 + file mới');
 
 console.log(`\nPhase 29: ${pass} đạt, ${fail} lỗi`);
 if (fail) process.exit(1);

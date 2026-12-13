@@ -2,6 +2,9 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.83.1 · 2026-12-13
+- **Sửa đường nhấp nháy ở ngã tư làng (`js/pet-world.js`)**: các đoạn đường chồng nhau có mặt trên cùng độ cao nên tranh nhau hiện khi camera di chuyển; nay mỗi đoạn cao hơn đoạn trước 6 mm, camera near 1 m. Vùng bóng đổ chỉ dời khi nhân vật đi xa hơn 8 m nên mép bóng không còn rung theo bước chạy.
+
 ## 1.83.0 · 2026-12-13
 - **Bản đồ Thảo Nguyên mượt hơn (`js/pet-world.js`, `js/pet-world-art.js`)**: độ phân giải vẽ tối đa 1.5×, bóng đổ vẽ lại cách khung, không vẽ bản đồ khi đang đấu; cỏ cao gộp 1 khối mỗi bãi (gió lay trong shader), nhà/cây/đá/rào gộp theo ô. Lệnh vẽ mỗi khung ~625 → ~267.
 - **Vào trận nhanh**: đối thủ và ảnh được tải trong lúc hiện dấu "!", kho câu hỏi đọc ngầm từ trước. Màn đấu hiện sau ~0.45 s, Linh Thú đối thủ có ngay.

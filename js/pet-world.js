@@ -211,9 +211,13 @@ function buildPokopiaWorld(scene, makeSign = makeSignSprite) {
 
   // 2. Đường lát gạch đá cổ có viền sáng dẫn hướng (Starglade Cobble Path)
   const pathMat = new THREE.MeshLambertMaterial({ map: makeStonePathTex('day') });
+  // v1.83.1: mỗi đoạn đường cao hơn đoạn trước 6 mm. Trước đây mọi đoạn có mặt trên cùng độ cao 0.06 m
+  // nên ở chỗ giao nhau (ngã tư quảng trường) 2 mặt tranh nhau hiện → đường nhấp nháy khi camera di chuyển.
+  let pathLevel = 0;
   const addPath = (x, z, w, d) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.08, d), pathMat);
-    m.position.set(x, 0.02, z);
+    m.position.set(x, 0.02 + pathLevel * 0.006, z);
+    pathLevel++;
     m.receiveShadow = true;
     scene.add(m);
   };
@@ -461,7 +465,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   scene.background = new THREE.Color(DAY.sky);
   scene.fog = new THREE.Fog(DAY.fog, 34, 82);
 
-  const camera = new THREE.PerspectiveCamera(54, 9 / 16, 0.5, 140);
+  const camera = new THREE.PerspectiveCamera(54, 9 / 16, 1.0, 140); // near 1 m: tăng độ chính xác chiều sâu, bớt nhấp nháy mặt phẳng sát nhau
   camera.position.set(0, 21.5, 24);
 
   const hemi = new THREE.HemisphereLight(DAY.hemiSky, DAY.hemiGround, DAY.hemiI);
@@ -1639,6 +1643,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   const BOUNDS = WORLD_BOUNDS;
 
   let frameNo = 0;
+  let sunCx = Infinity; let sunCz = Infinity;
   function loop(now) {
     if (stopped) return;
     rafId = requestAnimationFrame(loop);
@@ -1855,9 +1860,14 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       targetRing.visible = false;
     }
     // Nắng & bóng đổ đi theo nhân vật (bản đồ rộng hơn vùng bóng 52 m)
-    sun.position.set(phx - 15, 24, phz + 16);
-    sun.target.position.set(phx, 0, phz);
-    sun.target.updateMatrixWorld();
+    // v1.83.1: chỉ dời vùng bóng khi nhân vật đi xa > 8 m (trước đây dời từng khung → lưới bóng trượt, mép bóng rung)
+    if (Math.abs(phx - sunCx) > 8 || Math.abs(phz - sunCz) > 8 || sunCx === Infinity) {
+      sunCx = Math.round(phx / 4) * 4; sunCz = Math.round(phz / 4) * 4;
+      sun.position.set(sunCx - 15, 24, sunCz + 16);
+      sun.target.position.set(sunCx, 0, sunCz);
+      sun.target.updateMatrixWorld();
+      renderer.shadowMap.needsUpdate = true;
+    }
     for (const w of waterMeshes) {
       w.position.y = 0.03 + Math.sin(wt * 0.8) * 0.025;
     }
