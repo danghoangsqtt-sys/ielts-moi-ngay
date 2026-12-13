@@ -36,6 +36,7 @@ import { qualityReportHTML, openGeminiGrader, openGeminiSpeaking } from './js/wr
 import { vocabTopCardHTML, githubHeatmapHTML, gameQuestBoardHTML, MONTHLY_QUESTS, monthKey } from './js/today-ui.js';
 import { showSplashLoader, startTour } from './js/intro-tour.js';
 import { startPulse, pulseBarHTML } from './js/pulse.js';
+import { mergeSrc, srcBreakdown, sanitizeStudyEvent } from './js/study-src.js';
 import {
   cardMetaBadgesHTML, cardToolsHTML, deepCardSectionsHTML, hintTextOf,
   bindDeepCard, stopInlineMic,
@@ -51,8 +52,30 @@ const curRule = () => discRule(S.disciplineMode);
 /* ---------------- Nhật ký học & chuỗi ngày ---------------- */
 async function bump(kind, n = 1, max = false) {
   await logAdd(kind, n, max);
+  if (!max) await srcAdd(kind, n, 'core');
   await checkQuests();
 }
+// Phase 25A: bộ ghi học tập chung — học ở đâu trong app cũng tính vào nhiệm vụ, có ghi nguồn
+async function srcAdd(kind, n, source) {
+  if (!n || n <= 0) return;
+  const today = dstr();
+  const cur = await getMeta('studySrc', null);
+  await setMeta('studySrc', mergeSrc(cur, kind, n, source, today));
+}
+async function recordStudy(kind, n = 1, source = 'core') {
+  if (!n || n <= 0) return;
+  await logAdd(kind, n);
+  await srcAdd(kind, n, source);
+  await checkQuests();
+}
+// Mô-đun độc lập (Kho bài, Từ điển, Pomodoro…) báo học tập qua sự kiện `ielts:study`
+window.addEventListener('ielts:study', (e) => {
+  const ev = sanitizeStudyEvent(e.detail);
+  if (!ev) return;
+  recordStudy(ev.kind, ev.n, ev.source)
+    .then(() => { if (state.tab === 'today' && !state.sub && !document.querySelector('.pet-modal-backdrop')) render(); })
+    .catch(() => {});
+});
 function streak(log) {
   const active = (k) => log[k] && Object.values(log[k]).some((v) => v > 0);
   let t = Date.now(); if (!active(dstr(t))) t -= DAY;
@@ -220,8 +243,10 @@ async function viewToday(el) {
   const mids = md.month === monthKey() ? md.ids : [];
   const gqTab = state.todayQTab || 'day';
 
-  const dailyItems = daily.map((q) => ({ q, val: q.v(L) || 0, done: isDone(q), rw: questReward(q, focus), key: 'd:' + q.id }));
-  const chalItems = chal.map((q) => ({ q, val: q.v(L) || 0, done: isDone(q), rw: questReward(q, focus), key: 'c:' + q.id }));
+  const studySrc = await getMeta('studySrc', null);
+  const srcOf = (q) => (q.k ? srcBreakdown(studySrc, q.k, dstr()) : '');
+  const dailyItems = daily.map((q) => ({ q, val: q.v(L) || 0, done: isDone(q), rw: questReward(q, focus), key: 'd:' + q.id, src: srcOf(q) }));
+  const chalItems = chal.map((q) => ({ q, val: q.v(L) || 0, done: isDone(q), rw: questReward(q, focus), key: 'c:' + q.id, src: srcOf(q) }));
   const weeklyItems = weeklyList.map((q) => { const v = q.v(log) || 0; return { q, val: v, done: wids.includes(q.id) || v >= q.need, rw: q.r || {}, key: '' }; });
   const monthlyItems = MONTHLY_QUESTS.map((q) => { const v = q.v(log) || 0; return { q, val: v, done: mids.includes(q.id) || v >= q.need, rw: q.r || {}, key: '' }; });
 
@@ -564,7 +589,7 @@ async function viewReview(el) {
     try {
       const n = schedule({ ...(await get('cards', c.id)), ...c }, g);
       if (!c.seen) await updateMeta('newToday', (nt) => ({ date: dstr(), count: (nt.date === dstr() ? nt.count : 0) + 1 }), { date: '', count: 0 });
-      await put('cards', n); await bump('reviews');
+      await put('cards', n); await recordStudy('reviews', 1, 'review');
       if (c.type === 'grammar' && g >= 2) await bump('grammar');
       await award(c.type === 'grammar' ? 'gra' : 'voc', g >= 2 ? 2 : 1);
       session.queue.shift(); session.shown = false; session.typed = ''; session.typeState = ''; session.hintLv = 0;
@@ -1815,28 +1840,28 @@ const hasText = (kind) => ({ texts }) => kind === 'reading' || kind === 'listeni
 const hasGram = ({ cards }) => cards.some((c) => c.type === 'grammar');
 const hasWords = (n) => ({ cards }) => cards.filter((c) => c.type !== 'grammar').length >= n;
 const QUESTS = [
-  { id: 'rev', em: '🗂️', t: 'Ôn 20 lượt thẻ', sk: 'voc', d: 'vua', need: 20, v: (L) => L.reviews, go: () => go('review') },
-  { id: 'game', em: '🎲', t: 'Chơi 1 game từ vựng', sk: 'voc', d: 'de', need: 1, v: (L) => L.games, go: () => go('games'), req: hasWords(4) },
-  { id: 'gram', em: '📐', t: 'Đúng 5 câu ngữ pháp', sk: 'gra', d: 'de', need: 5, v: (L) => L.grammar, go: () => startGameAll('gquiz', 'Luyện ngữ pháp'), req: hasGram },
-  { id: 'link', em: '🔗', t: 'Làm 1 bài tập liên kết', sk: 'voc', d: 'vua', need: 1, v: (L) => L.linked, go: () => startGameAll('cloze', 'Điền từ vào đoạn'), req: hasWords(3) },
-  { id: 'lis', em: '🎧', t: 'Nghe 1 bài', sk: 'lis', d: 'vua', need: 1, v: (L) => L.listening, go: () => goPack('listening'), req: hasText('listening') },
-  { id: 'rea', em: '📖', t: 'Đọc 1 bài', sk: 'rea', d: 'vua', need: 1, v: (L) => L.reading, go: () => goPack('reading'), req: hasText('reading') },
-  { id: 'pro', em: '🗣️', t: 'Luyện phát âm 5 từ', sk: 'pro', d: 'de', need: 5, v: (L) => L.pron, go: () => goPractice('pron') },
-  { id: 'ipa', em: '🔤', t: 'Đúng 6 câu IPA', sk: 'pro', d: 'de', need: 6, v: (L) => L.ipa, go: () => goPractice('ipa') },
-  { id: 'spk', em: '💬', t: 'Nói tiếng Anh 30 giây', sk: 'spe', d: 'vua', need: 1, v: (L) => L.speak, go: () => goSpeakPack() },
-  { id: 'wri', em: '✍️', t: 'Viết 50 từ', sk: 'wri', d: 'vua', need: 50, v: (L) => L.words, go: () => goPractice('write') },
+  { id: 'rev', k: 'reviews', em: '🗂️', t: 'Ôn 20 lượt từ vựng', h: 'Ôn tập · Band 4–5 · Kho bài đều tính', sk: 'voc', d: 'vua', need: 20, v: (L) => L.reviews, go: () => go('review') },
+  { id: 'game', k: 'games', em: '🎲', t: 'Chơi 1 game từ vựng', h: 'Trò chơi · Boss Band 4–5', sk: 'voc', d: 'de', need: 1, v: (L) => L.games, go: () => go('games'), req: hasWords(4) },
+  { id: 'gram', k: 'grammar', em: '📐', t: 'Đúng 5 câu ngữ pháp', h: 'Luyện ngữ pháp · Band 4–5', sk: 'gra', d: 'de', need: 5, v: (L) => L.grammar, go: () => startGameAll('gquiz', 'Luyện ngữ pháp'), req: hasGram },
+  { id: 'link', k: 'linked', em: '🔗', t: 'Làm 1 bài tập liên kết', h: 'Điền từ · Band 4–5 · Bài tập Kho bài', sk: 'voc', d: 'vua', need: 1, v: (L) => L.linked, go: () => startGameAll('cloze', 'Điền từ vào đoạn'), req: hasWords(3) },
+  { id: 'lis', k: 'listening', em: '🎧', t: 'Nghe 1 bài', sk: 'lis', d: 'vua', need: 1, v: (L) => L.listening, go: () => goPack('listening'), req: hasText('listening') },
+  { id: 'rea', k: 'reading', em: '📖', t: 'Đọc 1 bài', sk: 'rea', d: 'vua', need: 1, v: (L) => L.reading, go: () => goPack('reading'), req: hasText('reading') },
+  { id: 'pro', k: 'pron', em: '🗣️', t: 'Luyện phát âm 5 từ', h: 'Luyện tập · Thẻ từ Kho bài', sk: 'pro', d: 'de', need: 5, v: (L) => L.pron, go: () => goPractice('pron') },
+  { id: 'ipa', k: 'ipa', em: '🔤', t: 'Đúng 6 câu IPA', sk: 'pro', d: 'de', need: 6, v: (L) => L.ipa, go: () => goPractice('ipa') },
+  { id: 'spk', k: 'speak', em: '💬', t: 'Nói tiếng Anh 30 giây', sk: 'spe', d: 'vua', need: 1, v: (L) => L.speak, go: () => goSpeakPack() },
+  { id: 'wri', k: 'words', em: '✍️', t: 'Viết 50 từ', h: 'Luyện viết · Viết Band 4–5', sk: 'wri', d: 'vua', need: 50, v: (L) => L.words, go: () => goPractice('write') },
 ];
 const CHALLENGES = [
-  { id: 'c_rev', em: '🗂️', t: 'Ôn 60 lượt thẻ', sk: 'voc', d: 'kho', need: 60, v: (L) => L.reviews, go: () => go('review') },
+  { id: 'c_rev', k: 'reviews', em: '🗂️', t: 'Ôn 60 lượt từ vựng', h: 'Ôn tập · Band 4–5 · Kho bài đều tính', sk: 'voc', d: 'kho', need: 60, v: (L) => L.reviews, go: () => go('review') },
   { id: 'c_tf', em: '⚡', t: 'Đúng hay Sai: đạt 250 điểm', sk: 'voc', d: 'kho', need: 250, v: (L) => L.tfbest, go: () => startGameAll('tf', 'Đúng hay Sai 60 giây'), req: hasWords(4) },
-  { id: 'c_boss', em: '👹', t: 'Hạ 1 boss từ vựng', sk: 'voc', d: 'kho', need: 1, v: (L) => L.boss, go: () => startGameAll('boss', 'Đánh boss'), req: hasWords(4) },
-  { id: 'c_flaw', em: '🛡️', t: 'Hạ boss không mất tim nào', sk: 'voc', d: 'tt', need: 1, v: (L) => L.bossPerfect, go: () => startGameAll('boss', 'Đánh boss'), req: hasWords(4) },
-  { id: 'c_wri', em: '✍️', t: 'Viết 150 từ', sk: 'wri', d: 'kho', need: 150, v: (L) => L.words, go: () => goPractice('write') },
-  { id: 'c_spk', em: '💬', t: 'Luyện nói 3 lượt', sk: 'spe', d: 'kho', need: 3, v: (L) => L.speak, go: () => goSpeakPack() },
-  { id: 'c_gram', em: '📐', t: 'Đúng 15 câu ngữ pháp', sk: 'gra', d: 'kho', need: 15, v: (L) => L.grammar, go: () => startGameAll('gquiz', 'Luyện ngữ pháp'), req: hasGram },
-  { id: 'c_ipa', em: '🔤', t: 'Đúng 20 câu IPA', sk: 'pro', d: 'kho', need: 20, v: (L) => L.ipa, go: () => goPractice('ipa') },
-  { id: 'c_lis', em: '🎧', t: 'Nghe 2 bài', sk: 'lis', d: 'kho', need: 2, v: (L) => L.listening, go: () => goPack('listening'), req: hasText('listening') },
-  { id: 'c_rea', em: '📖', t: 'Đọc 2 bài', sk: 'rea', d: 'kho', need: 2, v: (L) => L.reading, go: () => goPack('reading'), req: hasText('reading') },
+  { id: 'c_boss', k: 'boss', em: '👹', t: 'Hạ 1 boss từ vựng', h: 'Đánh boss · Boss Unit Band 4–5', sk: 'voc', d: 'kho', need: 1, v: (L) => L.boss, go: () => startGameAll('boss', 'Đánh boss'), req: hasWords(4) },
+  { id: 'c_flaw', k: 'bossPerfect', em: '🛡️', t: 'Hạ boss không mất tim nào', sk: 'voc', d: 'tt', need: 1, v: (L) => L.bossPerfect, go: () => startGameAll('boss', 'Đánh boss'), req: hasWords(4) },
+  { id: 'c_wri', k: 'words', em: '✍️', t: 'Viết 150 từ', h: 'Luyện viết · Viết Band 4–5', sk: 'wri', d: 'kho', need: 150, v: (L) => L.words, go: () => goPractice('write') },
+  { id: 'c_spk', k: 'speak', em: '💬', t: 'Luyện nói 3 lượt', sk: 'spe', d: 'kho', need: 3, v: (L) => L.speak, go: () => goSpeakPack() },
+  { id: 'c_gram', k: 'grammar', em: '📐', t: 'Đúng 15 câu ngữ pháp', h: 'Luyện ngữ pháp · Band 4–5', sk: 'gra', d: 'kho', need: 15, v: (L) => L.grammar, go: () => startGameAll('gquiz', 'Luyện ngữ pháp'), req: hasGram },
+  { id: 'c_ipa', k: 'ipa', em: '🔤', t: 'Đúng 20 câu IPA', sk: 'pro', d: 'kho', need: 20, v: (L) => L.ipa, go: () => goPractice('ipa') },
+  { id: 'c_lis', k: 'listening', em: '🎧', t: 'Nghe 2 bài', sk: 'lis', d: 'kho', need: 2, v: (L) => L.listening, go: () => goPack('listening'), req: hasText('listening') },
+  { id: 'c_rea', k: 'reading', em: '📖', t: 'Đọc 2 bài', sk: 'rea', d: 'kho', need: 2, v: (L) => L.reading, go: () => goPack('reading'), req: hasText('reading') },
   { id: 'c_mock', em: '📝', t: 'Làm 1 bài thi thử', sk: 'all', d: 'tt', need: 1, v: (L) => L.mock, go: () => startTest('mock') },
 ];
 const weekStart = () => { const d = new Date(sod()); return d.getTime() - ((d.getDay() + 6) % 7) * DAY; };
@@ -2889,13 +2914,26 @@ async function viewLibrary(el) {
         const res = await importLesson(lessonObj);
         return res?.cards || 0;
       },
-      onQuestDone: async ({ sk, score, total, isBoss, passed }) => {
+      onQuestDone: async ({ qKey, sk, score, total, isBoss, passed }) => {
+        // Phase 25A: Band 4–5 tính đúng kỹ năng vào nhiệm vụ ngày
+        if (qKey === 'vocab') {
+          await recordStudy('reviews', total || 0, 'band45');
+          if (passed) await recordStudy('linked', 1, 'band45');
+        } else if (qKey === 'grammar') {
+          await recordStudy('grammar', score || 0, 'band45');
+        } else if (isBoss) {
+          await recordStudy('games', 1, 'band45');
+          if (passed) {
+            await recordStudy('boss', 1, 'band45'); await tally('boss');
+            if (total && score >= total) await recordStudy('bossPerfect', 1, 'band45');
+          }
+        }
         const ratio = total ? score / total : 0;
-        if (score <= 0) return 'Chưa có câu đúng — thử lại để nhận EXP và vàng nhé!';
+        if (score <= 0) return 'Đã ghi nhận tiến độ nhiệm vụ. Chưa có câu đúng — thử lại để nhận EXP và vàng nhé!';
         const L = (await getMeta('log', {}))[dstr()] || {};
-        const played = (L.games || 0) + (L.linked || 0);
+        const played = L.b45 || 0;
         const dim = played < GAME_FULL_PER_DAY ? 1 : played < 2 * GAME_FULL_PER_DAY ? 0.5 : 0;
-        await tally('games'); await bump('games');
+        await tally('games'); await logAdd('b45');
         const baseGold = isBoss ? (passed ? 28 : 10) : (passed ? 14 : 6);
         const baseExp = isBoss ? (passed ? 20 : 8) : (passed ? 12 : 5);
         const gold = Math.round(baseGold * ratio * dim);
@@ -2906,7 +2944,7 @@ async function viewLibrary(el) {
       },
       onWritingSubmit: async ({ unitId, title, task, prompt, text, words }) => {
         await updateMeta('writings', (w) => [...(w || []), { id: `b45_${Date.now()}`, at: Date.now(), date: dstr(), task, title, prompt, text, words, band45Unit: unitId }].slice(-50), []);
-        await bump('words', words);
+        await recordStudy('words', words, 'band45');
         const exp = Math.min(45, Math.round(words / 4));
         await award('wri', exp, `${title} (${words} từ)`);
         return `✅ Đã nộp bài (${words} từ) · +${exp} EXP Viết!`;

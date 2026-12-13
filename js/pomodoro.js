@@ -2,6 +2,7 @@
 import { all, getMeta, setMeta, settings } from './db.js';
 import { speak } from './speech.js';
 import { esc, dstr, pad, toast, haptic } from './utils.js';
+import { emitStudy } from './study-src.js';
 import { POMO_TRACKS, getAudioState, startTrack, toggleAudio, setVolume, duckAudio, loadCustomAudio, playChime, stopAllAudio, setAudioChangeHandler, setRepeatOne } from './pomo-audio.js';
 
 const POMO_DEFAULT = {
@@ -399,6 +400,7 @@ export async function openPomodoro({ onClose } = {}) {
       st.sessionsTotal = (st.sessionsTotal || 0) + 1;
       st.minutesTotal = (st.minutesTotal || 0) + mins;
       await saveSt();
+      emitStudy('focus', mins, 'pomo');
       updateStatUI();
       toast(`🎉 Hoàn thành ${mins} phút tập trung! Nghỉ ${st.breakMin} phút nhé.`, 3800);
       phase = 'break';
