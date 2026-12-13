@@ -1,0 +1,707 @@
+// Bộ đồ họa 2.5D & Low-Poly 3D cho Thảo Nguyên Linh Thú (Phase 27D · v1.79.1)
+// - Vẽ texture 2.5D sắc nét (256×256) cho 5 loại rau củ (mầm + chín), cỏ cao nhiều lớp, hoa dại
+// - Tái dùng toàn bộ kiến trúc & cây cối Low-Poly KayKit từ `assets/w3d/world.glb` (loadKit)
+// - Tái dùng nhân vật chiến binh Low-Poly 3D có xương & hoạt ảnh chạy tay chân + 3 NPC làng
+import * as THREE from '../vendor/three/three.module.min.js';
+import { loadKit } from './w3d/scenery.js';
+import { loadActors, makeActor } from './w3d/actors.js';
+import { lookOf } from './w3d/looks.js';
+
+// v1.81.0: vị trí dùng chung giữa phần dựng cảnh và phần điều khiển (nút ngữ cảnh, biển tên)
+export const PVP_GATE = Object.freeze({ x: 0, z: 12.4 });
+// v1.82.0: bản đồ 3 vùng nối đường — Làng (giữa) · Nông Trại Nắng (Đông) · Trang Trại Heo + Đồi Heo Rừng (Tây)
+export const FARM_FIELD = Object.freeze({ x: 31, z: 4.2, cols: 4, rows: 3, gap: 2.3 });
+export const COOK_SPOT = Object.freeze({ x: 24.6, z: -1.4 });
+export const RANCH_PEN = Object.freeze({ x: -30, z: 4.2, hw: 4.6, hd: 3.0 });
+export const PIG_FIELD = Object.freeze({ x: -30, z: -12.5, r: 7.2 });
+export const WORLD_BOUNDS = Object.freeze({ minX: -40, maxX: 40, minZ: -22, maxZ: 14 });
+export function farmPlotPos(i) {
+  const c = i % FARM_FIELD.cols;
+  const r = Math.floor(i / FARM_FIELD.cols);
+  return {
+    x: FARM_FIELD.x + (c - (FARM_FIELD.cols - 1) / 2) * FARM_FIELD.gap,
+    z: FARM_FIELD.z + (r - (FARM_FIELD.rows - 1) / 2) * FARM_FIELD.gap,
+  };
+}
+// Vùng phẳng đi lại được; ngoài vùng này đồng cỏ nhấp nhô dần lên thành đồi thấp tới chân trời
+const FLAT = { minX: -45, maxX: 45, minZ: -27, maxZ: 17 };
+function smooth01(t) { const x = Math.max(0, Math.min(1, t)); return x * x * (3 - 2 * x); }
+function meadowNoise(x, z) {
+  return 0.5 + 0.25 * Math.sin(x * 0.11 + 1.3) * Math.cos(z * 0.093 - 0.7)
+    + 0.15 * Math.sin(x * 0.27 + z * 0.19) + 0.1 * Math.cos(x * 0.05 - z * 0.13 + 2.1);
+}
+// Chiều cao mặt đất tại (x, z): 0 trong làng, đồi thoải lên tới ~4 m ở xa
+export function meadowHeight(x, z) {
+  const dx = Math.max(FLAT.minX - x, 0, x - FLAT.maxX);
+  const dz = Math.max(FLAT.minZ - z, 0, z - FLAT.maxZ);
+  const d = Math.hypot(dx, dz);
+  if (d <= 0) return 0;
+  return smooth01(d / 22) * (0.8 + 3.4 * meadowNoise(x, z));
+}
+
+function makeTex(size, draw, pixel = false) {
+  const c = document.createElement('canvas');
+  c.width = size; c.height = size;
+  const g = c.getContext('2d');
+  draw(g, size);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  if (pixel) {
+    t.magFilter = THREE.NearestFilter;
+    t.minFilter = THREE.NearestFilter;
+  }
+  t.needsUpdate = true;
+  return t;
+}
+
+// ============================================================
+// 1. VẼ ASSET 2.5D CỎ CAO (3 KHU) & HOA DẠI VEN ĐƯỜNG
+// ============================================================
+export function makeTallGrassTex(zoneId) {
+  const palettes = {
+    meadow: ['#15803d', '#16a34a', '#22c55e', '#4ade80', '#fef08a'],
+    // v1.81.0: màu tự nhiên — rừng xanh rêu đậm, đỉnh núi cỏ khô vàng úa (bỏ tím & xanh ngọc chói)
+    forest: ['#1f5130', '#2a6a3a', '#3a8a45', '#5aa85a', '#d9f99d'],
+    storm:  ['#7a6420', '#94792b', '#b0933a', '#cdb15e', '#fff7c2'],
+  };
+  const pal = palettes[zoneId] || palettes.meadow;
+  return makeTex(256, (g, s) => {
+    g.clearRect(0, 0, s, s);
+    // Vẽ 13 ngọn cỏ cong đan xen nhiều tầng đậm-nhạt có viền mềm
+    const blades = [
+      [26, 252, 8, 128, 44, 152, pal[0]],
+      [52, 252, 34, 86, 72, 132, pal[1]],
+      [82, 252, 66, 62, 102, 118, pal[2]],
+      [112, 252, 104, 44, 134, 106, pal[1]],
+      [142, 252, 148, 52, 168, 114, pal[2]],
+      [172, 252, 188, 72, 200, 128, pal[1]],
+      [204, 252, 224, 98, 226, 150, pal[0]],
+      [230, 252, 246, 132, 242, 174, pal[0]],
+      // Lớp sáng phía trước
+      [68, 254, 54, 118, 92, 156, pal[3]],
+      [126, 254, 122, 84, 150, 138, pal[3]],
+      [184, 254, 198, 116, 206, 164, pal[3]],
+    ];
+    for (const [bx, by, tx, ty, cx, cy, col] of blades) {
+      g.fillStyle = col;
+      g.beginPath();
+      g.moveTo(bx - 16, by);
+      g.quadraticCurveTo(cx - 10, cy, tx, ty);
+      g.quadraticCurveTo(cx + 10, cy, bx + 16, by);
+      g.closePath();
+      g.fill();
+      g.strokeStyle = 'rgba(15,23,42,0.22)';
+      g.lineWidth = 3;
+      g.stroke();
+    }
+    // Điểm xuyết đốm hoa / tia sáng nhỏ
+    const dots = [[72, 116], [134, 92], [186, 124]];
+    g.fillStyle = pal[4];
+    for (const [dx, dy] of dots) {
+      g.beginPath(); g.arc(dx, dy, 6, 0, Math.PI * 2); g.fill();
+    }
+  });
+}
+
+export function makeFlowerTex() {
+  return makeTex(128, (g, s) => {
+    g.clearRect(0, 0, s, s);
+    // Bụi lá tròn xanh non
+    g.fillStyle = '#22c55e';
+    for (const [x, y, r] of [[40, 96, 24], [88, 96, 24], [64, 86, 28]]) {
+      g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+    }
+    // 3 bông hoa nhỏ nhiều màu
+    const flowers = [[38, 72, '#f472b6'], [66, 56, '#facc15'], [92, 74, '#ffffff']];
+    for (const [fx, fy, col] of flowers) {
+      g.fillStyle = col;
+      for (let a = 0; a < 5; a++) {
+        const ang = (a / 5) * Math.PI * 2;
+        g.beginPath();
+        g.arc(fx + Math.cos(ang) * 9, fy + Math.sin(ang) * 9, 7, 0, Math.PI * 2);
+        g.fill();
+      }
+      g.fillStyle = '#f59e0b';
+      g.beginPath(); g.arc(fx, fy, 5.5, 0, Math.PI * 2); g.fill();
+    }
+  });
+}
+
+// ============================================================
+// 2. VẼ ASSET 2.5D CHO 5 LOẠI RAU CỦ (MẦM NON & QUẢ CHÍN)
+// ============================================================
+export function makeCropTextures() {
+  const sprout = makeTex(256, (g) => {
+    g.clearRect(0, 0, 256, 256);
+    g.strokeStyle = '#15803d'; g.lineWidth = 10; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(128, 232); g.quadraticCurveTo(124, 175, 128, 135); g.stroke();
+    // 2 lá mầm xanh tươi
+    g.fillStyle = '#4ade80'; g.strokeStyle = '#166534'; g.lineWidth = 6;
+    g.beginPath(); g.ellipse(90, 134, 42, 22, -0.45, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.beginPath(); g.ellipse(166, 134, 42, 22, 0.45, 0, Math.PI * 2); g.fill(); g.stroke();
+  });
+
+  const carrot = makeTex(256, (g) => {
+    g.clearRect(0, 0, 256, 256);
+    // Tán lá cà rốt xòe xanh
+    g.fillStyle = '#22c55e'; g.strokeStyle = '#14532d'; g.lineWidth = 5;
+    for (const [x, y, rx, ry, rot] of [[92, 86, 26, 48, -0.45], [128, 72, 26, 54, 0], [164, 86, 26, 48, 0.45]]) {
+      g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2); g.fill(); g.stroke();
+    }
+    // 2 củ cà rốt cam mập nhô lên từ đất
+    const drawCarrot = (cx, cy, s) => {
+      g.save(); g.translate(cx, cy); g.scale(s, s);
+      g.fillStyle = '#f97316'; g.strokeStyle = '#9a3412'; g.lineWidth = 6;
+      g.beginPath();
+      g.moveTo(-30, 0); g.quadraticCurveTo(0, -18, 30, 0);
+      g.lineTo(10, 92); g.quadraticCurveTo(0, 102, -10, 92); g.closePath();
+      g.fill(); g.stroke();
+      g.strokeStyle = '#fed7aa'; g.lineWidth = 4;
+      g.beginPath(); g.moveTo(-12, 20); g.lineTo(8, 20); g.moveTo(-8, 44); g.lineTo(10, 44); g.stroke();
+      g.restore();
+    };
+    drawCarrot(98, 132, 0.92);
+    drawCarrot(156, 140, 0.85);
+  });
+
+  const tomato = makeTex(256, (g) => {
+    g.clearRect(0, 0, 256, 256);
+    // Bụi lá xanh đậm
+    g.fillStyle = '#16a34a'; g.strokeStyle = '#14532d'; g.lineWidth = 6;
+    for (const [x, y, r] of [[86, 150, 52], [170, 150, 52], [128, 102, 58]]) {
+      g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.stroke();
+    }
+    // 4 quả cà chua đỏ mọng có bóng sáng
+    for (const [x, y, r] of [[92, 136, 28], [164, 132, 26], [128, 92, 25], [130, 178, 27]]) {
+      g.fillStyle = '#ef4444'; g.strokeStyle = '#991b1b'; g.lineWidth = 5;
+      g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.fillStyle = 'rgba(255,255,255,0.65)';
+      g.beginPath(); g.arc(x - r * 0.3, y - r * 0.3, r * 0.22, 0, Math.PI * 2); g.fill();
+    }
+  });
+
+  const corn = makeTex(256, (g) => {
+    g.clearRect(0, 0, 256, 256);
+    // Thân lá bắp cao
+    g.fillStyle = '#22c55e'; g.strokeStyle = '#14532d'; g.lineWidth = 5;
+    g.beginPath(); g.ellipse(78, 160, 24, 70, -0.35, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.beginPath(); g.ellipse(178, 160, 24, 70, 0.35, 0, Math.PI * 2); g.fill(); g.stroke();
+    // 2 bắp ngô vàng tươi
+    for (const [cx, cy, rot] of [[108, 128, -0.14], [152, 138, 0.16]]) {
+      g.save(); g.translate(cx, cy); g.rotate(rot);
+      g.fillStyle = '#facc15'; g.strokeStyle = '#a16207'; g.lineWidth = 6;
+      g.beginPath(); g.ellipse(0, 0, 28, 62, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.fillStyle = '#fef08a';
+      for (let y = -36; y <= 36; y += 18) for (let x = -12; x <= 12; x += 12) {
+        g.beginPath(); g.arc(x, y, 4.5, 0, Math.PI * 2); g.fill();
+      }
+      g.restore();
+    }
+  });
+
+  const berry = makeTex(256, (g) => {
+    g.clearRect(0, 0, 256, 256);
+    g.fillStyle = '#10b981'; g.strokeStyle = '#065f46'; g.lineWidth = 6;
+    for (const [x, y, r] of [[86, 148, 50], [170, 148, 50], [128, 106, 54]]) {
+      g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.stroke();
+    }
+    for (const [x, y] of [[94, 140], [160, 136], [128, 96], [128, 174]]) {
+      g.fillStyle = '#ec4899'; g.strokeStyle = '#9d174d'; g.lineWidth = 5;
+      g.beginPath();
+      g.moveTo(x - 22, y - 6); g.quadraticCurveTo(x, y - 28, x + 22, y - 6);
+      g.quadraticCurveTo(x + 16, y + 22, x, y + 30); g.quadraticCurveTo(x - 16, y + 22, x - 22, y - 6);
+      g.fill(); g.stroke();
+      g.fillStyle = '#fef08a';
+      g.fillRect(x - 7, y, 4, 4); g.fillRect(x + 4, y + 4, 4, 4); g.fillRect(x - 2, y + 12, 4, 4);
+    }
+  });
+
+  const shroom = makeTex(256, (g) => {
+    g.clearRect(0, 0, 256, 256);
+    const drawMush = (cx, cy, s) => {
+      g.save(); g.translate(cx, cy); g.scale(s, s);
+      // Thân nấm kem
+      g.fillStyle = '#fef3c7'; g.strokeStyle = '#78350f'; g.lineWidth = 6;
+      g.beginPath(); g.roundRect(-22, 0, 44, 72, 14); g.fill(); g.stroke();
+      // Mũ nấm tím phát sáng
+      g.fillStyle = '#9333ea'; g.strokeStyle = '#581c87'; g.lineWidth = 6;
+      g.beginPath(); g.arc(0, 4, 58, Math.PI, 0, false); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = '#fde047';
+      for (const [dx, dy, r] of [[-24, -22, 9], [6, -34, 10], [28, -16, 8]]) {
+        g.beginPath(); g.arc(dx, dy, r, 0, Math.PI * 2); g.fill();
+      }
+      g.restore();
+    };
+    drawMush(116, 152, 1.05);
+    drawMush(176, 174, 0.72);
+  });
+
+  return { sprout, carrot, tomato, corn, berry, shroom };
+}
+
+// ============================================================
+// 3. TẠO BỤI CỎ CAO 2.5D CHÉO NHAU (CROSSED PLANES)
+// ============================================================
+export function createTallGrassMesh(tex, w = 1.65, h = 1.25) {
+  const mat = new THREE.MeshLambertMaterial({
+    map: tex, transparent: true, alphaTest: 0.25, side: THREE.DoubleSide,
+  });
+  const g = new THREE.Group();
+  const geo = new THREE.PlaneGeometry(w, h);
+  const p1 = new THREE.Mesh(geo, mat); p1.position.y = h * 0.46; p1.rotation.y = 0.35;
+  const p2 = new THREE.Mesh(geo, mat); p2.position.y = h * 0.46; p2.rotation.y = -1.2;
+  g.add(p1, p2);
+  return g;
+}
+
+// ============================================================
+// 4. NẠP KAYKIT 3D KIẾN TRÚC + CÂY CỐI + CHIẾN BINH HERO & 3 NPC
+// ============================================================
+export async function populateKayKitWorld(scene, obstacles, { heroClass = 'knight', heroTier = 0, makeSign }) {
+  const result = { hero3d: null, npcs: [], clouds: [] };
+  try {
+    const [kit] = await Promise.all([
+      loadKit(),
+      loadActors(['knight', 'barbarian', 'mage', 'rogue']),
+    ]);
+
+    const mat = new THREE.MeshLambertMaterial({ map: kit.map });
+    const placeKit = (key, x, z, ry = 0, s = 1, colR = 0, y = 0) => {
+      const geo = kit.geos[key];
+      if (!geo) return null;
+      const m = new THREE.Mesh(geo, mat);
+      m.position.set(x, y, z);
+      m.rotation.y = ry;
+      if (Array.isArray(s)) m.scale.set(s[0], s[1], s[2]);
+      else m.scale.setScalar(s);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      scene.add(m);
+      if (colR > 0) obstacles.push({ x, z, r: colR });
+      return m;
+    };
+
+    // --- KIẾN TRÚC LÀNG THẢO NGUYÊN (KAYKIT 3D + BLENDER GLB) ---
+    placeKit('tavern', 0, -2.4, 0, 2.75, 2.9);          // 🏥 Trạm Linh Thú trung tâm
+    placeKit('homeA', -20.5, 9.4, 0.5, 2.6, 2.5);      // Nhà làng Tây Nam (dời khỏi đường đi Trang Trại)
+    placeKit('homeG', 14.5, -1.2, -0.45, 2.6, 2.5);     // Nhà làng Đông
+    placeKit('homeBl', -14.8, 12.2, 0.7, 2.4, 2.3);     // Nhà nghỉ Tây Nam
+    placeKit('windmill', 15.6, 9.6, -0.5, 2.3, 2.2);    // Cối xay gió bìa làng
+    // --- NÔNG TRẠI NẮNG (Đông): bàn bếp, kho, cối xay gió, xe rùa ---
+    placeKit('market', COOK_SPOT.x, COOK_SPOT.z, 0.2, 2.1, 1.8); // 🍳 Bàn Chế Biến
+    placeKit('crate', COOK_SPOT.x - 1.9, COOK_SPOT.z + 0.5, 0.4, 3.2, 0.6);
+    placeKit('sack', COOK_SPOT.x - 1.3, COOK_SPOT.z + 1.2, 0.1, 3.8, 0);
+    placeKit('barrel', COOK_SPOT.x + 1.9, COOK_SPOT.z + 0.6, 0.2, 3.4, 0.5);
+    placeKit('wheel', FARM_FIELD.x - 7.6, FARM_FIELD.z + 5.4, -0.5, 3.0, 0.5);
+    placeKit('windmill', FARM_FIELD.x + 7.6, FARM_FIELD.z - 5.6, -0.5, 2.8, 2.6);
+    placeKit('homeG', FARM_FIELD.x + 1.0, FARM_FIELD.z - 7.4, -0.15, 2.6, 2.5); // Nhà kho nông trại
+    // --- TRANG TRẠI HEO (Tây): chuồng gỗ, máng ăn, chuồng ngủ ---
+    placeKit('homeBl', RANCH_PEN.x - 8.2, RANCH_PEN.z + 0.4, 1.2, 2.4, 2.3); // Chuồng ngủ của heo
+    placeKit('barrel', RANCH_PEN.x + 2.8, RANCH_PEN.z + 1.8, 0, 3.0, 0);    // Máng nước
+    placeKit('sack', RANCH_PEN.x + 3.6, RANCH_PEN.z + 1.2, 0.4, 3.4, 0);
+    placeKit('logs', RANCH_PEN.x - 6.4, RANCH_PEN.z - 3.6, 0.3, 2.8, 1.0);
+    placeKit('watermill', -13.6, 4.8, 0.4, 2.2, 2.2);   // Cối xay nước cạnh hồ
+    placeKit('well', -4.8, 3.2, 0.2, 2.2, 1.0);         // Giếng đá cổ giữa làng
+    placeKit('bucket', -3.7, 3.7, 0, 3.2, 0);
+    placeKit('pagoda', 15.4, -15.4, -0.4, 2.3, 2.2);    // Tháp cổ Rừng Sương Mù
+    // v1.81.0: Cổng Đấu đặt ở cuối trục Bắc–Nam (khu phía Nam), thẳng hàng với đường chính
+    placeKit('wallGate', PVP_GATE.x, PVP_GATE.z, 0, 2.3, 0); // ⚔️ Cổng Đấu Trường PvP
+    placeKit('stage', PVP_GATE.x, PVP_GATE.z + 2.4, 0, 2.3, 2.0); // Khán đài
+    placeKit('flag', PVP_GATE.x - 2.7, PVP_GATE.z + 0.2, 0, 4.6, 0);
+    placeKit('flag', PVP_GATE.x + 2.7, PVP_GATE.z + 0.2, 0, 4.6, 0);
+    placeKit('logs', -12.2, 9.6, 0.3, 2.8, 1.0);        // Củi cạnh nhà nghỉ Tây Nam
+
+    // --- HÀNG RÀO GỖ (mỗi khúc dài ~2.1 m). fenceW nằm dọc trục Z → xoay PI/2 để chạy ngang Đông–Tây ---
+    // gate: { side: 'n'|'s'|'w'|'e', at, w } chừa lối vào; solid: hàng rào chặn người đi (chuồng heo)
+    const fenceRect = (cx, cz, hw, hd, gate = null, solid = false) => {
+      const step = 2.1;
+      const runs = [
+        ['n', cz - hd, -hw, hw, true], ['s', cz + hd, -hw, hw, true],
+        ['w', cx - hw, -hd, hd, false], ['e', cx + hw, -hd, hd, false],
+      ];
+      for (const [side, fixed, from, to, horiz] of runs) {
+        const n = Math.max(1, Math.round((to - from) / step));
+        for (let k = 0; k < n; k++) {
+          const t = from + (k + 0.5) * ((to - from) / n);
+          if (gate && gate.side === side && Math.abs(t - gate.at) < gate.w / 2) continue;
+          const fx = horiz ? cx + t : fixed;
+          const fz = horiz ? fixed : cz + t;
+          placeKit('fenceW', fx, fz, horiz ? Math.PI / 2 : 0, 2.0, solid ? 0.6 : 0);
+        }
+      }
+    };
+    // Nông trại: rào thấp chỉ để trang trí (không chặn), chừa lối vào phía Tây nơi đường lớn tới
+    fenceRect(FARM_FIELD.x, FARM_FIELD.z, FARM_FIELD.gap * 2 + 1.4, FARM_FIELD.gap * 1.5 + 1.2, { side: 'w', at: 0.6, w: 3.6 });
+    // Chuồng heo: rào chắn thật, cổng phía Bắc nối với đường lớn
+    fenceRect(RANCH_PEN.x, RANCH_PEN.z, RANCH_PEN.hw, RANCH_PEN.hd, { side: 'n', at: 0, w: 2.6 }, true);
+
+    // --- CẦU GỖ + HOA SÚNG + CÂY THỦY SINH TRÊN HỒ NƯỚC (-10.5, 5.2) ---
+    placeKit('bridge', -7.6, 5.2, Math.PI / 2, 1.55, 0, 0.05);
+    placeKit('lilyA', -11.6, 4.3, 0.4, 2.8, 0, 0.14);
+    placeKit('lilyB', -9.4, 6.2, 1.2, 2.6, 0, 0.14);
+    placeKit('lilyA', -10.8, 5.5, 2.1, 2.2, 0, 0.14);
+    placeKit('plantA', -12.8, 6.4, 0.3, 2.5, 0, 0.1);
+    placeKit('plantC', -8.8, 3.6, -0.5, 2.4, 0, 0.1);
+
+    // --- ĐỒI NÚI & ĐÁ LOW-POLY BAO QUANH THUNG LŨNG (PHONG CÁCH NINTENDO 3D / UNITY) ---
+    for (const [hx, hz, key, ry, sc] of [
+      [-18.5, -22.5, 'mtnA', 0.2, 3.6], [0, -24.5, 'mtnB', 0.0, 4.1], [18.5, -22.5, 'mtnC', -0.3, 3.6],
+      [-21.5, -10.0, 'hillsA', 1.4, 3.4], [-47, 2.0, 'hillsB', 1.6, 4.2],
+      [21.5, -10.0, 'hillsC', -1.4, 3.4], [47, 2.0, 'hillsA', -1.6, 4.2],
+      [-38, -24, 'mtnC', 0.4, 3.8], [38, -24, 'mtnA', -0.2, 3.8],
+      [-12.0, -21.8, 'hillsB', 0.1, 2.9], [12.0, -21.8, 'hillsC', -0.1, 2.9],
+      [-16.8, -9.4, 'rockA', 0.5, 2.8], [16.8, -9.8, 'rockB', -0.4, 2.8],
+      [-6.6, -18.5, 'rockC', 0.9, 2.6], [6.8, -18.5, 'rockD', -0.8, 2.6],
+      [-15.2, 7.6, 'rockE', 0.2, 2.3],
+    ]) {
+      placeKit(key, hx, hz, ry, sc, 0);
+    }
+
+    // --- MÂY 3D TRÔI NHẸ TRÊN BẦU TRỜI ---
+    for (const [cx, cy, cz, key, sc, spd] of [
+      [-12, 14.5, -16, 'cloud', 3.4, 0.38],
+      [8, 15.8, -10, 'cloudS', 3.2, 0.28],
+      [-6, 15.0, 2, 'cloudS', 2.8, 0.32],
+      [14, 16.2, 6, 'cloud', 3.1, 0.24],
+      [32, 15.4, -6, 'cloudS', 3.0, 0.3],
+      [-30, 16.0, -4, 'cloud', 3.3, 0.26],
+    ]) {
+      const cl = placeKit(key, cx, cz, 0, sc, 0, cy);
+      if (cl) {
+        cl.castShadow = false;
+        result.clouds.push({ mesh: cl, spd });
+      }
+    }
+
+    // --- CÂY CỐI LOW-POLY KAYKIT 3D ---
+    const treeList = [
+      [-15.5, 1.2, 'treeB', 3.1], [-15.2, 11.2, 'tBs', 2.8], [-5.2, 11.8, 'treeA', 2.9],
+      [16.2, -5.2, 'tAm', 2.7], [-17.6, -7.0, 'tBm', 2.7],
+      [-16.2, -13.5, 'tBs', 2.9], [16.2, -14.2, 'tAs', 2.9], [-9.2, -18.2, 'treeA', 3.1],
+      [9.4, -18.2, 'treeB', 3.1], [-3.8, -10.8, 'tAs', 2.4], [4.2, -11.2, 'tBs', 2.4],
+      [-15.4, -18.6, 'stump', 2.6],
+      // Hàng cây ven đường sang 2 vùng mới
+      [-22.0, -6.6, 'tAs', 2.6], [-36.5, -5.6, 'treeB', 3.0], [-38.0, 9.6, 'tBm', 2.8],
+      [38.6, -9.6, 'treeA', 3.0],
+    ];
+    for (const [tx, tz, key, sc] of treeList) {
+      placeKit(key, tx, tz, (tx * 0.7 + tz * 0.5), sc, key === 'stump' ? 0.6 : 1.05);
+    }
+
+    // --- v1.81.0: RỪNG THƯA BAO QUANH ĐỒNG CỎ TỚI CHÂN TRỜI (InstancedMesh: 1 lệnh vẽ mỗi loại cây) ---
+    // Cây mọc trên đồi bên ngoài làng, thưa dần về phía xa; không trồng phía Nam gần camera để khỏi che nhân vật.
+    const ringKeys = ['treeA', 'treeB', 'tAm', 'tBm', 'tAs', 'tBs'].filter((k) => kit.geos[k]);
+    if (ringKeys.length) {
+      let seed = 7;
+      const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+      const buckets = Object.fromEntries(ringKeys.map((k) => [k, []]));
+      for (let i = 0; i < 900 && Object.values(buckets).reduce((a, b) => a + b.length, 0) < 230; i++) {
+        const x = (rnd() * 2 - 1) * 82;
+        const z = -72 + rnd() * 90; // -72 → 18
+        const insideVillage = x > -44 && x < 44 && z > -26 && z < 16.5;
+        if (insideVillage || z > 17) continue;
+        // Mật độ cao ở bìa đồng cỏ, thưa ra ở xa
+        const edge = Math.max(Math.abs(x) - 44, -26 - z, 0);
+        if (rnd() > 1.05 - edge / 55) continue;
+        buckets[ringKeys[Math.floor(rnd() * ringKeys.length)]].push({ x, z, s: 2.4 + rnd() * 1.4, ry: rnd() * 6.28 });
+      }
+      const dummy = new THREE.Object3D();
+      for (const [key, list] of Object.entries(buckets)) {
+        if (!list.length) continue;
+        const inst = new THREE.InstancedMesh(kit.geos[key], mat, list.length);
+        list.forEach((t, i) => {
+          dummy.position.set(t.x, meadowHeight(t.x, t.z) - 0.1, t.z);
+          dummy.rotation.set(0, t.ry, 0);
+          dummy.scale.setScalar(t.s);
+          dummy.updateMatrix();
+          inst.setMatrixAt(i, dummy.matrix);
+        });
+        inst.instanceMatrix.needsUpdate = true;
+        inst.receiveShadow = true;
+        scene.add(inst);
+      }
+    }
+
+    // --- HOA DẠI 2.5D DỌC LỐI ĐI ---
+    const flowerTex = makeFlowerTex();
+    const flowerSpots = [
+      [-3.2, 1.2], [3.1, 1.0], [-3.4, 7.6], [3.2, 7.8], [-6.8, 2.4],
+      [6.4, 7.6], [-6.2, -4.4], [6.4, -4.2], [-2.8, -11.5], [2.9, -11.8],
+    ];
+    for (const [fx, fz] of flowerSpots) {
+      const fMesh = createTallGrassMesh(flowerTex, 1.15, 0.85);
+      fMesh.position.set(fx, 0, fz);
+      scene.add(fMesh);
+    }
+
+    // --- NHÂN VẬT CHÍNH CHIẾN BINH LOW-POLY 3D (CHẠY TAY CHÂN MƯỢT MÀ) ---
+    const hero3d = makeActor(heroClass, { height: 2.15, look: lookOf(heroTier) });
+    hero3d.obj.position.set(0, 0, 5.2);
+    hero3d.play('Idle');
+    scene.add(hero3d.obj);
+    result.hero3d = hero3d;
+
+    // --- 3 NPC LOW-POLY 3D ĐỨNG TƯƠNG TÁC TRONG LÀNG ---
+    const npcSpecs = [
+      { id: 'farmer', name: '👨‍🌾 Bác Ba Nông Dân', cls: 'barbarian', x: COOK_SPOT.x - 2.6, z: COOK_SPOT.z + 2.6, ry: -0.6, action: 'farm', bg: '#fefce8', bd: '#eab308', fg: '#854d0e' },
+      { id: 'nurse',  name: '🧙‍♀️ Cô Y Tá Linh Thú', cls: 'mage',      x: -2.0, z: 0.9, ry: 0.35, action: 'heal', bg: '#fff1f2', bd: '#fb7185', fg: '#9f1239' },
+      { id: 'ref',    name: '⚔️ Trọng Tài PvP',      cls: 'rogue',     x: PVP_GATE.x + 2.9, z: PVP_GATE.z - 1.4, ry: -0.5, action: 'pvp',  bg: '#eff6ff', bd: '#3b82f6', fg: '#1e40af' },
+    ];
+    for (const n of npcSpecs) {
+      const act = makeActor(n.cls, { height: 1.95 });
+      act.obj.position.set(n.x, 0, n.z);
+      act.obj.rotation.y = n.ry;
+      act.play('Idle');
+      scene.add(act.obj);
+      obstacles.push({ x: n.x, z: n.z, r: 0.75 });
+      if (makeSign) {
+        const tag = makeSign(n.name, n.bg, n.bd, n.fg);
+        tag.position.set(n.x, 2.6, n.z);
+        scene.add(tag);
+      }
+      result.npcs.push({ ...n, act });
+    }
+  } catch (err) {
+    console.warn('pet-world-art: dùng bản dựng cơ bản', err);
+  }
+  return result;
+}
+
+// ============================================================
+// 5. PHONG CÁCH STARGLADE 2.5D: CỎ HỮU CƠ, ĐƯỜNG LÁT ĐÁ, VÒNG CỔ NGỮ & TINH THỂ PHÁT SÁNG (v1.80.0)
+// ============================================================
+export function makeOrganicGrassTex(mode = 'day') {
+  const isSg = mode === 'starglade';
+  const t = makeTex(256, (g, s) => {
+    g.fillStyle = isSg ? '#122a2e' : '#5ca84f';
+    g.fillRect(0, 0, s, s);
+    // Mảng rêu & cỏ loang hữu cơ dịu mắt (không kẻ caro gắt)
+    const blobs = isSg
+      ? ['#0e2226', '#163538', '#1b3e3f', '#192a38']
+      : ['#529b46', '#65b456', '#4d9242', '#70bd5d'];
+    let seed = 42;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    for (let i = 0; i < 42; i++) {
+      g.fillStyle = blobs[i % blobs.length];
+      g.globalAlpha = 0.45;
+      g.beginPath();
+      g.arc(rnd() * s, rnd() * s, 12 + rnd() * 24, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.globalAlpha = 1;
+    // Ngọn cỏ li ti & đốm hoa phát sáng
+    for (let i = 0; i < 65; i++) {
+      const x = rnd() * s;
+      const y = rnd() * s;
+      g.fillStyle = isSg ? '#1f4f52' : '#3f7f35';
+      g.fillRect(x, y, 2, 6);
+      g.fillRect(x + 3, y + 1, 2, 5);
+    }
+    for (let i = 0; i < (isSg ? 12 : 5); i++) {
+      const x = rnd() * s;
+      const y = rnd() * s;
+      g.fillStyle = isSg ? (i % 3 === 0 ? '#5ceeff' : '#7dd3fc') : (i % 2 === 0 ? '#fef08a' : '#f9fafb');
+      g.globalAlpha = isSg ? 0.65 : 0.35;
+      g.beginPath(); g.arc(x, y, isSg ? 2.6 : 2.1, 0, Math.PI * 2); g.fill();
+    }
+    g.globalAlpha = 1;
+  });
+  t.wrapS = THREE.RepeatWrapping;
+  t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(9, 9);
+  return t;
+}
+
+// v1.81.0: Mặt đất đồng cỏ rộng 260 m (trước là tấm 54×58 m lơ lửng giữa trời).
+// Làng phẳng, ngoài làng nhấp nhô thành đồi; màu loang mảng lớn bằng màu đỉnh để cỏ không phẳng một màu.
+export function createMeadowGround(mode = 'day') {
+  const SIZE = 260;
+  const SEG = 104;
+  const geo = new THREE.PlaneGeometry(SIZE, SIZE, SEG, SEG);
+  geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position;
+  const col = new Float32Array(pos.count * 3);
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const z = pos.getZ(i);
+    pos.setY(i, meadowHeight(x, z));
+    // Mảng sáng/tối lớn + ngả vàng nhẹ ở đồi xa (giống nắng chiều trên đồng cỏ)
+    const n = meadowNoise(x * 1.7 + 11, z * 1.7 - 5);
+    const far = smooth01((Math.hypot(x, z + 3) - 20) / 60);
+    const b = 0.86 + n * 0.2;
+    col[i * 3] = b * (1 + far * 0.1);
+    col[i * 3 + 1] = b * (1 - far * 0.02);
+    col[i * 3 + 2] = b * (1 - far * 0.16);
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  geo.computeVertexNormals();
+  const tex = makeOrganicGrassTex(mode);
+  tex.repeat.set(SIZE / 6, SIZE / 6);
+  const mat = new THREE.MeshLambertMaterial({ map: tex, vertexColors: true });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.receiveShadow = true;
+  return { mesh, mat, retexture(m) { const t = makeOrganicGrassTex(m); t.repeat.set(SIZE / 6, SIZE / 6); mat.map = t; mat.needsUpdate = true; } };
+}
+
+// Mảng đất mép mềm (thay tấm vuông màu đặc dưới bụi cỏ hoang)
+export function makeSoftPatchTex(hex) {
+  return makeTex(128, (g, s) => {
+    g.clearRect(0, 0, s, s);
+    const gr = g.createRadialGradient(s / 2, s / 2, s * 0.18, s / 2, s / 2, s / 2);
+    gr.addColorStop(0, hex);
+    gr.addColorStop(0.7, hex);
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr;
+    g.fillRect(0, 0, s, s);
+  });
+}
+
+export function makeStonePathTex(mode = 'day') {
+  const isSg = mode === 'starglade';
+  const t = makeTex(256, (g, s) => {
+    g.fillStyle = isSg ? '#1d2d3a' : '#cbb692';
+    g.fillRect(0, 0, s, s);
+    // Viên đá lát xen kẽ kiểu lane cổ Starglade
+    const bricks = isSg
+      ? ['#263949', '#2e4456', '#213342', '#334b5e']
+      : ['#d8c5a3', '#cdb791', '#e0cfa9', '#c2ab84'];
+    const rows = 4;
+    const cols = 4;
+    const rh = s / rows;
+    const cw = s / cols;
+    for (let r = 0; r < rows; r++) {
+      const off = (r % 2) * (cw * 0.5);
+      for (let c = -1; c <= cols; c++) {
+        g.fillStyle = bricks[(r * 3 + c + 4) % bricks.length];
+        g.fillRect(c * cw + off + 3, r * rh + 3, cw - 6, rh - 6);
+        g.strokeStyle = isSg ? 'rgba(9,18,26,0.55)' : 'rgba(92,70,45,0.22)';
+        g.lineWidth = 2;
+        g.strokeRect(c * cw + off + 3, r * rh + 3, cw - 6, rh - 6);
+      }
+    }
+    // 2 rãnh sáng dẫn hướng dọc hai mép đường
+    g.fillStyle = isSg ? '#5ceeff' : '#fef3c7';
+    g.globalAlpha = isSg ? 0.85 : 0.72;
+    g.fillRect(0, 8, s, 4);
+    g.fillRect(0, s - 12, s, 4);
+    g.globalAlpha = 1;
+  });
+  t.wrapS = THREE.RepeatWrapping;
+  t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(3, 1);
+  return t;
+}
+
+export function makeAncientCircleTex(mode = 'day') {
+  const isSg = mode === 'starglade';
+  return makeTex(256, (g, s) => {
+    g.clearRect(0, 0, s, s);
+    const cx = s / 2;
+    const cy = s / 2;
+    // Nền đá tròn đồng tâm
+    g.fillStyle = isSg ? '#233646' : '#d6c4a4';
+    g.beginPath(); g.arc(cx, cy, 118, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = isSg ? '#4c6b82' : '#a8916b';
+    g.lineWidth = 10;
+    g.beginPath(); g.arc(cx, cy, 112, 0, Math.PI * 2); g.stroke();
+    // 12 tia đá hướng tâm
+    g.strokeStyle = isSg ? 'rgba(92,238,255,0.45)' : 'rgba(255,251,235,0.55)';
+    g.lineWidth = 2.5;
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      g.beginPath();
+      g.moveTo(cx + Math.cos(a) * 44, cy + Math.sin(a) * 44);
+      g.lineTo(cx + Math.cos(a) * 106, cy + Math.sin(a) * 106);
+      g.stroke();
+    }
+    // Vòng cổ ngữ phát sáng giữa quảng trường
+    g.strokeStyle = isSg ? '#5ceeff' : '#f59e0b';
+    g.lineWidth = 5;
+    g.beginPath(); g.arc(cx, cy, 46, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = isSg ? 'rgba(92,238,255,0.22)' : 'rgba(250,204,21,0.18)';
+    g.beginPath(); g.arc(cx, cy, 42, 0, Math.PI * 2); g.fill();
+  });
+}
+
+export function populateStargladeDecor(scene, obstacles) {
+  // 1. Vòng đá cổ ngữ quảng trường trung tâm (nơi nhân vật đứng xuất phát)
+  const circleMat = new THREE.MeshBasicMaterial({
+    map: makeAncientCircleTex('day'), transparent: true, depthWrite: false,
+  });
+  const circleMesh = new THREE.Mesh(new THREE.PlaneGeometry(8.2, 8.2), circleMat);
+  circleMesh.rotation.x = -Math.PI / 2;
+  circleMesh.position.set(0, 0.045, 4.8);
+  scene.add(circleMesh);
+
+  // 2. Cụm tinh thể lục giác phát sáng dọc rìa rừng & Đỉnh Bão Tố (kiểu Starglade)
+  const crystalMat = new THREE.MeshStandardMaterial({
+    color: 0x67e8f9,
+    emissive: 0x22d3ee,
+    emissiveIntensity: 0.35,
+    roughness: 0.2,
+    metalness: 0.15,
+    flatShading: true,
+  });
+  const glowTex = makeTex(64, (g, s) => {
+    const gr = g.createRadialGradient(s / 2, s / 2, 2, s / 2, s / 2, s / 2);
+    gr.addColorStop(0, 'rgba(165,243,252,0.85)');
+    gr.addColorStop(0.5, 'rgba(56,189,248,0.28)');
+    gr.addColorStop(1, 'rgba(56,189,248,0)');
+    g.fillStyle = gr;
+    g.fillRect(0, 0, s, s);
+  });
+  const glowMat = new THREE.SpriteMaterial({
+    map: glowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.45,
+  });
+
+  // v1.81.0: chỉ giữ tinh thể ở vùng hoang phía Bắc (bỏ các cụm giữa làng cho gọn)
+  const crystalSpots = [
+    [-15.8, -12.0, 1.2], [15.5, -12.8, 1.15], [-4.6, -17.4, 1.3], [4.8, -17.4, 1.3],
+  ];
+  const crystalGeos = [
+    new THREE.ConeGeometry(0.32, 1.45, 6),
+    new THREE.ConeGeometry(0.22, 0.98, 6),
+    new THREE.ConeGeometry(0.18, 0.72, 6),
+  ];
+  for (const [cx, cz, sc] of crystalSpots) {
+    const cg = new THREE.Group();
+    cg.position.set(cx, 0, cz);
+    const main = new THREE.Mesh(crystalGeos[0], crystalMat);
+    main.position.y = 0.7 * sc; main.scale.setScalar(sc); main.castShadow = true;
+    const sub1 = new THREE.Mesh(crystalGeos[1], crystalMat);
+    sub1.position.set(0.32 * sc, 0.44 * sc, 0.14 * sc); sub1.rotation.z = -0.32; sub1.scale.setScalar(sc);
+    const sub2 = new THREE.Mesh(crystalGeos[2], crystalMat);
+    sub2.position.set(-0.28 * sc, 0.34 * sc, -0.12 * sc); sub2.rotation.z = 0.28; sub2.scale.setScalar(sc);
+    const halo = new THREE.Sprite(glowMat);
+    halo.position.y = 1.0 * sc; halo.scale.set(2.4 * sc, 2.4 * sc, 1);
+    cg.add(main, sub1, sub2, halo);
+    scene.add(cg);
+    obstacles.push({ x: cx, z: cz, r: 0.7 * sc });
+  }
+
+  // 3. Đom đóm / hạt ánh sáng bay lơ lửng tạo chiều sâu không gian 2.5D
+  const fireflies = [];
+  for (let i = 0; i < 22; i++) {
+    const sp = new THREE.Sprite(glowMat);
+    const fx = (Math.sin(i * 7.3) * 14.5);
+    const fz = (Math.cos(i * 4.1) * 14.0) - 2.5;
+    const fy = 0.9 + (i % 5) * 0.45;
+    sp.position.set(fx, fy, fz);
+    sp.scale.set(0.45, 0.45, 1);
+    sp.visible = false; // đom đóm chỉ hiện ở chế độ Starglade (ban ngày trông như đốm bẩn)
+    scene.add(sp);
+    fireflies.push({ sp, bx: fx, by: fy, bz: fz, phase: i * 1.37 });
+  }
+
+  return {
+    fireflies,
+    setMode(mode) {
+      const isSg = mode === 'starglade';
+      circleMat.map = makeAncientCircleTex(mode);
+      circleMat.needsUpdate = true;
+      crystalMat.emissiveIntensity = isSg ? 0.95 : 0.32;
+      glowMat.opacity = isSg ? 0.85 : 0.38;
+      for (const f of fireflies) f.sp.visible = isSg;
+    },
+  };
+}

@@ -231,6 +231,7 @@ export async function mountPetHabitatCard(mountEl, ctx) {
           <button type="button" class="pet-act-btn" data-care="water" ${info.dead ? 'disabled' : ''}>💧 Uống <small>${waterCnt}</small></button>
           <button type="button" class="pet-act-btn" data-care="bath" ${info.dead ? 'disabled' : ''}>🛁 Tắm <small>${bathCnt}</small></button>
           <button type="button" class="pet-act-btn" data-care="toy" ${info.dead ? 'disabled' : ''}>🎾 Chơi <small>${toyCnt}</small></button>
+          <button type="button" class="pet-act-btn world" id="petWorldBtn">🌿 Thảo Nguyên</button>
           <button type="button" class="pet-act-btn pvp" id="petPvpBtn">⚔️ Đấu</button>
         </div>
       </div>
@@ -395,6 +396,10 @@ export async function mountPetHabitatCard(mountEl, ctx) {
     const openDet = () => openPetDetailModal(pet, info, st, render, () => go('today', 'shop', 'Cửa hàng'));
     mountEl.querySelector('#petInfoBtn').onclick = openDet;
     mountEl.querySelector('#petBgQuick').onclick = openDet;
+    mountEl.querySelector('#petWorldBtn') && (mountEl.querySelector('#petWorldBtn').onclick = () => {
+      if (ctx.onOpenPetWorld) ctx.onOpenPetWorld();
+      else go('games', 'petworld', 'Thảo Nguyên Linh Thú 2.5D');
+    });
     mountEl.querySelector('#petPvpBtn').onclick = () => {
       if (ctx.onOpenPvp) ctx.onOpenPvp();
       else openDet();

@@ -364,6 +364,13 @@ export async function openPetPvpArena(ctx) {
             setEmote(ev.to, '😵');
             atkEl.classList.add('lunge');
             spawnProjectile(ev.from, ev.skill?.em || '💥');
+            const elKey = ev.skill?.elem || (ev.from === 'p1' ? f1.elem : f2.elem) || 'light';
+            const arenaEl = bd.querySelector('#pvpArena');
+            if (arenaEl) {
+              arenaEl.classList.remove('el-fire', 'el-water', 'el-wood', 'el-thunder', 'el-light');
+              arenaEl.classList.add(`el-${elKey}`);
+              setTimeout(() => arenaEl.classList.remove(`el-${elKey}`), 480);
+            }
             setTimeout(() => {
               defEl.classList.add('hit');
               spawnDmgPopup(ev.to, `${ev.skill?.em || '💥'} ${ev.crit ? 'CRIT ' : ''}-${ev.dmg}`, ev.crit ? 'crit' : '');

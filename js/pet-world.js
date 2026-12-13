@@ -1,0 +1,1859 @@
+// Thảo Nguyên Linh Thú HD-2.5D Màn Hình Dọc (Phase 27A · v1.78.0)
+// Phong cách Pokopia × Pokémon 3D: Địa hình bậc thang Three.js + Nhân vật & Linh Thú 2.5D chạy theo sau
+// + 3 khu Bụi Cỏ Hoang Dã (Tall Grass) + Chiến đấu Solo 2.5D qua câu hỏi IELTS (tối ưu 1 tay màn dọc).
+import * as THREE from '../vendor/three/three.module.min.js';
+import { getMeta, setMeta } from './db.js';
+import { esc, dstr, toast as defaultToast, haptic } from './utils.js';
+import { PET_ELEMENTS, PET_ITEMS } from './pet-data.js';
+import { getPetState, petDisplayInfo, awardActivePetExp, addPetItem } from './pet-engine.js';
+import { buildPvpDeck, makeFighter, PVP_TIMERS, PVP_TYPE_LABEL } from './pet-pvp-core.js';
+import { emitStudy } from './study-src.js';
+import {
+  GRASS_ZONES, FARM_SEEDS, detectGrassZone,
+  rollWildEncounter, resolveWildTurn, rollWildReward,
+} from './pet-world-core.js';
+import {
+  COOK_RECIPES, MEADOW_QUESTS, normalizeFarm, farmBonusOfPets,
+  plotStatus, waterBoostPlot, harvestPlot, canCookRecipe, cookRecipe,
+  FARM_PLOT_COUNT, CROP_STAGES, cropInfo, nextPlotStep, tillPlot, sowPlot, waterPlot,
+  PIG_KINDS, RANCH_CAP, MAX_PIG_CATCH_PER_DAY, PIG_FEEDS_TO_ADULT,
+  canCatchPig, catchPig, pigIsAdult, feedPig, digTruffle, ranchTodo,
+} from './pet-farm-core.js';
+import {
+  makeTallGrassTex, makeCropTextures, createTallGrassMesh, populateKayKitWorld,
+  makeStonePathTex, populateStargladeDecor,
+  createMeadowGround, makeSoftPatchTex, PVP_GATE,
+  FARM_FIELD, COOK_SPOT, RANCH_PEN, PIG_FIELD, WORLD_BOUNDS, farmPlotPos,
+} from './pet-world-art.js';
+import {
+  createChibiHero3D, createPetModel3D,
+  createShibaPet3D, createFireFoxPet3D, createWaterDragonPet3D, createPig3D,
+} from './pet-world-3d-models.js';
+
+// Icon nét đơn sắc cho thanh di chuyển (tự vẽ, stroke = currentColor)
+const DOCK_ICONS = {
+  farm: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4 3-6.5 7.5-6.5 0 4.2-3 6.5-7.5 6.5z"/><path d="M12 14.5c0-3.2-2.4-5.3-6.2-5.3 0 3.4 2.4 5.3 6.2 5.3z"/><path d="M6 21h12"/></svg>',
+  ranch: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8.2 6 4.6l3.6 1.8"/><path d="M16.5 8.2 18 4.6l-3.6 1.8"/><circle cx="12" cy="13" r="7"/><ellipse cx="12" cy="15.2" rx="2.9" ry="2"/><path d="M11 15.2h.01M13 15.2h.01"/><path d="M9 11h.01M15 11h.01"/></svg>',
+  heal: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M12 11.5v5M9.5 14h5"/></svg>',
+  hunt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20c0-8.5 6-14.5 15-14.5 0 9-6 15-14.5 15"/><path d="M5 20l8-8"/></svg>',
+  pvp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l10.5 10.5"/><path d="M20 4 9.5 14.5"/><path d="M6.5 13.5l4 4M17.5 13.5l-4 4"/><path d="M4.5 19.5l3-3M19.5 19.5l-3-3"/></svg>',
+};
+
+// Kết cấu đất luống có rãnh cày
+function makeFurrowTex() {
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 64;
+  const g = c.getContext('2d');
+  g.fillStyle = '#8a5a35';
+  g.fillRect(0, 0, 64, 64);
+  for (let y = 4; y < 64; y += 16) {
+    g.fillStyle = '#6b4226';
+    g.fillRect(0, y, 64, 5);
+    g.fillStyle = '#a06c42';
+    g.fillRect(0, y + 6, 64, 3);
+  }
+  for (let i = 0; i < 40; i++) {
+    g.fillStyle = i % 2 ? 'rgba(60,35,18,.35)' : 'rgba(190,140,95,.35)';
+    g.fillRect((i * 37) % 64, (i * 23) % 64, 2, 2);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+function makeSeedDotsTex() {
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 64;
+  const g = c.getContext('2d');
+  for (let i = 0; i < 9; i++) {
+    g.fillStyle = '#f3e1b6';
+    g.beginPath();
+    g.arc(10 + (i % 3) * 22, 10 + Math.floor(i / 3) * 22, 3.2, 0, Math.PI * 2);
+    g.fill();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+let activeCleanup = null;
+
+export function stopPetWorld() {
+  if (activeCleanup) {
+    try { activeCleanup(); } catch { /* bỏ qua */ }
+    activeCleanup = null;
+  }
+}
+
+// Tạo bóng đổ tròn mềm dưới chân nhân vật / linh thú 2.5D
+function makeShadowTexture() {
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 64;
+  const g = c.getContext('2d');
+  const gr = g.createRadialGradient(32, 32, 4, 32, 32, 28);
+  gr.addColorStop(0, 'rgba(15,23,42,0.42)');
+  gr.addColorStop(1, 'rgba(15,23,42,0)');
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// Biển tên 2D gắn trong không gian 3D (v1.81.0): cỡ CỐ ĐỊNH trên màn hình (cao LABEL_PX px, chữ ~14px),
+// không thu nhỏ theo khoảng cách; luôn nổi trên cảnh. Ẩn/hiện theo khoảng cách & chống đè ở updateLabels().
+const LABEL_PX = 27;
+const LABEL_CANVAS_H = 76;
+function makeSignSprite(text, bg = '#fff7ed', border = '#f59e0b', fg = '#7c2d12') {
+  const font = 'bold 40px system-ui, -apple-system, "Segoe UI", sans-serif';
+  const probe = document.createElement('canvas').getContext('2d');
+  probe.font = font;
+  const w = Math.ceil(probe.measureText(text).width) + 52;
+  const c = document.createElement('canvas');
+  c.width = w; c.height = LABEL_CANVAS_H;
+  const g = c.getContext('2d');
+  g.fillStyle = bg;
+  g.strokeStyle = border;
+  g.lineWidth = 5;
+  g.beginPath();
+  g.roundRect(4, 4, w - 8, LABEL_CANVAS_H - 8, (LABEL_CANVAS_H - 8) / 2);
+  g.fill(); g.stroke();
+  g.fillStyle = fg;
+  g.font = font;
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillText(text, w / 2, LABEL_CANVAS_H / 2 + 2);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: tex, transparent: true, depthWrite: false, depthTest: false, sizeAttenuation: false,
+  }));
+  sp.renderOrder = 20;
+  sp.userData.label = { aspect: w / LABEL_CANVAS_H, alpha: 0 };
+  sp.material.opacity = 0;
+  return sp;
+}
+// Đổi kích thước biển tên khi đổi cỡ khung hình: với sizeAttenuation=false, scale.y = px * 2·tan(fov/2) / H
+function sizeLabel(sp, camera, viewH) {
+  const k = (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2)) / Math.max(1, viewH);
+  const h = LABEL_PX * k;
+  sp.scale.set(h * sp.userData.label.aspect, h, 1);
+}
+
+// Tạo nhân vật / linh thú 2.5D (Billboard Sprite đứng trên mặt đất + bóng đổ)
+function makeBillboardActor(imgUrl, size, shadowTex, { pixelArt = false, fallbackColor = '#f59e0b' } = {}) {
+  const group = new THREE.Group();
+  const shadow = new THREE.Mesh(
+    new THREE.PlaneGeometry(size * 0.82, size * 0.48),
+    new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }),
+  );
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.y = 0.04;
+  group.add(shadow);
+
+  const mat = new THREE.SpriteMaterial({ color: 0xffffff, transparent: true, alphaTest: 0.05 });
+  const sprite = new THREE.Sprite(mat);
+  sprite.scale.set(size, size, 1);
+  sprite.position.y = size * 0.48;
+  group.add(sprite);
+
+  // Nạp ảnh thật (hỗ trợ lật trái/phải mượt mà)
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    const tex = new THREE.Texture(img);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    if (pixelArt) {
+      tex.magFilter = THREE.NearestFilter;
+      tex.minFilter = THREE.NearestFilter;
+      tex.generateMipmaps = false;
+    }
+    tex.needsUpdate = true;
+    mat.map = tex;
+    mat.needsUpdate = true;
+  };
+  img.onerror = () => {
+    // Dự phòng vẽ chấm tròn màu nếu ảnh lỗi
+    const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = fallbackColor; ctx.beginPath(); ctx.arc(32, 32, 24, 0, Math.PI * 2); ctx.fill();
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+    mat.map = tex; mat.needsUpdate = true;
+  };
+  img.src = imgUrl;
+
+  return {
+    group,
+    sprite,
+    size,
+    facing: 1,
+    setFlip(dirX) {
+      if (Math.abs(dirX) < 0.08) return;
+      const next = dirX < 0 ? -1 : 1;
+      if (next !== this.facing) {
+        this.facing = next;
+        sprite.scale.x = size * next;
+      }
+    },
+  };
+}
+
+// Dựng thế giới Thảo Nguyên 3D bậc thang phong cách Pokopia
+function buildPokopiaWorld(scene, makeSign = makeSignSprite) {
+  const obstacles = []; // { x, z, r }
+  const grassTufts = []; // { mesh, baseX, phase, zoneId }
+  const waterMeshes = [];
+
+  // 1. Đồng cỏ trải tới chân trời (v1.81.0): làng phẳng, ngoài làng đồi thoải, sương che phần xa
+  const meadow = createMeadowGround('day');
+  scene.add(meadow.mesh);
+  const groundMat = meadow.mat;
+
+  // 2. Đường lát gạch đá cổ có viền sáng dẫn hướng (Starglade Cobble Path)
+  const pathMat = new THREE.MeshLambertMaterial({ map: makeStonePathTex('day') });
+  const addPath = (x, z, w, d) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.08, d), pathMat);
+    m.position.set(x, 0.02, z);
+    m.receiveShadow = true;
+    scene.add(m);
+  };
+  addPath(0, 2, 4.4, 22);       // trục Bắc-Nam trung tâm
+  addPath(0, -3.2, 22, 2.6);    // trục ngang trước Trạm nối về 2 bãi cỏ (không cắt ngang bụi cỏ)
+  addPath(0, 4.8, 17, 2.8);     // trục ngang nối Hồ Nước ↔ đường Đông
+  addPath(0, -11.5, 3.4, 5.5);  // lối lên Đỉnh Bão Tố
+  // v1.82.0: đường lớn sang 2 vùng mới
+  addPath(16.8, 4.8, 16.8, 2.8);                    // Đông → Nông Trại Nắng
+  addPath(-20.5, -3.2, 19, 2.6);                    // Tây → Trang Trại Heo
+  addPath(RANCH_PEN.x, -0.5, 2.6, 3.2);             // nhánh xuống cổng chuồng heo
+  addPath(PIG_FIELD.x, -6.9, 2.4, 4.6);             // nhánh lên Đồi Heo Rừng
+
+  // 3. Vòng đá cổ ngữ quảng trường + tinh thể lục giác phát sáng + đom đóm Starglade
+  const sgDecor = populateStargladeDecor(scene, obstacles);
+
+  // 4. Bảng chỉ dẫn Trạm Linh Thú (mô hình nhà KayKit tavern nạp ở populateKayKitWorld)
+  const centerSign = makeSign('🏥 Trạm Linh Thú', '#fff1f2', '#fb7185', '#9f1239');
+  centerSign.position.set(0, 5.6, -2.4);
+  scene.add(centerSign);
+
+  // 6. Hồ Nước Xanh bên trái (Tây quảng trường)
+  // v1.82.0: hồ mép cong tự nhiên có bờ cát (thay tấm hộp vuông màu xanh)
+  const blobShape = (r, wob, seed) => {
+    const sh = new THREE.Shape();
+    const N = 28;
+    for (let i = 0; i <= N; i++) {
+      const a = (i / N) * Math.PI * 2;
+      const rr = r * (1 + wob * Math.sin(a * 3 + seed) + wob * 0.6 * Math.cos(a * 5 + seed * 2));
+      const px = Math.cos(a) * rr * 1.22;
+      const py = Math.sin(a) * rr;
+      if (i === 0) sh.moveTo(px, py); else sh.lineTo(px, py);
+    }
+    return new THREE.ShapeGeometry(sh);
+  };
+  const shore = new THREE.Mesh(blobShape(3.45, 0.06, 1.3), new THREE.MeshLambertMaterial({ color: 0xd8c79a }));
+  shore.rotation.x = -Math.PI / 2;
+  shore.position.set(-10.5, 0.035, 5.2);
+  shore.receiveShadow = true;
+  scene.add(shore);
+  const pond = new THREE.Mesh(blobShape(3.0, 0.06, 1.3), new THREE.MeshLambertMaterial({ color: 0x4aa3c7, transparent: true, opacity: 0.92 }));
+  pond.rotation.x = -Math.PI / 2;
+  pond.position.set(-10.5, 0.06, 5.2);
+  scene.add(pond);
+  waterMeshes.push(pond);
+  // Hoa súng & cầu gỗ 3D thật nạp từ Blender world.glb ở populateKayKitWorld
+  obstacles.push({ x: -10.5, z: 5.2, r: 2.6 });
+
+  // 7. NÔNG TRẠI NẮNG (Đông): 12 luống — cỏ → đất cày → hạt → mầm → cây non → ra hoa → chín
+  const rimMat = new THREE.MeshLambertMaterial({ color: 0x8b5a2b });
+  const grassBedMat = new THREE.MeshLambertMaterial({ color: 0x5e9a45 });
+  const furrowTex = makeFurrowTex();
+  const seedTex = makeSeedDotsTex();
+  const cropTex = makeCropTextures();
+  const plotVisuals = [];
+  for (let i = 0; i < FARM_PLOT_COUNT; i++) {
+    const { x, z } = farmPlotPos(i);
+    const g = new THREE.Group();
+    g.position.set(x, 0, z);
+    const rim = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.14, 1.98), rimMat);
+    rim.position.y = 0.07;
+    rim.receiveShadow = true;
+    g.add(rim);
+    const grass = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.16, 1.78), grassBedMat);
+    grass.position.y = 0.08;
+    g.add(grass);
+    const soilMat = new THREE.MeshLambertMaterial({ map: furrowTex });
+    const soil = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.22, 1.78), soilMat);
+    soil.position.y = 0.11;
+    soil.receiveShadow = true;
+    g.add(soil);
+    const seeds = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), new THREE.MeshBasicMaterial({ map: seedTex, transparent: true, depthWrite: false }));
+    seeds.rotation.x = -Math.PI / 2;
+    seeds.position.y = 0.23;
+    g.add(seeds);
+    const plantGroup = new THREE.Group();
+    plantGroup.position.y = 0.22;
+    const mat = new THREE.SpriteMaterial({ map: cropTex.sprout, transparent: true, alphaTest: 0.1 });
+    const sprites = [[-0.42, -0.36], [0.42, -0.36], [-0.42, 0.4], [0.42, 0.4]].map(([sx, sz]) => {
+      const sp = new THREE.Sprite(mat);
+      sp.position.set(sx, 0.4, sz);
+      plantGroup.add(sp);
+      return sp;
+    });
+    g.add(plantGroup);
+    scene.add(g);
+    plotVisuals.push({ x, z, group: g, grass, soil, soilMat, seeds, plantGroup, mat, sprites, cropTex, isReady: false });
+  }
+  const farmSign = makeSign('🌾 Nông Trại Nắng', '#ffffff', '#1f7a4d', '#14532d');
+  farmSign.position.set(FARM_FIELD.x, 2.4, FARM_FIELD.z - 4.4);
+  scene.add(farmSign);
+  const cookSign = makeSign('🍳 Bàn Chế Biến', '#ffffff', '#1f7a4d', '#14532d');
+  cookSign.position.set(COOK_SPOT.x, 3.2, COOK_SPOT.z);
+  scene.add(cookSign);
+
+  // 7b. TRANG TRẠI HEO (Tây) + ĐỒI HEO RỪNG: nền đất chuồng & bãi cỏ khô nơi heo rừng chạy
+  const penGround = new THREE.Mesh(
+    new THREE.PlaneGeometry(RANCH_PEN.hw * 2.3, RANCH_PEN.hd * 2.4),
+    new THREE.MeshLambertMaterial({ map: makeSoftPatchTex('#a98157'), transparent: true, depthWrite: false }),
+  );
+  penGround.rotation.x = -Math.PI / 2;
+  penGround.position.set(RANCH_PEN.x, 0.03, RANCH_PEN.z);
+  scene.add(penGround);
+  const fieldGround = new THREE.Mesh(
+    new THREE.CircleGeometry(PIG_FIELD.r * 1.25, 40),
+    new THREE.MeshLambertMaterial({ map: makeSoftPatchTex('#9bb35a'), transparent: true, depthWrite: false }),
+  );
+  fieldGround.rotation.x = -Math.PI / 2;
+  fieldGround.position.set(PIG_FIELD.x, 0.03, PIG_FIELD.z);
+  scene.add(fieldGround);
+  const ranchSign = makeSign('🐷 Trang Trại Heo', '#ffffff', '#1f7a4d', '#14532d');
+  ranchSign.position.set(RANCH_PEN.x, 2.4, RANCH_PEN.z + RANCH_PEN.hd + 0.6);
+  scene.add(ranchSign);
+  const fieldSign = makeSign('🐗 Đồi Heo Rừng', '#ffffff', '#1f7a4d', '#14532d');
+  fieldSign.position.set(PIG_FIELD.x, 2.2, PIG_FIELD.z - PIG_FIELD.r + 1);
+  scene.add(fieldSign);
+
+  // 8. Bảng Cổng Đấu Trường PvP (cổng đá KayKit wallGate + flag nạp ở populateKayKitWorld)
+  const pvpSign = makeSign('⚔️ Cổng Đấu PvP', '#eff6ff', '#3b82f6', '#1e3a8a');
+  pvpSign.position.set(PVP_GATE.x, 4.6, PVP_GATE.z);
+  scene.add(pvpSign);
+
+  // 9. 3 Khu Bãi Cỏ Cao 2.5D Nhiều Lớp (Crossed-plane 2.5D Tall Grass) rung gió & rạp theo bước chân
+  for (const zDef of GRASS_ZONES) {
+    // Mảng đất mép mềm (không còn tấm vuông màu đặc) + bụi cỏ mọc lộn xộn tự nhiên, không xếp hàng như ruộng
+    const padHex = { meadow: '#3f8a37', forest: '#2f6436', storm: '#8f7d3c' }[zDef.id] || '#3f8a37';
+    const pad = new THREE.Mesh(
+      new THREE.PlaneGeometry(zDef.hw * 2.5, zDef.hd * 2.5),
+      new THREE.MeshLambertMaterial({ map: makeSoftPatchTex(padHex), transparent: true, depthWrite: false }),
+    );
+    pad.rotation.x = -Math.PI / 2;
+    pad.position.set(zDef.x, 0.03, zDef.z);
+    scene.add(pad);
+
+    const gTex = makeTallGrassTex(zDef.id);
+    let seed = zDef.id.length * 977 + 13;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    let placed = 0;
+    for (let i = 0; i < 90 && placed < 30; i++) {
+      const ux = rnd() * 2 - 1;
+      const uz = rnd() * 2 - 1;
+      if (ux * ux + uz * uz > 1) continue; // hình bầu dục, mép không thẳng
+      const gx = zDef.x + ux * (zDef.hw - 0.3);
+      const gz = zDef.z + uz * (zDef.hd - 0.3);
+      const sc = 0.8 + rnd() * 0.45;
+      const tuft = createTallGrassMesh(gTex, 1.7 * sc, 1.28 * sc);
+      tuft.position.set(gx, 0.02, gz);
+      tuft.rotation.y = rnd() * Math.PI;
+      scene.add(tuft);
+      grassTufts.push({ mesh: tuft, baseX: gx, baseZ: gz, phase: rnd() * 6.28, zoneId: zDef.id });
+      placed++;
+    }
+    const zSign = makeSign(`${zDef.em} ${zDef.name}`, '#ffffff', zDef.color, '#0f172a');
+    zSign.position.set(zDef.x, 2.2, zDef.z - zDef.hd + 0.6);
+    scene.add(zSign);
+  }
+
+  return { obstacles, grassTufts, waterMeshes, plotVisuals, groundMat, pathMat, sgDecor, meadow };
+}
+
+// ============================================================
+// GIAO DIỆN CHÍNH: THẢO NGUYÊN LINH THÚ 2.5D MÀN HÌNH DỌC
+// ============================================================
+export async function mountPetWorld(hostEl, ctx = {}) {
+  stopPetWorld();
+  const toast = ctx.toast || defaultToast;
+  const heroData = await (ctx.getHero ? ctx.getHero() : Promise.resolve({ name: 'Bạn', gender: 'male' }));
+  const rankData = ctx.getRank ? ctx.getRank() : { tier: 0 };
+  const heroImgUrl = ctx.heroImgUrl || './img/hero/hero-01.webp';
+  const petSt = await getPetState();
+  const activePet = petSt.slots[petSt.activeIdx] || petSt.slots.find(Boolean) || null;
+  const activeInfo = activePet ? petDisplayInfo(activePet) : null;
+  const farmMeta = normalizeFarm(await getMeta('petFarm', null), dstr());
+  await setMeta('petFarm', farmMeta);
+  const totalSeeds = () => Object.values(farmMeta.seeds || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+  const readyPlotsCount = () => farmMeta.plots.filter((p) => p && plotStatus(p).state === 'ready').length;
+
+  hostEl.innerHTML = `
+  <div class="pw-root" id="pwRoot">
+    <canvas class="pw-canvas" id="pwCanvas"></canvas>
+
+    <!-- HUD MỎNG PHÍA TRÊN (MÀN DỌC) -->
+    <div class="pw-hud-top">
+      <button type="button" class="pw-pill pw-back" id="pwBack" aria-label="Thoát khỏi Thảo Nguyên" title="Thoát">←</button>
+      <div class="pw-pill pw-me">
+        <img src="${esc(heroImgUrl)}" alt="" class="pw-av" />
+        <div>
+          <b>${esc(heroData?.name || 'Bạn')}</b>
+          <small>Bậc ${Number(rankData?.tier) || 0}${activeInfo ? ` · ${esc(activeInfo.name)} Lv.${activePet.lv}` : ''}</small>
+        </div>
+      </div>
+      <div class="pw-pill pw-seed-pill" id="pwSeedPill" title="Hạt giống rau củ thu thập được">🌱 <b id="pwSeedCnt">${totalSeeds()}</b></div>
+      <button type="button" class="pw-pill pw-icon" id="pwCamBtn" aria-label="Đổi góc nhìn: Rộng" title="Góc nhìn">🔭</button>
+      <button type="button" class="pw-pill pw-icon" id="pwThemeBtn" aria-label="Chuyển sang Starglade (ban đêm)" title="Ngày / Đêm">🌙</button>
+    </div>
+
+    <!-- THANH TRẠNG THÁI KHU VỰC / BỤI CỎ -->
+    <div class="pw-zone-banner" id="pwZoneBanner">🏡 Quảng trường Thảo Nguyên · Đi vào bụi cỏ để gặp Linh Thú!</div>
+
+    <!-- DẤU CHẤM THAN ! KHI ĐỤNG ĐỘ -->
+    <div class="pw-exclaim" id="pwExclaim" hidden>!</div>
+
+    <!-- ĐIỀU KHIỂN 1 TAY: cần trái + nút hành động theo chỗ đang đứng (phải) -->
+    <div class="pw-hud-bot">
+      <div class="pw-joy" id="pwJoy" aria-label="Cần điều khiển di chuyển">
+        <div class="pw-joy-knob" id="pwKnob"></div>
+      </div>
+      <button type="button" class="pw-ctx" id="pwCtxBtn" hidden><span class="pw-ctx-ic" id="pwCtxIc">🌿</span><span class="pw-ctx-t" id="pwCtxT">Tìm thú</span></button>
+    </div>
+
+    <!-- THANH ĐIỀU HƯỚNG DƯỚI KIỂU GAME -->
+    <nav class="pw-dock" aria-label="Đi nhanh tới khu vực">
+      <button type="button" class="pw-dock-btn" id="pwFarmBtn" data-region="farm"><span class="pw-dock-ic">${DOCK_ICONS.farm}</span><span>Nông trại</span><span class="pw-badge" id="pwReadyBadge" hidden>0</span></button>
+      <button type="button" class="pw-dock-btn" id="pwRanchBtn" data-region="ranch"><span class="pw-dock-ic">${DOCK_ICONS.ranch}</span><span>Trang trại</span><span class="pw-badge" id="pwRanchBadge" hidden>0</span></button>
+      <button type="button" class="pw-dock-btn" id="pwHealBtn" data-region="heal"><span class="pw-dock-ic">${DOCK_ICONS.heal}</span><span>Trạm</span></button>
+      <button type="button" class="pw-dock-btn" id="pwHuntBtn" data-region="hunt"><span class="pw-dock-ic">${DOCK_ICONS.hunt}</span><span>Bụi cỏ</span></button>
+      <button type="button" class="pw-dock-btn" id="pwPvpBtn" data-region="pvp"><span class="pw-dock-ic">${DOCK_ICONS.pvp}</span><span>Đấu</span></button>
+    </nav>
+    <div class="pw-fade" id="pwFade"></div>
+
+    <!-- LỚP TRẬN SOLO 2.5D MÀN HÌNH DỌC -->
+    <div class="pwb-overlay" id="pwBattle" hidden></div>
+    <!-- LỚP MODAL VƯỜN RAU / BẾP / TRẠM LINH THÚ -->
+    <div class="pw-sheet-bd" id="pwSheet" hidden></div>
+  </div>`;
+
+  const root = hostEl.querySelector('#pwRoot');
+  const canvas = root.querySelector('#pwCanvas');
+  const zoneBanner = root.querySelector('#pwZoneBanner');
+  const exclaimEl = root.querySelector('#pwExclaim');
+  const battleEl = root.querySelector('#pwBattle');
+  const sheetEl = root.querySelector('#pwSheet');
+  const seedCntEl = root.querySelector('#pwSeedCnt');
+  const readyBadgeEl = root.querySelector('#pwReadyBadge');
+
+  // Khởi tạo Three.js tối ưu cho màn hình dọc mobile 60fps
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+
+  const scene = new THREE.Scene();
+  // v1.81.0: nền trời = màu sương ở chân trời, sương bắt đầu gần hơn để đồng cỏ tan dần vào xa (không lộ mép)
+  const DAY = { sky: 0xcfe7ef, fog: 0xcfe7ef, hemiSky: 0xeaf6ff, hemiGround: 0x4f7a34, hemiI: 0.95, sun: 0xffe7c2, sunI: 1.45 };
+  scene.background = new THREE.Color(DAY.sky);
+  scene.fog = new THREE.Fog(DAY.fog, 34, 82);
+
+  const camera = new THREE.PerspectiveCamera(54, 9 / 16, 0.5, 140);
+  camera.position.set(0, 21.5, 24);
+
+  const hemi = new THREE.HemisphereLight(DAY.hemiSky, DAY.hemiGround, DAY.hemiI);
+  scene.add(hemi);
+  // Nắng xiên từ trước-trái: bóng đổ dài hơn về phía sau-phải, cảnh có chiều sâu
+  const sun = new THREE.DirectionalLight(DAY.sun, DAY.sunI);
+  sun.position.set(-15, 24, 16);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.camera.left = -26; sun.shadow.camera.right = 26;
+  sun.shadow.camera.top = 26; sun.shadow.camera.bottom = -26;
+  scene.add(sun);
+  scene.add(sun.target); // bóng đổ đi theo nhân vật trên bản đồ rộng
+
+  // Biển tên: cỡ cố định trên màn hình, chỉ hiện ở gần nhân vật và không đè nhau (updateLabels)
+  const labels = [];
+  const makeLabel = (...a) => { const sp = makeSignSprite(...a); labels.push(sp); return sp; };
+  const { obstacles, grassTufts, waterMeshes, plotVisuals, pathMat, sgDecor, meadow } = buildPokopiaWorld(scene, makeLabel);
+  const STAGE_SCALE = [0.46, 0.7, 0.92, 1.08];
+  const syncPlots3d = (now = Date.now()) => {
+    for (let i = 0; i < plotVisuals.length; i++) {
+      const pv = plotVisuals[i];
+      const pl = farmMeta.plots[i];
+      const st = plotStatus(pl, now);
+      const tilled = st.state !== 'empty';
+      pv.grass.visible = !tilled;
+      pv.soil.visible = tilled;
+      pv.seeds.visible = st.state === 'dry';
+      // Đất ướt sẫm màu sau khi tưới, đất khô sáng màu
+      pv.soilMat.color.setHex(st.state === 'growing' || st.state === 'ready' ? 0x9c8a7e : 0xffffff);
+      const growing = st.state === 'growing' || st.state === 'ready';
+      pv.plantGroup.visible = growing;
+      pv.isReady = st.state === 'ready';
+      if (growing) {
+        const wantTex = st.stage >= 2 ? (pv.cropTex[pl.seedId] || pv.cropTex.carrot) : pv.cropTex.sprout;
+        if (pv.mat.map !== wantTex) { pv.mat.map = wantTex; pv.mat.needsUpdate = true; }
+        const sc = STAGE_SCALE[st.stage] || 0.5;
+        pv.sprites.forEach((sp) => { sp.scale.set(sc, sc, 1); sp.position.y = sc * 0.44; });
+      }
+    }
+    const rCnt = readyPlotsCount();
+    if (readyBadgeEl) {
+      readyBadgeEl.hidden = rCnt <= 0;
+      readyBadgeEl.textContent = String(rCnt);
+    }
+    const todo = ranchTodo(farmMeta, dstr());
+    const rTodo = todo.dig + (todo.canFeed ? todo.hungry : 0);
+    const rb = root.querySelector('#pwRanchBadge');
+    if (rb) { rb.hidden = rTodo <= 0; rb.textContent = String(rTodo); }
+  };
+  syncPlots3d();
+  const shadowTex = makeShadowTexture();
+
+  // Nạp kiến trúc KayKit 3D thật, cây cối & 3 NPC từ Blender world.glb
+  const clsMap = { warrior: 'knight', scholar: 'mage', speed: 'rogue', tank: 'barbarian' };
+  const heroClass = clsMap[heroData?.profile] || 'knight';
+  const kitWorld = await populateKayKitWorld(scene, obstacles, {
+    heroClass,
+    heroTier: Number(rankData?.tier) || 0,
+    makeSign: makeLabel,
+  });
+  // Thay nhân vật chính bằng Chiến binh / Huấn luyện viên Chibi 3D Low-Poly (khớp tay chân + ba lô + mũ + áo choàng)
+  if (kitWorld.hero3d?.obj) scene.remove(kitWorld.hero3d.obj);
+  const hero3d = createChibiHero3D({
+    tier: Number(rankData?.tier) || 0,
+    gender: heroData?.gender || 'male',
+    profile: heroData?.profile || 'warrior',
+  });
+  hero3d.obj.position.set(0, 0, 5.2);
+  hero3d.play('Idle');
+  scene.add(hero3d.obj);
+  const npcs = kitWorld.npcs || [];
+  const clouds = kitWorld.clouds || [];
+
+  // Nhân vật dự phòng 2.5D (ẩn vì đã dùng Chibi Hero 3D)
+  const heroActor = makeBillboardActor(heroImgUrl, 2.35, shadowTex, { pixelArt: false, fallbackColor: '#3b82f6' });
+  heroActor.group.position.set(0, 0, 5.2);
+  heroActor.group.visible = false;
+  scene.add(heroActor.group);
+  let heroYaw = 0;
+
+  // Linh Thú đồng hành 3D thật (Shiba / Hỏa Hồ / Thủy Long / Trứng 3D) hoặc sprite 2.5D cho loài khác
+  let petActor = null;
+  let pet3d = createPetModel3D(activePet, activeInfo);
+  if (pet3d) {
+    pet3d.obj.position.set(-1.7, 0, 6.0);
+    scene.add(pet3d.obj);
+  }
+  if (activeInfo?.img) {
+    petActor = makeBillboardActor(activeInfo.img, 1.85, shadowTex, { pixelArt: true, fallbackColor: '#f59e0b' });
+    petActor.group.position.set(-1.7, 0, 6.0);
+    petActor.group.visible = !pet3d;
+    scene.add(petActor.group);
+  }
+
+  // 3 Linh Thú 3D tiêu biểu dạo chơi sống động quanh quảng trường (Quang Khuyển, Hỏa Hồ, Thủy Long)
+  const roamPets3d = [
+    { model: createShibaPet3D(),       homeX: 3.6,  homeZ: 6.2, phase: 0.4, r: 1.5, name: '🐕 Quang Khuyển 3D' },
+    { model: createFireFoxPet3D(),     homeX: -3.8, homeZ: 6.8, phase: 2.1, r: 1.6, name: '🦊 Hỏa Hồ 3D' },
+    { model: createWaterDragonPet3D(), homeX: -6.8, homeZ: 4.8, phase: 4.0, r: 1.4, name: '🐉 Thủy Long 3D' },
+  ];
+  for (const rp of roamPets3d) {
+    rp.model.obj.position.set(rp.homeX, 0, rp.homeZ);
+    scene.add(rp.model.obj);
+  }
+
+  // Các Linh Thú ở ô khác dạo chơi quanh vườn
+  const roamPets = [];
+  petSt.slots.forEach((slotPet, idx) => {
+    if (!slotPet || idx === petSt.activeIdx) return;
+    const inf = petDisplayInfo(slotPet);
+    if (!inf?.img) return;
+    const a = makeBillboardActor(inf.img, 1.55, shadowTex, { pixelArt: true });
+    const homeX = idx === 1 ? 6.5 : -5.5;
+    const homeZ = idx === 1 ? 4.2 : 3.4;
+    a.group.position.set(homeX, 0, homeZ);
+    scene.add(a.group);
+    roamPets.push({ actor: a, homeX, homeZ, phase: idx * 2.4 });
+  });
+
+  // ============================================================
+  // v1.82.0: HEO — heo rừng chạy trốn ở Đồi Heo Rừng, heo nuôi dạo trong chuồng
+  // ============================================================
+  const kindOf = (id) => PIG_KINDS.find((k) => k.id === id) || PIG_KINDS[0];
+  const makePigModel = (kindId) => { const k = kindOf(kindId); return createPig3D(k.color, { spots: k.id === 'spot' }); };
+  const wildPigs = [];
+  const spawnWildPigs = () => {
+    const want = Math.max(0, MAX_PIG_CATCH_PER_DAY - farmMeta.ranch.caught);
+    while (wildPigs.length < want) {
+      const kind = PIG_KINDS[Math.floor(Math.random() * PIG_KINDS.length)];
+      const m = makePigModel(kind.id);
+      const a = Math.random() * Math.PI * 2;
+      const r = Math.random() * PIG_FIELD.r * 0.6;
+      const p = { model: m, kind: kind.id, x: PIG_FIELD.x + Math.cos(a) * r, z: PIG_FIELD.z + Math.sin(a) * r, tx: 0, tz: 0, wait: 0, stun: 0, bolt: 0, spd: 0 };
+      p.tx = p.x; p.tz = p.z;
+      m.obj.position.set(p.x, 0, p.z);
+      scene.add(m.obj);
+      wildPigs.push(p);
+    }
+  };
+  spawnWildPigs();
+  const penPigs = [];
+  const syncPenPigs = () => {
+    for (const pp of penPigs) scene.remove(pp.model.obj);
+    penPigs.length = 0;
+    farmMeta.ranch.pigs.forEach((pig, i) => {
+      const m = makePigModel(pig.kind);
+      const x = RANCH_PEN.x + ((i % 2) - 0.5) * 3;
+      const z = RANCH_PEN.z + (i < 2 ? -0.8 : 1.2);
+      m.obj.position.set(x, 0, z);
+      m.obj.scale.setScalar(pigIsAdult(pig) ? 1.05 : 0.7);
+      scene.add(m.obj);
+      penPigs.push({ model: m, pig, x, z, tx: x, tz: z, wait: Math.random() * 2 });
+    });
+  };
+  syncPenPigs();
+
+  // Vòng sáng chỉ luống / con heo đang nhắm tới
+  const targetRing = new THREE.Mesh(
+    new THREE.RingGeometry(0.98, 1.16, 40),
+    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85, depthWrite: false }),
+  );
+  targetRing.rotation.x = -Math.PI / 2;
+  targetRing.visible = false;
+  scene.add(targetRing);
+
+  // Hạt bụi đất / giọt nước / lấp lánh khi làm việc
+  const bursts = [];
+  const burstGeo = new THREE.BoxGeometry(0.09, 0.09, 0.09);
+  function burst(x, z, color, n = 14, up = 3.2) {
+    const m = new THREE.MeshBasicMaterial({ color });
+    for (let i = 0; i < n; i++) {
+      const b = new THREE.Mesh(burstGeo, m);
+      b.position.set(x + (Math.random() - 0.5) * 1.1, 0.35, z + (Math.random() - 0.5) * 1.1);
+      scene.add(b);
+      bursts.push({ b, vx: (Math.random() - 0.5) * 2, vy: up * (0.6 + Math.random() * 0.6), vz: (Math.random() - 0.5) * 2, life: 0.7 });
+    }
+  }
+
+  // Resize chuẩn màn hình dọc / desktop
+  const resize = () => {
+    const w = root.clientWidth || window.innerWidth;
+    const h = root.clientHeight || window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / Math.max(1, h);
+    camera.updateProjectionMatrix();
+    viewW = w; viewH = h;
+    for (const sp of labels) sizeLabel(sp, camera, h);
+  };
+  let viewW = 1; let viewH = 1;
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Điều khiển: Joystick ảo 1 tay + WASD/Arrows
+  const joy = { x: 0, y: 0, active: false, id: null, cx: 0, cy: 0 };
+  const keys = {};
+  const joyEl = root.querySelector('#pwJoy');
+  const knobEl = root.querySelector('#pwKnob');
+  const JOY_R = 42;
+
+  const updateJoy = (clientX, clientY) => {
+    const dx = clientX - joy.cx;
+    const dy = clientY - joy.cy;
+    const dist = Math.hypot(dx, dy);
+    const cl = Math.min(dist, JOY_R);
+    const ang = Math.atan2(dy, dx);
+    const kx = Math.cos(ang) * cl;
+    const ky = Math.sin(ang) * cl;
+    knobEl.style.transform = `translate(${kx}px, ${ky}px)`;
+    joy.x = kx / JOY_R;
+    joy.y = ky / JOY_R;
+  };
+  const resetJoy = () => {
+    joy.active = false; joy.id = null; joy.x = 0; joy.y = 0;
+    knobEl.style.transform = 'translate(0px, 0px)';
+  };
+  joyEl.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    const r = joyEl.getBoundingClientRect();
+    joy.active = true; joy.id = e.pointerId;
+    joy.cx = r.left + r.width / 2; joy.cy = r.top + r.height / 2;
+    joyEl.setPointerCapture?.(e.pointerId);
+    updateJoy(e.clientX, e.clientY);
+  });
+  joyEl.addEventListener('pointermove', (e) => { if (joy.active && e.pointerId === joy.id) updateJoy(e.clientX, e.clientY); });
+  joyEl.addEventListener('pointerup', resetJoy);
+  joyEl.addEventListener('pointercancel', resetJoy);
+
+  const onKeyDown = (e) => { keys[e.code] = true; };
+  const onKeyUp = (e) => { keys[e.code] = false; };
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
+
+  // ============================================================
+  // TRẬN SOLO 2.5D MÀN HÌNH DỌC KHI ĐỤNG ĐỘ TRONG BỤI CỎ
+  // ============================================================
+  let inBattle = false;
+  let grassDist = 0;
+  let battleTimer = null;
+
+  async function saveFarmMeta() {
+    await setMeta('petFarm', farmMeta);
+    if (seedCntEl) seedCntEl.textContent = String(totalSeeds());
+  }
+
+  async function startWildBattle(zone) {
+    if (inBattle) return;
+    inBattle = true;
+    resetJoy();
+    haptic?.(25);
+    exclaimEl.hidden = false;
+    await new Promise((r) => setTimeout(r, 480));
+    exclaimEl.hidden = true;
+
+    const latestPetSt = await getPetState();
+    const myPet = latestPetSt.slots[latestPetSt.activeIdx] || latestPetSt.slots.find(Boolean);
+    const player = myPet
+      ? makeFighter(myPet, heroData?.name || 'Bạn')
+      : makeFighter({ speciesId: 'quang_khuyen', lv: 3 }, heroData?.name || 'Bạn');
+    const enc = rollWildEncounter(zone.id, player.lv);
+    const enemy = enc.fighter;
+
+    const cards = ctx.getCards ? await ctx.getCards() : [];
+    const testBank = ctx.getTestBank ? await ctx.getTestBank() : null;
+    const deck = buildPvpDeck({ cards, testBank, topic: 'all', count: 14, seed: Date.now() });
+
+    let qIdx = 0;
+    let skillIdx = 0;
+    let locked = false;
+    let qStartAt = 0;
+    let battleLog = `${zone.em} ${enc.info.name} hoang dã (Lv.${enemy.lv}) xuất hiện!`;
+
+    const closeBattle = () => {
+      clearInterval(battleTimer); battleTimer = null;
+      battleEl.hidden = true;
+      battleEl.innerHTML = '';
+      inBattle = false;
+      grassDist = 0;
+    };
+
+    const renderBattle = () => {
+      const q = deck[qIdx % deck.length];
+      const limitSec = PVP_TIMERS[q.type] || 12;
+      const pPct = Math.max(0, Math.round((player.hp / Math.max(1, player.maxHp)) * 100));
+      const ePct = Math.max(0, Math.round((enemy.hp / Math.max(1, enemy.maxHp)) * 100));
+      const eMeta = enc.elemMeta;
+
+      battleEl.hidden = false;
+      battleEl.innerHTML = `
+      <div class="pwb-shell">
+        <!-- NỬA TRÊN: SÂN ĐẤU THẢO NGUYÊN 2.5D -->
+        <div class="pwb-stage is-${zone.id}" id="pwbStage">
+          <div class="pwb-stage-fx" id="pwbStageFx"></div>
+          <div class="pwb-toprow">
+            <span class="pwb-ztag">${zone.em} ${esc(zone.name)} · ${esc(zone.band)}</span>
+            <button type="button" class="pwb-flee" id="pwbFlee">🏃 Rút lui</button>
+          </div>
+
+          <!-- ĐỊCH (PHẢI TRÊN) -->
+          <div class="pwb-enemy-box">
+            <div class="pwb-hpcard">
+              <div class="pwb-hprow"><b>${esc(enemy.name)}</b><span class="pwb-lv">Lv.${enemy.lv}</span></div>
+              <div class="pwb-el" style="background:${eMeta.bg};color:${eMeta.color}">${eMeta.em} ${esc(eMeta.name)}</div>
+              <div class="pwb-hpbar"><i style="width:${ePct}%"></i></div>
+              <div class="pwb-hpnum">${enemy.hp}/${enemy.maxHp} HP</div>
+            </div>
+            <div class="pwb-sprite-wrap is-enemy" id="pwbEnemySpr">
+              <div class="pwb-pad"></div>
+              <img class="pet-pixel-img pwb-spr" src="${esc(enemy.img)}" alt="${esc(enemy.name)}" />
+              <div class="pwb-fx" id="pwbEnemyFx"></div>
+            </div>
+          </div>
+
+          <!-- NHÀ (TRÁI DƯỚI) -->
+          <div class="pwb-player-box">
+            <div class="pwb-sprite-wrap is-player" id="pwbPlayerSpr">
+              <div class="pwb-pad"></div>
+              <img class="pet-pixel-img pwb-spr" src="${esc(player.img)}" alt="${esc(player.name)}" />
+              <div class="pwb-fx" id="pwbPlayerFx"></div>
+            </div>
+            <div class="pwb-hpcard">
+              <div class="pwb-hprow"><b>${esc(player.name)}</b><span class="pwb-lv">Lv.${player.lv}</span></div>
+              <div class="pwb-hpbar is-me"><i style="width:${pPct}%"></i></div>
+              <div class="pwb-hpnum">${player.hp}/${player.maxHp} HP</div>
+            </div>
+          </div>
+
+          <div class="pwb-log" id="pwbLog">${esc(battleLog)}</div>
+        </div>
+
+        <!-- NỬA DƯỚI: CHỌN KỸ NĂNG + CÂU HỎI IELTS 1 TAY -->
+        <div class="pwb-panel">
+          <div class="pwb-skills">
+            ${(player.skills || []).map((sk, i) => `
+              <button type="button" class="pwb-sk ${i === skillIdx ? 'on' : ''}" data-sk="${i}">
+                <b>${esc(sk.name)}</b><small>⚔️ ×${sk.power}</small>
+              </button>`).join('')}
+          </div>
+
+          <div class="pwb-qmeta">
+            <span>${PVP_TYPE_LABEL[q.type] || '📘 Câu hỏi'}</span>
+            <div class="pwb-tbar"><i id="pwbTbar" style="width:100%"></i></div>
+            <b id="pwbTnum">${limitSec}s</b>
+          </div>
+
+          <div class="pwb-qbox">
+            <div class="grow" style="min-width:0">
+              ${q.passage ? `<div class="pwb-pass">${esc(q.passage)}</div>` : ''}
+              <div class="pwb-qtxt">${esc(q.q || q.prompt || '')}</div>
+            </div>
+            ${(q.audio || q.speakText) && ctx.speak ? '<button type="button" class="pwb-spk" id="pwbSpk">🔊 Nghe</button>' : ''}
+          </div>
+
+          <div class="pwb-opts">
+            ${(q.opts || q.options || []).map((opt, idx) => `<button type="button" class="pwb-opt" data-opt="${idx}">${esc(opt)}</button>`).join('')}
+          </div>
+        </div>
+      </div>`;
+
+      battleEl.querySelector('#pwbFlee').onclick = closeBattle;
+      battleEl.querySelectorAll('[data-sk]').forEach((b) => {
+        b.onclick = () => { if (locked) return; skillIdx = Number(b.dataset.sk); renderBattle(); };
+      });
+      const spkBtn = battleEl.querySelector('#pwbSpk');
+      const spkTxt = q.audio || q.speakText || '';
+      if (spkBtn && spkTxt && ctx.speak) {
+        spkBtn.onclick = () => ctx.speak(spkTxt);
+        if (q.type === 'listening') ctx.speak(spkTxt);
+      }
+
+      // Đếm ngược câu hỏi
+      clearInterval(battleTimer);
+      qStartAt = Date.now();
+      const limitMs = limitSec * 1000;
+      const tbar = battleEl.querySelector('#pwbTbar');
+      const tnum = battleEl.querySelector('#pwbTnum');
+      battleTimer = setInterval(() => {
+        const left = Math.max(0, limitMs - (Date.now() - qStartAt));
+        if (tbar) tbar.style.width = `${(left / limitMs) * 100}%`;
+        if (tnum) tnum.textContent = `${Math.ceil(left / 1000)}s`;
+        if (left <= 0) {
+          clearInterval(battleTimer);
+          handleAnswer(-1, q, limitMs);
+        }
+      }, 120);
+
+      battleEl.querySelectorAll('[data-opt]').forEach((b) => {
+        b.onclick = () => handleAnswer(Number(b.dataset.opt), q, limitMs);
+      });
+    };
+
+    const handleAnswer = async (picked, q, limitMs) => {
+      if (locked) return;
+      locked = true;
+      clearInterval(battleTimer);
+      const elapsedMs = Date.now() - qStartAt;
+      const ansIdx = q.ans ?? q.answerIdx ?? 0;
+      const correct = picked === ansIdx;
+
+      // Tô màu đáp án ngay
+      battleEl.querySelectorAll('[data-opt]').forEach((b) => {
+        const idx = Number(b.dataset.opt);
+        b.disabled = true;
+        if (idx === ansIdx) b.classList.add('right');
+        else if (idx === picked) b.classList.add('wrong');
+      });
+
+      // Cộng vào Bảng Nhiệm Vụ (Phase 25A)
+      if (correct) {
+        emitStudy(q.type === 'grammar' ? 'grammar' : 'reviews', 1, 'game');
+      }
+
+      const turn = resolveWildTurn({ player, enemy, skillIdx, correct, elapsedMs, limitMs });
+      player.hp = turn.playerHp;
+      enemy.hp = turn.enemyHp;
+      battleLog = turn.log;
+
+      const logEl = battleEl.querySelector('#pwbLog');
+      if (logEl) logEl.textContent = battleLog;
+
+      // Hiệu ứng 5 nguyên tố toàn sân đấu + lao tới + rung đòn (Phase 27C)
+      const atkElem = turn.skill?.elem || (turn.actor === 'player' ? player.elem : enemy.elem) || 'light';
+      const atkEl = battleEl.querySelector(turn.actor === 'player' ? '#pwbPlayerSpr' : '#pwbEnemySpr');
+      const hitTarget = battleEl.querySelector(turn.actor === 'player' ? '#pwbEnemySpr' : '#pwbPlayerSpr');
+      const fxSlot = battleEl.querySelector(turn.actor === 'player' ? '#pwbEnemyFx' : '#pwbPlayerFx');
+      const stageFx = battleEl.querySelector('#pwbStageFx');
+      const elMap = { fire: '🔥', water: '💧', wood: '🌿', thunder: '⚡', light: '✨' };
+      const fxIco = elMap[atkElem] || '💥';
+      if (atkEl) atkEl.classList.add('is-lunge');
+      if (stageFx) {
+        stageFx.className = `pwb-stage-fx is-on el-${atkElem}`;
+        stageFx.innerHTML = `<span class="pwb-el-burst">${fxIco} ${fxIco} ${fxIco}</span>`;
+      }
+      if (fxSlot) fxSlot.innerHTML = `<span class="pwb-boom el-${atkElem}">${fxIco} -${turn.dmg}</span>`;
+      if (hitTarget) hitTarget.classList.add('is-hit');
+      haptic?.(turn.actor === 'player' ? 16 : 30);
+
+      await new Promise((r) => setTimeout(r, 950));
+      if (turn.winner) return finishBattle(turn.winner === 'player');
+      qIdx++;
+      locked = false;
+      renderBattle();
+    };
+
+    const finishBattle = async (won) => {
+      const today = dstr();
+      if (farmMeta.wildDay !== today) {
+        farmMeta.wildDay = today;
+        farmMeta.wildWins = 0;
+        farmMeta.wildEggs = 0;
+      }
+      const rw = rollWildReward(zone.id, won, { eggsToday: farmMeta.wildEggs, winsToday: farmMeta.wildWins });
+      if (won) farmMeta.wildWins++;
+      if (rw.luckyEgg) {
+        farmMeta.wildEggs++;
+        await addPetItem('egg_mystery', 1);
+      }
+      for (const s of rw.seeds) {
+        farmMeta.seeds[s.id] = (farmMeta.seeds[s.id] || 0) + s.qty;
+      }
+      if (rw.foodId) await addPetItem(rw.foodId, 1);
+      if (rw.petExp > 0) await awardActivePetExp(rw.petExp);
+      if (won) emitStudy('games', 1, 'game');
+      await saveFarmMeta();
+
+      const seedTxt = rw.seeds.map((s) => `${FARM_SEEDS[s.id]?.em || '🌱'} +${s.qty} ${FARM_SEEDS[s.id]?.name || s.id}`).join(', ');
+      const foodTxt = rw.foodId && PET_ITEMS[rw.foodId] ? `${PET_ITEMS[rw.foodId].em} +1 ${PET_ITEMS[rw.foodId].name}` : '';
+      battleEl.innerHTML = `
+      <div class="pwb-res">
+        <div class="pwb-res-card">
+          <div class="pwb-res-ico">${won ? '🏆' : '💪'}</div>
+          <h3>${won ? `Chiến thắng ${esc(enemy.name)}!` : 'Linh Thú đã thấm mệt!'}</h3>
+          <p class="muted small">${won ? 'Trận Solo tuyệt vời — toàn bộ câu đúng đã cộng vào Bảng Nhiệm Vụ.' : 'Không sao cả, ôn thêm vài từ rồi quay lại phục thù nhé!'}</p>
+          <div class="pwb-rw-list">
+            <div>⭐ <b>+${rw.petExp} EXP</b> cho Linh Thú đồng hành</div>
+            ${seedTxt ? `<div>${esc(seedTxt)} <i>(dùng cho Vườn Rau Củ)</i></div>` : ''}
+            ${foodTxt ? `<div>${esc(foodTxt)} <i>(đã cất vào Túi Linh Thú)</i></div>` : ''}
+            ${rw.luckyEgg ? '<div class="pwb-egg-hit">🥚 HÊN XUI RỚT THÊM 1 TRỨNG LINH THÚ BÍ ẨN!</div>' : ''}
+          </div>
+          <button type="button" class="btn primary block" id="pwbDoneBtn">🌿 Quay lại Thảo Nguyên</button>
+        </div>
+      </div>`;
+      battleEl.querySelector('#pwbDoneBtn').onclick = closeBattle;
+    };
+
+    renderBattle();
+  }
+
+  // ============================================================
+  // MODAL VƯỜN RAU CỦ 3D & BÀN CHẾ BIẾN ĐỒ ĂN (PHASE 27B)
+  // ============================================================
+  const fmtLeft = (ms) => {
+    const m = Math.ceil(ms / 60000);
+    return m <= 1 ? '< 1 phút' : `${m} phút`;
+  };
+  const closeSheet = () => {
+    sheetEl.hidden = true;
+    sheetEl.innerHTML = '';
+    inBattle = false;
+  };
+
+  async function openFarmSheet(tab = 'plots', selectedSeed = null) {
+    if (inBattle && sheetEl.hidden) return;
+    inBattle = true;
+    resetJoy();
+    const curPetSt = await getPetState();
+    const bonus = farmBonusOfPets(curPetSt.slots);
+    const seedList = Object.values(FARM_SEEDS);
+    const activeSeed = selectedSeed || farmMeta.selSeed || seedList.find((s) => (farmMeta.seeds[s.id] || 0) > 0)?.id || 'carrot';
+
+    const bonusChips = [
+      bonus.hasWater ? '💧 Thủy: -25% thời gian chín' : '',
+      bonus.hasWood ? '🌿 Thảo: +35% thu hoạch x2' : '',
+      bonus.hasLight ? '✨ Quang: +15% EXP thu hoạch' : '',
+    ].filter(Boolean);
+
+    sheetEl.hidden = false;
+    sheetEl.innerHTML = `
+    <div class="pw-sheet" role="dialog" aria-modal="true">
+      <div class="pet-modal-head">
+        <div>
+          <div class="pet-modal-title">🌾 Nông Trại &amp; Bàn Chế Biến</div>
+          <div class="muted small">${bonusChips.length ? bonusChips.join(' · ') : 'Cuốc → Gieo → Tưới → Thu ngay trên ruộng; nấu rau thành đồ ăn Linh Thú.'}</div>
+        </div>
+        <button type="button" class="icon-btn" id="pwSheetX" aria-label="Đóng">✕</button>
+      </div>
+      <div class="sg-tabs">
+        <button type="button" class="${tab === 'plots' ? 'on' : ''}" data-ftab="plots">🌱 Hạt &amp; ${FARM_PLOT_COUNT} luống</button>
+        <button type="button" class="${tab === 'cook' ? 'on' : ''}" data-ftab="cook">🍳 Bàn Chế Biến</button>
+      </div>
+      <div id="pwFarmBody"></div>
+    </div>`;
+
+    sheetEl.querySelector('#pwSheetX').onclick = closeSheet;
+    sheetEl.onclick = (e) => { if (e.target === sheetEl) closeSheet(); };
+    sheetEl.querySelectorAll('[data-ftab]').forEach((b) => {
+      b.onclick = () => openFarmSheet(b.dataset.ftab, activeSeed);
+    });
+    const body = sheetEl.querySelector('#pwFarmBody');
+
+    if (tab === 'plots') {
+      // Chọn hạt sẽ gieo + xem nhanh 12 luống (làm việc thật thì đi ra ruộng, dùng nút hành động)
+      const stepTxt = { empty: 'Cỏ · cần cuốc', tilled: 'Đất tơi · gieo hạt', dry: 'Đã gieo · cần tưới' };
+      body.innerHTML = `
+        <div class="muted small" style="margin-bottom:6px">Chọn hạt để gieo:</div>
+        <div class="pw-seed-bar">
+          ${seedList.map((sd) => {
+            const cnt = farmMeta.seeds[sd.id] || 0;
+            return `<button type="button" class="pw-seed-chip ${activeSeed === sd.id ? 'on' : ''} ${cnt <= 0 ? 'zero' : ''}" data-pickseed="${sd.id}">
+              <span>${sd.em}</span><b>${cnt}</b><small>${esc(sd.name.replace(/^Hạt |^Bào tử /, ''))}</small>
+            </button>`;
+          }).join('')}
+        </div>
+        <div class="pw-plots-grid">
+          ${farmMeta.plots.map((pl, idx) => {
+            const st = plotStatus(pl);
+            if (st.state === 'growing') {
+              return `<div class="pw-plot is-grow">
+                <div class="pw-plot-ico">${st.seed.em}</div>
+                <b>${CROP_STAGES[st.stage]} · ${fmtLeft(st.leftMs)}</b>
+                <div class="pw-pbar"><i style="width:${st.pct}%"></i></div>
+                <button type="button" class="btn small" data-water="${idx}">📖 Bón phân (2 câu)</button>
+              </div>`;
+            }
+            if (st.state === 'ready') {
+              return `<div class="pw-plot is-ready"><div class="pw-plot-ico">${st.seed.em}</div><b>Luống ${idx + 1} chín · ra ruộng thu</b></div>`;
+            }
+            return `<div class="pw-plot is-empty"><div class="pw-plot-ico">${st.state === 'empty' ? '🌿' : st.state === 'dry' ? '🫘' : '🟫'}</div><b>Luống ${idx + 1}</b><small class="muted">${stepTxt[st.state]}</small></div>`;
+          }).join('')}
+        </div>
+        <div class="muted small" style="margin-top:8px;text-align:center">Đi tới luống trên ruộng rồi bấm nút tròn bên phải. Hết hạt? Thắng trận ở <b>Bụi Cỏ</b> để nhận thêm.</div>`;
+
+      body.querySelectorAll('[data-pickseed]').forEach((b) => {
+        b.onclick = async () => {
+          farmMeta.selSeed = b.dataset.pickseed;
+          await saveFarmMeta();
+          ctxKey = null;
+          openFarmSheet('plots', b.dataset.pickseed);
+        };
+      });
+      body.querySelectorAll('[data-water]').forEach((b) => {
+        b.onclick = () => boostPlotQuiz(Number(b.dataset.water), () => openFarmSheet('plots', activeSeed));
+      });
+      return;
+    }
+
+    // Tab Bàn Chế Biến
+    const cropSummary = [...seedList.map((sd) => sd.id), 'truffle'].map((id) => `${cropInfo(id).em} ${farmMeta.crops[id] || 0}`).join(' · ');
+    body.innerHTML = `
+      <div class="pw-crop-bar"><b>🧺 Nông sản đang có:</b> ${cropSummary}</div>
+      <div class="pw-rec-list">
+        ${COOK_RECIPES.map((rec) => {
+          const ok = canCookRecipe(farmMeta, rec.id);
+          const reqTxt = Object.entries(rec.need).map(([cid, q]) => `${cropInfo(cid).em} ${farmMeta.crops[cid] || 0}/${q}`).join(' + ');
+          return `<div class="pw-rec ${ok ? 'can' : ''}">
+            <div class="pw-rec-ico">${rec.em}</div>
+            <div class="grow" style="min-width:0">
+              <b>${esc(rec.name)}</b>
+              <div class="muted small">Cần: ${reqTxt}</div>
+            </div>
+            <button type="button" class="btn small ${ok ? 'primary' : ''}" data-cook="${rec.id}" ${ok ? '' : 'disabled'}>🍳 Nấu</button>
+          </div>`;
+        }).join('')}
+      </div>`;
+    body.querySelectorAll('[data-cook]').forEach((b) => {
+      b.onclick = async () => {
+        const res = cookRecipe(farmMeta, b.dataset.cook);
+        if (!res.ok) return toast(res.reason, 2200);
+        await addPetItem(res.outItem, res.qty);
+        await saveFarmMeta();
+        haptic?.(20);
+        toast(`🍳 Đã nấu ${res.recipe.em} ${res.recipe.name} — cất vào Túi Linh Thú!`, 3000);
+        openFarmSheet('cook', activeSeed);
+      };
+    });
+  }
+
+  // Bộ câu hỏi từ vựng nhanh dùng chung (Bón phân cho luống, Bắt heo rừng). Câu đúng được tính là ôn tập.
+  async function openQuizSheet({ title, tag, count = 1, onFinish }) {
+    inBattle = true;
+    resetJoy();
+    const cards = ctx.getCards ? await ctx.getCards() : [];
+    const deck = buildPvpDeck({ cards, topic: 'vocab', count: Math.max(4, count), seed: Date.now() });
+    let qi = 0; let okCnt = 0;
+    sheetEl.hidden = false;
+    sheetEl.onclick = null;
+    const drawQ = () => {
+      const q = deck[qi % deck.length];
+      sheetEl.innerHTML = `
+        <div class="pw-sheet" role="dialog" aria-modal="true">
+          <div class="pet-modal-head">
+            <div class="pet-modal-title">${title}</div>
+            <span class="tag">${esc(tag)} · ${qi + 1}/${count}</span>
+          </div>
+          <div class="pwb-qtxt" style="margin:6px 0 10px">${esc(q.q)}</div>
+          <div class="pwb-opts">
+            ${(q.opts || []).map((o, k) => `<button type="button" class="pwb-opt" data-wq="${k}">${esc(o)}</button>`).join('')}
+          </div>
+        </div>`;
+      sheetEl.querySelectorAll('[data-wq]').forEach((b) => {
+        b.onclick = async () => {
+          const picked = Number(b.dataset.wq);
+          const right = picked === q.ans;
+          sheetEl.querySelectorAll('[data-wq]').forEach((x) => {
+            x.disabled = true;
+            if (Number(x.dataset.wq) === q.ans) x.classList.add('right');
+            else if (Number(x.dataset.wq) === picked) x.classList.add('wrong');
+          });
+          if (right) { okCnt++; emitStudy('reviews', 1, 'game'); }
+          await new Promise((r) => setTimeout(r, 650));
+          qi++;
+          if (qi < count) return drawQ();
+          closeSheet();
+          await onFinish?.(okCnt);
+        };
+      });
+    };
+    drawQ();
+  }
+
+  // 📖 Bón phân: trả lời 2 câu, đúng ≥ 1 câu thì luống lớn nhanh (đúng D3, giữ luật cũ của "tưới tăng tốc")
+  function boostPlotQuiz(idx, after) {
+    return openQuizSheet({
+      title: '📖 Bón phân cho luống', tag: 'Từ vựng', count: 2,
+      onFinish: async (okCnt) => {
+        if (okCnt >= 1) {
+          const res = waterBoostPlot(farmMeta, idx);
+          await saveFarmMeta();
+          syncPlots3d();
+          const pv = plotVisuals[idx];
+          if (pv) burst(pv.x, pv.z, 0xfacc15, 12, 2.6);
+          toast(res.ok ? (res.readyNow ? '🌟 Rau chín ngay — thu hoạch thôi!' : `🌱 Bón phân thành công (đúng ${okCnt}/2) · rút ngắn 60% thời gian`) : res.reason, 2600);
+        } else {
+          toast('Chưa đúng câu nào — thử lại nhé!', 2200);
+        }
+        ctxKey = null;
+        after?.();
+      },
+    });
+  }
+
+  // 🐷 Chuồng heo: danh sách heo, tiến độ lớn, việc hôm nay
+  function openRanchSheet() {
+    inBattle = true;
+    resetJoy();
+    const today = dstr();
+    const pigs = farmMeta.ranch.pigs;
+    sheetEl.hidden = false;
+    sheetEl.innerHTML = `
+    <div class="pw-sheet" role="dialog" aria-modal="true">
+      <div class="pet-modal-head">
+        <div>
+          <div class="pet-modal-title">🐷 Trang Trại Heo · ${pigs.length}/${RANCH_CAP}</div>
+          <div class="muted small">Cho ăn 1 rau/ngày · đủ ${PIG_FEEDS_TO_ADULT} ngày heo lớn · heo lớn tìm 1 🌰 Nấm cục mỗi ngày</div>
+        </div>
+        <button type="button" class="icon-btn" id="pwSheetX" aria-label="Đóng">✕</button>
+      </div>
+      <div class="pw-pig-list">
+        ${pigs.length ? pigs.map((pig) => {
+          const adult = pigIsAdult(pig);
+          const fed = pig.lastFed === today;
+          const status = adult
+            ? (pig.lastDig === today ? 'Đã tìm nấm hôm nay' : 'Sẵn sàng tìm 🌰 Nấm cục')
+            : `Lớn ${Math.min(pig.feeds, PIG_FEEDS_TO_ADULT)}/${PIG_FEEDS_TO_ADULT} ngày${fed ? ' · đã no hôm nay' : ' · đang đói'}`;
+          return `<div class="pw-pig">
+            <div class="pw-pig-ico">${adult ? '🐖' : '🐷'}</div>
+            <div class="grow" style="min-width:0">
+              <b>${esc(pig.name)}</b> <span class="muted small">· ${esc(kindOf(pig.kind).name)}</span>
+              <div class="muted small">${status}</div>
+              ${adult ? '' : `<div class="pw-pbar"><i style="width:${Math.round((pig.feeds / PIG_FEEDS_TO_ADULT) * 100)}%"></i></div>`}
+            </div>
+          </div>`;
+        }).join('') : '<div class="muted" style="text-align:center;padding:14px 6px">Chuồng còn trống. Đi lên <b>🐗 Đồi Heo Rừng</b> phía Bắc, đuổi theo một chú heo rồi bấm <b>Bắt</b> và trả lời đúng 1 câu từ vựng.</div>'}
+      </div>
+      <div class="muted small" style="margin-top:10px;text-align:center">Mỗi ngày bắt tối đa ${MAX_PIG_CATCH_PER_DAY} con. Nấm cục dùng để nấu 🍲 Súp Nấm Cục ở Bàn Chế Biến.</div>
+    </div>`;
+    sheetEl.querySelector('#pwSheetX').onclick = closeSheet;
+    sheetEl.onclick = (e) => { if (e.target === sheetEl) closeSheet(); };
+  }
+
+  // ============================================================
+  // MODAL TRẠM LINH THÚ & 3 NHIỆM VỤ THẢO NGUYÊN (PHASE 27C)
+  // ============================================================
+  async function openHealStation() {
+    if (inBattle && sheetEl.hidden) return;
+    inBattle = true;
+    resetJoy();
+    const today = dstr();
+    const canHeal = farmMeta.healDay !== today;
+    sheetEl.hidden = false;
+    sheetEl.innerHTML = `
+    <div class="pw-sheet" role="dialog" aria-modal="true">
+      <div class="pet-modal-head">
+        <div>
+          <div class="pet-modal-title">🏥 Trạm Linh Thú &amp; Nhiệm Vụ Thảo Nguyên</div>
+          <div class="muted small">Chăm sóc miễn phí mỗi ngày &amp; nhận hạt giống hiếm</div>
+        </div>
+        <button type="button" class="icon-btn" id="pwSheetX" aria-label="Đóng">✕</button>
+      </div>
+      <div class="pw-heal-box">
+        <div>
+          <b>💖 Thăm khám &amp; Hồi phục hằng ngày</b>
+          <div class="muted small">Tăng +15 Vui vẻ &amp; +15 Thiện cảm cho Linh Thú đang đồng hành (miễn phí 1 lần/ngày).</div>
+        </div>
+        <button type="button" class="btn small ${canHeal ? 'primary' : ''}" id="pwDoHeal" ${canHeal ? '' : 'disabled'}>${canHeal ? '✨ Hồi phục' : '✓ Đã khám'}</button>
+      </div>
+      <div class="section" style="margin:12px 0 6px">🌿 Nhiệm vụ Thảo Nguyên hôm nay</div>
+      <div class="pw-rec-list">
+        ${MEADOW_QUESTS.map((mq) => {
+          const val = Math.min(mq.need, farmMeta[mq.key] || 0);
+          const claimed = (farmMeta.claimedQuests || []).includes(mq.id);
+          const ready = val >= mq.need && !claimed;
+          const seed = FARM_SEEDS[mq.rewardSeed];
+          return `<div class="pw-rec ${ready ? 'can' : ''}">
+            <div class="pw-rec-ico">${mq.em}</div>
+            <div class="grow" style="min-width:0">
+              <b>${esc(mq.title)} (${val}/${mq.need})</b>
+              <div class="muted small">Thưởng: ${seed?.em || '🌱'} +${mq.rewardQty} ${esc(seed?.name || '')} · +${mq.petExp} Pet EXP</div>
+            </div>
+            <button type="button" class="btn small ${ready ? 'primary' : ''}" data-mq="${mq.id}" ${ready ? '' : 'disabled'}>${claimed ? '✓ Xong' : ready ? '🎁 Nhận' : `${val}/${mq.need}`}</button>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+    sheetEl.querySelector('#pwSheetX').onclick = closeSheet;
+    sheetEl.onclick = (e) => { if (e.target === sheetEl) closeSheet(); };
+    const hb = sheetEl.querySelector('#pwDoHeal');
+    if (hb && canHeal) {
+      hb.onclick = async () => {
+        const st = await getPetState();
+        const p = st.slots[st.activeIdx];
+        if (p && !p.dead) {
+          p.mood = Math.min(100, (p.mood || 50) + 15);
+          p.affection = Math.min(100, (p.affection || 50) + 15);
+          await setMeta('spiritPets', st);
+        }
+        farmMeta.healDay = today;
+        await saveFarmMeta();
+        haptic?.(16);
+        toast('💖 Linh Thú đã được thăm khám: +15 Vui vẻ & +15 Thiện cảm!', 2800);
+        openHealStation();
+      };
+    }
+    sheetEl.querySelectorAll('[data-mq]').forEach((b) => {
+      b.onclick = async () => {
+        const mq = MEADOW_QUESTS.find((x) => x.id === b.dataset.mq);
+        if (!mq || (farmMeta.claimedQuests || []).includes(mq.id)) return;
+        farmMeta.claimedQuests = [...(farmMeta.claimedQuests || []), mq.id];
+        farmMeta.seeds[mq.rewardSeed] = (farmMeta.seeds[mq.rewardSeed] || 0) + mq.rewardQty;
+        await awardActivePetExp(mq.petExp);
+        await saveFarmMeta();
+        haptic?.(20);
+        toast(`🎁 Đã nhận +${mq.rewardQty} ${FARM_SEEDS[mq.rewardSeed]?.name || 'hạt giống'} & +${mq.petExp} Pet EXP!`, 3000);
+        openHealStation();
+      };
+    });
+  }
+
+  // Nút HUD
+  root.querySelector('#pwBack').onclick = () => {
+    stopPetWorld();
+    ctx.goBack?.();
+  };
+  // Chuyển nhanh chế độ ánh sáng: ☀️ Ban ngày tươi sáng ↔ ✨ Starglade huyền ảo phát sáng
+  let worldMode = 'day';
+  const applyWorldTheme = (mode) => {
+    worldMode = mode;
+    const isSg = mode === 'starglade';
+    scene.background.setHex(isSg ? 0x0b1924 : DAY.sky);
+    scene.fog.color.setHex(isSg ? 0x0d212e : DAY.fog);
+    hemi.color.setHex(isSg ? 0x67e8f9 : DAY.hemiSky);
+    hemi.groundColor.setHex(isSg ? 0x0f292e : DAY.hemiGround);
+    hemi.intensity = isSg ? 0.78 : DAY.hemiI;
+    sun.color.setHex(isSg ? 0xa5f3fc : DAY.sun);
+    sun.intensity = isSg ? 0.85 : DAY.sunI;
+    meadow.retexture(mode);
+    pathMat.map = makeStonePathTex(mode);
+    pathMat.needsUpdate = true;
+    sgDecor?.setMode(mode);
+  };
+  const themeBtn = root.querySelector('#pwThemeBtn');
+  if (themeBtn) {
+    themeBtn.onclick = () => {
+      const next = worldMode === 'day' ? 'starglade' : 'day';
+      applyWorldTheme(next);
+      themeBtn.textContent = next === 'starglade' ? '☀️' : '🌙';
+      themeBtn.setAttribute('aria-label', next === 'starglade' ? 'Chuyển sang ban ngày' : 'Chuyển sang Starglade (ban đêm)');
+      haptic?.(12);
+    };
+  }
+
+  // Chế độ góc nhìn Camera (Rộng / Toàn cảnh / Cận cảnh) tối ưu cho màn hình dọc 9:16
+  const CAM_PRESETS = [
+    { label: '🔭 Rộng',      y: 21.5, dz: 18.8, lookZ: 2.2 },
+    { label: '🔭 Toàn cảnh', y: 27.5, dz: 23.5, lookZ: 2.0 },
+    { label: '🔭 Cận cảnh',  y: 13.8, dz: 11.4, lookZ: 1.6 },
+  ];
+  let camIdx = 0;
+  const camBtn = root.querySelector('#pwCamBtn');
+  if (camBtn) {
+    camBtn.onclick = () => {
+      camIdx = (camIdx + 1) % CAM_PRESETS.length;
+      camBtn.setAttribute('aria-label', `Đổi góc nhìn: ${CAM_PRESETS[camIdx].label.replace('🔭 ', '')}`);
+      toast(CAM_PRESETS[camIdx].label, 1200);
+      haptic?.(10);
+    };
+  }
+  // ============================================================
+  // v1.82.0: ĐI NHANH GIỮA CÁC VÙNG (thanh dưới) — màn mờ 0.3 s rồi đặt nhân vật tại cổng vùng
+  // ============================================================
+  const fadeEl = root.querySelector('#pwFade');
+  const placeHero = (x, z) => {
+    heroActor.group.position.set(x, 0, z);
+    if (hero3d) hero3d.obj.position.set(x, 0, z);
+    if (pet3d) pet3d.obj.position.set(x - 1.5, 0, z + 0.9);
+    if (petActor) petActor.group.position.set(x - 1.5, 0, z + 0.9);
+    const cp = CAM_PRESETS[camIdx];
+    camera.position.set(x, cp.y, z + cp.dz);
+  };
+  let traveling = false;
+  async function travelTo(x, z, msg) {
+    if (inBattle || traveling) return;
+    traveling = true;
+    resetJoy();
+    fadeEl.classList.add('on');
+    await new Promise((r) => setTimeout(r, 300));
+    placeHero(x, z);
+    ctxKey = null;
+    fadeEl.classList.remove('on');
+    traveling = false;
+    if (msg) toast(msg, 2200);
+  }
+  const TRAVEL = {
+    farm: () => travelTo(FARM_FIELD.x - 5.4, FARM_FIELD.z + 0.6, '🌾 Nông Trại Nắng · đi tới luống rồi bấm nút tròn'),
+    ranch: () => travelTo(RANCH_PEN.x + 1.6, -3.2, '🐷 Trang Trại Heo · Đồi Heo Rừng ở ngay phía Bắc'),
+    heal: () => travelTo(0, 1.4),
+    hunt: () => {
+      const curZ = detectGrassZone(heroActor.group.position.x, heroActor.group.position.z);
+      if (curZ && !inBattle) return startWildBattle(curZ);
+      return travelTo(GRASS_ZONES[0].x + 2, GRASS_ZONES[0].z + 1.5, '🌿 Đi vài bước trong bụi cỏ để gặp Linh Thú');
+    },
+    pvp: () => travelTo(PVP_GATE.x, PVP_GATE.z - 2.6),
+  };
+  const openPvp = () => {
+    if (inBattle) return;
+    stopPetWorld();
+    ctx.onOpenPvp?.();
+  };
+  root.querySelectorAll('.pw-dock-btn').forEach((b) => {
+    b.onclick = () => { haptic?.(10); TRAVEL[b.dataset.region]?.(); };
+  });
+  root.querySelector('#pwSeedPill').onclick = () => openFarmSheet('plots');
+
+  // ============================================================
+  // NÚT HÀNH ĐỘNG THEO CHỖ ĐANG ĐỨNG + DÒNG CHỮ KHU VỰC
+  // ============================================================
+  const ctxBtn = root.querySelector('#pwCtxBtn');
+  const ctxIcEl = root.querySelector('#pwCtxIc');
+  const ctxTEl = root.querySelector('#pwCtxT');
+  const dockBtns = [...root.querySelectorAll('.pw-dock-btn')];
+  let ctxKey = null;
+  let ctxAct = null;
+  let ctxCheckAt = 0;
+  let ringTarget = null; // { x, z, s }
+  let workUntil = 0;
+  let busy = false;
+
+  const pickSeed = () => {
+    if ((farmMeta.seeds[farmMeta.selSeed] || 0) > 0) return farmMeta.selSeed;
+    return Object.keys(FARM_SEEDS).find((id) => (farmMeta.seeds[id] || 0) > 0) || null;
+  };
+  // Quay người về phía luống + vung tay làm việc 0.45 s
+  async function heroWork(x, z) {
+    const hx = heroActor.group.position.x;
+    const hz = heroActor.group.position.z;
+    heroYaw = Math.atan2(x - hx, z - hz);
+    if (hero3d) { hero3d.obj.rotation.y = heroYaw; hero3d.play('Work'); }
+    workUntil = performance.now() + 450;
+    await new Promise((r) => setTimeout(r, 450));
+  }
+  const runAction = (fn) => async () => {
+    if (busy) return;
+    busy = true;
+    try { await fn(); } finally { busy = false; ctxKey = null; }
+  };
+
+  async function doPlot(idx, step) {
+    const pv = plotVisuals[idx];
+    if (step === 'till') {
+      await heroWork(pv.x, pv.z);
+      const r = tillPlot(farmMeta, idx);
+      if (!r.ok) return toast(r.reason, 2000);
+      burst(pv.x, pv.z, 0x7a4f2e, 16);
+    } else if (step === 'sow') {
+      const seedId = pickSeed();
+      if (!seedId) return toast('Hết hạt giống. Thắng trận ở Bụi Cỏ để nhận thêm hạt!', 2600);
+      await heroWork(pv.x, pv.z);
+      const r = sowPlot(farmMeta, idx, seedId, { slots: (await getPetState()).slots });
+      if (!r.ok) return toast(r.reason, 2200);
+      burst(pv.x, pv.z, 0xf3e1b6, 8, 1.8);
+    } else if (step === 'water') {
+      await heroWork(pv.x, pv.z);
+      const r = waterPlot(farmMeta, idx);
+      if (!r.ok) return toast(r.reason, 2000);
+      burst(pv.x, pv.z, 0x60a5fa, 18, 2.2);
+      toast(`💧 Đã tưới · chín sau ${fmtLeft(r.leftMs)}`, 1800);
+    } else if (step === 'boost') {
+      return boostPlotQuiz(idx);
+    } else if (step === 'harvest') {
+      await heroWork(pv.x, pv.z);
+      const r = harvestPlot(farmMeta, idx, { slots: (await getPetState()).slots });
+      if (!r.ok) return toast(r.reason, 2000);
+      await awardActivePetExp(r.petExp);
+      burst(pv.x, pv.z, 0xfacc15, 16, 3.6);
+      toast(`${cropInfo(r.seedId).em} +${r.qty}${r.doubled ? ' (x2 nhờ hệ Thảo)' : ''} · +${r.petExp} EXP Linh Thú`, 2600);
+    }
+    await saveFarmMeta();
+    syncPlots3d();
+    haptic?.(12);
+  }
+
+  function tryCatchPig(p) {
+    const can = canCatchPig(farmMeta);
+    if (!can.ok) { toast(can.reason, 2400); return; }
+    p.stun = 999;
+    openQuizSheet({
+      title: '🐷 Bắt heo rừng', tag: 'Trả lời đúng để bắt', count: 1,
+      onFinish: async (okCnt) => {
+        if (okCnt >= 1) {
+          const r = catchPig(farmMeta, p.kind);
+          if (!r.ok) { p.stun = 0; return toast(r.reason, 2200); }
+          scene.remove(p.model.obj);
+          wildPigs.splice(wildPigs.indexOf(p), 1);
+          await saveFarmMeta();
+          syncPenPigs();
+          syncPlots3d();
+          burst(p.x, p.z, 0xf9a8d4, 16, 3);
+          toast(`🐷 Bắt được ${r.pig.name}! Đã đưa về chuồng ở Trang Trại Heo`, 2800);
+        } else {
+          p.stun = 0;
+          p.bolt = 1.6;
+          toast('Heo vùng chạy mất! Đuổi theo rồi thử lại nhé', 2200);
+        }
+        ctxKey = null;
+      },
+    });
+  }
+
+  async function doRanch(kind) {
+    const today = dstr();
+    if (kind === 'dig') {
+      let n = 0;
+      farmMeta.ranch.pigs.forEach((_, i) => { if (digTruffle(farmMeta, i, today).ok) n++; });
+      for (const pp of penPigs) burst(pp.model.obj.position.x, pp.model.obj.position.z, 0x8b5a2b, 6, 2);
+      toast(`🌰 Heo ủi đất tìm được ${n} Nấm cục! Nấu Súp Nấm Cục ở Bàn Chế Biến`, 2600);
+    } else if (kind === 'feed') {
+      let n = 0; let grew = 0;
+      farmMeta.ranch.pigs.forEach((_, i) => { const r = feedPig(farmMeta, i, today); if (r.ok) { n++; if (r.grewUp) grew++; } });
+      toast(n ? `🥕 Đã cho ${n} con ăn${grew ? ` · ${grew} con đã lớn!` : ''}` : 'Không đủ rau củ để cho ăn.', 2600);
+    }
+    await saveFarmMeta();
+    syncPenPigs();
+    syncPlots3d();
+    haptic?.(12);
+  }
+
+  const inRect = (x, z, cx, cz, hw, hd) => Math.abs(x - cx) <= hw && Math.abs(z - cz) <= hd;
+  function regionOf(x, z) {
+    if (x > 20) return 'farm';
+    if (x < -20) return 'ranch';
+    return 'village';
+  }
+  function updateContext(x, z) {
+    const now = Date.now();
+    const zone = detectGrassZone(x, z);
+    const region = regionOf(x, z);
+    let key = `none:${region}`; let ic = ''; let label = ''; let act = null; let dockOn = region === 'village' ? '' : region;
+    let banner = region === 'farm' ? '🌾 Nông Trại Nắng · Đi tới một luống để làm việc'
+      : region === 'ranch' ? '🐷 Trang Trại Heo · Bắt heo ở Đồi Heo Rừng, nuôi trong chuồng'
+        : '🏡 Làng Thảo Nguyên · Đông: Nông trại · Tây: Trang trại heo';
+    ringTarget = null;
+
+    // Luống gần nhất trên ruộng
+    let plotIdx = -1; let plotD = 1.5;
+    if (region === 'farm') {
+      plotVisuals.forEach((pv, i) => { const d = Math.hypot(x - pv.x, z - pv.z); if (d < plotD) { plotD = d; plotIdx = i; } });
+    }
+    // Heo rừng gần nhất
+    let pig = null; let pigD = 2.0;
+    for (const p of wildPigs) { const d = Math.hypot(x - p.x, z - p.z); if (d < pigD) { pigD = d; pig = p; } }
+    const inField = Math.hypot(x - PIG_FIELD.x, z - PIG_FIELD.z) < PIG_FIELD.r + 1;
+    const nearPen = inRect(x, z, RANCH_PEN.x, RANCH_PEN.z, RANCH_PEN.hw + 0.4, RANCH_PEN.hd + 0.4)
+      || Math.hypot(x - RANCH_PEN.x, z - (RANCH_PEN.z - RANCH_PEN.hd)) < 2.2;
+
+    if (zone) {
+      key = `hunt:${zone.id}`; ic = '🌿'; label = 'Tìm thú'; dockOn = 'hunt';
+      banner = `${zone.em} ${zone.name} (${zone.band}) · Đang rình Linh Thú hoang dã…`;
+      act = () => startWildBattle(zone);
+    } else if (plotIdx >= 0) {
+      const pl = farmMeta.plots[plotIdx];
+      const st = plotStatus(pl, now);
+      const step = nextPlotStep(pl, now);
+      const pv = plotVisuals[plotIdx];
+      ringTarget = { x: pv.x, z: pv.z, s: 1 };
+      const seedId = pickSeed();
+      const L = {
+        till: ['⛏️', 'Cuốc đất', `Luống ${plotIdx + 1} · Cỏ mọc — cuốc đất để gieo hạt`],
+        sow: ['🌱', seedId ? `Gieo ${cropInfo(seedId).em}` : 'Hết hạt', seedId ? `Luống ${plotIdx + 1} · Đất tơi — gieo ${FARM_SEEDS[seedId].name} (còn ${farmMeta.seeds[seedId]}) · chạm 🌱 trên cùng để đổi hạt` : 'Hết hạt giống · thắng trận ở Bụi Cỏ để nhận thêm'],
+        water: ['💧', 'Tưới', `Luống ${plotIdx + 1} · Đã gieo — tưới nước để cây bắt đầu lớn`],
+        boost: ['📖', 'Bón phân', st.seed ? `${st.seed.em} ${CROP_STAGES[st.stage]} · chín sau ${fmtLeft(st.leftMs)} · bón phân (2 câu) để lớn nhanh` : ''],
+        harvest: ['🧺', 'Thu', st.seed ? `${st.seed.em} Luống ${plotIdx + 1} đã chín · thu hoạch!` : ''],
+      }[step];
+      key = `plot:${plotIdx}:${step}:${seedId}`; ic = L[0]; label = L[1]; banner = L[2];
+      act = runAction(() => doPlot(plotIdx, step));
+    } else if (Math.hypot(x - COOK_SPOT.x, z - COOK_SPOT.z) < 3) {
+      key = 'cook'; ic = '🍳'; label = 'Nấu ăn';
+      banner = '🍳 Bàn Chế Biến · Nấu rau và nấm cục thành đồ ăn Linh Thú';
+      act = () => openFarmSheet('cook');
+    } else if (pig) {
+      ringTarget = { x: pig.x, z: pig.z, s: 0.8 };
+      key = 'pig'; ic = '🐷'; label = 'Bắt'; dockOn = 'ranch';
+      banner = `🐗 Áp sát rồi! Bấm Bắt và trả lời đúng 1 câu · chuồng ${farmMeta.ranch.pigs.length}/${RANCH_CAP}`;
+      act = () => tryCatchPig(pig);
+    } else if (inField) {
+      dockOn = 'ranch';
+      key = 'field';
+      banner = wildPigs.length
+        ? `🐗 Đồi Heo Rừng · Còn ${wildPigs.length} con · đuổi dồn heo vào góc để áp sát`
+        : '🐗 Hôm nay đã bắt đủ heo · mai heo rừng lại về';
+    } else if (nearPen) {
+      const todo = ranchTodo(farmMeta, dstr());
+      dockOn = 'ranch';
+      if (todo.dig > 0) { key = `pen:dig:${todo.dig}`; ic = '🌰'; label = `Nhặt nấm`; banner = `🌰 ${todo.dig} con heo lớn đã ủi ra Nấm cục`; act = runAction(() => doRanch('dig')); }
+      else if (todo.canFeed) { key = `pen:feed:${todo.hungry}`; ic = '🥕'; label = 'Cho ăn'; banner = `🐷 ${todo.hungry} con đang đói · mỗi con ăn 1 rau củ`; act = runAction(() => doRanch('feed')); }
+      else { key = 'pen:view'; ic = '🐷'; label = 'Chuồng'; banner = farmMeta.ranch.pigs.length ? `🐷 Chuồng ${farmMeta.ranch.pigs.length}/${RANCH_CAP} · ${todo.hungry ? 'cần rau củ để cho ăn' : 'heo đã no hôm nay'}` : '🐷 Chuồng trống · lên Đồi Heo Rừng phía Bắc để bắt heo'; act = () => openRanchSheet(); }
+    } else if (Math.hypot(x, z + 1.2) < 3.8) {
+      key = 'heal'; ic = '💖'; label = 'Khám'; dockOn = 'heal';
+      banner = '🏥 Trạm Linh Thú · Khám cho Linh Thú, nhận nhiệm vụ Thảo Nguyên';
+      act = () => openHealStation();
+    } else if (Math.hypot(x - PVP_GATE.x, z - (PVP_GATE.z - 0.8)) < 3.4) {
+      key = 'pvp'; ic = '⚔️'; label = 'Đấu'; dockOn = 'pvp';
+      banner = '⚔️ Cổng Đấu · Thách đấu Linh Thú với bạn bè';
+      act = openPvp;
+    }
+    ctxAct = act;
+    zoneBanner.textContent = banner;
+    for (const b of dockBtns) b.classList.toggle('on', b.dataset.region === dockOn);
+    if (key === ctxKey) return;
+    ctxKey = key;
+    ctxBtn.hidden = !act;
+    if (act) {
+      ctxIcEl.textContent = ic;
+      ctxTEl.textContent = label;
+      ctxBtn.classList.remove('pop'); void ctxBtn.offsetWidth; ctxBtn.classList.add('pop');
+    }
+  }
+  ctxBtn.onclick = () => { if (!inBattle && !busy && ctxAct) { haptic?.(14); ctxAct(); } };
+
+  // Biển tên: chỉ hiện trong ~15 m quanh nhân vật, mờ dần ở rìa, không đè nhau, không nằm dưới thanh HUD
+  const _lv = new THREE.Vector3();
+  function updateLabels(dt) {
+    const hx = heroActor.group.position.x;
+    const hz = heroActor.group.position.z;
+    const taken = [];
+    const order = labels.map((sp) => ({ sp, d: Math.hypot(sp.position.x - hx, sp.position.z - hz) }))
+      .sort((a, b) => a.d - b.d);
+    for (const { sp, d } of order) {
+      let want = d < 12 ? 1 : d < 15 ? (15 - d) / 3 : 0;
+      if (want > 0) {
+        _lv.copy(sp.position).project(camera);
+        const cx = ((_lv.x + 1) / 2) * viewW;
+        const cy = ((1 - _lv.y) / 2) * viewH;
+        const w = LABEL_PX * sp.userData.label.aspect;
+        const r = { l: cx - w / 2 - 4, r: cx + w / 2 + 4, t: cy - LABEL_PX / 2 - 3, b: cy + LABEL_PX / 2 + 3 };
+        if (_lv.z > 1 || cy < 96 || cy > viewH - 200 || r.l < 2 || r.r > viewW - 2) want = 0;
+        else if (taken.some((o) => r.l < o.r && r.r > o.l && r.t < o.b && r.b > o.t)) want = 0;
+        else taken.push(r);
+      }
+      const L = sp.userData.label;
+      L.alpha += (want - L.alpha) * Math.min(1, dt * 8);
+      sp.material.opacity = L.alpha;
+      sp.visible = L.alpha > 0.02;
+    }
+  }
+
+  // ============================================================
+  // VÒNG LẶP 60FPS (DI CHUYỂN + LINH THÚ CHẠY THEO + CỎ RUNG GIÓ)
+  // ============================================================
+  let rafId = 0;
+  let lastT = performance.now();
+  let walkPhase = 0;
+  let plotSyncAt = 0;
+  let stopped = false;
+
+  const SPEED = 7.4;
+  const BOUNDS = WORLD_BOUNDS;
+
+  function loop(now) {
+    if (stopped) return;
+    rafId = requestAnimationFrame(loop);
+    const dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+
+    if (!inBattle) {
+      let mx = joy.x;
+      let mz = joy.y;
+      if (keys.KeyA || keys.ArrowLeft) mx -= 1;
+      if (keys.KeyD || keys.ArrowRight) mx += 1;
+      if (keys.KeyW || keys.ArrowUp) mz -= 1;
+      if (keys.KeyS || keys.ArrowDown) mz += 1;
+      const mag = Math.hypot(mx, mz);
+      if (mag > 0.08) {
+        const nx = (mx / Math.max(1, mag)) * SPEED * dt;
+        const nz = (mz / Math.max(1, mag)) * SPEED * dt;
+        let tx = Math.max(BOUNDS.minX, Math.min(BOUNDS.maxX, heroActor.group.position.x + nx));
+        let tz = Math.max(BOUNDS.minZ, Math.min(BOUNDS.maxZ, heroActor.group.position.z + nz));
+        // Va chạm mềm với vật cản
+        for (const o of obstacles) {
+          const dx = tx - o.x; const dz = tz - o.z;
+          const d = Math.hypot(dx, dz);
+          if (d < o.r + 0.7 && d > 0.001) {
+            tx = o.x + (dx / d) * (o.r + 0.7);
+            tz = o.z + (dz / d) * (o.r + 0.7);
+          }
+        }
+        const moved = Math.hypot(tx - heroActor.group.position.x, tz - heroActor.group.position.z);
+        heroActor.group.position.x = tx;
+        heroActor.group.position.z = tz;
+        heroActor.setFlip(nx);
+        walkPhase += dt * 11;
+        heroActor.sprite.position.y = heroActor.size * 0.48 + Math.abs(Math.sin(walkPhase)) * 0.24;
+
+        // Cập nhật vị trí, xoay hướng & hoạt ảnh tay chân chạy mượt cho Chiến binh Low-Poly 3D
+        if (hero3d) {
+          hero3d.obj.position.set(tx, 0, tz);
+          const targetYaw = Math.atan2(nx, nz);
+          let diff = targetYaw - heroYaw;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          heroYaw += diff * Math.min(1, dt * 14);
+          hero3d.obj.rotation.y = heroYaw;
+          const spd = moved / Math.max(0.001, dt);
+          if (spd > 3.2) hero3d.play('Running_A', { speed: Math.min(1.5, spd / 5.2) });
+          else hero3d.play('Walking_A', { speed: 1.0 });
+        }
+
+        // Kiểm tra đi trong Bãi Cỏ Cao → kích hoạt đụng độ
+        const z = detectGrassZone(tx, tz);
+        if (z) {
+          grassDist += moved;
+          if (grassDist >= 4.4) {
+            grassDist = 0;
+            startWildBattle(z);
+          }
+        }
+      } else {
+        heroActor.sprite.position.y += (heroActor.size * 0.48 - heroActor.sprite.position.y) * Math.min(1, dt * 10);
+        if (hero3d) hero3d.play(performance.now() < workUntil ? 'Work' : 'Idle');
+      }
+
+      // Cập nhật xương hoạt ảnh cho Hero 3D & 3 NPC làng (vẫy chào khi lại gần)
+      if (hero3d) hero3d.update(dt);
+      const hx = heroActor.group.position.x;
+      const hz = heroActor.group.position.z;
+      for (const n of npcs) {
+        n.act.update(dt);
+        const nd = Math.hypot(hx - n.x, hz - n.z);
+        if (nd < 3.4 && !n._greeted) {
+          n._greeted = true;
+          n.act.play('Cheer', { once: true, then: () => n.act.play('Idle') });
+        } else if (nd > 5.0) {
+          n._greeted = false;
+        }
+      }
+
+      // Linh Thú đồng hành chạy lon ton theo sau nhân vật (3D thật hoặc sprite 2.5D)
+      if (petActor || pet3d) {
+        const curPos = pet3d ? pet3d.obj.position : petActor.group.position;
+        const dx = heroActor.group.position.x - curPos.x;
+        const dz = heroActor.group.position.z - curPos.z;
+        const dist = Math.hypot(dx, dz);
+        let petMoving = false;
+        if (dist > 1.85) {
+          petMoving = true;
+          const step = Math.min(dist - 1.65, SPEED * 0.96 * dt);
+          curPos.x += (dx / dist) * step;
+          curPos.z += (dz / dist) * step;
+          if (pet3d) pet3d.obj.rotation.y = Math.atan2(dx, dz);
+          if (petActor) {
+            petActor.group.position.set(curPos.x, 0, curPos.z);
+            petActor.setFlip(dx);
+            petActor.sprite.position.y = petActor.size * 0.48 + Math.abs(Math.sin(now * 0.013)) * 0.26;
+          }
+        } else if (petActor) {
+          petActor.sprite.position.y = petActor.size * 0.48 + Math.sin(now * 0.004) * 0.07;
+        }
+        if (pet3d) pet3d.update(dt, petMoving);
+      }
+
+      // 3 Linh Thú 3D tiêu biểu dạo chơi quanh quảng trường
+      for (const rp of roamPets3d) {
+        const t = now * 0.00075 + rp.phase;
+        const nx = rp.homeX + Math.cos(t) * rp.r;
+        const nz = rp.homeZ + Math.sin(t * 1.25) * (rp.r * 0.8);
+        const vx = nx - rp.model.obj.position.x;
+        const vz = nz - rp.model.obj.position.z;
+        rp.model.obj.position.set(nx, 0, nz);
+        if (Math.hypot(vx, vz) > 0.001) rp.model.obj.rotation.y = Math.atan2(vx, vz);
+        rp.model.update(dt, true);
+      }
+
+      // Heo rừng: đi lang thang, thấy người lại gần thì chạy trốn (chậm hơn người) trong phạm vi Đồi Heo Rừng
+      for (const p of wildPigs) {
+        const dxh = p.x - heroActor.group.position.x;
+        const dzh = p.z - heroActor.group.position.z;
+        const dh = Math.hypot(dxh, dzh);
+        let vx = 0; let vz = 0; let spd = 0;
+        if (p.stun > 0) {
+          p.stun -= dt;
+        } else if (p.bolt > 0 || dh < 5.2) {
+          p.bolt = Math.max(0, p.bolt - dt);
+          spd = p.bolt > 0 ? 8.2 : 4.5;
+          const wob = Math.sin(now * 0.004 + p.x) * 0.55;
+          vx = dxh / (dh || 1) + wob * (dzh / (dh || 1));
+          vz = dzh / (dh || 1) - wob * (dxh / (dh || 1));
+        } else {
+          p.wait -= dt;
+          if (p.wait <= 0) {
+            const a = Math.random() * Math.PI * 2;
+            const r = Math.random() * PIG_FIELD.r * 0.8;
+            p.tx = PIG_FIELD.x + Math.cos(a) * r; p.tz = PIG_FIELD.z + Math.sin(a) * r;
+            p.wait = 2.5 + Math.random() * 3;
+          }
+          const dx = p.tx - p.x; const dz = p.tz - p.z;
+          if (Math.hypot(dx, dz) > 0.3) { vx = dx; vz = dz; spd = 1.3; }
+        }
+        const vm = Math.hypot(vx, vz);
+        if (vm > 0.001 && spd > 0) {
+          p.x += (vx / vm) * spd * dt;
+          p.z += (vz / vm) * spd * dt;
+          p.model.obj.rotation.y = Math.atan2(vx, vz);
+        }
+        // Không ra khỏi đồi: chạm mép thì bị dồn lại (người chơi dồn heo vào góc để bắt)
+        const fx = p.x - PIG_FIELD.x; const fz = p.z - PIG_FIELD.z; const fd = Math.hypot(fx, fz);
+        if (fd > PIG_FIELD.r) { p.x = PIG_FIELD.x + (fx / fd) * PIG_FIELD.r; p.z = PIG_FIELD.z + (fz / fd) * PIG_FIELD.r; }
+        p.model.obj.position.set(p.x, 0, p.z);
+        p.model.update(dt, vm > 0.001 ? spd : 0);
+      }
+      // Heo nuôi dạo quanh chuồng
+      for (const pp of penPigs) {
+        pp.wait -= dt;
+        if (pp.wait <= 0) {
+          pp.tx = RANCH_PEN.x + (Math.random() * 2 - 1) * (RANCH_PEN.hw - 1);
+          pp.tz = RANCH_PEN.z + (Math.random() * 2 - 1) * (RANCH_PEN.hd - 1);
+          pp.wait = 3 + Math.random() * 4;
+        }
+        const dx = pp.tx - pp.x; const dz = pp.tz - pp.z; const d = Math.hypot(dx, dz);
+        let spd = 0;
+        if (d > 0.2) {
+          spd = 0.9;
+          pp.x += (dx / d) * spd * dt; pp.z += (dz / d) * spd * dt;
+          pp.model.obj.rotation.y = Math.atan2(dx, dz);
+        }
+        pp.model.obj.position.set(pp.x, 0, pp.z);
+        pp.model.update(dt, spd);
+      }
+
+      // Linh Thú trong làng đi dạo nhẹ nhàng
+      for (const rp of roamPets) {
+        const t = now * 0.0006 + rp.phase;
+        const nx = rp.homeX + Math.cos(t) * 1.6;
+        const nz = rp.homeZ + Math.sin(t * 1.3) * 1.2;
+        rp.actor.setFlip(nx - rp.actor.group.position.x);
+        rp.actor.group.position.x = nx;
+        rp.actor.group.position.z = nz;
+        rp.actor.sprite.position.y = rp.actor.size * 0.48 + Math.abs(Math.sin(now * 0.006 + rp.phase)) * 0.14;
+      }
+    }
+
+    // Cỏ 2.5D rung rinh trong gió + rạp nhẹ theo bước chân nhân vật + mây 3D trôi + rau chín nhún nhảy
+    const wt = now * 0.003;
+    for (const cl of clouds) {
+      cl.mesh.position.x += cl.spd * dt;
+      if (cl.mesh.position.x > 50) cl.mesh.position.x = -50;
+    }
+    const phx = heroActor.group.position.x;
+    const phz = heroActor.group.position.z;
+    for (const g of grassTufts) {
+      const dist = Math.hypot(phx - g.baseX, phz - g.baseZ);
+      const bend = dist < 1.6 ? (1 - dist / 1.6) * 0.55 : 0;
+      g.mesh.rotation.z = Math.sin(wt + g.phase) * 0.1 + bend * (phx < g.baseX ? -1 : 1);
+      g.mesh.rotation.x = bend * (phz < g.baseZ ? 1 : -1) * 0.6;
+    }
+    for (const pv of plotVisuals) {
+      pv.plantGroup.position.y = pv.isReady ? 0.22 + Math.abs(Math.sin(wt * 1.4)) * 0.08 : 0.22;
+    }
+    // Hạt hiệu ứng làm việc
+    for (let i = bursts.length - 1; i >= 0; i--) {
+      const q = bursts[i];
+      q.life -= dt;
+      q.vy -= 9 * dt;
+      q.b.position.x += q.vx * dt; q.b.position.y = Math.max(0.05, q.b.position.y + q.vy * dt); q.b.position.z += q.vz * dt;
+      if (q.life <= 0) { scene.remove(q.b); bursts.splice(i, 1); }
+    }
+    // Vòng sáng chỉ mục tiêu đang nhắm
+    if (ringTarget && !inBattle) {
+      targetRing.visible = true;
+      targetRing.position.set(ringTarget.x, 0.3, ringTarget.z);
+      targetRing.scale.setScalar(ringTarget.s * (1 + Math.sin(now * 0.006) * 0.05));
+    } else {
+      targetRing.visible = false;
+    }
+    // Nắng & bóng đổ đi theo nhân vật (bản đồ rộng hơn vùng bóng 52 m)
+    sun.position.set(phx - 15, 24, phz + 16);
+    sun.target.position.set(phx, 0, phz);
+    sun.target.updateMatrixWorld();
+    for (const w of waterMeshes) {
+      w.position.y = 0.03 + Math.sin(wt * 0.8) * 0.025;
+    }
+    if (sgDecor?.fireflies) {
+      for (const f of sgDecor.fireflies) {
+        f.sp.position.y = f.by + Math.sin(wt * 1.1 + f.phase) * 0.42;
+        f.sp.position.x = f.bx + Math.cos(wt * 0.6 + f.phase) * 0.55;
+      }
+    }
+
+    // Camera góc 3/4 rộng rãi chuẩn màn dọc 9:16 (chuyển đổi mượt giữa Rộng / Toàn cảnh / Cận cảnh)
+    const cp = CAM_PRESETS[camIdx];
+    const camTx = heroActor.group.position.x;
+    const camTz = heroActor.group.position.z + cp.dz;
+    camera.position.x += (camTx - camera.position.x) * Math.min(1, dt * 6);
+    camera.position.z += (camTz - camera.position.z) * Math.min(1, dt * 6);
+    camera.position.y += (cp.y - camera.position.y) * Math.min(1, dt * 6);
+    camera.lookAt(camera.position.x, 0.5, heroActor.group.position.z - cp.lookZ);
+
+    if (now - plotSyncAt > 3000) { plotSyncAt = now; syncPlots3d(); }
+    if (!inBattle && now - ctxCheckAt > 220) {
+      ctxCheckAt = now;
+      updateContext(heroActor.group.position.x, heroActor.group.position.z);
+    }
+    updateLabels(dt);
+    renderer.render(scene, camera);
+  }
+  rafId = requestAnimationFrame(loop);
+
+  activeCleanup = () => {
+    stopped = true;
+    cancelAnimationFrame(rafId);
+    clearInterval(battleTimer);
+    window.removeEventListener('resize', resize);
+    window.removeEventListener('keydown', onKeyDown);
+    window.removeEventListener('keyup', onKeyUp);
+    renderer.dispose();
+  };
+}

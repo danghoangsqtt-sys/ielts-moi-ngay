@@ -11,6 +11,8 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 6. Gộp vào `main`. Vercel tự triển khai.
 
 ## Đã xong
+- [x] v1.82.0 Thảo Nguyên giai đoạn 2: bản đồ 3 vùng (Làng · Nông Trại Nắng · Trang Trại Heo + Đồi Heo Rừng), trồng trọt trên ruộng 12 luống Cuốc → Gieo → Tưới → Bón phân → Thu, bắt heo bằng câu từ vựng → nuôi 3 ngày → Nấm cục → Súp Nấm Cục, HUD một màu nhấn + thanh đi nhanh 5 vùng. Kiểm thử `tests/phase28.mjs`. **Còn mở:** gom 11 bộ test vào `npm run test:all` (BUG-17).
+- [x] v1.81.0 Thảo Nguyên giai đoạn 1 (`docs/brainstorm/session-2026-12-13-meadow-world-v2.md`): thẻ Linh Thú 4+2 nút, đồng cỏ tới chân trời + rừng bao, màu & ánh sáng tự nhiên, biển tên cỡ cố định, thanh dưới + nút hành động theo chỗ đứng. **Tiếp theo (giai đoạn 2):** làng + 3 vùng nối đường, trồng rau Cuốc → Gieo → Tưới → Thu, đuổi bắt heo + câu hỏi từ vựng rồi nuôi trong chuồng.
 - [x] v1.0 PWA tĩnh, nhập bài JSON, ôn ngắt quãng, game, nghe/đọc, nhắc học .ics
 - [x] v1.1 Giao diện Notion sáng, sửa giọng đọc "IELTS"
 - [x] v1.2 Lặp lại dày, bài tập sau mỗi thẻ, bài tập liên kết, dẫn dắt "Học tiếp", nhân vật và chỉ số, nhiệm vụ tự đánh dấu, luyện phát âm/IPA/nói/viết

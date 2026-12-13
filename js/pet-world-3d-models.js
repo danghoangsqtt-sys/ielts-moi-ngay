@@ -1,0 +1,600 @@
+// ============================================================
+// PET-WORLD-3D-MODELS.JS — Mô hình Low-Poly 3D chuẩn Blender/Unity cho Nhân vật & 3 Linh Thú (v1.79.2)
+// Có khớp xương chuyển động tay chân / tai / đuôi / cánh mượt mà ở 60fps trên điện thoại dọc.
+// ============================================================
+import * as THREE from '../vendor/three/three.module.min.js';
+
+const mat = (color, opts = {}) => new THREE.MeshStandardMaterial({
+  color,
+  roughness: opts.roughness ?? 0.62,
+  metalness: opts.metalness ?? 0.08,
+  emissive: opts.emissive ?? 0x000000,
+  emissiveIntensity: opts.emissiveIntensity ?? 0,
+  flatShading: opts.flat ?? true,
+});
+
+function addShadow(obj) {
+  obj.traverse((c) => {
+    if (c.isMesh) {
+      c.castShadow = true;
+      c.receiveShadow = true;
+    }
+  });
+  return obj;
+}
+
+// ============================================================
+// 1. NHÂN VẬT CHÍNH 3D CHIBI TRAINER (KHỚP TAY CHÂN + ÁO CHOÀNG THEO BẬC)
+// ============================================================
+export function createChibiHero3D({ tier = 0, gender = 'male', profile = 'warrior' } = {}) {
+  const root = new THREE.Group();
+  const bodyPivot = new THREE.Group();
+  root.add(bodyPivot);
+
+  // Bảng màu theo hướng luyện & Bậc IELTS
+  const tunicColors = { warrior: 0xef4444, scholar: 0x3b82f6, speed: 0x10b981, tank: 0xf59e0b };
+  const tunicHex = tunicColors[profile] || 0xef4444;
+  const trimHex = tier >= 7 ? 0xfacc15 : tier >= 4 ? 0x38bdf8 : 0xffffff;
+
+  const mSkin  = mat(0xffd6b3, { roughness: 0.7, flat: false });
+  const mHair  = mat(gender === 'female' ? 0x5c3317 : 0x1e293b);
+  const mTunic = mat(tunicHex);
+  const mTrim  = mat(trimHex, { metalness: 0.25, roughness: 0.35 });
+  const mPants = mat(0x1e3a5f);
+  const mShoe  = mat(0x3f2718);
+  const mPack  = mat(0x92400e);
+  const mEye   = mat(0x111827, { roughness: 0.2, flat: false });
+  const mWhite = mat(0xffffff, { roughness: 0.2, flat: false });
+
+  // Thân áo
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 0.56, 8), mTunic);
+  torso.position.y = 0.72;
+  bodyPivot.add(torso);
+
+  // Thắt lưng + huy hiệu Bậc
+  const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.33, 0.11, 8), mTrim);
+  belt.position.y = 0.54;
+  bodyPivot.add(belt);
+
+  // Khăn quàng cổ
+  const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.075, 6, 10), mTrim);
+  scarf.rotation.x = Math.PI / 2;
+  scarf.position.y = 0.99;
+  bodyPivot.add(scarf);
+
+  // Ba lô thám hiểm sau lưng
+  const pack = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.42, 0.22), mPack);
+  pack.position.set(0, 0.76, -0.28);
+  bodyPivot.add(pack);
+  const packFlap = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.12, 0.24), mTrim);
+  packFlap.position.set(0, 0.93, -0.28);
+  bodyPivot.add(packFlap);
+
+  // Áo choàng cho Bậc >= 4
+  let cape = null;
+  if (tier >= 4) {
+    cape = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.56, 0.05), mat(tier >= 7 ? 0xdc2626 : 0x2563eb));
+    cape.position.set(0, 0.68, -0.38);
+    cape.rotation.x = 0.22;
+    bodyPivot.add(cape);
+  }
+
+  // Đầu chibi + mũ huấn luyện viên
+  const head = new THREE.Group();
+  head.position.y = 1.32;
+  bodyPivot.add(head);
+
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.36, 12, 10), mSkin);
+  head.add(skull);
+
+  // Tóc sau & hai bên
+  const hairBack = new THREE.Mesh(new THREE.SphereGeometry(0.37, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.65), mHair);
+  hairBack.rotation.x = -0.35;
+  hairBack.position.set(0, 0.04, -0.04);
+  head.add(hairBack);
+
+  // Mũ lưỡi trai Pokémon Trainer
+  const capCrown = new THREE.Mesh(new THREE.SphereGeometry(0.38, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.52), mTunic);
+  capCrown.position.y = 0.08;
+  head.add(capCrown);
+  const capVisor = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.06, 0.30), mTrim);
+  capVisor.position.set(0, 0.11, 0.32);
+  capVisor.rotation.x = 0.14;
+  head.add(capVisor);
+  const capBadge = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.04, 8), mWhite);
+  capBadge.rotation.x = Math.PI / 2;
+  capBadge.position.set(0, 0.22, 0.35);
+  head.add(capBadge);
+
+  // Đôi mắt to biểu cảm
+  for (const sx of [-0.13, 0.13]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), mEye);
+    eye.position.set(sx, -0.02, 0.33);
+    head.add(eye);
+    const gl = new THREE.Mesh(new THREE.SphereGeometry(0.022, 6, 6), mWhite);
+    gl.position.set(sx + 0.02, 0.01, 0.375);
+    head.add(gl);
+  }
+
+  // Khớp Tay trái / phải
+  const makeArm = (sx) => {
+    const piv = new THREE.Group();
+    piv.position.set(sx * 0.36, 0.94, 0);
+    const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.38, 7), mTunic);
+    arm.position.y = -0.17;
+    piv.add(arm);
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.095, 8, 8), mSkin);
+    hand.position.y = -0.37;
+    piv.add(hand);
+    bodyPivot.add(piv);
+    return piv;
+  };
+  const armL = makeArm(-1);
+  const armR = makeArm(1);
+
+  // Khớp Chân trái / phải
+  const makeLeg = (sx) => {
+    const piv = new THREE.Group();
+    piv.position.set(sx * 0.15, 0.44, 0);
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.095, 0.34, 7), mPants);
+    leg.position.y = -0.16;
+    piv.add(leg);
+    const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.12, 0.28), mShoe);
+    shoe.position.set(0, -0.36, 0.05);
+    piv.add(shoe);
+    bodyPivot.add(piv);
+    return piv;
+  };
+  const legL = makeLeg(-1);
+  const legR = makeLeg(1);
+
+  addShadow(root);
+  root.scale.setScalar(1.08);
+
+  let phase = 0;
+  let mode = 'Idle';
+  return {
+    obj: root,
+    play(name) { mode = name; },
+    update(dt) {
+      // v1.82.0: 'Work' = vung tay cuốc đất / tưới nước tại chỗ
+      if (mode === 'Work') {
+        phase += dt * 11;
+        const swing = Math.sin(phase);
+        armR.rotation.x = -1.1 + swing * 0.9;
+        armL.rotation.x = -0.8 + swing * 0.7;
+        legL.rotation.x *= 0.8;
+        legR.rotation.x *= 0.8;
+        bodyPivot.position.y = Math.max(0, swing) * 0.05;
+        head.rotation.z = 0;
+        return;
+      }
+      const running = mode === 'Running_A' || mode === 'Walking_A';
+      const spd = mode === 'Running_A' ? 12.5 : mode === 'Walking_A' ? 8.5 : 2.6;
+      phase += dt * spd;
+      if (running) {
+        const amp = mode === 'Running_A' ? 0.85 : 0.48;
+        legL.rotation.x = Math.sin(phase) * amp;
+        legR.rotation.x = -Math.sin(phase) * amp;
+        armL.rotation.x = -Math.sin(phase) * amp * 0.9;
+        armR.rotation.x = Math.sin(phase) * amp * 0.9;
+        bodyPivot.position.y = Math.abs(Math.sin(phase)) * 0.11;
+        head.rotation.z = Math.sin(phase) * 0.06;
+        if (cape) cape.rotation.x = 0.35 + Math.abs(Math.sin(phase)) * 0.25;
+      } else {
+        legL.rotation.x *= 0.82;
+        legR.rotation.x *= 0.82;
+        armL.rotation.x *= 0.82;
+        armR.rotation.x *= 0.82;
+        bodyPivot.position.y = Math.sin(phase) * 0.03;
+        head.rotation.z = Math.sin(phase * 0.6) * 0.04;
+        if (cape) cape.rotation.x = 0.18 + Math.sin(phase) * 0.05;
+      }
+    },
+  };
+}
+
+// ============================================================
+// 2. LINH THÚ 3D #1: QUANG KHUYỂN (SHIBA INU 3D — HỆ QUANG)
+// ============================================================
+export function createShibaPet3D() {
+  const root = new THREE.Group();
+  const body = new THREE.Group();
+  root.add(body);
+
+  const mFur   = mat(0xf59e0b);
+  const mCream = mat(0xfef3c7);
+  const mRed   = mat(0xef4444);
+  const mGold  = mat(0xfacc15, { metalness: 0.35, roughness: 0.3, emissive: 0xca8a04, emissiveIntensity: 0.2 });
+  const mDark  = mat(0x1f2937, { flat: false, roughness: 0.25 });
+
+  // Thân bầu bĩnh + bụng kem
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.44, 0.84), mFur);
+  torso.position.set(0, 0.46, 0);
+  body.add(torso);
+  const belly = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.20, 0.72), mCream);
+  belly.position.set(0, 0.32, 0.02);
+  body.add(belly);
+
+  // Khăn quàng đỏ + ngôi sao vàng
+  const scarf = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.31, 0.12, 8), mRed);
+  scarf.position.set(0, 0.64, 0.30);
+  scarf.rotation.x = 0.35;
+  body.add(scarf);
+  const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.09, 0), mGold);
+  star.position.set(0, 0.56, 0.48);
+  body.add(star);
+
+  // Đầu Shiba + mõm kem + 2 tai nhọn
+  const head = new THREE.Group();
+  head.position.set(0, 0.86, 0.38);
+  body.add(head);
+  head.add(new THREE.Mesh(new THREE.SphereGeometry(0.32, 10, 8), mFur));
+  const snout = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.18, 0.24), mCream);
+  snout.position.set(0, -0.07, 0.26);
+  head.add(snout);
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.05, 6, 6), mDark);
+  nose.position.set(0, -0.02, 0.38);
+  head.add(nose);
+  for (const sx of [-0.14, 0.14]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.048, 6, 6), mDark);
+    eye.position.set(sx, 0.05, 0.28);
+    head.add(eye);
+    const ear = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.24, 5), mFur);
+    ear.position.set(sx * 1.45, 0.30, 0.02);
+    ear.rotation.z = -sx * 1.1;
+    head.add(ear);
+  }
+
+  // Đuôi cuộn vẫy liên tục
+  const tail = new THREE.Group();
+  tail.position.set(0, 0.62, -0.42);
+  body.add(tail);
+  const tailMesh = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.075, 6, 8, Math.PI * 1.45), mFur);
+  tailMesh.rotation.y = Math.PI / 2;
+  tailMesh.position.set(0, 0.12, -0.06);
+  tail.add(tailMesh);
+
+  // 4 chân chạy
+  const legs = [];
+  for (const [lx, lz] of [[-0.18, 0.26], [0.18, 0.26], [-0.18, -0.26], [0.18, -0.26]]) {
+    const lp = new THREE.Group();
+    lp.position.set(lx, 0.30, lz);
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.075, 0.30, 6), mFur);
+    leg.position.y = -0.14;
+    lp.add(leg);
+    const paw = new THREE.Mesh(new THREE.SphereGeometry(0.085, 6, 6), mCream);
+    paw.position.set(0, -0.27, 0.03);
+    lp.add(paw);
+    body.add(lp);
+    legs.push(lp);
+  }
+
+  addShadow(root);
+  let t = 0;
+  return {
+    obj: root,
+    update(dt, moving = false) {
+      t += dt * (moving ? 14 : 4.2);
+      tail.rotation.y = Math.sin(t * 1.4) * 0.45;
+      head.rotation.z = Math.sin(t * 0.5) * 0.08;
+      if (moving) {
+        body.position.y = Math.abs(Math.sin(t)) * 0.14;
+        legs[0].rotation.x = Math.sin(t) * 0.7;
+        legs[3].rotation.x = Math.sin(t) * 0.7;
+        legs[1].rotation.x = -Math.sin(t) * 0.7;
+        legs[2].rotation.x = -Math.sin(t) * 0.7;
+      } else {
+        body.position.y = Math.sin(t) * 0.03;
+        legs.forEach((l) => { l.rotation.x *= 0.82; });
+      }
+    },
+  };
+}
+
+// ============================================================
+// 3. LINH THÚ 3D #2: HỎA HỒ (CÁO LỬA 3D — HỆ HỎA)
+// ============================================================
+export function createFireFoxPet3D() {
+  const root = new THREE.Group();
+  const body = new THREE.Group();
+  root.add(body);
+
+  const mCoat  = mat(0xf97316);
+  const mFlame = mat(0xfef08a, { emissive: 0xf97316, emissiveIntensity: 0.55 });
+  const mRuby  = mat(0xdc2626, { emissive: 0x991b1b, emissiveIntensity: 0.25 });
+  const mDark  = mat(0x1f2937, { flat: false, roughness: 0.2 });
+
+  const torso = new THREE.Mesh(new THREE.SphereGeometry(0.36, 9, 8), mCoat);
+  torso.scale.set(0.85, 0.78, 1.32);
+  torso.position.set(0, 0.45, 0);
+  body.add(torso);
+
+  // Bờm lửa cổ
+  const mane = new THREE.Mesh(new THREE.DodecahedronGeometry(0.28, 0), mFlame);
+  mane.position.set(0, 0.60, 0.28);
+  body.add(mane);
+
+  // Đầu cáo tinh anh + tai dài viền đỏ
+  const head = new THREE.Group();
+  head.position.set(0, 0.84, 0.36);
+  body.add(head);
+  head.add(new THREE.Mesh(new THREE.SphereGeometry(0.29, 10, 8), mCoat));
+  const snout = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.28, 6), mCoat);
+  snout.rotation.x = Math.PI / 2;
+  snout.position.set(0, -0.05, 0.30);
+  head.add(snout);
+  const crest = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.24, 5), mFlame);
+  crest.position.set(0, 0.30, 0.10);
+  crest.rotation.x = -0.35;
+  head.add(crest);
+  for (const sx of [-0.13, 0.13]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 6, 6), mDark);
+    eye.position.set(sx, 0.04, 0.25);
+    head.add(eye);
+    const ear = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.34, 5), mRuby);
+    ear.position.set(sx * 1.5, 0.32, -0.02);
+    ear.rotation.z = -sx * 1.5;
+    head.add(ear);
+  }
+
+  // Đuôi lửa lớn rực sáng
+  const tail = new THREE.Group();
+  tail.position.set(0, 0.56, -0.42);
+  body.add(tail);
+  const tBase = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.62, 7), mRuby);
+  tBase.rotation.x = -0.95;
+  tBase.position.set(0, 0.20, -0.22);
+  tail.add(tBase);
+  const tTip = new THREE.Mesh(new THREE.OctahedronGeometry(0.18, 0), mFlame);
+  tTip.position.set(0, 0.42, -0.44);
+  tail.add(tTip);
+
+  const legs = [];
+  for (const [lx, lz] of [[-0.17, 0.24], [0.17, 0.24], [-0.17, -0.24], [0.17, -0.24]]) {
+    const lp = new THREE.Group();
+    lp.position.set(lx, 0.28, lz);
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.065, 0.28, 6), mRuby);
+    leg.position.y = -0.14;
+    lp.add(leg);
+    body.add(lp);
+    legs.push(lp);
+  }
+
+  addShadow(root);
+  let t = 1.2;
+  return {
+    obj: root,
+    update(dt, moving = false) {
+      t += dt * (moving ? 14.5 : 4.6);
+      tail.rotation.y = Math.sin(t * 1.2) * 0.4;
+      tail.rotation.x = Math.cos(t * 0.9) * 0.14;
+      const sc = 1 + Math.sin(t * 2.2) * 0.08;
+      tTip.scale.setScalar(sc);
+      if (moving) {
+        body.position.y = Math.abs(Math.sin(t)) * 0.16;
+        legs[0].rotation.x = Math.sin(t) * 0.75;
+        legs[3].rotation.x = Math.sin(t) * 0.75;
+        legs[1].rotation.x = -Math.sin(t) * 0.75;
+        legs[2].rotation.x = -Math.sin(t) * 0.75;
+      } else {
+        body.position.y = Math.sin(t) * 0.04;
+        legs.forEach((l) => { l.rotation.x *= 0.82; });
+      }
+    },
+  };
+}
+
+// ============================================================
+// 4. LINH THÚ 3D #3: THỦY LONG (RỒNG NƯỚC 3D — HỆ THỦY)
+// ============================================================
+export function createWaterDragonPet3D() {
+  const root = new THREE.Group();
+  const body = new THREE.Group();
+  root.add(body);
+
+  const mAqua  = mat(0x0ea5e9);
+  const mBelly = mat(0xe0f2fe);
+  const mFin   = mat(0x2dd4bf, { emissive: 0x0d9488, emissiveIntensity: 0.25 });
+  const mHorn  = mat(0xfde047);
+  const mDark  = mat(0x0f172a, { flat: false, roughness: 0.2 });
+
+  // Thân rồng chibi đứng + bụng trắng xanh
+  const torso = new THREE.Mesh(new THREE.SphereGeometry(0.36, 10, 8), mAqua);
+  torso.scale.set(0.92, 1.15, 0.95);
+  torso.position.set(0, 0.50, 0);
+  body.add(torso);
+  const belly = new THREE.Mesh(new THREE.SphereGeometry(0.29, 8, 8), mBelly);
+  belly.scale.set(0.85, 1.05, 0.65);
+  belly.position.set(0, 0.46, 0.18);
+  body.add(belly);
+
+  // Đầu rồng + 2 sừng nhỏ dễ thương
+  const head = new THREE.Group();
+  head.position.set(0, 1.02, 0.14);
+  body.add(head);
+  head.add(new THREE.Mesh(new THREE.SphereGeometry(0.31, 10, 8), mAqua));
+  const snout = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.16, 0.22), mAqua);
+  snout.position.set(0, -0.06, 0.26);
+  head.add(snout);
+  for (const sx of [-0.13, 0.13]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.05, 6, 6), mDark);
+    eye.position.set(sx, 0.04, 0.27);
+    head.add(eye);
+    const horn = new THREE.Mesh(new THREE.ConeGeometry(0.065, 0.22, 5), mHorn);
+    horn.position.set(sx * 1.15, 0.30, -0.02);
+    horn.rotation.z = -sx * 0.9;
+    head.add(horn);
+  }
+
+  // Đôi cánh vỗ nhịp nhàng
+  const makeWing = (sx) => {
+    const wp = new THREE.Group();
+    wp.position.set(sx * 0.28, 0.68, -0.14);
+    const w = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.28, 0.05), mFin);
+    w.position.set(sx * 0.22, 0.04, -0.06);
+    w.rotation.z = sx * 0.22;
+    wp.add(w);
+    body.add(wp);
+    return wp;
+  };
+  const wingL = makeWing(-1);
+  const wingR = makeWing(1);
+
+  // Đuôi rồng có vây thủy tinh
+  const tail = new THREE.Group();
+  tail.position.set(0, 0.34, -0.28);
+  body.add(tail);
+  const tBody = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.64, 6), mAqua);
+  tBody.rotation.x = -1.25;
+  tBody.position.set(0, 0.06, -0.28);
+  tail.add(tBody);
+  const tFin = new THREE.Mesh(new THREE.OctahedronGeometry(0.15, 0), mFin);
+  tFin.scale.set(0.35, 1.1, 1.0);
+  tFin.position.set(0, 0.18, -0.58);
+  tail.add(tFin);
+
+  // 2 chân ngắn
+  for (const sx of [-0.16, 0.16]) {
+    const foot = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.14, 0.24), mAqua);
+    foot.position.set(sx, 0.08, 0.06);
+    body.add(foot);
+  }
+
+  addShadow(root);
+  let t = 2.4;
+  return {
+    obj: root,
+    update(dt, moving = false) {
+      t += dt * (moving ? 11 : 5.2);
+      const flap = Math.sin(t * 1.8) * (moving ? 0.65 : 0.35);
+      wingL.rotation.y = flap;
+      wingR.rotation.y = -flap;
+      tail.rotation.y = Math.sin(t) * 0.35;
+      body.position.y = 0.08 + Math.sin(t * 1.4) * (moving ? 0.14 : 0.07);
+    },
+  };
+}
+
+// ============================================================
+// 5. TRỨNG LINH THÚ 3D (KHI PET ĐANG Ở LV.1–2)
+// ============================================================
+export function createEggPet3D(elem = 'fire') {
+  const root = new THREE.Group();
+  const eggGroup = new THREE.Group();
+  root.add(eggGroup);
+
+  const auraColors = { fire: 0xf97316, water: 0x38bdf8, grass: 0x22c55e, light: 0xfacc15, dark: 0xa855f7 };
+  const spotColor = auraColors[elem] || 0xf59e0b;
+
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(0.36, 12, 10), mat(0xfef3c7, { flat: false, roughness: 0.45 }));
+  shell.scale.set(0.88, 1.18, 0.88);
+  shell.position.y = 0.42;
+  eggGroup.add(shell);
+
+  const mSpot = mat(spotColor, { emissive: spotColor, emissiveIntensity: 0.25 });
+  for (const [sx, sy, sz, r] of [[-0.18, 0.50, 0.22, 0.09], [0.20, 0.38, 0.18, 0.10], [0.05, 0.62, -0.22, 0.09], [-0.15, 0.28, -0.20, 0.08]]) {
+    const sp = new THREE.Mesh(new THREE.SphereGeometry(r, 7, 7), mSpot);
+    sp.position.set(sx, sy, sz);
+    eggGroup.add(sp);
+  }
+
+  addShadow(root);
+  let t = 0;
+  return {
+    obj: root,
+    update(dt, moving = false) {
+      t += dt * (moving ? 10 : 3.5);
+      eggGroup.rotation.z = Math.sin(t * 1.5) * (moving ? 0.22 : 0.12);
+      eggGroup.position.y = Math.abs(Math.sin(t * 1.5)) * (moving ? 0.18 : 0.05);
+    },
+  };
+}
+
+// Bộ chọn mô hình 3D tự động theo loài & cấp độ Linh Thú
+export function createPetModel3D(pet, info) {
+  if (!pet) return null;
+  if ((pet.lv || 1) < 3) return createEggPet3D(info?.elem || 'fire');
+  const id = pet.speciesId || '';
+  if (id === 'quang_khuyen' || info?.elem === 'light') return createShibaPet3D();
+  if (id === 'hoa_ho' || id === 'chim_lua' || info?.elem === 'fire') return createFireFoxPet3D();
+  if (id === 'thuy_long' || info?.elem === 'water') return createWaterDragonPet3D();
+  return null;
+}
+
+// ============================================================
+// v1.82.0: HEO LOW-POLY (heo rừng ngoài đồng & heo nuôi trong chuồng) — tự dựng bằng khối cơ bản
+// ============================================================
+export function createPig3D(color = 0xf3a5b6, { spots = false } = {}) {
+  const root = new THREE.Group();
+  const body = new THREE.Group();
+  root.add(body);
+  const mSkin = mat(color);
+  const mDark = mat(new THREE.Color(color).multiplyScalar(0.72).getHex());
+  const mEye = mat(0x1f2937, { flat: false, roughness: 0.3 });
+  const mHoof = mat(0x5b4636);
+
+  const torso = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8), mSkin);
+  torso.scale.set(0.95, 0.82, 1.25);
+  torso.position.y = 0.55;
+  body.add(torso);
+  if (spots) {
+    for (const [x, y, z, r] of [[0.32, 0.72, 0.1, 0.16], [-0.28, 0.66, -0.3, 0.13], [0.05, 0.9, -0.2, 0.12]]) {
+      const sp = new THREE.Mesh(new THREE.SphereGeometry(r, 6, 5), mat(0x5b4636));
+      sp.scale.set(1, 0.35, 1);
+      sp.position.set(x, y, z);
+      body.add(sp);
+    }
+  }
+  const head = new THREE.Group();
+  head.position.set(0, 0.72, 0.6);
+  body.add(head);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.34, 10, 8), mSkin);
+  head.add(skull);
+  const snout = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.14, 10), mDark);
+  snout.rotation.x = Math.PI / 2;
+  snout.position.set(0, -0.05, 0.32);
+  head.add(snout);
+  for (const sx of [-1, 1]) {
+    const nostril = new THREE.Mesh(new THREE.SphereGeometry(0.03, 5, 4), mEye);
+    nostril.position.set(sx * 0.06, -0.05, 0.4);
+    head.add(nostril);
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 6, 5), mEye);
+    eye.position.set(sx * 0.15, 0.09, 0.26);
+    head.add(eye);
+    const ear = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.2, 4), mDark);
+    ear.position.set(sx * 0.2, 0.3, 0.02);
+    ear.rotation.set(0.5, 0, sx * -0.35);
+    head.add(ear);
+  }
+  const legs = [];
+  for (const [x, z] of [[-0.24, 0.34], [0.24, 0.34], [-0.24, -0.34], [0.24, -0.34]]) {
+    const piv = new THREE.Group();
+    piv.position.set(x, 0.32, z);
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.3, 6), mSkin);
+    leg.position.y = -0.15;
+    const hoof = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.09, 0.07, 6), mHoof);
+    hoof.position.y = -0.3;
+    piv.add(leg, hoof);
+    body.add(piv);
+    legs.push(piv);
+  }
+  const tail = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.025, 4, 8, Math.PI * 1.5), mSkin);
+  tail.position.set(0, 0.68, -0.62);
+  body.add(tail);
+  addShadow(root);
+
+  let phase = Math.random() * 6;
+  return {
+    obj: root,
+    update(dt, speed = 0) {
+      const moving = speed > 0.2;
+      phase += dt * (moving ? 6 + speed * 2.2 : 2);
+      const amp = moving ? Math.min(0.7, 0.25 + speed * 0.1) : 0;
+      legs.forEach((l, i) => { l.rotation.x = Math.sin(phase + (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI : 0)) * amp; });
+      body.position.y = moving ? Math.abs(Math.sin(phase)) * 0.06 : 0;
+      head.rotation.x = moving ? Math.sin(phase * 0.5) * 0.08 : 0.12 + Math.sin(phase * 0.7) * 0.12; // đứng yên thì cúi ủi đất
+      tail.rotation.z = Math.sin(phase * 2.2) * 0.5;
+    },
+  };
+}

@@ -288,6 +288,20 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - **Thẻ sổ tay Notion & Lưu SRS 1 chạm**: Chip lọc từ loại động (`Tất cả / động từ / danh từ / tính từ / trạng từ / cụm từ / thành ngữ`), huy hiệu từ loại + CEFR + IPA, tô vàng từ khóa, nghĩa & giải thích, ví dụ song ngữ tô xanh, nút `🎧` nghe từ & nghe ví dụ (Neural HD), nút `🔖` lưu 1 chạm vào bài `"Từ điển đã lưu"`, lịch sử 20 từ gần nhất (`meta.dictHistory`), form tự tạo thẻ mới trong *"Không thấy đúng từ bạn cần?"*.
 - **Nguyên tắc kỷ luật**: Tra từ & lưu thẻ từ điển **không cộng EXP hay vàng**.
 
+### 4.31 Thảo Nguyên Linh Thú: bố cục cân đối & đồng cỏ tự nhiên (v1.81.0)
+- **Thẻ Linh Thú**: 4 nút chăm sóc (Ăn, Uống, Tắm, Chơi) một hàng; 2 nút rộng **🌿 Thảo Nguyên** và **⚔️ Đấu** hàng dưới, mỗi nút nửa thẻ.
+- **Đồng cỏ trải tới chân trời**: mặt đất 260 m, làng phẳng, ngoài làng đồi thoải; ~150 cây rừng thưa (InstancedMesh) bao quanh; sương cùng màu trời che phần xa nên không còn lộ mép bản đồ. Ánh nắng ấm chiếu xiên; cỏ hoang đổi sang màu tự nhiên (rừng xanh rêu, đỉnh núi cỏ khô), bụi cỏ mọc lộn xộn trên mảng đất mép mềm.
+- **Bố cục làng**: Cổng Đấu, khán đài và Trọng Tài nằm cuối trục Bắc–Nam (`PVP_GATE` trong `js/pet-world-art.js`); bỏ tinh thể giữa làng và đồ vật lẻ.
+- **Biển tên**: cỡ cố định trên màn hình (cao 27 px, chữ ~14 px); chỉ hiện trong ~15 m quanh nhân vật, mờ dần ở rìa; biển nào đè biển gần hơn, nằm dưới thanh HUD hoặc lệch ra ngoài màn hình thì ẩn.
+- **Điều khiển**: thanh dưới 4 nút (Vườn & Bếp, Trạm, Tìm thú, Đấu; giữ nguyên `id`); cần điều khiển bên trái; **nút hành động theo chỗ đứng** bên phải: gần vườn "🥕 Vườn" / "🧺 Thu N", gần bàn bếp "🍳 Nấu ăn", gần trạm "💖 Khám", trong bụi cỏ "🌿 Tìm thú", gần cổng "⚔️ Đấu"; ở chỗ khác thì ẩn. Nút đổi góc nhìn 🔭 và Ngày/Đêm 🌙 thành nút tròn nhỏ trên thanh đầu.
+
+### 4.32 Thảo Nguyên mở rộng: Nông Trại, Trang Trại Heo & HUD một màu (v1.82.0)
+- **Bản đồ 3 vùng nối đường** (80 × 36 m đi lại được): Làng ở giữa · **🌾 Nông Trại Nắng** phía Đông (12 luống, Bàn Chế Biến, cối xay gió, nhà kho) · **🐷 Trang Trại Heo** phía Tây (chuồng 4 con có hàng rào chắn) + **🐗 Đồi Heo Rừng** phía Bắc chuồng. Toạ độ ở `FARM_FIELD`, `COOK_SPOT`, `RANCH_PEN`, `PIG_FIELD`, `WORLD_BOUNDS` (`js/pet-world-art.js`). Hồ nước mép cong có bờ cát; bóng nắng đi theo nhân vật.
+- **Trồng trọt ngay trên ruộng** (`js/pet-farm-core.js`): mỗi luống đi qua Cỏ → ⛏️ Cuốc → 🌱 Gieo (hạt đang chọn, đổi ở nút 🌱 trên cùng) → 💧 Tưới (bắt đầu lớn) → Mầm / Cây non / Ra hoa / Chín → 🧺 Thu. Sau khi thu đất vẫn tơi. **📖 Bón phân** = trả lời 2 câu từ vựng, đúng ≥ 1 câu rút 60% thời gian còn lại (lần 2 chín ngay) — luật cũ của "tưới tăng tốc". Vòng sáng trắng chỉ luống đang nhắm.
+- **Chăn nuôi heo**: heo rừng đi lang thang, thấy người thì chạy (chậm hơn người, bị dồn ở mép đồi). Áp sát → **Bắt** → đúng 1 câu từ vựng thì heo về chuồng, sai thì heo vùng chạy. Tối đa 2 con/ngày, chuồng 4 con. Cho ăn 1 rau củ/ngày (tự chọn loại nhiều nhất); đủ 3 ngày heo lớn; heo lớn mỗi ngày ủi ra 1 **🌰 Nấm cục** → món mới **🍲 Súp Nấm Cục** (1 nấm cục + 1 cà rốt → 2 Tiệc Linh Quả). Không có cách đổi heo/nông sản lấy vàng.
+- **Dữ liệu** `meta.petFarm`: `plots` 12 ô (`null` = cỏ, `{tilled}`, `{tilled, seedId, plantedAt: 0}` = đã gieo chưa tưới); thêm `selSeed`, `ranch: { pigs[{id, kind, name, caughtAt, feeds, lastFed, lastDig}], catchDay, caught }`, `crops.truffle`. Migration trong `normalizeFarm`: 6 luống cũ giữ ở ô 1–6, luống cũ có `plantedAt` coi như đã tưới, không xoá gì.
+- **HUD một bảng màu**: nền trắng, chữ xám, một màu nhấn xanh lá rừng `#1f7a4d` (nút hành động, cần điều khiển, mục đang đứng). Thanh dưới 5 nút **icon nét đơn sắc**: Nông trại · Trang trại · Trạm · Bụi cỏ · Đấu = **đi nhanh** tới vùng đó (màn mờ 0,3 s); badge đỏ báo luống chín / việc ở chuồng. Nút ← thoát tròn gọn, thanh trên không còn tràn.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |
