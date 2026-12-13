@@ -18,6 +18,7 @@ import {
 } from './pet-farm-core.js';
 import {
   makeTallGrassTex, makeCropTextures, createTallGrassMesh, populateKayKitWorld,
+  makeOrganicGrassTex, makeStonePathTex, populateStargladeDecor,
 } from './pet-world-art.js';
 import {
   createChibiHero3D, createPetModel3D,
@@ -67,7 +68,7 @@ function makeSignSprite(text, bg = '#fff7ed', border = '#f59e0b', fg = '#7c2d12'
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
-  sp.scale.set(3.8, 1.0, 1);
+  sp.scale.set(2.45, 0.64, 1);
   return sp;
 }
 
@@ -135,29 +136,15 @@ function buildPokopiaWorld(scene) {
   const grassTufts = []; // { mesh, baseX, phase, zoneId }
   const waterMeshes = [];
 
-  // 1. Nền cỏ xanh mướt sáng nắng
-  const lawnCanvas = document.createElement('canvas');
-  lawnCanvas.width = 128; lawnCanvas.height = 128;
-  const lg = lawnCanvas.getContext('2d');
-  lg.fillStyle = '#7cd957'; lg.fillRect(0, 0, 128, 128);
-  lg.fillStyle = '#70cf4c'; lg.fillRect(0, 0, 64, 64); lg.fillRect(64, 64, 64, 64);
-  lg.fillStyle = 'rgba(255,255,255,0.12)';
-  for (let i = 0; i < 18; i++) lg.fillRect((i * 29) % 120, (i * 47) % 120, 4, 4);
-  const lawnTex = new THREE.CanvasTexture(lawnCanvas);
-  lawnTex.colorSpace = THREE.SRGBColorSpace;
-  lawnTex.wrapS = lawnTex.wrapT = THREE.RepeatWrapping;
-  lawnTex.repeat.set(16, 18);
-
-  const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(52, 56),
-    new THREE.MeshLambertMaterial({ map: lawnTex }),
-  );
+  // 1. Nền cỏ hữu cơ dịu mắt (phong cách Starglade 2.5D — đổi mượt giữa Sáng & Huyền ảo)
+  const groundMat = new THREE.MeshLambertMaterial({ map: makeOrganicGrassTex('day') });
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(54, 58), groundMat);
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
   scene.add(ground);
 
-  // 2. Đường đất cát vàng nối Làng → 3 Bãi Cỏ → Vườn Rau → Cổng PvP
-  const pathMat = new THREE.MeshLambertMaterial({ color: 0xf2d79f });
+  // 2. Đường lát gạch đá cổ có viền sáng dẫn hướng (Starglade Cobble Path)
+  const pathMat = new THREE.MeshLambertMaterial({ map: makeStonePathTex('day') });
   const addPath = (x, z, w, d) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.08, d), pathMat);
     m.position.set(x, 0.02, z);
@@ -169,7 +156,8 @@ function buildPokopiaWorld(scene) {
   addPath(0, 4.8, 17, 2.8);     // trục ngang nối Hồ Nước ↔ Vườn Rau
   addPath(0, -11.5, 3.4, 5.5);  // lối lên Đỉnh Bão Tố
 
-  // 3. Viền cỏ xanh tự nhiên (đồi núi & đá 3D low-poly nạp từ Blender world.glb ở populateKayKitWorld)
+  // 3. Vòng đá cổ ngữ quảng trường + tinh thể lục giác phát sáng + đom đóm Starglade
+  const sgDecor = populateStargladeDecor(scene, obstacles);
 
   // 4. Bảng chỉ dẫn Trạm Linh Thú (mô hình nhà KayKit tavern nạp ở populateKayKitWorld)
   const centerSign = makeSignSprite('🏥 Trạm Linh Thú', '#fff1f2', '#fb7185', '#9f1239');
@@ -220,13 +208,13 @@ function buildPokopiaWorld(scene) {
   }
   // Hàng rào gỗ 3D thật (fenceW) nạp từ Blender world.glb ở populateKayKitWorld
   scene.add(garden);
-  const gardenSign = makeSignSprite('🥕 Vườn Rau Củ', '#fefce8', '#eab308', '#854d0e');
-  gardenSign.position.set(10.5, 2.4, 2.5);
+  const gardenSign = makeSignSprite('🥕 Vườn Rau Củ', '#1e293b', '#e2b866', '#fef08a');
+  gardenSign.position.set(10.5, 2.8, 2.1);
   scene.add(gardenSign);
 
   // 8. Bảng Cổng Đấu Trường PvP (cổng đá KayKit wallGate + flag nạp ở populateKayKitWorld)
-  const pvpSign = makeSignSprite('⚔️ Cổng Đấu PvP', '#eff6ff', '#3b82f6', '#1e40af');
-  pvpSign.position.set(6.5, 4.6, 11.4);
+  const pvpSign = makeSignSprite('⚔️ Cổng Đấu PvP', '#1e293b', '#60a5fa', '#e0f2fe');
+  pvpSign.position.set(6.5, 4.4, 11.4);
   scene.add(pvpSign);
 
   // 9. 3 Khu Bãi Cỏ Cao 2.5D Nhiều Lớp (Crossed-plane 2.5D Tall Grass) rung gió & rạp theo bước chân
@@ -256,7 +244,7 @@ function buildPokopiaWorld(scene) {
     scene.add(zSign);
   }
 
-  return { obstacles, grassTufts, waterMeshes, plotVisuals };
+  return { obstacles, grassTufts, waterMeshes, plotVisuals, groundMat, pathMat, sgDecor };
 }
 
 // ============================================================
@@ -305,7 +293,8 @@ export async function mountPetWorld(hostEl, ctx = {}) {
         <div class="pw-joy-knob" id="pwKnob"></div>
       </div>
       <div class="pw-actions">
-        <button type="button" class="pw-act-btn is-cam" id="pwCamBtn" style="background:rgba(15,23,42,.72);color:#fff">🔭 Góc: Rộng</button>
+        <button type="button" class="pw-act-btn is-theme" id="pwThemeBtn" style="background:rgba(15,23,42,.82);color:#7dd3fc;border:1.5px solid #e2b866">✨ Starglade</button>
+        <button type="button" class="pw-act-btn is-cam" id="pwCamBtn" style="background:rgba(15,23,42,.82);color:#fef3c7;border:1.5px solid #e2b866">🔭 Rộng</button>
         <button type="button" class="pw-act-btn is-farm" id="pwFarmBtn">🥕 Vườn &amp; Bếp <span class="pw-badge" id="pwReadyBadge" hidden>0</span></button>
         <button type="button" class="pw-act-btn is-heal" id="pwHealBtn">🏥 Trạm</button>
         <button type="button" class="pw-act-btn is-hunt" id="pwHuntBtn">🌿 Tìm thú</button>
@@ -352,7 +341,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   sun.shadow.camera.top = 26; sun.shadow.camera.bottom = -26;
   scene.add(sun);
 
-  const { obstacles, grassTufts, waterMeshes, plotVisuals } = buildPokopiaWorld(scene);
+  const { obstacles, grassTufts, waterMeshes, plotVisuals, groundMat, pathMat, sgDecor } = buildPokopiaWorld(scene);
   const syncPlots3d = (now = Date.now()) => {
     for (let i = 0; i < plotVisuals.length; i++) {
       const pv = plotVisuals[i];
@@ -1036,11 +1025,39 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     stopPetWorld();
     ctx.goBack?.();
   };
+  // Chuyển nhanh chế độ ánh sáng: ☀️ Ban ngày tươi sáng ↔ ✨ Starglade huyền ảo phát sáng
+  let worldMode = 'day';
+  const applyWorldTheme = (mode) => {
+    worldMode = mode;
+    const isSg = mode === 'starglade';
+    scene.background.setHex(isSg ? 0x0b1924 : 0x9be2ff);
+    scene.fog.color.setHex(isSg ? 0x0d212e : 0xbfeaff);
+    hemi.color.setHex(isSg ? 0x67e8f9 : 0xffffff);
+    hemi.groundColor.setHex(isSg ? 0x0f292e : 0x5ca84f);
+    hemi.intensity = isSg ? 0.78 : 1.05;
+    sun.color.setHex(isSg ? 0xa5f3fc : 0xfff7e0);
+    sun.intensity = isSg ? 0.85 : 1.1;
+    groundMat.map = makeOrganicGrassTex(mode);
+    groundMat.needsUpdate = true;
+    pathMat.map = makeStonePathTex(mode);
+    pathMat.needsUpdate = true;
+    sgDecor?.setMode(mode);
+  };
+  const themeBtn = root.querySelector('#pwThemeBtn');
+  if (themeBtn) {
+    themeBtn.onclick = () => {
+      const next = worldMode === 'day' ? 'starglade' : 'day';
+      applyWorldTheme(next);
+      themeBtn.textContent = next === 'starglade' ? '☀️ Ban ngày' : '✨ Starglade';
+      haptic?.(12);
+    };
+  }
+
   // Chế độ góc nhìn Camera (Rộng / Toàn cảnh / Cận cảnh) tối ưu cho màn hình dọc 9:16
   const CAM_PRESETS = [
-    { label: '🔭 Góc: Rộng',      y: 21.5, dz: 18.8, lookZ: 2.2 },
-    { label: '🔭 Góc: Toàn cảnh', y: 27.5, dz: 23.5, lookZ: 2.0 },
-    { label: '🔭 Góc: Cận cảnh',  y: 13.8, dz: 11.4, lookZ: 1.6 },
+    { label: '🔭 Rộng',      y: 21.5, dz: 18.8, lookZ: 2.2 },
+    { label: '🔭 Toàn cảnh', y: 27.5, dz: 23.5, lookZ: 2.0 },
+    { label: '🔭 Cận cảnh',  y: 13.8, dz: 11.4, lookZ: 1.6 },
   ];
   let camIdx = 0;
   const camBtn = root.querySelector('#pwCamBtn');
@@ -1243,6 +1260,12 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     }
     for (const w of waterMeshes) {
       w.position.y = 0.03 + Math.sin(wt * 0.8) * 0.025;
+    }
+    if (sgDecor?.fireflies) {
+      for (const f of sgDecor.fireflies) {
+        f.sp.position.y = f.by + Math.sin(wt * 1.1 + f.phase) * 0.42;
+        f.sp.position.x = f.bx + Math.cos(wt * 0.6 + f.phase) * 0.55;
+      }
     }
 
     // Camera góc 3/4 rộng rãi chuẩn màn dọc 9:16 (chuyển đổi mượt giữa Rộng / Toàn cảnh / Cận cảnh)

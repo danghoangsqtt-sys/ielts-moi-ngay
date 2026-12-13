@@ -2818,14 +2818,14 @@ body.dh-curtain-on nav.tabs { filter: blur(18px); }
   pointer-events: auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   align-items: flex-end;
 }
 .pw-act-btn {
-  padding: 10px 15px;
+  padding: 7px 12px;
   border-radius: 999px;
-  border: 2px solid #fff;
-  font-size: .84rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  font-size: .78rem;
   font-weight: 800;
   color: #fff;
   cursor: pointer;

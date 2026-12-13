@@ -362,8 +362,8 @@ export async function populateKayKitWorld(scene, obstacles, { heroClass = 'knigh
       obstacles.push({ x: n.x, z: n.z, r: 0.75 });
       if (makeSign) {
         const tag = makeSign(n.name, n.bg, n.bd, n.fg);
-        tag.scale.set(3.2, 0.78, 1);
-        tag.position.set(n.x, 2.75, n.z);
+        tag.scale.set(2.3, 0.56, 1);
+        tag.position.set(n.x, 2.55, n.z);
         scene.add(tag);
       }
       result.npcs.push({ ...n, act });
@@ -372,4 +372,198 @@ export async function populateKayKitWorld(scene, obstacles, { heroClass = 'knigh
     console.warn('pet-world-art: dùng bản dựng cơ bản', err);
   }
   return result;
+}
+
+// ============================================================
+// 5. PHONG CÁCH STARGLADE 2.5D: CỎ HỮU CƠ, ĐƯỜNG LÁT ĐÁ, VÒNG CỔ NGỮ & TINH THỂ PHÁT SÁNG (v1.80.0)
+// ============================================================
+export function makeOrganicGrassTex(mode = 'day') {
+  const isSg = mode === 'starglade';
+  const t = makeTex(256, (g, s) => {
+    g.fillStyle = isSg ? '#122a2e' : '#5ca84f';
+    g.fillRect(0, 0, s, s);
+    // Mảng rêu & cỏ loang hữu cơ dịu mắt (không kẻ caro gắt)
+    const blobs = isSg
+      ? ['#0e2226', '#163538', '#1b3e3f', '#192a38']
+      : ['#529b46', '#65b456', '#4d9242', '#70bd5d'];
+    let seed = 42;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    for (let i = 0; i < 42; i++) {
+      g.fillStyle = blobs[i % blobs.length];
+      g.globalAlpha = 0.45;
+      g.beginPath();
+      g.arc(rnd() * s, rnd() * s, 12 + rnd() * 24, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.globalAlpha = 1;
+    // Ngọn cỏ li ti & đốm hoa phát sáng
+    for (let i = 0; i < 65; i++) {
+      const x = rnd() * s;
+      const y = rnd() * s;
+      g.fillStyle = isSg ? '#1f4f52' : '#3f7f35';
+      g.fillRect(x, y, 2, 6);
+      g.fillRect(x + 3, y + 1, 2, 5);
+    }
+    for (let i = 0; i < 12; i++) {
+      const x = rnd() * s;
+      const y = rnd() * s;
+      g.fillStyle = isSg ? (i % 3 === 0 ? '#5ceeff' : '#7dd3fc') : (i % 2 === 0 ? '#fef08a' : '#f9fafb');
+      g.globalAlpha = isSg ? 0.65 : 0.55;
+      g.beginPath(); g.arc(x, y, isSg ? 2.6 : 2.1, 0, Math.PI * 2); g.fill();
+    }
+    g.globalAlpha = 1;
+  });
+  t.wrapS = THREE.RepeatWrapping;
+  t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(9, 9);
+  return t;
+}
+
+export function makeStonePathTex(mode = 'day') {
+  const isSg = mode === 'starglade';
+  const t = makeTex(256, (g, s) => {
+    g.fillStyle = isSg ? '#1d2d3a' : '#cbb692';
+    g.fillRect(0, 0, s, s);
+    // Viên đá lát xen kẽ kiểu lane cổ Starglade
+    const bricks = isSg
+      ? ['#263949', '#2e4456', '#213342', '#334b5e']
+      : ['#d8c5a3', '#cdb791', '#e0cfa9', '#c2ab84'];
+    const rows = 4;
+    const cols = 4;
+    const rh = s / rows;
+    const cw = s / cols;
+    for (let r = 0; r < rows; r++) {
+      const off = (r % 2) * (cw * 0.5);
+      for (let c = -1; c <= cols; c++) {
+        g.fillStyle = bricks[(r * 3 + c + 4) % bricks.length];
+        g.fillRect(c * cw + off + 3, r * rh + 3, cw - 6, rh - 6);
+        g.strokeStyle = isSg ? 'rgba(9,18,26,0.55)' : 'rgba(92,70,45,0.22)';
+        g.lineWidth = 2;
+        g.strokeRect(c * cw + off + 3, r * rh + 3, cw - 6, rh - 6);
+      }
+    }
+    // 2 rãnh sáng dẫn hướng dọc hai mép đường
+    g.fillStyle = isSg ? '#5ceeff' : '#fef3c7';
+    g.globalAlpha = isSg ? 0.85 : 0.72;
+    g.fillRect(0, 8, s, 4);
+    g.fillRect(0, s - 12, s, 4);
+    g.globalAlpha = 1;
+  });
+  t.wrapS = THREE.RepeatWrapping;
+  t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(3, 1);
+  return t;
+}
+
+export function makeAncientCircleTex(mode = 'day') {
+  const isSg = mode === 'starglade';
+  return makeTex(256, (g, s) => {
+    g.clearRect(0, 0, s, s);
+    const cx = s / 2;
+    const cy = s / 2;
+    // Nền đá tròn đồng tâm
+    g.fillStyle = isSg ? '#233646' : '#d6c4a4';
+    g.beginPath(); g.arc(cx, cy, 118, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = isSg ? '#4c6b82' : '#a8916b';
+    g.lineWidth = 10;
+    g.beginPath(); g.arc(cx, cy, 112, 0, Math.PI * 2); g.stroke();
+    // 12 tia đá hướng tâm
+    g.strokeStyle = isSg ? 'rgba(92,238,255,0.45)' : 'rgba(255,251,235,0.55)';
+    g.lineWidth = 2.5;
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      g.beginPath();
+      g.moveTo(cx + Math.cos(a) * 44, cy + Math.sin(a) * 44);
+      g.lineTo(cx + Math.cos(a) * 106, cy + Math.sin(a) * 106);
+      g.stroke();
+    }
+    // Vòng cổ ngữ phát sáng giữa quảng trường
+    g.strokeStyle = isSg ? '#5ceeff' : '#f59e0b';
+    g.lineWidth = 5;
+    g.beginPath(); g.arc(cx, cy, 46, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = isSg ? 'rgba(92,238,255,0.22)' : 'rgba(250,204,21,0.18)';
+    g.beginPath(); g.arc(cx, cy, 42, 0, Math.PI * 2); g.fill();
+  });
+}
+
+export function populateStargladeDecor(scene, obstacles) {
+  // 1. Vòng đá cổ ngữ quảng trường trung tâm (nơi nhân vật đứng xuất phát)
+  const circleMat = new THREE.MeshBasicMaterial({
+    map: makeAncientCircleTex('day'), transparent: true, depthWrite: false,
+  });
+  const circleMesh = new THREE.Mesh(new THREE.PlaneGeometry(8.2, 8.2), circleMat);
+  circleMesh.rotation.x = -Math.PI / 2;
+  circleMesh.position.set(0, 0.045, 4.8);
+  scene.add(circleMesh);
+
+  // 2. Cụm tinh thể lục giác phát sáng dọc rìa rừng & Đỉnh Bão Tố (kiểu Starglade)
+  const crystalMat = new THREE.MeshStandardMaterial({
+    color: 0x67e8f9,
+    emissive: 0x22d3ee,
+    emissiveIntensity: 0.35,
+    roughness: 0.2,
+    metalness: 0.15,
+    flatShading: true,
+  });
+  const glowTex = makeTex(64, (g, s) => {
+    const gr = g.createRadialGradient(s / 2, s / 2, 2, s / 2, s / 2, s / 2);
+    gr.addColorStop(0, 'rgba(165,243,252,0.85)');
+    gr.addColorStop(0.5, 'rgba(56,189,248,0.28)');
+    gr.addColorStop(1, 'rgba(56,189,248,0)');
+    g.fillStyle = gr;
+    g.fillRect(0, 0, s, s);
+  });
+  const glowMat = new THREE.SpriteMaterial({
+    map: glowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.45,
+  });
+
+  const crystalSpots = [
+    [-14.5, -4.6, 1.1], [-15.8, -12.0, 1.3], [14.8, -4.8, 1.1], [15.5, -12.8, 1.25],
+    [-4.6, -17.4, 1.35], [4.8, -17.4, 1.35], [-13.4, 8.4, 0.95], [14.4, 10.6, 1.0],
+    [-3.6, -2.2, 0.85], [3.6, -2.2, 0.85],
+  ];
+  const crystalGeos = [
+    new THREE.ConeGeometry(0.32, 1.45, 6),
+    new THREE.ConeGeometry(0.22, 0.98, 6),
+    new THREE.ConeGeometry(0.18, 0.72, 6),
+  ];
+  for (const [cx, cz, sc] of crystalSpots) {
+    const cg = new THREE.Group();
+    cg.position.set(cx, 0, cz);
+    const main = new THREE.Mesh(crystalGeos[0], crystalMat);
+    main.position.y = 0.7 * sc; main.scale.setScalar(sc); main.castShadow = true;
+    const sub1 = new THREE.Mesh(crystalGeos[1], crystalMat);
+    sub1.position.set(0.32 * sc, 0.44 * sc, 0.14 * sc); sub1.rotation.z = -0.32; sub1.scale.setScalar(sc);
+    const sub2 = new THREE.Mesh(crystalGeos[2], crystalMat);
+    sub2.position.set(-0.28 * sc, 0.34 * sc, -0.12 * sc); sub2.rotation.z = 0.28; sub2.scale.setScalar(sc);
+    const halo = new THREE.Sprite(glowMat);
+    halo.position.y = 1.0 * sc; halo.scale.set(2.4 * sc, 2.4 * sc, 1);
+    cg.add(main, sub1, sub2, halo);
+    scene.add(cg);
+    obstacles.push({ x: cx, z: cz, r: 0.7 * sc });
+  }
+
+  // 3. Đom đóm / hạt ánh sáng bay lơ lửng tạo chiều sâu không gian 2.5D
+  const fireflies = [];
+  for (let i = 0; i < 22; i++) {
+    const sp = new THREE.Sprite(glowMat);
+    const fx = (Math.sin(i * 7.3) * 14.5);
+    const fz = (Math.cos(i * 4.1) * 14.0) - 2.5;
+    const fy = 0.9 + (i % 5) * 0.45;
+    sp.position.set(fx, fy, fz);
+    sp.scale.set(0.45, 0.45, 1);
+    scene.add(sp);
+    fireflies.push({ sp, bx: fx, by: fy, bz: fz, phase: i * 1.37 });
+  }
+
+  return {
+    fireflies,
+    setMode(mode) {
+      const isSg = mode === 'starglade';
+      circleMat.map = makeAncientCircleTex(mode);
+      circleMat.needsUpdate = true;
+      crystalMat.emissiveIntensity = isSg ? 0.95 : 0.32;
+      glowMat.opacity = isSg ? 0.85 : 0.38;
+    },
+  };
 }
