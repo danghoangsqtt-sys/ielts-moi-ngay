@@ -261,11 +261,36 @@ export function setDictLocked(locked, reason = '🔒 Không được tra từ đ
   }
 }
 
+let vvCleanup = null; // gỡ theo dõi bàn phím khi đóng Từ điển
+
 export function closeDict() {
+  if (vvCleanup) { vvCleanup(); vvCleanup = null; }
   if (activeRoot) {
     activeRoot.remove();
     activeRoot = null;
   }
+}
+
+// v1.86.0: điện thoại → Từ điển chiếm trọn phần màn hình phía trên bàn phím.
+// Chrome Android chỉ thu "visual viewport" khi bàn phím bật nên khung position:fixed vẫn nằm sau bàn phím;
+// đo visualViewport để đặt chiều cao & vị trí đúng phần còn nhìn thấy.
+const isPhone = () => matchMedia('(max-width: 679px)').matches;
+function trackKeyboard(root) {
+  const vv = window.visualViewport;
+  if (!vv) return () => {};
+  let raf = 0;
+  const apply = () => {
+    raf = 0;
+    root.style.setProperty('--dict-vh', `${Math.round(vv.height)}px`);
+    root.style.setProperty('--dict-top', `${Math.round(vv.offsetTop)}px`);
+    // bàn phím đang mở khi phần nhìn thấy ngắn hơn hẳn cửa sổ
+    root.classList.toggle('kb-open', vv.height < window.innerHeight * 0.82);
+  };
+  const onChange = () => { if (!raf) raf = requestAnimationFrame(apply); };
+  apply();
+  vv.addEventListener('resize', onChange);
+  vv.addEventListener('scroll', onChange);
+  return () => { vv.removeEventListener('resize', onChange); vv.removeEventListener('scroll', onChange); if (raf) cancelAnimationFrame(raf); };
 }
 
 export async function openDict({ initialQuery = '', onSaved } = {}) {
@@ -276,7 +301,7 @@ export async function openDict({ initialQuery = '', onSaved } = {}) {
   closeDict();
 
   const root = document.createElement('div');
-  root.className = 'dict-overlay dict-floating';
+  root.className = `dict-overlay dict-floating${isPhone() ? ' dict-full' : ''}`;
   root.id = 'dictOverlay';
   root.innerHTML = `
   <div class="dict-shell">
@@ -324,6 +349,7 @@ export async function openDict({ initialQuery = '', onSaved } = {}) {
 
   document.body.appendChild(root);
   activeRoot = root;
+  vvCleanup = trackKeyboard(root);
 
   const $r = (s) => root.querySelector(s);
   const input = $r('#dictInput');
@@ -523,8 +549,10 @@ export async function openDict({ initialQuery = '', onSaved } = {}) {
     activeChip = 'all';
     if (!curQuery) { curResults = []; renderEmpty(); return; }
     if (explicit) pushHistory(curQuery);
+    if (explicit && root.classList.contains('is-minimized')) { root.classList.remove('is-minimized'); $r('#dictMiniBtn').textContent = '–'; $r('#dictMiniBtn').setAttribute('aria-label', 'Thu gọn'); }
     curResults = searchPool(curQuery, dir, combinedPool());
     renderResults();
+    $r('.dict-shell').scrollTop = 0;
     countLookupLater(explicit);
 
     const qn = norm(curQuery);
@@ -538,6 +566,8 @@ export async function openDict({ initialQuery = '', onSaved } = {}) {
   $r('#dictMiniBtn').onclick = () => {
     const mini = root.classList.toggle('is-minimized');
     $r('#dictMiniBtn').textContent = mini ? '⤢' : '–';
+    $r('#dictMiniBtn').setAttribute('aria-label', mini ? 'Mở rộng' : 'Thu gọn');
+    if (mini) input.blur();
   };
   $r('#dictDirBtn').onclick = () => {
     const order = ['auto', 'en', 'vi'];
@@ -548,7 +578,9 @@ export async function openDict({ initialQuery = '', onSaved } = {}) {
     haptic(8);
     if (curQuery) runSearch(false);
   };
-  $r('#dictGoBtn').onclick = () => { haptic(8); runSearch(true); };
+  // Bấm tra (🔍 / Enter) trên điện thoại → hạ bàn phím để đọc trọn kết quả
+  const doneTyping = () => { if (isPhone() || matchMedia('(pointer: coarse)').matches) input.blur(); };
+  $r('#dictGoBtn').onclick = () => { haptic(8); runSearch(true); doneTyping(); };
   $r('#dictHelpBtn').onclick = () => { helpOpen = !helpOpen; renderResults(); };
   $r('#dictOnlineNowBtn').onclick = () => { haptic(8); triggerOnline(true); };
 
@@ -579,11 +611,12 @@ export async function openDict({ initialQuery = '', onSaved } = {}) {
     debounceTm = setTimeout(() => runSearch(false), 180);
   };
   input.onkeydown = (e) => {
-    if (e.key === 'Enter') { e.preventDefault(); clearTimeout(debounceTm); runSearch(true); }
+    if (e.key === 'Enter') { e.preventDefault(); clearTimeout(debounceTm); runSearch(true); doneTyping(); }
     else if (e.key === 'Escape') closeDict();
   };
 
   if (curQuery) await runSearch(true);
   else await renderEmpty();
-  setTimeout(() => input.focus(), 80);
+  // Mở kèm từ (chia sẻ từ app khác / lối tắt) → hiện ngay nghĩa, không bật bàn phím che kết quả
+  if (!curQuery) setTimeout(() => input.focus(), 80);
 }

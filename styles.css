@@ -2315,6 +2315,60 @@ body.dh-curtain-on nav.tabs { filter: blur(18px); }
   .dict-overlay.dict-floating .dict-shell { max-height: 44dvh !important; }
 }
 
+/* v1.86.0: Điện thoại — Từ điển toàn màn hình, đáy bám mép trên bàn phím (--dict-vh/--dict-top đo từ visualViewport) */
+@media (max-width: 679px) {
+  .dict-overlay.dict-floating.dict-full {
+    inset: var(--dict-top, 0px) 0 auto 0 !important;
+    width: auto !important;
+    height: var(--dict-vh, 100dvh) !important;
+    max-height: none !important;
+    background: var(--bg-2) !important;
+    pointer-events: auto !important;
+    overflow: hidden !important;
+    z-index: 140 !important;
+  }
+  .dict-overlay.dict-full .dict-shell {
+    height: 100% !important;
+    max-height: none !important;
+    max-width: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: calc(8px + var(--safe-t)) 14px calc(16px + var(--safe-b));
+    gap: 12px;
+  }
+  .dict-overlay.dict-full.kb-open .dict-shell { padding-top: 8px; padding-bottom: 10px; }
+  .dict-overlay.dict-full .dict-top { background: var(--bg-2); padding: 2px 0 8px; margin: 0 -2px; }
+  .dict-overlay.dict-full .dict-search { padding: 5px 6px 5px 8px; }
+  .dict-overlay.dict-full .dict-search input { font-size: 16px; padding: 8px 4px; } /* 16px: iOS không tự phóng to khi gõ */
+  .dict-overlay.dict-full .wp-x { width: 40px; height: 40px; flex: none; }
+  .dict-overlay.dict-full .dict-body { padding-bottom: 8px; }
+  .dict-overlay.dict-full .dict-card { padding: 16px 14px 14px; }
+  .dict-overlay.dict-full .dict-word { font-size: 1.6rem; }
+  .dict-overlay.dict-full .dict-mean { font-size: 1.08rem; line-height: 1.4; }
+  /* Thu gọn (–): chỉ còn thanh tra từ ở đầu màn hình, nhìn được bài phía sau */
+  .dict-overlay.dict-floating.dict-full.is-minimized {
+    height: auto !important;
+    background: transparent !important;
+    pointer-events: none !important;
+  }
+  .dict-overlay.dict-full.is-minimized .dict-shell {
+    height: auto !important;
+    overflow: visible;
+    margin: calc(6px + var(--safe-t)) 10px 0;
+    width: auto !important;
+    padding: 6px 8px;
+    border: 1.5px solid #93c5fd !important;
+    border-radius: 18px !important;
+    background: var(--bg-2);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, .22) !important;
+  }
+  .dict-overlay.dict-full.is-minimized .dict-top { padding: 0; }
+}
+
 
 
 

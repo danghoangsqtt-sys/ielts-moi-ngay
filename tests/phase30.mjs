@@ -1,4 +1,4 @@
-// Phase 30 (v1.85.0): nông trại kiểu game thật — cây trồng nhiều loại, tưới hằng ngày, sâu bọ,
+// Phase 30 (v1.86.0): nông trại kiểu game thật — cây trồng nhiều loại, tưới hằng ngày, sâu bọ,
 // vườn cây ăn trái, chăn nuôi heo/gà/bò có sức khỏe, xuất chuồng lấy thịt, bếp nhiều món
 import { readFileSync } from 'node:fs';
 import { FARM_SEEDS, GRASS_ZONES } from '../js/pet-world-core.js';
@@ -158,7 +158,21 @@ ok(art.includes('export const ORCHARD_SPOTS') && art.includes('export const COOP
 ok(world.includes("rollPests(farmMeta, Date.now())") && world.includes('ranchDaily(farmMeta, dstr())'), 'Mở bản đồ thì tung sâu & khám sức khỏe');
 for (const t of ["'Bắt sâu'", "'Hái quả'", "'Tưới cây'", "'Chữa bệnh'", "Xuất chuồng", "data-rtab"]) ok(world.includes(t), `Giao diện có ${t}`);
 ok(read('js/pet-world-3d-models.js').includes('export function createChicken3D') && read('js/pet-world-3d-models.js').includes('export function createCow3D'), 'Có mô hình gà & bò');
-ok(read('js/balance.js').includes("'1.85.0'") && read('sw.js').includes("'ielts-v139'"), 'Phiên bản 1.85.0 / v139');
+ok(read('js/balance.js').includes("'1.86.0'") && read('sw.js').includes("'ielts-v140'"), 'Phiên bản 1.86.0 / v139');
+
+console.log('9. Từ điển trên điện thoại (v1.86.0)');
+{
+  const dict = read('js/dict.js');
+  const css = read('styles.css');
+  const app = read('app.js');
+  const man = JSON.parse(read('manifest.webmanifest'));
+  ok(dict.includes('visualViewport') && dict.includes("'--dict-vh'") && dict.includes('vvCleanup()'), 'Đo bàn phím bằng visualViewport & gỡ khi đóng');
+  ok(css.includes('.dict-overlay.dict-floating.dict-full') && css.includes('height: var(--dict-vh, 100dvh)'), 'Điện thoại: Từ điển toàn màn hình phía trên bàn phím');
+  ok(css.includes('.dict-overlay.dict-full.is-minimized .dict-shell'), 'Thu gọn thành thanh tra từ ở đầu màn hình');
+  ok(dict.includes('input.blur()') && dict.includes('if (!curQuery) setTimeout(() => input.focus()'), 'Tra xong hạ bàn phím · mở kèm từ không bật bàn phím');
+  ok(man.shortcuts.some((s) => s.url === './?dict=1') && man.share_target?.params?.text === 'q', 'Lối tắt Tra từ điển & nhận chữ chia sẻ');
+  ok(app.includes('function sharedDictQuery') && app.includes("qs.get('dict') === '1'"), 'App mở thẳng Từ điển từ lối tắt / chia sẻ');
+}
 
 console.log(`\nPhase 30: ${pass} đạt, ${fail} lỗi`);
 if (fail) process.exit(1);

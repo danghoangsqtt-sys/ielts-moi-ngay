@@ -287,6 +287,8 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
   - **Tự động tra trên mạng**: Khi không có kết quả khớp chính xác (hoặc bấm *Tra ngay trên mạng*), gọi `api/dict.js` (Vercel Serverless, không cần API key, không lưu dữ liệu người dùng) hoặc fallback CORS trực tiếp (`dictionaryapi.dev` + `MyMemory`), tự lưu đệm tối đa 200 từ vào `meta.dictCache`.
 - **Thẻ sổ tay Notion & Lưu SRS 1 chạm**: Chip lọc từ loại động (`Tất cả / động từ / danh từ / tính từ / trạng từ / cụm từ / thành ngữ`), huy hiệu từ loại + CEFR + IPA, tô vàng từ khóa, nghĩa & giải thích, ví dụ song ngữ tô xanh, nút `🎧` nghe từ & nghe ví dụ (Neural HD), nút `🔖` lưu 1 chạm vào bài `"Từ điển đã lưu"`, lịch sử 20 từ gần nhất (`meta.dictHistory`), form tự tạo thẻ mới trong *"Không thấy đúng từ bạn cần?"*.
 - **Nguyên tắc kỷ luật**: Tra từ & lưu thẻ từ điển **không cộng EXP hay vàng**.
+- **Điện thoại (v1.86.0)**: màn hình ≤ 679px mở Từ điển toàn màn hình (`.dict-full`), cao bằng `visualViewport.height` (biến `--dict-vh`, `--dict-top`) nên luôn nằm trên bàn phím; tra (🔍/Enter) thì `blur()` để hạ bàn phím; nút – thu thành thanh tra ở đầu màn hình. Mở kèm từ thì không tự bật bàn phím.
+- **Mở từ ngoài app (v1.86.0)**: `./?dict=1` (lối tắt "Tra từ điển" trong manifest) và `share_target` GET `./?q=<chữ>` (chia sẻ chữ từ app khác khi đã cài PWA). `sharedDictQuery` bỏ link, dấu câu đầu/cuối, giữ tối đa 6 từ / 60 ký tự; địa chỉ được dọn về `/` sau khi đọc.
 
 ### 4.31 Thảo Nguyên Linh Thú: bố cục cân đối & đồng cỏ tự nhiên (v1.81.0)
 - **Thẻ Linh Thú**: 4 nút chăm sóc (Ăn, Uống, Tắm, Chơi) một hàng; 2 nút rộng **🌿 Thảo Nguyên** và **⚔️ Đấu** hàng dưới, mỗi nút nửa thẻ.
