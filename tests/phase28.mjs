@@ -102,8 +102,8 @@ test('28.6 Bản đồ & HUD: 3 vùng, thanh 5 nút giữ id cũ, nút ngữ c�
   const w = read('js/pet-world.js');
   for (const id of ['pwFarmBtn', 'pwRanchBtn', 'pwHealBtn', 'pwHuntBtn', 'pwPvpBtn', 'pwCtxBtn', 'pwReadyBadge']) ok(w.includes(`id="${id}"`), `Có #${id}`);
   ok(read('js/pet-world-3d-models.js').includes('export function createPig3D'), 'Có mô hình heo');
-  eq(APP_VERSION, '1.86.0', 'APP_VERSION');
-  ok(read('sw.js').includes("const VERSION = 'ielts-v140'"), 'SW ielts-v140');
+  eq(APP_VERSION, '1.90.0', 'APP_VERSION');
+  ok(read('sw.js').includes("const VERSION = 'ielts-v144'"), 'SW ielts-v144');
 });
 
 console.log(`\nPhase 28 Tests: ${pass}/${results.length} PASS`);

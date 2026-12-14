@@ -7,6 +7,9 @@ import { mergeGeometries } from '../vendor/three/addons/utils/BufferGeometryUtil
 import { loadKit } from './w3d/scenery.js';
 import { loadActors, makeActor } from './w3d/actors.js';
 import { lookOf } from './w3d/looks.js';
+import {
+  smooth01, meadowNoise, meadowHeight, terraceSd, terraceOutline, TERRACE_H, TERRACE_OFF,
+} from './pet-world-terrain.js';
 
 // v1.81.0: vị trí dùng chung giữa phần dựng cảnh và phần điều khiển (nút ngữ cảnh, biển tên)
 export const PVP_GATE = Object.freeze({ x: 0, z: 12.4 });
@@ -30,21 +33,8 @@ export function farmPlotPos(i) {
     z: FARM_FIELD.z + (r - (FARM_FIELD.rows - 1) / 2) * FARM_FIELD.gap,
   };
 }
-// Vùng phẳng đi lại được; ngoài vùng này đồng cỏ nhấp nhô dần lên thành đồi thấp tới chân trời
-const FLAT = { minX: -45, maxX: 45, minZ: -27, maxZ: 17 };
-function smooth01(t) { const x = Math.max(0, Math.min(1, t)); return x * x * (3 - 2 * x); }
-function meadowNoise(x, z) {
-  return 0.5 + 0.25 * Math.sin(x * 0.11 + 1.3) * Math.cos(z * 0.093 - 0.7)
-    + 0.15 * Math.sin(x * 0.27 + z * 0.19) + 0.1 * Math.cos(x * 0.05 - z * 0.13 + 2.1);
-}
-// Chiều cao mặt đất tại (x, z): 0 trong làng, đồi thoải lên tới ~4 m ở xa
-export function meadowHeight(x, z) {
-  const dx = Math.max(FLAT.minX - x, 0, x - FLAT.maxX);
-  const dz = Math.max(FLAT.minZ - z, 0, z - FLAT.maxZ);
-  const d = Math.hypot(dx, dz);
-  if (d <= 0) return 0;
-  return smooth01(d / 22) * (0.8 + 3.4 * meadowNoise(x, z));
-}
+// v1.88.0: toán địa hình (vùng phẳng, bậc thang) tách ra pet-world-terrain.js — thuần JS, kiểm thử được trên Node
+export { meadowHeight, terraceLevel, TERRACE_H } from './pet-world-terrain.js';
 
 function makeTex(size, draw, pixel = false) {
   const c = document.createElement('canvas');
@@ -445,14 +435,15 @@ export async function populateKayKitWorld(scene, obstacles, { heroClass = 'knigh
       placeKit(key, hx, hz, ry, sc, 0);
     }
 
-    // --- MÂY 3D TRÔI NHẸ TRÊN BẦU TRỜI ---
+    // --- MÂY 3D TRÔI NHẸ Ở CHÂN TRỜI ---
+    // v1.87.0: máy quay giờ cao hơn mây → mây đặt xa phía Bắc, sau các bậc thang, để không che làng
     for (const [cx, cy, cz, key, sc, spd] of [
-      [-12, 14.5, -16, 'cloud', 3.4, 0.38],
-      [8, 15.8, -10, 'cloudS', 3.2, 0.28],
-      [-6, 15.0, 2, 'cloudS', 2.8, 0.32],
-      [14, 16.2, 6, 'cloud', 3.1, 0.24],
-      [32, 15.4, -6, 'cloudS', 3.0, 0.3],
-      [-30, 16.0, -4, 'cloud', 3.3, 0.26],
+      [-40, 15, -66, 'cloud', 6.0, 0.38],
+      [-8, 17, -78, 'cloudS', 5.4, 0.28],
+      [22, 14, -62, 'cloudS', 5.0, 0.32],
+      [50, 16, -74, 'cloud', 5.8, 0.24],
+      [-62, 13, -58, 'cloudS', 4.8, 0.3],
+      [8, 18, -90, 'cloud', 6.4, 0.26],
     ]) {
       const cl = placeKit(key, cx, cz, 0, sc, 0, cy);
       if (cl) {
@@ -606,7 +597,7 @@ export function makeOrganicGrassTex(mode = 'day') {
 // Làng phẳng, ngoài làng nhấp nhô thành đồi; màu loang mảng lớn bằng màu đỉnh để cỏ không phẳng một màu.
 export function createMeadowGround(mode = 'day') {
   const SIZE = 260;
-  const SEG = 104;
+  const SEG = 52; // v1.87.0: nền phẳng nên ít đỉnh hơn (chỉ để loang màu);
   const geo = new THREE.PlaneGeometry(SIZE, SIZE, SEG, SEG);
   geo.rotateX(-Math.PI / 2);
   const pos = geo.attributes.position;
@@ -614,7 +605,7 @@ export function createMeadowGround(mode = 'day') {
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i);
     const z = pos.getZ(i);
-    pos.setY(i, meadowHeight(x, z));
+    // v1.87.0: nền phẳng; phần ngoài làng do các bậc thang (createTerraces) phủ lên
     // Mảng sáng/tối lớn + ngả vàng nhẹ ở đồi xa (giống nắng chiều trên đồng cỏ)
     const n = meadowNoise(x * 1.7 + 11, z * 1.7 - 5);
     const far = smooth01((Math.hypot(x, z + 3) - 20) / 60);
@@ -792,6 +783,342 @@ export function populateStargladeDecor(scene, obstacles) {
       crystalMat.emissiveIntensity = isSg ? 0.95 : 0.32;
       glowMat.opacity = isSg ? 0.85 : 0.38;
       for (const f of fireflies) f.sp.visible = isSg;
+    },
+  };
+}
+
+// ============================================================
+// 6. THẢO NGUYÊN 3D BƯỚC 2 (v1.87.0): BẬC THANG VÁCH ĐẤT · ĐƯỜNG ĐẤT VẼ LÊN NỀN · CỎ LÁ THẬT
+// ============================================================
+
+// Vách đất sọc tầng: viền cỏ rủ ở mép trên, các lớp đất nâu đậm nhạt, chân vách tối (bóng đọng)
+function makeCliffTex() {
+  const t = makeTex(256, (g, s) => {
+    const bands = ['#b98a5a', '#a87a4c', '#c29466', '#9c6f45', '#b4855a', '#a3764b'];
+    let y = 0;
+    let i = 0;
+    while (y < s) {
+      const h = 20 + ((i * 37) % 23);
+      g.fillStyle = bands[i % bands.length];
+      g.fillRect(0, y, s, h + 1);
+      g.fillStyle = 'rgba(70,45,25,0.18)';
+      g.fillRect(0, y + h - 3, s, 3);
+      y += h; i++;
+    }
+    let seed = 91;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    // Vết nứt dọc & sỏi nhỏ
+    g.strokeStyle = 'rgba(70,45,25,0.25)'; g.lineWidth = 2;
+    for (let k = 0; k < 14; k++) {
+      const x = rnd() * s; const y0 = 40 + rnd() * 150;
+      g.beginPath(); g.moveTo(x, y0); g.lineTo(x + (rnd() - 0.5) * 10, y0 + 18 + rnd() * 30); g.stroke();
+    }
+    for (let k = 0; k < 40; k++) {
+      g.fillStyle = k % 2 ? 'rgba(235,215,180,0.45)' : 'rgba(90,60,35,0.35)';
+      g.beginPath(); g.ellipse(rnd() * s, 50 + rnd() * 190, 2 + rnd() * 4, 1.5 + rnd() * 2, 0, 0, Math.PI * 2); g.fill();
+    }
+    // Chân vách tối dần
+    const gr = g.createLinearGradient(0, s * 0.72, 0, s);
+    gr.addColorStop(0, 'rgba(40,30,20,0)');
+    gr.addColorStop(1, 'rgba(40,30,20,0.45)');
+    g.fillStyle = gr; g.fillRect(0, s * 0.72, s, s * 0.28);
+    // Viền cỏ trên mép (v = 1 ở mép trên vách → hàng ảnh trên cùng)
+    g.fillStyle = '#4f9a3f';
+    g.fillRect(0, 0, s, 22);
+    for (let x = 0; x < s; x += 6) {
+      const d = 22 + rnd() * 16;
+      g.beginPath(); g.moveTo(x - 2, 20); g.lineTo(x + 3, d); g.lineTo(x + 8, 20); g.fill();
+    }
+    g.fillStyle = '#6cb556';
+    g.fillRect(0, 0, s, 7);
+  });
+  t.wrapS = THREE.RepeatWrapping;
+  t.wrapT = THREE.ClampToEdgeWrapping;
+  return t;
+}
+
+// Bậc thang quanh làng: mỗi bậc là 1 khối đùn (mặt cỏ + vách đất), 2 lệnh vẽ mỗi bậc.
+export function createTerraces(mode = 'day') {
+  const group = new THREE.Group();
+  const OUT = 130;
+  const cliffTex = makeCliffTex();
+  // Toạ độ UV vách của ExtrudeGeometry: u = mét theo phương ngang, v = 1 − độ cao đùn → đổi về 0 (chân) … 1 (mép)
+  cliffTex.repeat.set(1 / 4, -1 / TERRACE_H);
+  cliffTex.offset.set(0, 1 / TERRACE_H);
+  const cliffMat = new THREE.MeshLambertMaterial({ map: cliffTex });
+  const topMats = [];
+  const makeTopTex = (m) => { const t = makeOrganicGrassTex(m); t.repeat.set(1 / 6, 1 / 6); return t; };
+  const topTex = makeTopTex(mode);
+  // Bậc xa hơi sáng & ngả vàng (không khí xa)
+  const tint = [0xffffff, 0xf4f8e8, 0xeef2dc, 0xe8ecd4];
+  for (let k = 0; k < TERRACE_OFF.length; k++) {
+    const outline = terraceOutline(k);
+    // Hình phẳng (x, −z) để sau khi xoay −90° quanh X, trục đùn +z thành +y và y hình thành −z… nên đảo dấu z
+    const shape = new THREE.Shape();
+    shape.moveTo(-OUT, -OUT); shape.lineTo(OUT, -OUT); shape.lineTo(OUT, OUT); shape.lineTo(-OUT, OUT); shape.lineTo(-OUT, -OUT);
+    const hole = new THREE.Path();
+    outline.forEach(([x, z], i) => { if (i === 0) hole.moveTo(x, -z); else hole.lineTo(x, -z); });
+    hole.closePath();
+    shape.holes.push(hole);
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: TERRACE_H, bevelEnabled: false, curveSegments: 1 });
+    geo.rotateX(-Math.PI / 2);
+    geo.translate(0, k * TERRACE_H, 0);
+    const topMat = new THREE.MeshLambertMaterial({ map: topTex, color: tint[k] });
+    topMats.push(topMat);
+    const mesh = new THREE.Mesh(geo, [topMat, cliffMat]);
+    mesh.receiveShadow = true;
+    mesh.castShadow = k === 0; // chỉ bậc đầu đổ bóng xuống làng; bậc xa đã có sương che
+    group.add(mesh);
+  }
+
+  // Cầu thang gỗ ở 3 lối ra (Bắc · Đông · Tây) lên bậc đầu tiên: chỉ để trang trí, nằm ngoài vùng đi lại
+  const woodMat = new THREE.MeshLambertMaterial({ color: 0xb07a45 });
+  const stepGeos = [];
+  const STEPS = 8;
+  const addStairs = (x0, z0, dx, dz) => {
+    // Dò mép bậc đầu theo hướng (dx, dz)
+    let lo = 0; let hi = 40;
+    for (let it = 0; it < 20; it++) {
+      const mid = (lo + hi) / 2;
+      if (terraceSd(0, x0 + dx * mid, z0 + dz * mid) > 0) hi = mid; else lo = mid;
+    }
+    const ex = x0 + dx * hi; const ez = z0 + dz * hi;
+    const ry = Math.atan2(dx, dz);
+    for (let i = 0; i < STEPS; i++) {
+      const h = TERRACE_H * (i + 1) / STEPS;
+      const g = new THREE.BoxGeometry(2.6, h, 0.42);
+      g.translate(0, h / 2, -(STEPS - i) * 0.42 + 0.21);
+      g.rotateY(ry);
+      g.translate(ex, 0, ez);
+      stepGeos.push(g);
+    }
+    // 2 trụ lan can
+    for (const side of [-1, 1]) {
+      const p = new THREE.CylinderGeometry(0.09, 0.09, 1.0, 6);
+      p.translate(side * 1.4, TERRACE_H + 0.5, 0.1);
+      p.rotateY(ry);
+      p.translate(ex, 0, ez);
+      stepGeos.push(p);
+    }
+  };
+  addStairs(0, -20, 0, -1);
+  addStairs(40, 4.8, 1, 0);
+  addStairs(-40, -3.2, -1, 0);
+  const stairs = new THREE.Mesh(mergeGeometries(stepGeos.map((g) => g.toNonIndexed()), false), woodMat);
+  stepGeos.forEach((g) => g.dispose());
+  stairs.castShadow = true; stairs.receiveShadow = true;
+  group.add(stairs);
+
+  return {
+    group,
+    retexture(m) {
+      const t = makeTopTex(m);
+      for (const tm of topMats) { tm.map = t; tm.needsUpdate = true; }
+      cliffMat.color.setHex(m === 'starglade' ? 0x5d6f80 : 0xffffff);
+      woodMat.color.setHex(m === 'starglade' ? 0x5a4a3a : 0xb07a45);
+    },
+  };
+}
+
+// Đường đất mép mềm vẽ lên 1 tấm nền chung (thay 8 khối hộp lát đá: 1 lệnh vẽ, ngã tư liền mạch, hết tranh mặt).
+const PATH_AREA = { minX: -48, maxX: 48, minZ: -30, maxZ: 20 };
+export function createPathOverlay(segments, mode = 'day') {
+  const W = 1024; const H = 512;
+  const sx = W / (PATH_AREA.maxX - PATH_AREA.minX);
+  const sz = H / (PATH_AREA.maxZ - PATH_AREA.minZ);
+  const draw = (m) => {
+    const isSg = m === 'starglade';
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    const rect = (s, grow) => {
+      const x = (s.x - s.w / 2 - grow - PATH_AREA.minX) * sx;
+      const y = (s.z - s.d / 2 - grow - PATH_AREA.minZ) * sz;
+      const w = (s.w + grow * 2) * sx;
+      const h = (s.d + grow * 2) * sz;
+      return [x, y, w, h, Math.min(w, h) * 0.45];
+    };
+    const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
+    let seed = 5;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    const edge = isSg ? 'rgba(40,62,78,0.55)' : 'rgba(150,118,70,0.55)';
+    const core = isSg ? '#2a4152' : '#d9bd8a';
+    const light = isSg ? 'rgba(92,238,255,0.08)' : 'rgba(245,228,190,0.55)';
+    // 1) Viền đất ẩm loang ra cỏ, mép răng cưa tự nhiên
+    g.fillStyle = edge;
+    for (const s of segments) {
+      rr(...rect(s, 0.35));
+      const [x, y, w, h] = rect(s, 0.3);
+      const per = Math.ceil((w + h) * 2 / 9);
+      for (let i = 0; i < per; i++) {
+        const t = rnd();
+        const side = Math.floor(rnd() * 4);
+        const px = side < 2 ? x + t * w : (side === 2 ? x : x + w);
+        const py = side >= 2 ? y + t * h : (side === 0 ? y : y + h);
+        g.beginPath(); g.arc(px, py, 3 + rnd() * 6, 0, Math.PI * 2); g.fill();
+      }
+    }
+    // 2) Lòng đường (vẽ sau mọi viền nên chỗ giao nhau liền mạch)
+    g.fillStyle = core;
+    for (const s of segments) rr(...rect(s, 0));
+    // 3) Vệt sáng giữa đường, mảng loang, sỏi
+    for (const s of segments) {
+      const [x, y, w, h] = rect(s, -0.5);
+      if (w <= 0 || h <= 0) continue;
+      g.fillStyle = light;
+      rr(x, y, w, h, Math.min(w, h) * 0.45);
+      const n = Math.ceil(w * h / 260);
+      for (let i = 0; i < n; i++) {
+        const px = x + rnd() * w; const py = y + rnd() * h;
+        g.fillStyle = isSg ? 'rgba(15,30,40,0.35)' : (i % 3 ? 'rgba(160,125,80,0.28)' : 'rgba(255,245,220,0.5)');
+        g.beginPath(); g.ellipse(px, py, 2 + rnd() * 9, 1.5 + rnd() * 5, rnd() * 3, 0, Math.PI * 2); g.fill();
+      }
+      for (let i = 0; i < n / 4; i++) {
+        const px = x + rnd() * w; const py = y + rnd() * h; const r = 1.2 + rnd() * 1.8;
+        g.fillStyle = isSg ? 'rgba(92,238,255,0.35)' : 'rgba(120,100,80,0.55)';
+        g.beginPath(); g.ellipse(px, py + 1, r, r * 0.7, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = isSg ? 'rgba(150,240,255,0.4)' : 'rgba(250,240,220,0.9)';
+        g.beginPath(); g.ellipse(px - 0.5, py, r * 0.8, r * 0.55, 0, 0, Math.PI * 2); g.fill();
+      }
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 4;
+    return t;
+  };
+  const mat = new THREE.MeshLambertMaterial({
+    map: draw(mode), transparent: true, depthWrite: false,
+    polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2,
+  });
+  const geo = new THREE.PlaneGeometry(PATH_AREA.maxX - PATH_AREA.minX, PATH_AREA.maxZ - PATH_AREA.minZ);
+  geo.rotateX(-Math.PI / 2);
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.set((PATH_AREA.minX + PATH_AREA.maxX) / 2, 0.02, (PATH_AREA.minZ + PATH_AREA.maxZ) / 2);
+  mesh.renderOrder = 1; // luôn vẽ trên mảng đất mép mềm & vòng đá quảng trường (thứ tự cố định, không nhấp nháy)
+  mesh.receiveShadow = true;
+  return {
+    mesh,
+    retexture(m) { mat.map?.dispose(); mat.map = draw(m); mat.needsUpdate = true; },
+  };
+}
+
+// Cỏ cao dạng lá thật: 1 bụi = 9 lá thon, gốc sẫm ngọn sáng; cả bãi là 1 InstancedMesh (1 lệnh vẽ).
+// Gió lay & rạp theo bước chân tính trong shader theo toạ độ thế giới (giống createGrassField).
+const BLADE_PAL = {
+  meadow: [0x1d6b33, 0x7fd46a],
+  forest: [0x1a4a2c, 0x6fb860],
+  storm: [0x6a5620, 0xe2c873],
+};
+let bladeGeoCache = null;
+function makeTuftGeometry() {
+  if (bladeGeoCache) return bladeGeoCache;
+  const pos = []; const nor = []; const hgt = [];
+  let seed = 17;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const BL = 9;
+  for (let j = 0; j < BL; j++) {
+    const a = (j / BL) * Math.PI * 2 + rnd() * 0.5;
+    const r = 0.08 + rnd() * 0.3;
+    const bx = Math.cos(a) * r; const bz = Math.sin(a) * r;
+    const h = 0.75 + rnd() * 0.55;
+    const w = 0.09 + rnd() * 0.05; // nửa bề rộng gốc
+    const lean = 0.18 + rnd() * 0.22;
+    const ox = Math.cos(a) * lean; const oz = Math.sin(a) * lean;
+    // Mặt lá vuông góc với hướng nghiêng
+    const px = -Math.sin(a); const pz = Math.cos(a);
+    const P = (t, side, ww) => [bx + ox * t * t + px * ww * side, h * t, bz + oz * t * t + pz * ww * side];
+    const v0 = P(0, -1, w); const v1 = P(0, 1, w);
+    const v2 = P(0.55, -1, w * 0.7); const v3 = P(0.55, 1, w * 0.7);
+    const v4 = P(1, 0, 0);
+    const tris = [[v0, v1, v3], [v0, v3, v2], [v2, v3, v4]];
+    const hs = new Map([[v0, 0], [v1, 0], [v2, 0.55], [v3, 0.55], [v4, 1]]);
+    for (const [A, B, C] of tris) {
+      // 2 mặt (cùng pháp tuyến hướng lên → sáng đều như mặt cỏ, không mặt nào đen)
+      for (const tri of [[A, B, C], [A, C, B]]) {
+        for (const v of tri) { pos.push(...v); nor.push(0, 1, 0); hgt.push(hs.get(v)); }
+      }
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  geo.setAttribute('aH', new THREE.Float32BufferAttribute(hgt, 1));
+  geo.computeBoundingSphere();
+  bladeGeoCache = geo;
+  return geo;
+}
+export function createBladeField(zoneId, tufts) {
+  const geo = makeTuftGeometry();
+  const [baseHex, tipHex] = BLADE_PAL[zoneId] || BLADE_PAL.meadow;
+  const uniforms = {
+    uTime: { value: 0 },
+    uHero: { value: new THREE.Vector2(999, 999) },
+    uBase: { value: new THREE.Color(baseHex) },
+    uTip: { value: new THREE.Color(tipHex) },
+    // v1.90.0: sân đấu — cỏ trong bán kính z quanh (x, y) rạp sát đất (z = 0: tắt)
+    uClear: { value: new THREE.Vector3(0, 0, 0) },
+  };
+  const mat = new THREE.MeshLambertMaterial({ color: 0xffffff });
+  mat.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, uniforms);
+    sh.vertexShader = 'uniform float uTime;\nuniform vec2 uHero;\nuniform vec3 uBase;\nuniform vec3 uTip;\nuniform vec3 uClear;\nattribute float aH;\nvarying vec3 vBlade;\n'
+      + sh.vertexShader.replace(
+        '#include <project_vertex>',
+        `vec4 mvPosition = vec4(transformed, 1.0);
+        #ifdef USE_INSTANCING
+        mvPosition = instanceMatrix * mvPosition;
+        #endif
+        mvPosition = modelMatrix * mvPosition;
+        float hW = aH * aH;
+        mvPosition.x += sin(uTime * 1.6 + mvPosition.x * 0.7 + mvPosition.z * 0.45) * 0.12 * hW;
+        mvPosition.z += cos(uTime * 1.3 + mvPosition.x * 0.5) * 0.05 * hW;
+        vec2 dH = mvPosition.xz - uHero;
+        float dl = length(dH);
+        float bend = (1.0 - clamp(dl / 1.7, 0.0, 1.0)) * 0.7 * hW;
+        mvPosition.xz += (dH / max(dl, 0.001)) * bend;
+        mvPosition.y -= bend * 0.4;
+        if (uClear.z > 0.0) {
+          float cl = 1.0 - smoothstep(uClear.z * 0.7, uClear.z, length(mvPosition.xz - uClear.xy));
+          mvPosition.y = mix(mvPosition.y, 0.03 + mvPosition.y * 0.12, cl);
+        }
+        vBlade = mix(uBase, uTip, smoothstep(0.0, 1.0, aH)); // instanceColor đã nhân sẵn qua vColor
+        mvPosition = viewMatrix * mvPosition;
+        gl_Position = projectionMatrix * mvPosition;`,
+      );
+    sh.fragmentShader = 'varying vec3 vBlade;\n' + sh.fragmentShader.replace(
+      'vec4 diffuseColor = vec4( diffuse, opacity );',
+      'vec4 diffuseColor = vec4( diffuse * vBlade, opacity );',
+    );
+  };
+  mat.customProgramCacheKey = () => 'pw-blade';
+  const mesh = new THREE.InstancedMesh(geo, mat, tufts.length);
+  const dummy = new THREE.Object3D();
+  const col = new THREE.Color();
+  tufts.forEach((t, i) => {
+    dummy.position.set(t.x, t.y ?? 0.02, t.z);
+    dummy.rotation.set(0, t.ry || 0, 0);
+    dummy.scale.set(t.s, t.s * (0.9 + ((i * 7) % 5) * 0.06), t.s);
+    dummy.updateMatrix();
+    mesh.setMatrixAt(i, dummy.matrix);
+    const v = 0.88 + ((i * 13) % 9) * 0.03;
+    mesh.setColorAt(i, col.setRGB(v, v, v * 0.97));
+  });
+  mesh.instanceMatrix.needsUpdate = true;
+  if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+  mesh.receiveShadow = true;
+  mesh.computeBoundingSphere();
+  return {
+    mesh,
+    uniforms,
+    // Ban đêm Starglade: cỏ tối & ngả lam cho khớp nền (màu ngày giữ nguyên)
+    setMode(m) {
+      const night = m === 'starglade';
+      uniforms.uBase.value.setHex(baseHex);
+      uniforms.uTip.value.setHex(tipHex);
+      if (night) {
+        uniforms.uBase.value.multiplyScalar(0.32).lerp(new THREE.Color(0x0e2a33), 0.4);
+        uniforms.uTip.value.multiplyScalar(0.36).lerp(new THREE.Color(0x2f6f7a), 0.35);
+      }
     },
   };
 }

@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 27B + 27C — Vườn Rau Củ 3D, Bàn Chế Biến, Trạm Linh Thú & Hiệu Ứng 5 Hệ (`v1.79.0` · Done)
-- **Current Task**: Hoàn tất trọn bộ Phase 27A–27C (`v1.79.0` · `ielts-v130`): 10 bộ test tự động PASS (71/71) + mở bản chạy thử cho người dùng kiểm tra
-- **Last Activity**: 2026-12-13 · `v1.79.0` (`ielts-v130`): Vườn Rau Củ 3D 6 luống sống + tưới tăng tốc bằng 2 câu từ vựng + Bàn Chế Biến rau củ → đồ ăn Linh Thú + Trạm Linh Thú hồi phục/3 nhiệm vụ Thảo Nguyên + Hiệu ứng 5 hệ cho cả Solo 2.5D & PvP 2 người
+- **Current Phase**: ENH-19 — Band 4–5 trọn bộ Đọc & Nghe chuẩn sách + Practice Test (`v1.92.0` · `ielts-v146` · Done)
+- **Current Task**: Hoàn tất 10/10 Units Reading/Listening + 23 audio MP3 gốc + 9 sơ đồ WebP + IELTS Practice Test (`v1.92.0`)
+- **Last Activity**: 2026-12-14 · `v1.92.0` (`ielts-v146`): Nâng cấp trọn bộ Khóa Ôn Tập Trung Band 4–5 (131 câu Reading + 112 câu Listening + Practice Test 40 Listening & 40 điểm Reading, audio gốc & hình sơ đồ WebP)
 
 ## Progress Overview
 ```
@@ -42,7 +42,7 @@ Overall (46 tasks):                      [██████████] 100%
 
 ### Current Version
 ```
-1.69.0 (service worker ielts-v108, ASSET_CACHE ielts-assets-v7, POMO_AUDIO_CACHE ielts-pomo-audio-v1, schema v7, nhánh feat/world3d)
+1.92.0 (service worker ielts-v146, ASSET_CACHE ielts-assets-v10, BAND45_AUDIO_CACHE ielts-b45-audio-v1, schema v7)
 ```
 
 ### Version History

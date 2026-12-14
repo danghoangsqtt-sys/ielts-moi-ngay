@@ -326,6 +326,42 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Bếp: 17 công thức (`COOK_RECIPES`); món mới trong `PET_ITEMS` có `farmOnly: true`, ẩn khỏi cửa hàng, chỉ hiện trong túi khi đang có.
 - Không hành động nào tự cộng điểm: EXP chỉ đến từ thu hoạch, hái quả và câu trả lời đúng.
 
+### 4.36 Thảo Nguyên 3D bước 1: góc máy sa bàn, chất liệu hoạt hình, trời chuyển màu (v1.87.0)
+- **Góc máy**: góc nhìn 36° (trước 54°), máy lùi xa theo hệ số `CAM_K` để khung hình giữ nguyên độ rộng; vật xa và gần ít méo, cảnh trông như sa bàn thu nhỏ. Góc "Rộng" mặc định gần hơn trước để nhân vật to rõ. Sương lùi ra 50–112 m.
+- **Chất liệu**: nhân vật, linh thú, gia súc, cây ăn trái dùng `MeshToonMaterial` 3 nấc bóng + viền sáng quanh mép (dùng chung một chương trình shader), mặt bo tròn thay vì góc cạnh. Rẻ hơn chất liệu Standard trên điện thoại.
+- **Ánh sáng & trời**: phía đất của ánh sáng bán cầu ngả xanh lam-lục (bóng có màu, không xám); vòm trời chuyển màu từ đỉnh xuống chân trời, khớp màu sương, đổi theo ngày/đêm Starglade.
+- Không đổi dữ liệu người học. Phân tích đầy đủ và các bước tiếp theo: `docs/brainstorm/session-2026-12-14-meadow-3d.md`.
+
+### 4.37 Thảo Nguyên 3D bước 2: bậc thang vách đất, đường đất, cỏ lá thật (v1.88.0)
+- **Địa hình** (`js/pet-world-terrain.js`, thuần JS): vùng đi lại (`WORLD_BOUNDS`) vẫn phẳng y = 0; bên ngoài là 4 bậc thang cao 2,2 m mỗi bậc, mép lượn sóng, vách đất sọc tầng có viền cỏ, cầu thang gỗ ở 3 lối ra Bắc · Đông · Tây (trang trí, không đi lên được). Rừng bao quanh mọc trên mặt bậc (`meadowHeight`). Mỗi bậc 2 lệnh vẽ.
+- **Đường đi**: 8 đoạn đường vẽ lên một tấm nền chung (canvas 1024×512): viền đất ẩm răng cưa, lòng đường sáng giữa, sỏi nhỏ. Thay 8 khối hộp lát đá; ngã tư liền mạch, không còn tranh mặt.
+- **Cỏ cao**: mỗi bụi 9 lá thon gốc sẫm ngọn sáng, cả bãi là 1 `InstancedMesh` 72 bụi; gió lay và rạp theo bước chân trong shader như trước. Bãi Đỉnh Bão Tố cỏ vàng úa, Rừng xanh rêu.
+- **Ngày/đêm**: đường, bậc thang, cỏ lá và mảng đất dưới bãi cỏ đều tối & ngả lam khi chuyển Starglade.
+- Mây dời ra chân trời phía Bắc (máy quay mới cao hơn mây nên trước đó mây che làng). Nút ở tab Trò chơi đổi thành "Vào Thảo Nguyên 3D".
+
+### 4.38 Thảo Nguyên 3D bước 3: viền đen mảnh, mắt to, bóng tròn (v1.89.0)
+- **Viền** (`js/pet-world-3d-models.js`): nhân vật chính, 3 linh thú 3D và trứng có viền nâu đen kiểu "vỏ lộn ngược" (mặt sau phình theo pháp tuyến 0,032). Đỉnh trùng được hàn để viền khối hộp không hở góc. Viền của mọi khối cùng một khớp gộp thành 1 khối (mỗi khớp 1 lệnh vẽ); khối tự cử động (áo choàng, chóp đuôi Hỏa Hồ) có viền riêng đi theo. Bỏ qua khối nhỏ (mắt, đốm). Khoảng +40 lệnh vẽ cho cả làng. Gia súc và cây chưa có viền.
+- **Mắt to**: cầu dẹt không nhận ánh sáng, mặt trước vẽ canvas (tròng màu theo loài, 2 đốm sáng). Nhân vật xanh xám, Quang Khuyển nâu, Hỏa Hồ hổ phách, Thủy Long xanh ngọc.
+- **Bóng tròn**: vệt tối mềm dưới chân nhân vật và linh thú (vẽ trên lớp đường đất), để nhân vật bám đất cả ở chỗ không có bóng đổ thật.
+
+### 4.39 Thảo Nguyên 3D bước 4: sân đấu 3D ngay trên bãi cỏ (v1.90.0)
+- **Sân đấu** (`js/pet-world-arena.js`): gặp thú hoang thì trận diễn ra ngay chỗ nhân vật đứng. Linh Thú của mình (bản 3D, phóng to 1,5 lần; chưa có thì dùng tranh) đứng trước, nhân vật đứng sau bên trái, đối thủ (tranh pixel, giữ bộ lọc màu của loài) đứng phía trước. Dưới chân hai bên có vòng sân màu theo hệ, xoay chậm. Cỏ lá thật trong bán kính 4,2 rạp sát đất để không che con nào.
+- **Máy quay**: lướt từ góc sa bàn tới sau lưng Linh Thú, thấp ngang vai. Khung hình dời lên để sân đấu nằm giữa nửa trên màn hình (phần không bị bảng câu hỏi che). Rời trận thì máy trượt về góc cũ. HUD bản đồ ẩn trong trận.
+- **Hiệu ứng**: mỗi lượt trả lời, bên đánh lao tới, bắn quả cầu sáng theo hệ (có đuôi hạt); trúng thì toé hạt, vòng sóng loang và máy rung nhẹ. Quang có cột sáng, Lôi có tia sét, Hỏa/Mộc có hạt bay lên, Thủy có sóng loang rộng. Bên thua mờ dần (đối thủ) hoặc nghiêng ngã (Linh Thú mình). Toàn bộ dùng bể đối tượng tạo sẵn (56 hạt, 3 vòng, 2 cầu, 1 cột, 1 sét), không tạo rác mỗi lượt.
+- **Giữ nguyên**: khung câu hỏi IELTS, kỹ năng, đồng hồ, thẻ máu, số sát thương và thẻ kết quả vẫn là HTML. Cách tính sát thương, phần thưởng và EXP không đổi: chỉ cộng sau khi trả lời xong trận (`finishBattle`). Sân đấu chỉ là phần hình ảnh.
+
+### 4.40 Band 4–5: thêm phần Đọc & Nghe, làm thử Unit 1 (v1.91.0)
+- **Module tùy chọn** (`js/band45.js`): `MODULE_META` có thêm `reading` (📖 Đọc, kỹ năng `rea`) và `listening` (🎧 Nghe, kỹ năng `lis`). Tab chỉ hiện ở Unit có `lesson.reading` / `lesson.listening`; ở trang 10 Unit, `index.json` báo qua `counts.readingQ` / `counts.listeningQ`. Tiến độ ("x/y mục") tính theo số module thật của từng Unit.
+- **Dữ liệu** (`data/band45/uXX.json`): `reading = { title, skill, timeMins, strategy[], passages[{ id, title, lettered, text, glossary[], questions[] }] }`, `listening = { ..., parts[{ id, title, section, speakers, text, audio?, questions[] }] }`. Câu hỏi: `tfng` / `match` / `mcq` có `options` + `answer` (chỉ số); `short` có `answer` + `accept[]`, chấm bằng `norm`. Mọi câu có `explain` tiếng Việt trích câu trong bài.
+- **Cách làm**: làm hết câu trên một trang rồi Nộp bài. Bài nghe phát bằng `speakDialog` (giọng theo `speakers`, chọn tốc độ 0,7–1,1×), lời bài nghe ẩn cho tới khi bấm Hiện hoặc nộp bài; nếu phần nghe có `audio` thì phát file đó. Đạt ≥ 60% là xong mục.
+- **Thưởng**: qua `onQuestDone` như các module khác (giảm dần theo lượt Band 4–5 trong ngày); có ≥ 1 câu đúng thì ghi 1 bài đọc/nghe vào nhiệm vụ ngày (`recordStudy`, nguồn `band45`). Không có câu đúng thì không thưởng.
+- **Nội dung**: bài đọc, kịch bản nghe và câu hỏi đều tự soạn theo chủ đề Unit, không chép bài, lời thoại, hình hay file nghe của giáo trình. Unit 1: 1 bài đọc 6 đoạn A–F (12 câu: T/F/NG, Đoạn nào, điền ≤ 2 từ) + 2 phần nghe (Section 1 điền form 6 câu, Section 2 trắc nghiệm 4 câu). Unit 2–10 chưa có.
+
+### 4.41 Band 4–5 trọn bộ Reading & Listening chuẩn sách + IELTS Practice Test (v1.92.0)
+- **Nội dung chuẩn sách** (`data/band45/u01..u10.json` + `data/band45/practice-test.json`): theo xác nhận đầy đủ quyền sử dụng từ người học, toàn bộ 10/10 Units có đầy đủ Reading (R1 + R2, tổng 131 câu) và Listening (112 câu) cùng đề **IELTS Practice Test** trọn bộ cuối sách (Listening 4 Sections · 40 câu + Reading 3 Passages · 38 mục / 40 điểm), kèm Recording Scripts nguyên văn, Answer Key chuẩn và giải thích tiếng Việt trích dẫn chứng.
+- **Audio gốc & Cache offline** (`assets/audio/band45/*.mp3`, `sw.js`): 23 track từ Class Audio CD1/CD2 nén 48kbps mono (31,1 MB), phát qua `<audio>` kèm nút tua `±5s` và chỉnh tốc độ `0.75×–1.25×`, lưu đệm theo nhu cầu ở `BAND45_AUDIO_CACHE` (`ielts-b45-audio-v1`) qua `serveRange` (không làm nặng precache lúc cài PWA).
+- **Hình ảnh / Sơ đồ & Dạng bài đầy đủ** (`js/band45.js`, `img/band45/*.webp`): 9 hình sơ đồ/bản đồ WebP (chạm phóng to `.b45-lightbox`), hỗ trợ `wordBox`, `table`, `ynng`, `heading`, `label`, và `multi` (chọn nhiều đáp án Pick from a list).
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

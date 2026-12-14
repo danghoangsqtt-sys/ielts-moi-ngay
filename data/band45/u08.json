@@ -1429,6 +1429,357 @@
         }
       ]
     },
+    "reading": {
+      "title": "Here today, gone tomorrow",
+      "skill": "Summary completion & Matching features",
+      "timeMins": 20,
+      "strategy": [
+        {
+          "heading": "Summary completion (Questions 1–7)",
+          "tip": "Đọc tiêu đề đoạn tóm tắt ('Polar tourism – the figures') để khoanh vùng nhanh các đoạn chứa số liệu (đoạn 2–5). Lưu ý thứ tự đáp án trong bài tóm tắt có thể KHÔNG hoàn toàn theo đúng thứ tự trong bài đọc; luôn kiểm tra ngữ pháp sau khi điền."
+        },
+        {
+          "heading": "Matching features (Questions 8–12)",
+          "tip": "Scan nhanh tên riêng A–D (Louisa Richardson, Rod Downie, Frigg Jørgensen, Prisca Campbell) trong bài đọc và gạch chân. Đọc kỹ câu trích dẫn xung quanh từng nhân vật rồi đối chiếu paraphrase với các phát biểu 8–12."
+        }
+      ],
+      "passages": [
+        {
+          "id": "u08-r1",
+          "em": "🧊",
+          "title": "Here today, gone tomorrow",
+          "subtitle": "The Arctic and Antarctica are now within reach of the modern tourist, with many going to see these icy wildernesses before it's too late. Christian Amodeo reports on the growth of polar tourism. (adapted from Geographical magazine)",
+          "wordBox": {
+            "title": "List of People (Questions 8–12)",
+            "items": [
+              "A — Louisa Richardson",
+              "B — Rod Downie",
+              "C — Frigg Jørgensen",
+              "D — Prisca Campbell"
+            ]
+          },
+          "text": "Travel at the North and South Poles has become an expensive leisure activity, suitable for tourists of all ages. The poles may be inhospitable places, but they are seeing increasing numbers of visitors.\nAnnual figures for the Arctic, where tourism has existed since the 19th century, have increased from about a million in the early 1990s to more than 1.5 million today. This is partly because of the lengthening summer season brought about by climate change.\nMost visitors arrive by ship. In 2007, 370,000 cruise passengers visited Norway, twice the number that arrived in 2000. Iceland, a country where tourism is the second-largest industry, has enjoyed an annual growth rate of nine percent since 1990. Meanwhile, Alaska received some 1,029,800 passengers, a rise of 7.3 percent from 2006. Greenland has seen the most rapid growth in marine tourism, with a sharp increase in cruise-ship arrivals of 250 percent since 2004.\nThe global economic downturn may have affected the annual 20.6 percent rate of increase in visitors to the Antarctic – last season saw a drop of 17 percent to 38,200 – but there has been a 760 percent rise in land-based tourism there since 1997. More people than ever are landing at fragile sites, with light aircraft, helicopters and all-terrain vehicles increasingly used for greater access, while in the past two seasons, 'fly-sail' operations have begun. These deliver tourists by air to ships, so far more groups can enjoy a cruise in a season; large cruise ships capable of carrying up to 800 passengers are not uncommon.\nIn addition, it seems that a high number of visitors return to the poles. 'Looking at six years' worth of data, of the people who have been to the polar regions, roughly 25 percent go for a second time,' says Louisa Richardson, a senior marketing executive at tour operator Exodus.\nIn the same period that tourism has exploded, the 'health' of the poles has 'deteriorated'. 'The biggest changes taking place in the Antarctic are related to climate change,' says Rod Downie, Environmental Manager with the British Antarctic Survey (BAS). Large numbers of visitors increase these problems.\nAlthough polar tourism is widely accepted, there have been few regulations up until recently. At the meeting of the Antarctic Treaty in Baltimore, the 28 member nations adopted proposals for limits to tourist numbers. These included safety codes for tourist vessels in Antarctic waters, and improved environmental protection for the continent. They agreed to prevent ships with more than 500 passengers from landing in Antarctica, as well as limit the number of passengers going ashore to a maximum of 100 at any one time, with a minimum of one guide for every 20 tourists. 'Tourism in Antarctica is not without its risks,' says Downie. 'After all, Antarctica doesn't have a coastguard rescue service.'\n'So far, no surveys confirm that people are going quickly to see polar regions before they change,' says Frigg Jørgensen, General Secretary of the Association of Arctic Expedition Cruise Operators (AECO). 'However, Hillary Clinton and many other big names have been to Svalbard in the northernmost part of Norway to see the effects of climate change. The associated media coverage could influence others to do the same.'\nThese days, rarely a week passes without a negative headline in the newspapers. The suffering polar bear has become a symbol of a warming world, its plight a warning that the clock is ticking. It would seem that this ticking clock is a small but growing factor for some tourists. 'There's an element of \"do it now\",' acknowledges Prisca Campbell, Marketing Director of Quark Expeditions, which takes 7,000 people to the poles annually. Leaving the trip until later, it seems, may mean leaving it too late.",
+          "glossary": [
+            {
+              "w": "inhospitable",
+              "vi": "khắc nghiệt, khó sinh sống"
+            },
+            {
+              "w": "downturn",
+              "vi": "sự suy thoái (kinh tế)"
+            },
+            {
+              "w": "fragile",
+              "vi": "mong manh, dễ bị tổn hại"
+            },
+            {
+              "w": "deteriorate",
+              "vi": "xuống cấp, trở nên tồi tệ hơn"
+            },
+            {
+              "w": "vessel",
+              "vi": "tàu thuyền lớn"
+            },
+            {
+              "w": "coastguard",
+              "vi": "lực lượng tuần duyên cứu hộ"
+            },
+            {
+              "w": "plight",
+              "vi": "hoàn cảnh đáng thương, tình cảnh khốn đốn"
+            }
+          ],
+          "qTitle": "Questions 1–12",
+          "questions": [
+            {
+              "type": "short",
+              "note": "Questions 1–7 · Summary completion: 'Polar tourism – the figures'. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage.",
+              "q": "Tourism in the Arctic began in the ________, and visitor numbers have risen since that time.",
+              "answer": "19th century",
+              "accept": [
+                "nineteenth century"
+              ],
+              "explain": "Đoạn 2: \"Annual figures for the Arctic, where tourism has existed since the 19th century, have increased...\" (existed since = began in → '19th century')."
+            },
+            {
+              "type": "short",
+              "q": "These days, over ________ people travel there, mostly by ship.",
+              "answer": "1.5 million",
+              "accept": [
+                "1,500,000"
+              ],
+              "explain": "Đoạn 2: \"have increased from about a million in the early 1990s to more than 1.5 million today.\" (more than = over, today = These days → '1.5 million')."
+            },
+            {
+              "type": "short",
+              "q": "The country with the greatest increase in visitors is ________.",
+              "answer": "Greenland",
+              "accept": [],
+              "explain": "Đoạn 3: \"Greenland has seen the most rapid growth in marine tourism, with a sharp increase in cruise-ship arrivals of 250 percent since 2004.\""
+            },
+            {
+              "type": "short",
+              "q": "Tourism has expanded in the Arctic because the ________ lasts longer than it used to.",
+              "answer": "summer",
+              "accept": [
+                "summer season"
+              ],
+              "explain": "Đoạn 2: \"This is partly because of the lengthening summer season brought about by climate change.\" (lengthening = lasts longer → 'summer' hoặc 'summer season')."
+            },
+            {
+              "type": "short",
+              "q": "Travel to the Antarctic has fallen by ________ over the past year.",
+              "answer": "17 percent",
+              "accept": [
+                "17%",
+                "17 %",
+                "seventeen percent"
+              ],
+              "explain": "Đoạn 4: \"last season saw a drop of 17 percent to 38,200\" (drop = fallen by → '17 percent' hoặc '17%')."
+            },
+            {
+              "type": "short",
+              "q": "However, many more people are using small planes and ________ to land on the ice.",
+              "answer": "helicopters",
+              "accept": [],
+              "explain": "Đoạn 4: \"More people than ever are landing at fragile sites, with light aircraft, helicopters and all-terrain vehicles increasingly used\" (light aircraft = small planes → điền 'helicopters')."
+            },
+            {
+              "type": "short",
+              "q": "Aircraft are also taking visitors to huge ships that hold as many as ________ tourists.",
+              "answer": "800",
+              "accept": [
+                "eight hundred"
+              ],
+              "explain": "Đoạn 4: \"large cruise ships capable of carrying up to 800 passengers are not uncommon.\" (capable of carrying up to = hold as many as → '800')."
+            },
+            {
+              "type": "match",
+              "note": "Questions 8–12 · Match each statement with the correct person, A–D (see List of People above). NB You may use any letter more than once.",
+              "q": "Some tourists believe they should not delay their trip to the poles.",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "answer": 3,
+              "explain": "D — Prisca Campbell (đoạn cuối): \"'There's an element of \"do it now\",' acknowledges Prisca Campbell... Leaving the trip until later, it seems, may mean leaving it too late.\" (do it now = should not delay)."
+            },
+            {
+              "type": "match",
+              "q": "There are some dangers to travelling in Antarctica.",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "answer": 1,
+              "explain": "B — Rod Downie (đoạn 7): \"'Tourism in Antarctica is not without its risks,' says Downie. 'After all, Antarctica doesn't have a coastguard rescue service.'\" (risks = dangers)."
+            },
+            {
+              "type": "match",
+              "q": "Some famous people have travelled to polar regions to look at the impacts of global warming.",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "answer": 2,
+              "explain": "C — Frigg Jørgensen (đoạn 8): \"'However, Hillary Clinton and many other big names have been to Svalbard in the northernmost part of Norway to see the effects of climate change.'\" (big names = famous people; effects of climate change = impacts of global warming)."
+            },
+            {
+              "type": "match",
+              "q": "Some tourists make more than one trip to the poles.",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "answer": 0,
+              "explain": "A — Louisa Richardson (đoạn 5): \"'Looking at six years' worth of data, of the people who have been to the polar regions, roughly 25 percent go for a second time,' says Louisa Richardson\" (go for a second time = make more than one trip)."
+            },
+            {
+              "type": "match",
+              "q": "There is no evidence that visitors are hurrying to the poles.",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "answer": 2,
+              "explain": "C — Frigg Jørgensen (đoạn 8): \"'So far, no surveys confirm that people are going quickly to see polar regions before they change,' says Frigg Jørgensen\" (no surveys confirm = no evidence; going quickly = hurrying)."
+            }
+          ]
+        }
+      ]
+    },
+    "listening": {
+      "title": "Welcoming visitors to a science museum",
+      "skill": "Section 2 · Sentence completion & Table completion",
+      "timeMins": 15,
+      "strategy": [
+        {
+          "heading": "Sentence completion (Questions 1–5)",
+          "tip": "Đọc kỹ các từ xung quanh chỗ trống và chú ý các cặp paraphrase mà hướng dẫn viên dùng (ví dụ: keep = put, safe = secure, buy = purchase, use a camera = take photographs, look after = don't lose). Đảm bảo câu hoàn chỉnh đúng ngữ pháp."
+        },
+        {
+          "heading": "Table completion (Questions 6–10)",
+          "tip": "Dựa vào tiêu đề cột (Name of film · Time · What you will see) để theo dõi mạch bài nói theo từng bộ phim 3D. Kiểm tra giới hạn từ (NO MORE THAN TWO WORDS AND/OR A NUMBER) và chính tả danh từ số ít/nhiều."
+        }
+      ],
+      "parts": [
+        {
+          "id": "u08-l1",
+          "em": "🏛️",
+          "title": "Part 1 · Visitor instructions at the Science Museum",
+          "section": 2,
+          "track": "CD2 Track 13",
+          "audio": "./assets/audio/band45/u08-l1.mp3",
+          "speakers": {
+            "Guide": "f"
+          },
+          "text": "Guide: Good morning, everyone, and welcome to the museum. Um ... there are a few points that you need to remember, so, before you go in, I'll just run through them. Then you can all go off and have a good time!\nGuide: So, first of all, you've all paid and you all have a ticket that allows you to go anywhere in the museum and includes one trip to the 3D cinema. So you need to make sure that you put tha ticket somewhere that is secure but easy to find. This is partly because you'll need to show it to our staff if you decide to go out at any time - there are two restaurants which are outdoors, for example - and, um, anyone who does decide to go outside should go and come back through the grey gates. Please don't use the emergency exits unless there really is an emergency!\nGuide: Now, I'm afraid that if you want to take photographs, you have to purchase a permit at the entrance ... we don't allow visitors to take photographs of anything in the museum unless they have a permit. If you'd like a picture of you and your friends at any time, just let us know. We have a number of professional photographers who'll take a photo for you.\nGuide: Um, another thing is that you must keep everything that belongs to you with you all the time. A lot of people will come to the museum during the day - you'll probably be here for most of the day yourselves - so don't lose your wallet and make sure you don't leave your mobile phone anywhere. It's easily done, and we aren't responsible for any losses while you're here.\nGuide: Er, as I mentioned earlier, you can go and see any of the films that are on in the 3D cinema. I'll tell you about those in a minute - there's also a schedule on the back of the museum guide. I suggest you get to the cinema entrance roughly five minutes early ... It takes very little time to seat everyone, so you won't be waiting for the show to begin.\nGuide: Well, I think those are all the instructions I need to give you ...",
+          "qTitle": "Questions 1–5",
+          "questions": [
+            {
+              "type": "short",
+              "note": "Complete the sentences below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+              "q": "Keep your ________ in a safe place throughout your visit.",
+              "answer": "ticket",
+              "accept": [],
+              "explain": "Guide nói: \"you need to make sure that you put the ticket somewhere that is secure but easy to find.\" (put ... somewhere that is secure = keep ... in a safe place → 'ticket')."
+            },
+            {
+              "type": "short",
+              "q": "Pass through the ________ to enter and leave the museum.",
+              "answer": "grey gates",
+              "accept": [
+                "gray gates"
+              ],
+              "explain": "Guide nói: \"anyone who does decide to go outside should go and come back through the grey gates.\" (go and come back = enter and leave → 'grey gates')."
+            },
+            {
+              "type": "short",
+              "q": "You need to buy a ________ if you want to use a camera in the museum.",
+              "answer": "permit",
+              "accept": [],
+              "explain": "Guide nói: \"if you want to take photographs, you have to purchase a permit at the entrance\" (purchase = buy; take photographs = use a camera → 'permit')."
+            },
+            {
+              "type": "short",
+              "q": "Look after your ________ and mobile phone.",
+              "answer": "wallet",
+              "accept": [],
+              "explain": "Guide nhắc giữ đồ cá nhân: \"so don't lose your wallet and make sure you don't leave your mobile phone anywhere.\" (don't lose = look after → 'wallet')."
+            },
+            {
+              "type": "short",
+              "q": "Arrive at the cinema about ________ before the start of the show.",
+              "answer": "five minutes",
+              "accept": [
+                "5 minutes",
+                "5 mins",
+                "five mins"
+              ],
+              "explain": "Guide khuyên: \"I suggest you get to the cinema entrance roughly five minutes early\" (get to = arrive at; roughly = about; early = before the start → 'five minutes' hoặc '5 minutes')."
+            }
+          ]
+        },
+        {
+          "id": "u08-l2",
+          "em": "🎬",
+          "title": "Part 2 · 3D Film Choice",
+          "section": 2,
+          "track": "CD2 Track 14",
+          "audio": "./assets/audio/band45/u08-l2.mp3",
+          "speakers": {
+            "Guide": "f"
+          },
+          "table": {
+            "headers": [
+              "Name of film",
+              "Time",
+              "What you will see"
+            ],
+            "rows": [
+              [
+                "The Secrets of the Nile",
+                "10.00 a.m.",
+                "The first (6) ________ along the river Nile"
+              ],
+              [
+                "(7) ________ Ocean",
+                "11.45 a.m.",
+                "Life at the bottom of the sea"
+              ],
+              [
+                "Dinosaurs Alive",
+                "(8) ________",
+                "A re-creation of a (9) ________ of dinosaur"
+              ],
+              [
+                "Arabia",
+                "2.30 p.m.",
+                "A trip across the (10) ________ and a dive in the Red Sea"
+              ]
+            ]
+          },
+          "text": "Guide: OK ... the films which are on today are being shown at different times. They're also about some amazing subjects. Let me tell you a little bit about them.\nGuide: The first one is called The Secrets of the Nile and starts in half an hour at ten o'clock. It's a beautiful film and it tells the story of the journey that was made down the river Nile for the very first time ... starting in the mountains of Ethiopia and passing through the Sudan and Egypt before reaching the Mediterranean Sea. You'll accompany the travellers as they explore some of Africa's truly amazing landscapes.\nGuide: The second film moves off land and into the sea. It's called Wild Ocean, and this one begins at 11.45. So you have some time to look round the museum first if you choose this title. In this film, you'll join the huge number of fish and other animals that live far down near the bottom of the sea. You'll see them search for food, migrate and fight for survival.\nGuide: Dinosaurs Alive is the third film showing today. It starts at 1.45 p.m. and runs for just 30 minutes. This is a film for people who like special effects because there are plenty of them! Scientists now have a lot of evidence to show that some animals from the dinosaur family are still living on Earth. So in this film, you'll live with a new species of dinosaur that has been re-created using computers.\nGuide: Our final film today is simply titled Arabia. It starts at 2.30 and is a little longer than the others, but it's a really wonderful experience. You'll ride through the desert on a camel. You'll also dive among the treasures of the Red Sea where you'll explore the ruins of an amazing lost city.\nGuide: Well, these are all magical experiences, so I'll let you decide what you want to see. If anyone has any questions ...",
+          "qTitle": "Questions 6–10",
+          "questions": [
+            {
+              "type": "short",
+              "note": "Complete the table '3D Film Choice' above. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+              "q": "[The Secrets of the Nile] The first ________ along the river Nile",
+              "answer": "journey",
+              "accept": [],
+              "explain": "Guide giới thiệu: \"it tells the story of the journey that was made down the river Nile for the very first time\" → điền 'journey'."
+            },
+            {
+              "type": "short",
+              "q": "[Film name · 11.45 a.m.] ________ Ocean",
+              "answer": "Wild",
+              "accept": [],
+              "explain": "Guide nói: \"It's called Wild Ocean, and this one begins at 11.45.\" → điền 'Wild'."
+            },
+            {
+              "type": "short",
+              "q": "[Dinosaurs Alive · Time] ________",
+              "answer": "1.45 p.m.",
+              "accept": [
+                "1.45",
+                "1:45",
+                "1:45 p.m.",
+                "1.45 pm",
+                "1:45 pm",
+                "1.45pm",
+                "1:45pm"
+              ],
+              "explain": "Guide nói: \"Dinosaurs Alive is the third film showing today. It starts at 1.45 p.m. and runs for just 30 minutes.\" → điền '1.45 p.m.'."
+            },
+            {
+              "type": "short",
+              "q": "[Dinosaurs Alive] A re-creation of a ________ of dinosaur",
+              "answer": "new species",
+              "accept": [],
+              "explain": "Guide nói: \"you'll live with a new species of dinosaur that has been re-created using computers.\" → điền 'new species'."
+            },
+            {
+              "type": "short",
+              "q": "[Arabia] A trip across the ________ and a dive in the Red Sea",
+              "answer": "desert",
+              "accept": [],
+              "explain": "Guide mô tả phim Arabia: \"You'll ride through the desert on a camel. You'll also dive among the treasures of the Red Sea\" → điền 'desert'."
+            }
+          ]
+        }
+      ]
+    },
     "writing": {
       "task": "task2",
       "subType": "two_part",

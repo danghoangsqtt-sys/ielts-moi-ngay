@@ -1,5 +1,5 @@
 // Thảo Nguyên Linh Thú HD-2.5D Màn Hình Dọc (Phase 27A · v1.78.0)
-// Phong cách Pokopia × Pokémon 3D: Địa hình bậc thang Three.js + Nhân vật & Linh Thú 2.5D chạy theo sau
+// Thảo Nguyên 3D: làng phẳng giữa bậc thang vách đất, nhân vật & Linh Thú 3D chạy theo sau (v1.87.0)
 // + 3 khu Bụi Cỏ Hoang Dã (Tall Grass) + Chiến đấu Solo 2.5D qua câu hỏi IELTS (tối ưu 1 tay màn dọc).
 import * as THREE from '../vendor/three/three.module.min.js';
 import { getMeta, setMeta } from './db.js';
@@ -10,6 +10,7 @@ import { buildPvpDeck, makeFighter, PVP_TIMERS, PVP_TYPE_LABEL } from './pet-pvp
 import { emitStudy } from './study-src.js';
 import { WILD_SPECIES } from './pet-wild-species.js';
 import { houseAt, buildRoom } from './pet-world-interior.js';
+import { createArena, ARENA_LAYOUT } from './pet-world-arena.js';
 import {
   GRASS_ZONES, FARM_SEEDS, detectGrassZone,
   rollWildEncounter, resolveWildTurn, rollWildReward,
@@ -25,8 +26,8 @@ import {
   animalIsAdult, feedAnimal, collectProduct, treatAnimal, butcherAnimal, buyAnimal, animalTodo,
 } from './pet-farm-core.js';
 import {
-  makeTallGrassTex, makeCropTextures, createGrassField, populateKayKitWorld,
-  makeStonePathTex, populateStargladeDecor,
+  makeCropTextures, createBladeField, populateKayKitWorld,
+  createTerraces, createPathOverlay, populateStargladeDecor,
   createMeadowGround, makeSoftPatchTex, PVP_GATE,
   FARM_FIELD, COOK_SPOT, RANCH_PEN, PIG_FIELD, WORLD_BOUNDS, farmPlotPos,
   ORCHARD_SPOTS, COOP, PASTURE,
@@ -204,38 +205,35 @@ function makeBillboardActor(imgUrl, size, shadowTex, { pixelArt = false, fallbac
   };
 }
 
-// Dựng thế giới Thảo Nguyên 3D bậc thang phong cách Pokopia
-function buildPokopiaWorld(scene, makeSign = makeSignSprite) {
+// Dựng thế giới Thảo Nguyên 3D: làng phẳng giữa các bậc thang vách đất
+function buildMeadowWorld(scene, makeSign = makeSignSprite) {
   const obstacles = []; // { x, z, r }
   const grassTufts = []; // v1.83.0: các khối cỏ gộp { mesh, uniforms }
   const waterMeshes = [];
+  const padMats = []; // v1.87.0: mảng đất mép mềm tối lại ban đêm
 
   // 1. Đồng cỏ trải tới chân trời (v1.81.0): làng phẳng, ngoài làng đồi thoải, sương che phần xa
   const meadow = createMeadowGround('day');
   scene.add(meadow.mesh);
   const groundMat = meadow.mat;
 
-  // 2. Đường lát gạch đá cổ có viền sáng dẫn hướng (Starglade Cobble Path)
-  const pathMat = new THREE.MeshLambertMaterial({ map: makeStonePathTex('day') });
-  // v1.83.1: mỗi đoạn đường cao hơn đoạn trước 6 mm. Trước đây mọi đoạn có mặt trên cùng độ cao 0.06 m
-  // nên ở chỗ giao nhau (ngã tư quảng trường) 2 mặt tranh nhau hiện → đường nhấp nháy khi camera di chuyển.
-  let pathLevel = 0;
-  const addPath = (x, z, w, d) => {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.08, d), pathMat);
-    m.position.set(x, 0.02 + pathLevel * 0.006, z);
-    pathLevel++;
-    m.receiveShadow = true;
-    scene.add(m);
-  };
-  addPath(0, 2, 4.4, 22);       // trục Bắc-Nam trung tâm
-  addPath(0, -3.2, 22, 2.6);    // trục ngang trước Trạm nối về 2 bãi cỏ (không cắt ngang bụi cỏ)
-  addPath(0, 4.8, 17, 2.8);     // trục ngang nối Hồ Nước ↔ đường Đông
-  addPath(0, -11.5, 3.4, 5.5);  // lối lên Đỉnh Bão Tố
-  // v1.82.0: đường lớn sang 2 vùng mới
-  addPath(16.8, 4.8, 16.8, 2.8);                    // Đông → Nông Trại Nắng
-  addPath(-20.5, -3.2, 19, 2.6);                    // Tây → Trang Trại Heo
-  addPath(RANCH_PEN.x, -0.5, 2.6, 3.2);             // nhánh xuống cổng chuồng heo
-  addPath(PIG_FIELD.x, -6.9, 2.4, 4.6);             // nhánh lên Đồi Heo Rừng
+  // 1b. v1.87.0: bậc thang vách đất bao quanh làng (thay đồi thoải) + cầu thang gỗ ở 3 lối ra
+  const terraces = createTerraces('day');
+  scene.add(terraces.group);
+
+  // 2. v1.87.0: đường đất mép mềm vẽ lên 1 tấm nền (trước: 8 khối hộp lát đá chồng nhau ở ngã tư → nhấp nháy)
+  const PATHS = [
+    { x: 0, z: 2, w: 4.4, d: 22 },          // trục Bắc-Nam trung tâm
+    { x: 0, z: -3.2, w: 22, d: 2.6 },       // trục ngang trước Trạm nối về 2 bãi cỏ (không cắt ngang bụi cỏ)
+    { x: 0, z: 4.8, w: 17, d: 2.8 },        // trục ngang nối Hồ Nước ↔ đường Đông
+    { x: 0, z: -11.5, w: 3.4, d: 5.5 },     // lối lên Đỉnh Bão Tố
+    { x: 16.8, z: 4.8, w: 16.8, d: 2.8 },   // Đông → Nông Trại Nắng
+    { x: -20.5, z: -3.2, w: 19, d: 2.6 },   // Tây → Trang Trại Heo
+    { x: RANCH_PEN.x, z: -0.5, w: 2.6, d: 3.2 }, // nhánh xuống cổng chuồng heo
+    { x: PIG_FIELD.x, z: -6.9, w: 2.4, d: 4.6 }, // nhánh lên Đồi Heo Rừng
+  ];
+  const paths = createPathOverlay(PATHS, 'day');
+  scene.add(paths.mesh);
 
   // 3. Vòng đá cổ ngữ quảng trường + tinh thể lục giác phát sáng + đom đóm Starglade
   const sgDecor = populateStargladeDecor(scene, obstacles);
@@ -357,6 +355,7 @@ function buildPokopiaWorld(scene, makeSign = makeSignSprite) {
     new THREE.PlaneGeometry(RANCH_PEN.hw * 2.3, RANCH_PEN.hd * 2.4),
     new THREE.MeshLambertMaterial({ map: makeSoftPatchTex('#a98157'), transparent: true, depthWrite: false }),
   );
+  padMats.push(penGround.material);
   penGround.rotation.x = -Math.PI / 2;
   penGround.position.set(RANCH_PEN.x, 0.03, RANCH_PEN.z);
   scene.add(penGround);
@@ -364,6 +363,7 @@ function buildPokopiaWorld(scene, makeSign = makeSignSprite) {
     new THREE.CircleGeometry(PIG_FIELD.r * 1.25, 40),
     new THREE.MeshLambertMaterial({ map: makeSoftPatchTex('#9bb35a'), transparent: true, depthWrite: false }),
   );
+  padMats.push(fieldGround.material);
   fieldGround.rotation.x = -Math.PI / 2;
   fieldGround.position.set(PIG_FIELD.x, 0.03, PIG_FIELD.z);
   scene.add(fieldGround);
@@ -387,23 +387,22 @@ function buildPokopiaWorld(scene, makeSign = makeSignSprite) {
       new THREE.PlaneGeometry(zDef.hw * 2.5, zDef.hd * 2.5),
       new THREE.MeshLambertMaterial({ map: makeSoftPatchTex(padHex), transparent: true, depthWrite: false }),
     );
+    padMats.push(pad.material);
     pad.rotation.x = -Math.PI / 2;
     pad.position.set(zDef.x, 0.03, zDef.z);
     scene.add(pad);
 
-    const gTex = makeTallGrassTex(zDef.id);
     let seed = zDef.id.length * 977 + 13;
     const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
     const tufts = [];
-    for (let i = 0; i < 90 && tufts.length < 30; i++) {
+    for (let i = 0; i < 260 && tufts.length < 72; i++) {
       const ux = rnd() * 2 - 1;
       const uz = rnd() * 2 - 1;
       if (ux * ux + uz * uz > 1) continue; // hình bầu dục, mép không thẳng
-      const sc = 0.8 + rnd() * 0.45;
-      tufts.push({ x: zDef.x + ux * (zDef.hw - 0.3), z: zDef.z + uz * (zDef.hd - 0.3), w: 1.7 * sc, h: 1.28 * sc, ry: rnd() * Math.PI });
+      tufts.push({ x: zDef.x + ux * (zDef.hw - 0.2), z: zDef.z + uz * (zDef.hd - 0.2), s: 0.85 + rnd() * 0.4, ry: rnd() * Math.PI * 2 });
     }
-    // v1.83.0: cả bãi cỏ là 1 khối, gió lay trong shader (trước đây 60 mesh rung từng cái trên CPU)
-    const field = createGrassField(gTex, tufts);
+    // v1.87.0: bụi cỏ lá thật, cả bãi 1 InstancedMesh; gió lay & rạp cỏ trong shader như trước
+    const field = createBladeField(zDef.id, tufts);
     scene.add(field.mesh);
     grassTufts.push(field);
     const zSign = makeSign(`${zDef.em} ${zDef.name}`, '#ffffff', zDef.color, '#0f172a');
@@ -411,7 +410,7 @@ function buildPokopiaWorld(scene, makeSign = makeSignSprite) {
     scene.add(zSign);
   }
 
-  return { obstacles, grassTufts, waterMeshes, plotVisuals, groundMat, pathMat, sgDecor, meadow };
+  return { obstacles, grassTufts, waterMeshes, plotVisuals, groundMat, paths, terraces, padMats, sgDecor, meadow };
 }
 
 // ============================================================
@@ -508,12 +507,33 @@ export async function mountPetWorld(hostEl, ctx = {}) {
 
   const scene = new THREE.Scene();
   // v1.81.0: nền trời = màu sương ở chân trời, sương bắt đầu gần hơn để đồng cỏ tan dần vào xa (không lộ mép)
-  const DAY = { sky: 0xcfe7ef, fog: 0xcfe7ef, hemiSky: 0xeaf6ff, hemiGround: 0x4f7a34, hemiI: 0.95, sun: 0xffe7c2, sunI: 1.45 };
+  // v1.87.0: bóng ngả xanh lam-lục (hemiGround) thay vì xám, trời chuyển màu từ đỉnh xuống chân trời
+  const DAY = { sky: 0xcfe7ef, skyTop: 0x7fbfe8, fog: 0xd6ecef, hemiSky: 0xeaf6ff, hemiGround: 0x5a8a78, hemiI: 1.0, sun: 0xffe7c2, sunI: 1.45 };
+  const SG = { sky: 0x0b1924, skyTop: 0x050c14, fog: 0x0d212e };
   scene.background = new THREE.Color(DAY.sky);
-  scene.fog = new THREE.Fog(DAY.fog, 34, 82);
+  // Máy quay xa hơn ~1,55 lần → sương cũng lùi ra tương ứng
+  scene.fog = new THREE.Fog(DAY.fog, 50, 112);
 
-  const camera = new THREE.PerspectiveCamera(54, 9 / 16, 1.0, 140); // near 1 m: tăng độ chính xác chiều sâu, bớt nhấp nháy mặt phẳng sát nhau
-  camera.position.set(0, 21.5, 24);
+  // v1.87.0: góc nhìn hẹp 36° (trước 54°), máy lùi xa: cảnh như sa bàn thu nhỏ, vật xa gần ít méo
+  const CAM_FOV = 36;
+  const CAM_K = Math.tan(THREE.MathUtils.degToRad(27)) / Math.tan(THREE.MathUtils.degToRad(CAM_FOV / 2));
+  const camera = new THREE.PerspectiveCamera(CAM_FOV, 9 / 16, 1.5, 190); // near 1,5 m: tăng độ chính xác chiều sâu, bớt nhấp nháy mặt phẳng sát nhau
+  camera.position.set(0, 21.5 * CAM_K, 24 * CAM_K);
+
+  // Vòm trời chuyển màu: 1 lệnh vẽ, không nhận sương, đi theo máy quay
+  const skyUniforms = { uTop: { value: new THREE.Color(DAY.skyTop) }, uHorizon: { value: new THREE.Color(DAY.fog) } };
+  const skyDome = new THREE.Mesh(
+    new THREE.SphereGeometry(160, 24, 12),
+    new THREE.ShaderMaterial({
+      uniforms: skyUniforms,
+      side: THREE.BackSide, depthWrite: false, fog: false,
+      vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'uniform vec3 uTop; uniform vec3 uHorizon; varying vec3 vP; void main(){ float h = clamp(normalize(vP).y, 0.0, 1.0); gl_FragColor = vec4(mix(uHorizon, uTop, pow(h, 0.6)), 1.0); }',
+    }),
+  );
+  skyDome.renderOrder = -1;
+  skyDome.frustumCulled = false;
+  scene.add(skyDome);
 
   const hemi = new THREE.HemisphereLight(DAY.hemiSky, DAY.hemiGround, DAY.hemiI);
   scene.add(hemi);
@@ -530,7 +550,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   // Biển tên: cỡ cố định trên màn hình, chỉ hiện ở gần nhân vật và không đè nhau (updateLabels)
   const labels = [];
   const makeLabel = (...a) => { const sp = makeSignSprite(...a); labels.push(sp); return sp; };
-  const { obstacles, grassTufts, waterMeshes, plotVisuals, pathMat, sgDecor, meadow } = buildPokopiaWorld(scene, makeLabel);
+  const { obstacles, grassTufts, waterMeshes, plotVisuals, paths, terraces, padMats, sgDecor, meadow } = buildMeadowWorld(scene, makeLabel);
   const STAGE_SCALE = [0.46, 0.7, 0.92, 1.08];
   const syncPlots3d = (now = Date.now()) => {
     for (let i = 0; i < plotVisuals.length; i++) {
@@ -642,6 +662,59 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     scene.add(a.group);
     roamPets.push({ actor: a, homeX, homeZ, phase: idx * 2.4 });
   });
+
+  // ============================================================
+  // v1.90.0: SÂN ĐẤU 3D NGAY TRÊN BÃI CỎ (bước 4) — nửa trên màn hình là cảnh 3D thật, nửa dưới là khung câu hỏi
+  // ============================================================
+  const arena = createArena(scene);
+  const arenaCam = new THREE.Vector3();
+  const arenaLook = new THREE.Vector3();
+  const camLookCur = new THREE.Vector3(0, 0.5, 0);
+  let arenaBlend = 0;
+  let arenaTemp = null; // Linh Thú dự phòng (tranh) khi chưa có Linh Thú 3D / chưa nuôi con nào
+  let arenaBack = null;
+  // Dời khung hình lên để tâm sân đấu nằm giữa nửa trên (phần không bị bảng câu hỏi che)
+  function fitBattleView() {
+    const stage = battleEl.querySelector('#pwbStage');
+    const stageH = stage ? stage.getBoundingClientRect().height : viewH * 0.43;
+    const shift = Math.max(0, 0.5 - (stageH / 2) / Math.max(1, viewH));
+    camera.setViewOffset(viewW, viewH, 0, viewH * shift, viewW, viewH);
+  }
+  function beginArena(player, enemy) {
+    const hx = heroActor.group.position.x;
+    const hz = heroActor.group.position.z;
+    let playerObj = pet3d ? pet3d.obj : (petActor ? petActor.group : null);
+    if (!playerObj && player.img) {
+      arenaTemp = makeBillboardActor(player.img, 1.7, shadowTex, { pixelArt: true });
+      scene.add(arenaTemp.group);
+      playerObj = arenaTemp.group;
+    }
+    const pos = arena.begin({
+      center: new THREE.Vector3(hx, 0, hz),
+      enemyImg: enemy.img, enemyFilter: enemy.imgFilter || '',
+      enemyElem: enemy.elem, playerElem: player.elem, playerObj,
+    });
+    arenaBack = { hx, hz };
+    const faceYaw = (from) => Math.atan2(pos.E.x - from.x, pos.E.z - from.z);
+    if (hero3d) { hero3d.obj.position.copy(pos.H); hero3d.obj.rotation.y = faceYaw(pos.H); hero3d.play('Idle'); }
+    if (pet3d) { pet3d.obj.rotation.y = faceYaw(pos.P); pet3d.obj.scale.setScalar(1.5); } // to hơn cho rõ trên sân
+    root.classList.add('is-battle3d');
+    for (const g of grassFields) g.uniforms.uClear?.value.set((pos.P.x + pos.E.x) / 2, (pos.P.z + pos.E.z) / 2, ARENA_LAYOUT.clearR);
+    battleEl.classList.add('is-3d');
+  }
+  function endArena() {
+    if (!arena.active) return;
+    arena.end();
+    for (const g of grassFields) g.uniforms.uClear?.value.set(0, 0, 0);
+    if (arenaTemp) { scene.remove(arenaTemp.group); arenaTemp = null; }
+    if (pet3d) pet3d.obj.scale.setScalar(1);
+    root.classList.remove('is-battle3d');
+    if (hero3d && arenaBack) { hero3d.obj.position.set(arenaBack.hx, 0, arenaBack.hz); hero3d.obj.rotation.y = heroYaw; }
+    arenaBack = null;
+    battleEl.classList.remove('is-3d');
+    camera.clearViewOffset();
+    arenaBlend = 1;
+  }
 
   // ============================================================
   // v1.82.0: HEO — heo rừng chạy trốn ở Đồi Heo Rừng, heo nuôi dạo trong chuồng
@@ -789,6 +862,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     camera.updateProjectionMatrix();
     viewW = w; viewH = h;
     for (const sp of labels) sizeLabel(sp, camera, h);
+    if (arena.active) fitBattleView();
   };
   let viewW = 1; let viewH = 1;
   resize();
@@ -913,6 +987,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
 
     const closeBattle = () => {
       clearInterval(battleTimer); battleTimer = null;
+      endArena();
       battleEl.hidden = true;
       battleEl.innerHTML = '';
       inBattle = false;
@@ -1075,6 +1150,8 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       if (fxSlot) fxSlot.innerHTML = `<span class="pwb-boom el-${atkElem}">${fxIco} -${turn.dmg}</span>`;
       if (hitTarget) hitTarget.classList.add('is-hit');
       haptic?.(turn.actor === 'player' ? 16 : 30);
+      arena.attack(turn.actor, atkElem);
+      if (turn.winner) setTimeout(() => arena.faint(turn.winner === 'player' ? 'enemy' : 'player'), 520);
 
       await new Promise((r) => setTimeout(r, 950));
       if (turn.winner) return finishBattle(turn.winner === 'player');
@@ -1124,7 +1201,9 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       battleEl.querySelector('#pwbDoneBtn').onclick = closeBattle;
     };
 
+    beginArena(player, enemy);
     renderBattle();
+    fitBattleView();
   }
 
   // ============================================================
@@ -1526,16 +1605,20 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   const applyWorldTheme = (mode) => {
     worldMode = mode;
     const isSg = mode === 'starglade';
-    scene.background.setHex(isSg ? 0x0b1924 : DAY.sky);
-    scene.fog.color.setHex(isSg ? 0x0d212e : DAY.fog);
+    scene.background.setHex(isSg ? SG.sky : DAY.sky);
+    scene.fog.color.setHex(isSg ? SG.fog : DAY.fog);
+    skyUniforms.uTop.value.setHex(isSg ? SG.skyTop : DAY.skyTop);
+    skyUniforms.uHorizon.value.setHex(isSg ? SG.fog : DAY.fog);
     hemi.color.setHex(isSg ? 0x67e8f9 : DAY.hemiSky);
     hemi.groundColor.setHex(isSg ? 0x0f292e : DAY.hemiGround);
     hemi.intensity = isSg ? 0.78 : DAY.hemiI;
     sun.color.setHex(isSg ? 0xa5f3fc : DAY.sun);
     sun.intensity = isSg ? 0.85 : DAY.sunI;
     meadow.retexture(mode);
-    pathMat.map = makeStonePathTex(mode);
-    pathMat.needsUpdate = true;
+    paths.retexture(mode);
+    terraces.retexture(mode);
+    for (const g of grassTufts) g.setMode?.(mode);
+    for (const pm of padMats) pm.color.setHex(isSg ? 0x3a4e58 : 0xffffff);
     sgDecor?.setMode(mode);
   };
   const themeBtn = root.querySelector('#pwThemeBtn');
@@ -1551,9 +1634,9 @@ export async function mountPetWorld(hostEl, ctx = {}) {
 
   // Chế độ góc nhìn Camera (Rộng / Toàn cảnh / Cận cảnh) tối ưu cho màn hình dọc 9:16
   const CAM_PRESETS = [
-    { label: '🔭 Rộng',      y: 21.5, dz: 18.8, lookZ: 2.2 },
-    { label: '🔭 Toàn cảnh', y: 27.5, dz: 23.5, lookZ: 2.0 },
-    { label: '🔭 Cận cảnh',  y: 13.8, dz: 11.4, lookZ: 1.6 },
+    { label: '🔭 Rộng',      y: 17.5 * CAM_K, dz: 15.4 * CAM_K, lookZ: 2.0 }, // v1.87.0: gần hơn, nhân vật to rõ như sa bàn
+    { label: '🔭 Toàn cảnh', y: 27.5 * CAM_K, dz: 23.5 * CAM_K, lookZ: 2.0 },
+    { label: '🔭 Cận cảnh',  y: 13.8 * CAM_K, dz: 11.4 * CAM_K, lookZ: 1.6 },
   ];
   let camIdx = 0;
   const camBtn = root.querySelector('#pwCamBtn');
@@ -1580,7 +1663,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   let traveling = false;
   // v1.84.0: đang ở trong nhà → { def, house, bounds, obstacles, spots, exit, dispose }
   let indoor = null;
-  const INDOOR_CAM = { y: 10.5, dz: 9.6, lookZ: 1.3 };
+  const INDOOR_CAM = { y: 10.5 * CAM_K, dz: 9.6 * CAM_K, lookZ: 1.3 };
   async function enterHouse(h) {
     if (inBattle || traveling || indoor) return;
     traveling = true;
@@ -2053,7 +2136,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     const dt = Math.min(0.05, (now - lastT) / 1000);
     lastT = now;
     // v1.83.0: màn đấu che kín bản đồ → không vẽ 3D để máy dành sức cho trận đấu
-    if (inBattle && !battleEl.hidden) return;
+    if (inBattle && !battleEl.hidden && !arena.active) return;
 
     if (!inBattle) {
       let mx = joy.x;
@@ -2253,13 +2336,20 @@ export async function mountPetWorld(hostEl, ctx = {}) {
         rp.actor.group.position.z = nz;
         rp.actor.sprite.position.y = rp.actor.size * 0.48 + Math.abs(Math.sin(now * 0.006 + rp.phase)) * 0.14;
       }
+    } else if (arena.active) {
+      // v1.90.0: trong trận 3D — nhân vật & Linh Thú đứng thở, sân đấu chạy hiệu ứng
+      if (hero3d) hero3d.update(dt);
+      if (pet3d) pet3d.update(dt, false);
+      if (arenaTemp) arenaTemp.sprite.position.y = arenaTemp.size * 0.48 + Math.sin(now * 0.004) * 0.06;
+      else if (petActor && !pet3d) petActor.sprite.position.y = petActor.size * 0.48 + Math.sin(now * 0.004) * 0.06;
+      arena.update(dt);
     }
 
     // Cỏ 2.5D rung rinh trong gió + rạp nhẹ theo bước chân nhân vật + mây 3D trôi + rau chín nhún nhảy
     const wt = now * 0.003;
     for (const cl of clouds) {
       cl.mesh.position.x += cl.spd * dt;
-      if (cl.mesh.position.x > 50) cl.mesh.position.x = -50;
+      if (cl.mesh.position.x > 80) cl.mesh.position.x = -80;
     }
     const phx = heroActor.group.position.x;
     const phz = heroActor.group.position.z;
@@ -2317,10 +2407,21 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     const cp = indoor ? INDOOR_CAM : CAM_PRESETS[camIdx];
     const camTx = heroActor.group.position.x;
     const camTz = heroActor.group.position.z + cp.dz;
-    camera.position.x += (camTx - camera.position.x) * Math.min(1, dt * 6);
-    camera.position.z += (camTz - camera.position.z) * Math.min(1, dt * 6);
-    camera.position.y += (cp.y - camera.position.y) * Math.min(1, dt * 6);
-    camera.lookAt(camera.position.x, 0.5, heroActor.group.position.z - cp.lookZ);
+    if (arena.active) {
+      // v1.90.0: máy quay lướt tới sau lưng Linh Thú, thấp ngang vai
+      arena.camPose(arenaCam, arenaLook);
+      camera.position.lerp(arenaCam, Math.min(1, dt * 4));
+      camLookCur.lerp(arenaLook, Math.min(1, dt * 4));
+    } else {
+      camera.position.x += (camTx - camera.position.x) * Math.min(1, dt * 6);
+      camera.position.z += (camTz - camera.position.z) * Math.min(1, dt * 6);
+      camera.position.y += (cp.y - camera.position.y) * Math.min(1, dt * 6);
+      arenaLook.set(camera.position.x, 0.5, heroActor.group.position.z - cp.lookZ);
+      // vừa đấu xong thì hướng nhìn trượt về từ từ, còn lại bám ngay như trước
+      if (arenaBlend > 0) { arenaBlend = Math.max(0, arenaBlend - dt); camLookCur.lerp(arenaLook, Math.min(1, dt * 5)); } else camLookCur.copy(arenaLook);
+    }
+    camera.lookAt(camLookCur);
+    skyDome.position.set(camera.position.x, 0, camera.position.z);
 
     if (now - plotSyncAt > 3000) { plotSyncAt = now; syncPlots3d(); syncOrchard(); }
     if (!inBattle && now - ctxCheckAt > 220) {

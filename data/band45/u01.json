@@ -1750,6 +1750,604 @@
         }
       ]
     },
+    "reading": {
+      "title": "Reading · Table Completion & Note Completion",
+      "skill": "Complete IELTS Bands 4–5 · Unit 1: Great places to be (Reading 1 & 2)",
+      "timeMins": 20,
+      "strategy": [
+        {
+          "heading": "Table Completion (Điền bảng)",
+          "tip": "Tìm nhanh các từ/cụm đồng nghĩa (paraphrase) giữa bảng và bài đọc (ví dụ: inhabitants = populations, lifestyle = way of life, don’t pay attention to = ignore), sau đó đọc kỹ câu chứa từ khóa và chép nguyên văn từ trong bài."
+        },
+        {
+          "heading": "Note Completion (Điền ghi chú)",
+          "tip": "Đọc tiêu đề ghi chú trước để khoanh vùng đúng đoạn trong bài đọc. Chú ý giới hạn từ (ONE WORD OR A NUMBER) và nhớ rằng đáp án trong dạng Note completion có thể KHÔNG theo đúng thứ tự bài đọc."
+        }
+      ],
+      "passages": [
+        {
+          "id": "u01-r1",
+          "em": "🌆",
+          "title": "The world's friendliest city",
+          "subtitle": "Adapted from an article by Victoria Harrison, BBC News",
+          "table": {
+            "headers": [
+              "city",
+              "positive aspects",
+              "negative aspects",
+              "% of help received"
+            ],
+            "rows": [
+              [
+                "Rio de Janeiro",
+                "• friendly inhabitants · • more (1) ___ lifestyle",
+                "• People don’t have so much (2) ___ · • Has reputation for (3) ___",
+                "93%"
+              ],
+              [
+                "Amsterdam and New York",
+                "• richer",
+                "People ... • have little (4) ___ · • don’t pay attention to (5) ___",
+                "Amsterdam: 53% · New York: 44%"
+              ]
+            ]
+          },
+          "text": "A team of social psychologists from California has spent six years studying the reactions of people in cities around the world to different situations. The results show that cities where people have less money generally have friendlier populations. Rio de Janeiro in Brazil, which is often known for its crime, comes out top, and the capital of Malawi, Lilongwe, comes third.\nBut what makes one city friendlier than another? The psychologists from California State University say it has got more to do with environment than culture or nationality.\nThey carried out a study into the way locals treated strangers in 23 cities around the world. The team conducted their research through a series of tests, where they dropped pens or pretended they were blind and needed help crossing the street.\nThe study concludes that people are more helpful in cities with a more relaxed way of life such as Rio. While they were there, researchers received help in 93 percent of cases, and the percentage in Lilongwe was only a little lower. However, richer cities such as Amsterdam and New York are considered the least friendly. Inhabitants of Amsterdam helped the researchers in 53 percent of cases and in New York just 44 percent. The psychologists found that, in these cities, people tend to be short of time, so they hurry and often ignore strangers.",
+          "glossary": [
+            {
+              "w": "social psychologist",
+              "vi": "nhà tâm lý học xã hội"
+            },
+            {
+              "w": "population",
+              "vi": "dân số, cư dân"
+            },
+            {
+              "w": "carry out / conduct",
+              "vi": "tiến hành (nghiên cứu)"
+            },
+            {
+              "w": "pretend",
+              "vi": "giả vờ"
+            },
+            {
+              "w": "inhabitant",
+              "vi": "cư dân"
+            },
+            {
+              "w": "be short of time",
+              "vi": "thiếu thời gian"
+            },
+            {
+              "w": "ignore",
+              "vi": "phớt lờ, không để ý đến"
+            }
+          ],
+          "qTitle": "Table Completion (Questions 1–5)",
+          "questions": [
+            {
+              "type": "short",
+              "note": "ONE WORD ONLY",
+              "q": "Rio de Janeiro — positive aspects: more _____ lifestyle",
+              "answer": "relaxed",
+              "accept": [
+                "relaxed"
+              ],
+              "explain": "Đoạn 4 ghi: \"people are more helpful in cities with a more relaxed way of life such as Rio.\" Ở đây \"lifestyle\" đồng nghĩa với \"way of life\" → đáp án là \"relaxed\"."
+            },
+            {
+              "type": "short",
+              "note": "ONE WORD ONLY",
+              "q": "Rio de Janeiro — negative aspects: People don't have so much _____.",
+              "answer": "money",
+              "accept": [
+                "money"
+              ],
+              "explain": "Đoạn 1 ghi: \"The results show that cities where people have less money generally have friendlier populations.\" Cụm \"don’t have so much\" = \"have less\" → đáp án là \"money\"."
+            },
+            {
+              "type": "short",
+              "note": "ONE WORD ONLY",
+              "q": "Rio de Janeiro — negative aspects: Has reputation for _____.",
+              "answer": "crime",
+              "accept": [
+                "crime"
+              ],
+              "explain": "Đoạn 1 ghi: \"Rio de Janeiro in Brazil, which is often known for its crime, comes out top...\". Cụm \"has reputation for\" = \"is known for\" → đáp án là \"crime\"."
+            },
+            {
+              "type": "short",
+              "note": "ONE WORD ONLY",
+              "q": "Amsterdam and New York — negative aspects: People have little _____.",
+              "answer": "time",
+              "accept": [
+                "time"
+              ],
+              "explain": "Đoạn 4 ghi: \"The psychologists found that, in these cities, people tend to be short of time...\". Cụm \"have little\" = \"be short of\" → đáp án là \"time\"."
+            },
+            {
+              "type": "short",
+              "note": "ONE WORD ONLY",
+              "q": "Amsterdam and New York — negative aspects: People don't pay attention to _____.",
+              "answer": "strangers",
+              "accept": [
+                "strangers"
+              ],
+              "explain": "Đoạn 4 ghi: \"...so they hurry and often ignore strangers.\" Cụm \"don’t pay attention to\" = \"ignore\" → đáp án là \"strangers\"."
+            }
+          ]
+        },
+        {
+          "id": "u01-r2",
+          "em": "🌴",
+          "title": "The happiest country in the world",
+          "subtitle": "Adapted from Yes! Magazine",
+          "text": "Children growing up in Costa Rica are surrounded by some of the most beautiful and diverse landscapes in the world. Preserving tropical rainforests isn't Costa Rica's only success, because the government also makes sure everyone has access to health-care and education. So when the New Economics Foundation released its second Happy Planet Index, Costa Rica came out number one. The index is a ranking of countries based on their impact on the environment and the health and happiness of their citizens.\nAccording to Mariano Rojas, a Costa Rican economics professor, Costa Rica is a mid-income country where citizens have plenty of time for themselves and for their relationships with others. 'A mid-income level allows most citizens to satisfy their basic needs. The government makes sure that all Costa Ricans have access to education, health and nutrition services.' Costa Ricans, he believes, are not interested in status or spending money to show how successful they are.\nCreated in 2008, the Happy Planet Index examines happiness on a national level and ranks 143 countries according to three measurements: their citizens' happiness, how long they live (which reflects their health), and how much of the planet's resources each country consumes. According to researcher Saamah Abdallah, the Index also measures the outcomes that are most important, and those are happy, healthy lives for everyone.",
+          "glossary": [
+            {
+              "w": "diverse landscape",
+              "vi": "cảnh quan đa dạng"
+            },
+            {
+              "w": "preserve",
+              "vi": "bảo tồn"
+            },
+            {
+              "w": "ranking",
+              "vi": "bảng xếp hạng"
+            },
+            {
+              "w": "mid-income",
+              "vi": "thu nhập trung bình"
+            },
+            {
+              "w": "satisfy basic needs",
+              "vi": "đáp ứng các nhu cầu cơ bản"
+            },
+            {
+              "w": "status",
+              "vi": "địa vị xã hội"
+            },
+            {
+              "w": "consume",
+              "vi": "tiêu thụ"
+            },
+            {
+              "w": "outcome",
+              "vi": "kết quả, thành quả"
+            }
+          ],
+          "qTitle": "Note Completion: The Happy Planet Index (Questions 6–11)",
+          "questions": [
+            {
+              "type": "short",
+              "note": "ONE WORD OR A NUMBER",
+              "q": "The Happy Planet Index — Year started: _____",
+              "answer": "2008",
+              "accept": [
+                "2008"
+              ],
+              "explain": "Đoạn 3 mở đầu: \"Created in 2008, the Happy Planet Index examines happiness on a national level...\". Từ \"started\" = \"created\" → đáp án là \"2008\"."
+            },
+            {
+              "type": "short",
+              "note": "ONE WORD OR A NUMBER",
+              "q": "Number of countries it lists: _____",
+              "answer": "143",
+              "accept": [
+                "143"
+              ],
+              "explain": "Đoạn 3 ghi: \"...and ranks 143 countries according to three measurements...\". Từ \"lists\" = \"ranks\" → đáp án là \"143\"."
+            },
+            {
+              "type": "short",
+              "note": "ONE WORD OR A NUMBER",
+              "q": "Measures each country's happiness according to: its effect on the _____ (i.e. the quantity of the Earth's [next gap] that it uses);",
+              "answer": "environment",
+              "accept": [
+                "environment"
+              ],
+              "explain": "Đoạn 1 ghi: \"The index is a ranking of countries based on their impact on the environment...\". Từ \"effect\" = \"impact\" → đáp án là \"environment\"."
+            },
+            {
+              "type": "short",
+              "note": "ONE WORD OR A NUMBER",
+              "q": "... (i.e. the quantity of the Earth's _____ that it uses);",
+              "answer": "resources",
+              "accept": [
+                "resources"
+              ],
+              "explain": "Đoạn 3 ghi: \"...and how much of the planet’s resources each country consumes.\" Ở đây \"the quantity\" = \"how much\", \"the Earth’s\" = \"the planet’s\", \"uses\" = \"consumes\" → đáp án là \"resources\"."
+            },
+            {
+              "type": "short",
+              "note": "ONE WORD OR A NUMBER",
+              "q": "... the _____ of the population (i.e. how long people live);",
+              "answer": "health",
+              "accept": [
+                "health"
+              ],
+              "explain": "Đoạn 3 ghi: \"how long they live (which reflects their health)\" và đoạn 1 ghi \"the health and happiness of their citizens\" → đáp án là \"health\"."
+            },
+            {
+              "type": "short",
+              "note": "ONE WORD OR A NUMBER",
+              "q": "... how happy its _____ are.",
+              "answer": "citizens",
+              "accept": [
+                "citizens"
+              ],
+              "explain": "Đoạn 1 ghi: \"the health and happiness of their citizens\" và đoạn 3 ghi \"their citizens’ happiness\" → đáp án là \"citizens\"."
+            }
+          ]
+        }
+      ]
+    },
+    "listening": {
+      "title": "Listening · Spelling, Numbers & Form Completion",
+      "skill": "Complete IELTS Bands 4–5 · Unit 1: Great places to be (CD1 Tracks 1–3)",
+      "timeMins": 20,
+      "strategy": [
+        {
+          "heading": "Nghe đánh vần tên riêng & chữ số",
+          "tip": "Trong IELTS Listening Section 1, tên người, tên đường và số điện thoại thường được đánh vần. Chú ý các cặp chữ cái dễ nhầm (A/E/I, G/J, M/N), cụm \"double + chữ cái\" và số 15 (fifteen) vs 50 (fifty)."
+        },
+        {
+          "heading": "Form Completion (Điền biểu mẫu)",
+          "tip": "Trước khi nghe, dự đoán loại thông tin cần điền ở mỗi chỗ trống (tên đánh vần, số điện thoại, ngày tháng, giá tiền, danh từ hay tính từ). Không viết quá giới hạn từ quy định (NO MORE THAN TWO WORDS AND/OR A NUMBER)."
+        }
+      ],
+      "parts": [
+        {
+          "id": "u01-w1",
+          "em": "🔤",
+          "title": "Warm-up 1: Checking Spelling & Numbers",
+          "section": 1,
+          "track": "CD1 Track 1",
+          "audio": "./assets/audio/band45/u01-w1.mp3",
+          "text": "Speaker 1: R-O-M-N-E-Y\nSpeaker 2: C-A-E-R-N-S\nSpeaker 3: B-R-A-double G\nSpeaker 4: J-I-C-K-E-double L\nSpeaker 5: Fawcett, that's F-A-W-C-E-double T.\nSpeaker 6: It costs 50 cents.\nSpeaker 7: My telephone number is 0726 05791.\nSpeaker 8: 30 Lovers Road, that's L-O-V-E-R-S.",
+          "qTitle": "Nghe và chọn Đúng (✓) hoặc Sai (✗) (Ví dụ câu 1: Romney = ✓)",
+          "questions": [
+            {
+              "type": "mcq",
+              "q": "Item 2: Cairns",
+              "options": [
+                "Đúng (✓)",
+                "Sai (✗)"
+              ],
+              "answer": 1,
+              "explain": "Audio đánh vần: \"C-A-E-R-N-S\" (Caerns), khác với \"Cairns\" → Sai (✗)."
+            },
+            {
+              "type": "mcq",
+              "q": "Item 3: Bragg",
+              "options": [
+                "Đúng (✓)",
+                "Sai (✗)"
+              ],
+              "answer": 0,
+              "explain": "Audio đánh vần: \"B-R-A-double G\" → khớp hoàn toàn với \"Bragg\" → Đúng (✓)."
+            },
+            {
+              "type": "mcq",
+              "q": "Item 4: Jeckyll",
+              "options": [
+                "Đúng (✓)",
+                "Sai (✗)"
+              ],
+              "answer": 1,
+              "explain": "Audio đánh vần: \"J-I-C-K-E-double L\" (Jickell), khác với \"Jeckyll\" → Sai (✗)."
+            },
+            {
+              "type": "mcq",
+              "q": "Item 5: Fawcett",
+              "options": [
+                "Đúng (✓)",
+                "Sai (✗)"
+              ],
+              "answer": 0,
+              "explain": "Audio đánh vần: \"Fawcett, that’s F-A-W-C-E-double T\" → khớp hoàn toàn → Đúng (✓)."
+            },
+            {
+              "type": "mcq",
+              "q": "Item 6: 15 cents",
+              "options": [
+                "Đúng (✓)",
+                "Sai (✗)"
+              ],
+              "answer": 1,
+              "explain": "Audio nói: \"It costs 50 cents\" (50 xu, không phải 15 xu) → Sai (✗)."
+            },
+            {
+              "type": "mcq",
+              "q": "Item 7: 0726 05791",
+              "options": [
+                "Đúng (✓)",
+                "Sai (✗)"
+              ],
+              "answer": 0,
+              "explain": "Audio đọc: \"My telephone number is 0726 05791\" → khớp chính xác → Đúng (✓)."
+            },
+            {
+              "type": "mcq",
+              "q": "Item 8: 30 Lower Road",
+              "options": [
+                "Đúng (✓)",
+                "Sai (✗)"
+              ],
+              "answer": 1,
+              "explain": "Audio đọc: \"30 Lovers Road, that’s L-O-V-E-R-S\" (Lovers Road, không phải Lower Road) → Sai (✗)."
+            }
+          ]
+        },
+        {
+          "id": "u01-w2",
+          "em": "🔢",
+          "title": "Warm-up 2: Spelling & Numbers Dictation",
+          "section": 1,
+          "track": "CD1 Track 2",
+          "audio": "./assets/audio/band45/u01-w2.mp3",
+          "text": "Speaker 1: B-R-A-C-K-E-N\nSpeaker 2: G-O-W-E-R\nSpeaker 3: J-E-R-E-M-Y\nSpeaker 4: P-O-double L-A-R-D\nSpeaker 5: V-E-R-N-O-N\nSpeaker 6: 17\nSpeaker 7: 01950 674236\nSpeaker 8: 31st",
+          "qTitle": "Nghe và viết chính xác tên hoặc chữ số (8 mục)",
+          "questions": [
+            {
+              "type": "short",
+              "note": "SPELLING",
+              "q": "Name 1: _____",
+              "answer": "Bracken",
+              "accept": [
+                "Bracken"
+              ],
+              "explain": "Audio đánh vần: \"B-R-A-C-K-E-N\" → Bracken."
+            },
+            {
+              "type": "short",
+              "note": "SPELLING",
+              "q": "Name 2: _____",
+              "answer": "Gower",
+              "accept": [
+                "Gower"
+              ],
+              "explain": "Audio đánh vần: \"G-O-W-E-R\" → Gower."
+            },
+            {
+              "type": "short",
+              "note": "SPELLING",
+              "q": "Name 3: _____",
+              "answer": "Jeremy",
+              "accept": [
+                "Jeremy"
+              ],
+              "explain": "Audio đánh vần: \"J-E-R-E-M-Y\" → Jeremy."
+            },
+            {
+              "type": "short",
+              "note": "SPELLING",
+              "q": "Name 4: _____",
+              "answer": "Pollard",
+              "accept": [
+                "Pollard"
+              ],
+              "explain": "Audio đánh vần: \"P-O-double L-A-R-D\" → Pollard."
+            },
+            {
+              "type": "short",
+              "note": "SPELLING",
+              "q": "Name 5: _____",
+              "answer": "Vernon",
+              "accept": [
+                "Vernon"
+              ],
+              "explain": "Audio đánh vần: \"V-E-R-N-O-N\" → Vernon."
+            },
+            {
+              "type": "short",
+              "note": "NUMBER",
+              "q": "Number 6: _____",
+              "answer": "17",
+              "accept": [
+                "17",
+                "seventeen"
+              ],
+              "explain": "Audio đọc: \"17\" (seventeen)."
+            },
+            {
+              "type": "short",
+              "note": "TELEPHONE NUMBER",
+              "q": "Number 7: _____",
+              "answer": "01950 674236",
+              "accept": [
+                "01950 674236",
+                "01950674236"
+              ],
+              "explain": "Audio đọc số điện thoại: \"01950 674236\"."
+            },
+            {
+              "type": "short",
+              "note": "ORDINAL NUMBER",
+              "q": "Number 8: _____",
+              "answer": "31st",
+              "accept": [
+                "31st",
+                "31",
+                "thirty-first",
+                "thirty first"
+              ],
+              "explain": "Audio đọc số thứ tự: \"31st\" (thirty-first)."
+            }
+          ]
+        },
+        {
+          "id": "u01-l1",
+          "em": "🏨",
+          "title": "Booking a holiday apartment",
+          "section": 1,
+          "track": "CD1 Track 3",
+          "audio": "./assets/audio/band45/u01-l1.mp3",
+          "table": {
+            "headers": [
+              "Dubai Palm Apartments — Enquiry Form",
+              "Details"
+            ],
+            "rows": [
+              [
+                "Enquiry taken by",
+                "Amanda"
+              ],
+              [
+                "Name",
+                "(1) ___"
+              ],
+              [
+                "Address",
+                "37 (2) ___, Vienna"
+              ],
+              [
+                "Telephone number",
+                "(3) ___"
+              ],
+              [
+                "Number of people",
+                "four"
+              ],
+              [
+                "Starting date",
+                "(4) ___ January"
+              ],
+              [
+                "Length of stay",
+                "(5) ___"
+              ],
+              [
+                "Price per day",
+                "maximum (6) ___ euros"
+              ],
+              [
+                "Other requirements",
+                "• fully equipped (7) ___ · • view of (8) ___ · • air conditioning must be (9) ___ · • (10) ___ for car"
+              ]
+            ]
+          },
+          "text": "Amanda: Dubai Palm Apartments, Amanda speaking. How can I help you?\nLeo: Oh hi, Amanda. I'm ringing to enquire about a holiday apartment for the month after next.\nAmanda: OK, no problem. Let me get your details first, then I'll tell you what we've got. Is that all right?\nLeo: Fine, go ahead.\nAmanda: OK. Can I have your name first, please?\nLeo: Yes, it's Leo Blucher, that's L-E-O – that's my first name – and my surname is B-L-U-C-H-E-R.\nAmanda: OK, I've got that. Where are you from, just out of interest, Leo?\nLeo: I'm Austrian.\nAmanda: Right, OK, and what's your address?\nLeo: It's number 37 Blumengasse in Vienna.\nAmanda: Right. Could you just spell Blumengasse for me, please, Leo? My German's not too good.\nLeo: Sure, it's B-L-U-M-E-N-G-A-double S-E.\nAmanda: Great, thanks, and what's the weather like in Vienna at the moment?\nLeo: It's pretty grey and rainy, I'm afraid. Hope it's better in Dubai.\nAmanda: Yes, it's lovely at the moment. Sunny and warm, but not too hot. Now, can you give me your phone number?\nLeo: Yes, it's 4312 11057.\nAmanda: Great. So, you're looking for a holiday apartment, Leo. How many people is it for, just yourself?\nLeo: No, there'll be four of us, two adults and two children.\nAmanda: Fine, and when would you like it from?\nLeo: Ideally from the 1st of January.\nAmanda: January the 1st. OK. I'll have a look and see what we've got. How long would you like to stay?\nLeo: Well, it depends a little bit on the price, but I think that about nine days would be perfect.\nAmanda: Fine. And, talking of prices, what would be your maximum, do you think?\nLeo: Well, I've looked on the Internet, but I don't know if I'm being realistic if I say 200 euros per day. Things seem to range from 150 to well over 400.\nAmanda: Well, it depends where, of course, but I think we could probably find something for you at that price.\nLeo: Great. There are various other things, though. Our children are quite small, and we don't want to take them to restaurants all the time, so one thing we'd really appreciate is a fully equipped kitchen so we can do some cooking.\nAmanda: Yes, I completely understand. Do you have any other special requirements?\nLeo: Yes, we live in the city centre hundreds of miles from the sea, so we'd really like to be able to see it from our apartment.\nAmanda: OK, I'll note that down. All our apartments come with air conditioning and central heating, by the way.\nLeo: Oh dear. One thing I don't like is the noise of air conditioning in the background. Can you make sure it's as quiet as possible?\nAmanda: Yes, I'll look into that. Anything else?\nLeo: Yes, just one more thing. We'd like to hire a car while we're in Dubai, so we'll need to have a parking space, I think – we don't want to have to walk a long way from the car to the apartment.\nAmanda: I think you're quite right. I'll look into all these things and make a list of possible apartments. Do you have an email address, so I can send them to you?",
+          "qTitle": "Form Completion: Dubai Palm Apartments (Questions 1–10)",
+          "questions": [
+            {
+              "type": "short",
+              "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Name: _____",
+              "answer": "Leo Blucher",
+              "accept": [
+                "Leo Blucher",
+                "Blucher"
+              ],
+              "explain": "Leo nói: \"Yes, it’s Leo Blucher, that’s L-E-O – that’s my first name – and my surname is B-L-U-C-H-E-R.\""
+            },
+            {
+              "type": "short",
+              "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Address: 37 _____, Vienna",
+              "answer": "Blumengasse",
+              "accept": [
+                "Blumengasse"
+              ],
+              "explain": "Leo nói: \"It’s number 37 Blumengasse in Vienna.\" và đánh vần: \"B-L-U-M-E-N-G-A-double S-E.\""
+            },
+            {
+              "type": "short",
+              "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Telephone number: _____",
+              "answer": "4312 11057",
+              "accept": [
+                "4312 11057",
+                "431211057"
+              ],
+              "explain": "Khi Amanda hỏi số điện thoại, Leo trả lời: \"Yes, it’s 4312 11057.\""
+            },
+            {
+              "type": "short",
+              "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Starting date: _____ January",
+              "answer": "1st",
+              "accept": [
+                "1st",
+                "1",
+                "first",
+                "the 1st",
+                "the first"
+              ],
+              "explain": "Leo nói: \"Ideally from the 1st of January.\" và Amanda xác nhận: \"January the 1st.\""
+            },
+            {
+              "type": "short",
+              "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Length of stay: _____",
+              "answer": "9 days",
+              "accept": [
+                "9 days",
+                "nine days",
+                "9",
+                "nine"
+              ],
+              "explain": "Leo nói: \"...I think that about nine days would be perfect.\" Đáp án chuẩn: nine / 9 days."
+            },
+            {
+              "type": "short",
+              "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Price per day: maximum _____ euros",
+              "answer": "200",
+              "accept": [
+                "200",
+                "two hundred"
+              ],
+              "explain": "Leo nói: \"...I don’t know if I’m being realistic if I say 200 euros per day.\" (150 và 400 chỉ là mức giá tham khảo trên mạng)."
+            },
+            {
+              "type": "short",
+              "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Other requirements: fully equipped _____",
+              "answer": "kitchen",
+              "accept": [
+                "kitchen"
+              ],
+              "explain": "Leo nói: \"...one thing we’d really appreciate is a fully equipped kitchen so we can do some cooking.\""
+            },
+            {
+              "type": "short",
+              "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Other requirements: view of _____",
+              "answer": "the sea",
+              "accept": [
+                "the sea",
+                "sea"
+              ],
+              "explain": "Leo nói: \"...we live in the city centre hundreds of miles from the sea, so we’d really like to be able to see it from our apartment.\""
+            },
+            {
+              "type": "short",
+              "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Other requirements: air conditioning must be _____",
+              "answer": "quiet",
+              "accept": [
+                "quiet"
+              ],
+              "explain": "Leo nói: \"One thing I don’t like is the noise of air conditioning in the background. Can you make sure it’s as quiet as possible?\""
+            },
+            {
+              "type": "short",
+              "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Other requirements: _____ for car",
+              "answer": "parking space",
+              "accept": [
+                "parking space",
+                "parking",
+                "space"
+              ],
+              "explain": "Leo nói: \"We’d like to hire a car while we’re in Dubai, so we’ll need to have a parking space, I think...\"."
+            }
+          ]
+        }
+      ]
+    },
     "writing": {
       "task": "task1",
       "subType": "pie_table",

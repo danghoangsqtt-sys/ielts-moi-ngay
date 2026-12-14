@@ -158,7 +158,7 @@ ok(art.includes('export const ORCHARD_SPOTS') && art.includes('export const COOP
 ok(world.includes("rollPests(farmMeta, Date.now())") && world.includes('ranchDaily(farmMeta, dstr())'), 'Mở bản đồ thì tung sâu & khám sức khỏe');
 for (const t of ["'Bắt sâu'", "'Hái quả'", "'Tưới cây'", "'Chữa bệnh'", "Xuất chuồng", "data-rtab"]) ok(world.includes(t), `Giao diện có ${t}`);
 ok(read('js/pet-world-3d-models.js').includes('export function createChicken3D') && read('js/pet-world-3d-models.js').includes('export function createCow3D'), 'Có mô hình gà & bò');
-ok(read('js/balance.js').includes("'1.86.0'") && read('sw.js').includes("'ielts-v140'"), 'Phiên bản 1.86.0 / v139');
+ok(read('js/balance.js').includes("'1.90.0'") && read('sw.js').includes("'ielts-v144'"), 'Phiên bản 1.86.0 / v139');
 
 console.log('9. Từ điển trên điện thoại (v1.86.0)');
 {
@@ -172,6 +172,66 @@ console.log('9. Từ điển trên điện thoại (v1.86.0)');
   ok(dict.includes('input.blur()') && dict.includes('if (!curQuery) setTimeout(() => input.focus()'), 'Tra xong hạ bàn phím · mở kèm từ không bật bàn phím');
   ok(man.shortcuts.some((s) => s.url === './?dict=1') && man.share_target?.params?.text === 'q', 'Lối tắt Tra từ điển & nhận chữ chia sẻ');
   ok(app.includes('function sharedDictQuery') && app.includes("qs.get('dict') === '1'"), 'App mở thẳng Từ điển từ lối tắt / chia sẻ');
+}
+
+console.log('10. Thảo Nguyên 3D bước 1: góc máy, toon, trời (v1.87.0)');
+{
+  const world = read('js/pet-world.js');
+  const models = read('js/pet-world-3d-models.js');
+  ok(world.includes('const CAM_FOV = 36;') && world.includes('* CAM_K'), 'Góc nhìn hẹp 36° và máy lùi theo CAM_K');
+  ok(world.includes('skyDome') && world.includes('skyUniforms.uTop.value.setHex'), 'Vòm trời chuyển màu, đổi theo ngày/đêm');
+  ok(world.includes('hemiGround: 0x5a8a78'), 'Bóng ngả xanh lam-lục');
+  ok(models.includes('const mat = toonMat;') && models.includes('MeshToonMaterial') && !models.includes('MeshStandardMaterial'), 'Nhân vật & linh thú dùng chất liệu toon');
+  ok(models.includes("customProgramCacheKey = () => 'pw-toon-rim'"), 'Viền sáng dùng chung 1 chương trình shader');
+}
+
+console.log('11. Thảo Nguyên 3D bước 2: bậc thang, đường đất, cỏ lá thật (v1.88.0)');
+{
+  const world = read('js/pet-world.js');
+  const art = read('js/pet-world-art.js');
+  const { meadowHeight, terraceLevel, TERRACE_H } = await import('../js/pet-world-terrain.js');
+  const WORLD_BOUNDS = { minX: -40, maxX: 40, minZ: -22, maxZ: 14 };
+  ok(art.includes('WORLD_BOUNDS = Object.freeze({ minX: -40, maxX: 40, minZ: -22, maxZ: 14 })'), 'Giới hạn đi lại không đổi');
+  ok(read('sw.js').includes('./js/pet-world-terrain.js'), 'sw.js lưu offline pet-world-terrain.js');
+  // Cả vùng đi lại phẳng (y = 0): nhân vật, NPC, vật nuôi vẫn đứng trên mặt đất
+  let flat = true;
+  for (let x = WORLD_BOUNDS.minX; x <= WORLD_BOUNDS.maxX; x += 2) for (let z = WORLD_BOUNDS.minZ; z <= WORLD_BOUNDS.maxZ; z += 2) if (meadowHeight(x, z) !== 0) flat = false;
+  ok(flat, 'Vùng đi lại hoàn toàn phẳng');
+  ok(terraceLevel(0, -80) >= 3 && meadowHeight(0, -80) === terraceLevel(0, -80) * TERRACE_H, 'Ngoài xa là bậc cao, chiều cao theo bậc');
+  ok(terraceLevel(60, 0) >= 1 && terraceLevel(-60, 0) >= 1, 'Bậc thang bao cả Đông lẫn Tây');
+  ok(art.includes('export function createTerraces') && world.includes('createTerraces(\'day\')'), 'Có bậc thang vách đất & cầu thang');
+  ok(art.includes('new THREE.InstancedMesh(geo, mat, tufts.length)') && art.includes("'pw-blade'"), 'Cỏ lá thật 1 InstancedMesh mỗi bãi');
+  ok(world.includes('g.setMode?.(mode)') && world.includes('paths.retexture(mode)') && world.includes('terraces.retexture(mode)'), 'Ngày/đêm đổi cả đường, bậc thang, cỏ');
+  ok(!world.includes('buildPokopiaWorld'), 'Đổi tên hàm dựng cảnh');
+}
+
+console.log('12. Thảo Nguyên 3D bước 3: viền, mắt to, bóng tròn (v1.89.0)');
+{
+  const models = read('js/pet-world-3d-models.js');
+  ok(models.includes("customProgramCacheKey = () => 'pw-outline'") && models.includes('side: THREE.BackSide'), 'Viền vỏ lộn ngược, 1 chương trình shader dùng chung');
+  ok(models.includes('mergeGeometries(geos, false)') && models.includes('byParent'), 'Viền gộp theo khớp (mỗi khớp 1 lệnh vẽ)');
+  ok(models.includes('cape.userData.pwAnim = true') && models.includes('tTip.userData.pwAnim = true'), 'Khối tự cử động có viền riêng đi theo');
+  ok((models.match(/finishActor\(root, 0\./g) || []).length === 5, 'Nhân vật + 3 linh thú + trứng có viền & bóng tròn');
+  ok((models.match(/cuteEye\(0\.0/g) || []).length === 4, 'Mắt to vẽ canvas cho nhân vật & 3 linh thú');
+  ok(models.includes('m.renderOrder = 2;'), 'Bóng tròn vẽ trên lớp đường đất');
+}
+
+console.log('13. Thảo Nguyên 3D bước 4: sân đấu 3D (v1.90.0)');
+{
+  const world = read('js/pet-world.js');
+  const arena = read('js/pet-world-arena.js');
+  const css = read('styles.css');
+  ok(read('sw.js').includes('./js/pet-world-arena.js'), 'sw.js lưu offline pet-world-arena.js');
+  ok(world.includes("from './pet-world-arena.js'") && world.includes('createArena(scene)'), 'Thế giới dựng sân đấu 3D');
+  ok(world.includes('beginArena(player, enemy)') && world.includes('endArena()'), 'Vào trận dựng sân, rời trận dọn sân');
+  ok(world.includes('inBattle && !battleEl.hidden && !arena.active'), 'Trong trận 3D vẫn vẽ cảnh (không bỏ khung hình)');
+  ok(world.includes('arena.attack(turn.actor, atkElem)'), 'Mỗi lượt trả lời có hiệu ứng 3D');
+  ok(world.includes('arena.camPose(arenaCam, arenaLook)') && world.includes('camera.setViewOffset('), 'Máy quay lướt vào sau lưng Linh Thú, căn giữa nửa trên');
+  ok(css.includes('.pwb-overlay.is-3d { background: transparent; }'), 'Nửa trên trong suốt để thấy cảnh 3D');
+  ok(!arena.includes('awardActivePetExp') && !arena.includes('emitStudy') && !arena.includes('addPetItem'), 'Sân đấu chỉ là hình ảnh: không tự cộng EXP / vật phẩm');
+  ok(read('js/pet-world-art.js').includes('uClear'), 'Cỏ rạp quanh sân đấu');
+  const { ARENA_LAYOUT } = await import('../js/pet-world-arena.js').catch(() => ({}));
+  if (ARENA_LAYOUT) ok(ARENA_LAYOUT.enemy.z < ARENA_LAYOUT.player.z && ARENA_LAYOUT.cam.z > ARENA_LAYOUT.player.z, 'Máy quay sau lưng Linh Thú, đối thủ phía trước');
 }
 
 console.log(`\nPhase 30: ${pass} đạt, ${fail} lỗi`);

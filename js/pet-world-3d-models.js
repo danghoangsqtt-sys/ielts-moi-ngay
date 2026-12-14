@@ -3,15 +3,46 @@
 // Có khớp xương chuyển động tay chân / tai / đuôi / cánh mượt mà ở 60fps trên điện thoại dọc.
 // ============================================================
 import * as THREE from '../vendor/three/three.module.min.js';
+import { mergeGeometries, mergeVertices } from '../vendor/three/addons/utils/BufferGeometryUtils.js';
 
-const mat = (color, opts = {}) => new THREE.MeshStandardMaterial({
-  color,
-  roughness: opts.roughness ?? 0.62,
-  metalness: opts.metalness ?? 0.08,
-  emissive: opts.emissive ?? 0x000000,
-  emissiveIntensity: opts.emissiveIntensity ?? 0,
-  flatShading: opts.flat ?? true,
-});
+// v1.87.0: chất liệu hoạt hình (toon) thay cho Standard góc cạnh.
+// Đổ bóng 3 nấc + viền sáng quanh mép (rim light) để nhân vật nổi khỏi nền cỏ.
+// Toon rẻ hơn Standard trên điện thoại (không tính PBR). roughness/metalness cũ được bỏ qua.
+let toonRamp = null;
+function getToonRamp() {
+  if (toonRamp) return toonRamp;
+  // 3 nấc: bóng (ngả lạnh nhờ ánh sáng bán cầu) · trung gian · sáng
+  const data = new Uint8Array([110, 110, 110, 255, 190, 190, 190, 255, 255, 255, 255, 255]);
+  toonRamp = new THREE.DataTexture(data, 3, 1, THREE.RGBAFormat);
+  toonRamp.minFilter = THREE.NearestFilter;
+  toonRamp.magFilter = THREE.NearestFilter;
+  toonRamp.generateMipmaps = false;
+  toonRamp.needsUpdate = true;
+  return toonRamp;
+}
+const RIM_COLOR = new THREE.Color(0xfff3d6);
+function addRim(sh) {
+  sh.uniforms.uRimColor = { value: RIM_COLOR };
+  sh.fragmentShader = 'uniform vec3 uRimColor;\n' + sh.fragmentShader.replace(
+    '#include <opaque_fragment>',
+    `float pwRim = 1.0 - max(dot(normalize(normal), normalize(vViewPosition)), 0.0);
+    outgoingLight += uRimColor * smoothstep(0.55, 0.95, pwRim) * 0.32;
+    #include <opaque_fragment>`,
+  );
+}
+export function toonMat(color, opts = {}) {
+  const m = new THREE.MeshToonMaterial({
+    color,
+    gradientMap: getToonRamp(),
+    emissive: opts.emissive ?? 0x000000,
+    emissiveIntensity: opts.emissiveIntensity ?? 0,
+    flatShading: opts.flat ?? false,
+  });
+  m.onBeforeCompile = addRim;
+  m.customProgramCacheKey = () => 'pw-toon-rim';
+  return m;
+}
+const mat = toonMat;
 
 function addShadow(obj) {
   obj.traverse((c) => {
@@ -21,6 +52,135 @@ function addShadow(obj) {
     }
   });
   return obj;
+}
+
+// ============================================================
+// v1.89.0 (bước 3): VIỀN ĐEN MẢNH · MẮT TO VẼ CANVAS · BÓNG TRÒN DƯỚI CHÂN
+// ============================================================
+// Viền kiểu "vỏ lộn ngược": vẽ mặt sau của khối phình ra theo pháp tuyến, màu nâu đen.
+// Gộp viền của mọi khối cùng một khớp (cùng cha) thành 1 khối → mỗi khớp chỉ thêm 1 lệnh vẽ.
+const OUTLINE_THICK = { value: 0.032 };
+let outlineMat = null;
+function getOutlineMat() {
+  if (outlineMat) return outlineMat;
+  outlineMat = new THREE.MeshBasicMaterial({ color: 0x2a1d18, side: THREE.BackSide });
+  outlineMat.onBeforeCompile = (sh) => {
+    sh.uniforms.uThick = OUTLINE_THICK;
+    sh.vertexShader = 'uniform float uThick;\n' + sh.vertexShader.replace(
+      '#include <begin_vertex>',
+      '#include <begin_vertex>\n  transformed += normalize(normal) * uThick;',
+    );
+  };
+  outlineMat.customProgramCacheKey = () => 'pw-outline';
+  return outlineMat;
+}
+// Khối hình nhỏ hơn ngưỡng (mắt, tia sáng, nốt nhỏ) không cần viền
+function meshRadius(m) {
+  if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
+  const s = m.scale;
+  return m.geometry.boundingSphere.radius * Math.max(Math.abs(s.x), Math.abs(s.y), Math.abs(s.z));
+}
+// Hình viền: hàn đỉnh trùng nhau để pháp tuyến liền mạch (khối hộp không hở góc), đặt theo vị trí khối trong khớp
+function outlineGeo(m, applyLocal) {
+  let g = m.geometry.clone();
+  for (const k of Object.keys(g.attributes)) if (k !== 'position') g.deleteAttribute(k);
+  g = mergeVertices(g, 1e-3);
+  g.computeVertexNormals();
+  if (applyLocal) { m.updateMatrix(); g.applyMatrix4(m.matrix); }
+  return g;
+}
+function addOutlines(root) {
+  const byParent = new Map();
+  const solo = [];
+  root.traverse((o) => {
+    if (!o.isMesh || o.userData.pwNoOutline || o.userData.pwOutline) return;
+    if (meshRadius(o) < 0.07) return;
+    if (o.userData.pwAnim) { solo.push(o); return; } // khối tự cử động (áo choàng, chóp đuôi) → viền đi theo chính nó
+    const list = byParent.get(o.parent) || [];
+    list.push(o);
+    byParent.set(o.parent, list);
+  });
+  const mk = (geo) => {
+    const om = new THREE.Mesh(geo, getOutlineMat());
+    om.userData.pwOutline = true;
+    om.castShadow = false; om.receiveShadow = false;
+    return om;
+  };
+  for (const [parent, list] of byParent) {
+    const geos = list.map((m) => outlineGeo(m, true));
+    const merged = mergeGeometries(geos, false);
+    geos.forEach((g) => g.dispose());
+    if (merged) parent.add(mk(merged));
+  }
+  for (const m of solo) m.add(mk(outlineGeo(m, false)));
+}
+
+// Bóng tròn mềm dưới chân (bám đất cả khi không có bóng đổ thật, ví dụ dưới mái nhà)
+let blobTex = null;
+function getBlobTex() {
+  if (blobTex) return blobTex;
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 64;
+  const g = c.getContext('2d');
+  const gr = g.createRadialGradient(32, 32, 2, 32, 32, 31);
+  gr.addColorStop(0, 'rgba(20,30,25,0.55)');
+  gr.addColorStop(0.6, 'rgba(20,30,25,0.28)');
+  gr.addColorStop(1, 'rgba(20,30,25,0)');
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 64, 64);
+  blobTex = new THREE.CanvasTexture(c);
+  return blobTex;
+}
+const blobGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+function addBlobShadow(root, r) {
+  const m = new THREE.Mesh(blobGeo, new THREE.MeshBasicMaterial({ map: getBlobTex(), transparent: true, depthWrite: false }));
+  m.scale.set(r * 2, 1, r * 2);
+  m.position.y = 0.035;
+  m.renderOrder = 2; // trên lớp đường đất (renderOrder 1)
+  m.userData.pwNoOutline = true;
+  root.add(m);
+}
+
+// Mắt to bóng kiểu hoạt hình: cầu dẹt, mặt trước vẽ canvas (tròng màu + 2 đốm sáng). Không nhận ánh sáng nên luôn trong.
+const eyeTexCache = new Map();
+function getEyeTex(irisHex) {
+  if (eyeTexCache.has(irisHex)) return eyeTexCache.get(irisHex);
+  const W = 256; const H = 128;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.fillStyle = '#16121f';
+  g.fillRect(0, 0, W, H);
+  // Mặt trước của cầu nằm ở u = 0.25 → x = 64
+  const cx = 64; const cy = 66;
+  const iris = '#' + new THREE.Color(irisHex).getHexString();
+  const gr = g.createRadialGradient(cx, cy + 14, 4, cx, cy, 30);
+  gr.addColorStop(0, iris);
+  gr.addColorStop(0.75, '#241b33');
+  gr.addColorStop(1, '#16121f');
+  g.fillStyle = gr;
+  g.beginPath(); g.ellipse(cx, cy, 26, 34, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#ffffff';
+  g.beginPath(); g.ellipse(cx - 9, cy - 16, 9, 11, -0.3, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.arc(cx + 9, cy + 15, 4.5, 0, Math.PI * 2); g.fill();
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  eyeTexCache.set(irisHex, t);
+  return t;
+}
+const eyeGeo = new THREE.SphereGeometry(1, 16, 12);
+export function cuteEye(r, irisHex = 0x5b3a29) {
+  const m = new THREE.Mesh(eyeGeo, new THREE.MeshBasicMaterial({ map: getEyeTex(irisHex) }));
+  m.scale.set(r, r * 1.22, r * 0.62);
+  m.userData.pwNoOutline = true;
+  return m;
+}
+
+// Hoàn thiện nhân vật / linh thú: bóng đổ thật + viền + bóng tròn
+function finishActor(root, blobR) {
+  addShadow(root);
+  addOutlines(root);
+  if (blobR) addBlobShadow(root, blobR);
 }
 
 // ============================================================
@@ -76,6 +236,7 @@ export function createChibiHero3D({ tier = 0, gender = 'male', profile = 'warrio
     cape = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.56, 0.05), mat(tier >= 7 ? 0xdc2626 : 0x2563eb));
     cape.position.set(0, 0.68, -0.38);
     cape.rotation.x = 0.22;
+    cape.userData.pwAnim = true;
     bodyPivot.add(cape);
   }
 
@@ -108,12 +269,9 @@ export function createChibiHero3D({ tier = 0, gender = 'male', profile = 'warrio
 
   // Đôi mắt to biểu cảm
   for (const sx of [-0.13, 0.13]) {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), mEye);
-    eye.position.set(sx, -0.02, 0.33);
+    const eye = cuteEye(0.075, 0x3b4a6b);
+    eye.position.set(sx, -0.02, 0.325);
     head.add(eye);
-    const gl = new THREE.Mesh(new THREE.SphereGeometry(0.022, 6, 6), mWhite);
-    gl.position.set(sx + 0.02, 0.01, 0.375);
-    head.add(gl);
   }
 
   // Khớp Tay trái / phải
@@ -148,7 +306,7 @@ export function createChibiHero3D({ tier = 0, gender = 'male', profile = 'warrio
   const legL = makeLeg(-1);
   const legR = makeLeg(1);
 
-  addShadow(root);
+  finishActor(root, 0.5);
   root.scale.setScalar(1.08);
 
   let phase = 0;
@@ -237,8 +395,8 @@ export function createShibaPet3D() {
   nose.position.set(0, -0.02, 0.38);
   head.add(nose);
   for (const sx of [-0.14, 0.14]) {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.048, 6, 6), mDark);
-    eye.position.set(sx, 0.05, 0.28);
+    const eye = cuteEye(0.072, 0x6b3a1f);
+    eye.position.set(sx, 0.05, 0.27);
     head.add(eye);
     const ear = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.24, 5), mFur);
     ear.position.set(sx * 1.45, 0.30, 0.02);
@@ -270,7 +428,7 @@ export function createShibaPet3D() {
     legs.push(lp);
   }
 
-  addShadow(root);
+  finishActor(root, 0.48);
   let t = 0;
   return {
     obj: root,
@@ -329,8 +487,8 @@ export function createFireFoxPet3D() {
   crest.rotation.x = -0.35;
   head.add(crest);
   for (const sx of [-0.13, 0.13]) {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 6, 6), mDark);
-    eye.position.set(sx, 0.04, 0.25);
+    const eye = cuteEye(0.068, 0xb45309);
+    eye.position.set(sx, 0.04, 0.24);
     head.add(eye);
     const ear = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.34, 5), mRuby);
     ear.position.set(sx * 1.5, 0.32, -0.02);
@@ -347,6 +505,7 @@ export function createFireFoxPet3D() {
   tBase.position.set(0, 0.20, -0.22);
   tail.add(tBase);
   const tTip = new THREE.Mesh(new THREE.OctahedronGeometry(0.18, 0), mFlame);
+  tTip.userData.pwAnim = true;
   tTip.position.set(0, 0.42, -0.44);
   tail.add(tTip);
 
@@ -361,7 +520,7 @@ export function createFireFoxPet3D() {
     legs.push(lp);
   }
 
-  addShadow(root);
+  finishActor(root, 0.48);
   let t = 1.2;
   return {
     obj: root,
@@ -418,8 +577,8 @@ export function createWaterDragonPet3D() {
   snout.position.set(0, -0.06, 0.26);
   head.add(snout);
   for (const sx of [-0.13, 0.13]) {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.05, 6, 6), mDark);
-    eye.position.set(sx, 0.04, 0.27);
+    const eye = cuteEye(0.072, 0x0e7490);
+    eye.position.set(sx, 0.04, 0.26);
     head.add(eye);
     const horn = new THREE.Mesh(new THREE.ConeGeometry(0.065, 0.22, 5), mHorn);
     horn.position.set(sx * 1.15, 0.30, -0.02);
@@ -461,7 +620,7 @@ export function createWaterDragonPet3D() {
     body.add(foot);
   }
 
-  addShadow(root);
+  finishActor(root, 0.5);
   let t = 2.4;
   return {
     obj: root,
@@ -499,7 +658,7 @@ export function createEggPet3D(elem = 'fire') {
     eggGroup.add(sp);
   }
 
-  addShadow(root);
+  finishActor(root, 0.36);
   let t = 0;
   return {
     obj: root,

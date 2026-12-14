@@ -1618,6 +1618,491 @@
           "explanation": "Kết bài phải khẳng định rõ quan điểm bên nào lớn hơn."
         }
       ]
+    },
+    "reading": {
+      "title": "Reading · Flow-chart, Short-answer & True / False / Not Given",
+      "skill": "Complete IELTS Bands 4–5 · Unit 2: People's lives (Reading 1 & 2)",
+      "timeMins": 25,
+      "strategy": [
+        {
+          "heading": "Flow-chart Completion & Short-answer Questions",
+          "tip": "Xác định loại từ cần điền cho từng bước trong sơ đồ (tên trường, nghề nghiệp, ngôn ngữ, phương tiện, giải thưởng, khoảng thời gian). Với câu hỏi trả lời ngắn, gạch chân từ khóa chính, đọc lướt tìm đoạn chứa thông tin và chép đúng chính tả trong bài."
+        },
+        {
+          "heading": "True / False / Not Given",
+          "tip": "Chọn TRUE khi câu nhận định trùng khớp ý với bài đọc (thường dùng từ đồng nghĩa); chọn FALSE khi bài đọc nói NGƯỢC LẠI; chọn NOT GIVEN khi bài đọc KHÔNG đề cập đến thông tin đó (tránh tự suy đoán)."
+        }
+      ],
+      "passages": [
+        {
+          "id": "u02-r1",
+          "em": "🧭",
+          "title": "Freya Stark, explorer and writer",
+          "subtitle": "Freya Stark travelled to many areas of the Middle East, often alone. · Adapted from Science and its times, 2000",
+          "text": "Freya Stark was an explorer who lived during a time when explorers were regarded as heroes. She travelled to distant areas of the Middle East, where few Europeans – especially women – had travelled before. She also travelled extensively in Turkey, Greece, Italy, Nepal and Afghanistan.\nStark was born in Paris in 1893. Although she had no formal education as a child, she moved about with her artist parents and learned French, German and Italian. She entered London University in 1912, but at the start of World War I, she joined the nurse corps and was sent to Italy. After the war, she returned to London and attended the School of Oriental Studies. Her studies there led to extensive travel in the Middle East, enabling her to eventually become fluent in Persian, Russian and Turkish.\nStark became well known as a traveller and explorer in the Middle East. She travelled to the Lebanon in 1927 at the age of 33 when she had saved enough money, and while there, she studied Arabic. In 1928, she travelled by donkey to the Jebel Druze, a mountainous area in Syria. During another trip, she went to a distant region of the Elburz, a mountain range in Iran, where she made a map. She was searching for information about an ancient Muslim sect known as the Assassins, which she wrote about in Valley of the Assassins (1934), a classic for which she was awarded a Gold Medal by the Royal Geographic Society. For the next 12 years, she continued her career as a traveller and writer, establishing a style which combined an account of her journeys with personal commentary on the people, places, customs, history and politics of the Middle East.",
+          "glossary": [
+            {
+              "w": "regard as",
+              "vi": "xem như, coi là"
+            },
+            {
+              "w": "extensively",
+              "vi": "rộng khắp, nhiều nơi"
+            },
+            {
+              "w": "formal education",
+              "vi": "giáo dục chính quy"
+            },
+            {
+              "w": "nurse corps",
+              "vi": "đội ngũ y tá quân đội"
+            },
+            {
+              "w": "fluent in",
+              "vi": "thông thạo (ngôn ngữ)"
+            },
+            {
+              "w": "sect",
+              "vi": "giáo phái"
+            },
+            {
+              "w": "commentary",
+              "vi": "lời bình luận, nhận xét"
+            }
+          ],
+          "qTitle": "Flow-chart Completion (1–6) & Short-answer Questions (7–10)",
+          "questions": [
+            {
+              "type": "short",
+              "note": "FLOW-CHART · NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Born in Paris in 1893 → First formal education at _____",
+              "answer": "London University",
+              "accept": [
+                "London University"
+              ],
+              "explain": "Đoạn 2 ghi: \"Although she had no formal education as a child... She entered London University in 1912\" → nền giáo dục chính quy đầu tiên của bà là tại London University."
+            },
+            {
+              "type": "short",
+              "note": "FLOW-CHART · NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Worked as a _____ in Italy",
+              "answer": "nurse",
+              "accept": [
+                "nurse"
+              ],
+              "explain": "Đoạn 2 ghi: \"...at the start of World War I, she joined the nurse corps and was sent to Italy.\" → bà làm việc như một y tá (nurse) tại Ý."
+            },
+            {
+              "type": "short",
+              "note": "FLOW-CHART · NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Studied at School of Oriental Studies → Travelled to the Lebanon, where she learned _____",
+              "answer": "Arabic",
+              "accept": [
+                "Arabic"
+              ],
+              "explain": "Đoạn 3 ghi: \"She travelled to the Lebanon in 1927 at the age of 33 when she had saved enough money, and while there, she studied Arabic.\" → đáp án là \"Arabic\"."
+            },
+            {
+              "type": "short",
+              "note": "FLOW-CHART · NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Made a journey to the Syrian mountains on a _____",
+              "answer": "donkey",
+              "accept": [
+                "donkey"
+              ],
+              "explain": "Đoạn 3 ghi: \"In 1928, she travelled by donkey to the Jebel Druze, a mountainous area in Syria.\" → đáp án là \"donkey\"."
+            },
+            {
+              "type": "short",
+              "note": "FLOW-CHART · NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "In 1934, won a _____ for a book",
+              "answer": "Gold Medal",
+              "accept": [
+                "Gold Medal",
+                "gold medal"
+              ],
+              "explain": "Đoạn 3 ghi: \"...which she wrote about in Valley of the Assassins (1934), a classic for which she was awarded a Gold Medal by the Royal Geographic Society.\" → đáp án là \"Gold Medal\"."
+            },
+            {
+              "type": "short",
+              "note": "FLOW-CHART · NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Spent a further _____ in the Middle East",
+              "answer": "12 years",
+              "accept": [
+                "12 years",
+                "twelve years"
+              ],
+              "explain": "Đoạn 3 ghi: \"For the next 12 years, she continued her career as a traveller and writer...\" → đáp án là \"12 years\" (hoặc \"twelve years\")."
+            },
+            {
+              "type": "short",
+              "note": "SHORT-ANSWER · NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "What word did people use to describe explorers when Stark was alive?",
+              "answer": "heroes",
+              "accept": [
+                "heroes"
+              ],
+              "explain": "Đoạn 1 ghi: \"Freya Stark was an explorer who lived during a time when explorers were regarded as heroes.\" → đáp án là \"heroes\"."
+            },
+            {
+              "type": "short",
+              "note": "SHORT-ANSWER · NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "What historical event interrupted Stark's university education?",
+              "answer": "World War I",
+              "accept": [
+                "World War I",
+                "World War 1",
+                "World War One",
+                "WWI"
+              ],
+              "explain": "Đoạn 2 ghi: \"She entered London University in 1912, but at the start of World War I, she joined the nurse corps and was sent to Italy.\" → sự kiện lịch sử làm gián đoạn việc học đại học của bà là \"World War I\"."
+            },
+            {
+              "type": "short",
+              "note": "SHORT-ANSWER · NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "What did Stark produce while travelling in Iran, in addition to a book?",
+              "answer": "a map",
+              "accept": [
+                "a map",
+                "map"
+              ],
+              "explain": "Đoạn 3 ghi: \"...she went to a distant region of the Elburz, a mountain range in Iran, where she made a map.\" → ngoài sách, bà còn tạo ra \"(a) map\"."
+            },
+            {
+              "type": "short",
+              "note": "SHORT-ANSWER · NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "What group of people did Stark research in Iran?",
+              "answer": "the Assassins",
+              "accept": [
+                "the Assassins",
+                "Assassins"
+              ],
+              "explain": "Đoạn 3 ghi: \"She was searching for information about an ancient Muslim sect known as the Assassins...\" → nhóm người bà nghiên cứu là \"(the) Assassins\"."
+            }
+          ]
+        },
+        {
+          "id": "u02-r2",
+          "em": "⛵",
+          "title": "Mau Piailug, ocean navigator",
+          "subtitle": "Mau sailed from Hawaii to Tahiti using traditional methods.",
+          "text": "In early 1976, Mau Piailug, a fisherman, led an expedition in which he sailed a traditional Polynesian boat across 2,500 miles of ocean from Hawaii to Tahiti. The Polynesian Voyaging Society had organised the expedition. Its purpose was to find out if seafarers in the distant past could have found their way from one island to the other without navigational instruments, or whether the islands had been populated by accident. At the time, Mau was the only man alive who knew how to navigate just by observing the stars, the wind and the sea.\nHe had never before sailed to Tahiti, which was a long way to the south. However, he understood how the wind and the sea behave around islands, so he was confident he could find his way. The voyage took him and his crew a month to complete and he did it without a compass or charts.\nHis grandfather began the task of teaching him how to navigate when he was still a baby. He showed him pools of water on the beach to teach him how the behaviour of the waves and wind changed in different places. Later, Mau used a circle of stones to memorise the positions of the stars. Each stone was laid out in the sand to represent a star.\nThe voyage proved that Hawaii's first inhabitants came in small boats and navigated by reading the sea and the stars. Mau himself became a keen teacher, passing on his traditional secrets to people of other cultures so that his knowledge would not be lost. He explained the positions of the stars to his students, but he allowed them to write things down because he knew they would never be able to remember everything as he had done.",
+          "glossary": [
+            {
+              "w": "navigator",
+              "vi": "người hoa tiêu, định hướng trên biển"
+            },
+            {
+              "w": "expedition",
+              "vi": "chuyến thám hiểm"
+            },
+            {
+              "w": "seafarer",
+              "vi": "người đi biển, thủy thủ"
+            },
+            {
+              "w": "navigational instruments",
+              "vi": "thiết bị định hướng hàng hải"
+            },
+            {
+              "w": "compass / charts",
+              "vi": "la bàn / hải đồ (bản đồ biển/sao)"
+            },
+            {
+              "w": "laid out",
+              "vi": "được sắp xếp theo sơ đồ"
+            },
+            {
+              "w": "represent",
+              "vi": "đại diện, tượng trưng cho"
+            }
+          ],
+          "qTitle": "True / False / Not Given (Exercises 4 & 5 · 10 câu)",
+          "questions": [
+            {
+              "type": "tfng",
+              "note": "EXERCISE 4 · WARM-UP",
+              "q": "The purpose of Mau's voyage was to find the quickest route between Hawaii and Tahiti.",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": 1,
+              "explain": "FALSE. Đoạn 1 nêu rõ mục đích: \"Its purpose was to find out if seafarers in the distant past could have found their way from one island to the other without navigational instruments...\" — không phải để tìm tuyến đường nhanh nhất."
+            },
+            {
+              "type": "tfng",
+              "q": "The purpose of Mau's voyage was to find out if navigating between islands had been possible in the past.",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": 0,
+              "explain": "TRUE. Đoạn 1 ghi: \"Its purpose was to find out if seafarers in the distant past could have found their way from one island to the other without navigational instruments...\"."
+            },
+            {
+              "type": "tfng",
+              "q": "Mau's boat belonged to the Polynesian Voyaging Society.",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": 2,
+              "explain": "NOT GIVEN. Đoạn 1 chỉ nói \"The Polynesian Voyaging Society had organised the expedition\", không đề cập tổ chức này có sở hữu con thuyền hay không."
+            },
+            {
+              "type": "tfng",
+              "note": "EXERCISE 5 · EXAM TASK",
+              "q": "At the time of his voyage, Mau had unique navigational skills.",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": 0,
+              "explain": "TRUE. Đoạn 1 ghi: \"At the time, Mau was the only man alive who knew how to navigate just by observing the stars, the wind and the sea.\" (\"the only man alive\" = có kỹ năng độc nhất)."
+            },
+            {
+              "type": "tfng",
+              "q": "Mau was familiar with the sea around Tahiti.",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": 1,
+              "explain": "FALSE. Đoạn 2 ghi rõ: \"He had never before sailed to Tahiti, which was a long way to the south.\" (Ông chưa từng đi thuyền tới Tahiti trước đó)."
+            },
+            {
+              "type": "tfng",
+              "q": "Mau thought it would be difficult to use a compass and charts.",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": 2,
+              "explain": "NOT GIVEN. Đoạn 2 chỉ nói \"he did it without a compass or charts\", hoàn toàn không nói Mau nghĩ việc dùng la bàn và hải đồ là khó hay dễ."
+            },
+            {
+              "type": "tfng",
+              "q": "Mau's grandfather was his only teacher.",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": 2,
+              "explain": "NOT GIVEN. Đoạn 3 chỉ ghi \"His grandfather began the task of teaching him how to navigate when he was still a baby\", không hề nói ông nội là người thầy DUY NHẤT."
+            },
+            {
+              "type": "tfng",
+              "q": "Mau used stones to learn where each star was situated in the sky.",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": 0,
+              "explain": "TRUE. Đoạn 3 ghi: \"Later, Mau used a circle of stones to memorise the positions of the stars. Each stone was laid out in the sand to represent a star.\""
+            },
+            {
+              "type": "tfng",
+              "q": "The first inhabitants of Hawaii could read and write.",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": 2,
+              "explain": "NOT GIVEN. Đoạn 4 chỉ nói \"Hawaii’s first inhabitants came in small boats and navigated by reading the sea and the stars\" (\"reading the sea\" là quan sát biển, không phải biết đọc biết viết chữ)."
+            },
+            {
+              "type": "tfng",
+              "q": "Mau expected his students to memorise the positions of the stars.",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": 1,
+              "explain": "FALSE. Đoạn 4 ghi ngược lại: \"...he allowed them to write things down because he knew they would never be able to remember everything as he had done.\""
+            }
+          ]
+        }
+      ]
+    },
+    "listening": {
+      "title": "Listening · Note Completion (Finding a travelling companion)",
+      "skill": "Complete IELTS Bands 4–5 · Unit 2: People's lives (CD1 Track 11)",
+      "timeMins": 12,
+      "strategy": [
+        {
+          "heading": "Dự đoán từ loại & cụm tín hiệu (Signposting)",
+          "tip": "Trước khi nghe, xác định loại thông tin cho từng chỗ trống (tên đánh vần, tuổi, nghề nghiệp, địa danh, khóa học, môn học, sở thích). Chú ý cụm từ báo hiệu sắp có đáp án như \"he’s called\", \"what does he do\", \"he’s done a course in\", \"been to university\", \"in his spare time\"."
+        },
+        {
+          "heading": "Cẩn thận bẫy tự sửa (Self-correction)",
+          "tip": "Người nói thường đánh vần nhầm rồi sửa lại ngay (ví dụ: \"E-L-B-R-O-S, isn’t it?\" → \"Not quite, it’s U-S\"). Hãy nghe trọn câu trước khi chốt đáp án."
+        }
+      ],
+      "parts": [
+        {
+          "id": "u02-l1",
+          "em": "🏔️",
+          "title": "Finding a travelling companion",
+          "section": 1,
+          "track": "CD1 Track 11",
+          "audio": "./assets/audio/band45/u02-l1.mp3",
+          "table": {
+            "headers": [
+              "Candidate Notes",
+              "Details"
+            ],
+            "rows": [
+              [
+                "Name",
+                "Sanjay (1) ___"
+              ],
+              [
+                "Age",
+                "(2) ___"
+              ],
+              [
+                "Occupation",
+                "(3) ___"
+              ],
+              [
+                "Other expeditions",
+                "• has crossed (4) ___ · • has climbed Mount (5) ___"
+              ],
+              [
+                "Special skills",
+                "• has done a (6) ___ course · • can speak (7) ___"
+              ],
+              [
+                "Qualifications",
+                "• degree in (8) ___"
+              ],
+              [
+                "Free-time activities",
+                "• (9) ___ · • keeping (10) ___"
+              ]
+            ]
+          },
+          "text": "Clive: Hello?\nDebbie: Hi, Clive, is that you?\nClive: Yes, hi, Debbie.\nDebbie: Did you manage to see those candidates for our expedition?\nClive: Yes, I did, and there was an extra one who was quite a surprise. You know, he hadn't applied and he just turned up out of the blue, so we haven't got any details for him.\nDebbie: Really? Tell me about him.\nClive: OK, and you can take some notes. Then we'll see what we think.\nDebbie: Fine.\nClive: First, he's called Sanjay Dubashi.\nDebbie: OK. Sanjay is spelled S-A-N-J-A-Y, right?\nClive: Correct. And Dubashi is D-U-B-A-S-H-I.\nDebbie: D-U-B-A-S-H-I, fine, thanks, I'm just getting that down. And did you find out how old he is?\nClive: Sure, he's round about our age, you know – well, a couple of years older, he's 27, quite a big man, quite muscular, impressive, with a big moustache.\nDebbie: And what does he do?\nClive: Well, actually, he just says he's an office worker, you know, just one of those people with quite a routine job in an office.\nDebbie: Mm, doesn't sound like he finds his job very interesting. Has he got any experience, do you know, of going off to remote places on foot?\nClive: Yes, he's been all over the place. He was telling me all about a trip he made in a Land Rover across Central Africa from one side to the other, which sounded pretty exciting. And dangerous.\nDebbie: Great! I think it would be really interesting to cross Central Africa. I'd love to do that. Anything physical? I mean, where he actually had to walk instead of driving – you know, being so muscular, as you say?\nClive: Mm, I was coming to that. Last year, he went to Russia with some friends in their summer holidays and they went up a mountain. Let's see, um, Mount Elbrus, it's called.\nDebbie: Wow, now that's really quite something. By the way, Elbrus is spelled E-L-B-R-O-S, isn't it?\nClive: Not quite, it's U-S.\nDebbie: Ah, OK ... What qualifications does he have which would interest us? Has he done any sort of specialist training, for example?\nClive: Well, he's done a course in first aid, which may be pretty useful. If any of us get injured, he should know what to do.\nDebbie: Good. It might be useful to have someone who knows how to do first aid in case someone has an accident. Can he swim?\nClive: I didn't ask, now you mention it. I forgot. But he did tell me he can hold conversations in five languages. He's not fluent in all of them, but he can get by. He grew up in India, and I suppose that helps, you know, for learning languages, though now he lives over here.\nDebbie: Right. What else? Has he been to university, for instance?\nClive: Yes, he graduated in media studies, though he says he's never worked in the media.\nDebbie: OK, and when he's not off on expeditions to remote places, what does he like doing in his spare time?\nClive: He seems to do all sorts of things. One thing he told me which could be useful is that he likes fishing.\nDebbie: Yes, we'd better tell him to bring his fishing rod – that is, if we choose him.\nClive: And he seems to spend a lot of time at the gym – he says he really likes to keep fit. And when you meet him, you'll believe it's true.\nDebbie: Great, another fitness fanatic, like you. Well, sounds like I should meet him, doesn't it? When can you fix that up?",
+          "qTitle": "Note Completion: Candidate Sanjay (Questions 1–10)",
+          "questions": [
+            {
+              "type": "short",
+              "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Name: Sanjay _____",
+              "answer": "Dubashi",
+              "accept": [
+                "Dubashi"
+              ],
+              "explain": "Clive nói: \"First, he’s called Sanjay Dubashi... And Dubashi is D-U-B-A-S-H-I.\""
+            },
+            {
+              "type": "short",
+              "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Age: _____",
+              "answer": "27",
+              "accept": [
+                "27",
+                "twenty-seven",
+                "twenty seven"
+              ],
+              "explain": "Clive nói: \"...well, a couple of years older, he’s 27, quite a big man...\"."
+            },
+            {
+              "type": "short",
+              "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Occupation: _____",
+              "answer": "office worker",
+              "accept": [
+                "office worker"
+              ],
+              "explain": "Khi Debbie hỏi \"And what does he do?\", Clive trả lời: \"Well, actually, he just says he’s an office worker...\"."
+            },
+            {
+              "type": "short",
+              "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Other expeditions: has crossed _____",
+              "answer": "Central Africa",
+              "accept": [
+                "Central Africa"
+              ],
+              "explain": "Clive kể: \"He was telling me all about a trip he made in a Land Rover across Central Africa from one side to the other...\"."
+            },
+            {
+              "type": "short",
+              "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Other expeditions: has climbed Mount _____",
+              "answer": "Elbrus",
+              "accept": [
+                "Elbrus"
+              ],
+              "explain": "Clive nói: \"...they went up a mountain. Let’s see, um, Mount Elbrus, it’s called.\" Khi Debbie hỏi có phải \"E-L-B-R-O-S\" không, Clive đính chính: \"Not quite, it’s U-S.\" → Elbrus."
+            },
+            {
+              "type": "short",
+              "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Special skills: has done a _____ course",
+              "answer": "first-aid",
+              "accept": [
+                "first-aid",
+                "first aid"
+              ],
+              "explain": "Clive nói: \"Well, he’s done a course in first aid, which may be pretty useful.\" Đáp án chuẩn: first-aid / first aid."
+            },
+            {
+              "type": "short",
+              "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Special skills: can speak _____",
+              "answer": "five languages",
+              "accept": [
+                "five languages",
+                "5 languages"
+              ],
+              "explain": "Clive nói: \"But he did tell me he can hold conversations in five languages.\""
+            },
+            {
+              "type": "short",
+              "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Qualifications: degree in _____",
+              "answer": "media studies",
+              "accept": [
+                "media studies"
+              ],
+              "explain": "Khi Debbie hỏi \"Has he been to university?\", Clive đáp: \"Yes, he graduated in media studies...\"."
+            },
+            {
+              "type": "short",
+              "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Free-time activities: _____",
+              "answer": "fishing",
+              "accept": [
+                "fishing"
+              ],
+              "explain": "Clive nói: \"One thing he told me which could be useful is that he likes fishing.\""
+            },
+            {
+              "type": "short",
+              "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Free-time activities: keeping _____",
+              "answer": "fit",
+              "accept": [
+                "fit"
+              ],
+              "explain": "Clive nói: \"And he seems to spend a lot of time at the gym – he says he really likes to keep fit.\""
+            }
+          ]
+        }
+      ]
     }
   }
 }

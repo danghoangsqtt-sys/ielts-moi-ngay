@@ -2,8 +2,9 @@
   "schemaVersion": 1,
   "courseId": "complete-ielts-4-5",
   "title": "Ôn Tập Trung Band 4–5",
-  "subtitle": "Complete IELTS (Bands 4–5) · 10 Units · Từ vựng · Ngữ pháp · Viết & Boss Fight",
+  "subtitle": "Complete IELTS (Bands 4–5) · 10 Units · Đọc · Nghe (Audio gốc) · Từ vựng · Ngữ pháp · Viết & Boss Fight",
   "writingRefFile": "./data/band45/writing-ref.json",
+  "practiceTestFile": "./data/band45/practice-test.json",
   "units": [
     {
       "id": "u01",
@@ -23,7 +24,9 @@
         "vocabEx": 8,
         "grammarEx": 8,
         "outlineEx": 4,
-        "boss": 10
+        "boss": 10,
+        "readingQ": 11,
+        "listeningQ": 25
       }
     },
     {
@@ -44,7 +47,9 @@
         "vocabEx": 8,
         "grammarEx": 8,
         "outlineEx": 4,
-        "boss": 10
+        "boss": 10,
+        "readingQ": 20,
+        "listeningQ": 10
       }
     },
     {
@@ -65,7 +70,9 @@
         "vocabEx": 8,
         "grammarEx": 8,
         "outlineEx": 4,
-        "boss": 10
+        "boss": 10,
+        "readingQ": 11,
+        "listeningQ": 10
       }
     },
     {
@@ -86,7 +93,9 @@
         "vocabEx": 8,
         "grammarEx": 8,
         "outlineEx": 4,
-        "boss": 10
+        "boss": 10,
+        "readingQ": 12,
+        "listeningQ": 10
       }
     },
     {
@@ -106,7 +115,9 @@
         "vocabEx": 8,
         "grammarEx": 8,
         "outlineEx": 4,
-        "boss": 10
+        "boss": 10,
+        "readingQ": 15,
+        "listeningQ": 10
       }
     },
     {
@@ -126,7 +137,9 @@
         "vocabEx": 8,
         "grammarEx": 8,
         "outlineEx": 4,
-        "boss": 10
+        "boss": 10,
+        "readingQ": 11,
+        "listeningQ": 7
       }
     },
     {
@@ -146,7 +159,9 @@
         "vocabEx": 8,
         "grammarEx": 8,
         "outlineEx": 4,
-        "boss": 10
+        "boss": 10,
+        "readingQ": 13,
+        "listeningQ": 10
       }
     },
     {
@@ -166,7 +181,9 @@
         "vocabEx": 8,
         "grammarEx": 8,
         "outlineEx": 4,
-        "boss": 10
+        "boss": 10,
+        "readingQ": 12,
+        "listeningQ": 10
       }
     },
     {
@@ -186,7 +203,9 @@
         "vocabEx": 8,
         "grammarEx": 8,
         "outlineEx": 4,
-        "boss": 10
+        "boss": 10,
+        "readingQ": 12,
+        "listeningQ": 10
       }
     },
     {
@@ -206,7 +225,9 @@
         "vocabEx": 8,
         "grammarEx": 8,
         "outlineEx": 4,
-        "boss": 10
+        "boss": 10,
+        "readingQ": 14,
+        "listeningQ": 10
       }
     }
   ]

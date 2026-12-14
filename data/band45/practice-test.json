@@ -1,0 +1,1281 @@
+{
+  "schemaVersion": 1,
+  "id": "pt",
+  "title": "IELTS Practice Test · Complete IELTS Bands 4–5",
+  "subtitle": "Đề thi thử Academic trọn bộ cuối sách · Listening 40 câu (4 Sections) · Reading 40 điểm (3 Passages)",
+  "listening": {
+    "title": "IELTS Practice Test · Listening (40 câu)",
+    "skill": "Full Academic Listening Test · Sections 1–4 · Audio gốc CD2 Tracks 31–34",
+    "timeMins": 35,
+    "strategy": [
+      {
+        "heading": "Đọc kỹ giới hạn từ trước khi bấm nghe",
+        "tip": "Section 1 & 2 giới hạn NO MORE THAN TWO WORDS AND/OR A NUMBER; Section 3 (Q28–30) & Section 4 (Q31–40) giới hạn NO MORE THAN TWO WORDS. Viết thừa từ sẽ mất điểm."
+      },
+      {
+        "heading": "Cẩn thận bẫy tự sửa (distractors) & từ đồng nghĩa",
+        "tip": "Người nói thường nhắc thông tin cũ rồi mới chốt đáp án (ví dụ: \"last year a week ... this time two weeks\", \"is that England? No, Scotland\"). Với bản đồ (Q16–20), luôn xác định vị trí Main Entrance và hướng Bắc–Nam–Đông–Tây trước."
+      },
+      {
+        "heading": "Quan sát biểu đồ trước khi nghe Section 3 (Q26–27)",
+        "tip": "Chú ý bảng chú giải màu sắc (very useful / useful / not useful; speed reading / giving talks / note-taking) và loại trừ nhanh theo tỷ lệ lớn nhất / nhỏ nhất."
+      }
+    ],
+    "parts": [
+      {
+        "id": "pt-l1",
+        "em": "🏨",
+        "title": "Section 1 · Hotel Booking & Tourist Board Survey",
+        "subtitle": "Questions 1–10 · Đặt phòng tại Atlas Hotel & khảo sát du lịch",
+        "section": 1,
+        "track": "CD2 Track 31",
+        "audio": "./assets/audio/band45/pt-s1.mp3",
+        "images": [],
+        "table": {
+          "headers": [
+            "Mục trong biểu mẫu",
+            "Thông tin cho sẵn"
+          ],
+          "rows": [
+            [
+              "Hotel Booking Form — Arrival date (Example)",
+              "23rd August"
+            ],
+            [
+              "Address",
+              "29 Tower Heights, Dunbar, [4], Postcode: EH41 2GK"
+            ],
+            [
+              "Purpose of trip",
+              "holiday"
+            ],
+            [
+              "Tourist Board — Survey",
+              "Questions 6–10: Favourite activity, Beaches, Shop staff, Waiters, Suggestions"
+            ]
+          ]
+        },
+        "wordBox": null,
+        "text": "Man: Good morning, Atlas Hotel, can I help you?\nWoman: Oh yes - a friend has told me about your hotel, and I'd like to book some rooms, please.\nMan: OK. When would you like to stay here?\nWoman: Well, we've booked flights on the 23rd of August.\nMan: OK ... I'll just find that date. That seems to be fine - we have a few rooms available then.\nWoman: Oh, that's good. I was a bit worried - we've left things rather late.\nMan: Well, you're lucky - we had two cancellations last week.\nWoman: Oh!\nMan: Now, how long do you want to stay for?\nWoman: Well, last year we only stayed a week, and it wasn't long enough ... so this time we thought two weeks, if it's possible.\nMan: Mmm, that looks fine ... yes, you do need plenty of time here to really relax ... it'll be getting towards the end of the tourist season as well, so it won't be quite so hot then.\nWoman: Oh good. Um ... we've got two children, and I was wondering if you have any rooms that are next to each other?\nMan: Mmm. Let's see ... I'm afraid that isn't possible, but we do have what we call a family room, which is a lot bigger than a double room and can take two adults and two children.\nWoman: Oh, that sounds perfect.\nMan: OK - I'll book you in for that. So, can I have your name and address, please?\nWoman: Yes, it's Mr and Mrs Shriver.\nMan: Can you spell that for me?\nWoman: Yes, it's S-H-R-I-V-E-R.\nMan: Thank you. And you said two children, didn't you?\nWoman: Yes, they're two boys of ten and 12.\nMan: Fine - and can I have your home address?\nWoman: Yes, we live at flat 29, Tower Heights.\nMan: OK - is that England?\nWoman: No, it's Scotland, actually. We're from Dunbar. The postcode's EH41 2GK.\nMan: OK. Great - that's a country I'd really like to visit!\nWoman: You'd have to bring a lot of warm clothes!\nMan: I know ... And can I have a contact telephone number?\nWoman: Sure - our home number is 0-1-3-1 double 9-4-6-5-7-2-3.\nMan: ... 7-2-3. Thank you. I hope you don't mind, but we always ask our guests what the purpose of their trip is. I'm guessing yours is a holiday?\nWoman: Yes - we're really looking forward to it!\nMan: As you've been here before, I wonder if you'd mind answering a few short questions for our tourist board?\nWoman: No, not at all.\nMan: They collect information from tourists, so that they can try to improve the tourism industry here.\nWoman: That's a good idea.\nMan: OK - um ... so what type of holiday activity do you like best?\nWoman: Well, I like a lot of things ... I like shopping and sightseeing ... but I think as a family, we all enjoy swimming the most.\nMan: OK ... and do you go to the beaches to do that?\nWoman: Well, sometimes we do. We also like to sit around the pool at the hotel.\nMan: When you go to the beaches, what do you think of them?\nWoman: Well, they're a bit crowded ...\nMan: I know.\nWoman: But then you expect that in the holidays. The main thing is that they're very clean. That's why we come back.\nMan: I'm glad to hear that. And you said you like shopping ...?\nWoman: Yes - it's fun.\nMan: How are the shop staff? Are they-\nWoman: Well, I don't want to criticise, but sometimes ... well, they're a bit too helpful.\nMan: ... trying to sell you souvenirs.\nWoman: Yes - I prefer to choose things myself.\nMan: Uh-huh ... What about eating ... and the service in the restaurants?\nWoman: Oh, the food is delicious - always. And the waiters - well, they're polite and so fast ... Nothing takes very long.\nMan: That's good news. Sometimes people complain, but ...\nWoman: Well, I haven't been to every restaurant - there are rude waiters everywhere, I suppose.\nMan: Well, we like to avoid it if we can. Do you have suggestions for things which might improve your holiday experience here?\nWoman: Um - not really. Let me think ... Oh, yes - I did notice last time I was there that there are local buses, but you don't seem to have any bikes.\nMan: No, we don't - most people have cars.\nWoman: Mmm - it's just nice to hire one and get some exercise ... go at a slower pace so that you can really see the landscape.\nMan: OK - I'll note that down. Well, thank you very much ...",
+        "qTitle": "Section 1 · Questions 1–10",
+        "questions": [
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+            "q": "Hotel Booking Form — Length of stay: _____",
+            "answer": "two weeks",
+            "accept": [
+              "two weeks",
+              "2 weeks"
+            ],
+            "explain": "Người phụ nữ nói: \"last year we only stayed a week ... so this time we thought two weeks, if it's possible.\" (Đừng bị bẫy bởi \"a week\" của năm ngoái) → đáp án: two weeks / 2 weeks."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+            "q": "Type of accommodation: _____",
+            "answer": "family room",
+            "accept": [
+              "family room",
+              "a family room"
+            ],
+            "explain": "Lễ tân nói không có hai phòng liền kề nhưng có: \"what we call a family room, which is a lot bigger than a double room and can take two adults and two children.\" → đáp án: family room."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+            "q": "Name: Mr and Mrs _____ and children",
+            "answer": "Shriver",
+            "accept": [
+              "Shriver",
+              "shriver"
+            ],
+            "explain": "Người phụ nữ đọc và đánh vần họ của gia đình: \"Yes, it's Mr and Mrs Shriver ... S-H-R-I-V-E-R.\" → đáp án: Shriver."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+            "q": "Address: 29 Tower Heights, Dunbar, _____",
+            "answer": "Scotland",
+            "accept": [
+              "Scotland",
+              "scotland"
+            ],
+            "explain": "Khi lễ tân hỏi \"is that England?\", người phụ nữ đính chính: \"No, it's Scotland, actually. We're from Dunbar.\" → đáp án: Scotland."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+            "q": "Contact telephone: _____",
+            "answer": "0131 9946 5723",
+            "accept": [
+              "0131 9946 5723",
+              "013199465723",
+              "0131 99 46 5723",
+              "0131-9946-5723",
+              "0131 double 9 46 5723",
+              "0131 994 65723"
+            ],
+            "explain": "Người phụ nữ đọc số điện thoại: \"0-1-3-1 double 9-4-6-5-7-2-3\" (\"double 9\" = 99) → đáp án: 0131 9946 5723."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+            "q": "Tourist Board — Favourite activity: _____",
+            "answer": "swimming",
+            "accept": [
+              "swimming",
+              "enjoy swimming"
+            ],
+            "explain": "Người phụ nữ nhắc shopping và sightseeing rồi chốt: \"but I think as a family, we all enjoy swimming the most.\" → đáp án: swimming (hoặc enjoy swimming)."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+            "q": "Beaches: busy but _____",
+            "answer": "clean",
+            "accept": [
+              "clean",
+              "very clean"
+            ],
+            "explain": "Bà nhận xét bãi biển hơi đông (\"a bit crowded\" = busy), nhưng: \"The main thing is that they're very clean.\" → đáp án: (very) clean."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+            "q": "Shop staff: are sometimes _____",
+            "answer": "too helpful",
+            "accept": [
+              "too helpful"
+            ],
+            "explain": "Bà nói về nhân viên cửa hàng: \"sometimes ... well, they're a bit too helpful\" (quá nhiệt tình mời mua quà lưu niệm) → đáp án: too helpful."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+            "q": "Waiters: _____ and quick",
+            "answer": "polite",
+            "accept": [
+              "polite"
+            ],
+            "explain": "Bà khen bồi bàn nhà hàng: \"they're polite and so fast\" (\"so fast\" đồng nghĩa với \"quick\") → đáp án: polite."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+            "q": "Suggestions: need some _____ for hire",
+            "answer": "bikes",
+            "accept": [
+              "bikes",
+              "bicycles"
+            ],
+            "explain": "Bà đề xuất: \"you don't seem to have any bikes ... it's just nice to hire one and get some exercise.\" → đáp án: bikes / bicycles."
+          }
+        ]
+      },
+      {
+        "id": "pt-l2",
+        "em": "🦒",
+        "title": "Section 2 · Orana Wildlife Park",
+        "subtitle": "Questions 11–20 · Giới thiệu công viên động vật hoang dã & gắn nhãn bản đồ",
+        "section": 2,
+        "track": "CD2 Track 32",
+        "audio": "./assets/audio/band45/pt-s2.mp3",
+        "images": [
+          {
+            "src": "./img/band45/pt-s2-map.webp",
+            "alt": "Orana Wildlife Park map with labels A to I",
+            "caption": "Sơ đồ Orana Wildlife Park — Dùng cho Câu 16–20 (Chọn chữ cái A–I)"
+          }
+        ],
+        "table": null,
+        "wordBox": null,
+        "text": "Keeper: Good morning, everyone. I'm a keeper here at Orana Wildlife Park, and that means that my job is to look after some of the animals that we have here. First, let me tell you a bit about us. Um, the word 'Orana' means 'welcome' in the local Maori language, and we are very pleased to see you all here.\nKeeper: As you probably know, we're run by a charity and we specialise in endangered species of animals, birds and reptiles. The park grounds cover 80 hectares of land, and we have 400 animals altogether, from 70 different species. So that you can see the animals in their natural environment, we've built streams and banks to separate you from the animals and make sure your trip around the park is safe.\nKeeper: Our animals come mainly from here - New Zealand - and from Australia, Africa and South America. There are a lot of animals to see and quite a number of things you can do here, so let me tell you about a few of the exciting encounters before you decide where to go.\nKeeper: One of our most popular animals is a type of giraffe called a Rothschild. It's easy to spot - it has three horns, rather than the usual two. Giraffes are amazing animals close up, and you have an opportunity to hand-feed them here at the park at 12 noon or three in the afternoon. This is one of the most popular activities and will be one that you'll never forget.\nKeeper: In fact, we believe hands-on education is very important. So, you can touch or pat a variety of friendly animals, such as cows and goats, at the farmyard. This experience goes on all day and is designed to help children take an interest in animals and their environment. I can assure you it's not at all dangerous.\nKeeper: Another exciting activity for visitors is watching some of our big cats reach speeds of up to 70 kilometres per hour during their exercise run. The cheetah is the fastest land mammal, and this 'event' takes place at 3.40 every day. You can watch them go down their paddock in under 30 seconds.\nKeeper: So here's a plan of the park. As you can see, we're here at the main entrance, and there's an information centre to your right. Now - it's quite easy to get around the park. We have daily guided walkabout tours, which let you get up close to the animals. Or if you prefer to be at a distance, you can take the safari bus and drive around with a wildlife expert.\nKeeper: If you decide to take the walkabout tour, it leaves at 10.45 - that's in just under an hour - from the meerkats enclosure next to us. From there, the walk passes the adventure playground, and the otters in the first enclosure, and then arrives at the New Zealand birds area in the next enclosure just in time to see them being fed. Then you go on to the reptile house and the tigers and the rest of the animals!\nKeeper: Alternatively, you can wait until the afternoon walk. There are plenty of other things to see in the morning. One of these is the African Village. Just turn to your right from the main entrance, walk past the first bus stop and it's just before the African wild dogs enclosure. It's a wonderful, colourful experience.\nKeeper: You can also go to the shop and buy your souvenirs there. We have beautiful soft toys - giraffe and zebra - for children and a whole range of T-shirts, hats and skin-care products with an African theme. After that, why not have lunch in the picnic area on the far eastern side of the park? I'd recommend this because, while you're eating, you might catch sight of the ostriches on one side of you or buffalo on the other.\nKeeper: For the afternoon walkabout tour, you'll need to find your own way to the African lion habitat, which is on the west side of the park, just past the Conservation Centre. To join the tour, you actually go past the lion habitat. You'll see two bus stops ... keep walking, and the meeting place is about half a kilometre after the second one. If you've gone past the zebra, you've gone too far!\nKeeper: For those of you who would prefer to travel on the safari bus, this runs from 10.30 to 4 p.m. There are stations throughout the park, but the first one is at Jomo's Café, which is directly opposite where we're standing - go straight ahead and it's just in front of the giraffes. There are various feeding times for the animals, and the bus stops in time for all of these. So, let me just give you some safety guidelines ...",
+        "qTitle": "Section 2 · Questions 11–20",
+        "questions": [
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+            "q": "Facts about Orana — Orana means '_____'.",
+            "answer": "welcome",
+            "accept": [
+              "welcome"
+            ],
+            "explain": "Người chăm sóc thú giới thiệu: \"the word 'Orana' means 'welcome' in the local Maori language.\" → đáp án: welcome."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+            "q": "The park has animals from a total of _____.",
+            "answer": "70 species",
+            "accept": [
+              "70 species",
+              "seventy species"
+            ],
+            "explain": "Bài nghe nêu: \"we have 400 animals altogether, from 70 different species.\" Chú ý giới hạn tối đa 2 từ và/hoặc số nên bỏ \"different\" → đáp án: 70 species."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+            "q": "Things to do at Orana — _____ the giraffes at 12 or 3 p.m.",
+            "answer": "hand-feed",
+            "accept": [
+              "hand-feed",
+              "feed",
+              "hand feed"
+            ],
+            "explain": "Bài nghe nói: \"you have an opportunity to hand-feed them here at the park at 12 noon or three in the afternoon.\" → đáp án: (hand-)feed."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+            "q": "Touch the animals in the _____ (good for children).",
+            "answer": "farmyard",
+            "accept": [
+              "farmyard",
+              "farm yard",
+              "farm-yard"
+            ],
+            "explain": "Bài nghe nói: \"you can touch or pat a variety of friendly animals, such as cows and goats, at the farmyard.\" → đáp án: farmyard / farm yard."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+            "q": "Watch the cheetahs doing their _____ at 3.40.",
+            "answer": "exercise run",
+            "accept": [
+              "exercise run"
+            ],
+            "explain": "Bài nghe nói: \"watching some of our big cats reach speeds of up to 70 kilometres per hour during their exercise run ... takes place at 3.40 every day.\" → đáp án: exercise run."
+          },
+          {
+            "type": "label",
+            "note": "Label the plan · Chọn chữ cái A–I",
+            "q": "New Zealand birds",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I"
+            ],
+            "answer": 1,
+            "explain": "Đi từ chuồng meerkats qua adventure playground, qua chuồng đầu tiên (A - otters), rồi tới chuồng tiếp theo (B) ngay trước reptiles và tigers → New Zealand birds nằm ở vị trí B."
+          },
+          {
+            "type": "label",
+            "q": "African village",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I"
+            ],
+            "answer": 6,
+            "explain": "Từ Main Entrance rẽ phải, đi qua trạm xe buýt đầu tiên (bus stop), và nằm ngay trước chuồng African wild dogs (F) → African village là vị trí G."
+          },
+          {
+            "type": "label",
+            "q": "Picnic area",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I"
+            ],
+            "answer": 4,
+            "explain": "Nằm ở phía cực đông (far eastern side) của công viên, giữa ostriches ở một bên và buffalo ở bên kia → Picnic area là vị trí E."
+          },
+          {
+            "type": "label",
+            "q": "Afternoon walkabout meeting place",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I"
+            ],
+            "answer": 2,
+            "explain": "Đi qua African lion habitat ở phía tây, đi qua hai trạm xe buýt (two bus stops), đi tiếp khoảng 500m nhưng trước khu zebras (nếu đi qua zebra là đi quá xa) → vị trí C."
+          },
+          {
+            "type": "label",
+            "q": "Jomo's Café",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H",
+              "I"
+            ],
+            "answer": 7,
+            "explain": "Nằm đối diện trực tiếp Main Entrance — đi thẳng về phía trước và nằm ngay trước khu zebras and giraffes → Jomo's Café là vị trí H."
+          }
+        ]
+      },
+      {
+        "id": "pt-l3",
+        "em": "📊",
+        "title": "Section 3 · Study-Skills Course Survey",
+        "subtitle": "Questions 21–30 · Trình bày kết quả khảo sát khóa kỹ năng học tập (Sylvie & Daniel)",
+        "section": 3,
+        "track": "CD2 Track 33",
+        "audio": "./assets/audio/band45/pt-s3.mp3",
+        "images": [
+          {
+            "src": "./img/band45/pt-s3-q26.webp",
+            "alt": "Pie charts A, B, C for Question 26",
+            "caption": "Câu 26: Biểu đồ tròn (A, B, C) — Mức độ hữu ích chung của khóa học"
+          },
+          {
+            "src": "./img/band45/pt-s3-q27.webp",
+            "alt": "Bar graphs A, B, C for Question 27",
+            "caption": "Câu 27: Biểu đồ cột (A, B, C) — Mức độ hữu ích từng phần của khóa học"
+          }
+        ],
+        "table": null,
+        "wordBox": null,
+        "text": "Tutor: Right - now it's time for Sylvie and Daniel to give us the results of their survey into the study-skills course that some of you did last term.\nSylvie: Thanks, Mr Driver. Um - shall I start, Daniel?\nDaniel: Sure, go ahead.\nSylvie: OK. Well, as you know, some students in our year did the study-skills course run by the English department last term.\nDaniel: Um, it was interesting because it was completely voluntary ... it wasn't a compulsory component of the exam course or anything that we need in that way ... but Mr Driver thought it would be a good idea ... that it would help with our other work.\nSylvie: Yeah, so after the course finished, Daniel and I decided to review it ... ask students what they thought about it ... as part of our education assignment.\nDaniel: Yeah.\nSylvie: So ... this is how we did it ... our study method. At first, we thought about interviewing students face to face. But we have so much other work and we knew it'd be quicker to use email and just send out a questionnaire.\nDaniel: Though we also had to write that!\nSylvie: Yes, and this method does rely on students filling it in and sending it back ... but the response rate was pretty good.\nDaniel: Yeah - 70 percent, I think.\nSylvie: OK - so, first of all, 33 students signed up for the course.\nDaniel: And we did 12 sessions over the term, and they took place every Monday morning.\nSylvie: A good start to the week, I thought.\nDaniel: Yeah - and the rest of the week, we could put things into practice.\nSylvie: Mmm. So what did we expect?\nDaniel: For me ... I expected it to be useful for all my subjects ... things like philosophy-\nSylvie: Yeah - that's what Mr Driver had said.\nDaniel: -and I was right ... I feel more able to deal with difficult texts now - you know, like the ones we have in economics.\nSylvie: You feel you can do it. Yeah, I think other people found that it actually made them want to read more frequently ... and read books outside the course list.\nDaniel: If you've got time! Um - as for our teacher on the course - Jenny - everyone felt she was really good. We learned a lot from her. Not because she set a lot of homework or anything like that ...\nSylvie: ... the thing people said was that she gave us fascinating articles and ideas to work with ... some of them ... well, we were quite happy to carry on looking at them at home.\nDaniel: Yeah - that's so important. It's really easy to get bored in class, but that didn't happen.\nDaniel: OK - so, we've done a couple of charts ... let's have a look at the findings. I'll put up the first chart ...\nSylvie: This is your overall view of the usefulness of the course.\nDaniel: ... and as you can see, only a small percentage of students didn't feel it was useful.\nSylvie: Which is good ...\nDaniel: Yeah - everyone else had a positive view of the course, and more than half of us - that's about 60 percent - thought it was very useful.\nSylvie: Which ... well, as this is the first time the course has been run, I guess this is a strong recommendation for it to take place again next year.\nDaniel: The next chart shows how useful you felt each part of the course was.\nSylvie: So just to remind you ... there was the speed-reading component - that came out top.\nDaniel: No surprise there, really.\nSylvie: Mmm. On the other hand, giving talks was ... well, we all like talking, but it's not something we have to do that often.\nDaniel: Yeah - so that was the least useful. Then the note-taking component you found to be quite useful - and you had a lot of comments about that.\nSylvie: OK, so let's have a look at some of your comments. You said a lot about the activities, but the main comment seemed to be that the techniques we learned on the note-taking course helped us focus more in lectures.\nDaniel: Several people said that they daydream much less.\nSylvie: Yeah ... have a longer attention span.\nDaniel: So that's the first benefit. The second is that students said they really appreciated the instruction on when to use a diagram to take notes.\nSylvie: Mmm, like many people, I'd never thought of this technique, but now I find it really helpful.\nDaniel: ... and it's much more fun!\nSylvie: Yeah. And then the last comment we wanted to mention was about the type of paper that we used in the note-taking sessions.\nDaniel: It seems obvious now that a wide margin down the side of the paper provides another area where you can add points that you've missed.\nSylvie: And that makes it a lot easier to read the notes afterwards.\nDaniel: OK, so now we'll look at the results ...",
+        "qTitle": "Section 3 · Questions 21–30",
+        "questions": [
+          {
+            "type": "mcq",
+            "note": "Choose the correct letter, A, B or C",
+            "q": "The students did the study skills course because",
+            "options": [
+              "A. it was part of their syllabus.",
+              "B. they needed it to prepare for an exam.",
+              "C. their tutor recommended it."
+            ],
+            "answer": 2,
+            "explain": "Daniel nói khóa học hoàn toàn tự nguyện, không bắt buộc cho kỳ thi, \"but Mr Driver thought it would be a good idea ... that it would help with our other work\" (thầy hướng dẫn khuyên nên học) → đáp án: C."
+          },
+          {
+            "type": "mcq",
+            "q": "Why did Sylvie and Daniel use a questionnaire?",
+            "options": [
+              "A. Other students preferred the method.",
+              "B. It reduced the preparation time.",
+              "C. More information could be obtained."
+            ],
+            "answer": 1,
+            "explain": "Sylvie giải thích: \"we have so much other work and we knew it'd be quicker to use email and just send out a questionnaire\" (nhanh hơn, tiết kiệm thời gian chuẩn bị hơn phỏng vấn trực tiếp) → đáp án: B."
+          },
+          {
+            "type": "mcq",
+            "q": "How often did the students meet in class for the course?",
+            "options": [
+              "A. once a week",
+              "B. twice a week",
+              "C. every weekday"
+            ],
+            "answer": 0,
+            "explain": "Daniel nói: \"we did 12 sessions over the term, and they took place every Monday morning\" (mỗi sáng thứ Hai = 1 lần/tuần) → đáp án: A."
+          },
+          {
+            "type": "mcq",
+            "q": "Why did Daniel like the course?",
+            "options": [
+              "A. It improved his confidence.",
+              "B. It focused on economics articles.",
+              "C. It encouraged him to read more books."
+            ],
+            "answer": 0,
+            "explain": "Daniel nói: \"I feel more able to deal with difficult texts now\" và Sylvie tiếp lời \"You feel you can do it\" (tăng sự tự tin). Lưu ý C là nhận xét về \"other people\", không phải Daniel → đáp án: A."
+          },
+          {
+            "type": "mcq",
+            "q": "What did the students like about Jenny?",
+            "options": [
+              "A. her homework assignments",
+              "B. her choice of study material",
+              "C. her style of teaching"
+            ],
+            "answer": 1,
+            "explain": "Daniel loại trừ bài tập về nhà (\"Not because she set a lot of homework\"), còn Sylvie nói: \"she gave us fascinating articles and ideas to work with\" (chọn tài liệu học hấp dẫn) → đáp án: B."
+          },
+          {
+            "type": "mcq",
+            "q": "Which chart below shows how useful students found the course in general? (Xem hình Câu 26 ở trên)",
+            "options": [
+              "A",
+              "B",
+              "C"
+            ],
+            "answer": 2,
+            "explain": "Daniel nêu: chỉ một tỷ lệ nhỏ \"not useful\" (màu vàng nhỏ, loại A), và hơn một nửa (~60%) chọn \"very useful\" (màu xanh dương lớn hơn 50%, loại B vì màu tím ở B mới là 50%) → biểu đồ C đúng."
+          },
+          {
+            "type": "mcq",
+            "q": "Which graph below shows how useful students found the different parts of the course? (Xem hình Câu 27 ở trên)",
+            "options": [
+              "A",
+              "B",
+              "C"
+            ],
+            "answer": 1,
+            "explain": "Sylvie và Daniel xếp hạng: speed reading cao nhất (xanh dương cao nhất), giving talks thấp nhất (tím thấp nhất), note-taking ở mức khá hữu ích (vàng đứng thứ hai) → biểu đồ B đúng."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS",
+            "q": "Good note-taking improves concentration during _____.",
+            "answer": "lectures",
+            "accept": [
+              "lectures"
+            ],
+            "explain": "Sylvie nói: \"the techniques we learned on the note-taking course helped us focus more in lectures\" (\"focus more\" = improves concentration) → đáp án: lectures."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS",
+            "q": "Making notes with the help of a _____ is useful.",
+            "answer": "diagram",
+            "accept": [
+              "diagram"
+            ],
+            "explain": "Daniel nói: \"students said they really appreciated the instruction on when to use a diagram to take notes.\" → đáp án: diagram."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS",
+            "q": "Having a _____ on note paper makes notes easier to read.",
+            "answer": "wide margin",
+            "accept": [
+              "wide margin",
+              "margin"
+            ],
+            "explain": "Daniel nói: \"a wide margin down the side of the paper provides another area where you can add points ... And that makes it a lot easier to read the notes afterwards.\" → đáp án: (wide) margin."
+          }
+        ]
+      },
+      {
+        "id": "pt-l4",
+        "em": "✈️",
+        "title": "Section 4 · Airport Design",
+        "subtitle": "Questions 31–40 · Bài giảng kiến trúc về sự thay đổi trong thiết kế sân bay",
+        "section": 4,
+        "track": "CD2 Track 34",
+        "audio": "./assets/audio/band45/pt-s4.mp3",
+        "images": [],
+        "table": null,
+        "wordBox": null,
+        "text": "Lecturer: Good morning, everyone. Well, last week, we looked at some of the architectural features of modern house design and today we're going to move on to look at airport design and how this has changed over the years.\nLecturer: So, if we start by going back to ... um ... the 1960s and '70s, when there were a lot fewer airports than there are today ... well, check-in desks, customs and waiting areas were all very basic. They were rather like a bus station - er, designed to allow air traffic in and out of the terminal, but not very welcoming for passengers. Even though passengers spent a lot of time there, the important features were related to the flights, rather than the people who took them ... or indeed the places where the airports were built.\nLecturer: But that all changed in the next few decades, and if you look at any big airport now, it's more like a mini city. It combines a transport centre with a mall full of shops and facilities designed to make passengers feel more comfortable. So, airports have been transformed. And as with any city building, their design now takes into account features outside the airport terminal as well.\nLecturer: So why did this change happen? Well, there are two main reasons. The first was the huge increase in passenger numbers ... in the number of people travelling by plane. And this was a direct result of mass tourism, with things like, um, cheap holiday packages and low-cost airlines ... with the construction of high-rise hotels and hotel complexes. And then people started travelling more regularly from one country to another for things like meetings, and so the growth in international business also pushed numbers up. In fact, passenger growth has been so significant over the past 30 years that it's estimated that some 21st-century airports will need to handle up to 50 million passengers a year by 2020.\nLecturer: The second reason for the change is - and this is a key aspect of airport design - people have realised that the airport is the first place you see when you visit another country. This means it forms your first impression of that country and that impression has to be good. Airports are now called 'gateways' to the cities they serve, and that raises visitor expectations.\nLecturer: Now, what are the changes that have taken place in airport design? Well, the interior design - the inside of most airports - is now completely different. First, the dark, enclosed airports of the past have been replaced by large, open areas that look out onto the surroundings. Look at this picture of Beijing airport - there's a huge amount of space and light, and this is typical of many airports today.\nLecturer: Second ... well, in the past, you had to go outside the airport to get trains to terminals, but now these are integrated into the design. Also, airport walkways are wide and can cope with the large volume of people ... people who want to feel calm and relaxed - who want to get around the airport easily. In this way, the stress of modern travel has been minimised.\nLecturer: Outside, the buildings have changed, too. Airports were once ugly buildings with large towers and concrete boxes around them. Now they're designed to fit into their surroundings. Look at this picture of the Arctic Circle airport in Norway. The airport itself is surrounded by mountains. So, as you can see, the roof of the airport has been designed so that it's shaped like a range of mountains. There are peaks at the top and then steep sides that touch the ground.\nLecturer: In the same way, these airports in Thailand and India have beautiful shaded gardens all around them that reflect the landscape of the country. They also provide a connection with local tradition and art ... another feature that is important inside airports, too.\nLecturer: And there's one final but very important issue. It's been said that airports are a 'new building type'. They're often light, steel structures with what looks to the passenger like a lot of glass. But this is special glass that can maximise daylight and comfort and cut down on energy use. Bangkok's main airport is flooded with controlled daylight in a tropical climate ... and this is achieved through the use of new materials and modern technology, which have also allowed engineers to come up with methods of reducing costs. So let's take a closer look at some of these ...",
+        "qTitle": "Section 4 · Questions 31–40",
+        "questions": [
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS",
+            "q": "Can compare a past airport to a _____",
+            "answer": "bus station",
+            "accept": [
+              "bus station"
+            ],
+            "explain": "Giảng viên nói về sân bay thập niên 1960–70: \"They were rather like a bus station.\" → đáp án: bus station."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS",
+            "q": "Now, can compare an airport to a small _____",
+            "answer": "city",
+            "accept": [
+              "city",
+              "mini city"
+            ],
+            "explain": "Bài giảng nêu: \"if you look at any big airport now, it's more like a mini city.\" Vì câu hỏi đã có chữ \"small\" (= mini) nên chỉ cần điền \"city\" → đáp án: city."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS",
+            "q": "Reasons for changes — Greater passenger numbers because of: _____ (e.g. package deals)",
+            "answer": "mass tourism",
+            "accept": [
+              "mass tourism"
+            ],
+            "explain": "Giảng viên giải thích: \"this was a direct result of mass tourism, with things like, um, cheap holiday packages\" → đáp án: mass tourism."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS",
+            "q": "Greater passenger numbers because of: _____ (e.g. meetings)",
+            "answer": "international business",
+            "accept": [
+              "international business"
+            ],
+            "explain": "Bài nghe tiếp tục: \"for things like meetings, and so the growth in international business also pushed numbers up.\" → đáp án: international business."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS",
+            "q": "Need to create a good _____ of a country (airports called 'gateways')",
+            "answer": "first impression",
+            "accept": [
+              "first impression",
+              "impression"
+            ],
+            "explain": "Bài giảng nêu: \"it forms your first impression of that country and that impression has to be good.\" → đáp án: (first) impression."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS",
+            "q": "Inside the building — many big _____ provide space and light (e.g. Beijing airport)",
+            "answer": "open areas",
+            "accept": [
+              "open areas",
+              "areas"
+            ],
+            "explain": "Bài giảng nói: \"have been replaced by large, open areas that look out onto the surroundings. Look at this picture of Beijing airport - there's a huge amount of space and light.\" → đáp án: (open) areas."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS",
+            "q": "Calm atmosphere with easy movement reduces _____ for passengers",
+            "answer": "stress",
+            "accept": [
+              "stress"
+            ],
+            "explain": "Bài nghe nêu: \"In this way, the stress of modern travel has been minimised\" (\"minimised\" = reduces) → đáp án: stress."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS",
+            "q": "The exterior of the building — the shape of the _____ on the Arctic Circle airport, Norway",
+            "answer": "roof",
+            "accept": [
+              "roof"
+            ],
+            "explain": "Bài giảng mô tả sân bay Arctic Circle ở Na Uy: \"the roof of the airport has been designed so that it's shaped like a range of mountains.\" → đáp án: roof."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS",
+            "q": "Exterior — the _____ outside airports in India and Thailand",
+            "answer": "shaded gardens",
+            "accept": [
+              "shaded gardens",
+              "gardens",
+              "shaded garden",
+              "garden"
+            ],
+            "explain": "Bài giảng nêu: \"these airports in Thailand and India have beautiful shaded gardens all around them.\" → đáp án: (shaded) garden(s)."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS",
+            "q": "Structural design reduces _____ and costs",
+            "answer": "energy use",
+            "accept": [
+              "energy use",
+              "energy"
+            ],
+            "explain": "Bài giảng kết luận: \"special glass that can maximise daylight and comfort and cut down on energy use ... methods of reducing costs.\" (\"cut down on\" = reduces) → đáp án: energy (use)."
+          }
+        ]
+      }
+    ]
+  },
+  "reading": {
+    "title": "IELTS Practice Test · Reading (3 Passages · 40 điểm)",
+    "skill": "Full Academic Reading Test · 3 Passages · 60 phút (Q19–20 & Q21–22 là câu chọn 2 đáp án)",
+    "timeMins": 60,
+    "strategy": [
+      {
+        "heading": "Phân bổ 20 phút mỗi Passage",
+        "tip": "Passage 1 (William Kamkwamba) dễ nhất nên cố gắng làm trong 15–18 phút để dành thêm thời gian cho Passage 3 (Reading in a whole new way)."
+      },
+      {
+        "heading": "Phân biệt FALSE/NO với NOT GIVEN",
+        "tip": "FALSE / NO là khi bài đọc nói điều trái ngược trực tiếp; NOT GIVEN là khi bài không hề nhắc tới chi tiết đang hỏi (ví dụ: có phải nhà báo nước ngoài không, hay đọc màn hình có làm giảm số sách báo giấy không)."
+      },
+      {
+        "heading": "Đọc câu hỏi Matching trước khi đọc lướt đoạn A–H",
+        "tip": "Với Passage 2 (Matching Information Q14–18), gạch chân từ khóa khái niệm (geographical location, national environmental target, control tourist population) để tìm đúng đoạn nhanh hơn."
+      }
+    ],
+    "passages": [
+      {
+        "id": "pt-r1",
+        "em": "🌬️",
+        "title": "Reading Passage 1 · William Kamkwamba",
+        "subtitle": "Questions 1–13 · Cậu bé 14 tuổi ở Malawi tự chế tạo cối xay gió phát điện",
+        "lettered": false,
+        "images": [],
+        "table": {
+          "headers": [
+            "Bước",
+            "Sơ đồ quy trình: Building the Windmill (Questions 1–5)"
+          ],
+          "rows": [
+            [
+              "1",
+              "William learned some [1] from a library book."
+            ],
+            [
+              "2",
+              "First, he built a [2] of the windmill."
+            ],
+            [
+              "3",
+              "Then he collected materials from [3] with a relative."
+            ],
+            [
+              "4",
+              "He made the windmill blades from pieces of [4]."
+            ],
+            [
+              "5",
+              "He fixed the blades to a [5] and then to part of a bicycle."
+            ],
+            [
+              "6",
+              "He raised the blades on a tower."
+            ]
+          ]
+        },
+        "wordBox": null,
+        "glossary": [
+          {
+            "w": "rudimentary",
+            "vi": "sơ khai, cơ bản"
+          },
+          {
+            "w": "scrap yard",
+            "vi": "bãi phế liệu"
+          },
+          {
+            "w": "shock absorber",
+            "vi": "bộ giảm xóc"
+          },
+          {
+            "w": "dynamo",
+            "vi": "máy phát điện nhỏ (đinamô)"
+          },
+          {
+            "w": "rickety",
+            "vi": "ọp ẹp, lung lay"
+          },
+          {
+            "w": "standing ovation",
+            "vi": "tràng pháo tay đứng dậy hoan hô"
+          },
+          {
+            "w": "borehole",
+            "vi": "giếng khoan"
+          },
+          {
+            "w": "drip irrigation",
+            "vi": "tưới nhỏ giọt"
+          },
+          {
+            "w": "kerosene",
+            "vi": "dầu hỏa"
+          }
+        ],
+        "qTitle": "Passage 1 · Questions 1–13",
+        "questions": [
+          {
+            "type": "short",
+            "note": "Flow chart · NO MORE THAN TWO WORDS from the passage",
+            "q": "William learned some _____ from a library book.",
+            "answer": "basic physics",
+            "accept": [
+              "basic physics",
+              "physics"
+            ],
+            "explain": "Đoạn 1 ghi: \"where he discovered a tattered science book ... he taught himself basic physics\" → đáp án: (basic) physics."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS from the passage",
+            "q": "First, he built a _____ of the windmill.",
+            "answer": "small model",
+            "accept": [
+              "small model",
+              "model"
+            ],
+            "explain": "Đoạn 2 mở đầu bằng: \"He started by constructing a small model.\" (\"started by constructing\" = First, he built) → đáp án: (small) model."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS from the passage",
+            "q": "Then he collected materials from _____ with a relative.",
+            "answer": "scrap yards",
+            "accept": [
+              "scrap yards",
+              "scrapyards"
+            ],
+            "explain": "Đoạn 2 nêu: \"with the help of a cousin and friend, he spent many weeks searching scrap yards\" (\"cousin\" = a relative) → đáp án: scrap yards / scrapyards."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS from the passage",
+            "q": "He made the windmill blades from pieces of _____.",
+            "answer": "bath pipe",
+            "accept": [
+              "bath pipe",
+              "pipe"
+            ],
+            "explain": "Đoạn 3 ghi: \"For windmill blades, William cut some bath pipe in two lengthwise, then heated the pieces\" → đáp án: (bath) pipe."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS from the passage",
+            "q": "He fixed the blades to a _____ and then to part of a bicycle.",
+            "answer": "tractor fan",
+            "accept": [
+              "tractor fan"
+            ],
+            "explain": "Đoạn 3 nêu: \"He attached the blades to a tractor fan using proper nuts and bolts and then to the back axle of a bicycle.\" (\"attached\" = fixed) → đáp án: tractor fan."
+          },
+          {
+            "type": "tfng",
+            "note": "TRUE / FALSE / NOT GIVEN",
+            "q": "William used the electricity he created for village transport.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answer": 1,
+            "explain": "Đoạn 3–4 cho biết điện tạo ra được dẫn qua dây vào nhà cậu (\"sent a current through wire to his house\") và thắp sáng 4 bóng đèn (\"powered four lights\"), còn cối thứ hai dùng tưới vườn, không phải cho giao thông làng → FALSE."
+          },
+          {
+            "type": "tfng",
+            "q": "At first, William's achievement was ignored by local people.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answer": 1,
+            "explain": "Đoạn 5 viết rõ: \"The windmill brought William Kamkwamba instant local fame\" (mang lại danh tiếng ngay lập tức ở địa phương), trái ngược hoàn toàn với \"ignored\" → FALSE."
+          },
+          {
+            "type": "tfng",
+            "q": "Journalists from other countries visited William's farm.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answer": 2,
+            "explain": "Đoạn 5 chỉ nói vị quan chức giáo dục \"brought journalists to the farm\" và báo Malawi Daily Mail đăng bài, hoàn toàn không đề cập các nhà báo này có đến từ nước ngoài hay không → NOT GIVEN."
+          },
+          {
+            "type": "tfng",
+            "q": "William used money he received to improve water supplies in his village.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answer": 0,
+            "explain": "Đoạn 6 ghi: \"With the donation, he also drilled a borehole for a well and water pump in his village\" (dùng tiền quyên góp để khoan giếng và lắp máy bơm nước cho làng) → TRUE."
+          },
+          {
+            "type": "tfng",
+            "q": "The health of the villagers has improved since the windmill was built.",
+            "options": [
+              "TRUE",
+              "FALSE",
+              "NOT GIVEN"
+            ],
+            "answer": 0,
+            "explain": "Đoạn 7 nêu: \"The windmills have also brought big lifestyle and health changes to the other villagers ... the water they are drinking is clean water, so there is less disease.\" → TRUE."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN ONE WORD AND/OR A NUMBER from the passage",
+            "q": "How tall was the final tower that William built?",
+            "answer": "39 feet",
+            "accept": [
+              "39 feet",
+              "39ft",
+              "39 ft"
+            ],
+            "explain": "Đoạn 4 ghi tháp ban đầu cao 15 feet, sau đó: \"He eventually replaced the tower with a sturdier one that stands 39 feet.\" → đáp án: 39 feet."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN ONE WORD AND/OR A NUMBER from the passage",
+            "q": "What did the villagers use for fuel before the windmill was built?",
+            "answer": "kerosene",
+            "accept": [
+              "kerosene"
+            ],
+            "explain": "Đoạn 7 ghi: \"The villagers have also stopped using kerosene and can use the money previously spent on fuel to buy other things.\" → đáp án: kerosene."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN ONE WORD AND/OR A NUMBER from the passage",
+            "q": "What school subject has become more popular in William's village?",
+            "answer": "science",
+            "accept": [
+              "science"
+            ],
+            "explain": "Đoạn 8 viết: \"William Kamkwamba's example has inspired other children in the village to pursue science.\" → đáp án: science."
+          }
+        ],
+        "text": "At only 14 years old, William Kamkwamba built a series of windmills that could generate electricity in his African village, Masitala, in Malawi, south-eastern Africa.\nIn 2002, William Kamkwamba had to drop out of school, as his father, a maize and tobacco farmer, could no longer afford his school fees. But despite this setback, William was determined to get his education. He began visiting a local library that had just opened in his old primary school, where he discovered a tattered science book. With only a rudimentary grasp of English, he taught himself basic physics — mainly by studying photos and diagrams. Another book he found there featured windmills on the cover and inspired him to try and build his own.\nHe started by constructing a small model. Then, with the help of a cousin and friend, he spent many weeks searching scrap yards and found old tractor fans, shock absorbers, plastic pipe and bicycle parts, which he used to build the real thing.\nFor windmill blades, William cut some bath pipe in two lengthwise, then heated the pieces over hot coals to press the curled edges flat. To bore holes into the blades, he stuck a nail through half a corncob, heated the metal red and twisted it through the blades. It took three hours to repeatedly heat the nail and bore the holes. He attached the blades to a tractor fan using proper nuts and bolts and then to the back axle of a bicycle. Electricity was generated through the bicycle dynamo. When the wind blew the blades, the bike chain spun the bike wheel, which charged the dynamo and sent a current through wire to his house.\nWhat he had built was a crude machine that produced 12 volts and powered four lights. When it was all done, the windmill's wingspan measured more than eight feet and sat on top of a rickety tower 15 feet tall that swayed violently in strong gales. He eventually replaced the tower with a sturdier one that stands 39 feet, and built a second machine that watered a family garden.\nThe windmill brought William Kamkwamba instant local fame, but despite his accomplishment, he was still unable to return to school. However, news of his magetsi a mphepo — electric wind — spread beyond Malawi, and eventually things began to change. An education official, who had heard news of the windmill, came to visit his village and was amazed to learn that William had been out of school for five years. He arranged for him to attend secondary school at the government's expense and brought journalists to the farm to see the windmill. Then a story published in the Malawi Daily Mail caught the attention of bloggers, which in turn caught the attention of organisers for the Technology Entertainment and Design conference.\nIn 2007, William spoke at the TED Global conference in Tanzania and got a standing ovation. Businessmen stepped forward with offers to fund his education and projects, and with money donated by them, he was able to put his cousin and several friends back into school and pay for some medical needs of his family. With the donation, he also drilled a borehole for a well and water pump in his village and installed drip irrigation in his father's fields.\nThe water pump has allowed his family to expand its crops. They have abandoned tobacco and now grow maize, beans, soybeans, potatoes and peanuts. The windmills have also brought big lifestyle and health changes to the other villagers. 'The village has changed a lot,' William says. 'Now, the time that they would have spent going to fetch water, they are using for doing other things. And also the water they are drinking is clean water, so there is less disease.' The villagers have also stopped using kerosene and can use the money previously spent on fuel to buy other things.\nWilliam Kamkwamba's example has inspired other children in the village to pursue science. William says they now see that if they put their mind to something, they can achieve it. 'It has changed the way people think,' he says."
+      },
+      {
+        "id": "pt-r2",
+        "em": "🏔️",
+        "title": "Reading Passage 2 · White mountain, green tourism",
+        "subtitle": "Questions 14–26 · Du lịch xanh và biến đổi khí hậu tại thung lũng Chamonix (Pháp)",
+        "lettered": true,
+        "images": [],
+        "table": null,
+        "wordBox": null,
+        "glossary": [
+          {
+            "w": "massif",
+            "vi": "khối núi"
+          },
+          {
+            "w": "hustle and bustle",
+            "vi": "sự hối hả, nhộn nhịp"
+          },
+          {
+            "w": "alpinism",
+            "vi": "môn leo núi cao (dãy Alps)"
+          },
+          {
+            "w": "influx",
+            "vi": "dòng người đổ về ồ ạt"
+          },
+          {
+            "w": "geothermal energy",
+            "vi": "năng lượng địa nhiệt"
+          },
+          {
+            "w": "particle filter",
+            "vi": "bộ lọc bụi mịn / hạt khí thải"
+          },
+          {
+            "w": "glacier",
+            "vi": "sông băng"
+          },
+          {
+            "w": "fragility",
+            "vi": "sự mong manh, dễ tổn thương"
+          }
+        ],
+        "qTitle": "Passage 2 · Questions 14–26 (Lưu ý: Q19–20 & Q21–22 mỗi câu chọn 2 đáp án)",
+        "questions": [
+          {
+            "type": "match",
+            "note": "Matching Information · Đoạn văn nào (A–H) chứa thông tin sau?",
+            "q": "[Q14] a list of the type of people who enjoy going to Chamonix",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ],
+            "answer": 2,
+            "explain": "Đoạn C liệt kê các nhóm du khách đến Chamonix: \"climbers, hikers and extreme-sports enthusiasts swarm there in the summer\" → đoạn C."
+          },
+          {
+            "type": "match",
+            "q": "[Q15] reference to a system that is changing the way visitors reach Chamonix",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ],
+            "answer": 6,
+            "explain": "Đoạn G nói về hệ thống xe buýt trung chuyển miễn phí (\"Chamonix has introduced a free shuttle service in order to get people out of their cars and into buses fitted with particle filters\") → đoạn G."
+          },
+          {
+            "type": "match",
+            "q": "[Q16] the geographical location of Chamonix",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ],
+            "answer": 0,
+            "explain": "Đoạn A mô tả vị trí địa lý: \"sits in a valley at 1,035 metres above sea level in the Haute-Savoie department in south-eastern France\", giáp Aiguilles Rouges và Mont Blanc → đoạn A."
+          },
+          {
+            "type": "match",
+            "q": "[Q17] mention of the need to control the large tourist population in Chamonix",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ],
+            "answer": 7,
+            "explain": "Đoạn H kết luận: chính quyền nhận ra \"they must not only protect the natural environment better, but also manage the numbers of visitors better\" (quản lý số lượng du khách) → đoạn H."
+          },
+          {
+            "type": "match",
+            "q": "[Q18] reference to a national environmental target",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ],
+            "answer": 4,
+            "explain": "Đoạn E nêu mục tiêu môi trường cấp quốc gia: \"France is committed to reducing its carbon emissions by a factor of four by 2050.\" → đoạn E."
+          },
+          {
+            "type": "multi",
+            "pickCount": 2,
+            "note": "Choose TWO letters, A–E (tương ứng Q19–20 trong đề gốc)",
+            "q": "[Q19–20] The writer mentions several ways that the authorities aim to educate tourists in Chamonix. Which TWO of the following ways are mentioned?",
+            "options": [
+              "A. giving instructions about litter",
+              "B. imposing fines on people who drop litter",
+              "C. handing out leaflets in the town",
+              "D. operating a web-based information service",
+              "E. having a paper-free tourist office"
+            ],
+            "answer": [
+              0,
+              3
+            ],
+            "explain": "Đoạn D nêu hai cách giáo dục du khách: (A) \"Tourists are warned not to drop rubbish\" (nhắc nhở không xả rác = giving instructions about litter) và (D) \"An internet blog reports environmental news in the town\" (= operating a web-based information service). B, C, E không được nhắc → đáp án: A và D."
+          },
+          {
+            "type": "multi",
+            "pickCount": 2,
+            "note": "Choose TWO letters, A–E (tương ứng Q21–22 trong đề gốc)",
+            "q": "[Q21–22] The writer mentions several ways that hotels are reducing their carbon emissions. Which TWO of the following ways are mentioned?",
+            "options": [
+              "A. using natural cleaning materials",
+              "B. recycling water",
+              "C. limiting guest numbers",
+              "D. providing places for rubbish",
+              "E. harnessing energy from the sun"
+            ],
+            "answer": [
+              3,
+              4
+            ],
+            "explain": "Đoạn E ghi khách sạn giảm phát thải bằng cách: (D) \"making recycling bins available for guests\" (= providing places for rubbish) và (E) \"installing solar panels\" (= harnessing energy from the sun). Lưu ý B sai vì bài nói \"restricting water use\" (hạn chế dùng nước) chứ không phải tái chế nước → đáp án: D và E."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS from the passage",
+            "q": "[Q23] The first people to discover the Chamonix valley were _____.",
+            "answer": "explorers",
+            "accept": [
+              "explorers"
+            ],
+            "explain": "Đoạn B ghi: \"Visitors have been encouraged to visit the valley ever since it was discovered by explorers in 1741.\" → đáp án: explorers."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS from the passage",
+            "q": "[Q24] Chamonix's busiest tourist season is the _____.",
+            "answer": "summer",
+            "accept": [
+              "summer",
+              "summer season"
+            ],
+            "explain": "Đoạn C viết: mùa trượt tuyết đón tới 60.000 khách, nhưng \"climbers, hikers and extreme-sports enthusiasts swarm there in the summer in even greater numbers, swelling the town's population to 100,000.\" → mùa đông khách nhất là summer (season)."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS from the passage",
+            "q": "[Q25] Public areas, such as the _____ in Chamonix, are using fewer resources.",
+            "answer": "ice rink",
+            "accept": [
+              "ice rink"
+            ],
+            "explain": "Đoạn F nêu: \"public-sector buildings have also undergone improvements ... For example, the local ice rink has reduced its annual water consumption from 140,000 cubic metres to 10,000 cubic metres.\" → đáp án: ice rink."
+          },
+          {
+            "type": "short",
+            "note": "NO MORE THAN TWO WORDS from the passage",
+            "q": "[Q26] The _____ on the mountains around Chamonix provide visual evidence of global warming.",
+            "answer": "melting glaciers",
+            "accept": [
+              "melting glaciers",
+              "glaciers"
+            ],
+            "explain": "Đoạn H ghi: \"the effects of climate change are there for everyone to see in the melting glaciers that cling to the mountains.\" → đáp án: (melting) glaciers."
+          }
+        ],
+        "text": "The town of Chamonix-Mont-Blanc sits in a valley at 1,035 metres above sea level in the Haute-Savoie department in south-eastern France. To the north-west are the red peaks of the Aiguilles Rouges massif; to the south-east are the permanently white peaks of Mont Blanc, which at 4,810 metres is the highest mountain in the Alps. It's a typical Alpine environment, but one that is under increasing strain from the hustle and bustle of human activity.\nTourism is Chamonix's lifeblood. Visitors have been encouraged to visit the valley ever since it was discovered by explorers in 1741. Over 40 years later, in 1786, Mont Blanc's summit was finally reached by a French doctor and his guide, and this gave birth to the sport of alpinism, with Chamonix at its centre. In 1924, it hosted the first Winter Olympics, and the cable cars and lifts that were built in the years that followed gave everyone access to the ski slopes.\nToday, Chamonix is a modern town, connected to the outside world via the Mont Blanc Road Tunnel and a busy highway network. It receives up to 60,000 visitors at a time during the ski season, and climbers, hikers and extreme-sports enthusiasts swarm there in the summer in even greater numbers, swelling the town's population to 100,000. It is the third most visited natural site in the world, according to Chamonix's Tourism Office and, last year, it had 5.2 million visitor bed nights - all this in a town with fewer than 10,000 permanent inhabitants.\nThis influx of tourists has put the local environment under severe pressure, and the authorities in the valley have decided to take action. Educating visitors is vital. Tourists are warned not to drop rubbish, and there are now recycling points dotted all around the valley, from the town centre to halfway up the mountains. An internet blog reports environmental news in the town, and the 'green' message is delivered with all the tourist office's activities.\nLow-carbon initiatives are also important for the region. France is committed to reducing its carbon emissions by a factor of four by 2050. Central to achieving this aim is a strategy that encourages communities to identify their carbon emissions on a local level and make plans to reduce them. Studies have identified that accommodation accounts for half of all carbon emissions in the Chamonix valley. Hotels are known to be inefficient operations, but those around Chamonix are now cleaning up their act. Some are using low-energy lighting, restricting water use and making recycling bins available for guests; others have invested in huge projects such as furnishing and decorating using locally sourced materials, using geothermal energy for heating and installing solar panels.\nChamonix's council is encouraging the use of renewable energy in private properties too, by making funds available for green renovations and new constructions. At the same time, public-sector buildings have also undergone improvements to make them more energy efficient and less wasteful. For example, the local ice rink has reduced its annual water consumption from 140,000 cubic metres to 10,000 cubic metres in the space of three years.\nImproving public transport is another feature of the new policy, as 80 percent of carbon emissions from transport used to come from private vehicles. While the Mont Blanc Express is an ideal way to travel within the valley - and see some incredible scenery along the route - it is much more difficult to arrive in Chamonix from outside by rail. There is no direct line from the closest airport in Geneva, so tourists arriving by air normally transfer by car or bus. However, at a cost of 3.3 million euros a year, Chamonix has introduced a free shuttle service in order to get people out of their cars and into buses fitted with particle filters.\nIf the valley's visitors and residents want to know why they need to reduce their environmental impact, they just have to look up; the effects of climate change are there for everyone to see in the melting glaciers that cling to the mountains. The fragility of the Alpine environment has long been a concern among local people. Today, 70 percent of the 805 square kilometres that comprise Chamonix-Mont-Blanc is protected in some way. But now, the impact of tourism has led the authorities to recognise that more must be done if the valley is to remain prosperous: that they must not only protect the natural environment better, but also manage the numbers of visitors better, so that its residents can happily remain there."
+      },
+      {
+        "id": "pt-r3",
+        "em": "📱",
+        "title": "Reading Passage 3 · Reading in a whole new way",
+        "subtitle": "Questions 27–40 · Công nghệ màn hình thay đổi cách nhân loại đọc và viết",
+        "lettered": false,
+        "images": [],
+        "table": null,
+        "wordBox": {
+          "title": "Danh sách vế câu kết thúc A–F (Dùng cho Câu 37–40)",
+          "items": [
+            "A. the accuracy of its information.",
+            "B. people's ability to concentrate.",
+            "C. the global use of the Internet.",
+            "D. how people behave physically when they read screens.",
+            "E. the screen's ability to make an object seem real.",
+            "F. how rapidly opinions can be communicated."
+          ]
+        },
+        "glossary": [
+          {
+            "w": "dictate",
+            "vi": "đọc chính tả / đọc cho người chép"
+          },
+          {
+            "w": "scribe",
+            "vi": "người chép sách thời cổ"
+          },
+          {
+            "w": "ubiquitous",
+            "vi": "có mặt ở khắp mọi nơi"
+          },
+          {
+            "w": "numeracy",
+            "vi": "khả năng đọc hiểu số liệu, biểu đồ"
+          },
+          {
+            "w": "utilitarian",
+            "vi": "thực dụng, mang tính thực tiễn"
+          },
+          {
+            "w": "propaganda",
+            "vi": "tuyên truyền (một chiều)"
+          },
+          {
+            "w": "intangible essence",
+            "vi": "bản chất vô hình"
+          }
+        ],
+        "qTitle": "Passage 3 · Questions 27–40",
+        "questions": [
+          {
+            "type": "mcq",
+            "note": "Choose the correct letter, A, B, C or D",
+            "q": "[Q27] What does the writer say about dictation?",
+            "options": [
+              "A. It helped people learn to read.",
+              "B. It affected the way people wrote.",
+              "C. It was not used until the 11th century.",
+              "D. It was used mainly for correspondence."
+            ],
+            "answer": 1,
+            "explain": "Đoạn 1 ghi: \"Dictation sounded like an uninterrupted series of words, so scribes wrote these down in one long continuous string ... text was written without spaces between words until the 11th century.\" → việc đọc chép ảnh hưởng trực tiếp tới cách viết (B)."
+          },
+          {
+            "type": "mcq",
+            "q": "[Q28] According to the writer, what changed after the invention of the printing press?",
+            "options": [
+              "A. Romance became more popular than serious fiction.",
+              "B. Newspapers became more popular than books.",
+              "C. Readers asked for more autobiographies.",
+              "D. Authors had a wider choice of topics."
+            ],
+            "answer": 3,
+            "explain": "Đoạn 2 viết: \"more types of media ... broadened what was written about. Authors no longer had to produce scholarly works ... but could write, for example, inexpensive, heart-rending love stories or publish autobiographies\" → tác giả có nhiều lựa chọn đề tài hơn (D)."
+          },
+          {
+            "type": "mcq",
+            "q": "[Q29] In the third paragraph, the writer focuses on the",
+            "options": [
+              "A. legal concerns of authors.",
+              "B. rapid changes in public libraries.",
+              "C. growing status of the written word.",
+              "D. recognition of the book as an art form."
+            ],
+            "answer": 2,
+            "explain": "Đoạn 3 nói về sức mạnh và vị thế ngày càng lớn của chữ viết: \"the power of the written word gave birth to the idea of authority and expertise. Laws were compiled into official documents, contracts were written down and nothing was valid unless it was in this form.\" → đáp án: C."
+          },
+          {
+            "type": "mcq",
+            "q": "[Q30] What does the writer say about screens in the fourth paragraph?",
+            "options": [
+              "A. They are hard to read.",
+              "B. They are bad for our health.",
+              "C. They can improve our work.",
+              "D. They can be found everywhere."
+            ],
+            "answer": 3,
+            "explain": "Đoạn 4 mô tả: \"Screens fill our pockets, briefcases, cars, living-room walls and the sides of buildings ... these newly ubiquitous screens\" (\"ubiquitous\" = found everywhere) → đáp án: D."
+          },
+          {
+            "type": "mcq",
+            "q": "[Q31] According to the writer, computers differ from television because they",
+            "options": [
+              "A. encourage more reading.",
+              "B. attract more criticism.",
+              "C. take up more of our leisure time.",
+              "D. include more educational content."
+            ],
+            "answer": 0,
+            "explain": "Đoạn 5 so sánh: TV làm giảm thời gian đọc (\"reduced the time we spent reading\"), còn màn hình máy tính \"launched an epidemic of writing ... As a consequence, the amount of time people spend reading has almost tripled since 1980.\" → đáp án: A."
+          },
+          {
+            "type": "ynng",
+            "note": "YES / NO / NOT GIVEN",
+            "q": "[Q32] Screen reading has reduced the number of books and newspapers people read.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "answer": 2,
+            "explain": "Đoạn 6 chỉ nói \"it is not book reading or newspaper reading, it is screen reading\", không hề so sánh hay khẳng định liệu đọc màn hình có làm giảm số lượng sách và báo giấy người ta đọc hay không → NOT GIVEN."
+          },
+          {
+            "type": "ynng",
+            "q": "[Q33] Screen literacy requires a wider range of visual skills than book-based literacy.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "answer": 0,
+            "explain": "Đoạn 6 viết: nền tảng mới này rất trực quan (\"very visual\"), kết hợp chữ với hình ảnh động, và \"visualising data and reading charts, looking at pictures and symbols are all part of this new literacy.\" → YES."
+          },
+          {
+            "type": "ynng",
+            "q": "[Q34] Screen reading is more active than book reading.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "answer": 0,
+            "explain": "Đoạn 7 nêu: \"The most we may do while reading a book is to flip the pages ... but when we use a screen, we interact with what we see\" và \"Screens engage our bodies, too.\" → đọc trên màn hình chủ động, tương tác hơn → YES."
+          },
+          {
+            "type": "ynng",
+            "q": "[Q35] Screens and books produce similar thought patterns in their readers.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "answer": 1,
+            "explain": "Đoạn 8 đối lập rõ ràng: \"Book reading strengthened our analytical skills, encouraging us to think carefully about how we feel. Screen reading, on the other hand, encourages quick responses...\" → trái ngược với \"similar\" → NO."
+          },
+          {
+            "type": "ynng",
+            "q": "[Q36] People are easily persuaded to believe lies on the screen.",
+            "options": [
+              "YES",
+              "NO",
+              "NOT GIVEN"
+            ],
+            "answer": 1,
+            "explain": "Đoạn 9 viết: \"Propaganda is less effective, and false information is hard to deliver in a world of screens ... it is often easier to correct a falsehood than to tell one in the first place.\" → trái ngược → NO."
+          },
+          {
+            "type": "match",
+            "note": "Matching Sentence Endings · Chọn vế kết thúc A–F (xem bảng ở trên)",
+            "q": "[Q37] The film Minority Report illustrates _____",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "answer": 3,
+            "explain": "Đoạn 7 dùng bộ phim Minority Report (nhân vật đứng trước màn hình di chuyển cơ thể như chỉ huy dàn nhạc) để minh họa \"in the future it will seem strange to read without moving your body\" → D (how people behave physically when they read screens)."
+          },
+          {
+            "type": "match",
+            "q": "[Q38] Our behaviour when we watch a film shows _____",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "answer": 5,
+            "explain": "Đoạn 8 nêu ví dụ: \"encourages quick responses ... For example, we review a movie for our friends while we watch it\" → F (how rapidly opinions can be communicated)."
+          },
+          {
+            "type": "match",
+            "q": "[Q39] Wikipedia's success relies on _____",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "answer": 0,
+            "explain": "Đoạn 9 viết: \"Wikipedia works so well because it removes an error in a single click.\" (xóa lỗi sai tức thì → đảm bảo độ chính xác) → A (the accuracy of its information)."
+          },
+          {
+            "type": "match",
+            "q": "[Q40] Webkinz is an example of _____",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "answer": 4,
+            "explain": "Đoạn 9 mô tả Webkinz thổi hồn nhân vật ảo vào thú nhồi bông và \"a screen enables children to play with this inner character online in a virtual world\", minh họa khả năng màn hình làm vật thể trở nên sống động như thật → E (the screen's ability to make an object seem real)."
+          }
+        ],
+        "text": "Reading and writing, like all technologies, are constantly changing. In ancient times, authors often dictated their books. Dictation sounded like an uninterrupted series of words, so scribes wrote these down in one long continuous string, justastheyoccurinspeech. For this reason, text was written without spaces between words until the 11th century. This continuous script made books hard to read, so only a few people were accomplished at reading them aloud to others. Being able to read silently to yourself was considered an amazing talent; writing was an even rarer skill. In fact, in 15th-century Europe, only one in 20 adult males could write.\nAfter Gutenberg's invention of the printing press in about 1440, mass-produced books changed the way people read and wrote. The technology of printing increased the number of words available, and more types of media, such as newspapers and magazines, broadened what was written about. Authors no longer had to produce scholarly works, as was common until then, but could write, for example, inexpensive, heart-rending love stories or publish autobiographies, even if they were unknown.\nIn time, the power of the written word gave birth to the idea of authority and expertise. Laws were compiled into official documents, contracts were written down and nothing was valid unless it was in this form. Painting, music, architecture, dance were all important, but the heartbeat of many cultures was the turning pages of a book. By the early 19th century, public libraries had been built in many cities.\nToday, words are migrating from paper to computers, phones, laptops and game consoles. Some 4.5 billion digital screens illuminate our lives. Letters are no longer fixed in black ink on paper, but flitter on a glass surface in a rainbow of colors as fast as our eyes can blink. Screens fill our pockets, briefcases, cars, living-room walls and the sides of buildings. They sit in front of us when we work - regardless of what we do. And of course, these newly ubiquitous screens have changed how we read and write.\nThe first screens that overtook culture, several decades ago - the big, fat, warm tubes of television - reduced the time we spent reading to such an extent that it seemed as if reading and writing were over. Educators and parents worried deeply that the TV generation would be unable to write. But the interconnected, cool, thin displays of computer screens launched an epidemic of writing that continues to swell. As a consequence, the amount of time people spend reading has almost tripled since 1980. By 2008, the World Wide Web contained more than a trillion pages, and that total grows rapidly every day.\nBut it is not book reading or newspaper reading, it is screen reading. Screens are always on, and, unlike books, we never stop staring at them. This new platform is very visual, and it is gradually merging words with moving images. You might think of this new medium as books we watch, or television we read. We also use screens to present data, and this encourages numeracy: visualising data and reading charts, looking at pictures and symbols are all part of this new literacy.\nScreens engage our bodies, too. The most we may do while reading a book is to flip the pages or turn over a corner, but when we use a screen, we interact with what we see. In the futuristic movie Minority Report, the main character stands in front of a screen and hunts through huge amounts of information as if conducting an orchestra. Just as it seemed strange five centuries ago to see someone read silently, in the future it will seem strange to read without moving your body.\nIn addition, screens encourage more utilitarian (practical) thinking. A new idea or unfamiliar fact will cause a reflex to do something: to research a word, to question your screen 'friends' for their opinions or to find alternative views. Book reading strengthened our analytical skills, encouraging us to think carefully about how we feel. Screen reading, on the other hand, encourages quick responses, associating this idea with another, equipping us to deal with the thousands of new thoughts expressed every day. For example, we review a movie for our friends while we watch it; we read the owner's manual of a device we see in a shop before we purchase it, rather than after we get home and discover that it can't do what we need it to do.\nScreens provoke action instead of persuasion. Propaganda is less effective, and false information is hard to deliver in a world of screens because while misinformation travels fast, corrections do, too. On a screen, it is often easier to correct a falsehood than to tell one in the first place. Wikipedia works so well because it removes an error in a single click. In books, we find a revealed truth; on the screen, we assemble our own truth from pieces. What is more, a screen can reveal the inner nature of things. Waving the camera eye of a smartphone over the bar code of a manufactured product reveals its price, origins and even relevant comments by other owners. It is as if the screen displays the object's intangible essence. A popular children's toy (Webkinz) instills stuffed animals with a virtual character that is 'hidden' inside; a screen enables children to play with this inner character online in a virtual world.\nIn the near future, screens will be the first place we'll look for answers, for friends, for news, for meaning, for our sense of who we are and who we can be."
+      }
+    ]
+  }
+}

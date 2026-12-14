@@ -2,6 +2,43 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.92.0 · 2026-12-14
+- **Hoàn thiện trọn bộ Đọc & Nghe chuẩn sách Complete IELTS Bands 4–5 (10/10 Units + IELTS Practice Test)**:
+  - Đủ 10/10 Units có đủ 6 mục (`Từ vựng · Ngữ pháp · Đọc · Nghe · Viết · Boss Fight`) với **131 câu Reading** (đủ R1 + R2) và **112 câu Listening** nguyên văn sách & Answer Key kèm giải thích tiếng Việt chi tiết.
+  - **23 file audio MP3 gốc** từ Class Audio CD1/CD2 nén tối ưu 48kbps mono (`assets/audio/band45/*.mp3`, 31,1 MB) kèm trình phát có nút tua `±5s`, chỉnh tốc độ `0.75×–1.25×` và cache offline theo nhu cầu (`BAND45_AUDIO_CACHE` dùng `serveRange`).
+  - **9 hình sơ đồ/bản đồ WebP sắc nét** trích từ sách (`img/band45/*.webp`: sơ đồ trạm đổi pin xe điện & boong tàu U3, bản đồ Sở thú U5, lưu đồ khử mặn U9, ảnh Pompidou & nhà Samoa U10, bản đồ & biểu đồ Practice Test) hỗ trợ chạm phóng to Lightbox.
+  - Bổ sung thẻ **🎓 IELTS Practice Test** trọn bộ cuối sách ngay trong Hub Band 4–5 (**40 câu Listening** 4 Sections CD2 Tr 31–34 + **40 điểm Reading** 3 Passages).
+  - Hỗ trợ thêm các dạng bài IELTS chuẩn: `ynng` (Yes/No/Not Given), `heading` (Matching Headings), `label` (Labelling a diagram/map), `multi` (Pick from a list), `wordBox`, `table`.
+
+## 1.91.0 · 2026-12-14
+- **Band 4–5 có thêm phần Đọc & Nghe**: Unit 1 có bài đọc "Why some cities feel like home" (12 câu: True/False/Not Given, Đoạn nào, điền tối đa 2 từ) và bài nghe 2 phần (gọi điện thuê phòng, giới thiệu khu phố; 10 câu), kèm chiến thuật làm bài và giải thích tiếng Việt cho từng câu.
+- Bài nghe phát bằng giọng đọc, chỉnh tốc độ, ẩn lời cho tới khi nghe xong. Nội dung tự soạn theo chủ đề Unit. Unit 2–10 sẽ bổ sung sau.
+
+## 1.90.0 · 2026-12-14
+- **Sân đấu 3D (`js/pet-world-arena.js`)**: gặp thú hoang thì trận diễn ra ngay trên bãi cỏ. Máy quay lướt tới sau lưng Linh Thú, đối thủ đứng phía trước, vòng sân màu theo hệ dưới chân, cỏ rạp quanh sân.
+- **Hiệu ứng đòn đánh**: lao tới, quả cầu sáng theo hệ bay sang, trúng thì toé hạt, vòng sóng, cột sáng hoặc tia sét, máy rung nhẹ; bên thua mờ dần hoặc ngã.
+- Khung câu hỏi IELTS, thẻ máu và thẻ kết quả vẫn là HTML; EXP và phần thưởng tính như cũ, chỉ sau khi đánh xong trận.
+- Kiểm thử: `tests/phase30.mjs` mục 13.
+
+## 1.89.0 · 2026-12-14
+- **Viền hoạt hình (`js/pet-world-3d-models.js`)**: nhân vật chính, Quang Khuyển, Hỏa Hồ, Thủy Long và trứng có viền nâu đen mảnh, liền mạch ở góc; viền đi theo tay chân, áo choàng và đuôi khi chạy.
+- **Mắt to**: mắt tròn bóng vẽ bằng canvas, tròng màu theo loài, 2 đốm sáng long lanh.
+- **Bóng tròn dưới chân**: nhân vật và linh thú luôn có vệt bóng mềm, kể cả khi đứng trên đường đất.
+- Kiểm thử: `tests/phase30.mjs` mục 12.
+
+## 1.88.0 · 2026-12-14
+- **Bậc thang quanh làng (`js/pet-world-terrain.js`, `js/pet-world-art.js`)**: thay đồi thoải bằng 4 bậc thang có vách đất sọc tầng, viền cỏ trên mép và cầu thang gỗ ở 3 lối ra. Vùng đi lại vẫn phẳng nên nhân vật, vật nuôi, NPC đứng như cũ.
+- **Đường đất mép mềm**: các con đường vẽ lên một tấm nền chung, có viền đất ẩm, vệt sáng giữa đường và sỏi nhỏ; ngã tư liền mạch, hết nhấp nháy do các khối đường chồng nhau.
+- **Cỏ cao lá thật**: mỗi bụi là 9 lá thon, gốc sẫm ngọn sáng, mọc dày thành bãi; vẫn lay theo gió và rạp khi đi qua. Cả bãi vẽ một lần (InstancedMesh).
+- Ban đêm, đường, bậc thang, cỏ và mảng đất dưới bãi cỏ cùng tối lại. Mây dời ra chân trời để không che làng. Tên trong app đổi thành "Thảo Nguyên 3D".
+- Kiểm thử: `tests/phase30.mjs` mục 11.
+
+## 1.87.0 · 2026-12-14
+- **Thảo Nguyên 3D, bước 1 (`js/pet-world.js`, `js/pet-world-3d-models.js`)**: góc máy hẹp 36° và lùi xa nên cảnh trông như sa bàn thu nhỏ, ít méo; góc "Rộng" gần hơn để nhân vật to rõ.
+- Nhân vật, linh thú, gia súc và cây ăn trái đổi sang chất liệu hoạt hình: bóng 3 nấc, viền sáng quanh mép, bề mặt bo tròn.
+- Bóng ngả xanh lam-lục thay vì xám; bầu trời chuyển màu từ xanh đậm trên đỉnh xuống màu sương ở chân trời, ban đêm đổi theo.
+- Kiểm thử: `tests/phase30.mjs` mục 10.
+
 ## 1.86.0 · 2026-12-13
 - **Từ điển trên điện thoại (`js/dict.js`, `styles.css`)**: thay khung nổi nhỏ ở đáy (bị bàn phím che, lộ trang phía sau) bằng màn hình tra từ riêng, nền đặc; chiều cao bám theo phần còn nhìn thấy phía trên bàn phím (đo `visualViewport`). Ô tìm ghim trên cùng, kết quả cuộn bên dưới, chữ nghĩa to hơn. Bấm 🔍 / Enter thì bàn phím tự hạ để đọc trọn kết quả.
 - Nút **–** thu Từ điển thành thanh tra từ nhỏ ở đầu màn hình để vẫn nhìn bài phía sau; bấm tra là tự mở rộng lại. Máy tính giữ khung nổi như cũ.

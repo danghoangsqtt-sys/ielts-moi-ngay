@@ -1764,6 +1764,399 @@
           "explanation": "Quy trình diễn ra lặp lại thường xuyên luôn dùng Present simple (chủ yếu Passive)."
         }
       ]
+    },
+    "listening": {
+      "title": "Listening · Matching & Flow-chart Completion",
+      "skill": "Section 3: Matching (nhận xét của giảng viên về từng phần bài thuyết trình) · Flow-chart completion (quy trình khử mặn, tối đa 2 từ)",
+      "timeMins": 15,
+      "strategy": [
+        {
+          "heading": "Matching (Nối nhận xét A–C)",
+          "tip": "Gạch chân từ khóa trong các lựa chọn A–C (shorter, difficult to follow, information should be added). Một chữ cái có thể được dùng nhiều hơn một lần."
+        },
+        {
+          "heading": "Chú ý paraphrase trong hội thoại học thuật",
+          "tip": "Giảng viên ít khi lặp nguyên văn đáp án: 'cut it down' = shorter; 'got a bit lost / isn't in any logical order / hard to take in' = difficult to follow; 'include that / summarise the reasons again' = information should be added."
+        },
+        {
+          "heading": "Flow-chart completion (Điền sơ đồ quy trình)",
+          "tip": "Đọc toàn bộ sơ đồ từ trên xuống để nắm trình tự các bước (Collection → Treatment → Salt removal → By-product → Use) và dự đoán từ loại cần điền (danh từ / tính từ) trước khi nghe."
+        },
+        {
+          "heading": "Kiểm tra giới hạn từ (NO MORE THAN TWO WORDS)",
+          "tip": "Mỗi chỗ trống chỉ điền tối đa 2 từ, đúng chính tả và khớp ngữ pháp với câu xung quanh (ví dụ sau 'a' là danh từ số ít, trước 'process' là tính từ)."
+        }
+      ],
+      "parts": [
+        {
+          "id": "u09-l1",
+          "title": "Part 1 · Preparation for a talk on desalination (Matching)",
+          "subtitle": "A student (Fahad) talking to his tutor (Dr Tyler) about the outline of his presentation on desalination",
+          "em": "💧",
+          "section": 3,
+          "track": "CD2 Track 21",
+          "audio": "./assets/audio/band45/u09-l1.mp3",
+          "wordBox": {
+            "title": "Comments (You may use any letter more than once)",
+            "items": [
+              "A  It needs to be shorter.",
+              "B  The ideas are difficult to follow.",
+              "C  Some information should be added."
+            ]
+          },
+          "text": "Tutor: So, Fahad, let's talk about your presentation. Um, you've done a rough outline, so, er, let's go over it and then you can go away and write it all up.\nFahad: Sure.\nTutor: I asked you to choose a topic related to water, and you've chosen desalination – removing salt from seawater. Now, why did you choose that?\nFahad: Well, I come from the United Arab Emirates, and we have the world's largest desalination plant.\nTutor: Right, that's very relevant, and I think you should include that – you know, your personal, er, reasons – at the start.\nFahad: Say why I decided on this topic?\nTutor: Yes – just give a sentence or two, that'll do.\nFahad: OK – I mean, I thought I should keep the introduction brief ...\nTutor: Yes, but you can say why you like the topic ... it's a good choice of topic – very interesting – and then I can follow the introduction easily.\nFahad: OK.\nTutor: Now, let's go on to the historical background.\nFahad: Mm, I want to make it clear that seawater purification isn't a new idea.\nTutor: No – indeed, that's a good point to make.\nFahad: So I'm going to describe some of the 'older' methods from the past.\nTutor: Mmm. I got a bit lost reading your notes here.\nFahad: Ah-ha. Is it too long?\nTutor: Well, I think the real problem is that the information isn't in any logical order.\nFahad: I see ... well, it is just notes.\nTutor: Well, you start in the 18th century, then move to the present day, then go back to the 20th century.\nFahad: So it needs reorganising.\nTutor: Yes, that would help.\nFahad: OK – I'll make it clearer. What about the description of the process?\nTutor: Ah, yes, that looks pretty good to me, but we'll go over it in more detail in a moment.\nFahad: OK. I may need to cut it down.\nTutor: Yes, definitely – it goes on for a long time and gets a bit technical.\nFahad: Sure, er ... OK. After the process, I want to talk about the pros and cons of desalination, because that seems to be the big debate.\nTutor: I totally agree. But you need to sort this section out.\nFahad: Yes, it is a bit confusing.\nTutor: I think you should present the main points one at a time.\nFahad: OK – what, er, the advantages and disadvantages?\nTutor: Yes, and talk about each one individually.\nFahad: OK – rather than presenting them all together?\nTutor: Mmm – it's hard for your listeners to take in like that. It's all a bit unclear at the moment.\nFahad: I see.\nTutor: So, lastly, you conclude that we need to look for alternative ways to remove salt from sea water.\nFahad: Well, yes. Do you think that's the wrong conclusion?\nTutor: No, no – not at all. However, you should tell your audience exactly why you think this.\nFahad: I will in the previous section.\nTutor: Mmm, but you need to summarise the reasons again in the final part of your presentation.\nFahad: Oh, I see. Right ... I'll mention them briefly, then.\nTutor: Just a list will do. That'll make the conclusion a better length as well.\nFahad: OK – thanks very much, Dr Tyler.",
+          "qTitle": "Questions 1–5 · Matching (A–C)",
+          "questions": [
+            {
+              "type": "match",
+              "note": "Câu 1–5 · What comment does the tutor make about each part of the presentation? (Có thể dùng một chữ cái nhiều hơn 1 lần)",
+              "q": "the introduction",
+              "options": [
+                "A",
+                "B",
+                "C"
+              ],
+              "answer": 2,
+              "explain": "Giảng viên khuyên Fahad thêm lý do cá nhân vào phần mở đầu: \"I think you should include that – you know, your personal, er, reasons – at the start.\" → C (Some information should be added)."
+            },
+            {
+              "type": "match",
+              "q": "the background",
+              "options": [
+                "A",
+                "B",
+                "C"
+              ],
+              "answer": 1,
+              "explain": "Giảng viên nói bị rối khi đọc ghi chú phần bối cảnh lịch sử vì không theo trình tự logic: \"I got a bit lost reading your notes here... the real problem is that the information isn't in any logical order.\" → B (The ideas are difficult to follow)."
+            },
+            {
+              "type": "match",
+              "q": "the description of the process",
+              "options": [
+                "A",
+                "B",
+                "C"
+              ],
+              "answer": 0,
+              "explain": "Fahad nói \"I may need to cut it down\" và giảng viên đồng ý ngay: \"Yes, definitely – it goes on for a long time and gets a bit technical.\" → A (It needs to be shorter)."
+            },
+            {
+              "type": "match",
+              "q": "the advantages/disadvantages",
+              "options": [
+                "A",
+                "B",
+                "C"
+              ],
+              "answer": 1,
+              "explain": "Giảng viên nhận xét phần ưu/nhược điểm hơi rối và khó tiếp thu nếu gộp chung: \"Yes, it is a bit confusing... it's hard for your listeners to take in like that. It's all a bit unclear at the moment.\" → B (The ideas are difficult to follow)."
+            },
+            {
+              "type": "match",
+              "q": "the conclusion",
+              "options": [
+                "A",
+                "B",
+                "C"
+              ],
+              "answer": 2,
+              "explain": "Giảng viên yêu cầu tóm tắt lại các lý do ở phần kết: \"However, you should tell your audience exactly why you think this... you need to summarise the reasons again in the final part of your presentation.\" → C (Some information should be added)."
+            }
+          ]
+        },
+        {
+          "id": "u09-l2",
+          "title": "Part 2 · The desalination process (Flow-chart completion)",
+          "subtitle": "Fahad and Dr Tyler discuss the mechanical process of desalination step by step",
+          "em": "⚙️",
+          "section": 3,
+          "track": "CD2 Track 22",
+          "audio": "./assets/audio/band45/u09-l2.mp3",
+          "images": [
+            {
+              "src": "./img/band45/u09-desalination.webp",
+              "alt": "Flow chart of the desalination process (Questions 6–10)",
+              "caption": "Sơ đồ quy trình khử mặn (The desalination process · Questions 6–10)"
+            }
+          ],
+          "text": "Tutor: OK, so let's have a closer look at the section on the process of desalination.\nFahad: Well, I just need to outline the principle of the process, don't I?\nTutor: Uh-huh. Yes, yes. You need to explain first what desalination means.\nFahad: Well, I want to start by referring to a natural form of desalination ... Um, and to say that a sea bird filters salt out of sea water in its throat.\nTutor: OK, that's interesting ... so they just spit the salt out, do they?\nFahad: Yes.\nTutor: Right, that's a good introduction. Then you can go on to describe the mechanical process.\nFahad: Yes – well, the first stage is the collection ... um ... it involves a large plant that collects the water – actually, it goes through a canal and that passes the water into the plant, which treats it, you know ...\nTutor: Removes all the rubbish.\nFahad: Yes.\nTutor: So the treatment's the second stage. What happens next?\nFahad: Well, the next stage is that it goes through a lot of pipes until it reaches the point where the salt is removed.\nTutor: OK – so that's the next point on your chart ...\nFahad: Yes – I can talk about this quite a lot ... the salt's separated from fresh water.\nTutor: Right ... the water passes through a membrane ...\nFahad: Mmm – not exactly. That's the whole thing. The sea water has to be forced ... er, pumped ... and a lot of pressure is involved.\nTutor: Mmm – you need to make that point – explain that the water doesn't go freely.\nFahad: No, because the salt is heavy. This is the really expensive part of the process.\nTutor: OK ... so after that, what happens?\nFahad: Well, there's some more treatment after the high-pressure filtering process, but eventually the system produces fresh water.\nTutor: OK – it might be good to mention what's left over.\nFahad: Salt, and that's a really big problem ...\nTutor: Where does it go?\nFahad: After the desalination process, the substance that remains – it's called brine – it's a very salty substance and it goes back – usually into the sea.\nTutor: Mmm.\nFahad: It's not good for fish, though ... it damages marine life.\nTutor: Well – you can discuss that in the next section of your presentation.\nFahad: Yup. So anyway ... a lot of the fresh water that's produced is used for human consumption.\nTutor: Uh-huh, yes, and ...\nFahad: It's also used for irrigation ... for watering farmland.\nTutor: Great! Well, you've mentioned some of the disadvantages ...",
+          "qTitle": "Questions 6–10 · Flow-chart completion",
+          "questions": [
+            {
+              "type": "short",
+              "note": "Câu 6–10 · NO MORE THAN TWO WORDS",
+              "q": "Introductory point: a ________ can desalinate sea water using its throat.",
+              "answer": "seabird",
+              "accept": [
+                "sea bird",
+                "sea-bird"
+              ],
+              "explain": "Fahad nói: \"a sea bird filters salt out of sea water in its throat.\" Đáp án chấp nhận seabird / sea bird / sea-bird."
+            },
+            {
+              "type": "short",
+              "q": "Collection: sea water passes through a canal into the ________.",
+              "answer": "plant",
+              "explain": "Fahad giải thích bước thu gom: \"it goes through a canal and that passes the water into the plant, which treats it\" → plant (nhà máy)."
+            },
+            {
+              "type": "short",
+              "q": "Salt removal: sea water passes through a membrane under high pressure; a very ________ process.",
+              "answer": "expensive",
+              "explain": "Fahad nhấn mạnh bước ép qua màng lọc áp suất cao rất tốn kém: \"No, because the salt is heavy. This is the really expensive part of the process.\" → expensive."
+            },
+            {
+              "type": "short",
+              "q": "Produces fresh water and salty brine – can harm ________.",
+              "answer": "marine life",
+              "accept": [
+                "fish"
+              ],
+              "explain": "Fahad nói nước muối thải (brine) đổ ra biển gây hại cho cá và sinh vật biển: \"It's not good for fish, though ... it damages marine life.\" Đáp án chuẩn: fish hoặc marine life."
+            },
+            {
+              "type": "short",
+              "q": "Use: human consumption and irrigating ________.",
+              "answer": "farmland",
+              "accept": [
+                "farm land",
+                "farm-land"
+              ],
+              "explain": "Fahad nói nước ngọt còn dùng để tưới đất nông nghiệp: \"It's also used for irrigation ... for watering farmland.\" → farmland / farm land."
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "title": "Reading · Matching Headings, Sentence Completion & Pick from a List",
+      "skill": "The burden of thirst · Matching Headings (A–F) · Sentence Completion (≤ 1 từ &/hoặc 1 số) · Pick from a List (chọn 2 đáp án)",
+      "timeMins": 20,
+      "strategy": [
+        {
+          "heading": "Matching Headings (Câu 1–6)",
+          "tip": "Đọc kỹ 8 tiêu đề (i–viii) và gạch chân từ khóa trước. Đọc cả đoạn để nắm Ý CHÍNH chứ không chỉ dựa vào một từ trùng lặp (ví dụ: 'disease' xuất hiện ở đoạn B nhưng ý chính đoạn B là các số liệu thống kê toàn cầu)."
+        },
+        {
+          "heading": "Sentence Completion (Câu 7–11)",
+          "tip": "Chú ý giới hạn 'NO MORE THAN ONE WORD AND/OR A NUMBER'. Các đáp án xuất hiện theo đúng thứ tự trong bài đọc; chép chính xác từ gốc trong bài (giữ đúng số ít/số nhiều)."
+        },
+        {
+          "heading": "Pick from a List (Câu 12–13)",
+          "tip": "Định vị tên riêng 'Orbesho' (đoạn F), đọc kỹ các hành động dân làng trực tiếp làm và đối chiếu paraphrase (constructed a road = building a transport route; collected stones = gathering building materials)."
+        }
+      ],
+      "passages": [
+        {
+          "id": "u09-r1",
+          "title": "The burden of thirst",
+          "subtitle": "Millions of women carry water long distances. If they had a tap by their door, whole societies would be transformed. — by Tina Rosenberg (adapted from National Geographic magazine)",
+          "em": "💧",
+          "lettered": true,
+          "wordBox": {
+            "title": "List of Headings (Questions 1–6)",
+            "items": [
+              "i    Why some plans have failed",
+              "ii   A rural and urban problem",
+              "iii  A possible success",
+              "iv   Explaining a new management style",
+              "v    Some relevant statistics",
+              "vi   A regular trip for some people",
+              "vii  Treating people for disease",
+              "viii How water can change people's lives"
+            ]
+          },
+          "text": "Aylito Binayo's feet know the mountain. Even at four in the morning, she can run down the rocks to the river by starlight alone and climb the steep mountain back up to her village with a container of water on her back. She has made this journey three times a day since she was a small child. So has every other woman in her village of Foro, in the Konso district of south-western Ethiopia in Africa. Binayo left school when she was eight years old, in part because she had to help her mother fetch water from the Toiro River. The water is unsafe to drink; every year that the drought continues, the river carries less water, and its flow is reduced. But it is the only water Foro has ever had.\nIn developed parts of the world, people turn on a tap and out pours abundant, clean water. Yet nearly 900 million people in the world have no access to clean water. Furthermore, 2.5 billion people have no safe way to get rid of human waste. Polluted water and lack of proper hygiene cause disease and kill 3.3 million people around the world annually, most of them children. In southern Ethiopia and in northern Kenya, a lack of rain over the past few years has made even dirty water hard to find. But soon, for the first time, things are going to change.\nBringing clean water close to villagers' homes is the key to the problem. Communities where clean water becomes accessible and plentiful are transformed. All the hours previously spent hauling water can be used to cultivate more crops, raise more animals or even start a business. Families spend less time sick or caring for family members who are unwell. Most important, not having to collect water means girls can go to school and get jobs. The need to fetch water for the family, or to take care of younger siblings while their mother goes, usually prevents them ever having this experience.\nBut the challenges of bringing water to remote villages like those in Konso are overwhelming. Locating water underground and then reaching it by means of deep wells requires geological expertise and expensive, heavy machines. Abandoned wells and water projects litter the villages of Konso. In similar villages around the developing world, the biggest problem with water schemes is that about half of them break down soon after the groups that built them move on. Sometimes technology is used that can't be repaired locally, or spare parts are available only in the capital.\nToday, a UK-based international non-profit organisation called WaterAid is tackling the job of bringing water to the most remote villages of Konso. Their approach combines technologies proven to last – such as building a sand dam to capture and filter rainwater that would otherwise drain away. But the real innovation is that WaterAid believes technology is only part of the solution. Just as important is involving the local community in designing, building and maintaining new water projects. Before beginning any project, WaterAid asks the community to create a WASH (water, sanitation, hygiene) committee of seven people. The committee works with WaterAid to plan projects and involve the village in construction. Then it maintains and runs the project.\nThe people of Konso, who grow their crops on terraces they have dug into the sides of mountains, are famous for hard work. In the village of Orbesho, residents even constructed a road themselves so that drilling machinery could come in. Last summer, their pump, installed by the river, was being motorised to push its water to a newly built reservoir on top of a nearby mountain. From there, gravity will carry it down in pipes to villages on the other side of the mountain. Residents of those villages have each given some money to help fund the project. They have made concrete and collected stones for the structures. Now they are digging trenches to lay pipes. If all goes well, Aylito Binayo will have a tap with safe water just a three-minute walk from her front door.",
+          "glossary": [
+            {
+              "w": "drought",
+              "vi": "hạn hán kéo dài"
+            },
+            {
+              "w": "fetch / haul",
+              "vi": "đi lấy, mang vác (nước)"
+            },
+            {
+              "w": "abundant",
+              "vi": "dồi dào, phong phú"
+            },
+            {
+              "w": "hygiene",
+              "vi": "vệ sinh"
+            },
+            {
+              "w": "cultivate",
+              "vi": "trồng trọt, canh tác"
+            },
+            {
+              "w": "geological expertise",
+              "vi": "chuyên môn địa chất"
+            },
+            {
+              "w": "sand dam",
+              "vi": "đập cát giữ nước mưa"
+            },
+            {
+              "w": "reservoir",
+              "vi": "hồ/bể chứa nước"
+            },
+            {
+              "w": "trench",
+              "vi": "rãnh, hào (để đặt ống nước)"
+            }
+          ],
+          "qTitle": "Questions 1–13",
+          "questions": [
+            {
+              "type": "heading",
+              "note": "Câu 1–6 · Choose the correct heading (i–viii) for each paragraph A–F",
+              "q": "Paragraph A",
+              "options": [
+                "i",
+                "ii",
+                "iii",
+                "iv",
+                "v",
+                "vi",
+                "vii",
+                "viii"
+              ],
+              "answer": 5,
+              "explain": "Đoạn A kể về hành trình đi lấy nước lặp đi lặp lại hằng ngày của Aylito Binayo và phụ nữ làng Foro: \"She has made this journey three times a day since she was a small child. So has every other woman in her village...\" → vi (A regular trip for some people)."
+            },
+            {
+              "type": "heading",
+              "q": "Paragraph B",
+              "options": [
+                "i",
+                "ii",
+                "iii",
+                "iv",
+                "v",
+                "vi",
+                "vii",
+                "viii"
+              ],
+              "answer": 4,
+              "explain": "Đoạn B đưa ra hàng loạt số liệu thống kê về tình trạng thiếu nước sạch toàn cầu: \"nearly 900 million people... 2.5 billion people... kill 3.3 million people around the world annually\" → v (Some relevant statistics)."
+            },
+            {
+              "type": "heading",
+              "q": "Paragraph C",
+              "options": [
+                "i",
+                "ii",
+                "iii",
+                "iv",
+                "v",
+                "vi",
+                "vii",
+                "viii"
+              ],
+              "answer": 7,
+              "explain": "Đoạn C mô tả nước sạch làm thay đổi cuộc sống cộng đồng (trồng trọt, chăn nuôi, kinh doanh, bé gái được đi học): \"Communities where clean water becomes accessible and plentiful are transformed.\" → viii (How water can change people's lives)."
+            },
+            {
+              "type": "heading",
+              "q": "Paragraph D",
+              "options": [
+                "i",
+                "ii",
+                "iii",
+                "iv",
+                "v",
+                "vi",
+                "vii",
+                "viii"
+              ],
+              "answer": 0,
+              "explain": "Đoạn D giải thích nguyên nhân nhiều dự án nước trước đây thất bại và bị bỏ hoang: \"the biggest problem with water schemes is that about half of them break down soon after the groups that built them move on... technology is used that can't be repaired locally\" → i (Why some plans have failed)."
+            },
+            {
+              "type": "heading",
+              "q": "Paragraph E",
+              "options": [
+                "i",
+                "ii",
+                "iii",
+                "iv",
+                "v",
+                "vi",
+                "vii",
+                "viii"
+              ],
+              "answer": 3,
+              "explain": "Đoạn E giới thiệu cách quản lý mới của WaterAid — thành lập ủy ban WASH gồm 7 người dân địa phương cùng lập kế hoạch, xây dựng và vận hành dự án: \"The real innovation is... involving the local community... create a WASH committee... Then it maintains and runs the project.\" → iv (Explaining a new management style)."
+            },
+            {
+              "type": "heading",
+              "q": "Paragraph F",
+              "options": [
+                "i",
+                "ii",
+                "iii",
+                "iv",
+                "v",
+                "vi",
+                "vii",
+                "viii"
+              ],
+              "answer": 2,
+              "explain": "Đoạn F mô tả dự án đang triển khai tích cực ở Orbesho và triển vọng thành công: \"If all goes well, Aylito Binayo will have a tap with safe water just a three-minute walk from her front door.\" → iii (A possible success)."
+            },
+            {
+              "type": "short",
+              "note": "Câu 7–11 · Complete the sentences. NO MORE THAN ONE WORD AND/OR A NUMBER",
+              "q": "The water levels in the Toiro River are falling because of ________.",
+              "answer": "drought",
+              "explain": "Đoạn A: \"every year that the drought continues, the river carries less water, and its flow is reduced.\" → drought."
+            },
+            {
+              "type": "short",
+              "q": "Globally, the number of people who die each year as a result of using dirty water is ________.",
+              "answer": "3.3 million",
+              "explain": "Đoạn B: \"Polluted water and lack of proper hygiene cause disease and kill 3.3 million people around the world annually\" (annually = each year; polluted water = dirty water) → 3.3 million."
+            },
+            {
+              "type": "short",
+              "q": "When families have clean water, they can spend more time growing ________.",
+              "answer": "crops",
+              "explain": "Đoạn C: \"All the hours previously spent hauling water can be used to cultivate more crops\" (cultivate = grow) → crops."
+            },
+            {
+              "type": "short",
+              "q": "Specialist knowledge and equipment are needed to dig ________.",
+              "answer": "wells",
+              "explain": "Đoạn D: \"Locating water underground and then reaching it by means of deep wells requires geological expertise and expensive, heavy machines.\" Giới hạn 1 từ → wells."
+            },
+            {
+              "type": "short",
+              "q": "WaterAid uses a dam made of ________ to capture rainwater.",
+              "answer": "sand",
+              "explain": "Đoạn E: \"such as building a sand dam to capture and filter rainwater that would otherwise drain away.\" → sand."
+            },
+            {
+              "type": "multi",
+              "note": "Câu 12–13 · Choose TWO letters, A–E",
+              "q": "Which TWO of these activities were performed by the villagers of Orbesho?",
+              "pickCount": 2,
+              "options": [
+                "A  building a transport route",
+                "B  digging a reservoir",
+                "C  gathering building materials",
+                "D  making pipes",
+                "E  fitting taps"
+              ],
+              "answer": [
+                0,
+                2
+              ],
+              "explain": "Đoạn F nêu rõ hai hoạt động dân làng Orbesho trực tiếp thực hiện: (A) \"residents even constructed a road themselves\" (= building a transport route) và (C) \"They have made concrete and collected stones for the structures\" (= gathering building materials). Họ chỉ đào rãnh (digging trenches) để đặt ống chứ không đào hồ chứa, không tự làm ống hay lắp vòi."
+            }
+          ]
+        }
+      ]
     }
   }
 }

@@ -1558,6 +1558,468 @@
         }
       ]
     },
+    "reading": {
+      "title": "Đọc · Thế giới động vật (Bee-eaters & Humpback whale)",
+      "skill": "Sentence completion (tối đa 2 từ) · Pick from a list (chọn 2 đáp án)",
+      "timeMins": 25,
+      "strategy": [
+        {
+          "heading": "Sentence completion: gạch chân từ khóa & đoán loại từ",
+          "tip": "Trước khi đọc kỹ, xác định chỗ trống cần danh từ số ít/nhiều, tên địa danh hay nguyên nhân. Giữ nguyên từ trong bài đọc và kiểm tra giới hạn NO MORE THAN TWO WORDS."
+        },
+        {
+          "heading": "Tìm paraphrase thay vì từ giống hệt",
+          "tip": "Ví dụ: agricultural land ↔ farmland, almost one-third ↔ at least 30 percent, remove ↔ get rid of, reduced the amount of food ↔ fewer insects around."
+        },
+        {
+          "heading": "Pick from a list (chọn 2 đáp án)",
+          "tip": "Gạch chân từ khóa trong câu hỏi trước, tìm đúng đoạn liên quan trong bài rồi mới đối chiếu từng phương án A–E để tránh bị nhiễu."
+        },
+        {
+          "heading": "Kiểm tra ngữ pháp sau khi điền",
+          "tip": "Đọc lại cả câu hoàn chỉnh sau khi điền từ để đảm bảo đúng số ít/số nhiều và hợp nghĩa với giới từ đi kèm."
+        }
+      ],
+      "passages": [
+        {
+          "id": "u05-r1",
+          "title": "The life of the European bee-eater",
+          "subtitle": "A brilliant movement of colour as it catches its food in the air, the European bee-eater moves between three continents. · by Bruce Barcott, National Geographic magazine, 2008",
+          "em": "🐦",
+          "lettered": false,
+          "text": "True to their name, bee-eaters eat bees (though their diet includes just about any flying insect). When the bird catches a bee, it returns to its tree to get rid of the bee's poison, which it does very efficiently. It hits the insect's head on one side of the branch, then rubs its body on the other. The rubbing makes its prey harmless.\nEuropean bee-eaters (Merops apiaster) form families that breed in the spring and summer across an area that extends from Spain to Kazakhstan. Farmland and river valleys provide huge numbers of insects. Flocks of bee-eaters follow tractors as they work fields. When the birds come upon a beehive, they eat well – a researcher once found a hundred bees in the stomach of a bee-eater near a hive.\nEuropean bees pass the winter by sleeping in their hives, which cuts off the bee-eater's main source of food. So, in late summer, bee-eaters begin a long, dangerous journey. Massive flocks from Spain, France and northern Italy cross the Sahara desert to their wintering grounds in West Africa. Bee-eaters from Hungary and other parts of Central and Eastern Europe cross the Mediterranean Sea and Arabian Desert to winter in southern Africa. 'It's an extremely risky stratagem, this migration,' says C. Hilary Fry, a British ornithologist who has studied European bee-eaters for more than 45 years. 'At least 30 percent of the birds will be killed by predators before they make it back to Europe the following spring.'\nIn April, they return to Europe. Birds build nests by digging tunnels in riverbanks. They work for up to 20 days. By the end of the job, they've moved 15 to 26 pounds of soil – more than 80 times their weight.\nThe nesting season is a time when families help each other, and sons or uncles help feed their father's or brother's chicks as soon as they come out of their eggs. The helpers benefit, too: parents with helpers can provide more food for chicks to continue the family line.\nIt's a short, spectacular life. European bee-eaters live for five to six years. The difficulties of migration and avoiding predators along the way affect every bird. Bee-eaters today also find it harder to find food, as there are fewer insects around as a result of pesticides. Breeding sites are also disappearing, as rivers are turned into concrete-walled canals.",
+          "glossary": [
+            {
+              "w": "prey",
+              "vi": "con mồi"
+            },
+            {
+              "w": "breed",
+              "vi": "sinh sản"
+            },
+            {
+              "w": "flock",
+              "vi": "đàn chim"
+            },
+            {
+              "w": "migration",
+              "vi": "sự di cư"
+            },
+            {
+              "w": "predator",
+              "vi": "động vật săn mồi"
+            },
+            {
+              "w": "ornithologist",
+              "vi": "nhà điểu học"
+            },
+            {
+              "w": "pesticide",
+              "vi": "thuốc trừ sâu"
+            }
+          ],
+          "questions": [
+            {
+              "type": "short",
+              "note": "Câu 1–8 · Write NO MORE THAN TWO WORDS from the passage for each answer.",
+              "q": "Bee-eaters' prey are bees and other __________ .",
+              "answer": "flying insects",
+              "accept": [
+                "insects"
+              ],
+              "explain": "Đoạn 1: \"bee-eaters eat bees (though their diet includes just about any flying insect)\". Sau \"other\" dùng danh từ số nhiều → flying insects (hoặc insects)."
+            },
+            {
+              "type": "short",
+              "q": "Bee-eaters need to remove the __________ from bees before eating them.",
+              "answer": "poison",
+              "explain": "Đoạn 1: \"When the bird catches a bee, it returns to its tree to get rid of the bee's poison\" (remove = get rid of) → poison."
+            },
+            {
+              "type": "short",
+              "q": "There is plenty of food for bee-eaters on agricultural land and in __________ .",
+              "answer": "river valleys",
+              "explain": "Đoạn 2: \"Farmland and river valleys provide huge numbers of insects\" (agricultural land = farmland; plenty of food = huge numbers of insects) → river valleys."
+            },
+            {
+              "type": "short",
+              "q": "Bee-eaters migrate to spend the winter in different parts of __________ .",
+              "answer": "Africa",
+              "explain": "Đoạn 3: \"to their wintering grounds in West Africa\" và \"to winter in southern Africa\" → nhiều vùng khác nhau của Africa."
+            },
+            {
+              "type": "short",
+              "q": "Because of __________ , almost one-third of bee-eaters do not survive migration.",
+              "answer": "predators",
+              "explain": "Đoạn 3: \"At least 30 percent of the birds will be killed by predators before they make it back to Europe\" (almost one-third ≈ 30 percent) → predators."
+            },
+            {
+              "type": "short",
+              "q": "Bee-eaters make nests in __________ , which they build themselves.",
+              "answer": "tunnels",
+              "explain": "Đoạn 4: \"Birds build nests by digging tunnels in riverbanks\" → tunnels."
+            },
+            {
+              "type": "short",
+              "q": "When nesting, the __________ receive food from different family members.",
+              "answer": "chicks",
+              "explain": "Đoạn 5: \"sons or uncles help feed their father's or brother's chicks as soon as they come out of their eggs\" → chicks."
+            },
+            {
+              "type": "short",
+              "q": "One problem for bee-eaters is __________ , which have reduced the amount of food available.",
+              "answer": "pesticides",
+              "explain": "Đoạn 6: \"Bee-eaters today also find it harder to find food, as there are fewer insects around as a result of pesticides\" → pesticides."
+            }
+          ]
+        },
+        {
+          "id": "u05-r2",
+          "title": "Humpback whale breaks migration record",
+          "subtitle": "A whale surprises researchers with her journey. · by Janelle Weaver, published online in Nature",
+          "em": "🐋",
+          "lettered": false,
+          "text": "A lone humpback whale travelled more than 9,800 kilometres from breeding areas in Brazil to those in Madagascar, setting a record for the longest mammal migration ever documented.\nHumpback whales (Megaptera novaeangliae) are known to have some of the longest migration distances of all mammals, and this huge journey is about 400 kilometres farther than the previous humpback record. The finding was made by Peter Stevick, a biologist at the College of the Atlantic in Bar Harbor, Maine.\nThe whale's journey was unusual not only for its length, but also because it travelled across almost 90 degrees of longitude from west to east. Typically, humpbacks move in a north–south direction between cold feeding areas and warm breeding grounds – and the longest journeys which have been recorded until now have been between breeding and feeding sites.\nThe whale, a female, was first spotted off the coast of Brazil, where researchers photographed its tail fluke and took skin samples for chromosome testing to determine the animal's sex. Two years later, a tourist on a whale-watching boat snapped a photo of the humpback near Madagascar.\nTo match the two sightings, Stevick's team used an extensive international catalogue of photographs of the undersides of tail flukes, which have distinctive markings. Researchers routinely compare the markings in each new photograph to those in the archive.\nThe scientists then estimated the animal's shortest possible route: an arc skirting the southern tip of South Africa and heading north-east towards Madagascar. The minimum distance is 9,800 kilometres, says Stevick, but this is likely to be an underestimate, because the whale probably took a detour to feed on krill in the Southern Ocean near Antarctica before reaching its destination.\nMost humpback-whale researchers focus their efforts on the Northern Hemisphere because the Southern Ocean near the Antarctic is a hostile environment and it is hard to get to, explains Rochelle Constantine, who studies the ecology of humpback whales at the University of Auckland in New Zealand. But, for whales, oceans in the Southern Hemisphere are wider and easier to travel across, says Constantine. Scientists will probably observe more long-distance migrations in the Southern Hemisphere as satellite tracking becomes increasingly common, she adds.\nDaniel Palacios, an oceanographer at the University of Hawaii at Manoa, says that the record-breaking journey could indicate that migration patterns are shifting as populations begin to recover from near-extinction and the population increases. But the reasons why the whale did not follow the usual migration routes remain a mystery. She could have been exploring new habitats, or simply have lost her way. 'We generally think of humpback whales as very well studied, but then they surprise us with things like this,' Palacios says. 'Undoubtedly there are a lot of things we still don't know about whale migration.'",
+          "glossary": [
+            {
+              "w": "longitude",
+              "vi": "kinh độ"
+            },
+            {
+              "w": "tail fluke",
+              "vi": "vây đuôi cá voi"
+            },
+            {
+              "w": "distinctive markings",
+              "vi": "dấu vết đặc trưng"
+            },
+            {
+              "w": "detour",
+              "vi": "đường vòng"
+            },
+            {
+              "w": "hostile environment",
+              "vi": "môi trường khắc nghiệt"
+            },
+            {
+              "w": "near-extinction",
+              "vi": "gần tuyệt chủng"
+            }
+          ],
+          "questions": [
+            {
+              "type": "multi",
+              "pickCount": 2,
+              "note": "Câu 9–15 · Choose TWO letters, A–E, for each question.",
+              "q": "What TWO aspects of the whale's journey surprised researchers?",
+              "options": [
+                "A the destination",
+                "B the direction",
+                "C the distance",
+                "D the reason",
+                "E the season"
+              ],
+              "answer": [
+                1,
+                2
+              ],
+              "explain": "Đoạn 2 & 3: \"about 400 kilometres farther than the previous humpback record\" (C – the distance) và \"unusual not only for its length, but also because it travelled ... from west to east. Typically, humpbacks move in a north–south direction\" (B – the direction) → B, C."
+            },
+            {
+              "type": "multi",
+              "pickCount": 2,
+              "q": "The passage mentions reasons why whales generally migrate. What TWO reasons are given?",
+              "options": [
+                "A to avoid humans",
+                "B to be safe",
+                "C to eat",
+                "D to keep warm",
+                "E to produce young"
+              ],
+              "answer": [
+                2,
+                4
+              ],
+              "explain": "Đoạn 3: \"Typically, humpbacks move in a north–south direction between cold feeding areas and warm breeding grounds\" (feeding = to eat [C], breeding = to produce young [E]) → C, E."
+            },
+            {
+              "type": "multi",
+              "pickCount": 2,
+              "q": "What TWO methods did researchers use to record the identity of the whale near Brazil?",
+              "options": [
+                "A They analysed part of the whale's body.",
+                "B They marked its tail.",
+                "C They made notes of its behaviour.",
+                "D They recorded the sounds it made.",
+                "E They took a picture."
+              ],
+              "answer": [
+                0,
+                4
+              ],
+              "explain": "Đoạn 4: \"researchers photographed its tail fluke\" (E – took a picture) và \"took skin samples for chromosome testing to determine the animal's sex\" (A – analysed part of the whale's body) → A, E."
+            },
+            {
+              "type": "multi",
+              "pickCount": 2,
+              "q": "The passage mentions places the whale may have passed close to on its journey. Which TWO places may the whale have passed?",
+              "options": [
+                "A Antarctica",
+                "B Hawaii",
+                "C Maine",
+                "D New Zealand",
+                "E South Africa"
+              ],
+              "answer": [
+                0,
+                4
+              ],
+              "explain": "Đoạn 6: \"an arc skirting the southern tip of South Africa\" (E) và \"probably took a detour to feed on krill in the Southern Ocean near Antarctica\" (A) → A, E."
+            },
+            {
+              "type": "multi",
+              "pickCount": 2,
+              "q": "The passage says that more research is done in the Northern Hemisphere. Which TWO reasons are given for this?",
+              "options": [
+                "A It contains more whales.",
+                "B It has friendlier surroundings.",
+                "C There are more samples available.",
+                "D It is easier to reach.",
+                "E It contains smaller whales."
+              ],
+              "answer": [
+                1,
+                3
+              ],
+              "explain": "Đoạn 7: \"because the Southern Ocean near the Antarctic is a hostile environment [→ Bắc bán cầu có môi trường thân thiện hơn: B] and it is hard to get to [→ Bắc bán cầu dễ tiếp cận hơn: D]\" → B, D."
+            },
+            {
+              "type": "multi",
+              "pickCount": 2,
+              "q": "The passage suggests why the whale made a different journey from usual. Which TWO reasons does it suggest?",
+              "options": [
+                "A She did not know where she was going.",
+                "B She did not want to breed.",
+                "C She wanted to escape a danger.",
+                "D She was looking for a new place to live.",
+                "E She was recovering from an illness."
+              ],
+              "answer": [
+                0,
+                3
+              ],
+              "explain": "Đoạn 8: \"She could have been exploring new habitats [D – looking for a new place to live], or simply have lost her way [A – did not know where she was going]\" → A, D."
+            },
+            {
+              "type": "multi",
+              "pickCount": 2,
+              "q": "Which TWO methods of finding out where whales migrate are mentioned in the passage?",
+              "options": [
+                "A attaching radio transmitters",
+                "B comparing pictures taken in different places",
+                "C following them in boats",
+                "D placing cameras in key positions",
+                "E following their movements from space"
+              ],
+              "answer": [
+                1,
+                4
+              ],
+              "explain": "Đoạn 5: \"compare the markings in each new photograph to those in the archive\" (B – comparing pictures taken in different places) và Đoạn 7: \"as satellite tracking becomes increasingly common\" (E – following their movements from space) → B, E."
+            }
+          ]
+        }
+      ]
+    },
+    "listening": {
+      "title": "Nghe · Information about a zoo (Animal World)",
+      "skill": "Section 2: Table completion (tối đa 2 từ/số) · Labelling a map (A–G)",
+      "timeMins": 12,
+      "strategy": [
+        {
+          "heading": "Table completion: đọc cột & hàng trước khi nghe",
+          "tip": "Xác định sẵn mỗi chỗ trống cần địa điểm (location), tên sự kiện (name), loại hoạt động (type) hay giờ (time). Thứ tự nghe luôn trùng thứ tự câu hỏi 1–7."
+        },
+        {
+          "heading": "Labelling a map: định vị 'You are here' trước",
+          "tip": "Nhìn vị trí xuất phát (main building) và các điểm đã có sẵn nhãn (lake, penguins) để hình dung hướng rẽ trái/phải và ngã tư (crossroad)."
+        },
+        {
+          "heading": "Chú ý giới từ chỉ hướng",
+          "tip": "Nghe kỹ các cụm: take the right-hand path, on your right/left, opposite the lake, go past the penguins, turn left at the crossroad, at the end of the path."
+        }
+      ],
+      "parts": [
+        {
+          "id": "u05-l1",
+          "title": "Animal World – today's events",
+          "em": "🦁",
+          "section": 2,
+          "track": "CD1 Track 27",
+          "audio": "./assets/audio/band45/u05-l1.mp3",
+          "table": {
+            "headers": [
+              "Name of event",
+              "Location",
+              "Type of event",
+              "Time"
+            ],
+            "rows": [
+              [
+                "The World of Ants",
+                "the (1) ________",
+                "(2) ________",
+                "11 a.m."
+              ],
+              [
+                "The (3) ________",
+                "(4) ________",
+                "film",
+                "12 noon"
+              ],
+              [
+                "Encouraging (5) ________",
+                "Exhibition Room",
+                "demonstration",
+                "2.30 p.m."
+              ],
+              [
+                "Birds of Prey",
+                "the lawn",
+                "(6) ________",
+                "(7) ________ p.m."
+              ]
+            ]
+          },
+          "text": "Hi there, everybody, and welcome to Animal World. Before you start your visit, I'd just like to tell you about a few special events happening here today. They're all free, and I'd really encourage you to go to as many of them as you can, as I think you'll learn a lot.\nThe first event is called The World of Ants, and it's happening this morning quite soon in the Insect House, which is just a short walk from here. The well-known entomologist Dr David Crocker, who many of you will have seen on television, is giving a lecture all about ants – the different types of ants, how they organise themselves, what they eat, their behaviour and so on. It's actually a fascinating subject. So, The World of Ants, a lecture by Dr Crocker, in the Insect House, and it starts at 11 o'clock and lasts for 60 minutes.\nAt midday, that's 12 o'clock, there's a film which is just as fascinating and it's called The Great Migration. This is all about birds and how they migrate across continents and oceans using the Sun, the stars and the Earth's magnetic field. As I said, it's a film – an absolutely spectacular film – which all the family will enjoy, some fabulous photography – and it's on in Theatre C, which you can see here just behind me – so bear that in mind for 12 o'clock.\nThe next event is a demonstration taking place in the Exhibition Room and given by Monica Chaddha. It's called Encouraging Garden Wildlife. Monica will be showing you ways of encouraging animals, birds and other wildlife to visit and live in your garden, how to place boxes for nests, what food to put out for them and all sorts of practical advice. That's at 2.30, so just after lunch.\nThe final free event for today is Birds of Prey. Tasha, their keeper, will be giving a display of some of our most magnificent birds and how they fly, and I thoroughly recommend this event. The display includes eagles, vultures and owls and will be starting at 3.45 on the lawn outside. It's an unforgettable experience, so remember, on the front lawn at 3.45 to see the birds flying.",
+          "questions": [
+            {
+              "type": "short",
+              "note": "Câu 1–7 · Write NO MORE THAN TWO WORDS OR A NUMBER for each answer.",
+              "q": "The World of Ants — Location: the ________",
+              "answer": "Insect House",
+              "explain": "Transcript: \"The first event is called The World of Ants, and it's happening this morning quite soon in the Insect House\" → Insect House."
+            },
+            {
+              "type": "short",
+              "q": "The World of Ants — Type of event: ________",
+              "answer": "lecture",
+              "accept": [
+                "a lecture"
+              ],
+              "explain": "Transcript: \"Dr David Crocker ... is giving a lecture all about ants ... So, The World of Ants, a lecture by Dr Crocker\" → (a) lecture."
+            },
+            {
+              "type": "short",
+              "q": "Name of event (12 noon): The ________",
+              "answer": "Great Migration",
+              "explain": "Transcript: \"At midday, that's 12 o'clock, there's a film which is just as fascinating and it's called The Great Migration\" → Great Migration."
+            },
+            {
+              "type": "short",
+              "q": "The Great Migration — Location: ________",
+              "answer": "Theatre C",
+              "accept": [
+                "Theater C"
+              ],
+              "explain": "Transcript: \"and it's on in Theatre C, which you can see here just behind me\" → Theatre C."
+            },
+            {
+              "type": "short",
+              "q": "Name of event (2.30 p.m.): Encouraging ________",
+              "answer": "Garden Wildlife",
+              "explain": "Transcript: \"It's called Encouraging Garden Wildlife\" → Garden Wildlife."
+            },
+            {
+              "type": "short",
+              "q": "Birds of Prey — Type of event: ________",
+              "answer": "bird display",
+              "accept": [
+                "a bird display",
+                "display",
+                "a display"
+              ],
+              "explain": "Transcript: \"Tasha, their keeper, will be giving a display of some of our most magnificent birds and how they fly\" → (a) (bird) display."
+            },
+            {
+              "type": "short",
+              "q": "Birds of Prey — Time: ________ p.m.",
+              "answer": "3.45",
+              "accept": [
+                "3:45",
+                "3.45 p.m.",
+                "3:45 p.m."
+              ],
+              "explain": "Transcript: \"The display includes eagles, vultures and owls and will be starting at 3.45 on the lawn outside\" → 3.45."
+            }
+          ]
+        },
+        {
+          "id": "u05-l2",
+          "title": "Labelling a map of Animal World Zoo",
+          "em": "🗺️",
+          "section": 2,
+          "track": "CD1 Track 28",
+          "audio": "./assets/audio/band45/u05-l2.mp3",
+          "images": [
+            {
+              "src": "./img/band45/u05-zoo-map.webp",
+              "alt": "Bản đồ sở thú Animal World với các vị trí A–G",
+              "caption": "Bản đồ sở thú Animal World — Complete IELTS Bands 4–5, Unit 5 (tr. 50)"
+            }
+          ],
+          "text": "Now, I'll just give you a few directions before you leave, especially for those of you who are feeling a bit hungry. When you leave the main building, you come to an area where the path divides. If you take the right-hand path, you'll see the lake on your right, and exactly opposite the lake on your left is the gift shop. Apart from selling gifts, it sells snacks, sandwiches and light drinks. If you walk on past the lake, on your right you'll also see the penguins. Go past the penguins and you'll come to the restaurant, also on your right. Don't go too far, or you'll come to the aquarium. The aquarium is on your right at the crossroad, and just over the crossroad, also on your right, is the lion enclosure.\nIf you're thinking of having a picnic, the best place to go is the picnic area, and for this you need to turn left at the crossroad and walk along a few metres. At the end of the path, you'll find the picnic area on your left.\nNow, if you have any questions, I'd be happy to answer them and, once again, I really hope you enjoy your visit. Thank you.",
+          "questions": [
+            {
+              "type": "label",
+              "note": "Câu 8–10 · Write the correct letter, A–G, next to each place.",
+              "q": "gift shop",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G"
+              ],
+              "answer": 5,
+              "explain": "Transcript: \"If you take the right-hand path, you'll see the lake on your right, and exactly opposite the lake on your left is the gift shop.\" Đối diện hồ (lake) bên tay trái trên nhánh phải là vị trí F."
+            },
+            {
+              "type": "label",
+              "q": "restaurant",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G"
+              ],
+              "answer": 4,
+              "explain": "Transcript: \"Go past the penguins and you'll come to the restaurant, also on your right. Don't go too far, or you'll come to the aquarium [D].\" Ngay sau khu chim cánh cụt (penguins) bên tay phải là vị trí E."
+            },
+            {
+              "type": "label",
+              "q": "picnic area",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G"
+              ],
+              "answer": 0,
+              "explain": "Transcript: \"for this you need to turn left at the crossroad and walk along a few metres. At the end of the path, you'll find the picnic area on your left.\" Rẽ trái ở ngã tư, đi hết đoạn đường nằm bên trái là vị trí A."
+            }
+          ]
+        }
+      ]
+    },
     "writing": {
       "task": "task1",
       "subType": "two_charts",
