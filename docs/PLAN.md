@@ -11,6 +11,7 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 6. Gộp vào `main`. Vercel tự triển khai.
 
 ## Đã xong
+- [x] v1.93.0 Từ điển trên máy tính bảng & máy tính: bỏ khung nổi 380px nền trong suốt (chữ tràn đè lên trang), thay bằng bảng cạnh phải cao trọn màn hình, nền đặc, cuộn trong khung, chữ to như bản điện thoại; tự đổi chế độ khi xoay máy.
 - [x] v1.92.0 Band 4–5 trọn bộ chuẩn sách Complete IELTS Bands 4–5 (ENH-19): đủ 10/10 Units Reading (131 câu) & Listening (112 câu) + IELTS Practice Test (40 Listening + 40 điểm Reading), 23 file audio MP3 gốc (`assets/audio/band45/` + `BAND45_AUDIO_CACHE`), 9 sơ đồ/bản đồ WebP (`img/band45/`) có Lightbox phóng to, đủ dạng bài IELTS (`tfng`/`ynng`/`heading`/`label`/`multi`/`wordBox`). Kiểm thử `tests/band45.mjs` (8/8).
 - [x] v1.91.0 Band 4–5: thêm tab Đọc & Nghe (module tùy chọn trong `js/band45.js`), làm thử Unit 1 với bài đọc 12 câu + bài nghe 2 phần 10 câu, nội dung tự soạn. Kiểm thử `tests/band45.mjs`. **Tiếp theo:** người học duyệt Unit 1 rồi soạn Unit 2–10 cùng khuôn (yêu cầu ENH-19).
 - [x] v1.89.0 Thảo Nguyên 3D bước 3: viền đen mảnh gộp theo khớp, mắt to vẽ canvas, bóng tròn dưới chân cho nhân vật & linh thú. Kiểm thử `tests/phase30.mjs` mục 12. 

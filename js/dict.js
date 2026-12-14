@@ -271,6 +271,7 @@ export function closeDict() {
   }
 }
 
+// v1.93.0: tablet/máy tính → bảng cạnh phải cao trọn màn hình (styles.css).
 // v1.86.0: điện thoại → Từ điển chiếm trọn phần màn hình phía trên bàn phím.
 // Chrome Android chỉ thu "visual viewport" khi bàn phím bật nên khung position:fixed vẫn nằm sau bàn phím;
 // đo visualViewport để đặt chiều cao & vị trí đúng phần còn nhìn thấy.
@@ -285,12 +286,15 @@ function trackKeyboard(root) {
     root.style.setProperty('--dict-top', `${Math.round(vv.offsetTop)}px`);
     // bàn phím đang mở khi phần nhìn thấy ngắn hơn hẳn cửa sổ
     root.classList.toggle('kb-open', vv.height < window.innerHeight * 0.82);
+    // xoay máy / đổi cỡ cửa sổ khi đang mở: điện thoại = toàn màn hình, tablet/máy tính = bảng cạnh phải
+    root.classList.toggle('dict-full', isPhone());
   };
   const onChange = () => { if (!raf) raf = requestAnimationFrame(apply); };
   apply();
   vv.addEventListener('resize', onChange);
   vv.addEventListener('scroll', onChange);
-  return () => { vv.removeEventListener('resize', onChange); vv.removeEventListener('scroll', onChange); if (raf) cancelAnimationFrame(raf); };
+  window.addEventListener('resize', onChange);
+  return () => { vv.removeEventListener('resize', onChange); vv.removeEventListener('scroll', onChange); window.removeEventListener('resize', onChange); if (raf) cancelAnimationFrame(raf); };
 }
 
 export async function openDict({ initialQuery = '', onSaved } = {}) {
