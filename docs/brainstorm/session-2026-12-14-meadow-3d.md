@@ -37,5 +37,5 @@ Không dùng bloom hay hậu kỳ.
 
 1. **v1.87.0 (xong)**: góc nhìn 36° + `CAM_K`, toon 3 nấc + viền sáng (`toonMat` trong `js/pet-world-3d-models.js`), bóng ngả xanh, vòm trời chuyển màu.
 2. **v1.88.0 (xong)** bước 2: bậc thang + vách đất + cầu thang; tấm nền trộn màu (cỏ/đất/hoa) thay đường đá dạng hộp; cỏ cao dạng lá thật vẽ bằng `InstancedMesh` (giữ shader gió & rạp cỏ).
-3. **Bước 3**: viền đen mảnh (vỏ lộn ngược), mắt to vẽ canvas cho linh thú, bóng tròn giả.
+3. **v1.89.0 (xong)** bước 3: viền đen mảnh (vỏ lộn ngược), mắt to vẽ canvas cho linh thú, bóng tròn giả.
 4. **Bước 4**: sân đấu 3D, máy lướt vào, hiệu ứng `fx.js`; khung câu hỏi IELTS giữ HTML. EXP chỉ cộng khi làm xong việc.

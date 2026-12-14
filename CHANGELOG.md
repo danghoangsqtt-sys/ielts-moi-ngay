@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.89.0 · 2026-12-14
+- **Viền hoạt hình (`js/pet-world-3d-models.js`)**: nhân vật chính, Quang Khuyển, Hỏa Hồ, Thủy Long và trứng có viền nâu đen mảnh, liền mạch ở góc; viền đi theo tay chân, áo choàng và đuôi khi chạy.
+- **Mắt to**: mắt tròn bóng vẽ bằng canvas, tròng màu theo loài, 2 đốm sáng long lanh.
+- **Bóng tròn dưới chân**: nhân vật và linh thú luôn có vệt bóng mềm, kể cả khi đứng trên đường đất.
+- Kiểm thử: `tests/phase30.mjs` mục 12.
+
 ## 1.88.0 · 2026-12-14
 - **Bậc thang quanh làng (`js/pet-world-terrain.js`, `js/pet-world-art.js`)**: thay đồi thoải bằng 4 bậc thang có vách đất sọc tầng, viền cỏ trên mép và cầu thang gỗ ở 3 lối ra. Vùng đi lại vẫn phẳng nên nhân vật, vật nuôi, NPC đứng như cũ.
 - **Đường đất mép mềm**: các con đường vẽ lên một tấm nền chung, có viền đất ẩm, vệt sáng giữa đường và sỏi nhỏ; ngã tư liền mạch, hết nhấp nháy do các khối đường chồng nhau.

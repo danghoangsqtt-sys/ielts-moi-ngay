@@ -339,6 +339,11 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - **Ngày/đêm**: đường, bậc thang, cỏ lá và mảng đất dưới bãi cỏ đều tối & ngả lam khi chuyển Starglade.
 - Mây dời ra chân trời phía Bắc (máy quay mới cao hơn mây nên trước đó mây che làng). Nút ở tab Trò chơi đổi thành "Vào Thảo Nguyên 3D".
 
+### 4.38 Thảo Nguyên 3D bước 3: viền đen mảnh, mắt to, bóng tròn (v1.89.0)
+- **Viền** (`js/pet-world-3d-models.js`): nhân vật chính, 3 linh thú 3D và trứng có viền nâu đen kiểu "vỏ lộn ngược" (mặt sau phình theo pháp tuyến 0,032). Đỉnh trùng được hàn để viền khối hộp không hở góc. Viền của mọi khối cùng một khớp gộp thành 1 khối (mỗi khớp 1 lệnh vẽ); khối tự cử động (áo choàng, chóp đuôi Hỏa Hồ) có viền riêng đi theo. Bỏ qua khối nhỏ (mắt, đốm). Khoảng +40 lệnh vẽ cho cả làng. Gia súc và cây chưa có viền.
+- **Mắt to**: cầu dẹt không nhận ánh sáng, mặt trước vẽ canvas (tròng màu theo loài, 2 đốm sáng). Nhân vật xanh xám, Quang Khuyển nâu, Hỏa Hồ hổ phách, Thủy Long xanh ngọc.
+- **Bóng tròn**: vệt tối mềm dưới chân nhân vật và linh thú (vẽ trên lớp đường đất), để nhân vật bám đất cả ở chỗ không có bóng đổ thật.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |
