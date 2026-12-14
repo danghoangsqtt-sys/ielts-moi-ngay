@@ -5,6 +5,7 @@
 // - ⚡ Chiêu cuối: Phát âm bằng Micro (có nút chuyển nhanh sang Gõ 1 từ không gợi ý)
 import { curIndex, curTopic } from '../path.js';
 import { shuffle, norm } from '../utils.js';
+import { normBankQ, loadRecent, preferFresh, markAsked, extraWords } from '../game-quiz.js';
 
 let GRAM_CACHE = null;
 
@@ -14,7 +15,8 @@ async function loadGrammarBank() {
     const r = await fetch('./data/tests.json');
     if (!r.ok) return [];
     const j = await r.json();
-    GRAM_CACHE = (j.grammar || []).filter((q) => q && q.q && Array.isArray(q.opts) && q.opts.length >= 3 && typeof q.ans === 'number');
+    // v1.94.0: tests.json dùng {options, answer} → chuẩn hoá (trước đây bị lọc sạch nên Tháp Pháo không có câu ngữ pháp)
+    GRAM_CACHE = (j.grammar || []).map((q) => normBankQ(q, 3)).filter(Boolean);
     return GRAM_CACHE;
   } catch {
     return [];
@@ -57,8 +59,13 @@ export async function loadTdPool({ source = '__weak', getCards }) {
     });
     cards = sorted.filter((c) => c.front && c.back);
   }
-  const grammar = await loadGrammarBank();
-  return { cards, grammar };
+  // v1.94.0: thêm từ bổ sung theo trình độ (kho Từ điển offline) để không xoay vòng vài chục thẻ; nạp trí nhớ câu vừa hỏi
+  const [grammar, extras] = await Promise.all([
+    loadGrammarBank(),
+    extraWords({ count: 160, exclude: cards }).catch(() => []),
+    loadRecent(),
+  ]);
+  return { cards, grammar, extras };
 }
 
 function pickDistractors(cards, correct, field, count = 3) {
@@ -75,13 +82,17 @@ function pickDistractors(cards, correct, field, count = 3) {
 }
 
 export function buildTdQuestion(pool, kindHint = '') {
-  const { cards = [], grammar = [] } = pool || {};
+  const { cards: own = [], grammar = [], extras = [] } = pool || {};
+  // thẻ của người học (ưu tiên thẻ yếu ở đầu danh sách) + ~1/3 từ bổ sung
+  const cards = own.length >= 4 ? [...own, ...extras.slice(0, Math.max(24, Math.round(own.length / 2)))] : [...own, ...extras];
   const kinds = ['archer', 'frost'];
   if (grammar.length >= 3) kinds.push('cannon');
   const kind = kindHint && kinds.includes(kindHint) ? kindHint : kinds[Math.floor(Math.random() * kinds.length)];
 
   if (kind === 'cannon' && grammar.length) {
-    const q = grammar[Math.floor(Math.random() * grammar.length)];
+    const gf = preferFresh(grammar, (x) => x.q);
+    const q = gf[Math.floor(Math.random() * gf.length)];
+    markAsked(q.q);
     return {
       kind: 'cannon',
       sk: 'gra',
@@ -97,7 +108,12 @@ export function buildTdQuestion(pool, kindHint = '') {
   }
 
   if (!cards.length) return null;
-  const c = cards[Math.floor(Math.random() * Math.min(cards.length, 48))];
+  // Ưu tiên thẻ yếu (đầu danh sách) nhưng không lặp câu vừa hỏi: bỏ khoá gần đây rồi chọn nghiêng về đầu
+  const fresh = preferFresh(cards, (x) => 'v:' + x.front);
+  const ownFresh = fresh.filter((x) => !x.extra);
+  const src = ownFresh.length && Math.random() < 0.65 ? ownFresh : fresh;
+  const c = src[Math.floor(Math.pow(Math.random(), 1.6) * src.length)];
+  markAsked('v:' + c.front);
 
   if (kind === 'frost') {
     const wrongs = pickDistractors(cards, c, 'front', 3);
@@ -136,9 +152,11 @@ export function buildTdQuestion(pool, kindHint = '') {
 export function buildUltimateChallenge(pool) {
   const { cards = [] } = pool || {};
   const clean = cards.filter((c) => c.front && /^[a-zA-Z][a-zA-Z\s'-]{2,22}$/.test(c.front.trim()));
-  const src = clean.length ? clean : cards;
-  if (!src.length) return { front: 'achieve', back: 'đạt được', ipa: '/əˈtʃiːv/', card: null };
-  const c = src[Math.floor(Math.random() * Math.min(src.length, 36))];
+  const src0 = clean.length ? clean : cards;
+  if (!src0.length) return { front: 'achieve', back: 'đạt được', ipa: '/əˈtʃiːv/', card: null };
+  const src = preferFresh(src0, (x) => 'u:' + x.front);
+  const c = src[Math.floor(Math.pow(Math.random(), 1.6) * src.length)];
+  markAsked('u:' + c.front);
   return { front: c.front.trim(), back: c.back || '', ipa: c.ipa || '', card: c.id ? c : null };
 }
 

@@ -8,6 +8,7 @@ import { PET_ELEMENTS, PET_ITEMS } from './pet-data.js';
 import { getPetState, petDisplayInfo, awardActivePetExp, addPetItem } from './pet-engine.js';
 import { buildPvpDeck, makeFighter, PVP_TIMERS, PVP_TYPE_LABEL } from './pet-pvp-core.js';
 import { emitStudy } from './study-src.js';
+import { deckExtras, markDeck } from './game-quiz.js';
 import { WILD_SPECIES } from './pet-wild-species.js';
 import { houseAt, buildRoom } from './pet-world-interior.js';
 import { createArena, ARENA_LAYOUT } from './pet-world-arena.js';
@@ -968,7 +969,9 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       new Promise((r) => setTimeout(r, 420)),
     ]);
     exclaimEl.hidden = true;
-    const deck = buildPvpDeck({ cards, testBank, topic: 'all', count: 14, seed: Date.now() });
+    const gx = await deckExtras(cards);
+    const deck = buildPvpDeck({ cards, testBank, topic: 'all', count: 14, seed: Date.now(), ...gx });
+    markDeck(deck);
 
     let qIdx = 0;
     let skillIdx = 0;
@@ -1343,7 +1346,9 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     inBattle = true;
     resetJoy();
     const cards = ctx.getCards ? await ctx.getCards() : [];
-    const deck = buildPvpDeck({ cards, topic: 'vocab', count: Math.max(4, count), seed: Date.now() });
+    const gx = await deckExtras(cards);
+    const deck = buildPvpDeck({ cards, topic: 'vocab', count: Math.max(4, count), seed: Date.now(), ...gx });
+    markDeck(deck);
     let qi = 0; let okCnt = 0;
     sheetEl.hidden = false;
     sheetEl.onclick = null;
