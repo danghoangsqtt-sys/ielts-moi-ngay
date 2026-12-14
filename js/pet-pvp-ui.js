@@ -12,11 +12,15 @@ import {
   createPvpSession, renderQrDataUrl, roomJoinUrl, readJoinCodeFromHash,
 } from './pet-pvp-net.js';
 import { setDictLocked } from './dict.js';
+import { deckExtras, markDeck } from './game-quiz.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export async function openPetPvpArena(ctx) {
   const { cards = [], testBank = null, playerName = 'Bạn', speak, earnGold, toast, onExit } = ctx;
+  // v1.94.0: trí nhớ câu vừa hỏi + từ bổ sung theo trình độ (nạp nền, trận bắt đầu trước khi xong thì dùng kho thẻ & đề)
+  let gx = {};
+  deckExtras(cards).then((v) => { gx = v; }).catch(() => {});
   const st = await getPetState();
   const pet = st.slots[st.activeIdx] || st.slots.find(Boolean);
   if (!pet) {
@@ -129,7 +133,8 @@ export async function openPetPvpArena(ctx) {
       const seed = Date.now() & 0xfffffff;
       const p1 = makeFighter(pet, playerName || 'Bạn');
       const p2 = makeAiFighter(pet.lv, aiDiff, seed + 7);
-      const deck = buildPvpDeck({ cards, testBank, topic, count: 10, seed });
+      const deck = buildPvpDeck({ cards, testBank, topic, count: 10, seed, ...gx });
+      markDeck(deck);
       startMatch({ mode: 'ai', p1, p2, deck, isHost: true });
     };
 
@@ -198,7 +203,8 @@ export async function openPetPvpArena(ctx) {
             if (role === 'host') {
               matchStarted = true;
               const seed = Date.now() & 0xfffffff;
-              const deck = buildPvpDeck({ cards, testBank, topic, count: 10, seed });
+              const deck = buildPvpDeck({ cards, testBank, topic, count: 10, seed, ...gx });
+      markDeck(deck);
               netSession.send({ type: 'START', deck, hostFighter: myFighter });
               startMatch({
                 mode: 'p2p', p1: myFighter, p2: remoteFighter, deck, isHost: true,

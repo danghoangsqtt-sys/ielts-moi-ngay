@@ -7,6 +7,8 @@
 import { PET_SPECIES, STARTER_IDS, PET_ELEMENTS, PET_ITEMS } from './pet-data.js';
 import { petDisplayInfo, petStageOf, todayKey, addPetItem } from './pet-engine.js';
 import { getMeta, setMeta } from './db.js';
+import { qKey, normBankQ, normCard } from './game-quiz.js';
+import { norm } from './utils.js';
 
 export const PVP_TIMERS = Object.freeze({
   vocab: 12,
@@ -218,58 +220,111 @@ export const FALLBACK_PVP_QUESTIONS = [
   { type: 'reading', passage: 'Unlike traditional concrete blocks, modern earthquake-resistant homes use flexible timber frames that absorb shock waves safely.', q: 'Ưu điểm của khung gỗ (timber frames) hiện đại là gì?', opts: ['Linh hoạt và hấp thụ sóng địa chấn an toàn', 'Rẻ hơn và xây nhanh gấp đôi bê tông', 'Không cần bảo trì trong 100 năm', 'Chống nước tốt hơn nhà truyền thống'], ans: 0 },
 ];
 
-// Xây dựng bộ câu hỏi chung cho trận PvP (trộn thẻ người học + ngân hàng câu hỏi)
-export function buildPvpDeck({ cards = [], testBank = null, topic = 'all', count = 10, seed = Date.now() } = {}) {
+// Xây dựng bộ câu hỏi chung cho trận PvP (trộn thẻ người học + từ bổ sung + ngân hàng đề + câu dự phòng)
+// v1.94.0: sửa lỗi bỏ sót thẻ ({front, back}) và ngân hàng đề ({options, answer}) khiến chỉ còn 14 câu dự phòng lặp lại.
+// avoid: Set khoá câu vừa hỏi (qKey) → ưu tiên câu mới; extras: từ bổ sung theo trình độ (không ghi SRS).
+export const pvpKey = (q) => qKey(q.key || q.q);
+export function buildPvpDeck({ cards = [], testBank = null, topic = 'all', count = 10, seed = Date.now(), avoid = null, extras = [] } = {}) {
   const pool = [];
   const rng = mulberry32(seed);
+  const want = (t) => topic === 'all' || topic === t;
+  let salt = 1;
+  const shuffleOpts = (opts, ansIdx) => {
+    const order = seededPick(opts.map((_, i) => i), opts.length, seed + (salt++) * 131);
+    return { opts: order.map((i) => opts[i]), ans: order.indexOf(ansIdx) };
+  };
 
-  // 1) Sinh câu hỏi Từ vựng từ thẻ của người học (nếu đủ >= 4 thẻ)
-  const validCards = (cards || []).filter((c) => c.term && c.vi && c.type !== 'grammar');
-  if ((topic === 'all' || topic === 'vocab') && validCards.length >= 4) {
-    const picked = seededPick(validCards, Math.min(8, validCards.length), seed + 11);
-    for (const c of picked) {
-      const distractors = seededPick(validCards.filter((x) => x.id !== c.id && x.vi !== c.vi), 3, seed + c.term.length * 31)
-        .map((x) => x.vi);
-      if (distractors.length < 3) continue;
-      const opts = [c.vi, ...distractors];
-      const order = seededPick([0, 1, 2, 3], 4, seed + pool.length * 17);
-      pool.push({
-        type: 'vocab',
-        q: `Nghĩa của "${c.term}"${c.ipa ? ` (${c.ipa})` : ''} là gì?`,
-        opts: order.map((i) => opts[i]),
-        ans: order.indexOf(0),
-        audio: c.term,
-      });
-    }
+  // 1) Từ vựng: thẻ của người học + từ bổ sung theo trình độ, 3 kiểu hỏi (Anh→Việt, Việt→Anh, nghe chọn từ)
+  const mine = (cards || []).map(normCard).filter((c) => c && c.type !== 'grammar');
+  const more = (extras || []).map(normCard).filter(Boolean);
+  const all = [...mine, ...more];
+  if (all.length >= 4 && (want('vocab') || want('listening'))) {
+    const fresh = (list) => (avoid ? list.filter((c) => !avoid.has(qKey('v:' + c.front))) : list);
+    const pickFrom = (list, n, sd) => seededPick(fresh(list).length >= n ? fresh(list) : list, n, sd);
+    const nMine = Math.min(mine.length, 8);
+    const nMore = Math.min(more.length, Math.max(4, 12 - nMine));
+    const picked = [...pickFrom(mine, nMine, seed + 11), ...pickFrom(more, nMore, seed + 13)];
+    picked.forEach((c, k) => {
+      const others = seededPick(all.filter((x) => norm(x.front) !== norm(c.front) && norm(x.back) !== norm(c.back)), 3, seed + k * 37 + c.front.length);
+      if (others.length < 3) return;
+      const style = want('listening') && !want('vocab') ? 2 : want('vocab') && !want('listening') ? Math.floor(rng() * 2) : Math.floor(rng() * 3);
+      const key = 'v:' + c.front;
+      if (style === 0) {
+        const o = shuffleOpts([c.back, ...others.map((x) => x.back)], 0);
+        pool.push({ type: 'vocab', key, q: `Nghĩa của "${c.front}"${c.ipa ? ` ${c.ipa.startsWith('/') ? c.ipa : `/${c.ipa}/`}` : ''} là gì?`, ...o, audio: c.front });
+      } else if (style === 1) {
+        const o = shuffleOpts([c.front, ...others.map((x) => x.front)], 0);
+        pool.push({ type: 'vocab', key, q: `Từ tiếng Anh nào nghĩa là "${c.back}"?`, ...o });
+      } else {
+        const o = shuffleOpts([c.front, ...others.map((x) => x.front)], 0);
+        pool.push({ type: 'listening', key, q: 'Nghe và chọn đúng từ vừa đọc', audio: c.front, ...o });
+      }
+    });
   }
 
-  // 2) Thêm từ testBank (vocab / grammar) nếu có
+  // 2) Ngân hàng đề (tests.json + gói Đọc/Nghe): Từ vựng, Ngữ pháp, Đọc & Nghe đoạn ngắn
   if (testBank) {
+    const fromBank = (sec, n, sd) => {
+      const items = (testBank[sec] || []).map((x) => normBankQ(x, 4)).filter(Boolean);
+      const fresh = avoid ? items.filter((x) => !avoid.has(qKey(x.q))) : items;
+      return seededPick(fresh.length >= n ? fresh : items, n, sd);
+    };
     for (const sec of ['vocab', 'grammar']) {
-      if (topic !== 'all' && topic !== sec) continue;
-      const items = (testBank[sec] || []).filter((x) => x.q && Array.isArray(x.opts) && x.opts.length >= 4 && typeof x.ans === 'number');
-      for (const it of seededPick(items, 5, seed + (sec === 'vocab' ? 23 : 47))) {
-        pool.push({ type: sec, q: it.q, opts: it.opts.slice(0, 4), ans: it.ans });
+      if (!want(sec)) continue;
+      for (const it of fromBank(sec, topic === sec ? 10 : 5, seed + (sec === 'vocab' ? 23 : 47))) {
+        pool.push({ type: sec, q: it.q, ...shuffleOpts(it.opts, it.ans) });
+      }
+    }
+    const passQs = (sec, maxLen) => {
+      const out = [];
+      for (const p of testBank[sec] || []) {
+        const text = sec === 'reading' ? p.text : (p.say || p.text);
+        if (!text || text.length > maxLen) continue;
+        for (const raw of p.questions || []) {
+          const it = normBankQ(raw, 3);
+          if (it) out.push({ it, text, title: p.title || '' });
+        }
+      }
+      return out;
+    };
+    if (want('reading')) {
+      const list = passQs('reading', 520);
+      const fresh = avoid ? list.filter((x) => !avoid.has(qKey(x.it.q))) : list;
+      for (const x of seededPick(fresh.length >= 3 ? fresh : list, topic === 'reading' ? 8 : 3, seed + 61)) {
+        pool.push({ type: 'reading', passage: x.text, q: x.it.q, ...shuffleOpts(x.it.opts, x.it.ans) });
+      }
+    }
+    if (want('listening')) {
+      const list = passQs('listening', 330);
+      const fresh = avoid ? list.filter((x) => !avoid.has(qKey(x.it.q))) : list;
+      for (const x of seededPick(fresh.length >= 3 ? fresh : list, topic === 'listening' ? 8 : 3, seed + 67)) {
+        pool.push({ type: 'listening', audio: x.text, q: x.it.q, ...shuffleOpts(x.it.opts, x.it.ans) });
       }
     }
   }
 
-  // 3) Thêm từ bộ câu hỏi IELTS chuẩn tích hợp sẵn (có đủ Listening & Reading!)
-  for (const fb of FALLBACK_PVP_QUESTIONS) {
-    if (topic === 'all' || topic === fb.type) {
-      const order = seededPick([0, 1, 2, 3], 4, seed + Math.floor(rng() * 9999));
-      pool.push({
-        ...fb,
-        opts: order.map((i) => fb.opts[i]),
-        ans: order.indexOf(fb.ans),
-      });
+  // 3) Câu dự phòng tích hợp sẵn: chỉ thêm khi kho chưa đủ (người mới, chưa tải được đề)
+  if (pool.length < count) {
+    for (const fb of FALLBACK_PVP_QUESTIONS) {
+      if (!want(fb.type)) continue;
+      pool.push({ ...fb, ...shuffleOpts(fb.opts, fb.ans) });
     }
   }
 
-  const deck = seededPick(pool, count, seed + 99);
+  // Ưu tiên câu chưa hỏi gần đây; trộn đều các dạng
+  const freshPool = avoid ? pool.filter((q) => !avoid.has(pvpKey(q))) : pool;
+  const src = freshPool.length >= count ? freshPool : [...freshPool, ...seededPick(pool.filter((q) => !freshPool.includes(q)), count - freshPool.length, seed + 7)];
+  const byType = {};
+  for (const q of seededPick(src, src.length, seed + 99)) (byType[q.type] ||= []).push(q);
+  const types = Object.keys(byType);
+  const deck = [];
+  for (let r = 0; deck.length < count && types.some((t) => byType[t].length); r++) {
+    const t = types[r % types.length];
+    if (byType[t].length) deck.push(byType[t].shift());
+  }
   return deck.map((q, idx) => {
     const baseSec = PVP_TIMERS[q.type] || 14;
-    const extraSec = (q.passage && q.passage.length > 130) ? 3 : 0;
+    const extraSec = (q.passage && q.passage.length > 130) ? Math.min(12, 3 + Math.floor(q.passage.length / 120) * 2) : (q.type === 'listening' && q.audio && q.audio.length > 60 ? 6 : 0);
     return {
       ...q,
       id: `q_${idx}`,

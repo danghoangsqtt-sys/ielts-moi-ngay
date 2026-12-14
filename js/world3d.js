@@ -29,6 +29,7 @@ import { getMeta, setMeta } from './db.js';
 import { speak, speakDialog, SR, recognize } from './speech.js';
 import { dialogLines } from './reading.js';
 import { weightedPick, queueInfo } from './srs.js';
+import { deckExtras, preferFresh, markAsked } from './game-quiz.js';
 
 const HERO_H = 2.5;
 const WALK = 4.6;           // m/s khi đẩy cần hết cỡ
@@ -170,6 +171,10 @@ async function mountInner(el, host) {
   const GT = () => gearTotals(rpg.gear);
   let wall = await host.getWallet();
   let cards = await host.getCards();
+  // v1.94.0: từ bổ sung theo trình độ (kho Từ điển offline, không ghi SRS) + trí nhớ câu vừa hỏi chung mọi trò
+  let extras = [];
+  deckExtras(cards).then((g) => { extras = g.extras || []; }).catch(() => {});
+  const pickFresh = (list, tag) => { const c = weightedPick(preferFresh(list, (x) => tag + x.front), 1)[0]; if (c) markAsked(tag + c.front); return c; };
   const rank = () => host.getRank() || { tier: 0, st: {} };
   const tierIdx = Math.min(TIERS.length - 1, rank().tier || 0);
   const tier = TIERS[tierIdx];
@@ -844,8 +849,11 @@ async function mountInner(el, host) {
     if (!st || !st.left.length) {
       const [lo, hi] = PASS_LV[b.spec.lv] || [1, 2];
       let pool = list.filter((p) => p.lv >= lo && p.lv <= hi && p !== st?.p);
+      if (pool.length < 5) pool = list.filter((p) => p.lv >= lo - 1 && p.lv <= hi + 1 && p !== st?.p);
       if (!pool.length) pool = list;
+      pool = preferFresh(pool, (p) => 'p:' + p.title);
       const p = pool[Math.floor(Math.random() * pool.length)];
+      markAsked('p:' + p.title);
       st = b.pass[mode] = { p, left: shuffle(p.questions.map((_, i) => i)), fresh: true };
     }
     const it = st.p.questions[st.left.shift()];
@@ -872,7 +880,7 @@ async function mountInner(el, host) {
   function speakQ() {
     const cand = cards.filter((c) => c.example && wc(c.example) >= 4 && wc(c.example) <= 14);
     let c = null, target = '';
-    if (cand.length) { c = weightedPick(cand, 1)[0]; target = c.example; }
+    if (cand.length) { c = pickFresh(cand, 's:'); target = c.example; }
     else {
       const sents = (bank?.reading || []).flatMap((p) => p.text.split(/(?<=[.!?])\s+/)).filter((t) => wc(t) >= 5 && wc(t) <= 14);
       if (!sents.length) return null;
@@ -885,7 +893,7 @@ async function mountInner(el, host) {
   // Viết: gõ đúng từ/cụm từ (điền vào câu ví dụ, hoặc dịch từ nghĩa tiếng Việt), có gợi ý chữ cái đầu
   function writeQ() {
     if (!cards.length) return null;
-    const c = weightedPick(cards, 1)[0];
+    const c = pickFresh(cards, 'w:');
     const hint = c.front.split(' ').map((w) => w[0] + '·'.repeat(Math.max(0, w.length - 1))).join(' ');
     const ex = c.example || '';
     const re = new RegExp(c.front.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
@@ -900,12 +908,13 @@ async function mountInner(el, host) {
     if (mode === 'read' || mode === 'listen') { const q = passQ(mode); if (q) return q; mode = mode === 'read' ? 'vocab' : 'listenWord'; }
     if (mode === 'speak') { const q = speakQ(); if (q) return q; mode = 'vocab'; }
     if (mode === 'write') { const q = writeQ(); if (q) return q; mode = 'vocab'; }
-    const pool = cards;
+    // thẻ của người học + từ bổ sung (≈1/3 khi đã có kho, nhiều hơn khi kho còn ít)
+    const pool = cards.length >= 4 ? [...cards, ...extras.slice(0, Math.max(20, Math.round(cards.length / 2)))] : [...cards, ...extras];
     const coll = pool.filter((c) => c.type === 'colloc');
     if (mode === 'colloc' && coll.length < 4) mode = 'vocab';
     const src = mode === 'colloc' ? coll : pool;
     if (src.length < 4) return passQ('read') || passQ('listen');
-    const c = weightedPick(src, 1)[0];
+    const c = pickFresh(src, 'v:');
     const seen = new Set([norm(c.front)]);
     const others = shuffle(src.filter((x) => x.id !== c.id)).filter((x) => { const k = norm(x.front); if (seen.has(k) || norm(x.back) === norm(c.back)) return false; seen.add(k); return true; }).slice(0, 3);
     const opts = shuffle([c, ...others]);
@@ -923,7 +932,7 @@ async function mountInner(el, host) {
       if (ex && re.test(ex)) return { mode, c, opts, kind: 'cloze', head: `<div class="k">Điền cụm từ vào chỗ trống</div><div class="w sm">${esc(ex.replace(re, '_____'))}</div><div class="k">${esc(c.back)}</div>`, label: (o) => display(o, 'front') };
       return { mode, c, opts, kind: 'vi2en', head: `<div class="k">Cụm từ nào nghĩa là</div><div class="w">${esc(c.back)}</div>`, label: (o) => display(o, 'front') };
     }
-    const sp = weightedPick(pool.filter((x) => x.front.split(' ').length <= 4), 1)[0] || c;
+    const sp = pickFresh(pool.filter((x) => x.front.split(' ').length <= 4), 'r:') || c;
     return { mode: 'speak', c: sp, opts: [], kind: 'speak', head: `<div class="k">Đọc to từ này</div><div class="w">${esc(sp.front)} <button class="say" data-say="${esc(sp.front)}">🔊</button></div><div class="k">${esc(sp.back)}${sp.ipa ? ` · /${esc(sp.ipa)}/` : ''}</div>` };
   }
 
