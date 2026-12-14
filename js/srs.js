@@ -119,6 +119,7 @@ export async function importLesson(obj) {
         example: v.example || exs[0]?.en || '', exampleVi: v.example_vi || v.exampleVi || exs[0]?.vi || '',
         collocs: normCol(v), synonyms: normList(v.synonyms), antonyms: normList(v.antonyms), family: normList(v.family || v.wordFamily),
         note: v.note || '', img: v.img || '',
+        ...((v.pri ?? L.pri) ? { pri: v.pri ?? L.pri } : {}), // bộ từ cần học gấp: lên đầu hàng thẻ mới
       });
     }
     for (const v of L.collocations || L.collocation || []) {

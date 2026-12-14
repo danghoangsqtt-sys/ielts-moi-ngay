@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.96.0 · 2026-12-14
+- **Bộ từ bài đọc "Cork" được ưu tiên ôn tập**: 65 từ mới lên đầu hàng thẻ mới ở Ôn tập, theo trình tự bài đọc, trước cả thẻ của Lộ trình học.
+
+## 1.95.0 · 2026-12-14
+- **Bộ từ vựng bài đọc "Cork" (Cambridge IELTS 12)**: 65 từ và cụm từ nền tảng (Band 2.0–3.5) tự nạp vào kho thẻ khi mở app. Mỗi từ có nghĩa, IPA, từ đồng nghĩa, cách dùng, ứng dụng trong IELTS, lỗi hay gặp, 2 câu ví dụ có dịch, collocation và họ từ. Thẻ mới kèm bài tập ngay sau thẻ và đưa vào các trò chơi từ vựng.
+
 ## 1.92.0 · 2026-12-14
 - **Hoàn thiện trọn bộ Đọc & Nghe chuẩn sách Complete IELTS Bands 4–5 (10/10 Units + IELTS Practice Test)**:
   - Đủ 10/10 Units có đủ 6 mục (`Từ vựng · Ngữ pháp · Đọc · Nghe · Viết · Boss Fight`) với **131 câu Reading** (đủ R1 + R2) và **112 câu Listening** nguyên văn sách & Answer Key kèm giải thích tiếng Việt chi tiết.
