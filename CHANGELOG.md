@@ -2,6 +2,13 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.98.0 · 2026-12-14
+- **Từ vựng Band 4–5 gắn với bài Đọc, Nghe, Viết, Ngữ pháp của chính Unit**:
+  - Mỗi chặng thêm 2 bước: **🧩 Từ loại** (chọn đúng dạng từ trong họ từ cho chỗ trống, hoặc nhận ra từ loại) và **📖 Ngữ cảnh** (điền từ vào câu thật trong bài Đọc / Nghe / bài mẫu Viết / ví dụ Ngữ pháp, rồi đọc lại cả đoạn có từ đó).
+  - Thẻ Làm quen hiện họ từ kèm từ loại và câu thật trong Unit có chứa từ.
+  - Bài Đọc, lời bài Nghe và ví dụ Ngữ pháp tô xanh các từ vựng của Unit; chạm để xem nghĩa, từ loại, họ từ, nghe phát âm và mức nắm từ.
+  - Tab Viết đếm số từ vựng của Unit đã dùng trong bài (mục tiêu ≥ 5) và gợi ý từ nên dùng thêm.
+
 ## 1.97.0 · 2026-12-14
 - **Từ vựng Band 4–5 thành lộ trình có dẫn dắt**: mỗi Unit chia thành 4–5 chặng ngắn (~7 từ, ~5 phút). Mỗi chặng đi 4 bước: Làm quen → Nhận diện → Nhớ lại → Dùng trong câu. Câu sai quay lại cuối chặng. Học xong chặng thấy ngay số sao, số từ đã nắm (●●○) và phần thưởng nhỏ.
 - Trang Band 4–5 có thẻ **"Việc tiếp theo của bạn"** ở đầu trang, mở thẳng chặng cần học. Mỗi Unit hiện số chặng đã xong; tab Từ vựng hiện số từ đã nắm hôm nay.

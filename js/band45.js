@@ -7,7 +7,7 @@ import { speak, speakDialog, stopSpeech } from './speech.js';
 import { chartSVG } from './chart.js';
 import { qualityReportHTML, openGeminiGrader } from './write-check.js';
 import { cardMetaBadgesHTML, cardToolsHTML, deepCardSectionsHTML, bindDeepCard, stopInlineMic } from './vocab-card.js';
-import { chunkSteps, stepCount, nextStepIdx, starsStr, newStepSession, renderStep } from './b45-vocab-path.js';
+import { chunkSteps, stepCount, nextStepIdx, starsStr, newStepSession, renderStep, markVocab, bindVocabMarks, closeVocabPop, matchWord } from './b45-vocab-path.js';
 
 const MODULE_META = [
   { key: 'vocab', icon: '📚', label: 'Từ vựng', sk: 'voc' },
@@ -160,6 +160,7 @@ function clearFcKey() {
 }
 
 export function resetBand45() {
+  closeVocabPop();
   stopAllAudio();
   clearFcKey();
   clearTimeout(ui.draftSaveT);
@@ -184,6 +185,8 @@ export async function viewBand45(el, ctx) {
     return;
   }
   const prog = await getBand45Prog();
+  PROG_CACHE = prog;
+  closeVocabPop();
   if (ui.view === 'ref') return renderWritingRefView(el, idx, ctx);
   if (ui.view === 'pt') return renderPracticeTestView(el, idx, prog, ctx);
   if (ui.view === 'fc' && activeFc) return renderFlashcard(el, activeFc);
@@ -577,7 +580,7 @@ function renderVocabTabHTML(unit, vocab, st, uKnown, prog) {
     <div class="row" style="gap:8px;align-items:flex-start">
       <div class="grow">
         <b style="font-size:.98rem">🧭 Lộ trình từ vựng · Unit ${unit.num}</b>
-        <div class="muted small">${steps.length} chặng ngắn, mỗi chặng ~7 từ: 👀 Làm quen → 🎯 Nhận diện → 💬 Nhớ lại → ✍️ Dùng trong câu</div>
+        <div class="muted small">${steps.length} chặng ngắn, mỗi chặng ~7 từ: 👀 Làm quen → 🎯 Nhận diện → 💬 Nhớ lại → 🧩 Từ loại → 📖 Ngữ cảnh trong bài Đọc, Nghe, Viết của Unit</div>
       </div>
       <span class="tag ${strong >= total ? 'green' : 'blue'}" style="flex:none">${strong}/${total} từ</span>
     </div>
@@ -682,7 +685,8 @@ function stepHooks(el, S) {
         const wm = { ...(base.wm?.[unit.id] || {}) };
         const fc = { ...(base.fc?.[unit.id] || {}) };
         for (const c of s.words) {
-          const lv = Object.values(s.first[c.word] || {}).filter(Boolean).length;
+          const res = Object.values(s.first[c.word] || {});
+          const lv = res.length ? Math.min(3, Math.round((res.filter(Boolean).length * 3) / res.length)) : 0;
           const prev = Math.max(wm[c.word] || 0, fc[c.word] ? 2 : 0);
           const nv = Math.max(prev, lv);
           if (prev < 2 && nv >= 2) gained += 1;
@@ -770,7 +774,7 @@ function renderGrammarTabHTML(unit, gram, st) {
       <div class="b45-rule">
         <div class="b45-rlabel">${esc(r.label)}</div>
         <div class="b45-rform">${esc(r.formula)}</div>
-        ${r.good ? `<div class="b45-rex good"><span>✅</span><div>${esc(r.good)}</div></div>` : ''}
+        ${r.good ? `<div class="b45-rex good"><span>✅</span><div>${markVocab(r.good, unit.lesson.vocabulary?.cards || [])}</div></div>` : ''}
         ${r.bad ? `<div class="b45-rex bad"><span>❌</span><div><s>${esc(r.bad)}</s></div></div>` : ''}
       </div>`).join('')}
     </div>
@@ -779,6 +783,7 @@ function renderGrammarTabHTML(unit, gram, st) {
 }
 
 function bindGrammarTab(el, unit, gram, ctx) {
+  bindVocabMarks(el, unit.lesson.vocabulary?.cards || [], levelOf(unit.id));
   el.querySelector('#b45RunGram').onclick = () => {
     startQuiz(el, unit, 'grammar', { title: gram.title, sk: 'gra', items: gram.exercises }, ctx);
   };
@@ -900,6 +905,7 @@ function renderWritingTabHTML(unit, wri, st, draft) {
       <button class="btn" id="b45WriOpenRef" style="min-height:28px;padding:2px 9px;font-size:.78rem">📖 Tra từ nối</button>
     </div>
     <textarea id="b45Draft" style="font-family:var(--serif);font-size:1rem;min-height:175px;line-height:1.65" placeholder="Viết bài ${taskLabel} của bạn tại đây (tối thiểu ${wri.minWords} từ, chia đoạn bằng dòng trống)...">${esc(txt)}</textarea>
+    <div id="b45WVocab" class="vp-wvocab"></div>
     <div class="row small" style="margin-top:6px;gap:8px;flex-wrap:wrap">
       <span id="b45Wc" style="font-weight:700;color:${enough ? 'var(--green)' : 'var(--muted)'}">${wc}/${wri.minWords} từ</span>
       <span class="muted">· Tự lưu nháp</span>
@@ -968,7 +974,27 @@ function bindWritingTab(el, unit, wri, prog, ctx) {
     }, 350);
   };
 
+  // v1.98: đếm từ vựng của Unit đã dùng trong bài viết + gợi ý từ nên dùng thêm (ưu tiên từ đã nắm)
+  const vCards = unit.lesson.vocabulary?.cards || [];
+  const wvEl = el.querySelector('#b45WVocab');
+  const lvOf = levelOf(unit.id);
+  let wvT = 0;
+  const updWVocab = () => {
+    const text = ta.value;
+    const used = vCards.filter((c) => matchWord(text, c));
+    const usedSet = new Set(used);
+    const sugg = vCards.filter((c) => !usedSet.has(c)).sort((a, b) => lvOf(b) - lvOf(a)).slice(0, 6);
+    const goal = 5;
+    wvEl.innerHTML = `
+      <div class="small"><b>🧠 Từ vựng Unit ${unit.num} đã dùng: <span style="color:${used.length >= goal ? 'var(--green)' : 'var(--blue-tx)'}">${used.length}</span></b> <span class="muted">· mục tiêu ≥ ${goal} từ để nhớ lâu</span></div>
+      ${used.length ? `<div class="vp-fam" style="margin-top:6px">${used.map((c) => `<span class="b45-pill ok">✓ ${esc(c.word)}</span>`).join('')}</div>` : ''}
+      ${sugg.length ? `<div class="vp-fam" style="margin-top:6px"><span class="muted small">Thử dùng:</span> ${sugg.map((c) => `<span class="b45-pill" title="${esc(c.meaning)}">${esc(c.word)} · ${esc(c.meaning)}</span>`).join('')}</div>` : ''}`;
+  };
+  updWVocab();
+
   ta.oninput = () => {
+    clearTimeout(wvT);
+    wvT = setTimeout(updWVocab, 250);
     const wc = wordsOf(ta.value).length;
     const ok = wc >= (wri.minWords || 150);
     wcEl.textContent = `${wc}/${wri.minWords} từ`;
@@ -1151,18 +1177,28 @@ async function renderPracticeTestView(el, idx, prog, ctx) {
   if (data) bindSkillTab(el, fakeUnit, tab, data, ctx);
 }
 
+// Mức nắm từ dùng chung cho các tab (Đọc/Nghe/Ngữ pháp/Viết)
+let PROG_CACHE = null;
+const levelOf = (unitId) => (c) => {
+  const p = PROG_CACHE || {};
+  return Math.max(p.wm?.[unitId]?.[c.word] || 0, p.fc?.[unitId]?.[c.word] ? 2 : 0);
+};
+
 function renderSkillTabHTML(unit, key, data, done) {
   const st = rlState(unit, key);
+  const vCards = unit.lesson.vocabulary?.cards || [];
   const isLis = key === 'listening';
   const qs = rlQuestions(data);
   let n = 0;
   const blocksHTML = rlBlocks(data).map((b, bi) => {
     const show = !isLis || st.showText[bi] || st.submitted;
     const paras = String(b.text || '').split('\n').filter((p) => p.trim());
+    const used = new Set();
     const textHTML = paras.map((p, k) => {
       const m = isLis && p.match(/^([A-Z][\w .'-]{0,24}):\s+(.*)$/);
-      return `<p>${b.lettered ? `<b class="plet">${String.fromCharCode(65 + k)}</b> ` : ''}${m ? `<b class="who">${esc(m[1])}:</b> ${esc(m[2])}` : esc(p)}</p>`;
+      return `<p>${b.lettered ? `<b class="plet">${String.fromCharCode(65 + k)}</b> ` : ''}${m ? `<b class="who">${esc(m[1])}:</b> ${markVocab(m[2], vCards, used)}` : markVocab(p, vCards, used)}</p>`;
     }).join('');
+    const usedHTML = used.size ? `<div class="vp-inpass small"><b>🧠 ${used.size} từ vựng Unit ${unit.num} trong bài</b> · chạm từ <mark class="vp-w">tô xanh</mark> để xem nghĩa & từ loại<div class="vp-fam" style="margin-top:6px">${[...used].map((i) => `<span class="b45-pill">${esc(vCards[i].word)}</span>`).join('')}</div></div>` : '';
     const qHTML = (b.questions || []).map((q, qi) => {
       const i = n++;
       const pick = st.picks[i];
@@ -1219,7 +1255,7 @@ function renderSkillTabHTML(unit, key, data, done) {
       ${rlImagesHTML(b)}
       ${b.table ? tableHTML(b.table) : ''}
       ${b.wordBox ? rlWordBoxHTML(b.wordBox) : ''}
-      ${show && textHTML ? `<div class="passage" style="margin-top:12px">${textHTML}</div>` : ''}
+      ${show && textHTML ? `${usedHTML}<div class="passage" style="margin-top:12px">${textHTML}</div>` : ''}
       ${!isLis && b.glossary?.length ? `<details style="margin-top:4px"><summary class="small" style="cursor:pointer;font-weight:600">📒 Từ khó trong bài (${b.glossary.length})</summary><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${b.glossary.map((g) => `<span class="tag">${esc(g.w)} · ${esc(g.vi)}</span>`).join('')}</div></details>` : ''}
     </div>
     <div class="card"><h3 style="margin:0 0 6px">Câu hỏi${b.qTitle ? ` · ${esc(b.qTitle)}` : ''}</h3>${qHTML}</div>`;
@@ -1248,6 +1284,7 @@ function renderSkillTabHTML(unit, key, data, done) {
 }
 
 function bindSkillTab(el, unit, key, data, ctx) {
+  bindVocabMarks(el, unit.lesson.vocabulary?.cards || [], levelOf(unit.id));
   const st = rlState(unit, key);
   const qs = rlQuestions(data);
   const blocks = rlBlocks(data);
