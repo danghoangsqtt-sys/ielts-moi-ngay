@@ -2,6 +2,13 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.88.0 · 2026-12-14
+- **Bậc thang quanh làng (`js/pet-world-terrain.js`, `js/pet-world-art.js`)**: thay đồi thoải bằng 4 bậc thang có vách đất sọc tầng, viền cỏ trên mép và cầu thang gỗ ở 3 lối ra. Vùng đi lại vẫn phẳng nên nhân vật, vật nuôi, NPC đứng như cũ.
+- **Đường đất mép mềm**: các con đường vẽ lên một tấm nền chung, có viền đất ẩm, vệt sáng giữa đường và sỏi nhỏ; ngã tư liền mạch, hết nhấp nháy do các khối đường chồng nhau.
+- **Cỏ cao lá thật**: mỗi bụi là 9 lá thon, gốc sẫm ngọn sáng, mọc dày thành bãi; vẫn lay theo gió và rạp khi đi qua. Cả bãi vẽ một lần (InstancedMesh).
+- Ban đêm, đường, bậc thang, cỏ và mảng đất dưới bãi cỏ cùng tối lại. Mây dời ra chân trời để không che làng. Tên trong app đổi thành "Thảo Nguyên 3D".
+- Kiểm thử: `tests/phase30.mjs` mục 11.
+
 ## 1.87.0 · 2026-12-14
 - **Thảo Nguyên 3D, bước 1 (`js/pet-world.js`, `js/pet-world-3d-models.js`)**: góc máy hẹp 36° và lùi xa nên cảnh trông như sa bàn thu nhỏ, ít méo; góc "Rộng" gần hơn để nhân vật to rõ.
 - Nhân vật, linh thú, gia súc và cây ăn trái đổi sang chất liệu hoạt hình: bóng 3 nấc, viền sáng quanh mép, bề mặt bo tròn.

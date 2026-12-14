@@ -1,5 +1,5 @@
 // Thảo Nguyên Linh Thú HD-2.5D Màn Hình Dọc (Phase 27A · v1.78.0)
-// Phong cách Pokopia × Pokémon 3D: Địa hình bậc thang Three.js + Nhân vật & Linh Thú 2.5D chạy theo sau
+// Thảo Nguyên 3D: làng phẳng giữa bậc thang vách đất, nhân vật & Linh Thú 3D chạy theo sau (v1.87.0)
 // + 3 khu Bụi Cỏ Hoang Dã (Tall Grass) + Chiến đấu Solo 2.5D qua câu hỏi IELTS (tối ưu 1 tay màn dọc).
 import * as THREE from '../vendor/three/three.module.min.js';
 import { getMeta, setMeta } from './db.js';
@@ -25,8 +25,8 @@ import {
   animalIsAdult, feedAnimal, collectProduct, treatAnimal, butcherAnimal, buyAnimal, animalTodo,
 } from './pet-farm-core.js';
 import {
-  makeTallGrassTex, makeCropTextures, createGrassField, populateKayKitWorld,
-  makeStonePathTex, populateStargladeDecor,
+  makeCropTextures, createBladeField, populateKayKitWorld,
+  createTerraces, createPathOverlay, populateStargladeDecor,
   createMeadowGround, makeSoftPatchTex, PVP_GATE,
   FARM_FIELD, COOK_SPOT, RANCH_PEN, PIG_FIELD, WORLD_BOUNDS, farmPlotPos,
   ORCHARD_SPOTS, COOP, PASTURE,
@@ -204,38 +204,35 @@ function makeBillboardActor(imgUrl, size, shadowTex, { pixelArt = false, fallbac
   };
 }
 
-// Dựng thế giới Thảo Nguyên 3D bậc thang phong cách Pokopia
-function buildPokopiaWorld(scene, makeSign = makeSignSprite) {
+// Dựng thế giới Thảo Nguyên 3D: làng phẳng giữa các bậc thang vách đất
+function buildMeadowWorld(scene, makeSign = makeSignSprite) {
   const obstacles = []; // { x, z, r }
   const grassTufts = []; // v1.83.0: các khối cỏ gộp { mesh, uniforms }
   const waterMeshes = [];
+  const padMats = []; // v1.87.0: mảng đất mép mềm tối lại ban đêm
 
   // 1. Đồng cỏ trải tới chân trời (v1.81.0): làng phẳng, ngoài làng đồi thoải, sương che phần xa
   const meadow = createMeadowGround('day');
   scene.add(meadow.mesh);
   const groundMat = meadow.mat;
 
-  // 2. Đường lát gạch đá cổ có viền sáng dẫn hướng (Starglade Cobble Path)
-  const pathMat = new THREE.MeshLambertMaterial({ map: makeStonePathTex('day') });
-  // v1.83.1: mỗi đoạn đường cao hơn đoạn trước 6 mm. Trước đây mọi đoạn có mặt trên cùng độ cao 0.06 m
-  // nên ở chỗ giao nhau (ngã tư quảng trường) 2 mặt tranh nhau hiện → đường nhấp nháy khi camera di chuyển.
-  let pathLevel = 0;
-  const addPath = (x, z, w, d) => {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.08, d), pathMat);
-    m.position.set(x, 0.02 + pathLevel * 0.006, z);
-    pathLevel++;
-    m.receiveShadow = true;
-    scene.add(m);
-  };
-  addPath(0, 2, 4.4, 22);       // trục Bắc-Nam trung tâm
-  addPath(0, -3.2, 22, 2.6);    // trục ngang trước Trạm nối về 2 bãi cỏ (không cắt ngang bụi cỏ)
-  addPath(0, 4.8, 17, 2.8);     // trục ngang nối Hồ Nước ↔ đường Đông
-  addPath(0, -11.5, 3.4, 5.5);  // lối lên Đỉnh Bão Tố
-  // v1.82.0: đường lớn sang 2 vùng mới
-  addPath(16.8, 4.8, 16.8, 2.8);                    // Đông → Nông Trại Nắng
-  addPath(-20.5, -3.2, 19, 2.6);                    // Tây → Trang Trại Heo
-  addPath(RANCH_PEN.x, -0.5, 2.6, 3.2);             // nhánh xuống cổng chuồng heo
-  addPath(PIG_FIELD.x, -6.9, 2.4, 4.6);             // nhánh lên Đồi Heo Rừng
+  // 1b. v1.87.0: bậc thang vách đất bao quanh làng (thay đồi thoải) + cầu thang gỗ ở 3 lối ra
+  const terraces = createTerraces('day');
+  scene.add(terraces.group);
+
+  // 2. v1.87.0: đường đất mép mềm vẽ lên 1 tấm nền (trước: 8 khối hộp lát đá chồng nhau ở ngã tư → nhấp nháy)
+  const PATHS = [
+    { x: 0, z: 2, w: 4.4, d: 22 },          // trục Bắc-Nam trung tâm
+    { x: 0, z: -3.2, w: 22, d: 2.6 },       // trục ngang trước Trạm nối về 2 bãi cỏ (không cắt ngang bụi cỏ)
+    { x: 0, z: 4.8, w: 17, d: 2.8 },        // trục ngang nối Hồ Nước ↔ đường Đông
+    { x: 0, z: -11.5, w: 3.4, d: 5.5 },     // lối lên Đỉnh Bão Tố
+    { x: 16.8, z: 4.8, w: 16.8, d: 2.8 },   // Đông → Nông Trại Nắng
+    { x: -20.5, z: -3.2, w: 19, d: 2.6 },   // Tây → Trang Trại Heo
+    { x: RANCH_PEN.x, z: -0.5, w: 2.6, d: 3.2 }, // nhánh xuống cổng chuồng heo
+    { x: PIG_FIELD.x, z: -6.9, w: 2.4, d: 4.6 }, // nhánh lên Đồi Heo Rừng
+  ];
+  const paths = createPathOverlay(PATHS, 'day');
+  scene.add(paths.mesh);
 
   // 3. Vòng đá cổ ngữ quảng trường + tinh thể lục giác phát sáng + đom đóm Starglade
   const sgDecor = populateStargladeDecor(scene, obstacles);
@@ -357,6 +354,7 @@ function buildPokopiaWorld(scene, makeSign = makeSignSprite) {
     new THREE.PlaneGeometry(RANCH_PEN.hw * 2.3, RANCH_PEN.hd * 2.4),
     new THREE.MeshLambertMaterial({ map: makeSoftPatchTex('#a98157'), transparent: true, depthWrite: false }),
   );
+  padMats.push(penGround.material);
   penGround.rotation.x = -Math.PI / 2;
   penGround.position.set(RANCH_PEN.x, 0.03, RANCH_PEN.z);
   scene.add(penGround);
@@ -364,6 +362,7 @@ function buildPokopiaWorld(scene, makeSign = makeSignSprite) {
     new THREE.CircleGeometry(PIG_FIELD.r * 1.25, 40),
     new THREE.MeshLambertMaterial({ map: makeSoftPatchTex('#9bb35a'), transparent: true, depthWrite: false }),
   );
+  padMats.push(fieldGround.material);
   fieldGround.rotation.x = -Math.PI / 2;
   fieldGround.position.set(PIG_FIELD.x, 0.03, PIG_FIELD.z);
   scene.add(fieldGround);
@@ -387,23 +386,22 @@ function buildPokopiaWorld(scene, makeSign = makeSignSprite) {
       new THREE.PlaneGeometry(zDef.hw * 2.5, zDef.hd * 2.5),
       new THREE.MeshLambertMaterial({ map: makeSoftPatchTex(padHex), transparent: true, depthWrite: false }),
     );
+    padMats.push(pad.material);
     pad.rotation.x = -Math.PI / 2;
     pad.position.set(zDef.x, 0.03, zDef.z);
     scene.add(pad);
 
-    const gTex = makeTallGrassTex(zDef.id);
     let seed = zDef.id.length * 977 + 13;
     const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
     const tufts = [];
-    for (let i = 0; i < 90 && tufts.length < 30; i++) {
+    for (let i = 0; i < 260 && tufts.length < 72; i++) {
       const ux = rnd() * 2 - 1;
       const uz = rnd() * 2 - 1;
       if (ux * ux + uz * uz > 1) continue; // hình bầu dục, mép không thẳng
-      const sc = 0.8 + rnd() * 0.45;
-      tufts.push({ x: zDef.x + ux * (zDef.hw - 0.3), z: zDef.z + uz * (zDef.hd - 0.3), w: 1.7 * sc, h: 1.28 * sc, ry: rnd() * Math.PI });
+      tufts.push({ x: zDef.x + ux * (zDef.hw - 0.2), z: zDef.z + uz * (zDef.hd - 0.2), s: 0.85 + rnd() * 0.4, ry: rnd() * Math.PI * 2 });
     }
-    // v1.83.0: cả bãi cỏ là 1 khối, gió lay trong shader (trước đây 60 mesh rung từng cái trên CPU)
-    const field = createGrassField(gTex, tufts);
+    // v1.87.0: bụi cỏ lá thật, cả bãi 1 InstancedMesh; gió lay & rạp cỏ trong shader như trước
+    const field = createBladeField(zDef.id, tufts);
     scene.add(field.mesh);
     grassTufts.push(field);
     const zSign = makeSign(`${zDef.em} ${zDef.name}`, '#ffffff', zDef.color, '#0f172a');
@@ -411,7 +409,7 @@ function buildPokopiaWorld(scene, makeSign = makeSignSprite) {
     scene.add(zSign);
   }
 
-  return { obstacles, grassTufts, waterMeshes, plotVisuals, groundMat, pathMat, sgDecor, meadow };
+  return { obstacles, grassTufts, waterMeshes, plotVisuals, groundMat, paths, terraces, padMats, sgDecor, meadow };
 }
 
 // ============================================================
@@ -551,7 +549,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   // Biển tên: cỡ cố định trên màn hình, chỉ hiện ở gần nhân vật và không đè nhau (updateLabels)
   const labels = [];
   const makeLabel = (...a) => { const sp = makeSignSprite(...a); labels.push(sp); return sp; };
-  const { obstacles, grassTufts, waterMeshes, plotVisuals, pathMat, sgDecor, meadow } = buildPokopiaWorld(scene, makeLabel);
+  const { obstacles, grassTufts, waterMeshes, plotVisuals, paths, terraces, padMats, sgDecor, meadow } = buildMeadowWorld(scene, makeLabel);
   const STAGE_SCALE = [0.46, 0.7, 0.92, 1.08];
   const syncPlots3d = (now = Date.now()) => {
     for (let i = 0; i < plotVisuals.length; i++) {
@@ -1557,8 +1555,10 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     sun.color.setHex(isSg ? 0xa5f3fc : DAY.sun);
     sun.intensity = isSg ? 0.85 : DAY.sunI;
     meadow.retexture(mode);
-    pathMat.map = makeStonePathTex(mode);
-    pathMat.needsUpdate = true;
+    paths.retexture(mode);
+    terraces.retexture(mode);
+    for (const g of grassTufts) g.setMode?.(mode);
+    for (const pm of padMats) pm.color.setHex(isSg ? 0x3a4e58 : 0xffffff);
     sgDecor?.setMode(mode);
   };
   const themeBtn = root.querySelector('#pwThemeBtn');
@@ -2282,7 +2282,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     const wt = now * 0.003;
     for (const cl of clouds) {
       cl.mesh.position.x += cl.spd * dt;
-      if (cl.mesh.position.x > 50) cl.mesh.position.x = -50;
+      if (cl.mesh.position.x > 80) cl.mesh.position.x = -80;
     }
     const phx = heroActor.group.position.x;
     const phz = heroActor.group.position.z;

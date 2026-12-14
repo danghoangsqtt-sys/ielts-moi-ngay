@@ -332,6 +332,13 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - **Ánh sáng & trời**: phía đất của ánh sáng bán cầu ngả xanh lam-lục (bóng có màu, không xám); vòm trời chuyển màu từ đỉnh xuống chân trời, khớp màu sương, đổi theo ngày/đêm Starglade.
 - Không đổi dữ liệu người học. Phân tích đầy đủ và các bước tiếp theo: `docs/brainstorm/session-2026-12-14-meadow-3d.md`.
 
+### 4.37 Thảo Nguyên 3D bước 2: bậc thang vách đất, đường đất, cỏ lá thật (v1.88.0)
+- **Địa hình** (`js/pet-world-terrain.js`, thuần JS): vùng đi lại (`WORLD_BOUNDS`) vẫn phẳng y = 0; bên ngoài là 4 bậc thang cao 2,2 m mỗi bậc, mép lượn sóng, vách đất sọc tầng có viền cỏ, cầu thang gỗ ở 3 lối ra Bắc · Đông · Tây (trang trí, không đi lên được). Rừng bao quanh mọc trên mặt bậc (`meadowHeight`). Mỗi bậc 2 lệnh vẽ.
+- **Đường đi**: 8 đoạn đường vẽ lên một tấm nền chung (canvas 1024×512): viền đất ẩm răng cưa, lòng đường sáng giữa, sỏi nhỏ. Thay 8 khối hộp lát đá; ngã tư liền mạch, không còn tranh mặt.
+- **Cỏ cao**: mỗi bụi 9 lá thon gốc sẫm ngọn sáng, cả bãi là 1 `InstancedMesh` 72 bụi; gió lay và rạp theo bước chân trong shader như trước. Bãi Đỉnh Bão Tố cỏ vàng úa, Rừng xanh rêu.
+- **Ngày/đêm**: đường, bậc thang, cỏ lá và mảng đất dưới bãi cỏ đều tối & ngả lam khi chuyển Starglade.
+- Mây dời ra chân trời phía Bắc (máy quay mới cao hơn mây nên trước đó mây che làng). Nút ở tab Trò chơi đổi thành "Vào Thảo Nguyên 3D".
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

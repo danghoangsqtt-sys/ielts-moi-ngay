@@ -158,7 +158,7 @@ ok(art.includes('export const ORCHARD_SPOTS') && art.includes('export const COOP
 ok(world.includes("rollPests(farmMeta, Date.now())") && world.includes('ranchDaily(farmMeta, dstr())'), 'Mở bản đồ thì tung sâu & khám sức khỏe');
 for (const t of ["'Bắt sâu'", "'Hái quả'", "'Tưới cây'", "'Chữa bệnh'", "Xuất chuồng", "data-rtab"]) ok(world.includes(t), `Giao diện có ${t}`);
 ok(read('js/pet-world-3d-models.js').includes('export function createChicken3D') && read('js/pet-world-3d-models.js').includes('export function createCow3D'), 'Có mô hình gà & bò');
-ok(read('js/balance.js').includes("'1.87.0'") && read('sw.js').includes("'ielts-v141'"), 'Phiên bản 1.86.0 / v139');
+ok(read('js/balance.js').includes("'1.88.0'") && read('sw.js').includes("'ielts-v142'"), 'Phiên bản 1.86.0 / v139');
 
 console.log('9. Từ điển trên điện thoại (v1.86.0)');
 {
@@ -183,6 +183,26 @@ console.log('10. Thảo Nguyên 3D bước 1: góc máy, toon, trời (v1.87.0)'
   ok(world.includes('hemiGround: 0x5a8a78'), 'Bóng ngả xanh lam-lục');
   ok(models.includes('const mat = toonMat;') && models.includes('MeshToonMaterial') && !models.includes('MeshStandardMaterial'), 'Nhân vật & linh thú dùng chất liệu toon');
   ok(models.includes("customProgramCacheKey = () => 'pw-toon-rim'"), 'Viền sáng dùng chung 1 chương trình shader');
+}
+
+console.log('11. Thảo Nguyên 3D bước 2: bậc thang, đường đất, cỏ lá thật (v1.88.0)');
+{
+  const world = read('js/pet-world.js');
+  const art = read('js/pet-world-art.js');
+  const { meadowHeight, terraceLevel, TERRACE_H } = await import('../js/pet-world-terrain.js');
+  const WORLD_BOUNDS = { minX: -40, maxX: 40, minZ: -22, maxZ: 14 };
+  ok(art.includes('WORLD_BOUNDS = Object.freeze({ minX: -40, maxX: 40, minZ: -22, maxZ: 14 })'), 'Giới hạn đi lại không đổi');
+  ok(read('sw.js').includes('./js/pet-world-terrain.js'), 'sw.js lưu offline pet-world-terrain.js');
+  // Cả vùng đi lại phẳng (y = 0): nhân vật, NPC, vật nuôi vẫn đứng trên mặt đất
+  let flat = true;
+  for (let x = WORLD_BOUNDS.minX; x <= WORLD_BOUNDS.maxX; x += 2) for (let z = WORLD_BOUNDS.minZ; z <= WORLD_BOUNDS.maxZ; z += 2) if (meadowHeight(x, z) !== 0) flat = false;
+  ok(flat, 'Vùng đi lại hoàn toàn phẳng');
+  ok(terraceLevel(0, -80) >= 3 && meadowHeight(0, -80) === terraceLevel(0, -80) * TERRACE_H, 'Ngoài xa là bậc cao, chiều cao theo bậc');
+  ok(terraceLevel(60, 0) >= 1 && terraceLevel(-60, 0) >= 1, 'Bậc thang bao cả Đông lẫn Tây');
+  ok(art.includes('export function createTerraces') && world.includes('createTerraces(\'day\')'), 'Có bậc thang vách đất & cầu thang');
+  ok(art.includes('new THREE.InstancedMesh(geo, mat, tufts.length)') && art.includes("'pw-blade'"), 'Cỏ lá thật 1 InstancedMesh mỗi bãi');
+  ok(world.includes('g.setMode?.(mode)') && world.includes('paths.retexture(mode)') && world.includes('terraces.retexture(mode)'), 'Ngày/đêm đổi cả đường, bậc thang, cỏ');
+  ok(!world.includes('buildPokopiaWorld'), 'Đổi tên hàm dựng cảnh');
 }
 
 console.log(`\nPhase 30: ${pass} đạt, ${fail} lỗi`);

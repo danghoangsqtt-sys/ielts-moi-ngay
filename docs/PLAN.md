@@ -11,6 +11,7 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 6. Gộp vào `main`. Vercel tự triển khai.
 
 ## Đã xong
+- [x] v1.88.0 Thảo Nguyên 3D bước 2: bậc thang vách đất + cầu thang quanh làng (`js/pet-world-terrain.js`), đường đất mép mềm vẽ lên 1 tấm nền, cỏ cao lá thật (InstancedMesh), ngày/đêm đồng bộ, mây dời ra chân trời. Kiểm thử `tests/phase30.mjs` mục 11. **Tiếp theo (bước 3):** viền đen mảnh cho nhân vật & linh thú, mắt to vẽ canvas, bóng tròn giả.
 - [x] v1.87.0 Thảo Nguyên 3D bước 1 (`docs/brainstorm/session-2026-12-14-meadow-3d.md`): góc máy sa bàn 36°, chất liệu toon 3 nấc + viền sáng cho nhân vật & linh thú, bóng ngả màu, vòm trời chuyển màu. Kiểm thử `tests/phase30.mjs` mục 10. **Tiếp theo (bước 2):** địa hình bậc thang có vách đất & cầu thang, tấm nền trộn màu thay đường đá dạng hộp, cỏ cao dạng lá thật vẽ bằng `InstancedMesh`.
 - [x] v1.86.0 Từ điển trên điện thoại không còn bị bàn phím che: màn hình tra từ riêng bám mép bàn phím, thu gọn thành thanh tra; mở thẳng từ lối tắt app hoặc Chia sẻ chữ từ app khác.
 - [x] v1.85.0 Nông trại kiểu game thật: 10 cây ruộng + 3 cây ăn trái, tưới hằng ngày, sâu bọ, chuồng gà & đồng cỏ bò, sức khỏe vật nuôi (chữa bằng câu từ vựng), xuất chuồng lấy thịt, bếp 17 món. Kiểm thử `tests/phase30.mjs`.

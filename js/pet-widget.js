@@ -398,7 +398,7 @@ export async function mountPetHabitatCard(mountEl, ctx) {
     mountEl.querySelector('#petBgQuick').onclick = openDet;
     mountEl.querySelector('#petWorldBtn') && (mountEl.querySelector('#petWorldBtn').onclick = () => {
       if (ctx.onOpenPetWorld) ctx.onOpenPetWorld();
-      else go('games', 'petworld', 'Thảo Nguyên Linh Thú 2.5D');
+      else go('games', 'petworld', 'Thảo Nguyên Linh Thú 3D');
     });
     mountEl.querySelector('#petPvpBtn').onclick = () => {
       if (ctx.onOpenPvp) ctx.onOpenPvp();
