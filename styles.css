@@ -2292,42 +2292,53 @@ body.dh-curtain-on nav.tabs { filter: blur(18px); }
 }
 .top-pill.dict.is-locked span::before { content: "🔒 "; }
 
-/* Từ điển nổi gọn nhẹ (Floating Non-blocking) — KHÔNG che bài học / màn hình game phía sau */
+/* v1.93.0: Máy tính bảng & máy tính — Từ điển là bảng cạnh phải, cao trọn màn hình, nền đặc, cuộn trong khung.
+   Bản cũ (khung nổi 380px, nền trong suốt, không cuộn) làm chữ tràn đè lên trang phía sau nên rất khó đọc.
+   Phần trang bên trái vẫn bấm được; top/height bám visualViewport (--dict-top/--dict-vh) nên không bị bàn phím che. */
 .dict-overlay.dict-floating {
   position: fixed !important;
-  inset: auto 14px 72px auto !important;
-  width: min(380px, calc(100vw - 24px)) !important;
-  height: auto !important;
-  max-height: 54dvh !important;
-  background: transparent !important;
+  inset: calc(var(--dict-top, 0px) + 12px) 12px auto auto !important;
+  width: min(480px, 48vw) !important;
+  height: calc(var(--dict-vh, 100dvh) - 24px) !important;
+  max-height: none !important;
+  background: var(--bg-2) !important;
   backdrop-filter: none !important;
-  pointer-events: none !important;
+  pointer-events: auto !important;
   padding: 0 !important;
-  display: block !important;
+  display: flex !important;
+  overflow: hidden !important;
+  border: 1.5px solid #93c5fd;
+  border-radius: 18px;
+  box-shadow: 0 18px 48px rgba(15, 23, 42, .26);
   z-index: 140 !important;
 }
 .dict-overlay.dict-floating .dict-shell {
-  pointer-events: auto !important;
   width: 100% !important;
-  max-height: 54dvh !important;
-  border-radius: 18px !important;
-  border: 1.5px solid #93c5fd !important;
-  box-shadow: 0 14px 40px rgba(15, 23, 42, .24) !important;
+  max-width: none !important;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 16px 18px;
+  gap: 12px;
 }
+.dict-overlay.dict-floating .dict-top { padding: 0 0 8px; }
+.dict-overlay.dict-floating .dict-search input { font-size: 16px; padding: 8px 4px; }
+.dict-overlay.dict-floating .wp-x { width: 40px; height: 40px; flex: none; }
+.dict-overlay.dict-floating .dict-word { font-size: 1.6rem; }
+.dict-overlay.dict-floating .dict-mean { font-size: 1.08rem; line-height: 1.4; }
 .dict-overlay.dict-floating.is-minimized .dict-bar,
 .dict-overlay.dict-floating.is-minimized .dict-help-box,
 .dict-overlay.dict-floating.is-minimized .dict-body {
   display: none !important;
 }
-@media (max-width: 679px) {
-  .dict-overlay.dict-floating {
-    left: 10px !important;
-    right: 10px !important;
-    bottom: 66px !important;
-    width: auto !important;
-    max-height: 44dvh !important;
-  }
-  .dict-overlay.dict-floating .dict-shell { max-height: 44dvh !important; }
+/* Thu gọn (–): chỉ còn thanh tra từ ở góc trên phải */
+.dict-overlay.dict-floating.is-minimized { height: auto !important; }
+.dict-overlay.dict-floating.is-minimized .dict-shell { height: auto; overflow: visible; padding: 8px 10px; }
+.dict-overlay.dict-floating.is-minimized .dict-top { padding: 0; }
+/* Màn rộng: bảng rộng hơn cho dễ đọc */
+@media (min-width: 1280px) {
+  .dict-overlay.dict-floating { width: 540px !important; }
 }
 
 /* v1.86.0: Điện thoại — Từ điển toàn màn hình, đáy bám mép trên bàn phím (--dict-vh/--dict-top đo từ visualViewport) */
@@ -2340,6 +2351,10 @@ body.dh-curtain-on nav.tabs { filter: blur(18px); }
     background: var(--bg-2) !important;
     pointer-events: auto !important;
     overflow: hidden !important;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    display: block !important;
     z-index: 140 !important;
   }
   .dict-overlay.dict-full .dict-shell {
