@@ -4,14 +4,44 @@
 // ============================================================
 import * as THREE from '../vendor/three/three.module.min.js';
 
-const mat = (color, opts = {}) => new THREE.MeshStandardMaterial({
-  color,
-  roughness: opts.roughness ?? 0.62,
-  metalness: opts.metalness ?? 0.08,
-  emissive: opts.emissive ?? 0x000000,
-  emissiveIntensity: opts.emissiveIntensity ?? 0,
-  flatShading: opts.flat ?? true,
-});
+// v1.87.0: chất liệu hoạt hình (toon) thay cho Standard góc cạnh.
+// Đổ bóng 3 nấc + viền sáng quanh mép (rim light) để nhân vật nổi khỏi nền cỏ.
+// Toon rẻ hơn Standard trên điện thoại (không tính PBR). roughness/metalness cũ được bỏ qua.
+let toonRamp = null;
+function getToonRamp() {
+  if (toonRamp) return toonRamp;
+  // 3 nấc: bóng (ngả lạnh nhờ ánh sáng bán cầu) · trung gian · sáng
+  const data = new Uint8Array([110, 110, 110, 255, 190, 190, 190, 255, 255, 255, 255, 255]);
+  toonRamp = new THREE.DataTexture(data, 3, 1, THREE.RGBAFormat);
+  toonRamp.minFilter = THREE.NearestFilter;
+  toonRamp.magFilter = THREE.NearestFilter;
+  toonRamp.generateMipmaps = false;
+  toonRamp.needsUpdate = true;
+  return toonRamp;
+}
+const RIM_COLOR = new THREE.Color(0xfff3d6);
+function addRim(sh) {
+  sh.uniforms.uRimColor = { value: RIM_COLOR };
+  sh.fragmentShader = 'uniform vec3 uRimColor;\n' + sh.fragmentShader.replace(
+    '#include <opaque_fragment>',
+    `float pwRim = 1.0 - max(dot(normalize(normal), normalize(vViewPosition)), 0.0);
+    outgoingLight += uRimColor * smoothstep(0.55, 0.95, pwRim) * 0.32;
+    #include <opaque_fragment>`,
+  );
+}
+export function toonMat(color, opts = {}) {
+  const m = new THREE.MeshToonMaterial({
+    color,
+    gradientMap: getToonRamp(),
+    emissive: opts.emissive ?? 0x000000,
+    emissiveIntensity: opts.emissiveIntensity ?? 0,
+    flatShading: opts.flat ?? false,
+  });
+  m.onBeforeCompile = addRim;
+  m.customProgramCacheKey = () => 'pw-toon-rim';
+  return m;
+}
+const mat = toonMat;
 
 function addShadow(obj) {
   obj.traverse((c) => {

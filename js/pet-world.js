@@ -508,12 +508,33 @@ export async function mountPetWorld(hostEl, ctx = {}) {
 
   const scene = new THREE.Scene();
   // v1.81.0: nền trời = màu sương ở chân trời, sương bắt đầu gần hơn để đồng cỏ tan dần vào xa (không lộ mép)
-  const DAY = { sky: 0xcfe7ef, fog: 0xcfe7ef, hemiSky: 0xeaf6ff, hemiGround: 0x4f7a34, hemiI: 0.95, sun: 0xffe7c2, sunI: 1.45 };
+  // v1.87.0: bóng ngả xanh lam-lục (hemiGround) thay vì xám, trời chuyển màu từ đỉnh xuống chân trời
+  const DAY = { sky: 0xcfe7ef, skyTop: 0x7fbfe8, fog: 0xd6ecef, hemiSky: 0xeaf6ff, hemiGround: 0x5a8a78, hemiI: 1.0, sun: 0xffe7c2, sunI: 1.45 };
+  const SG = { sky: 0x0b1924, skyTop: 0x050c14, fog: 0x0d212e };
   scene.background = new THREE.Color(DAY.sky);
-  scene.fog = new THREE.Fog(DAY.fog, 34, 82);
+  // Máy quay xa hơn ~1,55 lần → sương cũng lùi ra tương ứng
+  scene.fog = new THREE.Fog(DAY.fog, 50, 112);
 
-  const camera = new THREE.PerspectiveCamera(54, 9 / 16, 1.0, 140); // near 1 m: tăng độ chính xác chiều sâu, bớt nhấp nháy mặt phẳng sát nhau
-  camera.position.set(0, 21.5, 24);
+  // v1.87.0: góc nhìn hẹp 36° (trước 54°), máy lùi xa: cảnh như sa bàn thu nhỏ, vật xa gần ít méo
+  const CAM_FOV = 36;
+  const CAM_K = Math.tan(THREE.MathUtils.degToRad(27)) / Math.tan(THREE.MathUtils.degToRad(CAM_FOV / 2));
+  const camera = new THREE.PerspectiveCamera(CAM_FOV, 9 / 16, 1.5, 190); // near 1,5 m: tăng độ chính xác chiều sâu, bớt nhấp nháy mặt phẳng sát nhau
+  camera.position.set(0, 21.5 * CAM_K, 24 * CAM_K);
+
+  // Vòm trời chuyển màu: 1 lệnh vẽ, không nhận sương, đi theo máy quay
+  const skyUniforms = { uTop: { value: new THREE.Color(DAY.skyTop) }, uHorizon: { value: new THREE.Color(DAY.fog) } };
+  const skyDome = new THREE.Mesh(
+    new THREE.SphereGeometry(160, 24, 12),
+    new THREE.ShaderMaterial({
+      uniforms: skyUniforms,
+      side: THREE.BackSide, depthWrite: false, fog: false,
+      vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'uniform vec3 uTop; uniform vec3 uHorizon; varying vec3 vP; void main(){ float h = clamp(normalize(vP).y, 0.0, 1.0); gl_FragColor = vec4(mix(uHorizon, uTop, pow(h, 0.6)), 1.0); }',
+    }),
+  );
+  skyDome.renderOrder = -1;
+  skyDome.frustumCulled = false;
+  scene.add(skyDome);
 
   const hemi = new THREE.HemisphereLight(DAY.hemiSky, DAY.hemiGround, DAY.hemiI);
   scene.add(hemi);
@@ -1526,8 +1547,10 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   const applyWorldTheme = (mode) => {
     worldMode = mode;
     const isSg = mode === 'starglade';
-    scene.background.setHex(isSg ? 0x0b1924 : DAY.sky);
-    scene.fog.color.setHex(isSg ? 0x0d212e : DAY.fog);
+    scene.background.setHex(isSg ? SG.sky : DAY.sky);
+    scene.fog.color.setHex(isSg ? SG.fog : DAY.fog);
+    skyUniforms.uTop.value.setHex(isSg ? SG.skyTop : DAY.skyTop);
+    skyUniforms.uHorizon.value.setHex(isSg ? SG.fog : DAY.fog);
     hemi.color.setHex(isSg ? 0x67e8f9 : DAY.hemiSky);
     hemi.groundColor.setHex(isSg ? 0x0f292e : DAY.hemiGround);
     hemi.intensity = isSg ? 0.78 : DAY.hemiI;
@@ -1551,9 +1574,9 @@ export async function mountPetWorld(hostEl, ctx = {}) {
 
   // Chế độ góc nhìn Camera (Rộng / Toàn cảnh / Cận cảnh) tối ưu cho màn hình dọc 9:16
   const CAM_PRESETS = [
-    { label: '🔭 Rộng',      y: 21.5, dz: 18.8, lookZ: 2.2 },
-    { label: '🔭 Toàn cảnh', y: 27.5, dz: 23.5, lookZ: 2.0 },
-    { label: '🔭 Cận cảnh',  y: 13.8, dz: 11.4, lookZ: 1.6 },
+    { label: '🔭 Rộng',      y: 17.5 * CAM_K, dz: 15.4 * CAM_K, lookZ: 2.0 }, // v1.87.0: gần hơn, nhân vật to rõ như sa bàn
+    { label: '🔭 Toàn cảnh', y: 27.5 * CAM_K, dz: 23.5 * CAM_K, lookZ: 2.0 },
+    { label: '🔭 Cận cảnh',  y: 13.8 * CAM_K, dz: 11.4 * CAM_K, lookZ: 1.6 },
   ];
   let camIdx = 0;
   const camBtn = root.querySelector('#pwCamBtn');
@@ -1580,7 +1603,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   let traveling = false;
   // v1.84.0: đang ở trong nhà → { def, house, bounds, obstacles, spots, exit, dispose }
   let indoor = null;
-  const INDOOR_CAM = { y: 10.5, dz: 9.6, lookZ: 1.3 };
+  const INDOOR_CAM = { y: 10.5 * CAM_K, dz: 9.6 * CAM_K, lookZ: 1.3 };
   async function enterHouse(h) {
     if (inBattle || traveling || indoor) return;
     traveling = true;
@@ -2321,6 +2344,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     camera.position.z += (camTz - camera.position.z) * Math.min(1, dt * 6);
     camera.position.y += (cp.y - camera.position.y) * Math.min(1, dt * 6);
     camera.lookAt(camera.position.x, 0.5, heroActor.group.position.z - cp.lookZ);
+    skyDome.position.set(camera.position.x, 0, camera.position.z);
 
     if (now - plotSyncAt > 3000) { plotSyncAt = now; syncPlots3d(); syncOrchard(); }
     if (!inBattle && now - ctxCheckAt > 220) {

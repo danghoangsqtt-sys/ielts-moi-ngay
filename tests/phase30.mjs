@@ -158,7 +158,7 @@ ok(art.includes('export const ORCHARD_SPOTS') && art.includes('export const COOP
 ok(world.includes("rollPests(farmMeta, Date.now())") && world.includes('ranchDaily(farmMeta, dstr())'), 'Mở bản đồ thì tung sâu & khám sức khỏe');
 for (const t of ["'Bắt sâu'", "'Hái quả'", "'Tưới cây'", "'Chữa bệnh'", "Xuất chuồng", "data-rtab"]) ok(world.includes(t), `Giao diện có ${t}`);
 ok(read('js/pet-world-3d-models.js').includes('export function createChicken3D') && read('js/pet-world-3d-models.js').includes('export function createCow3D'), 'Có mô hình gà & bò');
-ok(read('js/balance.js').includes("'1.86.0'") && read('sw.js').includes("'ielts-v140'"), 'Phiên bản 1.86.0 / v139');
+ok(read('js/balance.js').includes("'1.87.0'") && read('sw.js').includes("'ielts-v141'"), 'Phiên bản 1.86.0 / v139');
 
 console.log('9. Từ điển trên điện thoại (v1.86.0)');
 {
@@ -172,6 +172,17 @@ console.log('9. Từ điển trên điện thoại (v1.86.0)');
   ok(dict.includes('input.blur()') && dict.includes('if (!curQuery) setTimeout(() => input.focus()'), 'Tra xong hạ bàn phím · mở kèm từ không bật bàn phím');
   ok(man.shortcuts.some((s) => s.url === './?dict=1') && man.share_target?.params?.text === 'q', 'Lối tắt Tra từ điển & nhận chữ chia sẻ');
   ok(app.includes('function sharedDictQuery') && app.includes("qs.get('dict') === '1'"), 'App mở thẳng Từ điển từ lối tắt / chia sẻ');
+}
+
+console.log('10. Thảo Nguyên 3D bước 1: góc máy, toon, trời (v1.87.0)');
+{
+  const world = read('js/pet-world.js');
+  const models = read('js/pet-world-3d-models.js');
+  ok(world.includes('const CAM_FOV = 36;') && world.includes('* CAM_K'), 'Góc nhìn hẹp 36° và máy lùi theo CAM_K');
+  ok(world.includes('skyDome') && world.includes('skyUniforms.uTop.value.setHex'), 'Vòm trời chuyển màu, đổi theo ngày/đêm');
+  ok(world.includes('hemiGround: 0x5a8a78'), 'Bóng ngả xanh lam-lục');
+  ok(models.includes('const mat = toonMat;') && models.includes('MeshToonMaterial') && !models.includes('MeshStandardMaterial'), 'Nhân vật & linh thú dùng chất liệu toon');
+  ok(models.includes("customProgramCacheKey = () => 'pw-toon-rim'"), 'Viền sáng dùng chung 1 chương trình shader');
 }
 
 console.log(`\nPhase 30: ${pass} đạt, ${fail} lỗi`);

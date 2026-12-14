@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.87.0 · 2026-12-14
+- **Thảo Nguyên 3D, bước 1 (`js/pet-world.js`, `js/pet-world-3d-models.js`)**: góc máy hẹp 36° và lùi xa nên cảnh trông như sa bàn thu nhỏ, ít méo; góc "Rộng" gần hơn để nhân vật to rõ.
+- Nhân vật, linh thú, gia súc và cây ăn trái đổi sang chất liệu hoạt hình: bóng 3 nấc, viền sáng quanh mép, bề mặt bo tròn.
+- Bóng ngả xanh lam-lục thay vì xám; bầu trời chuyển màu từ xanh đậm trên đỉnh xuống màu sương ở chân trời, ban đêm đổi theo.
+- Kiểm thử: `tests/phase30.mjs` mục 10.
+
 ## 1.86.0 · 2026-12-13
 - **Từ điển trên điện thoại (`js/dict.js`, `styles.css`)**: thay khung nổi nhỏ ở đáy (bị bàn phím che, lộ trang phía sau) bằng màn hình tra từ riêng, nền đặc; chiều cao bám theo phần còn nhìn thấy phía trên bàn phím (đo `visualViewport`). Ô tìm ghim trên cùng, kết quả cuộn bên dưới, chữ nghĩa to hơn. Bấm 🔍 / Enter thì bàn phím tự hạ để đọc trọn kết quả.
 - Nút **–** thu Từ điển thành thanh tra từ nhỏ ở đầu màn hình để vẫn nhìn bài phía sau; bấm tra là tự mở rộng lại. Máy tính giữ khung nổi như cũ.

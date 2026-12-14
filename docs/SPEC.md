@@ -326,6 +326,12 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Bếp: 17 công thức (`COOK_RECIPES`); món mới trong `PET_ITEMS` có `farmOnly: true`, ẩn khỏi cửa hàng, chỉ hiện trong túi khi đang có.
 - Không hành động nào tự cộng điểm: EXP chỉ đến từ thu hoạch, hái quả và câu trả lời đúng.
 
+### 4.36 Thảo Nguyên 3D bước 1: góc máy sa bàn, chất liệu hoạt hình, trời chuyển màu (v1.87.0)
+- **Góc máy**: góc nhìn 36° (trước 54°), máy lùi xa theo hệ số `CAM_K` để khung hình giữ nguyên độ rộng; vật xa và gần ít méo, cảnh trông như sa bàn thu nhỏ. Góc "Rộng" mặc định gần hơn trước để nhân vật to rõ. Sương lùi ra 50–112 m.
+- **Chất liệu**: nhân vật, linh thú, gia súc, cây ăn trái dùng `MeshToonMaterial` 3 nấc bóng + viền sáng quanh mép (dùng chung một chương trình shader), mặt bo tròn thay vì góc cạnh. Rẻ hơn chất liệu Standard trên điện thoại.
+- **Ánh sáng & trời**: phía đất của ánh sáng bán cầu ngả xanh lam-lục (bóng có màu, không xám); vòm trời chuyển màu từ đỉnh xuống chân trời, khớp màu sương, đổi theo ngày/đêm Starglade.
+- Không đổi dữ liệu người học. Phân tích đầy đủ và các bước tiếp theo: `docs/brainstorm/session-2026-12-14-meadow-3d.md`.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

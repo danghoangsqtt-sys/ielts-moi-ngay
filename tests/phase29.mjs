@@ -45,7 +45,7 @@ ok(world.includes("getMeta('wildDex'"), 'Có Sổ tay hoang dã');
 
 console.log('3b. v1.86.0: đường không nhấp nháy');
 ok(world.includes('0.02 + pathLevel * 0.006'), 'Mỗi đoạn đường một độ cao riêng (hết tranh mặt ở ngã tư)');
-ok(world.includes('PerspectiveCamera(54, 9 / 16, 1.0, 140)'), 'Near plane 1 m');
+ok(world.includes('PerspectiveCamera(CAM_FOV, 9 / 16, 1.5, 190)'), 'Near plane ≥ 1 m (v1.87.0: 1,5 m)');
 ok(world.includes('Math.abs(phx - sunCx) > 8'), 'Vùng bóng chỉ dời khi đi xa');
 
 console.log('3c. v1.86.0: nước hồ & vào nhà');
@@ -66,8 +66,8 @@ ok(world.includes('if (indoor) { indoor.dispose(); indoor = null; }'), 'Đi nhan
 }
 
 console.log('4. Phiên bản');
-ok(read('js/balance.js').includes("APP_VERSION = '1.86.0'"), 'APP_VERSION 1.86.0');
-ok(read('sw.js').includes("'ielts-v140'") && read('sw.js').includes('./js/pet-wild-species.js') && read('sw.js').includes('./js/pet-world-interior.js'), 'sw.js v138 + file mới');
+ok(read('js/balance.js').includes("APP_VERSION = '1.87.0'"), 'APP_VERSION 1.87.0');
+ok(read('sw.js').includes("'ielts-v141'") && read('sw.js').includes('./js/pet-wild-species.js') && read('sw.js').includes('./js/pet-world-interior.js'), 'sw.js v138 + file mới');
 
 console.log(`\nPhase 29: ${pass} đạt, ${fail} lỗi`);
 if (fail) process.exit(1);
