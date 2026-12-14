@@ -3005,7 +3005,10 @@ async function viewLibrary(el) {
       },
       onQuestDone: async ({ qKey, sk, score, total, isBoss, passed }) => {
         // Phase 25A: Band 4–5 tính đúng kỹ năng vào nhiệm vụ ngày
-        if (qKey === 'vocab') {
+        if (qKey === 'vstep') {
+          // v1.97: 1 chặng từ vựng có dẫn dắt (~7 từ × 3 dạng bài) tính như các lượt ôn thẻ
+          await recordStudy('reviews', total || 0, 'band45');
+        } else if (qKey === 'vocab') {
           await recordStudy('reviews', total || 0, 'band45');
           if (passed) await recordStudy('linked', 1, 'band45');
         } else if (qKey === 'grammar') {
@@ -3026,8 +3029,9 @@ async function viewLibrary(el) {
         const played = L.b45 || 0;
         const dim = played < GAME_FULL_PER_DAY ? 1 : played < 2 * GAME_FULL_PER_DAY ? 0.5 : 0;
         await tally('games'); await logAdd('b45');
-        const baseGold = isBoss ? (passed ? 28 : 10) : (passed ? 14 : 6);
-        const baseExp = isBoss ? (passed ? 20 : 8) : (passed ? 12 : 5);
+        const small = qKey === 'vstep'; // chặng ngắn: thưởng nhỏ nhưng đều đặn
+        const baseGold = isBoss ? (passed ? 28 : 10) : small ? (passed ? 8 : 4) : (passed ? 14 : 6);
+        const baseExp = isBoss ? (passed ? 20 : 8) : small ? (passed ? 8 : 4) : (passed ? 12 : 5);
         const gold = Math.round(baseGold * ratio * dim);
         const exp = Math.round(baseExp * ratio * dim);
         if (gold > 0) await earn(gold);
