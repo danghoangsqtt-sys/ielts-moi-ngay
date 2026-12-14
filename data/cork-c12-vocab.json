@@ -1,0 +1,2965 @@
+{
+ "version": 1,
+ "lessons": [
+  {
+   "lesson": "Cambridge IELTS 12 · Reading: Cork",
+   "level": "Basic (Band 2.0-3.5)",
+   "vocab": [
+    {
+     "word": "bark",
+     "pos": "n",
+     "ipa": "/bɑːk/",
+     "meaning_vi": "vỏ cây",
+     "synonyms": [
+      "outer covering",
+      "rind"
+     ],
+     "context_en": "Cork comes from the soft outer bark of a special kind of oak tree.",
+     "context_vi": "Gỗ bần lấy từ lớp vỏ ngoài mềm của một loại cây sồi đặc biệt.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ không đếm được",
+     "meaning": "vỏ cây",
+     "usage": "Chỉ lớp vỏ bọc ngoài thân và cành cây, thường không đếm được: the bark of a tree. Khi là động từ, 'bark' nghĩa là (chó) sủa.",
+     "ieltsUse": "Hay gặp trong Reading về thực vật, rừng, nguyên liệu tự nhiên. Nhận ra nghĩa 'vỏ cây' giúp không hiểu nhầm cả đoạn.",
+     "pitfall": "Trong bài về cây cối đừng dịch 'bark' thành 'tiếng sủa'; xem từ đang là danh từ hay động từ.",
+     "example": "Cork comes from the soft outer bark of a special kind of oak tree.",
+     "example_vi": "Gỗ bần lấy từ lớp vỏ ngoài mềm của một loại cây sồi đặc biệt.",
+     "examples": [
+      {
+       "en": "Cork comes from the soft outer bark of a special kind of oak tree.",
+       "vi": "Gỗ bần lấy từ lớp vỏ ngoài mềm của một loại cây sồi đặc biệt."
+      },
+      {
+       "en": "Deer sometimes eat the bark of young trees in winter.",
+       "vi": "Hươu đôi khi ăn vỏ của cây non vào mùa đông."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "tree bark",
+       "vi": "vỏ cây"
+      },
+      {
+       "phrase": "strip the bark",
+       "vi": "bóc vỏ cây"
+      }
+     ],
+     "family": [
+      "bark (v): sủa (đồng âm, khác nghĩa)"
+     ],
+     "img": "🌳"
+    },
+    {
+     "word": "thick",
+     "pos": "adj",
+     "ipa": "/θɪk/",
+     "meaning_vi": "dày",
+     "synonyms": [
+      "dense",
+      "heavy"
+     ],
+     "context_en": "A thick layer of cork keeps the tree safe from heat.",
+     "context_vi": "Một lớp bần dày giữ cho cây an toàn trước sức nóng.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Tính từ",
+     "meaning": "dày",
+     "usage": "Mô tả vật có hai mặt cách xa nhau (sách dày, tường dày); còn dùng cho chất lỏng đặc (thick soup) và sương mù dày (thick fog).",
+     "ieltsUse": "Từ cơ bản để mô tả vật liệu và các bước trong Writing Task 1 dạng quy trình.",
+     "pitfall": "Trái nghĩa là 'thin', không phải 'small'. Danh từ là 'thickness'.",
+     "example": "A thick layer of cork keeps the tree safe from heat.",
+     "example_vi": "Một lớp bần dày giữ cho cây an toàn trước sức nóng.",
+     "examples": [
+      {
+       "en": "A thick layer of cork keeps the tree safe from heat.",
+       "vi": "Một lớp bần dày giữ cho cây an toàn trước sức nóng."
+      },
+      {
+       "en": "I need a thick coat for the winter in Hà Nội.",
+       "vi": "Tôi cần một chiếc áo khoác dày cho mùa đông ở Hà Nội."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "a thick layer",
+       "vi": "một lớp dày"
+      },
+      {
+       "phrase": "thick fog",
+       "vi": "sương mù dày đặc"
+      }
+     ],
+     "family": [
+      "thickness (n)",
+      "thicken (v)",
+      "thickly (adv)"
+     ],
+     "img": "📚"
+    },
+    {
+     "word": "suitable (for)",
+     "pos": "adj",
+     "ipa": "/ˈsuː.tə.bəl/",
+     "meaning_vi": "phù hợp, thích hợp (cho việc gì)",
+     "synonyms": [
+      "appropriate",
+      "fit",
+      "right"
+     ],
+     "context_en": "Cork is light and soft, so it is suitable for many different products.",
+     "context_vi": "Gỗ bần nhẹ và mềm nên phù hợp để làm nhiều sản phẩm khác nhau.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Tính từ",
+     "meaning": "phù hợp, thích hợp (cho việc gì)",
+     "usage": "Cấu trúc: be suitable for + danh từ/V-ing. Trái nghĩa: unsuitable.",
+     "ieltsUse": "Hữu ích trong Writing Task 2 khi đánh giá giải pháp: 'This approach is not suitable for rural areas.'",
+     "pitfall": "Đi với 'for', không nói 'suitable with'.",
+     "example": "Cork is light and soft, so it is suitable for many different products.",
+     "example_vi": "Gỗ bần nhẹ và mềm nên phù hợp để làm nhiều sản phẩm khác nhau.",
+     "examples": [
+      {
+       "en": "Cork is light and soft, so it is suitable for many different products.",
+       "vi": "Gỗ bần nhẹ và mềm nên phù hợp để làm nhiều sản phẩm khác nhau."
+      },
+      {
+       "en": "This film is not suitable for young children.",
+       "vi": "Bộ phim này không phù hợp với trẻ nhỏ."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "suitable for children",
+       "vi": "phù hợp với trẻ em"
+      },
+      {
+       "phrase": "a suitable place",
+       "vi": "một nơi thích hợp"
+      }
+     ],
+     "family": [
+      "suit (v)",
+      "suitability (n)",
+      "unsuitable (adj)"
+     ],
+     "img": "✅"
+    },
+    {
+     "word": "a wide range of",
+     "pos": "phrase",
+     "ipa": "/ə waɪd reɪndʒ əv/",
+     "meaning_vi": "rất nhiều, đa dạng (các loại...)",
+     "synonyms": [
+      "a variety of",
+      "many different"
+     ],
+     "context_en": "People use cork in a wide range of products, from shoes to walls.",
+     "context_vi": "Người ta dùng gỗ bần trong rất nhiều sản phẩm, từ giày dép đến tường nhà.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Cụm từ cố định",
+     "meaning": "rất nhiều, đa dạng (các loại...)",
+     "usage": "Theo sau là danh từ đếm được số nhiều hoặc danh từ không đếm được: a wide range of activities / of information.",
+     "ieltsUse": "Cụm giúp tăng điểm Lexical Resource trong Writing và Speaking, thay cho 'many' hay 'a lot of'.",
+     "pitfall": "Nhớ mạo từ 'a'. Không để danh từ đếm được số ít phía sau (sai: a wide range of book).",
+     "example": "People use cork in a wide range of products, from shoes to walls.",
+     "example_vi": "Người ta dùng gỗ bần trong rất nhiều sản phẩm, từ giày dép đến tường nhà.",
+     "examples": [
+      {
+       "en": "People use cork in a wide range of products, from shoes to walls.",
+       "vi": "Người ta dùng gỗ bần trong rất nhiều sản phẩm, từ giày dép đến tường nhà."
+      },
+      {
+       "en": "The library offers a wide range of books for students.",
+       "vi": "Thư viện có rất nhiều loại sách cho sinh viên."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "a wide range of products",
+       "vi": "nhiều loại sản phẩm"
+      },
+      {
+       "phrase": "a wide range of skills",
+       "vi": "nhiều kỹ năng khác nhau"
+      }
+     ],
+     "family": [
+      "range (n, v)",
+      "wide (adj)",
+      "widely (adv)"
+     ],
+     "img": "🌈"
+    },
+    {
+     "word": "purpose",
+     "pos": "n",
+     "ipa": "/ˈpɜː.pəs/",
+     "meaning_vi": "mục đích, công dụng",
+     "synonyms": [
+      "aim",
+      "goal",
+      "function",
+      "use"
+     ],
+     "context_en": "In the past, cork was used for many purposes, such as floats for fishing nets.",
+     "context_vi": "Ngày xưa, gỗ bần được dùng cho nhiều mục đích, chẳng hạn làm phao cho lưới đánh cá.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ đếm được",
+     "meaning": "mục đích, công dụng",
+     "usage": "Hay đi với 'for': for this purpose, for medical purposes. 'On purpose' nghĩa là cố ý.",
+     "ieltsUse": "Đề Writing Task 2 thường hỏi về mục đích của một việc; 'serve a purpose' giúp câu tự nhiên hơn.",
+     "pitfall": "'on purpose' (cố ý) khác 'for the purpose of' (nhằm mục đích). Không nói 'for purpose to do'.",
+     "example": "In the past, cork was used for many purposes, such as floats for fishing nets.",
+     "example_vi": "Ngày xưa, gỗ bần được dùng cho nhiều mục đích, chẳng hạn làm phao cho lưới đánh cá.",
+     "examples": [
+      {
+       "en": "In the past, cork was used for many purposes, such as floats for fishing nets.",
+       "vi": "Ngày xưa, gỗ bần được dùng cho nhiều mục đích, chẳng hạn làm phao cho lưới đánh cá."
+      },
+      {
+       "en": "What is the purpose of your visit?",
+       "vi": "Mục đích chuyến đi của bạn là gì?"
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "serve a purpose",
+       "vi": "phục vụ một mục đích"
+      },
+      {
+       "phrase": "on purpose",
+       "vi": "cố ý"
+      }
+     ],
+     "family": [
+      "purposeful (adj)",
+      "purposely (adv)"
+     ],
+     "img": "🎯"
+    },
+    {
+     "word": "millennia",
+     "pos": "n (số nhiều của millennium)",
+     "ipa": "/mɪˈlen.i.ə/",
+     "meaning_vi": "hàng thiên niên kỷ (hàng nghìn năm)",
+     "synonyms": [
+      "thousands of years"
+     ],
+     "context_en": "Humans have used cork for millennia, long before plastic existed.",
+     "context_vi": "Con người đã dùng gỗ bần hàng nghìn năm, từ rất lâu trước khi có nhựa.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ số nhiều (số ít: millennium)",
+     "meaning": "hàng thiên niên kỷ (hàng nghìn năm)",
+     "usage": "'millennium' là 1.000 năm; số nhiều là 'millennia' (gốc Latin). Hay đi với 'for millennia' hoặc 'over millennia'.",
+     "ieltsUse": "Gặp trong Reading về lịch sử, khảo cổ; giúp hiểu nhanh mốc thời gian rất dài.",
+     "pitfall": "Đừng nhầm với 'million' (triệu). Văn học thuật dùng 'millennia' hơn 'millenniums'.",
+     "example": "Humans have used cork for millennia, long before plastic existed.",
+     "example_vi": "Con người đã dùng gỗ bần hàng nghìn năm, từ rất lâu trước khi có nhựa.",
+     "examples": [
+      {
+       "en": "Humans have used cork for millennia, long before plastic existed.",
+       "vi": "Con người đã dùng gỗ bần hàng nghìn năm, từ rất lâu trước khi có nhựa."
+      },
+      {
+       "en": "These mountains were formed over millennia.",
+       "vi": "Những ngọn núi này được hình thành qua hàng thiên niên kỷ."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "for millennia",
+       "vi": "suốt hàng nghìn năm"
+      },
+      {
+       "phrase": "the new millennium",
+       "vi": "thiên niên kỷ mới"
+      }
+     ],
+     "family": [
+      "millennium (n, số ít)",
+      "millennial (adj, n)"
+     ],
+     "img": "⏳"
+    },
+    {
+     "word": "ancient",
+     "pos": "adj",
+     "ipa": "/ˈeɪn.ʃənt/",
+     "meaning_vi": "cổ đại, rất xưa",
+     "synonyms": [
+      "very old",
+      "prehistoric",
+      "antique"
+     ],
+     "context_en": "Ancient people made sandals and boxes from cork.",
+     "context_vi": "Người cổ đại đã làm dép và hộp bằng gỗ bần.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Tính từ",
+     "meaning": "cổ đại, rất xưa",
+     "usage": "Dùng cho thứ thuộc về thời rất xa xưa (hàng trăm, hàng nghìn năm): ancient history, ancient Rome.",
+     "ieltsUse": "Từ nền cho Reading lịch sử và Speaking về di tích, du lịch.",
+     "pitfall": "'ancient' mạnh hơn 'old', không dùng cho đồ cũ vài năm. Âm đầu đọc /eɪn/.",
+     "example": "Ancient people made sandals and boxes from cork.",
+     "example_vi": "Người cổ đại đã làm dép và hộp bằng gỗ bần.",
+     "examples": [
+      {
+       "en": "Ancient people made sandals and boxes from cork.",
+       "vi": "Người cổ đại đã làm dép và hộp bằng gỗ bần."
+      },
+      {
+       "en": "We visited an ancient temple in Huế.",
+       "vi": "Chúng tôi đã thăm một ngôi đền cổ ở Huế."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "ancient history",
+       "vi": "lịch sử cổ đại"
+      },
+      {
+       "phrase": "ancient times",
+       "vi": "thời cổ đại"
+      }
+     ],
+     "family": [
+      "ancestor (n): tổ tiên (cùng trường nghĩa)"
+     ],
+     "img": "🏛️"
+    },
+    {
+     "word": "seal",
+     "pos": "v",
+     "ipa": "/siːl/",
+     "meaning_vi": "niêm phong, bịt kín, đóng kín",
+     "synonyms": [
+      "close tightly",
+      "shut",
+      "fasten"
+     ],
+     "context_en": "A piece of cork can seal a bottle so that no air gets in.",
+     "context_vi": "Một miếng gỗ bần có thể bịt kín chai để không khí không lọt vào.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Động từ",
+     "meaning": "niêm phong, bịt kín, đóng kín",
+     "usage": "seal something (with something); seal off = phong toả một khu vực. Danh từ 'seal' là con dấu, lớp niêm phong, và cũng là con hải cẩu.",
+     "ieltsUse": "Dùng trong Writing Task 1 dạng quy trình: 'The jars are then sealed and labelled.'",
+     "pitfall": "Quy trình thường ở bị động: 'are sealed', không viết 'are seal'. Đừng nhầm với 'sell' /sel/.",
+     "example": "A piece of cork can seal a bottle so that no air gets in.",
+     "example_vi": "Một miếng gỗ bần có thể bịt kín chai để không khí không lọt vào.",
+     "examples": [
+      {
+       "en": "A piece of cork can seal a bottle so that no air gets in.",
+       "vi": "Một miếng gỗ bần có thể bịt kín chai để không khí không lọt vào."
+      },
+      {
+       "en": "Please seal the envelope before you post it.",
+       "vi": "Hãy dán kín phong bì trước khi gửi."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "seal a bottle",
+       "vi": "bịt kín chai"
+      },
+      {
+       "phrase": "seal off an area",
+       "vi": "phong toả một khu vực"
+      }
+     ],
+     "family": [
+      "seal (n)",
+      "sealed (adj)",
+      "sealant (n)"
+     ],
+     "img": "🔒"
+    },
+    {
+     "word": "coffin",
+     "pos": "n",
+     "ipa": "/ˈkɒf.ɪn/",
+     "meaning_vi": "quan tài",
+     "synonyms": [
+      "casket",
+      "sarcophagus"
+     ],
+     "context_en": "Archaeologists found stone coffins that had been closed with cork.",
+     "context_vi": "Các nhà khảo cổ tìm thấy những quan tài đá được đóng kín bằng gỗ bần.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ đếm được",
+     "meaning": "quan tài",
+     "usage": "Hộp đựng thi thể khi chôn cất. 'sarcophagus' (số nhiều: sarcophagi) là quan tài bằng đá thời cổ.",
+     "ieltsUse": "Gặp trong Reading về khảo cổ, Ai Cập cổ đại; ít dùng trong Speaking và Writing.",
+     "pitfall": "Đọc /ˈkɒf.ɪn/, đừng đọc giống 'coffee'.",
+     "example": "Archaeologists found stone coffins that had been closed with cork.",
+     "example_vi": "Các nhà khảo cổ tìm thấy những quan tài đá được đóng kín bằng gỗ bần.",
+     "examples": [
+      {
+       "en": "Archaeologists found stone coffins that had been closed with cork.",
+       "vi": "Các nhà khảo cổ tìm thấy những quan tài đá được đóng kín bằng gỗ bần."
+      },
+      {
+       "en": "The coffin was carried slowly into the church.",
+       "vi": "Chiếc quan tài được khiêng chậm rãi vào nhà thờ."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "a stone coffin",
+       "vi": "quan tài đá"
+      },
+      {
+       "phrase": "a wooden coffin",
+       "vi": "quan tài gỗ"
+      }
+     ],
+     "family": [
+      "sarcophagus (n), số nhiều sarcophagi"
+     ],
+     "img": "⚰️"
+    },
+    {
+     "word": "beehive",
+     "pos": "n",
+     "ipa": "/ˈbiː.haɪv/",
+     "meaning_vi": "tổ ong (do người nuôi đặt)",
+     "synonyms": [
+      "hive"
+     ],
+     "context_en": "Farmers once built beehives from cork because it stays cool in summer.",
+     "context_vi": "Nông dân xưa làm tổ ong bằng gỗ bần vì nó giữ mát vào mùa hè.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ đếm được",
+     "meaning": "tổ ong (do người nuôi đặt)",
+     "usage": "Thường chỉ tổ ong do người nuôi ong đặt; tổ tự nhiên hay gọi 'bees' nest'. Viết liền một chữ.",
+     "ieltsUse": "Gặp trong Reading về nông nghiệp, nuôi ong, môi trường.",
+     "pitfall": "Không viết tách 'bee hive' trong văn chuẩn.",
+     "example": "Farmers once built beehives from cork because it stays cool in summer.",
+     "example_vi": "Nông dân xưa làm tổ ong bằng gỗ bần vì nó giữ mát vào mùa hè.",
+     "examples": [
+      {
+       "en": "Farmers once built beehives from cork because it stays cool in summer.",
+       "vi": "Nông dân xưa làm tổ ong bằng gỗ bần vì nó giữ mát vào mùa hè."
+      },
+      {
+       "en": "My grandfather keeps three beehives in his garden.",
+       "vi": "Ông tôi nuôi ba tổ ong trong vườn."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "keep a beehive",
+       "vi": "nuôi một tổ ong"
+      },
+      {
+       "phrase": "a busy beehive",
+       "vi": "tổ ong nhộn nhịp"
+      }
+     ],
+     "family": [
+      "bee (n)",
+      "hive (n)",
+      "beekeeper (n)"
+     ],
+     "img": "🐝"
+    },
+    {
+     "word": "thickness",
+     "pos": "n",
+     "ipa": "/ˈθɪk.nəs/",
+     "meaning_vi": "độ dày",
+     "synonyms": [
+      "width",
+      "depth"
+     ],
+     "context_en": "The bark can reach a thickness of about 20 centimetres.",
+     "context_vi": "Lớp vỏ có thể đạt độ dày khoảng 20 cm.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ",
+     "meaning": "độ dày",
+     "usage": "Cấu trúc đo lường: X cm in thickness = dày X cm; a thickness of X cm.",
+     "ieltsUse": "Gặp trong Writing Task 1 (quy trình, sơ đồ) và câu hỏi điền số của Reading.",
+     "pitfall": "Viết '20 cm in thickness', không viết '20 cm in thick'.",
+     "example": "The bark can reach a thickness of about 20 centimetres.",
+     "example_vi": "Lớp vỏ có thể đạt độ dày khoảng 20 cm.",
+     "examples": [
+      {
+       "en": "The bark can reach a thickness of about 20 centimetres.",
+       "vi": "Lớp vỏ có thể đạt độ dày khoảng 20 cm."
+      },
+      {
+       "en": "Check the thickness of the ice before you walk on it.",
+       "vi": "Hãy kiểm tra độ dày của lớp băng trước khi bước lên."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "in thickness",
+       "vi": "về độ dày"
+      },
+      {
+       "phrase": "the thickness of the wall",
+       "vi": "độ dày bức tường"
+      }
+     ],
+     "family": [
+      "thick (adj)",
+      "thicken (v)"
+     ],
+     "img": "📏"
+    },
+    {
+     "word": "wrap",
+     "pos": "v",
+     "ipa": "/ræp/",
+     "meaning_vi": "quấn, bọc, gói",
+     "synonyms": [
+      "cover",
+      "surround",
+      "enclose"
+     ],
+     "context_en": "The bark is wrapped around the tree like a warm coat.",
+     "context_vi": "Lớp vỏ quấn quanh cây như một chiếc áo khoác ấm.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Động từ",
+     "meaning": "quấn, bọc, gói",
+     "usage": "wrap A in B (gói A bằng B); wrap B around A (quấn B quanh A). Quá khứ: wrapped.",
+     "ieltsUse": "Dùng trong Writing Task 1 quy trình đóng gói: 'The products are wrapped and sent to shops.'",
+     "pitfall": "Chữ 'w' câm, đọc /ræp/ giống 'rap'. Quá khứ gấp đôi 'p': wrapped.",
+     "example": "The bark is wrapped around the tree like a warm coat.",
+     "example_vi": "Lớp vỏ quấn quanh cây như một chiếc áo khoác ấm.",
+     "examples": [
+      {
+       "en": "The bark is wrapped around the tree like a warm coat.",
+       "vi": "Lớp vỏ quấn quanh cây như một chiếc áo khoác ấm."
+      },
+      {
+       "en": "She wrapped the gift in red paper.",
+       "vi": "Cô ấy gói món quà bằng giấy đỏ."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "wrap a present",
+       "vi": "gói quà"
+      },
+      {
+       "phrase": "wrap around",
+       "vi": "quấn quanh"
+      }
+     ],
+     "family": [
+      "wrapper (n)",
+      "wrapping (n)",
+      "unwrap (v)"
+     ],
+     "img": "🎁"
+    },
+    {
+     "word": "trunk",
+     "pos": "n",
+     "ipa": "/trʌŋk/",
+     "meaning_vi": "thân cây (phần gỗ chính)",
+     "synonyms": [
+      "main stem",
+      "bole"
+     ],
+     "context_en": "Workers remove the cork from the trunk without cutting down the tree.",
+     "context_vi": "Thợ bóc bần khỏi thân cây mà không cần chặt cây.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ đếm được",
+     "meaning": "thân cây (phần gỗ chính)",
+     "usage": "Nghĩa khác: vòi voi; cốp xe (Anh-Mỹ); rương lớn. Trong bài về cây là thân cây.",
+     "ieltsUse": "Gặp trong Reading về cây cối, rừng và sơ đồ cấu tạo cây trong Writing Task 1.",
+     "pitfall": "Phân biệt trunk (thân), branch (cành), root (rễ), leaf (lá).",
+     "example": "Workers remove the cork from the trunk without cutting down the tree.",
+     "example_vi": "Thợ bóc bần khỏi thân cây mà không cần chặt cây.",
+     "examples": [
+      {
+       "en": "Workers remove the cork from the trunk without cutting down the tree.",
+       "vi": "Thợ bóc bần khỏi thân cây mà không cần chặt cây."
+      },
+      {
+       "en": "We sat in the shade of a tree with a huge trunk.",
+       "vi": "Chúng tôi ngồi dưới bóng một cái cây có thân rất to."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "tree trunk",
+       "vi": "thân cây"
+      },
+      {
+       "phrase": "an elephant's trunk",
+       "vi": "vòi voi"
+      }
+     ],
+     "family": [
+      "(ít từ phái sinh)"
+     ],
+     "img": "🪵"
+    },
+    {
+     "word": "branch",
+     "pos": "n",
+     "ipa": "/brɑːntʃ/",
+     "meaning_vi": "cành cây, nhánh",
+     "synonyms": [
+      "bough",
+      "limb"
+     ],
+     "context_en": "Cork covers not only the trunk but also the thick branches.",
+     "context_vi": "Bần phủ không chỉ thân cây mà cả những cành to.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ đếm được",
+     "meaning": "cành cây, nhánh",
+     "usage": "Nghĩa mở rộng: chi nhánh (a bank branch), ngành (a branch of science).",
+     "ieltsUse": "Nghĩa 'chi nhánh' rất hay dùng trong Writing và Speaking về công việc, ngân hàng.",
+     "pitfall": "Số nhiều thêm -es: branches.",
+     "example": "Cork covers not only the trunk but also the thick branches.",
+     "example_vi": "Bần phủ không chỉ thân cây mà cả những cành to.",
+     "examples": [
+      {
+       "en": "Cork covers not only the trunk but also the thick branches.",
+       "vi": "Bần phủ không chỉ thân cây mà cả những cành to."
+      },
+      {
+       "en": "A bird is singing on the branch outside my window.",
+       "vi": "Một con chim đang hót trên cành cây ngoài cửa sổ."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "a branch of a tree",
+       "vi": "cành cây"
+      },
+      {
+       "phrase": "a bank branch",
+       "vi": "chi nhánh ngân hàng"
+      }
+     ],
+     "family": [
+      "branch out (phrasal v): mở rộng sang lĩnh vực mới"
+     ],
+     "img": "🌿"
+    },
+    {
+     "word": "constant",
+     "pos": "adj",
+     "ipa": "/ˈkɒn.stənt/",
+     "meaning_vi": "không đổi, ổn định; liên tục",
+     "synonyms": [
+      "steady",
+      "stable",
+      "unchanging"
+     ],
+     "context_en": "Thanks to its bark, the inside of the tree stays at a constant temperature.",
+     "context_vi": "Nhờ lớp vỏ, bên trong thân cây luôn giữ nhiệt độ ổn định.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Tính từ",
+     "meaning": "không đổi, ổn định; liên tục",
+     "usage": "Hai nghĩa: (1) không thay đổi (constant temperature); (2) xảy ra liên tục (constant noise).",
+     "ieltsUse": "Writing Task 1: 'remained constant' để mô tả số liệu đi ngang.",
+     "pitfall": "Viết 'remained constant', không viết 'remained constantly'.",
+     "example": "Thanks to its bark, the inside of the tree stays at a constant temperature.",
+     "example_vi": "Nhờ lớp vỏ, bên trong thân cây luôn giữ nhiệt độ ổn định.",
+     "examples": [
+      {
+       "en": "Thanks to its bark, the inside of the tree stays at a constant temperature.",
+       "vi": "Nhờ lớp vỏ, bên trong thân cây luôn giữ nhiệt độ ổn định."
+      },
+      {
+       "en": "The baby needs constant attention.",
+       "vi": "Em bé cần được chăm sóc liên tục."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "remain constant",
+       "vi": "giữ nguyên"
+      },
+      {
+       "phrase": "a constant temperature",
+       "vi": "nhiệt độ ổn định"
+      }
+     ],
+     "family": [
+      "constantly (adv)",
+      "constancy (n)"
+     ],
+     "img": "🌡️"
+    },
+    {
+     "word": "all year round",
+     "pos": "phrase",
+     "ipa": "/ɔːl jɪə raʊnd/",
+     "meaning_vi": "quanh năm, suốt cả năm",
+     "synonyms": [
+      "throughout the year"
+     ],
+     "context_en": "Cork oaks keep their green leaves all year round.",
+     "context_vi": "Cây sồi bần giữ lá xanh quanh năm.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Cụm trạng từ",
+     "meaning": "quanh năm, suốt cả năm",
+     "usage": "Thường đứng cuối câu. Có dạng tính từ 'year-round' (year-round sunshine).",
+     "ieltsUse": "Speaking Part 1 về thời tiết, quê hương: 'It's hot all year round in my city.'",
+     "pitfall": "Không thêm 'in' phía trước (sai: in all year round).",
+     "example": "Cork oaks keep their green leaves all year round.",
+     "example_vi": "Cây sồi bần giữ lá xanh quanh năm.",
+     "examples": [
+      {
+       "en": "Cork oaks keep their green leaves all year round.",
+       "vi": "Cây sồi bần giữ lá xanh quanh năm."
+      },
+      {
+       "en": "This beach is warm enough to swim all year round.",
+       "vi": "Bãi biển này đủ ấm để bơi quanh năm."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "open all year round",
+       "vi": "mở cửa quanh năm"
+      },
+      {
+       "phrase": "year-round sunshine",
+       "vi": "nắng quanh năm"
+      }
+     ],
+     "family": [
+      "year-round (adj)"
+     ],
+     "img": "📅"
+    },
+    {
+     "word": "defence",
+     "pos": "n",
+     "ipa": "/dɪˈfens/",
+     "meaning_vi": "sự bảo vệ, cơ chế tự vệ",
+     "synonyms": [
+      "protection",
+      "guard",
+      "shield"
+     ],
+     "context_en": "Thick bark is the tree's natural defence against fire.",
+     "context_vi": "Lớp vỏ dày là cơ chế tự vệ tự nhiên của cây chống lại lửa.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ",
+     "meaning": "sự bảo vệ, cơ chế tự vệ",
+     "usage": "defence against something. Anh-Anh viết 'defence', Anh-Mỹ viết 'defense'.",
+     "ieltsUse": "Writing Task 2 về sức khoẻ, an ninh: 'the first line of defence'.",
+     "pitfall": "Dùng 'against', không dùng 'defence from'. Giữ một kiểu chính tả (Anh hoặc Mỹ) trong cả bài.",
+     "example": "Thick bark is the tree's natural defence against fire.",
+     "example_vi": "Lớp vỏ dày là cơ chế tự vệ tự nhiên của cây chống lại lửa.",
+     "examples": [
+      {
+       "en": "Thick bark is the tree's natural defence against fire.",
+       "vi": "Lớp vỏ dày là cơ chế tự vệ tự nhiên của cây chống lại lửa."
+      },
+      {
+       "en": "Washing your hands is a simple defence against illness.",
+       "vi": "Rửa tay là cách tự bảo vệ đơn giản trước bệnh tật."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "a defence against",
+       "vi": "sự bảo vệ chống lại"
+      },
+      {
+       "phrase": "the first line of defence",
+       "vi": "tuyến phòng thủ đầu tiên"
+      }
+     ],
+     "family": [
+      "defend (v)",
+      "defensive (adj)",
+      "defender (n)"
+     ],
+     "img": "🛡️"
+    },
+    {
+     "word": "cellular structure",
+     "pos": "n phrase",
+     "ipa": "/ˈsel.jə.lər ˈstrʌk.tʃər/",
+     "meaning_vi": "cấu trúc tế bào",
+     "synonyms": [
+      "cell arrangement"
+     ],
+     "context_en": "Cork has a special cellular structure: millions of tiny cells filled with air.",
+     "context_vi": "Gỗ bần có cấu trúc tế bào đặc biệt: hàng triệu tế bào nhỏ chứa đầy không khí.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Cụm danh từ",
+     "meaning": "cấu trúc tế bào",
+     "usage": "'cellular' là tính từ của 'cell' (tế bào); 'structure' là cấu trúc.",
+     "ieltsUse": "Gặp trong Reading khoa học, sinh học; nhận ra cụm này giúp đoán nghĩa đoạn văn kỹ thuật.",
+     "pitfall": "Trong tiếng Mỹ 'cellular' còn nghĩa 'thuộc điện thoại di động' (cellular phone).",
+     "example": "Cork has a special cellular structure: millions of tiny cells filled with air.",
+     "example_vi": "Gỗ bần có cấu trúc tế bào đặc biệt: hàng triệu tế bào nhỏ chứa đầy không khí.",
+     "examples": [
+      {
+       "en": "Cork has a special cellular structure: millions of tiny cells filled with air.",
+       "vi": "Gỗ bần có cấu trúc tế bào đặc biệt: hàng triệu tế bào nhỏ chứa đầy không khí."
+      },
+      {
+       "en": "Scientists studied the cellular structure of the leaf under a microscope.",
+       "vi": "Các nhà khoa học nghiên cứu cấu trúc tế bào của chiếc lá dưới kính hiển vi."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "a unique structure",
+       "vi": "một cấu trúc độc đáo"
+      },
+      {
+       "phrase": "plant cells",
+       "vi": "tế bào thực vật"
+      }
+     ],
+     "family": [
+      "cell (n)",
+      "structure (n, v)",
+      "structural (adj)"
+     ],
+     "img": "🔬"
+    },
+    {
+     "word": "succeed in (+ V-ing)",
+     "pos": "v",
+     "ipa": "/səkˈsiːd ɪn/",
+     "meaning_vi": "thành công trong việc gì",
+     "synonyms": [
+      "manage to",
+      "achieve"
+     ],
+     "context_en": "Factories have never succeeded in making a material exactly like cork.",
+     "context_vi": "Các nhà máy chưa bao giờ làm ra được vật liệu giống hệt gỗ bần.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Động từ + giới từ",
+     "meaning": "thành công trong việc gì",
+     "usage": "succeed in + V-ing/danh từ. So sánh: manage to + động từ nguyên mẫu.",
+     "ieltsUse": "Writing Task 2: 'Few countries have succeeded in reducing plastic waste.'",
+     "pitfall": "Lỗi hay gặp: 'succeed to do' (sai), phải là 'succeed in doing'.",
+     "example": "Factories have never succeeded in making a material exactly like cork.",
+     "example_vi": "Các nhà máy chưa bao giờ làm ra được vật liệu giống hệt gỗ bần.",
+     "examples": [
+      {
+       "en": "Factories have never succeeded in making a material exactly like cork.",
+       "vi": "Các nhà máy chưa bao giờ làm ra được vật liệu giống hệt gỗ bần."
+      },
+      {
+       "en": "She succeeded in passing the exam on her first try.",
+       "vi": "Cô ấy đã thi đỗ ngay lần đầu."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "succeed in business",
+       "vi": "thành công trong kinh doanh"
+      },
+      {
+       "phrase": "finally succeed",
+       "vi": "cuối cùng cũng thành công"
+      }
+     ],
+     "family": [
+      "success (n)",
+      "successful (adj)",
+      "successfully (adv)"
+     ],
+     "img": "🏆"
+    },
+    {
+     "word": "squash",
+     "pos": "v",
+     "ipa": "/skwɒʃ/",
+     "meaning_vi": "bóp bẹp, ép chặt, đè nát",
+     "synonyms": [
+      "crush",
+      "squeeze",
+      "compress"
+     ],
+     "context_en": "If you squash a piece of cork, it quickly returns to its shape.",
+     "context_vi": "Nếu bạn bóp bẹp một miếng bần, nó nhanh chóng trở lại hình dạng cũ.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Động từ",
+     "meaning": "bóp bẹp, ép chặt, đè nát",
+     "usage": "Ép mạnh làm vật dẹt lại. Danh từ 'squash' là môn bóng quần, hoặc nước quả pha (Anh-Anh).",
+     "ieltsUse": "Gặp trong Reading mô tả tính chất vật liệu (đàn hồi, chịu nén).",
+     "pitfall": "Khác 'squeeze' (bóp để lấy nước, nhét vào chỗ chật); 'squash' nhấn mạnh làm bẹp.",
+     "example": "If you squash a piece of cork, it quickly returns to its shape.",
+     "example_vi": "Nếu bạn bóp bẹp một miếng bần, nó nhanh chóng trở lại hình dạng cũ.",
+     "examples": [
+      {
+       "en": "If you squash a piece of cork, it quickly returns to its shape.",
+       "vi": "Nếu bạn bóp bẹp một miếng bần, nó nhanh chóng trở lại hình dạng cũ."
+      },
+      {
+       "en": "My sandwich got squashed at the bottom of my bag.",
+       "vi": "Cái bánh mì kẹp của tôi bị đè bẹp dưới đáy túi."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "get squashed",
+       "vi": "bị đè bẹp"
+      },
+      {
+       "phrase": "squash flat",
+       "vi": "ép dẹt"
+      }
+     ],
+     "family": [
+      "squashy (adj): mềm, dễ bẹp"
+     ],
+     "img": "🤏"
+    },
+    {
+     "word": "spring back",
+     "pos": "phrasal v",
+     "ipa": "/sprɪŋ bæk/",
+     "meaning_vi": "bật trở lại, nảy lại (về hình dạng cũ)",
+     "synonyms": [
+      "bounce back",
+      "recoil",
+      "return"
+     ],
+     "context_en": "Cork springs back after you press it, which makes it good for floors.",
+     "context_vi": "Gỗ bần bật trở lại sau khi bị ấn, nên rất hợp để lát sàn.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Cụm động từ",
+     "meaning": "bật trở lại, nảy lại (về hình dạng cũ)",
+     "usage": "Quá khứ: sprang; phân từ: sprung. Dùng cho vật đàn hồi trở về vị trí cũ.",
+     "ieltsUse": "Gặp trong Reading về vật liệu, kỹ thuật; liên quan đến từ 'elastic' (đàn hồi).",
+     "pitfall": "Đừng nhầm với 'spring' nghĩa mùa xuân. Nghĩa bóng 'phục hồi' hay dùng 'bounce back'.",
+     "example": "Cork springs back after you press it, which makes it good for floors.",
+     "example_vi": "Gỗ bần bật trở lại sau khi bị ấn, nên rất hợp để lát sàn.",
+     "examples": [
+      {
+       "en": "Cork springs back after you press it, which makes it good for floors.",
+       "vi": "Gỗ bần bật trở lại sau khi bị ấn, nên rất hợp để lát sàn."
+      },
+      {
+       "en": "The branch sprang back and hit his face.",
+       "vi": "Cành cây bật ngược lại và quất vào mặt anh ấy."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "spring back into shape",
+       "vi": "bật lại thành hình cũ"
+      },
+      {
+       "phrase": "quickly spring back",
+       "vi": "bật lại nhanh"
+      }
+     ],
+     "family": [
+      "spring (v, n)",
+      "springy (adj): đàn hồi"
+     ],
+     "img": "🔄"
+    },
+    {
+     "word": "original",
+     "pos": "adj",
+     "ipa": "/əˈrɪdʒ.ən.əl/",
+     "meaning_vi": "ban đầu, gốc; nguyên bản",
+     "synonyms": [
+      "initial",
+      "first",
+      "earliest"
+     ],
+     "context_en": "A cork stopper goes back to its original size when it is pulled out.",
+     "context_vi": "Nút bần trở lại kích thước ban đầu khi được rút ra.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Tính từ",
+     "meaning": "ban đầu, gốc; nguyên bản",
+     "usage": "Hai nghĩa: (1) ban đầu, gốc (original shape); (2) độc đáo, mới lạ (an original idea).",
+     "ieltsUse": "Writing Task 1 bản đồ: 'the original building was replaced by...'. Speaking: 'an original idea'.",
+     "pitfall": "Muốn nói 'lúc đầu' thì dùng trạng từ 'originally', không dùng 'original'.",
+     "example": "A cork stopper goes back to its original size when it is pulled out.",
+     "example_vi": "Nút bần trở lại kích thước ban đầu khi được rút ra.",
+     "examples": [
+      {
+       "en": "A cork stopper goes back to its original size when it is pulled out.",
+       "vi": "Nút bần trở lại kích thước ban đầu khi được rút ra."
+      },
+      {
+       "en": "The original plan was to leave at 6 a.m.",
+       "vi": "Kế hoạch ban đầu là xuất phát lúc 6 giờ sáng."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "original size",
+       "vi": "kích thước ban đầu"
+      },
+      {
+       "phrase": "an original idea",
+       "vi": "một ý tưởng độc đáo"
+      }
+     ],
+     "family": [
+      "origin (n)",
+      "originally (adv)",
+      "originate (v)",
+      "originality (n)"
+     ],
+     "img": "🧩"
+    },
+    {
+     "word": "release",
+     "pos": "v",
+     "ipa": "/rɪˈliːs/",
+     "meaning_vi": "thả ra, buông ra, giải phóng",
+     "synonyms": [
+      "let go",
+      "free",
+      "loosen"
+     ],
+     "context_en": "When you release the pressure, the cork slowly expands again.",
+     "context_vi": "Khi bạn thôi ấn, miếng bần từ từ nở ra lại.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Động từ",
+     "meaning": "thả ra, buông ra, giải phóng",
+     "usage": "Nghĩa khác: phát hành (release a film), thải ra (release gas).",
+     "ieltsUse": "Writing Task 2 môi trường: 'Factories release harmful gases into the air.'",
+     "pitfall": "Không cần giới từ phía sau: 'release the bird', không nói 'release out'.",
+     "example": "When you release the pressure, the cork slowly expands again.",
+     "example_vi": "Khi bạn thôi ấn, miếng bần từ từ nở ra lại.",
+     "examples": [
+      {
+       "en": "When you release the pressure, the cork slowly expands again.",
+       "vi": "Khi bạn thôi ấn, miếng bần từ từ nở ra lại."
+      },
+      {
+       "en": "The zoo released two turtles back into the sea.",
+       "vi": "Sở thú đã thả hai con rùa về biển."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "release pressure",
+       "vi": "giảm áp lực"
+      },
+      {
+       "phrase": "release gases",
+       "vi": "thải khí"
+      }
+     ],
+     "family": [
+      "release (n)"
+     ],
+     "img": "🕊️"
+    },
+    {
+     "word": "climate",
+     "pos": "n",
+     "ipa": "/ˈklaɪ.mət/",
+     "meaning_vi": "khí hậu",
+     "synonyms": [
+      "weather conditions"
+     ],
+     "context_en": "Cork oaks grow best in a warm, sunny climate.",
+     "context_vi": "Cây sồi bần phát triển tốt nhất ở vùng khí hậu ấm áp, nhiều nắng.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ đếm được",
+     "meaning": "khí hậu",
+     "usage": "Khí hậu là thời tiết trung bình lâu dài của một vùng; 'weather' là thời tiết từng ngày.",
+     "ieltsUse": "Chủ đề rất phổ biến: climate change trong Writing Task 2 và Speaking Part 3.",
+     "pitfall": "Nói 'The weather is nice today', không nói 'the climate is nice today'.",
+     "example": "Cork oaks grow best in a warm, sunny climate.",
+     "example_vi": "Cây sồi bần phát triển tốt nhất ở vùng khí hậu ấm áp, nhiều nắng.",
+     "examples": [
+      {
+       "en": "Cork oaks grow best in a warm, sunny climate.",
+       "vi": "Cây sồi bần phát triển tốt nhất ở vùng khí hậu ấm áp, nhiều nắng."
+      },
+      {
+       "en": "Vietnam has a tropical climate.",
+       "vi": "Việt Nam có khí hậu nhiệt đới."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "climate change",
+       "vi": "biến đổi khí hậu"
+      },
+      {
+       "phrase": "a mild climate",
+       "vi": "khí hậu ôn hoà"
+      }
+     ],
+     "family": [
+      "climatic (adj)"
+     ],
+     "img": "☀️"
+    },
+    {
+     "word": "minimum",
+     "pos": "n/adj",
+     "ipa": "/ˈmɪn.ɪ.məm/",
+     "meaning_vi": "mức tối thiểu; ít nhất",
+     "synonyms": [
+      "lowest",
+      "least"
+     ],
+     "context_en": "These trees need a minimum amount of rain each year to survive.",
+     "context_vi": "Loài cây này cần một lượng mưa tối thiểu mỗi năm để sống.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ / Tính từ",
+     "meaning": "mức tối thiểu; ít nhất",
+     "usage": "a minimum of + số lượng; the minimum age/wage. Trái nghĩa: maximum.",
+     "ieltsUse": "Writing Task 1: 'fell to a minimum of 10%' khi mô tả điểm thấp nhất.",
+     "pitfall": "Đừng nhầm 'minimum' (mức thấp nhất) với 'minimal' (rất ít, không đáng kể).",
+     "example": "These trees need a minimum amount of rain each year to survive.",
+     "example_vi": "Loài cây này cần một lượng mưa tối thiểu mỗi năm để sống.",
+     "examples": [
+      {
+       "en": "These trees need a minimum amount of rain each year to survive.",
+       "vi": "Loài cây này cần một lượng mưa tối thiểu mỗi năm để sống."
+      },
+      {
+       "en": "You need a minimum of 5.5 to join this course.",
+       "vi": "Bạn cần tối thiểu 5.5 để vào khoá học này."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "a minimum of",
+       "vi": "tối thiểu"
+      },
+      {
+       "phrase": "minimum wage",
+       "vi": "lương tối thiểu"
+      }
+     ],
+     "family": [
+      "minimal (adj)",
+      "minimise (v)"
+     ],
+     "img": "📉"
+    },
+    {
+     "word": "grape vine",
+     "pos": "n",
+     "ipa": "/ˈɡreɪp vaɪn/",
+     "meaning_vi": "cây nho, dây nho",
+     "synonyms": [
+      "vine",
+      "grapevine"
+     ],
+     "context_en": "Like grape vines, cork oaks can grow well in poor, dry soil.",
+     "context_vi": "Giống cây nho, sồi bần có thể sống tốt trên đất khô, nghèo dinh dưỡng.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ đếm được",
+     "meaning": "cây nho, dây nho",
+     "usage": "Thường viết liền 'grapevine'. Thành ngữ 'hear something on the grapevine' là nghe đồn.",
+     "ieltsUse": "Gặp trong Reading về nông nghiệp; thành ngữ 'on the grapevine' dùng tự nhiên trong Speaking.",
+     "pitfall": "'vine' là cây dây leo; 'wine' là rượu vang. Đừng viết nhầm.",
+     "example": "Like grape vines, cork oaks can grow well in poor, dry soil.",
+     "example_vi": "Giống cây nho, sồi bần có thể sống tốt trên đất khô, nghèo dinh dưỡng.",
+     "examples": [
+      {
+       "en": "Like grape vines, cork oaks can grow well in poor, dry soil.",
+       "vi": "Giống cây nho, sồi bần có thể sống tốt trên đất khô, nghèo dinh dưỡng."
+      },
+      {
+       "en": "Grape vines cover the hills around the village.",
+       "vi": "Những giàn nho phủ kín các ngọn đồi quanh làng."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "grow grape vines",
+       "vi": "trồng nho"
+      },
+      {
+       "phrase": "hear on the grapevine",
+       "vi": "nghe đồn"
+      }
+     ],
+     "family": [
+      "grape (n)",
+      "vineyard (n): vườn nho"
+     ],
+     "img": "🍇"
+    },
+    {
+     "word": "put down roots",
+     "pos": "phrase",
+     "ipa": "/pʊt daʊn ruːts/",
+     "meaning_vi": "đâm rễ, bén rễ; (nghĩa bóng) định cư lâu dài",
+     "synonyms": [
+      "take root",
+      "settle"
+     ],
+     "context_en": "Young cork oaks put down deep roots to find water underground.",
+     "context_vi": "Cây sồi bần non đâm rễ sâu để tìm nước dưới lòng đất.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Cụm động từ / thành ngữ",
+     "meaning": "đâm rễ, bén rễ; (nghĩa bóng) định cư lâu dài",
+     "usage": "Nghĩa đen: cây mọc rễ. Nghĩa bóng: ổn định cuộc sống ở một nơi.",
+     "ieltsUse": "Nghĩa bóng rất hay cho Speaking Part 2 và 3 về quê hương, nơi muốn sống.",
+     "pitfall": "Dùng 'roots' số nhiều; dạng V-ing là 'putting down roots'.",
+     "example": "Young cork oaks put down deep roots to find water underground.",
+     "example_vi": "Cây sồi bần non đâm rễ sâu để tìm nước dưới lòng đất.",
+     "examples": [
+      {
+       "en": "Young cork oaks put down deep roots to find water underground.",
+       "vi": "Cây sồi bần non đâm rễ sâu để tìm nước dưới lòng đất."
+      },
+      {
+       "en": "After years of travelling, they decided to put down roots in Đà Lạt.",
+       "vi": "Sau nhiều năm đi đây đi đó, họ quyết định định cư ở Đà Lạt."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "put down deep roots",
+       "vi": "đâm rễ sâu"
+      },
+      {
+       "phrase": "put down roots in a city",
+       "vi": "định cư ở một thành phố"
+      }
+     ],
+     "family": [
+      "root (n, v)",
+      "rooted (adj)"
+     ],
+     "img": "🪴"
+    },
+    {
+     "word": "in search of",
+     "pos": "phrase",
+     "ipa": "/ɪn sɜːtʃ əv/",
+     "meaning_vi": "để tìm kiếm (cái gì)",
+     "synonyms": [
+      "looking for",
+      "seeking"
+     ],
+     "context_en": "The roots grow deep in search of water and food.",
+     "context_vi": "Rễ cây đâm sâu để tìm nước và chất dinh dưỡng.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Cụm giới từ",
+     "meaning": "để tìm kiếm (cái gì)",
+     "usage": "in search of + danh từ. Trang trọng hơn 'looking for'.",
+     "ieltsUse": "Writing Task 2 về di cư: 'people move to cities in search of better jobs'.",
+     "pitfall": "Không nói 'in search for'. Sau 'of' là danh từ, không phải động từ.",
+     "example": "The roots grow deep in search of water and food.",
+     "example_vi": "Rễ cây đâm sâu để tìm nước và chất dinh dưỡng.",
+     "examples": [
+      {
+       "en": "The roots grow deep in search of water and food.",
+       "vi": "Rễ cây đâm sâu để tìm nước và chất dinh dưỡng."
+      },
+      {
+       "en": "Many young people move to big cities in search of work.",
+       "vi": "Nhiều người trẻ lên thành phố lớn để tìm việc."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "in search of work",
+       "vi": "đi tìm việc"
+      },
+      {
+       "phrase": "in search of a better life",
+       "vi": "tìm cuộc sống tốt hơn"
+      }
+     ],
+     "family": [
+      "search (n, v)"
+     ],
+     "img": "🔍"
+    },
+    {
+     "word": "region",
+     "pos": "n",
+     "ipa": "/ˈriː.dʒən/",
+     "meaning_vi": "vùng, khu vực, miền",
+     "synonyms": [
+      "area",
+      "zone",
+      "territory"
+     ],
+     "context_en": "A region in southern Portugal is famous for its cork forests.",
+     "context_vi": "Một vùng ở miền Nam Bồ Đào Nha nổi tiếng với rừng sồi bần.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ đếm được",
+     "meaning": "vùng, khu vực, miền",
+     "usage": "Thường chỉ vùng lớn trong một nước hoặc trên thế giới. 'in the region of + số' nghĩa là khoảng chừng.",
+     "ieltsUse": "Writing Task 1 mô tả số liệu theo vùng: 'in the northern region'.",
+     "pitfall": "Chữ 'g' đọc /dʒ/. Tính từ là 'regional'.",
+     "example": "A region in southern Portugal is famous for its cork forests.",
+     "example_vi": "Một vùng ở miền Nam Bồ Đào Nha nổi tiếng với rừng sồi bần.",
+     "examples": [
+      {
+       "en": "A region in southern Portugal is famous for its cork forests.",
+       "vi": "Một vùng ở miền Nam Bồ Đào Nha nổi tiếng với rừng sồi bần."
+      },
+      {
+       "en": "The Mekong Delta region produces a lot of rice.",
+       "vi": "Vùng đồng bằng sông Cửu Long sản xuất rất nhiều lúa gạo."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "a coastal region",
+       "vi": "vùng ven biển"
+      },
+      {
+       "phrase": "in the region of",
+       "vi": "khoảng chừng"
+      }
+     ],
+     "family": [
+      "regional (adj)",
+      "regionally (adv)"
+     ],
+     "img": "🗺️"
+    },
+    {
+     "word": "requirement",
+     "pos": "n",
+     "ipa": "/rɪˈkwaɪə.mənt/",
+     "meaning_vi": "yêu cầu, điều kiện cần thiết",
+     "synonyms": [
+      "condition",
+      "need",
+      "necessity"
+     ],
+     "context_en": "Heat, sunshine and some rain are the main requirements for cork oaks.",
+     "context_vi": "Nắng, nóng và một ít mưa là những điều kiện chính cho cây sồi bần.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ đếm được",
+     "meaning": "yêu cầu, điều kiện cần thiết",
+     "usage": "meet/fulfil the requirements = đáp ứng yêu cầu. Động từ: require.",
+     "ieltsUse": "Writing Task 2 về giáo dục, việc làm: 'entry requirements', 'meet the requirements'.",
+     "pitfall": "Dùng động từ 'meet', không nói 'reach the requirements'.",
+     "example": "Heat, sunshine and some rain are the main requirements for cork oaks.",
+     "example_vi": "Nắng, nóng và một ít mưa là những điều kiện chính cho cây sồi bần.",
+     "examples": [
+      {
+       "en": "Heat, sunshine and some rain are the main requirements for cork oaks.",
+       "vi": "Nắng, nóng và một ít mưa là những điều kiện chính cho cây sồi bần."
+      },
+      {
+       "en": "A good IELTS score is a requirement for this scholarship.",
+       "vi": "Điểm IELTS tốt là một yêu cầu của học bổng này."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "meet the requirements",
+       "vi": "đáp ứng yêu cầu"
+      },
+      {
+       "phrase": "entry requirements",
+       "vi": "điều kiện đầu vào"
+      }
+     ],
+     "family": [
+      "require (v)",
+      "required (adj)"
+     ],
+     "img": "📋"
+    },
+    {
+     "word": "producer",
+     "pos": "n",
+     "ipa": "/prəˈdʒuː.sər/",
+     "meaning_vi": "nhà sản xuất; nơi, nước sản xuất",
+     "synonyms": [
+      "maker",
+      "manufacturer",
+      "supplier"
+     ],
+     "context_en": "Portugal is the biggest cork producer in the world.",
+     "context_vi": "Bồ Đào Nha là nước sản xuất gỗ bần lớn nhất thế giới.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ đếm được",
+     "meaning": "nhà sản xuất; nơi, nước sản xuất",
+     "usage": "Dùng cho người, công ty hoặc quốc gia làm ra sản phẩm; cũng là nhà sản xuất phim.",
+     "ieltsUse": "Writing Task 1: 'the largest producer of rice' khi so sánh các quốc gia.",
+     "pitfall": "Phân biệt producer (người/nước sản xuất), product (sản phẩm), production (việc sản xuất, sản lượng).",
+     "example": "Portugal is the biggest cork producer in the world.",
+     "example_vi": "Bồ Đào Nha là nước sản xuất gỗ bần lớn nhất thế giới.",
+     "examples": [
+      {
+       "en": "Portugal is the biggest cork producer in the world.",
+       "vi": "Bồ Đào Nha là nước sản xuất gỗ bần lớn nhất thế giới."
+      },
+      {
+       "en": "Vietnam is a major coffee producer.",
+       "vi": "Việt Nam là một nước sản xuất cà phê lớn."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "the largest producer",
+       "vi": "nhà sản xuất lớn nhất"
+      },
+      {
+       "phrase": "a leading producer",
+       "vi": "nhà sản xuất hàng đầu"
+      }
+     ],
+     "family": [
+      "produce (v, n)",
+      "product (n)",
+      "production (n)",
+      "productive (adj)"
+     ],
+     "img": "🏭"
+    },
+    {
+     "word": "account for",
+     "pos": "phrasal v",
+     "ipa": "/əˈkaʊnt fɔːr/",
+     "meaning_vi": "chiếm (bao nhiêu phần trăm); giải thích cho",
+     "synonyms": [
+      "make up",
+      "represent",
+      "constitute"
+     ],
+     "context_en": "One country accounts for about half of the world's cork.",
+     "context_vi": "Một quốc gia chiếm khoảng một nửa lượng gỗ bần của thế giới.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Cụm động từ",
+     "meaning": "chiếm (bao nhiêu phần trăm); giải thích cho",
+     "usage": "Nghĩa 1: chiếm tỉ lệ (chỉ dùng chủ động). Nghĩa 2: giải thích (How do you account for this?).",
+     "ieltsUse": "Cụm rất cần cho Writing Task 1 biểu đồ tròn và bảng: 'Coal accounted for 30% of energy use.'",
+     "pitfall": "Không viết 'is accounted for 30%'. Chia thì theo năm của biểu đồ (accounts/accounted).",
+     "example": "One country accounts for about half of the world's cork.",
+     "example_vi": "Một quốc gia chiếm khoảng một nửa lượng gỗ bần của thế giới.",
+     "examples": [
+      {
+       "en": "One country accounts for about half of the world's cork.",
+       "vi": "Một quốc gia chiếm khoảng một nửa lượng gỗ bần của thế giới."
+      },
+      {
+       "en": "Rice accounts for 40% of the farm's income.",
+       "vi": "Lúa gạo chiếm 40% thu nhập của trang trại."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "account for a third of",
+       "vi": "chiếm một phần ba"
+      },
+      {
+       "phrase": "account for the largest share",
+       "vi": "chiếm phần lớn nhất"
+      }
+     ],
+     "family": [
+      "account (n)",
+      "accountant (n)",
+      "accountable (adj)"
+     ],
+     "img": "📊"
+    },
+    {
+     "word": "roughly",
+     "pos": "adv",
+     "ipa": "/ˈrʌf.li/",
+     "meaning_vi": "khoảng, xấp xỉ, đại khái",
+     "synonyms": [
+      "approximately",
+      "about",
+      "around"
+     ],
+     "context_en": "Roughly half of all cork comes from one country.",
+     "context_vi": "Khoảng một nửa lượng gỗ bần đến từ một quốc gia.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Trạng từ",
+     "meaning": "khoảng, xấp xỉ, đại khái",
+     "usage": "Đứng trước con số. Nghĩa khác: một cách thô bạo (treat someone roughly).",
+     "ieltsUse": "Writing Task 1 để làm tròn số liệu ('roughly a quarter'), tránh lặp 'about'.",
+     "pitfall": "'gh' đọc /f/: /ˈrʌf.li/. Đừng nhầm với 'rarely' (hiếm khi).",
+     "example": "Roughly half of all cork comes from one country.",
+     "example_vi": "Khoảng một nửa lượng gỗ bần đến từ một quốc gia.",
+     "examples": [
+      {
+       "en": "Roughly half of all cork comes from one country.",
+       "vi": "Khoảng một nửa lượng gỗ bần đến từ một quốc gia."
+      },
+      {
+       "en": "The trip takes roughly three hours.",
+       "vi": "Chuyến đi mất khoảng ba tiếng."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "roughly half",
+       "vi": "khoảng một nửa"
+      },
+      {
+       "phrase": "roughly speaking",
+       "vi": "nói đại khái"
+      }
+     ],
+     "family": [
+      "rough (adj)"
+     ],
+     "img": "🔢"
+    },
+    {
+     "word": "above all",
+     "pos": "phrase",
+     "ipa": "/əˌbʌv ˈɔːl/",
+     "meaning_vi": "trên hết, quan trọng nhất là",
+     "synonyms": [
+      "most importantly",
+      "primarily"
+     ],
+     "context_en": "Growing cork needs, above all, a lot of patience.",
+     "context_vi": "Trồng sồi lấy bần trên hết cần rất nhiều kiên nhẫn.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Cụm trạng từ",
+     "meaning": "trên hết, quan trọng nhất là",
+     "usage": "Nhấn mạnh điều quan trọng nhất; thường đứng đầu câu hoặc giữa hai dấu phẩy.",
+     "ieltsUse": "Từ nối hay cho Writing Task 2 và Speaking Part 3 để nhấn mạnh lý do chính.",
+     "pitfall": "Đừng nhầm với 'after all' (dù sao thì, rốt cuộc).",
+     "example": "Growing cork needs, above all, a lot of patience.",
+     "example_vi": "Trồng sồi lấy bần trên hết cần rất nhiều kiên nhẫn.",
+     "examples": [
+      {
+       "en": "Growing cork needs, above all, a lot of patience.",
+       "vi": "Trồng sồi lấy bần trên hết cần rất nhiều kiên nhẫn."
+      },
+      {
+       "en": "Above all, I want my parents to be healthy.",
+       "vi": "Trên hết, tôi muốn bố mẹ khoẻ mạnh."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "but above all",
+       "vi": "nhưng trên hết"
+      },
+      {
+       "phrase": "above all else",
+       "vi": "hơn tất cả"
+      }
+     ],
+     "family": [
+      "(cụm cố định)"
+     ],
+     "img": "⭐"
+    },
+    {
+     "word": "sapling",
+     "pos": "n",
+     "ipa": "/ˈsæp.lɪŋ/",
+     "meaning_vi": "cây non, cây con",
+     "synonyms": [
+      "young tree",
+      "seedling"
+     ],
+     "context_en": "A cork sapling needs about 25 years before its first harvest.",
+     "context_vi": "Một cây sồi bần non cần khoảng 25 năm trước lần thu hoạch đầu tiên.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ đếm được",
+     "meaning": "cây non, cây con",
+     "usage": "Cây non đã thành cây gỗ nhỏ; 'seedling' là cây mầm còn nhỏ hơn.",
+     "ieltsUse": "Reading và Writing về trồng rừng: 'plant saplings' khi bàn giải pháp môi trường.",
+     "pitfall": "Đừng nhầm với 'sampling' (lấy mẫu).",
+     "example": "A cork sapling needs about 25 years before its first harvest.",
+     "example_vi": "Một cây sồi bần non cần khoảng 25 năm trước lần thu hoạch đầu tiên.",
+     "examples": [
+      {
+       "en": "A cork sapling needs about 25 years before its first harvest.",
+       "vi": "Một cây sồi bần non cần khoảng 25 năm trước lần thu hoạch đầu tiên."
+      },
+      {
+       "en": "Volunteers planted 500 saplings along the river.",
+       "vi": "Tình nguyện viên trồng 500 cây non dọc bờ sông."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "plant saplings",
+       "vi": "trồng cây non"
+      },
+      {
+       "phrase": "a young sapling",
+       "vi": "cây non"
+      }
+     ],
+     "family": [
+      "sap (n): nhựa cây"
+     ],
+     "img": "🌱"
+    },
+    {
+     "word": "harvest",
+     "pos": "n/v",
+     "ipa": "/ˈhɑː.vɪst/",
+     "meaning_vi": "vụ thu hoạch; thu hoạch",
+     "synonyms": [
+      "crop",
+      "yield",
+      "gather"
+     ],
+     "context_en": "Cork is harvested by hand about every nine or ten years.",
+     "context_vi": "Bần được thu hoạch bằng tay khoảng chín, mười năm một lần.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ / Động từ",
+     "meaning": "vụ thu hoạch; thu hoạch",
+     "usage": "Danh từ: the harvest (vụ thu hoạch). Động từ: harvest crops/cork.",
+     "ieltsUse": "Writing Task 1 quy trình nông nghiệp: 'The crops are harvested and then transported.'",
+     "pitfall": "Quy trình dùng bị động 'are harvested'. Trọng âm âm đầu.",
+     "example": "Cork is harvested by hand about every nine or ten years.",
+     "example_vi": "Bần được thu hoạch bằng tay khoảng chín, mười năm một lần.",
+     "examples": [
+      {
+       "en": "Cork is harvested by hand about every nine or ten years.",
+       "vi": "Bần được thu hoạch bằng tay khoảng chín, mười năm một lần."
+      },
+      {
+       "en": "Farmers are busy during the rice harvest.",
+       "vi": "Nông dân rất bận vào mùa gặt lúa."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "the first harvest",
+       "vi": "lần thu hoạch đầu tiên"
+      },
+      {
+       "phrase": "a good harvest",
+       "vi": "vụ mùa bội thu"
+      }
+     ],
+     "family": [
+      "harvester (n)"
+     ],
+     "img": "🌾"
+    },
+    {
+     "word": "gap",
+     "pos": "n",
+     "ipa": "/ɡæp/",
+     "meaning_vi": "khoảng cách, khoảng trống (thời gian, không gian)",
+     "synonyms": [
+      "interval",
+      "space",
+      "break"
+     ],
+     "context_en": "There must be a gap of about ten years between two harvests.",
+     "context_vi": "Giữa hai lần thu hoạch phải cách nhau khoảng mười năm.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ đếm được",
+     "meaning": "khoảng cách, khoảng trống (thời gian, không gian)",
+     "usage": "a gap between A and B; a gap of + thời gian; nghĩa bóng: sự chênh lệch (the gender gap).",
+     "ieltsUse": "Writing Task 2: 'the gap between rich and poor', 'the generation gap'.",
+     "pitfall": "Nói về hai bên thì dùng 'between', không dùng 'gap of A and B'.",
+     "example": "There must be a gap of about ten years between two harvests.",
+     "example_vi": "Giữa hai lần thu hoạch phải cách nhau khoảng mười năm.",
+     "examples": [
+      {
+       "en": "There must be a gap of about ten years between two harvests.",
+       "vi": "Giữa hai lần thu hoạch phải cách nhau khoảng mười năm."
+      },
+      {
+       "en": "There is a big gap between rich and poor in many cities.",
+       "vi": "Ở nhiều thành phố có khoảng cách lớn giữa người giàu và người nghèo."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "the generation gap",
+       "vi": "khoảng cách thế hệ"
+      },
+      {
+       "phrase": "a gap year",
+       "vi": "năm nghỉ trước đại học"
+      }
+     ],
+     "family": [
+      "(ít từ phái sinh)"
+     ],
+     "img": "↔️"
+    },
+    {
+     "word": "approximately",
+     "pos": "adv",
+     "ipa": "/əˈprɒk.sɪ.mət.li/",
+     "meaning_vi": "xấp xỉ, khoảng chừng",
+     "synonyms": [
+      "roughly",
+      "about",
+      "around"
+     ],
+     "context_en": "The bark is removed approximately once every decade.",
+     "context_vi": "Vỏ cây được bóc khoảng mười năm một lần.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Trạng từ",
+     "meaning": "xấp xỉ, khoảng chừng",
+     "usage": "Trang trọng hơn 'about'; đứng trước con số.",
+     "ieltsUse": "Rất cần cho Writing Task 1 để nói số liệu ước lượng; dùng xen kẽ với 'roughly', 'around'.",
+     "pitfall": "Không dùng chung với 'about' (sai: approximately about 50).",
+     "example": "The bark is removed approximately once every decade.",
+     "example_vi": "Vỏ cây được bóc khoảng mười năm một lần.",
+     "examples": [
+      {
+       "en": "The bark is removed approximately once every decade.",
+       "vi": "Vỏ cây được bóc khoảng mười năm một lần."
+      },
+      {
+       "en": "The hall can hold approximately 300 people.",
+       "vi": "Hội trường chứa được khoảng 300 người."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "approximately half",
+       "vi": "xấp xỉ một nửa"
+      },
+      {
+       "phrase": "approximately 20%",
+       "vi": "khoảng 20%"
+      }
+     ],
+     "family": [
+      "approximate (adj, v)",
+      "approximation (n)"
+     ],
+     "img": "🧮"
+    },
+    {
+     "word": "decade",
+     "pos": "n",
+     "ipa": "/ˈdek.eɪd/",
+     "meaning_vi": "thập kỷ (10 năm)",
+     "synonyms": [
+      "ten years"
+     ],
+     "context_en": "Each cork oak can only be stripped about once a decade.",
+     "context_vi": "Mỗi cây sồi bần chỉ được bóc vỏ khoảng mười năm một lần.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ đếm được",
+     "meaning": "thập kỷ (10 năm)",
+     "usage": "over the past decade; for decades = suốt nhiều thập kỷ.",
+     "ieltsUse": "Writing Task 1 có trục thời gian: 'over a decade', 'in the following decade'.",
+     "pitfall": "Đừng nhầm với 'decay' (mục nát). Trọng âm âm đầu.",
+     "example": "Each cork oak can only be stripped about once a decade.",
+     "example_vi": "Mỗi cây sồi bần chỉ được bóc vỏ khoảng mười năm một lần.",
+     "examples": [
+      {
+       "en": "Each cork oak can only be stripped about once a decade.",
+       "vi": "Mỗi cây sồi bần chỉ được bóc vỏ khoảng mười năm một lần."
+      },
+      {
+       "en": "The city has changed a lot over the last decade.",
+       "vi": "Thành phố đã thay đổi nhiều trong thập kỷ qua."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "over the past decade",
+       "vi": "trong thập kỷ qua"
+      },
+      {
+       "phrase": "for decades",
+       "vi": "suốt nhiều thập kỷ"
+      }
+     ],
+     "family": [
+      "(ít từ phái sinh)"
+     ],
+     "img": "🔟"
+    },
+    {
+     "word": "separate",
+     "pos": "v",
+     "ipa": "/ˈsep.ər.eɪt/",
+     "meaning_vi": "tách rời, phân cách, chia ra",
+     "synonyms": [
+      "divide",
+      "split",
+      "keep apart"
+     ],
+     "context_en": "Ten years separate one cork harvest from the next.",
+     "context_vi": "Mười năm phân cách lần thu hoạch bần này với lần sau.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Động từ",
+     "meaning": "tách rời, phân cách, chia ra",
+     "usage": "separate A from B. Tính từ 'separate' (riêng biệt) đọc /ˈsep.ər.ət/.",
+     "ieltsUse": "Writing Task 1 quy trình tái chế: 'The materials are separated into groups.'",
+     "pitfall": "Chính tả hay sai: 'seperate' (sai), 'separate' (đúng). Động từ đọc /-eɪt/, tính từ đọc /-ət/.",
+     "example": "Ten years separate one cork harvest from the next.",
+     "example_vi": "Mười năm phân cách lần thu hoạch bần này với lần sau.",
+     "examples": [
+      {
+       "en": "Ten years separate one cork harvest from the next.",
+       "vi": "Mười năm phân cách lần thu hoạch bần này với lần sau."
+      },
+      {
+       "en": "Please separate the plastic from the paper.",
+       "vi": "Hãy tách nhựa ra khỏi giấy."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "separate A from B",
+       "vi": "tách A khỏi B"
+      },
+      {
+       "phrase": "separate into groups",
+       "vi": "chia thành nhóm"
+      }
+     ],
+     "family": [
+      "separate (adj)",
+      "separation (n)",
+      "separately (adv)"
+     ],
+     "img": "✂️"
+    },
+    {
+     "word": "individual",
+     "pos": "adj",
+     "ipa": "/ˌɪn.dɪˈvɪdʒ.u.əl/",
+     "meaning_vi": "riêng lẻ, từng (cái) một; cá nhân",
+     "synonyms": [
+      "single",
+      "separate",
+      "specific"
+     ],
+     "context_en": "Workers check each individual tree before taking its bark.",
+     "context_vi": "Thợ kiểm tra từng cây một trước khi bóc vỏ.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Tính từ",
+     "meaning": "riêng lẻ, từng (cái) một; cá nhân",
+     "usage": "Tính từ đứng trước danh từ; danh từ 'an individual' là một cá nhân.",
+     "ieltsUse": "Writing Task 2: 'individuals and governments', cặp từ hay dùng khi bàn trách nhiệm.",
+     "pitfall": "Trọng âm rơi vào âm 'vi': in-di-VI-du-al.",
+     "example": "Workers check each individual tree before taking its bark.",
+     "example_vi": "Thợ kiểm tra từng cây một trước khi bóc vỏ.",
+     "examples": [
+      {
+       "en": "Workers check each individual tree before taking its bark.",
+       "vi": "Thợ kiểm tra từng cây một trước khi bóc vỏ."
+      },
+      {
+       "en": "Teachers should pay attention to individual students.",
+       "vi": "Giáo viên nên chú ý tới từng học sinh."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "individual needs",
+       "vi": "nhu cầu riêng"
+      },
+      {
+       "phrase": "each individual",
+       "vi": "từng người, từng cái"
+      }
+     ],
+     "family": [
+      "individually (adv)",
+      "individuality (n)"
+     ],
+     "img": "🧍"
+    },
+    {
+     "word": "damp",
+     "pos": "adj",
+     "ipa": "/dæmp/",
+     "meaning_vi": "ẩm ướt, ẩm thấp",
+     "synonyms": [
+      "moist",
+      "humid",
+      "wet"
+     ],
+     "context_en": "If the air is too damp, removing the bark can harm the tree.",
+     "context_vi": "Nếu không khí quá ẩm, việc bóc vỏ có thể làm hại cây.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Tính từ",
+     "meaning": "ẩm ướt, ẩm thấp",
+     "usage": "Hơi ướt, thường gây khó chịu (damp walls, damp clothes). Nhẹ hơn 'wet'.",
+     "ieltsUse": "Speaking về thời tiết, nhà ở: 'The weather in spring is cold and damp.'",
+     "pitfall": "'damp' thường mang nghĩa tiêu cực; 'moist' trung tính hoặc tích cực (moist cake).",
+     "example": "If the air is too damp, removing the bark can harm the tree.",
+     "example_vi": "Nếu không khí quá ẩm, việc bóc vỏ có thể làm hại cây.",
+     "examples": [
+      {
+       "en": "If the air is too damp, removing the bark can harm the tree.",
+       "vi": "Nếu không khí quá ẩm, việc bóc vỏ có thể làm hại cây."
+      },
+      {
+       "en": "Don't wear that shirt; it's still damp.",
+       "vi": "Đừng mặc áo đó, nó vẫn còn ẩm."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "damp weather",
+       "vi": "thời tiết ẩm"
+      },
+      {
+       "phrase": "damp clothes",
+       "vi": "quần áo ẩm"
+      }
+     ],
+     "family": [
+      "dampness (n)",
+      "dampen (v)"
+     ],
+     "img": "💧"
+    },
+    {
+     "word": "damage",
+     "pos": "v",
+     "ipa": "/ˈdæm.ɪdʒ/",
+     "meaning_vi": "làm hại, gây hư hỏng",
+     "synonyms": [
+      "harm",
+      "hurt",
+      "injure"
+     ],
+     "context_en": "Cutting too deep will damage the tree.",
+     "context_vi": "Rạch quá sâu sẽ làm hỏng cây.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Động từ",
+     "meaning": "làm hại, gây hư hỏng",
+     "usage": "damage + vật. Người bị thương thì dùng 'injure'. Danh từ 'damage' không đếm được.",
+     "ieltsUse": "Writing Task 2 môi trường: 'damage the environment', 'cause serious damage'.",
+     "pitfall": "Nói 'a lot of damage', không nói 'damages' (trừ nghĩa pháp lý: tiền bồi thường).",
+     "example": "Cutting too deep will damage the tree.",
+     "example_vi": "Rạch quá sâu sẽ làm hỏng cây.",
+     "examples": [
+      {
+       "en": "Cutting too deep will damage the tree.",
+       "vi": "Rạch quá sâu sẽ làm hỏng cây."
+      },
+      {
+       "en": "The storm damaged many houses.",
+       "vi": "Cơn bão làm hư hại nhiều ngôi nhà."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "damage the environment",
+       "vi": "huỷ hoại môi trường"
+      },
+      {
+       "phrase": "cause damage",
+       "vi": "gây thiệt hại"
+      }
+     ],
+     "family": [
+      "damage (n)",
+      "damaging (adj)",
+      "damaged (adj)"
+     ],
+     "img": "💥"
+    },
+    {
+     "word": "profession",
+     "pos": "n",
+     "ipa": "/prəˈfeʃ.ən/",
+     "meaning_vi": "nghề nghiệp (cần đào tạo, kỹ năng)",
+     "synonyms": [
+      "occupation",
+      "job",
+      "career"
+     ],
+     "context_en": "Stripping cork is a skilled profession passed from father to son.",
+     "context_vi": "Bóc bần là một nghề cần tay nghề, được cha truyền con nối.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ đếm được",
+     "meaning": "nghề nghiệp (cần đào tạo, kỹ năng)",
+     "usage": "Thường chỉ nghề cần đào tạo bài bản (bác sĩ, luật sư, giáo viên). 'by profession' là làm nghề gì.",
+     "ieltsUse": "Speaking Part 1 (Work) và Writing Task 2 về nghề nghiệp, thu nhập.",
+     "pitfall": "Đừng nhầm với 'professional' (chuyên nghiệp; người chuyên nghiệp).",
+     "example": "Stripping cork is a skilled profession passed from father to son.",
+     "example_vi": "Bóc bần là một nghề cần tay nghề, được cha truyền con nối.",
+     "examples": [
+      {
+       "en": "Stripping cork is a skilled profession passed from father to son.",
+       "vi": "Bóc bần là một nghề cần tay nghề, được cha truyền con nối."
+      },
+      {
+       "en": "Teaching is a respected profession in Vietnam.",
+       "vi": "Dạy học là một nghề được kính trọng ở Việt Nam."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "the medical profession",
+       "vi": "ngành y"
+      },
+      {
+       "phrase": "a doctor by profession",
+       "vi": "làm nghề bác sĩ"
+      }
+     ],
+     "family": [
+      "professional (adj, n)",
+      "professionally (adv)"
+     ],
+     "img": "👷"
+    },
+    {
+     "word": "means",
+     "pos": "n (số ít & số nhiều giống nhau)",
+     "ipa": "/miːnz/",
+     "meaning_vi": "phương tiện, cách thức, biện pháp",
+     "synonyms": [
+      "method",
+      "way",
+      "tool"
+     ],
+     "context_en": "There is still no machine that can serve as a means of removing cork.",
+     "context_vi": "Đến nay vẫn chưa có máy nào làm phương tiện bóc bần được.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ (số ít = số nhiều)",
+     "meaning": "phương tiện, cách thức, biện pháp",
+     "usage": "a means of + danh từ/V-ing; 'by means of' là bằng cách. Luôn có 's' kể cả số ít.",
+     "ieltsUse": "'means of transport', 'means of communication' xuất hiện rất nhiều trong Writing và Speaking.",
+     "pitfall": "Không bỏ 's': 'a means', không phải 'a mean'.",
+     "example": "There is still no machine that can serve as a means of removing cork.",
+     "example_vi": "Đến nay vẫn chưa có máy nào làm phương tiện bóc bần được.",
+     "examples": [
+      {
+       "en": "There is still no machine that can serve as a means of removing cork.",
+       "vi": "Đến nay vẫn chưa có máy nào làm phương tiện bóc bần được."
+      },
+      {
+       "en": "The bicycle is a cheap means of transport.",
+       "vi": "Xe đạp là phương tiện đi lại rẻ tiền."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "a means of transport",
+       "vi": "phương tiện giao thông"
+      },
+      {
+       "phrase": "by means of",
+       "vi": "bằng cách"
+      }
+     ],
+     "family": [
+      "mean (v): có nghĩa là (khác nghĩa)"
+     ],
+     "img": "🚲"
+    },
+    {
+     "word": "invent",
+     "pos": "v",
+     "ipa": "/ɪnˈvent/",
+     "meaning_vi": "phát minh, sáng chế",
+     "synonyms": [
+      "create",
+      "design",
+      "devise"
+     ],
+     "context_en": "Nobody has invented a machine that strips cork as well as a person.",
+     "context_vi": "Chưa ai phát minh ra máy bóc bần giỏi bằng con người.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Động từ",
+     "meaning": "phát minh, sáng chế",
+     "usage": "Tạo ra thứ chưa từng có. So sánh 'discover' là tìm ra thứ đã có sẵn.",
+     "ieltsUse": "Speaking Part 2 về một phát minh; Writing Task 2 về công nghệ.",
+     "pitfall": "invent (sáng chế cái mới) khác discover (phát hiện cái có sẵn).",
+     "example": "Nobody has invented a machine that strips cork as well as a person.",
+     "example_vi": "Chưa ai phát minh ra máy bóc bần giỏi bằng con người.",
+     "examples": [
+      {
+       "en": "Nobody has invented a machine that strips cork as well as a person.",
+       "vi": "Chưa ai phát minh ra máy bóc bần giỏi bằng con người."
+      },
+      {
+       "en": "Who invented the telephone?",
+       "vi": "Ai đã phát minh ra điện thoại?"
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "invent a machine",
+       "vi": "phát minh ra máy"
+      },
+      {
+       "phrase": "newly invented",
+       "vi": "mới được phát minh"
+      }
+     ],
+     "family": [
+      "invention (n)",
+      "inventor (n)",
+      "inventive (adj)"
+     ],
+     "img": "💡"
+    },
+    {
+     "word": "vertical",
+     "pos": "adj",
+     "ipa": "/ˈvɜː.tɪ.kəl/",
+     "meaning_vi": "thẳng đứng, theo chiều dọc",
+     "synonyms": [
+      "upright",
+      "perpendicular"
+     ],
+     "context_en": "First, the workers make vertical cuts in the bark.",
+     "context_vi": "Đầu tiên, thợ rạch những đường thẳng đứng trên vỏ cây.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Tính từ",
+     "meaning": "thẳng đứng, theo chiều dọc",
+     "usage": "Trái nghĩa: horizontal (nằm ngang). Trạng từ: vertically.",
+     "ieltsUse": "Writing Task 1: 'the vertical axis shows...' khi mô tả biểu đồ.",
+     "pitfall": "Trục tung là vertical axis, trục hoành là horizontal axis; đừng đảo.",
+     "example": "First, the workers make vertical cuts in the bark.",
+     "example_vi": "Đầu tiên, thợ rạch những đường thẳng đứng trên vỏ cây.",
+     "examples": [
+      {
+       "en": "First, the workers make vertical cuts in the bark.",
+       "vi": "Đầu tiên, thợ rạch những đường thẳng đứng trên vỏ cây."
+      },
+      {
+       "en": "The climbers looked up at the vertical cliff.",
+       "vi": "Những người leo núi nhìn lên vách đá dựng đứng."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "a vertical line",
+       "vi": "đường thẳng đứng"
+      },
+      {
+       "phrase": "the vertical axis",
+       "vi": "trục tung"
+      }
+     ],
+     "family": [
+      "vertically (adv)"
+     ],
+     "img": "↕️"
+    },
+    {
+     "word": "axe",
+     "pos": "n",
+     "ipa": "/æks/",
+     "meaning_vi": "cái rìu",
+     "synonyms": [
+      "hatchet",
+      "chopper"
+     ],
+     "context_en": "Cork strippers use a small, sharp axe to cut the bark.",
+     "context_vi": "Thợ bóc bần dùng một chiếc rìu nhỏ, sắc để rạch vỏ.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ đếm được",
+     "meaning": "cái rìu",
+     "usage": "Anh-Anh 'axe', Anh-Mỹ 'ax'; số nhiều 'axes'. Động từ 'axe' là cắt giảm (việc làm, dự án).",
+     "ieltsUse": "Gặp trong Reading mô tả quy trình thủ công; nghĩa 'cắt giảm' hay gặp trong báo chí.",
+     "pitfall": "'axes' là số nhiều của cả 'axe' (rìu) và 'axis' (trục) nhưng đọc khác nhau.",
+     "example": "Cork strippers use a small, sharp axe to cut the bark.",
+     "example_vi": "Thợ bóc bần dùng một chiếc rìu nhỏ, sắc để rạch vỏ.",
+     "examples": [
+      {
+       "en": "Cork strippers use a small, sharp axe to cut the bark.",
+       "vi": "Thợ bóc bần dùng một chiếc rìu nhỏ, sắc để rạch vỏ."
+      },
+      {
+       "en": "He used an axe to chop firewood.",
+       "vi": "Anh ấy dùng rìu để chẻ củi."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "a sharp axe",
+       "vi": "rìu sắc"
+      },
+      {
+       "phrase": "chop with an axe",
+       "vi": "chặt bằng rìu"
+      }
+     ],
+     "family": [
+      "axe (v): cắt giảm"
+     ],
+     "img": "🪓"
+    },
+    {
+     "word": "lever / prise away",
+     "pos": "v",
+     "ipa": "/ˈliː.vər/ – /praɪz əˈweɪ/",
+     "meaning_vi": "bẩy ra, nạy ra, tách ra",
+     "synonyms": [
+      "pry",
+      "force open",
+      "pull off"
+     ],
+     "context_en": "Then they carefully lever the bark away from the tree.",
+     "context_vi": "Sau đó họ cẩn thận bẩy lớp vỏ ra khỏi cây.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Động từ / cụm động từ",
+     "meaning": "bẩy ra, nạy ra, tách ra",
+     "usage": "lever/prise something off/away/open: dùng lực bẩy để tách. 'prise' là Anh-Anh, Anh-Mỹ dùng 'pry'.",
+     "ieltsUse": "Gặp trong Reading mô tả thao tác thủ công; nhận ra nhanh nhóm động từ 'tách ra'.",
+     "pitfall": "Danh từ 'lever' là đòn bẩy. Đừng nhầm 'prise' với 'prize' (giải thưởng).",
+     "example": "Then they carefully lever the bark away from the tree.",
+     "example_vi": "Sau đó họ cẩn thận bẩy lớp vỏ ra khỏi cây.",
+     "examples": [
+      {
+       "en": "Then they carefully lever the bark away from the tree.",
+       "vi": "Sau đó họ cẩn thận bẩy lớp vỏ ra khỏi cây."
+      },
+      {
+       "en": "He prised the lid off the paint tin with a coin.",
+       "vi": "Anh ấy nạy nắp hộp sơn bằng một đồng xu."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "prise open",
+       "vi": "nạy mở"
+      },
+      {
+       "phrase": "lever off",
+       "vi": "bẩy ra"
+      }
+     ],
+     "family": [
+      "lever (n): đòn bẩy",
+      "leverage (n)"
+     ],
+     "img": "🔧"
+    },
+    {
+     "word": "semi-circular",
+     "pos": "adj",
+     "ipa": "/ˌsem.iˈsɜː.kjə.lər/",
+     "meaning_vi": "hình bán nguyệt (nửa hình tròn)",
+     "synonyms": [
+      "half-round",
+      "crescent"
+     ],
+     "context_en": "A skilled worker can remove one large semi-circular piece of bark.",
+     "context_vi": "Người thợ giỏi có thể bóc được một mảng vỏ lớn hình bán nguyệt.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Tính từ",
+     "meaning": "hình bán nguyệt (nửa hình tròn)",
+     "usage": "'semi-' là một nửa; 'circular' là hình tròn. Danh từ: semicircle.",
+     "ieltsUse": "Writing Task 1 bản đồ, sơ đồ khi mô tả hình dạng.",
+     "pitfall": "Viết có gạch nối hay viết liền (semicircular) đều được, nhưng thống nhất trong một bài.",
+     "example": "A skilled worker can remove one large semi-circular piece of bark.",
+     "example_vi": "Người thợ giỏi có thể bóc được một mảng vỏ lớn hình bán nguyệt.",
+     "examples": [
+      {
+       "en": "A skilled worker can remove one large semi-circular piece of bark.",
+       "vi": "Người thợ giỏi có thể bóc được một mảng vỏ lớn hình bán nguyệt."
+      },
+      {
+       "en": "The seats were arranged in a semi-circular shape.",
+       "vi": "Ghế được xếp thành hình bán nguyệt."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "a semi-circular shape",
+       "vi": "hình bán nguyệt"
+      },
+      {
+       "phrase": "semi-final",
+       "vi": "bán kết (cùng tiền tố)"
+      }
+     ],
+     "family": [
+      "semicircle (n)",
+      "circle (n)",
+      "circular (adj)"
+     ],
+     "img": "🌗"
+    },
+    {
+     "word": "husk",
+     "pos": "n",
+     "ipa": "/hʌsk/",
+     "meaning_vi": "lớp vỏ ngoài (của hạt, quả, thân cây)",
+     "synonyms": [
+      "shell",
+      "outer covering",
+      "bark"
+     ],
+     "context_en": "The bark comes off as one long husk around the trunk.",
+     "context_vi": "Lớp vỏ bong ra thành một mảng dài bao quanh thân cây.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ đếm được",
+     "meaning": "lớp vỏ ngoài (của hạt, quả, thân cây)",
+     "usage": "Thường dùng cho vỏ khô bên ngoài của hạt, ngô, dừa (coconut husk).",
+     "ieltsUse": "Gặp trong Reading và Writing Task 1 quy trình chế biến nông sản.",
+     "pitfall": "'husk' (vỏ khô) khác 'skin' hay 'peel' (vỏ mỏng của trái cây như chuối, táo).",
+     "example": "The bark comes off as one long husk around the trunk.",
+     "example_vi": "Lớp vỏ bong ra thành một mảng dài bao quanh thân cây.",
+     "examples": [
+      {
+       "en": "The bark comes off as one long husk around the trunk.",
+       "vi": "Lớp vỏ bong ra thành một mảng dài bao quanh thân cây."
+      },
+      {
+       "en": "Rice husks can be burned to make energy.",
+       "vi": "Vỏ trấu có thể đốt để tạo năng lượng."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "rice husk",
+       "vi": "vỏ trấu"
+      },
+      {
+       "phrase": "coconut husk",
+       "vi": "xơ dừa"
+      }
+     ],
+     "family": [
+      "husky (adj): khàn (giọng), khác nghĩa"
+     ],
+     "img": "🌰"
+    },
+    {
+     "word": "insect",
+     "pos": "n",
+     "ipa": "/ˈɪn.sekt/",
+     "meaning_vi": "côn trùng, sâu bọ",
+     "synonyms": [
+      "bug",
+      "pest"
+     ],
+     "context_en": "The cork is boiled to kill any insects hiding inside.",
+     "context_vi": "Bần được luộc sôi để diệt côn trùng ẩn bên trong.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ đếm được",
+     "meaning": "côn trùng, sâu bọ",
+     "usage": "Động vật nhỏ có sáu chân. 'insect bite' là vết côn trùng cắn.",
+     "ieltsUse": "Gặp trong Reading về sinh học, nông nghiệp; Writing Task 1 vòng đời côn trùng.",
+     "pitfall": "Nhện không phải 'insect' (nhện có tám chân). 'pest' là sinh vật gây hại nói chung.",
+     "example": "The cork is boiled to kill any insects hiding inside.",
+     "example_vi": "Bần được luộc sôi để diệt côn trùng ẩn bên trong.",
+     "examples": [
+      {
+       "en": "The cork is boiled to kill any insects hiding inside.",
+       "vi": "Bần được luộc sôi để diệt côn trùng ẩn bên trong."
+      },
+      {
+       "en": "Bees and butterflies are useful insects.",
+       "vi": "Ong và bướm là những loài côn trùng có ích."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "insect bite",
+       "vi": "vết côn trùng đốt"
+      },
+      {
+       "phrase": "kill insects",
+       "vi": "diệt côn trùng"
+      }
+     ],
+     "family": [
+      "insecticide (n): thuốc trừ sâu"
+     ],
+     "img": "🐛"
+    },
+    {
+     "word": "remain",
+     "pos": "v",
+     "ipa": "/rɪˈmeɪn/",
+     "meaning_vi": "còn lại, sót lại; vẫn (ở trạng thái)",
+     "synonyms": [
+      "stay",
+      "be left",
+      "survive"
+     ],
+     "context_en": "Boiling removes any dirt that might remain in the bark.",
+     "context_vi": "Luộc sôi giúp loại bỏ bụi bẩn có thể còn sót lại trong vỏ.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Động từ",
+     "meaning": "còn lại, sót lại; vẫn (ở trạng thái)",
+     "usage": "Hai nghĩa: (1) còn lại; (2) remain + tính từ = vẫn giữ trạng thái (remain calm).",
+     "ieltsUse": "Writing Task 1: 'remained stable/unchanged', rất hay dùng khi số liệu đi ngang.",
+     "pitfall": "Không dùng bị động 'was remained'. Sau 'remain' là tính từ, không phải trạng từ.",
+     "example": "Boiling removes any dirt that might remain in the bark.",
+     "example_vi": "Luộc sôi giúp loại bỏ bụi bẩn có thể còn sót lại trong vỏ.",
+     "examples": [
+      {
+       "en": "Boiling removes any dirt that might remain in the bark.",
+       "vi": "Luộc sôi giúp loại bỏ bụi bẩn có thể còn sót lại trong vỏ."
+      },
+      {
+       "en": "Prices remained stable throughout the year.",
+       "vi": "Giá cả vẫn ổn định suốt cả năm."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "remain stable",
+       "vi": "giữ ổn định"
+      },
+      {
+       "phrase": "remain unchanged",
+       "vi": "không thay đổi"
+      }
+     ],
+     "family": [
+      "remainder (n)",
+      "remains (n)",
+      "remaining (adj)"
+     ],
+     "img": "⏸️"
+    },
+    {
+     "word": "bottle stopper",
+     "pos": "n",
+     "ipa": "/ˈbɒt.əl ˌstɒp.ər/",
+     "meaning_vi": "nút chai",
+     "synonyms": [
+      "cork",
+      "plug",
+      "cap"
+     ],
+     "context_en": "Most cork is made into bottle stoppers for wine.",
+     "context_vi": "Phần lớn gỗ bần được làm thành nút chai rượu vang.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ đếm được",
+     "meaning": "nút chai",
+     "usage": "'stopper' là vật bịt miệng chai, lọ. Nút chai bằng bần thường gọi luôn là 'a cork'.",
+     "ieltsUse": "Gặp trong Reading về vật liệu, sản phẩm; liên hệ với 'screw cap' (nắp vặn).",
+     "pitfall": "'cork' vừa là chất liệu (không đếm được) vừa là cái nút (đếm được: a cork, two corks).",
+     "example": "Most cork is made into bottle stoppers for wine.",
+     "example_vi": "Phần lớn gỗ bần được làm thành nút chai rượu vang.",
+     "examples": [
+      {
+       "en": "Most cork is made into bottle stoppers for wine.",
+       "vi": "Phần lớn gỗ bần được làm thành nút chai rượu vang."
+      },
+      {
+       "en": "She lost the stopper, so the perfume dried out.",
+       "vi": "Cô ấy làm mất nút nên lọ nước hoa bị khô."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "a cork stopper",
+       "vi": "nút bần"
+      },
+      {
+       "phrase": "a glass stopper",
+       "vi": "nút thuỷ tinh"
+      }
+     ],
+     "family": [
+      "stop (v)",
+      "stopper (n)"
+     ],
+     "img": "🍾"
+    },
+    {
+     "word": "remainder",
+     "pos": "n",
+     "ipa": "/rɪˈmeɪn.dər/",
+     "meaning_vi": "phần còn lại",
+     "synonyms": [
+      "rest",
+      "leftovers",
+      "remaining part"
+     ],
+     "context_en": "Most of the remainder is used to build houses.",
+     "context_vi": "Phần lớn lượng còn lại được dùng để xây nhà.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ (thường đi với 'the')",
+     "meaning": "phần còn lại",
+     "usage": "the remainder (of something). Cách nói thân mật hơn: the rest.",
+     "ieltsUse": "Writing Task 1 biểu đồ tròn: 'the remainder was spent on...' để nói phần còn lại.",
+     "pitfall": "Đừng nhầm với 'reminder' (lời nhắc).",
+     "example": "Most of the remainder is used to build houses.",
+     "example_vi": "Phần lớn lượng còn lại được dùng để xây nhà.",
+     "examples": [
+      {
+       "en": "Most of the remainder is used to build houses.",
+       "vi": "Phần lớn lượng còn lại được dùng để xây nhà."
+      },
+      {
+       "en": "I spent the remainder of the day reading.",
+       "vi": "Tôi dành phần còn lại của ngày để đọc sách."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "the remainder of the year",
+       "vi": "phần còn lại của năm"
+      },
+      {
+       "phrase": "the remainder went to",
+       "vi": "phần còn lại dành cho"
+      }
+     ],
+     "family": [
+      "remain (v)",
+      "remaining (adj)"
+     ],
+     "img": "➗"
+    },
+    {
+     "word": "construction trade",
+     "pos": "n",
+     "ipa": "/kənˈstrʌk.ʃən treɪd/",
+     "meaning_vi": "ngành xây dựng",
+     "synonyms": [
+      "building industry",
+      "construction industry"
+     ],
+     "context_en": "Cork boards are popular in the construction trade because they keep heat in.",
+     "context_vi": "Tấm bần được ưa chuộng trong ngành xây dựng vì giữ nhiệt tốt.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Cụm danh từ",
+     "meaning": "ngành xây dựng",
+     "usage": "'trade' ở đây là ngành nghề. Cách nói phổ biến hơn: 'the construction industry'.",
+     "ieltsUse": "Writing Task 1 về việc làm theo ngành; Speaking về công việc của người thân.",
+     "pitfall": "'trade' còn nghĩa 'thương mại' (international trade); xem ngữ cảnh.",
+     "example": "Cork boards are popular in the construction trade because they keep heat in.",
+     "example_vi": "Tấm bần được ưa chuộng trong ngành xây dựng vì giữ nhiệt tốt.",
+     "examples": [
+      {
+       "en": "Cork boards are popular in the construction trade because they keep heat in.",
+       "vi": "Tấm bần được ưa chuộng trong ngành xây dựng vì giữ nhiệt tốt."
+      },
+      {
+       "en": "My uncle has worked in the construction trade for 20 years.",
+       "vi": "Chú tôi làm trong ngành xây dựng đã 20 năm."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "work in construction",
+       "vi": "làm ngành xây dựng"
+      },
+      {
+       "phrase": "construction site",
+       "vi": "công trường"
+      }
+     ],
+     "family": [
+      "construct (v)",
+      "constructive (adj)"
+     ],
+     "img": "🏗️"
+    },
+    {
+     "word": "granule",
+     "pos": "n",
+     "ipa": "/ˈɡræn.juːl/",
+     "meaning_vi": "hạt nhỏ, hạt li ti",
+     "synonyms": [
+      "grain",
+      "particle",
+      "pellet"
+     ],
+     "context_en": "Small granules of cork can be mixed into building materials.",
+     "context_vi": "Những hạt bần nhỏ có thể được trộn vào vật liệu xây dựng.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ đếm được",
+     "meaning": "hạt nhỏ, hạt li ti",
+     "usage": "Thường dùng số nhiều: granules. Tính từ: granular (dạng hạt).",
+     "ieltsUse": "Writing Task 1 quy trình sản xuất: 'the material is ground into granules'.",
+     "pitfall": "'grain' thường là hạt tự nhiên (ngũ cốc, cát); 'granule' thường là hạt đã nghiền, chế biến.",
+     "example": "Small granules of cork can be mixed into building materials.",
+     "example_vi": "Những hạt bần nhỏ có thể được trộn vào vật liệu xây dựng.",
+     "examples": [
+      {
+       "en": "Small granules of cork can be mixed into building materials.",
+       "vi": "Những hạt bần nhỏ có thể được trộn vào vật liệu xây dựng."
+      },
+      {
+       "en": "Add a spoon of coffee granules to hot water.",
+       "vi": "Cho một thìa cà phê hạt vào nước nóng."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "cork granules",
+       "vi": "hạt bần"
+      },
+      {
+       "phrase": "coffee granules",
+       "vi": "cà phê hạt hoà tan"
+      }
+     ],
+     "family": [
+      "granular (adj)",
+      "grain (n)"
+     ],
+     "img": "🧂"
+    },
+    {
+     "word": "concrete",
+     "pos": "n",
+     "ipa": "/ˈkɒŋ.kriːt/",
+     "meaning_vi": "bê tông",
+     "synonyms": [
+      "cement mixture"
+     ],
+     "context_en": "Adding cork to concrete makes it lighter.",
+     "context_vi": "Trộn bần vào bê tông giúp nó nhẹ hơn.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ không đếm được",
+     "meaning": "bê tông",
+     "usage": "Danh từ không đếm được. Tính từ 'concrete' nghĩa là cụ thể (a concrete example).",
+     "ieltsUse": "Writing Task 2: 'give a concrete example' (đưa ví dụ cụ thể), nghĩa tính từ rất hữu ích.",
+     "pitfall": "Không nói 'a concrete' khi chỉ vật liệu. Trọng âm âm đầu: CON-crete.",
+     "example": "Adding cork to concrete makes it lighter.",
+     "example_vi": "Trộn bần vào bê tông giúp nó nhẹ hơn.",
+     "examples": [
+      {
+       "en": "Adding cork to concrete makes it lighter.",
+       "vi": "Trộn bần vào bê tông giúp nó nhẹ hơn."
+      },
+      {
+       "en": "Big cities are full of concrete and glass.",
+       "vi": "Các thành phố lớn đầy bê tông và kính."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "reinforced concrete",
+       "vi": "bê tông cốt thép"
+      },
+      {
+       "phrase": "a concrete example",
+       "vi": "ví dụ cụ thể"
+      }
+     ],
+     "family": [
+      "concrete (adj): cụ thể"
+     ],
+     "img": "🧱"
+    },
+    {
+     "word": "concern (about)",
+     "pos": "n",
+     "ipa": "/kənˈsɜːn/",
+     "meaning_vi": "sự lo ngại, mối quan tâm (về điều gì)",
+     "synonyms": [
+      "worry",
+      "anxiety",
+      "fear"
+     ],
+     "context_en": "There were concerns about how cork might change the taste of wine.",
+     "context_vi": "Đã có những lo ngại về việc bần có thể làm thay đổi vị rượu.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ",
+     "meaning": "sự lo ngại, mối quan tâm (về điều gì)",
+     "usage": "concern about/over something. Động từ 'concern' là liên quan đến, hoặc làm lo lắng.",
+     "ieltsUse": "Rất phổ biến trong Writing Task 2: 'There are growing concerns about...', 'raise concerns'.",
+     "pitfall": "Dùng 'about/over'. 'be concerned about' (lo lắng) khác 'be concerned with' (liên quan đến).",
+     "example": "There were concerns about how cork might change the taste of wine.",
+     "example_vi": "Đã có những lo ngại về việc bần có thể làm thay đổi vị rượu.",
+     "examples": [
+      {
+       "en": "There were concerns about how cork might change the taste of wine.",
+       "vi": "Đã có những lo ngại về việc bần có thể làm thay đổi vị rượu."
+      },
+      {
+       "en": "Air pollution is a growing concern in Hà Nội.",
+       "vi": "Ô nhiễm không khí là mối lo ngại ngày càng tăng ở Hà Nội."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "growing concern",
+       "vi": "mối lo ngày càng tăng"
+      },
+      {
+       "phrase": "raise concerns",
+       "vi": "làm dấy lên lo ngại"
+      }
+     ],
+     "family": [
+      "concern (v)",
+      "concerned (adj)",
+      "concerning (prep)"
+     ],
+     "img": "😟"
+    },
+    {
+     "word": "chemical compound",
+     "pos": "n",
+     "ipa": "/ˈkem.ɪ.kəl ˈkɒm.paʊnd/",
+     "meaning_vi": "hợp chất hoá học",
+     "synonyms": [
+      "chemical substance"
+     ],
+     "context_en": "A chemical compound called TCA can give wine a bad smell.",
+     "context_vi": "Một hợp chất hoá học tên TCA có thể làm rượu có mùi khó chịu.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Cụm danh từ",
+     "meaning": "hợp chất hoá học",
+     "usage": "'compound' là chất tạo từ hai nguyên tố trở lên; tính từ 'compound' là ghép (compound word).",
+     "ieltsUse": "Gặp trong Reading khoa học; giúp nhận ra nhanh đoạn văn nói về nguyên nhân hoá học.",
+     "pitfall": "'chemical' (hoá chất, thuộc hoá học) khác 'chemist' (nhà hoá học; ở Anh còn là hiệu thuốc).",
+     "example": "A chemical compound called TCA can give wine a bad smell.",
+     "example_vi": "Một hợp chất hoá học tên TCA có thể làm rượu có mùi khó chịu.",
+     "examples": [
+      {
+       "en": "A chemical compound called TCA can give wine a bad smell.",
+       "vi": "Một hợp chất hoá học tên TCA có thể làm rượu có mùi khó chịu."
+      },
+      {
+       "en": "Water is a chemical compound of hydrogen and oxygen.",
+       "vi": "Nước là hợp chất hoá học của hydro và oxy."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "harmful chemicals",
+       "vi": "hoá chất độc hại"
+      },
+      {
+       "phrase": "a compound word",
+       "vi": "từ ghép"
+      }
+     ],
+     "family": [
+      "chemistry (n)",
+      "chemist (n)",
+      "chemically (adv)"
+     ],
+     "img": "🧪"
+    },
+    {
+     "word": "interaction",
+     "pos": "n",
+     "ipa": "/ˌɪn.təˈræk.ʃən/",
+     "meaning_vi": "sự tương tác, tác động qua lại",
+     "synonyms": [
+      "reaction",
+      "interplay"
+     ],
+     "context_en": "TCA forms through the interaction of mould and certain chemicals.",
+     "context_vi": "TCA hình thành do sự tương tác giữa nấm mốc và một số hoá chất.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ",
+     "meaning": "sự tương tác, tác động qua lại",
+     "usage": "interaction between/with/of. Động từ: interact with.",
+     "ieltsUse": "Writing Task 2 về giáo dục, công nghệ: 'social interaction', 'face-to-face interaction'.",
+     "pitfall": "Động từ đi với 'with': interact with people (không nói 'interact people').",
+     "example": "TCA forms through the interaction of mould and certain chemicals.",
+     "example_vi": "TCA hình thành do sự tương tác giữa nấm mốc và một số hoá chất.",
+     "examples": [
+      {
+       "en": "TCA forms through the interaction of mould and certain chemicals.",
+       "vi": "TCA hình thành do sự tương tác giữa nấm mốc và một số hoá chất."
+      },
+      {
+       "en": "Online classes reduce face-to-face interaction between students.",
+       "vi": "Lớp học trực tuyến làm giảm tương tác trực tiếp giữa học sinh."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "social interaction",
+       "vi": "tương tác xã hội"
+      },
+      {
+       "phrase": "face-to-face interaction",
+       "vi": "tương tác trực tiếp"
+      }
+     ],
+     "family": [
+      "interact (v)",
+      "interactive (adj)"
+     ],
+     "img": "🤝"
+    },
+    {
+     "word": "concentration",
+     "pos": "n",
+     "ipa": "/ˌkɒn.sənˈtreɪ.ʃən/",
+     "meaning_vi": "nồng độ, hàm lượng; sự tập trung",
+     "synonyms": [
+      "density",
+      "strength",
+      "level"
+     ],
+     "context_en": "Even a tiny concentration of TCA can spoil the taste of wine.",
+     "context_vi": "Chỉ một nồng độ TCA rất nhỏ cũng có thể làm hỏng vị rượu.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Danh từ",
+     "meaning": "nồng độ, hàm lượng; sự tập trung",
+     "usage": "Nghĩa 1 (khoa học): nồng độ (high concentrations of CO2). Nghĩa 2: sự tập trung chú ý.",
+     "ieltsUse": "Reading khoa học dùng nghĩa 'nồng độ'; Speaking về học tập dùng nghĩa 'tập trung'.",
+     "pitfall": "Trong bài khoa học, 'concentration' gần như luôn là 'nồng độ', không phải 'sự tập trung'.",
+     "example": "Even a tiny concentration of TCA can spoil the taste of wine.",
+     "example_vi": "Chỉ một nồng độ TCA rất nhỏ cũng có thể làm hỏng vị rượu.",
+     "examples": [
+      {
+       "en": "Even a tiny concentration of TCA can spoil the taste of wine.",
+       "vi": "Chỉ một nồng độ TCA rất nhỏ cũng có thể làm hỏng vị rượu."
+      },
+      {
+       "en": "Loud music affects my concentration.",
+       "vi": "Nhạc to làm tôi mất tập trung."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "high concentrations of",
+       "vi": "nồng độ cao của"
+      },
+      {
+       "phrase": "lose concentration",
+       "vi": "mất tập trung"
+      }
+     ],
+     "family": [
+      "concentrate (v)",
+      "concentrated (adj)"
+     ],
+     "img": "🧠"
+    },
+    {
+     "word": "gradual",
+     "pos": "adj",
+     "ipa": "/ˈɡrædʒ.u.əl/",
+     "meaning_vi": "dần dần, từ từ",
+     "synonyms": [
+      "slow",
+      "steady",
+      "progressive"
+     ],
+     "context_en": "There was a gradual move from cork to plastic stoppers.",
+     "context_vi": "Đã có sự chuyển dịch dần dần từ nút bần sang nút nhựa.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Tính từ",
+     "meaning": "dần dần, từ từ",
+     "usage": "a gradual increase/decline/change. Trạng từ: gradually.",
+     "ieltsUse": "Cụm rất hay dùng trong Writing Task 1: 'a gradual increase', 'rose gradually'.",
+     "pitfall": "Tính từ đứng trước danh từ (a gradual rise); trạng từ đứng sau động từ (rose gradually).",
+     "example": "There was a gradual move from cork to plastic stoppers.",
+     "example_vi": "Đã có sự chuyển dịch dần dần từ nút bần sang nút nhựa.",
+     "examples": [
+      {
+       "en": "There was a gradual move from cork to plastic stoppers.",
+       "vi": "Đã có sự chuyển dịch dần dần từ nút bần sang nút nhựa."
+      },
+      {
+       "en": "Learning a language is a gradual process.",
+       "vi": "Học ngoại ngữ là một quá trình từ từ."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "a gradual increase",
+       "vi": "sự tăng dần"
+      },
+      {
+       "phrase": "a gradual decline",
+       "vi": "sự giảm dần"
+      }
+     ],
+     "family": [
+      "gradually (adv)"
+     ],
+     "img": "📈"
+    },
+    {
+     "word": "convenient",
+     "pos": "adj",
+     "ipa": "/kənˈviː.ni.ənt/",
+     "meaning_vi": "tiện lợi, thuận tiện",
+     "synonyms": [
+      "handy",
+      "practical",
+      "easy to use"
+     ],
+     "context_en": "Screw caps are more convenient because you don't need a tool to open them.",
+     "context_vi": "Nắp vặn tiện hơn vì không cần dụng cụ để mở.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Tính từ",
+     "meaning": "tiện lợi, thuận tiện",
+     "usage": "convenient for somebody; convenient to do something. Danh từ: convenience.",
+     "ieltsUse": "Writing Task 2 khi bàn ưu điểm của công nghệ: 'more convenient than...'.",
+     "pitfall": "Không nói 'I am convenient' khi muốn nói mình rảnh; hỏi 'Is it convenient for you?'.",
+     "example": "Screw caps are more convenient because you don't need a tool to open them.",
+     "example_vi": "Nắp vặn tiện hơn vì không cần dụng cụ để mở.",
+     "examples": [
+      {
+       "en": "Screw caps are more convenient because you don't need a tool to open them.",
+       "vi": "Nắp vặn tiện hơn vì không cần dụng cụ để mở."
+      },
+      {
+       "en": "Online shopping is very convenient for busy people.",
+       "vi": "Mua sắm trực tuyến rất tiện cho người bận rộn."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "convenient for",
+       "vi": "tiện cho"
+      },
+      {
+       "phrase": "a convenient location",
+       "vi": "vị trí thuận tiện"
+      }
+     ],
+     "family": [
+      "convenience (n)",
+      "conveniently (adv)",
+      "inconvenient (adj)"
+     ],
+     "img": "🛒"
+    },
+    {
+     "word": "promising",
+     "pos": "adj",
+     "ipa": "/ˈprɒm.ɪ.sɪŋ/",
+     "meaning_vi": "đầy hứa hẹn, có triển vọng",
+     "synonyms": [
+      "hopeful",
+      "bright",
+      "encouraging"
+     ],
+     "context_en": "With more people choosing natural products, the future of cork looks promising.",
+     "context_vi": "Khi ngày càng nhiều người chọn sản phẩm tự nhiên, tương lai của gỗ bần trông đầy hứa hẹn.",
+     "level": "Basic (Band 2.0-3.5)",
+     "posVi": "Tính từ",
+     "meaning": "đầy hứa hẹn, có triển vọng",
+     "usage": "look promising; a promising start/student. Gốc từ 'promise' (lời hứa, hứa hẹn).",
+     "ieltsUse": "Writing Task 2 phần kết luận về triển vọng: 'The future of renewable energy looks promising.'",
+     "pitfall": "'promising' (có triển vọng) khác 'promised' (đã được hứa).",
+     "example": "With more people choosing natural products, the future of cork looks promising.",
+     "example_vi": "Khi ngày càng nhiều người chọn sản phẩm tự nhiên, tương lai của gỗ bần trông đầy hứa hẹn.",
+     "examples": [
+      {
+       "en": "With more people choosing natural products, the future of cork looks promising.",
+       "vi": "Khi ngày càng nhiều người chọn sản phẩm tự nhiên, tương lai của gỗ bần trông đầy hứa hẹn."
+      },
+      {
+       "en": "She is a promising young singer.",
+       "vi": "Cô ấy là một ca sĩ trẻ đầy triển vọng."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "look promising",
+       "vi": "trông đầy hứa hẹn"
+      },
+      {
+       "phrase": "a promising start",
+       "vi": "khởi đầu đầy hứa hẹn"
+      }
+     ],
+     "family": [
+      "promise (n, v)",
+      "promisingly (adv)"
+     ],
+     "img": "🌟"
+    }
+   ]
+  }
+ ]
+}

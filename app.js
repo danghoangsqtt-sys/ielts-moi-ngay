@@ -3796,6 +3796,10 @@ async function boot() {
   if (!(await getMeta('sprintU14SeededV3', false))) {
     try { const r = await fetch('./data/sprint-u14-vocab.json'); if (r.ok) { await importLesson(await r.json()); await setMeta('sprintU14SeededV3', true); } } catch (e) { console.warn('Không nạp được từ vựng Unit 1–4', e); }
   }
+  if (!(await getMeta('corkC12SeededV1', false))) {
+    // 65 từ nền tảng bài đọc "Cork" (Cambridge IELTS 12). importLesson giữ nguyên lịch ôn SRS nếu thẻ đã có.
+    try { const r = await fetch('./data/cork-c12-vocab.json'); if (r.ok) { await importLesson(await r.json()); await setMeta('corkC12SeededV1', true); } } catch (e) { console.warn('Không nạp được từ vựng bài Cork', e); }
+  }
   if (!(await getMeta('curriculumV2', false))) {
     // Nâng cấp 1 lần thẻ chủ đề đã nhập trước v1.48.0 lên chuẩn 8 chiều (giữ nguyên toàn bộ lịch ôn SRS cũ)
     (async () => {
