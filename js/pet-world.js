@@ -10,6 +10,7 @@ import { buildPvpDeck, makeFighter, PVP_TIMERS, PVP_TYPE_LABEL } from './pet-pvp
 import { emitStudy } from './study-src.js';
 import { WILD_SPECIES } from './pet-wild-species.js';
 import { houseAt, buildRoom } from './pet-world-interior.js';
+import { createArena, ARENA_LAYOUT } from './pet-world-arena.js';
 import {
   GRASS_ZONES, FARM_SEEDS, detectGrassZone,
   rollWildEncounter, resolveWildTurn, rollWildReward,
@@ -663,6 +664,59 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   });
 
   // ============================================================
+  // v1.90.0: SÂN ĐẤU 3D NGAY TRÊN BÃI CỎ (bước 4) — nửa trên màn hình là cảnh 3D thật, nửa dưới là khung câu hỏi
+  // ============================================================
+  const arena = createArena(scene);
+  const arenaCam = new THREE.Vector3();
+  const arenaLook = new THREE.Vector3();
+  const camLookCur = new THREE.Vector3(0, 0.5, 0);
+  let arenaBlend = 0;
+  let arenaTemp = null; // Linh Thú dự phòng (tranh) khi chưa có Linh Thú 3D / chưa nuôi con nào
+  let arenaBack = null;
+  // Dời khung hình lên để tâm sân đấu nằm giữa nửa trên (phần không bị bảng câu hỏi che)
+  function fitBattleView() {
+    const stage = battleEl.querySelector('#pwbStage');
+    const stageH = stage ? stage.getBoundingClientRect().height : viewH * 0.43;
+    const shift = Math.max(0, 0.5 - (stageH / 2) / Math.max(1, viewH));
+    camera.setViewOffset(viewW, viewH, 0, viewH * shift, viewW, viewH);
+  }
+  function beginArena(player, enemy) {
+    const hx = heroActor.group.position.x;
+    const hz = heroActor.group.position.z;
+    let playerObj = pet3d ? pet3d.obj : (petActor ? petActor.group : null);
+    if (!playerObj && player.img) {
+      arenaTemp = makeBillboardActor(player.img, 1.7, shadowTex, { pixelArt: true });
+      scene.add(arenaTemp.group);
+      playerObj = arenaTemp.group;
+    }
+    const pos = arena.begin({
+      center: new THREE.Vector3(hx, 0, hz),
+      enemyImg: enemy.img, enemyFilter: enemy.imgFilter || '',
+      enemyElem: enemy.elem, playerElem: player.elem, playerObj,
+    });
+    arenaBack = { hx, hz };
+    const faceYaw = (from) => Math.atan2(pos.E.x - from.x, pos.E.z - from.z);
+    if (hero3d) { hero3d.obj.position.copy(pos.H); hero3d.obj.rotation.y = faceYaw(pos.H); hero3d.play('Idle'); }
+    if (pet3d) { pet3d.obj.rotation.y = faceYaw(pos.P); pet3d.obj.scale.setScalar(1.5); } // to hơn cho rõ trên sân
+    root.classList.add('is-battle3d');
+    for (const g of grassFields) g.uniforms.uClear?.value.set((pos.P.x + pos.E.x) / 2, (pos.P.z + pos.E.z) / 2, ARENA_LAYOUT.clearR);
+    battleEl.classList.add('is-3d');
+  }
+  function endArena() {
+    if (!arena.active) return;
+    arena.end();
+    for (const g of grassFields) g.uniforms.uClear?.value.set(0, 0, 0);
+    if (arenaTemp) { scene.remove(arenaTemp.group); arenaTemp = null; }
+    if (pet3d) pet3d.obj.scale.setScalar(1);
+    root.classList.remove('is-battle3d');
+    if (hero3d && arenaBack) { hero3d.obj.position.set(arenaBack.hx, 0, arenaBack.hz); hero3d.obj.rotation.y = heroYaw; }
+    arenaBack = null;
+    battleEl.classList.remove('is-3d');
+    camera.clearViewOffset();
+    arenaBlend = 1;
+  }
+
+  // ============================================================
   // v1.82.0: HEO — heo rừng chạy trốn ở Đồi Heo Rừng, heo nuôi dạo trong chuồng
   // ============================================================
   const kindOf = (id) => PIG_KINDS.find((k) => k.id === id) || PIG_KINDS[0];
@@ -808,6 +862,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     camera.updateProjectionMatrix();
     viewW = w; viewH = h;
     for (const sp of labels) sizeLabel(sp, camera, h);
+    if (arena.active) fitBattleView();
   };
   let viewW = 1; let viewH = 1;
   resize();
@@ -932,6 +987,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
 
     const closeBattle = () => {
       clearInterval(battleTimer); battleTimer = null;
+      endArena();
       battleEl.hidden = true;
       battleEl.innerHTML = '';
       inBattle = false;
@@ -1094,6 +1150,8 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       if (fxSlot) fxSlot.innerHTML = `<span class="pwb-boom el-${atkElem}">${fxIco} -${turn.dmg}</span>`;
       if (hitTarget) hitTarget.classList.add('is-hit');
       haptic?.(turn.actor === 'player' ? 16 : 30);
+      arena.attack(turn.actor, atkElem);
+      if (turn.winner) setTimeout(() => arena.faint(turn.winner === 'player' ? 'enemy' : 'player'), 520);
 
       await new Promise((r) => setTimeout(r, 950));
       if (turn.winner) return finishBattle(turn.winner === 'player');
@@ -1143,7 +1201,9 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       battleEl.querySelector('#pwbDoneBtn').onclick = closeBattle;
     };
 
+    beginArena(player, enemy);
     renderBattle();
+    fitBattleView();
   }
 
   // ============================================================
@@ -2076,7 +2136,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     const dt = Math.min(0.05, (now - lastT) / 1000);
     lastT = now;
     // v1.83.0: màn đấu che kín bản đồ → không vẽ 3D để máy dành sức cho trận đấu
-    if (inBattle && !battleEl.hidden) return;
+    if (inBattle && !battleEl.hidden && !arena.active) return;
 
     if (!inBattle) {
       let mx = joy.x;
@@ -2276,6 +2336,13 @@ export async function mountPetWorld(hostEl, ctx = {}) {
         rp.actor.group.position.z = nz;
         rp.actor.sprite.position.y = rp.actor.size * 0.48 + Math.abs(Math.sin(now * 0.006 + rp.phase)) * 0.14;
       }
+    } else if (arena.active) {
+      // v1.90.0: trong trận 3D — nhân vật & Linh Thú đứng thở, sân đấu chạy hiệu ứng
+      if (hero3d) hero3d.update(dt);
+      if (pet3d) pet3d.update(dt, false);
+      if (arenaTemp) arenaTemp.sprite.position.y = arenaTemp.size * 0.48 + Math.sin(now * 0.004) * 0.06;
+      else if (petActor && !pet3d) petActor.sprite.position.y = petActor.size * 0.48 + Math.sin(now * 0.004) * 0.06;
+      arena.update(dt);
     }
 
     // Cỏ 2.5D rung rinh trong gió + rạp nhẹ theo bước chân nhân vật + mây 3D trôi + rau chín nhún nhảy
@@ -2340,10 +2407,20 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     const cp = indoor ? INDOOR_CAM : CAM_PRESETS[camIdx];
     const camTx = heroActor.group.position.x;
     const camTz = heroActor.group.position.z + cp.dz;
-    camera.position.x += (camTx - camera.position.x) * Math.min(1, dt * 6);
-    camera.position.z += (camTz - camera.position.z) * Math.min(1, dt * 6);
-    camera.position.y += (cp.y - camera.position.y) * Math.min(1, dt * 6);
-    camera.lookAt(camera.position.x, 0.5, heroActor.group.position.z - cp.lookZ);
+    if (arena.active) {
+      // v1.90.0: máy quay lướt tới sau lưng Linh Thú, thấp ngang vai
+      arena.camPose(arenaCam, arenaLook);
+      camera.position.lerp(arenaCam, Math.min(1, dt * 4));
+      camLookCur.lerp(arenaLook, Math.min(1, dt * 4));
+    } else {
+      camera.position.x += (camTx - camera.position.x) * Math.min(1, dt * 6);
+      camera.position.z += (camTz - camera.position.z) * Math.min(1, dt * 6);
+      camera.position.y += (cp.y - camera.position.y) * Math.min(1, dt * 6);
+      arenaLook.set(camera.position.x, 0.5, heroActor.group.position.z - cp.lookZ);
+      // vừa đấu xong thì hướng nhìn trượt về từ từ, còn lại bám ngay như trước
+      if (arenaBlend > 0) { arenaBlend = Math.max(0, arenaBlend - dt); camLookCur.lerp(arenaLook, Math.min(1, dt * 5)); } else camLookCur.copy(arenaLook);
+    }
+    camera.lookAt(camLookCur);
     skyDome.position.set(camera.position.x, 0, camera.position.z);
 
     if (now - plotSyncAt > 3000) { plotSyncAt = now; syncPlots3d(); syncOrchard(); }

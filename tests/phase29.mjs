@@ -36,7 +36,7 @@ const world = read('js/pet-world.js');
 const art = read('js/pet-world-art.js');
 ok(/setPixelRatio\(Math\.min\(window\.devicePixelRatio \|\| 1, 1\.5\)\)/.test(world), 'Giới hạn DPR 1.5');
 ok(world.includes('shadowMap.autoUpdate = false') && world.includes('shadowMap.needsUpdate = true'), 'Bóng vẽ lại cách khung');
-ok(world.includes('if (inBattle && !battleEl.hidden) return;'), 'Không vẽ 3D khi màn đấu che kín');
+ok(world.includes('if (inBattle && !battleEl.hidden && !arena.active) return;'), 'Không vẽ 3D khi màn đấu che kín (trừ sân đấu 3D v1.90.0)');
 ok(world.includes('createBladeField(zDef.id, tufts)') && !world.includes('createTallGrassMesh('), 'Cỏ cao gộp 1 khối mỗi bãi (v1.88.0: InstancedMesh lá thật)');
 ok(art.includes('export function batchStaticMeshes') && art.includes('batchStaticMeshes(scene, staticKit'), 'Gộp vật đứng yên');
 ok(world.includes('function loadDeckSource') && world.includes('preloadImg(enemy.img)'), 'Tải trước kho đề & ảnh đối thủ');
@@ -66,8 +66,8 @@ ok(world.includes('if (indoor) { indoor.dispose(); indoor = null; }'), 'Đi nhan
 }
 
 console.log('4. Phiên bản');
-ok(read('js/balance.js').includes("APP_VERSION = '1.89.0'"), 'APP_VERSION 1.89.0');
-ok(read('sw.js').includes("'ielts-v143'") && read('sw.js').includes('./js/pet-wild-species.js') && read('sw.js').includes('./js/pet-world-interior.js'), 'sw.js v138 + file mới');
+ok(read('js/balance.js').includes("APP_VERSION = '1.90.0'"), 'APP_VERSION 1.90.0');
+ok(read('sw.js').includes("'ielts-v144'") && read('sw.js').includes('./js/pet-wild-species.js') && read('sw.js').includes('./js/pet-world-interior.js'), 'sw.js v138 + file mới');
 
 console.log(`\nPhase 29: ${pass} đạt, ${fail} lỗi`);
 if (fail) process.exit(1);

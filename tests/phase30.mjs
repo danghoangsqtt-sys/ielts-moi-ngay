@@ -158,7 +158,7 @@ ok(art.includes('export const ORCHARD_SPOTS') && art.includes('export const COOP
 ok(world.includes("rollPests(farmMeta, Date.now())") && world.includes('ranchDaily(farmMeta, dstr())'), 'Mở bản đồ thì tung sâu & khám sức khỏe');
 for (const t of ["'Bắt sâu'", "'Hái quả'", "'Tưới cây'", "'Chữa bệnh'", "Xuất chuồng", "data-rtab"]) ok(world.includes(t), `Giao diện có ${t}`);
 ok(read('js/pet-world-3d-models.js').includes('export function createChicken3D') && read('js/pet-world-3d-models.js').includes('export function createCow3D'), 'Có mô hình gà & bò');
-ok(read('js/balance.js').includes("'1.89.0'") && read('sw.js').includes("'ielts-v143'"), 'Phiên bản 1.86.0 / v139');
+ok(read('js/balance.js').includes("'1.90.0'") && read('sw.js').includes("'ielts-v144'"), 'Phiên bản 1.86.0 / v139');
 
 console.log('9. Từ điển trên điện thoại (v1.86.0)');
 {
@@ -214,6 +214,24 @@ console.log('12. Thảo Nguyên 3D bước 3: viền, mắt to, bóng tròn (v1.
   ok((models.match(/finishActor\(root, 0\./g) || []).length === 5, 'Nhân vật + 3 linh thú + trứng có viền & bóng tròn');
   ok((models.match(/cuteEye\(0\.0/g) || []).length === 4, 'Mắt to vẽ canvas cho nhân vật & 3 linh thú');
   ok(models.includes('m.renderOrder = 2;'), 'Bóng tròn vẽ trên lớp đường đất');
+}
+
+console.log('13. Thảo Nguyên 3D bước 4: sân đấu 3D (v1.90.0)');
+{
+  const world = read('js/pet-world.js');
+  const arena = read('js/pet-world-arena.js');
+  const css = read('styles.css');
+  ok(read('sw.js').includes('./js/pet-world-arena.js'), 'sw.js lưu offline pet-world-arena.js');
+  ok(world.includes("from './pet-world-arena.js'") && world.includes('createArena(scene)'), 'Thế giới dựng sân đấu 3D');
+  ok(world.includes('beginArena(player, enemy)') && world.includes('endArena()'), 'Vào trận dựng sân, rời trận dọn sân');
+  ok(world.includes('inBattle && !battleEl.hidden && !arena.active'), 'Trong trận 3D vẫn vẽ cảnh (không bỏ khung hình)');
+  ok(world.includes('arena.attack(turn.actor, atkElem)'), 'Mỗi lượt trả lời có hiệu ứng 3D');
+  ok(world.includes('arena.camPose(arenaCam, arenaLook)') && world.includes('camera.setViewOffset('), 'Máy quay lướt vào sau lưng Linh Thú, căn giữa nửa trên');
+  ok(css.includes('.pwb-overlay.is-3d { background: transparent; }'), 'Nửa trên trong suốt để thấy cảnh 3D');
+  ok(!arena.includes('awardActivePetExp') && !arena.includes('emitStudy') && !arena.includes('addPetItem'), 'Sân đấu chỉ là hình ảnh: không tự cộng EXP / vật phẩm');
+  ok(read('js/pet-world-art.js').includes('uClear'), 'Cỏ rạp quanh sân đấu');
+  const { ARENA_LAYOUT } = await import('../js/pet-world-arena.js').catch(() => ({}));
+  if (ARENA_LAYOUT) ok(ARENA_LAYOUT.enemy.z < ARENA_LAYOUT.player.z && ARENA_LAYOUT.cam.z > ARENA_LAYOUT.player.z, 'Máy quay sau lưng Linh Thú, đối thủ phía trước');
 }
 
 console.log(`\nPhase 30: ${pass} đạt, ${fail} lỗi`);

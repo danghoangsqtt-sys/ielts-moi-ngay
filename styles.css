@@ -2949,6 +2949,16 @@ body.dh-curtain-on nav.tabs { filter: blur(18px); }
   justify-content: center;
 }
 .pwb-overlay[hidden] { display: none; }
+/* v1.90.0: sân đấu 3D — nửa trên trong suốt để thấy cảnh 3D thật phía sau, tranh 2D ẩn (thẻ máu & số sát thương giữ nguyên) */
+.pwb-overlay.is-3d { background: transparent; }
+.pw-root.is-battle3d .pw-hud-top, .pw-root.is-battle3d .pw-zone-banner, .pw-root.is-battle3d .pw-hud-bot, .pw-root.is-battle3d .pw-dock { visibility: hidden; }
+.pwb-overlay.is-3d .pwb-shell { background: transparent; }
+.pwb-overlay.is-3d .pwb-stage { background: transparent; pointer-events: none; }
+.pwb-overlay.is-3d .pwb-stage button { pointer-events: auto; }
+.pwb-overlay.is-3d .pwb-spr, .pwb-overlay.is-3d .pwb-pad { visibility: hidden; }
+.pwb-overlay.is-3d .pwb-sprite-wrap.is-hit, .pwb-overlay.is-3d .pwb-sprite-wrap.is-lunge { animation: none; }
+.pwb-overlay.is-3d .pwb-panel { background: #f8fafc; border-radius: 16px 16px 0 0; box-shadow: 0 -6px 18px rgba(15, 23, 42, .18); }
+.pwb-overlay.is-3d .pwb-res { background: rgba(15, 23, 42, .35); }
 .pwb-shell {
   width: 100%;
   max-width: 520px;

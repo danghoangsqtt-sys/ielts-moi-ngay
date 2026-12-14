@@ -344,6 +344,12 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - **Mắt to**: cầu dẹt không nhận ánh sáng, mặt trước vẽ canvas (tròng màu theo loài, 2 đốm sáng). Nhân vật xanh xám, Quang Khuyển nâu, Hỏa Hồ hổ phách, Thủy Long xanh ngọc.
 - **Bóng tròn**: vệt tối mềm dưới chân nhân vật và linh thú (vẽ trên lớp đường đất), để nhân vật bám đất cả ở chỗ không có bóng đổ thật.
 
+### 4.39 Thảo Nguyên 3D bước 4: sân đấu 3D ngay trên bãi cỏ (v1.90.0)
+- **Sân đấu** (`js/pet-world-arena.js`): gặp thú hoang thì trận diễn ra ngay chỗ nhân vật đứng. Linh Thú của mình (bản 3D, phóng to 1,5 lần; chưa có thì dùng tranh) đứng trước, nhân vật đứng sau bên trái, đối thủ (tranh pixel, giữ bộ lọc màu của loài) đứng phía trước. Dưới chân hai bên có vòng sân màu theo hệ, xoay chậm. Cỏ lá thật trong bán kính 4,2 rạp sát đất để không che con nào.
+- **Máy quay**: lướt từ góc sa bàn tới sau lưng Linh Thú, thấp ngang vai. Khung hình dời lên để sân đấu nằm giữa nửa trên màn hình (phần không bị bảng câu hỏi che). Rời trận thì máy trượt về góc cũ. HUD bản đồ ẩn trong trận.
+- **Hiệu ứng**: mỗi lượt trả lời, bên đánh lao tới, bắn quả cầu sáng theo hệ (có đuôi hạt); trúng thì toé hạt, vòng sóng loang và máy rung nhẹ. Quang có cột sáng, Lôi có tia sét, Hỏa/Mộc có hạt bay lên, Thủy có sóng loang rộng. Bên thua mờ dần (đối thủ) hoặc nghiêng ngã (Linh Thú mình). Toàn bộ dùng bể đối tượng tạo sẵn (56 hạt, 3 vòng, 2 cầu, 1 cột, 1 sét), không tạo rác mỗi lượt.
+- **Giữ nguyên**: khung câu hỏi IELTS, kỹ năng, đồng hồ, thẻ máu, số sát thương và thẻ kết quả vẫn là HTML. Cách tính sát thương, phần thưởng và EXP không đổi: chỉ cộng sau khi trả lời xong trận (`finishBattle`). Sân đấu chỉ là phần hình ảnh.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

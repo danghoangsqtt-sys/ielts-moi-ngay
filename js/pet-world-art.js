@@ -1055,11 +1055,13 @@ export function createBladeField(zoneId, tufts) {
     uHero: { value: new THREE.Vector2(999, 999) },
     uBase: { value: new THREE.Color(baseHex) },
     uTip: { value: new THREE.Color(tipHex) },
+    // v1.90.0: sân đấu — cỏ trong bán kính z quanh (x, y) rạp sát đất (z = 0: tắt)
+    uClear: { value: new THREE.Vector3(0, 0, 0) },
   };
   const mat = new THREE.MeshLambertMaterial({ color: 0xffffff });
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, uniforms);
-    sh.vertexShader = 'uniform float uTime;\nuniform vec2 uHero;\nuniform vec3 uBase;\nuniform vec3 uTip;\nattribute float aH;\nvarying vec3 vBlade;\n'
+    sh.vertexShader = 'uniform float uTime;\nuniform vec2 uHero;\nuniform vec3 uBase;\nuniform vec3 uTip;\nuniform vec3 uClear;\nattribute float aH;\nvarying vec3 vBlade;\n'
       + sh.vertexShader.replace(
         '#include <project_vertex>',
         `vec4 mvPosition = vec4(transformed, 1.0);
@@ -1075,6 +1077,10 @@ export function createBladeField(zoneId, tufts) {
         float bend = (1.0 - clamp(dl / 1.7, 0.0, 1.0)) * 0.7 * hW;
         mvPosition.xz += (dH / max(dl, 0.001)) * bend;
         mvPosition.y -= bend * 0.4;
+        if (uClear.z > 0.0) {
+          float cl = 1.0 - smoothstep(uClear.z * 0.7, uClear.z, length(mvPosition.xz - uClear.xy));
+          mvPosition.y = mix(mvPosition.y, 0.03 + mvPosition.y * 0.12, cl);
+        }
         vBlade = mix(uBase, uTip, smoothstep(0.0, 1.0, aH)); // instanceColor đã nhân sẵn qua vColor
         mvPosition = viewMatrix * mvPosition;
         gl_Position = projectionMatrix * mvPosition;`,

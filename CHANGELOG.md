@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.90.0 · 2026-12-14
+- **Sân đấu 3D (`js/pet-world-arena.js`)**: gặp thú hoang thì trận diễn ra ngay trên bãi cỏ. Máy quay lướt tới sau lưng Linh Thú, đối thủ đứng phía trước, vòng sân màu theo hệ dưới chân, cỏ rạp quanh sân.
+- **Hiệu ứng đòn đánh**: lao tới, quả cầu sáng theo hệ bay sang, trúng thì toé hạt, vòng sóng, cột sáng hoặc tia sét, máy rung nhẹ; bên thua mờ dần hoặc ngã.
+- Khung câu hỏi IELTS, thẻ máu và thẻ kết quả vẫn là HTML; EXP và phần thưởng tính như cũ, chỉ sau khi đánh xong trận.
+- Kiểm thử: `tests/phase30.mjs` mục 13.
+
 ## 1.89.0 · 2026-12-14
 - **Viền hoạt hình (`js/pet-world-3d-models.js`)**: nhân vật chính, Quang Khuyển, Hỏa Hồ, Thủy Long và trứng có viền nâu đen mảnh, liền mạch ở góc; viền đi theo tay chân, áo choàng và đuôi khi chạy.
 - **Mắt to**: mắt tròn bóng vẽ bằng canvas, tròng màu theo loài, 2 đốm sáng long lanh.
