@@ -1,12 +1,13 @@
 // Khóa học Ôn Tập Trung Band 4–5 (Complete IELTS Bands 4–5 · 10 Units + Writing Reference · Phase 20A v1.66.0).
 // Kiến trúc Lazy-load theo Unit (data/band45/index.json + writing-ref.json + u01..u10.json).
 // 3 module bắt buộc (Từ vựng 4 tầng + bài tập · Ngữ pháp Lý thuyết + sửa lỗi · Viết 4 bước + bài mẫu highlight + Gemini Grader) + Boss Fight 10 câu.
-import { esc, shuffle, norm, wordsOf, toast } from './utils.js';
+import { esc, shuffle, norm, wordsOf, toast, dstr } from './utils.js';
 import { getMeta, setMeta, updateMeta } from './db.js';
 import { speak, speakDialog, stopSpeech } from './speech.js';
 import { chartSVG } from './chart.js';
 import { qualityReportHTML, openGeminiGrader } from './write-check.js';
 import { cardMetaBadgesHTML, cardToolsHTML, deepCardSectionsHTML, bindDeepCard, stopInlineMic } from './vocab-card.js';
+import { chunkSteps, stepCount, nextStepIdx, starsStr, newStepSession, renderStep } from './b45-vocab-path.js';
 
 const MODULE_META = [
   { key: 'vocab', icon: '📚', label: 'Từ vựng', sk: 'voc' },
@@ -148,6 +149,7 @@ let ui = {
 };
 let activeRun = null;
 let activeFc = null;
+let activeStep = null; // v1.97: phiên học 1 chặng từ vựng có dẫn dắt
 
 function clearFcKey() {
   stopInlineMic();
@@ -163,6 +165,7 @@ export function resetBand45() {
   clearTimeout(ui.draftSaveT);
   activeRun = null;
   activeFc = null;
+  activeStep = null;
   ui.view = 'hub';
   ui.unitId = null;
   ui.unitTab = 'vocab';
@@ -184,6 +187,7 @@ export async function viewBand45(el, ctx) {
   if (ui.view === 'ref') return renderWritingRefView(el, idx, ctx);
   if (ui.view === 'pt') return renderPracticeTestView(el, idx, prog, ctx);
   if (ui.view === 'fc' && activeFc) return renderFlashcard(el, activeFc);
+  if (ui.view === 'vstep' && activeStep) return renderStep(el, activeStep, stepHooks(el, activeStep));
   if (ui.view === 'quiz' && activeRun) return renderQuestion(el, activeRun);
   if (ui.view === 'unit' && ui.unitId) {
     const meta = idx.units.find((u) => u.id === ui.unitId);
@@ -204,8 +208,30 @@ function renderHub(el, idx, prog, ctx) {
   ), 0);
   const bossCount = idx.units.filter((u) => doneMap[`${u.id}:boss`]?.pass).length;
   const pct = totalMods ? Math.round((doneCount / totalMods) * 100) : 0;
+  // v1.97: luôn chỉ ra đúng 1 việc nên làm tiếp (chặng từ vựng kế tiếp → kỹ năng chưa qua của Unit đang học)
+  const guide = (() => {
+    for (const u of readyUnits) {
+      if (doneMap[`${u.id}:boss`]?.pass) continue;
+      const n = stepCount(u.counts?.cards || 0);
+      const k = nextStepIdx(prog.vstep?.[u.id], n);
+      if (k >= 0) return { u, tab: 'vocab', step: k, title: `Unit ${u.num} · Từ vựng Chặng ${k + 1}/${n}`, sub: `${k === 0 ? 'Bắt đầu Unit mới' : `Đã xong ${k}/${n} chặng`} · ~7 từ · 5 phút` };
+      const m = modsFor(u).find((x) => x.key !== 'vocab' && !doneMap[`${u.id}:${x.key}`]?.pass) || (!doneMap[`${u.id}:vocab`]?.pass ? MODULE_META[0] : null);
+      if (m) return { u, tab: m.key, title: `Unit ${u.num} · ${m.icon} ${m.key === 'vocab' ? 'Bài tập tổng hợp từ vựng' : m.label}`, sub: `Từ vựng xong rồi · làm tiếp ${m.label}` };
+    }
+    return null;
+  })();
 
   el.innerHTML = `
+  ${guide ? `
+  <button class="card vp-guide" id="b45Guide">
+    <span class="vp-guide-ic">${guide.u.em}</span>
+    <span class="grow" style="min-width:0;text-align:left">
+      <span class="muted small">Việc tiếp theo của bạn</span>
+      <b>${esc(guide.title)}</b>
+      <span class="muted small">${esc(guide.sub)}</span>
+    </span>
+    <span class="vp-guide-go">▶</span>
+  </button>` : ''}
   <div class="card b45-hero">
     <div class="row" style="align-items:flex-start">
       <div class="grow">
@@ -226,6 +252,7 @@ function renderHub(el, idx, prog, ctx) {
       <button class="btn primary" id="b45OpenRef" style="min-height:32px;padding:4px 12px;font-size:.82rem">📖 Writing Reference</button>
     </div>
   </div>
+
 
   <div class="b45-grid">
     ${idx.units.map((u) => {
@@ -259,7 +286,7 @@ function renderHub(el, idx, prog, ctx) {
           }).join('') : `<span class="b45-pill">🃏 ~${u.counts?.cards || 28} thẻ sâu</span><span class="b45-pill">🛠️ Lý thuyết + Sửa lỗi</span><span class="b45-pill">✍️ Bài mẫu highlight</span>`}
         </div>
         ${u.ready ? `<div class="b45-ufoot small muted">
-          <span>🃏 ${uKnown}/${u.counts?.cards || 0} từ thuộc</span>
+          <span>🧠 ${uKnown}/${u.counts?.cards || 0} từ thuộc · ${Object.values(prog.vstep?.[u.id] || {}).filter((x) => x?.done).length}/${stepCount(u.counts?.cards || 0)} chặng</span>
           <span>${srsSynced ? '✓ Đã nạp Kho SRS' : 'Chưa nạp SRS'}</span>
         </div>` : ''}
       </button>`;
@@ -292,6 +319,19 @@ function renderHub(el, idx, prog, ctx) {
     viewBand45(el, ctx);
     window.scrollTo?.(0, 0);
   };
+  el.querySelector('#b45Guide')?.addEventListener('click', async () => {
+    ui.unitId = guide.u.id;
+    ui.unitTab = guide.tab;
+    ui.showModel = false;
+    ui.showWords = false;
+    ui.activeHighlight = null;
+    if (guide.tab === 'vocab') {
+      try { return startVocabStep(el, await loadBand45Unit(guide.u), guide.step, ctx); } catch (e) { toast(e.message, 3000); return; }
+    }
+    ui.view = 'unit';
+    viewBand45(el, ctx);
+    window.scrollTo?.(0, 0);
+  });
   el.querySelector('#b45OpenPt')?.addEventListener('click', () => {
     ui.view = 'pt';
     ui.ptTab = 'listening';
@@ -426,13 +466,13 @@ async function renderUnitView(el, idx, unitMeta, prog, ctx) {
   };
 
   let bodyHTML = '';
-  if (ui.unitTab === 'vocab') bodyHTML = renderVocabTabHTML(unit, vocab, doneMap[`${unit.id}:vocab`], uKnown);
+  if (ui.unitTab === 'vocab') bodyHTML = renderVocabTabHTML(unit, vocab, doneMap[`${unit.id}:vocab`], uKnown, prog);
   else if (ui.unitTab === 'grammar') bodyHTML = renderGrammarTabHTML(unit, gram, doneMap[`${unit.id}:grammar`]);
   else if (ui.unitTab === 'writing') bodyHTML = renderWritingTabHTML(unit, wri, doneMap[`${unit.id}:writing`], prog.writingDrafts?.[unit.id]);
   else if (ui.unitTab === 'boss') bodyHTML = renderBossTabHTML(unit, boss, doneMap[`${unit.id}:boss`]);
   else if ((ui.unitTab === 'reading' || ui.unitTab === 'listening') && unit.lesson[ui.unitTab]) {
     bodyHTML = renderSkillTabHTML(unit, ui.unitTab, unit.lesson[ui.unitTab], doneMap[`${unit.id}:${ui.unitTab}`]);
-  } else { ui.unitTab = 'vocab'; bodyHTML = renderVocabTabHTML(unit, vocab, doneMap[`${unit.id}:vocab`], uKnown); }
+  } else { ui.unitTab = 'vocab'; bodyHTML = renderVocabTabHTML(unit, vocab, doneMap[`${unit.id}:vocab`], uKnown, prog); }
 
   el.innerHTML = `
   <div class="row" style="margin-bottom:8px;gap:6px;flex-wrap:wrap">
@@ -499,53 +539,185 @@ async function renderUnitView(el, idx, unitMeta, prog, ctx) {
   else if (ui.unitTab === 'reading' || ui.unitTab === 'listening') bindSkillTab(el, unit, ui.unitTab, unit.lesson[ui.unitTab], ctx);
 }
 
-/* ---- Tab 1: Vocabulary ---- */
-function renderVocabTabHTML(unit, vocab, st, uKnown) {
-  const total = vocab.cards.length;
-  return `
-  <div class="sprint-qlist" style="margin-bottom:12px">
-    <button class="sprint-qcard ${uKnown >= total && total ? 'done' : ''}" id="b45StartFc" style="border-color:color-mix(in srgb,var(--blue) 35%,transparent);background:linear-gradient(90deg,var(--blue-bg),#fff)">
-      <span style="font-size:1.35rem;flex:none">🃏</span>
-      <div class="grow" style="min-width:0">
-        <div style="font-weight:700;font-size:.94rem;color:var(--blue-tx)">Flashcard Từ vựng 4 tầng · Unit ${unit.num}</div>
-        <div class="muted" style="font-size:.78rem;margin-top:1px">IPA · Neural HD · Video YouGlish · Ví dụ song ngữ · Collocations & Đồng nghĩa</div>
-      </div>
-      <span class="tag ${uKnown >= total && total ? 'green' : 'blue'}" style="flex:none">${uKnown}/${total} thuộc</span>
-    </button>
+/* ---- Tab 1: Vocabulary · Lộ trình có dẫn dắt (v1.97) ---- */
+function unitMastery(prog, unitId) {
+  const wm = prog.wm?.[unitId] || {};
+  const fc = prog.fc?.[unitId] || {};
+  return (c) => Math.max(wm[c.word] || 0, fc[c.word] ? 2 : 0);
+}
 
-    <button class="sprint-qcard ${st?.pass ? 'done' : ''}" id="b45RunVocab">
-      <span style="font-size:1.35rem;flex:none">📝</span>
-      <div class="grow" style="min-width:0">
-        <div style="font-weight:700;font-size:.94rem">${esc(vocab.title)}</div>
-        <div class="muted" style="font-size:.78rem;margin-top:1px">${esc(vocab.desc || 'Paraphrase · Điền từ ngữ cảnh · Chính tả')}</div>
+function todayVocab(prog) {
+  const v = prog.vday;
+  return v && v.date === dstr() ? v : { date: dstr(), words: 0, steps: 0 };
+}
+
+function renderVocabTabHTML(unit, vocab, st, uKnown, prog) {
+  const total = vocab.cards.length;
+  const steps = chunkSteps(vocab.cards);
+  const sdone = prog.vstep?.[unit.id] || {};
+  const mOf = unitMastery(prog, unit.id);
+  const strong = vocab.cards.filter((c) => mOf(c) >= 2).length;
+  const next = nextStepIdx(sdone, steps.length);
+  const today = todayVocab(prog);
+  const allDone = next < 0;
+  // Bước tiếp theo luôn chỉ rõ 1 việc: chặng kế tiếp → bài tổng hợp → ôn chặng yếu nhất
+  let weakest = 0;
+  if (allDone) {
+    let worst = 9;
+    steps.forEach((w, i) => { const avg = w.reduce((n, c) => n + mOf(c), 0) / Math.max(1, w.length); if (avg < worst) { worst = avg; weakest = i; } });
+  }
+  const cta = !allDone
+    ? { id: 'b45VpGo', step: next, title: `▶ ${next === 0 && !Object.keys(sdone).length ? 'Bắt đầu' : 'Học tiếp'} Chặng ${next + 1}/${steps.length}`, sub: `${steps[next].length} từ mới · khoảng 4–5 phút` }
+    : !st?.pass
+      ? { id: 'b45VpQuiz', title: '🏁 Bài tập tổng hợp Unit', sub: `Đã xong ${steps.length} chặng: kiểm tra lại cả ${total} từ trong ${vocab.exercises.length} câu` }
+      : { id: 'b45VpGo', step: weakest, title: `🔁 Ôn lại Chặng ${weakest + 1} (đang yếu nhất)`, sub: 'Làm lại để nâng các từ lên ●●●' };
+
+  return `
+  <div class="card vp-head">
+    <div class="row" style="gap:8px;align-items:flex-start">
+      <div class="grow">
+        <b style="font-size:.98rem">🧭 Lộ trình từ vựng · Unit ${unit.num}</b>
+        <div class="muted small">${steps.length} chặng ngắn, mỗi chặng ~7 từ: 👀 Làm quen → 🎯 Nhận diện → 💬 Nhớ lại → ✍️ Dùng trong câu</div>
       </div>
-      <span class="tag ${st?.pass ? 'green' : ''}" style="flex:none">${st ? `${st.best}/${st.total}` : `${vocab.exercises.length} câu`}</span>
+      <span class="tag ${strong >= total ? 'green' : 'blue'}" style="flex:none">${strong}/${total} từ</span>
+    </div>
+    <div class="progress" style="margin:10px 0 6px"><i style="width:${Math.round((strong / Math.max(1, total)) * 100)}%"></i></div>
+    <div class="small muted">${today.words || today.steps ? `Hôm nay bạn đã nắm thêm <b>${today.words}</b> từ qua <b>${today.steps}</b> chặng. Giữ nhịp nhé!` : 'Mục tiêu hôm nay: xong 1 chặng (≈5 phút).'}</div>
+    <button class="btn primary block vp-cta" id="${cta.id}" ${cta.step != null ? `data-step="${cta.step}"` : ''}>
+      <span>${cta.title}</span><small>${esc(cta.sub)}</small>
+    </button>
+  </div>
+
+  <div class="vp-path">
+    ${steps.map((w, i) => {
+      const d = sdone[i];
+      const sStrong = w.filter((c) => mOf(c) >= 2).length;
+      const isNext = i === next;
+      return `
+      <button class="vp-node ${d?.done ? 'done' : ''} ${isNext ? 'next' : ''}" data-step="${i}">
+        <span class="vp-num">${d?.done ? '✓' : i + 1}</span>
+        <span class="grow" style="min-width:0;text-align:left">
+          <span><b>Chặng ${i + 1}</b>${isNext ? ' <span class="tag blue" style="margin-left:4px">Tiếp theo</span>' : ''}</span>
+          <span class="vp-prev">${w.map((c) => esc(c.word)).join(' · ')}</span>
+        </span>
+        <span class="vp-side">${d?.done ? `<span class="vp-st">${starsStr(d.stars || 1)}</span>` : ''}<span class="muted small">${sStrong}/${w.length}</span></span>
+      </button>`;
+    }).join('')}
+    <button class="vp-node final ${st?.pass ? 'done' : ''} ${allDone && !st?.pass ? 'next' : ''}" id="b45RunVocab">
+      <span class="vp-num">${st?.pass ? '✓' : '🏁'}</span>
+      <span class="grow" style="min-width:0;text-align:left">
+        <b>${esc(vocab.title)}</b>
+        <span class="vp-prev">${esc(vocab.desc || 'Paraphrase · Điền từ ngữ cảnh · Chính tả')}${allDone ? '' : ' · nên làm sau khi xong các chặng'}</span>
+      </span>
+      <span class="vp-side"><span class="tag ${st?.pass ? 'green' : ''}">${st ? `${st.best}/${st.total}` : `${vocab.exercises.length} câu`}</span></span>
     </button>
   </div>
 
   <div class="card">
-    <div class="row" style="margin-bottom:${ui.showWords ? '10px' : '0'}">
-      <div class="grow">
-        <b style="font-size:.94rem">📋 Danh sách từ cốt lõi Unit ${unit.num} (${total} từ)</b>
-        <div class="muted small">Chạm 🔊 để nghe nhanh phát âm chuẩn Anh – Anh trước khi lật thẻ</div>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <div class="grow" style="min-width:180px">
+        <b style="font-size:.92rem">📋 Tra cứu ${total} từ của Unit</b>
+        <div class="muted small">Flashcard 4 tầng (cách dùng, collocation, lỗi hay gặp) hoặc danh sách nghe nhanh</div>
       </div>
-      <button class="btn" id="b45ToggleWords" style="min-height:30px;padding:3px 10px;font-size:.8rem">${ui.showWords ? 'Thu gọn' : 'Xem danh sách'}</button>
+      <button class="btn" id="b45StartFc" style="min-height:30px;padding:3px 10px;font-size:.8rem">🃏 Flashcard (${uKnown}/${total})</button>
+      <button class="btn" id="b45ToggleWords" style="min-height:30px;padding:3px 10px;font-size:.8rem">${ui.showWords ? 'Thu gọn' : 'Danh sách'}</button>
     </div>
     ${ui.showWords ? `
-    <div class="b45-wlist">
-      ${vocab.cards.map((c) => `
+    <div class="b45-wlist" style="margin-top:10px">
+      ${vocab.cards.map((c) => {
+        const m = mOf(c);
+        return `
       <div class="b45-wrow">
         <button class="spk" data-say="${esc(c.word.split('→')[0].replace(/\s*\+.*$/, '').trim())}" aria-label="Nghe">🔊</button>
         <div class="grow" style="min-width:0">
           <div><b>${esc(c.word)}</b> <span class="muted small">${esc(c.pos || '')} ${esc(c.ipa || '')}</span></div>
           <div class="small" style="color:var(--text)">${esc(c.meaning)}</div>
         </div>
-      </div>`).join('')}
+        <span class="vp-m m${m}" title="Mức nắm từ ${m}/3">${'●'.repeat(m)}${'○'.repeat(3 - m)}</span>
+      </div>`;
+      }).join('')}
     </div>` : ''}
   </div>`;
 }
 
+function startVocabStep(el, unit, k, ctx) {
+  stopAllAudio(el);
+  activeStep = newStepSession({ unit, cards: unit.lesson.vocabulary.cards, stepIdx: k, ctx });
+  ui.view = 'vstep';
+  renderStep(el, activeStep, stepHooks(el, activeStep));
+  window.scrollTo?.(0, 0);
+}
+
+function stepHooks(el, S) {
+  const ctx = S.ctx;
+  const unit = S.unit;
+  const backToVocab = () => {
+    activeStep = null;
+    ui.view = 'unit';
+    ui.unitId = unit.id;
+    ui.unitTab = 'vocab';
+    viewBand45(el, ctx);
+    window.scrollTo?.(0, 0);
+  };
+  return {
+    onExit: backToVocab,
+    onNextStep: (k) => {
+      if (k >= S.steps.length) return backToVocab();
+      startVocabStep(el, unit, k, ctx);
+    },
+    onUnitQuiz: () => {
+      activeStep = null;
+      ui.unitTab = 'vocab';
+      const vocab = unit.lesson.vocabulary;
+      startQuiz(el, unit, 'vocab', { title: vocab.title, sk: 'voc', items: vocab.exercises }, ctx);
+    },
+    onFinish: async (s) => {
+      // Mức nắm từ = số dạng bài (nhận diện · nhớ lại · dùng) làm đúng ngay lần đầu; chỉ tăng, không giảm.
+      const ratio = s.firstTotal ? s.firstOk / s.firstTotal : 0;
+      const stars = ratio >= 0.9 ? 3 : ratio >= 0.7 ? 2 : 1;
+      const mastery = {};
+      let gained = 0;
+      await updateMeta('band45', (m) => {
+        const base = m || {};
+        const wm = { ...(base.wm?.[unit.id] || {}) };
+        const fc = { ...(base.fc?.[unit.id] || {}) };
+        for (const c of s.words) {
+          const lv = Object.values(s.first[c.word] || {}).filter(Boolean).length;
+          const prev = Math.max(wm[c.word] || 0, fc[c.word] ? 2 : 0);
+          const nv = Math.max(prev, lv);
+          if (prev < 2 && nv >= 2) gained += 1;
+          wm[c.word] = nv;
+          mastery[c.word] = nv;
+          if (nv >= 2) fc[c.word] = true;
+        }
+        const prevStep = base.vstep?.[unit.id]?.[s.stepIdx];
+        const today = base.vday && base.vday.date === dstr() ? base.vday : { date: dstr(), words: 0, steps: 0 };
+        return {
+          ...base,
+          migratedFromSprint: true,
+          wm: { ...(base.wm || {}), [unit.id]: wm },
+          fc: { ...(base.fc || {}), [unit.id]: fc },
+          vstep: { ...(base.vstep || {}), [unit.id]: { ...(base.vstep?.[unit.id] || {}), [s.stepIdx]: { done: true, stars: Math.max(prevStep?.stars || 0, stars), ts: Date.now() } } },
+          vday: { date: today.date, words: today.words + gained, steps: today.steps + 1 },
+        };
+      }, { done: {}, fc: {} });
+      let rewardMsg = '';
+      if (ctx?.onQuestDone) {
+        rewardMsg = await ctx.onQuestDone({ unitId: unit.id, qKey: 'vstep', sk: 'voc', score: s.firstOk, total: s.firstTotal, isBoss: false, passed: ratio >= 0.6 });
+      }
+      if (gained) toast(`🧠 +${gained} từ mới đã thuộc!`, 2200);
+      return { rewardMsg, mastery };
+    },
+  };
+}
+
 function bindVocabTab(el, unit, vocab, prog, ctx) {
+  el.querySelectorAll('[data-step]').forEach((b) => {
+    b.onclick = () => startVocabStep(el, unit, +b.dataset.step, ctx);
+  });
+  el.querySelector('#b45VpQuiz')?.addEventListener('click', () => {
+    startQuiz(el, unit, 'vocab', { title: vocab.title, sk: 'voc', items: vocab.exercises }, ctx);
+  });
   el.querySelector('#b45StartFc').onclick = () => {
     const knownSet = new Set(Object.keys(prog.fc?.[unit.id] || {}).filter((k) => prog.fc[unit.id][k]));
     activeFc = {

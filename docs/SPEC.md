@@ -377,6 +377,13 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - **Ưu tiên ôn tập (v1.96.0)**: bài có `pri: 2`; `importLesson` chép `pri` (của từ hoặc của bài) vào thẻ, hàng thẻ mới xếp `pri` giảm dần nên 65 từ này học trước thẻ Lộ trình (`pri: 1`) và mọi thẻ khác, theo trình tự bài đọc, trong giới hạn thẻ mới mỗi ngày.
 - **Nạp tự động 1 lần** lúc mở app (`meta.corkC12SeededV2`, V2 để thẻ đã nạp ở v1.95.0 nhận `pri`) qua `importLesson`, giống `sprint-u14-vocab.json`; thẻ đã có giữ nguyên lịch ôn SRS. Thẻ mới đi vào hàng chờ học như mọi thẻ, kèm bài tập ngay sau thẻ và các trò chơi từ vựng.
 
+### 4.44 Band 4–5: lộ trình từ vựng có dẫn dắt (v1.97.0)
+- **Vấn đề**: tab Từ vựng cũ đưa cả 23–32 thẻ một lượt rồi đến bài tập 8 câu, người học không biết bắt đầu từ đâu và không thấy kết quả nhỏ.
+- **Chặng** (`js/b45-vocab-path.js`): `chunkSteps` chia đều thẻ của Unit thành chặng ≤ 7 từ (32 từ → 7·7·6·6·6). Một chặng gồm: 👀 Làm quen (thẻ giới thiệu: emoji, IPA, nghe, nghĩa, 1 ví dụ song ngữ, collocation, lỗi hay gặp) → 🎯 Nhận diện (từ → nghĩa) → 💬 Nhớ lại (nghĩa → từ) → ✍️ Dùng trong câu (khoét từ trong câu ví dụ; không khoét được thì 👂 nghe & chọn). Mỗi câu 4 lựa chọn lấy từ cùng chặng trước rồi cả Unit, bỏ các lựa chọn chứa nhau (access / have access to). Đúng thì tự sang câu sau (~0,75 s), sai thì hiện giải thích và câu đó quay lại cuối chặng.
+- **Kết quả**: chỉ khi xong chặng. Mức nắm từ = số dạng bài đúng ngay lần đầu (0–3), chỉ tăng; từ đạt ≥ 2 được đánh dấu thuộc (`fc`). Sao chặng: ≥ 90% đúng lần đầu = 3★, ≥ 70% = 2★, còn lại 1★. Thưởng qua `onQuestDone` với `qKey: 'vstep'` (vàng/EXP cơ sở 8 khi đạt ≥ 60%, 4 khi chưa đạt, nhân tỉ lệ đúng và giảm dần theo lượt Band 4–5 trong ngày), ghi `reviews` vào nhiệm vụ ngày.
+- **Dẫn dắt**: tab Từ vựng có nút duy nhất "Học tiếp Chặng k/n" (hết chặng → Bài tập tổng hợp Unit → ôn chặng yếu nhất); danh sách chặng có trạng thái ✓ / Tiếp theo / sao. Trang 10 Unit có thẻ "Việc tiếp theo của bạn" ở đầu (Unit đầu tiên chưa hạ Boss: chặng từ vựng kế tiếp, rồi kỹ năng chưa qua). Flashcard 4 tầng và danh sách từ vẫn giữ để tra cứu.
+- **Dữ liệu** `meta.band45` thêm (không cần migration, thiếu thì coi là rỗng): `wm[unitId][word] = 0..3`, `vstep[unitId][k] = { done, stars, ts }`, `vday = { date, words, steps }`.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |
