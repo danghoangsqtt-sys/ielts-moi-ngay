@@ -374,13 +374,14 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 ### 4.43 Bộ từ vựng bài đọc "Cork" – Cambridge IELTS 12 (v1.95.0)
 - **Dữ liệu** `data/cork-c12-vocab.json`: 65 từ và cụm từ nền tảng (mức `Basic (Band 2.0-3.5)`) theo trình tự bài đọc, bài `Cambridge IELTS 12 · Reading: Cork`. Mỗi từ có đủ trường người học yêu cầu (`word`, `pos`, `ipa`, `meaning_vi`, `synonyms`, `context_en`, `context_vi`, `level`) và các trường thẻ sâu của app (`posVi`, `meaning`, `usage`, `ieltsUse`, `pitfall`, 2 `examples`, `collocs`, `family`, `img`).
 - **Bản quyền**: câu ngữ cảnh là câu tự soạn về gỗ bần, không chép nguyên văn sách. Câu trích từ sách chỉ nằm trong tệp nhập riêng của người học (không đưa lên kho mã).
-- **Nạp tự động 1 lần** lúc mở app (`meta.corkC12SeededV1`) qua `importLesson`, giống `sprint-u14-vocab.json`; thẻ đã có giữ nguyên lịch ôn SRS. Thẻ mới đi vào hàng chờ học như mọi thẻ, kèm bài tập ngay sau thẻ và các trò chơi từ vựng.
+- **Ưu tiên ôn tập (v1.96.0)**: bài có `pri: 2`; `importLesson` chép `pri` (của từ hoặc của bài) vào thẻ, hàng thẻ mới xếp `pri` giảm dần nên 65 từ này học trước thẻ Lộ trình (`pri: 1`) và mọi thẻ khác, theo trình tự bài đọc, trong giới hạn thẻ mới mỗi ngày.
+- **Nạp tự động 1 lần** lúc mở app (`meta.corkC12SeededV2`, V2 để thẻ đã nạp ở v1.95.0 nhận `pri`) qua `importLesson`, giống `sprint-u14-vocab.json`; thẻ đã có giữ nguyên lịch ôn SRS. Thẻ mới đi vào hàng chờ học như mọi thẻ, kèm bài tập ngay sau thẻ và các trò chơi từ vựng.
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |
 |---|---|
-| `corkC12SeededV1` | đã nạp 1 lần bộ 65 từ bài đọc Cork (`data/cork-c12-vocab.json`) |
+| `corkC12SeededV2` | đã nạp 1 lần bộ 65 từ bài đọc Cork (`data/cork-c12-vocab.json`) |
 | `settings` | newPerDay, maxReviewPerDay, newCardExercise, profileName, studyGoal, sfx, haptic, remindTime, remindTimes[3], disciplineMode, rate, accent, autoOpen, target |
 | `wallpaperCfg`, `wallpaperBg` | cấu hình Studio Hình nền Từ vựng 6 bước và ảnh nền cá nhân đã nén (`wallpaperBg` không đưa vào file sao lưu JSON) |
 | `pomodoro` | cấu hình & thống kê Pomodoro (`workMin`, `breakMin`, `scene`, `weather`, `track`, `volume`, `noteColor`, `sessionsTotal`, `minutesTotal`, `byDay`) |

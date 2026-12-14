@@ -11,6 +11,7 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 6. Gộp vào `main`. Vercel tự triển khai.
 
 ## Đã xong
+- [x] v1.96.0 Bộ từ bài đọc "Cork" được ưu tiên ôn tập: `pri: 2` học trước mọi thẻ mới khác (`importLesson` hỗ trợ trường `pri`).
 - [x] v1.95.0 Bộ 65 từ nền tảng bài đọc "Cork" (Cambridge IELTS 12) nạp thẳng vào kho thẻ (`data/cork-c12-vocab.json`, `meta.corkC12SeededV1`), mỗi từ có giải thích đầy đủ: cách dùng, ứng dụng IELTS, lỗi hay gặp, 2 ví dụ, collocation, họ từ.
 - [x] v1.94.0 Câu hỏi trò chơi phong phú, ít lặp: sửa lỗi Đấu Linh Thú & trang trại bỏ sót toàn bộ thẻ và ngân hàng đề (chỉ còn 14 câu dự phòng), Tháp Pháo không có câu ngữ pháp; thêm `js/game-quiz.js` (trí nhớ câu vừa hỏi chung, từ bổ sung theo trình độ từ `data/dict.json`). Kiểm thử `tests/game-quiz.mjs` (7/7), `td3d-play` 5/5, `play3d` 20/20.
 - [x] v1.93.0 Từ điển trên máy tính bảng & máy tính: bỏ khung nổi 380px nền trong suốt (chữ tràn đè lên trang), thay bằng bảng cạnh phải cao trọn màn hình, nền đặc, cuộn trong khung, chữ to như bản điện thoại; tự đổi chế độ khi xoay máy.

@@ -2,6 +2,9 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.96.0 · 2026-12-14
+- **Bộ từ bài đọc "Cork" được ưu tiên ôn tập**: 65 từ mới lên đầu hàng thẻ mới ở Ôn tập, theo trình tự bài đọc, trước cả thẻ của Lộ trình học.
+
 ## 1.95.0 · 2026-12-14
 - **Bộ từ vựng bài đọc "Cork" (Cambridge IELTS 12)**: 65 từ và cụm từ nền tảng (Band 2.0–3.5) tự nạp vào kho thẻ khi mở app. Mỗi từ có nghĩa, IPA, từ đồng nghĩa, cách dùng, ứng dụng trong IELTS, lỗi hay gặp, 2 câu ví dụ có dịch, collocation và họ từ. Thẻ mới kèm bài tập ngay sau thẻ và đưa vào các trò chơi từ vựng.
 

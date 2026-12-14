@@ -1,9 +1,10 @@
 {
- "version": 1,
+ "version": 2,
  "lessons": [
   {
    "lesson": "Cambridge IELTS 12 · Reading: Cork",
    "level": "Basic (Band 2.0-3.5)",
+   "pri": 2,
    "vocab": [
     {
      "word": "bark",
