@@ -3010,6 +3010,9 @@ async function viewLibrary(el) {
           if (passed) await recordStudy('linked', 1, 'band45');
         } else if (qKey === 'grammar') {
           await recordStudy('grammar', score || 0, 'band45');
+        } else if (qKey === 'reading' || qKey === 'listening') {
+          // v1.91: bài Đọc/Nghe của Band 4–5 tính như 1 bài đọc/nghe trong nhiệm vụ ngày (chỉ khi có câu đúng)
+          if (score > 0) await recordStudy(qKey, 1, 'band45');
         } else if (isBoss) {
           await recordStudy('games', 1, 'band45');
           if (passed) {

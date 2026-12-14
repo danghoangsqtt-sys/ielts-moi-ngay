@@ -1492,6 +1492,422 @@
         }
       ]
     },
+    "reading": {
+      "title": "Speed reading",
+      "skill": "Matching information (A–H) & Table completion",
+      "timeMins": 20,
+      "strategy": [
+        {
+          "heading": "Matching information (A–H)",
+          "tip": "Gạch chân từ khóa trong từng câu hỏi trước. Đọc lần lượt từ đoạn A đến H và kiểm tra xem đoạn đó chứa thông tin của câu hỏi nào — lưu ý NB: một chữ cái có thể dùng nhiều hơn một lần và không phải đoạn nào cũng được dùng."
+        },
+        {
+          "heading": "Table completion (NO MORE THAN TWO WORDS)",
+          "tip": "Dùng tiêu đề bảng ('Chunking') để định vị nhanh đúng vùng văn bản (đoạn E, F, G). Đọc kỹ các từ đứng trước và sau mỗi chỗ trống để dự đoán từ loại (danh từ, trạng từ, tính từ, động từ) và chép chính xác từ trong bài."
+        }
+      ],
+      "passages": [
+        {
+          "id": "u07-r1",
+          "em": "📖",
+          "title": "Speed reading",
+          "subtitle": "What is speed reading, and why do we need it? (adapted from speed-reading-techniques.com)",
+          "lettered": true,
+          "table": {
+            "headers": [
+              "Type of reader",
+              "Reading method",
+              "Effect of method on reader"
+            ],
+            "rows": [
+              [
+                "skilled reader",
+                "• many (7) ________ in a block\n• reader hardly ever goes back",
+                "• reader's (8) ________ do less work\n• more (9) ________ is processed"
+              ],
+              [
+                "(10) ________",
+                "• small blocks\n• reader (11) ________ goes back",
+                "• reader easily gets (12) ________\n• finds it hard to (13) ________ on passage"
+              ]
+            ]
+          },
+          "text": "Speed reading is not just about reading fast. It is also about how much information you can remember when you have finished reading. The World Championship Speed-Reading Competition says that its top competitors average between 1,000 and 2,000 words a minute. But they must remember at least 50 percent of this in order to qualify for the competition.\nNowadays, speed reading has become an essential skill in any environment where people have to master a large volume of information. Professional workers need reading skills to help them get through many documents every day, while students under pressure to deal with assignments may feel they have to read more and read faster all the time.\nAlthough there are various methods to increase reading speed, the trick is deciding what information you want first. For example, if you only want a rough outline of an issue, then you can skim the material quickly and extract the key facts. However, if you need to understand every detail in a document, then you must read it slowly enough to understand this.\nEven when you know how to ignore irrelevant detail, there are other improvements you can make to your reading style which will increase your speed. For example, most people can read much faster if they read silently. Reading each word aloud takes time for the information to make a complete circuit in your brain before being pronounced. Some researchers believe that as long as the first and last letters are in place, the brain can still understand the arrangement of the other letters in the word because it logically puts each piece into place.\nChunking is another important method. Most people learn to read either letter by letter or word by word. As you improve, this changes. You will probably find that you are fixing your eyes on a block of words, then moving your eyes to the next block of words, and so on. You are reading blocks of words at a time, not individual words one by one. You may also notice that you do not always go from one block to the next: sometimes you may move back to a previous block if you are unsure about something.\nA skilled reader will read a lot of words in each block. He or she will only look at each block for an instant and will then move on. Only rarely will the reader's eyes skip back to a previous block of words. This reduces the amount of work that the reader's eyes have to do. It also increases the volume of information that can be taken in over a given period of time.\nOn the other hand, a slow reader will spend a lot of time reading small blocks of words. He or she will skip back often, losing the flow and structure of the text, and muddling their overall understanding of the subject. This irregular eye movement quickly makes the reader tired. Poor readers tend to dislike reading because they feel it is difficult to concentrate and comprehend written information.\nThe best tip anyone can have to improve their reading speed is to practise. In order to do this effectively, a person must be engaged in the material and want to know more. If you find yourself constantly having to re-read the same paragraph, you may want to switch to reading material that grabs your attention. If you enjoy what you are reading, you will make quicker progress.",
+          "glossary": [
+            {
+              "w": "qualify",
+              "vi": "đủ điều kiện (tham dự cuộc thi)"
+            },
+            {
+              "w": "skim",
+              "vi": "đọc lướt lấy ý chính"
+            },
+            {
+              "w": "extract",
+              "vi": "trích xuất, rút ra thông tin"
+            },
+            {
+              "w": "irrelevant",
+              "vi": "không liên quan"
+            },
+            {
+              "w": "circuit",
+              "vi": "vòng tuần hoàn / mạch truyền tín hiệu"
+            },
+            {
+              "w": "chunking",
+              "vi": "kỹ thuật đọc theo cụm từ"
+            },
+            {
+              "w": "muddle",
+              "vi": "làm rối loạn, gây nhầm lẫn"
+            },
+            {
+              "w": "comprehend",
+              "vi": "hiểu rõ"
+            }
+          ],
+          "qTitle": "Questions 1–13",
+          "questions": [
+            {
+              "type": "match",
+              "note": "Questions 1–6 · Which paragraph contains the following information? (NB You may use any letter more than once.)",
+              "q": "the types of people who need to read more quickly",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H"
+              ],
+              "answer": 1,
+              "explain": "Đoạn B liệt kê hai nhóm người cần đọc nhanh: \"Professional workers need reading skills to help them get through many documents every day, while students under pressure to deal with assignments may feel they have to read more and read faster all the time.\""
+            },
+            {
+              "type": "match",
+              "q": "the fastest reading speeds",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H"
+              ],
+              "answer": 0,
+              "explain": "Đoạn A nêu tốc độ đọc nhanh nhất tại giải vô địch: \"The World Championship Speed-Reading Competition says that its top competitors average between 1,000 and 2,000 words a minute.\""
+            },
+            {
+              "type": "match",
+              "q": "how a reader can become confused",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H"
+              ],
+              "answer": 6,
+              "explain": "Đoạn G giải thích người đọc chậm bị rối (confused = muddling): \"He or she will skip back often, losing the flow and structure of the text, and muddling their overall understanding of the subject.\""
+            },
+            {
+              "type": "match",
+              "q": "why reading material should be interesting",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H"
+              ],
+              "answer": 7,
+              "explain": "Đoạn H nhấn mạnh tài liệu phải lôi cuốn để tiến bộ nhanh hơn: \"a person must be engaged in the material and want to know more ... If you enjoy what you are reading, you will make quicker progress.\""
+            },
+            {
+              "type": "match",
+              "q": "a definition of speed reading",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H"
+              ],
+              "answer": 0,
+              "explain": "Đoạn A định nghĩa ngay hai câu đầu: \"Speed reading is not just about reading fast. It is also about how much information you can remember when you have finished reading.\""
+            },
+            {
+              "type": "match",
+              "q": "what you should consider before you start reading",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H"
+              ],
+              "answer": 2,
+              "explain": "Đoạn C nêu điều cần cân nhắc trước tiên: \"the trick is deciding what information you want first.\""
+            },
+            {
+              "type": "short",
+              "note": "Questions 7–13 · Complete the table 'Chunking' above. Choose NO MORE THAN TWO WORDS from the passage.",
+              "q": "[Skilled reader · reading method] many ________ in a block",
+              "answer": "words",
+              "accept": [],
+              "explain": "Đoạn F: \"A skilled reader will read a lot of words in each block.\" (a lot of = many → điền 'words')."
+            },
+            {
+              "type": "short",
+              "q": "[Skilled reader · effect] reader's ________ do less work",
+              "answer": "eyes",
+              "accept": [],
+              "explain": "Đoạn F: \"This reduces the amount of work that the reader's eyes have to do.\" (reduces the amount of work = do less work → điền 'eyes')."
+            },
+            {
+              "type": "short",
+              "q": "[Skilled reader · effect] more ________ is processed",
+              "answer": "information",
+              "accept": [],
+              "explain": "Đoạn F: \"It also increases the volume of information that can be taken in over a given period of time.\" (taken in = processed → điền 'information')."
+            },
+            {
+              "type": "short",
+              "q": "[Type of reader] ________ (reads small blocks)",
+              "answer": "slow reader",
+              "accept": [
+                "a slow reader"
+              ],
+              "explain": "Đoạn G đối chiếu trực tiếp với skilled reader: \"On the other hand, a slow reader will spend a lot of time reading small blocks of words.\""
+            },
+            {
+              "type": "short",
+              "q": "[Slow reader · reading method] reader ________ goes back",
+              "answer": "often",
+              "accept": [],
+              "explain": "Đoạn G: \"He or she will skip back often\" (skip back = goes back → điền 'often')."
+            },
+            {
+              "type": "short",
+              "q": "[Slow reader · effect] reader easily gets ________",
+              "answer": "tired",
+              "accept": [],
+              "explain": "Đoạn G: \"This irregular eye movement quickly makes the reader tired.\" (quickly makes = easily gets → điền 'tired')."
+            },
+            {
+              "type": "short",
+              "q": "[Slow reader · effect] finds it hard to ________ on passage",
+              "answer": "concentrate",
+              "accept": [],
+              "explain": "Đoạn G: \"they feel it is difficult to concentrate and comprehend written information.\" (feel it is difficult = finds it hard → điền 'concentrate')."
+            }
+          ]
+        }
+      ]
+    },
+    "listening": {
+      "title": "Applying for an online course",
+      "skill": "Section 1 · Form completion & Multiple choice",
+      "timeMins": 15,
+      "strategy": [
+        {
+          "heading": "Form completion (Questions 1–5)",
+          "tip": "Quan sát kỹ các nhãn có sẵn trên biểu mẫu để đoán loại thông tin (họ, tên đường, mã bưu điện, số điện thoại, thời gian). Chú ý các tình huống người nghe nhắc lại sai rồi người gọi đính chính (bẫy tự sửa lỗi trong IELTS Section 1)."
+        },
+        {
+          "heading": "Multiple choice (Questions 6–10)",
+          "tip": "Gạch chân ý chính trong câu hỏi trước khi nghe. Người nói thường dùng từ đồng nghĩa hoặc paraphrase (ví dụ: CDs & DVDs = multimedia items, get together & share ideas = discussion group) và nhắc các phương án gây nhiễu trước khi chốt đáp án đúng."
+        }
+      ],
+      "parts": [
+        {
+          "id": "u07-l1",
+          "em": "📝",
+          "title": "Part 1 · Online Writing Course: Request for brochure",
+          "section": 1,
+          "track": "CD2 Track 7",
+          "audio": "./assets/audio/band45/u07-l1.mp3",
+          "speakers": {
+            "Advisor": "f",
+            "Caller": "m"
+          },
+          "table": {
+            "headers": [
+              "Online Writing Course — Request for brochure",
+              "Details"
+            ],
+            "rows": [
+              [
+                "First name (Example)",
+                "Alex"
+              ],
+              [
+                "Last name",
+                "(1) ________"
+              ],
+              [
+                "Address",
+                "Flat 4A, 396 (2) ________ Road"
+              ],
+              [
+                "Town/City",
+                "Preston"
+              ],
+              [
+                "Postcode",
+                "(3) ________"
+              ],
+              [
+                "Phone number",
+                "(4) ________"
+              ],
+              [
+                "Email address",
+                "alex7@ptu.com"
+              ],
+              [
+                "Message box",
+                "deliver brochure (5) ________"
+              ]
+            ]
+          },
+          "text": "Advisor: Good morning, The Writing School, can I help\nCaller: Oh, hi. I'm ringing about the online writing courses you advertise on the Internet.\nAdvisor: Yes ... would you like me to send you a brochure?\nCaller: Um, I would, but I also have some questions.\nAdvisor: OK, well, let me take your details first, and then I can deal with the questions after that.\nCaller: OK\nAdvisor: I just need to fill out this form ... so, um, can you give me your first name, please?\nCaller: Yes, it's Alex.\nAdvisor: That's great, Alex. And what's your last name?\nCaller: It's Sachdeva.\nAdvisor: OK - can you spell that for me?\nCaller: Yes, it's S-A-C-H-D-\nAdvisor: Is that P?\nCaller: No, D-E-V-A.\nAdvisor: OK, I've got that. Now, can you give me your address?\nCaller: Well, I'm staying with friends at the moment, but I'll be in my new flat in Preston next week.\nAdvisor: Well, perhaps the Preston address is best.\nCaller: OK. So that's Flat 4A, 396 New Valley Road.\nAdvisor: New Valley Road\nCaller: Yes, that's right.\nAdvisor: OK - that's great ... and we know the town ... that's Preston.\nCaller: Yes.\nAdvisor: Do you know what your postcode will be there?\nCaller: Oh - I think I've got it somewhere on a piece of paper ... let me see ... yes, here it is. Er, it's PN6 3BZ.\nAdvisor: BS?\nCaller: No, BZ.\nAdvisor: Right. I guess you don't have a phone number yet?\nCaller: No, not at the flat. And my mobile's not working right now. I have to take it to the shop and see what's wrong.\nAdvisor: Oh, I hope it's nothing serious.\nCaller: Well, it's new, so it should be all right.\nAdvisor: You could give me the number anyway. For the future.\nCaller: Yes, OK. Um, it's 0787 345077.\nAdvisor: That's three-five-four-zero-double seven.\nCaller: No, three-four-five.\nAdvisor: Oh, thanks. I'll note that your phone is not working right now.\nCaller: OK, thanks.\nAdvisor: Now, the last thing I need is an email address.\nCaller: OK, it's Alex7@ptu.com. That's my personal address.\nAdvisor: ... ptu dot com. Fine. Now, as you're moving, I'll put something in the message box so that the brochure doesn't come too early.\nCaller: Yes, could you do that?\nAdvisor: I'll put 'deliver brochure next week'.\nCaller: Oh, that's great.\nAdvisor: Now, what would you like to do about ...",
+          "qTitle": "Questions 1–5",
+          "questions": [
+            {
+              "type": "short",
+              "note": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+              "q": "Last name: ________",
+              "answer": "Sachdeva",
+              "accept": [],
+              "explain": "Người gọi đánh vần họ: \"It's Sachdeva. ... S-A-C-H-D—\" Nhân viên hỏi nhầm \"Is that P?\", người gọi sửa lại: \"No, D-E-V-A.\""
+            },
+            {
+              "type": "short",
+              "q": "Address: Flat 4A, 396 ________ Road",
+              "answer": "New Valley",
+              "accept": [],
+              "explain": "Caller nói địa chỉ căn hộ mới ở Preston: \"So that's Flat 4A, 396 New Valley Road.\" (Đã có sẵn 'Road' sau chỗ trống nên chỉ điền 'New Valley')."
+            },
+            {
+              "type": "short",
+              "q": "Postcode: ________",
+              "answer": "PN6 3BZ",
+              "accept": [
+                "PN63BZ"
+              ],
+              "explain": "Caller đọc mã bưu điện: \"it's PN6 3BZ.\" Nhân viên hỏi lại \"BS?\", Caller đính chính: \"No, BZ.\""
+            },
+            {
+              "type": "short",
+              "q": "Phone number: ________",
+              "answer": "0787 345077",
+              "accept": [
+                "0787345077",
+                "0787-345077"
+              ],
+              "explain": "Caller đọc: \"it's 0787 345077.\" Nhân viên đọc nhầm \"three-five-four-zero-double seven\" và Caller sửa ngay: \"No, three-four-five.\""
+            },
+            {
+              "type": "short",
+              "q": "Message box: deliver brochure ________",
+              "answer": "next week",
+              "accept": [],
+              "explain": "Vì Alex tuần sau mới chuyển nhà, nhân viên ghi chú: \"I'll put 'deliver brochure next week'.\""
+            }
+          ]
+        },
+        {
+          "id": "u07-l2",
+          "em": "💻",
+          "title": "Part 2 · Course details, fees & feedback",
+          "section": 1,
+          "track": "CD2 Track 8",
+          "audio": "./assets/audio/band45/u07-l2.mp3",
+          "speakers": {
+            "Advisor": "f",
+            "Caller": "m"
+          },
+          "text": "Advisor: Now, you can see on our website. that we have a lot of courses ... what are you interested in doing?\nCaller: Well, I don't want to publish anything. I just want to raise the standard of my own writing.\nAdvisor: Yes, it depends on whether you want to, you know, write creatively or for fun. We also have fiction writing - that includes writing children's stories.\nCaller: Well, I work in an advertising agency, so ... I'd like to write better so that ... well, I'd like my salary to rise.\nAdvisor: OK, so we can send you our brochure for business writing and if you think it'll be right for you, then you can enrol.\nCaller: Great. What happens after that?\nAdvisor: Then we send you the course pack.\nCaller: What does that contain?\nAdvisor: You get some books that will help you with your writing skills, an audio course on CDs and instructional DVDs to watch, and some lesson texts to read.\nCaller: OK. What if I change my mind?\nAdvisor: Well, you can send the materials back to us. You have 21 days to decide, and we'll refund your fees within that time.\nCaller: Ah, that's quite good. I see. So the enrolment fee includes the course materials?\nAdvisor: Yes, it does - for all our courses.\nCaller: So are there different fees for different courses?\nAdvisor: Yes, at the moment, your course is ... let me see. They've just raised the prices ... it was £340, but I think it's £375 now. Yes, fees rose a month ago, I'm afraid, um, by ten percent - most of our courses are now between three and four hundred pounds.\nCaller: OK, that's not bad - so, who will teach me?\nAdvisor: Well, before we decide that, you do your first written assignment. It's like a personal profile.\nCaller: So I write about things like my background and where I was brought up?\nAdvisor: No, it's the future we're interested in.\nCaller: Oh, OK, so ... what I want to get from the course, and how it will help me to achieve my ambitions?\nAdvisor: That's right. We get a picture of who you are and your needs and then we match you to a personal tutor who will teach you and work with you.\nCaller: That's a good idea. And how do I get that to you?\nAdvisor: Well, you send it in to us by post or through our website.\nCaller: What about lessons?\nAdvisor: There are 15 lessons altogether, and each one has an assignment.\nCaller: And what sort of feedback will I get?\nAdvisor: There's continuous online support, and part of that is a web-based facility for all the students on your programme to get together.\nCaller: Oh, so we can share ideas and things?\nAdvisor: That's right. With no need to go into a classroom or be tied to weekly schedules.\nCaller: OK. Thanks, I think that's all my questions.\nAdvisor: Don't hesitate to call if you have any more.\nCaller: OK, thanks. Bye.",
+          "qTitle": "Questions 6–10",
+          "questions": [
+            {
+              "type": "mcq",
+              "note": "Choose the correct letter, A, B or C.",
+              "q": "The caller wants to do a writing course to help with",
+              "options": [
+                "A. his hobby.",
+                "B. his job.",
+                "C. his children's education."
+              ],
+              "answer": 1,
+              "explain": "Caller giải thích lý do liên quan đến công việc: \"Well, I work in an advertising agency, so ... I'd like to write better so that ... well, I'd like my salary to rise.\" (advertising agency + salary = his job)."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the course pack include?",
+              "options": [
+                "A. multimedia items",
+                "B. a list of books to buy",
+                "C. lesson and assignment dates"
+              ],
+              "answer": 0,
+              "explain": "Advisor liệt kê bộ tài liệu khóa học: \"an audio course on CDs and instructional DVDs to watch, and some lesson texts to read.\" CDs và DVDs được paraphrase thành 'multimedia items'."
+            },
+            {
+              "type": "mcq",
+              "q": "How much does the course cost?",
+              "options": [
+                "A. £340",
+                "B. £375",
+                "C. £400"
+              ],
+              "answer": 1,
+              "explain": "Bẫy giá cũ: \"it was £340, but I think it's £375 now. Yes, fees rose a month ago, I'm afraid\". Vậy học phí hiện tại là £375."
+            },
+            {
+              "type": "mcq",
+              "q": "Alex's first assignment will be about his",
+              "options": [
+                "A. family life.",
+                "B. school experiences.",
+                "C. expectations of the course."
+              ],
+              "answer": 2,
+              "explain": "Advisor loại trừ quá khứ (\"No, it's the future we're interested in\") và xác nhận câu hỏi của Alex: \"what I want to get from the course, and how it will help me to achieve my ambitions?\" → kỳ vọng về khóa học (expectations of the course)."
+            },
+            {
+              "type": "mcq",
+              "q": "What does the feedback include?",
+              "options": [
+                "A. a tutorial",
+                "B. an exercise",
+                "C. a discussion group"
+              ],
+              "answer": 2,
+              "explain": "Advisor mô tả: \"a web-based facility for all the students on your programme to get together.\" Alex hỏi: \"Oh, so we can share ideas and things?\" → tương đương 'a discussion group'."
+            }
+          ]
+        }
+      ]
+    },
     "writing": {
       "task": "task1",
       "subType": "line_graph",

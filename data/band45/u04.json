@@ -1567,6 +1567,377 @@
         }
       ]
     },
+    "reading": {
+      "title": "Đọc · Air conditioning & Rubik's Cube",
+      "skill": "Multiple choice (Trắc nghiệm 4 lựa chọn) · Summary completion (Hoàn thành tóm tắt)",
+      "timeMins": 20,
+      "strategy": [
+        {
+          "heading": "Multiple choice (Trắc nghiệm)",
+          "tip": "Gạch chân từ khóa trong câu hỏi trước khi đọc các phương án A–D. Tìm đúng đoạn văn chứa thông tin rồi đọc kỹ để chọn phương án đồng nghĩa với bài, tránh bị đánh lừa bởi từ lặp lại."
+        },
+        {
+          "heading": "Summary completion (Hoàn thành tóm tắt)",
+          "tip": "Đọc toàn bộ đoạn tóm tắt trước để đoán loại từ cần điền (danh từ, tính từ, trạng từ) và ý nghĩa. Chép đúng nguyên từ trong bài đọc, tuân thủ giới hạn NO MORE THAN TWO WORDS."
+        },
+        {
+          "heading": "Đoán từ loại trong ngữ cảnh",
+          "tip": "Khi gặp từ khó (như moisture, cited, preliminary), xác định đó là danh từ, động từ hay tính từ dựa vào vị trí trong câu để hiểu ý nhanh hơn."
+        }
+      ],
+      "passages": [
+        {
+          "id": "u04-r1",
+          "em": "❄️",
+          "title": "Air conditioning",
+          "subtitle": "The history of an invention that makes life more pleasant",
+          "text": "Willis Carrier designed the first air-conditioning unit in 1902, just a year after graduating from Cornell University with a Masters in Engineering. At a Brooklyn printing plant, fluctuations in heat and moisture were causing the size of the printing paper to keep changing slightly, making it hard to align different colours. Carrier's invention made it possible to control temperature and humidity levels and so align the colours. The invention also allowed industries such as film, processed food, textiles and pharmaceuticals to improve the quality of their products.\nIn 1914, the first air-conditioning device was installed in a private house. However, its size, similar to that of an early computer, meant it took up too much space to come into widespread use, and later models, such as the Weathermaker, which Carrier brought out in the 1920s, cost too much for most people. Cooling for human comfort, rather than industrial need, really took off when three air conditioners were installed in the J.L. Hudson Department Store in Detroit, Michigan. People crowded into the shop to experience the new invention. The fashion spread from department stores to cinemas, whose income rose steeply as a result of the comfort they provided.\nTo start with, money-conscious employers regarded air conditioning as a luxury. They considered that if they were paying people to work, they should not be paying for them to be comfortable as well. So in the 1940s and '50s, the industry started putting out a different message about its product: according to their research, installing air conditioning increased productivity amongst employees. They found that typists increased their output by 24% when transferred from a regular office to a cooled one. Another study into office working conditions, which was carried out in the late '50s, showed that the majority of companies cited air conditioning as the single most important contributor to efficiency in offices.\nHowever, air conditioning has its critics. Jed Brown, an environmentalist, complains that air conditioning is a factor in global warming. Unfortunately, he adds, because air conditioning leads to higher temperatures, people have to use it even more. However, he admits that it provides a healthier environment for many people in the heat of summer.",
+          "glossary": [
+            {
+              "w": "moisture",
+              "vi": "độ ẩm, hơi ẩm"
+            },
+            {
+              "w": "cite",
+              "vi": "trích dẫn, nêu ra làm bằng chứng"
+            },
+            {
+              "w": "design",
+              "vi": "thiết kế"
+            },
+            {
+              "w": "plant",
+              "vi": "nhà máy công nghiệp"
+            },
+            {
+              "w": "device",
+              "vi": "thiết bị"
+            },
+            {
+              "w": "spread",
+              "vi": "lan rộng"
+            },
+            {
+              "w": "output",
+              "vi": "sản lượng, năng suất đầu ra"
+            },
+            {
+              "w": "factor",
+              "vi": "yếu tố, nhân tố"
+            },
+            {
+              "w": "fluctuation",
+              "vi": "sự dao động, biến động"
+            }
+          ],
+          "qTitle": "Reading 1 · Air conditioning (Questions 1–5)",
+          "questions": [
+            {
+              "type": "mcq",
+              "note": "Câu 1–5 · Chọn chữ cái đúng: A, B, C hoặc D",
+              "q": "When Willis Carrier invented air conditioning, his aim was to",
+              "options": [
+                "A. make workers feel cooler.",
+                "B. produce more attractive paper.",
+                "C. set up a new business.",
+                "D. solve problems in a factory."
+              ],
+              "answer": 3,
+              "explain": "Đáp án D: Đoạn 1 nêu tại nhà máy in ở Brooklyn (printing plant), \"fluctuations in heat and moisture were causing the size of the printing paper to keep changing slightly, making it hard to align different colours. His invention made it possible to ... align the colours.\""
+            },
+            {
+              "type": "mcq",
+              "q": "Home air conditioners were not popular at first because they were",
+              "options": [
+                "A. too big and expensive.",
+                "B. not considered necessary.",
+                "C. too inefficient.",
+                "D. complicated to use."
+              ],
+              "answer": 0,
+              "explain": "Đáp án A: Đoạn 2 nêu \"it took up too much space to come into widespread use\" (quá lớn) và \"cost too much for most people\" (quá đắt)."
+            },
+            {
+              "type": "mcq",
+              "q": "Employers refused to put air conditioning in workplaces at first because they",
+              "options": [
+                "A. could not afford to pay for it.",
+                "B. thought it was more suitable for cinemas.",
+                "C. did not want to spend money improving working conditions.",
+                "D. thought people would not work so hard in comfortable conditions."
+              ],
+              "answer": 2,
+              "explain": "Đáp án C: Đoạn 3 nêu \"They considered that if they were paying people to work, they should not be paying for them to be comfortable as well.\""
+            },
+            {
+              "type": "mcq",
+              "q": "What was the purpose of the research done in the 1940s and '50s?",
+              "options": [
+                "A. to make office workers produce more",
+                "B. to compare different types of air conditioner",
+                "C. to persuade businesses to buy air conditioners",
+                "D. to encourage employees to change offices"
+              ],
+              "answer": 2,
+              "explain": "Đáp án C: Đoạn 3 giải thích vì các ông chủ tiết kiệm tiền coi điều hòa là xa xỉ nên \"the industry started putting out a different message about its product: according to their research, installing air conditioning increased productivity amongst employees\" nhằm thuyết phục doanh nghiệp mua điều hòa."
+            },
+            {
+              "type": "mcq",
+              "q": "What does Jed Brown say about air conditioning?",
+              "options": [
+                "A. In future, everyone will need it.",
+                "B. Turning it off will not reduce global warming.",
+                "C. It can seriously damage people's health.",
+                "D. It is good for people, but bad for the environment."
+              ],
+              "answer": 3,
+              "explain": "Đáp án D: Đoạn 4 nêu Jed Brown phàn nàn \"air conditioning is a factor in global warming\" (hại môi trường), \"However, he admits that it provides a healthier environment for many people in the heat of summer\" (tốt cho con người)."
+            }
+          ]
+        },
+        {
+          "id": "u04-r2",
+          "em": "🧊",
+          "title": "Rubik's Cube",
+          "subtitle": "How the puzzle achieved success",
+          "text": "Erno Rubik first studied sculpture and then later architecture in Budapest, where he went on to become a teacher of interior design. It was while he was working as a teacher that he began the preliminary work on an invention that he called the 'Magic Cube'.\nRubik was inspired by geometric puzzles such as the Chinese tangram, a puzzle consisting of various triangles, a square and a parallelogram which can be combined to create different shapes and figures. However, unlike the tangram, which is two-dimensional, Rubik was more interested in investigating how three-dimensional forms, such as the cube, could be moved and combined to produce other forms.\nHis design consisted of a cube made up of layers of individual smaller cubes, and each smaller cube could be turned in any direction except diagonally. To ensure that the cubes could move independently, without falling apart, Rubik first attempted to join them together using elastic bands. However, this proved to be impossible, so Rubik then solved the problem by assembling them using a rounded interior. This permitted them to move smoothly and easily. He experimented with different ways of marking the smaller cubes, but ended up with the simple solution of giving a different colour to each side. The object was to twist the layers of small cubes so that each side of the large cube was an identical colour.\nRubik took out a patent for the Cube in 1977 and started manufacturing it in the same year. The Cube came to the attention of a Hungarian businessman, Tibor Laczi, who then demonstrated it at the Nuremberg Toy Fair. When British toy expert Tom Kremer saw it, he thought it was amazing and he persuaded a manufacturer, Ideal Toys, to produce 1 million of them in 1979. Ideal Toys renamed the Cube after the toy's inventor, and in 1980, Rubik's Cube was shown at toy fairs all over the world. It won that year's prize in Germany for Best Puzzle. Rubik's Cube is believed to be the world's best-selling puzzle; since its invention, more than 300 million Cubes have been sold worldwide.",
+          "glossary": [
+            {
+              "w": "preliminary",
+              "vi": "sơ bộ, chuẩn bị ban đầu"
+            },
+            {
+              "w": "fall apart",
+              "vi": "vỡ tung, tách rời thành mảnh"
+            },
+            {
+              "w": "attempt",
+              "vi": "cố gắng, thử làm việc khó"
+            },
+            {
+              "w": "assemble",
+              "vi": "lắp ráp, ghép lại"
+            },
+            {
+              "w": "experiment",
+              "vi": "thử nghiệm"
+            },
+            {
+              "w": "object",
+              "vi": "mục đích, mục tiêu"
+            },
+            {
+              "w": "patent",
+              "vi": "bằng sáng chế"
+            },
+            {
+              "w": "identical",
+              "vi": "giống hệt nhau"
+            }
+          ],
+          "qTitle": "Reading 2 · Summary completion (Questions 6–12)",
+          "questions": [
+            {
+              "type": "short",
+              "note": "Câu 6–12 · NO MORE THAN TWO WORDS",
+              "q": "Originally named the ________, Rubik's Cube consists of a number of smaller cubes ...",
+              "answer": "Magic Cube",
+              "explain": "Đoạn 1 nêu: \"an invention that he called the 'Magic Cube'.\""
+            },
+            {
+              "type": "short",
+              "q": "... Rubik's Cube consists of a number of smaller cubes organised in ________.",
+              "answer": "layers",
+              "explain": "Đoạn 3 nêu: \"His design consisted of a cube made up of layers of individual smaller cubes\"."
+            },
+            {
+              "type": "short",
+              "q": "The smaller cubes can be twisted in almost any way, though not ________.",
+              "answer": "diagonally",
+              "explain": "Đoạn 3 nêu: \"each smaller cube could be turned in any direction except diagonally\" ('except' = though not)."
+            },
+            {
+              "type": "short",
+              "q": "The Cube's ________ is shaped in a way that allows the smaller cubes to move smoothly.",
+              "answer": "interior",
+              "accept": [
+                "rounded interior"
+              ],
+              "explain": "Đoạn 3 nêu: \"Rubik then solved the problem by assembling them using a rounded interior. This permitted them to move smoothly and easily.\""
+            },
+            {
+              "type": "short",
+              "q": "Each side of the smaller cubes has a different colour, and the aim of the puzzle is to organise the cubes so that the colours on the sides of the large cube are ________.",
+              "answer": "identical",
+              "explain": "Đoạn 3 nêu: \"The object was to twist the layers of small cubes so that each side of the large cube was an identical colour\" ('The object' = the aim)."
+            },
+            {
+              "type": "short",
+              "q": "The manufacturers of the puzzle changed the name of the Cube to the name of its ________.",
+              "answer": "inventor",
+              "explain": "Đoạn 4 nêu: \"Ideal Toys renamed the Cube after the toy's inventor\"."
+            },
+            {
+              "type": "short",
+              "q": "It has now sold more than any other ________ in the world.",
+              "answer": "puzzle",
+              "explain": "Đoạn 4 nêu: \"Rubik's Cube is believed to be the world's best-selling puzzle; since its invention, more than 300 million Cubes have been sold worldwide.\""
+            }
+          ]
+        }
+      ]
+    },
+    "listening": {
+      "title": "Nghe · At an exhibition",
+      "skill": "Section 1: Sentence completion (Điền từ vào câu) · Pick from a list (Chọn 2 đáp án)",
+      "timeMins": 15,
+      "strategy": [
+        {
+          "heading": "Sentence completion (Điền 1 từ duy nhất)",
+          "tip": "Gạch chân từ khóa trong từng câu và đoán loại từ cần điền (động từ nguyên mẫu, danh từ số ít...). Đề ghi ONE WORD ONLY nên chỉ điền đúng 1 từ nghe được."
+        },
+        {
+          "heading": "Pick from a list (Chọn HAI đáp án A–E)",
+          "tip": "Người nói thường nhắc tới cả các phương án sai (bẫy gây nhiễu) rồi phủ định hoặc loại trừ chúng. Nghe kỹ các từ phủ định như not really necessary, not so keen on, wasn't raining."
+        },
+        {
+          "heading": "Nhận diện từ đồng nghĩa (Paraphrase)",
+          "tip": "Đáp án đúng hiếm khi lặp nguyên văn từ trong băng: laptop ↔ computer, kids' attendance at school ↔ older children are at school, queuing to get in ↔ waiting to enter."
+        }
+      ],
+      "parts": [
+        {
+          "id": "u04-l1",
+          "em": "🎟️",
+          "title": "Part 1 · Ticket options (Electronics exhibition)",
+          "section": 1,
+          "track": "CD1 Track 22",
+          "audio": "./assets/audio/band45/u04-l1.mp3",
+          "text": "Irina: Good morning. Can you tell me about the ticket options, please?\nMan: Certainly, we've got various options, depending on whether you want to just visit parts of the exhibition or all of it. It's organised into various different sections, and because it's so large, you may not be interested in everything or have time for everything. You can buy tickets just for the sections you want to visit, and that makes it a lot cheaper.\nIrina: Well, um, I've really come here to see things to do with electronics.\nMan: Right. Then I think you'll find the first part of the exhibition as you go in is quite relevant. It's all about electronics and how we can use them to protect the world around us – you know, the environment and what we can do to avoid damaging it further.\nIrina: Protecting the environment. That sounds interesting. Anything I should specially look out for there?\nMan: There are lots of new devices. One which fascinated me when I went round was a new instrument for measuring how the temperature of the ocean changes at different levels, and this can be done from a ship on the surface right down to the bottom.\nIrina: Great, I'll look out for that.\nMan: OK, and I see you've got your son with you, which is nice because the subject of the next section is all about different things for keeping an eye on your children and looking after their safety. It contains a range of things, from electronic instruments used in medicine to children's electronic games and even a number of new devices to prevent children from having an accident when they're at home.\nIrina: That sounds useful.\nMan: Yes, there's even an invention for older children – you'll see a demonstration of it while you're there – which helps parents to make sure their kids are going to school. Really useful in families where both parents work. It sort of electronically tells parents about their kids' attendance and sends them a signal via the Internet.\nIrina: Very convenient. But my son is a bit young to worry about that yet. Are there any other sections which feature electronics?\nMan: Sure. There's another section – it's the third you come to, I think – which should interest everyone. It contains lots of new electronic instruments or devices for looking after and working with money – you know, like that thing you must have heard of which counts what you're putting into your supermarket trolley and adds up the bill as you go around.\nIrina: Right, money – that sounds interesting, too. Well, thanks for the information. I'd like tickets for myself and my son for those three sections, then, please.",
+          "qTitle": "Listening Part 1 · Electronics exhibition (Questions 1–6)",
+          "questions": [
+            {
+              "type": "short",
+              "note": "Câu 1–6 · ONE WORD ONLY",
+              "q": "The first section deals with electronics designed to ________ the environment.",
+              "answer": "protect",
+              "explain": "Người bán vé nói: \"It's all about electronics and how we can use them to protect the world around us – you know, the environment\"."
+            },
+            {
+              "type": "short",
+              "q": "One new device is for checking ________ temperatures at different levels.",
+              "answer": "ocean",
+              "explain": "Người bán vé nói: \"a new instrument for measuring how the temperature of the ocean changes at different levels\"."
+            },
+            {
+              "type": "short",
+              "q": "The theme of the second section is children and their ________.",
+              "answer": "safety",
+              "explain": "Người bán vé nói: \"the subject of the next section is all about different things for keeping an eye on your children and looking after their safety.\""
+            },
+            {
+              "type": "short",
+              "q": "There are a number of inventions to avoid an ________ in the home.",
+              "answer": "accident",
+              "explain": "Người bán vé nói: \"even a number of new devices to prevent children from having an accident when they're at home\" ('prevent' = avoid)."
+            },
+            {
+              "type": "short",
+              "q": "They demonstrate a device for checking if older children are at ________.",
+              "answer": "school",
+              "explain": "Người bán vé nói: \"an invention for older children – you'll see a demonstration of it while you're there – which helps parents to make sure their kids are going to school.\""
+            },
+            {
+              "type": "short",
+              "q": "The third section contains devices for dealing with ________.",
+              "answer": "money",
+              "explain": "Người bán vé nói: \"It contains lots of new electronic instruments or devices for looking after and working with money\"."
+            }
+          ]
+        },
+        {
+          "id": "u04-l2",
+          "em": "📋",
+          "title": "Part 2 · Exhibition survey (Pick from a list)",
+          "section": 1,
+          "track": "CD1 Track 23",
+          "audio": "./assets/audio/band45/u04-l2.mp3",
+          "text": "Woman: Excuse me.\nIrina: Yes?\nWoman: Before you go through, I wonder if you could help us by answering a few questions for a survey. It won't take long.\nIrina: No problem. We're not in any hurry.\nWoman: Fine, thanks. Now, er, let's look at the questions.\nIrina: OK.\nWoman: Here they are. First one. Why are you visiting the exhibition?\nIrina: Well, I want to keep up with the latest developments in electronics, you know – I was recommended by a friend to come here and see what new devices and inventions are coming out and learn a bit. I mean, I don't generally go shopping for new electronics. I'm not the sort of person who goes out and buys all the latest gadgets – the prices are too high when they're new. But it interests me, and I thought also there would be things which would interest my son and he'd enjoy it as well, so that's why we're here.\nWoman: OK ... and here's a question to find out what sort of consumer you are. Have you bought any electronics recently?\nIrina: Recently? Sure. I was thinking of buying a new calculator for the office, but I decided it wasn't really necessary because I can do all the calculations just as easily on a computer. Anyway, I got a new laptop recently because, you know, they have so many applications and they don't take up much space either. Better to have lots of things on the same device, I think. The other thing I bought was a present for my husband's birthday. I thought it would be nice to have a record of our holidays, so I bought him a camera and I'm hoping to get him more interested in photography. I'm not very keen on the sort of pictures you can take with a mobile phone, you see. I think it's better to go for higher quality.\nWoman: Right ... And here's a question about this building. I know you haven't had a chance to look around a lot yet, but at first sight, what do you think of it?\nIrina: Oh, it looks pretty good to me. It's got lots of natural light, so you don't have to put up with lots of electric lighting, which can be quite tiring on the eyes. It feels very large and spacious, which is great because although it's full of activity and quite noisy, it doesn't feel too crowded. Also, when you look up at the ceiling near the entrance with the design of stars and planets on it, that's something I really like. I'm not so keen on those revolving doors, though. I always feel I'm going to get stuck in one.\nWoman: And did you have any difficulties getting to the exhibition?\nIrina: Well, coming at this time of day the roads weren't too busy, so that was all right ... and there were plenty of signposts, so the car park was easy to find. The only problem was it was full when I arrived – I guess I should have come earlier – so I had to find another one quite a long walk away, which was a pity. Then we had to stand outside for quite a long time queuing to get in – this exhibition is pretty popular. That was a bit of a problem, because my son gets impatient, but fortunately it wasn't raining, otherwise we might have gone home.",
+          "qTitle": "Listening Part 2 · Pick from a list (Questions 7–10)",
+          "questions": [
+            {
+              "type": "multi",
+              "note": "Câu 7–10 · Chọn HAI chữ cái A–E cho mỗi câu",
+              "q": "Which TWO reasons does Irina give for visiting the exhibition?",
+              "options": [
+                "A. to meet a friend",
+                "B. to improve her knowledge",
+                "C. to buy something",
+                "D. to check prices",
+                "E. to entertain her child"
+              ],
+              "answer": [
+                1,
+                4
+              ],
+              "pickCount": 2,
+              "explain": "Đáp án B và E: Irina nói \"I want to keep up with the latest developments in electronics ... and learn a bit\" (= B) và \"I thought also there would be things which would interest my son and he'd enjoy it as well\" (= E). Bạn cô ấy chỉ giới thiệu triển lãm (bẫy A) và cô ấy không định mua đồ mới (bẫy C, D)."
+            },
+            {
+              "type": "multi",
+              "q": "Which TWO devices has Irina bought recently?",
+              "options": [
+                "A. a calculator",
+                "B. a computer",
+                "C. a camera",
+                "D. a phone",
+                "E. a digital recorder"
+              ],
+              "answer": [
+                1,
+                2
+              ],
+              "pickCount": 2,
+              "explain": "Đáp án B và C: Irina nói \"I got a new laptop recently\" (laptop = a computer → B) và \"so I bought him a camera\" (→ C). Cô ấy định mua máy tính bỏ túi (calculator) nhưng quyết định không cần thiết (bẫy A)."
+            },
+            {
+              "type": "multi",
+              "q": "What TWO things does Irina like about the building?",
+              "options": [
+                "A. the electric lights",
+                "B. the space",
+                "C. the activity",
+                "D. the ceiling",
+                "E. the entrance"
+              ],
+              "answer": [
+                1,
+                3
+              ],
+              "pickCount": 2,
+              "explain": "Đáp án B và D: Irina khen \"It feels very large and spacious, which is great\" (= B) và \"when you look up at the ceiling near the entrance with the design of stars and planets on it, that's something I really like\" (= D). Cô ấy không thích đèn điện (A) hay cửa xoay ở lối vào (E)."
+            },
+            {
+              "type": "multi",
+              "q": "Which TWO problems did Irina have coming to the exhibition?",
+              "options": [
+                "A. driving in heavy traffic",
+                "B. finding the car park",
+                "C. parking the car",
+                "D. waiting to enter the exhibition",
+                "E. standing outside in the rain"
+              ],
+              "answer": [
+                2,
+                3
+              ],
+              "pickCount": 2,
+              "explain": "Đáp án C và D: Irina nói \"the car park was easy to find. The only problem was it was full when I arrived ... so I had to find another one quite a long walk away\" (= C, không phải B) và \"we had to stand outside for quite a long time queuing to get in\" (= D; may mắn là trời không mưa nên loại E)."
+            }
+          ]
+        }
+      ]
+    },
     "writing": {
       "task": "task2",
       "subType": "opinion",

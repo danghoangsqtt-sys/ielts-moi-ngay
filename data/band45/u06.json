@@ -1477,6 +1477,443 @@
         }
       ]
     },
+    "reading": {
+      "title": "Đọc · Tâm lý & Trí nhớ (Making a change & Reducing errors in memory)",
+      "skill": "Yes / No / Not Given · Summary completion with a box (A–J)",
+      "timeMins": 25,
+      "strategy": [
+        {
+          "heading": "Yes / No / Not Given: phân biệt NO với NOT GIVEN",
+          "tip": "YES: tác giả khẳng định cùng ý (bằng từ đồng nghĩa). NO: tác giả nói ngược lại hoàn toàn. NOT GIVEN: bài có thể nhắc cùng từ khóa (như grandfather, job) nhưng không hề nói ý trong câu hỏi."
+        },
+        {
+          "heading": "Summary completion with a box: dùng tiêu đề định vị đoạn",
+          "tip": "Tiêu đề \"Fenn's Memory Experiments\" chỉ thẳng về đoạn 3 của bài đọc. Đọc kỹ đoạn đó, xác định loại từ cho từng chỗ trống rồi chọn chữ cái A–J mang nghĩa tương đương."
+        },
+        {
+          "heading": "Chú ý đổi cách diễn đạt số liệu & so sánh",
+          "tip": "Ví dụ: sleepless day ↔ no sleep (H), chose fewer incorrect words ↔ remembered more words correctly (A), in each experiment the results showed... ↔ the same (J)."
+        }
+      ],
+      "passages": [
+        {
+          "id": "u06-r1",
+          "title": "Making a change",
+          "subtitle": "How easy is it for us to change our lives – and why?",
+          "em": "🧭",
+          "lettered": false,
+          "text": "In 1990, a young American named Christopher McCandless gave up his career plans, left behind everyone he knew, including his family, and went off on an adventure. He was 22 at the time. In an act of kindness, he donated all his savings to the famous charity, Oxfam International, and hitchhiked his way through America to Alaska. His decisions were so unusual for his age that Jon Krakauer wrote a book about them called Into the Wild, and Sean Penn directed a film that had the same title.\nOf course, this is an unusual story. Most college graduates would not do quite the same thing. However, studies do show that in teenage years, people are more likely to try out new experiences. Instead of following the family career path, for example, and working his way up the same organisation like his grandfather did, a 15-year-old may dream about becoming a traveller – only to find in his early 20s that this fascination with new places is declining and change is less attractive. This age-related trend can be observed in all cultures.\nThe reason why people all over the world become less keen to change as they get older may be because people's lives generally follow similar patterns and involve similar demands. Most people, wherever they are, aim to find a job and a partner. As they get older, they may have young children to look after and possibly elderly family members. These responsibilities cannot be achieved without some degree of consistency, which means that new experiences and ideas may not have a place in the person's life. New experiences may bring excitement but also insecurity, and so most people prefer to stay with the familiar.\nHowever, not every individual is the same. One toddler may want to play a different game every day and get fed up if nothing changes at the nursery. Another may seek out and play with the same children and toys on every visit. Young children who avoid new experiences will grow up to be more conventional than others. Psychologists argue that those who have more open personalities as children are more open than others might be when they are older. They also suggest that young men have a greater interest in novelty than women, although, as they age, this desire for new experiences fades more quickly than it does in women.\nThe truth is that, as we get older, we prefer the things we know. We tend to order the same meals in restaurants, sit on the same side of the train when we commute to work, go on holiday to the same places and construct our day in the same way. If you are older than 20, remember that your openness to new experiences is slowly declining. So you are better off making a new start today than postponing it until later.",
+          "glossary": [
+            {
+              "w": "donate",
+              "vi": "quyên góp"
+            },
+            {
+              "w": "consistency",
+              "vi": "tính ổn định, nhất quán"
+            },
+            {
+              "w": "insecurity",
+              "vi": "sự bất an, thiếu tự tin"
+            },
+            {
+              "w": "conventional",
+              "vi": "truyền thống, rập khuôn"
+            },
+            {
+              "w": "novelty",
+              "vi": "sự mới lạ"
+            },
+            {
+              "w": "openness (to)",
+              "vi": "sự cởi mở (với điều mới)"
+            }
+          ],
+          "questions": [
+            {
+              "type": "ynng",
+              "note": "Câu 1–6 · Do the following statements agree with the claims of the writer? Choose YES, NO or NOT GIVEN.",
+              "q": "Teenagers are more ready to have new experiences than young adults.",
+              "options": [
+                "YES",
+                "NO",
+                "NOT GIVEN"
+              ],
+              "answer": 0,
+              "explain": "Đoạn 2: \"However, studies do show that in teenage years, people are more likely to try out new experiences ... only to find in his early 20s that this fascination with new places is declining and change is less attractive\" → YES."
+            },
+            {
+              "type": "ynng",
+              "q": "Grandparents usually encourage their grandchildren to get a well-paid job.",
+              "options": [
+                "YES",
+                "NO",
+                "NOT GIVEN"
+              ],
+              "answer": 2,
+              "explain": "Đoạn 2 chỉ nhắc tới \"working his way up the same organisation like his grandfather did\" — hoàn toàn không đề cập việc ông bà khuyến khích cháu kiếm việc lương cao → NOT GIVEN."
+            },
+            {
+              "type": "ynng",
+              "q": "Life demands are different depending on which country you live in.",
+              "options": [
+                "YES",
+                "NO",
+                "NOT GIVEN"
+              ],
+              "answer": 1,
+              "explain": "Đoạn 3: \"people all over the world ... people's lives generally follow similar patterns and involve similar demands\" (trái ngược với \"different\") → NO."
+            },
+            {
+              "type": "ynng",
+              "q": "Some toddlers find repetitive activities boring.",
+              "options": [
+                "YES",
+                "NO",
+                "NOT GIVEN"
+              ],
+              "answer": 0,
+              "explain": "Đoạn 4: \"One toddler may want to play a different game every day and get fed up if nothing changes at the nursery\" (get fed up = find it boring) → YES."
+            },
+            {
+              "type": "ynng",
+              "q": "Children who dislike new experiences become more adventurous than others as adults.",
+              "options": [
+                "YES",
+                "NO",
+                "NOT GIVEN"
+              ],
+              "answer": 1,
+              "explain": "Đoạn 4: \"Young children who avoid new experiences will grow up to be more conventional than others\" (conventional = truyền thống, trái ngược với adventurous) → NO."
+            },
+            {
+              "type": "ynng",
+              "q": "If you want to change something in your life, you should avoid delay.",
+              "options": [
+                "YES",
+                "NO",
+                "NOT GIVEN"
+              ],
+              "answer": 0,
+              "explain": "Đoạn 5: \"So you are better off making a new start today than postponing it until later\" (avoid delay = not postponing it) → YES."
+            }
+          ]
+        },
+        {
+          "id": "u06-r2",
+          "title": "Reducing errors in memory",
+          "subtitle": "Sleep may reduce mistakes in memory, according to a first-of-its-kind study led by a scientist at Michigan State University. · adapted from Michigan State University News",
+          "em": "🧠",
+          "lettered": false,
+          "wordBox": {
+            "title": "Danh sách từ cho sẵn (A–J) · Fenn's Memory Experiments",
+            "items": [
+              "A — more",
+              "B — complex",
+              "C — 12",
+              "D — six",
+              "E — less",
+              "F — ten",
+              "G — different",
+              "H — no",
+              "I — fewer",
+              "J — the same"
+            ]
+          },
+          "text": "The findings, which appear in the September issue of the journal Learning & Memory, have practical implications for many people, from students doing multiple-choice tests to elderly people confusing their medicine, says Kimberly Fenn, principal investigator and assistant professor of psychology.\n'It's easy to muddle things in your mind,' Fenn says. 'This research suggests that after sleep, you're better able to pick out the incorrect parts of that memory.' Fenn and colleagues from the University of Chicago and Washington University in St Louis studied the presence of incorrect or false memory in groups of college students. While previous research has shown that sleep improves memory, this study is the first one that looks at errors in memory, she said.\nStudy participants were 'trained' by being shown or listening to lists of words. Then, twelve hours later, they were shown individual words and asked to identify which words they had seen or heard in the earlier session. One group of students was trained at 10 a.m. and tested at 10 p.m. after the course of a normal sleepless day. Another group was trained at night and tested twelve hours later in the morning, after about six hours of sleep. Three experiments were conducted. In each experiment, the results showed that students who had slept did not have as many problems with false memory and chose fewer incorrect words.\nHow does sleep help? The answer isn't known, Fenn said, but she suspects it may be due to sleep strengthening the source of the memory. The source, or context in which the information is acquired, is a vital element of the memory process. In other words, it may be easier to remember something if you can also remember where you first heard or saw it. Or perhaps the people who didn't sleep as much during the study received so much other information during the day that this affected their memory ability, Fenn said.\nFurther research is needed, she said, adding that she plans to study different population groups, particularly the elderly. 'We know older individuals generally have worse memory performance than younger individuals. We also know from other research that elderly individuals tend to be more prone to false memories,' Fenn said. 'Given the work we've done, it's possible that sleep may actually help them to reject this false information. And potentially this could help to improve their quality of life.'",
+          "glossary": [
+            {
+              "w": "findings",
+              "vi": "các phát hiện nghiên cứu"
+            },
+            {
+              "w": "muddle",
+              "vi": "làm lẫn lộn, rối trí"
+            },
+            {
+              "w": "false memory",
+              "vi": "ký ức sai lệch"
+            },
+            {
+              "w": "participants",
+              "vi": "người tham gia thí nghiệm"
+            },
+            {
+              "w": "conducted",
+              "vi": "được tiến hành"
+            },
+            {
+              "w": "prone to",
+              "vi": "dễ mắc phải"
+            }
+          ],
+          "questions": [
+            {
+              "type": "match",
+              "note": "Câu 7–11 · Complete the summary 'Fenn's Memory Experiments' using the list of words and phrases, A–J.",
+              "q": "The groups in the study saw or heard lists of words at (1) ________ times of the day.",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I",
+                "J"
+              ],
+              "answer": 6,
+              "explain": "Đoạn 3: \"One group of students was trained at 10 a.m. ... Another group was trained at night\" → hai nhóm học vào những thời điểm khác nhau trong ngày → G (different)."
+            },
+            {
+              "type": "match",
+              "q": "After (2) ________ hours, the groups tried to identify these words correctly in a test.",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I",
+                "J"
+              ],
+              "answer": 2,
+              "explain": "Đoạn 3: \"Then, twelve hours later, they were shown individual words and asked to identify which words they had seen or heard\" → C (12)."
+            },
+            {
+              "type": "match",
+              "q": "Before the test, one group had (3) ________ sleep and chose the words in the evening. The other group had their test in the morning.",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I",
+                "J"
+              ],
+              "answer": 7,
+              "explain": "Đoạn 3: \"One group of students was trained at 10 a.m. and tested at 10 p.m. after the course of a normal sleepless day\" (sleepless = no sleep) → H (no)."
+            },
+            {
+              "type": "match",
+              "q": "In three experiments, the results were (4) ________ :",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I",
+                "J"
+              ],
+              "answer": 9,
+              "explain": "Đoạn 3: \"Three experiments were conducted. In each experiment, the results showed that...\" → cả ba thí nghiệm đều cho kết quả giống nhau → J (the same)."
+            },
+            {
+              "type": "match",
+              "q": "... the groups that had slept during the experiment remembered (5) ________ words correctly than the other groups.",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "G",
+                "H",
+                "I",
+                "J"
+              ],
+              "answer": 0,
+              "explain": "Đoạn 3: \"students who had slept did not have as many problems with false memory and chose fewer incorrect words\" (ít từ sai hơn = nhớ đúng nhiều từ hơn) → A (more)."
+            }
+          ]
+        }
+      ]
+    },
+    "listening": {
+      "title": "Nghe · Successful people (Seminar Presentation)",
+      "skill": "Section 3: Matching (A–F) · Pick from a list (chọn 2 đáp án)",
+      "timeMins": 12,
+      "strategy": [
+        {
+          "heading": "Matching: dự đoán từ đồng nghĩa của khung A–F",
+          "tip": "Trước khi nghe, nghĩ sẵn cách nói khác cho từng lựa chọn: a personal style ↔ individual / didn't follow the rules; a relative's influence ↔ uncle; a wise decision ↔ sensibly / clever; an invention ↔ a new snack was created."
+        },
+        {
+          "heading": "Thứ tự câu hỏi 1–4 trùng thứ tự bài nghe",
+          "tip": "Hai sinh viên thảo luận lần lượt từng nhân vật: the film maker → the ballet dancer → the scientist → the chef. Có 2 phương án thừa (B, F) sẽ bị nhắc tới như bẫy!"
+        },
+        {
+          "heading": "Pick from a list: nghe sự đồng thuận của CẢ HAI người",
+          "tip": "Trong Section 3, một người thường đề xuất ý (như age, wealth, experience) rồi người kia bác bỏ. Chỉ chọn 2 phương án mà cả hai đều đồng ý (\"Yeah, OK\", \"Yeah – I agree\")."
+        }
+      ],
+      "parts": [
+        {
+          "id": "u06-l1",
+          "title": "What helped each person to become successful?",
+          "em": "🌟",
+          "section": 3,
+          "track": "CD2 Track 5",
+          "audio": "./assets/audio/band45/u06-l1.mp3",
+          "speakers": {
+            "Man": "m",
+            "Woman": "f"
+          },
+          "wordBox": {
+            "title": "Reasons for success (A–F)",
+            "items": [
+              "A — a personal style",
+              "B — a lot of money",
+              "C — a relative's influence",
+              "D — an invention",
+              "E — a wise decision",
+              "F — a change of job"
+            ]
+          },
+          "text": "Man: So we have to do a presentation on a successful person at our next seminar.\nWoman: Yes, do you have any ideas?\nMan: Well, I've been on the Internet and picked out a couple.\nWoman: OK – I've got some suggestions, too.\nMan: Right, well, you start.\nWoman: OK ... um, his name's Mahmoud Kaboor and he's a film maker in Dubai in the United Arab Emirates.\nMan: Sounds good.\nWoman: Yes. He's the managing director of a very big film company.\nMan: So what made him successful?\nWoman: Apparently his uncle was a film student and because of that, he started making short films when he was only 16.\nMan: That's quite young ... and were they good?\nWoman: Yup. He won a scholarship to go to Canada and study film, and that's how his career developed.\nMan: Great. Um ... here's one of my suggestions. She was a ballet dancer – born in St Petersburg in Russia in 1881.\nWoman: Anna Pavlova. OK – why have you picked her?\nMan: Well, firstly, because her parents weren't wealthy – they were very poor, in fact – and yet she still went to the School of Imperial Ballet at ten years of age.\nWoman: That's so young! Was she very talented?\nMan: Yes, she was, but she didn't follow the rules of ballet. She was very individual and did things that were different from other ballerinas at the time.\nWoman: Ah – and that's what made her stand out ...\nMan: Yes.\nWoman: OK. I've got another woman – Marie Curie.\nMan: She's very famous. Wasn't she Polish?\nWoman: Yeah, born in 1867, but did you know that she was the first woman professor at the University of Paris and the first woman to win a Nobel prize?\nMan: Yes – amazing!\nWoman: There were many brilliant scientists around when she was working.\nMan: So why did she do better?\nWoman: Other scientists couldn't get ahead of her because she sensibly published her ideas straight away.\nMan: What a clever thing to do!\nWoman: Yeah – everyone does it automatically these days, but all those years ago, people often didn't think about it.\nMan: Great! Well, here's one more.\nWoman: OK – who is it?\nMan: This is an African-American guy who worked as a chef in the 1850s. His name was George Crum.\nWoman: Did he make a famous dish or something?\nMan: Not exactly – but without him, we wouldn't have the potato chip. Or crisps, as the British call them.\nWoman: Oh!\nMan: Yeah. Apparently, he had a customer who was annoyed because his French fries were too fat and soft. So he sliced a new potato as thinly as he could and fried it until it was hard and crunchy. Added lots of salt ...\nWoman: ... and a new snack was created.\nMan: Well, I, I think we've got some interesting people here ...",
+          "questions": [
+            {
+              "type": "match",
+              "note": "Câu 1–4 · What helped each person to become successful? Choose FOUR answers from the box (A–F).",
+              "q": "the film maker (Mahmoud Kaboor)",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ],
+              "answer": 2,
+              "explain": "Transcript: \"Apparently his uncle was a film student and because of that, he started making short films when he was only 16\" (uncle = a relative's influence) → C."
+            },
+            {
+              "type": "match",
+              "q": "the ballet dancer (Anna Pavlova)",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ],
+              "answer": 0,
+              "explain": "Transcript: \"she didn't follow the rules of ballet. She was very individual and did things that were different from other ballerinas at the time\" (= a personal style) → A."
+            },
+            {
+              "type": "match",
+              "q": "the scientist (Marie Curie)",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ],
+              "answer": 4,
+              "explain": "Transcript: \"she sensibly published her ideas straight away. / What a clever thing to do!\" (sensibly / clever = a wise decision) → E."
+            },
+            {
+              "type": "match",
+              "q": "the chef (George Crum)",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ],
+              "answer": 3,
+              "explain": "Transcript: \"without him, we wouldn't have the potato chip ... and a new snack was created\" (= an invention) → D."
+            }
+          ]
+        },
+        {
+          "id": "u06-l2",
+          "title": "Choosing a person & discussing success",
+          "em": "🎯",
+          "section": 3,
+          "track": "CD2 Track 6",
+          "audio": "./assets/audio/band45/u06-l2.mp3",
+          "speakers": {
+            "Woman": "f",
+            "Man": "m"
+          },
+          "text": "Woman: OK, so we have to choose one of these four people.\nMan: It's going to be difficult.\nWoman: Well, why don't we agree on some criteria that will help us?\nMan: Do you mean things like how old they were when they became successful?\nWoman: Yeah – except I'm not sure how old they all were! Um, what about choosing a woman ...\nMan: Is it fair to select someone because of their gender? And look at celebrities – there are lots of women.\nWoman: But it was different in the past.\nMan: Oh, I see. Yeah, OK, let's pick a woman.\nWoman: Great. Right, well, they're all pretty talented, aren't they? Some have even won awards.\nMan: Yeah, but maybe their fame won't last for ever.\nWoman: No ... so we should pick someone who's done something great on an international level.\nMan: Yeah, that changed the world ... OK, I think that's it. We've got our two criteria. So what do we need to do before we meet again?\nWoman: Well, how much information have we got?\nMan: Quite a lot of detail about their lives, but not enough about what they did.\nWoman: OK – so before we meet again, let's both find out as much as we can. It's always better to have too much information!\nMan: Yeah, you're right. What about pictures?\nWoman: Yeah – I don't even know what this person looks like!\nMan: OK – well, we might get some from the library – but I can look on the Internet as well.\nWoman: Once we've done that, we can get together and talk about the next stage.\nMan: Yeah – I don't think we can write the presentation for the seminar yet, do you?\nWoman: No – anyway, it'll be fun working together.\nMan: Yeah! It's been quite an education doing this.\nWoman: Yes – it's made me think about success and what it really means.\nMan: It isn't about money, is it?\nWoman: No – and you don't have to be experienced to achieve it. It can just be luck.\nMan: But perhaps in most cases you need to have some natural ability.\nWoman: Yeah – I agree. And I also think you do have to work hard and be determined.\nMan: Yeah – and really want to succeed.\nWoman: No matter where you are or what you've done before.\nMan: Mm. It's quite a curious thing.",
+          "questions": [
+            {
+              "type": "multi",
+              "pickCount": 2,
+              "note": "Câu 5–7 (IELTS Q5–10) · Choose TWO letters, A–E, for each question.",
+              "q": "Which TWO criteria will the students use to choose a successful person?",
+              "options": [
+                "A age",
+                "B gender",
+                "C individual talent",
+                "D fame",
+                "E global importance"
+              ],
+              "answer": [
+                1,
+                4
+              ],
+              "explain": "Transcript: \"Yeah, OK, let's pick a woman\" (B – gender) và \"we should pick someone who's done something great on an international level. / Yeah, that changed the world\" (E – global importance) → B, E."
+            },
+            {
+              "type": "multi",
+              "pickCount": 2,
+              "q": "Which TWO things do the students agree to do before they meet again?",
+              "options": [
+                "A write a biography",
+                "B conduct more research",
+                "C find photographs",
+                "D write a talk",
+                "E plan a seminar"
+              ],
+              "answer": [
+                1,
+                2
+              ],
+              "explain": "Transcript: \"let's both find out as much as we can. It's always better to have too much information! / Yeah, you're right\" (B – conduct more research) và \"What about pictures? ... we might get some from the library – but I can look on the Internet as well\" (C – find photographs) → B, C."
+            },
+            {
+              "type": "multi",
+              "pickCount": 2,
+              "q": "Which TWO things do the students agree are linked to success?",
+              "options": [
+                "A wealth",
+                "B experience",
+                "C talent",
+                "D effort",
+                "E location"
+              ],
+              "answer": [
+                2,
+                3
+              ],
+              "explain": "Transcript: \"in most cases you need to have some natural ability. / Yeah – I agree\" (C – talent) và \"you do have to work hard and be determined. / Yeah – and really want to succeed\" (D – effort). Họ loại money (A), experience (B), và \"No matter where you are\" (E) → C, D."
+            }
+          ]
+        }
+      ]
+    },
     "writing": {
       "task": "task2",
       "subType": "opinion",

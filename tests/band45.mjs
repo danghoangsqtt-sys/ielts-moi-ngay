@@ -96,7 +96,7 @@ try {
 
   await cdp.send('Page.navigate', { url: urlArg });
   const booted = await waitFor(cdp, `document.querySelector('#tdStudyNow')`, 10000);
-  assert(booted, 'Trang Hôm nay không hiển thị nút #tdStudyNow');
+  assert(booted, 'Trang Hôm nay không hiển thị nút #tdStudyNow | ' + errors.join(' ; '));
 
   // Test 1: Nút Hôm nay là "Khởi động học từ vựng ngay!", không còn nút Band 4–5 ở Hôm nay/Trò chơi, nằm gọn ở Kho bài
   const todayBtnText = await cdp.eval(`document.querySelector('#tdStudyNow')?.textContent?.trim()`);
@@ -223,8 +223,58 @@ try {
   }
   console.log('✓ 6. Toàn bộ 10 Units (U1–U10) đầy đủ 4 tab, SRS U5, Line Graph U7, Process Diagram U9 & 0 tràn ngang');
 
+  // Test 7 (v1.92): Toàn bộ 10/10 Units có đủ 6 mục (Đọc + Nghe audio gốc + sơ đồ/bản đồ) + IELTS Practice Test
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  for (let n = 1; n <= 10; n++) {
+    const id = 'u' + String(n).padStart(2, '0');
+    const pills = await cdp.eval(`document.querySelectorAll('[data-open-unit="${id}"] .b45-pill').length`);
+    assert(pills === 6, `Hub ${id} phải có đủ 6 mục (hiện ${pills})`);
+  }
+  await cdp.eval(`document.querySelector('[data-open-unit="u01"]').click()`);
+  assert(await waitFor(cdp, `document.querySelector('[data-utab="reading"]') && document.querySelector('[data-utab="listening"]')`, 4000), 'Unit 1 thiếu tab Đọc/Nghe');
+  await cdp.eval(`document.querySelector('[data-utab="reading"]').click()`);
+  assert(await waitFor(cdp, `document.querySelectorAll('.passage').length === 2 && document.querySelector('#b45RlSubmit')`, 3000), 'Bài đọc Unit 1 phải có 2 bài đọc chuẩn sách');
+  // Trả lời đúng hết theo dữ liệu u01, nộp bài → 11/11
+  const rAns = await cdp.eval(`fetch('./data/band45/u01.json').then(r=>r.json()).then(d=>d.lesson.reading.passages.flatMap(p=>p.questions).map(q=>q.options?{o:q.answer}:{t:q.answer}))`);
+  for (let i = 0; i < rAns.length; i++) {
+    const a = rAns[i];
+    if (a.o !== undefined) await cdp.eval(`document.querySelector('button[data-rq="${i}"][data-ro="${a.o}"]').click()`);
+    else await cdp.eval(`(()=>{const el=document.querySelector('input[data-rq="${i}"]');el.value=${JSON.stringify(a.t)};el.dispatchEvent(new Event('input'))})()`);
+  }
+  await cdp.eval(`document.querySelector('#b45RlSubmit').click()`);
+  assert(await waitFor(cdp, `document.body.innerText.includes('Kết quả: ${rAns.length}/${rAns.length}')`, 4000), `Bài đọc đúng hết phải ra ${rAns.length}/${rAns.length}`);
+  assert(await waitFor(cdp, `document.querySelector('[data-utab="reading"]').classList.contains('done')`, 3000), 'Tab Đọc phải đánh dấu xong');
+  // Nghe: 3 audio MP3 gốc (warm-up 1, warm-up 2, main), lời bài ẩn trước khi bấm Hiện
+  await cdp.eval(`document.querySelector('[data-utab="listening"]').click()`);
+  assert(await waitFor(cdp, `document.querySelectorAll('audio[data-raudio]').length === 3 && !document.querySelector('.passage')`, 3000), 'Bài nghe Unit 1 phải có 3 audio MP3 gốc, lời ẩn');
+  await cdp.eval(`document.querySelector('[data-rtog="2"]').click()`);
+  assert(await waitFor(cdp, `document.querySelectorAll('.passage').length === 1`, 3000), 'Bấm Hiện phải hiện lời phần nghe chính');
+  const ov7 = await cdp.eval(`document.documentElement.scrollWidth > window.innerWidth + 2`);
+  assert(!ov7, 'Tab Nghe Unit 1 bị tràn ngang ở 390px');
+  console.log(`✓ 7. Đủ 10/10 Units 6 mục · Unit 1 Đọc (${rAns.length}/${rAns.length}) & Nghe (3 audio MP3 gốc, ẩn/hiện transcript)`);
+
+  // Test 8: Kiểm tra sơ đồ Unit 3, bản đồ Sở thú Unit 5 & IELTS Practice Test (4 Sections Listening + 3 Passages Reading)
+  await cdp.eval(`document.querySelector('#b45BackHub').click()`);
+  assert(await waitFor(cdp, `document.querySelector('#b45OpenPt')`, 3000), 'Hub thiếu thẻ IELTS Practice Test');
+  await cdp.eval(`document.querySelector('[data-open-unit="u05"]').click()`);
+  assert(await waitFor(cdp, `document.querySelector('[data-utab="listening"]')`, 3000), 'Unit 5 thiếu tab Nghe');
+  await cdp.eval(`document.querySelector('[data-utab="listening"]').click()`);
+  assert(await waitFor(cdp, `document.querySelector('img[src*="u05-zoo-map.webp"]') && document.querySelectorAll('audio[data-raudio]').length === 2`, 3000), 'Unit 5 Nghe thiếu bản đồ Sở thú WebP hoặc 2 audio');
+  await cdp.eval(`document.querySelector('img[src*="u05-zoo-map.webp"]').click()`);
+  assert(await waitFor(cdp, `document.querySelector('.b45-lightbox')`, 2000), 'Chạm ảnh bản đồ không mở lightbox phóng to');
+  await cdp.eval(`document.querySelector('#b45LbClose').click()`);
+  await cdp.eval(`document.querySelector('#b45BackHub').click()`);
+  assert(await waitFor(cdp, `document.querySelector('#b45OpenPt')`, 3000), 'Không về Hub từ Unit 5');
+  await cdp.eval(`document.querySelector('#b45OpenPt').click()`);
+  assert(await waitFor(cdp, `document.querySelectorAll('audio[data-raudio]').length === 4`, 4000), 'Practice Test Listening phải có đủ 4 audio Sections');
+  await cdp.eval(`document.querySelector('[data-pttab="reading"]').click()`);
+  assert(await waitFor(cdp, `document.querySelectorAll('.passage').length === 3`, 4000), 'Practice Test Reading phải có đủ 3 Passages');
+  const ov8 = await cdp.eval(`document.documentElement.scrollWidth > window.innerWidth + 2`);
+  assert(!ov8, 'Practice Test bị tràn ngang ở 390px');
+  console.log('✓ 8. Bản đồ Sở thú Unit 5 + Lightbox phóng to + IELTS Practice Test (4 Listening + 3 Reading) & 0 tràn ngang');
+
   assert(errors.length === 0, 'Có lỗi console/runtime: ' + errors.join(' | '));
-  console.log('\nALL PASS (6/6) · 0 console errors!');
+  console.log('\nALL PASS (8/8) · 0 console errors!');
 } catch (err) {
   console.error(err);
   process.exitCode = 1;

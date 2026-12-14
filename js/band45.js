@@ -3,7 +3,7 @@
 // 3 module bắt buộc (Từ vựng 4 tầng + bài tập · Ngữ pháp Lý thuyết + sửa lỗi · Viết 4 bước + bài mẫu highlight + Gemini Grader) + Boss Fight 10 câu.
 import { esc, shuffle, norm, wordsOf, toast } from './utils.js';
 import { getMeta, setMeta, updateMeta } from './db.js';
-import { speak } from './speech.js';
+import { speak, speakDialog, stopSpeech } from './speech.js';
 import { chartSVG } from './chart.js';
 import { qualityReportHTML, openGeminiGrader } from './write-check.js';
 import { cardMetaBadgesHTML, cardToolsHTML, deepCardSectionsHTML, bindDeepCard, stopInlineMic } from './vocab-card.js';
@@ -11,15 +11,44 @@ import { cardMetaBadgesHTML, cardToolsHTML, deepCardSectionsHTML, bindDeepCard, 
 const MODULE_META = [
   { key: 'vocab', icon: '📚', label: 'Từ vựng', sk: 'voc' },
   { key: 'grammar', icon: '🛠️', label: 'Ngữ pháp', sk: 'gra' },
+  { key: 'reading', icon: '📖', label: 'Đọc', sk: 'rea', optional: true },
+  { key: 'listening', icon: '🎧', label: 'Nghe', sk: 'lis', optional: true },
   { key: 'writing', icon: '✍️', label: 'Viết', sk: 'wri' },
   { key: 'boss', icon: '👹', label: 'Boss Fight', sk: 'all' },
 ];
+// v1.91: Đọc & Nghe là module tùy chọn — chỉ hiện ở Unit đã có dữ liệu (file Unit có lesson.reading/listening,
+// index.json có counts.readingQ/listeningQ) để tiến độ các Unit chưa có bài không bị tính thiếu.
+function modsFor(u) {
+  return MODULE_META.filter((m) => {
+    if (!m.optional) return true;
+    if (u?.lesson) return !!u.lesson[m.key];
+    return !!u?.counts?.[m.key === 'reading' ? 'readingQ' : 'listeningQ'];
+  });
+}
 
 const LEGACY_MAP = { u1: 'u01', u2: 'u02', u3: 'u03', u4: 'u04' };
 
 let INDEX = null;
 let WREF = null;
+let PTEST = null;
 const UNIT_CACHE = new Map();
+
+function stopAllAudio(root) {
+  stopSpeech();
+  (root || document).querySelectorAll?.('audio').forEach((a) => {
+    try { a.pause(); } catch { /* noop */ }
+  });
+}
+
+async function loadPracticeTest() {
+  if (!PTEST) {
+    const idx = await loadBand45Index();
+    const r = await fetch(idx.practiceTestFile || './data/band45/practice-test.json');
+    if (!r.ok) throw new Error('Không tải được IELTS Practice Test.');
+    PTEST = await r.json();
+  }
+  return PTEST;
+}
 
 export async function loadBand45Index() {
   if (!INDEX) {
@@ -88,12 +117,14 @@ export async function getBand45Summary() {
   const doneMap = prog.done || {};
   let readyUnits = 4;
   let totalUnits = 10;
+  let totalSlots = 16;
   try {
     const idx = await loadBand45Index();
     totalUnits = idx.units.length;
-    readyUnits = idx.units.filter((u) => u.ready).length;
+    const ready = idx.units.filter((u) => u.ready);
+    readyUnits = ready.length;
+    totalSlots = ready.reduce((n, u) => n + modsFor(u).length, 0);
   } catch { /* fallback 4/10 */ }
-  const totalSlots = readyUnits * MODULE_META.length;
   const doneCount = Object.entries(doneMap).filter(([k, v]) => {
     const mod = k.split(':')[1];
     return MODULE_META.some((m) => m.key === mod) && v && v.pass;
@@ -104,9 +135,10 @@ export async function getBand45Summary() {
 
 // Trạng thái điều hướng cục bộ bên trong khóa học Band 4–5
 let ui = {
-  view: 'hub',       // 'hub' | 'unit' | 'ref' | 'quiz' | 'fc'
+  view: 'hub',       // 'hub' | 'unit' | 'ref' | 'pt' | 'quiz' | 'fc'
   unitId: null,
-  unitTab: 'vocab',  // 'vocab' | 'grammar' | 'writing' | 'boss'
+  unitTab: 'vocab',  // 'vocab' | 'grammar' | 'reading' | 'listening' | 'writing' | 'boss'
+  ptTab: 'listening',
   prevView: 'hub',   // để nút đóng Writing Ref quay lại đúng nơi trước đó
   refTab: 'lang',    // 'lang' | 'check'
   showModel: false,
@@ -126,6 +158,7 @@ function clearFcKey() {
 }
 
 export function resetBand45() {
+  stopAllAudio();
   clearFcKey();
   clearTimeout(ui.draftSaveT);
   activeRun = null;
@@ -133,6 +166,7 @@ export function resetBand45() {
   ui.view = 'hub';
   ui.unitId = null;
   ui.unitTab = 'vocab';
+  ui.ptTab = 'listening';
   ui.showModel = false;
   ui.showWords = false;
   ui.activeHighlight = null;
@@ -148,6 +182,7 @@ export async function viewBand45(el, ctx) {
   }
   const prog = await getBand45Prog();
   if (ui.view === 'ref') return renderWritingRefView(el, idx, ctx);
+  if (ui.view === 'pt') return renderPracticeTestView(el, idx, prog, ctx);
   if (ui.view === 'fc' && activeFc) return renderFlashcard(el, activeFc);
   if (ui.view === 'quiz' && activeRun) return renderQuestion(el, activeRun);
   if (ui.view === 'unit' && ui.unitId) {
@@ -163,9 +198,9 @@ function renderHub(el, idx, prog, ctx) {
   clearFcKey();
   const doneMap = prog.done || {};
   const readyUnits = idx.units.filter((u) => u.ready);
-  const totalMods = readyUnits.length * MODULE_META.length;
+  const totalMods = readyUnits.reduce((n, u) => n + modsFor(u).length, 0);
   const doneCount = readyUnits.reduce((acc, u) => (
-    acc + MODULE_META.filter((m) => doneMap[`${u.id}:${m.key}`]?.pass).length
+    acc + modsFor(u).filter((m) => doneMap[`${u.id}:${m.key}`]?.pass).length
   ), 0);
   const bossCount = idx.units.filter((u) => doneMap[`${u.id}:boss`]?.pass).length;
   const pct = totalMods ? Math.round((doneCount / totalMods) * 100) : 0;
@@ -186,7 +221,7 @@ function renderHub(el, idx, prog, ctx) {
     <div class="progress" style="margin:10px 0 8px"><i style="width:${pct}%"></i></div>
     <div class="row small muted" style="gap:8px;flex-wrap:wrap">
       <span>🏆 Boss đã hạ: <b>${bossCount}/${idx.units.length}</b></span>
-      <span>📚 3 trụ cột/Unit: <b>Từ vựng · Ngữ pháp · Viết</b></span>
+      <span>📚 5 kỹ năng/Unit: <b>Từ vựng · Ngữ pháp · Đọc · Nghe · Viết</b></span>
       <span class="grow"></span>
       <button class="btn primary" id="b45OpenRef" style="min-height:32px;padding:4px 12px;font-size:.82rem">📖 Writing Reference</button>
     </div>
@@ -194,7 +229,8 @@ function renderHub(el, idx, prog, ctx) {
 
   <div class="b45-grid">
     ${idx.units.map((u) => {
-      const uDone = MODULE_META.filter((m) => doneMap[`${u.id}:${m.key}`]?.pass).length;
+      const uMods = modsFor(u);
+      const uDone = uMods.filter((m) => doneMap[`${u.id}:${m.key}`]?.pass).length;
       const bossWin = !!doneMap[`${u.id}:boss`]?.pass;
       const uKnown = Object.values(prog.fc?.[u.id] || {}).filter(Boolean).length;
       const srsSynced = !!prog.srsUnits?.[u.id];
@@ -209,7 +245,7 @@ function renderHub(el, idx, prog, ctx) {
             <div class="muted small">${esc(u.vi)}</div>
           </div>
           ${u.ready
-            ? (bossWin ? '<span class="tag green" style="flex:none">🏆 Hạ Boss</span>' : `<span class="tag blue" style="flex:none">${uDone}/4</span>`)
+            ? (bossWin ? '<span class="tag green" style="flex:none">🏆 Hạ Boss</span>' : `<span class="tag blue" style="flex:none">${uDone}/${uMods.length}</span>`)
             : '<span class="tag" style="flex:none">Phase 20B</span>'}
         </div>
         <div class="b45-usum">
@@ -217,7 +253,7 @@ function renderHub(el, idx, prog, ctx) {
           <div><b>Viết:</b> ${esc(u.writingSummary)}</div>
         </div>
         <div class="b45-upills">
-          ${u.ready ? MODULE_META.map((m) => {
+          ${u.ready ? uMods.map((m) => {
             const ok = !!doneMap[`${u.id}:${m.key}`]?.pass;
             return `<span class="b45-pill ${ok ? 'ok' : ''}">${ok ? '✓' : m.icon} ${m.label}</span>`;
           }).join('') : `<span class="b45-pill">🃏 ~${u.counts?.cards || 28} thẻ sâu</span><span class="b45-pill">🛠️ Lý thuyết + Sửa lỗi</span><span class="b45-pill">✍️ Bài mẫu highlight</span>`}
@@ -228,7 +264,27 @@ function renderHub(el, idx, prog, ctx) {
         </div>` : ''}
       </button>`;
     }).join('')}
-  </div>`;
+  </div>
+  ${idx.practiceTestFile ? (() => {
+    const ptL = doneMap['pt:listening'];
+    const ptR = doneMap['pt:reading'];
+    const ptDone = (ptL?.pass ? 1 : 0) + (ptR?.pass ? 1 : 0);
+    return `
+    <button class="b45-ucard b45-ptcard" id="b45OpenPt">
+      <div class="b45-uhead">
+        <div class="sprint-uem">🎓</div>
+        <div class="grow" style="min-width:0;text-align:left">
+          <b style="font-size:.98rem">IELTS Practice Test · Đề thi thử trọn bộ</b>
+          <div class="muted small">Complete IELTS Bands 4–5 · Listening 4 Sections (40 câu, audio gốc) · Reading 3 Passages (40 câu)</div>
+        </div>
+        <span class="tag ${ptDone === 2 ? 'green' : 'purple'}" style="flex:none">${ptDone}/2 phần</span>
+      </div>
+      <div class="b45-upills">
+        <span class="b45-pill ${ptL?.pass ? 'ok' : ''}">${ptL?.pass ? '✓' : '🎧'} Listening${ptL ? ` (${ptL.best}/${ptL.total})` : ' · 4 Sections'}</span>
+        <span class="b45-pill ${ptR?.pass ? 'ok' : ''}">${ptR?.pass ? '✓' : '📖'} Reading${ptR ? ` (${ptR.best}/${ptR.total})` : ' · 3 Passages'}</span>
+      </div>
+    </button>`;
+  })() : ''}`;
 
   el.querySelector('#b45OpenRef').onclick = () => {
     ui.prevView = 'hub';
@@ -236,6 +292,12 @@ function renderHub(el, idx, prog, ctx) {
     viewBand45(el, ctx);
     window.scrollTo?.(0, 0);
   };
+  el.querySelector('#b45OpenPt')?.addEventListener('click', () => {
+    ui.view = 'pt';
+    ui.ptTab = 'listening';
+    viewBand45(el, ctx);
+    window.scrollTo?.(0, 0);
+  });
 
   el.querySelectorAll('[data-open-unit]').forEach((btn) => {
     btn.onclick = () => {
@@ -368,6 +430,9 @@ async function renderUnitView(el, idx, unitMeta, prog, ctx) {
   else if (ui.unitTab === 'grammar') bodyHTML = renderGrammarTabHTML(unit, gram, doneMap[`${unit.id}:grammar`]);
   else if (ui.unitTab === 'writing') bodyHTML = renderWritingTabHTML(unit, wri, doneMap[`${unit.id}:writing`], prog.writingDrafts?.[unit.id]);
   else if (ui.unitTab === 'boss') bodyHTML = renderBossTabHTML(unit, boss, doneMap[`${unit.id}:boss`]);
+  else if ((ui.unitTab === 'reading' || ui.unitTab === 'listening') && unit.lesson[ui.unitTab]) {
+    bodyHTML = renderSkillTabHTML(unit, ui.unitTab, unit.lesson[ui.unitTab], doneMap[`${unit.id}:${ui.unitTab}`]);
+  } else { ui.unitTab = 'vocab'; bodyHTML = renderVocabTabHTML(unit, vocab, doneMap[`${unit.id}:vocab`], uKnown); }
 
   el.innerHTML = `
   <div class="row" style="margin-bottom:8px;gap:6px;flex-wrap:wrap">
@@ -386,13 +451,14 @@ async function renderUnitView(el, idx, unitMeta, prog, ctx) {
       </div>
     </div>
     <div class="b45-tabs" style="margin-top:12px">
-      ${MODULE_META.map(tabBtn).join('')}
+      ${modsFor(unit).map(tabBtn).join('')}
     </div>
   </div>
 
   <div id="b45TabBody">${bodyHTML}</div>`;
 
   el.querySelector('#b45BackHub').onclick = () => {
+    stopAllAudio(el);
     ui.view = 'hub';
     ui.unitId = null;
     viewBand45(el, ctx);
@@ -418,6 +484,7 @@ async function renderUnitView(el, idx, unitMeta, prog, ctx) {
   });
   el.querySelectorAll('[data-utab]').forEach((b) => {
     b.onclick = () => {
+      stopAllAudio(el);
       ui.unitTab = b.dataset.utab;
       ui.activeHighlight = null;
       viewBand45(el, ctx);
@@ -429,6 +496,7 @@ async function renderUnitView(el, idx, unitMeta, prog, ctx) {
   else if (ui.unitTab === 'grammar') bindGrammarTab(el, unit, gram, ctx);
   else if (ui.unitTab === 'writing') bindWritingTab(el, unit, wri, prog, ctx);
   else if (ui.unitTab === 'boss') bindBossTab(el, unit, boss, ctx);
+  else if (ui.unitTab === 'reading' || ui.unitTab === 'listening') bindSkillTab(el, unit, ui.unitTab, unit.lesson[ui.unitTab], ctx);
 }
 
 /* ---- Tab 1: Vocabulary ---- */
@@ -800,6 +868,304 @@ function bindBossTab(el, unit, boss, ctx) {
   el.querySelector('#b45StartBoss').onclick = () => {
     startQuiz(el, unit, 'boss', { title: boss.title, sk: 'all', passRate: boss.passRate || 0.7, items: boss.items }, ctx);
   };
+}
+
+/* ---------------- 3B. READING & LISTENING TABS (v1.91 → v1.92) ---------------- */
+// Đầy đủ bài đọc & bài nghe chuẩn Complete IELTS Bands 4–5 (audio MP3 gốc + hình/sơ đồ WebP + transcript gốc + đáp án & giải thích tiếng Việt).
+const RL_TYPE = {
+  tfng: 'True / False / Not Given',
+  ynng: 'Yes / No / Not Given',
+  match: 'Nối thông tin (Matching)',
+  heading: 'Chọn tiêu đề đoạn (Matching Headings)',
+  short: 'Điền từ / Trả lời ngắn',
+  label: 'Gắn nhãn sơ đồ / bản đồ',
+  mcq: 'Trắc nghiệm (Multiple Choice)',
+  multi: 'Chọn nhiều đáp án (Pick from a list)',
+};
+let rl = null; // { k, picks, submitted, showText:{}, rate, score, reward }
+
+function rlState(unit, key) {
+  const k = `${unit.id}:${key}`;
+  if (!rl || rl.k !== k) rl = { k, picks: {}, submitted: false, showText: {}, rate: 1, score: 0, reward: '' };
+  return rl;
+}
+function rlBlocks(data) { return data.passages || data.parts || []; }
+function rlQuestions(data) { return rlBlocks(data).flatMap((b) => b.questions || []); }
+function rlCorrect(q, pick) {
+  if (q.type === 'multi' && Array.isArray(q.answer)) {
+    const chosen = Array.isArray(pick) ? [...pick].sort((a, b) => a - b) : [];
+    const ans = [...q.answer].sort((a, b) => a - b);
+    return chosen.length === ans.length && chosen.every((v, idx) => v === ans[idx]);
+  }
+  if (q.options) return pick === q.answer;
+  return [q.answer, ...(q.accept || [])].some((a) => norm(pick) === norm(a));
+}
+function rlLines(block) {
+  return String(block.text || '').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
+    const m = l.match(/^([A-Z][\w .'-]{0,24}):\s+(.*)$/);
+    return m ? { who: m[1], text: m[2], g: block.speakers?.[m[1]] || 'f' } : { who: '', text: l, g: 'f' };
+  });
+}
+function rlImagesHTML(b) {
+  const list = Array.isArray(b.images) ? b.images : (b.image ? [typeof b.image === 'string' ? { src: b.image } : b.image] : []);
+  if (!list.length) return '';
+  return list.map((im) => `
+    <figure class="b45-fig">
+      <img src="${esc(im.src)}" alt="${esc(im.alt || im.caption || b.title || 'Minh họa')}" loading="lazy" data-zoom-src="${esc(im.src)}" data-zoom-cap="${esc(im.caption || im.alt || '')}">
+      <figcaption class="b45-figcap">${im.caption ? `<span>${esc(im.caption)}</span>` : ''}<span>🔍 Chạm ảnh để phóng to</span></figcaption>
+    </figure>`).join('');
+}
+function rlWordBoxHTML(wb) {
+  if (!wb || !Array.isArray(wb.items) || !wb.items.length) return '';
+  return `<div class="b45-wordbox"><div class="b45-wordbox-title">📋 ${esc(wb.title || 'Bảng lựa chọn')}</div><div class="b45-wordbox-grid">${wb.items.map((it) => `<div>${esc(it)}</div>`).join('')}</div></div>`;
+}
+function openLightbox(src, caption) {
+  document.querySelector('.b45-lightbox')?.remove();
+  const ov = document.createElement('div');
+  ov.className = 'b45-lightbox';
+  ov.innerHTML = `<img src="${esc(src)}" alt="${esc(caption || '')}"><div class="b45-lightbox-bar"><span>${esc(caption || '')}</span><button type="button" class="btn" id="b45LbClose">✕ Đóng</button></div>`;
+  ov.onclick = (e) => { if (e.target === ov || e.target.id === 'b45LbClose') ov.remove(); };
+  document.body.appendChild(ov);
+}
+
+async function renderPracticeTestView(el, idx, prog, ctx) {
+  clearFcKey();
+  let pt;
+  try {
+    pt = await loadPracticeTest();
+  } catch (e) {
+    el.innerHTML = `<div class="callout red"><div class="ci">⚠️</div><div class="grow small">${esc(e.message)}</div></div>`;
+    return;
+  }
+  const doneMap = prog.done || {};
+  const fakeUnit = { id: 'pt', num: 0, title: pt.title || 'IELTS Practice Test' };
+  const tab = ui.ptTab === 'reading' ? 'reading' : 'listening';
+  const data = pt[tab];
+  const bodyHTML = data ? renderSkillTabHTML(fakeUnit, tab, data, doneMap[`pt:${tab}`]) : '<div class="card muted">Đang cập nhật.</div>';
+  el.innerHTML = `
+  <div class="row" style="margin-bottom:8px;gap:6px">
+    <button class="btn" id="b45PtBack" style="min-height:34px;padding:4px 10px;font-size:.84rem">← 10 Units</button>
+    <span class="grow"></span>
+    <span class="tag purple">Complete IELTS 4–5 · Practice Test</span>
+  </div>
+  <div class="card" style="padding:14px">
+    <div class="row" style="gap:10px;align-items:center">
+      <div class="sprint-uem">🎓</div>
+      <div class="grow" style="min-width:0">
+        <div style="font-weight:700;font-size:1.02rem">${esc(pt.title || 'IELTS Practice Test')}</div>
+        <div class="muted small">${esc(pt.subtitle || 'Đề thi thử trọn bộ cuối sách Complete IELTS Bands 4–5')}</div>
+      </div>
+    </div>
+    <div class="b45-tabs" style="margin-top:12px">
+      <button class="${tab === 'listening' ? 'on' : ''} ${doneMap['pt:listening']?.pass ? 'done' : ''}" data-pttab="listening">${doneMap['pt:listening']?.pass ? '✓' : '🎧'} Listening</button>
+      <button class="${tab === 'reading' ? 'on' : ''} ${doneMap['pt:reading']?.pass ? 'done' : ''}" data-pttab="reading">${doneMap['pt:reading']?.pass ? '✓' : '📖'} Reading</button>
+    </div>
+  </div>
+  <div id="b45TabBody">${bodyHTML}</div>`;
+  el.querySelector('#b45PtBack').onclick = () => {
+    stopAllAudio(el);
+    ui.view = 'hub';
+    viewBand45(el, ctx);
+    window.scrollTo?.(0, 0);
+  };
+  el.querySelectorAll('[data-pttab]').forEach((b) => {
+    b.onclick = () => {
+      stopAllAudio(el);
+      ui.ptTab = b.dataset.pttab;
+      viewBand45(el, ctx);
+      window.scrollTo?.(0, 0);
+    };
+  });
+  if (data) bindSkillTab(el, fakeUnit, tab, data, ctx);
+}
+
+function renderSkillTabHTML(unit, key, data, done) {
+  const st = rlState(unit, key);
+  const isLis = key === 'listening';
+  const qs = rlQuestions(data);
+  let n = 0;
+  const blocksHTML = rlBlocks(data).map((b, bi) => {
+    const show = !isLis || st.showText[bi] || st.submitted;
+    const paras = String(b.text || '').split('\n').filter((p) => p.trim());
+    const textHTML = paras.map((p, k) => {
+      const m = isLis && p.match(/^([A-Z][\w .'-]{0,24}):\s+(.*)$/);
+      return `<p>${b.lettered ? `<b class="plet">${String.fromCharCode(65 + k)}</b> ` : ''}${m ? `<b class="who">${esc(m[1])}:</b> ${esc(m[2])}` : esc(p)}</p>`;
+    }).join('');
+    const qHTML = (b.questions || []).map((q, qi) => {
+      const i = n++;
+      const pick = st.picks[i];
+      const ok = st.submitted && rlCorrect(q, pick);
+      const prevType = qi > 0 ? b.questions[qi - 1].type : null;
+      const head = (q.type !== prevType || q.note) ? `<div class="qtype">${esc(RL_TYPE[q.type] || 'Câu hỏi')}${q.note ? ` · ${esc(q.note)}` : ''}</div>` : '';
+      let body = '';
+      if (q.type === 'multi' && Array.isArray(q.options)) {
+        const chosen = Array.isArray(pick) ? pick : [];
+        const ansArr = Array.isArray(q.answer) ? q.answer : [];
+        body = `<div class="opts">${q.options.map((o, k) => {
+          const isPicked = chosen.includes(k);
+          const isRight = ansArr.includes(k);
+          const cls = !st.submitted ? (isPicked ? 'sel' : '') : isRight ? 'right' : isPicked ? 'wrong' : '';
+          return `<button class="btn opt ${cls}" data-rmq="${i}" data-rmo="${k}" data-rmax="${q.pickCount || ansArr.length || 2}" ${st.submitted ? 'disabled' : ''}>${esc(o)}</button>`;
+        }).join('')}</div>`;
+      } else if (q.options) {
+        body = `<div class="opts${q.options.every((o) => String(o).length <= 9) ? ' inline' : ''}">${q.options.map((o, k) => {
+          const cls = !st.submitted ? (pick === k ? 'sel' : '') : k === q.answer ? 'right' : pick === k ? 'wrong' : '';
+          return `<button class="btn opt ${cls}" data-rq="${i}" data-ro="${k}" ${st.submitted ? 'disabled' : ''}>${esc(o)}</button>`;
+        }).join('')}</div>`;
+      } else {
+        body = `<input type="text" data-rq="${i}" value="${esc(pick || '')}" ${st.submitted ? 'disabled' : ''} placeholder="Nhập câu trả lời..." autocomplete="off" autocapitalize="off" spellcheck="false">${st.submitted && !ok ? `<div class="small" style="color:var(--red)">Đáp án: ${esc(q.answer)}</div>` : ''}`;
+      }
+      return `<div class="q">${head}<div><b>${i + 1}.</b> ${esc(q.q)}${st.submitted ? (ok ? ' ✅' : ' ❌') : ''}</div>${body}${st.submitted && q.explain ? `<div class="explain">${esc(q.explain)}</div>` : ''}</div>`;
+    }).join('');
+    return `
+    <div class="card">
+      <div class="row" style="gap:8px;align-items:center">
+        <div style="font-size:1.4rem">${b.em || (isLis ? '🎧' : '📖')}</div>
+        <div class="grow" style="min-width:0">
+          <b>${esc(b.title || '')}</b>
+          ${b.subtitle ? `<div class="muted small">${esc(b.subtitle)}</div>` : ''}
+          ${b.section ? `<div class="muted small">IELTS Listening · Section ${b.section}${b.track ? ` · ${esc(b.track)}` : ''}</div>` : ''}
+        </div>
+      </div>
+      ${isLis ? (b.audio
+        ? `<div class="b45-audio-box">
+            <audio controls preload="metadata" src="${esc(b.audio)}" data-raudio="${bi}"></audio>
+            <div class="b45-audio-ctrl">
+              <button type="button" class="btn" data-rseek="${bi}" data-delta="-5">⏪ -5s</button>
+              <button type="button" class="btn" data-rseek="${bi}" data-delta="5">⏩ +5s</button>
+              <span class="grow"></span>
+              <span class="muted small">Tốc độ:</span>
+              <select data-raudiorate="${bi}">${[0.75, 0.85, 1, 1.15, 1.25].map((r) => `<option ${r === st.rate ? 'selected' : ''} value="${r}">${r}×</option>`).join('')}</select>
+            </div>
+          </div>`
+        : `<div class="row" style="margin-top:10px;gap:6px">
+            <button class="btn primary" data-rplay="${bi}">▶ Nghe</button>
+            <button class="btn" data-rstop="${bi}" aria-label="Dừng">⏹</button>
+            <select data-rrate style="width:auto">${[0.7, 0.8, 0.9, 1, 1.1].map((r) => `<option ${r === st.rate ? 'selected' : ''} value="${r}">${r}×</option>`).join('')}</select>
+          </div>`)
+        + (st.submitted ? '' : `<button class="btn block" style="margin-top:8px" data-rtog="${bi}">${show ? 'Ẩn lời bài nghe (Transcript)' : 'Hiện lời bài nghe (nên nghe trước, xem sau)'}</button>`) : ''}
+      ${rlImagesHTML(b)}
+      ${b.table ? tableHTML(b.table) : ''}
+      ${b.wordBox ? rlWordBoxHTML(b.wordBox) : ''}
+      ${show && textHTML ? `<div class="passage" style="margin-top:12px">${textHTML}</div>` : ''}
+      ${!isLis && b.glossary?.length ? `<details style="margin-top:4px"><summary class="small" style="cursor:pointer;font-weight:600">📒 Từ khó trong bài (${b.glossary.length})</summary><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${b.glossary.map((g) => `<span class="tag">${esc(g.w)} · ${esc(g.vi)}</span>`).join('')}</div></details>` : ''}
+    </div>
+    <div class="card"><h3 style="margin:0 0 6px">Câu hỏi${b.qTitle ? ` · ${esc(b.qTitle)}` : ''}</h3>${qHTML}</div>`;
+  }).join('');
+
+  const total = qs.length;
+  return `
+  <div class="card" style="padding:14px">
+    <div class="row" style="align-items:flex-start;gap:8px">
+      <div class="grow" style="min-width:0">
+        <b>${esc(data.title)}</b>
+        <div class="muted small" style="margin-top:2px">${esc(data.skill || '')}</div>
+      </div>
+      <span class="tag ${done?.pass ? 'green' : 'blue'}" style="flex:none">${done ? `${done.best}/${done.total}` : `${total} câu`}</span>
+    </div>
+    <div class="muted small" style="margin-top:6px">⏱️ Khoảng ${data.timeMins || 15} phút · Đạt ≥ 60% để hoàn thành mục này</div>
+    ${data.strategy?.length ? `<details style="margin-top:8px"><summary class="small" style="cursor:pointer;font-weight:600">💡 Chiến thuật làm bài (${data.strategy.length})</summary>
+      ${data.strategy.map((s) => `<div class="note" style="margin-top:8px"><b>${esc(s.heading)}</b><br>${esc(s.tip)}</div>`).join('')}</details>` : ''}
+  </div>
+  ${blocksHTML}
+  <div class="card">
+    ${st.submitted
+      ? `<p style="font-weight:700;margin:0 0 6px">Kết quả: ${st.score}/${total} (${Math.round((st.score / (total || 1)) * 100)}%)</p>${st.reward ? `<div class="rwline">${esc(st.reward)}</div>` : ''}<button class="btn block" id="b45RlRedo" style="margin-top:10px">Làm lại</button>`
+      : `<button class="btn primary block" id="b45RlSubmit">Nộp bài (${total} câu)</button>`}
+  </div>`;
+}
+
+function bindSkillTab(el, unit, key, data, ctx) {
+  const st = rlState(unit, key);
+  const qs = rlQuestions(data);
+  const blocks = rlBlocks(data);
+  const redraw = () => viewBand45(el, ctx);
+  el.querySelectorAll('audio[data-raudio]').forEach((a) => {
+    a.playbackRate = st.rate || 1;
+    a.addEventListener('play', () => {
+      el.querySelectorAll('audio[data-raudio]').forEach((other) => { if (other !== a) other.pause(); });
+    });
+  });
+  el.querySelectorAll('[data-rseek]').forEach((b) => {
+    b.onclick = () => {
+      const a = el.querySelector(`audio[data-raudio="${b.dataset.rseek}"]`);
+      if (a) a.currentTime = Math.max(0, Math.min(a.duration || 1e9, (a.currentTime || 0) + Number(b.dataset.delta || 0)));
+    };
+  });
+  el.querySelectorAll('[data-raudiorate]').forEach((s) => {
+    s.onchange = (e) => {
+      st.rate = Number(e.target.value) || 1;
+      const a = el.querySelector(`audio[data-raudio="${s.dataset.raudiorate}"]`);
+      if (a) a.playbackRate = st.rate;
+    };
+  });
+  el.querySelectorAll('[data-zoom-src]').forEach((im) => {
+    im.onclick = () => openLightbox(im.dataset.zoomSrc, im.dataset.zoomCap);
+  });
+  el.querySelectorAll('[data-rplay]').forEach((b) => {
+    b.onclick = () => speakDialog(rlLines(blocks[+b.dataset.rplay]), st.rate);
+  });
+  el.querySelectorAll('[data-rstop]').forEach((b) => { b.onclick = () => stopAllAudio(el); });
+  el.querySelectorAll('[data-rrate]').forEach((s) => { s.onchange = (e) => { st.rate = +e.target.value; }; });
+  el.querySelectorAll('[data-rtog]').forEach((b) => {
+    b.onclick = () => { st.showText[b.dataset.rtog] = !st.showText[b.dataset.rtog]; redraw(); };
+  });
+  el.querySelectorAll('button[data-ro]').forEach((b) => {
+    b.onclick = () => {
+      st.picks[b.dataset.rq] = +b.dataset.ro;
+      b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('sel', x === b));
+    };
+  });
+  el.querySelectorAll('button[data-rmo]').forEach((b) => {
+    b.onclick = () => {
+      const qi = b.dataset.rmq;
+      const opt = +b.dataset.rmo;
+      const max = +b.dataset.rmax || 2;
+      const cur = Array.isArray(st.picks[qi]) ? [...st.picks[qi]] : [];
+      const pos = cur.indexOf(opt);
+      if (pos >= 0) cur.splice(pos, 1);
+      else if (cur.length < max) cur.push(opt);
+      else { toast(`Chỉ chọn tối đa ${max} đáp án cho câu này.`); return; }
+      st.picks[qi] = cur;
+      b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('sel', cur.includes(+x.dataset.rmo)));
+    };
+  });
+  el.querySelectorAll('input[data-rq]').forEach((inp) => { inp.oninput = () => { st.picks[inp.dataset.rq] = inp.value; }; });
+  el.querySelector('#b45RlRedo')?.addEventListener('click', () => {
+    stopAllAudio(el);
+    rl = null;
+    redraw();
+    window.scrollTo?.(0, 0);
+  });
+  el.querySelector('#b45RlSubmit')?.addEventListener('click', async (e) => {
+    const unanswered = qs.filter((q, i) => {
+      if (q.type === 'multi') return !Array.isArray(st.picks[i]) || !st.picks[i].length;
+      return q.options ? st.picks[i] === undefined : !norm(st.picks[i]);
+    }).length;
+    if (unanswered === qs.length) { toast('Bạn chưa trả lời câu nào. Làm bài trước rồi nộp nhé!'); return; }
+    if (st.submitted) return;
+    e.currentTarget.disabled = true;
+    stopAllAudio(el);
+    st.submitted = true;
+    const score = qs.reduce((n, q, i) => n + (rlCorrect(q, st.picks[i]) ? 1 : 0), 0);
+    const total = qs.length;
+    const passed = total ? score / total >= 0.6 : false;
+    st.score = score;
+    const dkey = `${unit.id}:${key}`;
+    await updateMeta('band45', (m) => {
+      const prev = m?.done?.[dkey];
+      return {
+        ...(m || {}),
+        migratedFromSprint: true,
+        done: { ...(m?.done || {}), [dkey]: { best: Math.max(prev?.best || 0, score), total, pass: !!(prev?.pass || passed), ts: Date.now() } },
+      };
+    }, { done: {} });
+    if (ctx?.onQuestDone) {
+      const meta = MODULE_META.find((m) => m.key === key);
+      st.reward = await ctx.onQuestDone({ unitId: unit.id, qKey: key, sk: meta?.sk || 'rea', score, total, isBoss: false, passed }) || '';
+    }
+    redraw();
+  });
 }
 
 /* ---------------- 4. INTERACTIVE QUIZ RUNNER (7 TYPES) ---------------- */

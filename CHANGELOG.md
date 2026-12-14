@@ -2,6 +2,18 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.92.0 · 2026-12-14
+- **Hoàn thiện trọn bộ Đọc & Nghe chuẩn sách Complete IELTS Bands 4–5 (10/10 Units + IELTS Practice Test)**:
+  - Đủ 10/10 Units có đủ 6 mục (`Từ vựng · Ngữ pháp · Đọc · Nghe · Viết · Boss Fight`) với **131 câu Reading** (đủ R1 + R2) và **112 câu Listening** nguyên văn sách & Answer Key kèm giải thích tiếng Việt chi tiết.
+  - **23 file audio MP3 gốc** từ Class Audio CD1/CD2 nén tối ưu 48kbps mono (`assets/audio/band45/*.mp3`, 31,1 MB) kèm trình phát có nút tua `±5s`, chỉnh tốc độ `0.75×–1.25×` và cache offline theo nhu cầu (`BAND45_AUDIO_CACHE` dùng `serveRange`).
+  - **9 hình sơ đồ/bản đồ WebP sắc nét** trích từ sách (`img/band45/*.webp`: sơ đồ trạm đổi pin xe điện & boong tàu U3, bản đồ Sở thú U5, lưu đồ khử mặn U9, ảnh Pompidou & nhà Samoa U10, bản đồ & biểu đồ Practice Test) hỗ trợ chạm phóng to Lightbox.
+  - Bổ sung thẻ **🎓 IELTS Practice Test** trọn bộ cuối sách ngay trong Hub Band 4–5 (**40 câu Listening** 4 Sections CD2 Tr 31–34 + **40 điểm Reading** 3 Passages).
+  - Hỗ trợ thêm các dạng bài IELTS chuẩn: `ynng` (Yes/No/Not Given), `heading` (Matching Headings), `label` (Labelling a diagram/map), `multi` (Pick from a list), `wordBox`, `table`.
+
+## 1.91.0 · 2026-12-14
+- **Band 4–5 có thêm phần Đọc & Nghe**: Unit 1 có bài đọc "Why some cities feel like home" (12 câu: True/False/Not Given, Đoạn nào, điền tối đa 2 từ) và bài nghe 2 phần (gọi điện thuê phòng, giới thiệu khu phố; 10 câu), kèm chiến thuật làm bài và giải thích tiếng Việt cho từng câu.
+- Bài nghe phát bằng giọng đọc, chỉnh tốc độ, ẩn lời cho tới khi nghe xong. Nội dung tự soạn theo chủ đề Unit. Unit 2–10 sẽ bổ sung sau.
+
 ## 1.90.0 · 2026-12-14
 - **Sân đấu 3D (`js/pet-world-arena.js`)**: gặp thú hoang thì trận diễn ra ngay trên bãi cỏ. Máy quay lướt tới sau lưng Linh Thú, đối thủ đứng phía trước, vòng sân màu theo hệ dưới chân, cỏ rạp quanh sân.
 - **Hiệu ứng đòn đánh**: lao tới, quả cầu sáng theo hệ bay sang, trúng thì toé hạt, vòng sóng, cột sáng hoặc tia sét, máy rung nhẹ; bên thua mờ dần hoặc ngã.

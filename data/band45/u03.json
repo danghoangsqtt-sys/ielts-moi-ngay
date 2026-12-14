@@ -1669,6 +1669,416 @@
         }
       ]
     },
+    "reading": {
+      "title": "Đọc · The electric revolution & Traffic jams",
+      "skill": "Labelling a diagram (Gắn nhãn sơ đồ) · Matching headings (Chọn tiêu đề đoạn)",
+      "timeMins": 20,
+      "strategy": [
+        {
+          "heading": "Labelling a diagram (Gắn nhãn sơ đồ)",
+          "tip": "Xác định đoạn văn nói về hình vẽ, tìm từ đồng nghĩa với nhãn có sẵn trên sơ đồ, đoán loại từ cần điền (danh từ / số) rồi chép đúng từ trong bài theo giới hạn số từ."
+        },
+        {
+          "heading": "Matching headings (Chọn tiêu đề đoạn)",
+          "tip": "Gạch chân từ khóa trong danh sách tiêu đề trước khi đọc. Đọc từng đoạn A–E để nắm ý chính toàn đoạn, tránh bị đánh lừa bởi một chi tiết nhỏ."
+        },
+        {
+          "heading": "Chú ý giới hạn số từ",
+          "tip": "Đề ghi NO MORE THAN TWO WORDS AND/OR A NUMBER nghĩa là tối đa 2 từ và/hoặc 1 con số (ví dụ: 160 km, electricity grid)."
+        }
+      ],
+      "passages": [
+        {
+          "id": "u03-r1",
+          "em": "⚡",
+          "title": "The electric revolution",
+          "subtitle": "Your next car may be electric. We look at the technologies that will bring the revolution.",
+          "images": [
+            {
+              "src": "./img/band45/u03-electric-car.webp",
+              "caption": "Sơ đồ An electric car (Complete IELTS Bands 4–5 · Unit 3, tr. 29)"
+            }
+          ],
+          "text": "The main reasons why electric cars are not more popular at present are their price and their relatively small range. Existing battery systems only allow electric cars to travel a distance of between 100 and 160 km. However, this distance may not be a problem for urban drivers. A recent Sydney study reported that 70 percent of journeys were 30 km or less, and recent data from the US suggests that 77 percent of trips taken there are 48 km or less.\nAn innovative company called Better Place is aiming to make electric cars an option for all drivers. It wants to see existing vehicles replaced by electric vehicles which, it says, offer a number of benefits. Firstly, they can be powered by renewable energy which produces zero emissions. What is more, electric motors are more efficient and can convert more than 90 percent of power into movement, whereas the efficiency of diesel or petrol engines is less than 20 percent. To achieve its aim, Better Place plans to use technology which is already available.\nThe plan is simple but revolutionary. It starts with the installation of a home charge point, and through this, the vehicle will be plugged into the electricity grid whenever it is in the garage, typically at night. In the morning, with a fully charged battery, the car is capable of as much as 160 km in urban motoring conditions. In addition to the home charge point, the battery can be topped up by charge points at work and at supermarkets.\nThe battery is linked to a control centre by smart technology inside the vehicle. Better Place can then ensure that the car is charged with electricity from renewable sources at the cheapest price. For longer trips, a navigation system directs the driver to the nearest switch station, where the depleted battery can be replaced with a charged one by a robot within a couple of minutes.",
+          "glossary": [
+            {
+              "w": "existing",
+              "vi": "hiện có, đang được sử dụng"
+            },
+            {
+              "w": "urban",
+              "vi": "thuộc đô thị, thành phố"
+            },
+            {
+              "w": "vehicle",
+              "vi": "phương tiện giao thông"
+            },
+            {
+              "w": "renewable energy",
+              "vi": "năng lượng tái tạo"
+            },
+            {
+              "w": "zero emissions",
+              "vi": "không phát thải khí"
+            },
+            {
+              "w": "efficiency",
+              "vi": "hiệu suất, tính hiệu quả"
+            },
+            {
+              "w": "link",
+              "vi": "kết nối, liên kết"
+            },
+            {
+              "w": "ensure",
+              "vi": "đảm bảo"
+            },
+            {
+              "w": "depleted",
+              "vi": "cạn kiệt (pin)"
+            }
+          ],
+          "qTitle": "Reading 1 · An electric car (Questions 1–6)",
+          "questions": [
+            {
+              "type": "label",
+              "note": "Câu 1–6 · NO MORE THAN TWO WORDS AND/OR A NUMBER",
+              "q": "Car connects to ________ through home charge point.",
+              "answer": "electricity grid",
+              "accept": [
+                "grid"
+              ],
+              "explain": "Đoạn 3 nêu: \"It starts with the installation of a home charge point, and through this, the vehicle will be plugged into the electricity grid\" ('plugged into' = connects to)."
+            },
+            {
+              "type": "label",
+              "q": "Battery allows travel of up to ________ in cities.",
+              "answer": "160 km",
+              "accept": [
+                "160km",
+                "160 kilometres",
+                "160 kilometers"
+              ],
+              "explain": "Đoạn 3 nêu: \"with a fully charged battery, the car is capable of as much as 160 km in urban motoring conditions\" ('as much as' = up to, 'urban' = in cities)."
+            },
+            {
+              "type": "label",
+              "q": "Battery can be recharged at ________ or shops.",
+              "answer": "work",
+              "explain": "Đoạn 3 nêu: \"the battery can be topped up by charge points at work and at supermarkets\" ('topped up' = recharged, 'supermarkets' = shops)."
+            },
+            {
+              "type": "label",
+              "q": "Car communicates with control centre to receive power at lowest ________.",
+              "answer": "price",
+              "explain": "Đoạn 4 nêu: \"Better Place can then ensure that the car is charged with electricity from renewable sources at the cheapest price\" ('cheapest' = lowest)."
+            },
+            {
+              "type": "label",
+              "q": "________ inside car locates switch stations.",
+              "answer": "navigation system",
+              "accept": [
+                "Navigation system",
+                "a navigation system"
+              ],
+              "explain": "Đoạn 4 nêu: \"a navigation system directs the driver to the nearest switch station\"."
+            },
+            {
+              "type": "label",
+              "q": "________ at switch centre will change batteries.",
+              "answer": "robot",
+              "accept": [
+                "Robot",
+                "a robot"
+              ],
+              "explain": "Đoạn 4 nêu: \"where the depleted battery can be replaced with a charged one by a robot within a couple of minutes\"."
+            }
+          ]
+        },
+        {
+          "id": "u03-r2",
+          "em": "🚗",
+          "title": "Traffic jams – no end in sight",
+          "subtitle": "There are no easy answers to the problems of traffic congestion.",
+          "lettered": true,
+          "wordBox": {
+            "title": "List of Headings",
+            "items": [
+              "i   A solution which is no solution",
+              "ii  Changing working practices",
+              "iii Closing city centres to traffic",
+              "iv  Making cars more environmentally friendly",
+              "v   Not doing enough",
+              "vi  Paying to get in",
+              "vii A global problem"
+            ]
+          },
+          "text": "Traffic congestion affects people throughout the world. Traffic jams cause smog in dozens of cities across both the developed and developing world. In the US, commuters spend an average of a full working week each year sitting in traffic jams, according to the Texas Transportation Institute. While alternative ways of getting around are available, most people still choose their cars because they are looking for convenience, comfort and privacy.\nThe most promising technique for reducing city traffic is called congestion pricing, whereby cities charge a toll to enter certain parts of town at certain times of day. In theory, if the toll is high enough, some drivers will cancel their trips or go by bus or train. And in practice it seems to work: Singapore, London and Stockholm have reduced traffic and pollution in city centres thanks to congestion pricing.\nAnother way to reduce rush-hour traffic is for employers to implement flexitime, which lets employees travel to and from work at off-peak traffic times to avoid the rush hour. Those who have to travel during busy times can do their part by sharing cars. Employers can also allow more staff to telecommute (work from home) so as to keep more cars off the road altogether.\nSome urban planners still believe that the best way to ease traffic congestion is to build more roads, especially roads that can take drivers around or over crowded city streets. But such techniques do not really keep cars off the road; they only accommodate more of them.\nOther, more forward-thinking, planners know that more and more drivers and cars are taking to the roads every day, and they are unwilling to encourage more private automobiles when public transport is so much better both for people and the environment. For this reason, the American government has decided to spend some $7 billion on helping to increase capacity on public-transport systems and upgrade them with more efficient technologies. But environmentalists complain that such funding is tiny compared to the $50 billion being spent on roads and bridges.",
+          "glossary": [
+            {
+              "w": "congestion",
+              "vi": "sự ùn tắc giao thông"
+            },
+            {
+              "w": "smog",
+              "vi": "khói bụi ô nhiễm đô thị"
+            },
+            {
+              "w": "developed",
+              "vi": "đã phát triển (quốc gia)"
+            },
+            {
+              "w": "developing",
+              "vi": "đang phát triển (quốc gia)"
+            },
+            {
+              "w": "commuter",
+              "vi": "người đi làm hằng ngày"
+            },
+            {
+              "w": "toll",
+              "vi": "phí qua đường / cầu / vào trung tâm"
+            },
+            {
+              "w": "rush hour",
+              "vi": "giờ cao điểm"
+            },
+            {
+              "w": "off-peak",
+              "vi": "ngoài giờ cao điểm"
+            },
+            {
+              "w": "flexitime",
+              "vi": "giờ làm việc linh hoạt"
+            },
+            {
+              "w": "telecommute",
+              "vi": "làm việc từ xa tại nhà"
+            }
+          ],
+          "qTitle": "Reading 2 · Matching headings (Paragraphs A–E)",
+          "questions": [
+            {
+              "type": "heading",
+              "note": "Chọn tiêu đề phù hợp nhất (i–vii) cho mỗi đoạn A–E",
+              "q": "Paragraph A",
+              "options": [
+                "i",
+                "ii",
+                "iii",
+                "iv",
+                "v",
+                "vi",
+                "vii"
+              ],
+              "answer": 6,
+              "explain": "Đáp án vii (A global problem): Đoạn A mở đầu bằng \"Traffic congestion affects people throughout the world\" và nhắc tới \"dozens of cities across both the developed and developing world\"."
+            },
+            {
+              "type": "heading",
+              "q": "Paragraph B",
+              "options": [
+                "i",
+                "ii",
+                "iii",
+                "iv",
+                "v",
+                "vi",
+                "vii"
+              ],
+              "answer": 5,
+              "explain": "Đáp án vi (Paying to get in): Đoạn B nói về \"congestion pricing, whereby cities charge a toll to enter certain parts of town\" (thu phí khi đi vào trung tâm, không phải đóng cửa cấm xe như iii)."
+            },
+            {
+              "type": "heading",
+              "q": "Paragraph C",
+              "options": [
+                "i",
+                "ii",
+                "iii",
+                "iv",
+                "v",
+                "vi",
+                "vii"
+              ],
+              "answer": 1,
+              "explain": "Đáp án ii (Changing working practices): Đoạn C nêu các thay đổi trong cách làm việc như \"implement flexitime\" (giờ làm linh hoạt) và \"allow more staff to telecommute (work from home)\"."
+            },
+            {
+              "type": "heading",
+              "q": "Paragraph D",
+              "options": [
+                "i",
+                "ii",
+                "iii",
+                "iv",
+                "v",
+                "vi",
+                "vii"
+              ],
+              "answer": 0,
+              "explain": "Đáp án i (A solution which is no solution): Đoạn D nói về việc xây thêm đường nhưng kết luận \"But such techniques do not really keep cars off the road; they only accommodate more of them\"."
+            },
+            {
+              "type": "heading",
+              "q": "Paragraph E",
+              "options": [
+                "i",
+                "ii",
+                "iii",
+                "iv",
+                "v",
+                "vi",
+                "vii"
+              ],
+              "answer": 4,
+              "explain": "Đáp án v (Not doing enough): Cuối đoạn E nhấn mạnh \"But environmentalists complain that such funding is tiny compared to the $50 billion being spent on roads and bridges\" ($7 tỉ quá nhỏ so với $50 tỉ)."
+            }
+          ]
+        }
+      ]
+    },
+    "listening": {
+      "title": "Nghe · A ship's information announcement",
+      "skill": "Section 2: Labelling a diagram (Gắn nhãn sơ đồ) · Multiple choice (Trắc nghiệm)",
+      "timeMins": 15,
+      "strategy": [
+        {
+          "heading": "Labelling a diagram (Gắn nhãn sơ đồ)",
+          "tip": "Quan sát kỹ vị trí của bạn trên sơ đồ (Reception: you are here — B Deck), xác định các tầng (A Deck, B Deck, C Deck) và đoán loại từ cần điền trước khi nghe."
+        },
+        {
+          "heading": "Lắng nghe từ đồng nghĩa trên sơ đồ",
+          "tip": "Người thông báo thường dùng cụm từ diễn đạt khác với nhãn sơ đồ: ví dụ 'a bit of fresh air' ↔ Open-air, 'kids' food' ↔ a children's menu, '20 percent off' ↔ reduced price."
+        },
+        {
+          "heading": "Trắc nghiệm (Multiple choice)",
+          "tip": "Gạch chân từ khóa câu hỏi trước khi nghe và cẩn thận bẫy gây nhiễu: nhiều con số hoặc vật dụng đều được nhắc tới nhưng chỉ một phương án khớp đúng yêu cầu câu hỏi."
+        }
+      ],
+      "parts": [
+        {
+          "id": "u03-l1",
+          "em": "⛴️",
+          "title": "Part 1 · Ferry facilities",
+          "section": 2,
+          "track": "CD1 Track 17",
+          "audio": "./assets/audio/band45/u03-l1.mp3",
+          "images": [
+            {
+              "src": "./img/band45/u03-ship.webp",
+              "caption": "Sơ đồ Ferry facilities (Complete IELTS Bands 4–5 · Unit 3, tr. 30)"
+            }
+          ],
+          "text": "Good evening and welcome aboard the Pride of Poole. In this recorded announcement, we'll give you details of some of the facilities available on board this ship.\nYou're currently standing in the reception area in the centre of B Deck. If you're feeling hungry after a long day's travelling, go up the stairs to A Deck, where you'll find the restaurant. The restaurant caters for all appetites, with anything from a light snack to a full three-course meal. The restaurant will be open from the moment the ship leaves port to half an hour before arrival.\nNext to the restaurant on A Deck in the lounge, there are reclining seats with music headphones if you want to relax. The headphones are free, but people using this area are encouraged to keep noise to a minimum so that other passengers can enjoy themselves and sleep or read if they wish.\nFor those of you who'd like some entertainment, just next door to us on this deck is a 40-seat cinema showing the latest full-length feature films. The cinema programme is available here at reception, but you'll have to buy the tickets themselves at the cinema entrance just before you go in.\nJust next to the cinema is the staircase leading down to the cabins on C Deck. To access your cabin, just show your boarding pass to a steward, who will give you the key.\nOn this deck, that is B Deck, you'll also find an area where you can either play games in our special electronic games arcade or do your shopping.\nJust beyond that on the same level, people who want a bit of fresh air or just want to see the sea can go out onto the viewing deck, which is in the open air. Make sure you wear a jacket or coat, as it can be quite cold and windy.",
+          "qTitle": "Listening Part 1 · Ferry facilities (Questions 1–5)",
+          "questions": [
+            {
+              "type": "label",
+              "note": "Câu 1–5 · ONE WORD ONLY",
+              "q": "Restaurant for a ________ or meal",
+              "answer": "snack",
+              "explain": "Thông báo nói: \"The restaurant caters for all appetites, with anything from a light snack to a full three-course meal.\""
+            },
+            {
+              "type": "label",
+              "q": "Cinema – tickets available at ________",
+              "answer": "entrance",
+              "explain": "Thông báo nói: \"The cinema programme is available here at reception, but you'll have to buy the tickets themselves at the cinema entrance just before you go in.\" (Cẩn thận bẫy 'reception' — ở đó chỉ có lịch chiếu phim)."
+            },
+            {
+              "type": "label",
+              "q": "Cabins: obtain ________ from steward",
+              "answer": "key",
+              "accept": [
+                "keys"
+              ],
+              "explain": "Thông báo nói: \"To access your cabin, just show your boarding pass to a steward, who will give you the key.\""
+            },
+            {
+              "type": "label",
+              "q": "________ and games area",
+              "answer": "shopping",
+              "explain": "Thông báo nói: \"On this deck, that is B Deck, you'll also find an area where you can either play games in our special electronic games arcade or do your shopping.\""
+            },
+            {
+              "type": "label",
+              "q": "Open-air ________ deck",
+              "answer": "viewing",
+              "explain": "Thông báo nói: \"people who want a bit of fresh air or just want to see the sea can go out onto the viewing deck, which is in the open air.\""
+            }
+          ]
+        },
+        {
+          "id": "u03-l2",
+          "em": "🚢",
+          "title": "Part 2 · Further details about the voyage",
+          "section": 2,
+          "track": "CD1 Track 18",
+          "audio": "./assets/audio/band45/u03-l2.mp3",
+          "text": "Now for some further details. This voyage is an overnight trip. The ship leaves port at 7 p.m. and the journey takes just over 12 hours and 45 minutes, reaching our destination at about eight tomorrow morning. This is for the convenience of those wishing to catch the nine o'clock train, which leaves from the ferry terminal.\nPassengers with children in their party are informed that there is a special section in the restaurant with kids' food and a play area. People with children are encouraged to turn up early to get a place, as the section is very popular.\nMake this a trip to remember. Here at the information desk, you can obtain a souvenir ship's key ring for four euros fifty; you can upgrade from a tourist-class cabin to a first-class cabin; and you can get your train tickets here, which will save you time queuing in the station tomorrow morning. If you buy them on the ship, you can get them for 20 percent off.\nFor those using the lounge and wishing to check their email, there's a wireless connection, but you'll have to bring your own laptop. You can also watch the latest TV programmes there or in the coffee bar next to the restaurant.\nFinally, a unique feature on this crossing only: anyone who buys a fashion item from our wonderful range of men's and women's clothes in the shopping area has the chance to win a free holiday. All you have to do is complete a sentence starting 'I like Sealand Ferries because ...' and the best sentence wins the prize of a holiday in Switzerland with tickets to a three-day music festival included. Talk to any member of staff for more details.",
+          "qTitle": "Listening Part 2 · Multiple choice (Questions 6–10)",
+          "questions": [
+            {
+              "type": "mcq",
+              "note": "Câu 6–10 · Chọn chữ cái đúng: A, B hoặc C",
+              "q": "At approximately what time will the ship arrive?",
+              "options": [
+                "A. at 7 a.m.",
+                "B. at 8 a.m.",
+                "C. at 9 a.m."
+              ],
+              "answer": 1,
+              "explain": "Đáp án B: \"reaching our destination at about eight tomorrow morning.\" (7 p.m. là giờ khởi hành, 9 o'clock là giờ tàu hỏa chạy)."
+            },
+            {
+              "type": "mcq",
+              "q": "Which of these can children have in the restaurant?",
+              "options": [
+                "A. a children's menu",
+                "B. earlier mealtimes",
+                "C. a children's party"
+              ],
+              "answer": 0,
+              "explain": "Đáp án A: \"there is a special section in the restaurant with kids' food and a play area\" ('kids' food' = a children's menu; 'turn up early' chỉ là lời khuyên đến sớm để có chỗ, không phải bữa ăn sớm hơn)."
+            },
+            {
+              "type": "mcq",
+              "q": "What are available at a reduced price?",
+              "options": [
+                "A. souvenirs of the ship",
+                "B. first-class cabins",
+                "C. train tickets"
+              ],
+              "answer": 2,
+              "explain": "Đáp án C: \"you can get your train tickets here ... If you buy them on the ship, you can get them for 20 percent off\" ('20 percent off' = at a reduced price)."
+            },
+            {
+              "type": "mcq",
+              "q": "Which of these is situated in the lounge?",
+              "options": [
+                "A. a computer",
+                "B. a coffee machine",
+                "C. a television"
+              ],
+              "answer": 2,
+              "explain": "Đáp án C: \"You can also watch the latest TV programmes there [in the lounge]\" (Hành khách phải tự mang laptop, còn coffee bar nằm cạnh nhà hàng, không phải trong lounge)."
+            },
+            {
+              "type": "mcq",
+              "q": "What special event will happen during the voyage?",
+              "options": [
+                "A. a fashion show",
+                "B. a concert",
+                "C. a competition"
+              ],
+              "answer": 2,
+              "explain": "Đáp án C: \"has the chance to win a free holiday. All you have to do is complete a sentence ... and the best sentence wins the prize\" — đây là một cuộc thi (competition), không phải trình diễn thời trang hay hòa nhạc trên tàu."
+            }
+          ]
+        }
+      ]
+    },
     "writing": {
       "task": "task1",
       "subType": "table_compare",

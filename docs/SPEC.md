@@ -350,6 +350,18 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - **Hiệu ứng**: mỗi lượt trả lời, bên đánh lao tới, bắn quả cầu sáng theo hệ (có đuôi hạt); trúng thì toé hạt, vòng sóng loang và máy rung nhẹ. Quang có cột sáng, Lôi có tia sét, Hỏa/Mộc có hạt bay lên, Thủy có sóng loang rộng. Bên thua mờ dần (đối thủ) hoặc nghiêng ngã (Linh Thú mình). Toàn bộ dùng bể đối tượng tạo sẵn (56 hạt, 3 vòng, 2 cầu, 1 cột, 1 sét), không tạo rác mỗi lượt.
 - **Giữ nguyên**: khung câu hỏi IELTS, kỹ năng, đồng hồ, thẻ máu, số sát thương và thẻ kết quả vẫn là HTML. Cách tính sát thương, phần thưởng và EXP không đổi: chỉ cộng sau khi trả lời xong trận (`finishBattle`). Sân đấu chỉ là phần hình ảnh.
 
+### 4.40 Band 4–5: thêm phần Đọc & Nghe, làm thử Unit 1 (v1.91.0)
+- **Module tùy chọn** (`js/band45.js`): `MODULE_META` có thêm `reading` (📖 Đọc, kỹ năng `rea`) và `listening` (🎧 Nghe, kỹ năng `lis`). Tab chỉ hiện ở Unit có `lesson.reading` / `lesson.listening`; ở trang 10 Unit, `index.json` báo qua `counts.readingQ` / `counts.listeningQ`. Tiến độ ("x/y mục") tính theo số module thật của từng Unit.
+- **Dữ liệu** (`data/band45/uXX.json`): `reading = { title, skill, timeMins, strategy[], passages[{ id, title, lettered, text, glossary[], questions[] }] }`, `listening = { ..., parts[{ id, title, section, speakers, text, audio?, questions[] }] }`. Câu hỏi: `tfng` / `match` / `mcq` có `options` + `answer` (chỉ số); `short` có `answer` + `accept[]`, chấm bằng `norm`. Mọi câu có `explain` tiếng Việt trích câu trong bài.
+- **Cách làm**: làm hết câu trên một trang rồi Nộp bài. Bài nghe phát bằng `speakDialog` (giọng theo `speakers`, chọn tốc độ 0,7–1,1×), lời bài nghe ẩn cho tới khi bấm Hiện hoặc nộp bài; nếu phần nghe có `audio` thì phát file đó. Đạt ≥ 60% là xong mục.
+- **Thưởng**: qua `onQuestDone` như các module khác (giảm dần theo lượt Band 4–5 trong ngày); có ≥ 1 câu đúng thì ghi 1 bài đọc/nghe vào nhiệm vụ ngày (`recordStudy`, nguồn `band45`). Không có câu đúng thì không thưởng.
+- **Nội dung**: bài đọc, kịch bản nghe và câu hỏi đều tự soạn theo chủ đề Unit, không chép bài, lời thoại, hình hay file nghe của giáo trình. Unit 1: 1 bài đọc 6 đoạn A–F (12 câu: T/F/NG, Đoạn nào, điền ≤ 2 từ) + 2 phần nghe (Section 1 điền form 6 câu, Section 2 trắc nghiệm 4 câu). Unit 2–10 chưa có.
+
+### 4.41 Band 4–5 trọn bộ Reading & Listening chuẩn sách + IELTS Practice Test (v1.92.0)
+- **Nội dung chuẩn sách** (`data/band45/u01..u10.json` + `data/band45/practice-test.json`): theo xác nhận đầy đủ quyền sử dụng từ người học, toàn bộ 10/10 Units có đầy đủ Reading (R1 + R2, tổng 131 câu) và Listening (112 câu) cùng đề **IELTS Practice Test** trọn bộ cuối sách (Listening 4 Sections · 40 câu + Reading 3 Passages · 38 mục / 40 điểm), kèm Recording Scripts nguyên văn, Answer Key chuẩn và giải thích tiếng Việt trích dẫn chứng.
+- **Audio gốc & Cache offline** (`assets/audio/band45/*.mp3`, `sw.js`): 23 track từ Class Audio CD1/CD2 nén 48kbps mono (31,1 MB), phát qua `<audio>` kèm nút tua `±5s` và chỉnh tốc độ `0.75×–1.25×`, lưu đệm theo nhu cầu ở `BAND45_AUDIO_CACHE` (`ielts-b45-audio-v1`) qua `serveRange` (không làm nặng precache lúc cài PWA).
+- **Hình ảnh / Sơ đồ & Dạng bài đầy đủ** (`js/band45.js`, `img/band45/*.webp`): 9 hình sơ đồ/bản đồ WebP (chạm phóng to `.b45-lightbox`), hỗ trợ `wordBox`, `table`, `ynng`, `heading`, `label`, và `multi` (chọn nhiều đáp án Pick from a list).
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |
