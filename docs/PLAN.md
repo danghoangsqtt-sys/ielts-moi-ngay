@@ -11,6 +11,7 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 6. Gộp vào `main`. Vercel tự triển khai.
 
 ## Đã xong
+- [x] v1.98.0 Từ vựng Band 4–5 gắn với Đọc · Nghe · Viết · Ngữ pháp: thêm bước 🧩 Từ loại & 📖 Ngữ cảnh (câu thật trong Unit + đọc lại cả đoạn), tô từ vựng Unit trong bài Đọc/Nghe/ví dụ Ngữ pháp (chạm xem nghĩa & từ loại), đếm từ Unit đã dùng ở tab Viết.
 - [x] v1.97.0 Từ vựng Band 4–5 thành lộ trình có dẫn dắt (`js/b45-vocab-path.js`): chặng ~7 từ, 4 bước Làm quen → Nhận diện → Nhớ lại → Dùng trong câu, câu sai lặp lại, kết quả từng chặng (sao, mức nắm từ ●●●), thẻ "Việc tiếp theo" ở trang Band 4–5.
 - [x] v1.96.0 Bộ từ bài đọc "Cork" được ưu tiên ôn tập: `pri: 2` học trước mọi thẻ mới khác (`importLesson` hỗ trợ trường `pri`).
 - [x] v1.95.0 Bộ 65 từ nền tảng bài đọc "Cork" (Cambridge IELTS 12) nạp thẳng vào kho thẻ (`data/cork-c12-vocab.json`, `meta.corkC12SeededV1`), mỗi từ có giải thích đầy đủ: cách dùng, ứng dụng IELTS, lỗi hay gặp, 2 ví dụ, collocation, họ từ.

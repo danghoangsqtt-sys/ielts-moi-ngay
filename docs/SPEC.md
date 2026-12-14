@@ -384,6 +384,13 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - **Dẫn dắt**: tab Từ vựng có nút duy nhất "Học tiếp Chặng k/n" (hết chặng → Bài tập tổng hợp Unit → ôn chặng yếu nhất); danh sách chặng có trạng thái ✓ / Tiếp theo / sao. Trang 10 Unit có thẻ "Việc tiếp theo của bạn" ở đầu (Unit đầu tiên chưa hạ Boss: chặng từ vựng kế tiếp, rồi kỹ năng chưa qua). Flashcard 4 tầng và danh sách từ vẫn giữ để tra cứu.
 - **Dữ liệu** `meta.band45` thêm (không cần migration, thiếu thì coi là rỗng): `wm[unitId][word] = 0..3`, `vstep[unitId][k] = { done, stars, ts }`, `vday = { date, words, steps }`.
 
+### 4.45 Band 4–5: từ vựng trong ngữ cảnh Đọc · Nghe · Viết · Ngữ pháp (v1.98.0)
+- **Nguồn ngữ cảnh** (`contextIndex` trong `js/b45-vocab-path.js`): câu (≥ 25 ký tự) từ `reading.passages[].text` (📖 Bài Đọc), `listening.parts[].text` bỏ tên người nói (🎧 Bài Nghe), `writing.modelAnswer.paragraphs[].text` (✍️ Bài mẫu Viết), `grammar.theory[].rules[].good` (🛠️ Ví dụ Ngữ pháp); giữ câu trước/sau để xem lại cả đoạn. Không có câu nào trong Unit thì dùng câu ví dụ của thẻ.
+- **Khớp từ** (`matchWord`): các dạng trong `word` (tách theo `→`, `/`, `vs.`; bỏ `+ …`, `(…)`, something/someone) cộng đuôi chia có quy tắc (-s/-es/-ed/-d/-ing/-er, bỏ e, y→ies/ied, gấp đôi phụ âm cuối). Không khớp bên trong từ ghép có gạch nối (mid-income).
+- **Chặng 5 bước**: Làm quen → Nhận diện → Nhớ lại → 🧩 Từ loại → 📖 Ngữ cảnh. Từ loại: có họ từ (`family`, dạng "accessible (adj)") thì chọn đúng dạng điền chỗ trống trong câu; không có thì hỏi từ in đậm là Danh/Động/Tính/Trạng từ (theo `pos`). Sau câu Từ loại hiện bảng họ từ kèm từ loại; sau câu Ngữ cảnh hiện cả đoạn văn có từ (tô vàng). Mức nắm từ = làm tròn (số dạng đúng ngay lần đầu × 3 / số dạng của từ).
+- **Tô từ trong bài** (`markVocab`, `bindVocabMarks`): bài Đọc, lời bài Nghe (khi hiện transcript) và ví dụ ✅ trong lý thuyết Ngữ pháp bọc từ của Unit trong `mark.vp-w`; đầu bài liệt kê các từ Unit có trong bài. Chạm → thẻ nổi đáy màn hình: nghĩa, từ loại, họ từ, lỗi hay gặp, phát âm, mức nắm từ.
+- **Viết**: dưới ô viết đếm số từ của Unit đã dùng (mục tiêu ≥ 5), liệt kê từ đã dùng và gợi ý 6 từ chưa dùng (ưu tiên từ đã nắm). Không cộng điểm, chỉ để nhắc.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

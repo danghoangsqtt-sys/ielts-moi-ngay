@@ -3261,3 +3261,17 @@ body.dh-curtain-on nav.tabs { filter: blur(18px); }
 .vp-stars{font-size:2.2rem;color:#e0a800;letter-spacing:4px;line-height:1}
 .vp-wres{display:flex;flex-direction:column;gap:4px;margin-top:14px;text-align:left}
 .vp-wrow{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;background:var(--bg-2,#f7f7f5)}
+/* v1.98 · Từ vựng gắn với bài Đọc, Nghe, Viết, Ngữ pháp */
+.vp-stage{padding:2px 7px}
+.vp-src{font-size:.74rem;font-weight:600;color:var(--purple-tx)}
+.vp-ctx{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--purple-bg);border:1px solid color-mix(in srgb,var(--purple-tx) 18%,transparent);line-height:1.5;font-size:.92rem}
+.vp-fam{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:10px}
+.vp-fam .vp-self{background:var(--blue-bg);color:var(--blue-tx);border-color:color-mix(in srgb,var(--blue) 30%,transparent)}
+mark.vp-hl{background:#fff2a8;color:inherit;font-weight:700;padding:0 2px;border-radius:3px}
+.vp-more{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line)}
+.vp-para{line-height:1.6;margin:4px 0}
+mark.vp-w{background:color-mix(in srgb,var(--blue) 14%,transparent);color:inherit;border-bottom:2px solid color-mix(in srgb,var(--blue) 45%,transparent);border-radius:3px;padding:0 1px;cursor:pointer}
+.vp-inpass{margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--blue-bg)}
+.vp-inpass .vp-fam{margin-top:6px}
+.vp-pop{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,calc(100vw - 20px));z-index:60;background:#fff;border:1px solid var(--line-2);border-radius:14px;box-shadow:0 10px 30px rgba(15,15,15,.18);padding:12px 14px;max-height:50vh;overflow:auto}
+.vp-wvocab{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--bg-2);border:1px dashed var(--line-2)}
