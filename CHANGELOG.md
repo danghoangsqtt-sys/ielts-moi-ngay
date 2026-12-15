@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 2.8.0 · 2026-12-15
+
+- 📖 Đọc từ gốc · **Chặng 6 Multiple Choice (1 đáp án)** đủ 18 màn: gạch 2 lựa chọn sai trước rồi chọn (gạch nhầm đáp án đúng bị nhắc) → bẫy chép chữ (lựa chọn sai dùng y nguyên chữ của bài, có lời nhắc vì sao sai) → kiểu IELTS 2 đoạn, có câu hỏi ý chính / tiêu đề.
+- 🎓 Thi chặng 6: 5 câu A–D (nút chọn như đề máy tính), có 1 câu hỏi mục đích của cả bài.
+- `ielts-v166`.
+
 ## 2.7.0 · 2026-12-15
 
 - 🧩 Matching từ gốc đủ 5 nấc: **Nấc 4 Bốn căn phòng** (4 đoạn, 5 manh mối, có đoạn dùng 2 lần) và **Nấc 5 Vụ án mini IELTS** (5 đoạn như đề thật, bẫy “nhắc lướt”, 1 đoạn không dùng và đoạn đó thay đổi qua từng màn).

@@ -442,6 +442,10 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - `data/reading/matching-ladder.json` thêm 12 màn: Nấc 4 *Bốn căn phòng* (4 đoạn A–D, 5 manh mối, ít nhất 1 đoạn chứa 2 manh mối) · Nấc 5 *Vụ án mini IELTS* (5 đoạn A–E, 5 manh mối, đúng 1 đoạn không dùng và chữ của đoạn đó đổi qua các màn; mỗi màn có bẫy “nhắc lướt”: đoạn có chữ trùng chủ đề nhưng không chứa loại thông tin được hỏi). Chơi bằng bộ máy cũ của mục 4.49 (chọn đoạn → chạm câu bằng chứng).
 - Trang chặng 5 trong Đọc từ gốc: thẻ “Matching từ gốc · 5 nấc” (đếm từ `meta.matchLadder`, không chuyển, không xoá) + thẻ 🎓 Thi chặng từ `data/reading/path/matchinfo-exam.json` (6 đoạn, 7 câu, ô thả xuống A–F, đạt từ 5/7, ghi `meta.readPath.passed.matchinfo`). Nút quay lại của Matching từ gốc trở về trang chặng 5.
 
+### 4.55 📖 Chặng 6 Multiple Choice (1 đáp án) (v2.8.0)
+- Dữ liệu `data/reading/path/mcq.json`. Nấc 1 *Loại trừ*: bước `eliminate` (`count: 2`, gạch nhầm đáp án đúng là sai và mất ★1) rồi `choose` trong các lựa chọn còn lại (lựa chọn đã gạch bị mờ, không bấm được) · Nấc 2 *Bẫy chép chữ*: `choose` có `why` cho lựa chọn chép chữ của bài, rồi `tapSentence` · Nấc 3 *Kiểu IELTS*: 2 đoạn, 4 câu, câu cuối hỏi ý chính / tiêu đề và chạm câu nêu ý chính.
+- 🎓 Thi chặng: 4 đoạn, 5 câu, mỗi câu có `options` riêng A–D hiển thị thành nút chọn, đạt từ 3/5.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |
