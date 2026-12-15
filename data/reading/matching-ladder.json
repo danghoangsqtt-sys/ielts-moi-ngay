@@ -222,7 +222,233 @@
         }
       ]
     },
-    { "level": 4, "em": "🏠", "name": "Bốn căn phòng", "goal": "4 đoạn, 5 manh mối, có đoạn dùng 2 lần.", "soon": true, "rounds": [] },
-    { "level": 5, "em": "🕵️", "name": "Vụ án mini IELTS", "goal": "5 đoạn, có bẫy “nhắc lướt” và đoạn không dùng.", "soon": true, "rounds": [] }
+    {
+      "level": 4,
+      "em": "🏠",
+      "name": "Bốn căn phòng",
+      "goal": "4 đoạn, 5 manh mối. Có 1 đoạn chứa 2 manh mối.",
+      "tip": "Đọc câu đầu của cả 4 đoạn trước để biết mỗi đoạn nói gì. Một đoạn có thể chứa 2 thông tin được hỏi, nên đừng loại đoạn đó sau khi dùng 1 lần. Luôn tìm được câu bằng chứng rồi mới chốt đoạn.",
+      "rounds": [
+        {
+          "id": "m4-01",
+          "title": "The life of a lighthouse keeper",
+          "paragraphs": [
+            { "letter": "A", "text": "For centuries, lighthouses helped ships find their way at night. A keeper lived in each lighthouse to make sure the light never went out. The job was lonely, because many lighthouses stood on small rocky islands." },
+            { "letter": "B", "text": "A keeper's day followed a strict routine. In the afternoon, he cleaned the glass and filled the lamp with oil. At night, he climbed the stairs every few hours to check the flame." },
+            { "letter": "C", "text": "Keepers often had to deal with dangerous storms. Waves could break windows and flood the rooms below. In 1896, a keeper in Scotland was trapped for six weeks because boats could not reach him." },
+            { "letter": "D", "text": "Today, almost all lighthouses work automatically. Computers switch the lights on and off, and engineers visit only once or twice a year. Some old lighthouses have been turned into small hotels for tourists." }
+          ],
+          "clues": [
+            { "text": "a description of a keeper's daily tasks", "type": "description", "answer": "B", "evidence": "In the afternoon, he cleaned the glass and filled the lamp with oil.", "keyPair": ["daily tasks", "cleaned the glass and filled the lamp"], "explain": "Đoạn B tả công việc hằng ngày: lau kính, đổ dầu, kiểm tra ngọn lửa." },
+            { "text": "an example of a keeper who could not leave the lighthouse", "type": "example", "answer": "C", "evidence": "In 1896, a keeper in Scotland was trapped for six weeks because boats could not reach him.", "keyPair": ["could not leave", "trapped for six weeks"], "explain": "“trapped” (bị mắc kẹt) = không rời đi được. Một trường hợp cụ thể → ví dụ." },
+            { "text": "a reason why the job was lonely", "type": "reason", "answer": "A", "evidence": "The job was lonely, because many lighthouses stood on small rocky islands.", "keyPair": ["a reason why", "because"], "explain": "Lý do → tìm “because”: hải đăng nằm trên đảo đá nhỏ." },
+            { "text": "a new use for old lighthouses", "type": "description", "answer": "D", "evidence": "Some old lighthouses have been turned into small hotels for tourists.", "keyPair": ["new use", "turned into small hotels"], "explain": "“turned into hotels” = được dùng vào việc mới." },
+            { "text": "a problem caused by bad weather", "type": "problem", "answer": "C", "evidence": "Waves could break windows and flood the rooms below.", "keyPair": ["bad weather", "Waves"], "explain": "Đoạn C dùng 2 lần. Sóng (do bão) làm vỡ cửa, ngập phòng → vấn đề do thời tiết xấu." }
+          ]
+        },
+        {
+          "id": "m4-02",
+          "title": "Chewing gum",
+          "paragraphs": [
+            { "letter": "A", "text": "People have chewed natural gums for thousands of years. The ancient Maya chewed a substance called chicle, which comes from a tree in Central America. In North America, people chewed resin from spruce trees." },
+            { "letter": "B", "text": "Modern chewing gum became popular in the United States in the late 1800s. A businessman added sweet flavours to chicle and sold it in small packets. By 1920, Americans were buying millions of packets every year." },
+            { "letter": "C", "text": "Chewing gum can have some benefits. It helps produce saliva, which protects teeth after meals. Some studies suggest that chewing gum may also help people concentrate during simple tasks." },
+            { "letter": "D", "text": "However, used gum is a serious problem in cities. It sticks to pavements and is very expensive to remove. Singapore banned the sale of most chewing gum in 1992 to keep its streets clean." }
+          ],
+          "clues": [
+            { "text": "a way gum may help people focus", "type": "benefit", "answer": "C", "evidence": "Some studies suggest that chewing gum may also help people concentrate during simple tasks.", "keyPair": ["focus", "concentrate"], "explain": "“concentrate” = “focus”." },
+            { "text": "an example of a country that took action against gum", "type": "example", "answer": "D", "evidence": "Singapore banned the sale of most chewing gum in 1992 to keep its streets clean.", "keyPair": ["took action against gum", "banned the sale"], "explain": "Singapore cấm bán kẹo cao su → hành động chống kẹo cao su." },
+            { "text": "a description of early gums made from trees", "type": "description", "answer": "A", "evidence": "The ancient Maya chewed a substance called chicle, which comes from a tree in Central America.", "keyPair": ["made from trees", "comes from a tree"], "explain": "Kẹo thời xưa lấy từ cây: chicle, nhựa cây vân sam." },
+            { "text": "a method used to make gum more attractive to buyers", "type": "method", "answer": "B", "evidence": "A businessman added sweet flavours to chicle and sold it in small packets.", "keyPair": ["more attractive to buyers", "added sweet flavours"], "explain": "Thêm vị ngọt, đóng gói nhỏ → cách làm kẹo hấp dẫn hơn." },
+            { "text": "a problem with removing gum from streets", "type": "problem", "answer": "D", "evidence": "It sticks to pavements and is very expensive to remove.", "keyPair": ["removing gum", "expensive to remove"], "explain": "Đoạn D dùng 2 lần. “expensive to remove” = khó (tốn kém) để gỡ." }
+          ]
+        },
+        {
+          "id": "m4-03",
+          "title": "Vertical farms",
+          "paragraphs": [
+            { "letter": "A", "text": "A vertical farm grows plants on shelves stacked one above another inside a building. Instead of sunlight, the plants receive light from LED lamps. Instead of soil, their roots sit in water that contains nutrients." },
+            { "letter": "B", "text": "The main advantage is that food can be grown close to where people live. Vegetables do not need to travel hundreds of kilometres by lorry. As a result, they reach shops fresher and with less pollution from transport." },
+            { "letter": "C", "text": "Vertical farms also use far less water than normal farms. The water is collected and used again and again. One company in Japan says it uses only one percent of the water that a field farm needs." },
+            { "letter": "D", "text": "The biggest difficulty is the cost of electricity. The lamps must be on for up to eighteen hours a day. For this reason, most vertical farms grow only expensive salad leaves and herbs rather than wheat or rice." }
+          ],
+          "clues": [
+            { "text": "a reason why vertical farms do not grow cheap crops", "type": "reason", "answer": "D", "evidence": "For this reason, most vertical farms grow only expensive salad leaves and herbs rather than wheat or rice.", "keyPair": ["cheap crops", "wheat or rice"], "explain": "“For this reason” (vì tiền điện cao) → chỉ trồng rau đắt tiền, không trồng lúa mì, gạo (cây rẻ)." },
+            { "text": "a definition of a vertical farm", "type": "definition", "answer": "A", "evidence": "A vertical farm grows plants on shelves stacked one above another inside a building.", "keyPair": ["a definition of a vertical farm", "A vertical farm grows plants"], "explain": "Câu “A vertical farm grows…” giải thích nông trại thẳng đứng là gì → định nghĩa." },
+            { "text": "a comparison of water use with traditional farms", "type": "comparison", "answer": "C", "evidence": "One company in Japan says it uses only one percent of the water that a field farm needs.", "keyPair": ["traditional farms", "a field farm"], "explain": "1% lượng nước so với nông trại ngoài đồng → so sánh." },
+            { "text": "a benefit of growing food near cities", "type": "benefit", "answer": "B", "evidence": "As a result, they reach shops fresher and with less pollution from transport.", "keyPair": ["benefit", "fresher and with less pollution"], "explain": "Tươi hơn, ít ô nhiễm vận chuyển → lợi ích." },
+            { "text": "a description of how water is reused", "type": "method", "answer": "C", "evidence": "The water is collected and used again and again.", "keyPair": ["reused", "used again and again"], "explain": "Đoạn C dùng 2 lần. “used again and again” = tái sử dụng." }
+          ]
+        },
+        {
+          "id": "m4-04",
+          "title": "Animal migration",
+          "paragraphs": [
+            { "letter": "A", "text": "Every year, millions of animals make long journeys called migrations. Most of them travel to find food or to have their young in a safe place. The Arctic tern makes the longest journey of any bird, flying from the Arctic to the Antarctic and back." },
+            { "letter": "B", "text": "Scientists have long wondered how animals find their way. Some birds use the position of the sun and stars. Others can feel the Earth's magnetic field, almost like a natural compass." },
+            { "letter": "C", "text": "Young animals sometimes learn the route from older ones. Young geese, for example, follow their parents on their first journey south. Later, they can make the trip on their own." },
+            { "letter": "D", "text": "Migration is becoming harder for many species. New roads, fences and cities block the paths that animals have used for thousands of years. Climate change also means that food may not be ready when the animals arrive." }
+          ],
+          "clues": [
+            { "text": "an example of the longest migration", "type": "example", "answer": "A", "evidence": "The Arctic tern makes the longest journey of any bird, flying from the Arctic to the Antarctic and back.", "keyPair": ["longest migration", "the longest journey"], "explain": "“journey” = “migration”." },
+            { "text": "a method some animals use to find direction", "type": "method", "answer": "B", "evidence": "Others can feel the Earth's magnetic field, almost like a natural compass.", "keyPair": ["find direction", "like a natural compass"], "explain": "Cảm nhận từ trường như la bàn → cách tìm hướng." },
+            { "text": "a problem caused by human building", "type": "problem", "answer": "D", "evidence": "New roads, fences and cities block the paths that animals have used for thousands of years.", "keyPair": ["human building", "New roads, fences and cities"], "explain": "Đường, hàng rào, thành phố chặn đường di cư → vấn đề do xây dựng." },
+            { "text": "the goal of most migrations", "type": "goal", "answer": "A", "evidence": "Most of them travel to find food or to have their young in a safe place.", "keyPair": ["the goal", "to find food"], "explain": "Đoạn A dùng 2 lần. “travel to find food…” → mục đích của chuyến đi." },
+            { "text": "a description of how young birds learn a route", "type": "description", "answer": "C", "evidence": "Young geese, for example, follow their parents on their first journey south.", "keyPair": ["learn a route", "follow their parents"], "explain": "Ngỗng non theo bố mẹ lần đầu → học đường đi." }
+          ]
+        },
+        {
+          "id": "m4-05",
+          "title": "The four-day school week",
+          "paragraphs": [
+            { "letter": "A", "text": "In some rural parts of the United States, schools now open only four days a week. Students study for longer each day, so the total number of hours stays almost the same. More than a thousand schools have made this change since 2010." },
+            { "letter": "B", "text": "The main reason is money. Schools in small towns often have tight budgets, and closing for one day saves on heating, transport and cleaning. Some schools also hope that a shorter week will attract good teachers." },
+            { "letter": "C", "text": "Many families like the extra free day. Older students use it for part-time jobs or sports. However, working parents of young children must find someone to look after them on the fifth day." },
+            { "letter": "D", "text": "Research on test results is mixed. A study in one state found small falls in maths scores. Researchers say that how teachers use the longer days matters more than the number of days." }
+          ],
+          "clues": [
+            { "text": "a problem for some parents", "type": "problem", "answer": "C", "evidence": "However, working parents of young children must find someone to look after them on the fifth day.", "keyPair": ["parents", "working parents"], "explain": "Phải tìm người trông con ngày thứ năm → vấn đề của phụ huynh." },
+            { "text": "a reason why schools make the change", "type": "reason", "answer": "B", "evidence": "The main reason is money.", "keyPair": ["a reason why", "The main reason"], "explain": "Câu chủ đề đoạn B: lý do chính là tiền." },
+            { "text": "a goal of attracting staff", "type": "goal", "answer": "B", "evidence": "Some schools also hope that a shorter week will attract good teachers.", "keyPair": ["attracting staff", "attract good teachers"], "explain": "Đoạn B dùng 2 lần. “hope… will attract” → mục tiêu." },
+            { "text": "a description of how schools keep the same total hours", "type": "method", "answer": "A", "evidence": "Students study for longer each day, so the total number of hours stays almost the same.", "keyPair": ["the same total hours", "total number of hours stays almost the same"], "explain": "Học dài hơn mỗi ngày → tổng giờ gần như không đổi." },
+            { "text": "a comparison between the importance of teaching quality and school days", "type": "comparison", "answer": "D", "evidence": "Researchers say that how teachers use the longer days matters more than the number of days.", "keyPair": ["comparison", "matters more than"], "explain": "“matters more than” → so sánh." }
+          ]
+        },
+        {
+          "id": "m4-06",
+          "title": "Paper money",
+          "paragraphs": [
+            { "letter": "A", "text": "Before paper money, people paid with coins made of metal. Coins were heavy, which made it hard for traders to carry large amounts over long distances. Paper notes solved this problem." },
+            { "letter": "B", "text": "The first paper money appeared in China more than a thousand years ago. Merchants left their coins with a trusted shop and received a paper receipt. Later, the government began printing official notes." },
+            { "letter": "C", "text": "To stop people making fake notes, governments use special features. Modern notes contain tiny pictures that are hard to copy and threads that shine under certain lights. Some countries now print notes on plastic, which lasts longer than paper." },
+            { "letter": "D", "text": "Today, fewer people use cash. In Sweden, less than one in ten shop payments is made with notes and coins. Some experts worry that elderly people, who may not use bank cards, could be left behind." }
+          ],
+          "clues": [
+            { "text": "a reason why metal coins were difficult to use", "type": "reason", "answer": "A", "evidence": "Coins were heavy, which made it hard for traders to carry large amounts over long distances.", "keyPair": ["difficult to use", "hard for traders to carry"], "explain": "Tiền xu nặng → khó mang đi xa." },
+            { "text": "a method used to prevent copying", "type": "method", "answer": "C", "evidence": "Modern notes contain tiny pictures that are hard to copy and threads that shine under certain lights.", "keyPair": ["prevent copying", "hard to copy"], "explain": "Hình rất nhỏ khó sao chép, sợi chỉ phát sáng → cách chống làm giả." },
+            { "text": "a comparison between two materials for notes", "type": "comparison", "answer": "C", "evidence": "Some countries now print notes on plastic, which lasts longer than paper.", "keyPair": ["two materials", "plastic, which lasts longer than paper"], "explain": "Đoạn C dùng 2 lần. Nhựa bền hơn giấy → so sánh hai chất liệu." },
+            { "text": "an example of a country where cash is rarely used", "type": "example", "answer": "D", "evidence": "In Sweden, less than one in ten shop payments is made with notes and coins.", "keyPair": ["cash is rarely used", "less than one in ten shop payments"], "explain": "Thụy Điển: dưới 1/10 giao dịch dùng tiền mặt → ví dụ." },
+            { "text": "a description of how the first paper notes worked", "type": "description", "answer": "B", "evidence": "Merchants left their coins with a trusted shop and received a paper receipt.", "keyPair": ["how the first paper notes worked", "received a paper receipt"], "explain": "Gửi xu, nhận giấy biên nhận → cách tiền giấy đầu tiên hoạt động." }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "em": "🕵️",
+      "name": "Vụ án mini IELTS",
+      "goal": "5 đoạn, 5 manh mối như đề thật. Có bẫy “nhắc lướt” và 1 đoạn không dùng.",
+      "tip": "Bẫy “nhắc lướt”: một đoạn có nhắc đúng chủ đề trong 1 câu ngắn, nhưng không chứa loại thông tin được hỏi (lý do, ví dụ, so sánh…). Đừng chọn đoạn chỉ vì thấy từ quen; hãy kiểm tra câu bằng chứng có đúng loại thông tin không.",
+      "rounds": [
+        {
+          "id": "m5-01",
+          "title": "The return of the wolf",
+          "paragraphs": [
+            { "letter": "A", "text": "Wolves once lived across most of Europe. By the early twentieth century, however, hunters and farmers had killed almost all of them. In many countries, the last wolf was shot more than a hundred years ago." },
+            { "letter": "B", "text": "Since the 1970s, laws have protected wolves in most European countries. Forests have also grown back in areas where people have left the countryside for cities. As a result, wolves have slowly returned, and there are now around seventeen thousand in Europe." },
+            { "letter": "C", "text": "The return of the wolf has brought benefits to nature. In Yellowstone Park in the United States, wolves reduced the number of deer. With fewer deer eating young trees, forests along the rivers grew back." },
+            { "letter": "D", "text": "Farmers, however, are often angry. Wolves sometimes kill sheep, and in some regions hundreds of animals are lost each year. Governments usually pay farmers for each animal killed, but many say the payments are too slow." },
+            { "letter": "E", "text": "Some farmers have found ways to protect their animals. They keep sheep inside electric fences at night or use large guard dogs. In parts of Italy, these methods have reduced attacks by more than half." }
+          ],
+          "clues": [
+            { "text": "a reason why wolves have come back", "type": "reason", "answer": "B", "evidence": "Since the 1970s, laws have protected wolves in most European countries.", "keyPair": ["come back", "protected wolves"], "explain": "Luật bảo vệ và rừng mọc lại → sói quay về (“As a result”). Bẫy: đoạn A có chữ “wolves” nhưng nói về việc chúng biến mất." },
+            { "text": "an example of wolves changing the natural environment", "type": "example", "answer": "C", "evidence": "With fewer deer eating young trees, forests along the rivers grew back.", "keyPair": ["changing the natural environment", "forests along the rivers grew back"], "explain": "Ví dụ Yellowstone: ít hươu hơn → rừng ven sông mọc lại." },
+            { "text": "a method used to keep farm animals safe", "type": "method", "answer": "E", "evidence": "They keep sheep inside electric fences at night or use large guard dogs.", "keyPair": ["keep farm animals safe", "electric fences"], "explain": "Hàng rào điện, chó canh → cách bảo vệ cừu. Bẫy: đoạn D cũng nói cừu nhưng là vấn đề, không phải cách giải quyết." },
+            { "text": "a problem with the money given to farmers", "type": "problem", "answer": "D", "evidence": "Governments usually pay farmers for each animal killed, but many say the payments are too slow.", "keyPair": ["the money given to farmers", "the payments are too slow"], "explain": "Tiền bồi thường đến quá chậm → vấn đề." },
+            { "text": "a description of the present wolf population", "type": "description", "answer": "B", "evidence": "As a result, wolves have slowly returned, and there are now around seventeen thousand in Europe.", "keyPair": ["present wolf population", "now around seventeen thousand"], "explain": "Đoạn B dùng 2 lần; đoạn A không được dùng (nó chỉ kể sói bị giết hết ngày xưa)." }
+          ]
+        },
+        {
+          "id": "m5-02",
+          "title": "The science of laughter",
+          "paragraphs": [
+            { "letter": "A", "text": "Humans laugh about seventeen times a day on average. Most of this laughter is not caused by jokes at all. Instead, people laugh during ordinary conversations to show that they are friendly." },
+            { "letter": "B", "text": "Laughter is much older than language. Chimpanzees and rats make laughing sounds when they play, which suggests that laughter began millions of years ago. Scientists believe it first developed as a signal that rough play was not a real fight." },
+            { "letter": "C", "text": "Laughing has clear effects on the body. It increases heart rate for a short time and then relaxes the muscles. Some hospitals invite clowns to visit children, and doctors report that the children feel less pain afterwards." },
+            { "letter": "D", "text": "We are thirty times more likely to laugh when we are with other people than when we are alone. Laughter spreads easily, which is why television comedies once added recorded laughter. Hearing others laugh makes us laugh too." },
+            { "letter": "E", "text": "Not all cultures laugh at the same things. A joke that is funny in one country may be confusing or even rude in another. Translators of comedy films say jokes based on wordplay are the hardest to translate." }
+          ],
+          "clues": [
+            { "text": "a comparison between laughing alone and with others", "type": "comparison", "answer": "D", "evidence": "We are thirty times more likely to laugh when we are with other people than when we are alone.", "keyPair": ["alone and with others", "with other people than when we are alone"], "explain": "“thirty times more likely… than” → so sánh." },
+            { "text": "an example of laughter being used to help patients", "type": "example", "answer": "C", "evidence": "Some hospitals invite clowns to visit children, and doctors report that the children feel less pain afterwards.", "keyPair": ["help patients", "children feel less pain"], "explain": "Chú hề ở bệnh viện, trẻ bớt đau → ví dụ." },
+            { "text": "the original purpose of laughter", "type": "goal", "answer": "B", "evidence": "Scientists believe it first developed as a signal that rough play was not a real fight.", "keyPair": ["original purpose", "first developed as a signal"], "explain": "Tiếng cười ban đầu là tín hiệu “chỉ đùa thôi”. Bẫy: đoạn A nói cười để thân thiện, nhưng đó là ngày nay, không phải mục đích ban đầu." },
+            { "text": "a reason why people usually laugh in daily life", "type": "reason", "answer": "A", "evidence": "Instead, people laugh during ordinary conversations to show that they are friendly.", "keyPair": ["daily life", "ordinary conversations"], "explain": "Cười trong trò chuyện thường ngày “to show that they are friendly” → lý do. Đoạn E không được dùng (bẫy: có chữ “joke” nhưng nói về văn hóa)." },
+            { "text": "a reason why recorded laughter was used on TV", "type": "reason", "answer": "D", "evidence": "Laughter spreads easily, which is why television comedies once added recorded laughter.", "keyPair": ["recorded laughter", "added recorded laughter"], "explain": "Đoạn D dùng 2 lần. “which is why” → lý do." }
+          ]
+        },
+        {
+          "id": "m5-03",
+          "title": "Building with wood",
+          "paragraphs": [
+            { "letter": "A", "text": "For most of the twentieth century, tall buildings were made of steel and concrete. Wood was seen as a material for small houses only, partly because of the risk of fire." },
+            { "letter": "B", "text": "A new kind of wood has changed this. Engineers now glue thin layers of wood together, with each layer facing a different direction. The result, called cross-laminated timber, is strong enough to support buildings of more than twenty floors." },
+            { "letter": "C", "text": "Supporters say wooden buildings are better for the climate. Making concrete and steel produces large amounts of carbon dioxide, while trees take this gas out of the air as they grow. A wooden building therefore stores carbon instead of releasing it." },
+            { "letter": "D", "text": "Many people are still worried about fire. However, thick wooden beams burn slowly on the outside, and the black layer that forms protects the wood inside. In tests, some wooden beams stayed strong for longer than steel." },
+            { "letter": "E", "text": "Wooden towers are now being built in several countries. In Norway, an eighteen-storey building of flats and offices opened in 2019. Builders also say that work on site is faster and quieter, because large parts are made in factories." }
+          ],
+          "clues": [
+            { "text": "a description of how the new material is made", "type": "method", "answer": "B", "evidence": "Engineers now glue thin layers of wood together, with each layer facing a different direction.", "keyPair": ["how the new material is made", "glue thin layers of wood together"], "explain": "Dán các lớp gỗ mỏng theo hướng khác nhau → cách làm." },
+            { "text": "an example of a tall wooden building", "type": "example", "answer": "E", "evidence": "In Norway, an eighteen-storey building of flats and offices opened in 2019.", "keyPair": ["tall wooden building", "an eighteen-storey building"], "explain": "Tòa 18 tầng ở Na Uy → ví dụ. Bẫy: đoạn B nói “more than twenty floors” nhưng là khả năng, không phải tòa nhà cụ thể." },
+            { "text": "a comparison of how wood and steel behave in a fire", "type": "comparison", "answer": "D", "evidence": "In tests, some wooden beams stayed strong for longer than steel.", "keyPair": ["wood and steel", "longer than steel"], "explain": "“for longer than steel” → so sánh trong đám cháy. Bẫy: đoạn A nhắc lướt “risk of fire” nhưng không so sánh." },
+            { "text": "a benefit for the environment", "type": "benefit", "answer": "C", "evidence": "A wooden building therefore stores carbon instead of releasing it.", "keyPair": ["environment", "stores carbon"], "explain": "Giữ carbon thay vì thải ra → tốt cho môi trường." },
+            { "text": "an advantage during construction", "type": "benefit", "answer": "E", "evidence": "Builders also say that work on site is faster and quieter, because large parts are made in factories.", "keyPair": ["during construction", "work on site is faster and quieter"], "explain": "Đoạn E dùng 2 lần; đoạn A không được dùng." }
+          ]
+        },
+        {
+          "id": "m5-04",
+          "title": "The bicycle-sharing boom",
+          "paragraphs": [
+            { "letter": "A", "text": "The first public bike scheme began in Amsterdam in 1965, when a group painted fifty bicycles white and left them on the streets for anyone to use. Within a month, most had been stolen or thrown into canals." },
+            { "letter": "B", "text": "Modern schemes solved this problem with technology. Bikes are locked to docking stations or have smart locks, and users pay with an app. Because every user must register, stolen bikes can often be traced." },
+            { "letter": "C", "text": "By 2020, there were more than two thousand bike-sharing schemes around the world. In Paris, the Vélib' system has over twenty thousand bikes. Many cities hope these schemes will reduce traffic and pollution." },
+            { "letter": "D", "text": "Some schemes have faced difficulties. In several Chinese cities, companies flooded the streets with millions of bikes, and broken bikes piled up on pavements. Officials had to set limits on the number of bikes each company could offer." },
+            { "letter": "E", "text": "Research shows that bike-sharing users are often people who would otherwise walk or take the bus, rather than drive. To get drivers out of their cars, experts say cities must also build safe cycle lanes." }
+          ],
+          "clues": [
+            { "text": "a method used to stop bikes being stolen", "type": "method", "answer": "B", "evidence": "Bikes are locked to docking stations or have smart locks, and users pay with an app.", "keyPair": ["stop bikes being stolen", "smart locks"], "explain": "Khóa ở trạm, khóa thông minh → cách chống trộm. Bẫy: đoạn A nhắc “stolen” nhưng chỉ kể chuyện bị mất, không có cách chống." },
+            { "text": "an example of a problem caused by too many bikes", "type": "problem", "answer": "D", "evidence": "In several Chinese cities, companies flooded the streets with millions of bikes, and broken bikes piled up on pavements.", "keyPair": ["too many bikes", "millions of bikes"], "explain": "Hàng triệu xe, xe hỏng chất đống → vấn đề do quá nhiều xe." },
+            { "text": "an example of a large scheme in one city", "type": "example", "answer": "C", "evidence": "In Paris, the Vélib' system has over twenty thousand bikes.", "keyPair": ["a large scheme", "over twenty thousand bikes"], "explain": "Paris có hơn 20.000 xe → ví dụ hệ thống lớn. Đoạn C dùng 2 lần; đoạn A không được dùng." },
+            { "text": "the aims of cities that introduce bike sharing", "type": "goal", "answer": "C", "evidence": "Many cities hope these schemes will reduce traffic and pollution.", "keyPair": ["aims", "hope these schemes will reduce traffic"], "explain": "“hope… will reduce” → mục tiêu của thành phố." },
+            { "text": "a reason why bike sharing may not reduce car use", "type": "reason", "answer": "E", "evidence": "Research shows that bike-sharing users are often people who would otherwise walk or take the bus, rather than drive.", "keyPair": ["may not reduce car use", "rather than drive"], "explain": "Người dùng vốn đi bộ, đi buýt chứ không lái xe → không giảm ô tô." }
+          ]
+        },
+        {
+          "id": "m5-05",
+          "title": "Why we yawn",
+          "paragraphs": [
+            { "letter": "A", "text": "Almost all animals with a backbone yawn, from fish to birds to people. A human yawn usually lasts about six seconds. Babies begin to yawn even before they are born." },
+            { "letter": "B", "text": "For many years, people believed that we yawn because our bodies need more oxygen. However, when scientists gave people air with extra oxygen, they yawned just as often. This old idea is now rejected by most researchers." },
+            { "letter": "C", "text": "A newer theory says that yawning cools the brain. When we yawn, cool air enters the mouth and blood flow to the head increases. In one study, people yawned less in summer, when the outside air was too warm to cool them." },
+            { "letter": "D", "text": "Yawning is famously contagious. Seeing, hearing or even reading about a yawn can make us yawn. Interestingly, we catch yawns more easily from family and friends than from strangers." },
+            { "letter": "E", "text": "Some researchers think contagious yawning is linked to empathy, the ability to understand how others feel. Children under four rarely catch yawns, perhaps because this ability is still developing." }
+          ],
+          "clues": [
+            { "text": "an example of yawning before birth", "type": "example", "answer": "A", "evidence": "Babies begin to yawn even before they are born.", "keyPair": ["before birth", "even before they are born"], "explain": "Em bé ngáp từ trước khi sinh → ví dụ. Đoạn B không được dùng (nó nói về giả thuyết oxy cũ)." },
+            { "text": "a comparison between people we know and people we do not know", "type": "comparison", "answer": "D", "evidence": "Interestingly, we catch yawns more easily from family and friends than from strangers.", "keyPair": ["people we do not know", "strangers"], "explain": "“more easily… than from strangers” → so sánh." },
+            { "text": "an example of evidence for the cooling theory", "type": "example", "answer": "C", "evidence": "In one study, people yawned less in summer, when the outside air was too warm to cool them.", "keyPair": ["evidence", "In one study"], "explain": "Nghiên cứu mùa hè là bằng chứng cho giả thuyết làm mát não." },
+            { "text": "a possible reason why young children rarely catch yawns", "type": "reason", "answer": "E", "evidence": "Children under four rarely catch yawns, perhaps because this ability is still developing.", "keyPair": ["young children", "Children under four"], "explain": "“perhaps because” → lý do có thể. Bẫy: đoạn A nhắc em bé ngáp, nhưng không nói chuyện “lây” ngáp." },
+            { "text": "a description of what happens in the body during a yawn", "type": "description", "answer": "C", "evidence": "When we yawn, cool air enters the mouth and blood flow to the head increases.", "keyPair": ["what happens in the body", "blood flow to the head increases"], "explain": "Đoạn C dùng 2 lần." }
+          ]
+        },
+        {
+          "id": "m5-06",
+          "title": "Night trains",
+          "paragraphs": [
+            { "letter": "A", "text": "In the 1960s and 1970s, night trains with beds connected many European cities. As cheap flights became popular in the 1990s and 2000s, many of these services were cancelled." },
+            { "letter": "B", "text": "Night trains are now making a comeback. Austria's national railway has launched new routes to cities such as Paris, Brussels and Rome. Several new private companies have also started services." },
+            { "letter": "C", "text": "One reason is concern about the environment. A train journey produces far less carbon dioxide than the same journey by plane. Some travellers now choose trains even when flying is faster." },
+            { "letter": "D", "text": "Passengers also like arriving in the city centre in the morning without losing a day. On a night train, the travel time becomes sleeping time, and there is no need to pay for a hotel." },
+            { "letter": "E", "text": "Running night trains is not easy. Each country has its own rules and train equipment, so crossing borders can be complicated. Tickets are also often more expensive than flights, because a sleeping carriage carries fewer passengers than a normal one." }
+          ],
+          "clues": [
+            { "text": "a reason why tickets cost a lot", "type": "reason", "answer": "E", "evidence": "Tickets are also often more expensive than flights, because a sleeping carriage carries fewer passengers than a normal one.", "keyPair": ["tickets cost a lot", "more expensive than flights"], "explain": "Toa giường nằm chở ít khách → vé đắt. Bẫy: đoạn A nhắc “cheap flights” nhưng đó là giá vé máy bay." },
+            { "text": "an example of a company starting new routes", "type": "example", "answer": "B", "evidence": "Austria's national railway has launched new routes to cities such as Paris, Brussels and Rome.", "keyPair": ["starting new routes", "launched new routes"], "explain": "Đường sắt Áo mở tuyến mới → ví dụ." },
+            { "text": "a comparison of the pollution caused by two kinds of transport", "type": "comparison", "answer": "C", "evidence": "A train journey produces far less carbon dioxide than the same journey by plane.", "keyPair": ["pollution", "far less carbon dioxide"], "explain": "Tàu thải ít CO₂ hơn máy bay → so sánh." },
+            { "text": "a reason why many night trains stopped running", "type": "reason", "answer": "A", "evidence": "As cheap flights became popular in the 1990s and 2000s, many of these services were cancelled.", "keyPair": ["stopped running", "services were cancelled"], "explain": "Vé máy bay rẻ phổ biến → nhiều tuyến tàu đêm bị hủy. Đoạn D không được dùng." },
+            { "text": "a problem with international journeys", "type": "problem", "answer": "E", "evidence": "Each country has its own rules and train equipment, so crossing borders can be complicated.", "keyPair": ["international journeys", "crossing borders"], "explain": "Đoạn E dùng 2 lần. Qua biên giới phức tạp → vấn đề." }
+          ]
+        }
+      ]
+    }
   ]
 }

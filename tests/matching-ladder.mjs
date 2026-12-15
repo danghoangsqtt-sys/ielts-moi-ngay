@@ -23,9 +23,25 @@ test('28A.2 Dữ liệu hợp lệ: mọi câu bằng chứng nằm trọn trong
   eq(validateLadder(DATA), [], 'lỗi dữ liệu');
 });
 
-test('28A.2 Nấc 1–3 mỗi nấc 6 màn (18 màn), nấc 4–5 đánh dấu "Sắp có"', () => {
-  for (const lv of [1, 2, 3]) eq(DATA.levels.find((l) => l.level === lv).rounds.length, 6, `nấc ${lv}`);
-  for (const lv of [4, 5]) ok(DATA.levels.find((l) => l.level === lv).soon, `nấc ${lv} soon`);
+test('28A.2 / 29E.1 Đủ 5 nấc, mỗi nấc 6 màn (30 màn), không còn nấc "Sắp có"', () => {
+  for (const lv of [1, 2, 3, 4, 5]) eq(DATA.levels.find((l) => l.level === lv).rounds.length, 6, `nấc ${lv}`);
+  ok(DATA.levels.every((l) => !l.soon), 'không còn soon');
+});
+
+test('29E.2 Nấc 4: 4 đoạn 5 manh mối, có đoạn dùng 2 lần · Nấc 5: 5 đoạn 5 manh mối, 1 đoạn không dùng, đoạn bỏ trống thay đổi', () => {
+  const count = (r) => r.paragraphs.map((p) => r.clues.filter((c) => c.answer === p.letter).length);
+  for (const r of DATA.levels[3].rounds) {
+    eq([r.paragraphs.length, r.clues.length], [4, 5], r.id);
+    ok(count(r).includes(2), `${r.id}: có đoạn dùng 2 lần`);
+  }
+  const unused = new Set();
+  for (const r of DATA.levels[4].rounds) {
+    eq([r.paragraphs.length, r.clues.length], [5, 5], r.id);
+    const c = count(r);
+    eq(c.filter((n) => n === 0).length, 1, `${r.id}: đúng 1 đoạn không dùng`);
+    unused.add(r.paragraphs[c.indexOf(0)].letter);
+  }
+  ok(unused.size >= 3, 'đoạn không dùng không cố định 1 chữ');
 });
 
 test('28A.2 Đúng cấu trúc từng nấc: nấc 1–2 một đoạn, nấc 3 hai đoạn A/B dùng cả hai chữ', () => {

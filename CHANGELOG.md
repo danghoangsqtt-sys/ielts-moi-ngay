@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 2.7.0 · 2026-12-15
+
+- 🧩 Matching từ gốc đủ 5 nấc: **Nấc 4 Bốn căn phòng** (4 đoạn, 5 manh mối, có đoạn dùng 2 lần) và **Nấc 5 Vụ án mini IELTS** (5 đoạn như đề thật, bẫy “nhắc lướt”, 1 đoạn không dùng và đoạn đó thay đổi qua từng màn).
+- 📖 Đọc từ gốc · Chặng 5 nay có trang riêng: vào luyện 5 nấc (giữ nguyên tiến độ cũ) + 🎓 thi chặng 6 đoạn, 7 câu “Which paragraph contains…? NB You may use any letter more than once”.
+- `ielts-v165`.
+
 ## 2.6.0 · 2026-12-15
 
 - 📖 Đọc từ gốc · **Chặng 4 True / False / Not Given** đủ 18 màn: chỉ True/False (bẫy trái nghĩa, “not / never”, đổi số, all ↔ some) → thêm Not Given (bẫy “trùng chữ nhưng bài không nói”, lời nhắc riêng khi chọn FALSE cho câu bài im lặng) → kiểu IELTS 2 đoạn 5 câu.

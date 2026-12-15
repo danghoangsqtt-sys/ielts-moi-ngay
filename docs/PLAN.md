@@ -177,7 +177,8 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - ✅ 29B xong ở v2.4.0 (`ielts-v162`): bộ máy bước chung cho mọi dạng (chọn từ danh sách dùng chung, loại trừ, chọn nhiều, thi chặng nhiều dạng) + 18 màn Matching Headings + thi chặng 5 đoạn 7 tiêu đề; `tests/read-path-stages.mjs`.
 - ✅ 29C xong ở v2.5.0 (`ielts-v163`): 18 màn Matching Features (động từ tường thuật → 3 người + câu bằng chứng → 4 người/tổ chức kiểu IELTS) + thi chặng 5 người 7 câu.
 - ✅ 29D xong ở v2.6.0 (`ielts-v164`): 18 màn TFNG (True/False với bẫy trái nghĩa, số liệu, all↔some → thêm Not Given có lời nhắc “im lặng không phải nói ngược” → kiểu IELTS 2 đoạn 5 câu) + thi chặng 5 câu TFNG + 2 câu Yes/No/Not Given.
-- [ ] 29E (v2.7.0): Chặng 5 Matching Information nấc 4–5 + thi chặng.
+- ✅ 29E xong ở v2.7.0 (`ielts-v165`): Matching từ gốc đủ 5 nấc (nấc 4 Bốn căn phòng, nấc 5 Vụ án mini IELTS có bẫy nhắc lướt và đoạn không dùng) + thi chặng 6 đoạn 7 câu; trang chặng 5 trong Đọc từ gốc.
+- [ ] 29F (v2.8.0): Chặng 6 Multiple Choice (1 đáp án).
 
 ## Rủi ro
 | Rủi ro | Cách giảm |

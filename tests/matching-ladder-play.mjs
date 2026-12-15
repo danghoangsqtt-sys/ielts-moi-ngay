@@ -91,9 +91,9 @@ try {
   // Bỏ hướng dẫn mở đầu nếu có, vào Luyện tập → Đọc → Matching từ gốc
   await cdp.eval(`(async () => { __btn('Bỏ qua')?.click(); await __w(400); [...document.querySelectorAll('.tabs button, nav button')].find((b) => b.innerText.includes('Luyện tập'))?.click(); await __w(600); __btn('Đọc')?.click(); await __w(600); return true; })()`);
   assert(await cdp.eval(`!!document.querySelector('#mlEntry')`), 'Mục Đọc có thẻ 📖 Đọc từ gốc');
-  await cdp.eval(`(async () => { document.querySelector('#mlEntry').click(); await __w(900); document.querySelector('[data-stage="matchinfo"]').click(); await __w(800); return true; })()`);
+  await cdp.eval(`(async () => { document.querySelector('#mlEntry').click(); await __w(900); document.querySelector('[data-stage="matchinfo"]').click(); await __w(800); document.querySelector('.rp-ladder').click(); await __w(800); return true; })()`);
   const hub = await cdp.eval(`({ rounds: document.querySelectorAll('[data-r]').length, soon: document.querySelectorAll('.ml-level.soon').length })`);
-  assert(hub.rounds === 18 && hub.soon === 2, `bản đồ có 18 màn và 2 nấc "Sắp có" (nhận ${JSON.stringify(hub)})`);
+  assert(hub.rounds === 30 && hub.soon === 0, `bản đồ có 30 màn, không còn nấc "Sắp có" (nhận ${JSON.stringify(hub)})`);
 
   const gold0 = await cdp.eval(`__meta('wallet').then((w) => w?.gold || 0)`);
   // Nấc 2: chọn sai loại manh mối 1 lần → manh mối đầu chỉ còn 2★

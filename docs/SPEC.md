@@ -407,7 +407,7 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 
 ### 4.49 🧩 Matching từ gốc + Tra từ chạm-là-hiện (v2.2.0)
 - **Vị trí**: Luyện tập → 📖 Đọc → thẻ `🧩 Matching từ gốc` ở đầu danh sách (`js/match-ladder.js`, lõi thuần `js/match-core.js`, dữ liệu tự soạn `data/reading/matching-ladder.json`).
-- **Lộ trình 5 nấc** (nấc 4–5 hiện "Sắp có", Phase 28B): Nấc 1 *Săn từ khóa* (chạm từ đồng nghĩa trong 1 câu) · Nấc 2 *Câu bằng chứng* (chọn loại manh mối trong 9 loại: lý do, ví dụ, so sánh, định nghĩa, lợi ích, mô tả, cách làm, mục tiêu, vấn đề; rồi chạm câu bằng chứng) · Nấc 3 *Hai căn phòng* (chọn đoạn A/B rồi chạm câu bằng chứng). Mỗi nấc 6 màn, mở tự do; nấc sau có nhãn "Nên làm trước" khi nấc trước chưa xong một nửa.
+- **Lộ trình 5 nấc** (nấc 4–5 có từ v2.7.0, mục 4.54): Nấc 1 *Săn từ khóa* (chạm từ đồng nghĩa trong 1 câu) · Nấc 2 *Câu bằng chứng* (chọn loại manh mối trong 9 loại: lý do, ví dụ, so sánh, định nghĩa, lợi ích, mô tả, cách làm, mục tiêu, vấn đề; rồi chạm câu bằng chứng) · Nấc 3 *Hai căn phòng* (chọn đoạn A/B rồi chạm câu bằng chứng). Mỗi nấc 6 màn, mở tự do; nấc sau có nhãn "Nên làm trước" khi nấc trước chưa xong một nửa.
 - **Chấm sao** mỗi manh mối tối đa 3★: đúng bước đầu ngay lần đầu (nấc 1 tự có), đúng bằng chứng ngay lần đầu, không dùng gợi ý. Sai thì làm lại đến khi đúng; lời giải tiếng Việt trích câu bằng chứng và cặp "từ trong manh mối ↔ cách nói lại trong bài".
 - **Thưởng** chỉ khi xong cả màn: lần đầu `6 + 6×tỉ lệ sao` EXP Đọc (`rea`) và `5 + 5×tỉ lệ sao` vàng; làm lại 3 EXP + 2 vàng. Cộng `log.reading` và `totals.games`. Bỏ dở không cộng gì. Tiến độ ở `meta.matchLadder = { done: { [roundId]: { stars, max, plays, at } } }` (giữ số sao cao nhất).
 - **Tra từ chạm-là-hiện** (`js/tap-lookup.js`): trong màn chơi bật `🔍 Tra từ` để chạm từ trong bài; từ trong manh mối và lời giải luôn chạm tra được. Thẻ nổi có nghĩa Việt, IPA, loại từ, câu ví dụ, nút 🔊 và `🔖 Lưu vào thẻ ôn` (bài "Matching · Nấc N"). Tra bằng `lookupWord` trong `js/dict.js`: thử các dạng gốc (studies → study, watched → watch…), kho offline → `meta.dictCache` → mạng. Tôn trọng khóa từ điển khi đấu PvP. Tra và lưu **không cộng EXP / vàng**.
@@ -437,6 +437,10 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Dữ liệu `data/reading/path/tfng.json`; mỗi màn có `options` dùng chung (`True/False` ở nấc 1, `True/False/Not Given` từ nấc 2), bước `choose` với `@options`.
 - Câu True/False có 2 bước (chọn → chạm câu bằng chứng); câu Not Given chỉ 1 bước, lời giải vẫn trích câu cùng chủ đề để chỉ ra bài “im lặng” về chi tiết được hỏi. Lựa chọn sai có `why` giải thích (vd chọn False cho câu Not Given).
 - 🎓 Thi chặng: bài 4 đoạn, phần 1 năm câu TRUE/FALSE/NOT GIVEN, phần 2 hai câu YES/NO/NOT GIVEN (đoạn cuối là ý kiến tác giả “In my view”). Ô thả xuống, đạt từ 5/7.
+
+### 4.54 📖 Chặng 5 Matching Information nấc 4–5 + thi chặng (v2.7.0)
+- `data/reading/matching-ladder.json` thêm 12 màn: Nấc 4 *Bốn căn phòng* (4 đoạn A–D, 5 manh mối, ít nhất 1 đoạn chứa 2 manh mối) · Nấc 5 *Vụ án mini IELTS* (5 đoạn A–E, 5 manh mối, đúng 1 đoạn không dùng và chữ của đoạn đó đổi qua các màn; mỗi màn có bẫy “nhắc lướt”: đoạn có chữ trùng chủ đề nhưng không chứa loại thông tin được hỏi). Chơi bằng bộ máy cũ của mục 4.49 (chọn đoạn → chạm câu bằng chứng).
+- Trang chặng 5 trong Đọc từ gốc: thẻ “Matching từ gốc · 5 nấc” (đếm từ `meta.matchLadder`, không chuyển, không xoá) + thẻ 🎓 Thi chặng từ `data/reading/path/matchinfo-exam.json` (6 đoạn, 7 câu, ô thả xuống A–F, đạt từ 5/7, ghi `meta.readPath.passed.matchinfo`). Nút quay lại của Matching từ gốc trở về trang chặng 5.
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
