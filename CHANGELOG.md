@@ -8,6 +8,7 @@ Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở 
 - Mỗi chặng: ôn nhanh quy tắc, khung câu liên quan và biểu đồ mẫu, rồi trắc nghiệm, ráp câu và tự viết 1 câu (chấm ngay: thiếu cụm nào, viết hoa, dấu chấm, overview không có số; có câu mẫu để so).
 - Câu sai được làm lại ở cuối chặng thay vì mất lượt; sao tính theo số câu đúng ngay lần đầu. Chặng sau mở khi xong chặng trước. Sổ tay 20 khung câu kèm ví dụ và nghĩa.
 - EXP Viết và vàng chỉ cộng khi xong chặng (lần đầu thưởng đủ, làm lại thưởng nhỏ). Band 4–5: tab Viết của Unit Task 1 có nút mở lộ trình này.
+- Sửa (1.98.1): nút "Gửi tệp qua Zalo" không mở bảng chia sẻ trên Android. Tệp chuyển máy đổi sang .txt (Chrome chặn chia sẻ .json), thử lại không kèm chữ, vẫn lỗi thì tự tải tệp về. Máy nhận đọc cả .txt và .json.
 
 ## 1.99.0 · 2026-12-15
 

@@ -13,6 +13,7 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 ## Đã xong
 - [x] v2.0.0 Lộ trình Writing Task 1 từng bậc (`js/write-t1path.js`): 9 chặng 4 bậc Band 2 → 7, ôn nhanh + trắc nghiệm + ráp câu + tự viết 1 câu (chấm ngay), sổ tay 20 khung câu, nút mở từ tab Viết của Band 4–5.
 - [x] v1.99.0 Từ vựng từ bài viết của người học: 48 từ bài "Children's lives in the past" thành nhóm chặng "📝 Từ trong bài viết của bạn" ở Unit 2 (học trước, ngữ cảnh là câu trong bài viết) và 48 thẻ ưu tiên `pri: 3` trong Ôn tập hằng ngày.
+- [x] v1.98.1 Sửa: nút "Gửi tệp qua Zalo" không mở bảng chia sẻ trên Android. Tệp chuyển máy đổi sang .txt (Chrome chặn chia sẻ .json), thử lại không kèm chữ, vẫn lỗi thì tự tải tệp về. Máy nhận đọc cả .txt và .json.
 - [x] v1.98.0 Từ vựng Band 4–5 gắn với Đọc · Nghe · Viết · Ngữ pháp: thêm bước 🧩 Từ loại & 📖 Ngữ cảnh (câu thật trong Unit + đọc lại cả đoạn), tô từ vựng Unit trong bài Đọc/Nghe/ví dụ Ngữ pháp (chạm xem nghĩa & từ loại), đếm từ Unit đã dùng ở tab Viết.
 - [x] v1.97.0 Từ vựng Band 4–5 thành lộ trình có dẫn dắt (`js/b45-vocab-path.js`): chặng ~7 từ, 4 bước Làm quen → Nhận diện → Nhớ lại → Dùng trong câu, câu sai lặp lại, kết quả từng chặng (sao, mức nắm từ ●●●), thẻ "Việc tiếp theo" ở trang Band 4–5.
 - [x] v1.96.0 Bộ từ bài đọc "Cork" được ưu tiên ôn tập: `pri: 2` học trước mọi thẻ mới khác (`importLesson` hỗ trợ trường `pri`).
