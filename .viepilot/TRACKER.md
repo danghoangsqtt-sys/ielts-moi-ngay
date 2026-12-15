@@ -1,10 +1,11 @@
 # IELTS Mỗi Ngày - Tracker
 
 ## Current State
-- **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 30A — 🎧 Nghe từ gốc + Chặng 1 Numbers & Spelling (`v3.1.0` · `ielts-v169` · Done, chờ người học thử và cho phép đẩy main)
-- **Current Task**: Phase 30B: Chặng 2 Form Completion
-- **Last Activity**: 2026-12-15 · Phase 30A xong: lộ trình 🎧 Nghe từ gốc (7 chặng, chỉ chặng 1 mở), máy đọc hội thoại 2 giọng, 3 chế độ lời bài (hiện / hiện sau khi trả lời / ẩn như đề thật), Chặng 1 Numbers & Spelling 12 màn + thi chặng (nghe tối đa 2 lần).
+- **Milestone**: Lộ trình kỹ năng "từ gốc" (Đọc · Nghe · Viết) · v2.2 → v3.x
+- **Current Phase**: Phase 32 — 🧹 Dọn nợ sau audit (`v3.2.1` · `ielts-v172` · Done trên `feat/world3d`, chờ người học cho phép gộp vào main)
+- **Current Task**: Phase 30B: 🎧 Chặng 2 Form Completion (`v3.3.0`)
+- **Last Activity**: 2026-12-15 · v3.2.0 Viết từng bậc đủ 7 dạng Task 1 + 5 dạng Task 2; v3.2.1 sửa Practice Test Band 4–5, test lỗi thời (BUG-17), siết API (ENH-16), số thật (ENH-17), xoá mã thừa (ENH-18)
+- **Main**: `49488a3` (v3.1.1, đã triển khai Vercel). `feat/world3d` đi trước main với v3.2.0–v3.2.1.
 
 ## Progress Overview
 ```
@@ -43,26 +44,33 @@ Phase 29E: Chặng 5 Matching Info 4–5  [██████████] 100% 
 Phase 29F: Chặng 6 Multiple Choice    [██████████] 100% (4/4 tasks · v2.8.0)
 Phase 29G: Chặng 7 Các dạng còn lại   [██████████] 100% (3/3 tasks · v2.9.0)
 Phase 29H: Chặng 8 Thi thử            [██████████] 100% (4/4 tasks · v3.0.0)
-Phase 30A: Nghe từ gốc + Số & đánh vần [██████████] 100% (5/5 tasks · v3.1.0)
+Phase 30A: Nghe từ gốc + Số & đánh vần [██████████] 100% (5/5 tasks · v3.1.0–3.1.1)
+Phase 30B–G: Nghe từ gốc chặng 2–7    [░░░░░░░░░░] 0%   (0/19 tasks · v3.3.0 → v3.8.0)
+Phase 31: Viết từng bậc đủ dạng       [██████████] 100% (4/4 tasks · v3.2.0)
+Phase 32: Dọn nợ sau audit            [██████████] 100% (6/6 tasks · v3.2.1)
 ─────────────────────────────────────────────────────
-Overall (46 tasks):                      [██████████] 100%
+Overall (đã lên kế hoạch):               [█████████░] còn Phase 25B, 25C, 26C, 30B–30G
 ```
 
 ## Version Info
 
 ### Current Version
 ```
-1.92.0 (service worker ielts-v146, ASSET_CACHE ielts-assets-v10, BAND45_AUDIO_CACHE ielts-b45-audio-v1, schema v7)
+3.2.1 (service worker ielts-v172; APP_VERSION trong js/balance.js; package.json 3.2.1)
 ```
 
 ### Version History
 | Version | Date | Milestone | Notes |
 |---------|------|-----------|-------|
 | 1.0–1.3 | 12/2026 | Phase 0 | Xem docs/PLAN.md mục "Đã xong" |
+| 2.2.0–3.0.0 | 2026-12-15 | Phase 28A–29H | Matching từ gốc, 📖 Đọc từ gốc 8 chặng |
+| 3.1.0–3.1.1 | 2026-12-15 | Phase 30A | 🎧 Nghe từ gốc chặng 1; đã lên main 49488a3 |
+| 3.2.0 | 2026-12-15 | Phase 31 | Viết từng bậc: Task 1 đủ 7 dạng, Task 2 từng bậc 5 dạng |
+| 3.2.1 | 2026-12-15 | Phase 32 | Sửa Practice Test Band 4–5; BUG-17, ENH-15–18 |
 
 ### Next Version
 ```
-Chờ người học thử nghiệm khóa Ôn Tập Trung Band 4–5 (10 Units) trên feat/world3d và xác nhận trước khi đẩy lên main (Vercel auto-deploy).
+3.3.0: 🎧 Nghe từ gốc · Chặng 2 Form Completion. Trước đó: người học cho phép gộp feat/world3d (v3.2.0–3.2.1) vào main (Vercel tự triển khai).
 ```
 
 ## Decision Log

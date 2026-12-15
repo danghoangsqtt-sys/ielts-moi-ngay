@@ -1,61 +1,117 @@
-// Lộ trình Writing Task 1 từng bậc (v2.0.0): 9 chặng · 4 bậc Band 2 → 7.
+// Lộ trình Writing từng bậc (v3.2.0): dùng chung cho Task 1 (15 chặng · đủ 7 dạng biểu đồ) và Task 2 (9 chặng · đủ 5 dạng đề).
 // Mỗi chặng: Ôn nhanh (quy tắc + khung câu) → trắc nghiệm, ráp câu, tự viết 1 câu → kết quả.
 // Câu sai được làm lại ở cuối chặng (không mất lượt); sao tính theo số câu đúng ngay lần đầu.
-// Chặng sau mở khi xong chặng trước. Tiến độ ở meta `writeT1Path` = { done: { [chặng]: sao } }.
+// Chặng sau mở khi xong chặng trước. Tiến độ ở meta `writeT1Path` / `writeT2Path` = { done: { [chặng]: sao } }.
+// Chặng mới chỉ nối thêm vào cuối mảng steps, nên tiến độ cũ (theo số thứ tự) giữ nguyên, không cần migration.
 import { esc, shuffle, norm, wordsOf, haptic } from './utils.js';
 import { getMeta, updateMeta } from './db.js';
 
-let DATA = null;
-async function loadData() {
-  if (DATA) return DATA;
-  const r = await fetch('./data/writing/task1-path.json');
-  if (!r.ok) throw new Error('Không tải được Lộ trình Task 1.');
-  DATA = await r.json();
-  return DATA;
+const PATHS = {
+  t1: { file: './data/writing/task1-path.json', meta: 'writeT1Path', data: null, active: null, book: false },
+  t2: { file: './data/writing/task2-path.json', meta: 'writeT2Path', data: null, active: null, book: false },
+};
+let cur = PATHS.t1;
+
+async function loadData(P) {
+  if (P.data) return P.data;
+  const r = await fetch(P.file);
+  if (!r.ok) throw new Error('Không tải được dữ liệu lộ trình Viết.');
+  P.data = await r.json();
+  return P.data;
 }
 
-let active = null;
-let ui = { book: false };
-export function resetT1Path() { active = null; }
+export function resetT1Path() { PATHS.t1.active = null; }
+export function resetT2Path() { PATHS.t2.active = null; }
 
 const isOpen = (done, i) => i === 0 || (done[i - 1] || 0) > 0;
 const starsStr = (n) => '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n));
 const nextIdx = (data, done) => data.steps.findIndex((_, i) => !(done[i] > 0));
 
-export async function viewT1Path(el, ctx) {
+export function viewT1Path(el, ctx) { return viewPath(PATHS.t1, el, ctx); }
+export function viewT2Path(el, ctx) { return viewPath(PATHS.t2, el, ctx); }
+
+async function viewPath(P, el, ctx) {
+  cur = P;
   let data;
   try {
-    data = await loadData();
+    data = await loadData(P);
   } catch (e) {
     el.innerHTML = `<div class="callout red"><div class="ci">⚠️</div><div class="grow small">${esc(e.message)}</div></div>`;
     return;
   }
-  const prog = (await getMeta('writeT1Path', null)) || { done: {} };
-  if (active) return renderSession(el, data, active, ctx);
+  const prog = (await getMeta(P.meta, null)) || { done: {} };
+  if (P.active) return renderSession(el, data, P.active, ctx);
   renderHub(el, data, prog, ctx);
 }
 
-/* ---------- Biểu đồ mẫu (số giả định) ---------- */
+/* ---------- Biểu đồ mẫu (số giả định, tự vẽ) ---------- */
+// Các kiểu: bar, line, pie, table, process, map, mixed (ghép 2 kiểu), prompt (đề Task 2).
+const COLS = ['#2383e2', '#d44c47', '#448361', '#cb912f', '#9065b0', '#787774'];
 function chartHTML(data, key) {
-  const ch = data.charts[key];
+  const ch = data.charts?.[key];
   if (!ch) return '';
+  if (ch.type === 'prompt') {
+    return `<div class="t2-prompt"><div class="t2-pk">${esc(ch.kind || 'Đề Task 2')}</div>${esc(ch.text)}</div>`;
+  }
+  return `<figure class="t1-chart" aria-label="${esc(ch.title)}"><figcaption>${esc(ch.title)}</figcaption>${drawChart(ch)}</figure>`;
+}
+
+function drawChart(ch) {
   if (ch.type === 'bar') {
     const mx = Math.max(...ch.rows.map((r) => r[1]));
-    return `<figure class="t1-chart" aria-label="${esc(ch.title)}">
-      <figcaption>${esc(ch.title)}</figcaption>
-      ${ch.rows.map(([n, v]) => `<div class="t1-bar"><span class="t1-bn">${esc(n)}</span><span class="t1-bt"><i class="${v === mx ? 't1-max' : ''}" style="width:${(v / mx) * 100}%">${v}%</i></span></div>`).join('')}
-    </figure>`;
+    const u = ch.unit ?? '%';
+    return ch.rows.map(([n, v]) => `<div class="t1-bar"><span class="t1-bn">${esc(n)}</span><span class="t1-bt"><i class="${v === mx ? 't1-max' : ''}" style="width:${(v / mx) * 100}%">${v}${esc(u)}</i></span></div>`).join('');
   }
-  const W = 350, H = 150, x = (i) => 34 + i * 56, y = (v) => 130 - v * 1.4;
-  const cols = ['#2383e2', '#d44c47', '#448361'];
-  return `<figure class="t1-chart" aria-label="${esc(ch.title)}">
-    <figcaption>${esc(ch.title)}</figcaption>
-    <svg viewBox="0 0 ${W} ${H + 14}" role="img">
+  if (ch.type === 'line') {
+    const W = 350, H = 150, x = (i) => 34 + i * 56, y = (v) => 130 - v * 1.4;
+    return `<svg viewBox="0 0 ${W} ${H + 14}" role="img">
       ${[0, 40, 80].map((t) => `<line x1="28" x2="${W - 84}" y1="${y(t)}" y2="${y(t)}" stroke="rgba(55,53,47,.12)"/><text x="24" y="${y(t) + 4}" font-size="10" text-anchor="end" fill="rgba(55,53,47,.55)">${t}</text>`).join('')}
       ${ch.years.map((yr, i) => `<text x="${x(i)}" y="${H + 8}" font-size="10" text-anchor="middle" fill="rgba(55,53,47,.55)">${yr}</text>`).join('')}
-      ${ch.series.map(([n, vals], k) => `<polyline fill="none" stroke="${cols[k]}" stroke-width="2.5" points="${vals.map((v, i) => `${x(i)},${y(v)}`).join(' ')}"/><text x="${x(4) + 6}" y="${y(vals[4]) + 4}" font-size="11" font-weight="600" fill="${cols[k]}">${esc(n)}</text>`).join('')}
-    </svg>
-  </figure>`;
+      ${ch.series.map(([n, vals], k) => `<polyline fill="none" stroke="${COLS[k]}" stroke-width="2.5" points="${vals.map((v, i) => `${x(i)},${y(v)}`).join(' ')}"/><text x="${x(vals.length - 1) + 6}" y="${y(vals[vals.length - 1]) + 4}" font-size="11" font-weight="600" fill="${COLS[k]}">${esc(n)}</text>`).join('')}
+    </svg>`;
+  }
+  if (ch.type === 'pie') {
+    // Một hoặc hai hình tròn (vd. 2 năm) cạnh nhau, chú thích chung bên dưới.
+    const pies = ch.pies || [{ label: '', rows: ch.rows }];
+    const names = pies[0].rows.map((r) => r[0]);
+    const one = (pie) => {
+      const tot = pie.rows.reduce((t, r) => t + r[1], 0) || 1;
+      let ang = -Math.PI / 2;
+      const segs = pie.rows.map(([, v], k) => {
+        const a0 = ang, a1 = ang + (v / tot) * Math.PI * 2; ang = a1;
+        const big = a1 - a0 > Math.PI ? 1 : 0;
+        const P = (a, r = 52) => `${(60 + r * Math.cos(a)).toFixed(1)},${(60 + r * Math.sin(a)).toFixed(1)}`;
+        const mid = (a0 + a1) / 2;
+        const [lx, ly] = P(mid, 34).split(',');
+        return `<path d="M60,60 L${P(a0)} A52,52 0 ${big} 1 ${P(a1)} Z" fill="${COLS[k % COLS.length]}" stroke="#fff" stroke-width="1.5"/>${v >= 6 ? `<text x="${lx}" y="${+ly + 4}" font-size="10" font-weight="600" text-anchor="middle" fill="#fff">${v}%</text>` : ''}`;
+      }).join('');
+      return `<div class="t1-pie"><svg viewBox="0 0 120 120" role="img">${segs}</svg>${pie.label ? `<div class="small muted center">${esc(pie.label)}</div>` : ''}</div>`;
+    };
+    return `<div class="t1-pies">${pies.map(one).join('')}</div>
+      <div class="t1-legend">${names.map((n, k) => `<span><i style="background:${COLS[k % COLS.length]}"></i>${esc(n)}</span>`).join('')}</div>`;
+  }
+  if (ch.type === 'table') {
+    return `<div class="t1-tbl-wrap"><table class="t1-tbl"><thead><tr>${ch.head.map((h) => `<th>${esc(String(h))}</th>`).join('')}</tr></thead>
+      <tbody>${ch.rows.map((r) => `<tr>${r.map((c, j) => (j ? `<td>${esc(String(c))}</td>` : `<th>${esc(String(c))}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+  if (ch.type === 'process') {
+    return `<ol class="t1-proc">${ch.steps.map((st, k) => `<li><span class="t1-pn">${k + 1}</span><span><b>${esc(st[0])}</b>${st[1] ? `<span class="muted small"> · ${esc(st[1])}</span>` : ''}</span></li>`).join('')}</ol>`;
+  }
+  if (ch.type === 'map') {
+    // Hai bản đồ ô lưới cùng khung: mỗi địa điểm là [cột, hàng, rộng, cao, tên, loại].
+    const one = (m) => `<div class="t1-map"><div class="small muted center" style="margin-bottom:2px">${esc(m.label)}</div>
+      <svg viewBox="0 0 160 132" role="img"><rect x="1" y="1" width="158" height="118" rx="6" fill="#f7f6f3" stroke="rgba(55,53,47,.2)"/>
+      ${(m.places || []).map(([c, r, w, h, name, kind]) => {
+        const fill = { road: '#e3e2e0', water: '#d3e5ef', green: '#dbeddb', new: '#fdecc8' }[kind] || '#ffffff';
+        return `<rect x="${4 + c * 19}" y="${4 + r * 14.5}" width="${w * 19 - 2}" height="${h * 14.5 - 2}" rx="3" fill="${fill}" stroke="rgba(55,53,47,.35)"/><text x="${4 + c * 19 + (w * 19 - 2) / 2}" y="${4 + r * 14.5 + (h * 14.5 - 2) / 2 + 3}" font-size="7.5" text-anchor="middle" fill="#37352f">${esc(name)}</text>`;
+      }).join('')}
+      ${m.n !== false ? '<text x="156" y="130" font-size="9" font-weight="700" text-anchor="end" fill="rgba(55,53,47,.6)">↑ N (Bắc)</text>' : ''}</svg></div>`;
+    return `<div class="t1-maps">${ch.maps.map(one).join('')}</div>`;
+  }
+  if (ch.type === 'mixed') {
+    return ch.parts.map((part) => `<div class="t1-part"><div class="small muted" style="margin:6px 0 4px">${esc(part.title || '')}</div>${drawChart(part)}</div>`).join('');
+  }
+  return '';
 }
 
 const frameById = (data, id) => {
@@ -73,13 +129,13 @@ function renderHub(el, data, prog, ctx) {
   const nx = nextIdx(data, done);
   const cta = nx >= 0
     ? `<button class="btn primary block vp-cta" id="t1Go" data-i="${nx}"><span>▶ ${passed ? 'Học tiếp' : 'Bắt đầu'} Chặng ${nx + 1}: ${esc(data.steps[nx].t)}</span><small>${data.steps[nx].qs.length} câu · khoảng 5–7 phút</small></button>`
-    : `<div class="callout blue" style="margin:10px 0 0"><div class="ci">🏔️</div><div class="grow small">Bạn đã đi hết 9 chặng! Làm lại chặng chưa đủ 3 sao, rồi sang <b>🧱 Từng bước</b> hoặc <b>Task 1 (≥150 từ)</b> để viết cả bài.</div></div>`;
+    : `<div class="callout blue" style="margin:10px 0 0"><div class="ci">🏔️</div><div class="grow small">Bạn đã đi hết ${n} chặng! ${data.endMsg || ''}</div></div>`;
 
   el.innerHTML = `
   <div class="card vp-head">
     <div class="row" style="gap:8px;align-items:flex-start">
       <div class="grow">
-        <b style="font-size:.98rem">📊 ${esc(data.title)}</b>
+        <b style="font-size:.98rem">${data.em || '📊'} ${esc(data.title)}</b>
         <div class="muted small">${esc(data.subtitle)}. Mỗi chặng: ôn nhanh quy tắc → luyện câu → tự viết 1 câu.</div>
       </div>
       <span class="tag ${passed >= n ? 'green' : 'blue'}" style="flex:none">${passed}/${n} chặng</span>
@@ -109,16 +165,16 @@ function renderHub(el, data, prog, ctx) {
     </div>`).join('')}
 
   <div class="card" style="margin-top:14px">
-    <button class="btn block" id="t1Book" aria-expanded="${ui.book}">📒 Sổ tay 20 khung câu Task 1 ${ui.book ? '▴' : '▾'}</button>
-    ${ui.book ? `<div class="muted small" style="margin:8px 0 4px">Chạm từng khung để xem ví dụ và nghĩa. Học xong bậc dưới rồi mới sang bậc trên.</div>
+    <button class="btn block" id="t1Book" aria-expanded="${cur.book}">📒 ${esc(data.bookTitle || 'Sổ tay khung câu')} ${cur.book ? '▴' : '▾'}</button>
+    ${cur.book ? `<div class="muted small" style="margin:8px 0 4px">Chạm từng khung để xem ví dụ và nghĩa. Học xong bậc dưới rồi mới sang bậc trên.</div>
       ${data.frames.map((g) => `<div class="vp-grp" style="margin-top:10px">${esc(g.tier)}</div>${g.items.map(frameHTML).join('')}`).join('')}` : ''}
   </div>
   <div class="muted small" style="margin:10px 2px">${esc(data.note)}</div>`;
 
-  const start = (i) => { if (!isOpen(done, i)) return; active = newSession(data, i, done); renderSession(el, data, active, ctx); window.scrollTo(0, 0); };
+  const start = (i) => { if (!isOpen(done, i)) return; cur.active = newSession(data, i, done); renderSession(el, data, cur.active, ctx); window.scrollTo(0, 0); };
   el.querySelector('#t1Go')?.addEventListener('click', (e) => start(+e.currentTarget.dataset.i));
   el.querySelectorAll('.vp-node[data-i]').forEach((b) => { b.onclick = () => start(+b.dataset.i); });
-  el.querySelector('#t1Book').onclick = () => { ui.book = !ui.book; renderHub(el, data, prog, ctx); };
+  el.querySelector('#t1Book').onclick = () => { cur.book = !cur.book; renderHub(el, data, prog, ctx); };
 }
 
 /* ---------- Một chặng ---------- */
@@ -134,7 +190,7 @@ function newSession(data, i, done) {
 function topBar(S, extra = '') {
   return `<div class="row" style="gap:8px;margin-bottom:8px">
     <button class="btn" id="t1Exit">← Lộ trình</button><span class="grow"></span>${extra}
-    <span class="tag blue">Chặng ${S.i + 1}/9</span>
+    <span class="tag blue">Chặng ${S.i + 1}/${cur.data.steps.length}</span>
   </div>`;
 }
 
@@ -144,7 +200,7 @@ function renderSession(el, data, S, ctx) {
   return renderQ(el, data, S, ctx);
 }
 
-function exit(el, ctx) { active = null; viewT1Path(el, ctx); window.scrollTo(0, 0); }
+function exit(el, ctx) { cur.active = null; viewPath(cur, el, ctx); window.scrollTo(0, 0); }
 
 function renderLearn(el, data, S, ctx) {
   const s = S.step;
@@ -157,7 +213,7 @@ function renderLearn(el, data, S, ctx) {
     <ul class="t1-learn">${s.learn.map((x) => `<li>${x}</li>`).join('')}</ul>
   </div>
   ${s.frames?.length ? `<div class="card"><div class="muted small" style="margin-bottom:6px">📒 Khung câu dùng trong chặng này (chạm để xem ví dụ)</div>${s.frames.map((id) => frameById(data, id)).filter(Boolean).map(frameHTML).join('')}</div>` : ''}
-  ${charts.length ? `<div class="card"><div class="muted small" style="margin-bottom:6px">📊 Biểu đồ dùng trong chặng (số giả định)</div>${charts.map((c) => chartHTML(data, c)).join('')}</div>` : ''}
+  ${charts.length ? `<div class="card"><div class="muted small" style="margin-bottom:6px">${esc(data.chartsLabel || '📊 Biểu đồ dùng trong chặng (số giả định)')}</div>${charts.map((c) => chartHTML(data, c)).join('')}</div>` : ''}
   <button class="btn primary block" id="t1Begin" style="margin-top:4px">Bắt đầu luyện · ${s.qs.length} câu</button>`;
   el.querySelector('#t1Exit').onclick = () => exit(el, ctx);
   el.querySelector('#t1Begin').onclick = () => { S.phase = 'quiz'; renderSession(el, data, S, ctx); window.scrollTo(0, 0); };
@@ -244,8 +300,9 @@ function bindBuild(el, data, S, ctx, Q) {
   };
 }
 
-// Chấm câu tự viết: đủ các cụm bắt buộc, viết hoa đầu câu, có dấu chấm cuối, overview không có số
-export function checkWrite(text, Q) {
+// Chấm câu tự viết: đủ các cụm bắt buộc, viết hoa đầu câu, có dấu chấm cuối, overview không có số.
+// past: lộ trình Task 1 (số liệu năm đã qua → nhắc thì quá khứ), trừ câu có Q.present (quy trình, bản đồ tương lai).
+export function checkWrite(text, Q, { past = true } = {}) {
   const t = String(text || '').trim();
   const nt = ` ${norm(t)} `;
   const miss = (Q.need || []).filter((k) => !nt.includes(` ${norm(k)} `));
@@ -254,7 +311,7 @@ export function checkWrite(text, Q) {
   if (Q.noNum && /\d/.test(t)) tips.push('Overview không ghi con số.');
   if (!/^[A-Z]/.test(t)) tips.push('Viết hoa chữ cái đầu câu.');
   if (!/[.!]$/.test(t)) tips.push('Kết thúc câu bằng dấu chấm.');
-  if (/\b(is|are)\b/i.test(t) && !/\bwas\b|\bwere\b|accounted|rose|fell|went|ranked|came|made/i.test(t)) tips.push('Số liệu năm đã qua → dùng thì quá khứ (was/were…).');
+  if (past && !Q.present && /\b(is|are)\b/i.test(t) && !/\bwas\b|\bwere\b|accounted|rose|fell|went|ranked|came|made/i.test(t)) tips.push('Số liệu năm đã qua → dùng thì quá khứ (was/were…).');
   return { ok: !miss.length && !tips.length, miss, tips };
 }
 
@@ -269,7 +326,7 @@ function bindWrite(el, data, S, ctx, Q) {
     return okMsg;
   };
   el.querySelector('#t1Check').onclick = () => {
-    const r = checkWrite(ta.value, Q);
+    const r = checkWrite(ta.value, Q, { past: !!data.past });
     if (r.ok) {
       const html = reveal(`${tries ? 'Bạn đã sửa đúng. ' : ''}Câu của bạn đạt yêu cầu. Câu mẫu để so sánh: <b>${esc(Q.model)}</b>`);
       // Sửa đúng sau khi được nhắc vẫn báo đúng (đã tính là chưa đúng ngay lần đầu ở lần kiểm tra trước)
@@ -292,7 +349,7 @@ async function finish(el, data, S, ctx) {
   const stars = S.miss === 0 ? 3 : S.miss <= 2 ? 2 : 1;
   S.stars = stars;
   let first = false;
-  await updateMeta('writeT1Path', (p) => {
+  await updateMeta(cur.meta, (p) => {
     const done = { ...(p?.done || {}) };
     first = !(done[S.i] > 0);
     if (stars > (done[S.i] || 0)) done[S.i] = stars;
@@ -323,9 +380,9 @@ function renderDone(el, data, S, ctx) {
   el.querySelector('#t1Exit').onclick = () => exit(el, ctx);
   el.querySelector('#t1Back').onclick = () => exit(el, ctx);
   const restart = async (i) => {
-    const prog = (await getMeta('writeT1Path', null)) || { done: {} };
-    active = newSession(data, i, prog.done || {});
-    renderSession(el, data, active, ctx);
+    const prog = (await getMeta(cur.meta, null)) || { done: {} };
+    cur.active = newSession(data, i, prog.done || {});
+    renderSession(el, data, cur.active, ctx);
     window.scrollTo(0, 0);
   };
   el.querySelector('#t1NextStep')?.addEventListener('click', () => restart(S.i + 1));

@@ -111,8 +111,9 @@ try {
   // tường thành chặn, chỉ qua được ở cổng
   await c.eval(`${R}.__tp(-9, -60.6)`); await sleep(200);
   await c.eval(`(() => { const r = ${R}; const D2 = r.__dbg; let p = { x: -9, z: -60.6 }; })()`);
-  const wallHold = await c.eval(`(async () => { const r = ${R}; for (let i = 0; i < 20; i++) { const p = r.__info().P; r.__tp(p.x, p.z - 0.25); await new Promise((q) => setTimeout(q, 40)); } return r.__info().P.z; })()`);
-  check(wallHold > -62.5, 'Tường Thành Cổ chặn lối, phải đi qua cổng', `z=${wallHold}`);
+  // mỗi bước chờ 2 khung hình để va chạm kịp đẩy lại (máy chậm thì 40 ms cố định dồn nhiều bước, nhảy qua tường)
+  const wallHold = await c.eval(`(async () => { const r = ${R}; for (let i = 0; i < 20; i++) { const p = r.__info().P; r.__tp(p.x, p.z - 0.25); await new Promise((q) => requestAnimationFrame(() => requestAnimationFrame(q))); } return r.__info().P.z; })()`);
+  check(wallHold > -62.5, 'Tường Thành Cổ chặn lối, phải đi qua cổng', `z=${wallHold} ` + JSON.stringify(await c.eval(`(() => { const col = ${R}.__dbg.col(); return { boxes: col.boxes.filter((b) => b.minZ < -61 && b.maxZ > -63 && b.minX < -8 && b.maxX > -10).length, total: col.boxes.length, adv: !!${R}.__dbg.adv.colliders(), P: ${R}.__info().P }; })()`)));
   await c.eval(`${R}.__tp(0.5, -96)`); await sleep(900);
   const z2 = await c.eval(`document.querySelector('#wZone')?.textContent || ''`);
   check(z2.includes('Đền Bóng Tối'), 'Vào được Đền Bóng Tối', z2);

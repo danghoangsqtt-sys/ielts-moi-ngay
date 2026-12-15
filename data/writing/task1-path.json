@@ -1,22 +1,31 @@
 {
   "version": 1,
   "title": "Lộ trình Writing Task 1 từng bậc",
-  "subtitle": "9 chặng · 4 bậc từ Band 2 lên Band 7 · mỗi chặng 5–7 phút",
+  "subtitle": "15 chặng · 5 bậc từ Band 2 lên Band 7 · đủ 7 dạng biểu đồ · mỗi chặng 5–7 phút",
   "note": "Số liệu trong biểu đồ là số giả định để luyện tập.",
   "charts": {
     "A": { "type": "bar", "title": "Chi tiêu của một gia đình năm 2020 (%)", "rows": [["Housing", 40], ["Food", 20], ["Transport", 20], ["Entertainment", 12], ["Clothing", 8]] },
     "C": { "type": "bar", "title": "Hoạt động ngoại khóa của học sinh năm 2023 (%)", "rows": [["Football", 40], ["Music", 20], ["Art", 15], ["Drama", 15], ["Chess", 10]] },
-    "B": { "type": "line", "title": "Số người chơi 3 môn thể thao 2000–2020 (nghìn người)", "years": [2000, 2005, 2010, 2015, 2020], "series": [["Gym", [20, 35, 50, 65, 80]], ["Swimming", [60, 55, 45, 40, 30]], ["Cycling", [30, 45, 35, 50, 40]]] }
+    "B": { "type": "line", "title": "Số người chơi 3 môn thể thao 2000–2020 (nghìn người)", "years": [2000, 2005, 2010, 2015, 2020], "series": [["Gym", [20, 35, 50, 65, 80]], ["Swimming", [60, 55, 45, 40, 30]], ["Cycling", [30, 45, 35, 50, 40]]] },
+    "D": { "type": "pie", "title": "Cách học sinh một trường đến lớp, 2010 và 2020 (%)", "pies": [{ "label": "2010", "rows": [["Walking", 45], ["Bus", 25], ["Bicycle", 20], ["Car", 10]] }, { "label": "2020", "rows": [["Walking", 20], ["Bus", 30], ["Bicycle", 15], ["Car", 35]] }] },
+    "E": { "type": "table", "title": "Số khách tham quan 3 bảo tàng của một thành phố (nghìn lượt)", "head": ["Museum", "2000", "2010", "2020"], "rows": [["Science", 120, 180, 250], ["History", 200, 170, 150], ["Art", 90, 95, 100]] },
+    "F": { "type": "process", "title": "Quy trình làm giấy tái chế (6 bước)", "steps": [["Collect old paper", "thu gom giấy cũ"], ["Sort by type", "phân loại"], ["Wash with water", "rửa bằng nước"], ["Mix into pulp", "nghiền thành bột"], ["Press and dry", "ép và sấy khô"], ["Cut into sheets", "cắt thành tờ"]] },
+    "G": { "type": "map", "title": "Một ngôi làng năm 2000 và hiện nay", "maps": [{ "label": "2000", "places": [[0, 0, 8, 1, "Main road", "road"], [0, 1, 3, 3, "Farmland", "green"], [3, 1, 2, 2, "School", ""], [5, 1, 3, 3, "Forest", "green"], [0, 4, 4, 3, "Lake", "water"], [4, 4, 4, 3, "Houses", ""]] }, { "label": "Now", "places": [[0, 0, 8, 1, "Main road", "road"], [0, 1, 3, 3, "Car park", "new"], [3, 1, 2, 2, "School", ""], [5, 1, 3, 3, "Forest", "green"], [0, 4, 4, 3, "Lake", "water"], [4, 4, 2, 3, "Houses", ""], [6, 4, 2, 3, "Shops", "new"]] }] },
+    "H": { "type": "mixed", "title": "Một thị trấn năm 2020: số người dùng thư viện và lý do đến thư viện", "parts": [{ "type": "bar", "title": "Số người dùng mỗi tháng (nghìn)", "unit": "k", "rows": [["Jan", 8], ["Apr", 6], ["Jul", 4], ["Oct", 9]] }, { "type": "pie", "title": "Lý do đến thư viện (%)", "rows": [["Borrow books", 50], ["Study", 30], ["Use computers", 15], ["Other", 5]] }] }
   },
   "tiers": [
     { "num": 1, "title": "Bậc 1 · Band 2 → 4", "desc": "Câu đơn giản, đúng ngữ pháp nền", "steps": [0, 1] },
     { "num": 2, "title": "Bậc 2 · Band 4 → 5", "desc": "Nâng cấp từ học thuật, so sánh đúng", "steps": [2, 3] },
     { "num": 3, "title": "Bậc 3 · Band 5 → 6", "desc": "Viết đủ 4 đoạn: mở bài, overview, thân bài", "steps": [4, 5, 6] },
-    { "num": 4, "title": "Bậc 4 · Band 6 → 7", "desc": "Câu tự nhiên, đa dạng, sửa câu gượng", "steps": [7, 8] }
+    { "num": 4, "title": "Bậc 4 · Band 6 → 7", "desc": "Câu tự nhiên, đa dạng, sửa câu gượng", "steps": [7, 8] },
+    { "num": 5, "title": "Bậc 5 · Đủ 7 dạng biểu đồ", "desc": "Tròn, bảng, quy trình, bản đồ, kết hợp", "steps": [9, 10, 11, 12, 13, 14] }
   ],
   "steps": [
     {
-      "t": "was, were, the", "d": "Ngữ pháp nền", "em": "🧱", "frames": [1, 2, 3, 4],
+      "t": "was, were, the",
+      "d": "Ngữ pháp nền",
+      "em": "🧱",
+      "frames": [1, 2, 3, 4],
       "learn": ["Năm đã qua → thì quá khứ.", "1 thứ → <b>was</b>. 2 thứ trở lên → <b>were</b>.", "highest / lowest luôn có <b>the</b> đứng trước.", "<b>at + số</b> = ở mức ...: Housing was the highest, <b>at 40%</b>."],
       "qs": [
         { "c": "A", "q": "Housing ___ the highest, at 40%.", "o": ["was", "were", "is being"], "a": 0, "w": "1 thứ (housing) → was." },
@@ -30,7 +39,10 @@
       ]
     },
     {
-      "t": "5 câu đơn giản", "d": "Ráp câu từng mảnh", "em": "🧩", "frames": [1, 2, 3, 4, 5],
+      "t": "5 câu đơn giản",
+      "d": "Ráp câu từng mảnh",
+      "em": "🧩",
+      "frames": [1, 2, 3, 4, 5],
       "learn": ["Một con số: Spending on housing <b>was</b> 40%. (Chi tiêu cho nhà ở là 40%.)", "Cao nhất: Housing was <b>the highest</b>, at 40%.", "Cao hơn: Housing was <b>higher than</b> food.", "Bằng nhau: Food and transport were <b>the same</b>, at 20%.", "Tăng: The number of gym users <b>went up from</b> 20,000 <b>to</b> 80,000."],
       "qs": [
         { "c": "A", "k": "build", "q": "Chi tiêu cho nhà ở là 40%.", "p": ["Spending on housing", "was", "40%."] },
@@ -44,7 +56,10 @@
       ]
     },
     {
-      "t": "Nâng cấp câu", "d": "Từ học thuật hơn", "em": "⬆️", "frames": [6, 9],
+      "t": "Nâng cấp câu",
+      "d": "Từ học thuật hơn",
+      "em": "⬆️",
+      "frames": [6, 9],
       "learn": ["was 40% → <b>accounted for</b> 40% (chiếm 40%)", "the highest → <b>the largest proportion</b> (phần lớn nhất)", "were the same → accounted for <b>the same proportion</b>, at 20% <b>each</b>", "went up → <b>rose / increased</b>. went down → <b>fell / decreased</b>", "slightly = một chút. much = nhiều."],
       "qs": [
         { "c": "A", "q": "Nâng cấp \"Spending on housing was 40%.\"", "o": ["Housing accounted for 40% of total spending.", "Housing accounted 40% spending.", "Housing was accounted 40%."], "a": 0, "w": "accounted <b>for</b> + số + of ... = chiếm bao nhiêu phần của ..." },
@@ -60,7 +75,10 @@
       ]
     },
     {
-      "t": "Mẹo that of", "d": "So sánh cho đúng", "em": "⚖️", "frames": [7, 8],
+      "t": "Mẹo that of",
+      "d": "So sánh cho đúng",
+      "em": "⚖️",
+      "frames": [7, 8],
       "learn": ["Câu <b>bắt đầu bằng</b> The percentage of / The figure for / The number of → sau than phải có <b>that of</b>.", "Câu bắt đầu bằng <b>tên</b> (Housing, Food) → không cần that of.", "that of = \"con số của\". So với 2 thứ trở lên → <b>those of</b>."],
       "qs": [
         { "q": "The figure for housing was higher than ___ food.", "o": ["that of", "(bỏ trống)", "those of"], "a": 0, "w": "Câu bắt đầu bằng The figure for → cần that of." },
@@ -73,7 +91,10 @@
       ]
     },
     {
-      "t": "Mở bài và overview", "d": "Đoạn 1 và đoạn 2", "em": "🗺️", "frames": [10],
+      "t": "Mở bài và overview",
+      "d": "Đoạn 1 và đoạn 2",
+      "em": "🗺️",
+      "frames": [10],
       "learn": ["Bài có 4 đoạn: <b>mở bài → overview → thân bài 1 → thân bài 2</b>.", "Mở bài: chép lại đề, đổi <b>shows → illustrates</b>, <b>in 2020 → in the year 2020</b>.", "Overview: Overall, A was the largest ..., <b>while</b> B was the smallest.", "Overview <b>không có con số</b>."],
       "qs": [
         { "q": "Thứ tự 4 đoạn đúng:", "o": ["Mở bài → Overview → Thân bài 1 → Thân bài 2", "Overview → Mở bài → Thân bài 1 → Thân bài 2", "Thân bài 1 → Thân bài 2 → Mở bài → Overview"], "a": 0, "w": "Mở bài, overview, rồi 2 đoạn thân bài." },
@@ -87,7 +108,10 @@
       ]
     },
     {
-      "t": "Thân bài", "d": "followed by, respectively, gấp lần", "em": "📐", "frames": [11, 12, 13],
+      "t": "Thân bài",
+      "d": "followed by, respectively, gấp lần",
+      "em": "📐",
+      "frames": [11, 12, 13],
       "learn": ["<b>followed by</b> = theo sau là: A ranked first, at 40%, followed by B, at 20%.", "<b>respectively</b> = lần lượt: A and B made up 12% and 8% respectively.", "Gấp lần: The figure for A was <b>twice / three times as high as</b> that of B.", "Một nửa: The figure for B was <b>half</b> that of A."],
       "qs": [
         { "c": "A", "q": "Housing ranked first, at 40%, ___ food, at 20%.", "o": ["followed by", "following to", "follow by"], "a": 0, "w": "followed by = theo sau là." },
@@ -101,7 +125,10 @@
       ]
     },
     {
-      "t": "Chart tăng giảm", "d": "Tăng, giảm có tốc độ", "em": "📈", "frames": [14],
+      "t": "Chart tăng giảm",
+      "d": "Tăng, giảm có tốc độ",
+      "em": "📈",
+      "frames": [14],
       "learn": ["tăng đều: <b>rose steadily</b> · tăng mạnh: <b>rose sharply</b>", "giảm dần: <b>fell gradually</b> · giảm mạnh: <b>fell sharply</b>", "lên xuống: <b>fluctuated</b> · giữ nguyên: <b>remained stable</b>", "from 20,000 in 2000 to 80,000 in 2020"],
       "qs": [
         { "c": "B", "q": "Gym tăng đều từ 20 lên 80:", "o": ["rose steadily", "fell steadily", "fluctuated"], "a": 0, "w": "Tăng đều → rose steadily." },
@@ -114,7 +141,10 @@
       ]
     },
     {
-      "t": "Câu band 7", "d": "Tự nhiên và đa dạng", "em": "🌟", "frames": [15, 16, 17, 19, 20],
+      "t": "Câu band 7",
+      "d": "Tự nhiên và đa dạng",
+      "em": "🌟",
+      "frames": [15, 16, 17, 19, 20],
       "learn": ["<b>by far</b> = bỏ xa: Housing was by far the largest expense.", "Gộp câu bằng <b>which</b>: Housing accounted for 40%, which was twice the figure for food.", "Phân số: 20% = <b>one fifth</b>, 25% = <b>a quarter</b>, 50% = <b>half</b>.", "Danh từ: There was <b>a steady rise</b> in ...", "Vượt qua: A <b>overtook</b> B in 2010."],
       "qs": [
         { "c": "A", "q": "Câu nào nghe band 7 hơn?", "o": ["Housing was by far the largest expense.", "Housing was very very big.", "Housing was the most largest."], "a": 0, "w": "by far nhấn mạnh khoảng cách, tự nhiên và chính xác." },
@@ -128,7 +158,10 @@
       ]
     },
     {
-      "t": "Trùm cuối: sửa câu gượng", "d": "Câu tự nhiên khi đi thi", "em": "🏔️", "frames": [18, 13, 12],
+      "t": "Trùm cuối: sửa câu gượng",
+      "d": "Câu tự nhiên khi đi thi",
+      "em": "🏔️",
+      "frames": [18, 13, 12],
       "learn": ["The last place was seen by X → <b>X came last / X had the lowest figure</b>", "The third position belonged to X → <b>X ranked third</b>", "double in comparison with → <b>twice as high as</b>", "relatively → <b>respectively</b>", "Overview không có số."],
       "qs": [
         { "c": "A", "q": "Câu gượng: \"The last place was seen by clothing.\" Nên viết:", "o": ["Clothing came last, at 8%.", "Clothing was seen the last place.", "The last was clothing seen."], "a": 0, "w": "came last / had the lowest figure là cách nói tự nhiên." },
@@ -142,36 +175,131 @@
         { "q": "Bài Task 1 cần ít nhất bao nhiêu từ?", "o": ["150", "250", "100"], "a": 0, "w": "Task 1: ít nhất 150 từ (250 là Task 2)." },
         { "c": "C", "k": "write", "q": "Sửa câu gượng: \"The last place was seen by chess.\" Viết lại cho tự nhiên (cờ vua 10%).", "need": ["chess", "came last"], "model": "Chess came last, at 10%." }
       ]
+    },
+    {
+      "t": "Nhận dạng 7 dạng",
+      "d": "Biết đề thuộc dạng nào",
+      "em": "🧭",
+      "frames": [21, 22],
+      "learn": ["Task 1 có <b>7 dạng</b>: line (đường), bar (cột), pie (tròn), table (bảng), mixed (kết hợp), process (quy trình), map (bản đồ).", "Có <b>năm</b> hoặc thời gian → nói về <b>thay đổi</b> (tăng, giảm). Không có thời gian → <b>so sánh</b> (lớn nhất, nhỏ nhất).", "Năm đã qua → <b>quá khứ</b>. Quy trình → <b>hiện tại bị động</b> (is washed). Bản đồ tương lai → <b>will be built</b>.", "Process và map <b>không có số</b>: overview nói số bước / thay đổi lớn nhất."],
+      "qs": [
+        { "c": "D", "q": "Đây là dạng biểu đồ nào?", "o": ["Pie chart (biểu đồ tròn)", "Line graph (biểu đồ đường)", "Table (bảng)"], "a": 0, "w": "Hình tròn chia phần = pie chart, nói về tỉ lệ phần trăm." },
+        { "c": "E", "q": "Đây là dạng nào?", "o": ["Table (bảng)", "Bar chart", "Map"], "a": 0, "w": "Hàng và cột chứa số = table." },
+        { "c": "F", "q": "Đây là dạng nào?", "o": ["Process (quy trình)", "Map (bản đồ)", "Pie chart"], "a": 0, "w": "Các bước nối nhau bằng mũi tên = process." },
+        { "c": "F", "q": "Quy trình dùng thì nào?", "o": ["Hiện tại bị động: Old paper is collected.", "Quá khứ: Old paper was collected.", "Tương lai: Old paper will collect."], "a": 0, "w": "Quy trình lặp lại hằng ngày → hiện tại; người làm không quan trọng → bị động." },
+        { "c": "G", "q": "Bản đồ 2000 và Now. Câu nào đúng thì?", "o": ["A car park was built on the farmland.", "A car park is build on the farmland.", "A car park builds on the farmland."], "a": 0, "w": "Thay đổi đã xảy ra → quá khứ bị động: was built." },
+        { "q": "Đề: \"The map shows a plan to change a park in 2030.\" Dùng thì nào?", "o": ["will be + V3 (will be built)", "was + V3 (was built)", "is + V-ing (is building)"], "a": 0, "w": "Kế hoạch tương lai → will be built / will be replaced." },
+        { "c": "E", "q": "Bảng có 2000, 2010, 2020. Bạn nên viết về:", "o": ["Thay đổi theo thời gian (tăng, giảm)", "Chỉ ai lớn nhất năm 2020", "Chép hết mọi con số"], "a": 0, "w": "Có mốc thời gian → nói xu hướng. Không chép hết số, chỉ chọn số nổi bật." },
+        { "c": "H", "k": "write", "q": "Tự viết câu mở bài: \"The charts give information about\" + nội dung chính của biểu đồ kết hợp (thư viện, năm 2020).", "need": ["the charts", "library", "2020"], "model": "The charts give information about the number of library users in a town and the reasons why people went to the library in 2020." }
+      ]
+    },
+    {
+      "t": "Biểu đồ tròn",
+      "d": "Pie chart: tỉ lệ phần trăm",
+      "em": "🥧",
+      "frames": [23, 24],
+      "learn": ["Pie chart nói về <b>tỉ lệ</b>: A <b>accounted for</b> 45% (chiếm 45%).", "Đổi số cho đa dạng: 25% = <b>a quarter</b>, 50% = <b>half</b>, 33% ≈ <b>a third</b>, 20% = <b>a fifth</b>.", "Phần lớn nhất: <b>the largest proportion</b>. Phần nhỏ nhất: <b>the smallest proportion</b>.", "Có 2 năm → so sánh: The proportion of A <b>fell from</b> 45% <b>to</b> 20%."],
+      "qs": [
+        { "c": "D", "q": "Walking ___ 45% of journeys in 2010.", "o": ["accounted for", "accounted", "was account"], "a": 0, "w": "accounted for + số % = chiếm bao nhiêu." },
+        { "q": "25% còn có thể viết là:", "o": ["a quarter", "a third", "half"], "a": 0, "w": "25% = một phần tư = a quarter." },
+        { "q": "50% còn có thể viết là:", "o": ["half", "a fifth", "most"], "a": 0, "w": "50% = half (một nửa)." },
+        { "c": "D", "q": "Năm 2010, cách nào chiếm tỉ lệ lớn nhất?", "o": ["Walking", "Bus", "Car"], "a": 0, "w": "Walking 45% là lớn nhất năm 2010." },
+        { "c": "D", "q": "Câu overview đúng:", "o": ["Overall, walking was the most common way to get to school in 2010, but by 2020 the car had become the most popular.", "Overall, walking was 45% and car was 35%.", "Overall, I think cars are bad."], "a": 0, "w": "Overview: thay đổi lớn nhất, không số, không ý kiến." },
+        { "c": "D", "q": "The proportion of students who walked ___ 45% ___ 20%.", "o": ["fell from / to", "fell at / in", "rose from / to"], "a": 0, "w": "Từ 45% xuống 20% → fell from ... to ..." },
+        { "c": "D", "k": "build", "q": "Ráp câu so sánh 2 năm.", "p": ["The proportion of students", "travelling by car", "rose from 10%", "to 35%."] },
+        { "c": "D", "k": "write", "q": "Tự viết: năm 2020, xe buýt chiếm 30% số chuyến đi (dùng accounted for).", "need": ["bus", "accounted for", "30", "2020"], "model": "In 2020, the bus accounted for 30% of journeys." }
+      ]
+    },
+    {
+      "t": "Bảng số liệu",
+      "d": "Table: chọn số nổi bật",
+      "em": "🔢",
+      "frames": [25],
+      "learn": ["Bảng có nhiều số. <b>Không chép hết</b>: chọn số cao nhất, thấp nhất, thay đổi lớn nhất.", "Đọc theo <b>hàng</b> (một bảo tàng qua các năm) để thấy xu hướng.", "Đọc theo <b>cột</b> (một năm) để so sánh ai cao nhất.", "Khung: The number of visitors to A <b>more than doubled</b>, from ... to ... (tăng hơn gấp đôi)."],
+      "qs": [
+        { "c": "E", "q": "Bảo tàng nào tăng mạnh nhất từ 2000 đến 2020?", "o": ["Science", "History", "Art"], "a": 0, "w": "Science: 120 → 250, tăng hơn gấp đôi." },
+        { "c": "E", "q": "Bảo tàng nào giảm?", "o": ["History", "Science", "Art"], "a": 0, "w": "History: 200 → 150, giảm dần." },
+        { "c": "E", "q": "Bảo tàng Art thay đổi thế nào?", "o": ["Gần như không đổi (remained stable)", "Tăng gấp đôi", "Giảm mạnh"], "a": 0, "w": "90 → 100: thay đổi rất ít → remained relatively stable." },
+        { "c": "E", "q": "Viết bài từ bảng, bạn nên:", "o": ["Chọn số nổi bật và nhóm các bảo tàng giống nhau", "Viết đủ 9 con số theo thứ tự", "Chỉ viết năm 2020"], "a": 0, "w": "Chọn và nhóm thông tin (select and group) là cách đạt band cao." },
+        { "q": "\"more than doubled\" nghĩa là:", "o": ["tăng hơn gấp đôi", "giảm một nửa", "gần bằng nhau"], "a": 0, "w": "double = gấp đôi; more than doubled = tăng hơn gấp đôi." },
+        { "c": "E", "q": "Câu overview đúng:", "o": ["Overall, the Science Museum became the most popular, while visitor numbers to the History Museum declined.", "Overall, Science was 120, 180 and 250.", "Overall, museums are interesting places."], "a": 0, "w": "Overview nêu xu hướng chính, không số." },
+        { "c": "E", "k": "build", "q": "Ráp câu thân bài.", "p": ["The number of visitors", "to the Science Museum", "more than doubled,", "from 120,000 to 250,000."] },
+        { "c": "E", "k": "write", "q": "Tự viết: số khách bảo tàng Art gần như không đổi, khoảng 90.000 đến 100.000 (dùng remained stable).", "need": ["art", "remained", "stable"], "model": "The number of visitors to the Art Museum remained relatively stable, at around 90,000 to 100,000." }
+      ]
+    },
+    {
+      "t": "Quy trình",
+      "d": "Process: bị động + từ nối",
+      "em": "🔄",
+      "frames": [26, 27],
+      "learn": ["Quy trình dùng <b>hiện tại bị động</b>: is/are + V3. Old paper <b>is collected</b>.", "Từ nối thứ tự: <b>First, Next, After that, Then, Finally</b>.", "Overview: There are <b>six stages</b> in the process, <b>beginning with</b> ... and <b>ending with</b> ...", "Không có số liệu. Không cần nêu ý kiến."],
+      "qs": [
+        { "c": "F", "q": "First, old paper ___.", "o": ["is collected", "collects", "was collect"], "a": 0, "w": "Bị động hiện tại: is + V3 (collected)." },
+        { "c": "F", "q": "The paper ___ by type.", "o": ["is sorted", "sorts", "is sort"], "a": 0, "w": "is + V3: sorted." },
+        { "q": "V3 của \"cut\" là:", "o": ["cut", "cutted", "cuts"], "a": 0, "w": "cut – cut – cut (bất quy tắc)." },
+        { "c": "F", "q": "Câu overview đúng:", "o": ["There are six stages in the process, beginning with the collection of old paper and ending with cutting it into sheets.", "The process is very interesting and useful.", "First, paper is collected and then it is sorted."], "a": 0, "w": "Overview: số bước + bước đầu + bước cuối." },
+        { "q": "Từ nối nào dùng cho bước cuối?", "o": ["Finally", "First", "Next"], "a": 0, "w": "Finally = cuối cùng." },
+        { "c": "F", "k": "build", "q": "Ráp câu bước 3 và 4.", "p": ["After that,", "the paper is washed", "and then", "it is mixed into pulp."] },
+        { "c": "F", "k": "write", "present": true, "q": "Tự viết bước cuối: giấy được cắt thành tờ (Finally + is cut).", "need": ["finally", "is cut", "sheets"], "model": "Finally, the paper is cut into sheets." }
+      ]
+    },
+    {
+      "t": "Bản đồ",
+      "d": "Map: thay đổi và vị trí",
+      "em": "🗺️",
+      "frames": [28, 29],
+      "learn": ["Map so sánh <b>trước và sau</b>. Thay đổi đã xảy ra → quá khứ bị động: <b>was built, was replaced by, was removed</b>.", "Biến đổi: The farmland <b>was converted into</b> a car park (được chuyển thành).", "Vị trí: <b>in the north / south</b>, <b>next to</b>, <b>opposite</b>, <b>near</b>.", "Overview: The village <b>became more developed</b>, with new ..., while ... <b>remained unchanged</b>."],
+      "qs": [
+        { "c": "G", "q": "Farmland đã thành gì?", "o": ["A car park", "Shops", "A lake"], "a": 0, "w": "Ô Farmland năm 2000 nay là Car park." },
+        { "c": "G", "q": "The farmland ___ a car park.", "o": ["was converted into", "converted", "is convert into"], "a": 0, "w": "was converted into = đã được chuyển thành." },
+        { "c": "G", "q": "Some houses ___ shops.", "o": ["were replaced by", "replaced", "was replace"], "a": 0, "w": "Nhiều nhà → were; replaced by = bị thay bằng." },
+        { "c": "G", "q": "Cái gì không đổi?", "o": ["The school, the forest and the lake", "The farmland", "The houses"], "a": 0, "w": "School, forest, lake vẫn như cũ → remained unchanged." },
+        { "c": "G", "q": "Câu overview đúng:", "o": ["Overall, the village became more developed, with new shops and a car park, while the school, forest and lake remained unchanged.", "Overall, there were 6 places in 2000 and 7 places now.", "Overall, I like the new village."], "a": 0, "w": "Overview: thay đổi chính + cái không đổi." },
+        { "c": "G", "k": "build", "q": "Ráp câu vị trí.", "p": ["A car park", "was built", "in the west of the village,", "next to the school."] },
+        { "c": "G", "k": "write", "q": "Tự viết: hồ nước vẫn không đổi (remained unchanged).", "need": ["lake", "remained unchanged"], "model": "The lake remained unchanged." }
+      ]
+    },
+    {
+      "t": "Biểu đồ kết hợp",
+      "d": "Mixed: 2 biểu đồ trong 1 bài",
+      "em": "🧩",
+      "frames": [30],
+      "learn": ["Mixed = <b>2 biểu đồ khác loại</b> (vd. cột + tròn). Mở bài nhắc <b>cả hai</b>: The bar chart shows ..., <b>and</b> the pie chart illustrates ...", "Overview: <b>1 ý cho mỗi biểu đồ</b>.", "Thân bài 1 viết biểu đồ thứ nhất, thân bài 2 viết biểu đồ thứ hai.", "Nếu nối được 2 biểu đồ thì càng tốt, nhưng <b>không đoán</b> điều biểu đồ không nói."],
+      "qs": [
+        { "c": "H", "q": "Bài này gồm những biểu đồ nào?", "o": ["Bar chart và pie chart", "Line graph và table", "Map và process"], "a": 0, "w": "Cột (người dùng theo tháng) + tròn (lý do)." },
+        { "c": "H", "q": "Tháng nào nhiều người dùng nhất?", "o": ["October", "July", "January"], "a": 0, "w": "Oct 9 nghìn là cao nhất; Jul 4 nghìn thấp nhất." },
+        { "c": "H", "q": "Lý do phổ biến nhất?", "o": ["Borrowing books (half)", "Studying", "Using computers"], "a": 0, "w": "Borrow books 50% = half." },
+        { "c": "H", "q": "Overview đúng cho bài mixed:", "o": ["Overall, the library was busiest in October and quietest in July, and borrowing books was the main reason people visited.", "Overall, the bar chart shows four months.", "Overall, 50% borrowed books and 30% studied."], "a": 0, "w": "Mỗi biểu đồ 1 ý chính, không số." },
+        { "q": "Cách chia thân bài cho bài mixed:", "o": ["Thân bài 1: biểu đồ cột; Thân bài 2: biểu đồ tròn", "Trộn hết vào 1 đoạn", "Chỉ viết biểu đồ dễ hơn"], "a": 0, "w": "Mỗi đoạn một biểu đồ là cách rõ ràng, dễ đạt Coherence." },
+        { "c": "H", "q": "Câu nào ĐOÁN quá mức (nên tránh)?", "o": ["People went to the library less in July because it was too hot.", "The number of users fell to 4,000 in July.", "Half of the visitors went there to borrow books."], "a": 0, "w": "Biểu đồ không nói lý do vì nóng → không được tự đoán." },
+        { "c": "H", "k": "build", "q": "Ráp câu mở bài.", "p": ["The bar chart shows", "the number of library users,", "and the pie chart illustrates", "why people went there."] },
+        { "c": "H", "k": "write", "q": "Tự viết câu cho biểu đồ tròn: một nửa số người đến để mượn sách (dùng half).", "need": ["half", "borrow"], "model": "Half of the visitors went to the library to borrow books." }
+      ]
     }
   ],
   "frames": [
-    { "tier": "Bậc 1 (band 2→4): 5 câu đơn giản", "items": [
-      [1, "Spending on A was 40%.", "Spending on housing was 40%.", "Chi tiêu cho nhà ở là 40%."],
-      [2, "A was the highest / the lowest, at ...%.", "Housing was the highest, at 40%.", "Nhà ở cao nhất, ở mức 40%."],
-      [3, "A was higher / lower than B.", "Housing was higher than food.", "Nhà ở cao hơn ăn uống."],
-      [4, "A and B were the same, at ...%.", "Food and transport were the same, at 20%.", "Ăn uống và đi lại bằng nhau, 20%."],
-      [5, "A went up / went down from ... to ...", "The number of gym users went up from 20,000 to 80,000.", "Số người tập gym tăng từ 20.000 lên 80.000."]
-    ]},
-    { "tier": "Bậc 2 (band 4→5): nâng cấp", "items": [
-      [6, "A accounted for ...% of ...", "Housing accounted for 40% of total spending.", "Nhà ở chiếm 40% tổng chi tiêu."],
-      [7, "The figure for A was higher than that of B.", "The figure for housing was much higher than that of food.", "Con số của nhà ở cao hơn nhiều so với con số của ăn uống."],
-      [8, "The figure for A was lower than those of B and C.", "The figure for clothing was lower than those of food and transport.", "Quần áo thấp hơn cả ăn uống và đi lại."],
-      [9, "A and B accounted for the same proportion, at ...% each.", "Food and transport accounted for the same proportion, at 20% each.", "Mỗi khoản 20%."]
-    ]},
-    { "tier": "Bậc 3 (band 5→6): đủ 4 đoạn", "items": [
-      [10, "Overall, A was the largest ..., while B was the smallest.", "Overall, housing was the largest expense, while clothing was the smallest.", "Nhìn chung, nhà ở lớn nhất, trong khi quần áo nhỏ nhất."],
-      [11, "A ranked first, at ...%, followed by B, at ...%.", "Housing ranked first, at 40%, followed by food, at 20%.", "Nhà ở đứng đầu, theo sau là ăn uống."],
-      [12, "A and B made up ...% and ...% respectively.", "Entertainment and clothing made up 12% and 8% respectively.", "Lần lượt 12% và 8%."],
-      [13, "The figure for A was twice / three times as high as that of B.", "The figure for housing was five times as high as that of clothing.", "Nhà ở gấp 5 lần quần áo."],
-      [14, "A rose steadily / fell gradually from ... to ...", "The number of gym users rose steadily from 20,000 to 80,000.", "Số người tập gym tăng đều."]
-    ]},
-    { "tier": "Bậc 4 (band 6→7): tự nhiên, đa dạng", "items": [
-      [15, "A was by far the largest ...", "Housing was by far the largest expense.", "Nhà ở là khoản chi lớn nhất, bỏ xa các khoản khác."],
-      [16, "A accounted for ...%, which was twice the figure for B.", "Housing accounted for 40%, which was twice the figure for food.", "Gộp 2 ý bằng which."],
-      [17, "A and B each made up one fifth / a quarter of the total.", "Food and transport each made up one fifth of the total.", "Mỗi khoản một phần năm."],
-      [18, "A came last / had the lowest figure, at ...%.", "Clothing came last, at only 8%.", "Quần áo đứng cuối, chỉ 8%."],
-      [19, "There was a steady rise / sharp fall in ...", "There was a steady rise in the number of gym users.", "Có sự tăng đều."],
-      [20, "A overtook B in [năm].", "Gym overtook swimming in 2010.", "Gym vượt bơi lội năm 2010."]
-    ]}
-  ]
+    { "tier": "Bậc 1 (band 2→4): 5 câu đơn giản", "items": [[1, "Spending on A was 40%.", "Spending on housing was 40%.", "Chi tiêu cho nhà ở là 40%."], [2, "A was the highest / the lowest, at ...%.", "Housing was the highest, at 40%.", "Nhà ở cao nhất, ở mức 40%."], [3, "A was higher / lower than B.", "Housing was higher than food.", "Nhà ở cao hơn ăn uống."], [4, "A and B were the same, at ...%.", "Food and transport were the same, at 20%.", "Ăn uống và đi lại bằng nhau, 20%."], [5, "A went up / went down from ... to ...", "The number of gym users went up from 20,000 to 80,000.", "Số người tập gym tăng từ 20.000 lên 80.000."]] },
+    { "tier": "Bậc 2 (band 4→5): nâng cấp", "items": [[6, "A accounted for ...% of ...", "Housing accounted for 40% of total spending.", "Nhà ở chiếm 40% tổng chi tiêu."], [7, "The figure for A was higher than that of B.", "The figure for housing was much higher than that of food.", "Con số của nhà ở cao hơn nhiều so với con số của ăn uống."], [8, "The figure for A was lower than those of B and C.", "The figure for clothing was lower than those of food and transport.", "Quần áo thấp hơn cả ăn uống và đi lại."], [9, "A and B accounted for the same proportion, at ...% each.", "Food and transport accounted for the same proportion, at 20% each.", "Mỗi khoản 20%."]] },
+    { "tier": "Bậc 3 (band 5→6): đủ 4 đoạn", "items": [[10, "Overall, A was the largest ..., while B was the smallest.", "Overall, housing was the largest expense, while clothing was the smallest.", "Nhìn chung, nhà ở lớn nhất, trong khi quần áo nhỏ nhất."], [11, "A ranked first, at ...%, followed by B, at ...%.", "Housing ranked first, at 40%, followed by food, at 20%.", "Nhà ở đứng đầu, theo sau là ăn uống."], [12, "A and B made up ...% and ...% respectively.", "Entertainment and clothing made up 12% and 8% respectively.", "Lần lượt 12% và 8%."], [13, "The figure for A was twice / three times as high as that of B.", "The figure for housing was five times as high as that of clothing.", "Nhà ở gấp 5 lần quần áo."], [14, "A rose steadily / fell gradually from ... to ...", "The number of gym users rose steadily from 20,000 to 80,000.", "Số người tập gym tăng đều."]] },
+    { "tier": "Bậc 4 (band 6→7): tự nhiên, đa dạng", "items": [[15, "A was by far the largest ...", "Housing was by far the largest expense.", "Nhà ở là khoản chi lớn nhất, bỏ xa các khoản khác."], [16, "A accounted for ...%, which was twice the figure for B.", "Housing accounted for 40%, which was twice the figure for food.", "Gộp 2 ý bằng which."], [17, "A and B each made up one fifth / a quarter of the total.", "Food and transport each made up one fifth of the total.", "Mỗi khoản một phần năm."], [18, "A came last / had the lowest figure, at ...%.", "Clothing came last, at only 8%.", "Quần áo đứng cuối, chỉ 8%."], [19, "There was a steady rise / sharp fall in ...", "There was a steady rise in the number of gym users.", "Có sự tăng đều."], [20, "A overtook B in [năm].", "Gym overtook swimming in 2010.", "Gym vượt bơi lội năm 2010."]] },
+    {
+      "tier": "Bậc 5: 7 dạng biểu đồ",
+      "items": [
+        [21, "The charts give information about ...", "The charts give information about library users in 2020.", "Các biểu đồ cung cấp thông tin về ..."],
+        [22, "There are ... stages in the process.", "There are six stages in the process.", "Quy trình có ... bước."],
+        [23, "A accounted for ...% of ...", "Walking accounted for 45% of journeys.", "A chiếm ...% của ..."],
+        [24, "a quarter / a third / half / a fifth", "A quarter of students went by bus.", "một phần tư / một phần ba / một nửa / một phần năm"],
+        [25, "The number of A more than doubled, from ... to ...", "The number of visitors more than doubled, from 120,000 to 250,000.", "Số A tăng hơn gấp đôi, từ ... lên ..."],
+        [26, "First, A is + V3. Next, it is + V3.", "First, old paper is collected. Next, it is sorted.", "Đầu tiên, A được ... Tiếp theo, nó được ..."],
+        [27, "..., beginning with ... and ending with ...", "beginning with collection and ending with cutting", "..., bắt đầu bằng ... và kết thúc bằng ..."],
+        [28, "A was converted into / replaced by B.", "The farmland was converted into a car park.", "A được chuyển thành / bị thay bằng B."],
+        [29, "in the north of / next to / opposite ...", "A car park was built next to the school.", "ở phía bắc / cạnh / đối diện ..."],
+        [30, "The bar chart shows ..., and the pie chart illustrates ...", "The bar chart shows users, and the pie chart illustrates reasons.", "Biểu đồ cột cho thấy ..., còn biểu đồ tròn minh hoạ ..."]
+      ]
+    }
+  ],
+  "em": "📊",
+  "past": true,
+  "bookTitle": "Sổ tay 30 khung câu Task 1",
+  "endMsg": "Làm lại chặng chưa đủ 3 sao, rồi sang <b>🧱 Từng bước</b> hoặc <b>Task 1 (≥150 từ)</b> để viết cả bài."
 }

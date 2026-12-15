@@ -17,8 +17,8 @@
   ],
   "current_phase": "30B",
   "current_task": "30B.1",
-  "status": "phase_30a_done",
-  "next_action": "Phase 30A xong (v3.1.0 / ielts-v169). Tiep: 30B Form Completion. Chua day len main.",
+  "status": "phase_32_done",
+  "next_action": "v3.2.1 (ielts-v172) xong tren feat/world3d: Phase 31 Viet tung bac (Task 1 du 7 dang, Task 2 5 dang) + Phase 32 don no audit. Cho nguoi hoc cho phep gop vao main. Tiep: 30B Form Completion (v3.3.0).",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",
@@ -36,5 +36,8 @@
     "daily_hours",
     "exam_date"
   ],
-  "updated_at": "2026-12-15"
+  "updated_at": "2026-12-15",
+  "app_version": "3.2.1",
+  "sw_version": "ielts-v172",
+  "main_commit": "49488a3 (v3.1.1)"
 }

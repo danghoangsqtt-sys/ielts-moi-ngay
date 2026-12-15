@@ -131,6 +131,9 @@ try {
       for (const [id, value] of Object.entries(patch)) st.put({ id, value });
       t.oncomplete = res; t.onerror = () => rej(t.error);
     });
+    // Khóa được niêm phong (v1.73 chống sửa tay): ký lại như app, nếu không lần tải lại sẽ khôi phục bản cũ
+    const ac = await import('./js/anti-cheat.js');
+    for (const [id, value] of Object.entries(patch)) if (ac.PROTECTED_META_KEYS.includes(id)) await ac.recordSeal(id, value);
   })()`);
 
   const checkNoOverflow = async (label) => {
@@ -161,7 +164,7 @@ try {
   await sleep(600);
   await checkNoOverflow('Cài đặt (Hub)');
   const hubCheck = await cdp.eval(`({ wp: !!document.querySelector('#openWallpaperWiz'), pomo: !!document.querySelector('#openPomodoro'), rows: document.querySelectorAll('[data-more]').length })`);
-  assert(hubCheck.wp && hubCheck.pomo && hubCheck.rows === 5, 'Thiếu Hub Cài đặt (v1.64.0): ' + JSON.stringify(hubCheck));
+  assert(hubCheck.wp && hubCheck.pomo && hubCheck.rows === 6, 'Thiếu Hub Cài đặt (6 mục, có Chuyển máy từ v1.76): ' + JSON.stringify(hubCheck));
   await cdp.eval(`document.querySelector('[data-more="discipline"]')?.click()`);
   await sleep(500);
   await checkNoOverflow('Cài đặt · Kỷ luật');
@@ -183,14 +186,19 @@ try {
   await cdp.eval(`document.querySelector('[data-sub="shop"]')?.click()`);
   await sleep(500);
   await checkNoOverflow('Cửa hàng');
+  // Cửa hàng chia tab (v1.7x): đồ học tập nằm ở tab "study"
+  await cdp.eval(`document.querySelector('[data-stab="study"]')?.click()`);
+  await sleep(400);
   await cdp.eval(`document.querySelector('[data-buy="hint"]')?.click()`);
   await sleep(400);
   const afterBuy = await idbMeta();
-  assert(afterBuy.meta.wallet.gold === 280 && afterBuy.meta.inv.hint === 1, 'Mua vật phẩm trong Cửa hàng thất bại');
+  assert(afterBuy.meta.wallet.gold === 280 && afterBuy.meta.inv.hint === 1, 'Mua vật phẩm trong Cửa hàng thất bại: ' + JSON.stringify({ wallet: afterBuy.meta.wallet, inv: afterBuy.meta.inv }));
 
   await cdp.eval(`document.querySelector('[data-sub="bag"]')?.click()`);
   await sleep(500);
   await checkNoOverflow('Túi đồ');
+  await cdp.eval(`document.querySelector('[data-rtab="study"]')?.click()`);
+  await sleep(400);
   await cdp.eval(`document.querySelector('[data-use="chest"]')?.click()`);
   await sleep(500);
   await cdp.eval(`document.querySelector('.lvup .cbtn')?.click()`);

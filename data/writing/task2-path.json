@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "em": "📝",
+  "title": "Lộ trình Writing Task 2 từng bậc",
+  "subtitle": "9 chặng · 3 bậc từ Band 2 lên Band 6.5 · đủ 5 dạng đề · mỗi chặng 5–7 phút",
+  "note": "Đề trong lộ trình do app tự soạn để luyện tập, theo đúng 5 dạng đề Task 2 phổ biến.",
+  "bookTitle": "Sổ tay 24 khung câu Task 2",
+  "chartsLabel": "📝 Đề dùng trong chặng",
+  "endMsg": "Làm lại chặng chưa đủ 3 sao, rồi sang <b>🧱 Từng bước</b> hoặc <b>Task 2 (≥250 từ)</b> để viết cả bài 250 từ trong 40 phút.",
+  "charts": {
+    "O": { "type": "prompt", "kind": "Opinion · Đồng ý / Không đồng ý", "text": "Some people believe that children should learn how to cook at school. To what extent do you agree or disagree?" },
+    "D": { "type": "prompt", "kind": "Discussion · Bàn 2 quan điểm", "text": "Some people think teenagers should have a part-time job, while others believe they should focus only on their studies. Discuss both views and give your own opinion." },
+    "A": { "type": "prompt", "kind": "Advantages / Disadvantages · Lợi và hại", "text": "More and more people are working from home. Do the advantages of this outweigh the disadvantages?" },
+    "S": { "type": "prompt", "kind": "Problem / Solution · Vấn đề và giải pháp", "text": "In many cities, there is too much plastic waste. What are the causes of this problem, and what can be done to solve it?" },
+    "T": { "type": "prompt", "kind": "Two-part question · Đề 2 câu hỏi", "text": "Many young people spend several hours a day on their phones. Why is this the case? Is this a positive or negative development?" }
+  },
+  "tiers": [
+    { "num": 1, "title": "Bậc 1 · Band 2 → 4", "desc": "Đọc hiểu đề và viết mở bài", "steps": [0, 1] },
+    { "num": 2, "title": "Bậc 2 · Band 4 → 5.5", "desc": "Đủ 5 dạng đề, mỗi dạng một chặng", "steps": [2, 3, 4, 5, 6] },
+    { "num": 3, "title": "Bậc 3 · Band 5.5 → 6.5", "desc": "Thân bài chặt chẽ, kết bài, dàn ý cả bài", "steps": [7, 8] }
+  ],
+  "steps": [
+    {
+      "t": "Nhận dạng 5 dạng đề",
+      "d": "Đọc câu hỏi cuối đề",
+      "em": "🧭",
+      "frames": [1],
+      "learn": ["Task 2: viết <b>ít nhất 250 từ</b> trong khoảng <b>40 phút</b>. Điểm Task 2 nặng gấp đôi Task 1.", "Nhìn <b>câu hỏi cuối đề</b> để biết dạng: <b>agree or disagree</b> → Opinion; <b>discuss both views</b> → Discussion.", "<b>advantages / disadvantages</b>, <b>outweigh</b> → Lợi và hại; <b>causes / problems / solutions</b> → Vấn đề và giải pháp.", "Có <b>2 câu hỏi</b> (Why ...? Is this ...?) → Two-part question: phải trả lời <b>cả hai</b>."],
+      "qs": [
+        { "c": "O", "q": "Đề này thuộc dạng nào?", "o": ["Opinion (đồng ý / không đồng ý)", "Discussion (bàn 2 quan điểm)", "Problem / Solution"], "a": 0, "w": "\"To what extent do you agree or disagree?\" = Opinion." },
+        { "c": "D", "q": "Đề này thuộc dạng nào?", "o": ["Discussion (bàn 2 quan điểm)", "Opinion", "Advantages / Disadvantages"], "a": 0, "w": "\"Discuss both views and give your own opinion\" = Discussion." },
+        { "c": "A", "q": "Đề này thuộc dạng nào?", "o": ["Advantages / Disadvantages", "Two-part question", "Problem / Solution"], "a": 0, "w": "\"advantages ... outweigh the disadvantages\" = Lợi và hại." },
+        { "c": "S", "q": "Đề này thuộc dạng nào?", "o": ["Problem / Solution (nguyên nhân + giải pháp)", "Opinion", "Discussion"], "a": 0, "w": "\"causes ... what can be done\" = Vấn đề và giải pháp." },
+        { "c": "T", "q": "Đề này có mấy câu hỏi phải trả lời?", "o": ["2 câu: vì sao, và tốt hay xấu", "1 câu: có đồng ý không", "3 câu"], "a": 0, "w": "Two-part question: trả lời đủ cả 2 câu, thiếu 1 câu là mất điểm Task Response." },
+        { "q": "Task 2 cần viết ít nhất bao nhiêu từ?", "o": ["250 từ", "150 từ", "100 từ"], "a": 0, "w": "Task 1 ≥ 150 từ, Task 2 ≥ 250 từ." },
+        { "q": "Một bài Task 2 thường có mấy đoạn?", "o": ["4 đoạn: mở bài, 2 thân bài, kết bài", "1 đoạn dài", "2 đoạn"], "a": 0, "w": "Mở bài → thân bài 1 → thân bài 2 → kết bài (có thể thêm 1 thân bài)." },
+        { "c": "O", "k": "write", "q": "Tự viết 1 câu đơn giản nêu chủ đề của đề Opinion: trẻ em nên học nấu ăn ở trường.", "need": ["children", "cook", "school"], "model": "Children should learn how to cook at school." }
+      ]
+    },
+    {
+      "t": "Mở bài",
+      "d": "Viết lại đề + nêu ý chính",
+      "em": "✍️",
+      "frames": [2, 3, 4],
+      "learn": ["Mở bài có <b>2 câu</b>: (1) viết lại đề bằng từ khác, (2) nêu câu trả lời của bạn (thesis).", "Đổi từ: children → <b>young people</b>, important → <b>essential</b>, many → <b>a large number of</b>.", "Mở đầu: <b>It is often argued that</b> ... / <b>Some people believe that</b> ...", "Không chép nguyên đề. Không viết câu chung chung như \"Nowadays, technology is everywhere\"."],
+      "qs": [
+        { "q": "Từ nào thay được \"children\"?", "o": ["young people", "old people", "teachers"], "a": 0, "w": "children ≈ young people / youngsters." },
+        { "q": "Từ nào thay được \"important\"?", "o": ["essential", "expensive", "easy"], "a": 0, "w": "important ≈ essential / vital." },
+        { "c": "O", "q": "Câu viết lại đề (paraphrase) tốt nhất:", "o": ["It is often argued that young people should be taught cooking skills at school.", "Some people believe that children should learn how to cook at school.", "Cooking is good."], "a": 0, "w": "Câu 1 đổi từ và đổi cấu trúc; câu 2 gần như chép đề." },
+        { "c": "O", "q": "Câu thesis (nêu ý kiến) đúng:", "o": ["I completely agree with this view because cooking is a vital life skill.", "This essay will talk about cooking.", "Some people agree and some people disagree."], "a": 0, "w": "Thesis phải nói rõ bạn đứng ở đâu và vì sao." },
+        { "q": "Mở bài nên dài khoảng:", "o": ["2 câu, khoảng 40–50 từ", "1 đoạn 150 từ", "1 từ"], "a": 0, "w": "Mở bài ngắn gọn, dành chữ cho thân bài." },
+        { "q": "Câu mở đầu nào nên TRÁNH?", "o": ["Nowadays, everything is changing very fast in the modern world.", "It is often argued that working from home is beneficial.", "Some people believe that teenagers should work part-time."], "a": 0, "w": "Câu chung chung, không nói về đề → giám khảo không chấm được gì." },
+        { "c": "A", "k": "build", "q": "Ráp câu viết lại đề.", "p": ["It is often argued that", "working from home", "has become", "increasingly common."] },
+        { "c": "S", "k": "write", "q": "Tự viết câu viết lại đề Problem/Solution, mở đầu bằng \"It is often argued that\" (rác nhựa ở các thành phố).", "need": ["it is often argued that", "plastic", "cities"], "model": "It is often argued that there is too much plastic waste in many cities." }
+      ]
+    },
+    {
+      "t": "Opinion",
+      "d": "Đồng ý / Không đồng ý",
+      "em": "🙋",
+      "frames": [5, 6, 7],
+      "learn": ["Chọn <b>1 phía rõ ràng</b> và giữ nguyên từ đầu đến cuối bài.", "Mở bài: <b>I completely agree</b> / <b>I strongly disagree</b> that ... <b>because</b> ... <b>and</b> ...", "Thân bài 1 = lý do 1, thân bài 2 = lý do 2. Mỗi lý do có <b>ví dụ</b>.", "Kết bài: nhắc lại ý kiến bằng câu khác: <b>In conclusion, I believe that</b> ..."],
+      "qs": [
+        { "c": "O", "q": "Câu thesis nào rõ ràng nhất?", "o": ["I completely agree that children should learn to cook at school because it keeps them healthy and independent.", "Maybe it is good and maybe it is bad.", "Cooking has advantages and disadvantages."], "a": 0, "w": "Rõ phía (agree) + 2 lý do → giám khảo biết ngay bài sẽ đi đâu." },
+        { "c": "O", "q": "Lý do nào hỗ trợ ý ĐỒNG Ý?", "o": ["Cooking helps children eat more healthily.", "Schools do not have enough time.", "Parents can teach cooking at home."], "a": 0, "w": "2 đáp án còn lại là lý do phản đối." },
+        { "q": "Bài Opinion có nên đổi ý giữa bài không?", "o": ["Không, giữ một ý kiến nhất quán", "Có, đổi ý cho thú vị", "Chỉ nêu ý kiến ở kết bài"], "a": 0, "w": "Ý kiến không nhất quán làm mất điểm Task Response." },
+        { "q": "\"To a large extent\" nghĩa là:", "o": ["phần lớn là (đồng ý)", "hoàn toàn không", "một chút xíu"], "a": 0, "w": "I agree to a large extent = tôi đồng ý phần lớn." },
+        { "q": "Ví dụ nào tốt cho lý do \"Cooking keeps children healthy\"?", "o": ["For example, children who cook at home usually eat more vegetables and less fast food.", "For example, cooking is good.", "For example, I like pizza."], "a": 0, "w": "Ví dụ phải cụ thể và chứng minh được lý do." },
+        { "c": "O", "q": "Câu kết bài đúng:", "o": ["In conclusion, I believe that learning to cook at school is essential for children's health and independence.", "In conclusion, there are many other things to discuss.", "In conclusion, cooking is fun and I also like sport."], "a": 0, "w": "Kết bài nhắc lại ý kiến và 2 lý do, không thêm ý mới." },
+        { "k": "build", "q": "Ráp câu thesis.", "p": ["I completely agree", "with this view", "because cooking", "is a vital life skill."] },
+        { "c": "O", "k": "write", "q": "Tự viết câu nêu lý do thứ nhất, bắt đầu bằng \"Firstly,\": nấu ăn giúp trẻ ăn uống lành mạnh hơn (healthily).", "need": ["firstly", "cook", "healthily"], "model": "Firstly, learning to cook helps children eat more healthily." }
+      ]
+    },
+    {
+      "t": "Discussion",
+      "d": "Bàn 2 quan điểm + ý của bạn",
+      "em": "⚖️",
+      "frames": [8, 9, 10],
+      "learn": ["Viết <b>cả 2 quan điểm</b>, mỗi quan điểm 1 đoạn thân bài.", "Đoạn 1: <b>On the one hand, some people believe that</b> ... Đoạn 2: <b>On the other hand, others argue that</b> ...", "Phải nêu <b>ý kiến của bạn</b> (give your own opinion) ở mở bài và kết bài.", "Ý kiến của bạn thường đặt ở đoạn thân bài thứ 2 (phía bạn đồng ý)."],
+      "qs": [
+        { "c": "D", "q": "Đề này yêu cầu những gì?", "o": ["Bàn cả 2 quan điểm và nêu ý kiến riêng", "Chỉ nêu ý kiến riêng", "Chỉ nêu lợi ích của việc làm thêm"], "a": 0, "w": "Discuss both views AND give your own opinion: thiếu 1 phần là mất điểm." },
+        { "c": "D", "q": "Lý do cho quan điểm \"nên đi làm thêm\":", "o": ["Part-time jobs teach teenagers how to manage money.", "Teenagers need more time to study for exams.", "Working can make students tired."], "a": 0, "w": "Hai đáp án còn lại thuộc quan điểm \"chỉ nên học\"." },
+        { "c": "D", "q": "Lý do cho quan điểm \"chỉ nên học\":", "o": ["Students need enough time to prepare for important exams.", "Teenagers can earn their own money.", "Jobs teach responsibility."], "a": 0, "w": "Thời gian học là lý do của phía \"focus on studies\"." },
+        { "q": "Từ nối mở đầu đoạn quan điểm thứ hai:", "o": ["On the other hand,", "For example,", "In conclusion,"], "a": 0, "w": "On the one hand ... On the other hand ... = Một mặt ... mặt khác ..." },
+        { "q": "Ý kiến riêng của bạn nên đặt ở đâu?", "o": ["Mở bài và kết bài (và đoạn thân bài bạn đồng ý)", "Chỉ ở câu cuối cùng", "Không cần nêu"], "a": 0, "w": "Nêu ý kiến từ mở bài để giám khảo theo dõi suốt bài." },
+        { "c": "D", "q": "Câu thesis đúng cho Discussion:", "o": ["While both views have merit, I believe that a part-time job is valuable for teenagers.", "This essay will discuss jobs.", "Teenagers are very busy nowadays."], "a": 0, "w": "While both views have merit, I believe ... = Cả hai đều có lý, nhưng tôi cho rằng ..." },
+        { "c": "D", "k": "build", "q": "Ráp câu mở đầu thân bài 1.", "p": ["On the one hand,", "some people believe that", "teenagers should focus", "only on their studies."] },
+        { "c": "D", "k": "write", "q": "Tự viết câu mở đầu thân bài 2: \"On the other hand, others argue that\" + thanh thiếu niên nên làm thêm (part-time job).", "need": ["on the other hand", "others argue that", "part-time job"], "model": "On the other hand, others argue that teenagers should have a part-time job." }
+      ]
+    },
+    {
+      "t": "Lợi và hại",
+      "d": "Advantages / Disadvantages",
+      "em": "➕",
+      "frames": [11, 12, 13],
+      "learn": ["Đề hỏi <b>advantages and disadvantages</b>: thân bài 1 = lợi, thân bài 2 = hại.", "Đề có <b>outweigh</b> (lớn hơn): phải nói rõ bên nào <b>nhiều hơn</b>, ngay từ mở bài.", "Khung: <b>One major advantage of</b> ... <b>is that</b> ... / <b>The main drawback is that</b> ...", "Kết: <b>In my view, the advantages outweigh the disadvantages.</b>"],
+      "qs": [
+        { "c": "A", "q": "Chữ \"outweigh\" bắt bạn phải làm gì?", "o": ["Nói rõ lợi hay hại nhiều hơn", "Chỉ liệt kê lợi", "Chỉ liệt kê hại"], "a": 0, "w": "outweigh = nặng hơn, lớn hơn → phải so sánh và kết luận." },
+        { "c": "A", "q": "Đâu là một LỢI ÍCH của làm việc tại nhà?", "o": ["People save time because they do not have to travel to work.", "Workers may feel lonely.", "It is hard to separate work and home life."], "a": 0, "w": "Tiết kiệm thời gian đi lại = advantage." },
+        { "c": "A", "q": "Đâu là một BẤT LỢI?", "o": ["Workers may feel isolated from their colleagues.", "People spend less money on transport.", "Workers can plan their own day."], "a": 0, "w": "isolated = bị cô lập → drawback." },
+        { "q": "\"drawback\" nghĩa là:", "o": ["bất lợi, điểm trừ", "lợi ích", "giải pháp"], "a": 0, "w": "drawback = disadvantage." },
+        { "c": "A", "q": "Câu thesis đúng cho đề outweigh:", "o": ["In my view, the benefits of working from home outweigh the drawbacks.", "Working from home has many advantages and disadvantages.", "I work from home sometimes."], "a": 0, "w": "Thesis phải chọn bên: benefits outweigh drawbacks (hoặc ngược lại)." },
+        { "q": "Từ nối nối 2 lợi ích trong cùng đoạn:", "o": ["Moreover,", "However,", "In conclusion,"], "a": 0, "w": "Moreover / In addition = thêm vào đó. However dùng khi đổi chiều." },
+        { "k": "build", "q": "Ráp câu thân bài 1.", "p": ["One major advantage", "of working from home", "is that people", "save time on travelling."] },
+        { "c": "A", "k": "write", "q": "Tự viết câu mở đầu thân bài 2 bằng \"The main drawback is that\": người làm tại nhà có thể cảm thấy cô đơn (lonely).", "need": ["the main drawback is that", "lonely"], "model": "The main drawback is that people who work from home may feel lonely." }
+      ]
+    },
+    {
+      "t": "Vấn đề và giải pháp",
+      "d": "Causes / Problems / Solutions",
+      "em": "🛠️",
+      "frames": [14, 15, 16],
+      "learn": ["Đọc kỹ đề hỏi gì: <b>causes</b> (nguyên nhân), <b>problems / effects</b> (hậu quả), <b>solutions</b> (giải pháp).", "Thân bài 1 = nguyên nhân (hoặc vấn đề), thân bài 2 = giải pháp.", "Giải pháp phải <b>khớp với</b> nguyên nhân: nguyên nhân là túi nhựa rẻ → giải pháp là đánh thuế túi nhựa.", "Khung: <b>One main cause of</b> ... <b>is</b> ... / <b>This problem could be solved by</b> + V-ing ..."],
+      "qs": [
+        { "c": "S", "q": "Đề hỏi 2 điều gì?", "o": ["Nguyên nhân và giải pháp", "Lợi và hại", "Hai quan điểm"], "a": 0, "w": "What are the causes ... what can be done = causes + solutions." },
+        { "c": "S", "q": "Đâu là một NGUYÊN NHÂN?", "o": ["Plastic bags and bottles are cheap and convenient.", "Governments should tax plastic bags.", "People should bring their own bags."], "a": 0, "w": "Rẻ và tiện = nguyên nhân; 2 câu kia là giải pháp." },
+        { "c": "S", "q": "Giải pháp nào khớp với nguyên nhân \"plastic bags are cheap\"?", "o": ["Governments could put a tax on plastic bags.", "People should plant more trees.", "Cities should build more roads."], "a": 0, "w": "Rẻ → đánh thuế để không còn rẻ nữa. Giải pháp khớp nguyên nhân." },
+        { "q": "\"could be solved by\" + ?", "o": ["V-ing (introducing a tax)", "V nguyên mẫu (introduce)", "V3 (introduced)"], "a": 0, "w": "by + V-ing: could be solved by introducing ..." },
+        { "q": "Từ nối nêu hậu quả:", "o": ["As a result,", "For instance,", "On the other hand,"], "a": 0, "w": "As a result = kết quả là. For instance = ví dụ." },
+        { "c": "S", "q": "Câu ví dụ nào tốt cho giải pháp đánh thuế?", "o": ["For instance, after a small tax was introduced on plastic bags in some countries, people began bringing their own bags.", "For instance, plastic is bad.", "For instance, I do not like plastic."], "a": 0, "w": "Ví dụ có tình huống cụ thể chứng minh giải pháp hiệu quả." },
+        { "k": "build", "q": "Ráp câu nguyên nhân.", "p": ["One main cause", "of plastic waste", "is that plastic bags", "are cheap and convenient."] },
+        { "c": "S", "k": "write", "q": "Tự viết câu giải pháp: \"This problem could be solved by\" + đánh thuế túi nhựa (introducing a tax on plastic bags).", "need": ["this problem could be solved by", "tax", "plastic bags"], "model": "This problem could be solved by introducing a tax on plastic bags." }
+      ]
+    },
+    {
+      "t": "Đề 2 câu hỏi",
+      "d": "Two-part question",
+      "em": "❓",
+      "frames": [17, 18],
+      "learn": ["Đề có <b>2 câu hỏi</b> khác nhau: trả lời câu 1 ở thân bài 1, câu 2 ở thân bài 2.", "Mở bài trả lời <b>ngắn gọn cả hai</b>: This is mainly because ..., and I believe this is a <b>negative</b> development.", "Câu hỏi \"Why?\" → nêu lý do. Câu hỏi \"positive or negative?\" → chọn 1 bên và giải thích.", "Bỏ sót 1 câu hỏi → Task Response khó vượt band 5."],
+      "qs": [
+        { "c": "T", "q": "Thân bài 1 nên trả lời câu nào?", "o": ["Why is this the case? (vì sao)", "Positive or negative? (tốt hay xấu)", "Cả hai trộn lẫn"], "a": 0, "w": "Mỗi câu hỏi một đoạn, theo thứ tự trong đề." },
+        { "c": "T", "q": "Lý do trả lời câu \"Why?\":", "o": ["Phones offer endless entertainment, such as games and videos.", "This is a negative development.", "Young people should read books."], "a": 0, "w": "Câu \"Why?\" cần lý do; 2 đáp án kia là ý kiến/khuyên." },
+        { "c": "T", "q": "Câu mở bài trả lời ngắn cả 2 câu hỏi:", "o": ["This is mainly because phones are entertaining, and I believe it is largely a negative development.", "Phones are very popular nowadays.", "There are many reasons for this."], "a": 0, "w": "Trả lời cả Why và positive/negative ngay từ mở bài." },
+        { "q": "\"largely negative\" nghĩa là:", "o": ["phần lớn là tiêu cực", "hoàn toàn tích cực", "không rõ"], "a": 0, "w": "largely = phần lớn." },
+        { "q": "Bài thiếu hẳn một câu hỏi sẽ bị trừ điểm ở tiêu chí nào?", "o": ["Task Response (trả lời đề)", "Chỉ chính tả", "Không bị trừ"], "a": 0, "w": "Task Response chấm việc trả lời đủ mọi phần của đề." },
+        { "c": "T", "q": "Câu nào trả lời \"positive or negative?\" rõ ràng?", "o": ["I believe this is a negative development because it reduces the time young people spend sleeping and exercising.", "Phones have good and bad sides.", "Many people use phones."], "a": 0, "w": "Chọn rõ negative + lý do." },
+        { "k": "build", "q": "Ráp câu trả lời câu hỏi \"Why?\".", "p": ["This is mainly because", "smartphones offer", "endless entertainment,", "such as games and videos."] },
+        { "c": "T", "k": "write", "q": "Tự viết câu trả lời câu hỏi 2, mở đầu \"I believe this is a negative development because\" + ngủ ít hơn (sleep less).", "need": ["i believe this is a negative development because", "sleep"], "model": "I believe this is a negative development because young people sleep less." }
+      ]
+    },
+    {
+      "t": "Thân bài chặt chẽ",
+      "d": "PEEL + từ nối",
+      "em": "🔗",
+      "frames": [19, 20, 21],
+      "learn": ["Một đoạn thân bài theo <b>PEEL</b>: <b>P</b>oint (ý chính) → <b>E</b>xplain (giải thích) → <b>E</b>xample (ví dụ) → <b>L</b>ink (chốt lại).", "Câu đầu đoạn (topic sentence) nói ngay ý chính.", "Từ nối: thêm ý <b>Moreover</b>; ví dụ <b>For example</b>; kết quả <b>As a result</b>; đổi chiều <b>However</b>.", "Không lạm dụng từ nối: 1–2 từ nối mỗi đoạn là đủ tự nhiên."],
+      "qs": [
+        { "q": "PEEL là thứ tự nào?", "o": ["Point → Explain → Example → Link", "Example → Point → Link → Explain", "Link → Example → Explain → Point"], "a": 0, "w": "Ý chính trước, rồi giải thích, ví dụ, chốt lại." },
+        { "c": "O", "q": "Câu nào là Point (topic sentence) tốt?", "o": ["Firstly, learning to cook helps children develop healthy eating habits.", "For example, my brother cooks pasta.", "This shows that cooking is useful."], "a": 0, "w": "Topic sentence nêu ý chính của cả đoạn." },
+        { "c": "O", "q": "Câu nào là Example?", "o": ["For example, students who take cooking classes often choose vegetables instead of fast food.", "Therefore, cooking should be taught at school.", "Firstly, cooking is healthy."], "a": 0, "w": "For example + tình huống cụ thể." },
+        { "c": "O", "q": "Câu nào là Link (chốt lại)?", "o": ["Therefore, cooking lessons can improve children's long-term health.", "For instance, many schools have kitchens.", "Secondly, cooking is fun."], "a": 0, "w": "Therefore/Thus + nhắc lại ý chính = Link." },
+        { "q": "Từ nối nào nghĩa là \"tuy nhiên\"?", "o": ["However,", "Moreover,", "As a result,"], "a": 0, "w": "However = tuy nhiên (đổi chiều)." },
+        { "q": "Từ nối nào nghĩa là \"kết quả là\"?", "o": ["As a result,", "For example,", "In addition,"], "a": 0, "w": "As a result = kết quả là." },
+        { "k": "build", "q": "Ráp câu Explain.", "p": ["This is because", "children who cook", "understand", "what is in their food."] },
+        { "c": "O", "k": "write", "q": "Tự viết câu Link chốt đoạn, mở đầu bằng \"Therefore,\": học nấu ăn giúp trẻ khỏe mạnh hơn (healthier).", "need": ["therefore", "healthier"], "model": "Therefore, learning to cook can make children healthier." }
+      ]
+    },
+    {
+      "t": "Kết bài và dàn ý",
+      "d": "Hoàn thiện cả bài",
+      "em": "🏁",
+      "frames": [22, 23, 24],
+      "learn": ["Kết bài: <b>In conclusion,</b> + nhắc lại ý kiến bằng từ khác + tóm tắt 2 ý chính.", "<b>Không thêm ý mới</b> ở kết bài.", "Chia 40 phút: <b>5 phút</b> lập dàn ý → <b>30 phút</b> viết → <b>5 phút</b> soát lỗi.", "Dàn ý 4 đoạn: Mở bài (2 câu) → Thân bài 1 (PEEL) → Thân bài 2 (PEEL) → Kết bài (1–2 câu)."],
+      "qs": [
+        { "q": "Kết bài có nên thêm ý mới không?", "o": ["Không, chỉ tóm tắt và nhắc lại ý kiến", "Có, càng nhiều càng tốt", "Chỉ viết ví dụ mới"], "a": 0, "w": "Ý mới ở kết bài làm bài thiếu mạch lạc." },
+        { "q": "Nên dành bao lâu để lập dàn ý?", "o": ["Khoảng 5 phút", "Không cần lập", "20 phút"], "a": 0, "w": "5 phút dàn ý giúp viết nhanh và không lạc đề." },
+        { "q": "Thứ tự đúng của bài Task 2:", "o": ["Mở bài → Thân bài 1 → Thân bài 2 → Kết bài", "Thân bài 1 → Mở bài → Kết bài → Thân bài 2", "Kết bài → Mở bài → Thân bài 1 → Thân bài 2"], "a": 0, "w": "Bố cục 4 đoạn chuẩn." },
+        { "c": "A", "q": "Kết bài đúng cho đề làm việc tại nhà:", "o": ["In conclusion, although working from home can be lonely, I believe its benefits, such as saving time and money, are greater.", "In conclusion, people should also do more exercise.", "In conclusion, there are many jobs in the world."], "a": 0, "w": "Nhắc lại cả 2 phía và bên nào lớn hơn, không thêm ý mới." },
+        { "q": "Cụm nào mở đầu kết bài?", "o": ["In conclusion,", "For example,", "Firstly,"], "a": 0, "w": "In conclusion / To conclude / To sum up." },
+        { "q": "Nên làm gì trong 5 phút cuối?", "o": ["Soát lỗi: chia động từ, số ít số nhiều, chính tả", "Viết thêm một đoạn mới", "Viết lại cả bài"], "a": 0, "w": "Soát lỗi nhỏ giúp tăng điểm Grammar." },
+        { "c": "D", "k": "build", "q": "Ráp câu kết bài.", "p": ["In conclusion,", "while both views have merit,", "I believe that part-time jobs", "are valuable for teenagers."] },
+        { "c": "S", "k": "write", "q": "Tự viết câu kết bài cho đề rác nhựa: \"In conclusion,\" + chính phủ nên đánh thuế túi nhựa (governments, tax).", "need": ["in conclusion", "governments", "tax"], "model": "In conclusion, governments should introduce a tax on plastic bags to reduce plastic waste." }
+      ]
+    }
+  ],
+  "frames": [
+    { "tier": "Bậc 1: Hiểu đề và mở bài", "items": [[1, "This essay asks whether / why / how ...", "This essay asks whether children should learn to cook.", "Đề này hỏi liệu / vì sao / bằng cách nào ..."], [2, "It is often argued that ...", "It is often argued that young people should work part-time.", "Người ta thường cho rằng ..."], [3, "Some people believe that ..., while others ...", "Some people believe that ..., while others think ...", "Một số người tin rằng ..., trong khi người khác ..."], [4, "This essay will argue that ...", "This essay will argue that cooking is a vital skill.", "Bài viết này sẽ lập luận rằng ..."]] },
+    {
+      "tier": "Bậc 2: Năm dạng đề",
+      "items": [
+        [5, "I completely agree / strongly disagree that ...", "I completely agree that cooking should be taught at school.", "Tôi hoàn toàn đồng ý / phản đối rằng ..."],
+        [6, "I agree to a large extent that ...", "I agree to a large extent that phones are harmful.", "Tôi đồng ý phần lớn rằng ..."],
+        [7, "Firstly, ... Secondly, ...", "Firstly, cooking keeps children healthy.", "Thứ nhất, ... Thứ hai, ..."],
+        [8, "On the one hand, some people believe that ...", "On the one hand, some people believe that students should only study.", "Một mặt, một số người tin rằng ..."],
+        [9, "On the other hand, others argue that ...", "On the other hand, others argue that jobs teach responsibility.", "Mặt khác, những người khác cho rằng ..."],
+        [10, "While both views have merit, I believe that ...", "While both views have merit, I believe that part-time jobs are useful.", "Dù cả hai đều có lý, tôi cho rằng ..."],
+        [11, "One major advantage of ... is that ...", "One major advantage of working from home is that people save time.", "Một lợi ích lớn của ... là ..."],
+        [12, "The main drawback is that ...", "The main drawback is that workers may feel lonely.", "Bất lợi chính là ..."],
+        [13, "In my view, the advantages outweigh the disadvantages.", "In my view, the benefits outweigh the drawbacks.", "Theo tôi, lợi nhiều hơn hại."],
+        [14, "One main cause of ... is that ...", "One main cause of plastic waste is that bags are cheap.", "Một nguyên nhân chính của ... là ..."],
+        [15, "This problem could be solved by + V-ing ...", "This problem could be solved by introducing a tax.", "Vấn đề này có thể được giải quyết bằng cách ..."],
+        [16, "As a result, ...", "As a result, rivers become polluted.", "Kết quả là ..."],
+        [17, "This is mainly because ...", "This is mainly because phones are entertaining.", "Điều này chủ yếu là vì ..."],
+        [18, "I believe this is a positive / negative development because ...", "I believe this is a negative development because teenagers sleep less.", "Tôi cho rằng đây là xu hướng tích cực / tiêu cực vì ..."]
+      ]
+    },
+    { "tier": "Bậc 3: Thân bài và kết bài", "items": [[19, "This is because ...", "This is because children who cook understand their food.", "Điều này là vì ..."], [20, "For example, ...", "For example, students who cook eat more vegetables.", "Ví dụ, ..."], [21, "Therefore, ...", "Therefore, cooking lessons improve health.", "Vì vậy, ..."], [22, "In conclusion, I believe that ...", "In conclusion, I believe that cooking is essential.", "Tóm lại, tôi tin rằng ..."], [23, "Although ..., I believe that ...", "Although working from home can be lonely, I believe it is beneficial.", "Mặc dù ..., tôi tin rằng ..."], [24, "To sum up, ... should ...", "To sum up, governments should tax plastic bags.", "Tóm lại, ... nên ..."]] }
+  ]
+}

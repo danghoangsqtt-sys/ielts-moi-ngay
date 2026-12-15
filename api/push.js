@@ -63,6 +63,31 @@ async function sendWakePush(cfg, endpoint) {
   return { status: res.status, ok: res.ok };
 }
 
+// v3.2.1 (ENH-16): chỉ nhận endpoint của dịch vụ push trình duyệt đã biết (Chrome/Edge/Firefox/Safari/Windows),
+// chặn trang khác gọi vào, giới hạn tần suất theo IP và chỉ cho bắn thử 1 lần/phút mỗi đăng ký.
+const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /^android\.googleapis\.com$/, /(^|\.)push\.services\.mozilla\.com$/,
+  /(^|\.)notify\.windows\.com$/, /^web\.push\.apple\.com$/, /(^|\.)push\.apple\.com$/];
+function validEndpoint(endpoint) {
+  try {
+    const u = new URL(endpoint);
+    return u.protocol === 'https:' && !u.port && PUSH_HOSTS.some((re) => re.test(u.hostname)) && endpoint.length <= 1024;
+  } catch { return false; }
+}
+function isCrossSite(req) {
+  return String(req.headers?.['sec-fetch-site'] || '').toLowerCase() === 'cross-site';
+}
+function clientIp(req) {
+  return String(req.headers?.['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim().slice(0, 64);
+}
+// Đếm số lần gọi trong cửa sổ `windowSec`; true nếu còn trong hạn mức. Redis lỗi thì cho qua (không chặn người dùng thật).
+async function rateOk(cfg, key, limit, windowSec) {
+  try {
+    const n = await redisCmd(cfg, ['INCR', key]);
+    if (n === 1) await redisCmd(cfg, ['EXPIRE', key, String(windowSec)]);
+    return n <= limit;
+  } catch { return true; }
+}
+
 function validTime(t) {
   return typeof t === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
 }
@@ -80,11 +105,15 @@ async function handler(req, res) {
   if (!cfg) {
     return res.status(200).json({ ok: false, configured: false, error: 'vapid_not_configured' });
   }
+  if (isCrossSite(req)) return res.status(403).json({ ok: false, error: 'forbidden_origin' });
+  if (!(await rateOk(cfg, `ielts:rl:push:${clientIp(req)}`, 20, 600))) {
+    return res.status(429).json({ ok: false, error: 'rate_limited' });
+  }
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
     const endpoint = body?.subscription?.endpoint || body?.endpoint || '';
-    if (!endpoint || !/^https:\/\//.test(endpoint)) {
+    if (!endpoint || !validEndpoint(endpoint)) {
       return res.status(400).json({ ok: false, error: 'invalid_endpoint' });
     }
     const id = subIdOf(endpoint);
@@ -110,6 +139,9 @@ async function handler(req, res) {
     // Nếu gọi kèm ?test=1 thì bắn ngay 1 tín hiệu Web Push đánh thức về máy
     const isTest = (req.url || '').includes('test=1') || body.test === true;
     if (isTest) {
+      if (!(await rateOk(cfg, `ielts:rl:pushtest:${id}`, 1, 60))) {
+        return res.status(429).json({ ok: false, error: 'rate_limited' });
+      }
       const r = await sendWakePush(cfg, endpoint);
       if (r.status === 404 || r.status === 410) {
         await redisCmd(cfg, ['HDEL', SUBS_KEY, id]);
@@ -129,3 +161,4 @@ module.exports.getConfig = getConfig;
 module.exports.redisCmd = redisCmd;
 module.exports.sendWakePush = sendWakePush;
 module.exports.SUBS_KEY = SUBS_KEY;
+module.exports.validEndpoint = validEndpoint;

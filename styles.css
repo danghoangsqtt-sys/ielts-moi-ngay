@@ -3460,3 +3460,13 @@ mark.vp-w{background:color-mix(in srgb,var(--blue) 14%,transparent);color:inheri
 .lp-part:first-of-type{border-top:0;margin-top:0}
 .lp-tdet{margin:8px 0}.lp-tdet summary{cursor:pointer;padding:6px 0}
 .ml-ev .lp-say{padding:0 6px;min-height:0;height:24px;font-size:.8rem;margin-right:4px;vertical-align:middle}
+/* Lộ trình Viết từng bậc v3.2.0: biểu đồ tròn, bảng, quy trình, bản đồ; đề Task 2 */
+.t1-pies{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.t1-pie{flex:1 1 120px;max-width:160px}.t1-pie svg{width:100%;height:auto;display:block}
+.t1-legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.78rem;margin-top:6px;justify-content:center}.t1-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.t1-tbl-wrap{overflow-x:auto}.t1-tbl{border-collapse:collapse;font-size:.82rem;width:100%}.t1-tbl th,.t1-tbl td{border:1px solid var(--line);padding:4px 6px;text-align:right;white-space:nowrap}.t1-tbl thead th{background:var(--gray-bg);text-align:center}.t1-tbl tbody th{text-align:left;font-weight:500}
+.t1-proc{list-style:none;margin:0;padding:0;counter-reset:none}.t1-proc li{display:flex;gap:8px;align-items:center;font-size:.86rem;padding:5px 8px;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:4px;position:relative}
+.t1-proc li+li::before{content:'↓';position:absolute;top:-13px;left:14px;font-size:.7rem;color:var(--muted)}
+.t1-pn{flex:none;width:20px;height:20px;border-radius:50%;background:var(--blue-bg);color:var(--blue-tx);font-size:.72rem;font-weight:700;display:grid;place-items:center}
+.t1-maps{display:grid;grid-template-columns:1fr 1fr;gap:8px}.t1-map svg{width:100%;height:auto;display:block}
+.t2-prompt{border-left:3px solid var(--purple,#9065b0);background:var(--gray-bg);padding:8px 10px;border-radius:0 var(--radius) var(--radius) 0;margin:4px 0 10px;font-size:.92rem;font-style:italic}
+.t2-pk{font-style:normal;font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}

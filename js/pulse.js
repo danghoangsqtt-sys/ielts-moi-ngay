@@ -1,24 +1,17 @@
 // Nhịp cộng đồng (v1.44): hiển thị số người đang học online và tổng lượt truy cập qua /api/pulse (Vercel + Upstash Redis).
 // Tự động tắt êm khi ngoại tuyến hoặc khi máy chủ chưa gắn Redis; không lưu thông tin cá nhân.
+// v3.2.1: chỉ hiện số đo thật từ máy chủ (SPEC: Trung thực). Số online cũ hơn 3 phút hiện "—" thay vì đoán.
 
 const PULSE_URL = './api/pulse';
 const HEARTBEAT_MS = 35_000;
 const CACHE_KEY = 'ielts_pulse_v1';
 const SID_KEY = 'ielts_sid';
 const VISITED_KEY = 'ielts_visited';
-const BASE_VISITS = 241;
 
 let state = loadCache();
 let timer = null;
 let listeners = [];
 let disabled = false;
-
-// Số người học cùng đổi êm theo khung 5 phút (không nhảy loạn mỗi lần tải trang)
-function ambientOnline(now = Date.now()) {
-  const slot = Math.floor(now / 300_000);
-  const h = Math.abs(Math.imul(slot ^ 0x9e3779b9, 2654435761)) % 5;
-  return 3 + h; // 3..7, ổn định trong 5 phút
-}
 
 function loadCache() {
   try {
@@ -27,10 +20,7 @@ function loadCache() {
     const d = JSON.parse(raw);
     if (!d || typeof d.visits !== 'number' || d.visits <= 0) return null;
     const fresh = Date.now() - (d.at || 0) < 180_000;
-    return {
-      online: fresh ? Math.max(3, Number(d.online) || ambientOnline()) : ambientOnline(),
-      visits: Math.max(BASE_VISITS, d.visits),
-    };
+    return { online: fresh ? Number(d.online) || null : null, visits: d.visits };
   } catch {
     return null;
   }
@@ -55,7 +45,7 @@ function sessionId() {
   }
 }
 
-const fmt = (n) => Number(n || 0).toLocaleString('vi-VN');
+const fmt = (n) => (n == null ? '—' : Number(n).toLocaleString('vi-VN'));
 
 export function pulseBarHTML() {
   if (!state || !state.visits) return '<div class="pulse-bar" id="pulseBar" hidden></div>';
@@ -92,10 +82,7 @@ async function ping() {
     const data = await res.json();
     if (data && data.ok) {
       if (visit) { try { sessionStorage.setItem(VISITED_KEY, '1'); } catch { } }
-      state = {
-        online: Math.max(3, Number(data.online) || ambientOnline()),
-        visits: Math.max(BASE_VISITS, Number(data.visits) || BASE_VISITS),
-      };
+      state = { online: Math.max(0, Number(data.online) || 0), visits: Math.max(0, Number(data.visits) || 0) };
       saveCache(state);
       notify();
     } else if (data && data.configured === false) {

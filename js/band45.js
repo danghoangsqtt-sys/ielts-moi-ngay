@@ -788,7 +788,7 @@ function renderGrammarTabHTML(unit, gram, st) {
       <div class="b45-rule">
         <div class="b45-rlabel">${esc(r.label)}</div>
         <div class="b45-rform">${esc(r.formula)}</div>
-        ${r.good ? `<div class="b45-rex good"><span>✅</span><div>${markVocab(r.good, unit.lesson.vocabulary?.cards || [])}</div></div>` : ''}
+        ${r.good ? `<div class="b45-rex good"><span>✅</span><div>${markVocab(r.good, unit.lesson?.vocabulary?.cards || [])}</div></div>` : ''}
         ${r.bad ? `<div class="b45-rex bad"><span>❌</span><div><s>${esc(r.bad)}</s></div></div>` : ''}
       </div>`).join('')}
     </div>
@@ -797,7 +797,7 @@ function renderGrammarTabHTML(unit, gram, st) {
 }
 
 function bindGrammarTab(el, unit, gram, ctx) {
-  bindVocabMarks(el, unit.lesson.vocabulary?.cards || [], levelOf(unit.id));
+  bindVocabMarks(el, unit.lesson?.vocabulary?.cards || [], levelOf(unit.id));
   el.querySelector('#b45RunGram').onclick = () => {
     startQuiz(el, unit, 'grammar', { title: gram.title, sk: 'gra', items: gram.exercises }, ctx);
   };
@@ -994,7 +994,7 @@ function bindWritingTab(el, unit, wri, prog, ctx) {
   };
 
   // v1.98: đếm từ vựng của Unit đã dùng trong bài viết + gợi ý từ nên dùng thêm (ưu tiên từ đã nắm)
-  const vCards = unit.lesson.vocabulary?.cards || [];
+  const vCards = unit.lesson?.vocabulary?.cards || [];
   const wvEl = el.querySelector('#b45WVocab');
   const lvOf = levelOf(unit.id);
   let wvT = 0;
@@ -1205,7 +1205,7 @@ const levelOf = (unitId) => (c) => {
 
 function renderSkillTabHTML(unit, key, data, done) {
   const st = rlState(unit, key);
-  const vCards = unit.lesson.vocabulary?.cards || [];
+  const vCards = unit.lesson?.vocabulary?.cards || [];
   const isLis = key === 'listening';
   const qs = rlQuestions(data);
   let n = 0;
@@ -1303,7 +1303,7 @@ function renderSkillTabHTML(unit, key, data, done) {
 }
 
 function bindSkillTab(el, unit, key, data, ctx) {
-  bindVocabMarks(el, unit.lesson.vocabulary?.cards || [], levelOf(unit.id));
+  bindVocabMarks(el, unit.lesson?.vocabulary?.cards || [], levelOf(unit.id));
   const st = rlState(unit, key);
   const qs = rlQuestions(data);
   const blocks = rlBlocks(data);
