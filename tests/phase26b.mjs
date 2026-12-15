@@ -65,9 +65,9 @@ await test('26B.1 Khóa thử 30 giây sau 5 lần sai PIN liên tiếp', () => 
 
 await test('26B.2 Chia sẻ Zalo: nội dung chia sẻ không chứa PIN, tên tệp dễ nhận', () => {
   ok(!/\d{6}/.test(shareText()), 'shareText không có dãy 6 số');
-  ok(/^IELTS-chuyen-may-\d{4}-\d{2}-\d{2}\.json$/.test(syncFileName(new Date(2026, 11, 13))), 'Tên tệp');
+  ok(/^IELTS-chuyen-may-\d{4}-\d{2}-\d{2}\.txt$/.test(syncFileName(new Date(2026, 11, 13))), 'Tên tệp');
   const ui = read('js/sync-ui.js');
-  ok(ui.includes('navigator.share({ files: [file]') && ui.includes('text: shareText()'), 'Dùng navigator.share tệp với shareText');
+  ok(ui.includes('navigator.share(data)') && ui.includes('{ files: [file], title') && ui.includes('text: shareText()'), 'Dùng navigator.share tệp với shareText');
   ok(ui.includes('syncDlBtn'), 'Có nút tải tệp dự phòng');
 });
 

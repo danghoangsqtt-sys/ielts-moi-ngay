@@ -127,7 +127,9 @@ export function createPinLimiter(now = () => Date.now()) {
   };
 }
 
-export const syncFileName = (d = new Date()) => `IELTS-chuyen-may-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
+export const syncFileName = (d = new Date()) => `IELTS-chuyen-may-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.txt`;
+// .txt (không phải .json): Chrome Android chỉ cho chia sẻ tệp văn bản/ảnh/pdf, .json bị chặn nên bảng chia sẻ không hiện.
+export const isSyncFileName = (n = '') => /\.(json|txt)$/i.test(n);
 
 // Nội dung đi kèm khi chia sẻ — tuyệt đối không chứa PIN
 export function shareText() {

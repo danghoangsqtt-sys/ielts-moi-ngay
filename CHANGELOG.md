@@ -2,6 +2,14 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 2.0.0 · 2026-12-15
+
+- Luyện tập → Viết: thêm mục **📊 Task 1 từng bậc** (`js/write-t1path.js`, `data/writing/task1-path.json`). 9 chặng chia 4 bậc từ Band 2 lên Band 7: was/were/the → 5 câu đơn giản → nâng cấp từ học thuật → mẹo that of → mở bài và overview → thân bài → chart tăng giảm → câu Band 7 → sửa câu gượng.
+- Mỗi chặng: ôn nhanh quy tắc, khung câu liên quan và biểu đồ mẫu, rồi trắc nghiệm, ráp câu và tự viết 1 câu (chấm ngay: thiếu cụm nào, viết hoa, dấu chấm, overview không có số; có câu mẫu để so).
+- Câu sai được làm lại ở cuối chặng thay vì mất lượt; sao tính theo số câu đúng ngay lần đầu. Chặng sau mở khi xong chặng trước. Sổ tay 20 khung câu kèm ví dụ và nghĩa.
+- EXP Viết và vàng chỉ cộng khi xong chặng (lần đầu thưởng đủ, làm lại thưởng nhỏ). Band 4–5: tab Viết của Unit Task 1 có nút mở lộ trình này.
+- Sửa (1.98.1): nút "Gửi tệp qua Zalo" không mở bảng chia sẻ trên Android. Tệp chuyển máy đổi sang .txt (Chrome chặn chia sẻ .json), thử lại không kèm chữ, vẫn lỗi thì tự tải tệp về. Máy nhận đọc cả .txt và .json.
+
 ## 1.99.0 · 2026-12-15
 
 - Từ vựng bóc từ bài viết Task 2 của người học ("Children's lives in the past", Unit 2): 48 từ và cụm từ, mỗi từ có nghĩa, phiên âm, từ loại, họ từ, collocation, lỗi hay gặp và 2 câu ví dụ (một câu lấy từ chính bài viết).

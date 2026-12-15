@@ -4,7 +4,7 @@ import { esc, toast as defaultToast } from './utils.js';
 import { openReceiveRoom, connectSendRoom, qrPayload, parseQrPayload, isValidCode, isRiskyOverwrite, deviceLabel } from './device-sync.js';
 import { localSummary, buildSyncPackage, applyReceivedPackage, undoInfo, undoLastSync, UNDO_DAYS } from './sync-apply.js';
 import { reportText } from './sync-guard.js';
-import { genPin, encryptToFile, decryptFile, parseSyncFileText, isSyncFile, createPinLimiter, syncFileName, shareText } from './sync-file.js';
+import { genPin, encryptToFile, decryptFile, parseSyncFileText, isSyncFile, createPinLimiter, syncFileName, isSyncFileName, shareText } from './sync-file.js';
 import { summarizeData } from './device-sync.js';
 
 let activeRoom = null;
@@ -319,8 +319,9 @@ async function startFileSend(box, close, toast) {
     fileText = await encryptToFile(pkg, pin, { summary: summarizeData(pkg) });
   } catch (e) { return showError(box, close, e.message, () => startFileSend(box, close, toast)); }
   const name = syncFileName();
-  const file = new File([fileText], name, { type: 'application/json' });
-  const canShare = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+  const file = new File([fileText], name, { type: 'text/plain' });
+  let canShare = false;
+  try { canShare = !!(navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))); } catch { }
   box.innerHTML = `${head('📤 Gửi bằng tệp qua Zalo', '')}
     <div class="sync-pin-label">Mã PIN mở tệp — <b>ghi ra giấy</b> hoặc nhớ, sẽ gõ trên máy tính:</div>
     <div class="sync-code sync-pin">${pin.slice(0, 3)}<i></i>${pin.slice(3)}</div>
@@ -334,17 +335,24 @@ async function startFileSend(box, close, toast) {
     <div class="sync-safe">🔒 Tệp đã được mã hóa. <b>Không gửi mã PIN chung với tệp</b> — ai nhặt được tệp mà không có PIN cũng không mở được.</div>`;
   bindClose(box, close);
   const sb = box.querySelector('#syncShareBtn');
-  if (sb) sb.onclick = async () => {
-    try { await navigator.share({ files: [file], title: 'IELTS Mỗi Ngày · Chuyển máy', text: shareText() }); toast('✅ Đã mở bảng chia sẻ. Nhớ mã PIN nhé!', 3000); }
-    catch (e) { if (e?.name !== 'AbortError') toast('Không chia sẻ được, hãy dùng nút Tải tệp về máy.', 3500); }
-  };
-  box.querySelector('#syncDlBtn').onclick = () => {
+  const dl = () => {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(file); a.download = name;
     document.body.appendChild(a); a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
     toast(`⬇️ Đã tải "${name}". Gửi tệp này qua Zalo sang máy tính.`, 4000);
   };
+  // Một số ứng dụng (Zalo…) từ chối khi có cả chữ lẫn tệp: thử kèm chữ, lỗi thì gửi riêng tệp, vẫn lỗi thì tải về.
+  if (sb) sb.onclick = async () => {
+    const tries = [{ files: [file], title: 'IELTS Mỗi Ngày · Chuyển máy', text: shareText() }, { files: [file] }];
+    for (const data of tries) {
+      try { await navigator.share(data); toast('✅ Đã gửi tệp. Nhớ mã PIN nhé!', 3000); return; }
+      catch (e) { if (e?.name === 'AbortError') return; }
+    }
+    toast('Máy này không mở được bảng chia sẻ. Đã tải tệp về máy, hãy gửi tệp đó qua Zalo.', 4500);
+    dl();
+  };
+  box.querySelector('#syncDlBtn').onclick = dl;
 }
 
 // ---------- NHẬN BẰNG TỆP (kéo-thả / chọn tệp + PIN) ----------
@@ -353,7 +361,7 @@ async function startFileReceive(box, close, toast, file = null) {
   cleanupSession();
   box.innerHTML = `${head('📥 Nhận bằng tệp', 'Tệp IELTS-chuyen-may-… gửi từ điện thoại qua Zalo')}
     <label class="sync-drop" id="syncDrop">
-      <input type="file" accept=".json,application/json" hidden id="syncFileInp">
+      <input type="file" accept=".txt,.json,text/plain,application/json" hidden id="syncFileInp">
       <span class="sync-drop-ic">📂</span>
       <b>Kéo tệp thả vào đây</b>
       <small>hoặc bấm để chọn tệp từ thư mục Tải về</small>
@@ -493,7 +501,7 @@ export function installSyncDropZone(onFile) {
     if (ov) return;
     ov = document.createElement('div');
     ov.className = 'sync-dropall';
-    ov.innerHTML = '<div><span>📂</span><b>Thả tệp chuyển máy vào đây</b><small>Tệp IELTS-chuyen-may-… hoặc tệp sao lưu .json</small></div>';
+    ov.innerHTML = '<div><span>📂</span><b>Thả tệp chuyển máy vào đây</b><small>Tệp IELTS-chuyen-may-… (.txt) hoặc tệp sao lưu .json</small></div>';
     document.body.appendChild(ov);
   };
   const hide = () => { depth = 0; ov?.remove(); ov = null; };
@@ -505,7 +513,7 @@ export function installSyncDropZone(onFile) {
     e.preventDefault();
     const f = e.dataTransfer?.files?.[0];
     hide();
-    if (f && /\.json$/i.test(f.name)) onFile(f);
+    if (f && isSyncFileName(f.name)) onFile(f);
   });
 }
 
