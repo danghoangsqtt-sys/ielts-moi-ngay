@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 15/12/2026 · ứng với app v3.3.0 (service worker `ielts-v173`, gói hình `ielts-assets-v10`)
+Phiên bản đặc tả: 1.0 · cập nhật 15/12/2026 · ứng với app v3.4.0 (service worker `ielts-v174`, gói hình `ielts-assets-v10`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -480,6 +480,13 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Giờ đọc bằng lời (“half past ten”) thì `text` ghi chữ số (10:30), `say` ghi cách đọc.
 - Thi chặng: phiếu 9 ô (`notesTitle`), `plays: 2`. Không đổi dữ liệu người học (dùng chung `meta.listenPath`).
 - Kiểm thử: `tests/listen-path.mjs` (30B.1–30B.3), `tests/listen-path-play.mjs` (Chrome 390×844: chọn sai mất sao, lời ẩn ở nấc 2, thi 9/9 có kỹ năng, vàng chỉ cộng khi xong).
+
+### 4.62 🎧 Nghe từ gốc đủ 7 chặng (v3.4.0)
+- Thêm `data/listening/path/` `mcq.json`, `matching.json`, `map.json`, `notes.json`, `mock.json`. Mỗi chặng 2–6: 3 nấc × 4 màn × 3 câu (`show` → `after` có `tapSentence` → `real`) + thi chặng nghe tối đa 2 lần. Toàn bộ hội thoại, bài giảng, sơ đồ tự soạn.
+- Multiple Choice: nấc 1 `eliminate` (gạch 1) rồi `choose`; nấc 2 `choose` có `why` giải thích lựa chọn sai. Matching: danh sách dùng chung `list` (bước `options: "@list"`), có ý thừa; thi chặng `options` + `selectText`. Notes: `typeIn` tối đa 2 từ.
+- Map: mỗi màn có `map` {w, h, shapes [{x, y, w, h, kind, label?, key?}], you, north}; 3 kiểu bố cục (ngã tư 8 toà, công viên quanh hồ, hành lang 6 phòng). Lựa chọn là chữ cái có trên sơ đồ; thi chặng `map` + `options` chữ cái, `hideList`.
+- Thi thử: `tests` 3 đề × 4 `parts` (Part 1 `form`, Part 2–3 trộn `mcq` / `matching` / `map`, Part 4 `notes`), mỗi `section.type` là id chặng để bảng “Dạng bạn hay sai” dẫn về đúng chặng. Không có `plays` → nghe 1 lần.
+- Không đổi dữ liệu người học. Kiểm thử: `tests/listen-path.mjs` (17 mục), `tests/listen-path-play.mjs`.
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 

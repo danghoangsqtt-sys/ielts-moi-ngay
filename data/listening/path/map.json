@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "id": "map",
+  "name": "Map / Plan Labelling",
+  "intro": "Map / Plan Labelling: nghe chỉ đường rồi ghi chữ cái đúng cho từng nơi trên sơ đồ (bản đồ phố, công viên, mặt bằng toà nhà). Bắt đầu từ chấm “You are here”, theo hướng Bắc (N), và nghe các từ chỉ vị trí: opposite, next to, between, on the corner, at the end, north-east… Bẫy hay gặp: “used to be… but now”, “many people think… but actually”.",
+  "levels": [
+    {
+      "level": 1,
+      "em": "👀",
+      "name": "Nghe có lời, nhìn sơ đồ",
+      "transcript": "show",
+      "goal": "Vừa nghe vừa nhìn lời và sơ đồ, chọn chữ cái đúng cho mỗi nơi.",
+      "tip": "Tìm chấm đỏ “You are here” trước. Mũi tên N chỉ hướng Bắc (lên trên). Khi người nói rẽ, tự xoay hướng trong đầu: đang đi lên mà rẽ phải là sang phải sơ đồ.",
+      "rounds": [
+        {
+          "id": "mp1-01",
+          "title": "Station Road",
+          "scene": "Hướng dẫn viên chỉ đường quanh ngã tư ở đầu phố Station Road.",
+          "map": {"title": "Station Road", "w": 300, "h": 230, "shapes": [{"x": 0, "y": 95, "w": 300, "h": 30, "kind": "road"}, {"x": 135, "y": 0, "w": 30, "h": 230, "kind": "road"}, {"x": 10, "y": 10, "w": 55, "h": 75}, {"x": 75, "y": 10, "w": 55, "h": 75, "key": "B"}, {"x": 175, "y": 10, "w": 55, "h": 75}, {"x": 240, "y": 10, "w": 55, "h": 75, "key": "C"}, {"x": 10, "y": 135, "w": 55, "h": 70, "key": "D"}, {"x": 75, "y": 135, "w": 55, "h": 70, "label": "Bank", "small": true}, {"x": 175, "y": 135, "w": 55, "h": 70, "key": "A"}, {"x": 240, "y": 135, "w": 55, "h": 70}], "you": {"x": 150, "y": 216}},
+          "lines": [{"who": "Guide", "g": "f", "text": "You are here at the bottom of Station Road, walking north."}, {"who": "Guide", "g": "f", "text": "The café is right next to you, on your right, opposite the bank."}, {"who": "Guide", "g": "f", "text": "Walk up to the crossroads and turn right. The post office is the second building on your left."}, {"who": "Guide", "g": "f", "text": "The bakery is on the corner, on your left, as you go straight over the crossroads."}],
+          "items": [
+            {"prompt": "Café", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D"], "answer": "A"}], "answer": "A", "evidence": "The café is right next to you, on your right, opposite the bank.", "keyPair": ["Café", "on your right, opposite the bank"], "explain": "Đi về phía Bắc, bên phải ngay cạnh bạn, đối diện ngân hàng (bank) → A."},
+            {"prompt": "Post office", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D"], "answer": "C"}], "answer": "C", "evidence": "The post office is the second building on your left.", "keyPair": ["Post office", "the second building on your left"], "explain": "Rẽ phải ở ngã tư là đi về phía Đông; bên trái là phía Bắc. Toà thứ hai → C."},
+            {"prompt": "Bakery", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D"], "answer": "B"}], "answer": "B", "evidence": "The bakery is on the corner, on your left, as you go straight over the crossroads.", "keyPair": ["Bakery", "on the corner, on your left"], "explain": "Đi thẳng qua ngã tư, toà ở góc bên trái → B."}
+          ]
+        },
+        {
+          "id": "mp1-02",
+          "title": "Green Park",
+          "scene": "Một kiểm lâm giới thiệu các khu trong công viên.",
+          "map": {"title": "Green Park", "w": 300, "h": 230, "shapes": [{"x": 0, "y": 0, "w": 300, "h": 230, "kind": "park"}, {"x": 110, "y": 75, "w": 80, "h": 65, "kind": "water", "label": "Lake"}, {"x": 145, "y": 140, "w": 10, "h": 80, "kind": "path"}, {"x": 10, "y": 10, "w": 80, "h": 55, "key": "A"}, {"x": 210, "y": 10, "w": 80, "h": 55, "key": "B"}, {"x": 10, "y": 80, "w": 80, "h": 55, "key": "C"}, {"x": 210, "y": 80, "w": 80, "h": 55, "key": "D"}, {"x": 210, "y": 150, "w": 80, "h": 55, "key": "E"}], "you": {"x": 150, "y": 222}},
+          "lines": [{"who": "Ranger", "g": "m", "text": "Welcome to Green Park. We're standing at the main gate, on the south side."}, {"who": "Ranger", "g": "m", "text": "The children's playground is in the north-east corner of the park."}, {"who": "Ranger", "g": "m", "text": "The café is just west of the lake."}, {"who": "Ranger", "g": "m", "text": "And the toilets are in the south-east corner, near the gate."}],
+          "items": [
+            {"prompt": "Playground", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "B"}], "answer": "B", "evidence": "The children's playground is in the north-east corner of the park.", "keyPair": ["Playground", "the north-east corner"], "explain": "north-east = Đông Bắc: góc trên bên phải (mũi tên N chỉ lên trên) → B."},
+            {"prompt": "Café", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "C"}], "answer": "C", "evidence": "The café is just west of the lake.", "keyPair": ["Café", "just west of the lake"], "explain": "west of the lake = bên trái hồ → C."},
+            {"prompt": "Toilets", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "E"}], "answer": "E", "evidence": "And the toilets are in the south-east corner, near the gate.", "keyPair": ["Toilets", "the south-east corner"], "explain": "south-east = Đông Nam: góc dưới bên phải → E."}
+          ]
+        },
+        {
+          "id": "mp1-03",
+          "title": "School corridor",
+          "scene": "Cô giáo chỉ các phòng dọc hành lang của trường.",
+          "map": {"title": "Ground floor", "w": 300, "h": 220, "shapes": [{"x": 0, "y": 95, "w": 300, "h": 30, "kind": "path"}, {"x": 10, "y": 10, "w": 90, "h": 85, "kind": "room", "label": "Office", "small": true}, {"x": 105, "y": 10, "w": 90, "h": 85, "kind": "room", "key": "A"}, {"x": 200, "y": 10, "w": 90, "h": 85, "kind": "room", "key": "B"}, {"x": 10, "y": 125, "w": 90, "h": 85, "kind": "room", "key": "C"}, {"x": 105, "y": 125, "w": 90, "h": 85, "kind": "room", "key": "D"}, {"x": 200, "y": 125, "w": 90, "h": 85, "kind": "room", "key": "E"}], "you": {"x": 12, "y": 110}, "north": false},
+          "lines": [{"who": "Teacher", "g": "f", "text": "Welcome to the school. You're standing at the entrance, at the west end of the corridor."}, {"who": "Teacher", "g": "f", "text": "The library is the first room on your right as you walk down the corridor."}, {"who": "Teacher", "g": "f", "text": "The science lab is at the far end of the corridor, on the left."}, {"who": "Teacher", "g": "f", "text": "The music room is between the office and the science lab."}],
+          "items": [
+            {"prompt": "Library", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "C"}], "answer": "C", "evidence": "The library is the first room on your right as you walk down the corridor.", "keyPair": ["Library", "the first room on your right"], "explain": "Đi dọc hành lang từ trái sang phải: bên phải là dãy dưới. Phòng đầu tiên → C."},
+            {"prompt": "Science lab", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "B"}], "answer": "B", "evidence": "The science lab is at the far end of the corridor, on the left.", "keyPair": ["Science lab", "at the far end of the corridor, on the left"], "explain": "Cuối hành lang (far end), bên trái là dãy trên → B."},
+            {"prompt": "Music room", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "A"}], "answer": "A", "evidence": "The music room is between the office and the science lab.", "keyPair": ["Music room", "between the office and the science lab"], "explain": "between = ở giữa văn phòng (Office) và phòng thí nghiệm (B) → A."}
+          ]
+        },
+        {
+          "id": "mp1-04",
+          "title": "Hilltop Campsite",
+          "scene": "Chủ khu cắm trại chỉ đường cho khách mới đến.",
+          "map": {"title": "Hilltop Campsite", "w": 300, "h": 230, "shapes": [{"x": 0, "y": 95, "w": 300, "h": 30, "kind": "road"}, {"x": 135, "y": 0, "w": 30, "h": 230, "kind": "road"}, {"x": 10, "y": 10, "w": 55, "h": 75}, {"x": 75, "y": 10, "w": 55, "h": 75}, {"x": 175, "y": 10, "w": 55, "h": 75, "key": "C"}, {"x": 240, "y": 10, "w": 55, "h": 75}, {"x": 10, "y": 135, "w": 55, "h": 70, "key": "A"}, {"x": 75, "y": 135, "w": 55, "h": 70, "key": "B"}, {"x": 175, "y": 135, "w": 55, "h": 70}, {"x": 240, "y": 135, "w": 55, "h": 70, "key": "D"}], "you": {"x": 150, "y": 216}},
+          "lines": [{"who": "Owner", "g": "m", "text": "Welcome to Hilltop Campsite. You're at the entrance, at the bottom of the main road."}, {"who": "Owner", "g": "m", "text": "Reception is the first building on your left."}, {"who": "Owner", "g": "m", "text": "For the shower block, go to the crossroads and turn left. It's the last building on your left."}, {"who": "Owner", "g": "m", "text": "The shop is on the right just after you cross the crossroads."}],
+          "items": [
+            {"prompt": "Shower block", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D"], "answer": "A"}], "answer": "A", "evidence": "It's the last building on your left.", "keyPair": ["Shower block", "the last building on your left"], "explain": "Rẽ trái ở ngã tư là đi về phía Tây; bên trái là dãy dưới. Toà cuối cùng → A."},
+            {"prompt": "Shop", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D"], "answer": "C"}], "answer": "C", "evidence": "The shop is on the right just after you cross the crossroads.", "keyPair": ["Shop", "on the right just after you cross the crossroads"], "explain": "Qua ngã tư đi tiếp về phía Bắc, ngay bên phải → C."},
+            {"prompt": "Reception", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D"], "answer": "B"}], "answer": "B", "evidence": "Reception is the first building on your left.", "keyPair": ["Reception", "the first building on your left"], "explain": "Toà đầu tiên bên trái, ngay khi bắt đầu đi → B."}
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "em": "🙈",
+      "name": "Chọn rồi tìm câu",
+      "transcript": "after",
+      "goal": "Lời bài ẩn: chọn chữ cái, rồi mở lời và chạm câu chỉ đường cho nơi đó.",
+      "tip": "Từ chỉ vị trí cần thuộc: opposite (đối diện), next to (bên cạnh), between (ở giữa), on the corner (ở góc), at the far end (ở cuối), north-west (Tây Bắc). Coi chừng “used to be… but now”.",
+      "rounds": [
+        {
+          "id": "mp2-01",
+          "title": "Mill Road",
+          "scene": "Hướng dẫn viên chỉ đường ở trung tâm thị trấn.",
+          "map": {"title": "Mill Road", "w": 300, "h": 230, "shapes": [{"x": 0, "y": 95, "w": 300, "h": 30, "kind": "road"}, {"x": 135, "y": 0, "w": 30, "h": 230, "kind": "road"}, {"x": 10, "y": 10, "w": 55, "h": 75, "key": "B"}, {"x": 75, "y": 10, "w": 55, "h": 75, "key": "C"}, {"x": 175, "y": 10, "w": 55, "h": 75}, {"x": 240, "y": 10, "w": 55, "h": 75, "key": "D"}, {"x": 10, "y": 135, "w": 55, "h": 70}, {"x": 75, "y": 135, "w": 55, "h": 70, "key": "A"}, {"x": 175, "y": 135, "w": 55, "h": 70, "label": "Cinema", "small": true}, {"x": 240, "y": 135, "w": 55, "h": 70, "key": "E"}], "you": {"x": 150, "y": 216}},
+          "lines": [{"who": "Guide", "g": "m", "text": "We're at the bottom of Mill Road, and the cinema is on our right."}, {"who": "Guide", "g": "m", "text": "The pharmacy is directly opposite the cinema."}, {"who": "Guide", "g": "m", "text": "If you go straight over the crossroads, the bookshop is the first building on your left."}, {"who": "Guide", "g": "m", "text": "To find the sports shop, turn right at the crossroads. It's next to the cinema, at the end of the road."}],
+          "items": [
+            {"prompt": "Pharmacy", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "A"}, {"kind": "tapSentence"}], "answer": "A", "evidence": "The pharmacy is directly opposite the cinema.", "keyPair": ["Pharmacy", "directly opposite the cinema"], "explain": "directly opposite = đối diện thẳng rạp phim (bên kia đường) → A."},
+            {"prompt": "Bookshop", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "C", "why": {"1": "B là toà thứ hai, xa ngã tư hơn."}}, {"kind": "tapSentence"}], "answer": "C", "evidence": "If you go straight over the crossroads, the bookshop is the first building on your left.", "keyPair": ["Bookshop", "the first building on your left"], "explain": "Qua ngã tư, toà đầu tiên bên trái → C."},
+            {"prompt": "Sports shop", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "E", "why": {"3": "D nằm phía Bắc, bên trái khi rẽ phải."}}, {"kind": "tapSentence"}], "answer": "E", "evidence": "It's next to the cinema, at the end of the road.", "keyPair": ["Sports shop", "next to the cinema, at the end of the road"], "explain": "Rẽ phải (đi về phía Đông), cạnh rạp phim, ở cuối đường → E."}
+          ]
+        },
+        {
+          "id": "mp2-02",
+          "title": "City Zoo",
+          "scene": "Nhân viên vườn thú chỉ vị trí các khu.",
+          "map": {"title": "City Zoo", "w": 300, "h": 230, "shapes": [{"x": 0, "y": 0, "w": 300, "h": 230, "kind": "park"}, {"x": 110, "y": 75, "w": 80, "h": 65, "kind": "water", "label": "Lake"}, {"x": 145, "y": 140, "w": 10, "h": 80, "kind": "path"}, {"x": 10, "y": 10, "w": 80, "h": 55, "key": "A"}, {"x": 210, "y": 10, "w": 80, "h": 55, "key": "B"}, {"x": 10, "y": 80, "w": 80, "h": 55, "key": "C"}, {"x": 210, "y": 80, "w": 80, "h": 55, "key": "D"}, {"x": 210, "y": 150, "w": 80, "h": 55, "key": "E"}], "you": {"x": 150, "y": 222}},
+          "lines": [{"who": "Keeper", "g": "f", "text": "Welcome to the zoo. You're at the entrance, at the south of the park."}, {"who": "Keeper", "g": "f", "text": "The penguins are near the water, on the east side of the lake."}, {"who": "Keeper", "g": "f", "text": "Many people think the lions are next to the entrance, but they're actually in the far north-west corner."}, {"who": "Keeper", "g": "f", "text": "The gift shop is in the south-east corner, so you'll see it on your way out."}],
+          "items": [
+            {"prompt": "Penguins", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "D"}, {"kind": "tapSentence"}], "answer": "D", "evidence": "The penguins are near the water, on the east side of the lake.", "keyPair": ["Penguins", "on the east side of the lake"], "explain": "east side of the lake = bên phải hồ → D."},
+            {"prompt": "Lions", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "A", "why": {"4": "đây là điều nhiều người tưởng (next to the entrance), không đúng."}}, {"kind": "tapSentence"}], "answer": "A", "evidence": "Many people think the lions are next to the entrance, but they're actually in the far north-west corner.", "keyPair": ["Lions", "the far north-west corner"], "explain": "Bẫy “many people think… but actually”: góc Tây Bắc (trên bên trái) → A."},
+            {"prompt": "Gift shop", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "E"}, {"kind": "tapSentence"}], "answer": "E", "evidence": "The gift shop is in the south-east corner, so you'll see it on your way out.", "keyPair": ["Gift shop", "the south-east corner"], "explain": "south-east = dưới bên phải → E."}
+          ]
+        },
+        {
+          "id": "mp2-03",
+          "title": "Our office",
+          "scene": "Quản lý giới thiệu sơ đồ văn phòng.",
+          "map": {"title": "Office plan", "w": 300, "h": 220, "shapes": [{"x": 0, "y": 95, "w": 300, "h": 30, "kind": "path"}, {"x": 10, "y": 10, "w": 90, "h": 85, "kind": "room", "key": "A"}, {"x": 105, "y": 10, "w": 90, "h": 85, "kind": "room", "label": "Kitchen", "small": true}, {"x": 200, "y": 10, "w": 90, "h": 85, "kind": "room", "key": "B"}, {"x": 10, "y": 125, "w": 90, "h": 85, "kind": "room", "key": "C"}, {"x": 105, "y": 125, "w": 90, "h": 85, "kind": "room", "key": "D"}, {"x": 200, "y": 125, "w": 90, "h": 85, "kind": "room", "key": "E"}], "you": {"x": 12, "y": 110}, "north": false},
+          "lines": [{"who": "Manager", "g": "m", "text": "This is the plan of our office. You come in at the west end of the corridor."}, {"who": "Manager", "g": "m", "text": "My office is the first room on your left."}, {"who": "Manager", "g": "m", "text": "The meeting room is opposite the kitchen, in the middle of the corridor on the right."}, {"who": "Manager", "g": "m", "text": "And the printer room is the last room on the right, at the far end."}],
+          "items": [
+            {"prompt": "Manager's office", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "A"}, {"kind": "tapSentence"}], "answer": "A", "evidence": "My office is the first room on your left.", "keyPair": ["office", "the first room on your left"], "explain": "Bên trái là dãy trên, phòng đầu tiên → A."},
+            {"prompt": "Meeting room", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "D"}, {"kind": "tapSentence"}], "answer": "D", "evidence": "The meeting room is opposite the kitchen, in the middle of the corridor on the right.", "keyPair": ["Meeting room", "opposite the kitchen"], "explain": "Đối diện bếp (Kitchen), giữa hành lang, bên phải → D."},
+            {"prompt": "Printer room", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "E"}, {"kind": "tapSentence"}], "answer": "E", "evidence": "And the printer room is the last room on the right, at the far end.", "keyPair": ["Printer room", "the last room on the right"], "explain": "Phòng cuối cùng bên phải → E."}
+          ]
+        },
+        {
+          "id": "mp2-04",
+          "title": "Willow Farm",
+          "scene": "Bác nông dân chỉ các khu cho khách tham quan trang trại.",
+          "map": {"title": "Willow Farm", "w": 300, "h": 230, "shapes": [{"x": 0, "y": 0, "w": 300, "h": 230, "kind": "park"}, {"x": 110, "y": 75, "w": 80, "h": 65, "kind": "water", "label": "Pond"}, {"x": 145, "y": 140, "w": 10, "h": 80, "kind": "path"}, {"x": 10, "y": 10, "w": 80, "h": 55, "key": "A"}, {"x": 210, "y": 10, "w": 80, "h": 55, "key": "B"}, {"x": 10, "y": 80, "w": 80, "h": 55, "key": "C"}, {"x": 210, "y": 80, "w": 80, "h": 55, "key": "D"}, {"x": 210, "y": 150, "w": 80, "h": 55, "key": "E"}], "you": {"x": 150, "y": 222}},
+          "lines": [{"who": "Farmer", "g": "m", "text": "You're at the farm gate, on the south side."}, {"who": "Farmer", "g": "m", "text": "The sheep field is in the north-east, behind the pond."}, {"who": "Farmer", "g": "m", "text": "Visitors can feed the goats in the field to the west of the pond."}, {"who": "Farmer", "g": "m", "text": "The tea room used to be next to the gate, but now it's in the north-west corner."}],
+          "items": [
+            {"prompt": "Sheep", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "B"}, {"kind": "tapSentence"}], "answer": "B", "evidence": "The sheep field is in the north-east, behind the pond.", "keyPair": ["Sheep", "in the north-east"], "explain": "north-east = trên bên phải → B."},
+            {"prompt": "Goats", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "C"}, {"kind": "tapSentence"}], "answer": "C", "evidence": "Visitors can feed the goats in the field to the west of the pond.", "keyPair": ["goats", "to the west of the pond"], "explain": "west of the pond = bên trái ao → C."},
+            {"prompt": "Tea room", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "A", "why": {"4": "E ở gần cổng, là chỗ cũ (used to be)."}}, {"kind": "tapSentence"}], "answer": "A", "evidence": "The tea room used to be next to the gate, but now it's in the north-west corner.", "keyPair": ["tea room", "now it's in the north-west corner"], "explain": "Bẫy “used to be… but now”: giờ ở góc Tây Bắc → A."}
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "em": "🎧",
+      "name": "Như đề thật",
+      "transcript": "real",
+      "goal": "Chỉ nghe, chọn chữ cái trên sơ đồ. Lời bài hiện sau khi trả lời.",
+      "tip": "Lấy ngón tay dò theo đường đi trên sơ đồ khi nghe. Đáp án đi theo thứ tự lời nói, nên lỡ 1 nơi thì nghe nơi tiếp theo.",
+      "rounds": [
+        {
+          "id": "mp3-01",
+          "title": "Sports centre",
+          "scene": "Lễ tân giới thiệu tầng trệt của trung tâm thể thao.",
+          "map": {"title": "Ground floor", "w": 300, "h": 220, "shapes": [{"x": 0, "y": 95, "w": 300, "h": 30, "kind": "path"}, {"x": 10, "y": 10, "w": 90, "h": 85, "kind": "room", "key": "A"}, {"x": 105, "y": 10, "w": 90, "h": 85, "kind": "room", "key": "B"}, {"x": 200, "y": 10, "w": 90, "h": 85, "kind": "room", "key": "C"}, {"x": 10, "y": 125, "w": 90, "h": 85, "kind": "room", "label": "Reception", "small": true}, {"x": 105, "y": 125, "w": 90, "h": 85, "kind": "room", "key": "D"}, {"x": 200, "y": 125, "w": 90, "h": 85, "kind": "room", "key": "E"}], "you": {"x": 12, "y": 110}, "north": false},
+          "lines": [{"who": "Receptionist", "g": "f", "text": "Here's a quick guide to the ground floor. You've come in at the west end."}, {"who": "Receptionist", "g": "f", "text": "The changing rooms are opposite reception, on the left."}, {"who": "Receptionist", "g": "f", "text": "The café is at the end of the corridor on the left."}, {"who": "Receptionist", "g": "f", "text": "The squash courts are between reception and the room at the end on the right."}],
+          "items": [{"prompt": "Changing rooms", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "A"}], "answer": "A", "evidence": "The changing rooms are opposite reception, on the left.", "explain": "Đối diện quầy lễ tân, bên trái → A."}, {"prompt": "Café", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "C"}], "answer": "C", "evidence": "The café is at the end of the corridor on the left.", "explain": "Cuối hành lang, bên trái → C."}, {"prompt": "Squash courts", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "D"}], "answer": "D", "evidence": "The squash courts are between reception and the room at the end on the right.", "explain": "Giữa quầy lễ tân và phòng cuối bên phải → D."}]
+        },
+        {
+          "id": "mp3-02",
+          "title": "Church Lane",
+          "scene": "Hướng dẫn viên dẫn đoàn đi qua làng.",
+          "map": {"title": "Church Lane", "w": 300, "h": 230, "shapes": [{"x": 0, "y": 95, "w": 300, "h": 30, "kind": "road"}, {"x": 135, "y": 0, "w": 30, "h": 230, "kind": "road"}, {"x": 10, "y": 10, "w": 55, "h": 75, "key": "C"}, {"x": 75, "y": 10, "w": 55, "h": 75}, {"x": 175, "y": 10, "w": 55, "h": 75, "label": "Church", "small": true}, {"x": 240, "y": 10, "w": 55, "h": 75, "key": "D"}, {"x": 10, "y": 135, "w": 55, "h": 70, "key": "A"}, {"x": 75, "y": 135, "w": 55, "h": 70, "key": "B"}, {"x": 175, "y": 135, "w": 55, "h": 70}, {"x": 240, "y": 135, "w": 55, "h": 70, "key": "E"}], "you": {"x": 150, "y": 216}},
+          "lines": [{"who": "Guide", "g": "m", "text": "We're at the bottom of Church Lane, walking north towards the crossroads."}, {"who": "Guide", "g": "m", "text": "The village hall is the building on the corner, on your left, just before the crossroads."}, {"who": "Guide", "g": "m", "text": "At the crossroads, turn left, and the old school is the second building on the right."}, {"who": "Guide", "g": "m", "text": "The pub is next door to the church, further along the road to the east."}],
+          "items": [{"prompt": "Village hall", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "B"}], "answer": "B", "evidence": "The village hall is the building on the corner, on your left, just before the crossroads.", "explain": "Toà ở góc bên trái, ngay trước ngã tư → B."}, {"prompt": "Old school", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "C"}], "answer": "C", "evidence": "At the crossroads, turn left, and the old school is the second building on the right.", "explain": "Rẽ trái (đi về phía Tây), bên phải là dãy trên. Toà thứ hai → C."}, {"prompt": "Pub", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "D"}], "answer": "D", "evidence": "The pub is next door to the church, further along the road to the east.", "explain": "next door to the church = ngay cạnh nhà thờ, xa hơn về phía Đông → D."}]
+        },
+        {
+          "id": "mp3-03",
+          "title": "Rose Gardens",
+          "scene": "Người làm vườn giới thiệu khu vườn.",
+          "map": {"title": "Rose Gardens", "w": 300, "h": 230, "shapes": [{"x": 0, "y": 0, "w": 300, "h": 230, "kind": "park"}, {"x": 110, "y": 75, "w": 80, "h": 65, "kind": "water", "label": "Fountain"}, {"x": 145, "y": 140, "w": 10, "h": 80, "kind": "path"}, {"x": 10, "y": 10, "w": 80, "h": 55, "key": "A"}, {"x": 210, "y": 10, "w": 80, "h": 55, "key": "B"}, {"x": 10, "y": 80, "w": 80, "h": 55, "key": "C"}, {"x": 210, "y": 80, "w": 80, "h": 55, "key": "D"}, {"x": 210, "y": 150, "w": 80, "h": 55, "key": "E"}], "you": {"x": 150, "y": 222}},
+          "lines": [{"who": "Gardener", "g": "f", "text": "You're standing at the main gate, on the south side of the garden."}, {"who": "Gardener", "g": "f", "text": "The rose garden is in the north-west, not the north-east as the old map shows."}, {"who": "Gardener", "g": "f", "text": "The greenhouse is directly east of the fountain."}, {"who": "Gardener", "g": "f", "text": "And the picnic area is in the south-east corner, close to where we are now."}],
+          "items": [{"prompt": "Rose garden", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "A"}], "answer": "A", "evidence": "The rose garden is in the north-west, not the north-east as the old map shows.", "explain": "Bẫy: bản đồ cũ ghi Đông Bắc. Đúng là Tây Bắc → A."}, {"prompt": "Greenhouse", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "D"}], "answer": "D", "evidence": "The greenhouse is directly east of the fountain.", "explain": "directly east of the fountain = ngay bên phải đài phun nước → D."}, {"prompt": "Picnic area", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "E"}], "answer": "E", "evidence": "And the picnic area is in the south-east corner, close to where we are now.", "explain": "Đông Nam = dưới bên phải, gần cổng → E."}]
+        },
+        {
+          "id": "mp3-04",
+          "title": "Hospital ground floor",
+          "scene": "Y tá chỉ các khoa ở tầng trệt bệnh viện.",
+          "map": {"title": "Ground floor", "w": 300, "h": 220, "shapes": [{"x": 0, "y": 95, "w": 300, "h": 30, "kind": "path"}, {"x": 10, "y": 10, "w": 90, "h": 85, "kind": "room", "label": "Reception", "small": true}, {"x": 105, "y": 10, "w": 90, "h": 85, "kind": "room", "key": "A"}, {"x": 200, "y": 10, "w": 90, "h": 85, "kind": "room", "key": "B"}, {"x": 10, "y": 125, "w": 90, "h": 85, "kind": "room", "key": "C"}, {"x": 105, "y": 125, "w": 90, "h": 85, "kind": "room", "key": "D"}, {"x": 200, "y": 125, "w": 90, "h": 85, "kind": "room", "key": "E"}], "you": {"x": 12, "y": 110}, "north": false},
+          "lines": [{"who": "Nurse", "g": "m", "text": "Welcome. You're at the main entrance, at the west end of the corridor."}, {"who": "Nurse", "g": "m", "text": "The X-ray department is the last room on the left."}, {"who": "Nurse", "g": "m", "text": "The pharmacy is the first room on the right, opposite reception."}, {"who": "Nurse", "g": "m", "text": "The waiting room is in the middle on the right, next to the pharmacy."}],
+          "items": [{"prompt": "X-ray", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "B"}], "answer": "B", "evidence": "The X-ray department is the last room on the left.", "explain": "Phòng cuối, bên trái → B."}, {"prompt": "Pharmacy", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "C"}], "answer": "C", "evidence": "The pharmacy is the first room on the right, opposite reception.", "explain": "Phòng đầu bên phải, đối diện lễ tân → C."}, {"prompt": "Waiting room", "steps": [{"kind": "choose", "options": ["A", "B", "C", "D", "E"], "answer": "D"}], "answer": "D", "evidence": "The waiting room is in the middle on the right, next to the pharmacy.", "explain": "Giữa, bên phải, cạnh nhà thuốc → D."}]
+        }
+      ]
+    }
+  ],
+  "exam": {
+    "title": "Riverside Town Centre",
+    "plays": 2,
+    "scene": "Hướng dẫn viên chỉ đường cho du khách ở trung tâm thị trấn.",
+    "map": {
+      "title": "Riverside Town Centre",
+      "w": 300,
+      "h": 230,
+      "shapes": [
+        {"x": 0, "y": 95, "w": 300, "h": 30, "kind": "road"},
+        {"x": 135, "y": 0, "w": 30, "h": 230, "kind": "road"},
+        {"x": 10, "y": 10, "w": 55, "h": 75, "key": "C"},
+        {"x": 75, "y": 10, "w": 55, "h": 75, "key": "D"},
+        {"x": 175, "y": 10, "w": 55, "h": 75, "label": "Town hall", "small": true},
+        {"x": 240, "y": 10, "w": 55, "h": 75, "key": "E"},
+        {"x": 10, "y": 135, "w": 55, "h": 70, "key": "B"},
+        {"x": 75, "y": 135, "w": 55, "h": 70, "label": "Car park", "small": true},
+        {"x": 175, "y": 135, "w": 55, "h": 70, "key": "A"},
+        {"x": 240, "y": 135, "w": 55, "h": 70, "key": "F"}
+      ],
+      "you": {
+        "x": 150,
+        "y": 216
+      }
+    },
+    "lines": [
+      {
+        "who": "Guide",
+        "g": "f",
+        "text": "Hello, and welcome to Riverside. We're at the bottom of Bridge Street, by the car park."
+      },
+      {
+        "who": "Guide",
+        "g": "f",
+        "text": "The tourist information centre is directly opposite the car park, so it's very easy to find."
+      },
+      {
+        "who": "Guide",
+        "g": "f",
+        "text": "Walk up to the crossroads and turn left. The art gallery is the building at the end, on your right."
+      },
+      {
+        "who": "Guide",
+        "g": "f",
+        "text": "The market hall is on the corner, on your left, as you go straight over the crossroads."
+      },
+      {
+        "who": "Guide",
+        "g": "f",
+        "text": "If you turn right at the crossroads, the museum is next to the town hall, at the end of the road."
+      },
+      {
+        "who": "Guide",
+        "g": "f",
+        "text": "The library used to be beside the car park, but it moved last year. It's now at the far end of the road on the right after you turn right."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Questions 1–5",
+        "instruction": "Label the map below. Choose the correct letter, A–F, for each place.",
+        "options": [{"key": "A", "text": ""}, {"key": "B", "text": ""}, {"key": "C", "text": ""}, {"key": "D", "text": ""}, {"key": "E", "text": ""}, {"key": "F", "text": ""}],
+        "hideList": true,
+        "items": [
+          {"prompt": "Tourist information", "answer": "A", "evidence": "The tourist information centre is directly opposite the car park, so it's very easy to find.", "explain": "Đối diện bãi đỗ xe, bên kia đường → A."},
+          {"prompt": "Art gallery", "answer": "C", "evidence": "The art gallery is the building at the end, on your right.", "explain": "Rẽ trái (Tây), bên phải là dãy trên, toà cuối → C."},
+          {"prompt": "Market hall", "answer": "D", "evidence": "The market hall is on the corner, on your left, as you go straight over the crossroads.", "explain": "Qua ngã tư, góc bên trái → D."},
+          {"prompt": "Museum", "answer": "E", "evidence": "If you turn right at the crossroads, the museum is next to the town hall, at the end of the road.", "explain": "Rẽ phải, cạnh toà thị chính (Town hall), cuối đường → E."},
+          {"prompt": "Library", "answer": "F", "evidence": "It's now at the far end of the road on the right after you turn right.", "explain": "Bẫy: thư viện từng ở cạnh bãi đỗ xe (B). Giờ ở cuối đường, bên phải sau khi rẽ phải → F."}
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "id": "notes",
+  "name": "Note & Sentence Completion",
+  "intro": "Phần 4 của đề IELTS Listening là một bài giảng: bạn điền ghi chú (notes), hoàn thành câu (sentence completion) hoặc trả lời ngắn, thường NO MORE THAN TWO WORDS. Ghi chú đi theo thứ tự bài giảng. Đọc trước để đoán từ loại (danh từ, số, tính từ). Từ cần gõ được nói y nguyên, nhưng phần còn lại của câu đã đổi cách nói.",
+  "levels": [
+    {
+      "level": 1,
+      "em": "👀",
+      "name": "Nghe có lời, chọn từ",
+      "transcript": "show",
+      "goal": "Vừa nghe vừa nhìn lời bài giảng, chọn từ đúng cho mỗi dòng ghi chú.",
+      "tip": "Ghi chú là bản rút gọn của bài nói: chỉ giữ từ quan trọng. Đọc dòng ghi chú, đoán chỗ trống cần số, tên nước hay danh từ, rồi nghe.",
+      "rounds": [
+        {
+          "id": "nt1-01",
+          "title": "Honey bees",
+          "scene": "Giảng viên nói ngắn về loài ong mật.",
+          "lines": [{"who": "Lecturer", "g": "f", "text": "Today I'm going to talk about honey bees."}, {"who": "Lecturer", "g": "f", "text": "A single hive can contain up to sixty thousand bees."}, {"who": "Lecturer", "g": "f", "text": "Most of them are female worker bees, and they live for only about six weeks in summer."}, {"who": "Lecturer", "g": "f", "text": "Their main job is to collect nectar from flowers to make honey."}],
+          "items": [
+            {"prompt": "Bees in one hive: up to ___", "steps": [{"kind": "choose", "options": ["sixteen thousand", "sixty thousand", "six thousand"], "answer": 1}], "answer": "sixty thousand", "evidence": "A single hive can contain up to sixty thousand bees.", "keyPair": ["Bees in one hive", "up to sixty thousand bees"], "explain": "SIXty (60) nhấn âm đầu → 60 000 con."},
+            {"prompt": "Worker bees live for about ___ in summer", "steps": [{"kind": "choose", "options": ["six days", "six weeks", "six months"], "answer": 1}], "answer": "six weeks", "evidence": "Most of them are female worker bees, and they live for only about six weeks in summer.", "keyPair": ["live for", "about six weeks"], "explain": "Ong thợ chỉ sống khoảng 6 tuần vào mùa hè."},
+            {"prompt": "Workers collect ___ from flowers", "steps": [{"kind": "choose", "options": ["water", "nectar", "seeds"], "answer": 1}], "answer": "nectar", "evidence": "Their main job is to collect nectar from flowers to make honey.", "keyPair": ["collect", "collect nectar"], "explain": "nectar = mật hoa."}
+          ]
+        },
+        {
+          "id": "nt1-02",
+          "title": "The first bicycles",
+          "scene": "Giảng viên kể lịch sử chiếc xe đạp.",
+          "lines": [{"who": "Lecturer", "g": "m", "text": "The first bicycles appeared in Germany in 1817."}, {"who": "Lecturer", "g": "m", "text": "They had no pedals, so riders pushed the ground with their feet."}, {"who": "Lecturer", "g": "m", "text": "Pedals were added in the 1860s, which made bikes much faster."}, {"who": "Lecturer", "g": "m", "text": "Early bikes were made of wood, but later they were made of steel."}],
+          "items": [
+            {"prompt": "First bicycles: ___, 1817", "steps": [{"kind": "choose", "options": ["France", "Germany", "England"], "answer": 1}], "answer": "Germany", "evidence": "The first bicycles appeared in Germany in 1817.", "keyPair": ["First bicycles", "in Germany"], "explain": "Xe đạp đầu tiên xuất hiện ở Đức."},
+            {"prompt": "At first there were no ___", "steps": [{"kind": "choose", "options": ["pedals", "wheels", "seats"], "answer": 0}], "answer": "pedals", "evidence": "They had no pedals, so riders pushed the ground with their feet.", "keyPair": ["no", "no pedals"], "explain": "no pedals = không có bàn đạp, người lái đẩy chân xuống đất."},
+            {"prompt": "Later bikes were made of ___", "steps": [{"kind": "choose", "options": ["wood", "steel", "plastic"], "answer": 1}], "answer": "steel", "evidence": "Early bikes were made of wood, but later they were made of steel.", "keyPair": ["Later", "later they were made of steel"], "explain": "Bẫy: gỗ (wood) là xe đời đầu; sau này làm bằng thép (steel)."}
+          ]
+        },
+        {
+          "id": "nt1-03",
+          "title": "Teenagers and sleep",
+          "scene": "Giảng viên nói về giấc ngủ của thanh thiếu niên.",
+          "lines": [{"who": "Lecturer", "g": "f", "text": "Teenagers need between eight and ten hours of sleep every night."}, {"who": "Lecturer", "g": "f", "text": "However, most of them sleep less than seven hours."}, {"who": "Lecturer", "g": "f", "text": "Using a phone in bed is one of the main reasons, because the light keeps the brain awake."}],
+          "items": [
+            {"prompt": "Teenagers need ___ hours of sleep", "steps": [{"kind": "choose", "options": ["six to eight", "eight to ten", "ten to twelve"], "answer": 1}], "answer": "eight to ten", "evidence": "Teenagers need between eight and ten hours of sleep every night.", "keyPair": ["need", "between eight and ten hours"], "explain": "between eight and ten = từ 8 đến 10 tiếng."},
+            {"prompt": "Most sleep less than ___ hours", "steps": [{"kind": "choose", "options": ["five", "seven", "nine"], "answer": 1}], "answer": "seven", "evidence": "However, most of them sleep less than seven hours.", "keyPair": ["less than", "less than seven hours"], "explain": "Phần lớn ngủ dưới 7 tiếng."},
+            {"prompt": "Main reason: using a ___ in bed", "steps": [{"kind": "choose", "options": ["book", "phone", "radio"], "answer": 1}], "answer": "phone", "evidence": "Using a phone in bed is one of the main reasons, because the light keeps the brain awake.", "keyPair": ["Main reason", "Using a phone in bed"], "explain": "Ánh sáng điện thoại khiến não tỉnh táo."}
+          ]
+        },
+        {
+          "id": "nt1-04",
+          "title": "Coffee",
+          "scene": "Giảng viên nói ngắn về cây cà phê.",
+          "lines": [{"who": "Lecturer", "g": "m", "text": "Coffee was first drunk in Ethiopia, more than a thousand years ago."}, {"who": "Lecturer", "g": "m", "text": "Today, Brazil grows more coffee than any other country."}, {"who": "Lecturer", "g": "m", "text": "The coffee plant needs a lot of rain and does not like cold weather."}],
+          "items": [
+            {"prompt": "First drunk in: ___", "steps": [{"kind": "choose", "options": ["Brazil", "Ethiopia", "Italy"], "answer": 1}], "answer": "Ethiopia", "evidence": "Coffee was first drunk in Ethiopia, more than a thousand years ago.", "keyPair": ["First drunk", "first drunk in Ethiopia"], "explain": "Cà phê được uống đầu tiên ở Ethiopia."},
+            {"prompt": "Biggest grower today: ___", "steps": [{"kind": "choose", "options": ["Brazil", "Vietnam", "Colombia"], "answer": 0}], "answer": "Brazil", "evidence": "Today, Brazil grows more coffee than any other country.", "keyPair": ["Biggest grower", "Brazil grows more coffee"], "explain": "grows more coffee than any other country = trồng nhiều nhất."},
+            {"prompt": "The plant needs lots of ___", "steps": [{"kind": "choose", "options": ["sun", "rain", "wind"], "answer": 1}], "answer": "rain", "evidence": "The coffee plant needs a lot of rain and does not like cold weather.", "keyPair": ["needs", "needs a lot of rain"], "explain": "Cây cà phê cần nhiều mưa."}
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "em": "🙈",
+      "name": "Tự gõ rồi tìm câu",
+      "transcript": "after",
+      "goal": "Lời bài ẩn: gõ tối đa 2 từ, rồi mở lời và chạm câu chứa đáp án.",
+      "tip": "Gõ đúng từ nghe được, không đổi dạng từ. Phần đã in sẵn (Ocean, waste…) không gõ lại. Coi chừng “not”, “rather than”: lựa chọn bị loại thường đứng gần đáp án.",
+      "rounds": [
+        {
+          "id": "nt2-01",
+          "title": "Volcanoes",
+          "scene": "Bài giảng ngắn về núi lửa.",
+          "lines": [{"who": "Lecturer", "g": "f", "text": "Volcanoes form where hot rock called magma rises to the surface."}, {"who": "Lecturer", "g": "f", "text": "When magma comes out of the ground, we call it lava."}, {"who": "Lecturer", "g": "f", "text": "There are about one thousand five hundred active volcanoes on Earth."}, {"who": "Lecturer", "g": "f", "text": "Most of them are found around the Pacific Ocean."}],
+          "items": [
+            {"prompt": "Hot rock under the ground: ___", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "magma", "evidence": "Volcanoes form where hot rock called magma rises to the surface.", "keyPair": ["Hot rock", "hot rock called magma"], "explain": "“hot rock called magma” → magma."},
+            {"prompt": "Magma above the ground: ___", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "lava", "evidence": "When magma comes out of the ground, we call it lava.", "keyPair": ["above the ground", "we call it lava"], "explain": "Magma ra khỏi mặt đất thì gọi là lava (dung nham)."},
+            {"prompt": "Most volcanoes: around the ___ Ocean", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "Pacific", "evidence": "Most of them are found around the Pacific Ocean.", "keyPair": ["Most volcanoes", "around the Pacific Ocean"], "explain": "Ô đã có sẵn chữ Ocean nên chỉ gõ Pacific."}
+          ]
+        },
+        {
+          "id": "nt2-02",
+          "title": "The Great Wall",
+          "scene": "Bài giảng ngắn về Vạn Lý Trường Thành.",
+          "lines": [{"who": "Lecturer", "g": "m", "text": "The Great Wall of China is not one wall but many walls built over two thousand years."}, {"who": "Lecturer", "g": "m", "text": "Most of the wall we see today was built during the Ming dynasty."}, {"who": "Lecturer", "g": "m", "text": "Workers used stone, brick and even rice to hold the bricks together."}, {"who": "Lecturer", "g": "m", "text": "A common myth says you can see it from space, but this is not true."}],
+          "items": [
+            {"prompt": "Most of today's wall: built in the ___ dynasty", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "Ming", "evidence": "Most of the wall we see today was built during the Ming dynasty.", "keyPair": ["today's wall", "built during the Ming dynasty"], "explain": "Phần lớn được xây thời nhà Minh (Ming)."},
+            {"prompt": "Unusual material: ___", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "rice", "evidence": "Workers used stone, brick and even rice to hold the bricks together.", "keyPair": ["Unusual material", "even rice"], "explain": "“even rice”: chữ even báo hiệu điều bất ngờ → gạo."},
+            {"prompt": "Myth: you can see it from ___", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "space", "evidence": "A common myth says you can see it from space, but this is not true.", "keyPair": ["Myth", "see it from space"], "explain": "myth = chuyện người ta hay tin nhưng sai."}
+          ]
+        },
+        {
+          "id": "nt2-03",
+          "title": "Campus recycling",
+          "scene": "Bài nói về kế hoạch tái chế của trường đại học.",
+          "lines": [{"who": "Speaker", "g": "f", "text": "Last year the university recycled forty percent of its waste."}, {"who": "Speaker", "g": "f", "text": "Our target for next year is sixty percent."}, {"who": "Speaker", "g": "f", "text": "The biggest problem is food waste from the student cafés."}, {"who": "Speaker", "g": "f", "text": "So we are going to give every student a reusable cup."}],
+          "items": [
+            {"prompt": "Target for next year: ___ percent", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "sixty", "accept": ["60"], "evidence": "Our target for next year is sixty percent.", "keyPair": ["Target", "target for next year is sixty"], "explain": "Bẫy: 40% là kết quả năm ngoái. Mục tiêu là 60."},
+            {"prompt": "Biggest problem: ___ waste", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "food", "evidence": "The biggest problem is food waste from the student cafés.", "keyPair": ["Biggest problem", "food waste"], "explain": "food waste = rác thức ăn."},
+            {"prompt": "Plan: give every student a reusable ___", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "cup", "evidence": "So we are going to give every student a reusable cup.", "keyPair": ["reusable", "a reusable cup"], "explain": "reusable cup = cốc dùng lại được."}
+          ]
+        },
+        {
+          "id": "nt2-04",
+          "title": "Desert animals",
+          "scene": "Bài giảng ngắn về động vật sa mạc.",
+          "lines": [{"who": "Lecturer", "g": "m", "text": "Camels can travel for a week without drinking water."}, {"who": "Lecturer", "g": "m", "text": "They store fat, not water, in their humps."}, {"who": "Lecturer", "g": "m", "text": "The fennec fox has very large ears, which help it to lose heat."}, {"who": "Lecturer", "g": "m", "text": "Many desert animals sleep during the day and come out at night."}],
+          "items": [
+            {"prompt": "Camels can go a ___ without water", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "week", "evidence": "Camels can travel for a week without drinking water.", "keyPair": ["without water", "for a week without drinking water"], "explain": "Lạc đà đi được 1 tuần không cần uống nước."},
+            {"prompt": "Camels' humps store ___", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "fat", "evidence": "They store fat, not water, in their humps.", "keyPair": ["humps store", "They store fat"], "explain": "Bẫy “not water”: bướu chứa mỡ (fat)."},
+            {"prompt": "Fennec fox's ears help it lose ___", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "heat", "evidence": "The fennec fox has very large ears, which help it to lose heat.", "keyPair": ["ears", "help it to lose heat"], "explain": "Tai to giúp cáo toả nhiệt (lose heat)."}
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "em": "🎧",
+      "name": "Như đề thật",
+      "transcript": "real",
+      "goal": "Chỉ nghe bài giảng, hoàn thành câu bằng NO MORE THAN TWO WORDS. Lời bài hiện sau khi trả lời.",
+      "tip": "Câu cần điền đã đổi cách nói (reduce → use less), nhưng từ cần gõ thì giữ y như trong bài. Kiểm tra câu hoàn chỉnh có đúng ngữ pháp không (số ít, số nhiều).",
+      "rounds": [
+        {
+          "id": "nt3-01",
+          "title": "Plastic in the ocean",
+          "scene": "Bài giảng về rác nhựa trong đại dương.",
+          "lines": [{"who": "Lecturer", "g": "f", "text": "Every year, about eight million tonnes of plastic enter the ocean."}, {"who": "Lecturer", "g": "f", "text": "Much of it comes from rivers, rather than from ships."}, {"who": "Lecturer", "g": "f", "text": "Small pieces called microplastics are now found in fish and even in salt."}, {"who": "Lecturer", "g": "f", "text": "Scientists say the best solution is to reduce single-use plastic, such as bags and bottles."}],
+          "items": [{"prompt": "Most ocean plastic comes from ___, not ships.", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}], "answer": "rivers", "evidence": "Much of it comes from rivers, rather than from ships.", "explain": "rather than = chứ không phải. Nhựa chủ yếu đến từ sông."}, {"prompt": "Microplastics are found in fish and in ___.", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}], "answer": "salt", "evidence": "Small pieces called microplastics are now found in fish and even in salt.", "explain": "Hạt vi nhựa có cả trong muối (salt)."}, {"prompt": "Best solution: use less ___ plastic.", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}], "answer": "single-use", "evidence": "Scientists say the best solution is to reduce single-use plastic, such as bags and bottles.", "explain": "single-use = dùng một lần (túi, chai). reduce = use less."}]
+        },
+        {
+          "id": "nt3-02",
+          "title": "A short history of tea",
+          "scene": "Bài giảng về lịch sử trà.",
+          "lines": [{"who": "Lecturer", "g": "m", "text": "Tea was first used as a medicine in China."}, {"who": "Lecturer", "g": "m", "text": "It arrived in Britain in the seventeenth century, when it was very expensive."}, {"who": "Lecturer", "g": "m", "text": "At first, only rich families could buy it, and they kept it in locked boxes."}, {"who": "Lecturer", "g": "m", "text": "Today, the British drink around one hundred million cups of tea a day."}],
+          "items": [{"prompt": "Tea was first used as a ___.", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}], "answer": "medicine", "evidence": "Tea was first used as a medicine in China.", "explain": "Trà đầu tiên được dùng làm thuốc."}, {"prompt": "Rich families kept tea in ___ boxes.", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}], "answer": "locked", "evidence": "At first, only rich families could buy it, and they kept it in locked boxes.", "explain": "locked boxes = hộp có khoá, vì trà rất đắt."}, {"prompt": "Britain today: about 100 million ___ a day.", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}], "answer": "cups", "evidence": "Today, the British drink around one hundred million cups of tea a day.", "explain": "one hundred million cups = 100 triệu tách. Ô có sẵn số nên chỉ gõ cups."}]
+        },
+        {
+          "id": "nt3-03",
+          "title": "City gardens",
+          "scene": "Bài nói về vườn rau trong thành phố.",
+          "lines": [{"who": "Speaker", "g": "f", "text": "Urban gardens are spaces in cities where people grow their own food."}, {"who": "Speaker", "g": "f", "text": "In our city, there are now over two hundred community gardens."}, {"who": "Speaker", "g": "f", "text": "Many are built on the roofs of buildings, because land is expensive."}, {"who": "Speaker", "g": "f", "text": "Research shows that gardening reduces stress and helps people make new friends."}],
+          "items": [{"prompt": "Many gardens are on ___, because land is expensive.", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}], "answer": "roofs", "accept": ["rooftops"], "evidence": "Many are built on the roofs of buildings, because land is expensive.", "explain": "on the roofs of buildings = trên mái nhà."}, {"prompt": "Gardening reduces ___.", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}], "answer": "stress", "evidence": "Research shows that gardening reduces stress and helps people make new friends.", "explain": "Làm vườn giảm căng thẳng (stress)."}, {"prompt": "Gardening helps people make new ___.", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}], "answer": "friends", "evidence": "Research shows that gardening reduces stress and helps people make new friends.", "explain": "make new friends = kết bạn mới."}]
+        },
+        {
+          "id": "nt3-04",
+          "title": "Sharks",
+          "scene": "Bài giảng ngắn về cá mập.",
+          "lines": [{"who": "Lecturer", "g": "m", "text": "There are more than five hundred types of shark."}, {"who": "Lecturer", "g": "m", "text": "Most sharks are not dangerous to people at all."}, {"who": "Lecturer", "g": "m", "text": "Each year, fewer than ten people die from shark attacks worldwide."}, {"who": "Lecturer", "g": "m", "text": "In contrast, humans kill around one hundred million sharks every year, mainly for their fins."}],
+          "items": [{"prompt": "Types of shark: more than ___", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}], "answer": "five hundred", "accept": ["500"], "evidence": "There are more than five hundred types of shark.", "explain": "five hundred = 500 (gõ 500 cũng được)."}, {"prompt": "Most sharks are not ___ to people.", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}], "answer": "dangerous", "evidence": "Most sharks are not dangerous to people at all.", "explain": "Đa số cá mập không nguy hiểm."}, {"prompt": "Humans kill sharks mainly for their ___.", "steps": [{"kind": "typeIn", "maxWords": 2, "allowNumber": true}], "answer": "fins", "evidence": "In contrast, humans kill around one hundred million sharks every year, mainly for their fins.", "explain": "fins = vây (vây cá mập)."}]
+        }
+      ]
+    }
+  ],
+  "exam": {
+    "title": "Light pollution",
+    "plays": 2,
+    "scene": "Bài giảng ngắn về ô nhiễm ánh sáng.",
+    "lines": [
+      {
+        "who": "Lecturer",
+        "g": "f",
+        "text": "Good morning. Today's topic is light pollution, which means too much artificial light at night."
+      },
+      {
+        "who": "Lecturer",
+        "g": "f",
+        "text": "In big cities, most people can no longer see the Milky Way."
+      },
+      {
+        "who": "Lecturer",
+        "g": "f",
+        "text": "Light pollution affects animals as well as people."
+      },
+      {
+        "who": "Lecturer",
+        "g": "f",
+        "text": "For example, young sea turtles move towards hotel lights instead of the sea."
+      },
+      {
+        "who": "Lecturer",
+        "g": "f",
+        "text": "Birds that fly at night can also become confused by bright buildings."
+      },
+      {
+        "who": "Lecturer",
+        "g": "f",
+        "text": "For humans, light at night can reduce the quality of our sleep."
+      },
+      {
+        "who": "Lecturer",
+        "g": "f",
+        "text": "The good news is that the problem is easy to solve."
+      },
+      {
+        "who": "Lecturer",
+        "g": "f",
+        "text": "Street lights can be pointed downwards, and they can be switched off after midnight."
+      },
+      {
+        "who": "Lecturer",
+        "g": "f",
+        "text": "Some towns have become dark sky parks, which attract tourists who want to watch the stars."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Questions 1–8",
+        "instruction": "Complete the notes below. Write NO MORE THAN TWO WORDS for each answer.",
+        "notesTitle": "Light pollution",
+        "maxWords": 2,
+        "items": [
+          {"prompt": "Meaning: too much ___ light at night", "answer": "artificial", "evidence": "Today's topic is light pollution, which means too much artificial light at night.", "explain": "artificial light = ánh sáng nhân tạo."},
+          {"prompt": "In big cities, people cannot see the ___", "answer": "Milky Way", "evidence": "In big cities, most people can no longer see the Milky Way.", "explain": "the Milky Way = dải Ngân Hà (2 từ)."},
+          {"prompt": "Young sea turtles move towards hotel ___", "answer": "lights", "evidence": "For example, young sea turtles move towards hotel lights instead of the sea.", "explain": "Rùa con bò về phía đèn khách sạn thay vì ra biển."},
+          {"prompt": "Night-flying ___ become confused", "answer": "birds", "evidence": "Birds that fly at night can also become confused by bright buildings.", "explain": "Birds that fly at night = chim bay đêm."},
+          {"prompt": "Humans: lower quality of ___", "answer": "sleep", "evidence": "For humans, light at night can reduce the quality of our sleep.", "explain": "reduce the quality = làm giảm chất lượng giấc ngủ."},
+          {"prompt": "Solution: point street lights ___", "answer": "downwards", "accept": ["down"], "evidence": "Street lights can be pointed downwards, and they can be switched off after midnight.", "explain": "pointed downwards = chiếu xuống dưới."},
+          {"prompt": "Switch street lights off after ___", "answer": "midnight", "evidence": "Street lights can be pointed downwards, and they can be switched off after midnight.", "explain": "Tắt đèn sau nửa đêm."},
+          {"prompt": "Dark sky parks attract ___", "answer": "tourists", "evidence": "Some towns have become dark sky parks, which attract tourists who want to watch the stars.", "explain": "Công viên bầu trời tối thu hút khách du lịch ngắm sao."}
+        ]
+      }
+    ]
+  }
+}

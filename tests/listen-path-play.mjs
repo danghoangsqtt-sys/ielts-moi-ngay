@@ -1,4 +1,4 @@
-// Kiểm thử Phase 30B (v3.3.0): chơi 🎧 Nghe từ gốc chặng 2 Form Completion trên khung 390x844 (Chrome ẩn, hồ sơ sạch).
+// Kiểm thử Phase 30B–30G (v3.3.0–3.4.0): chơi 🎧 Nghe từ gốc chặng 2 Form Completion, 1 màn Map, Đề 1 thi thử trên khung 390x844 (Chrome ẩn, hồ sơ sạch).
 // Chạy: python -m http.server 8080, rồi node tests/listen-path-play.mjs [--url http://127.0.0.1:8080/]
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -165,9 +165,47 @@ try {
   const hub2 = await cdp.eval(`(async () => { document.querySelector('.rp-back').click(); await __w(700); document.querySelector('.ml-exit').click(); await __w(900);
     return { passed: document.querySelector('[data-stage="form"]').classList.contains('passed'), next: document.querySelector('.rp-stage.next')?.dataset.stage }; })()`);
   assert(hub2.passed, `qua thi chặng thì có kỹ năng Form Completion (nhận ${JSON.stringify(hub2)})`);
+
+  // 30C–30G: đủ 7 chặng, chơi 1 màn sơ đồ, làm trọn Đề 1 thi thử (4 phần, nghe 1 lần)
+  const hub3 = await cdp.eval(`({ stages: document.querySelectorAll('.rp-stage').length, soon: document.querySelectorAll('.rp-stage.soon').length })`);
+  assert(hub3.stages === 7 && hub3.soon === 0, `đủ 7 chặng, không còn "Sắp có" (nhận ${JSON.stringify(hub3)})`);
+  const mp = await cdp.eval(`(async () => {
+    const d = await (await fetch('./data/listening/path/map.json')).json(); const r = d.levels[0].rounds[0];
+    document.querySelector('[data-stage="map"]').click(); await __w(900);
+    const n = document.querySelectorAll('[data-r]').length;
+    document.querySelector('[data-r="mp1-01"]').click(); await __w(600);
+    const keys = document.querySelectorAll('.lp-map svg circle').length;
+    for (const it of r.items) { document.querySelector('[data-o="' + it.steps[0].options.indexOf(it.answer) + '"]').click(); await __w(400); document.querySelector('.ml-next').click(); await __w(900); }
+    return { n, keys, result: document.querySelector('.ml-result')?.innerText || '' };
+  })()`);
+  assert(mp.n === 12 && mp.keys >= 5, `chặng Map 12 màn, sơ đồ có chữ cái và chấm "You are here" (nhận ${JSON.stringify(mp)})`);
+  assert(/EXP Nghe/.test(mp.result) && /9\/9/.test(mp.result), `xong màn sơ đồ đủ sao (nhận ${mp.result.slice(0, 160)})`);
+  const gold4 = await cdp.eval(`__gold()`);
+  const mk = await cdp.eval(`(async () => {
+    const d = await (await fetch('./data/listening/path/mock.json')).json(); const t = d.tests[0];
+    document.querySelector('.rp-back').click(); await __w(700); document.querySelector('.ml-exit').click(); await __w(900);
+    document.querySelector('[data-stage="mock"]').click(); await __w(900);
+    const cards = document.querySelectorAll('.rp-start-exam').length;
+    document.querySelector('.rp-start-exam[data-key="lm-1"]').click(); await __w(1000);
+    const parts = document.querySelectorAll('.lp-part').length;
+    const secs = t.parts.flatMap((p) => p.sections);
+    secs.forEach((sec, si) => sec.items.forEach((it, i) => {
+      const k = si + '.' + i;
+      const inp = document.querySelector('.rp-ein[data-k="' + k + '"]');
+      const sel = document.querySelector('.rp-sel[data-k="' + k + '"]');
+      if (inp) { inp.value = it.answer; inp.dispatchEvent(new Event('input')); }
+      else if (sel) { sel.value = it.answer; sel.dispatchEvent(new Event('change')); }
+      else { const r = document.querySelector('.rp-radio input[data-k="' + k + '"][value="' + it.answer + '"]'); r.checked = true; r.dispatchEvent(new Event('change')); }
+    }));
+    document.querySelector('.rp-submit').click(); await __w(1400);
+    return { cards, parts, total: secs.reduce((a, s) => a + s.items.length, 0), result: document.querySelector('.ml-result, .rp-result')?.innerText || '' };
+  })()`);
+  assert(mk.cards === 3 && mk.parts === 4, `thi thử 3 đề, đề 1 có 4 phần (nhận ${JSON.stringify(mk)})`);
+  assert(new RegExp(mk.total + '/' + mk.total).test(mk.result), `thi thử đúng ${mk.total}/${mk.total} (nhận ${mk.result.slice(0, 200)})`);
+  assert(await cdp.eval(`__gold()`) > gold4, 'nộp đề thi thử cộng vàng');
   const real = errors.filter((e) => !/501|Unsupported method|favicon|api\/|speech/i.test(e || ''));
   assert(!real.length, `không lỗi console: ${real.join(' | ')}`);
-  console.log('Nghe từ gốc · Form Completion (trình duyệt 390×844): PASS');
+  console.log('Nghe từ gốc · Form, Map, Thi thử (trình duyệt 390×844): PASS');
 } catch (e) {
   console.error(e.message); code = 1;
 } finally {

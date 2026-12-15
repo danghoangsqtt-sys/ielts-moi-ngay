@@ -15,10 +15,10 @@
     "docs/brainstorm/session-2026-12-15-matching-info-ladder.md",
     "docs/brainstorm/session-2026-12-15-reading-path.md"
   ],
-  "current_phase": "30C",
-  "current_task": "30C.1",
-  "status": "phase_30b_done",
-  "next_action": "v3.3.0 (ielts-v173) Nghe tu goc chang 2 Form Completion xong tren feat/world3d, chua gop main. Tiep: 30C Multiple Choice (v3.4.0).",
+  "current_phase": "30",
+  "current_task": "done",
+  "status": "phase_30_done",
+  "next_action": "v3.4.0 (ielts-v174) Nghe tu goc du 7 chang. Gop feat/world3d vao main theo yeu cau nguoi hoc. Chua co phase moi.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",
@@ -36,8 +36,8 @@
     "daily_hours",
     "exam_date"
   ],
-  "updated_at": "2026-12-15",
-  "app_version": "3.3.0",
-  "sw_version": "ielts-v173",
+  "updated_at": "2026-12-16",
+  "app_version": "3.4.0",
+  "sw_version": "ielts-v174",
   "main_commit": "0369831 (v3.2.1)"
 }

@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "id": "matching",
+  "name": "Matching",
+  "intro": "Matching trong IELTS Listening: nối người, nơi hoặc ngày với một ý trong danh sách dùng chung (A–G). Danh sách thường dài hơn số câu nên có ý thừa. Câu hỏi đi theo thứ tự lời nói, nhưng danh sách thì xáo trộn, và lời nói dùng từ khác với danh sách (paraphrase). Cách làm: đọc kỹ danh sách trước, nghe tên người hoặc nơi, rồi chờ ý đi kèm.",
+  "levels": [
+    {
+      "level": 1,
+      "em": "👀",
+      "name": "Nghe có lời, nối 3 ý",
+      "transcript": "show",
+      "goal": "Vừa nghe vừa nhìn lời, nối mỗi người hoặc nơi với 1 ý trong danh sách.",
+      "tip": "Đọc danh sách trước khi nghe. Nghe tên người hoặc nơi (Jack, the gym…) rồi chờ ý đi kèm ngay sau đó.",
+      "rounds": [
+        {
+          "id": "mt1-01",
+          "title": "My cousins",
+          "scene": "Emma kể về công việc của 3 người anh chị họ.",
+          "list": ["nurse", "teacher", "bus driver"],
+          "lines": [{"who": "Emma", "g": "f", "text": "Let me tell you about my three cousins."}, {"who": "Emma", "g": "f", "text": "Jack works in a hospital, looking after patients at night."}, {"who": "Emma", "g": "f", "text": "Lily teaches maths at a secondary school."}, {"who": "Emma", "g": "f", "text": "And Oliver drives a bus in the city centre."}],
+          "items": [{"prompt": "Jack", "steps": [{"kind": "choose", "options": "@list", "answer": "nurse"}], "answer": "nurse", "evidence": "Jack works in a hospital, looking after patients at night.", "keyPair": ["Jack", "looking after patients"], "explain": "Chăm sóc bệnh nhân trong bệnh viện (looking after patients) = y tá (nurse)."}, {"prompt": "Lily", "steps": [{"kind": "choose", "options": "@list", "answer": "teacher"}], "answer": "teacher", "evidence": "Lily teaches maths at a secondary school.", "keyPair": ["Lily", "teaches maths"], "explain": "teaches maths = dạy toán → giáo viên."}, {"prompt": "Oliver", "steps": [{"kind": "choose", "options": "@list", "answer": "bus driver"}], "answer": "bus driver", "evidence": "And Oliver drives a bus in the city centre.", "keyPair": ["Oliver", "drives a bus"], "explain": "drives a bus = lái xe buýt."}]
+        },
+        {
+          "id": "mt1-02",
+          "title": "Hotel floors",
+          "scene": "Lễ tân chỉ chỗ các khu trong khách sạn.",
+          "list": ["basement", "ground floor", "top floor"],
+          "lines": [{"who": "Receptionist", "g": "f", "text": "Let me explain where everything is in the hotel."}, {"who": "Receptionist", "g": "f", "text": "The restaurant is on the ground floor, next to reception."}, {"who": "Receptionist", "g": "f", "text": "The gym is in the basement."}, {"who": "Receptionist", "g": "f", "text": "And the swimming pool is on the top floor, with a view of the sea."}],
+          "items": [{"prompt": "Restaurant", "steps": [{"kind": "choose", "options": "@list", "answer": "ground floor"}], "answer": "ground floor", "evidence": "The restaurant is on the ground floor, next to reception.", "keyPair": ["Restaurant", "on the ground floor"], "explain": "ground floor = tầng trệt (tầng 1 ở Việt Nam)."}, {"prompt": "Gym", "steps": [{"kind": "choose", "options": "@list", "answer": "basement"}], "answer": "basement", "evidence": "The gym is in the basement.", "keyPair": ["Gym", "in the basement"], "explain": "basement = tầng hầm."}, {"prompt": "Swimming pool", "steps": [{"kind": "choose", "options": "@list", "answer": "top floor"}], "answer": "top floor", "evidence": "And the swimming pool is on the top floor, with a view of the sea.", "keyPair": ["swimming pool", "on the top floor"], "explain": "top floor = tầng trên cùng."}]
+        },
+        {
+          "id": "mt1-03",
+          "title": "Children's week",
+          "scene": "Bố mẹ xếp lịch hoạt động trong tuần cho các con.",
+          "list": ["Monday", "Wednesday", "Thursday", "Saturday"],
+          "lines": [{"who": "Mum", "g": "f", "text": "Let's plan the children's activities this week. Ella has her piano lesson on Monday."}, {"who": "Dad", "g": "m", "text": "And Max goes swimming on Wednesday, doesn't he?"}, {"who": "Mum", "g": "f", "text": "He used to, but now his swimming is on Thursday."}, {"who": "Dad", "g": "m", "text": "And football for both of them is on Saturday morning."}],
+          "items": [{"prompt": "Piano lesson", "steps": [{"kind": "choose", "options": "@list", "answer": "Monday"}], "answer": "Monday", "evidence": "Ella has her piano lesson on Monday.", "keyPair": ["Piano lesson", "on Monday"], "explain": "Học piano vào thứ Hai."}, {"prompt": "Swimming", "steps": [{"kind": "choose", "options": "@list", "answer": "Thursday", "why": {"1": "Wednesday là lịch cũ (He used to)."}}], "answer": "Thursday", "evidence": "He used to, but now his swimming is on Thursday.", "keyPair": ["swimming", "now his swimming is on Thursday"], "explain": "Bẫy: bố nói thứ Tư, mẹ sửa “He used to, but now… Thursday”."}, {"prompt": "Football", "steps": [{"kind": "choose", "options": "@list", "answer": "Saturday"}], "answer": "Saturday", "evidence": "And football for both of them is on Saturday morning.", "keyPair": ["Football", "on Saturday morning"], "explain": "Bóng đá vào sáng thứ Bảy."}]
+        },
+        {
+          "id": "mt1-04",
+          "title": "After the film",
+          "scene": "Ba người bạn nói cảm nghĩ sau khi xem phim.",
+          "list": ["liked the music", "found it too long", "liked the actors"],
+          "lines": [{"who": "Host", "g": "m", "text": "So, what did everyone think of the film?"}, {"who": "Anna", "g": "f", "text": "I thought the music was the best part."}, {"who": "Paul", "g": "m", "text": "For me, the story was too long and slow."}, {"who": "Sara", "g": "f", "text": "I loved the actors. They were really funny."}],
+          "items": [{"prompt": "Anna", "steps": [{"kind": "choose", "options": "@list", "answer": "liked the music"}], "answer": "liked the music", "evidence": "I thought the music was the best part.", "keyPair": ["Anna", "the music was the best part"], "explain": "the best part = phần hay nhất → thích nhạc phim."}, {"prompt": "Paul", "steps": [{"kind": "choose", "options": "@list", "answer": "found it too long"}], "answer": "found it too long", "evidence": "For me, the story was too long and slow.", "keyPair": ["Paul", "too long"], "explain": "too long and slow = quá dài và chậm."}, {"prompt": "Sara", "steps": [{"kind": "choose", "options": "@list", "answer": "liked the actors"}], "answer": "liked the actors", "evidence": "I loved the actors.", "keyPair": ["Sara", "loved the actors"], "explain": "loved the actors = thích diễn viên."}]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "em": "🙈",
+      "name": "Danh sách có ý thừa",
+      "transcript": "after",
+      "goal": "Lời bài ẩn: nối, rồi mở lời và chạm câu chứa đáp án. Danh sách có 1 ý thừa không dùng tới.",
+      "tip": "Ý trong danh sách là cách nói khác của lời bài: unpaid = no money at all, the pay is low = badly paid. Cẩn thận chữ “used to”, “actually”: thông tin cũ hoặc bị sửa.",
+      "rounds": [
+        {
+          "id": "mt2-01",
+          "title": "Town walk",
+          "scene": "Hướng dẫn viên giới thiệu 3 điểm dừng trong thị trấn.",
+          "list": ["It is very old.", "It has free music.", "It was damaged by water.", "It has a great view."],
+          "lines": [{"who": "Guide", "g": "m", "text": "On our walk today we'll see three places."}, {"who": "Guide", "g": "m", "text": "First, the old market, which is over five hundred years old."}, {"who": "Guide", "g": "m", "text": "Then the town hall, where you can enjoy a free concert every Friday."}, {"who": "Guide", "g": "m", "text": "Our last stop is the bridge, which was rebuilt after a flood in 1990."}],
+          "items": [
+            {"prompt": "Old market", "steps": [{"kind": "choose", "options": "@list", "answer": "It is very old."}, {"kind": "tapSentence"}], "answer": "It is very old.", "evidence": "First, the old market, which is over five hundred years old.", "keyPair": ["Old market", "over five hundred years old"], "explain": "over five hundred years old = rất cũ (hơn 500 năm)."},
+            {"prompt": "Town hall", "steps": [{"kind": "choose", "options": "@list", "answer": "It has free music."}, {"kind": "tapSentence"}], "answer": "It has free music.", "evidence": "Then the town hall, where you can enjoy a free concert every Friday.", "keyPair": ["Town hall", "a free concert"], "explain": "a free concert = nhạc miễn phí."},
+            {"prompt": "Bridge", "steps": [{"kind": "choose", "options": "@list", "answer": "It was damaged by water.", "why": {"3": "bài không nói về cảnh đẹp ở cây cầu."}}, {"kind": "tapSentence"}], "answer": "It was damaged by water.", "evidence": "Our last stop is the bridge, which was rebuilt after a flood in 1990.", "keyPair": ["Bridge", "rebuilt after a flood"], "explain": "rebuilt after a flood = xây lại sau lũ → bị nước làm hỏng."}
+          ]
+        },
+        {
+          "id": "mt2-02",
+          "title": "Part-time jobs",
+          "scene": "Giáo viên hỏi học sinh về việc làm thêm.",
+          "list": ["badly paid", "no money at all", "well paid", "very easy"],
+          "lines": [{"who": "Teacher", "g": "f", "text": "Let's hear about your part-time jobs. Ben?"}, {"who": "Ben", "g": "m", "text": "I work in a café at weekends, but I'm leaving soon because the pay is low."}, {"who": "Teacher", "g": "f", "text": "And Kim?"}, {"who": "Kim", "g": "f", "text": "I help at an animal shelter. It's unpaid, but I love it."}, {"who": "Teacher", "g": "f", "text": "Dan?"}, {"who": "Dan", "g": "m", "text": "I deliver newspapers early in the morning. It's hard to get up, but the money is good."}],
+          "items": [
+            {"prompt": "Ben", "steps": [{"kind": "choose", "options": "@list", "answer": "badly paid"}, {"kind": "tapSentence"}], "answer": "badly paid", "evidence": "I work in a café at weekends, but I'm leaving soon because the pay is low.", "keyPair": ["Ben", "the pay is low"], "explain": "the pay is low = lương thấp (badly paid)."},
+            {"prompt": "Kim", "steps": [{"kind": "choose", "options": "@list", "answer": "no money at all", "why": {"0": "việc của Kim không có lương, không phải lương thấp."}}, {"kind": "tapSentence"}], "answer": "no money at all", "evidence": "It's unpaid, but I love it.", "keyPair": ["Kim", "unpaid"], "explain": "unpaid = không có lương."},
+            {"prompt": "Dan", "steps": [{"kind": "choose", "options": "@list", "answer": "well paid", "why": {"3": "Dan nói dậy sớm rất khó (hard), nên việc không dễ."}}, {"kind": "tapSentence"}], "answer": "well paid", "evidence": "It's hard to get up, but the money is good.", "keyPair": ["Dan", "the money is good"], "explain": "the money is good = được trả tốt."}
+          ]
+        },
+        {
+          "id": "mt2-03",
+          "title": "Summer holiday",
+          "scene": "Bố mẹ bàn nơi đi nghỉ hè mà mỗi người muốn.",
+          "list": ["the mountains", "the beach", "a city", "Italy"],
+          "lines": [{"who": "Dad", "g": "m", "text": "So where should we go this summer?"}, {"who": "Mum", "g": "f", "text": "I'd like to go somewhere quiet, like the mountains."}, {"who": "Dad", "g": "m", "text": "The kids want the beach, of course."}, {"who": "Mum", "g": "f", "text": "Actually, Tom told me yesterday he'd prefer a city with museums."}, {"who": "Dad", "g": "m", "text": "And I'd be happy anywhere with good food, but I'd choose Italy."}],
+          "items": [
+            {"prompt": "Mum", "steps": [{"kind": "choose", "options": "@list", "answer": "the mountains"}, {"kind": "tapSentence"}], "answer": "the mountains", "evidence": "I'd like to go somewhere quiet, like the mountains.", "keyPair": ["Mum", "like the mountains"], "explain": "Mẹ muốn nơi yên tĩnh như vùng núi."},
+            {"prompt": "Tom", "steps": [{"kind": "choose", "options": "@list", "answer": "a city", "why": {"1": "bố tưởng các con đều muốn ra biển, nhưng mẹ sửa lại (Actually) về Tom."}}, {"kind": "tapSentence"}], "answer": "a city", "evidence": "Actually, Tom told me yesterday he'd prefer a city with museums.", "keyPair": ["Tom", "a city with museums"], "explain": "Bẫy: “The kids want the beach”, sau đó “Actually, Tom… a city”."},
+            {"prompt": "Dad", "steps": [{"kind": "choose", "options": "@list", "answer": "Italy"}, {"kind": "tapSentence"}], "answer": "Italy", "evidence": "And I'd be happy anywhere with good food, but I'd choose Italy.", "keyPair": ["Dad", "I'd choose Italy"], "explain": "Bố đi đâu cũng được, nhưng chọn Ý."}
+          ]
+        },
+        {
+          "id": "mt2-04",
+          "title": "First day at work",
+          "scene": "Quản lý giới thiệu ai phụ trách việc gì trong hiệu sách.",
+          "list": ["money", "ordering books", "working hours", "cleaning"],
+          "lines": [{"who": "Manager", "g": "f", "text": "Welcome to your first day at the bookshop."}, {"who": "Manager", "g": "f", "text": "If you have questions about your pay, talk to Helen."}, {"who": "Manager", "g": "f", "text": "Peter is in charge of ordering new books."}, {"who": "Manager", "g": "f", "text": "And Ravi organises the staff timetable, so ask him about your hours."}],
+          "items": [
+            {"prompt": "Helen", "steps": [{"kind": "choose", "options": "@list", "answer": "money"}, {"kind": "tapSentence"}], "answer": "money", "evidence": "If you have questions about your pay, talk to Helen.", "keyPair": ["Helen", "your pay"], "explain": "pay = tiền lương (money)."},
+            {"prompt": "Peter", "steps": [{"kind": "choose", "options": "@list", "answer": "ordering books"}, {"kind": "tapSentence"}], "answer": "ordering books", "evidence": "Peter is in charge of ordering new books.", "keyPair": ["Peter", "ordering new books"], "explain": "in charge of = phụ trách."},
+            {"prompt": "Ravi", "steps": [{"kind": "choose", "options": "@list", "answer": "working hours"}, {"kind": "tapSentence"}], "answer": "working hours", "evidence": "And Ravi organises the staff timetable, so ask him about your hours.", "keyPair": ["Ravi", "your hours"], "explain": "staff timetable, your hours = lịch và giờ làm việc."}
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "em": "🎧",
+      "name": "Như đề thật",
+      "transcript": "real",
+      "goal": "Chỉ nghe, nối với danh sách 5 ý (2 ý thừa). Lời bài hiện sau khi trả lời.",
+      "tip": "Câu hỏi đi theo thứ tự lời nói, còn danh sách thì không. Một người có thể được nhắc 2 lần: nghe hết rồi mới chốt.",
+      "rounds": [
+        {
+          "id": "mt3-01",
+          "title": "Three restaurants",
+          "scene": "Một nhà phê bình ẩm thực nói về 3 nhà hàng mới.",
+          "list": ["slow service", "beautiful view", "good value", "rude staff", "small portions"],
+          "lines": [{"who": "Critic", "g": "f", "text": "This week I tried three new restaurants."}, {"who": "Critic", "g": "f", "text": "At Luigi's, the pizza was good, but I waited forty minutes for it."}, {"who": "Critic", "g": "f", "text": "The Blue Fish has amazing views of the harbour, though the food is only average."}, {"who": "Critic", "g": "f", "text": "And at Spice Garden, the prices are surprisingly low for such large meals."}],
+          "items": [{"prompt": "Luigi's", "steps": [{"kind": "choose", "options": "@list", "answer": "slow service"}], "answer": "slow service", "evidence": "At Luigi's, the pizza was good, but I waited forty minutes for it.", "explain": "waited forty minutes = chờ 40 phút → phục vụ chậm."}, {"prompt": "The Blue Fish", "steps": [{"kind": "choose", "options": "@list", "answer": "beautiful view"}], "answer": "beautiful view", "evidence": "The Blue Fish has amazing views of the harbour, though the food is only average.", "explain": "amazing views of the harbour = cảnh bến cảng đẹp."}, {"prompt": "Spice Garden", "steps": [{"kind": "choose", "options": "@list", "answer": "good value"}], "answer": "good value", "evidence": "And at Spice Garden, the prices are surprisingly low for such large meals.", "explain": "Giá thấp mà suất ăn lớn = đáng tiền (good value). Small portions là bẫy ngược nghĩa."}]
+        },
+        {
+          "id": "mt3-02",
+          "title": "Club timetable",
+          "scene": "Huấn luyện viên đọc lịch mới của câu lạc bộ.",
+          "list": ["Monday", "Tuesday", "Wednesday", "Friday", "Sunday"],
+          "lines": [{"who": "Coach", "g": "m", "text": "Here's the new timetable for the club."}, {"who": "Coach", "g": "m", "text": "Beginners' tennis has moved from Tuesday to Monday evening."}, {"who": "Coach", "g": "m", "text": "Yoga stays on Wednesday, but it now starts earlier, at six."}, {"who": "Coach", "g": "m", "text": "The running group meets on Friday, and the session on Sunday has been cancelled."}],
+          "items": [{"prompt": "Beginners' tennis", "steps": [{"kind": "choose", "options": "@list", "answer": "Monday"}], "answer": "Monday", "evidence": "Beginners' tennis has moved from Tuesday to Monday evening.", "explain": "moved from Tuesday to Monday: thứ Ba là lịch cũ."}, {"prompt": "Yoga", "steps": [{"kind": "choose", "options": "@list", "answer": "Wednesday"}], "answer": "Wednesday", "evidence": "Yoga stays on Wednesday, but it now starts earlier, at six.", "explain": "stays on Wednesday = vẫn thứ Tư, chỉ đổi giờ."}, {"prompt": "Running group", "steps": [{"kind": "choose", "options": "@list", "answer": "Friday"}], "answer": "Friday", "evidence": "The running group meets on Friday, and the session on Sunday has been cancelled.", "explain": "Buổi Chủ nhật đã bị huỷ (cancelled), chỉ còn thứ Sáu."}]
+        },
+        {
+          "id": "mt3-03",
+          "title": "Presentation topics",
+          "scene": "Giảng viên kiểm tra ai trình bày đề tài nào.",
+          "list": ["solar power", "wind energy", "water power", "nuclear power", "coal"],
+          "lines": [{"who": "Tutor", "g": "f", "text": "Let's check who is presenting what next week."}, {"who": "Tutor", "g": "f", "text": "Maria will talk about solar power, since she visited a solar farm last summer."}, {"who": "Tutor", "g": "f", "text": "James wanted to do wind energy, but Leo had already chosen it, so James is doing water power."}],
+          "items": [{"prompt": "Maria", "steps": [{"kind": "choose", "options": "@list", "answer": "solar power"}], "answer": "solar power", "evidence": "Maria will talk about solar power, since she visited a solar farm last summer.", "explain": "Maria nói về năng lượng mặt trời."}, {"prompt": "James", "steps": [{"kind": "choose", "options": "@list", "answer": "water power"}], "answer": "water power", "evidence": "James wanted to do wind energy, but Leo had already chosen it, so James is doing water power.", "explain": "James muốn làm điện gió nhưng Leo chọn trước, nên James làm thuỷ điện."}, {"prompt": "Leo", "steps": [{"kind": "choose", "options": "@list", "answer": "wind energy"}], "answer": "wind energy", "evidence": "James wanted to do wind energy, but Leo had already chosen it, so James is doing water power.", "explain": "“Leo had already chosen it”: it = wind energy."}]
+        },
+        {
+          "id": "mt3-04",
+          "title": "Campus guide",
+          "scene": "Hướng dẫn nhanh các toà nhà trong trường đại học.",
+          "list": ["medical centre", "careers office", "language labs", "library", "bank"],
+          "lines": [{"who": "Guide", "g": "m", "text": "Here's a quick guide to the main buildings on campus."}, {"who": "Guide", "g": "m", "text": "The Hart Building is where you'll find the medical centre."}, {"who": "Guide", "g": "m", "text": "The careers office used to be in the library, but it's now in the Newton Building."}, {"who": "Guide", "g": "m", "text": "And the Grey Building has the language labs, which are open until late."}],
+          "items": [{"prompt": "Hart Building", "steps": [{"kind": "choose", "options": "@list", "answer": "medical centre"}], "answer": "medical centre", "evidence": "The Hart Building is where you'll find the medical centre.", "explain": "Trạm y tế ở Hart Building."}, {"prompt": "Newton Building", "steps": [{"kind": "choose", "options": "@list", "answer": "careers office"}], "answer": "careers office", "evidence": "The careers office used to be in the library, but it's now in the Newton Building.", "explain": "Bẫy: văn phòng hướng nghiệp từng ở thư viện (used to), giờ ở Newton Building."}, {"prompt": "Grey Building", "steps": [{"kind": "choose", "options": "@list", "answer": "language labs"}], "answer": "language labs", "evidence": "And the Grey Building has the language labs, which are open until late.", "explain": "Phòng học ngoại ngữ ở Grey Building."}]
+        }
+      ]
+    }
+  ],
+  "exam": {
+    "title": "Hill Street Community Centre",
+    "plays": 2,
+    "scene": "Quản lý trung tâm cộng đồng giới thiệu công dụng từng phòng cho tình nguyện viên.",
+    "lines": [
+      {
+        "who": "Manager",
+        "g": "f",
+        "text": "Good morning, and welcome to the volunteers' meeting at Hill Street Community Centre."
+      },
+      {
+        "who": "Manager",
+        "g": "f",
+        "text": "I'll explain what's happening in each room this term."
+      },
+      {
+        "who": "Manager",
+        "g": "f",
+        "text": "The Main Hall is used for the lunch club for older people, as before."
+      },
+      {
+        "who": "Manager",
+        "g": "f",
+        "text": "Room 2 used to be for art classes, but now it's where we run the computer course."
+      },
+      {
+        "who": "Manager",
+        "g": "f",
+        "text": "The art classes have moved to Room 3, because it gets more light."
+      },
+      {
+        "who": "Manager",
+        "g": "f",
+        "text": "The Garden Room is for the toddlers' group, as the children can play outside."
+      },
+      {
+        "who": "Manager",
+        "g": "f",
+        "text": "The Kitchen is busy every Thursday with our cooking class for teenagers."
+      },
+      {
+        "who": "Manager",
+        "g": "f",
+        "text": "And the Small Office is where volunteers can sign in and leave their coats."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Questions 1–6",
+        "instruction": "What is each room used for? Choose SIX answers from the box and write the correct letter, A–G, next to Questions 1–6.",
+        "optionsTitle": "Activities",
+        "options": [{"key": "A", "text": "lunch club"}, {"key": "B", "text": "computer course"}, {"key": "C", "text": "art classes"}, {"key": "D", "text": "toddlers' group"}, {"key": "E", "text": "cooking class"}, {"key": "F", "text": "volunteer sign-in"}, {"key": "G", "text": "book club"}],
+        "selectText": true,
+        "items": [
+          {"prompt": "Main Hall", "answer": "A", "evidence": "The Main Hall is used for the lunch club for older people, as before.", "explain": "Hội trường chính vẫn dùng cho câu lạc bộ ăn trưa (as before)."},
+          {"prompt": "Room 2", "answer": "B", "evidence": "Room 2 used to be for art classes, but now it's where we run the computer course.", "explain": "Bẫy: lớp vẽ là công dụng cũ (used to). Giờ là khoá học máy tính."},
+          {"prompt": "Room 3", "answer": "C", "evidence": "The art classes have moved to Room 3, because it gets more light.", "explain": "Lớp vẽ chuyển sang phòng 3 vì nhiều ánh sáng."},
+          {"prompt": "Garden Room", "answer": "D", "evidence": "The Garden Room is for the toddlers' group, as the children can play outside.", "explain": "toddlers = trẻ mới biết đi."},
+          {"prompt": "Kitchen", "answer": "E", "evidence": "The Kitchen is busy every Thursday with our cooking class for teenagers.", "explain": "Bếp dùng cho lớp nấu ăn."},
+          {"prompt": "Small Office", "answer": "F", "evidence": "And the Small Office is where volunteers can sign in and leave their coats.", "explain": "Tình nguyện viên ký tên (sign in) ở văn phòng nhỏ. G (book club) không được dùng."}
+        ]
+      }
+    ]
+  }
+}

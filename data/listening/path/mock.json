@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "id": "mock",
+  "name": "Thi thử Listening",
+  "intro": "Đề thi thử có 4 phần như đề IELTS Listening thật: Part 1 cuộc gọi điền phiếu, Part 2 một người nói về một nơi hoặc sự kiện, Part 3 hai sinh viên thảo luận, Part 4 bài giảng. Mỗi phần chỉ được nghe 1 lần, không dừng lại được. Đọc câu hỏi của phần trước khi bấm nghe. Làm xong, bảng “Dạng bạn hay sai” chỉ cho bạn chặng cần ôn lại.",
+  "tests": [
+    {
+      "id": "lm-1",
+      "title": "Listening Test 1",
+      "parts": [
+        {
+          "title": "Part 1",
+          "scene": "Một người phụ nữ gọi điện thuê phòng tổ chức sinh nhật.",
+          "lines": [
+            {"who": "Clerk", "g": "m", "text": "Good morning, Kingsway Hall. How can I help?"},
+            {"who": "Woman", "g": "f", "text": "Hi, I'd like to hire a room for my mother's birthday party."},
+            {"who": "Clerk", "g": "m", "text": "Certainly. What's the date of the party?"},
+            {"who": "Woman", "g": "f", "text": "It's Saturday the 14th of May."},
+            {"who": "Clerk", "g": "m", "text": "And how many guests are you expecting?"},
+            {"who": "Woman", "g": "f", "text": "About sixty. No, sorry, it'll be closer to seventy."},
+            {"who": "Clerk", "g": "m", "text": "Then the Garden Room is best. It costs 120 pounds for the evening."},
+            {"who": "Woman", "g": "f", "text": "Does that include anything else?"},
+            {"who": "Clerk", "g": "m", "text": "It includes tables and chairs, but you'll need to bring your own music. Can I take your name?"},
+            {"who": "Woman", "g": "f", "text": "Yes, it's Sandra Okafor. That's O-K-A-F-O-R.", "say": "Yes, it's Sandra Okafor. That's O, K, A, F, O, R."}
+          ],
+          "sections": [
+            {
+              "type": "form",
+              "title": "Questions 1–6",
+              "instruction": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+              "notesTitle": "Kingsway Hall: Room Booking",
+              "maxWords": 1,
+              "items": [
+                {"prompt": "Date: ___ May", "answer": "14th", "accept": ["14", "fourteenth"], "evidence": "It's Saturday the 14th of May.", "explain": "“the fourteenth of May” → 14th."},
+                {"prompt": "Number of guests: ___", "answer": "70", "accept": ["seventy"], "evidence": "No, sorry, it'll be closer to seventy.", "explain": "Bẫy sửa lời: sixty → seventy."},
+                {"prompt": "Room: the ___ Room", "answer": "Garden", "evidence": "Then the Garden Room is best.", "explain": "Phòng Garden Room."},
+                {"prompt": "Cost: £___", "answer": "120", "evidence": "It costs 120 pounds for the evening.", "explain": "“a hundred and twenty” = 120."},
+                {"prompt": "Must bring own: ___", "answer": "music", "evidence": "It includes tables and chairs, but you'll need to bring your own music.", "explain": "Bàn ghế có sẵn; phải tự mang nhạc."},
+                {"prompt": "Surname: ___", "answer": "Okafor", "evidence": "Yes, it's Sandra Okafor.", "explain": "Đánh vần O-K-A-F-O-R."}
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Part 2",
+          "scene": "Kiểm lâm giới thiệu khu bảo tồn thiên nhiên.",
+          "lines": [{"who": "Ranger", "g": "m", "text": "Welcome to Marsh End Nature Reserve."}, {"who": "Ranger", "g": "m", "text": "The reserve was created twenty years ago on land that used to be a farm."}, {"who": "Ranger", "g": "m", "text": "Most visitors come to see the birds, especially in winter when thousands arrive from the north."}, {"who": "Ranger", "g": "m", "text": "Please keep dogs on a lead, because they frighten the birds."}, {"who": "Ranger", "g": "m", "text": "There are three hides where you can watch birds without being seen."}, {"who": "Ranger", "g": "m", "text": "North Hide is the best place to see ducks."}, {"who": "Ranger", "g": "m", "text": "From West Hide you can often see owls in the evening."}, {"who": "Ranger", "g": "m", "text": "And Lake Hide is the only one with access for wheelchairs."}],
+          "sections": [
+            {
+              "type": "mcq",
+              "title": "Questions 7–9",
+              "instruction": "Choose the correct letter, A, B or C.",
+              "items": [
+                {"prompt": "Before the reserve was created, the land was", "options": [{"key": "A", "text": "a farm."}, {"key": "B", "text": "a factory."}, {"key": "C", "text": "a park."}], "answer": "A", "evidence": "The reserve was created twenty years ago on land that used to be a farm.", "explain": "used to be a farm = trước kia là trang trại."},
+                {"prompt": "Most birds arrive in", "options": [{"key": "A", "text": "spring."}, {"key": "B", "text": "summer."}, {"key": "C", "text": "winter."}], "answer": "C", "evidence": "Most visitors come to see the birds, especially in winter when thousands arrive from the north.", "explain": "“in winter when thousands arrive”."},
+                {"prompt": "Dogs must be kept on a lead because they", "options": [{"key": "A", "text": "may get lost."}, {"key": "B", "text": "scare the birds."}, {"key": "C", "text": "damage the plants."}], "answer": "B", "evidence": "Please keep dogs on a lead, because they frighten the birds.", "explain": "frighten = scare (làm chim sợ)."}
+              ]
+            },
+            {"type": "matching", "title": "Questions 10–12", "instruction": "Which feature does each hide have? Choose the correct letter, A–D.", "optionsTitle": "Features", "options": [{"key": "A", "text": "ducks"}, {"key": "B", "text": "owls"}, {"key": "C", "text": "wheelchair access"}, {"key": "D", "text": "a café"}], "selectText": true, "items": [{"prompt": "North Hide", "answer": "A", "evidence": "North Hide is the best place to see ducks.", "explain": "North Hide: xem vịt."}, {"prompt": "West Hide", "answer": "B", "evidence": "From West Hide you can often see owls in the evening.", "explain": "West Hide: xem cú buổi tối."}, {"prompt": "Lake Hide", "answer": "C", "evidence": "And Lake Hide is the only one with access for wheelchairs.", "explain": "Lake Hide: có lối đi cho xe lăn. D (café) không được nhắc."}]}
+          ]
+        },
+        {
+          "title": "Part 3",
+          "scene": "Hai sinh viên chuẩn bị bài thuyết trình về mua sắm trực tuyến.",
+          "lines": [{"who": "Jess", "g": "f", "text": "Omar, we need to plan our presentation on online shopping."}, {"who": "Omar", "g": "m", "text": "I think we should start with some history, but keep it short."}, {"who": "Jess", "g": "f", "text": "Agreed. Then the main part should be about how it affects small shops."}, {"who": "Omar", "g": "m", "text": "Who'll do what? Ana offered to make the slides, but I'm better at design, so I'll do them."}, {"who": "Jess", "g": "f", "text": "Fine. I'll find the statistics, and Ana can write the introduction instead."}, {"who": "Omar", "g": "m", "text": "When should we practise?"}, {"who": "Jess", "g": "f", "text": "Not on Thursday, I've got work. Let's say Wednesday afternoon."}],
+          "sections": [
+            {"type": "mcq", "title": "Questions 13–14", "instruction": "Choose the correct letter, A, B or C.", "items": [{"prompt": "The main part of the presentation will be about", "options": [{"key": "A", "text": "the history of online shopping."}, {"key": "B", "text": "the effect on small shops."}, {"key": "C", "text": "safe online payment."}], "answer": "B", "evidence": "Then the main part should be about how it affects small shops.", "explain": "Phần lịch sử chỉ ngắn (keep it short). Phần chính là ảnh hưởng tới cửa hàng nhỏ."}, {"prompt": "When will they practise?", "options": [{"key": "A", "text": "Wednesday"}, {"key": "B", "text": "Thursday"}, {"key": "C", "text": "Friday"}], "answer": "A", "evidence": "Let's say Wednesday afternoon.", "explain": "Thứ Năm Jess đi làm; chọn chiều thứ Tư."}]},
+            {"type": "matching", "title": "Questions 15–17", "instruction": "Who will do each task? Choose the correct letter, A–D.", "optionsTitle": "Tasks", "options": [{"key": "A", "text": "slides"}, {"key": "B", "text": "statistics"}, {"key": "C", "text": "introduction"}, {"key": "D", "text": "survey"}], "selectText": true, "items": [{"prompt": "Omar", "answer": "A", "evidence": "Ana offered to make the slides, but I'm better at design, so I'll do them.", "explain": "Bẫy: Ana đề nghị làm slide nhưng Omar nhận làm."}, {"prompt": "Jess", "answer": "B", "evidence": "I'll find the statistics, and Ana can write the introduction instead.", "explain": "Jess tìm số liệu."}, {"prompt": "Ana", "answer": "C", "evidence": "I'll find the statistics, and Ana can write the introduction instead.", "explain": "Ana viết phần mở đầu (instead = thay vì làm slide)."}]}
+          ]
+        },
+        {
+          "title": "Part 4",
+          "scene": "Bài giảng về lịch sử tiền giấy.",
+          "lines": [{"who": "Lecturer", "g": "f", "text": "Paper money was first used in China more than a thousand years ago."}, {"who": "Lecturer", "g": "f", "text": "Before that, people carried heavy metal coins, which were difficult to transport."}, {"who": "Lecturer", "g": "f", "text": "Merchants began to leave their coins with a trusted person and receive a paper receipt."}, {"who": "Lecturer", "g": "f", "text": "Later, the government took control and printed official notes."}, {"who": "Lecturer", "g": "f", "text": "In Europe, paper money did not become common until the seventeenth century."}, {"who": "Lecturer", "g": "f", "text": "Today, many countries make notes from plastic, because it lasts longer than paper."}],
+          "sections": [
+            {
+              "type": "notes",
+              "title": "Questions 18–22",
+              "instruction": "Complete the notes below. Write NO MORE THAN TWO WORDS for each answer.",
+              "notesTitle": "The history of paper money",
+              "maxWords": 2,
+              "items": [
+                {"prompt": "First used in: ___", "answer": "China", "evidence": "Paper money was first used in China more than a thousand years ago.", "explain": "Tiền giấy xuất hiện đầu tiên ở Trung Quốc."},
+                {"prompt": "Problem with coins: heavy, difficult to ___", "answer": "transport", "evidence": "Before that, people carried heavy metal coins, which were difficult to transport.", "explain": "difficult to transport = khó mang đi."},
+                {"prompt": "Merchants received a paper ___", "answer": "receipt", "evidence": "Merchants began to leave their coins with a trusted person and receive a paper receipt.", "explain": "receipt = biên nhận."},
+                {"prompt": "Europe: common from the ___ century", "answer": "seventeenth", "accept": ["17th"], "evidence": "In Europe, paper money did not become common until the seventeenth century.", "explain": "seventeenth = thế kỷ 17."},
+                {"prompt": "Modern notes: made of ___", "answer": "plastic", "evidence": "Today, many countries make notes from plastic, because it lasts longer than paper.", "explain": "Tiền polymer (plastic) bền hơn giấy."}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-2",
+      "title": "Listening Test 2",
+      "parts": [
+        {
+          "title": "Part 1",
+          "scene": "Một người đàn ông gọi điện đặt vé xe buýt tham quan thành phố.",
+          "lines": [
+            {"who": "Clerk", "g": "f", "text": "City Sights Tours, good afternoon."},
+            {"who": "Man", "g": "m", "text": "Hello, I'd like to book the bus tour for Sunday."},
+            {"who": "Clerk", "g": "f", "text": "Is that the morning tour or the afternoon tour?"},
+            {"who": "Man", "g": "m", "text": "The afternoon one, please. We have lunch plans in the morning."},
+            {"who": "Clerk", "g": "f", "text": "How many tickets?"},
+            {"who": "Man", "g": "m", "text": "Two adults and two children."},
+            {"who": "Clerk", "g": "f", "text": "That's 64 pounds in total. The bus leaves from the main square at 2:30.", "say": "That's 64 pounds in total. The bus leaves from the main square at half past two."},
+            {"who": "Man", "g": "m", "text": "Great. I'll pay by card."},
+            {"who": "Clerk", "g": "f", "text": "Can I have your surname?"},
+            {"who": "Man", "g": "m", "text": "It's Lindqvist. L-I-N-D-Q-V-I-S-T.", "say": "It's Lindqvist. L, I, N, D, Q, V, I, S, T."}
+          ],
+          "sections": [
+            {
+              "type": "form",
+              "title": "Questions 1–6",
+              "instruction": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+              "notesTitle": "City Sights Tours: Booking",
+              "maxWords": 1,
+              "items": [
+                {"prompt": "Tour: ___ tour", "answer": "afternoon", "evidence": "The afternoon one, please.", "explain": "Họ chọn tour buổi chiều vì buổi sáng bận ăn trưa."},
+                {"prompt": "Number of children: ___", "answer": "2", "accept": ["two"], "evidence": "Two adults and two children.", "explain": "two children → 2."},
+                {"prompt": "Total price: £___", "answer": "64", "evidence": "That's 64 pounds in total.", "explain": "“sixty-four pounds in total”."},
+                {"prompt": "Meeting point: the main ___", "answer": "square", "evidence": "The bus leaves from the main square at 2:30.", "explain": "main square = quảng trường chính."},
+                {"prompt": "Departure time: ___", "answer": "2:30", "accept": ["2.30"], "evidence": "The bus leaves from the main square at 2:30.", "explain": "“half past two” = 2:30."},
+                {"prompt": "Surname: ___", "answer": "Lindqvist", "evidence": "It's Lindqvist.", "explain": "Đánh vần L-I-N-D-Q-V-I-S-T."}
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Part 2",
+          "scene": "Hướng dẫn viên giới thiệu công viên Hillside.",
+          "map": {"title": "Hillside Country Park", "w": 300, "h": 230, "shapes": [{"x": 0, "y": 0, "w": 300, "h": 230, "kind": "park"}, {"x": 110, "y": 75, "w": 80, "h": 65, "kind": "water", "label": "Lake"}, {"x": 145, "y": 140, "w": 10, "h": 80, "kind": "path"}, {"x": 10, "y": 10, "w": 80, "h": 55, "key": "A"}, {"x": 210, "y": 10, "w": 80, "h": 55, "key": "B"}, {"x": 10, "y": 80, "w": 80, "h": 55, "key": "C"}, {"x": 210, "y": 80, "w": 80, "h": 55, "key": "D"}, {"x": 10, "y": 150, "w": 80, "h": 55, "key": "F"}, {"x": 210, "y": 150, "w": 80, "h": 55, "key": "E"}], "you": {"x": 150, "y": 222}},
+          "lines": [{"who": "Guide", "g": "f", "text": "Welcome to Hillside Country Park. We're at the main gate on the south side."}, {"who": "Guide", "g": "f", "text": "The park opened in 1985 and is now looked after by volunteers."}, {"who": "Guide", "g": "f", "text": "Entry is free, but there's a small charge for parking."}, {"who": "Guide", "g": "f", "text": "The adventure playground is in the south-west corner, close to the gate."}, {"who": "Guide", "g": "f", "text": "If you want something to eat, the café is on the east side of the lake."}, {"who": "Guide", "g": "f", "text": "The bird-watching tower is in the far north-east."}, {"who": "Guide", "g": "f", "text": "And the old mill, which is the oldest building in the park, is to the west of the lake."}],
+          "sections": [
+            {"type": "mcq", "title": "Questions 7–8", "instruction": "Choose the correct letter, A, B or C.", "items": [{"prompt": "Who looks after the park now?", "options": [{"key": "A", "text": "the town council"}, {"key": "B", "text": "volunteers"}, {"key": "C", "text": "a private company"}], "answer": "B", "evidence": "The park opened in 1985 and is now looked after by volunteers.", "explain": "looked after by volunteers = tình nguyện viên chăm sóc."}, {"prompt": "Visitors have to pay for", "options": [{"key": "A", "text": "entry."}, {"key": "B", "text": "parking."}, {"key": "C", "text": "maps."}], "answer": "B", "evidence": "Entry is free, but there's a small charge for parking.", "explain": "Vào cửa miễn phí; chỉ trả tiền gửi xe."}]},
+            {
+              "type": "map",
+              "title": "Questions 9–12",
+              "instruction": "Label the map. Choose the correct letter, A–F.",
+              "options": [{"key": "A", "text": ""}, {"key": "B", "text": ""}, {"key": "C", "text": ""}, {"key": "D", "text": ""}, {"key": "E", "text": ""}, {"key": "F", "text": ""}],
+              "hideList": true,
+              "items": [{"prompt": "Adventure playground", "answer": "F", "evidence": "The adventure playground is in the south-west corner, close to the gate.", "explain": "south-west = dưới bên trái → F."}, {"prompt": "Café", "answer": "D", "evidence": "If you want something to eat, the café is on the east side of the lake.", "explain": "east side of the lake = bên phải hồ → D."}, {"prompt": "Bird-watching tower", "answer": "B", "evidence": "The bird-watching tower is in the far north-east.", "explain": "north-east = trên bên phải → B."}, {"prompt": "Old mill", "answer": "C", "evidence": "And the old mill, which is the oldest building in the park, is to the west of the lake.", "explain": "west of the lake = bên trái hồ → C."}]
+            }
+          ]
+        },
+        {
+          "title": "Part 3",
+          "scene": "Hai sinh viên bàn cách thu thập dữ liệu và sách tham khảo cho dự án.",
+          "lines": [{"who": "Rosa", "g": "f", "text": "Kai, have you decided how to collect data for the project?"}, {"who": "Kai", "g": "m", "text": "I was going to use interviews, but they take too long to organise."}, {"who": "Rosa", "g": "f", "text": "What about an online questionnaire?"}, {"who": "Kai", "g": "m", "text": "Yes, that's quicker, and we'll get more replies."}, {"who": "Rosa", "g": "f", "text": "We should also look at the reading list. Which book did you find most useful?"}, {"who": "Kai", "g": "m", "text": "The one by Clarke was too general, but the book by Hassan had lots of recent data."}, {"who": "Rosa", "g": "f", "text": "I agree. And Patel's book was useful for its clear diagrams."}, {"who": "Kai", "g": "m", "text": "The deadline is the 20th, but the tutor wants a draft a week before."}],
+          "sections": [
+            {"type": "mcq", "title": "Questions 13–14", "instruction": "Choose the correct letter, A, B or C.", "items": [{"prompt": "How will they collect data?", "options": [{"key": "A", "text": "interviews"}, {"key": "B", "text": "an online questionnaire"}, {"key": "C", "text": "observation"}], "answer": "B", "evidence": "Yes, that's quicker, and we'll get more replies.", "explain": "Phỏng vấn mất nhiều thời gian; họ chọn bảng hỏi trực tuyến."}, {"prompt": "When must the draft be ready?", "options": [{"key": "A", "text": "the 13th"}, {"key": "B", "text": "the 20th"}, {"key": "C", "text": "the 27th"}], "answer": "A", "evidence": "The deadline is the 20th, but the tutor wants a draft a week before.", "explain": "Một tuần trước ngày 20 = ngày 13."}]},
+            {"type": "matching", "title": "Questions 15–17", "instruction": "What do the students say about each book? Choose the correct letter, A–D.", "optionsTitle": "Comments", "options": [{"key": "A", "text": "too general"}, {"key": "B", "text": "up-to-date data"}, {"key": "C", "text": "clear diagrams"}, {"key": "D", "text": "too difficult"}], "selectText": true, "items": [{"prompt": "Clarke", "answer": "A", "evidence": "The one by Clarke was too general, but the book by Hassan had lots of recent data.", "explain": "Sách của Clarke quá chung chung."}, {"prompt": "Hassan", "answer": "B", "evidence": "The one by Clarke was too general, but the book by Hassan had lots of recent data.", "explain": "recent data = dữ liệu mới (up-to-date)."}, {"prompt": "Patel", "answer": "C", "evidence": "And Patel's book was useful for its clear diagrams.", "explain": "Sách của Patel có biểu đồ rõ ràng."}]}
+          ]
+        },
+        {
+          "title": "Part 4",
+          "scene": "Bài giảng về tiếng cười.",
+          "lines": [{"who": "Lecturer", "g": "m", "text": "Laughter is much older than language."}, {"who": "Lecturer", "g": "m", "text": "Scientists have recorded a kind of laughter in apes and even in rats."}, {"who": "Lecturer", "g": "m", "text": "We are thirty times more likely to laugh when we are with other people than when we are alone."}, {"who": "Lecturer", "g": "m", "text": "Laughing reduces stress and can even help the body fight pain."}, {"who": "Lecturer", "g": "m", "text": "Babies usually start to laugh at around four months old."}],
+          "sections": [
+            {
+              "type": "notes",
+              "title": "Questions 18–22",
+              "instruction": "Complete the notes below. Write NO MORE THAN TWO WORDS for each answer.",
+              "notesTitle": "Laughter",
+              "maxWords": 2,
+              "items": [
+                {"prompt": "Laughter is older than ___", "answer": "language", "evidence": "Laughter is much older than language.", "explain": "Tiếng cười có trước ngôn ngữ."},
+                {"prompt": "Also found in apes and ___", "answer": "rats", "evidence": "Scientists have recorded a kind of laughter in apes and even in rats.", "explain": "even in rats = cả ở chuột."},
+                {"prompt": "30 times more likely to laugh with other ___", "answer": "people", "evidence": "We are thirty times more likely to laugh when we are with other people than when we are alone.", "explain": "with other people = khi ở cùng người khác."},
+                {"prompt": "Benefits: less stress, helps fight ___", "answer": "pain", "evidence": "Laughing reduces stress and can even help the body fight pain.", "explain": "fight pain = chống lại cơn đau."},
+                {"prompt": "Babies laugh from about ___ months", "answer": "four", "accept": ["4"], "evidence": "Babies usually start to laugh at around four months old.", "explain": "around four months = khoảng 4 tháng."}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-3",
+      "title": "Listening Test 3",
+      "parts": [
+        {
+          "title": "Part 1",
+          "scene": "Một người phụ nữ gọi điện đăng ký câu lạc bộ trao đổi ngôn ngữ.",
+          "lines": [{"who": "Staff", "g": "m", "text": "Good evening, Global Café language exchange."}, {"who": "Woman", "g": "f", "text": "Hi, I'd like to join your Spanish group."}, {"who": "Staff", "g": "m", "text": "Great. The Spanish group meets every Tuesday. Oh, sorry, it's changed to Thursday."}, {"who": "Woman", "g": "f", "text": "That's fine. Where do you meet?"}, {"who": "Staff", "g": "m", "text": "Upstairs in the Corner Café, on Bridge Road."}, {"who": "Woman", "g": "f", "text": "Is there a fee?"}, {"who": "Staff", "g": "m", "text": "It's 3 pounds a session, which includes a free drink. Can I have your first name?"}, {"who": "Woman", "g": "f", "text": "It's Ingrid. I-N-G-R-I-D.", "say": "It's Ingrid. I, N, G, R, I, D."}, {"who": "Staff", "g": "m", "text": "And what's your level?"}, {"who": "Woman", "g": "f", "text": "I'd say intermediate. I studied it at school."}],
+          "sections": [
+            {
+              "type": "form",
+              "title": "Questions 1–6",
+              "instruction": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+              "notesTitle": "Global Café: New Member",
+              "maxWords": 1,
+              "items": [{"prompt": "Language: ___", "answer": "Spanish", "evidence": "Hi, I'd like to join your Spanish group.", "explain": "Nhóm tiếng Tây Ban Nha."}, {"prompt": "Day: ___", "answer": "Thursday", "evidence": "Oh, sorry, it's changed to Thursday.", "explain": "Bẫy sửa lời: Tuesday → Thursday."}, {"prompt": "Place: Corner Café, ___ Road", "answer": "Bridge", "evidence": "Upstairs in the Corner Café, on Bridge Road.", "explain": "Ô có sẵn Road nên chỉ gõ Bridge."}, {"prompt": "Fee: £___ per session", "answer": "3", "accept": ["three"], "evidence": "It's 3 pounds a session, which includes a free drink.", "explain": "3 bảng mỗi buổi, có kèm đồ uống."}, {"prompt": "First name: ___", "answer": "Ingrid", "evidence": "It's Ingrid.", "explain": "Đánh vần I-N-G-R-I-D."}, {"prompt": "Level: ___", "answer": "intermediate", "evidence": "I'd say intermediate.", "explain": "intermediate = trung cấp."}]
+            }
+          ]
+        },
+        {
+          "title": "Part 2",
+          "scene": "Bản tin đài phát thanh về các sự kiện cuối tuần.",
+          "lines": [{"who": "Presenter", "g": "f", "text": "Here's what's on in town this weekend."}, {"who": "Presenter", "g": "f", "text": "On Friday night, there's a jazz concert at the river theatre, and tickets are half price for students."}, {"who": "Presenter", "g": "f", "text": "On Saturday, the food market moves indoors to the old station because of the rain forecast."}, {"who": "Presenter", "g": "f", "text": "Also on Saturday, the art gallery opens a new exhibition of local photographs."}, {"who": "Presenter", "g": "f", "text": "And on Sunday, there's a charity run in the park, starting at seven, much earlier than usual."}, {"who": "Presenter", "g": "f", "text": "Anyone who wants to take part should register online by Thursday."}],
+          "sections": [
+            {
+              "type": "matching",
+              "title": "Questions 7–10",
+              "instruction": "What is special about each event? Choose the correct letter, A–E.",
+              "optionsTitle": "Features",
+              "options": [{"key": "A", "text": "cheap tickets for students"}, {"key": "B", "text": "a new location"}, {"key": "C", "text": "local photographs"}, {"key": "D", "text": "an early start"}, {"key": "E", "text": "free parking"}],
+              "selectText": true,
+              "items": [{"prompt": "Jazz concert", "answer": "A", "evidence": "On Friday night, there's a jazz concert at the river theatre, and tickets are half price for students.", "explain": "half price for students = vé rẻ cho sinh viên."}, {"prompt": "Food market", "answer": "B", "evidence": "On Saturday, the food market moves indoors to the old station because of the rain forecast.", "explain": "moves indoors to the old station = đổi địa điểm."}, {"prompt": "Art gallery", "answer": "C", "evidence": "Also on Saturday, the art gallery opens a new exhibition of local photographs.", "explain": "Triển lãm ảnh địa phương."}, {"prompt": "Charity run", "answer": "D", "evidence": "And on Sunday, there's a charity run in the park, starting at seven, much earlier than usual.", "explain": "starting at seven, much earlier than usual = bắt đầu sớm. E (free parking) không được nhắc."}]
+            },
+            {"type": "mcq", "title": "Question 11", "instruction": "Choose the correct letter, A, B or C.", "items": [{"prompt": "How should runners register?", "options": [{"key": "A", "text": "by phone"}, {"key": "B", "text": "online"}, {"key": "C", "text": "on the day"}], "answer": "B", "evidence": "Anyone who wants to take part should register online by Thursday.", "explain": "register online = đăng ký trực tuyến."}]}
+          ]
+        },
+        {
+          "title": "Part 3",
+          "scene": "Hai học sinh chọn nơi đi thực tế môn Địa lý.",
+          "lines": [{"who": "Ella", "g": "f", "text": "So, where should our class go for the geography field trip?"}, {"who": "Sam", "g": "m", "text": "The coast would be good, but it's three hours by bus."}, {"who": "Ella", "g": "f", "text": "What about the river valley? It's only forty minutes away."}, {"who": "Sam", "g": "m", "text": "True, and we can measure the water there. Let's choose the valley."}, {"who": "Ella", "g": "f", "text": "Should we go in May or June?"}, {"who": "Sam", "g": "m", "text": "June is better. In May, many students have exams."}, {"who": "Ella", "g": "f", "text": "And what should students bring?"}, {"who": "Sam", "g": "m", "text": "Waterproof boots. We'll provide the equipment."}],
+          "sections": [
+            {
+              "type": "mcq",
+              "title": "Questions 12–14",
+              "instruction": "Choose the correct letter, A, B or C.",
+              "items": [
+                {"prompt": "Why don't they choose the coast?", "options": [{"key": "A", "text": "It is too expensive."}, {"key": "B", "text": "It is too far."}, {"key": "C", "text": "It is too dangerous."}], "answer": "B", "evidence": "The coast would be good, but it's three hours by bus.", "explain": "three hours by bus = quá xa."},
+                {"prompt": "Why is June better than May?", "options": [{"key": "A", "text": "The weather is better."}, {"key": "B", "text": "Students have exams in May."}, {"key": "C", "text": "Buses are cheaper in June."}], "answer": "B", "evidence": "In May, many students have exams.", "explain": "Tháng Năm nhiều học sinh thi."},
+                {"prompt": "What must students bring?", "options": [{"key": "A", "text": "equipment"}, {"key": "B", "text": "boots"}, {"key": "C", "text": "lunch"}], "answer": "B", "evidence": "Waterproof boots.", "explain": "Trường lo dụng cụ (We'll provide the equipment); học sinh mang ủng chống nước."}
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Part 4",
+          "scene": "Bài giảng về rạn san hô.",
+          "lines": [{"who": "Lecturer", "g": "m", "text": "Coral reefs cover less than one percent of the ocean floor."}, {"who": "Lecturer", "g": "m", "text": "However, they are home to about a quarter of all ocean fish."}, {"who": "Lecturer", "g": "m", "text": "Corals are animals, not plants, although they look like rocks."}, {"who": "Lecturer", "g": "m", "text": "When the water becomes too warm, corals lose their colour and turn white."}, {"who": "Lecturer", "g": "m", "text": "This is called bleaching, and it can kill the coral."}, {"who": "Lecturer", "g": "m", "text": "Some scientists are now growing coral in special farms to help reefs recover."}],
+          "sections": [
+            {
+              "type": "notes",
+              "title": "Questions 15–19",
+              "instruction": "Complete the notes below. Write NO MORE THAN TWO WORDS for each answer.",
+              "notesTitle": "Coral reefs",
+              "maxWords": 2,
+              "items": [
+                {"prompt": "Area: less than one ___ of the ocean floor", "answer": "percent", "evidence": "Coral reefs cover less than one percent of the ocean floor.", "explain": "one percent = 1%."},
+                {"prompt": "Home to about a ___ of ocean fish", "answer": "quarter", "evidence": "However, they are home to about a quarter of all ocean fish.", "explain": "a quarter = một phần tư."},
+                {"prompt": "Corals are ___, not plants", "answer": "animals", "evidence": "Corals are animals, not plants, although they look like rocks.", "explain": "San hô là động vật."},
+                {"prompt": "Warm water: corals turn ___", "answer": "white", "evidence": "When the water becomes too warm, corals lose their colour and turn white.", "explain": "Nước ấm làm san hô mất màu, chuyển trắng (bleaching)."},
+                {"prompt": "Scientists grow coral in special ___", "answer": "farms", "evidence": "Some scientists are now growing coral in special farms to help reefs recover.", "explain": "special farms = trại nuôi đặc biệt."}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

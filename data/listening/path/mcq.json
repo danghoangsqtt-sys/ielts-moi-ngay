@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "id": "mcq",
+  "name": "Multiple Choice",
+  "intro": "Multiple Choice trong IELTS Listening: chọn A, B hoặc C. Bẫy lớn nhất là cả 3 lựa chọn đều được nhắc trong bài: người nói nêu một ý rồi bỏ (“I thought about…, but…”) hoặc đổi ý (“they changed it to…”). Đáp án đúng thường được diễn đạt bằng từ khác (paraphrase). Cách làm: đọc câu hỏi trước, nghe đến đâu gạch lựa chọn bị loại đến đó.",
+  "levels": [
+    {
+      "level": 1,
+      "em": "👀",
+      "name": "Nghe có lời, gạch rồi chọn",
+      "transcript": "show",
+      "goal": "Vừa nghe vừa nhìn lời: gạch 1 lựa chọn người nói đã bỏ, rồi chọn đáp án đúng.",
+      "tip": "Cả 3 lựa chọn thường đều được nhắc. Nghe từ báo hiệu “bỏ”: but, instead, not…, I thought about… but. Gạch lựa chọn bị bỏ trước, chọn sau.",
+      "rounds": [
+        {
+          "id": "mq1-01",
+          "title": "Weekend plans",
+          "scene": "Hai người bạn nói về kế hoạch cuối tuần.",
+          "lines": [{"who": "Anna", "g": "f", "text": "What are you doing this weekend, Tom?"}, {"who": "Tom", "g": "m", "text": "I was going to visit my grandparents, but they're away on holiday."}, {"who": "Anna", "g": "f", "text": "Oh. So what will you do instead?"}, {"who": "Tom", "g": "m", "text": "I thought about going to the cinema, but the tickets are so expensive now."}, {"who": "Anna", "g": "f", "text": "You could come to the beach with us on Saturday."}, {"who": "Tom", "g": "m", "text": "That sounds great. I'll bring some food."}],
+          "items": [
+            {"prompt": "What will Tom do this weekend?", "steps": [{"kind": "eliminate", "options": ["visit his grandparents", "go to the cinema", "go to the beach"], "answer": 2, "count": 1}, {"kind": "choose", "options": ["visit his grandparents", "go to the cinema", "go to the beach"], "answer": 2, "ask": "Chọn đáp án đúng trong 2 lựa chọn còn lại."}], "answer": "go to the beach", "evidence": "That sounds great.", "explain": "Tom bỏ ý thăm ông bà (họ đi vắng) và bỏ ý xem phim (vé đắt). Anh nhận lời đi biển: “That sounds great”."},
+            {"prompt": "Why didn't Tom choose the cinema?", "steps": [{"kind": "eliminate", "options": ["The tickets cost too much.", "The film was boring.", "He had no time."], "answer": 0, "count": 1}, {"kind": "choose", "options": ["The tickets cost too much.", "The film was boring.", "He had no time."], "answer": 0, "ask": "Chọn đáp án đúng trong 2 lựa chọn còn lại."}], "answer": "The tickets cost too much.", "evidence": "I thought about going to the cinema, but the tickets are so expensive now.", "keyPair": ["cost too much", "so expensive"], "explain": "“so expensive” = cost too much. Đáp án đúng thường dùng từ khác với lời nói (paraphrase)."},
+            {"prompt": "What will Tom bring?", "steps": [{"kind": "eliminate", "options": ["food", "drinks", "a ball"], "answer": 0, "count": 1}, {"kind": "choose", "options": ["food", "drinks", "a ball"], "answer": 0, "ask": "Chọn đáp án đúng trong 2 lựa chọn còn lại."}], "answer": "food", "evidence": "I'll bring some food.", "keyPair": ["food", "some food"], "explain": "“I'll bring some food” → đồ ăn."}
+          ]
+        },
+        {
+          "id": "mq1-02",
+          "title": "Evening course",
+          "scene": "Một người đàn ông chọn khoá học buổi tối.",
+          "lines": [{"who": "Advisor", "g": "f", "text": "Which evening course are you interested in?"}, {"who": "Man", "g": "m", "text": "I wanted to do photography, but it's full."}, {"who": "Advisor", "g": "f", "text": "We still have places in cooking and painting."}, {"who": "Man", "g": "m", "text": "I'm not very good at art, so I'll take cooking."}, {"who": "Advisor", "g": "f", "text": "Good choice. The course starts next Monday, not this Monday."}, {"who": "Man", "g": "m", "text": "Great. Do I need to buy anything?"}, {"who": "Advisor", "g": "f", "text": "Just an apron. We give you all the food."}],
+          "items": [
+            {"prompt": "Which course will the man take?", "steps": [{"kind": "eliminate", "options": ["photography", "cooking", "painting"], "answer": 1, "count": 1}, {"kind": "choose", "options": ["photography", "cooking", "painting"], "answer": 1, "ask": "Chọn đáp án đúng trong 2 lựa chọn còn lại."}], "answer": "cooking", "evidence": "I'm not very good at art, so I'll take cooking.", "keyPair": ["cooking", "I'll take cooking"], "explain": "Photography đã hết chỗ (full). Painting là mỹ thuật (art), anh nói mình không giỏi. Anh chọn cooking."},
+            {"prompt": "When does the course start?", "steps": [{"kind": "eliminate", "options": ["this Monday", "next Monday", "next Friday"], "answer": 1, "count": 1}, {"kind": "choose", "options": ["this Monday", "next Monday", "next Friday"], "answer": 1, "ask": "Chọn đáp án đúng trong 2 lựa chọn còn lại."}], "answer": "next Monday", "evidence": "The course starts next Monday, not this Monday.", "keyPair": ["start", "starts next Monday"], "explain": "“next Monday, not this Monday”: thứ Hai tuần sau."},
+            {"prompt": "What must students buy?", "steps": [{"kind": "eliminate", "options": ["food", "an apron", "a knife"], "answer": 1, "count": 1}, {"kind": "choose", "options": ["food", "an apron", "a knife"], "answer": 1, "ask": "Chọn đáp án đúng trong 2 lựa chọn còn lại."}], "answer": "an apron", "evidence": "Just an apron.", "keyPair": ["buy", "Just an apron"], "explain": "Chỉ cần tạp dề (apron). Trường cho sẵn đồ ăn (We give you all the food)."}
+          ]
+        },
+        {
+          "id": "mq1-03",
+          "title": "Holiday problem",
+          "scene": "Hai người nói về chuyến du lịch Tây Ban Nha.",
+          "lines": [{"who": "Woman", "g": "f", "text": "How was your holiday in Spain?"}, {"who": "Man", "g": "m", "text": "The hotel was lovely and the weather was perfect."}, {"who": "Woman", "g": "f", "text": "So what went wrong?"}, {"who": "Man", "g": "m", "text": "The airline lost my suitcase, so I had no clothes for two days."}, {"who": "Woman", "g": "f", "text": "That's terrible! Did you get it back?"}, {"who": "Man", "g": "m", "text": "Yes, they found it at the airport in Madrid."}],
+          "items": [
+            {"prompt": "What was the problem on the holiday?", "steps": [{"kind": "eliminate", "options": ["the hotel", "the weather", "the luggage"], "answer": 2, "count": 1}, {"kind": "choose", "options": ["the hotel", "the weather", "the luggage"], "answer": 2, "ask": "Chọn đáp án đúng trong 2 lựa chọn còn lại."}], "answer": "the luggage", "evidence": "The airline lost my suitcase, so I had no clothes for two days.", "keyPair": ["the luggage", "lost my suitcase"], "explain": "suitcase (va li) = luggage (hành lý). Khách sạn và thời tiết đều tốt (lovely, perfect)."},
+            {"prompt": "How long was he without clothes?", "steps": [{"kind": "eliminate", "options": ["one day", "two days", "a week"], "answer": 1, "count": 1}, {"kind": "choose", "options": ["one day", "two days", "a week"], "answer": 1, "ask": "Chọn đáp án đúng trong 2 lựa chọn còn lại."}], "answer": "two days", "evidence": "The airline lost my suitcase, so I had no clothes for two days.", "keyPair": ["without clothes", "no clothes for two days"], "explain": "“no clothes for two days” → 2 ngày."},
+            {"prompt": "Where was the suitcase found?", "steps": [{"kind": "eliminate", "options": ["at the hotel", "at the airport", "on the plane"], "answer": 1, "count": 1}, {"kind": "choose", "options": ["at the hotel", "at the airport", "on the plane"], "answer": 1, "ask": "Chọn đáp án đúng trong 2 lựa chọn còn lại."}], "answer": "at the airport", "evidence": "Yes, they found it at the airport in Madrid.", "keyPair": ["found", "at the airport"], "explain": "Va li được tìm thấy ở sân bay Madrid."}
+          ]
+        },
+        {
+          "id": "mq1-04",
+          "title": "A present for Dad",
+          "scene": "Hai chị em bàn mua quà sinh nhật cho bố.",
+          "lines": [{"who": "Girl", "g": "f", "text": "I need a present for Dad's birthday."}, {"who": "Brother", "g": "m", "text": "What about a book? He loves reading."}, {"who": "Girl", "g": "f", "text": "He has too many books already. I want to get him a watch."}, {"who": "Brother", "g": "m", "text": "Watches are expensive."}, {"who": "Girl", "g": "f", "text": "I know, but I've saved 60 pounds."}, {"who": "Brother", "g": "m", "text": "OK, let's look in the shop on Queen Street."}],
+          "items": [
+            {"prompt": "What present will she buy?", "steps": [{"kind": "eliminate", "options": ["a book", "a watch", "a wallet"], "answer": 1, "count": 1}, {"kind": "choose", "options": ["a book", "a watch", "a wallet"], "answer": 1, "ask": "Chọn đáp án đúng trong 2 lựa chọn còn lại."}], "answer": "a watch", "evidence": "I want to get him a watch.", "keyPair": ["present", "get him a watch"], "explain": "Cậu em gợi ý sách nhưng bố đã có quá nhiều sách. Cô chọn đồng hồ (watch)."},
+            {"prompt": "How much money has she saved?", "steps": [{"kind": "eliminate", "options": ["16 pounds", "50 pounds", "60 pounds"], "answer": 2, "count": 1}, {"kind": "choose", "options": ["16 pounds", "50 pounds", "60 pounds"], "answer": 2, "ask": "Chọn đáp án đúng trong 2 lựa chọn còn lại."}], "answer": "60 pounds", "evidence": "I know, but I've saved 60 pounds.", "keyPair": ["saved", "saved 60 pounds"], "explain": "SIXty (60) nhấn âm đầu; sixTEEN (16) nhấn âm cuối."},
+            {"prompt": "Where will they shop?", "steps": [{"kind": "eliminate", "options": ["Queen Street", "King Street", "the market"], "answer": 0, "count": 1}, {"kind": "choose", "options": ["Queen Street", "King Street", "the market"], "answer": 0, "ask": "Chọn đáp án đúng trong 2 lựa chọn còn lại."}], "answer": "Queen Street", "evidence": "OK, let's look in the shop on Queen Street.", "keyPair": ["shop", "the shop on Queen Street"], "explain": "Cửa hàng ở phố Queen Street."}
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "em": "🙈",
+      "name": "Chọn rồi tìm câu",
+      "transcript": "after",
+      "goal": "Lời bài ẩn: chọn A, B hoặc C, sau đó mở lời và chạm câu chứa đáp án. Chọn sai sẽ được giải thích vì sao sai.",
+      "tip": "Đáp án hiếm khi lặp lại y chữ trong bài: tiny = small, in a hurry = no time. Lựa chọn nào có đúng từ trong bài lại hay là bẫy.",
+      "rounds": [
+        {
+          "id": "mq2-01",
+          "title": "Sports centre news",
+          "scene": "Lễ tân kể về những thay đổi ở trung tâm thể thao.",
+          "lines": [{"who": "Receptionist", "g": "f", "text": "The sports centre has changed a lot this year."}, {"who": "Man", "g": "m", "text": "What's new?"}, {"who": "Receptionist", "g": "f", "text": "We were planning to build a new swimming pool, but it was too expensive. Instead, we've opened a climbing wall on the first floor."}, {"who": "Man", "g": "m", "text": "And are the opening hours the same?"}, {"who": "Receptionist", "g": "f", "text": "No, we now close at ten instead of nine. Also, members can now bring a friend for free on Sundays."}],
+          "items": [
+            {"prompt": "What is new at the sports centre?", "steps": [{"kind": "choose", "options": ["a swimming pool", "a climbing wall", "a café"], "answer": 1, "why": {"0": "có định xây hồ bơi nhưng quá đắt nên không xây (were planning to… but…).", "2": "bài không nhắc tới quán cà phê."}}, {"kind": "tapSentence"}], "answer": "a climbing wall", "evidence": "Instead, we've opened a climbing wall on the first floor.", "keyPair": ["new", "opened a climbing wall"], "explain": "Bẫy “nhắc rồi bỏ”: hồ bơi chỉ là kế hoạch bị huỷ. Cái mới là tường leo núi (climbing wall)."},
+            {"prompt": "What time does the centre close now?", "steps": [{"kind": "choose", "options": ["9 pm", "10 pm", "11 pm"], "answer": 1, "why": {"0": "9 giờ là giờ đóng cửa cũ (instead of nine)."}}, {"kind": "tapSentence"}], "answer": "10 pm", "evidence": "No, we now close at ten instead of nine.", "keyPair": ["close now", "now close at ten"], "explain": "“close at ten instead of nine”: giờ mới là 10 giờ."},
+            {"prompt": "What can members do on Sundays?", "steps": [{"kind": "choose", "options": ["swim for free", "bring a friend for free", "have a cheap lesson"], "answer": 1}, {"kind": "tapSentence"}], "answer": "bring a friend for free", "evidence": "Also, members can now bring a friend for free on Sundays.", "keyPair": ["Sundays", "bring a friend for free"], "explain": "Chủ nhật hội viên được dẫn bạn đi cùng miễn phí."}
+          ]
+        },
+        {
+          "id": "mq2-02",
+          "title": "A room for next year",
+          "scene": "Hai sinh viên nói về chỗ ở năm sau.",
+          "lines": [{"who": "Lucy", "g": "f", "text": "Have you decided where to live next year?"}, {"who": "Ben", "g": "m", "text": "I looked at a flat near the station, but it was too noisy."}, {"who": "Lucy", "g": "f", "text": "What about the one by the park?"}, {"who": "Ben", "g": "m", "text": "That one was quiet, but the kitchen was tiny. In the end I chose a room in the student village."}, {"who": "Lucy", "g": "f", "text": "Is it expensive?"}, {"who": "Ben", "g": "m", "text": "It's a bit more than I wanted, but bills are included."}],
+          "items": [
+            {"prompt": "Where will Ben live?", "steps": [{"kind": "choose", "options": ["near the station", "by the park", "in the student village"], "answer": 2, "why": {"0": "căn gần ga quá ồn (too noisy).", "1": "căn cạnh công viên có bếp quá nhỏ (tiny)."}}, {"kind": "tapSentence"}], "answer": "in the student village", "evidence": "In the end I chose a room in the student village.", "keyPair": ["live", "chose a room in the student village"], "explain": "“In the end I chose…” báo hiệu quyết định cuối cùng."},
+            {"prompt": "What was wrong with the flat by the park?", "steps": [{"kind": "choose", "options": ["It was noisy.", "The kitchen was small.", "It was far away."], "answer": 1, "why": {"0": "căn ồn là căn gần ga, căn cạnh công viên thì yên tĩnh (quiet)."}}, {"kind": "tapSentence"}], "answer": "The kitchen was small.", "evidence": "That one was quiet, but the kitchen was tiny.", "keyPair": ["small", "the kitchen was tiny"], "explain": "tiny = rất nhỏ (small)."},
+            {"prompt": "What does Ben say about his room?", "steps": [{"kind": "choose", "options": ["It is cheap.", "Bills are included in the price.", "It has a big kitchen."], "answer": 1, "why": {"0": "phòng đắt hơn anh muốn một chút (a bit more than I wanted)."}}, {"kind": "tapSentence"}], "answer": "Bills are included in the price.", "evidence": "It's a bit more than I wanted, but bills are included.", "keyPair": ["Bills are included", "bills are included"], "explain": "Giá đã gồm tiền điện nước (bills are included)."}
+          ]
+        },
+        {
+          "id": "mq2-03",
+          "title": "Museum tour",
+          "scene": "Hướng dẫn viên giới thiệu chuyến tham quan bảo tàng.",
+          "lines": [{"who": "Guide", "g": "m", "text": "Welcome to the town museum. The tour will take about an hour, not two hours as it says on the website."}, {"who": "Guide", "g": "m", "text": "We'll start on the second floor with the old maps."}, {"who": "Guide", "g": "m", "text": "Please don't take photos of the paintings, because the light damages them."}, {"who": "Guide", "g": "m", "text": "At the end, you can visit the gift shop, which is next to the main entrance."}],
+          "items": [
+            {"prompt": "How long is the tour?", "steps": [{"kind": "choose", "options": ["30 minutes", "one hour", "two hours"], "answer": 1, "why": {"2": "2 tiếng là thông tin sai trên trang web (not two hours as it says on the website)."}}, {"kind": "tapSentence"}], "answer": "one hour", "evidence": "The tour will take about an hour, not two hours as it says on the website.", "keyPair": ["How long", "about an hour"], "explain": "Chuyến tham quan khoảng 1 tiếng."},
+            {"prompt": "Why can't visitors take photos of the paintings?", "steps": [{"kind": "choose", "options": ["It is against the law.", "Light can harm them.", "The paintings are for sale."], "answer": 1}, {"kind": "tapSentence"}], "answer": "Light can harm them.", "evidence": "Please don't take photos of the paintings, because the light damages them.", "keyPair": ["harm", "the light damages them"], "explain": "damages = harm (làm hại). Ánh sáng (đèn flash) làm hỏng tranh."},
+            {"prompt": "Where is the gift shop?", "steps": [{"kind": "choose", "options": ["on the second floor", "next to the main entrance", "in the garden"], "answer": 1, "why": {"0": "tầng 2 là nơi bắt đầu tham quan (bản đồ cổ), không phải cửa hàng."}}, {"kind": "tapSentence"}], "answer": "next to the main entrance", "evidence": "At the end, you can visit the gift shop, which is next to the main entrance.", "keyPair": ["gift shop", "next to the main entrance"], "explain": "Cửa hàng quà ở cạnh lối vào chính."}
+          ]
+        },
+        {
+          "id": "mq2-04",
+          "title": "After the interview",
+          "scene": "Hai người bạn nói về buổi phỏng vấn xin việc.",
+          "lines": [{"who": "Kate", "g": "f", "text": "How did your job interview go?"}, {"who": "Sam", "g": "m", "text": "Better than I expected. I was worried about the questions, but they were easy."}, {"who": "Kate", "g": "f", "text": "So what was difficult?"}, {"who": "Sam", "g": "m", "text": "The hardest part was the test on the computer."}, {"who": "Kate", "g": "f", "text": "When will they tell you?"}, {"who": "Sam", "g": "m", "text": "They said Friday, but then they changed it to next Tuesday."}],
+          "items": [
+            {"prompt": "How did Sam find the interview questions?", "steps": [{"kind": "choose", "options": ["easy", "difficult", "too long"], "answer": 0, "why": {"1": "anh lo trước khi phỏng vấn, nhưng thực tế câu hỏi dễ (but they were easy)."}}, {"kind": "tapSentence"}], "answer": "easy", "evidence": "I was worried about the questions, but they were easy.", "keyPair": ["easy", "they were easy"], "explain": "Sau “but” là thông tin đúng: they were easy."},
+            {"prompt": "What was the most difficult part?", "steps": [{"kind": "choose", "options": ["the questions", "the computer test", "meeting the manager"], "answer": 1, "why": {"0": "câu hỏi lại dễ."}}, {"kind": "tapSentence"}], "answer": "the computer test", "evidence": "The hardest part was the test on the computer.", "keyPair": ["most difficult", "The hardest part"], "explain": "the hardest part = phần khó nhất."},
+            {"prompt": "When will Sam hear the result?", "steps": [{"kind": "choose", "options": ["on Friday", "on Monday", "next Tuesday"], "answer": 2, "why": {"0": "Friday đã bị đổi (they changed it)."}}, {"kind": "tapSentence"}], "answer": "next Tuesday", "evidence": "They said Friday, but then they changed it to next Tuesday.", "keyPair": ["result", "changed it to next Tuesday"], "explain": "Bẫy đổi ý: ban đầu nói thứ Sáu, sau đổi sang thứ Ba tuần sau."}
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "em": "🎧",
+      "name": "Như đề thật",
+      "transcript": "real",
+      "goal": "Chỉ nghe, chọn A, B hoặc C. Lời bài hiện sau khi trả lời.",
+      "tip": "Đọc câu hỏi và gạch chân từ khoá trước khi nghe. Câu hỏi đi theo thứ tự bài nói. Nghe hết câu nói rồi mới chọn, vì ý đổi thường nằm sau “but”.",
+      "rounds": [
+        {
+          "id": "mq3-01",
+          "title": "City bikes",
+          "scene": "Một cán bộ thành phố giới thiệu chương trình xe đạp công cộng.",
+          "lines": [{"who": "Officer", "g": "f", "text": "Good evening, everyone. I'm here to talk about the new city bike scheme."}, {"who": "Officer", "g": "f", "text": "Many people think it's only for tourists, but in fact most users are people travelling to work."}, {"who": "Officer", "g": "f", "text": "You can collect a bike from any of the forty stations in the city."}, {"who": "Officer", "g": "f", "text": "The first thirty minutes are free, and after that you pay one pound an hour."}, {"who": "Officer", "g": "f", "text": "We considered adding electric bikes, but we've decided to wait until next year."}],
+          "items": [
+            {"prompt": "Who uses the bikes most?", "steps": [{"kind": "choose", "options": ["tourists", "commuters", "students"], "answer": 1}], "answer": "commuters", "evidence": "Many people think it's only for tourists, but in fact most users are people travelling to work.", "explain": "people travelling to work = commuters (người đi làm). Tourists là điều nhiều người tưởng, không phải sự thật."},
+            {"prompt": "How much does the first half hour cost?", "steps": [{"kind": "choose", "options": ["nothing", "one pound", "two pounds"], "answer": 0}], "answer": "nothing", "evidence": "The first thirty minutes are free, and after that you pay one pound an hour.", "explain": "thirty minutes = half an hour; free = nothing. 1 bảng là giá mỗi giờ sau đó."},
+            {"prompt": "What does the speaker say about electric bikes?", "steps": [{"kind": "choose", "options": ["They are available now.", "They may come later.", "They are too dangerous."], "answer": 1}], "answer": "They may come later.", "evidence": "We considered adding electric bikes, but we've decided to wait until next year.", "explain": "“wait until next year” = có thể có sau này, bây giờ chưa có."}
+          ]
+        },
+        {
+          "id": "mq3-02",
+          "title": "Library changes",
+          "scene": "Thủ thư thông báo những thay đổi ở thư viện.",
+          "lines": [{"who": "Librarian", "g": "m", "text": "I'd like to tell you about some changes at the library."}, {"who": "Librarian", "g": "m", "text": "From next month, you can borrow up to ten books instead of six."}, {"who": "Librarian", "g": "m", "text": "The study rooms are now very popular, so you must book them a day in advance."}, {"who": "Librarian", "g": "m", "text": "We used to have a café, but it closed because it wasn't making money."}],
+          "items": [
+            {"prompt": "How many books can people borrow from next month?", "steps": [{"kind": "choose", "options": ["six", "eight", "ten"], "answer": 2}], "answer": "ten", "evidence": "From next month, you can borrow up to ten books instead of six.", "explain": "“ten books instead of six”: 6 là số cũ."},
+            {"prompt": "What must people do to use a study room?", "steps": [{"kind": "choose", "options": ["pay a fee", "reserve it early", "show a student card"], "answer": 1}], "answer": "reserve it early", "evidence": "The study rooms are now very popular, so you must book them a day in advance.", "explain": "book … a day in advance = đặt trước (reserve it early)."},
+            {"prompt": "Why did the café close?", "steps": [{"kind": "choose", "options": ["It lost money.", "It was too noisy.", "Nobody liked the food."], "answer": 0}], "answer": "It lost money.", "evidence": "We used to have a café, but it closed because it wasn't making money.", "explain": "wasn't making money = không có lãi, lỗ (lost money)."}
+          ]
+        },
+        {
+          "id": "mq3-03",
+          "title": "Science project",
+          "scene": "Hai học sinh chọn đề tài cho dự án khoa học.",
+          "lines": [{"who": "Mia", "g": "f", "text": "Have you chosen a topic for our science project?"}, {"who": "Leo", "g": "m", "text": "I wanted to study plastic in the ocean, but lots of groups are doing that."}, {"who": "Mia", "g": "f", "text": "How about air pollution in our town?"}, {"who": "Leo", "g": "m", "text": "Good idea, and we can collect the data ourselves."}, {"who": "Mia", "g": "f", "text": "Who should we ask for help?"}, {"who": "Leo", "g": "m", "text": "Our teacher is busy, so let's email the librarian. She knows a lot about local data."}],
+          "items": [
+            {"prompt": "Why don't they choose plastic in the ocean?", "steps": [{"kind": "choose", "options": ["It is too difficult.", "Many other groups chose it.", "There is no data."], "answer": 1}], "answer": "Many other groups chose it.", "evidence": "I wanted to study plastic in the ocean, but lots of groups are doing that.", "explain": "lots of groups are doing that = nhiều nhóm khác đã chọn."},
+            {"prompt": "Which topic do they choose?", "steps": [{"kind": "choose", "options": ["plastic in the ocean", "air pollution", "recycling at school"], "answer": 1}], "answer": "air pollution", "evidence": "How about air pollution in our town?", "explain": "Mia gợi ý ô nhiễm không khí, Leo đồng ý (Good idea)."},
+            {"prompt": "Who will they contact?", "steps": [{"kind": "choose", "options": ["their teacher", "the librarian", "a scientist"], "answer": 1}], "answer": "the librarian", "evidence": "Our teacher is busy, so let's email the librarian.", "explain": "Giáo viên bận nên họ email cho thủ thư."}
+          ]
+        },
+        {
+          "id": "mq3-04",
+          "title": "Breakfast advice",
+          "scene": "Một bác sĩ khuyên về bữa sáng trên đài phát thanh.",
+          "lines": [{"who": "Presenter", "g": "f", "text": "Today our guest is a doctor who gives advice about breakfast."}, {"who": "Doctor", "g": "m", "text": "Many people skip breakfast because they're in a hurry, not because they're not hungry."}, {"who": "Doctor", "g": "m", "text": "The best breakfast includes some protein, such as eggs or yoghurt."}, {"who": "Doctor", "g": "m", "text": "Fruit juice seems healthy, but it has a lot of sugar, so I'd choose water instead."}],
+          "items": [
+            {"prompt": "Why do many people skip breakfast?", "steps": [{"kind": "choose", "options": ["They are not hungry.", "They do not have time.", "They want to lose weight."], "answer": 1}], "answer": "They do not have time.", "evidence": "Many people skip breakfast because they're in a hurry, not because they're not hungry.", "explain": "in a hurry = vội, không có thời gian. “not because they're not hungry” loại lựa chọn A."},
+            {"prompt": "What does the doctor recommend eating?", "steps": [{"kind": "choose", "options": ["eggs", "cereal", "toast"], "answer": 0}], "answer": "eggs", "evidence": "The best breakfast includes some protein, such as eggs or yoghurt.", "explain": "Bữa sáng tốt có đạm, ví dụ trứng hoặc sữa chua."},
+            {"prompt": "What does the doctor suggest drinking?", "steps": [{"kind": "choose", "options": ["fruit juice", "water", "coffee"], "answer": 1}], "answer": "water", "evidence": "Fruit juice seems healthy, but it has a lot of sugar, so I'd choose water instead.", "explain": "Nước ép có nhiều đường; bác sĩ chọn nước lọc (water instead)."}
+          ]
+        }
+      ]
+    }
+  ],
+  "exam": {
+    "title": "Riverside Community Festival",
+    "plays": 2,
+    "scene": "Người tổ chức nói chuyện với các tình nguyện viên về lễ hội cộng đồng.",
+    "lines": [
+      {
+        "who": "Organiser",
+        "g": "f",
+        "text": "Hello everyone, and thanks for coming to this meeting about the Riverside Community Festival."
+      },
+      {
+        "who": "Organiser",
+        "g": "f",
+        "text": "Last year the festival was held in the town square, but this year it will be in Riverside Park, because the square is being repaired."
+      },
+      {
+        "who": "Organiser",
+        "g": "f",
+        "text": "The festival was going to last two days, but we've decided to make it three days, from Friday to Sunday."
+      },
+      {
+        "who": "Organiser",
+        "g": "f",
+        "text": "Entry used to cost five pounds, but now it's free for everyone, thanks to a local company."
+      },
+      {
+        "who": "Organiser",
+        "g": "f",
+        "text": "We need volunteers, mainly to help people find their way around the park."
+      },
+      {
+        "who": "Organiser",
+        "g": "f",
+        "text": "We already have enough people to sell food, so please don't sign up for that."
+      },
+      {
+        "who": "Organiser",
+        "g": "f",
+        "text": "The music stage will be near the lake, and the children's area will be next to the car park."
+      },
+      {
+        "who": "Organiser",
+        "g": "f",
+        "text": "If it rains, the concerts will move into the sports hall."
+      },
+      {
+        "who": "Organiser",
+        "g": "f",
+        "text": "Finally, to sign up as a volunteer, please fill in the form on our website rather than calling the office."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Questions 1–8",
+        "instruction": "Choose the correct letter, A, B or C.",
+        "items": [
+          {"prompt": "Why is the festival moving to Riverside Park?", "options": [{"key": "A", "text": "The park is bigger."}, {"key": "B", "text": "The square is being repaired."}, {"key": "C", "text": "Neighbours complained."}], "answer": "B", "evidence": "Last year the festival was held in the town square, but this year it will be in Riverside Park, because the square is being repaired.", "explain": "“because the square is being repaired” → quảng trường đang sửa."},
+          {"prompt": "How long will the festival last?", "options": [{"key": "A", "text": "one day"}, {"key": "B", "text": "two days"}, {"key": "C", "text": "three days"}], "answer": "C", "evidence": "The festival was going to last two days, but we've decided to make it three days, from Friday to Sunday.", "explain": "Bẫy đổi ý: “was going to last two days, but… three days”."},
+          {"prompt": "What is new about entry this year?", "options": [{"key": "A", "text": "It costs less."}, {"key": "B", "text": "It costs nothing."}, {"key": "C", "text": "Tickets must be bought online."}], "answer": "B", "evidence": "Entry used to cost five pounds, but now it's free for everyone, thanks to a local company.", "explain": "free = costs nothing. 5 bảng là giá cũ (used to)."},
+          {"prompt": "Volunteers are mainly needed to", "options": [{"key": "A", "text": "sell food."}, {"key": "B", "text": "give directions."}, {"key": "C", "text": "clean the park."}], "answer": "B", "evidence": "We need volunteers, mainly to help people find their way around the park.", "explain": "help people find their way = chỉ đường (give directions)."},
+          {"prompt": "What does the speaker say about selling food?", "options": [{"key": "A", "text": "More people are needed."}, {"key": "B", "text": "No more people are needed."}, {"key": "C", "text": "Volunteers must pay for a stall."}], "answer": "B", "evidence": "We already have enough people to sell food, so please don't sign up for that.", "explain": "already have enough people = không cần thêm người."},
+          {"prompt": "The music stage will be", "options": [{"key": "A", "text": "near the lake."}, {"key": "B", "text": "next to the car park."}, {"key": "C", "text": "in the sports hall."}], "answer": "A", "evidence": "The music stage will be near the lake, and the children's area will be next to the car park.", "explain": "Sân khấu ở gần hồ. Cạnh bãi đỗ xe là khu trẻ em."},
+          {"prompt": "If it rains, the concerts will be", "options": [{"key": "A", "text": "cancelled."}, {"key": "B", "text": "moved indoors."}, {"key": "C", "text": "held the next weekend."}], "answer": "B", "evidence": "If it rains, the concerts will move into the sports hall.", "explain": "move into the sports hall = chuyển vào trong nhà (indoors)."},
+          {"prompt": "How should volunteers sign up?", "options": [{"key": "A", "text": "by phone"}, {"key": "B", "text": "online"}, {"key": "C", "text": "at the festival"}], "answer": "B", "evidence": "Finally, to sign up as a volunteer, please fill in the form on our website rather than calling the office.", "explain": "“on our website rather than calling” → đăng ký trực tuyến, không gọi điện."}
+        ]
+      }
+    ]
+  }
+}
