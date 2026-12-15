@@ -32,6 +32,7 @@ import { textPack, packNext, withProgress, dialogLines, packTestBank, PACK_NAME,
 import { viewBuild, resetBuild } from './js/write-build.js';
 import { viewLadder, resetLadder } from './js/write-ladder.js';
 import { viewReadPath, resetReadPath } from './js/read-path.js';
+import { viewListenPath, resetListenPath } from './js/listen-path.js';
 import { viewT1Path, resetT1Path } from './js/write-t1path.js';
 import { viewDaily, resetDaily } from './js/write-daily.js';
 import { qualityReportHTML, openGeminiGrader, openGeminiSpeaking } from './js/write-check.js';
@@ -1378,13 +1379,29 @@ async function viewPractice(el) {
       },
     });
   }
-  const mlCard = kind !== 'reading' ? '' : `<button class="ml-entry" id="mlEntry"><span class="ml-entry-em">📖</span><span class="grow"><b>Đọc từ gốc</b><span class="muted small">Học lần lượt 8 dạng câu hỏi Reading qua bài tập nhỏ · có tra từ khi đọc</span></span><span class="muted">›</span></button>`;
+  if (kind === 'listening' && state.lpOpen) { // 🎧 Nghe từ gốc: 7 chặng Listening theo dạng câu hỏi (js/listen-path.js · Phase 30A)
+    el.innerHTML = chips + '<div id="lpx"></div>';
+    el.querySelectorAll('[data-k]').forEach((b) => b.onclick = async () => { state.lpOpen = false; resetListenPath(); await setMeta('practiceKind', b.dataset.k); viewPractice(el); });
+    return viewListenPath($('#lpx'), {
+      onBack: () => { state.lpOpen = false; resetListenPath(); viewPractice(el); },
+      // Chỉ gọi khi người học làm xong cả màn hoặc nộp bài thi. Nghe lại, hiện lời, tra từ không cộng gì.
+      onComplete: async ({ title, exp, gold }) => {
+        await bump('listening');
+        await tally('games');
+        await earn(gold);
+        await award('lis', exp, title);
+        return `+${gold} 🪙 · +${exp} EXP Nghe`;
+      },
+    });
+  }
+  const mlCard = kind === 'listening' ? `<button class="ml-entry" id="lpEntry"><span class="ml-entry-em">🎧</span><span class="grow"><b>Nghe từ gốc</b><span class="muted small">Học lần lượt 7 dạng câu hỏi Listening qua bài nghe ngắn · có lời bài để xem lại</span></span><span class="muted">›</span></button>` : kind !== 'reading' ? '' : `<button class="ml-entry" id="mlEntry"><span class="ml-entry-em">📖</span><span class="grow"><b>Đọc từ gốc</b><span class="muted small">Học lần lượt 8 dạng câu hỏi Reading qua bài tập nhỏ · có tra từ khi đọc</span></span><span class="muted">›</span></button>`;
   el.innerHTML = `${chips}${mlCard}${packHTML}${packHTML && list.length ? '<div class="section">📥 Bài của bạn</div>' : ''}
   ${list.length ? '<div class="list" style="border-top:0">' + list.map(row).join('') + '</div>'
       : packHTML ? '' : `<div class="callout"><div class="ci">📭</div><div class="grow small">Chưa có bài ${kind === 'reading' ? 'đọc' : 'nghe'}. Gửi ảnh bài học cho Claude để nhận bài nhập vào đây.</div></div>`}
   ${kind === 'listening' ? '<p class="muted small" style="margin-top:14px">Bài nghe dùng giọng đọc có sẵn trên máy (giọng Anh). Nếu bài có đường link âm thanh thật, app sẽ phát âm thanh đó.</p>' : ''}`;
   el.querySelectorAll('[data-k]').forEach((b) => b.onclick = async () => { await setMeta('practiceKind', b.dataset.k); viewPractice(el); });
   $('#mlEntry') && ($('#mlEntry').onclick = () => { haptic(8); state.mlOpen = true; viewPractice(el); });
+  $('#lpEntry') && ($('#lpEntry').onclick = () => { haptic(8); state.lpOpen = true; viewPractice(el); });
   el.querySelectorAll('[data-open]').forEach((b) => b.onclick = () => go('practice', b.dataset.open, b.dataset.title));
 }
 function answerIndex(q) { if (typeof q.answer === 'number') return q.answer; if (q.options) { const i = q.options.findIndex((o) => norm(o) === norm(q.answer)); if (i >= 0) return i; const L = String(q.answer).trim().toUpperCase(); if (/^[A-H]$/.test(L)) return L.charCodeAt(0) - 65; } return -1; }

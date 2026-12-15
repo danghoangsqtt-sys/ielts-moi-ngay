@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 29H — Chặng 8 Thi thử Reading (`v3.0.0` · `ielts-v168` · Done, chờ người học thử và cho phép đẩy main)
-- **Current Task**: Chơi thử Đọc từ gốc và góp ý
-- **Last Activity**: 2026-12-15 · Phase 29H xong: 3 đề tổng hợp tự soạn (13 câu, 20 phút, 4 dạng mỗi đề), bảng “Dạng bạn hay sai” cộng dồn, bấm để quay về chặng. Hoàn tất Phase 29: 8 chặng Reading.
+- **Current Phase**: Phase 30A — 🎧 Nghe từ gốc + Chặng 1 Numbers & Spelling (`v3.1.0` · `ielts-v169` · Done, chờ người học thử và cho phép đẩy main)
+- **Current Task**: Phase 30B: Chặng 2 Form Completion
+- **Last Activity**: 2026-12-15 · Phase 30A xong: lộ trình 🎧 Nghe từ gốc (7 chặng, chỉ chặng 1 mở), máy đọc hội thoại 2 giọng, 3 chế độ lời bài (hiện / hiện sau khi trả lời / ẩn như đề thật), Chặng 1 Numbers & Spelling 12 màn + thi chặng (nghe tối đa 2 lần).
 
 ## Progress Overview
 ```
@@ -43,6 +43,7 @@ Phase 29E: Chặng 5 Matching Info 4–5  [██████████] 100% 
 Phase 29F: Chặng 6 Multiple Choice    [██████████] 100% (4/4 tasks · v2.8.0)
 Phase 29G: Chặng 7 Các dạng còn lại   [██████████] 100% (3/3 tasks · v2.9.0)
 Phase 29H: Chặng 8 Thi thử            [██████████] 100% (4/4 tasks · v3.0.0)
+Phase 30A: Nghe từ gốc + Số & đánh vần [██████████] 100% (5/5 tasks · v3.1.0)
 ─────────────────────────────────────────────────────
 Overall (46 tasks):                      [██████████] 100%
 ```

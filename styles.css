@@ -3438,3 +3438,22 @@ mark.vp-w{background:color-mix(in srgb,var(--blue) 14%,transparent);color:inheri
 .rp-wbar{flex:none;width:54px;height:6px;border-radius:3px;background:var(--bg2);overflow:hidden}
 .rp-wbar i{display:block;height:100%;background:#d44c47}
 .rp-wbad{color:#b4433a;font-weight:600}
+
+/* ---------- 🎧 Nghe từ gốc (Phase 30A) ---------- */
+.lp-audio{display:flex;align-items:center;gap:8px;margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#f7fbff;flex-wrap:wrap}
+.lp-audio .lp-play{min-width:118px}
+.lp-audio .grow{min-width:0}
+.lp-mode{margin-top:4px;color:var(--muted)}
+.lp-hidden{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;border:1px dashed var(--line);border-radius:10px;text-align:center;color:var(--muted)}
+.lp-lines{display:flex;flex-direction:column;gap:6px}
+.lp-line{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg)}
+.lp-line p{margin:0;line-height:1.7;font-size:.97rem;min-width:0;flex:1}
+.lp-who{flex:none;font-size:.78rem;padding:2px 7px;border-radius:6px;margin-top:3px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lp-who.f{background:#fbecf3;color:#ad1a72}.lp-who.m{background:#e7f1fb;color:#1f6fbf}
+.lp-script .ts.lp-still{cursor:pointer}
+.lp-map{margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.lp-map svg{display:block;width:100%;height:auto;font-family:inherit}
+.lp-part{border-top:1px solid var(--line);padding-top:6px;margin-top:10px}
+.lp-part:first-of-type{border-top:0;margin-top:0}
+.lp-tdet{margin:8px 0}.lp-tdet summary{cursor:pointer;padding:6px 0}
+.ml-ev .lp-say{padding:0 6px;min-height:0;height:24px;font-size:.8rem;margin-right:4px;vertical-align:middle}

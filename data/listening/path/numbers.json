@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "id": "numbers",
+  "name": "Numbers & Spelling",
+  "intro": "Phần 1 của đề IELTS Listening luôn có số (giá tiền, giờ, ngày, số điện thoại) và tên được đánh vần. Đây là điểm dễ lấy nhất nếu tai quen. Chú ý 3 bẫy: 13 / 30 (thirTEEN kéo dài, nhấn cuối; THIRty nhấn đầu, ngắn), người nói sửa lại số vừa nói, và đánh vần chữ cái (A, E, I; G, J; double N).",
+  "levels": [
+    {
+      "level": 1,
+      "em": "👀",
+      "name": "Nghe có lời",
+      "transcript": "show",
+      "goal": "Vừa nghe vừa nhìn lời, chọn đúng con số trong 3 số gần giống nhau.",
+      "tip": "Bấm ▶ Nghe trước, nhìn theo lời bài. Chú ý cách đọc: fifTEEN (15) kéo dài, nhấn âm cuối; FIFty (50) nhấn âm đầu, đuôi -ty ngắn. Giá tiền “8 pounds 50” viết là 8.50.",
+      "rounds": [
+        {
+          "id": "ln1-01",
+          "title": "Cinema tickets",
+          "scene": "Một người phụ nữ hỏi giá vé và giờ chiếu phim ở quầy rạp.",
+          "lines": [
+            { "who": "Woman", "g": "f", "text": "Hi, how much is a ticket for the evening film?" },
+            { "who": "Man", "g": "m", "text": "Adult tickets are 13 pounds, and children's tickets are 8 pounds 50." },
+            { "who": "Woman", "g": "f", "text": "And what time does the film start?" },
+            { "who": "Man", "g": "m", "text": "It starts at 7:15, and it finishes at about 9:40." }
+          ],
+          "items": [
+            { "prompt": "Adult ticket: £___", "steps": [{ "kind": "choose", "options": ["3", "13", "30"], "answer": "13" }], "answer": "13", "evidence": "Adult tickets are 13 pounds, and children's tickets are 8 pounds 50.", "keyPair": ["Adult ticket", "Adult tickets are 13 pounds"], "explain": "thirTEEN (13): âm cuối dài và được nhấn. THIRty (30) nhấn âm đầu." },
+            { "prompt": "Child ticket: £___", "steps": [{ "kind": "choose", "options": ["8.15", "8.50", "18.50"], "answer": "8.50" }], "answer": "8.50", "evidence": "Adult tickets are 13 pounds, and children's tickets are 8 pounds 50.", "keyPair": ["Child ticket", "8 pounds 50"], "explain": "“8 pounds 50” = £8.50. Người Anh hay bỏ chữ “pence” sau số lẻ." },
+            { "prompt": "Film starts at: ___", "steps": [{ "kind": "choose", "options": ["7:15", "7:50", "9:40"], "answer": "7:15" }], "answer": "7:15", "evidence": "It starts at 7:15, and it finishes at about 9:40.", "keyPair": ["starts", "It starts at 7:15"], "explain": "“seven fifteen” = 7:15. 9:40 là giờ phim kết thúc (finishes)." }
+          ]
+        },
+        {
+          "id": "ln1-02",
+          "title": "The hotel room",
+          "scene": "Lễ tân khách sạn đưa phòng cho khách.",
+          "lines": [
+            { "who": "Receptionist", "g": "f", "text": "Good evening. Your room is on the 14th floor." },
+            { "who": "Guest", "g": "m", "text": "Sorry, did you say 14 or 40?" },
+            { "who": "Receptionist", "g": "f", "text": "14. One four. Your room number is 1416.", "say": "Fourteen. One four. Your room number is fourteen sixteen." },
+            { "who": "Receptionist", "g": "f", "text": "Breakfast is from 6:30 to 10 in the restaurant." }
+          ],
+          "items": [
+            { "prompt": "Floor: ___", "steps": [{ "kind": "choose", "options": ["4th", "14th", "40th"], "answer": "14th" }], "answer": "14th", "evidence": "Your room is on the 14th floor.", "keyPair": ["Floor", "the 14th floor"], "explain": "Khách hỏi lại “14 or 40?” và lễ tân nhắc “One four” → 14." },
+            { "prompt": "Room number: ___", "steps": [{ "kind": "choose", "options": ["1416", "1460", "4016"], "answer": "1416" }], "answer": "1416", "evidence": "Your room number is 1416.", "keyPair": ["Room number", "room number is 1416"], "explain": "Số phòng 4 chữ số thường đọc thành 2 cặp: “fourteen sixteen” = 1416." },
+            { "prompt": "Breakfast finishes at: ___", "steps": [{ "kind": "choose", "options": ["6:30", "10:00", "10:30"], "answer": "10:00" }], "answer": "10:00", "evidence": "Breakfast is from 6:30 to 10 in the restaurant.", "keyPair": ["finishes", "to 10"], "explain": "“from 6:30 to 10”: 6:30 là giờ bắt đầu, 10 giờ là giờ kết thúc." }
+          ]
+        },
+        {
+          "id": "ln1-03",
+          "title": "A birthday party",
+          "scene": "Hai người bạn nói về tiệc sinh nhật của em gái.",
+          "lines": [
+            { "who": "Man", "g": "m", "text": "When is your sister's birthday party?" },
+            { "who": "Woman", "g": "f", "text": "It's on Saturday the 15th of June." },
+            { "who": "Man", "g": "m", "text": "The 15th? I thought it was the 16th." },
+            { "who": "Woman", "g": "f", "text": "No, it changed. And it starts at half past six." }
+          ],
+          "items": [
+            { "prompt": "Day: ___", "steps": [{ "kind": "choose", "options": ["Thursday", "Saturday", "Sunday"], "answer": "Saturday" }], "answer": "Saturday", "evidence": "It's on Saturday the 15th of June.", "keyPair": ["Day", "Saturday"], "explain": "Thứ được nói ngay trước ngày tháng." },
+            { "prompt": "Date: ___ June", "steps": [{ "kind": "choose", "options": ["15th", "16th", "50th"], "answer": "15th" }], "answer": "15th", "evidence": "It's on Saturday the 15th of June.", "keyPair": ["Date", "the 15th of June"], "explain": "Bẫy: “16th” là ngày người đàn ông nhớ nhầm; cô gái nói “No, it changed”." },
+            { "prompt": "Time: ___", "steps": [{ "kind": "choose", "options": ["6:00", "6:30", "7:30"], "answer": "6:30" }], "answer": "6:30", "evidence": "And it starts at half past six.", "keyPair": ["6:30", "half past six"], "explain": "“half past six” = 6 giờ rưỡi = 6:30." }
+          ]
+        },
+        {
+          "id": "ln1-04",
+          "title": "Buying a jacket",
+          "scene": "Một khách hàng mua áo khoác trong cửa hàng quần áo.",
+          "lines": [
+            { "who": "Assistant", "g": "f", "text": "This jacket is usually 60 pounds, but today there's a discount." },
+            { "who": "Customer", "g": "m", "text": "So how much is it today?" },
+            { "who": "Assistant", "g": "f", "text": "It's 45 pounds. And the scarf is 16 pounds." },
+            { "who": "Customer", "g": "m", "text": "OK, I'll take the jacket. Do you deliver?" },
+            { "who": "Assistant", "g": "f", "text": "Yes, delivery costs 4 pounds 99." }
+          ],
+          "items": [
+            { "prompt": "Jacket price today: £___", "steps": [{ "kind": "choose", "options": ["45", "54", "60"], "answer": "45", "why": { "2": "60 là giá thường ngày (usually); hôm nay có giảm giá." } }], "answer": "45", "evidence": "It's 45 pounds.", "keyPair": ["today", "It's 45 pounds"], "explain": "Câu hỏi có “today” → nghe giá sau chữ “discount”: 45." },
+            { "prompt": "Scarf: £___", "steps": [{ "kind": "choose", "options": ["16", "60", "19"], "answer": "16" }], "answer": "16", "evidence": "And the scarf is 16 pounds.", "keyPair": ["Scarf", "the scarf is 16 pounds"], "explain": "sixTEEN (16) kéo dài âm cuối." },
+            { "prompt": "Delivery: £___", "steps": [{ "kind": "choose", "options": ["4.90", "4.99", "9.40"], "answer": "4.99" }], "answer": "4.99", "evidence": "Yes, delivery costs 4 pounds 99.", "keyPair": ["Delivery", "delivery costs 4 pounds 99"], "explain": "“4 pounds 99” = £4.99." }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "em": "🙈",
+      "name": "Gõ số, rồi tìm câu",
+      "transcript": "after",
+      "goal": "Lời bài ẩn: nghe rồi tự gõ con số, sau đó mở lời và chạm câu chứa đáp án.",
+      "tip": "Đọc câu hỏi trước khi nghe để biết cần số gì (giờ, giá, số người). Gõ bằng chữ số: 7:45, 90, 0207 946 0518. Ký hiệu £ có hay không đều được. Nếu người nói sửa lại (“sorry”, “no, actually”), lấy số sau cùng.",
+      "rounds": [
+        {
+          "id": "ln2-01",
+          "title": "Booking a table",
+          "scene": "Một người phụ nữ gọi điện đặt bàn ở nhà hàng.",
+          "lines": [
+            { "who": "Waiter", "g": "m", "text": "Hello, Riverside Restaurant. How can I help?" },
+            { "who": "Woman", "g": "f", "text": "I'd like to book a table for 6 people on Friday." },
+            { "who": "Waiter", "g": "m", "text": "Certainly. What time would you like?" },
+            { "who": "Woman", "g": "f", "text": "Is 7:45 possible?" },
+            { "who": "Waiter", "g": "m", "text": "Yes, that's fine. Can I have a phone number?" },
+            { "who": "Woman", "g": "f", "text": "It's 0207 946 0518.", "say": "It's oh two oh seven, nine four six, oh five one eight." }
+          ],
+          "items": [
+            { "prompt": "Number of people: ___", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }, { "kind": "tapSentence" }], "answer": "6", "accept": ["six"], "evidence": "I'd like to book a table for 6 people on Friday.", "keyPair": ["Number of people", "a table for 6 people"], "explain": "“a table for six people” → 6." },
+            { "prompt": "Time: ___", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }, { "kind": "tapSentence" }], "answer": "7:45", "evidence": "Is 7:45 possible?", "keyPair": ["Time", "7:45"], "explain": "“seven forty-five” = 7:45. Gõ 7.45 cũng được." },
+            { "prompt": "Phone number: ___", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }, { "kind": "tapSentence" }], "answer": "0207 946 0518", "evidence": "It's 0207 946 0518.", "keyPair": ["Phone number", "0207 946 0518"], "explain": "Số 0 trong số điện thoại thường đọc là “oh”. Số được đọc theo nhóm: oh two oh seven / nine four six / oh five one eight." }
+          ]
+        },
+        {
+          "id": "ln2-02",
+          "title": "Swimming lessons",
+          "scene": "Một bà mẹ đăng ký lớp bơi cho con trai.",
+          "lines": [
+            { "who": "Woman", "g": "f", "text": "I'd like to sign my son up for swimming lessons." },
+            { "who": "Man", "g": "m", "text": "Of course. How old is he?" },
+            { "who": "Woman", "g": "f", "text": "He's 13. He'll be 14 in May." },
+            { "who": "Man", "g": "m", "text": "The next course starts on the 3rd of September and costs 90 pounds." },
+            { "who": "Woman", "g": "f", "text": "Sorry, 19 or 90?" },
+            { "who": "Man", "g": "m", "text": "90. Nine zero.", "say": "Ninety. Nine zero." }
+          ],
+          "items": [
+            { "prompt": "Age: ___", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }, { "kind": "tapSentence" }], "answer": "13", "accept": ["thirteen"], "evidence": "He's 13.", "keyPair": ["Age", "He's 13"], "explain": "Bẫy: 14 là tuổi của cậu bé vào tháng 5 tới, không phải tuổi bây giờ." },
+            { "prompt": "Course starts: ___ September", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }, { "kind": "tapSentence" }], "answer": "3rd", "accept": ["3", "third"], "evidence": "The next course starts on the 3rd of September and costs 90 pounds.", "keyPair": ["Course starts", "starts on the 3rd of September"], "explain": "“the third of September” → 3rd (gõ 3 cũng được)." },
+            { "prompt": "Cost: £___", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }, { "kind": "tapSentence" }], "answer": "90", "accept": ["ninety"], "evidence": "The next course starts on the 3rd of September and costs 90 pounds.", "keyPair": ["Cost", "costs 90 pounds"], "explain": "Người mẹ hỏi lại “19 or 90?”, người đàn ông nhắc “Nine zero” → 90." }
+          ]
+        },
+        {
+          "id": "ln2-03",
+          "title": "A delivery address",
+          "scene": "Nhân viên cửa hàng kiểm tra địa chỉ giao hàng qua điện thoại.",
+          "lines": [
+            { "who": "Woman", "g": "f", "text": "Can I check your address for the delivery?" },
+            { "who": "Man", "g": "m", "text": "Yes, it's 58 Mill Lane." },
+            { "who": "Woman", "g": "f", "text": "Was that 58 or 68?" },
+            { "who": "Man", "g": "m", "text": "58. Five eight. And the postcode is BS7 2LT.", "say": "Fifty-eight. Five eight. And the postcode is B, S, seven, two, L, T." },
+            { "who": "Woman", "g": "f", "text": "Thank you. We'll deliver on Tuesday between 2 and 4." }
+          ],
+          "items": [
+            { "prompt": "Address: ___ Mill Lane", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }, { "kind": "tapSentence" }], "answer": "58", "accept": ["fifty-eight"], "evidence": "Yes, it's 58 Mill Lane.", "keyPair": ["Mill Lane", "58 Mill Lane"], "explain": "68 chỉ là câu hỏi lại của nhân viên; người đàn ông xác nhận “five eight”." },
+            { "prompt": "Postcode: ___", "steps": [{ "kind": "typeIn", "maxWords": 2, "allowNumber": true }, { "kind": "tapSentence" }], "answer": "BS7 2LT", "evidence": "And the postcode is BS7 2LT.", "keyPair": ["Postcode", "the postcode is BS7 2LT"], "explain": "Mã bưu điện Anh đọc từng chữ cái và số: B-S-7 / 2-L-T." },
+            { "prompt": "Delivery: Tuesday, between 2 and ___", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }, { "kind": "tapSentence" }], "answer": "4", "accept": ["four"], "evidence": "We'll deliver on Tuesday between 2 and 4.", "keyPair": ["between 2 and", "between 2 and 4"], "explain": "“between two and four” → từ 2 giờ đến 4 giờ." }
+          ]
+        },
+        {
+          "id": "ln2-04",
+          "title": "Train announcement",
+          "scene": "Thông báo ở nhà ga về chuyến tàu đi Manchester.",
+          "lines": [
+            { "who": "Announcer", "g": "f", "text": "The train to Manchester will leave from platform 12. It departs at 10:50, not 10:15 as shown on the board. The journey takes 2 hours and 20 minutes. A single ticket costs 34 pounds." }
+          ],
+          "items": [
+            { "prompt": "Platform: ___", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }, { "kind": "tapSentence" }], "answer": "12", "accept": ["twelve"], "evidence": "The train to Manchester will leave from platform 12.", "keyPair": ["Platform", "platform 12"], "explain": "Số sân ga nói ngay sau chữ “platform”." },
+            { "prompt": "Departure time: ___", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }, { "kind": "tapSentence" }], "answer": "10:50", "evidence": "It departs at 10:50, not 10:15 as shown on the board.", "keyPair": ["Departure time", "departs at 10:50"], "explain": "Bẫy: 10:15 là giờ ghi sai trên bảng (“not 10:15”)." },
+            { "prompt": "Single ticket: £___", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }, { "kind": "tapSentence" }], "answer": "34", "accept": ["thirty-four"], "evidence": "A single ticket costs 34 pounds.", "keyPair": ["Single ticket", "A single ticket costs 34 pounds"], "explain": "“single ticket” = vé một chiều. thirty-FOUR: nhấn vào số sau." }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "em": "🎧",
+      "name": "Đánh vần như đề thật",
+      "transcript": "real",
+      "goal": "Chỉ nghe: gõ tên được đánh vần, địa chỉ, email, ngày tháng. Lời bài hiện sau khi trả lời.",
+      "tip": "Khi nghe đánh vần, viết từng chữ cái ra giấy trước rồi mới gõ. Chữ hay nhầm: A (ây) / E (i) / I (ai); G (gi) / J (giây); “double N” = NN. Sai 1 chữ cái là mất điểm.",
+      "rounds": [
+        {
+          "id": "ln3-01",
+          "title": "Library card",
+          "scene": "Một người đàn ông làm thẻ thư viện.",
+          "lines": [
+            { "who": "Librarian", "g": "f", "text": "What's your surname, please?" },
+            { "who": "Man", "g": "m", "text": "It's Kowalski. That's K-O-W-A-L-S-K-I.", "say": "It's Kowalski. That's K, O, W, A, L, S, K, I." },
+            { "who": "Librarian", "g": "f", "text": "And your first name?" },
+            { "who": "Man", "g": "m", "text": "Tomas, without an H. T-O-M-A-S.", "say": "Tomas, without an H. T, O, M, A, S." },
+            { "who": "Librarian", "g": "f", "text": "Thanks. And your date of birth?" },
+            { "who": "Man", "g": "m", "text": "The 21st of November, 1998." }
+          ],
+          "items": [
+            { "prompt": "Surname: ___", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }], "answer": "Kowalski", "evidence": "That's K-O-W-A-L-S-K-I.", "explain": "Đánh vần K-O-W-A-L-S-K-I. Chữ W đọc là “đáp-bồ-diu”." },
+            { "prompt": "First name: ___", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }], "answer": "Tomas", "evidence": "Tomas, without an H.", "keyPair": ["First name", "without an H"], "explain": "“without an H” = không có chữ H (không phải Thomas)." },
+            { "prompt": "Date of birth: ___ November 1998", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }], "answer": "21st", "accept": ["21", "twenty-first"], "evidence": "The 21st of November, 1998.", "keyPair": ["Date of birth", "The 21st of November"], "explain": "“the twenty-first” → 21st (gõ 21 cũng được)." }
+          ]
+        },
+        {
+          "id": "ln3-02",
+          "title": "Calling a taxi",
+          "scene": "Một người phụ nữ gọi taxi ra sân bay.",
+          "lines": [
+            { "who": "Operator", "g": "m", "text": "City Taxis. Where would you like to be picked up?" },
+            { "who": "Woman", "g": "f", "text": "From the Grand Hotel, on Baxter Road. B-A-X-T-E-R.", "say": "From the Grand Hotel, on Baxter Road. B, A, X, T, E, R." },
+            { "who": "Operator", "g": "m", "text": "And what time?" },
+            { "who": "Woman", "g": "f", "text": "At quarter past five tomorrow morning. My flight is at 8." },
+            { "who": "Operator", "g": "m", "text": "Fine. The fare to the airport is about 27 pounds." }
+          ],
+          "items": [
+            { "prompt": "Pick-up: Grand Hotel, ___ Road", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }], "answer": "Baxter", "evidence": "From the Grand Hotel, on Baxter Road.", "keyPair": ["Road", "Baxter Road"], "explain": "Đánh vần B-A-X-T-E-R." },
+            { "prompt": "Pick-up time: ___ a.m.", "steps": [{ "kind": "typeIn", "maxWords": 3, "allowNumber": true }], "answer": "5:15", "accept": ["quarter past five"], "evidence": "At quarter past five tomorrow morning.", "keyPair": ["5:15", "quarter past five"], "explain": "“quarter past five” = 5 giờ 15. Bẫy: 8 giờ là giờ bay, không phải giờ đón." },
+            { "prompt": "Fare: about £___", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }], "answer": "27", "accept": ["twenty-seven"], "evidence": "The fare to the airport is about 27 pounds.", "keyPair": ["Fare", "The fare to the airport"], "explain": "“fare” = tiền cước đi xe." }
+          ]
+        },
+        {
+          "id": "ln3-03",
+          "title": "Joining a gym",
+          "scene": "Một người đàn ông đăng ký làm hội viên phòng tập.",
+          "lines": [
+            { "who": "Woman", "g": "f", "text": "Can I have your email address?" },
+            { "who": "Man", "g": "m", "text": "Yes, it's dan.hale@mailbox.com. Hale is H-A-L-E.", "say": "Yes, it's dan dot hale at mailbox dot com. Hale is H, A, L, E." },
+            { "who": "Woman", "g": "f", "text": "And how many months would you like to join for?" },
+            { "who": "Man", "g": "m", "text": "Twelve months, please." },
+            { "who": "Woman", "g": "f", "text": "That's 32 pounds a month, so 384 pounds for the year." }
+          ],
+          "items": [
+            { "prompt": "Email: ___@mailbox.com", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }], "answer": "dan.hale", "accept": ["danhale"], "evidence": "Yes, it's dan.hale@mailbox.com.", "explain": "“dot” = dấu chấm, “at” = @. Phần trước @: dan.hale." },
+            { "prompt": "Membership: ___ months", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }], "answer": "12", "accept": ["twelve"], "evidence": "Twelve months, please.", "keyPair": ["months", "Twelve months"], "explain": "twelve = 12." },
+            { "prompt": "Monthly fee: £___", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }], "answer": "32", "accept": ["thirty-two"], "evidence": "That's 32 pounds a month, so 384 pounds for the year.", "keyPair": ["Monthly fee", "32 pounds a month"], "explain": "“a month” = mỗi tháng. Bẫy: 384 là giá cả năm." }
+          ]
+        },
+        {
+          "id": "ln3-04",
+          "title": "An English course",
+          "scene": "Một người phụ nữ đăng ký khoá học tiếng Anh buổi tối.",
+          "lines": [
+            { "who": "Man", "g": "m", "text": "Could you spell the name of your street?" },
+            { "who": "Woman", "g": "f", "text": "It's Peachtree Avenue. P-E-A-C-H-T-R-E-E.", "say": "It's Peachtree Avenue. P, E, A, C, H, T, R, E, E." },
+            { "who": "Man", "g": "m", "text": "And the house number?" },
+            { "who": "Woman", "g": "f", "text": "117.", "say": "One hundred and seventeen." },
+            { "who": "Man", "g": "m", "text": "Classes start on Monday the 9th of October, at 6:15 in the evening." }
+          ],
+          "items": [
+            { "prompt": "Street: ___ Avenue", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }], "answer": "Peachtree", "evidence": "It's Peachtree Avenue.", "keyPair": ["Avenue", "Peachtree Avenue"], "explain": "Đánh vần P-E-A-C-H-T-R-E-E, cuối là 2 chữ E (“double E” cũng có thể được nói)." },
+            { "prompt": "House number: ___", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }], "answer": "117", "evidence": "117.", "explain": "“one hundred and seventeen” = 117." },
+            { "prompt": "First class: Monday ___ October", "steps": [{ "kind": "typeIn", "maxWords": 1, "allowNumber": true }], "answer": "9th", "accept": ["9", "ninth"], "evidence": "Classes start on Monday the 9th of October, at 6:15 in the evening.", "keyPair": ["First class", "Classes start on Monday the 9th"], "explain": "“the ninth of October” → 9th." }
+          ]
+        }
+      ]
+    }
+  ],
+  "exam": {
+    "title": "Sunrise Holidays: booking form",
+    "plays": 2,
+    "scene": "Một người đàn ông gọi điện đặt chuyến du lịch cuối tuần.",
+    "lines": [
+      { "who": "Agent", "g": "f", "text": "Good morning, Sunrise Holidays. How can I help you?" },
+      { "who": "Man", "g": "m", "text": "Hi, I'd like to book the weekend trip to the lakes." },
+      { "who": "Agent", "g": "f", "text": "Of course. Can I have your surname?" },
+      { "who": "Man", "g": "m", "text": "It's Brennan. B-R-E-N-N-A-N.", "say": "It's Brennan. B, R, E, double N, A, N." },
+      { "who": "Agent", "g": "f", "text": "And how many people are travelling?" },
+      { "who": "Man", "g": "m", "text": "Four adults. Oh, sorry, three adults and one child." },
+      { "who": "Agent", "g": "f", "text": "The trip leaves on the 18th of August. The price is 215 pounds per adult." },
+      { "who": "Man", "g": "m", "text": "And for the child?" },
+      { "who": "Agent", "g": "f", "text": "Children pay 140 pounds. Finally, can I have a contact number?" },
+      { "who": "Man", "g": "m", "text": "It's 07700 900 362.", "say": "It's oh seven seven double oh, nine double oh, three six two." }
+    ],
+    "sections": [
+      {
+        "title": "Questions 1–6",
+        "instruction": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+        "notesTitle": "Sunrise Holidays: Booking Form",
+        "maxWords": 1,
+        "items": [
+          { "prompt": "Surname: ___", "answer": "Brennan", "evidence": "It's Brennan.", "explain": "Đánh vần B-R-E-double N-A-N: “double N” = NN." },
+          { "prompt": "Number of adults: ___", "answer": "3", "accept": ["three"], "evidence": "Four adults.", "explain": "Bẫy sửa lời: “Four adults. Oh, sorry, three adults and one child” → 3." },
+          { "prompt": "Date of trip: ___ August", "answer": "18th", "accept": ["18", "eighteenth"], "evidence": "The trip leaves on the 18th of August.", "explain": "“the eighteenth of August” → 18th." },
+          { "prompt": "Price per adult: £___", "answer": "215", "evidence": "The price is 215 pounds per adult.", "explain": "“two hundred and fifteen” = 215." },
+          { "prompt": "Price per child: £___", "answer": "140", "evidence": "Children pay 140 pounds.", "explain": "“a hundred and forty” = 140 (không phải 114)." },
+          { "prompt": "Contact number: ___", "answer": "07700 900 362", "evidence": "It's 07700 900 362.", "explain": "“double oh” = 00. Đọc theo nhóm: oh seven seven double oh / nine double oh / three six two." }
+        ]
+      }
+    ]
+  }
+}
