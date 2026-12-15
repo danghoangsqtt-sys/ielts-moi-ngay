@@ -4,7 +4,7 @@ Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở 
 
 ## 2.1.2 · 2026-12-15
 
-- Sửa: khung "Nội dung được bảo vệ bản quyền" không còn tách chữ "Ngày" xuống dòng; tên tác giả một dòng, "IELTS Mỗi Ngày" một dòng riêng.
+- Sửa: khung "Nội dung được bảo vệ bản quyền" không còn tách chữ "Ngày" xuống dòng; tên tác giả một dòng, "IELTS Mỗi Ngày" một dòng riêng. Biểu tượng tấm khiên được thay bằng hình chibi cậu bé ôm chó Shiba (`img/guard-chibi.webp`).
 
 ## 2.1.1 · 2026-12-15
 
