@@ -177,14 +177,14 @@ try {
     return { a, b, goldMid: g, passed: (await __meta('readPath'))?.passed?.gap, tag: document.querySelector('.rp-exam-card')?.innerText };
   })()`);
   assert(ex.a.noLook && ex.a.ok === 3 && /3\/6/.test(ex.a.head) && ex.a.look, `thi lần 1 (nhận ${JSON.stringify(ex.a)})`);
-  assert(ex.b.ok === 5 && ex.passed?.score === 5 && /Đã có kỹ năng/.test(ex.tag), `thi lần 2 đạt (nhận ${JSON.stringify(ex)})`);
+  assert(ex.b.ok === 5 && ex.passed?.score === 5 && /✅ Đạt|Đã có kỹ năng/.test(ex.tag), `thi lần 2 đạt (nhận ${JSON.stringify(ex)})`);
   const gold3 = await cdp.eval(`__gold()`);
   assert(gold3 > ex.goldMid, 'thi đạt có thưởng');
 
-  // Bản đồ: chặng 1 đã có kỹ năng, chặng 5 thành "Tiếp theo"; tra từ chạm-là-hiện không cộng vàng
+  // Bản đồ: chặng 1 đã có kỹ năng, chặng 2 thành "Tiếp theo"; tra từ chạm-là-hiện không cộng vàng
   const hub2 = await cdp.eval(`(async () => { document.querySelector('.ml-exit').click(); await __w(900);
     return { passed: document.querySelector('[data-stage="gap"]').classList.contains('passed'), next: document.querySelector('.rp-stage.next')?.dataset.stage }; })()`);
-  assert(hub2.passed && hub2.next === 'matchinfo', `bản đồ sau khi đạt (nhận ${JSON.stringify(hub2)})`);
+  assert(hub2.passed && hub2.next === 'headings', `bản đồ sau khi đạt (nhận ${JSON.stringify(hub2)})`);
   const pop = await cdp.eval(`(async () => {
     document.querySelector('[data-stage="gap"]').click(); await __w(700);
     document.querySelector('[data-r="g1-02"]').click(); await __w(400);
