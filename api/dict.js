@@ -40,9 +40,12 @@ async function gTranslate(text, sl, tl, withDict = false) {
 }
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  // v3.2.1 (ENH-16): chỉ phục vụ chính app (bỏ CORS '*', chặn trang khác gọi vào, chỉ GET).
+  if (String(req.headers?.['sec-fetch-site'] || '').toLowerCase() === 'cross-site') {
+    return res.status(403).json({ ok: false, error: 'forbidden_origin', entries: [] });
+  }
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method_not_allowed', entries: [] });
   res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800');
-  if (req.method === 'OPTIONS') return res.status(204).end();
 
   const rawQ = String(req.query?.q || '').trim().slice(0, 120);
   const dir = String(req.query?.dir || 'auto');

@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 09/12/2026 · ứng với app v1.37.0 (service worker `ielts-v49`, gói hình `ielts-assets-v2`)
+Phiên bản đặc tả: 1.0 · cập nhật 15/12/2026 · ứng với app v3.2.1 (service worker `ielts-v172`, gói hình `ielts-assets-v10`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -30,7 +30,7 @@ Một người học duy nhất, dùng điện thoại (Android hoặc iPhone), 
 - **Không có máy chủ:** không đăng nhập, không đồng bộ đám mây, không gọi API AI từ app.
 - **Thiết kế:** phong cách tối giản kiểu Notion, chỉ chế độ sáng, icon nét mảnh, emoji làm biểu tượng trang.
 - **Bản quyền:** mọi hình ảnh, nhân vật, đề thi đều tự làm. Không dùng tài sản của MapleStory, anime hay đề IELTS thật.
-- **Trung thực:** không hứa thông báo đẩy trên iPhone khi chưa có Web Push server. Mọi điểm Band trong app ghi rõ là "ước tính".
+- **Trung thực:** không hứa thông báo đẩy trên iPhone khi chưa có Web Push server. Mọi điểm Band trong app ghi rõ là "ước tính". Thanh "đang học cùng / lượt truy cập" chỉ hiện số đo thật từ `/api/pulse` (v3.2.1 bỏ số nền và số ngẫu nhiên); số online quá 3 phút hiện "—".
 - **Chỉ số không cộng tay:** EXP, chỉ số, vàng chỉ đến từ việc đã làm xong. Ô nhiệm vụ chỉ tự đánh dấu.
 
 ## 4. Chức năng (hiện có ở v1.3)
@@ -467,6 +467,12 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Thưởng chỉ cộng khi xong cả chặng (lần đầu 10 + 2×sao vàng và EXP Viết; làm lại 4 hoặc 2). Bỏ dở không cộng.
 - Không cần migration: chặng mới nối vào cuối mảng, tiến độ `writeT1Path` theo số thứ tự giữ nguyên; người đã xong 9 chặng cũ thấy ngay Chặng 10 mở.
 - Kiểm thử: `tests/write-path.mjs` (dữ liệu, câu mẫu qua bộ chấm), `tests/write-path-play.mjs` (Chrome 390×844).
+
+### 4.60 🧹 Dọn nợ sau audit (v3.2.1)
+- Practice Test Band 4–5 mở lại được: các đoạn đọc `unit.lesson.vocabulary` trong `js/band45.js` dùng `?.` vì đề thi thử không có `lesson`.
+- `/api/pulse` và `js/pulse.js` chỉ trả và hiện số thật (xem mục 3 · Trung thực).
+- `/api/push`: chỉ nhận endpoint của FCM, Mozilla, Windows (WNS), Apple; 20 lần/10 phút mỗi IP; bắn thử 1 lần/phút mỗi đăng ký; chặn `Sec-Fetch-Site: cross-site`. `/api/push-cron` trả 503 khi thiếu `CRON_SECRET`. `/api/dict` chỉ GET, không CORS, chặn cross-site.
+- Kiểm thử: `tools/run-tests.mjs` (`npm run test:all` bộ không cần trình duyệt; `npm run test:play` thêm bộ Chrome, cần `python -m http.server 8080`).
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 

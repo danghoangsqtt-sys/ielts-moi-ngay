@@ -158,7 +158,7 @@ ok(art.includes('export const ORCHARD_SPOTS') && art.includes('export const COOP
 ok(world.includes("rollPests(farmMeta, Date.now())") && world.includes('ranchDaily(farmMeta, dstr())'), 'Mở bản đồ thì tung sâu & khám sức khỏe');
 for (const t of ["'Bắt sâu'", "'Hái quả'", "'Tưới cây'", "'Chữa bệnh'", "Xuất chuồng", "data-rtab"]) ok(world.includes(t), `Giao diện có ${t}`);
 ok(read('js/pet-world-3d-models.js').includes('export function createChicken3D') && read('js/pet-world-3d-models.js').includes('export function createCow3D'), 'Có mô hình gà & bò');
-ok(read('js/balance.js').includes("'1.90.0'") && read('sw.js').includes("'ielts-v144'"), 'Phiên bản 1.86.0 / v139');
+ok((read('js/balance.js').match(/APP_VERSION = '([\d.]+)'/) || [])[1].localeCompare('1.90.0', undefined, { numeric: true }) >= 0 && +(read('sw.js').match(/const VERSION = 'ielts-v(\d+)'/) || [])[1] >= 144, 'Phiên bản ≥ 1.90.0 / ≥ v144');
 
 console.log('9. Từ điển trên điện thoại (v1.86.0)');
 {

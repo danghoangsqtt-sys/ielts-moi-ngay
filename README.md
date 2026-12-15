@@ -19,7 +19,13 @@ Web app tĩnh (HTML + JS, không cần máy chủ, không cần build). Dữ li�
 
 Tác giả: **Lê Bá Đăng Hoàng · DHsystem** (0343019101). Trang học tập phục vụ cộng đồng và giải trí. Bản quyền trí tuệ và ý tưởng thuộc về tác giả, xem [LICENSE](LICENSE).
 
-## Bản hiện tại (1.65.0): Từ điển Anh ↔ Việt (16.250+ mục & Tra mạng tự động), Hub Cài đặt 6 nhóm, Hình nền Từ vựng 6 bước & Pomodoro Lofi
+## Bản hiện tại (3.2.1): lộ trình kỹ năng "từ gốc" cho người mới bắt đầu
+- **📖 Đọc từ gốc (v2.3–3.0)**: 8 chặng theo dạng câu hỏi IELTS Reading (Gap Filling → Headings → Features → T/F/NG → Matching Information → Multiple Choice → các dạng còn lại → thi thử), có tra từ chạm-là-hiện ngay trong bài đọc.
+- **🎧 Nghe từ gốc (v3.1)**: lộ trình 7 chặng Listening, chặng 1 Số & đánh vần đã mở; máy đọc hội thoại 2 giọng.
+- **✍️ Viết từng bậc (v3.2)**: Task 1 15 chặng đủ 7 dạng biểu đồ (đường, cột, tròn, bảng, kết hợp, quy trình, bản đồ); Task 2 9 chặng đủ 5 dạng đề (Opinion, Discussion, Lợi/hại, Vấn đề/giải pháp, Đề 2 câu hỏi).
+- **v3.2.1**: sửa Practice Test Band 4–5, thanh cộng đồng chỉ hiện số thật, siết API máy chủ. Kiểm thử: `npm run test:all` (không cần trình duyệt), `npm run test:play` (Chrome, cần `python -m http.server 8080`).
+
+## Bản 1.65.0: Từ điển Anh ↔ Việt (16.250+ mục & Tra mạng tự động), Hub Cài đặt 6 nhóm, Hình nền Từ vựng 6 bước & Pomodoro Lofi
 - **Từ điển & Tra cứu Từ vựng thông minh (v1.65.0)**: Nút `🔍` trên thanh trên cùng (`Ctrl+K`) và đầu tab Kho bài; tra 2 chiều Anh↔Việt tức thì từ **16.250 mục offline** kết hợp **tự động tra trên mạng miễn phí (không cần API key)** cho mọi từ/cụm từ/thành ngữ; thẻ sổ tay tô vàng từ khóa, ví dụ song ngữ tô xanh, nghe Neural HD & lưu 1 chạm vào Kho ôn SRS.
 - **Trang Cài đặt gọn kiểu Notion & Học thụ động (v1.64.0–1.64.1)**: Hub 6 nhóm kèm Hồ sơ học tập (tên, mục tiêu IELTS), giới hạn thẻ ôn/ngày, nút chọn nhanh tốc độ đọc, công tắc âm thanh/rung; **Studio Hình nền Từ vựng 6 bước** (Canvas 2D offline 100%, font viết tay tiếng Việt SIL OFL, mặc định có IPA, 4 kiểu vẽ, nút tạo nhanh 1 chạm & nhắc `07:00`); **Đồng hồ Pomodoro Lofi dọc `9:16`** (video lặp nhân vật chính + chú Shiba ngồi học nén gọn 173 KB, 5 hiệu ứng thời tiết 60fps, nhạc nền Web Audio offline 0 KB + chọn MP3 cá nhân, thẻ mini Mục tiêu / Từ yếu).
 - **Màn hình Loading mở màn hoạt ảnh & Hướng dẫn Spotlight 6 bước**: hoạt ảnh WebP nhân vật chính đuổi theo chú chó Shiba ngoạm cuốn sổ (`199 KB`, chạy mượt mọi máy kể cả iOS tiết kiệm pin).

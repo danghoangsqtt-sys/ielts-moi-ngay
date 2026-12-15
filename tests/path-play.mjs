@@ -56,16 +56,17 @@ try {
   // 1. Người học mới: lộ trình tự thêm chủ đề A2, không cần bấm
   const st = await until(`import('./js/db.js').then(async (m) => { const cs = await m.all('cards'); const p = cs.filter((x) => x.pri); return p.length >= 40 && { pri: p.length, all: cs.length, lessons: [...new Set(p.map((x) => x.lesson))] }; })`, 20000);
   check(!!st, 'Tự thêm chủ đề của lộ trình vào Ôn tập', st ? `${st.pri} thẻ · ${st.lessons.join(', ')}` : '');
-  check(st && st.lessons[0] === 'Family & Relationships · A2', 'Chủ đề đầu tiên là Gia đình A2');
+  // v1.95–1.99: người học mới có sẵn bộ Cork (pri 2) và "Bài viết của bạn" nên đủ thẻ ưu tiên; Gia đình A2 chờ tới lượt
+  check(st && st.lessons.some((l) => /Cork/.test(l)), 'Bộ ưu tiên Cork có sẵn cho người học mới', st ? st.lessons.join(', ') : '');
   const firstFresh = await c.eval(`import('./js/srs.js').then(async (m) => (await m.queueInfo()).fresh[0]?.pri || 0)`);
-  check(firstFresh === 1, 'Thẻ lộ trình được học trước thẻ khác');
+  check(firstFresh >= 1, 'Thẻ ưu tiên được học trước thẻ khác', String(firstFresh));
 
   // 2. Kho bài → banner Lộ trình học → danh sách bước
   await tab('Kho bài'); await until(`!!document.querySelector('#pathB')`);
   await shot('kho-bai-banner');
   await click('#pathB'); await until(`document.querySelectorAll('.pstep').length > 20`);
   const pv = await c.eval(`({ n: document.querySelectorAll('.pstep').length, cur: document.querySelector('.pstep.cur')?.innerText || '', title: document.querySelector('.top')?.innerText || '' })`);
-  check(pv.n >= 50 && /Câu đầy đủ|Ngữ pháp/.test(pv.cur), 'Màn Lộ trình học: bước hiện tại là bài ngữ pháp 1', `${pv.n} bước · ${pv.cur.replace(/\n/g, ' · ')}`);
+  check(pv.n >= 50 && /Gia đình/.test(pv.cur), 'Màn Lộ trình học: bước hiện tại là chủ đề 1 Gia đình', `${pv.n} bước · ${pv.cur.replace(/\n/g, ' · ')}`);
   await shot('lo-trinh');
   // chủ đề chưa tới lượt: có nút Học trước, quay lại về Lộ trình
   await c.eval(`[...document.querySelectorAll('.pstep')].find((b) => /tự thêm khi tới lượt/.test(b.innerText)).click()`);
@@ -84,6 +85,9 @@ try {
   await click('#backBtn'); check(!!(await until(`document.querySelectorAll('.pstep').length > 20`, 5000)), 'Quay lại từ bài ngữ pháp về Lộ trình học');
   // 4. Qua bài 1 → bước hiện tại đi tiếp; lộ trình thêm chủ đề mới khi thẻ cũ đã học
   await db(`async (m) => { await m.setMeta('gcourse', { done: { g01: { best: 10, day: '2026-12-08' } } }); return 1; }`);
+  await load();
+  // Lần tải này lộ trình tự thêm chủ đề Gia đình; coi như đã học hết để bước hiện tại đi tiếp
+  await db(`async (m) => { const cs = await m.all('cards'); await m.putMany('cards', cs.map((x) => ({ ...x, seen: true, due: Date.now() + 5 * 864e5, interval: 5 }))); return 1; }`);
   await load();
   const after = await c.eval(`import('./js/path.js').then(async (m) => { const p = await m.buildPath(0); return { cur: p.cur.key, done: p.doneN }; })`);
   check(after.cur === 'g:g02' && after.done >= 4, 'Qua bài 1 thì bước hiện tại sang bài ngữ pháp 2', JSON.stringify(after));

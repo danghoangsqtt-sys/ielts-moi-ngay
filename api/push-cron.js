@@ -1,6 +1,7 @@
 // Vercel Serverless Cron: Bắn tín hiệu Web Push đánh thức đúng giờ (4–6 lần/ngày, 07:00–22:00 giờ địa phương).
 // Được gọi bởi Vercel Cron hoặc dịch vụ cron miễn phí (vd: cron-job.org mỗi 30 phút):
 //   GET /api/push-cron?secret=<CRON_SECRET>  (hoặc Header: Authorization: Bearer <CRON_SECRET>)
+//   Bắt buộc đặt CRON_SECRET trên Vercel; thiếu thì endpoint trả 503.
 const { getConfig, redisCmd, sendWakePush, SUBS_KEY } = require('./push.js');
 
 const EXTRA_VOCAB_SLOTS = ['10:30', '15:30', '21:15'];
@@ -38,14 +39,13 @@ module.exports = async function handler(req, res) {
   const cfg = getConfig();
   if (!cfg) return res.status(200).json({ ok: false, configured: false });
 
-  // Xác thực CRON_SECRET nếu có cấu hình (bảo vệ endpoint khỏi bị gọi spam)
+  // Bắt buộc CRON_SECRET (v3.2.1 · ENH-16): thiếu biến môi trường thì từ chối hẳn, không mở công khai.
   const secret = (process.env.CRON_SECRET || '').trim();
-  if (secret) {
-    const auth = req.headers.authorization || '';
-    const qSecret = new URL(req.url, 'https://local').searchParams.get('secret') || '';
-    if (auth !== `Bearer ${secret}` && qSecret !== secret) {
-      return res.status(401).json({ ok: false, error: 'unauthorized' });
-    }
+  if (!secret) return res.status(503).json({ ok: false, error: 'cron_secret_not_configured' });
+  const auth = req.headers.authorization || '';
+  const qSecret = new URL(req.url, 'https://local').searchParams.get('secret') || '';
+  if (auth !== `Bearer ${secret}` && qSecret !== secret) {
+    return res.status(401).json({ ok: false, error: 'unauthorized' });
   }
 
   try {

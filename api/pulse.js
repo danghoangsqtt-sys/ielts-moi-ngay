@@ -1,4 +1,5 @@
 // Vercel Serverless Function: đếm số người đang học online (cửa sổ 90s) và tổng lượt truy cập qua Upstash Redis REST API.
+// v3.2.1: chỉ trả số thật (bỏ số nền 241, số tăng đều theo giờ và số online ngẫu nhiên 3–7).
 // Không cần thư viện ngoài (dùng fetch chuẩn của Node 18+).
 // Biến môi trường trên Vercel (tự tạo khi gắn Upstash Redis / Vercel KV):
 //   UPSTASH_REDIS_REST_URL & UPSTASH_REDIS_REST_TOKEN (hoặc KV_REST_API_URL & KV_REST_API_TOKEN)
@@ -6,18 +7,6 @@
 const ONLINE_KEY = 'ielts:online';
 const VISITS_KEY = 'ielts:visits';
 const ACTIVE_WINDOW_MS = 90_000;
-const BASE_VISITS = 241;
-const DRIFT_EPOCH_MS = Date.parse('2026-12-10T00:10:00Z'); // mốc bắt đầu tăng chậm đều (~1 lượt / 12 phút)
-
-// Số người học cùng đổi êm theo khung 5 phút (3–7), không nhảy loạn mỗi lần gọi
-function randomAmbientOnline(now = Date.now()) {
-  const slot = Math.floor(now / 300_000);
-  return 3 + (Math.abs(Math.imul(slot ^ 0x9e3779b9, 2654435761)) % 5);
-}
-function steadyVisitsDrift(now) {
-  return Math.max(0, Math.floor((now - DRIFT_EPOCH_MS) / (12 * 60_000)));
-}
-
 function redisConfig() {
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || '';
   const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || '';
@@ -79,10 +68,8 @@ module.exports = async function handler(req, res) {
 
     const realOnline = Math.max(sid ? 1 : 0, Number(onlineRaw) || 0);
     const realVisits = Math.max(realOnline, Number(visitsRaw) || 0);
-    const online = randomAmbientOnline() + Math.max(0, realOnline - 1);
-    const visits = BASE_VISITS + steadyVisitsDrift(now) + realVisits;
-
-    return res.status(200).json({ ok: true, online, visits });
+    // Chỉ trả số đo thật (SPEC: Trung thực), không cộng số nền hay số ngẫu nhiên.
+    return res.status(200).json({ ok: true, online: realOnline, visits: realVisits });
   } catch (err) {
     return res.status(200).json({ ok: false, error: 'unavailable' });
   }

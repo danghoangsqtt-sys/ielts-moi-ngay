@@ -66,8 +66,8 @@ ok(world.includes('if (indoor) { indoor.dispose(); indoor = null; }'), 'Đi nhan
 }
 
 console.log('4. Phiên bản');
-ok(read('js/balance.js').includes("APP_VERSION = '1.90.0'"), 'APP_VERSION 1.90.0');
-ok(read('sw.js').includes("'ielts-v144'") && read('sw.js').includes('./js/pet-wild-species.js') && read('sw.js').includes('./js/pet-world-interior.js'), 'sw.js v138 + file mới');
+ok((read('js/balance.js').match(/APP_VERSION = '([\d.]+)'/) || [])[1].localeCompare('1.90.0', undefined, { numeric: true }) >= 0, 'APP_VERSION ≥ 1.90.0');
+ok(+(read('sw.js').match(/const VERSION = 'ielts-v(\d+)'/) || [])[1] >= 144 && read('sw.js').includes('./js/pet-wild-species.js') && read('sw.js').includes('./js/pet-world-interior.js'), 'sw.js ≥ v144 + file mới');
 
 console.log(`\nPhase 29: ${pass} đạt, ${fail} lỗi`);
 if (fail) process.exit(1);

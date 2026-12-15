@@ -431,18 +431,38 @@
 | 29A.4 | Tích hợp + CSS + version | Thẻ `📖 Đọc từ gốc` thay thẻ 🧩 trong Luyện tập → Đọc; `APP_VERSION` 2.3.0, `VERSION` `ielts-v161`, file mới vào `ASSETS`; cập nhật SPEC/PLAN/CHANGELOG | M |
 | 29A.5 | Kiểm thử `tests/read-path.mjs` + chụp 390×844 | Hàm chấm `typeIn` (quá số từ, sai chính tả, mạo từ, số), dữ liệu hợp lệ, thưởng chỉ khi xong màn, `tests/matching-ladder.mjs` vẫn PASS; chơi thử 1 màn mỗi nấc + thi chặng, 0 lỗi console | M |
 
-## 🎧 Phase 30: Nghe từ gốc: lộ trình Listening theo từng dạng câu hỏi (`v3.1.0` → `v3.7.0`)
+## 🎧 Phase 30: Nghe từ gốc: lộ trình Listening theo từng dạng câu hỏi (`v3.1.0` → `v3.8.0`; 30B–30G dời 1 bản vì v3.2.x dùng cho Phase 31–32)
 **Nguồn**: yêu cầu người học 2026-12-15 (“làm tiếp với các dạng bài nghe”). Cùng khung với Phase 29: mỗi chặng 3 nấc × 4 màn tự soạn + 🎓 thi chặng. Âm thanh bằng giọng đọc của app, không dùng file nghe có bản quyền. Tiến độ `meta.listenPath`, thưởng EXP Nghe chỉ khi xong màn / nộp bài.
 
 | Phase | Chặng | Bản | Nội dung | Tasks |
 |---|---|---|---|---|
 | 30A | 1 · Số & đánh vần | v3.1.0 ✅ | Khung 🎧 Nghe từ gốc (bản đồ 7 chặng, thanh nghe, lời ẩn/hiện, chạm câu trong lời bài, thi chặng nghe tối đa 2 lần) + 12 màn số, ngày giờ, giá, đánh vần tên + thi chặng | 5 |
-| 30B | 2 · Form Completion | v3.2.0 | Điền phiếu khi gọi điện: chọn từ → gõ có bẫy sửa lời → kiểu IELTS + thi chặng | 3 |
-| 30C | 3 · Multiple Choice | v3.3.0 | Bẫy “nhắc rồi bỏ”, đổi ý; loại trừ → chọn + chạm câu → A–C như đề + thi chặng | 3 |
-| 30D | 4 · Matching | v3.4.0 | Nối người / nơi với đặc điểm từ danh sách dùng chung + thi chặng | 3 |
-| 30E | 5 · Map / Plan Labelling | v3.5.0 | Sơ đồ SVG tự vẽ, từ chỉ hướng (opposite, next to, turn left…) + thi chặng | 4 |
-| 30F | 6 · Note & Sentence Completion | v3.6.0 | Bài giảng ngắn: ghi chú, hoàn thành câu, trả lời ngắn ≤ 3 từ + thi chặng | 3 |
-| 30G | 7 · 🎓 Thi thử Listening | v3.7.0 | 3 đề × 4 phần (Part 1–4), mỗi phần chỉ nghe 1 lần, bảng “Dạng bạn hay sai” | 3 |
+| 30B | 2 · Form Completion | v3.3.0 | Điền phiếu khi gọi điện: chọn từ → gõ có bẫy sửa lời → kiểu IELTS + thi chặng | 3 |
+| 30C | 3 · Multiple Choice | v3.4.0 | Bẫy “nhắc rồi bỏ”, đổi ý; loại trừ → chọn + chạm câu → A–C như đề + thi chặng | 3 |
+| 30D | 4 · Matching | v3.5.0 | Nối người / nơi với đặc điểm từ danh sách dùng chung + thi chặng | 3 |
+| 30E | 5 · Map / Plan Labelling | v3.6.0 | Sơ đồ SVG tự vẽ, từ chỉ hướng (opposite, next to, turn left…) + thi chặng | 4 |
+| 30F | 6 · Note & Sentence Completion | v3.7.0 | Bài giảng ngắn: ghi chú, hoàn thành câu, trả lời ngắn ≤ 3 từ + thi chặng | 3 |
+| 30G | 7 · 🎓 Thi thử Listening | v3.8.0 | 3 đề × 4 phần (Part 1–4), mỗi phần chỉ nghe 1 lần, bảng “Dạng bạn hay sai” | 3 |
+
+## ✍️ Phase 31: Lộ trình Viết từng bậc đủ dạng (`v3.2.0`) ✅ Done
+**Nguồn**: yêu cầu người học 2026-12-15 (“làm tiếp phần writing, task 1 chưa đủ các loại, nghiên cứu thêm và áp dụng cho các phần còn lại của writing”). Đối chiếu cấu trúc đề IELTS Academic: Task 1 có 7 dạng, Task 2 có 5 dạng đề.
+
+| Task | Nội dung | Kết quả |
+|---|---|---|
+| 31.1 | Bộ máy dùng chung `js/write-t1path.js` cho 2 lộ trình (meta `writeT1Path` / `writeT2Path`), vẽ biểu đồ tròn, bảng, quy trình, bản đồ, kết hợp | ✅ |
+| 31.2 | Task 1 Bậc 5: 6 chặng mới (nhận dạng 7 dạng, tròn, bảng, quy trình, bản đồ, kết hợp) → 15 chặng, 120 câu, 30 khung câu; tiến độ cũ giữ nguyên | ✅ |
+| 31.3 | Tab 📝 Task 2 từng bậc `data/writing/task2-path.json`: 9 chặng, 72 câu, đủ Opinion / Discussion / Adv-Dis / Problem-Solution / Two-part + mở bài, PEEL, kết bài | ✅ |
+| 31.4 | Kiểm thử `tests/write-path.mjs`, `tests/write-path-play.mjs` (Chrome 390×844) | ✅ |
+
+## 🧹 Phase 32: Dọn nợ kỹ thuật sau audit 2026-12-15 (`v3.2.1`) ✅ Done
+| Task | Yêu cầu | Kết quả |
+|---|---|---|
+| 32.1 | BUG (mới) | Practice Test Band 4–5 không mở được từ v1.98.0 (`unit.lesson` không có ở đề thi thử) → sửa `js/band45.js` |
+| 32.2 | BUG-17 | 9 bộ test lỗi thời sửa theo app hiện tại; `tools/run-tests.mjs` chạy mọi bộ (`npm run test:all`, `npm run test:play`) |
+| 32.3 | ENH-16 | push chỉ nhận máy chủ push đã biết + giới hạn tần suất; cron bắt buộc `CRON_SECRET`; dict bỏ CORS `*` |
+| 32.4 | ENH-17 | Thanh cộng đồng chỉ hiện số thật (ghi vào SPEC mục 3) |
+| 32.5 | ENH-18 | Xoá `js/sprint.js`, `data/sprint-u14.json` (không dùng) |
+| 32.6 | ENH-15 | TRACKER, HANDOFF, ROADMAP, `package.json` khớp v3.2.1 |
 
 ---
 
@@ -487,6 +507,12 @@
 | 27A. Thảo Nguyên Linh Thú HD-2.5D Dọc + Bụi Cỏ Solo | ✅ Done (`v1.78.0`) | 5 | 5 | 100% |
 | 27B. Vườn Rau Củ 3D + Bàn Chế Biến Đồ Ăn Linh Thú | ✅ Done (`v1.79.0`) | 4 | 4 | 100% |
 | 27C. Sân Đấu 2.5D PvP + Hiệu Ứng 5 Hệ + Trạm Hồi Phục | ✅ Done (`v1.79.0`) | 4 | 4 | 100% |
+| 28A. Matching từ gốc nấc 1–3 | ✅ Done (`v2.2.0`) | 5 | 5 | 100% |
+| 29A–29H. 📖 Đọc từ gốc 8 chặng | ✅ Done (`v2.3.0` → `v3.0.0`) | 31 | 31 | 100% |
+| 30A. 🎧 Nghe từ gốc + Số & đánh vần | ✅ Done (`v3.1.0`, sửa bố cục `v3.1.1`) | 5 | 5 | 100% |
+| 30B–30G. Nghe từ gốc chặng 2–7 | ⏳ Planned (`v3.3.0` → `v3.8.0`) | 19 | 0 | 0% |
+| 31. ✍️ Viết từng bậc đủ dạng (Task 1 7 dạng + Task 2 5 dạng) | ✅ Done (`v3.2.0`) | 4 | 4 | 100% |
+| 32. 🧹 Dọn nợ sau audit (BUG-17, ENH-15–18, lỗi Practice Test) | ✅ Done (`v3.2.1`) | 6 | 6 | 100% |
 
 ---
 
@@ -497,5 +523,5 @@
 
 ## Notes
 - Created: 2026-12-07
-- Last Updated: 2026-12-13
+- Last Updated: 2026-12-15
 - Mỗi task xong: tăng `VERSION` trong `sw.js`, cập nhật SPEC/PLAN và bảng này.

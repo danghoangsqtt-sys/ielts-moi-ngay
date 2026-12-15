@@ -3,7 +3,7 @@
 ## Meta
 - **ID**: BUG-17
 - **Type**: Bug
-- **Status**: new
+- **Status**: in_progress (v3.2.1 · 37/38 bộ đạt; còn chang2-play.mjs lỗi 1/17 bước, chưa xem)
 - **Priority**: medium
 - **Created**: 2026-12-13
 - **Reporter**: vp-audit (auto-logged)
@@ -21,3 +21,8 @@ smoke.mjs và settings-hub.mjs vẫn đòi 5 mục Cài đặt (app đã có th�
 ## Acceptance Criteria
 - [ ] smoke, settings-hub, path-play đạt trên bản hiện tại
 - [ ] test:all chạy đủ các bộ phase*.mjs
+
+## Re-detected · vp-audit 2026-12-15 (v3.2.0)
+- tests/write-build-play.mjs thất bại 0/2 cả trên bản trước thay đổi: vẫn coi "🧱 Từng bước" là tab Viết mặc định (mặc định đã là "🌱 Viết từ gốc").
+- phase23a, 27bc, 28, 29, 30 ghim số bản cũ; band45 không thấy #tdStudyNow; smoke/settings-hub thiếu mục Cài đặt mới.
+- Bộ mới đạt: read-path 10/10, read-path-stages 12/12, matching-ladder 17/17, write-path, read-path-play, listening-play, write-path-play.

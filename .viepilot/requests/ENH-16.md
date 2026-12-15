@@ -3,7 +3,7 @@
 ## Meta
 - **ID**: ENH-16
 - **Type**: Enhancement
-- **Status**: new
+- **Status**: done (v3.2.1 · push chỉ nhận máy chủ push đã biết + 20 lần/10 phút mỗi IP + bắn thử 1 lần/phút; cron bắt buộc CRON_SECRET; dict bỏ CORS *, chặn cross-site, chỉ GET. tts.py giữ nguyên: đã chặn cross-site, giới hạn 420 ký tự, danh sách giọng cố định)
 - **Priority**: medium
 - **Created**: 2026-12-13
 - **Reporter**: vp-audit (auto-logged)

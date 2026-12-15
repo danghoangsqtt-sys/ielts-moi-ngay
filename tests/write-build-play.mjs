@@ -54,13 +54,16 @@ try {
 
   const words = (n, w = 'growth') => Array.from({ length: n }, (_, i) => w + i).join(' ');
   const typeIn = (txt) => c.eval(`(() => { const t = document.querySelector('#wbTxt') || document.querySelector('#wbAll'); t.value = ${JSON.stringify(txt)}; t.dispatchEvent(new Event('input')); return true; })()`);
-  const openWrite = async () => { await tab('Luyện tập'); await until(`!!document.querySelector('[data-k="write"]')`); await c.eval(`(() => { const b = document.querySelector('[data-k="write"]'); if (!b.classList.contains('on')) b.click(); return 1; })()`); return until(`document.querySelectorAll('[data-wb]').length >= 14`); };
+  const openWrite = async () => { await tab('Luyện tập'); await until(`!!document.querySelector('[data-k="write"]')`); await c.eval(`(() => { const b = document.querySelector('[data-k="write"]'); if (!b.classList.contains('on')) b.click(); return 1; })()`);
+    // Từ v1.56 tab Viết mặc định là "🌱 Viết từ gốc": bấm sang "🧱 Từng bước" trước khi kiểm tra
+    await until(`!!document.querySelector('[data-wt="build"]')`); await c.eval(`(() => { const b = document.querySelector('[data-wt="build"]'); if (!b.classList.contains('on')) b.click(); return 1; })()`);
+    return until(`document.querySelectorAll('[data-wb]').length >= 14`); };
 
   await load();
-  // 1. Viết mặc định mở "Từng bước": 6 đề Task 1 + 8 đề Task 2 chia 4 dạng
+  // 1. Tab "Từng bước": 6 đề Task 1 + 8 đề Task 2 chia 4 dạng
   await openWrite();
   const ls = await c.eval(`({ on: document.querySelector('[data-wt].on')?.dataset.wt, t1: document.querySelectorAll('[data-task="task1"]').length, t2: document.querySelectorAll('[data-task="task2"]').length, secs: [...document.querySelectorAll('.section')].length })`);
-  check(ls.on === 'build' && ls.t1 === 6 && ls.t2 === 8 && ls.secs === 5, 'Viết mở sẵn Từng bước: 6 đề Task 1, 8 đề Task 2 (4 dạng)', JSON.stringify(ls));
+  check(ls.on === 'build' && ls.t1 === 6 && ls.t2 === 8 && ls.secs === 5, 'Tab Từng bước: 6 đề Task 1, 8 đề Task 2 (4 dạng)', JSON.stringify(ls));
   await shot('danh-sach');
 
   // 2. Mở đề biểu đồ: có biểu đồ, bước 1, nút Tiếp và Đoạn mẫu đang khoá

@@ -131,7 +131,7 @@ test('23A.3 petDisplayInfo mở khóa kỹ năng theo Lv, EXP khó hơn, Thiện
 });
 
 test('23A.6 Đồng bộ APP_VERSION (1.90.0), SW (ielts-v144), Trứng giá siêu cao & Bảo mật Donate SHA-256 + CSP', () => {
-  eq(APP_VERSION, '1.90.0', 'APP_VERSION');
+  ok(APP_VERSION.localeCompare('1.90.0', undefined, { numeric: true }) >= 0, 'APP_VERSION ≥ 1.90.0');
   eq(ASSET_CACHE, 'ielts-assets-v10', 'ASSET_CACHE');
   ok(!PET_ITEMS.egg_choice, 'Không còn Trứng tự chọn');
   eq(PET_ITEMS.egg_mystery.price, 2500, 'Trứng bí ẩn giá siêu cao 2500 vàng');
@@ -152,13 +152,13 @@ test('23A.6 Đồng bộ APP_VERSION (1.90.0), SW (ielts-v144), Trứng giá si�
   ok(vj.includes('Content-Security-Policy') && vj.includes('X-Frame-Options') && vj.includes('Strict-Transport-Security'), 'vercel.json phải có đủ CSP/HSTS/X-Frame-Options');
 
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  ok(sw.includes("const VERSION = 'ielts-v144'"), 'sw.js phải là ielts-v144');
+  ok(+(sw.match(/const VERSION = 'ielts-v(\d+)'/) || [])[1] >= 144, 'sw.js phải từ ielts-v144 trở lên');
   ok(sw.includes("req.mode === 'navigate'") && sw.includes("cache: 'no-store'"), 'Trang HTML phải ưu tiên mạng để luôn nhận CSP mới');
   ok(sw.includes("const ASSET_CACHE = 'ielts-assets-v10'"), 'sw.js ASSET_CACHE phải khớp');
   const rem = fs.readFileSync(path.join(ROOT, 'js/reminders.js'), 'utf8');
   ok(rem.includes("updateViaCache: 'none'") && rem.includes('sw_auto_reloaded'), 'registerSWUpdate phải bỏ cache SW và tự reload 1 lần khi nâng cấp');
   const pulse = fs.readFileSync(path.join(ROOT, 'js/pulse.js'), 'utf8');
-  ok(pulse.indexOf('const BASE_VISITS') < pulse.indexOf('let state = loadCache()'), 'BASE_VISITS phải khai báo trước loadCache() tránh TDZ');
+  ok(!/BASE_VISITS|ambientOnline/.test(pulse), 'v3.2.1: thanh cộng đồng chỉ hiện số thật, không còn số nền/số ngẫu nhiên');
   const css = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
   ok(css.includes('.today-bento-top{display:grid;grid-template-columns:minmax(0,1fr)'), 'today-bento-top dùng minmax(0,1fr) chống tràn ngang');
   const appSrc = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');

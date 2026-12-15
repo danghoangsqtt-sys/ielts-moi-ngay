@@ -3,7 +3,7 @@
 ## Meta
 - **ID**: ENH-17
 - **Type**: Enhancement
-- **Status**: new
+- **Status**: done (v3.2.1 · chọn theo SPEC "Trung thực": chỉ hiện số thật; ghi vào SPEC mục 3)
 - **Priority**: medium
 - **Created**: 2026-12-13
 - **Reporter**: vp-audit (auto-logged)

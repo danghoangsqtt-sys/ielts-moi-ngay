@@ -266,7 +266,7 @@ try {
   await cdp.eval(`document.querySelector('#b45BackHub').click()`);
   assert(await waitFor(cdp, `document.querySelector('#b45OpenPt')`, 3000), 'Không về Hub từ Unit 5');
   await cdp.eval(`document.querySelector('#b45OpenPt').click()`);
-  assert(await waitFor(cdp, `document.querySelectorAll('audio[data-raudio]').length === 4`, 4000), 'Practice Test Listening phải có đủ 4 audio Sections');
+  assert(await waitFor(cdp, `document.querySelectorAll('audio[data-raudio]').length === 4`, 4000), 'Practice Test Listening phải có đủ 4 audio Sections: ' + JSON.stringify(await cdp.eval(`({ audio: document.querySelectorAll('audio').length, raudio: document.querySelectorAll('audio[data-raudio]').length, txt: (document.querySelector('#view')?.innerText || '').slice(0, 200) })`)) + ' | errors: ' + errors.join(' ; '));
   await cdp.eval(`document.querySelector('[data-pttab="reading"]').click()`);
   assert(await waitFor(cdp, `document.querySelectorAll('.passage').length === 3`, 4000), 'Practice Test Reading phải có đủ 3 Passages');
   const ov8 = await cdp.eval(`document.documentElement.scrollWidth > window.innerWidth + 2`);

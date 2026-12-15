@@ -117,7 +117,7 @@ try {
     pomo: !!document.querySelector('#openPomodoro'),
     menus: [...document.querySelectorAll('[data-more]')].map(b => b.dataset.more),
   })`);
-  assert(hub.profile && hub.wp && hub.pomo && hub.menus.length === 5, 'Hub Cài đặt thiếu phần tử: ' + JSON.stringify(hub));
+  assert(hub.profile && hub.wp && hub.pomo && ['sync', 'passive', 'study', 'discipline', 'import', 'backup'].every((k) => hub.menus.includes(k)), 'Hub Cài đặt thiếu phần tử: ' + JSON.stringify(hub));
 
   for (const sub of hub.menus) {
     await cdp.eval(`document.querySelector('[data-more="${sub}"]')?.click()`);
