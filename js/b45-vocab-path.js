@@ -19,20 +19,42 @@ const STAGES = {
 export const stepCount = (n) => Math.max(1, Math.ceil((n || 0) / STEP_SIZE));
 
 // Chia đều: 32 từ → 7·7·6·6·6 (không để chặng cuối chỉ 1–2 từ)
-export function chunkSteps(cards) {
+// Chia đều từng nhóm thẻ: thẻ gốc của Unit trước, rồi từng nhóm bổ sung (trường grp, vd. từ trong bài viết của bạn).
+// Thứ tự chặng của thẻ gốc không đổi nên tiến độ cũ (vstep theo số thứ tự chặng) vẫn đúng.
+function chunkEven(cards, grp) {
   const n = stepCount(cards.length);
   const out = [];
   let start = 0;
   for (let i = 0; i < n; i++) {
     const size = Math.floor(cards.length / n) + (i < cards.length % n ? 1 : 0);
-    out.push(cards.slice(start, start + size));
+    const part = cards.slice(start, start + size);
+    part.grp = grp;
+    out.push(part);
     start += size;
   }
   return out;
 }
 
-export function nextStepIdx(doneMap, n) {
-  for (let i = 0; i < n; i++) if (!doneMap?.[i]?.done) return i;
+export function chunkSteps(cards) {
+  const groups = new Map([['', []]]);
+  for (const c of cards) {
+    const g = c.grp || '';
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(c);
+  }
+  const out = [];
+  for (const [g, list] of groups) if (list.length || !g) out.push(...(list.length ? chunkEven(list, g) : []));
+  return out.length ? out : [[]];
+}
+
+// Tổng số chặng của một danh sách thẻ (đúng với cách chia theo nhóm ở trên)
+export const stepTotal = (cards) => chunkSteps(cards).length;
+
+// Thứ tự học: nhóm bổ sung (từ trong bài viết của bạn, cần thuộc gấp) trước, rồi các chặng gốc của Unit
+export const stepOrder = (steps) => [...steps.keys()].filter((i) => steps[i].grp).concat([...steps.keys()].filter((i) => !steps[i].grp));
+
+export function nextStepIdx(doneMap, n, order) {
+  for (const i of order || [...Array(n).keys()]) if (!doneMap?.[i]?.done) return i;
   return -1;
 }
 
@@ -112,6 +134,9 @@ export function contextIndex(unit) {
     paras.push({ src: 'listen', label: '🎧 Bài Nghe', title: p.title || '', sents: lines.flatMap((l) => splitSents(l)) });
   }
   for (const para of L.writing?.modelAnswer?.paragraphs || []) paras.push({ src: 'write', label: '✍️ Bài mẫu Viết', title: para.role || '', sents: splitSents(para.text) });
+  for (const es of L.writing?.studentEssays || []) {
+    for (const para of es.paragraphs || []) paras.push({ src: 'mine', label: '📝 Bài viết của bạn', title: para.role || '', sents: splitSents(para.text) });
+  }
   for (const sec of L.grammar?.theory || []) {
     const goods = (sec.rules || []).map((r) => r.good).filter(Boolean);
     if (goods.length) paras.push({ src: 'gram', label: '🛠️ Ví dụ Ngữ pháp', title: sec.heading || '', sents: goods.map((g) => g.trim()) });
@@ -129,6 +154,11 @@ export function findContexts(c, unit) {
       const m = matchWord(sent, c);
       if (m) out.push({ ...m, sent, label: para.label, title: para.title, src: para.src, before: para.sents[i - 1] || '', after: para.sents[i + 1] || '' });
     });
+  }
+  // Từ bóc từ bài viết của người học: ưu tiên câu trong chính bài viết đó
+  if (c.grp) {
+    const mine = out.filter((x) => x.src === 'mine');
+    if (mine.length) return mine;
   }
   return out;
 }
@@ -394,7 +424,9 @@ async function renderDone(el, S, hooks) {
   const ratio = S.firstTotal ? S.firstOk / S.firstTotal : 0;
   const stars = ratio >= 0.9 ? 3 : ratio >= 0.7 ? 2 : 1;
   const strong = S.words.filter((c) => (mastery[c.word] || 0) >= 2).length;
-  const isLast = S.stepIdx + 1 >= S.steps.length;
+  const ord = stepOrder(S.steps);
+  const nextK = ord[ord.indexOf(S.stepIdx) + 1];
+  const isLast = nextK == null;
   el.innerHTML = `
   ${topBar(S)}
   <div class="card center vp-done">
@@ -412,14 +444,14 @@ async function renderDone(el, S, hooks) {
     <div class="row" style="margin-top:14px;justify-content:center;flex-wrap:wrap;gap:8px">
       ${isLast
         ? '<button class="btn primary" id="vpUnitQuiz">🏁 Làm Bài tập tổng hợp Unit</button>'
-        : `<button class="btn primary" id="vpNextStep">▶ Học tiếp Chặng ${S.stepIdx + 2}</button>`}
+        : `<button class="btn primary" id="vpNextStep">▶ Học tiếp Chặng ${nextK + 1}</button>`}
       <button class="btn" id="vpBack">Về lộ trình</button>
       <button class="btn" id="vpRetry">Làm lại chặng này</button>
     </div>
   </div>`;
   el.querySelector('#vpExit').onclick = hooks.onExit;
   el.querySelector('#vpBack').onclick = hooks.onExit;
-  el.querySelector('#vpNextStep')?.addEventListener('click', () => hooks.onNextStep(S.stepIdx + 1));
+  el.querySelector('#vpNextStep')?.addEventListener('click', () => hooks.onNextStep(nextK));
   el.querySelector('#vpUnitQuiz')?.addEventListener('click', hooks.onUnitQuiz);
   el.querySelector('#vpRetry').onclick = () => hooks.onNextStep(S.stepIdx);
 }

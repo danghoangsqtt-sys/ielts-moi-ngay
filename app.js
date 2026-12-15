@@ -3804,6 +3804,10 @@ async function boot() {
     // 65 từ nền tảng bài đọc "Cork" (Cambridge IELTS 12), pri 2 = học trước mọi thẻ mới. importLesson giữ nguyên lịch ôn SRS nếu thẻ đã có.
     try { const r = await fetch('./data/cork-c12-vocab.json'); if (r.ok) { await importLesson(await r.json()); await setMeta('corkC12SeededV2', true); } } catch (e) { console.warn('Không nạp được từ vựng bài Cork', e); }
   }
+  if (!(await getMeta('essayChildrenPastSeeded', false))) {
+    // Từ vựng bóc từ bài viết Task 2 của người học (Children's lives in the past), pri 3 = học trước cả bộ Cork. Giữ lịch ôn nếu thẻ đã có.
+    try { const r = await fetch('./data/essay-children-past-vocab.json'); if (r.ok) { await importLesson(await r.json()); await setMeta('essayChildrenPastSeeded', true); } } catch (e) { console.warn('Không nạp được từ vựng bài viết', e); }
+  }
   if (!(await getMeta('curriculumV2', false))) {
     // Nâng cấp 1 lần thẻ chủ đề đã nhập trước v1.48.0 lên chuẩn 8 chiều (giữ nguyên toàn bộ lịch ôn SRS cũ)
     (async () => {

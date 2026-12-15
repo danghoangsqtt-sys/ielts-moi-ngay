@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 1.99.0 · 2026-12-15
+
+- Từ vựng bóc từ bài viết Task 2 của người học ("Children's lives in the past", Unit 2): 48 từ và cụm từ, mỗi từ có nghĩa, phiên âm, từ loại, họ từ, collocation, lỗi hay gặp và 2 câu ví dụ (một câu lấy từ chính bài viết).
+- Band 4–5 · Unit 2: thêm nhóm 7 chặng "📝 Từ trong bài viết của bạn", học trước các chặng gốc; thẻ "Việc tiếp theo" ưu tiên nhóm này. Bước 📖 Ngữ cảnh dùng câu trong bài viết của bạn và cho đọc lại cả đoạn.
+- Ôn tập hằng ngày: 48 thẻ mới được nạp với ưu tiên cao nhất (`pri: 3`), học trước cả bộ Cork.
+
 ## 1.98.0 · 2026-12-14
 - **Từ vựng Band 4–5 gắn với bài Đọc, Nghe, Viết, Ngữ pháp của chính Unit**:
   - Mỗi chặng thêm 2 bước: **🧩 Từ loại** (chọn đúng dạng từ trong họ từ cho chỗ trống, hoặc nhận ra từ loại) và **📖 Ngữ cảnh** (điền từ vào câu thật trong bài Đọc / Nghe / bài mẫu Viết / ví dụ Ngữ pháp, rồi đọc lại cả đoạn có từ đó).
