@@ -12,12 +12,13 @@
     "docs/brainstorm/session-2026-12-11-vocab-wallpaper.md",
     "docs/brainstorm/session-2026-12-11-settings-hub-upgrade.md",
     "docs/brainstorm/session-2026-12-11-dictionary.md",
-    "docs/brainstorm/session-2026-12-15-matching-info-ladder.md"
+    "docs/brainstorm/session-2026-12-15-matching-info-ladder.md",
+    "docs/brainstorm/session-2026-12-15-reading-path.md"
   ],
-  "current_phase": "28a-matching-tu-goc",
-  "current_task": "done",
-  "status": "v2.2.0_ready",
-  "next_action": "Phase 28A xong (v2.2.0 / ielts-v160). Cho nguoi hoc thu, hoi truoc khi day main. Tiep: Phase 28B hoac brainstorm Phase 29 (lo trinh 7 dang Reading, bat dau Gap Filling).",
+  "current_phase": "29a-doc-tu-goc-gap-fill",
+  "current_task": "29A.1",
+  "status": "phase_29a_ready",
+  "next_action": "Chay /vp-auto cho Phase 29A (trang Doc tu goc + Chang 1 Gap Filling, v2.3.0 / ielts-v161). Khong day main khi chua hoi nguoi hoc.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",

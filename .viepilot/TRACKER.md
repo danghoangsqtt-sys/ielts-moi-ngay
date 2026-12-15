@@ -3,8 +3,8 @@
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
 - **Current Phase**: Phase 28A — 🧩 Matching từ gốc (`v2.2.0` · `ielts-v160` · Done, chờ người học thử và cho phép đẩy main)
-- **Current Task**: Tiếp theo: Phase 28B (nấc 4–5) hoặc brainstorm Phase 29 (Gap Filling trước)
-- **Last Activity**: 2026-12-15 · `v2.2.0` (`ielts-v160`): Matching từ gốc nấc 1–3 (18 màn) + tra từ chạm-là-hiện
+- **Current Task**: Phase 29A.1 Lõi bước dùng chung (`js/rp-core.js`): chờ /vp-auto
+- **Last Activity**: 2026-12-15 · crystallize `session-2026-12-15-reading-path.md` thành Phase 29A–29H (Gap Filling → Headings → Features → TFNG → Matching Info → MCQ → còn lại → Đề tổng hợp); 28B/28C gộp vào 29E/29H
 
 ## Progress Overview
 ```
@@ -35,9 +35,8 @@ Phase 27A: Thảo Nguyên Linh Thú 2.5D  [██████████] 100% 
 Phase 27B: Vườn Rau Củ + Chế biến     [██████████] 100% (4/4 tasks · v1.79.0)
 Phase 27C: Sân Đấu 2.5D PvP + 5 Hệ    [██████████] 100% (4/4 tasks · v1.79.0)
 Phase 28A: Matching từ gốc Nấc 1–3   [██████████] 100% (5/5 tasks · v2.2.0)
-Phase 28B: Matching Nấc 4–5 + tra từ [░░░░░░░░░░] 0%   (0/4 tasks · v2.3.0)
-Phase 28C: Nấc 6 Cầu nối + hẹn giờ   [░░░░░░░░░░] 0%   (0/3 tasks · v2.4.0)
-Phase 29: Lộ trình 7 dạng Reading     [░░░░░░░░░░] 0%   (cần brainstorm)
+Phase 29A: Đọc từ gốc + Gap Filling   [░░░░░░░░░░] 0%   (0/5 tasks · v2.3.0)
+Phase 29B–29H: 7 chặng Reading còn lại [░░░░░░░░░░] 0%   (27 tasks · v2.4.0 → v3.0.0)
 ─────────────────────────────────────────────────────
 Overall (46 tasks):                      [██████████] 100%
 ```

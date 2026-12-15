@@ -159,15 +159,20 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] Đại thế giới và sandbox (v1.39.0): đi bộ từ làng tới Thiên Cung; nắng, cỏ rạp, dấu chân, quái giật mình; chặt cây, đập đá, xây khối, ném đá; Đẩy đá chữ, Rút gỗ, Lắp ghép câu; túi đồ lưới, 5 vật phẩm, chế tạo.
 - [ ] Thử đại thế giới trên điện thoại thật (khung hình khi đứng giữa hai vùng, ánh sáng điểm của Đá phát sáng).
 - [ ] Thêm nội dung riêng cho từng vùng xa (hòm đố, cốt truyện vùng), kiểm tra tốc độ khi dựng vùng xa trên điện thoại thật.
-## v2.2 · 🧩 Matching từ gốc (Phase 28A–28C)
+## v2.2 · 🧩 Matching từ gốc (Phase 28A)
 - Nguồn: `docs/brainstorm/session-2026-12-15-matching-info-ladder.md`.
 - **28A (v2.2.0)**: tra từ chạm-là-hiện (`js/tap-lookup.js`) + game Thám tử Matching Information nấc 1–3 (18 màn tự soạn) trong mục Đọc.
-- **28B (v2.3.0)**: nấc 4–5 (12 màn, bẫy "nhắc lướt"); bật tra từ cho mọi bài đọc.
-- **28C (v2.4.0)**: nấc 6 "Cầu nối" có hẹn giờ 12 phút + thống kê loại manh mối hay sai.
+- 28B/28C: gộp vào Phase 29E / 29H (xem mục v2.3 → v3.0).
 - ✅ 28A xong ở v2.2.0 (`ielts-v160`).
 
 ## Phase 29 · Lộ trình Reading theo từng dạng câu hỏi (cần brainstorm)
 - Thứ tự người học chọn: Gap Filling → Matching Headings → Matching Features → True/False/Not Given → Matching Information → Multiple Choice (One Answer) → các dạng còn lại. Mỗi dạng một lộ trình game từ gốc, dùng chung lõi `js/match-core.js` và tra từ chạm-là-hiện; cuối cùng là đề tổng hợp nhiều dạng.
+
+## v2.3 → v3.0 · 📖 Đọc từ gốc: lộ trình Reading theo dạng (Phase 29A–29H)
+- Nguồn: `docs/brainstorm/session-2026-12-15-reading-path.md`. Thứ tự người học chốt: Gap Filling → Matching Headings → Matching Features → True/False/Not Given → Matching Information → Multiple Choice (1 đáp án) → các dạng còn lại → Đề tổng hợp.
+- Mỗi chặng 3 nấc × 6 màn tự soạn + 🎓 Thi chặng đúng format IELTS (≥ 60% là "Đã có kỹ năng").
+- **29A (v2.3.0)**: trang 📖 Đọc từ gốc + Chặng 1 Gap Filling. **29B–29G**: mỗi phase một chặng. **29H (v3.0.0)**: đề tổng hợp hẹn giờ 20 phút.
+- Phase 28B/28C cũ gộp vào 29E (Matching Information nấc 4–5) và 29H.
 
 ## Rủi ro
 | Rủi ro | Cách giảm |
