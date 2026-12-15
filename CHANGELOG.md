@@ -2,6 +2,11 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.1.1 · 2026-12-15
+
+- 🩹 Sửa bố cục trên điện thoại: danh sách màn ở các trang chặng (Đọc từ gốc, Matching từ gốc, Nghe từ gốc) chia 2 cột đều, tên dài xuống dòng thay vì đẩy cột phải ra ngoài màn hình; hàng nút Từ điển · Hướng dẫn · Cài đặt không còn tràn mép phải (2 nút sau chỉ còn biểu tượng khi màn hẹp).
+- `ielts-v170`.
+
 ## 3.1.0 · 2026-12-15
 
 - 🎧 **Nghe từ gốc** (Luyện tập › Nghe): lộ trình 7 chặng theo dạng câu hỏi IELTS Listening, giống Đọc từ gốc. Máy đọc hội thoại bằng 2 giọng nam/nữ, có nút 🐢 đọc chậm.

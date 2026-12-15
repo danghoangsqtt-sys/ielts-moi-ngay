@@ -190,6 +190,7 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - Thứ tự chặng: 1 Số & đánh vần → 2 Form Completion → 3 Multiple Choice (bẫy đổi ý) → 4 Matching → 5 Map / Plan Labelling (sơ đồ vẽ bằng SVG) → 6 Note & Sentence Completion + Short answer → 7 Thi thử (4 phần, mỗi phần chỉ nghe 1 lần).
 - **30A (v3.1.0)**: trang 🎧 Nghe từ gốc + bộ máy nghe + Chặng 1. **30B–30F**: mỗi phase một chặng. **30G (v3.7.0)**: 3 đề thi thử.
 - ✅ 30A xong ở v3.1.0 (`ielts-v169`): lộ trình 🎧 Nghe từ gốc (7 chặng, chỉ chặng 1 mở), máy đọc hội thoại 2 giọng, 3 chế độ lời bài (hiện / hiện sau khi trả lời / ẩn như đề thật), Chặng 1 Numbers & Spelling 12 màn + thi chặng (nghe tối đa 2 lần).
+- ✅ v3.1.1 (`ielts-v170`): sửa tràn bố cục trên điện thoại (lưới màn `.ml-rounds` dùng `minmax(0,1fr)`, tên màn tối đa 2 dòng; nút Hướng dẫn/Cài đặt chỉ còn biểu tượng khi ≤480px).
 - [ ] 30B (v3.2.0): Chặng 2 Form Completion.
 - [ ] 30C (v3.3.0): Chặng 3 Multiple Choice.
 - [ ] 30D (v3.4.0): Chặng 4 Matching.
