@@ -7,7 +7,7 @@ import { speak, speakDialog, stopSpeech } from './speech.js';
 import { chartSVG } from './chart.js';
 import { qualityReportHTML, openGeminiGrader } from './write-check.js';
 import { cardMetaBadgesHTML, cardToolsHTML, deepCardSectionsHTML, bindDeepCard, stopInlineMic } from './vocab-card.js';
-import { chunkSteps, stepCount, nextStepIdx, starsStr, newStepSession, renderStep, markVocab, bindVocabMarks, closeVocabPop, matchWord } from './b45-vocab-path.js';
+import { chunkSteps, stepCount, stepOrder, nextStepIdx, starsStr, newStepSession, renderStep, markVocab, bindVocabMarks, closeVocabPop, matchWord } from './b45-vocab-path.js';
 
 const MODULE_META = [
   { key: 'vocab', icon: '📚', label: 'Từ vựng', sk: 'voc' },
@@ -213,10 +213,19 @@ function renderHub(el, idx, prog, ctx) {
   const pct = totalMods ? Math.round((doneCount / totalMods) * 100) : 0;
   // v1.97: luôn chỉ ra đúng 1 việc nên làm tiếp (chặng từ vựng kế tiếp → kỹ năng chưa qua của Unit đang học)
   const guide = (() => {
+    // Ưu tiên chặng "Từ trong bài viết của bạn" (từ người học cần thuộc gấp) ở bất kỳ Unit nào
+    for (const u of readyUnits) {
+      const pf = u.counts?.priFrom;
+      const n = u.counts?.steps || 0;
+      if (pf == null || !n) continue;
+      const k = nextStepIdx(prog.vstep?.[u.id], n, [...Array(n).keys()].slice(pf));
+      if (k >= 0) return { u, tab: 'vocab', step: k, title: `Unit ${u.num} · 📝 Từ trong bài viết của bạn · Chặng ${k + 1}`, sub: `Còn ${[...Array(n).keys()].slice(pf).filter((i) => !prog.vstep?.[u.id]?.[i]?.done).length} chặng · ~7 từ · 5 phút` };
+    }
     for (const u of readyUnits) {
       if (doneMap[`${u.id}:boss`]?.pass) continue;
-      const n = stepCount(u.counts?.cards || 0);
-      const k = nextStepIdx(prog.vstep?.[u.id], n);
+      const n = u.counts?.steps || stepCount(u.counts?.cards || 0);
+      const pf = u.counts?.priFrom; // chặng từ bài viết của người học (học trước)
+      const k = nextStepIdx(prog.vstep?.[u.id], n, pf != null ? [...Array(n).keys()].slice(pf).concat([...Array(pf).keys()]) : null);
       if (k >= 0) return { u, tab: 'vocab', step: k, title: `Unit ${u.num} · Từ vựng Chặng ${k + 1}/${n}`, sub: `${k === 0 ? 'Bắt đầu Unit mới' : `Đã xong ${k}/${n} chặng`} · ~7 từ · 5 phút` };
       const m = modsFor(u).find((x) => x.key !== 'vocab' && !doneMap[`${u.id}:${x.key}`]?.pass) || (!doneMap[`${u.id}:vocab`]?.pass ? MODULE_META[0] : null);
       if (m) return { u, tab: m.key, title: `Unit ${u.num} · ${m.icon} ${m.key === 'vocab' ? 'Bài tập tổng hợp từ vựng' : m.label}`, sub: `Từ vựng xong rồi · làm tiếp ${m.label}` };
@@ -289,7 +298,7 @@ function renderHub(el, idx, prog, ctx) {
           }).join('') : `<span class="b45-pill">🃏 ~${u.counts?.cards || 28} thẻ sâu</span><span class="b45-pill">🛠️ Lý thuyết + Sửa lỗi</span><span class="b45-pill">✍️ Bài mẫu highlight</span>`}
         </div>
         ${u.ready ? `<div class="b45-ufoot small muted">
-          <span>🧠 ${uKnown}/${u.counts?.cards || 0} từ thuộc · ${Object.values(prog.vstep?.[u.id] || {}).filter((x) => x?.done).length}/${stepCount(u.counts?.cards || 0)} chặng</span>
+          <span>🧠 ${uKnown}/${u.counts?.cards || 0} từ thuộc · ${Object.values(prog.vstep?.[u.id] || {}).filter((x) => x?.done).length}/${u.counts?.steps || stepCount(u.counts?.cards || 0)} chặng</span>
           <span>${srsSynced ? '✓ Đã nạp Kho SRS' : 'Chưa nạp SRS'}</span>
         </div>` : ''}
       </button>`;
@@ -560,7 +569,8 @@ function renderVocabTabHTML(unit, vocab, st, uKnown, prog) {
   const sdone = prog.vstep?.[unit.id] || {};
   const mOf = unitMastery(prog, unit.id);
   const strong = vocab.cards.filter((c) => mOf(c) >= 2).length;
-  const next = nextStepIdx(sdone, steps.length);
+  const order = stepOrder(steps);
+  const next = nextStepIdx(sdone, steps.length, order);
   const today = todayVocab(prog);
   const allDone = next < 0;
   // Bước tiếp theo luôn chỉ rõ 1 việc: chặng kế tiếp → bài tổng hợp → ôn chặng yếu nhất
@@ -592,11 +602,15 @@ function renderVocabTabHTML(unit, vocab, st, uKnown, prog) {
   </div>
 
   <div class="vp-path">
-    ${steps.map((w, i) => {
+    ${order.map((i) => {
+      const w = steps[i];
       const d = sdone[i];
       const sStrong = w.filter((c) => mOf(c) >= 2).length;
       const isNext = i === next;
-      return `
+      const prevW = steps[order[order.indexOf(i) - 1]];
+      const grpHead = order[0] !== undefined && steps[order[0]].grp && (w.grp || '') !== (prevW ? prevW.grp || '' : null)
+        ? `<div class="vp-grp">${esc(w.grp || '📘 Từ vựng gốc của Unit')}</div>` : '';
+      return `${grpHead}
       <button class="vp-node ${d?.done ? 'done' : ''} ${isNext ? 'next' : ''}" data-step="${i}">
         <span class="vp-num">${d?.done ? '✓' : i + 1}</span>
         <span class="grow" style="min-width:0;text-align:left">

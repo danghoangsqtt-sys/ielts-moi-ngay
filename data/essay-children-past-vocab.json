@@ -1,0 +1,1965 @@
+{
+ "version": 1,
+ "lessons": [
+  {
+   "lesson": "Bài viết của bạn · Children's lives in the past",
+   "level": "B1–B2",
+   "pri": 3,
+   "vocab": [
+    {
+     "word": "generation",
+     "ipa": "/ˌdʒen.əˈreɪ.ʃən/",
+     "pos": "n",
+     "meaning": "thế hệ (những người sinh ra cùng thời kỳ)",
+     "example": "While growing up in earlier generations offered several clear benefits, it also came with certain drawbacks.",
+     "example_vi": "Dù lớn lên ở những thế hệ trước mang lại vài lợi ích rõ ràng, điều đó cũng đi kèm một số bất lợi nhất định.",
+     "img": "👪",
+     "level": "B1",
+     "posVi": "Danh từ đếm được",
+     "usage": "Chỉ một lớp người cùng độ tuổi trong xã hội hoặc gia đình. Hay dùng số nhiều: earlier generations.",
+     "ieltsUse": "Rất hay gặp trong Task 2 về gia đình, trẻ em, sự thay đổi xã hội (past vs present).",
+     "pitfall": "Đừng nhầm với 'generate' (tạo ra). 'Generation' là thế hệ, có -tion ở cuối.",
+     "examples": [
+      {
+       "en": "While growing up in earlier generations offered several clear benefits, it also came with certain drawbacks.",
+       "vi": "Dù lớn lên ở những thế hệ trước mang lại vài lợi ích rõ ràng, điều đó cũng đi kèm một số bất lợi nhất định."
+      },
+      {
+       "en": "My grandparents' generation did not have the Internet.",
+       "vi": "Thế hệ ông bà tôi không có Internet."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "earlier/older generations",
+       "vi": "các thế hệ trước"
+      },
+      {
+       "phrase": "the younger generation",
+       "vi": "thế hệ trẻ"
+      }
+     ],
+     "synonyms": [
+      "age group"
+     ],
+     "antonyms": [],
+     "family": [
+      "generational (adj)"
+     ]
+    },
+    {
+     "word": "development",
+     "ipa": "/dɪˈvel.əp.mənt/",
+     "pos": "n",
+     "meaning": "sự phát triển; sự thay đổi mới",
+     "example": "All around the world, the way children live today is very different from that in the past, mainly because of changes in technology and social developments.",
+     "example_vi": "Trên khắp thế giới, cách trẻ em sống ngày nay rất khác so với trước đây, chủ yếu do những thay đổi về công nghệ và sự phát triển của xã hội.",
+     "img": "📈",
+     "level": "B1",
+     "posVi": "Danh từ",
+     "usage": "Danh từ của 'develop'. Số nhiều 'developments' = những thay đổi/sự kiện mới.",
+     "ieltsUse": "Dùng nhiều trong Task 2: technological developments, economic development.",
+     "pitfall": "Viết đúng chính tả: develop-ment, KHÔNG có 'e' sau 'p' (developement ✗).",
+     "examples": [
+      {
+       "en": "All around the world, the way children live today is very different from that in the past, mainly because of changes in technology and social developments.",
+       "vi": "Trên khắp thế giới, cách trẻ em sống ngày nay rất khác so với trước đây, chủ yếu do những thay đổi về công nghệ và sự phát triển của xã hội."
+      },
+      {
+       "en": "Reading stories helps a child's language development.",
+       "vi": "Đọc truyện giúp trẻ phát triển ngôn ngữ."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "social developments",
+       "vi": "những thay đổi của xã hội"
+      },
+      {
+       "phrase": "child development",
+       "vi": "sự phát triển của trẻ"
+      }
+     ],
+     "synonyms": [
+      "growth",
+      "progress"
+     ],
+     "antonyms": [],
+     "family": [
+      "develop (v)",
+      "developed (adj)",
+      "developing (adj)"
+     ]
+    },
+    {
+     "word": "benefit",
+     "ipa": "/ˈben.ɪ.fɪt/",
+     "pos": "n",
+     "meaning": "lợi ích, điều có lợi",
+     "example": "While growing up in earlier generations offered several clear benefits, it also came with certain drawbacks.",
+     "example_vi": "Dù lớn lên ở những thế hệ trước mang lại vài lợi ích rõ ràng, điều đó cũng đi kèm một số bất lợi nhất định.",
+     "img": "✅",
+     "level": "B1",
+     "posVi": "Danh từ đếm được",
+     "usage": "Đồng nghĩa với 'advantage'. Dùng để nói mặt tốt của một việc.",
+     "ieltsUse": "Từ khóa cho dạng đề Advantages & Disadvantages: dùng xen kẽ benefit / advantage để không lặp từ.",
+     "pitfall": "Tính từ là 'beneficial' (có lợi), không phải 'benefitful' ✗.",
+     "examples": [
+      {
+       "en": "While growing up in earlier generations offered several clear benefits, it also came with certain drawbacks.",
+       "vi": "Dù lớn lên ở những thế hệ trước mang lại vài lợi ích rõ ràng, điều đó cũng đi kèm một số bất lợi nhất định."
+      },
+      {
+       "en": "Regular exercise has many benefits for your health.",
+       "vi": "Tập thể dục đều đặn có nhiều lợi ích cho sức khỏe."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "clear benefits",
+       "vi": "lợi ích rõ ràng"
+      },
+      {
+       "phrase": "a benefit to/for sb",
+       "vi": "lợi ích cho ai"
+      }
+     ],
+     "synonyms": [
+      "advantage",
+      "merit"
+     ],
+     "antonyms": [],
+     "family": [
+      "beneficial (adj)",
+      "benefit (v)"
+     ]
+    },
+    {
+     "word": "drawback",
+     "ipa": "/ˈdrɔː.bæk/",
+     "pos": "n",
+     "meaning": "mặt hạn chế, bất lợi",
+     "example": "While growing up in earlier generations offered several clear benefits, it also came with certain drawbacks.",
+     "example_vi": "Dù lớn lên ở những thế hệ trước mang lại vài lợi ích rõ ràng, điều đó cũng đi kèm một số bất lợi nhất định.",
+     "img": "⚠️",
+     "level": "B2",
+     "posVi": "Danh từ đếm được",
+     "usage": "Đồng nghĩa 'disadvantage', nghe tự nhiên và học thuật hơn.",
+     "ieltsUse": "Task 2 dạng ưu–nhược: dùng thay 'disadvantage' để tránh lặp.",
+     "pitfall": "Viết liền 1 từ: drawback (KHÔNG viết 'draw back' khi là danh từ).",
+     "examples": [
+      {
+       "en": "While growing up in earlier generations offered several clear benefits, it also came with certain drawbacks.",
+       "vi": "Dù lớn lên ở những thế hệ trước mang lại vài lợi ích rõ ràng, điều đó cũng đi kèm một số bất lợi nhất định."
+      },
+      {
+       "en": "The main drawback of this phone is its short battery life.",
+       "vi": "Nhược điểm chính của điện thoại này là pin nhanh hết."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "a major/notable drawback",
+       "vi": "bất lợi lớn/đáng kể"
+      },
+      {
+       "phrase": "come with drawbacks",
+       "vi": "đi kèm bất lợi"
+      }
+     ],
+     "synonyms": [
+      "disadvantage",
+      "downside"
+     ],
+     "antonyms": [],
+     "family": []
+    },
+    {
+     "word": "physical",
+     "ipa": "/ˈfɪz.ɪ.kəl/",
+     "pos": "adj",
+     "meaning": "thuộc về cơ thể, thể chất",
+     "example": "First of all, there were a number of benefits to children's way of life in the past, particularly for their physical and emotional development.",
+     "example_vi": "Trước hết, lối sống của trẻ em ngày xưa có một số lợi ích, đặc biệt cho sự phát triển thể chất và cảm xúc.",
+     "img": "💪",
+     "level": "B1",
+     "posVi": "Tính từ",
+     "usage": "Chỉ những gì liên quan đến cơ thể (đối lập với tinh thần: mental/emotional).",
+     "ieltsUse": "Hay đi cặp 'physical and mental health' trong bài về sức khỏe, trẻ em, thể thao.",
+     "pitfall": "Đừng nhầm với 'physics' (môn vật lý).",
+     "examples": [
+      {
+       "en": "First of all, there were a number of benefits to children's way of life in the past, particularly for their physical and emotional development.",
+       "vi": "Trước hết, lối sống của trẻ em ngày xưa có một số lợi ích, đặc biệt cho sự phát triển thể chất và cảm xúc."
+      },
+      {
+       "en": "Swimming is good for your physical health.",
+       "vi": "Bơi lội tốt cho sức khỏe thể chất."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "physical development",
+       "vi": "sự phát triển thể chất"
+      },
+      {
+       "phrase": "physical activity",
+       "vi": "hoạt động thể chất"
+      }
+     ],
+     "synonyms": [
+      "bodily"
+     ],
+     "antonyms": [],
+     "family": [
+      "physically (adv)"
+     ]
+    },
+    {
+     "word": "emotional",
+     "ipa": "/ɪˈməʊ.ʃən.əl/",
+     "pos": "adj",
+     "meaning": "thuộc về cảm xúc, tình cảm",
+     "example": "First of all, there were a number of benefits to children's way of life in the past, particularly for their physical and emotional development.",
+     "example_vi": "Trước hết, lối sống của trẻ em ngày xưa có một số lợi ích, đặc biệt cho sự phát triển thể chất và cảm xúc.",
+     "img": "❤️",
+     "level": "B1",
+     "posVi": "Tính từ",
+     "usage": "Tính từ của 'emotion' (cảm xúc).",
+     "ieltsUse": "Dùng nói về gia đình, trẻ em, sức khỏe tinh thần.",
+     "pitfall": "Có 2 chữ 'o': e-mo-tion-al.",
+     "examples": [
+      {
+       "en": "First of all, there were a number of benefits to children's way of life in the past, particularly for their physical and emotional development.",
+       "vi": "Trước hết, lối sống của trẻ em ngày xưa có một số lợi ích, đặc biệt cho sự phát triển thể chất và cảm xúc."
+      },
+      {
+       "en": "Children need emotional support from their parents.",
+       "vi": "Trẻ em cần sự hỗ trợ về mặt tình cảm từ cha mẹ."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "emotional development",
+       "vi": "sự phát triển cảm xúc"
+      },
+      {
+       "phrase": "emotional bonds",
+       "vi": "sự gắn bó tình cảm"
+      }
+     ],
+     "synonyms": [
+      "mental",
+      "psychological"
+     ],
+     "antonyms": [],
+     "family": [
+      "emotion (n)",
+      "emotionally (adv)"
+     ]
+    },
+    {
+     "word": "neighborhood",
+     "ipa": "/ˈneɪ.bə.hʊd/",
+     "pos": "n",
+     "meaning": "khu phố, xóm; (dùng như tính từ) trong xóm",
+     "example": "Spending free time playing outside with neighborhood friends and walking home from school rather than being driven by parents naturally encouraged an active lifestyle.",
+     "example_vi": "Dành thời gian rảnh chơi ngoài trời với bạn bè trong xóm và đi bộ từ trường về thay vì được bố mẹ chở đã tự nhiên khuyến khích một lối sống năng động.",
+     "img": "🏘️",
+     "level": "B1",
+     "posVi": "Danh từ",
+     "usage": "Kiểu Mỹ: neighborhood; kiểu Anh: neighbourhood. Chọn một kiểu và dùng thống nhất cả bài.",
+     "ieltsUse": "Hay dùng trong Speaking/Writing về nơi ở và tuổi thơ.",
+     "pitfall": "Đừng trộn chính tả Anh và Mỹ trong cùng một bài viết.",
+     "examples": [
+      {
+       "en": "Spending free time playing outside with neighborhood friends and walking home from school rather than being driven by parents naturally encouraged an active lifestyle.",
+       "vi": "Dành thời gian rảnh chơi ngoài trời với bạn bè trong xóm và đi bộ từ trường về thay vì được bố mẹ chở đã tự nhiên khuyến khích một lối sống năng động."
+      },
+      {
+       "en": "There is a small park in my neighborhood.",
+       "vi": "Có một công viên nhỏ trong khu tôi ở."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "neighborhood friends",
+       "vi": "bạn bè trong xóm"
+      },
+      {
+       "phrase": "a quiet neighborhood",
+       "vi": "khu phố yên tĩnh"
+      }
+     ],
+     "synonyms": [
+      "area",
+      "community"
+     ],
+     "antonyms": [],
+     "family": [
+      "neighbor (n)",
+      "neighborly (adj)"
+     ]
+    },
+    {
+     "word": "rather than",
+     "ipa": "/ˈrɑː.ðə ðæn/",
+     "pos": "phrase",
+     "meaning": "thay vì, hơn là",
+     "example": "Spending free time playing outside with neighborhood friends and walking home from school rather than being driven by parents naturally encouraged an active lifestyle.",
+     "example_vi": "Dành thời gian rảnh chơi ngoài trời với bạn bè trong xóm và đi bộ từ trường về thay vì được bố mẹ chở đã tự nhiên khuyến khích một lối sống năng động.",
+     "img": "🔄",
+     "level": "B1",
+     "posVi": "Cụm liên từ",
+     "usage": "Nối 2 lựa chọn, nhấn mạnh lựa chọn đứng trước được chọn.",
+     "ieltsUse": "Giúp so sánh quá khứ – hiện tại gọn gàng trong Task 2.",
+     "pitfall": "Hai vế phải cùng dạng: walking ... rather than being driven (cùng V-ing).",
+     "examples": [
+      {
+       "en": "Spending free time playing outside with neighborhood friends and walking home from school rather than being driven by parents naturally encouraged an active lifestyle.",
+       "vi": "Dành thời gian rảnh chơi ngoài trời với bạn bè trong xóm và đi bộ từ trường về thay vì được bố mẹ chở đã tự nhiên khuyến khích một lối sống năng động."
+      },
+      {
+       "en": "I prefer to walk rather than take the bus.",
+       "vi": "Tôi thích đi bộ hơn là đi xe buýt."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "rather than V-ing / being + V3",
+       "vi": "thay vì làm gì / bị làm gì"
+      }
+     ],
+     "synonyms": [
+      "instead of"
+     ],
+     "antonyms": [],
+     "family": []
+    },
+    {
+     "word": "encourage",
+     "ipa": "/ɪnˈkʌr.ɪdʒ/",
+     "pos": "v",
+     "meaning": "khuyến khích, thúc đẩy",
+     "example": "Spending free time playing outside with neighborhood friends and walking home from school rather than being driven by parents naturally encouraged an active lifestyle.",
+     "example_vi": "Dành thời gian rảnh chơi ngoài trời với bạn bè trong xóm và đi bộ từ trường về thay vì được bố mẹ chở đã tự nhiên khuyến khích một lối sống năng động.",
+     "img": "📣",
+     "level": "B1",
+     "posVi": "Động từ",
+     "usage": "Đi với tân ngữ chỉ người + to V, hoặc trực tiếp với danh từ.",
+     "ieltsUse": "Rất hay dùng khi nêu nguyên nhân – kết quả: X encourages Y.",
+     "pitfall": "Sau 'encourage sb' dùng 'to + V' (encourage them to play), KHÔNG dùng V-ing.",
+     "examples": [
+      {
+       "en": "Spending free time playing outside with neighborhood friends and walking home from school rather than being driven by parents naturally encouraged an active lifestyle.",
+       "vi": "Dành thời gian rảnh chơi ngoài trời với bạn bè trong xóm và đi bộ từ trường về thay vì được bố mẹ chở đã tự nhiên khuyến khích một lối sống năng động."
+      },
+      {
+       "en": "Teachers should encourage students to ask questions.",
+       "vi": "Giáo viên nên khuyến khích học sinh đặt câu hỏi."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "encourage sb to do sth",
+       "vi": "khuyến khích ai làm gì"
+      },
+      {
+       "phrase": "encourage an active lifestyle",
+       "vi": "khuyến khích lối sống năng động"
+      }
+     ],
+     "synonyms": [
+      "promote",
+      "motivate"
+     ],
+     "antonyms": [],
+     "family": [
+      "encouragement (n)",
+      "encouraging (adj)",
+      "discourage (v)"
+     ]
+    },
+    {
+     "word": "lifestyle",
+     "ipa": "/ˈlaɪf.staɪl/",
+     "pos": "n",
+     "meaning": "lối sống",
+     "example": "Spending free time playing outside with neighborhood friends and walking home from school rather than being driven by parents naturally encouraged an active lifestyle.",
+     "example_vi": "Dành thời gian rảnh chơi ngoài trời với bạn bè trong xóm và đi bộ từ trường về thay vì được bố mẹ chở đã tự nhiên khuyến khích một lối sống năng động.",
+     "img": "🏃",
+     "level": "B1",
+     "posVi": "Danh từ",
+     "usage": "Cách một người sống hằng ngày: ăn uống, vận động, làm việc.",
+     "ieltsUse": "Chủ đề sức khỏe, trẻ em, thành phố thường xuyên cần từ này.",
+     "pitfall": "Viết liền: lifestyle (life style vẫn gặp nhưng ít dùng).",
+     "examples": [
+      {
+       "en": "Spending free time playing outside with neighborhood friends and walking home from school rather than being driven by parents naturally encouraged an active lifestyle.",
+       "vi": "Dành thời gian rảnh chơi ngoài trời với bạn bè trong xóm và đi bộ từ trường về thay vì được bố mẹ chở đã tự nhiên khuyến khích một lối sống năng động."
+      },
+      {
+       "en": "Eating vegetables is part of a healthy lifestyle.",
+       "vi": "Ăn rau là một phần của lối sống lành mạnh."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "an active lifestyle",
+       "vi": "lối sống năng động"
+      },
+      {
+       "phrase": "a healthy lifestyle",
+       "vi": "lối sống lành mạnh"
+      }
+     ],
+     "synonyms": [
+      "way of life"
+     ],
+     "antonyms": [],
+     "family": []
+    },
+    {
+     "word": "as a result",
+     "ipa": "/æz ə rɪˈzʌlt/",
+     "pos": "phrase",
+     "meaning": "kết quả là, vì vậy",
+     "example": "As a result, children probably grew up healthier, more resilient, and more independent.",
+     "example_vi": "Kết quả là trẻ em có lẽ lớn lên khỏe mạnh hơn, kiên cường hơn và tự lập hơn.",
+     "img": "➡️",
+     "level": "A2",
+     "posVi": "Cụm từ nối",
+     "usage": "Nối câu chỉ kết quả, thường đứng đầu câu và có dấu phẩy.",
+     "ieltsUse": "Từ nối giúp tăng điểm Coherence & Cohesion.",
+     "pitfall": "'As a result of' + danh từ = vì (chỉ nguyên nhân); 'As a result,' + câu = kết quả là.",
+     "examples": [
+      {
+       "en": "As a result, children probably grew up healthier, more resilient, and more independent.",
+       "vi": "Kết quả là trẻ em có lẽ lớn lên khỏe mạnh hơn, kiên cường hơn và tự lập hơn."
+      },
+      {
+       "en": "It rained heavily. As a result, the match was cancelled.",
+       "vi": "Trời mưa to. Kết quả là trận đấu bị hủy."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "As a result, + mệnh đề",
+       "vi": "đứng đầu câu, sau có dấu phẩy"
+      },
+      {
+       "phrase": "as a result of + N",
+       "vi": "do, vì"
+      }
+     ],
+     "synonyms": [
+      "consequently",
+      "therefore"
+     ],
+     "antonyms": [],
+     "family": []
+    },
+    {
+     "word": "resilient",
+     "ipa": "/rɪˈzɪl.i.ənt/",
+     "pos": "adj",
+     "meaning": "kiên cường, mau phục hồi sau khó khăn",
+     "example": "As a result, children probably grew up healthier, more resilient, and more independent.",
+     "example_vi": "Kết quả là trẻ em có lẽ lớn lên khỏe mạnh hơn, kiên cường hơn và tự lập hơn.",
+     "img": "🌱",
+     "level": "B2",
+     "posVi": "Tính từ",
+     "usage": "Chỉ người (hoặc vật) gặp khó khăn nhưng nhanh chóng đứng dậy, trở lại bình thường.",
+     "ieltsUse": "Từ band cao khi nói về tính cách trẻ em, giáo dục.",
+     "pitfall": "Phát âm: ri-ZIL-i-ənt, trọng âm âm 2.",
+     "examples": [
+      {
+       "en": "As a result, children probably grew up healthier, more resilient, and more independent.",
+       "vi": "Kết quả là trẻ em có lẽ lớn lên khỏe mạnh hơn, kiên cường hơn và tự lập hơn."
+      },
+      {
+       "en": "She is resilient and never gives up after a failure.",
+       "vi": "Cô ấy kiên cường và không bao giờ bỏ cuộc sau thất bại."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "more resilient",
+       "vi": "kiên cường hơn"
+      },
+      {
+       "phrase": "emotionally resilient",
+       "vi": "vững vàng về tinh thần"
+      }
+     ],
+     "synonyms": [
+      "tough",
+      "strong"
+     ],
+     "antonyms": [],
+     "family": [
+      "resilience (n)"
+     ]
+    },
+    {
+     "word": "independent",
+     "ipa": "/ˌɪn.dɪˈpen.dənt/",
+     "pos": "adj",
+     "meaning": "tự lập, không phụ thuộc",
+     "example": "As a result, children probably grew up healthier, more resilient, and more independent.",
+     "example_vi": "Kết quả là trẻ em có lẽ lớn lên khỏe mạnh hơn, kiên cường hơn và tự lập hơn.",
+     "img": "🧍",
+     "level": "B1",
+     "posVi": "Tính từ",
+     "usage": "Trái nghĩa với 'dependent (on)'.",
+     "ieltsUse": "Hay dùng khi bàn về trẻ em, sinh viên sống xa nhà.",
+     "pitfall": "Đi với giới từ 'of': independent of (KHÔNG dùng 'independent from' trong văn trang trọng).",
+     "examples": [
+      {
+       "en": "As a result, children probably grew up healthier, more resilient, and more independent.",
+       "vi": "Kết quả là trẻ em có lẽ lớn lên khỏe mạnh hơn, kiên cường hơn và tự lập hơn."
+      },
+      {
+       "en": "Living alone made him more independent.",
+       "vi": "Sống một mình khiến anh ấy tự lập hơn."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "independent of sb",
+       "vi": "không phụ thuộc vào ai"
+      },
+      {
+       "phrase": "become independent",
+       "vi": "trở nên tự lập"
+      }
+     ],
+     "synonyms": [
+      "self-reliant"
+     ],
+     "antonyms": [],
+     "family": [
+      "independence (n)",
+      "independently (adv)",
+      "dependent (adj)"
+     ]
+    },
+    {
+     "word": "furthermore",
+     "ipa": "/ˌfɜː.ðəˈmɔːr/",
+     "pos": "adv",
+     "meaning": "hơn nữa, ngoài ra",
+     "example": "Furthermore, not being placed under intense pressure to succeed academically allowed them to enjoy a more carefree youth.",
+     "example_vi": "Hơn nữa, việc không bị đặt dưới áp lực nặng nề phải học giỏi giúp các em tận hưởng một tuổi trẻ vô tư hơn.",
+     "img": "➕",
+     "level": "B1",
+     "posVi": "Trạng từ (từ nối)",
+     "usage": "Dùng để thêm một ý cùng chiều với ý trước.",
+     "ieltsUse": "Từ nối trang trọng cho Task 2; dùng xen kẽ với 'In addition', 'Moreover'.",
+     "pitfall": "Viết liền 1 từ; không dùng 'furthermore' để nêu ý trái ngược.",
+     "examples": [
+      {
+       "en": "Furthermore, not being placed under intense pressure to succeed academically allowed them to enjoy a more carefree youth.",
+       "vi": "Hơn nữa, việc không bị đặt dưới áp lực nặng nề phải học giỏi giúp các em tận hưởng một tuổi trẻ vô tư hơn."
+      },
+      {
+       "en": "The flat is cheap. Furthermore, it is close to my office.",
+       "vi": "Căn hộ rẻ. Hơn nữa, nó gần chỗ làm của tôi."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "Furthermore, + mệnh đề",
+       "vi": "đứng đầu câu, sau có dấu phẩy"
+      }
+     ],
+     "synonyms": [
+      "moreover",
+      "in addition",
+      "besides"
+     ],
+     "antonyms": [],
+     "family": []
+    },
+    {
+     "word": "pressure",
+     "ipa": "/ˈpreʃ.ər/",
+     "pos": "n",
+     "meaning": "áp lực",
+     "example": "Furthermore, not being placed under intense pressure to succeed academically allowed them to enjoy a more carefree youth.",
+     "example_vi": "Hơn nữa, việc không bị đặt dưới áp lực nặng nề phải học giỏi giúp các em tận hưởng một tuổi trẻ vô tư hơn.",
+     "img": "😰",
+     "level": "B1",
+     "posVi": "Danh từ không đếm được",
+     "usage": "Thường không đếm được. Cụm hay gặp: be under pressure.",
+     "ieltsUse": "Chủ đề giáo dục, công việc, trẻ em thời nay.",
+     "pitfall": "Dùng 'under pressure' (KHÔNG dùng 'in pressure' ✗).",
+     "examples": [
+      {
+       "en": "Furthermore, not being placed under intense pressure to succeed academically allowed them to enjoy a more carefree youth.",
+       "vi": "Hơn nữa, việc không bị đặt dưới áp lực nặng nề phải học giỏi giúp các em tận hưởng một tuổi trẻ vô tư hơn."
+      },
+      {
+       "en": "Students face a lot of pressure before exams.",
+       "vi": "Học sinh chịu rất nhiều áp lực trước kỳ thi."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "intense pressure",
+       "vi": "áp lực nặng nề"
+      },
+      {
+       "phrase": "under pressure to do sth",
+       "vi": "chịu áp lực phải làm gì"
+      }
+     ],
+     "synonyms": [
+      "stress",
+      "strain"
+     ],
+     "antonyms": [],
+     "family": [
+      "press (v)",
+      "pressurise (v)"
+     ]
+    },
+    {
+     "word": "academically",
+     "ipa": "/ˌæk.əˈdem.ɪ.kli/",
+     "pos": "adv",
+     "meaning": "về mặt học tập",
+     "example": "Furthermore, not being placed under intense pressure to succeed academically allowed them to enjoy a more carefree youth.",
+     "example_vi": "Hơn nữa, việc không bị đặt dưới áp lực nặng nề phải học giỏi giúp các em tận hưởng một tuổi trẻ vô tư hơn.",
+     "img": "🎓",
+     "level": "B2",
+     "posVi": "Trạng từ",
+     "usage": "Trạng từ của 'academic', bổ nghĩa cho động từ.",
+     "ieltsUse": "Rất hợp với Task 2 chủ đề giáo dục, áp lực thi cử.",
+     "pitfall": "Đuôi '-ically': academic → academically (KHÔNG viết 'academicly' ✗).",
+     "examples": [
+      {
+       "en": "Furthermore, not being placed under intense pressure to succeed academically allowed them to enjoy a more carefree youth.",
+       "vi": "Hơn nữa, việc không bị đặt dưới áp lực nặng nề phải học giỏi giúp các em tận hưởng một tuổi trẻ vô tư hơn."
+      },
+      {
+       "en": "He is good at sports but weak academically.",
+       "vi": "Cậu ấy giỏi thể thao nhưng học kém."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "succeed academically",
+       "vi": "học giỏi, thành công trong học tập"
+      },
+      {
+       "phrase": "academically gifted",
+       "vi": "có năng khiếu học tập"
+      }
+     ],
+     "synonyms": [],
+     "antonyms": [],
+     "family": [
+      "academic (adj)",
+      "academy (n)"
+     ]
+    },
+    {
+     "word": "carefree",
+     "ipa": "/ˈkeə.friː/",
+     "pos": "adj",
+     "meaning": "vô tư, không lo nghĩ",
+     "example": "Furthermore, not being placed under intense pressure to succeed academically allowed them to enjoy a more carefree youth.",
+     "example_vi": "Hơn nữa, việc không bị đặt dưới áp lực nặng nề phải học giỏi giúp các em tận hưởng một tuổi trẻ vô tư hơn.",
+     "img": "🎈",
+     "level": "B2",
+     "posVi": "Tính từ",
+     "usage": "Ghép từ 'care' (lo lắng) + 'free' (không có): không có lo âu.",
+     "ieltsUse": "Rất tự nhiên khi viết về tuổi thơ, quá khứ.",
+     "pitfall": "Khác 'careless' (bất cẩn, mang nghĩa xấu).",
+     "examples": [
+      {
+       "en": "Furthermore, not being placed under intense pressure to succeed academically allowed them to enjoy a more carefree youth.",
+       "vi": "Hơn nữa, việc không bị đặt dưới áp lực nặng nề phải học giỏi giúp các em tận hưởng một tuổi trẻ vô tư hơn."
+      },
+      {
+       "en": "I miss the carefree days of my childhood.",
+       "vi": "Tôi nhớ những ngày vô tư thời thơ ấu."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "a carefree youth/childhood",
+       "vi": "tuổi trẻ/tuổi thơ vô tư"
+      }
+     ],
+     "synonyms": [
+      "untroubled",
+      "relaxed"
+     ],
+     "antonyms": [],
+     "family": []
+    },
+    {
+     "word": "youth",
+     "ipa": "/juːθ/",
+     "pos": "n",
+     "meaning": "tuổi trẻ; giới trẻ",
+     "example": "Furthermore, not being placed under intense pressure to succeed academically allowed them to enjoy a more carefree youth.",
+     "example_vi": "Hơn nữa, việc không bị đặt dưới áp lực nặng nề phải học giỏi giúp các em tận hưởng một tuổi trẻ vô tư hơn.",
+     "img": "🧒",
+     "level": "B1",
+     "posVi": "Danh từ",
+     "usage": "Có 2 nghĩa: (1) quãng đời tuổi trẻ, (2) giới trẻ nói chung (the youth).",
+     "ieltsUse": "Dùng thay 'young people' để tránh lặp từ trong Task 2.",
+     "pitfall": "Phát âm /juːθ/, đầu lưỡi đặt giữa 2 hàm răng ở âm cuối.",
+     "examples": [
+      {
+       "en": "Furthermore, not being placed under intense pressure to succeed academically allowed them to enjoy a more carefree youth.",
+       "vi": "Hơn nữa, việc không bị đặt dưới áp lực nặng nề phải học giỏi giúp các em tận hưởng một tuổi trẻ vô tư hơn."
+      },
+      {
+       "en": "In his youth, he loved playing football.",
+       "vi": "Thời trẻ, anh ấy rất thích đá bóng."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "a carefree youth",
+       "vi": "tuổi trẻ vô tư"
+      },
+      {
+       "phrase": "today's youth",
+       "vi": "giới trẻ ngày nay"
+      }
+     ],
+     "synonyms": [
+      "adolescence",
+      "young people"
+     ],
+     "antonyms": [],
+     "family": [
+      "young (adj)",
+      "youthful (adj)"
+     ]
+    },
+    {
+     "word": "coupled with",
+     "ipa": "/ˈkʌp.əld wɪð/",
+     "pos": "phrase",
+     "meaning": "cùng với, thêm vào đó",
+     "example": "Coupled with this, spending more quality time with family members instead of babysitters fostered stronger emotional bonds and a deeper sense of belonging.",
+     "example_vi": "Cùng với đó, dành nhiều thời gian chất lượng bên người thân thay vì người trông trẻ đã nuôi dưỡng sự gắn bó tình cảm bền chặt hơn và cảm giác thuộc về sâu sắc hơn.",
+     "img": "🔗",
+     "level": "B2",
+     "posVi": "Cụm từ nối",
+     "usage": "Dùng để thêm một yếu tố đi cùng yếu tố đã nhắc.",
+     "ieltsUse": "Từ nối 'lạ' giúp bài viết đa dạng, tăng điểm Cohesion.",
+     "pitfall": "Luôn có 'with' phía sau: coupled with (KHÔNG viết 'coupled to').",
+     "examples": [
+      {
+       "en": "Coupled with this, spending more quality time with family members instead of babysitters fostered stronger emotional bonds and a deeper sense of belonging.",
+       "vi": "Cùng với đó, dành nhiều thời gian chất lượng bên người thân thay vì người trông trẻ đã nuôi dưỡng sự gắn bó tình cảm bền chặt hơn và cảm giác thuộc về sâu sắc hơn."
+      },
+      {
+       "en": "Low wages, coupled with high rents, make city life hard.",
+       "vi": "Lương thấp, cộng với giá thuê nhà cao, khiến cuộc sống thành phố vất vả."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "Coupled with this, ...",
+       "vi": "Thêm vào đó, ..."
+      },
+      {
+       "phrase": "A, coupled with B",
+       "vi": "A cùng với B"
+      }
+     ],
+     "synonyms": [
+      "together with",
+      "along with"
+     ],
+     "antonyms": [],
+     "family": [
+      "couple (n/v)"
+     ]
+    },
+    {
+     "word": "quality time",
+     "ipa": "/ˈkwɒl.ə.ti taɪm/",
+     "pos": "n phrase",
+     "meaning": "thời gian chất lượng (dành trọn vẹn cho người thân)",
+     "example": "Coupled with this, spending more quality time with family members instead of babysitters fostered stronger emotional bonds and a deeper sense of belonging.",
+     "example_vi": "Cùng với đó, dành nhiều thời gian chất lượng bên người thân thay vì người trông trẻ đã nuôi dưỡng sự gắn bó tình cảm bền chặt hơn và cảm giác thuộc về sâu sắc hơn.",
+     "img": "⏳",
+     "level": "B1",
+     "posVi": "Cụm danh từ",
+     "usage": "Thời gian thật sự ở bên nhau, quan tâm nhau, không bị phân tâm.",
+     "ieltsUse": "Collocation 'ăn điểm' khi viết về gia đình, công việc bận rộn.",
+     "pitfall": "Không thêm 'a' hay 's': spend quality time (KHÔNG viết 'a quality time').",
+     "examples": [
+      {
+       "en": "Coupled with this, spending more quality time with family members instead of babysitters fostered stronger emotional bonds and a deeper sense of belonging.",
+       "vi": "Cùng với đó, dành nhiều thời gian chất lượng bên người thân thay vì người trông trẻ đã nuôi dưỡng sự gắn bó tình cảm bền chặt hơn và cảm giác thuộc về sâu sắc hơn."
+      },
+      {
+       "en": "Parents should spend quality time with their kids every day.",
+       "vi": "Bố mẹ nên dành thời gian chất lượng cho con mỗi ngày."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "spend quality time with sb",
+       "vi": "dành thời gian chất lượng cho ai"
+      }
+     ],
+     "synonyms": [
+      "family time"
+     ],
+     "antonyms": [],
+     "family": []
+    },
+    {
+     "word": "babysitter",
+     "ipa": "/ˈbeɪ.biˌsɪt.ər/",
+     "pos": "n",
+     "meaning": "người trông trẻ",
+     "example": "Coupled with this, spending more quality time with family members instead of babysitters fostered stronger emotional bonds and a deeper sense of belonging.",
+     "example_vi": "Cùng với đó, dành nhiều thời gian chất lượng bên người thân thay vì người trông trẻ đã nuôi dưỡng sự gắn bó tình cảm bền chặt hơn và cảm giác thuộc về sâu sắc hơn.",
+     "img": "🍼",
+     "level": "B1",
+     "posVi": "Danh từ đếm được",
+     "usage": "Người được trả tiền để trông trẻ khi bố mẹ vắng nhà.",
+     "ieltsUse": "Dùng trong Task 2 về gia đình, phụ nữ đi làm, nuôi dạy con.",
+     "pitfall": "Viết liền 1 từ: babysitter.",
+     "examples": [
+      {
+       "en": "Coupled with this, spending more quality time with family members instead of babysitters fostered stronger emotional bonds and a deeper sense of belonging.",
+       "vi": "Cùng với đó, dành nhiều thời gian chất lượng bên người thân thay vì người trông trẻ đã nuôi dưỡng sự gắn bó tình cảm bền chặt hơn và cảm giác thuộc về sâu sắc hơn."
+      },
+      {
+       "en": "We hired a babysitter for Saturday night.",
+       "vi": "Chúng tôi thuê người trông trẻ cho tối thứ Bảy."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "hire a babysitter",
+       "vi": "thuê người trông trẻ"
+      }
+     ],
+     "synonyms": [
+      "childminder",
+      "nanny"
+     ],
+     "antonyms": [],
+     "family": [
+      "babysit (v)"
+     ]
+    },
+    {
+     "word": "foster",
+     "ipa": "/ˈfɒs.tər/",
+     "pos": "v",
+     "meaning": "nuôi dưỡng, thúc đẩy (một tình cảm, mối quan hệ)",
+     "example": "Coupled with this, spending more quality time with family members instead of babysitters fostered stronger emotional bonds and a deeper sense of belonging.",
+     "example_vi": "Cùng với đó, dành nhiều thời gian chất lượng bên người thân thay vì người trông trẻ đã nuôi dưỡng sự gắn bó tình cảm bền chặt hơn và cảm giác thuộc về sâu sắc hơn.",
+     "img": "🤝",
+     "level": "B2",
+     "posVi": "Động từ",
+     "usage": "Làm cho một điều tốt (tình cảm, kỹ năng) phát triển dần.",
+     "ieltsUse": "Động từ band cao, thay cho 'help develop'.",
+     "pitfall": "Trong 'foster parents/child' nghĩa là 'nuôi' (không phải ruột thịt), khác nghĩa động từ trong bài.",
+     "examples": [
+      {
+       "en": "Coupled with this, spending more quality time with family members instead of babysitters fostered stronger emotional bonds and a deeper sense of belonging.",
+       "vi": "Cùng với đó, dành nhiều thời gian chất lượng bên người thân thay vì người trông trẻ đã nuôi dưỡng sự gắn bó tình cảm bền chặt hơn và cảm giác thuộc về sâu sắc hơn."
+      },
+      {
+       "en": "Team sports foster friendship among students.",
+       "vi": "Thể thao đồng đội thúc đẩy tình bạn giữa học sinh."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "foster strong bonds",
+       "vi": "nuôi dưỡng sự gắn bó"
+      },
+      {
+       "phrase": "foster a sense of",
+       "vi": "nuôi dưỡng cảm giác"
+      }
+     ],
+     "synonyms": [
+      "encourage",
+      "promote",
+      "develop"
+     ],
+     "antonyms": [],
+     "family": [
+      "foster parents (n)"
+     ]
+    },
+    {
+     "word": "bond",
+     "ipa": "/bɒnd/",
+     "pos": "n",
+     "meaning": "sự gắn bó, mối liên kết",
+     "example": "Coupled with this, spending more quality time with family members instead of babysitters fostered stronger emotional bonds and a deeper sense of belonging.",
+     "example_vi": "Cùng với đó, dành nhiều thời gian chất lượng bên người thân thay vì người trông trẻ đã nuôi dưỡng sự gắn bó tình cảm bền chặt hơn và cảm giác thuộc về sâu sắc hơn.",
+     "img": "💞",
+     "level": "B2",
+     "posVi": "Danh từ đếm được",
+     "usage": "Mối liên kết tình cảm giữa người với người.",
+     "ieltsUse": "Hay dùng trong bài về gia đình, bạn bè, đồng nghiệp.",
+     "pitfall": "Đừng nhầm với 'band' (ban nhạc / mức điểm).",
+     "examples": [
+      {
+       "en": "Coupled with this, spending more quality time with family members instead of babysitters fostered stronger emotional bonds and a deeper sense of belonging.",
+       "vi": "Cùng với đó, dành nhiều thời gian chất lượng bên người thân thay vì người trông trẻ đã nuôi dưỡng sự gắn bó tình cảm bền chặt hơn và cảm giác thuộc về sâu sắc hơn."
+      },
+      {
+       "en": "There is a strong bond between the two sisters.",
+       "vi": "Hai chị em có sự gắn bó rất bền chặt."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "emotional bonds",
+       "vi": "sự gắn bó tình cảm"
+      },
+      {
+       "phrase": "a strong bond between A and B",
+       "vi": "sự gắn kết bền chặt giữa A và B"
+      }
+     ],
+     "synonyms": [
+      "connection",
+      "tie",
+      "relationship"
+     ],
+     "antonyms": [],
+     "family": [
+      "bond (v)",
+      "bonding (n)"
+     ]
+    },
+    {
+     "word": "sense of belonging",
+     "ipa": "/sens əv bɪˈlɒŋ.ɪŋ/",
+     "pos": "n phrase",
+     "meaning": "cảm giác thuộc về, được gắn bó với một nhóm",
+     "example": "Coupled with this, spending more quality time with family members instead of babysitters fostered stronger emotional bonds and a deeper sense of belonging.",
+     "example_vi": "Cùng với đó, dành nhiều thời gian chất lượng bên người thân thay vì người trông trẻ đã nuôi dưỡng sự gắn bó tình cảm bền chặt hơn và cảm giác thuộc về sâu sắc hơn.",
+     "img": "🏠",
+     "level": "B2",
+     "posVi": "Cụm danh từ",
+     "usage": "Cảm thấy mình là một phần của gia đình, cộng đồng.",
+     "ieltsUse": "Cụm 'ăn điểm' cho chủ đề gia đình, cộng đồng, di cư.",
+     "pitfall": "'Belongings' (số nhiều) là đồ đạc cá nhân, khác hẳn nghĩa.",
+     "examples": [
+      {
+       "en": "Coupled with this, spending more quality time with family members instead of babysitters fostered stronger emotional bonds and a deeper sense of belonging.",
+       "vi": "Cùng với đó, dành nhiều thời gian chất lượng bên người thân thay vì người trông trẻ đã nuôi dưỡng sự gắn bó tình cảm bền chặt hơn và cảm giác thuộc về sâu sắc hơn."
+      },
+      {
+       "en": "Joining a club gave her a sense of belonging.",
+       "vi": "Tham gia câu lạc bộ cho cô ấy cảm giác được thuộc về một nơi."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "a deeper sense of belonging",
+       "vi": "cảm giác thuộc về sâu sắc hơn"
+      },
+      {
+       "phrase": "a sense of + N",
+       "vi": "cảm giác về ..."
+      }
+     ],
+     "synonyms": [
+      "connectedness"
+     ],
+     "antonyms": [],
+     "family": [
+      "belong (v)",
+      "belongings (n)"
+     ]
+    },
+    {
+     "word": "on the other hand",
+     "ipa": "/ɒn ðə ˈʌð.ə hænd/",
+     "pos": "phrase",
+     "meaning": "mặt khác (nêu ý trái ngược)",
+     "example": "On the other hand, growing up in the past also presented several notable drawbacks, primarily regarding safety and access to information.",
+     "example_vi": "Mặt khác, lớn lên ngày xưa cũng có vài bất lợi đáng kể, chủ yếu liên quan đến sự an toàn và khả năng tiếp cận thông tin.",
+     "img": "⚖️",
+     "level": "A2",
+     "posVi": "Cụm từ nối",
+     "usage": "Mở ra mặt ngược lại so với ý trước.",
+     "ieltsUse": "Mở đầu đoạn Body 2 trong dạng Advantages & Disadvantages.",
+     "pitfall": "Không dùng 'In the other hand' ✗; phải là 'On'.",
+     "examples": [
+      {
+       "en": "On the other hand, growing up in the past also presented several notable drawbacks, primarily regarding safety and access to information.",
+       "vi": "Mặt khác, lớn lên ngày xưa cũng có vài bất lợi đáng kể, chủ yếu liên quan đến sự an toàn và khả năng tiếp cận thông tin."
+      },
+      {
+       "en": "City life is exciting. On the other hand, it is expensive.",
+       "vi": "Sống ở thành phố thú vị. Mặt khác, nó đắt đỏ."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "On the other hand, + mệnh đề",
+       "vi": "đứng đầu đoạn/câu, sau có dấu phẩy"
+      }
+     ],
+     "synonyms": [
+      "however",
+      "in contrast"
+     ],
+     "antonyms": [],
+     "family": []
+    },
+    {
+     "word": "notable",
+     "ipa": "/ˈnəʊ.tə.bəl/",
+     "pos": "adj",
+     "meaning": "đáng chú ý, đáng kể",
+     "example": "On the other hand, growing up in the past also presented several notable drawbacks, primarily regarding safety and access to information.",
+     "example_vi": "Mặt khác, lớn lên ngày xưa cũng có vài bất lợi đáng kể, chủ yếu liên quan đến sự an toàn và khả năng tiếp cận thông tin.",
+     "img": "📌",
+     "level": "B2",
+     "posVi": "Tính từ",
+     "usage": "Đủ quan trọng để được chú ý.",
+     "ieltsUse": "Dùng được cả Task 1 (a notable increase) và Task 2.",
+     "pitfall": "Khác 'noticeable' (dễ thấy bằng mắt).",
+     "examples": [
+      {
+       "en": "On the other hand, growing up in the past also presented several notable drawbacks, primarily regarding safety and access to information.",
+       "vi": "Mặt khác, lớn lên ngày xưa cũng có vài bất lợi đáng kể, chủ yếu liên quan đến sự an toàn và khả năng tiếp cận thông tin."
+      },
+      {
+       "en": "There has been a notable rise in prices this year.",
+       "vi": "Giá cả đã tăng đáng kể trong năm nay."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "notable drawbacks",
+       "vi": "bất lợi đáng kể"
+      },
+      {
+       "phrase": "a notable exception",
+       "vi": "ngoại lệ đáng chú ý"
+      }
+     ],
+     "synonyms": [
+      "significant",
+      "remarkable"
+     ],
+     "antonyms": [],
+     "family": [
+      "notably (adv)",
+      "note (v)"
+     ]
+    },
+    {
+     "word": "primarily",
+     "ipa": "/praɪˈmer.əl.i/",
+     "pos": "adv",
+     "meaning": "chủ yếu, trước hết",
+     "example": "On the other hand, growing up in the past also presented several notable drawbacks, primarily regarding safety and access to information.",
+     "example_vi": "Mặt khác, lớn lên ngày xưa cũng có vài bất lợi đáng kể, chủ yếu liên quan đến sự an toàn và khả năng tiếp cận thông tin.",
+     "img": "🥇",
+     "level": "B2",
+     "posVi": "Trạng từ",
+     "usage": "Đồng nghĩa 'mainly', nghe trang trọng hơn.",
+     "ieltsUse": "Thay 'mainly' để tránh lặp từ trong cùng một bài.",
+     "pitfall": "Trọng âm: pri-MER-i-ly (Mỹ) hoặc PRAI-mə-rə-li (Anh).",
+     "examples": [
+      {
+       "en": "On the other hand, growing up in the past also presented several notable drawbacks, primarily regarding safety and access to information.",
+       "vi": "Mặt khác, lớn lên ngày xưa cũng có vài bất lợi đáng kể, chủ yếu liên quan đến sự an toàn và khả năng tiếp cận thông tin."
+      },
+      {
+       "en": "The course is primarily for beginners.",
+       "vi": "Khóa học chủ yếu dành cho người mới bắt đầu."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "primarily regarding/because of",
+       "vi": "chủ yếu liên quan đến/vì"
+      }
+     ],
+     "synonyms": [
+      "mainly",
+      "mostly",
+      "chiefly"
+     ],
+     "antonyms": [],
+     "family": [
+      "primary (adj)"
+     ]
+    },
+    {
+     "word": "regarding",
+     "ipa": "/rɪˈɡɑː.dɪŋ/",
+     "pos": "prep",
+     "meaning": "về, liên quan đến",
+     "example": "On the other hand, growing up in the past also presented several notable drawbacks, primarily regarding safety and access to information.",
+     "example_vi": "Mặt khác, lớn lên ngày xưa cũng có vài bất lợi đáng kể, chủ yếu liên quan đến sự an toàn và khả năng tiếp cận thông tin.",
+     "img": "📎",
+     "level": "B2",
+     "posVi": "Giới từ",
+     "usage": "Giới từ trang trọng hơn 'about'.",
+     "ieltsUse": "Dùng tốt trong Task 2 và thư (General Training).",
+     "pitfall": "Sau 'regarding' là danh từ/V-ing, KHÔNG thêm 'to' (regarding to ✗).",
+     "examples": [
+      {
+       "en": "On the other hand, growing up in the past also presented several notable drawbacks, primarily regarding safety and access to information.",
+       "vi": "Mặt khác, lớn lên ngày xưa cũng có vài bất lợi đáng kể, chủ yếu liên quan đến sự an toàn và khả năng tiếp cận thông tin."
+      },
+      {
+       "en": "I have a question regarding the homework.",
+       "vi": "Tôi có một câu hỏi về bài tập về nhà."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "regarding + N",
+       "vi": "liên quan đến cái gì"
+      }
+     ],
+     "synonyms": [
+      "about",
+      "concerning",
+      "with regard to"
+     ],
+     "antonyms": [],
+     "family": [
+      "regard (v/n)"
+     ]
+    },
+    {
+     "word": "access to",
+     "ipa": "/ˈæk.ses tuː/",
+     "pos": "n phrase",
+     "meaning": "khả năng tiếp cận, sử dụng (cái gì)",
+     "example": "On the other hand, growing up in the past also presented several notable drawbacks, primarily regarding safety and access to information.",
+     "example_vi": "Mặt khác, lớn lên ngày xưa cũng có vài bất lợi đáng kể, chủ yếu liên quan đến sự an toàn và khả năng tiếp cận thông tin.",
+     "img": "🔑",
+     "level": "B1",
+     "posVi": "Danh từ + giới từ",
+     "usage": "Danh từ 'access' luôn đi với 'to'. Khi là động từ thì không có 'to': access the Internet.",
+     "ieltsUse": "Chủ đề công nghệ, giáo dục, y tế: access to education/healthcare.",
+     "pitfall": "Động từ: access information (KHÔNG viết 'access to information' sau động từ).",
+     "examples": [
+      {
+       "en": "On the other hand, growing up in the past also presented several notable drawbacks, primarily regarding safety and access to information.",
+       "vi": "Mặt khác, lớn lên ngày xưa cũng có vài bất lợi đáng kể, chủ yếu liên quan đến sự an toàn và khả năng tiếp cận thông tin."
+      },
+      {
+       "en": "Many villages still have no access to clean water.",
+       "vi": "Nhiều làng vẫn chưa có nước sạch để dùng."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "access to information",
+       "vi": "tiếp cận thông tin"
+      },
+      {
+       "phrase": "have/gain access to",
+       "vi": "có/được quyền tiếp cận"
+      }
+     ],
+     "synonyms": [
+      "entry",
+      "availability"
+     ],
+     "antonyms": [],
+     "family": [
+      "accessible (adj)",
+      "access (v)"
+     ]
+    },
+    {
+     "word": "lack",
+     "ipa": "/læk/",
+     "pos": "v/n",
+     "meaning": "thiếu; sự thiếu",
+     "example": "Lacking modern technology such as televisions, computers, or mobile phones severely limited children's ability to explore the wider world and access diverse educational resources.",
+     "example_vi": "Việc thiếu công nghệ hiện đại như tivi, máy tính hay điện thoại di động đã hạn chế nghiêm trọng khả năng khám phá thế giới rộng lớn và tiếp cận nguồn tài liệu học tập đa dạng của trẻ.",
+     "img": "🚫",
+     "level": "B1",
+     "posVi": "Động từ / Danh từ",
+     "usage": "Động từ 'lack' đi thẳng với danh từ, không có 'of'. Danh từ 'a/the lack of'.",
+     "ieltsUse": "Rất hay dùng để nêu nhược điểm: the lack of facilities/time/money.",
+     "pitfall": "Động từ: They lack money (KHÔNG viết 'lack of money' sau chủ ngữ).",
+     "examples": [
+      {
+       "en": "Lacking modern technology such as televisions, computers, or mobile phones severely limited children's ability to explore the wider world and access diverse educational resources.",
+       "vi": "Việc thiếu công nghệ hiện đại như tivi, máy tính hay điện thoại di động đã hạn chế nghiêm trọng khả năng khám phá thế giới rộng lớn và tiếp cận nguồn tài liệu học tập đa dạng của trẻ."
+      },
+      {
+       "en": "The project failed because of a lack of money.",
+       "vi": "Dự án thất bại vì thiếu tiền."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "the lack of + N",
+       "vi": "sự thiếu ..."
+      },
+      {
+       "phrase": "lack + N (động từ)",
+       "vi": "thiếu cái gì"
+      }
+     ],
+     "synonyms": [
+      "shortage",
+      "absence"
+     ],
+     "antonyms": [],
+     "family": [
+      "lacking (adj)"
+     ]
+    },
+    {
+     "word": "severely",
+     "ipa": "/sɪˈvɪə.li/",
+     "pos": "adv",
+     "meaning": "một cách nghiêm trọng",
+     "example": "Lacking modern technology such as televisions, computers, or mobile phones severely limited children's ability to explore the wider world and access diverse educational resources.",
+     "example_vi": "Việc thiếu công nghệ hiện đại như tivi, máy tính hay điện thoại di động đã hạn chế nghiêm trọng khả năng khám phá thế giới rộng lớn và tiếp cận nguồn tài liệu học tập đa dạng của trẻ.",
+     "img": "❗",
+     "level": "B2",
+     "posVi": "Trạng từ",
+     "usage": "Nhấn mạnh mức độ xấu của một tác động.",
+     "ieltsUse": "Collocation hay: severely limit/affect/damage.",
+     "pitfall": "Chỉ dùng cho tác động xấu, không dùng với điều tốt.",
+     "examples": [
+      {
+       "en": "Lacking modern technology such as televisions, computers, or mobile phones severely limited children's ability to explore the wider world and access diverse educational resources.",
+       "vi": "Việc thiếu công nghệ hiện đại như tivi, máy tính hay điện thoại di động đã hạn chế nghiêm trọng khả năng khám phá thế giới rộng lớn và tiếp cận nguồn tài liệu học tập đa dạng của trẻ."
+      },
+      {
+       "en": "The storm severely damaged the roof.",
+       "vi": "Cơn bão làm hỏng mái nhà nghiêm trọng."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "severely limit",
+       "vi": "hạn chế nghiêm trọng"
+      },
+      {
+       "phrase": "severely damaged",
+       "vi": "hư hỏng nặng"
+      }
+     ],
+     "synonyms": [
+      "seriously",
+      "badly"
+     ],
+     "antonyms": [],
+     "family": [
+      "severe (adj)",
+      "severity (n)"
+     ]
+    },
+    {
+     "word": "explore",
+     "ipa": "/ɪkˈsplɔːr/",
+     "pos": "v",
+     "meaning": "khám phá, tìm hiểu",
+     "example": "Lacking modern technology such as televisions, computers, or mobile phones severely limited children's ability to explore the wider world and access diverse educational resources.",
+     "example_vi": "Việc thiếu công nghệ hiện đại như tivi, máy tính hay điện thoại di động đã hạn chế nghiêm trọng khả năng khám phá thế giới rộng lớn và tiếp cận nguồn tài liệu học tập đa dạng của trẻ.",
+     "img": "🧭",
+     "level": "B1",
+     "posVi": "Động từ",
+     "usage": "Đi xem, tìm hiểu một nơi/điều mới.",
+     "ieltsUse": "Hay gặp ở chủ đề du lịch, giáo dục, trẻ em.",
+     "pitfall": "Động từ đi thẳng với tân ngữ: explore the city (KHÔNG có 'about').",
+     "examples": [
+      {
+       "en": "Lacking modern technology such as televisions, computers, or mobile phones severely limited children's ability to explore the wider world and access diverse educational resources.",
+       "vi": "Việc thiếu công nghệ hiện đại như tivi, máy tính hay điện thoại di động đã hạn chế nghiêm trọng khả năng khám phá thế giới rộng lớn và tiếp cận nguồn tài liệu học tập đa dạng của trẻ."
+      },
+      {
+       "en": "We spent the day exploring the old town.",
+       "vi": "Chúng tôi dành cả ngày khám phá phố cổ."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "explore the world",
+       "vi": "khám phá thế giới"
+      },
+      {
+       "phrase": "explore new ideas",
+       "vi": "tìm hiểu ý tưởng mới"
+      }
+     ],
+     "synonyms": [
+      "discover",
+      "investigate"
+     ],
+     "antonyms": [],
+     "family": [
+      "exploration (n)",
+      "explorer (n)"
+     ]
+    },
+    {
+     "word": "resource",
+     "ipa": "/rɪˈzɔːs/",
+     "pos": "n",
+     "meaning": "nguồn tài liệu, nguồn lực",
+     "example": "Lacking modern technology such as televisions, computers, or mobile phones severely limited children's ability to explore the wider world and access diverse educational resources.",
+     "example_vi": "Việc thiếu công nghệ hiện đại như tivi, máy tính hay điện thoại di động đã hạn chế nghiêm trọng khả năng khám phá thế giới rộng lớn và tiếp cận nguồn tài liệu học tập đa dạng của trẻ.",
+     "img": "📚",
+     "level": "B1",
+     "posVi": "Danh từ đếm được",
+     "usage": "Thứ có thể dùng để học, làm việc hoặc sản xuất.",
+     "ieltsUse": "Rất hay gặp: educational resources, natural resources (môi trường).",
+     "pitfall": "Thường dùng số nhiều 'resources' khi nói chung.",
+     "examples": [
+      {
+       "en": "Lacking modern technology such as televisions, computers, or mobile phones severely limited children's ability to explore the wider world and access diverse educational resources.",
+       "vi": "Việc thiếu công nghệ hiện đại như tivi, máy tính hay điện thoại di động đã hạn chế nghiêm trọng khả năng khám phá thế giới rộng lớn và tiếp cận nguồn tài liệu học tập đa dạng của trẻ."
+      },
+      {
+       "en": "The library offers many free online resources.",
+       "vi": "Thư viện có nhiều tài liệu trực tuyến miễn phí."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "educational resources",
+       "vi": "tài liệu, nguồn học tập"
+      },
+      {
+       "phrase": "natural resources",
+       "vi": "tài nguyên thiên nhiên"
+      }
+     ],
+     "synonyms": [
+      "material",
+      "supply"
+     ],
+     "antonyms": [],
+     "family": [
+      "resourceful (adj)"
+     ]
+    },
+    {
+     "word": "consequently",
+     "ipa": "/ˈkɒn.sɪ.kwənt.li/",
+     "pos": "adv",
+     "meaning": "do đó, vì vậy",
+     "example": "Consequently, it was much harder for them to broaden their horizons or acquire new skills compared to today's youth.",
+     "example_vi": "Do đó, các em khó mở mang tầm nhìn hay học thêm kỹ năng mới hơn nhiều so với giới trẻ ngày nay.",
+     "img": "➡️",
+     "level": "B2",
+     "posVi": "Trạng từ (từ nối)",
+     "usage": "Nêu kết quả của ý trước; trang trọng hơn 'so'.",
+     "ieltsUse": "Từ nối chỉ kết quả, dùng xen với 'As a result'.",
+     "pitfall": "Không dùng để nối 2 mệnh đề bằng dấu phẩy đơn; dùng dấu chấm hoặc chấm phẩy trước nó.",
+     "examples": [
+      {
+       "en": "Consequently, it was much harder for them to broaden their horizons or acquire new skills compared to today's youth.",
+       "vi": "Do đó, các em khó mở mang tầm nhìn hay học thêm kỹ năng mới hơn nhiều so với giới trẻ ngày nay."
+      },
+      {
+       "en": "He missed the bus and consequently arrived late.",
+       "vi": "Anh ấy lỡ xe buýt, vì vậy đến muộn."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "Consequently, + mệnh đề",
+       "vi": "đứng đầu câu, sau có dấu phẩy"
+      }
+     ],
+     "synonyms": [
+      "as a result",
+      "therefore"
+     ],
+     "antonyms": [],
+     "family": [
+      "consequence (n)",
+      "consequent (adj)"
+     ]
+    },
+    {
+     "word": "broaden",
+     "ipa": "/ˈbrɔː.dən/",
+     "pos": "v",
+     "meaning": "mở rộng",
+     "example": "Consequently, it was much harder for them to broaden their horizons or acquire new skills compared to today's youth.",
+     "example_vi": "Do đó, các em khó mở mang tầm nhìn hay học thêm kỹ năng mới hơn nhiều so với giới trẻ ngày nay.",
+     "img": "🌍",
+     "level": "B2",
+     "posVi": "Động từ",
+     "usage": "Làm cho rộng hơn (thường là hiểu biết, kinh nghiệm).",
+     "ieltsUse": "Cụm 'broaden one's horizons' là collocation band cao cho chủ đề du lịch, giáo dục.",
+     "pitfall": "'Horizons' luôn ở số nhiều trong cụm này.",
+     "examples": [
+      {
+       "en": "Consequently, it was much harder for them to broaden their horizons or acquire new skills compared to today's youth.",
+       "vi": "Do đó, các em khó mở mang tầm nhìn hay học thêm kỹ năng mới hơn nhiều so với giới trẻ ngày nay."
+      },
+      {
+       "en": "Travelling abroad can broaden your horizons.",
+       "vi": "Đi du lịch nước ngoài có thể mở mang tầm nhìn của bạn."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "broaden your/their horizons",
+       "vi": "mở mang tầm nhìn, hiểu biết"
+      },
+      {
+       "phrase": "broaden knowledge",
+       "vi": "mở rộng kiến thức"
+      }
+     ],
+     "synonyms": [
+      "widen",
+      "expand"
+     ],
+     "antonyms": [],
+     "family": [
+      "broad (adj)",
+      "breadth (n)"
+     ]
+    },
+    {
+     "word": "acquire",
+     "ipa": "/əˈkwaɪər/",
+     "pos": "v",
+     "meaning": "đạt được, học được (kỹ năng, kiến thức)",
+     "example": "Consequently, it was much harder for them to broaden their horizons or acquire new skills compared to today's youth.",
+     "example_vi": "Do đó, các em khó mở mang tầm nhìn hay học thêm kỹ năng mới hơn nhiều so với giới trẻ ngày nay.",
+     "img": "🧠",
+     "level": "B2",
+     "posVi": "Động từ",
+     "usage": "Có được qua quá trình học hoặc nỗ lực; trang trọng hơn 'get'.",
+     "ieltsUse": "Thay 'learn/get' để nâng điểm Lexical Resource.",
+     "pitfall": "Chính tả: ac-quire (có 'c' trước 'q').",
+     "examples": [
+      {
+       "en": "Consequently, it was much harder for them to broaden their horizons or acquire new skills compared to today's youth.",
+       "vi": "Do đó, các em khó mở mang tầm nhìn hay học thêm kỹ năng mới hơn nhiều so với giới trẻ ngày nay."
+      },
+      {
+       "en": "Children acquire language very quickly.",
+       "vi": "Trẻ em học ngôn ngữ rất nhanh."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "acquire new skills",
+       "vi": "học được kỹ năng mới"
+      },
+      {
+       "phrase": "acquire knowledge",
+       "vi": "tiếp thu kiến thức"
+      }
+     ],
+     "synonyms": [
+      "gain",
+      "obtain",
+      "learn"
+     ],
+     "antonyms": [],
+     "family": [
+      "acquisition (n)"
+     ]
+    },
+    {
+     "word": "engage (in)",
+     "ipa": "/ɪnˈɡeɪdʒ/",
+     "pos": "v",
+     "meaning": "tham gia (vào hoạt động)",
+     "example": "In addition, engaging in unsupervised and risky pastimes, such as climbing tall trees or swimming in rivers, frequently exposed them to serious accidents and injuries.",
+     "example_vi": "Ngoài ra, tham gia những trò chơi mạo hiểm không có người lớn trông chừng, như trèo cây cao hay bơi sông, thường khiến các em gặp tai nạn và chấn thương nghiêm trọng.",
+     "img": "🎯",
+     "level": "B2",
+     "posVi": "Động từ",
+     "usage": "Luôn đi với 'in' khi nghĩa là tham gia.",
+     "ieltsUse": "Thay 'take part in' cho trang trọng hơn.",
+     "pitfall": "Sau 'engage in' là danh từ hoặc V-ing (engage in climbing).",
+     "examples": [
+      {
+       "en": "In addition, engaging in unsupervised and risky pastimes, such as climbing tall trees or swimming in rivers, frequently exposed them to serious accidents and injuries.",
+       "vi": "Ngoài ra, tham gia những trò chơi mạo hiểm không có người lớn trông chừng, như trèo cây cao hay bơi sông, thường khiến các em gặp tai nạn và chấn thương nghiêm trọng."
+      },
+      {
+       "en": "More young people now engage in online activities.",
+       "vi": "Ngày nay nhiều người trẻ tham gia các hoạt động trực tuyến."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "engage in + N/V-ing",
+       "vi": "tham gia vào việc gì"
+      }
+     ],
+     "synonyms": [
+      "take part in",
+      "participate in"
+     ],
+     "antonyms": [],
+     "family": [
+      "engagement (n)",
+      "engaged (adj)"
+     ]
+    },
+    {
+     "word": "unsupervised",
+     "ipa": "/ʌnˈsuː.pə.vaɪzd/",
+     "pos": "adj",
+     "meaning": "không có người giám sát, trông chừng",
+     "example": "In addition, engaging in unsupervised and risky pastimes, such as climbing tall trees or swimming in rivers, frequently exposed them to serious accidents and injuries.",
+     "example_vi": "Ngoài ra, tham gia những trò chơi mạo hiểm không có người lớn trông chừng, như trèo cây cao hay bơi sông, thường khiến các em gặp tai nạn và chấn thương nghiêm trọng.",
+     "img": "👀",
+     "level": "B2",
+     "posVi": "Tính từ",
+     "usage": "Tiền tố 'un-' (không) + supervised (được giám sát).",
+     "ieltsUse": "Chủ đề an toàn trẻ em, giáo dục.",
+     "pitfall": "Học cách tách từ: un + super + vise + d để nhớ chính tả.",
+     "examples": [
+      {
+       "en": "In addition, engaging in unsupervised and risky pastimes, such as climbing tall trees or swimming in rivers, frequently exposed them to serious accidents and injuries.",
+       "vi": "Ngoài ra, tham gia những trò chơi mạo hiểm không có người lớn trông chừng, như trèo cây cao hay bơi sông, thường khiến các em gặp tai nạn và chấn thương nghiêm trọng."
+      },
+      {
+       "en": "Young children should not be left unsupervised near water.",
+       "vi": "Không nên để trẻ nhỏ ở gần nước mà không có người trông."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "unsupervised play/activities",
+       "vi": "chơi/hoạt động không người trông"
+      }
+     ],
+     "synonyms": [
+      "unwatched",
+      "alone"
+     ],
+     "antonyms": [],
+     "family": [
+      "supervise (v)",
+      "supervision (n)",
+      "supervisor (n)"
+     ]
+    },
+    {
+     "word": "risky",
+     "ipa": "/ˈrɪs.ki/",
+     "pos": "adj",
+     "meaning": "mạo hiểm, nguy hiểm",
+     "example": "In addition, engaging in unsupervised and risky pastimes, such as climbing tall trees or swimming in rivers, frequently exposed them to serious accidents and injuries.",
+     "example_vi": "Ngoài ra, tham gia những trò chơi mạo hiểm không có người lớn trông chừng, như trèo cây cao hay bơi sông, thường khiến các em gặp tai nạn và chấn thương nghiêm trọng.",
+     "img": "⚡",
+     "level": "B1",
+     "posVi": "Tính từ",
+     "usage": "Tính từ của 'risk' (rủi ro).",
+     "ieltsUse": "Dùng khi nêu nhược điểm về an toàn.",
+     "pitfall": "Không nhầm 'risky' (mạo hiểm) với 'rusty' (gỉ sét).",
+     "examples": [
+      {
+       "en": "In addition, engaging in unsupervised and risky pastimes, such as climbing tall trees or swimming in rivers, frequently exposed them to serious accidents and injuries.",
+       "vi": "Ngoài ra, tham gia những trò chơi mạo hiểm không có người lớn trông chừng, như trèo cây cao hay bơi sông, thường khiến các em gặp tai nạn và chấn thương nghiêm trọng."
+      },
+      {
+       "en": "Driving fast in the rain is very risky.",
+       "vi": "Lái xe nhanh dưới trời mưa rất nguy hiểm."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "risky pastimes/activities",
+       "vi": "trò tiêu khiển/hoạt động mạo hiểm"
+      }
+     ],
+     "synonyms": [
+      "dangerous",
+      "unsafe"
+     ],
+     "antonyms": [],
+     "family": [
+      "risk (n/v)"
+     ]
+    },
+    {
+     "word": "pastime",
+     "ipa": "/ˈpɑːs.taɪm/",
+     "pos": "n",
+     "meaning": "trò tiêu khiển, thú vui lúc rảnh",
+     "example": "In addition, engaging in unsupervised and risky pastimes, such as climbing tall trees or swimming in rivers, frequently exposed them to serious accidents and injuries.",
+     "example_vi": "Ngoài ra, tham gia những trò chơi mạo hiểm không có người lớn trông chừng, như trèo cây cao hay bơi sông, thường khiến các em gặp tai nạn và chấn thương nghiêm trọng.",
+     "img": "🎲",
+     "level": "B2",
+     "posVi": "Danh từ đếm được",
+     "usage": "Hoạt động làm cho vui khi rảnh; đồng nghĩa 'hobby'.",
+     "ieltsUse": "Thay 'hobby' để đa dạng từ vựng.",
+     "pitfall": "Chỉ có 1 chữ 's': pas-time (KHÔNG viết 'passtime' ✗).",
+     "examples": [
+      {
+       "en": "In addition, engaging in unsupervised and risky pastimes, such as climbing tall trees or swimming in rivers, frequently exposed them to serious accidents and injuries.",
+       "vi": "Ngoài ra, tham gia những trò chơi mạo hiểm không có người lớn trông chừng, như trèo cây cao hay bơi sông, thường khiến các em gặp tai nạn và chấn thương nghiêm trọng."
+      },
+      {
+       "en": "Fishing is my grandfather's favourite pastime.",
+       "vi": "Câu cá là thú vui yêu thích của ông tôi."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "a popular pastime",
+       "vi": "thú vui phổ biến"
+      },
+      {
+       "phrase": "risky pastimes",
+       "vi": "trò chơi mạo hiểm"
+      }
+     ],
+     "synonyms": [
+      "hobby",
+      "leisure activity"
+     ],
+     "antonyms": [],
+     "family": []
+    },
+    {
+     "word": "expose (to)",
+     "ipa": "/ɪkˈspəʊz/",
+     "pos": "v",
+     "meaning": "phơi bày, khiến (ai) phải chịu (nguy hiểm)",
+     "example": "In addition, engaging in unsupervised and risky pastimes, such as climbing tall trees or swimming in rivers, frequently exposed them to serious accidents and injuries.",
+     "example_vi": "Ngoài ra, tham gia những trò chơi mạo hiểm không có người lớn trông chừng, như trèo cây cao hay bơi sông, thường khiến các em gặp tai nạn và chấn thương nghiêm trọng.",
+     "img": "☀️",
+     "level": "B2",
+     "posVi": "Động từ",
+     "usage": "Cấu trúc: expose + người + to + điều nguy hiểm/điều mới.",
+     "ieltsUse": "Hay dùng trong bài về sức khỏe, an toàn, trẻ em và Internet.",
+     "pitfall": "Luôn đi với giới từ 'to' (exposed them to accidents).",
+     "examples": [
+      {
+       "en": "In addition, engaging in unsupervised and risky pastimes, such as climbing tall trees or swimming in rivers, frequently exposed them to serious accidents and injuries.",
+       "vi": "Ngoài ra, tham gia những trò chơi mạo hiểm không có người lớn trông chừng, như trèo cây cao hay bơi sông, thường khiến các em gặp tai nạn và chấn thương nghiêm trọng."
+      },
+      {
+       "en": "Working outdoors exposes people to strong sunlight.",
+       "vi": "Làm việc ngoài trời khiến người ta chịu nắng gắt."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "expose sb to danger/risks",
+       "vi": "khiến ai gặp nguy hiểm"
+      },
+      {
+       "phrase": "be exposed to",
+       "vi": "tiếp xúc với"
+      }
+     ],
+     "synonyms": [
+      "subject to"
+     ],
+     "antonyms": [],
+     "family": [
+      "exposure (n)"
+     ]
+    },
+    {
+     "word": "injury",
+     "ipa": "/ˈɪn.dʒər.i/",
+     "pos": "n",
+     "meaning": "chấn thương, vết thương",
+     "example": "In addition, engaging in unsupervised and risky pastimes, such as climbing tall trees or swimming in rivers, frequently exposed them to serious accidents and injuries.",
+     "example_vi": "Ngoài ra, tham gia những trò chơi mạo hiểm không có người lớn trông chừng, như trèo cây cao hay bơi sông, thường khiến các em gặp tai nạn và chấn thương nghiêm trọng.",
+     "img": "🩹",
+     "level": "B1",
+     "posVi": "Danh từ đếm được",
+     "usage": "Tổn thương cơ thể do tai nạn.",
+     "ieltsUse": "Chủ đề an toàn, thể thao, giao thông.",
+     "pitfall": "Số nhiều: injuries (y → ies).",
+     "examples": [
+      {
+       "en": "In addition, engaging in unsupervised and risky pastimes, such as climbing tall trees or swimming in rivers, frequently exposed them to serious accidents and injuries.",
+       "vi": "Ngoài ra, tham gia những trò chơi mạo hiểm không có người lớn trông chừng, như trèo cây cao hay bơi sông, thường khiến các em gặp tai nạn và chấn thương nghiêm trọng."
+      },
+      {
+       "en": "He could not play because of a knee injury.",
+       "vi": "Anh ấy không thể thi đấu vì chấn thương đầu gối."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "serious injuries",
+       "vi": "chấn thương nghiêm trọng"
+      },
+      {
+       "phrase": "suffer an injury",
+       "vi": "bị chấn thương"
+      }
+     ],
+     "synonyms": [
+      "wound",
+      "harm"
+     ],
+     "antonyms": [],
+     "family": [
+      "injure (v)",
+      "injured (adj)"
+     ]
+    },
+    {
+     "word": "all in all",
+     "ipa": "/ˌɔːl ɪn ˈɔːl/",
+     "pos": "phrase",
+     "meaning": "tóm lại, nhìn chung",
+     "example": "All in all, I believe that despite the lack of modern conveniences and higher safety risks, the advantages of childhood in the past outweighed the disadvantages.",
+     "example_vi": "Tóm lại, tôi tin rằng dù thiếu tiện nghi hiện đại và rủi ro an toàn cao hơn, ưu điểm của tuổi thơ ngày xưa vẫn lớn hơn nhược điểm.",
+     "img": "🧾",
+     "level": "B1",
+     "posVi": "Cụm từ nối",
+     "usage": "Dùng để tóm lại trước khi kết thúc.",
+     "ieltsUse": "Mở đầu đoạn kết bài, thay cho 'In conclusion'.",
+     "pitfall": "Không viết 'All and all' ✗.",
+     "examples": [
+      {
+       "en": "All in all, I believe that despite the lack of modern conveniences and higher safety risks, the advantages of childhood in the past outweighed the disadvantages.",
+       "vi": "Tóm lại, tôi tin rằng dù thiếu tiện nghi hiện đại và rủi ro an toàn cao hơn, ưu điểm của tuổi thơ ngày xưa vẫn lớn hơn nhược điểm."
+      },
+      {
+       "en": "All in all, it was a wonderful trip.",
+       "vi": "Nhìn chung, đó là một chuyến đi tuyệt vời."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "All in all, + mệnh đề",
+       "vi": "mở đầu kết bài"
+      }
+     ],
+     "synonyms": [
+      "in conclusion",
+      "overall",
+      "to sum up"
+     ],
+     "antonyms": [],
+     "family": []
+    },
+    {
+     "word": "despite",
+     "ipa": "/dɪˈspaɪt/",
+     "pos": "prep",
+     "meaning": "mặc dù, bất chấp",
+     "example": "All in all, I believe that despite the lack of modern conveniences and higher safety risks, the advantages of childhood in the past outweighed the disadvantages.",
+     "example_vi": "Tóm lại, tôi tin rằng dù thiếu tiện nghi hiện đại và rủi ro an toàn cao hơn, ưu điểm của tuổi thơ ngày xưa vẫn lớn hơn nhược điểm.",
+     "img": "🛡️",
+     "level": "B1",
+     "posVi": "Giới từ",
+     "usage": "Giới từ: sau nó là danh từ hoặc V-ing, KHÔNG phải mệnh đề.",
+     "ieltsUse": "Rất hữu ích để viết câu phức, nâng điểm Grammatical Range.",
+     "pitfall": "Không viết 'despite of' ✗. Muốn dùng mệnh đề thì dùng 'although'.",
+     "examples": [
+      {
+       "en": "All in all, I believe that despite the lack of modern conveniences and higher safety risks, the advantages of childhood in the past outweighed the disadvantages.",
+       "vi": "Tóm lại, tôi tin rằng dù thiếu tiện nghi hiện đại và rủi ro an toàn cao hơn, ưu điểm của tuổi thơ ngày xưa vẫn lớn hơn nhược điểm."
+      },
+      {
+       "en": "Despite the rain, we went for a walk.",
+       "vi": "Mặc dù trời mưa, chúng tôi vẫn đi dạo."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "despite + N/V-ing",
+       "vi": "mặc dù ..."
+      },
+      {
+       "phrase": "despite the fact that + mệnh đề",
+       "vi": "mặc dù thực tế là"
+      }
+     ],
+     "synonyms": [
+      "in spite of"
+     ],
+     "antonyms": [],
+     "family": []
+    },
+    {
+     "word": "convenience",
+     "ipa": "/kənˈviː.ni.əns/",
+     "pos": "n",
+     "meaning": "sự tiện lợi; tiện nghi",
+     "example": "All in all, I believe that despite the lack of modern conveniences and higher safety risks, the advantages of childhood in the past outweighed the disadvantages.",
+     "example_vi": "Tóm lại, tôi tin rằng dù thiếu tiện nghi hiện đại và rủi ro an toàn cao hơn, ưu điểm của tuổi thơ ngày xưa vẫn lớn hơn nhược điểm.",
+     "img": "🛋️",
+     "level": "B2",
+     "posVi": "Danh từ",
+     "usage": "Số nhiều 'conveniences' = các thiết bị, dịch vụ giúp cuộc sống dễ hơn.",
+     "ieltsUse": "Chủ đề công nghệ, cuộc sống hiện đại vs quá khứ.",
+     "pitfall": "Đuôi '-ence', không phải '-ance' (convenience).",
+     "examples": [
+      {
+       "en": "All in all, I believe that despite the lack of modern conveniences and higher safety risks, the advantages of childhood in the past outweighed the disadvantages.",
+       "vi": "Tóm lại, tôi tin rằng dù thiếu tiện nghi hiện đại và rủi ro an toàn cao hơn, ưu điểm của tuổi thơ ngày xưa vẫn lớn hơn nhược điểm."
+      },
+      {
+       "en": "Online shopping offers great convenience.",
+       "vi": "Mua sắm trực tuyến mang lại sự tiện lợi lớn."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "modern conveniences",
+       "vi": "tiện nghi hiện đại"
+      },
+      {
+       "phrase": "for convenience",
+       "vi": "cho tiện"
+      }
+     ],
+     "synonyms": [
+      "comfort",
+      "ease"
+     ],
+     "antonyms": [],
+     "family": [
+      "convenient (adj)",
+      "inconvenience (n)"
+     ]
+    },
+    {
+     "word": "outweigh",
+     "ipa": "/ˌaʊtˈweɪ/",
+     "pos": "v",
+     "meaning": "lớn hơn, nặng ký hơn (về tầm quan trọng)",
+     "example": "All in all, I believe that despite the lack of modern conveniences and higher safety risks, the advantages of childhood in the past outweighed the disadvantages.",
+     "example_vi": "Tóm lại, tôi tin rằng dù thiếu tiện nghi hiện đại và rủi ro an toàn cao hơn, ưu điểm của tuổi thơ ngày xưa vẫn lớn hơn nhược điểm.",
+     "img": "⚖️",
+     "level": "B2",
+     "posVi": "Động từ",
+     "usage": "Một bên quan trọng hơn bên còn lại.",
+     "ieltsUse": "Động từ 'vàng' cho dạng đề 'Do the advantages outweigh the disadvantages?'.",
+     "pitfall": "Không thêm 'than' sau 'outweigh' (outweigh the disadvantages, KHÔNG 'outweigh than').",
+     "examples": [
+      {
+       "en": "All in all, I believe that despite the lack of modern conveniences and higher safety risks, the advantages of childhood in the past outweighed the disadvantages.",
+       "vi": "Tóm lại, tôi tin rằng dù thiếu tiện nghi hiện đại và rủi ro an toàn cao hơn, ưu điểm của tuổi thơ ngày xưa vẫn lớn hơn nhược điểm."
+      },
+      {
+       "en": "The benefits of exercise outweigh the risks.",
+       "vi": "Lợi ích của tập thể dục lớn hơn rủi ro."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "the advantages outweigh the disadvantages",
+       "vi": "ưu điểm lớn hơn nhược điểm"
+      }
+     ],
+     "synonyms": [
+      "exceed",
+      "be greater than"
+     ],
+     "antonyms": [],
+     "family": []
+    },
+    {
+     "word": "upbringing",
+     "ipa": "/ˈʌpˌbrɪŋ.ɪŋ/",
+     "pos": "n",
+     "meaning": "sự nuôi dạy, giáo dưỡng (từ nhỏ)",
+     "example": "Although earlier generations had fewer technological tools, they probably enjoyed a healthier, more connected, and less stressful upbringing than many children do today.",
+     "example_vi": "Dù các thế hệ trước có ít công cụ công nghệ hơn, có lẽ họ được nuôi dạy trong môi trường lành mạnh hơn, gắn kết hơn và ít căng thẳng hơn nhiều trẻ em ngày nay.",
+     "img": "👨‍👩‍👧",
+     "level": "B2",
+     "posVi": "Danh từ",
+     "usage": "Cách một đứa trẻ được nuôi lớn và dạy dỗ.",
+     "ieltsUse": "Từ band cao cho chủ đề gia đình, trẻ em.",
+     "pitfall": "Thường đi với 'a' + tính từ: a healthy upbringing.",
+     "examples": [
+      {
+       "en": "Although earlier generations had fewer technological tools, they probably enjoyed a healthier, more connected, and less stressful upbringing than many children do today.",
+       "vi": "Dù các thế hệ trước có ít công cụ công nghệ hơn, có lẽ họ được nuôi dạy trong môi trường lành mạnh hơn, gắn kết hơn và ít căng thẳng hơn nhiều trẻ em ngày nay."
+      },
+      {
+       "en": "She had a strict upbringing in the countryside.",
+       "vi": "Cô ấy được nuôi dạy nghiêm khắc ở nông thôn."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "a happy/strict upbringing",
+       "vi": "sự nuôi dạy hạnh phúc/nghiêm khắc"
+      }
+     ],
+     "synonyms": [
+      "childhood",
+      "parenting"
+     ],
+     "antonyms": [],
+     "family": [
+      "bring up (phrasal v)"
+     ]
+    },
+    {
+     "word": "stressful",
+     "ipa": "/ˈstres.fəl/",
+     "pos": "adj",
+     "meaning": "gây căng thẳng",
+     "example": "Although earlier generations had fewer technological tools, they probably enjoyed a healthier, more connected, and less stressful upbringing than many children do today.",
+     "example_vi": "Dù các thế hệ trước có ít công cụ công nghệ hơn, có lẽ họ được nuôi dạy trong môi trường lành mạnh hơn, gắn kết hơn và ít căng thẳng hơn nhiều trẻ em ngày nay.",
+     "img": "😣",
+     "level": "B1",
+     "posVi": "Tính từ",
+     "usage": "Chỉ sự việc gây căng thẳng (người cảm thấy căng thẳng thì dùng 'stressed').",
+     "ieltsUse": "Chủ đề công việc, học tập, cuộc sống hiện đại.",
+     "pitfall": "'Stressful' cho việc; 'stressed' cho người (I am stressed).",
+     "examples": [
+      {
+       "en": "Although earlier generations had fewer technological tools, they probably enjoyed a healthier, more connected, and less stressful upbringing than many children do today.",
+       "vi": "Dù các thế hệ trước có ít công cụ công nghệ hơn, có lẽ họ được nuôi dạy trong môi trường lành mạnh hơn, gắn kết hơn và ít căng thẳng hơn nhiều trẻ em ngày nay."
+      },
+      {
+       "en": "Moving house can be very stressful.",
+       "vi": "Chuyển nhà có thể rất căng thẳng."
+      }
+     ],
+     "collocs": [
+      {
+       "phrase": "less stressful",
+       "vi": "ít căng thẳng hơn"
+      },
+      {
+       "phrase": "a stressful job",
+       "vi": "công việc căng thẳng"
+      }
+     ],
+     "synonyms": [
+      "tense",
+      "demanding"
+     ],
+     "antonyms": [],
+     "family": [
+      "stress (n/v)",
+      "stressed (adj)"
+     ]
+    }
+   ]
+  }
+ ]
+}

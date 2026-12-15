@@ -391,6 +391,11 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - **Tô từ trong bài** (`markVocab`, `bindVocabMarks`): bài Đọc, lời bài Nghe (khi hiện transcript) và ví dụ ✅ trong lý thuyết Ngữ pháp bọc từ của Unit trong `mark.vp-w`; đầu bài liệt kê các từ Unit có trong bài. Chạm → thẻ nổi đáy màn hình: nghĩa, từ loại, họ từ, lỗi hay gặp, phát âm, mức nắm từ.
 - **Viết**: dưới ô viết đếm số từ của Unit đã dùng (mục tiêu ≥ 5), liệt kê từ đã dùng và gợi ý 6 từ chưa dùng (ưu tiên từ đã nắm). Không cộng điểm, chỉ để nhắc.
 
+### 4.46 Band 4–5: từ vựng từ bài viết của người học (v1.99.0)
+- Thẻ có trường `grp` tạo thành nhóm chặng riêng sau các chặng gốc (`chunkSteps` chia đều từng nhóm, số thứ tự chặng gốc không đổi nên tiến độ `vstep` cũ vẫn đúng). Nhóm có `grp` được học trước (`stepOrder`); `index.json` ghi `counts.steps` và `counts.priFrom` để trang Band 4–5 chỉ đúng chặng tiếp theo.
+- `lesson.writing.studentEssays[]` (`author`, `title`, `paragraphs[{role,text}]`) là nguồn ngữ cảnh "📝 Bài viết của bạn"; thẻ có `grp` ưu tiên câu trong bài viết này.
+- Bài đầu tiên: "Children's lives in the past" (Unit 2), 48 từ. Bản SRS ở `data/essay-children-past-vocab.json`, nạp một lần (`meta.essayChildrenPastSeeded`) với `pri: 3`.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

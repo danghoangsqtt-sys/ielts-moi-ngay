@@ -43,13 +43,15 @@
       "ready": true,
       "autoSeedSrs": true,
       "counts": {
-        "cards": 23,
+        "cards": 71,
         "vocabEx": 8,
         "grammarEx": 8,
         "outlineEx": 4,
         "boss": 10,
         "readingQ": 20,
-        "listeningQ": 10
+        "listeningQ": 10,
+        "steps": 11,
+        "priFrom": 4
       }
     },
     {
