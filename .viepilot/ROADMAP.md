@@ -390,6 +390,27 @@
 **Goal**: Đưa sân đấu 2.5D hiệu ứng 5 nguyên tố rực rỡ vào cả PvP 2 người WebRTC (mở từ Cổng Đấu Trường trong Thảo Nguyên), bổ sung Trạm Hồi Phục & nhiệm vụ hàng ngày trong Thảo Nguyên.
 **Estimated Tasks**: 4 · **Dependencies**: Phase 27B (`v1.79.0`)
 
+### Phase 28A: 🧩 Matching từ gốc: Tra từ chạm-là-hiện + Nấc 1–3 (`v2.2.0` · `ielts-v160`)
+**Goal**: Giúp người học band 2.0 làm quen dạng Reading **Matching Information** qua game "Thám tử tìm manh mối" (chọn đoạn rồi gạch chân câu bằng chứng, tối đa 3★ mỗi manh mối). Kèm thành phần **chạm vào từ để tra nghĩa** ngay trong bài đọc.
+**Estimated Tasks**: 5 · **Dependencies**: `v2.1.2` (`ielts-v159`)
+**Source**: `docs/brainstorm/session-2026-12-15-matching-info-ladder.md` (D1–D6 + quy luật rút từ 2 đề youpass, chỉ dùng số liệu)
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 28A.1 | Tra từ chạm-là-hiện (`js/tap-lookup.js` + hàm `lookupWord` trong `js/dict.js`) | Tách đoạn văn thành `<span>` từng từ; chạm vào thì hiện thẻ nổi có nghĩa Việt, IPA, nút nghe, nút "Lưu vào thẻ ôn". Thứ tự tra: offline, `meta.dictCache`, rồi `api/dict.js`. Lưu thẻ ghi nguồn `Matching · Nấc N`; **không cộng EXP/vàng**; tôn trọng `isDictLocked()` | M |
+| 28A.2 | Dữ liệu tự soạn `data/reading/matching-ladder.json`, nấc 1–3 (18 màn) | Nấc 1: 6 màn săn từ đồng nghĩa trong 1 câu. Nấc 2: 6 màn đoạn khoảng 40 từ, có loại manh mối. Nấc 3: 6 màn 2 đoạn × 40 từ, 3 manh mối. Mỗi manh mối có `answer`, `evidence`, `keyPair`, `type`, `explain` tiếng Việt. Từ vựng A2–B1, **không lấy câu chữ từ đề có bản quyền** | L |
+| 28A.3 | Lõi game `js/match-ladder.js` (hàm thuần chấm sao + giao diện 3 kiểu màn) | Chấm: đúng đoạn 1★, đúng câu bằng chứng +1★, không gợi ý +1★. Thẻ "loại manh mối" (ví dụ/lý do/so sánh/định nghĩa/lợi ích/mô tả/cách thức/mục tiêu) từ nấc 2. Gợi ý tô từ khóa (mất ★3). Lời giải trích bằng chứng + cặp paraphrase. Thưởng EXP `rea` + vàng + `log.reading` **chỉ khi xong màn**. Tiến độ ở `meta.matchLadder`; mở khóa tự do, có nhãn "Nên làm trước" | L |
+| 28A.4 | Tích hợp mục Đọc + CSS Notion sáng + version | Thẻ `🧩 Matching từ gốc` trong mục Đọc; bản đồ 5 nấc (nấc 4–5 hiện "Sắp có"); `APP_VERSION` 2.2.0, `VERSION` `ielts-v160`, file mới vào `ASSETS`; cập nhật SPEC/PLAN/CHANGELOG | M |
+| 28A.5 | Kiểm thử `tests/phase28a.mjs` + chụp 390×844 | Test hàm chấm sao, dữ liệu hợp lệ (mỗi `evidence` có trong đoạn `answer`), thưởng chỉ khi xong; các bộ test cũ PASS; chụp màn chơi + thẻ tra từ, 0 lỗi console | M |
+
+### Phase 28B: Matching Nấc 4–5 + Bẫy "nhắc lướt" + Tra từ cho mọi bài đọc (`v2.3.0`)
+**Goal**: Nấc 4 (4 đoạn × 50 từ, 5 manh mối, bắt buộc 1 đoạn dùng 2 lần) và Nấc 5 (5 đoạn × 60–80 từ, 5–6 manh mối, NB dùng chữ nhiều lần, 1 đoạn không dùng, mỗi màn có 1 bẫy "nhắc lướt"), mỗi nấc 6 màn. Bật `tap-lookup` cho `js/reading.js` và Band 4–5.
+**Estimated Tasks**: 4 · **Dependencies**: Phase 28A
+
+### Phase 28C: Nấc 6 "Cầu nối" + Hẹn giờ + Thống kê bẫy (`v2.4.0`)
+**Goal**: 6 đoạn × 100 từ, 7–8 manh mối, hẹn giờ 12 phút giống đề thật; thống kê loại manh mối hay sai để gợi ý ôn.
+**Estimated Tasks**: 3 · **Dependencies**: Phase 28B
+
 ---
 
 ## Dependencies giữa các phase

@@ -159,6 +159,12 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] Đại thế giới và sandbox (v1.39.0): đi bộ từ làng tới Thiên Cung; nắng, cỏ rạp, dấu chân, quái giật mình; chặt cây, đập đá, xây khối, ném đá; Đẩy đá chữ, Rút gỗ, Lắp ghép câu; túi đồ lưới, 5 vật phẩm, chế tạo.
 - [ ] Thử đại thế giới trên điện thoại thật (khung hình khi đứng giữa hai vùng, ánh sáng điểm của Đá phát sáng).
 - [ ] Thêm nội dung riêng cho từng vùng xa (hòm đố, cốt truyện vùng), kiểm tra tốc độ khi dựng vùng xa trên điện thoại thật.
+## v2.2 · 🧩 Matching từ gốc (Phase 28A–28C)
+- Nguồn: `docs/brainstorm/session-2026-12-15-matching-info-ladder.md`.
+- **28A (v2.2.0)**: tra từ chạm-là-hiện (`js/tap-lookup.js`) + game Thám tử Matching Information nấc 1–3 (18 màn tự soạn) trong mục Đọc.
+- **28B (v2.3.0)**: nấc 4–5 (12 màn, bẫy "nhắc lướt"); bật tra từ cho mọi bài đọc.
+- **28C (v2.4.0)**: nấc 6 "Cầu nối" có hẹn giờ 12 phút + thống kê loại manh mối hay sai.
+
 ## Rủi ro
 | Rủi ro | Cách giảm |
 |---|---|

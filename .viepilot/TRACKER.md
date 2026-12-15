@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: ENH-19 — Band 4–5 trọn bộ Đọc & Nghe chuẩn sách + Practice Test (`v1.92.0` · `ielts-v146` · Done)
-- **Current Task**: Hoàn tất 10/10 Units Reading/Listening + 23 audio MP3 gốc + 9 sơ đồ WebP + IELTS Practice Test (`v1.92.0`)
-- **Last Activity**: 2026-12-14 · `v1.92.0` (`ielts-v146`): Nâng cấp trọn bộ Khóa Ôn Tập Trung Band 4–5 (131 câu Reading + 112 câu Listening + Practice Test 40 Listening & 40 điểm Reading, audio gốc & hình sơ đồ WebP)
+- **Current Phase**: Phase 28A — 🧩 Matching từ gốc: Tra từ chạm-là-hiện + Nấc 1–3 (`v2.2.0` · `ielts-v160` · Ready)
+- **Current Task**: 28A.1 Tra từ chạm-là-hiện
+- **Last Activity**: 2026-12-15 · crystallize phiên `session-2026-12-15-matching-info-ladder.md` thành Phase 28A–28C
 
 ## Progress Overview
 ```
@@ -34,6 +34,9 @@ Phase 26C: Ghép đôi + Gộp thông minh  [░░░░░░░░░░] 0% 
 Phase 27A: Thảo Nguyên Linh Thú 2.5D  [██████████] 100% (5/5 tasks · v1.78.0)
 Phase 27B: Vườn Rau Củ + Chế biến     [██████████] 100% (4/4 tasks · v1.79.0)
 Phase 27C: Sân Đấu 2.5D PvP + 5 Hệ    [██████████] 100% (4/4 tasks · v1.79.0)
+Phase 28A: Matching từ gốc Nấc 1–3   [░░░░░░░░░░] 0%   (0/5 tasks · v2.2.0)
+Phase 28B: Matching Nấc 4–5 + tra từ [░░░░░░░░░░] 0%   (0/4 tasks · v2.3.0)
+Phase 28C: Nấc 6 Cầu nối + hẹn giờ   [░░░░░░░░░░] 0%   (0/3 tasks · v2.4.0)
 ─────────────────────────────────────────────────────
 Overall (46 tasks):                      [██████████] 100%
 ```
