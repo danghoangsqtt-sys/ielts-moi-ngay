@@ -1,4 +1,5 @@
 # Giao việc Phase 28B cho Antigravity (Gemini): Matching từ gốc Nấc 4–5 + tra từ cho bài đọc
+> ⛔ **ĐÃ LỖI THỜI (2026-12-15), ĐỪNG DÁN FILE NÀY.** Phase 28B đã gộp vào Phase 29E (xem `.viepilot/ROADMAP.md`, commit 867d51c), làm sau 29A–29D và có thêm "thi chặng". Viết lại bản giao việc khi tới 29E.
 
 Dán toàn bộ file này vào ô chat của Antigravity. Làm trên nhánh `feat/world3d`; KHÔNG push, KHÔNG merge vào `main`.
 
