@@ -2,10 +2,10 @@
 
 ## Current State
 - **Milestone**: Lộ trình kỹ năng "từ gốc" (Đọc · Nghe · Viết) · v2.2 → v3.x
-- **Current Phase**: Phase 32 — 🧹 Dọn nợ sau audit (`v3.2.1` · `ielts-v172` · Done trên `feat/world3d`, chờ người học cho phép gộp vào main)
-- **Current Task**: Phase 30B: 🎧 Chặng 2 Form Completion (`v3.3.0`)
-- **Last Activity**: 2026-12-15 · v3.2.0 Viết từng bậc đủ 7 dạng Task 1 + 5 dạng Task 2; v3.2.1 sửa Practice Test Band 4–5, test lỗi thời (BUG-17), siết API (ENH-16), số thật (ENH-17), xoá mã thừa (ENH-18)
-- **Main**: `49488a3` (v3.1.1, đã triển khai Vercel). `feat/world3d` đi trước main với v3.2.0–v3.2.1.
+- **Current Phase**: Phase 30 — 🎧 Nghe từ gốc đủ 7 chặng (`v3.4.0` · `ielts-v174` · Done)
+- **Current Task**: Chưa có phase mới. Còn tồn: Phase 25B, 25C, 26C.
+- **Last Activity**: 2026-12-16 · v3.4.0 Nghe từ gốc chặng 3–7 (Multiple Choice, Matching, Map, Notes, Thi thử 3 đề × 4 phần)
+- **Main**: `0369831` (v3.2.1). `feat/world3d` đi trước với v3.3.0, chưa gộp.
 
 ## Progress Overview
 ```
@@ -45,18 +45,19 @@ Phase 29F: Chặng 6 Multiple Choice    [██████████] 100% (4
 Phase 29G: Chặng 7 Các dạng còn lại   [██████████] 100% (3/3 tasks · v2.9.0)
 Phase 29H: Chặng 8 Thi thử            [██████████] 100% (4/4 tasks · v3.0.0)
 Phase 30A: Nghe từ gốc + Số & đánh vần [██████████] 100% (5/5 tasks · v3.1.0–3.1.1)
-Phase 30B–G: Nghe từ gốc chặng 2–7    [░░░░░░░░░░] 0%   (0/19 tasks · v3.3.0 → v3.8.0)
+Phase 30B: Nghe từ gốc · Form          [██████████] 100% (3/3 tasks · v3.3.0)
+Phase 30C–G: Nghe từ gốc chặng 3–7    [██████████] 100% (16/16 tasks · v3.4.0)
 Phase 31: Viết từng bậc đủ dạng       [██████████] 100% (4/4 tasks · v3.2.0)
 Phase 32: Dọn nợ sau audit            [██████████] 100% (6/6 tasks · v3.2.1)
 ─────────────────────────────────────────────────────
-Overall (đã lên kế hoạch):               [█████████░] còn Phase 25B, 25C, 26C, 30B–30G
+Overall (đã lên kế hoạch):               [█████████░] còn Phase 25B, 25C, 26C
 ```
 
 ## Version Info
 
 ### Current Version
 ```
-3.2.1 (service worker ielts-v172; APP_VERSION trong js/balance.js; package.json 3.2.1)
+3.4.0 (service worker ielts-v174; APP_VERSION trong js/balance.js; package.json 3.4.0)
 ```
 
 ### Version History
@@ -67,10 +68,12 @@ Overall (đã lên kế hoạch):               [█████████░]
 | 3.1.0–3.1.1 | 2026-12-15 | Phase 30A | 🎧 Nghe từ gốc chặng 1; đã lên main 49488a3 |
 | 3.2.0 | 2026-12-15 | Phase 31 | Viết từng bậc: Task 1 đủ 7 dạng, Task 2 từng bậc 5 dạng |
 | 3.2.1 | 2026-12-15 | Phase 32 | Sửa Practice Test Band 4–5; BUG-17, ENH-15–18 |
+| 3.3.0 | 2026-12-15 | Phase 30B | 🎧 Nghe từ gốc chặng 2 Form Completion |
+| 3.4.0 | 2026-12-16 | Phase 30C–30G | 🎧 Nghe từ gốc chặng 3–7 + Thi thử |
 
 ### Next Version
 ```
-3.3.0: 🎧 Nghe từ gốc · Chặng 2 Form Completion. Trước đó: người học cho phép gộp feat/world3d (v3.2.0–3.2.1) vào main (Vercel tự triển khai).
+Chưa chốt. Ứng viên: Phase 25B/25C/26C còn tồn.
 ```
 
 ## Decision Log

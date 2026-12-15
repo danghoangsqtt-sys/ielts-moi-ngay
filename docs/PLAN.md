@@ -11,6 +11,8 @@ Cập nhật 15/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 6. Gộp vào `main`. Vercel tự triển khai.
 
 ## Đã xong
+- [x] v3.4.0 🎧 Nghe từ gốc đủ 7 chặng: Multiple Choice, Matching, Map / Plan Labelling, Note & Sentence Completion (mỗi chặng 12 màn + thi chặng), 🎓 Thi thử 3 đề × 4 phần nghe 1 lần.
+- [x] v3.3.0 🎧 Nghe từ gốc Chặng 2 Form Completion (`data/listening/path/form.json`): 12 màn gọi điện, 3 nấc chọn → gõ có bẫy sửa lời → như đề thật, thi chặng phiếu 9 ô.
 - [x] v3.2.1 Dọn nợ sau audit: sửa Practice Test Band 4–5 không mở được (từ v1.98.0); thanh cộng đồng chỉ hiện số thật; siết `/api/push`, `/api/push-cron`, `/api/dict`; xoá `js/sprint.js`; sửa 9 bộ test lỗi thời và thêm `tools/run-tests.mjs` (`npm run test:all` / `test:play`).
 - [x] v3.2.0 Lộ trình Viết từng bậc đủ dạng: Task 1 thêm Bậc 5 (6 chặng: nhận dạng, tròn, bảng, quy trình, bản đồ, kết hợp → đủ 7 dạng biểu đồ, 15 chặng); tab mới 📝 Task 2 từng bậc 9 chặng đủ 5 dạng đề (Opinion, Discussion, Adv/Dis, Problem/Solution, Two-part) + mở bài, PEEL, kết bài. Chung bộ máy `js/write-t1path.js`; dữ liệu `data/writing/task2-path.json`.
 - [x] v2.1.2 Sửa chữ "IELTS Mỗi Ngày" bị tách dòng trong khung bảo vệ bản quyền.

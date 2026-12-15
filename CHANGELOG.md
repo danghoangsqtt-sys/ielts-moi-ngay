@@ -2,6 +2,24 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.4.0 · 2026-12-16
+
+- 🎧 **Nghe từ gốc đủ 7 chặng**: mở thêm 5 chặng, mỗi chặng 12 màn tự soạn theo 3 nấc (nghe có lời → lời ẩn, chạm câu → như đề thật) và một bài thi chặng.
+  - 🔘 **Multiple Choice**: gạch lựa chọn người nói đã bỏ rồi chọn; chọn sai có lời giải thích vì sao sai; bẫy “nhắc rồi bỏ”, đổi ý, paraphrase.
+  - 🔗 **Matching**: nối người hoặc nơi với danh sách dùng chung, có ý thừa; thi chặng 6 phòng với 7 hoạt động.
+  - 🗺️ **Map / Plan Labelling**: 13 sơ đồ tự vẽ (đường phố, công viên, mặt bằng toà nhà), có “You are here” và hướng Bắc; từ chỉ vị trí opposite, between, on the corner, north-west…
+  - 🗒️ **Note & Sentence Completion**: 12 bài giảng ngắn (ong mật, núi lửa, rác nhựa…), gõ NO MORE THAN TWO WORDS; thi chặng 8 ô ghi chú.
+  - 🎓 **Thi thử Listening**: 3 đề × 4 phần (Part 1 phiếu, Part 2 độc thoại, Part 3 hai sinh viên, Part 4 bài giảng), mỗi phần chỉ nghe 1 lần, bảng “Dạng bạn hay sai” dẫn về đúng chặng.
+- 🧪 `tests/listen-path.mjs` thêm kiểm thử chặng 3–7; `tests/listen-path-play.mjs` chơi thêm 1 màn sơ đồ và làm trọn Đề 1 thi thử.
+- `ielts-v174`.
+
+## 3.3.0 · 2026-12-15
+
+- 🎧 **Nghe từ gốc · Chặng 2 Form Completion** mở: 12 màn gọi điện tự soạn (đặt phòng, phòng tập, báo mất đồ, khám răng, thuê nhà, giao hàng…) theo 3 nấc: 👀 nghe có lời rồi chọn ô → 🙈 lời ẩn, tự gõ rồi chạm câu, màn nào cũng có bẫy sửa lời (“sorry”, “actually”, “I made a mistake”) → 🎧 như đề thật, có tên đường được đánh vần.
+- 🎓 Thi chặng: phiếu đăng ký khoá bơi 9 ô, ONE WORD AND/OR A NUMBER, nghe tối đa 2 lần.
+- 🧪 `tests/listen-path-play.mjs` chơi thử chặng 2 trên Chrome 390×844.
+- `ielts-v173`.
+
 ## 3.2.1 · 2026-12-15
 
 - 🩹 Sửa: **IELTS Practice Test** trong Ôn Tập Trung Band 4–5 không mở được từ v1.98.0 (bấm vào báo lỗi, không hiện 4 phần nghe).

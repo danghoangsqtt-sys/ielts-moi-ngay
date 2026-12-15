@@ -1,0 +1,274 @@
+{
+  "version": 1,
+  "id": "form",
+  "name": "Form Completion",
+  "intro": "Phần 1 của đề IELTS Listening thường là một cuộc gọi điện, và bạn điền vào phiếu (form): đặt phòng, đăng ký khoá học, báo mất đồ. Trước khi nghe, đọc tiêu đề phiếu và nhãn từng ô để đoán ô đó cần số, ngày, tên hay một từ. Đáp án đi theo thứ tự lời nói. Ba bẫy hay gặp: người nói sửa lại (“sorry”, “actually”, “I made a mistake”); bài nhắc 2–3 thông tin nhưng chỉ 1 cái đúng ô (đơn hay đôi, thứ Hai hay thứ Tư); tên riêng được đánh vần.",
+  "levels": [
+    {
+      "level": 1,
+      "em": "👀",
+      "name": "Nghe có lời, chọn ô",
+      "transcript": "show",
+      "goal": "Vừa nghe vừa nhìn lời, chọn thông tin đúng cho từng ô của phiếu trong 3 lựa chọn.",
+      "tip": "Đọc nhãn từng ô (Room type, Days, Colour…) trước khi bấm ▶ Nghe. Cả 3 lựa chọn thường đều được nhắc trong bài: chú ý cái người nói chốt (“…, please”, “… is best for me”), không phải cái chỉ được hỏi tới.",
+      "rounds": [
+        {
+          "id": "lf1-01",
+          "title": "Hotel booking",
+          "scene": "Một người đàn ông gọi điện đặt phòng khách sạn cho cuối tuần.",
+          "lines": [{"who": "Receptionist", "g": "f", "text": "Good afternoon, Seaview Hotel. How can I help you?"}, {"who": "Man", "g": "m", "text": "Hello. I'd like to book a room for next weekend, please."}, {"who": "Receptionist", "g": "f", "text": "Of course. Would you like a single room or a double room?"}, {"who": "Man", "g": "m", "text": "A double room, please. My wife is coming with me."}, {"who": "Receptionist", "g": "f", "text": "How many nights will you stay?"}, {"who": "Man", "g": "m", "text": "Two nights, Friday and Saturday."}, {"who": "Receptionist", "g": "f", "text": "Would you like breakfast? It's 9 pounds per person."}, {"who": "Man", "g": "m", "text": "Yes, breakfast is fine. But we don't need dinner."}],
+          "items": [
+            {"prompt": "Room type: ___", "steps": [{"kind": "choose", "options": ["single", "double", "family"], "answer": "double"}], "answer": "double", "evidence": "A double room, please.", "keyPair": ["Room type", "A double room"], "explain": "Lễ tân hỏi “single or double”, đó chỉ là câu hỏi. Khách chốt “A double room” vì đi cùng vợ."},
+            {"prompt": "Number of nights: ___", "steps": [{"kind": "choose", "options": ["2", "3", "5"], "answer": "2"}], "answer": "2", "evidence": "Two nights, Friday and Saturday.", "keyPair": ["Number of nights", "Two nights"], "explain": "“Two nights, Friday and Saturday” → 2 đêm."},
+            {"prompt": "Meals: ___ only", "steps": [{"kind": "choose", "options": ["breakfast", "lunch", "dinner"], "answer": "breakfast"}], "answer": "breakfast", "evidence": "Yes, breakfast is fine.", "keyPair": ["Meals", "breakfast is fine"], "explain": "Khách lấy bữa sáng (breakfast is fine) và nói không cần bữa tối (we don't need dinner)."}
+          ]
+        },
+        {
+          "id": "lf1-02",
+          "title": "Gym membership",
+          "scene": "Một người đàn ông gọi điện hỏi đăng ký phòng tập.",
+          "lines": [{"who": "Staff", "g": "f", "text": "Hello, City Gym. How can I help?"}, {"who": "Man", "g": "m", "text": "Hi, I'm interested in joining the gym."}, {"who": "Staff", "g": "f", "text": "Great. We have three types of membership: basic, standard and premium."}, {"who": "Man", "g": "m", "text": "What's the difference?"}, {"who": "Staff", "g": "f", "text": "Basic is only the gym. Standard includes the swimming pool. Premium also includes classes."}, {"who": "Man", "g": "m", "text": "I just want to swim and use the gym, so standard is best for me."}, {"who": "Staff", "g": "f", "text": "That's 35 pounds a month. When would you like to start?"}, {"who": "Man", "g": "m", "text": "On the first of March, please."}],
+          "items": [
+            {"prompt": "Membership type: ___", "steps": [{"kind": "choose", "options": ["basic", "standard", "premium"], "answer": "standard"}], "answer": "standard", "evidence": "I just want to swim and use the gym, so standard is best for me.", "keyPair": ["Membership type", "standard is best for me"], "explain": "Cả 3 loại đều được nhắc. Người nói chốt “standard is best for me” vì muốn bơi và tập gym."},
+            {"prompt": "Monthly fee: £___", "steps": [{"kind": "choose", "options": ["25", "35", "45"], "answer": "35"}], "answer": "35", "evidence": "That's 35 pounds a month.", "keyPair": ["Monthly fee", "35 pounds a month"], "explain": "“thirty-five pounds a month” = £35 mỗi tháng."},
+            {"prompt": "Start date: 1st ___", "steps": [{"kind": "choose", "options": ["March", "May", "April"], "answer": "March"}], "answer": "March", "evidence": "On the first of March, please.", "keyPair": ["Start date", "the first of March"], "explain": "“the first of March” = ngày 1 tháng 3. March (mát-ch) và May (mây) nghe khác nhau ở âm cuối."}
+          ]
+        },
+        {
+          "id": "lf1-03",
+          "title": "Lost property",
+          "scene": "Một người phụ nữ gọi phòng giữ đồ thất lạc của nhà ga.",
+          "lines": [{"who": "Officer", "g": "m", "text": "Lost property office. How can I help you?"}, {"who": "Woman", "g": "f", "text": "I left my bag on the train yesterday."}, {"who": "Officer", "g": "m", "text": "What kind of bag is it?"}, {"who": "Woman", "g": "f", "text": "It's a small backpack. It's black, with a red pocket on the front."}, {"who": "Officer", "g": "m", "text": "And what was inside?"}, {"who": "Woman", "g": "f", "text": "My laptop and some books. My wallet is safe, I had it in my coat."}, {"who": "Officer", "g": "m", "text": "Which train were you on?"}, {"who": "Woman", "g": "f", "text": "The 6:20 from Oxford."}],
+          "items": [
+            {"prompt": "Item lost: ___", "steps": [{"kind": "choose", "options": ["suitcase", "backpack", "handbag"], "answer": "backpack"}], "answer": "backpack", "evidence": "It's a small backpack.", "keyPair": ["Item lost", "a small backpack"], "explain": "Lúc đầu cô ấy nói chung chung “bag”, sau đó nói rõ “a small backpack” (ba lô)."},
+            {"prompt": "Colour: ___", "steps": [{"kind": "choose", "options": ["black", "red", "brown"], "answer": "black"}], "answer": "black", "evidence": "It's black, with a red pocket on the front.", "keyPair": ["Colour", "It's black"], "explain": "Ba lô màu đen. Red chỉ là màu cái túi nhỏ phía trước. Bẫy: cả 2 màu đều được nhắc."},
+            {"prompt": "Contents: laptop and ___", "steps": [{"kind": "choose", "options": ["books", "wallet", "coat"], "answer": "books"}], "answer": "books", "evidence": "My laptop and some books.", "keyPair": ["Contents", "some books"], "explain": "Ví (wallet) vẫn an toàn trong áo khoác (coat), không nằm trong ba lô."}
+          ]
+        },
+        {
+          "id": "lf1-04",
+          "title": "English course",
+          "scene": "Một người đàn ông gọi điện đăng ký khoá tiếng Anh.",
+          "lines": [{"who": "Secretary", "g": "f", "text": "Hello, Bright Language School."}, {"who": "Man", "g": "m", "text": "Hi. I'd like to sign up for an English course."}, {"who": "Secretary", "g": "f", "text": "We have morning classes and evening classes."}, {"who": "Man", "g": "m", "text": "I work during the day, so evening classes are better."}, {"who": "Secretary", "g": "f", "text": "Evening classes are on Tuesday and Thursday, from 6 to 8."}, {"who": "Man", "g": "m", "text": "Perfect. How long is the course?"}, {"who": "Secretary", "g": "f", "text": "It's ten weeks, and it costs 180 pounds."}],
+          "items": [
+            {"prompt": "Class time: ___", "steps": [{"kind": "choose", "options": ["morning", "afternoon", "evening"], "answer": "evening"}], "answer": "evening", "evidence": "I work during the day, so evening classes are better.", "keyPair": ["Class time", "evening classes are better"], "explain": "Anh ấy đi làm ban ngày nên chọn lớp buổi tối (evening)."},
+            {"prompt": "Days: Tuesday and ___", "steps": [{"kind": "choose", "options": ["Monday", "Thursday", "Friday"], "answer": "Thursday"}], "answer": "Thursday", "evidence": "Evening classes are on Tuesday and Thursday, from 6 to 8.", "keyPair": ["Days", "Tuesday and Thursday"], "explain": "Tuesday (tiu-) và Thursday (thơ-) dễ nhầm. Nghe âm đầu: Thursday bắt đầu bằng “th”."},
+            {"prompt": "Length of course: ___ weeks", "steps": [{"kind": "choose", "options": ["8", "10", "18"], "answer": "10"}], "answer": "10", "evidence": "It's ten weeks, and it costs 180 pounds.", "keyPair": ["Length of course", "ten weeks"], "explain": "Khoá học 10 tuần. 180 là học phí, không phải số tuần."}
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "em": "🙈",
+      "name": "Tự gõ, coi chừng sửa lời",
+      "transcript": "after",
+      "goal": "Lời bài ẩn: nghe rồi tự gõ vào ô của phiếu, sau đó mở lời và chạm câu chứa đáp án. Màn nào cũng có bẫy sửa lời hoặc đổi ý.",
+      "tip": "Nghe thấy “sorry”, “no, wait”, “actually”, “I made a mistake” thì thông tin ngay sau đó mới là đáp án. Mỗi ô 1 từ hoặc 1 số; chữ hoa hay thường đều được, nhưng phải đúng chính tả.",
+      "rounds": [
+        {
+          "id": "lf2-01",
+          "title": "Bike hire",
+          "scene": "Một người phụ nữ gọi điện thuê xe đạp.",
+          "lines": [{"who": "Staff", "g": "m", "text": "Good morning, Green Wheels bike hire."}, {"who": "Woman", "g": "f", "text": "Hi. I'd like to hire two bikes for Saturday."}, {"who": "Staff", "g": "m", "text": "No problem. For how many hours?"}, {"who": "Woman", "g": "f", "text": "Three hours. Oh no, wait, make it four hours."}, {"who": "Staff", "g": "m", "text": "That's fine. We also have helmets."}, {"who": "Woman", "g": "f", "text": "Yes, we need helmets, please."}, {"who": "Staff", "g": "m", "text": "What time will you collect the bikes?"}, {"who": "Woman", "g": "f", "text": "At 10 o'clock. Actually, can we say 10:30?", "say": "At 10 o'clock. Actually, can we say half past ten?"}],
+          "items": [
+            {"prompt": "Number of bikes: ___", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "2", "accept": ["two"], "evidence": "I'd like to hire two bikes for Saturday.", "keyPair": ["Number of bikes", "two bikes"], "explain": "“two bikes” → gõ 2 (hoặc two)."},
+            {"prompt": "Number of hours: ___", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "4", "accept": ["four"], "evidence": "Oh no, wait, make it four hours.", "keyPair": ["Number of hours", "make it four hours"], "explain": "Bẫy sửa lời: “Three hours. Oh no, wait, make it four hours” → lấy số sau cùng là 4."},
+            {"prompt": "Collection time: ___", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "10:30", "accept": ["10.30"], "evidence": "Actually, can we say 10:30?", "keyPair": ["Collection time", "10:30"], "explain": "Người nói đọc “half past ten” = 10:30. Chữ “Actually” báo hiệu cô ấy đổi từ 10 giờ sang 10 rưỡi."}
+          ]
+        },
+        {
+          "id": "lf2-02",
+          "title": "Dentist appointment",
+          "scene": "Một người đàn ông gọi điện đặt lịch khám răng.",
+          "lines": [{"who": "Receptionist", "g": "f", "text": "Hello, Park Lane Dental Clinic."}, {"who": "Man", "g": "m", "text": "Hi, I need an appointment. I have a toothache."}, {"who": "Receptionist", "g": "f", "text": "I can see you on Monday at 9:15."}, {"who": "Man", "g": "m", "text": "Sorry, I have work on Monday. Is Wednesday possible?"}, {"who": "Receptionist", "g": "f", "text": "Yes, Wednesday at 2:40 is free."}, {"who": "Man", "g": "m", "text": "Great, I'll take it."}, {"who": "Receptionist", "g": "f", "text": "Can I have your name?"}, {"who": "Man", "g": "m", "text": "Daniel Price. That's P-R-I-C-E.", "say": "Daniel Price. That's P, R, I, C, E."}],
+          "items": [
+            {"prompt": "Problem: ___", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "toothache", "evidence": "I have a toothache.", "keyPair": ["Problem", "a toothache"], "explain": "“toothache” = đau răng, viết liền thành 1 từ."},
+            {"prompt": "Day: ___", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "Wednesday", "evidence": "Yes, Wednesday at 2:40 is free.", "keyPair": ["Day", "Wednesday at 2:40"], "explain": "Bẫy: lễ tân đưa ra thứ Hai (Monday) nhưng khách bận. Lịch chốt là thứ Tư (Wednesday)."},
+            {"prompt": "Time: ___", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "2:40", "accept": ["2.40"], "evidence": "Yes, Wednesday at 2:40 is free.", "keyPair": ["Time", "2:40"], "explain": "“two forty” = 2:40. 9:15 là giờ của ngày thứ Hai mà khách đã từ chối."}
+          ]
+        },
+        {
+          "id": "lf2-03",
+          "title": "Flat viewing",
+          "scene": "Một người phụ nữ gọi văn phòng nhà đất hỏi thuê căn hộ.",
+          "lines": [{"who": "Agent", "g": "m", "text": "Hello, Home Finder Agency."}, {"who": "Woman", "g": "f", "text": "Hi, I'm calling about the flat on Mill Street."}, {"who": "Agent", "g": "m", "text": "Yes, it has two bedrooms and a small garden."}, {"who": "Woman", "g": "f", "text": "How much is the rent?"}, {"who": "Agent", "g": "m", "text": "It's 850 pounds a month. Sorry, I made a mistake, it's 880 pounds."}, {"who": "Woman", "g": "f", "text": "OK. Can I see it this week?"}, {"who": "Agent", "g": "m", "text": "How about Thursday afternoon?"}, {"who": "Woman", "g": "f", "text": "Thursday is difficult for me. Friday morning would be better."}],
+          "items": [
+            {"prompt": "Address: ___ Street", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "Mill", "evidence": "Hi, I'm calling about the flat on Mill Street.", "keyPair": ["Address", "Mill Street"], "explain": "Tên đường là Mill. Ô đã có sẵn chữ Street nên chỉ gõ Mill."},
+            {"prompt": "Rent: £___ per month", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "880", "evidence": "Sorry, I made a mistake, it's 880 pounds.", "keyPair": ["Rent", "880 pounds"], "explain": "Bẫy sửa lời: 850 bị sửa thành 880 (“I made a mistake”)."},
+            {"prompt": "Viewing: ___ morning", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "Friday", "evidence": "Friday morning would be better.", "keyPair": ["Viewing", "Friday morning"], "explain": "Người môi giới gợi ý thứ Năm (Thursday) nhưng cô ấy bận. Cô ấy chọn sáng thứ Sáu."}
+          ]
+        },
+        {
+          "id": "lf2-04",
+          "title": "Party food",
+          "scene": "Một người đàn ông gọi điện đặt đồ ăn cho tiệc sinh nhật.",
+          "lines": [{"who": "Caterer", "g": "f", "text": "Hello, Golden Spoon Catering."}, {"who": "Man", "g": "m", "text": "Hi. I'm organising a birthday party and I need some food."}, {"who": "Caterer", "g": "f", "text": "How many guests are you expecting?"}, {"who": "Man", "g": "m", "text": "About forty. No, sorry, my wife says fifty."}, {"who": "Caterer", "g": "f", "text": "And what kind of food would you like?"}, {"who": "Man", "g": "m", "text": "Sandwiches and some fruit. We'll make the cake ourselves."}, {"who": "Caterer", "g": "f", "text": "When is the party?"}, {"who": "Man", "g": "m", "text": "It's on the 9th of June."}],
+          "items": [
+            {"prompt": "Number of guests: ___", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "50", "accept": ["fifty"], "evidence": "No, sorry, my wife says fifty.", "keyPair": ["Number of guests", "my wife says fifty"], "explain": "Bẫy sửa lời: “About forty. No, sorry… fifty” → 50. FIFty nhấn âm đầu, khác fifTEEN (15)."},
+            {"prompt": "Food: sandwiches and ___", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "fruit", "evidence": "Sandwiches and some fruit.", "keyPair": ["Food", "some fruit"], "explain": "Họ đặt bánh mì kẹp và trái cây. Bánh kem (cake) họ tự làm nên không điền."},
+            {"prompt": "Date: ___ June", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}, {"kind": "tapSentence"}], "answer": "9th", "accept": ["9", "ninth"], "evidence": "It's on the 9th of June.", "keyPair": ["Date", "the 9th of June"], "explain": "“the ninth of June” → 9th (gõ 9 cũng được)."}
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "em": "🎧",
+      "name": "Như đề thật",
+      "transcript": "real",
+      "goal": "Chỉ nghe, điền phiếu bằng ONE WORD AND/OR A NUMBER. Có tên đường được đánh vần và thông tin gây nhiễu. Lời bài hiện sau khi trả lời.",
+      "tip": "Phần đã in sẵn trong ô (Road, room, swimming…) thì không gõ lại. Lỡ mất 1 ô thì bỏ qua, nghe ô sau, vì đáp án đi theo thứ tự. Tên được đánh vần: viết từng chữ cái ra giấy trước rồi mới gõ.",
+      "rounds": [
+        {
+          "id": "lf3-01",
+          "title": "Tennis club",
+          "scene": "Một người mẹ gọi điện đăng ký câu lạc bộ quần vợt cho con trai.",
+          "lines": [{"who": "Coach", "g": "m", "text": "Riverside Tennis Club, good evening."}, {"who": "Woman", "g": "f", "text": "Hi, I'd like to join the club for my son."}, {"who": "Coach", "g": "m", "text": "How old is he?"}, {"who": "Woman", "g": "f", "text": "He's eleven. He'll be twelve in May."}, {"who": "Coach", "g": "m", "text": "Juniors train on Saturday mornings. Can I take his name?"}, {"who": "Woman", "g": "f", "text": "Leo Hartley. That's H-A-R-T-L-E-Y.", "say": "Leo Hartley. That's H, A, R, T, L, E, Y."}, {"who": "Coach", "g": "m", "text": "He'll need his own racket. We provide the balls."}],
+          "items": [{"prompt": "Age: ___", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}], "answer": "11", "accept": ["eleven"], "evidence": "He's eleven.", "keyPair": ["Age", "He's eleven"], "explain": "Bẫy: 12 là tuổi cậu bé sẽ có vào tháng Năm. Bây giờ cậu 11 tuổi."}, {"prompt": "Surname: ___", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}], "answer": "Hartley", "evidence": "That's H-A-R-T-L-E-Y.", "explain": "Tên được đánh vần H-A-R-T-L-E-Y. Chữ E đọc là “i”, chữ Y đọc là “goai”."}, {"prompt": "Must bring: own ___", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}], "answer": "racket", "accept": ["racquet"], "evidence": "He'll need his own racket.", "keyPair": ["Must bring", "his own racket"], "explain": "Câu lạc bộ có sẵn bóng (we provide the balls), cậu bé chỉ phải mang vợt (racket)."}]
+        },
+        {
+          "id": "lf3-02",
+          "title": "Furniture delivery",
+          "scene": "Một người đàn ông gọi cửa hàng nội thất hẹn giao bàn.",
+          "lines": [{"who": "Assistant", "g": "f", "text": "Hello, Oak and Pine furniture. How can I help?"}, {"who": "Man", "g": "m", "text": "Hello, I bought a table last week and I'd like to arrange the delivery."}, {"who": "Assistant", "g": "f", "text": "Sure. What's your address?"}, {"who": "Man", "g": "m", "text": "It's 42 Kingsley Road. K-I-N-G-S-L-E-Y.", "say": "It's 42 Kingsley Road. K, I, N, G, S, L, E, Y."}, {"who": "Assistant", "g": "f", "text": "We deliver on Tuesdays and Fridays."}, {"who": "Man", "g": "m", "text": "Friday, please. I'm at work on Tuesday."}, {"who": "Assistant", "g": "f", "text": "The delivery costs 25 pounds. The driver can also take away your old table for 10 pounds more."}, {"who": "Man", "g": "m", "text": "No thanks, I'll keep the old one."}],
+          "items": [
+            {"prompt": "Address: 42 ___ Road", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}], "answer": "Kingsley", "evidence": "It's 42 Kingsley Road.", "keyPair": ["Address", "42 Kingsley Road"], "explain": "Tên đường được đánh vần K-I-N-G-S-L-E-Y. Số nhà 42 và chữ Road đã có sẵn trong ô."},
+            {"prompt": "Delivery day: ___", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}], "answer": "Friday", "evidence": "Friday, please.", "keyPair": ["Delivery day", "Friday, please"], "explain": "Cửa hàng giao thứ Ba và thứ Sáu. Khách chọn thứ Sáu vì thứ Ba phải đi làm."},
+            {"prompt": "Delivery charge: £___", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}], "answer": "25", "accept": ["twenty-five"], "evidence": "The delivery costs 25 pounds.", "keyPair": ["Delivery charge", "25 pounds"], "explain": "Bẫy: 10 bảng là phí mang bàn cũ đi, nhưng khách không dùng dịch vụ này (No thanks)."}
+          ]
+        },
+        {
+          "id": "lf3-03",
+          "title": "Museum visit",
+          "scene": "Một thầy giáo gọi bảo tàng đặt chỗ cho đoàn học sinh.",
+          "lines": [{"who": "Officer", "g": "f", "text": "City Museum, bookings. How can I help?"}, {"who": "Man", "g": "m", "text": "Hello. I'm a teacher and I'd like to bring a school group to the museum."}, {"who": "Officer", "g": "f", "text": "How many students?"}, {"who": "Man", "g": "m", "text": "Twenty-eight students and three teachers."}, {"who": "Officer", "g": "f", "text": "Which exhibition would you like to see?"}, {"who": "Man", "g": "m", "text": "We're studying the Romans, so the Roman exhibition, please."}, {"who": "Officer", "g": "f", "text": "Students pay 4 pounds each, and teachers are free."}, {"who": "Man", "g": "m", "text": "Great. Can we have lunch in the museum?"}, {"who": "Officer", "g": "f", "text": "Yes, you can use the picnic room on the ground floor."}],
+          "items": [
+            {"prompt": "Number of students: ___", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}], "answer": "28", "accept": ["twenty-eight"], "evidence": "Twenty-eight students and three teachers.", "keyPair": ["Number of students", "Twenty-eight students"], "explain": "28 học sinh. 3 là số giáo viên, không phải số học sinh."},
+            {"prompt": "Exhibition: ___", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}], "answer": "Roman", "accept": ["Romans"], "evidence": "We're studying the Romans, so the Roman exhibition, please.", "keyPair": ["Exhibition", "the Roman exhibition"], "explain": "Triển lãm về người La Mã (Roman). Gõ Romans cũng được."},
+            {"prompt": "Lunch: in the ___ room", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}], "answer": "picnic", "evidence": "Yes, you can use the picnic room on the ground floor.", "keyPair": ["Lunch", "the picnic room"], "explain": "Ăn trưa ở phòng picnic tại tầng trệt (ground floor). Ô đã có sẵn chữ room."}
+          ]
+        },
+        {
+          "id": "lf3-04",
+          "title": "Car hire",
+          "scene": "Một người phụ nữ gọi điện thuê xe ô tô một tuần.",
+          "lines": [{"who": "Agent", "g": "m", "text": "Good morning, Swift Car Hire."}, {"who": "Woman", "g": "f", "text": "Hi, I'd like to rent a small car for a week."}, {"who": "Agent", "g": "m", "text": "Certainly. When do you need it?"}, {"who": "Woman", "g": "f", "text": "From the 3rd of October. I'm flying back on the 10th."}, {"who": "Agent", "g": "m", "text": "Where would you like to collect the car?"}, {"who": "Woman", "g": "f", "text": "At the airport, not the city centre."}, {"who": "Agent", "g": "m", "text": "The price is 190 pounds, including insurance."}],
+          "items": [
+            {"prompt": "Start date: ___ October", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}], "answer": "3rd", "accept": ["3", "third"], "evidence": "From the 3rd of October.", "keyPair": ["Start date", "the 3rd of October"], "explain": "Bẫy: ngày 10 là ngày cô ấy bay về (trả xe). Ngày bắt đầu thuê là ngày 3."},
+            {"prompt": "Collect car at: ___", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}], "answer": "airport", "evidence": "At the airport, not the city centre.", "keyPair": ["Collect car at", "At the airport"], "explain": "Lấy xe ở sân bay (airport). “not the city centre” loại trung tâm thành phố."},
+            {"prompt": "Price includes: ___", "steps": [{"kind": "typeIn", "maxWords": 1, "allowNumber": true}], "answer": "insurance", "evidence": "The price is 190 pounds, including insurance.", "keyPair": ["Price includes", "including insurance"], "explain": "Giá 190 bảng đã gồm bảo hiểm (insurance)."}
+          ]
+        }
+      ]
+    }
+  ],
+  "exam": {
+    "title": "Harbour Sports Centre: course enrolment",
+    "plays": 2,
+    "scene": "Một người đàn ông gọi trung tâm thể thao đăng ký khoá học bơi.",
+    "lines": [
+      {
+        "who": "Receptionist",
+        "g": "f",
+        "text": "Good morning, Harbour Sports Centre. How can I help you?"
+      },
+      {
+        "who": "Man",
+        "g": "m",
+        "text": "Hello. I'd like to sign up for a swimming course for adults."
+      },
+      {
+        "who": "Receptionist",
+        "g": "f",
+        "text": "Lovely. Is that for beginners or improvers?"
+      },
+      {
+        "who": "Man",
+        "g": "m",
+        "text": "I can swim a little, so improvers, I think."
+      },
+      {
+        "who": "Receptionist",
+        "g": "f",
+        "text": "Fine. Can I have your full name?"
+      },
+      {
+        "who": "Man",
+        "g": "m",
+        "text": "Yes, it's Martin Doyle. D-O-Y-L-E.",
+        "say": "Yes, it's Martin Doyle. D, O, Y, L, E."
+      },
+      {
+        "who": "Receptionist",
+        "g": "f",
+        "text": "And your address?"
+      },
+      {
+        "who": "Man",
+        "g": "m",
+        "text": "It's 16 Westbury Lane. That's W-E-S-T-B-U-R-Y.",
+        "say": "It's 16 Westbury Lane. That's W, E, S, T, B, U, R, Y."
+      },
+      {
+        "who": "Receptionist",
+        "g": "f",
+        "text": "Thank you. The improvers group meets on Monday evenings. Sorry, I'm wrong, it's Wednesday evenings now."
+      },
+      {
+        "who": "Man",
+        "g": "m",
+        "text": "Wednesday is fine. What time?"
+      },
+      {
+        "who": "Receptionist",
+        "g": "f",
+        "text": "From 7:30 to 8:30. The course lasts eight weeks and costs 96 pounds."
+      },
+      {
+        "who": "Man",
+        "g": "m",
+        "text": "Do I need to bring anything?"
+      },
+      {
+        "who": "Receptionist",
+        "g": "f",
+        "text": "Just a swimming cap. Goggles are optional."
+      },
+      {
+        "who": "Man",
+        "g": "m",
+        "text": "And how do I pay?"
+      },
+      {
+        "who": "Receptionist",
+        "g": "f",
+        "text": "You can pay online or at reception. Most people pay online."
+      },
+      {
+        "who": "Man",
+        "g": "m",
+        "text": "I'll pay at reception when I come in."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Questions 1–9",
+        "instruction": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+        "notesTitle": "Harbour Sports Centre: Enrolment Form",
+        "maxWords": 1,
+        "items": [
+          {"prompt": "Level: ___", "answer": "improvers", "accept": ["improver"], "evidence": "I can swim a little, so improvers, I think.", "explain": "Lễ tân nêu 2 trình độ (beginners, improvers). Ông ấy biết bơi một chút nên chọn improvers."},
+          {"prompt": "Surname: ___", "answer": "Doyle", "evidence": "Yes, it's Martin Doyle.", "explain": "Họ được đánh vần D-O-Y-L-E. Martin là tên, không phải họ (surname)."},
+          {"prompt": "Address: 16 ___ Lane", "answer": "Westbury", "evidence": "It's 16 Westbury Lane.", "explain": "Đánh vần W-E-S-T-B-U-R-Y. Chữ W đọc là “đáp-bồ-diu”."},
+          {"prompt": "Class day: ___ evenings", "answer": "Wednesday", "evidence": "Sorry, I'm wrong, it's Wednesday evenings now.", "explain": "Bẫy sửa lời: lễ tân nói Monday rồi sửa lại (“Sorry, I'm wrong”) thành Wednesday."},
+          {"prompt": "Start time: ___", "answer": "7:30", "accept": ["7.30"], "evidence": "From 7:30 to 8:30.", "explain": "Lớp bắt đầu lúc 7:30. 8:30 là giờ kết thúc."},
+          {"prompt": "Length of course: ___ weeks", "answer": "8", "accept": ["eight"], "evidence": "The course lasts eight weeks and costs 96 pounds.", "explain": "Khoá học kéo dài 8 tuần."},
+          {"prompt": "Cost: £___", "answer": "96", "accept": ["ninety-six"], "evidence": "The course lasts eight weeks and costs 96 pounds.", "explain": "“ninety-six” = 96 (không phải 69 “sixty-nine”)."},
+          {"prompt": "Must bring: swimming ___", "answer": "cap", "evidence": "Just a swimming cap.", "explain": "Chỉ cần mũ bơi (swimming cap). Kính bơi (goggles) không bắt buộc (optional)."},
+          {"prompt": "Will pay: at ___", "answer": "reception", "evidence": "I'll pay at reception when I come in.", "explain": "Bẫy: lễ tân nói “most people pay online”, nhưng ông ấy chọn trả ở quầy lễ tân (reception)."}
+        ]
+      }
+    ]
+  }
+}
