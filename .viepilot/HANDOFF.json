@@ -15,10 +15,10 @@
     "docs/brainstorm/session-2026-12-15-matching-info-ladder.md",
     "docs/brainstorm/session-2026-12-15-reading-path.md"
   ],
-  "current_phase": "29c-matching-features",
-  "current_task": "29C.1",
-  "status": "phase_29b_done",
-  "next_action": "Phase 29B xong (v2.4.0 / ielts-v162). Tiep: Phase 29C Matching Features. Khong day main khi chua hoi nguoi hoc.",
+  "current_phase": "29d-tfng",
+  "current_task": "29D.1",
+  "status": "phase_29c_done",
+  "next_action": "Phase 29C xong (v2.5.0 / ielts-v163). Tiep: Phase 29D TFNG. Khong day main khi chua hoi nguoi hoc.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",

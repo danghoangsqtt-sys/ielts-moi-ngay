@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 29B — Chặng 2 Matching Headings (`v2.4.0` · `ielts-v162` · Done, chờ người học thử và cho phép đẩy main)
-- **Current Task**: Phase 29C Chặng 3 Matching Features
-- **Last Activity**: 2026-12-15 · Phase 29B xong: bộ máy bước chung cho mọi dạng (chọn từ danh sách dùng chung, loại trừ, chọn nhiều, thi chặng nhiều dạng) + 18 màn Matching Headings + thi chặng 5 đoạn 7 tiêu đề; `tests/read-path-stages.mjs`.
+- **Current Phase**: Phase 29C — Chặng 3 Matching Features (`v2.5.0` · `ielts-v163` · Done, chờ người học thử và cho phép đẩy main)
+- **Current Task**: Phase 29D Chặng 4 True / False / Not Given
+- **Last Activity**: 2026-12-15 · Phase 29C xong: 18 màn Matching Features (động từ tường thuật → 3 người + câu bằng chứng → 4 người/tổ chức kiểu IELTS) + thi chặng 5 người 7 câu.
 
 ## Progress Overview
 ```
@@ -37,7 +37,8 @@ Phase 27C: Sân Đấu 2.5D PvP + 5 Hệ    [██████████] 100
 Phase 28A: Matching từ gốc Nấc 1–3   [██████████] 100% (5/5 tasks · v2.2.0)
 Phase 29A: Đọc từ gốc + Gap Filling   [██████████] 100% (5/5 tasks · v2.3.0)
 Phase 29B: Chặng 2 Matching Headings  [██████████] 100% (4/4 tasks · v2.4.0)
-Phase 29C–29H: 6 chặng Reading còn lại [░░░░░░░░░░] 0%   (23 tasks · v2.5.0 → v3.0.0)
+Phase 29C: Chặng 3 Matching Features  [██████████] 100% (4/4 tasks · v2.5.0)
+Phase 29D–29H: 5 chặng Reading còn lại [░░░░░░░░░░] 0%   (19 tasks · v2.6.0 → v3.0.0)
 ─────────────────────────────────────────────────────
 Overall (46 tasks):                      [██████████] 100%
 ```

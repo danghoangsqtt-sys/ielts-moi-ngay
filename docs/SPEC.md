@@ -429,6 +429,10 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - **Thi chặng nhiều phần**: `exam.sections[]` mỗi phần có `instruction`, danh sách `options [{key,text}]` dùng chung (hiện thành hộp danh sách + ô thả xuống) hoặc `options` riêng từng câu (nút chọn), câu `answers[]` là chọn 2 (tính 2 điểm, chọn thừa bị trừ). `gradeExamItem` chấm theo `key`; `validateStage` kiểm mọi chặng.
 - **Chặng 2 Matching Headings** (`data/reading/path/headings.json`): Nấc 1 *Câu chủ đề* (chạm câu nêu ý chính của từng đoạn: đầu, cuối, sau However/But/In fact) · Nấc 2 *Một đoạn, ba tiêu đề* (chạm câu chủ đề rồi chọn 1 trong 3: đúng, quá hẹp, lạc đề) · Nấc 3 *Bốn đoạn, sáu tiêu đề* (2 tiêu đề thừa, mỗi tiêu đề dùng 1 lần). 🎓 Thi chặng: 5 đoạn, 7 tiêu đề, đạt từ 3/5.
 
+### 4.52 📖 Chặng 3 Matching Features (v2.5.0)
+- Dữ liệu `data/reading/path/features.json`, danh sách người dùng chung của màn `people` (bước `choose` với `@people`).
+- Nấc 1 *Ai nói gì?* (2 người; chọn người rồi chạm động từ tường thuật bằng bước `tapWord`) · Nấc 2 *Ba người* (chọn người rồi chạm câu bằng chứng; 1 người dùng 2 lần; đại từ he/she nối về người vừa nhắc) · Nấc 3 *Kiểu IELTS* (4 người hoặc tổ chức, 3 đoạn, 5 ý kiến, có bẫy cùng chủ đề khác người). 🎓 Thi chặng: 5 đoạn, 5 người/tổ chức, 7 câu, ô thả xuống có tên người.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

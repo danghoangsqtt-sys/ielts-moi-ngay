@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 2.5.0 · 2026-12-15
+
+- 📖 Đọc từ gốc · **Chặng 3 Matching Features** đủ 18 màn: chọn người rồi chạm động từ tường thuật (says, argues, found, warns…) → 3 người, chọn người rồi chạm câu bằng chứng (có người dùng 2 lần) → kiểu IELTS 4 người/tổ chức, đoạn văn dài, có bẫy “người nhắc cùng chủ đề nhưng không nói ý đó”.
+- 🎓 Thi chặng 3: 5 người/tổ chức, 7 câu, “NB You may use any letter more than once”.
+- `ielts-v163`.
+
 ## 2.4.0 · 2026-12-15
 
 - 📖 Đọc từ gốc · **Chặng 2 Matching Headings** đủ 18 màn: chạm câu chủ đề (đầu đoạn, cuối đoạn, sau “However”) → tìm câu chủ đề rồi chọn 1 trong 3 tiêu đề (bẫy “quá hẹp” có lời nhắc riêng) → nối 4 đoạn với 6 tiêu đề, tiêu đề đã dùng bị mờ.
