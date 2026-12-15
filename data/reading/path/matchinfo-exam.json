@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "title": "The world's seed banks",
+  "minutes": 12,
+  "paragraphs": [
+    { "letter": "A", "text": "Around the world, there are more than one thousand seed banks. These are collections of seeds kept in cold, dry rooms so that they stay alive for many years. Their purpose is simple: if a plant disappears from farms or from the wild, its seeds can be used to grow it again." },
+    { "letter": "B", "text": "The most famous seed bank is on Svalbard, a group of islands between Norway and the North Pole. It was built inside a mountain, where the rock keeps the temperature low even if the electricity fails. Countries send copies of their seeds there for safe keeping, in the same way that people store copies of important files." },
+    { "letter": "C", "text": "Seed banks have already proved their value. During the war in Syria, a research centre near the city of Aleppo was forced to close. Scientists later asked for their seeds back from Svalbard and were able to start their collection again in Lebanon and Morocco." },
+    { "letter": "D", "text": "Not all seeds can be stored in this way. The seeds of some tropical trees, as well as avocados and cocoa, die if they are dried or frozen. For these plants, scientists must keep living plants in special gardens or store small pieces of plant tissue in liquid nitrogen, which is far more expensive." },
+    { "letter": "E", "text": "Running a seed bank is not only about storage. Staff must test the seeds every few years to check that they can still grow. When the number of living seeds falls, a sample must be planted and new seeds collected, which can take several seasons for some crops." },
+    { "letter": "F", "text": "Some experts argue that seed banks are not enough on their own. They point out that a seed kept in a freezer cannot adapt to a changing climate in the way that plants growing in fields can. For this reason, they believe farmers should also be paid to keep growing traditional local varieties." }
+  ],
+  "sections": [
+    {
+      "title": "Questions 1–7",
+      "instruction": "The reading passage has six paragraphs, A–F. Which paragraph contains the following information? NB You may use any letter more than once.",
+      "hideList": true,
+      "options": [{ "key": "A" }, { "key": "B" }, { "key": "C" }, { "key": "D" }, { "key": "E" }, { "key": "F" }],
+      "items": [
+        { "prompt": "an example of a seed collection that was rebuilt after a conflict", "answer": "C", "evidence": "Scientists later asked for their seeds back from Svalbard and were able to start their collection again in Lebanon and Morocco.", "keyPair": ["rebuilt", "start their collection again"], "explain": "Chiến tranh ở Syria (conflict) → lấy lại hạt từ Svalbard, xây lại bộ sưu tập. Bẫy: đoạn B cũng có Svalbard nhưng chỉ mô tả kho." },
+        { "prompt": "a reason why some plants cannot be kept as frozen seeds", "answer": "D", "evidence": "The seeds of some tropical trees, as well as avocados and cocoa, die if they are dried or frozen.", "keyPair": ["cannot be kept as frozen seeds", "die if they are dried or frozen"], "explain": "Hạt chết khi bị sấy khô hay đông lạnh → lý do không lưu được." },
+        { "prompt": "a comparison between storing seeds and keeping copies of documents", "answer": "B", "evidence": "Countries send copies of their seeds there for safe keeping, in the same way that people store copies of important files.", "keyPair": ["copies of documents", "copies of important files"], "explain": "“in the same way that” → so sánh với việc lưu bản sao tài liệu." },
+        { "prompt": "a description of the regular checks carried out on seeds", "answer": "E", "evidence": "Staff must test the seeds every few years to check that they can still grow.", "keyPair": ["regular checks", "test the seeds every few years"], "explain": "Kiểm tra vài năm một lần → kiểm tra định kỳ." },
+        { "prompt": "the main purpose of seed banks", "answer": "A", "evidence": "Their purpose is simple: if a plant disappears from farms or from the wild, its seeds can be used to grow it again.", "keyPair": ["main purpose", "Their purpose is simple"], "explain": "“Their purpose” → mục đích chính." },
+        { "prompt": "a suggestion that farmers should receive money", "answer": "F", "evidence": "For this reason, they believe farmers should also be paid to keep growing traditional local varieties.", "keyPair": ["receive money", "be paid"], "explain": "“be paid” = nhận tiền; “believe… should” → đề xuất." },
+        { "prompt": "a reason why the location of one seed bank protects it from power cuts", "answer": "B", "evidence": "It was built inside a mountain, where the rock keeps the temperature low even if the electricity fails.", "keyPair": ["power cuts", "the electricity fails"], "explain": "Đoạn B dùng 2 lần. Trong núi đá → vẫn lạnh khi mất điện. Bẫy: đoạn D có “liquid nitrogen” (cách lưu khác), không nói mất điện." }
+      ]
+    }
+  ]
+}

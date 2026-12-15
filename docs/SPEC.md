@@ -405,6 +405,55 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 ### 4.48 Thẻ tác giả và nhóm Zalo cộng đồng (v2.1.0)
 - `AUTHOR` trong `js/about.js` có thêm `avatar` (ảnh tròn 320px) và `zalo` (link nhóm cộng đồng). `authorCardHtml()` là thẻ tác giả (ảnh, tên, DHsystem, số điện thoại) và khối mời vào nhóm Zalo góp ý (mở tab mới), hiện ở cuối trang Cài đặt (v2.1.1). `aboutHtml({ card })` thêm phần giới thiệu và bản quyền; mục con Sao lưu dùng `card: false`.
 
+### 4.49 🧩 Matching từ gốc + Tra từ chạm-là-hiện (v2.2.0)
+- **Vị trí**: Luyện tập → 📖 Đọc → thẻ `🧩 Matching từ gốc` ở đầu danh sách (`js/match-ladder.js`, lõi thuần `js/match-core.js`, dữ liệu tự soạn `data/reading/matching-ladder.json`).
+- **Lộ trình 5 nấc** (nấc 4–5 có từ v2.7.0, mục 4.54): Nấc 1 *Săn từ khóa* (chạm từ đồng nghĩa trong 1 câu) · Nấc 2 *Câu bằng chứng* (chọn loại manh mối trong 9 loại: lý do, ví dụ, so sánh, định nghĩa, lợi ích, mô tả, cách làm, mục tiêu, vấn đề; rồi chạm câu bằng chứng) · Nấc 3 *Hai căn phòng* (chọn đoạn A/B rồi chạm câu bằng chứng). Mỗi nấc 6 màn, mở tự do; nấc sau có nhãn "Nên làm trước" khi nấc trước chưa xong một nửa.
+- **Chấm sao** mỗi manh mối tối đa 3★: đúng bước đầu ngay lần đầu (nấc 1 tự có), đúng bằng chứng ngay lần đầu, không dùng gợi ý. Sai thì làm lại đến khi đúng; lời giải tiếng Việt trích câu bằng chứng và cặp "từ trong manh mối ↔ cách nói lại trong bài".
+- **Thưởng** chỉ khi xong cả màn: lần đầu `6 + 6×tỉ lệ sao` EXP Đọc (`rea`) và `5 + 5×tỉ lệ sao` vàng; làm lại 3 EXP + 2 vàng. Cộng `log.reading` và `totals.games`. Bỏ dở không cộng gì. Tiến độ ở `meta.matchLadder = { done: { [roundId]: { stars, max, plays, at } } }` (giữ số sao cao nhất).
+- **Tra từ chạm-là-hiện** (`js/tap-lookup.js`): trong màn chơi bật `🔍 Tra từ` để chạm từ trong bài; từ trong manh mối và lời giải luôn chạm tra được. Thẻ nổi có nghĩa Việt, IPA, loại từ, câu ví dụ, nút 🔊 và `🔖 Lưu vào thẻ ôn` (bài "Matching · Nấc N"). Tra bằng `lookupWord` trong `js/dict.js`: thử các dạng gốc (studies → study, watched → watch…), kho offline → `meta.dictCache` → mạng. Tôn trọng khóa từ điển khi đấu PvP. Tra và lưu **không cộng EXP / vàng**.
+- **Nội dung**: 18 màn tự viết ở mức A2–B1. Đề youpass chỉ dùng để phân tích dạng đề (số đoạn, độ dài, kiểu câu hỏi, bẫy), không chép câu chữ.
+
+### 4.50 📖 Đọc từ gốc + Chặng 1 Gap Filling (v2.3.0)
+- **Vị trí**: Luyện tập → 📖 Đọc → thẻ `📖 Đọc từ gốc` ở đầu danh sách (thay thẻ 🧩 cũ). Giao diện `js/read-path.js`, lõi thuần `js/rp-core.js`, dữ liệu chặng 1 `data/reading/path/gap-fill.json`.
+- **Bản đồ 8 chặng** theo thứ tự người học chọn: 1 Gap Filling · 2 Matching Headings · 3 Matching Features · 4 True/False/Not Given · 5 Matching Information · 6 Multiple Choice (1 đáp án) · 7 Các dạng còn lại · 8 🎓 Đề tổng hợp. Chặng chưa có bài hiện "Sắp có". Chặng có bài đầu tiên chưa đạt thi chặng được tô "Tiếp theo"; chặng có bài phía sau gắn "Nên làm trước: Chặng N". Mở tự do, không khóa cứng.
+- **Chặng 5** mở 🧩 Matching từ gốc (mục 4.49) và tính tiến độ từ `meta.matchLadder` có sẵn (không chuyển, không xoá).
+- **Chặng 1 Gap Filling**: 3 nấc × 6 màn × 3 câu. Nấc 1 *Chọn từ trong hộp* (4 lựa chọn: 1 đúng, 1 sai loại từ, 1 sai nghĩa) · Nấc 2 *Đoán loại từ rồi tìm* (chọn danh từ / động từ / tính từ / số rồi chạm đúng từ trong bài) · Nấc 3 *Tự gõ đúng luật* (tối đa 2 từ và/hoặc 1 con số).
+- **Chấm câu tự gõ** (`checkTypeIn`): không phân biệt hoa thường và dấu câu; con số không tính là từ; quá số từ là sai với lý do rõ (mạo từ cũng tính là từ, nên "the mobile app" là 3 từ); gần đúng (lệch ≤ 2 ký tự) báo "sai chính tả"; bỏ mạo từ đầu nếu còn trong giới hạn; `accept[]` cho cách viết khác (3,000 / 3000).
+- **Sao** dùng chung `clueStars`: câu 2 bước thì sai bước đầu mất ★1, sai bước cuối mất ★2; câu 1 bước chỉ mất ★2 khi sai; dùng gợi ý mất ★3. Gợi ý nấc 2 nêu dấu hiệu loại từ, các nấc khác tô vàng câu chứa đáp án.
+- **🎓 Thi chặng**: note completion 6 chỗ trống trên đoạn văn 3 đoạn, đúng format IELTS, không gợi ý, không tra từ khi làm (bật lại khi xem lời giải). Đúng từ 60% (4/6) là đạt, ghi `meta.readPath.passed.gap` và chặng hiện "✅ Đã có kỹ năng".
+- **Thưởng** chỉ khi xong cả màn (như 4.49) hoặc khi nộp bài thi: lần đầu đạt `10 + 10×tỉ lệ` EXP Đọc và vàng; thi lại hay chưa đạt `3 + 3×tỉ lệ` EXP, `2 + 2×tỉ lệ` vàng. Bỏ dở không cộng gì. Tiến độ `meta.readPath = { done: { [roundId]: { stars, max, plays, at } }, passed: { [chặng]: { score, total, at } }, exams: { [chặng]: { best, total, plays, at } } }`.
+- **Nội dung**: tự viết A2–B1, không chép đề có bản quyền.
+
+### 4.51 📖 Chặng 2 Matching Headings + bộ máy nhiều dạng (v2.4.0)
+- **Bộ máy bước chung** (`js/rp-core.js`): `resolveStep` cho phép `options: "@khoá"` lấy danh sách dùng chung của màn (vd `@headings`) và `answer` ghi bằng chỉ số hay chính chữ. Kiểu bước: `choose` · `eliminate` (gạch `count` lựa chọn sai, gạch nhầm đáp án đúng là sai) · `pickAll` (chọn lần lượt đủ các đáp án đúng) · `tapWord` · `tapSentence` · `typeIn`. Bước `choose` có thể kèm `why: { chỉ số: lý do }` để nói vì sao lựa chọn đó là bẫy. Màn `unique: true` làm mờ lựa chọn đã là đáp án của câu khác.
+- **Thi chặng nhiều phần**: `exam.sections[]` mỗi phần có `instruction`, danh sách `options [{key,text}]` dùng chung (hiện thành hộp danh sách + ô thả xuống) hoặc `options` riêng từng câu (nút chọn), câu `answers[]` là chọn 2 (tính 2 điểm, chọn thừa bị trừ). `gradeExamItem` chấm theo `key`; `validateStage` kiểm mọi chặng.
+- **Chặng 2 Matching Headings** (`data/reading/path/headings.json`): Nấc 1 *Câu chủ đề* (chạm câu nêu ý chính của từng đoạn: đầu, cuối, sau However/But/In fact) · Nấc 2 *Một đoạn, ba tiêu đề* (chạm câu chủ đề rồi chọn 1 trong 3: đúng, quá hẹp, lạc đề) · Nấc 3 *Bốn đoạn, sáu tiêu đề* (2 tiêu đề thừa, mỗi tiêu đề dùng 1 lần). 🎓 Thi chặng: 5 đoạn, 7 tiêu đề, đạt từ 3/5.
+
+### 4.52 📖 Chặng 3 Matching Features (v2.5.0)
+- Dữ liệu `data/reading/path/features.json`, danh sách người dùng chung của màn `people` (bước `choose` với `@people`).
+- Nấc 1 *Ai nói gì?* (2 người; chọn người rồi chạm động từ tường thuật bằng bước `tapWord`) · Nấc 2 *Ba người* (chọn người rồi chạm câu bằng chứng; 1 người dùng 2 lần; đại từ he/she nối về người vừa nhắc) · Nấc 3 *Kiểu IELTS* (4 người hoặc tổ chức, 3 đoạn, 5 ý kiến, có bẫy cùng chủ đề khác người). 🎓 Thi chặng: 5 đoạn, 5 người/tổ chức, 7 câu, ô thả xuống có tên người.
+
+### 4.53 📖 Chặng 4 True / False / Not Given (v2.6.0)
+- Dữ liệu `data/reading/path/tfng.json`; mỗi màn có `options` dùng chung (`True/False` ở nấc 1, `True/False/Not Given` từ nấc 2), bước `choose` với `@options`.
+- Câu True/False có 2 bước (chọn → chạm câu bằng chứng); câu Not Given chỉ 1 bước, lời giải vẫn trích câu cùng chủ đề để chỉ ra bài “im lặng” về chi tiết được hỏi. Lựa chọn sai có `why` giải thích (vd chọn False cho câu Not Given).
+- 🎓 Thi chặng: bài 4 đoạn, phần 1 năm câu TRUE/FALSE/NOT GIVEN, phần 2 hai câu YES/NO/NOT GIVEN (đoạn cuối là ý kiến tác giả “In my view”). Ô thả xuống, đạt từ 5/7.
+
+### 4.54 📖 Chặng 5 Matching Information nấc 4–5 + thi chặng (v2.7.0)
+- `data/reading/matching-ladder.json` thêm 12 màn: Nấc 4 *Bốn căn phòng* (4 đoạn A–D, 5 manh mối, ít nhất 1 đoạn chứa 2 manh mối) · Nấc 5 *Vụ án mini IELTS* (5 đoạn A–E, 5 manh mối, đúng 1 đoạn không dùng và chữ của đoạn đó đổi qua các màn; mỗi màn có bẫy “nhắc lướt”: đoạn có chữ trùng chủ đề nhưng không chứa loại thông tin được hỏi). Chơi bằng bộ máy cũ của mục 4.49 (chọn đoạn → chạm câu bằng chứng).
+- Trang chặng 5 trong Đọc từ gốc: thẻ “Matching từ gốc · 5 nấc” (đếm từ `meta.matchLadder`, không chuyển, không xoá) + thẻ 🎓 Thi chặng từ `data/reading/path/matchinfo-exam.json` (6 đoạn, 7 câu, ô thả xuống A–F, đạt từ 5/7, ghi `meta.readPath.passed.matchinfo`). Nút quay lại của Matching từ gốc trở về trang chặng 5.
+
+### 4.55 📖 Chặng 6 Multiple Choice (1 đáp án) (v2.8.0)
+- Dữ liệu `data/reading/path/mcq.json`. Nấc 1 *Loại trừ*: bước `eliminate` (`count: 2`, gạch nhầm đáp án đúng là sai và mất ★1) rồi `choose` trong các lựa chọn còn lại (lựa chọn đã gạch bị mờ, không bấm được) · Nấc 2 *Bẫy chép chữ*: `choose` có `why` cho lựa chọn chép chữ của bài, rồi `tapSentence` · Nấc 3 *Kiểu IELTS*: 2 đoạn, 4 câu, câu cuối hỏi ý chính / tiêu đề và chạm câu nêu ý chính.
+- 🎓 Thi chặng: 4 đoạn, 5 câu, mỗi câu có `options` riêng A–D hiển thị thành nút chọn, đạt từ 3/5.
+
+### 4.56 📖 Chặng 7 Các dạng còn lại (v2.9.0)
+- Dữ liệu `data/reading/path/others.json`. Nấc 1 *Chọn TWO*: bước `pickAll` (5 lựa chọn, `answers` 2 chỉ số; bấm sai mất ★, chọn đúng thì giữ màu) rồi `tapSentence` · Nấc 2 *Ghép đuôi câu*: màn có `endings` (5 đuôi) + `unique: true`; bước `choose` với `options: "@endings"`, đuôi đã dùng hiện mờ “(đã dùng)” · Nấc 3 *Trả lời ngắn*: `tapSentence` (tìm câu trước) rồi `typeIn` `maxWords: 3`, nhận các cách viết trong `accept[]`.
+- 🎓 Thi chặng: 3 phần (Choose TWO bằng ô tick, tối đa 2, tính 2 điểm; Sentence endings bằng ô thả xuống A–E; Short-answer bằng ô gõ). Tổng 8 điểm, đạt từ 5.
+
+### 4.57 📖 Chặng 8 Thi thử Reading (v3.0.0)
+- Dữ liệu `data/reading/path/mock.json` = `{ id: 'mock', intro, tests: [3 × { id, title, minutes: 20, paragraphs, sections }] }`. Mỗi phần có `type` = id chặng (gap · headings · features · tfng · matchinfo · mcq · others) để thống kê; mỗi đề 13 điểm, ít nhất 3 dạng.
+- Trang chặng 8 liệt kê 3 đề (điểm cao nhất, số lần làm). Khi làm: đồng hồ đếm ngược (đỏ khi còn dưới 2 phút), hết giờ tự nộp; rời giữa chừng phải xác nhận. Nộp xong: `meta.readPath.exams[mock-N]` lưu điểm cao nhất, `meta.readPath.weak[type]` cộng dồn số câu sai/tổng, đạt từ 8/13 ghi `passed.mock`. Thưởng qua `ctx.onComplete` như thi chặng.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

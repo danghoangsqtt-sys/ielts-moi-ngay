@@ -1,0 +1,345 @@
+{
+  "version": 1,
+  "id": "headings",
+  "name": "Matching Headings",
+  "intro": "Matching Headings hỏi ý chính của cả đoạn, không hỏi chi tiết. Bí quyết: tìm câu chủ đề (thường là câu đầu, có khi câu cuối hoặc câu ngay sau “However / But”), rồi chọn tiêu đề nói lại đúng ý đó. Tiêu đề bẫy thường chỉ nói một chi tiết nhỏ trong đoạn.",
+  "levels": [
+    {
+      "level": 1,
+      "em": "🎯",
+      "name": "Câu chủ đề",
+      "goal": "Mỗi đoạn có 1 câu nêu ý chính. Chạm vào câu đó.",
+      "tip": "Câu chủ đề nói chung, các câu còn lại đưa ví dụ, số liệu hay lý do để giải thích nó. Thử hỏi: “Câu nào mà các câu khác đều đang nói thêm về nó?”. Nó hay đứng đầu đoạn, nhưng nếu có “However” thì ý chính thường nằm ngay sau chữ đó.",
+      "rounds": [
+        {
+          "id": "h1-01",
+          "title": "Life in a small village",
+          "paragraphs": [
+            { "letter": "A", "text": "Life in a small village is quiet and slow. There is only one shop and one bus a day. Most evenings, people sit outside and talk to their neighbours." },
+            { "letter": "B", "text": "Many young people leave the village after school. They move to the city to study or find work. Only a few of them come back later." },
+            { "letter": "C", "text": "The village has a lot of old houses and a beautiful river. Every weekend, visitors come to take photos and eat local food. Tourism is now the main source of money for the village." }
+          ],
+          "items": [
+            { "prompt": "Đoạn A: câu nào nêu ý chính?", "showAnswer": false, "steps": [{ "kind": "tapSentence", "ask": "Chạm vào câu chủ đề của đoạn A." }], "answer": "Câu đầu", "evidence": "Life in a small village is quiet and slow.", "explain": "Câu đầu nêu ý chung (cuộc sống yên tĩnh, chậm). Hai câu sau là ví dụ: chỉ một cửa hàng, ngồi nói chuyện với hàng xóm." },
+            { "prompt": "Đoạn B: câu nào nêu ý chính?", "showAnswer": false, "steps": [{ "kind": "tapSentence", "ask": "Chạm vào câu chủ đề của đoạn B." }], "answer": "Câu đầu", "evidence": "Many young people leave the village after school.", "explain": "Ý chính là người trẻ rời làng. Câu 2 nói họ đi đâu, câu 3 nói ít người quay lại: đều là chi tiết thêm." },
+            { "prompt": "Đoạn C: câu nào nêu ý chính?", "showAnswer": false, "steps": [{ "kind": "tapSentence", "ask": "Chạm vào câu chủ đề của đoạn C." }], "answer": "Câu cuối", "evidence": "Tourism is now the main source of money for the village.", "explain": "Đoạn này để ý chính ở cuối: du lịch là nguồn thu chính. Nhà cổ, dòng sông, khách chụp ảnh là các chi tiết dẫn tới kết luận đó." }
+          ]
+        },
+        {
+          "id": "h1-02",
+          "title": "Pets at home",
+          "paragraphs": [
+            { "letter": "A", "text": "Owning a pet can make people healthier. Dog owners walk more every day. Studies also show that stroking a cat can lower stress." },
+            { "letter": "B", "text": "Some people think that pets are cheap to keep. However, the real cost of a pet is often very high. Food, toys and visits to the vet can cost hundreds of dollars a year." },
+            { "letter": "C", "text": "Before buying a pet, families should ask some questions. Who will feed it every day? Is the flat big enough for an animal?" }
+          ],
+          "items": [
+            { "prompt": "Đoạn A: câu nào nêu ý chính?", "showAnswer": false, "steps": [{ "kind": "tapSentence", "ask": "Chạm vào câu chủ đề của đoạn A." }], "answer": "Câu đầu", "evidence": "Owning a pet can make people healthier.", "explain": "Câu đầu nêu ý chung: nuôi thú cưng giúp khỏe hơn. Đi bộ nhiều và bớt căng thẳng là hai ví dụ." },
+            { "prompt": "Đoạn B: câu nào nêu ý chính?", "showAnswer": false, "steps": [{ "kind": "tapSentence", "ask": "Chạm vào câu chủ đề của đoạn B." }], "answer": "Câu sau “However”", "evidence": "However, the real cost of a pet is often very high.", "explain": "Câu đầu chỉ nêu ý của người khác (“some people think”). “However” đảo ý: ý chính của tác giả là nuôi thú cưng thật ra rất tốn kém." },
+            { "prompt": "Đoạn C: câu nào nêu ý chính?", "showAnswer": false, "steps": [{ "kind": "tapSentence", "ask": "Chạm vào câu chủ đề của đoạn C." }], "answer": "Câu đầu", "evidence": "Before buying a pet, families should ask some questions.", "explain": "Câu đầu nói chung: nên tự hỏi vài câu trước khi mua. Hai câu hỏi phía sau là ví dụ cụ thể." }
+          ]
+        },
+        {
+          "id": "h1-03",
+          "title": "Working from home",
+          "paragraphs": [
+            { "letter": "A", "text": "More people work from home than ever before. In some countries, one in four workers now stays at home at least two days a week. This number was much lower ten years ago." },
+            { "letter": "B", "text": "Working from home saves time. Workers do not need to travel to the office. Some of them use this extra hour to sleep or exercise." },
+            { "letter": "C", "text": "Some workers feel lonely at home. They miss chatting with colleagues over lunch. For this reason, many people say working from home also has a social cost." }
+          ],
+          "items": [
+            { "prompt": "Đoạn A: câu nào nêu ý chính?", "showAnswer": false, "steps": [{ "kind": "tapSentence", "ask": "Chạm vào câu chủ đề của đoạn A." }], "answer": "Câu đầu", "evidence": "More people work from home than ever before.", "explain": "Ý chính: số người làm ở nhà tăng. Câu 2–3 là số liệu chứng minh." },
+            { "prompt": "Đoạn B: câu nào nêu ý chính?", "showAnswer": false, "steps": [{ "kind": "tapSentence", "ask": "Chạm vào câu chủ đề của đoạn B." }], "answer": "Câu đầu", "evidence": "Working from home saves time.", "explain": "Câu ngắn nhất lại là ý chính: tiết kiệm thời gian. Không phải đi làm, có thêm giờ ngủ là chi tiết." },
+            { "prompt": "Đoạn C: câu nào nêu ý chính?", "showAnswer": false, "steps": [{ "kind": "tapSentence", "ask": "Chạm vào câu chủ đề của đoạn C." }], "answer": "Câu cuối", "evidence": "For this reason, many people say working from home also has a social cost.", "explain": "“For this reason” gom các chi tiết trước thành kết luận: làm ở nhà có “cái giá” về mặt xã hội (cô đơn, thiếu bạn đồng nghiệp)." }
+          ]
+        },
+        {
+          "id": "h1-04",
+          "title": "Plastic in the sea",
+          "paragraphs": [
+            { "letter": "A", "text": "Every year, millions of tonnes of plastic end up in the sea. Much of it comes from bottles and bags. Rivers carry this rubbish from cities to the ocean." },
+            { "letter": "B", "text": "Sea animals are badly affected by plastic. Turtles often eat plastic bags because they look like food. Birds can also get caught in old fishing nets." },
+            { "letter": "C", "text": "Cleaning the beach is useful, but it is not enough. Every day, more plastic arrives with the waves. The best answer is to stop using so much plastic in the first place." }
+          ],
+          "items": [
+            { "prompt": "Đoạn A: câu nào nêu ý chính?", "showAnswer": false, "steps": [{ "kind": "tapSentence", "ask": "Chạm vào câu chủ đề của đoạn A." }], "answer": "Câu đầu", "evidence": "Every year, millions of tonnes of plastic end up in the sea.", "explain": "Ý chính: rất nhiều nhựa trôi ra biển. Câu 2–3 nói nhựa từ đâu tới." },
+            { "prompt": "Đoạn B: câu nào nêu ý chính?", "showAnswer": false, "steps": [{ "kind": "tapSentence", "ask": "Chạm vào câu chủ đề của đoạn B." }], "answer": "Câu đầu", "evidence": "Sea animals are badly affected by plastic.", "explain": "Ý chính: sinh vật biển bị ảnh hưởng nặng. Rùa và chim là hai ví dụ." },
+            { "prompt": "Đoạn C: câu nào nêu ý chính?", "showAnswer": false, "steps": [{ "kind": "tapSentence", "ask": "Chạm vào câu chủ đề của đoạn C." }], "answer": "Câu cuối", "evidence": "The best answer is to stop using so much plastic in the first place.", "explain": "Đoạn dẫn dắt từ “dọn bãi biển chưa đủ” tới kết luận ở cuối: cách tốt nhất là dùng ít nhựa ngay từ đầu." }
+          ]
+        },
+        {
+          "id": "h1-05",
+          "title": "Learning a language",
+          "paragraphs": [
+            { "letter": "A", "text": "Children learn languages in a natural way. They listen a lot before they speak. They are not afraid of making mistakes." },
+            { "letter": "B", "text": "Many adults believe they are too old to learn a new language. But research shows that adults can learn just as well as children. They simply need more practice and better study habits." },
+            { "letter": "C", "text": "Some learners study with apps, while others watch films or chat online. A few even keep a diary in English. There are many different ways to practise a language today." }
+          ],
+          "items": [
+            { "prompt": "Đoạn A: câu nào nêu ý chính?", "showAnswer": false, "steps": [{ "kind": "tapSentence", "ask": "Chạm vào câu chủ đề của đoạn A." }], "answer": "Câu đầu", "evidence": "Children learn languages in a natural way.", "explain": "Ý chính: trẻ học tự nhiên. Nghe nhiều trước khi nói, không sợ sai là hai biểu hiện." },
+            { "prompt": "Đoạn B: câu nào nêu ý chính?", "showAnswer": false, "steps": [{ "kind": "tapSentence", "ask": "Chạm vào câu chủ đề của đoạn B." }], "answer": "Câu sau “But”", "evidence": "But research shows that adults can learn just as well as children.", "explain": "Câu đầu là niềm tin sai của nhiều người. “But” đưa ra ý chính: người lớn học tốt không kém trẻ em." },
+            { "prompt": "Đoạn C: câu nào nêu ý chính?", "showAnswer": false, "steps": [{ "kind": "tapSentence", "ask": "Chạm vào câu chủ đề của đoạn C." }], "answer": "Câu cuối", "evidence": "There are many different ways to practise a language today.", "explain": "Đoạn liệt kê ví dụ (app, phim, nhật ký) rồi mới tóm lại ở câu cuối: có nhiều cách luyện ngôn ngữ." }
+          ]
+        },
+        {
+          "id": "h1-06",
+          "title": "Street food",
+          "paragraphs": [
+            { "letter": "A", "text": "Street food is cheap and fast. A bowl of noodles may cost only two dollars. You can eat it in ten minutes and go back to work." },
+            { "letter": "B", "text": "Some tourists worry that street food is not clean. In fact, it is often safe because it is cooked in front of you. Popular stalls also sell their food quickly, so it is always fresh." },
+            { "letter": "C", "text": "Street food tells visitors a lot about a city. The dishes show what local people like to eat. Many travellers say these meals are their best memories of a trip." }
+          ],
+          "items": [
+            { "prompt": "Đoạn A: câu nào nêu ý chính?", "showAnswer": false, "steps": [{ "kind": "tapSentence", "ask": "Chạm vào câu chủ đề của đoạn A." }], "answer": "Câu đầu", "evidence": "Street food is cheap and fast.", "explain": "Ý chính: rẻ và nhanh. Giá 2 đô và ăn trong 10 phút là ví dụ cho hai ý đó." },
+            { "prompt": "Đoạn B: câu nào nêu ý chính?", "showAnswer": false, "steps": [{ "kind": "tapSentence", "ask": "Chạm vào câu chủ đề của đoạn B." }], "answer": "Câu sau “In fact”", "evidence": "In fact, it is often safe because it is cooked in front of you.", "explain": "Câu đầu là nỗi lo của khách. “In fact” sửa lại ý đó: đồ ăn đường phố thường an toàn. Đây là ý chính của tác giả." },
+            { "prompt": "Đoạn C: câu nào nêu ý chính?", "showAnswer": false, "steps": [{ "kind": "tapSentence", "ask": "Chạm vào câu chủ đề của đoạn C." }], "answer": "Câu đầu", "evidence": "Street food tells visitors a lot about a city.", "explain": "Ý chính: đồ ăn đường phố cho du khách hiểu về thành phố. Hai câu sau giải thích thêm." }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "em": "🏷️",
+      "name": "Một đoạn, ba tiêu đề",
+      "goal": "Tìm câu chủ đề, rồi chọn tiêu đề đúng trong 3: 1 đúng, 1 quá hẹp, 1 lạc đề.",
+      "tip": "Tiêu đề “quá hẹp” chỉ nói 1 chi tiết có thật trong đoạn, nên rất dễ bị chọn nhầm. Tiêu đề đúng phải bao được cả đoạn. Luôn so tiêu đề với câu chủ đề, không so với từng chữ.",
+      "rounds": [
+        {
+          "id": "h2-01",
+          "title": "The bicycle city",
+          "paragraphs": [
+            { "letter": "A", "text": "Copenhagen is famous for its bicycles. About half of the people there ride a bike to work or school. Even the mayor cycles to the office." },
+            { "letter": "B", "text": "The city has made cycling easy and safe. It has built wide bike lanes that are separated from cars. Traffic lights for bikes turn green earlier than those for cars." },
+            { "letter": "C", "text": "Cycling has brought clear benefits to the city. The air is cleaner and the streets are quieter. Doctors also say that people there are fitter than in other capitals." }
+          ],
+          "items": [
+            { "prompt": "Đoạn A", "steps": [{ "kind": "tapSentence", "ask": "Bước 1: chạm câu chủ đề của đoạn A." }, { "kind": "choose", "ask": "Bước 2: tiêu đề nào hợp với đoạn A?", "options": ["A city where cycling is very popular", "The mayor's way of travelling", "Problems with car traffic"], "answer": 0, "why": { "1": "quá hẹp: thị trưởng đi xe đạp chỉ là 1 ví dụ trong đoạn.", "2": "lạc đề: đoạn A không nói về vấn đề giao thông ô tô." } }], "answer": "A city where cycling is very popular", "evidence": "Copenhagen is famous for its bicycles.", "keyPair": ["cycling is very popular", "famous for its bicycles"], "explain": "Câu chủ đề: thành phố nổi tiếng vì xe đạp. Tiêu đề đúng nói lại ý đó bằng từ khác: “very popular”." },
+            { "prompt": "Đoạn B", "steps": [{ "kind": "tapSentence", "ask": "Bước 1: chạm câu chủ đề của đoạn B." }, { "kind": "choose", "ask": "Bước 2: tiêu đề nào hợp với đoạn B?", "options": ["Special traffic lights", "How the city supports cyclists", "The history of the bicycle"], "answer": 1, "why": { "0": "quá hẹp: đèn giao thông chỉ là 1 trong 2 ví dụ.", "2": "lạc đề: đoạn B không nói lịch sử xe đạp." } }], "answer": "How the city supports cyclists", "evidence": "The city has made cycling easy and safe.", "keyPair": ["supports cyclists", "made cycling easy and safe"], "explain": "Ý chính: thành phố làm cho việc đạp xe dễ và an toàn. Làn riêng và đèn riêng là hai cách hỗ trợ." },
+            { "prompt": "Đoạn C", "steps": [{ "kind": "tapSentence", "ask": "Bước 1: chạm câu chủ đề của đoạn C." }, { "kind": "choose", "ask": "Bước 2: tiêu đề nào hợp với đoạn C?", "options": ["Cleaner air", "The cost of building bike lanes", "Good results of cycling"], "answer": 2, "why": { "0": "quá hẹp: không khí sạch chỉ là 1 lợi ích; đoạn còn nói đường yên tĩnh và người dân khỏe hơn.", "1": "lạc đề: đoạn C không nói chi phí." } }], "answer": "Good results of cycling", "evidence": "Cycling has brought clear benefits to the city.", "keyPair": ["Good results", "clear benefits"], "explain": "“benefits” (lợi ích) = “good results”. Tiêu đề đúng bao được cả ba lợi ích trong đoạn." }
+          ]
+        },
+        {
+          "id": "h2-02",
+          "title": "Honey bees at work",
+          "paragraphs": [
+            { "letter": "A", "text": "A honey bee colony works like a team. Each bee has a job to do. Some clean the hive, some look after young bees, and others collect food." },
+            { "letter": "B", "text": "Bees use dance to share information. When a bee finds flowers, it returns and moves in a special pattern. The dance tells other bees the direction and distance of the food." },
+            { "letter": "C", "text": "Making honey takes a lot of effort. One bee makes only a tiny amount in its whole life. A jar of honey needs the work of thousands of bees." }
+          ],
+          "items": [
+            { "prompt": "Đoạn A", "steps": [{ "kind": "tapSentence", "ask": "Bước 1: chạm câu chủ đề của đoạn A." }, { "kind": "choose", "ask": "Bước 2: tiêu đề nào hợp với đoạn A?", "options": ["Cleaning the hive", "Different roles in a colony", "Why bees sting"], "answer": 1, "why": { "0": "quá hẹp: dọn tổ chỉ là 1 việc trong nhiều việc.", "2": "lạc đề: đoạn A không nói về chuyện ong đốt." } }], "answer": "Different roles in a colony", "evidence": "A honey bee colony works like a team.", "keyPair": ["Different roles", "works like a team"], "explain": "Đàn ong “works like a team” (làm việc như một đội); câu sau nói rõ mỗi con một việc: “different roles” (vai trò khác nhau)." },
+            { "prompt": "Đoạn B", "steps": [{ "kind": "tapSentence", "ask": "Bước 1: chạm câu chủ đề của đoạn B." }, { "kind": "choose", "ask": "Bước 2: tiêu đề nào hợp với đoạn B?", "options": ["How bees communicate", "The colour of flowers", "The distance bees fly"], "answer": 0, "why": { "1": "lạc đề: đoạn không nói màu hoa.", "2": "quá hẹp: khoảng cách chỉ là 1 thông tin mà điệu nhảy truyền đi." } }], "answer": "How bees communicate", "evidence": "Bees use dance to share information.", "keyPair": ["communicate", "share information"], "explain": "“share information” (chia sẻ thông tin) = “communicate” (giao tiếp)." },
+            { "prompt": "Đoạn C", "steps": [{ "kind": "tapSentence", "ask": "Bước 1: chạm câu chủ đề của đoạn C." }, { "kind": "choose", "ask": "Bước 2: tiêu đề nào hợp với đoạn C?", "options": ["The price of honey", "A bee's life", "The hard work behind honey"], "answer": 2, "why": { "0": "lạc đề: đoạn không nói giá bán.", "1": "quá hẹp: “cả đời một con ong” chỉ là 1 chi tiết để chứng minh ý chính." } }], "answer": "The hard work behind honey", "evidence": "Making honey takes a lot of effort.", "keyPair": ["hard work", "a lot of effort"], "explain": "“a lot of effort” (rất nhiều công sức) = “hard work”." }
+          ]
+        },
+        {
+          "id": "h2-03",
+          "title": "School uniforms",
+          "paragraphs": [
+            { "letter": "A", "text": "School uniforms have a long history in Britain. The first ones appeared more than four hundred years ago. At that time, they were blue coats for poor children." },
+            { "letter": "B", "text": "Supporters say uniforms make school life fairer. Rich and poor students look the same. Nobody is judged by the brand of their clothes." },
+            { "letter": "C", "text": "Not everyone agrees, however. Some parents complain that uniforms are expensive. Many students also say that they cannot show their personality." }
+          ],
+          "items": [
+            { "prompt": "Đoạn A", "steps": [{ "kind": "tapSentence", "ask": "Bước 1: chạm câu chủ đề của đoạn A." }, { "kind": "choose", "ask": "Bước 2: tiêu đề nào hợp với đoạn A?", "options": ["Where uniforms began", "Blue coats", "Modern school rules"], "answer": 0, "why": { "1": "quá hẹp: áo khoác xanh chỉ là chi tiết của bộ đồng phục đầu tiên.", "2": "lạc đề: đoạn nói chuyện xưa, không phải nội quy hiện nay." } }], "answer": "Where uniforms began", "evidence": "School uniforms have a long history in Britain.", "keyPair": ["began", "long history"], "explain": "Đoạn kể lịch sử, khởi đầu của đồng phục: “a long history”, “first ones appeared”." },
+            { "prompt": "Đoạn B", "steps": [{ "kind": "tapSentence", "ask": "Bước 1: chạm câu chủ đề của đoạn B." }, { "kind": "choose", "ask": "Bước 2: tiêu đề nào hợp với đoạn B?", "options": ["Expensive brands", "An argument for uniforms", "Students' favourite colours"], "answer": 1, "why": { "0": "quá hẹp: hàng hiệu chỉ được nhắc trong 1 câu.", "2": "lạc đề." } }], "answer": "An argument for uniforms", "evidence": "Supporters say uniforms make school life fairer.", "keyPair": ["argument for", "Supporters say"], "explain": "“Supporters say” (người ủng hộ nói) → đây là lý lẽ ủng hộ: “an argument for”." },
+            { "prompt": "Đoạn C", "steps": [{ "kind": "tapSentence", "ask": "Bước 1: chạm câu chủ đề của đoạn C." }, { "kind": "choose", "ask": "Bước 2: tiêu đề nào hợp với đoạn C?", "options": ["Reasons some people dislike uniforms", "The cost of school books", "Parents' meetings"], "answer": 0, "why": { "1": "lạc đề: đoạn nói giá đồng phục, không phải sách.", "2": "lạc đề." } }], "answer": "Reasons some people dislike uniforms", "evidence": "Not everyone agrees, however.", "keyPair": ["dislike", "Not everyone agrees"], "explain": "“Not everyone agrees” mở ra phía phản đối; hai câu sau là lý do (đắt, không thể hiện cá tính)." }
+          ]
+        },
+        {
+          "id": "h2-04",
+          "title": "Sleep",
+          "paragraphs": [
+            { "letter": "A", "text": "Our brain is very busy while we sleep. It sorts the things we learned during the day. It also removes waste that builds up in the brain." },
+            { "letter": "B", "text": "Many teenagers do not get enough sleep. They go to bed late because of homework and phones. As a result, they often feel tired in morning classes." },
+            { "letter": "C", "text": "A few simple habits can improve sleep. Try to go to bed at the same time every night. Keep your phone out of the bedroom and avoid coffee after lunch." }
+          ],
+          "items": [
+            { "prompt": "Đoạn A", "steps": [{ "kind": "tapSentence", "ask": "Bước 1: chạm câu chủ đề của đoạn A." }, { "kind": "choose", "ask": "Bước 2: tiêu đề nào hợp với đoạn A?", "options": ["What the brain does at night", "Removing waste", "Dreams and their meaning"], "answer": 0, "why": { "1": "quá hẹp: dọn chất thải là 1 trong 2 việc não làm.", "2": "lạc đề: đoạn không nói về giấc mơ." } }], "answer": "What the brain does at night", "evidence": "Our brain is very busy while we sleep.", "keyPair": ["at night", "while we sleep"], "explain": "“while we sleep” ≈ “at night”; “very busy” → não làm nhiều việc." },
+            { "prompt": "Đoạn B", "steps": [{ "kind": "tapSentence", "ask": "Bước 1: chạm câu chủ đề của đoạn B." }, { "kind": "choose", "ask": "Bước 2: tiêu đề nào hợp với đoạn B?", "options": ["Too much homework", "A sleep problem among young people", "The best time for classes"], "answer": 1, "why": { "0": "quá hẹp: bài tập chỉ là 1 lý do thức khuya.", "2": "lạc đề." } }], "answer": "A sleep problem among young people", "evidence": "Many teenagers do not get enough sleep.", "keyPair": ["young people", "teenagers"], "explain": "“teenagers” = “young people”; “not get enough sleep” là vấn đề về ngủ." },
+            { "prompt": "Đoạn C", "steps": [{ "kind": "tapSentence", "ask": "Bước 1: chạm câu chủ đề của đoạn C." }, { "kind": "choose", "ask": "Bước 2: tiêu đề nào hợp với đoạn C?", "options": ["Why coffee is bad", "Advice for better sleep", "Choosing a new bed"], "answer": 1, "why": { "0": "quá hẹp: cà phê chỉ là 1 lời khuyên nhỏ.", "2": "lạc đề." } }], "answer": "Advice for better sleep", "evidence": "A few simple habits can improve sleep.", "keyPair": ["better sleep", "improve sleep"], "explain": "“improve sleep” = “better sleep”; cả đoạn là lời khuyên." }
+          ]
+        },
+        {
+          "id": "h2-05",
+          "title": "The night market",
+          "paragraphs": [
+            { "letter": "A", "text": "The night market started as a small group of farmers. In the beginning, they sold only fruit and vegetables from their own land. Over time, other sellers joined them." },
+            { "letter": "B", "text": "Today, the market offers almost everything. Visitors can buy clothes, phone cases and handmade toys. There are also more than fifty food stalls." },
+            { "letter": "C", "text": "The market has become a problem for people living nearby. The noise continues until midnight. Rubbish is often left in the street the next morning." }
+          ],
+          "items": [
+            { "prompt": "Đoạn A", "steps": [{ "kind": "tapSentence", "ask": "Bước 1: chạm câu chủ đề của đoạn A." }, { "kind": "choose", "ask": "Bước 2: tiêu đề nào hợp với đoạn A?", "options": ["How the market began", "Fresh vegetables", "Opening hours"], "answer": 0, "why": { "1": "quá hẹp: rau chỉ là hàng bán lúc đầu.", "2": "lạc đề." } }], "answer": "How the market began", "evidence": "The night market started as a small group of farmers.", "keyPair": ["began", "started"], "explain": "“started” = “began”: đoạn kể chợ bắt đầu thế nào." },
+            { "prompt": "Đoạn B", "steps": [{ "kind": "tapSentence", "ask": "Bước 1: chạm câu chủ đề của đoạn B." }, { "kind": "choose", "ask": "Bước 2: tiêu đề nào hợp với đoạn B?", "options": ["Fifty food stalls", "Prices at the market", "A wide range of goods"], "answer": 2, "why": { "0": "quá hẹp: hàng ăn chỉ là 1 phần.", "1": "lạc đề: đoạn không nói giá." } }], "answer": "A wide range of goods", "evidence": "Today, the market offers almost everything.", "keyPair": ["wide range of goods", "almost everything"], "explain": "“almost everything” → rất nhiều loại hàng: “a wide range of goods”." },
+            { "prompt": "Đoạn C", "steps": [{ "kind": "tapSentence", "ask": "Bước 1: chạm câu chủ đề của đoạn C." }, { "kind": "choose", "ask": "Bước 2: tiêu đề nào hợp với đoạn C?", "options": ["Late-night noise", "Complaints from local residents", "Cleaning companies"], "answer": 1, "why": { "0": "quá hẹp: tiếng ồn chỉ là 1 trong 2 vấn đề (còn rác).", "2": "lạc đề." } }], "answer": "Complaints from local residents", "evidence": "The market has become a problem for people living nearby.", "keyPair": ["local residents", "people living nearby"], "explain": "“people living nearby” = “local residents”; “a problem” → họ phàn nàn." }
+          ]
+        },
+        {
+          "id": "h2-06",
+          "title": "Electric cars",
+          "paragraphs": [
+            { "letter": "A", "text": "Electric cars are becoming more common. Last year, one in five new cars sold in Europe was electric. In some countries, the number was even higher." },
+            { "letter": "B", "text": "Electric cars are cheaper to run than petrol cars. Charging a battery costs much less than filling a tank. They also need fewer repairs because they have fewer moving parts." },
+            { "letter": "C", "text": "However, drivers still have some worries. Many towns do not have enough charging points. Long journeys can also be difficult because the batteries need to be charged often." }
+          ],
+          "items": [
+            { "prompt": "Đoạn A", "steps": [{ "kind": "tapSentence", "ask": "Bước 1: chạm câu chủ đề của đoạn A." }, { "kind": "choose", "ask": "Bước 2: tiêu đề nào hợp với đoạn A?", "options": ["Car sales in Europe", "The growing popularity of electric cars", "How batteries work"], "answer": 1, "why": { "0": "quá hẹp: châu Âu chỉ là ví dụ số liệu.", "2": "lạc đề." } }], "answer": "The growing popularity of electric cars", "evidence": "Electric cars are becoming more common.", "keyPair": ["growing popularity", "becoming more common"], "explain": "“becoming more common” = “growing popularity” (ngày càng phổ biến)." },
+            { "prompt": "Đoạn B", "steps": [{ "kind": "tapSentence", "ask": "Bước 1: chạm câu chủ đề của đoạn B." }, { "kind": "choose", "ask": "Bước 2: tiêu đề nào hợp với đoạn B?", "options": ["Saving money with an electric car", "Fewer repairs", "The price of petrol"], "answer": 0, "why": { "1": "quá hẹp: ít sửa chữa là 1 trong 2 cách tiết kiệm.", "2": "lạc đề: đoạn so sánh, không nói giá xăng." } }], "answer": "Saving money with an electric car", "evidence": "Electric cars are cheaper to run than petrol cars.", "keyPair": ["Saving money", "cheaper to run"], "explain": "“cheaper to run” (rẻ khi sử dụng) → tiết kiệm tiền." },
+            { "prompt": "Đoạn C", "steps": [{ "kind": "tapSentence", "ask": "Bước 1: chạm câu chủ đề của đoạn C." }, { "kind": "choose", "ask": "Bước 2: tiêu đề nào hợp với đoạn C?", "options": ["Concerns about electric cars", "Long holidays", "Building new roads"], "answer": 0, "why": { "1": "lạc đề: đoạn nói chuyến đi dài, không nói kỳ nghỉ.", "2": "lạc đề." } }], "answer": "Concerns about electric cars", "evidence": "However, drivers still have some worries.", "keyPair": ["Concerns", "worries"], "explain": "“worries” = “concerns” (mối lo). “However” báo hiệu chuyển sang mặt hạn chế." }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "em": "🗂️",
+      "name": "Bốn đoạn, sáu tiêu đề",
+      "goal": "Nối 4 đoạn với 6 tiêu đề. Có 2 tiêu đề thừa, mỗi tiêu đề chỉ dùng 1 lần.",
+      "tip": "Làm đoạn dễ trước. Tiêu đề đã dùng sẽ bị mờ đi. Hai tiêu đề thừa thường là bẫy: dùng lại một từ có trong bài nhưng nói sai ý, hoặc chỉ nói một chi tiết.",
+      "rounds": [
+        {
+          "id": "h3-01",
+          "title": "The public library",
+          "unique": true,
+          "headings": ["i. A place for more than books", "ii. Falling visitor numbers", "iii. A new way to borrow", "iv. Help for job seekers", "v. The library's first building", "vi. Rules about noise"],
+          "paragraphs": [
+            { "letter": "A", "text": "The town library opened in an old fire station in 1921. The building had only two rooms and a few hundred books. It was cold in winter, but people still came every day." },
+            { "letter": "B", "text": "Today, the library is much more than a room full of books. It runs music classes, chess clubs and film nights. Some people come just to meet friends." },
+            { "letter": "C", "text": "Members can now borrow e-books from home. They only need a library card and a phone. The service is free and works twenty-four hours a day." },
+            { "letter": "D", "text": "The library also helps people who are looking for work. Staff show visitors how to write a CV. Every Friday, local companies come to talk about job openings." }
+          ],
+          "items": [
+            { "prompt": "Đoạn A", "steps": [{ "kind": "choose", "options": "@headings", "answer": 4 }], "answer": "v. The library's first building", "evidence": "The town library opened in an old fire station in 1921.", "keyPair": ["first building", "opened in an old fire station"], "explain": "Đoạn A kể thư viện ra đời trong một trạm cứu hỏa cũ năm 1921: tòa nhà đầu tiên." },
+            { "prompt": "Đoạn B", "steps": [{ "kind": "choose", "options": "@headings", "answer": 0 }], "answer": "i. A place for more than books", "evidence": "Today, the library is much more than a room full of books.", "keyPair": ["more than books", "much more than a room full of books"], "explain": "Câu chủ đề nói gần như nguyên ý tiêu đề i. Lớp nhạc, cờ vua, xem phim là ví dụ." },
+            { "prompt": "Đoạn C", "steps": [{ "kind": "choose", "options": "@headings", "answer": 2 }], "answer": "iii. A new way to borrow", "evidence": "Members can now borrow e-books from home.", "keyPair": ["new way to borrow", "now borrow e-books from home"], "explain": "“now borrow e-books from home” là một cách mượn mới. Bẫy: tiêu đề ii nói số khách giảm, đoạn C không nói vậy." },
+            { "prompt": "Đoạn D", "steps": [{ "kind": "choose", "options": "@headings", "answer": 3 }], "answer": "iv. Help for job seekers", "evidence": "The library also helps people who are looking for work.", "keyPair": ["job seekers", "people who are looking for work"], "explain": "“people who are looking for work” = “job seekers”. Hai tiêu đề thừa: ii và vi." }
+          ]
+        },
+        {
+          "id": "h3-02",
+          "title": "Coffee shops",
+          "unique": true,
+          "headings": ["i. Coffee shops as offices", "ii. The first coffee houses", "iii. How to make good coffee", "iv. A changing menu", "v. The price of a cup", "vi. Competition from big chains"],
+          "paragraphs": [
+            { "letter": "A", "text": "Coffee houses first became popular in the 1600s. In London, people met there to read newspapers and discuss business. Some were even called “penny universities” because entry was so cheap." },
+            { "letter": "B", "text": "Small coffee shops now face strong competition from large chains. These companies can open many shops quickly and sell at lower prices. Some family cafés have had to close." },
+            { "letter": "C", "text": "Many customers now use coffee shops as a place to work. They bring laptops and stay for hours. Some cafés have added more power sockets for them." },
+            { "letter": "D", "text": "Coffee shops are also selling different things from before. Most of them now offer tea, juice and plant-based milk. Many also sell sandwiches and cakes." }
+          ],
+          "items": [
+            { "prompt": "Đoạn A", "steps": [{ "kind": "choose", "options": "@headings", "answer": 1 }], "answer": "ii. The first coffee houses", "evidence": "Coffee houses first became popular in the 1600s.", "keyPair": ["first coffee houses", "first became popular in the 1600s"], "explain": "Đoạn A kể thời kỳ đầu (thế kỷ 17). Bẫy: tiêu đề v nói giá, đoạn A chỉ nhắc “cheap” như một chi tiết." },
+            { "prompt": "Đoạn B", "steps": [{ "kind": "choose", "options": "@headings", "answer": 5 }], "answer": "vi. Competition from big chains", "evidence": "Small coffee shops now face strong competition from large chains.", "keyPair": ["big chains", "large chains"], "explain": "“large chains” = “big chains” (chuỗi lớn). “lower prices” là chi tiết, không phải ý chính, nên không chọn v." },
+            { "prompt": "Đoạn C", "steps": [{ "kind": "choose", "options": "@headings", "answer": 0 }], "answer": "i. Coffee shops as offices", "evidence": "Many customers now use coffee shops as a place to work.", "keyPair": ["as offices", "as a place to work"], "explain": "“a place to work” ≈ “offices”." },
+            { "prompt": "Đoạn D", "steps": [{ "kind": "choose", "options": "@headings", "answer": 3 }], "answer": "iv. A changing menu", "evidence": "Coffee shops are also selling different things from before.", "keyPair": ["changing menu", "selling different things from before"], "explain": "Bán những thứ khác trước (trà, nước ép, bánh) → thực đơn thay đổi. Thừa: iii, v." }
+          ]
+        },
+        {
+          "id": "h3-03",
+          "title": "The bamboo plant",
+          "unique": true,
+          "headings": ["i. A very fast-growing plant", "ii. Bamboo as food", "iii. A strong building material", "iv. Where bamboo grows", "v. Dangers to pandas", "vi. Bamboo in fashion"],
+          "paragraphs": [
+            { "letter": "A", "text": "Bamboo can grow faster than any other plant on Earth. Some types grow almost one metre in a single day. A new bamboo forest can be ready in only five years." },
+            { "letter": "B", "text": "In many parts of Asia, people build houses and bridges with bamboo. It is light but very strong. Some engineers say it is as strong as steel." },
+            { "letter": "C", "text": "Bamboo is also an important food. Young bamboo shoots are cooked in soups and salads. Pandas eat almost nothing else." },
+            { "letter": "D", "text": "Recently, bamboo has become popular in the clothing industry. Its soft fibres are made into shirts, socks and towels. Designers like it because it feels cool on the skin." }
+          ],
+          "items": [
+            { "prompt": "Đoạn A", "steps": [{ "kind": "choose", "options": "@headings", "answer": 0 }], "answer": "i. A very fast-growing plant", "evidence": "Bamboo can grow faster than any other plant on Earth.", "keyPair": ["very fast-growing", "grow faster than any other plant"], "explain": "“grow faster than any other plant” → cây mọc rất nhanh." },
+            { "prompt": "Đoạn B", "steps": [{ "kind": "choose", "options": "@headings", "answer": 2 }], "answer": "iii. A strong building material", "evidence": "In many parts of Asia, people build houses and bridges with bamboo.", "keyPair": ["building material", "build houses and bridges"], "explain": "Xây nhà, cầu bằng tre → vật liệu xây dựng; “very strong” → strong. Bẫy: iv nói nơi tre mọc, nhưng “Asia” chỉ là chi tiết." },
+            { "prompt": "Đoạn C", "steps": [{ "kind": "choose", "options": "@headings", "answer": 1 }], "answer": "ii. Bamboo as food", "evidence": "Bamboo is also an important food.", "keyPair": ["as food", "an important food"], "explain": "Câu chủ đề nói thẳng: tre là thức ăn quan trọng. Bẫy: v (nguy hiểm cho gấu trúc) dùng chữ “panda” có trong bài nhưng đoạn không nói nguy hiểm." },
+            { "prompt": "Đoạn D", "steps": [{ "kind": "choose", "options": "@headings", "answer": 5 }], "answer": "vi. Bamboo in fashion", "evidence": "Recently, bamboo has become popular in the clothing industry.", "keyPair": ["fashion", "clothing industry"], "explain": "“clothing industry” (ngành may mặc) ≈ “fashion”. Thừa: iv, v." }
+          ]
+        },
+        {
+          "id": "h3-04",
+          "title": "Volunteering abroad",
+          "unique": true,
+          "headings": ["i. Choosing the right programme", "ii. Why young people go", "iii. Learning the local language", "iv. Possible harm to local communities", "v. Costs of volunteering", "vi. Making friends online"],
+          "paragraphs": [
+            { "letter": "A", "text": "Every year, thousands of students spend their summer volunteering in another country. Many want to help others and see the world at the same time. Others hope the experience will look good when they apply for jobs." },
+            { "letter": "B", "text": "Volunteering abroad is rarely free. Most programmes ask volunteers to pay for food, housing and training. Flights can make the total even higher." },
+            { "letter": "C", "text": "Some experts warn that short trips can do more harm than good. Volunteers may take jobs that local people could do. Children in orphanages can also feel upset when helpers leave after two weeks." },
+            { "letter": "D", "text": "It is important to choose a programme carefully. Good organisations explain exactly where your money goes. They also give proper training before you start." }
+          ],
+          "items": [
+            { "prompt": "Đoạn A", "steps": [{ "kind": "choose", "options": "@headings", "answer": 1 }], "answer": "ii. Why young people go", "evidence": "Many want to help others and see the world at the same time.", "keyPair": ["Why", "want to help others"], "explain": "Đoạn A nêu các lý do (muốn giúp người, ngắm thế giới, đẹp hồ sơ xin việc). Ý chính nằm ở các lý do này." },
+            { "prompt": "Đoạn B", "steps": [{ "kind": "choose", "options": "@headings", "answer": 4 }], "answer": "v. Costs of volunteering", "evidence": "Volunteering abroad is rarely free.", "keyPair": ["Costs", "rarely free"], "explain": "“rarely free” (hiếm khi miễn phí) → các khoản chi phí." },
+            { "prompt": "Đoạn C", "steps": [{ "kind": "choose", "options": "@headings", "answer": 3 }], "answer": "iv. Possible harm to local communities", "evidence": "Some experts warn that short trips can do more harm than good.", "keyPair": ["harm", "more harm than good"], "explain": "“do more harm than good” → có thể gây hại. Hai ví dụ: lấy việc của người địa phương, trẻ em buồn." },
+            { "prompt": "Đoạn D", "steps": [{ "kind": "choose", "options": "@headings", "answer": 0 }], "answer": "i. Choosing the right programme", "evidence": "It is important to choose a programme carefully.", "keyPair": ["Choosing the right programme", "choose a programme carefully"], "explain": "Gần như trùng ý câu chủ đề. Thừa: iii, vi." }
+          ]
+        },
+        {
+          "id": "h3-05",
+          "title": "The city zoo",
+          "unique": true,
+          "headings": ["i. Saving animals from dying out", "ii. Better homes for animals", "iii. A popular day out", "iv. Feeding time", "v. Criticism of zoos", "vi. Jobs at the zoo"],
+          "paragraphs": [
+            { "letter": "A", "text": "The city zoo is one of the most visited places in the region. More than a million people come each year. Families especially enjoy the weekend shows." },
+            { "letter": "B", "text": "In the past, animals lived in small concrete cages. Over the last twenty years, the zoo has replaced them with large natural areas. Lions now have grass, trees and space to run." },
+            { "letter": "C", "text": "The zoo plays an important role in protecting rare species. It has helped to raise over two hundred baby turtles. Many of them have been returned to the wild." },
+            { "letter": "D", "text": "Still, some people believe that zoos should not exist. They say wild animals will never be happy in a small space. They prefer to see animals in national parks instead." }
+          ],
+          "items": [
+            { "prompt": "Đoạn A", "steps": [{ "kind": "choose", "options": "@headings", "answer": 2 }], "answer": "iii. A popular day out", "evidence": "The city zoo is one of the most visited places in the region.", "keyPair": ["popular", "most visited"], "explain": "“one of the most visited places” → nơi rất được ưa chuộng." },
+            { "prompt": "Đoạn B", "steps": [{ "kind": "choose", "options": "@headings", "answer": 1 }], "answer": "ii. Better homes for animals", "evidence": "Over the last twenty years, the zoo has replaced them with large natural areas.", "keyPair": ["Better homes", "large natural areas"], "explain": "Đoạn so sánh lồng bê tông xưa với khu tự nhiên rộng nay: chỗ ở tốt hơn. Câu chủ đề ở câu 2, sau phần “In the past”." },
+            { "prompt": "Đoạn C", "steps": [{ "kind": "choose", "options": "@headings", "answer": 0 }], "answer": "i. Saving animals from dying out", "evidence": "The zoo plays an important role in protecting rare species.", "keyPair": ["Saving animals from dying out", "protecting rare species"], "explain": "“protecting rare species” (bảo vệ loài quý hiếm) ≈ cứu loài khỏi tuyệt chủng." },
+            { "prompt": "Đoạn D", "steps": [{ "kind": "choose", "options": "@headings", "answer": 4 }], "answer": "v. Criticism of zoos", "evidence": "Still, some people believe that zoos should not exist.", "keyPair": ["Criticism", "should not exist"], "explain": "Có người cho rằng sở thú không nên tồn tại → sự chỉ trích. Thừa: iv, vi." }
+          ]
+        },
+        {
+          "id": "h3-06",
+          "title": "Smartphones and children",
+          "unique": true,
+          "headings": ["i. Rules made by families", "ii. The age of a first phone", "iii. Effects on sleep", "iv. Phones as a learning tool", "v. Online games", "vi. The cost of phone plans"],
+          "paragraphs": [
+            { "letter": "A", "text": "Children are getting their first smartphone at a younger age. Ten years ago, most got one at about thirteen. Today, many have a phone before they are ten." },
+            { "letter": "B", "text": "Phones can help children learn. They can watch science videos, practise maths with apps and look up new words. Some teachers even ask students to use phones in class." },
+            { "letter": "C", "text": "Using a screen late at night can make it hard to fall asleep. The bright light tells the brain that it is still daytime. Children who use phones in bed often sleep an hour less." },
+            { "letter": "D", "text": "Many parents now set clear limits at home. Some families have a “no phones at dinner” rule. Others ask children to leave their phones in the kitchen at night." }
+          ],
+          "items": [
+            { "prompt": "Đoạn A", "steps": [{ "kind": "choose", "options": "@headings", "answer": 1 }], "answer": "ii. The age of a first phone", "evidence": "Children are getting their first smartphone at a younger age.", "keyPair": ["age of a first phone", "first smartphone at a younger age"], "explain": "Đoạn so sánh tuổi có điện thoại đầu tiên xưa và nay." },
+            { "prompt": "Đoạn B", "steps": [{ "kind": "choose", "options": "@headings", "answer": 3 }], "answer": "iv. Phones as a learning tool", "evidence": "Phones can help children learn.", "keyPair": ["learning tool", "help children learn"], "explain": "“help children learn” → công cụ học tập. Bẫy: v (game) không có trong đoạn." },
+            { "prompt": "Đoạn C", "steps": [{ "kind": "choose", "options": "@headings", "answer": 2 }], "answer": "iii. Effects on sleep", "evidence": "Using a screen late at night can make it hard to fall asleep.", "keyPair": ["Effects on sleep", "hard to fall asleep"], "explain": "Màn hình buổi tối làm khó ngủ: tác động lên giấc ngủ." },
+            { "prompt": "Đoạn D", "steps": [{ "kind": "choose", "options": "@headings", "answer": 0 }], "answer": "i. Rules made by families", "evidence": "Many parents now set clear limits at home.", "keyPair": ["Rules made by families", "parents now set clear limits"], "explain": "“set clear limits” (đặt giới hạn rõ) ≈ quy tắc; “no phones at dinner rule” là ví dụ. Thừa: v, vi." }
+          ]
+        }
+      ]
+    }
+  ],
+  "exam": {
+    "title": "The story of the umbrella",
+    "minutes": 8,
+    "paragraphs": [
+      { "letter": "A", "text": "The umbrella is one of the oldest objects that people still use every day. Drawings from Egypt and China show that umbrellas existed more than three thousand years ago. At first, however, they were not used for rain. They gave shade from the hot sun, and only kings and rich people were allowed to carry them." },
+      { "letter": "B", "text": "The first waterproof umbrellas were probably made in China. People covered paper umbrellas with oil or wax so that water ran off the surface. The idea travelled slowly to other parts of Asia and later to Europe along trade routes." },
+      { "letter": "C", "text": "In eighteenth-century London, carrying an umbrella was seen as strange, especially for men. A traveller named Jonas Hanway is said to have walked through the city with one for thirty years. People laughed at him, and taxi drivers shouted at him because they feared they would lose customers on rainy days." },
+      { "letter": "D", "text": "The design of the umbrella changed a great deal in the nineteenth century. Heavy wooden frames were replaced by light steel ones. Later, folding umbrellas appeared, which could fit into a bag." },
+      { "letter": "E", "text": "Today, more than a billion umbrellas are sold around the world every year. Most are cheap and break easily, so many end up in rubbish bins after only a few months. Some companies now repair old umbrellas or make new ones from recycled plastic to reduce this waste." }
+    ],
+    "sections": [
+      {
+        "title": "Questions 1–5",
+        "instruction": "The reading passage has five paragraphs, A–E. Choose the correct heading for each paragraph from the list of headings below.",
+        "optionsTitle": "List of Headings",
+        "options": [
+          { "key": "i", "text": "Lighter and easier to carry" },
+          { "key": "ii", "text": "A problem with throwing umbrellas away" },
+          { "key": "iii", "text": "Protection from the sun for powerful people" },
+          { "key": "iv", "text": "The best shops for umbrellas" },
+          { "key": "v", "text": "A slow start in one European city" },
+          { "key": "vi", "text": "Keeping the rain out for the first time" },
+          { "key": "vii", "text": "Umbrellas in modern art" }
+        ],
+        "items": [
+          { "prompt": "Paragraph A", "answer": "iii", "evidence": "They gave shade from the hot sun, and only kings and rich people were allowed to carry them.", "keyPair": ["powerful people", "kings and rich people"], "explain": "Ý chính nằm sau “however”: lúc đầu ô dùng để che nắng, và chỉ vua, người giàu được dùng. “kings and rich people” ≈ “powerful people”." },
+          { "prompt": "Paragraph B", "answer": "vi", "evidence": "The first waterproof umbrellas were probably made in China.", "keyPair": ["Keeping the rain out for the first time", "first waterproof umbrellas"], "explain": "“first waterproof” (chống nước đầu tiên) = “keeping the rain out for the first time”." },
+          { "prompt": "Paragraph C", "answer": "v", "evidence": "In eighteenth-century London, carrying an umbrella was seen as strange, especially for men.", "keyPair": ["slow start", "seen as strange"], "explain": "Ở London, cầm ô bị coi là lạ, người ta cười nhạo → ô được chấp nhận chậm ở một thành phố châu Âu. Bẫy: đoạn có tên Jonas Hanway nhưng không có tiêu đề nào nói về một người." },
+          { "prompt": "Paragraph D", "answer": "i", "evidence": "Heavy wooden frames were replaced by light steel ones.", "keyPair": ["Lighter and easier to carry", "light steel ones"], "explain": "Khung gỗ nặng → khung thép nhẹ; ô gấp bỏ vừa túi → nhẹ hơn và dễ mang hơn." },
+          { "prompt": "Paragraph E", "answer": "ii", "evidence": "Most are cheap and break easily, so many end up in rubbish bins after only a few months.", "keyPair": ["throwing umbrellas away", "end up in rubbish bins"], "explain": "Ý chính: ô rẻ, mau hỏng, bị vứt vào thùng rác → vấn đề rác thải. Câu đầu chỉ là số liệu mở đầu. Thừa: iv, vii." }
+        ]
+      }
+    ]
+  }
+}

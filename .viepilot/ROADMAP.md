@@ -390,6 +390,47 @@
 **Goal**: Đưa sân đấu 2.5D hiệu ứng 5 nguyên tố rực rỡ vào cả PvP 2 người WebRTC (mở từ Cổng Đấu Trường trong Thảo Nguyên), bổ sung Trạm Hồi Phục & nhiệm vụ hàng ngày trong Thảo Nguyên.
 **Estimated Tasks**: 4 · **Dependencies**: Phase 27B (`v1.79.0`)
 
+### Phase 28A: 🧩 Matching từ gốc: Tra từ chạm-là-hiện + Nấc 1–3 (`v2.2.0` · `ielts-v160`) ✅ Done
+**Goal**: Giúp người học band 2.0 làm quen dạng Reading **Matching Information** qua game "Thám tử tìm manh mối" (chọn đoạn rồi gạch chân câu bằng chứng, tối đa 3★ mỗi manh mối). Kèm thành phần **chạm vào từ để tra nghĩa** ngay trong bài đọc.
+**Estimated Tasks**: 5 · **Dependencies**: `v2.1.2` (`ielts-v159`)
+**Source**: `docs/brainstorm/session-2026-12-15-matching-info-ladder.md` (D1–D6 + quy luật rút từ 2 đề youpass, chỉ dùng số liệu)
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 28A.1 | Tra từ chạm-là-hiện (`js/tap-lookup.js` + hàm `lookupWord` trong `js/dict.js`) | Tách đoạn văn thành `<span>` từng từ; chạm vào thì hiện thẻ nổi có nghĩa Việt, IPA, nút nghe, nút "Lưu vào thẻ ôn". Thứ tự tra: offline, `meta.dictCache`, rồi `api/dict.js`. Lưu thẻ ghi nguồn `Matching · Nấc N`; **không cộng EXP/vàng**; tôn trọng `isDictLocked()` | M |
+| 28A.2 | Dữ liệu tự soạn `data/reading/matching-ladder.json`, nấc 1–3 (18 màn) | Nấc 1: 6 màn săn từ đồng nghĩa trong 1 câu. Nấc 2: 6 màn đoạn khoảng 40 từ, có loại manh mối. Nấc 3: 6 màn 2 đoạn × 40 từ, 3 manh mối. Mỗi manh mối có `answer`, `evidence`, `keyPair`, `type`, `explain` tiếng Việt. Từ vựng A2–B1, **không lấy câu chữ từ đề có bản quyền** | L |
+| 28A.3 | Lõi game `js/match-ladder.js` (hàm thuần chấm sao + giao diện 3 kiểu màn) | Chấm: đúng đoạn 1★, đúng câu bằng chứng +1★, không gợi ý +1★. Thẻ "loại manh mối" (ví dụ/lý do/so sánh/định nghĩa/lợi ích/mô tả/cách thức/mục tiêu) từ nấc 2. Gợi ý tô từ khóa (mất ★3). Lời giải trích bằng chứng + cặp paraphrase. Thưởng EXP `rea` + vàng + `log.reading` **chỉ khi xong màn**. Tiến độ ở `meta.matchLadder`; mở khóa tự do, có nhãn "Nên làm trước" | L |
+| 28A.4 | Tích hợp mục Đọc + CSS Notion sáng + version | Thẻ `🧩 Matching từ gốc` trong mục Đọc; bản đồ 5 nấc (nấc 4–5 hiện "Sắp có"); `APP_VERSION` 2.2.0, `VERSION` `ielts-v160`, file mới vào `ASSETS`; cập nhật SPEC/PLAN/CHANGELOG | M |
+| 28A.5 | Kiểm thử `tests/phase28a.mjs` + chụp 390×844 | Test hàm chấm sao, dữ liệu hợp lệ (mỗi `evidence` có trong đoạn `answer`), thưởng chỉ khi xong; các bộ test cũ PASS; chụp màn chơi + thẻ tra từ, 0 lỗi console | M |
+
+### ~~Phase 28B / 28C~~: gộp vào Phase 29 (nấc 4–5 Matching Information → 29E; "Cầu nối" hẹn giờ → 29H)
+
+## 📖 Phase 29: Đọc từ gốc: lộ trình Reading theo từng dạng câu hỏi (`v2.3.0` → `v3.0.0`)
+**Nguồn**: `docs/brainstorm/session-2026-12-15-reading-path.md` (R1–R7). Thứ tự chặng do người học chốt 2026-12-15. Mỗi chặng 3 nấc × 6 màn tự soạn + 🎓 Thi chặng đúng format IELTS (đạt ≥ 60% là "✅ Đã có kỹ năng"). Dùng chung lõi `js/match-core.js`, tra từ chạm-là-hiện, thưởng chỉ khi xong màn.
+
+| Phase | Chặng | Bản | Nội dung | Tasks |
+|---|---|---|---|---|
+| 29A | 1 · Gap Filling | v2.3.0 | Khung 📖 Đọc từ gốc (bản đồ 8 chặng, 4 kiểu bước, thi chặng) + 18 màn Gap Filling (chọn từ hộp → đoán loại từ rồi chạm → tự gõ đúng luật số từ) + thi chặng; thẻ 🧩 chuyển vào chặng 5 | 5 |
+| 29B | 2 · Matching Headings | v2.4.0 ✅ | Câu chủ đề → 1 đoạn 3 tiêu đề (bẫy quá hẹp) → 4 đoạn 6 tiêu đề + thi chặng | 4 |
+| 29C | 3 · Matching Features | v2.5.0 ✅ | Ai nói gì (động từ tường thuật) → 3 người + bằng chứng → kiểu IELTS + thi chặng | 4 |
+| 29D | 4 · True / False / Not Given | v2.6.0 ✅ | Đúng/Sai → thêm Not Given → kiểu IELTS có chạm bằng chứng + thi chặng (có Yes/No/Not Given) | 4 |
+| 29E | 5 · Matching Information | v2.7.0 ✅ | Nấc 4–5 (bẫy "nhắc lướt", đoạn dùng 2 lần / không dùng) + thi chặng | 4 |
+| 29F | 6 · Multiple Choice (1 đáp án) | v2.8.0 ✅ | Loại trừ → bẫy chép chữ → kiểu IELTS có bằng chứng + thi chặng | 4 |
+| 29G | 7 · Các dạng còn lại | v2.9.0 ✅ | Chọn TWO → Matching sentence endings → Short-answer + thi chặng | 4 |
+| 29H | 8 · 🎓 Đề tổng hợp | v3.0.0 ✅ | 3 đề passage 500–700 từ, 13 câu trộn dạng, hẹn giờ 20 phút, tắt tra từ khi làm; bảng "Dạng bạn hay sai" | 3 |
+
+### Phase 29A: 📖 Đọc từ gốc + Chặng 1 Gap Filling (`v2.3.0` · `ielts-v161`) ✅ Done
+**Goal**: Dựng trang chung của lộ trình và hoàn thành chặng đầu tiên, để người học band 2.0 bắt đầu từ dạng dễ nhất.
+**Estimated Tasks**: 5 · **Dependencies**: Phase 28A (`v2.2.0`, `acc1af1`)
+
+| Task | Description | Acceptance Criteria | Complexity |
+|------|-------------|---------------------|------------|
+| 29A.1 | Lõi bước dùng chung `js/rp-core.js` (hàm thuần) | 4 kiểu bước `choose` / `tapWord` / `tapSentence` / `typeIn`; chấm `typeIn` bằng `norm`, bỏ mạo từ đầu, `accept[]`, luật số từ (`maxWords`, `allowNumber`) trả lý do sai cụ thể; tái dùng `clueStars`, `roundReward`, `applyProgress`; `validatePath()` kiểm dữ liệu | M |
+| 29A.2 | Trang 📖 Đọc từ gốc `js/read-path.js` | Bản đồ 8 chặng đúng thứ tự; chặng chưa có dữ liệu hiện "Sắp có"; nhãn "Nên làm trước" + làm nổi chặng kế tiếp; chặng 5 mở `js/match-ladder.js` và đọc `meta.matchLadder` (không chuyển, không xoá); tiến độ `meta.readPath`; thi chặng không gợi ý, đạt ≥ 60% ghi `passed` | L |
+| 29A.3 | Dữ liệu tự soạn `data/reading/path/gap-fill.json` | Nấc 1 chọn từ hộp (6 màn), nấc 2 đoán loại từ + chạm từ (6 màn), nấc 3 tự gõ có luật số từ (6 màn), thi chặng note completion 6 chỗ trống; mỗi câu có đáp án nằm nguyên văn trong bài, lời giải tiếng Việt + cặp paraphrase; A2–B1, không chép đề có bản quyền | L |
+| 29A.4 | Tích hợp + CSS + version | Thẻ `📖 Đọc từ gốc` thay thẻ 🧩 trong Luyện tập → Đọc; `APP_VERSION` 2.3.0, `VERSION` `ielts-v161`, file mới vào `ASSETS`; cập nhật SPEC/PLAN/CHANGELOG | M |
+| 29A.5 | Kiểm thử `tests/read-path.mjs` + chụp 390×844 | Hàm chấm `typeIn` (quá số từ, sai chính tả, mạo từ, số), dữ liệu hợp lệ, thưởng chỉ khi xong màn, `tests/matching-ladder.mjs` vẫn PASS; chơi thử 1 màn mỗi nấc + thi chặng, 0 lỗi console | M |
+
 ---
 
 ## Dependencies giữa các phase

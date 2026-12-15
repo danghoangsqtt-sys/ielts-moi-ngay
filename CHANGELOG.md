@@ -2,6 +2,64 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.0.0 · 2026-12-15
+
+- 📖 Đọc từ gốc · **Chặng 8 Thi thử Reading**: 3 đề tổng hợp tự soạn, mỗi đề 1 bài đọc + 13 câu trộn 4 dạng (Headings, T/F/NG, Multiple Choice, Matching Information, Features, Choose TWO, Sentence endings, Note completion), hẹn giờ 20 phút, tự nộp khi hết giờ.
+- 📊 Bảng **Dạng bạn hay sai** cộng dồn qua các lần làm đề, bấm vào dạng để quay về đúng chặng ôn lại.
+- 🎉 Đủ 8 chặng Đọc từ gốc: từ điền từ đến thi thử, 126 màn luyện + 7 bài thi chặng + 3 đề tổng hợp.
+- `ielts-v168`.
+
+## 2.9.0 · 2026-12-15
+
+- 📖 Đọc từ gốc · **Chặng 7 Các dạng còn lại** đủ 18 màn: **Chọn TWO** (chọn đủ 2 trong 5 lựa chọn rồi chạm câu bằng chứng) → **Ghép đuôi câu** (danh sách đuôi dùng chung, mỗi đuôi 1 lần, có đuôi thừa và bẫy sai ngữ pháp) → **Trả lời ngắn** (chạm câu chứa đáp án rồi gõ không quá 3 từ, số không tính là từ).
+- 🎓 Thi chặng 7 gồm 3 phần như đề thật: Choose TWO letters (2 điểm) · Sentence endings (ô thả xuống) · Short-answer (gõ chữ).
+- `ielts-v167`.
+
+## 2.8.0 · 2026-12-15
+
+- 📖 Đọc từ gốc · **Chặng 6 Multiple Choice (1 đáp án)** đủ 18 màn: gạch 2 lựa chọn sai trước rồi chọn (gạch nhầm đáp án đúng bị nhắc) → bẫy chép chữ (lựa chọn sai dùng y nguyên chữ của bài, có lời nhắc vì sao sai) → kiểu IELTS 2 đoạn, có câu hỏi ý chính / tiêu đề.
+- 🎓 Thi chặng 6: 5 câu A–D (nút chọn như đề máy tính), có 1 câu hỏi mục đích của cả bài.
+- `ielts-v166`.
+
+## 2.7.0 · 2026-12-15
+
+- 🧩 Matching từ gốc đủ 5 nấc: **Nấc 4 Bốn căn phòng** (4 đoạn, 5 manh mối, có đoạn dùng 2 lần) và **Nấc 5 Vụ án mini IELTS** (5 đoạn như đề thật, bẫy “nhắc lướt”, 1 đoạn không dùng và đoạn đó thay đổi qua từng màn).
+- 📖 Đọc từ gốc · Chặng 5 nay có trang riêng: vào luyện 5 nấc (giữ nguyên tiến độ cũ) + 🎓 thi chặng 6 đoạn, 7 câu “Which paragraph contains…? NB You may use any letter more than once”.
+- `ielts-v165`.
+
+## 2.6.0 · 2026-12-15
+
+- 📖 Đọc từ gốc · **Chặng 4 True / False / Not Given** đủ 18 màn: chỉ True/False (bẫy trái nghĩa, “not / never”, đổi số, all ↔ some) → thêm Not Given (bẫy “trùng chữ nhưng bài không nói”, lời nhắc riêng khi chọn FALSE cho câu bài im lặng) → kiểu IELTS 2 đoạn 5 câu.
+- True / False phải chạm câu bằng chứng; Not Given thì không cần.
+- 🎓 Thi chặng 4: 5 câu TRUE/FALSE/NOT GIVEN + 2 câu YES/NO/NOT GIVEN về ý kiến tác giả.
+- `ielts-v164`.
+
+## 2.5.0 · 2026-12-15
+
+- 📖 Đọc từ gốc · **Chặng 3 Matching Features** đủ 18 màn: chọn người rồi chạm động từ tường thuật (says, argues, found, warns…) → 3 người, chọn người rồi chạm câu bằng chứng (có người dùng 2 lần) → kiểu IELTS 4 người/tổ chức, đoạn văn dài, có bẫy “người nhắc cùng chủ đề nhưng không nói ý đó”.
+- 🎓 Thi chặng 3: 5 người/tổ chức, 7 câu, “NB You may use any letter more than once”.
+- `ielts-v163`.
+
+## 2.4.0 · 2026-12-15
+
+- 📖 Đọc từ gốc · **Chặng 2 Matching Headings** đủ 18 màn: chạm câu chủ đề (đầu đoạn, cuối đoạn, sau “However”) → tìm câu chủ đề rồi chọn 1 trong 3 tiêu đề (bẫy “quá hẹp” có lời nhắc riêng) → nối 4 đoạn với 6 tiêu đề, tiêu đề đã dùng bị mờ.
+- 🎓 Thi chặng 2: 5 đoạn, danh sách 7 tiêu đề (List of Headings), chọn bằng ô thả xuống như đề máy tính.
+- Bộ máy chung của Đọc từ gốc nay chơi được mọi dạng: danh sách lựa chọn dùng chung của màn, gạch đáp án sai, chọn nhiều đáp án, thi chặng nhiều phần.
+- `ielts-v162`.
+
+## 2.3.0 · 2026-12-15
+
+- Luyện tập → Đọc: thẻ 🧩 thay bằng **📖 Đọc từ gốc**, lộ trình 8 chặng theo dạng câu hỏi Reading (Gap Filling → Matching Headings → Matching Features → True/False/Not Given → Matching Information → Multiple Choice → các dạng còn lại → Đề tổng hợp). Matching từ gốc thành chặng 5, giữ nguyên tiến độ.
+- **Chặng 1 Gap Filling** đủ 18 màn: chọn từ trong hộp → đoán loại từ rồi chạm vào từ trong bài → tự gõ theo luật "NO MORE THAN TWO WORDS AND/OR A NUMBER" (báo rõ quá số từ hay sai chính tả).
+- **🎓 Thi chặng**: 6 chỗ trống đúng format IELTS, không gợi ý, không tra từ khi làm; đúng từ 4/6 là "✅ Đã có kỹ năng". EXP Đọc và vàng chỉ cộng khi xong màn hoặc nộp bài.
+- `ielts-v161`.
+
+## 2.2.0 · 2026-12-15
+
+- Luyện tập → Đọc: thêm **🧩 Matching từ gốc**, game thám tử làm quen dạng Reading Matching Information cho người mới (band 2–4). 18 màn tự soạn chia 3 nấc: săn từ đồng nghĩa → loại manh mối + câu bằng chứng → chọn đoạn A/B + câu bằng chứng. Mỗi manh mối tối đa 3★, lời giải tiếng Việt chỉ rõ cặp từ đồng nghĩa. Thưởng EXP Đọc và vàng chỉ khi xong cả màn.
+- **Tra từ chạm-là-hiện**: bật 🔍 Tra từ trong màn để chạm vào từ bất kỳ, xem nghĩa, IPA, nghe và lưu vào thẻ ôn. Tra từ không cộng điểm.
+- `ielts-v160`.
+
 ## 2.1.2 · 2026-12-15
 
 - Sửa: khung "Nội dung được bảo vệ bản quyền" không còn tách chữ "Ngày" xuống dòng; tên tác giả một dòng, "IELTS Mỗi Ngày" một dòng riêng. Biểu tượng tấm khiên được thay bằng hình chibi cậu bé ôm chó Shiba (`img/guard-chibi.webp`).

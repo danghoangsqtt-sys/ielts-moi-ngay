@@ -159,6 +159,30 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [x] Đại thế giới và sandbox (v1.39.0): đi bộ từ làng tới Thiên Cung; nắng, cỏ rạp, dấu chân, quái giật mình; chặt cây, đập đá, xây khối, ném đá; Đẩy đá chữ, Rút gỗ, Lắp ghép câu; túi đồ lưới, 5 vật phẩm, chế tạo.
 - [ ] Thử đại thế giới trên điện thoại thật (khung hình khi đứng giữa hai vùng, ánh sáng điểm của Đá phát sáng).
 - [ ] Thêm nội dung riêng cho từng vùng xa (hòm đố, cốt truyện vùng), kiểm tra tốc độ khi dựng vùng xa trên điện thoại thật.
+## v2.2 · 🧩 Matching từ gốc (Phase 28A)
+- Nguồn: `docs/brainstorm/session-2026-12-15-matching-info-ladder.md`.
+- **28A (v2.2.0)**: tra từ chạm-là-hiện (`js/tap-lookup.js`) + game Thám tử Matching Information nấc 1–3 (18 màn tự soạn) trong mục Đọc.
+- 28B/28C: gộp vào Phase 29E / 29H (xem mục v2.3 → v3.0).
+- ✅ 28A xong ở v2.2.0 (`ielts-v160`).
+
+## Phase 29 · Lộ trình Reading theo từng dạng câu hỏi (cần brainstorm)
+- Thứ tự người học chọn: Gap Filling → Matching Headings → Matching Features → True/False/Not Given → Matching Information → Multiple Choice (One Answer) → các dạng còn lại. Mỗi dạng một lộ trình game từ gốc, dùng chung lõi `js/match-core.js` và tra từ chạm-là-hiện; cuối cùng là đề tổng hợp nhiều dạng.
+
+## v2.3 → v3.0 · 📖 Đọc từ gốc: lộ trình Reading theo dạng (Phase 29A–29H)
+- Nguồn: `docs/brainstorm/session-2026-12-15-reading-path.md`. Thứ tự người học chốt: Gap Filling → Matching Headings → Matching Features → True/False/Not Given → Matching Information → Multiple Choice (1 đáp án) → các dạng còn lại → Đề tổng hợp.
+- Mỗi chặng 3 nấc × 6 màn tự soạn + 🎓 Thi chặng đúng format IELTS (≥ 60% là "Đã có kỹ năng").
+- **29A (v2.3.0)**: trang 📖 Đọc từ gốc + Chặng 1 Gap Filling. **29B–29G**: mỗi phase một chặng. **29H (v3.0.0)**: đề tổng hợp hẹn giờ 20 phút.
+- Phase 28B/28C cũ gộp vào 29E (Matching Information nấc 4–5) và 29H.
+- ✅ 29A xong ở v2.3.0 (`ielts-v161`): bản đồ 8 chặng, 18 màn Gap Filling + thi chặng, thẻ 🧩 chuyển vào chặng 5.
+- ✅ 29B xong ở v2.4.0 (`ielts-v162`): bộ máy bước chung cho mọi dạng (chọn từ danh sách dùng chung, loại trừ, chọn nhiều, thi chặng nhiều dạng) + 18 màn Matching Headings + thi chặng 5 đoạn 7 tiêu đề; `tests/read-path-stages.mjs`.
+- ✅ 29C xong ở v2.5.0 (`ielts-v163`): 18 màn Matching Features (động từ tường thuật → 3 người + câu bằng chứng → 4 người/tổ chức kiểu IELTS) + thi chặng 5 người 7 câu.
+- ✅ 29D xong ở v2.6.0 (`ielts-v164`): 18 màn TFNG (True/False với bẫy trái nghĩa, số liệu, all↔some → thêm Not Given có lời nhắc “im lặng không phải nói ngược” → kiểu IELTS 2 đoạn 5 câu) + thi chặng 5 câu TFNG + 2 câu Yes/No/Not Given.
+- ✅ 29E xong ở v2.7.0 (`ielts-v165`): Matching từ gốc đủ 5 nấc (nấc 4 Bốn căn phòng, nấc 5 Vụ án mini IELTS có bẫy nhắc lướt và đoạn không dùng) + thi chặng 6 đoạn 7 câu; trang chặng 5 trong Đọc từ gốc.
+- ✅ 29F xong ở v2.8.0 (`ielts-v166`): 18 màn Multiple Choice (gạch 2 lựa chọn sai rồi chọn → bẫy chép chữ có lời giải thích → kiểu IELTS A–D có câu ý chính) + thi chặng 5 câu.
+- ✅ 29G xong ở v2.9.0 (`ielts-v167`): 18 màn: Chọn TWO (chọn đủ 2 đáp án rồi chạm câu) → Ghép đuôi câu (danh sách đuôi dùng chung, có đuôi thừa, bẫy ngữ pháp) → Trả lời ngắn (chạm câu rồi gõ ≤ 3 từ). Thi chặng 3 phần, 8 điểm.
+- ✅ 29H xong ở v3.0.0 (`ielts-v168`): 3 đề tổng hợp tự soạn (13 câu, 20 phút, 4 dạng mỗi đề), bảng “Dạng bạn hay sai” cộng dồn, bấm để quay về chặng. Hoàn tất Phase 29: 8 chặng Reading.
+- [ ] Phase 29 xong: 8 chặng Đọc từ gốc đủ nội dung. Việc sau: người học chơi thử, góp ý độ khó; cân nhắc thêm đề thi thử.
+
 ## Rủi ro
 | Rủi ro | Cách giảm |
 |---|---|

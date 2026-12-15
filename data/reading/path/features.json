@@ -1,0 +1,334 @@
+{
+  "version": 1,
+  "id": "features",
+  "name": "Matching Features",
+  "intro": "Matching Features cho một danh sách người (hoặc tổ chức, năm, địa điểm) và các ý kiến; bạn nối mỗi ý kiến với đúng người. Bí quyết: khoanh tên người trong bài trước, rồi nhìn động từ đi sau tên (says, claims, argues, found, suggests, believes, warns) để biết đó là ý của ai. Câu hỏi luôn nói lại ý bằng từ khác.",
+  "levels": [
+    {
+      "level": 1,
+      "em": "🗣️",
+      "name": "Ai nói gì?",
+      "goal": "Bài có 2 người. Chọn người nói ý đó, rồi chạm vào động từ tường thuật đi sau tên họ.",
+      "tip": "Động từ tường thuật cho biết người đó làm gì với ý kiến: says / believes (nghĩ), argues / claims (khẳng định), found / discovered (tìm ra qua nghiên cứu), suggests / recommends (đề xuất), warns (cảnh báo). Chú ý: đại từ “she / he / they” ở câu sau vẫn là người vừa được nhắc.",
+      "rounds": [
+        {
+          "id": "f1-01",
+          "title": "Homework",
+          "people": ["A. Anna Grey, a teacher", "B. Paul Kim, a parent"],
+          "paragraphs": [
+            { "letter": "", "text": "Teachers and parents often disagree about homework. Anna Grey, a primary school teacher, believes that young children need time to play after school. She argues that ten minutes of reading at home is enough. Paul Kim, a father of three, says that homework teaches children to be organised. He also claims that it helps parents see what their children are learning." }
+          ],
+          "items": [
+            { "prompt": "Children should have free time after school.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapWord", "answer": "believes", "ask": "Chạm vào động từ tường thuật đi với ý này." }], "answer": "A. Anna Grey, a teacher", "evidence": "Anna Grey, a primary school teacher, believes that young children need time to play after school.", "keyPair": ["free time", "time to play"], "explain": "Anna Grey “believes” (tin rằng) trẻ cần thời gian chơi: “time to play” = “free time”." },
+            { "prompt": "Homework helps children learn to plan their work.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapWord", "answer": "says", "ask": "Chạm vào động từ tường thuật đi với ý này." }], "answer": "B. Paul Kim, a parent", "evidence": "Paul Kim, a father of three, says that homework teaches children to be organised.", "keyPair": ["plan their work", "be organised"], "explain": "“be organised” (biết sắp xếp) ≈ “plan their work”. Người nói: Paul Kim “says”." },
+            { "prompt": "A short time reading at home is all children need.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapWord", "answer": "argues", "ask": "Chạm vào động từ tường thuật đi với ý này." }], "answer": "A. Anna Grey, a teacher", "evidence": "She argues that ten minutes of reading at home is enough.", "keyPair": ["all children need", "is enough"], "explain": "“She” = Anna Grey (người vừa được nhắc). “ten minutes… is enough” = “a short time… is all children need”." }
+          ]
+        },
+        {
+          "id": "f1-02",
+          "title": "Eating breakfast",
+          "people": ["A. Professor Lee, a scientist", "B. Sara Bell, a cook"],
+          "paragraphs": [
+            { "letter": "", "text": "Is breakfast really the most important meal of the day? Professor Lee studied two thousand students and found that those who ate breakfast got better test results. Sara Bell, who writes a cooking blog, suggests eating eggs or yoghurt instead of sweet cereal. She warns that many breakfast cereals contain too much sugar." }
+          ],
+          "items": [
+            { "prompt": "Students who have breakfast do better in exams.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapWord", "answer": "found", "ask": "Chạm vào động từ tường thuật đi với ý này." }], "answer": "A. Professor Lee, a scientist", "evidence": "Professor Lee studied two thousand students and found that those who ate breakfast got better test results.", "keyPair": ["do better in exams", "got better test results"], "explain": "“found” (tìm ra) cho biết đây là kết quả nghiên cứu. “better test results” = “do better in exams”." },
+            { "prompt": "Some popular breakfast foods are too sweet.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapWord", "answer": "warns", "ask": "Chạm vào động từ tường thuật đi với ý này." }], "answer": "B. Sara Bell, a cook", "evidence": "She warns that many breakfast cereals contain too much sugar.", "keyPair": ["too sweet", "too much sugar"], "explain": "“She” = Sara Bell. “warns” (cảnh báo); “too much sugar” = “too sweet”." },
+            { "prompt": "People should choose other food instead of cereal.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapWord", "answer": "suggests", "ask": "Chạm vào động từ tường thuật đi với ý này." }], "answer": "B. Sara Bell, a cook", "evidence": "Sara Bell, who writes a cooking blog, suggests eating eggs or yoghurt instead of sweet cereal.", "keyPair": ["other food instead of cereal", "eggs or yoghurt instead of sweet cereal"], "explain": "“suggests” (đề xuất): ăn trứng, sữa chua thay ngũ cốc ngọt." }
+          ]
+        },
+        {
+          "id": "f1-03",
+          "title": "City trees",
+          "people": ["A. Mark Fox, a city planner", "B. Julia Ross, a researcher"],
+          "paragraphs": [
+            { "letter": "", "text": "Many cities are planting more trees. Mark Fox, who plans new streets in Leeds, says that trees make people want to walk instead of drive. Julia Ross measured the temperature in fifty streets. She discovered that streets with trees were up to four degrees cooler in summer. She also believes that trees can reduce noise from traffic." }
+          ],
+          "items": [
+            { "prompt": "Trees encourage people to travel on foot.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapWord", "answer": "says", "ask": "Chạm vào động từ tường thuật đi với ý này." }], "answer": "A. Mark Fox, a city planner", "evidence": "Mark Fox, who plans new streets in Leeds, says that trees make people want to walk instead of drive.", "keyPair": ["travel on foot", "walk"], "explain": "“walk instead of drive” = “travel on foot”. Người nói: Mark Fox." },
+            { "prompt": "Streets with trees are less hot.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapWord", "answer": "discovered", "ask": "Chạm vào động từ tường thuật đi với ý này." }], "answer": "B. Julia Ross, a researcher", "evidence": "She discovered that streets with trees were up to four degrees cooler in summer.", "keyPair": ["less hot", "cooler"], "explain": "“cooler” = “less hot”. “discovered” = tìm ra qua đo đạc." },
+            { "prompt": "Trees make streets quieter.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapWord", "answer": "believes", "ask": "Chạm vào động từ tường thuật đi với ý này." }], "answer": "B. Julia Ross, a researcher", "evidence": "She also believes that trees can reduce noise from traffic.", "keyPair": ["quieter", "reduce noise"], "explain": "“reduce noise” = làm yên tĩnh hơn. “She also” vẫn là Julia Ross." }
+          ]
+        },
+        {
+          "id": "f1-04",
+          "title": "Video games",
+          "people": ["A. Dan Wu, a game designer", "B. Emma Stone, a doctor"],
+          "paragraphs": [
+            { "letter": "", "text": "Video games are popular with people of all ages. Dan Wu, who designs puzzle games, claims that games can improve memory. Emma Stone, a family doctor, recommends a break every forty minutes. According to her, sitting still for hours is bad for the back and eyes." }
+          ],
+          "items": [
+            { "prompt": "Playing games may help people remember things.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapWord", "answer": "claims", "ask": "Chạm vào động từ tường thuật đi với ý này." }], "answer": "A. Dan Wu, a game designer", "evidence": "Dan Wu, who designs puzzle games, claims that games can improve memory.", "keyPair": ["remember things", "improve memory"], "explain": "“claims” (khẳng định). “improve memory” = giúp nhớ tốt hơn." },
+            { "prompt": "Players should stop and rest regularly.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapWord", "answer": "recommends", "ask": "Chạm vào động từ tường thuật đi với ý này." }], "answer": "B. Emma Stone, a doctor", "evidence": "Emma Stone, a family doctor, recommends a break every forty minutes.", "keyPair": ["rest regularly", "a break every forty minutes"], "explain": "“recommends” (khuyên). “a break every forty minutes” = nghỉ đều đặn." },
+            { "prompt": "Not moving for a long time can harm your health.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapWord", "answer": "According", "ask": "Chạm vào từ cho biết đây là ý kiến của ai đó." }], "answer": "B. Emma Stone, a doctor", "evidence": "According to her, sitting still for hours is bad for the back and eyes.", "keyPair": ["Not moving for a long time", "sitting still for hours"], "explain": "“According to her” (theo cô ấy) cũng là cách tường thuật. “her” = Emma Stone." }
+          ]
+        },
+        {
+          "id": "f1-05",
+          "title": "Four-day week",
+          "people": ["A. Ben Ford, a business owner", "B. Lucy Hart, an economist"],
+          "paragraphs": [
+            { "letter": "", "text": "Some companies are trying a four-day working week. Ben Ford runs a small design company. He reports that his staff now take fewer days off sick. Lucy Hart, an economist, doubts that the idea will work in hospitals or shops. In her view, these places need workers every day." }
+          ],
+          "items": [
+            { "prompt": "Employees are ill less often.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapWord", "answer": "reports", "ask": "Chạm vào động từ tường thuật đi với ý này." }], "answer": "A. Ben Ford, a business owner", "evidence": "He reports that his staff now take fewer days off sick.", "keyPair": ["ill less often", "fewer days off sick"], "explain": "“He” = Ben Ford. “reports” (cho biết). “fewer days off sick” = ít ốm hơn." },
+            { "prompt": "The plan may not suit every type of workplace.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapWord", "answer": "doubts", "ask": "Chạm vào động từ tường thuật đi với ý này." }], "answer": "B. Lucy Hart, an economist", "evidence": "Lucy Hart, an economist, doubts that the idea will work in hospitals or shops.", "keyPair": ["may not suit", "doubts that the idea will work"], "explain": "“doubts” (nghi ngờ) → ý kiến không đồng tình. Bệnh viện, cửa hàng là “loại nơi làm việc”." },
+            { "prompt": "Some workplaces must be open seven days a week.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapWord", "answer": "view", "ask": "Chạm vào từ cho biết đây là ý kiến của ai đó." }], "answer": "B. Lucy Hart, an economist", "evidence": "In her view, these places need workers every day.", "keyPair": ["seven days a week", "every day"], "explain": "“In her view” (theo quan điểm của cô ấy) = ý kiến của Lucy Hart." }
+          ]
+        },
+        {
+          "id": "f1-06",
+          "title": "Reading on screens",
+          "people": ["A. Olivia Park, a librarian", "B. Sam Reed, a psychologist"],
+          "paragraphs": [
+            { "letter": "", "text": "More people now read books on phones and tablets. Olivia Park, who works in a city library, points out that e-books are cheaper and easier to carry. Sam Reed tested how well students understood stories. His study showed that students remembered more after reading on paper. He suggests that schools should keep printed books for important texts." }
+          ],
+          "items": [
+            { "prompt": "Digital books cost less.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapWord", "answer": "points", "ask": "Chạm vào động từ tường thuật đi với ý này." }], "answer": "A. Olivia Park, a librarian", "evidence": "Olivia Park, who works in a city library, points out that e-books are cheaper and easier to carry.", "keyPair": ["cost less", "cheaper"], "explain": "“points out” (chỉ ra). “cheaper” = “cost less”; “e-books” = “digital books”." },
+            { "prompt": "Readers recall more from paper books.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapWord", "answer": "showed", "ask": "Chạm vào động từ tường thuật đi với ý này." }], "answer": "B. Sam Reed, a psychologist", "evidence": "His study showed that students remembered more after reading on paper.", "keyPair": ["recall more", "remembered more"], "explain": "“His study showed” = kết quả nghiên cứu của Sam Reed. “remembered” = “recall”." },
+            { "prompt": "Schools should not give up printed books.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapWord", "answer": "suggests", "ask": "Chạm vào động từ tường thuật đi với ý này." }], "answer": "B. Sam Reed, a psychologist", "evidence": "He suggests that schools should keep printed books for important texts.", "keyPair": ["not give up", "keep"], "explain": "“keep printed books” = không bỏ sách in. “He” = Sam Reed." }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "em": "👥",
+      "name": "Ba người",
+      "goal": "3 người, 4 ý kiến. Chọn người rồi chạm câu bằng chứng. Có 1 người được dùng 2 lần.",
+      "tip": "Trong đề thật, ý kiến không theo thứ tự của bài và một người có thể nói nhiều ý. Đọc ý kiến, gạch từ khóa, rồi quét các câu có tên người để tìm câu nói cùng ý.",
+      "rounds": [
+        {
+          "id": "f2-01",
+          "title": "Learning to cook",
+          "people": ["A. Chef Rosa Diaz", "B. Ken Ito, a nutrition expert", "C. Mia Lane, a school head"],
+          "paragraphs": [
+            { "letter": "", "text": "Should cooking be taught in every school? Chef Rosa Diaz thinks that cooking is a basic life skill, like swimming. Ken Ito, who studies diet and health, found that young people who cook eat more vegetables. Mia Lane, the head of a large school, says that there is not enough time in the timetable. She adds that kitchens are expensive to build. Rosa Diaz also believes that cooking together builds friendships." }
+          ],
+          "items": [
+            { "prompt": "Cooking classes cost a lot to set up.", "steps": [{ "kind": "choose", "options": "@people", "answer": 2 }, { "kind": "tapSentence" }], "answer": "C. Mia Lane, a school head", "evidence": "She adds that kitchens are expensive to build.", "keyPair": ["cost a lot to set up", "expensive to build"], "explain": "“She adds” = Mia Lane nói thêm. “expensive to build” = “cost a lot to set up”." },
+            { "prompt": "Everyone needs to know how to cook.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapSentence" }], "answer": "A. Chef Rosa Diaz", "evidence": "Chef Rosa Diaz thinks that cooking is a basic life skill, like swimming.", "keyPair": ["Everyone needs to know", "a basic life skill"], "explain": "“a basic life skill” (kỹ năng sống cơ bản) → ai cũng cần biết." },
+            { "prompt": "Young cooks have a healthier diet.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapSentence" }], "answer": "B. Ken Ito, a nutrition expert", "evidence": "Ken Ito, who studies diet and health, found that young people who cook eat more vegetables.", "keyPair": ["healthier diet", "eat more vegetables"], "explain": "“eat more vegetables” → ăn uống lành mạnh hơn." },
+            { "prompt": "Cooking with others helps people become friends.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapSentence" }], "answer": "A. Chef Rosa Diaz", "evidence": "Rosa Diaz also believes that cooking together builds friendships.", "keyPair": ["become friends", "builds friendships"], "explain": "Rosa Diaz được dùng 2 lần. “builds friendships” = giúp kết bạn." }
+          ]
+        },
+        {
+          "id": "f2-02",
+          "title": "Space travel",
+          "people": ["A. Nora Blake, an astronaut", "B. Leo Grant, an engineer", "C. Iris Chen, a writer"],
+          "paragraphs": [
+            { "letter": "", "text": "Private companies now plan to send tourists into space. Nora Blake, who spent six months on the space station, says the view of Earth changed the way she thinks about the planet. Leo Grant, who builds rockets, expects ticket prices to fall over the next twenty years. However, he warns that every launch produces a lot of pollution. Iris Chen, who writes about science, argues that the money should be spent on problems here on Earth." }
+          ],
+          "items": [
+            { "prompt": "Space trips will become cheaper in the future.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapSentence" }], "answer": "B. Leo Grant, an engineer", "evidence": "Leo Grant, who builds rockets, expects ticket prices to fall over the next twenty years.", "keyPair": ["become cheaper", "ticket prices to fall"], "explain": "“prices to fall” = rẻ hơn. “expects” (dự đoán) → tương lai." },
+            { "prompt": "Rocket launches are harmful to the environment.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapSentence" }], "answer": "B. Leo Grant, an engineer", "evidence": "However, he warns that every launch produces a lot of pollution.", "keyPair": ["harmful to the environment", "a lot of pollution"], "explain": "“he” = Leo Grant (dùng lần 2). “pollution” → hại môi trường." },
+            { "prompt": "Seeing Earth from space gave someone a new view of the world.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapSentence" }], "answer": "A. Nora Blake, an astronaut", "evidence": "Nora Blake, who spent six months on the space station, says the view of Earth changed the way she thinks about the planet.", "keyPair": ["new view of the world", "changed the way she thinks about the planet"], "explain": "“changed the way she thinks” = có cách nhìn mới." },
+            { "prompt": "Money would be better used to solve problems on our planet.", "steps": [{ "kind": "choose", "options": "@people", "answer": 2 }, { "kind": "tapSentence" }], "answer": "C. Iris Chen, a writer", "evidence": "Iris Chen, who writes about science, argues that the money should be spent on problems here on Earth.", "keyPair": ["on our planet", "here on Earth"], "explain": "“argues” (lập luận). “here on Earth” = “on our planet”." }
+          ]
+        },
+        {
+          "id": "f2-03",
+          "title": "Old buildings",
+          "people": ["A. Hugo Marsh, a historian", "B. Kate Bryant, a mayor", "C. Ali Hassan, a builder"],
+          "paragraphs": [
+            { "letter": "", "text": "The town council wants to knock down an old cinema. Kate Bryant, the town's mayor, says a new car park would bring more shoppers to the centre. Hugo Marsh, a local historian, insists that the cinema is part of the town's identity. Ali Hassan, whose company repairs old buildings, estimates that the repairs would cost less than a new car park. Hugo Marsh adds that the cinema could become a museum." }
+          ],
+          "items": [
+            { "prompt": "Fixing the building would be cheaper than the alternative.", "steps": [{ "kind": "choose", "options": "@people", "answer": 2 }, { "kind": "tapSentence" }], "answer": "C. Ali Hassan, a builder", "evidence": "Ali Hassan, whose company repairs old buildings, estimates that the repairs would cost less than a new car park.", "keyPair": ["cheaper", "cost less"], "explain": "“estimates” (ước tính). “repairs… cost less” = sửa rẻ hơn." },
+            { "prompt": "The old cinema could be used for a different purpose.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapSentence" }], "answer": "A. Hugo Marsh, a historian", "evidence": "Hugo Marsh adds that the cinema could become a museum.", "keyPair": ["different purpose", "become a museum"], "explain": "Trở thành bảo tàng = dùng vào mục đích khác. Hugo Marsh dùng 2 lần." },
+            { "prompt": "The building is important to who the town is.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapSentence" }], "answer": "A. Hugo Marsh, a historian", "evidence": "Hugo Marsh, a local historian, insists that the cinema is part of the town's identity.", "keyPair": ["who the town is", "town's identity"], "explain": "“identity” (bản sắc) ≈ “who the town is”. “insists” (khăng khăng)." },
+            { "prompt": "More visitors would come to the town centre.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapSentence" }], "answer": "B. Kate Bryant, a mayor", "evidence": "Kate Bryant, the town's mayor, says a new car park would bring more shoppers to the centre.", "keyPair": ["More visitors", "more shoppers"], "explain": "“more shoppers” ≈ “more visitors”." }
+          ]
+        },
+        {
+          "id": "f2-04",
+          "title": "Learning online",
+          "people": ["A. Jack Moore, a student", "B. Helen Ng, a lecturer", "C. Raj Patel, a company manager"],
+          "paragraphs": [
+            { "letter": "", "text": "Online courses have become very common at universities. Jack Moore, a second-year student, likes being able to watch lectures again before exams. Helen Ng, who teaches biology, complains that students rarely ask questions in online classes. Raj Patel, who hires young graduates, is not worried about online degrees. He says that skills are more important to him than where people studied. Jack Moore admits that he sometimes feels alone when studying at home." }
+          ],
+          "items": [
+            { "prompt": "Employers care more about ability than the place of study.", "steps": [{ "kind": "choose", "options": "@people", "answer": 2 }, { "kind": "tapSentence" }], "answer": "C. Raj Patel, a company manager", "evidence": "He says that skills are more important to him than where people studied.", "keyPair": ["ability", "skills"], "explain": "“He” = Raj Patel. “skills” ≈ “ability”; “where people studied” = “place of study”." },
+            { "prompt": "Recorded lessons are useful for revision.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapSentence" }], "answer": "A. Jack Moore, a student", "evidence": "Jack Moore, a second-year student, likes being able to watch lectures again before exams.", "keyPair": ["for revision", "again before exams"], "explain": "Xem lại bài giảng trước kỳ thi = ôn tập." },
+            { "prompt": "Online learning can be lonely.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapSentence" }], "answer": "A. Jack Moore, a student", "evidence": "Jack Moore admits that he sometimes feels alone when studying at home.", "keyPair": ["lonely", "feels alone"], "explain": "“feels alone” = “lonely”. Jack Moore dùng 2 lần. “admits” (thừa nhận)." },
+            { "prompt": "Students are less likely to take part in discussion.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapSentence" }], "answer": "B. Helen Ng, a lecturer", "evidence": "Helen Ng, who teaches biology, complains that students rarely ask questions in online classes.", "keyPair": ["less likely to take part", "rarely ask questions"], "explain": "“rarely ask questions” → ít tham gia thảo luận. “complains” (phàn nàn)." }
+          ]
+        },
+        {
+          "id": "f2-05",
+          "title": "Pets in offices",
+          "people": ["A. Zoe Hall, an office worker", "B. Tim Walsh, a manager", "C. Dr Amy Shaw, a vet"],
+          "paragraphs": [
+            { "letter": "", "text": "Some offices now allow workers to bring their dogs. Zoe Hall says that her dog makes her feel calmer during busy days. Tim Walsh manages forty staff and has noticed that people talk to each other more when dogs are around. On the other hand, he points out that some employees are afraid of dogs. Dr Amy Shaw advises owners to make sure their pets are used to noise and crowds." }
+          ],
+          "items": [
+            { "prompt": "Animals in the office can make some people nervous.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapSentence" }], "answer": "B. Tim Walsh, a manager", "evidence": "On the other hand, he points out that some employees are afraid of dogs.", "keyPair": ["nervous", "afraid of dogs"], "explain": "“he” = Tim Walsh. “afraid” ≈ “nervous”." },
+            { "prompt": "Dogs should be comfortable in busy places.", "steps": [{ "kind": "choose", "options": "@people", "answer": 2 }, { "kind": "tapSentence" }], "answer": "C. Dr Amy Shaw, a vet", "evidence": "Dr Amy Shaw advises owners to make sure their pets are used to noise and crowds.", "keyPair": ["comfortable in busy places", "used to noise and crowds"], "explain": "“used to noise and crowds” (quen ồn ào, đông người) ≈ thoải mái ở nơi đông đúc." },
+            { "prompt": "Workers communicate more with pets nearby.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapSentence" }], "answer": "B. Tim Walsh, a manager", "evidence": "Tim Walsh manages forty staff and has noticed that people talk to each other more when dogs are around.", "keyPair": ["communicate more", "talk to each other more"], "explain": "Tim Walsh dùng 2 lần. “talk to each other” = “communicate”." },
+            { "prompt": "A pet can reduce stress at work.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapSentence" }], "answer": "A. Zoe Hall, an office worker", "evidence": "Zoe Hall says that her dog makes her feel calmer during busy days.", "keyPair": ["reduce stress", "feel calmer"], "explain": "“feel calmer” (bình tĩnh hơn) → giảm căng thẳng." }
+          ]
+        },
+        {
+          "id": "f2-06",
+          "title": "Football and young players",
+          "people": ["A. Carlos Ruiz, a coach", "B. Fay Morgan, a parent", "C. Eli Brooks, a sports scientist"],
+          "paragraphs": [
+            { "letter": "", "text": "Many children dream of becoming professional footballers. Carlos Ruiz, who trains young players, says that fun matters more than winning for children under ten. Fay Morgan, whose son plays in a local team, worries that matches take up every weekend. Eli Brooks has studied injuries in young athletes. He found that children who play only one sport get injured more often. Carlos Ruiz also recommends that children try several sports." }
+          ],
+          "items": [
+            { "prompt": "Young children should enjoy the game rather than focus on results.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapSentence" }], "answer": "A. Carlos Ruiz, a coach", "evidence": "Carlos Ruiz, who trains young players, says that fun matters more than winning for children under ten.", "keyPair": ["enjoy the game rather than focus on results", "fun matters more than winning"], "explain": "“fun matters more than winning” = vui quan trọng hơn thắng." },
+            { "prompt": "Playing just one sport increases the risk of injury.", "steps": [{ "kind": "choose", "options": "@people", "answer": 2 }, { "kind": "tapSentence" }], "answer": "C. Eli Brooks, a sports scientist", "evidence": "He found that children who play only one sport get injured more often.", "keyPair": ["increases the risk of injury", "get injured more often"], "explain": "“He found” = kết quả nghiên cứu của Eli Brooks." },
+            { "prompt": "Football leaves little free time for the family.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapSentence" }], "answer": "B. Fay Morgan, a parent", "evidence": "Fay Morgan, whose son plays in a local team, worries that matches take up every weekend.", "keyPair": ["little free time", "take up every weekend"], "explain": "“take up every weekend” (chiếm hết mọi cuối tuần) → ít thời gian rảnh." },
+            { "prompt": "Children should do a variety of sports.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapSentence" }], "answer": "A. Carlos Ruiz, a coach", "evidence": "Carlos Ruiz also recommends that children try several sports.", "keyPair": ["a variety of sports", "several sports"], "explain": "Bẫy: Eli Brooks nói về rủi ro chơi 1 môn, nhưng người ĐỀ XUẤT thử nhiều môn là Carlos Ruiz (dùng 2 lần)." }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "em": "📋",
+      "name": "Kiểu IELTS",
+      "goal": "4 người hoặc tổ chức, 5 ý kiến, đoạn văn dài hơn. NB: một người có thể được dùng nhiều lần.",
+      "tip": "Ý kiến trong câu hỏi không theo thứ tự trong bài. Hãy khoanh tất cả chỗ có tên người trước (kể cả họ được nhắc lại bằng he / she / they / the company), rồi mới so ý.",
+      "rounds": [
+        {
+          "id": "f3-01",
+          "title": "The future of shopping",
+          "people": ["A. Greta Holm, a shop owner", "B. ShopFast, an online company", "C. Owen Price, a professor", "D. the City Retail Group"],
+          "paragraphs": [
+            { "letter": "A", "text": "High streets in many countries are changing quickly. Greta Holm has run a clothes shop for twenty years. She believes that customers still want to touch and try on clothes before buying them. However, she admits that her sales have fallen by a third since 2020." },
+            { "letter": "B", "text": "ShopFast, one of the largest online sellers, says it can deliver most orders within two hours in big cities. The company plans to use small electric vans to reduce traffic. Owen Price, who studies consumer behaviour, is less positive. He argues that fast delivery encourages people to buy things they do not need." },
+            { "letter": "C", "text": "The City Retail Group, which represents three hundred shops, wants the council to make parking cheaper in the town centre. The group also suggests holding more markets and festivals to bring families back. Owen Price agrees that events help, but he thinks shops must also offer services that websites cannot, such as repairs." }
+          ],
+          "items": [
+            { "prompt": "Quick delivery may lead to unnecessary shopping.", "steps": [{ "kind": "choose", "options": "@people", "answer": 2 }, { "kind": "tapSentence" }], "answer": "C. Owen Price, a professor", "evidence": "He argues that fast delivery encourages people to buy things they do not need.", "keyPair": ["unnecessary shopping", "buy things they do not need"], "explain": "“He” = Owen Price. “things they do not need” = mua không cần thiết." },
+            { "prompt": "Lower parking costs would help town centre shops.", "steps": [{ "kind": "choose", "options": "@people", "answer": 3 }, { "kind": "tapSentence" }], "answer": "D. the City Retail Group", "evidence": "The City Retail Group, which represents three hundred shops, wants the council to make parking cheaper in the town centre.", "keyPair": ["Lower parking costs", "make parking cheaper"], "explain": "“make parking cheaper” = phí đỗ xe thấp hơn." },
+            { "prompt": "Shoppers like to handle products in person.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapSentence" }], "answer": "A. Greta Holm, a shop owner", "evidence": "She believes that customers still want to touch and try on clothes before buying them.", "keyPair": ["handle products in person", "touch and try on clothes"], "explain": "“touch and try on” ≈ “handle in person”." },
+            { "prompt": "Delivery vehicles will cause less congestion.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapSentence" }], "answer": "B. ShopFast, an online company", "evidence": "The company plans to use small electric vans to reduce traffic.", "keyPair": ["less congestion", "reduce traffic"], "explain": "“The company” = ShopFast. “reduce traffic” = ít ùn tắc (“congestion”)." },
+            { "prompt": "Physical shops should provide things the internet cannot.", "steps": [{ "kind": "choose", "options": "@people", "answer": 2 }, { "kind": "tapSentence" }], "answer": "C. Owen Price, a professor", "evidence": "Owen Price agrees that events help, but he thinks shops must also offer services that websites cannot, such as repairs.", "keyPair": ["things the internet cannot", "services that websites cannot"], "explain": "Owen Price dùng 2 lần (NB: may use any letter more than once)." }
+          ]
+        },
+        {
+          "id": "f3-02",
+          "title": "Saving water",
+          "people": ["A. the Water Board", "B. Jan Novak, a farmer", "C. Mei Lin, an engineer", "D. Rob Carter, a journalist"],
+          "paragraphs": [
+            { "letter": "A", "text": "Last summer was the driest for fifty years. The Water Board, which supplies water to two million homes, asked people not to wash their cars. It also announced that it would fix leaking pipes, which lose a fifth of all the water it supplies." },
+            { "letter": "B", "text": "Jan Novak grows potatoes on a large farm. He says that farmers are often blamed unfairly, although they produce the food everyone eats. Since 2022, he has collected rainwater in large tanks. Mei Lin designs systems that clean used water from showers and sinks. In her opinion, this water could be used again in toilets and gardens." },
+            { "letter": "C", "text": "Rob Carter, who writes about the environment, thinks that the price of water is too low. He claims that people would use less if they paid more. Mei Lin disagrees with this idea, because she believes poor families would suffer." }
+          ],
+          "items": [
+            { "prompt": "Raising prices would reduce water use.", "steps": [{ "kind": "choose", "options": "@people", "answer": 3 }, { "kind": "tapSentence" }], "answer": "D. Rob Carter, a journalist", "evidence": "He claims that people would use less if they paid more.", "keyPair": ["Raising prices", "paid more"], "explain": "“He” = Rob Carter. Trả nhiều hơn → dùng ít hơn." },
+            { "prompt": "A large amount of water is lost before it reaches homes.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapSentence" }], "answer": "A. the Water Board", "evidence": "It also announced that it would fix leaking pipes, which lose a fifth of all the water it supplies.", "keyPair": ["lost", "lose a fifth"], "explain": "“It” = the Water Board. Ống rò mất 1/5 lượng nước." },
+            { "prompt": "Higher prices would be unfair to people with little money.", "steps": [{ "kind": "choose", "options": "@people", "answer": 2 }, { "kind": "tapSentence" }], "answer": "C. Mei Lin, an engineer", "evidence": "Mei Lin disagrees with this idea, because she believes poor families would suffer.", "keyPair": ["people with little money", "poor families"], "explain": "Bẫy: Rob Carter nhắc giá nước, nhưng ý “bất công với người nghèo” là của Mei Lin." },
+            { "prompt": "Water from washing could be reused.", "steps": [{ "kind": "choose", "options": "@people", "answer": 2 }, { "kind": "tapSentence" }], "answer": "C. Mei Lin, an engineer", "evidence": "In her opinion, this water could be used again in toilets and gardens.", "keyPair": ["reused", "used again"], "explain": "“used again” = “reused”. Mei Lin dùng 2 lần." },
+            { "prompt": "Farmers are criticised more than they deserve.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapSentence" }], "answer": "B. Jan Novak, a farmer", "evidence": "He says that farmers are often blamed unfairly, although they produce the food everyone eats.", "keyPair": ["criticised more than they deserve", "blamed unfairly"], "explain": "“blamed unfairly” (bị đổ lỗi không công bằng) ≈ bị chỉ trích quá mức." }
+          ]
+        },
+        {
+          "id": "f3-03",
+          "title": "Robots in hospitals",
+          "people": ["A. Nurse Ella Price", "B. Medtech Ltd", "C. Professor Ian Gold", "D. the Patients' Union"],
+          "paragraphs": [
+            { "letter": "A", "text": "Hospitals are starting to use robots for simple jobs. Medtech Ltd, which makes the machines, says its robots can carry medicine and meals around a hospital day and night. The company believes this will give nurses more time with patients." },
+            { "letter": "B", "text": "Ella Price, a nurse with fifteen years of experience, welcomes the help with heavy work. But she stresses that a robot cannot comfort a frightened patient. Professor Ian Gold, who studies health technology, warns that hospitals may buy robots and then reduce staff to save money." },
+            { "letter": "C", "text": "The Patients' Union asked five hundred patients what they thought. Most were happy for robots to deliver food, but few wanted a robot to give them injections. The union wants patients to be asked before a robot treats them. Professor Gold supports this and adds that clear rules are needed before robots do medical work." }
+          ],
+          "items": [
+            { "prompt": "Machines cannot provide emotional support.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapSentence" }], "answer": "A. Nurse Ella Price", "evidence": "But she stresses that a robot cannot comfort a frightened patient.", "keyPair": ["emotional support", "comfort a frightened patient"], "explain": "“comfort” (an ủi) → hỗ trợ tinh thần. “she” = Ella Price." },
+            { "prompt": "Patients should give permission first.", "steps": [{ "kind": "choose", "options": "@people", "answer": 3 }, { "kind": "tapSentence" }], "answer": "D. the Patients' Union", "evidence": "The union wants patients to be asked before a robot treats them.", "keyPair": ["give permission first", "asked before"], "explain": "“be asked before” → được hỏi ý kiến trước." },
+            { "prompt": "Robots could lead to job cuts.", "steps": [{ "kind": "choose", "options": "@people", "answer": 2 }, { "kind": "tapSentence" }], "answer": "C. Professor Ian Gold", "evidence": "Professor Ian Gold, who studies health technology, warns that hospitals may buy robots and then reduce staff to save money.", "keyPair": ["job cuts", "reduce staff"], "explain": "“reduce staff” = cắt giảm việc làm." },
+            { "prompt": "The machines can work around the clock.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapSentence" }], "answer": "B. Medtech Ltd", "evidence": "Medtech Ltd, which makes the machines, says its robots can carry medicine and meals around a hospital day and night.", "keyPair": ["around the clock", "day and night"], "explain": "“day and night” = “around the clock” (suốt ngày đêm)." },
+            { "prompt": "Regulations must be made before robots treat people.", "steps": [{ "kind": "choose", "options": "@people", "answer": 2 }, { "kind": "tapSentence" }], "answer": "C. Professor Ian Gold", "evidence": "Professor Gold supports this and adds that clear rules are needed before robots do medical work.", "keyPair": ["Regulations", "clear rules"], "explain": "“rules” ≈ “regulations”. Giáo sư Gold dùng 2 lần." }
+          ]
+        },
+        {
+          "id": "f3-04",
+          "title": "Night-time lights",
+          "people": ["A. Sophie Ward, an astronomer", "B. the Road Safety Office", "C. Max Bauer, a biologist", "D. Lin Tran, a resident"],
+          "paragraphs": [
+            { "letter": "A", "text": "Cities are brighter at night than ever before. Sophie Ward, who studies the stars, says that most children in cities have never seen the Milky Way. Max Bauer has studied birds that fly at night. His research shows that bright buildings confuse birds and cause them to crash into windows." },
+            { "letter": "B", "text": "The Road Safety Office points out that street lights reduce accidents on busy roads. It does not want to turn them off, but it is testing lamps that become brighter only when a car or person passes. Lin Tran, who lives above a shopping street, complains that advertising screens keep her awake until midnight." },
+            { "letter": "C", "text": "Max Bauer suggests a simple solution for offices: turning off lights when the cleaners have finished. Sophie Ward believes that if cities used warmer, softer light, people would see more stars without feeling less safe." }
+          ],
+          "items": [
+            { "prompt": "Light at night can be dangerous for wildlife.", "steps": [{ "kind": "choose", "options": "@people", "answer": 2 }, { "kind": "tapSentence" }], "answer": "C. Max Bauer, a biologist", "evidence": "His research shows that bright buildings confuse birds and cause them to crash into windows.", "keyPair": ["dangerous for wildlife", "crash into windows"], "explain": "Chim đâm vào cửa kính → nguy hiểm cho động vật hoang dã. “His” = Max Bauer." },
+            { "prompt": "Some lights only need to be on when someone is there.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapSentence" }], "answer": "B. the Road Safety Office", "evidence": "It does not want to turn them off, but it is testing lamps that become brighter only when a car or person passes.", "keyPair": ["when someone is there", "when a car or person passes"], "explain": "“It” = the Road Safety Office. Đèn chỉ sáng lên khi có xe hay người đi qua." },
+            { "prompt": "City children miss seeing the night sky.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapSentence" }], "answer": "A. Sophie Ward, an astronomer", "evidence": "Sophie Ward, who studies the stars, says that most children in cities have never seen the Milky Way.", "keyPair": ["night sky", "the Milky Way"], "explain": "Chưa từng thấy dải Ngân Hà → không được ngắm bầu trời đêm." },
+            { "prompt": "Bright signs disturb people's sleep.", "steps": [{ "kind": "choose", "options": "@people", "answer": 3 }, { "kind": "tapSentence" }], "answer": "D. Lin Tran, a resident", "evidence": "Lin Tran, who lives above a shopping street, complains that advertising screens keep her awake until midnight.", "keyPair": ["disturb people's sleep", "keep her awake"], "explain": "“keep her awake” = làm mất ngủ; “advertising screens” ≈ “bright signs”." },
+            { "prompt": "A different kind of light would not reduce safety.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapSentence" }], "answer": "A. Sophie Ward, an astronomer", "evidence": "Sophie Ward believes that if cities used warmer, softer light, people would see more stars without feeling less safe.", "keyPair": ["would not reduce safety", "without feeling less safe"], "explain": "Bẫy: Road Safety Office nói về an toàn, nhưng ý “ánh sáng kiểu khác vẫn không kém an toàn” là của Sophie Ward." }
+          ]
+        },
+        {
+          "id": "f3-05",
+          "title": "Tourism on an island",
+          "people": ["A. Pedro Silva, a hotel owner", "B. the Island Council", "C. Hana Mori, a marine scientist", "D. Ruth Evans, a travel writer"],
+          "paragraphs": [
+            { "letter": "A", "text": "A small island in the Atlantic welcomed half a million tourists last year, ten times more than in 2010. Pedro Silva, who owns three hotels, says that tourism has created jobs for almost every family on the island. He accepts, however, that house prices have risen so much that young people cannot afford to stay." },
+            { "letter": "B", "text": "Hana Mori has studied the island's coral reef for a decade. She reports that the reef has lost almost half of its fish since boat tours began. The Island Council has decided to limit the number of boats allowed near the reef each day." },
+            { "letter": "C", "text": "Ruth Evans, who writes travel guides, recommends visiting in winter, when the island is quieter and cheaper. The council is also planning a small tax on every visitor, which it says will pay for cleaning the beaches." }
+          ],
+          "items": [
+            { "prompt": "Visitors will be charged a fee.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapSentence" }], "answer": "B. the Island Council", "evidence": "The council is also planning a small tax on every visitor, which it says will pay for cleaning the beaches.", "keyPair": ["charged a fee", "a small tax on every visitor"], "explain": "“The council” = Island Council. Thuế mỗi khách = thu phí." },
+            { "prompt": "Local people find it hard to buy a home.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapSentence" }], "answer": "A. Pedro Silva, a hotel owner", "evidence": "He accepts, however, that house prices have risen so much that young people cannot afford to stay.", "keyPair": ["hard to buy a home", "cannot afford"], "explain": "Giá nhà tăng, người trẻ không đủ tiền ở lại. “He” = Pedro Silva." },
+            { "prompt": "Sea life has declined because of tourist activity.", "steps": [{ "kind": "choose", "options": "@people", "answer": 2 }, { "kind": "tapSentence" }], "answer": "C. Hana Mori, a marine scientist", "evidence": "She reports that the reef has lost almost half of its fish since boat tours began.", "keyPair": ["Sea life has declined", "lost almost half of its fish"], "explain": "Mất gần nửa số cá từ khi có tour thuyền." },
+            { "prompt": "There is a better season to visit.", "steps": [{ "kind": "choose", "options": "@people", "answer": 3 }, { "kind": "tapSentence" }], "answer": "D. Ruth Evans, a travel writer", "evidence": "Ruth Evans, who writes travel guides, recommends visiting in winter, when the island is quieter and cheaper.", "keyPair": ["a better season to visit", "recommends visiting in winter"], "explain": "“recommends visiting in winter” → mùa nên đến." },
+            { "prompt": "Boat numbers near the reef will be controlled.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapSentence" }], "answer": "B. the Island Council", "evidence": "The Island Council has decided to limit the number of boats allowed near the reef each day.", "keyPair": ["controlled", "limit the number of boats"], "explain": "Bẫy: Hana Mori nói về rạn san hô, nhưng QUYẾT ĐỊNH giới hạn thuyền là của Hội đồng (dùng 2 lần)." }
+          ]
+        },
+        {
+          "id": "f3-06",
+          "title": "Learning music",
+          "people": ["A. Clara Voss, a piano teacher", "B. Professor Jin Ho", "C. the National Music Trust", "D. Ryan Doyle, a pop musician"],
+          "paragraphs": [
+            { "letter": "A", "text": "Fewer schools now offer music lessons. Professor Jin Ho studied ten thousand teenagers and found that those who played an instrument had better concentration. Clara Voss, who has taught piano for thirty years, says that children need to practise for only fifteen minutes a day if they do it every day." },
+            { "letter": "B", "text": "Ryan Doyle, whose band has sold millions of records, never had a music lesson. He taught himself guitar by copying songs he heard on the radio. Even so, he believes that every child should have the chance to learn an instrument at school." },
+            { "letter": "C", "text": "The National Music Trust lends instruments to families who cannot afford them. The Trust warns that music may soon become a hobby only for rich children. Clara Voss agrees and adds that free lessons in libraries could help." }
+          ],
+          "items": [
+            { "prompt": "Playing music may help people focus.", "steps": [{ "kind": "choose", "options": "@people", "answer": 1 }, { "kind": "tapSentence" }], "answer": "B. Professor Jin Ho", "evidence": "Professor Jin Ho studied ten thousand teenagers and found that those who played an instrument had better concentration.", "keyPair": ["focus", "concentration"], "explain": "“concentration” = khả năng tập trung (“focus”)." },
+            { "prompt": "Short but regular practice is enough.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapSentence" }], "answer": "A. Clara Voss, a piano teacher", "evidence": "Clara Voss, who has taught piano for thirty years, says that children need to practise for only fifteen minutes a day if they do it every day.", "keyPair": ["Short but regular", "only fifteen minutes a day if they do it every day"], "explain": "15 phút mỗi ngày, ngày nào cũng tập → ngắn nhưng đều." },
+            { "prompt": "Learning music could soon depend on family income.", "steps": [{ "kind": "choose", "options": "@people", "answer": 2 }, { "kind": "tapSentence" }], "answer": "C. the National Music Trust", "evidence": "The Trust warns that music may soon become a hobby only for rich children.", "keyPair": ["depend on family income", "only for rich children"], "explain": "Chỉ dành cho trẻ nhà giàu → phụ thuộc thu nhập gia đình." },
+            { "prompt": "All children should be able to learn an instrument at school.", "steps": [{ "kind": "choose", "options": "@people", "answer": 3 }, { "kind": "tapSentence" }], "answer": "D. Ryan Doyle, a pop musician", "evidence": "Even so, he believes that every child should have the chance to learn an instrument at school.", "keyPair": ["All children", "every child"], "explain": "“he” = Ryan Doyle. Dù tự học, anh vẫn cho rằng trẻ nào cũng nên được học." },
+            { "prompt": "Public buildings could offer lessons without charge.", "steps": [{ "kind": "choose", "options": "@people", "answer": 0 }, { "kind": "tapSentence" }], "answer": "A. Clara Voss, a piano teacher", "evidence": "Clara Voss agrees and adds that free lessons in libraries could help.", "keyPair": ["without charge", "free lessons"], "explain": "“free” = “without charge”; “libraries” là một kiểu công trình công cộng. Clara Voss dùng 2 lần." }
+          ]
+        }
+      ]
+    }
+  ],
+  "exam": {
+    "title": "Why do we forget?",
+    "minutes": 10,
+    "paragraphs": [
+      { "letter": "A", "text": "Everyone forgets things, from names to keys to the details of a book. For a long time, scientists saw forgetting simply as a failure of the brain. Hermann Ebbinghaus, a German researcher in the nineteenth century, tested his own memory using lists of nonsense words. He found that people forget most new information within a day unless they review it." },
+      { "letter": "B", "text": "Modern researchers have a more positive view. Professor Clara Webb, who studies memory at a university in Scotland, argues that forgetting is useful because it removes details we no longer need. In her opinion, a perfect memory would make it harder to think clearly." },
+      { "letter": "C", "text": "Sleep also plays a part. A team at the Sleep Research Centre in Boston compared students who slept after learning with students who stayed awake. The centre reported that the students who slept remembered far more the next morning. Professor Webb adds that even a short nap can help." },
+      { "letter": "D", "text": "Daniel Ortiz, who has won several memory championships, says he is not born with a special brain. He turns facts into strange pictures and places them along a route in his imagination. He believes anyone can learn the method in a few weeks." },
+      { "letter": "E", "text": "Not everyone thinks such tricks are useful in daily life. Amira Saleh, a secondary school teacher, says that students who memorise facts quickly often cannot explain them. She prefers that her students discuss ideas in groups, which helps them understand and remember at the same time." }
+    ],
+    "sections": [
+      {
+        "title": "Questions 1–7",
+        "instruction": "Look at the following statements and the list of people and organisations below. Match each statement with the correct person or organisation, A–E. NB You may use any letter more than once.",
+        "optionsTitle": "List of People and Organisations",
+        "selectText": true,
+        "options": [
+          { "key": "A", "text": "Hermann Ebbinghaus" },
+          { "key": "B", "text": "Clara Webb" },
+          { "key": "C", "text": "the Sleep Research Centre" },
+          { "key": "D", "text": "Daniel Ortiz" },
+          { "key": "E", "text": "Amira Saleh" }
+        ],
+        "items": [
+          { "prompt": "Rest after studying improves memory.", "answer": "C", "evidence": "The centre reported that the students who slept remembered far more the next morning.", "keyPair": ["Rest after studying", "slept"], "explain": "“The centre” = Sleep Research Centre. Ngủ sau khi học → nhớ nhiều hơn. (Clara Webb nói về giấc ngủ ngắn, nhưng kết quả so sánh là của trung tâm.)" },
+          { "prompt": "Memory skills can be taught to ordinary people.", "answer": "D", "evidence": "He believes anyone can learn the method in a few weeks.", "keyPair": ["ordinary people", "anyone"], "explain": "“anyone can learn” = người bình thường cũng học được. “He” = Daniel Ortiz." },
+          { "prompt": "Information disappears quickly if it is not repeated.", "answer": "A", "evidence": "He found that people forget most new information within a day unless they review it.", "keyPair": ["not repeated", "unless they review it"], "explain": "Quên gần hết trong một ngày nếu không ôn: kết quả của Ebbinghaus." },
+          { "prompt": "Remembering everything would not be an advantage.", "answer": "B", "evidence": "In her opinion, a perfect memory would make it harder to think clearly.", "keyPair": ["Remembering everything", "a perfect memory"], "explain": "“a perfect memory” = nhớ mọi thứ; làm khó suy nghĩ → không phải lợi thế." },
+          { "prompt": "Learning facts fast does not mean understanding them.", "answer": "E", "evidence": "Amira Saleh, a secondary school teacher, says that students who memorise facts quickly often cannot explain them.", "keyPair": ["does not mean understanding them", "cannot explain them"], "explain": "Thuộc nhanh nhưng không giải thích được → chưa hiểu." },
+          { "prompt": "A brief sleep during the day can be helpful.", "answer": "B", "evidence": "Professor Webb adds that even a short nap can help.", "keyPair": ["A brief sleep during the day", "a short nap"], "explain": "“a short nap” = giấc ngủ ngắn ban ngày. Clara Webb được dùng 2 lần." },
+          { "prompt": "Working with other learners supports memory.", "answer": "E", "evidence": "She prefers that her students discuss ideas in groups, which helps them understand and remember at the same time.", "keyPair": ["Working with other learners", "discuss ideas in groups"], "explain": "Thảo luận nhóm = làm việc cùng người học khác. Amira Saleh được dùng 2 lần." }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "id": "mock",
+  "name": "Thi thử Reading",
+  "intro": "Ba đề tổng hợp tự soạn, mỗi đề 1 bài đọc, 13 câu trộn nhiều dạng như một Passage thật, hẹn giờ 20 phút. Không gợi ý, không tra từ khi làm. Nộp bài xong được xem lời giải, câu bằng chứng và bảng “Dạng bạn hay sai” để quay lại ôn đúng chặng.",
+  "tests": [
+    {
+      "id": "mock-1",
+      "title": "The journey of chocolate",
+      "minutes": 20,
+      "paragraphs": [
+        { "letter": "A", "text": "Chocolate comes from the seeds of the cacao tree, which grows only in hot, wet regions near the equator. Each tree produces around twenty to thirty pods a year, and each pod holds about forty seeds, often called beans. It takes the beans from a whole tree to make roughly half a kilogram of chocolate. Today, most of the world's cacao is grown on small family farms in West Africa, especially in Ivory Coast and Ghana." },
+        { "letter": "B", "text": "For most of its history, chocolate was a drink rather than a food. The Olmec people of Mexico were probably the first to use cacao, more than three thousand years ago. Later, the Maya and the Aztecs prepared a bitter drink by mixing ground cacao beans with water, chilli and maize. The Aztecs valued the beans so highly that they used them as money, and a rabbit could be bought for around ten beans." },
+        { "letter": "C", "text": "Spanish explorers brought cacao to Europe in the sixteenth century. At first, Europeans found the drink too bitter, so they added sugar and cinnamon. Chocolate soon became fashionable among rich families in Spain, France and England, where special chocolate houses opened in which wealthy men met to drink it and discuss business and politics. Because sugar and cacao were expensive, ordinary people could rarely afford it." },
+        { "letter": "D", "text": "Solid chocolate as we know it is a much more recent invention. In 1828, a Dutch chemist developed a machine that pressed the fat out of cacao beans, leaving a dry powder that was cheaper and easier to use. In 1847, a British company mixed this powder with sugar and cacao butter to make the first chocolate bar. Some years later, a Swiss maker added dried milk, creating milk chocolate, which remains the most popular type in the world." },
+        { "letter": "E", "text": "Despite chocolate's success, many cacao farmers remain poor. A farmer in West Africa often earns less than a dollar a day, while the chocolate industry is worth more than one hundred billion dollars. Some companies now pay farmers a higher price through fair trade schemes, and others help them grow more beans on the same land. Experts warn, however, that climate change may make parts of West Africa too hot for cacao by 2050." }
+      ],
+      "sections": [
+        {
+          "type": "headings",
+          "title": "Questions 1–5",
+          "instruction": "The reading passage has five paragraphs, A–E. Choose the correct heading for each paragraph from the list of headings below.",
+          "optionsTitle": "List of Headings",
+          "options": [{ "key": "i", "text": "A luxury for the wealthy" }, { "key": "ii", "text": "Where chocolate comes from" }, { "key": "iii", "text": "Machines that changed chocolate" }, { "key": "iv", "text": "An ancient drink and a form of payment" }, { "key": "v", "text": "Health benefits of dark chocolate" }, { "key": "vi", "text": "Unequal rewards and an uncertain future" }, { "key": "vii", "text": "How chocolate is advertised" }],
+          "items": [
+            { "prompt": "Paragraph A", "answer": "ii", "evidence": "Chocolate comes from the seeds of the cacao tree, which grows only in hot, wet regions near the equator.", "keyPair": ["Where chocolate comes from", "Chocolate comes from"], "explain": "Cả đoạn nói nguồn gốc: cây cacao, quả, hạt, nơi trồng." },
+            { "prompt": "Paragraph B", "answer": "iv", "evidence": "The Aztecs valued the beans so highly that they used them as money, and a rabbit could be bought for around ten beans.", "keyPair": ["a form of payment", "used them as money"], "explain": "Đồ uống cổ xưa + hạt cacao dùng làm tiền → heading iv." },
+            { "prompt": "Paragraph C", "answer": "i", "evidence": "Chocolate soon became fashionable among rich families in Spain, France and England, where special chocolate houses opened in which wealthy men met to drink it and discuss business and politics.", "keyPair": ["for the wealthy", "rich families"], "explain": "Gia đình giàu, người thường không mua nổi → món xa xỉ." },
+            { "prompt": "Paragraph D", "answer": "iii", "evidence": "In 1828, a Dutch chemist developed a machine that pressed the fat out of cacao beans, leaving a dry powder that was cheaper and easier to use.", "keyPair": ["Machines", "a machine"], "explain": "Máy ép làm ra bột cacao, rồi thanh sô-cô-la → máy móc thay đổi sô-cô-la." },
+            { "prompt": "Paragraph E", "answer": "vi", "evidence": "A farmer in West Africa often earns less than a dollar a day, while the chocolate industry is worth more than one hundred billion dollars.", "keyPair": ["Unequal rewards", "less than a dollar a day"], "explain": "Nông dân nghèo trong khi ngành công nghiệp rất giàu (không công bằng) + biến đổi khí hậu (tương lai bất định)." }
+          ]
+        },
+        {
+          "type": "tfng",
+          "title": "Questions 6–8",
+          "instruction": "Do the following statements agree with the information given in the reading passage? Choose TRUE, FALSE or NOT GIVEN.",
+          "hideList": true,
+          "options": [{ "key": "TRUE" }, { "key": "FALSE" }, { "key": "NOT GIVEN" }],
+          "items": [
+            { "prompt": "One cacao tree produces enough beans for about half a kilogram of chocolate.", "answer": "TRUE", "evidence": "It takes the beans from a whole tree to make roughly half a kilogram of chocolate.", "keyPair": ["about half a kilogram", "roughly half a kilogram"], "explain": "“roughly” = “about”." },
+            { "prompt": "The Maya were the first people to use cacao.", "answer": "FALSE", "evidence": "The Olmec people of Mexico were probably the first to use cacao, more than three thousand years ago.", "keyPair": ["the first people", "the first to use cacao"], "explain": "Bài nói người Olmec mới là người đầu tiên → ngược với câu hỏi." },
+            { "prompt": "Women were not allowed to enter the chocolate houses.", "answer": "NOT GIVEN", "evidence": "Chocolate soon became fashionable among rich families in Spain, France and England, where special chocolate houses opened in which wealthy men met to drink it and discuss business and politics.", "keyPair": ["chocolate houses", "special chocolate houses"], "explain": "Bài chỉ nói đàn ông giàu gặp nhau ở đó, không nói phụ nữ có bị cấm hay không → NOT GIVEN." }
+          ]
+        },
+        {
+          "type": "mcq",
+          "title": "Questions 9–10",
+          "instruction": "Choose the correct letter, A, B, C or D.",
+          "items": [
+            { "prompt": "Why did Europeans first add sugar to chocolate?", "options": [{ "key": "A", "text": "because sugar was cheap" }, { "key": "B", "text": "because the drink tasted too bitter" }, { "key": "C", "text": "to make it last longer" }, { "key": "D", "text": "because the Aztecs had done the same" }], "answer": "B", "evidence": "At first, Europeans found the drink too bitter, so they added sugar and cinnamon.", "keyPair": ["tasted too bitter", "too bitter"], "explain": "“so they added sugar” → lý do là quá đắng. A sai: đoạn C nói đường đắt." },
+            { "prompt": "What concern about the future is mentioned in paragraph E?", "options": [{ "key": "A", "text": "Fair trade schemes may end." }, { "key": "B", "text": "Farmers may grow too many beans." }, { "key": "C", "text": "Rising temperatures may affect where cacao can grow." }, { "key": "D", "text": "Chocolate may become much cheaper." }], "answer": "C", "evidence": "Experts warn, however, that climate change may make parts of West Africa too hot for cacao by 2050.", "keyPair": ["Rising temperatures", "too hot for cacao"], "explain": "“climate change… too hot” = nhiệt độ tăng ảnh hưởng nơi trồng cacao." }
+          ]
+        },
+        {
+          "type": "gap",
+          "title": "Questions 11–13",
+          "instruction": "Complete the notes below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.",
+          "maxWords": 2,
+          "items": [
+            { "prompt": "Most cacao is grown on small family farms in ___", "answer": "West Africa", "evidence": "Today, most of the world's cacao is grown on small family farms in West Africa, especially in Ivory Coast and Ghana.", "keyPair": ["small family farms", "small family farms in West Africa"], "explain": "Chép “West Africa” (2 từ)." },
+            { "prompt": "First chocolate bar: made by a British company in ___", "answer": "1847", "evidence": "In 1847, a British company mixed this powder with sugar and cacao butter to make the first chocolate bar.", "keyPair": ["First chocolate bar", "the first chocolate bar"], "explain": "Bẫy: 1828 là năm có máy ép bột." },
+            { "prompt": "Milk chocolate: created when a Swiss maker added ___", "answer": "dried milk", "accept": ["milk"], "evidence": "Some years later, a Swiss maker added dried milk, creating milk chocolate, which remains the most popular type in the world.", "keyPair": ["a Swiss maker added", "a Swiss maker added dried milk"], "explain": "“added dried milk” → sữa khô." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mock-2",
+      "title": "The story of the post",
+      "minutes": 20,
+      "paragraphs": [
+        { "letter": "A", "text": "For thousands of years, sending a message over a long distance was slow and uncertain. Ancient rulers in Persia and China built networks of roads with stations where riders could change horses. These systems, however, carried only official letters for the government, not private messages from ordinary people." },
+        { "letter": "B", "text": "The modern postal service began in Britain in 1840. Before that, letters were paid for by the person who received them, and the price depended on the distance and the number of sheets. A teacher named Rowland Hill argued that a single low price for any letter within the country would encourage people to write more. His idea led to the Penny Black, the world's first adhesive postage stamp." },
+        { "letter": "C", "text": "Hill's reform was a great success. Within ten years, the number of letters sent in Britain had more than doubled. Other countries soon copied the system, and in 1874 an international organisation was set up so that letters could cross borders easily. Historian Maria Lopez believes the cheap post did more to spread reading and writing among working people than any school." },
+        { "letter": "D", "text": "In the twentieth century, the post faced new competition from the telephone and later from email. Between 2008 and 2018, the number of letters sent in the United States fell by about a third. Economist Peter Grant argues that postal services must change or disappear, because young people now rarely write letters at all." },
+        { "letter": "E", "text": "Yet the post has found a new role. Online shopping means that postal workers now deliver far more parcels than ever before. In some countries, post offices also offer banking services to people in villages without a bank. Sociologist Ana Silva points out that for many elderly people living alone, the daily visit of the postal worker is an important social contact." }
+      ],
+      "sections": [
+        {
+          "type": "matchinfo",
+          "title": "Questions 1–4",
+          "instruction": "The reading passage has five paragraphs, A–E. Which paragraph contains the following information? NB You may use any letter more than once.",
+          "hideList": true,
+          "options": [{ "key": "A" }, { "key": "B" }, { "key": "C" }, { "key": "D" }, { "key": "E" }],
+          "items": [
+            { "prompt": "a reason why early postal systems were limited", "answer": "A", "evidence": "These systems, however, carried only official letters for the government, not private messages from ordinary people.", "keyPair": ["limited", "carried only official letters"], "explain": "Chỉ chở thư chính thức, không chở thư riêng → bị giới hạn." },
+            { "prompt": "a description of how letters were paid for before 1840", "answer": "B", "evidence": "Before that, letters were paid for by the person who received them, and the price depended on the distance and the number of sheets.", "keyPair": ["how letters were paid for", "letters were paid for by the person who received them"], "explain": "“Before that” = trước năm 1840 (câu trước)." },
+            { "prompt": "a figure showing a fall in the use of letters", "answer": "D", "evidence": "Between 2008 and 2018, the number of letters sent in the United States fell by about a third.", "keyPair": ["a fall", "fell by about a third"], "explain": "Con số “about a third” → mức giảm. Bẫy: đoạn C có con số nhưng là tăng gấp đôi." },
+            { "prompt": "an example of a service that is not connected with letters or parcels", "answer": "E", "evidence": "In some countries, post offices also offer banking services to people in villages without a bank.", "keyPair": ["not connected with letters or parcels", "banking services"], "explain": "Dịch vụ ngân hàng → không liên quan thư từ, bưu kiện." }
+          ]
+        },
+        {
+          "type": "features",
+          "title": "Questions 5–7",
+          "instruction": "Look at the following statements and the list of people below. Match each statement with the correct person, A–D.",
+          "optionsTitle": "List of People",
+          "selectText": true,
+          "options": [{ "key": "A", "text": "Rowland Hill" }, { "key": "B", "text": "Maria Lopez" }, { "key": "C", "text": "Peter Grant" }, { "key": "D", "text": "Ana Silva" }],
+          "items": [
+            { "prompt": "Cheap postage helped more people learn to read and write.", "answer": "B", "evidence": "Historian Maria Lopez believes the cheap post did more to spread reading and writing among working people than any school.", "keyPair": ["learn to read and write", "spread reading and writing"], "explain": "“believes” → ý kiến của Maria Lopez." },
+            { "prompt": "A lower price would make people send more letters.", "answer": "A", "evidence": "A teacher named Rowland Hill argued that a single low price for any letter within the country would encourage people to write more.", "keyPair": ["send more letters", "encourage people to write more"], "explain": "“argued” → ý kiến của Rowland Hill." },
+            { "prompt": "Postal workers help to reduce loneliness among older people.", "answer": "D", "evidence": "Sociologist Ana Silva points out that for many elderly people living alone, the daily visit of the postal worker is an important social contact.", "keyPair": ["older people", "elderly people living alone"], "explain": "“points out” → ý của Ana Silva. Peter Grant không được dùng." }
+          ]
+        },
+        {
+          "type": "others",
+          "title": "Questions 8–9",
+          "instruction": "Choose TWO letters, A–E.",
+          "items": [
+            { "prompt": "Which TWO new roles of postal services are mentioned in paragraph E?", "options": [{ "key": "A", "text": "delivering many more parcels" }, { "key": "B", "text": "closing small post offices" }, { "key": "C", "text": "offering banking services" }, { "key": "D", "text": "delivering letters faster" }, { "key": "E", "text": "selling free stamps" }], "answers": ["A", "C"], "evidence": "Online shopping means that postal workers now deliver far more parcels than ever before.", "keyPair": ["many more parcels", "far more parcels"], "explain": "“far more parcels” → A; “banking services” (câu sau) → C." }
+          ]
+        },
+        {
+          "type": "gap",
+          "title": "Questions 10–13",
+          "instruction": "Complete the notes below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.",
+          "maxWords": 2,
+          "items": [
+            { "prompt": "Persia and China: riders changed ___ at stations", "answer": "horses", "evidence": "Ancient rulers in Persia and China built networks of roads with stations where riders could change horses.", "keyPair": ["at stations", "stations where riders could change horses"], "explain": "Người đưa thư đổi ngựa ở trạm." },
+            { "prompt": "World's first adhesive stamp: the ___", "answer": "Penny Black", "evidence": "His idea led to the Penny Black, the world's first adhesive postage stamp.", "keyPair": ["first adhesive stamp", "first adhesive postage stamp"], "explain": "Tên con tem: Penny Black (2 từ)." },
+            { "prompt": "Letters in Britain more than doubled within ___", "answer": "ten years", "accept": ["10 years"], "evidence": "Within ten years, the number of letters sent in Britain had more than doubled.", "keyPair": ["more than doubled", "more than doubled"], "explain": "“Within ten years” → trong 10 năm." },
+            { "prompt": "International postal organisation set up in ___", "answer": "1874", "evidence": "Other countries soon copied the system, and in 1874 an international organisation was set up so that letters could cross borders easily.", "keyPair": ["set up", "was set up"], "explain": "Bẫy: 1840 là năm có bưu chính hiện đại ở Anh." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mock-3",
+      "title": "Learning music as an adult",
+      "minutes": 20,
+      "paragraphs": [
+        { "letter": "A", "text": "Many adults wish they had learned a musical instrument as children. It is often said that adults are too old to learn, but researchers now disagree. Studies show that adults can make good progress, especially in the first year, because they are better than children at planning their practice and understanding music theory." },
+        { "letter": "B", "text": "Children do have some advantages. Their brains change more easily, and they usually have more free time to practise. However, children often stop playing when lessons become difficult, whereas adults who choose to learn are usually more motivated, because nobody is forcing them." },
+        { "letter": "C", "text": "Learning an instrument may also be good for the ageing brain. In one study, adults aged sixty to eighty-five took piano lessons for six months. At the end, their memory and attention had improved more than those of a group who did other activities, such as painting or using computer programs." },
+        { "letter": "D", "text": "The biggest problem for adult learners is time. Work and family leave few free hours, and many beginners give up within a few months. Teachers recommend short daily practice sessions of around fifteen minutes rather than one long session at the weekend, as the brain learns motor skills best through regular repetition." },
+        { "letter": "E", "text": "Technology has made learning easier than ever. Apps can listen to a learner play and point out wrong notes, and thousands of free video lessons are available online. Nevertheless, most teachers believe that a human teacher is still important, particularly for correcting posture and hand position, which an app cannot easily see." }
+      ],
+      "sections": [
+        {
+          "type": "tfng",
+          "title": "Questions 1–4",
+          "instruction": "Do the following statements agree with the information given in the reading passage? Choose TRUE, FALSE or NOT GIVEN.",
+          "hideList": true,
+          "options": [{ "key": "TRUE" }, { "key": "FALSE" }, { "key": "NOT GIVEN" }],
+          "items": [
+            { "prompt": "Researchers agree that adults are too old to learn an instrument.", "answer": "FALSE", "evidence": "It is often said that adults are too old to learn, but researchers now disagree.", "keyPair": ["Researchers agree", "researchers now disagree"], "explain": "“disagree” ngược với “agree” → FALSE." },
+            { "prompt": "Adults understand music theory better than children.", "answer": "TRUE", "evidence": "Studies show that adults can make good progress, especially in the first year, because they are better than children at planning their practice and understanding music theory.", "keyPair": ["understand music theory better", "better than children at planning their practice and understanding music theory"], "explain": "Câu bằng chứng nói đúng ý này." },
+            { "prompt": "Adults who learn the piano progress faster than adults who learn the guitar.", "answer": "NOT GIVEN", "explain": "Bài không so sánh piano với guitar → NOT GIVEN." },
+            { "prompt": "The piano study lasted half a year.", "answer": "TRUE", "evidence": "In one study, adults aged sixty to eighty-five took piano lessons for six months.", "keyPair": ["half a year", "six months"], "explain": "6 tháng = nửa năm." }
+          ]
+        },
+        {
+          "type": "mcq",
+          "title": "Questions 5–7",
+          "instruction": "Choose the correct letter, A, B, C or D.",
+          "items": [
+            { "prompt": "According to paragraph B, why are adult learners often motivated?", "options": [{ "key": "A", "text": "They have more free time." }, { "key": "B", "text": "Their brains change easily." }, { "key": "C", "text": "They have chosen to learn themselves." }, { "key": "D", "text": "Their teachers are stricter." }], "answer": "C", "evidence": "However, children often stop playing when lessons become difficult, whereas adults who choose to learn are usually more motivated, because nobody is forcing them.", "keyPair": ["chosen to learn themselves", "adults who choose to learn"], "explain": "A, B là ưu điểm của trẻ em, không phải người lớn." },
+            { "prompt": "What did the study in paragraph C find?", "options": [{ "key": "A", "text": "Painting improved memory the most." }, { "key": "B", "text": "Piano lessons improved memory and attention more than other activities." }, { "key": "C", "text": "Older adults are unable to learn the piano." }, { "key": "D", "text": "Computer programs were the most useful activity." }], "answer": "B", "evidence": "At the end, their memory and attention had improved more than those of a group who did other activities, such as painting or using computer programs.", "keyPair": ["more than other activities", "improved more than those of a group who did other activities"], "explain": "Nhóm học piano cải thiện trí nhớ và sự chú ý nhiều hơn nhóm vẽ, dùng máy tính." },
+            { "prompt": "What do teachers recommend?", "options": [{ "key": "A", "text": "one long practice session at the weekend" }, { "key": "B", "text": "around fifteen minutes of practice every day" }, { "key": "C", "text": "stopping after a few months" }, { "key": "D", "text": "practising only with apps" }], "answer": "B", "evidence": "Teachers recommend short daily practice sessions of around fifteen minutes rather than one long session at the weekend, as the brain learns motor skills best through regular repetition.", "keyPair": ["fifteen minutes of practice every day", "short daily practice sessions of around fifteen minutes"], "explain": "Bẫy A chép chữ “one long session at the weekend” nhưng đó là điều KHÔNG được khuyên." }
+          ]
+        },
+        {
+          "type": "others",
+          "title": "Questions 8–10",
+          "instruction": "Complete each sentence with the correct ending, A–E, below.",
+          "optionsTitle": "List of endings",
+          "options": [{ "key": "A", "text": "can point out wrong notes." }, { "key": "B", "text": "is still needed to check hand position." }, { "key": "C", "text": "often give up within a few months." }, { "key": "D", "text": "have more free time to practise." }, { "key": "E", "text": "are forced to learn." }],
+          "items": [
+            { "prompt": "Many adult beginners", "answer": "C", "evidence": "Work and family leave few free hours, and many beginners give up within a few months.", "keyPair": ["give up", "give up within a few months"], "explain": "Bẫy D: thời gian rảnh là lợi thế của trẻ em." },
+            { "prompt": "Some apps", "answer": "A", "evidence": "Apps can listen to a learner play and point out wrong notes, and thousands of free video lessons are available online.", "keyPair": ["point out wrong notes", "point out wrong notes"], "explain": "Ứng dụng nghe và chỉ ra nốt sai." },
+            { "prompt": "A human teacher", "answer": "B", "evidence": "Nevertheless, most teachers believe that a human teacher is still important, particularly for correcting posture and hand position, which an app cannot easily see.", "keyPair": ["check hand position", "correcting posture and hand position"], "explain": "“still important… for correcting hand position” = vẫn cần để chỉnh tay." }
+          ]
+        },
+        {
+          "type": "gap",
+          "title": "Questions 11–13",
+          "instruction": "Complete the notes below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.",
+          "maxWords": 2,
+          "items": [
+            { "prompt": "Children's advantage: their ___ change more easily", "answer": "brains", "evidence": "Their brains change more easily, and they usually have more free time to practise.", "keyPair": ["change more easily", "change more easily"], "explain": "Não trẻ em thay đổi dễ hơn." },
+            { "prompt": "Piano study: adults aged sixty to ___", "answer": "eighty-five", "accept": ["85"], "evidence": "In one study, adults aged sixty to eighty-five took piano lessons for six months.", "keyPair": ["aged sixty to", "aged sixty to eighty-five"], "explain": "“eighty-five” có gạch nối là 1 từ; viết số 85 cũng đúng." },
+            { "prompt": "The brain learns motor skills best through regular ___", "answer": "repetition", "evidence": "Teachers recommend short daily practice sessions of around fifteen minutes rather than one long session at the weekend, as the brain learns motor skills best through regular repetition.", "keyPair": ["motor skills", "learns motor skills best"], "explain": "“regular repetition” → lặp lại đều đặn." }
+          ]
+        }
+      ]
+    }
+  ]
+}

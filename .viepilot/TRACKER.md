@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: ENH-19 — Band 4–5 trọn bộ Đọc & Nghe chuẩn sách + Practice Test (`v1.92.0` · `ielts-v146` · Done)
-- **Current Task**: Hoàn tất 10/10 Units Reading/Listening + 23 audio MP3 gốc + 9 sơ đồ WebP + IELTS Practice Test (`v1.92.0`)
-- **Last Activity**: 2026-12-14 · `v1.92.0` (`ielts-v146`): Nâng cấp trọn bộ Khóa Ôn Tập Trung Band 4–5 (131 câu Reading + 112 câu Listening + Practice Test 40 Listening & 40 điểm Reading, audio gốc & hình sơ đồ WebP)
+- **Current Phase**: Phase 29H — Chặng 8 Thi thử Reading (`v3.0.0` · `ielts-v168` · Done, chờ người học thử và cho phép đẩy main)
+- **Current Task**: Chơi thử Đọc từ gốc và góp ý
+- **Last Activity**: 2026-12-15 · Phase 29H xong: 3 đề tổng hợp tự soạn (13 câu, 20 phút, 4 dạng mỗi đề), bảng “Dạng bạn hay sai” cộng dồn, bấm để quay về chặng. Hoàn tất Phase 29: 8 chặng Reading.
 
 ## Progress Overview
 ```
@@ -34,6 +34,15 @@ Phase 26C: Ghép đôi + Gộp thông minh  [░░░░░░░░░░] 0% 
 Phase 27A: Thảo Nguyên Linh Thú 2.5D  [██████████] 100% (5/5 tasks · v1.78.0)
 Phase 27B: Vườn Rau Củ + Chế biến     [██████████] 100% (4/4 tasks · v1.79.0)
 Phase 27C: Sân Đấu 2.5D PvP + 5 Hệ    [██████████] 100% (4/4 tasks · v1.79.0)
+Phase 28A: Matching từ gốc Nấc 1–3   [██████████] 100% (5/5 tasks · v2.2.0)
+Phase 29A: Đọc từ gốc + Gap Filling   [██████████] 100% (5/5 tasks · v2.3.0)
+Phase 29B: Chặng 2 Matching Headings  [██████████] 100% (4/4 tasks · v2.4.0)
+Phase 29C: Chặng 3 Matching Features  [██████████] 100% (4/4 tasks · v2.5.0)
+Phase 29D: Chặng 4 True/False/Not Given[██████████] 100% (4/4 tasks · v2.6.0)
+Phase 29E: Chặng 5 Matching Info 4–5  [██████████] 100% (4/4 tasks · v2.7.0)
+Phase 29F: Chặng 6 Multiple Choice    [██████████] 100% (4/4 tasks · v2.8.0)
+Phase 29G: Chặng 7 Các dạng còn lại   [██████████] 100% (3/3 tasks · v2.9.0)
+Phase 29H: Chặng 8 Thi thử            [██████████] 100% (4/4 tasks · v3.0.0)
 ─────────────────────────────────────────────────────
 Overall (46 tasks):                      [██████████] 100%
 ```
