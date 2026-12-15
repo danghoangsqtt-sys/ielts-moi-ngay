@@ -2,6 +2,10 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 2.1.2 · 2026-12-15
+
+- Sửa: khung "Nội dung được bảo vệ bản quyền" không còn tách chữ "Ngày" xuống dòng; tên tác giả một dòng, "IELTS Mỗi Ngày" một dòng riêng.
+
 ## 2.1.1 · 2026-12-15
 
 - Thẻ tác giả (ảnh, số điện thoại, nút nhóm Zalo) chuyển ra mục "👤 Tác giả & Cộng đồng" ở cuối trang Cài đặt, không còn nằm trong mục con. Mục "Sao lưu, Gói hình & Giới thiệu" chỉ giữ phần giới thiệu và bản quyền.

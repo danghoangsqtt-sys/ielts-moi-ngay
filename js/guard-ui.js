@@ -46,7 +46,7 @@ function ensureCurtain() {
   c.innerHTML = `<div class="dh-curtain-card">
     <div style="font-size:2.2rem;margin-bottom:6px">🛡️</div>
     <div style="font-weight:800;font-size:1.05rem;margin-bottom:4px">Nội dung được bảo vệ bản quyền</div>
-    <div style="font-size:.82rem;opacity:.85;margin-bottom:10px">© 2026 ${COPYRIGHT_OWNER} · IELTS Mỗi Ngày</div>
+    <div style="font-size:.82rem;opacity:.85;margin-bottom:10px"><span style="white-space:nowrap">© 2026 ${COPYRIGHT_OWNER}</span><br><span style="white-space:nowrap">IELTS Mỗi Ngày</span></div>
     <div style="font-size:.76rem;opacity:.7">Chạm vào màn hình để tiếp tục học</div>
   </div>`;
   c.onclick = () => hideCurtain();
