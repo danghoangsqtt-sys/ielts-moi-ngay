@@ -3,7 +3,7 @@
 ## Meta
 - **ID**: BUG-17
 - **Type**: Bug
-- **Status**: in_progress (v3.2.1 · 37/38 bộ đạt; còn chang2-play.mjs lỗi 1/17 bước, chưa xem)
+- **Status**: done (v3.2.1 · 38/38 bộ đạt; chang2-play chờ theo khung hình thay vì 40 ms cố định)
 - **Priority**: medium
 - **Created**: 2026-12-13
 - **Reporter**: vp-audit (auto-logged)

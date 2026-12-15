@@ -8,7 +8,7 @@ Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở 
 - 👥 Thanh "đang học cùng / lượt truy cập" chỉ hiện **số đo thật** (bỏ số nền 241, số tăng đều theo giờ và số online ngẫu nhiên 3–7). Số online quá 3 phút hiện "—".
 - 🔒 Máy chủ: `/api/push` chỉ nhận địa chỉ của dịch vụ push trình duyệt thật, giới hạn 20 lần/10 phút mỗi IP và bắn thử 1 lần/phút; `/api/push-cron` bắt buộc `CRON_SECRET`; `/api/dict` bỏ CORS `*`, chặn trang khác gọi vào.
 - 🧹 Xoá `js/sprint.js` và `data/sprint-u14.json` (không còn dùng).
-- 🧪 Sửa 9 bộ kiểm thử lỗi thời; `npm run test:all` chạy mọi bộ không cần trình duyệt, `npm run test:play` chạy thêm các bộ chơi thử trên Chrome.
+- 🧪 Sửa 10 bộ kiểm thử lỗi thời hoặc chập chờn; `npm run test:all` chạy mọi bộ không cần trình duyệt, `npm run test:play` chạy thêm các bộ chơi thử trên Chrome.
 - `ielts-v172`.
 
 ## 3.2.0 · 2026-12-15
