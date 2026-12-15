@@ -3277,3 +3277,27 @@ mark.vp-w{background:color-mix(in srgb,var(--blue) 14%,transparent);color:inheri
 .vp-wvocab{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--bg-2);border:1px dashed var(--line-2)}
 /* v1.99: tiêu đề nhóm chặng bổ sung (từ trong bài viết của bạn) */
 .vp-grp{margin:12px 2px 2px;font-weight:600;font-size:.86rem;color:var(--text-2,#555)}
+/* v2.0: Lộ trình Writing Task 1 từng bậc (js/write-t1path.js) */
+.t1-learn{margin:6px 0 0;padding-left:20px}.t1-learn li{margin-bottom:6px}.t1-learn b{color:var(--blue-tx)}
+.t1-frame{border:1px solid var(--line);border-radius:var(--radius);padding:8px 10px;margin-top:6px;background:var(--bg)}
+.t1-frame summary{cursor:pointer;font-size:.92rem;list-style:none}.t1-frame summary::-webkit-details-marker{display:none}
+.t1-fnum{display:inline-block;font-size:.72rem;font-weight:600;color:var(--blue-tx);background:var(--blue-bg);border-radius:4px;padding:0 6px;margin-right:4px}
+.t1-fex{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line-2);font-size:.9rem}
+.t1-chart{margin:4px 0 10px;padding:0}.t1-chart figcaption{font-size:.78rem;color:var(--muted);margin-bottom:6px}
+.t1-chart svg{width:100%;height:auto;display:block;max-width:420px}
+.t1-bar{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:8px;align-items:center;font-size:.82rem;margin-bottom:4px}
+.t1-bt{display:block;background:var(--gray-bg);border-radius:4px}
+.t1-bt i{display:block;height:18px;line-height:18px;border-radius:4px;background:color-mix(in srgb,var(--blue) 70%,#fff);color:#fff;font-style:normal;font-size:.72rem;font-weight:600;padding-left:6px;white-space:nowrap}
+.t1-bt i.t1-max{background:var(--blue)}
+.t1-q{font-size:1.04rem;font-weight:500;margin:4px 0 6px}
+.t1-slot{min-height:52px;border:1px dashed var(--line-2);border-radius:var(--radius);padding:8px;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.t1-chips{display:flex;flex-wrap:wrap;gap:6px}
+.t1-chip{font-weight:400;background:var(--gray-bg);border-color:transparent}.t1-chip.on{background:var(--bg);border-color:var(--blue)}
+.t1-txt{width:100%;font-family:var(--font);line-height:1.5;border:1px solid var(--line-2);border-radius:var(--radius);padding:10px;font-size:1rem;resize:vertical;background:var(--bg)}
+.t1-txt:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 15%,transparent)}
+.t1-fb{margin-top:10px;padding:10px 12px;border-radius:var(--radius);font-size:.92rem}
+.t1-fb.ok{background:var(--green-bg);border:1px solid color-mix(in srgb,var(--green) 35%,transparent)}
+.t1-fb.bad{background:var(--red-bg);border:1px solid color-mix(in srgb,var(--red) 30%,transparent)}
+.t1-fb code{background:var(--bg);border-radius:4px;padding:0 4px}
+.vp-node.t1-locked{opacity:.55;cursor:not-allowed}
+.t1-link{width:100%;border:0;cursor:pointer;font:inherit;color:inherit;text-align:left}

@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "title": "Lộ trình Writing Task 1 từng bậc",
+  "subtitle": "9 chặng · 4 bậc từ Band 2 lên Band 7 · mỗi chặng 5–7 phút",
+  "note": "Số liệu trong biểu đồ là số giả định để luyện tập.",
+  "charts": {
+    "A": { "type": "bar", "title": "Chi tiêu của một gia đình năm 2020 (%)", "rows": [["Housing", 40], ["Food", 20], ["Transport", 20], ["Entertainment", 12], ["Clothing", 8]] },
+    "C": { "type": "bar", "title": "Hoạt động ngoại khóa của học sinh năm 2023 (%)", "rows": [["Football", 40], ["Music", 20], ["Art", 15], ["Drama", 15], ["Chess", 10]] },
+    "B": { "type": "line", "title": "Số người chơi 3 môn thể thao 2000–2020 (nghìn người)", "years": [2000, 2005, 2010, 2015, 2020], "series": [["Gym", [20, 35, 50, 65, 80]], ["Swimming", [60, 55, 45, 40, 30]], ["Cycling", [30, 45, 35, 50, 40]]] }
+  },
+  "tiers": [
+    { "num": 1, "title": "Bậc 1 · Band 2 → 4", "desc": "Câu đơn giản, đúng ngữ pháp nền", "steps": [0, 1] },
+    { "num": 2, "title": "Bậc 2 · Band 4 → 5", "desc": "Nâng cấp từ học thuật, so sánh đúng", "steps": [2, 3] },
+    { "num": 3, "title": "Bậc 3 · Band 5 → 6", "desc": "Viết đủ 4 đoạn: mở bài, overview, thân bài", "steps": [4, 5, 6] },
+    { "num": 4, "title": "Bậc 4 · Band 6 → 7", "desc": "Câu tự nhiên, đa dạng, sửa câu gượng", "steps": [7, 8] }
+  ],
+  "steps": [
+    {
+      "t": "was, were, the", "d": "Ngữ pháp nền", "em": "🧱", "frames": [1, 2, 3, 4],
+      "learn": ["Năm đã qua → thì quá khứ.", "1 thứ → <b>was</b>. 2 thứ trở lên → <b>were</b>.", "highest / lowest luôn có <b>the</b> đứng trước.", "<b>at + số</b> = ở mức ...: Housing was the highest, <b>at 40%</b>."],
+      "qs": [
+        { "c": "A", "q": "Housing ___ the highest, at 40%.", "o": ["was", "were", "is being"], "a": 0, "w": "1 thứ (housing) → was." },
+        { "c": "A", "q": "Food and transport ___ the same, at 20%.", "o": ["were", "was", "be"], "a": 0, "w": "2 thứ (food and transport) → were." },
+        { "c": "A", "q": "Clothing was ___ lowest, at 8%.", "o": ["the", "a", "(bỏ trống)"], "a": 0, "w": "lowest luôn đi với the." },
+        { "c": "A", "q": "Housing was the highest, ___ 40%.", "o": ["at", "in", "on"], "a": 0, "w": "at + số = ở mức bao nhiêu." },
+        { "c": "A", "q": "Housing was higher ___ food.", "o": ["than", "that", "then"], "a": 0, "w": "So sánh hơn: higher <b>than</b> (hơn so với). Cẩn thận: then = sau đó." },
+        { "q": "Viết số 80.000 trong tiếng Anh thế nào?", "o": ["80,000", "80.000", "80;000"], "a": 0, "w": "Tiếng Anh dùng dấu phẩy để tách hàng nghìn." },
+        { "q": "Đề ghi \"in 2020\". Chọn câu đúng thì:", "o": ["Housing was the highest.", "Housing is the highest.", "Housing will be the highest."], "a": 0, "w": "2020 đã qua → quá khứ: was." },
+        { "c": "A", "k": "write", "q": "Tự viết: Quần áo (8%) thấp hơn giải trí (12%).", "need": ["clothing", "was lower than", "entertainment"], "model": "Clothing was lower than entertainment." }
+      ]
+    },
+    {
+      "t": "5 câu đơn giản", "d": "Ráp câu từng mảnh", "em": "🧩", "frames": [1, 2, 3, 4, 5],
+      "learn": ["Một con số: Spending on housing <b>was</b> 40%. (Chi tiêu cho nhà ở là 40%.)", "Cao nhất: Housing was <b>the highest</b>, at 40%.", "Cao hơn: Housing was <b>higher than</b> food.", "Bằng nhau: Food and transport were <b>the same</b>, at 20%.", "Tăng: The number of gym users <b>went up from</b> 20,000 <b>to</b> 80,000."],
+      "qs": [
+        { "c": "A", "k": "build", "q": "Chi tiêu cho nhà ở là 40%.", "p": ["Spending on housing", "was", "40%."] },
+        { "c": "A", "k": "build", "q": "Nhà ở cao nhất, ở mức 40%.", "p": ["Housing", "was", "the highest,", "at 40%."] },
+        { "c": "A", "k": "build", "q": "Quần áo thấp nhất, ở mức 8%.", "p": ["Clothing", "was", "the lowest,", "at 8%."] },
+        { "c": "A", "k": "build", "q": "Nhà ở cao hơn ăn uống.", "p": ["Housing", "was higher", "than food."] },
+        { "c": "A", "k": "build", "q": "Ăn uống và đi lại bằng nhau, ở mức 20%.", "p": ["Food and transport", "were", "the same,", "at 20%."] },
+        { "c": "B", "k": "build", "q": "Số người tập gym tăng từ 20.000 lên 80.000.", "p": ["The number of gym users", "went up", "from 20,000", "to 80,000."] },
+        { "c": "B", "q": "Số người bơi giảm. Chọn cụm đúng:", "o": ["went down", "went up", "went same"], "a": 0, "w": "went down = giảm. went up = tăng." },
+        { "c": "B", "k": "write", "q": "Tự viết: Số người bơi (swimmers) giảm từ 60.000 xuống 30.000.", "need": ["swimmers", "went down", "from 60,000", "to 30,000"], "model": "The number of swimmers went down from 60,000 to 30,000." }
+      ]
+    },
+    {
+      "t": "Nâng cấp câu", "d": "Từ học thuật hơn", "em": "⬆️", "frames": [6, 9],
+      "learn": ["was 40% → <b>accounted for</b> 40% (chiếm 40%)", "the highest → <b>the largest proportion</b> (phần lớn nhất)", "were the same → accounted for <b>the same proportion</b>, at 20% <b>each</b>", "went up → <b>rose / increased</b>. went down → <b>fell / decreased</b>", "slightly = một chút. much = nhiều."],
+      "qs": [
+        { "c": "A", "q": "Nâng cấp \"Spending on housing was 40%.\"", "o": ["Housing accounted for 40% of total spending.", "Housing accounted 40% spending.", "Housing was accounted 40%."], "a": 0, "w": "accounted <b>for</b> + số + of ... = chiếm bao nhiêu phần của ..." },
+        { "c": "A", "q": "Nâng cấp \"Housing was the highest, at 40%.\"", "o": ["Housing accounted for the largest proportion of spending, at 40%.", "Housing was the most highest, at 40%.", "Housing accounted the largest, at 40%."], "a": 0, "w": "the largest proportion = phần lớn nhất." },
+        { "c": "A", "q": "Food and transport accounted for the same proportion, at 20% ___.", "o": ["each", "both", "respectively"], "a": 0, "w": "each = mỗi cái (mỗi khoản 20%)." },
+        { "c": "B", "q": "Nâng cấp \"went up\":", "o": ["rose", "raised", "rosed"], "a": 0, "w": "went up → rose (quá khứ của rise) hoặc increased." },
+        { "c": "B", "q": "Nâng cấp \"went down\":", "o": ["fell", "felt", "falled"], "a": 0, "w": "went down → fell (quá khứ của fall) hoặc decreased. Felt là quá khứ của feel." },
+        { "c": "A", "q": "Entertainment 12%, clothing 8%. Entertainment was ___ higher than clothing.", "o": ["slightly", "much", "the"], "a": 0, "w": "Chênh ít → slightly (một chút)." },
+        { "c": "A", "q": "Housing 40%, clothing 8%. Housing was ___ higher than clothing.", "o": ["much", "slightly", "the"], "a": 0, "w": "Chênh nhiều → much." },
+        { "q": "the ___ of money", "o": ["amount", "number", "percentages"], "a": 0, "w": "money không đếm được → the amount of." },
+        { "q": "the ___ of students", "o": ["number", "amount", "much"], "a": 0, "w": "students đếm được → the number of." },
+        { "c": "A", "k": "write", "q": "Nâng cấp câu \"Food was 20%.\" bằng accounted for.", "need": ["food", "accounted for", "20%"], "model": "Food accounted for 20% of total spending." }
+      ]
+    },
+    {
+      "t": "Mẹo that of", "d": "So sánh cho đúng", "em": "⚖️", "frames": [7, 8],
+      "learn": ["Câu <b>bắt đầu bằng</b> The percentage of / The figure for / The number of → sau than phải có <b>that of</b>.", "Câu bắt đầu bằng <b>tên</b> (Housing, Food) → không cần that of.", "that of = \"con số của\". So với 2 thứ trở lên → <b>those of</b>."],
+      "qs": [
+        { "q": "The figure for housing was higher than ___ food.", "o": ["that of", "(bỏ trống)", "those of"], "a": 0, "w": "Câu bắt đầu bằng The figure for → cần that of." },
+        { "q": "Housing was higher than ___ food.", "o": ["(bỏ trống)", "that of", "those of"], "a": 0, "w": "Câu bắt đầu bằng tên (Housing) → không cần that of." },
+        { "q": "The percentage of teenagers doing music was higher than ___ art.", "o": ["that of", "(bỏ trống)", "those of"], "a": 0, "w": "Bắt đầu bằng The percentage of → that of." },
+        { "q": "The figure for clothing was lower than ___ food and transport.", "o": ["those of", "that of", "(bỏ trống)"], "a": 0, "w": "So với 2 thứ → those of." },
+        { "q": "Câu nào đúng?", "o": ["The figure for X was higher than that of Y.", "The figure for X was higher than Y.", "The figure for X was higher that of Y."], "a": 0, "w": "Cần cả than và that of." },
+        { "k": "build", "q": "Con số của nhà ở cao hơn con số của ăn uống.", "p": ["The figure for housing", "was higher", "than that of", "food."] },
+        { "c": "C", "k": "write", "q": "Tự viết: Con số của âm nhạc (music) thấp hơn con số của bóng đá (football). Bắt đầu bằng The figure for.", "need": ["the figure for music", "lower than", "that of", "football"], "model": "The figure for music was lower than that of football." }
+      ]
+    },
+    {
+      "t": "Mở bài và overview", "d": "Đoạn 1 và đoạn 2", "em": "🗺️", "frames": [10],
+      "learn": ["Bài có 4 đoạn: <b>mở bài → overview → thân bài 1 → thân bài 2</b>.", "Mở bài: chép lại đề, đổi <b>shows → illustrates</b>, <b>in 2020 → in the year 2020</b>.", "Overview: Overall, A was the largest ..., <b>while</b> B was the smallest.", "Overview <b>không có con số</b>."],
+      "qs": [
+        { "q": "Thứ tự 4 đoạn đúng:", "o": ["Mở bài → Overview → Thân bài 1 → Thân bài 2", "Overview → Mở bài → Thân bài 1 → Thân bài 2", "Thân bài 1 → Thân bài 2 → Mở bài → Overview"], "a": 0, "w": "Mở bài, overview, rồi 2 đoạn thân bài." },
+        { "q": "Từ nào thay cho \"shows\" trong mở bài?", "o": ["illustrates", "showing", "is show"], "a": 0, "w": "shows → illustrates / compares / gives information about." },
+        { "c": "A", "q": "Câu overview nào đúng?", "o": ["Overall, housing was the largest expense, while clothing was the smallest.", "Overall, housing was 40% and clothing was 8%.", "I think housing is very expensive."], "a": 0, "w": "Overview nêu 2 điểm nổi bật, không có số, không nêu ý kiến." },
+        { "q": "\"while\" trong overview nghĩa là gì?", "o": ["trong khi đó", "sau đó", "vì vậy"], "a": 0, "w": "while = trong khi đó, dùng để đặt 2 ý cạnh nhau." },
+        { "c": "B", "q": "Overview cho chart tăng giảm:", "o": ["Overall, the number of gym users rose, while the number of swimmers fell.", "Overall, gym was 80,000 in 2020.", "Overall, swimming fell from 60,000 to 30,000."], "a": 0, "w": "Nêu xu hướng chính, không có số." },
+        { "k": "build", "q": "Ráp câu mở bài.", "p": ["The bar chart", "illustrates", "the percentage of a family's spending", "on five categories", "in the year 2020."] },
+        { "c": "A", "k": "build", "q": "Ráp câu overview.", "p": ["Overall,", "housing was the largest expense,", "while", "clothing was the smallest."] },
+        { "c": "C", "k": "write", "q": "Tự viết câu overview cho biểu đồ hoạt động ngoại khóa: bóng đá phổ biến nhất, cờ vua ít nhất. Không ghi con số.", "need": ["overall", "football", "while", "chess"], "noNum": true, "model": "Overall, football was the most popular activity, while chess was the least popular." }
+      ]
+    },
+    {
+      "t": "Thân bài", "d": "followed by, respectively, gấp lần", "em": "📐", "frames": [11, 12, 13],
+      "learn": ["<b>followed by</b> = theo sau là: A ranked first, at 40%, followed by B, at 20%.", "<b>respectively</b> = lần lượt: A and B made up 12% and 8% respectively.", "Gấp lần: The figure for A was <b>twice / three times as high as</b> that of B.", "Một nửa: The figure for B was <b>half</b> that of A."],
+      "qs": [
+        { "c": "A", "q": "Housing ranked first, at 40%, ___ food, at 20%.", "o": ["followed by", "following to", "follow by"], "a": 0, "w": "followed by = theo sau là." },
+        { "c": "A", "q": "Entertainment and clothing made up 12% and 8% ___.", "o": ["respectively", "relatively", "consecutively"], "a": 0, "w": "respectively = lần lượt. Relatively = tương đối (sai nghĩa)." },
+        { "c": "A", "q": "Housing 40%, food 20%. The figure for housing was ___ that of food.", "o": ["twice as high as", "two times higher", "double than"], "a": 0, "w": "2 lần → twice as high as." },
+        { "c": "A", "q": "Housing 40%, clothing 8%. Gấp mấy lần?", "o": ["five times as high as", "four times as high as", "twice as high as"], "a": 0, "w": "40 ÷ 8 = 5." },
+        { "c": "A", "q": "Food 20%, housing 40%. The figure for food was ___ that of housing.", "o": ["half", "twice", "double"], "a": 0, "w": "20 là một nửa của 40 → half." },
+        { "c": "C", "q": "Football 40%, chess 10%:", "o": ["four times as high as that of chess", "four time as high as chess", "fourth times higher chess"], "a": 0, "w": "times có s; nhớ that of." },
+        { "c": "A", "k": "build", "q": "Ráp câu có followed by.", "p": ["Housing ranked first,", "at 40%,", "followed by food,", "at 20%."] },
+        { "c": "C", "k": "write", "q": "Tự viết: Bóng đá đứng đầu (40%), theo sau là âm nhạc (20%). Dùng ranked first và followed by.", "need": ["football", "ranked first", "followed by", "music"], "model": "Football ranked first, at 40%, followed by music, at 20%." }
+      ]
+    },
+    {
+      "t": "Chart tăng giảm", "d": "Tăng, giảm có tốc độ", "em": "📈", "frames": [14],
+      "learn": ["tăng đều: <b>rose steadily</b> · tăng mạnh: <b>rose sharply</b>", "giảm dần: <b>fell gradually</b> · giảm mạnh: <b>fell sharply</b>", "lên xuống: <b>fluctuated</b> · giữ nguyên: <b>remained stable</b>", "from 20,000 in 2000 to 80,000 in 2020"],
+      "qs": [
+        { "c": "B", "q": "Gym tăng đều từ 20 lên 80:", "o": ["rose steadily", "fell steadily", "fluctuated"], "a": 0, "w": "Tăng đều → rose steadily." },
+        { "c": "B", "q": "Swimming giảm dần từ 60 xuống 30:", "o": ["fell gradually", "rose gradually", "remained stable"], "a": 0, "w": "Giảm dần → fell gradually." },
+        { "c": "B", "q": "Cycling lên xuống giữa 30 và 50:", "o": ["fluctuated", "remained stable", "overtook"], "a": 0, "w": "Lên xuống liên tục → fluctuated." },
+        { "q": "Số liệu gần như không đổi:", "o": ["remained stable", "rose sharply", "fell gradually"], "a": 0, "w": "remained stable = giữ ổn định." },
+        { "q": "Swimming fell ___.", "o": ["gradually", "gradual", "graduation"], "a": 0, "w": "Sau động từ (fell) dùng trạng từ, có đuôi -ly." },
+        { "c": "B", "k": "build", "q": "Ráp câu: số người tập gym tăng đều.", "p": ["The number of gym users", "rose steadily", "from 20,000 in 2000", "to 80,000 in 2020."] },
+        { "c": "B", "k": "write", "q": "Tự viết: Số người bơi (swimmers) giảm dần từ 60.000 năm 2000 xuống 30.000 năm 2020.", "need": ["swimmers", "fell gradually", "from 60,000", "to 30,000"], "model": "The number of swimmers fell gradually from 60,000 in 2000 to 30,000 in 2020." }
+      ]
+    },
+    {
+      "t": "Câu band 7", "d": "Tự nhiên và đa dạng", "em": "🌟", "frames": [15, 16, 17, 19, 20],
+      "learn": ["<b>by far</b> = bỏ xa: Housing was by far the largest expense.", "Gộp câu bằng <b>which</b>: Housing accounted for 40%, which was twice the figure for food.", "Phân số: 20% = <b>one fifth</b>, 25% = <b>a quarter</b>, 50% = <b>half</b>.", "Danh từ: There was <b>a steady rise</b> in ...", "Vượt qua: A <b>overtook</b> B in 2010."],
+      "qs": [
+        { "c": "A", "q": "Câu nào nghe band 7 hơn?", "o": ["Housing was by far the largest expense.", "Housing was very very big.", "Housing was the most largest."], "a": 0, "w": "by far nhấn mạnh khoảng cách, tự nhiên và chính xác." },
+        { "c": "A", "q": "Gộp 2 câu: \"Housing was 40%. It was double food.\"", "o": ["Housing accounted for 40%, which was twice the figure for food.", "Housing was 40%, it was double food.", "Housing was 40% which double food."], "a": 0, "w": "which nối ý thứ hai vào câu đầu." },
+        { "q": "20% viết bằng phân số:", "o": ["one fifth", "a quarter", "a third"], "a": 0, "w": "20% = 1/5 = one fifth." },
+        { "q": "25% viết bằng phân số:", "o": ["a quarter", "one fifth", "half"], "a": 0, "w": "25% = 1/4 = a quarter." },
+        { "c": "B", "q": "Đổi sang danh từ: \"Gym users rose steadily.\"", "o": ["There was a steady rise in the number of gym users.", "There was a steadily rise in gym users.", "There was steady rose of gym users."], "a": 0, "w": "a + tính từ (steady) + danh từ (rise)." },
+        { "c": "B", "q": "Năm 2010 gym vượt swimming:", "o": ["Gym overtook swimming in 2010.", "Gym overtake swimming in 2010.", "Gym was overtook by swimming in 2010."], "a": 0, "w": "overtook = đã vượt qua (quá khứ)." },
+        { "c": "A", "q": "Gộp nhóm: housing, food, transport = 80%. Câu nào đúng?", "o": ["Together, these three basic needs took up 80% of the budget.", "These three was 80%.", "Housing and food and transport was 80% respectively."], "a": 0, "w": "Gộp nhóm có ý nghĩa là điểm cộng band 7." },
+        { "c": "C", "k": "write", "q": "Tự viết: Bóng đá là hoạt động phổ biến nhất, bỏ xa các hoạt động khác. Dùng by far.", "need": ["football", "by far", "the most popular"], "model": "Football was by far the most popular activity." }
+      ]
+    },
+    {
+      "t": "Trùm cuối: sửa câu gượng", "d": "Câu tự nhiên khi đi thi", "em": "🏔️", "frames": [18, 13, 12],
+      "learn": ["The last place was seen by X → <b>X came last / X had the lowest figure</b>", "The third position belonged to X → <b>X ranked third</b>", "double in comparison with → <b>twice as high as</b>", "relatively → <b>respectively</b>", "Overview không có số."],
+      "qs": [
+        { "c": "A", "q": "Câu gượng: \"The last place was seen by clothing.\" Nên viết:", "o": ["Clothing came last, at 8%.", "Clothing was seen the last place.", "The last was clothing seen."], "a": 0, "w": "came last / had the lowest figure là cách nói tự nhiên." },
+        { "c": "A", "q": "Câu gượng: \"The third position belonged to entertainment.\" Nên viết:", "o": ["Entertainment ranked third, at 12%.", "Entertainment belonged third.", "Third was belonged to entertainment."], "a": 0, "w": "ranked third = đứng thứ ba." },
+        { "c": "A", "q": "Sửa: \"Housing was double in comparison with that of food.\"", "o": ["The figure for housing was twice as high as that of food.", "Housing was double comparison food.", "Housing was two time of food."], "a": 0, "w": "Dùng khung an toàn: twice as high as that of." },
+        { "q": "Sửa: \"...at 40% and 20% relatively.\"", "o": ["...at 40% and 20% respectively.", "...at 40% and 20% relative.", "...at 40% and 20% each."], "a": 0, "w": "Lần lượt = respectively." },
+        { "q": "Sửa: \"Food and transport was the same.\"", "o": ["Food and transport were the same.", "Food and transport is same.", "Food and transport was same."], "a": 0, "w": "2 thứ → were." },
+        { "q": "Sửa: \"The figure for chess was lower than art and drama.\"", "o": ["The figure for chess was lower than those of art and drama.", "The figure for chess was lower than that of art and drama.", "Chess was lower that of art and drama."], "a": 0, "w": "Bắt đầu bằng The figure for, so với 2 thứ → those of." },
+        { "q": "Overview: \"Overall, housing was the highest, at 40%.\" Lỗi gì?", "o": ["Overview không nên có con số", "Thiếu chữ the", "Sai thì"], "a": 0, "w": "Overview chỉ nêu điểm nổi bật; số để dành cho thân bài." },
+        { "c": "C", "k": "build", "q": "Ráp câu thân bài band 7.", "p": ["Football accounted for 40% of teenagers,", "which was", "twice the figure", "for music."] },
+        { "q": "Bài Task 1 cần ít nhất bao nhiêu từ?", "o": ["150", "250", "100"], "a": 0, "w": "Task 1: ít nhất 150 từ (250 là Task 2)." },
+        { "c": "C", "k": "write", "q": "Sửa câu gượng: \"The last place was seen by chess.\" Viết lại cho tự nhiên (cờ vua 10%).", "need": ["chess", "came last"], "model": "Chess came last, at 10%." }
+      ]
+    }
+  ],
+  "frames": [
+    { "tier": "Bậc 1 (band 2→4): 5 câu đơn giản", "items": [
+      [1, "Spending on A was 40%.", "Spending on housing was 40%.", "Chi tiêu cho nhà ở là 40%."],
+      [2, "A was the highest / the lowest, at ...%.", "Housing was the highest, at 40%.", "Nhà ở cao nhất, ở mức 40%."],
+      [3, "A was higher / lower than B.", "Housing was higher than food.", "Nhà ở cao hơn ăn uống."],
+      [4, "A and B were the same, at ...%.", "Food and transport were the same, at 20%.", "Ăn uống và đi lại bằng nhau, 20%."],
+      [5, "A went up / went down from ... to ...", "The number of gym users went up from 20,000 to 80,000.", "Số người tập gym tăng từ 20.000 lên 80.000."]
+    ]},
+    { "tier": "Bậc 2 (band 4→5): nâng cấp", "items": [
+      [6, "A accounted for ...% of ...", "Housing accounted for 40% of total spending.", "Nhà ở chiếm 40% tổng chi tiêu."],
+      [7, "The figure for A was higher than that of B.", "The figure for housing was much higher than that of food.", "Con số của nhà ở cao hơn nhiều so với con số của ăn uống."],
+      [8, "The figure for A was lower than those of B and C.", "The figure for clothing was lower than those of food and transport.", "Quần áo thấp hơn cả ăn uống và đi lại."],
+      [9, "A and B accounted for the same proportion, at ...% each.", "Food and transport accounted for the same proportion, at 20% each.", "Mỗi khoản 20%."]
+    ]},
+    { "tier": "Bậc 3 (band 5→6): đủ 4 đoạn", "items": [
+      [10, "Overall, A was the largest ..., while B was the smallest.", "Overall, housing was the largest expense, while clothing was the smallest.", "Nhìn chung, nhà ở lớn nhất, trong khi quần áo nhỏ nhất."],
+      [11, "A ranked first, at ...%, followed by B, at ...%.", "Housing ranked first, at 40%, followed by food, at 20%.", "Nhà ở đứng đầu, theo sau là ăn uống."],
+      [12, "A and B made up ...% and ...% respectively.", "Entertainment and clothing made up 12% and 8% respectively.", "Lần lượt 12% và 8%."],
+      [13, "The figure for A was twice / three times as high as that of B.", "The figure for housing was five times as high as that of clothing.", "Nhà ở gấp 5 lần quần áo."],
+      [14, "A rose steadily / fell gradually from ... to ...", "The number of gym users rose steadily from 20,000 to 80,000.", "Số người tập gym tăng đều."]
+    ]},
+    { "tier": "Bậc 4 (band 6→7): tự nhiên, đa dạng", "items": [
+      [15, "A was by far the largest ...", "Housing was by far the largest expense.", "Nhà ở là khoản chi lớn nhất, bỏ xa các khoản khác."],
+      [16, "A accounted for ...%, which was twice the figure for B.", "Housing accounted for 40%, which was twice the figure for food.", "Gộp 2 ý bằng which."],
+      [17, "A and B each made up one fifth / a quarter of the total.", "Food and transport each made up one fifth of the total.", "Mỗi khoản một phần năm."],
+      [18, "A came last / had the lowest figure, at ...%.", "Clothing came last, at only 8%.", "Quần áo đứng cuối, chỉ 8%."],
+      [19, "There was a steady rise / sharp fall in ...", "There was a steady rise in the number of gym users.", "Có sự tăng đều."],
+      [20, "A overtook B in [năm].", "Gym overtook swimming in 2010.", "Gym vượt bơi lội năm 2010."]
+    ]}
+  ]
+}

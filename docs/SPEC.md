@@ -396,6 +396,12 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - `lesson.writing.studentEssays[]` (`author`, `title`, `paragraphs[{role,text}]`) là nguồn ngữ cảnh "📝 Bài viết của bạn"; thẻ có `grp` ưu tiên câu trong bài viết này.
 - Bài đầu tiên: "Children's lives in the past" (Unit 2), 48 từ. Bản SRS ở `data/essay-children-past-vocab.json`, nạp một lần (`meta.essayChildrenPastSeeded`) với `pri: 3`.
 
+### 4.47 Lộ trình Writing Task 1 từng bậc (v2.0.0)
+- Tab Viết có thêm mục `t1path` (sau "Viết từ gốc"). Dữ liệu `data/writing/task1-path.json`: `charts` (A, C: cột; B: đường; số giả định), `tiers` (4 bậc), `steps` (9 chặng: `learn`, `frames`, `qs`), `frames` (20 khung câu).
+- Câu hỏi: trắc nghiệm (`o`, `a`, `w`), ráp câu (`k: build`, `p`), tự viết (`k: write`, `need`, `model`, `noNum`). `checkWrite` chấm cục bộ: đủ cụm `need`, viết hoa đầu câu, dấu chấm cuối, overview không có số, nhắc dùng thì quá khứ.
+- Câu sai được đưa lại cuối hàng một lần; sao: 0 câu sai ngay lần đầu = 3, ≤2 = 2, còn lại 1. Chặng i mở khi chặng i−1 có sao. Tiến độ ở meta `writeT1Path.done` (khoá mới, không cần migration).
+- Thưởng qua `onComplete` khi xong chặng: lần đầu 10 + 2×sao vàng và EXP Viết; làm lại có sao cao hơn 4; làm lại 2. Band 4–5 truyền `ctx.openT1Path` để mở lộ trình từ tab Viết của Unit Task 1.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

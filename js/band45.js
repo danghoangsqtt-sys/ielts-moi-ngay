@@ -854,6 +854,9 @@ function renderWritingTabHTML(unit, wri, st, draft) {
   const taskLabel = wri.task === 'task1' ? 'Task 1' : 'Task 2';
 
   return `
+  ${wri.task === 'task1' ? `<button class="callout blue t1-link" id="b45T1Path" type="button">
+    <span class="ci">📊</span><span class="grow small" style="text-align:left"><b>Mới học Task 1?</b> Đi <b>Lộ trình Task 1 từng bậc</b> trước: 9 chặng ngắn từ câu đơn giản (Band 2) đến câu Band 7, mỗi chặng 5–7 phút. →</span>
+  </button>` : ''}
   <!-- Bước 1: Đề bài & Phân tích -->
   <section class="card">
     <div class="row" style="margin-bottom:6px;gap:6px;flex-wrap:wrap">
@@ -945,6 +948,8 @@ function renderWritingTabHTML(unit, wri, st, draft) {
 }
 
 function bindWritingTab(el, unit, wri, prog, ctx) {
+  const t1 = el.querySelector('#b45T1Path');
+  if (t1) { if (ctx.openT1Path) t1.onclick = () => ctx.openT1Path(); else t1.remove(); }
   el.querySelector('#b45RunOutline').onclick = () => {
     startQuiz(el, unit, 'writing', { title: `Dàn bài · ${wri.title}`, sk: 'wri', items: wri.outlineExercises }, ctx);
   };
