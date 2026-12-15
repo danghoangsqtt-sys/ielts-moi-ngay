@@ -1,0 +1,304 @@
+{
+  "version": 1,
+  "id": "tfng",
+  "name": "True / False / Not Given",
+  "intro": "TRUE: bài nói cùng ý (bằng từ khác). FALSE: bài nói NGƯỢC lại. NOT GIVEN: bài không nói tới chi tiết đó, dù có nói cùng chủ đề. Lỗi hay gặp nhất là chọn FALSE khi bài chỉ im lặng. Hãy hỏi: “Mình có chỉ được câu nào trong bài nói ngược lại không?”. Không chỉ được thì là NOT GIVEN.",
+  "levels": [
+    {
+      "level": 1,
+      "em": "⚖️",
+      "name": "Đúng hay sai",
+      "goal": "Chỉ có True / False. Chọn, rồi chạm câu bằng chứng.",
+      "tip": "Bẫy FALSE thường gặp: từ trái nghĩa (rise ↔ fall), thêm “not / never”, đổi con số, đổi “all” thành “some”, đổi “always” thành “sometimes”. So từng chữ quan trọng của câu hỏi với câu trong bài.",
+      "rounds": [
+        {
+          "id": "t1-01",
+          "title": "The school garden",
+          "options": ["True", "False"],
+          "paragraphs": [{ "letter": "", "text": "Our school started a vegetable garden three years ago. Every class looks after one part of the garden. The students grow tomatoes, beans and potatoes. In autumn, the vegetables are used to make lunch in the school kitchen. The garden has never used chemicals." }],
+          "items": [
+            { "prompt": "Each class is responsible for a section of the garden.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "Every class looks after one part of the garden.", "keyPair": ["responsible for a section", "looks after one part"], "explain": "“looks after” (chăm sóc) = “is responsible for”; “one part” = “a section”. Cùng ý → TRUE." },
+            { "prompt": "The garden was started last year.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False", "why": { "0": "bài nói rõ một mốc thời gian khác, nên câu này sai chứ không đúng." } }, { "kind": "tapSentence" }], "answer": "False", "evidence": "Our school started a vegetable garden three years ago.", "keyPair": ["last year", "three years ago"], "explain": "Bài nói “three years ago”, câu hỏi nói “last year”: đổi thời gian → FALSE." },
+            { "prompt": "Chemicals are sometimes used in the garden.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "The garden has never used chemicals.", "keyPair": ["sometimes used", "never used"], "explain": "“never” ↔ “sometimes”: trái nghĩa → FALSE." }
+          ]
+        },
+        {
+          "id": "t1-02",
+          "title": "Giraffes",
+          "options": ["True", "False"],
+          "paragraphs": [{ "letter": "", "text": "Giraffes are the tallest animals in the world. An adult male can be almost six metres tall. Giraffes only need to drink water every few days because they get most of their water from leaves. They sleep for less than two hours a day." }],
+          "items": [
+            { "prompt": "No animal is taller than the giraffe.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "Giraffes are the tallest animals in the world.", "keyPair": ["No animal is taller", "the tallest animals"], "explain": "“the tallest” = không con nào cao hơn → TRUE." },
+            { "prompt": "Giraffes need to drink water several times a day.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "Giraffes only need to drink water every few days because they get most of their water from leaves.", "keyPair": ["several times a day", "every few days"], "explain": "“every few days” (vài ngày một lần) ngược với “several times a day” → FALSE." },
+            { "prompt": "Giraffes sleep for a long time each day.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "They sleep for less than two hours a day.", "keyPair": ["a long time", "less than two hours"], "explain": "Dưới 2 giờ là ngắn, câu hỏi nói “a long time” → FALSE." }
+          ]
+        },
+        {
+          "id": "t1-03",
+          "title": "A city bus service",
+          "options": ["True", "False"],
+          "paragraphs": [{ "letter": "", "text": "The new city bus service began in March. Buses run every ten minutes during the day. All the buses are electric, so they are quiet and clean. Passengers can pay with a card or a phone, but not with cash." }],
+          "items": [
+            { "prompt": "Some of the buses use petrol.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "All the buses are electric, so they are quiet and clean.", "keyPair": ["Some of the buses use petrol", "All the buses are electric"], "explain": "“All… electric” → không xe nào chạy xăng. “all ↔ some” → FALSE." },
+            { "prompt": "There is a bus every ten minutes in the daytime.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "Buses run every ten minutes during the day.", "keyPair": ["in the daytime", "during the day"], "explain": "“during the day” = “in the daytime” → TRUE." },
+            { "prompt": "You can pay for your ticket with coins.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "Passengers can pay with a card or a phone, but not with cash.", "keyPair": ["coins", "not with cash"], "explain": "“not with cash” (không trả tiền mặt) → không trả bằng xu → FALSE." }
+          ]
+        },
+        {
+          "id": "t1-04",
+          "title": "The marathon",
+          "options": ["True", "False"],
+          "paragraphs": [{ "letter": "", "text": "The city marathon takes place every April. This year, more than twelve thousand people took part, which was a new record. The fastest runner finished in just over two hours. Many runners raised money for charity." }],
+          "items": [
+            { "prompt": "The race is held once a year.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "The city marathon takes place every April.", "keyPair": ["held once a year", "takes place every April"], "explain": "Tháng Tư hằng năm = mỗi năm một lần → TRUE." },
+            { "prompt": "Fewer people ran this year than in previous years.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "This year, more than twelve thousand people took part, which was a new record.", "keyPair": ["Fewer people", "a new record"], "explain": "“a new record” (kỷ lục mới) → đông nhất từ trước tới nay, ngược với “fewer” → FALSE." },
+            { "prompt": "The winner took less than two hours.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "The fastest runner finished in just over two hours.", "keyPair": ["less than two hours", "just over two hours"], "explain": "“just over” (hơn một chút) ↔ “less than” → FALSE. Bẫy số liệu rất hay gặp." }
+          ]
+        },
+        {
+          "id": "t1-05",
+          "title": "Honey",
+          "options": ["True", "False"],
+          "paragraphs": [{ "letter": "", "text": "Honey can stay fresh for a very long time. Scientists have found honey in ancient Egyptian tombs that was still safe to eat. This is because honey contains very little water. However, it should be stored in a closed jar." }],
+          "items": [
+            { "prompt": "Honey goes bad quickly.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "Honey can stay fresh for a very long time.", "keyPair": ["goes bad quickly", "stay fresh for a very long time"], "explain": "“stay fresh for a very long time” ngược với “goes bad quickly” → FALSE." },
+            { "prompt": "Very old honey has been found that could still be eaten.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "Scientists have found honey in ancient Egyptian tombs that was still safe to eat.", "keyPair": ["could still be eaten", "still safe to eat"], "explain": "“still safe to eat” = vẫn ăn được → TRUE." },
+            { "prompt": "Honey has a lot of water in it.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "This is because honey contains very little water.", "keyPair": ["a lot of water", "very little water"], "explain": "“very little” ↔ “a lot” → FALSE." }
+          ]
+        },
+        {
+          "id": "t1-06",
+          "title": "The museum",
+          "options": ["True", "False"],
+          "paragraphs": [{ "letter": "", "text": "The science museum is open every day except Monday. Entry is free for children under twelve. Adults pay eight dollars. Visitors are not allowed to take photos in the space gallery." }],
+          "items": [
+            { "prompt": "The museum is closed one day a week.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "The science museum is open every day except Monday.", "keyPair": ["closed one day a week", "every day except Monday"], "explain": "Mở mọi ngày trừ thứ Hai → đóng 1 ngày/tuần → TRUE." },
+            { "prompt": "All visitors have to pay to enter.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "Entry is free for children under twelve.", "keyPair": ["All visitors have to pay", "free for children under twelve"], "explain": "Trẻ dưới 12 tuổi miễn phí → không phải ai cũng trả tiền → FALSE." },
+            { "prompt": "Photography is allowed everywhere in the museum.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "Visitors are not allowed to take photos in the space gallery.", "keyPair": ["allowed everywhere", "not allowed to take photos in the space gallery"], "explain": "Có một phòng cấm chụp ảnh → “everywhere” sai → FALSE." }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "em": "🤔",
+      "name": "Bài có nói không?",
+      "goal": "Thêm Not Given. Chọn True / False / Not Given; nếu là True hay False thì chạm câu bằng chứng.",
+      "tip": "NOT GIVEN không có nghĩa là sai. Bài có thể nói về cùng chủ đề (vd: có nói giá vé) nhưng không nói chi tiết câu hỏi hỏi (vd: vé có đắt hơn năm ngoái không). Nếu không tìm được câu nào nói ngược lại, đừng chọn FALSE.",
+      "rounds": [
+        {
+          "id": "t2-01",
+          "title": "The new swimming pool",
+          "options": ["True", "False", "Not Given"],
+          "paragraphs": [{ "letter": "", "text": "A new swimming pool opened in the town park last month. It is fifty metres long and has eight lanes. Swimming lessons for children are offered on Saturday mornings. The pool is heated, so people can swim there all year." }],
+          "items": [
+            { "prompt": "The pool can be used in winter.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "The pool is heated, so people can swim there all year.", "keyPair": ["in winter", "all year"], "explain": "“all year” bao gồm mùa đông → TRUE." },
+            { "prompt": "The pool was more expensive to build than planned.", "steps": [{ "kind": "choose", "options": "@options", "answer": "Not Given", "why": { "1": "bài không có câu nào nói về chi phí xây dựng, nên không thể nói là sai." } }], "answer": "Not Given", "evidence": "A new swimming pool opened in the town park last month.", "explain": "Bài nói hồ mới mở, dài bao nhiêu, có lớp học… nhưng không nhắc chi phí → NOT GIVEN." },
+            { "prompt": "Children's lessons take place on Sunday.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "Swimming lessons for children are offered on Saturday mornings.", "keyPair": ["on Sunday", "on Saturday mornings"], "explain": "Bài nói rõ thứ Bảy → câu hỏi nói Chủ nhật là ngược → FALSE." },
+            { "prompt": "Adults can also take swimming lessons.", "steps": [{ "kind": "choose", "options": "@options", "answer": "Not Given", "why": { "1": "bài chỉ nói có lớp cho trẻ em; không nói người lớn KHÔNG được học. Im lặng không phải là nói ngược." } }], "answer": "Not Given", "evidence": "Swimming lessons for children are offered on Saturday mornings.", "explain": "Bài chỉ nói lớp cho trẻ em, không nói gì về lớp cho người lớn → NOT GIVEN (không phải FALSE)." }
+          ]
+        },
+        {
+          "id": "t2-02",
+          "title": "Penguins",
+          "options": ["True", "False", "Not Given"],
+          "paragraphs": [{ "letter": "", "text": "Penguins are birds, but they cannot fly. Instead, they are excellent swimmers. Most penguins live in the southern half of the world. The emperor penguin is the largest type and can weigh up to forty kilograms." }],
+          "items": [
+            { "prompt": "Penguins are able to fly short distances.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "Penguins are birds, but they cannot fly.", "keyPair": ["able to fly", "cannot fly"], "explain": "“cannot fly” → bay một chút cũng không → FALSE." },
+            { "prompt": "Penguins swim faster than most fish.", "steps": [{ "kind": "choose", "options": "@options", "answer": "Not Given", "why": { "0": "bài nói bơi giỏi, nhưng không so sánh với cá.", "1": "không có câu nào nói chúng bơi chậm hơn cá." } }], "answer": "Not Given", "evidence": "Instead, they are excellent swimmers.", "explain": "Bài nói “excellent swimmers” nhưng không so sánh với cá → NOT GIVEN." },
+            { "prompt": "The emperor penguin is bigger than other penguins.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "The emperor penguin is the largest type and can weigh up to forty kilograms.", "keyPair": ["bigger than other penguins", "the largest type"], "explain": "“the largest type” = lớn hơn các loài khác → TRUE." },
+            { "prompt": "Penguin numbers are falling.", "steps": [{ "kind": "choose", "options": "@options", "answer": "Not Given" }], "answer": "Not Given", "evidence": "Most penguins live in the southern half of the world.", "explain": "Bài không nhắc số lượng chim cánh cụt tăng hay giảm → NOT GIVEN." }
+          ]
+        },
+        {
+          "id": "t2-03",
+          "title": "Café opening",
+          "options": ["True", "False", "Not Given"],
+          "paragraphs": [{ "letter": "", "text": "Mina opened her café near the university in 2019. At first, she sold only coffee and cakes. Now the café also serves lunch, and it is busiest between twelve and two. Mina employs six students who work part-time." }],
+          "items": [
+            { "prompt": "The café has always served lunch.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "At first, she sold only coffee and cakes.", "keyPair": ["always served lunch", "At first, she sold only coffee and cakes"], "explain": "Lúc đầu chỉ bán cà phê và bánh → không phải “luôn luôn” có bữa trưa → FALSE." },
+            { "prompt": "The café is most crowded at lunchtime.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "Now the café also serves lunch, and it is busiest between twelve and two.", "keyPair": ["most crowded at lunchtime", "busiest between twelve and two"], "explain": "12–2 giờ là giờ trưa; “busiest” = “most crowded” → TRUE." },
+            { "prompt": "Mina studied at the nearby university.", "steps": [{ "kind": "choose", "options": "@options", "answer": "Not Given", "why": { "0": "bài nói quán gần trường, không nói Mina học ở đó.", "1": "bài cũng không nói Mina KHÔNG học ở đó." } }], "answer": "Not Given", "evidence": "Mina opened her café near the university in 2019.", "explain": "Chữ “university” có trong bài nhưng chỉ nói vị trí quán → NOT GIVEN. Bẫy “trùng chữ”." },
+            { "prompt": "All of Mina's workers are students.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "Mina employs six students who work part-time.", "keyPair": ["workers are students", "employs six students"], "explain": "Mina thuê 6 sinh viên làm bán thời gian → nhân viên của cô là sinh viên → TRUE." }
+          ]
+        },
+        {
+          "id": "t2-04",
+          "title": "The town festival",
+          "options": ["True", "False", "Not Given"],
+          "paragraphs": [{ "letter": "", "text": "The town's summer festival lasts for three days. It includes music, dancing and food from many countries. Tickets for the whole festival cost twenty dollars. Last year, heavy rain stopped the festival on the second day." }],
+          "items": [
+            { "prompt": "The festival is a one-day event.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "The town's summer festival lasts for three days.", "keyPair": ["one-day event", "lasts for three days"], "explain": "Kéo dài 3 ngày → FALSE." },
+            { "prompt": "Tickets are cheaper for children.", "steps": [{ "kind": "choose", "options": "@options", "answer": "Not Given" }], "answer": "Not Given", "evidence": "Tickets for the whole festival cost twenty dollars.", "explain": "Bài có nói giá vé (cùng chủ đề) nhưng không nói vé trẻ em → NOT GIVEN." },
+            { "prompt": "Bad weather affected the festival last year.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "Last year, heavy rain stopped the festival on the second day.", "keyPair": ["Bad weather", "heavy rain"], "explain": "“heavy rain” = thời tiết xấu; “stopped” → bị ảnh hưởng → TRUE." },
+            { "prompt": "The festival is the biggest in the country.", "steps": [{ "kind": "choose", "options": "@options", "answer": "Not Given" }], "answer": "Not Given", "evidence": "It includes music, dancing and food from many countries.", "explain": "Bài không so sánh với lễ hội nào khác → NOT GIVEN." }
+          ]
+        },
+        {
+          "id": "t2-05",
+          "title": "Learning to drive",
+          "options": ["True", "False", "Not Given"],
+          "paragraphs": [{ "letter": "", "text": "In this country, people can start driving lessons at seventeen. Learners must pass a theory test before the practical test. The theory test has fifty questions, and learners need forty-three correct answers to pass. Many people fail the practical test the first time." }],
+          "items": [
+            { "prompt": "Learners take the practical test before the theory test.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "Learners must pass a theory test before the practical test.", "keyPair": ["practical test before the theory test", "theory test before the practical test"], "explain": "Đảo thứ tự → FALSE." },
+            { "prompt": "Driving lessons are very expensive.", "steps": [{ "kind": "choose", "options": "@options", "answer": "Not Given" }], "answer": "Not Given", "evidence": "In this country, people can start driving lessons at seventeen.", "explain": "Bài nói tuổi học lái, không nói giá → NOT GIVEN." },
+            { "prompt": "You need more than eighty percent to pass the theory test.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "The theory test has fifty questions, and learners need forty-three correct answers to pass.", "keyPair": ["more than eighty percent", "forty-three correct answers"], "explain": "43/50 = 86%, hơn 80% → TRUE. Đôi khi phải tính một chút." },
+            { "prompt": "Most people pass the practical test at their first attempt.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "Many people fail the practical test the first time.", "keyPair": ["Most people pass", "Many people fail"], "explain": "Bài nói nhiều người trượt lần đầu, câu hỏi nói phần lớn đỗ → ngược ý → FALSE." }
+          ]
+        },
+        {
+          "id": "t2-06",
+          "title": "Chocolate factory tour",
+          "options": ["True", "False", "Not Given"],
+          "paragraphs": [{ "letter": "", "text": "The chocolate factory offers tours twice a day. Each tour takes about ninety minutes. Visitors can taste chocolate at the end of the tour. Children under six are not allowed on the tour for safety reasons." }],
+          "items": [
+            { "prompt": "Young children cannot join the tour.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "Children under six are not allowed on the tour for safety reasons.", "keyPair": ["cannot join", "not allowed"], "explain": "“not allowed” = “cannot join” → TRUE." },
+            { "prompt": "Visitors can buy chocolate in a shop after the tour.", "steps": [{ "kind": "choose", "options": "@options", "answer": "Not Given", "why": { "0": "bài nói được NẾM (taste), không nói có cửa hàng để MUA.", "1": "bài không nói không có cửa hàng." } }], "answer": "Not Given", "evidence": "Visitors can taste chocolate at the end of the tour.", "explain": "“taste” ≠ “buy”. Bài không nhắc cửa hàng → NOT GIVEN." },
+            { "prompt": "The tour lasts around an hour and a half.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "Each tour takes about ninety minutes.", "keyPair": ["an hour and a half", "ninety minutes"], "explain": "90 phút = 1 tiếng rưỡi → TRUE." },
+            { "prompt": "There is only one tour each day.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "The chocolate factory offers tours twice a day.", "keyPair": ["only one tour each day", "twice a day"], "explain": "“twice a day” = 2 lần → FALSE." }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "em": "📝",
+      "name": "Kiểu IELTS",
+      "goal": "Đoạn văn dài hơn, 5 câu. True / False cần chạm bằng chứng; Not Given thì không.",
+      "tip": "Câu hỏi TFNG đi theo thứ tự của bài. Khi tìm thấy câu 2 ở giữa đoạn A, câu 3 sẽ ở sau đó. Đọc kỹ những từ “nhỏ” nhưng quyết định: only, all, most, never, always, first, more than.",
+      "rounds": [
+        {
+          "id": "t3-01",
+          "title": "The history of glasses",
+          "options": ["True", "False", "Not Given"],
+          "paragraphs": [
+            { "letter": "A", "text": "The first glasses were made in Italy in the late thirteenth century. They were simple lenses that people held in front of their eyes. At that time, only monks and rich people could afford them, because they were very expensive to make." },
+            { "letter": "B", "text": "For hundreds of years, glasses only helped people who could not see things close to them. Glasses for people who could not see far away appeared much later, in the fifteenth century. Today, around half of all adults in Europe wear glasses or contact lenses." }
+          ],
+          "items": [
+            { "prompt": "The earliest glasses were produced in Italy.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "The first glasses were made in Italy in the late thirteenth century.", "keyPair": ["The earliest glasses were produced", "The first glasses were made"], "explain": "“first… made” = “earliest… produced” → TRUE." },
+            { "prompt": "Early glasses were cheap enough for most people.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "At that time, only monks and rich people could afford them, because they were very expensive to make.", "keyPair": ["cheap enough for most people", "only monks and rich people could afford them"], "explain": "Chỉ tu sĩ và người giàu mua nổi → không rẻ → FALSE." },
+            { "prompt": "The inventor of glasses was a monk.", "steps": [{ "kind": "choose", "options": "@options", "answer": "Not Given", "why": { "0": "“monks” chỉ là người dùng kính, không phải người làm ra.", "1": "bài không nói người phát minh là ai, nên không thể nói là sai." } }], "answer": "Not Given", "evidence": "At that time, only monks and rich people could afford them, because they were very expensive to make.", "explain": "Bài nhắc “monks” là người DÙNG, không nói ai phát minh → NOT GIVEN." },
+            { "prompt": "Glasses for long-distance sight came first.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "Glasses for people who could not see far away appeared much later, in the fifteenth century.", "keyPair": ["came first", "appeared much later"], "explain": "Kính nhìn xa xuất hiện “much later” → không phải đầu tiên → FALSE." },
+            { "prompt": "More people wear contact lenses than glasses in Europe.", "steps": [{ "kind": "choose", "options": "@options", "answer": "Not Given" }], "answer": "Not Given", "evidence": "Today, around half of all adults in Europe wear glasses or contact lenses.", "explain": "Bài gộp “glasses or contact lenses”, không so sánh hai loại → NOT GIVEN." }
+          ]
+        },
+        {
+          "id": "t3-02",
+          "title": "Urban foxes",
+          "options": ["True", "False", "Not Given"],
+          "paragraphs": [
+            { "letter": "A", "text": "Foxes started to move into British cities in the 1930s, when large gardens were built in new suburbs. Today, there are about one hundred and fifty thousand foxes living in towns and cities across the country. Most of them are active at night and sleep during the day." },
+            { "letter": "B", "text": "City foxes eat a wide range of food, including birds, insects and food that people throw away. Some residents enjoy watching them, but others complain about the noise they make. Experts say that foxes rarely attack pets." }
+          ],
+          "items": [
+            { "prompt": "Foxes first appeared in cities after new gardens were created.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "Foxes started to move into British cities in the 1930s, when large gardens were built in new suburbs.", "keyPair": ["after new gardens were created", "when large gardens were built"], "explain": "Cáo vào thành phố khi có vườn lớn ở ngoại ô mới → TRUE." },
+            { "prompt": "Most city foxes are active during the day.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "Most of them are active at night and sleep during the day.", "keyPair": ["active during the day", "active at night"], "explain": "Hoạt động ban đêm, ngủ ban ngày → FALSE." },
+            { "prompt": "There are more foxes in cities than in the countryside.", "steps": [{ "kind": "choose", "options": "@options", "answer": "Not Given" }], "answer": "Not Given", "evidence": "Today, there are about one hundred and fifty thousand foxes living in towns and cities across the country.", "explain": "Có số cáo ở thành phố, nhưng không có số ở nông thôn để so → NOT GIVEN." },
+            { "prompt": "City foxes eat only meat.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "City foxes eat a wide range of food, including birds, insects and food that people throw away.", "keyPair": ["only meat", "a wide range of food"], "explain": "Ăn đủ loại, cả đồ ăn thừa → “only meat” sai → FALSE." },
+            { "prompt": "Foxes often attack cats and dogs.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "Experts say that foxes rarely attack pets.", "keyPair": ["often attack", "rarely attack"], "explain": "“rarely” (hiếm khi) ↔ “often” → FALSE." }
+          ]
+        },
+        {
+          "id": "t3-03",
+          "title": "A famous bridge",
+          "options": ["True", "False", "Not Given"],
+          "paragraphs": [
+            { "letter": "A", "text": "The Golden Gate Bridge in San Francisco opened in 1937. When it was finished, it was the longest suspension bridge in the world. Building it took just over four years, and the work was often stopped by strong winds and fog." },
+            { "letter": "B", "text": "Despite its name, the bridge is not painted gold. Its colour, called International Orange, was chosen because it is easy to see in fog. A team of painters works on the bridge all year to protect it from the salty sea air." }
+          ],
+          "items": [
+            { "prompt": "The bridge was once the longest of its type.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "When it was finished, it was the longest suspension bridge in the world.", "keyPair": ["once the longest of its type", "the longest suspension bridge"], "explain": "Lúc hoàn thành là cầu treo dài nhất → “từng” dài nhất → TRUE." },
+            { "prompt": "Bad weather sometimes delayed construction.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "Building it took just over four years, and the work was often stopped by strong winds and fog.", "keyPair": ["Bad weather", "strong winds and fog"], "explain": "Gió mạnh, sương mù làm dừng công việc → TRUE." },
+            { "prompt": "Several workers were injured while building the bridge.", "steps": [{ "kind": "choose", "options": "@options", "answer": "Not Given" }], "answer": "Not Given", "evidence": "Building it took just over four years, and the work was often stopped by strong winds and fog.", "explain": "Bài nói về thời gian và thời tiết, không nói tai nạn → NOT GIVEN." },
+            { "prompt": "The bridge is painted gold.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "Despite its name, the bridge is not painted gold.", "keyPair": ["is painted gold", "is not painted gold"], "explain": "Có “not” → FALSE. Tên cầu là “Golden” là bẫy." },
+            { "prompt": "The colour was chosen so that ships could see the bridge clearly.", "steps": [{ "kind": "choose", "options": "@options", "answer": "Not Given", "why": { "0": "bài nói màu dễ thấy trong sương, nhưng không nói là để cho TÀU nhìn thấy." } }], "answer": "Not Given", "evidence": "Its colour, called International Orange, was chosen because it is easy to see in fog.", "explain": "Bài nói lý do “dễ thấy trong sương” nhưng không nhắc tàu thuyền → NOT GIVEN. Câu hỏi thêm chi tiết mà bài không có." }
+          ]
+        },
+        {
+          "id": "t3-04",
+          "title": "Tea plantations",
+          "options": ["True", "False", "Not Given"],
+          "paragraphs": [
+            { "letter": "A", "text": "Tea grows best in warm places with plenty of rain. Most tea plantations are found on hills, because water drains away quickly and the roots do not stay too wet. In many countries, the leaves are still picked by hand." },
+            { "letter": "B", "text": "A skilled worker can pick about thirty kilograms of leaves in a day. Only the top two leaves and a bud are picked for the best tea. After picking, the leaves must be dried within a few hours, or the quality will fall." }
+          ],
+          "items": [
+            { "prompt": "Tea plants prefer dry conditions.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "Tea grows best in warm places with plenty of rain.", "keyPair": ["dry conditions", "plenty of rain"], "explain": "Nhiều mưa ↔ khô → FALSE." },
+            { "prompt": "Hills are good for tea because water does not stay around the roots.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "Most tea plantations are found on hills, because water drains away quickly and the roots do not stay too wet.", "keyPair": ["water does not stay around the roots", "water drains away quickly"], "explain": "Nước thoát nhanh, rễ không bị úng → TRUE." },
+            { "prompt": "Machines have replaced hand-picking in all countries.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "In many countries, the leaves are still picked by hand.", "keyPair": ["replaced hand-picking in all countries", "still picked by hand"], "explain": "Nhiều nước vẫn hái tay → máy chưa thay ở “mọi nước” → FALSE." },
+            { "prompt": "Tea pickers are paid according to the weight they pick.", "steps": [{ "kind": "choose", "options": "@options", "answer": "Not Given" }], "answer": "Not Given", "evidence": "A skilled worker can pick about thirty kilograms of leaves in a day.", "explain": "Có số kg mỗi ngày nhưng không nói cách trả lương → NOT GIVEN." },
+            { "prompt": "Leaves that are dried late lose quality.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "After picking, the leaves must be dried within a few hours, or the quality will fall.", "keyPair": ["lose quality", "the quality will fall"], "explain": "Không sấy trong vài giờ thì chất lượng giảm → TRUE." }
+          ]
+        },
+        {
+          "id": "t3-05",
+          "title": "The first cars",
+          "options": ["True", "False", "Not Given"],
+          "paragraphs": [
+            { "letter": "A", "text": "In 1886, Karl Benz built a car with three wheels and a petrol engine. Many historians call it the first modern car. Two years later, his wife Bertha drove it more than one hundred kilometres to visit her mother, without telling her husband." },
+            { "letter": "B", "text": "Early cars were slow and often broke down. In Britain, a law said that a person had to walk in front of every car with a red flag. This law was removed in 1896, and the speed limit was raised to twenty kilometres an hour." }
+          ],
+          "items": [
+            { "prompt": "Benz's first car had four wheels.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "In 1886, Karl Benz built a car with three wheels and a petrol engine.", "keyPair": ["four wheels", "three wheels"], "explain": "Ba bánh, không phải bốn → FALSE." },
+            { "prompt": "Bertha Benz's husband knew about her long journey before it started.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "Two years later, his wife Bertha drove it more than one hundred kilometres to visit her mother, without telling her husband.", "keyPair": ["husband knew", "without telling her husband"], "explain": "“without telling” → chồng không biết → FALSE." },
+            { "prompt": "Bertha's trip helped Benz sell more cars.", "steps": [{ "kind": "choose", "options": "@options", "answer": "Not Given" }], "answer": "Not Given", "evidence": "Two years later, his wife Bertha drove it more than one hundred kilometres to visit her mother, without telling her husband.", "explain": "Bài kể chuyến đi nhưng không nói kết quả bán hàng → NOT GIVEN. Đừng dùng kiến thức bên ngoài." },
+            { "prompt": "A British law once made cars travel very slowly.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "In Britain, a law said that a person had to walk in front of every car with a red flag.", "keyPair": ["travel very slowly", "walk in front of every car"], "explain": "Người phải đi bộ trước xe → xe chỉ chạy bằng tốc độ đi bộ → TRUE." },
+            { "prompt": "The red flag law ended in the twentieth century.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "This law was removed in 1896, and the speed limit was raised to twenty kilometres an hour.", "keyPair": ["twentieth century", "1896"], "explain": "1896 thuộc thế kỷ 19 → FALSE. Chú ý: thế kỷ 20 là 1901–2000." }
+          ]
+        },
+        {
+          "id": "t3-06",
+          "title": "Sleeping animals",
+          "options": ["True", "False", "Not Given"],
+          "paragraphs": [
+            { "letter": "A", "text": "Different animals need very different amounts of sleep. Brown bats sleep for around twenty hours a day, while horses sleep for less than three. Dolphins rest one half of the brain at a time, so they can keep swimming and breathing." },
+            { "letter": "B", "text": "Some birds can sleep while flying. Scientists who studied seabirds found that they slept for only a few seconds at a time during long flights. On land, the same birds slept for over twelve hours a day." }
+          ],
+          "items": [
+            { "prompt": "Horses sleep more than bats.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "Brown bats sleep for around twenty hours a day, while horses sleep for less than three.", "keyPair": ["Horses sleep more than bats", "while horses sleep for less than three"], "explain": "Dơi 20 giờ, ngựa dưới 3 giờ → ngựa ngủ ít hơn → FALSE." },
+            { "prompt": "Dolphins can swim while part of their brain is resting.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "Dolphins rest one half of the brain at a time, so they can keep swimming and breathing.", "keyPair": ["part of their brain is resting", "rest one half of the brain"], "explain": "Nghỉ một nửa não, vẫn bơi được → TRUE." },
+            { "prompt": "Young animals sleep more than adults.", "steps": [{ "kind": "choose", "options": "@options", "answer": "Not Given" }], "answer": "Not Given", "evidence": "Different animals need very different amounts of sleep.", "explain": "Bài so sánh giữa các loài, không nói con non với con trưởng thành → NOT GIVEN." },
+            { "prompt": "Seabirds sleep for long periods during flights.", "steps": [{ "kind": "choose", "options": "@options", "answer": "False" }, { "kind": "tapSentence" }], "answer": "False", "evidence": "Scientists who studied seabirds found that they slept for only a few seconds at a time during long flights.", "keyPair": ["long periods", "only a few seconds at a time"], "explain": "Chỉ vài giây mỗi lần → không phải lâu → FALSE." },
+            { "prompt": "Seabirds sleep more on land than in the air.", "steps": [{ "kind": "choose", "options": "@options", "answer": "True" }, { "kind": "tapSentence" }], "answer": "True", "evidence": "On land, the same birds slept for over twelve hours a day.", "keyPair": ["more on land", "On land, the same birds slept for over twelve hours"], "explain": "Trên cạn ngủ hơn 12 giờ, trên không chỉ vài giây mỗi lần → TRUE." }
+          ]
+        }
+      ]
+    }
+  ],
+  "exam": {
+    "title": "Rethinking homework",
+    "minutes": 10,
+    "paragraphs": [
+      { "letter": "A", "text": "Homework has been part of school life for more than a century. In the early 1900s, some American newspapers argued that it harmed children's health, and a few cities even banned it for young pupils. These bans did not last long, and by the 1950s homework had become normal again." },
+      { "letter": "B", "text": "Today, the amount of homework varies widely between countries. A recent international survey found that fifteen-year-olds in Shanghai spent about fourteen hours a week on homework, while students in Finland spent less than three. Yet Finnish students still achieved high scores in reading and science." },
+      { "letter": "C", "text": "Research suggests that homework helps older students more than younger ones. For primary school children, studies have found little link between homework and test results. For teenagers, a moderate amount appears to improve results, but more than two hours a night brings no extra benefit." },
+      { "letter": "D", "text": "In my view, the question is not whether homework should exist but what kind of homework is set. Simply repeating classroom exercises is rarely useful. Tasks that ask students to read, explore or create something are far more valuable, and schools should give teachers time to design them." }
+    ],
+    "sections": [
+      {
+        "title": "Questions 1–5",
+        "instruction": "Do the following statements agree with the information given in the reading passage? Choose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+        "hideList": true,
+        "options": [{ "key": "TRUE" }, { "key": "FALSE" }, { "key": "NOT GIVEN" }],
+        "items": [
+          { "prompt": "Some cities once stopped young children from being given homework.", "answer": "TRUE", "evidence": "In the early 1900s, some American newspapers argued that it harmed children's health, and a few cities even banned it for young pupils.", "keyPair": ["stopped", "banned"], "explain": "“banned it for young pupils” = cấm bài tập cho học sinh nhỏ → TRUE." },
+          { "prompt": "The bans on homework continued until the 1950s.", "answer": "FALSE", "evidence": "These bans did not last long, and by the 1950s homework had become normal again.", "keyPair": ["continued until the 1950s", "did not last long"], "explain": "Lệnh cấm “did not last long”; tới 1950 bài tập đã bình thường trở lại → FALSE." },
+          { "prompt": "Students in Shanghai spent more time on homework than students in Finland.", "answer": "TRUE", "evidence": "A recent international survey found that fifteen-year-olds in Shanghai spent about fourteen hours a week on homework, while students in Finland spent less than three.", "keyPair": ["more time", "fourteen hours a week"], "explain": "14 giờ so với dưới 3 giờ → TRUE." },
+          { "prompt": "Finnish teachers are better trained than teachers in other countries.", "answer": "NOT GIVEN", "evidence": "Yet Finnish students still achieved high scores in reading and science.", "explain": "Bài nói học sinh Phần Lan điểm cao, không nói giáo viên được đào tạo thế nào → NOT GIVEN." },
+          { "prompt": "Teenagers who do three hours of homework a night get better results than those who do two.", "answer": "FALSE", "evidence": "For teenagers, a moderate amount appears to improve results, but more than two hours a night brings no extra benefit.", "keyPair": ["better results than those who do two", "no extra benefit"], "explain": "Hơn 2 giờ không thêm lợi ích → 3 giờ không tốt hơn 2 giờ → FALSE." }
+        ]
+      },
+      {
+        "title": "Questions 6–7",
+        "instruction": "Do the following statements agree with the views of the writer? Choose YES if the statement agrees with the views of the writer, NO if the statement contradicts the views of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+        "hideList": true,
+        "options": [{ "key": "YES" }, { "key": "NO" }, { "key": "NOT GIVEN" }],
+        "items": [
+          { "prompt": "Homework should be removed from schools completely.", "answer": "NO", "evidence": "In my view, the question is not whether homework should exist but what kind of homework is set.", "keyPair": ["removed from schools completely", "not whether homework should exist"], "explain": "Tác giả nói vấn đề không phải có nên tồn tại hay không, mà là loại bài tập nào → tác giả không muốn bỏ hẳn → NO. Dạng YES/NO/NOT GIVEN hỏi ý kiến TÁC GIẢ (“In my view”)." },
+          { "prompt": "Teachers need time to plan creative homework tasks.", "answer": "YES", "evidence": "Tasks that ask students to read, explore or create something are far more valuable, and schools should give teachers time to design them.", "keyPair": ["need time to plan", "give teachers time to design them"], "explain": "“give teachers time to design them” = giáo viên cần thời gian soạn → YES." }
+        ]
+      }
+    ]
+  }
+}

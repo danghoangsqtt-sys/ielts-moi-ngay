@@ -413,7 +413,7 @@
 | 29A | 1 · Gap Filling | v2.3.0 | Khung 📖 Đọc từ gốc (bản đồ 8 chặng, 4 kiểu bước, thi chặng) + 18 màn Gap Filling (chọn từ hộp → đoán loại từ rồi chạm → tự gõ đúng luật số từ) + thi chặng; thẻ 🧩 chuyển vào chặng 5 | 5 |
 | 29B | 2 · Matching Headings | v2.4.0 ✅ | Câu chủ đề → 1 đoạn 3 tiêu đề (bẫy quá hẹp) → 4 đoạn 6 tiêu đề + thi chặng | 4 |
 | 29C | 3 · Matching Features | v2.5.0 ✅ | Ai nói gì (động từ tường thuật) → 3 người + bằng chứng → kiểu IELTS + thi chặng | 4 |
-| 29D | 4 · True / False / Not Given | v2.6.0 | Đúng/Sai → thêm Not Given → kiểu IELTS có chạm bằng chứng + thi chặng (có Yes/No/Not Given) | 4 |
+| 29D | 4 · True / False / Not Given | v2.6.0 ✅ | Đúng/Sai → thêm Not Given → kiểu IELTS có chạm bằng chứng + thi chặng (có Yes/No/Not Given) | 4 |
 | 29E | 5 · Matching Information | v2.7.0 | Nấc 4–5 (bẫy "nhắc lướt", đoạn dùng 2 lần / không dùng) + thi chặng | 4 |
 | 29F | 6 · Multiple Choice (1 đáp án) | v2.8.0 | Loại trừ → bẫy chép chữ → kiểu IELTS có bằng chứng + thi chặng | 4 |
 | 29G | 7 · Các dạng còn lại | v2.9.0 | Chọn TWO → Matching sentence endings → Short-answer + thi chặng | 4 |

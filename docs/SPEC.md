@@ -433,6 +433,11 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Dữ liệu `data/reading/path/features.json`, danh sách người dùng chung của màn `people` (bước `choose` với `@people`).
 - Nấc 1 *Ai nói gì?* (2 người; chọn người rồi chạm động từ tường thuật bằng bước `tapWord`) · Nấc 2 *Ba người* (chọn người rồi chạm câu bằng chứng; 1 người dùng 2 lần; đại từ he/she nối về người vừa nhắc) · Nấc 3 *Kiểu IELTS* (4 người hoặc tổ chức, 3 đoạn, 5 ý kiến, có bẫy cùng chủ đề khác người). 🎓 Thi chặng: 5 đoạn, 5 người/tổ chức, 7 câu, ô thả xuống có tên người.
 
+### 4.53 📖 Chặng 4 True / False / Not Given (v2.6.0)
+- Dữ liệu `data/reading/path/tfng.json`; mỗi màn có `options` dùng chung (`True/False` ở nấc 1, `True/False/Not Given` từ nấc 2), bước `choose` với `@options`.
+- Câu True/False có 2 bước (chọn → chạm câu bằng chứng); câu Not Given chỉ 1 bước, lời giải vẫn trích câu cùng chủ đề để chỉ ra bài “im lặng” về chi tiết được hỏi. Lựa chọn sai có `why` giải thích (vd chọn False cho câu Not Given).
+- 🎓 Thi chặng: bài 4 đoạn, phần 1 năm câu TRUE/FALSE/NOT GIVEN, phần 2 hai câu YES/NO/NOT GIVEN (đoạn cuối là ý kiến tác giả “In my view”). Ô thả xuống, đạt từ 5/7.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

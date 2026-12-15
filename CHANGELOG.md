@@ -2,6 +2,13 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 2.6.0 · 2026-12-15
+
+- 📖 Đọc từ gốc · **Chặng 4 True / False / Not Given** đủ 18 màn: chỉ True/False (bẫy trái nghĩa, “not / never”, đổi số, all ↔ some) → thêm Not Given (bẫy “trùng chữ nhưng bài không nói”, lời nhắc riêng khi chọn FALSE cho câu bài im lặng) → kiểu IELTS 2 đoạn 5 câu.
+- True / False phải chạm câu bằng chứng; Not Given thì không cần.
+- 🎓 Thi chặng 4: 5 câu TRUE/FALSE/NOT GIVEN + 2 câu YES/NO/NOT GIVEN về ý kiến tác giả.
+- `ielts-v164`.
+
 ## 2.5.0 · 2026-12-15
 
 - 📖 Đọc từ gốc · **Chặng 3 Matching Features** đủ 18 màn: chọn người rồi chạm động từ tường thuật (says, argues, found, warns…) → 3 người, chọn người rồi chạm câu bằng chứng (có người dùng 2 lần) → kiểu IELTS 4 người/tổ chức, đoạn văn dài, có bẫy “người nhắc cùng chủ đề nhưng không nói ý đó”.

@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 29C — Chặng 3 Matching Features (`v2.5.0` · `ielts-v163` · Done, chờ người học thử và cho phép đẩy main)
-- **Current Task**: Phase 29D Chặng 4 True / False / Not Given
-- **Last Activity**: 2026-12-15 · Phase 29C xong: 18 màn Matching Features (động từ tường thuật → 3 người + câu bằng chứng → 4 người/tổ chức kiểu IELTS) + thi chặng 5 người 7 câu.
+- **Current Phase**: Phase 29D — Chặng 4 True / False / Not Given (`v2.6.0` · `ielts-v164` · Done, chờ người học thử và cho phép đẩy main)
+- **Current Task**: Phase 29E Chặng 5 Matching Information nấc 4–5
+- **Last Activity**: 2026-12-15 · Phase 29D xong: 18 màn TFNG (True/False với bẫy trái nghĩa, số liệu, all↔some → thêm Not Given có lời nhắc “im lặng không phải nói ngược” → kiểu IELTS 2 đoạn 5 câu) + thi chặng 5 câu TFNG + 2 câu Yes/No/Not Given.
 
 ## Progress Overview
 ```
@@ -38,7 +38,8 @@ Phase 28A: Matching từ gốc Nấc 1–3   [██████████] 10
 Phase 29A: Đọc từ gốc + Gap Filling   [██████████] 100% (5/5 tasks · v2.3.0)
 Phase 29B: Chặng 2 Matching Headings  [██████████] 100% (4/4 tasks · v2.4.0)
 Phase 29C: Chặng 3 Matching Features  [██████████] 100% (4/4 tasks · v2.5.0)
-Phase 29D–29H: 5 chặng Reading còn lại [░░░░░░░░░░] 0%   (19 tasks · v2.6.0 → v3.0.0)
+Phase 29D: Chặng 4 True/False/Not Given[██████████] 100% (4/4 tasks · v2.6.0)
+Phase 29E–29H: 4 chặng Reading còn lại [░░░░░░░░░░] 0%   (15 tasks · v2.7.0 → v3.0.0)
 ─────────────────────────────────────────────────────
 Overall (46 tasks):                      [██████████] 100%
 ```
