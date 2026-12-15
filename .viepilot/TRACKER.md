@@ -2,10 +2,10 @@
 
 ## Current State
 - **Milestone**: Lộ trình kỹ năng "từ gốc" (Đọc · Nghe · Viết) · v2.2 → v3.x
-- **Current Phase**: Phase 32 — 🧹 Dọn nợ sau audit (`v3.2.1` · `ielts-v172` · Done trên `feat/world3d`, chờ người học cho phép gộp vào main)
+- **Current Phase**: Phase 32 — 🧹 Dọn nợ sau audit (`v3.2.1` · `ielts-v172` · Done, đã lên main `0369831`)
 - **Current Task**: Phase 30B: 🎧 Chặng 2 Form Completion (`v3.3.0`)
 - **Last Activity**: 2026-12-15 · v3.2.0 Viết từng bậc đủ 7 dạng Task 1 + 5 dạng Task 2; v3.2.1 sửa Practice Test Band 4–5, test lỗi thời (BUG-17), siết API (ENH-16), số thật (ENH-17), xoá mã thừa (ENH-18)
-- **Main**: `49488a3` (v3.1.1, đã triển khai Vercel). `feat/world3d` đi trước main với v3.2.0–v3.2.1.
+- **Main**: `0369831` (v3.2.1, đã đẩy, Vercel tự triển khai).
 
 ## Progress Overview
 ```
@@ -70,7 +70,7 @@ Overall (đã lên kế hoạch):               [█████████░]
 
 ### Next Version
 ```
-3.3.0: 🎧 Nghe từ gốc · Chặng 2 Form Completion. Trước đó: người học cho phép gộp feat/world3d (v3.2.0–3.2.1) vào main (Vercel tự triển khai).
+3.3.0: 🎧 Nghe từ gốc · Chặng 2 Form Completion.
 ```
 
 ## Decision Log

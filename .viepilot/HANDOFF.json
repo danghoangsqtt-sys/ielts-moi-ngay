@@ -18,7 +18,7 @@
   "current_phase": "30B",
   "current_task": "30B.1",
   "status": "phase_32_done",
-  "next_action": "v3.2.1 (ielts-v172) xong tren feat/world3d: Phase 31 Viet tung bac (Task 1 du 7 dang, Task 2 5 dang) + Phase 32 don no audit. Cho nguoi hoc cho phep gop vao main. Tiep: 30B Form Completion (v3.3.0).",
+  "next_action": "v3.2.1 da len main 0369831 (Vercel). Tiep: 30B Form Completion (v3.3.0). Nho dat CRON_SECRET tren Vercel.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",
@@ -39,5 +39,5 @@
   "updated_at": "2026-12-15",
   "app_version": "3.2.1",
   "sw_version": "ielts-v172",
-  "main_commit": "49488a3 (v3.1.1)"
+  "main_commit": "0369831 (v3.2.1)"
 }
