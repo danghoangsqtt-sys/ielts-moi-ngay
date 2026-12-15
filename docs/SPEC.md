@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 15/12/2026 · ứng với app v3.2.1 (service worker `ielts-v172`, gói hình `ielts-assets-v10`)
+Phiên bản đặc tả: 1.0 · cập nhật 15/12/2026 · ứng với app v3.3.0 (service worker `ielts-v173`, gói hình `ielts-assets-v10`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -473,6 +473,13 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - `/api/pulse` và `js/pulse.js` chỉ trả và hiện số thật (xem mục 3 · Trung thực).
 - `/api/push`: chỉ nhận endpoint của FCM, Mozilla, Windows (WNS), Apple; 20 lần/10 phút mỗi IP; bắn thử 1 lần/phút mỗi đăng ký; chặn `Sec-Fetch-Site: cross-site`. `/api/push-cron` trả 503 khi thiếu `CRON_SECRET`. `/api/dict` chỉ GET, không CORS, chặn cross-site.
 - Kiểm thử: `tools/run-tests.mjs` (`npm run test:all` bộ không cần trình duyệt; `npm run test:play` thêm bộ Chrome, cần `python -m http.server 8080`).
+
+### 4.61 🎧 Nghe từ gốc · Chặng 2 Form Completion (v3.3.0)
+- Tệp `data/listening/path/form.json` (có tệp là chặng tự mở, bỏ nhãn "Sắp có"). Cùng khung với chặng 1 (mục 4.58): 3 nấc × 4 màn × 3 câu.
+- Nấc 1 `show` · bước `choose`: 3 lựa chọn đều được nhắc trong bài, người học chọn cái người nói chốt. Nấc 2 `after` · `typeIn` + `tapSentence`: màn nào cũng có bẫy sửa lời. Nấc 3 `real` · `typeIn`: ONE WORD AND/OR A NUMBER, có tên đường được đánh vần (`say`).
+- Giờ đọc bằng lời (“half past ten”) thì `text` ghi chữ số (10:30), `say` ghi cách đọc.
+- Thi chặng: phiếu 9 ô (`notesTitle`), `plays: 2`. Không đổi dữ liệu người học (dùng chung `meta.listenPath`).
+- Kiểm thử: `tests/listen-path.mjs` (30B.1–30B.3), `tests/listen-path-play.mjs` (Chrome 390×844: chọn sai mất sao, lời ẩn ở nấc 2, thi 9/9 có kỹ năng, vàng chỉ cộng khi xong).
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 

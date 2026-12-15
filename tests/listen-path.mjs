@@ -95,6 +95,34 @@ test('30A.10 Service worker cache đủ file, phiên bản tăng cùng nhau', ()
   ok(APP_VERSION >= '3.1.0', 'APP_VERSION ≥ 3.1.0');
 });
 
+test('30B.1 Chặng 2 Form: 3 nấc × 4 màn × 3 câu; chọn → gõ + chạm câu → gõ như đề thật', () => {
+  const d = DATA.form;
+  ok(d, 'chưa có data/listening/path/form.json');
+  eq(d.levels.map((l) => l.transcript), ['show', 'after', 'real'], 'chế độ');
+  const kinds = d.levels.map((l) => [...new Set(l.rounds.flatMap((r) => r.items.map((it) => it.steps.map((x) => x.kind).join('+'))))]);
+  eq(kinds, [['choose'], ['typeIn+tapSentence'], ['typeIn']], 'kiểu bước theo nấc');
+  for (const l of d.levels) { eq(l.rounds.length, 4, `nấc ${l.level}`); for (const r of l.rounds) eq(r.items.length, 3, r.id); }
+});
+
+const NUMW = Object.fromEntries('zero one two three four five six seven eight nine ten eleven twelve'.split(' ').map((w, i) => [String(i), w]));
+test('30B.2 Đáp án nằm trong lời bài; nấc 2 màn nào cũng có bẫy sửa lời', () => {
+  const d = DATA.form;
+  for (const l of d.levels) for (const r of l.rounds) {
+    const said = r.lines.map((x) => x.text).join(' ').toLowerCase();
+    for (const it of r.items) ok([it.answer, ...(it.accept || []), NUMW[it.answer]].filter(Boolean).some((a) => said.includes(String(a).toLowerCase())), `${r.id}: "${it.answer}" không có trong lời bài`);
+    if (l.level === 2) ok(r.lines.some((x) => /\b(sorry|actually|wait|mistake)\b/i.test(x.text)), `${r.id}: thiếu bẫy sửa lời`);
+  }
+});
+
+test('30B.3 Thi chặng Form: phiếu ≥ 8 ô, ONE WORD AND/OR A NUMBER, nghe tối đa 2 lần', () => {
+  const ex = DATA.form.exam;
+  eq(ex.plays, 2, 'nghe 2 lần');
+  const sec = ex.sections[0];
+  ok(sec.items.length >= 8, 'ít nhất 8 ô');
+  ok(/ONE WORD AND\/OR A NUMBER/.test(sec.instruction) && sec.maxWords === 1, 'luật số từ');
+  ok(sec.notesTitle, 'có tên phiếu');
+});
+
 console.log(results.join('\n'));
 console.log(`${pass}/${results.length} ${pass === results.length ? 'PASS' : 'FAIL'}`);
 process.exit(pass === results.length ? 0 : 1);

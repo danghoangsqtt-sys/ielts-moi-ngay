@@ -437,7 +437,7 @@
 | Phase | Chặng | Bản | Nội dung | Tasks |
 |---|---|---|---|---|
 | 30A | 1 · Số & đánh vần | v3.1.0 ✅ | Khung 🎧 Nghe từ gốc (bản đồ 7 chặng, thanh nghe, lời ẩn/hiện, chạm câu trong lời bài, thi chặng nghe tối đa 2 lần) + 12 màn số, ngày giờ, giá, đánh vần tên + thi chặng | 5 |
-| 30B | 2 · Form Completion | v3.3.0 | Điền phiếu khi gọi điện: chọn từ → gõ có bẫy sửa lời → kiểu IELTS + thi chặng | 3 |
+| 30B | 2 · Form Completion | v3.3.0 ✅ | Điền phiếu khi gọi điện: chọn từ → gõ có bẫy sửa lời → kiểu IELTS + thi chặng | 3 |
 | 30C | 3 · Multiple Choice | v3.4.0 | Bẫy “nhắc rồi bỏ”, đổi ý; loại trừ → chọn + chạm câu → A–C như đề + thi chặng | 3 |
 | 30D | 4 · Matching | v3.5.0 | Nối người / nơi với đặc điểm từ danh sách dùng chung + thi chặng | 3 |
 | 30E | 5 · Map / Plan Labelling | v3.6.0 | Sơ đồ SVG tự vẽ, từ chỉ hướng (opposite, next to, turn left…) + thi chặng | 4 |
@@ -510,7 +510,8 @@
 | 28A. Matching từ gốc nấc 1–3 | ✅ Done (`v2.2.0`) | 5 | 5 | 100% |
 | 29A–29H. 📖 Đọc từ gốc 8 chặng | ✅ Done (`v2.3.0` → `v3.0.0`) | 31 | 31 | 100% |
 | 30A. 🎧 Nghe từ gốc + Số & đánh vần | ✅ Done (`v3.1.0`, sửa bố cục `v3.1.1`) | 5 | 5 | 100% |
-| 30B–30G. Nghe từ gốc chặng 2–7 | ⏳ Planned (`v3.3.0` → `v3.8.0`) | 19 | 0 | 0% |
+| 30B. 🎧 Nghe từ gốc · Form Completion | ✅ Done (`v3.3.0`) | 3 | 3 | 100% |
+| 30C–30G. Nghe từ gốc chặng 3–7 | ⏳ Planned (`v3.4.0` → `v3.8.0`) | 16 | 0 | 0% |
 | 31. ✍️ Viết từng bậc đủ dạng (Task 1 7 dạng + Task 2 5 dạng) | ✅ Done (`v3.2.0`) | 4 | 4 | 100% |
 | 32. 🧹 Dọn nợ sau audit (BUG-17, ENH-15–18, lỗi Practice Test) | ✅ Done (`v3.2.1`) | 6 | 6 | 100% |
 

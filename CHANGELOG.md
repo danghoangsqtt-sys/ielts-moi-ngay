@@ -2,6 +2,13 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.3.0 · 2026-12-15
+
+- 🎧 **Nghe từ gốc · Chặng 2 Form Completion** mở: 12 màn gọi điện tự soạn (đặt phòng, phòng tập, báo mất đồ, khám răng, thuê nhà, giao hàng…) theo 3 nấc: 👀 nghe có lời rồi chọn ô → 🙈 lời ẩn, tự gõ rồi chạm câu, màn nào cũng có bẫy sửa lời (“sorry”, “actually”, “I made a mistake”) → 🎧 như đề thật, có tên đường được đánh vần.
+- 🎓 Thi chặng: phiếu đăng ký khoá bơi 9 ô, ONE WORD AND/OR A NUMBER, nghe tối đa 2 lần.
+- 🧪 `tests/listen-path-play.mjs` chơi thử chặng 2 trên Chrome 390×844.
+- `ielts-v173`.
+
 ## 3.2.1 · 2026-12-15
 
 - 🩹 Sửa: **IELTS Practice Test** trong Ôn Tập Trung Band 4–5 không mở được từ v1.98.0 (bấm vào báo lỗi, không hiện 4 phần nghe).

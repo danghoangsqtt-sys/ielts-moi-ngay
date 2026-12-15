@@ -2,10 +2,10 @@
 
 ## Current State
 - **Milestone**: Lộ trình kỹ năng "từ gốc" (Đọc · Nghe · Viết) · v2.2 → v3.x
-- **Current Phase**: Phase 32 — 🧹 Dọn nợ sau audit (`v3.2.1` · `ielts-v172` · Done, đã lên main `0369831`)
-- **Current Task**: Phase 30B: 🎧 Chặng 2 Form Completion (`v3.3.0`)
-- **Last Activity**: 2026-12-15 · v3.2.0 Viết từng bậc đủ 7 dạng Task 1 + 5 dạng Task 2; v3.2.1 sửa Practice Test Band 4–5, test lỗi thời (BUG-17), siết API (ENH-16), số thật (ENH-17), xoá mã thừa (ENH-18)
-- **Main**: `0369831` (v3.2.1, đã đẩy, Vercel tự triển khai).
+- **Current Phase**: Phase 30B — 🎧 Chặng 2 Form Completion (`v3.3.0` · `ielts-v173` · Done trên `feat/world3d`)
+- **Current Task**: Phase 30C: 🎧 Chặng 3 Multiple Choice (`v3.4.0`)
+- **Last Activity**: 2026-12-15 · v3.3.0 Nghe từ gốc chặng 2 Form Completion (12 màn + thi chặng phiếu 9 ô)
+- **Main**: `0369831` (v3.2.1). `feat/world3d` đi trước với v3.3.0, chưa gộp.
 
 ## Progress Overview
 ```
@@ -45,7 +45,8 @@ Phase 29F: Chặng 6 Multiple Choice    [██████████] 100% (4
 Phase 29G: Chặng 7 Các dạng còn lại   [██████████] 100% (3/3 tasks · v2.9.0)
 Phase 29H: Chặng 8 Thi thử            [██████████] 100% (4/4 tasks · v3.0.0)
 Phase 30A: Nghe từ gốc + Số & đánh vần [██████████] 100% (5/5 tasks · v3.1.0–3.1.1)
-Phase 30B–G: Nghe từ gốc chặng 2–7    [░░░░░░░░░░] 0%   (0/19 tasks · v3.3.0 → v3.8.0)
+Phase 30B: Nghe từ gốc · Form          [██████████] 100% (3/3 tasks · v3.3.0)
+Phase 30C–G: Nghe từ gốc chặng 3–7    [░░░░░░░░░░] 0%   (0/16 tasks · v3.4.0 → v3.8.0)
 Phase 31: Viết từng bậc đủ dạng       [██████████] 100% (4/4 tasks · v3.2.0)
 Phase 32: Dọn nợ sau audit            [██████████] 100% (6/6 tasks · v3.2.1)
 ─────────────────────────────────────────────────────
@@ -56,7 +57,7 @@ Overall (đã lên kế hoạch):               [█████████░]
 
 ### Current Version
 ```
-3.2.1 (service worker ielts-v172; APP_VERSION trong js/balance.js; package.json 3.2.1)
+3.3.0 (service worker ielts-v173; APP_VERSION trong js/balance.js; package.json 3.3.0)
 ```
 
 ### Version History
@@ -67,10 +68,11 @@ Overall (đã lên kế hoạch):               [█████████░]
 | 3.1.0–3.1.1 | 2026-12-15 | Phase 30A | 🎧 Nghe từ gốc chặng 1; đã lên main 49488a3 |
 | 3.2.0 | 2026-12-15 | Phase 31 | Viết từng bậc: Task 1 đủ 7 dạng, Task 2 từng bậc 5 dạng |
 | 3.2.1 | 2026-12-15 | Phase 32 | Sửa Practice Test Band 4–5; BUG-17, ENH-15–18 |
+| 3.3.0 | 2026-12-15 | Phase 30B | 🎧 Nghe từ gốc chặng 2 Form Completion |
 
 ### Next Version
 ```
-3.3.0: 🎧 Nghe từ gốc · Chặng 2 Form Completion.
+3.4.0: 🎧 Nghe từ gốc · Chặng 3 Multiple Choice.
 ```
 
 ## Decision Log
