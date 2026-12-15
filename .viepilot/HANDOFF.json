@@ -18,7 +18,7 @@
   "current_phase": "30",
   "current_task": "done",
   "status": "phase_30_done",
-  "next_action": "v3.4.0 (ielts-v174) Nghe tu goc du 7 chang. Gop feat/world3d vao main theo yeu cau nguoi hoc. Chua co phase moi.",
+  "next_action": "v3.4.0 da len main 89febd6 (Vercel). Chua co phase moi; con ton 25B, 25C, 26C. Nho dat CRON_SECRET tren Vercel.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",
@@ -39,5 +39,5 @@
   "updated_at": "2026-12-16",
   "app_version": "3.4.0",
   "sw_version": "ielts-v174",
-  "main_commit": "0369831 (v3.2.1)"
+  "main_commit": "89febd6 (v3.4.0)"
 }
