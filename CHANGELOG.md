@@ -2,6 +2,13 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 2.3.0 · 2026-12-15
+
+- Luyện tập → Đọc: thẻ 🧩 thay bằng **📖 Đọc từ gốc**, lộ trình 8 chặng theo dạng câu hỏi Reading (Gap Filling → Matching Headings → Matching Features → True/False/Not Given → Matching Information → Multiple Choice → các dạng còn lại → Đề tổng hợp). Matching từ gốc thành chặng 5, giữ nguyên tiến độ.
+- **Chặng 1 Gap Filling** đủ 18 màn: chọn từ trong hộp → đoán loại từ rồi chạm vào từ trong bài → tự gõ theo luật "NO MORE THAN TWO WORDS AND/OR A NUMBER" (báo rõ quá số từ hay sai chính tả).
+- **🎓 Thi chặng**: 6 chỗ trống đúng format IELTS, không gợi ý, không tra từ khi làm; đúng từ 4/6 là "✅ Đã có kỹ năng". EXP Đọc và vàng chỉ cộng khi xong màn hoặc nộp bài.
+- `ielts-v161`.
+
 ## 2.2.0 · 2026-12-15
 
 - Luyện tập → Đọc: thêm **🧩 Matching từ gốc**, game thám tử làm quen dạng Reading Matching Information cho người mới (band 2–4). 18 màn tự soạn chia 3 nấc: săn từ đồng nghĩa → loại manh mối + câu bằng chứng → chọn đoạn A/B + câu bằng chứng. Mỗi manh mối tối đa 3★, lời giải tiếng Việt chỉ rõ cặp từ đồng nghĩa. Thưởng EXP Đọc và vàng chỉ khi xong cả màn.

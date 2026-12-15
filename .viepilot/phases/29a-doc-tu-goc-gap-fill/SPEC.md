@@ -26,12 +26,13 @@ Chặng chưa có dữ liệu: "Sắp có". Chặng 5 mở màn Matching từ g�
 | `typeIn` | `answer`, `accept[]`, `maxWords`, `allowNumber` | `norm`, bỏ a/an/the đầu; quá số từ → sai với lý do "quá N từ"; sai chính tả → sai |
 
 ## Chặng 1 · dữ liệu (`gap-fill.json`)
+Bước được sinh tự động theo nấc (`stepsFor`); một câu có thể ghi đè bằng `steps[]` riêng.
 ```json
-{ "id": "gap", "name": "Gap Filling", "levels": [ { "level": 1, "name": "Chọn từ trong hộp", "rounds": [
+{ "id": "gap", "name": "Gap Filling", "intro": "...", "levels": [ { "level": 1, "em": "📦", "name": "Chọn từ trong hộp", "goal": "...", "tip": "...", "rounds": [
   { "id": "g1-01", "title": "...", "paragraphs": [{ "letter": "A", "text": "..." }],
-    "items": [ { "prompt": "Câu có ___ chỗ trống", "steps": [ { "kind": "choose", "options": ["..."], "answer": 0 } ],
-      "answer": "từ đáp án", "evidence": "câu nguyên văn trong bài", "keyPair": ["cụm trong câu hỏi", "cụm trong bài"], "explain": "..." } ] } ] } ],
-  "exam": { "title": "...", "instruction": "Complete the notes below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.", "paragraphs": [], "items": [] } }
+    "items": [ { "prompt": "Câu có ___ chỗ trống", "options": ["4 từ, có đáp án"], "pos": "noun|verb|adj|number (nấc 2)",
+      "answer": "từ đáp án", "accept": ["cách viết khác (nấc 3)"], "evidence": "câu nguyên văn trong bài", "keyPair": ["cụm trong câu hỏi", "cụm trong bài"], "explain": "..." } ] } ] } ],
+  "exam": { "title": "...", "instruction": "Complete the notes below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.", "min": 8, "paragraphs": [], "items": [] } }
 ```
 - Nấc 1: bước `choose` (4 từ, 1 sai loại từ, 1 sai nghĩa).
 - Nấc 2: `choose` loại từ (danh từ / động từ / tính từ / số) rồi `tapWord`.

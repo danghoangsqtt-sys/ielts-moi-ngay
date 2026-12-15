@@ -121,12 +121,12 @@ test('28A.1 Tra từ: dict.js có lookupWord / saveEntryToDeck, tôn trọng kh�
   ok(read('js/tap-lookup.js').includes('isDictLocked()'), 'kiểm tra khóa');
 });
 
-test('28A.4 Tích hợp: thẻ trong mục Đọc, SW ielts-v160 có file mới, APP_VERSION 2.2.0', () => {
+test('28A.4 Tích hợp: mở từ chặng 5 của Đọc từ gốc, SW ≥ ielts-v160 có file mới, APP_VERSION ≥ 2.2.0', () => {
   const app = read('app.js'); const sw = read('sw.js');
-  ok(app.includes("from './js/match-ladder.js'") && app.includes('id="mlEntry"'), 'thẻ Matching trong app.js');
-  ok(sw.includes("const VERSION = 'ielts-v160'"), 'VERSION');
+  ok(read('js/read-path.js').includes("from './match-ladder.js'") && app.includes('id="mlEntry"'), 'Matching mở từ Đọc từ gốc');
+  ok(+(sw.match(/const VERSION = 'ielts-v(\d+)'/) || [])[1] >= 160, 'VERSION');
   for (const f of ['./js/match-core.js', './js/match-ladder.js', './js/tap-lookup.js', './data/reading/matching-ladder.json']) ok(sw.includes(`'${f}'`), `ASSETS thiếu ${f}`);
-  eq(APP_VERSION, '2.2.0', 'APP_VERSION');
+  ok(APP_VERSION.localeCompare('2.2.0', undefined, { numeric: true }) >= 0, 'APP_VERSION');
 });
 
 console.log(`Phase 28A · Matching từ gốc\n${results.join('\n')}\n${pass}/${results.length} PASS`);

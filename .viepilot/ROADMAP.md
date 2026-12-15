@@ -419,7 +419,7 @@
 | 29G | 7 · Các dạng còn lại | v2.9.0 | Chọn TWO → Matching sentence endings → Short-answer + thi chặng | 4 |
 | 29H | 8 · 🎓 Đề tổng hợp | v3.0.0 | 3 đề passage 500–700 từ, 13 câu trộn dạng, hẹn giờ 20 phút, tắt tra từ khi làm; bảng "Dạng bạn hay sai" | 3 |
 
-### Phase 29A: 📖 Đọc từ gốc + Chặng 1 Gap Filling (`v2.3.0` · `ielts-v161`)
+### Phase 29A: 📖 Đọc từ gốc + Chặng 1 Gap Filling (`v2.3.0` · `ielts-v161`) ✅ Done
 **Goal**: Dựng trang chung của lộ trình và hoàn thành chặng đầu tiên, để người học band 2.0 bắt đầu từ dạng dễ nhất.
 **Estimated Tasks**: 5 · **Dependencies**: Phase 28A (`v2.2.0`, `acc1af1`)
 

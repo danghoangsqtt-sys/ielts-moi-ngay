@@ -3381,3 +3381,36 @@ mark.vp-w{background:color-mix(in srgb,var(--blue) 14%,transparent);color:inheri
 .tl-act{display:flex;gap:6px;margin-top:6px}
 .tl-act .btn{min-height:34px;padding:4px 10px;font-size:.84rem}
 .tl-act .tl-save{flex:1}
+
+/* ── 📖 Đọc từ gốc: bản đồ 8 chặng + bước điền từ + thi chặng (Phase 29A · v2.3.0) ── */
+.rp-stages{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.rp-stage{display:flex;align-items:center;gap:10px;text-align:left;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);font:inherit;color:var(--text);cursor:pointer;min-height:56px}
+.rp-stage:active{transform:scale(.99)}
+.rp-stage b,.rp-stage .muted{display:block}
+.rp-stage.next{border-color:#2383e2;box-shadow:0 0 0 2px #e7f1fb}
+.rp-stage.passed{background:#f2faf6;border-color:#b7e3cb}
+.rp-stage.soon{opacity:.6;cursor:default}
+.rp-n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);font-weight:600;font-size:.85rem}
+.rp-stage.next .rp-n{background:#2383e2;color:#fff}
+.rp-stage.passed .rp-n{background:#2f9e6b;color:#fff}
+.rp-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.rp-blank{display:inline-block;min-width:64px;border-bottom:2px solid var(--text);margin:0 3px;text-align:center}
+.rp-blank.done{border-bottom-color:#2f9e6b;color:#1f7a50;font-weight:600;background:#eef8f2;border-radius:3px 3px 0 0;padding:0 4px}
+.rp-opt{min-height:44px}
+.rp-type{display:flex;gap:6px}
+.rp-input,.rp-ein{font:inherit;border:1px solid var(--line-2);border-radius:8px;padding:8px 10px;background:var(--bg);color:var(--text)}
+.rp-input{flex:1;min-width:0;min-height:44px}
+.rp-hint{background:#fbf3db;border-radius:3px}
+.ml-tip{margin:8px 0}
+.rp-exam-card{border:1px dashed var(--line-2);border-radius:11px;padding:12px}
+.rp-exam-title{margin:10px 2px 6px;font-size:1rem}
+.rp-instr{margin:12px 0 8px;padding:9px 11px;background:var(--bg2);border-radius:8px;font-size:.88rem;font-weight:500}
+.rp-notes{display:flex;flex-direction:column;gap:8px}
+.rp-note{display:flex;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;line-height:1.9}
+.rp-note.ok{background:#f2faf6;border-color:#b7e3cb}
+.rp-note.bad{background:#fdf2f1;border-color:#f1c7c2}
+.rp-qn{flex:none;width:22px;height:22px;border-radius:6px;background:var(--bg2);display:grid;place-items:center;font-size:.8rem;font-weight:600;margin-top:4px}
+.rp-notes input.rp-ein{display:inline-block;width:9.5em;max-width:100%;min-height:32px;padding:3px 8px;margin:0 3px;vertical-align:baseline;background:var(--bg)}
+.rp-why{color:#b4433a;margin-top:2px;line-height:1.45}
+.rp-note details{margin-top:4px;line-height:1.45}
+.rp-note summary{cursor:pointer;color:var(--muted)}

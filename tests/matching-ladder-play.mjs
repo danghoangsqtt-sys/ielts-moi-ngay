@@ -90,8 +90,8 @@ try {
   await cdp.eval(helpers);
   // Bỏ hướng dẫn mở đầu nếu có, vào Luyện tập → Đọc → Matching từ gốc
   await cdp.eval(`(async () => { __btn('Bỏ qua')?.click(); await __w(400); [...document.querySelectorAll('.tabs button, nav button')].find((b) => b.innerText.includes('Luyện tập'))?.click(); await __w(600); __btn('Đọc')?.click(); await __w(600); return true; })()`);
-  assert(await cdp.eval(`!!document.querySelector('#mlEntry')`), 'Mục Đọc có thẻ 🧩 Matching từ gốc');
-  await cdp.eval(`(async () => { document.querySelector('#mlEntry').click(); await __w(700); return true; })()`);
+  assert(await cdp.eval(`!!document.querySelector('#mlEntry')`), 'Mục Đọc có thẻ 📖 Đọc từ gốc');
+  await cdp.eval(`(async () => { document.querySelector('#mlEntry').click(); await __w(900); document.querySelector('[data-stage="matchinfo"]').click(); await __w(800); return true; })()`);
   const hub = await cdp.eval(`({ rounds: document.querySelectorAll('[data-r]').length, soon: document.querySelectorAll('.ml-level.soon').length })`);
   assert(hub.rounds === 18 && hub.soon === 2, `bản đồ có 18 màn và 2 nấc "Sắp có" (nhận ${JSON.stringify(hub)})`);
 

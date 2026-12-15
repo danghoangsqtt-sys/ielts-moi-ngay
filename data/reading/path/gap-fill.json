@@ -1,0 +1,215 @@
+{
+  "id": "gap",
+  "version": 1,
+  "name": "Gap Filling",
+  "intro": "Câu có chỗ trống là câu nói lại ý của bài bằng từ khác. Việc của bạn: tìm câu trong bài có cùng ý, rồi lấy đúng từ trong bài điền vào.",
+  "levels": [
+    {
+      "level": 1,
+      "em": "📦",
+      "name": "Chọn từ trong hộp",
+      "goal": "Chọn 1 trong 4 từ để điền vào chỗ trống.",
+      "tip": "Đọc câu có chỗ trống, tìm trong bài câu có cùng ý (thường dùng từ đồng nghĩa). Từ đúng nằm ngay trong câu đó. Cẩn thận 2 bẫy: từ sai loại (grill thay vì grilled) và từ đúng chủ đề nhưng sai nghĩa.",
+      "rounds": [
+        {
+          "id": "g1-01", "title": "The night market",
+          "paragraphs": [{ "letter": "A", "text": "The night market in our town opens at six o'clock every Friday. Visitors can buy street food, cheap clothes and handmade toys. The most popular stall sells grilled corn. Many tourists come because the market is lively and colourful." }],
+          "items": [
+            { "prompt": "The market is open from six o'clock on ___ evenings.", "options": ["Friday", "weekend", "cheap", "Monday"], "answer": "Friday", "evidence": "The night market in our town opens at six o'clock every Friday.", "keyPair": ["is open", "opens"], "explain": "“is open” = “opens”. Câu trong bài nói “every Friday”. “cheap” là tính từ nên sai loại từ; “weekend” và “Monday” không có trong câu." },
+            { "prompt": "The best-selling food at the market is ___ corn.", "options": ["grill", "grilled", "fresh", "popular"], "answer": "grilled", "evidence": "The most popular stall sells grilled corn.", "keyPair": ["best-selling", "most popular"], "explain": "“best-selling” (bán chạy nhất) ≈ “most popular”. Trước danh từ corn cần tính từ “grilled” (nướng); “grill” là động từ nên sai loại từ." },
+            { "prompt": "Tourists enjoy the ___ and lively atmosphere.", "options": ["colour", "quiet", "colourful", "expensive"], "answer": "colourful", "evidence": "Many tourists come because the market is lively and colourful.", "keyPair": ["Tourists enjoy", "tourists come because"], "explain": "Bài nói chợ “lively and colourful”. Chỗ trống đứng trước “and lively” nên cần tính từ: “colourful”. “colour” là danh từ; “quiet” trái nghĩa với lively." }
+          ]
+        },
+        {
+          "id": "g1-02", "title": "A new sports centre",
+          "paragraphs": [{ "letter": "A", "text": "A new sports centre will open next to the river in May. It has a swimming pool, a gym and two tennis courts. Students can join for half the normal price. The centre stays open until ten o'clock at night." }],
+          "items": [
+            { "prompt": "The sports centre is beside the ___.", "options": ["swim", "river", "park", "road"], "answer": "river", "evidence": "A new sports centre will open next to the river in May.", "keyPair": ["beside", "next to"], "explain": "“beside” = “next to” (bên cạnh). “swim” là động từ nên sai loại từ." },
+            { "prompt": "Students pay ___ the usual price.", "options": ["double", "half", "halve", "full"], "answer": "half", "evidence": "Students can join for half the normal price.", "keyPair": ["usual", "normal"], "explain": "“usual price” = “normal price”. Bài nói “half” (một nửa). “halve” là động từ (chia đôi) nên sai loại từ." },
+            { "prompt": "People can use the centre until ___ o'clock in the evening.", "options": ["six", "tenth", "late", "ten"], "answer": "ten", "evidence": "The centre stays open until ten o'clock at night.", "keyPair": ["in the evening", "at night"], "explain": "“in the evening” ≈ “at night”. Trước “o'clock” cần số đếm “ten”, không dùng số thứ tự “tenth”." }
+          ]
+        },
+        {
+          "id": "g1-03", "title": "Saving water at home",
+          "paragraphs": [{ "letter": "A", "text": "A family of four can use more than 500 litres of water a day. Short showers save much more water than baths. Fixing a dripping tap is another simple way to reduce waste. Some families also collect rainwater for their gardens." }],
+          "items": [
+            { "prompt": "Short showers save much more water than having ___.", "options": ["baths", "bathe", "showers", "rain"], "answer": "baths", "evidence": "Short showers save much more water than baths.", "keyPair": ["save much more water", "save much more water"], "explain": "Câu này gần như chép lại bài: “save much more water than baths”. “bathe” là động từ; “showers” là thứ đem ra so sánh chứ không phải đáp án." },
+            { "prompt": "Repairing a ___ tap helps cut waste.", "options": ["drip", "kitchen", "broken", "dripping"], "answer": "dripping", "evidence": "Fixing a dripping tap is another simple way to reduce waste.", "keyPair": ["Repairing", "Fixing"], "explain": "“Repairing” = “Fixing”; “cut waste” = “reduce waste”. Bài dùng “dripping” (nhỏ giọt). “drip” là động từ/danh từ, không đứng trước tap được." },
+            { "prompt": "Some people use ___ to water their gardens.", "options": ["rainwater", "rainy", "tap water", "seeds"], "answer": "rainwater", "evidence": "Some families also collect rainwater for their gardens.", "keyPair": ["use", "collect"], "explain": "Bài nói gom “rainwater” (nước mưa) cho vườn. “rainy” là tính từ nên sai loại từ; “tap water” là nước máy, sai nghĩa." }
+          ]
+        },
+        {
+          "id": "g1-04", "title": "The school trip",
+          "paragraphs": [{ "letter": "A", "text": "Last month, Class 8B went on a trip to a science museum. The students travelled there by train because it was faster than the bus. At the museum, they watched a show about space. Their teacher said it was the best trip of the year." }],
+          "items": [
+            { "prompt": "The class visited a ___ museum.", "options": ["scientist", "history", "science", "travel"], "answer": "science", "evidence": "Last month, Class 8B went on a trip to a science museum.", "keyPair": ["visited", "went on a trip to"], "explain": "“visited” = “went on a trip to”. Bài nói “science museum”; “scientist” là người, sai nghĩa; “history” không có trong bài." },
+            { "prompt": "They went by train as it was quicker than the ___.", "options": ["car", "bus", "busy", "train"], "answer": "bus", "evidence": "The students travelled there by train because it was faster than the bus.", "keyPair": ["quicker", "faster"], "explain": "“quicker” = “faster”. Tàu nhanh hơn “bus”. “busy” là tính từ nên sai loại từ." },
+            { "prompt": "The students saw a show about ___.", "options": ["space", "spacious", "animals", "stars"], "answer": "space", "evidence": "At the museum, they watched a show about space.", "keyPair": ["saw", "watched"], "explain": "“saw” ≈ “watched”. Bài nói “a show about space” (vũ trụ). “spacious” là tính từ (rộng rãi)." }
+          ]
+        },
+        {
+          "id": "g1-05", "title": "Coffee in Vietnam",
+          "paragraphs": [{ "letter": "A", "text": "Vietnam is one of the largest coffee producers in the world. Most coffee farms are in the Central Highlands. Many people drink their coffee with sweet condensed milk. Egg coffee, a famous drink from Hanoi, was created in the 1940s." }],
+          "items": [
+            { "prompt": "Vietnam is among the biggest coffee ___ globally.", "options": ["produce", "producers", "drinkers", "farmers"], "answer": "producers", "evidence": "Vietnam is one of the largest coffee producers in the world.", "keyPair": ["biggest", "largest"], "explain": "“biggest” = “largest”; “globally” = “in the world”. Cần danh từ chỉ nhà sản xuất: “producers”. “produce” ở đây là động từ." },
+            { "prompt": "Most coffee is grown in the Central ___.", "options": ["Highlands", "high", "Coast", "Hanoi"], "answer": "Highlands", "evidence": "Most coffee farms are in the Central Highlands.", "keyPair": ["grown", "coffee farms"], "explain": "Cà phê được trồng ở “coffee farms”, nằm ở “Central Highlands” (Tây Nguyên). “high” là tính từ." },
+            { "prompt": "Egg coffee first appeared in the ___.", "options": ["1990s", "1940s", "forty", "Hanoi"], "answer": "1940s", "evidence": "Egg coffee, a famous drink from Hanoi, was created in the 1940s.", "keyPair": ["first appeared", "was created"], "explain": "“first appeared” ≈ “was created”. Sau “in the” cần thập niên: “1940s”. “Hanoi” là nơi ra đời, không phải thời gian." }
+          ]
+        },
+        {
+          "id": "g1-06", "title": "Learning to cook",
+          "paragraphs": [{ "letter": "A", "text": "Cooking at home is cheaper and often healthier than eating out. Beginners should start with easy dishes such as fried rice or soup. Watching short videos online can help people learn new skills. The most important rule is to keep the kitchen clean." }],
+          "items": [
+            { "prompt": "Cooking at home is ___ than going to restaurants.", "options": ["cheap", "dearer", "cheaper", "tastier"], "answer": "cheaper", "evidence": "Cooking at home is cheaper and often healthier than eating out.", "keyPair": ["going to restaurants", "eating out"], "explain": "“going to restaurants” = “eating out”. Có “than” nên cần dạng so sánh “cheaper”, không dùng “cheap”." },
+            { "prompt": "New cooks should begin with ___ dishes.", "options": ["easy", "ease", "difficult", "fried"], "answer": "easy", "evidence": "Beginners should start with easy dishes such as fried rice or soup.", "keyPair": ["New cooks", "Beginners"], "explain": "“New cooks” = “Beginners”; “begin” = “start”. “ease” là danh từ; “fried” chỉ là ví dụ món ăn." },
+            { "prompt": "The key rule is to keep the ___ clean.", "options": ["cook", "kitchen", "table", "home"], "answer": "kitchen", "evidence": "The most important rule is to keep the kitchen clean.", "keyPair": ["key", "most important"], "explain": "“key rule” = “most important rule”. Bài nói giữ “kitchen” sạch." }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "em": "🔤",
+      "name": "Đoán loại từ rồi tìm",
+      "goal": "Đoán chỗ trống cần loại từ nào, rồi chạm vào đúng từ đó trong bài.",
+      "tip": "Nhìn chữ đứng trước và sau chỗ trống: sau a / the thường là danh từ; trước danh từ thường là tính từ; sau can / to thường là động từ; có đơn vị (năm, giờ, kg) thì là số. Biết loại từ thì chỉ cần tìm đúng loại đó trong câu bằng chứng.",
+      "rounds": [
+        {
+          "id": "g2-01", "title": "Bees in the city",
+          "paragraphs": [{ "letter": "A", "text": "Bees are important because they help plants to grow fruit. In some cities, people now keep bees on the roofs of tall buildings. A single hive can produce about 20 kilograms of honey a year. However, bees need many flowers nearby to stay healthy." }],
+          "items": [
+            { "prompt": "Bees are useful as they help plants produce ___.", "pos": "noun", "answer": "fruit", "evidence": "Bees are important because they help plants to grow fruit.", "keyPair": ["useful", "important"], "explain": "Sau động từ “produce” cần danh từ. “useful” ≈ “important”; “produce fruit” ≈ “grow fruit”." },
+            { "prompt": "City bees are sometimes kept on top of ___ buildings.", "pos": "adj", "answer": "tall", "evidence": "In some cities, people now keep bees on the roofs of tall buildings.", "keyPair": ["on top of", "on the roofs of"], "explain": "Trước danh từ “buildings” cần tính từ: “tall” (cao). “on top of” ≈ “on the roofs of”." },
+            { "prompt": "One hive makes around ___ kilograms of honey each year.", "pos": "number", "answer": "20", "evidence": "A single hive can produce about 20 kilograms of honey a year.", "keyPair": ["makes", "produce"], "explain": "Trước đơn vị “kilograms” là số: “20”. “around” = “about”; “each year” = “a year”." }
+          ]
+        },
+        {
+          "id": "g2-02", "title": "Train travel",
+          "paragraphs": [{ "letter": "A", "text": "Train travel is becoming more popular in Europe again. A trip by train produces far less pollution than the same trip by plane. Night trains let passengers sleep while they travel between countries. Tickets are often expensive, so many people book them months ahead." }],
+          "items": [
+            { "prompt": "Going by train creates much less ___ than flying.", "pos": "noun", "answer": "pollution", "evidence": "A trip by train produces far less pollution than the same trip by plane.", "keyPair": ["creates", "produces"], "explain": "Sau “less” cần danh từ: “pollution” (ô nhiễm). “creates” ≈ “produces”; “flying” ≈ “by plane”." },
+            { "prompt": "On night trains, people can ___ during the journey.", "pos": "verb", "answer": "sleep", "evidence": "Night trains let passengers sleep while they travel between countries.", "keyPair": ["during the journey", "while they travel"], "explain": "Sau “can” cần động từ nguyên mẫu: “sleep”." },
+            { "prompt": "Because tickets are ___, people buy them early.", "pos": "adj", "answer": "expensive", "evidence": "Tickets are often expensive, so many people book them months ahead.", "keyPair": ["buy them early", "book them months ahead"], "explain": "Sau “are” cần tính từ: “expensive” (đắt). “buy them early” ≈ “book them months ahead”." }
+          ]
+        },
+        {
+          "id": "g2-03", "title": "The town library",
+          "paragraphs": [{ "letter": "A", "text": "The town library was built in 1925 and repaired in 2019. It now has more than 40,000 books and a quiet reading room. Children can borrow up to six books at a time. Every Saturday, a volunteer reads stories to young visitors." }],
+          "items": [
+            { "prompt": "The building was fixed in ___.", "pos": "number", "answer": "2019", "evidence": "The town library was built in 1925 and repaired in 2019.", "keyPair": ["fixed", "repaired"], "explain": "Sau “in” với sự kiện là năm. “fixed” = “repaired”, nên lấy năm 2019 chứ không phải 1925 (năm xây)." },
+            { "prompt": "Children may take home a maximum of ___ books.", "pos": "number", "answer": "six", "evidence": "Children can borrow up to six books at a time.", "keyPair": ["take home", "borrow"], "explain": "Trước “books” và sau “a maximum of” là số: “six”. “a maximum of” = “up to”." },
+            { "prompt": "On Saturdays, a ___ tells stories to children.", "pos": "noun", "answer": "volunteer", "evidence": "Every Saturday, a volunteer reads stories to young visitors.", "keyPair": ["tells stories", "reads stories"], "explain": "Sau “a” cần danh từ chỉ người: “volunteer” (tình nguyện viên). “children” ≈ “young visitors”." }
+          ]
+        },
+        {
+          "id": "g2-04", "title": "Sleep and students",
+          "paragraphs": [{ "letter": "A", "text": "Teenagers need about nine hours of sleep each night. Many students go to bed late because they use their phones. Without enough sleep, it is hard to remember new information. Doctors advise turning off screens one hour before bed." }],
+          "items": [
+            { "prompt": "Young people should sleep for around ___ hours.", "pos": "number", "answer": "nine", "evidence": "Teenagers need about nine hours of sleep each night.", "keyPair": ["Young people", "Teenagers"], "explain": "Trước “hours” là số: “nine”. “Young people” ≈ “Teenagers”; “around” = “about”." },
+            { "prompt": "Lack of sleep makes it difficult to ___ new facts.", "pos": "verb", "answer": "remember", "evidence": "Without enough sleep, it is hard to remember new information.", "keyPair": ["Lack of sleep", "Without enough sleep"], "explain": "Sau “to” cần động từ: “remember”. “difficult” = “hard”; “facts” ≈ “information”." },
+            { "prompt": "Doctors recommend switching off ___ before sleeping.", "pos": "noun", "answer": "screens", "evidence": "Doctors advise turning off screens one hour before bed.", "keyPair": ["recommend", "advise"], "explain": "Sau “switching off” cần danh từ: “screens”. “recommend” = “advise”; “switching off” = “turning off”." }
+          ]
+        },
+        {
+          "id": "g2-05", "title": "Street trees",
+          "paragraphs": [{ "letter": "A", "text": "Trees make city streets cooler in summer. They also clean the air by taking in dust and gases. Studies show that people feel calmer when they walk past green spaces. Planting trees is cheap compared with building new parks." }],
+          "items": [
+            { "prompt": "Trees help to make streets ___ during hot months.", "pos": "adj", "answer": "cooler", "evidence": "Trees make city streets cooler in summer.", "keyPair": ["during hot months", "in summer"], "explain": "“make something + tính từ”: “cooler” (mát hơn). “during hot months” = “in summer”." },
+            { "prompt": "Trees remove ___ and gases from the air.", "pos": "noun", "answer": "dust", "evidence": "They also clean the air by taking in dust and gases.", "keyPair": ["remove", "taking in"], "explain": "Đứng cạnh “and gases” nên cũng là danh từ: “dust” (bụi)." },
+            { "prompt": "People feel more relaxed near ___ spaces.", "pos": "adj", "answer": "green", "evidence": "Studies show that people feel calmer when they walk past green spaces.", "keyPair": ["more relaxed", "calmer"], "explain": "Trước danh từ “spaces” cần tính từ: “green”. “more relaxed” ≈ “calmer”." }
+          ]
+        },
+        {
+          "id": "g2-06", "title": "A small business",
+          "paragraphs": [{ "letter": "A", "text": "Mai started selling homemade cakes online in 2021. At first, she only had ten customers, mostly friends. Now she employs three workers and sells over 300 cakes a week. She says good photos are the secret of her success." }],
+          "items": [
+            { "prompt": "Mai began her online business in ___.", "pos": "number", "answer": "2021", "evidence": "Mai started selling homemade cakes online in 2021.", "keyPair": ["began", "started"], "explain": "Sau “in” chỉ thời gian là năm: “2021”. “began” = “started”." },
+            { "prompt": "In the beginning, most of her buyers were ___.", "pos": "noun", "answer": "friends", "evidence": "At first, she only had ten customers, mostly friends.", "keyPair": ["In the beginning", "At first"], "explain": "Sau “were” ở đây là danh từ số nhiều chỉ người: “friends”. “buyers” = “customers”." },
+            { "prompt": "Mai believes attractive ___ explain why she is successful.", "pos": "noun", "answer": "photos", "evidence": "She says good photos are the secret of her success.", "keyPair": ["attractive", "good"], "explain": "Sau tính từ “attractive” cần danh từ: “photos”. “explain why she is successful” ≈ “the secret of her success”." }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "em": "⌨️",
+      "name": "Tự gõ đúng luật",
+      "goal": "Tự gõ đáp án, tối đa 2 từ và/hoặc 1 con số, lấy đúng chữ trong bài.",
+      "tip": "Đề thật ghi “NO MORE THAN TWO WORDS AND/OR A NUMBER”: gõ 3 từ là sai dù đúng ý. Con số không tính là từ. Chép đúng chính tả từ trong bài; viết hoa hay thường đều được.",
+      "rounds": [
+        {
+          "id": "g3-01", "title": "The bike-sharing scheme",
+          "paragraphs": [{ "letter": "A", "text": "The city's bike-sharing scheme started in 2018 with 200 bikes. Users pay a small fee through a mobile app. The first thirty minutes of each ride are free. Since 2022, electric bikes have also been available at the main stations." }],
+          "items": [
+            { "prompt": "The scheme began with ___ bikes.", "answer": "200", "evidence": "The city's bike-sharing scheme started in 2018 with 200 bikes.", "keyPair": ["began", "started"], "explain": "“began” = “started”. Có 2 con số: 2018 là năm, 200 là số xe. Câu hỏi hỏi số xe." },
+            { "prompt": "Riders pay using a ___.", "answer": "mobile app", "accept": ["app"], "evidence": "Users pay a small fee through a mobile app.", "keyPair": ["Riders", "Users"], "explain": "“Riders” ≈ “Users”; “using” ≈ “through”. Đáp án 2 từ: “mobile app”." },
+            { "prompt": "Since 2022, ___ have been offered at main stations.", "answer": "electric bikes", "evidence": "Since 2022, electric bikes have also been available at the main stations.", "keyPair": ["offered", "available"], "explain": "“have been offered” ≈ “have been available”. Đáp án: “electric bikes” (2 từ)." }
+          ]
+        },
+        {
+          "id": "g3-02", "title": "Healthy lunch boxes",
+          "paragraphs": [{ "letter": "A", "text": "A good lunch box contains food from several groups. Wholemeal bread gives children energy for the afternoon. Fresh fruit is a better snack than biscuits or crisps. Parents should also pack a bottle of water instead of sugary drinks." }],
+          "items": [
+            { "prompt": "___ bread provides energy for the afternoon.", "answer": "Wholemeal", "evidence": "Wholemeal bread gives children energy for the afternoon.", "keyPair": ["provides", "gives"], "explain": "“provides” = “gives”. Chỉ cần 1 từ: “Wholemeal” (nguyên cám)." },
+            { "prompt": "___ is healthier than biscuits as a snack.", "answer": "Fresh fruit", "accept": ["fruit"], "evidence": "Fresh fruit is a better snack than biscuits or crisps.", "keyPair": ["healthier", "better"], "explain": "“healthier” ≈ “better”. Đáp án “Fresh fruit” (2 từ); viết “fruit” cũng được chấp nhận." },
+            { "prompt": "Children should drink water rather than ___.", "answer": "sugary drinks", "evidence": "Parents should also pack a bottle of water instead of sugary drinks.", "keyPair": ["rather than", "instead of"], "explain": "“rather than” = “instead of”. Đáp án: “sugary drinks” (đồ uống có đường)." }
+          ]
+        },
+        {
+          "id": "g3-03", "title": "The village festival",
+          "paragraphs": [{ "letter": "A", "text": "The village holds a rice festival every October after the harvest. Families cook traditional dishes and share them with neighbours. The highlight is a boat race on the lake. About 3,000 visitors attended the festival last year." }],
+          "items": [
+            { "prompt": "The festival takes place after the ___.", "answer": "harvest", "evidence": "The village holds a rice festival every October after the harvest.", "keyPair": ["takes place", "holds"], "explain": "“takes place” ≈ “holds”. Sau “after the” là “harvest” (mùa gặt)." },
+            { "prompt": "The most exciting event is a ___.", "answer": "boat race", "evidence": "The highlight is a boat race on the lake.", "keyPair": ["most exciting event", "highlight"], "explain": "“the most exciting event” = “the highlight”. Đáp án: “boat race”." },
+            { "prompt": "Last year, roughly ___ people came.", "answer": "3,000", "accept": ["3000", "3.000"], "evidence": "About 3,000 visitors attended the festival last year.", "keyPair": ["roughly", "About"], "explain": "“roughly” = “About”; “people came” ≈ “visitors attended”. Gõ “3,000” hay “3000” đều đúng." }
+          ]
+        },
+        {
+          "id": "g3-04", "title": "Robot vacuum cleaners",
+          "paragraphs": [{ "letter": "A", "text": "Robot vacuum cleaners move around the house on their own. They use sensors to avoid hitting furniture. Most models can clean for about 90 minutes before they need charging. However, they cannot climb stairs, so they only clean one floor." }],
+          "items": [
+            { "prompt": "The robots use ___ so they do not bump into furniture.", "answer": "sensors", "evidence": "They use sensors to avoid hitting furniture.", "keyPair": ["bump into", "hitting"], "explain": "“bump into” ≈ “hitting”. Robot dùng “sensors” (cảm biến)." },
+            { "prompt": "Most robots work for around ___ minutes on one charge.", "answer": "90", "accept": ["ninety"], "evidence": "Most models can clean for about 90 minutes before they need charging.", "keyPair": ["around", "about"], "explain": "“around” = “about”; “work” ≈ “clean”. Đáp án: “90”." },
+            { "prompt": "Robots are unable to go up ___.", "answer": "stairs", "evidence": "However, they cannot climb stairs, so they only clean one floor.", "keyPair": ["unable to go up", "cannot climb"], "explain": "“are unable to go up” = “cannot climb”. Đáp án: “stairs”." }
+          ]
+        },
+        {
+          "id": "g3-05", "title": "Learning a language with songs",
+          "paragraphs": [{ "letter": "A", "text": "Listening to songs is a fun way to learn a foreign language. Songs repeat useful phrases many times, which helps memory. Learners can read the lyrics while they listen. Teachers say that slow songs are best for beginners." }],
+          "items": [
+            { "prompt": "Songs ___ helpful phrases again and again.", "answer": "repeat", "evidence": "Songs repeat useful phrases many times, which helps memory.", "keyPair": ["again and again", "many times"], "explain": "“again and again” = “many times”; “helpful” = “useful”. Chỗ trống cần động từ: “repeat”." },
+            { "prompt": "Students can look at the ___ as they listen.", "answer": "lyrics", "evidence": "Learners can read the lyrics while they listen.", "keyPair": ["look at", "read"], "explain": "“look at” ≈ “read”; “as” = “while”. Đáp án: “lyrics” (lời bài hát)." },
+            { "prompt": "___ are the most suitable for new learners.", "answer": "Slow songs", "evidence": "Teachers say that slow songs are best for beginners.", "keyPair": ["new learners", "beginners"], "explain": "“the most suitable” ≈ “best”; “new learners” = “beginners”. Đáp án: “Slow songs”." }
+          ]
+        },
+        {
+          "id": "g3-06", "title": "The floating market",
+          "paragraphs": [{ "letter": "A", "text": "The floating market starts before sunrise on the Mekong River. Farmers sell fruit and vegetables directly from their boats. Each boat hangs its products on a tall pole so buyers can see what it sells. Today, the market is also a popular attraction for tourists." }],
+          "items": [
+            { "prompt": "Trading begins before ___.", "answer": "sunrise", "evidence": "The floating market starts before sunrise on the Mekong River.", "keyPair": ["begins", "starts"], "explain": "“begins” = “starts”. Đáp án: “sunrise” (bình minh)." },
+            { "prompt": "Boats show their goods on a ___.", "answer": "tall pole", "accept": ["pole"], "evidence": "Each boat hangs its products on a tall pole so buyers can see what it sells.", "keyPair": ["goods", "products"], "explain": "“goods” = “products”. Đáp án: “tall pole” (cây sào cao); viết “pole” cũng được." },
+            { "prompt": "The market now attracts many ___.", "answer": "tourists", "evidence": "Today, the market is also a popular attraction for tourists.", "keyPair": ["attracts", "attraction"], "explain": "“attracts” ≈ “is a popular attraction for”. Đáp án: “tourists”." }
+          ]
+        }
+      ]
+    }
+  ],
+  "exam": {
+    "title": "The history of the bicycle",
+    "instruction": "Complete the notes below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.",
+    "min": 8,
+    "paragraphs": [
+      { "letter": "A", "text": "The first bicycle-like machine was built in Germany in 1817 by Karl Drais. It had two wooden wheels but no pedals, so riders pushed it along with their feet. People called it the running machine. In the 1860s, French inventors added pedals to the front wheel, which made riding much faster." },
+      { "letter": "B", "text": "Later, the front wheel became very large, because a bigger wheel travelled further with each turn of the pedals. These high-wheel bicycles were exciting but dangerous, and many riders fell off. In 1885, John Kemp Starley designed the safety bicycle, with two wheels of the same size and a chain. This design was so successful that most modern bicycles still follow it." },
+      { "letter": "C", "text": "Bicycles changed daily life. Workers could live further from their factories, and women gained more freedom to travel alone. Today, cities around the world are building cycle lanes to reduce traffic and pollution." }
+    ],
+    "items": [
+      { "prompt": "First machine: made in Germany in ___", "answer": "1817", "evidence": "The first bicycle-like machine was built in Germany in 1817 by Karl Drais.", "keyPair": ["made", "built"], "explain": "“made” ≈ “built”. Đáp án là năm: 1817." },
+      { "prompt": "Riders moved it by pushing with their ___", "answer": "feet", "evidence": "It had two wooden wheels but no pedals, so riders pushed it along with their feet.", "keyPair": ["pushing", "pushed"], "explain": "Người lái đẩy xe bằng “feet” (chân)." },
+      { "prompt": "1860s: pedals added to the ___", "answer": "front wheel", "evidence": "In the 1860s, French inventors added pedals to the front wheel, which made riding much faster.", "keyPair": ["pedals added", "added pedals"], "explain": "Bàn đạp được gắn vào “front wheel” (bánh trước)." },
+      { "prompt": "High-wheel bicycles: exciting but ___", "answer": "dangerous", "evidence": "These high-wheel bicycles were exciting but dangerous, and many riders fell off.", "keyPair": ["exciting but", "exciting but"], "explain": "Xe bánh cao “exciting but dangerous” (thú vị nhưng nguy hiểm)." },
+      { "prompt": "Safety bicycle: wheels of the same size and a ___", "answer": "chain", "evidence": "In 1885, John Kemp Starley designed the safety bicycle, with two wheels of the same size and a chain.", "keyPair": ["same size", "same size"], "explain": "Xe an toàn có 2 bánh bằng nhau và “a chain” (xích)." },
+      { "prompt": "Today: cities build ___ to cut traffic", "answer": "cycle lanes", "evidence": "Today, cities around the world are building cycle lanes to reduce traffic and pollution.", "keyPair": ["cut traffic", "reduce traffic"], "explain": "“cut traffic” = “reduce traffic”. Đáp án: “cycle lanes” (làn xe đạp)." }
+    ]
+  }
+}

@@ -413,6 +413,17 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - **Tra từ chạm-là-hiện** (`js/tap-lookup.js`): trong màn chơi bật `🔍 Tra từ` để chạm từ trong bài; từ trong manh mối và lời giải luôn chạm tra được. Thẻ nổi có nghĩa Việt, IPA, loại từ, câu ví dụ, nút 🔊 và `🔖 Lưu vào thẻ ôn` (bài "Matching · Nấc N"). Tra bằng `lookupWord` trong `js/dict.js`: thử các dạng gốc (studies → study, watched → watch…), kho offline → `meta.dictCache` → mạng. Tôn trọng khóa từ điển khi đấu PvP. Tra và lưu **không cộng EXP / vàng**.
 - **Nội dung**: 18 màn tự viết ở mức A2–B1. Đề youpass chỉ dùng để phân tích dạng đề (số đoạn, độ dài, kiểu câu hỏi, bẫy), không chép câu chữ.
 
+### 4.50 📖 Đọc từ gốc + Chặng 1 Gap Filling (v2.3.0)
+- **Vị trí**: Luyện tập → 📖 Đọc → thẻ `📖 Đọc từ gốc` ở đầu danh sách (thay thẻ 🧩 cũ). Giao diện `js/read-path.js`, lõi thuần `js/rp-core.js`, dữ liệu chặng 1 `data/reading/path/gap-fill.json`.
+- **Bản đồ 8 chặng** theo thứ tự người học chọn: 1 Gap Filling · 2 Matching Headings · 3 Matching Features · 4 True/False/Not Given · 5 Matching Information · 6 Multiple Choice (1 đáp án) · 7 Các dạng còn lại · 8 🎓 Đề tổng hợp. Chặng chưa có bài hiện "Sắp có". Chặng có bài đầu tiên chưa đạt thi chặng được tô "Tiếp theo"; chặng có bài phía sau gắn "Nên làm trước: Chặng N". Mở tự do, không khóa cứng.
+- **Chặng 5** mở 🧩 Matching từ gốc (mục 4.49) và tính tiến độ từ `meta.matchLadder` có sẵn (không chuyển, không xoá).
+- **Chặng 1 Gap Filling**: 3 nấc × 6 màn × 3 câu. Nấc 1 *Chọn từ trong hộp* (4 lựa chọn: 1 đúng, 1 sai loại từ, 1 sai nghĩa) · Nấc 2 *Đoán loại từ rồi tìm* (chọn danh từ / động từ / tính từ / số rồi chạm đúng từ trong bài) · Nấc 3 *Tự gõ đúng luật* (tối đa 2 từ và/hoặc 1 con số).
+- **Chấm câu tự gõ** (`checkTypeIn`): không phân biệt hoa thường và dấu câu; con số không tính là từ; quá số từ là sai với lý do rõ (mạo từ cũng tính là từ, nên "the mobile app" là 3 từ); gần đúng (lệch ≤ 2 ký tự) báo "sai chính tả"; bỏ mạo từ đầu nếu còn trong giới hạn; `accept[]` cho cách viết khác (3,000 / 3000).
+- **Sao** dùng chung `clueStars`: câu 2 bước thì sai bước đầu mất ★1, sai bước cuối mất ★2; câu 1 bước chỉ mất ★2 khi sai; dùng gợi ý mất ★3. Gợi ý nấc 2 nêu dấu hiệu loại từ, các nấc khác tô vàng câu chứa đáp án.
+- **🎓 Thi chặng**: note completion 6 chỗ trống trên đoạn văn 3 đoạn, đúng format IELTS, không gợi ý, không tra từ khi làm (bật lại khi xem lời giải). Đúng từ 60% (4/6) là đạt, ghi `meta.readPath.passed.gap` và chặng hiện "✅ Đã có kỹ năng".
+- **Thưởng** chỉ khi xong cả màn (như 4.49) hoặc khi nộp bài thi: lần đầu đạt `10 + 10×tỉ lệ` EXP Đọc và vàng; thi lại hay chưa đạt `3 + 3×tỉ lệ` EXP, `2 + 2×tỉ lệ` vàng. Bỏ dở không cộng gì. Tiến độ `meta.readPath = { done: { [roundId]: { stars, max, plays, at } }, passed: { [chặng]: { score, total, at } }, exams: { [chặng]: { best, total, plays, at } } }`.
+- **Nội dung**: tự viết A2–B1, không chép đề có bản quyền.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

@@ -31,7 +31,7 @@ import { viewPath, pathFeed, pathNext, pathSummary, curIndex, curTopic, addTopic
 import { textPack, packNext, withProgress, dialogLines, packTestBank, PACK_NAME, Q_TYPE } from './js/reading.js';
 import { viewBuild, resetBuild } from './js/write-build.js';
 import { viewLadder, resetLadder } from './js/write-ladder.js';
-import { viewMatchLadder, resetMatchLadder } from './js/match-ladder.js';
+import { viewReadPath, resetReadPath } from './js/read-path.js';
 import { viewT1Path, resetT1Path } from './js/write-t1path.js';
 import { viewDaily, resetDaily } from './js/write-daily.js';
 import { qualityReportHTML, openGeminiGrader, openGeminiSpeaking } from './js/write-check.js';
@@ -1363,22 +1363,22 @@ async function viewPractice(el) {
     const ch = el.querySelector('.chip.on'); ch?.scrollIntoView({ inline: 'center', block: 'nearest' });
     return sub($('#pz'));
   }
-  if (kind === 'reading' && state.mlOpen) { // 🧩 Matching từ gốc (js/match-ladder.js · Phase 28A)
+  if (kind === 'reading' && state.mlOpen) { // 📖 Đọc từ gốc: 8 chặng theo dạng câu hỏi (js/read-path.js · Phase 29A)
     el.innerHTML = chips + '<div id="mlx"></div>';
-    el.querySelectorAll('[data-k]').forEach((b) => b.onclick = async () => { state.mlOpen = false; resetMatchLadder(); await setMeta('practiceKind', b.dataset.k); viewPractice(el); });
-    return viewMatchLadder($('#mlx'), {
-      onBack: () => { state.mlOpen = false; resetMatchLadder(); viewPractice(el); },
-      // Chỉ gọi khi người học làm xong cả màn. Lần đầu thưởng đủ, làm lại thưởng nhỏ.
-      onComplete: async ({ round, exp, gold }) => {
+    el.querySelectorAll('[data-k]').forEach((b) => b.onclick = async () => { state.mlOpen = false; resetReadPath(); await setMeta('practiceKind', b.dataset.k); viewPractice(el); });
+    return viewReadPath($('#mlx'), {
+      onBack: () => { state.mlOpen = false; resetReadPath(); viewPractice(el); },
+      // Chỉ gọi khi người học làm xong cả màn hoặc nộp bài thi chặng. Lần đầu thưởng đủ, làm lại thưởng nhỏ.
+      onComplete: async ({ title, exp, gold }) => {
         await bump('reading');
         await tally('games');
         await earn(gold);
-        await award('rea', exp, `Matching từ gốc: ${round.title}`);
+        await award('rea', exp, title);
         return `+${gold} 🪙 · +${exp} EXP Đọc`;
       },
     });
   }
-  const mlCard = kind !== 'reading' ? '' : `<button class="ml-entry" id="mlEntry"><span class="ml-entry-em">🧩</span><span class="grow"><b>Matching từ gốc</b><span class="muted small">Game thám tử làm quen dạng Matching Information · có tra từ khi đọc</span></span><span class="muted">›</span></button>`;
+  const mlCard = kind !== 'reading' ? '' : `<button class="ml-entry" id="mlEntry"><span class="ml-entry-em">📖</span><span class="grow"><b>Đọc từ gốc</b><span class="muted small">Học lần lượt 8 dạng câu hỏi Reading qua bài tập nhỏ · có tra từ khi đọc</span></span><span class="muted">›</span></button>`;
   el.innerHTML = `${chips}${mlCard}${packHTML}${packHTML && list.length ? '<div class="section">📥 Bài của bạn</div>' : ''}
   ${list.length ? '<div class="list" style="border-top:0">' + list.map(row).join('') + '</div>'
       : packHTML ? '' : `<div class="callout"><div class="ci">📭</div><div class="grow small">Chưa có bài ${kind === 'reading' ? 'đọc' : 'nghe'}. Gửi ảnh bài học cho Claude để nhận bài nhập vào đây.</div></div>`}
