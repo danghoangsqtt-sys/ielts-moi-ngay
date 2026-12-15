@@ -11,7 +11,7 @@ import {
 import { $, esc, DAY, pad, dstr, sod, parseDay, shuffle, norm, fb, wordsOf, seededShuffle, toast, download, pic, spk, setHapticEnabled, haptic } from './js/utils.js';
 import { all, get, put, putMany, delMany, clearStore, getMeta, setMeta, updateMeta, settings, remindTimesOf, onMetaWrite } from './js/db.js';
 import { migrate, bankKey } from './js/migrate.js';
-import { AUTHOR, aboutHtml, printBanner } from './js/about.js';
+import { AUTHOR, aboutHtml, authorCardHtml, printBanner } from './js/about.js';
 import { setSpeechSettings, speak, stopSpeech, prefetchSpeech, speakDialog, speechStatus, SR, recognize, recorder, beep, SR_NOTE } from './js/speech.js';
 import { chartSVG, bandChartSVG } from './js/chart.js';
 import { isWeekPlanJson, validateWeekPlan, isPlanActive, buildPlanQuests, mondayOf, aiContractText, fixRequestText, extractJsonObject } from './js/weekplan.js';
@@ -3436,10 +3436,13 @@ async function viewMore(el) {
       </button>
       <button class="set-row" data-more="backup">
         <span class="set-row-ic">💾</span>
-        <span class="grow"><span class="set-row-t">Sao lưu, Gói hình &amp; Giới thiệu</span><span class="set-row-d">Tác giả &amp; nhóm Zalo góp ý · sao lưu JSON, cài PWA · v${APP_VERSION}</span></span>
+        <span class="grow"><span class="set-row-t">Sao lưu, Gói hình &amp; Giới thiệu</span><span class="set-row-d">Xuất/khôi phục JSON, cài PWA, hướng dẫn 6 bước · v${APP_VERSION}</span></span>
         <span class="set-row-arr" aria-hidden="true">›</span>
       </button>
     </div>
+
+    <div class="section">👤 Tác giả &amp; Cộng đồng</div>
+    <div class="card about" style="padding:12px 14px">${authorCardHtml()}</div>
 
     <p class="muted small center" style="margin-top:24px">IELTS Mỗi Ngày · bản ${APP_VERSION}<br>© ${esc(AUTHOR.name)} · ${esc(AUTHOR.org)}</p>`;
 
@@ -3739,7 +3742,7 @@ async function viewMore(el) {
       <button class="btn grow" id="replaySplashBtn">🐾 Xem lại mở màn</button>
     </div>
   </div>
-  <details class="toggle" id="aboutBox" style="margin-top:10px" open><summary><img class="about-mini" src="${esc(AUTHOR.avatar)}" alt="" width="22" height="22"> Tác giả ${esc(AUTHOR.name)} · ${esc(AUTHOR.org)} · Nhóm Zalo góp ý</summary><div class="small">${aboutHtml()}</div></details>
+  <details class="toggle" id="aboutBox" style="margin-top:10px"><summary>Giới thiệu &amp; bản quyền · ${esc(AUTHOR.name)} · ${esc(AUTHOR.org)}</summary><div class="small">${aboutHtml({ card: false })}</div></details>
   <p class="muted small center" style="margin-top:24px">IELTS Mỗi Ngày · bản ${APP_VERSION}<br>© ${esc(AUTHOR.name)} · ${esc(AUTHOR.org)} · ${esc(AUTHOR.purpose)}</p>`;
 
   $('#startTourBtn') && ($('#startTourBtn').onclick = () => launchGuidedTour(true));

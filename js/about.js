@@ -27,10 +27,9 @@ export const TRADEMARK = 'IELTS là nhãn hiệu đã đăng ký của British C
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-// Khối HTML dùng chung (class trung tính, mỗi nơi tự định kiểu)
-export function aboutHtml() {
-  return `<div class="about">
-    <div class="about-card">
+// Thẻ tác giả + lời mời nhóm Zalo (cuối trang Cài đặt, và trong khối giới thiệu)
+export function authorCardHtml() {
+  return `<div class="about-card">
       <img class="about-av" src="${esc(AUTHOR.avatar)}" alt="Ảnh tác giả ${esc(AUTHOR.name)}" width="88" height="88" loading="lazy">
       <div class="about-id">
         <b>${esc(AUTHOR.name)}</b>
@@ -41,7 +40,13 @@ export function aboutHtml() {
     <div class="about-zalo">
       <p><b>💬 Mời bạn vào nhóm Zalo cộng đồng IELTS Mỗi Ngày</b><br>Cùng góp ý, báo lỗi và đề xuất tính năng để app tốt hơn mỗi ngày. Mọi ý kiến của bạn đều được tác giả đọc.</p>
       <a class="about-zbtn" href="${esc(AUTHOR.zalo)}" target="_blank" rel="noopener">Tham gia nhóm Zalo →</a>
-    </div>
+    </div>`;
+}
+
+// Khối HTML dùng chung (class trung tính, mỗi nơi tự định kiểu). card: false khi thẻ tác giả đã hiện ở chỗ khác.
+export function aboutHtml({ card = true } = {}) {
+  return `<div class="about">
+    ${card ? authorCardHtml() : ''}
     <p>${esc(AUTHOR.purpose)}</p>
     <p><b>© ${new Date().getFullYear()} ${esc(AUTHOR.name)} · ${esc(AUTHOR.org)}.</b> ${esc(OWNERSHIP)}</p>
     <p class="tm">${esc(TRADEMARK)}</p>
