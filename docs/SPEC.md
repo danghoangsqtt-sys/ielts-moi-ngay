@@ -403,7 +403,7 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Thưởng qua `onComplete` khi xong chặng: lần đầu 10 + 2×sao vàng và EXP Viết; làm lại có sao cao hơn 4; làm lại 2. Band 4–5 truyền `ctx.openT1Path` để mở lộ trình từ tab Viết của Unit Task 1.
 
 ### 4.48 Thẻ tác giả và nhóm Zalo cộng đồng (v2.1.0)
-- `AUTHOR` trong `js/about.js` có thêm `avatar` (ảnh tròn 320px) và `zalo` (link nhóm cộng đồng). `aboutHtml()` hiện thẻ tác giả (ảnh, tên, DHsystem, số điện thoại) và khối mời vào nhóm Zalo góp ý (mở tab mới).
+- `AUTHOR` trong `js/about.js` có thêm `avatar` (ảnh tròn 320px) và `zalo` (link nhóm cộng đồng). `authorCardHtml()` là thẻ tác giả (ảnh, tên, DHsystem, số điện thoại) và khối mời vào nhóm Zalo góp ý (mở tab mới), hiện ở cuối trang Cài đặt (v2.1.1). `aboutHtml({ card })` thêm phần giới thiệu và bản quyền; mục con Sao lưu dùng `card: false`.
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 

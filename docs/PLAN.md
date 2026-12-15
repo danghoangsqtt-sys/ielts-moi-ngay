@@ -11,6 +11,7 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 6. Gộp vào `main`. Vercel tự triển khai.
 
 ## Đã xong
+- [x] v2.1.1 Thẻ tác giả và nhóm Zalo ra cuối trang Cài đặt cho dễ thấy.
 - [x] v2.1.0 Thẻ tác giả có ảnh đại diện tròn, số điện thoại và lời mời vào nhóm Zalo cộng đồng góp ý.
 - [x] v2.0.0 Lộ trình Writing Task 1 từng bậc (`js/write-t1path.js`): 9 chặng 4 bậc Band 2 → 7, ôn nhanh + trắc nghiệm + ráp câu + tự viết 1 câu (chấm ngay), sổ tay 20 khung câu, nút mở từ tab Viết của Band 4–5.
 - [x] v1.99.0 Từ vựng từ bài viết của người học: 48 từ bài "Children's lives in the past" thành nhóm chặng "📝 Từ trong bài viết của bạn" ở Unit 2 (học trước, ngữ cảnh là câu trong bài viết) và 48 thẻ ưu tiên `pri: 3` trong Ôn tập hằng ngày.

@@ -2,6 +2,10 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 2.1.1 · 2026-12-15
+
+- Thẻ tác giả (ảnh, số điện thoại, nút nhóm Zalo) chuyển ra mục "👤 Tác giả & Cộng đồng" ở cuối trang Cài đặt, không còn nằm trong mục con. Mục "Sao lưu, Gói hình & Giới thiệu" chỉ giữ phần giới thiệu và bản quyền.
+
 ## 2.1.0 · 2026-12-15
 
 - Thông tin tác giả: ảnh đại diện tròn (`img/author-dhsystem.webp`), tên, DHsystem, số điện thoại 0343019101 và lời mời vào nhóm Zalo cộng đồng để góp ý giúp app tốt hơn mỗi ngày. Mục tác giả trong Cài đặt mở sẵn; World 3D dùng cùng khối giới thiệu.
