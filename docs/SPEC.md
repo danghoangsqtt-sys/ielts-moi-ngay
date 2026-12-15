@@ -450,6 +450,10 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Dữ liệu `data/reading/path/others.json`. Nấc 1 *Chọn TWO*: bước `pickAll` (5 lựa chọn, `answers` 2 chỉ số; bấm sai mất ★, chọn đúng thì giữ màu) rồi `tapSentence` · Nấc 2 *Ghép đuôi câu*: màn có `endings` (5 đuôi) + `unique: true`; bước `choose` với `options: "@endings"`, đuôi đã dùng hiện mờ “(đã dùng)” · Nấc 3 *Trả lời ngắn*: `tapSentence` (tìm câu trước) rồi `typeIn` `maxWords: 3`, nhận các cách viết trong `accept[]`.
 - 🎓 Thi chặng: 3 phần (Choose TWO bằng ô tick, tối đa 2, tính 2 điểm; Sentence endings bằng ô thả xuống A–E; Short-answer bằng ô gõ). Tổng 8 điểm, đạt từ 5.
 
+### 4.57 📖 Chặng 8 Thi thử Reading (v3.0.0)
+- Dữ liệu `data/reading/path/mock.json` = `{ id: 'mock', intro, tests: [3 × { id, title, minutes: 20, paragraphs, sections }] }`. Mỗi phần có `type` = id chặng (gap · headings · features · tfng · matchinfo · mcq · others) để thống kê; mỗi đề 13 điểm, ít nhất 3 dạng.
+- Trang chặng 8 liệt kê 3 đề (điểm cao nhất, số lần làm). Khi làm: đồng hồ đếm ngược (đỏ khi còn dưới 2 phút), hết giờ tự nộp; rời giữa chừng phải xác nhận. Nộp xong: `meta.readPath.exams[mock-N]` lưu điểm cao nhất, `meta.readPath.weak[type]` cộng dồn số câu sai/tổng, đạt từ 8/13 ghi `passed.mock`. Thưởng qua `ctx.onComplete` như thi chặng.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

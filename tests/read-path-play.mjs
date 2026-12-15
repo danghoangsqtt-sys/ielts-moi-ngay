@@ -94,7 +94,7 @@ try {
   await cdp.eval(`(async () => { document.querySelector('#mlEntry').click(); await __w(900); return true; })()`);
   const hub = await cdp.eval(`({ stages: document.querySelectorAll('.rp-stage').length, soon: document.querySelectorAll('.rp-stage.soon').length,
     next: document.querySelector('.rp-stage.next')?.dataset.stage, rec: document.querySelector('[data-stage="matchinfo"]').innerText })`);
-  assert(hub.stages === 8 && hub.soon === 6 && hub.next === 'gap', `bản đồ 8 chặng, 6 "Sắp có", chặng 1 là tiếp theo (nhận ${JSON.stringify(hub)})`);
+  assert(hub.stages === 8 && hub.soon === 0 && hub.next === 'gap', `bản đồ 8 chặng, không còn "Sắp có", chặng 1 là tiếp theo (nhận ${JSON.stringify(hub)})`);
   assert(/Nên làm trước: Chặng 1/.test(hub.rec), 'chặng 5 gắn nhãn Nên làm trước');
 
   await cdp.eval(`(async () => { document.querySelector('[data-stage="gap"]').click(); await __w(800); return true; })()`);

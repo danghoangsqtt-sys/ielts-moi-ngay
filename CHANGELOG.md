@@ -2,6 +2,13 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.0.0 · 2026-12-15
+
+- 📖 Đọc từ gốc · **Chặng 8 Thi thử Reading**: 3 đề tổng hợp tự soạn, mỗi đề 1 bài đọc + 13 câu trộn 4 dạng (Headings, T/F/NG, Multiple Choice, Matching Information, Features, Choose TWO, Sentence endings, Note completion), hẹn giờ 20 phút, tự nộp khi hết giờ.
+- 📊 Bảng **Dạng bạn hay sai** cộng dồn qua các lần làm đề, bấm vào dạng để quay về đúng chặng ôn lại.
+- 🎉 Đủ 8 chặng Đọc từ gốc: từ điền từ đến thi thử, 126 màn luyện + 7 bài thi chặng + 3 đề tổng hợp.
+- `ielts-v168`.
+
 ## 2.9.0 · 2026-12-15
 
 - 📖 Đọc từ gốc · **Chặng 7 Các dạng còn lại** đủ 18 màn: **Chọn TWO** (chọn đủ 2 trong 5 lựa chọn rồi chạm câu bằng chứng) → **Ghép đuôi câu** (danh sách đuôi dùng chung, mỗi đuôi 1 lần, có đuôi thừa và bẫy sai ngữ pháp) → **Trả lời ngắn** (chạm câu chứa đáp án rồi gõ không quá 3 từ, số không tính là từ).
