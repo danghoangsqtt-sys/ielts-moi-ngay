@@ -5,7 +5,7 @@
 - **Current Phase**: Phase 30 — 🎧 Nghe từ gốc đủ 7 chặng (`v3.4.0` · `ielts-v174` · Done)
 - **Current Task**: Chưa có phase mới. Còn tồn: Phase 25B, 25C, 26C.
 - **Last Activity**: 2026-12-16 · v3.4.0 Nghe từ gốc chặng 3–7 (Multiple Choice, Matching, Map, Notes, Thi thử 3 đề × 4 phần)
-- **Main**: `0369831` (v3.2.1). `feat/world3d` đi trước với v3.3.0, chưa gộp.
+- **Main**: `89febd6` (v3.4.0, đã đẩy, Vercel tự triển khai).
 
 ## Progress Overview
 ```
