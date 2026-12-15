@@ -3414,3 +3414,27 @@ mark.vp-w{background:color-mix(in srgb,var(--blue) 14%,transparent);color:inheri
 .rp-why{color:#b4433a;margin-top:2px;line-height:1.45}
 .rp-note details{margin-top:4px;line-height:1.45}
 .rp-note summary{cursor:pointer;color:var(--muted)}
+
+/* ===== Phase 29B–29H · Đọc từ gốc: nhiều dạng câu hỏi ===== */
+.ml-opts.rp-col{grid-template-columns:1fr}
+.rp-opt{text-align:left;justify-content:flex-start;line-height:1.35;white-space:normal}
+.rp-opt.crossed{text-decoration:line-through;opacity:.45}
+.rp-opt.picked{border-color:#2f9e6b;background:#f2faf6;color:#1f7a50;opacity:1}
+.rp-opt.used{opacity:.55}
+.rp-roundnote{margin:6px 0;padding:7px 10px;border-radius:8px;background:var(--bg2);color:var(--muted)}
+.rp-optbox{border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:0 0 8px;display:flex;flex-direction:column;gap:3px;line-height:1.45}
+.rp-optbox b{margin-right:4px}
+.rp-sel{font:inherit;margin-top:4px;min-height:36px;max-width:100%;border:1px solid var(--line-2);border-radius:8px;padding:4px 8px;background:var(--bg);color:var(--text)}
+.rp-radios{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.rp-radio{display:flex;gap:6px;align-items:flex-start;padding:6px 8px;border:1px solid var(--line);border-radius:8px;line-height:1.4;font-size:.92rem;cursor:pointer}
+.rp-radio input{margin-top:3px}
+.rp-radio.on{border-color:#2383e2;background:#e7f1fb}
+.rp-note.ok .rp-radio.right,.rp-note.bad .rp-radio.right{border-color:#2f9e6b;background:#f2faf6}
+.rp-qn.wide{width:auto;padding:0 6px}
+.rp-timer{flex:none;font-weight:600;font-variant-numeric:tabular-nums;padding:5px 9px;border-radius:8px;background:var(--bg2)}
+.rp-timer.low{background:#fdf2f1;color:#b4433a}
+.rp-weak{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.rp-wrow{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font:inherit;color:var(--text);text-align:left;cursor:pointer}
+.rp-wbar{flex:none;width:54px;height:6px;border-radius:3px;background:var(--bg2);overflow:hidden}
+.rp-wbar i{display:block;height:100%;background:#d44c47}
+.rp-wbad{color:#b4433a;font-weight:600}

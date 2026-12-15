@@ -89,7 +89,7 @@ test('29A.8 Trạng thái bản đồ: chặng có bài đầu tiên chưa đạ
   let { list, next } = stageStatus(rounds, {}, {});
   eq(next.id, 'gap', 'tiếp theo');
   eq(list.find((s) => s.id === 'matchinfo').recommend?.n, 1, 'nên làm trước chặng 1');
-  ok(!list.find((s) => s.id === 'headings').has, 'chặng 2 sắp có');
+  ok(!list.find((s) => s.id === 'headings').has, 'chặng chưa tải dữ liệu thì sắp có');
   ({ list, next } = stageStatus(rounds, { g1: {} }, { gap: { score: 5 } }));
   eq(next.id, 'matchinfo', 'qua chặng 1 thì tới chặng 5');
   ok(list[0].passed && !list.find((s) => s.id === 'matchinfo').recommend, 'không còn nhãn');
@@ -107,12 +107,13 @@ test('29A.9 Thưởng chỉ khi xong: onComplete chỉ gọi ở finishRound và
   ok(!src.includes("setMeta('matchLadder'"), 'không ghi đè tiến độ Matching cũ');
 });
 
-test('29A.10 Tích hợp: thẻ 📖 trong mục Đọc, SW ielts-v161 có file mới, APP_VERSION 2.3.0', () => {
+test('29A.10 Tích hợp: thẻ 📖 trong mục Đọc, SW ≥ ielts-v161 có file mới, APP_VERSION ≥ 2.3.0', () => {
   const app = read('app.js'); const sw = read('sw.js');
   ok(app.includes("from './js/read-path.js'") && app.includes('<b>Đọc từ gốc</b>'), 'thẻ trong app.js');
-  ok(sw.includes("const VERSION = 'ielts-v161'"), 'VERSION');
+  ok(+sw.match(/const VERSION = 'ielts-v(\d+)'/)[1] >= 161, 'VERSION');
   for (const f of ['./js/rp-core.js', './js/read-path.js', './data/reading/path/gap-fill.json']) ok(sw.includes(`'${f}'`), `ASSETS thiếu ${f}`);
-  eq(APP_VERSION, '2.3.0', 'APP_VERSION');
+  const [ma, mi] = APP_VERSION.split('.').map(Number);
+  ok(ma > 2 || (ma === 2 && mi >= 3), `APP_VERSION ${APP_VERSION}`);
 });
 
 console.log(`Phase 29A · Đọc từ gốc\n${results.join('\n')}\n${pass}/${results.length} PASS`);

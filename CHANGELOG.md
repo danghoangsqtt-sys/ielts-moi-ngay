@@ -2,6 +2,13 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 2.4.0 · 2026-12-15
+
+- 📖 Đọc từ gốc · **Chặng 2 Matching Headings** đủ 18 màn: chạm câu chủ đề (đầu đoạn, cuối đoạn, sau “However”) → tìm câu chủ đề rồi chọn 1 trong 3 tiêu đề (bẫy “quá hẹp” có lời nhắc riêng) → nối 4 đoạn với 6 tiêu đề, tiêu đề đã dùng bị mờ.
+- 🎓 Thi chặng 2: 5 đoạn, danh sách 7 tiêu đề (List of Headings), chọn bằng ô thả xuống như đề máy tính.
+- Bộ máy chung của Đọc từ gốc nay chơi được mọi dạng: danh sách lựa chọn dùng chung của màn, gạch đáp án sai, chọn nhiều đáp án, thi chặng nhiều phần.
+- `ielts-v162`.
+
 ## 2.3.0 · 2026-12-15
 
 - Luyện tập → Đọc: thẻ 🧩 thay bằng **📖 Đọc từ gốc**, lộ trình 8 chặng theo dạng câu hỏi Reading (Gap Filling → Matching Headings → Matching Features → True/False/Not Given → Matching Information → Multiple Choice → các dạng còn lại → Đề tổng hợp). Matching từ gốc thành chặng 5, giữ nguyên tiến độ.

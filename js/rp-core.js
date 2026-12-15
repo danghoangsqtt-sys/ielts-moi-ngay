@@ -7,13 +7,13 @@ import { splitSentences, isEvidenceWord, isEvidenceSentence } from './match-core
 /** 8 chặng theo thứ tự người học chọn. `file` null = chưa có dữ liệu ("Sắp có"); chặng 5 dùng Matching từ gốc. */
 export const STAGES = [
   { id: 'gap', n: 1, em: '✏️', name: 'Gap Filling', vi: 'Điền từ vào chỗ trống', file: './data/reading/path/gap-fill.json' },
-  { id: 'headings', n: 2, em: '🏷️', name: 'Matching Headings', vi: 'Nối tiêu đề với đoạn', file: null },
-  { id: 'features', n: 3, em: '👥', name: 'Matching Features', vi: 'Ai nói gì', file: null },
-  { id: 'tfng', n: 4, em: '⚖️', name: 'True / False / Not Given', vi: 'Đúng, sai hay không nói', file: null },
-  { id: 'matchinfo', n: 5, em: '🧩', name: 'Matching Information', vi: 'Thông tin nằm ở đoạn nào', file: 'match-ladder' },
-  { id: 'mcq', n: 6, em: '🔘', name: 'Multiple Choice (1 đáp án)', vi: 'Chọn 1 đáp án đúng', file: null },
-  { id: 'others', n: 7, em: '🧰', name: 'Các dạng còn lại', vi: 'Chọn 2 đáp án · nối nửa câu · trả lời ngắn', file: null },
-  { id: 'mock', n: 8, em: '🎓', name: 'Đề tổng hợp', vi: 'Trộn nhiều dạng, có hẹn giờ', file: null },
+  { id: 'headings', n: 2, em: '🏷️', name: 'Matching Headings', vi: 'Nối tiêu đề với đoạn', file: './data/reading/path/headings.json' },
+  { id: 'features', n: 3, em: '👥', name: 'Matching Features', vi: 'Ai nói gì', file: './data/reading/path/features.json' },
+  { id: 'tfng', n: 4, em: '⚖️', name: 'True / False / Not Given', vi: 'Đúng, sai hay không nói', file: './data/reading/path/tfng.json' },
+  { id: 'matchinfo', n: 5, em: '🧩', name: 'Matching Information', vi: 'Thông tin nằm ở đoạn nào', file: 'match-ladder', exam: './data/reading/path/matchinfo-exam.json' },
+  { id: 'mcq', n: 6, em: '🔘', name: 'Multiple Choice (1 đáp án)', vi: 'Chọn 1 đáp án đúng', file: './data/reading/path/mcq.json' },
+  { id: 'others', n: 7, em: '🧰', name: 'Các dạng còn lại', vi: 'Chọn 2 đáp án · nối nửa câu · trả lời ngắn', file: './data/reading/path/others.json' },
+  { id: 'mock', n: 8, em: '🎓', name: 'Đề tổng hợp', vi: 'Trộn nhiều dạng, có hẹn giờ', file: './data/reading/path/mock.json', mock: true },
 ];
 
 export const POS = {
@@ -73,11 +73,29 @@ export function checkTypeIn(item, input, step = {}) {
   return { ok: false, reason: 'wrong' };
 }
 
-/** Chấm 1 bước. `value`: chỉ số (choose), từ (tapWord), câu (tapSentence), chữ gõ (typeIn). */
+/**
+ * Chuẩn hoá 1 bước theo màn: `options` có thể là "@khoá" trỏ tới danh sách dùng chung của màn
+ * (vd "@headings", "@people", "@options"); `answer` có thể là chỉ số hoặc chính chữ của lựa chọn.
+ */
+export function resolveStep(step, round = {}) {
+  const st = { ...step };
+  if (typeof st.options === 'string' && st.options.startsWith('@')) st.options = round[st.options.slice(1)] || [];
+  const idx = (a) => (typeof a === 'number' ? a : (st.options || []).findIndex((o) => norm(o) === norm(a)));
+  if (st.answer != null && st.kind !== 'tapWord') st.answer = idx(st.answer);
+  if (Array.isArray(st.answers)) st.answers = st.answers.map(idx);
+  return st;
+}
+
+/**
+ * Chấm 1 bước. `value`: chỉ số (choose, eliminate, pickAll), từ (tapWord), câu (tapSentence), chữ gõ (typeIn).
+ * eliminate = gạch 1 lựa chọn sai (gạch nhầm đáp án đúng là sai); pickAll = chọn lần lượt mọi đáp án đúng.
+ */
 export function checkStep(step, item, value) {
   switch (step.kind) {
     case 'choose': return { ok: Number(value) === step.answer };
-    case 'tapWord': return { ok: isEvidenceWord({ keyPair: [null, item.answer] }, value) };
+    case 'eliminate': return { ok: Number(value) !== step.answer && Number(value) >= 0 };
+    case 'pickAll': return { ok: (step.answers || []).includes(Number(value)) };
+    case 'tapWord': return { ok: isEvidenceWord({ keyPair: [null, step.answer || item.answer] }, value) };
     case 'tapSentence': return { ok: isEvidenceSentence(item, value) };
     case 'typeIn': return checkTypeIn(item, value, step);
     default: return { ok: false, reason: 'unknown' };
@@ -164,5 +182,117 @@ export function validateGapStage(data) {
   const ex = data?.exam;
   if (!ex?.items?.length) errs.push('thiếu thi chặng');
   else ex.items.forEach((it, i) => checkItem(`exam#${i + 1}`, it, ex.paragraphs, 3));
+  return errs;
+}
+
+/* ---------------- Thi chặng nhiều dạng (Phase 29B+) ---------------- */
+
+/** Các phần của 1 đề: `exam.sections` nếu có, không thì cả đề là 1 phần (kiểu Gap Filling cũ). */
+export function examSections(exam) {
+  if (Array.isArray(exam?.sections) && exam.sections.length) return exam.sections;
+  return [{ instruction: exam?.instruction, notesTitle: exam?.notesTitle, items: exam?.items || [], maxWords: exam?.maxWords }];
+}
+
+/** Lựa chọn của 1 câu thi: riêng câu (MCQ) hoặc dùng chung cả phần (tiêu đề, người, TRUE/FALSE/NOT GIVEN). */
+export const examOptions = (it, sec) => it.options || sec.options || null;
+
+/** Kiểu câu thi: typeIn (gõ) · choose (chọn 1) · pickTwo (chọn 2, tính 2 điểm). */
+export function examKind(it, sec = {}) {
+  if (it.kind) return it.kind;
+  if (Array.isArray(it.answers)) return 'pickTwo';
+  return examOptions(it, sec) ? 'choose' : 'typeIn';
+}
+
+/** Số điểm (số câu đánh số) của 1 câu thi. */
+export const examMarks = (it, sec) => (examKind(it, sec) === 'pickTwo' ? it.answers.length : 1);
+
+/**
+ * Chấm 1 câu thi, trả mảng kết quả (1 phần tử mỗi điểm). Lựa chọn so bằng `key` (i, ii, A, TRUE…).
+ * pickTwo: mỗi đáp án đúng được chọn là 1 điểm; chọn quá số đáp án thì các điểm thừa bị trừ.
+ */
+export function gradeExamItem(it, sec, value) {
+  const kind = examKind(it, sec);
+  if (kind === 'typeIn') return [checkTypeIn(it, value, { maxWords: it.maxWords || sec.maxWords || 2, allowNumber: true })];
+  if (kind === 'choose') return [{ ok: !!value && norm(value) === norm(it.answer), reason: value ? 'wrong' : 'empty' }];
+  const got = (Array.isArray(value) ? value : []).map(norm);
+  const extra = Math.max(0, got.length - it.answers.length);
+  const hits = it.answers.map((a) => got.includes(norm(a)));
+  for (let i = hits.length - 1, n = extra; i >= 0 && n > 0; i--) if (hits[i]) { hits[i] = false; n--; }
+  return hits.map((ok) => ({ ok, reason: ok ? '' : got.length ? 'wrong' : 'empty' }));
+}
+
+/** Đếm câu sai theo dạng (trường `type` của mỗi phần) cho bảng "Dạng bạn hay sai" của đề tổng hợp. */
+export function weakTypes(sections, resultsBySection) {
+  const out = {};
+  sections.forEach((sec, i) => {
+    const t = sec.type || 'other';
+    const rs = (resultsBySection[i] || []).flat();
+    out[t] = out[t] || { wrong: 0, total: 0 };
+    out[t].total += rs.length;
+    out[t].wrong += rs.filter((r) => !r.ok).length;
+  });
+  return out;
+}
+
+/** Gộp thống kê dạng sai qua nhiều lần làm đề (thuần). */
+export function mergeWeak(a = {}, b = {}) {
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) out[k] = { wrong: (out[k]?.wrong || 0) + v.wrong, total: (out[k]?.total || 0) + v.total };
+  return out;
+}
+
+/** Kiểm tra dữ liệu 1 chặng bất kỳ (chặng 2–8): trả mảng lỗi (rỗng là hợp lệ). */
+export function validateStage(data) {
+  const errs = [];
+  const ids = new Set();
+  const sentsOf = (paras) => paras.flatMap((p) => splitSentences(p.text));
+  const base = (tag, it, paras) => {
+    if (it.evidence && !sentsOf(paras).some((s) => isEvidenceSentence(it, s))) errs.push(`${tag}: câu bằng chứng không nằm trọn 1 câu của bài`);
+    if (!it.explain) errs.push(`${tag}: thiếu lời giải`);
+    if (it.keyPair) {
+      if (it.keyPair.length !== 2) errs.push(`${tag}: keyPair cần 2 phần`);
+      else if (it.evidence && !norm(it.evidence).includes(norm(it.keyPair[1]))) errs.push(`${tag}: "${it.keyPair[1]}" không có trong câu bằng chứng`);
+    }
+  };
+  for (const lv of data?.levels || []) {
+    for (const r of lv.rounds || []) {
+      if (ids.has(r.id)) errs.push(`${r.id}: trùng id`);
+      ids.add(r.id);
+      if (!(r.items || []).length) errs.push(`${r.id}: không có câu hỏi`);
+      (r.items || []).forEach((it, i) => {
+        const tag = `${r.id}#${i + 1}`;
+        base(tag, it, r.paragraphs);
+        const steps = it.steps || [];
+        if (!steps.length) errs.push(`${tag}: thiếu bước`);
+        for (const raw of steps) {
+          const st = resolveStep(raw, r);
+          if (!['choose', 'eliminate', 'pickAll', 'tapWord', 'tapSentence', 'typeIn'].includes(st.kind)) errs.push(`${tag}: bước "${st.kind}" không có`);
+          if (['choose', 'eliminate', 'pickAll'].includes(st.kind)) {
+            if (!Array.isArray(st.options) || st.options.length < 2) errs.push(`${tag}: thiếu lựa chọn`);
+            else if (new Set(st.options.map(norm)).size !== st.options.length) errs.push(`${tag}: lựa chọn bị trùng`);
+          }
+          if (st.kind === 'choose' && !(st.answer >= 0)) errs.push(`${tag}: đáp án không có trong lựa chọn`);
+          if (st.kind === 'eliminate' && (!(st.answer >= 0) || !(st.count >= 1) || st.count > st.options.length - 1)) errs.push(`${tag}: bước loại trừ sai`);
+          if (st.kind === 'pickAll' && (!st.answers?.length || st.answers.some((a) => !(a >= 0)))) errs.push(`${tag}: đáp án chọn nhiều sai`);
+          if (st.kind === 'tapSentence' && !it.evidence) errs.push(`${tag}: chạm câu nhưng thiếu evidence`);
+          if (st.kind === 'typeIn' && !checkTypeIn(it, it.answer, st).ok) errs.push(`${tag}: đáp án tự gõ không qua luật số từ`);
+        }
+      });
+    }
+  }
+  const exams = data?.tests || (data?.exam ? [data.exam] : []);
+  if (!exams.length) errs.push('thiếu thi chặng');
+  exams.forEach((ex, k) => {
+    const paras = ex.paragraphs || [];
+    examSections(ex).forEach((sec, si) => (sec.items || []).forEach((it, i) => {
+      const tag = `exam${k + 1}.${si + 1}#${i + 1}`;
+      base(tag, it, paras);
+      const kind = examKind(it, sec);
+      const keys = (examOptions(it, sec) || []).map((o) => norm(o.key));
+      if (kind === 'choose' && !keys.includes(norm(it.answer))) errs.push(`${tag}: đáp án "${it.answer}" không có trong lựa chọn`);
+      if (kind === 'pickTwo' && it.answers.some((a) => !keys.includes(norm(a)))) errs.push(`${tag}: đáp án chọn 2 không có trong lựa chọn`);
+      if (kind === 'typeIn' && !checkTypeIn(it, it.answer, { maxWords: it.maxWords || sec.maxWords || 2 }).ok) errs.push(`${tag}: đáp án tự gõ không qua luật số từ`);
+    }));
+  });
   return errs;
 }

@@ -424,6 +424,11 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - **Thưởng** chỉ khi xong cả màn (như 4.49) hoặc khi nộp bài thi: lần đầu đạt `10 + 10×tỉ lệ` EXP Đọc và vàng; thi lại hay chưa đạt `3 + 3×tỉ lệ` EXP, `2 + 2×tỉ lệ` vàng. Bỏ dở không cộng gì. Tiến độ `meta.readPath = { done: { [roundId]: { stars, max, plays, at } }, passed: { [chặng]: { score, total, at } }, exams: { [chặng]: { best, total, plays, at } } }`.
 - **Nội dung**: tự viết A2–B1, không chép đề có bản quyền.
 
+### 4.51 📖 Chặng 2 Matching Headings + bộ máy nhiều dạng (v2.4.0)
+- **Bộ máy bước chung** (`js/rp-core.js`): `resolveStep` cho phép `options: "@khoá"` lấy danh sách dùng chung của màn (vd `@headings`) và `answer` ghi bằng chỉ số hay chính chữ. Kiểu bước: `choose` · `eliminate` (gạch `count` lựa chọn sai, gạch nhầm đáp án đúng là sai) · `pickAll` (chọn lần lượt đủ các đáp án đúng) · `tapWord` · `tapSentence` · `typeIn`. Bước `choose` có thể kèm `why: { chỉ số: lý do }` để nói vì sao lựa chọn đó là bẫy. Màn `unique: true` làm mờ lựa chọn đã là đáp án của câu khác.
+- **Thi chặng nhiều phần**: `exam.sections[]` mỗi phần có `instruction`, danh sách `options [{key,text}]` dùng chung (hiện thành hộp danh sách + ô thả xuống) hoặc `options` riêng từng câu (nút chọn), câu `answers[]` là chọn 2 (tính 2 điểm, chọn thừa bị trừ). `gradeExamItem` chấm theo `key`; `validateStage` kiểm mọi chặng.
+- **Chặng 2 Matching Headings** (`data/reading/path/headings.json`): Nấc 1 *Câu chủ đề* (chạm câu nêu ý chính của từng đoạn: đầu, cuối, sau However/But/In fact) · Nấc 2 *Một đoạn, ba tiêu đề* (chạm câu chủ đề rồi chọn 1 trong 3: đúng, quá hẹp, lạc đề) · Nấc 3 *Bốn đoạn, sáu tiêu đề* (2 tiêu đề thừa, mỗi tiêu đề dùng 1 lần). 🎓 Thi chặng: 5 đoạn, 7 tiêu đề, đạt từ 3/5.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

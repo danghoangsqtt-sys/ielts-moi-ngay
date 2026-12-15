@@ -174,7 +174,8 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - **29A (v2.3.0)**: trang 📖 Đọc từ gốc + Chặng 1 Gap Filling. **29B–29G**: mỗi phase một chặng. **29H (v3.0.0)**: đề tổng hợp hẹn giờ 20 phút.
 - Phase 28B/28C cũ gộp vào 29E (Matching Information nấc 4–5) và 29H.
 - ✅ 29A xong ở v2.3.0 (`ielts-v161`): bản đồ 8 chặng, 18 màn Gap Filling + thi chặng, thẻ 🧩 chuyển vào chặng 5.
-- [ ] 29B (v2.4.0): Chặng 2 Matching Headings.
+- ✅ 29B xong ở v2.4.0 (`ielts-v162`): bộ máy bước chung cho mọi dạng (chọn từ danh sách dùng chung, loại trừ, chọn nhiều, thi chặng nhiều dạng) + 18 màn Matching Headings + thi chặng 5 đoạn 7 tiêu đề; `tests/read-path-stages.mjs`.
+- [ ] 29C (v2.5.0): Chặng 3 Matching Features.
 
 ## Rủi ro
 | Rủi ro | Cách giảm |
