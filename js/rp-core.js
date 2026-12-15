@@ -134,8 +134,8 @@ export function applyExam(prog, stageId, score, now = Date.now()) {
  * Trạng thái 8 chặng cho bản đồ. `rounds[stageId]` = mảng id màn của chặng (đã tải); `done` gộp
  * tiến độ readPath + matchLadder. Chặng "tiếp theo" = chặng có dữ liệu đầu tiên chưa đạt thi chặng.
  */
-export function stageStatus(rounds, done = {}, passed = {}) {
-  const list = STAGES.map((s) => {
+export function stageStatus(rounds, done = {}, passed = {}, stages = STAGES) {
+  const list = stages.map((s) => {
     const ids = rounds[s.id] || [];
     const has = !!s.file && ids.length > 0;
     return { ...s, has, total: ids.length, done: ids.filter((id) => done[id]).length, passed: !!passed[s.id] };

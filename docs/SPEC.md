@@ -454,6 +454,11 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Dữ liệu `data/reading/path/mock.json` = `{ id: 'mock', intro, tests: [3 × { id, title, minutes: 20, paragraphs, sections }] }`. Mỗi phần có `type` = id chặng (gap · headings · features · tfng · matchinfo · mcq · others) để thống kê; mỗi đề 13 điểm, ít nhất 3 dạng.
 - Trang chặng 8 liệt kê 3 đề (điểm cao nhất, số lần làm). Khi làm: đồng hồ đếm ngược (đỏ khi còn dưới 2 phút), hết giờ tự nộp; rời giữa chừng phải xác nhận. Nộp xong: `meta.readPath.exams[mock-N]` lưu điểm cao nhất, `meta.readPath.weak[type]` cộng dồn số câu sai/tổng, đạt từ 8/13 ghi `passed.mock`. Thưởng qua `ctx.onComplete` như thi chặng.
 
+### 4.58 🎧 Nghe từ gốc + Chặng 1 Numbers & Spelling (v3.1.0)
+- Lối vào `#lpEntry` ở Luyện tập › Nghe mở `viewListenPath` (`js/listen-path.js`); logic thuần ở `js/lp-core.js` (`LP_STAGES` 7 chặng: numbers · form · mcq · matching · map · notes · mock), dùng lại cách chấm của `rp-core.js`. Tiến độ ở `meta.listenPath = {done, passed, exams, weak}` (cùng dạng `readPath`, khoá mới nên không cần migration).
+- Dữ liệu `data/listening/path/<id>.json`: mỗi màn có `lines: [{who, g: f|m, text, say?}]`. `say` là câu cho máy đọc (ví dụ đánh vần “K, O, W”), phải có cùng số câu với `text`. Mỗi nấc có `transcript`: `show` (luôn hiện lời), `after` (ẩn, hiện ở bước chạm câu), `real` (ẩn tới khi xong). Xem lời trước khi trả lời mất ★3 câu đó.
+- Thi chặng: `exam = {title, plays, scene, lines, sections}` hoặc `parts: [...]`; mỗi phần nghe tối đa `plays` lần (mặc định 2, thi thử 1), dừng giữa chừng mất lượt. Không hẹn giờ. Nộp xong hiện lời bài để nghe lại từng câu. Thưởng chỉ qua `ctx.onComplete` (xong màn, nộp bài) → `award('lis', …)`.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

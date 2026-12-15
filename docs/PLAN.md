@@ -181,7 +181,22 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - ✅ 29F xong ở v2.8.0 (`ielts-v166`): 18 màn Multiple Choice (gạch 2 lựa chọn sai rồi chọn → bẫy chép chữ có lời giải thích → kiểu IELTS A–D có câu ý chính) + thi chặng 5 câu.
 - ✅ 29G xong ở v2.9.0 (`ielts-v167`): 18 màn: Chọn TWO (chọn đủ 2 đáp án rồi chạm câu) → Ghép đuôi câu (danh sách đuôi dùng chung, có đuôi thừa, bẫy ngữ pháp) → Trả lời ngắn (chạm câu rồi gõ ≤ 3 từ). Thi chặng 3 phần, 8 điểm.
 - ✅ 29H xong ở v3.0.0 (`ielts-v168`): 3 đề tổng hợp tự soạn (13 câu, 20 phút, 4 dạng mỗi đề), bảng “Dạng bạn hay sai” cộng dồn, bấm để quay về chặng. Hoàn tất Phase 29: 8 chặng Reading.
-- [ ] Phase 29 xong: 8 chặng Đọc từ gốc đủ nội dung. Việc sau: người học chơi thử, góp ý độ khó; cân nhắc thêm đề thi thử.
+- ✅ Phase 29 xong (8 chặng Đọc từ gốc), đã lên main 2026-12-15 (`46044c1`).
+
+## v3.1 → v3.7 · 🎧 Nghe từ gốc: lộ trình Listening theo dạng (Phase 30A–30G)
+- Người học yêu cầu 2026-12-15: sau 8 chặng Reading, làm tiếp các dạng bài Listening. Dùng chung lõi chấm `js/rp-core.js` (bước choose · eliminate · pickAll · tapSentence · typeIn, thi chặng nhiều phần) và cách thưởng của Đọc từ gốc; tiến độ riêng `meta.listenPath`.
+- Âm thanh: giọng đọc của app (`speakDialog` trong `js/speech.js`, mỗi người nói 1 giọng nam/nữ), không dùng file nghe có bản quyền. Dòng thoại có thể có `say` (cách đọc) khác `text` (chữ hiện), để đọc số điện thoại, đánh vần tên đúng như đề thật.
+- Mỗi chặng 3 nấc × 4 màn tự soạn (hội thoại / độc thoại ngắn 50–110 từ, 3 câu mỗi màn) + 🎓 thi chặng (nghe tối đa 2 lần). Nấc 1 **nghe có lời** (lời bài hiện sẵn để làm quen), nấc 2 **lời ẩn**, trả lời xong mở lời và chạm câu chứa đáp án, nấc 3 **như đề thật** (lời chỉ hiện sau khi làm). Gợi ý = nghe lại đúng câu chứa đáp án (mất ★3).
+- Thứ tự chặng: 1 Số & đánh vần → 2 Form Completion → 3 Multiple Choice (bẫy đổi ý) → 4 Matching → 5 Map / Plan Labelling (sơ đồ vẽ bằng SVG) → 6 Note & Sentence Completion + Short answer → 7 Thi thử (4 phần, mỗi phần chỉ nghe 1 lần).
+- **30A (v3.1.0)**: trang 🎧 Nghe từ gốc + bộ máy nghe + Chặng 1. **30B–30F**: mỗi phase một chặng. **30G (v3.7.0)**: 3 đề thi thử.
+- ✅ 30A xong ở v3.1.0 (`ielts-v169`): lộ trình 🎧 Nghe từ gốc (7 chặng, chỉ chặng 1 mở), máy đọc hội thoại 2 giọng, 3 chế độ lời bài (hiện / hiện sau khi trả lời / ẩn như đề thật), Chặng 1 Numbers & Spelling 12 màn + thi chặng (nghe tối đa 2 lần).
+- ✅ v3.1.1 (`ielts-v170`): sửa tràn bố cục trên điện thoại (lưới màn `.ml-rounds` dùng `minmax(0,1fr)`, tên màn tối đa 2 dòng; nút Hướng dẫn/Cài đặt chỉ còn biểu tượng khi ≤480px).
+- [ ] 30B (v3.2.0): Chặng 2 Form Completion.
+- [ ] 30C (v3.3.0): Chặng 3 Multiple Choice.
+- [ ] 30D (v3.4.0): Chặng 4 Matching.
+- [ ] 30E (v3.5.0): Chặng 5 Map / Plan Labelling.
+- [ ] 30F (v3.6.0): Chặng 6 Note & Sentence Completion.
+- [ ] 30G (v3.7.0): Chặng 7 Thi thử Listening.
 
 ## Rủi ro
 | Rủi ro | Cách giảm |

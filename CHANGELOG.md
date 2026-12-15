@@ -2,6 +2,18 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.1.1 · 2026-12-15
+
+- 🩹 Sửa bố cục trên điện thoại: danh sách màn ở các trang chặng (Đọc từ gốc, Matching từ gốc, Nghe từ gốc) chia 2 cột đều, tên dài xuống dòng thay vì đẩy cột phải ra ngoài màn hình; hàng nút Từ điển · Hướng dẫn · Cài đặt không còn tràn mép phải (2 nút sau chỉ còn biểu tượng khi màn hẹp).
+- `ielts-v170`.
+
+## 3.1.0 · 2026-12-15
+
+- 🎧 **Nghe từ gốc** (Luyện tập › Nghe): lộ trình 7 chặng theo dạng câu hỏi IELTS Listening, giống Đọc từ gốc. Máy đọc hội thoại bằng 2 giọng nam/nữ, có nút 🐢 đọc chậm.
+- Mỗi chặng 3 nấc lời bài: 👀 nghe có lời → 🙈 trả lời rồi mở lời, chạm câu chứa đáp án → 🎧 chỉ nghe như đề thật. Gợi ý = nghe lại câu chứa đáp án (mất ★3).
+- **Chặng 1 Numbers & Spelling**: 12 màn tự soạn (giá tiền, giờ, ngày, số điện thoại, mã bưu điện, tên đánh vần, bẫy 13/30 và người nói sửa lại số) + thi chặng dạng điền form, nghe tối đa 2 lần.
+- `ielts-v169`.
+
 ## 3.0.0 · 2026-12-15
 
 - 📖 Đọc từ gốc · **Chặng 8 Thi thử Reading**: 3 đề tổng hợp tự soạn, mỗi đề 1 bài đọc + 13 câu trộn 4 dạng (Headings, T/F/NG, Multiple Choice, Matching Information, Features, Choose TWO, Sentence endings, Note completion), hẹn giờ 20 phút, tự nộp khi hết giờ.
