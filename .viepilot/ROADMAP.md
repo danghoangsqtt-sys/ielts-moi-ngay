@@ -390,7 +390,7 @@
 **Goal**: Đưa sân đấu 2.5D hiệu ứng 5 nguyên tố rực rỡ vào cả PvP 2 người WebRTC (mở từ Cổng Đấu Trường trong Thảo Nguyên), bổ sung Trạm Hồi Phục & nhiệm vụ hàng ngày trong Thảo Nguyên.
 **Estimated Tasks**: 4 · **Dependencies**: Phase 27B (`v1.79.0`)
 
-### Phase 28A: 🧩 Matching từ gốc: Tra từ chạm-là-hiện + Nấc 1–3 (`v2.2.0` · `ielts-v160`)
+### Phase 28A: 🧩 Matching từ gốc: Tra từ chạm-là-hiện + Nấc 1–3 (`v2.2.0` · `ielts-v160`) ✅ Done
 **Goal**: Giúp người học band 2.0 làm quen dạng Reading **Matching Information** qua game "Thám tử tìm manh mối" (chọn đoạn rồi gạch chân câu bằng chứng, tối đa 3★ mỗi manh mối). Kèm thành phần **chạm vào từ để tra nghĩa** ngay trong bài đọc.
 **Estimated Tasks**: 5 · **Dependencies**: `v2.1.2` (`ielts-v159`)
 **Source**: `docs/brainstorm/session-2026-12-15-matching-info-ladder.md` (D1–D6 + quy luật rút từ 2 đề youpass, chỉ dùng số liệu)
@@ -410,6 +410,18 @@
 ### Phase 28C: Nấc 6 "Cầu nối" + Hẹn giờ + Thống kê bẫy (`v2.4.0`)
 **Goal**: 6 đoạn × 100 từ, 7–8 manh mối, hẹn giờ 12 phút giống đề thật; thống kê loại manh mối hay sai để gợi ý ôn.
 **Estimated Tasks**: 3 · **Dependencies**: Phase 28B
+
+### Phase 29: Lộ trình Reading theo từng dạng câu hỏi: học xong là làm được đề (`v2.5.0+`)
+**Goal**: Mỗi dạng câu hỏi Reading có một lộ trình game từ gốc giống Matching từ gốc (nấc dễ → đề thật), dùng chung lõi `js/match-core.js` (tách câu, tách từ, chấm sao, thưởng chỉ khi xong màn) và tra từ chạm-là-hiện. Người học đi lần lượt các dạng theo thứ tự người học yêu cầu (2026-12-15):
+1. Gap Filling (Sentence / Note / Summary completion)
+2. Matching Headings
+3. Matching Features
+4. True / False / Not Given
+5. Matching Information (đã có nấc 1–3 ở Phase 28A; nấc 4–6 ở 28B–28C)
+6. Multiple Choice (One Answer)
+7. Các dạng còn lại: Multiple Choice (Many Answers), Yes / No / Not Given, Short-answer, Diagram labelling
+**Ghi chú**: Mỗi dạng là 1 phase con (29A, 29B…), 3–5 nấc × 6 màn tự soạn; trang `Đọc` có "Bản đồ dạng bài" xếp đúng thứ tự trên, dạng sau gắn nhãn "Nên làm trước". Cuối lộ trình có "Đề tổng hợp" trộn các dạng như 1 passage thật. Cần brainstorm chi tiết từng dạng trước khi crystallize.
+**Dependencies**: Phase 28A (lõi + tra từ)
 
 ---
 

@@ -31,6 +31,7 @@ import { viewPath, pathFeed, pathNext, pathSummary, curIndex, curTopic, addTopic
 import { textPack, packNext, withProgress, dialogLines, packTestBank, PACK_NAME, Q_TYPE } from './js/reading.js';
 import { viewBuild, resetBuild } from './js/write-build.js';
 import { viewLadder, resetLadder } from './js/write-ladder.js';
+import { viewMatchLadder, resetMatchLadder } from './js/match-ladder.js';
 import { viewT1Path, resetT1Path } from './js/write-t1path.js';
 import { viewDaily, resetDaily } from './js/write-daily.js';
 import { qualityReportHTML, openGeminiGrader, openGeminiSpeaking } from './js/write-check.js';
@@ -1362,11 +1363,28 @@ async function viewPractice(el) {
     const ch = el.querySelector('.chip.on'); ch?.scrollIntoView({ inline: 'center', block: 'nearest' });
     return sub($('#pz'));
   }
-  el.innerHTML = `${chips}${packHTML}${packHTML && list.length ? '<div class="section">📥 Bài của bạn</div>' : ''}
+  if (kind === 'reading' && state.mlOpen) { // 🧩 Matching từ gốc (js/match-ladder.js · Phase 28A)
+    el.innerHTML = chips + '<div id="mlx"></div>';
+    el.querySelectorAll('[data-k]').forEach((b) => b.onclick = async () => { state.mlOpen = false; resetMatchLadder(); await setMeta('practiceKind', b.dataset.k); viewPractice(el); });
+    return viewMatchLadder($('#mlx'), {
+      onBack: () => { state.mlOpen = false; resetMatchLadder(); viewPractice(el); },
+      // Chỉ gọi khi người học làm xong cả màn. Lần đầu thưởng đủ, làm lại thưởng nhỏ.
+      onComplete: async ({ round, exp, gold }) => {
+        await bump('reading');
+        await tally('games');
+        await earn(gold);
+        await award('rea', exp, `Matching từ gốc: ${round.title}`);
+        return `+${gold} 🪙 · +${exp} EXP Đọc`;
+      },
+    });
+  }
+  const mlCard = kind !== 'reading' ? '' : `<button class="ml-entry" id="mlEntry"><span class="ml-entry-em">🧩</span><span class="grow"><b>Matching từ gốc</b><span class="muted small">Game thám tử làm quen dạng Matching Information · có tra từ khi đọc</span></span><span class="muted">›</span></button>`;
+  el.innerHTML = `${chips}${mlCard}${packHTML}${packHTML && list.length ? '<div class="section">📥 Bài của bạn</div>' : ''}
   ${list.length ? '<div class="list" style="border-top:0">' + list.map(row).join('') + '</div>'
       : packHTML ? '' : `<div class="callout"><div class="ci">📭</div><div class="grow small">Chưa có bài ${kind === 'reading' ? 'đọc' : 'nghe'}. Gửi ảnh bài học cho Claude để nhận bài nhập vào đây.</div></div>`}
   ${kind === 'listening' ? '<p class="muted small" style="margin-top:14px">Bài nghe dùng giọng đọc có sẵn trên máy (giọng Anh). Nếu bài có đường link âm thanh thật, app sẽ phát âm thanh đó.</p>' : ''}`;
   el.querySelectorAll('[data-k]').forEach((b) => b.onclick = async () => { await setMeta('practiceKind', b.dataset.k); viewPractice(el); });
+  $('#mlEntry') && ($('#mlEntry').onclick = () => { haptic(8); state.mlOpen = true; viewPractice(el); });
   el.querySelectorAll('[data-open]').forEach((b) => b.onclick = () => go('practice', b.dataset.open, b.dataset.title));
 }
 function answerIndex(q) { if (typeof q.answer === 'number') return q.answer; if (q.options) { const i = q.options.findIndex((o) => norm(o) === norm(q.answer)); if (i >= 0) return i; const L = String(q.answer).trim().toUpperCase(); if (/^[A-H]$/.test(L)) return L.charCodeAt(0) - 65; } return -1; }

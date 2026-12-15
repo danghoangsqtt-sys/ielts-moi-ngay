@@ -15,9 +15,9 @@
     "docs/brainstorm/session-2026-12-15-matching-info-ladder.md"
   ],
   "current_phase": "28a-matching-tu-goc",
-  "current_task": "28A.1",
-  "status": "phase_28a_ready",
-  "next_action": "Chay /vp-auto cho Phase 28A (tap-lookup + Matching Nac 1-3, v2.2.0 / ielts-v160). Khong day main khi chua hoi nguoi hoc.",
+  "current_task": "done",
+  "status": "v2.2.0_ready",
+  "next_action": "Phase 28A xong (v2.2.0 / ielts-v160). Cho nguoi hoc thu, hoi truoc khi day main. Tiep: Phase 28B hoac brainstorm Phase 29 (lo trinh 7 dang Reading, bat dau Gap Filling).",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",

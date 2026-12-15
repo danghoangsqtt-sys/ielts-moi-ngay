@@ -164,6 +164,10 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - **28A (v2.2.0)**: tra từ chạm-là-hiện (`js/tap-lookup.js`) + game Thám tử Matching Information nấc 1–3 (18 màn tự soạn) trong mục Đọc.
 - **28B (v2.3.0)**: nấc 4–5 (12 màn, bẫy "nhắc lướt"); bật tra từ cho mọi bài đọc.
 - **28C (v2.4.0)**: nấc 6 "Cầu nối" có hẹn giờ 12 phút + thống kê loại manh mối hay sai.
+- ✅ 28A xong ở v2.2.0 (`ielts-v160`).
+
+## Phase 29 · Lộ trình Reading theo từng dạng câu hỏi (cần brainstorm)
+- Thứ tự người học chọn: Gap Filling → Matching Headings → Matching Features → True/False/Not Given → Matching Information → Multiple Choice (One Answer) → các dạng còn lại. Mỗi dạng một lộ trình game từ gốc, dùng chung lõi `js/match-core.js` và tra từ chạm-là-hiện; cuối cùng là đề tổng hợp nhiều dạng.
 
 ## Rủi ro
 | Rủi ro | Cách giảm |

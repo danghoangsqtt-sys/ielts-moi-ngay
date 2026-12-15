@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "title": "Matching từ gốc",
+  "subtitle": "Làm quen dạng Matching Information từng bước: từ khóa → câu bằng chứng → chọn đoạn",
+  "levels": [
+    {
+      "level": 1,
+      "em": "🔎",
+      "name": "Săn từ khóa",
+      "goal": "Tìm từ trong câu có cùng nghĩa với từ khóa của manh mối.",
+      "tip": "Đề IELTS gần như không bao giờ lặp lại y nguyên từ trong câu hỏi. Họ dùng từ đồng nghĩa: cheap → low-cost, concentrate → focus.",
+      "rounds": [
+        {
+          "id": "m1-01",
+          "title": "School breakfast",
+          "paragraphs": [{ "letter": "A", "text": "Many students skip breakfast because they get up late. A simple meal in the morning helps them focus in class. Some schools now offer low-cost breakfast to every child." }],
+          "clues": [
+            { "text": "Students often wake up too late.", "type": "reason", "answer": "A", "evidence": "Many students skip breakfast because they get up late.", "keyPair": ["wake up", "get up"], "explain": "“wake up” (thức dậy) được nói lại thành “get up”." },
+            { "text": "A morning meal helps students concentrate.", "type": "benefit", "answer": "A", "evidence": "A simple meal in the morning helps them focus in class.", "keyPair": ["concentrate", "focus"], "explain": "“concentrate” và “focus” đều là tập trung." },
+            { "text": "Some schools sell cheap breakfast.", "type": "description", "answer": "A", "evidence": "Some schools now offer low-cost breakfast to every child.", "keyPair": ["cheap", "low-cost"], "explain": "“cheap” (rẻ) = “low-cost” (chi phí thấp)." }
+          ]
+        },
+        {
+          "id": "m1-02",
+          "title": "City bikes",
+          "paragraphs": [{ "letter": "A", "text": "Riding a bike to work is becoming popular in many cities. It is a quick way to avoid heavy traffic. Bikes also do not pollute the air like cars." }],
+          "clues": [
+            { "text": "Cycling to work is more common now.", "type": "description", "answer": "A", "evidence": "Riding a bike to work is becoming popular in many cities.", "keyPair": ["more common", "popular"], "explain": "“more common” (phổ biến hơn) ≈ “becoming popular”. Để ý thêm: “cycling” = “riding a bike”." },
+            { "text": "Bikes help people escape busy roads.", "type": "benefit", "answer": "A", "evidence": "It is a quick way to avoid heavy traffic.", "keyPair": ["busy roads", "heavy traffic"], "explain": "“busy roads” (đường đông) = “heavy traffic” (giao thông đông đúc); “escape” ≈ “avoid”." },
+            { "text": "Bikes do not make the air dirty.", "type": "benefit", "answer": "A", "evidence": "Bikes also do not pollute the air like cars.", "keyPair": ["make the air dirty", "pollute"], "explain": "“make the air dirty” được gói gọn thành một động từ: “pollute” (gây ô nhiễm)." }
+          ]
+        },
+        {
+          "id": "m1-03",
+          "title": "Reading at night",
+          "paragraphs": [{ "letter": "A", "text": "Reading before bed can help you fall asleep faster. However, bright screens may keep your brain awake. Experts suggest choosing a paper book instead." }],
+          "clues": [
+            { "text": "Reading can help you sleep more quickly.", "type": "benefit", "answer": "A", "evidence": "Reading before bed can help you fall asleep faster.", "keyPair": ["more quickly", "faster"], "explain": "“more quickly” = “faster” (nhanh hơn); “sleep” ≈ “fall asleep”." },
+            { "text": "Screens can stop your mind from resting.", "type": "problem", "answer": "A", "evidence": "However, bright screens may keep your brain awake.", "keyPair": ["mind", "brain"], "explain": "“mind” (tâm trí) ≈ “brain” (bộ não). “stop… from resting” ≈ “keep… awake”." },
+            { "text": "Specialists recommend paper books.", "type": "method", "answer": "A", "evidence": "Experts suggest choosing a paper book instead.", "keyPair": ["recommend", "suggest"], "explain": "“recommend” = “suggest” (khuyên). Để ý thêm: “specialists” = “experts”." }
+          ]
+        },
+        {
+          "id": "m1-04",
+          "title": "Village market",
+          "paragraphs": [{ "letter": "A", "text": "The old market opens early every Sunday. Local farmers bring fresh vegetables from their fields. Prices are usually lower than in big supermarkets." }],
+          "clues": [
+            { "text": "The market starts in the morning on Sundays.", "type": "description", "answer": "A", "evidence": "The old market opens early every Sunday.", "keyPair": ["starts", "opens"], "explain": "“starts” (bắt đầu) ≈ “opens” (mở cửa); “in the morning” ≈ “early”." },
+            { "text": "Farmers from the area sell their products.", "type": "description", "answer": "A", "evidence": "Local farmers bring fresh vegetables from their fields.", "keyPair": ["from the area", "Local"], "explain": "“from the area” (ở vùng này) = “local” (địa phương)." },
+            { "text": "Things cost less than in large shops.", "type": "comparison", "answer": "A", "evidence": "Prices are usually lower than in big supermarkets.", "keyPair": ["large shops", "big supermarkets"], "explain": "“large shops” = “big supermarkets”; “cost less” = “prices are lower”." }
+          ]
+        },
+        {
+          "id": "m1-05",
+          "title": "Learning online",
+          "paragraphs": [{ "letter": "A", "text": "Online courses let people study at any time. Learners can watch lessons again if they do not understand. But studying alone can be difficult without a teacher." }],
+          "clues": [
+            { "text": "People can learn whenever they want.", "type": "benefit", "answer": "A", "evidence": "Online courses let people study at any time.", "keyPair": ["whenever they want", "at any time"], "explain": "“whenever they want” (bất cứ khi nào muốn) = “at any time”." },
+            { "text": "Students can replay lessons.", "type": "benefit", "answer": "A", "evidence": "Learners can watch lessons again if they do not understand.", "keyPair": ["replay", "watch lessons again"], "explain": "“replay” (phát lại) được viết thành cụm “watch… again”." },
+            { "text": "Studying by yourself may be hard.", "type": "problem", "answer": "A", "evidence": "But studying alone can be difficult without a teacher.", "keyPair": ["hard", "difficult"], "explain": "“hard” = “difficult” (khó). Để ý thêm: “by yourself” = “alone”." }
+          ]
+        },
+        {
+          "id": "m1-06",
+          "title": "Drinking water",
+          "paragraphs": [{ "letter": "A", "text": "Our bodies need water to work well. Doctors say adults should drink about two litres a day. In hot weather, we lose more water through sweat." }],
+          "clues": [
+            { "text": "The body requires water.", "type": "description", "answer": "A", "evidence": "Our bodies need water to work well.", "keyPair": ["requires", "need"], "explain": "“requires” (đòi hỏi) = “need” (cần)." },
+            { "text": "Doctors advise grown-ups to drink two litres daily.", "type": "method", "answer": "A", "evidence": "Doctors say adults should drink about two litres a day.", "keyPair": ["grown-ups", "adults"], "explain": "“grown-ups” = “adults” (người lớn); “daily” = “a day”." },
+            { "text": "We lose more water when it is very warm.", "type": "description", "answer": "A", "evidence": "In hot weather, we lose more water through sweat.", "keyPair": ["very warm", "hot"], "explain": "“very warm” = “hot” (nóng)." }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "em": "🧾",
+      "name": "Câu bằng chứng",
+      "goal": "Đoán loại thông tin manh mối cần, rồi chạm vào câu chứa thông tin đó.",
+      "tip": "Câu hỏi Matching Information luôn mở đầu bằng loại thông tin: “a reason…”, “an example of…”, “a comparison…”. Biết loại thông tin thì biết phải tìm câu kiểu gì: lý do hay có because / so / wanted to…, ví dụ hay có such as / like / danh sách.",
+      "rounds": [
+        {
+          "id": "m2-01",
+          "title": "The school garden",
+          "paragraphs": [{ "letter": "A", "text": "Last year, our school started a small vegetable garden. Students grow tomatoes, beans and carrots there. The teachers wanted children to understand where food comes from. Now many pupils eat more vegetables at lunch." }],
+          "clues": [
+            { "text": "the reason why the garden was created", "type": "reason", "answer": "A", "evidence": "The teachers wanted children to understand where food comes from.", "keyPair": ["the reason why", "wanted children to understand"], "explain": "“the reason why” → tìm câu nói mục đích hay lý do. “wanted… to understand” cho biết vì sao trường lập vườn." },
+            { "text": "a positive result of the garden", "type": "benefit", "answer": "A", "evidence": "Now many pupils eat more vegetables at lunch.", "keyPair": ["positive result", "eat more vegetables"], "explain": "“a positive result” → tìm kết quả tốt. “Now… eat more vegetables” là điều tốt xảy ra sau khi có vườn." }
+          ]
+        },
+        {
+          "id": "m2-02",
+          "title": "Public libraries",
+          "paragraphs": [{ "letter": "A", "text": "Public libraries are no longer just places to borrow books. Many now offer free internet, language classes and study rooms. Unlike bookshops, libraries do not ask visitors to pay. This makes them important for families with little money." }],
+          "clues": [
+            { "text": "examples of services libraries provide", "type": "example", "answer": "A", "evidence": "Many now offer free internet, language classes and study rooms.", "keyPair": ["services", "free internet, language classes and study rooms"], "explain": "“examples of” → tìm danh sách. Câu này liệt kê 3 dịch vụ cách nhau bằng dấu phẩy và “and”." },
+            { "text": "a comparison between libraries and shops that sell books", "type": "comparison", "answer": "A", "evidence": "Unlike bookshops, libraries do not ask visitors to pay.", "keyPair": ["shops that sell books", "bookshops"], "explain": "“a comparison” → tìm từ so sánh như “unlike”, “than”, “while”. “shops that sell books” = “bookshops”." }
+          ]
+        },
+        {
+          "id": "m2-03",
+          "title": "Electric scooters",
+          "paragraphs": [{ "letter": "A", "text": "An electric scooter is a small vehicle that runs on a battery. People use them for short trips around the city. However, some riders go too fast on the pavement. As a result, several cities have introduced new safety rules." }],
+          "clues": [
+            { "text": "a definition of an electric scooter", "type": "definition", "answer": "A", "evidence": "An electric scooter is a small vehicle that runs on a battery.", "keyPair": ["definition", "is a small vehicle that"], "explain": "“a definition” → tìm mẫu “X is a… that…” hoặc “X means…”." },
+            { "text": "a problem caused by some users", "type": "problem", "answer": "A", "evidence": "However, some riders go too fast on the pavement.", "keyPair": ["users", "riders"], "explain": "“a problem” → để ý “However” báo hiệu điều không tốt. “users” ≈ “riders” (người lái)." }
+          ]
+        },
+        {
+          "id": "m2-04",
+          "title": "Morning exercise",
+          "paragraphs": [{ "letter": "A", "text": "Doing exercise in the morning has several benefits. It gives you more energy for the rest of the day. It can also improve your mood before work or school. The easiest way to start is a ten-minute walk after breakfast." }],
+          "clues": [
+            { "text": "a positive effect on how people feel", "type": "benefit", "answer": "A", "evidence": "It can also improve your mood before work or school.", "keyPair": ["how people feel", "mood"], "explain": "“how people feel” (cảm giác của người ta) = “mood” (tâm trạng). Câu 2 nói về năng lượng, không phải cảm xúc: đây là bẫy." },
+            { "text": "a simple method for beginners", "type": "method", "answer": "A", "evidence": "The easiest way to start is a ten-minute walk after breakfast.", "keyPair": ["simple", "easiest way"], "explain": "“a simple method” → “the easiest way” (cách dễ nhất); “beginners” ≈ “to start”." }
+          ]
+        },
+        {
+          "id": "m2-05",
+          "title": "A new bridge",
+          "paragraphs": [{ "letter": "A", "text": "The town council has a plan to build a new bridge across the river. Its main aim is to reduce the time people spend travelling to the city centre. The bridge will be 300 metres long and have a path for cyclists. Work is expected to finish in 2028." }],
+          "clues": [
+            { "text": "the purpose of the project", "type": "goal", "answer": "A", "evidence": "Its main aim is to reduce the time people spend travelling to the city centre.", "keyPair": ["purpose", "main aim"], "explain": "“purpose” (mục đích) = “aim”. Câu 1 chỉ nói có kế hoạch, chưa nói để làm gì." },
+            { "text": "a description of the bridge's size and features", "type": "description", "answer": "A", "evidence": "The bridge will be 300 metres long and have a path for cyclists.", "keyPair": ["size", "300 metres long"], "explain": "“size” → tìm con số đo (300 metres long); “features” → đặc điểm (a path for cyclists)." }
+          ]
+        },
+        {
+          "id": "m2-06",
+          "title": "Plastic bags",
+          "paragraphs": [{ "letter": "A", "text": "Plastic bags are cheap and light, so shops gave them away for many years. Sadly, they take hundreds of years to break down. Many bags end up in the sea, where they harm fish and birds. Some countries now charge customers for each bag." }],
+          "clues": [
+            { "text": "a reason why shops used plastic bags", "type": "reason", "answer": "A", "evidence": "Plastic bags are cheap and light, so shops gave them away for many years.", "keyPair": ["reason", "cheap and light, so"], "explain": "“a reason” → để ý chữ “so” (nên): rẻ và nhẹ NÊN cửa hàng phát miễn phí." },
+            { "text": "a way some governments deal with the problem", "type": "method", "answer": "A", "evidence": "Some countries now charge customers for each bag.", "keyPair": ["governments", "countries"], "explain": "“a way… deal with” → tìm cách giải quyết. “governments” ≈ “countries”; giải pháp là “charge customers” (thu tiền)." }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "em": "🚪",
+      "name": "Hai căn phòng",
+      "goal": "Có 2 đoạn A và B. Chọn đúng đoạn chứa manh mối, rồi chạm vào câu bằng chứng.",
+      "tip": "Đọc câu đầu của mỗi đoạn để biết đoạn đó nói chung về gì. Cùng một chủ đề có thể xuất hiện ở cả hai đoạn, vì vậy luôn tìm câu bằng chứng trước khi chốt.",
+      "rounds": [
+        {
+          "id": "m3-01",
+          "title": "Two ways to learn English",
+          "paragraphs": [
+            { "letter": "A", "text": "Some learners prefer to study English in a classroom. A teacher can correct their mistakes immediately. They also meet classmates and practise speaking together." },
+            { "letter": "B", "text": "Other learners like to use mobile apps. Apps are cheaper than most language schools. Learners can also practise for five minutes on the bus or in a queue." }
+          ],
+          "clues": [
+            { "text": "the advantage of getting quick feedback", "type": "benefit", "answer": "A", "evidence": "A teacher can correct their mistakes immediately.", "keyPair": ["quick feedback", "correct their mistakes immediately"], "explain": "“quick feedback” (nhận xét nhanh) = giáo viên “correct… immediately” (sửa ngay)." },
+            { "text": "a comparison of costs", "type": "comparison", "answer": "B", "evidence": "Apps are cheaper than most language schools.", "keyPair": ["costs", "cheaper than"], "explain": "“a comparison of costs” → tìm “cheaper than”. Đoạn A không nói gì về tiền." },
+            { "text": "examples of places where people can study", "type": "example", "answer": "B", "evidence": "Learners can also practise for five minutes on the bus or in a queue.", "keyPair": ["places", "on the bus or in a queue"], "explain": "“examples of places” → tìm danh sách nơi chốn: “on the bus”, “in a queue”. Đoạn A có “classroom” nhưng chỉ là một nơi, không phải ví dụ để học ở bất cứ đâu." }
+          ]
+        },
+        {
+          "id": "m3-02",
+          "title": "City life and village life",
+          "paragraphs": [
+            { "letter": "A", "text": "Life in a big city is exciting because there is always something to do. There are cinemas, restaurants and concerts every night. However, rent is very expensive, so many young people share a flat." },
+            { "letter": "B", "text": "In a village, life is slower and quieter. Neighbours usually know each other well and help when someone is ill. The main problem is that there are few jobs, so young people often move away." }
+          ],
+          "clues": [
+            { "text": "a reason why young people leave the countryside", "type": "reason", "answer": "B", "evidence": "The main problem is that there are few jobs, so young people often move away.", "keyPair": ["leave the countryside", "move away"], "explain": "“leave” = “move away”; “countryside” → đoạn về village. Bẫy: đoạn A cũng nhắc “young people” nhưng nói về việc ở chung nhà." },
+            { "text": "examples of entertainment in the city", "type": "example", "answer": "A", "evidence": "There are cinemas, restaurants and concerts every night.", "keyPair": ["entertainment", "cinemas, restaurants and concerts"], "explain": "“entertainment” (giải trí) → danh sách cinemas, restaurants, concerts." },
+            { "text": "a description of a friendly community", "type": "description", "answer": "B", "evidence": "Neighbours usually know each other well and help when someone is ill.", "keyPair": ["friendly community", "help when someone is ill"], "explain": "“friendly community” (cộng đồng thân thiện) = hàng xóm quen nhau và giúp đỡ khi ai đó ốm." }
+          ]
+        },
+        {
+          "id": "m3-03",
+          "title": "Smartphones for children",
+          "paragraphs": [
+            { "letter": "A", "text": "Many parents give their children a smartphone at the age of ten. They say a phone helps them stay in contact when their child walks home from school. Some children also use phones to do homework research." },
+            { "letter": "B", "text": "However, doctors warn that too much screen time can damage young eyes. Children who use phones late at night often sleep badly. For this reason, some schools ask pupils to leave their phones at the office." }
+          ],
+          "clues": [
+            { "text": "a rule introduced by some schools", "type": "method", "answer": "B", "evidence": "For this reason, some schools ask pupils to leave their phones at the office.", "keyPair": ["rule", "ask pupils to leave their phones"], "explain": "“a rule” (quy định) = nhà trường “ask pupils to leave their phones”. Đoạn A có “school” nhưng chỉ là đường đi học về: đây là bẫy." },
+            { "text": "the main reason parents buy phones for children", "type": "reason", "answer": "A", "evidence": "They say a phone helps them stay in contact when their child walks home from school.", "keyPair": ["main reason", "helps them stay in contact"], "explain": "Lý do của bố mẹ: “stay in contact” (giữ liên lạc). Câu 1 chỉ nói tuổi được cho điện thoại, chưa nói vì sao." },
+            { "text": "a health problem linked to phones", "type": "problem", "answer": "B", "evidence": "However, doctors warn that too much screen time can damage young eyes.", "keyPair": ["health problem", "damage young eyes"], "explain": "“health problem” → “damage young eyes” (hại mắt). “doctors” cũng là gợi ý về sức khỏe." }
+          ]
+        },
+        {
+          "id": "m3-04",
+          "title": "Fast food",
+          "paragraphs": [
+            { "letter": "A", "text": "Fast food became popular in the 1950s in the United States. Restaurants could serve a meal in less than five minutes. This was perfect for busy workers with short lunch breaks." },
+            { "letter": "B", "text": "Today, many people worry that fast food is unhealthy. It often contains a lot of salt, sugar and fat. Some restaurants have responded by adding salads and fruit to their menus." }
+          ],
+          "clues": [
+            { "text": "when fast food first became common", "type": "description", "answer": "A", "evidence": "Fast food became popular in the 1950s in the United States.", "keyPair": ["became common", "became popular"], "explain": "“when” → tìm thời gian: “in the 1950s”. “common” ≈ “popular”." },
+            { "text": "how some restaurants changed their food", "type": "method", "answer": "B", "evidence": "Some restaurants have responded by adding salads and fruit to their menus.", "keyPair": ["changed their food", "adding salads and fruit"], "explain": "“how… changed” → tìm hành động thay đổi: “adding salads and fruit”. Đoạn A cũng có “restaurants” nhưng nói về tốc độ phục vụ." },
+            { "text": "the reason why fast food suited workers", "type": "reason", "answer": "A", "evidence": "This was perfect for busy workers with short lunch breaks.", "keyPair": ["suited workers", "perfect for busy workers"], "explain": "“suited” (phù hợp) = “perfect for”. Lý do: nghỉ trưa ngắn." }
+          ]
+        },
+        {
+          "id": "m3-05",
+          "title": "Recycling at home",
+          "paragraphs": [
+            { "letter": "A", "text": "Recycling means turning used materials into new products. Glass, paper and metal can all be recycled many times. This saves energy and reduces the amount of rubbish in the ground." },
+            { "letter": "B", "text": "In my town, each house has three bins of different colours. The blue bin is for paper and the green one is for glass. If people put the wrong items in a bin, they may have to pay a fine." }
+          ],
+          "clues": [
+            { "text": "a definition of recycling", "type": "definition", "answer": "A", "evidence": "Recycling means turning used materials into new products.", "keyPair": ["definition", "means"], "explain": "“a definition” → mẫu “X means…” (X có nghĩa là…)." },
+            { "text": "a punishment for making mistakes", "type": "problem", "answer": "B", "evidence": "If people put the wrong items in a bin, they may have to pay a fine.", "keyPair": ["punishment", "pay a fine"], "explain": "“punishment” (hình phạt) = “pay a fine” (nộp phạt); “making mistakes” = “put the wrong items”." },
+            { "text": "benefits of recycling for the environment", "type": "benefit", "answer": "A", "evidence": "This saves energy and reduces the amount of rubbish in the ground.", "keyPair": ["benefits", "saves energy"], "explain": "“benefits” → tìm điều tốt: “saves energy”, “reduces… rubbish”." }
+          ]
+        },
+        {
+          "id": "m3-06",
+          "title": "Working from home",
+          "paragraphs": [
+            { "letter": "A", "text": "Since 2020, more people have worked from home at least two days a week. They no longer spend hours travelling on crowded trains. Many say they have more time for their family." },
+            { "letter": "B", "text": "On the other hand, some workers feel lonely without colleagues around them. It can also be hard to stop working when your office is in your bedroom. Managers therefore suggest having a fixed time to finish each day." }
+          ],
+          "clues": [
+            { "text": "a piece of advice from managers", "type": "method", "answer": "B", "evidence": "Managers therefore suggest having a fixed time to finish each day.", "keyPair": ["advice", "suggest"], "explain": "“advice” (lời khuyên) → động từ “suggest” (gợi ý)." },
+            { "text": "a change in the number of home workers", "type": "description", "answer": "A", "evidence": "Since 2020, more people have worked from home at least two days a week.", "keyPair": ["change in the number", "more people"], "explain": "“a change in the number” → “more people… since 2020” (số người tăng lên)." },
+            { "text": "a feeling some people have when working alone", "type": "problem", "answer": "B", "evidence": "On the other hand, some workers feel lonely without colleagues around them.", "keyPair": ["feeling", "lonely"], "explain": "“a feeling” → “feel lonely” (cảm thấy cô đơn); “working alone” = “without colleagues”." }
+          ]
+        }
+      ]
+    },
+    { "level": 4, "em": "🏠", "name": "Bốn căn phòng", "goal": "4 đoạn, 5 manh mối, có đoạn dùng 2 lần.", "soon": true, "rounds": [] },
+    { "level": 5, "em": "🕵️", "name": "Vụ án mini IELTS", "goal": "5 đoạn, có bẫy “nhắc lướt” và đoạn không dùng.", "soon": true, "rounds": [] }
+  ]
+}

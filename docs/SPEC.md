@@ -405,6 +405,14 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 ### 4.48 Thẻ tác giả và nhóm Zalo cộng đồng (v2.1.0)
 - `AUTHOR` trong `js/about.js` có thêm `avatar` (ảnh tròn 320px) và `zalo` (link nhóm cộng đồng). `authorCardHtml()` là thẻ tác giả (ảnh, tên, DHsystem, số điện thoại) và khối mời vào nhóm Zalo góp ý (mở tab mới), hiện ở cuối trang Cài đặt (v2.1.1). `aboutHtml({ card })` thêm phần giới thiệu và bản quyền; mục con Sao lưu dùng `card: false`.
 
+### 4.49 🧩 Matching từ gốc + Tra từ chạm-là-hiện (v2.2.0)
+- **Vị trí**: Luyện tập → 📖 Đọc → thẻ `🧩 Matching từ gốc` ở đầu danh sách (`js/match-ladder.js`, lõi thuần `js/match-core.js`, dữ liệu tự soạn `data/reading/matching-ladder.json`).
+- **Lộ trình 5 nấc** (nấc 4–5 hiện "Sắp có", Phase 28B): Nấc 1 *Săn từ khóa* (chạm từ đồng nghĩa trong 1 câu) · Nấc 2 *Câu bằng chứng* (chọn loại manh mối trong 9 loại: lý do, ví dụ, so sánh, định nghĩa, lợi ích, mô tả, cách làm, mục tiêu, vấn đề; rồi chạm câu bằng chứng) · Nấc 3 *Hai căn phòng* (chọn đoạn A/B rồi chạm câu bằng chứng). Mỗi nấc 6 màn, mở tự do; nấc sau có nhãn "Nên làm trước" khi nấc trước chưa xong một nửa.
+- **Chấm sao** mỗi manh mối tối đa 3★: đúng bước đầu ngay lần đầu (nấc 1 tự có), đúng bằng chứng ngay lần đầu, không dùng gợi ý. Sai thì làm lại đến khi đúng; lời giải tiếng Việt trích câu bằng chứng và cặp "từ trong manh mối ↔ cách nói lại trong bài".
+- **Thưởng** chỉ khi xong cả màn: lần đầu `6 + 6×tỉ lệ sao` EXP Đọc (`rea`) và `5 + 5×tỉ lệ sao` vàng; làm lại 3 EXP + 2 vàng. Cộng `log.reading` và `totals.games`. Bỏ dở không cộng gì. Tiến độ ở `meta.matchLadder = { done: { [roundId]: { stars, max, plays, at } } }` (giữ số sao cao nhất).
+- **Tra từ chạm-là-hiện** (`js/tap-lookup.js`): trong màn chơi bật `🔍 Tra từ` để chạm từ trong bài; từ trong manh mối và lời giải luôn chạm tra được. Thẻ nổi có nghĩa Việt, IPA, loại từ, câu ví dụ, nút 🔊 và `🔖 Lưu vào thẻ ôn` (bài "Matching · Nấc N"). Tra bằng `lookupWord` trong `js/dict.js`: thử các dạng gốc (studies → study, watched → watch…), kho offline → `meta.dictCache` → mạng. Tôn trọng khóa từ điển khi đấu PvP. Tra và lưu **không cộng EXP / vàng**.
+- **Nội dung**: 18 màn tự viết ở mức A2–B1. Đề youpass chỉ dùng để phân tích dạng đề (số đoạn, độ dài, kiểu câu hỏi, bẫy), không chép câu chữ.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

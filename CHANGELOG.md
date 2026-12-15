@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 2.2.0 · 2026-12-15
+
+- Luyện tập → Đọc: thêm **🧩 Matching từ gốc**, game thám tử làm quen dạng Reading Matching Information cho người mới (band 2–4). 18 màn tự soạn chia 3 nấc: săn từ đồng nghĩa → loại manh mối + câu bằng chứng → chọn đoạn A/B + câu bằng chứng. Mỗi manh mối tối đa 3★, lời giải tiếng Việt chỉ rõ cặp từ đồng nghĩa. Thưởng EXP Đọc và vàng chỉ khi xong cả màn.
+- **Tra từ chạm-là-hiện**: bật 🔍 Tra từ trong màn để chạm vào từ bất kỳ, xem nghĩa, IPA, nghe và lưu vào thẻ ôn. Tra từ không cộng điểm.
+- `ielts-v160`.
+
 ## 2.1.2 · 2026-12-15
 
 - Sửa: khung "Nội dung được bảo vệ bản quyền" không còn tách chữ "Ngày" xuống dòng; tên tác giả một dòng, "IELTS Mỗi Ngày" một dòng riêng. Biểu tượng tấm khiên được thay bằng hình chibi cậu bé ôm chó Shiba (`img/guard-chibi.webp`).

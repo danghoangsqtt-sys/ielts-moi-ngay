@@ -242,6 +242,65 @@ async function pushHistory(q) {
   await setMeta('dictHistory', next);
 }
 
+// ── Tra nhanh 1 từ cho thẻ chạm-là-hiện (js/tap-lookup.js · Phase 28A) ──
+/** Các dạng gốc có thể của 1 từ: studies → study, watched → watch, running → run. */
+export function lemmaCandidates(raw) {
+  const w = norm(raw);
+  if (!w) return [];
+  const out = [w];
+  const add = (x) => { if (x && x.length >= 2 && !out.includes(x)) out.push(x); };
+  if (w.endsWith('ies')) add(w.slice(0, -3) + 'y');
+  if (w.endsWith('es')) add(w.slice(0, -2));
+  if (w.endsWith('s') && !w.endsWith('ss')) add(w.slice(0, -1));
+  if (w.endsWith('ied')) add(w.slice(0, -3) + 'y');
+  if (w.endsWith('ed')) { add(w.slice(0, -2)); add(w.slice(0, -1)); if (/(.)\1ed$/.test(w)) add(w.slice(0, -3)); }
+  if (w.endsWith('ing')) { add(w.slice(0, -3)); add(w.slice(0, -3) + 'e'); if (/(.)\1ing$/.test(w)) add(w.slice(0, -4)); }
+  if (w.endsWith('ly')) add(w.slice(0, -2));
+  if (w.endsWith('er')) add(w.slice(0, -2));
+  if (w.endsWith('est')) add(w.slice(0, -3));
+  return out;
+}
+
+/** Tìm 1 mục khớp đúng trong kho offline rồi bộ đệm; `online` thì tra mạng khi không có. Trả { entry, source } hoặc null. */
+export async function lookupWord(raw, { online = true } = {}) {
+  const cands = lemmaCandidates(raw);
+  if (!cands.length) return null;
+  const pool = await loadOfflineDict();
+  for (const c of cands) {
+    const hits = pool.filter((e) => e.nw === c);
+    if (hits.length) {
+      hits.sort((a, b) => (a.kind === 'w' ? 0 : 1) - (b.kind === 'w' ? 0 : 1) || (b.usage ? 1 : 0) - (a.usage ? 1 : 0));
+      return { entry: hits[0], source: 'offline' };
+    }
+  }
+  const cache = (await getMeta('dictCache', [])) || [];
+  for (const c of cands) {
+    const hit = cache.find((e) => norm(e.word) === c);
+    if (hit) return { entry: hit, source: 'cache' };
+  }
+  if (!online) return null;
+  const res = await lookupOnline(cands[0], 'en');
+  if (res?.length) { await saveOnlineToCache(res); return { entry: res[0], source: 'online' }; }
+  return null;
+}
+
+/** Lưu 1 mục từ điển vào thẻ ôn (bài `lesson`). Trả false nếu từ đã có sẵn. Không cộng EXP / vàng. */
+export async function saveEntryToDeck(item, lesson = 'Từ điển đã lưu') {
+  const cards = await all('cards');
+  const key = norm(item.word);
+  if (cards.some((c) => norm(c.front) === key)) return false;
+  const isCol = item.kind === 'c' || item.kind === 'i';
+  const payload = isCol
+    ? { lesson, collocations: [{ phrase: item.word, meaning: item.meaning, example: item.exEn || '', example_vi: item.exVi || '', ipa: item.ipa || '', usage: item.usage || '' }] }
+    : { lesson, vocab: [{ word: item.word, pos: item.pos || '', ipa: item.ipa || '', meaning: item.meaning, example: item.exEn || '', example_vi: item.exVi || '', usage: item.usage || '', level: item.level || '' }] };
+  await importLesson(payload);
+  emitStudy('dictSaved', 1, 'dict');
+  updateBadge();
+  return true;
+}
+
+export const posLabelVi = posBadgeLabel;
+
 let dictLocked = false;
 let dictLockReason = '';
 

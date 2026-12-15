@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Từ v1.3 đến v2.0
-- **Current Phase**: Phase 28A — 🧩 Matching từ gốc: Tra từ chạm-là-hiện + Nấc 1–3 (`v2.2.0` · `ielts-v160` · Ready)
-- **Current Task**: 28A.1 Tra từ chạm-là-hiện
-- **Last Activity**: 2026-12-15 · crystallize phiên `session-2026-12-15-matching-info-ladder.md` thành Phase 28A–28C
+- **Current Phase**: Phase 28A — 🧩 Matching từ gốc (`v2.2.0` · `ielts-v160` · Done, chờ người học thử và cho phép đẩy main)
+- **Current Task**: Tiếp theo: Phase 28B (nấc 4–5) hoặc brainstorm Phase 29 (Gap Filling trước)
+- **Last Activity**: 2026-12-15 · `v2.2.0` (`ielts-v160`): Matching từ gốc nấc 1–3 (18 màn) + tra từ chạm-là-hiện
 
 ## Progress Overview
 ```
@@ -34,9 +34,10 @@ Phase 26C: Ghép đôi + Gộp thông minh  [░░░░░░░░░░] 0% 
 Phase 27A: Thảo Nguyên Linh Thú 2.5D  [██████████] 100% (5/5 tasks · v1.78.0)
 Phase 27B: Vườn Rau Củ + Chế biến     [██████████] 100% (4/4 tasks · v1.79.0)
 Phase 27C: Sân Đấu 2.5D PvP + 5 Hệ    [██████████] 100% (4/4 tasks · v1.79.0)
-Phase 28A: Matching từ gốc Nấc 1–3   [░░░░░░░░░░] 0%   (0/5 tasks · v2.2.0)
+Phase 28A: Matching từ gốc Nấc 1–3   [██████████] 100% (5/5 tasks · v2.2.0)
 Phase 28B: Matching Nấc 4–5 + tra từ [░░░░░░░░░░] 0%   (0/4 tasks · v2.3.0)
 Phase 28C: Nấc 6 Cầu nối + hẹn giờ   [░░░░░░░░░░] 0%   (0/3 tasks · v2.4.0)
+Phase 29: Lộ trình 7 dạng Reading     [░░░░░░░░░░] 0%   (cần brainstorm)
 ─────────────────────────────────────────────────────
 Overall (46 tasks):                      [██████████] 100%
 ```
