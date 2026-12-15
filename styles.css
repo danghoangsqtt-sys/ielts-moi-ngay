@@ -3301,3 +3301,13 @@ mark.vp-w{background:color-mix(in srgb,var(--blue) 14%,transparent);color:inheri
 .t1-fb code{background:var(--bg);border-radius:4px;padding:0 4px}
 .vp-node.t1-locked{opacity:.55;cursor:not-allowed}
 .t1-link{width:100%;border:0;cursor:pointer;font:inherit;color:inherit;text-align:left}
+/* v2.1: thẻ tác giả + lời mời nhóm Zalo (js/about.js, dùng cả trong Cài đặt và World 3D) */
+.about-card{display:flex;align-items:center;gap:14px;margin:6px 0 10px}
+.about-av{width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.about-id{display:flex;flex-direction:column;gap:2px;min-width:0}
+.about-id b{font-size:1.02rem}.about-id span{opacity:.72;font-size:.86rem}
+.about-id a{font-weight:600;text-decoration:none;color:#2383e2}
+.about-zalo{border:1px solid rgba(35,131,226,.28);background:rgba(35,131,226,.08);border-radius:8px;padding:10px 12px;margin:8px 0}
+.about-zalo p{margin:0 0 8px}
+.about-zbtn{display:inline-flex;align-items:center;gap:6px;background:#0068ff;color:#fff!important;border-radius:6px;padding:8px 14px;font-weight:600;text-decoration:none}
+.about-mini{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:-6px;margin-right:4px}

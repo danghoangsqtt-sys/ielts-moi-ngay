@@ -3,6 +3,8 @@ export const AUTHOR = {
   name: 'Lê Bá Đăng Hoàng',
   org: 'DHsystem',
   phone: '0343019101',
+  avatar: './img/author-dhsystem.webp',
+  zalo: 'https://zalo.me/g/otcijkxtwmulni8kayul', // nhóm Zalo cộng đồng góp ý cho app
   purpose: 'Trang học tập phục vụ cộng đồng và giải trí.',
 };
 
@@ -28,9 +30,19 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 // Khối HTML dùng chung (class trung tính, mỗi nơi tự định kiểu)
 export function aboutHtml() {
   return `<div class="about">
-    <p><b>Tác giả:</b> ${esc(AUTHOR.name)} · ${esc(AUTHOR.org)}<br>
-    <b>Liên hệ:</b> <a href="tel:${AUTHOR.phone}">${AUTHOR.phone}</a><br>
-    ${esc(AUTHOR.purpose)}</p>
+    <div class="about-card">
+      <img class="about-av" src="${esc(AUTHOR.avatar)}" alt="Ảnh tác giả ${esc(AUTHOR.name)}" width="88" height="88" loading="lazy">
+      <div class="about-id">
+        <b>${esc(AUTHOR.name)}</b>
+        <span>${esc(AUTHOR.org)} · Tác giả IELTS Mỗi Ngày</span>
+        <a href="tel:${AUTHOR.phone}">📞 ${AUTHOR.phone}</a>
+      </div>
+    </div>
+    <div class="about-zalo">
+      <p><b>💬 Mời bạn vào nhóm Zalo cộng đồng IELTS Mỗi Ngày</b><br>Cùng góp ý, báo lỗi và đề xuất tính năng để app tốt hơn mỗi ngày. Mọi ý kiến của bạn đều được tác giả đọc.</p>
+      <a class="about-zbtn" href="${esc(AUTHOR.zalo)}" target="_blank" rel="noopener">Tham gia nhóm Zalo →</a>
+    </div>
+    <p>${esc(AUTHOR.purpose)}</p>
     <p><b>© ${new Date().getFullYear()} ${esc(AUTHOR.name)} · ${esc(AUTHOR.org)}.</b> ${esc(OWNERSHIP)}</p>
     <p class="tm">${esc(TRADEMARK)}</p>
   </div>`;
