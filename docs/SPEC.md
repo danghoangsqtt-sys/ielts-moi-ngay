@@ -459,6 +459,15 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Dữ liệu `data/listening/path/<id>.json`: mỗi màn có `lines: [{who, g: f|m, text, say?}]`. `say` là câu cho máy đọc (ví dụ đánh vần “K, O, W”), phải có cùng số câu với `text`. Mỗi nấc có `transcript`: `show` (luôn hiện lời), `after` (ẩn, hiện ở bước chạm câu), `real` (ẩn tới khi xong). Xem lời trước khi trả lời mất ★3 câu đó.
 - Thi chặng: `exam = {title, plays, scene, lines, sections}` hoặc `parts: [...]`; mỗi phần nghe tối đa `plays` lần (mặc định 2, thi thử 1), dừng giữa chừng mất lượt. Không hẹn giờ. Nộp xong hiện lời bài để nghe lại từng câu. Thưởng chỉ qua `ctx.onComplete` (xong màn, nộp bài) → `award('lis', …)`.
 
+### 4.59 ✍️ Lộ trình Viết từng bậc: đủ 7 dạng Task 1 + Task 2 từng bậc (v3.2.0)
+- **Task 1 từng bậc** (`data/writing/task1-path.json`) thêm **Bậc 5 · Đủ 7 dạng biểu đồ** (chặng 10–15): Nhận dạng 7 dạng (line, bar, pie, table, mixed, process, map) và chọn thì → Biểu đồ tròn (accounted for, a quarter/half) → Bảng số liệu (chọn số nổi bật, more than doubled) → Quy trình (hiện tại bị động, First/Next/Finally) → Bản đồ (was converted into, replaced by, vị trí) → Biểu đồ kết hợp (mỗi biểu đồ 1 ý overview, không đoán ngoài số liệu). Tổng 15 chặng, 120 câu, sổ tay 30 khung câu.
+- Biểu đồ mới tự vẽ bằng SVG/HTML trong `js/write-t1path.js`: tròn (1–2 hình, chú thích chung), bảng, quy trình (các bước có mũi tên), bản đồ ô lưới trước/sau có hướng Bắc, kết hợp (ghép 2 kiểu). Số liệu là số giả định.
+- **📝 Task 2 từng bậc** (tab mới ở Luyện tập › Viết, `data/writing/task2-path.json`, meta `writeT2Path`): 9 chặng · 3 bậc · 72 câu, đủ 5 dạng đề: Nhận dạng đề → Mở bài (paraphrase + thesis) → Opinion → Discussion → Advantages/Disadvantages (outweigh) → Problem/Solution (giải pháp khớp nguyên nhân) → Two-part question → Thân bài PEEL + từ nối → Kết bài và dàn ý 40 phút. Đề do app tự soạn, sổ tay 24 khung câu.
+- Cùng một bộ máy cho cả hai lộ trình (ôn nhanh → chọn đáp án / ráp câu / tự viết 1 câu, câu sai làm lại cuối chặng, sao theo số câu đúng ngay lần đầu). Chấm câu tự viết: Task 1 nhắc thì quá khứ (trừ câu quy trình có `present`), Task 2 không nhắc.
+- Thưởng chỉ cộng khi xong cả chặng (lần đầu 10 + 2×sao vàng và EXP Viết; làm lại 4 hoặc 2). Bỏ dở không cộng.
+- Không cần migration: chặng mới nối vào cuối mảng, tiến độ `writeT1Path` theo số thứ tự giữ nguyên; người đã xong 9 chặng cũ thấy ngay Chặng 10 mở.
+- Kiểm thử: `tests/write-path.mjs` (dữ liệu, câu mẫu qua bộ chấm), `tests/write-path-play.mjs` (Chrome 390×844).
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

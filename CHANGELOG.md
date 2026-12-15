@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.2.0 · 2026-12-15
+
+- 📊 **Task 1 từng bậc** đủ **7 dạng biểu đồ**: thêm Bậc 5 với 6 chặng (Nhận dạng 7 dạng, Biểu đồ tròn, Bảng số liệu, Quy trình, Bản đồ, Biểu đồ kết hợp), tổng 15 chặng. Biểu đồ tròn, bảng, quy trình, bản đồ tự vẽ, số liệu giả định. Sổ tay lên 30 khung câu. Tiến độ cũ giữ nguyên.
+- 📝 Tab mới **Task 2 từng bậc**: 9 chặng đủ 5 dạng đề (Opinion, Discussion, Advantages/Disadvantages, Problem/Solution, Two-part question) cùng mở bài, thân bài PEEL, kết bài và chia 40 phút. Đề tự soạn, sổ tay 24 khung câu.
+- `ielts-v171`.
+
 ## 3.1.1 · 2026-12-15
 
 - 🩹 Sửa bố cục trên điện thoại: danh sách màn ở các trang chặng (Đọc từ gốc, Matching từ gốc, Nghe từ gốc) chia 2 cột đều, tên dài xuống dòng thay vì đẩy cột phải ra ngoài màn hình; hàng nút Từ điển · Hướng dẫn · Cài đặt không còn tràn mép phải (2 nút sau chỉ còn biểu tượng khi màn hẹp).
