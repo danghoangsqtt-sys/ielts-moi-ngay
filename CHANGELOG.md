@@ -2,6 +2,10 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 2.1.0 · 2026-12-15
+
+- Thông tin tác giả: ảnh đại diện tròn (`img/author-dhsystem.webp`), tên, DHsystem, số điện thoại 0343019101 và lời mời vào nhóm Zalo cộng đồng để góp ý giúp app tốt hơn mỗi ngày. Mục tác giả trong Cài đặt mở sẵn; World 3D dùng cùng khối giới thiệu.
+
 ## 2.0.0 · 2026-12-15
 
 - Luyện tập → Viết: thêm mục **📊 Task 1 từng bậc** (`js/write-t1path.js`, `data/writing/task1-path.json`). 9 chặng chia 4 bậc từ Band 2 lên Band 7: was/were/the → 5 câu đơn giản → nâng cấp từ học thuật → mẹo that of → mở bài và overview → thân bài → chart tăng giảm → câu Band 7 → sửa câu gượng.

@@ -3436,7 +3436,7 @@ async function viewMore(el) {
       </button>
       <button class="set-row" data-more="backup">
         <span class="set-row-ic">💾</span>
-        <span class="grow"><span class="set-row-t">Sao lưu, Gói hình &amp; Giới thiệu</span><span class="set-row-d">Xuất/khôi phục JSON, cài PWA, hướng dẫn 6 bước · v${APP_VERSION}</span></span>
+        <span class="grow"><span class="set-row-t">Sao lưu, Gói hình &amp; Giới thiệu</span><span class="set-row-d">Tác giả &amp; nhóm Zalo góp ý · sao lưu JSON, cài PWA · v${APP_VERSION}</span></span>
         <span class="set-row-arr" aria-hidden="true">›</span>
       </button>
     </div>
@@ -3739,7 +3739,7 @@ async function viewMore(el) {
       <button class="btn grow" id="replaySplashBtn">🐾 Xem lại mở màn</button>
     </div>
   </div>
-  <details class="toggle" id="aboutBox" style="margin-top:10px"><summary>Tác giả ${esc(AUTHOR.name)} · ${esc(AUTHOR.org)}</summary><div class="small">${aboutHtml()}</div></details>
+  <details class="toggle" id="aboutBox" style="margin-top:10px" open><summary><img class="about-mini" src="${esc(AUTHOR.avatar)}" alt="" width="22" height="22"> Tác giả ${esc(AUTHOR.name)} · ${esc(AUTHOR.org)} · Nhóm Zalo góp ý</summary><div class="small">${aboutHtml()}</div></details>
   <p class="muted small center" style="margin-top:24px">IELTS Mỗi Ngày · bản ${APP_VERSION}<br>© ${esc(AUTHOR.name)} · ${esc(AUTHOR.org)} · ${esc(AUTHOR.purpose)}</p>`;
 
   $('#startTourBtn') && ($('#startTourBtn').onclick = () => launchGuidedTour(true));
