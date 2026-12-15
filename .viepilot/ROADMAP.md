@@ -416,7 +416,7 @@
 | 29D | 4 · True / False / Not Given | v2.6.0 ✅ | Đúng/Sai → thêm Not Given → kiểu IELTS có chạm bằng chứng + thi chặng (có Yes/No/Not Given) | 4 |
 | 29E | 5 · Matching Information | v2.7.0 ✅ | Nấc 4–5 (bẫy "nhắc lướt", đoạn dùng 2 lần / không dùng) + thi chặng | 4 |
 | 29F | 6 · Multiple Choice (1 đáp án) | v2.8.0 ✅ | Loại trừ → bẫy chép chữ → kiểu IELTS có bằng chứng + thi chặng | 4 |
-| 29G | 7 · Các dạng còn lại | v2.9.0 | Chọn TWO → Matching sentence endings → Short-answer + thi chặng | 4 |
+| 29G | 7 · Các dạng còn lại | v2.9.0 ✅ | Chọn TWO → Matching sentence endings → Short-answer + thi chặng | 4 |
 | 29H | 8 · 🎓 Đề tổng hợp | v3.0.0 | 3 đề passage 500–700 từ, 13 câu trộn dạng, hẹn giờ 20 phút, tắt tra từ khi làm; bảng "Dạng bạn hay sai" | 3 |
 
 ### Phase 29A: 📖 Đọc từ gốc + Chặng 1 Gap Filling (`v2.3.0` · `ielts-v161`) ✅ Done

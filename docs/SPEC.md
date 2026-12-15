@@ -446,6 +446,10 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Dữ liệu `data/reading/path/mcq.json`. Nấc 1 *Loại trừ*: bước `eliminate` (`count: 2`, gạch nhầm đáp án đúng là sai và mất ★1) rồi `choose` trong các lựa chọn còn lại (lựa chọn đã gạch bị mờ, không bấm được) · Nấc 2 *Bẫy chép chữ*: `choose` có `why` cho lựa chọn chép chữ của bài, rồi `tapSentence` · Nấc 3 *Kiểu IELTS*: 2 đoạn, 4 câu, câu cuối hỏi ý chính / tiêu đề và chạm câu nêu ý chính.
 - 🎓 Thi chặng: 4 đoạn, 5 câu, mỗi câu có `options` riêng A–D hiển thị thành nút chọn, đạt từ 3/5.
 
+### 4.56 📖 Chặng 7 Các dạng còn lại (v2.9.0)
+- Dữ liệu `data/reading/path/others.json`. Nấc 1 *Chọn TWO*: bước `pickAll` (5 lựa chọn, `answers` 2 chỉ số; bấm sai mất ★, chọn đúng thì giữ màu) rồi `tapSentence` · Nấc 2 *Ghép đuôi câu*: màn có `endings` (5 đuôi) + `unique: true`; bước `choose` với `options: "@endings"`, đuôi đã dùng hiện mờ “(đã dùng)” · Nấc 3 *Trả lời ngắn*: `tapSentence` (tìm câu trước) rồi `typeIn` `maxWords: 3`, nhận các cách viết trong `accept[]`.
+- 🎓 Thi chặng: 3 phần (Choose TWO bằng ô tick, tối đa 2, tính 2 điểm; Sentence endings bằng ô thả xuống A–E; Short-answer bằng ô gõ). Tổng 8 điểm, đạt từ 5.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

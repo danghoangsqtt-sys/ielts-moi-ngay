@@ -179,7 +179,8 @@ Cập nhật 07/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - ✅ 29D xong ở v2.6.0 (`ielts-v164`): 18 màn TFNG (True/False với bẫy trái nghĩa, số liệu, all↔some → thêm Not Given có lời nhắc “im lặng không phải nói ngược” → kiểu IELTS 2 đoạn 5 câu) + thi chặng 5 câu TFNG + 2 câu Yes/No/Not Given.
 - ✅ 29E xong ở v2.7.0 (`ielts-v165`): Matching từ gốc đủ 5 nấc (nấc 4 Bốn căn phòng, nấc 5 Vụ án mini IELTS có bẫy nhắc lướt và đoạn không dùng) + thi chặng 6 đoạn 7 câu; trang chặng 5 trong Đọc từ gốc.
 - ✅ 29F xong ở v2.8.0 (`ielts-v166`): 18 màn Multiple Choice (gạch 2 lựa chọn sai rồi chọn → bẫy chép chữ có lời giải thích → kiểu IELTS A–D có câu ý chính) + thi chặng 5 câu.
-- [ ] 29G (v2.9.0): Chặng 7 Chọn TWO + Sentence endings + Short-answer.
+- ✅ 29G xong ở v2.9.0 (`ielts-v167`): 18 màn: Chọn TWO (chọn đủ 2 đáp án rồi chạm câu) → Ghép đuôi câu (danh sách đuôi dùng chung, có đuôi thừa, bẫy ngữ pháp) → Trả lời ngắn (chạm câu rồi gõ ≤ 3 từ). Thi chặng 3 phần, 8 điểm.
+- [ ] 29H (v3.0.0): Chặng 8 Thi thử Reading (3 đề, 20 phút, bảng dạng hay sai).
 
 ## Rủi ro
 | Rủi ro | Cách giảm |

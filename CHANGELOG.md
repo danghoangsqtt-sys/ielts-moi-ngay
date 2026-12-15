@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 2.9.0 · 2026-12-15
+
+- 📖 Đọc từ gốc · **Chặng 7 Các dạng còn lại** đủ 18 màn: **Chọn TWO** (chọn đủ 2 trong 5 lựa chọn rồi chạm câu bằng chứng) → **Ghép đuôi câu** (danh sách đuôi dùng chung, mỗi đuôi 1 lần, có đuôi thừa và bẫy sai ngữ pháp) → **Trả lời ngắn** (chạm câu chứa đáp án rồi gõ không quá 3 từ, số không tính là từ).
+- 🎓 Thi chặng 7 gồm 3 phần như đề thật: Choose TWO letters (2 điểm) · Sentence endings (ô thả xuống) · Short-answer (gõ chữ).
+- `ielts-v167`.
+
 ## 2.8.0 · 2026-12-15
 
 - 📖 Đọc từ gốc · **Chặng 6 Multiple Choice (1 đáp án)** đủ 18 màn: gạch 2 lựa chọn sai trước rồi chọn (gạch nhầm đáp án đúng bị nhắc) → bẫy chép chữ (lựa chọn sai dùng y nguyên chữ của bài, có lời nhắc vì sao sai) → kiểu IELTS 2 đoạn, có câu hỏi ý chính / tiêu đề.
