@@ -212,6 +212,8 @@ Cập nhật 15/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - ✅ 32A (v3.10.0): `js/sg/vfx.js`, Thủ Thành có rừng + đèn + công trình Starglade, hiệu ứng tháp, kỹ năng quái và boss.
 - ✅ 32B (v3.11.0): Thế giới 3D làng Starglade, đèn đường, NPC Lữ khách, hiệu ứng chiêu nhân vật, quái, boss.
 - ✅ 32D (v3.13.0): Thủ Thành quái là Quân đoàn Starglade (js/sg/legion.js).
+- ✅ 33A (v3.14.0): Thế giới 3D cao nguyên sinh tự động, sông suối, bậc thang, đỉnh núi, thời tiết.
+- [ ] 33B: Thảo Nguyên mở rộng phía bắc (bậc thang lên cao nguyên, sông, đỉnh), thời tiết.
 - ✅ 32C (v3.12.0): Thảo Nguyên công trình Starglade, đèn, hiệu ứng chiêu Linh Thú theo hệ, động tác Attack/Hit.
 - [ ] 31C phần 2: lính Legion (LGR1) thay quái xương, hoạt ảnh vỡ tháp 234 khung khi thua.
 - ✅ 31D phần 1 (v3.9.0): 3 linh thú Starglade (Fox, Shell, Crown) cho Linh Thú đồng hành theo hệ và 3 Linh Thú dạo quảng trường.

@@ -1,5 +1,5 @@
 // Toàn bộ hằng số cân bằng và cấu hình cốt lõi của IELTS Mỗi Ngày (Task 1.4).
-export const APP_VERSION = '3.13.0'; // tăng cùng VERSION trong sw.js
+export const APP_VERSION = '3.14.0'; // tăng cùng VERSION trong sw.js
 export const SCHEMA_VERSION = 7;
 export const SEEN_CORRECT_DAYS = 14;
 export const QTYPE_LABEL = {

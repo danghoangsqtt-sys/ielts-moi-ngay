@@ -543,6 +543,12 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Thủ Thành, phe Ember: Lính xương → melee, Sát thủ → caster, Chiến binh → siege, Pháp sư → caster phát sáng, Boss → guardian cao 2,9. Pháp sư dựng khiên và boss dậm đất có động tác ra đòn. Chỉ số, kỹ năng, phần thưởng giữ nguyên. Gói lỗi thì dùng xương KayKit.
 - Thế giới 3D giữ quái cũ vì mỗi loài có tên, ngoại hình riêng (Slime, Cua Đá, Lính Xương…).
 
+### 4.72 ⛰️ Thế giới 3D: cao nguyên sinh tự động, sông suối, bậc thang, thời tiết (v3.14.0)
+- `js/w3d/terrain.js` `makeHighlands(seed, area)`: hai cao nguyên Đông, Tây dọc đường chính (|x| 18–46, z −111…8), sinh theo `rpg.worldSeed` (trường mới, tạo một lần, không đụng dữ liệu cũ). Mỗi bên 3 đỉnh núi có tên (đỉnh bằng, quả cầu bốn mùa, đèn), sông uốn khúc khoét lòng, suối từ sườn mỗi đỉnh chảy xuống sông, bậc thang đá có đèn treo từ mép đường lên tận đỉnh (cầu chỗ vượt sông), 2 bãi đá kê chân mỗi sông.
+- Đi lại: `heightAt` theo địa hình, `canStep` chặn lội sông sâu và leo vách dốc quá 1,05 (trên bậc thang luôn đi được); máy quay, bóng nhân vật, quái, NPC theo độ cao. Màu đất: cỏ → đá theo độ cao, tuyết trên 10,2 m, cát ven sông.
+- Cây, đá Starglade rải theo nhiễu trên sườn; mỗi vùng thêm 2 chỗ quái mỗi bên cao nguyên (cùng loài, cùng cấp của vùng). Ô vùng hiện "Vùng · Cao nguyên Đông/Tây" hoặc "⛰️ Tên đỉnh".
+- `js/sg/weather.js` `makeWeather`: nắng, nhiều mây, mưa, giông (chớp, sấm), tuyết, sương mù, gió lá; đổi dần mỗi 70–140 giây theo thiên hướng vùng (Rừng Sương hay sương, Đền Bóng Tối hay giông, đỉnh núi gió và tuyết, Vịnh Băng tuyết, Sa Mạc nắng). Nhân hệ số lên sương và ánh sáng gốc của cảnh, trong hang tắt. Biểu tượng thời tiết ở ô vùng, đổi thời tiết báo trong nhật ký. Chỉ là hình ảnh.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

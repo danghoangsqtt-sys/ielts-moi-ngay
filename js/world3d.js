@@ -3,7 +3,8 @@
 // Đánh quái = trả lời câu hỏi Đọc, Nghe, Viết, Nói. Thắng trận cộng rất ít EXP + chỉ số đúng kỹ năng đã dùng; thua mất máu và một ít EXP.
 // 100% chạy trên máy: three.js tải từ vendor/, cảnh dựng bằng code, lưu vào IndexedDB như thế giới 2D.
 import * as THREE from 'three';
-import { buildWorld, collide, heightAt, zoneAt, PLACES, SPAWN, glowTex, blobTex, pathX, CASTLE_Z, TEMPLE_Z, ARENA, U } from './w3d/scenery.js';
+import { makeWeather } from './sg/weather.js';
+import { buildWorld, collide, heightAt, canStep, zoneAt, PLACES, SPAWN, glowTex, blobTex, pathX, CASTLE_Z, TEMPLE_Z, ARENA, U } from './w3d/scenery.js';
 import { makeAmbient } from './w3d/ambient.js';
 import { makeBeast } from './w3d/beasts.js';
 import { MAPS, mapOf, NEW_MOBS, NEW_MOB3D, BOSS_OVERRIDE, REALM_MOBS, realmAt, buildRealm, realmTheme, makePortal, MAP_NPC, MAPQ_NEED, mapqReward, mqOf, ARENA_R, REALM_Z, realmPath } from './w3d/realms.js';
@@ -172,6 +173,8 @@ async function mountInner(el, host) {
   const S = { ...DEF_SET, cls: defCls, ...(await getMeta('w3d', {})) };
   let rpg = await getRpg();
   if (!rpg.gear) rpg = await saveRpg((r) => { ensureGear(r); });
+  // v3.13.0: hạt giống cao nguyên riêng của người học (trường mới, không đụng dữ liệu cũ)
+  if (!rpg.worldSeed) rpg = await saveRpg((r) => { r.worldSeed ||= 1 + Math.floor(Math.random() * 2147483000); });
   const GT = () => gearTotals(rpg.gear);
   let wall = await host.getWallet();
   let cards = await host.getCards();
@@ -276,7 +279,7 @@ async function mountInner(el, host) {
   const npcPilot = (k) => (NPC_PILOT[k] === (rpg.pilot || 'sola') ? SPARE_PILOT.find((p) => p !== rpg.pilot) : NPC_PILOT[k]);
   let world;
   try {
-    [world] = await Promise.all([buildWorld(scene, S.quality), loadPilot(rpg.pilot || 'sola').catch(() => null), ...Object.keys(NPC_PILOT).map((k) => loadPilot(npcPilot(k)).catch(() => null)), loadActors([LOOK.cls, 'rogue', ...Object.values(NPC_CLS), ...TALKERS.map((t) => t.cls), ...MOB_CLS.filter((c) => CLASSES[c])]).then(() => loadMobs(MOB_CLS))]);
+    [world] = await Promise.all([buildWorld(scene, S.quality, rpg.worldSeed), loadPilot(rpg.pilot || 'sola').catch(() => null), ...Object.keys(NPC_PILOT).map((k) => loadPilot(npcPilot(k)).catch(() => null)), loadActors([LOOK.cls, 'rogue', ...Object.values(NPC_CLS), ...TALKERS.map((t) => t.cls), ...MOB_CLS.filter((c) => CLASSES[c])]).then(() => loadMobs(MOB_CLS))]);
   } catch (e) {
     console.warn('w3d: không tải được mô hình', e);
     renderer.dispose(); root.remove(); document.body.style.overflow = prevOverflow;
@@ -1746,7 +1749,18 @@ async function mountInner(el, host) {
   // ---------- Vòng lặp ----------
   const focus = new THREE.Vector3(P.x, 0, P.z), goal = new THREE.Vector3();
   let snapCam = true, zoom = 1, last = performance.now(), running = true, raf = 0;
-  let frameAvg = 16, lastZone = '', mapT = 0;
+  let frameAvg = 16, lastZone = '', mapT = 0, lastWeather = '';
+  // chỉ khi chạy thử ở máy (localhost): dịch chuyển, đổi thời tiết để kiểm tra
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__w3d = { P, tp: (x, z) => { P.x = x; P.z = z; snapCam = true; }, weather: (w) => weather.set(w), hl: () => import('./w3d/scenery.js').then((m) => m.highlands()) };
+  // Thời tiết theo vùng (v3.13.0): Rừng Sương hay có sương, Đền Bóng Tối hay giông, đỉnh núi gió và tuyết
+  const weather = makeWeather(scene, { quality: S.quality });
+  const RBIAS = { desert: 'desert', fjord: 'snow', jungle: 'jungle', skypalace: 'peak', fireland: 'dark', marble: 'default' };
+  function weatherBias() {
+    if (curRealm) return RBIAS[curRealm] || 'default';
+    if (heightAt(P.x, P.z) > 7) return 'peak';
+    const id = zoneAt(P.z).id;
+    return id === 'mistforest' ? 'mist' : id === 'darktemple' ? 'dark' : 'default';
+  }
   const v3 = new THREE.Vector3(), qTilt = new THREE.Quaternion(), zAxis = new THREE.Vector3(0, 0, 1);
   let frameDt = 0, heroDead = false;
   function heroAct(name, speed = 1, hold = false) { hero.play(name, { once: true, speed, hold, then: hold ? null : () => hero.play('Idle') }); }
@@ -1829,12 +1843,17 @@ async function mountInner(el, host) {
     const k = 1 - Math.exp(-12 * dt);
     const walk = WALK * (sb.on('speed') ? 1.6 : 1);
     P.vx += (ix * walk - P.vx) * k; P.vz += (iz * walk - P.vz) * k;
+    const ox = P.x, oz = P.z;
     P.x += P.vx * dt; P.z += P.vz * dt;
     curRealm = realmAt(P.z);
     // đi tới gần vùng nào thì dựng vùng đó (đại thế giới liền mạch, không cần qua cổng)
     for (const [id, oz] of Object.entries(REALM_Z)) if (!realms[id] && P.z < oz + 55 && !adv.inCave) realmOf(id);
     for (const R of Object.values(realms)) if (!R.pruned) { R.pruned = true; sb.prune(R.colliders); }
     collide(P, 0.45, adv.colliders() || world.colliders);
+    // Cao nguyên: không lội sông sâu, không leo vách quá dốc (trượt theo trục còn đi được)
+    if (!adv.inCave && !canStep(ox, oz, P.x, P.z)) {
+      if (canStep(ox, oz, P.x, oz)) P.z = oz; else if (canStep(ox, oz, ox, P.z)) P.x = ox; else { P.x = ox; P.z = oz; P.vx *= 0.3; P.vz *= 0.3; }
+    }
     const spd = Math.hypot(P.vx, P.vz);
     if (P.vx < -0.2) P.dir = -1; else if (P.vx > 0.2) P.dir = 1;
     if (spd > 0.4) { P.walkT += dt * (5 + spd); P.dust -= dt; if (P.dust <= 0) { P.dust = 0.24; puff(P.x - P.vx * 0.05, P.z + 0.1, 0.55); } }
@@ -1964,22 +1983,23 @@ async function mountInner(el, host) {
       // quái không trong trận và cách xa > 12 m: hoạt ảnh tính cách khung (đỡ tốn CPU điện thoại)
       m.adt = (m.adt || 0) + frameDt;
       if (battle?.m === m || Math.hypot(m.x - P.x, m.z - P.z) < 12 || (m.odd = !m.odd)) { v.update(m.adt); m.adt = 0; }
-      m.shadow.position.set(mx, 0.04, mz);
+      m.shadow.position.set(mx, gy + 0.04, mz);
     }
     for (const n of npcs) {
-      n.shadow.position.set(n.x, 0.04, n.z);
+      n.shadow.position.set(n.x, heightAt(n.x, n.z) + 0.04, n.z);
       n.mark.visible = !!n.markK && !battle && n.act.obj.visible;
       if (n.mark.visible) n.mark.position.set(n.x, (n.fixed ? 3.7 : 3.25) + Math.sin(t * 3 + n.x) * 0.1, n.z);
     }
-    if (pet) { const hop = Math.abs(Math.sin(t * 6)) * 0.12; pet.sp.mesh.position.set(pet.x, heightAt(pet.x, pet.z) + hop, pet.z); pet.sp.mesh.quaternion.copy(camQ); pet.shadow.position.set(pet.x, 0.04, pet.z); }
+    if (pet) { const hop = Math.abs(Math.sin(t * 6)) * 0.12; pet.sp.mesh.position.set(pet.x, heightAt(pet.x, pet.z) + hop, pet.z); pet.sp.mesh.quaternion.copy(camQ); pet.shadow.position.set(pet.x, heightAt(pet.x, pet.z) + 0.04, pet.z); }
     for (const d of dusts) { if (d.userData.t < 1) { d.userData.t += 1 / 30; const k2 = d.userData.t; d.material.opacity = 0.55 * (1 - k2); d.scale.setScalar(d.userData.s * (0.6 + k2 * 1.4)); d.position.y = 0.15 + k2 * 0.3; } }
   }
 
   function cameraUpdate(dt) {
     zoom += ((battle ? 0.72 : dialog ? 0.85 : 1) - zoom) * (1 - Math.exp(-5 * dt));
-    if (battle) { goal.set((P.x + battle.m.x) / 2, 0, (P.z + battle.m.z) / 2 + 4.2); }
-    else if (dialog) { goal.set(P.x, 0, P.z + 3.4); }
-    else { goal.set(P.x + P.vx * 0.28, 0, P.z + P.vz * 0.28 - 1.6); }
+    const gy = heightAt(P.x, P.z) * 0.9; // máy quay nâng theo địa hình (leo núi)
+    if (battle) { goal.set((P.x + battle.m.x) / 2, gy, (P.z + battle.m.z) / 2 + 4.2); }
+    else if (dialog) { goal.set(P.x, gy, P.z + 3.4); }
+    else { goal.set(P.x + P.vx * 0.28, gy, P.z + P.vz * 0.28 - 1.6); }
     if (snapCam) { focus.copy(goal); snapCam = false; }
     else focus.lerp(goal, 1 - Math.exp(-6 * dt));
     camera.position.copy(focus).addScaledVector(CAM_OFF, zoom);
@@ -2052,6 +2072,7 @@ async function mountInner(el, host) {
     const fz = Math.min(1, Math.max(0, (-41 - P.z) / 6));
     lightT -= dt; if (lightT <= 0) { lightT = 0.5; night = lighting(fz); if (adv.light()) night = 1; }
     world.update(dt, t, curRealm ? SPAWN : P, night);
+    weather.update(dt, { focus, bias: weatherBias(), fog: scene.fog, hemi, sun, indoor: !!adv.inCave, onBolt: () => { tone(70, 40, 700, 'sawtooth', 0.035); shake(0.12); } });
     U.hero.value.set(P.x, 0, P.z);
     sb.update(dt, t);
     { const bh = sb.hud(); if (bh !== lastBuffs) { lastBuffs = bh; $('#wBuffs').innerHTML = bh; } }
@@ -2061,7 +2082,7 @@ async function mountInner(el, host) {
     if (SHADOW) {
       // bám theo tâm nhìn, làm tròn theo ô bóng để bóng không rung khi đi
       const q = 34 / sun.shadow.mapSize.x;
-      sun.target.position.set(Math.round(focus.x / q) * q, 0, Math.round(focus.z / q) * q);
+      sun.target.position.set(Math.round(focus.x / q) * q, focus.y, Math.round(focus.z / q) * q);
       sun.position.copy(sun.target.position).add(SUN_OFF);
     }
     renderer.render(scene, camera);
@@ -2070,9 +2091,15 @@ async function mountInner(el, host) {
     mapT -= dt; if (mapT <= 0) {
       mapT = 0.2; drawMap(); updateAtk(); updateMarks();
       const rm = curRealm && mapOf(curRealm);
-      const z = adv.zone() || (rm ? { id: rm.id, name: rm.name, lv: rm.lv } : zoneAt(P.z));
-      if (z.id !== lastZone) {
-        lastZone = z.id; $('#wZone').innerHTML = `${z.name}<small>${z.lv}</small>`;
+      const z = adv.zone() || (rm ? { id: rm.id, name: rm.name, lv: rm.lv } : zoneAt(P.z, P.x));
+      const wk = adv.inCave ? '' : weather.state;
+      if (wk !== lastWeather && lastZone) { if (wk) feed(`<span class="s">[Thời tiết]</span> ${weather.info.em} ${weather.info.name}`); }
+      if (z.id !== lastZone || wk !== lastWeather) {
+        const zoneChanged = z.id !== lastZone;
+        lastWeather = wk;
+        $('#wZone').innerHTML = `${z.name}<small>${z.lv}${wk ? ` · ${weather.info.em}` : ''}</small>`;
+        if (!zoneChanged) { mapT = 0.2; return; }
+        lastZone = z.id;
         const mz = mapOf(z.id);
         if (lastZone) feed(`<span class="s">[Bản đồ]</span> Đến ${z.name} (${z.lv})${mz ? ` · Map ${mz.n}: ${esc(mz.culture)}` : ''}${mz && tierIdx < mz.tier ? ` · ⚠️ dành cho Bậc ${mz.tier}+` : ''}`);
       }
@@ -2081,6 +2108,7 @@ async function mountInner(el, host) {
   }
 
   const destroy = () => {
+    weather.dispose();
     cancelAnimationFrame(raf);
     joy.destroy();
     window.removeEventListener('resize', onResize);

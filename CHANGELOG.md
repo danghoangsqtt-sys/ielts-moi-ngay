@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.14.0 · 2026-12-16
+
+- ⛰️ **Thế giới 3D rộng gấp ba**: hai cao nguyên sinh tự động theo từng người học, có núi, đỉnh tuyết, sông uốn khúc, suối, bậc thang đá leo lên đỉnh, cầu và bãi đá qua sông, thêm quái ở cao nguyên.
+- 🌦️ **Thời tiết**: nắng, mây, mưa, giông có chớp, tuyết, sương mù, gió lá, đổi theo vùng.
+- `ielts-v184`.
+
 ## 3.13.0 · 2026-12-16
 
 - 🤖 **Thủ Thành 3D**: quái là Quân đoàn Starglade phe Ember (lính cận chiến, pháp sư, cỗ máy công thành, hộ vệ khổng lồ làm boss), chạy, đánh, trúng đòn, ngã có hoạt ảnh riêng. Chỉ số quái không đổi.
