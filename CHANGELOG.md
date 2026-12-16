@@ -2,6 +2,11 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.7.0 · 2026-12-16
+
+- 🌌 **Thế giới 3D**: nhân vật chính là Lữ khách bạn chọn ở Thảo Nguyên (cánh và hào quang theo bậc vẫn còn). Cây Starglade theo vùng: Làng và Đồng Cỏ xanh mát, Rừng Trúc Sương thông xanh lam, Thành Cổ lá thu, Đền Bóng Tối cây tím và gỗ đổ.
+- `ielts-v177`.
+
 ## 3.6.0 · 2026-12-16
 
 - 🌌 **Thảo Nguyên Linh Thú theo phong cách Starglade**: rừng cây Ash, Fir, Larch, Rowan; bụi hoa, dương xỉ, lau sậy quanh hồ; đá và pha lê trên bậc thang. Lá rung theo gió, cỏ rạp khi nhân vật đi qua.

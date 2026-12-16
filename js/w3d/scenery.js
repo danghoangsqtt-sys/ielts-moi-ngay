@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { advBlocked } from './advmap.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { loadSgNature, sgMaterials, sgHeight, SG_UNIFORMS } from '../sg/kit.js';
 
 export const BOUNDS = { minX: -17, maxX: 17, minZ: -463, maxZ: 11.5 }; // v1.39: nối liền 6 vùng phía bắc (realms.js)
 export const SPAWN = { x: 0, z: 3 };
@@ -202,8 +203,28 @@ class Trees {
   }
 }
 
+// v3.6.0: cây Starglade theo vùng (Làng/Đồng Cỏ: Ash xanh · Rừng Sương: Fir, Larch · Thành Cổ: Ash lá thu · Đền Bóng Tối: gỗ đổ, Ash tím)
+const SG_TREE = {
+  village: ['Ash0', 'Ash2', 'Ash0', 'Ash3'],
+  meadow: ['Ash0', 'Ash2', 'Larch0', 'Ash3'],
+  forest: ['Fir0', 'Fir2', 'Fir3', 'Larch1', 'Larch2', 'Fir4'],
+  castle: ['Ash5', 'Ash1', 'Larch3', 'Fallen0'],
+  temple: ['Ash4', 'Fallen1', 'Fallen0', 'Deepwillow'],
+};
+class SgTrees extends Trees {
+  constructor(geos, hi) { super({ geos, map: null }, [], hi); this.mat = sgMaterials().soft; }
+  addSg(key, x, y, z, ry, s, R) {
+    const zone = z > -12 ? 'village' : z > -42 ? 'meadow' : z > CASTLE_Z ? 'forest' : z > TEMPLE_Z ? 'castle' : 'temple';
+    const list = key === 'stump' ? ['Fallen0', 'Fallen1'] : SG_TREE[zone];
+    const name = list[Math.floor(R() * list.length)];
+    if (!this.kit.geos[name]) return;
+    const big = !['treeA', 'treeB', 'stump'].includes(key);
+    this.add(name, x, y, z, ry, sgHeight(name) * (big ? 1.05 : 0.8) * s);
+  }
+}
+
 export async function buildWorld(scene, quality = 'high') {
-  const kit = await loadKit();
+  const [kit, sg] = await Promise.all([loadKit(), loadSgNature().catch(() => null)]);
   const R = rng(20261208);
   const pick = (a) => a[Math.floor(R() * a.length)];
   const colliders = { circles: [], boxes: [] };
@@ -414,7 +435,7 @@ export async function buildWorld(scene, quality = 'high') {
   scene.add(st.mesh());
 
   // ---------- Cây (InstancedMesh có gió) ----------
-  const trees = new Trees(kit, ['treeA', 'treeB', 'tAs', 'tAm', 'tBs', 'tBm', 'tAl', 'tBl', 'stump'], hi);
+  const trees = sg ? new SgTrees(sg, hi) : new Trees(kit, ['treeA', 'treeB', 'tAs', 'tAm', 'tBs', 'tBm', 'tAl', 'tBl', 'stump'], hi);
   const blobs = new Inst(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: blobTex(), transparent: true, depthWrite: false, color: '#ffffff' }), 320);
   const GREEN = ['#6fae4f', '#5c9a44', '#86c15f', '#79b356'];
   const DARK = ['#3f7a46', '#356b3d', '#4b8a50'];
@@ -431,7 +452,8 @@ export async function buildWorld(scene, quality = 'high') {
   const tree = (x, z, key, s = 1) => {
     const g = Math.max(0, groundH(x, z));
     const big = !['treeA', 'treeB', 'stump'].includes(key);
-    trees.add(key, x, g - 0.05, z, R() * 6, s * (big ? 2.8 : 3.2) * (0.85 + R() * 0.35));
+    if (sg) trees.addSg(key, x, g - 0.05, z, R() * 6, s * (0.85 + R() * 0.35), R);
+    else trees.add(key, x, g - 0.05, z, R() * 6, s * (big ? 2.8 : 3.2) * (0.85 + R() * 0.35));
     blobs.add(x, 0.03, z, big ? 4.6 * s : 2.2 * s, 1, big ? 4.6 * s : 2.2 * s, '#ffffff');
     colliders.circles.push({ x, z, r: big ? 1.5 * s : 0.42 * s });
   };
@@ -554,6 +576,8 @@ export async function buildWorld(scene, quality = 'high') {
     lanterns: lanterns.mesh,
     update(dt, t, hero, night) {
       U.time.value = t;
+      SG_UNIFORMS.uTime.value = t;
+      SG_UNIFORMS.uHero.value.set(U.hero.value.x, U.hero.value.z);
       ripple.offset.x = (ripple.offset.x + dt * 0.03) % 1;
       ripple2.offset.y = (ripple2.offset.y + dt * 0.02) % 1;
       // cánh hoa quanh nhân vật

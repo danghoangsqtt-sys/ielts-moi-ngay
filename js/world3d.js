@@ -17,6 +17,7 @@ import { RPG_MOBS, RPG_ZONES, RPG_DAILY_FULL_BATTLES, RPG_SHOP } from './rpg-dat
 import { drawMobArt, drawNpc, evoStageOf, mobPreviewURL } from './rpg-art.js';
 import { getRpg, saveRpg, catchProb } from './rpg-store.js';
 import { lookOf, makeWings } from './w3d/looks.js';
+import { makePilot, loadPilot } from './sg/pilots.js';
 import { makeFx, SKILL_FX, SKILL_MAX, SKILL_MUL, HIT_COLOR } from './w3d/fx.js';
 import { makeAdventure, advOf, MATS, RECIPES } from './w3d/adventure.js';
 import { makeSandbox, SB_MATS, CONSUMABLES, bagOf } from './w3d/sandbox.js';
@@ -271,7 +272,7 @@ async function mountInner(el, host) {
 
   let world;
   try {
-    [world] = await Promise.all([buildWorld(scene, S.quality), loadActors([LOOK.cls, 'rogue', ...Object.values(NPC_CLS), ...TALKERS.map((t) => t.cls), ...MOB_CLS.filter((c) => CLASSES[c])]).then(() => loadMobs(MOB_CLS))]);
+    [world] = await Promise.all([buildWorld(scene, S.quality), loadPilot(rpg.pilot || 'sola').catch(() => null), loadActors([LOOK.cls, 'rogue', ...Object.values(NPC_CLS), ...TALKERS.map((t) => t.cls), ...MOB_CLS.filter((c) => CLASSES[c])]).then(() => loadMobs(MOB_CLS))]);
   } catch (e) {
     console.warn('w3d: không tải được mô hình', e);
     renderer.dispose(); root.remove(); document.body.style.overflow = prevOverflow;
@@ -302,7 +303,10 @@ async function mountInner(el, host) {
 
   // ---------- Nhân vật ----------
   const art = { src: `./img/hero/hero-${String(tier.img).padStart(2, '0')}.webp` };
-  const hero = makeActor(LOOK.cls, { height: 2.15, look: LOOK });
+  // v3.6.0: Lữ khách Starglade (meta.rpg.pilot) thay Hiệp sĩ KayKit; giữ cánh bậc 8, hào quang bậc 5. Lỗi tải thì dùng Hiệp sĩ.
+  const mkHero = async () => (await makePilot(rpg.pilot || 'sola', { height: 2.15 }).catch(() => null)) || makeActor(LOOK.cls, { height: 2.15, look: LOOK });
+  const hero = await mkHero();
+  const dollHero = await mkHero();
   scene.add(hero.obj); hero.play('Idle');
   const wings = LOOK.wings ? makeWings(LOOK.wings) : null;
   if (wings) hero.obj.add(wings);
@@ -316,7 +320,7 @@ async function mountInner(el, host) {
   doll.cam.position.set(0, 1.2, 5.4); doll.cam.lookAt(0, 1.02, 0);
   function dollMount(cv) {
     if (!doll.actor) {
-      doll.actor = makeActor(LOOK.cls, { height: 2.15, look: LOOK });
+      doll.actor = dollHero;
       if (LOOK.wings) doll.actor.obj.add(makeWings(LOOK.wings));
       doll.scene.add(doll.actor.obj); doll.actor.play('Idle');
       doll.actor.obj.traverse((o) => { o.castShadow = false; });

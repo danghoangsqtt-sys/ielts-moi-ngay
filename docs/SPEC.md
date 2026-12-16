@@ -507,6 +507,10 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Gói `assets/sg/*` tải lười khi mở thế giới, lưu vào kho hình (`ASSET_CACHE`), không nạp sẵn lúc cài app. Thảo Nguyên dùng ≈ 4,3 MB cây cỏ + ≈ 1 MB mỗi nhân vật.
 - Dữ liệu mới: `meta.rpg.pilot` (đang dùng, mặc định `sola`), `meta.rpg.pilots` (đã mở khoá). Trường mới có mặc định, không cần migration.
 
+### 4.65 🌌 Thế giới 3D theo phong cách Starglade (v3.7.0)
+- **Nhân vật chính** là Lữ khách đang chọn (`meta.rpg.pilot`, chọn ở Thảo Nguyên), thay Hiệp sĩ KayKit; nhân vật trong Túi đồ cũng vậy. Cánh bậc 8 và hào quang bậc 5 giữ nguyên. Lữ khách cầm vũ khí riêng của mình (gắn liền vào lưới), nên trang bị vẫn tính chỉ số nhưng không hiện mô hình vũ khí KayKit; độ hiếm Hiếm trở lên hoặc từ +7 làm nhân vật toả sáng nhẹ, hạt sáng ở tay cầm vẫn bám theo xương tay (`hand()` dò xương kéo nhóm đỉnh dài nhất). Động tác cũ (chém, phép, ném, ăn mừng) dùng hoạt ảnh Attack; bị đánh nháy đỏ (`setTint`). Lỗi tải thì dùng Hiệp sĩ như cũ.
+- **Cây** 4 vùng đầu theo vùng: Làng, Đồng Cỏ: Ash xanh, Larch · Rừng Trúc Sương: Fir, Larch · Thành Cổ: Ash lá thu, gỗ đổ · Đền Bóng Tối: Ash tím, gỗ đổ, Deepwillow (`SgTrees` trong `js/w3d/scenery.js`). Gió dùng chung đồng hồ `SG_UNIFORMS`. Map 5–10, NPC, quái giữ nguyên (Phase 31B tiếp).
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

@@ -206,7 +206,8 @@ Cập nhật 15/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 ## v3.6 → v3.8 · 🌌 Phong cách Starglade cho 3 thế giới game (Phase 31)
 - Brainstorm: `docs/brainstorm/session-2026-12-16-starglade-worlds.md`. Người học là đồng tác giả Starglade, cho phép dùng tài nguyên. Ngân sách ≤ 8 MB mỗi thế giới, tải lười.
 - ✅ 31A (v3.6.0): bộ chuyển đổi `tools/starglade/` (arbor → glb; Pilot → glb có xương qua Chrome không giao diện), `js/sg/kit.js`, `js/sg/quality.js`, `js/sg/pilots.js`; Thảo Nguyên: cây cỏ, đá Starglade, 🧭 Lữ khách mở khoá bằng vàng, dân làng chibi.
-- [ ] 31B: Thế giới 3D: 10 vùng dùng cây cỏ Starglade theo vùng, Lữ khách thay Hiệp sĩ (gắn vũ khí gear vào xương tay, giữ hào quang bậc 5, cánh bậc 8), NPC chibi.
+- ✅ 31B phần 1 (v3.7.0): Lữ khách thay Hiệp sĩ (giữ cánh, hào quang; vũ khí riêng của Lữ khách, độ hiếm hiện bằng ánh sáng), cây Starglade theo 4 vùng đầu.
+- [ ] 31B phần 2: map 5–10 (đá, pha lê Prism/Shard cho Vịnh Băng, Thiên Cung), NPC và dân làng chibi (cần xuất thêm Lữ khách, giữ ≤ 8 MB).
 - [ ] 31C: Thủ Thành 3D: tháp/nhà chính bằng Pylon/Relay/Core (`art/arcana`, cần bộ giải mã hoạt ảnh đỉnh 234 khung), lính chibi (`art/legion`, định dạng LGR1, đã đọc được bộ nạp).
 - [ ] 31D: Linh thú Spirits (`art/wildlife/spirits.wld.gz`, định dạng WLD1): loài cũ đổi hình (giữ id), Spirit dư thành loài hoang mới.
 - [ ] Nén meshopt cho `assets/sg/*.glb` (cần thêm bộ giải mã meshopt vào `vendor/`).
