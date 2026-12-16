@@ -561,6 +561,11 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - `js/game-loader.js`: màn tải chung (biểu tượng xoay, thanh tiến độ, bước đang làm, mẹo IELTS, tên tác giả) cho Thảo Nguyên, Thế giới 3D, Thủ Thành; tắt khi khung hình đầu đã vẽ / tài nguyên đã nạp, tối đa 40 giây.
 - `tools/pet3d-gallery.html`: trang chạy thử ở máy xem cả 20 loài (`?stage=evo2`, `?wild=1`).
 
+### 4.75 Sửa âm thanh nghe, cài đặt Giải trí, nút Đánh (v3.16.1)
+- Mọi lối thoát trận (rời, trả lời, thắng, thua, đóng bảng, thoát game) gọi `stopSpeech()` (dừng cả giọng Neural lẫn giọng máy). Thế giới 3D, Thảo Nguyên, PvP.
+- Thế giới 3D › Cài đặt: hàng "🎮 Kiểu chơi" đứng đầu, có dòng mô tả; `relax` giữ nguyên khoá cũ.
+- Nút Đánh 92 px, biểu tượng SVG hai thanh kiếm, vòng sáng; nhãn ngữ cảnh (Nói, Chơi…) hiện biểu tượng cảm xúc trên nền xanh.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

@@ -15,6 +15,7 @@ import { startQuality, FpsGuard, DPR_OF } from './sg/quality.js';
 import { makeSpirit } from './sg/spirits.js';
 import { makeSpecies3D } from './pet-3d-species.js';
 import { gameLoader } from './game-loader.js';
+import { stopSpeech } from './speech.js';
 import { makePilot, PILOTS, pilotById } from './sg/pilots.js';
 import { getRpg, saveRpg } from './rpg-store.js';
 import { createArena, ARENA_LAYOUT } from './pet-world-arena.js';
@@ -1043,6 +1044,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     }
 
     const closeBattle = () => {
+      stopSpeech(); // rời trận: tắt luôn bài nghe đang đọc
       clearInterval(battleTimer); battleTimer = null;
       endArena();
       battleEl.hidden = true;
@@ -1165,6 +1167,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     const handleAnswer = async (picked, q, limitMs) => {
       if (locked) return;
       locked = true;
+      stopSpeech();
       clearInterval(battleTimer);
       const elapsedMs = Date.now() - qStartAt;
       const ansIdx = q.ans ?? q.answerIdx ?? 0;
@@ -1218,6 +1221,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     };
 
     const finishBattle = async (won) => {
+      stopSpeech();
       const today = dstr();
       if (farmMeta.wildDay !== today) {
         farmMeta.wildDay = today;
@@ -2594,6 +2598,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
 
   activeCleanup = () => {
     stopped = true;
+    stopSpeech();
     gameLoader.done(true);
     weather.dispose();
     cancelAnimationFrame(rafId);

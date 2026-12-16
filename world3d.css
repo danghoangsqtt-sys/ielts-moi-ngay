@@ -60,10 +60,21 @@
 
 /* Nút kỹ năng (trắng, viền mảnh) + nút đánh (đen kiểu Notion) */
 .w3d-skills{position:absolute;right:10px;bottom:calc(70px + var(--sb));width:186px;height:186px}
-.w3d-atk{position:absolute;right:4px;bottom:4px;width:80px;height:80px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:24px;line-height:1;background:var(--tx);color:#fff;box-shadow:0 4px 12px rgba(15,15,15,.25);transition:transform .08s,opacity .2s}
-.w3d-atk small{font-size:10.5px;font-weight:600;margin-top:4px;letter-spacing:.04em}
-.w3d-atk:active{transform:scale(.93)}
-.w3d-atk.dim{opacity:.55}
+.w3d-atk{position:absolute;right:2px;bottom:2px;width:92px;height:92px;border-radius:50%;border:3px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1;color:#fff;background:radial-gradient(circle at 35% 28%,#ffb067 0%,#f0592b 45%,#b3171c 100%);box-shadow:0 6px 16px rgba(120,20,10,.4),inset 0 -6px 12px rgba(80,0,0,.35),inset 0 5px 10px rgba(255,230,180,.55);transition:transform .08s,opacity .2s,filter .2s;-webkit-tap-highlight-color:transparent}
+.w3d-atk::before{content:'';position:absolute;inset:-9px;border-radius:50%;border:2px solid rgba(255,170,90,.75);animation:w3dAtkPulse 1.6s ease-out infinite;pointer-events:none}
+.w3d-atk-ic{display:flex;align-items:center;justify-content:center;height:42px;font-size:34px;filter:drop-shadow(0 2px 2px rgba(60,0,0,.45))}
+.w3d-atk-ic svg{width:44px;height:44px}
+.w3d .w3d-atk small{color:#fff;font-size:12px;font-weight:800;margin-top:3px;letter-spacing:.08em;text-shadow:0 1px 2px rgba(60,0,0,.6)}
+.w3d-atk.emo{background:radial-gradient(circle at 35% 28%,#9ad8ff 0%,#3b82f6 50%,#1e3a8a 100%);box-shadow:0 6px 16px rgba(20,40,120,.4),inset 0 -6px 12px rgba(0,0,60,.35),inset 0 5px 10px rgba(220,240,255,.55)}
+.w3d-atk.emo::before{border-color:rgba(140,200,255,.75)}
+.w3d-atk:active{transform:scale(.92)}
+.w3d-atk.dim{opacity:.92;filter:saturate(.8) brightness(.95)}
+.w3d-atk.dim::before{animation:none;opacity:0}
+@keyframes w3dAtkPulse{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.18);opacity:0}}
+@media (prefers-reduced-motion:reduce){.w3d-atk::before{animation:none}}
+.w3d-setrow>span:first-child small{display:block;font-size:12px;color:var(--mut);margin-top:2px;font-weight:400}
+.w3d-setmode{flex-wrap:wrap}
+.w3d-setrow>span:last-child{flex-wrap:wrap;justify-content:flex-end}
 .w3d-sk{position:absolute;width:52px;height:52px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:18px;line-height:1;background:#fff;color:var(--tx);box-shadow:var(--sh);transition:transform .08s}
 .w3d-sk small{font-size:8.5px;font-weight:600;margin-top:3px;color:var(--mut)}
 .w3d-sk:active{transform:scale(.92)}

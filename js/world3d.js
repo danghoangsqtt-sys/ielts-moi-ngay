@@ -28,7 +28,7 @@ Object.assign(MATS, SB_MATS); MATS.wood.en ||= 'wood'; MATS.rope.en ||= 'rope';
 import { TIERS, SKILLS, STATS, tierImg, tierTitle, HERO_PROFILES } from './balance.js';
 import { esc, dstr, shuffle, norm } from './utils.js';
 import { getMeta, setMeta } from './db.js';
-import { speak, speakDialog, SR, recognize } from './speech.js';
+import { speak, speakDialog, SR, recognize, stopSpeech } from './speech.js';
 import { dialogLines } from './reading.js';
 import { weightedPick, queueInfo } from './srs.js';
 import { deckExtras, preferFresh, markAsked } from './game-quiz.js';
@@ -48,6 +48,8 @@ const MODES = {
 const skOf = (m) => (MODES[m] || { sk: 'voc' }).sk;
 // Độ khó bài đọc/nghe (lv 1–5 trong data/tests.json) theo vùng của quái
 const PASS_LV = { A1: [1, 2], A2: [1, 2], B1: [2, 3], B2: [3, 4], C1: [4, 5], C2: [5, 5] };
+// v3.16.1: biểu tượng nút Đánh (hai thanh kiếm bắt chéo, vẽ SVG cho sắc nét)
+const ATK_SVG = `<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><defs><linearGradient id="w3dBlade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe3ff"/></linearGradient></defs><g stroke="#3a1206" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 6 L12 6 L33 27 L29 31 L8 10 Z" fill="url(#w3dBlade)"/><path d="M40 6 L36 6 L15 27 L19 31 L40 10 Z" fill="url(#w3dBlade)"/><path d="M26 30 L33 23 L36 26 L29 33 Z M22 30 L15 23 L12 26 L19 33 Z" fill="#ffd34f"/><path d="M33 31 L39 37 M15 31 L9 37" stroke-width="4.2"/><path d="M33 31 L39 37 M15 31 L9 37" stroke="#8a4a1c" stroke-width="2.2"/><circle cx="40.5" cy="38.5" r="3" fill="#ffd34f"/><circle cx="7.5" cy="38.5" r="3" fill="#ffd34f"/></g></svg>`;
 const DEF_SET = { quality: 'high', shake: true, sound: true, clock: 'real', cls: 'knight', relax: false };
 // NPC trong làng dùng mô hình nào
 const NPC_CLS = { elder: 'mage', merchant: 'rogue_hooded', blacksmith: 'barbarian' };
@@ -219,7 +221,7 @@ async function mountInner(el, host) {
       <button class="w3d-sk s2" data-mode="listen">🎧<small>Nghe</small></button>
       <button class="w3d-sk s3" data-mode="write">✍️<small>Viết</small></button>
       ${SR ? '<button class="w3d-sk s4" data-mode="speak">🗣️<small>Nói</small></button>' : ''}
-      <button class="w3d-atk" id="wAtk"><span id="wAtkEm">⚔️</span><small id="wAtkTx">ĐÁNH</small></button>
+      <button class="w3d-atk" id="wAtk" aria-label="Đánh"><span class="w3d-atk-ic" id="wAtkEm">${ATK_SVG}</span><small id="wAtkTx">ĐÁNH</small></button>
     </div>
     <nav class="w3d-menu">
       <button data-menu="hero">🧑<small>Nhân vật</small></button>
@@ -698,6 +700,7 @@ async function mountInner(el, host) {
     else feed(`<span class="s">[Kỹ năng]</span> Đã chọn ${MODES[nextMode].em} ${MODES[nextMode].name}. Lại gần quái để ra đòn.`);
   }));
   root.querySelector('.w3d-sk[data-mode="read"]').classList.add('sel');
+  let atkIc = 'atk'; // biểu tượng đang hiện trên nút Đánh
   $('#wAtk').addEventListener('click', () => {
     const ae = adv.near(2.2);
     if (ae) return adv.interact(ae);
@@ -722,7 +725,7 @@ async function mountInner(el, host) {
 
   // ---------- Bảng dưới (trận đánh, NPC, menu) ----------
   const openSheet = (html, cls = '') => { sheet.className = `w3d-sheet open ${cls}`; sheet.innerHTML = html; root.classList.add('sheet-on'); joy.reset(); };
-  const closeSheet = () => { try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {} sheet.className = 'w3d-sheet'; sheet.innerHTML = ''; root.classList.remove('sheet-on'); dialog = null; battle = null; };
+  const closeSheet = () => { stopSpeech(); sheet.className = 'w3d-sheet'; sheet.innerHTML = ''; root.classList.remove('sheet-on'); dialog = null; battle = null; };
   sheet.addEventListener('click', (e) => { const s = e.target.closest('[data-say]'); if (!s) return; if (s.dataset.dialog) speakDialog(dialogLines({ text: s.dataset.say, speakers: null })); else speak(s.dataset.say, undefined, s.dataset.voice || undefined); });
 
   // ---------- Phiêu lưu: hòm đồ, câu đố, chế tạo, hang, bẫy, chó rượt (js/w3d/adventure.js) ----------
@@ -991,7 +994,7 @@ async function mountInner(el, host) {
       body = `<div class="w3d-opts">${q.opts.map((o, k) => { const cls = b.ans == null ? '' : isRight(o, k) ? 'ok' : k === b.ans ? 'no' : ''; return `<button class="${cls}" data-k="${k}" ${b.ans != null ? 'disabled' : ''}>${q.label(o)}</button>`; }).join('')}</div>`;
     }
     openSheet(`<div class="w3d-brow"><span>${STYLE[b.style].em} <b>${b.m.elite ? '★ ' : ''}${esc(s.name)}</b> · Lv ${b.m.lv}${b.m.elite ? ' · Tinh anh' : ''}</span><span class="w3d-hpbar"><i style="width:${hpPct}%"></i></span>${b.combo >= 2 ? `<span class="combo">Combo x${b.combo} 🔥</span>` : ''}<span class="w3d-sp ${b.sp >= SKILL_MAX ? 'full' : ''}" title="Tuyệt kỹ: ${SKILL_MAX} câu đúng thì câu đúng tiếp theo tung ${esc((SKILL_FX[b.mode] || SKILL_FX.read).name)}">${'◆'.repeat(b.sp)}${'◇'.repeat(SKILL_MAX - b.sp)}${b.sp >= SKILL_MAX ? ` ${(SKILL_FX[b.mode] || SKILL_FX.read).em} Sẵn sàng` : ''}</span></div>
-      ${S.relax ? '<div class="w3d-chips"><span class="w3c on">🎯 Thư giãn: câu hỏi nhanh</span></div>' : `<div class="w3d-chips">${chips}</div>`}
+      ${S.relax ? '<div class="w3d-chips"><span class="w3c on">🎮 Chơi giải trí: câu hỏi nhanh</span></div>' : `<div class="w3d-chips">${chips}</div>`}
       <div class="w3d-q">${q.head}</div>
       ${body}
       <div class="w3d-msg">${b.msg || `Đúng thì chém, sai thì ${esc(s.name)} phản đòn và bạn mất máu. Hết máu là thua, mất một ít EXP. Thắng trận cộng EXP và chỉ số ${SKILLS[skOf(b.mode)].em} ${SKILLS[skOf(b.mode)].name}.`}</div>
@@ -1138,7 +1141,7 @@ async function mountInner(el, host) {
 
   async function answer(ok, k) {
     const b = battle; if (!b || b.ans != null || b.done) return;
-    try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {}
+    stopSpeech();
     b.ans = k;
     const q = b.q, s = b.spec, m = b.m;
     if (q.c && q.kind !== 'listen' && q.kind !== 'speak' && q.kind !== 'mcq') speak(q.c.front);
@@ -1318,7 +1321,7 @@ async function mountInner(el, host) {
     }
     wall = await host.getWallet();
     sfx.win(); shake(0.3); heroAct('Cheer', 1, true);
-    b.done = caught ? 'caught' : 'win';
+    b.done = caught ? 'caught' : 'win'; stopSpeech();
     b.msg = exp || gold ? `+${exp} EXP${gained.length ? ` (${gained.join(' · ')})` : ''} · +${gold} 🪙` : 'Hôm nay đã săn nhiều trận, trận này không thêm thưởng. Thẻ vẫn được tính ôn.';
     if (drop.stones) b.msg += ` · +${drop.stones} 💠 Đá cường hoá`;
     if (gotItem) b.msg += ` · 🎁 <b style="color:${RARITY[gotItem.rar].color}">${esc(itemName(gotItem))} (${RARITY[gotItem.rar].name})</b>`;
@@ -1352,7 +1355,7 @@ async function mountInner(el, host) {
   }
   async function lose() {
     const b = battle; if (!b || b.done) return;
-    b.done = 'lose';
+    b.done = 'lose'; stopSpeech();
     const sk = skOf(b.mode);
     const loss = 1 + Math.floor((b.m.lv || 1) / 6) + (b.spec.boss ? 1 : 0);
     let lost = 0;
@@ -1731,8 +1734,8 @@ async function mountInner(el, host) {
       sheet.querySelectorAll('[data-pet]').forEach((b) => b.addEventListener('click', async () => { rpg = await saveRpg((r) => { r.activePet = b.dataset.pet; }); makePet(); openMenu('pets'); }));
     } else if (kind === 'set') {
       const opt = (k, v, t) => `<button class="w3c ${S[k] === v ? 'on' : ''}" data-set="${k}" data-v="${v}">${t}</button>`;
-      openSheet(`<div class="w3d-setrow"><span>Chất lượng đồ hoạ</span><span>${opt('quality', 'high', 'Cao')}${opt('quality', 'low', 'Tiết kiệm pin, tắt bóng')}</span></div>
-        <div class="w3d-setrow"><span>Kiểu chơi</span><span>${opt('relax', false, 'Đầy đủ 4 kỹ năng')}${opt('relax', true, 'Thư giãn: câu hỏi nhanh')}</span></div>
+      openSheet(`<div class="w3d-setrow w3d-setmode"><span>🎮 Kiểu chơi<small>${S.relax ? 'Giải trí: chỉ câu từ vựng chạm nhanh, bẫy chậm hơn' : 'Học đủ Đọc, Nghe, Viết, Nói trong trận'}</small></span><span>${opt('relax', false, '📚 Học 4 kỹ năng')}${opt('relax', true, '🎮 Chơi giải trí')}</span></div>
+        <div class="w3d-setrow"><span>Chất lượng đồ hoạ</span><span>${opt('quality', 'high', 'Cao')}${opt('quality', 'low', 'Tiết kiệm pin')}</span></div>
         <div class="w3d-setrow"><span>Rung màn hình</span><span>${opt('shake', true, 'Bật')}${opt('shake', false, 'Tắt')}</span></div>
         <div class="w3d-setrow"><span>Âm thanh</span><span>${opt('sound', true, 'Bật')}${opt('sound', false, 'Tắt')}</span></div>
         <div class="w3d-setrow"><span>Ánh sáng</span><span>${opt('clock', 'real', 'Theo giờ thật')}${opt('clock', 'day', 'Luôn ban ngày')}</span></div>
@@ -2050,7 +2053,8 @@ async function mountInner(el, host) {
     const toy = !ae && !n && nearToy();
     const rn = ae || n || toy ? null : sb.near(), lb = ae ? adv.label(ae) : toy ? ['🎲', 'CHƠI'] : rn ? sb.label(rn) : null;
     const m = ae || n || rn ? null : nearest('mob', 10);
-    $('#wAtkEm').textContent = lb ? lb[0] : n ? '💬' : '⚔️';
+    const ic = lb ? lb[0] : n ? '💬' : 'atk';
+    if (atkIc !== ic) { atkIc = ic; $('#wAtkEm').innerHTML = ic === 'atk' ? ATK_SVG : ic; $('#wAtk').classList.toggle('emo', ic !== 'atk'); }
     $('#wAtkTx').textContent = lb ? lb[1] : n ? 'NÓI' : 'ĐÁNH';
     $('#wAtk').classList.toggle('dim', !ae && !n && !m && !rn && !toy);
   }
@@ -2118,7 +2122,7 @@ async function mountInner(el, host) {
     timers.forEach(clearTimeout); timers.clear();
     if (battle) clearTimeout(battle.timer);
     try { mic?.stop(); } catch { /* bỏ qua */ }
-    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    stopSpeech();
     scene.traverse((o) => { o.geometry?.dispose?.(); const m = o.material; (Array.isArray(m) ? m : m ? [m] : []).forEach((x) => { x.map?.dispose?.(); x.dispose?.(); }); });
     renderer.dispose();
     renderer.forceContextLoss?.();
