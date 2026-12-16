@@ -177,7 +177,7 @@ export function cuteEye(r, irisHex = 0x5b3a29) {
 }
 
 // Hoàn thiện nhân vật / linh thú: bóng đổ thật + viền + bóng tròn
-function finishActor(root, blobR) {
+export function finishActor(root, blobR) {
   addShadow(root);
   addOutlines(root);
   if (blobR) addBlobShadow(root, blobR);

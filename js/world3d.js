@@ -32,6 +32,7 @@ import { speak, speakDialog, SR, recognize } from './speech.js';
 import { dialogLines } from './reading.js';
 import { weightedPick, queueInfo } from './srs.js';
 import { deckExtras, preferFresh, markAsked } from './game-quiz.js';
+import { gameLoader } from './game-loader.js';
 
 const HERO_H = 2.5;
 const WALK = 4.6;           // m/s khi đẩy cần hết cỡ
@@ -2135,6 +2136,7 @@ async function mountInner(el, host) {
     travel, realm: () => curRealm, marks: () => npcs.filter((n) => n.markK).map((n) => [n.id, n.markK]), style: () => styleNow(), mobsOf: (z) => mobs.filter((m) => m.zoneId === z).map((m) => mobs.indexOf(m)), sb, mobs, P, openBag: (t) => openBag(t), nearToy, openToys }; // gỡ lỗi: thử hiệu ứng đòn đánh
   drawSprites(performance.now() / 1000);
   $('.w3d-load').classList.add('done');
+  gameLoader.done();
   setTimeout(() => $('.w3d-load')?.remove(), 500);
   frame();
 }

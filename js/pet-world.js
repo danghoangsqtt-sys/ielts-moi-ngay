@@ -12,7 +12,9 @@ import { deckExtras, markDeck } from './game-quiz.js';
 import { WILD_SPECIES } from './pet-wild-species.js';
 import { houseAt, buildRoom } from './pet-world-interior.js';
 import { startQuality, FpsGuard, DPR_OF } from './sg/quality.js';
-import { makeSpirit, spiritOfElem } from './sg/spirits.js';
+import { makeSpirit } from './sg/spirits.js';
+import { makeSpecies3D } from './pet-3d-species.js';
+import { gameLoader } from './game-loader.js';
 import { makePilot, PILOTS, pilotById } from './sg/pilots.js';
 import { getRpg, saveRpg } from './rpg-store.js';
 import { createArena, ARENA_LAYOUT } from './pet-world-arena.js';
@@ -655,9 +657,9 @@ export async function mountPetWorld(hostEl, ctx = {}) {
 
   // Linh Thú đồng hành 3D thật (Shiba / Hỏa Hồ / Thủy Long / Trứng 3D) hoặc sprite 2.5D cho loài khác
   let petActor = null;
-  // v3.9.0: Linh Thú từ cấp 3 mang dáng linh thú Starglade theo hệ (Fox, Shell, Crown), giữ nguyên loài; trứng giữ dáng cũ
+  // v3.16.0: Linh Thú từ cấp 3 mang dáng 3D đúng loài (khớp tranh 2D ở trang chủ); trứng giữ dáng trứng
   let pet3d = activePet && (activePet.lv || 1) >= 3
-    ? makeSpirit(spiritOfElem(activeInfo?.elem), { height: 1.15, fallback: createPetModel3D(activePet, activeInfo) })
+    ? (makeSpecies3D(activePet.speciesId, { lv: activePet.lv, height: 1.0 }) || createPetModel3D(activePet, activeInfo))
     : createPetModel3D(activePet, activeInfo);
   if (pet3d) {
     pet3d.obj.position.set(-1.7, 0, 6.0);
@@ -687,9 +689,17 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     if (!slotPet || idx === petSt.activeIdx) return;
     const inf = petDisplayInfo(slotPet);
     if (!inf?.img) return;
-    const a = makeBillboardActor(inf.img, 1.55, shadowTex, { pixelArt: true });
     const homeX = idx === 1 ? 6.5 : -5.5;
     const homeZ = idx === 1 ? 4.2 : 3.4;
+    // v3.16.0: Linh Thú ở ô khác cũng là 3D đúng loài (trứng vẫn là tranh)
+    const m3 = (slotPet.lv || 1) >= 3 ? makeSpecies3D(slotPet.speciesId, { lv: slotPet.lv, height: 0.85 }) : null;
+    if (m3) {
+      m3.obj.position.set(homeX, 0, homeZ);
+      scene.add(m3.obj);
+      roamPets.push({ m3, homeX, homeZ, phase: idx * 2.4 });
+      return;
+    }
+    const a = makeBillboardActor(inf.img, 1.55, shadowTex, { pixelArt: true });
     a.group.position.set(homeX, 0, homeZ);
     scene.add(a.group);
     roamPets.push({ actor: a, homeX, homeZ, phase: idx * 2.4 });
@@ -703,7 +713,8 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   const arenaLook = new THREE.Vector3();
   const camLookCur = new THREE.Vector3(0, 0.5, 0);
   let arenaBlend = 0;
-  let arenaTemp = null; // Linh Thú dự phòng (tranh) khi chưa có Linh Thú 3D / chưa nuôi con nào
+  let arenaTemp = null;
+  let arenaPet3 = null; // v3.16.0: Linh Thú 3D tạm cho trận khi chưa có Linh Thú 3D đồng hành // Linh Thú dự phòng (tranh) khi chưa có Linh Thú 3D / chưa nuôi con nào
   let arenaBack = null;
   // Dời khung hình lên để tâm sân đấu nằm giữa nửa trên (phần không bị bảng câu hỏi che)
   function fitBattleView() {
@@ -716,7 +727,14 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     const hx = heroActor.group.position.x;
     const hz = heroActor.group.position.z;
     let playerObj = pet3d ? pet3d.obj : (petActor ? petActor.group : null);
-    if (!playerObj && player.img) {
+    // v3.16.0: chưa có Linh Thú 3D (chưa nuôi / trứng) thì Linh Thú ra trận cũng là 3D đúng loài
+    if (!pet3d && player.stage && !String(player.stage).startsWith('egg')) arenaPet3 = makeSpecies3D(player.speciesId, { stage: player.stage, height: 1.0 });
+    if (arenaPet3) {
+      if (petActor) petActor.group.visible = false;
+      arenaPet3.obj.scale.setScalar(1.5);
+      scene.add(arenaPet3.obj);
+      playerObj = arenaPet3.obj;
+    } else if (!playerObj && player.img) {
       arenaTemp = makeBillboardActor(player.img, 1.7, shadowTex, { pixelArt: true });
       scene.add(arenaTemp.group);
       playerObj = arenaTemp.group;
@@ -724,12 +742,14 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     const pos = arena.begin({
       center: new THREE.Vector3(hx, 0, hz),
       enemyImg: enemy.img, enemyFilter: enemy.imgFilter || '',
-      enemyElem: enemy.elem, playerElem: player.elem, playerObj, playerAnim: pet3d?.play ? pet3d : null,
+      enemyModel: makeSpecies3D(enemy.speciesId, { lv: enemy.lv, stage: enemy.stage, height: 1.0 }),
+      enemyElem: enemy.elem, playerElem: player.elem, playerObj, playerAnim: pet3d?.play ? pet3d : arenaPet3,
     });
     arenaBack = { hx, hz };
     const faceYaw = (from) => Math.atan2(pos.E.x - from.x, pos.E.z - from.z);
     if (hero3d) { hero3d.obj.position.copy(pos.H); hero3d.obj.rotation.y = faceYaw(pos.H); hero3d.play('Idle'); }
     if (pet3d) { pet3d.obj.rotation.y = faceYaw(pos.P); pet3d.obj.scale.setScalar(1.5); } // to hơn cho rõ trên sân
+    if (arenaPet3) arenaPet3.obj.rotation.y = faceYaw(pos.P);
     root.classList.add('is-battle3d');
     for (const g of grassFields) g.uniforms.uClear?.value.set((pos.P.x + pos.E.x) / 2, (pos.P.z + pos.E.z) / 2, ARENA_LAYOUT.clearR);
     battleEl.classList.add('is-3d');
@@ -739,6 +759,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     arena.end();
     for (const g of grassFields) g.uniforms.uClear?.value.set(0, 0, 0);
     if (arenaTemp) { scene.remove(arenaTemp.group); arenaTemp = null; }
+    if (arenaPet3) { scene.remove(arenaPet3.obj); arenaPet3 = null; if (petActor && !pet3d) petActor.group.visible = true; }
     if (pet3d) pet3d.obj.scale.setScalar(1);
     root.classList.remove('is-battle3d');
     if (hero3d && arenaBack) { hero3d.obj.position.set(arenaBack.hx, 0, arenaBack.hz); hero3d.obj.rotation.y = heroYaw; }
@@ -936,7 +957,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   joyEl.addEventListener('pointercancel', resetJoy);
 
   // chỉ khi chạy thử ở máy (localhost): xem vị trí, dịch chuyển, đổi thời tiết
-  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__pw = { keys, hero: () => heroActor.group.position, tp: (x, z) => { heroActor.group.position.x = x; heroActor.group.position.z = z; if (hero3d) hero3d.obj.position.set(x, walkHeight(x, z), z); }, weather: (w) => weather.set(w) };
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__pw = { keys, hero: () => heroActor.group.position, tp: (x, z) => { heroActor.group.position.x = x; heroActor.group.position.z = z; if (hero3d) hero3d.obj.position.set(x, walkHeight(x, z), z); }, weather: (w) => weather.set(w), battle: (i = 0) => startWildBattle(GRASS_ZONES[i]) };
   const onKeyDown = (e) => { keys[e.code] = true; };
   const onKeyUp = (e) => { keys[e.code] = false; };
   window.addEventListener('keydown', onKeyDown);
@@ -2238,6 +2259,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   function loop(now) {
     if (stopped) return;
     rafId = requestAnimationFrame(loop);
+    if (frameNo === 2) gameLoader.done(); // màn tải tắt khi cảnh đã vẽ vài khung
     fpsGuard.tick(now);
     const dt = Math.min(0.05, (now - lastT) / 1000);
     lastT = now;
@@ -2447,6 +2469,13 @@ export async function mountPetWorld(hostEl, ctx = {}) {
         const t = now * 0.0006 + rp.phase;
         const nx = rp.homeX + Math.cos(t) * 1.6;
         const nz = rp.homeZ + Math.sin(t * 1.3) * 1.2;
+        if (rp.m3) {
+          const o = rp.m3.obj, dx = nx - o.position.x, dz = nz - o.position.z;
+          if (Math.hypot(dx, dz) > 1e-4) o.rotation.y = Math.atan2(dx, dz);
+          o.position.set(nx, walkHeight(nx, nz), nz);
+          rp.m3.update(dt, true);
+          continue;
+        }
         rp.actor.setFlip(nx - rp.actor.group.position.x);
         rp.actor.group.position.x = nx;
         rp.actor.group.position.z = nz;
@@ -2456,6 +2485,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       // v1.90.0: trong trận 3D — nhân vật & Linh Thú đứng thở, sân đấu chạy hiệu ứng
       if (hero3d) hero3d.update(dt);
       if (pet3d) pet3d.update(dt, false);
+      arenaPet3?.update(dt, false);
       if (arenaTemp) arenaTemp.sprite.position.y = arenaTemp.size * 0.48 + Math.sin(now * 0.004) * 0.06;
       else if (petActor && !pet3d) petActor.sprite.position.y = petActor.size * 0.48 + Math.sin(now * 0.004) * 0.06;
       arena.update(dt);
@@ -2564,6 +2594,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
 
   activeCleanup = () => {
     stopped = true;
+    gameLoader.done(true);
     weather.dispose();
     cancelAnimationFrame(rafId);
     clearInterval(battleTimer);

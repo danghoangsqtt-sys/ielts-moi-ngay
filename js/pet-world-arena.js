@@ -180,6 +180,7 @@ export function createArena(scene) {
     else if (elem === 'thunder') { sg.beam({ x: p.x + 0.3, y: 6, z: p.z }, p, { elem: e, width: 0.16, life: 0.32, zig: 0.8 }); sg.flash(p, { elem: e, size: 2.4, life: 0.2 }); }
     else { sg.pillar(foot, { elem: e, radius: 0.8, height: 6, life: 0.6 }); sg.sigil(foot, { elem: e, radius: 1.3, life: 0.8 }); }
     if (side === 'me') st.anim?.play('Hit', { once: true, then: 'Idle' });
+    else st.foeModel?.play('Hit');
     st.hit[side] = 0.38;
     st.shake = side === 'me' ? 0.3 : 0.18;
   }
@@ -187,7 +188,7 @@ export function createArena(scene) {
   return {
     get active() { return st.active; },
     // Bắt đầu trận: trả về chỗ đứng của Linh Thú mình (P), nhân vật (H), đối thủ (E)
-    begin({ center, enemyImg, enemyFilter = '', enemyElem = 'light', playerElem = 'light', playerObj = null, playerAnim = null }) {
+    begin({ center, enemyImg, enemyFilter = '', enemyElem = 'light', playerElem = 'light', playerObj = null, playerAnim = null, enemyModel = null }) {
       const L = ARENA_LAYOUT;
       st.C.copy(center).setY(0);
       st.P.set(st.C.x + L.player.x, 0, st.C.z + L.player.z);
@@ -201,7 +202,18 @@ export function createArena(scene) {
       foeMat.opacity = 1;
       foeShadow.scale.set(st.size * 0.8, 1, st.size * 0.45);
       foeMat.map = null; foeMat.needsUpdate = true;
-      if (enemyImg) loadEnemyTex(enemyImg, enemyFilter, (t) => { foeMat.map?.dispose(); foeMat.map = t; foeMat.needsUpdate = true; });
+      // v3.16.0: đối thủ là Linh Thú 3D đúng loài (giống Linh Thú của mình); không có dáng 3D thì dùng tranh
+      if (st.foeModel) { foe.remove(st.foeModel.obj); st.foeModel = null; }
+      if (enemyModel) {
+        st.foeModel = enemyModel;
+        enemyModel.obj.scale.setScalar(1.9);
+        // nhìn chéo giữa Linh Thú mình và máy quay để người học thấy mặt
+        const lx = (st.P.x + st.C.x + ARENA_LAYOUT.cam.x) / 2, lz = (st.P.z + st.C.z + ARENA_LAYOUT.cam.z) / 2;
+        enemyModel.obj.rotation.set(0, Math.atan2(lx - st.E.x, lz - st.E.z), 0);
+        foe.add(enemyModel.obj);
+        foeSpr.visible = false;
+      } else foeSpr.visible = true;
+      if (enemyImg && !enemyModel) loadEnemyTex(enemyImg, enemyFilter, (t) => { foeMat.map?.dispose(); foeMat.map = t; foeMat.needsUpdate = true; });
       baseMe.position.set(st.P.x, 0.06, st.P.z); baseMe.scale.setScalar(2.2);
       baseMe.material.color.set(ELEM_FX[playerElem] || '#7ee07a'); baseMe.material.opacity = 0.55; baseMe.visible = true;
       baseFoe.position.set(st.E.x, 0.06, st.E.z); baseFoe.scale.setScalar(2.8);
@@ -223,6 +235,7 @@ export function createArena(scene) {
       const color = ELEM_FX[elem] || '#ffffff';
       st.lunge[from] = 0.36;
       if (from === 'me') st.anim?.play('Attack', { once: true, then: 'Idle' });
+      else st.foeModel?.play('Attack');
       const A = chest(from, new THREE.Vector3());
       sg.ring({ x: at(from).x, y: 0, z: at(from).z }, { elem: SG_EL[elem] || 'light', radius: 1.1, life: 0.45 });
       const B = chest(to, new THREE.Vector3());
@@ -245,6 +258,7 @@ export function createArena(scene) {
       for (const q of parts) { q.t = q.life; q.s.visible = false; }
       live.length = 0;
       sg.clear(); st.anim = null;
+      if (st.foeModel) { foe.remove(st.foeModel.obj); st.foeModel = null; }
       if (st.playerObj) st.playerObj.rotation.z = 0;
       st.playerObj = null;
     },
@@ -278,6 +292,10 @@ export function createArena(scene) {
       foe.position.set(st.E.x - dir.x * fo.k + fo.sx, 0, st.E.z - dir.z * fo.k);
       foeSpr.position.y = st.size * 0.48 + Math.abs(Math.sin(st.t * 2.2)) * 0.08;
       foeMat.color.setScalar(st.hit.foe > 0 ? 1.6 : 1);
+      if (st.foeModel) {
+        st.foeModel.update(dt, false);
+        if (st.faint.foe > 0) { const f = st.faint.foe; st.foeModel.obj.scale.setScalar(1.9 * (1 - f * 0.6)); st.foeModel.obj.rotation.z = f * 1.2; }
+      }
       if (st.faint.foe > 0) {
         st.faint.foe = Math.min(1, st.faint.foe + dt * 1.8);
         foeMat.opacity = 1 - st.faint.foe;

@@ -15,6 +15,7 @@ import { loadActors, loadMobs, makeActor } from './w3d/actors.js';
 import { blobTex, glowTex } from './w3d/scenery.js';
 import { speak, stopSpeech, recognize, SR } from './speech.js';
 import { esc } from './utils.js';
+import { gameLoader } from './game-loader.js';
 
 const TOWERS = {
   archer: {
@@ -251,7 +252,9 @@ export async function mountTd3d(el, ctx) {
   const pointer = new THREE.Vector2();
 
   // Tải công trình Starglade trước khi người học kịp xây tháp; Lữ khách canh tháp tải song song
-  loadTdAssets().catch(() => {});
+  const tdAssets = loadTdAssets().catch(() => {});
+  // v3.16.0: màn tải chung tắt khi công trình + quân đoàn đã nạp (tối đa 9 giây)
+  Promise.race([Promise.allSettled([tdAssets, legion.ready]), new Promise((r) => setTimeout(r, 9000))]).then(() => gameLoader.done());
   Promise.all(Object.values(TOWER_PILOT).map((id) => loadPilot(id))).then(() => {
     pilotsReady = true;
     for (const tw of towers.values()) attachHeroToTower(tw);

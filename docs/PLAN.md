@@ -214,6 +214,7 @@ Cập nhật 15/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - ✅ 32D (v3.13.0): Thủ Thành quái là Quân đoàn Starglade (js/sg/legion.js).
 - ✅ 33A (v3.14.0): Thế giới 3D cao nguyên sinh tự động, sông suối, bậc thang, đỉnh núi, thời tiết.
 - ✅ 33B (v3.15.0): Thảo Nguyên mở rộng phía Bắc (cầu thang qua vách, cao nguyên, sông, đỉnh), thời tiết.
+- ✅ 34 (v3.16.0): Linh Thú 3D đúng 20 loài (+ 30 loài hoang), màn tải 3 trò chơi.
 - [ ] 33C: bãi cỏ đụng độ trên cao nguyên Thảo Nguyên, minimap cho vùng mới.
 - ✅ 32C (v3.12.0): Thảo Nguyên công trình Starglade, đèn, hiệu ứng chiêu Linh Thú theo hệ, động tác Attack/Hit.
 - [ ] 31C phần 2: lính Legion (LGR1) thay quái xương, hoạt ảnh vỡ tháp 234 khung khi thua.
