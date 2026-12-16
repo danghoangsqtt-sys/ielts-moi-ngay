@@ -516,6 +516,12 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Thành chính là Lõi Tide cao 3,4 m (ẩn tinh thể cũ), hai Trụ Ember 2,3 m canh Cổng Quái. Tháp Cung = Tide Pylon, Tháp Băng = Tide Relay, Tháp Pháo = Ember Pylon; người canh là Lữ khách (Tavi, Vela, Brin) đứng trước tháp, quay theo quái. Đạn, chỉ số, giá không đổi. Thiếu tệp thì dùng mô hình cũ (`td_citadel`, `td_base_*`, KayKit).
 - Quái vẫn là bộ xương KayKit (lính Legion của Starglade để Phase sau).
 
+### 4.67 🦊 Linh thú Starglade ở Thảo Nguyên (v3.9.0)
+- `assets/sg/spirits/{fox,shell,crown}.glb` (0,8–1,4 MB, nén gzip 0,2–0,37 MB): ba linh thú có xương + 4 hoạt ảnh (Idle, Walk, Attack, Hit), giải mã từ `art/wildlife/spirits.wld.gz` (WLD1) bằng `tools/starglade/wildlife.mjs`. Vị trí giữ số nguyên int16 gốc, pháp tuyến int8 (`KHR_mesh_quantization`); bỏ ảnh vân bút.
+- `js/sg/spirits.js`: `makeSpirit(id, {height, fallback})` trả ngay đối tượng, lưới hiện khi tải xong; lỗi tải thì giữ mô hình cũ.
+- Linh Thú đồng hành từ cấp 3 mang dáng theo hệ, **giữ nguyên loài, chỉ số, dữ liệu**: Hỏa, Thủy, Quang → Hồ Linh Lam (Fox) · Thảo, Thổ → Quy Hoa Thạch (Shell) · Lôi, Ám → Sư Vương Tử Tinh (Crown). Trứng (dưới cấp 3) giữ dáng cũ.
+- Ba Linh Thú dạo quanh quảng trường là Fox, Shell, Crown.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

@@ -2,6 +2,11 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.9.0 · 2026-12-16
+
+- 🦊 **Thảo Nguyên**: Linh Thú đồng hành từ cấp 3 mang dáng linh thú Starglade theo hệ (Hồ Linh Lam, Quy Hoa Thạch, Sư Vương Tử Tinh), loài và chỉ số giữ nguyên. Quảng trường có ba linh thú này dạo chơi.
+- `ielts-v179`.
+
 ## 3.8.0 · 2026-12-16
 
 - 🏰 **Thủ Thành 3D**: thành chính là Lõi Tide Starglade, Cổng Quái có hai Trụ Ember canh. Tháp Cung, Băng, Pháo là Pylon và Relay Starglade, mỗi tháp có một Lữ khách canh.

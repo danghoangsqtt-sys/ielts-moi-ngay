@@ -12,6 +12,7 @@ import { deckExtras, markDeck } from './game-quiz.js';
 import { WILD_SPECIES } from './pet-wild-species.js';
 import { houseAt, buildRoom } from './pet-world-interior.js';
 import { startQuality, FpsGuard, DPR_OF } from './sg/quality.js';
+import { makeSpirit, spiritOfElem } from './sg/spirits.js';
 import { makePilot, PILOTS, pilotById } from './sg/pilots.js';
 import { getRpg, saveRpg } from './rpg-store.js';
 import { createArena, ARENA_LAYOUT } from './pet-world-arena.js';
@@ -643,7 +644,10 @@ export async function mountPetWorld(hostEl, ctx = {}) {
 
   // Linh Thú đồng hành 3D thật (Shiba / Hỏa Hồ / Thủy Long / Trứng 3D) hoặc sprite 2.5D cho loài khác
   let petActor = null;
-  let pet3d = createPetModel3D(activePet, activeInfo);
+  // v3.9.0: Linh Thú từ cấp 3 mang dáng linh thú Starglade theo hệ (Fox, Shell, Crown), giữ nguyên loài; trứng giữ dáng cũ
+  let pet3d = activePet && (activePet.lv || 1) >= 3
+    ? makeSpirit(spiritOfElem(activeInfo?.elem), { height: 1.15, fallback: createPetModel3D(activePet, activeInfo) })
+    : createPetModel3D(activePet, activeInfo);
   if (pet3d) {
     pet3d.obj.position.set(-1.7, 0, 6.0);
     scene.add(pet3d.obj);
@@ -657,9 +661,9 @@ export async function mountPetWorld(hostEl, ctx = {}) {
 
   // 3 Linh Thú 3D tiêu biểu dạo chơi sống động quanh quảng trường (Quang Khuyển, Hỏa Hồ, Thủy Long)
   const roamPets3d = [
-    { model: createShibaPet3D(),       homeX: 3.6,  homeZ: 6.2, phase: 0.4, r: 1.5, name: '🐕 Quang Khuyển 3D' },
-    { model: createFireFoxPet3D(),     homeX: -3.8, homeZ: 6.8, phase: 2.1, r: 1.6, name: '🦊 Hỏa Hồ 3D' },
-    { model: createWaterDragonPet3D(), homeX: -6.8, homeZ: 4.8, phase: 4.0, r: 1.4, name: '🐉 Thủy Long 3D' },
+    { model: makeSpirit('fox', { height: 1.05, fallback: createFireFoxPet3D() }),       homeX: 3.6,  homeZ: 6.2, phase: 0.4, r: 1.5, name: '🦊 Hồ Linh Lam' },
+    { model: makeSpirit('shell', { height: 1.0, fallback: createShibaPet3D() }),        homeX: -3.8, homeZ: 6.8, phase: 2.1, r: 1.6, name: '🐢 Quy Hoa Thạch' },
+    { model: makeSpirit('crown', { height: 1.25, fallback: createWaterDragonPet3D() }), homeX: -6.8, homeZ: 4.8, phase: 4.0, r: 1.4, name: '🦁 Sư Vương Tử Tinh' },
   ];
   for (const rp of roamPets3d) {
     rp.model.obj.position.set(rp.homeX, 0, rp.homeZ);
