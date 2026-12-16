@@ -19,9 +19,10 @@ Web app tĩnh (HTML + JS, không cần máy chủ, không cần build). Dữ li�
 
 Tác giả: **Lê Bá Đăng Hoàng · DHsystem** (0343019101). Trang học tập phục vụ cộng đồng và giải trí. Bản quyền trí tuệ và ý tưởng thuộc về tác giả, xem [LICENSE](LICENSE).
 
-## Bản hiện tại (3.4.0): lộ trình kỹ năng "từ gốc" cho người mới bắt đầu
+## Bản hiện tại (3.5.0): lộ trình kỹ năng "từ gốc" cho người mới bắt đầu
 - **📖 Đọc từ gốc (v2.3–3.0)**: 8 chặng theo dạng câu hỏi IELTS Reading (Gap Filling → Headings → Features → T/F/NG → Matching Information → Multiple Choice → các dạng còn lại → thi thử), có tra từ chạm-là-hiện ngay trong bài đọc.
 - **🎧 Nghe từ gốc (v3.1)**: đủ 7 chặng Listening theo dạng câu hỏi: Số & đánh vần, Form, Multiple Choice, Matching, Map, Note Completion và 🎓 Thi thử 3 đề × 4 phần (v3.1–3.4); máy đọc hội thoại 2 giọng.
+- **🗣️ Nói từ gốc (v3.5)**: 7 chặng Speaking: nói theo cụm từ, trả lời ngắn Part 1, mở rộng câu trả lời, Part 1 theo chủ đề, Part 2 thẻ đề, Part 3 thảo luận và 🎓 Thi thử; máy nhận giọng nói cho biết nghe ra từ nào, máy không hỗ trợ thì ghi âm.
 - **✍️ Viết từng bậc (v3.2)**: Task 1 15 chặng đủ 7 dạng biểu đồ (đường, cột, tròn, bảng, kết hợp, quy trình, bản đồ); Task 2 9 chặng đủ 5 dạng đề (Opinion, Discussion, Lợi/hại, Vấn đề/giải pháp, Đề 2 câu hỏi).
 - **v3.2.1**: sửa Practice Test Band 4–5, thanh cộng đồng chỉ hiện số thật, siết API máy chủ. Kiểm thử: `npm run test:all` (không cần trình duyệt), `npm run test:play` (Chrome, cần `python -m http.server 8080`).
 

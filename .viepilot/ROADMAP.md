@@ -464,6 +464,19 @@
 | 32.5 | ENH-18 | Xoá `js/sprint.js`, `data/sprint-u14.json` (không dùng) |
 | 32.6 | ENH-15 | TRACKER, HANDOFF, ROADMAP, `package.json` khớp v3.2.1 |
 
+## 🗣️ Phase 33: Nói từ gốc: lộ trình Speaking theo bậc (`v3.5.0`) ✅ Done
+| Task | Chặng | Kết quả |
+|---|---|---|
+| 33.1 | Khung | `js/sp-core.js` (chấm nói lại, tự nói, xếp cụm), `js/speak-path.js` (bản đồ, màn, thi), thẻ vào ở Luyện tập › Nói |
+| 33.2 | 1 · Words & Chunks | 32 câu ngắn, nhìn → nghe → nhớ + thi 10 câu |
+| 33.3 | 2 · Short Answers | Chọn, xếp cụm, nói 1 câu đủ ý + thi 6 câu |
+| 33.4 | 3 · Extend Your Answer | Trả lời → Lý do → Ví dụ + thi 6 câu |
+| 33.5 | 4 · Part 1 Topics | 12 chủ đề × 3 câu + thi 8 câu |
+| 33.6 | 5 · Part 2 Cue Card | 12 thẻ đề, 45 → 75 giây + thi 3 thẻ (1 phút chuẩn bị) |
+| 33.7 | 6 · Part 3 Discussion | 36 câu ý kiến, từ nối + thi 5 câu |
+| 33.8 | 7 · 🎓 Thi thử | 3 đề Part 1–2–3 |
+| 33.9 | Kiểm thử | `tests/speak-path.mjs`, `tests/speak-path-play.mjs` |
+
 ---
 
 ## Dependencies giữa các phase
@@ -512,6 +525,7 @@
 | 30A. 🎧 Nghe từ gốc + Số & đánh vần | ✅ Done (`v3.1.0`, sửa bố cục `v3.1.1`) | 5 | 5 | 100% |
 | 30B. 🎧 Nghe từ gốc · Form Completion | ✅ Done (`v3.3.0`) | 3 | 3 | 100% |
 | 30C–30G. 🎧 Nghe từ gốc chặng 3–7 + Thi thử | ✅ Done (`v3.4.0`, gộp 1 bản) | 16 | 16 | 100% |
+| 33. 🗣️ Nói từ gốc 7 chặng | ✅ Done (`v3.5.0`) | 9 | 9 | 100% |
 | 31. ✍️ Viết từng bậc đủ dạng (Task 1 7 dạng + Task 2 5 dạng) | ✅ Done (`v3.2.0`) | 4 | 4 | 100% |
 | 32. 🧹 Dọn nợ sau audit (BUG-17, ENH-15–18, lỗi Practice Test) | ✅ Done (`v3.2.1`) | 6 | 6 | 100% |
 

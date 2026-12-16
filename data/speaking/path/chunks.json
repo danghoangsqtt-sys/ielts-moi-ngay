@@ -1,0 +1,71 @@
+{"version":1,"id":"chunks","name":"Words & Chunks","intro":"Người mới học hay dừng sau mỗi từ để nghĩ. Chặng này luyện nói cả cụm, cả câu ngắn như một khối: nghe giọng mẫu, nói lại, máy cho biết nó nghe ra những từ nào. 32 câu đều dùng được ngay ở Part 1 (giới thiệu bản thân, gia đình, sở thích, nơi ở…).","levels":[{"level":1,"em":"👀","name":"Nhìn và nói theo","show":["model"],"goal":"Xem câu, bấm 🔊 nghe mẫu, rồi bấm 🎙️ nói lại.","tip":"Nói chậm và rõ cũng được, không cần nhanh. Máy chỉ cần nghe ra khoảng 70% số từ là qua. Từ màu đỏ là từ máy chưa nghe rõ: nói lại từ đó to hơn.","rounds":[
+{"id":"sc1-01","title":"Chào hỏi & giới thiệu","items":[
+ {"q":"Rất vui được gặp bạn.","say":false,"model":"Nice to meet you.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “Nice”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Tên tôi là Lan.","say":false,"model":"My name is Lan.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “My”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Tôi đến từ Việt Nam.","say":false,"model":"I come from Vietnam.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Tôi là sinh viên.","say":false,"model":"I am a student.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."}]},
+{"id":"sc1-02","title":"Gia đình","items":[
+ {"q":"Tôi sống cùng bố mẹ.","say":false,"model":"I live with my parents.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Tôi có một em trai.","say":false,"model":"I have a younger brother.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Gia đình tôi không lớn lắm.","say":false,"model":"My family is not very big.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “My”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Chúng tôi ăn tối cùng nhau.","say":false,"model":"We have dinner together.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “We”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."}]},
+{"id":"sc1-03","title":"Sở thích","items":[
+ {"q":"Tôi thích nghe nhạc.","say":false,"model":"I like listening to music.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Tôi thường đọc sách vào buổi tối.","say":false,"model":"I usually read books in the evening.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Vào cuối tuần, tôi chơi bóng đá.","say":false,"model":"At the weekend, I play football.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “At”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Tôi không thích xem tin tức.","say":false,"model":"I don't like watching the news.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."}]},
+{"id":"sc1-04","title":"Nhà của tôi","items":[
+ {"q":"Tôi sống ở một căn hộ nhỏ.","say":false,"model":"I live in a small flat.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Phòng tôi khá yên tĩnh.","say":false,"model":"My room is quite quiet.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “My”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Có một cửa sổ lớn.","say":false,"model":"There is a big window.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “There”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Tôi thích phòng ngủ của tôi nhất.","say":false,"model":"I like my bedroom the most.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."}]}]},{"level":2,"em":"🎧","name":"Chỉ nghe rồi nói","show":["audio"],"goal":"Câu chữ bị ẩn: nghe 🔊 (bao nhiêu lần cũng được) rồi nói lại.","tip":"Nghe 2–3 lần, nhẩm theo trong đầu trước khi bấm 🎙️. Bí quá thì mở câu mẫu (mất ★3).","rounds":[
+{"id":"sc2-01","title":"Học tập & công việc","items":[
+ {"q":"Tôi học tiếng Anh mỗi ngày.","say":false,"model":"I study English every day.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Môn tôi thích nhất là toán.","say":false,"model":"My favourite subject is maths.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “My”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Tôi làm việc ở một văn phòng.","say":false,"model":"I work in an office.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Công việc của tôi khá bận.","say":false,"model":"My job is quite busy.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “My”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."}]},
+{"id":"sc2-02","title":"Đồ ăn","items":[
+ {"q":"Tôi rất thích phở.","say":false,"model":"I really love pho.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Tôi thường ăn sáng ở nhà.","say":false,"model":"I usually have breakfast at home.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Mẹ tôi nấu ăn rất ngon.","say":false,"model":"My mother is a very good cook.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “My”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Tôi cố ăn nhiều rau.","say":false,"model":"I try to eat a lot of vegetables.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."}]},
+{"id":"sc2-03","title":"Thời tiết & mùa","items":[
+ {"q":"Ở đây mùa hè rất nóng.","say":false,"model":"It is very hot here in summer.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “It”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Tôi thích những ngày mát mẻ.","say":false,"model":"I like cool days.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Trời mưa rất nhiều.","say":false,"model":"It rains a lot.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “It”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Mùa yêu thích của tôi là mùa thu.","say":false,"model":"My favourite season is autumn.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “My”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."}]},
+{"id":"sc2-04","title":"Quê hương","items":[
+ {"q":"Quê tôi ở miền Bắc.","say":false,"model":"My hometown is in the north.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “My”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Đó là một thị trấn nhỏ.","say":false,"model":"It is a small town.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “It”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Người dân ở đó rất thân thiện.","say":false,"model":"The people there are very friendly.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “The”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Có nhiều cánh đồng lúa.","say":false,"model":"There are a lot of rice fields.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “There”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."}]}]},{"level":3,"em":"🧠","name":"Nhớ và nói","show":[],"goal":"Chỉ có nghĩa tiếng Việt: tự nói câu tiếng Anh đã học ở nấc 1–2.","tip":"Đây là các câu bạn đã nói ở nấc 1–2. Nghĩ theo khung câu (I live…, I like…, My… is…) rồi nói.","rounds":[
+{"id":"sc3-01","title":"Ôn: tự giới thiệu","items":[
+ {"q":"Tên tôi là Lan.","say":false,"model":"My name is Lan.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “My”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Tôi đến từ Việt Nam.","say":false,"model":"I come from Vietnam.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Tôi sống cùng bố mẹ.","say":false,"model":"I live with my parents.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Tôi thích nghe nhạc.","say":false,"model":"I like listening to music.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."}]},
+{"id":"sc3-02","title":"Ôn: một ngày của tôi","items":[
+ {"q":"Tôi học tiếng Anh mỗi ngày.","say":false,"model":"I study English every day.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Tôi thường ăn sáng ở nhà.","say":false,"model":"I usually have breakfast at home.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Tôi thường đọc sách vào buổi tối.","say":false,"model":"I usually read books in the evening.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Chúng tôi ăn tối cùng nhau.","say":false,"model":"We have dinner together.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “We”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."}]},
+{"id":"sc3-03","title":"Ôn: nơi tôi sống","items":[
+ {"q":"Tôi sống ở một căn hộ nhỏ.","say":false,"model":"I live in a small flat.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Quê tôi ở miền Bắc.","say":false,"model":"My hometown is in the north.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “My”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Người dân ở đó rất thân thiện.","say":false,"model":"The people there are very friendly.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “The”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Ở đây mùa hè rất nóng.","say":false,"model":"It is very hot here in summer.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “It”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."}]},
+{"id":"sc3-04","title":"Ôn: điều tôi thích","items":[
+ {"q":"Tôi rất thích phở.","say":false,"model":"I really love pho.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Mùa yêu thích của tôi là mùa thu.","say":false,"model":"My favourite season is autumn.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “My”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Tôi thích phòng ngủ của tôi nhất.","say":false,"model":"I like my bedroom the most.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “I”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."},
+ {"q":"Môn tôi thích nhất là toán.","say":false,"model":"My favourite subject is maths.","steps":[{"kind":"say"}],"explain":"Câu bắt đầu bằng “My”. Nói liền cả câu như một cụm, nhấn vào từ mang nghĩa chính."}]}]}],"exam":{"title":"Nói 10 câu từ nghĩa tiếng Việt","intro":"Mỗi câu chỉ nói 1 lần, không có giọng mẫu. Máy nghe ra khoảng 70% số từ là câu đó đạt.","items":[
+ {"q":"Rất vui được gặp bạn.","kind":"say","text":"Nice to meet you.","min":1},
+ {"q":"Tôi có một em trai.","kind":"say","text":"I have a younger brother.","min":1},
+ {"q":"Vào cuối tuần, tôi chơi bóng đá.","kind":"say","text":"At the weekend, I play football.","min":1},
+ {"q":"Phòng tôi khá yên tĩnh.","kind":"say","text":"My room is quite quiet.","min":1},
+ {"q":"Công việc của tôi khá bận.","kind":"say","text":"My job is quite busy.","min":1},
+ {"q":"Mẹ tôi nấu ăn rất ngon.","kind":"say","text":"My mother is a very good cook.","min":1},
+ {"q":"Trời mưa rất nhiều.","kind":"say","text":"It rains a lot.","min":1},
+ {"q":"Đó là một thị trấn nhỏ.","kind":"say","text":"It is a small town.","min":1},
+ {"q":"Tôi không thích xem tin tức.","kind":"say","text":"I don't like watching the news.","min":1},
+ {"q":"Tôi cố ăn nhiều rau.","kind":"say","text":"I try to eat a lot of vegetables.","min":1}]}}

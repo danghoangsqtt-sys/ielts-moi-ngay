@@ -1,0 +1,25 @@
+{"version":1,"id":"mock","name":"Thi thử Speaking","intro":"Đề thi thử như phòng thi Speaking (11–14 phút): Part 1 bốn câu hỏi về bạn, Part 2 một thẻ đề có 1 phút chuẩn bị và nói tới 2 phút, Part 3 ba câu thảo luận. Mỗi câu nói 1 lần. Câu đạt khi nói đủ thời gian (Part 1: 10 giây, Part 2: 1 phút, Part 3: 20 giây) và máy nghe được đủ số từ.","tests":[
+{"id":"sm-1","title":"Speaking Test 1","parts":[{"title":"Part 1 · Your home and your free time","min":10,"words":12,"items":[
+ {"q":"Do you live in a house or a flat?"},
+ {"q":"What do you like about your home?"},
+ {"q":"What do you usually do in the evening?"},
+ {"q":"Do you prefer spending free time alone or with friends?"}]},{"title":"Part 2 · Cue card","card":{"topic":"Describe a teacher who helped you.","bullets":["who this teacher was","what subject they taught","how they helped you"],"end":"and explain why you remember this teacher."},"prep":60,"min":60,"max":120,"words":50},{"title":"Part 3 · Teachers and learning","min":20,"words":25,"items":[
+ {"q":"Is being a teacher a good job in your country?"},
+ {"q":"How is learning today different from learning in the past?"},
+ {"q":"Should students choose what they study at school?"}]}]},
+{"id":"sm-2","title":"Speaking Test 2","parts":[{"title":"Part 1 · Food and weather","min":10,"words":12,"items":[
+ {"q":"What is your favourite food?"},
+ {"q":"Do you usually eat at home or outside?"},
+ {"q":"What is the weather like today?"},
+ {"q":"Does the weather change your mood?"}]},{"title":"Part 2 · Cue card","card":{"topic":"Describe a place you visited that you would like to visit again.","bullets":["where it is","when you went there","what you did there"],"end":"and explain why you want to go back."},"prep":60,"min":60,"max":120,"words":50},{"title":"Part 3 · Travel and tourism","min":20,"words":25,"items":[
+ {"q":"Why do people like to visit other countries?"},
+ {"q":"What are the good and bad effects of tourism?"},
+ {"q":"Do you think people will travel more or less in the future?"}]}]},
+{"id":"sm-3","title":"Speaking Test 3","parts":[{"title":"Part 1 · Study, work and phones","min":10,"words":12,"items":[
+ {"q":"Do you work or are you a student?"},
+ {"q":"What do you like about your studies or job?"},
+ {"q":"How often do you use your phone?"},
+ {"q":"What do you use your phone for most?"}]},{"title":"Part 2 · Cue card","card":{"topic":"Describe something you bought that made you happy.","bullets":["what it was","where you bought it","how much it cost"],"end":"and explain why it made you happy."},"prep":60,"min":60,"max":120,"words":50},{"title":"Part 3 · Shopping and money","min":20,"words":25,"items":[
+ {"q":"Do young people spend too much money?"},
+ {"q":"Is it better to save money or to spend it?"},
+ {"q":"Should children learn about money at school?"}]}]}]}

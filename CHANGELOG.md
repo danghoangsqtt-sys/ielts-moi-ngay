@@ -2,6 +2,21 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.5.0 · 2026-12-16
+
+- 🗣️ **Nói từ gốc**: lộ trình Speaking mới trong Luyện tập › Nói, 7 chặng × 3 nấc (có câu mẫu → từ khoá → như phòng thi), mỗi chặng 12 màn tự soạn và một bài thi chặng.
+  - 🔊 **Words & Chunks**: nói lại 32 câu ngắn dùng được ở Part 1 (nhìn → chỉ nghe → nhớ từ nghĩa tiếng Việt).
+  - 🧱 **Short Answers**: chọn câu trả lời đúng (có giải thích lựa chọn sai), xếp cụm thành câu, rồi nói.
+  - ➕ **Extend Your Answer**: công thức Trả lời → Lý do → Ví dụ, nói 8 → 12 giây.
+  - 🗂️ **Part 1 Topics**: 12 chủ đề × 3 câu liền nhau, 10 → 15 giây mỗi câu.
+  - 🃏 **Part 2 Cue Card**: 12 thẻ đề, đi từ câu mở đầu → 2 gạch đầu dòng → nói trọn bài 45 → 75 giây; thi chặng có 1 phút chuẩn bị, nói tới 2 phút.
+  - 💬 **Part 3 Discussion**: 36 câu hỏi ý kiến, từ nối (however, on the other hand, as a result), 15 → 25 giây.
+  - 🎓 **Thi thử Speaking**: 3 đề đủ Part 1–2–3.
+- Chấm: máy nhận giọng nói của trình duyệt cho biết nghe ra bao nhiêu % từ (cần ≥ 70%), tô xanh/đỏ từng từ; bài tự nói cần đủ giây và đủ số từ. Máy không có nhận giọng nói (hoặc lỗi mạng): tự chuyển sang ghi âm, tính bằng thời lượng nói.
+- EXP Nói và vàng chỉ cộng khi xong cả màn hoặc nộp bài thi. Tiến độ lưu ở `meta.speakPath`, không đổi dữ liệu cũ.
+- 🧪 `tests/speak-path.mjs` (14 mục), `tests/speak-path-play.mjs` (chơi trên Chrome với micro giả).
+- `ielts-v175`.
+
 ## 3.4.0 · 2026-12-16
 
 - 🎧 **Nghe từ gốc đủ 7 chặng**: mở thêm 5 chặng, mỗi chặng 12 màn tự soạn theo 3 nấc (nghe có lời → lời ẩn, chạm câu → như đề thật) và một bài thi chặng.

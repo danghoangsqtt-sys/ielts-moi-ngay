@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Lộ trình kỹ năng "từ gốc" (Đọc · Nghe · Viết) · v2.2 → v3.x
-- **Current Phase**: Phase 30 — 🎧 Nghe từ gốc đủ 7 chặng (`v3.4.0` · `ielts-v174` · Done)
+- **Current Phase**: Phase 33 — 🗣️ Nói từ gốc 7 chặng (`v3.5.0` · `ielts-v175` · Done, chưa lên main)
 - **Current Task**: Chưa có phase mới. Còn tồn: Phase 25B, 25C, 26C.
-- **Last Activity**: 2026-12-16 · v3.4.0 Nghe từ gốc chặng 3–7 (Multiple Choice, Matching, Map, Notes, Thi thử 3 đề × 4 phần)
+- **Last Activity**: 2026-12-16 · v3.5.0 Nói từ gốc (Words & Chunks, Short Answers, Extend, Part 1, Part 2, Part 3, Thi thử)
 - **Main**: `89febd6` (v3.4.0, đã đẩy, Vercel tự triển khai).
 
 ## Progress Overview
@@ -47,6 +47,7 @@ Phase 29H: Chặng 8 Thi thử            [██████████] 100% 
 Phase 30A: Nghe từ gốc + Số & đánh vần [██████████] 100% (5/5 tasks · v3.1.0–3.1.1)
 Phase 30B: Nghe từ gốc · Form          [██████████] 100% (3/3 tasks · v3.3.0)
 Phase 30C–G: Nghe từ gốc chặng 3–7    [██████████] 100% (16/16 tasks · v3.4.0)
+Phase 33: Nói từ gốc 7 chặng          [██████████] 100% (9/9 tasks · v3.5.0)
 Phase 31: Viết từng bậc đủ dạng       [██████████] 100% (4/4 tasks · v3.2.0)
 Phase 32: Dọn nợ sau audit            [██████████] 100% (6/6 tasks · v3.2.1)
 ─────────────────────────────────────────────────────
@@ -57,7 +58,7 @@ Overall (đã lên kế hoạch):               [█████████░]
 
 ### Current Version
 ```
-3.4.0 (service worker ielts-v174; APP_VERSION trong js/balance.js; package.json 3.4.0)
+3.5.0 (service worker ielts-v175; APP_VERSION trong js/balance.js; package.json 3.5.0)
 ```
 
 ### Version History
@@ -70,6 +71,7 @@ Overall (đã lên kế hoạch):               [█████████░]
 | 3.2.1 | 2026-12-15 | Phase 32 | Sửa Practice Test Band 4–5; BUG-17, ENH-15–18 |
 | 3.3.0 | 2026-12-15 | Phase 30B | 🎧 Nghe từ gốc chặng 2 Form Completion |
 | 3.4.0 | 2026-12-16 | Phase 30C–30G | 🎧 Nghe từ gốc chặng 3–7 + Thi thử |
+| 3.5.0 | 2026-12-16 | Phase 33 | 🗣️ Nói từ gốc 7 chặng |
 
 ### Next Version
 ```

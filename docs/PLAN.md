@@ -11,6 +11,7 @@ Cập nhật 15/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 6. Gộp vào `main`. Vercel tự triển khai.
 
 ## Đã xong
+- [x] v3.5.0 🗣️ Nói từ gốc: 7 chặng Speaking (Words & Chunks, Short Answers, Extend, Part 1, Part 2 Cue Card, Part 3, Thi thử), máy nhận giọng nói chấm từng câu, ghi âm thay thế khi máy không hỗ trợ.
 - [x] v3.4.0 🎧 Nghe từ gốc đủ 7 chặng: Multiple Choice, Matching, Map / Plan Labelling, Note & Sentence Completion (mỗi chặng 12 màn + thi chặng), 🎓 Thi thử 3 đề × 4 phần nghe 1 lần.
 - [x] v3.3.0 🎧 Nghe từ gốc Chặng 2 Form Completion (`data/listening/path/form.json`): 12 màn gọi điện, 3 nấc chọn → gõ có bẫy sửa lời → như đề thật, thi chặng phiếu 9 ô.
 - [x] v3.2.1 Dọn nợ sau audit: sửa Practice Test Band 4–5 không mở được (từ v1.98.0); thanh cộng đồng chỉ hiện số thật; siết `/api/push`, `/api/push-cron`, `/api/dict`; xoá `js/sprint.js`; sửa 9 bộ test lỗi thời và thêm `tools/run-tests.mjs` (`npm run test:all` / `test:play`).
