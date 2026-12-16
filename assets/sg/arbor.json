@@ -1,0 +1,710 @@
+{
+ "sizes": {
+  "nature": 4429076,
+  "city": 3747708
+ },
+ "pieces": {
+  "Bellflower0": {
+   "group": "lawn",
+   "verts": 265,
+   "tris": 138,
+   "scale": 13.44
+  },
+  "Bellflower1": {
+   "group": "lawn",
+   "verts": 244,
+   "tris": 129,
+   "scale": 15.25
+  },
+  "Bellflower2": {
+   "group": "lawn",
+   "verts": 260,
+   "tris": 131,
+   "scale": 13.94
+  },
+  "Bellflower3": {
+   "group": "lawn",
+   "verts": 252,
+   "tris": 138,
+   "scale": 13.81
+  },
+  "Bellflower4": {
+   "group": "lawn",
+   "verts": 261,
+   "tris": 138,
+   "scale": 14.63
+  },
+  "Bracken0": {
+   "group": "lawn",
+   "verts": 363,
+   "tris": 197,
+   "scale": 17.69
+  },
+  "Bracken1": {
+   "group": "lawn",
+   "verts": 379,
+   "tris": 195,
+   "scale": 17.44
+  },
+  "Bracken3": {
+   "group": "lawn",
+   "verts": 366,
+   "tris": 193,
+   "scale": 18
+  },
+  "Hazel0": {
+   "group": "lawn",
+   "verts": 416,
+   "tris": 221,
+   "scale": 24.81
+  },
+  "Hazel1": {
+   "group": "lawn",
+   "verts": 392,
+   "tris": 215,
+   "scale": 22.31
+  },
+  "Hazel2": {
+   "group": "lawn",
+   "verts": 390,
+   "tris": 213,
+   "scale": 23.75
+  },
+  "Hazel3": {
+   "group": "lawn",
+   "verts": 431,
+   "tris": 220,
+   "scale": 23.31
+  },
+  "Hazel4": {
+   "group": "lawn",
+   "verts": 430,
+   "tris": 221,
+   "scale": 22.88
+  },
+  "Pool0": {
+   "group": "lawn",
+   "verts": 267,
+   "tris": 192,
+   "scale": 10.06
+  },
+  "Pool1": {
+   "group": "lawn",
+   "verts": 267,
+   "tris": 192,
+   "scale": 8.69
+  },
+  "Pool2": {
+   "group": "lawn",
+   "verts": 266,
+   "tris": 192,
+   "scale": 9.25
+  },
+  "Reed1": {
+   "group": "lawn",
+   "verts": 250,
+   "tris": 192,
+   "scale": 17.88
+  },
+  "Reed3": {
+   "group": "lawn",
+   "verts": 251,
+   "tris": 192,
+   "scale": 18.19
+  },
+  "Reed6": {
+   "group": "lawn",
+   "verts": 245,
+   "tris": 190,
+   "scale": 17.06
+  },
+  "Sward0": {
+   "group": "lawn",
+   "verts": 85,
+   "tris": 45,
+   "scale": 9.13
+  },
+  "Sward1": {
+   "group": "lawn",
+   "verts": 89,
+   "tris": 45,
+   "scale": 9.25
+  },
+  "Sward2": {
+   "group": "lawn",
+   "verts": 89,
+   "tris": 45,
+   "scale": 9.38
+  },
+  "Sward3": {
+   "group": "lawn",
+   "verts": 85,
+   "tris": 45,
+   "scale": 9.25
+  },
+  "Sward4": {
+   "group": "lawn",
+   "verts": 87,
+   "tris": 45,
+   "scale": 9.38
+  },
+  "Veil0": {
+   "group": "sylvan",
+   "verts": 357,
+   "tris": 217,
+   "scale": 40.75
+  },
+  "Veil1": {
+   "group": "sylvan",
+   "verts": 357,
+   "tris": 221,
+   "scale": 41.38
+  },
+  "Veil3": {
+   "group": "sylvan",
+   "verts": 364,
+   "tris": 220,
+   "scale": 40.63
+  },
+  "Gneiss0": {
+   "group": "mineral",
+   "verts": 1067,
+   "tris": 740,
+   "scale": 43.81
+  },
+  "Gneiss1": {
+   "group": "mineral",
+   "verts": 1050,
+   "tris": 740,
+   "scale": 49.75
+  },
+  "Gneiss2": {
+   "group": "mineral",
+   "verts": 937,
+   "tris": 739,
+   "scale": 48
+  },
+  "Gneiss3": {
+   "group": "mineral",
+   "verts": 1092,
+   "tris": 738,
+   "scale": 45.56
+  },
+  "Gneiss4": {
+   "group": "mineral",
+   "verts": 1071,
+   "tris": 740,
+   "scale": 48
+  },
+  "Gneiss5": {
+   "group": "mineral",
+   "verts": 1082,
+   "tris": 740,
+   "scale": 47.75
+  },
+  "Prism0": {
+   "group": "mineral",
+   "verts": 419,
+   "tris": 449,
+   "scale": 35.38
+  },
+  "Prism1": {
+   "group": "mineral",
+   "verts": 434,
+   "tris": 450,
+   "scale": 35.31
+  },
+  "Prism2": {
+   "group": "mineral",
+   "verts": 417,
+   "tris": 450,
+   "scale": 35.25
+  },
+  "Prism3": {
+   "group": "mineral",
+   "verts": 447,
+   "tris": 450,
+   "scale": 32.94
+  },
+  "Scree0": {
+   "group": "mineral",
+   "verts": 278,
+   "tris": 184,
+   "scale": 36.38
+  },
+  "Scree1": {
+   "group": "mineral",
+   "verts": 272,
+   "tris": 184,
+   "scale": 35.69
+  },
+  "Shard0": {
+   "group": "mineral",
+   "verts": 1114,
+   "tris": 739,
+   "scale": 77.06
+  },
+  "Shard1": {
+   "group": "mineral",
+   "verts": 1114,
+   "tris": 740,
+   "scale": 73.5
+  },
+  "Shard2": {
+   "group": "mineral",
+   "verts": 952,
+   "tris": 740,
+   "scale": 73.25
+  },
+  "Shard3": {
+   "group": "mineral",
+   "verts": 1087,
+   "tris": 739,
+   "scale": 73.38
+  },
+  "Crucible": {
+   "group": "city",
+   "verts": 1704,
+   "tris": 1441,
+   "scale": 72.38
+  },
+  "EmberLamp": {
+   "group": "city",
+   "verts": 1381,
+   "tris": 1452,
+   "scale": 61
+  },
+  "EmberRampart": {
+   "group": "city",
+   "verts": 1188,
+   "tris": 1450,
+   "scale": 68
+  },
+  "Milepost": {
+   "group": "city",
+   "verts": 1013,
+   "tris": 896,
+   "scale": 69.81
+  },
+  "Promenade": {
+   "group": "city",
+   "verts": 4947,
+   "tris": 3146,
+   "scale": 40.56
+  },
+  "Quarry": {
+   "group": "city",
+   "verts": 2999,
+   "tris": 3088,
+   "scale": 103.81
+  },
+  "Seasons": {
+   "group": "city",
+   "verts": 1103,
+   "tris": 1452,
+   "scale": 109
+  },
+  "Sentry": {
+   "group": "city",
+   "verts": 1362,
+   "tris": 1454,
+   "scale": 123
+  },
+  "TideLamp": {
+   "group": "city",
+   "verts": 1381,
+   "tris": 1452,
+   "scale": 61
+  },
+  "TideRampart": {
+   "group": "city",
+   "verts": 1188,
+   "tris": 1450,
+   "scale": 68
+  },
+  "Watch": {
+   "group": "city",
+   "verts": 777,
+   "tris": 870,
+   "scale": 45
+  },
+  "Waygate": {
+   "group": "city",
+   "verts": 2904,
+   "tris": 3127,
+   "scale": 68.94
+  },
+  "WestVault": {
+   "group": "city",
+   "verts": 3014,
+   "tris": 3121,
+   "scale": 138
+  },
+  "Courier": {
+   "group": "air",
+   "verts": 1242,
+   "tris": 893,
+   "scale": null
+  },
+  "Drum": {
+   "group": "city",
+   "verts": 1364,
+   "tris": 1150,
+   "scale": 3616
+  },
+  "Ferry": {
+   "group": "air",
+   "verts": 1257,
+   "tris": 870,
+   "scale": null
+  },
+  "MinuteHand": {
+   "group": "air",
+   "verts": 222,
+   "tris": 180,
+   "scale": null
+  },
+  "SecondHand": {
+   "group": "air",
+   "verts": 251,
+   "tris": 190,
+   "scale": null
+  },
+  "Exchange": {
+   "group": "city",
+   "verts": 2978,
+   "tris": 2525,
+   "scale": 112.94
+  },
+  "GlassCourt": {
+   "group": "city",
+   "verts": 3231,
+   "tris": 2499,
+   "scale": 293.31
+  },
+  "Hearth": {
+   "group": "city",
+   "verts": 1595,
+   "tris": 1247,
+   "scale": 827.13
+  },
+  "Horologe": {
+   "group": "city",
+   "verts": 3225,
+   "tris": 3093,
+   "scale": 194
+  },
+  "Hothouse": {
+   "group": "city",
+   "verts": 3247,
+   "tris": 2502,
+   "scale": 236.38
+  },
+  "Needle": {
+   "group": "city",
+   "verts": 2075,
+   "tris": 1250,
+   "scale": 724.25
+  },
+  "Pinnacle": {
+   "group": "city",
+   "verts": 2025,
+   "tris": 1250,
+   "scale": 861.88
+  },
+  "Tenement": {
+   "group": "city",
+   "verts": 1598,
+   "tris": 1248,
+   "scale": 574.06
+  },
+  "Terrace": {
+   "group": "city",
+   "verts": 2179,
+   "tris": 1250,
+   "scale": 695.38
+  },
+  "Aqueduct": {
+   "group": "city",
+   "verts": 704,
+   "tris": 892,
+   "scale": 240
+  },
+  "Platform": {
+   "group": "city",
+   "verts": 1076,
+   "tris": 890,
+   "scale": 267
+  },
+  "Rosette": {
+   "group": "city",
+   "verts": 1117,
+   "tris": 892,
+   "scale": 256
+  },
+  "EmberCoreSeat": {
+   "group": "city",
+   "verts": 2317,
+   "tris": 2839,
+   "scale": 100
+  },
+  "EmberPylonSeat": {
+   "group": "city",
+   "verts": 1318,
+   "tris": 1576,
+   "scale": 100
+  },
+  "EmberRelaySeat": {
+   "group": "city",
+   "verts": 1557,
+   "tris": 1904,
+   "scale": 100
+  },
+  "TideCoreSeat": {
+   "group": "city",
+   "verts": 2318,
+   "tris": 2840,
+   "scale": 100
+  },
+  "TidePylonSeat": {
+   "group": "city",
+   "verts": 1326,
+   "tris": 1576,
+   "scale": 100
+  },
+  "TideRelaySeat": {
+   "group": "city",
+   "verts": 1601,
+   "tris": 1904,
+   "scale": 100
+  },
+  "Kerb0": {
+   "group": "mineral",
+   "verts": 130,
+   "tris": 184,
+   "scale": 100
+  },
+  "Kerb1": {
+   "group": "mineral",
+   "verts": 139,
+   "tris": 184,
+   "scale": 100
+  },
+  "Kerb2": {
+   "group": "mineral",
+   "verts": 126,
+   "tris": 184,
+   "scale": 100
+  },
+  "Kerb3": {
+   "group": "mineral",
+   "verts": 137,
+   "tris": 184,
+   "scale": 100
+  },
+  "Rustle0": {
+   "group": "mineral",
+   "verts": 206,
+   "tris": 138,
+   "scale": 101.56
+  },
+  "Rustle1": {
+   "group": "mineral",
+   "verts": 210,
+   "tris": 138,
+   "scale": 101.5
+  },
+  "Rustle2": {
+   "group": "mineral",
+   "verts": 213,
+   "tris": 138,
+   "scale": 109.56
+  },
+  "Rustle3": {
+   "group": "mineral",
+   "verts": 215,
+   "tris": 138,
+   "scale": 108.13
+  },
+  "Spall0": {
+   "group": "mineral",
+   "verts": 142,
+   "tris": 184,
+   "scale": 81.31
+  },
+  "Spall1": {
+   "group": "mineral",
+   "verts": 138,
+   "tris": 184,
+   "scale": 81.44
+  },
+  "Spall2": {
+   "group": "mineral",
+   "verts": 142,
+   "tris": 184,
+   "scale": 82.63
+  },
+  "Tally0": {
+   "group": "city",
+   "verts": 813,
+   "tris": 896,
+   "scale": 94
+  },
+  "Tally1": {
+   "group": "city",
+   "verts": 809,
+   "tris": 899,
+   "scale": 94
+  },
+  "CopperOrgan": {
+   "group": "city",
+   "verts": 3434,
+   "tris": 3097,
+   "scale": 108
+  },
+  "Deepwillow": {
+   "group": "tree",
+   "verts": 10121,
+   "tris": 7281,
+   "scale": 174.5
+  },
+  "ReedOrgan": {
+   "group": "city",
+   "verts": 3335,
+   "tris": 3078,
+   "scale": 108
+  },
+  "Rowan": {
+   "group": "tree",
+   "verts": 10131,
+   "tris": 7250,
+   "scale": 188
+  },
+  "SolarGear": {
+   "group": "city",
+   "verts": 3247,
+   "tris": 3126,
+   "scale": 102.5
+  },
+  "SummerGarden": {
+   "group": "city",
+   "verts": 4862,
+   "tris": 3120,
+   "scale": 152.75
+  },
+  "TidalGear": {
+   "group": "city",
+   "verts": 3306,
+   "tris": 3121,
+   "scale": 115.88
+  },
+  "WinterGarden": {
+   "group": "city",
+   "verts": 4813,
+   "tris": 3090,
+   "scale": 154.56
+  },
+  "Ash0": {
+   "group": "tree",
+   "verts": 4734,
+   "tris": 3528,
+   "scale": 85.56
+  },
+  "Ash1": {
+   "group": "tree",
+   "verts": 4715,
+   "tris": 3528,
+   "scale": 79.31
+  },
+  "Ash2": {
+   "group": "tree",
+   "verts": 4726,
+   "tris": 3530,
+   "scale": 96.75
+  },
+  "Ash3": {
+   "group": "tree",
+   "verts": 6365,
+   "tris": 4632,
+   "scale": 84.19
+  },
+  "Ash4": {
+   "group": "tree",
+   "verts": 4709,
+   "tris": 3518,
+   "scale": 97
+  },
+  "Ash5": {
+   "group": "tree",
+   "verts": 4731,
+   "tris": 3550,
+   "scale": 72.63
+  },
+  "Fallen0": {
+   "group": "sylvan",
+   "verts": 1142,
+   "tris": 843,
+   "scale": 28.69
+  },
+  "Fallen1": {
+   "group": "sylvan",
+   "verts": 1161,
+   "tris": 836,
+   "scale": 33.13
+  },
+  "Fir0": {
+   "group": "tree",
+   "verts": 3744,
+   "tris": 2308,
+   "scale": 113.81
+  },
+  "Fir1": {
+   "group": "tree",
+   "verts": 3705,
+   "tris": 2282,
+   "scale": 118.56
+  },
+  "Fir2": {
+   "group": "tree",
+   "verts": 3736,
+   "tris": 2312,
+   "scale": 107.69
+  },
+  "Fir3": {
+   "group": "tree",
+   "verts": 3722,
+   "tris": 2300,
+   "scale": 134.56
+  },
+  "Fir4": {
+   "group": "tree",
+   "verts": 3724,
+   "tris": 2302,
+   "scale": 81
+  },
+  "Larch0": {
+   "group": "tree",
+   "verts": 3780,
+   "tris": 2329,
+   "scale": 95.75
+  },
+  "Larch1": {
+   "group": "tree",
+   "verts": 3732,
+   "tris": 2286,
+   "scale": 74.81
+  },
+  "Larch2": {
+   "group": "tree",
+   "verts": 3757,
+   "tris": 2311,
+   "scale": 99.56
+  },
+  "Larch3": {
+   "group": "tree",
+   "verts": 3756,
+   "tris": 2293,
+   "scale": 75.06
+  }
+ }
+}

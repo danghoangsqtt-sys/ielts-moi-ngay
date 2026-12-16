@@ -17,6 +17,7 @@ const ASSETS = [
   './js/speech.js', './js/srs.js', './js/reminders.js', './js/vocab-feed.js', './js/chart.js', './js/weekplan.js', './js/rank-sync.js', './js/guard-ui.js', './js/anti-cheat.js', './js/pet-data.js', './js/pet-engine.js', './js/donate-guard.js', './js/checkin-shop.js', './js/pet-widget.js', './js/pet-pvp-core.js', './js/game-quiz.js', './js/pet-pvp-net.js', './js/pet-pvp-ui.js', './js/pet-world-core.js', './js/pet-wild-species.js', './js/pet-world-interior.js', './js/pet-farm-core.js', './js/pet-world-terrain.js', './js/pet-world-arena.js', './js/pet-world-art.js', './js/pet-world-3d-models.js', './js/pet-world.js', './js/rpg-art.js', './js/rpg-data.js', './js/rpg-store.js', './js/grammar.js', './js/grammar-art.js', './js/path.js', './js/reading.js', './js/write-build.js', './js/write-ladder.js', './js/write-t1path.js', './js/write-daily.js', './js/write-check.js', './js/today-ui.js', './js/intro-tour.js', './js/pulse.js', './js/study-src.js', './js/sync-guard.js', './js/device-sync.js', './js/sync-apply.js', './js/sync-ui.js', './js/sync-file.js', './js/vocab-card.js', './js/lesson-loop.js', './js/wallpaper.js', './js/pomodoro.js', './js/pomo-audio.js', './js/dict.js',
   './js/match-core.js', './js/match-ladder.js', './js/tap-lookup.js',
   './js/rp-core.js',
+  './js/sg/kit.js', './js/sg/quality.js',
   './js/read-path.js',
   './js/lp-core.js',
   './js/listen-path.js',

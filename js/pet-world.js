@@ -11,6 +11,7 @@ import { emitStudy } from './study-src.js';
 import { deckExtras, markDeck } from './game-quiz.js';
 import { WILD_SPECIES } from './pet-wild-species.js';
 import { houseAt, buildRoom } from './pet-world-interior.js';
+import { startQuality, FpsGuard, DPR_OF } from './sg/quality.js';
 import { createArena, ARENA_LAYOUT } from './pet-world-arena.js';
 import {
   GRASS_ZONES, FARM_SEEDS, detectGrassZone,
@@ -500,7 +501,14 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   // Khởi tạo Three.js tối ưu cho màn hình dọc mobile 60fps
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   // v1.83.0: giới hạn 1.5× (điện thoại DPR 3 trước đây vẽ gấp 4 lần số điểm ảnh cần thiết → giật)
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  // v3.6.0: 3 mức chất lượng tự động (Thấp/Vừa/Cao), tự hạ khi dưới 30 khung/giây
+  let quality = startQuality();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, DPR_OF[quality]));
+  const fpsGuard = new FpsGuard(quality, (lv) => {
+    quality = lv;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, DPR_OF[lv]));
+    if (lv === 'low') renderer.shadowMap.enabled = false;
+  });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -603,6 +611,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     heroClass,
     heroTier: Number(rankData?.tier) || 0,
     makeSign: makeLabel,
+    quality,
   });
   // Thay nhân vật chính bằng Chiến binh / Huấn luyện viên Chibi 3D Low-Poly (khớp tay chân + ba lô + mũ + áo choàng)
   if (kitWorld.hero3d?.obj) scene.remove(kitWorld.hero3d.obj);
@@ -2138,6 +2147,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   function loop(now) {
     if (stopped) return;
     rafId = requestAnimationFrame(loop);
+    fpsGuard.tick(now);
     const dt = Math.min(0.05, (now - lastT) / 1000);
     lastT = now;
     // v1.83.0: màn đấu che kín bản đồ → không vẽ 3D để máy dành sức cho trận đấu

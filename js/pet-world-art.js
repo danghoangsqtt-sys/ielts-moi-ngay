@@ -5,6 +5,7 @@
 import * as THREE from '../vendor/three/three.module.min.js';
 import { mergeGeometries } from '../vendor/three/addons/utils/BufferGeometryUtils.js';
 import { loadKit } from './w3d/scenery.js';
+import { loadSgNature, sgScatter, SG_UNIFORMS, SG_DENSITY } from './sg/kit.js';
 import { loadActors, makeActor } from './w3d/actors.js';
 import { lookOf } from './w3d/looks.js';
 import {
@@ -328,11 +329,70 @@ export function batchStaticMeshes(scene, meshes, cell = 26) {
 // ============================================================
 // 4. NẠP KAYKIT 3D KIẾN TRÚC + CÂY CỐI + CHIẾN BINH HERO & 3 NPC
 // ============================================================
-export async function populateKayKitWorld(scene, obstacles, { heroClass = 'knight', heroTier = 0, makeSign }) {
+// v3.6.0: rừng, bụi hoa, lau sậy, đá Starglade quanh làng (InstancedMesh, 1 lệnh vẽ mỗi loại)
+function scatterSgMeadow(scene, sg, obstacles, quality) {
+  let seed = 11;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const pick = (arr) => arr[Math.floor(rnd() * arr.length)];
+  const density = SG_DENSITY[quality] ?? 1;
+  const items = [];
+  // Rừng bao quanh, dày ở bìa thưa dần ra xa; không trồng phía Nam gần máy quay
+  // Ash1/Ash4/Ash5 lá đỏ thu: chỉ điểm xuyết
+  const TREES = ['Ash0', 'Ash0', 'Ash2', 'Ash2', 'Ash3', 'Fir0', 'Fir2', 'Fir3', 'Larch0', 'Larch1', 'Larch2', 'Ash0', 'Ash2', 'Ash1', 'Ash5'];
+  let trees = 0;
+  for (let i = 0; i < 1400 && trees < 260 * density; i++) {
+    const x = (rnd() * 2 - 1) * 84;
+    const z = -74 + rnd() * 92;
+    if ((x > -44 && x < 44 && z > -26 && z < 16.5) || z > 17) continue;
+    const edge = Math.max(Math.abs(x) - 44, -26 - z, 0);
+    if (rnd() > 1.05 - edge / 55) continue;
+    items.push({ name: rnd() < 0.04 ? 'Rowan' : pick(TREES), x, y: meadowHeight(x, z) - 0.1, z, ry: rnd() * 6.28, s: 0.85 + rnd() * 0.4 });
+    trees++;
+  }
+  // Bụi hoa & dương xỉ ven bìa làng và chân bậc thang
+  const SHRUB = ['Bellflower0', 'Bellflower1', 'Bellflower2', 'Bellflower3', 'Bellflower4', 'Bracken0', 'Bracken1', 'Hazel0', 'Hazel1', 'Hazel2', 'Veil0', 'Veil1'];
+  const edgeRing = [];
+  for (let x = -38; x <= 38; x += 2.6) edgeRing.push([x, -21.2 + rnd() * 0.8]);
+  for (let z = -18; z <= 12; z += 2.8) { edgeRing.push([-39.2 + rnd() * 0.6, z]); edgeRing.push([39.2 - rnd() * 0.6, z]); }
+  for (const [x, z] of edgeRing) {
+    if (rnd() > 0.75 * density + 0.15) continue;
+    const n = 1 + Math.floor(rnd() * 3);
+    for (let k = 0; k < n; k++) items.push({ name: pick(SHRUB), x: x + (rnd() - 0.5) * 1.6, z: z + (rnd() - 0.5) * 1.2, ry: rnd() * 6.28, s: 0.8 + rnd() * 0.5 });
+  }
+  // Cụm hoa nhỏ cạnh nhà và góc làng (ngoài lối đi chính)
+  for (const [cx, cz] of [[-6.8, -6.2], [6.9, -6.4], [-18.6, 13.2], [-11.6, 12.8], [12.2, 12.6], [18.8, -4.6], [-18.4, -4.2], [10.8, -16.4], [-10.6, -16.2], [20.4, 12.8]]) {
+    for (let k = 0; k < 4; k++) items.push({ name: pick(['Bellflower0', 'Bellflower2', 'Bellflower4', 'Sward1', 'Sward3', 'Hazel3']), x: cx + (rnd() - 0.5) * 2.2, z: cz + (rnd() - 0.5) * 1.6, ry: rnd() * 6.28, s: 0.75 + rnd() * 0.4 });
+  }
+  // Lau sậy quanh hồ (-10.5, 5.2), chừa phía Đông cho cầu gỗ
+  for (let k = 0; k < 16; k++) {
+    const a = (k / 16) * Math.PI * 2;
+    if (Math.cos(a) > 0.7) continue;
+    const r = 3.1 + rnd() * 0.5;
+    items.push({ name: pick(['Reed1', 'Reed3', 'Reed6']), x: -10.5 + Math.cos(a) * r, z: 5.2 + Math.sin(a) * r * 0.62, ry: rnd() * 6.28, s: 0.8 + rnd() * 0.4 });
+  }
+  // Đá nhỏ, pha lê rải trên bậc thang bên ngoài
+  for (let k = 0; k < 40 * density; k++) {
+    const x = (rnd() * 2 - 1) * 70;
+    const z = -60 + rnd() * 70;
+    if ((x > -42 && x < 42 && z > -24 && z < 16) || z > 16) continue;
+    items.push({ name: pick(['Gneiss1', 'Gneiss2', 'Gneiss4', 'Prism1', 'Prism2', 'Scree0', 'Scree1']), x, y: meadowHeight(x, z) - 0.15, z, ry: rnd() * 6.28, s: 0.6 + rnd() * 0.7 });
+  }
+  // Cỏ Starglade dày quanh bìa làng (thêm vào cỏ lá code)
+  for (let k = 0; k < 160 * density; k++) {
+    const side = rnd();
+    const x = side < 0.5 ? (rnd() < 0.5 ? -1 : 1) * (36 + rnd() * 4) : (rnd() * 2 - 1) * 38;
+    const z = side < 0.5 ? -20 + rnd() * 32 : -22 + rnd() * 3;
+    items.push({ name: pick(['Sward0', 'Sward1', 'Sward2', 'Sward3', 'Sward4']), x, z, ry: rnd() * 6.28, s: 0.8 + rnd() * 0.6 });
+  }
+  return sgScatter(scene, sg, items, { shadow: quality === 'high' });
+}
+
+export async function populateKayKitWorld(scene, obstacles, { heroClass = 'knight', heroTier = 0, makeSign, quality = 'high' }) {
   const result = { hero3d: null, npcs: [], clouds: [] };
   try {
-    const [kit] = await Promise.all([
+    const [kit, sg] = await Promise.all([
       loadKit(),
+      loadSgNature().catch((e) => { console.warn('pet-world: chưa có cây cỏ Starglade', e); return null; }),
       loadActors(['knight', 'barbarian', 'mage', 'rogue']),
     ]);
 
@@ -432,6 +492,10 @@ export async function populateKayKitWorld(scene, obstacles, { heroClass = 'knigh
       [-6.6, -18.5, 'rockC', 0.9, 2.6], [6.8, -18.5, 'rockD', -0.8, 2.6],
       [-15.2, 7.6, 'rockE', 0.2, 2.3],
     ]) {
+      if (sg && key.startsWith('rock')) {
+        sgScatter(scene, sg, [{ name: { rockA: 'Gneiss0', rockB: 'Gneiss3', rockC: 'Prism0', rockD: 'Gneiss5', rockE: 'Shard1' }[key], x: hx, z: hz, ry, s: sc / 2.6 }], { shadow: quality !== 'low' });
+        continue;
+      }
       placeKit(key, hx, hz, ry, sc, 0);
     }
 
@@ -463,13 +527,21 @@ export async function populateKayKitWorld(scene, obstacles, { heroClass = 'knigh
       [-22.0, -6.6, 'tAs', 2.6], [-36.5, -5.6, 'treeB', 3.0], [-38.0, 9.6, 'tBm', 2.8],
       [38.6, -9.6, 'treeA', 3.0],
     ];
-    for (const [tx, tz, key, sc] of treeList) {
-      placeKit(key, tx, tz, (tx * 0.7 + tz * 0.5), sc, key === 'stump' ? 0.6 : 1.05);
+    // v3.6.0: cây Starglade (Ash, Fir, Larch, Rowan) thay cây KayKit; thiếu gói thì dùng lại KayKit
+    const SG_OF = { treeA: 'Ash0', treeB: 'Fir0', tAm: 'Ash3', tBm: 'Larch0', tAs: 'Ash2', tBs: 'Larch2', stump: 'Fallen0' };
+    if (sg) {
+      sgScatter(scene, sg, treeList.map(([tx, tz, key, sc]) => ({ name: SG_OF[key], x: tx, z: tz, ry: tx * 0.7 + tz * 0.5, s: 0.55 + sc * 0.15 })), { shadow: quality !== 'low' });
+      for (const [tx, tz, key] of treeList) obstacles.push({ x: tx, z: tz, r: key === 'stump' ? 0.8 : 1.05 });
+    } else {
+      for (const [tx, tz, key, sc] of treeList) {
+        placeKit(key, tx, tz, (tx * 0.7 + tz * 0.5), sc, key === 'stump' ? 0.6 : 1.05);
+      }
     }
 
     // --- v1.81.0: RỪNG THƯA BAO QUANH ĐỒNG CỎ TỚI CHÂN TRỜI (InstancedMesh: 1 lệnh vẽ mỗi loại cây) ---
     // Cây mọc trên đồi bên ngoài làng, thưa dần về phía xa; không trồng phía Nam gần camera để khỏi che nhân vật.
-    const ringKeys = ['treeA', 'treeB', 'tAm', 'tBm', 'tAs', 'tBs'].filter((k) => kit.geos[k]);
+    const ringKeys = sg ? [] : ['treeA', 'treeB', 'tAm', 'tBm', 'tAs', 'tBs'].filter((k) => kit.geos[k]);
+    if (sg) scatterSgMeadow(scene, sg, obstacles, quality);
     if (ringKeys.length) {
       let seed = 7;
       const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
@@ -509,7 +581,7 @@ export async function populateKayKitWorld(scene, obstacles, { heroClass = 'knigh
     ];
     const flowers = createGrassField(flowerTex, flowerSpots.map(([fx, fz], i) => ({ x: fx, z: fz, y: 0, w: 1.15, h: 0.85, ry: i * 1.7 })));
     scene.add(flowers.mesh);
-    result.grassFields = [flowers];
+    result.grassFields = sg ? [flowers, { uniforms: SG_UNIFORMS }] : [flowers];
 
     // --- NHÂN VẬT CHÍNH CHIẾN BINH LOW-POLY 3D (CHẠY TAY CHÂN MƯỢT MÀ) ---
     const hero3d = makeActor(heroClass, { height: 2.15, look: lookOf(heroTier) });
