@@ -60,7 +60,7 @@ ok(world.includes('if (indoor) { indoor.dispose(); indoor = null; }'), 'Đi nhan
   ok(HOUSES.every((h) => houseAt(h.x, h.z + h.r + 0.8)?.id === h.id), 'Đứng trước nhà thì nhận đúng nhà');
   ok(houseAt(0, 5.2) === null, 'Quảng trường không phải cửa nhà');
   ok(INTERIOR_ORIGIN.z > 150, 'Phòng dựng xa làng');
-  ok(art.includes("placeKit('homeG', FARM_FIELD.x + 1.0, FARM_FIELD.z - 7.4") && art.includes("placeKit('homeBl', RANCH_PEN.x - 8.2, RANCH_PEN.z + 0.4"), 'Tọa độ kho & chuồng ngủ khớp bản đồ');
+  ok(art.includes("['homeG', FARM_FIELD.x + 1.0, FARM_FIELD.z - 7.4") && art.includes("['homeBl', RANCH_PEN.x - 8.2, RANCH_PEN.z + 0.4") && art.includes("placeSg('Hearth', FARM_FIELD.x + 1.0, FARM_FIELD.z - 7.4") && art.includes("placeSg('Hothouse', RANCH_PEN.x - 8.2, RANCH_PEN.z + 0.4"), 'Tọa độ kho & chuồng ngủ khớp bản đồ');
   const acts = new Set(Object.values(ROOMS).flatMap((r) => r.items.filter((i) => i.act).map((i) => i.act)));
   for (const a of ['sleep', 'read', 'bag', 'seeds', 'cook', 'ranch']) ok(acts.has(a) && world.includes(`act === '${a}'`), `Hành động ${a} có xử lý`);
 }
