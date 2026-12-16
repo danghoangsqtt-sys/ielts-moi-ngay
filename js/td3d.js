@@ -7,6 +7,8 @@
 import * as THREE from 'three';
 import { buildTdMap, TD_MAPS, getTdMapDef, cloneTdProp, cloneSgCourt, loadTdAssets } from './td/map.js';
 import { makePilot, loadPilot } from './sg/pilots.js';
+import { makeVfx } from './sg/vfx.js';
+import { SG_UNIFORMS } from './sg/kit.js';
 import { loadTdPool, buildTdQuestion, buildUltimateChallenge, matchWordFuzzy } from './td/quiz.js';
 import { loadActors, loadMobs, makeActor } from './w3d/actors.js';
 import { blobTex, glowTex } from './w3d/scenery.js';
@@ -37,6 +39,7 @@ const TOWERS = {
 // v3.8.0: tháp là công trình Starglade, người canh là Lữ khách (lỗi tải thì dùng mô hình KayKit cũ)
 const SG_TOWER = { archer: ['tidePylon', 2.8], frost: ['tideRelay', 2.0], cannon: ['emberPylon', 2.8] };
 const TOWER_PILOT = { archer: 'tavi', frost: 'vela', cannon: 'brin' };
+const TW_ELEM = { archer: 'tide', frost: 'ice', cannon: 'fire' };
 
 const TRAPS = {
   slow:   { id: 'slow',   em: '🕸️', name: 'Bẫy Chậm',     cost: 30, desc: 'Làm chậm 55% trong 4s (3 lượt)' },
@@ -230,6 +233,8 @@ export async function mountTd3d(el, ctx) {
   sun.shadow.bias = -0.001;
   scene.add(sun);
 
+  const vfx = makeVfx(scene, { quality: (navigator.deviceMemory || 4) <= 2 ? 'low' : 'high' });
+  vfx.resize(stageEl.clientHeight || 380);
   const shadowTex = blobTex();
   const spriteGlowTex = glowTex();
   const map = buildTdMap(scene, mapDef.id);
@@ -399,67 +404,89 @@ export async function mountTd3d(el, ctx) {
     scene.add(hpBar.group);
 
     enemies.push({
-      kind, spec, dist: 0, hp: maxHp, maxHp, slowTimer: 0, stunTimer: 0,
+      kind, spec, dist: 0, hp: maxHp, maxHp, slowTimer: 0, stunTimer: 0, shieldT: 0,
       mesh: root, actor, hpBar, dead: false,
     });
   }
 
   // === Hệ thống Hiệu ứng 3D (VFX) ===
+  // v3.10.0: hiệu ứng kiểu Starglade (js/sg/vfx.js) thay khối hình đơn giản; giữ tên hàm cũ
+  const HEX_ELEM = { 0x7dd3fc: 'ice', 0x38bdf8: 'tide', 0x22c55e: 'grass', 0x84cc16: 'poison', 0xef4444: 'ember', 0xfacc15: 'holy', 0xf97316: 'fire' };
   function spawnFxRing(x, z, color, maxScale = 2.0, dur = 0.35) {
-    const ring = new THREE.Mesh(
-      new THREE.RingGeometry(0.28, 0.55, 24),
-      new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, transparent: true, opacity: 0.92 }),
-    );
-    ring.rotation.x = -Math.PI / 2;
-    ring.position.set(x, 0.22, z);
-    scene.add(ring);
-    effects.push({ mesh: ring, t: 0, dur, maxScale });
+    const elem = HEX_ELEM[color] || color;
+    vfx.ring({ x, y: 0.1, z }, { elem, radius: maxScale * 0.9, life: dur * 1.3 });
+    if (maxScale >= 2) vfx.ring({ x, y: 0.1, z }, { elem, radius: maxScale * 0.7, life: dur * 1.8, rune: true });
   }
-
   function spawnIceSpikes(x, z) {
-    const g = new THREE.Group();
-    const mat = new THREE.MeshStandardMaterial({ color: 0x7dd3fc, emissive: 0x0284c7, emissiveIntensity: 0.65, transparent: true, opacity: 0.92 });
-    for (let i = 0; i < 4; i++) {
-      const a = (i / 4) * Math.PI * 2;
-      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.95, 5), mat);
-      cone.position.set(Math.cos(a) * 0.32, 0.45, Math.sin(a) * 0.32);
-      cone.rotation.z = Math.cos(a) * 0.28;
-      cone.rotation.x = Math.sin(a) * 0.28;
-      g.add(cone);
-    }
-    g.position.set(x, 0.05, z);
-    scene.add(g);
-    effects.push({ mesh: g, t: 0, dur: 0.55, isGroup: true, mat });
+    vfx.spikes({ x, y: 0.05, z }, { elem: 'ice', count: 7, radius: 0.75, height: 1.15, life: 0.75 });
+    vfx.burst({ x, y: 0.6, z }, { elem: 'ice', count: 14, speed: 3, size: 0.28, grav: -3 });
   }
-
   function spawnFirePillar(x, z, radius = 2.0) {
-    spawnFxRing(x, z, 0xf97316, radius, 0.36);
-    spawnFxRing(x, z, 0xfef08a, radius * 0.65, 0.28);
-    const mat = new THREE.MeshBasicMaterial({ color: 0xfb923c, transparent: true, opacity: 0.88 });
-    const pillar = new THREE.Mesh(new THREE.ConeGeometry(radius * 0.48, 2.8, 8), mat);
-    pillar.position.set(x, 1.35, z);
-    scene.add(pillar);
-    effects.push({ mesh: pillar, t: 0, dur: 0.36, maxScale: 0.4, isBeam: true });
+    vfx.explode({ x, y: 0.05, z }, { elem: 'fire', radius });
   }
-
   function spawnCritStar(x, y, z) {
-    const sp = new THREE.Sprite(
-      new THREE.SpriteMaterial({ map: spriteGlowTex, color: 0xfef08a, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }),
-    );
-    sp.position.set(x, y, z);
-    sp.scale.setScalar(1.35);
-    scene.add(sp);
-    effects.push({ mesh: sp, t: 0, dur: 0.28, maxScale: 1.5 });
+    vfx.flash({ x, y, z }, { elem: 'holy', size: 2.2, life: 0.28 });
+    vfx.burst({ x, y, z }, { elem: 'holy', count: 12, speed: 4, size: 0.3, life: 0.4 });
   }
-
   function spawnLightningBeam(x, z) {
-    const beam = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.14, 0.34, 10, 6),
-      new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.94 }),
-    );
-    beam.position.set(x, 5.0, z);
-    scene.add(beam);
-    effects.push({ mesh: beam, t: 0, dur: 0.42, maxScale: 0.25, isBeam: true });
+    vfx.beam({ x: x + (Math.random() - 0.5) * 2, y: 11, z: z - 2 }, { x, y: 0.4, z }, { elem: 'thunder', width: 0.2, life: 0.38, zig: 1.1 });
+    vfx.pillar({ x, y: 0, z }, { elem: 'holy', radius: 0.55, height: 6, life: 0.5 });
+  }
+  const shieldMul = (en) => (en.shieldT > 0 ? 0.6 : 1);
+  // Kỹ năng quái & boss (v3.10.0): pháp sư dựng khiên, sát thủ lướt, chiến binh hồi sức; boss dậm đất choáng tháp, gọi đệ, cuồng nộ
+  function mobSkills(en, dt) {
+    if (en.shieldT > 0) en.shieldT -= dt;
+    en.skillT = (en.skillT ?? (1.5 + Math.random() * 2)) - dt;
+    const p = en.mesh.position;
+    const k = en.kind;
+    if (k === 'mage' && en.skillT <= 0) {
+      en.skillT = 5.5;
+      vfx.sigil(p, { elem: 'shadow', radius: 1.6, life: 0.9 });
+      vfx.rise(p, { elem: 'shadow', count: 12, radius: 0.5 });
+      for (const o of enemies) {
+        if (o.dead || Math.hypot(o.mesh.position.x - p.x, o.mesh.position.z - p.z) > 2.6) continue;
+        o.shieldT = 2.6;
+        vfx.shield(o.mesh, { elem: 'shadow', radius: o.spec.h * 0.55, life: 2.6, y: o.spec.h * 0.5 });
+      }
+    } else if (k === 'rogue' && en.skillT <= 0 && en.stunTimer <= 0) {
+      en.skillT = 4.2;
+      vfx.burst({ x: p.x, y: 0.5, z: p.z }, { elem: 0x64748b, count: 14, speed: 2.4, size: 0.5, life: 0.6, grav: 1 });
+      en.dist += 1.6;
+    } else if (k === 'warrior' && !en.healed && en.hp < en.maxHp * 0.4) {
+      en.healed = true;
+      en.hp = Math.min(en.maxHp, en.hp + en.maxHp * 0.2);
+      vfx.rise(p, { elem: 'grass', count: 18, radius: 0.6, life: 1.1 });
+      vfx.ring(p, { elem: 'grass', radius: 1.2, life: 0.6, rune: true });
+    } else if (k === 'boss') {
+      if (en.skillT <= 0 && en.stunTimer <= 0) {
+        en.skillT = 6.5;
+        vfx.explode({ x: p.x, y: 0, z: p.z }, { elem: 'ember', radius: 2.4 });
+        vfx.ring(p, { elem: 'ember', radius: 4.6, life: 0.7 });
+        let best = null, bd = 4.6;
+        for (const tw of towers.values()) { const d = Math.hypot(tw.x - p.x, tw.z - p.z); if (d < bd) { bd = d; best = tw; } }
+        if (best) {
+          best.stunT = 1.8;
+          vfx.beam({ x: p.x, y: 2.2, z: p.z }, { x: best.x, y: 1.2, z: best.z }, { elem: 'ember', width: 0.22, life: 0.4, zig: 0.6 });
+          vfx.sigil({ x: best.x, y: 0, z: best.z }, { elem: 'ember', radius: 1.2, life: 1.8 });
+          showToast('💢 Boss dậm đất: một tháp bị choáng!', 1300);
+        }
+      }
+      if (!en.summoned && en.hp < en.maxHp * 0.5) {
+        en.summoned = true;
+        vfx.pillar(p, { elem: 'shadow', radius: 0.9, height: 6, life: 0.7 });
+        for (const off of [0.7, 1.3]) {
+          spawnEnemy('minion');
+          const m = enemies[enemies.length - 1];
+          m.dist = Math.max(0, en.dist - off);
+        }
+        showToast('👹 Boss triệu hồi đệ tử!', 1300);
+      }
+      if (!en.enraged && en.hp < en.maxHp * 0.3) {
+        en.enraged = true;
+        vfx.aura(en.mesh, { elem: 'ember', radius: 0.8, life: 60, rate: 22 });
+        showToast('🔥 Boss cuồng nộ: đi nhanh hơn!', 1300);
+      }
+    }
   }
 
   // === Hệ thống 5 Bẫy & Đạo cụ chiến trường ===
@@ -561,7 +588,7 @@ export async function mountTd3d(el, ctx) {
       if (en.dead) continue;
       hitCount++;
       const dmg = en.spec.boss ? 175 : 135;
-      en.hp -= dmg;
+      en.hp -= dmg * shieldMul(en);
       en.stunTimer = Math.max(en.stunTimer, en.spec.boss ? 2.6 : 1.8);
       spawnLightningBeam(en.mesh.position.x, en.mesh.position.z);
       spawnFxRing(en.mesh.position.x, en.mesh.position.z, 0xfacc15, 2.5, 0.45);
@@ -577,7 +604,10 @@ export async function mountTd3d(el, ctx) {
     st.gold += en.spec.gold;
     scene.remove(en.mesh);
     scene.remove(en.hpBar.group);
-    spawnFxRing(en.mesh.position.x, en.mesh.position.z, 0x22c55e, 1.35, 0.28);
+    const kp = en.mesh.position;
+    vfx.burst({ x: kp.x, y: en.spec.h * 0.5, z: kp.z }, { elem: en.spec.boss ? 'ember' : 'shadow', count: en.spec.boss ? 40 : 16, speed: 3.2, size: 0.34, life: 0.7, up: 1.5 });
+    vfx.rise(kp, { elem: 'holy', count: en.spec.boss ? 24 : 6, radius: 0.4, size: 0.24 });
+    if (en.spec.boss) vfx.pillar(kp, { elem: 'holy', radius: 0.9, height: 8, life: 0.9 });
     updateHud();
   }
 
@@ -1028,6 +1058,7 @@ export async function mountTd3d(el, ctx) {
     camera.aspect = w / Math.max(1, h);
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
+    vfx.resize(h);
   };
   window.addEventListener('resize', onResize);
 
@@ -1131,13 +1162,14 @@ export async function mountTd3d(el, ctx) {
         aliveCount++;
         en.actor?.update?.(dt);
         if (en.slowTimer > 0) en.slowTimer = Math.max(0, en.slowTimer - dt);
+        mobSkills(en, dt);
         if (en.stunTimer > 0) {
           en.stunTimer = Math.max(0, en.stunTimer - dt);
           continue;
         }
         const slowMul = en.slowTimer > 0 ? 0.52 : 1;
         const hasteMul = st.hasteTimer > 0 ? 1.35 : 1;
-        en.dist += en.spec.speed * slowMul * hasteMul * dt;
+        en.dist += en.spec.speed * slowMul * hasteMul * (en.enraged ? 1.35 : 1) * dt;
         const step = map.samplePath(en.dist, tmpPos, tmpDir);
         en.mesh.position.copy(step.pos);
         en.mesh.rotation.y = Math.atan2(step.dir.x, step.dir.z);
@@ -1254,6 +1286,13 @@ export async function mountTd3d(el, ctx) {
         tw.aura.material.color.setHex(boosted ? 0xfacc15 : spec.color);
         tw.aura.scale.setScalar(boosted ? 1.15 + Math.sin(now * 0.014) * 0.08 : 1);
 
+        if (tw.stunT > 0) { tw.stunT -= dt; continue; } // bị boss làm choáng
+        // Tháp cấp 3: hạt sáng bốc lên liên tục; Overcharge: phù chú vàng
+        tw.fxT = (tw.fxT || 0) - dt;
+        if (tw.fxT <= 0 && (tw.level >= 3 || boosted)) {
+          tw.fxT = 0.45;
+          vfx.rise({ x: tw.x, y: 0.2, z: tw.z }, { elem: boosted ? 'holy' : TW_ELEM[tw.type], count: 3, radius: 0.8, size: 0.26, life: 0.9 });
+        }
         tw.cd -= dt;
         if (tw.cd > 0) continue;
         const range = spec.range[tw.level - 1];
@@ -1275,6 +1314,8 @@ export async function mountTd3d(el, ctx) {
           }
           tw.actor?.play?.(spec.atkAnim, { once: true, speed: 1.5, then: () => tw.actor?.play?.('Idle') });
           fireProjectile(tw, target, spec, boosted, 0);
+          vfx.flash({ x: tw.x, y: spec.heroY + 1.1, z: tw.z }, { elem: boosted ? 'holy' : TW_ELEM[tw.type], size: 1.3, life: 0.18 });
+          if (tw.level >= 2) vfx.sigil({ x: tw.x, y: 0.02, z: tw.z }, { elem: TW_ELEM[tw.type], radius: 0.95, life: 0.5 });
           // Skill Liên Hoàn Tiễn của Tháp Cung (Lv3 hoặc khi Overcharge bắn thêm mũi tên!)
           if (tw.type === 'archer' && (tw.level >= 3 || boosted)) {
             fireProjectile(tw, target, spec, boosted, 0.12);
@@ -1309,13 +1350,14 @@ export async function mountTd3d(el, ctx) {
               if (en.dead) continue;
               const ed = Math.hypot(en.mesh.position.x - tx, en.mesh.position.z - tz);
               if (ed <= p.spec.aoe) {
-                en.hp -= p.dmg;
+                en.hp -= p.dmg * shieldMul(en);
                 if (en.hp <= 0) killEnemy(en);
               }
             }
           } else {
             const armorMul = p.target.spec.armor ? (1 - p.target.spec.armor) : 1;
-            p.target.hp -= p.dmg * armorMul;
+            p.target.hp -= p.dmg * armorMul * shieldMul(p.target);
+            vfx.burst({ x: tx, y: ty, z: tz }, { elem: p.type === 'frost' ? 'ice' : 'tide', count: 9, speed: 3, size: 0.26, life: 0.35 });
             if (p.type === 'archer' && (p.boosted || p.level >= 3)) spawnCritStar(tx, ty + 0.3, tz);
             if (p.spec.slow) {
               // Skill Tháp Băng: Trụ băng chồi đất + vòng tuyết (Lv3 đóng băng cứng)
@@ -1329,6 +1371,7 @@ export async function mountTd3d(el, ctx) {
           scene.remove(p.mesh);
           projectiles.splice(i, 1);
         } else {
+          vfx.spark(p.mesh.position, { elem: p.boosted ? 'holy' : TW_ELEM[p.type], size: p.type === 'cannon' ? 0.5 : 0.3, life: p.type === 'cannon' ? 0.45 : 0.28, jitter: 0.5 });
           const step = Math.min(d, p.speed * dt);
           p.mesh.position.x += (dx / d) * step;
           p.mesh.position.z += (dz / d) * step;
@@ -1363,10 +1406,13 @@ export async function mountTd3d(el, ctx) {
       }
     }
 
+    vfx.update(st.paused ? 0 : rawDt * st.speed);
+    SG_UNIFORMS.uTime.value = now / 1000;
     renderer.render(scene, camera);
   }
 
   activeCleanup = () => {
+    vfx.dispose();
     cancelAnimationFrame(rafId);
     stopSpeech();
     if (st.micStop) { try { st.micStop(); } catch { } st.micStop = null; }

@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.10.0 · 2026-12-16
+
+- ✨ **Hiệu ứng chiêu thức mới** (dùng chung): vòng phù văn, cột sáng, sét, gai băng, nổ lửa, khiên, vệt hạt.
+- 🏰 **Thủ Thành 3D**: rừng Starglade bao quanh sân, hoa cỏ, đèn dọc đường; tháp bắn đẹp hơn. Quái có kỹ năng: Pháp sư dựng khiên, Sát thủ lướt, Chiến binh hồi máu; Boss dậm đất làm choáng tháp, gọi đệ, cuồng nộ. Bảng câu hỏi mang nền rừng.
+- `ielts-v180`.
+
 ## 3.9.0 · 2026-12-16
 
 - 🦊 **Thảo Nguyên**: Linh Thú đồng hành từ cấp 3 mang dáng linh thú Starglade theo hệ (Hồ Linh Lam, Quy Hoa Thạch, Sư Vương Tử Tinh), loài và chỉ số giữ nguyên. Quảng trường có ba linh thú này dạo chơi.

@@ -522,6 +522,12 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Linh Thú đồng hành từ cấp 3 mang dáng theo hệ, **giữ nguyên loài, chỉ số, dữ liệu**: Hỏa, Thủy, Quang → Hồ Linh Lam (Fox) · Thảo, Thổ → Quy Hoa Thạch (Shell) · Lôi, Ám → Sư Vương Tử Tinh (Crown). Trứng (dưới cấp 3) giữ dáng cũ.
 - Ba Linh Thú dạo quanh quảng trường là Fox, Shell, Crown.
 
+### 4.68 ✨ Hiệu ứng chiêu thức Starglade + Thủ Thành có rừng (v3.10.0)
+- `js/sg/vfx.js` (dùng chung 3 thế giới): `makeVfx(scene, {quality})` gồm hạt sáng (một Points, tối đa 900 hạt, máy yếu 45%), `burst`, `rise`, `spark`, `ring` (có phù văn), `sigil`, `pillar`, `beam` (sét gấp khúc), `spikes`, `slash`, `flash`, `explode`, `shield`, `bolt`, `aura`; màu theo hệ `ELEM_FX`. Tự huỷ khi hết giờ, `dispose()` khi rời màn.
+- Thủ Thành: tháp bắn có chớp sáng ở đầu tháp, phù chú dưới chân (cấp 2+), đạn để vệt hạt; trúng đòn nổ hạt theo hệ; Tháp Băng gai băng, Tháp Pháo nổ lớn có cột lửa; tháp cấp 3/Overcharge toả hạt liên tục; Chiêu cuối là sét gấp khúc từ trời + cột sáng; quái chết tan thành hạt, boss chết có cột sáng.
+- Kỹ năng quái (mới): Pháp sư dựng khiên bóng tối cho quái quanh 2,6 m (giảm 40% sát thương trong 2,6 s, mỗi 5,5 s) · Sát thủ lướt 1,6 m mỗi 4,2 s · Chiến binh hồi 20% máu một lần khi dưới 40% · Boss: dậm đất mỗi 6,5 s làm choáng tháp gần nhất 1,8 s; dưới 50% máu gọi 2 lính; dưới 30% cuồng nộ (nhanh hơn 35%).
+- Bối cảnh: rừng Starglade theo chủ đề bản đồ (meadow, canyon, mist, frost), bụi thấp phía gần camera, hoa cỏ trong sân, đá; đèn Tide dọc đường, đèn Ember gần Cổng Quái; đạo cụ KayKit (nhà, cối xay, giếng, tháp, chùa…) đổi sang công trình Starglade (GlassCourt, Hothouse, Horologe, Seasons, Needle…), núi đồi giữ nguyên. Bảng câu hỏi nền rừng xanh có hoạ tiết lá.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |
