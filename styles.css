@@ -2833,6 +2833,17 @@ body.dh-curtain-on nav.tabs { filter: blur(18px); }
 .pw-me div { min-width: 0; line-height: 1.18; }
 .pw-me b { display: block; font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pw-me small { display: block; font-size: .68rem; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pw-me { border: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+/* v3.6.0: Lữ khách Starglade */
+.pw-pilot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; max-height: 62vh; overflow-y: auto; }
+.pw-pilot { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 8px; border: 1px solid var(--line); border-radius: 10px; text-align: center; background: var(--bg); }
+.pw-pilot.on { border-color: #e0b85a; background: #fffaf0; }
+.pw-pilot img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: #1d2a4a; }
+.pw-pilot.locked img { filter: grayscale(.55) brightness(.9); }
+.pw-pilot b { font-size: .9rem; }
+.pw-pilot small { font-size: .72rem; color: var(--muted); min-height: 2em; }
+.pw-pilot .btn { margin-top: 4px; }
+.pw-pilot-on { margin-top: 6px; font-size: .74rem; color: #9f6b07; font-weight: 600; }
 .pw-av { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; background: #f1f5f9; border: 1.5px solid #cbd5e1; flex: none; }
 .pw-seed-pill { flex: none; cursor: pointer; }
 .pw-zone-banner {

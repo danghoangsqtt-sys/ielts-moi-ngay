@@ -2,6 +2,14 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.6.0 · 2026-12-16
+
+- 🌌 **Thảo Nguyên Linh Thú theo phong cách Starglade**: rừng cây Ash, Fir, Larch, Rowan; bụi hoa, dương xỉ, lau sậy quanh hồ; đá và pha lê trên bậc thang. Lá rung theo gió, cỏ rạp khi nhân vật đi qua.
+- 🧭 **Lữ khách**: 8 nhân vật chibi 3D có hoạt ảnh đi, chạy, đánh. Sola miễn phí, các bạn khác mở khoá bằng vàng (chạm thẻ tên góc trên trái). Dân làng cũng là nhân vật chibi mới.
+- ⚙️ Tự chọn mức chất lượng theo máy và tự hạ khi giật (dưới 30 khung/giây).
+- Bộ chuyển đổi tài nguyên Starglade ở `tools/starglade/`.
+- `ielts-v176`.
+
 ## 3.5.0 · 2026-12-16
 
 - 🗣️ **Nói từ gốc**: lộ trình Speaking mới trong Luyện tập › Nói, 7 chặng × 3 nấc (có câu mẫu → từ khoá → như phòng thi), mỗi chặng 12 màn tự soạn và một bài thi chặng.

@@ -498,6 +498,15 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Thưởng chỉ qua `onComplete` khi xong màn hoặc nộp bài: `award('spe')`, `bump('speak')`, vàng. Tiến độ `meta.speakPath` `{ done, passed, exams }`; thi thử đạt ghi `passed.mock`. Rời tab thì micro tắt (`stopSpeakMic`).
 - Kiểm thử: `tests/speak-path.mjs`, `tests/speak-path-play.mjs` (micro giả `window.__spTest`).
 
+### 4.64 🌌 Phong cách Starglade cho 3 thế giới game · Phase 1: Thảo Nguyên (v3.6.0)
+- Nguồn: Starglade (`starglade-astra`, cùng nhóm tác giả, xem `assets/LICENSES.md` mục Starglade). Chỉ giao diện game đổi; phần học vẫn Notion sáng.
+- **Cây cỏ, đá** (`tools/starglade/arbor.mjs` giải mã `art/arbor/district.bin.gz` bằng meshoptimizer): `assets/sg/nature.glb` (73 lưới: cỏ Sward, hoa Bellflower, dương xỉ Bracken, Hazel, lau sậy Reed, Veil, cây Ash/Fir/Larch/Rowan/Deepwillow, đá Gneiss/Prism/Scree/Shard), `assets/sg/city.glb` (44 công trình nhỏ, dùng ở Phase 2–3). Mỗi lưới cao 1 đơn vị, màu ở màu đỉnh, `_finish.y` là độ mềm thân cho gió. `js/sg/kit.js`: nạp gói, rải bằng InstancedMesh, lá rung theo gió, rạp quanh nhân vật, ẩn trong vùng đấu (`SG_UNIFORMS`). 1 m = 17 đơn vị Starglade (`SG_HEIGHT`).
+- **Thảo Nguyên**: rừng bao quanh (Ash, Fir, Larch, lác đác Rowan và lá đỏ thu), bụi hoa ven bìa làng, lau sậy quanh hồ, đá trên bậc thang, cỏ dày ở bìa. Nhà, rào, núi vẫn KayKit. Thiếu gói Starglade thì tự dùng cây KayKit như cũ.
+- **🧭 Lữ khách** (`js/sg/pilots.js`, `assets/sg/pilots/<id>.glb` + chân dung `.webp`): 8 nhân vật chibi 3D có xương, 4 hoạt ảnh (Idle, Walk, Run, Attack), viền nâu tím vỏ lộn ngược. Sola miễn phí; Kiri, Tavi 300 · Vela, Luma 450 · Tarn, Brin 600 · Orro 800 vàng. Chạm thẻ tên góc trên trái để chọn hoặc mở khoá. Vàng chỉ trừ khi bấm mua (dùng `spend('gold')` của app), không tự cộng. Dân làng: Ossa (Bác Ba), Eira (Cô Y Tá), Rook (Trọng Tài).
+- **3 mức chất lượng tự động** (`js/sg/quality.js`): đoán theo bộ nhớ/số nhân máy (Thấp/Vừa/Cao: mật độ cây cỏ, độ phân giải, bóng); trung bình < 30 khung/giây trong 3 giây thì hạ 1 mức (Thấp tắt bóng).
+- Gói `assets/sg/*` tải lười khi mở thế giới, lưu vào kho hình (`ASSET_CACHE`), không nạp sẵn lúc cài app. Thảo Nguyên dùng ≈ 4,3 MB cây cỏ + ≈ 1 MB mỗi nhân vật.
+- Dữ liệu mới: `meta.rpg.pilot` (đang dùng, mặc định `sola`), `meta.rpg.pilots` (đã mở khoá). Trường mới có mặc định, không cần migration.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |
@@ -513,7 +522,7 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 | `wbuild` | nháp Viết từng bước theo đề: `{ id: { step, parts[] } }`, xoá khi nộp |
 | `spkpack` | chủ đề Gói Nói đã nói đủ thời gian: `{ id: { sec, date } }` |
 | `weekPlan`, `reports` | kế hoạch tuần từ Claude (`week`, `weekEnd`, `focus[]`, `quests[]`) và lịch sử báo cáo tuần (tối đa 26 tuần) |
-| `rpg` | tiến độ phiêu lưu, đọc/ghi qua `js/rpg-store.js` (giữ nguyên các trường cũ của Thế giới 2D: `zone`, `heroCls`, `orbs`, `pets`, `seen`, `activePet`, `npcQuests`, `chests`, `defeated`; từ v1.37 thêm `story`, `dragonDay`) |
+| `rpg` | tiến độ phiêu lưu, đọc/ghi qua `js/rpg-store.js` (giữ nguyên các trường cũ của Thế giới 2D: `zone`, `heroCls`, `orbs`, `pets`, `seen`, `activePet`, `npcQuests`, `chests`, `defeated`; từ v1.37 thêm `story`, `dragonDay`; từ v3.6 thêm `pilot`, `pilots`) |
 | `log` | theo ngày: reviews, games, grammar, linked, listening, reading, pron, ipa, speak, words, tfbest, boss, bossPerfect, mock, allq, frozen |
 | `hero` | name, hair, xp{kỹ năng}, base{kỹ năng} |
 | `wallet`, `inv`, `owned`, `equip`, `boost` | vàng/kim cương, vật phẩm, đồ đã mua, đồ đang dùng, hạn x2 EXP |

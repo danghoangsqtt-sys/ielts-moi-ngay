@@ -34,7 +34,7 @@ ok(wild > 150 && wild < 270, `Khoảng 70% là loài hoang dã (${wild}/300)`);
 console.log('3. Hiệu năng & vào trận nhanh');
 const world = read('js/pet-world.js');
 const art = read('js/pet-world-art.js');
-ok(/setPixelRatio\(Math\.min\(window\.devicePixelRatio \|\| 1, 1\.5\)\)/.test(world), 'Giới hạn DPR 1.5');
+ok(/setPixelRatio\(Math\.min\(window\.devicePixelRatio \|\| 1, DPR_OF\[quality\]\)\)/.test(world) && /high: 1\.5/.test(read('js/sg/quality.js')), 'Giới hạn DPR 1.5 (v3.6.0: theo mức chất lượng, cao nhất 1.5)');
 ok(world.includes('shadowMap.autoUpdate = false') && world.includes('shadowMap.needsUpdate = true'), 'Bóng vẽ lại cách khung');
 ok(world.includes('if (inBattle && !battleEl.hidden && !arena.active) return;'), 'Không vẽ 3D khi màn đấu che kín (trừ sân đấu 3D v1.90.0)');
 ok(world.includes('createBladeField(zDef.id, tufts)') && !world.includes('createTallGrassMesh('), 'Cỏ cao gộp 1 khối mỗi bãi (v1.88.0: InstancedMesh lá thật)');

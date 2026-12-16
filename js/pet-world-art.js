@@ -6,6 +6,7 @@ import * as THREE from '../vendor/three/three.module.min.js';
 import { mergeGeometries } from '../vendor/three/addons/utils/BufferGeometryUtils.js';
 import { loadKit } from './w3d/scenery.js';
 import { loadSgNature, sgScatter, SG_UNIFORMS, SG_DENSITY } from './sg/kit.js';
+import { makePilot, NPC_PILOT } from './sg/pilots.js';
 import { loadActors, makeActor } from './w3d/actors.js';
 import { lookOf } from './w3d/looks.js';
 import {
@@ -597,7 +598,7 @@ export async function populateKayKitWorld(scene, obstacles, { heroClass = 'knigh
       { id: 'ref',    name: '⚔️ Trọng Tài PvP',      cls: 'rogue',     x: PVP_GATE.x + 2.9, z: PVP_GATE.z - 1.4, ry: -0.5, action: 'pvp',  bg: '#eff6ff', bd: '#3b82f6', fg: '#1e40af' },
     ];
     for (const n of npcSpecs) {
-      const act = makeActor(n.cls, { height: 1.95 });
+      const act = await makePilot(NPC_PILOT[n.id], { height: 1.95 }).catch(() => makeActor(n.cls, { height: 1.95 }));
       act.obj.position.set(n.x, 0, n.z);
       act.obj.rotation.y = n.ry;
       act.play('Idle');

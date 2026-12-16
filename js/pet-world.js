@@ -12,6 +12,8 @@ import { deckExtras, markDeck } from './game-quiz.js';
 import { WILD_SPECIES } from './pet-wild-species.js';
 import { houseAt, buildRoom } from './pet-world-interior.js';
 import { startQuality, FpsGuard, DPR_OF } from './sg/quality.js';
+import { makePilot, PILOTS, pilotById } from './sg/pilots.js';
+import { getRpg, saveRpg } from './rpg-store.js';
 import { createArena, ARENA_LAYOUT } from './pet-world-arena.js';
 import {
   GRASS_ZONES, FARM_SEEDS, detectGrassZone,
@@ -447,13 +449,13 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     <!-- HUD MỎNG PHÍA TRÊN (MÀN DỌC) -->
     <div class="pw-hud-top">
       <button type="button" class="pw-pill pw-back" id="pwBack" aria-label="Thoát khỏi Thảo Nguyên" title="Thoát">←</button>
-      <div class="pw-pill pw-me">
+      <button type="button" class="pw-pill pw-me" id="pwMeBtn" aria-label="Chọn Lữ khách" title="Lữ khách">
         <img src="${esc(heroImgUrl)}" alt="" class="pw-av" />
         <div>
           <b>${esc(heroData?.name || 'Bạn')}</b>
           <small>Bậc ${Number(rankData?.tier) || 0}${activeInfo ? ` · ${esc(activeInfo.name)} Lv.${activePet.lv}` : ''}</small>
         </div>
-      </div>
+      </button>
       <div class="pw-pill pw-seed-pill" id="pwSeedPill" title="Hạt giống rau củ thu thập được">🌱 <b id="pwSeedCnt">${totalSeeds()}</b></div>
       <button type="button" class="pw-pill pw-icon" id="pwCamBtn" aria-label="Đổi góc nhìn: Rộng" title="Góc nhìn">🔭</button>
       <button type="button" class="pw-pill pw-icon" id="pwThemeBtn" aria-label="Chuyển sang Starglade (ban đêm)" title="Ngày / Đêm">🌙</button>
@@ -615,10 +617,15 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   });
   // Thay nhân vật chính bằng Chiến binh / Huấn luyện viên Chibi 3D Low-Poly (khớp tay chân + ba lô + mũ + áo choàng)
   if (kitWorld.hero3d?.obj) scene.remove(kitWorld.hero3d.obj);
-  const hero3d = createChibiHero3D({
-    tier: Number(rankData?.tier) || 0,
-    gender: heroData?.gender || 'male',
-    profile: heroData?.profile || 'warrior',
+  // v3.6.0: Lữ khách Starglade người học đã chọn (meta.rpg.pilot); lỗi tải thì dùng Chibi tự dựng
+  const pilotId = (await getRpg().catch(() => ({}))).pilot || 'sola';
+  let hero3d = await makePilot(pilotId, { height: 2.1 }).catch((e) => {
+    console.warn('pet-world: dùng nhân vật dự phòng', e);
+    return createChibiHero3D({
+      tier: Number(rankData?.tier) || 0,
+      gender: heroData?.gender || 'male',
+      profile: heroData?.profile || 'warrior',
+    });
   });
   hero3d.obj.position.set(0, 0, 5.2);
   hero3d.play('Idle');
@@ -1231,6 +1238,68 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     inBattle = false;
   };
 
+  // v3.6.0: LỮ KHÁCH STARGLADE — chọn nhân vật, mở khoá bằng vàng kiếm được khi học (meta.rpg.pilot, meta.rpg.pilots)
+  async function openPilotSheet() {
+    if (inBattle && sheetEl.hidden) return;
+    inBattle = true;
+    resetJoy();
+    const rpg = await getRpg();
+    const owned = new Set(['sola', ...(rpg.pilots || [])]);
+    const active = rpg.pilot || 'sola';
+    const gold = (await getMeta('wallet', {})).gold || 0;
+    const cards = PILOTS.map((p) => {
+      const has = owned.has(p.id);
+      const act = p.id === active;
+      const btn = act ? '<span class="pw-pilot-on">Đang dùng</span>'
+        : has ? `<button type="button" class="btn small" data-pick="${p.id}">Chọn</button>`
+          : `<button type="button" class="btn small primary" data-buy="${p.id}" ${gold < p.price ? 'disabled' : ''}>🪙 ${p.price}</button>`;
+      return `<div class="pw-pilot${act ? ' on' : ''}${has ? '' : ' locked'}">
+        <img src="./assets/sg/pilots/${p.id}.webp" alt="" loading="lazy" width="72" height="72">
+        <b>${esc(p.name)}</b><small>${esc(p.title)}</small>${btn}
+      </div>`;
+    }).join('');
+    sheetEl.hidden = false;
+    sheetEl.innerHTML = `
+    <div class="pw-sheet" role="dialog" aria-modal="true">
+      <div class="pet-modal-head">
+        <div>
+          <div class="pet-modal-title">🧭 Lữ khách</div>
+          <div class="muted small">Bạn có 🪙 ${gold} vàng. Vàng có được khi làm xong bài học và trò chơi.</div>
+        </div>
+        <button type="button" class="icon-btn" id="pwSheetX" aria-label="Đóng">✕</button>
+      </div>
+      <div class="pw-pilot-grid">${cards}</div>
+    </div>`;
+    sheetEl.querySelector('#pwSheetX').onclick = closeSheet;
+    sheetEl.onclick = (e) => { if (e.target === sheetEl) closeSheet(); };
+    const wear = async (id) => {
+      await saveRpg((r) => { r.pilot = id; });
+      try {
+        const next = await makePilot(id, { height: 2.1 });
+        next.obj.position.copy(hero3d.obj.position);
+        next.obj.rotation.y = hero3d.obj.rotation.y;
+        scene.remove(hero3d.obj);
+        hero3d.dispose?.();
+        hero3d = next;
+        hero3d.play('Idle');
+        scene.add(hero3d.obj);
+      } catch (e) { console.warn('pet-world: không đổi được Lữ khách', e); }
+      haptic?.(16);
+      toast(`🧭 ${pilotById(id).name} lên đường cùng bạn!`, 2200);
+      openPilotSheet();
+    };
+    sheetEl.querySelectorAll('[data-pick]').forEach((b) => { b.onclick = () => wear(b.dataset.pick); });
+    sheetEl.querySelectorAll('[data-buy]').forEach((b) => {
+      b.onclick = async () => {
+        const p = pilotById(b.dataset.buy);
+        if (!ctx.spendGold || !(await ctx.spendGold(p.price))) return toast('Chưa đủ vàng. Học thêm một bài để nhận vàng nhé.', 2600);
+        await saveRpg((r) => { r.pilots = [...new Set([...(r.pilots || []), p.id])]; });
+        toast(`🎉 Đã mở khoá ${p.name}`, 2200);
+        wear(p.id);
+      };
+    });
+  }
+
   async function openFarmSheet(tab = 'plots', selectedSeed = null) {
     if (inBattle && sheetEl.hidden) return;
     inBattle = true;
@@ -1610,6 +1679,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   }
 
   // Nút HUD
+  root.querySelector('#pwMeBtn').onclick = () => openPilotSheet();
   root.querySelector('#pwBack').onclick = () => {
     stopPetWorld();
     ctx.goBack?.();
