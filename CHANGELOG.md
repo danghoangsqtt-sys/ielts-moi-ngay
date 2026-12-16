@@ -2,6 +2,11 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.8.0 · 2026-12-16
+
+- 🏰 **Thủ Thành 3D**: thành chính là Lõi Tide Starglade, Cổng Quái có hai Trụ Ember canh. Tháp Cung, Băng, Pháo là Pylon và Relay Starglade, mỗi tháp có một Lữ khách canh.
+- `ielts-v178`.
+
 ## 3.7.0 · 2026-12-16
 
 - 🌌 **Thế giới 3D**: nhân vật chính là Lữ khách bạn chọn ở Thảo Nguyên (cánh và hào quang theo bậc vẫn còn). Cây Starglade theo vùng: Làng và Đồng Cỏ xanh mát, Rừng Trúc Sương thông xanh lam, Thành Cổ lá thu, Đền Bóng Tối cây tím và gỗ đổ.

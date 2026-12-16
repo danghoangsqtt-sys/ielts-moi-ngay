@@ -511,6 +511,11 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - **Nhân vật chính** là Lữ khách đang chọn (`meta.rpg.pilot`, chọn ở Thảo Nguyên), thay Hiệp sĩ KayKit; nhân vật trong Túi đồ cũng vậy. Cánh bậc 8 và hào quang bậc 5 giữ nguyên. Lữ khách cầm vũ khí riêng của mình (gắn liền vào lưới), nên trang bị vẫn tính chỉ số nhưng không hiện mô hình vũ khí KayKit; độ hiếm Hiếm trở lên hoặc từ +7 làm nhân vật toả sáng nhẹ, hạt sáng ở tay cầm vẫn bám theo xương tay (`hand()` dò xương kéo nhóm đỉnh dài nhất). Động tác cũ (chém, phép, ném, ăn mừng) dùng hoạt ảnh Attack; bị đánh nháy đỏ (`setTint`). Lỗi tải thì dùng Hiệp sĩ như cũ.
 - **Cây** 4 vùng đầu theo vùng: Làng, Đồng Cỏ: Ash xanh, Larch · Rừng Trúc Sương: Fir, Larch · Thành Cổ: Ash lá thu, gỗ đổ · Đền Bóng Tối: Ash tím, gỗ đổ, Deepwillow (`SgTrees` trong `js/w3d/scenery.js`). Gió dùng chung đồng hồ `SG_UNIFORMS`. Map 5–10, NPC, quái giữ nguyên (Phase 31B tiếp).
 
+### 4.66 🏰 Thủ Thành 3D theo phong cách Starglade (v3.8.0)
+- `assets/sg/court.glb` (2,2 MB, nén gzip 1,1 MB): Pylon, Relay, Core của phe Tide (xanh) và Ember (đỏ), lấy dáng nguyên vẹn từ `art/arcana/court.arc.gz` bằng `tools/starglade/arcana.mjs` (lượng tử hoá `KHR_mesh_quantization`, ảnh màu enamel webp gốc). Mỗi lưới cao 1 đơn vị.
+- Thành chính là Lõi Tide cao 3,4 m (ẩn tinh thể cũ), hai Trụ Ember 2,3 m canh Cổng Quái. Tháp Cung = Tide Pylon, Tháp Băng = Tide Relay, Tháp Pháo = Ember Pylon; người canh là Lữ khách (Tavi, Vela, Brin) đứng trước tháp, quay theo quái. Đạn, chỉ số, giá không đổi. Thiếu tệp thì dùng mô hình cũ (`td_citadel`, `td_base_*`, KayKit).
+- Quái vẫn là bộ xương KayKit (lính Legion của Starglade để Phase sau).
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

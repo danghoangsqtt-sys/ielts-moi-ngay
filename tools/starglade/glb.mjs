@@ -8,26 +8,29 @@ const ctypeOf = (a) => (a instanceof Float32Array ? 5126 : a instanceof Uint16Ar
   : a instanceof Uint8Array ? 5121 : a instanceof Int8Array ? 5120 : a instanceof Uint32Array ? 5125 : 0);
 const N = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 };
 
-export function writeGlb(file, meshes, { generator = 'ielts-moi-ngay/tools/starglade', extras = {}, animations = [] } = {}) {
+export function writeGlb(file, meshes, { generator = 'ielts-moi-ngay/tools/starglade', extras = {}, animations = [], images = [], extensionsUsed = [] } = {}) {
   const json = { asset: { version: '2.0', generator }, scene: 0, scenes: [{ nodes: [] }], nodes: [], meshes: [], accessors: [], bufferViews: [], buffers: [], extras };
   const chunks = [];
   let off = 0;
-  const view = (arr, target) => {
+  const view = (arr, target, stride = 0) => {
     const bytes = new Uint8Array(arr.buffer, arr.byteOffset, arr.byteLength);
     const pad = (4 - (off % 4)) % 4;
     if (pad) { chunks.push(new Uint8Array(pad)); off += pad; }
     chunks.push(bytes);
-    json.bufferViews.push({ buffer: 0, byteOffset: off, byteLength: bytes.byteLength, ...(target ? { target } : {}) });
+    json.bufferViews.push({ buffer: 0, byteOffset: off, byteLength: bytes.byteLength, ...(target ? { target } : {}), ...(stride ? { byteStride: stride } : {}) });
     off += bytes.byteLength;
     return json.bufferViews.length - 1;
   };
-  const accessor = (arr, type, { normalized = false, target = 34962, minmax = false } = {}) => {
+  // comps: số thành phần thật trong mảng mỗi đỉnh (vd 4 khi lưu VEC3 trong khung 4 ô để căn lề) → dùng byteStride
+  const accessor = (arr, type, { normalized = false, target = 34962, minmax = false, comps = 0 } = {}) => {
     const n = N[type];
-    const acc = { bufferView: view(arr, target), componentType: ctypeOf(arr), count: arr.length / n, type };
+    const per = comps || n;
+    const stride = comps && comps !== n ? per * arr.BYTES_PER_ELEMENT : 0;
+    const acc = { bufferView: view(arr, target, stride), componentType: ctypeOf(arr), count: arr.length / per, type };
     if (normalized) acc.normalized = true;
     if (minmax) {
       const mn = Array(n).fill(Infinity), mx = Array(n).fill(-Infinity);
-      for (let i = 0; i < arr.length; i++) { const k = i % n; if (arr[i] < mn[k]) mn[k] = arr[i]; if (arr[i] > mx[k]) mx[k] = arr[i]; }
+      for (let i = 0; i < arr.length; i++) { const k = i % per; if (k >= n) continue; if (arr[i] < mn[k]) mn[k] = arr[i]; if (arr[i] > mx[k]) mx[k] = arr[i]; }
       acc.min = mn; acc.max = mx;
     }
     json.accessors.push(acc);
@@ -36,12 +39,17 @@ export function writeGlb(file, meshes, { generator = 'ielts-moi-ngay/tools/starg
   const mat = (name, opts) => {
     json.materials ||= [];
     let i = json.materials.findIndex((m) => m.name === name);
-    if (i < 0) { json.materials.push({ name, pbrMetallicRoughness: { baseColorFactor: [1, 1, 1, 1], metallicFactor: opts.metal ?? 0, roughnessFactor: opts.rough ?? 0.8 }, doubleSided: !!opts.doubleSided }); i = json.materials.length - 1; }
+    if (i < 0) {
+      const pbr = { baseColorFactor: [1, 1, 1, 1], metallicFactor: opts.metal ?? 0, roughnessFactor: opts.rough ?? 0.8 };
+      if (opts.texture != null) pbr.baseColorTexture = { index: opts.texture };
+      json.materials.push({ name, pbrMetallicRoughness: pbr, doubleSided: !!opts.doubleSided });
+      i = json.materials.length - 1;
+    }
     return i;
   };
   for (const m of meshes) {
     const attributes = {};
-    for (const [k, a] of Object.entries(m.attrs)) attributes[k] = accessor(a.array, a.type, { normalized: a.normalized, minmax: k === 'POSITION' });
+    for (const [k, a] of Object.entries(m.attrs)) attributes[k] = accessor(a.array, a.type, { normalized: a.normalized, minmax: k === 'POSITION', comps: a.comps });
     const prim = { attributes, mode: 4 };
     if (m.index) prim.indices = accessor(m.index, 'SCALAR', { target: 34963 });
     if (m.material) prim.material = mat(m.material.name, m.material);
@@ -76,6 +84,15 @@ export function writeGlb(file, meshes, { generator = 'ielts-moi-ngay/tools/starg
     }
     (json.animations ||= []).push(out);
   }
+  // Ảnh: { mime: 'image/webp' | 'image/png', bytes } → textures (webp qua EXT_texture_webp)
+  for (const im of images) {
+    json.images ||= []; json.textures ||= []; json.samplers ||= [{ magFilter: 9729, minFilter: 9987, wrapS: 10497, wrapT: 10497 }];
+    json.images.push({ mimeType: im.mime, bufferView: view(im.bytes, 0) });
+    const src = json.images.length - 1;
+    json.textures.push(im.mime === 'image/webp' ? { sampler: 0, extensions: { EXT_texture_webp: { source: src } } } : { sampler: 0, source: src });
+    if (im.mime === 'image/webp' && !extensionsUsed.includes('EXT_texture_webp')) extensionsUsed.push('EXT_texture_webp');
+  }
+  if (extensionsUsed.length) { json.extensionsUsed = extensionsUsed; json.extensionsRequired = extensionsUsed.slice(); }
   json.bufferViews.forEach((v) => { if (v.target === 0) delete v.target; });
   json.buffers.push({ byteLength: off });
   let js = Buffer.from(JSON.stringify(json));

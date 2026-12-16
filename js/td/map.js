@@ -161,6 +161,7 @@ const gltfLoader = new GLTFLoader();
 let WORLD_KIT = null;
 let TD_KIT = null;
 let loadPromise = null;
+let SG_COURT = null; // v3.8.0: công trình Starglade (Pylon, Relay, Core của phe Tide xanh, Ember đỏ)
 
 function indexGlb(scene) {
   const map = {};
@@ -182,11 +183,33 @@ export async function loadTdAssets() {
     loadPromise = Promise.all([
       gltfLoader.loadAsync('./assets/w3d/world.glb').then((g) => { WORLD_KIT = indexGlb(g.scene); }).catch(() => { WORLD_KIT = {}; }),
       gltfLoader.loadAsync('./assets/w3d/td_props.glb').then((g) => { TD_KIT = indexGlb(g.scene); }).catch(() => { TD_KIT = {}; }),
+      gltfLoader.loadAsync('./assets/sg/court.glb').then((g) => {
+        SG_COURT = {};
+        g.scene.traverse((m) => {
+          if (!m.isMesh) return;
+          m.castShadow = m.receiveShadow = true;
+          m.material.roughness = 0.55; m.material.metalness = 0.12;
+          m.material.emissive = new THREE.Color(0x1a1622);
+          SG_COURT[m.name] = m;
+        });
+      }).catch(() => { SG_COURT = {}; }),
     ]);
   }
   await loadPromise;
   return { world: WORLD_KIT || {}, td: TD_KIT || {} };
 }
+
+// Công trình Starglade cao `height` mét, chân ở y = 0. null nếu chưa tải được (dùng mô hình cũ)
+export function cloneSgCourt(name, height = 2) {
+  const src = SG_COURT?.[name];
+  if (!src) return null;
+  const o = new THREE.Mesh(src.geometry, src.material);
+  o.castShadow = o.receiveShadow = true;
+  o.scale.setScalar(height);
+  o.name = name;
+  return o;
+}
+export const hasSgCourt = () => !!SG_COURT?.tideCore;
 
 export function cloneTdProp(name, scale = 1) {
   const src = TD_KIT?.[name] || WORLD_KIT?.[name];
@@ -351,7 +374,19 @@ export function buildTdMap(scene, mapId = 'meadow') {
       }
     }
     placeProp(root, td, 'td_portal', px, 0, pz, pry, 1.05);
-    placeProp(root, td, 'td_citadel', cx, 0, cz, cry, 1.05);
+    // Thành chính: Lõi Tide của Starglade; hai trụ Ember canh Cổng Quái. Thiếu tệp thì dùng thành cũ.
+    const core = cloneSgCourt('tideCore', 3.4);
+    if (core) {
+      core.position.set(cx, 0, cz); core.rotation.y = cry;
+      root.add(core);
+      gateCrystal.visible = false;
+      const ax = Math.cos(Math.PI / 2 + pry), az = -Math.sin(Math.PI / 2 + pry);
+      for (const k of [-1, 1]) {
+        const py = cloneSgCourt('emberPylon', 2.3);
+        py.position.set(px + ax * 1.25 * k, 0, pz + az * 1.25 * k); py.rotation.y = pry + Math.PI / 2;
+        root.add(py);
+      }
+    } else placeProp(root, td, 'td_citadel', cx, 0, cz, cry, 1.05);
 
     for (const [k, x, z, ry, sc] of def.props) {
       placeProp(root, world, k, x, 0, z, ry, sc);

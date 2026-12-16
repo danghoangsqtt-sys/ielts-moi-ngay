@@ -5,7 +5,8 @@
 // - 5 loại Bẫy & Đạo cụ chiến trường (Làm chậm, Đóng băng, Bẫy sập, Bom lửa, Đá lăn ngược đường).
 // - Chiêu cuối Phát âm hiển thị rõ đúng/sai/từ máy nghe được + nút chuyển nhanh Gõ 1 từ.
 import * as THREE from 'three';
-import { buildTdMap, TD_MAPS, getTdMapDef, cloneTdProp } from './td/map.js';
+import { buildTdMap, TD_MAPS, getTdMapDef, cloneTdProp, cloneSgCourt, loadTdAssets } from './td/map.js';
+import { makePilot, loadPilot } from './sg/pilots.js';
 import { loadTdPool, buildTdQuestion, buildUltimateChallenge, matchWordFuzzy } from './td/quiz.js';
 import { loadActors, loadMobs, makeActor } from './w3d/actors.js';
 import { blobTex, glowTex } from './w3d/scenery.js';
@@ -32,6 +33,10 @@ const TOWERS = {
     aoe: 2.05, skillLabel: 'Ngữ pháp', skillDesc: 'Cầu lửa parabol nổ cột lửa AOE, phá giáp quái trâu',
   },
 };
+
+// v3.8.0: tháp là công trình Starglade, người canh là Lữ khách (lỗi tải thì dùng mô hình KayKit cũ)
+const SG_TOWER = { archer: ['tidePylon', 2.8], frost: ['tideRelay', 2.0], cannon: ['emberPylon', 2.8] };
+const TOWER_PILOT = { archer: 'tavi', frost: 'vela', cannon: 'brin' };
 
 const TRAPS = {
   slow:   { id: 'slow',   em: '🕸️', name: 'Bẫy Chậm',     cost: 30, desc: 'Làm chậm 55% trong 4s (3 lượt)' },
@@ -140,6 +145,7 @@ export async function mountTd3d(el, ctx) {
   const boulders = [];
   const effects = [];
   let actorsReady = false;
+  let pilotsReady = false;
   let mobsReady = false;
 
   // Giá tháp tăng dần theo số tháp cùng hệ đã xây + theo số đợt đã qua
@@ -230,6 +236,12 @@ export async function mountTd3d(el, ctx) {
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
 
+  // Tải công trình Starglade trước khi người học kịp xây tháp; Lữ khách canh tháp tải song song
+  loadTdAssets().catch(() => {});
+  Promise.all(Object.values(TOWER_PILOT).map((id) => loadPilot(id))).then(() => {
+    pilotsReady = true;
+    for (const tw of towers.values()) attachHeroToTower(tw);
+  }).catch(() => {});
   loadActors(['rogue', 'mage', 'barbarian']).then(() => {
     actorsReady = true;
     for (const tw of towers.values()) {
@@ -248,6 +260,17 @@ export async function mountTd3d(el, ctx) {
     const spec = TOWERS[tw.type];
     let actor = null;
     let fallback = true;
+    if (pilotsReady) {
+      makePilot(TOWER_PILOT[tw.type], { height: 1.45 }).then((a) => {
+        if (towers.get(tw.slotId) !== tw || tw.actor?.cls?.id === 'pilot') return; // tháp đã bị bán
+        if (tw.heroObj) tw.group.remove(tw.heroObj);
+        a.obj.position.set(0, tw.heroY ?? spec.heroY, tw.sg ? 0.42 : 0);
+        a.play('Idle');
+        tagSlotHit(a.obj, tw.slotId);
+        tw.group.add(a.obj);
+        tw.heroObj = a.obj; tw.actor = a; tw.fallback = false;
+      }).catch(() => {});
+    }
     if (actorsReady) {
       try {
         actor = makeActor(spec.cls, { height: 1.55 });
@@ -259,8 +282,9 @@ export async function mountTd3d(el, ctx) {
       } catch { actor = null; }
     }
     if (!actor?.obj) actor = makeFallbackMesh(spec.color, 1.45);
+    if (tw.actor?.cls?.id === 'pilot') return; // đã có Lữ khách
     if (tw.heroObj) tw.group.remove(tw.heroObj);
-    actor.obj.position.set(0, spec.heroY, 0);
+    actor.obj.position.set(0, tw.heroY ?? spec.heroY, tw.sg ? 0.42 : 0);
     tagSlotHit(actor.obj, tw.slotId);
     tw.group.add(actor.obj);
     tw.heroObj = actor.obj;
@@ -290,8 +314,14 @@ export async function mountTd3d(el, ctx) {
     group.position.set(slot.x, 0.08, slot.z);
     scene.add(group);
 
-    const baseMesh = cloneTdProp(spec.baseProp, 1.0);
-    if (baseMesh) {
+    const [sgName, sgH] = SG_TOWER[type] || [];
+    const sgMesh = cloneSgCourt(sgName, sgH);
+    const baseMesh = sgMesh || cloneTdProp(spec.baseProp, 1.0);
+    if (sgMesh) {
+      sgMesh.position.set(0, 0, -0.42);
+      sgMesh.userData = { slotId: slot.id };
+      group.add(sgMesh);
+    } else if (baseMesh) {
       tagSlotHit(baseMesh, slot.id);
       group.add(baseMesh);
     } else {
@@ -316,6 +346,7 @@ export async function mountTd3d(el, ctx) {
     const tw = {
       slotId: slot.id, x: slot.x, z: slot.z, type, level: 1, cd: 0,
       group, heroObj: null, actor: null, aura, starGroup: null, fallback: true, spent: paidCost,
+      sg: !!sgMesh, heroY: sgMesh ? 0.1 : spec.heroY,
     };
     attachHeroToTower(tw);
     towers.set(slot.id, tw);
