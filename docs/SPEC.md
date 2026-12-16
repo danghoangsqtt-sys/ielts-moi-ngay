@@ -537,6 +537,12 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Trạm Linh Thú = mái vòm GlassCourt; Nhà của bạn, chuồng heo = Hothouse; Thư viện = Tenement; Nhà nghỉ = GlassCourt; kho nông trại = Hearth; cối xay bìa làng = Horologe; giếng = Seasons; tháp Rừng Sương Mù = Needle; cờ Cổng PvP = đèn Ember; 6 đèn Tide quanh quảng trường, 2 đèn treo Watch phía bắc. Nhà có nội thất giữ nguyên toạ độ nên cửa vào vẫn đúng. Thiếu tệp thì dùng KayKit.
 - Trận Linh Thú (`pet-world-arena.js`) chồng lớp `js/sg/vfx.js`: phù chú dưới chân đối thủ khi gặp, vòng phù văn dưới chân Linh Thú; mỗi đòn có vòng khởi chiêu, vệt hạt đạn phép và chiêu theo hệ (Hoả nổ lửa, Thuỷ gai băng + vòng phù văn, Mộc vòng phù văn + lá bay, Lôi sét gấp khúc, Quang cột sáng + phù chú). Linh thú Starglade (Lv ≥ 3) chơi động tác Attack khi ra đòn, Hit khi trúng đòn. Sát thương không đổi.
 
+### 4.71 🤖 Thủ Thành: quái là Quân đoàn Starglade (v3.13.0)
+- `js/sg/legion.js` giải mã gói `assets/sg/legion/company.lgr.gz` (Starglade, 539 KB): 4 loại lính (melee Crest, caster Vesper, siege Daybreak, guardian Citadel) × 2 phe (Tide lam, Ember đỏ). Hoạt ảnh chạy trên GPU (texture tư thế HalfFloat 1024×448), mỗi loại × phe là 1 InstancedMesh; men tráng phát sáng, nháy khi trúng đòn, sáng khi ra đòn, ngã rồi lún xuống đất khi chết.
+- Mỗi lính gắn qua 1 `Object3D` (`u.obj`) đặt trong nhóm của quái; hệ thống đọc ma trận thế giới mỗi khung nên đường đi, hướng quay giữ nguyên. Tốc độ quyết định đứng, đi, chạy.
+- Thủ Thành, phe Ember: Lính xương → melee, Sát thủ → caster, Chiến binh → siege, Pháp sư → caster phát sáng, Boss → guardian cao 2,9. Pháp sư dựng khiên và boss dậm đất có động tác ra đòn. Chỉ số, kỹ năng, phần thưởng giữ nguyên. Gói lỗi thì dùng xương KayKit.
+- Thế giới 3D giữ quái cũ vì mỗi loài có tên, ngoại hình riêng (Slime, Cua Đá, Lính Xương…).
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

@@ -2,6 +2,11 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.13.0 · 2026-12-16
+
+- 🤖 **Thủ Thành 3D**: quái là Quân đoàn Starglade phe Ember (lính cận chiến, pháp sư, cỗ máy công thành, hộ vệ khổng lồ làm boss), chạy, đánh, trúng đòn, ngã có hoạt ảnh riêng. Chỉ số quái không đổi.
+- `ielts-v183`.
+
 ## 3.12.0 · 2026-12-16
 
 - 🌾 **Thảo Nguyên**: làng dựng lại bằng công trình Starglade (Trạm Linh Thú mái vòm, nhà kính, tháp, quả cầu bốn mùa, đèn quanh quảng trường). Trận Linh Thú có chiêu theo hệ đẹp hơn; linh thú Starglade ra đòn và trúng đòn có động tác riêng.

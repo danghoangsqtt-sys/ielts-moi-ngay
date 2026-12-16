@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { buildTdMap, TD_MAPS, getTdMapDef, cloneTdProp, cloneSgCourt, loadTdAssets } from './td/map.js';
 import { makePilot, loadPilot } from './sg/pilots.js';
 import { makeVfx } from './sg/vfx.js';
+import { makeLegion } from './sg/legion.js';
 import { SG_UNIFORMS } from './sg/kit.js';
 import { loadTdPool, buildTdQuestion, buildUltimateChallenge, matchWordFuzzy } from './td/quiz.js';
 import { loadActors, loadMobs, makeActor } from './w3d/actors.js';
@@ -234,6 +235,14 @@ export async function mountTd3d(el, ctx) {
   scene.add(sun);
 
   const vfx = makeVfx(scene, { quality: (navigator.deviceMemory || 4) <= 2 ? 'low' : 'high' });
+  // v3.13.0: quái là Quân đoàn Starglade phe Ember (js/sg/legion.js); lỗi tải thì dùng xương KayKit
+  const legion = makeLegion(scene, { shadow: (navigator.deviceMemory || 4) > 2 });
+  let legionReady = false;
+  legion.ready.then(() => { legionReady = true; }).catch(() => {});
+  const LEGION_OF = {
+    minion: { kind: 'melee', h: 1.45 }, rogue: { kind: 'caster', h: 1.4 }, warrior: { kind: 'siege', h: 1.75 },
+    mage: { kind: 'caster', h: 1.6, glow: 0.7 }, boss: { kind: 'guardian', h: 2.9, glow: 0.35 },
+  };
   vfx.resize(stageEl.clientHeight || 380);
   const shadowTex = blobTex();
   const spriteGlowTex = glowTex();
@@ -362,7 +371,13 @@ export async function mountTd3d(el, ctx) {
     const spec = MOB_TYPES[kind] || MOB_TYPES.minion;
     const hpScale = 1 + mapIdx * 0.12; // Màn sau quái khoẻ hơn chút
     let actor = null;
-    if (mobsReady) {
+    const lgSpec = LEGION_OF[kind];
+    if (legionReady && lgSpec) {
+      const u = legion.spawn(lgSpec.kind, 1, { height: lgSpec.h });
+      u.highlight = lgSpec.glow || 0;
+      actor = { obj: u.obj, legion: u, update() {} };
+    }
+    if (!actor && mobsReady) {
       try {
         actor = makeActor(spec.cls, { height: spec.h, tint: spec.tint || null });
         if (actor?.obj) {
@@ -404,6 +419,7 @@ export async function mountTd3d(el, ctx) {
     scene.add(hpBar.group);
 
     enemies.push({
+      lastHp: maxHp,
       kind, spec, dist: 0, hp: maxHp, maxHp, slowTimer: 0, stunTimer: 0, shieldT: 0,
       mesh: root, actor, hpBar, dead: false,
     });
@@ -441,6 +457,7 @@ export async function mountTd3d(el, ctx) {
     const k = en.kind;
     if (k === 'mage' && en.skillT <= 0) {
       en.skillT = 5.5;
+      en.actor?.legion?.strike();
       vfx.sigil(p, { elem: 'shadow', radius: 1.6, life: 0.9 });
       vfx.rise(p, { elem: 'shadow', count: 12, radius: 0.5 });
       for (const o of enemies) {
@@ -460,6 +477,7 @@ export async function mountTd3d(el, ctx) {
     } else if (k === 'boss') {
       if (en.skillT <= 0 && en.stunTimer <= 0) {
         en.skillT = 6.5;
+        en.actor?.legion?.strike();
         vfx.explode({ x: p.x, y: 0, z: p.z }, { elem: 'ember', radius: 2.4 });
         vfx.ring(p, { elem: 'ember', radius: 4.6, life: 0.7 });
         let best = null, bd = 4.6;
@@ -602,6 +620,7 @@ export async function mountTd3d(el, ctx) {
     if (en.dead) return;
     en.dead = true;
     st.gold += en.spec.gold;
+    en.actor?.legion?.die(); // ngã rồi lún xuống đất ở chỗ vừa đứng
     scene.remove(en.mesh);
     scene.remove(en.hpBar.group);
     const kp = en.mesh.position;
@@ -1161,6 +1180,8 @@ export async function mountTd3d(el, ctx) {
         if (en.dead) continue;
         aliveCount++;
         en.actor?.update?.(dt);
+        if (en.actor?.legion && en.hp < en.lastHp) en.actor.legion.hurt();
+        en.lastHp = en.hp;
         if (en.slowTimer > 0) en.slowTimer = Math.max(0, en.slowTimer - dt);
         mobSkills(en, dt);
         if (en.stunTimer > 0) {
@@ -1181,6 +1202,7 @@ export async function mountTd3d(el, ctx) {
 
         if (step.done) {
           en.dead = true;
+          en.actor?.legion?.remove();
           scene.remove(en.mesh);
           scene.remove(en.hpBar.group);
           st.lives = Math.max(0, st.lives - en.spec.dmg);
@@ -1407,12 +1429,14 @@ export async function mountTd3d(el, ctx) {
     }
 
     vfx.update(st.paused ? 0 : rawDt * st.speed);
+    legion.update(st.paused ? 0 : rawDt * st.speed);
     SG_UNIFORMS.uTime.value = now / 1000;
     renderer.render(scene, camera);
   }
 
   activeCleanup = () => {
     vfx.dispose();
+    legion.dispose();
     cancelAnimationFrame(rafId);
     stopSpeech();
     if (st.micStop) { try { st.micStop(); } catch { } st.micStop = null; }
