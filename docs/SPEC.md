@@ -549,6 +549,12 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Cây, đá Starglade rải theo nhiễu trên sườn; mỗi vùng thêm 2 chỗ quái mỗi bên cao nguyên (cùng loài, cùng cấp của vùng). Ô vùng hiện "Vùng · Cao nguyên Đông/Tây" hoặc "⛰️ Tên đỉnh".
 - `js/sg/weather.js` `makeWeather`: nắng, nhiều mây, mưa, giông (chớp, sấm), tuyết, sương mù, gió lá; đổi dần mỗi 70–140 giây theo thiên hướng vùng (Rừng Sương hay sương, Đền Bóng Tối hay giông, đỉnh núi gió và tuyết, Vịnh Băng tuyết, Sa Mạc nắng). Nhân hệ số lên sương và ánh sáng gốc của cảnh, trong hang tắt. Biểu tượng thời tiết ở ô vùng, đổi thời tiết báo trong nhật ký. Chỉ là hình ảnh.
 
+### 4.73 🪜 Thảo Nguyên: mở rộng phía Bắc lên cao nguyên, thời tiết (v3.15.0)
+- `pet-world-terrain.js`: lối Bắc (x −42…42) mở tới z −116. Ba cột cầu thang đá (x 0, ±22) qua 4 tầng vách đất (`TERRACE_STAIRS`, mỗi đoạn 3,36 m, cao 2,2 m); vách đất chỉ qua bằng cầu thang (`canWalk`). Trên tầng cao nhất (8,8 m) là cao nguyên sinh tự động `northHighlands(seed)` (dùng `makeHighlands` của Thế giới 3D, trục xoay u = −z, v = x): 3 đỉnh có tên, sông chảy ngang có bãi đá kê chân, suối, bậc thang đá có đèn lên đỉnh. `walkHeight` cho nhân vật, Linh Thú đồng hành, máy quay, nắng theo độ cao.
+- Hạt giống riêng: meta `meadowSeed` (khoá mới, tạo một lần). Đồi núi KayKit, cây, đá trang trí cũ ở lối Bắc được bỏ để không chắn đường; cây, đá Starglade trồng lại trên mặt bậc và cao nguyên.
+- Thanh trên cùng có ô thời tiết; thời tiết dùng `js/sg/weather.js` (cao nguyên hay sương, đỉnh núi gió, tuyết); trong nhà và trong trận tắt. Biển ngữ cảnh: "🪜 Bậc vách đất", "⛰️ Cao nguyên phía Bắc", "⛰️ Tên đỉnh".
+- Không thêm bãi cỏ đụng độ mới (giữ cân bằng trận).
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

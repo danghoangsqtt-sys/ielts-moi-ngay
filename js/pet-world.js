@@ -16,6 +16,8 @@ import { makeSpirit, spiritOfElem } from './sg/spirits.js';
 import { makePilot, PILOTS, pilotById } from './sg/pilots.js';
 import { getRpg, saveRpg } from './rpg-store.js';
 import { createArena, ARENA_LAYOUT } from './pet-world-arena.js';
+import { walkHeight, canWalk, NORTH, northHL } from './pet-world-terrain.js';
+import { makeWeather } from './sg/weather.js';
 import {
   GRASS_ZONES, FARM_SEEDS, detectGrassZone,
   rollWildEncounter, resolveWildTurn, rollWildReward,
@@ -458,6 +460,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
         </div>
       </button>
       <div class="pw-pill pw-seed-pill" id="pwSeedPill" title="Hạt giống rau củ thu thập được">🌱 <b id="pwSeedCnt">${totalSeeds()}</b></div>
+      <div class="pw-pill pw-icon" id="pwWx" title="Thời tiết" aria-label="Thời tiết">☀️</div>
       <button type="button" class="pw-pill pw-icon" id="pwCamBtn" aria-label="Đổi góc nhìn: Rộng" title="Góc nhìn">🔭</button>
       <button type="button" class="pw-pill pw-icon" id="pwThemeBtn" aria-label="Chuyển sang Starglade (ban đêm)" title="Ngày / Đêm">🌙</button>
     </div>
@@ -495,6 +498,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   const root = hostEl.querySelector('#pwRoot');
   const canvas = root.querySelector('#pwCanvas');
   const zoneBanner = root.querySelector('#pwZoneBanner');
+  const wxChip = root.querySelector('#pwWx');
   const exclaimEl = root.querySelector('#pwExclaim');
   const battleEl = root.querySelector('#pwBattle');
   const sheetEl = root.querySelector('#pwSheet');
@@ -551,6 +555,9 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   scene.add(hemi);
   // Nắng xiên từ trước-trái: bóng đổ dài hơn về phía sau-phải, cảnh có chiều sâu
   const sun = new THREE.DirectionalLight(DAY.sun, DAY.sunI);
+  // v3.15.0: thời tiết Thảo Nguyên (chỉ là hình ảnh)
+  const weather = makeWeather(scene, { quality });
+  let lastWeather = '';
   sun.position.set(-15, 24, 16);
   sun.castShadow = true;
   sun.shadow.mapSize.set(1024, 1024);
@@ -610,7 +617,11 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   // Nạp kiến trúc KayKit 3D thật, cây cối & 3 NPC từ Blender world.glb
   const clsMap = { warrior: 'knight', scholar: 'mage', speed: 'rogue', tank: 'barbarian' };
   const heroClass = clsMap[heroData?.profile] || 'knight';
+  // v3.15.0: hạt giống cao nguyên phía bắc riêng của người học (khoá meta mới, không đụng dữ liệu cũ)
+  let meadowSeed = Number(await getMeta('meadowSeed', 0)) || 0;
+  if (!meadowSeed) { meadowSeed = 1 + Math.floor(Math.random() * 2147483000); await setMeta('meadowSeed', meadowSeed); }
   const kitWorld = await populateKayKitWorld(scene, obstacles, {
+    seed: meadowSeed,
     heroClass,
     heroTier: Number(rankData?.tier) || 0,
     makeSign: makeLabel,
@@ -924,6 +935,8 @@ export async function mountPetWorld(hostEl, ctx = {}) {
   joyEl.addEventListener('pointerup', resetJoy);
   joyEl.addEventListener('pointercancel', resetJoy);
 
+  // chỉ khi chạy thử ở máy (localhost): xem vị trí, dịch chuyển, đổi thời tiết
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__pw = { keys, hero: () => heroActor.group.position, tp: (x, z) => { heroActor.group.position.x = x; heroActor.group.position.z = z; if (hero3d) hero3d.obj.position.set(x, walkHeight(x, z), z); }, weather: (w) => weather.set(w) };
   const onKeyDown = (e) => { keys[e.code] = true; };
   const onKeyUp = (e) => { keys[e.code] = false; };
   window.addEventListener('keydown', onKeyDown);
@@ -2136,6 +2149,10 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       key = 'pvp'; ic = '⚔️'; label = 'Đấu'; dockOn = 'pvp';
       banner = '⚔️ Cổng Đấu · Thách đấu Linh Thú với bạn bè';
       act = openPvp;
+    } else if (z < -27.5 && !indoor) {
+      const NH = northHL(), pk = NH && NH.peakAt(-z, x);
+      key = pk ? `peak:${pk.name}` : 'north';
+      banner = pk ? `⛰️ ${pk.name} · ngắm toàn cảnh Thảo Nguyên` : z < -64 ? '⛰️ Cao nguyên phía Bắc · theo bậc thang đá lên đỉnh, qua sông bằng bãi đá' : '🪜 Bậc vách đất · leo cầu thang đá lên cao nguyên phía Bắc';
     }
     ctxAct = act;
     zoneBanner.textContent = banner;
@@ -2239,8 +2256,11 @@ export async function mountPetWorld(hostEl, ctx = {}) {
         const nx = (mx / Math.max(1, mag)) * SPEED * dt;
         const nz = (mz / Math.max(1, mag)) * SPEED * dt;
         const B = indoor ? indoor.bounds : BOUNDS;
-        let tx = Math.max(B.minX, Math.min(B.maxX, heroActor.group.position.x + nx));
-        let tz = Math.max(B.minZ, Math.min(B.maxZ, heroActor.group.position.z + nz));
+        const ox = heroActor.group.position.x, oz = heroActor.group.position.z;
+        let tx = Math.max(B.minX, Math.min(B.maxX, ox + nx));
+        // v3.15.0: phía bắc mở lên cao nguyên (trong dải x của NORTH)
+        const minZ = !indoor && Math.abs(tx) < NORTH.maxX ? NORTH.minZ : B.minZ;
+        let tz = Math.max(minZ, Math.min(B.maxZ, oz + nz));
         // Va chạm mềm với vật cản
         for (const o of (indoor ? indoor.obstacles : obstacles)) {
           const dx = tx - o.x; const dz = tz - o.z;
@@ -2249,6 +2269,10 @@ export async function mountPetWorld(hostEl, ctx = {}) {
             tx = o.x + (dx / d) * (o.r + 0.7);
             tz = o.z + (dz / d) * (o.r + 0.7);
           }
+        }
+        // vách đất chỉ qua bằng cầu thang; trên cao nguyên không lội sông, không leo vách dốc
+        if (!indoor && !canWalk(ox, oz, tx, tz)) {
+          if (canWalk(ox, oz, tx, oz)) tz = oz; else if (canWalk(ox, oz, ox, tz)) tx = ox; else { tx = ox; tz = oz; }
         }
         const moved = Math.hypot(tx - heroActor.group.position.x, tz - heroActor.group.position.z);
         heroActor.group.position.x = tx;
@@ -2259,7 +2283,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
 
         // Cập nhật vị trí, xoay hướng & hoạt ảnh tay chân chạy mượt cho Chiến binh Low-Poly 3D
         if (hero3d) {
-          hero3d.obj.position.set(tx, 0, tz);
+          hero3d.obj.position.set(tx, indoor ? 0 : walkHeight(tx, tz), tz);
           const targetYaw = Math.atan2(nx, nz);
           let diff = targetYaw - heroYaw;
           while (diff > Math.PI) diff -= Math.PI * 2;
@@ -2314,15 +2338,18 @@ export async function mountPetWorld(hostEl, ctx = {}) {
           curPos.z += (dz / dist) * step;
           if (pet3d) pet3d.obj.rotation.y = Math.atan2(dx, dz);
           if (petActor) {
-            petActor.group.position.set(curPos.x, 0, curPos.z);
+            petActor.group.position.set(curPos.x, indoor ? 0 : walkHeight(curPos.x, curPos.z), curPos.z);
             petActor.setFlip(dx);
             petActor.sprite.position.y = petActor.size * 0.48 + Math.abs(Math.sin(now * 0.013)) * 0.26;
           }
         } else if (petActor) {
           petActor.sprite.position.y = petActor.size * 0.48 + Math.sin(now * 0.004) * 0.07;
         }
-        if (pet3d) pet3d.update(dt, petMoving);
+        if (pet3d) { pet3d.obj.position.y = indoor ? 0 : walkHeight(curPos.x, curPos.z); pet3d.update(dt, petMoving); }
       }
+      // độ cao nhân vật theo địa hình (bậc vách, cao nguyên)
+      if (!indoor) heroActor.group.position.y = walkHeight(heroActor.group.position.x, heroActor.group.position.z);
+      else heroActor.group.position.y = 0;
 
       // 3 Linh Thú 3D tiêu biểu dạo chơi quanh quảng trường
       for (const rp of roamPets3d) {
@@ -2477,7 +2504,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     if (Math.abs(phx - sunCx) > 8 || Math.abs(phz - sunCz) > 8 || sunCx === Infinity) {
       sunCx = Math.round(phx / 4) * 4; sunCz = Math.round(phz / 4) * 4;
       sun.position.set(sunCx - 15, 24, sunCz + 16);
-      sun.target.position.set(sunCx, 0, sunCz);
+      sun.target.position.set(sunCx, heroActor.group.position.y, sunCz);
       sun.target.updateMatrixWorld();
       renderer.shadowMap.needsUpdate = true;
     }
@@ -2504,13 +2531,16 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     } else {
       camera.position.x += (camTx - camera.position.x) * Math.min(1, dt * 6);
       camera.position.z += (camTz - camera.position.z) * Math.min(1, dt * 6);
-      camera.position.y += (cp.y - camera.position.y) * Math.min(1, dt * 6);
-      arenaLook.set(camera.position.x, 0.5, heroActor.group.position.z - cp.lookZ);
+      const hy = heroActor.group.position.y;
+      camera.position.y += (cp.y + hy - camera.position.y) * Math.min(1, dt * 6);
+      arenaLook.set(camera.position.x, 0.5 + hy, heroActor.group.position.z - cp.lookZ);
       // vừa đấu xong thì hướng nhìn trượt về từ từ, còn lại bám ngay như trước
       if (arenaBlend > 0) { arenaBlend = Math.max(0, arenaBlend - dt); camLookCur.lerp(arenaLook, Math.min(1, dt * 5)); } else camLookCur.copy(arenaLook);
     }
     camera.lookAt(camLookCur);
     skyDome.position.set(camera.position.x, 0, camera.position.z);
+    weather.update(dt, { focus: heroActor.group.position, bias: heroActor.group.position.y > 13 ? 'peak' : heroActor.group.position.z < -64 ? 'mist' : 'default', fog: scene.fog, hemi, sun, indoor: !!indoor || arena.active });
+    if (weather.state !== lastWeather) { lastWeather = weather.state; if (wxChip) { wxChip.textContent = weather.info.em; wxChip.title = `Thời tiết: ${weather.info.name}`; } }
 
     if (now - plotSyncAt > 3000) { plotSyncAt = now; syncPlots3d(); syncOrchard(); }
     if (!inBattle && now - ctxCheckAt > 220) {
@@ -2534,6 +2564,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
 
   activeCleanup = () => {
     stopped = true;
+    weather.dispose();
     cancelAnimationFrame(rafId);
     clearInterval(battleTimer);
     window.removeEventListener('resize', resize);

@@ -51,3 +51,61 @@ export function terraceOutline(k, N = 240) {
   }
   return pts;
 }
+
+// ============================================================
+// v3.15.0: MỞ RỘNG PHÍA BẮC — leo bậc thang qua 4 tầng vách đất lên cao nguyên sinh tự động
+// (núi, đỉnh, sông, suối, bậc thang đá; dùng makeHighlands của Thế giới 3D với trục xoay u = −z, v = x).
+// ============================================================
+import { makeHighlands } from './w3d/terrain.js';
+
+export const NORTH = Object.freeze({ minX: -42, maxX: 42, minZ: -116, maxZ: -22 });
+export const TOP = TERRACE_OFF.length * TERRACE_H; // mặt bậc cao nhất (8,8 m)
+const STEP_RUN = 3.36;
+const STAIR_COLS = [0, -22, 22];
+// Mép bậc k dọc cột x, dò về phía bắc
+function edgeZ(k, x) {
+  let lo = 0; let hi = 80;
+  for (let it = 0; it < 24; it++) { const mid = (lo + hi) / 2; if (terraceSd(k, x, -20 - mid) > 0) hi = mid; else lo = mid; }
+  return -20 - hi;
+}
+// Cầu thang qua vách: mỗi cột x, mỗi bậc k một đoạn từ z0 (thấp, phía nam) tới z1 = mép (cao)
+export const TERRACE_STAIRS = Object.freeze(STAIR_COLS.flatMap((x) => TERRACE_OFF.map((_, k) => {
+  const z1 = edgeZ(k, x);
+  return Object.freeze({ x, k, z0: z1 + STEP_RUN, z1, w: 1.3, h0: k * TERRACE_H, h1: (k + 1) * TERRACE_H });
+})));
+export function terraceStairAt(x, z) {
+  for (const s of TERRACE_STAIRS) if (Math.abs(x - s.x) < s.w && z <= s.z0 + 0.15 && z >= s.z1 - 0.35) return s;
+  return null;
+}
+
+let NH = null; // cao nguyên phía bắc (theo hạt giống)
+export function northHighlands(seed) {
+  if (!NH || NH.seed !== seed) {
+    NH = makeHighlands(seed >>> 0, { inner: 66, outer: 114, minZ: -40, maxZ: 40, sides: [1], peaksPerSide: 3, peakH: [7, 11], avoidZ: [0] });
+  }
+  return NH;
+}
+export const northHL = () => NH;
+const inHL = (z) => NH && -z > NH.area.inner - 0.5;
+
+// Độ cao chân nhân vật: làng 0, mặt bậc thang, trên cầu thang nội suy theo bậc, cao nguyên = 8,8 + địa hình
+export function walkHeight(x, z) {
+  const st = terraceStairAt(x, z);
+  if (st) {
+    const t = Math.min(1, Math.max(0, (st.z0 - z) / (st.z0 - st.z1)));
+    return st.h0 + Math.round(t * 8) / 8 * (st.h1 - st.h0);
+  }
+  const base = meadowHeight(x, z);
+  if (base >= TOP && inHL(z)) return TOP + NH.walkH(-z, x);
+  return base;
+}
+// Đi từ (x0,z0) sang (x1,z1) được không: vách đất chỉ qua bằng cầu thang, cao nguyên theo dốc và sông
+export function canWalk(x0, z0, x1, z1) {
+  if (terraceStairAt(x1, z1) || terraceStairAt(x0, z0)) {
+    return Math.abs(walkHeight(x1, z1) - walkHeight(x0, z0)) < 0.9;
+  }
+  const l0 = meadowHeight(x0, z0); const l1 = meadowHeight(x1, z1);
+  if (l0 !== l1) return false; // mép vách
+  if (l1 >= TOP && NH && (inHL(z1) || inHL(z0))) return NH.canStep(-z0, x0, -z1, x1);
+  return true;
+}
