@@ -2,10 +2,10 @@
 
 ## Current State
 - **Milestone**: Lộ trình kỹ năng "từ gốc" (Đọc · Nghe · Viết) · v2.2 → v3.x
-- **Current Phase**: Phase 33 — 🗣️ Nói từ gốc 7 chặng (`v3.5.0` · `ielts-v175` · Done, chưa lên main)
+- **Current Phase**: Phase 33 — 🗣️ Nói từ gốc 7 chặng (`v3.5.0` · `ielts-v175` · Done, đã lên main)
 - **Current Task**: Chưa có phase mới. Còn tồn: Phase 25B, 25C, 26C.
 - **Last Activity**: 2026-12-16 · v3.5.0 Nói từ gốc (Words & Chunks, Short Answers, Extend, Part 1, Part 2, Part 3, Thi thử)
-- **Main**: `89febd6` (v3.4.0, đã đẩy, Vercel tự triển khai).
+- **Main**: `08bc080` (v3.5.0, đã đẩy, Vercel tự triển khai).
 
 ## Progress Overview
 ```
