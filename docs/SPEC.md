@@ -533,6 +533,10 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - NPC (trưởng làng, thương nhân, thợ rèn, lính gác, Cô Lan, Bác Tư, Nhạc công, Thợ săn) là Lữ khách Starglade (`makePilotNow`, tránh trùng Lữ khách người học); thợ rèn dùng động tác Work.
 - Chiêu thức: `js/w3d/fx.js` chồng lớp `js/sg/vfx.js` lên mọi hiệu ứng cũ (vết chém theo hướng nhìn, vòng phù văn, cột sáng, sét gấp khúc, vệt hạt đạn phép, phù chú khi xoáy chữ). Phản công của quái có vết chém; boss có phù chú dưới chân, sóng phù văn, tia sét vào người chơi, cuồng nộ có hào quang đỏ và cột lửa. Sát thương không đổi.
 
+### 4.70 🌾 Thảo Nguyên: công trình Starglade, chiêu Linh Thú (v3.12.0)
+- Trạm Linh Thú = mái vòm GlassCourt; Nhà của bạn, chuồng heo = Hothouse; Thư viện = Tenement; Nhà nghỉ = GlassCourt; kho nông trại = Hearth; cối xay bìa làng = Horologe; giếng = Seasons; tháp Rừng Sương Mù = Needle; cờ Cổng PvP = đèn Ember; 6 đèn Tide quanh quảng trường, 2 đèn treo Watch phía bắc. Nhà có nội thất giữ nguyên toạ độ nên cửa vào vẫn đúng. Thiếu tệp thì dùng KayKit.
+- Trận Linh Thú (`pet-world-arena.js`) chồng lớp `js/sg/vfx.js`: phù chú dưới chân đối thủ khi gặp, vòng phù văn dưới chân Linh Thú; mỗi đòn có vòng khởi chiêu, vệt hạt đạn phép và chiêu theo hệ (Hoả nổ lửa, Thuỷ gai băng + vòng phù văn, Mộc vòng phù văn + lá bay, Lôi sét gấp khúc, Quang cột sáng + phù chú). Linh thú Starglade (Lv ≥ 3) chơi động tác Attack khi ra đòn, Hit khi trúng đòn. Sát thương không đổi.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

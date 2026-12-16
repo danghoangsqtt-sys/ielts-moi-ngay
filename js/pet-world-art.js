@@ -5,7 +5,7 @@
 import * as THREE from '../vendor/three/three.module.min.js';
 import { mergeGeometries } from '../vendor/three/addons/utils/BufferGeometryUtils.js';
 import { loadKit } from './w3d/scenery.js';
-import { loadSgNature, sgScatter, SG_UNIFORMS, SG_DENSITY } from './sg/kit.js';
+import { loadSgNature, loadSgCity, sgScatter, SG_UNIFORMS, SG_DENSITY } from './sg/kit.js';
 import { makePilot, NPC_PILOT } from './sg/pilots.js';
 import { loadActors, makeActor } from './w3d/actors.js';
 import { lookOf } from './w3d/looks.js';
@@ -391,9 +391,10 @@ function scatterSgMeadow(scene, sg, obstacles, quality) {
 export async function populateKayKitWorld(scene, obstacles, { heroClass = 'knight', heroTier = 0, makeSign, quality = 'high' }) {
   const result = { hero3d: null, npcs: [], clouds: [] };
   try {
-    const [kit, sg] = await Promise.all([
+    const [kit, sg, sgCity] = await Promise.all([
       loadKit(),
       loadSgNature().catch((e) => { console.warn('pet-world: chưa có cây cỏ Starglade', e); return null; }),
+      loadSgCity().catch(() => null),
       loadActors(['knight', 'barbarian', 'mage', 'rogue']),
     ]);
 
@@ -415,12 +416,23 @@ export async function populateKayKitWorld(scene, obstacles, { heroClass = 'knigh
       return m;
     };
 
-    // --- KIẾN TRÚC LÀNG THẢO NGUYÊN (KAYKIT 3D + BLENDER GLB) ---
-    placeKit('tavern', 0, -2.4, 0, 2.75, 2.9);          // 🏥 Trạm Linh Thú trung tâm
-    placeKit('homeA', -20.5, 9.4, 0.5, 2.6, 2.5);      // Nhà làng Tây Nam (dời khỏi đường đi Trang Trại)
-    placeKit('homeG', 14.5, -1.2, -0.45, 2.6, 2.5);     // Nhà làng Đông
-    placeKit('homeBl', -14.8, 12.2, 0.7, 2.4, 2.3);     // Nhà nghỉ Tây Nam
-    placeKit('windmill', 15.6, 9.6, -0.5, 2.3, 2.2);    // Cối xay gió bìa làng
+    // v3.11.0: công trình Starglade (city.glb, mỗi lưới cao 1); thiếu tệp thì dùng nhà KayKit
+    const sgItems = [];
+    const placeSg = (name, x, z, ry, h, colR, kitArgs) => {
+      if (!sgCity?.[name]) { if (kitArgs) placeKit(...kitArgs); return; }
+      sgItems.push({ name, x, y: 0, z, ry, h });
+      if (colR > 0) obstacles.push({ x, z, r: colR });
+    };
+
+    // --- KIẾN TRÚC LÀNG THẢO NGUYÊN (STARGLADE + KAYKIT) ---
+    placeSg('GlassCourt', 0, -2.4, 0, 5.2, 2.9, ['tavern', 0, -2.4, 0, 2.75, 2.9]);          // 🏥 Trạm Linh Thú trung tâm
+    placeSg('Hothouse', -20.5, 9.4, 0.5, 4.2, 2.5, ['homeA', -20.5, 9.4, 0.5, 2.6, 2.5]);   // 🏠 Nhà của bạn
+    placeSg('Tenement', 14.5, -1.2, -0.45, 6.4, 2.5, ['homeG', 14.5, -1.2, -0.45, 2.6, 2.5]); // 📚 Thư viện làng
+    placeSg('GlassCourt', -14.8, 12.2, 0.7, 3.9, 2.3, ['homeBl', -14.8, 12.2, 0.7, 2.4, 2.3]); // 🛏️ Nhà nghỉ
+    placeSg('Horologe', 15.6, 9.6, -0.5, 4.6, 2.2, ['windmill', 15.6, 9.6, -0.5, 2.3, 2.2]);   // Quả cầu thiên văn bìa làng
+    // Đèn Tide quanh quảng trường, đèn treo dọc đường chính
+    for (const [lx, lz] of [[-4.2, 8.6], [4.2, 8.6], [-3.6, 0.6], [3.6, 0.6], [8.6, 4.6], [-8.6, 9.2]]) placeSg('TideLamp', lx, lz, 0, 2.6, 0.35);
+    for (const [lx, lz] of [[2.2, -8.5], [-2.2, -12.5]]) placeSg('Watch', lx, lz, 0, 2.2, 0.3);
     // --- NÔNG TRẠI NẮNG (Đông): bàn bếp, kho, cối xay gió, xe rùa ---
     placeKit('market', COOK_SPOT.x, COOK_SPOT.z, 0.2, 2.1, 1.8); // 🍳 Bàn Chế Biến
     placeKit('crate', COOK_SPOT.x - 1.9, COOK_SPOT.z + 0.5, 0.4, 3.2, 0.6);
@@ -428,21 +440,22 @@ export async function populateKayKitWorld(scene, obstacles, { heroClass = 'knigh
     placeKit('barrel', COOK_SPOT.x + 1.9, COOK_SPOT.z + 0.6, 0.2, 3.4, 0.5);
     placeKit('wheel', FARM_FIELD.x - 7.6, FARM_FIELD.z + 5.4, -0.5, 3.0, 0.5);
     placeKit('windmill', FARM_FIELD.x + 7.6, FARM_FIELD.z - 5.6, -0.5, 2.8, 2.6);
-    placeKit('homeG', FARM_FIELD.x + 1.0, FARM_FIELD.z - 7.4, -0.15, 2.6, 2.5); // Nhà kho nông trại
+    placeSg('Hearth', FARM_FIELD.x + 1.0, FARM_FIELD.z - 7.4, -0.15, 5.6, 2.5, ['homeG', FARM_FIELD.x + 1.0, FARM_FIELD.z - 7.4, -0.15, 2.6, 2.5]); // 🧺 Nhà kho nông trại
     // --- TRANG TRẠI HEO (Tây): chuồng gỗ, máng ăn, chuồng ngủ ---
-    placeKit('homeBl', RANCH_PEN.x - 8.2, RANCH_PEN.z + 0.4, 1.2, 2.4, 2.3); // Chuồng ngủ của heo
+    placeSg('Hothouse', RANCH_PEN.x - 8.2, RANCH_PEN.z + 0.4, 1.2, 3.8, 2.3, ['homeBl', RANCH_PEN.x - 8.2, RANCH_PEN.z + 0.4, 1.2, 2.4, 2.3]); // 🐷 Chuồng ngủ của heo
     placeKit('barrel', RANCH_PEN.x + 2.8, RANCH_PEN.z + 1.8, 0, 3.0, 0);    // Máng nước
     placeKit('sack', RANCH_PEN.x + 3.6, RANCH_PEN.z + 1.2, 0.4, 3.4, 0);
     placeKit('logs', RANCH_PEN.x - 6.4, RANCH_PEN.z - 3.6, 0.3, 2.8, 1.0);
     placeKit('watermill', -13.6, 4.8, 0.4, 2.2, 2.2);   // Cối xay nước cạnh hồ
-    placeKit('well', -4.8, 3.2, 0.2, 2.2, 1.0);         // Giếng đá cổ giữa làng
+    placeSg('Seasons', -4.8, 3.2, 0.2, 2.8, 1.0, ['well', -4.8, 3.2, 0.2, 2.2, 1.0]); // Quả cầu bốn mùa giữa làng
     placeKit('bucket', -3.7, 3.7, 0, 3.2, 0);
-    placeKit('pagoda', 15.4, -15.4, -0.4, 2.3, 2.2);    // Tháp cổ Rừng Sương Mù
+    placeSg('Needle', 15.4, -15.4, -0.4, 7.5, 2.0, ['pagoda', 15.4, -15.4, -0.4, 2.3, 2.2]); // Tháp kim Rừng Sương Mù
     // v1.81.0: Cổng Đấu đặt ở cuối trục Bắc–Nam (khu phía Nam), thẳng hàng với đường chính
     placeKit('wallGate', PVP_GATE.x, PVP_GATE.z, 0, 2.3, 0); // ⚔️ Cổng Đấu Trường PvP
     placeKit('stage', PVP_GATE.x, PVP_GATE.z + 2.4, 0, 2.3, 2.0); // Khán đài
-    placeKit('flag', PVP_GATE.x - 2.7, PVP_GATE.z + 0.2, 0, 4.6, 0);
-    placeKit('flag', PVP_GATE.x + 2.7, PVP_GATE.z + 0.2, 0, 4.6, 0);
+    placeSg('EmberLamp', PVP_GATE.x - 2.7, PVP_GATE.z + 0.2, 0, 3.0, 0, ['flag', PVP_GATE.x - 2.7, PVP_GATE.z + 0.2, 0, 4.6, 0]);
+    placeSg('EmberLamp', PVP_GATE.x + 2.7, PVP_GATE.z + 0.2, 0, 3.0, 0, ['flag', PVP_GATE.x + 2.7, PVP_GATE.z + 0.2, 0, 4.6, 0]);
+    if (sgItems.length) sgScatter(scene, sgCity, sgItems, { shadow: quality !== 'low' });
     placeKit('logs', -12.2, 9.6, 0.3, 2.8, 1.0);        // Củi cạnh nhà nghỉ Tây Nam
 
     // --- HÀNG RÀO GỖ (mỗi khúc dài ~2.1 m). fenceW nằm dọc trục Z → xoay PI/2 để chạy ngang Đông–Tây ---

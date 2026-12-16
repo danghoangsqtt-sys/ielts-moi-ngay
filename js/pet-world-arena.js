@@ -5,6 +5,7 @@
 // đối tượng tạo sẵn nên không sinh rác mỗi lượt. Khung câu hỏi IELTS vẫn là HTML ở nửa dưới màn hình.
 // ============================================================
 import * as THREE from '../vendor/three/three.module.min.js';
+import { makeVfx } from './sg/vfx.js';
 
 export const ELEM_FX = {
   fire: '#ff7a3c', water: '#5fd4ff', wood: '#7ee07a', thunder: '#ffe14d', light: '#fff3a8',
@@ -78,6 +79,10 @@ export function createArena(scene) {
   root.visible = false;
   scene.add(root);
   const V = new THREE.Vector3();
+  // v3.11.0: lớp hiệu ứng Starglade cho chiêu Linh Thú (phù văn, gai băng, sét gấp khúc, nổ lửa, cột sáng)
+  const sg = makeVfx(scene, { max: 600 });
+  sg.resize(innerHeight);
+  const SG_EL = { fire: 'fire', water: 'water', wood: 'grass', thunder: 'thunder', light: 'light' };
 
   // --- Bể hạt sáng ---
   const NP = 56;
@@ -166,6 +171,15 @@ export function createArena(scene) {
       r2.position.set(p.x, 0.08, p.z); r2.material.color.set('#e0f7ff');
       anim(r2, 0.7, (k) => { r2.material.opacity = 0.9 * (1 - k); r2.scale.setScalar(0.3 + 4.6 * k); });
     }
+    // Chiêu Starglade theo hệ
+    const e = SG_EL[elem] || 'light', foot = { x: p.x, y: 0, z: p.z };
+    sg.burst(p, { elem: e, count: 22, speed: 4, size: 0.3, life: 0.5 });
+    if (elem === 'fire') sg.explode(p, { elem: e, radius: 1.3 });
+    else if (elem === 'water') { sg.spikes(foot, { elem: 'ice', count: 6, radius: 0.9, height: 1.1 }); sg.ring(foot, { elem: e, radius: 1.8, life: 0.7, rune: true }); }
+    else if (elem === 'wood') { sg.ring(foot, { elem: e, radius: 1.6, life: 0.8, rune: true }); sg.rise(foot, { elem: e, count: 18, radius: 0.9, size: 0.3 }); }
+    else if (elem === 'thunder') { sg.beam({ x: p.x + 0.3, y: 6, z: p.z }, p, { elem: e, width: 0.16, life: 0.32, zig: 0.8 }); sg.flash(p, { elem: e, size: 2.4, life: 0.2 }); }
+    else { sg.pillar(foot, { elem: e, radius: 0.8, height: 6, life: 0.6 }); sg.sigil(foot, { elem: e, radius: 1.3, life: 0.8 }); }
+    if (side === 'me') st.anim?.play('Hit', { once: true, then: 'Idle' });
     st.hit[side] = 0.38;
     st.shake = side === 'me' ? 0.3 : 0.18;
   }
@@ -173,13 +187,13 @@ export function createArena(scene) {
   return {
     get active() { return st.active; },
     // Bắt đầu trận: trả về chỗ đứng của Linh Thú mình (P), nhân vật (H), đối thủ (E)
-    begin({ center, enemyImg, enemyFilter = '', enemyElem = 'light', playerElem = 'light', playerObj = null }) {
+    begin({ center, enemyImg, enemyFilter = '', enemyElem = 'light', playerElem = 'light', playerObj = null, playerAnim = null }) {
       const L = ARENA_LAYOUT;
       st.C.copy(center).setY(0);
       st.P.set(st.C.x + L.player.x, 0, st.C.z + L.player.z);
       st.H.set(st.C.x + L.hero.x, 0, st.C.z + L.hero.z);
       st.E.set(st.C.x + L.enemy.x, 0, st.C.z + L.enemy.z);
-      st.playerObj = playerObj;
+      st.playerObj = playerObj; st.anim = playerAnim;
       st.lunge.me = st.lunge.foe = 0; st.hit.me = st.hit.foe = 0; st.faint.me = st.faint.foe = 0; st.shake = 0;
       foe.position.copy(st.E);
       foeSpr.scale.set(st.size, st.size, 1);
@@ -196,6 +210,8 @@ export function createArena(scene) {
       st.active = true;
       // Đối thủ xuất hiện: vòng sáng loang + hạt
       impact('foe', enemyElem);
+      sg.sigil({ x: st.E.x, y: 0, z: st.E.z }, { elem: SG_EL[enemyElem] || 'light', radius: 1.8, life: 1.2 });
+      sg.ring({ x: st.P.x, y: 0, z: st.P.z }, { elem: SG_EL[playerElem] || 'grass', radius: 1.4, life: 1, rune: true });
       st.hit.foe = 0; st.shake = 0;
       return { P: st.P.clone(), H: st.H.clone(), E: st.E.clone() };
     },
@@ -206,7 +222,9 @@ export function createArena(scene) {
       const to = from === 'me' ? 'foe' : 'me';
       const color = ELEM_FX[elem] || '#ffffff';
       st.lunge[from] = 0.36;
+      if (from === 'me') st.anim?.play('Attack', { once: true, then: 'Idle' });
       const A = chest(from, new THREE.Vector3());
+      sg.ring({ x: at(from).x, y: 0, z: at(from).z }, { elem: SG_EL[elem] || 'light', radius: 1.1, life: 0.45 });
       const B = chest(to, new THREE.Vector3());
       const h = heads[hi++ % heads.length];
       h.material.color.set(color); h.material.opacity = 1; h.scale.setScalar(0.75);
@@ -215,7 +233,7 @@ export function createArena(scene) {
         if (!st.active) return;
         anim(h, 0.3, (k, dt) => {
           h.position.lerpVectors(A, B, k); h.position.y += Math.sin(k * Math.PI) * 1.0;
-          if ((tr += dt) > 0.025) { tr = 0; particle(h.position, V.set(0, 0.3, 0), color, { life: 0.28, size: 0.4, grav: 0, drag: 0 }); }
+          if ((tr += dt) > 0.025) { tr = 0; particle(h.position, V.set(0, 0.3, 0), color, { life: 0.28, size: 0.4, grav: 0, drag: 0 }); sg.spark(h.position, { elem: SG_EL[elem] || 'light', size: 0.35 }); }
         }, () => impact(to, elem));
       }, 110);
     },
@@ -226,6 +244,7 @@ export function createArena(scene) {
       root.visible = false;
       for (const q of parts) { q.t = q.life; q.s.visible = false; }
       live.length = 0;
+      sg.clear(); st.anim = null;
       if (st.playerObj) st.playerObj.rotation.z = 0;
       st.playerObj = null;
     },
@@ -240,6 +259,7 @@ export function createArena(scene) {
       }
     },
     update(dt) {
+      sg.update(dt);
       if (!st.active) return;
       st.t += dt;
       st.shake = Math.max(0, st.shake - dt);

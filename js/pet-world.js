@@ -713,7 +713,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     const pos = arena.begin({
       center: new THREE.Vector3(hx, 0, hz),
       enemyImg: enemy.img, enemyFilter: enemy.imgFilter || '',
-      enemyElem: enemy.elem, playerElem: player.elem, playerObj,
+      enemyElem: enemy.elem, playerElem: player.elem, playerObj, playerAnim: pet3d?.play ? pet3d : null,
     });
     arenaBack = { hx, hz };
     const faceYaw = (from) => Math.atan2(pos.E.x - from.x, pos.E.z - from.z);

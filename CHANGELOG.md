@@ -2,6 +2,11 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.12.0 · 2026-12-16
+
+- 🌾 **Thảo Nguyên**: làng dựng lại bằng công trình Starglade (Trạm Linh Thú mái vòm, nhà kính, tháp, quả cầu bốn mùa, đèn quanh quảng trường). Trận Linh Thú có chiêu theo hệ đẹp hơn; linh thú Starglade ra đòn và trúng đòn có động tác riêng.
+- `ielts-v182`.
+
 ## 3.11.0 · 2026-12-16
 
 - 🏙️ **Thế giới 3D**: làng dựng lại bằng công trình Starglade (mái vòm, tháp, quả cầu thiên văn, đèn), đèn dọc đường lên bắc, cổng vòm vào Rừng Trúc Sương. NPC là Lữ khách Starglade. Đòn đánh, tuyệt kỹ, phản công của quái và boss có hiệu ứng mới.
