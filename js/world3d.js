@@ -17,7 +17,7 @@ import { RPG_MOBS, RPG_ZONES, RPG_DAILY_FULL_BATTLES, RPG_SHOP } from './rpg-dat
 import { drawMobArt, drawNpc, evoStageOf, mobPreviewURL } from './rpg-art.js';
 import { getRpg, saveRpg, catchProb } from './rpg-store.js';
 import { lookOf, makeWings } from './w3d/looks.js';
-import { makePilot, loadPilot } from './sg/pilots.js';
+import { makePilot, makePilotNow, loadPilot } from './sg/pilots.js';
 import { makeFx, SKILL_FX, SKILL_MAX, SKILL_MUL, HIT_COLOR } from './w3d/fx.js';
 import { makeAdventure, advOf, MATS, RECIPES } from './w3d/adventure.js';
 import { makeSandbox, SB_MATS, CONSUMABLES, bagOf } from './w3d/sandbox.js';
@@ -49,6 +49,9 @@ const PASS_LV = { A1: [1, 2], A2: [1, 2], B1: [2, 3], B2: [3, 4], C1: [4, 5], C2
 const DEF_SET = { quality: 'high', shake: true, sound: true, clock: 'real', cls: 'knight', relax: false };
 // NPC trong làng dùng mô hình nào
 const NPC_CLS = { elder: 'mage', merchant: 'rogue_hooded', blacksmith: 'barbarian' };
+// v3.11.0: NPC là Lữ khách Starglade (tránh trùng Lữ khách người học đang dùng)
+const NPC_PILOT = { elder: 'orro', merchant: 'tavi', blacksmith: 'tarn', guard: 'rook', lan: 'eira', farmer: 'ossa', bard: 'luma', ranger: 'kiri' };
+const SPARE_PILOT = ['brin', 'vela', 'sola'];
 const NPC_KEEP = { elder: ['2H_Staff'], merchant: [], blacksmith: ['2H_Axe'] };
 // Đòn đánh theo kỹ năng: chém, phép, xoáy...
 const ATK_ANIM = { read: '1H_Melee_Attack_Chop', vocab: '1H_Melee_Attack_Chop', listen: 'Spellcast_Shoot', write: '1H_Melee_Attack_Slice_Diagonal', colloc: '1H_Melee_Attack_Slice_Diagonal', speak: 'Spellcast_Raise' };
@@ -270,9 +273,10 @@ async function mountInner(el, host) {
     sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.04;
   }
 
+  const npcPilot = (k) => (NPC_PILOT[k] === (rpg.pilot || 'sola') ? SPARE_PILOT.find((p) => p !== rpg.pilot) : NPC_PILOT[k]);
   let world;
   try {
-    [world] = await Promise.all([buildWorld(scene, S.quality), loadPilot(rpg.pilot || 'sola').catch(() => null), loadActors([LOOK.cls, 'rogue', ...Object.values(NPC_CLS), ...TALKERS.map((t) => t.cls), ...MOB_CLS.filter((c) => CLASSES[c])]).then(() => loadMobs(MOB_CLS))]);
+    [world] = await Promise.all([buildWorld(scene, S.quality), loadPilot(rpg.pilot || 'sola').catch(() => null), ...Object.keys(NPC_PILOT).map((k) => loadPilot(npcPilot(k)).catch(() => null)), loadActors([LOOK.cls, 'rogue', ...Object.values(NPC_CLS), ...TALKERS.map((t) => t.cls), ...MOB_CLS.filter((c) => CLASSES[c])]).then(() => loadMobs(MOB_CLS))]);
   } catch (e) {
     console.warn('w3d: không tải được mô hình', e);
     renderer.dispose(); root.remove(); document.body.style.overflow = prevOverflow;
@@ -425,19 +429,22 @@ async function mountInner(el, host) {
   const npcData = Object.fromEntries((RPG_ZONES.village?.npcs || []).map((n) => [n.id, n]));
   const npcs = PLACES.npcs.map((p) => {
     const d = npcData[p.id] || { id: p.id, name: p.id, role: 'quest' };
-    const act = makeActor(NPC_CLS[p.id] || 'mage', { height: 2.05, keep: NPC_KEEP[p.id] });
-    act.obj.position.set(p.x, 0, p.z); act.obj.rotation.y = 0; scene.add(act.obj); act.play(p.id === 'blacksmith' ? 'Use_Item' : 'Idle', { speed: p.id === 'blacksmith' ? 0.6 : 1 });
+    const pil = makePilotNow(npcPilot(p.id), { height: 1.95 });
+    const act = pil || makeActor(NPC_CLS[p.id] || 'mage', { height: 2.05, keep: NPC_KEEP[p.id] });
+    const smithIdle = pil ? 'Work' : 'Use_Item';
+    act.obj.position.set(p.x, 0, p.z); act.obj.rotation.y = 0; scene.add(act.obj); act.play(p.id === 'blacksmith' ? smithIdle : 'Idle', { speed: p.id === 'blacksmith' ? 0.6 : 1 });
     const hit = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 2.4, 8).translate(0, 1.2, 0), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
     hit.position.set(p.x, 0, p.z); scene.add(hit);
-    return { ...p, data: d, act, sp: { mesh: hit }, shadow: mkBlob(1.1), yaw: 0, idle: p.id === 'blacksmith' ? ['Use_Item', 0.6] : ['Idle', 1] };
+    return { ...p, data: d, act, sp: { mesh: hit }, shadow: mkBlob(1.1), yaw: 0, idle: p.id === 'blacksmith' ? [smithIdle, 0.6] : ['Idle', 1] };
   });
   // Dân làng (js/w3d/npcs.js): đi dạo, mỗi ngày nói một câu tiếng Anh
   const npcIcon = { elder: '📜', merchant: '🛒', blacksmith: '⚒️' };
   for (const t of TALKERS) {
     const line = lineOf(t);
-    const act = makeActor(t.cls, { height: 2.0, keep: t.keep });
+    const pil = makePilotNow(npcPilot(t.id), { height: 1.9 });
+    const act = pil || makeActor(t.cls, { height: 2.0, keep: t.keep });
     act.obj.position.set(t.x, 0, t.z); scene.add(act.obj);
-    const idle = [t.idle || 'Idle', t.idleSpeed || 1];
+    const idle = pil ? ['Idle', 1] : [t.idle || 'Idle', t.idleSpeed || 1];
     act.play(idle[0], { speed: idle[1] });
     const hit = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 2.4, 8).translate(0, 1.2, 0), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
     hit.position.set(t.x, 0, t.z); scene.add(hit);
@@ -1071,7 +1078,7 @@ async function mountInner(el, host) {
       sfx.ult();
       if (mode === 'read') { // chữ xoáy lại rồi hai vệt chém chéo
         fx.swirl(tgt, c, 14, 1.5);
-        later(() => { fx.slash(tgt, c, { size: 4.2, spin: 2.4, dur: 0.42 }); fx.slash(tgt, '#ffffff', { size: 3.2, spin: -2, rot: 0.9, dur: 0.36 }); fx.ring(foot, c, { size: 6 }); fx.sparks(tgt, c, 26, 8); }, 230);
+        later(() => { fx.slash(tgt, c, { size: 4.2, spin: 2.4, dur: 0.42, yaw: hero.obj.rotation.y }); fx.slash(tgt, '#ffffff', { size: 3.2, spin: -2, rot: 0.9, dur: 0.36 }); fx.ring(foot, c, { size: 6 }); fx.sparks(tgt, c, 26, 8); }, 230);
         return 260;
       }
       if (mode === 'listen') { // sóng âm loang từ người chơi, quả cầu âm thanh bay tới
@@ -1093,7 +1100,7 @@ async function mountInner(el, host) {
       return fast ? 190 : 290;
     }
     if (mode === 'speak') { later(() => { fx.lightning(foot, '#d8c8ff', { h: 5 }); fx.sparks(tgt, '#d8c8ff', crit ? 16 : 10, 6); if (crit) fx.ring(foot, '#b48cff', { size: 3.5 }); }, 200); return 210; }
-    later(() => { fx.slash(V3(m.x, tgt.y, m.z + 0.2), col, { size: crit ? 3.3 : 2.5 }); fx.sparks(tgt, col, crit ? 18 : 10, crit ? 7 : 5); if (crit) fx.ring(foot, col, { size: 3.5 }); }, 120);
+    later(() => { fx.slash(V3(m.x, tgt.y, m.z + 0.2), col, { size: crit ? 3.3 : 2.5, yaw: hero.obj.rotation.y }); fx.sparks(tgt, col, crit ? 18 : 10, crit ? 7 : 5); if (crit) fx.ring(foot, col, { size: 3.5 }); }, 120);
     return 130;
   }
   function skillBanner(k) {
@@ -1185,6 +1192,22 @@ async function mountInner(el, host) {
       const fc = BOSS_FIRE[s.id];
       if (fc) { // boss phun lửa / phép từ miệng
         const mo = m.view.mouth?.(); if (mo) later(() => fx.bolt(mo.clone(), V3(P.x, HERO_H * 0.6, P.z), fc, { dur: 0.35, arc: 0.2, size: 1.1, onHit: () => { fx.sparks(V3(P.x, 1.2, P.z), fc, 18, 6); fx.ring(V3(P.x, 0, P.z), fc, { size: 3 }); } }), 350);
+      }
+      // v3.11.0: chiêu phản công của quái/boss có hiệu ứng Starglade (sát thương giữ nguyên)
+      {
+        const boss = isBoss(s.id), ec = fc || (boss ? '#b48cff' : '#ff6a4a');
+        const yawToHero = Math.atan2(P.x - m.x, P.z - m.z);
+        if (boss) {
+          fx.sg.sigil({ x: m.x, y: 0, z: m.z }, { elem: ec, radius: 2.2, life: 0.8 });
+          later(() => {
+            fx.sg.ring({ x: m.x, y: 0, z: m.z }, { elem: ec, radius: 5, life: 0.6, rune: true });
+            fx.sg.beam(V3(m.x, m.tagH * 0.6, m.z), V3(P.x, HERO_H * 0.6, P.z), { elem: ec, width: 0.2, life: 0.3, zig: 0.7 });
+            if (b.enraged) fx.sg.pillar({ x: P.x, y: 0, z: P.z }, { elem: '#ff3b3b', radius: 0.8, height: 6, life: 0.5 });
+          }, 300);
+        } else {
+          later(() => fx.sg.slash(V3(P.x, HERO_H * 0.55, P.z), yawToHero + Math.PI, { elem: ec, radius: 1.3, life: 0.26 }), 150);
+        }
+        if (b.enraged && !b.enragedFx) { b.enragedFx = true; fx.sg.aura({ position: new THREE.Vector3(m.x, 0, m.z) }, { elem: '#ff3b3b', radius: 1.4, life: 40, rate: 18 }); }
       }
       P.hp = Math.max(0, P.hp - hurt);
       m.lunge = 1; P.flash = 1; shake(0.4); m.view.act('attack', { once: true, speed: 1.2 });

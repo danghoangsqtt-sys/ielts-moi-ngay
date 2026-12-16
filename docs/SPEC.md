@@ -528,6 +528,11 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Kỹ năng quái (mới): Pháp sư dựng khiên bóng tối cho quái quanh 2,6 m (giảm 40% sát thương trong 2,6 s, mỗi 5,5 s) · Sát thủ lướt 1,6 m mỗi 4,2 s · Chiến binh hồi 20% máu một lần khi dưới 40% · Boss: dậm đất mỗi 6,5 s làm choáng tháp gần nhất 1,8 s; dưới 50% máu gọi 2 lính; dưới 30% cuồng nộ (nhanh hơn 35%).
 - Bối cảnh: rừng Starglade theo chủ đề bản đồ (meadow, canyon, mist, frost), bụi thấp phía gần camera, hoa cỏ trong sân, đá; đèn Tide dọc đường, đèn Ember gần Cổng Quái; đạo cụ KayKit (nhà, cối xay, giếng, tháp, chùa…) đổi sang công trình Starglade (GlassCourt, Hothouse, Horologe, Seasons, Needle…), núi đồi giữ nguyên. Bảng câu hỏi nền rừng xanh có hoạ tiết lá.
 
+### 4.69 🏙️ Thế giới 3D: làng Starglade, NPC Lữ khách, chiêu thức mới (v3.11.0)
+- Làng: nhà trưởng làng = mái vòm GlassCourt, nhà buôn = Hothouse, tháp canh = Needle, nhà dân = Tenement, Hearth, GlassCourt, Hothouse; giếng = quả cầu Seasons; 4 đèn Tide ở góc sân; vườn kính SummerGarden, đàn ống ReedOrgan ngoài tường (va chạm tròn theo bề ngang thật). Đèn dọc đường lên bắc đổi theo vùng (Tide → Watch → Ember), cổng vòm Waygate đầu Rừng Trúc Sương. Thiếu tệp thì dùng nhà KayKit.
+- NPC (trưởng làng, thương nhân, thợ rèn, lính gác, Cô Lan, Bác Tư, Nhạc công, Thợ săn) là Lữ khách Starglade (`makePilotNow`, tránh trùng Lữ khách người học); thợ rèn dùng động tác Work.
+- Chiêu thức: `js/w3d/fx.js` chồng lớp `js/sg/vfx.js` lên mọi hiệu ứng cũ (vết chém theo hướng nhìn, vòng phù văn, cột sáng, sét gấp khúc, vệt hạt đạn phép, phù chú khi xoáy chữ). Phản công của quái có vết chém; boss có phù chú dưới chân, sóng phù văn, tia sét vào người chơi, cuồng nộ có hào quang đỏ và cột lửa. Sát thương không đổi.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

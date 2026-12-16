@@ -2,6 +2,11 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.11.0 · 2026-12-16
+
+- 🏙️ **Thế giới 3D**: làng dựng lại bằng công trình Starglade (mái vòm, tháp, quả cầu thiên văn, đèn), đèn dọc đường lên bắc, cổng vòm vào Rừng Trúc Sương. NPC là Lữ khách Starglade. Đòn đánh, tuyệt kỹ, phản công của quái và boss có hiệu ứng mới.
+- `ielts-v181`.
+
 ## 3.10.0 · 2026-12-16
 
 - ✨ **Hiệu ứng chiêu thức mới** (dùng chung): vòng phù văn, cột sáng, sét, gai băng, nổ lửa, khiên, vệt hạt.

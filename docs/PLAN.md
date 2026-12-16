@@ -210,7 +210,7 @@ Cập nhật 15/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [ ] 31B phần 2: map 5–10 (đá, pha lê Prism/Shard cho Vịnh Băng, Thiên Cung), NPC và dân làng chibi (cần xuất thêm Lữ khách, giữ ≤ 8 MB).
 - ✅ 31C phần 1 (v3.8.0): Thủ Thành dùng Lõi, Pylon, Relay Starglade (court.glb 2,2 MB) và Lữ khách canh tháp.
 - ✅ 32A (v3.10.0): `js/sg/vfx.js`, Thủ Thành có rừng + đèn + công trình Starglade, hiệu ứng tháp, kỹ năng quái và boss.
-- [ ] 32B: Thế giới 3D công trình + NPC Lữ khách + hiệu ứng chiêu nhân vật, quái, boss.
+- ✅ 32B (v3.11.0): Thế giới 3D làng Starglade, đèn đường, NPC Lữ khách, hiệu ứng chiêu nhân vật, quái, boss.
 - [ ] 32C: Thảo Nguyên công trình Starglade + hiệu ứng chiêu Linh Thú trong trận.
 - [ ] 31C phần 2: lính Legion (LGR1) thay quái xương, hoạt ảnh vỡ tháp 234 khung khi thua.
 - ✅ 31D phần 1 (v3.9.0): 3 linh thú Starglade (Fox, Shell, Crown) cho Linh Thú đồng hành theo hệ và 3 Linh Thú dạo quảng trường.

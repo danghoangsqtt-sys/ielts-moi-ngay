@@ -25,6 +25,7 @@ const ALIAS = { Walking_A: 'Walk', Running_A: 'Run' };
 const toKey = (name) => ALIAS[name] || (/Attack|Chop|Slice|Stab|Spin|Spell|Shoot|Throw|Cheer|Work|Block|Use_Item/.test(name) ? 'Attack' : 'Idle');
 const OUTLINE = 0x241931;
 const cache = {};
+const loaded = {}; // Lữ khách đã tải xong, để tạo ngay không cần chờ
 // Xương tay cầm vũ khí: xương kéo theo nhóm đỉnh dài nhất (cán thương, kiếm…) — vũ khí riêng của mỗi Lữ khách gắn liền vào tay
 function weaponBone(root) {
   let sk = null;
@@ -59,6 +60,7 @@ export function loadPilot(id) {
     const box = new THREE.Box3().setFromObject(g.scene);
     return { scene: g.scene, clips: g.animations, height: box.max.y - box.min.y || 3.2, hand: weaponBone(g.scene) };
   }).catch((e) => { delete cache[id]; throw e; });
+  cache[id].then((v) => { loaded[id] = v; }, () => {});
   return cache[id];
 }
 
@@ -83,8 +85,14 @@ const RAR_GLOW = [null, null, '#2a6f9e', '#7b4fa0', '#d9730d'];
  * Tạo một Lữ khách. API giống makeActor của Thế giới 3D (js/w3d/actors.js):
  * obj, cls, play(name, {once, speed, hold, then}), anim, busy(), update(dt), setTint(k), setGear(g), hand(out)
  */
-export async function makePilot(id, { height = 2.1, outline = true } = {}) {
-  const src = await loadPilot(id);
+export async function makePilot(id, opts = {}) {
+  loaded[id] = await loadPilot(id);
+  return makePilotNow(id, opts);
+}
+/** Tạo ngay nếu Lữ khách đã tải xong (loadPilot), chưa thì trả null */
+export function makePilotNow(id, { height = 2.1, outline = true } = {}) {
+  const src = loaded[id];
+  if (!src) return null;
   const model = skClone(src.scene);
   model.scale.setScalar(height / src.height);
   const mats = [];

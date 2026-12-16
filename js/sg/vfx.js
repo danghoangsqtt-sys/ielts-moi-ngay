@@ -9,7 +9,8 @@ export const ELEM_FX = {
   light: [0xffc84a, 0xffffff], earth: [0xc08a3e, 0xffe2a8], shadow: [0x9b5cff, 0xf0d9ff], ice: [0x7dd3fc, 0xf0fbff],
   tide: [0x0bdbff, 0xd8f8ff], ember: [0xff2549, 0xffc46b], holy: [0xfacc15, 0xfffbe6], poison: [0x84cc16, 0xecfccb],
 };
-const elemColors = (e) => ELEM_FX[e] || (typeof e === 'number' ? [e, 0xffffff] : ELEM_FX.light);
+const lighten = (h) => { const c = new THREE.Color(h); return c.lerp(new THREE.Color(0xffffff), 0.6).getHex(); };
+const elemColors = (e) => ELEM_FX[e] || (typeof e === 'number' ? [e, lighten(e)] : typeof e === 'string' && e[0] === '#' ? [parseInt(e.slice(1), 16), lighten(e)] : e?.isColor ? [e.getHex(), lighten(e)] : ELEM_FX.light);
 
 let glowTexCache = null;
 function glowTex() {

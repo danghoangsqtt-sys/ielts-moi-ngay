@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { advBlocked } from './advmap.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { loadSgNature, sgMaterials, sgHeight, SG_UNIFORMS } from '../sg/kit.js';
+import { loadSgNature, loadSgCity, sgMaterials, sgHeight, sgScatter, SG_UNIFORMS } from '../sg/kit.js';
 
 export const BOUNDS = { minX: -17, maxX: 17, minZ: -463, maxZ: 11.5 }; // v1.39: nối liền 6 vùng phía bắc (realms.js)
 export const SPAWN = { x: 0, z: 3 };
@@ -224,7 +224,7 @@ class SgTrees extends Trees {
 }
 
 export async function buildWorld(scene, quality = 'high') {
-  const [kit, sg] = await Promise.all([loadKit(), loadSgNature().catch(() => null)]);
+  const [kit, sg, sgCity] = await Promise.all([loadKit(), loadSgNature().catch(() => null), loadSgCity().catch(() => null)]);
   const R = rng(20261208);
   const pick = (a) => a[Math.floor(R() * a.length)];
   const colliders = { circles: [], boxes: [] };
@@ -288,15 +288,29 @@ export async function buildWorld(scene, quality = 'high') {
     return bb;
   };
   const H = Math.PI / 2;
+  // v3.11.0: công trình Starglade (city.glb, mỗi lưới cao 1) thay nhà KayKit; va chạm tròn theo bề ngang thật
+  const sgCityItems = [];
+  const sgPut = (name, x, z, ry, h, fallback) => {
+    const g = sgCity?.[name];
+    if (!g) { fallback?.(); return; }
+    g.computeBoundingBox();
+    const b = g.boundingBox;
+    sgCityItems.push({ name, x, y: 0, z, h, ry });
+    colliders.circles.push({ x, z, r: Math.max(b.max.x - b.min.x, b.max.z - b.min.z) * h * 0.42 });
+  };
 
   // Làng: nhà trưởng làng (tây), nhà buôn (đông), tháp canh, nhà dân ngoài tường
-  put('tavern', -6.6, -4.2, H, 3.9, 'box');
-  put('homeB', 6.9, -4.8, -H, 3.6, 'box');
-  put('tower', -6.8, 6.4, H, 2.9, 'box');
-  put('homeA', -14.5, -8.6, 0.3, 3.8, 'box');
-  put('homeG', 14.2, 2.2, -0.25, 3.8, 'box');
-  put('homeBl', -15.2, 6.5, 0.6, 3.4, 'box');
-  put('homeA', 14.8, -9.5, -0.5, 3.4, 'box');
+  sgPut('GlassCourt', -6.6, -4.2, H, 4.6, () => put('tavern', -6.6, -4.2, H, 3.9, 'box'));
+  sgPut('Hothouse', 6.9, -4.8, -H, 4.3, () => put('homeB', 6.9, -4.8, -H, 3.6, 'box'));
+  sgPut('Needle', -6.8, 6.4, H, 8.5, () => put('tower', -6.8, 6.4, H, 2.9, 'box'));
+  sgPut('Tenement', -14.5, -8.6, 0.3, 7.2, () => put('homeA', -14.5, -8.6, 0.3, 3.8, 'box'));
+  sgPut('Hearth', 14.2, 2.2, -0.25, 6.8, () => put('homeG', 14.2, 2.2, -0.25, 3.8, 'box'));
+  sgPut('GlassCourt', -15.2, 6.5, 0.6, 4.2, () => put('homeBl', -15.2, 6.5, 0.6, 3.4, 'box'));
+  sgPut('Hothouse', 14.8, -9.5, -0.5, 4.0, () => put('homeA', 14.8, -9.5, -0.5, 3.4, 'box'));
+  // Góc sân: đèn Tide; vườn kính và đàn ống ngoài tường
+  for (const [x, z] of [[-8.4, -8.4], [8.4, -8.4], [-8.4, 8.6], [8.6, 8.6]]) sgPut('TideLamp', x, z, 0, 3.4);
+  sgPut('SummerGarden', -16.5, -1.2, 0.8, 4.2);
+  sgPut('ReedOrgan', 16.6, -3.6, -0.9, 3.6);
   // Lò rèn + giá vũ khí
   const sx = 6.2, sz = 5.6;
   put('smith', sx, sz, -H, 3.3, 'box');
@@ -307,7 +321,7 @@ export async function buildWorld(scene, quality = 'high') {
   put('market', mx, mz, 0, 2.3, 'box', 0, 0);
   put('crate', mx - 2.6, mz + 0.8, 0.4, 4.2, 0.5); put('sack', mx - 2.0, mz + 1.5, 0, 5);
   // Giếng giữa sân
-  put('well', 2.6, 2.8, 0.3, 2.7, 1.0);
+  sgPut('Seasons', 2.6, 2.8, 0.3, 3.4, () => put('well', 2.6, 2.8, 0.3, 2.7, 1.0));
   put('bucket', 3.9, 3.6, 0, 4);
   // Tường đá quanh sân + cổng (chừa lối đông, tây, nam)
   const wallRun = (x0, z0, x1, z1) => {
@@ -501,6 +515,18 @@ export async function buildWorld(scene, quality = 'high') {
     flowers.add(x, 0.28, z, 1, 0.8, 1, pick(FL));
   }
   for (const m of trees.meshes()) scene.add(m);
+  // Đèn dọc đường lên phía bắc (đổi màu theo vùng), cổng vòm ở đầu Rừng Sương và Thành Cổ
+  if (sgCity) {
+    let side = 1;
+    for (let z = -14; z > -100; z -= 7) {
+      side = -side;
+      const x = pathX(z) + side * 2.3;
+      if (Math.abs(z - STREAM_Z) < 3 || Math.abs(z - CASTLE_Z) < 3 || Math.abs(z - TEMPLE_Z) < 3 || advBlocked(x, z, 0.4)) continue;
+      sgPut(z < TEMPLE_Z ? 'EmberLamp' : z < -42 ? 'Watch' : 'TideLamp', x, z, 0, z < -42 && z > TEMPLE_Z ? 2.4 : 3.2);
+    }
+    for (const z of [-41.5]) { sgPut('Waygate', pathX(z), z, 0, 4.4); colliders.circles.pop(); for (const sx2 of [-1, 1]) colliders.circles.push({ x: pathX(z) + sx2 * 2.1, z, r: 0.5 }); }
+    for (const m of sgScatter(scene, sgCity, sgCityItems, { shadow: hi })) m.userData.sgCity = true;
+  }
   for (const I of [grass, flowers, blobs]) { const im = I.done(); im.userData.noCast = true; scene.add(im); }
 
   // ---------- Nước (suối, ao) có gợn chạy ----------
