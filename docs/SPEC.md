@@ -555,6 +555,12 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Thanh trên cùng có ô thời tiết; thời tiết dùng `js/sg/weather.js` (cao nguyên hay sương, đỉnh núi gió, tuyết); trong nhà và trong trận tắt. Biển ngữ cảnh: "🪜 Bậc vách đất", "⛰️ Cao nguyên phía Bắc", "⛰️ Tên đỉnh".
 - Không thêm bãi cỏ đụng độ mới (giữ cân bằng trận).
 
+### 4.74 🐾 Linh Thú 3D đúng loài, màn tải 3 trò chơi (v3.16.0)
+- `js/pet-3d-species.js`: 20 loài Linh Thú dựng 3D bằng khối (toon + viền), khớp tranh 2D của từng loài (cáo lửa, rồng nước, mèo lá, gà sét, shiba, rùa nham thạch, chim lửa, sư tử, cá voi mây, hải cẩu băng, cua san hô, nấm lùn, hươu rừng, ong mật, sóc gió, bồ câu mây, nhím điện, thỏ trăng, gấu pha lê, cú sao). 30 loài hoang dã mượn dáng loài gốc (`WILD_SPECIES.base`) và xoay màu theo `hue`. Bậc 1 thêm gai, Bậc 2 thêm hào quang hệ, Bậc Tối Thượng thêm vương miện. Hoạt ảnh: đứng thở, đi, cánh vỗ, đòn đánh, trúng đòn.
+- Thay dáng Starglade theo hệ (Fox/Shell/Crown) của Linh Thú đồng hành; Linh Thú ở ô khác và đối thủ trong trận cũng là 3D đúng loài (thiếu dáng thì dùng tranh như cũ). Không đổi dữ liệu loài hay chỉ số.
+- `js/game-loader.js`: màn tải chung (biểu tượng xoay, thanh tiến độ, bước đang làm, mẹo IELTS, tên tác giả) cho Thảo Nguyên, Thế giới 3D, Thủ Thành; tắt khi khung hình đầu đã vẽ / tài nguyên đã nạp, tối đa 40 giây.
+- `tools/pet3d-gallery.html`: trang chạy thử ở máy xem cả 20 loài (`?stage=evo2`, `?wild=1`).
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

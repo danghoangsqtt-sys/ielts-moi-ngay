@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.16.0 · 2026-12-16
+
+- 🐾 **Linh Thú 3D đúng loài**: 20 loài có dáng 3D riêng khớp tranh (gà sét vẫn là gà sét trong Thảo Nguyên). Linh Thú hoang trong trận cũng là 3D.
+- ✨ Màn tải mới cho cả 3 trò chơi 3D.
+- `ielts-v186`.
+
 ## 3.15.0 · 2026-12-16
 
 - 🪜 **Thảo Nguyên mở rộng phía Bắc**: leo cầu thang đá qua 4 tầng vách đất lên cao nguyên sinh tự động có núi, đỉnh tuyết, sông, suối, bãi đá qua sông, bậc thang lên đỉnh.

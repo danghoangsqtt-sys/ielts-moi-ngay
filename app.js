@@ -676,6 +676,7 @@ async function viewGames(el) {
 
   if (state.sub === 'petworld') {
     el.innerHTML = gameLoadHTML('🐾', 'Đang vào Thảo Nguyên Linh Thú 3D', 'Đang chuẩn bị bản đồ 3D, bụi cỏ & Linh Thú đồng hành…');
+    (await import('./js/game-loader.js')).gameLoader.show('petworld');
     try {
       PETW ||= await import('./js/pet-world.js');
       const h = await hero();
@@ -705,6 +706,7 @@ async function viewGames(el) {
         goBack: () => go('games'),
       });
     } catch (err) {
+      (await import('./js/game-loader.js')).gameLoader.done(true);
       el.innerHTML = `<div class="card center" style="padding:24px 16px;margin-top:20px">
         <div style="font-size:2.4rem">⚠️</div>
         <h3 style="margin:8px 0 6px">Không tải được Thảo Nguyên 3D</h3>
@@ -721,6 +723,7 @@ async function viewGames(el) {
   }
   if (state.sub === 'w3d') {
     el.innerHTML = gameLoadHTML('⚔️', 'Đang vào Thế Giới Phiêu Lưu 3D', 'Đang nạp bản đồ, nhân vật & quái vật 3D…');
+    (await import('./js/game-loader.js')).gameLoader.show('w3d');
     try {
       W3D ||= await import('./js/world3d.js');
       return await W3D.mountWorld3d(el, {
@@ -742,6 +745,7 @@ async function viewGames(el) {
         fail: (msg) => { toast(msg, 3500); go('games'); },
       });
     } catch (err) {
+      (await import('./js/game-loader.js')).gameLoader.done(true);
       el.innerHTML = `<div class="g3d-loading"><div class="g3d-load-card"><div style="font-size:2rem">⚠️</div><div class="g3d-load-title">Không tải được Thế giới 3D</div><div class="g3d-load-sub">${esc(err?.message || 'Lỗi nạp mô-đun 3D')}</div><button class="btn primary" id="retryG3d" style="margin-top:12px">Thử lại</button> <button class="btn" id="backG3d" style="margin-top:12px">Quay lại</button></div></div>`;
       $('#retryG3d').onclick = () => render();
       $('#backG3d').onclick = () => go('games');
@@ -750,6 +754,7 @@ async function viewGames(el) {
   }
   if (state.sub === 'td3d') {
     el.innerHTML = gameLoadHTML('🏰', 'Đang vào Thủ Thành Ngôn Ngữ 3D', 'Đang dựng pháo đài, trụ phép & đợt quái 3D…');
+    (await import('./js/game-loader.js')).gameLoader.show('td3d');
     try {
       TD3D ||= await import('./js/td3d.js');
       const source = await getMeta('tdSource', '__weak');
@@ -777,6 +782,7 @@ async function viewGames(el) {
         fail: (msg) => { toast(msg, 3500); go('games'); },
       });
     } catch (err) {
+      (await import('./js/game-loader.js')).gameLoader.done(true);
       el.innerHTML = `<div class="g3d-loading"><div class="g3d-load-card"><div style="font-size:2rem">⚠️</div><div class="g3d-load-title">Không tải được Thủ Thành 3D</div><div class="g3d-load-sub">${esc(err?.message || 'Lỗi nạp mô-đun 3D')}</div><button class="btn primary" id="retryG3d" style="margin-top:12px">Thử lại</button> <button class="btn" id="backG3d" style="margin-top:12px">Quay lại</button></div></div>`;
       $('#retryG3d').onclick = () => render();
       $('#backG3d').onclick = () => go('games');
