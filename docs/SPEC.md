@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 15/12/2026 · ứng với app v3.4.0 (service worker `ielts-v174`, gói hình `ielts-assets-v10`)
+Phiên bản đặc tả: 1.0 · cập nhật 15/12/2026 · ứng với app v3.5.0 (service worker `ielts-v175`, gói hình `ielts-assets-v10`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -487,6 +487,16 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Map: mỗi màn có `map` {w, h, shapes [{x, y, w, h, kind, label?, key?}], you, north}; 3 kiểu bố cục (ngã tư 8 toà, công viên quanh hồ, hành lang 6 phòng). Lựa chọn là chữ cái có trên sơ đồ; thi chặng `map` + `options` chữ cái, `hideList`.
 - Thi thử: `tests` 3 đề × 4 `parts` (Part 1 `form`, Part 2–3 trộn `mcq` / `matching` / `map`, Part 4 `notes`), mỗi `section.type` là id chặng để bảng “Dạng bạn hay sai” dẫn về đúng chặng. Không có `plays` → nghe 1 lần.
 - Không đổi dữ liệu người học. Kiểm thử: `tests/listen-path.mjs` (17 mục), `tests/listen-path-play.mjs`.
+
+### 4.63 🗣️ Nói từ gốc (v3.5.0)
+- Luyện tập › Nói có thẻ **🗣️ Nói từ gốc** (`js/speak-path.js`, lõi thuần `js/sp-core.js`). 7 chặng (`data/speaking/path/`): `chunks`, `short`, `extend`, `part1`, `part2`, `part3`, `mock`. Chặng 1–6: 3 nấc × 4 màn × 3–4 câu + thi chặng. Toàn bộ câu hỏi, câu mẫu, thẻ đề tự soạn.
+- Nấc có `show`: `model` (câu mẫu hiện sẵn) · `keys` (từ khoá) · `audio` (chỉ nghe giọng mẫu) · rỗng (như thi thật). Thứ không hiện sẵn nằm sau nút 💡 (mất ★3).
+- Bước của câu: `choose` (lựa chọn có `why` giải thích chỗ sai) · `build` (`chunks` xếp đúng thứ tự ra câu mẫu) · `say` (nói lại câu mẫu ≤ 30 từ, không chữ số) · `talk` (`min` giây, `words` từ, `max` giây tự dừng).
+- Chấm `say`: máy nhận giọng nói (`SpeechRecognition`, 5 phương án) → tỉ lệ từ câu mẫu có trong câu nghe được (mở viết tắt I'm → i am); câu ≤ 2 từ cần đủ, dài hơn cần ≥ 70%. Từ nghe ra tô xanh, chưa nghe ra tô đỏ. Sau 2 lần chưa đạt có nút ghi âm thay.
+- Chấm `talk`: đủ `min` giây và, khi máy nghe được chữ, đủ `words` từ. Máy không có nhận giọng nói hoặc báo lỗi (mạng, bị chặn): ghi âm, chỉ xét thời lượng (`say` cần ≈ 0,35 giây/từ, tối thiểu 1,5 giây).
+- Sao mỗi câu như các lộ trình khác: ★ chọn/xếp đúng ngay · ★ nói đạt ngay lần đầu · ★ không mở câu mẫu. Thi chặng/thi thử: mỗi câu nói 1 lần, không câu mẫu; Part 2 có 1 phút chuẩn bị (ghi từ khoá) rồi nói tới 2 phút; đạt khi ≥ 60% số câu.
+- Thưởng chỉ qua `onComplete` khi xong màn hoặc nộp bài: `award('spe')`, `bump('speak')`, vàng. Tiến độ `meta.speakPath` `{ done, passed, exams }`; thi thử đạt ghi `passed.mock`. Rời tab thì micro tắt (`stopSpeakMic`).
+- Kiểm thử: `tests/speak-path.mjs`, `tests/speak-path-play.mjs` (micro giả `window.__spTest`).
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 

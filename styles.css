@@ -3470,3 +3470,28 @@ mark.vp-w{background:color-mix(in srgb,var(--blue) 14%,transparent);color:inheri
 .t1-maps{display:grid;grid-template-columns:1fr 1fr;gap:8px}.t1-map svg{width:100%;height:auto;display:block}
 .t2-prompt{border-left:3px solid var(--purple,#9065b0);background:var(--gray-bg);padding:8px 10px;border-radius:0 var(--radius) var(--radius) 0;margin:4px 0 10px;font-size:.92rem;font-style:italic}
 .t2-pk{font-style:normal;font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
+
+/* 🗣️ Nói từ gốc (Phase 33 · v3.5.0) */
+.sp-model{display:flex;align-items:flex-start;gap:8px;margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#f7fbff;line-height:1.5}
+.sp-model .sp-play{flex:none;min-height:36px;padding:4px 10px}
+.sp-hit{color:#1f7a50;background:#eef8f2;border-radius:3px}
+.sp-miss{color:#c4332b;background:#fdecea;border-radius:3px}
+.sp-heard{margin:6px 0;color:var(--muted);font-style:italic}
+.sp-keys{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.sp-mic{display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfbfa}
+.sp-mic.on{border-color:#e03e3e;background:#fff5f5}
+.sp-mic .sp-clock{font-variant-numeric:tabular-nums;font-size:1.15rem}
+.sp-dot{width:12px;height:12px;border-radius:50%;background:#e03e3e;flex:none;animation:spPulse 1s ease-in-out infinite}
+@keyframes spPulse{50%{opacity:.25;transform:scale(.8)}}
+@media (prefers-reduced-motion:reduce){.sp-dot{animation:none}}
+.sp-live{min-height:54px;margin:6px 0}
+.sp-line{min-height:44px;padding:8px 10px;margin:6px 0;border:1px dashed var(--line);border-radius:10px;line-height:2}
+.sp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.sp-chip{min-height:40px;white-space:normal;text-align:left}
+.sp-chip:disabled{opacity:.3}
+span.sp-chip.on{display:inline-block;padding:2px 8px;margin:2px 0;border-radius:6px;background:#e7f3ff;color:#1a5fa8;font-weight:500}
+.sp-card{margin:8px 0;padding:12px 14px;border:1px solid #d9cfee;border-radius:10px;background:#faf7ff}
+.sp-card ul{margin:4px 0 6px 18px;padding:0}
+.sp-notes{width:100%;margin:6px 0;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit;resize:vertical}
+.sp-audio{width:100%;margin:6px 0}
+.sp-q{font-weight:600}
