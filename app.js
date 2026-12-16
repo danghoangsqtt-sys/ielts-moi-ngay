@@ -682,6 +682,7 @@ async function viewGames(el) {
       const g = h?.gender === 'female' ? 'female' : 'male';
       return await PETW.mountPetWorld(el, {
         heroImgUrl: tierImg(tierOf(), g),
+        spendGold: (n) => spend('gold', n),
         getHero: () => hero(),
         getRank: () => RANK,
         getCards: async () => (await all('cards')).filter((c) => c.type !== 'grammar'),

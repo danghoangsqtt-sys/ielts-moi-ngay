@@ -203,6 +203,24 @@ Cập nhật 15/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [ ] 30F (v3.6.0): Chặng 6 Note & Sentence Completion.
 - [ ] 30G (v3.7.0): Chặng 7 Thi thử Listening.
 
+## v3.6 → v3.8 · 🌌 Phong cách Starglade cho 3 thế giới game (Phase 31)
+- Brainstorm: `docs/brainstorm/session-2026-12-16-starglade-worlds.md`. Người học là đồng tác giả Starglade, cho phép dùng tài nguyên. Ngân sách ≤ 8 MB mỗi thế giới, tải lười.
+- ✅ 31A (v3.6.0): bộ chuyển đổi `tools/starglade/` (arbor → glb; Pilot → glb có xương qua Chrome không giao diện), `js/sg/kit.js`, `js/sg/quality.js`, `js/sg/pilots.js`; Thảo Nguyên: cây cỏ, đá Starglade, 🧭 Lữ khách mở khoá bằng vàng, dân làng chibi.
+- ✅ 31B phần 1 (v3.7.0): Lữ khách thay Hiệp sĩ (giữ cánh, hào quang; vũ khí riêng của Lữ khách, độ hiếm hiện bằng ánh sáng), cây Starglade theo 4 vùng đầu.
+- [ ] 31B phần 2: map 5–10 (đá, pha lê Prism/Shard cho Vịnh Băng, Thiên Cung), NPC và dân làng chibi (cần xuất thêm Lữ khách, giữ ≤ 8 MB).
+- ✅ 31C phần 1 (v3.8.0): Thủ Thành dùng Lõi, Pylon, Relay Starglade (court.glb 2,2 MB) và Lữ khách canh tháp.
+- ✅ 32A (v3.10.0): `js/sg/vfx.js`, Thủ Thành có rừng + đèn + công trình Starglade, hiệu ứng tháp, kỹ năng quái và boss.
+- ✅ 32B (v3.11.0): Thế giới 3D làng Starglade, đèn đường, NPC Lữ khách, hiệu ứng chiêu nhân vật, quái, boss.
+- ✅ 32D (v3.13.0): Thủ Thành quái là Quân đoàn Starglade (js/sg/legion.js).
+- ✅ 33A (v3.14.0): Thế giới 3D cao nguyên sinh tự động, sông suối, bậc thang, đỉnh núi, thời tiết.
+- ✅ 33B (v3.15.0): Thảo Nguyên mở rộng phía Bắc (cầu thang qua vách, cao nguyên, sông, đỉnh), thời tiết.
+- [ ] 33C: bãi cỏ đụng độ trên cao nguyên Thảo Nguyên, minimap cho vùng mới.
+- ✅ 32C (v3.12.0): Thảo Nguyên công trình Starglade, đèn, hiệu ứng chiêu Linh Thú theo hệ, động tác Attack/Hit.
+- [ ] 31C phần 2: lính Legion (LGR1) thay quái xương, hoạt ảnh vỡ tháp 234 khung khi thua.
+- ✅ 31D phần 1 (v3.9.0): 3 linh thú Starglade (Fox, Shell, Crown) cho Linh Thú đồng hành theo hệ và 3 Linh Thú dạo quảng trường.
+- [ ] 31D phần 2: linh thú trong trận Solo, Bãi Cỏ hoang dã (cần thêm dáng: Starglade chỉ có 3 linh thú).
+- [ ] Nén meshopt cho `assets/sg/*.glb` (cần thêm bộ giải mã meshopt vào `vendor/`).
+
 ## Rủi ro
 | Rủi ro | Cách giảm |
 |---|---|

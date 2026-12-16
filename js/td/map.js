@@ -3,6 +3,7 @@
 // kết hợp bộ kiến trúc Thủ Thành dựng bằng Blender (assets/w3d/td_props.glb).
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { loadSgNature, loadSgCity, sgScatter } from '../sg/kit.js';
 
 export const TD_MAPS = [
   {
@@ -161,6 +162,7 @@ const gltfLoader = new GLTFLoader();
 let WORLD_KIT = null;
 let TD_KIT = null;
 let loadPromise = null;
+let SG_COURT = null; // v3.8.0: công trình Starglade (Pylon, Relay, Core của phe Tide xanh, Ember đỏ)
 
 function indexGlb(scene) {
   const map = {};
@@ -182,11 +184,33 @@ export async function loadTdAssets() {
     loadPromise = Promise.all([
       gltfLoader.loadAsync('./assets/w3d/world.glb').then((g) => { WORLD_KIT = indexGlb(g.scene); }).catch(() => { WORLD_KIT = {}; }),
       gltfLoader.loadAsync('./assets/w3d/td_props.glb').then((g) => { TD_KIT = indexGlb(g.scene); }).catch(() => { TD_KIT = {}; }),
+      gltfLoader.loadAsync('./assets/sg/court.glb').then((g) => {
+        SG_COURT = {};
+        g.scene.traverse((m) => {
+          if (!m.isMesh) return;
+          m.castShadow = m.receiveShadow = true;
+          m.material.roughness = 0.55; m.material.metalness = 0.12;
+          m.material.emissive = new THREE.Color(0x1a1622);
+          SG_COURT[m.name] = m;
+        });
+      }).catch(() => { SG_COURT = {}; }),
     ]);
   }
   await loadPromise;
   return { world: WORLD_KIT || {}, td: TD_KIT || {} };
 }
+
+// Công trình Starglade cao `height` mét, chân ở y = 0. null nếu chưa tải được (dùng mô hình cũ)
+export function cloneSgCourt(name, height = 2) {
+  const src = SG_COURT?.[name];
+  if (!src) return null;
+  const o = new THREE.Mesh(src.geometry, src.material);
+  o.castShadow = o.receiveShadow = true;
+  o.scale.setScalar(height);
+  o.name = name;
+  return o;
+}
+export const hasSgCourt = () => !!SG_COURT?.tideCore;
 
 export function cloneTdProp(name, scale = 1) {
   const src = TD_KIT?.[name] || WORLD_KIT?.[name];
@@ -206,6 +230,22 @@ function placeProp(parent, kit, name, x, y, z, ry = 0, scale = 1) {
   parent.add(o);
   return o;
 }
+
+// v3.10.0: bối cảnh Starglade cho từng bản đồ (cây theo chủ đề, công trình thay đạo cụ KayKit)
+const SG_THEME = {
+  meadow: { trees: ['Ash0', 'Ash2', 'Ash3', 'Larch0', 'Fir0'], shrubs: ['Hazel0', 'Hazel2', 'Bracken0', 'Bracken1'], flowers: ['Bellflower0', 'Bellflower1', 'Bellflower2', 'Bellflower3', 'Bellflower4', 'Sward0', 'Sward2'], rocks: ['Gneiss0', 'Gneiss2', 'Scree0'] },
+  canyon: { trees: ['Larch1', 'Larch3', 'Ash5', 'Fallen0'], shrubs: ['Bracken3', 'Hazel4'], flowers: ['Sward1', 'Sward3', 'Bellflower4', 'Rustle0'], rocks: ['Gneiss1', 'Gneiss3', 'Shard0', 'Scree1', 'Spall0'] },
+  mist: { trees: ['Fir0', 'Fir1', 'Fir2', 'Fir3', 'Deepwillow'], shrubs: ['Veil0', 'Veil1', 'Bracken1'], flowers: ['Reed1', 'Reed3', 'Sward4', 'Bellflower2'], rocks: ['Gneiss4', 'Prism0', 'Scree0'] },
+  frost: { trees: ['Fir4', 'Fir2', 'Larch2'], shrubs: ['Veil3', 'Hazel1'], flowers: ['Sward0', 'Rustle1', 'Kerb0'], rocks: ['Prism1', 'Prism2', 'Shard1', 'Shard2', 'Gneiss5'] },
+};
+// Đạo cụ KayKit → công trình Starglade [tên, cao (m)]
+const SG_PROP = {
+  homeA: ['GlassCourt', 4.4], homeB: ['Hothouse', 4.4], windmill: ['Horologe', 5.2], well: ['Seasons', 3.2], tower: ['Needle', 7.5],
+  pagoda: ['Tenement', 6.2], smith: ['Hearth', 5.4], mine: ['Quarry', 3.4], tent: ['Exchange', 3.2], flag: ['TideLamp', 3.4],
+  ruin: ['Waygate', 4.2], wallGate: ['WestVault', 4.6], wall: ['TideRampart', 2.2], logs: ['Fallen0', 1.6],
+  rockA: ['Gneiss0', 1.8], rockB: ['Gneiss2', 1.6], rockC: ['Gneiss4', 1.5], rockD: ['Scree0', 1.4], rockE: ['Shard0', 2.2], stones: ['Spall1', 0.9],
+  treeA: ['Ash0', 5], treeB: ['Fir0', 6], tAs: ['Ash2', 4.6], tAm: ['Ash3', 5.2], tAl: ['Ash0', 6.2], tBs: ['Larch2', 4.6], tBm: ['Larch0', 5.4], tBl: ['Fir3', 6.8],
+};
 
 export function buildTdMap(scene, mapId = 'meadow') {
   const def = getTdMapDef(mapId);
@@ -342,7 +382,68 @@ export function buildTdMap(scene, mapId = 'meadow') {
   const clouds = [];
 
   // 5. Nạp mô hình Blender & KayKit theo đúng chủ đề bản đồ
-  const decoratePromise = loadTdAssets().then(({ world, td }) => {
+  // Cây cỏ, đá, đèn Starglade quanh sân đấu: tránh đường đi, ô tháp, Thành chính, Cổng Quái
+  let SG_N = null, SG_C = null;
+  const segDist = (x, z) => {
+    let best = Infinity;
+    for (const sg of segs) {
+      const ax = sg.a.x, az = sg.a.z, bx = sg.b.x - ax, bz = sg.b.z - az;
+      const t = Math.max(0, Math.min(1, ((x - ax) * bx + (z - az) * bz) / (bx * bx + bz * bz || 1)));
+      best = Math.min(best, Math.hypot(x - ax - bx * t, z - az - bz * t));
+    }
+    return best;
+  };
+  function decorateSg(items) {
+    const th = SG_THEME[def.id] || SG_THEME.meadow;
+    let seed = 1234567 + def.id.length * 999;
+    const R = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const pick = (a) => a[Math.floor(R() * a.length)];
+    const [cx2, cz2] = def.citadelPos, [px2, pz2] = def.portalPos;
+    const free = (x, z, r) => segDist(x, z) > 1.15 + r && def.slots.every((sl) => Math.hypot(sl.x - x, sl.z - z) > 1.3 + r)
+      && Math.hypot(x - cx2, z - cz2) > 2.4 + r && Math.hypot(x - px2, z - pz2) > 2 + r
+      && items.every((it) => Math.hypot(it.x - x, it.z - z) > 1.4 + r);
+    // Rừng bao quanh ngoài sân (vòng elip), dày ở xa
+    for (let i = 0; i < 70; i++) {
+      const a = R() * Math.PI * 2, rr = 1 + R() * 0.7;
+      const x = Math.cos(a) * 11.5 * rr, z = Math.sin(a) * 9.6 * rr - 1;
+      if (!free(x, z, 1)) continue;
+      // phía gần camera (z dương) chỉ để bụi thấp, không che sân
+      if (z > 4.5) { if (z > 7.5) items.push({ name: pick(th.shrubs), x, y: 0, z, h: 0.9 + R() * 0.4, ry: R() * 6 }); continue; }
+      items.push({ name: pick(th.trees), x, y: 0, z, h: (4.2 + R() * 2.4) * (z < -4 ? 1.15 : 0.9), ry: R() * 6 });
+    }
+    // Bụi cây ở mép sân, hoa cỏ trong sân
+    for (let i = 0; i < 46; i++) {
+      const x = (R() * 2 - 1) * 10.5, z = (R() * 2 - 1) * 8.6;
+      if (!free(x, z, 0.3)) continue;
+      const edge = Math.abs(x) > 8.6 || Math.abs(z) > 6.8;
+      items.push({ name: edge ? pick(th.shrubs) : pick(th.flowers), x, y: 0, z, h: edge ? 1.1 + R() * 0.5 : 0.45 + R() * 0.35, ry: R() * 6 });
+    }
+    for (let i = 0; i < 8; i++) {
+      const x = (R() * 2 - 1) * 10, z = (R() * 2 - 1) * 8.2;
+      if (!free(x, z, 0.6)) continue;
+      items.push({ name: pick(th.rocks), x, y: 0, z, h: 0.8 + R() * 0.8, ry: R() * 6 });
+    }
+    // Đèn Tide dọc đường đi, xen đèn Ember gần Cổng Quái
+    let acc = 0;
+    for (const sg of segs) {
+      for (let d = 1.2; d < sg.len; d += 2.6) {
+        acc++;
+        const t = d / sg.len;
+        const x0 = sg.a.x + (sg.b.x - sg.a.x) * t, z0 = sg.a.z + (sg.b.z - sg.a.z) * t;
+        const nx = -(sg.b.z - sg.a.z) / sg.len, nz = (sg.b.x - sg.a.x) / sg.len;
+        const side = acc % 2 ? 1 : -1;
+        const x = x0 + nx * 1.05 * side, z = z0 + nz * 1.05 * side;
+        if (def.slots.some((sl) => Math.hypot(sl.x - x, sl.z - z) < 1.2)) continue;
+        if (acc % 2 === 0) continue; // thưa đèn
+        items.push({ name: sg.start < 5 ? 'EmberLamp' : 'TideLamp', x, y: 0, z, h: 1.7, ry: Math.atan2(nx, nz) });
+      }
+    }
+    const nat = items.filter((it) => SG_N[it.name]), city = items.filter((it) => SG_C?.[it.name]);
+    for (const m of sgScatter(root, SG_N, nat, { shadow: true })) m.userData.sg = true;
+    if (SG_C) for (const m of sgScatter(root, SG_C, city, { shadow: true })) m.userData.sg = true;
+  }
+
+  const decoratePromise = Promise.all([loadSgNature().catch(() => null), loadSgCity().catch(() => null)]).then(([n, c]) => { SG_N = n; SG_C = c; return loadTdAssets(); }).then(({ world, td }) => {
     for (const s of slotMeshes) {
       const visual = placeProp(root, td, 'td_pad', s.slot.x, 0.0, s.slot.z, 0, 1.0);
       if (visual) {
@@ -351,11 +452,32 @@ export function buildTdMap(scene, mapId = 'meadow') {
       }
     }
     placeProp(root, td, 'td_portal', px, 0, pz, pry, 1.05);
-    placeProp(root, td, 'td_citadel', cx, 0, cz, cry, 1.05);
+    // Thành chính: Lõi Tide của Starglade; hai trụ Ember canh Cổng Quái. Thiếu tệp thì dùng thành cũ.
+    const core = cloneSgCourt('tideCore', 3.4);
+    if (core) {
+      core.position.set(cx, 0, cz); core.rotation.y = cry;
+      root.add(core);
+      gateCrystal.visible = false;
+      const ax = Math.cos(Math.PI / 2 + pry), az = -Math.sin(Math.PI / 2 + pry);
+      for (const k of [-1, 1]) {
+        const py = cloneSgCourt('emberPylon', 2.3);
+        py.position.set(px + ax * 1.25 * k, 0, pz + az * 1.25 * k); py.rotation.y = pry + Math.PI / 2;
+        root.add(py);
+      }
+    } else placeProp(root, td, 'td_citadel', cx, 0, cz, cry, 1.05);
 
+    const sgItems = [];
     for (const [k, x, z, ry, sc] of def.props) {
+      const sg = (SG_N || SG_C) && SG_PROP[k];
+      if (sg && (SG_N?.[sg[0]] || SG_C?.[sg[0]])) {
+        const tree = /^(t[AB]|tree)/.test(k);
+        if (tree && z > 4.5) sgItems.push({ name: (SG_THEME[def.id] || SG_THEME.meadow).shrubs[0], x, y: 0, z, h: 1.1, ry }); // gần camera: bụi thấp
+        else sgItems.push({ name: sg[0], x, y: 0, z, h: sg[1] * (sc || 1) / 1.1, ry });
+        continue;
+      }
       placeProp(root, world, k, x, 0, z, ry, sc);
     }
+    if (SG_N) decorateSg(sgItems);
 
     const c1 = placeProp(root, world, 'cloud', -9, 10.5, -12, 0.2, 1.6);
     const c2 = placeProp(root, world, 'cloudS', 6, 11.2, -11, -0.3, 1.4);

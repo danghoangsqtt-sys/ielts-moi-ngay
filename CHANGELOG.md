@@ -2,6 +2,62 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.15.0 · 2026-12-16
+
+- 🪜 **Thảo Nguyên mở rộng phía Bắc**: leo cầu thang đá qua 4 tầng vách đất lên cao nguyên sinh tự động có núi, đỉnh tuyết, sông, suối, bãi đá qua sông, bậc thang lên đỉnh.
+- 🌦️ Thời tiết cho Thảo Nguyên (ô thời tiết trên thanh trên cùng).
+- `ielts-v185`.
+
+## 3.14.0 · 2026-12-16
+
+- ⛰️ **Thế giới 3D rộng gấp ba**: hai cao nguyên sinh tự động theo từng người học, có núi, đỉnh tuyết, sông uốn khúc, suối, bậc thang đá leo lên đỉnh, cầu và bãi đá qua sông, thêm quái ở cao nguyên.
+- 🌦️ **Thời tiết**: nắng, mây, mưa, giông có chớp, tuyết, sương mù, gió lá, đổi theo vùng.
+- `ielts-v184`.
+
+## 3.13.0 · 2026-12-16
+
+- 🤖 **Thủ Thành 3D**: quái là Quân đoàn Starglade phe Ember (lính cận chiến, pháp sư, cỗ máy công thành, hộ vệ khổng lồ làm boss), chạy, đánh, trúng đòn, ngã có hoạt ảnh riêng. Chỉ số quái không đổi.
+- `ielts-v183`.
+
+## 3.12.0 · 2026-12-16
+
+- 🌾 **Thảo Nguyên**: làng dựng lại bằng công trình Starglade (Trạm Linh Thú mái vòm, nhà kính, tháp, quả cầu bốn mùa, đèn quanh quảng trường). Trận Linh Thú có chiêu theo hệ đẹp hơn; linh thú Starglade ra đòn và trúng đòn có động tác riêng.
+- `ielts-v182`.
+
+## 3.11.0 · 2026-12-16
+
+- 🏙️ **Thế giới 3D**: làng dựng lại bằng công trình Starglade (mái vòm, tháp, quả cầu thiên văn, đèn), đèn dọc đường lên bắc, cổng vòm vào Rừng Trúc Sương. NPC là Lữ khách Starglade. Đòn đánh, tuyệt kỹ, phản công của quái và boss có hiệu ứng mới.
+- `ielts-v181`.
+
+## 3.10.0 · 2026-12-16
+
+- ✨ **Hiệu ứng chiêu thức mới** (dùng chung): vòng phù văn, cột sáng, sét, gai băng, nổ lửa, khiên, vệt hạt.
+- 🏰 **Thủ Thành 3D**: rừng Starglade bao quanh sân, hoa cỏ, đèn dọc đường; tháp bắn đẹp hơn. Quái có kỹ năng: Pháp sư dựng khiên, Sát thủ lướt, Chiến binh hồi máu; Boss dậm đất làm choáng tháp, gọi đệ, cuồng nộ. Bảng câu hỏi mang nền rừng.
+- `ielts-v180`.
+
+## 3.9.0 · 2026-12-16
+
+- 🦊 **Thảo Nguyên**: Linh Thú đồng hành từ cấp 3 mang dáng linh thú Starglade theo hệ (Hồ Linh Lam, Quy Hoa Thạch, Sư Vương Tử Tinh), loài và chỉ số giữ nguyên. Quảng trường có ba linh thú này dạo chơi.
+- `ielts-v179`.
+
+## 3.8.0 · 2026-12-16
+
+- 🏰 **Thủ Thành 3D**: thành chính là Lõi Tide Starglade, Cổng Quái có hai Trụ Ember canh. Tháp Cung, Băng, Pháo là Pylon và Relay Starglade, mỗi tháp có một Lữ khách canh.
+- `ielts-v178`.
+
+## 3.7.0 · 2026-12-16
+
+- 🌌 **Thế giới 3D**: nhân vật chính là Lữ khách bạn chọn ở Thảo Nguyên (cánh và hào quang theo bậc vẫn còn). Cây Starglade theo vùng: Làng và Đồng Cỏ xanh mát, Rừng Trúc Sương thông xanh lam, Thành Cổ lá thu, Đền Bóng Tối cây tím và gỗ đổ.
+- `ielts-v177`.
+
+## 3.6.0 · 2026-12-16
+
+- 🌌 **Thảo Nguyên Linh Thú theo phong cách Starglade**: rừng cây Ash, Fir, Larch, Rowan; bụi hoa, dương xỉ, lau sậy quanh hồ; đá và pha lê trên bậc thang. Lá rung theo gió, cỏ rạp khi nhân vật đi qua.
+- 🧭 **Lữ khách**: 8 nhân vật chibi 3D có hoạt ảnh đi, chạy, đánh. Sola miễn phí, các bạn khác mở khoá bằng vàng (chạm thẻ tên góc trên trái). Dân làng cũng là nhân vật chibi mới.
+- ⚙️ Tự chọn mức chất lượng theo máy và tự hạ khi giật (dưới 30 khung/giây).
+- Bộ chuyển đổi tài nguyên Starglade ở `tools/starglade/`.
+- `ielts-v176`.
+
 ## 3.5.0 · 2026-12-16
 
 - 🗣️ **Nói từ gốc**: lộ trình Speaking mới trong Luyện tập › Nói, 7 chặng × 3 nấc (có câu mẫu → từ khoá → như phòng thi), mỗi chặng 12 màn tự soạn và một bài thi chặng.

@@ -3,8 +3,10 @@
 // Đồ tĩnh gộp vào 1 lưới (1 lần vẽ); cây dùng InstancedMesh có gió.
 import * as THREE from 'three';
 import { advBlocked } from './advmap.js';
+import { makeHighlands } from './terrain.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { loadSgNature, loadSgCity, sgMaterials, sgHeight, sgScatter, SG_UNIFORMS } from '../sg/kit.js';
 
 export const BOUNDS = { minX: -17, maxX: 17, minZ: -463, maxZ: 11.5 }; // v1.39: nối liền 6 vùng phía bắc (realms.js)
 export const SPAWN = { x: 0, z: 3 };
@@ -25,8 +27,21 @@ export const mute = (c) => { c.getHSL(HSL); return c.setHSL(HSL.h, HSL.s * 0.9, 
 const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const noise = (x, z) => Math.sin(x * 0.35 + 1.3) * Math.cos(z * 0.27) * 0.5 + Math.sin(x * 0.9 + z * 0.6) * 0.25 + Math.sin(z * 1.7 - x * 0.4) * 0.12;
 
-// Vùng: làng / đồng cỏ / rừng sương / thành cổ / đền bóng tối
-export function zoneAt(z) {
+// v3.13.0: cao nguyên sinh tự động hai bên đường chính (đặt khi buildWorld)
+let HL = null;
+export const highlands = () => HL;
+export const HL_AREA = { inner: 18.2, outer: 46, minZ: -111, maxZ: 8 };
+const inWing = (x, z) => HL && Math.abs(x) > 17.6 && z > HL_AREA.minZ - 6 && z < HL_AREA.maxZ + 6;
+
+// Vùng: làng / đồng cỏ / rừng sương / thành cổ / đền bóng tối; có x thì tách cao nguyên, đỉnh núi
+export function zoneAt(z, x) {
+  const b = zoneBase(z);
+  if (x == null || !HL || Math.abs(x) < 19 || z < HL_AREA.minZ || z > HL_AREA.maxZ) return b;
+  const pk = HL.peakAt(x, z);
+  if (pk) return { id: `${b.id}:${pk.name}`, name: `⛰️ ${pk.name}`, lv: `${b.name} · ${b.lv}` };
+  return { id: `${b.id}:hl${x < 0 ? 'w' : 'e'}`, name: `${b.name} · Cao nguyên ${x < 0 ? 'Tây' : 'Đông'}`, lv: b.lv };
+}
+function zoneBase(z) {
   if (z > -12) return { id: 'village', name: 'Làng Khởi Nguyên', lv: 'Khu an toàn' };
   if (z > STREAM_Z) return { id: 'meadow', name: 'Đồng Cỏ', lv: 'A1–A2' };
   if (z > CASTLE_Z) return { id: 'mistforest', name: 'Rừng Trúc Sương', lv: 'B1–B2' };
@@ -39,10 +54,24 @@ export function heightAt(x, z) {
   if (Math.abs(x - BRIDGE_X) < 1.15 && z > STREAM_Z - 2.2 && z < STREAM_Z + 2.2) {
     return 0.55 * Math.sin(Math.PI * (z - (STREAM_Z - 2.2)) / 4.4);
   }
+  if (inWing(x, z)) return Math.max(0, HL.walkH(x, z) * sstep(17.6, 18.6, Math.abs(x)));
   return 0;
+}
+// Đi từ (x0,z0) sang (x1,z1) được không (dốc, sông ở cao nguyên)
+export function canStep(x0, z0, x1, z1) {
+  if (!inWing(x1, z1)) return true;
+  return HL.canStep(x0, z0, x1, z1);
 }
 
 function groundH(x, z) {
+  if (inWing(x, z)) {
+    const t = sstep(HL_AREA.maxZ + 6, HL_AREA.maxZ, z) * sstep(HL_AREA.minZ - 6, HL_AREA.minZ, z);
+    const hl = HL.h(x, z) * sstep(17.6, 18.6, Math.abs(x));
+    return t >= 1 ? hl : hl * t + groundOld(x, z) * (1 - t);
+  }
+  return groundOld(x, z);
+}
+function groundOld(x, z) {
   const ex = Math.max(0, Math.abs(x) - 17.5);
   const ez = Math.max(0, z - 12); // phía bắc mở sang Sa Mạc, không còn đồi chắn
   let h = 0.18 * (ex * ex + ez * ez) + (ex + ez > 0 ? noise(x, z) * 0.6 : noise(x, z) * 0.06);
@@ -202,16 +231,37 @@ class Trees {
   }
 }
 
-export async function buildWorld(scene, quality = 'high') {
-  const kit = await loadKit();
+// v3.6.0: cây Starglade theo vùng (Làng/Đồng Cỏ: Ash xanh · Rừng Sương: Fir, Larch · Thành Cổ: Ash lá thu · Đền Bóng Tối: gỗ đổ, Ash tím)
+const SG_TREE = {
+  village: ['Ash0', 'Ash2', 'Ash0', 'Ash3'],
+  meadow: ['Ash0', 'Ash2', 'Larch0', 'Ash3'],
+  forest: ['Fir0', 'Fir2', 'Fir3', 'Larch1', 'Larch2', 'Fir4'],
+  castle: ['Ash5', 'Ash1', 'Larch3', 'Fallen0'],
+  temple: ['Ash4', 'Fallen1', 'Fallen0', 'Deepwillow'],
+};
+class SgTrees extends Trees {
+  constructor(geos, hi) { super({ geos, map: null }, [], hi); this.mat = sgMaterials().soft; }
+  addSg(key, x, y, z, ry, s, R) {
+    const zone = z > -12 ? 'village' : z > -42 ? 'meadow' : z > CASTLE_Z ? 'forest' : z > TEMPLE_Z ? 'castle' : 'temple';
+    const list = key === 'stump' ? ['Fallen0', 'Fallen1'] : SG_TREE[zone];
+    const name = list[Math.floor(R() * list.length)];
+    if (!this.kit.geos[name]) return;
+    const big = !['treeA', 'treeB', 'stump'].includes(key);
+    this.add(name, x, y, z, ry, sgHeight(name) * (big ? 1.05 : 0.8) * s);
+  }
+}
+
+export async function buildWorld(scene, quality = 'high', seed = 20261208) {
+  HL = makeHighlands(seed >>> 0, { ...HL_AREA, peaksPerSide: 3, peakH: [9, 14.5], avoidZ: [STREAM_Z, CASTLE_Z, TEMPLE_Z, 0] });
+  const [kit, sg, sgCity] = await Promise.all([loadKit(), loadSgNature().catch(() => null), loadSgCity().catch(() => null)]);
   const R = rng(20261208);
   const pick = (a) => a[Math.floor(R() * a.length)];
   const colliders = { circles: [], boxes: [] };
   const hi = quality !== 'low';
 
   // ---------- Mặt đất ----------
-  const W = 64, D = 138;
-  const gg = new THREE.PlaneGeometry(W, D, 64, 138).rotateX(-Math.PI / 2).translate(0, 0, -48); // z 21 → −117, nối với đất của Sa Mạc
+  const W = 100, D = 138;
+  const gg = new THREE.PlaneGeometry(W, D, 100, 138).rotateX(-Math.PI / 2).translate(0, 0, -48); // z 21 → −117, nối với đất của Sa Mạc
   const pos = gg.attributes.position;
   const col = new Float32Array(pos.count * 3);
   const c = new THREE.Color(), cA = new THREE.Color('#86c25c'), cB = new THREE.Color('#6eae4c'), cF = new THREE.Color('#4c7f45'), cF2 = new THREE.Color('#3f6d3d');
@@ -237,6 +287,17 @@ export async function buildWorld(scene, quality = 'high') {
     if (da < ARENA.r + 0.6) c.lerp(cArena, sstep(ARENA.r + 0.6, ARENA.r - 0.4, da) * (0.8 + ((Math.floor(da * 1.2) & 1) * 0.2)));
     const ds = Math.abs(z - STREAM_Z);
     if (ds < 2.6) c.lerp(cSand, sstep(2.6, 1.7, ds));
+    // Cao nguyên: cỏ → đá theo độ cao, tuyết trên đỉnh, cát ven sông, đá lát bậc thang
+    if (inWing(x, z)) {
+      const y = pos.getY(i), dark = z < CASTLE_Z;
+      c.set(dark ? (z < TEMPLE_Z ? '#5d5470' : '#8d8a6a') : n > 0.5 ? '#7cbc55' : '#68a84a');
+      if (z < -42 && z > CASTLE_Z) c.lerp(cF, 0.55);
+      c.lerp(new THREE.Color(n > 0.5 ? '#8f8f86' : '#7d7d76'), sstep(4.5, 7.5, y));
+      c.lerp(new THREE.Color('#f4f7fb'), sstep(10.2, 11.6, y));
+      const rv = HL.rivers.find((r) => r.side === Math.sign(x));
+      if (rv) c.lerp(cSand, sstep(rv.half + 1.6, rv.half + 0.4, Math.abs(x - rv.at(z))) * HL.wing(x, z));
+      if (HL.onStair(x, z)) c.lerp(new THREE.Color('#b9ad97'), 0.8);
+    }
     mute(c);
     col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
   }
@@ -267,15 +328,29 @@ export async function buildWorld(scene, quality = 'high') {
     return bb;
   };
   const H = Math.PI / 2;
+  // v3.11.0: công trình Starglade (city.glb, mỗi lưới cao 1) thay nhà KayKit; va chạm tròn theo bề ngang thật
+  const sgCityItems = [];
+  const sgPut = (name, x, z, ry, h, fallback) => {
+    const g = sgCity?.[name];
+    if (!g) { fallback?.(); return; }
+    g.computeBoundingBox();
+    const b = g.boundingBox;
+    sgCityItems.push({ name, x, y: 0, z, h, ry });
+    colliders.circles.push({ x, z, r: Math.max(b.max.x - b.min.x, b.max.z - b.min.z) * h * 0.42 });
+  };
 
   // Làng: nhà trưởng làng (tây), nhà buôn (đông), tháp canh, nhà dân ngoài tường
-  put('tavern', -6.6, -4.2, H, 3.9, 'box');
-  put('homeB', 6.9, -4.8, -H, 3.6, 'box');
-  put('tower', -6.8, 6.4, H, 2.9, 'box');
-  put('homeA', -14.5, -8.6, 0.3, 3.8, 'box');
-  put('homeG', 14.2, 2.2, -0.25, 3.8, 'box');
-  put('homeBl', -15.2, 6.5, 0.6, 3.4, 'box');
-  put('homeA', 14.8, -9.5, -0.5, 3.4, 'box');
+  sgPut('GlassCourt', -6.6, -4.2, H, 4.6, () => put('tavern', -6.6, -4.2, H, 3.9, 'box'));
+  sgPut('Hothouse', 6.9, -4.8, -H, 4.3, () => put('homeB', 6.9, -4.8, -H, 3.6, 'box'));
+  sgPut('Needle', -6.8, 6.4, H, 8.5, () => put('tower', -6.8, 6.4, H, 2.9, 'box'));
+  sgPut('Tenement', -14.5, -8.6, 0.3, 7.2, () => put('homeA', -14.5, -8.6, 0.3, 3.8, 'box'));
+  sgPut('Hearth', 14.2, 2.2, -0.25, 6.8, () => put('homeG', 14.2, 2.2, -0.25, 3.8, 'box'));
+  sgPut('GlassCourt', -15.2, 6.5, 0.6, 4.2, () => put('homeBl', -15.2, 6.5, 0.6, 3.4, 'box'));
+  sgPut('Hothouse', 14.8, -9.5, -0.5, 4.0, () => put('homeA', 14.8, -9.5, -0.5, 3.4, 'box'));
+  // Góc sân: đèn Tide; vườn kính và đàn ống ngoài tường
+  for (const [x, z] of [[-8.4, -8.4], [8.4, -8.4], [-8.4, 8.6], [8.6, 8.6]]) sgPut('TideLamp', x, z, 0, 3.4);
+  sgPut('SummerGarden', -16.5, -1.2, 0.8, 4.2);
+  sgPut('ReedOrgan', 16.6, -3.6, -0.9, 3.6);
   // Lò rèn + giá vũ khí
   const sx = 6.2, sz = 5.6;
   put('smith', sx, sz, -H, 3.3, 'box');
@@ -286,7 +361,7 @@ export async function buildWorld(scene, quality = 'high') {
   put('market', mx, mz, 0, 2.3, 'box', 0, 0);
   put('crate', mx - 2.6, mz + 0.8, 0.4, 4.2, 0.5); put('sack', mx - 2.0, mz + 1.5, 0, 5);
   // Giếng giữa sân
-  put('well', 2.6, 2.8, 0.3, 2.7, 1.0);
+  sgPut('Seasons', 2.6, 2.8, 0.3, 3.4, () => put('well', 2.6, 2.8, 0.3, 2.7, 1.0));
   put('bucket', 3.9, 3.6, 0, 4);
   // Tường đá quanh sân + cổng (chừa lối đông, tây, nam)
   const wallRun = (x0, z0, x1, z1) => {
@@ -312,8 +387,8 @@ export async function buildWorld(scene, quality = 'high') {
 
   // Suối: cầu đá vòm + cối xay nước
   st.add('bridge', BRIDGE_X, 0, STREAM_Z, 0, [5.4, 2.4, 2.4]);
-  colliders.boxes.push({ minX: -40, maxX: BRIDGE_X - 1.05, minZ: STREAM_Z - 1.7, maxZ: STREAM_Z + 1.7 });
-  colliders.boxes.push({ minX: BRIDGE_X + 1.05, maxX: 40, minZ: STREAM_Z - 1.7, maxZ: STREAM_Z + 1.7 });
+  colliders.boxes.push({ minX: -18.4, maxX: BRIDGE_X - 1.05, minZ: STREAM_Z - 1.7, maxZ: STREAM_Z + 1.7 });
+  colliders.boxes.push({ minX: BRIDGE_X + 1.05, maxX: 18.4, minZ: STREAM_Z - 1.7, maxZ: STREAM_Z + 1.7 });
   put('watermill', -9.5, STREAM_Z + 3.4, 0.2, 3.2, 'box');
 
   // Đồng cỏ: cối xay gió, xưởng gỗ, lều, sân khấu
@@ -404,17 +479,18 @@ export async function buildWorld(scene, quality = 'high') {
     if (s > 5) colliders.circles.push({ x, z, r: 0.08 * s });
   }
 
-  // Viền đồi núi ngoài biên (tạo khung cảnh, không đi tới được)
+  // Viền đồi núi ngoài biên (tạo khung cảnh, không đi tới được); v3.13.0 lùi ra sau cao nguyên
   for (let z = -116; z < 22; z += 8.5) for (const side of [-1, 1]) {
-    const x = side * (23 + R() * 3);
-    st.add(z < -42 ? pick(['mtnA', 'mtnB', 'mtnC']) : pick(['hillsA', 'hillsB', 'hillsC', 'mtnC']), x, -0.3, z + R() * 2, R() * 6, 4.2 + R() * 1.6);
+    const wing = z > HL_AREA.minZ - 4 && z < HL_AREA.maxZ + 4;
+    const x = side * (wing ? 51 + R() * 4 : 23 + R() * 3);
+    st.add(z < -42 ? pick(['mtnA', 'mtnB', 'mtnC']) : pick(['hillsA', 'hillsB', 'hillsC', 'mtnC']), x, wing ? groundH(x, z) - 1 : -0.3, z + R() * 2, R() * 6, (4.2 + R() * 1.6) * (wing ? 1.8 : 1));
   }
   for (let x = -24; x <= 24; x += 9) { st.add(pick(['hillsA', 'hillsB', 'hillsC']), x + R() * 2, -0.3, 19 + R() * 2, R() * 6, 4 + R()); }
 
   scene.add(st.mesh());
 
   // ---------- Cây (InstancedMesh có gió) ----------
-  const trees = new Trees(kit, ['treeA', 'treeB', 'tAs', 'tAm', 'tBs', 'tBm', 'tAl', 'tBl', 'stump'], hi);
+  const trees = sg ? new SgTrees(sg, hi) : new Trees(kit, ['treeA', 'treeB', 'tAs', 'tAm', 'tBs', 'tBm', 'tAl', 'tBl', 'stump'], hi);
   const blobs = new Inst(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: blobTex(), transparent: true, depthWrite: false, color: '#ffffff' }), 320);
   const GREEN = ['#6fae4f', '#5c9a44', '#86c15f', '#79b356'];
   const DARK = ['#3f7a46', '#356b3d', '#4b8a50'];
@@ -431,7 +507,8 @@ export async function buildWorld(scene, quality = 'high') {
   const tree = (x, z, key, s = 1) => {
     const g = Math.max(0, groundH(x, z));
     const big = !['treeA', 'treeB', 'stump'].includes(key);
-    trees.add(key, x, g - 0.05, z, R() * 6, s * (big ? 2.8 : 3.2) * (0.85 + R() * 0.35));
+    if (sg) trees.addSg(key, x, g - 0.05, z, R() * 6, s * (0.85 + R() * 0.35), R);
+    else trees.add(key, x, g - 0.05, z, R() * 6, s * (big ? 2.8 : 3.2) * (0.85 + R() * 0.35));
     blobs.add(x, 0.03, z, big ? 4.6 * s : 2.2 * s, 1, big ? 4.6 * s : 2.2 * s, '#ffffff');
     colliders.circles.push({ x, z, r: big ? 1.5 * s : 0.42 * s });
   };
@@ -478,7 +555,112 @@ export async function buildWorld(scene, quality = 'high') {
     if ((Math.abs(x) < 10.3 && z > -10.3 && z < 10.3) || (Math.abs(x - pathX(z)) < 1.3 && z < -9) || Math.abs(z - STREAM_Z) < 2) continue;
     flowers.add(x, 0.28, z, 1, 0.8, 1, pick(FL));
   }
+  // ---------- v3.13.0: Cao nguyên hai bên (sinh theo hạt giống người học) ----------
+  {
+    const A = HL_AREA, wingTree = (z) => (z > -12 ? ['treeB', 'tBs', 'tBm'] : z > STREAM_Z ? ['tBs', 'tBm', 'treeB'] : z > CASTLE_Z ? ['tAm', 'tAs', 'treeA'] : z > TEMPLE_Z ? ['stump', 'tAs', 'treeB'] : ['stump', 'stump', 'tAs']);
+    const free = (x, z, r) => !HL.water(x, z) && !HL.onStair(x, z) && !HL.peaks.some((p) => Math.hypot(x - p.x, z - p.z) < 3.4)
+      && !HL.crossings.some((c) => Math.hypot(x - c.x, z - c.z) < c.r + r) && Math.abs(HL.rivers.find((v) => v.side === Math.sign(x)).at(z) - x) > 2.6 + r;
+    // Cây: dày ở sườn thấp, thưa dần, không mọc trên tuyết
+    const nT = hi ? 300 : 140;
+    for (let i = 0; i < nT * 3 && nT > 0; i++) {
+      const side = R() < 0.5 ? -1 : 1, x = side * (A.inner + 1.2 + R() * (A.outer - A.inner - 1)), z = A.minZ + 2 + R() * (A.maxZ - A.minZ - 4);
+      const y = groundH(x, z);
+      if (y > 9.5 || !free(x, z, 1.2) || HL.fbm(x * 0.09 + 3, z * 0.09) < 0.42) continue;
+      tree(x, z, pick(wingTree(z)), 0.9 + R() * 0.3);
+    }
+    // Đá trên sườn cao
+    if (sg) {
+      const rocks = [];
+      for (let i = 0; i < (hi ? 90 : 40); i++) {
+        const side = R() < 0.5 ? -1 : 1, x = side * (A.inner + 2 + R() * (A.outer - A.inner - 2)), z = A.minZ + 2 + R() * (A.maxZ - A.minZ - 4);
+        const y = groundH(x, z);
+        if (y < 3 || !free(x, z, 0.8)) continue;
+        const sc = 0.8 + R() * 1.6;
+        rocks.push({ name: pick(['Gneiss0', 'Gneiss2', 'Gneiss4', 'Scree0', 'Shard1', 'Spall']), x, y: y - 0.15, z, ry: R() * 6, s: sc });
+        if (sc > 1.6) colliders.circles.push({ x, z, r: 0.45 * sc });
+      }
+      sgScatter(scene, sg, rocks, { shadow: hi });
+    }
+    // Sông: dải nước uốn theo lòng sông
+    const rmat = new THREE.MeshLambertMaterial({ color: '#5fb6d8', transparent: true, opacity: 0.86, depthWrite: false });
+    const bmat = new THREE.MeshLambertMaterial({ color: '#8fd6ef', transparent: true, opacity: 0.8, depthWrite: false });
+    for (const rv of HL.rivers) {
+      const pts = [], z0 = A.minZ + 1, z1 = A.maxZ - 1;
+      for (let z = z0; z <= z1; z += 1) pts.push(z);
+      const g = new THREE.BufferGeometry(), v = [], uv = [], idx = [];
+      pts.forEach((z, i) => {
+        const x = rv.at(z), y = HL.riverY(z) * HL.wing(x, z) + 0.02, w = rv.half + 0.5;
+        v.push(x - w, y, z, x + w, y, z); uv.push(0, z * 0.12, 1, z * 0.12);
+        if (i) { const k = i * 2; idx.push(k - 2, k, k - 1, k - 1, k, k + 1); }
+      });
+      g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+      const m = new THREE.Mesh(g, rmat); m.renderOrder = 1; m.userData.noCast = true; scene.add(m);
+    }
+    // Suối: từ sườn mỗi đỉnh chảy xuống sông (chỉ là hình, không chặn đường)
+    for (const p of HL.peaks) {
+      const rv = HL.rivers.find((r) => r.side === p.side);
+      const sx = p.x - p.side * 2.5, sz = p.z + 3.5, ez = p.z + 9, ex = rv.at(ez);
+      const v = [], idx = [];
+      for (let i = 0; i <= 30; i++) {
+        const t = i / 30, x = sx + (ex - sx) * t + Math.sin(t * 9) * 0.6, z = sz + (ez - sz) * t, y = HL.rawH(x, z) + 0.12, w = 0.35 + t * 0.4;
+        v.push(x - w, y, z, x + w, y, z);
+        if (i) { const k = i * 2; idx.push(k - 2, k, k - 1, k - 1, k, k + 1); }
+      }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(idx); g.computeVertexNormals();
+      const m = new THREE.Mesh(g, bmat); m.renderOrder = 1; scene.add(m);
+    }
+    // Bậc thang đá lên đỉnh, cầu đá, bãi đá kê chân
+    const stepGeo = new THREE.BoxGeometry(1, 1, 1);
+    const steps = new Inst(stepGeo, new THREE.MeshLambertMaterial({ color: '#ffffff' }), 900);
+    const lampItems = [];
+    for (const s of HL.stairs) {
+      const yaw = Math.atan2(s.bx - s.ax, s.bz - s.az), n = Math.ceil(s.len / 0.55);
+      for (let i = 0; i <= n; i++) {
+        const t = i / n, x = s.ax + (s.bx - s.ax) * t, z = s.az + (s.bz - s.az) * t, y = s.hAt(t);
+        const low = Math.min(HL.rawH(x, z), y) - 0.6;
+        steps.add(x, (y + low) / 2, z, s.w * 2, y - low, 0.62, i & 1 ? '#c2b7a2' : '#b3a891', yaw);
+        if (i % 9 === 4) for (const sd of [-1, 1]) lampItems.push({ name: 'Watch', x: x + Math.cos(yaw) * (s.w + 0.45) * sd, y, z: z - Math.sin(yaw) * (s.w + 0.45) * sd, ry: 0, h: 1.9 });
+      }
+    }
+    for (const c of HL.crossings) {
+      if (c.kind === 'bridge') continue; // bậc thang đã đi qua sông
+      for (let k = -2; k <= 2; k++) steps.add(c.x + k * 0.85, HL.riverY(c.z) - 0.05, c.z + (k & 1) * 0.25, 0.75, 0.4, 0.75, '#9c968a', k);
+    }
+    scene.add(steps.done());
+    // Đỉnh núi: đài ngắm cảnh (quả cầu bốn mùa + đèn)
+    for (const p of HL.peaks) {
+      const y = HL.walkH(p.x, p.z);
+      if (sgCity) {
+        sgCityItems.push({ name: 'Seasons', x: p.x + p.side * 0.9, y, z: p.z - 0.6, ry: 0, h: 2.4 });
+        sgCityItems.push({ name: p.z < CASTLE_Z ? 'EmberLamp' : 'TideLamp', x: p.x - p.side * 0.6, y, z: p.z + 1.2, ry: 0, h: 2.2 });
+      }
+      colliders.circles.push({ x: p.x + p.side * 0.9, z: p.z - 0.6, r: 0.7 });
+    }
+    if (sgCity) sgCityItems.push(...lampItems);
+    // Quái trên cao nguyên: 2 chỗ mỗi bên mỗi vùng
+    const ZR = { meadow: [-14, STREAM_Z + 2], mistforest: [STREAM_Z - 2, CASTLE_Z + 2], oldcastle: [CASTLE_Z - 2, TEMPLE_Z + 2], darktemple: [TEMPLE_Z - 2, A.minZ + 3] };
+    for (const [zid, [za, zb]] of Object.entries(ZR)) for (const side of [-1, 1]) {
+      let got = 0;
+      for (let k = 0; k < 60 && got < 2; k++) {
+        const z = zb + R() * (za - zb), x = side * (A.inner + 3 + R() * 14);
+        if (!free(x, z, 1) || groundH(x, z) > 6) continue;
+        PLACES[zid].push([x, z]); got++;
+      }
+    }
+  }
   for (const m of trees.meshes()) scene.add(m);
+  // Đèn dọc đường lên phía bắc (đổi màu theo vùng), cổng vòm ở đầu Rừng Sương và Thành Cổ
+  if (sgCity) {
+    let side = 1;
+    for (let z = -14; z > -100; z -= 7) {
+      side = -side;
+      const x = pathX(z) + side * 2.3;
+      if (Math.abs(z - STREAM_Z) < 3 || Math.abs(z - CASTLE_Z) < 3 || Math.abs(z - TEMPLE_Z) < 3 || advBlocked(x, z, 0.4)) continue;
+      sgPut(z < TEMPLE_Z ? 'EmberLamp' : z < -42 ? 'Watch' : 'TideLamp', x, z, 0, z < -42 && z > TEMPLE_Z ? 2.4 : 3.2);
+    }
+    for (const z of [-41.5]) { sgPut('Waygate', pathX(z), z, 0, 4.4); colliders.circles.pop(); for (const sx2 of [-1, 1]) colliders.circles.push({ x: pathX(z) + sx2 * 2.1, z, r: 0.5 }); }
+    for (const m of sgScatter(scene, sgCity, sgCityItems, { shadow: hi })) m.userData.sgCity = true;
+  }
   for (const I of [grass, flowers, blobs]) { const im = I.done(); im.userData.noCast = true; scene.add(im); }
 
   // ---------- Nước (suối, ao) có gợn chạy ----------
@@ -554,6 +736,8 @@ export async function buildWorld(scene, quality = 'high') {
     lanterns: lanterns.mesh,
     update(dt, t, hero, night) {
       U.time.value = t;
+      SG_UNIFORMS.uTime.value = t;
+      SG_UNIFORMS.uHero.value.set(U.hero.value.x, U.hero.value.z);
       ripple.offset.x = (ripple.offset.x + dt * 0.03) % 1;
       ripple2.offset.y = (ripple2.offset.y + dt * 0.02) % 1;
       // cánh hoa quanh nhân vật
@@ -607,7 +791,10 @@ export function collide(p, r, col) {
     }
   }
   const B = col.bounds || BOUNDS; // khu riêng (Hang Đá Cổ) có biên của nó
-  p.x = Math.max(B.minX, Math.min(B.maxX, p.x));
+  const wide = !col.bounds && HL && p.z > HL_AREA.minZ && p.z < HL_AREA.maxZ;
+  const mx = wide ? HL_AREA.outer - 1.5 : B.maxX;
+  p.x = Math.max(-mx, Math.min(mx, p.x));
+  if (!col.bounds && HL && Math.abs(p.x) > B.maxX) p.z = Math.max(HL_AREA.minZ + 0.3, Math.min(HL_AREA.maxZ - 0.3, p.z));
   p.z = Math.max(B.minZ, Math.min(B.maxZ, p.z));
 }
 

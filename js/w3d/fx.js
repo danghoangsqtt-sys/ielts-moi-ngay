@@ -1,6 +1,7 @@
 // Hiệu ứng đòn đánh và tuyệt kỹ cho Thế giới 3D. Tất cả vẽ bằng code (không dùng hình có bản quyền),
 // dùng chung một bể đối tượng để không tạo rác mỗi đòn đánh (điện thoại yếu vẫn mượt).
 import * as THREE from 'three';
+import { makeVfx } from '../sg/vfx.js';
 
 const ADD = THREE.AdditiveBlending;
 
@@ -69,9 +70,14 @@ export function makeFx(scene, GLOW, { phone = false } = {}) {
   const anim = (o, dur, fn, done) => { o.visible = true; live.push({ o, t: 0, dur, fn, done }); };
 
   const V = new THREE.Vector3();
+  // v3.11.0: lớp hiệu ứng Starglade (js/sg/vfx.js) chồng lên từng hiệu ứng cũ: phù văn, cột sáng, sét gấp khúc, hạt dày hơn
+  const sg = makeVfx(scene, { quality: phone ? 'low' : 'high', max: phone ? 420 : 900 });
+  sg.resize(innerHeight);
   const api = {
+    sg,
     // tia lửa toé ra quanh điểm p
     sparks(p, color, n = 14, speed = 6, size = 0.28) {
+      sg.burst(p, { elem: color, count: Math.round(n * 0.8), speed: speed * 0.8, size: size * 1.2, life: 0.5 });
       n = phone ? Math.ceil(n * 0.6) : n;
       for (let i = 0; i < n; i++) {
         const a = Math.random() * Math.PI * 2, up = 0.3 + Math.random() * 0.9;
@@ -81,6 +87,7 @@ export function makeFx(scene, GLOW, { phone = false } = {}) {
     },
     // hạt bay lên chậm (lửa, phép, ánh sáng)
     rise(p, color, n = 10, r = 0.6, size = 0.4) {
+      sg.rise(p, { elem: color, count: n, radius: r, size: size * 0.8 });
       n = phone ? Math.ceil(n * 0.6) : n;
       for (let i = 0; i < n; i++) {
         V.set(p.x + (Math.random() - 0.5) * r * 2, p.y + Math.random() * 0.4, p.z + (Math.random() - 0.5) * r * 2);
@@ -89,22 +96,28 @@ export function makeFx(scene, GLOW, { phone = false } = {}) {
       }
     },
     // vệt chém cong
-    slash(p, color, { size = 2.6, spin = 1.4, rot = -0.6, dur = 0.28 } = {}) {
+    slash(p, color, { size = 2.6, spin = 1.4, rot = -0.6, dur = 0.28, yaw = null } = {}) {
+      if (yaw != null) sg.slash(p, yaw, { elem: color, radius: size * 0.6, life: dur });
+      sg.burst(p, { elem: color, count: 8, speed: 3, size: 0.26, life: 0.3, up: 0.5 });
       const o = take('arc'); o.position.copy(p); o.material.color.set(color);
       anim(o, dur, (k) => { o.material.opacity = 1 - k * k; o.material.rotation = rot + k * spin; o.scale.setScalar(size * (0.85 + k * 0.45)); });
     },
     // vòng sóng loang trên mặt đất
     ring(p, color, { size = 4, dur = 0.5, y = 0.08 } = {}) {
+      sg.ring({ x: p.x, y: 0, z: p.z }, { elem: color, radius: size * 0.55, life: dur * 1.4, rune: size >= 3 });
       const o = take('ring'); o.position.set(p.x, y, p.z); o.material.color.set(color);
       anim(o, dur, (k) => { o.material.opacity = 1 - k; o.scale.setScalar(0.4 + size * Math.sqrt(k)); });
     },
     // cột sáng từ trời xuống
     pillar(p, color, { h = 9, w = 1.2, dur = 0.55 } = {}) {
+      sg.pillar({ x: p.x, y: 0, z: p.z }, { elem: color, radius: w * 0.55, height: h, life: dur });
       const o = take('pillar'); o.position.set(p.x, 0, p.z); o.material.color.set(color);
       anim(o, dur, (k) => { o.material.opacity = (k < 0.2 ? k / 0.2 : 1 - (k - 0.2) / 0.8) * 0.9; o.scale.set(w * (1 - k * 0.6), h, w * (1 - k * 0.6)); });
     },
     // tia sét đánh xuống điểm p
     lightning(p, color, { h = 7, dur = 0.35 } = {}) {
+      sg.beam({ x: p.x + (Math.random() - 0.5), y: p.y + h, z: p.z }, p, { elem: color, width: 0.14, life: dur, zig: 0.9 });
+      sg.flash({ x: p.x, y: p.y + 0.4, z: p.z }, { elem: color, size: 2.2, life: 0.22 });
       const o = take('bolt'); o.position.set(p.x, p.y + h / 2, p.z); o.material.color.set(color);
       anim(o, dur, (k) => { o.material.opacity = k < 0.5 ? 1 : 2 - k * 2; o.scale.set(1.4 + Math.random() * 0.3, h, 1); o.material.rotation = (Math.random() - 0.5) * 0.15; });
     },
@@ -114,11 +127,12 @@ export function makeFx(scene, GLOW, { phone = false } = {}) {
       const A = a.clone(), B = b.clone(); let tr = 0;
       anim(o, dur, (k, dt) => {
         o.position.lerpVectors(A, B, k); o.position.y += Math.sin(k * Math.PI) * arc;
-        if (trail && (tr += dt) > 0.02) { tr = 0; particle(o.position, V.set(0, 0.4, 0), color, { life: 0.3, size: size * 0.6, grav: 0, drag: 0 }); }
-      }, onHit);
+        if (trail && (tr += dt) > 0.02) { tr = 0; particle(o.position, V.set(0, 0.4, 0), color, { life: 0.3, size: size * 0.6, grav: 0, drag: 0 }); sg.spark(o.position, { elem: color, size: size * 0.5 }); }
+      }, () => { sg.burst(B, { elem: color, count: 12, speed: 3.5, size: 0.32, life: 0.4 }); onHit?.(); });
     },
     // chữ cái bay quanh (tuyệt kỹ Đọc): hạt xoáy quanh điểm p
     swirl(p, color, n = 12, r = 1.2) {
+      sg.sigil({ x: p.x, y: 0, z: p.z }, { elem: color, radius: r * 1.2, life: 0.8 });
       for (let i = 0; i < (phone ? 8 : n); i++) {
         const a = (i / n) * Math.PI * 2;
         V.set(p.x + Math.cos(a) * r, p.y + (i % 3) * 0.3, p.z + Math.sin(a) * r);
@@ -127,6 +141,7 @@ export function makeFx(scene, GLOW, { phone = false } = {}) {
       }
     },
     update(dt) {
+      sg.update(dt);
       for (const q of parts) {
         if (q.t >= q.life) continue;
         q.t += dt;

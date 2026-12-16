@@ -498,6 +498,63 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Thưởng chỉ qua `onComplete` khi xong màn hoặc nộp bài: `award('spe')`, `bump('speak')`, vàng. Tiến độ `meta.speakPath` `{ done, passed, exams }`; thi thử đạt ghi `passed.mock`. Rời tab thì micro tắt (`stopSpeakMic`).
 - Kiểm thử: `tests/speak-path.mjs`, `tests/speak-path-play.mjs` (micro giả `window.__spTest`).
 
+### 4.64 🌌 Phong cách Starglade cho 3 thế giới game · Phase 1: Thảo Nguyên (v3.6.0)
+- Nguồn: Starglade (`starglade-astra`, cùng nhóm tác giả, xem `assets/LICENSES.md` mục Starglade). Chỉ giao diện game đổi; phần học vẫn Notion sáng.
+- **Cây cỏ, đá** (`tools/starglade/arbor.mjs` giải mã `art/arbor/district.bin.gz` bằng meshoptimizer): `assets/sg/nature.glb` (73 lưới: cỏ Sward, hoa Bellflower, dương xỉ Bracken, Hazel, lau sậy Reed, Veil, cây Ash/Fir/Larch/Rowan/Deepwillow, đá Gneiss/Prism/Scree/Shard), `assets/sg/city.glb` (44 công trình nhỏ, dùng ở Phase 2–3). Mỗi lưới cao 1 đơn vị, màu ở màu đỉnh, `_finish.y` là độ mềm thân cho gió. `js/sg/kit.js`: nạp gói, rải bằng InstancedMesh, lá rung theo gió, rạp quanh nhân vật, ẩn trong vùng đấu (`SG_UNIFORMS`). 1 m = 17 đơn vị Starglade (`SG_HEIGHT`).
+- **Thảo Nguyên**: rừng bao quanh (Ash, Fir, Larch, lác đác Rowan và lá đỏ thu), bụi hoa ven bìa làng, lau sậy quanh hồ, đá trên bậc thang, cỏ dày ở bìa. Nhà, rào, núi vẫn KayKit. Thiếu gói Starglade thì tự dùng cây KayKit như cũ.
+- **🧭 Lữ khách** (`js/sg/pilots.js`, `assets/sg/pilots/<id>.glb` + chân dung `.webp`): 8 nhân vật chibi 3D có xương, 4 hoạt ảnh (Idle, Walk, Run, Attack), viền nâu tím vỏ lộn ngược. Sola miễn phí; Kiri, Tavi 300 · Vela, Luma 450 · Tarn, Brin 600 · Orro 800 vàng. Chạm thẻ tên góc trên trái để chọn hoặc mở khoá. Vàng chỉ trừ khi bấm mua (dùng `spend('gold')` của app), không tự cộng. Dân làng: Ossa (Bác Ba), Eira (Cô Y Tá), Rook (Trọng Tài).
+- **3 mức chất lượng tự động** (`js/sg/quality.js`): đoán theo bộ nhớ/số nhân máy (Thấp/Vừa/Cao: mật độ cây cỏ, độ phân giải, bóng); trung bình < 30 khung/giây trong 3 giây thì hạ 1 mức (Thấp tắt bóng).
+- Gói `assets/sg/*` tải lười khi mở thế giới, lưu vào kho hình (`ASSET_CACHE`), không nạp sẵn lúc cài app. Thảo Nguyên dùng ≈ 4,3 MB cây cỏ + ≈ 1 MB mỗi nhân vật.
+- Dữ liệu mới: `meta.rpg.pilot` (đang dùng, mặc định `sola`), `meta.rpg.pilots` (đã mở khoá). Trường mới có mặc định, không cần migration.
+
+### 4.65 🌌 Thế giới 3D theo phong cách Starglade (v3.7.0)
+- **Nhân vật chính** là Lữ khách đang chọn (`meta.rpg.pilot`, chọn ở Thảo Nguyên), thay Hiệp sĩ KayKit; nhân vật trong Túi đồ cũng vậy. Cánh bậc 8 và hào quang bậc 5 giữ nguyên. Lữ khách cầm vũ khí riêng của mình (gắn liền vào lưới), nên trang bị vẫn tính chỉ số nhưng không hiện mô hình vũ khí KayKit; độ hiếm Hiếm trở lên hoặc từ +7 làm nhân vật toả sáng nhẹ, hạt sáng ở tay cầm vẫn bám theo xương tay (`hand()` dò xương kéo nhóm đỉnh dài nhất). Động tác cũ (chém, phép, ném, ăn mừng) dùng hoạt ảnh Attack; bị đánh nháy đỏ (`setTint`). Lỗi tải thì dùng Hiệp sĩ như cũ.
+- **Cây** 4 vùng đầu theo vùng: Làng, Đồng Cỏ: Ash xanh, Larch · Rừng Trúc Sương: Fir, Larch · Thành Cổ: Ash lá thu, gỗ đổ · Đền Bóng Tối: Ash tím, gỗ đổ, Deepwillow (`SgTrees` trong `js/w3d/scenery.js`). Gió dùng chung đồng hồ `SG_UNIFORMS`. Map 5–10, NPC, quái giữ nguyên (Phase 31B tiếp).
+
+### 4.66 🏰 Thủ Thành 3D theo phong cách Starglade (v3.8.0)
+- `assets/sg/court.glb` (2,2 MB, nén gzip 1,1 MB): Pylon, Relay, Core của phe Tide (xanh) và Ember (đỏ), lấy dáng nguyên vẹn từ `art/arcana/court.arc.gz` bằng `tools/starglade/arcana.mjs` (lượng tử hoá `KHR_mesh_quantization`, ảnh màu enamel webp gốc). Mỗi lưới cao 1 đơn vị.
+- Thành chính là Lõi Tide cao 3,4 m (ẩn tinh thể cũ), hai Trụ Ember 2,3 m canh Cổng Quái. Tháp Cung = Tide Pylon, Tháp Băng = Tide Relay, Tháp Pháo = Ember Pylon; người canh là Lữ khách (Tavi, Vela, Brin) đứng trước tháp, quay theo quái. Đạn, chỉ số, giá không đổi. Thiếu tệp thì dùng mô hình cũ (`td_citadel`, `td_base_*`, KayKit).
+- Quái vẫn là bộ xương KayKit (lính Legion của Starglade để Phase sau).
+
+### 4.67 🦊 Linh thú Starglade ở Thảo Nguyên (v3.9.0)
+- `assets/sg/spirits/{fox,shell,crown}.glb` (0,8–1,4 MB, nén gzip 0,2–0,37 MB): ba linh thú có xương + 4 hoạt ảnh (Idle, Walk, Attack, Hit), giải mã từ `art/wildlife/spirits.wld.gz` (WLD1) bằng `tools/starglade/wildlife.mjs`. Vị trí giữ số nguyên int16 gốc, pháp tuyến int8 (`KHR_mesh_quantization`); bỏ ảnh vân bút.
+- `js/sg/spirits.js`: `makeSpirit(id, {height, fallback})` trả ngay đối tượng, lưới hiện khi tải xong; lỗi tải thì giữ mô hình cũ.
+- Linh Thú đồng hành từ cấp 3 mang dáng theo hệ, **giữ nguyên loài, chỉ số, dữ liệu**: Hỏa, Thủy, Quang → Hồ Linh Lam (Fox) · Thảo, Thổ → Quy Hoa Thạch (Shell) · Lôi, Ám → Sư Vương Tử Tinh (Crown). Trứng (dưới cấp 3) giữ dáng cũ.
+- Ba Linh Thú dạo quanh quảng trường là Fox, Shell, Crown.
+
+### 4.68 ✨ Hiệu ứng chiêu thức Starglade + Thủ Thành có rừng (v3.10.0)
+- `js/sg/vfx.js` (dùng chung 3 thế giới): `makeVfx(scene, {quality})` gồm hạt sáng (một Points, tối đa 900 hạt, máy yếu 45%), `burst`, `rise`, `spark`, `ring` (có phù văn), `sigil`, `pillar`, `beam` (sét gấp khúc), `spikes`, `slash`, `flash`, `explode`, `shield`, `bolt`, `aura`; màu theo hệ `ELEM_FX`. Tự huỷ khi hết giờ, `dispose()` khi rời màn.
+- Thủ Thành: tháp bắn có chớp sáng ở đầu tháp, phù chú dưới chân (cấp 2+), đạn để vệt hạt; trúng đòn nổ hạt theo hệ; Tháp Băng gai băng, Tháp Pháo nổ lớn có cột lửa; tháp cấp 3/Overcharge toả hạt liên tục; Chiêu cuối là sét gấp khúc từ trời + cột sáng; quái chết tan thành hạt, boss chết có cột sáng.
+- Kỹ năng quái (mới): Pháp sư dựng khiên bóng tối cho quái quanh 2,6 m (giảm 40% sát thương trong 2,6 s, mỗi 5,5 s) · Sát thủ lướt 1,6 m mỗi 4,2 s · Chiến binh hồi 20% máu một lần khi dưới 40% · Boss: dậm đất mỗi 6,5 s làm choáng tháp gần nhất 1,8 s; dưới 50% máu gọi 2 lính; dưới 30% cuồng nộ (nhanh hơn 35%).
+- Bối cảnh: rừng Starglade theo chủ đề bản đồ (meadow, canyon, mist, frost), bụi thấp phía gần camera, hoa cỏ trong sân, đá; đèn Tide dọc đường, đèn Ember gần Cổng Quái; đạo cụ KayKit (nhà, cối xay, giếng, tháp, chùa…) đổi sang công trình Starglade (GlassCourt, Hothouse, Horologe, Seasons, Needle…), núi đồi giữ nguyên. Bảng câu hỏi nền rừng xanh có hoạ tiết lá.
+
+### 4.69 🏙️ Thế giới 3D: làng Starglade, NPC Lữ khách, chiêu thức mới (v3.11.0)
+- Làng: nhà trưởng làng = mái vòm GlassCourt, nhà buôn = Hothouse, tháp canh = Needle, nhà dân = Tenement, Hearth, GlassCourt, Hothouse; giếng = quả cầu Seasons; 4 đèn Tide ở góc sân; vườn kính SummerGarden, đàn ống ReedOrgan ngoài tường (va chạm tròn theo bề ngang thật). Đèn dọc đường lên bắc đổi theo vùng (Tide → Watch → Ember), cổng vòm Waygate đầu Rừng Trúc Sương. Thiếu tệp thì dùng nhà KayKit.
+- NPC (trưởng làng, thương nhân, thợ rèn, lính gác, Cô Lan, Bác Tư, Nhạc công, Thợ săn) là Lữ khách Starglade (`makePilotNow`, tránh trùng Lữ khách người học); thợ rèn dùng động tác Work.
+- Chiêu thức: `js/w3d/fx.js` chồng lớp `js/sg/vfx.js` lên mọi hiệu ứng cũ (vết chém theo hướng nhìn, vòng phù văn, cột sáng, sét gấp khúc, vệt hạt đạn phép, phù chú khi xoáy chữ). Phản công của quái có vết chém; boss có phù chú dưới chân, sóng phù văn, tia sét vào người chơi, cuồng nộ có hào quang đỏ và cột lửa. Sát thương không đổi.
+
+### 4.70 🌾 Thảo Nguyên: công trình Starglade, chiêu Linh Thú (v3.12.0)
+- Trạm Linh Thú = mái vòm GlassCourt; Nhà của bạn, chuồng heo = Hothouse; Thư viện = Tenement; Nhà nghỉ = GlassCourt; kho nông trại = Hearth; cối xay bìa làng = Horologe; giếng = Seasons; tháp Rừng Sương Mù = Needle; cờ Cổng PvP = đèn Ember; 6 đèn Tide quanh quảng trường, 2 đèn treo Watch phía bắc. Nhà có nội thất giữ nguyên toạ độ nên cửa vào vẫn đúng. Thiếu tệp thì dùng KayKit.
+- Trận Linh Thú (`pet-world-arena.js`) chồng lớp `js/sg/vfx.js`: phù chú dưới chân đối thủ khi gặp, vòng phù văn dưới chân Linh Thú; mỗi đòn có vòng khởi chiêu, vệt hạt đạn phép và chiêu theo hệ (Hoả nổ lửa, Thuỷ gai băng + vòng phù văn, Mộc vòng phù văn + lá bay, Lôi sét gấp khúc, Quang cột sáng + phù chú). Linh thú Starglade (Lv ≥ 3) chơi động tác Attack khi ra đòn, Hit khi trúng đòn. Sát thương không đổi.
+
+### 4.71 🤖 Thủ Thành: quái là Quân đoàn Starglade (v3.13.0)
+- `js/sg/legion.js` giải mã gói `assets/sg/legion/company.lgr.gz` (Starglade, 539 KB): 4 loại lính (melee Crest, caster Vesper, siege Daybreak, guardian Citadel) × 2 phe (Tide lam, Ember đỏ). Hoạt ảnh chạy trên GPU (texture tư thế HalfFloat 1024×448), mỗi loại × phe là 1 InstancedMesh; men tráng phát sáng, nháy khi trúng đòn, sáng khi ra đòn, ngã rồi lún xuống đất khi chết.
+- Mỗi lính gắn qua 1 `Object3D` (`u.obj`) đặt trong nhóm của quái; hệ thống đọc ma trận thế giới mỗi khung nên đường đi, hướng quay giữ nguyên. Tốc độ quyết định đứng, đi, chạy.
+- Thủ Thành, phe Ember: Lính xương → melee, Sát thủ → caster, Chiến binh → siege, Pháp sư → caster phát sáng, Boss → guardian cao 2,9. Pháp sư dựng khiên và boss dậm đất có động tác ra đòn. Chỉ số, kỹ năng, phần thưởng giữ nguyên. Gói lỗi thì dùng xương KayKit.
+- Thế giới 3D giữ quái cũ vì mỗi loài có tên, ngoại hình riêng (Slime, Cua Đá, Lính Xương…).
+
+### 4.72 ⛰️ Thế giới 3D: cao nguyên sinh tự động, sông suối, bậc thang, thời tiết (v3.14.0)
+- `js/w3d/terrain.js` `makeHighlands(seed, area)`: hai cao nguyên Đông, Tây dọc đường chính (|x| 18–46, z −111…8), sinh theo `rpg.worldSeed` (trường mới, tạo một lần, không đụng dữ liệu cũ). Mỗi bên 3 đỉnh núi có tên (đỉnh bằng, quả cầu bốn mùa, đèn), sông uốn khúc khoét lòng, suối từ sườn mỗi đỉnh chảy xuống sông, bậc thang đá có đèn treo từ mép đường lên tận đỉnh (cầu chỗ vượt sông), 2 bãi đá kê chân mỗi sông.
+- Đi lại: `heightAt` theo địa hình, `canStep` chặn lội sông sâu và leo vách dốc quá 1,05 (trên bậc thang luôn đi được); máy quay, bóng nhân vật, quái, NPC theo độ cao. Màu đất: cỏ → đá theo độ cao, tuyết trên 10,2 m, cát ven sông.
+- Cây, đá Starglade rải theo nhiễu trên sườn; mỗi vùng thêm 2 chỗ quái mỗi bên cao nguyên (cùng loài, cùng cấp của vùng). Ô vùng hiện "Vùng · Cao nguyên Đông/Tây" hoặc "⛰️ Tên đỉnh".
+- `js/sg/weather.js` `makeWeather`: nắng, nhiều mây, mưa, giông (chớp, sấm), tuyết, sương mù, gió lá; đổi dần mỗi 70–140 giây theo thiên hướng vùng (Rừng Sương hay sương, Đền Bóng Tối hay giông, đỉnh núi gió và tuyết, Vịnh Băng tuyết, Sa Mạc nắng). Nhân hệ số lên sương và ánh sáng gốc của cảnh, trong hang tắt. Biểu tượng thời tiết ở ô vùng, đổi thời tiết báo trong nhật ký. Chỉ là hình ảnh.
+
+### 4.73 🪜 Thảo Nguyên: mở rộng phía Bắc lên cao nguyên, thời tiết (v3.15.0)
+- `pet-world-terrain.js`: lối Bắc (x −42…42) mở tới z −116. Ba cột cầu thang đá (x 0, ±22) qua 4 tầng vách đất (`TERRACE_STAIRS`, mỗi đoạn 3,36 m, cao 2,2 m); vách đất chỉ qua bằng cầu thang (`canWalk`). Trên tầng cao nhất (8,8 m) là cao nguyên sinh tự động `northHighlands(seed)` (dùng `makeHighlands` của Thế giới 3D, trục xoay u = −z, v = x): 3 đỉnh có tên, sông chảy ngang có bãi đá kê chân, suối, bậc thang đá có đèn lên đỉnh. `walkHeight` cho nhân vật, Linh Thú đồng hành, máy quay, nắng theo độ cao.
+- Hạt giống riêng: meta `meadowSeed` (khoá mới, tạo một lần). Đồi núi KayKit, cây, đá trang trí cũ ở lối Bắc được bỏ để không chắn đường; cây, đá Starglade trồng lại trên mặt bậc và cao nguyên.
+- Thanh trên cùng có ô thời tiết; thời tiết dùng `js/sg/weather.js` (cao nguyên hay sương, đỉnh núi gió, tuyết); trong nhà và trong trận tắt. Biển ngữ cảnh: "🪜 Bậc vách đất", "⛰️ Cao nguyên phía Bắc", "⛰️ Tên đỉnh".
+- Không thêm bãi cỏ đụng độ mới (giữ cân bằng trận).
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |
@@ -513,7 +570,7 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 | `wbuild` | nháp Viết từng bước theo đề: `{ id: { step, parts[] } }`, xoá khi nộp |
 | `spkpack` | chủ đề Gói Nói đã nói đủ thời gian: `{ id: { sec, date } }` |
 | `weekPlan`, `reports` | kế hoạch tuần từ Claude (`week`, `weekEnd`, `focus[]`, `quests[]`) và lịch sử báo cáo tuần (tối đa 26 tuần) |
-| `rpg` | tiến độ phiêu lưu, đọc/ghi qua `js/rpg-store.js` (giữ nguyên các trường cũ của Thế giới 2D: `zone`, `heroCls`, `orbs`, `pets`, `seen`, `activePet`, `npcQuests`, `chests`, `defeated`; từ v1.37 thêm `story`, `dragonDay`) |
+| `rpg` | tiến độ phiêu lưu, đọc/ghi qua `js/rpg-store.js` (giữ nguyên các trường cũ của Thế giới 2D: `zone`, `heroCls`, `orbs`, `pets`, `seen`, `activePet`, `npcQuests`, `chests`, `defeated`; từ v1.37 thêm `story`, `dragonDay`; từ v3.6 thêm `pilot`, `pilots`) |
 | `log` | theo ngày: reviews, games, grammar, linked, listening, reading, pron, ipa, speak, words, tfbest, boss, bossPerfect, mock, allq, frozen |
 | `hero` | name, hair, xp{kỹ năng}, base{kỹ năng} |
 | `wallet`, `inv`, `owned`, `equip`, `boost` | vàng/kim cương, vật phẩm, đồ đã mua, đồ đang dùng, hạn x2 EXP |
