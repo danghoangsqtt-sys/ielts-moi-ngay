@@ -2,6 +2,13 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.16.1 · 2026-12-16
+
+- 🔇 Sửa: bài nghe không còn đọc tiếp sau khi rời trận, trả lời xong hoặc trận kết thúc (Thế giới 3D, Thảo Nguyên, Đấu PvP).
+- 🎮 Cài đặt Thế giới 3D: "Kiểu chơi" lên đầu, đổi tên "📚 Học 4 kỹ năng" / "🎮 Chơi giải trí", các nút xuống dòng trên màn hình hẹp (trước đây nút Giải trí bị đẩy ra ngoài).
+- ⚔️ Nút Đánh mới: to hơn, biểu tượng hai thanh kiếm vẽ SVG, vòng sáng nhấp nháy; đổi màu xanh khi là nút Nói / Chơi.
+- `ielts-v187`.
+
 ## 3.16.0 · 2026-12-16
 
 - 🐾 **Linh Thú 3D đúng loài**: 20 loài có dáng 3D riêng khớp tranh (gà sét vẫn là gà sét trong Thảo Nguyên). Linh Thú hoang trong trận cũng là 3D.

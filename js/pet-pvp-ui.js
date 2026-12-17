@@ -12,6 +12,7 @@ import {
   createPvpSession, renderQrDataUrl, roomJoinUrl, readJoinCodeFromHash,
 } from './pet-pvp-net.js';
 import { setDictLocked } from './dict.js';
+import { stopSpeech } from './speech.js';
 import { deckExtras, markDeck } from './game-quiz.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -44,6 +45,7 @@ export async function openPetPvpArena(ctx) {
 
   const cleanup = () => {
     closed = true;
+    stopSpeech();
     setDictLocked(false);
     clearInterval(roundTimer);
     clearTimeout(aiTimer);
