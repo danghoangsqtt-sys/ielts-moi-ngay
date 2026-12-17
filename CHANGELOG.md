@@ -2,6 +2,12 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.19.0 · 2026-12-17
+
+- 🎮 Chơi giải trí (Thế giới 3D): bỏ thanh chiêu và ⚡ Năng lượng trong trận để người học tập trung vào câu hỏi. Mỗi câu trả lời đúng tự tung một chiêu ngẫu nhiên (Q, W hoặc E) của Lữ khách, kèm hiệu ứng và tác dụng (làm chậm, khiên, lướt né, hồi máu); đủ ◆◆◆ thì câu đúng tiếp theo tung chiêu R.
+- Sát thương vẫn tính theo câu trả lời đúng như chế độ học 4 kỹ năng; thưởng không đổi.
+- `ielts-v190`.
+
 ## 3.18.0 · 2026-12-17
 
 - 🎴 Icon chiêu thật của Starglade: 4 nút kỹ năng (Chơi giải trí) và thanh chiêu trong trận dùng icon Q W E R cắt từ `art/start/moves.webp` và `flight.webp` của Starglade (`assets/sg/skills/<id>.webp`).

@@ -1,6 +1,6 @@
 // v3.17.0: Bộ chiêu Q/W/E/R của Lữ khách Starglade cho chế độ "Chơi giải trí" của Thế giới 3D.
 // Tên và kiểu chiêu lấy từ bộ Lữ khách của Starglade (tác giả kevintngo, cùng nhóm tác giả với app).
-// Chiêu tốn ⚡ Năng lượng, mà Năng lượng chỉ có khi trả lời đúng câu từ vựng: không có nút tự cộng điểm.
+// v3.19.0: mỗi câu trả lời đúng tự tung một chiêu ngẫu nhiên (Q/W/E), đủ ◆ thì tung R. Không có nút bấm chiêu, không tự cộng điểm.
 //
 // kind:
 //   bolt   gây sát thương, quái chậm lại (đòn phản công kế tiếp yếu 40%)
@@ -13,10 +13,6 @@
 //   leap   (R) nhảy bổ xuống, sát thương mạnh, quái choáng
 //   bloom  (R) hồi 35% máu và đánh vào quái
 
-export const EN_MAX = 5;     // Năng lượng tối đa
-export const ULT_NEED = 4;   // số câu đúng trong trận để mở chiêu R
-
-// cost: Năng lượng, cd: giây hồi chiêu (R không tốn Năng lượng mà cần ULT_NEED câu đúng)
 const K = (key, name, en, em, kind, cost, cd, desc) => ({ key, name, en, em, kind, cost, cd, desc });
 
 // Bộ chiêu thật của từng Lữ khách trong Starglade (formation.js), icon cắt từ art/start/moves.webp
@@ -76,7 +72,3 @@ export const PILOT_KITS = {
 export const skillIconStyle = (pilot, i) => `background-image:url(./assets/sg/skills/${PILOT_KITS[pilot] ? pilot : 'sola'}.webp);background-position:${i * 100 / 3}% 0;background-size:400% 100%`;
 
 export const kitOf = (pilot) => { const id = PILOT_KITS[pilot] ? pilot : 'sola'; return { id, name: id[0].toUpperCase() + id.slice(1), ...PILOT_KITS[id] }; };
-
-// Hệ số sát thương so với một đòn đánh thường (vẫn bị giới hạn % máu quái mỗi đòn)
-export const SKILL_DMG = { bolt: 0.7, zone: 0.55, heal: 0, shield: 0.3, vault: 0.4, beam: 2.2, circle: 2, leap: 2, bloom: 1.5 };
-export const SKILL_CAP = { bolt: 0.28, zone: 0.22, heal: 0, shield: 0.15, vault: 0.18, beam: 0.5, circle: 0.45, leap: 0.45, bloom: 0.35 };

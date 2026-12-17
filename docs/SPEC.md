@@ -577,6 +577,10 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - `PILOTS[].tier` (chỉ số `TIERS`) thay `price`; `pilotOpen(p, rankTier, meta.rpg.pilots)`: đủ bậc hoặc đã mua ở bản cũ. Không đổi cấu trúc dữ liệu.
 - Thế giới 3D: menu `pilot` (từ Cài đặt), chọn xong lưu `meta.rpg.pilot` rồi `host.reopen()` tải lại thế giới.
 
+### 4.78 Chơi giải trí: câu đúng tự tung chiêu (v3.19.0)
+- Thay mục 4.76 phần thanh chiêu: trận không hiện nút chiêu, không có Năng lượng/hồi chiêu. `answer()` đúng → `skillFx(chiêu)`: ngẫu nhiên Q/W/E, hoặc R khi `b.sp >= SKILL_MAX` (◆ như chế độ thường). Sát thương = đòn đánh thường (R nhân `SKILL_MUL`), chiêu chỉ thêm hiệu ứng và tác dụng phụ (`weak`, `shield`, `dodgeNext`, `critNext`, `stun`, hồi máu).
+- Ngoài bản đồ vẫn hiện icon Q W E R của Lữ khách (chạm để xem chiêu).
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |
