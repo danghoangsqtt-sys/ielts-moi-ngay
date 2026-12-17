@@ -15,10 +15,10 @@
     "docs/brainstorm/session-2026-12-15-matching-info-ladder.md",
     "docs/brainstorm/session-2026-12-15-reading-path.md"
   ],
-  "current_phase": "33",
+  "current_phase": "audit-3.22.1",
   "current_task": "done",
-  "status": "phase_33_done",
-  "next_action": "v3.5.0 da len main 08bc080 (Vercel). Con ton 25B, 25C, 26C.",
+  "status": "v3.22.1_audit_fixed",
+  "next_action": "v3.22.1 (ielts-v194) da sua xong hoc thuat + bo cuc da thiet bi + so tay/tu dien. Hoi nguoi hoc truoc khi day main.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",
@@ -36,8 +36,8 @@
     "daily_hours",
     "exam_date"
   ],
-  "updated_at": "2026-12-16",
-  "app_version": "3.5.0",
-  "sw_version": "ielts-v175",
-  "main_commit": "08bc080 (v3.5.0)"
+  "updated_at": "2026-12-17",
+  "app_version": "3.22.1",
+  "sw_version": "ielts-v194",
+  "main_commit": "d31fc4e (v3.22.0, local v3.22.1)"
 }

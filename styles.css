@@ -562,7 +562,7 @@ mark.w{background:var(--yellow-bg);color:inherit;border-radius:3px;padding:0 2px
 @media (min-width:600px) and (orientation:portrait) and (max-width:839px){
   main{max-width:780px;padding:0 24px calc(96px + var(--safe-b))}
 }
-@media (min-width:840px) and (orientation:landscape){
+@media (min-width:840px){
   /* Chừa chỗ cho thanh điều hướng dọc bên trái + nền canvas ấm kiểu Notion */
   body{padding-left:84px;background:var(--bg-2)}
   .top{background:rgba(247,247,245,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -603,7 +603,7 @@ mark.w{background:var(--yellow-bg);color:inherit;border-radius:3px;padding:0 2px
   .btn:hover:not(:disabled),.tabs button:hover,.link-row:hover,.qrow:hover,.topic:hover,.sprint-qcard:hover{background:var(--hover)}
   .btn.primary:hover:not(:disabled){background:var(--blue);filter:brightness(.94)}
 }
-@media (min-width:1160px) and (orientation:landscape){
+@media (min-width:1160px){
   .topicgrid{grid-template-columns:repeat(4,1fr)}
 }
 /* Máy tính màn hình rộng (Desktop ≥ 1240px): Sidebar 212px kiểu Notion + Tiện ích nhanh ở đáy */
@@ -744,7 +744,7 @@ body.zen main{padding-top:8px;padding-bottom:32px}
 .vc-mask{background:var(--blue-bg);color:var(--blue-tx);font-weight:700;padding:0 6px;border-radius:4px;letter-spacing:1px}
 .vc-cols{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
 .vc-colrow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.vc-colp{border:0;background:var(--purple-bg);color:var(--purple-tx);font-weight:600;font-size:.84rem;padding:3px 9px;border-radius:6px;cursor:pointer}
+.vc-colp{border:0;background:var(--purple-bg);color:var(--purple-tx);font-weight:600;font-size:.84rem;padding:5px 10px;min-height:32px;display:inline-flex;align-items:center;border-radius:6px;cursor:pointer}
 .vc-chipline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
 .vc-clab{font-size:.78rem;font-weight:600;color:var(--muted)}
 .vc-wchip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 10px;font-size:.82rem;cursor:pointer;font-weight:500}
@@ -831,7 +831,7 @@ body.zen main{padding-top:8px;padding-bottom:32px}
 .sprint-banner b{display:block;font-size:1rem}.sprint-banner .small{opacity:.93}
 .sprint-banner .cb-em{font-size:2rem;line-height:1}.sprint-banner .cb-go{font-size:1.5rem;opacity:.85}
 .sprint-units{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:16px}
-@media (min-width:840px) and (orientation:landscape){.sprint-units{grid-template-columns:1fr 1fr;gap:16px}}
+@media (min-width:840px){.sprint-units{grid-template-columns:1fr 1fr;gap:16px}}
 .sprint-unit{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
 .sprint-uhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .sprint-uem{width:42px;height:42px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line);display:grid;place-items:center;font-size:1.45rem;flex:none}
@@ -857,7 +857,7 @@ body.zen main{padding-top:8px;padding-bottom:32px}
 
 /* === Lộ trình Viết từ gốc 4 Tầng (v1.56.0 · js/write-ladder.js) === */
 .wl-tiers{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:14px}
-@media (min-width:840px) and (orientation:landscape){.wl-tiers{grid-template-columns:1fr 1fr;gap:16px}}
+@media (min-width:840px){.wl-tiers{grid-template-columns:1fr 1fr;gap:16px}}
 .wl-peel-grid{display:flex;flex-direction:column;gap:10px}
 .wl-pbox{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg-2)}
 .wl-preview{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--blue-bg);border:1px solid color-mix(in srgb,var(--blue) 28%,transparent)}
@@ -872,12 +872,12 @@ body.zen main{padding-top:8px;padding-bottom:32px}
 
 /* === Phòng Lab Khẩu hình 3D 44 âm IPA (v1.59.0 · js/ipa3d.js) === */
 .ipa3d-layout{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
-@media (min-width:840px) and (orientation:landscape){
+@media (min-width:840px){
   .ipa3d-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px}
   .ipa3d-left{position:sticky;top:58px}
 }
 .ipa3d-stage{position:relative;width:100%;height:280px;border-radius:14px;overflow:hidden;border:1px solid var(--line-2);background:#f6f7fb;touch-action:none}
-@media (min-width:840px) and (orientation:landscape){.ipa3d-stage{height:340px}}
+@media (min-width:840px){.ipa3d-stage{height:340px}}
 .ipa3d-stage canvas{display:block;width:100%!important;height:100%!important}
 .ipa3d-stage canvas:active{cursor:grabbing}
 .ipa3d-badges{position:absolute;top:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
@@ -3592,7 +3592,7 @@ details.wf-sec>summary{cursor:pointer;list-style:none}
 .nb-res{flex:1}
 .nb-r{cursor:pointer}
 .nb-pick-bg{position:fixed;inset:0;z-index:90;background:rgba(15,15,15,.35);display:flex;align-items:flex-end;justify-content:center}
-.nb-pick{width:100%;max-width:460px;background:var(--bg);border-radius:14px 14px 0 0;padding:14px 14px calc(14px + var(--safe-b));display:flex;flex-direction:column;gap:10px;max-height:80vh;overflow-y:auto}
+.nb-pick{width:100%;max-width:460px;background:var(--bg);border-radius:14px 14px 0 0;padding:14px 14px calc(14px + var(--safe-b));display:flex;flex-direction:column;gap:10px;max-height:80vh;max-height:80dvh;overflow-y:auto}
 .nb-pick-list{display:flex;flex-direction:column;gap:4px}
 .nb-pick-it{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-size:.95rem;cursor:pointer;text-align:left}
 .nb-pick-it.cur{opacity:.55}
@@ -3643,3 +3643,15 @@ details.wf-sec>summary{cursor:pointer;list-style:none}
 .ex-all{margin:0 0 0 auto;flex:none;min-height:28px;padding:2px 8px;font-size:.78rem}
 .ex-help{margin:0 2px 8px}
 .nb-bar{bottom:calc(66px + var(--safe-b))} /* nằm trên thanh tab cố định (~58px) */
+/* v3.22.1: màn rộng .list là lưới; danh sách kết quả và thư mục không kéo giãn mục ra giữa */
+.nb-res,.nb-list{align-content:start}
+.nb-res{flex:none}
+.nb-bar #nbN,.nb-bar #exN,.nb-bar #nbSN{font-size:.82rem;line-height:1.25}
+@media (min-width:840px){
+  .nb-bar{bottom:16px}
+  .ex-ladder{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ex-themes{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1160px){
+  .ex-themes{grid-template-columns:repeat(4,minmax(0,1fr))}
+}

@@ -1029,7 +1029,7 @@ function bindWritingTab(el, unit, wri, prog, ctx) {
   el.querySelector('#b45Analyze').onclick = () => {
     const text = ta.value.trim();
     if (wordsOf(text).length < 15) { toast('Hãy viết ít nhất 15 từ để phân tích nhé!'); return; }
-    repEl.innerHTML = qualityReportHTML(text, { mode: 'essay', minWords: wri.minWords || 150 });
+    repEl.innerHTML = qualityReportHTML(text, { mode: 'essay', minWords: wri.minWords || 150, task: wri.task });
   };
   el.querySelector('#b45Gemini').onclick = () => {
     const text = ta.value.trim();

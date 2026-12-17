@@ -19,12 +19,15 @@ Web app tĩnh (HTML + JS, không cần máy chủ, không cần build). Dữ li�
 
 Tác giả: **Lê Bá Đăng Hoàng · DHsystem** (0343019101). Trang học tập phục vụ cộng đồng và giải trí. Bản quyền trí tuệ và ý tưởng thuộc về tác giả, xem [LICENSE](LICENSE).
 
-## Bản hiện tại (3.5.0): lộ trình kỹ năng "từ gốc" cho người mới bắt đầu
+## Bản hiện tại (3.22.1): lộ trình kỹ năng "từ gốc", Sổ tay & Cách nói hàng ngày, chuẩn học thuật & đa thiết bị
+- **🔬 Kiểm toán & chuẩn hoá học thuật + đa thiết bị (v3.22.1)**: tách rõ tiêu chí **TA (Task 1)** và **TR (Task 2)** kèm bộ phân tích cục bộ phát hiện thiếu Overview / ý kiến cá nhân trong Task 1; sửa số liệu mẫu Task 1; mở rộng bài mẫu Speaking Part 2 đạt chuẩn 1,5–2 phút (~180–200 từ); sửa vỡ thanh điều hướng trên tablet/desktop xoay dọc (`1024×1366`, `1280×1600`) và tối ưu Sổ tay/Từ điển.
+- **🗣️ Cách nói hàng ngày & 📒 Sổ tay từ vựng (v3.21–3.22)**: 54 ý / 216 cách nói theo 4 bậc văn phong (slang → formal) tự xen vào ôn hằng ngày; tự thêm từ vựng/collocation, chia thư mục Sổ tay, 🎯 ưu tiên ôn.
+- **🌌 Thế giới 3D · Thảo Nguyên · Thủ Thành phong cách Starglade (v3.6–3.20)**: 8 Lữ khách mở theo bậc IELTS, 20 loài Linh Thú 3D + 30 loài hoang, thời tiết/địa hình cao nguyên, Chơi giải trí đánh trực tiếp trên bản đồ.
 - **📖 Đọc từ gốc (v2.3–3.0)**: 8 chặng theo dạng câu hỏi IELTS Reading (Gap Filling → Headings → Features → T/F/NG → Matching Information → Multiple Choice → các dạng còn lại → thi thử), có tra từ chạm-là-hiện ngay trong bài đọc.
-- **🎧 Nghe từ gốc (v3.1)**: đủ 7 chặng Listening theo dạng câu hỏi: Số & đánh vần, Form, Multiple Choice, Matching, Map, Note Completion và 🎓 Thi thử 3 đề × 4 phần (v3.1–3.4); máy đọc hội thoại 2 giọng.
+- **🎧 Nghe từ gốc (v3.1–3.4)**: đủ 7 chặng Listening theo dạng câu hỏi: Số & đánh vần, Form, Multiple Choice, Matching, Map, Note Completion và 🎓 Thi thử 3 đề × 4 phần; máy đọc hội thoại 2 giọng.
 - **🗣️ Nói từ gốc (v3.5)**: 7 chặng Speaking: nói theo cụm từ, trả lời ngắn Part 1, mở rộng câu trả lời, Part 1 theo chủ đề, Part 2 thẻ đề, Part 3 thảo luận và 🎓 Thi thử; máy nhận giọng nói cho biết nghe ra từ nào, máy không hỗ trợ thì ghi âm.
 - **✍️ Viết từng bậc (v3.2)**: Task 1 15 chặng đủ 7 dạng biểu đồ (đường, cột, tròn, bảng, kết hợp, quy trình, bản đồ); Task 2 9 chặng đủ 5 dạng đề (Opinion, Discussion, Lợi/hại, Vấn đề/giải pháp, Đề 2 câu hỏi).
-- **v3.2.1**: sửa Practice Test Band 4–5, thanh cộng đồng chỉ hiện số thật, siết API máy chủ. Kiểm thử: `npm run test:all` (không cần trình duyệt), `npm run test:play` (Chrome, cần `python -m http.server 8080`).
+- **Kiểm thử**: `npm run test:all` (không cần trình duyệt), `npm run test:play` (Chrome, cần `python -m http.server 8080`).
 
 ## Bản 1.65.0: Từ điển Anh ↔ Việt (16.250+ mục & Tra mạng tự động), Hub Cài đặt 6 nhóm, Hình nền Từ vựng 6 bước & Pomodoro Lofi
 - **Từ điển & Tra cứu Từ vựng thông minh (v1.65.0)**: Nút `🔍` trên thanh trên cùng (`Ctrl+K`) và đầu tab Kho bài; tra 2 chiều Anh↔Việt tức thì từ **16.250 mục offline** kết hợp **tự động tra trên mạng miễn phí (không cần API key)** cho mọi từ/cụm từ/thành ngữ; thẻ sổ tay tô vàng từ khóa, ví dụ song ngữ tô xanh, nghe Neural HD & lưu 1 chạm vào Kho ôn SRS.
