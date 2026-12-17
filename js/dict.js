@@ -300,6 +300,8 @@ export async function saveEntryToDeck(item, lesson = 'Từ điển đã lưu') {
 }
 
 export const posLabelVi = posBadgeLabel;
+/** v3.21.0: tìm trong kho từ điển offline (Anh hoặc Việt), cho Sổ tay từ vựng. */
+export async function searchDict(q, n = 20) { return searchPool(q, 'auto', await loadOfflineDict()).slice(0, n); }
 
 let dictLocked = false;
 let dictLockReason = '';

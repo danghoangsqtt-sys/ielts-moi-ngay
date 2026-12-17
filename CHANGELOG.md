@@ -2,6 +2,22 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.21.0 · 2026-12-17
+
+- ✍️ Tự thêm từ vựng và collocation: form "Thêm từ của tôi" ở Kho bài (nút ＋ Thêm từ vựng/collocation của tôi, nút ＋ Từ ở mỗi bài, nút ✏️ Sửa thẻ ở mỗi từ).
+  - Có: từ hoặc cụm từ, nghĩa tiếng Việt, từ loại (n, v, adj…; collocation có dạng cụm adj + n, v + n…), IPA, trình độ A1–C2, văn phong, 2 câu ví dụ kèm nghĩa.
+  - Thông tin kèm theo: collocation đi kèm, đồng nghĩa, trái nghĩa, họ từ, cách dùng, dùng trong IELTS, lỗi hay gặp, ghi chú riêng.
+  - Nút 🔍 Điền từ điển điền sẵn nghĩa, IPA, từ loại, trình độ, ví dụ (không ghi đè ô đã gõ). Báo khi từ đã có trong kho thẻ.
+  - Thẻ mới vào hàng ôn như thẻ khác. Sửa thẻ (kể cả đổi chữ) giữ nguyên tiến độ ôn.
+- 📒 Sổ tay từ vựng (Kho bài → Sổ tay từ vựng):
+  - Tạo, đổi tên, chọn biểu tượng, xoá thư mục (xoá thì từ về thư mục Chung).
+  - Thêm từ bằng ba nguồn: ✍️ tự nhập, 📚 kho hệ thống (thẻ đã có trong app), 🔍 từ điển (16.000+ từ offline, không có thì tra mạng). Chọn nhiều từ một lần.
+  - Chuyển từ giữa các thư mục (từng từ hoặc chọn nhiều), bỏ khỏi sổ (thẻ vẫn còn, giữ tiến độ). Nút 📒 Lưu vào sổ tay ở mỗi từ trong Kho bài.
+  - Học riêng một thư mục: Học thẻ, Bài tập, Nghe viết.
+  - 🎯 Ưu tiên ôn: đánh dấu từng từ, nhiều từ hoặc cả thư mục; phần Ôn tập cho các từ này lên đầu (thẻ đến hạn và thẻ mới học trước; từ ưu tiên sắp đến hạn trong 2 ngày được ôn sớm).
+- Dữ liệu: chỉ thêm trường mới (`nb`, `nbAt`, `focus`, `mine` trên thẻ; `meta.nbFolders`), không cần migration, không đụng dữ liệu cũ. Không cộng EXP hay vàng khi thêm từ.
+- `ielts-v192`.
+
 ## 3.20.0 · 2026-12-17
 
 - ⚔️ Chơi giải trí (Thế giới 3D) đánh ngay trên bản đồ: nút ĐÁNH là đòn đánh thường của Lữ khách, nút Q W E là chiêu, không còn mở bảng câu hỏi che màn hình.
