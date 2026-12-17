@@ -1,6 +1,6 @@
 # SPEC · IELTS Mỗi Ngày
 
-Phiên bản đặc tả: 1.0 · cập nhật 15/12/2026 · ứng với app v3.5.0 (service worker `ielts-v175`, gói hình `ielts-assets-v10`)
+Phiên bản đặc tả: 1.0 · cập nhật 17/12/2026 · ứng với app v3.22.1 (service worker `ielts-v194`, gói hình `ielts-assets-v10`)
 
 ## 1. Vấn đề và mục tiêu
 
@@ -591,6 +591,12 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - `js/notebook.js`: `meta.nbFolders = [{ id, name, em, at }]` (mặc định `nb_main` "Chung"); thẻ thuộc sổ có `nb` (id thư mục) và `nbAt`. `viewNotebook(el, fid, ctx)` ở `library/nb` và `library/nb:<id>`; nguồn thêm: tự nhập, kho hệ thống (`all('cards')`), từ điển (`dict.searchDict` offline, `lookupWord` online). `pickFolder`, `setFolder(ids, fid|null)`, `setFocus(ids, on)`. Học thư mục qua `library/lmode:<mode>:nb:<id>`.
 - Ưu tiên ôn: trường `focus` trên thẻ. `queueInfo()` xếp `focus` lên đầu cả thẻ đến hạn và thẻ mới (trước `pri` của Lộ trình); thẻ `focus` đến hạn trong 2 ngày tới được lấy vào hôm nay. `viewReview` xáo riêng nhóm `focus` rồi nhóm còn lại.
 - Không cộng EXP/vàng khi thêm từ; chỉ thêm trường mới nên không cần migration.
+
+### 4.81 Cách nói hàng ngày (v3.22.0)
+- `data/expressions.json` `{ themes[{id, em, vi}], ideas[{id, theme, vi, tip, x[{en, reg, vi, ex, exVi, note?}]}] }`, `reg` ∈ slang | informal | neutral | formal. Nội dung tự biên soạn Sửa trực tiếp JSON.
+- `js/expressions.js` `viewExpressions(el, sub, ctx)` ở `library/expr`, `library/expr:<theme>`, `library/expr:quiz`. Video là liên kết ngoài: `https://www.playphrase.me/#/search?q=…` và `youglishURL`. Không nhúng clip.
+- Lưu thẻ: type `colloc`, `front` = biến thể đầu của `en` (bỏ "…" và dấu chấm cuối), `synonyms` = biến thể khác, `collocs` = các bậc khác của cùng ý, `register`, bài `Cách nói hàng ngày · <chủ đề>`; có thể đặt `nb` (Sổ tay).
+- `exprFeed(perDay)` gọi trong `autoFeed`: mỗi ngày một lần (`meta.exprDaily.date`), thêm `settings.exprPerDay` (mặc định 3) cách nói chưa có thẻ, mỗi ý một cách, mỗi văn phong tối đa ⌈n/2⌉, gắn `xday` = hôm nay. `queueInfo()` xếp thẻ mới: `focus` → `xday` hôm nay → `pri` → ngày tạo.
 
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 

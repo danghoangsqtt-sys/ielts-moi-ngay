@@ -1,11 +1,11 @@
 # IELTS Mỗi Ngày - Tracker
 
 ## Current State
-- **Milestone**: Lộ trình kỹ năng "từ gốc" (Đọc · Nghe · Viết) · v2.2 → v3.x
-- **Current Phase**: Phase 33 — 🗣️ Nói từ gốc 7 chặng (`v3.5.0` · `ielts-v175` · Done, đã lên main)
-- **Current Task**: Chưa có phase mới. Còn tồn: Phase 25B, 25C, 26C.
-- **Last Activity**: 2026-12-16 · v3.5.0 Nói từ gốc (Words & Chunks, Short Answers, Extend, Part 1, Part 2, Part 3, Thi thử)
-- **Main**: `08bc080` (v3.5.0, đã đẩy, Vercel tự triển khai).
+- **Milestone**: Ổn định học thuật, Sổ tay/Cách nói & Đa thiết bị · v3.22.x
+- **Current Phase**: Audit & Remediation (`v3.22.1` · `ielts-v194` · cục bộ, chờ xác nhận trước khi đẩy main)
+- **Current Task**: Hoàn tất kiểm toán `/vp-audit` & chỉnh sửa toàn diện (học thuật IELTS, bố cục đa thiết bị, Sổ tay/Từ điển, đồng bộ tài liệu). Còn tồn: Phase 25B, 25C, 26C.
+- **Last Activity**: 2026-12-17 · v3.22.1 Kiểm toán học thuật IELTS, sửa vỡ nav màn hình dọc rộng, tách TA/TR Writing, tối ưu Sổ tay/Từ điển
+- **Main**: `d31fc4e` (v3.22.0).
 
 ## Progress Overview
 ```
@@ -58,7 +58,7 @@ Overall (đã lên kế hoạch):               [█████████░]
 
 ### Current Version
 ```
-3.5.0 (service worker ielts-v175; APP_VERSION trong js/balance.js; package.json 3.5.0)
+3.22.1 (service worker ielts-v194; APP_VERSION trong js/balance.js; package.json 3.22.1)
 ```
 
 ### Version History
@@ -72,6 +72,9 @@ Overall (đã lên kế hoạch):               [█████████░]
 | 3.3.0 | 2026-12-15 | Phase 30B | 🎧 Nghe từ gốc chặng 2 Form Completion |
 | 3.4.0 | 2026-12-16 | Phase 30C–30G | 🎧 Nghe từ gốc chặng 3–7 + Thi thử |
 | 3.5.0 | 2026-12-16 | Phase 33 | 🗣️ Nói từ gốc 7 chặng |
+| 3.6.0–3.20.0 | 2026-12-16–17 | Phase 31–38 | Starglade 3D Worlds, Linh Thú 3D, Chơi giải trí trên bản đồ |
+| 3.21.0–3.22.0 | 2026-12-17 | Phase 39–40 | Tự thêm từ, Sổ tay thư mục, 216 Cách nói hàng ngày theo văn phong |
+| 3.22.1 | 2026-12-17 | Audit & Fix | Chuẩn hoá học thuật Writing/Speaking, sửa layout màn dọc rộng, tối ưu Từ điển/Sổ tay |
 
 ### Next Version
 ```
@@ -136,4 +139,4 @@ Chưa chốt. Ứng viên: Phase 25B/25C/26C còn tồn.
 - Câu hỏi mở chưa xác nhận: Band mục tiêu, Academic/General, giờ/ngày, ngày thi (không chặn Phase 1).
 
 ## Next Action
-**Phase 24B (`v1.74.0` · `ielts-v118`) đã hoàn tất (`tests/phase24b.mjs` 5/5 + 4 bộ cũ PASS 36/36; `dist/` nén giảm 28%, 0 sourcemap, mã hóa chuỗi nhạy cảm). Sẵn sàng đẩy lên `main` để Vercel tự động build bản bảo vệ.**
+**Bản `v3.22.1` (`ielts-v194`) đã hoàn tất kiểm toán toàn diện & chỉnh sửa học thuật + bố cục đa thiết bị + Sổ tay/Từ điển. Chờ người học duyệt trước khi commit/đẩy lên `main`.**

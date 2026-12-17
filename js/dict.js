@@ -225,6 +225,17 @@ async function lookupOnline(rawQ, dir) {
   return fetchOnlineDirect(rawQ, dir);
 }
 
+/** v3.22.1: dọn bộ đệm tra mạng: bỏ cụm gõ dở (vd "shot taken from abov" khi đã có "shot taken from above"). Chạy một lần. */
+export async function cleanDictCache() {
+  if (await getMeta('dictCacheClean1', false)) return 0;
+  const cache = (await getMeta('dictCache', [])) || [];
+  const ws = cache.map((e) => norm(e.word));
+  const keep = cache.filter((e, i) => !(ws[i].includes(' ') && ws.some((w, k) => k !== i && w.length > ws[i].length && w.length - ws[i].length <= 3 && w.startsWith(ws[i]))));
+  if (keep.length !== cache.length) await setMeta('dictCache', keep);
+  await setMeta('dictCacheClean1', true);
+  return cache.length - keep.length;
+}
+
 async function saveOnlineToCache(entries) {
   if (!entries?.length) return;
   const prev = (await getMeta('dictCache', [])) || [];
@@ -263,6 +274,7 @@ export function lemmaCandidates(raw) {
 
 /** Tìm 1 mục khớp đúng trong kho offline rồi bộ đệm; `online` thì tra mạng khi không có. Trả { entry, source } hoặc null. */
 export async function lookupWord(raw, { online = true } = {}) {
+  await cleanDictCache().catch(() => {});
   const cands = lemmaCandidates(raw);
   if (!cands.length) return null;
   const pool = await loadOfflineDict();

@@ -131,14 +131,14 @@ function review(el, ctx, it, steps, head, minTotal) {
     <div class="small muted" style="margin:4px 0 8px">Sửa lại cho liền mạch nếu cần. IELTS yêu cầu tối thiểu ${minTotal} từ.</div>
     <textarea id="wbAll" style="font-family:var(--serif);font-size:1rem;min-height:260px;line-height:1.6" ${cur.sent ? 'disabled' : ''}>${esc(text)}</textarea>
     <div class="row small" style="margin-top:6px"><span id="wbAllN" style="font-weight:600;color:${k >= minTotal ? 'var(--green)' : 'var(--muted)'}">${k}/${minTotal} từ</span><span class="grow"></span><button class="btn" id="wbQualBtn" style="min-height:30px;padding:2px 10px;font-size:.82rem">🔍 Đánh giá chất lượng</button></div>
-    <div id="wbQualOut">${qualityReportHTML(text, { mode: 'essay', minWords: minTotal })}</div></div>
+    <div id="wbQualOut">${qualityReportHTML(text, { mode: 'essay', minWords: minTotal, task: it.task })}</div></div>
   ${cur.sent ? `<div class="callout blue"><div class="ci">✅</div><div class="grow small">Đã nộp bài <b>${k} từ</b>. Bài được lưu ở mục Viết và gửi kèm trong Báo cáo cho Claude.</div></div>
     <details class="toggle" open><summary>📄 Bài mẫu đầy đủ (${wordsOf(it.model.join(' ')).length} từ)</summary><div class="wbmodel">${it.model.map((p) => `<p>${esc(p)}</p>`).join('')}</div></details>
     <div class="row" style="margin-top:10px"><button class="btn grow" id="wbGemini" style="border-color:var(--blue);color:var(--blue-tx);background:var(--blue-bg)">✨ Chấm bằng Gemini</button><button class="btn grow" id="wbCopy">Sao chép gửi Claude</button><button class="btn primary grow" id="wbBack">Đề khác</button></div>`
     : `<div class="row"><button class="btn grow" id="wbPrev">← Sửa đoạn cuối</button><button class="btn grow" id="wbGeminiPre" style="border-color:var(--blue);color:var(--blue-tx);background:var(--blue-bg)">✨ Chấm bằng Gemini</button><button class="btn primary grow" id="wbSend" ${k >= minTotal ? '' : 'disabled'}>${k >= minTotal ? `Nộp bài (${k} từ)` : `Cần thêm ${minTotal - k} từ`}</button></div>`}`;
   bind(el, ctx, steps);
   const ta = $('#wbAll');
-  $('#wbQualBtn') && ($('#wbQualBtn').onclick = () => { $('#wbQualOut').innerHTML = qualityReportHTML(ta.value, { mode: 'essay', minWords: minTotal }); });
+  $('#wbQualBtn') && ($('#wbQualBtn').onclick = () => { $('#wbQualOut').innerHTML = qualityReportHTML(ta.value, { mode: 'essay', minWords: minTotal, task: it.task }); });
   ta.oninput = () => { cur.final = ta.value; const kk = wordsOf(ta.value).length; const n = $('#wbAllN'); n.textContent = `${kk}/${minTotal} từ`; n.style.color = kk >= minTotal ? 'var(--green)' : 'var(--muted)'; const sb = $('#wbSend'); if (sb) { sb.disabled = kk < minTotal; sb.textContent = kk >= minTotal ? `Nộp bài (${kk} từ)` : `Cần thêm ${minTotal - kk} từ`; } };
   $('#wbPrev') && ($('#wbPrev').onclick = async () => { cur.step = steps.length - 1; cur.final = undefined; await save(); viewBuild(el, ctx); });
   $('#wbSend') && ($('#wbSend').onclick = async () => {

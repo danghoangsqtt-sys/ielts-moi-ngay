@@ -21,7 +21,11 @@ const INFORMAL_PATTERNS = [
   { re: /\b(kids|guys|stuff|things|big problem|very good|very bad|really good|really bad|gonna|wanna)\b/gi, label: 'từ văn nói (kids, stuff, very good, really…)' },
 ];
 
-export function analyzeWriting(rawText, { mode = 'essay', minWords = 150 } = {}) {
+const TASK1_OVERVIEW_RE = /\b(overall|in general|in summary|broadly speaking|generally speaking|it is clear that|as can be seen)\b/i;
+const TASK1_OPINION_RE = /\b(i think|i believe|in my opinion|in my view|from my perspective|personally|i agree|i disagree|we should|governments should)\b/gi;
+
+export function analyzeWriting(rawText, { mode = 'essay', minWords = 150, task = '' } = {}) {
+  const isTask1 = /task\s*1/i.test(String(task || ''));
   const text = (rawText || '').trim();
   const words = wordsOf(text);
   const wordCount = words.length;
@@ -137,6 +141,23 @@ export function analyzeWriting(rawText, { mode = 'essay', minWords = 150 } = {})
     informalHits.forEach((h) => fixes.push(`Tránh ${h.label}: phát hiện "${h.sample}".`));
   }
 
+  if (isTask1) {
+    const opinionHits = text.match(TASK1_OPINION_RE) || [];
+    if (opinionHits.length) {
+      score = Math.max(0, score - 6);
+      fixes.push(`Task 1 không nêu ý kiến cá nhân hay đề xuất (phát hiện: "${[...new Set(opinionHits.slice(0, 3))].join(', ')}") — hãy giữ giọng khách quan, chỉ báo cáo số liệu/biểu đồ.`);
+    }
+    if (wordCount >= 40 && !TASK1_OVERVIEW_RE.test(text)) {
+      score = Math.max(0, score - 5);
+      fixes.push('Chưa thấy tín hiệu câu Tổng quan (Overview) — Task 1 cần đoạn bắt đầu bằng "Overall," nêu xu hướng/điểm nổi bật lớn nhất (không có Overview thường bị giới hạn ở Band 5 TA).');
+    } else if (wordCount >= 40 && TASK1_OVERVIEW_RE.test(text)) {
+      strengths.push('Có tín hiệu câu Tổng quan (Overview) đúng chuẩn IELTS Writing Task 1.');
+    }
+    if (/\bin conclusion\b/i.test(text)) {
+      fixes.push('Task 1 không cần đoạn "In conclusion" như Task 2 — hãy dùng đoạn "Overall," ngay sau Mở bài.');
+    }
+  }
+
   let level = 'Cần nâng cấp thêm';
   let levelColor = 'yellow';
   if (score >= 82) { level = 'Chất lượng tốt · Chuẩn học thuật (~6.5–7.0+)'; levelColor = 'green'; }
@@ -186,7 +207,7 @@ export function buildGeminiPrompt({ task = 'IELTS Writing', type = '', level = '
     '--- HẾT BÀI ---',
     '',
     'Hãy trình bày theo 5 mục ngắn gọn, dễ học:',
-    '1. Ước lượng Band điểm cho từng tiêu chí (TR/TA, CC, LR, GRA) và Overall.',
+    '1. Ước lượng Band điểm cho từng tiêu chí (' + (/task\s*1/i.test(String(task || '')) ? 'TA — Task Achievement' : 'TR — Task Response') + ', CC, LR, GRA) và Overall.',
     '2. 3 điểm mạnh nhất của bài.',
     '3. Bảng sửa lỗi chi tiết (Câu gốc → Câu sửa đúng → Giải thích ngắn vì sao sai, chú ý thì, từ nối, referencing, văn phong học thuật).',
     '4. 5 từ vựng / collocation / cấu trúc câu hay giúp nâng thêm +1.0 Band cho đúng đề này.',

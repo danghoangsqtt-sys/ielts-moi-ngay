@@ -163,7 +163,7 @@ function renderEditor(el, it, doneMap, drafts, ctx) {
   };
 
   el.querySelector('#wdQual').onclick = () => {
-    qualOut.innerHTML = qualityReportHTML(ta.value, { mode: it.minWords >= 140 ? 'essay' : 'paragraph', minWords: it.minWords });
+    qualOut.innerHTML = qualityReportHTML(ta.value, { mode: it.minWords >= 140 ? 'essay' : 'paragraph', minWords: it.minWords, task: it.task });
   };
 
   gemBtn.onclick = () => openGeminiGrader({
@@ -183,7 +183,7 @@ function renderEditor(el, it, doneMap, drafts, ctx) {
     await updateMeta('writeDailyDrafts', (m) => { const x = { ...(m || {}) }; delete x[it.day]; return x; }, {});
     const msg = await ctx?.onSubmit?.(it, text, !savedRec);
     qualOut.innerHTML = `<div class="callout blue"><div class="ci">✅</div><div class="grow small"><b>Đã lưu bài Ngày ${it.day} (${n} từ)!</b> ${esc(msg || '')} Bấm <b>✨ Chấm bài với Google Gemini</b> ngay bên dưới để nhận phân tích Band chi tiết.</div></div>`
-      + qualityReportHTML(text, { mode: it.minWords >= 140 ? 'essay' : 'paragraph', minWords: it.minWords });
+      + qualityReportHTML(text, { mode: it.minWords >= 140 ? 'essay' : 'paragraph', minWords: it.minWords, task: it.task });
     subBtn.textContent = `Đã nộp (${n} từ) ✓`;
   };
 }

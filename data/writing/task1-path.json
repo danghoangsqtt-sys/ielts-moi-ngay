@@ -187,7 +187,7 @@
         { "c": "E", "q": "Đây là dạng nào?", "o": ["Table (bảng)", "Bar chart", "Map"], "a": 0, "w": "Hàng và cột chứa số = table." },
         { "c": "F", "q": "Đây là dạng nào?", "o": ["Process (quy trình)", "Map (bản đồ)", "Pie chart"], "a": 0, "w": "Các bước nối nhau bằng mũi tên = process." },
         { "c": "F", "q": "Quy trình dùng thì nào?", "o": ["Hiện tại bị động: Old paper is collected.", "Quá khứ: Old paper was collected.", "Tương lai: Old paper will collect."], "a": 0, "w": "Quy trình lặp lại hằng ngày → hiện tại; người làm không quan trọng → bị động." },
-        { "c": "G", "q": "Bản đồ 2000 và Now. Câu nào đúng thì?", "o": ["A car park was built on the farmland.", "A car park is build on the farmland.", "A car park builds on the farmland."], "a": 0, "w": "Thay đổi đã xảy ra → quá khứ bị động: was built." },
+        { "c": "G", "q": "Bản đồ 2000 và Now. Câu nào đúng thì?", "o": ["A car park was built on the farmland.", "A car park is build on the farmland.", "A car park builds on the farmland."], "a": 0, "w": "Thay đổi đã xảy ra → quá khứ bị động (was built) hoặc hiện tại hoàn thành bị động (has been built — rất chuẩn khi bản đồ thứ 2 là Now)." },
         { "q": "Đề: \"The map shows a plan to change a park in 2030.\" Dùng thì nào?", "o": ["will be + V3 (will be built)", "was + V3 (was built)", "is + V-ing (is building)"], "a": 0, "w": "Kế hoạch tương lai → will be built / will be replaced." },
         { "c": "E", "q": "Bảng có 2000, 2010, 2020. Bạn nên viết về:", "o": ["Thay đổi theo thời gian (tăng, giảm)", "Chỉ ai lớn nhất năm 2020", "Chép hết mọi con số"], "a": 0, "w": "Có mốc thời gian → nói xu hướng. Không chép hết số, chỉ chọn số nổi bật." },
         { "c": "H", "k": "write", "q": "Tự viết câu mở bài: \"The charts give information about\" + nội dung chính của biểu đồ kết hợp (thư viện, năm 2020).", "need": ["the charts", "library", "2020"], "model": "The charts give information about the number of library users in a town and the reasons why people went to the library in 2020." }
@@ -248,7 +248,7 @@
       "d": "Map: thay đổi và vị trí",
       "em": "🗺️",
       "frames": [28, 29],
-      "learn": ["Map so sánh <b>trước và sau</b>. Thay đổi đã xảy ra → quá khứ bị động: <b>was built, was replaced by, was removed</b>.", "Biến đổi: The farmland <b>was converted into</b> a car park (được chuyển thành).", "Vị trí: <b>in the north / south</b>, <b>next to</b>, <b>opposite</b>, <b>near</b>.", "Overview: The village <b>became more developed</b>, with new ..., while ... <b>remained unchanged</b>."],
+      "learn": ["Map so sánh <b>trước và sau</b>. Hai năm quá khứ → <b>was built / was replaced by</b>; quá khứ tới <b>Now</b> → dùng thêm <b>has been built / has been converted into</b>.", "Biến đổi: The farmland <b>was converted into</b> a car park (được chuyển thành).", "Vị trí: <b>in the north / south</b>, <b>next to</b>, <b>opposite</b>, <b>near</b>.", "Overview: The village <b>became more developed</b>, with new ..., while ... <b>remained unchanged</b>."],
       "qs": [
         { "c": "G", "q": "Farmland đã thành gì?", "o": ["A car park", "Shops", "A lake"], "a": 0, "w": "Ô Farmland năm 2000 nay là Car park." },
         { "c": "G", "q": "The farmland ___ a car park.", "o": ["was converted into", "converted", "is convert into"], "a": 0, "w": "was converted into = đã được chuyển thành." },

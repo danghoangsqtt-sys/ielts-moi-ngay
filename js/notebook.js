@@ -185,8 +185,11 @@ export async function viewNotebook(el, fid, ctx) {
     $('[data-x]').onclick = close;
     const upd = () => { $('#nbSave').hidden = !picked.size; $('#nbSN').textContent = `Đã chọn ${picked.size}`; };
     const row = (k, front, pos, back, sub, already) => `<label class="item row nb-r" style="flex-wrap:nowrap;gap:8px"><input type="checkbox" data-k="${esc(k)}" ${picked.has(k) ? 'checked' : ''} ${already ? 'disabled' : ''}><span class="grow"><b>${esc(front)}</b> ${pos ? `<span class="tag">${esc(pos)}</span>` : ''} <span class="muted">${esc(back)}</span>${sub ? `<div class="small muted">${sub}</div>` : ''}</span></label>`;
-    let pool = [];
-    const render = async () => {
+    let pool = [], seq = 0;
+    // v3.22.1: chỉ tra mạng khi người học bấm Enter hoặc nút Tra mạng (trước đây mỗi lần gõ phím đều gọi mạng:
+    // kết quả cũ về muộn ghi đè kết quả mới, và cụm gõ dở như "…abov" bị lưu vào bộ đệm). `seq` bỏ kết quả đã cũ.
+    const render = async (online = false) => {
+      const my = ++seq;
       const q = $('#nbS').value.trim(), qn = norm(q);
       if (isBank) {
         pool = cards.filter((c) => (!tf || c.type === tf) && (!qn || norm(c.front + ' ' + c.back + ' ' + c.lesson).includes(qn))).sort((a, b) => a.front.localeCompare(b.front)).slice(0, 80);
@@ -194,14 +197,22 @@ export async function viewNotebook(el, fid, ctx) {
       } else {
         if (q.length < 2) { $('#nbR').innerHTML = '<p class="muted small">Gõ ít nhất 2 chữ.</p>'; return; }
         const hits = await ctx.searchDict(q);
+        if (my !== seq) return;
         let res = hits;
-        if (!res.length) { const r = await ctx.lookup(q).catch(() => null); res = r?.entry ? [r.entry] : []; }
+        if (!res.length && online) {
+          $('#nbR').innerHTML = '<p class="muted small">⏳ Đang tra mạng…</p>';
+          const r = await ctx.lookup(q).catch(() => null);
+          if (my !== seq) return;
+          res = r?.entry ? [r.entry] : [];
+        }
+        if (!res.length && !online) { $('#nbR').innerHTML = `<p class="muted small">Kho offline chưa có "${esc(q)}".</p><button class="btn" id="nbOnline">🌐 Tra mạng "${esc(q)}"</button>`; $('#nbOnline').onclick = () => render(true); return; }
         pool = res;
         $('#nbR').innerHTML = res.map((e, i) => { const t = e.kind === 'c' || e.kind === 'i' ? 'colloc' : 'vocab'; const ex = cards.find((c) => c.id === cardId(t, e.word)); return row('d' + i, e.word, e.pos, e.meaning, [e.ipa, e.level].filter(Boolean).map(esc).join(' · ') + (ex?.nb === to ? ' · đã có trong thư mục' : ''), ex?.nb === to); }).join('') || '<p class="muted">Không tìm thấy. Bạn có thể tự nhập từ này.</p>';
       }
       ov.querySelectorAll('[data-k]').forEach((ck) => ck.onchange = () => { const k = ck.dataset.k; ck.checked ? picked.set(k, isBank ? k : pool[+k.slice(1)]) : picked.delete(k); upd(); });
     };
-    let t; $('#nbS').oninput = () => { clearTimeout(t); t = setTimeout(render, 220); };
+    let t; $('#nbS').oninput = () => { clearTimeout(t); t = setTimeout(() => render(false), 220); };
+    $('#nbS').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(t); render(!isBank); } };
     ov.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { tf = b.dataset.t; ov.querySelectorAll('[data-t]').forEach((x) => x.classList.toggle('on', x === b)); render(); });
     $('#nbSB').onclick = async () => {
       $('#nbSB').disabled = true;

@@ -2,6 +2,35 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.22.1 · 2026-12-17
+
+- 🔬 Kiểm toán toàn diện (`/vp-audit`) về mã nguồn, tính học thuật IELTS và bố cục đa thiết bị:
+  - **Chuẩn hoá học thuật IELTS Writing**:
+    - Sửa lỗi sai số liệu thực tế trong bài mẫu Task 1 (`data/writing/build.json`): `wb1-water` (65 so với 38+26=64 là *slightly more*, không phải *considerably more*) và `wb1-internet` (32% → 60% là *nearly doubling*, không phải *doubling*; 5% → 15% là *remained low, rising modestly*).
+    - Sửa sai mốc thời gian dàn ý `t1_energy` (`data/writing.json`): điện mặt trời vượt than trong giai đoạn 2015–2020 (36% vs 32% năm 2020), không phải "sau năm 2020".
+    - Bổ sung ghi chú học thuật thì hiện tại hoàn thành bị động (`has been built / converted into`) cho dạng bản đồ *Quá khứ → Now* trong `data/writing/task1-path.json`.
+    - Tách rõ bảng tự chấm **TA (Task Achievement)** cho Task 1 và **TR (Task Response)** cho Task 2 (`js/balance.js`, `app.js`), cập nhật trực tiếp bộ đếm từ gợi ý khi đang gõ; nâng cấp `js/write-check.js` kiểm tra riêng cho Task 1 (phát hiện thiếu tín hiệu Overview, cảnh báo dùng ý kiến cá nhân / `In conclusion`).
+  - **Nâng chuẩn thời lượng IELTS Speaking Part 2**: mở rộng 4 bài mẫu Part 2 trong `data/speaking/pack.json` từ ~125 từ lên ~180–200 từ (đúng nhịp nói 1,5–2 phút chuẩn phòng thi).
+  - **Sửa bố cục đa thiết bị (`styles.css`)**:
+    - Sửa lỗi vỡ thanh điều hướng `nav.tabs` trên màn hình dọc rộng (iPad Pro Portrait `1024×1366`, màn hình desktop xoay dọc `1280×1600`, split-screen `900×1200`) bằng cách bỏ ràng buộc thừa `and (orientation:landscape)` khỏi breakpoint `min-width:840px` / `1160px`.
+    - Điều chỉnh `.nb-bar` sát đáy (`bottom: 16px`) trên màn rộng `≥840px`, tối ưu lưới `.ex-ladder` (4 cột) và `.ex-themes` (3–4 cột), nâng vùng chạm `.vc-colp` lên `32px`, dùng `80dvh` cho `.nb-pick`.
+  - **Tối ưu Sổ tay & Từ điển**: chỉ tra mạng trong Sổ tay khi bấm Enter hoặc nút "Tra mạng" (`seq` chặn ghi đè kết quả cũ), tự dọn cụm gõ dở trong `dictCache` (`js/dict.js`, `js/notebook.js`).
+  - **Đồng bộ hồ sơ ViePilot & tài liệu**: cập nhật `TRACKER.md`, `HANDOFF.json`, `README.md`, `SPEC.md`, `PLAN.md`, `audit-report.md`.
+- `ielts-v194`.
+
+## 3.22.0 · 2026-12-17
+
+- 🗣️ Cách nói hàng ngày (Kho bài → Cách nói hàng ngày, và tab 🗣️ Cách nói trong danh sách Kho bài): 54 ý, 216 cách nói, 12 chủ đề.
+  - Mỗi ý là một bậc thang văn phong: 🛹 tiếng lóng → 😊 thân mật → 🙂 thông dụng → 🎩 trang trọng. Có nghĩa, câu ví dụ kèm nghĩa, ghi chú (idiom, Anh-Anh/Anh-Mỹ, nên tránh khi nào) và mẹo dùng trong IELTS.
+  - Lọc theo văn phong, tìm theo tiếng Anh hoặc tiếng Việt, nghe phát âm.
+  - 🎬 Cảnh phim: mở trang tìm kiếm PlayPhrase.me; ▶ YouTube: mở YouGlish. App không lưu hay nhúng clip phim có bản quyền.
+  - Lưu một hoặc nhiều cách nói (tích ô, hoặc Chọn cả ý) thành thẻ ôn và vào thư mục Sổ tay.
+  - 🔁 Luyện đổi văn phong: nhìn một cách nói, chọn cách nói cùng ý ở văn phong được hỏi. Không cộng EXP hay vàng.
+- Mỗi ngày tự xen vài cách nói ngẫu nhiên (khác ý, trộn văn phong) vào hàng thẻ mới, xếp ngay sau từ 🎯 ưu tiên. Chỉnh số lượng ở Cài đặt → Số thẻ mới (Tắt, 2, 3, 5, 8; mặc định 3).
+- Nội dung do app tự biên soạn. Dữ liệu: `data/expressions.json`; thẻ mới có `xday`, `register: slang`; `meta.exprDaily`, `settings.exprPerDay`. Không cần migration.
+- Thanh "Đã chọn" của Sổ tay và Cách nói nằm trên thanh tab.
+- `ielts-v193`.
+
 ## 3.21.0 · 2026-12-17
 
 - ✍️ Tự thêm từ vựng và collocation: form "Thêm từ của tôi" ở Kho bài (nút ＋ Thêm từ vựng/collocation của tôi, nút ＋ Từ ở mỗi bài, nút ✏️ Sửa thẻ ở mỗi từ).

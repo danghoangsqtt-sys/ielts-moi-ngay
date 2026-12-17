@@ -4,7 +4,7 @@ import {
   APP_VERSION, DEFAULTS, TYPE_LABEL, TYPE_COLOR, GAME_FULL_PER_DAY, SPEAK_MIN_WORDS,
   ASSET_CACHE, MODULE_NAMES, SKILLS, STATS, TIERS, TOP, STAT_COST, PROMO, ESSAYS,
   DIFF, ITEMS, COSMETICS, DISCIPLINE, DISCIPLINE_MODES, discRule, GATES, SEC, SELF, PHASES,
-  SEEN_CORRECT_DAYS, QTYPE_LABEL, WRITING_RUBRIC,
+  SEEN_CORRECT_DAYS, QTYPE_LABEL, WRITING_RUBRIC, rubricForTask,
   tierTitle, tierImg, HERO_NAMES, HERO_PROFILES, profileOf,
   NEURAL_VOICES, DEFAULT_VOICE_BY_ACCENT,
 } from './js/balance.js';
@@ -24,6 +24,7 @@ import { readJoinCodeFromHash } from './js/pet-pvp-net.js';
 import { initFrontendGuard } from './js/guard-ui.js';
 import { recordSeal, verifyAndHealProtectedData, checkClockIntegrity } from './js/anti-cheat.js';
 import { openWordForm } from './js/word-form.js';
+import { viewExpressions, exprFeed } from './js/expressions.js';
 import { viewNotebook, pickFolder, setFolder, getFolders } from './js/notebook.js';
 import { cardId, rungOf, schedule, ivLabel, strength, meter, markWeak, markRight, toggleHard, weightedPick, queueInfo, updateBadge, importLesson, parseQuick, exportBackup, restoreBackup, findTerm, buildExercise, exerciseHTML } from './js/srs.js';
 import { icsFile, gcalLink, enableNotifications, testNotification, pinLockVocab, refreshSlotNotification, enableWebPush, disableWebPush, syncWebPushTimes, testWebPush, registerSWUpdate } from './js/reminders.js';
@@ -2631,7 +2632,7 @@ async function reportText() {
   const writings = (await getMeta('writings', [])) || [];
   const latestW = writings[writings.length - 1];
   const wBlock = latestW ? `\nBài viết gần nhất (${latestW.date || dstr(latestW.at)} · ${latestW.task || 'Writing'} · ${latestW.words} từ):
-Đề: ${latestW.prompt}${latestW.rubric ? `\nTự chấm ước tính: TR ${latestW.rubric.tr}, CC ${latestW.rubric.cc}, LR ${latestW.rubric.lr}, GRA ${latestW.rubric.gra} (tổng ước tính ~${latestW.rubric.overall})` : ''}
+Đề: ${latestW.prompt}${latestW.rubric ? `\nTự chấm ước tính: ${/task\s*1/i.test(String(latestW.task || '')) ? 'TA' : 'TR'} ${latestW.rubric.tr}, CC ${latestW.rubric.cc}, LR ${latestW.rubric.lr}, GRA ${latestW.rubric.gra} (tổng ước tính ~${latestW.rubric.overall})` : ''}
 Nội dung:\n${String(latestW.text || '').slice(0, 2200)}` : '';
   const slots7 = Array.from({ length: 7 }, (_, i) => dstr(Date.now() - (6 - i) * DAY)).reduce((n, k) => n + (Array.isArray(disc.slots?.[k]) ? disc.slots[k].filter(Boolean).length : 0), 0);
   const pen7 = (disc.history || []).slice(-5).map((h) => h.type ? `${h.day} test ${h.score}%${h.type === 'test_fail' ? ' (phạt)' : ' (đạt)'}` : `${h.day} nghỉ ${h.missedDays}ng/thiếu ${h.missedSlots} phiên${h.demoted ? ` tụt Bậc ${h.toTier}` : ''}`).join('; ');
@@ -2925,14 +2926,15 @@ async function loadWriteBank() {
   }
   return writeBank;
 }
-function calcRubric(checks) {
+function calcRubric(checks, task = '') {
+  const rubDef = rubricForTask(task);
   const out = {}; let sum = 0;
-  for (const c of WRITING_RUBRIC) {
+  for (const c of rubDef) {
     const yes = c.qs.filter((_, i) => checks[`${c.id}_${i}`]).length;
     const score = 4 + yes; // 4.0 .. 7.0 (ước tính tự chấm)
     out[c.id] = score; sum += score;
   }
-  out.overall = Math.round((sum / WRITING_RUBRIC.length) * 2) / 2;
+  out.overall = Math.round((sum / rubDef.length) * 2) / 2;
   out.checks = { ...checks };
   return out;
 }
@@ -3015,7 +3017,7 @@ async function viewWrite(el) {
         await bump('words', k);
         await award('wri', Math.min(45, Math.round(k / 4)), `Nộp ${it.task} từng bước (${k} từ)`);
       },
-      copy: async (it, text) => { try { await navigator.clipboard.writeText(`Chấm và sửa giúp tôi bài viết IELTS (${it.task}) theo 4 tiêu chí TR, CC, LR, GRA.\nĐề: ${it.prompt}\nBài của tôi (${wordsOf(text).length} từ):\n${text}`); toast('Đã sao chép'); } catch { toast('Không sao chép được'); } },
+      copy: async (it, text) => { const crit = /task\s*1/i.test(String(it.task || '')) ? 'TA, CC, LR, GRA' : 'TR, CC, LR, GRA'; try { await navigator.clipboard.writeText(`Chấm và sửa giúp tôi bài viết IELTS (${it.task}) theo 4 tiêu chí ${crit}.\nĐề: ${it.prompt}\nBài của tôi (${wordsOf(text).length} từ):\n${text}`); toast('Đã sao chép'); } catch { toast('Không sao chép được'); } },
     });
   }
   const bank = await loadWriteBank();
@@ -3028,7 +3030,8 @@ async function viewWrite(el) {
   const it = wr.item; const minW = it.minWords || 150;
   const n = wordsOf(wr.text).length;
   const used = wr.words.filter((c) => findTerm(wr.text, c.front));
-  const rub = calcRubric(wr.checks);
+  const rubDef = rubricForTask(it.task);
+  const rub = calcRubric(wr.checks, it.task);
   const past = ((await getMeta('writings', [])) || []).slice(-6).reverse();
   const tabs = WR_TABS.map(([k, lb]) => `<button class="chip ${tabKey === k ? 'on' : ''}" data-wt="${k}">${lb}</button>`).join('');
   el.innerHTML = `<div class="chips" style="margin-top:-4px">${tabs}</div>
@@ -3036,15 +3039,15 @@ async function viewWrite(el) {
     <div style="font-weight:600;margin:6px 0">${esc(it.prompt)}</div>
     ${it.chart ? chartSVG(it.chart) : ''}
     ${it.outline?.length ? `<details class="toggle" style="margin-top:8px"><summary class="small muted">🧭 Dàn ý mẫu (${it.outline.length} bước)</summary><ol class="small muted" style="margin:6px 0 0 18px;padding:0">${it.outline.map((o) => `<li style="margin-bottom:4px">${esc(o)}</li>`).join('')}</ol></details>` : ''}
-    <div class="small muted" style="margin-top:8px">Gợi ý từ đã học: ${wr.words.map((c) => `<span class="tag ${used.includes(c) ? 'green' : ''}">${esc(c.front)}</span>`).join(' ')}</div></div>
+    <div class="small muted" style="margin-top:8px" id="wHints">Gợi ý từ đã học: ${wr.words.map((c, idx) => `<span class="tag ${used.includes(c) ? 'green' : ''}" data-wh="${idx}">${esc(c.front)}</span>`).join(' ')}</div></div>
   <textarea id="wt" style="font-family:var(--serif);font-size:1rem;min-height:200px;line-height:1.6" placeholder="Viết bài tiếng Anh của bạn (tối thiểu ${minW} từ)…" ${wr.saved ? 'disabled' : ''}>${esc(wr.text)}</textarea>
-  <div class="row small" style="margin:6px 0 10px"><span id="wc" style="font-weight:600;color:${n >= minW ? 'var(--green)' : 'var(--muted)'}">${n}/${minW} từ</span><span class="grow"></span><span class="muted">${used.length}/${wr.words.length} từ gợi ý</span><button class="btn" id="wqBtn" style="min-height:30px;padding:2px 10px;font-size:.82rem">🔍 Đánh giá bài viết</button></div>
+  <div class="row small" style="margin:6px 0 10px"><span id="wc" style="font-weight:600;color:${n >= minW ? 'var(--green)' : 'var(--muted)'}">${n}/${minW} từ</span><span class="grow"></span><span class="muted" id="wUsed">${used.length}/${wr.words.length} từ gợi ý</span><button class="btn" id="wqBtn" style="min-height:30px;padding:2px 10px;font-size:.82rem">🔍 Đánh giá bài viết</button></div>
   <div id="wqOut"></div>
   <div class="card rubric">
-    <div class="row" style="margin-bottom:6px"><b class="grow small">📋 Bảng tự chấm 4 tiêu chí IELTS</b><span class="tag yellow" id="rubEst">Ước tính ~${fb(rub.overall)}</span></div>
-    <div class="rgrid">${WRITING_RUBRIC.map((c) => `<span class="rchip" id="rc_${c.id}">${c.id.toUpperCase()}: <b>${fb(rub[c.id])}</b></span>`).join('')}</div>
+    <div class="row" style="margin-bottom:6px"><b class="grow small">📋 Bảng tự chấm 4 tiêu chí IELTS (${esc(it.task)})</b><span class="tag yellow" id="rubEst">Ước tính ~${fb(rub.overall)}</span></div>
+    <div class="rgrid">${rubDef.map((c) => `<span class="rchip" id="rc_${c.id}">${c.label || c.id.toUpperCase()}: <b>${fb(rub[c.id])}</b></span>`).join('')}</div>
     <p class="muted small" style="margin:6px 0">Đánh dấu Có/Không thật trung thực. Điểm trên chỉ là <b>ước tính</b>; EXP Viết chỉ cộng khi nộp bài đủ ${minW} từ.</p>
-    ${WRITING_RUBRIC.map((c) => `<div class="small" style="font-weight:600;margin:8px 0 4px">${esc(c.name)}</div>${c.qs.map((q, i) => {
+    ${rubDef.map((c) => `<div class="small" style="font-weight:600;margin:8px 0 4px">${esc(c.name)}</div>${c.qs.map((q, i) => {
     const key = `${c.id}_${i}`;
     return `<label class="row small" style="color:var(--text);margin:3px 0;align-items:flex-start"><input type="checkbox" data-rk="${key}" ${wr.checks[key] ? 'checked' : ''} ${wr.saved ? 'disabled' : ''} style="width:16px;height:16px;margin-top:2px;accent-color:var(--blue)"> <span class="grow">${esc(q)}</span></label>`;
   }).join('')}`).join('')}
@@ -3056,27 +3059,30 @@ async function viewWrite(el) {
 
   el.querySelectorAll('[data-wt]').forEach((b) => b.onclick = () => { state.wrTab = b.dataset.wt; wr = null; resetBuild(); resetLadder(); resetDaily(); resetT1Path(); resetT2Path(); viewWrite(el); });
   const newQ = async () => { wr = null; await setMeta('draft_' + tabKey, ''); viewWrite(el); };
-  $('#wqBtn') && ($('#wqBtn').onclick = () => { $('#wqOut').innerHTML = qualityReportHTML(wr.text, { mode: tabKey === 'journal' ? 'paragraph' : 'essay', minWords: minW }); });
+  $('#wqBtn') && ($('#wqBtn').onclick = () => { $('#wqOut').innerHTML = qualityReportHTML(wr.text, { mode: tabKey === 'journal' ? 'paragraph' : 'essay', minWords: minW, task: it.task }); });
   const goGemW = () => openGeminiGrader({ task: it.task, type: it.type || '', prompt: it.prompt, text: wr.text }, toast);
   $('#gemW') && ($('#gemW').onclick = goGemW);
   $('#gemWPre') && ($('#gemWPre').onclick = goGemW);
   $('#newq').onclick = newQ; $('#newq2') && ($('#newq2').onclick = newQ);
   const refreshRub = () => {
-    const r = calcRubric(wr.checks);
+    const r = calcRubric(wr.checks, it.task);
     const est = $('#rubEst'); if (est) est.textContent = `Ước tính ~${fb(r.overall)}`;
-    for (const c of WRITING_RUBRIC) { const e = $(`#rc_${c.id}`); if (e) e.innerHTML = `${c.id.toUpperCase()}: <b>${fb(r[c.id])}</b>`; }
+    for (const c of rubDef) { const e = $(`#rc_${c.id}`); if (e) e.innerHTML = `${c.label || c.id.toUpperCase()}: <b>${fb(r[c.id])}</b>`; }
   };
   el.querySelectorAll('[data-rk]').forEach((cb) => cb.onchange = () => { wr.checks[cb.dataset.rk] = cb.checked; refreshRub(); });
   $('#wt').oninput = (e) => {
     wr.text = e.target.value; const k = wordsOf(wr.text).length;
     const wc = $('#wc'); if (wc) { wc.textContent = `${k}/${minW} từ`; wc.style.color = k >= minW ? 'var(--green)' : 'var(--muted)'; }
+    let usedCnt = 0;
+    wr.words.forEach((c, idx) => { const hit = findTerm(wr.text, c.front); if (hit) usedCnt++; const tag = $(`[data-wh="${idx}"]`); if (tag) tag.classList.toggle('green', hit); });
+    const wu = $('#wUsed'); if (wu) wu.textContent = `${usedCnt}/${wr.words.length} từ gợi ý`;
     const sb = $('#save'); if (sb) { sb.disabled = k < minW; sb.textContent = k < minW ? `Cần thêm ${minW - k} từ nữa để nộp` : `Nộp bài (${k} từ)`; }
     const gb = $('#gemWPre'); if (gb) gb.disabled = k < 15;
     clearTimeout(wr.t); wr.t = setTimeout(() => setMeta('draft_' + tabKey, wr.text), 600);
   };
   $('#save') && ($('#save').onclick = async () => {
     const k = wordsOf(wr.text).length; if (k < minW) return toast(`Viết ít nhất ${minW} từ rồi nộp nhé`);
-    const r = calcRubric(wr.checks);
+    const r = calcRubric(wr.checks, it.task);
     wr.saved = true;
     await updateMeta('writings', (w) => [...(w || []), { id: 'w_' + Date.now(), at: Date.now(), date: dstr(), task: it.task, title: it.title || '', prompt: it.prompt, text: wr.text, words: k, rubric: r }].slice(-50), []);
     await setMeta('draft_' + tabKey, '');
@@ -3085,8 +3091,9 @@ async function viewWrite(el) {
     viewWrite(el);
   });
   $('#cp') && ($('#cp').onclick = async () => {
-    const r = calcRubric(wr.checks);
-    try { await navigator.clipboard.writeText(`Chấm và sửa giúp tôi bài viết IELTS (${it.task}) theo 4 tiêu chí TR, CC, LR, GRA.\nĐề: ${it.prompt}\nTự chấm ước tính: TR ${r.tr}, CC ${r.cc}, LR ${r.lr}, GRA ${r.gra} (~${r.overall})\nBài của tôi (${wordsOf(wr.text).length} từ):\n${wr.text}`); toast('Đã sao chép'); } catch { toast('Không sao chép được'); }
+    const r = calcRubric(wr.checks, it.task);
+    const firstCrit = /task\s*1/i.test(String(it.task || '')) ? 'TA' : 'TR';
+    try { await navigator.clipboard.writeText(`Chấm và sửa giúp tôi bài viết IELTS (${it.task}) theo 4 tiêu chí ${firstCrit}, CC, LR, GRA.\nĐề: ${it.prompt}\nTự chấm ước tính: ${firstCrit} ${r.tr}, CC ${r.cc}, LR ${r.lr}, GRA ${r.gra} (~${r.overall})\nBài của tôi (${wordsOf(wr.text).length} từ):\n${wr.text}`); toast('Đã sao chép'); } catch { toast('Không sao chép được'); }
   });
 }
 
@@ -3186,6 +3193,7 @@ async function viewLibrary(el) {
       onBack: () => { if (nbF) return go('library', 'nb:' + nbF.id, `${nbF.em} ${nbF.name}`); state.libFilter = 'lessons'; go('library'); },
     });
   }
+  if (state.sub === 'expr' || state.sub?.startsWith('expr:')) return viewExpressions(el, state.sub === 'expr' ? null : state.sub.slice(5), { go, toast, state, accent: S.accent });
   if (state.sub === 'nb' || state.sub?.startsWith('nb:')) {
     const lookup = async (w) => { DICT ||= await import('./js/dict.js'); return DICT.lookupWord(w); };
     return viewNotebook(el, state.sub === 'nb' ? null : state.sub.slice(3), {
@@ -3227,7 +3235,7 @@ async function viewLibrary(el) {
       </div>`;
     }).join('');
   } else {
-    const cs = cards.filter((c) => (f === 'hard' ? c.hard : c.type === f) && match(c.front + ' ' + c.back)).sort((a, b) => a.front.localeCompare(b.front));
+    const cs = cards.filter((c) => (f === 'hard' ? c.hard : f === 'expr' ? String(c.lesson || '').startsWith('Cách nói hàng ngày') : c.type === f) && match(c.front + ' ' + c.back)).sort((a, b) => a.front.localeCompare(b.front));
     body = cs.map((c) => `<details class="item vc-libitem" data-cid="${esc(c.id)}"><summary class="row" style="flex-wrap:nowrap">${pic(c.img, 'pic')}<span class="grow"><span style="font-weight:600">${c.hard ? '⭐ ' : ''}${esc(c.front)}</span> <span class="muted">${esc(c.back)}</span></span>${meter(c)}</summary>
       <div class="vc-libbody">
         <div class="row small" style="gap:6px;margin-top:8px">${cardMetaBadgesHTML(c)}${c.ipa ? `<span class="muted">${esc(c.ipa)}</span>` : ''}</div>
@@ -3276,13 +3284,15 @@ async function viewLibrary(el) {
     <div class="lib-bento-sub">
       <button type="button" class="lib-mini" id="cur"><span class="lib-m-ic is-amber">🗺️</span><span class="grow" style="min-width:0"><b>Theo chủ đề</b><span class="muted small">25 chủ đề · 10★/bài</span></span><span class="muted">›</span></button>
       <button type="button" class="lib-mini" id="gram"><span class="lib-m-ic is-purple">📐</span><span class="grow" style="min-width:0"><b>Ngữ pháp</b><span class="muted small">${gs_ ? `${gs_.done}/${gs_.total} bài đã qua` : '38 bài'}</span></span><span class="muted">›</span></button>
+      <button type="button" class="lib-mini" id="openExpr"><span class="lib-m-ic is-amber">🗣️</span><span class="grow" style="min-width:0"><b>Cách nói hàng ngày</b><span class="muted small">Lóng, idiom, thân mật ↔ trang trọng · 🎬 phim</span></span><span class="muted">›</span></button>
       <button type="button" class="lib-mini" id="openNb"><span class="lib-m-ic is-blue">📒</span><span class="grow" style="min-width:0"><b>Sổ tay từ vựng</b><span class="muted small">${nbCount} từ · thư mục của bạn</span></span><span class="muted">›</span></button>
       <button type="button" class="lib-mini" id="openDictLib"><span class="lib-m-ic is-green">🔍</span><span class="grow" style="min-width:0"><b>Từ điển Anh ↔ Việt</b><span class="muted small">16.250+ từ &amp; Online</span></span><span class="muted">›</span></button>
     </div>
   </div>
   <section class="lib-panel">
-    <div class="chips">${[['vocab', 'Từ vựng'], ['colloc', 'Collocation'], ['grammar', 'Ngữ pháp'], ['hard', '⭐ Từ khó'], ['lessons', 'Các bài']].map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
+    <div class="chips">${[['vocab', 'Từ vựng'], ['colloc', 'Collocation'], ['expr', '🗣️ Cách nói'], ['grammar', 'Ngữ pháp'], ['hard', '⭐ Từ khó'], ['lessons', 'Các bài']].map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
     ${f !== 'lessons' ? `<div class="row" style="gap:6px;margin-bottom:8px"><input type="search" id="q" class="grow" placeholder="Tìm từ vựng, nghĩa hoặc bài học…" value="${esc(qv)}"><button type="button" class="btn small" id="libDeck" style="flex:none" title="Xem toàn bộ thẻ & xuất CSV/TSV">📋 Xuất CSV</button></div>` : ''}
+    ${f === 'expr' ? '<button class="btn primary block wf-add" id="libExpr">🗣️ Mở kho Cách nói hàng ngày (216 cách nói)</button>' : ''}
     ${f === 'vocab' || f === 'colloc' || f === 'hard' ? `<button class="btn primary block wf-add" id="addWord">＋ Thêm ${f === 'colloc' ? 'collocation' : 'từ vựng'} của tôi</button>` : ''}
     <div class="list">${body || '<p class="muted">Chưa có mục nào.</p>'}</div>
     <div class="row" style="gap:8px">${f === 'lessons' || f === 'grammar' ? '<button class="btn grow" id="addWord">＋ Thêm từ của tôi</button>' : ''}<button class="btn grow" id="add">＋ Thêm bài học</button></div>
@@ -3294,6 +3304,8 @@ async function viewLibrary(el) {
   const wordForm = (card, extra = {}) => openWordForm({ card, toast, lookup: async (w) => { DICT ||= await import('./js/dict.js'); return DICT.lookupWord(w); }, onSaved: () => viewLibrary(el), ...extra });
   $('#addWord') && ($('#addWord').onclick = () => wordForm(null, { type: f === 'colloc' ? 'colloc' : 'vocab', word: f !== 'lessons' ? (qv || '').trim() : '' }));
   el.querySelectorAll('[data-edit]').forEach((b) => b.onclick = async () => { const c = await get('cards', b.dataset.edit); if (c) wordForm(c); });
+  $('#openExpr').onclick = () => go('library', 'expr', 'Cách nói hàng ngày');
+  $('#libExpr') && ($('#libExpr').onclick = () => go('library', 'expr', 'Cách nói hàng ngày'));
   $('#openNb').onclick = () => go('library', 'nb', 'Sổ tay từ vựng');
   el.querySelectorAll('[data-nb]').forEach((b) => b.onclick = async () => {
     const c = await get('cards', b.dataset.nb); if (!c) return;
@@ -3416,7 +3428,8 @@ async function viewTopic(el, id) {
 // Lộ trình học thêm chủ đề trước; Kho từ tự động chỉ chạy khi lộ trình đã thêm hết chủ đề
 const autoFeed = async (quiet = true) => {
   let r; try { r = await pathFeed(RANK.tier || 0); } catch { r = { added: 0, exhausted: true }; }
-  return (r.added || 0) + (r.exhausted ? (await feedVocab(quiet, RANK.tier || 0)) || 0 : 0);
+  let x = 0; try { x = await exprFeed((await settings()).exprPerDay ?? 3); } catch {} // v3.22.0: cách nói hàng ngày xen vào hàng thẻ mới
+  return x + (r.added || 0) + (r.exhausted ? (await feedVocab(quiet, RANK.tier || 0)) || 0 : 0);
 };
 const feedInfo = () => vocabFeedInfo(RANK.tier || 0);
 
@@ -3647,6 +3660,8 @@ async function viewMore(el) {
       </label>
       <label for="npd" style="margin-top:0">Số thẻ mới mỗi ngày</label>
       <input type="number" id="npd" min="0" max="100" value="${S.newPerDay}">
+      <label for="xpd" style="margin-top:12px">Cách nói hàng ngày xen vào ôn tập <span class="muted small">(lóng, idiom, thân mật ↔ trang trọng)</span></label>
+      <select id="xpd">${[0, 2, 3, 5, 8].map((n) => `<option value="${n}" ${(S.exprPerDay ?? 3) === n ? 'selected' : ''}>${n ? `${n} cách nói mỗi ngày` : 'Tắt'}</option>`).join('')}</select>
       <label style="margin-top:12px">Giới hạn số thẻ ôn tối đa mỗi ngày <span class="muted small">(tránh ngợp khi tồn thẻ)</span></label>
       <div class="rate-pills" id="capPills">
         ${capOpts.map((n) => `<button type="button" class="pill-opt ${(Number(S.maxReviewPerDay) || 0) === n ? 'active' : ''}" data-cap="${n}">${n === 0 ? 'Không giới hạn' : `${n} thẻ`}</button>`).join('')}
@@ -3722,6 +3737,7 @@ async function viewMore(el) {
         <div class="muted" style="margin-top:6px">${esc(f.idx.credits)}</div>`;
       $('#fst').onchange = async (e) => { await setMeta('feed', { start: e.target.value, chunk: -1 }); toast('Từ mới tiếp theo sẽ lấy từ ' + e.target.value); await autoFeed(false); renderFeed(); };
     });
+    $('#xpd').onchange = async (e) => { await saveS({ exprPerDay: +e.target.value }); toast(+e.target.value ? `Mỗi ngày xen ${e.target.value} cách nói vào phần ôn` : 'Đã tắt cách nói hàng ngày trong phần ôn'); };
     $('#npd').onchange = async (e) => { await saveS({ newPerDay: Math.max(0, +e.target.value || 0) }); await autoFeed(false); renderFeed(); };
     renderFeed();
     $('#ttsEng').onchange = async (e) => {

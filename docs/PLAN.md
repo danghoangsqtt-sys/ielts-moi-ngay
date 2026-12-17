@@ -1,6 +1,6 @@
 # PLAN phát triển · IELTS Mỗi Ngày
 
-Cập nhật 15/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
+Cập nhật 17/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 
 ## Quy trình mỗi lần thay đổi
 1. Đọc SPEC, chọn đúng một mục trong PLAN, ghi rõ tiêu chí hoàn thành.
@@ -11,6 +11,7 @@ Cập nhật 15/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 6. Gộp vào `main`. Vercel tự triển khai.
 
 ## Đã xong
+- [x] v3.22.1 🔬 Kiểm toán toàn diện (`/vp-audit`): chuẩn hoá học thuật Writing (tách TA/TR, sửa số liệu Task 1 `wb1-water`/`wb1-internet`/`t1_energy`, bổ sung hiện tại hoàn thành bị động cho bản đồ Past→Now, bộ phân tích kiểm tra riêng Task 1 Overview/ý kiến cá nhân), mở rộng Speaking Part 2 đạt ~180–200 từ, sửa lỗi vỡ thanh điều hướng trên tablet/desktop dọc (`1024×1366`, `1280×1600`), tối ưu tra mạng Sổ tay & dọn `dictCache`, đồng bộ hồ sơ ViePilot/Docs (`ielts-v194`).
 - [x] v3.5.0 🗣️ Nói từ gốc: 7 chặng Speaking (Words & Chunks, Short Answers, Extend, Part 1, Part 2 Cue Card, Part 3, Thi thử), máy nhận giọng nói chấm từng câu, ghi âm thay thế khi máy không hỗ trợ.
 - [x] v3.4.0 🎧 Nghe từ gốc đủ 7 chặng: Multiple Choice, Matching, Map / Plan Labelling, Note & Sentence Completion (mỗi chặng 12 màn + thi chặng), 🎓 Thi thử 3 đề × 4 phần nghe 1 lần.
 - [x] v3.3.0 🎧 Nghe từ gốc Chặng 2 Form Completion (`data/listening/path/form.json`): 12 màn gọi điện, 3 nấc chọn → gõ có bẫy sửa lời → như đề thật, thi chặng phiếu 9 ô.
@@ -196,12 +197,12 @@ Cập nhật 15/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - **30A (v3.1.0)**: trang 🎧 Nghe từ gốc + bộ máy nghe + Chặng 1. **30B–30F**: mỗi phase một chặng. **30G (v3.7.0)**: 3 đề thi thử.
 - ✅ 30A xong ở v3.1.0 (`ielts-v169`): lộ trình 🎧 Nghe từ gốc (7 chặng, chỉ chặng 1 mở), máy đọc hội thoại 2 giọng, 3 chế độ lời bài (hiện / hiện sau khi trả lời / ẩn như đề thật), Chặng 1 Numbers & Spelling 12 màn + thi chặng (nghe tối đa 2 lần).
 - ✅ v3.1.1 (`ielts-v170`): sửa tràn bố cục trên điện thoại (lưới màn `.ml-rounds` dùng `minmax(0,1fr)`, tên màn tối đa 2 dòng; nút Hướng dẫn/Cài đặt chỉ còn biểu tượng khi ≤480px).
-- [ ] 30B (v3.2.0): Chặng 2 Form Completion.
-- [ ] 30C (v3.3.0): Chặng 3 Multiple Choice.
-- [ ] 30D (v3.4.0): Chặng 4 Matching.
-- [ ] 30E (v3.5.0): Chặng 5 Map / Plan Labelling.
-- [ ] 30F (v3.6.0): Chặng 6 Note & Sentence Completion.
-- [ ] 30G (v3.7.0): Chặng 7 Thi thử Listening.
+- [x] 30B (v3.3.0): Chặng 2 Form Completion.
+- [x] 30C (v3.4.0): Chặng 3 Multiple Choice.
+- [x] 30D (v3.4.0): Chặng 4 Matching.
+- [x] 30E (v3.4.0): Chặng 5 Map / Plan Labelling.
+- [x] 30F (v3.4.0): Chặng 6 Note & Sentence Completion.
+- [x] 30G (v3.4.0): Chặng 7 Thi thử Listening.
 
 ## v3.6 → v3.8 · 🌌 Phong cách Starglade cho 3 thế giới game (Phase 31)
 - Brainstorm: `docs/brainstorm/session-2026-12-16-starglade-worlds.md`. Người học là đồng tác giả Starglade, cho phép dùng tài nguyên. Ngân sách ≤ 8 MB mỗi thế giới, tải lười.
@@ -218,6 +219,8 @@ Cập nhật 15/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - ✅ 35 (v3.17.0): Chơi giải trí Thế giới 3D dùng chiêu Q W E R của Lữ khách Starglade (⚡ Năng lượng từ câu đúng, hồi chiêu, tuyệt kỹ R).
 - ✅ 36 (v3.18.0): Icon chiêu thật của Starglade cho 8 Lữ khách, Lữ khách mở khoá theo cấp bậc IELTS (Thế giới 3D + Thảo Nguyên).
 - ✅ 37 (v3.19.0): Chơi giải trí: mỗi câu đúng tự tung một chiêu ngẫu nhiên của Lữ khách, không cần bấm nút chiêu.
+- ✅ 40 (v3.22.0): Cách nói hàng ngày: 216 cách nói theo bậc văn phong lóng → trang trọng, liên kết cảnh phim/YouTube, lưu nhiều vào Sổ tay, luyện đổi văn phong, tự xen vào ôn mỗi ngày.
+- Gợi ý tiếp: thêm chủ đề cách nói (du lịch, công nghệ, thời tiết, phàn nàn, khen ngợi), nhập thêm từ bộ do người học tự soạn.
 - ✅ 39 (v3.21.0): Tự thêm từ vựng/collocation (nghĩa, từ loại, IPA, ví dụ, thông tin kèm theo) và Sổ tay từ vựng có thư mục, chuyển thư mục, 🎯 ưu tiên ôn.
 - ✅ 38 (v3.20.0): Chơi giải trí đánh trên bản đồ: đòn đánh thường và chiêu Q W E theo chỉ số, hiệu ứng Starglade; câu hỏi khung nhỏ phía trên.
 - [ ] 33C: bãi cỏ đụng độ trên cao nguyên Thảo Nguyên, minimap cho vùng mới.

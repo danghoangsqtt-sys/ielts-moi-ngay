@@ -1,5 +1,5 @@
 // Toàn bộ hằng số cân bằng và cấu hình cốt lõi của IELTS Mỗi Ngày (Task 1.4).
-export const APP_VERSION = '3.21.0'; // tăng cùng VERSION trong sw.js
+export const APP_VERSION = '3.22.1'; // tăng cùng VERSION trong sw.js
 export const SCHEMA_VERSION = 7;
 export const SEEN_CORRECT_DAYS = 14;
 export const QTYPE_LABEL = {
@@ -8,11 +8,18 @@ export const QTYPE_LABEL = {
   form_completion: 'Form completion',
 };
 export const WRITING_RUBRIC = [
-  { id: 'tr', name: 'TR / TA (Đáp ứng đề)', qs: ['Trả lời đủ mọi yêu cầu của đề bài', 'Có câu tổng quan (Overview) hoặc quan điểm rõ ràng', 'Có số liệu hoặc ví dụ minh hoạ cụ thể'] },
-  { id: 'cc', name: 'CC (Mạch lạc & liên kết)', qs: ['Chia đoạn rõ ràng (Mở – Thân – Kết)', 'Mỗi đoạn thân bài tập trung vào 1 ý chính', 'Dùng từ nối hợp lý, không lặp hoặc lạm dụng'] },
-  { id: 'lr', name: 'LR (Từ vựng)', qs: ['Dùng từ vựng đa dạng đúng chủ đề, tránh lặp từ', 'Có ít nhất 2–3 collocation tự nhiên', 'Đã soát chính tả và dạng từ (n/v/adj/adv)'] },
-  { id: 'gra', name: 'GRA (Ngữ pháp)', qs: ['Kết hợp câu đơn và câu phức/câu ghép', 'Chia đúng thì và hoà hợp chủ ngữ – động từ', 'Dấu câu và cấu trúc câu rõ ràng, dễ đọc'] },
+  { id: 'tr', label: 'TR', name: 'TR (Task Response · Đáp ứng đề)', qs: ['Trả lời đủ mọi vế câu hỏi của đề bài, không lạc đề', 'Nêu quan điểm rõ ràng và nhất quán từ Mở bài tới Kết bài', 'Mỗi luận điểm đều có giải thích lý do và ví dụ minh hoạ cụ thể'] },
+  { id: 'cc', label: 'CC', name: 'CC (Coherence & Cohesion · Mạch lạc)', qs: ['Chia đoạn rõ ràng (Mở – Thân 1 – Thân 2 – Kết)', 'Mỗi đoạn thân bài tập trung vào 1 ý chính rõ ràng', 'Dùng từ nối và từ quy chiếu (this, such, their) tự nhiên, không lạm dụng'] },
+  { id: 'lr', label: 'LR', name: 'LR (Lexical Resource · Từ vựng)', qs: ['Dùng từ vựng đa dạng đúng chủ đề, paraphrase tránh lặp từ', 'Có ít nhất 2–3 collocation tự nhiên và văn phong học thuật', 'Đã soát chính tả và dạng từ (n/v/adj/adv)'] },
+  { id: 'gra', label: 'GRA', name: 'GRA (Grammatical Range & Accuracy · Ngữ pháp)', qs: ['Kết hợp câu đơn và câu phức/câu ghép tự nhiên', 'Chia đúng thì và hoà hợp chủ ngữ – động từ', 'Dấu câu và cấu trúc câu rõ ràng, ít lỗi ảnh hưởng nghĩa'] },
 ];
+export const WRITING_RUBRIC_T1 = [
+  { id: 'tr', label: 'TA', name: 'TA (Task Achievement · Hoàn thành yêu cầu biểu đồ)', qs: ['Có câu Overview nêu rõ xu hướng/điểm nổi bật chung (không nhồi số liệu vụn)', 'Trích số liệu chính xác, có chọn lọc và so sánh các nhóm chính', 'Khách quan tuyệt đối: không suy đoán nguyên nhân, không nêu ý kiến cá nhân (I think…)'] },
+  { id: 'cc', label: 'CC', name: 'CC (Coherence & Cohesion · Mạch lạc)', qs: ['Chia 4 đoạn rõ ràng (Mở bài · Overview · Thân bài 1 · Thân bài 2)', 'Nhóm số liệu hợp lý theo xu hướng hoặc đặc điểm chung', 'Dùng từ nối so sánh (while, whereas, in contrast) tự nhiên'] },
+  { id: 'lr', label: 'LR', name: 'LR (Lexical Resource · Từ vựng)', qs: ['Paraphrase đề bài ở mở bài, đa dạng từ tả xu hướng và so sánh', 'Dùng đúng đơn vị và collocation mô tả số liệu (account for, percentage points…)', 'Đã soát chính tả và dạng từ (rise/rose, sharp/sharply…)'] },
+  { id: 'gra', label: 'GRA', name: 'GRA (Grammatical Range & Accuracy · Ngữ pháp)', qs: ['Dùng đúng thì theo mốc thời gian (quá khứ / hiện tại / tương lai / bị động)', 'Kết hợp nhiều cấu trúc tả số liệu (which, compared with, followed by…)', 'Dấu câu, giới từ số liệu (from…to, by, at) và số ít/nhiều chính xác'] },
+];
+export const rubricForTask = (task) => (/task\s*1/i.test(String(task || '')) ? WRITING_RUBRIC_T1 : WRITING_RUBRIC);
 
 export const DEFAULTS = {
   newPerDay: 40,
@@ -57,7 +64,7 @@ export const POS_VI = {
   'phr v': 'Cụm động từ', idiom: 'Thành ngữ', colloc: 'Cụm từ cố định',
 };
 export const REGISTER_LABEL = {
-  formal: 'Trang trọng', academic: 'Học thuật', neutral: 'Thông dụng', informal: 'Giao tiếp',
+  formal: 'Trang trọng', academic: 'Học thuật', neutral: 'Thông dụng', informal: 'Giao tiếp', slang: 'Tiếng lóng',
 };
 
 // Ôn tập ngắt quãng (SRS)
