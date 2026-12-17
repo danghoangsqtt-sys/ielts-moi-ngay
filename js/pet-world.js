@@ -16,7 +16,9 @@ import { makeSpirit } from './sg/spirits.js';
 import { makeSpecies3D } from './pet-3d-species.js';
 import { gameLoader } from './game-loader.js';
 import { stopSpeech } from './speech.js';
-import { makePilot, PILOTS, pilotById } from './sg/pilots.js';
+import { makePilot, PILOTS, pilotById, pilotOpen } from './sg/pilots.js';
+import { TIERS } from './balance.js';
+import { skillIconStyle } from './w3d/pilot-skills.js';
 import { getRpg, saveRpg } from './rpg-store.js';
 import { createArena, ARENA_LAYOUT } from './pet-world-arena.js';
 import { walkHeight, canWalk, NORTH, northHL } from './pet-world-terrain.js';
@@ -1286,18 +1288,20 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     inBattle = true;
     resetJoy();
     const rpg = await getRpg();
-    const owned = new Set(['sola', ...(rpg.pilots || [])]);
+    const owned = rpg.pilots || [];
     const active = rpg.pilot || 'sola';
-    const gold = (await getMeta('wallet', {})).gold || 0;
+    const rt = ctx.getRank?.()?.tier || 0;
     const cards = PILOTS.map((p) => {
-      const has = owned.has(p.id);
+      const has = pilotOpen(p, rt, owned);
       const act = p.id === active;
+      const T = TIERS[p.tier] || TIERS[0];
       const btn = act ? '<span class="pw-pilot-on">Đang dùng</span>'
         : has ? `<button type="button" class="btn small" data-pick="${p.id}">Chọn</button>`
-          : `<button type="button" class="btn small primary" data-buy="${p.id}" ${gold < p.price ? 'disabled' : ''}>🪙 ${p.price}</button>`;
+          : `<span class="pw-pilot-lock">🔒 ${esc(T.name)}<br>Band ${T.band}</span>`;
       return `<div class="pw-pilot${act ? ' on' : ''}${has ? '' : ' locked'}">
         <img src="./assets/sg/pilots/${p.id}.webp" alt="" loading="lazy" width="72" height="72">
-        <b>${esc(p.name)}</b><small>${esc(p.title)}</small>${btn}
+        <b>${esc(p.name)}</b><small>${esc(p.title)}</small>
+        <span class="pw-pilot-sk">${[0, 1, 2, 3].map((i) => `<i style="${skillIconStyle(p.id, i)}"></i>`).join('')}</span>${btn}
       </div>`;
     }).join('');
     sheetEl.hidden = false;
@@ -1306,7 +1310,7 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       <div class="pet-modal-head">
         <div>
           <div class="pet-modal-title">🧭 Lữ khách</div>
-          <div class="muted small">Bạn có 🪙 ${gold} vàng. Vàng có được khi làm xong bài học và trò chơi.</div>
+          <div class="muted small">Lữ khách mở khoá theo cấp bậc IELTS của bạn: học lên bậc mới là có thêm người đồng hành.</div>
         </div>
         <button type="button" class="icon-btn" id="pwSheetX" aria-label="Đóng">✕</button>
       </div>
@@ -1331,15 +1335,6 @@ export async function mountPetWorld(hostEl, ctx = {}) {
       openPilotSheet();
     };
     sheetEl.querySelectorAll('[data-pick]').forEach((b) => { b.onclick = () => wear(b.dataset.pick); });
-    sheetEl.querySelectorAll('[data-buy]').forEach((b) => {
-      b.onclick = async () => {
-        const p = pilotById(b.dataset.buy);
-        if (!ctx.spendGold || !(await ctx.spendGold(p.price))) return toast('Chưa đủ vàng. Học thêm một bài để nhận vàng nhé.', 2600);
-        await saveRpg((r) => { r.pilots = [...new Set([...(r.pilots || []), p.id])]; });
-        toast(`🎉 Đã mở khoá ${p.name}`, 2200);
-        wear(p.id);
-      };
-    });
   }
 
   async function openFarmSheet(tab = 'plots', selectedSeed = null) {

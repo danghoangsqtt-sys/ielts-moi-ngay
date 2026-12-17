@@ -335,3 +335,18 @@
   .w3d-sheet{left:50%;right:auto;width:min(620px,calc(100% - 32px));transform:translate(-50%,105%);border:1px solid #e9e9e7;border-bottom:0}
   .w3d-sheet.open{transform:translate(-50%,0)}
 }
+/* v3.17.0: Chơi giải trí, chiêu Q W E R của Lữ khách Starglade */
+.w3d-sk.pk{background:var(--c);box-shadow:0 0 0 2px rgba(255,255,255,.9),0 3px 10px rgba(15,15,15,.25)}
+.w3d-sk.pk .ic{position:absolute;inset:3px;border-radius:50%;background-color:#1d2a4a}
+.w3d-sk.pk small{position:absolute;right:-3px;bottom:-3px;min-width:18px;height:18px;border-radius:9px;background:#1f2033;color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0;box-shadow:0 0 0 2px #fff}
+.w3d-sk.pk.sel{box-shadow:0 0 0 3px var(--c),0 3px 10px rgba(15,15,15,.25)}
+
+.w3d-pil{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:8px;border:1px solid #e9e9e7;border-radius:10px;background:#fff;color:var(--tx);font:inherit;margin-bottom:6px}
+.w3d-pil.on{border-color:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 45%,transparent)}
+.w3d-pil img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#1d2a4a;flex:none}
+.w3d-pil.lock{opacity:.6}.w3d-pil.lock img,.w3d-pil.lock .sk i{filter:grayscale(.8)}
+.w3d-pil .g{display:flex;flex-direction:column;gap:2px;min-width:0}
+.w3d-pil .g small{font-size:12px;color:var(--mut)}
+.w3d-pil .sk{display:flex;gap:4px;margin:2px 0}
+.w3d-pil .sk i{width:28px;height:28px;border-radius:6px;background-color:#1d2a4a}
+.w3d-pil .st{font-weight:600}

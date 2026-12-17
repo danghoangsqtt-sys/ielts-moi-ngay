@@ -2,6 +2,30 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.19.0 · 2026-12-17
+
+- 🎮 Chơi giải trí (Thế giới 3D): bỏ thanh chiêu và ⚡ Năng lượng trong trận để người học tập trung vào câu hỏi. Mỗi câu trả lời đúng tự tung một chiêu ngẫu nhiên (Q, W hoặc E) của Lữ khách, kèm hiệu ứng và tác dụng (làm chậm, khiên, lướt né, hồi máu); đủ ◆◆◆ thì câu đúng tiếp theo tung chiêu R.
+- Sát thương vẫn tính theo câu trả lời đúng như chế độ học 4 kỹ năng; thưởng không đổi.
+- `ielts-v190`.
+
+## 3.18.0 · 2026-12-17
+
+- 🎴 Icon chiêu thật của Starglade: 4 nút kỹ năng (Chơi giải trí) và thanh chiêu trong trận dùng icon Q W E R cắt từ `art/start/moves.webp` và `flight.webp` của Starglade (`assets/sg/skills/<id>.webp`).
+- ⚔️ Bộ chiêu đúng của từng Lữ khách theo dữ liệu Starglade (Kiri: Lưỡi Gió, Gió Ngược, Vượt Sườn Núi, Phá Bão; Tavi: Pháo Hiệu…; Luma có chiêu R hồi máu Cánh Én Về Nhà).
+- 🧭 Lữ khách mở khoá theo cấp bậc IELTS: Sola có sẵn, Kiri bậc Học việc từ vựng (Band 2), Tavi Band 3, Vela 3.5, Luma 4, Tarn 4.5, Brin 5, Orro 5.5. Không còn mua bằng vàng; Lữ khách đã mua ở bản cũ vẫn giữ.
+- Thế giới 3D › Cài đặt có hàng "🧭 Lữ khách" để đổi nhân vật (thế giới tải lại với Lữ khách mới). Thảo Nguyên dùng cùng luật mở khoá, thẻ Lữ khách có icon 4 chiêu.
+- `ielts-v189`.
+
+## 3.17.0 · 2026-12-17
+
+- 🎮 Thế giới 3D › Chơi giải trí dùng bộ chiêu Q W E R của Lữ khách Starglade (8 Lữ khách, mỗi người 4 chiêu riêng: Sola có Tia Lumen, Mặt Trời Ban Trưa, Lướt Sáng, Giáo Bình Minh…).
+  - Trả lời đúng câu từ vựng nạp ⚡ Năng lượng (tối đa 5); Q tốn 1, W và E tốn 2, có thời gian hồi chiêu như Starglade.
+  - Đủ 4 câu đúng trong trận mở chiêu R (tuyệt kỹ): tia lớn, đập vòng hay nhảy bổ, quái choáng bỏ lượt phản công.
+  - Hiệu ứng chiêu: làm chậm (đòn phản công yếu đi), khiên chặn trọn một đòn rồi nổ trả, lướt né đòn kế tiếp và câu đúng sau chắc chắn chí mạng, vòng hồi máu.
+  - Ngoài bản đồ, cụm nút kỹ năng đổi thành Q W E R của Lữ khách; chạm để xem chiêu.
+  - Không có chiêu nào tự cộng điểm: Năng lượng chỉ đến từ câu trả lời đúng, EXP vẫn tính theo số câu đúng.
+- `ielts-v188`.
+
 ## 3.16.1 · 2026-12-16
 
 - 🔇 Sửa: bài nghe không còn đọc tiếp sau khi rời trận, trả lời xong hoặc trận kết thúc (Thế giới 3D, Thảo Nguyên, Đấu PvP).

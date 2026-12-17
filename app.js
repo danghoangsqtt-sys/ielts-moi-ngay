@@ -743,6 +743,7 @@ async function viewGames(el) {
         goBack: () => go('games'),
         goTab: (tab) => go(tab),
         fail: (msg) => { toast(msg, 3500); go('games'); },
+        reopen: () => go('games', 'w3d', 'Thế giới Phiêu lưu 3D'), // đổi Lữ khách: tải lại thế giới
       });
     } catch (err) {
       (await import('./js/game-loader.js')).gameLoader.done(true);

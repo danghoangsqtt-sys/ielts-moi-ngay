@@ -566,6 +566,21 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Thế giới 3D › Cài đặt: hàng "🎮 Kiểu chơi" đứng đầu, có dòng mô tả; `relax` giữ nguyên khoá cũ.
 - Nút Đánh 92 px, biểu tượng SVG hai thanh kiếm, vòng sáng; nhãn ngữ cảnh (Nói, Chơi…) hiện biểu tượng cảm xúc trên nền xanh.
 
+### 4.76 Chơi giải trí dùng chiêu Lữ khách Starglade (v3.17.0)
+- `js/w3d/pilot-skills.js`: `PILOT_KITS` 8 Lữ khách × Q W E R (tên Việt + tên gốc Starglade, kiểu bolt/zone/heal/shield/vault/beam/circle/leap), `EN_MAX` 5, `ULT_NEED` 4.
+- Chỉ khi `meta.w3d.relax`: trận có thanh ⚡ Năng lượng và 4 nút chiêu (hồi chiêu theo giây); câu đúng +1 ⚡ và +1 vạch R; tuyệt kỹ ◆ cũ tắt trong chế độ này.
+- Chiêu không vượt giới hạn % máu quái mỗi đòn (`SKILL_CAP`, boss theo `BOSS_CAP`). Thưởng vẫn tính ở `finish()` như cũ (EXP theo câu đúng). Không đổi cấu trúc dữ liệu.
+
+### 4.77 Icon chiêu Starglade, Lữ khách mở theo bậc IELTS (v3.18.0)
+- `assets/sg/skills/<pilot>.webp`: dải 4 ô 96 px (Q W E R), cắt từ `art/start/moves.webp` (Lữ khách 0–9) và `flight.webp` (Tarn, Brin) của Starglade; `skillIconStyle(pilot, i)`.
+- `PILOT_KITS` theo bộ chiêu thật trong `formation.js` của Starglade; Lữ khách `tavi` = nhân vật `pip` (Tavi). Thêm kiểu `bloom` (R hồi 35% máu + sát thương).
+- `PILOTS[].tier` (chỉ số `TIERS`) thay `price`; `pilotOpen(p, rankTier, meta.rpg.pilots)`: đủ bậc hoặc đã mua ở bản cũ. Không đổi cấu trúc dữ liệu.
+- Thế giới 3D: menu `pilot` (từ Cài đặt), chọn xong lưu `meta.rpg.pilot` rồi `host.reopen()` tải lại thế giới.
+
+### 4.78 Chơi giải trí: câu đúng tự tung chiêu (v3.19.0)
+- Thay mục 4.76 phần thanh chiêu: trận không hiện nút chiêu, không có Năng lượng/hồi chiêu. `answer()` đúng → `skillFx(chiêu)`: ngẫu nhiên Q/W/E, hoặc R khi `b.sp >= SKILL_MAX` (◆ như chế độ thường). Sát thương = đòn đánh thường (R nhân `SKILL_MUL`), chiêu chỉ thêm hiệu ứng và tác dụng phụ (`weak`, `shield`, `dodgeNext`, `critNext`, `stun`, hồi máu).
+- Ngoài bản đồ vẫn hiện icon Q W E R của Lữ khách (chạm để xem chiêu).
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |
