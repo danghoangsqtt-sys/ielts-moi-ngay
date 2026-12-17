@@ -20,6 +20,7 @@ import { getRpg, saveRpg, catchProb } from './rpg-store.js';
 import { lookOf, makeWings } from './w3d/looks.js';
 import { makePilot, makePilotNow, loadPilot } from './sg/pilots.js';
 import { makeFx, SKILL_FX, SKILL_MAX, SKILL_MUL, HIT_COLOR } from './w3d/fx.js';
+import { kitOf, EN_MAX, ULT_NEED, SKILL_DMG, SKILL_CAP } from './w3d/pilot-skills.js';
 import { makeAdventure, advOf, MATS, RECIPES } from './w3d/adventure.js';
 import { makeSandbox, SB_MATS, CONSUMABLES, bagOf } from './w3d/sandbox.js';
 import { runPuzzle, PUZZLES } from './w3d/puzzles.js';
@@ -696,10 +697,23 @@ async function mountInner(el, host) {
     if (!battle) heroAct(b.dataset.mode === 'listen' || b.dataset.mode === 'speak' ? 'Spellcast_Raise' : 'Block', 1.4);
     root.querySelectorAll('.w3d-sk').forEach((x) => x.classList.toggle('sel', x === b));
     const m = nearest('mob', 9);
+    const x = S.relax && b.classList.contains('pk') ? kitOf(rpg.pilot || 'sola').kit[+b.dataset.i] : null;
     if (m) auto = { kind: 'mob', ent: m };
+    else if (x) feed(`<span class="s">[Chiêu ${x.key}]</span> ${x.em} <b>${esc(x.name)}</b> (${esc(x.en)}): ${esc(x.desc)} Vào trận, trả lời đúng để nạp ⚡ rồi tung chiêu.`);
     else feed(`<span class="s">[Kỹ năng]</span> Đã chọn ${MODES[nextMode].em} ${MODES[nextMode].name}. Lại gần quái để ra đòn.`);
   }));
   root.querySelector('.w3d-sk[data-mode="read"]').classList.add('sel');
+  // v3.17.0: Chơi giải trí thì cụm nút kỹ năng hiện bộ chiêu Q W E R của Lữ khách
+  function fieldSkills() {
+    const kit = S.relax ? kitOf(rpg.pilot || 'sola') : null;
+    root.querySelectorAll('.w3d-sk').forEach((b, i) => {
+      const x = kit?.kit[i];
+      b.dataset.i = i; b.classList.toggle('pk', !!x);
+      if (x) { b.style.setProperty('--c', kit.color); b.title = `${x.name} (${x.en})`; b.innerHTML = `<span class="ic">${x.em}</span><small>${x.key}</small>`; }
+      else { const v = MODES[b.dataset.mode]; b.title = ''; b.innerHTML = `${v.em}<small>${v.name}</small>`; }
+    });
+  }
+  fieldSkills();
   let atkIc = 'atk'; // biểu tượng đang hiện trên nút Đánh
   $('#wAtk').addEventListener('click', () => {
     const ae = adv.near(2.2);
@@ -964,7 +978,9 @@ async function mountInner(el, host) {
     m.tx = m.x; m.tz = m.z;
     rpg = await saveRpg((r) => { if (!r.seen.includes(m.spec.id)) r.seen.push(m.spec.id); });
     m.view.act('taunt', { once: true });
-    battle = { m, spec: m.spec, hp: m.hp, maxHp: m.hp, combo: 0, sp: 0, mode: nextMode, q: null, ans: null, msg: '', correct: {}, catching: false, done: null, timer: 0, style: styleNow() };
+    battle = { m, spec: m.spec, hp: m.hp, maxHp: m.hp, combo: 0, sp: 0, mode: nextMode, q: null, ans: null, msg: '', correct: {}, catching: false, done: null, timer: 0, style: styleNow(),
+      // v3.17.0: Chơi giải trí dùng bộ chiêu Q/W/E/R của Lữ khách Starglade
+      kit: S.relax ? kitOf(rpg.pilot || 'sola') : null, en: 0, ult: 0, cdAt: {} };
     battle.q = buildQ(battle.mode);
     renderBattle();
   }
@@ -993,11 +1009,11 @@ async function mountInner(el, host) {
     } else {
       body = `<div class="w3d-opts">${q.opts.map((o, k) => { const cls = b.ans == null ? '' : isRight(o, k) ? 'ok' : k === b.ans ? 'no' : ''; return `<button class="${cls}" data-k="${k}" ${b.ans != null ? 'disabled' : ''}>${q.label(o)}</button>`; }).join('')}</div>`;
     }
-    openSheet(`<div class="w3d-brow"><span>${STYLE[b.style].em} <b>${b.m.elite ? '★ ' : ''}${esc(s.name)}</b> · Lv ${b.m.lv}${b.m.elite ? ' · Tinh anh' : ''}</span><span class="w3d-hpbar"><i style="width:${hpPct}%"></i></span>${b.combo >= 2 ? `<span class="combo">Combo x${b.combo} 🔥</span>` : ''}<span class="w3d-sp ${b.sp >= SKILL_MAX ? 'full' : ''}" title="Tuyệt kỹ: ${SKILL_MAX} câu đúng thì câu đúng tiếp theo tung ${esc((SKILL_FX[b.mode] || SKILL_FX.read).name)}">${'◆'.repeat(b.sp)}${'◇'.repeat(SKILL_MAX - b.sp)}${b.sp >= SKILL_MAX ? ` ${(SKILL_FX[b.mode] || SKILL_FX.read).em} Sẵn sàng` : ''}</span></div>
-      ${S.relax ? '<div class="w3d-chips"><span class="w3c on">🎮 Chơi giải trí: câu hỏi nhanh</span></div>' : `<div class="w3d-chips">${chips}</div>`}
+    openSheet(`<div class="w3d-brow"><span>${STYLE[b.style].em} <b>${b.m.elite ? '★ ' : ''}${esc(s.name)}</b> · Lv ${b.m.lv}${b.m.elite ? ' · Tinh anh' : ''}</span><span class="w3d-hpbar"><i style="width:${hpPct}%"></i></span>${b.combo >= 2 ? `<span class="combo">Combo x${b.combo} 🔥</span>` : ''}${b.kit ? '' : `<span class="w3d-sp ${b.sp >= SKILL_MAX ? 'full' : ''}" title="Tuyệt kỹ: ${SKILL_MAX} câu đúng thì câu đúng tiếp theo tung ${esc((SKILL_FX[b.mode] || SKILL_FX.read).name)}">${'◆'.repeat(b.sp)}${'◇'.repeat(SKILL_MAX - b.sp)}${b.sp >= SKILL_MAX ? ` ${(SKILL_FX[b.mode] || SKILL_FX.read).em} Sẵn sàng` : ''}</span>`}</div>
+      ${b.kit ? pkBarHtml(b) : S.relax ? '<div class="w3d-chips"><span class="w3c on">🎮 Chơi giải trí: câu hỏi nhanh</span></div>' : `<div class="w3d-chips">${chips}</div>`}
       <div class="w3d-q">${q.head}</div>
       ${body}
-      <div class="w3d-msg">${b.msg || `Đúng thì chém, sai thì ${esc(s.name)} phản đòn và bạn mất máu. Hết máu là thua, mất một ít EXP. Thắng trận cộng EXP và chỉ số ${SKILLS[skOf(b.mode)].em} ${SKILLS[skOf(b.mode)].name}.`}</div>
+      <div class="w3d-msg">${b.msg || (b.kit ? `Trả lời đúng để nạp ⚡ Năng lượng rồi tung chiêu Q W E. Đủ ${ULT_NEED} câu đúng thì mở chiêu R của ${esc(b.kit.name || 'Lữ khách')}.` : '') || `Đúng thì chém, sai thì ${esc(s.name)} phản đòn và bạn mất máu. Hết máu là thua, mất một ít EXP. Thắng trận cộng EXP và chỉ số ${SKILLS[skOf(b.mode)].em} ${SKILLS[skOf(b.mode)].name}.`}</div>
       <div class="w3d-row">
         <button class="w3d-btn" id="bRun">Chạy</button>
         <button class="w3d-btn ${hpPct <= 45 && rpg.orbs > 0 ? 'pri' : ''}" id="bCatch" ${!rpg.orbs || b.catching || s.noCatch ? 'disabled' : ''}>${s.noCatch ? '🔮 Không thu phục được' : `🔮 Linh Cầu (${rpg.orbs || 0}) · ${prob}%`}</button>
@@ -1007,6 +1023,8 @@ async function mountInner(el, host) {
         <button class="w3d-btn" id="bStone" ${(advOf(rpg).mats.stone || 0) < 1 || (b.thrown || 0) >= 3 || b.hp <= 1 ? 'disabled' : ''} title="Ném đá: 10% máu quái, không bao giờ hạ gục, tối đa 3 lần mỗi trận">🪨 Ném đá (${advOf(rpg).mats.stone || 0})</button>
         <button class="w3d-btn" id="bHeal" ${(bagOf(rpg).heal || 0) < 1 || P.hp >= P.maxHp ? 'disabled' : ''}>🧪 Hồi máu (${bagOf(rpg).heal || 0})</button>
       </div>`, 'battle');
+    sheet.querySelectorAll('[data-pk]').forEach((btn) => { btn.onclick = () => castSkill(btn.dataset.pk); });
+    if (b.kit) updPk(true);
     sheet.querySelectorAll('[data-k]').forEach((btn) => { btn.onclick = () => answer(isRight(q.opts[+btn.dataset.k], +btn.dataset.k), +btn.dataset.k); });
     sheet.querySelectorAll('[data-m]').forEach((btn) => { btn.onclick = () => { b.mode = btn.dataset.m; nextMode = b.mode; b.q = buildQ(b.mode); b.msg = ''; b.typed = ''; renderBattle(); }; });
     const wf = $('#bW');
@@ -1110,6 +1128,94 @@ async function mountInner(el, host) {
     later(() => { fx.slash(V3(m.x, tgt.y, m.z + 0.2), col, { size: crit ? 3.3 : 2.5, yaw: hero.obj.rotation.y }); fx.sparks(tgt, col, crit ? 18 : 10, crit ? 7 : 5); if (crit) fx.ring(foot, col, { size: 3.5 }); }, 120);
     return 130;
   }
+  // ---------- v3.17.0: chiêu Lữ khách Starglade (Chơi giải trí) ----------
+  function pkBarHtml(b) {
+    const k = b.kit;
+    return `<div class="w3d-pk" style="--c:${k.color}"><div class="w3d-en" id="bEn"></div><div class="w3d-pkbar">${k.kit.map((x) => `<button class="w3d-pks ${x.key === 'R' ? 'ult' : ''}" data-pk="${x.key}" title="${esc(x.en)}: ${esc(x.desc)}"><b>${x.key}</b><i>${x.em}</i><small>${esc(x.name)}</small><em>${x.key === 'R' ? '' : `⚡${x.cost}`}</em><span class="cd"></span></button>`).join('')}</div></div>`;
+  }
+  let pkT = 0;
+  function updPk(force) {
+    const b = battle; if (!b?.kit || b.done) return;
+    const now = performance.now();
+    if (!force && now - pkT < 150) return; pkT = now;
+    const en = $('#bEn'); if (!en) return;
+    en.innerHTML = `<span>⚡ Năng lượng</span><span class="pips">${'<i class="on"></i>'.repeat(b.en)}${'<i></i>'.repeat(EN_MAX - b.en)}</span><span class="ug">R ${b.ult}/${ULT_NEED}</span>`;
+    for (const x of b.kit.kit) {
+      const btn = sheet.querySelector(`[data-pk="${x.key}"]`); if (!btn) continue;
+      const left = Math.max(0, ((b.cdAt[x.key] || 0) - now) / 1000);
+      const ok = x.key === 'R' ? b.ult >= ULT_NEED : b.en >= x.cost && left <= 0;
+      btn.disabled = !ok || b.catching || b.hp <= 0;
+      btn.classList.toggle('ready', ok);
+      btn.style.setProperty('--p', x.key === 'R' ? `${(b.ult / ULT_NEED) * 100}%` : left > 0 ? `${(1 - left / x.cd) * 100}%` : '100%');
+      btn.querySelector('.cd').textContent = left > 0 ? Math.ceil(left) : '';
+    }
+  }
+  function castSkill(key) {
+    const b = battle; if (!b?.kit || b.done || b.catching || b.hp <= 0) return;
+    const x = b.kit.kit.find((k) => k.key === key); if (!x) return;
+    const now = performance.now();
+    if (key === 'R') { if (b.ult < ULT_NEED) return; b.ult = 0; }
+    else { if (b.en < x.cost || (b.cdAt[key] || 0) > now) return; b.en -= x.cost; b.cdAt[key] = now + x.cd * 1000; }
+    const m = b.m, s = b.spec, c = b.kit.color, T = GT(), ST = STYLE[b.style];
+    const from = V3(P.x, HERO_H * 0.6, P.z), tgt = V3(m.x, m.tagH * 0.5, m.z), foot = V3(m.x, 0, m.z);
+    const yaw = Math.atan2(m.x - P.x, m.z - P.z);
+    const capR = isBoss(s.id) ? BOSS_CAP * (SKILL_CAP[x.kind] / 0.4) : SKILL_CAP[x.kind];
+    const dmg = SKILL_DMG[x.kind] ? Math.min(Math.ceil(b.maxHp * capR), Math.round((15 + tierIdx * 2 + T.atk) * SKILL_DMG[x.kind] * ST.dmg)) : 0;
+    let hitAt = 250, note = '';
+    if (key === 'R') { skillBanner({ em: x.em, name: x.name, color: c }); sfx.ult(); freeze = 0.12; }
+    else sfx.hit();
+    switch (x.kind) {
+      case 'bolt':
+        heroAct('Spellcast_Shoot', 1.4);
+        fx.bolt(from, tgt, c, { dur: 0.24, arc: 0.15, size: 0.9, onHit: () => { fx.sparks(tgt, c, 14, 6); fx.ring(foot, c, { size: 3 }); } });
+        b.weak = true; note = 'quái chậm lại'; break;
+      case 'zone':
+        heroAct('Spellcast_Raise', 1.3);
+        fx.sg.sigil({ x: m.x, y: 0, z: m.z }, { elem: c, radius: 2.4, life: 0.8 });
+        later(() => { fx.sg.ring({ x: m.x, y: 0, z: m.z }, { elem: c, radius: 3.6, life: 0.55, rune: true }); fx.sg.burst(tgt, { elem: c, count: 22, speed: 5 }); shake(0.25); }, 420);
+        hitAt = 450; b.weak = true; note = 'quái chậm lại'; break;
+      case 'heal': {
+        heroAct('Spellcast_Raise', 1.2);
+        fx.sg.sigil({ x: P.x, y: 0, z: P.z }, { elem: '#7dffb0', radius: 1.8, life: 1 });
+        const hv = Math.min(P.maxHp - P.hp, Math.ceil(P.maxHp * 0.25));
+        P.hp += hv;
+        later(() => { fx.sg.rise({ x: P.x, y: 0.2, z: P.z }, { elem: '#7dffb0', count: 18 }); dmgPop(`+${hv}`, P.x, HERO_H * 0.9, P.z, 'heal'); }, 350);
+        note = `hồi ${hv} ❤️`; break;
+      }
+      case 'shield':
+        heroAct('Block', 1.3);
+        fx.sg.shield(hero.obj, { elem: c, radius: 1.2, life: 2.2 });
+        fx.ring(V3(P.x, 0, P.z), c, { size: 3 });
+        b.shield = true; note = 'khiên chặn đòn phản công kế tiếp'; break;
+      case 'vault':
+        heroAct('Dodge_Forward', 1.4); P.lunge = 1;
+        fx.ring(V3(P.x, 0, P.z), c, { size: 3.2 });
+        later(() => fx.sg.slash(V3(m.x, m.tagH * 0.5, m.z), yaw, { elem: c, radius: 1.5, life: 0.3 }), 160);
+        b.dodgeNext = true; b.critNext = true; note = 'né đòn kế tiếp, câu đúng sau chắc chắn chí mạng'; break;
+      case 'beam':
+        heroAct('Spellcast_Long', 1.1);
+        for (let i = 0; i < 5; i++) later(() => { fx.sg.beam(from.clone(), tgt.clone(), { elem: c, width: 0.42, life: 0.2 }); fx.sg.burst(tgt, { elem: c, count: 10, speed: 5 }); shake(0.18); }, 180 + i * 140);
+        later(() => fx.sg.pillar({ x: m.x, y: 0, z: m.z }, { elem: c, radius: 1, height: 6, life: 0.6 }), 800);
+        hitAt = 820; break;
+      case 'circle':
+        heroAct('2H_Melee_Attack_Spin', 1.2);
+        fx.sg.sigil({ x: m.x, y: 0, z: m.z }, { elem: c, radius: 3.6, life: 0.7 });
+        later(() => { fx.sg.explode({ x: m.x, y: 0.4, z: m.z }, { elem: c, radius: 3 }); fx.ring(foot, c, { size: 8, dur: 0.7 }); shake(0.6); }, 520);
+        hitAt = 540; b.stun = true; note = 'quái choáng, bỏ lượt phản công'; break;
+      case 'leap':
+        heroAct('Jump_Full_Short', 1.2); P.lunge = 1;
+        later(() => { fx.sg.ring({ x: m.x, y: 0, z: m.z }, { elem: c, radius: 4.5, life: 0.6, rune: true }); fx.sg.spikes({ x: m.x, y: 0, z: m.z }, { elem: c, count: 8, radius: 1.4 }); fx.sparks(tgt, c, 26, 8); shake(0.6); }, 420);
+        hitAt = 440; b.stun = true; note = 'quái choáng, bỏ lượt phản công'; break;
+    }
+    if (dmg) {
+      b.hp = Math.max(0, b.hp - dmg);
+      later(() => { m.flash = 1; dmgPop(`${x.em}${dmg}`, m.x, m.tagH + 0.2, m.z, key === 'R' ? 'ult' : 'crit'); if (b.hp > 0) m.view.act('hit', { once: true }); }, hitAt);
+    }
+    b.msg = `${x.em} <b>${esc(x.name)}</b> (${esc(x.en)})${dmg ? ` · −${dmg} máu` : ''}${note ? ` · ${note}` : ''}`;
+    if (b.hp <= 0) { clearTimeout(b.timer); renderBattle(); later(() => finish(false), hitAt + 300); return; }
+    hud(); renderBattle();
+  }
+
   function skillBanner(k) {
     const d = document.createElement('div'); d.className = 'w3d-ult'; d.style.setProperty('--c', k.color);
     d.innerHTML = `<b>${k.em} ${esc(k.name)}</b><span>Tuyệt kỹ</span>`;
@@ -1140,7 +1246,7 @@ async function mountInner(el, host) {
   }
 
   async function answer(ok, k) {
-    const b = battle; if (!b || b.ans != null || b.done) return;
+    const b = battle; if (!b || b.ans != null || b.done || b.hp <= 0) return;
     stopSpeech();
     b.ans = k;
     const q = b.q, s = b.spec, m = b.m;
@@ -1151,11 +1257,12 @@ async function mountInner(el, host) {
       const sk = skOf(q.mode);
       b.correct[sk] = (b.correct[sk] || 0) + 1;
       const T = GT();
-      const crit = b.combo >= 3 || Math.random() < T.crit;
+      const crit = b.critNext || b.combo >= 3 || Math.random() < T.crit; b.critNext = false;
       // Tuyệt kỹ: đủ SKILL_MAX câu đúng thì câu đúng này tung chiêu (vẫn tối đa 40% máu quái mỗi đòn)
       const uk = SKILL_FX[q.mode] ? q.mode : SKILL_FX[b.mode] ? b.mode : 'read';
-      const ult = b.sp >= SKILL_MAX;
+      const ult = !b.kit && b.sp >= SKILL_MAX;
       b.sp = ult ? 0 : b.sp + 1;
+      if (b.kit) { b.en = Math.min(EN_MAX, b.en + 1); b.ult = Math.min(ULT_NEED, b.ult + 1); }
       // mỗi đòn tối đa 40% máu quái: luôn cần ít nhất 3 câu đúng để hạ một con
       const ST = STYLE[b.style];
       const dmg = Math.min(Math.ceil(b.maxHp * (isBoss(s.id) ? BOSS_CAP : 0.4)), Math.round((15 + tierIdx * 2 + T.atk + Math.min(b.combo, 5) * 3) * (crit ? 1.5 : 1) * (ult ? SKILL_MUL : 1) * ST.dmg * (sb.on('circle') ? 1.1 : 1)));
@@ -1193,9 +1300,19 @@ async function mountInner(el, host) {
       b.timer = later(nextTurn, q.kind === 'mcq' || q.kind === 'gap' ? 1600 : 1150);
     } else {
       b.combo = 0;
-      // Tầm xa: đứng xa nên có thể né đòn phản công
-      const dodge = STYLE[b.style].dodge && Math.random() < STYLE[b.style].dodge;
-      const hurt = dodge ? 0 : Math.max(1, Math.round((Math.round(m.atk * (b.enraged ? 1.3 : 1)) - GT().def) * (sb.on('shield') ? 0.7 : 1)));
+      if (b.stun) { // chiêu R làm quái choáng: bỏ lượt phản công
+        b.stun = false; sfx.bad(); if (q.c) host.onWrongCard(q.c);
+        b.msg = `✘ ${q.c && q.kind !== 'speak' ? 'Đáp án: ' : ''}${shown} · 💫 ${esc(s.name)} đang choáng, không phản đòn được.`;
+        b.timer = later(nextTurn, 3000); hud(); renderBattle(); return;
+      }
+      // Tầm xa: đứng xa nên có thể né đòn phản công; chiêu lướt (E) né chắc chắn
+      const dodge = (b.dodgeNext ? !(b.dodgeNext = false) : false) || (STYLE[b.style].dodge && Math.random() < STYLE[b.style].dodge);
+      const blocked = !dodge && b.shield ? !(b.shield = false) : false;
+      const raw = Math.max(1, Math.round((Math.round(m.atk * (b.enraged ? 1.3 : 1)) - GT().def) * (sb.on('shield') ? 0.7 : 1)));
+      const hurt = dodge || blocked ? 0 : b.weak ? Math.max(1, Math.round(raw * 0.6)) : raw;
+      const slowed = b.weak && !dodge && !blocked; b.weak = false;
+      let reflect = 0;
+      if (blocked) { reflect = Math.max(0, Math.min(b.hp - 1, Math.ceil(raw * 0.5))); b.hp -= reflect; later(() => { fx.sg.burst(V3(P.x, HERO_H * 0.6, P.z), { elem: b.kit?.color || '#8fd0ff', count: 26, speed: 6 }); if (reflect) dmgPop(`🛡️${reflect}`, m.x, m.tagH + 0.2, m.z); }, 200); }
       const fc = BOSS_FIRE[s.id];
       if (fc) { // boss phun lửa / phép từ miệng
         const mo = m.view.mouth?.(); if (mo) later(() => fx.bolt(mo.clone(), V3(P.x, HERO_H * 0.6, P.z), fc, { dur: 0.35, arc: 0.2, size: 1.1, onHit: () => { fx.sparks(V3(P.x, 1.2, P.z), fc, 18, 6); fx.ring(V3(P.x, 0, P.z), fc, { size: 3 }); } }), 350);
@@ -1218,7 +1335,7 @@ async function mountInner(el, host) {
       }
       P.hp = Math.max(0, P.hp - hurt);
       m.lunge = 1; P.flash = 1; shake(0.4); m.view.act('attack', { once: true, speed: 1.2 });
-      if (dodge) { later(() => { heroAct('Dodge_Backward', 1.2); dmgPop('Né!', P.x, HERO_H * 0.9, P.z, 'heal'); }, 140); P.flash = 0; }
+      if (dodge || blocked) { later(() => { heroAct(blocked ? 'Block' : 'Dodge_Backward', 1.2); dmgPop(blocked ? 'Chặn!' : 'Né!', P.x, HERO_H * 0.9, P.z, 'heal'); }, 140); P.flash = 0; }
       else {
         later(() => heroAct('Hit_A', 1.1), 140);
         root.classList.add('hurt'); later(() => root.classList.remove('hurt'), 260);
@@ -1227,7 +1344,7 @@ async function mountInner(el, host) {
       }
       sfx.bad();
       if (q.c) host.onWrongCard(q.c);
-      b.msg = `✘ ${q.c && q.kind !== 'speak' ? 'Đáp án: ' : ''}${shown}${b.typed ? ` · bạn gõ: “${esc(b.typed)}”` : ''}${b.heard ? ` · máy nghe: “${esc(b.heard)}”` : ''}${q.c ? '. Thẻ này đã về Ôn tập.' : ''} · ${dodge ? '💨 Né được đòn phản công!' : `−${hurt} ❤️`}`;
+      b.msg = `✘ ${q.c && q.kind !== 'speak' ? 'Đáp án: ' : ''}${shown}${b.typed ? ` · bạn gõ: “${esc(b.typed)}”` : ''}${b.heard ? ` · máy nghe: “${esc(b.heard)}”` : ''}${q.c ? '. Thẻ này đã về Ôn tập.' : ''} · ${dodge ? '💨 Né được đòn phản công!' : blocked ? `🛡️ Khiên chặn trọn đòn${reflect ? `, nổ trả ${reflect}` : ''}!` : `−${hurt} ❤️${slowed ? ' (quái đang chậm, đòn yếu đi)' : ''}`}`;
       b.heard = '';
       if (P.hp <= 0) { renderBattle(); later(lose, 700); return; }
       b.timer = later(nextTurn, q.kind === 'write' ? 2600 : 3400);
@@ -1268,7 +1385,8 @@ async function mountInner(el, host) {
   }
 
   async function finish(caught) {
-    const b = battle; if (!b || b.done) return;
+    const b = battle; if (!b || b.done || b.finishing) return;
+    b.finishing = true;
     const s = b.spec, m = b.m;
     m.alive = false; m.respawnAt = performance.now() + (isBoss(s.id) ? BOSS_RESPAWN : 20000); m.hideAt = performance.now() + 1700;
     m.view.act('die', { once: true, hold: true });
@@ -1744,7 +1862,7 @@ async function mountInner(el, host) {
         <div class="w3d-row"><button class="w3d-btn pri" id="dClose">Đóng</button></div>`);
       sheet.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', async () => {
         const k = b.dataset.set; let v = b.dataset.v; if (v === 'true') v = true; if (v === 'false') v = false;
-        S[k] = v; await setMeta('w3d', S); openMenu('set');
+        S[k] = v; await setMeta('w3d', S); fieldSkills(); openMenu('set');
       }));
     }
     $('#dClose')?.addEventListener('click', closeSheet);
@@ -1942,6 +2060,7 @@ async function mountInner(el, host) {
     }
     hero.update(frameDt);
     fx.update(frameDt);
+    if (battle?.kit) updPk();
     adv.update(frameDt, t);
     gearFx(frameDt);
     wings?.userData.update(frameDt, spd > 0.35);

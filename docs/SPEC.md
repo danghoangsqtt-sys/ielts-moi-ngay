@@ -566,6 +566,11 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Thế giới 3D › Cài đặt: hàng "🎮 Kiểu chơi" đứng đầu, có dòng mô tả; `relax` giữ nguyên khoá cũ.
 - Nút Đánh 92 px, biểu tượng SVG hai thanh kiếm, vòng sáng; nhãn ngữ cảnh (Nói, Chơi…) hiện biểu tượng cảm xúc trên nền xanh.
 
+### 4.76 Chơi giải trí dùng chiêu Lữ khách Starglade (v3.17.0)
+- `js/w3d/pilot-skills.js`: `PILOT_KITS` 8 Lữ khách × Q W E R (tên Việt + tên gốc Starglade, kiểu bolt/zone/heal/shield/vault/beam/circle/leap), `EN_MAX` 5, `ULT_NEED` 4.
+- Chỉ khi `meta.w3d.relax`: trận có thanh ⚡ Năng lượng và 4 nút chiêu (hồi chiêu theo giây); câu đúng +1 ⚡ và +1 vạch R; tuyệt kỹ ◆ cũ tắt trong chế độ này.
+- Chiêu không vượt giới hạn % máu quái mỗi đòn (`SKILL_CAP`, boss theo `BOSS_CAP`). Thưởng vẫn tính ở `finish()` như cũ (EXP theo câu đúng). Không đổi cấu trúc dữ liệu.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

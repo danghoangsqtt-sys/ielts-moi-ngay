@@ -2,6 +2,16 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.17.0 · 2026-12-17
+
+- 🎮 Thế giới 3D › Chơi giải trí dùng bộ chiêu Q W E R của Lữ khách Starglade (8 Lữ khách, mỗi người 4 chiêu riêng: Sola có Tia Lumen, Mặt Trời Ban Trưa, Lướt Sáng, Giáo Bình Minh…).
+  - Trả lời đúng câu từ vựng nạp ⚡ Năng lượng (tối đa 5); Q tốn 1, W và E tốn 2, có thời gian hồi chiêu như Starglade.
+  - Đủ 4 câu đúng trong trận mở chiêu R (tuyệt kỹ): tia lớn, đập vòng hay nhảy bổ, quái choáng bỏ lượt phản công.
+  - Hiệu ứng chiêu: làm chậm (đòn phản công yếu đi), khiên chặn trọn một đòn rồi nổ trả, lướt né đòn kế tiếp và câu đúng sau chắc chắn chí mạng, vòng hồi máu.
+  - Ngoài bản đồ, cụm nút kỹ năng đổi thành Q W E R của Lữ khách; chạm để xem chiêu.
+  - Không có chiêu nào tự cộng điểm: Năng lượng chỉ đến từ câu trả lời đúng, EXP vẫn tính theo số câu đúng.
+- `ielts-v188`.
+
 ## 3.16.1 · 2026-12-16
 
 - 🔇 Sửa: bài nghe không còn đọc tiếp sau khi rời trận, trả lời xong hoặc trận kết thúc (Thế giới 3D, Thảo Nguyên, Đấu PvP).
