@@ -69,14 +69,15 @@ export function weightedPick(pool, n) {
 export async function queueInfo() {
   const cards = await all('cards'); const s = await settings();
   const end = sod() + DAY;
-  const dueAll = cards.filter((c) => c.seen && c.due < end).sort((a, b) =>
-    ((b.weak || 0) - (a.weak || 0)) || ((b.hard ? 1 : 0) - (a.hard ? 1 : 0)) || ((a.due || 0) - (b.due || 0))
+  // v3.21.0: từ "Ưu tiên ôn" trong Sổ tay (focus) lên đầu; từ ưu tiên sắp đến hạn trong 2 ngày được ôn sớm
+  const dueAll = cards.filter((c) => c.seen && c.due < (c.focus ? end + 2 * DAY : end)).sort((a, b) =>
+    ((b.focus ? 1 : 0) - (a.focus ? 1 : 0)) || ((b.weak || 0) - (a.weak || 0)) || ((b.hard ? 1 : 0) - (a.hard ? 1 : 0)) || ((a.due || 0) - (b.due || 0))
   );
   const cap = Number(s.maxReviewPerDay) || 0;
   const due = cap > 0 ? dueAll.slice(0, cap) : dueAll;
   const nt = await getMeta('newToday', { date: '', count: 0 });
   const left = Math.max(0, s.newPerDay - (nt.date === dstr() ? nt.count : 0));
-  const fresh = cards.filter((c) => !c.seen).sort((a, b) => ((b.pri || 0) - (a.pri || 0)) || (a.created - b.created) || ((a.order || 0) - (b.order || 0))).slice(0, left); // thẻ của Lộ trình học (pri) học trước
+  const fresh = cards.filter((c) => !c.seen).sort((a, b) => ((b.focus ? 1 : 0) - (a.focus ? 1 : 0)) || ((b.pri || 0) - (a.pri || 0)) || (a.created - b.created) || ((a.order || 0) - (b.order || 0))).slice(0, left); // thẻ của Lộ trình học (pri) học trước
   return { cards, due, dueTotal: dueAll.length, fresh };
 }
 

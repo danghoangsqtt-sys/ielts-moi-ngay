@@ -23,6 +23,8 @@ import { openPetPvpArena } from './js/pet-pvp-ui.js';
 import { readJoinCodeFromHash } from './js/pet-pvp-net.js';
 import { initFrontendGuard } from './js/guard-ui.js';
 import { recordSeal, verifyAndHealProtectedData, checkClockIntegrity } from './js/anti-cheat.js';
+import { openWordForm } from './js/word-form.js';
+import { viewNotebook, pickFolder, setFolder, getFolders } from './js/notebook.js';
 import { cardId, rungOf, schedule, ivLabel, strength, meter, markWeak, markRight, toggleHard, weightedPick, queueInfo, updateBadge, importLesson, parseQuick, exportBackup, restoreBackup, findTerm, buildExercise, exerciseHTML } from './js/srs.js';
 import { icsFile, gcalLink, enableNotifications, testNotification, pinLockVocab, refreshSlotNotification, enableWebPush, disableWebPush, syncWebPushTimes, testWebPush, registerSWUpdate } from './js/reminders.js';
 import { autoFeed as feedVocab, feedInfo as vocabFeedInfo } from './js/vocab-feed.js';
@@ -441,7 +443,8 @@ async function viewReview(el) {
   if (!session) {
     const { due, fresh } = await queueInfo();
     const learn = due.filter((c) => c.state === 'learning').sort((a, b) => a.due - b.due);
-    const rev = shuffle(due.filter((c) => c.state !== 'learning'));
+    const rv = due.filter((c) => c.state !== 'learning');
+    const rev = [...shuffle(rv.filter((c) => c.focus)), ...shuffle(rv.filter((c) => !c.focus))]; // v3.21.0: từ Ưu tiên ôn (Sổ tay) ôn trước
     // xen thẻ mới giữa thẻ cũ: cứ 2 thẻ cũ lại 1 thẻ mới
     const mixed = []; const f = [...fresh];
     rev.forEach((c, i) => { mixed.push(c); if (i % 2 === 1 && f.length) mixed.push(f.shift()); });
@@ -3163,10 +3166,11 @@ async function viewLibrary(el) {
     const mode = rest.slice(0, sep);
     const lessonName = rest.slice(sep + 1);
     const allC = (await all('cards')).filter((c) => c.type !== 'grammar');
-    const cards = allC.filter((c) => c.lesson === lessonName);
+    const nbF = lessonName.startsWith('nb:') ? (await getFolders()).find((x) => x.id === lessonName.slice(3)) : null; // học một thư mục Sổ tay
+    const cards = nbF ? allC.filter((c) => c.nb === nbF.id) : allC.filter((c) => c.lesson === lessonName);
     return mountLessonMode(el, mode, {
       lessonKey: lessonName,
-      title: lessonName,
+      title: nbF ? `${nbF.em} ${nbF.name}` : lessonName,
       cards,
       pool: allC,
       accent: S.accent,
@@ -3179,11 +3183,23 @@ async function viewLibrary(el) {
         if (toUpd.length) await putMany('cards', toUpd);
         updateBadge();
       },
-      onBack: () => { state.libFilter = 'lessons'; go('library'); },
+      onBack: () => { if (nbF) return go('library', 'nb:' + nbF.id, `${nbF.em} ${nbF.name}`); state.libFilter = 'lessons'; go('library'); },
+    });
+  }
+  if (state.sub === 'nb' || state.sub?.startsWith('nb:')) {
+    const lookup = async (w) => { DICT ||= await import('./js/dict.js'); return DICT.lookupWord(w); };
+    return viewNotebook(el, state.sub === 'nb' ? null : state.sub.slice(3), {
+      go, toast, state, lookup,
+      searchDict: async (q) => { DICT ||= await import('./js/dict.js'); return DICT.searchDict(q); },
+      openWordForm: (o) => openWordForm({ toast, lookup, ...o }),
+      detailHTML: (c, pool) => `<div class="row small" style="gap:6px;margin-top:8px">${cardMetaBadgesHTML(c)}${c.ipa ? `<span class="muted">${esc(c.ipa)}</span>` : ''}</div>${cardToolsHTML(c, { accent: S.accent, masked: false, showMic: true })}${deepCardSectionsHTML(c, { pool, masked: false, compact: true })}<div class="muted small" style="margin-top:6px"><span class="tag">${esc(c.lesson)}</span></div>`,
+      bindDetail: (det, c) => bindDeepCard(det, c, { onPronPass: (card) => awardCardPron(card) }),
+      studyFolder: (fid, mode) => go('library', `lmode:${mode}:nb:${fid}`, 'Sổ tay'),
     });
   }
   const cards = await all('cards'); const texts = await all('texts'); const gs_ = await gcSummary(); const ps_ = await pathSummary(RANK.tier || 0);
   const starMap = await allLessonStars();
+  const nbCount = cards.filter((c) => c.nb).length;
   const f = state.libFilter || 'vocab'; const qv = state.libQuery || '';
   const lessons = [...new Set([...cards.map((c) => c.lesson), ...texts.map((t) => t.lesson)])];
   let body = '';
@@ -3200,7 +3216,7 @@ async function viewLibrary(el) {
       return `<div class="item">
         <div class="row"><div class="grow"><b>${esc(l)}</b> <span class="tag ${stN >= 10 ? 'green' : stN > 0 ? 'yellow' : ''}">★ ${stN}/10</span>
         <div class="muted small">${cards.filter((c) => c.lesson === l).length} thẻ · ${texts.filter((t) => t.lesson === l && t.kind !== 'grammar').length} bài nghe/đọc</div></div>
-        <button class="btn danger small" data-del="${esc(l)}">Xoá</button></div>
+        <button class="btn small" data-addto="${esc(l)}" title="Thêm từ vào bài này">＋ Từ</button><button class="btn danger small" data-del="${esc(l)}">Xoá</button></div>
         ${cnt ? `<div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">
           <button class="btn small" data-lmode="flash" data-ll="${esc(l)}">🃏 Học thẻ</button>
           <button class="btn small" data-lmode="quiz" data-ll="${esc(l)}">✏️ Bài tập</button>
@@ -3218,7 +3234,7 @@ async function viewLibrary(el) {
         ${cardToolsHTML(c, { accent: S.accent, masked: false, showMic: true })}
         ${deepCardSectionsHTML(c, { pool: cards, masked: false, compact: true })}
         <div class="muted small" style="margin-top:8px"><span class="tag">${esc(c.lesson)}</span> ${c.seen ? `ôn lại sau ${Math.max(0, Math.ceil((c.due - Date.now()) / DAY))} ngày` : 'chưa học'}${c.lapses ? ` · quên ${c.lapses} lần` : ''}</div>
-        <button class="btn" style="margin-top:8px;min-height:32px;padding:4px 10px;font-size:.85rem" data-star="${esc(c.id)}">${c.hard ? '☆ Bỏ đánh dấu từ khó' : '⭐ Đánh dấu từ khó'}</button>
+        <div class="row" style="gap:6px;margin-top:8px"><button class="btn" style="min-height:32px;padding:4px 10px;font-size:.85rem" data-star="${esc(c.id)}">${c.hard ? '☆ Bỏ đánh dấu từ khó' : '⭐ Đánh dấu từ khó'}</button><button class="btn" style="min-height:32px;padding:4px 10px;font-size:.85rem" data-edit="${esc(c.id)}">✏️ Sửa thẻ</button><button class="btn" style="min-height:32px;padding:4px 10px;font-size:.85rem" data-nb="${esc(c.id)}">${c.nb ? '📂 Đổi thư mục sổ tay' : '📒 Lưu vào sổ tay'}</button></div>
       </div></details>`).join('');
   }
   const b45Meta = await getMeta('band45', null);
@@ -3260,19 +3276,31 @@ async function viewLibrary(el) {
     <div class="lib-bento-sub">
       <button type="button" class="lib-mini" id="cur"><span class="lib-m-ic is-amber">🗺️</span><span class="grow" style="min-width:0"><b>Theo chủ đề</b><span class="muted small">25 chủ đề · 10★/bài</span></span><span class="muted">›</span></button>
       <button type="button" class="lib-mini" id="gram"><span class="lib-m-ic is-purple">📐</span><span class="grow" style="min-width:0"><b>Ngữ pháp</b><span class="muted small">${gs_ ? `${gs_.done}/${gs_.total} bài đã qua` : '38 bài'}</span></span><span class="muted">›</span></button>
+      <button type="button" class="lib-mini" id="openNb"><span class="lib-m-ic is-blue">📒</span><span class="grow" style="min-width:0"><b>Sổ tay từ vựng</b><span class="muted small">${nbCount} từ · thư mục của bạn</span></span><span class="muted">›</span></button>
       <button type="button" class="lib-mini" id="openDictLib"><span class="lib-m-ic is-green">🔍</span><span class="grow" style="min-width:0"><b>Từ điển Anh ↔ Việt</b><span class="muted small">16.250+ từ &amp; Online</span></span><span class="muted">›</span></button>
     </div>
   </div>
   <section class="lib-panel">
     <div class="chips">${[['vocab', 'Từ vựng'], ['colloc', 'Collocation'], ['grammar', 'Ngữ pháp'], ['hard', '⭐ Từ khó'], ['lessons', 'Các bài']].map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
     ${f !== 'lessons' ? `<div class="row" style="gap:6px;margin-bottom:8px"><input type="search" id="q" class="grow" placeholder="Tìm từ vựng, nghĩa hoặc bài học…" value="${esc(qv)}"><button type="button" class="btn small" id="libDeck" style="flex:none" title="Xem toàn bộ thẻ & xuất CSV/TSV">📋 Xuất CSV</button></div>` : ''}
+    ${f === 'vocab' || f === 'colloc' || f === 'hard' ? `<button class="btn primary block wf-add" id="addWord">＋ Thêm ${f === 'colloc' ? 'collocation' : 'từ vựng'} của tôi</button>` : ''}
     <div class="list">${body || '<p class="muted">Chưa có mục nào.</p>'}</div>
-    <button class="btn block" id="add">＋ Thêm bài học</button>
+    <div class="row" style="gap:8px">${f === 'lessons' || f === 'grammar' ? '<button class="btn grow" id="addWord">＋ Thêm từ của tôi</button>' : ''}<button class="btn grow" id="add">＋ Thêm bài học</button></div>
   </section>`;
   el.querySelectorAll('[data-f]').forEach((b) => b.onclick = () => { state.libFilter = b.dataset.f; viewLibrary(el); });
   $('#q') && ($('#q').oninput = (e) => { state.libQuery = e.target.value; clearTimeout(viewLibrary._t); viewLibrary._t = setTimeout(async () => { await viewLibrary(el); const i = $('#q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }, 250); });
   $('#libDeck') && ($('#libDeck').onclick = () => go('library', 'deck', 'Toàn bộ kho từ & Xuất CSV'));
   $('#add').onclick = () => go('more');
+  const wordForm = (card, extra = {}) => openWordForm({ card, toast, lookup: async (w) => { DICT ||= await import('./js/dict.js'); return DICT.lookupWord(w); }, onSaved: () => viewLibrary(el), ...extra });
+  $('#addWord') && ($('#addWord').onclick = () => wordForm(null, { type: f === 'colloc' ? 'colloc' : 'vocab', word: f !== 'lessons' ? (qv || '').trim() : '' }));
+  el.querySelectorAll('[data-edit]').forEach((b) => b.onclick = async () => { const c = await get('cards', b.dataset.edit); if (c) wordForm(c); });
+  $('#openNb').onclick = () => go('library', 'nb', 'Sổ tay từ vựng');
+  el.querySelectorAll('[data-nb]').forEach((b) => b.onclick = async () => {
+    const c = await get('cards', b.dataset.nb); if (!c) return;
+    const to = await pickFolder({ title: c.nb ? 'Chuyển sang thư mục' : 'Lưu vào sổ tay', current: c.nb || null }); if (!to) return;
+    await setFolder([c.id], to); toast(`Đã lưu "${c.front}" vào ${(await getFolders()).find((x) => x.id === to)?.name || 'sổ tay'}`); viewLibrary(el);
+  });
+  el.querySelectorAll('[data-addto]').forEach((b) => b.onclick = () => wordForm(null, { lesson: b.dataset.addto }));
   $('#openDictLib') && ($('#openDictLib').onclick = () => { haptic(8); openDictMod(); });
   $('#openBand45Lib') && ($('#openBand45Lib').onclick = () => go('library', 'band45', 'Ôn Tập Trung Band 4–5'));
   $('#pathB').onclick = () => go('library', 'path', 'Lộ trình học');

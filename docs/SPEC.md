@@ -586,6 +586,12 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Khi `meta.w3d.relax`: trận không mở `#wSheet` mà mở khung `#wQp` (lớp `qp-on`, giữ cần điều khiển, nút Đánh, nút chiêu). `basicAttack()`, `castManual(i)` (hồi chiêu `cd` giây, R cần `b.sp ≥ SKILL_MAX`), `mobStrike()` mỗi 3,2–4,4 s, `hurtMob(dmg, finisher)`: không phải đòn từ câu đúng/R thì quái giữ ≥ 30% máu.
 - Thưởng giữ nguyên ở `finish()`; không đổi cấu trúc dữ liệu.
 
+### 4.80 Tự thêm từ và Sổ tay từ vựng (v3.21.0)
+- `js/word-form.js` `openWordForm({ card?, type?, word?, lesson?, folder?, lookup, toast, onSaved })`: form thêm/sửa thẻ vocab/colloc, lưu qua `importLesson` (bài mặc định "Sổ từ của tôi"), đặt `mine = true`. Đổi chữ hoặc loại: chuyển các trường SRS + `nb`, `focus` sang thẻ mới rồi xoá thẻ cũ.
+- `js/notebook.js`: `meta.nbFolders = [{ id, name, em, at }]` (mặc định `nb_main` "Chung"); thẻ thuộc sổ có `nb` (id thư mục) và `nbAt`. `viewNotebook(el, fid, ctx)` ở `library/nb` và `library/nb:<id>`; nguồn thêm: tự nhập, kho hệ thống (`all('cards')`), từ điển (`dict.searchDict` offline, `lookupWord` online). `pickFolder`, `setFolder(ids, fid|null)`, `setFocus(ids, on)`. Học thư mục qua `library/lmode:<mode>:nb:<id>`.
+- Ưu tiên ôn: trường `focus` trên thẻ. `queueInfo()` xếp `focus` lên đầu cả thẻ đến hạn và thẻ mới (trước `pri` của Lộ trình); thẻ `focus` đến hạn trong 2 ngày tới được lấy vào hôm nay. `viewReview` xáo riêng nhóm `focus` rồi nhóm còn lại.
+- Không cộng EXP/vàng khi thêm từ; chỉ thêm trường mới nên không cần migration.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |
