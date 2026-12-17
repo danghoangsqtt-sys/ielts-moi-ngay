@@ -350,3 +350,16 @@
 .w3d-pil .sk{display:flex;gap:4px;margin:2px 0}
 .w3d-pil .sk i{width:28px;height:28px;border-radius:6px;background-color:#1d2a4a}
 .w3d-pil .st{font-weight:600}
+/* v3.20.0: Chơi giải trí đánh trên bản đồ: khung câu hỏi nhỏ phía trên, nút Đánh và chiêu vẫn bấm được */
+.w3d-qp{position:absolute;left:8px;right:8px;top:calc(76px + var(--st));z-index:6;max-width:460px;margin:0 auto;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.95);box-shadow:0 6px 20px rgba(15,15,15,.18);transform:translateY(-12px);opacity:0;pointer-events:none;transition:transform .22s,opacity .22s}
+.w3d-qp.open{transform:none;opacity:1;pointer-events:auto}
+.w3d-qp .w3d-q{margin:6px 0 2px;font-size:15px}
+.w3d-qp .w3d-opts{gap:6px;margin-top:6px}
+.w3d-qp .w3d-opts button{min-height:40px;font-size:13.5px;padding:4px 6px}
+.w3d-qp .w3d-msg{font-size:12.5px;margin-top:6px}
+.w3d-qp .w3d-row{margin-top:6px}
+.w3d-qp .w3d-btn{padding:6px 10px;font-size:13px}
+.w3d-qp .w3d-res img{width:48px;height:48px}
+.w3d.qp-on .w3d-menu,.w3d.qp-on .w3d-map,.w3d.qp-on .w3d-side,.w3d.qp-on .w3d-feed,.w3d.qp-on .w3d-hint,.w3d.qp-on .w3d-track{opacity:0;pointer-events:none}
+.w3d-sk.pk::after{content:attr(data-cd);position:absolute;inset:3px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;font-weight:800;text-shadow:0 1px 3px #000;background:conic-gradient(rgba(10,10,25,.62) var(--cd,0deg),transparent 0);pointer-events:none}
+.w3d-sk.pk.ready{box-shadow:0 0 0 3px #fff,0 0 12px var(--c)}
