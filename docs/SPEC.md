@@ -592,6 +592,12 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Ưu tiên ôn: trường `focus` trên thẻ. `queueInfo()` xếp `focus` lên đầu cả thẻ đến hạn và thẻ mới (trước `pri` của Lộ trình); thẻ `focus` đến hạn trong 2 ngày tới được lấy vào hôm nay. `viewReview` xáo riêng nhóm `focus` rồi nhóm còn lại.
 - Không cộng EXP/vàng khi thêm từ; chỉ thêm trường mới nên không cần migration.
 
+### 4.81 Cách nói hàng ngày (v3.22.0)
+- `data/expressions.json` `{ themes[{id, em, vi}], ideas[{id, theme, vi, tip, x[{en, reg, vi, ex, exVi, note?}]}] }`, `reg` ∈ slang | informal | neutral | formal. Nội dung tự biên soạn Sửa trực tiếp JSON.
+- `js/expressions.js` `viewExpressions(el, sub, ctx)` ở `library/expr`, `library/expr:<theme>`, `library/expr:quiz`. Video là liên kết ngoài: `https://www.playphrase.me/#/search?q=…` và `youglishURL`. Không nhúng clip.
+- Lưu thẻ: type `colloc`, `front` = biến thể đầu của `en` (bỏ "…" và dấu chấm cuối), `synonyms` = biến thể khác, `collocs` = các bậc khác của cùng ý, `register`, bài `Cách nói hàng ngày · <chủ đề>`; có thể đặt `nb` (Sổ tay).
+- `exprFeed(perDay)` gọi trong `autoFeed`: mỗi ngày một lần (`meta.exprDaily.date`), thêm `settings.exprPerDay` (mặc định 3) cách nói chưa có thẻ, mỗi ý một cách, mỗi văn phong tối đa ⌈n/2⌉, gắn `xday` = hôm nay. `queueInfo()` xếp thẻ mới: `focus` → `xday` hôm nay → `pri` → ngày tạo.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

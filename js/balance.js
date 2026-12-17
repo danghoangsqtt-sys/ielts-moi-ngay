@@ -1,5 +1,5 @@
 // Toàn bộ hằng số cân bằng và cấu hình cốt lõi của IELTS Mỗi Ngày (Task 1.4).
-export const APP_VERSION = '3.21.0'; // tăng cùng VERSION trong sw.js
+export const APP_VERSION = '3.22.0'; // tăng cùng VERSION trong sw.js
 export const SCHEMA_VERSION = 7;
 export const SEEN_CORRECT_DAYS = 14;
 export const QTYPE_LABEL = {
@@ -57,7 +57,7 @@ export const POS_VI = {
   'phr v': 'Cụm động từ', idiom: 'Thành ngữ', colloc: 'Cụm từ cố định',
 };
 export const REGISTER_LABEL = {
-  formal: 'Trang trọng', academic: 'Học thuật', neutral: 'Thông dụng', informal: 'Giao tiếp',
+  formal: 'Trang trọng', academic: 'Học thuật', neutral: 'Thông dụng', informal: 'Giao tiếp', slang: 'Tiếng lóng',
 };
 
 // Ôn tập ngắt quãng (SRS)

@@ -77,7 +77,8 @@ export async function queueInfo() {
   const due = cap > 0 ? dueAll.slice(0, cap) : dueAll;
   const nt = await getMeta('newToday', { date: '', count: 0 });
   const left = Math.max(0, s.newPerDay - (nt.date === dstr() ? nt.count : 0));
-  const fresh = cards.filter((c) => !c.seen).sort((a, b) => ((b.focus ? 1 : 0) - (a.focus ? 1 : 0)) || ((b.pri || 0) - (a.pri || 0)) || (a.created - b.created) || ((a.order || 0) - (b.order || 0))).slice(0, left); // thẻ của Lộ trình học (pri) học trước
+  const today = dstr(); // v3.22.0: cách nói hàng ngày (xday = hôm nay) xen ngay sau từ ưu tiên
+  const fresh = cards.filter((c) => !c.seen).sort((a, b) => ((b.focus ? 1 : 0) - (a.focus ? 1 : 0)) || ((b.xday === today ? 1 : 0) - (a.xday === today ? 1 : 0)) || ((b.pri || 0) - (a.pri || 0)) || (a.created - b.created) || ((a.order || 0) - (b.order || 0))).slice(0, left); // thẻ của Lộ trình học (pri) học trước
   return { cards, due, dueTotal: dueAll.length, fresh };
 }
 

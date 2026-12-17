@@ -24,6 +24,7 @@ import { readJoinCodeFromHash } from './js/pet-pvp-net.js';
 import { initFrontendGuard } from './js/guard-ui.js';
 import { recordSeal, verifyAndHealProtectedData, checkClockIntegrity } from './js/anti-cheat.js';
 import { openWordForm } from './js/word-form.js';
+import { viewExpressions, exprFeed } from './js/expressions.js';
 import { viewNotebook, pickFolder, setFolder, getFolders } from './js/notebook.js';
 import { cardId, rungOf, schedule, ivLabel, strength, meter, markWeak, markRight, toggleHard, weightedPick, queueInfo, updateBadge, importLesson, parseQuick, exportBackup, restoreBackup, findTerm, buildExercise, exerciseHTML } from './js/srs.js';
 import { icsFile, gcalLink, enableNotifications, testNotification, pinLockVocab, refreshSlotNotification, enableWebPush, disableWebPush, syncWebPushTimes, testWebPush, registerSWUpdate } from './js/reminders.js';
@@ -3186,6 +3187,7 @@ async function viewLibrary(el) {
       onBack: () => { if (nbF) return go('library', 'nb:' + nbF.id, `${nbF.em} ${nbF.name}`); state.libFilter = 'lessons'; go('library'); },
     });
   }
+  if (state.sub === 'expr' || state.sub?.startsWith('expr:')) return viewExpressions(el, state.sub === 'expr' ? null : state.sub.slice(5), { go, toast, state, accent: S.accent });
   if (state.sub === 'nb' || state.sub?.startsWith('nb:')) {
     const lookup = async (w) => { DICT ||= await import('./js/dict.js'); return DICT.lookupWord(w); };
     return viewNotebook(el, state.sub === 'nb' ? null : state.sub.slice(3), {
@@ -3227,7 +3229,7 @@ async function viewLibrary(el) {
       </div>`;
     }).join('');
   } else {
-    const cs = cards.filter((c) => (f === 'hard' ? c.hard : c.type === f) && match(c.front + ' ' + c.back)).sort((a, b) => a.front.localeCompare(b.front));
+    const cs = cards.filter((c) => (f === 'hard' ? c.hard : f === 'expr' ? String(c.lesson || '').startsWith('Cách nói hàng ngày') : c.type === f) && match(c.front + ' ' + c.back)).sort((a, b) => a.front.localeCompare(b.front));
     body = cs.map((c) => `<details class="item vc-libitem" data-cid="${esc(c.id)}"><summary class="row" style="flex-wrap:nowrap">${pic(c.img, 'pic')}<span class="grow"><span style="font-weight:600">${c.hard ? '⭐ ' : ''}${esc(c.front)}</span> <span class="muted">${esc(c.back)}</span></span>${meter(c)}</summary>
       <div class="vc-libbody">
         <div class="row small" style="gap:6px;margin-top:8px">${cardMetaBadgesHTML(c)}${c.ipa ? `<span class="muted">${esc(c.ipa)}</span>` : ''}</div>
@@ -3276,13 +3278,15 @@ async function viewLibrary(el) {
     <div class="lib-bento-sub">
       <button type="button" class="lib-mini" id="cur"><span class="lib-m-ic is-amber">🗺️</span><span class="grow" style="min-width:0"><b>Theo chủ đề</b><span class="muted small">25 chủ đề · 10★/bài</span></span><span class="muted">›</span></button>
       <button type="button" class="lib-mini" id="gram"><span class="lib-m-ic is-purple">📐</span><span class="grow" style="min-width:0"><b>Ngữ pháp</b><span class="muted small">${gs_ ? `${gs_.done}/${gs_.total} bài đã qua` : '38 bài'}</span></span><span class="muted">›</span></button>
+      <button type="button" class="lib-mini" id="openExpr"><span class="lib-m-ic is-amber">🗣️</span><span class="grow" style="min-width:0"><b>Cách nói hàng ngày</b><span class="muted small">Lóng, idiom, thân mật ↔ trang trọng · 🎬 phim</span></span><span class="muted">›</span></button>
       <button type="button" class="lib-mini" id="openNb"><span class="lib-m-ic is-blue">📒</span><span class="grow" style="min-width:0"><b>Sổ tay từ vựng</b><span class="muted small">${nbCount} từ · thư mục của bạn</span></span><span class="muted">›</span></button>
       <button type="button" class="lib-mini" id="openDictLib"><span class="lib-m-ic is-green">🔍</span><span class="grow" style="min-width:0"><b>Từ điển Anh ↔ Việt</b><span class="muted small">16.250+ từ &amp; Online</span></span><span class="muted">›</span></button>
     </div>
   </div>
   <section class="lib-panel">
-    <div class="chips">${[['vocab', 'Từ vựng'], ['colloc', 'Collocation'], ['grammar', 'Ngữ pháp'], ['hard', '⭐ Từ khó'], ['lessons', 'Các bài']].map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
+    <div class="chips">${[['vocab', 'Từ vựng'], ['colloc', 'Collocation'], ['expr', '🗣️ Cách nói'], ['grammar', 'Ngữ pháp'], ['hard', '⭐ Từ khó'], ['lessons', 'Các bài']].map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
     ${f !== 'lessons' ? `<div class="row" style="gap:6px;margin-bottom:8px"><input type="search" id="q" class="grow" placeholder="Tìm từ vựng, nghĩa hoặc bài học…" value="${esc(qv)}"><button type="button" class="btn small" id="libDeck" style="flex:none" title="Xem toàn bộ thẻ & xuất CSV/TSV">📋 Xuất CSV</button></div>` : ''}
+    ${f === 'expr' ? '<button class="btn primary block wf-add" id="libExpr">🗣️ Mở kho Cách nói hàng ngày (216 cách nói)</button>' : ''}
     ${f === 'vocab' || f === 'colloc' || f === 'hard' ? `<button class="btn primary block wf-add" id="addWord">＋ Thêm ${f === 'colloc' ? 'collocation' : 'từ vựng'} của tôi</button>` : ''}
     <div class="list">${body || '<p class="muted">Chưa có mục nào.</p>'}</div>
     <div class="row" style="gap:8px">${f === 'lessons' || f === 'grammar' ? '<button class="btn grow" id="addWord">＋ Thêm từ của tôi</button>' : ''}<button class="btn grow" id="add">＋ Thêm bài học</button></div>
@@ -3294,6 +3298,8 @@ async function viewLibrary(el) {
   const wordForm = (card, extra = {}) => openWordForm({ card, toast, lookup: async (w) => { DICT ||= await import('./js/dict.js'); return DICT.lookupWord(w); }, onSaved: () => viewLibrary(el), ...extra });
   $('#addWord') && ($('#addWord').onclick = () => wordForm(null, { type: f === 'colloc' ? 'colloc' : 'vocab', word: f !== 'lessons' ? (qv || '').trim() : '' }));
   el.querySelectorAll('[data-edit]').forEach((b) => b.onclick = async () => { const c = await get('cards', b.dataset.edit); if (c) wordForm(c); });
+  $('#openExpr').onclick = () => go('library', 'expr', 'Cách nói hàng ngày');
+  $('#libExpr') && ($('#libExpr').onclick = () => go('library', 'expr', 'Cách nói hàng ngày'));
   $('#openNb').onclick = () => go('library', 'nb', 'Sổ tay từ vựng');
   el.querySelectorAll('[data-nb]').forEach((b) => b.onclick = async () => {
     const c = await get('cards', b.dataset.nb); if (!c) return;
@@ -3416,7 +3422,8 @@ async function viewTopic(el, id) {
 // Lộ trình học thêm chủ đề trước; Kho từ tự động chỉ chạy khi lộ trình đã thêm hết chủ đề
 const autoFeed = async (quiet = true) => {
   let r; try { r = await pathFeed(RANK.tier || 0); } catch { r = { added: 0, exhausted: true }; }
-  return (r.added || 0) + (r.exhausted ? (await feedVocab(quiet, RANK.tier || 0)) || 0 : 0);
+  let x = 0; try { x = await exprFeed((await settings()).exprPerDay ?? 3); } catch {} // v3.22.0: cách nói hàng ngày xen vào hàng thẻ mới
+  return x + (r.added || 0) + (r.exhausted ? (await feedVocab(quiet, RANK.tier || 0)) || 0 : 0);
 };
 const feedInfo = () => vocabFeedInfo(RANK.tier || 0);
 
@@ -3647,6 +3654,8 @@ async function viewMore(el) {
       </label>
       <label for="npd" style="margin-top:0">Số thẻ mới mỗi ngày</label>
       <input type="number" id="npd" min="0" max="100" value="${S.newPerDay}">
+      <label for="xpd" style="margin-top:12px">Cách nói hàng ngày xen vào ôn tập <span class="muted small">(lóng, idiom, thân mật ↔ trang trọng)</span></label>
+      <select id="xpd">${[0, 2, 3, 5, 8].map((n) => `<option value="${n}" ${(S.exprPerDay ?? 3) === n ? 'selected' : ''}>${n ? `${n} cách nói mỗi ngày` : 'Tắt'}</option>`).join('')}</select>
       <label style="margin-top:12px">Giới hạn số thẻ ôn tối đa mỗi ngày <span class="muted small">(tránh ngợp khi tồn thẻ)</span></label>
       <div class="rate-pills" id="capPills">
         ${capOpts.map((n) => `<button type="button" class="pill-opt ${(Number(S.maxReviewPerDay) || 0) === n ? 'active' : ''}" data-cap="${n}">${n === 0 ? 'Không giới hạn' : `${n} thẻ`}</button>`).join('')}
@@ -3722,6 +3731,7 @@ async function viewMore(el) {
         <div class="muted" style="margin-top:6px">${esc(f.idx.credits)}</div>`;
       $('#fst').onchange = async (e) => { await setMeta('feed', { start: e.target.value, chunk: -1 }); toast('Từ mới tiếp theo sẽ lấy từ ' + e.target.value); await autoFeed(false); renderFeed(); };
     });
+    $('#xpd').onchange = async (e) => { await saveS({ exprPerDay: +e.target.value }); toast(+e.target.value ? `Mỗi ngày xen ${e.target.value} cách nói vào phần ôn` : 'Đã tắt cách nói hàng ngày trong phần ôn'); };
     $('#npd').onchange = async (e) => { await saveS({ newPerDay: Math.max(0, +e.target.value || 0) }); await autoFeed(false); renderFeed(); };
     renderFeed();
     $('#ttsEng').onchange = async (e) => {

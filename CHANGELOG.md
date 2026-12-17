@@ -2,6 +2,19 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.22.0 · 2026-12-17
+
+- 🗣️ Cách nói hàng ngày (Kho bài → Cách nói hàng ngày, và tab 🗣️ Cách nói trong danh sách Kho bài): 54 ý, 216 cách nói, 12 chủ đề.
+  - Mỗi ý là một bậc thang văn phong: 🛹 tiếng lóng → 😊 thân mật → 🙂 thông dụng → 🎩 trang trọng. Có nghĩa, câu ví dụ kèm nghĩa, ghi chú (idiom, Anh-Anh/Anh-Mỹ, nên tránh khi nào) và mẹo dùng trong IELTS.
+  - Lọc theo văn phong, tìm theo tiếng Anh hoặc tiếng Việt, nghe phát âm.
+  - 🎬 Cảnh phim: mở trang tìm kiếm PlayPhrase.me; ▶ YouTube: mở YouGlish. App không lưu hay nhúng clip phim có bản quyền.
+  - Lưu một hoặc nhiều cách nói (tích ô, hoặc Chọn cả ý) thành thẻ ôn và vào thư mục Sổ tay.
+  - 🔁 Luyện đổi văn phong: nhìn một cách nói, chọn cách nói cùng ý ở văn phong được hỏi. Không cộng EXP hay vàng.
+- Mỗi ngày tự xen vài cách nói ngẫu nhiên (khác ý, trộn văn phong) vào hàng thẻ mới, xếp ngay sau từ 🎯 ưu tiên. Chỉnh số lượng ở Cài đặt → Số thẻ mới (Tắt, 2, 3, 5, 8; mặc định 3).
+- Nội dung do app tự biên soạn. Dữ liệu: `data/expressions.json`; thẻ mới có `xday`, `register: slang`; `meta.exprDaily`, `settings.exprPerDay`. Không cần migration.
+- Thanh "Đã chọn" của Sổ tay và Cách nói nằm trên thanh tab.
+- `ielts-v193`.
+
 ## 3.21.0 · 2026-12-17
 
 - ✍️ Tự thêm từ vựng và collocation: form "Thêm từ của tôi" ở Kho bài (nút ＋ Thêm từ vựng/collocation của tôi, nút ＋ Từ ở mỗi bài, nút ✏️ Sửa thẻ ở mỗi từ).
