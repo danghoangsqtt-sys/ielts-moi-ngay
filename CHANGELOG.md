@@ -2,6 +2,17 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.20.0 · 2026-12-17
+
+- ⚔️ Chơi giải trí (Thế giới 3D) đánh ngay trên bản đồ: nút ĐÁNH là đòn đánh thường của Lữ khách, nút Q W E là chiêu, không còn mở bảng câu hỏi che màn hình.
+  - Đòn đánh thường theo chỉ số Starglade của từng nhân vật: tầm đánh (range), nhịp đánh (attackSpeed), thời gian vung (windup). Sola đâm thương tầm trung, Kiri và Tarn chém cận chiến, Brin và Orro nện, Tavi bắn pháo hiệu, Vela ném vòng, Luma phóng phi tiêu.
+  - Hiệu ứng từng chiêu theo thông số effect của Starglade: bán kính và độ trễ vòng phép, số nhịp tia, ba lông vũ xoè của Orro, vòng bay về của Vela, xoáy kéo quái của Brin, chuông rơi, bẫy tơ giữ chân, chiêu nhảy (nhân vật bật lên rồi đáp). Tavi E và Vela E là chiêu nhảy làm choáng; Tavi R là ba quả pháo nổ dọc đường.
+  - Nút chiêu có vòng hồi chiêu và số giây; R sáng lên khi đủ ◆◆◆.
+  - Câu hỏi nằm trong khung nhỏ phía trên, trận đấu hiện ở nửa dưới (thấy quái và thanh máu trên đầu quái). Quái đánh trả theo nhịp.
+  - Đánh thường và Q W E chỉ đưa quái về 30% máu; muốn hạ gục (và nhận thưởng) phải trả lời đúng: mỗi câu đúng tự tung một chiêu, đủ ◆◆◆ thì R.
+  - Đi xa quá 11 m là rời trận.
+- `ielts-v191`.
+
 ## 3.19.0 · 2026-12-17
 
 - 🎮 Chơi giải trí (Thế giới 3D): bỏ thanh chiêu và ⚡ Năng lượng trong trận để người học tập trung vào câu hỏi. Mỗi câu trả lời đúng tự tung một chiêu ngẫu nhiên (Q, W hoặc E) của Lữ khách, kèm hiệu ứng và tác dụng (làm chậm, khiên, lướt né, hồi máu); đủ ◆◆◆ thì câu đúng tiếp theo tung chiêu R.

@@ -581,6 +581,11 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Thay mục 4.76 phần thanh chiêu: trận không hiện nút chiêu, không có Năng lượng/hồi chiêu. `answer()` đúng → `skillFx(chiêu)`: ngẫu nhiên Q/W/E, hoặc R khi `b.sp >= SKILL_MAX` (◆ như chế độ thường). Sát thương = đòn đánh thường (R nhân `SKILL_MUL`), chiêu chỉ thêm hiệu ứng và tác dụng phụ (`weak`, `shield`, `dodgeNext`, `critNext`, `stun`, hồi máu).
 - Ngoài bản đồ vẫn hiện icon Q W E R của Lữ khách (chạm để xem chiêu).
 
+### 4.79 Chơi giải trí đánh trên bản đồ (v3.20.0)
+- `BASIC[pilot]` (pilot-skills.js): kiểu đánh thường + `range`, `as`, `windup` từ Starglade; `reach` mét trong Thế giới 3D. Mỗi chiêu có `p` (thông số effect Starglade) để vẽ hiệu ứng; thêm kiểu `land`, `barrage`.
+- Khi `meta.w3d.relax`: trận không mở `#wSheet` mà mở khung `#wQp` (lớp `qp-on`, giữ cần điều khiển, nút Đánh, nút chiêu). `basicAttack()`, `castManual(i)` (hồi chiêu `cd` giây, R cần `b.sp ≥ SKILL_MAX`), `mobStrike()` mỗi 3,2–4,4 s, `hurtMob(dmg, finisher)`: không phải đòn từ câu đúng/R thì quái giữ ≥ 30% máu.
+- Thưởng giữ nguyên ở `finish()`; không đổi cấu trúc dữ liệu.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

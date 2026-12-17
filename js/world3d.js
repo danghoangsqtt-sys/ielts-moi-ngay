@@ -20,7 +20,7 @@ import { getRpg, saveRpg, catchProb } from './rpg-store.js';
 import { lookOf, makeWings } from './w3d/looks.js';
 import { makePilot, makePilotNow, loadPilot, PILOTS, pilotOpen, pilotById } from './sg/pilots.js';
 import { makeFx, SKILL_FX, SKILL_MAX, SKILL_MUL, HIT_COLOR } from './w3d/fx.js';
-import { kitOf, skillIconStyle } from './w3d/pilot-skills.js';
+import { kitOf, skillIconStyle, basicOf } from './w3d/pilot-skills.js';
 import { makeAdventure, advOf, MATS, RECIPES } from './w3d/adventure.js';
 import { makeSandbox, SB_MATS, CONSUMABLES, bagOf } from './w3d/sandbox.js';
 import { runPuzzle, PUZZLES } from './w3d/puzzles.js';
@@ -230,12 +230,13 @@ async function mountInner(el, host) {
       <button data-menu="pets">🐾<small>Linh thú</small></button>
       <button data-menu="set">⚙️<small>Cài đặt</small></button>
     </nav>
-    <div class="w3d-sheet" id="wSheet"></div>`;
+    <div class="w3d-sheet" id="wSheet"></div>
+    <div class="w3d-qp" id="wQp"></div>`;
   document.body.appendChild(root);
   const prevOverflow = document.body.style.overflow;
   document.body.style.overflow = 'hidden';
   const $ = (s) => root.querySelector(s);
-  const cv = $('.w3d-cv'), tagsEl = $('.w3d-tags'), sheet = $('#wSheet');
+  const cv = $('.w3d-cv'), tagsEl = $('.w3d-tags'), sheet = $('#wSheet'), qp = $('#wQp');
 
   // ---------- Renderer, cảnh, camera, ánh sáng ----------
   let renderer;
@@ -693,6 +694,11 @@ async function mountInner(el, host) {
     },
   });
   root.querySelectorAll('.w3d-sk').forEach((b) => b.addEventListener('click', () => {
+    if (S.relax && b.classList.contains('pk')) {
+      if (battle?.kit && !battle.done) return castManual(+b.dataset.i);
+      const m = nearest('mob', 9);
+      if (m) { auto = { kind: 'mob', ent: m, then: +b.dataset.i }; return; }
+    }
     nextMode = b.dataset.mode;
     if (!battle) heroAct(b.dataset.mode === 'listen' || b.dataset.mode === 'speak' ? 'Spellcast_Raise' : 'Block', 1.4);
     root.querySelectorAll('.w3d-sk').forEach((x) => x.classList.toggle('sel', x === b));
@@ -716,6 +722,7 @@ async function mountInner(el, host) {
   fieldSkills();
   let atkIc = 'atk'; // biểu tượng đang hiện trên nút Đánh
   $('#wAtk').addEventListener('click', () => {
+    if (battle?.kit && !battle.done) return basicAttack();
     const ae = adv.near(2.2);
     if (ae) return adv.interact(ae);
     if (!nearest('npc', REACH_NPC + 0.4) && nearToy()) return openToys();
@@ -724,7 +731,7 @@ async function mountInner(el, host) {
     const n = nearest('npc', REACH_NPC + 0.4);
     if (n) return openNpc(n);
     const m = nearest('mob', 10);
-    if (m) auto = { kind: 'mob', ent: m };
+    if (m) auto = { kind: 'mob', ent: m, then: S.relax ? 'atk' : null };
     else feed('<span class="s">[Gợi ý]</span> Quanh đây không có quái. Đi qua cổng phía bắc nhé.');
   });
   $('#wBack').addEventListener('click', () => host.goBack());
@@ -739,7 +746,10 @@ async function mountInner(el, host) {
 
   // ---------- Bảng dưới (trận đánh, NPC, menu) ----------
   const openSheet = (html, cls = '') => { sheet.className = `w3d-sheet open ${cls}`; sheet.innerHTML = html; root.classList.add('sheet-on'); joy.reset(); };
-  const closeSheet = () => { stopSpeech(); sheet.className = 'w3d-sheet'; sheet.innerHTML = ''; root.classList.remove('sheet-on'); dialog = null; battle = null; };
+  const closeSheet = () => { stopSpeech(); sheet.className = 'w3d-sheet'; sheet.innerHTML = ''; root.classList.remove('sheet-on'); closeQp(); dialog = null; battle = null; };
+  // v3.20.0: Chơi giải trí đánh ngay trên bản đồ; câu hỏi nằm trong khung nhỏ phía trên, không che quái, nút Đánh và chiêu vẫn bấm được
+  const openQp = (html) => { qp.innerHTML = html; qp.classList.add('open'); root.classList.add('qp-on'); };
+  const closeQp = () => { qp.classList.remove('open'); qp.innerHTML = ''; root.classList.remove('qp-on'); };
   sheet.addEventListener('click', (e) => { const s = e.target.closest('[data-say]'); if (!s) return; if (s.dataset.dialog) speakDialog(dialogLines({ text: s.dataset.say, speakers: null })); else speak(s.dataset.say, undefined, s.dataset.voice || undefined); });
 
   // ---------- Phiêu lưu: hòm đồ, câu đố, chế tạo, hang, bẫy, chó rượt (js/w3d/adventure.js) ----------
@@ -980,7 +990,7 @@ async function mountInner(el, host) {
     m.view.act('taunt', { once: true });
     battle = { m, spec: m.spec, hp: m.hp, maxHp: m.hp, combo: 0, sp: 0, mode: nextMode, q: null, ans: null, msg: '', correct: {}, catching: false, done: null, timer: 0, style: styleNow(),
       // v3.17.0: Chơi giải trí dùng bộ chiêu Q/W/E/R của Lữ khách Starglade
-      kit: S.relax ? kitOf(rpg.pilot || 'sola') : null };
+      kit: S.relax ? kitOf(rpg.pilot || 'sola') : null, cdAt: {} };
     battle.q = buildQ(battle.mode);
     renderBattle();
   }
@@ -990,12 +1000,13 @@ async function mountInner(el, host) {
     const s = b.spec;
     if (b.done) {
       const head = b.done === 'caught' ? `🔮 Thu phục ${esc(s.name)}!` : b.done === 'win' ? `⚔️ Hạ gục ${esc(s.name)}!` : '💫 Hết máu, về làng hồi phục';
-      openSheet(`<div class="w3d-res">${s.noCatch ? `<div class="w3d-em">${s.em || '👾'}</div>` : `<img src="${mobPreviewURL(s.id, evoStageOf(1))}" alt="" width="72" height="72">`}<div><div class="t">${head}</div><div class="m">${b.msg}</div></div></div>
+      (b.kit ? openQp : openSheet)(`<div class="w3d-res">${s.noCatch ? `<div class="w3d-em">${s.em || '👾'}</div>` : `<img src="${mobPreviewURL(s.id, evoStageOf(1))}" alt="" width="72" height="72">`}<div><div class="t">${head}</div><div class="m">${b.msg}</div></div></div>
         <div class="w3d-row">${b.done === 'caught' ? '<button class="w3d-btn" id="bPet">🐾 Cho đi theo</button>' : ''}<button class="w3d-btn pri" id="bOk">Tiếp tục khám phá</button></div>`, 'battle');
       $('#bOk').onclick = closeSheet;
       $('#bPet')?.addEventListener('click', async () => { rpg = await saveRpg((r) => { r.activePet = s.id; }); makePet(); closeSheet(); });
       return;
     }
+    if (b.kit) return renderRelax(b);
     const q = b.q;
     const hpPct = Math.max(0, (b.hp / b.maxHp) * 100);
     const prob = s.noCatch ? 0 : Math.round(catchProb({ ...s, hp: b.maxHp }, b.hp) * 100);
@@ -1052,6 +1063,116 @@ async function mountInner(el, host) {
         b.heard = r.alts?.[0] || '';
         answer(ok, ok ? 0 : 1);
       } catch { btn.disabled = false; btn.textContent = '🎙️ Thử lại'; }
+    });
+  }
+
+  function renderRelax(b) {
+    const q = b.q, s = b.spec;
+    const isRight = (o, k) => (q.right != null ? k === q.right : o === q.c);
+    const prob = s.noCatch ? 0 : Math.round(catchProb({ ...s, hp: b.maxHp }, b.hp) * 100);
+    openQp(`<div class="w3d-brow"><span><b>${b.m.elite ? '★ ' : ''}${esc(s.name)}</b> · Lv ${b.m.lv}</span><span class="w3d-hpbar"><i style="width:${Math.max(0, (b.hp / b.maxHp) * 100)}%"></i></span><span class="w3d-sp ${b.sp >= SKILL_MAX ? 'full' : ''}">${'◆'.repeat(b.sp)}${'◇'.repeat(SKILL_MAX - b.sp)}</span></div>
+      <div class="w3d-q">${q.head}</div>
+      <div class="w3d-opts">${q.opts.map((o, k) => { const cls = b.ans == null ? '' : isRight(o, k) ? 'ok' : k === b.ans ? 'no' : ''; return `<button class="${cls}" data-k="${k}" ${b.ans != null ? 'disabled' : ''}>${q.label(o)}</button>`; }).join('')}</div>
+      <div class="w3d-msg">${b.msg || `⚔️ Bấm ĐÁNH và chiêu Q W E để đánh. Quái còn 30% máu thì phải trả lời đúng mới hạ được; mỗi câu đúng ${esc(b.kit.name)} tung một chiêu, đủ ◆◆◆ thì tung tuyệt kỹ R.`}</div>
+      <div class="w3d-row"><button class="w3d-btn" id="bRun">Chạy</button>${s.noCatch ? '' : `<button class="w3d-btn" id="bCatch" ${!rpg.orbs || b.catching ? 'disabled' : ''}>🔮 ${rpg.orbs || 0} · ${prob}%</button>`}${b.ans != null ? '<button class="w3d-btn pri" id="bNext">Tiếp →</button>' : ''}</div>`);
+    qp.querySelectorAll('[data-k]').forEach((btn) => { btn.onclick = () => answer(isRight(q.opts[+btn.dataset.k], +btn.dataset.k), +btn.dataset.k); });
+    $('#bRun').onclick = () => { b.m.cool = 3; closeSheet(); feed(`<span class="s">[Trận]</span> Bạn rút lui khỏi ${esc(s.name)}.`); };
+    $('#bNext')?.addEventListener('click', nextTurn);
+    $('#bCatch')?.addEventListener('click', throwOrb);
+  }
+  const qpHp = () => { const i = qp.querySelector('.w3d-hpbar i'); if (i && battle) i.style.width = `${Math.max(0, (battle.hp / battle.maxHp) * 100)}%`; };
+
+  // ---------- v3.20.0: đánh thường và chiêu bấm tay của Lữ khách (Chơi giải trí) ----------
+  // Đánh thường và chiêu Q W E chỉ làm quái còn tối thiểu 30% máu; muốn hạ gục (và có thưởng) phải trả lời đúng.
+  const FLOOR = 0.3;
+  function hurtMob(dmg, finisher) {
+    const b = battle; if (!b || b.done) return 0;
+    const floor = finisher ? 0 : Math.ceil(b.maxHp * FLOOR);
+    const d = Math.max(0, Math.min(dmg, b.hp - floor));
+    b.hp -= d;
+    if (!finisher && d < dmg && !b.floorTold) { b.floorTold = true; b.msg = `💡 ${esc(b.spec.name)} còn ${Math.round(FLOOR * 100)}% máu: trả lời đúng câu hỏi để ${esc(b.kit.name)} tung chiêu kết liễu!`; renderBattle(); }
+    return d;
+  }
+  function basicAttack() {
+    const b = battle; if (!b?.kit || b.done || b.catching) return;
+    const now = performance.now(), ba = basicOf(b.kit.id);
+    if ((b.atkAt || 0) > now) return;
+    b.atkAt = now + 1000 / (ba.as * 1.6); // nhịp đánh theo attackSpeed của Starglade
+    const m = b.m, c = b.kit.color, T = GT();
+    const from = V3(P.x, HERO_H * 0.6, P.z), tgt = V3(m.x, m.tagH * 0.5, m.z), foot = V3(m.x, 0, m.z), yaw = Math.atan2(m.x - P.x, m.z - P.z);
+    const crit = b.critNext || Math.random() < T.crit; b.critNext = false;
+    const raw = Math.min(Math.ceil(b.maxHp * 0.1), Math.round((6 + tierIdx + T.atk * 0.45) * STYLE[b.style].dmg * (crit ? 1.6 : 1)));
+    const w = Math.round(ba.windup * 1000);
+    heroAct('1H_Melee_Attack_Chop', 1.4); P.lunge = ba.reach < 3 ? 1 : 0.4; sfx.tap();
+    if (ba.kind === 'lance') later(() => { fx.sg.beam(from.clone(), tgt.clone(), { elem: c, width: 0.1, life: 0.14 }); fx.sparks(tgt, c, 10, 5); }, w);
+    else if (ba.kind === 'slash') later(() => { fx.sg.slash(V3(m.x, m.tagH * 0.5, m.z), yaw + (b.basicN % 2 ? 0.6 : -0.6), { elem: c, radius: 1.2, life: 0.22 }); fx.sparks(tgt, c, 8, 4); }, w);
+    else if (ba.kind === 'smash') later(() => { fx.ring(foot, c, { size: 2.4 }); fx.sparks(tgt, c, 10, 5); shake(0.18); }, w);
+    else fx.bolt(from, tgt, c, { dur: 0.22, arc: ba.kind === 'shot' ? 0.9 : 0.15, size: ba.kind === 'orb' ? 0.7 : 0.45, onHit: () => { fx.sparks(tgt, c, 8, 4); if (ba.kind === 'shot') fx.ring(foot, c, { size: 2 }); } });
+    const hitAt = ba.kind === 'lance' || ba.kind === 'slash' || ba.kind === 'smash' ? w : w + 200;
+    later(() => {
+      if (!battle || battle !== b || b.done) return;
+      const d = hurtMob(raw, false);
+      m.flash = 1; dmgPop(d ? (crit ? `⚡${d}` : `-${d}`) : '30%', m.x, m.tagH + 0.2, m.z, crit ? 'crit' : ''); if (d) m.view.act('hit', { once: true });
+      qpHp();
+    }, hitAt);
+    b.basicN = (b.basicN || 0) + 1;
+  }
+  function castManual(i) {
+    const b = battle; if (!b?.kit || b.done || b.catching) return;
+    const x = b.kit.kit[i]; if (!x) return;
+    const now = performance.now();
+    if (x.key === 'R') {
+      if (b.sp < SKILL_MAX) { b.msg = `${x.em} Tuyệt kỹ ${esc(x.name)} cần ◆◆◆: trả lời đúng ${SKILL_MAX - b.sp} câu nữa.`; renderBattle(); return; }
+      b.sp = 0;
+    } else {
+      if ((b.cdAt[x.key] || 0) > now) return;
+      b.cdAt[x.key] = now + x.cd * 1000;
+    }
+    const T = GT(), st = STYLE[b.style];
+    const mul = { bolt: 0.6, zone: 0.5, land: 0.5, vault: 0.35, shield: 0.2, heal: 0 }[x.kind];
+    const ult = x.key === 'R';
+    const raw = ult ? Math.min(Math.ceil(b.maxHp * (isBoss(b.spec.id) ? BOSS_CAP : 0.4)), Math.round((15 + tierIdx * 2 + T.atk) * SKILL_MUL * st.dmg)) : Math.min(Math.ceil(b.maxHp * 0.2), Math.round((12 + tierIdx * 2 + T.atk) * (mul ?? 0.5) * st.dmg));
+    const { hitAt, note } = skillFx(x);
+    later(() => {
+      if (!battle || battle !== b || b.done) return;
+      const d = raw ? hurtMob(raw, ult) : 0;
+      if (raw) { b.m.flash = 1; dmgPop(`${x.em}${d}`, b.m.x, b.m.tagH + 0.2, b.m.z, ult ? 'ult' : 'crit'); if (d && b.hp > 0) b.m.view.act('hit', { once: true }); }
+      if (!b.floorTold || ult) { b.msg = `${x.em} ${x.key} · <b>${esc(x.name)}</b>${d ? ` −${d}` : ''}${note ? ` · ${note}` : ''}`; renderBattle(); } else qpHp();
+      if (b.hp <= 0) { clearTimeout(b.timer); later(() => finish(false), 300); }
+    }, hitAt);
+  }
+  // Quái đánh trả theo nhịp khi đang giao chiến trên bản đồ (nhẹ hơn đòn phản công khi trả lời sai)
+  function mobStrike() {
+    const b = battle; if (!b?.kit || b.done || b.catching) return;
+    const m = b.m;
+    if (b.stun) { b.stun = false; dmgPop('💫', m.x, m.tagH + 0.4, m.z); return; }
+    const raw = Math.max(1, Math.round((m.atk - GT().def) * 0.5 * (b.weak ? 0.6 : 1))); b.weak = false;
+    m.lunge = 1; m.view.act('attack', { once: true, speed: 1.2 });
+    later(() => fx.sg.slash(V3(P.x, HERO_H * 0.55, P.z), Math.atan2(P.x - m.x, P.z - m.z) + Math.PI, { elem: '#ff6a4a', radius: 1.2, life: 0.24 }), 150);
+    if (b.dodgeNext) { b.dodgeNext = false; later(() => dmgPop('Né!', P.x, HERO_H * 0.9, P.z, 'heal'), 160); return; }
+    if (b.shield) { b.shield = false; const rf = hurtMob(Math.ceil(raw * 2), false); later(() => { dmgPop('Chặn!', P.x, HERO_H * 0.9, P.z, 'heal'); if (rf) dmgPop(`🛡️${rf}`, m.x, m.tagH + 0.2, m.z); qpHp(); }, 160); return; }
+    P.hp = Math.max(0, P.hp - raw); P.flash = 1;
+    later(() => { heroAct('Hit_A', 1.1); dmgPop(`-${raw}`, P.x, HERO_H * 0.9, P.z, 'me'); }, 160);
+    hud();
+    if (P.hp <= 0) later(lose, 500);
+  }
+  let fieldT = 0;
+  function fieldTick(dt) {
+    const b = battle;
+    if (b?.kit && !b.done) {
+      b.strikeT = (b.strikeT ?? 3.5) - dt;
+      if (b.strikeT <= 0) { b.strikeT = 3.2 + Math.random() * 1.2; mobStrike(); }
+      if (Math.hypot(b.m.x - P.x, b.m.z - P.z) > 11) { b.m.cool = 3; closeSheet(); feed('<span class="s">[Trận]</span> Bạn đã chạy ra xa, rời trận.'); }
+    }
+    fieldT -= dt; if (fieldT > 0) return; fieldT = 0.15;
+    if (!S.relax) return;
+    const now = performance.now();
+    root.querySelectorAll('.w3d-sk.pk').forEach((btn) => {
+      const x = kitOf(rpg.pilot || 'sola').kit[+btn.dataset.i]; if (!x) return;
+      const left = x.key === 'R' ? 0 : Math.max(0, ((b?.cdAt?.[x.key] || 0) - now) / 1000);
+      btn.style.setProperty('--cd', left > 0 ? `${(left / x.cd) * 360}deg` : '0deg');
+      btn.dataset.cd = left > 0 ? Math.ceil(left) : '';
+      btn.classList.toggle('ready', x.key === 'R' ? (b?.sp || 0) >= SKILL_MAX : !left);
     });
   }
 
@@ -1127,64 +1248,106 @@ async function mountInner(el, host) {
     return 130;
   }
   // ---------- v3.17.0: chiêu Lữ khách Starglade (Chơi giải trí) ----------
-  // Hiệu ứng và tác dụng phụ của một chiêu (sát thương do câu trả lời đúng tính, ở answer())
+  // Hiệu ứng và tác dụng phụ của một chiêu Lữ khách, theo thông số effect của Starglade (x.p).
+  // Sát thương tính ở nơi gọi (answer() hoặc castManual()).
   function skillFx(x) {
-    const b = battle, m = b.m, c = b.kit.color;
+    const b = battle, m = b.m, c = b.kit.color, p = x.p || {};
     const from = V3(P.x, HERO_H * 0.6, P.z), tgt = V3(m.x, m.tagH * 0.5, m.z), foot = V3(m.x, 0, m.z);
     const yaw = Math.atan2(m.x - P.x, m.z - P.z);
+    const at = (o = 0) => ({ x: m.x, y: o, z: m.z }), me = (o = 0) => ({ x: P.x, y: o, z: P.z });
     let hitAt = 250, note = '';
-    if (x.key === 'R') { sfx.ult(); freeze = 0.12; }
+    if (x.key === 'R') { sfx.ult(); freeze = 0.12; skillBanner({ em: x.em, name: x.name, color: c }); } else sfx.hit();
     switch (x.kind) {
-      case 'bolt':
+      case 'bolt': { // đạn thẳng; fan = xoè nhiều đạn, pierce = xuyên, ret = bay về, blast = nổ khi trúng
         heroAct('Spellcast_Shoot', 1.4);
-        fx.bolt(from, tgt, c, { dur: 0.24, arc: 0.15, size: 0.9, onHit: () => { fx.sparks(tgt, c, 14, 6); fx.ring(foot, c, { size: 3 }); } });
+        const n = p.fan || 1;
+        for (let i = 0; i < n; i++) {
+          const off = (i - (n - 1) / 2) * 0.55, t2 = V3(m.x + Math.cos(yaw) * off, m.tagH * 0.5, m.z - Math.sin(yaw) * off);
+          later(() => fx.bolt(from.clone(), t2, c, { dur: 0.22, arc: p.bounce ? 0.9 : 0.12, size: (p.width || 1.2) * 0.65, onHit: () => {
+            fx.sparks(t2, c, 12, 6);
+            if (p.blast) fx.sg.explode(at(0.4), { elem: c, radius: 1.4 });
+            else fx.ring(foot, c, { size: 2.6 });
+          } }), i * 70);
+        }
+        if (p.pierce) later(() => fx.sg.beam(from.clone(), V3(m.x + (m.x - P.x) * 0.6, m.tagH * 0.5, m.z + (m.z - P.z) * 0.6), { elem: c, width: 0.12, life: 0.18 }), 160);
+        if (p.ret) later(() => fx.bolt(tgt.clone(), V3(P.x, HERO_H * 0.6, P.z), c, { dur: 0.3, arc: 0.6, size: 0.6 }), 320);
         b.weak = true; note = 'quái chậm lại'; break;
-      case 'zone':
+      }
+      case 'zone': { // vòng phép nổ sau delay; draw = kéo quái vào giữa, root = giữ chân, bell = chuông rơi
         heroAct('Spellcast_Raise', 1.3);
-        fx.sg.sigil({ x: m.x, y: 0, z: m.z }, { elem: c, radius: 2.4, life: 0.8 });
-        later(() => { fx.sg.ring({ x: m.x, y: 0, z: m.z }, { elem: c, radius: 3.6, life: 0.55, rune: true }); fx.sg.burst(tgt, { elem: c, count: 22, speed: 5 }); shake(0.25); }, 420);
-        hitAt = 450; b.weak = true; note = 'quái chậm lại'; break;
+        const r = p.radius || 2.5, d = Math.round((p.delay ?? 0.45) * 1000);
+        fx.sg.sigil(at(), { elem: c, radius: r * 0.75, life: d / 1000 + 0.3 });
+        if (p.draw) fx.sg.aura({ position: new THREE.Vector3(m.x, 0, m.z) }, { elem: c, radius: r * 0.5, life: d / 1000 + 0.4, rate: 26 });
+        if (p.bell) later(() => fx.bolt(V3(m.x, m.tagH + 5, m.z), V3(m.x, m.tagH * 0.6, m.z), '#ffd27a', { dur: 0.25, arc: 0, size: 1.3 }), Math.max(0, d - 260));
+        later(() => {
+          fx.sg.ring(at(), { elem: c, radius: r, life: 0.55, rune: true }); fx.sg.burst(tgt, { elem: c, count: 22, speed: 5 }); shake(0.25);
+          if (p.root) fx.sg.spikes(at(), { elem: c, count: 7, radius: r * 0.5, height: 0.9 });
+        }, d);
+        hitAt = d + 20; b.weak = true; note = p.root ? 'quái bị giữ chân, chậm lại' : p.draw ? 'quái bị kéo vào, chậm lại' : 'quái chậm lại'; break;
+      }
       case 'heal': {
         heroAct('Spellcast_Raise', 1.2);
-        fx.sg.sigil({ x: P.x, y: 0, z: P.z }, { elem: '#7dffb0', radius: 1.8, life: 1 });
+        fx.sg.sigil(me(), { elem: '#7dffb0', radius: (p.radius || 3) * 0.6, life: 1 });
         const hv = Math.min(P.maxHp - P.hp, Math.ceil(P.maxHp * 0.25));
         P.hp += hv;
-        later(() => { fx.sg.rise({ x: P.x, y: 0.2, z: P.z }, { elem: '#7dffb0', count: 18 }); dmgPop(`+${hv}`, P.x, HERO_H * 0.9, P.z, 'heal'); }, 350);
-        note = hv ? `hồi ${hv} ❤️` : 'máu đã đầy'; break;
+        later(() => { fx.sg.rise(me(0.2), { elem: '#7dffb0', count: 18 }); if (hv) dmgPop(`+${hv}`, P.x, HERO_H * 0.9, P.z, 'heal'); }, 300);
+        hitAt = 320; note = hv ? `hồi ${hv} ❤️` : 'máu đã đầy'; break;
       }
       case 'shield':
         heroAct('Block', 1.3);
-        fx.sg.shield(hero.obj, { elem: c, radius: 1.2, life: 2.2 });
+        fx.sg.shield(hero.obj, { elem: c, radius: 1.2, life: 2.4 });
         fx.ring(V3(P.x, 0, P.z), c, { size: 3 });
-        b.shield = true; note = 'khiên chặn đòn phản công kế tiếp'; break;
-      case 'vault':
+        b.shield = true; note = 'khiên chặn đòn kế tiếp, vỡ thì nổ trả'; break;
+      case 'vault': // lướt: né đòn kế tiếp, đòn sau chí mạng
         heroAct('Dodge_Forward', 1.4); P.lunge = 1;
         fx.ring(V3(P.x, 0, P.z), c, { size: 3.2 });
+        for (let i = 0; i < 6; i++) later(() => fx.sparks(V3(P.x, 0.6, P.z), c, 4, 3), i * 40);
         later(() => fx.sg.slash(V3(m.x, m.tagH * 0.5, m.z), yaw, { elem: c, radius: 1.5, life: 0.3 }), 160);
-        b.dodgeNext = true; b.critNext = true; note = 'né đòn kế tiếp, câu đúng sau chắc chắn chí mạng'; break;
-      case 'bloom': { // hồi máu lớn và đánh vào quái (Luma)
+        b.dodgeNext = true; b.critNext = true; note = 'né đòn kế tiếp, đòn sau chí mạng'; break;
+      case 'land': // nhảy tới, đáp xuống nổ: quái choáng một nhịp
+        heroAct('Jump_Full_Short', 1.3); P.lunge = 1; P.hop = p.air || 0.34;
+        later(() => { fx.sg.ring(at(), { elem: c, radius: p.radius || 2.2, life: 0.5 }); fx.sg.burst(tgt, { elem: c, count: 18, speed: 5 }); shake(0.3); }, Math.round((p.air || 0.34) * 1000));
+        hitAt = Math.round((p.air || 0.34) * 1000) + 20; b.stun = true; note = 'quái choáng một nhịp'; break;
+      case 'beam': { // tia lớn nhiều nhịp; spiral = xoắn
+        heroAct('Spellcast_Long', 1.1);
+        const n = p.ticks || 5, w = (p.width || 3) * 0.14;
+        for (let i = 0; i < n; i++) later(() => {
+          const t2 = p.spiral ? V3(m.x + Math.cos(i * 1.3) * 0.5, m.tagH * 0.5 + Math.sin(i * 1.3) * 0.4, m.z) : tgt.clone();
+          fx.sg.beam(from.clone(), t2, { elem: c, width: w, life: 0.2 }); fx.sg.burst(tgt, { elem: c, count: 8, speed: 5 }); shake(0.15);
+        }, 160 + i * 130);
+        later(() => fx.sg.pillar(at(), { elem: c, radius: 1, height: 6, life: 0.6 }), 160 + n * 130);
+        hitAt = 180 + n * 130; break;
+      }
+      case 'barrage': { // ba quả pháo sáng nổ dọc đường tới quái
+        heroAct('Spellcast_Shoot', 1.2);
+        const n = p.ticks || 3;
+        for (let i = 0; i < n; i++) {
+          const k = (i + 1) / n, pt = V3(P.x + (m.x - P.x) * k, 0.5, P.z + (m.z - P.z) * k);
+          later(() => fx.bolt(V3(P.x, HERO_H, P.z), pt, c, { dur: 0.35, arc: 2.2, size: 0.7, onHit: () => { fx.sg.explode({ x: pt.x, y: 0.4, z: pt.z }, { elem: c, radius: p.radius || 2.4 }); shake(0.25); } }), i * 160);
+        }
+        hitAt = 160 * n + 360; b.weak = true; note = 'quái chậm lại'; break;
+      }
+      case 'circle': { // đập vòng quanh mình: quái choáng; rings = nhiều vòng sóng âm
+        heroAct('2H_Melee_Attack_Spin', 1.2);
+        const r = p.radius || 5;
+        fx.sg.sigil(me(), { elem: c, radius: r * 0.6, life: 0.7 });
+        for (let i = 0; i < (p.rings || 1); i++) later(() => { fx.sg.ring(me(), { elem: c, radius: r * (0.6 + i * 0.25), life: 0.6, rune: i === 0 }); shake(0.5); }, 480 + i * 140);
+        later(() => { fx.sg.explode(at(0.4), { elem: c, radius: 2.6 }); fx.ring(foot, c, { size: 6, dur: 0.6 }); }, 520);
+        hitAt = 540; b.stun = true; note = 'quái choáng, bỏ lượt phản công'; break;
+      }
+      case 'leap': // nhảy bổ từ trên cao, sóng chấn động khi đáp
+        heroAct('Jump_Full_Short', 1.2); P.lunge = 1; P.hop = p.air || 0.46;
+        later(() => { fx.sg.ring(at(), { elem: c, radius: p.radius || 4, life: 0.6, rune: true }); fx.sg.spikes(at(), { elem: c, count: 8, radius: 1.4 }); fx.sparks(tgt, c, 26, 8); shake(0.6); }, Math.round((p.air || 0.46) * 1000));
+        hitAt = Math.round((p.air || 0.46) * 1000) + 20; b.stun = true; note = 'quái choáng, bỏ lượt phản công'; break;
+      case 'bloom': { // đàn én giấy: hồi nhiều máu và đánh quái
         heroAct('Spellcast_Raise', 1.1);
         const hv = Math.min(P.maxHp - P.hp, Math.ceil(P.maxHp * 0.35));
         P.hp += hv;
-        fx.sg.ring({ x: P.x, y: 0, z: P.z }, { elem: '#7dffb0', radius: 3, life: 0.8, rune: true });
-        for (let i = 0; i < 6; i++) later(() => fx.bolt(V3(P.x + (Math.random() - 0.5) * 2, HERO_H, P.z + (Math.random() - 0.5) * 2), tgt.clone(), c, { dur: 0.35, arc: 1.4, size: 0.55, onHit: () => fx.sparks(tgt, '#ffffff', 6, 4) }), 120 + i * 90);
-        later(() => { fx.sg.rise({ x: P.x, y: 0.2, z: P.z }, { elem: '#7dffb0', count: 24 }); if (hv) dmgPop(`+${hv}`, P.x, HERO_H * 0.9, P.z, 'heal'); }, 300);
+        fx.sg.ring(me(), { elem: '#7dffb0', radius: (p.radius || 6) * 0.5, life: 0.8, rune: true });
+        for (let i = 0; i < (p.birds || 6); i++) later(() => fx.bolt(V3(P.x + (Math.random() - 0.5) * 2, HERO_H, P.z + (Math.random() - 0.5) * 2), tgt.clone(), c, { dur: 0.35, arc: 1.4, size: 0.55, onHit: () => fx.sparks(tgt, '#ffffff', 6, 4) }), 120 + i * 80);
+        later(() => { fx.sg.rise(me(0.2), { elem: '#7dffb0', count: 24 }); if (hv) dmgPop(`+${hv}`, P.x, HERO_H * 0.9, P.z, 'heal'); }, 300);
         hitAt = 700; note = hv ? `hồi ${hv} ❤️` : 'máu đã đầy'; break;
       }
-      case 'beam':
-        heroAct('Spellcast_Long', 1.1);
-        for (let i = 0; i < 5; i++) later(() => { fx.sg.beam(from.clone(), tgt.clone(), { elem: c, width: 0.42, life: 0.2 }); fx.sg.burst(tgt, { elem: c, count: 10, speed: 5 }); shake(0.18); }, 180 + i * 140);
-        later(() => fx.sg.pillar({ x: m.x, y: 0, z: m.z }, { elem: c, radius: 1, height: 6, life: 0.6 }), 800);
-        hitAt = 820; break;
-      case 'circle':
-        heroAct('2H_Melee_Attack_Spin', 1.2);
-        fx.sg.sigil({ x: m.x, y: 0, z: m.z }, { elem: c, radius: 3.6, life: 0.7 });
-        later(() => { fx.sg.explode({ x: m.x, y: 0.4, z: m.z }, { elem: c, radius: 3 }); fx.ring(foot, c, { size: 8, dur: 0.7 }); shake(0.6); }, 520);
-        hitAt = 540; b.stun = true; note = 'quái choáng, bỏ lượt phản công'; break;
-      case 'leap':
-        heroAct('Jump_Full_Short', 1.2); P.lunge = 1;
-        later(() => { fx.sg.ring({ x: m.x, y: 0, z: m.z }, { elem: c, radius: 4.5, life: 0.6, rune: true }); fx.sg.spikes({ x: m.x, y: 0, z: m.z }, { elem: c, count: 8, radius: 1.4 }); fx.sparks(tgt, c, 26, 8); shake(0.6); }, 420);
-        hitAt = 440; b.stun = true; note = 'quái choáng, bỏ lượt phản công'; break;
     }
     return { hitAt, note };
   }
@@ -1250,7 +1413,7 @@ async function mountInner(el, host) {
       const hitAt = sr ? sr.hitAt : hitFx(uk, ult, crit, wb, wpn?.rar || 0, m);
       if (!sr) heroAct(ult ? SKILL_FX[uk].anim : crit ? '2H_Melee_Attack_Spin' : wb?.magic && q.mode !== 'speak' ? 'Spellcast_Shoot' : wb?.ranged ? 'Spellcast_Shoot' : ATK_ANIM[q.mode], 1.25);
       later(() => { m.flash = 1; dmgPop(sx ? `${sx.em}${dmg}` : ult ? `${SKILL_FX[uk].em}${dmg}` : crit ? `⚡${dmg}` : `-${dmg}`, m.x, m.tagH + 0.2, m.z, ult ? 'ult' : crit ? 'crit' : ''); }, hitAt);
-      if (ult) skillBanner(sx ? { em: sx.em, name: sx.name, color: b.kit.color } : SKILL_FX[uk]);
+      if (ult && !sx) skillBanner(SKILL_FX[uk]);
       if (b.hp > 0) later(() => m.view.act('hit', { once: true }), 180 + hitAt);
       sfx.hit(); sfx.ok();
       b.msg = `${sx ? `${sx.em} ${sx.key} · ${esc(sx.name)}${ult ? ' (tuyệt kỹ)' : ''}${crit && !ult ? ' ⚡ chí mạng' : ''}${sr.note ? ` · ${sr.note}` : ''}! ` : ult ? `${SKILL_FX[uk].em} Tuyệt kỹ ${SKILL_FX[uk].name}! ` : crit ? '⚡ Chí mạng! ' : '✔ Chính xác! '}${shown} · ${SKILLS[sk].em} ${SKILLS[sk].name}${heal ? ` · 🔮 hồi ${heal} ❤️` : ''}`;
@@ -1939,22 +2102,23 @@ async function mountInner(el, host) {
     // Di chuyển: cần điều khiển hoặc tự đi tới mục tiêu
     const js = joy.state;
     let ix = 0, iz = 0;
-    if (!battle && !dialog) {
+    const fieldFight = !!(battle?.kit && !battle.done);
+    if ((!battle || fieldFight) && !dialog) {
       if (js.active && js.mag > 0) { ix = js.x; iz = js.y; auto = null; $('#wHint')?.remove(); }
-      else if (auto) {
+      else if (auto && !battle) {
         const e = auto.ent;
         if (!e || (auto.kind === 'mob' && !e.alive)) auto = null;
         else {
           const dx = e.x - P.x, dz = e.z - P.z, d = Math.hypot(dx, dz);
           const reach = auto.kind === 'mob' ? STYLE[styleNow()].reach : auto.kind === 'adv' ? 1.9 : REACH_NPC;
-          if (d <= reach) { const a = auto; auto = null; if (a.kind === 'mob') startBattle(e); else if (a.kind === 'adv') adv.interact(e); else openNpc(e); }
+          if (d <= reach) { const a = auto; auto = null; if (a.kind === 'mob') startBattle(e).then(() => { if (a.then != null && battle?.m === e) a.then === 'atk' ? basicAttack() : castManual(a.then); }); else if (a.kind === 'adv') adv.interact(e); else openNpc(e); }
           else { ix = dx / d; iz = dz / d; }
         }
       }
     }
     // Trong trận: tầm xa/phép lùi ra đúng khoảng cách của vũ khí, cận chiến áp sát
-    if (battle && !battle.done) {
-      const m = battle.m, want = STYLE[battle.style].reach - 0.4, dx = P.x - m.x, dz = P.z - m.z, d = Math.hypot(dx, dz) || 1;
+    if (battle && !battle.done && !(fieldFight && js.active && js.mag > 0)) {
+      const m = battle.m, want = fieldFight ? basicOf(battle.kit.id).reach - 0.3 : STYLE[battle.style].reach - 0.4, dx = P.x - m.x, dz = P.z - m.z, d = Math.hypot(dx, dz) || 1;
       if (Math.abs(d - want) > 0.3) { const sgn = d < want ? 1 : -1; ix = (dx / d) * sgn * 0.6; iz = (dz / d) * sgn * 0.6; }
     }
     const k = 1 - Math.exp(-12 * dt);
@@ -2025,6 +2189,7 @@ async function mountInner(el, host) {
       pet.x += (tx - pet.x) * kk; pet.z += (tz - pet.z) * kk;
     }
     P.lunge = Math.max(0, P.lunge - dt * 3.6); P.flash = Math.max(0, P.flash - dt * 4);
+    if (P.hop) { P.hopT = (P.hopT || 0) + dt; if (P.hopT >= P.hop) { P.hop = 0; P.hopT = 0; } }
   }
 
   function place(t) {
@@ -2035,7 +2200,7 @@ async function mountInner(el, host) {
     let hx = P.x, hz = P.z;
     if (battle && P.lunge > 0) { const m = battle.m; const l = Math.sin(P.lunge * Math.PI) * 0.9; const dx = m.x - P.x, dz = m.z - P.z, d = Math.hypot(dx, dz) || 1; hx += (dx / d) * l; hz += (dz / d) * l; }
     if (battle && battle.m.lunge > 0) { const m = battle.m; const dx = P.x - m.x, dz = P.z - m.z, d = Math.hypot(dx, dz) || 1; hx += (dx / d) * battle.m.lunge * 0.25; hz += (dz / d) * battle.m.lunge * 0.25; }
-    const gy = heightAt(hx, hz);
+    const gy = heightAt(hx, hz) + (P.hop ? Math.sin(Math.min(1, (P.hopT || 0) / P.hop) * Math.PI) * 1.6 : 0); // chiêu nhảy (Starglade air)
     hero.obj.position.set(hx, gy, hz);
     // quay mặt theo hướng đi, trong trận quay về phía quái
     const spd = Math.hypot(P.vx, P.vz);
@@ -2055,6 +2220,7 @@ async function mountInner(el, host) {
     }
     hero.update(frameDt);
     fx.update(frameDt);
+    fieldTick(frameDt);
     adv.update(frameDt, t);
     gearFx(frameDt);
     wings?.userData.update(frameDt, spd > 0.35);
@@ -2112,9 +2278,10 @@ async function mountInner(el, host) {
   }
 
   function cameraUpdate(dt) {
-    zoom += ((battle ? 0.72 : dialog ? 0.85 : 1) - zoom) * (1 - Math.exp(-5 * dt));
+    const qpFight = !!battle?.kit; // Chơi giải trí: khung câu hỏi ở trên nên đẩy trận xuống nửa dưới màn hình
+    zoom += ((qpFight ? 0.86 : battle ? 0.72 : dialog ? 0.85 : 1) - zoom) * (1 - Math.exp(-5 * dt));
     const gy = heightAt(P.x, P.z) * 0.9; // máy quay nâng theo địa hình (leo núi)
-    if (battle) { goal.set((P.x + battle.m.x) / 2, gy, (P.z + battle.m.z) / 2 + 4.2); }
+    if (battle) { goal.set((P.x + battle.m.x) / 2, gy, (P.z + battle.m.z) / 2 + (qpFight ? -3.2 : 4.2)); }
     else if (dialog) { goal.set(P.x, gy, P.z + 3.4); }
     else { goal.set(P.x + P.vx * 0.28, gy, P.z + P.vz * 0.28 - 1.6); }
     if (snapCam) { focus.copy(goal); snapCam = false; }
