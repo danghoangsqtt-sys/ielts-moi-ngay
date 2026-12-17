@@ -5,17 +5,20 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as skClone } from 'three/addons/utils/SkeletonUtils.js';
 
-// Lữ khách người học mở khoá bằng vàng (vàng chỉ có khi làm xong bài). Sola miễn phí.
+// v3.18.0: Lữ khách mở khoá theo cấp bậc IELTS của người học (tier = chỉ số TIERS trong balance.js).
+// Lữ khách đã mua bằng vàng ở bản cũ (meta.rpg.pilots) vẫn giữ nguyên. Sola có sẵn.
 export const PILOTS = [
-  { id: 'sola', name: 'Sola', title: 'Thương thủ bình minh', price: 0 },
-  { id: 'kiri', name: 'Kiri', title: 'Kiếm khách gió', price: 300 },
-  { id: 'tavi', name: 'Tavi', title: 'Thợ máy tinh nghịch', price: 300 },
-  { id: 'vela', name: 'Vela', title: 'Pháp sư ánh trăng', price: 450 },
-  { id: 'luma', name: 'Luma', title: 'Người giữ đèn', price: 450 },
-  { id: 'tarn', name: 'Tarn', title: 'Hộ vệ rừng', price: 600 },
-  { id: 'brin', name: 'Brin', title: 'Thợ lặn sao', price: 600 },
-  { id: 'orro', name: 'Orro', title: 'Cú đêm thông thái', price: 800 },
+  { id: 'sola', name: 'Sola', title: 'Thương thủ bình minh', tier: 0 },
+  { id: 'kiri', name: 'Kiri', title: 'Trinh sát bão', tier: 1 },
+  { id: 'tavi', name: 'Tavi', title: 'Kỹ sư công thành', tier: 2 },
+  { id: 'vela', name: 'Vela', title: 'Thợ dệt nhật thực', tier: 3 },
+  { id: 'luma', name: 'Luma', title: 'Y nhẫn giả', tier: 4 },
+  { id: 'tarn', name: 'Tarn', title: 'Người chạy rừng tuyết tùng', tier: 5 },
+  { id: 'brin', name: 'Brin', title: 'Thợ lặn trục vớt', tier: 6 },
+  { id: 'orro', name: 'Orro', title: 'Người giữ chuông', tier: 7 },
 ];
+// Đã mở khoá: đủ bậc, hoặc đã mua ở bản cũ
+export const pilotOpen = (p, rankTier = 0, owned = []) => p.id === 'sola' || (rankTier || 0) >= p.tier || owned.includes(p.id);
 // Dân làng dùng chung bộ nhân vật (không bán)
 export const NPC_PILOT = { farmer: 'ossa', nurse: 'eira', ref: 'rook' };
 export const pilotById = (id) => PILOTS.find((p) => p.id === id) || PILOTS[0];

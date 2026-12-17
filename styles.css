@@ -2851,6 +2851,10 @@ body.dh-curtain-on nav.tabs { filter: blur(18px); }
 .pw-pilot small { font-size: .72rem; color: var(--muted); min-height: 2em; }
 .pw-pilot .btn { margin-top: 4px; }
 .pw-pilot-on { margin-top: 6px; font-size: .74rem; color: #9f6b07; font-weight: 600; }
+.pw-pilot-sk { display: flex; gap: 3px; margin: 4px 0 2px; }
+.pw-pilot-sk i { width: 26px; height: 26px; border-radius: 6px; background-color: #1d2a4a; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+.pw-pilot.locked .pw-pilot-sk i { filter: grayscale(.7) brightness(.85); }
+.pw-pilot-lock { margin-top: 4px; font-size: .72rem; line-height: 1.3; color: var(--muted); font-weight: 600; }
 .pw-av { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; background: #f1f5f9; border: 1.5px solid #cbd5e1; flex: none; }
 .pw-seed-pill { flex: none; cursor: pointer; }
 .pw-zone-banner {

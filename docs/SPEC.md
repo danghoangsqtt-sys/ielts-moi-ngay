@@ -571,6 +571,12 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Chỉ khi `meta.w3d.relax`: trận có thanh ⚡ Năng lượng và 4 nút chiêu (hồi chiêu theo giây); câu đúng +1 ⚡ và +1 vạch R; tuyệt kỹ ◆ cũ tắt trong chế độ này.
 - Chiêu không vượt giới hạn % máu quái mỗi đòn (`SKILL_CAP`, boss theo `BOSS_CAP`). Thưởng vẫn tính ở `finish()` như cũ (EXP theo câu đúng). Không đổi cấu trúc dữ liệu.
 
+### 4.77 Icon chiêu Starglade, Lữ khách mở theo bậc IELTS (v3.18.0)
+- `assets/sg/skills/<pilot>.webp`: dải 4 ô 96 px (Q W E R), cắt từ `art/start/moves.webp` (Lữ khách 0–9) và `flight.webp` (Tarn, Brin) của Starglade; `skillIconStyle(pilot, i)`.
+- `PILOT_KITS` theo bộ chiêu thật trong `formation.js` của Starglade; Lữ khách `tavi` = nhân vật `pip` (Tavi). Thêm kiểu `bloom` (R hồi 35% máu + sát thương).
+- `PILOTS[].tier` (chỉ số `TIERS`) thay `price`; `pilotOpen(p, rankTier, meta.rpg.pilots)`: đủ bậc hoặc đã mua ở bản cũ. Không đổi cấu trúc dữ liệu.
+- Thế giới 3D: menu `pilot` (từ Cài đặt), chọn xong lưu `meta.rpg.pilot` rồi `host.reopen()` tải lại thế giới.
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

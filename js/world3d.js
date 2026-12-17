@@ -18,9 +18,9 @@ import { RPG_MOBS, RPG_ZONES, RPG_DAILY_FULL_BATTLES, RPG_SHOP } from './rpg-dat
 import { drawMobArt, drawNpc, evoStageOf, mobPreviewURL } from './rpg-art.js';
 import { getRpg, saveRpg, catchProb } from './rpg-store.js';
 import { lookOf, makeWings } from './w3d/looks.js';
-import { makePilot, makePilotNow, loadPilot } from './sg/pilots.js';
+import { makePilot, makePilotNow, loadPilot, PILOTS, pilotOpen, pilotById } from './sg/pilots.js';
 import { makeFx, SKILL_FX, SKILL_MAX, SKILL_MUL, HIT_COLOR } from './w3d/fx.js';
-import { kitOf, EN_MAX, ULT_NEED, SKILL_DMG, SKILL_CAP } from './w3d/pilot-skills.js';
+import { kitOf, EN_MAX, ULT_NEED, SKILL_DMG, SKILL_CAP, skillIconStyle } from './w3d/pilot-skills.js';
 import { makeAdventure, advOf, MATS, RECIPES } from './w3d/adventure.js';
 import { makeSandbox, SB_MATS, CONSUMABLES, bagOf } from './w3d/sandbox.js';
 import { runPuzzle, PUZZLES } from './w3d/puzzles.js';
@@ -709,7 +709,7 @@ async function mountInner(el, host) {
     root.querySelectorAll('.w3d-sk').forEach((b, i) => {
       const x = kit?.kit[i];
       b.dataset.i = i; b.classList.toggle('pk', !!x);
-      if (x) { b.style.setProperty('--c', kit.color); b.title = `${x.name} (${x.en})`; b.innerHTML = `<span class="ic">${x.em}</span><small>${x.key}</small>`; }
+      if (x) { b.style.setProperty('--c', kit.color); b.title = `${x.name} (${x.en})`; b.innerHTML = `<span class="ic" style="${skillIconStyle(kit.id, i)}"></span><small>${x.key}</small>`; }
       else { const v = MODES[b.dataset.mode]; b.title = ''; b.innerHTML = `${v.em}<small>${v.name}</small>`; }
     });
   }
@@ -1131,7 +1131,7 @@ async function mountInner(el, host) {
   // ---------- v3.17.0: chiêu Lữ khách Starglade (Chơi giải trí) ----------
   function pkBarHtml(b) {
     const k = b.kit;
-    return `<div class="w3d-pk" style="--c:${k.color}"><div class="w3d-en" id="bEn"></div><div class="w3d-pkbar">${k.kit.map((x) => `<button class="w3d-pks ${x.key === 'R' ? 'ult' : ''}" data-pk="${x.key}" title="${esc(x.en)}: ${esc(x.desc)}"><b>${x.key}</b><i>${x.em}</i><small>${esc(x.name)}</small><em>${x.key === 'R' ? '' : `⚡${x.cost}`}</em><span class="cd"></span></button>`).join('')}</div></div>`;
+    return `<div class="w3d-pk" style="--c:${k.color}"><div class="w3d-en" id="bEn"></div><div class="w3d-pkbar">${k.kit.map((x, i) => `<button class="w3d-pks ${x.key === 'R' ? 'ult' : ''}" data-pk="${x.key}" title="${esc(x.en)}: ${esc(x.desc)}"><b>${x.key}</b><i class="ic" style="${skillIconStyle(k.id, i)}"></i><small>${esc(x.name)}</small><em>${x.key === 'R' ? '' : `⚡${x.cost}`}</em><span class="cd"></span></button>`).join('')}</div></div>`;
   }
   let pkT = 0;
   function updPk(force) {
@@ -1180,7 +1180,7 @@ async function mountInner(el, host) {
         const hv = Math.min(P.maxHp - P.hp, Math.ceil(P.maxHp * 0.25));
         P.hp += hv;
         later(() => { fx.sg.rise({ x: P.x, y: 0.2, z: P.z }, { elem: '#7dffb0', count: 18 }); dmgPop(`+${hv}`, P.x, HERO_H * 0.9, P.z, 'heal'); }, 350);
-        note = `hồi ${hv} ❤️`; break;
+        note = hv ? `hồi ${hv} ❤️` : 'máu đã đầy'; break;
       }
       case 'shield':
         heroAct('Block', 1.3);
@@ -1192,6 +1192,15 @@ async function mountInner(el, host) {
         fx.ring(V3(P.x, 0, P.z), c, { size: 3.2 });
         later(() => fx.sg.slash(V3(m.x, m.tagH * 0.5, m.z), yaw, { elem: c, radius: 1.5, life: 0.3 }), 160);
         b.dodgeNext = true; b.critNext = true; note = 'né đòn kế tiếp, câu đúng sau chắc chắn chí mạng'; break;
+      case 'bloom': { // hồi máu lớn và đánh vào quái (Luma)
+        heroAct('Spellcast_Raise', 1.1);
+        const hv = Math.min(P.maxHp - P.hp, Math.ceil(P.maxHp * 0.35));
+        P.hp += hv;
+        fx.sg.ring({ x: P.x, y: 0, z: P.z }, { elem: '#7dffb0', radius: 3, life: 0.8, rune: true });
+        for (let i = 0; i < 6; i++) later(() => fx.bolt(V3(P.x + (Math.random() - 0.5) * 2, HERO_H, P.z + (Math.random() - 0.5) * 2), tgt.clone(), c, { dur: 0.35, arc: 1.4, size: 0.55, onHit: () => fx.sparks(tgt, '#ffffff', 6, 4) }), 120 + i * 90);
+        later(() => { fx.sg.rise({ x: P.x, y: 0.2, z: P.z }, { elem: '#7dffb0', count: 24 }); if (hv) dmgPop(`+${hv}`, P.x, HERO_H * 0.9, P.z, 'heal'); }, 300);
+        hitAt = 700; note = hv ? `hồi ${hv} ❤️` : 'máu đã đầy'; break;
+      }
       case 'beam':
         heroAct('Spellcast_Long', 1.1);
         for (let i = 0; i < 5; i++) later(() => { fx.sg.beam(from.clone(), tgt.clone(), { elem: c, width: 0.42, life: 0.2 }); fx.sg.burst(tgt, { elem: c, count: 10, speed: 5 }); shake(0.18); }, 180 + i * 140);
@@ -1850,9 +1859,28 @@ async function mountInner(el, host) {
       const list = pets.length ? pets.map((p) => `<button class="w3d-item ${rpg.activePet === p.id ? 'on' : ''}" data-pet="${p.id}"><img src="${mobPreviewURL(p.id, evoStageOf(p.lv || 1))}" alt="" width="44" height="44"><span class="g"><b>${esc(RPG_MOBS[p.id]?.evoNames?.[evoStageOf(p.lv || 1) - 1] || p.id)}</b><small>Cấp ${p.lv} · ${rpg.activePet === p.id ? 'đang đi theo' : 'chạm để cho đi theo'}</small></span></button>`).join('') : '<p class="w3d-p">Chưa có Linh thú. Đánh quái yếu máu rồi ném 🔮 Linh Cầu để thu phục.</p>';
       openSheet(`<div class="w3d-list">${list}</div><div class="w3d-row"><button class="w3d-btn pri" id="dClose">Đóng</button></div>`);
       sheet.querySelectorAll('[data-pet]').forEach((b) => b.addEventListener('click', async () => { rpg = await saveRpg((r) => { r.activePet = b.dataset.pet; }); makePet(); openMenu('pets'); }));
+    } else if (kind === 'pilot') {
+      // v3.18.0: chọn Lữ khách, mở khoá theo cấp bậc IELTS
+      const owned = rpg.pilots || [], cur = rpg.pilot || 'sola';
+      const list = PILOTS.map((p) => {
+        const open = pilotOpen(p, tierIdx, owned), T = TIERS[p.tier] || TIERS[0], kit = kitOf(p.id);
+        return `<button class="w3d-pil ${p.id === cur ? 'on' : ''} ${open ? '' : 'lock'}" data-pil="${p.id}" ${open ? '' : 'disabled'} style="--c:${kit.color}">
+          <img src="./assets/sg/pilots/${p.id}.webp" alt="" width="56" height="56" loading="lazy">
+          <span class="g"><b>${esc(p.name)}</b> <small>${esc(p.title)}</small>
+          <span class="sk">${kit.kit.map((x, i) => `<i style="${skillIconStyle(p.id, i)}" title="${x.key} · ${esc(x.name)}"></i>`).join('')}</span>
+          <small class="st">${p.id === cur ? '✔ Đang đồng hành' : open ? 'Chạm để chọn' : `🔒 Mở ở bậc ${esc(T.name)} (Band ${T.band})`}</small></span></button>`;
+      }).join('');
+      openSheet(`<p class="w3d-p">Học lên bậc IELTS mới là mở thêm Lữ khách. Mỗi Lữ khách có 4 chiêu Q W E R riêng của Starglade, dùng khi bật 🎮 Chơi giải trí.</p><div class="w3d-list">${list}</div><div class="w3d-row"><button class="w3d-btn pri" id="dClose">Đóng</button></div>`);
+      sheet.querySelectorAll('[data-pil]').forEach((b) => b.addEventListener('click', async () => {
+        const id = b.dataset.pil; if (id === cur) return;
+        rpg = await saveRpg((r) => { r.pilot = id; });
+        feed(`<span class="s">[Lữ khách]</span> ${esc(pilotById(id).name)} lên đường cùng bạn! Đang đổi nhân vật…`);
+        if (host.reopen) { closeSheet(); later(() => host.reopen(), 350); } else openMenu('pilot');
+      }));
     } else if (kind === 'set') {
       const opt = (k, v, t) => `<button class="w3c ${S[k] === v ? 'on' : ''}" data-set="${k}" data-v="${v}">${t}</button>`;
       openSheet(`<div class="w3d-setrow w3d-setmode"><span>🎮 Kiểu chơi<small>${S.relax ? 'Giải trí: chỉ câu từ vựng chạm nhanh, bẫy chậm hơn' : 'Học đủ Đọc, Nghe, Viết, Nói trong trận'}</small></span><span>${opt('relax', false, '📚 Học 4 kỹ năng')}${opt('relax', true, '🎮 Chơi giải trí')}</span></div>
+        <div class="w3d-setrow"><span>🧭 Lữ khách<small>${esc(pilotById(rpg.pilot || 'sola').name)}: ${esc(pilotById(rpg.pilot || 'sola').title)}${S.relax ? ' · chiêu Q W E R dùng khi chơi giải trí' : ''}</small></span><span><button class="w3c" id="dPilot">Đổi Lữ khách</button></span></div>
         <div class="w3d-setrow"><span>Chất lượng đồ hoạ</span><span>${opt('quality', 'high', 'Cao')}${opt('quality', 'low', 'Tiết kiệm pin')}</span></div>
         <div class="w3d-setrow"><span>Rung màn hình</span><span>${opt('shake', true, 'Bật')}${opt('shake', false, 'Tắt')}</span></div>
         <div class="w3d-setrow"><span>Âm thanh</span><span>${opt('sound', true, 'Bật')}${opt('sound', false, 'Tắt')}</span></div>
@@ -1860,6 +1888,7 @@ async function mountInner(el, host) {
         <p class="w3d-p">Đổi chất lượng sẽ áp dụng khi mở lại thế giới.</p>
         <details class="w3d-about"><summary>ℹ️ Tác giả ${esc(AUTHOR.name)} · ${esc(AUTHOR.org)}</summary>${aboutHtml()}</details>
         <div class="w3d-row"><button class="w3d-btn pri" id="dClose">Đóng</button></div>`);
+      $('#dPilot')?.addEventListener('click', () => openMenu('pilot'));
       sheet.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', async () => {
         const k = b.dataset.set; let v = b.dataset.v; if (v === 'true') v = true; if (v === 'false') v = false;
         S[k] = v; await setMeta('w3d', S); fieldSkills(); openMenu('set');

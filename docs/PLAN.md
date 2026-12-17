@@ -216,6 +216,7 @@ Cập nhật 15/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - ✅ 33B (v3.15.0): Thảo Nguyên mở rộng phía Bắc (cầu thang qua vách, cao nguyên, sông, đỉnh), thời tiết.
 - ✅ 34 (v3.16.0): Linh Thú 3D đúng 20 loài (+ 30 loài hoang), màn tải 3 trò chơi.
 - ✅ 35 (v3.17.0): Chơi giải trí Thế giới 3D dùng chiêu Q W E R của Lữ khách Starglade (⚡ Năng lượng từ câu đúng, hồi chiêu, tuyệt kỹ R).
+- ✅ 36 (v3.18.0): Icon chiêu thật của Starglade cho 8 Lữ khách, Lữ khách mở khoá theo cấp bậc IELTS (Thế giới 3D + Thảo Nguyên).
 - [ ] 33C: bãi cỏ đụng độ trên cao nguyên Thảo Nguyên, minimap cho vùng mới.
 - ✅ 32C (v3.12.0): Thảo Nguyên công trình Starglade, đèn, hiệu ứng chiêu Linh Thú theo hệ, động tác Attack/Hit.
 - [ ] 31C phần 2: lính Legion (LGR1) thay quái xương, hoạt ảnh vỡ tháp 234 khung khi thua.
