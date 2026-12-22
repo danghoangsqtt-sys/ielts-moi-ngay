@@ -77,12 +77,19 @@ try {
   const bcBtn = await until(`document.querySelector('#bcEntry')`);
   check(!!bcBtn, 'Tab Doc co nut Boost CAM 12');
   await c.eval(`document.querySelector('#bcEntry').click()`);
-  const hubOk = await until(`document.querySelectorAll('.bc-card').length === 12`);
-  check(!!hubOk && (await overflow()) <= 1, 'Boost CAM 12 Hub du 12 bai, khong tran ngang');
+  const hubOk = await until(`document.querySelectorAll('.bc-card').length === 12 && !!document.querySelector('#bcGuide')`);
+  check(!!hubOk && (await overflow()) <= 1, 'Boost CAM 12 Hub du 12 bai + Huong dan su dung, khong tran ngang');
 
   await c.eval(`document.querySelector('[data-bp="t1p1"]').click()`);
-  const readOk = await until(`document.querySelectorAll('#bcText mark.bc-w').length >= 10`);
-  check(!!readOk && (await overflow()) <= 1, 'Passage 1 (Cork) to sang tu Boost >= 10 tu, khong tran ngang');
+  const readOk = await until(`document.querySelector('#bcText') && document.querySelector('#bcText').innerText.length >= 3000 && document.querySelectorAll('#bcText mark.bc-w').length >= 25 && document.querySelectorAll('#bcText u.bc-awl').length >= 10`);
+  check(!!readOk && (await overflow()) <= 1, 'Passage 1 (Cork) toan van >= 3000 ky tu + Boost >= 25 + AWL do >= 10, khong tran ngang');
+
+  // Toggle AWL red underline off and back on
+  await c.eval(`document.querySelector('#bcShowAwl').click()`);
+  const awlOff = await until(`document.querySelectorAll('#bcText u.bc-awl').length === 0`);
+  await c.eval(`document.querySelector('#bcShowAwl').click()`);
+  const awlOn = await until(`document.querySelectorAll('#bcText u.bc-awl').length >= 10`);
+  check(!!awlOff && !!awlOn, 'Cong tac gach chan do AWL hoat dong dung');
 
   // Tap Boost word -> Vietnamese + Boost popup
   await c.eval(`document.querySelector('#bcText mark.bc-w').click()`);
@@ -100,8 +107,8 @@ try {
   await until(`document.querySelector('#bcPasteTxt')`);
   await c.eval(`document.querySelector('#bcPasteTxt').value = 'This sustainable material helps prevent desertification and insulates homes.'`);
   await c.eval(`document.querySelector('#bcPasteSave').click()`);
-  const pasteOk = await until(`document.querySelectorAll('#bcText mark.bc-w').length >= 3 && /Bài đọc cá nhân/.test(document.body.innerText)`);
-  check(!!pasteOk, 'Dan bai doc ca nhan tu to sang tu Boost & luu cuc bo');
+  const pasteOk = await until(`document.querySelectorAll('#bcText mark.bc-w').length >= 3 && /Văn bản tùy chỉnh/.test(document.body.innerText)`);
+  check(!!pasteOk, 'Dan van ban tuy chinh tu to sang tu Boost & luu cuc bo');
 
   // Tab 2: Vocab quiz
   await c.eval(`document.querySelector('[data-bctab="vocab"]').click()`);
@@ -110,8 +117,8 @@ try {
 
   // Tab 3: Reading quiz
   await c.eval(`document.querySelector('[data-bctab="reading"]').click()`);
-  const rOk = await until(`!!document.querySelector('#bcReadSubmit') && document.querySelectorAll('#bcBody .q').length === 8`);
-  check(!!rOk && (await overflow()) <= 1, 'Tab Luyen Reading du 8 cau, khong tran ngang');
+  const rOk = await until(`!!document.querySelector('#bcReadSubmit') && document.querySelectorAll('#bcBody .q').length === 10`);
+  check(!!rOk && (await overflow()) <= 1, 'Tab Luyen Reading du 10 cau, khong tran ngang');
 
   // Tab 4: Academic patterns
   await c.eval(`document.querySelector('[data-bctab="patterns"]').click()`);

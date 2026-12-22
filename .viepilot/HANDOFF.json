@@ -15,10 +15,10 @@
     "docs/brainstorm/session-2026-12-15-matching-info-ladder.md",
     "docs/brainstorm/session-2026-12-15-reading-path.md"
   ],
-  "current_phase": "round2-boost-audit-3.23.1",
+  "current_phase": "round3-boost-full-book-3.24.0",
   "current_task": "done",
-  "status": "v3.23.1_boost_cam12_audited_and_pushed",
-  "next_action": "Da kiem dinh hoc thuat va nang cap Boost CAM 12 (v3.23.1 / ielts-v197: 450 tu chuan ngu canh, AWL 12 bai, 96 cau Reading) va day len main cho nguoi dung kiem tra online.",
+  "status": "v3.24.0_boost_cam12_full_book_pushed",
+  "next_action": "Da kiem toan /vp-audit, chuyen hoa toan van 12 bai doc sach Boost CAM 12 (v3.24.0 / ielts-v198: sua 25+ loi OCR, 450/450 tu khop, 2 lop to sang Boost+AWL do, 120 cau Reading, 48 mau cau) va day len main.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",
@@ -37,7 +37,7 @@
     "exam_date"
   ],
   "updated_at": "2026-12-22",
-  "app_version": "3.23.1",
-  "sw_version": "ielts-v197",
-  "main_commit": "2091a72 -> v3.23.1"
+  "app_version": "3.24.0",
+  "sw_version": "ielts-v198",
+  "main_commit": "db85eb3 -> v3.24.0"
 }

@@ -232,11 +232,23 @@ mkdirSync(OUT, { recursive: true });
 const indexTests = [];
 let totalWords = 0, totalPatterns = 0, totalQuestions = 0;
 
+const countWords = (paras) => paras
+  .map((s) => String(s).replace(/^\[[A-I]\]\s+/, ''))
+  .join(' ')
+  .trim()
+  .split(/\s+/)
+  .filter(Boolean).length;
+
 for (const t of SEED.tests) {
   const passages = t.passages.map((p) => {
     const body = UNITS[p.id];
     if (!body) throw new Error(`Missing unit content for ${p.id}`);
     const vocab = enrichVocab(p.vocab);
+    const awl = AWL[p.id] || [];
+    const plainJoined = [p.subtitle || '', ...body.paragraphs.map((s) => s.replace(/^\[[A-I]\]\s+/, ''))].join(' ');
+    const missingAwl = awl.filter((w) => !new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(plainJoined));
+    if (missingAwl.length) throw new Error(`AWL words not found in ${p.id}: ${missingAwl.join(', ')}`);
+    const wordCount = countWords(body.paragraphs);
     totalWords += vocab.length;
     totalPatterns += body.patterns.length;
     totalQuestions += body.questions.length;
@@ -247,10 +259,11 @@ for (const t of SEED.tests) {
       title: p.title,
       subtitle: p.subtitle,
       level: p.level,
-      sourceNote: 'Từ vựng & danh sách AWL đã kiểm định 100% theo ngữ cảnh từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành & 8 câu Reading do IELTS Mỗi Ngày tự biên soạn; có khung dán bài đọc cá nhân lưu cục bộ trên máy.',
+      wordCount,
+      sourceNote: 'Bản điện tử đầy đủ 12 bài đọc từ sách Boost Your Vocabulary · Cambridge IELTS 12 (Đinh Thắng – Dương Nguyễn · IELTS Family), đã hiệu đính chính tả/OCR, ngữ cảnh từ vựng Anh–Việt và tích hợp 120 câu luyện đọc chuẩn IELTS.',
       paragraphs: body.paragraphs,
       vocab,
-      awl: AWL[p.id] || [],
+      awl,
       patterns: body.patterns,
       questions: body.questions,
     };
@@ -267,6 +280,7 @@ for (const t of SEED.tests) {
       title: p.title,
       subtitle: p.subtitle,
       level: p.level,
+      wordCount: p.wordCount,
       vocabCount: p.vocab.length,
       patternCount: p.patterns.length,
       questionCount: p.questions.length,
@@ -274,5 +288,5 @@ for (const t of SEED.tests) {
   });
 }
 
-writeFileSync(join(OUT, 'index.json'), JSON.stringify({ version: 1, book: SEED.book, tests: indexTests }, null, 2), 'utf8');
+writeFileSync(join(OUT, 'index.json'), JSON.stringify({ version: 2, book: SEED.book, tests: indexTests }, null, 2), 'utf8');
 console.log(`Built Boost CAM 12: ${indexTests.length} tests, 12 units, ${totalWords} vocab, ${totalPatterns} patterns, ${totalQuestions} questions`);

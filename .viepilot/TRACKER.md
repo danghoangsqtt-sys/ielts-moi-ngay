@@ -1,11 +1,11 @@
 # IELTS Mỗi Ngày - Tracker
 
 ## Current State
-- **Milestone**: Ổn định học thuật, Sổ tay/Cách nói & Đa thiết bị · v3.22.x
-- **Current Phase**: Round 2 Audit Polish (`v3.23.1` · `ielts-v197` · đã đẩy `main`)
-- **Current Task**: Kiểm định & hiệu đính tuyệt đối học thuật `Boost CAM 12` (**450 từ trọng tâm**, đủ `brain stem` + danh sách AWL 12 bài, **96 câu Reading** 8 câu/bài, siết kiểm thử hồi quy ngữ nghĩa). Còn tồn: Phase 25B, 25C, 26C.
-- **Last Activity**: 2026-12-22 · v3.23.1 Audit & nâng cấp Boost CAM 12 (`ielts-v197`)
-- **Main**: `v3.23.1` (`ielts-v197`, đối chiếu origin/main ngày 22/12/2026).
+- **Milestone**: Sách điện tử Boost CAM 12 toàn văn, Ổn định học thuật & Đa thiết bị · v3.24.x
+- **Current Phase**: Round 3 Full Digitization (`v3.24.0` · `ielts-v198` · đã đẩy `main`)
+- **Current Task**: Kiểm toán `/vp-audit` & chuyển hóa toàn văn PDF 37 trang **Boost Your Vocabulary · Cambridge IELTS 12** (12 toàn văn hiệu đính 25+ lỗi OCR/chính tả, 450/450 từ khớp ngữ cảnh, 2 lớp tô sáng Boost + gạch chân đỏ AWL, 120 câu Reading 10/bài, 48 mẫu câu, đồng bộ Tier 1–2). Còn tồn: Phase 25B, 25C, 26C.
+- **Last Activity**: 2026-12-22 · v3.24.0 Toàn văn sách điện tử Boost CAM 12 (`ielts-v198`)
+- **Main**: `v3.24.0` (`ielts-v198`, đã đẩy `origin/main` ngày 22/12/2026).
 
 ## Progress Overview
 ```
@@ -58,7 +58,7 @@ Overall (đã lên kế hoạch):               [█████████░]
 
 ### Current Version
 ```
-3.23.0 (service worker ielts-v196; APP_VERSION trong js/balance.js; package.json 3.23.0)
+3.24.0 (service worker ielts-v198; APP_VERSION trong js/balance.js; package.json 3.24.0)
 ```
 
 ### Version History
@@ -77,6 +77,8 @@ Overall (đã lên kế hoạch):               [█████████░]
 | 3.22.1 | 2026-12-17 | Audit & Fix | Chuẩn hoá học thuật Writing/Speaking, sửa layout màn dọc rộng, tối ưu Từ điển/Sổ tay |
 | 3.22.2 | 2026-12-22 | Round 1 Fix | Sửa `boot()` chỉ ghi `seeded`/`sampleV2` khi `sample-lesson.json` tải thành công (`ielts-v195`), thêm `tests/boot-sample-play.mjs` |
 | 3.23.0 | 2026-12-22 | Round 2 Feat | Task 1 DOCX ×2 (`wb1-consumer-2010`, `wb1-health-2002`, Ngày 15–16) + `Boost CAM 12` (4 Test, 12 bài, 445 từ, 48 mẫu câu, 72 câu Reading, dán cục bộ) |
+| 3.23.1 | 2026-12-22 | Round 2 Audit | Hiệu đính ngữ cảnh 450 từ `Boost CAM 12` (`brain stem`, `bring up`, `compensation`…), AWL 12 bài, 96 câu Reading (`ielts-v197`, `db85eb3`) |
+| 3.24.0 | 2026-12-22 | Round 3 Book | Chuyển hóa **toàn văn** PDF 37 trang `Boost CAM 12`: 12 bài đọc đầy đủ (sửa 25+ lỗi OCR/chính tả), 2 lớp tô sáng (Boost + gạch chân đỏ AWL), khớp 450/450 từ, 120 câu Reading (10/bài), 48 mẫu câu, TTS toàn bài/từng đoạn (`ielts-v198`) |
 
 ### Next Version
 ```
@@ -141,4 +143,4 @@ Chưa chốt. Ứng viên: Phase 25B/25C/26C còn tồn.
 - Câu hỏi mở chưa xác nhận: Band mục tiêu, Academic/General, giờ/ngày, ngày thi (không chặn Phase 1).
 
 ## Next Action
-**Bản `v3.23.0` (`ielts-v196`) đã hoàn tất cả Part A + Part B và được gộp vào `main` để Vercel triển khai thử nghiệm trên điện thoại.**
+**Bản `v3.24.0` (`ielts-v198`) đã chuyển hóa toàn văn sách Boost CAM 12, đồng bộ Tier 1–2 và đẩy lên `main` để kiểm tra online.**

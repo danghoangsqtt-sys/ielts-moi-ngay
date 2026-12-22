@@ -19,7 +19,9 @@ Web app tĩnh (HTML + JS, không cần máy chủ, không cần build). Dữ li�
 
 Tác giả: **Lê Bá Đăng Hoàng · DHsystem** (0343019101). Trang học tập phục vụ cộng đồng và giải trí. Bản quyền trí tuệ và ý tưởng thuộc về tác giả, xem [LICENSE](LICENSE).
 
-## Bản hiện tại (3.22.1): lộ trình kỹ năng "từ gốc", Sổ tay & Cách nói hàng ngày, chuẩn học thuật & đa thiết bị
+## Bản hiện tại (3.24.0): sách điện tử Boost CAM 12 toàn văn, lộ trình kỹ năng "từ gốc", Sổ tay & Cách nói hàng ngày, chuẩn học thuật & đa thiết bị
+- **📘 Boost Your Vocabulary · CAM 12 toàn văn (v3.23.0–3.24.0)**: chuyển hóa trọn bộ 4 Test (12 bài đọc toàn văn từ sách Đinh Thắng – Dương Nguyễn · IELTS Family, đã hiệu đính 25+ lỗi OCR/chính tả và ngữ cảnh từ vựng), 450 từ học thuật trọng tâm, lớp gạch chân đỏ 570 từ AWL trực tiếp trong bài, nghe từng đoạn/toàn bài, nhảy vị trí từ, **120 câu luyện đọc chuẩn IELTS** (10 câu/bài) và **48 mẫu câu học thuật**.
+- **✍️ Writing Task 1 — 2 đề mẫu từ DOCX (v3.23.0)**: hỗ trợ bảng số liệu (`table`), biểu đồ cột giá trị lớn, mẫu câu & từ vựng trọng tâm của đề, cùng Ngày 15–16 trong tab Luyện viết hằng ngày.
 - **🔬 Kiểm toán & chuẩn hoá học thuật + đa thiết bị (v3.22.1)**: tách rõ tiêu chí **TA (Task 1)** và **TR (Task 2)** kèm bộ phân tích cục bộ phát hiện thiếu Overview / ý kiến cá nhân trong Task 1; sửa số liệu mẫu Task 1; mở rộng bài mẫu Speaking Part 2 đạt chuẩn 1,5–2 phút (~180–200 từ); sửa vỡ thanh điều hướng trên tablet/desktop xoay dọc (`1024×1366`, `1280×1600`) và tối ưu Sổ tay/Từ điển.
 - **🗣️ Cách nói hàng ngày & 📒 Sổ tay từ vựng (v3.21–3.22)**: 54 ý / 216 cách nói theo 4 bậc văn phong (slang → formal) tự xen vào ôn hằng ngày; tự thêm từ vựng/collocation, chia thư mục Sổ tay, 🎯 ưu tiên ôn.
 - **🌌 Thế giới 3D · Thảo Nguyên · Thủ Thành phong cách Starglade (v3.6–3.20)**: 8 Lữ khách mở theo bậc IELTS, 20 loài Linh Thú 3D + 30 loài hoang, thời tiết/địa hình cao nguyên, Chơi giải trí đánh trực tiếp trên bản đồ.

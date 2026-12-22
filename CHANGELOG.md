@@ -2,6 +2,16 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.24.0 · 2026-12-22
+
+- 📘 **Chuyển hóa toàn văn sách điện tử Boost Your Vocabulary · Cambridge IELTS 12 (`/vp-audit`):**
+  - Thay thế toàn bộ 12 bài tóm tắt đồng hành bằng **toàn văn 12 Reading Passages** từ PDF gốc 37 trang của tác giả (Đinh Thắng – Dương Nguyễn · IELTS Family), chuẩn hóa tiêu đề, phụ đề, nhãn đoạn `[A]–[I]` và hướng dẫn sử dụng sách từ trang 1–6.
+  - Sửa triệt để **25+ lỗi chính tả/OCR** trong PDF gốc (tiêu biểu: `repealing`→`revealing`, `Me wants`→`He wants`, `copipunity`→`community`, `archtophilist`→`arctophilist`, `A massing`→`Amassing`, `surely to much`→`surely be put to much`, `sealed then`→`sealed their`, `founders motto`→`founder's motto`, `(i.,`→`(i.e.,`, `can grew`→`can grow`, `of lack thereof`→`or lack thereof`, 4 lần `modem`→`modern`, `tassel led`→`tasselled`, `has,left`→`has left`, `knock-on t`→`knock-on effect`, `short¬ term`→`short-term`, `1,8`/`4,5`→`1.8`/`4.5`, bổ sung các dấu ngoặc đơn/chấm câu bị thiếu).
+  - Nâng cấp **bộ tô sáng 2 lớp** trong `js/boost-cam12.js`: sửa lỗi không khớp cụm động từ/động từ bất quy tắc (`fled`, `brought up`, `carried out`, `picked over`, `resulted in`, `came across`, `took up`, `dealt with`, `fulfillment`…) đảm bảo khớp **100% (450/450)** từ vựng trong toàn văn, và thêm lớp **gạch chân đỏ 570 AWL** trực tiếp trong bài (chạm tra từ điển nhanh, có công tắc bật/tắt).
+  - Nâng cấp **🎯 Luyện Reading** từ 96 lên **120 câu hỏi chuẩn IELTS** (**10 câu/Passage**, đa dạng TFNG/YNNG, Multiple Choice, Matching Information, Sentence/Note/Summary Completion, Vocabulary in Context, kèm giải thích dẫn chứng nguyên văn) và bố cục **2 cột sticky** trên màn hình ≥ 820px; viết lại **48 mẫu câu học thuật** lấy trực tiếp từ toàn văn sách.
+  - Thêm nghe TTS **từng đoạn / toàn bài tuần tự**, nhảy mượt tới vị trí từ trong bài từ cột từ điển bên phải, và đồng bộ toàn diện Tier 1–2 (`README.md`, `TRACKER.md`, `HANDOFF.json`, `.viepilot/audit-report.md`).
+- `ielts-v198`.
+
 ## 3.23.1 · 2026-12-22
 
 - 🔬 **Kiểm định học thuật & nâng cấp Boost Your Vocabulary · CAM 12 (`/vp-audit`):**

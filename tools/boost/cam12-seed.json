@@ -3,7 +3,20 @@
     "title": "Boost Your Vocabulary · Cambridge IELTS 12",
     "shortTitle": "Boost CAM 12",
     "authors": "Đinh Thắng – Dương Nguyễn (IELTS Family)",
-    "description": "Tổng hợp từ vựng học thuật, đồng nghĩa, dịch nghĩa Anh–Việt, mẫu câu học thuật, bài tập từ vựng và bài đọc đồng hành tự soạn cho 4 Test (12 chủ đề). Tích hợp khung dán bài đọc cá nhân lưu 100% cục bộ để tự học kèm sách/PDF gốc."
+    "subtitle": "Help you learn the most common academic words from Cambridge IELTS 12",
+    "description": "Tài liệu điện tử đầy đủ 4 Test (12 Reading Passages toàn văn đã hiệu đính), 450 từ học thuật trọng tâm kèm đồng nghĩa/dịch Việt, gạch chân đỏ 570 từ AWL trực tiếp trong bài, 120 câu luyện đọc chuẩn IELTS và 48 mẫu câu học thuật.",
+    "guide": {
+      "audience": "Phù hợp người học có nền từ vựng từ 5.5 IELTS trở lên, đặc biệt hướng tới mục tiêu 6.5–7.0+.",
+      "reasons": [
+        "1. Không còn mất nhiều thời gian tra từ: các từ học thuật quan trọng đều kèm định nghĩa, đồng nghĩa và dịch Việt ngay trong bài.",
+        "2. Tập trung bộ nhớ vào các từ quan trọng: chắt lọc những từ xuất hiện thường xuyên ở trình độ Reading 7.0+ thay vì tra tràn lan.",
+        "3. Học một từ nhớ nhiều từ: trình bày theo nhóm từ đồng nghĩa (synonym) giúp nhân rộng vốn từ học thuật nhanh chóng."
+      ],
+      "legend": [
+        "Tô sáng xanh / in đậm: Từ học thuật trọng tâm trong cột giải thích của sách (chạm để xem dịch Việt, đồng nghĩa Boost & lưu thẻ SRS).",
+        "Gạch chân đỏ: Từ học thuật cơ bản trong danh sách 570 Academic Word List (chạm để tra từ điển nhanh)."
+      ]
+    }
   },
   "tests": [
     {
@@ -14,7 +27,7 @@
           "id": "t1p1",
           "test": 1,
           "num": 1,
-          "title": "Cork & Natural Materials",
+          "title": "Cork",
           "subtitle": "Vật liệu tự nhiên từ vỏ cây sồi bần",
           "level": "B2",
           "vocab": [
@@ -54,8 +67,8 @@
           "id": "t1p2",
           "test": 1,
           "num": 2,
-          "title": "Collecting as a Hobby",
-          "subtitle": "Tâm lý học phía sau sở thích sưu tầm",
+          "title": "Collecting as a hobby",
+          "subtitle": "Tâm lý học đằng sau sở thích sưu tầm",
           "level": "B2",
           "vocab": [
             { "word": "fascinating", "boost": "charming, attractive, very interesting" },
@@ -92,7 +105,7 @@
             { "word": "mildly", "boost": "slightly, gently, to a small degree" },
             { "word": "passion", "boost": "very strong liking or enthusiasm" },
             { "word": "engross", "boost": "fully absorb or hold attention" },
-            { "word": "fulfilment", "boost": "deep sense of personal satisfaction" },
+            { "word": "fulfillment", "boost": "deep sense of personal satisfaction" },
             { "word": "eccentric", "boost": "unusual, unconventional, strange" }
           ]
         },
@@ -100,8 +113,8 @@
           "id": "t1p3",
           "test": 1,
           "num": 3,
-          "title": "Purpose of Higher Education & Ethics",
-          "subtitle": "Mục đích của tri thức và đạo đức nghề nghiệp",
+          "title": "What’s the purpose of gaining knowledge?",
+          "subtitle": "Mục đích của việc tiếp thu tri thức và đạo đức nghề nghiệp",
           "level": "C1",
           "vocab": [
             { "word": "institution", "boost": "large organization with a specific purpose" },
@@ -148,8 +161,8 @@
           "id": "t2p1",
           "test": 2,
           "num": 1,
-          "title": "Agricultural Risks in Developing Economies",
-          "subtitle": "Rủi ro nông nghiệp tại các nước đang phát triển",
+          "title": "The risks agriculture faces in developing countries",
+          "subtitle": "Synthesis of an online debate",
           "level": "C1",
           "vocab": [
             { "word": "synthesis", "boost": "integrated summary combining different viewpoints into a whole" },
@@ -205,8 +218,8 @@
           "id": "t2p2",
           "test": 2,
           "num": 2,
-          "title": "Discovering Ancient Cities",
-          "subtitle": "Hành trình thám hiểm và khảo cổ di sản cổ đại",
+          "title": "The Lost City",
+          "subtitle": "An explorer’s encounter with the ruined city of Machu Picchu, the most famous icon of the Inca civilization",
           "level": "B2",
           "vocab": [
             { "word": "ruin", "boost": "damage, destroy, devastated remains" },
@@ -258,8 +271,8 @@
           "id": "t2p3",
           "test": 2,
           "num": 3,
-          "title": "Cognitive Benefits of Bilingualism",
-          "subtitle": "Lợi ích nhận thức và thần kinh của việc biết hai ngôn ngữ",
+          "title": "The Benefits of Being Bilingual",
+          "subtitle": "Lợi ích nhận thức và thần kinh của việc sử dụng hai ngôn ngữ",
           "level": "C1",
           "vocab": [
             { "word": "bilingual", "boost": "able to speak two languages fluently" },
@@ -312,8 +325,8 @@
           "id": "t3p1",
           "test": 3,
           "num": 1,
-          "title": "Wildlife Reintroduction & Conservation",
-          "subtitle": "Bảo tồn và đưa loài nguy cấp trở lại tự nhiên",
+          "title": "Flying tortoises",
+          "subtitle": "An airborne reintroduction programme has helped conservationists take significant steps to protect the endangered Galapagos tortoise.",
           "level": "B2",
           "vocab": [
             { "word": "reintroduce", "boost": "bring back to a former habitat" },
@@ -365,8 +378,8 @@
           "id": "t3p2",
           "test": 3,
           "num": 2,
-          "title": "Health Sciences & Geography",
-          "subtitle": "Mối liên hệ giữa địa lý và sức khỏe cộng đồng",
+          "title": "The Intersection of Health Sciences and Geography",
+          "subtitle": "Giao điểm giữa khoa học sức khỏe và địa lý",
           "level": "C1",
           "vocab": [
             { "word": "eradicate", "boost": "eliminate, wipe out completely" },
@@ -410,8 +423,8 @@
           "id": "t3p3",
           "test": 3,
           "num": 3,
-          "title": "Music, Brain & Emotion",
-          "subtitle": "Cơ chế thần kinh khiến âm nhạc khơi gợi cảm xúc",
+          "title": "Music and the emotions",
+          "subtitle": "Neuroscientist Jonah Lehrer considers the emotional power of music",
           "level": "C1",
           "vocab": [
             { "word": "devoid", "boost": "completely lacking in" },
@@ -464,8 +477,8 @@
           "id": "t4p1",
           "test": 4,
           "num": 1,
-          "title": "History & Industry of Glassmaking",
-          "subtitle": "Lịch sử sản xuất và tái chế thủy tinh",
+          "title": "The History of Glass",
+          "subtitle": "Lịch sử phát triển và tái chế thủy tinh",
           "level": "B2",
           "vocab": [
             { "word": "eruption", "boost": "volcanic explosion of lava, ash, and smoke" },
@@ -504,8 +517,8 @@
           "id": "t4p2",
           "test": 4,
           "num": 2,
-          "title": "Rewilding & Native Predators",
-          "subtitle": "Phục hồi hệ sinh thái tự nhiên và động vật săn mồi bản địa",
+          "title": "Bring back the big cats",
+          "subtitle": "It's time to start returning vanished native animals to Britain, says John Vesty",
           "level": "C1",
           "vocab": [
             { "word": "vanished", "boost": "disappeared, missing" },
@@ -552,8 +565,8 @@
           "id": "t4p3",
           "test": 4,
           "num": 3,
-          "title": "Corporate Governance & Effective Boards",
-          "subtitle": "Quản trị doanh nghiệp và vai trò hội đồng quản trị",
+          "title": "UK companies need more effective boards of directors",
+          "subtitle": "Quản trị doanh nghiệp và yêu cầu nâng cao hiệu quả hội đồng quản trị",
           "level": "C1",
           "vocab": [
             { "word": "governance", "boost": "process of directing and managing an organization" },

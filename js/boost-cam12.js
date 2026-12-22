@@ -1,7 +1,8 @@
-// Boost Your Vocabulary · Cambridge IELTS 12 (v3.23.0).
-// 4 Test × 12 bài đọc đồng hành tự soạn kèm 445 từ vựng học thuật, dịch nghĩa Anh–Việt,
-// chạm dịch từ trực tiếp (ưu tiên từ điển Boost → dự phòng dict offline/online), khung dán bài đọc cá nhân lưu 100% cục bộ,
-// bài tập từ vựng, luyện Reading (TFNG/MCQ/Fill) và mẫu câu học thuật.
+// Boost Your Vocabulary · Cambridge IELTS 12 (v3.24.0).
+// Bản điện tử đầy đủ 4 Test × 12 bài đọc toàn văn đã hiệu đính chính tả/OCR,
+// 450 từ vựng học thuật trọng tâm, lớp gạch chân đỏ 570 từ AWL trực tiếp trong bài,
+// chạm dịch từ 2 lớp (Boost CAM → dự phòng dict offline/online), nghe từng đoạn / toàn bài,
+// khung văn bản tùy chỉnh lưu 100% cục bộ, bài tập từ vựng, 120 câu Reading (10/bài) & 48 mẫu câu học thuật.
 // Mở trang, tra từ, lưu thẻ và nhập từ vào kho ôn KHÔNG cộng EXP hay vàng.
 import { esc, norm, shuffle, toast, haptic, dstr } from './utils.js';
 import { getMeta, updateMeta } from './db.js';
@@ -17,17 +18,112 @@ const TEXTS_KEY = 'boostCam12Texts';
 let INDEX = null;
 const TEST_CACHE = new Map();
 let renderSeq = 0;
-let active = { test: 0, id: null, tab: 'read', showVi: true, q: '', examLock: false, pasteOpen: false, quiz: null, patAns: {}, patDone: false, readPicks: {}, readDone: false };
+let ttsRun = 0;
+let ttsIdx = -1;
+let active = {
+  test: 0, id: null, tab: 'read', showVi: true, showAwl: true, q: '',
+  examLock: false, pasteOpen: false, quiz: null, patAns: {}, patDone: false,
+  readPicks: {}, readDone: false, readReward: '', patReward: '',
+};
 let pop = null;
 let popAnchor = null;
 
 function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
+/** Strip leading [A]..[I] section tag stored in paragraph strings. */
+export function parseSection(para) {
+  const s = String(para || '');
+  const m = s.match(/^\[([A-I])\]\s+([\s\S]*)$/);
+  return m ? { sec: m[1], text: m[2] } : { sec: '', text: s };
+}
+
+// Irregular, BrE/AmE, and context-specific stem alternations for Boost vocab & phrasal verbs.
+const SPECIAL_FORMS = {
+  'be at the expense of': '(?:be|is|are|was|were|been|being)\\s+at\\s+the\\s+expense\\s+of',
+  'bring up': '(?:bring|brings|bringing|brought)\\s+up',
+  'carry out': '(?:carry|carries|carrying|carried)\\s+out',
+  'come across': '(?:come|comes|coming|came)\\s+across',
+  'deal with': '(?:deal|deals|dealing|dealt)\\s+with',
+  'die out': '(?:die|dies|dying|died)\\s+out',
+  'lead to': '(?:lead|leads|leading|led)\\s+to',
+  'pick over': '(?:pick|picks|picking|picked)\\s+over',
+  'set off': '(?:set|sets|setting)\\s+off',
+  'take up': '(?:take|takes|taking|took|taken)\\s+up',
+  'devolve to': '(?:devolve|devolves|devolving|devolved)\\s+to',
+  'result in': '(?:result|results|resulting|resulted)\\s+in',
+  'sign up': '(?:sign|signs|signing|signed)\\s+up',
+  'narrow down': '(?:narrow|narrows|narrowing|narrowed)\\s+down',
+  'associate with': '(?:associate|associates|associating|associated)\\s+with',
+  'depend on': '(?:depend|depends|depending|depended)\\s+on',
+  'prone to': 'prone\\s+to',
+  'resistant to': 'resistant\\s+to',
+  'respiratory diseases': 'respiratory\\s+diseases?',
+  'chief executive': 'chief\\s+executives?',
+  'brain stem': 'brain\\s+stems?',
+  'non-executive': 'non[-\\s]?executive',
+  'fire-resistant': 'fire[-\\s]?resistant',
+  'well-being': 'well[-\\s]?being',
+  're-emerge': 're[-\\s]?emerg(?:e|es|ed|ing|ence)',
+  flee: 'flee(?:s|ing)?|fled',
+  strip: 'strip(?:s|ped|ping|pers?)?',
+  beg: 'beg(?:s|ged|ging)?',
+  fulfillment: 'fulfill?ment|fulfill?(?:s|ed|ing)?',
+  fulfilment: 'fulfill?ment|fulfill?(?:s|ed|ing)?',
+  fulfil: 'fulfill?(?:s|ed|ing|ment)?',
+  fulfill: 'fulfill?(?:s|ed|ing|ment)?',
+  levy: 'lev(?:y|ies|ied|ying)',
+  analyse: 'analy[sz](?:e|es|ed|ing)',
+  analyze: 'analy[sz](?:e|es|ed|ing)',
+  criticize: 'critici[sz](?:e|es|ed|ing)',
+  generalize: 'generali[sz](?:e|es|ed|ing)',
+  specialised: 'speciali[sz](?:e|es|ed|ing)',
+  synchronise: 'synchroni[sz](?:e|es|ed|ing)',
+  civilization: 'civili[sz]ations?',
+  civilisation: 'civili[sz]ations?',
+  mosquito: 'mosquito(?:es|s)?',
+  elastic: 'elastic(?:ity)?',
+  reintroduce: 'reintroduc(?:e|es|ed|ing|tion)',
+  cacti: 'cact(?:i|us)',
+  ruin: 'ruin(?:s|ed|ing)?',
+  unfolding: 'unfold(?:s|ed|ing)?',
+  underpin: 'underpin(?:s|ned|ning|nings)?',
+  reveal: 'reveal(?:s|ed|ing)?',
+  die: 'di(?:e|es|ed)|dying',
+  rely: 'rel(?:y|ies|ied|ying)',
+  grow: 'grow(?:s|n|ing)?|grew',
+  pay: 'pay(?:s|ing)?|paid',
+};
+
+function tokenRegex(tok) {
+  const base = tok.toLowerCase();
+  if (SPECIAL_FORMS[base]) return `(?:${SPECIAL_FORMS[base]})`;
+  if (base.length >= 4 && !/[-']/.test(base)) {
+    const stem = /(?:e|y)$/.test(base) ? base.slice(0, -1) : base;
+    return `${escRe(stem)}[a-z']{0,4}`;
+  }
+  return escRe(base);
+}
+
+/** Build regex source matching a Boost headword, phrasal verb, or inflected form. */
+export function boostWordPattern(word) {
+  const w = String(word || '').trim().toLowerCase();
+  if (!w) return '';
+  if (SPECIAL_FORMS[w]) return `(?:${SPECIAL_FORMS[w]})`;
+  const parts = w.split(/\s+/).filter(Boolean);
+  return parts.map((p, i) => (i === parts.length - 1 ? tokenRegex(p) : escRe(p))).join('\\s+');
+}
+
 // --- Pure helpers (exported for unit tests) ---
 
-/** Build word-boundary regexes matching headword + common English inflections. */
-export function highlightBoostText(text, vocabList = []) {
+/**
+ * Two-layer academic highlighter:
+ *  1) Boost CAM 12 key terms (<mark class="bc-w" data-bi="i">)
+ *  2) Optional 570 AWL red underline (<u class="bc-awl tw" data-w="...">) on non-Boost spans
+ * Escapes all HTML safely to prevent XSS.
+ */
+export function highlightBoostText(text, vocabList = [], awlList = [], opts = {}) {
   const src = String(text || '');
+  const showAwl = opts.showAwl !== false;
   const ranges = [];
   const sorted = vocabList
     .map((v, idx) => ({ v, idx, w: String(v.word || '').trim() }))
@@ -35,15 +131,8 @@ export function highlightBoostText(text, vocabList = []) {
     .sort((a, b) => b.w.length - a.w.length);
 
   for (const item of sorted) {
-    const parts = item.w.split(/\s+/).filter(Boolean);
-    const pat = parts.map((p, i) => {
-      const base = p.toLowerCase();
-      if (i === parts.length - 1 && base.length >= 4 && !/[-']/.test(base)) {
-        const stem = /(?:e|y)$/.test(base) ? base.slice(0, -1) : base;
-        return escRe(stem) + "[a-z']{0,4}";
-      }
-      return escRe(base);
-    }).join('\\s+');
+    const pat = boostWordPattern(item.w);
+    if (!pat) continue;
     const re = new RegExp(`\\b${pat}\\b`, 'gi');
     let m;
     while ((m = re.exec(src))) {
@@ -56,9 +145,18 @@ export function highlightBoostText(text, vocabList = []) {
   }
   ranges.sort((a, b) => a.s - b.s);
 
-  const wrapPlain = (chunk) => chunk.split(/([A-Za-z][A-Za-z'’-]*)/g).map((tok, i) =>
-    i % 2 === 1 ? `<span class="tw" data-w="${esc(tok)}">${esc(tok)}</span>` : esc(tok)
-  ).join('');
+  const awlSet = new Set(
+    showAwl && Array.isArray(awlList) ? awlList.map((w) => String(w || '').trim().toLowerCase()).filter(Boolean) : []
+  );
+
+  const wrapPlain = (chunk) => chunk.split(/([A-Za-z][A-Za-z'’-]*)/g).map((tok, i) => {
+    if (i % 2 !== 1) return esc(tok);
+    const low = tok.toLowerCase();
+    if (awlSet.has(low)) {
+      return `<u class="bc-awl tw" data-w="${esc(tok)}">${esc(tok)}</u>`;
+    }
+    return `<span class="tw" data-w="${esc(tok)}">${esc(tok)}</span>`;
+  }).join('');
 
   let out = '';
   let pos = 0;
@@ -75,19 +173,20 @@ export function highlightBoostText(text, vocabList = []) {
 export function buildVocabQuiz(passage, count = 10) {
   const vocab = Array.isArray(passage?.vocab) ? passage.vocab : [];
   if (vocab.length < 4) return [];
-  const text = (passage.paragraphs || []).join(' ');
+  const text = (passage.paragraphs || []).map((p) => parseSection(p).text).join(' ');
   const sentences = text.split(/(?<=[.!?])\s+/).filter((s) => s.length >= 30);
   const pool = shuffle(vocab.map((v, i) => ({ ...v, _i: i }))).slice(0, Math.min(count, vocab.length));
   return pool.map((target, idx) => {
     const others = shuffle(vocab.filter((x) => norm(x.word) !== norm(target.word))).slice(0, 3);
     const mode = idx % 3;
     if (mode === 2) {
-      const re = new RegExp(`\\b${escRe(target.word.split(' ')[0])}[a-z']*\\b`, 'i');
-      const sent = sentences.find((s) => re.test(s));
+      const pat = boostWordPattern(target.word);
+      const re = pat ? new RegExp(`\\b${pat}\\b`, 'i') : null;
+      const sent = re ? sentences.find((s) => re.test(s)) : null;
       if (sent) {
         const blank = sent.replace(re, '______');
         const opts = shuffle([target.word, ...others.map((o) => o.word)]);
-        return { kind: 'ctx', prompt: `Chọn từ phù hợp điền vào chỗ trống:`, sub: blank, answer: opts.indexOf(target.word), opts, word: target.word, vi: target.vi, boost: target.boost };
+        return { kind: 'ctx', prompt: 'Chọn từ phù hợp điền vào chỗ trống:', sub: blank, answer: opts.indexOf(target.word), opts, word: target.word, vi: target.vi, boost: target.boost };
       }
     }
     if (mode === 1 && target.boost) {
@@ -133,11 +232,21 @@ async function loadTest(testNum) {
   return data;
 }
 
+function stopAllReadingAudio() {
+  ttsRun++;
+  ttsIdx = -1;
+  stopSpeech();
+}
+
 export function resetBoostCam12() {
   closeBoostPop();
   closeLookup();
-  stopSpeech();
-  active = { test: active.test || 0, id: null, tab: 'read', showVi: active.showVi, q: '', examLock: false, pasteOpen: false, quiz: null, patAns: {}, patDone: false, readPicks: {}, readDone: false };
+  stopAllReadingAudio();
+  active = {
+    test: active.test || 0, id: null, tab: 'read', showVi: active.showVi, showAwl: active.showAwl,
+    q: '', examLock: false, pasteOpen: false, quiz: null, patAns: {}, patDone: false,
+    readPicks: {}, readDone: false, readReward: '', patReward: '',
+  };
 }
 
 // --- Floating translation popover for Boost highlighted terms ---
@@ -237,15 +346,18 @@ function renderHub(el, idx, prog, ctx) {
   const doneRead = allMeta.filter((p) => prog[p.id]?.reading?.best > 0).length;
   const doneVoc = allMeta.filter((p) => prog[p.id]?.vocab?.passed).length;
   const donePat = allMeta.filter((p) => prog[p.id]?.patterns?.passed).length;
-  const totalVoc = allMeta.reduce((s, p) => s + p.vocabCount, 0);
+  const totalVoc = allMeta.reduce((s, p) => s + (p.vocabCount || 0), 0);
+  const totalQs = allMeta.reduce((s, p) => s + (p.questionCount || 0), 0);
   const shownTests = active.test ? idx.tests.filter((t) => t.test === active.test) : idx.tests;
+  const guide = idx.book.guide;
 
   el.innerHTML = `
   <div class="card">
     <div class="row" style="gap:8px;align-items:flex-start">
       <div class="grow">
         <div class="small muted">📘 ${esc(idx.book.authors)}</div>
-        <h2 style="margin:2px 0 4px">${esc(idx.book.title)}</h2>
+        <h2 style="margin:2px 0 2px">${esc(idx.book.title)}</h2>
+        ${idx.book.subtitle ? `<div class="small" style="color:var(--blue-tx);font-style:italic;margin-bottom:4px">${esc(idx.book.subtitle)}</div>` : ''}
         <div class="small muted">${esc(idx.book.description)}</div>
       </div>
       <button class="btn" id="bcBack" style="flex:none;min-height:32px;padding:2px 10px;font-size:.84rem">← Đọc</button>
@@ -253,10 +365,19 @@ function renderHub(el, idx, prog, ctx) {
     <div class="bc-stats">
       <span class="tag blue">📚 ${totalVoc} từ học thuật</span>
       <span class="tag green">📖 Đọc ${doneRead}/12</span>
-      <span class="tag purple">🔤 Từ ${doneVoc}/12</span>
+      <span class="tag purple">🎯 ${totalQs} câu Reading</span>
+      <span class="tag">🔤 Từ ${doneVoc}/12</span>
       <span class="tag">🧩 Mẫu câu ${donePat}/12</span>
     </div>
     <div class="progress" style="margin-top:8px"><i style="width:${Math.round(((doneRead + doneVoc + donePat) / 36) * 100)}%"></i></div>
+    ${guide ? `<details class="toggle" style="margin-top:10px" id="bcGuide">
+      <summary>📖 Lời giới thiệu &amp; Hướng dẫn sử dụng sách</summary>
+      <div class="small" style="margin-top:8px;line-height:1.55">
+        <div><b>Đối tượng:</b> ${esc(guide.audience)}</div>
+        ${Array.isArray(guide.reasons) ? `<div style="margin-top:6px"><b>03 lý do nên học theo sách:</b><ul style="margin:4px 0 0 18px;padding:0">${guide.reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>` : ''}
+        ${Array.isArray(guide.legend) ? `<div style="margin-top:6px"><b>Quy ước đánh dấu 2 lớp:</b><ul style="margin:4px 0 0 18px;padding:0">${guide.legend.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>` : ''}
+      </div>
+    </details>` : ''}
   </div>
   <div class="chips" style="margin:8px 0">
     <button class="chip ${active.test === 0 ? 'on' : ''}" data-bt="0">Tất cả (4 Test)</button>
@@ -270,12 +391,12 @@ function renderHub(el, idx, prog, ctx) {
         return `<button class="bc-card" data-bp="${esc(p.id)}">
           <div class="row" style="justify-content:space-between;gap:6px">
             <span class="tag">${esc(p.level)} · P${p.num}</span>
-            <span class="muted small">${p.vocabCount} từ</span>
+            <span class="muted small">${p.wordCount ? `${p.wordCount} chữ · ` : ''}${p.vocabCount} từ</span>
           </div>
           <div class="bc-card-t">${esc(p.title)}</div>
           <div class="muted small">${esc(p.subtitle)}</div>
           <div class="bc-card-tags">
-            <span class="tag ${st.reading?.best > 0 ? 'green' : ''}">📖 ${st.reading?.best != null ? `${st.reading.best}/${st.reading.total}` : 'Đọc'}</span>
+            <span class="tag ${st.reading?.best > 0 ? 'green' : ''}">📖 ${st.reading?.best != null ? `${st.reading.best}/${st.reading.total}` : `${p.questionCount || 10} câu`}</span>
             <span class="tag ${st.vocab?.passed ? 'green' : ''}">🔤 ${st.vocab?.best != null ? `${st.vocab.best}%` : 'Từ'}</span>
             <span class="tag ${st.patterns?.passed ? 'green' : ''}">🧩 ${st.patterns?.best != null ? `${st.patterns.best}/4` : 'Câu'}</span>
           </div>
@@ -295,6 +416,8 @@ function renderHub(el, idx, prog, ctx) {
     active.patDone = false;
     active.readPicks = {};
     active.readDone = false;
+    active.readReward = '';
+    active.patReward = '';
     active.examLock = false;
     active.pasteOpen = false;
     viewBoostCam12(el, ctx);
@@ -303,10 +426,11 @@ function renderHub(el, idx, prog, ctx) {
 }
 
 function renderPassage(el, p, pProg, customText, ctx) {
+  const qCount = (p.questions || []).length;
   const tabs = [
     ['read', '📖 Đọc & Dịch từ'],
     ['vocab', '🔤 Bài tập Từ vựng'],
-    ['reading', '🎯 Luyện Reading'],
+    ['reading', `🎯 Luyện Reading (${qCount})`],
     ['patterns', '🧩 Mẫu câu học thuật'],
   ];
   el.innerHTML = `
@@ -314,7 +438,7 @@ function renderPassage(el, p, pProg, customText, ctx) {
     <div class="row" style="gap:8px;align-items:center">
       <button class="btn" id="bcToHub" style="min-height:32px;padding:2px 10px;font-size:.84rem;flex:none">← Danh sách</button>
       <div class="grow" style="min-width:0">
-        <div class="small muted">Test ${p.test} · Passage ${p.num} · ${esc(p.level)}</div>
+        <div class="small muted">Test ${p.test} · Passage ${p.num} · ${esc(p.level)}${p.wordCount ? ` · ${p.wordCount} chữ` : ''}</div>
         <h2 style="margin:0;font-size:1.05rem">${esc(p.title)}</h2>
       </div>
     </div>
@@ -324,9 +448,9 @@ function renderPassage(el, p, pProg, customText, ctx) {
   </div>
   <div id="bcBody"></div>`;
 
-  el.querySelector('#bcToHub').onclick = () => { stopSpeech(); active.id = null; viewBoostCam12(el, ctx); };
+  el.querySelector('#bcToHub').onclick = () => { stopAllReadingAudio(); active.id = null; viewBoostCam12(el, ctx); };
   el.querySelectorAll('[data-bctab]').forEach((b) => b.onclick = () => {
-    stopSpeech();
+    stopAllReadingAudio();
     closeBoostPop();
     closeLookup();
     active.tab = b.dataset.bctab;
@@ -341,6 +465,7 @@ function renderPassage(el, p, pProg, customText, ctx) {
 }
 
 function bindPassageLookup(container, p, allow = () => true) {
+  if (!container) return;
   container.addEventListener('click', (ev) => {
     if (!allow()) return;
     const bm = ev.target.closest?.('.bc-w');
@@ -358,40 +483,68 @@ function bindPassageLookup(container, p, allow = () => true) {
   });
 }
 
+function renderParagraphsHtml(paras, p, opts = {}) {
+  const plain = !!opts.plain;
+  const withAudio = !!opts.withAudio;
+  const showAwl = opts.showAwl !== false;
+  return paras.map((raw, i) => {
+    const { sec, text } = parseSection(raw);
+    const secHtml = sec ? `<span class="bc-sec-lbl">${esc(sec)}</span>` : '';
+    const inner = plain ? esc(text) : highlightBoostText(text, p.vocab, p.awl, { showAwl });
+    if (withAudio) {
+      return `<div class="bc-p-wrap${ttsIdx === i ? ' bc-p-playing' : ''}" data-pi="${i}">
+        <p>${secHtml}${inner}</p>
+        <button class="btn bc-p-say" data-bcpspk="${i}" aria-label="Nghe đoạn ${sec || i + 1}" title="Nghe đoạn ${sec || i + 1}">🔊</button>
+      </div>`;
+    }
+    return `<p>${secHtml}${inner}</p>`;
+  }).join('');
+}
+
 function renderReadTab(body, rootEl, p, customText, ctx) {
   const usingCustom = !!customText.trim();
   const paras = usingCustom
     ? customText.split(/\n{2,}|\r?\n/).map((s) => s.trim()).filter(Boolean)
     : p.paragraphs;
+  const totalWords = paras.map((s) => parseSection(s).text).join(' ').trim().split(/\s+/).filter(Boolean).length;
+  const readMins = Math.max(1, Math.round(totalWords / 180));
   const qNorm = norm(active.q);
-  const filtered = p.vocab.filter((v) => !qNorm || norm(v.word).includes(qNorm) || norm(v.vi).includes(qNorm) || norm(v.boost).includes(qNorm));
+  const filtered = p.vocab.map((v, bi) => ({ v, bi })).filter(({ v }) =>
+    !qNorm || norm(v.word).includes(qNorm) || norm(v.vi).includes(qNorm) || norm(v.boost).includes(qNorm)
+  );
+  const isPlaying = ttsIdx >= 0;
 
   body.innerHTML = `
   <div class="bc-layout">
     <div class="card bc-passage-col">
       <div class="row" style="justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px">
-        <span class="tag ${usingCustom ? 'purple' : 'blue'}">${usingCustom ? '📋 Bài đọc cá nhân (lưu cục bộ)' : '📝 Bài đọc đồng hành tự soạn'}</span>
-        <div class="row" style="gap:6px">
-          <button class="btn" id="bcReadAll" style="min-height:28px;padding:2px 9px;font-size:.78rem">🔊 Nghe đoạn A</button>
-          <button class="btn" id="bcPasteToggle" style="min-height:28px;padding:2px 9px;font-size:.78rem">📋 ${usingCustom ? 'Sửa bản dán' : 'Dán bài gốc của bạn'}</button>
+        <span class="tag ${usingCustom ? 'purple' : 'blue'}">${usingCustom ? '📋 Văn bản tùy chỉnh (lưu cục bộ)' : `📘 Toàn văn Boost CAM 12 · ${totalWords} chữ (~${readMins} phút)`}</span>
+        <div class="row" style="gap:6px;flex-wrap:wrap">
+          <button class="btn" id="bcReadAll" style="min-height:28px;padding:2px 9px;font-size:.78rem">${isPlaying ? '⏹ Dừng nghe' : '🔊 Nghe toàn bài'}</button>
+          <button class="btn" id="bcPasteToggle" style="min-height:28px;padding:2px 9px;font-size:.78rem">📋 ${usingCustom ? 'Sửa văn bản' : 'Văn bản tùy chỉnh'}</button>
         </div>
       </div>
+      <div class="row small" style="gap:12px;flex-wrap:wrap;margin-bottom:8px;align-items:center">
+        <label class="row" style="gap:4px;cursor:pointer"><input type="checkbox" id="bcShowAwl" ${active.showAwl ? 'checked' : ''} style="width:auto;margin:0"> <span style="border-bottom:1.5px solid #dc2626">Gạch chân đỏ AWL</span></label>
+        <span class="muted" style="font-size:.75rem"><mark class="bc-w bc-sample">Tô xanh</mark> = từ trọng tâm Boost</span>
+      </div>
+      ${p.subtitle && !usingCustom ? `<div class="bc-subhead">${esc(p.subtitle)}</div>` : ''}
       ${active.pasteOpen ? `<div class="bc-paste-box">
-        <div class="small muted" style="margin-bottom:6px">Dán đoạn văn từ sách/PDF cá nhân để app tự tô sáng &amp; chạm dịch từ Boost CAM 12. Dữ liệu chỉ lưu cục bộ trên máy bạn (IndexedDB), không gửi lên máy chủ.</div>
+        <div class="small muted" style="margin-bottom:6px">Dán đoạn văn cá nhân để app tự tô sáng 2 lớp (Boost + AWL) &amp; chạm dịch. Dữ liệu chỉ lưu cục bộ trên máy bạn (IndexedDB), không gửi lên máy chủ.</div>
         <textarea id="bcPasteTxt" rows="6" placeholder="Dán văn bản tiếng Anh vào đây…">${esc(customText)}</textarea>
         <div class="row" style="margin-top:6px;gap:6px">
           <button class="btn primary" id="bcPasteSave">Áp dụng &amp; Tô sáng từ</button>
-          ${usingCustom ? '<button class="btn" id="bcPasteClear">Quay về bài mẫu</button>' : ''}
+          ${usingCustom ? '<button class="btn" id="bcPasteClear">Quay về toàn văn sách</button>' : ''}
         </div>
       </div>` : ''}
       <div class="bc-text" id="bcText">
-        ${paras.map((para) => `<p>${highlightBoostText(para, p.vocab)}</p>`).join('')}
+        ${renderParagraphsHtml(paras, p, { withAudio: true, showAwl: active.showAwl })}
       </div>
       <div class="muted" style="font-size:.76rem;margin-top:10px;border-top:1px solid var(--line);padding-top:8px">
-        💡 Chạm <mark class="bc-w bc-sample">từ được tô sáng</mark> để xem dịch tiếng Việt + đồng nghĩa Boost CAM; chạm từ khác để tra từ điển. Tra từ không cộng điểm.
+        💡 Chạm <mark class="bc-w bc-sample">từ tô sáng</mark> để xem dịch Việt + đồng nghĩa Boost CAM; chạm <u class="bc-awl" style="cursor:default">từ gạch chân đỏ</u> (570 AWL) hoặc từ khác để tra từ điển. Bấm tên từ ở cột phải để nhảy tới vị trí trong bài.
       </div>
       ${Array.isArray(p.awl) && p.awl.length ? `<details class="toggle" style="margin-top:8px">
-        <summary>🎓 Từ học thuật AWL trong bài (${p.awl.length} từ — chạm để tra)</summary>
+        <summary>🎓 Danh sách từ học thuật AWL trong bài (${p.awl.length} từ — chạm để tra)</summary>
         <div class="row" id="bcAwlList" style="flex-wrap:wrap;gap:6px;margin-top:8px">
           ${p.awl.map((w) => `<span class="tag tw" data-w="${esc(w)}" style="cursor:pointer">${esc(w)}</span>`).join('')}
         </div>
@@ -408,10 +561,10 @@ function renderReadTab(body, rootEl, p, customText, ctx) {
         <button class="btn primary" id="bcImportAll" style="flex:none;white-space:nowrap">📥 Lưu kho ôn</button>
       </div>
       <div class="bc-gloss-list">
-        ${filtered.map((v) => `<div class="bc-gitem">
+        ${filtered.map(({ v, bi }) => `<div class="bc-gitem">
           <div class="grow" style="min-width:0">
             <div class="row" style="gap:5px;flex-wrap:wrap">
-              <b>${esc(v.word)}</b>
+              <button class="bc-jump" data-bcjump="${bi}" title="Tìm từ này trong bài">${esc(v.word)}</button>
               ${v.ipa ? `<span class="muted small">${esc(v.ipa)}</span>` : ''}
               ${v.pos ? `<span class="tag">${esc(posLabelVi(v.pos))}</span>` : ''}
             </div>
@@ -428,21 +581,80 @@ function renderReadTab(body, rootEl, p, customText, ctx) {
   </div>`;
 
   bindPassageLookup(body.querySelector('#bcText'), p);
-  const awlBox = body.querySelector('#bcAwlList');
-  if (awlBox) bindPassageLookup(awlBox, p);
-  body.querySelector('#bcReadAll').onclick = () => { haptic(6); speak(paras[0] || ''); };
+  bindPassageLookup(body.querySelector('#bcAwlList'), p);
+
+  const updatePlayingUi = () => {
+    const btn = body.querySelector('#bcReadAll');
+    if (btn) btn.textContent = ttsIdx >= 0 ? '⏹ Dừng nghe' : '🔊 Nghe toàn bài';
+    body.querySelectorAll('.bc-p-wrap').forEach((w) => {
+      w.classList.toggle('bc-p-playing', +w.dataset.pi === ttsIdx);
+    });
+  };
+
+  body.querySelector('#bcReadAll').onclick = async () => {
+    haptic(6);
+    if (ttsIdx >= 0) {
+      stopAllReadingAudio();
+      updatePlayingUi();
+      return;
+    }
+    const myRun = ++ttsRun;
+    for (let i = 0; i < paras.length; i++) {
+      if (myRun !== ttsRun) break;
+      ttsIdx = i;
+      updatePlayingUi();
+      await speak(parseSection(paras[i]).text);
+    }
+    if (myRun === ttsRun) {
+      ttsIdx = -1;
+      updatePlayingUi();
+    }
+  };
+
+  body.querySelectorAll('[data-bcpspk]').forEach((b) => b.onclick = async (ev) => {
+    ev.stopPropagation();
+    const i = +b.dataset.bcpspk;
+    haptic(6);
+    if (ttsIdx === i) {
+      stopAllReadingAudio();
+      updatePlayingUi();
+      return;
+    }
+    const myRun = ++ttsRun;
+    ttsIdx = i;
+    updatePlayingUi();
+    await speak(parseSection(paras[i]).text);
+    if (myRun === ttsRun) {
+      ttsIdx = -1;
+      updatePlayingUi();
+    }
+  });
+
+  body.querySelectorAll('[data-bcjump]').forEach((b) => b.onclick = () => {
+    const bi = b.dataset.bcjump;
+    const target = body.querySelector(`#bcText mark.bc-w[data-bi="${bi}"]`);
+    if (!target) { toast('Không thấy từ này trong đoạn văn đang hiển thị'); return; }
+    haptic(6);
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    target.classList.remove('bc-flash');
+    void target.offsetWidth;
+    target.classList.add('bc-flash');
+    setTimeout(() => target.classList.remove('bc-flash'), 1400);
+  });
+
+  body.querySelector('#bcShowAwl').onchange = (e) => { active.showAwl = e.target.checked; viewBoostCam12(rootEl, ctx); };
   body.querySelector('#bcPasteToggle').onclick = () => { active.pasteOpen = !active.pasteOpen; viewBoostCam12(rootEl, ctx); };
   body.querySelector('#bcPasteSave')?.addEventListener('click', async () => {
     const val = body.querySelector('#bcPasteTxt').value.trim();
     await updateMeta(TEXTS_KEY, (m) => ({ ...(m || {}), [p.id]: val }), {});
     active.pasteOpen = false;
-    toast(val ? '✅ Đã áp dụng bài đọc cá nhân (chỉ lưu trên máy)' : 'Đã quay về bài đọc mẫu');
+    toast(val ? '✅ Đã áp dụng văn bản tùy chỉnh (chỉ lưu trên máy)' : 'Đã quay về toàn văn sách');
     viewBoostCam12(rootEl, ctx);
   });
   body.querySelector('#bcPasteClear')?.addEventListener('click', async () => {
     await updateMeta(TEXTS_KEY, (m) => { const n = { ...(m || {}) }; delete n[p.id]; return n; }, {});
     active.pasteOpen = false;
-    toast('Đã xoá bản dán, quay về bài đọc đồng hành');
+    toast('Đã xoá bản dán, quay về toàn văn sách');
     viewBoostCam12(rootEl, ctx);
   });
   body.querySelector('#bcShowVi').onchange = (e) => { active.showVi = e.target.checked; viewBoostCam12(rootEl, ctx); };
@@ -562,38 +774,42 @@ function renderReadingTab(body, rootEl, p, pProg, ctx) {
   if (active.readDone) {
     qs.forEach((q, i) => { if (gradeReadingAnswer(q, active.readPicks[i])) right++; });
   }
+  const passageHtml = renderParagraphsHtml(p.paragraphs, p, { plain: active.examLock, showAwl: !active.examLock && active.showAwl });
   body.innerHTML = `
-  <div class="card">
-    <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap">
-      <b>🎯 Luyện Reading (${qs.length} câu)</b>
-      <label class="row small" style="gap:4px;cursor:pointer"><input type="checkbox" id="bcExamLock" ${active.examLock ? 'checked' : ''} style="width:auto;margin:0"> 🔒 Chế độ thi (tắt dịch từ)</label>
+  <div class="bc-read-split">
+    <div class="card bc-read-pane">
+      <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <b>🎯 Luyện Reading (${qs.length} câu)</b>
+        <label class="row small" style="gap:4px;cursor:pointer"><input type="checkbox" id="bcExamLock" ${active.examLock ? 'checked' : ''} style="width:auto;margin:0"> 🔒 Chế độ thi (tắt dịch từ)</label>
+      </div>
+      <details class="toggle" style="margin-top:8px" ${active.readDone ? '' : 'open'}>
+        <summary>📖 Mở / thu gọn toàn văn bài đọc</summary>
+        <div class="bc-text bc-read-scroll" id="bcReadText" style="margin-top:8px">${passageHtml}</div>
+      </details>
     </div>
-    <details class="toggle" style="margin-top:8px" ${active.readDone ? '' : 'open'}>
-      <summary>📖 Mở / thu gọn bài đọc đồng hành</summary>
-      <div class="bc-text" id="bcReadText" style="margin-top:8px">${p.paragraphs.map((para) => `<p>${active.examLock ? esc(para) : highlightBoostText(para, p.vocab)}</p>`).join('')}</div>
-    </details>
-  </div>
-  <div class="card">
-    ${qs.map((q, i) => {
-      const pick = active.readPicks[i];
-      const ok = active.readDone && gradeReadingAnswer(q, pick);
-      return `<div class="q">
-        <div class="qtype">${q.type === 'tfng' ? 'True / False / Not Given' : q.type === 'mcq' ? 'Multiple Choice' : 'Sentence Completion'}</div>
-        <div><b>${i + 1}.</b> ${esc(q.q)}</div>
-        ${q.type === 'tfng' ? `<div class="opts inline">${['TRUE', 'FALSE', 'NOT GIVEN'].map((o) => {
-          const cls = !active.readDone ? (pick === o ? 'sel' : '') : o === q.answer ? 'right' : pick === o ? 'wrong' : '';
-          return `<button class="btn opt ${cls}" data-brq="${i}" data-brv="${o}" ${active.readDone ? 'disabled' : ''}>${o}</button>`;
-        }).join('')}</div>` : q.type === 'mcq' ? `<div class="opts">${q.options.map((o, k) => {
-          const cls = !active.readDone ? (Number(pick) === k ? 'sel' : '') : k === q.answer ? 'right' : Number(pick) === k ? 'wrong' : '';
-          return `<button class="btn opt ${cls}" data-brq="${i}" data-brv="${k}" ${active.readDone ? 'disabled' : ''}>${esc(o)}</button>`;
-        }).join('')}</div>` : `<input type="text" data-brin="${i}" value="${esc(pick || '')}" ${active.readDone ? 'disabled' : ''} placeholder="Nhập đáp án…" autocomplete="off" autocapitalize="off" spellcheck="false">${active.readDone && !ok ? `<div class="small" style="color:var(--red);margin-top:4px">Đáp án: ${esc(q.answer)}</div>` : ''}`}
-        ${active.readDone ? `<div class="explain">${esc(q.explain)}</div>` : ''}
-      </div>`;
-    }).join('')}
-    ${active.readDone
-      ? `<div class="callout ${right > 0 ? 'green' : ''}" style="margin-top:10px"><div class="ci">${right > 0 ? '✅' : 'ℹ️'}</div><div class="grow small"><b>${right}/${qs.length} câu đúng.</b> ${active.readReward || ''}</div></div>
-         <div class="row" style="margin-top:8px"><button class="btn grow" id="bcReadRetry">Làm lại</button><button class="btn primary grow" id="bcToPat">Qua Mẫu câu →</button></div>`
-      : `<button class="btn primary block" id="bcReadSubmit" style="margin-top:10px">Nộp bài Reading</button>`}
+    <div class="card bc-q-pane">
+      ${qs.map((q, i) => {
+        const pick = active.readPicks[i];
+        const ok = active.readDone && gradeReadingAnswer(q, pick);
+        const typeLb = q.label || (q.type === 'tfng' ? 'True / False / Not Given' : q.type === 'mcq' ? 'Multiple Choice' : 'Sentence Completion');
+        return `<div class="q">
+          <div class="qtype">${esc(typeLb)}</div>
+          <div><b>${i + 1}.</b> ${esc(q.q)}</div>
+          ${q.type === 'tfng' ? `<div class="opts inline">${['TRUE', 'FALSE', 'NOT GIVEN'].map((o) => {
+            const cls = !active.readDone ? (pick === o ? 'sel' : '') : o === q.answer ? 'right' : pick === o ? 'wrong' : '';
+            return `<button class="btn opt ${cls}" data-brq="${i}" data-brv="${o}" ${active.readDone ? 'disabled' : ''}>${o}</button>`;
+          }).join('')}</div>` : q.type === 'mcq' ? `<div class="opts">${q.options.map((o, k) => {
+            const cls = !active.readDone ? (Number(pick) === k ? 'sel' : '') : k === q.answer ? 'right' : Number(pick) === k ? 'wrong' : '';
+            return `<button class="btn opt ${cls}" data-brq="${i}" data-brv="${k}" ${active.readDone ? 'disabled' : ''}>${esc(o)}</button>`;
+          }).join('')}</div>` : `<input type="text" data-brin="${i}" value="${esc(pick || '')}" ${active.readDone ? 'disabled' : ''} placeholder="Nhập đáp án…" autocomplete="off" autocapitalize="off" spellcheck="false">${active.readDone && !ok ? `<div class="small" style="color:var(--red);margin-top:4px">Đáp án: ${esc(q.answer)}</div>` : ''}`}
+          ${active.readDone ? `<div class="explain">${esc(q.explain)}</div>` : ''}
+        </div>`;
+      }).join('')}
+      ${active.readDone
+        ? `<div class="callout ${right > 0 ? 'green' : ''}" style="margin-top:10px"><div class="ci">${right > 0 ? '✅' : 'ℹ️'}</div><div class="grow small"><b>${right}/${qs.length} câu đúng.</b> ${active.readReward || ''}</div></div>
+           <div class="row" style="margin-top:8px"><button class="btn grow" id="bcReadRetry">Làm lại</button><button class="btn primary grow" id="bcToPat">Qua Mẫu câu →</button></div>`
+        : `<button class="btn primary block" id="bcReadSubmit" style="margin-top:10px">Nộp bài Reading</button>`}
+    </div>
   </div>`;
 
   if (!active.examLock) bindPassageLookup(body.querySelector('#bcReadText'), p, () => !active.examLock);
