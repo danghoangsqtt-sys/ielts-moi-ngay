@@ -110,8 +110,8 @@ try {
 
   // Tab 3: Reading quiz
   await c.eval(`document.querySelector('[data-bctab="reading"]').click()`);
-  const rOk = await until(`!!document.querySelector('#bcReadSubmit') && document.querySelectorAll('#bcBody .q').length === 6`);
-  check(!!rOk && (await overflow()) <= 1, 'Tab Luyen Reading du 6 cau, khong tran ngang');
+  const rOk = await until(`!!document.querySelector('#bcReadSubmit') && document.querySelectorAll('#bcBody .q').length === 8`);
+  check(!!rOk && (await overflow()) <= 1, 'Tab Luyen Reading du 8 cau, khong tran ngang');
 
   // Tab 4: Academic patterns
   await c.eval(`document.querySelector('[data-bctab="patterns"]').click()`);

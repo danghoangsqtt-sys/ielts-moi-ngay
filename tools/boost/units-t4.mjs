@@ -47,7 +47,9 @@ export default {
       { type: 'mcq', q: 'Why did specialists introduce lead into glass recipes?', options: ['To colour bottles dark green', 'To counter clouding and improve optical clarity', 'To soften factory taxes', 'To replace volcanic stone'], answer: 1, explain: 'Đoạn B: "added lead to counter clouding, creating brilliant lenses suited to astronomical telescopes".' },
       { type: 'mcq', q: 'What triggered faster industrial expansion in glassmaking?', options: ['Banning recycled bottles', 'Repealing heavy production taxes', 'Closing automated factories', 'Stopping global shipping'], answer: 1, explain: 'Đoạn C: "accelerated after heavy taxes levied on glass production were finally repealed".' },
       { type: 'fill', q: 'Complete with ONE WORD: Ancient artisans coated stone beads with protective ___.', answer: 'glazes', accept: ['glazes'], explain: 'Đoạn A: "coat stone beads with protective glazes".' },
-      { type: 'fill', q: 'Complete with ONE WORD: Glass remains essential for packaging foods, ___, and cosmetics.', answer: 'beverages', accept: ['beverages'], explain: 'Đoạn D: "critical for beverages, foods, and cosmetics".' }
+      { type: 'fill', q: 'Complete with ONE WORD: Glass remains essential for packaging foods, ___, and cosmetics.', answer: 'beverages', accept: ['beverages'], explain: 'Đoạn D: "critical for beverages, foods, and cosmetics".' },
+      { type: 'tfng', q: 'Glass packaging loses its usefulness after being recycled only once.', answer: 'FALSE', explain: 'Đoạn D: "it is hygienic and infinitely recyclable" (có thể tái chế vô hạn).' },
+      { type: 'mcq', q: 'In Paragraph B, “counter clouding” means to:', options: ['Answer customer letters', 'Prevent or offset the unwanted clouding effect', 'Increase factory taxes', 'Measure bottle thickness'], answer: 1, explain: 'Đoạn B: "counter (v)" = chống lại, khắc phục tác động bất lợi (hiện tượng mờ đục).' }
     ]
   },
   t4p2: {
@@ -97,7 +99,9 @@ export default {
       { type: 'mcq', q: 'What economic benefit can wildlife recovery generate?', options: ['Lower urban housing prices', 'Lucrative eco-tourism income', 'Cheaper fuel imports', 'Higher factory output'], answer: 1, explain: 'Đoạn D: "can also prove lucrative through eco-tourism".' },
       { type: 'mcq', q: 'How can marine ecosystems benefit from limiting commercial trawling?', options: ['Seabeds disappear entirely', 'Ocean life rebounds and fish stocks grow', 'Water temperatures triple', 'Cargo ships stop sailing'], answer: 1, explain: 'Đoạn C: "help ocean life rebound and triple depleted fish stocks".' },
       { type: 'fill', q: 'Complete with ONE WORD: Protecting marine habitats helps ___ depleted fish stocks.', answer: 'triple', accept: ['triple'], explain: 'Đoạn C: "triple depleted fish stocks".' },
-      { type: 'fill', q: 'Complete with ONE WORD: Tourists pay for a rare chance to ___ restored forests and native wildlife.', answer: 'glimpse', accept: ['glimpse'], explain: 'Đoạn D: "rare chance to glimpse restored forests".' }
+      { type: 'fill', q: 'Complete with ONE WORD: Tourists pay for a rare chance to ___ restored forests and native wildlife.', answer: 'glimpse', accept: ['glimpse'], explain: 'Đoạn D: "rare chance to glimpse restored forests".' },
+      { type: 'tfng', q: 'Traditional conservation sometimes spent significant money trying to keep natural habitats unchanged.', answer: 'TRUE', explain: 'Đoạn B: "tried to freeze landscapes inside rigid plans, preventing change at considerable expense".' },
+      { type: 'mcq', q: 'Which phrase best paraphrases “prove lucrative” (Paragraph D)?', options: ['Become strictly forbidden', 'Turn out to be highly profitable', 'Require government subsidies forever', 'Endanger local livestock'], answer: 1, explain: 'Đoạn D: "prove lucrative through eco-tourism" = tỏ ra sinh lời cao nhờ du lịch sinh thái.' }
     ]
   },
   t4p3: {
@@ -147,7 +151,9 @@ export default {
       { type: 'mcq', q: 'What problem arises when complex matters devolve solely to committees?', options: ['Staff receive extra holidays', 'Full boards may miss critical risks', 'Taxes disappear automatically', 'Auditors stop checking records'], answer: 1, explain: 'Đoạn B: "full boards may lose sight of critical risks".' },
       { type: 'mcq', q: 'What further weakens public trust in large companies?', options: ['Longer annual reports', 'Disputes over chief executive remuneration', 'Expanding community dialogue', 'Transparent sustainability plans'], answer: 1, explain: 'Đoạn D: "Disputes over chief executive remuneration further erode public trust".' },
       { type: 'fill', q: 'Complete with ONE WORD: Financial crises brought corporate governance under close public ___.', answer: 'scrutiny', accept: ['scrutiny'], explain: 'Đoạn A: "intense public scrutiny".' },
-      { type: 'fill', q: 'Complete with ONE WORD: Reformers call for open shareholder ___ and stronger transparency.', answer: 'dialogue', accept: ['dialogue'], explain: 'Đoạn D: "open shareholder dialogue".' }
+      { type: 'fill', q: 'Complete with ONE WORD: Reformers call for open shareholder ___ and stronger transparency.', answer: 'dialogue', accept: ['dialogue'], explain: 'Đoạn D: "open shareholder dialogue".' },
+      { type: 'tfng', q: 'Short-term market demand for rapid profits can push executives away from long-term planning.', answer: 'TRUE', explain: 'Đoạn C: "satisfy the market’s insatiable appetite for immediate returns... sacrifice long-term strategy".' },
+      { type: 'mcq', q: 'In Paragraph B, “at the expense of genuine collaboration” means:', options: ['Paid for by government auditors', 'Achieved by harming or sacrificing real teamwork', 'Completed ahead of schedule', 'Approved unanimously by shareholders'], answer: 1, explain: 'Đoạn B: "at the expense of" = đánh đổi bằng, gây tổn hại đến.' }
     ]
   }
 };

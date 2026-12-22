@@ -9,7 +9,7 @@
       "title": "History & Industry of Glassmaking",
       "subtitle": "Lịch sử sản xuất và tái chế thủy tinh",
       "level": "B2",
-      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "sourceNote": "Từ vựng & danh sách AWL đã kiểm định 100% theo ngữ cảnh từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành & 8 câu Reading do IELTS Mỗi Ngày tự biên soạn; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
       "paragraphs": [
         "A. Early glass appeared naturally near volcanic eruptions before ancient artisans discovered how to coat stone beads with protective glazes. For centuries, raw materials contained impurities that tinted vessels green or brown until refined recipes produced clearer containers for trade.",
         "B. Craft guilds guarded manufacturing secrets closely until political collapse spread technical knowledge across wider regions. A major breakthrough later occurred when specialists added lead to counter clouding, creating brilliant lenses suited to astronomical telescopes and scientific instruments.",
@@ -95,7 +95,7 @@
           "word": "tint",
           "pos": "v",
           "ipa": "/tɪnt/",
-          "vi": "nhuộm màu nhẹ",
+          "vi": "tạo màu nhạt, pha màu (thủy tinh)",
           "boost": "add a slight colour to",
           "synonyms": [
             "add a slight colour to"
@@ -158,9 +158,9 @@
         },
         {
           "word": "repeal",
-          "pos": "v",
+          "pos": "n",
           "ipa": "/rɪˈpiːl/",
-          "vi": "bãi bỏ (đạo luật/thuế)",
+          "vi": "sự bãi bỏ (đạo luật/thuế)",
           "boost": "cancel or abolish a law",
           "synonyms": [
             "cancel or abolish a law"
@@ -290,9 +290,9 @@
           "pos": "n",
           "ipa": "/kɒzˈmetɪks/",
           "vi": "mỹ phẩm",
-          "boost": "beauty products such as makeup or perfume",
+          "boost": "beauty products applied to face or body (makeup, skincare)",
           "synonyms": [
-            "beauty products such as makeup or perfume"
+            "skincare)"
           ]
         },
         {
@@ -337,6 +337,28 @@
             "scarce"
           ]
         }
+      ],
+      "awl": [
+        "intense",
+        "found",
+        "hollow",
+        "core",
+        "layer",
+        "methods",
+        "technology",
+        "widespread",
+        "technical",
+        "major",
+        "revolutionary",
+        "domestic",
+        "techniques",
+        "capable",
+        "previous",
+        "precise",
+        "design",
+        "aspect",
+        "issues",
+        "energy"
       ],
       "patterns": [
         {
@@ -426,6 +448,24 @@
             "beverages"
           ],
           "explain": "Đoạn D: \"critical for beverages, foods, and cosmetics\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Glass packaging loses its usefulness after being recycled only once.",
+          "answer": "FALSE",
+          "explain": "Đoạn D: \"it is hygienic and infinitely recyclable\" (có thể tái chế vô hạn)."
+        },
+        {
+          "type": "mcq",
+          "q": "In Paragraph B, “counter clouding” means to:",
+          "options": [
+            "Answer customer letters",
+            "Prevent or offset the unwanted clouding effect",
+            "Increase factory taxes",
+            "Measure bottle thickness"
+          ],
+          "answer": 1,
+          "explain": "Đoạn B: \"counter (v)\" = chống lại, khắc phục tác động bất lợi (hiện tượng mờ đục)."
         }
       ]
     },
@@ -436,7 +476,7 @@
       "title": "Rewilding & Native Predators",
       "subtitle": "Phục hồi hệ sinh thái tự nhiên và động vật săn mồi bản địa",
       "level": "C1",
-      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "sourceNote": "Từ vựng & danh sách AWL đã kiểm định 100% theo ngữ cảnh từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành & 8 câu Reading do IELTS Mỗi Ngày tự biên soạn; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
       "paragraphs": [
         "A. Compelling fossil evidence suggests that vanished native predators survived far longer in some regions than historians once presumed. Discovering traces of these elusive animals has sparked fresh enthusiasm for rewilding—restoring damaged ecosystems by allowing natural processes to recover.",
         "B. Traditional conservation sometimes tried to freeze landscapes inside rigid plans, preventing change at considerable expense. Ecologists argue that ecosystems are not merely static collections of species; they depend on dynamic food chains shaped by top predators and healthy seabeds.",
@@ -600,11 +640,9 @@
           "word": "resonate",
           "pos": "v",
           "ipa": "/ˈrezəneɪt/",
-          "vi": "gây tiếng vang, đồng cảm; vang dội",
-          "boost": "have lasting impact or echo through",
-          "synonyms": [
-            "have lasting impact or echo through"
-          ]
+          "vi": "lan tỏa, cộng hưởng tác động khắp hệ thống",
+          "boost": "reverberate and produce widespread cascading effects through a system",
+          "synonyms": []
         },
         {
           "word": "chain",
@@ -761,12 +799,11 @@
           "word": "exotic",
           "pos": "adj",
           "ipa": "/ɪɡˈzɒtɪk/",
-          "vi": "ngoại lai; kỳ lạ; có nguồn gốc phương xa",
-          "boost": "foreign, unusual, non-native",
+          "vi": "ngoại lai (loài sinh vật du nhập từ nơi khác)",
+          "boost": "non-native, introduced from another region (species)",
           "synonyms": [
-            "foreign",
-            "unusual",
-            "non-native"
+            "non-native",
+            "introduced from another region (species)"
           ]
         },
         {
@@ -856,6 +893,27 @@
           ]
         }
       ],
+      "awl": [
+        "found",
+        "restoration",
+        "recover",
+        "retain",
+        "dynamic",
+        "challenge",
+        "arbitrary",
+        "potential",
+        "areas",
+        "policy",
+        "create",
+        "vision",
+        "instance",
+        "intensive",
+        "subsidies",
+        "perspective",
+        "attitudes",
+        "projects",
+        "seek"
+      ],
       "patterns": [
         {
           "formula": "Compelling evidence suggests that [claim] than [experts] once presumed.",
@@ -944,6 +1002,24 @@
             "glimpse"
           ],
           "explain": "Đoạn D: \"rare chance to glimpse restored forests\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Traditional conservation sometimes spent significant money trying to keep natural habitats unchanged.",
+          "answer": "TRUE",
+          "explain": "Đoạn B: \"tried to freeze landscapes inside rigid plans, preventing change at considerable expense\"."
+        },
+        {
+          "type": "mcq",
+          "q": "Which phrase best paraphrases “prove lucrative” (Paragraph D)?",
+          "options": [
+            "Become strictly forbidden",
+            "Turn out to be highly profitable",
+            "Require government subsidies forever",
+            "Endanger local livestock"
+          ],
+          "answer": 1,
+          "explain": "Đoạn D: \"prove lucrative through eco-tourism\" = tỏ ra sinh lời cao nhờ du lịch sinh thái."
         }
       ]
     },
@@ -954,7 +1030,7 @@
       "title": "Corporate Governance & Effective Boards",
       "subtitle": "Quản trị doanh nghiệp và vai trò hội đồng quản trị",
       "level": "C1",
-      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "sourceNote": "Từ vựng & danh sách AWL đã kiểm định 100% theo ngữ cảnh từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành & 8 câu Reading do IELTS Mỗi Ngày tự biên soạn; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
       "paragraphs": [
         "A. Following severe financial meltdowns and prolonged economic downturns, corporate governance has come under intense public scrutiny. Official inquiries revealed that overloaded agendas and short meeting schedules frequently restricted constructive debate inside company boards.",
         "B. When complex decisions devolve to isolated committees, full boards may lose sight of critical risks. Critics warn that ticking regulatory boxes often happens at the expense of genuine collaboration, leaving non-executive directors unable to comprehend or anticipate sudden crises.",
@@ -1006,7 +1082,7 @@
           "word": "downturn",
           "pos": "n",
           "ipa": "/ˈdaʊntɜːn/",
-          "vi": "sự suy thoái, chững lại kinh tế",
+          "vi": "sự suy thoái, đà suy giảm kinh tế",
           "boost": "slump, economic decline",
           "synonyms": [
             "slump",
@@ -1037,11 +1113,9 @@
           "word": "pick over",
           "pos": "phr v",
           "ipa": "/pɪk ˈəʊvə(r)/",
-          "vi": "soi xét kỹ từng chi tiết",
-          "boost": "inspect carefully in detail",
-          "synonyms": [
-            "inspect carefully in detail"
-          ]
+          "vi": "mổ xẻ, soi xét phê phán kỹ lưỡng",
+          "boost": "scrutinize and dissect past failures thoroughly and critically",
+          "synonyms": []
         },
         {
           "word": "inquiry",
@@ -1057,7 +1131,7 @@
           "word": "pressure",
           "pos": "n",
           "ipa": "/ˈpreʃə(r)/",
-          "vi": "áp lực; áp suất",
+          "vi": "áp lực vật lý, lực nén",
           "boost": "stress, heavy demand",
           "synonyms": [
             "stress",
@@ -1075,14 +1149,15 @@
           ]
         },
         {
-          "word": "fulfill",
+          "word": "fulfil",
           "pos": "v",
           "ipa": "/fʊlˈfɪl/",
           "vi": "hoàn thành, thực hiện; đáp ứng (yêu cầu)",
-          "boost": "meet, satisfy duties",
+          "boost": "meet, satisfy, or carry out duties",
           "synonyms": [
             "meet",
-            "satisfy duties"
+            "satisfy",
+            "or carry out duties"
           ]
         },
         {
@@ -1308,11 +1383,12 @@
           "word": "compensation",
           "pos": "n",
           "ipa": "/ˌkɒmpenˈseɪʃn/",
-          "vi": "tiền bồi thường; sự bù đắp",
-          "boost": "executive pay package; payment for loss",
+          "vi": "chế độ đãi ngộ, lương thưởng (điều hành)",
+          "boost": "total salary, bonuses, and executive pay package",
           "synonyms": [
-            "executive pay package",
-            "payment for loss"
+            "total salary",
+            "bonuses",
+            "and executive pay package"
           ]
         },
         {
@@ -1329,7 +1405,7 @@
           "word": "combat",
           "pos": "n",
           "ipa": "/ˈkɒmbæt/",
-          "vi": "cuộc chiến, sự giao tranh",
+          "vi": "cuộc chiến, sự đối đầu gay gắt",
           "boost": "battle, intense conflict",
           "synonyms": [
             "battle",
@@ -1340,7 +1416,7 @@
           "word": "transparency",
           "pos": "n",
           "ipa": "/trænsˈpærənsi/",
-          "vi": "tính minh bạch",
+          "vi": "tính minh bạch, công khai",
           "boost": "openness, clarity",
           "synonyms": [
             "openness",
@@ -1372,13 +1448,54 @@
           "word": "encompass",
           "pos": "v",
           "ipa": "/ɪnˈkʌmpəs/",
-          "vi": "bao trùm, bao gồm",
+          "vi": "bao trùm, bao hàm",
           "boost": "include, cover broadly",
           "synonyms": [
             "include",
             "cover broadly"
           ]
         }
+      ],
+      "awl": [
+        "radical",
+        "role",
+        "period",
+        "regulators",
+        "issue",
+        "intense",
+        "debate",
+        "significantly",
+        "classic",
+        "corporate",
+        "schedule",
+        "requiring",
+        "input",
+        "professional",
+        "obvious",
+        "establish",
+        "guidelines",
+        "ensure",
+        "structure",
+        "appropriate",
+        "access",
+        "anticipate",
+        "focus",
+        "sufficiently",
+        "concentrate",
+        "distort",
+        "culture",
+        "adapts",
+        "teams",
+        "investors",
+        "area",
+        "remove",
+        "policies",
+        "found",
+        "enormous",
+        "sectors",
+        "perspective",
+        "involve",
+        "challenging"
       ],
       "patterns": [
         {
@@ -1468,6 +1585,24 @@
             "dialogue"
           ],
           "explain": "Đoạn D: \"open shareholder dialogue\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Short-term market demand for rapid profits can push executives away from long-term planning.",
+          "answer": "TRUE",
+          "explain": "Đoạn C: \"satisfy the market’s insatiable appetite for immediate returns... sacrifice long-term strategy\"."
+        },
+        {
+          "type": "mcq",
+          "q": "In Paragraph B, “at the expense of genuine collaboration” means:",
+          "options": [
+            "Paid for by government auditors",
+            "Achieved by harming or sacrificing real teamwork",
+            "Completed ahead of schedule",
+            "Approved unanimously by shareholders"
+          ],
+          "answer": 1,
+          "explain": "Đoạn B: \"at the expense of\" = đánh đổi bằng, gây tổn hại đến."
         }
       ]
     }

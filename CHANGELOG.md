@@ -2,6 +2,15 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.23.1 · 2026-12-22
+
+- 🔬 **Kiểm định học thuật & nâng cấp Boost Your Vocabulary · CAM 12 (`/vp-audit`):**
+  - Hiệu đính toàn diện ngữ cảnh, từ loại (POS), phiên âm IPA và nghĩa tiếng Việt cho các từ dễ gây hiểu nhầm theo đúng ngữ cảnh bài đọc gốc: `brain stem` (bổ sung *thân não* bị thiếu ở T2–P3), `bring up` (vận chuyển lên cao, bỏ nghĩa *nuôi nấng*), `compensation` (lương thưởng CEO, bỏ nghĩa *tiền bồi thường*), `dull` (thời tiết âm u, bỏ *boring*), `dimension` (kích thước đo đạc), `dignify` (tôn vinh, bỏ *distinguish*), `boil` (đun sôi khử trùng, bỏ *wash*), `profit` (lợi nhuận, tách khỏi *revenue*), `fund` (danh từ *quỹ*), `standard` (tính từ), `exotic` (loài ngoại lai), `resonate`, `pick over`, `irrelevant`, `generalize`, `cure`, `spread`, và bổ sung 4 từ in đậm bị sót (`celebrate`, `convey`, `pleasure`, `purpose`) → tổng **450 từ trọng tâm**.
+  - Bổ sung danh sách **từ học thuật AWL (570 Academic Word List)** cho cả 12 bài đọc với mục thu gọn chạm-tra trực tiếp trong tab **📖 Đọc & Dịch từ**.
+  - Nâng cấp hệ thống bài tập **🎯 Luyện Reading** từ 72 lên **96 câu hỏi** (**8 câu/Passage** × 12 bài, bổ sung 24 câu Paraphrase / Inference / Từ vựng theo ngữ cảnh kèm giải thích dẫn chứng).
+  - Bổ sung khẳng định hồi quy chống lỗi ngữ nghĩa/từ loại vào `tests/boost-cam12.mjs` và cập nhật `tests/boost-cam12-play.mjs`.
+- `ielts-v197`.
+
 ## 3.23.0 · 2026-12-22
 
 - 🐛 **Sửa lỗi khởi động `boot()` (`app.js`, gộp từ `v3.22.2`):** chỉ ghi cờ `seeded` và `sampleV2` khi `fetch('./data/sample-lesson.json')` trả `r.ok` và `importLesson(...)` thành công; giữ nguyên dữ liệu người học khi thử lại lúc có mạng. Thêm kiểm thử hồi quy `tests/boot-sample-play.mjs`.

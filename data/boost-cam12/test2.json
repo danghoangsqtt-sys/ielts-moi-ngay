@@ -9,7 +9,7 @@
       "title": "Agricultural Risks in Developing Economies",
       "subtitle": "Rủi ro nông nghiệp tại các nước đang phát triển",
       "level": "C1",
-      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "sourceNote": "Từ vựng & danh sách AWL đã kiểm định 100% theo ngữ cảnh từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành & 8 câu Reading do IELTS Mỗi Ngày tự biên soạn; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
       "paragraphs": [
         "A. Food production is fundamentally different from other industries because it is both a daily human necessity and heavily dependent on nature. Across developing regions, smallholder farmers remain acutely vulnerable to adverse weather, poor soil, and sudden price volatility in global commodity markets.",
         "B. Weak rural infrastructure compounds this inability to achieve steady incomes. Without reliable roads, modern storage facilities, or fair financial systems, crops spoil before reaching buyers. Analysts argue that targeted state intervention—such as funding irrigation and transparent procurement schemes—can significantly mitigate losses.",
@@ -21,12 +21,9 @@
           "word": "synthesis",
           "pos": "n",
           "ipa": "/ˈsɪnθəsɪs/",
-          "vi": "sự tổng hợp; quá trình hợp nhất",
-          "boost": "mixture, combination of ideas",
-          "synonyms": [
-            "mixture",
-            "combination of ideas"
-          ]
+          "vi": "bản tổng hợp (các ý kiến/dữ liệu)",
+          "boost": "integrated summary combining different viewpoints into a whole",
+          "synonyms": []
         },
         {
           "word": "distinguish",
@@ -198,15 +195,11 @@
         },
         {
           "word": "fund",
-          "pos": "n, v",
+          "pos": "n",
           "ipa": "/fʌnd/",
-          "vi": "quỹ; tài trợ",
-          "boost": "sponsor, subsidise, financially back",
-          "synonyms": [
-            "sponsor",
-            "subsidise",
-            "financially back"
-          ]
+          "vi": "quỹ (tài chính/tổ chức phát triển)",
+          "boost": "organization or financial reserve set aside for a purpose",
+          "synonyms": []
         },
         {
           "word": "significantly",
@@ -297,11 +290,12 @@
           "word": "compensate",
           "pos": "v",
           "ipa": "/ˈkɒmpenseɪt/",
-          "vi": "bồi thường; bù đắp",
-          "boost": "pay back, make up for a loss",
+          "vi": "bù đắp, cân bằng lại tác động tiêu cực",
+          "boost": "offset, counterbalance, make up for a negative effect",
           "synonyms": [
-            "pay back",
-            "make up for a loss"
+            "offset",
+            "counterbalance",
+            "make up for a negative effect"
           ]
         },
         {
@@ -340,7 +334,7 @@
           "word": "transparency",
           "pos": "n",
           "ipa": "/trænsˈpærənsi/",
-          "vi": "tính minh bạch",
+          "vi": "tính minh bạch, công khai",
           "boost": "clearness, openness",
           "synonyms": [
             "clearness",
@@ -374,7 +368,7 @@
           "word": "magnitude",
           "pos": "n",
           "ipa": "/ˈmæɡnɪtjuːd/",
-          "vi": "quy mô, mức độ lớn",
+          "vi": "quy mô, cường độ lớn",
           "boost": "scale, size, severity",
           "synonyms": [
             "scale",
@@ -486,11 +480,8 @@
           "pos": "n, v",
           "ipa": "/ˈbɑːɡɪn/",
           "vi": "món hời; mặc cả",
-          "boost": "negotiating, dealing",
-          "synonyms": [
-            "negotiating",
-            "dealing"
-          ]
+          "boost": "negotiating terms or prices (bargaining power)",
+          "synonyms": []
         },
         {
           "word": "dictate",
@@ -533,6 +524,32 @@
             "use up"
           ]
         }
+      ],
+      "awl": [
+        "debate",
+        "major",
+        "input",
+        "challenge",
+        "underlying",
+        "ensure",
+        "sufficient",
+        "fossil",
+        "welfare",
+        "transfers",
+        "percent",
+        "finance",
+        "medium",
+        "contribute",
+        "impact",
+        "evident",
+        "trends",
+        "survive",
+        "policies",
+        "commentator",
+        "civil",
+        "minimise",
+        "invest",
+        "guarantee"
       ],
       "patterns": [
         {
@@ -622,6 +639,24 @@
             "distribution"
           ],
           "explain": "Đoạn D: \"further stabilize distribution\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Financial subsidies always reach the smallholder farmers who need them most.",
+          "answer": "FALSE",
+          "explain": "Đoạn C: \"Financial subsidies alone rarely solve underlying poverty unless they reach the growers who need them most\"."
+        },
+        {
+          "type": "mcq",
+          "q": "In Paragraph D, what does “dictate prices” imply about market intermediaries?",
+          "options": [
+            "They politely negotiate fair rates",
+            "They unilaterally control and impose prices on growers",
+            "They publish free climate forecasts",
+            "They subsidize rural irrigation"
+          ],
+          "answer": 1,
+          "explain": "Đoạn D: \"reduce reliance on intermediaries who dictate prices\" (trung gian áp đặt, chi phối giá mua)."
         }
       ]
     },
@@ -632,7 +667,7 @@
       "title": "Discovering Ancient Cities",
       "subtitle": "Hành trình thám hiểm và khảo cổ di sản cổ đại",
       "level": "B2",
-      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "sourceNote": "Từ vựng & danh sách AWL đã kiểm định 100% theo ngữ cảnh từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành & 8 câu Reading do IELTS Mỗi Ngày tự biên soạn; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
       "paragraphs": [
         "A. Throughout the early twentieth century, explorers dreamed of locating lost settlements hidden across remote mountain ranges. Setting off from a high plateau, one expedition descended through a steep canyon after days of dull, damp weather, guided only by local rumours and earlier travel notes.",
         "B. The ascent up the forested ridge demanded substantial effort, yet the moment the ruins appeared, visitors stood spellbound. Terraced stonework, ceremonial plazas, and a stone mausoleum revealed the monumental craftsmanship of an ancient civilization built at high elevation.",
@@ -762,12 +797,9 @@
           "word": "bring up",
           "pos": "phr v",
           "ipa": "/brɪŋ ʌp/",
-          "vi": "nuôi nấng; mang lên",
-          "boost": "carry upward; raise or rear",
-          "synonyms": [
-            "carry upward",
-            "raise or rear"
-          ]
+          "vi": "vận chuyển lên cao (từ vùng thấp)",
+          "boost": "carry or transport upward from a lower area",
+          "synonyms": []
         },
         {
           "word": "substantial",
@@ -817,12 +849,12 @@
           "word": "dull",
           "pos": "adj",
           "ipa": "/dʌl/",
-          "vi": "buồn tẻ; âm u; cùn",
-          "boost": "gloomy, boring, uninteresting",
+          "vi": "âm u, u ám (thời tiết)",
+          "boost": "cloudy, overcast, gloomy (weather)",
           "synonyms": [
-            "gloomy",
-            "boring",
-            "uninteresting"
+            "cloudy",
+            "overcast",
+            "gloomy (weather)"
           ]
         },
         {
@@ -916,12 +948,12 @@
           "word": "monumental",
           "pos": "adj",
           "ipa": "/ˌmɒnjuˈmentl/",
-          "vi": "đồ sộ, mang tính lịch sử",
-          "boost": "grand, historic, massive",
+          "vi": "đồ sộ, hùng vĩ, hoành tráng",
+          "boost": "massive, grand, awe-inspiring in scale",
           "synonyms": [
+            "massive",
             "grand",
-            "historic",
-            "massive"
+            "awe-inspiring in scale"
           ]
         },
         {
@@ -947,12 +979,12 @@
           "word": "dimension",
           "pos": "n",
           "ipa": "/daɪˈmenʃn/",
-          "vi": "chiều; kích thước; khía cạnh",
-          "boost": "measurement, aspect, scale",
+          "vi": "kích thước đo đạc (dài, rộng, cao)",
+          "boost": "physical measurement of length, width, or height",
           "synonyms": [
-            "measurement",
-            "aspect",
-            "scale"
+            "physical measurement of length",
+            "width",
+            "or height"
           ]
         },
         {
@@ -970,12 +1002,9 @@
           "word": "chronicler",
           "pos": "n",
           "ipa": "/ˈkrɒnɪklə(r)/",
-          "vi": "người ghi chép lịch sử, biên niên",
-          "boost": "historical writer, storyteller",
-          "synonyms": [
-            "historical writer",
-            "storyteller"
-          ]
+          "vi": "nhà biên niên sử, người ghi chép lịch sử",
+          "boost": "person who records historical events in chronological order",
+          "synonyms": []
         },
         {
           "word": "flee",
@@ -1109,6 +1138,28 @@
           ]
         }
       ],
+      "awl": [
+        "encounter",
+        "goal",
+        "locate",
+        "route",
+        "area",
+        "team",
+        "enable",
+        "previous",
+        "thereby",
+        "sufficient",
+        "prospect",
+        "approach",
+        "considerable",
+        "finally",
+        "journal",
+        "reveal",
+        "vision",
+        "site",
+        "estate",
+        "similar"
+      ],
       "patterns": [
         {
           "formula": "The [noun] demanded substantial effort, yet the moment [event], [result].",
@@ -1197,6 +1248,24 @@
             "conquest"
           ],
           "explain": "Đoạn D: \"abandoned before foreign conquest reached them\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Field journals always match the dramatic tone of articles written many years later.",
+          "answer": "FALSE",
+          "explain": "Đoạn C: nhật ký thực địa ghi số đo cẩn thận, trong khi bài báo sau đó có thể phóng đại phát hiện."
+        },
+        {
+          "type": "mcq",
+          "q": "What does “dull, damp weather” (Paragraph A) describe?",
+          "options": [
+            "Boring history books",
+            "Cloudy, overcast, and moist conditions",
+            "Hot, dry desert winds",
+            "Severe volcanic storms"
+          ],
+          "answer": 1,
+          "explain": "Đoạn A: \"dull\" khi mô tả thời tiết mang nghĩa âm u, u ám (cloudy/overcast), không phải nhàm chán."
         }
       ]
     },
@@ -1207,7 +1276,7 @@
       "title": "Cognitive Benefits of Bilingualism",
       "subtitle": "Lợi ích nhận thức và thần kinh của việc biết hai ngôn ngữ",
       "level": "C1",
-      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "sourceNote": "Từ vựng & danh sách AWL đã kiểm định 100% theo ngữ cảnh từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành & 8 câu Reading do IELTS Mỗi Ngày tự biên soạn; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
       "paragraphs": [
         "A. Contrary to older warnings that learning two languages confuses children, modern neurological research highlights compelling benefits for bilingual and multilingual minds. When listeners process speech, sounds arrive in sequential order, activating matching words across both languages simultaneously.",
         "B. Managing this persistent competition requires constant mental control. Although bilingual speakers occasionally pause slightly longer when naming rare pictures, they typically excel at tasks demanding rapid switching between rules or ignoring competing visual distractions.",
@@ -1393,10 +1462,10 @@
           "pos": "n",
           "ipa": "/ˈkɒnflɪkt/",
           "vi": "xung đột; mâu thuẫn",
-          "boost": "clash, differ, compete",
+          "boost": "clash, be incompatible with, compete",
           "synonyms": [
             "clash",
-            "differ",
+            "be incompatible with",
             "compete"
           ]
         },
@@ -1489,19 +1558,25 @@
           "word": "intervene",
           "pos": "v",
           "ipa": "/ˌɪntəˈviːn/",
-          "vi": "can thiệp, xen vào",
-          "boost": "come between, interrupt, step in",
+          "vi": "xen vào, gây nhiễu (tín hiệu/tiếng ồn)",
+          "boost": "come between and disrupt a signal or process",
+          "synonyms": []
+        },
+        {
+          "word": "brain stem",
+          "pos": "n",
+          "ipa": "/ˈbreɪn stem/",
+          "vi": "thân não (phần nối não với tủy sống)",
+          "boost": "lower trunk of the brain connecting to the spinal cord, vital for sensory relay",
           "synonyms": [
-            "come between",
-            "interrupt",
-            "step in"
+            "vital for sensory relay"
           ]
         },
         {
           "word": "encode",
           "pos": "v",
           "ipa": "/ɪnˈkəʊd/",
-          "vi": "mã hóa (thông tin trong não)",
+          "vi": "mã hóa (tín hiệu thông tin trong não)",
           "boost": "convert or store information in a form the brain uses",
           "synonyms": []
         },
@@ -1614,6 +1689,37 @@
           ]
         }
       ],
+      "awl": [
+        "majority",
+        "interacts",
+        "thereby",
+        "benefits",
+        "input",
+        "constant",
+        "tasks",
+        "require",
+        "classic",
+        "focus",
+        "relevant",
+        "aspects",
+        "categorizing",
+        "areas",
+        "similar",
+        "considerably",
+        "fundamental",
+        "feature",
+        "processing",
+        "adults",
+        "acquire",
+        "mechanisms",
+        "networks",
+        "compensate",
+        "initial",
+        "physical",
+        "adjust",
+        "environment",
+        "transfer"
+      ],
       "patterns": [
         {
           "formula": "Contrary to older warnings that [myth], modern research highlights [finding].",
@@ -1702,6 +1808,24 @@
             "degenerative"
           ],
           "explain": "Đoạn D: \"degenerative brain conditions\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Using two languages throughout life may provide extra mental resilience during ageing.",
+          "answer": "TRUE",
+          "explain": "Đoạn D: \"lifelong bilingualism appears to build cognitive reserve in older adulthood\"."
+        },
+        {
+          "type": "mcq",
+          "q": "In Paragraph C, “encode pitch and speech patterns” means the brain:",
+          "options": [
+            "Erases background voices completely",
+            "Converts sound features into neural signals accurately",
+            "Translates music into written words",
+            "Reduces hearing sensitivity in classrooms"
+          ],
+          "answer": 1,
+          "explain": "Đoạn C: \"encode\" trong thần kinh học thính giác là mã hóa tín hiệu âm thanh để não xử lý chính xác."
         }
       ]
     }

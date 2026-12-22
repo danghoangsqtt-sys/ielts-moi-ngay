@@ -2,10 +2,10 @@
 
 ## Current State
 - **Milestone**: Ổn định học thuật, Sổ tay/Cách nói & Đa thiết bị · v3.22.x
-- **Current Phase**: Round 2 Feature (`v3.23.0` · `ielts-v196` · đã gộp vào `main`)
-- **Current Task**: Hoàn tất Part A (`v3.22.2` sửa `boot()`) & Part B (`v3.23.0` Task 1 DOCX ×2 + `Boost CAM 12` 12 bài / 445 từ / 48 mẫu câu / 72 câu Reading + khung dán cục bộ). Còn tồn: Phase 25B, 25C, 26C.
-- **Last Activity**: 2026-12-22 · v3.23.0 Task 1 DOCX ×2 (`wb1-consumer-2010`, `wb1-health-2002`, Ngày 15–16) & Boost CAM 12 (`ielts-v196`)
-- **Main**: `ec827c9` (v3.22.1, đối chiếu origin/main ngày 22/12/2026).
+- **Current Phase**: Round 2 Audit Polish (`v3.23.1` · `ielts-v197` · đã đẩy `main`)
+- **Current Task**: Kiểm định & hiệu đính tuyệt đối học thuật `Boost CAM 12` (**450 từ trọng tâm**, đủ `brain stem` + danh sách AWL 12 bài, **96 câu Reading** 8 câu/bài, siết kiểm thử hồi quy ngữ nghĩa). Còn tồn: Phase 25B, 25C, 26C.
+- **Last Activity**: 2026-12-22 · v3.23.1 Audit & nâng cấp Boost CAM 12 (`ielts-v197`)
+- **Main**: `v3.23.1` (`ielts-v197`, đối chiếu origin/main ngày 22/12/2026).
 
 ## Progress Overview
 ```

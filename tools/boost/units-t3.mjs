@@ -47,7 +47,9 @@ export default {
       { type: 'mcq', q: 'Why were native island species easy targets for visiting ships?', options: ['They stayed underground in winter', 'They were slow and relatively immobile', 'They lived only near harbours', 'They could not see humans'], answer: 1, explain: 'Đoạn B: "harvested slow, relatively immobile creatures for food".' },
       { type: 'mcq', q: 'Who helped prepare and carry out the unprecedented airlift?', options: ['Local school students only', 'Volunteers, park wardens, and a flight crew', 'International tourists', 'Agricultural bankers'], answer: 1, explain: 'Đoạn D: "Volunteers, park wardens, and an experienced flight crew".' },
       { type: 'fill', q: 'Complete with ONE WORD: Invasive animals introduced by settlers damaged native ___ and preyed on young.', answer: 'habitat', accept: ['habitat'], explain: 'Đoạn B: "settlers cleared habitat and introduced invasive animals".' },
-      { type: 'fill', q: 'Complete with ONE WORD: Released animals were returned safely to their ancestral ___.', answer: 'territory', accept: ['territory'], explain: 'Đoạn D: "releasing them safely onto ancestral territory".' }
+      { type: 'fill', q: 'Complete with ONE WORD: Released animals were returned safely to their ancestral ___.', answer: 'territory', accept: ['territory'], explain: 'Đoạn D: "releasing them safely onto ancestral territory".' },
+      { type: 'tfng', q: 'Carrying heavy captive animals on foot over rugged terrain was quick and effortless.', answer: 'FALSE', explain: 'Đoạn C: "moving hundreds of heavy individuals across rugged valleys demanded weeks of manual effort".' },
+      { type: 'mcq', q: 'In Paragraph A, “inhospitable terrain” is best paraphrased as:', options: ['Fertile farmland with gentle slopes', 'Harsh land where survival is very difficult', 'Busy coastal ports for trade', 'Flooded tropical rainforests'], answer: 1, explain: 'Đoạn A: "inhospitable" (môi trường) = khắc nghiệt, khó sinh sống.' }
     ]
   },
   t3p2: {
@@ -97,7 +99,9 @@ export default {
       { type: 'mcq', q: 'What contributes to rising respiratory diseases in large cities?', options: ['Excessive green parks', 'Traffic and coal-fired industry trapping smog', 'Frequent coastal rainstorms', 'Low population density'], answer: 1, explain: 'Đoạn B: "Dense traffic and coal-fired industry trap heavy smog... contributing to rising respiratory diseases".' },
       { type: 'mcq', q: 'Why do health geographers overlay disease maps with environmental data?', options: ['To sell real estate', 'To detect correlations and target prevention early', 'To close local clinics', 'To track airline luggage'], answer: 1, explain: 'Đoạn C: "detect meaningful correlation... target prevention rather than reacting only after outbreaks spread".' },
       { type: 'fill', q: 'Complete with ONE WORD: Humid tropical climates ___ conditions for mosquito breeding.', answer: 'foster', accept: ['foster'], explain: 'Đoạn A: "tropical regions foster mosquito breeding".' },
-      { type: 'fill', q: 'Complete with ONE WORD: Researchers study disparities in healthcare ___ across regions.', answer: 'provision', accept: ['provision'], explain: 'Đoạn D: "A second branch examines healthcare provision itself".' }
+      { type: 'fill', q: 'Complete with ONE WORD: Researchers study disparities in healthcare ___ across regions.', answer: 'provision', accept: ['provision'], explain: 'Đoạn D: "A second branch examines healthcare provision itself".' },
+      { type: 'tfng', q: 'Mapping disease patterns helps health agencies focus on prevention before outbreaks spread widely.', answer: 'TRUE', explain: 'Đoạn C: "allows agencies to target prevention rather than reacting only after outbreaks spread".' },
+      { type: 'mcq', q: 'What does “a sharp discrepancy” (Paragraph D) refer to?', options: ['A new medical vaccine', 'A wide gap or inequality in healthcare access', 'A shared national budget', 'A sudden fall in city traffic'], answer: 1, explain: 'Đoạn D: "a sharp discrepancy often separates wealthy districts from remote villages" (sự chênh lệch rõ rệt).' }
     ]
   },
   t3p3: {
@@ -147,7 +151,9 @@ export default {
       { type: 'mcq', q: 'What physical reaction shows emotional arousal to favourite music?', options: ['Pupils dilate and heart rates rise', 'Body temperature drops sharply', 'Hearing permanently pauses', 'Breathing stops for ten seconds'], answer: 0, explain: 'Đoạn A: "Pupils dilate, heart rates climb".' },
       { type: 'mcq', q: 'How do composers build emotional tension?', options: ['By removing rhythm completely', 'By delaying a familiar chord before resolving it', 'By playing only a single loud note', 'By repeating identical loops forever'], answer: 1, explain: 'Đoạn D: "delaying a familiar chord before resolving it at the end".' },
       { type: 'fill', q: 'Complete with ONE WORD: Brain scans help researchers ___ dopamine activity during experiments.', answer: 'monitor', accept: ['monitor'], explain: 'Đoạn B: "monitor dopamine during carefully designed experiments".' },
-      { type: 'fill', q: 'Complete with ONE WORD: The brain actively tries to ___ unfolding musical patterns.', answer: 'anticipate', accept: ['anticipate'], explain: 'Đoạn C: "actively tries to anticipate unfolding musical patterns".' }
+      { type: 'fill', q: 'Complete with ONE WORD: The brain actively tries to ___ unfolding musical patterns.', answer: 'anticipate', accept: ['anticipate'], explain: 'Đoạn C: "actively tries to anticipate unfolding musical patterns".' },
+      { type: 'tfng', q: 'Even without spoken lyrics, music can trigger measurable physical reactions in the listener.', answer: 'TRUE', explain: 'Đoạn A: "devoid of explicit language, yet our bodies betray clear physical signs of emotional arousal".' },
+      { type: 'mcq', q: 'In Paragraph A, “our bodies betray clear physical signs” means our bodies:', options: ['Deceive researchers intentionally', 'Unintentionally reveal physical reactions', 'Block all emotional responses', 'Require medical treatment'], answer: 1, explain: 'Đoạn A: "betray" trong ngữ cảnh ngôn ngữ cơ thể = vô tình để lộ ra dấu hiệu cảm xúc.' }
     ]
   }
 };

@@ -17,6 +17,10 @@
 - **Chưa chạy / lỗi tồn ngoài phạm vi:** `chang2-play.mjs` lỗi `1/17 bước lỗi` (`55.0s`, bài test boss 3D không liên quan `boot()`). Dừng `--play` khi `grammar-play.mjs` chạy quá `4m` (do test đủ 38 bài chậm + nhiễu poll cổng `8080` của AI Command Center); 16 bộ trình duyệt còn lại chưa chạy trong vòng này.
 - **Bước kế tiếp:** Chờ người dùng kiểm tra `v3.23.0` cục bộ trên `codex/ielts-team` trước khi quyết định commit/đẩy `main`.
 
+### Kết quả Vòng 3 (Boost CAM 12 Academic Audit & Exercise Upgrade · v3.23.1 · ielts-v197 · đã đẩy `main`)
+- **Trạng thái:** ✅ Hoàn tất, đã xác minh cục bộ và đẩy `main` theo yêu cầu người dùng.
+- **Nội dung:** Kiểm toán toàn bộ 37 trang PDF gốc *Boost Your Vocabulary – Cambridge IELTS 12*; hiệu đính toàn bộ từ sai ngữ cảnh/từ loại (`brain stem`, `bring up`, `compensation`, `dull`, `dimension`, `dignify`, `boil`, `profit` ≠ `revenue`, `fund`, `standard`, `exotic`, `resonate`, `pick over`, `irrelevant`, `generalize`, `cure`, `spread`), bổ sung 4 từ sót (`celebrate`, `convey`, `pleasure`, `purpose`) nâng lên **450 từ trọng tâm**, thêm danh sách **từ học thuật AWL** chạm-tra cho cả 12 bài (`js/boost-cam12.js`), mở rộng **Luyện Reading** từ 72 lên **96 câu** (8 câu/Passage), đồng bộ `v3.23.1` / `ielts-v197` và siết kiểm thử hồi quy ngữ nghĩa trong `tests/boost-cam12.mjs`.
+
 ### Kết quả Vòng 2 (Part B · v3.23.0 · ielts-v196 · cục bộ, chưa commit/đẩy main)
 - **Trạng thái:** ✅ Hoàn tất & đã xác minh cục bộ trên `codex/ielts-team`.
 - **Part B1 — Writing Task 1 (2 tệp DOCX):** Mở rộng `js/chart.js` hỗ trợ `kind: 'table'` và trục `bar` giá trị lớn; mở rộng `js/write-build.js` hiển thị mẫu câu (`patterns`), từ vựng trọng tâm (`vocab`, kèm `🔊` & `🔖 Lưu`), `stepFrames`/`stepPhrases`, `dataNote`; thêm `wb1-consumer-2010` (Bar chart, hiệu đính số liệu UK Perfume `~£190,000` / `just under £200,000`) và `wb1-health-2002` (Table 5 nước 2002) vào `data/writing/build.json`, cùng Ngày 15 & Ngày 16 vào `data/writing/daily.json`.

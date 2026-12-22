@@ -47,13 +47,15 @@ export default {
       { type: 'mcq', q: 'Why do trained workers strip cork bark by hand?', options: ['Machines are banned by law', 'Mechanical tools can harm the trunk', 'Hand stripping doubles wine flavour', 'Factories prefer smaller pieces'], answer: 1, explain: 'Đoạn C: "No mechanical tool can strip the bark safely without damaging the trunk".' },
       { type: 'mcq', q: 'What helped revive demand for cork in recent years?', options: ['Lower taxes on wine imports', 'Shortages of aluminium', 'Interest in eco-friendly building and biodiversity', 'Faster oak growth rates'], answer: 2, explain: 'Đoạn D: "growing interest in sustainable architecture and biodiversity has restored demand".' },
       { type: 'fill', q: 'Complete with NO MORE THAN TWO WORDS: Oak groves help prevent ___ by holding fragile topsoil in place.', answer: 'desertification', accept: ['desertification'], explain: 'Đoạn B: "help prevent desertification by binding fragile topsoil".' },
-      { type: 'fill', q: 'Complete with ONE WORD: Raw cork sheets are ___ in water to remove impurities.', answer: 'boiled', accept: ['boiled'], explain: 'Đoạn C: "dried outdoors and boiled in water to clean impurities".' }
+      { type: 'fill', q: 'Complete with ONE WORD: Raw cork sheets are ___ in water to remove impurities.', answer: 'boiled', accept: ['boiled'], explain: 'Đoạn C: "dried outdoors and boiled in water to clean impurities".' },
+      { type: 'tfng', q: 'Synthetic bottle closures are completely immune to spoiling wine with cork taint.', answer: 'TRUE', explain: 'Đoạn D: "cannot spoil drinks with mould compounds" (nắp nhựa và kim loại không gây lỗi nấm mốc lên rượu).' },
+      { type: 'mcq', q: 'In the passage, what does “insulate” (Paragraph A) mean in context?', options: ['Heat up rapidly in summer', 'Prevent heat and sound from passing through', 'Break down into fine soil', 'Replace synthetic plastics'], answer: 1, explain: 'Đoạn A: "trap microscopic pockets of air that naturally insulate buildings against both heat and noise" (cách nhiệt và cách âm).' }
     ]
   },
   t1p2: {
     paragraphs: [
       'A. Collecting objects—from antique watches and porcelain dolls to rare fossils—remains a fascinating pastime across cultures. While outsiders sometimes view large collections as eccentric or unproductive, psychologists note that the habit reflects deep human needs for order, belonging, and personal fulfillment.',
-      'B. For some enthusiasts, the primary motive is financial profit. By studying market standards and exchanging items with knowledgeable peers, collectors attempt to buy undervalued goods and sell them later for greater revenue. Others collect primarily for social connection, gathering at clubs to trade tips and identify authentic pieces.',
+      'B. For some enthusiasts, the primary motive is financial profit. By studying market standards and exchanging items with knowledgeable peers, collectors attempt to buy undervalued goods and sell them later for greater profit. Others collect primarily for social connection, gathering at clubs to trade tips and identify authentic pieces.',
       'C. Psychological rewards are often just as powerful. Hunting for a missing piece gives purpose to routines that might otherwise feel aimless, and securing a rare find produces a quiet sense of triumph. Organizing items neatly by date, colour, or material can also offer calm control during stressful periods of life.',
       'D. Finally, collecting can express individualism and spark lifelong learning. Curators of railway timetables, wax seals, or vintage maps frequently become self-taught experts in history and design. Even if passion occasionally engrosses a collector for hours, the hobby enriches knowledge and preserves everyday culture.'
     ],
@@ -68,10 +70,10 @@ export default {
       },
       {
         formula: 'By V-ing [method], [subject] attempt(s) to [action].',
-        example: 'By studying market standards and exchanging items with knowledgeable peers, collectors attempt to buy undervalued goods and sell them later for greater revenue.',
-        vi: 'Bằng cách nghiên cứu chuẩn thị trường và trao đổi vật phẩm với những người cùng am hiểu, nhà sưu tầm cố gắng mua món đồ bị định giá thấp để bán lại với doanh thu cao hơn.',
-        note: 'Nhấn mạnh phương thức hành động ở đầu câu.',
-        blank: 'By studying market standards and exchanging items with ___ peers, collectors attempt to buy undervalued goods and sell them later for greater revenue.',
+        example: 'By studying market standards and exchanging items with knowledgeable peers, collectors attempt to buy undervalued goods and sell them later for greater profit.',
+        vi: 'Bằng cách nghiên cứu chuẩn thị trường và trao đổi vật phẩm với những người cùng am hiểu, nhà sưu tầm cố gắng mua món đồ bị định giá thấp để bán lại thu lợi nhuận cao hơn.',
+        note: 'Nhấn mạnh phương thức hành động ở đầu câu (lưu ý phân biệt profit = lợi nhuận với revenue = doanh thu).',
+        blank: 'By studying market standards and exchanging items with ___ peers, collectors attempt to buy undervalued goods and sell them later for greater profit.',
         answer: 'knowledgeable'
       },
       {
@@ -97,7 +99,9 @@ export default {
       { type: 'mcq', q: 'What can organizing a collection neatly provide?', options: ['Guaranteed financial profit', 'Calm control during stressful times', 'Immediate museum sponsorship', 'Faster travel opportunities'], answer: 1, explain: 'Đoạn C: "offer calm control during stressful periods of life".' },
       { type: 'mcq', q: 'Why do railway timetable collectors often gain expertise?', options: ['Universities require it', 'They study history and design while exploring their hobby', 'Publishers pay them salaries', 'It is taught in primary schools'], answer: 1, explain: 'Đoạn D: "frequently become self-taught experts in history and design".' },
       { type: 'fill', q: 'Complete with ONE WORD: Hunting for a missing piece adds purpose to routines that otherwise feel ___.', answer: 'aimless', accept: ['aimless'], explain: 'Đoạn C: "routines that might otherwise feel aimless".' },
-      { type: 'fill', q: 'Complete with ONE WORD: Collecting can express ___ and encourage lifelong learning.', answer: 'individualism', accept: ['individualism'], explain: 'Đoạn D: "collecting can express individualism and spark lifelong learning".' }
+      { type: 'fill', q: 'Complete with ONE WORD: Collecting can express ___ and encourage lifelong learning.', answer: 'individualism', accept: ['individualism'], explain: 'Đoạn D: "collecting can express individualism and spark lifelong learning".' },
+      { type: 'tfng', q: 'Devoting hours to collecting inevitably harms a person’s general knowledge.', answer: 'FALSE', explain: 'Đoạn D: "Even if passion occasionally engrosses a collector for hours, the hobby enriches knowledge and preserves everyday culture".' },
+      { type: 'mcq', q: 'Which word in Paragraph C is closest in meaning to “a deep sense of achievement or victory”?', options: ['routine', 'triumph', 'control', 'period'], answer: 1, explain: 'Đoạn C: "securing a rare find produces a quiet sense of triumph" (cảm giác chiến thắng, hả hê).' }
     ]
   },
   t1p3: {
@@ -147,7 +151,9 @@ export default {
       { type: 'mcq', q: 'How does the passage describe knowledge taught in investigative courses?', options: ['It is useless outside courtrooms', 'It is a neutral tool usable for good or harm', 'It prevents all commercial fraud', 'It replaces moral philosophy'], answer: 1, explain: 'Đoạn B: vừa giúp điều tra viên thu thập bằng chứng, vừa có thể bị lạm dụng trong tay người liều lĩnh.' },
       { type: 'mcq', q: 'What do scholars propose adding to academic programmes?', options: ['Longer summer holidays', 'Ethical scrutiny in every field', 'Mandatory business internships', 'Higher tuition fees'], answer: 1, explain: 'Đoạn D: "scholars propose bringing ethical scrutiny into every academic endeavor".' },
       { type: 'fill', q: 'Complete with ONE WORD: Investigators collect evidence needed for ___ in court.', answer: 'prosecution', accept: ['prosecution'], explain: 'Đoạn B: "gather evidence for prosecution".' },
-      { type: 'fill', q: 'Complete with ONE WORD: Integrity helps sustain public ___.', answer: 'trust', accept: ['trust'], explain: 'Đoạn C: "integrity sustains public trust".' }
+      { type: 'fill', q: 'Complete with ONE WORD: Integrity helps sustain public ___.', answer: 'trust', accept: ['trust'], explain: 'Đoạn C: "integrity sustains public trust".' },
+      { type: 'tfng', q: 'Universities should encourage learners to state the social purpose of their chosen discipline clearly.', answer: 'TRUE', explain: 'Đoạn D: "asking learners to articulate the broader purpose behind their studies".' },
+      { type: 'mcq', q: 'What does “codify” (Paragraph C) refer to in this academic context?', options: ['Hide laws from students', 'Organize rules and technical standards into a formal system', 'Replace ethics with profit', 'Punish dishonest investigators'], answer: 1, explain: 'Đoạn C: "A discipline may codify strict technical standards" (hệ thống hóa quy tắc kỹ thuật thành chuẩn mực chính thức).' }
     ]
   }
 };

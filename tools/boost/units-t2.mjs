@@ -47,7 +47,9 @@ export default {
       { type: 'mcq', q: 'What helps farming households handle extreme weather better?', options: ['Eliminating all state roads', 'Crop diversification alongside social safety nets', 'Relying solely on intermediaries', 'Exporting all stored grain immediately'], answer: 1, explain: 'Đoạn C: "stronger social safety nets combined with crop diversification so that farming households become more resilient".' },
       { type: 'mcq', q: 'How do co-operatives benefit smallholder farmers?', options: ['They increase their bargaining power', 'They replace urban supermarkets completely', 'They stop climate change directly', 'They remove the need for water'], answer: 0, explain: 'Đoạn D: "small producers strengthen their bargaining power".' },
       { type: 'fill', q: 'Complete with ONE WORD: Smallholder farmers are exposed to sudden price ___ in global markets.', answer: 'volatility', accept: ['volatility'], explain: 'Đoạn A: "sudden price volatility in global commodity markets".' },
-      { type: 'fill', q: 'Complete with ONE WORD: Direct consumer schemes help stabilize food ___.', answer: 'distribution', accept: ['distribution'], explain: 'Đoạn D: "further stabilize distribution".' }
+      { type: 'fill', q: 'Complete with ONE WORD: Direct consumer schemes help stabilize food ___.', answer: 'distribution', accept: ['distribution'], explain: 'Đoạn D: "further stabilize distribution".' },
+      { type: 'tfng', q: 'Financial subsidies always reach the smallholder farmers who need them most.', answer: 'FALSE', explain: 'Đoạn C: "Financial subsidies alone rarely solve underlying poverty unless they reach the growers who need them most".' },
+      { type: 'mcq', q: 'In Paragraph D, what does “dictate prices” imply about market intermediaries?', options: ['They politely negotiate fair rates', 'They unilaterally control and impose prices on growers', 'They publish free climate forecasts', 'They subsidize rural irrigation'], answer: 1, explain: 'Đoạn D: "reduce reliance on intermediaries who dictate prices" (trung gian áp đặt, chi phối giá mua).' }
     ]
   },
   t2p2: {
@@ -97,7 +99,9 @@ export default {
       { type: 'mcq', q: 'Why do later articles sometimes exaggerate discoveries?', options: ['To hide maps from rivals', 'To attract public interest and obtain funding', 'To shorten museum tours', 'To confuse local guides'], answer: 1, explain: 'Đoạn C: "to capture public imagination and secure research funding".' },
       { type: 'mcq', q: 'What structures revealed the craftsmanship of the ancient civilization?', options: ['Steel bridges and ports', 'Terraced stonework, plazas, and a stone mausoleum', 'Brick factories and warehouses', 'Modern glass towers'], answer: 1, explain: 'Đoạn B: "Terraced stonework, ceremonial plazas, and a stone mausoleum".' },
       { type: 'fill', q: 'Complete with ONE WORD: Explorers set off from a high ___ before entering the steep canyon.', answer: 'plateau', accept: ['plateau'], explain: 'Đoạn A: "Setting off from a high plateau".' },
-      { type: 'fill', q: 'Complete with ONE WORD: Some thriving centres were left empty before foreign ___ arrived.', answer: 'conquest', accept: ['conquest'], explain: 'Đoạn D: "abandoned before foreign conquest reached them".' }
+      { type: 'fill', q: 'Complete with ONE WORD: Some thriving centres were left empty before foreign ___ arrived.', answer: 'conquest', accept: ['conquest'], explain: 'Đoạn D: "abandoned before foreign conquest reached them".' },
+      { type: 'tfng', q: 'Field journals always match the dramatic tone of articles written many years later.', answer: 'FALSE', explain: 'Đoạn C: nhật ký thực địa ghi số đo cẩn thận, trong khi bài báo sau đó có thể phóng đại phát hiện.' },
+      { type: 'mcq', q: 'What does “dull, damp weather” (Paragraph A) describe?', options: ['Boring history books', 'Cloudy, overcast, and moist conditions', 'Hot, dry desert winds', 'Severe volcanic storms'], answer: 1, explain: 'Đoạn A: "dull" khi mô tả thời tiết mang nghĩa âm u, u ám (cloudy/overcast), không phải nhàm chán.' }
     ]
   },
   t2p3: {
@@ -147,7 +151,9 @@ export default {
       { type: 'mcq', q: 'What advantage do bilingual adolescents show in noisy environments?', options: ['They speak louder than teachers', 'They encode speech and pitch more accurately', 'They forget their first language faster', 'They require longer breaks'], answer: 1, explain: 'Đoạn C: "encode pitch and speech patterns more accurately amidst background interference".' },
       { type: 'mcq', q: 'What did clinical reviews suggest about older bilingual adults?', options: ['Degenerative symptoms appeared later than in monolinguals', 'They avoided all health clinics', 'They slept fewer hours nightly', 'They stopped using both languages'], answer: 0, explain: 'Đoạn D: "symptoms of degenerative brain conditions emerged later among bilingual patients".' },
       { type: 'fill', q: 'Complete with ONE WORD: Sounds reach the ear in ___ order during speech processing.', answer: 'sequential', accept: ['sequential'], explain: 'Đoạn A: "sounds arrive in sequential order".' },
-      { type: 'fill', q: 'Complete with ONE WORD: Alternate neural pathways help keep brain function strong despite ___ conditions.', answer: 'degenerative', accept: ['degenerative'], explain: 'Đoạn D: "degenerative brain conditions".' }
+      { type: 'fill', q: 'Complete with ONE WORD: Alternate neural pathways help keep brain function strong despite ___ conditions.', answer: 'degenerative', accept: ['degenerative'], explain: 'Đoạn D: "degenerative brain conditions".' },
+      { type: 'tfng', q: 'Using two languages throughout life may provide extra mental resilience during ageing.', answer: 'TRUE', explain: 'Đoạn D: "lifelong bilingualism appears to build cognitive reserve in older adulthood".' },
+      { type: 'mcq', q: 'In Paragraph C, “encode pitch and speech patterns” means the brain:', options: ['Erases background voices completely', 'Converts sound features into neural signals accurately', 'Translates music into written words', 'Reduces hearing sensitivity in classrooms'], answer: 1, explain: 'Đoạn C: "encode" trong thần kinh học thính giác là mã hóa tín hiệu âm thanh để não xử lý chính xác.' }
     ]
   }
 };

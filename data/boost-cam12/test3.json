@@ -9,7 +9,7 @@
       "title": "Wildlife Reintroduction & Conservation",
       "subtitle": "Bảo tồn và đưa loài nguy cấp trở lại tự nhiên",
       "level": "B2",
-      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "sourceNote": "Từ vựng & danh sách AWL đã kiểm định 100% theo ngữ cảnh từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành & 8 câu Reading do IELTS Mỗi Ngày tự biên soạn; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
       "paragraphs": [
         "A. Remote volcanic islands often feature uneven lava plains, spiny cacti, and inhospitable terrain where thick vegetation only thrives on mist-covered peaks. Over centuries, wildlife isolated in such habitats evolved unique traits in the absence of major predators.",
         "B. Human arrival dramatically altered that fragile balance. Exploitation expanded exponentially as ships harvested slow, relatively immobile creatures for food, while settlers cleared habitat and introduced invasive animals that preyed on vulnerable young. Several subspecies became critically endangered.",
@@ -124,10 +124,11 @@
           "pos": "adj",
           "ipa": "/ˌɪnhɒˈspɪtəbl/",
           "vi": "khắc nghiệt, khó sinh sống",
-          "boost": "harsh, unfriendly for living",
+          "boost": "harsh, barren, difficult to survive in",
           "synonyms": [
             "harsh",
-            "unfriendly for living"
+            "barren",
+            "difficult to survive in"
           ]
         },
         {
@@ -184,13 +185,12 @@
         },
         {
           "word": "supply",
-          "pos": "n, v",
+          "pos": "n",
           "ipa": "/səˈplaɪ/",
-          "vi": "nguồn cung; cung cấp",
-          "boost": "source, stock",
+          "vi": "nguồn dự trữ (lương thực/vật tư)",
+          "boost": "stock or provision of food and essentials",
           "synonyms": [
-            "source",
-            "stock"
+            "stock or provision of food and essentials"
           ]
         },
         {
@@ -198,11 +198,8 @@
           "pos": "n",
           "ipa": "/ˌeksplɔɪˈteɪʃən/",
           "vi": "sự bóc lột; sự khai thác (tài nguyên)",
-          "boost": "overuse, unfair treatment for gain",
-          "synonyms": [
-            "overuse",
-            "unfair treatment for gain"
-          ]
+          "boost": "excessive overuse of natural resources or animals for human gain",
+          "synonyms": []
         },
         {
           "word": "exacerbate",
@@ -283,7 +280,7 @@
           "word": "repatriation",
           "pos": "n",
           "ipa": "/ˌriːpætriˈeɪʃn/",
-          "vi": "sự đưa về nơi/quê hương gốc",
+          "vi": "sự đưa về môi trường bản địa/quê hương gốc",
           "boost": "returning someone or a species to its origin",
           "synonyms": []
         },
@@ -460,6 +457,26 @@
           ]
         }
       ],
+      "awl": [
+        "significant",
+        "distinct",
+        "environment",
+        "individual",
+        "unique",
+        "capable",
+        "grade",
+        "ranging",
+        "survive",
+        "eventually",
+        "sufficient",
+        "ambitious",
+        "internal",
+        "period",
+        "volunteers",
+        "locations",
+        "sites",
+        "symbol"
+      ],
       "patterns": [
         {
           "formula": "[Place] often feature(s) [A, B, and C] where [condition].",
@@ -548,6 +565,24 @@
             "territory"
           ],
           "explain": "Đoạn D: \"releasing them safely onto ancestral territory\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Carrying heavy captive animals on foot over rugged terrain was quick and effortless.",
+          "answer": "FALSE",
+          "explain": "Đoạn C: \"moving hundreds of heavy individuals across rugged valleys demanded weeks of manual effort\"."
+        },
+        {
+          "type": "mcq",
+          "q": "In Paragraph A, “inhospitable terrain” is best paraphrased as:",
+          "options": [
+            "Fertile farmland with gentle slopes",
+            "Harsh land where survival is very difficult",
+            "Busy coastal ports for trade",
+            "Flooded tropical rainforests"
+          ],
+          "answer": 1,
+          "explain": "Đoạn A: \"inhospitable\" (môi trường) = khắc nghiệt, khó sinh sống."
         }
       ]
     },
@@ -558,7 +593,7 @@
       "title": "Health Sciences & Geography",
       "subtitle": "Mối liên hệ giữa địa lý và sức khỏe cộng đồng",
       "level": "C1",
-      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "sourceNote": "Từ vựng & danh sách AWL đã kiểm định 100% theo ngữ cảnh từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành & 8 câu Reading do IELTS Mỗi Ngày tự biên soạn; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
       "paragraphs": [
         "A. Although vaccination programmes have helped eradicate several severe illnesses, health challenges remain closely tied to geography. Warm, damp tropical regions foster mosquito breeding and malaria transmission, whereas high-altitude deserts face far lower rates of vector-borne infection.",
         "B. Urban environments introduce distinct risks to public well-being. Dense traffic and coal-fired industry trap heavy smog inside expanding cities, contributing to rising respiratory diseases among both children and older residents.",
@@ -633,7 +668,7 @@
           "word": "foster",
           "pos": "v",
           "ipa": "/ˈfɒstə(r)/",
-          "vi": "thúc đẩy, tạo điều kiện cho",
+          "vi": "tạo điều kiện thuận lợi, nuôi dưỡng",
           "boost": "encourage, promote conditions for",
           "synonyms": [
             "encourage",
@@ -725,13 +760,11 @@
         },
         {
           "word": "cure",
-          "pos": "n, v",
-          "ipa": "/kjʊə/",
-          "vi": "phương thuốc; chữa khỏi",
-          "boost": "treatment that removes a disease",
-          "synonyms": [
-            "treatment that removes a disease"
-          ]
+          "pos": "n",
+          "ipa": "/kjʊə(r)/",
+          "vi": "phương thuốc/cách chữa khỏi hoàn toàn",
+          "boost": "medical remedy that completely heals a disease",
+          "synonyms": []
         },
         {
           "word": "combination",
@@ -801,7 +834,7 @@
           "word": "overlay",
           "pos": "v",
           "ipa": "/ˌəʊvəˈleɪ/",
-          "vi": "phủ lên, lồng ghép lên trên",
+          "vi": "chồng lớp (dữ liệu lên bản đồ)",
           "boost": "place one layer of data over another",
           "synonyms": [
             "place one layer of data over another"
@@ -821,14 +854,11 @@
         },
         {
           "word": "spread",
-          "pos": "n, v",
+          "pos": "n",
           "ipa": "/spred/",
-          "vi": "sự lan rộng; lan truyền; phết",
-          "boost": "expand, transmit more widely",
-          "synonyms": [
-            "expand",
-            "transmit more widely"
-          ]
+          "vi": "sự lây lan (dịch bệnh)",
+          "boost": "outward transmission or expansion of a disease",
+          "synonyms": []
         },
         {
           "word": "interactions",
@@ -897,7 +927,7 @@
           "word": "discrepancy",
           "pos": "n",
           "ipa": "/dɪˈskrepənsi/",
-          "vi": "sự chênh lệch, bất nhất",
+          "vi": "sự chênh lệch, bất bình đẳng",
           "boost": "gap, inconsistency, difference",
           "synonyms": [
             "gap",
@@ -909,7 +939,7 @@
           "word": "bracket",
           "pos": "n",
           "ipa": "/ˈbrækɪt/",
-          "vi": "nhóm, mức (vd: thu nhập)",
+          "vi": "nhóm, phân khúc (vd: thu nhập)",
           "boost": "group, category, range",
           "synonyms": [
             "group",
@@ -940,6 +970,32 @@
             "make up"
           ]
         }
+      ],
+      "awl": [
+        "affect",
+        "areas",
+        "contact",
+        "role",
+        "obvious",
+        "regions",
+        "environment",
+        "factors",
+        "area",
+        "methods",
+        "analyse",
+        "interpret",
+        "create",
+        "specific",
+        "data",
+        "individuals",
+        "identify",
+        "options",
+        "available",
+        "income",
+        "assess",
+        "medical",
+        "policy",
+        "located"
       ],
       "patterns": [
         {
@@ -1029,6 +1085,24 @@
             "provision"
           ],
           "explain": "Đoạn D: \"A second branch examines healthcare provision itself\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Mapping disease patterns helps health agencies focus on prevention before outbreaks spread widely.",
+          "answer": "TRUE",
+          "explain": "Đoạn C: \"allows agencies to target prevention rather than reacting only after outbreaks spread\"."
+        },
+        {
+          "type": "mcq",
+          "q": "What does “a sharp discrepancy” (Paragraph D) refer to?",
+          "options": [
+            "A new medical vaccine",
+            "A wide gap or inequality in healthcare access",
+            "A shared national budget",
+            "A sudden fall in city traffic"
+          ],
+          "answer": 1,
+          "explain": "Đoạn D: \"a sharp discrepancy often separates wealthy districts from remote villages\" (sự chênh lệch rõ rệt)."
         }
       ]
     },
@@ -1039,7 +1113,7 @@
       "title": "Music, Brain & Emotion",
       "subtitle": "Cơ chế thần kinh khiến âm nhạc khơi gợi cảm xúc",
       "level": "C1",
-      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "sourceNote": "Từ vựng & danh sách AWL đã kiểm định 100% theo ngữ cảnh từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành & 8 câu Reading do IELTS Mỗi Ngày tự biên soạn; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
       "paragraphs": [
         "A. Music is an abstract art form devoid of explicit language, yet our bodies betray clear physical signs of emotional arousal when a favourite melody plays. Pupils dilate, heart rates climb, and brain imaging studies reveal strong neural activity linked to pleasure.",
         "B. To uncover the precise mechanism underpinning this response, scientists combined scanning methods to monitor dopamine during carefully designed experiments. They narrowed down hundreds of volunteers to small groups who brought personal playlists across every musical genre.",
@@ -1083,7 +1157,7 @@
           "word": "arousal",
           "pos": "n",
           "ipa": "/əˈraʊzl/",
-          "vi": "sự hưng phấn, kích thích cảm xúc",
+          "vi": "trạng thái kích thích cảm xúc/sinh lý",
           "boost": "heightened excitement or alertness",
           "synonyms": [
             "heightened excitement or alertness"
@@ -1348,23 +1422,23 @@
           ]
         },
         {
-          "word": "analyze",
+          "word": "analyse",
           "pos": "v",
           "ipa": "/ˈænəlaɪz/",
           "vi": "phân tích",
-          "boost": "examine thoroughly",
+          "boost": "examine thoroughly and methodically",
           "synonyms": [
-            "examine thoroughly"
+            "examine thoroughly and methodically"
           ]
         },
         {
           "word": "flirtation",
           "pos": "n",
           "ipa": "/flɜːˈteɪʃn/",
-          "vi": "sự tiếp cận thoáng qua, thử nghiệm",
-          "boost": "brief playful engagement with an idea",
+          "vi": "sự đùa giỡn, vờn đuổi thoáng qua (với kỳ vọng)",
+          "boost": "playful, brief engagement with a pattern without fully yielding to it",
           "synonyms": [
-            "brief playful engagement with an idea"
+            "playful"
           ]
         },
         {
@@ -1451,6 +1525,30 @@
             "gradually happening or revealing itself"
           ]
         }
+      ],
+      "awl": [
+        "abstract",
+        "explicit",
+        "region",
+        "research",
+        "team",
+        "emission",
+        "individuals",
+        "virtually",
+        "obtain",
+        "chemical",
+        "role",
+        "significant",
+        "predict",
+        "period",
+        "processing",
+        "adapt",
+        "release",
+        "classic",
+        "ingenious",
+        "element",
+        "source",
+        "images"
       ],
       "patterns": [
         {
@@ -1540,6 +1638,24 @@
             "anticipate"
           ],
           "explain": "Đoạn C: \"actively tries to anticipate unfolding musical patterns\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Even without spoken lyrics, music can trigger measurable physical reactions in the listener.",
+          "answer": "TRUE",
+          "explain": "Đoạn A: \"devoid of explicit language, yet our bodies betray clear physical signs of emotional arousal\"."
+        },
+        {
+          "type": "mcq",
+          "q": "In Paragraph A, “our bodies betray clear physical signs” means our bodies:",
+          "options": [
+            "Deceive researchers intentionally",
+            "Unintentionally reveal physical reactions",
+            "Block all emotional responses",
+            "Require medical treatment"
+          ],
+          "answer": 1,
+          "explain": "Đoạn A: \"betray\" trong ngữ cảnh ngôn ngữ cơ thể = vô tình để lộ ra dấu hiệu cảm xúc."
         }
       ]
     }

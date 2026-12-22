@@ -9,7 +9,7 @@
       "title": "Cork & Natural Materials",
       "subtitle": "Vật liệu tự nhiên từ vỏ cây sồi bần",
       "level": "B2",
-      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "sourceNote": "Từ vựng & danh sách AWL đã kiểm định 100% theo ngữ cảnh từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành & 8 câu Reading do IELTS Mỗi Ngày tự biên soạn; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
       "paragraphs": [
         "A. Cork, harvested from the outer bark of the Mediterranean oak, remains a remarkable natural material. It is light, buoyant, tough, and elastic, allowing compressed stoppers to return to their original shape after pressure is released. Unlike many synthetic foams, cork cells trap microscopic pockets of air that naturally insulate buildings against both heat and noise.",
         "B. Because the tree is fire-resistant, its thick outer layer shields living tissue during dry summer seasons. Oak groves flourish in poor, sandy soil where moisture and nutrients are limited, and they help prevent desertification by binding fragile topsoil. Farmers cultivate these forests sustainably without ever felling the tree itself.",
@@ -101,10 +101,11 @@
           "pos": "adj",
           "ipa": "/pəˈtɪkjələ/",
           "vi": "cụ thể; đặc biệt; kỹ tính",
-          "boost": "unique, specific",
+          "boost": "specific, distinctive, special",
           "synonyms": [
-            "unique",
-            "specific"
+            "specific",
+            "distinctive",
+            "special"
           ]
         },
         {
@@ -112,21 +113,22 @@
           "pos": "v",
           "ipa": "/ˈreplɪkeɪt/",
           "vi": "lặp lại (kết quả)",
-          "boost": "duplicate, copy",
+          "boost": "duplicate, copy, reproduce",
           "synonyms": [
             "duplicate",
-            "copy"
+            "copy",
+            "reproduce"
           ]
         },
         {
           "word": "pressure",
           "pos": "n",
           "ipa": "/ˈpreʃə(r)/",
-          "vi": "áp lực; áp suất",
-          "boost": "stress, force",
+          "vi": "áp lực vật lý, lực nén",
+          "boost": "physical force, compression",
           "synonyms": [
-            "stress",
-            "force"
+            "physical force",
+            "compression"
           ]
         },
         {
@@ -144,7 +146,7 @@
           "word": "thrive",
           "pos": "v",
           "ipa": "/θraɪv/",
-          "vi": "phát triển mạnh, thịnh vượng",
+          "vi": "phát triển mạnh, sinh trưởng tốt",
           "boost": "flourish, prosper",
           "synonyms": [
             "flourish",
@@ -209,21 +211,19 @@
           "pos": "adj",
           "ipa": "/məˈkænɪkl/",
           "vi": "thuộc cơ khí; máy móc",
-          "boost": "motorized, operated by machines",
+          "boost": "operated by machines, machine-based",
           "synonyms": [
-            "motorized",
-            "operated by machines"
+            "operated by machines",
+            "machine-based"
           ]
         },
         {
           "word": "boil",
           "pos": "v",
           "ipa": "/bɔɪl/",
-          "vi": "đun sôi; luộc",
-          "boost": "heat or wash in boiling water",
-          "synonyms": [
-            "heat or wash in boiling water"
-          ]
+          "vi": "đun sôi, luộc (để khử trùng/diệt côn trùng)",
+          "boost": "heat or immerse in boiling water (to clean or kill insects)",
+          "synonyms": []
         },
         {
           "word": "thermal",
@@ -247,9 +247,9 @@
         },
         {
           "word": "manufacture",
-          "pos": "n, v",
-          "ipa": "/ˌmænjuˈfæktʃə/",
-          "vi": "sản xuất; sự chế tạo",
+          "pos": "n",
+          "ipa": "/ˌmænjuˈfæktʃə(r)/",
+          "vi": "sự sản xuất, chế tạo",
           "boost": "production, making goods",
           "synonyms": [
             "production",
@@ -322,6 +322,27 @@
           "boost": "process by which fertile land turns into desert",
           "synonyms": []
         }
+      ],
+      "awl": [
+        "range",
+        "constant",
+        "structure",
+        "technology",
+        "release",
+        "minimum",
+        "region",
+        "requirements",
+        "decade",
+        "individual",
+        "job",
+        "teams",
+        "virtual",
+        "chemical",
+        "compound",
+        "classic",
+        "image",
+        "resource",
+        "issues"
       ],
       "patterns": [
         {
@@ -411,6 +432,24 @@
             "boiled"
           ],
           "explain": "Đoạn C: \"dried outdoors and boiled in water to clean impurities\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Synthetic bottle closures are completely immune to spoiling wine with cork taint.",
+          "answer": "TRUE",
+          "explain": "Đoạn D: \"cannot spoil drinks with mould compounds\" (nắp nhựa và kim loại không gây lỗi nấm mốc lên rượu)."
+        },
+        {
+          "type": "mcq",
+          "q": "In the passage, what does “insulate” (Paragraph A) mean in context?",
+          "options": [
+            "Heat up rapidly in summer",
+            "Prevent heat and sound from passing through",
+            "Break down into fine soil",
+            "Replace synthetic plastics"
+          ],
+          "answer": 1,
+          "explain": "Đoạn A: \"trap microscopic pockets of air that naturally insulate buildings against both heat and noise\" (cách nhiệt và cách âm)."
         }
       ]
     },
@@ -421,10 +460,10 @@
       "title": "Collecting as a Hobby",
       "subtitle": "Tâm lý học phía sau sở thích sưu tầm",
       "level": "B2",
-      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "sourceNote": "Từ vựng & danh sách AWL đã kiểm định 100% theo ngữ cảnh từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành & 8 câu Reading do IELTS Mỗi Ngày tự biên soạn; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
       "paragraphs": [
         "A. Collecting objects—from antique watches and porcelain dolls to rare fossils—remains a fascinating pastime across cultures. While outsiders sometimes view large collections as eccentric or unproductive, psychologists note that the habit reflects deep human needs for order, belonging, and personal fulfillment.",
-        "B. For some enthusiasts, the primary motive is financial profit. By studying market standards and exchanging items with knowledgeable peers, collectors attempt to buy undervalued goods and sell them later for greater revenue. Others collect primarily for social connection, gathering at clubs to trade tips and identify authentic pieces.",
+        "B. For some enthusiasts, the primary motive is financial profit. By studying market standards and exchanging items with knowledgeable peers, collectors attempt to buy undervalued goods and sell them later for greater profit. Others collect primarily for social connection, gathering at clubs to trade tips and identify authentic pieces.",
         "C. Psychological rewards are often just as powerful. Hunting for a missing piece gives purpose to routines that might otherwise feel aimless, and securing a rare find produces a quiet sense of triumph. Organizing items neatly by date, colour, or material can also offer calm control during stressful periods of life.",
         "D. Finally, collecting can express individualism and spark lifelong learning. Curators of railway timetables, wax seals, or vintage maps frequently become self-taught experts in history and design. Even if passion occasionally engrosses a collector for hours, the hobby enriches knowledge and preserves everyday culture."
       ],
@@ -445,11 +484,12 @@
           "word": "dignify",
           "pos": "v",
           "ipa": "/ˈdɪɡnɪfaɪ/",
-          "vi": "tôn vinh; làm cho có giá trị",
-          "boost": "distinguish, give honour or a formal name to",
+          "vi": "làm cho có vẻ trang trọng, tôn vinh",
+          "boost": "make something seem impressive, formal, or worthy of respect",
           "synonyms": [
-            "distinguish",
-            "give honour or a formal name to"
+            "make something seem impressive",
+            "formal",
+            "or worthy of respect"
           ]
         },
         {
@@ -476,12 +516,11 @@
           "word": "profit",
           "pos": "n",
           "ipa": "/ˈprɒfɪt/",
-          "vi": "lợi nhuận; tiền lãi",
-          "boost": "income, earnings, revenue",
+          "vi": "lợi nhuận (sau chi phí)",
+          "boost": "financial gain, net earnings",
           "synonyms": [
-            "income",
-            "earnings",
-            "revenue"
+            "financial gain",
+            "net earnings"
           ]
         },
         {
@@ -545,10 +584,19 @@
           "pos": "adj",
           "ipa": "/ˈeɪmləs/",
           "vi": "vô định; không mục đích",
-          "boost": "meaningless, lacking clear purpose",
+          "boost": "lacking clear purpose or direction",
           "synonyms": [
-            "meaningless",
-            "lacking clear purpose"
+            "lacking clear purpose or direction"
+          ]
+        },
+        {
+          "word": "celebrate",
+          "pos": "v",
+          "ipa": "/ˈselɪbreɪt/",
+          "vi": "ăn mừng, tổ chức kỷ niệm",
+          "boost": "rejoice in or mark a success with pleasure",
+          "synonyms": [
+            "rejoice in or mark a success with pleasure"
           ]
         },
         {
@@ -556,10 +604,11 @@
           "pos": "adj",
           "ipa": "/ˈempti/",
           "vi": "trống rỗng; cạn",
-          "boost": "purposeless, hollow",
+          "boost": "purposeless, hollow, unfulfilled",
           "synonyms": [
             "purposeless",
-            "hollow"
+            "hollow",
+            "unfulfilled"
           ]
         },
         {
@@ -651,7 +700,7 @@
           "word": "enlarge",
           "pos": "v",
           "ipa": "/ɪnˈlɑːdʒ/",
-          "vi": "mở rộng, phóng to",
+          "vi": "mở rộng, làm lớn thêm",
           "boost": "increase, expand, extend",
           "synonyms": [
             "increase",
@@ -661,14 +710,14 @@
         },
         {
           "word": "standard",
-          "pos": "adj, n",
+          "pos": "adj",
           "ipa": "/ˈstændəd/",
-          "vi": "tiêu chuẩn; thông thường",
-          "boost": "norm, average, typical level",
+          "vi": "phổ biến, thông thường, tiêu chuẩn",
+          "boost": "usual, normal, commonly used",
           "synonyms": [
-            "norm",
-            "average",
-            "typical level"
+            "usual",
+            "normal",
+            "commonly used"
           ]
         },
         {
@@ -717,9 +766,20 @@
           "pos": "n",
           "ipa": "/ˌɪndɪˈvɪdʒuəlɪzəm/",
           "vi": "chủ nghĩa cá nhân",
-          "boost": "belief in personal freedom and uniqueness",
+          "boost": "individuality, expressing one's own unique identity",
           "synonyms": [
-            "belief in personal freedom and uniqueness"
+            "individuality",
+            "expressing one's own unique identity"
+          ]
+        },
+        {
+          "word": "convey",
+          "pos": "v",
+          "ipa": "/kənˈveɪ/",
+          "vi": "truyền tải, thể hiện (quan điểm/niềm tin)",
+          "boost": "communicate or express an idea or belief",
+          "synonyms": [
+            "communicate or express an idea or belief"
           ]
         },
         {
@@ -727,21 +787,27 @@
           "pos": "n",
           "ipa": "/ɪɡˈzɪstəns/",
           "vi": "sự tồn tại, đời sống",
-          "boost": "reality, state of existing",
-          "synonyms": [
-            "reality",
-            "state of existing"
-          ]
+          "boost": "state of currently existing or being present",
+          "synonyms": []
+        },
+        {
+          "word": "pleasure",
+          "pos": "n",
+          "ipa": "/ˈpleʒə/",
+          "vi": "niềm vui, sự hài lòng",
+          "boost": "feeling of enjoyment and happy satisfaction",
+          "synonyms": []
         },
         {
           "word": "mildly",
           "pos": "adv",
           "ipa": "/ˈmaɪldli/",
           "vi": "nhẹ nhàng, một chút",
-          "boost": "slightly, a little",
+          "boost": "slightly, gently, to a small degree",
           "synonyms": [
             "slightly",
-            "a little"
+            "gently",
+            "to a small degree"
           ]
         },
         {
@@ -765,13 +831,13 @@
           ]
         },
         {
-          "word": "fulfillment",
+          "word": "fulfilment",
           "pos": "n",
           "ipa": "/fʊlˈfɪlmənt/",
-          "vi": "cảm giác thỏa mãn, trọn vẹn",
-          "boost": "deep satisfaction",
+          "vi": "cảm giác thỏa mãn, viên mãn",
+          "boost": "deep sense of personal satisfaction",
           "synonyms": [
-            "deep satisfaction"
+            "deep sense of personal satisfaction"
           ]
         },
         {
@@ -787,6 +853,22 @@
           ]
         }
       ],
+      "awl": [
+        "psychologists",
+        "technical",
+        "energy",
+        "similarly",
+        "contact",
+        "motive",
+        "individual",
+        "goal",
+        "potential",
+        "involve",
+        "data",
+        "practitioners",
+        "notions",
+        "factor"
+      ],
       "patterns": [
         {
           "formula": "While [group A] sometimes view [X] as [adj], [group B] note that [clause].",
@@ -798,10 +880,10 @@
         },
         {
           "formula": "By V-ing [method], [subject] attempt(s) to [action].",
-          "example": "By studying market standards and exchanging items with knowledgeable peers, collectors attempt to buy undervalued goods and sell them later for greater revenue.",
-          "vi": "Bằng cách nghiên cứu chuẩn thị trường và trao đổi vật phẩm với những người cùng am hiểu, nhà sưu tầm cố gắng mua món đồ bị định giá thấp để bán lại với doanh thu cao hơn.",
-          "note": "Nhấn mạnh phương thức hành động ở đầu câu.",
-          "blank": "By studying market standards and exchanging items with ___ peers, collectors attempt to buy undervalued goods and sell them later for greater revenue.",
+          "example": "By studying market standards and exchanging items with knowledgeable peers, collectors attempt to buy undervalued goods and sell them later for greater profit.",
+          "vi": "Bằng cách nghiên cứu chuẩn thị trường và trao đổi vật phẩm với những người cùng am hiểu, nhà sưu tầm cố gắng mua món đồ bị định giá thấp để bán lại thu lợi nhuận cao hơn.",
+          "note": "Nhấn mạnh phương thức hành động ở đầu câu (lưu ý phân biệt profit = lợi nhuận với revenue = doanh thu).",
+          "blank": "By studying market standards and exchanging items with ___ peers, collectors attempt to buy undervalued goods and sell them later for greater profit.",
           "answer": "knowledgeable"
         },
         {
@@ -875,6 +957,24 @@
             "individualism"
           ],
           "explain": "Đoạn D: \"collecting can express individualism and spark lifelong learning\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Devoting hours to collecting inevitably harms a person’s general knowledge.",
+          "answer": "FALSE",
+          "explain": "Đoạn D: \"Even if passion occasionally engrosses a collector for hours, the hobby enriches knowledge and preserves everyday culture\"."
+        },
+        {
+          "type": "mcq",
+          "q": "Which word in Paragraph C is closest in meaning to “a deep sense of achievement or victory”?",
+          "options": [
+            "routine",
+            "triumph",
+            "control",
+            "period"
+          ],
+          "answer": 1,
+          "explain": "Đoạn C: \"securing a rare find produces a quiet sense of triumph\" (cảm giác chiến thắng, hả hê)."
         }
       ]
     },
@@ -885,7 +985,7 @@
       "title": "Purpose of Higher Education & Ethics",
       "subtitle": "Mục đích của tri thức và đạo đức nghề nghiệp",
       "level": "C1",
-      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "sourceNote": "Từ vựng & danh sách AWL đã kiểm định 100% theo ngữ cảnh từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành & 8 câu Reading do IELTS Mỗi Ngày tự biên soạn; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
       "paragraphs": [
         "A. Modern universities often adopt a broad motto promising instruction in nearly every practical occupation. While expanding access to higher education helps graduates build technical expertise, philosophers warn that skill training alone cannot answer an ethical question: what ends should that knowledge serve?",
         "B. Consider a course designed to teach investigation techniques against illegal acts such as fraud or arson. The identical curriculum equips prospective investigators to gather evidence for prosecution, yet in reckless hands those same methods could enable crime. Knowledge therefore functions as a neutral tool rather than a guarantee of moral conduct.",
@@ -928,12 +1028,11 @@
           "word": "profit",
           "pos": "n",
           "ipa": "/ˈprɒfɪt/",
-          "vi": "lợi nhuận; tiền lãi",
-          "boost": "income, earnings, revenue",
+          "vi": "lợi nhuận (sau chi phí)",
+          "boost": "financial gain, net earnings",
           "synonyms": [
-            "income",
-            "earnings",
-            "revenue"
+            "financial gain",
+            "net earnings"
           ]
         },
         {
@@ -1014,7 +1113,7 @@
           "word": "cue",
           "pos": "n",
           "ipa": "/kjuː/",
-          "vi": "tín hiệu, gợi ý",
+          "vi": "tín hiệu, gợi ý định hướng",
           "boost": "signal, prompt",
           "synonyms": [
             "signal",
@@ -1095,10 +1194,23 @@
           "pos": "phr v",
           "ipa": "/saɪn ʌp/",
           "vi": "đăng ký tham gia",
-          "boost": "join, enroll",
+          "boost": "join, enrol, register",
           "synonyms": [
             "join",
-            "enroll"
+            "enrol",
+            "register"
+          ]
+        },
+        {
+          "word": "purpose",
+          "pos": "n",
+          "ipa": "/ˈpɜːpəs/",
+          "vi": "mục đích, ý định",
+          "boost": "aim, objective, intended end",
+          "synonyms": [
+            "aim",
+            "objective",
+            "intended end"
           ]
         },
         {
@@ -1106,10 +1218,10 @@
           "pos": "adj",
           "ipa": "/ɪˈreləvənt/",
           "vi": "không liên quan",
-          "boost": "unrelated, inappropriate",
+          "boost": "unrelated, not connected to the subject",
           "synonyms": [
             "unrelated",
-            "inappropriate"
+            "not connected to the subject"
           ]
         },
         {
@@ -1195,11 +1307,8 @@
           "pos": "v",
           "ipa": "/ˈdʒenrəlaɪz/",
           "vi": "khái quát hóa, nói chung chung, suy rộng ra",
-          "boost": "simplify, take a broad view",
-          "synonyms": [
-            "simplify",
-            "take a broad view"
-          ]
+          "boost": "form a broad principle or summary from specific cases",
+          "synonyms": []
         },
         {
           "word": "articulate",
@@ -1229,6 +1338,25 @@
           "boost": "crime of deceiving people for money or gain",
           "synonyms": []
         }
+      ],
+      "awl": [
+        "found",
+        "enforcement",
+        "institutions",
+        "aspect",
+        "colleague",
+        "assignment",
+        "obviously",
+        "evidence",
+        "attitudes",
+        "professional",
+        "achieve",
+        "detect",
+        "eventually",
+        "welfare",
+        "via",
+        "unprincipled",
+        "identical"
       ],
       "patterns": [
         {
@@ -1318,6 +1446,24 @@
             "trust"
           ],
           "explain": "Đoạn C: \"integrity sustains public trust\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Universities should encourage learners to state the social purpose of their chosen discipline clearly.",
+          "answer": "TRUE",
+          "explain": "Đoạn D: \"asking learners to articulate the broader purpose behind their studies\"."
+        },
+        {
+          "type": "mcq",
+          "q": "What does “codify” (Paragraph C) refer to in this academic context?",
+          "options": [
+            "Hide laws from students",
+            "Organize rules and technical standards into a formal system",
+            "Replace ethics with profit",
+            "Punish dishonest investigators"
+          ],
+          "answer": 1,
+          "explain": "Đoạn C: \"A discipline may codify strict technical standards\" (hệ thống hóa quy tắc kỹ thuật thành chuẩn mực chính thức)."
         }
       ]
     }

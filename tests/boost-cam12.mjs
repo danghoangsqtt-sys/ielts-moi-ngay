@@ -15,6 +15,7 @@ const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8
 const idx = readJson('data/boost-cam12/index.json');
 assert.equal(idx.tests.length, 4, 'Expected 4 tests in Boost CAM 12');
 const badOcr = /\b(modem|copipunity|knock-on t|indentify)\b/i;
+const badGloss = /(wash in boiling|raise or rear|nuôi nấng|payment for loss|boring, uninteresting|distinguish, give honour|unrelated, inappropriate|simplify, take a broad view)/i;
 let totalPassages = 0, totalVocab = 0, totalPatterns = 0, totalQs = 0;
 
 for (const tMeta of idx.tests) {
@@ -23,16 +24,20 @@ for (const tMeta of idx.tests) {
   for (const p of t.passages) {
     totalPassages++;
     assert.ok(p.vocab.length >= 20, `${p.id} needs >=20 vocab`);
+    assert.ok(Array.isArray(p.awl) && p.awl.length >= 10, `${p.id} needs >=10 AWL words`);
     assert.ok(p.paragraphs.length >= 3, `${p.id} needs >=3 original paragraphs`);
     assert.ok(p.patterns.length >= 4, `${p.id} needs >=4 patterns`);
-    assert.ok(p.questions.length >= 6, `${p.id} needs >=6 questions`);
+    assert.ok(p.questions.length >= 8, `${p.id} needs >=8 questions`);
     const joined = p.paragraphs.join(' ');
     assert.ok(!badOcr.test(joined), `${p.id} contains OCR typo`);
     for (const v of p.vocab) {
       assert.ok(v.word && v.vi && v.boost, `Incomplete vocab in ${p.id}: ${v.word}`);
       assert.ok(!badOcr.test(v.word) && !badOcr.test(v.boost), `OCR typo in ${p.id} vocab: ${v.word}`);
+      assert.ok(!badGloss.test(v.boost) && !badGloss.test(v.vi), `Context gloss error in ${p.id} vocab: ${v.word}`);
+      if (v.word.toLowerCase() === 'profit') assert.ok(!/revenue/i.test(v.boost), `${p.id} profit must not equate to revenue`);
       totalVocab++;
     }
+    if (p.id === 't2p3') assert.ok(p.vocab.some((v) => v.word.toLowerCase() === 'brain stem'), 't2p3 must include brain stem');
     for (const pt of p.patterns) {
       assert.ok(pt.formula && pt.example && pt.vi && pt.blank && pt.answer, `Incomplete pattern in ${p.id}`);
       totalPatterns++;
@@ -52,9 +57,9 @@ for (const tMeta of idx.tests) {
   }
 }
 assert.equal(totalPassages, 12);
-assert.ok(totalVocab >= 400);
+assert.ok(totalVocab >= 445);
 assert.equal(totalPatterns, 48);
-assert.equal(totalQs, 72);
+assert.equal(totalQs, 96);
 
 // 2. Test pure Boost helpers (highlighting & XSS safety & grading)
 const hl = highlightBoostText('Cork is a <b>remarkable</b> material that insulates buildings.', [

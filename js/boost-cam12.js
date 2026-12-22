@@ -390,7 +390,13 @@ function renderReadTab(body, rootEl, p, customText, ctx) {
       <div class="muted" style="font-size:.76rem;margin-top:10px;border-top:1px solid var(--line);padding-top:8px">
         💡 Chạm <mark class="bc-w bc-sample">từ được tô sáng</mark> để xem dịch tiếng Việt + đồng nghĩa Boost CAM; chạm từ khác để tra từ điển. Tra từ không cộng điểm.
       </div>
-      <div class="muted" style="font-size:.74rem;margin-top:4px">${esc(p.sourceNote || '')}</div>
+      ${Array.isArray(p.awl) && p.awl.length ? `<details class="toggle" style="margin-top:8px">
+        <summary>🎓 Từ học thuật AWL trong bài (${p.awl.length} từ — chạm để tra)</summary>
+        <div class="row" id="bcAwlList" style="flex-wrap:wrap;gap:6px;margin-top:8px">
+          ${p.awl.map((w) => `<span class="tag tw" data-w="${esc(w)}" style="cursor:pointer">${esc(w)}</span>`).join('')}
+        </div>
+      </details>` : ''}
+      <div class="muted" style="font-size:.74rem;margin-top:6px">${esc(p.sourceNote || '')}</div>
     </div>
     <div class="card bc-gloss-col">
       <div class="row" style="justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px">
@@ -422,6 +428,8 @@ function renderReadTab(body, rootEl, p, customText, ctx) {
   </div>`;
 
   bindPassageLookup(body.querySelector('#bcText'), p);
+  const awlBox = body.querySelector('#bcAwlList');
+  if (awlBox) bindPassageLookup(awlBox, p);
   body.querySelector('#bcReadAll').onclick = () => { haptic(6); speak(paras[0] || ''); };
   body.querySelector('#bcPasteToggle').onclick = () => { active.pasteOpen = !active.pasteOpen; viewBoostCam12(rootEl, ctx); };
   body.querySelector('#bcPasteSave')?.addEventListener('click', async () => {

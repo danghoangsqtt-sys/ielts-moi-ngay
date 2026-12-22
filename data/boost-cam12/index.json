@@ -20,7 +20,7 @@
           "level": "B2",
           "vocabCount": 30,
           "patternCount": 4,
-          "questionCount": 6
+          "questionCount": 8
         },
         {
           "id": "t1p2",
@@ -28,9 +28,9 @@
           "title": "Collecting as a Hobby",
           "subtitle": "Tâm lý học phía sau sở thích sưu tầm",
           "level": "B2",
-          "vocabCount": 33,
+          "vocabCount": 36,
           "patternCount": 4,
-          "questionCount": 6
+          "questionCount": 8
         },
         {
           "id": "t1p3",
@@ -38,9 +38,9 @@
           "title": "Purpose of Higher Education & Ethics",
           "subtitle": "Mục đích của tri thức và đạo đức nghề nghiệp",
           "level": "C1",
-          "vocabCount": 31,
+          "vocabCount": 32,
           "patternCount": 4,
-          "questionCount": 6
+          "questionCount": 8
         }
       ]
     },
@@ -57,7 +57,7 @@
           "level": "C1",
           "vocabCount": 47,
           "patternCount": 4,
-          "questionCount": 6
+          "questionCount": 8
         },
         {
           "id": "t2p2",
@@ -67,7 +67,7 @@
           "level": "B2",
           "vocabCount": 43,
           "patternCount": 4,
-          "questionCount": 6
+          "questionCount": 8
         },
         {
           "id": "t2p3",
@@ -75,9 +75,9 @@
           "title": "Cognitive Benefits of Bilingualism",
           "subtitle": "Lợi ích nhận thức và thần kinh của việc biết hai ngôn ngữ",
           "level": "C1",
-          "vocabCount": 37,
+          "vocabCount": 38,
           "patternCount": 4,
-          "questionCount": 6
+          "questionCount": 8
         }
       ]
     },
@@ -94,7 +94,7 @@
           "level": "B2",
           "vocabCount": 43,
           "patternCount": 4,
-          "questionCount": 6
+          "questionCount": 8
         },
         {
           "id": "t3p2",
@@ -104,7 +104,7 @@
           "level": "C1",
           "vocabCount": 35,
           "patternCount": 4,
-          "questionCount": 6
+          "questionCount": 8
         },
         {
           "id": "t3p3",
@@ -114,7 +114,7 @@
           "level": "C1",
           "vocabCount": 38,
           "patternCount": 4,
-          "questionCount": 6
+          "questionCount": 8
         }
       ]
     },
@@ -131,7 +131,7 @@
           "level": "B2",
           "vocabCount": 30,
           "patternCount": 4,
-          "questionCount": 6
+          "questionCount": 8
         },
         {
           "id": "t4p2",
@@ -141,7 +141,7 @@
           "level": "C1",
           "vocabCount": 38,
           "patternCount": 4,
-          "questionCount": 6
+          "questionCount": 8
         },
         {
           "id": "t4p3",
@@ -151,7 +151,7 @@
           "level": "C1",
           "vocabCount": 40,
           "patternCount": 4,
-          "questionCount": 6
+          "questionCount": 8
         }
       ]
     }
