@@ -15,10 +15,10 @@
     "docs/brainstorm/session-2026-12-15-matching-info-ladder.md",
     "docs/brainstorm/session-2026-12-15-reading-path.md"
   ],
-  "current_phase": "audit-3.22.1",
+  "current_phase": "round2-partb-3.23.0",
   "current_task": "done",
-  "status": "v3.22.1_audit_fixed",
-  "next_action": "v3.22.1 (ielts-v194) da sua xong hoc thuat + bo cuc da thiet bi + so tay/tu dien. Hoi nguoi hoc truoc khi day main.",
+  "status": "v3.23.0_part_b_verified",
+  "next_action": "Da hoan tat Part A (v3.22.2) va Part B (v3.23.0 / ielts-v196: Task 1 DOCX x2 + Boost CAM 12) va gop vao main de trien khai Vercel test dien thoai.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",
@@ -36,8 +36,8 @@
     "daily_hours",
     "exam_date"
   ],
-  "updated_at": "2026-12-17",
-  "app_version": "3.22.1",
-  "sw_version": "ielts-v194",
-  "main_commit": "d31fc4e (v3.22.0, local v3.22.1)"
+  "updated_at": "2026-12-22",
+  "app_version": "3.23.0",
+  "sw_version": "ielts-v196",
+  "main_commit": "ec827c9 (v3.22.1)"
 }

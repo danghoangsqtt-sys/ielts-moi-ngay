@@ -5,6 +5,8 @@ import { $, esc, wordsOf, toast } from './utils.js';
 import { getMeta, updateMeta } from './db.js';
 import { chartSVG } from './chart.js';
 import { qualityReportHTML, openGeminiGrader } from './write-check.js';
+import { speak } from './speech.js';
+import { saveEntryToDeck } from './dict.js';
 
 const T1 = [
   { name: 'Mở bài', goal: 'Viết lại đề bằng từ của bạn: loại biểu đồ, nội dung, nơi chốn, thời gian. Không chép nguyên câu đề.', min: 20,
@@ -57,7 +59,12 @@ export async function viewBuild(el, ctx) {
 }
 
 function list(el, ctx, b, drafts, done) {
-  const row = (x, task) => `<div class="link-row" data-wb="${esc(x.id)}" data-task="${task}"><span class="em">${x.em || '✍️'}</span><div class="grow"><div class="t">${esc(x.title)}</div><div class="muted small">${task === 'task1' ? (x.chart?.kind === 'line' ? 'Biểu đồ đường' : 'Biểu đồ cột') + ' · 4 đoạn · ≥150 từ' : '4 đoạn · ≥250 từ'}${drafts[x.id] && !done.has(x.id) ? ' · <b>đang viết dở</b>' : ''}</div></div>${done.has(x.id) ? '<span class="tag green">✓</span>' : '<span class="muted">›</span>'}</div>`;
+  const kindLabel = (x, task) => {
+    if (task !== 'task1') return '4 đoạn · ≥250 từ';
+    const k = x.chart?.kind === 'line' ? 'Biểu đồ đường' : x.chart?.kind === 'table' ? 'Bảng số liệu' : 'Biểu đồ cột';
+    return `${k} · 4 đoạn · ≥150 từ${x.vocab?.length || x.patterns?.length ? ' · kèm mẫu câu & từ vựng' : ''}`;
+  };
+  const row = (x, task) => `<div class="link-row" data-wb="${esc(x.id)}" data-task="${task}"><span class="em">${x.em || '✍️'}</span><div class="grow"><div class="t">${esc(x.title)}</div><div class="muted small">${kindLabel(x, task)}${drafts[x.id] && !done.has(x.id) ? ' · <b>đang viết dở</b>' : ''}</div></div>${done.has(x.id) ? '<span class="tag green">✓</span>' : '<span class="muted">›</span>'}</div>`;
   const t2 = Object.entries(T2).map(([k, v]) => {
     const xs = b.task2.filter((x) => x.type === k); if (!xs.length) return '';
     return `<div class="section">Task 2 · ${esc(v.label)}</div><div class="muted small" style="margin:-2px 0 6px">${esc(v.how)}</div><div class="list" style="border-top:0">${xs.map((x) => row(x, 'task2')).join('')}</div>`;
@@ -82,26 +89,41 @@ function step(el, ctx, it) {
     <div class="wbdots">${[...steps, { name: 'Nộp bài' }].map((s, i) => `<button class="wbdot ${i === cur.step ? 'on' : ''} ${i < n && wordsOf(cur.parts[i] || '').length >= s.min ? 'ok' : ''}" data-go="${i}">${i + 1}. ${esc(s.name)}</button>`).join('')}</div>`;
   if (cur.step >= n) return review(el, ctx, it, steps, head, minTotal);
   const s = steps[cur.step]; const txt = cur.parts[cur.step] || ''; const k = wordsOf(txt).length; const enough = k >= s.min;
+  const frameText = it.stepFrames?.[cur.step] || s.frame;
+  const phrasesList = it.stepPhrases?.[cur.step] || s.phrases;
+  const patHTML = it.patterns?.length ? `<details class="toggle wb-extra" style="margin-top:8px"><summary>🧩 Mẫu câu &amp; Cấu trúc ăn điểm (${it.patterns.length})</summary><div class="wb-pat-list">${it.patterns.map((p, idx) => `<div class="wb-pat"><div class="wb-pat-f">${esc(p.formula)}</div><div class="small" style="margin-top:3px">“${esc(p.example)}”</div>${p.vi ? `<div class="muted small" style="margin-top:2px">${esc(p.vi)}</div>` : ''}<div class="row" style="margin-top:5px;gap:6px"><button class="btn" data-wb-pat="${idx}" style="min-height:28px;padding:2px 9px;font-size:.78rem">Chèn khung câu</button><button class="btn" data-wb-patsay="${idx}" style="min-height:28px;padding:2px 9px;font-size:.78rem">🔊 Nghe mẫu</button></div></div>`).join('')}</div></details>` : '';
+  const vocHTML = it.vocab?.length ? `<details class="toggle wb-extra" style="margin-top:8px"><summary>📚 Từ vựng trọng tâm của đề (${it.vocab.length})</summary><div class="wb-voc-list">${it.vocab.map((v, idx) => `<div class="wb-voc"><div class="grow" style="min-width:0"><div class="row" style="gap:6px;flex-wrap:wrap"><b>${esc(v.word)}</b>${v.ipa ? `<span class="muted small">${esc(v.ipa)}</span>` : ''}${v.pos ? `<span class="tag">${esc(v.pos)}</span>` : ''}</div><div class="small" style="margin-top:2px">${esc(v.vi)}</div>${v.note ? `<div class="muted" style="font-size:.76rem;margin-top:1px">${esc(v.note)}</div>` : ''}</div><div class="row" style="gap:4px;flex:none"><button class="btn" data-wb-say="${idx}" aria-label="Nghe ${esc(v.word)}" style="min-height:30px;padding:2px 8px">🔊</button><button class="btn" data-wb-save="${idx}" style="min-height:30px;padding:2px 8px;font-size:.78rem">🔖 Lưu</button></div></div>`).join('')}</div></details>` : '';
   el.innerHTML = `${head}
   <div class="card">
     <div class="small" style="font-weight:700">Bước ${cur.step + 1}/${n} · ${esc(s.name)}</div>
     <div class="small" style="margin:4px 0 8px">${esc(s.goal)}</div>
     <div class="note small">💡 Ý cho đề này: ${esc(it.ideas[cur.step] || '')}</div>
+    ${patHTML}${vocHTML}
     <div class="small muted" style="margin:10px 0 4px">Khung câu (chạm để chèn):</div>
-    <button class="wbframe" id="wbFrame">${esc(s.frame)}</button>
+    <button class="wbframe" id="wbFrame">${esc(frameText)}</button>
     <div class="small muted" style="margin:10px 0 4px">Cụm từ hay (chạm để chèn):</div>
-    <div class="phrs">${s.phrases.map((p) => `<button class="ph" data-ph="${esc(p)}">${esc(p)}</button>`).join('')}</div>
+    <div class="phrs">${phrasesList.map((p) => `<button class="ph" data-ph="${esc(p)}">${esc(p)}</button>`).join('')}</div>
     <textarea id="wbTxt" style="font-family:var(--serif);font-size:1rem;min-height:150px;line-height:1.6;margin-top:10px" placeholder="Viết ${esc(s.name.toLowerCase())} bằng tiếng Anh…">${esc(txt)}</textarea>
     <div class="row small" style="margin-top:6px"><span id="wbCount" style="font-weight:600;color:${enough ? 'var(--green)' : 'var(--muted)'}">${k}/${s.min} từ</span><span class="grow"></span>
       <button class="btn" id="wbModel" ${enough ? '' : 'disabled'} style="min-height:30px;padding:2px 10px;font-size:.85rem">${enough ? (cur.shown[cur.step] ? 'Ẩn đoạn mẫu' : 'Xem đoạn mẫu') : `🔒 Đoạn mẫu: viết đủ ${s.min} từ`}</button></div>
-    ${cur.shown[cur.step] && enough ? `<div class="wbmodel"><div class="small muted" style="margin-bottom:4px">Đoạn mẫu (so sánh, đừng chép):</div>${esc(it.model[cur.step])}</div>` : ''}
+    ${cur.shown[cur.step] && enough ? `<div class="wbmodel"><div class="small muted" style="margin-bottom:4px">Đoạn mẫu (so sánh, đừng chép):</div>${esc(it.model[cur.step])}${cur.step === n - 1 && it.dataNote ? `<div class="muted" style="font-size:.78rem;margin-top:6px">ℹ️ ${esc(it.dataNote)}</div>` : ''}</div>` : ''}
   </div>
   <div class="row"><button class="btn grow" id="wbPrev" ${cur.step === 0 ? 'disabled' : ''}>← Bước trước</button><button class="btn primary grow" id="wbNext" ${enough ? '' : 'disabled'}>${cur.step === n - 1 ? 'Xem lại cả bài →' : 'Bước tiếp →'}</button></div>`;
   bind(el, ctx, steps);
   const ta = $('#wbTxt');
   const ins = (t) => { const a = ta.selectionStart ?? ta.value.length, z = ta.selectionEnd ?? a; const pre = ta.value.slice(0, a); const sp = pre && !/\s$/.test(pre) ? ' ' : ''; ta.value = pre + sp + t + ' ' + ta.value.slice(z); ta.focus(); const p = (pre + sp + t + ' ').length; ta.setSelectionRange(p, p); ta.dispatchEvent(new Event('input')); };
-  $('#wbFrame').onclick = () => ins(s.frame);
+  $('#wbFrame').onclick = () => ins(frameText);
   el.querySelectorAll('[data-ph]').forEach((c) => c.onclick = () => ins(c.dataset.ph));
+  el.querySelectorAll('[data-wb-pat]').forEach((b) => b.onclick = () => { const p = it.patterns?.[+b.dataset.wbPat]; if (p) ins(p.insert || p.formula); });
+  el.querySelectorAll('[data-wb-patsay]').forEach((b) => b.onclick = () => { const p = it.patterns?.[+b.dataset.wbPatsay]; if (p) speak(p.example); });
+  el.querySelectorAll('[data-wb-say]').forEach((b) => b.onclick = () => { const v = it.vocab?.[+b.dataset.wbSay]; if (v) speak(v.word); });
+  el.querySelectorAll('[data-wb-save]').forEach((b) => b.onclick = async () => {
+    const v = it.vocab?.[+b.dataset.wbSave]; if (!v) return;
+    b.disabled = true;
+    const added = await saveEntryToDeck({ word: v.word, ipa: v.ipa || '', pos: v.pos || '', meaning: v.vi, exEn: v.en || '', exVi: v.exVi || '' }, `Writing Task 1: ${it.title}`);
+    b.textContent = added ? '✓ Đã lưu' : '✓ Đã có';
+    toast(added ? `🔖 Đã lưu “${v.word}” vào kho ôn` : `“${v.word}” đã có trong kho ôn`);
+  });
   ta.oninput = () => {
     cur.parts[cur.step] = ta.value; const kk = wordsOf(ta.value).length; const ok = kk >= s.min;
     const wc = $('#wbCount'); wc.textContent = `${kk}/${s.min} từ`; wc.style.color = ok ? 'var(--green)' : 'var(--muted)';
@@ -133,7 +155,7 @@ function review(el, ctx, it, steps, head, minTotal) {
     <div class="row small" style="margin-top:6px"><span id="wbAllN" style="font-weight:600;color:${k >= minTotal ? 'var(--green)' : 'var(--muted)'}">${k}/${minTotal} từ</span><span class="grow"></span><button class="btn" id="wbQualBtn" style="min-height:30px;padding:2px 10px;font-size:.82rem">🔍 Đánh giá chất lượng</button></div>
     <div id="wbQualOut">${qualityReportHTML(text, { mode: 'essay', minWords: minTotal, task: it.task })}</div></div>
   ${cur.sent ? `<div class="callout blue"><div class="ci">✅</div><div class="grow small">Đã nộp bài <b>${k} từ</b>. Bài được lưu ở mục Viết và gửi kèm trong Báo cáo cho Claude.</div></div>
-    <details class="toggle" open><summary>📄 Bài mẫu đầy đủ (${wordsOf(it.model.join(' ')).length} từ)</summary><div class="wbmodel">${it.model.map((p) => `<p>${esc(p)}</p>`).join('')}</div></details>
+    <details class="toggle" open><summary>📄 Bài mẫu đầy đủ (${wordsOf(it.model.join(' ')).length} từ)</summary><div class="wbmodel">${it.model.map((p) => `<p>${esc(p)}</p>`).join('')}${it.dataNote ? `<p class="muted small" style="margin-top:6px">ℹ️ ${esc(it.dataNote)}</p>` : ''}</div></details>
     <div class="row" style="margin-top:10px"><button class="btn grow" id="wbGemini" style="border-color:var(--blue);color:var(--blue-tx);background:var(--blue-bg)">✨ Chấm bằng Gemini</button><button class="btn grow" id="wbCopy">Sao chép gửi Claude</button><button class="btn primary grow" id="wbBack">Đề khác</button></div>`
     : `<div class="row"><button class="btn grow" id="wbPrev">← Sửa đoạn cuối</button><button class="btn grow" id="wbGeminiPre" style="border-color:var(--blue);color:var(--blue-tx);background:var(--blue-bg)">✨ Chấm bằng Gemini</button><button class="btn primary grow" id="wbSend" ${k >= minTotal ? '' : 'disabled'}>${k >= minTotal ? `Nộp bài (${k} từ)` : `Cần thêm ${minTotal - k} từ`}</button></div>`}`;
   bind(el, ctx, steps);

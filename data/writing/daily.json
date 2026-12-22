@@ -270,6 +270,60 @@
         "Body 2 (Positive or Negative): Cân bằng 2 mặt (kỹ năng số & tiếp cận tri thức vs ít vận động) rồi khẳng định rõ xu hướng tích cực nếu quản lý tốt thời gian.",
         "Conclusion: Tóm tắt ngắn gọn cả 2 vế câu hỏi."
       ]
+    },
+    {
+      "day": 15,
+      "stage": "Chặng 4 · Luyện chuyên sâu Task 1 (Band 6.5–7.5)",
+      "level": "Band 6.5–7.5",
+      "task": "Task 1 Full",
+      "type": "Bar Chart · Static (So sánh 2 quốc gia)",
+      "title": "Chi tiêu hàng tiêu dùng tại Pháp và Anh (2010)",
+      "prompt": "The chart below shows the expenditure of two countries on consumer goods in 2010. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "minWords": 150,
+      "table": {
+        "headers": ["Mặt hàng", "France (£)", "UK (£)", "Quốc gia cao hơn"],
+        "rows": [
+          ["Cars", "400,000", "460,000", "UK (+60k)"],
+          ["Computers", "375,000", "350,000", "France (+25k)"],
+          ["Books", "300,000", "410,000", "UK (+110k)"],
+          ["Perfume", "200,000", "190,000", "France (+10k)"],
+          ["Cameras", "150,000", "360,000", "UK (+210k)"]
+        ]
+      },
+      "keywords": ["delineates", "expenditure", "allocated", "divergence", "outspent", "surpassing", "minimal", "respectively"],
+      "outline": [
+        "Intro: Paraphrase đề (The bar chart delineates the expenditure on five consumer goods in France and the UK in 2010, measured in pounds sterling).",
+        "Overview: UK chi cao hơn tổng thể; cả hai chi nhiều nhất cho Cars; ít nhất là Perfume (UK ~£190k) và Cameras (France £150k); chênh lệch lớn nhất ở Cameras.",
+        "Body 1 (Nhóm UK cao hơn): Cars (~£460k vs £400k), Books (~£410k vs £300k), Cameras (~£360k, hơn gấp đôi £150k của Pháp).",
+        "Body 2 (Nhóm Pháp cao hơn): Computers (~£375k vs £350k), Perfume (£200k vs xấp xỉ £190k ở UK)."
+      ]
+    },
+    {
+      "day": 16,
+      "stage": "Chặng 4 · Luyện chuyên sâu Task 1 (Band 6.5–7.5)",
+      "level": "Band 6.5–7.5",
+      "task": "Task 1 Full",
+      "type": "Table · Static (So sánh 5 quốc gia)",
+      "title": "Chi tiêu cho y tế tại 5 quốc gia (2002)",
+      "prompt": "The table below shows information about spending on health in five different countries in 2002. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "minWords": 150,
+      "table": {
+        "headers": ["Quốc gia", "Total (% GDP)", "Public spending", "Private spending"],
+        "rows": [
+          ["Japan", "7.2%", "5.8%", "1.4%"],
+          ["Italy", "7.7%", "5.3%", "2.4%"],
+          ["Germany", "9.3%", "7.0%", "2.3%"],
+          ["France", "11.4%", "8.6%", "2.8%"],
+          ["USA", "8.6%", "6.0%", "2.6%"]
+        ]
+      },
+      "keywords": ["allocated", "emerged as", "outweighed", "bolstered", "disparity", "in stark contrast", "a mere", "respectively"],
+      "outline": [
+        "Intro: Paraphrase đề (The provided table compares the percentage of GDP allocated to health spending across five nations in 2002, split into total, public, and private contributions).",
+        "Overview: France chi tổng cao nhất (11.4%); xu hướng chung là chi công (public) vượt trội so với chi tư (private); Japan chi tư thấp nhất.",
+        "Body 1 (Total & Public): France dẫn đầu (11.4% / 8.6%), kế tiếp Germany (9.3% / 7.0%), USA (8.6% / 6.0%), Italy (7.7% / 5.3%), Japan (7.2% / 5.8%) — nêu khoảng cách 3.3% giữa France và Italy ở mục public.",
+        "Body 2 (Private): France & USA dẫn đầu (2.8% và 2.6%), Japan thấp nhất (1.4% — đúng bằng một nửa France), Italy & Germany gần ngang nhau (2.4% và 2.3%)."
+      ]
     }
   ]
 }

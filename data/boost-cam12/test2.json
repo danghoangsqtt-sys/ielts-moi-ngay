@@ -1,0 +1,1709 @@
+{
+  "test": 2,
+  "title": "Test 2",
+  "passages": [
+    {
+      "id": "t2p1",
+      "test": 2,
+      "num": 1,
+      "title": "Agricultural Risks in Developing Economies",
+      "subtitle": "Rủi ro nông nghiệp tại các nước đang phát triển",
+      "level": "C1",
+      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "paragraphs": [
+        "A. Food production is fundamentally different from other industries because it is both a daily human necessity and heavily dependent on nature. Across developing regions, smallholder farmers remain acutely vulnerable to adverse weather, poor soil, and sudden price volatility in global commodity markets.",
+        "B. Weak rural infrastructure compounds this inability to achieve steady incomes. Without reliable roads, modern storage facilities, or fair financial systems, crops spoil before reaching buyers. Analysts argue that targeted state intervention—such as funding irrigation and transparent procurement schemes—can significantly mitigate losses.",
+        "C. Financial subsidies alone rarely solve underlying poverty unless they reach the growers who need them most. Some policy experts therefore call for stronger social safety nets combined with crop diversification so that farming households become more resilient to extreme climate events.",
+        "D. Community-led solutions are also gaining support. By forming co-operatives, small producers strengthen their bargaining power, synchronise harvest deliveries, and reduce reliance on intermediaries who dictate prices. Direct subscription schemes between urban consumers and rural farms further stabilize distribution."
+      ],
+      "vocab": [
+        {
+          "word": "synthesis",
+          "pos": "n",
+          "ipa": "/ˈsɪnθəsɪs/",
+          "vi": "sự tổng hợp; quá trình hợp nhất",
+          "boost": "mixture, combination of ideas",
+          "synonyms": [
+            "mixture",
+            "combination of ideas"
+          ]
+        },
+        {
+          "word": "distinguish",
+          "pos": "v",
+          "ipa": "/dɪˈstɪŋɡwɪʃ/",
+          "vi": "phân biệt; nhận ra",
+          "boost": "differentiate, tell apart",
+          "synonyms": [
+            "differentiate",
+            "tell apart"
+          ]
+        },
+        {
+          "word": "dependent",
+          "pos": "adj, n",
+          "ipa": "/dɪˈpendənt/",
+          "vi": "phụ thuộc; người phụ thuộc",
+          "boost": "reliant",
+          "synonyms": [
+            "reliant"
+          ]
+        },
+        {
+          "word": "vulnerable",
+          "pos": "adj",
+          "ipa": "/ˈvʌlnərəbl/",
+          "vi": "dễ bị tổn thương, dễ chịu tác động xấu",
+          "boost": "easily harmed, exposed to risk",
+          "synonyms": [
+            "easily harmed",
+            "exposed to risk"
+          ]
+        },
+        {
+          "word": "entrench",
+          "pos": "v",
+          "ipa": "/ɪnˈtrentʃ/",
+          "vi": "ăn sâu, bám rễ vững chắc",
+          "boost": "establish firmly, embed deeply",
+          "synonyms": [
+            "establish firmly",
+            "embed deeply"
+          ]
+        },
+        {
+          "word": "volatility",
+          "pos": "n",
+          "ipa": "/ˌvɒləˈtɪləti/",
+          "vi": "sự biến động khó lường",
+          "boost": "unpredictability, instability",
+          "synonyms": [
+            "unpredictability",
+            "instability"
+          ]
+        },
+        {
+          "word": "adverse",
+          "pos": "adj",
+          "ipa": "/ˈædvɜːs/",
+          "vi": "bất lợi; có hại",
+          "boost": "unfavorable, harsh, bad",
+          "synonyms": [
+            "unfavorable",
+            "harsh",
+            "bad"
+          ]
+        },
+        {
+          "word": "infrastructure",
+          "pos": "n",
+          "ipa": "/ˈɪnfrəstrʌktʃə/",
+          "vi": "cơ sở hạ tầng",
+          "boost": "basic systems such as roads, railways, and power",
+          "synonyms": [
+            "basic systems such as roads",
+            "railways",
+            "and power"
+          ]
+        },
+        {
+          "word": "prevalent",
+          "pos": "adj",
+          "ipa": "/ˈprevələnt/",
+          "vi": "phổ biến, thịnh hành",
+          "boost": "common, widespread",
+          "synonyms": [
+            "common",
+            "widespread"
+          ]
+        },
+        {
+          "word": "participant",
+          "pos": "n",
+          "ipa": "/pɑːˈtɪsɪpənt/",
+          "vi": "người tham gia",
+          "boost": "member, contributor",
+          "synonyms": [
+            "member",
+            "contributor"
+          ]
+        },
+        {
+          "word": "address",
+          "pos": "n, v",
+          "ipa": "/əˈdres/",
+          "vi": "địa chỉ; đề địa chỉ",
+          "boost": "tackle, deal with",
+          "synonyms": [
+            "tackle",
+            "deal with"
+          ]
+        },
+        {
+          "word": "inability",
+          "pos": "n",
+          "ipa": "/ˌɪnəˈbɪləti/",
+          "vi": "sự không có khả năng",
+          "boost": "failure, lack of ability",
+          "synonyms": [
+            "failure",
+            "lack of ability"
+          ]
+        },
+        {
+          "word": "identify",
+          "pos": "v",
+          "ipa": "/aɪˈdentɪfaɪ/",
+          "vi": "nhận diện; xác định; đồng cảm",
+          "boost": "detect, discover, recognize",
+          "synonyms": [
+            "detect",
+            "discover",
+            "recognize"
+          ]
+        },
+        {
+          "word": "unsupportive",
+          "pos": "adj",
+          "ipa": "/ˌʌnsəˈpɔːtɪv/",
+          "vi": "không ủng hộ, thiếu hỗ trợ",
+          "boost": "uncooperative, unhelpful",
+          "synonyms": [
+            "uncooperative",
+            "unhelpful"
+          ]
+        },
+        {
+          "word": "mitigate",
+          "pos": "v",
+          "ipa": "/ˈmɪtɪɡeɪt/",
+          "vi": "giảm nhẹ, hạn chế",
+          "boost": "lessen, reduce, alleviate",
+          "synonyms": [
+            "lessen",
+            "reduce",
+            "alleviate"
+          ]
+        },
+        {
+          "word": "intervention",
+          "pos": "n",
+          "ipa": "/ˌɪntəˈvenʃn/",
+          "vi": "sự can thiệp (của nhà nước)",
+          "boost": "involvement, action taken to improve a situation",
+          "synonyms": [
+            "involvement",
+            "action taken to improve a situation"
+          ]
+        },
+        {
+          "word": "fund",
+          "pos": "n, v",
+          "ipa": "/fʌnd/",
+          "vi": "quỹ; tài trợ",
+          "boost": "sponsor, subsidise, financially back",
+          "synonyms": [
+            "sponsor",
+            "subsidise",
+            "financially back"
+          ]
+        },
+        {
+          "word": "significantly",
+          "pos": "adv",
+          "ipa": "/sɪɡˈnɪfɪkəntli/",
+          "vi": "đáng kể; một cách có ý nghĩa",
+          "boost": "greatly, noticeably, substantially",
+          "synonyms": [
+            "greatly",
+            "noticeably",
+            "substantially"
+          ]
+        },
+        {
+          "word": "storage",
+          "pos": "n",
+          "ipa": "/ˈstɔːrɪdʒ/",
+          "vi": "sự lưu trữ; kho chứa",
+          "boost": "process of keeping goods safely for later use",
+          "synonyms": []
+        },
+        {
+          "word": "facilities",
+          "pos": "n",
+          "ipa": "/fəˈsɪlətiz/",
+          "vi": "cơ sở vật chất; tiện nghi",
+          "boost": "rooms, equipment, or services for a purpose",
+          "synonyms": [
+            "rooms",
+            "equipment",
+            "or services for a purpose"
+          ]
+        },
+        {
+          "word": "senior",
+          "pos": "adj, n",
+          "ipa": "/ˈsiːniə/",
+          "vi": "cấp cao; lớn tuổi hơn; người cao tuổi",
+          "boost": "higher-ranking, experienced",
+          "synonyms": [
+            "higher-ranking",
+            "experienced"
+          ]
+        },
+        {
+          "word": "procurement",
+          "pos": "n",
+          "ipa": "/prəˈkjʊəmənt/",
+          "vi": "sự thu mua, mua sắm (công/tổ chức)",
+          "boost": "act of purchasing supplies or equipment for an organization",
+          "synonyms": []
+        },
+        {
+          "word": "alleviate",
+          "pos": "v",
+          "ipa": "/əˈliːvieɪt/",
+          "vi": "làm dịu bớt; giảm nhẹ",
+          "boost": "lessen, ease, relieve",
+          "synonyms": [
+            "lessen",
+            "ease",
+            "relieve"
+          ]
+        },
+        {
+          "word": "poverty",
+          "pos": "n",
+          "ipa": "/ˈpɒvəti/",
+          "vi": "sự nghèo đói",
+          "boost": "condition of being poor",
+          "synonyms": [
+            "condition of being poor"
+          ]
+        },
+        {
+          "word": "subsidy",
+          "pos": "n",
+          "ipa": "/ˈsʌbsədi/",
+          "vi": "khoản trợ cấp; tiền tài trợ",
+          "boost": "financial support, grant, state aid",
+          "synonyms": [
+            "financial support",
+            "grant",
+            "state aid"
+          ]
+        },
+        {
+          "word": "compensate",
+          "pos": "v",
+          "ipa": "/ˈkɒmpenseɪt/",
+          "vi": "bồi thường; bù đắp",
+          "boost": "pay back, make up for a loss",
+          "synonyms": [
+            "pay back",
+            "make up for a loss"
+          ]
+        },
+        {
+          "word": "scheme",
+          "pos": "n",
+          "ipa": "/skiːm/",
+          "vi": "kế hoạch; chương trình",
+          "boost": "official plan or programme",
+          "synonyms": [
+            "official plan or programme"
+          ]
+        },
+        {
+          "word": "adoption",
+          "pos": "n",
+          "ipa": "/əˈdɒpʃən/",
+          "vi": "sự nhận nuôi; sự áp dụng",
+          "boost": "act of starting to use a method or plan",
+          "synonyms": [
+            "act of starting to use a method or plan"
+          ]
+        },
+        {
+          "word": "excessively",
+          "pos": "adv",
+          "ipa": "/ɪkˈsesɪvli/",
+          "vi": "quá mức",
+          "boost": "extremely, overly, too much",
+          "synonyms": [
+            "extremely",
+            "overly",
+            "too much"
+          ]
+        },
+        {
+          "word": "transparency",
+          "pos": "n",
+          "ipa": "/trænsˈpærənsi/",
+          "vi": "tính minh bạch",
+          "boost": "clearness, openness",
+          "synonyms": [
+            "clearness",
+            "openness"
+          ]
+        },
+        {
+          "word": "adequate",
+          "pos": "adj",
+          "ipa": "/ˈædɪkwət/",
+          "vi": "đầy đủ; đủ tốt",
+          "boost": "sufficient, enough",
+          "synonyms": [
+            "sufficient",
+            "enough"
+          ]
+        },
+        {
+          "word": "consequence",
+          "pos": "n",
+          "ipa": "/ˈkɒnsɪkwəns/",
+          "vi": "hậu quả; kết quả",
+          "boost": "outcome, result, effect",
+          "synonyms": [
+            "outcome",
+            "result",
+            "effect"
+          ]
+        },
+        {
+          "word": "magnitude",
+          "pos": "n",
+          "ipa": "/ˈmæɡnɪtjuːd/",
+          "vi": "quy mô, mức độ lớn",
+          "boost": "scale, size, severity",
+          "synonyms": [
+            "scale",
+            "size",
+            "severity"
+          ]
+        },
+        {
+          "word": "frequency",
+          "pos": "n",
+          "ipa": "/ˈfriːkwənsi/",
+          "vi": "tần suất; tần số",
+          "boost": "rate, regularity, occurrence",
+          "synonyms": [
+            "rate",
+            "regularity",
+            "occurrence"
+          ]
+        },
+        {
+          "word": "solution",
+          "pos": "n",
+          "ipa": "/səˈluːʃn/",
+          "vi": "giải pháp; dung dịch",
+          "boost": "answer, resolution, remedy",
+          "synonyms": [
+            "answer",
+            "resolution",
+            "remedy"
+          ]
+        },
+        {
+          "word": "resilient",
+          "pos": "adj",
+          "ipa": "/rɪˈzɪliənt/",
+          "vi": "có khả năng phục hồi, kiên cường",
+          "boost": "strong, able to recover quickly",
+          "synonyms": [
+            "strong",
+            "able to recover quickly"
+          ]
+        },
+        {
+          "word": "executive",
+          "pos": "adj, n",
+          "ipa": "/ɪɡˈzekjətɪv/",
+          "vi": "thuộc điều hành; giám đốc điều hành; ban lãnh đạo",
+          "boost": "senior manager, decision-maker",
+          "synonyms": [
+            "senior manager",
+            "decision-maker"
+          ]
+        },
+        {
+          "word": "peasant",
+          "pos": "n",
+          "ipa": "/ˈpeznt/",
+          "vi": "nông dân (nghèo); tiểu nông",
+          "boost": "small-scale or poor rural farmer",
+          "synonyms": [
+            "small-scale or poor rural farmer"
+          ]
+        },
+        {
+          "word": "diversify",
+          "pos": "v",
+          "ipa": "/daɪˈvɜːsɪfaɪ/",
+          "vi": "đa dạng hóa",
+          "boost": "expand range, vary",
+          "synonyms": [
+            "expand range",
+            "vary"
+          ]
+        },
+        {
+          "word": "strategy",
+          "pos": "n",
+          "ipa": "/ˈstrætədʒi/",
+          "vi": "chiến lược",
+          "boost": "plan, approach",
+          "synonyms": [
+            "plan",
+            "approach"
+          ]
+        },
+        {
+          "word": "enhance",
+          "pos": "v",
+          "ipa": "/ɪnˈhɑːns/",
+          "vi": "nâng cao; cải thiện; tăng cường",
+          "boost": "improve, boost",
+          "synonyms": [
+            "improve",
+            "boost"
+          ]
+        },
+        {
+          "word": "synchronise",
+          "pos": "v",
+          "ipa": "/ˈsɪŋkrənaɪz/",
+          "vi": "đồng bộ hóa",
+          "boost": "coordinate to happen at the same time",
+          "synonyms": [
+            "coordinate to happen at the same time"
+          ]
+        },
+        {
+          "word": "bargaining",
+          "pos": "n, v",
+          "ipa": "/ˈbɑːɡɪn/",
+          "vi": "món hời; mặc cả",
+          "boost": "negotiating, dealing",
+          "synonyms": [
+            "negotiating",
+            "dealing"
+          ]
+        },
+        {
+          "word": "dictate",
+          "pos": "v",
+          "ipa": "/dɪkˈteɪt/",
+          "vi": "áp đặt, chi phối",
+          "boost": "control or impose strongly",
+          "synonyms": [
+            "control or impose strongly"
+          ]
+        },
+        {
+          "word": "subscription",
+          "pos": "n",
+          "ipa": "/səbˈskrɪpʃn/",
+          "vi": "sự đăng ký mua/đóng phí định kỳ",
+          "boost": "regular payment for ongoing service or supply",
+          "synonyms": []
+        },
+        {
+          "word": "distribution",
+          "pos": "n",
+          "ipa": "/ˌdɪstrɪˈbjuːʃn/",
+          "vi": "sự phân phối; sự phân bố",
+          "boost": "allocation, spreading, delivery",
+          "synonyms": [
+            "allocation",
+            "spreading",
+            "delivery"
+          ]
+        },
+        {
+          "word": "consume",
+          "pos": "v",
+          "ipa": "/kənˈsjuːm/",
+          "vi": "tiêu thụ; ăn uống",
+          "boost": "eat, use up",
+          "synonyms": [
+            "eat",
+            "use up"
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "formula": "[Subject] is fundamentally different from [other] because it is both [A] and [B].",
+          "example": "Food production is fundamentally different from other industries because it is both a daily human necessity and heavily dependent on nature.",
+          "vi": "Sản xuất lương thực khác biệt căn bản so với các ngành khác vì nó vừa là nhu cầu thiết yếu hằng ngày của con người vừa phụ thuộc nặng nề vào tự nhiên.",
+          "note": "Mở bài định nghĩa rõ hai đặc trưng cốt lõi bằng “both... and...”.",
+          "blank": "Food production is fundamentally different from other industries because it is both a daily human necessity and heavily ___ on nature.",
+          "answer": "dependent"
+        },
+        {
+          "formula": "Analysts argue that [targeted action] can significantly mitigate [problem].",
+          "example": "Analysts argue that targeted state intervention—such as funding irrigation and transparent procurement schemes—can significantly mitigate losses.",
+          "vi": "Các nhà phân tích lập luận rằng sự can thiệp có mục tiêu của nhà nước—như tài trợ tưới tiêu và các chương trình thu mua minh bạch—có thể giảm đáng kể tổn thất.",
+          "note": "Dùng dấu gạch ngang dài để chèn ví dụ gọn gàng trong Writing Task 2.",
+          "blank": "Analysts argue that targeted state intervention can significantly ___ losses.",
+          "answer": "mitigate"
+        },
+        {
+          "formula": "[Measure] rarely solve(s) [problem] unless [condition].",
+          "example": "Financial subsidies alone rarely solve underlying poverty unless they reach the growers who need them most.",
+          "vi": "Riêng trợ cấp tài chính hiếm khi giải quyết được tình trạng nghèo khó tiềm ẩn trừ khi chúng đến đúng những người trồng trọt cần nhất.",
+          "note": "Câu điều kiện với “unless” nâng độ chính xác lập luận.",
+          "blank": "Financial ___ alone rarely solve underlying poverty unless they reach the growers who need them most.",
+          "answer": "subsidies"
+        },
+        {
+          "formula": "By V-ing [strategy], [group] strengthen [A], [B], and reduce [C].",
+          "example": "By forming co-operatives, small producers strengthen their bargaining power, synchronise harvest deliveries, and reduce reliance on intermediaries who dictate prices.",
+          "vi": "Bằng cách thành lập hợp tác xã, nông hộ nhỏ củng cố vị thế thương lượng, đồng bộ lịch giao hàng mùa vụ và giảm phụ thuộc vào trung gian áp đặt giá.",
+          "note": "Bộ ba động từ song song giúp câu có nhịp điệu mạnh và học thuật.",
+          "blank": "By forming co-operatives, small producers strengthen their ___ power, synchronise harvest deliveries, and reduce reliance on intermediaries.",
+          "answer": "bargaining"
+        }
+      ],
+      "questions": [
+        {
+          "type": "tfng",
+          "q": "Crops can spoil before sale when storage facilities and roads are inadequate.",
+          "answer": "TRUE",
+          "explain": "Đoạn B: \"Without reliable roads, modern storage facilities... crops spoil before reaching buyers\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Direct subscription schemes between cities and farms are banned in developing countries.",
+          "answer": "NOT GIVEN",
+          "explain": "Bài không đề cập việc cấm mô hình đăng ký trực tiếp; đoạn D chỉ nói nó giúp ổn định phân phối."
+        },
+        {
+          "type": "mcq",
+          "q": "What helps farming households handle extreme weather better?",
+          "options": [
+            "Eliminating all state roads",
+            "Crop diversification alongside social safety nets",
+            "Relying solely on intermediaries",
+            "Exporting all stored grain immediately"
+          ],
+          "answer": 1,
+          "explain": "Đoạn C: \"stronger social safety nets combined with crop diversification so that farming households become more resilient\"."
+        },
+        {
+          "type": "mcq",
+          "q": "How do co-operatives benefit smallholder farmers?",
+          "options": [
+            "They increase their bargaining power",
+            "They replace urban supermarkets completely",
+            "They stop climate change directly",
+            "They remove the need for water"
+          ],
+          "answer": 0,
+          "explain": "Đoạn D: \"small producers strengthen their bargaining power\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Smallholder farmers are exposed to sudden price ___ in global markets.",
+          "answer": "volatility",
+          "accept": [
+            "volatility"
+          ],
+          "explain": "Đoạn A: \"sudden price volatility in global commodity markets\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Direct consumer schemes help stabilize food ___.",
+          "answer": "distribution",
+          "accept": [
+            "distribution"
+          ],
+          "explain": "Đoạn D: \"further stabilize distribution\"."
+        }
+      ]
+    },
+    {
+      "id": "t2p2",
+      "test": 2,
+      "num": 2,
+      "title": "Discovering Ancient Cities",
+      "subtitle": "Hành trình thám hiểm và khảo cổ di sản cổ đại",
+      "level": "B2",
+      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "paragraphs": [
+        "A. Throughout the early twentieth century, explorers dreamed of locating lost settlements hidden across remote mountain ranges. Setting off from a high plateau, one expedition descended through a steep canyon after days of dull, damp weather, guided only by local rumours and earlier travel notes.",
+        "B. The ascent up the forested ridge demanded substantial effort, yet the moment the ruins appeared, visitors stood spellbound. Terraced stonework, ceremonial plazas, and a stone mausoleum revealed the monumental craftsmanship of an ancient civilization built at high elevation.",
+        "C. With hindsight, historians recognize that initial claims about a site often reflect excitement as much as firm evidence. Field journals may show careful measurements of each dimension, while later articles exaggerate a discovery to capture public imagination and secure research funding.",
+        "D. Today, archaeologists still puzzle over why thriving centres were abandoned before foreign conquest reached them. Studying environmental shifts, dynastic politics, and architectural clues helps scholars distinguish verified history from romantic myth."
+      ],
+      "vocab": [
+        {
+          "word": "ruin",
+          "pos": "n, v",
+          "ipa": "/ˈruːɪn/",
+          "vi": "tàn tích; làm hỏng, phá hủy",
+          "boost": "damage, destroy, devastated remains",
+          "synonyms": [
+            "damage",
+            "destroy",
+            "devastated remains"
+          ]
+        },
+        {
+          "word": "civilization",
+          "pos": "n",
+          "ipa": "/ˌsɪvəlaɪˈzeɪʃn/",
+          "vi": "nền văn minh",
+          "boost": "advanced human society and culture",
+          "synonyms": [
+            "advanced human society and culture"
+          ]
+        },
+        {
+          "word": "exploration",
+          "pos": "n",
+          "ipa": "/ˌekspləˈreɪʃn/",
+          "vi": "sự khám phá, sự thăm dò",
+          "boost": "discovery, journey into unfamiliar territory",
+          "synonyms": [
+            "discovery",
+            "journey into unfamiliar territory"
+          ]
+        },
+        {
+          "word": "remote",
+          "pos": "adj",
+          "ipa": "/rɪˈməʊt/",
+          "vi": "xa xôi, hẻo lánh; từ xa",
+          "boost": "far-off, distant, isolated",
+          "synonyms": [
+            "far-off",
+            "distant",
+            "isolated"
+          ]
+        },
+        {
+          "word": "empire",
+          "pos": "n",
+          "ipa": "/ˈempaɪə/",
+          "vi": "đế quốc; đế chế",
+          "boost": "group of lands ruled by one power",
+          "synonyms": [
+            "group of lands ruled by one power"
+          ]
+        },
+        {
+          "word": "plateau",
+          "pos": "n",
+          "ipa": "/ˈplætəʊ/",
+          "vi": "cao nguyên, vùng đất cao bằng phẳng",
+          "boost": "large flat area of high land",
+          "synonyms": [
+            "large flat area of high land"
+          ]
+        },
+        {
+          "word": "elevation",
+          "pos": "n",
+          "ipa": "/ˌelɪˈveɪʃən/",
+          "vi": "độ cao; sự thăng tiến; sự nâng tầm",
+          "boost": "height, altitude above sea level",
+          "synonyms": [
+            "height",
+            "altitude above sea level"
+          ]
+        },
+        {
+          "word": "descend",
+          "pos": "v",
+          "ipa": "/dɪˈsend/",
+          "vi": "đi xuống; hạ xuống; có nguồn gốc từ",
+          "boost": "go down, move downward",
+          "synonyms": [
+            "go down",
+            "move downward"
+          ]
+        },
+        {
+          "word": "canyon",
+          "pos": "n",
+          "ipa": "/ˈkænjən/",
+          "vi": "hẻm núi sâu",
+          "boost": "deep valley with steep rocky sides",
+          "synonyms": [
+            "deep valley with steep rocky sides"
+          ]
+        },
+        {
+          "word": "set off",
+          "pos": "phr v",
+          "ipa": "/set ɒf/",
+          "vi": "khởi hành",
+          "boost": "start a journey, depart",
+          "synonyms": [
+            "start a journey",
+            "depart"
+          ]
+        },
+        {
+          "word": "precede",
+          "pos": "v",
+          "ipa": "/prɪˈsiːd/",
+          "vi": "đi trước, xảy ra trước",
+          "boost": "come or go before someone else",
+          "synonyms": [
+            "come or go before someone else"
+          ]
+        },
+        {
+          "word": "bring up",
+          "pos": "phr v",
+          "ipa": "/brɪŋ ʌp/",
+          "vi": "nuôi nấng; mang lên",
+          "boost": "carry upward; raise or rear",
+          "synonyms": [
+            "carry upward",
+            "raise or rear"
+          ]
+        },
+        {
+          "word": "substantial",
+          "pos": "adj",
+          "ipa": "/səbˈstænʃl/",
+          "vi": "đáng kể; lớn",
+          "boost": "significant, considerable, large",
+          "synonyms": [
+            "significant",
+            "considerable",
+            "large"
+          ]
+        },
+        {
+          "word": "trek",
+          "pos": "n",
+          "ipa": "/trek/",
+          "vi": "chuyến đi bộ đường dài",
+          "boost": "long demanding hike or walk",
+          "synonyms": [
+            "long demanding hike or walk"
+          ]
+        },
+        {
+          "word": "companion",
+          "pos": "n",
+          "ipa": "/kəmˈpænjən/",
+          "vi": "bạn đồng hành",
+          "boost": "fellow traveller, friend",
+          "synonyms": [
+            "fellow traveller",
+            "friend"
+          ]
+        },
+        {
+          "word": "accompany",
+          "pos": "v",
+          "ipa": "/əˈkʌmpəni/",
+          "vi": "đi cùng; đệm nhạc",
+          "boost": "go with, travel together",
+          "synonyms": [
+            "go with",
+            "travel together"
+          ]
+        },
+        {
+          "word": "dull",
+          "pos": "adj",
+          "ipa": "/dʌl/",
+          "vi": "buồn tẻ; âm u; cùn",
+          "boost": "gloomy, boring, uninteresting",
+          "synonyms": [
+            "gloomy",
+            "boring",
+            "uninteresting"
+          ]
+        },
+        {
+          "word": "damp",
+          "pos": "adj",
+          "ipa": "/dæmp/",
+          "vi": "ẩm; ẩm ướt",
+          "boost": "moist, slightly wet",
+          "synonyms": [
+            "moist",
+            "slightly wet"
+          ]
+        },
+        {
+          "word": "ascent",
+          "pos": "n",
+          "ipa": "/əˈsent/",
+          "vi": "chặng leo lên, sự đi lên",
+          "boost": "climb, upward journey",
+          "synonyms": [
+            "climb",
+            "upward journey"
+          ]
+        },
+        {
+          "word": "vivid",
+          "pos": "adj",
+          "ipa": "/ˈvɪvɪd/",
+          "vi": "sống động; rực rỡ",
+          "boost": "clear, lifelike, striking",
+          "synonyms": [
+            "clear",
+            "lifelike",
+            "striking"
+          ]
+        },
+        {
+          "word": "pursuit",
+          "pos": "n",
+          "ipa": "/pəˈsjuːt/",
+          "vi": "sự theo đuổi; hoạt động giải trí",
+          "boost": "chase, hunt, quest",
+          "synonyms": [
+            "chase",
+            "hunt",
+            "quest"
+          ]
+        },
+        {
+          "word": "prey",
+          "pos": "n",
+          "ipa": "/preɪ/",
+          "vi": "con mồi",
+          "boost": "animal hunted and eaten by another",
+          "synonyms": [
+            "animal hunted and eaten by another"
+          ]
+        },
+        {
+          "word": "mounting",
+          "pos": "n, v",
+          "ipa": "/maʊnt/",
+          "vi": "ngọn núi; leo lên; gắn lên; gia tăng",
+          "boost": "gradually increasing",
+          "synonyms": [
+            "gradually increasing"
+          ]
+        },
+        {
+          "word": "come across",
+          "pos": "phr v",
+          "ipa": "/kʌm əˈkrɒs/",
+          "vi": "tình cờ bắt gặp, tìm thấy",
+          "boost": "find by chance, encounter",
+          "synonyms": [
+            "find by chance",
+            "encounter"
+          ]
+        },
+        {
+          "word": "mausoleum",
+          "pos": "n",
+          "ipa": "/ˌmɔːsəˈliːəm/",
+          "vi": "lăng mộ",
+          "boost": "large stone tomb for important people",
+          "synonyms": [
+            "large stone tomb for important people"
+          ]
+        },
+        {
+          "word": "monumental",
+          "pos": "adj",
+          "ipa": "/ˌmɒnjuˈmentl/",
+          "vi": "đồ sộ, mang tính lịch sử",
+          "boost": "grand, historic, massive",
+          "synonyms": [
+            "grand",
+            "historic",
+            "massive"
+          ]
+        },
+        {
+          "word": "spellbound",
+          "pos": "adj",
+          "ipa": "/ˈspelbaʊnd/",
+          "vi": "bị mê hoặc, say mê",
+          "boost": "deeply fascinated, enchanted",
+          "synonyms": [
+            "deeply fascinated",
+            "enchanted"
+          ]
+        },
+        {
+          "word": "hindsight",
+          "pos": "n",
+          "ipa": "/ˈhaɪndsaɪt/",
+          "vi": "sự nhìn lại sau khi việc đã xảy ra; nhận thức muộn",
+          "boost": "understanding a situation only after it happens",
+          "synonyms": []
+        },
+        {
+          "word": "dimension",
+          "pos": "n",
+          "ipa": "/daɪˈmenʃn/",
+          "vi": "chiều; kích thước; khía cạnh",
+          "boost": "measurement, aspect, scale",
+          "synonyms": [
+            "measurement",
+            "aspect",
+            "scale"
+          ]
+        },
+        {
+          "word": "wonder",
+          "pos": "n, v",
+          "ipa": "/ˈwʌndə/",
+          "vi": "điều kỳ diệu; tự hỏi",
+          "boost": "ask oneself, ponder",
+          "synonyms": [
+            "ask oneself",
+            "ponder"
+          ]
+        },
+        {
+          "word": "chronicler",
+          "pos": "n",
+          "ipa": "/ˈkrɒnɪklə(r)/",
+          "vi": "người ghi chép lịch sử, biên niên",
+          "boost": "historical writer, storyteller",
+          "synonyms": [
+            "historical writer",
+            "storyteller"
+          ]
+        },
+        {
+          "word": "flee",
+          "pos": "v",
+          "ipa": "/fliː/",
+          "vi": "chạy trốn; tháo chạy",
+          "boost": "run away, escape",
+          "synonyms": [
+            "run away",
+            "escape"
+          ]
+        },
+        {
+          "word": "invader",
+          "pos": "n",
+          "ipa": "/ɪnˈveɪdə(r)/",
+          "vi": "kẻ xâm lược",
+          "boost": "attacker, occupying force",
+          "synonyms": [
+            "attacker",
+            "occupying force"
+          ]
+        },
+        {
+          "word": "desperate",
+          "pos": "adj",
+          "ipa": "/ˈdespərət/",
+          "vi": "tuyệt vọng; liều lĩnh; rất cần",
+          "boost": "urgent, driven by strong need",
+          "synonyms": [
+            "urgent",
+            "driven by strong need"
+          ]
+        },
+        {
+          "word": "magnificent",
+          "pos": "adj",
+          "ipa": "/mæɡˈnɪfɪsnt/",
+          "vi": "tráng lệ; tuyệt vời",
+          "boost": "impressive, grand, brilliant",
+          "synonyms": [
+            "impressive",
+            "grand",
+            "brilliant"
+          ]
+        },
+        {
+          "word": "inaccurate",
+          "pos": "adj",
+          "ipa": "/ɪnˈækjərət/",
+          "vi": "không chính xác; sai",
+          "boost": "wrong, incorrect, imprecise",
+          "synonyms": [
+            "wrong",
+            "incorrect",
+            "imprecise"
+          ]
+        },
+        {
+          "word": "perplex",
+          "pos": "v",
+          "ipa": "/pəˈpleks/",
+          "vi": "làm bối rối, khó hiểu",
+          "boost": "confuse, puzzle",
+          "synonyms": [
+            "confuse",
+            "puzzle"
+          ]
+        },
+        {
+          "word": "archaeologist",
+          "pos": "n",
+          "ipa": "/ˌɑːkiˈɒlədʒɪst/",
+          "vi": "nhà khảo cổ học",
+          "boost": "scientist studying ancient societies through remains",
+          "synonyms": []
+        },
+        {
+          "word": "abandon",
+          "pos": "v",
+          "ipa": "/əˈbændən/",
+          "vi": "bỏ rơi; từ bỏ",
+          "boost": "leave behind, desert",
+          "synonyms": [
+            "leave behind",
+            "desert"
+          ]
+        },
+        {
+          "word": "conquest",
+          "pos": "n",
+          "ipa": "/ˈkɒŋkwest/",
+          "vi": "cuộc chinh phục; sự chiếm đóng",
+          "boost": "takeover, invasion",
+          "synonyms": [
+            "takeover",
+            "invasion"
+          ]
+        },
+        {
+          "word": "emperor",
+          "pos": "n",
+          "ipa": "/ˈempərə/",
+          "vi": "hoàng đế",
+          "boost": "ruler of an empire",
+          "synonyms": [
+            "ruler of an empire"
+          ]
+        },
+        {
+          "word": "elite",
+          "pos": "n",
+          "ipa": "/ɪˈliːt/",
+          "vi": "tầng lớp tinh hoa; nhóm ưu tú",
+          "boost": "powerful, privileged upper group",
+          "synonyms": [
+            "powerful",
+            "privileged upper group"
+          ]
+        },
+        {
+          "word": "spectacular",
+          "pos": "adj",
+          "ipa": "/spekˈtækjələ/",
+          "vi": "ngoạn mục; hùng vĩ",
+          "boost": "stunning, breathtaking, impressive",
+          "synonyms": [
+            "stunning",
+            "breathtaking",
+            "impressive"
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "formula": "The [noun] demanded substantial effort, yet the moment [event], [result].",
+          "example": "The ascent up the forested ridge demanded substantial effort, yet the moment the ruins appeared, visitors stood spellbound.",
+          "vi": "Chặng leo lên sườn núi phủ rừng đòi hỏi nỗ lực đáng kể, nhưng ngay khoảnh khắc khu phế tích hiện ra, du khách đều sững sờ mê mẩn.",
+          "note": "Kết hợp tương phản “yet” để tạo nhịp kể chuyện sinh động cho Speaking Part 2.",
+          "blank": "The ___ up the forested ridge demanded substantial effort, yet the moment the ruins appeared, visitors stood spellbound.",
+          "answer": "ascent"
+        },
+        {
+          "formula": "With hindsight, [experts] recognize that [past claim] often reflect(s) [A] as much as [B].",
+          "example": "With hindsight, historians recognize that initial claims about a site often reflect excitement as much as firm evidence.",
+          "vi": "Nhìn lại sau sự việc, các nhà sử học nhận ra rằng những tuyên bố ban đầu về một di chỉ thường phản ánh sự hào hứng không kém gì bằng chứng chắc chắn.",
+          "note": "Cụm “With hindsight” cực kỳ tự nhiên khi đánh giá sự kiện quá khứ.",
+          "blank": "With ___, historians recognize that initial claims about a site often reflect excitement as much as firm evidence.",
+          "answer": "hindsight"
+        },
+        {
+          "formula": "While [evidence A] may show [fact], [source B] exaggerate(s) [effect].",
+          "example": "Field journals may show careful measurements of each dimension, while later articles exaggerate a discovery to capture public imagination and secure research funding.",
+          "vi": "Nhật ký thực địa có thể ghi lại số đo cẩn thận cho từng chiều kích, trong khi các bài viết sau đó phóng đại phát hiện để thu hút trí tưởng tượng công chúng và gọi vốn nghiên cứu.",
+          "note": "Dùng “while” đặt đối lập hai nguồn thông tin trong bài đọc học thuật.",
+          "blank": "Field journals may show careful measurements of each ___, while later articles exaggerate a discovery.",
+          "answer": "dimension"
+        },
+        {
+          "formula": "V-ing [A, B, and C] helps scholars distinguish [X] from [Y].",
+          "example": "Studying environmental shifts, dynastic politics, and architectural clues helps scholars distinguish verified history from romantic myth.",
+          "vi": "Nghiên cứu biến đổi môi trường, chính trị triều đại và manh mối kiến trúc giúp học giả phân biệt lịch sử đã kiểm chứng với huyền thoại lãng mạn.",
+          "note": "Cụm “distinguish X from Y” chuẩn văn phong học thuật band 7+.",
+          "blank": "Studying clues helps scholars ___ verified history from romantic myth.",
+          "answer": "distinguish"
+        }
+      ],
+      "questions": [
+        {
+          "type": "tfng",
+          "q": "The expedition experienced sunny, dry weather during its entire descent.",
+          "answer": "FALSE",
+          "explain": "Đoạn A: \"after days of dull, damp weather\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Archaeologists have completely agreed on the exact year every ancient city was abandoned.",
+          "answer": "FALSE",
+          "explain": "Đoạn D: \"archaeologists still puzzle over why thriving centres were abandoned\"."
+        },
+        {
+          "type": "mcq",
+          "q": "Why do later articles sometimes exaggerate discoveries?",
+          "options": [
+            "To hide maps from rivals",
+            "To attract public interest and obtain funding",
+            "To shorten museum tours",
+            "To confuse local guides"
+          ],
+          "answer": 1,
+          "explain": "Đoạn C: \"to capture public imagination and secure research funding\"."
+        },
+        {
+          "type": "mcq",
+          "q": "What structures revealed the craftsmanship of the ancient civilization?",
+          "options": [
+            "Steel bridges and ports",
+            "Terraced stonework, plazas, and a stone mausoleum",
+            "Brick factories and warehouses",
+            "Modern glass towers"
+          ],
+          "answer": 1,
+          "explain": "Đoạn B: \"Terraced stonework, ceremonial plazas, and a stone mausoleum\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Explorers set off from a high ___ before entering the steep canyon.",
+          "answer": "plateau",
+          "accept": [
+            "plateau"
+          ],
+          "explain": "Đoạn A: \"Setting off from a high plateau\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Some thriving centres were left empty before foreign ___ arrived.",
+          "answer": "conquest",
+          "accept": [
+            "conquest"
+          ],
+          "explain": "Đoạn D: \"abandoned before foreign conquest reached them\"."
+        }
+      ]
+    },
+    {
+      "id": "t2p3",
+      "test": 2,
+      "num": 3,
+      "title": "Cognitive Benefits of Bilingualism",
+      "subtitle": "Lợi ích nhận thức và thần kinh của việc biết hai ngôn ngữ",
+      "level": "C1",
+      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "paragraphs": [
+        "A. Contrary to older warnings that learning two languages confuses children, modern neurological research highlights compelling benefits for bilingual and multilingual minds. When listeners process speech, sounds arrive in sequential order, activating matching words across both languages simultaneously.",
+        "B. Managing this persistent competition requires constant mental control. Although bilingual speakers occasionally pause slightly longer when naming rare pictures, they typically excel at tasks demanding rapid switching between rules or ignoring competing visual distractions.",
+        "C. Sensory studies show similar advantages in noisy rooms. Adolescents who regularly navigate two languages often encode pitch and speech patterns more accurately amidst background interference than their monolingual peers, suggesting stronger auditory attention.",
+        "D. Perhaps most remarkably, lifelong bilingualism appears to build cognitive reserve in older adulthood. In several clinical reviews, symptoms of degenerative brain conditions emerged later among bilingual patients compared with monolingual counterparts, pointing to alternate neural pathways that support healthy ageing."
+      ],
+      "vocab": [
+        {
+          "word": "bilingual",
+          "pos": "adj",
+          "ipa": "/ˌbaɪˈlɪŋɡwəl/",
+          "vi": "song ngữ",
+          "boost": "able to speak two languages fluently",
+          "synonyms": [
+            "able to speak two languages fluently"
+          ]
+        },
+        {
+          "word": "multilingual",
+          "pos": "adj",
+          "ipa": "/ˌmʌltiˈlɪŋɡwəl/",
+          "vi": "đa ngữ (nói nhiều thứ tiếng)",
+          "boost": "using or speaking several languages",
+          "synonyms": [
+            "using or speaking several languages"
+          ]
+        },
+        {
+          "word": "monolingual",
+          "pos": "adj",
+          "ipa": "/ˌmɒnəˈlɪŋɡwəl/",
+          "vi": "đơn ngữ (chỉ nói 1 thứ tiếng)",
+          "boost": "speaking only one language",
+          "synonyms": [
+            "speaking only one language"
+          ]
+        },
+        {
+          "word": "peers",
+          "pos": "n",
+          "ipa": "/pɪə/",
+          "vi": "bạn đồng trang lứa; người ngang hàng",
+          "boost": "people of the same age or status",
+          "synonyms": [
+            "people of the same age or status"
+          ]
+        },
+        {
+          "word": "cognitive",
+          "pos": "adj",
+          "ipa": "/ˈkɒɡnətɪv/",
+          "vi": "(thuộc) nhận thức",
+          "boost": "relating to thinking, understanding, and memory",
+          "synonyms": [
+            "relating to thinking",
+            "understanding",
+            "and memory"
+          ]
+        },
+        {
+          "word": "neurological",
+          "pos": "adj",
+          "ipa": "/ˌnjʊərəˈlɒdʒɪkl/",
+          "vi": "thuộc thần kinh học",
+          "boost": "relating to the nervous system and brain",
+          "synonyms": [
+            "relating to the nervous system and brain"
+          ]
+        },
+        {
+          "word": "identify",
+          "pos": "v",
+          "ipa": "/aɪˈdentɪfaɪ/",
+          "vi": "nhận diện; xác định; đồng cảm",
+          "boost": "recognize, detect, find",
+          "synonyms": [
+            "recognize",
+            "detect",
+            "find"
+          ]
+        },
+        {
+          "word": "sequential",
+          "pos": "adj",
+          "ipa": "/sɪˈkwenʃl/",
+          "vi": "theo trình tự liên tiếp",
+          "boost": "happening in a fixed logical order",
+          "synonyms": [
+            "happening in a fixed logical order"
+          ]
+        },
+        {
+          "word": "activate",
+          "pos": "v",
+          "ipa": "/ˈæktɪveɪt/",
+          "vi": "kích hoạt",
+          "boost": "make active, trigger",
+          "synonyms": [
+            "make active",
+            "trigger"
+          ]
+        },
+        {
+          "word": "corresponding",
+          "pos": "adj",
+          "ipa": "/ˌkɒrəˈspɒndɪŋ/",
+          "vi": "tương ứng",
+          "boost": "matching, equivalent, related",
+          "synonyms": [
+            "matching",
+            "equivalent",
+            "related"
+          ]
+        },
+        {
+          "word": "compelling",
+          "pos": "adj",
+          "ipa": "/kəmˈpelɪŋ/",
+          "vi": "thuyết phục mạnh mẽ",
+          "boost": "persuasive, convincing, strong",
+          "synonyms": [
+            "persuasive",
+            "convincing",
+            "strong"
+          ]
+        },
+        {
+          "word": "phenomenon",
+          "pos": "n",
+          "ipa": "/fəˈnɒmɪnən/",
+          "vi": "hiện tượng",
+          "boost": "observable event or pattern in science or society",
+          "synonyms": []
+        },
+        {
+          "word": "deal with",
+          "pos": "colloc",
+          "ipa": "",
+          "vi": "giải quyết",
+          "boost": "cope with, handle, manage",
+          "synonyms": [
+            "cope with",
+            "handle",
+            "manage"
+          ]
+        },
+        {
+          "word": "persistent",
+          "pos": "adj",
+          "ipa": "/pəˈsɪstənt/",
+          "vi": "kiên trì; dai dẳng",
+          "boost": "lasting, continuous, ongoing",
+          "synonyms": [
+            "lasting",
+            "continuous",
+            "ongoing"
+          ]
+        },
+        {
+          "word": "juggle",
+          "pos": "v",
+          "ipa": "/ˈdʒʌɡl/",
+          "vi": "xoay xở cùng lúc nhiều việc",
+          "boost": "manage multiple tasks or demands at once",
+          "synonyms": [
+            "manage multiple tasks or demands at once"
+          ]
+        },
+        {
+          "word": "access",
+          "pos": "n, v",
+          "ipa": "/ˈækses/",
+          "vi": "quyền truy cập; lối vào; truy cập",
+          "boost": "reach, retrieve, make use of",
+          "synonyms": [
+            "reach",
+            "retrieve",
+            "make use of"
+          ]
+        },
+        {
+          "word": "conflict",
+          "pos": "n",
+          "ipa": "/ˈkɒnflɪkt/",
+          "vi": "xung đột; mâu thuẫn",
+          "boost": "clash, differ, compete",
+          "synonyms": [
+            "clash",
+            "differ",
+            "compete"
+          ]
+        },
+        {
+          "word": "excel",
+          "pos": "v",
+          "ipa": "/ɪkˈsel/",
+          "vi": "xuất sắc; vượt trội; giỏi giang",
+          "boost": "perform exceptionally well",
+          "synonyms": [
+            "perform exceptionally well"
+          ]
+        },
+        {
+          "word": "competing",
+          "pos": "v",
+          "ipa": "/kəmˈpiːt/",
+          "vi": "cạnh tranh; thi đấu",
+          "boost": "opposing, rival",
+          "synonyms": [
+            "opposing",
+            "rival"
+          ]
+        },
+        {
+          "word": "switch",
+          "pos": "n, v",
+          "ipa": "/swɪtʃ/",
+          "vi": "công tắc; chuyển đổi",
+          "boost": "change, shift rapidly",
+          "synonyms": [
+            "change",
+            "shift rapidly"
+          ]
+        },
+        {
+          "word": "reflect",
+          "pos": "v",
+          "ipa": "/rɪˈflekt/",
+          "vi": "phản chiếu; suy ngẫm",
+          "boost": "indicate, show, signal",
+          "synonyms": [
+            "indicate",
+            "show",
+            "signal"
+          ]
+        },
+        {
+          "word": "rapid",
+          "pos": "adj",
+          "ipa": "/ˈræpɪd/",
+          "vi": "nhanh; nhanh chóng",
+          "boost": "fast, quick",
+          "synonyms": [
+            "fast",
+            "quick"
+          ]
+        },
+        {
+          "word": "strategy",
+          "pos": "n",
+          "ipa": "/ˈstrætədʒi/",
+          "vi": "chiến lược",
+          "boost": "plan, approach",
+          "synonyms": [
+            "plan",
+            "approach"
+          ]
+        },
+        {
+          "word": "associate with",
+          "pos": "colloc",
+          "ipa": "",
+          "vi": "gắn liền với",
+          "boost": "link with, connect to",
+          "synonyms": [
+            "link with",
+            "connect to"
+          ]
+        },
+        {
+          "word": "adolescent",
+          "pos": "n",
+          "ipa": "/ˌædəˈlesnt/",
+          "vi": "thanh thiếu niên (12–18 tuổi)",
+          "boost": "young person developing into an adult (12–18)",
+          "synonyms": []
+        },
+        {
+          "word": "intervene",
+          "pos": "v",
+          "ipa": "/ˌɪntəˈviːn/",
+          "vi": "can thiệp, xen vào",
+          "boost": "come between, interrupt, step in",
+          "synonyms": [
+            "come between",
+            "interrupt",
+            "step in"
+          ]
+        },
+        {
+          "word": "encode",
+          "pos": "v",
+          "ipa": "/ɪnˈkəʊd/",
+          "vi": "mã hóa (thông tin trong não)",
+          "boost": "convert or store information in a form the brain uses",
+          "synonyms": []
+        },
+        {
+          "word": "pitch",
+          "pos": "n",
+          "ipa": "/pɪtʃ/",
+          "vi": "cao độ (âm thanh, giọng nói)",
+          "boost": "highness or lowness of a sound or tone",
+          "synonyms": [
+            "highness or lowness of a sound or tone"
+          ]
+        },
+        {
+          "word": "sensory",
+          "pos": "adj",
+          "ipa": "/ˈsensəri/",
+          "vi": "thuộc giác quan",
+          "boost": "relating to hearing, sight, touch, smell, or taste",
+          "synonyms": [
+            "relating to hearing",
+            "sight",
+            "touch",
+            "smell",
+            "or taste"
+          ]
+        },
+        {
+          "word": "interference",
+          "pos": "n",
+          "ipa": "/ˌɪntəˈfɪərəns/",
+          "vi": "sự nhiễu, sự can thiệp gây cản trở",
+          "boost": "unwanted disruption from competing signals",
+          "synonyms": [
+            "unwanted disruption from competing signals"
+          ]
+        },
+        {
+          "word": "alternate",
+          "pos": "v",
+          "ipa": "/ˈɔːltəneɪt/",
+          "vi": "luân phiên; xen kẽ",
+          "boost": "substitute, alternative, backup",
+          "synonyms": [
+            "substitute",
+            "alternative",
+            "backup"
+          ]
+        },
+        {
+          "word": "degenerative",
+          "pos": "adj",
+          "ipa": "/dɪˈdʒenərətɪv/",
+          "vi": "thoái hóa dần theo thời gian",
+          "boost": "progressively worsening over time",
+          "synonyms": [
+            "progressively worsening over time"
+          ]
+        },
+        {
+          "word": "symptom",
+          "pos": "n",
+          "ipa": "/ˈsɪmptəm/",
+          "vi": "triệu chứng; dấu hiệu",
+          "boost": "warning sign of an illness",
+          "synonyms": [
+            "warning sign of an illness"
+          ]
+        },
+        {
+          "word": "counterpart",
+          "pos": "n",
+          "ipa": "/ˈkaʊntəpɑːt/",
+          "vi": "đối tượng/người tương đương",
+          "boost": "matching person or equivalent item",
+          "synonyms": [
+            "matching person or equivalent item"
+          ]
+        },
+        {
+          "word": "reward",
+          "pos": "n, v",
+          "ipa": "/rɪˈwɔːd/",
+          "vi": "phần thưởng; thưởng",
+          "boost": "benefit, prize, positive outcome",
+          "synonyms": [
+            "benefit",
+            "prize",
+            "positive outcome"
+          ]
+        },
+        {
+          "word": "infant",
+          "pos": "n",
+          "ipa": "/ˈɪnfənt/",
+          "vi": "trẻ sơ sinh; trẻ nhỏ",
+          "boost": "very young baby",
+          "synonyms": [
+            "very young baby"
+          ]
+        },
+        {
+          "word": "navigate",
+          "pos": "v",
+          "ipa": "/ˈnævɪɡeɪt/",
+          "vi": "điều hướng; vượt qua; tìm đường",
+          "boost": "understand and handle something complex",
+          "synonyms": [
+            "understand and handle something complex"
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "formula": "Contrary to older warnings that [myth], modern research highlights [finding].",
+          "example": "Contrary to older warnings that learning two languages confuses children, modern neurological research highlights compelling benefits for bilingual and multilingual minds.",
+          "vi": "Trái ngược với những cảnh báo cũ rằng học hai ngôn ngữ khiến trẻ bối rối, nghiên cứu thần kinh hiện đại nhấn mạnh những lợi ích thuyết phục cho bộ não song ngữ và đa ngữ.",
+          "note": "Mở đoạn phản biện định kiến cực kỳ ấn tượng trong IELTS Writing Task 2.",
+          "blank": "Contrary to older warnings that learning two languages confuses children, modern neurological research highlights ___ benefits.",
+          "answer": "compelling"
+        },
+        {
+          "formula": "Although [minor drawback], [group] typically excel at [strength].",
+          "example": "Although bilingual speakers occasionally pause slightly longer when naming rare pictures, they typically excel at tasks demanding rapid switching between rules or ignoring competing visual distractions.",
+          "vi": "Dù người song ngữ đôi lúc dừng lâu hơn một chút khi gọi tên tranh hiếm, họ thường vượt trội ở những nhiệm vụ đòi hỏi chuyển quy tắc nhanh hoặc bỏ qua yếu tố gây nhiễu thị giác.",
+          "note": "Cấu trúc cân bằng hai vế giúp lập luận khách quan (TR/TA cao).",
+          "blank": "Although bilingual speakers occasionally pause longer, they typically ___ at tasks demanding rapid switching between rules.",
+          "answer": "excel"
+        },
+        {
+          "formula": "[Group A] often [verb] more accurately than their [Group B] counterparts/peers.",
+          "example": "Adolescents who regularly navigate two languages often encode pitch and speech patterns more accurately amidst background interference than their monolingual peers, suggesting stronger auditory attention.",
+          "vi": "Thanh thiếu niên thường xuyên sử dụng hai ngôn ngữ thường mã hóa cao độ và mẫu âm giọng nói chính xác hơn giữa tiếng ồn nền so với bạn cùng trang lứa đơn ngữ, cho thấy khả năng tập trung thính giác tốt hơn.",
+          "note": "Dùng “peers” / “counterparts” để tránh lặp từ “people”.",
+          "blank": "Adolescents who regularly navigate two languages often ___ pitch and speech patterns more accurately amidst background interference.",
+          "answer": "encode"
+        },
+        {
+          "formula": "[Factor] appears to build [benefit], pointing to [mechanism].",
+          "example": "Perhaps most remarkably, lifelong bilingualism appears to build cognitive reserve in older adulthood.",
+          "vi": "Đáng chú ý nhất, việc sử dụng song ngữ suốt đời dường như xây dựng nguồn dự trữ nhận thức khi về già.",
+          "note": "Động từ rào đón học thuật “appears to” giúp nhận định khách quan, chuẩn khoa học.",
+          "blank": "Perhaps most remarkably, lifelong bilingualism appears to build ___ reserve in older adulthood.",
+          "answer": "cognitive"
+        }
+      ],
+      "questions": [
+        {
+          "type": "tfng",
+          "q": "Bilingual listeners only activate words from the single language being spoken.",
+          "answer": "FALSE",
+          "explain": "Đoạn A: \"activating matching words across both languages simultaneously\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Bilingual children never pause when identifying unfamiliar images.",
+          "answer": "FALSE",
+          "explain": "Đoạn B: \"bilingual speakers occasionally pause slightly longer when naming rare pictures\"."
+        },
+        {
+          "type": "mcq",
+          "q": "What advantage do bilingual adolescents show in noisy environments?",
+          "options": [
+            "They speak louder than teachers",
+            "They encode speech and pitch more accurately",
+            "They forget their first language faster",
+            "They require longer breaks"
+          ],
+          "answer": 1,
+          "explain": "Đoạn C: \"encode pitch and speech patterns more accurately amidst background interference\"."
+        },
+        {
+          "type": "mcq",
+          "q": "What did clinical reviews suggest about older bilingual adults?",
+          "options": [
+            "Degenerative symptoms appeared later than in monolinguals",
+            "They avoided all health clinics",
+            "They slept fewer hours nightly",
+            "They stopped using both languages"
+          ],
+          "answer": 0,
+          "explain": "Đoạn D: \"symptoms of degenerative brain conditions emerged later among bilingual patients\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Sounds reach the ear in ___ order during speech processing.",
+          "answer": "sequential",
+          "accept": [
+            "sequential"
+          ],
+          "explain": "Đoạn A: \"sounds arrive in sequential order\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Alternate neural pathways help keep brain function strong despite ___ conditions.",
+          "answer": "degenerative",
+          "accept": [
+            "degenerative"
+          ],
+          "explain": "Đoạn D: \"degenerative brain conditions\"."
+        }
+      ]
+    }
+  ]
+}

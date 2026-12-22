@@ -35,6 +35,7 @@ import { textPack, packNext, withProgress, dialogLines, packTestBank, PACK_NAME,
 import { viewBuild, resetBuild } from './js/write-build.js';
 import { viewLadder, resetLadder } from './js/write-ladder.js';
 import { viewReadPath, resetReadPath } from './js/read-path.js';
+import { viewBoostCam12, resetBoostCam12 } from './js/boost-cam12.js';
 import { viewListenPath, resetListenPath } from './js/listen-path.js';
 import { viewSpeakPath, resetSpeakPath, stopSpeakMic } from './js/speak-path.js';
 import { viewT1Path, resetT1Path, viewT2Path, resetT2Path } from './js/write-t1path.js';
@@ -1373,13 +1374,13 @@ async function viewPractice(el) {
   const sub = { pron: viewPron, ipa: viewIPA, speak: viewSpeak, write: viewWrite }[kind];
   if (sub) {
     el.innerHTML = chips + '<div id="pz"></div>';
-    el.querySelectorAll('[data-k]').forEach((b) => b.onclick = async () => { window.speechSynthesis?.cancel(); state.spOpen = false; resetSpeakPath(); await setMeta('practiceKind', b.dataset.k); viewPractice(el); });
+    el.querySelectorAll('[data-k]').forEach((b) => b.onclick = async () => { window.speechSynthesis?.cancel(); state.spOpen = false; state.bcOpen = false; resetBoostCam12(); resetSpeakPath(); await setMeta('practiceKind', b.dataset.k); viewPractice(el); });
     const ch = el.querySelector('.chip.on'); ch?.scrollIntoView({ inline: 'center', block: 'nearest' });
     return sub($('#pz'));
   }
   if (kind === 'reading' && state.mlOpen) { // 📖 Đọc từ gốc: 8 chặng theo dạng câu hỏi (js/read-path.js · Phase 29A)
     el.innerHTML = chips + '<div id="mlx"></div>';
-    el.querySelectorAll('[data-k]').forEach((b) => b.onclick = async () => { state.mlOpen = false; resetReadPath(); await setMeta('practiceKind', b.dataset.k); viewPractice(el); });
+    el.querySelectorAll('[data-k]').forEach((b) => b.onclick = async () => { state.mlOpen = false; state.bcOpen = false; resetReadPath(); resetBoostCam12(); await setMeta('practiceKind', b.dataset.k); viewPractice(el); });
     return viewReadPath($('#mlx'), {
       onBack: () => { state.mlOpen = false; resetReadPath(); viewPractice(el); },
       // Chỉ gọi khi người học làm xong cả màn hoặc nộp bài thi chặng. Lần đầu thưởng đủ, làm lại thưởng nhỏ.
@@ -1389,6 +1390,22 @@ async function viewPractice(el) {
         await earn(gold);
         await award('rea', exp, title);
         return `+${gold} 🪙 · +${exp} EXP Đọc`;
+      },
+    });
+  }
+  if (kind === 'reading' && state.bcOpen) { // 📘 Boost Your Vocabulary · CAM 12 (js/boost-cam12.js · v3.23.0)
+    el.innerHTML = chips + '<div id="bcx"></div>';
+    el.querySelectorAll('[data-k]').forEach((b) => b.onclick = async () => { state.bcOpen = false; resetBoostCam12(); await setMeta('practiceKind', b.dataset.k); viewPractice(el); });
+    return viewBoostCam12($('#bcx'), {
+      onBack: () => { state.bcOpen = false; resetBoostCam12(); viewPractice(el); },
+      onComplete: async ({ skill, title, exp, gold }) => {
+        if (skill === 'rea') await bump('reading');
+        await tally('games');
+        if (gold > 0) await earn(gold);
+        const sk = skill === 'voc' ? 'voc' : skill === 'wri' ? 'wri' : 'rea';
+        const skName = sk === 'voc' ? 'Từ vựng' : sk === 'wri' ? 'Viết' : 'Đọc';
+        await award(sk, exp, title);
+        return `+${gold} 🪙 · +${exp} EXP ${skName}`;
       },
     });
   }
@@ -1407,13 +1424,14 @@ async function viewPractice(el) {
       },
     });
   }
-  const mlCard = kind === 'listening' ? `<button class="ml-entry" id="lpEntry"><span class="ml-entry-em">🎧</span><span class="grow"><b>Nghe từ gốc</b><span class="muted small">Học lần lượt 7 dạng câu hỏi Listening qua bài nghe ngắn · có lời bài để xem lại</span></span><span class="muted">›</span></button>` : kind !== 'reading' ? '' : `<button class="ml-entry" id="mlEntry"><span class="ml-entry-em">📖</span><span class="grow"><b>Đọc từ gốc</b><span class="muted small">Học lần lượt 8 dạng câu hỏi Reading qua bài tập nhỏ · có tra từ khi đọc</span></span><span class="muted">›</span></button>`;
+  const mlCard = kind === 'listening' ? `<button class="ml-entry" id="lpEntry"><span class="ml-entry-em">🎧</span><span class="grow"><b>Nghe từ gốc</b><span class="muted small">Học lần lượt 7 dạng câu hỏi Listening qua bài nghe ngắn · có lời bài để xem lại</span></span><span class="muted">›</span></button>` : kind !== 'reading' ? '' : `<button class="ml-entry" id="mlEntry"><span class="ml-entry-em">📖</span><span class="grow"><b>Đọc từ gốc</b><span class="muted small">Học lần lượt 8 dạng câu hỏi Reading qua bài tập nhỏ · có tra từ khi đọc</span></span><span class="muted">›</span></button><button class="ml-entry" id="bcEntry"><span class="ml-entry-em">📘</span><span class="grow"><b>Boost CAM 12</b><span class="muted small">4 Test · 12 bài đọc · 445 từ học thuật · chạm dịch từ, bài tập từ vựng, Reading &amp; mẫu câu</span></span><span class="muted">›</span></button>`;
   el.innerHTML = `${chips}${mlCard}${packHTML}${packHTML && list.length ? '<div class="section">📥 Bài của bạn</div>' : ''}
   ${list.length ? '<div class="list" style="border-top:0">' + list.map(row).join('') + '</div>'
       : packHTML ? '' : `<div class="callout"><div class="ci">📭</div><div class="grow small">Chưa có bài ${kind === 'reading' ? 'đọc' : 'nghe'}. Gửi ảnh bài học cho Claude để nhận bài nhập vào đây.</div></div>`}
   ${kind === 'listening' ? '<p class="muted small" style="margin-top:14px">Bài nghe dùng giọng đọc có sẵn trên máy (giọng Anh). Nếu bài có đường link âm thanh thật, app sẽ phát âm thanh đó.</p>' : ''}`;
   el.querySelectorAll('[data-k]').forEach((b) => b.onclick = async () => { await setMeta('practiceKind', b.dataset.k); viewPractice(el); });
   $('#mlEntry') && ($('#mlEntry').onclick = () => { haptic(8); state.mlOpen = true; viewPractice(el); });
+  $('#bcEntry') && ($('#bcEntry').onclick = () => { haptic(8); state.bcOpen = true; viewPractice(el); });
   $('#lpEntry') && ($('#lpEntry').onclick = () => { haptic(8); state.lpOpen = true; viewPractice(el); });
   el.querySelectorAll('[data-open]').forEach((b) => b.onclick = () => go('practice', b.dataset.open, b.dataset.title));
 }
@@ -3935,8 +3953,14 @@ async function boot() {
   if (!clkRes.ok) setTimeout(() => toast(`⏰ ${clkRes.reason}`, 4500), 1800);
   onMetaWrite((k, v) => { recordSeal(k, v).catch(() => {}); });
   if (!(await getMeta('seeded', false)) || !(await getMeta('sampleV2', false))) {
-    try { const r = await fetch('./data/sample-lesson.json'); await importLesson(await r.json()); } catch (e) { console.warn('Không tải được bài mẫu', e); }
-    await setMeta('seeded', true); await setMeta('sampleV2', true);
+    try {
+      const r = await fetch('./data/sample-lesson.json');
+      if (r.ok) {
+        await importLesson(await r.json());
+        await setMeta('seeded', true);
+        await setMeta('sampleV2', true);
+      }
+    } catch (e) { console.warn('Không tải được bài mẫu', e); }
   }
   if (!(await getMeta('sprintU14SeededV3', false))) {
     try { const r = await fetch('./data/sprint-u14-vocab.json'); if (r.ok) { await importLesson(await r.json()); await setMeta('sprintU14SeededV3', true); } } catch (e) { console.warn('Không nạp được từ vựng Unit 1–4', e); }

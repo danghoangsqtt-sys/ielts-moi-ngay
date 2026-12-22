@@ -2,11 +2,21 @@
 import { esc } from './utils.js';
 
 export function chartSVG(ch) {
-  if (!ch || !Array.isArray(ch.series) || !ch.series.length) return '';
-  const W = 340, H = 200, padL = 34, padR = 14, padT = 26, padB = 34;
-  const plotW = W - padL - padR, plotH = H - padT - padB;
+  if (!ch) return '';
+  if (ch.kind === 'table' && Array.isArray(ch.rows) && ch.rows.length) {
+    const head = Array.isArray(ch.headers) && ch.headers.length
+      ? `<thead><tr>${ch.headers.map((h) => `<th>${esc(String(h))}</th>`).join('')}</tr></thead>`
+      : '';
+    const body = ch.rows.map((r) => `<tr>${r.map((c, j) => (j ? `<td>${esc(String(c))}</td>` : `<th>${esc(String(c))}</th>`)).join('')}</tr>`).join('');
+    return `<div class="chartbox"><div class="small muted center" style="font-weight:600;margin-bottom:6px">${esc(ch.title || '')}</div>
+      <div class="t1-tbl-wrap"><table class="t1-tbl">${head}<tbody>${body}</tbody></table></div></div>`;
+  }
+  if (!Array.isArray(ch.series) || !ch.series.length) return '';
   const allVals = ch.series.flatMap((s) => s.values);
   const maxV = Math.max(10, Math.ceil(Math.max(...allVals) / 10) * 10);
+  const padL = maxV >= 100 || (ch.unit || '').length >= 2 ? 44 : 34;
+  const W = 340, H = 200, padR = 14, padT = 26, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
   const yOf = (v) => padT + plotH - (v / maxV) * plotH;
   const n = ch.labels.length;
 

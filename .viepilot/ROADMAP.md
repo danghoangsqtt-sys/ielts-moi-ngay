@@ -6,7 +6,7 @@
 - **Version**: 1.3 → 2.0 (mỗi phase là một bản theo `docs/PLAN.md`)
 - **Goal**: Ổn định app đang chạy, mở rộng nội dung kiểm tra, thêm tiêu chí Nói/Viết, khép vòng lặp tuần với Claude; máy chủ chỉ khi người học đồng ý.
 - **Phases**: 9 (8 hoàn tất, Phase 5 huỷ) + Deep Vocab v2 (`v1.46.0 → v1.49.0`)
-- **Status**: Completed — Phase 21 (Nâng Cấp Bố Cục & Hệ Thống Thiết Kế Notion Light Bento · `v1.68.0`) hoàn tất 100% trên `feat/world3d`, chờ xác nhận đẩy `main`
+- **Status**: `v3.23.0` (`ielts-v196`, cục bộ trên nhánh `codex/ielts-team`, chưa đẩy `main`) — đã hoàn tất Part A (sửa `boot()`) + Part B (Task 1 DOCX ×2 + `Boost CAM 12` 12 bài / 445 từ / 48 mẫu câu / 72 câu Reading + dán bài cục bộ). `origin/main` `ec827c9` là `v3.22.1`. Còn tồn: Phase `25B`, `25C`, `26C`.
 - **Nguồn**: `docs/PLAN.md`, `docs/SPEC.md`, `docs/brainstorm/session-2026-12-07.md`
 
 > Đã xong trước milestone này (Phase 0): v1.0 → v1.3, xem `docs/PLAN.md` mục "Đã xong".
@@ -528,6 +528,8 @@
 | 33. 🗣️ Nói từ gốc 7 chặng | ✅ Done (`v3.5.0`) | 9 | 9 | 100% |
 | 31. ✍️ Viết từng bậc đủ dạng (Task 1 7 dạng + Task 2 5 dạng) | ✅ Done (`v3.2.0`) | 4 | 4 | 100% |
 | 32. 🧹 Dọn nợ sau audit (BUG-17, ENH-15–18, lỗi Practice Test) | ✅ Done (`v3.2.1`) | 6 | 6 | 100% |
+| 34–40. 🌍 Starglade 3D Worlds, Linh Thú 3D, Tự thêm từ, Sổ tay thư mục & 216 Cách nói hàng ngày | ✅ Done (`v3.6.0` → `v3.22.0`) | — | — | 100% |
+| Audit v3.22.1. 🔬 Kiểm toán học thuật IELTS, sửa bố cục đa thiết bị, tối ưu Sổ tay/Từ điển | ✅ Done (`v3.22.1` · `ielts-v194` · `ec827c9`) | — | — | 100% |
 
 ---
 
@@ -538,5 +540,5 @@
 
 ## Notes
 - Created: 2026-12-07
-- Last Updated: 2026-12-16
+- Last Updated: 2026-12-22
 - Mỗi task xong: tăng `VERSION` trong `sw.js`, cập nhật SPEC/PLAN và bảng này.

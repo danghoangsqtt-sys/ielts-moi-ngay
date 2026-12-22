@@ -2,10 +2,10 @@
 
 ## Current State
 - **Milestone**: Ổn định học thuật, Sổ tay/Cách nói & Đa thiết bị · v3.22.x
-- **Current Phase**: Audit & Remediation (`v3.22.1` · `ielts-v194` · cục bộ, chờ xác nhận trước khi đẩy main)
-- **Current Task**: Hoàn tất kiểm toán `/vp-audit` & chỉnh sửa toàn diện (học thuật IELTS, bố cục đa thiết bị, Sổ tay/Từ điển, đồng bộ tài liệu). Còn tồn: Phase 25B, 25C, 26C.
-- **Last Activity**: 2026-12-17 · v3.22.1 Kiểm toán học thuật IELTS, sửa vỡ nav màn hình dọc rộng, tách TA/TR Writing, tối ưu Sổ tay/Từ điển
-- **Main**: `d31fc4e` (v3.22.0).
+- **Current Phase**: Round 2 Feature (`v3.23.0` · `ielts-v196` · đã gộp vào `main`)
+- **Current Task**: Hoàn tất Part A (`v3.22.2` sửa `boot()`) & Part B (`v3.23.0` Task 1 DOCX ×2 + `Boost CAM 12` 12 bài / 445 từ / 48 mẫu câu / 72 câu Reading + khung dán cục bộ). Còn tồn: Phase 25B, 25C, 26C.
+- **Last Activity**: 2026-12-22 · v3.23.0 Task 1 DOCX ×2 (`wb1-consumer-2010`, `wb1-health-2002`, Ngày 15–16) & Boost CAM 12 (`ielts-v196`)
+- **Main**: `ec827c9` (v3.22.1, đối chiếu origin/main ngày 22/12/2026).
 
 ## Progress Overview
 ```
@@ -58,7 +58,7 @@ Overall (đã lên kế hoạch):               [█████████░]
 
 ### Current Version
 ```
-3.22.1 (service worker ielts-v194; APP_VERSION trong js/balance.js; package.json 3.22.1)
+3.23.0 (service worker ielts-v196; APP_VERSION trong js/balance.js; package.json 3.23.0)
 ```
 
 ### Version History
@@ -75,6 +75,8 @@ Overall (đã lên kế hoạch):               [█████████░]
 | 3.6.0–3.20.0 | 2026-12-16–17 | Phase 31–38 | Starglade 3D Worlds, Linh Thú 3D, Chơi giải trí trên bản đồ |
 | 3.21.0–3.22.0 | 2026-12-17 | Phase 39–40 | Tự thêm từ, Sổ tay thư mục, 216 Cách nói hàng ngày theo văn phong |
 | 3.22.1 | 2026-12-17 | Audit & Fix | Chuẩn hoá học thuật Writing/Speaking, sửa layout màn dọc rộng, tối ưu Từ điển/Sổ tay |
+| 3.22.2 | 2026-12-22 | Round 1 Fix | Sửa `boot()` chỉ ghi `seeded`/`sampleV2` khi `sample-lesson.json` tải thành công (`ielts-v195`), thêm `tests/boot-sample-play.mjs` |
+| 3.23.0 | 2026-12-22 | Round 2 Feat | Task 1 DOCX ×2 (`wb1-consumer-2010`, `wb1-health-2002`, Ngày 15–16) + `Boost CAM 12` (4 Test, 12 bài, 445 từ, 48 mẫu câu, 72 câu Reading, dán cục bộ) |
 
 ### Next Version
 ```
@@ -139,4 +141,4 @@ Chưa chốt. Ứng viên: Phase 25B/25C/26C còn tồn.
 - Câu hỏi mở chưa xác nhận: Band mục tiêu, Academic/General, giờ/ngày, ngày thi (không chặn Phase 1).
 
 ## Next Action
-**Bản `v3.22.1` (`ielts-v194`) đã hoàn tất kiểm toán toàn diện & chỉnh sửa học thuật + bố cục đa thiết bị + Sổ tay/Từ điển. Chờ người học duyệt trước khi commit/đẩy lên `main`.**
+**Bản `v3.23.0` (`ielts-v196`) đã hoàn tất cả Part A + Part B và được gộp vào `main` để Vercel triển khai thử nghiệm trên điện thoại.**
