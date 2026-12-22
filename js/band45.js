@@ -8,6 +8,8 @@ import { chartSVG } from './chart.js';
 import { qualityReportHTML, openGeminiGrader } from './write-check.js';
 import { cardMetaBadgesHTML, cardToolsHTML, deepCardSectionsHTML, bindDeepCard, stopInlineMic } from './vocab-card.js';
 import { chunkSteps, stepCount, stepOrder, nextStepIdx, starsStr, newStepSession, renderStep, markVocab, bindVocabMarks, closeVocabPop, matchWord } from './b45-vocab-path.js';
+import { attachTapLookup, openLookup, closeLookup } from './tap-lookup.js';
+import { wrapEnglish, wrapMixed, wrapSmart, wrapDomLookup } from './b45-lookup.js';
 
 const MODULE_META = [
   { key: 'vocab', icon: '📚', label: 'Từ vựng', sk: 'voc' },
@@ -144,12 +146,31 @@ let ui = {
   refTab: 'lang',    // 'lang' | 'check'
   showModel: false,
   showWords: false,
+  examLock: false,
   activeHighlight: null,
   draftSaveT: 0,
 };
 let activeRun = null;
 let activeFc = null;
 let activeStep = null; // v1.97: phiên học 1 chặng từ vựng có dẫn dắt
+let detachTap = null;
+
+function mountTapLookup(el, { enabled = () => true, lesson = 'Band 4–5' } = {}) {
+  detachTap?.();
+  detachTap = null;
+  closeLookup();
+  closeVocabPop();
+  // Ensure clicking a .tw always dismisses .vp-pop first (avoid double popovers).
+  const onTwPre = (ev) => {
+    if (ev.target.closest?.('.tw') && enabled()) closeVocabPop();
+  };
+  el.addEventListener('click', onTwPre, true);
+  const off = attachTapLookup(el, { enabled, lesson });
+  detachTap = () => {
+    el.removeEventListener('click', onTwPre, true);
+    off();
+  };
+}
 
 function clearFcKey() {
   stopInlineMic();
@@ -160,7 +181,10 @@ function clearFcKey() {
 }
 
 export function resetBand45() {
+  detachTap?.();
+  detachTap = null;
   closeVocabPop();
+  closeLookup();
   stopAllAudio();
   clearFcKey();
   clearTimeout(ui.draftSaveT);
@@ -173,6 +197,7 @@ export function resetBand45() {
   ui.ptTab = 'listening';
   ui.showModel = false;
   ui.showWords = false;
+  ui.examLock = false;
   ui.activeHighlight = null;
 }
 
@@ -202,6 +227,7 @@ export async function viewBand45(el, ctx) {
 
 /* ---------------- 1. HUB 10 UNITS ---------------- */
 function renderHub(el, idx, prog, ctx) {
+  detachTap?.(); detachTap = null;
   clearFcKey();
   const doneMap = prog.done || {};
   const readyUnits = idx.units.filter((u) => u.ready);
@@ -261,6 +287,7 @@ function renderHub(el, idx, prog, ctx) {
       <span>🏆 Boss đã hạ: <b>${bossCount}/${idx.units.length}</b></span>
       <span>📚 5 kỹ năng/Unit: <b>Từ vựng · Ngữ pháp · Đọc · Nghe · Viết</b></span>
       <span class="grow"></span>
+      <button class="btn" id="b45HubDict" style="min-height:32px;padding:4px 10px;font-size:.82rem">🔍 Tra từ</button>
       <button class="btn primary" id="b45OpenRef" style="min-height:32px;padding:4px 12px;font-size:.82rem">📖 Writing Reference</button>
     </div>
   </div>
@@ -325,6 +352,7 @@ function renderHub(el, idx, prog, ctx) {
     </button>`;
   })() : ''}`;
 
+  el.querySelector('#b45HubDict')?.addEventListener('click', () => ctx?.openDict?.(''));
   el.querySelector('#b45OpenRef').onclick = () => {
     ui.prevView = 'hub';
     ui.view = 'ref';
@@ -386,11 +414,12 @@ async function renderWritingRefView(el, idx, ctx) {
   <div class="row" style="margin-bottom:10px;gap:8px">
     <button class="btn" id="refBack" style="min-height:34px;padding:4px 10px;font-size:.84rem">← Quay lại</button>
     <span class="grow"></span>
+    <button class="btn" id="refDict" style="min-height:34px;padding:4px 10px;font-size:.82rem">🔍 Tra từ</button>
     <span class="tag blue">Complete IELTS 4–5</span>
   </div>
   <div class="card">
     <h2 style="margin:0 0 4px">📖 ${esc(ref.title)}</h2>
-    <div class="muted small">${esc(ref.subtitle)}</div>
+    <div class="muted small">${esc(ref.subtitle)} · Chạm từ tiếng Anh bất kỳ để tra từ điển</div>
     <div class="b45-tabs" style="margin-top:12px">
       <button class="${ui.refTab === 'lang' ? 'on' : ''}" data-reftab="lang">🔗 Useful Language (${ref.usefulLanguage.length} nhóm)</button>
       <button class="${ui.refTab === 'check' ? 'on' : ''}" data-reftab="check">✅ Checklist Task 1 & 2</button>
@@ -400,14 +429,14 @@ async function renderWritingRefView(el, idx, ctx) {
     <div class="b45-ref-list">
       ${ref.usefulLanguage.map((g) => `
       <section class="card" style="margin-bottom:10px">
-        <div style="font-weight:700;font-size:.96rem;margin-bottom:8px">${g.em} ${esc(g.title)}</div>
+        <div style="font-weight:700;font-size:.96rem;margin-bottom:8px">${g.em} ${wrapSmart(g.title)}</div>
         <div class="b45-phr-list">
           ${g.items.map((it) => `
           <div class="b45-phr-row">
             <div class="grow" style="min-width:0">
-              <div class="b45-phr-main">${esc(it.phrase)}</div>
-              <div class="small muted">${esc(it.vi)}</div>
-              <div class="small" style="margin-top:3px;color:var(--text)"><i>"${esc(it.example)}"</i></div>
+              <div class="b45-phr-main">${wrapEnglish(it.phrase)}</div>
+              <div class="small muted">${wrapMixed(it.vi)}</div>
+              <div class="small" style="margin-top:3px;color:var(--text)"><i>"${wrapEnglish(it.example)}"</i></div>
             </div>
             <button class="btn" data-copy-phr="${esc(it.phrase.replace(/\s*\.\.\./g, ''))}" style="min-height:30px;padding:3px 9px;font-size:.76rem;flex:none">📋 Chép</button>
           </div>`).join('')}
@@ -427,13 +456,15 @@ async function renderWritingRefView(el, idx, ctx) {
           </div>
           <div class="muted small" style="margin-bottom:10px">${esc(ck.meta)}</div>
           <ul class="b45-cklist">
-            ${ck.items.map((line) => `<li><span>✓</span><div>${esc(line)}</div></li>`).join('')}
+            ${ck.items.map((line) => `<li><span>✓</span><div>${wrapSmart(line)}</div></li>`).join('')}
           </ul>
         </section>`;
       }).join('')}
     </div>
   `}`;
 
+  mountTapLookup(el, { lesson: 'Band 4–5 · Writing Reference' });
+  el.querySelector('#refDict')?.addEventListener('click', () => ctx?.openDict?.(''));
   el.querySelector('#refBack').onclick = () => {
     ui.view = ui.prevView || 'hub';
     viewBand45(el, ctx);
@@ -490,6 +521,7 @@ async function renderUnitView(el, idx, unitMeta, prog, ctx) {
   <div class="row" style="margin-bottom:8px;gap:6px;flex-wrap:wrap">
     <button class="btn" id="b45BackHub" style="min-height:34px;padding:4px 10px;font-size:.84rem">← 10 Units</button>
     <span class="grow"></span>
+    <button class="btn" id="b45UnitDict" style="min-height:34px;padding:4px 10px;font-size:.82rem">🔍 Tra từ</button>
     <button class="btn" id="b45UnitRef" style="min-height:34px;padding:4px 10px;font-size:.82rem">📖 Writing Ref</button>
     ${ctx?.syncUnitToSRS ? `<button class="btn ${srsSynced ? '' : 'primary'}" id="b45SyncUnit" style="min-height:34px;padding:4px 10px;font-size:.82rem">${srsSynced ? '✓ Đã trong SRS' : '📥 Thêm vào SRS'}</button>` : ''}
   </div>
@@ -509,6 +541,11 @@ async function renderUnitView(el, idx, unitMeta, prog, ctx) {
 
   <div id="b45TabBody">${bodyHTML}</div>`;
 
+  mountTapLookup(el, {
+    enabled: () => !((ui.unitTab === 'reading' || ui.unitTab === 'listening') && ui.examLock),
+    lesson: `Band 4–5 · Unit ${unit.num}: ${unit.title}`,
+  });
+  el.querySelector('#b45UnitDict')?.addEventListener('click', () => ctx?.openDict?.(''));
   el.querySelector('#b45BackHub').onclick = () => {
     stopAllAudio(el);
     ui.view = 'hub';
@@ -647,7 +684,7 @@ function renderVocabTabHTML(unit, vocab, st, uKnown, prog) {
       <div class="b45-wrow">
         <button class="spk" data-say="${esc(c.word.split('→')[0].replace(/\s*\+.*$/, '').trim())}" aria-label="Nghe">🔊</button>
         <div class="grow" style="min-width:0">
-          <div><b>${esc(c.word)}</b> <span class="muted small">${esc(c.pos || '')} ${esc(c.ipa || '')}</span></div>
+          <div><b>${wrapEnglish(c.word)}</b> <span class="muted small">${esc(c.pos || '')} ${esc(c.ipa || '')}</span></div>
           <div class="small" style="color:var(--text)">${esc(c.meaning)}</div>
         </div>
         <span class="vp-m m${m}" title="Mức nắm từ ${m}/3">${'●'.repeat(m)}${'○'.repeat(3 - m)}</span>
@@ -658,6 +695,7 @@ function renderVocabTabHTML(unit, vocab, st, uKnown, prog) {
 }
 
 function startVocabStep(el, unit, k, ctx) {
+  detachTap?.(); detachTap = null;
   stopAllAudio(el);
   activeStep = newStepSession({ unit, cards: unit.lesson.vocabulary.cards, stepIdx: k, ctx });
   ui.view = 'vstep';
@@ -781,32 +819,33 @@ function renderGrammarTabHTML(unit, gram, st) {
 
   ${(gram.theory || []).map((sec) => `
   <section class="card b45-theory">
-    <h3 style="margin:0 0 6px;font-size:.98rem">📘 ${esc(sec.heading)}</h3>
-    <div class="small" style="margin-bottom:10px;line-height:1.5">${esc(sec.summary)}</div>
+    <h3 style="margin:0 0 6px;font-size:.98rem">📘 ${wrapSmart(sec.heading)}</h3>
+    <div class="small" style="margin-bottom:10px;line-height:1.5">${wrapSmart(sec.summary)}</div>
     <div class="b45-rules">
       ${(sec.rules || []).map((r) => `
       <div class="b45-rule">
-        <div class="b45-rlabel">${esc(r.label)}</div>
-        <div class="b45-rform">${esc(r.formula)}</div>
+        <div class="b45-rlabel">${wrapSmart(r.label)}</div>
+        <div class="b45-rform">${wrapSmart(r.formula)}</div>
         ${r.good ? `<div class="b45-rex good"><span>✅</span><div>${markVocab(r.good, unit.lesson?.vocabulary?.cards || [])}</div></div>` : ''}
-        ${r.bad ? `<div class="b45-rex bad"><span>❌</span><div><s>${esc(r.bad)}</s></div></div>` : ''}
+        ${r.bad ? `<div class="b45-rex bad"><span>❌</span><div><s>${wrapEnglish(r.bad)}</s></div></div>` : ''}
       </div>`).join('')}
     </div>
-    ${sec.tip ? `<div class="callout yellow" style="margin-top:10px;margin-bottom:0"><div class="ci">💡</div><div class="grow small">${esc(sec.tip)}</div></div>` : ''}
+    ${sec.tip ? `<div class="callout yellow" style="margin-top:10px;margin-bottom:0"><div class="ci">💡</div><div class="grow small">${wrapSmart(sec.tip)}</div></div>` : ''}
   </section>`).join('')}`;
 }
 
 function bindGrammarTab(el, unit, gram, ctx) {
-  bindVocabMarks(el, unit.lesson?.vocabulary?.cards || [], levelOf(unit.id));
+  bindVocabMarks(el, unit.lesson?.vocabulary?.cards || [], levelOf(unit.id), { lesson: `Band 4–5 · Unit ${unit.num}: ${unit.title}` });
   el.querySelector('#b45RunGram').onclick = () => {
     startQuiz(el, unit, 'grammar', { title: gram.title, sk: 'gra', items: gram.exercises }, ctx);
   };
 }
 
 /* ---- Tab 3: Writing Studio (4 Steps) ---- */
-function tableHTML(tbl) {
+function tableHTML(tbl, opts = {}) {
   if (!tbl || !tbl.headers) return '';
-  return `<div style="overflow-x:auto"><table class="sprint-table"><thead><tr>${tbl.headers.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${tbl.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const fmt = opts.plain ? esc : wrapSmart;
+  return `<div style="overflow-x:auto"><table class="sprint-table"><thead><tr>${tbl.headers.map((h) => `<th>${fmt(h)}</th>`).join('')}</tr></thead><tbody>${tbl.rows.map((r) => `<tr>${r.map((c) => `<td>${fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
 function diagramStepsHTML(steps) {
@@ -814,14 +853,14 @@ function diagramStepsHTML(steps) {
   return `<div class="b45-diagram">${steps.map((s, i) => `
     <div class="b45-dstep">
       <span class="b45-dnum">${i + 1}</span>
-      <div class="grow"><b>${esc(s.title)}</b><div class="small muted">${esc(s.detail)}</div></div>
+      <div class="grow"><b>${wrapSmart(s.title)}</b><div class="small muted">${wrapSmart(s.detail)}</div></div>
     </div>`).join('')}</div>`;
 }
 
 function highlightParagraphHTML(p, pIdx) {
   const text = p.text || '';
   const hls = p.highlights || [];
-  if (!hls.length) return esc(text);
+  if (!hls.length) return wrapEnglish(text);
   // Tìm vị trí không chồng lấn của từng cụm highlight
   const ranges = [];
   hls.forEach((h, hi) => {
@@ -837,13 +876,13 @@ function highlightParagraphHTML(p, pIdx) {
   let out = '';
   let last = 0;
   for (const r of ranges) {
-    out += esc(text.slice(last, r.start));
+    out += wrapEnglish(text.slice(last, r.start));
     const key = `${pIdx}:${r.hi}`;
     const isOn = ui.activeHighlight?.key === key;
     out += `<button type="button" class="b45-hl ${isOn ? 'on' : ''}" data-hl="${key}" data-hl-phrase="${esc(r.phrase)}" data-hl-note="${esc(r.note)}">${esc(r.phrase)}</button>`;
     last = r.end;
   }
-  return out + esc(text.slice(last));
+  return out + wrapEnglish(text.slice(last));
 }
 
 function renderWritingTabHTML(unit, wri, st, draft) {
@@ -864,16 +903,16 @@ function renderWritingTabHTML(unit, wri, st, draft) {
       <span class="grow"></span>
       <span class="muted small">Bước 1/4 · Phân tích đề</span>
     </div>
-    <h3 style="margin:0 0 6px;font-size:.98rem">✍️ ${esc(wri.title)}</h3>
-    <div class="b45-prompt">${esc(wri.prompt)}</div>
+    <h3 style="margin:0 0 6px;font-size:.98rem">✍️ ${wrapSmart(wri.title)}</h3>
+    <div class="b45-prompt">${wrapEnglish(wri.prompt)}</div>
     ${wri.visual?.chart ? chartSVG(wri.visual.chart) : ''}
     ${wri.visual?.table ? tableHTML(wri.visual.table) : ''}
     ${wri.visual?.diagramSteps ? diagramStepsHTML(wri.visual.diagramSteps) : ''}
     <div class="b45-analysis">
       ${(wri.analysis || []).map((a) => `
       <div class="b45-astep">
-        <b>${esc(a.label)}</b>
-        <div class="small">${esc(a.detail)}</div>
+        <b>${wrapSmart(a.label)}</b>
+        <div class="small">${wrapSmart(a.detail)}</div>
       </div>`).join('')}
     </div>
   </section>
@@ -909,8 +948,8 @@ function renderWritingTabHTML(unit, wri, st, draft) {
       ${ui.activeHighlight ? `
       <div class="callout blue" style="margin:8px 0 0">
         <div class="ci">✨</div>
-        <div class="grow small"><b>"${esc(ui.activeHighlight.phrase)}"</b>: ${esc(ui.activeHighlight.note)}</div>
-      </div>` : `<div class="muted small" style="margin-top:6px">👆 Chạm vào bất kỳ cụm từ tô vàng nào trong bài mẫu để đọc ghi chú nâng Band.</div>`}
+        <div class="grow small"><b>"${esc(ui.activeHighlight.phrase)}"</b>: ${wrapSmart(ui.activeHighlight.note)}<div><button type="button" class="btn b45-hl-dict" id="b45HlDict">🔍 Tra cụm này</button></div></div>
+      </div>` : `<div class="muted small" style="margin-top:6px">👆 Chạm cụm tô vàng để đọc ghi chú nâng Band, hoặc chạm từ tiếng Anh bất kỳ để tra từ điển.</div>`}
     </div>` : ''}
   </section>
 
@@ -937,7 +976,7 @@ function renderWritingTabHTML(unit, wri, st, draft) {
       ${(wri.checklist || []).map((c, ci) => `
       <label class="b45-ckitem">
         <input type="checkbox" data-wck="${ci}" ${checks.has(ci) ? 'checked' : ''}>
-        <span class="small">${esc(c)}</span>
+        <span class="small">${wrapSmart(c)}</span>
       </label>`).join('')}
     </div>
 
@@ -967,6 +1006,12 @@ function bindWritingTab(el, unit, wri, prog, ctx) {
       };
       viewBand45(el, ctx);
     };
+  });
+  el.querySelector('#b45HlDict')?.addEventListener('click', (ev) => {
+    const phrase = String(ui.activeHighlight?.phrase || '').trim();
+    if (!phrase) return;
+    if (/\s/.test(phrase) && ctx?.openDict) ctx.openDict(phrase);
+    else openLookup(ev.currentTarget, phrase, { lesson: `Band 4–5 · Unit ${unit.num}: ${unit.title}` });
   });
   el.querySelector('#b45WriOpenRef').onclick = () => {
     ui.prevView = 'unit';
@@ -1006,8 +1051,8 @@ function bindWritingTab(el, unit, wri, prog, ctx) {
     const goal = 5;
     wvEl.innerHTML = `
       <div class="small"><b>🧠 Từ vựng Unit ${unit.num} đã dùng: <span style="color:${used.length >= goal ? 'var(--green)' : 'var(--blue-tx)'}">${used.length}</span></b> <span class="muted">· mục tiêu ≥ ${goal} từ để nhớ lâu</span></div>
-      ${used.length ? `<div class="vp-fam" style="margin-top:6px">${used.map((c) => `<span class="b45-pill ok">✓ ${esc(c.word)}</span>`).join('')}</div>` : ''}
-      ${sugg.length ? `<div class="vp-fam" style="margin-top:6px"><span class="muted small">Thử dùng:</span> ${sugg.map((c) => `<span class="b45-pill" title="${esc(c.meaning)}">${esc(c.word)} · ${esc(c.meaning)}</span>`).join('')}</div>` : ''}`;
+      ${used.length ? `<div class="vp-fam" style="margin-top:6px">${used.map((c) => `<span class="b45-pill ok">✓ ${wrapEnglish(c.word)}</span>`).join('')}</div>` : ''}
+      ${sugg.length ? `<div class="vp-fam" style="margin-top:6px"><span class="muted small">Thử dùng:</span> ${sugg.map((c) => `<span class="b45-pill" title="${esc(c.meaning)}">${wrapEnglish(c.word)} · ${esc(c.meaning)}</span>`).join('')}</div>` : ''}`;
   };
   updWVocab();
 
@@ -1132,9 +1177,10 @@ function rlImagesHTML(b) {
       <figcaption class="b45-figcap">${im.caption ? `<span>${esc(im.caption)}</span>` : ''}<span>🔍 Chạm ảnh để phóng to</span></figcaption>
     </figure>`).join('');
 }
-function rlWordBoxHTML(wb) {
+function rlWordBoxHTML(wb, opts = {}) {
   if (!wb || !Array.isArray(wb.items) || !wb.items.length) return '';
-  return `<div class="b45-wordbox"><div class="b45-wordbox-title">📋 ${esc(wb.title || 'Bảng lựa chọn')}</div><div class="b45-wordbox-grid">${wb.items.map((it) => `<div>${esc(it)}</div>`).join('')}</div></div>`;
+  const fmt = opts.plain ? esc : wrapSmart;
+  return `<div class="b45-wordbox"><div class="b45-wordbox-title">📋 ${fmt(wb.title || 'Bảng lựa chọn')}</div><div class="b45-wordbox-grid">${wb.items.map((it) => `<div>${fmt(it)}</div>`).join('')}</div></div>`;
 }
 function openLightbox(src, caption) {
   document.querySelector('.b45-lightbox')?.remove();
@@ -1163,6 +1209,7 @@ async function renderPracticeTestView(el, idx, prog, ctx) {
   <div class="row" style="margin-bottom:8px;gap:6px">
     <button class="btn" id="b45PtBack" style="min-height:34px;padding:4px 10px;font-size:.84rem">← 10 Units</button>
     <span class="grow"></span>
+    <button class="btn" id="b45PtDict" style="min-height:34px;padding:4px 10px;font-size:.82rem">🔍 Tra từ</button>
     <span class="tag purple">Complete IELTS 4–5 · Practice Test</span>
   </div>
   <div class="card" style="padding:14px">
@@ -1179,6 +1226,8 @@ async function renderPracticeTestView(el, idx, prog, ctx) {
     </div>
   </div>
   <div id="b45TabBody">${bodyHTML}</div>`;
+  mountTapLookup(el, { enabled: () => !ui.examLock, lesson: 'Band 4–5 · IELTS Practice Test' });
+  el.querySelector('#b45PtDict')?.addEventListener('click', () => ctx?.openDict?.(''));
   el.querySelector('#b45PtBack').onclick = () => {
     stopAllAudio(el);
     ui.view = 'hub';
@@ -1207,23 +1256,26 @@ function renderSkillTabHTML(unit, key, data, done) {
   const st = rlState(unit, key);
   const vCards = unit.lesson?.vocabulary?.cards || [];
   const isLis = key === 'listening';
+  const locked = !!ui.examLock;
+  const fmt = locked ? esc : wrapSmart;
   const qs = rlQuestions(data);
   let n = 0;
   const blocksHTML = rlBlocks(data).map((b, bi) => {
     const show = !isLis || st.showText[bi] || st.submitted;
     const paras = String(b.text || '').split('\n').filter((p) => p.trim());
     const used = new Set();
+    const renderLine = (txt) => (locked ? esc(txt) : markVocab(txt, vCards, used, { wrapOther: true }));
     const textHTML = paras.map((p, k) => {
       const m = isLis && p.match(/^([A-Z][\w .'-]{0,24}):\s+(.*)$/);
-      return `<p>${b.lettered ? `<b class="plet">${String.fromCharCode(65 + k)}</b> ` : ''}${m ? `<b class="who">${esc(m[1])}:</b> ${markVocab(m[2], vCards, used)}` : markVocab(p, vCards, used)}</p>`;
+      return `<p>${b.lettered ? `<b class="plet">${String.fromCharCode(65 + k)}</b> ` : ''}${m ? `<b class="who">${esc(m[1])}:</b> ${renderLine(m[2])}` : renderLine(p)}</p>`;
     }).join('');
-    const usedHTML = used.size ? `<div class="vp-inpass small"><b>🧠 ${used.size} từ vựng Unit ${unit.num} trong bài</b> · chạm từ <mark class="vp-w">tô xanh</mark> để xem nghĩa & từ loại<div class="vp-fam" style="margin-top:6px">${[...used].map((i) => `<span class="b45-pill">${esc(vCards[i].word)}</span>`).join('')}</div></div>` : '';
+    const usedHTML = !locked && used.size ? `<div class="vp-inpass small"><b>🧠 ${used.size} từ vựng Unit ${unit.num} trong bài</b> · chạm từ <mark class="vp-w">tô xanh</mark> để xem nghĩa & từ loại, chạm từ khác để tra từ điển<div class="vp-fam" style="margin-top:6px">${[...used].map((i) => `<span class="b45-pill">${wrapEnglish(vCards[i].word)}</span>`).join('')}</div></div>` : '';
     const qHTML = (b.questions || []).map((q, qi) => {
       const i = n++;
       const pick = st.picks[i];
       const ok = st.submitted && rlCorrect(q, pick);
       const prevType = qi > 0 ? b.questions[qi - 1].type : null;
-      const head = (q.type !== prevType || q.note) ? `<div class="qtype">${esc(RL_TYPE[q.type] || 'Câu hỏi')}${q.note ? ` · ${esc(q.note)}` : ''}</div>` : '';
+      const head = (q.type !== prevType || q.note) ? `<div class="qtype">${esc(RL_TYPE[q.type] || 'Câu hỏi')}${q.note ? ` · ${fmt(q.note)}` : ''}</div>` : '';
       let body = '';
       if (q.type === 'multi' && Array.isArray(q.options)) {
         const chosen = Array.isArray(pick) ? pick : [];
@@ -1242,15 +1294,15 @@ function renderSkillTabHTML(unit, key, data, done) {
       } else {
         body = `<input type="text" data-rq="${i}" value="${esc(pick || '')}" ${st.submitted ? 'disabled' : ''} placeholder="Nhập câu trả lời..." autocomplete="off" autocapitalize="off" spellcheck="false">${st.submitted && !ok ? `<div class="small" style="color:var(--red)">Đáp án: ${esc(q.answer)}</div>` : ''}`;
       }
-      return `<div class="q">${head}<div><b>${i + 1}.</b> ${esc(q.q)}${st.submitted ? (ok ? ' ✅' : ' ❌') : ''}</div>${body}${st.submitted && q.explain ? `<div class="explain">${esc(q.explain)}</div>` : ''}</div>`;
+      return `<div class="q">${head}<div><b>${i + 1}.</b> ${fmt(q.q)}${st.submitted ? (ok ? ' ✅' : ' ❌') : ''}</div>${body}${st.submitted && q.explain ? `<div class="explain">${fmt(q.explain)}</div>` : ''}</div>`;
     }).join('');
     return `
     <div class="card">
       <div class="row" style="gap:8px;align-items:center">
         <div style="font-size:1.4rem">${b.em || (isLis ? '🎧' : '📖')}</div>
         <div class="grow" style="min-width:0">
-          <b>${esc(b.title || '')}</b>
-          ${b.subtitle ? `<div class="muted small">${esc(b.subtitle)}</div>` : ''}
+          <b>${fmt(b.title || '')}</b>
+          ${b.subtitle ? `<div class="muted small">${fmt(b.subtitle)}</div>` : ''}
           ${b.section ? `<div class="muted small">IELTS Listening · Section ${b.section}${b.track ? ` · ${esc(b.track)}` : ''}</div>` : ''}
         </div>
       </div>
@@ -1272,12 +1324,12 @@ function renderSkillTabHTML(unit, key, data, done) {
           </div>`)
         + (st.submitted ? '' : `<button class="btn block" style="margin-top:8px" data-rtog="${bi}">${show ? 'Ẩn lời bài nghe (Transcript)' : 'Hiện lời bài nghe (nên nghe trước, xem sau)'}</button>`) : ''}
       ${rlImagesHTML(b)}
-      ${b.table ? tableHTML(b.table) : ''}
-      ${b.wordBox ? rlWordBoxHTML(b.wordBox) : ''}
+      ${b.table ? tableHTML(b.table, { plain: locked }) : ''}
+      ${b.wordBox ? rlWordBoxHTML(b.wordBox, { plain: locked }) : ''}
       ${show && textHTML ? `${usedHTML}<div class="passage" style="margin-top:12px">${textHTML}</div>` : ''}
-      ${!isLis && b.glossary?.length ? `<details style="margin-top:4px"><summary class="small" style="cursor:pointer;font-weight:600">📒 Từ khó trong bài (${b.glossary.length})</summary><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${b.glossary.map((g) => `<span class="tag">${esc(g.w)} · ${esc(g.vi)}</span>`).join('')}</div></details>` : ''}
+      ${!isLis && b.glossary?.length ? `<details style="margin-top:4px"><summary class="small" style="cursor:pointer;font-weight:600">📒 Từ khó trong bài (${b.glossary.length})</summary><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${b.glossary.map((g) => `<span class="tag">${locked ? esc(g.w) : wrapEnglish(g.w)} · ${esc(g.vi)}</span>`).join('')}</div></details>` : ''}
     </div>
-    <div class="card"><h3 style="margin:0 0 6px">Câu hỏi${b.qTitle ? ` · ${esc(b.qTitle)}` : ''}</h3>${qHTML}</div>`;
+    <div class="card"><h3 style="margin:0 0 6px">Câu hỏi${b.qTitle ? ` · ${fmt(b.qTitle)}` : ''}</h3>${qHTML}</div>`;
   }).join('');
 
   const total = qs.length;
@@ -1285,14 +1337,18 @@ function renderSkillTabHTML(unit, key, data, done) {
   <div class="card" style="padding:14px">
     <div class="row" style="align-items:flex-start;gap:8px">
       <div class="grow" style="min-width:0">
-        <b>${esc(data.title)}</b>
+        <b>${fmt(data.title)}</b>
         <div class="muted small" style="margin-top:2px">${esc(data.skill || '')}</div>
       </div>
       <span class="tag ${done?.pass ? 'green' : 'blue'}" style="flex:none">${done ? `${done.best}/${done.total}` : `${total} câu`}</span>
     </div>
-    <div class="muted small" style="margin-top:6px">⏱️ Khoảng ${data.timeMins || 15} phút · Đạt ≥ 60% để hoàn thành mục này</div>
+    <div class="row small" style="margin-top:6px;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center">
+      <span class="muted">⏱️ Khoảng ${data.timeMins || 15} phút · Đạt ≥ 60% để hoàn thành</span>
+      <label class="row small b45-lk-tog"><input type="checkbox" id="b45ExamLock" ${locked ? 'checked' : ''}> 🔒 Chế độ thi (tắt tra từ)</label>
+    </div>
+    ${locked ? '' : `<div class="muted" style="font-size:.76rem;margin-top:4px">💡 Chạm bất kỳ từ tiếng Anh nào trong bài đọc, transcript, bảng hoặc câu hỏi để tra từ điển (0 EXP).</div>`}
     ${data.strategy?.length ? `<details style="margin-top:8px"><summary class="small" style="cursor:pointer;font-weight:600">💡 Chiến thuật làm bài (${data.strategy.length})</summary>
-      ${data.strategy.map((s) => `<div class="note" style="margin-top:8px"><b>${esc(s.heading)}</b><br>${esc(s.tip)}</div>`).join('')}</details>` : ''}
+      ${data.strategy.map((s) => `<div class="note" style="margin-top:8px"><b>${fmt(s.heading)}</b><br>${fmt(s.tip)}</div>`).join('')}</details>` : ''}
   </div>
   ${blocksHTML}
   <div class="card">
@@ -1303,11 +1359,20 @@ function renderSkillTabHTML(unit, key, data, done) {
 }
 
 function bindSkillTab(el, unit, key, data, ctx) {
-  bindVocabMarks(el, unit.lesson?.vocabulary?.cards || [], levelOf(unit.id));
+  bindVocabMarks(el, unit.lesson?.vocabulary?.cards || [], levelOf(unit.id), {
+    enabled: () => !ui.examLock,
+    lesson: unit.id === 'pt' ? 'Band 4–5 · IELTS Practice Test' : `Band 4–5 · Unit ${unit.num}: ${unit.title}`,
+  });
   const st = rlState(unit, key);
   const qs = rlQuestions(data);
   const blocks = rlBlocks(data);
   const redraw = () => viewBand45(el, ctx);
+  el.querySelector('#b45ExamLock')?.addEventListener('change', (e) => {
+    ui.examLock = e.target.checked;
+    closeLookup();
+    closeVocabPop();
+    redraw();
+  });
   el.querySelectorAll('audio[data-raudio]').forEach((a) => {
     a.playbackRate = st.rate || 1;
     a.addEventListener('play', () => {
@@ -1446,14 +1511,18 @@ function renderQuestion(el, run) {
   </div>` : ''}
   <div class="card">
     <div class="row" style="margin-bottom:8px;align-items:flex-start">
-      <div class="grow" style="font-weight:600;font-size:1rem;line-height:1.4">${esc(it.q)}</div>
+      <div class="grow" style="font-weight:600;font-size:1rem;line-height:1.4">${isBoss ? esc(it.q) : wrapSmart(it.q)}</div>
       ${it.speak ? `<button class="btn" id="spSpeak" style="min-height:34px;padding:4px 10px;font-size:.84rem" aria-label="Nghe phát âm">🔊 Nghe</button>` : ''}
     </div>
-    ${it.table ? tableHTML(it.table) : ''}
+    ${it.table ? tableHTML(it.table, { plain: isBoss }) : ''}
     <div id="spBody"></div>
     <div id="spFeed"></div>
   </div>`;
 
+  mountTapLookup(el, {
+    enabled: () => !isBoss || run.answered,
+    lesson: `Band 4–5 · Unit ${unit.num}: ${unit.title}`,
+  });
   el.querySelector('#spExit').onclick = () => {
     activeRun = null;
     ui.view = 'unit';
@@ -1474,7 +1543,7 @@ function renderQuestion(el, run) {
     feed.innerHTML = `
       <div class="explain" style="border-left-color:${ok ? 'var(--green)' : 'var(--red)'};background:${ok ? 'var(--green-bg)' : 'var(--red-bg)'}">
         <b>${ok ? '✅ Chính xác!' : '❌ Chưa đúng'}</b>${customMsg ? ` · ${esc(customMsg)}` : ''}<br>
-        ${esc(explainText)}
+        ${wrapSmart(explainText)}
       </div>
       <button class="btn primary block" id="spNext" style="margin-top:10px">
         ${dead ? 'Xem kết quả trận Boss →' : idx + 1 >= total ? 'Hoàn thành bài luyện →' : 'Câu tiếp theo →'}
@@ -1791,6 +1860,7 @@ function renderFlashcard(el, fc) {
   <div class="row" style="margin-bottom:8px;gap:6px">
     <button class="btn" id="fcExit" style="min-height:34px;padding:4px 10px;font-size:.84rem">← Unit ${unit.num}</button>
     <span class="grow"></span>
+    <button class="btn" id="fcDict" style="min-height:32px;padding:3px 9px;font-size:.78rem">🔍 Tra từ</button>
     <button class="btn ${onlyUnseen ? 'primary' : ''}" id="fcFilter" style="min-height:32px;padding:3px 9px;font-size:.78rem">${onlyUnseen ? 'Chỉ thẻ chưa thuộc' : 'Tất cả thẻ'}</button>
     <button class="btn" id="fcShuffle" style="min-height:32px;padding:3px 9px;font-size:.78rem">🔀 Trộn</button>
   </div>
@@ -1886,7 +1956,14 @@ function renderFlashcard(el, fc) {
   </div>` : `
   <button class="btn primary block" id="fcFlipBtn" style="margin-top:10px">Lật thẻ xem giải thích 4 tầng</button>`}`;
 
-  bindDeepCard(el.querySelector('#fcCard'), deepCard);
+  const fcCardEl = el.querySelector('#fcCard');
+  bindDeepCard(fcCardEl, deepCard);
+  if (flipped) wrapDomLookup(fcCardEl, '.vc-exen, .vc-txt, .vc-ielts, .vc-pit');
+  mountTapLookup(el, { lesson: `Band 4–5 · Unit ${unit.num}: ${unit.title}` });
+  el.querySelector('#fcDict')?.addEventListener('click', (ev) => {
+    if (ctx?.openDict) ctx.openDict(speakWord);
+    else openLookup(ev.currentTarget, speakWord, { lesson: `Band 4–5 · Unit ${unit.num}: ${unit.title}` });
+  });
 
   const saveKnown = async (word, val) => {
     if (val) knownSet.add(word);
@@ -1912,7 +1989,7 @@ function renderFlashcard(el, fc) {
 
   el.querySelector('#fcExit').onclick = backToUnit;
   el.querySelector('#fcCard').onclick = (e) => {
-    if (e.target.closest('button, a')) return;
+    if (e.target.closest('button, a, .tw')) return;
     doFlip();
   };
   el.querySelector('#fcFlipBtn')?.addEventListener('click', doFlip);

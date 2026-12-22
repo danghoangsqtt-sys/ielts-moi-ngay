@@ -1364,6 +1364,11 @@ body.zen main{padding-top:8px;padding-bottom:32px}
 .b45-mrole{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--blue-tx)}
 .b45-hl{display:inline;border:0;background:#fde68a;color:#1f2328;font:inherit;padding:1px 4px;border-radius:4px;cursor:pointer;text-decoration:underline dotted rgba(159,107,7,.55);text-underline-offset:2px}
 .b45-hl.on{background:var(--blue);color:#fff;text-decoration:none}
+.b45-hl-dict{min-height:26px;padding:1px 8px;font-size:.76rem;margin-top:6px}
+.b45-lk-tog{gap:5px;cursor:pointer;align-items:center;white-space:nowrap}
+.b45-lk-tog input{width:auto;margin:0}
+.vp-pop .vp-pop-act{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.passage .tw:hover,.b45-model .tw:hover,.b45-prompt .tw:hover,.b45-phr-main .tw:hover,.b45-rex .tw:hover,.b45-wrow .tw:hover,.vp-ex .tw:hover{background:var(--blue-bg)}
 .b45-ckbox{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line)}
 .b45-ckitem{display:flex;align-items:flex-start;gap:8px;padding:4px 0;cursor:pointer}
 .b45-ckitem input{margin-top:3px;flex:none;accent-color:var(--green)}

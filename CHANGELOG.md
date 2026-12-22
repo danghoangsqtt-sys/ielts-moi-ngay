@@ -2,6 +2,16 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.25.0 · 2026-12-22
+
+- 🔍 **Tra từ chạm-là-hiện cho toàn bộ Kho bài → Ôn Tập Trung Band 4–5 (`/vp-auto`):**
+  - Thêm helper thuần, an toàn XSS [`js/b45-lookup.js`](js/b45-lookup.js) (`wrapEnglish`, `wrapMixed`, `wrapSmart`, `wrapDomLookup`): bọc mọi từ tiếng Anh để chạm tra nhanh, không cắt từ tiếng Việt có dấu, không bọc số thuần hay từ nối tiếng Việt không dấu phổ biến.
+  - Phủ **100% nội dung** Band 4–5: cả **10 Units** (Lộ trình chặng từ vựng, danh sách tra cứu từ, Flashcard 4 tầng đã lật mà không vô tình lật ngược thẻ, Lý thuyết & ví dụ Ngữ pháp, bài Đọc + bảng + từ khó + chiến thuật + câu hỏi + giải thích, lời bài Nghe, Đề/Phân tích/Bài mẫu highlight/Checklist/Từ gợi ý trong Writing Studio, câu hỏi & giải thích Boss Fight), **Writing Reference** (*Useful Language* + *Checklist Task 1 & 2*) và **IELTS Practice Test** (4 Listening Sections + 3 Reading Passages).
+  - Nâng cấp thẻ nổi từ vựng Unit `.vp-pop` ([`js/b45-vocab-path.js`](js/b45-vocab-path.js)): thêm nút **`🔖 Lưu thẻ ôn`** (0 EXP) & **`📖 Từ điển`**, tự đóng chống chồng chéo với `.tl-pop`.
+  - Thêm nút **`🔍 Tra từ`** nhanh trên Hub, Unit, Writing Reference, Practice Test, Flashcard và **`🔍 Tra cụm này`** trong ghi chú highlight bài mẫu Viết; thêm công tắc **`🔒 Chế độ thi (tắt tra từ)`** cho Đọc / Nghe / Practice Test.
+  - Khai báo `./js/b45-lookup.js` trong `sw.js` `ASSETS`; thêm unit test `tests/b45-lookup.mjs` và mở rộng Test 9 trong `tests/band45.mjs`.
+- `ielts-v199`.
+
 ## 3.24.0 · 2026-12-22
 
 - 📘 **Chuyển hóa toàn văn sách điện tử Boost Your Vocabulary · Cambridge IELTS 12 (`/vp-audit`):**

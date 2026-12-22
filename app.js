@@ -3120,6 +3120,7 @@ async function viewLibrary(el) {
   if (state.sub === 'band45' || state.sub === 'sprint') {
     BAND45 ||= await import('./js/band45.js');
     return BAND45.viewBand45(el, {
+      openDict: (q = '') => openDictMod(q),
       openT1Path: () => { state.wrTab = 't1path'; resetT1Path(); goPractice('write'); },
       syncUnitToSRS: async (lessonObj) => {
         const res = await importLesson(lessonObj);

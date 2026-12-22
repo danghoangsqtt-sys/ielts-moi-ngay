@@ -270,11 +270,91 @@ try {
   await cdp.eval(`document.querySelector('[data-pttab="reading"]').click()`);
   assert(await waitFor(cdp, `document.querySelectorAll('.passage').length === 3`, 4000), 'Practice Test Reading phải có đủ 3 Passages');
   const ov8 = await cdp.eval(`document.documentElement.scrollWidth > window.innerWidth + 2`);
-  assert(!ov8, 'Practice Test bị tràn ngang ở 390px');
+  assert(ov8 === false, 'Practice Test bị tràn ngang ở 390px');
   console.log('✓ 8. Bản đồ Sở thú Unit 5 + Lightbox phóng to + IELTS Practice Test (4 Listening + 3 Reading) & 0 tràn ngang');
 
+  // Test 9 (v3.25.0): Tra từ chạm-là-hiện trên toàn bộ nội dung Band 4–5 + Chế độ thi
+  // 9a. Practice Test Reading (đang mở sẵn ở cuối Test 8)
+  assert(await waitFor(cdp, `document.querySelectorAll('.passage .tw').length > 20`, 3000), 'Practice Test Reading thiếu .tw tra từ');
+  await cdp.eval(`document.querySelector('.passage .tw').click()`);
+  assert(await waitFor(cdp, `document.querySelector('.tl-pop .tl-head')`, 4000), 'Practice Test Reading chạm từ không mở popup tra từ');
+  await cdp.eval(`document.querySelector('.tl-pop .tl-x')?.click()`);
+
+  // 9b. Writing Reference (Checklist tab đang mở sẵn từ Test 3, sau đó chuyển qua Useful Language)
+  await cdp.eval(`document.querySelector('#b45PtBack').click()`);
+  assert(await waitFor(cdp, `document.querySelector('#b45OpenRef')`, 3000), 'Không về Hub để thử Writing Ref');
+  await cdp.eval(`document.querySelector('#b45OpenRef').click()`);
+  assert(await waitFor(cdp, `document.querySelector('[data-reftab="lang"]')`, 4000), 'Writing Ref không mở');
+  await cdp.eval(`document.querySelector('[data-reftab="lang"]').click()`);
+  assert(await waitFor(cdp, `document.querySelectorAll('.b45-phr-main .tw').length > 10`, 4000), 'Writing Ref thiếu .tw');
+  await cdp.eval(`document.querySelector('.b45-phr-main .tw').click()`);
+  assert(await waitFor(cdp, `document.querySelector('.tl-pop .tl-head')`, 4000), 'Writing Ref chạm từ không mở popup');
+  await cdp.eval(`document.querySelector('.tl-pop .tl-x')?.click()`);
+  await cdp.eval(`document.querySelector('#refBack').click()`);
+  assert(await waitFor(cdp, `document.querySelector('[data-open-unit="u01"]')`, 3000), 'Không về Hub từ Writing Ref');
+
+  // 9c. Unit 1 Grammar (.vp-w popup có Lưu thẻ + Từ điển, và .b45-rex .tw popup)
+  await cdp.eval(`document.querySelector('[data-open-unit="u01"]').click()`);
+  assert(await waitFor(cdp, `document.querySelector('[data-utab="grammar"]')`, 3000), 'Không mở được Unit 1');
+  await cdp.eval(`document.querySelector('[data-utab="grammar"]').click()`);
+  assert(await waitFor(cdp, `document.querySelector('.b45-rex .tw')`, 3000), 'Grammar thiếu .tw');
+  await cdp.eval(`document.querySelector('.b45-rex .tw').click()`);
+  assert(await waitFor(cdp, `document.querySelector('.tl-pop .tl-head')`, 4000), 'Grammar chạm .tw không mở popup');
+  await cdp.eval(`document.querySelector('.tl-pop .tl-x')?.click()`);
+  const hasVpW = await cdp.eval(`Boolean(document.querySelector('.b45-rex .vp-w'))`);
+  if (hasVpW) {
+    await cdp.eval(`document.querySelector('.b45-rex .vp-w').click()`);
+    assert(await waitFor(cdp, `document.querySelector('.vp-pop [data-vpsave]') && document.querySelector('.vp-pop [data-vpdict]')`, 3000), '.vp-pop thiếu nút Lưu thẻ ôn hoặc Từ điển');
+    await cdp.eval(`document.querySelector('.vp-pop [data-vpclose]')?.click()`);
+  }
+
+  // 9d. Unit 1 Reading + Chế độ thi tắt tra từ
+  await cdp.eval(`document.querySelector('[data-utab="reading"]').click()`);
+  assert(await waitFor(cdp, `document.querySelectorAll('.passage .tw').length > 10 && document.querySelector('#b45ExamLock')`, 3000), 'Unit 1 Reading thiếu .tw hoặc nút #b45ExamLock');
+  await cdp.eval(`document.querySelector('.passage .tw').click()`);
+  assert(await waitFor(cdp, `document.querySelector('.tl-pop .tl-head')`, 4000), 'Unit 1 Reading chạm .tw không mở popup');
+  await cdp.eval(`document.querySelector('#b45ExamLock').click()`);
+  assert(await waitFor(cdp, `document.querySelectorAll('.passage .tw').length === 0`, 3000), 'Bật Chế độ thi phải ẩn toàn bộ .tw trong bài đọc');
+  await cdp.eval(`document.querySelector('#b45ExamLock').click()`);
+  assert(await waitFor(cdp, `document.querySelectorAll('.passage .tw').length > 10`, 3000), 'Tắt Chế độ thi phải bật lại .tw');
+
+  // 9e. Unit 1 Listening transcript
+  await cdp.eval(`document.querySelector('[data-utab="listening"]').click()`);
+  assert(await waitFor(cdp, `document.querySelector('[data-rtog="2"]')`, 3000), 'Unit 1 Listening thiếu nút hiện lời');
+  await cdp.eval(`document.querySelector('[data-rtog="2"]').click()`);
+  assert(await waitFor(cdp, `document.querySelectorAll('.passage .tw').length > 10`, 3000), 'Unit 1 Listening transcript thiếu .tw');
+  await cdp.eval(`document.querySelector('.passage .tw').click()`);
+  assert(await waitFor(cdp, `document.querySelector('.tl-pop .tl-head')`, 4000), 'Unit 1 Listening chạm .tw không mở popup');
+  await cdp.eval(`document.querySelector('.tl-pop .tl-x')?.click()`);
+
+  // 9f. Unit 1 Writing Studio (.b45-hl note có #b45HlDict + .b45-model .tw)
+  await cdp.eval(`document.querySelector('[data-utab="writing"]').click()`);
+  assert(await waitFor(cdp, `document.querySelector('#b45ToggleModel')`, 3000), 'Unit 1 Writing thiếu nút xem bài mẫu');
+  const modelOpen = await cdp.eval(`Boolean(document.querySelector('.b45-model'))`);
+  if (!modelOpen) await cdp.eval(`document.querySelector('#b45ToggleModel').click()`);
+  assert(await waitFor(cdp, `document.querySelector('.b45-hl') && document.querySelector('.b45-model .tw')`, 3000), 'Bài mẫu thiếu .b45-hl hoặc .tw');
+  await cdp.eval(`document.querySelector('.b45-hl').click()`);
+  assert(await waitFor(cdp, `document.querySelector('#b45HlDict')`, 3000), 'Ghi chú highlight bài mẫu thiếu nút #b45HlDict');
+  await cdp.eval(`document.querySelector('.b45-model .tw').click()`);
+  assert(await waitFor(cdp, `document.querySelector('.tl-pop .tl-head')`, 4000), 'Bài mẫu chạm .tw không mở popup');
+  await cdp.eval(`document.querySelector('.tl-pop .tl-x')?.click()`);
+
+  // 9g. Unit 1 Flashcard 4 tầng (chạm .tw không lật ngược thẻ)
+  await cdp.eval(`document.querySelector('[data-utab="vocab"]').click()`);
+  assert(await waitFor(cdp, `document.querySelector('#b45StartFc')`, 3000), 'Không về được tab Từ vựng');
+  await cdp.eval(`document.querySelector('#b45StartFc').click()`);
+  assert(await waitFor(cdp, `document.querySelector('#fcFlipBtn')`, 3000), 'Không mở được Flashcard');
+  await cdp.eval(`document.querySelector('#fcFlipBtn').click()`);
+  assert(await waitFor(cdp, `document.querySelector('#fcGood') && document.querySelector('#fcCard .tw')`, 3000), 'Flashcard sau khi lật thiếu .tw');
+  await cdp.eval(`document.querySelector('#fcCard .tw').click()`);
+  assert(await waitFor(cdp, `document.querySelector('.tl-pop .tl-head') && document.querySelector('#fcGood')`, 4000), 'Chạm .tw trong Flashcard phải mở popup mà KHÔNG lật ngược thẻ');
+  await cdp.eval(`document.querySelector('.tl-pop .tl-x')?.click()`);
+  const ov9 = await cdp.eval(`document.documentElement.scrollWidth > window.innerWidth + 2`);
+  assert(!ov9, 'Test 9 bị tràn ngang ở 390px');
+  console.log('✓ 9. Tra từ toàn bộ Band 4–5 (Practice Test · Writing Ref · Grammar/.vp-pop · Reading + Exam Lock · Listening · Writing Model · Flashcard)');
+
   assert(errors.length === 0, 'Có lỗi console/runtime: ' + errors.join(' | '));
-  console.log('\nALL PASS (8/8) · 0 console errors!');
+  console.log('\nALL PASS (9/9) · 0 console errors!');
 } catch (err) {
   console.error(err);
   process.exitCode = 1;

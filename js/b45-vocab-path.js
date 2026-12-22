@@ -3,8 +3,11 @@
 //   👀 Làm quen → 🎯 Nhận diện (từ → nghĩa) → 💬 Nhớ lại (nghĩa → từ) → 🧩 Từ loại (chọn đúng dạng từ trong câu)
 //   → 📖 Ngữ cảnh (câu thật trong bài Đọc / Nghe / bài mẫu Viết / ví dụ Ngữ pháp của chính Unit, xem lại cả đoạn).
 // Trả lời sai thì câu đó quay lại cuối hàng; điểm thưởng chỉ tính theo lần đúng ngay từ đầu, và chỉ trao khi học xong cả chặng.
-import { esc, shuffle, haptic } from './utils.js';
+import { esc, shuffle, haptic, toast } from './utils.js';
 import { speak, stopSpeech } from './speech.js';
+import { wrapEnglish, wrapMixed } from './b45-lookup.js';
+import { attachTapLookup, openLookup, closeLookup } from './tap-lookup.js';
+import { saveEntryToDeck } from './dict.js';
 
 export const STEP_SIZE = 7;
 const STAGES = {
@@ -164,10 +167,11 @@ export function findContexts(c, unit) {
 }
 
 export function highlightHTML(sent, m) {
-  return `${esc(sent.slice(0, m.index))}<mark class="vp-hl">${esc(m.text)}</mark>${esc(sent.slice(m.index + m.text.length))}`;
+  return `${wrapEnglish(sent.slice(0, m.index))}<mark class="vp-hl">${wrapEnglish(m.text)}</mark>${wrapEnglish(sent.slice(m.index + m.text.length))}`;
 }
 
 const blankOf = (sent, m) => `${sent.slice(0, m.index)} _____ ${sent.slice(m.index + m.text.length)}`.replace(/\s+/g, ' ');
+const blankHTML = (sent, m) => `${wrapEnglish(sent.slice(0, m.index))} <b class="vp-blank">_____</b> ${wrapEnglish(sent.slice(m.index + m.text.length))}`;
 
 function exampleOf(c) {
   return (Array.isArray(c.examples) && c.examples[0]) || (c.example ? { en: c.example, vi: c.example_vi || '' } : null);
@@ -236,6 +240,18 @@ export function newStepSession({ unit, cards, stepIdx, ctx }) {
   };
 }
 
+let detachStepTap = null;
+function mountStepTap(el, S) {
+  detachStepTap?.();
+  detachStepTap = null;
+  closeLookup();
+  closeVocabPop();
+  detachStepTap = attachTapLookup(el, {
+    enabled: () => true,
+    lesson: `Band 4–5 · Unit ${S.unit.num}`,
+  });
+}
+
 /* ---------------- Render ---------------- */
 // hooks: { onExit(), onFinish(S) → Promise<{ rewardMsg, mastery }>, onNextStep(k), onUnitQuiz() }
 export function renderStep(el, S, hooks) {
@@ -284,24 +300,25 @@ function renderLearn(el, S, hooks) {
     </div>
     <div class="center">
       ${c.img ? `<div class="vp-emoji" aria-hidden="true">${esc(c.img)}</div>` : ''}
-      <div class="vp-word">${esc(c.word)}</div>
+      <div class="vp-word">${wrapEnglish(c.word)}</div>
       ${c.ipa ? `<div class="vc-ipa">${esc(c.ipa)}</div>` : ''}
       <button class="btn" id="vpSay" style="min-height:34px;padding:4px 14px;margin-top:6px">🔊 Nghe phát âm</button>
       <div class="vp-mean">${esc(c.meaning)}</div>
     </div>
-    ${ex ? `<div class="vp-ex"><div>${esc(ex.en)}</div>${ex.vi ? `<div class="muted small">${esc(ex.vi)}</div>` : ''}</div>` : ''}
-    ${fam.length ? `<div class="vp-fam"><span class="muted small">🧩 Họ từ:</span> <span class="b45-pill vp-self">${esc(hw)} · ${esc(posVi(c.pos) || c.pos || '')}</span>${fam.map((f) => `<span class="b45-pill">${esc(f.w)}${f.vi ? ` · ${esc(f.vi)}` : f.pos ? ` · ${esc(f.pos)}` : ''}</span>`).join('')}</div>` : ''}
+    ${ex ? `<div class="vp-ex"><div>${wrapEnglish(ex.en)}</div>${ex.vi ? `<div class="muted small">${esc(ex.vi)}</div>` : ''}</div>` : ''}
+    ${fam.length ? `<div class="vp-fam"><span class="muted small">🧩 Họ từ:</span> <span class="b45-pill vp-self">${wrapEnglish(hw)} · ${esc(posVi(c.pos) || c.pos || '')}</span>${fam.map((f) => `<span class="b45-pill">${wrapEnglish(f.w)}${f.vi ? ` · ${esc(f.vi)}` : f.pos ? ` · ${esc(f.pos)}` : ''}</span>`).join('')}</div>` : ''}
     ${uc ? `<div class="vp-ctx"><div class="vp-src">${esc(uc.label)}${uc.title ? ` · ${esc(uc.title)}` : ''} <span class="muted">· gặp ${ucs.length} lần trong Unit</span></div><div>${highlightHTML(uc.sent, uc)}</div></div>` : ''}
-    ${collocs.length ? `<div class="vp-chips">${collocs.map((k) => `<span class="b45-pill">${esc(k.phrase || k)}${k.vi ? ` · ${esc(k.vi)}` : ''}</span>`).join('')}</div>` : ''}
-    ${tip ? `<div class="callout yellow" style="margin-top:10px"><div class="ci">⚠️</div><div class="grow small">${esc(tip)}</div></div>` : ''}
+    ${collocs.length ? `<div class="vp-chips">${collocs.map((k) => `<span class="b45-pill">${wrapEnglish(k.phrase || k)}${k.vi ? ` · ${esc(k.vi)}` : ''}</span>`).join('')}</div>` : ''}
+    ${tip ? `<div class="callout yellow" style="margin-top:10px"><div class="ci">⚠️</div><div class="grow small">${wrapMixed(tip)}</div></div>` : ''}
   </div>
   <div class="row" style="margin-top:10px;gap:8px">
     ${S.li > 0 ? '<button class="btn" id="vpPrev">← Trước</button>' : ''}
     <button class="btn primary grow" id="vpNext">${S.li + 1 >= total ? `Đã xem ${total} từ · Bắt đầu luyện ▶` : 'Từ tiếp theo →'}</button>
   </div>
-  <div class="muted small center" style="margin-top:8px">Đọc to từ và câu ví dụ một lần. Chưa cần học thuộc: phần luyện ngay sau đây sẽ giúp bạn nhớ.</div>`;
+  <div class="muted small center" style="margin-top:8px">Chạm từ tiếng Anh bất kỳ để tra từ điển. Đọc to từ và câu ví dụ một lần rồi bấm luyện.</div>`;
 
-  el.querySelector('#vpExit').onclick = () => { stopSpeech(); hooks.onExit(); };
+  mountStepTap(el, S);
+  el.querySelector('#vpExit').onclick = () => { detachStepTap?.(); detachStepTap = null; closeLookup(); closeVocabPop(); stopSpeech(); hooks.onExit(); };
   el.querySelector('#vpSay').onclick = () => speak(hw);
   el.querySelector('#vpPrev')?.addEventListener('click', () => { S.li -= 1; renderStep(el, S, hooks); });
   el.querySelector('#vpNext').onclick = () => {
@@ -322,12 +339,12 @@ function renderQuiz(el, S, hooks) {
   const pct = Math.round((S.qi / S.queue.length) * 100);
   let prompt = '';
   if (it.type === 'rec') {
-    prompt = `<div class="center"><div class="vp-word">${esc(c.word)}</div>${c.ipa ? `<div class="vc-ipa">${esc(c.ipa)}</div>` : ''}<button class="btn" id="vpSay" style="min-height:32px;padding:3px 12px;margin-top:4px">🔊</button></div>`;
+    prompt = `<div class="center"><div class="vp-word">${wrapEnglish(c.word)}</div>${c.ipa ? `<div class="vc-ipa">${esc(c.ipa)}</div>` : ''}<button class="btn" id="vpSay" style="min-height:32px;padding:3px 12px;margin-top:4px">🔊</button></div>`;
   } else if (it.type === 'rcl') {
     prompt = `<div class="center">${c.img ? `<div class="vp-emoji sm" aria-hidden="true">${esc(c.img)}</div>` : ''}<div class="vp-mean" style="margin-top:2px">${esc(c.meaning)}</div>${c.posVi ? `<div class="muted small">${esc(c.posVi)}</div>` : ''}</div>`;
   } else if (it.type === 'ctx' || it.type === 'form') {
     prompt = `<div class="vp-src">${esc(it.cx.label)}${it.cx.title ? ` · ${esc(it.cx.title)}` : ''}</div>
-      <div class="vp-ex" style="margin-top:4px"><div style="font-size:1rem">${esc(blankOf(it.cx.sent, it.cx)).replace('_____', '<b class="vp-blank">_____</b>')}</div>${it.cx.vi ? `<div class="muted small">${esc(it.cx.vi)}</div>` : ''}</div>
+      <div class="vp-ex" style="margin-top:4px"><div style="font-size:1rem">${blankHTML(it.cx.sent, it.cx)}</div>${it.cx.vi ? `<div class="muted small">${esc(it.cx.vi)}</div>` : ''}</div>
       ${it.type === 'form' ? `<div class="muted small" style="margin-top:6px">Gợi ý nghĩa: <b>${esc(c.meaning)}</b>. Nhìn từ đứng trước và sau chỗ trống để chọn đúng từ loại.</div>` : ''}`;
   } else if (it.type === 'pos') {
     prompt = `<div class="vp-src">${esc(it.cx.label)}${it.cx.title ? ` · ${esc(it.cx.title)}` : ''}</div><div class="vp-ex" style="margin-top:4px"><div style="font-size:1rem">${highlightHTML(it.cx.sent, it.cx)}</div></div>`;
@@ -345,7 +362,8 @@ function renderQuiz(el, S, hooks) {
     <div id="vpFeed"></div>
   </div>`;
 
-  el.querySelector('#vpExit').onclick = () => { stopSpeech(); hooks.onExit(); };
+  mountStepTap(el, S);
+  el.querySelector('#vpExit').onclick = () => { detachStepTap?.(); detachStepTap = null; closeLookup(); closeVocabPop(); stopSpeech(); hooks.onExit(); };
   el.querySelector('#vpSay')?.addEventListener('click', () => speak(hw));
   if (it.type === 'rec' || it.type === 'lis') speak(hw);
 
@@ -385,8 +403,8 @@ function renderQuiz(el, S, hooks) {
         const ex = (Array.isArray(c.examples) && c.examples[0]) || (c.example ? { en: c.example, vi: c.example_vi || '' } : null);
         feed.innerHTML = `
         <div class="explain" style="border-left-color:var(--red);background:var(--red-bg)">
-          <b>${esc(c.word)}</b> ${c.ipa ? `<span class="muted small">${esc(c.ipa)}</span>` : ''} = <b>${esc(c.meaning)}</b>
-          ${learnMore(it) || (ex ? `<div class="small" style="margin-top:4px">${esc(ex.en)}</div>` : '')}
+          <b>${wrapEnglish(c.word)}</b> ${c.ipa ? `<span class="muted small">${esc(c.ipa)}</span>` : ''} = <b>${esc(c.meaning)}</b>
+          ${learnMore(it) || (ex ? `<div class="small" style="margin-top:4px">${wrapEnglish(ex.en)}</div>` : '')}
           <div class="muted small" style="margin-top:4px">Câu này sẽ quay lại ở cuối chặng để bạn làm lại.</div>
         </div>
         <button class="btn primary block" id="vpGo" style="margin-top:10px">Tiếp tục →</button>`;
@@ -402,13 +420,13 @@ function learnMore(it) {
   const c = it.c;
   if (it.type === 'form' || it.type === 'pos') {
     const fam = familyOf(c);
-    return `<div class="vp-more"><div class="small"><b>${esc(it.cx.text)}</b> trong câu này là <b>${esc(posVi(c.pos) || c.pos || '')}</b>${c.posVi ? ` (${esc(c.posVi)})` : ''}.</div>
-      ${fam.length ? `<div class="vp-fam" style="margin-top:6px"><span class="b45-pill vp-self">${esc(headword(c))} · ${esc(posVi(c.pos) || c.pos || '')}</span>${fam.map((f) => `<span class="b45-pill">${esc(f.w)}${f.vi ? ` · ${esc(f.vi)}` : f.pos ? ` · ${esc(f.pos)}` : ''}</span>`).join('')}</div>` : ''}</div>`;
+    return `<div class="vp-more"><div class="small"><b>${wrapEnglish(it.cx.text)}</b> trong câu này là <b>${esc(posVi(c.pos) || c.pos || '')}</b>${c.posVi ? ` (${esc(c.posVi)})` : ''}.</div>
+      ${fam.length ? `<div class="vp-fam" style="margin-top:6px"><span class="b45-pill vp-self">${wrapEnglish(headword(c))} · ${esc(posVi(c.pos) || c.pos || '')}</span>${fam.map((f) => `<span class="b45-pill">${wrapEnglish(f.w)}${f.vi ? ` · ${esc(f.vi)}` : f.pos ? ` · ${esc(f.pos)}` : ''}</span>`).join('')}</div>` : ''}</div>`;
   }
   if (it.type === 'ctx') {
     const cx = it.cx;
     return `<div class="vp-more"><div class="vp-src">${esc(cx.label)}${cx.title ? ` · ${esc(cx.title)}` : ''} · đọc lại cả đoạn</div>
-      <div class="vp-para">${cx.before ? `<span class="muted">${esc(cx.before)}</span> ` : ''}${highlightHTML(cx.sent, cx)}${cx.after ? ` <span class="muted">${esc(cx.after)}</span>` : ''}</div>
+      <div class="vp-para">${cx.before ? `<span class="muted">${wrapEnglish(cx.before)}</span> ` : ''}${highlightHTML(cx.sent, cx)}${cx.after ? ` <span class="muted">${wrapEnglish(cx.after)}</span>` : ''}</div>
       ${cx.vi ? `<div class="muted small">${esc(cx.vi)}</div>` : ''}</div>`;
   }
   return '';
@@ -437,7 +455,7 @@ async function renderDone(el, S, hooks) {
     <div class="vp-wres">
       ${S.words.map((c) => {
         const m = mastery[c.word] || 0;
-        return `<div class="vp-wrow"><span class="grow" style="text-align:left"><b>${esc(c.word)}</b> <span class="muted small">${esc(c.meaning)}</span></span><span class="vp-m m${m}" title="Mức nắm từ ${m}/3">${'●'.repeat(m)}${'○'.repeat(3 - m)}</span></div>`;
+        return `<div class="vp-wrow"><span class="grow" style="text-align:left"><b>${wrapEnglish(c.word)}</b> <span class="muted small">${esc(c.meaning)}</span></span><span class="vp-m m${m}" title="Mức nắm từ ${m}/3">${'●'.repeat(m)}${'○'.repeat(3 - m)}</span></div>`;
       }).join('')}
     </div>
     <div class="muted small" style="margin-top:6px">Mức nắm từ tính theo số dạng bài làm đúng ngay lần đầu (nhận diện · nhớ lại · từ loại · ngữ cảnh). Từ có từ ●● trở lên được tính là đã thuộc.</div>
@@ -449,19 +467,24 @@ async function renderDone(el, S, hooks) {
       <button class="btn" id="vpRetry">Làm lại chặng này</button>
     </div>
   </div>`;
-  el.querySelector('#vpExit').onclick = hooks.onExit;
-  el.querySelector('#vpBack').onclick = hooks.onExit;
-  el.querySelector('#vpNextStep')?.addEventListener('click', () => hooks.onNextStep(nextK));
-  el.querySelector('#vpUnitQuiz')?.addEventListener('click', hooks.onUnitQuiz);
-  el.querySelector('#vpRetry').onclick = () => hooks.onNextStep(S.stepIdx);
+  mountStepTap(el, S);
+  const clean = (fn) => () => { detachStepTap?.(); detachStepTap = null; closeLookup(); closeVocabPop(); fn(); };
+  el.querySelector('#vpExit').onclick = clean(hooks.onExit);
+  el.querySelector('#vpBack').onclick = clean(hooks.onExit);
+  el.querySelector('#vpNextStep')?.addEventListener('click', clean(() => hooks.onNextStep(nextK)));
+  el.querySelector('#vpUnitQuiz')?.addEventListener('click', clean(hooks.onUnitQuiz));
+  el.querySelector('#vpRetry').onclick = clean(() => hooks.onNextStep(S.stepIdx));
 }
 
 /* ---------------- Từ vựng Unit xuất hiện trong bài Đọc / Nghe / Ngữ pháp ---------------- */
 // Trả HTML đã escape, các từ của Unit được bọc <mark class="vp-w" data-vw="i">; used (Set) nhận chỉ số thẻ đã gặp.
-export function markVocab(text, cards, used) {
+// Từ tiếng Anh còn lại ngoài Unit được bọc <span class="tw"> để chạm tra từ điển nhanh (tắt bằng { wrapOther: false }).
+export function markVocab(text, cards, used, opts = {}) {
   const raw = String(text || '');
-  const order = cards.map((c, i) => ({ c, i, len: Math.max(0, ...candidates(c).map((x) => x.length)) })).filter((x) => x.len >= 3).sort((a, b) => b.len - a.len);
-  if (!order.length || !raw) return esc(raw);
+  const wrapOther = opts.wrapOther !== false;
+  const plain = (s) => (wrapOther ? wrapEnglish(s) : esc(s));
+  const order = (Array.isArray(cards) ? cards : []).map((c, i) => ({ c, i, len: Math.max(0, ...candidates(c).map((x) => x.length)) })).filter((x) => x.len >= 3).sort((a, b) => b.len - a.len);
+  if (!order.length || !raw) return plain(raw);
   const re = new RegExp(order.map((o) => `${WB0}(${wordPatterns(o.c).join('|')})${WB1}`).join('|'), 'gi');
   let out = '';
   let last = 0;
@@ -470,19 +493,21 @@ export function markVocab(text, cards, used) {
     if (!m[0]) { re.lastIndex += 1; continue; }
     const k = m.slice(1).findIndex((g) => g !== undefined);
     const ci = order[k]?.i;
-    out += esc(raw.slice(last, m.index)) + `<mark class="vp-w" data-vw="${ci}">${esc(m[0])}</mark>`;
+    out += plain(raw.slice(last, m.index)) + `<mark class="vp-w" data-vw="${ci}">${esc(m[0])}</mark>`;
     used?.add(ci);
     last = m.index + m[0].length;
   }
-  return out + esc(raw.slice(last));
+  return out + plain(raw.slice(last));
 }
 
-// Chạm vào từ tô màu → thẻ nhỏ: nghĩa, từ loại, họ từ, nghe phát âm, mức nắm từ
+// Chạm vào từ tô màu → thẻ nhỏ: nghĩa, từ loại, họ từ, nghe phát âm, lưu thẻ ôn & mở từ điển đầy đủ
 let POP = null;
 let POP_LISTEN = false;
 export function closeVocabPop() { POP?.remove(); POP = null; }
 
-export function bindVocabMarks(root, cards, levelOf = () => 0) {
+export function bindVocabMarks(root, cards, levelOf = () => 0, opts = {}) {
+  const enabled = opts.enabled || (() => true);
+  const lesson = opts.lesson || 'Band 4–5';
   if (!POP_LISTEN) {
     POP_LISTEN = true;
     document.addEventListener('click', (e) => { if (POP && !POP.contains(e.target) && !e.target.closest?.('[data-vw]')) closeVocabPop(); }, { capture: true });
@@ -490,12 +515,16 @@ export function bindVocabMarks(root, cards, levelOf = () => 0) {
   closeVocabPop();
   root.querySelectorAll('[data-vw]').forEach((mk) => {
     mk.onclick = (e) => {
+      if (!enabled()) return;
       e.stopPropagation();
       const c = cards[+mk.dataset.vw];
       if (!c) return;
+      closeLookup();
       closeVocabPop();
       const lv = levelOf(c);
       const fam = familyOf(c);
+      const hw = headword(c);
+      const exEn = (Array.isArray(c.examples) && c.examples[0]?.en) || c.example || '';
       POP = document.createElement('div');
       POP.className = 'vp-pop';
       POP.innerHTML = `
@@ -508,12 +537,27 @@ export function bindVocabMarks(root, cards, levelOf = () => 0) {
           <button class="btn" data-vpclose style="min-height:32px;padding:3px 10px" aria-label="Đóng">✕</button>
         </div>
         <div class="vp-mean" style="margin-top:6px;font-size:1rem">${esc(c.meaning)}</div>
-        ${fam.length ? `<div class="vp-fam" style="margin-top:6px"><span class="muted small">🧩 Họ từ:</span> ${fam.map((f) => `<span class="b45-pill">${esc(f.w)}${f.vi ? ` · ${esc(f.vi)}` : ''}</span>`).join('')}</div>` : ''}
-        ${c.pitfall ? `<div class="muted small" style="margin-top:6px">⚠️ ${esc(c.pitfall)}</div>` : ''}`;
+        ${fam.length ? `<div class="vp-fam" style="margin-top:6px"><span class="muted small">🧩 Họ từ:</span> ${fam.map((f) => `<span class="b45-pill">${wrapEnglish(f.w)}${f.vi ? ` · ${esc(f.vi)}` : ''}</span>`).join('')}</div>` : ''}
+        ${c.pitfall ? `<div class="muted small" style="margin-top:6px">⚠️ ${wrapMixed(c.pitfall)}</div>` : ''}
+        <div class="vp-pop-act">
+          <button type="button" class="btn primary" data-vpsave style="min-height:32px;padding:3px 10px;font-size:.82rem">🔖 Lưu thẻ ôn</button>
+          <button type="button" class="btn" data-vpdict style="min-height:32px;padding:3px 10px;font-size:.82rem">📖 Từ điển</button>
+        </div>`;
       document.body.appendChild(POP);
-      POP.querySelector('[data-vpsay]').onclick = () => speak(headword(c));
+      POP.querySelector('[data-vpsay]').onclick = () => speak(hw);
       POP.querySelector('[data-vpclose]').onclick = closeVocabPop;
-      speak(headword(c));
+      POP.querySelector('[data-vpsave]').onclick = async (ev) => {
+        const b = ev.currentTarget; b.disabled = true;
+        const added = await saveEntryToDeck({ word: hw, ipa: c.ipa || '', pos: c.pos || '', meaning: c.meaning, exEn }, lesson);
+        haptic?.(12);
+        b.textContent = added ? '✓ Đã lưu' : '✓ Đã có';
+        toast?.(added ? `🔖 Đã lưu “${hw}” vào kho ôn` : `“${hw}” đã có trong kho ôn`);
+      };
+      POP.querySelector('[data-vpdict]').onclick = () => {
+        closeVocabPop();
+        openLookup(mk, hw, { lesson });
+      };
+      speak(hw);
     };
   });
 }

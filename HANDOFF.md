@@ -21,6 +21,11 @@
 - **Trạng thái:** ✅ Hoàn tất, đã xác minh cục bộ và đẩy `main` theo yêu cầu người dùng.
 - **Nội dung:** Kiểm toán toàn bộ 37 trang PDF gốc *Boost Your Vocabulary – Cambridge IELTS 12*; hiệu đính toàn bộ từ sai ngữ cảnh/từ loại (`brain stem`, `bring up`, `compensation`, `dull`, `dimension`, `dignify`, `boil`, `profit` ≠ `revenue`, `fund`, `standard`, `exotic`, `resonate`, `pick over`, `irrelevant`, `generalize`, `cure`, `spread`), bổ sung 4 từ sót (`celebrate`, `convey`, `pleasure`, `purpose`) nâng lên **450 từ trọng tâm**, thêm danh sách **từ học thuật AWL** chạm-tra cho cả 12 bài (`js/boost-cam12.js`), mở rộng **Luyện Reading** từ 72 lên **96 câu** (8 câu/Passage), đồng bộ `v3.23.1` / `ielts-v197` và siết kiểm thử hồi quy ngữ nghĩa trong `tests/boost-cam12.mjs`.
 
+### Kết quả Vòng 4 (Tra từ toàn bộ Band 4–5 · v3.25.0 · ielts-v199 · đã đẩy main)
+- **Trạng thái:** ✅ Hoàn tất, kiểm thử và đã đẩy lên `main` (`v3.25.0` / `ielts-v199`).
+- **Tệp tạo/sửa:** `js/b45-lookup.js` (mới), `js/b45-vocab-path.js`, `js/band45.js`, `app.js`, `styles.css`, `sw.js` (`ielts-v199` + `./js/b45-lookup.js`), `js/balance.js` (`3.25.0`), `package.json` (`3.25.0`), `README.md`, `CHANGELOG.md`, `.viepilot/{TRACKER.md,HANDOFF.json}`, `tests/b45-lookup.mjs` (mới), `tests/band45.mjs` (Test 9), `HANDOFF.md`.
+- **Bước kế tiếp:** Kiểm tra online trên Vercel sau khi `main` triển khai `v3.25.0`.
+
 ### Kết quả Vòng 3 (Boost CAM 12 Toàn văn · v3.24.0 · ielts-v198 · đã đẩy main)
 - **Trạng thái:** ✅ Hoàn tất chuyển hóa sách điện tử toàn văn, đồng bộ kiểm toán `/vp-audit` Tier 1–3 và đã đẩy lên `main` (`v3.24.0` / `ielts-v198`).
 - **Tệp đã sửa/thêm:** `tools/boost/cam12-seed.json`, `tools/boost/units-t{1..4}.mjs`, `tools/boost/build-cam12.mjs`, `data/boost-cam12/{index,test1..4}.json`, `js/boost-cam12.js`, `styles.css`, `app.js`, `js/balance.js` (`3.24.0`), `package.json` (`3.24.0`), `sw.js` (`ielts-v198`), `README.md`, `CHANGELOG.md`, `.viepilot/{TRACKER.md,HANDOFF.json,audit-report.md}`, `tests/boost-cam12.mjs`, `tests/boost-cam12-play.mjs`, `HANDOFF.md`.
