@@ -1,5 +1,5 @@
 // Service worker: chạy offline + thông báo Từ vựng Màn hình khóa tương tác (Phase 9 · v1.53.0).
-const VERSION = 'ielts-v194';
+const VERSION = 'ielts-v196';
 // Gói hình game lưu ở kho riêng: đổi mã app (VERSION) không phải tải lại hình. Sửa hình thì tăng số này.
 const ASSET_CACHE = 'ielts-assets-v10';
 // Kho âm thanh Neural HD & nhạc Lofi Pomodoro lưu bền vững qua các bản cập nhật app
@@ -23,6 +23,8 @@ const ASSETS = [
   './js/listen-path.js',
   './js/sp-core.js',
   './js/speak-path.js',
+  './js/boost-cam12.js',
+  './data/boost-cam12/index.json', './data/boost-cam12/test1.json', './data/boost-cam12/test2.json', './data/boost-cam12/test3.json', './data/boost-cam12/test4.json',
   './data/speaking/path/chunks.json', './data/speaking/path/short.json', './data/speaking/path/extend.json', './data/speaking/path/part1.json', './data/speaking/path/part2.json', './data/speaking/path/part3.json', './data/speaking/path/mock.json',
   './data/listening/path/numbers.json', './data/listening/path/form.json', './data/listening/path/mcq.json', './data/listening/path/matching.json', './data/listening/path/map.json', './data/listening/path/notes.json', './data/listening/path/mock.json', './data/reading/path/gap-fill.json', './data/reading/path/mock.json', './data/reading/path/others.json', './data/reading/path/mcq.json', './data/reading/path/matchinfo-exam.json', './data/reading/path/tfng.json', './data/reading/path/features.json', './data/reading/path/headings.json', './js/world3d.js', './js/td3d.js', './js/td/map.js', './js/td/quiz.js', './js/band45.js', './js/b45-vocab-path.js', './js/ipa-data.js', './js/ipa3d.js', './js/w3d/scenery.js', './js/w3d/input.js', './js/w3d/actors.js', './js/w3d/gear.js', './js/w3d/npcs.js', './js/w3d/looks.js', './js/w3d/fx.js', './js/w3d/puzzles.js', './js/w3d/adventure.js', './js/w3d/advmap.js', './js/w3d/beasts.js', './js/w3d/realms.js', './js/w3d/ambient.js', './js/w3d/sandbox.js', './js/w3d/story.js', './js/about.js', './world3d.css',
   './vendor/three/three.module.min.js', './vendor/three/three.core.js', './vendor/peerjs/peerjs.esm.js', './vendor/qrcode/qrcode.esm.js', './vendor/jsqr/jsqr.esm.js', './vendor/three/addons/utils/BufferGeometryUtils.js', './vendor/three/addons/loaders/GLTFLoader.js', './vendor/three/addons/utils/SkeletonUtils.js',

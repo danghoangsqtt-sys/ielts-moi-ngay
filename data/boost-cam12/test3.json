@@ -1,0 +1,1547 @@
+{
+  "test": 3,
+  "title": "Test 3",
+  "passages": [
+    {
+      "id": "t3p1",
+      "test": 3,
+      "num": 1,
+      "title": "Wildlife Reintroduction & Conservation",
+      "subtitle": "Bảo tồn và đưa loài nguy cấp trở lại tự nhiên",
+      "level": "B2",
+      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "paragraphs": [
+        "A. Remote volcanic islands often feature uneven lava plains, spiny cacti, and inhospitable terrain where thick vegetation only thrives on mist-covered peaks. Over centuries, wildlife isolated in such habitats evolved unique traits in the absence of major predators.",
+        "B. Human arrival dramatically altered that fragile balance. Exploitation expanded exponentially as ships harvested slow, relatively immobile creatures for food, while settlers cleared habitat and introduced invasive animals that preyed on vulnerable young. Several subspecies became critically endangered.",
+        "C. To prevent extinction, dedicated breeding centres raised juvenile animals until they grew sturdy enough to survive independently. However, repatriation created a pressing logistical problem: moving hundreds of heavy individuals across rugged valleys demanded weeks of manual effort.",
+        "D. An unprecedented airlift offered a practical solution. Volunteers, park wardens, and an experienced flight crew carefully packed animals into custom crates within the aircraft’s maximum payload, releasing them safely onto ancestral territory so ancient ecosystems could gradually recover."
+      ],
+      "vocab": [
+        {
+          "word": "reintroduce",
+          "pos": "v",
+          "ipa": "/ˌriːɪntrəˈdjuːs/",
+          "vi": "tái thả, đưa loài trở lại môi trường tự nhiên",
+          "boost": "bring back to a former habitat",
+          "synonyms": [
+            "bring back to a former habitat"
+          ]
+        },
+        {
+          "word": "spiny",
+          "pos": "adj",
+          "ipa": "/ˈspaɪni/",
+          "vi": "có gai nhọn",
+          "boost": "covered with sharp stiff points",
+          "synonyms": [
+            "covered with sharp stiff points"
+          ]
+        },
+        {
+          "word": "cacti",
+          "pos": "n",
+          "ipa": "/ˈkæktaɪ/",
+          "vi": "cây xương rồng (số nhiều)",
+          "boost": "desert plants with spines instead of leaves",
+          "synonyms": []
+        },
+        {
+          "word": "uneven",
+          "pos": "adj",
+          "ipa": "/ʌnˈiːvn/",
+          "vi": "không bằng phẳng; không đồng đều",
+          "boost": "rough, not smooth or flat",
+          "synonyms": [
+            "rough",
+            "not smooth or flat"
+          ]
+        },
+        {
+          "word": "lava",
+          "pos": "n",
+          "ipa": "/ˈlɑːvə/",
+          "vi": "dung nham",
+          "boost": "molten or cooled volcanic rock",
+          "synonyms": [
+            "molten or cooled volcanic rock"
+          ]
+        },
+        {
+          "word": "interior",
+          "pos": "n",
+          "ipa": "/ɪnˈtɪəriə/",
+          "vi": "nội thất; bên trong",
+          "boost": "inner part, inland area",
+          "synonyms": [
+            "inner part",
+            "inland area"
+          ]
+        },
+        {
+          "word": "resemble",
+          "pos": "v",
+          "ipa": "/rɪˈzembl/",
+          "vi": "giống; trông giống",
+          "boost": "look like, be similar to",
+          "synonyms": [
+            "look like",
+            "be similar to"
+          ]
+        },
+        {
+          "word": "lunar",
+          "pos": "adj",
+          "ipa": "/ˈluːnə(r)/",
+          "vi": "thuộc mặt trăng",
+          "boost": "relating to the moon",
+          "synonyms": [
+            "relating to the moon"
+          ]
+        },
+        {
+          "word": "respite",
+          "pos": "n",
+          "ipa": "/ˈrespaɪt/",
+          "vi": "sự nghỉ ngơi, tạm hoãn",
+          "boost": "brief relief from harsh conditions",
+          "synonyms": [
+            "brief relief from harsh conditions"
+          ]
+        },
+        {
+          "word": "vegetation",
+          "pos": "n",
+          "ipa": "/ˌvedʒɪˈteɪʃn/",
+          "vi": "thảm thực vật",
+          "boost": "plants, greenery",
+          "synonyms": [
+            "plants",
+            "greenery"
+          ]
+        },
+        {
+          "word": "inhospitable",
+          "pos": "adj",
+          "ipa": "/ˌɪnhɒˈspɪtəbl/",
+          "vi": "khắc nghiệt, khó sinh sống",
+          "boost": "harsh, unfriendly for living",
+          "synonyms": [
+            "harsh",
+            "unfriendly for living"
+          ]
+        },
+        {
+          "word": "predator",
+          "pos": "n",
+          "ipa": "/ˈpredətə/",
+          "vi": "động vật săn mồi",
+          "boost": "animal that hunts other animals",
+          "synonyms": [
+            "animal that hunts other animals"
+          ]
+        },
+        {
+          "word": "pirate",
+          "pos": "n",
+          "ipa": "/ˈpaɪrət/",
+          "vi": "cướp biển; kẻ sao chép lậu",
+          "boost": "sea robber attacking ships",
+          "synonyms": [
+            "sea robber attacking ships"
+          ]
+        },
+        {
+          "word": "exponentially",
+          "pos": "adv",
+          "ipa": "/ˌekspəˈnenʃəli/",
+          "vi": "theo cấp số nhân, tăng cực nhanh",
+          "boost": "at an increasingly rapid rate",
+          "synonyms": [
+            "at an increasingly rapid rate"
+          ]
+        },
+        {
+          "word": "relatively",
+          "pos": "adv",
+          "ipa": "/ˈrelətɪvli/",
+          "vi": "tương đối; khá",
+          "boost": "comparatively, fairly",
+          "synonyms": [
+            "comparatively",
+            "fairly"
+          ]
+        },
+        {
+          "word": "immobile",
+          "pos": "adj",
+          "ipa": "/ɪˈməʊbaɪl/",
+          "vi": "bất động, khó di chuyển",
+          "boost": "motionless, unable to move easily",
+          "synonyms": [
+            "motionless",
+            "unable to move easily"
+          ]
+        },
+        {
+          "word": "supply",
+          "pos": "n, v",
+          "ipa": "/səˈplaɪ/",
+          "vi": "nguồn cung; cung cấp",
+          "boost": "source, stock",
+          "synonyms": [
+            "source",
+            "stock"
+          ]
+        },
+        {
+          "word": "exploitation",
+          "pos": "n",
+          "ipa": "/ˌeksplɔɪˈteɪʃən/",
+          "vi": "sự bóc lột; sự khai thác (tài nguyên)",
+          "boost": "overuse, unfair treatment for gain",
+          "synonyms": [
+            "overuse",
+            "unfair treatment for gain"
+          ]
+        },
+        {
+          "word": "exacerbate",
+          "pos": "v",
+          "ipa": "/ɪɡˈzæsəbeɪt/",
+          "vi": "làm trầm trọng thêm (một vấn đề vốn đã xấu)",
+          "boost": "worsen, intensify",
+          "synonyms": [
+            "worsen",
+            "intensify"
+          ]
+        },
+        {
+          "word": "destroy",
+          "pos": "v",
+          "ipa": "/dɪˈstrɔɪ/",
+          "vi": "phá hủy; tàn phá",
+          "boost": "damage badly, wipe out",
+          "synonyms": [
+            "damage badly",
+            "wipe out"
+          ]
+        },
+        {
+          "word": "habitat",
+          "pos": "n",
+          "ipa": "/ˈhæbɪtæt/",
+          "vi": "môi trường sống",
+          "boost": "natural home of a species",
+          "synonyms": [
+            "natural home of a species"
+          ]
+        },
+        {
+          "word": "endangered",
+          "pos": "adj",
+          "ipa": "/ɪnˈdeɪndʒəd/",
+          "vi": "có nguy cơ tuyệt chủng",
+          "boost": "at serious risk of extinction",
+          "synonyms": [
+            "at serious risk of extinction"
+          ]
+        },
+        {
+          "word": "dedicate",
+          "pos": "v",
+          "ipa": "/ˈdedɪkeɪt/",
+          "vi": "cống hiến; dành riêng",
+          "boost": "devote effort and resources to",
+          "synonyms": [
+            "devote effort and resources to"
+          ]
+        },
+        {
+          "word": "deal with",
+          "pos": "colloc",
+          "ipa": "",
+          "vi": "giải quyết",
+          "boost": "tackle, solve, manage",
+          "synonyms": [
+            "tackle",
+            "solve",
+            "manage"
+          ]
+        },
+        {
+          "word": "pressing",
+          "pos": "n, v",
+          "ipa": "/pres/",
+          "vi": "báo chí; ấn; nhấn",
+          "boost": "urgent, requiring immediate action",
+          "synonyms": [
+            "urgent",
+            "requiring immediate action"
+          ]
+        },
+        {
+          "word": "repatriation",
+          "pos": "n",
+          "ipa": "/ˌriːpætriˈeɪʃn/",
+          "vi": "sự đưa về nơi/quê hương gốc",
+          "boost": "returning someone or a species to its origin",
+          "synonyms": []
+        },
+        {
+          "word": "carry out",
+          "pos": "phr v",
+          "ipa": "/ˈkæri aʊt/",
+          "vi": "tiến hành, thực hiện",
+          "boost": "conduct, perform",
+          "synonyms": [
+            "conduct",
+            "perform"
+          ]
+        },
+        {
+          "word": "yacht",
+          "pos": "n",
+          "ipa": "/jɒt/",
+          "vi": "du thuyền",
+          "boost": "large private sailing or motor boat",
+          "synonyms": [
+            "large private sailing or motor boat"
+          ]
+        },
+        {
+          "word": "helicopter",
+          "pos": "n",
+          "ipa": "/ˈhelɪkɒptə(r)/",
+          "vi": "máy bay trực thăng",
+          "boost": "aircraft with spinning rotor blades",
+          "synonyms": [
+            "aircraft with spinning rotor blades"
+          ]
+        },
+        {
+          "word": "aim",
+          "pos": "n, v",
+          "ipa": "/eɪm/",
+          "vi": "mục tiêu; nhắm tới",
+          "boost": "goal, objective, purpose",
+          "synonyms": [
+            "goal",
+            "objective",
+            "purpose"
+          ]
+        },
+        {
+          "word": "breeding",
+          "pos": "n",
+          "ipa": "/ˈbriːdɪŋ/",
+          "vi": "sự sinh sản, sự gây giống",
+          "boost": "reproduction of animals",
+          "synonyms": [
+            "reproduction of animals"
+          ]
+        },
+        {
+          "word": "unprecedented",
+          "pos": "adj",
+          "ipa": "/ʌnˈpresɪdentɪd/",
+          "vi": "chưa từng có",
+          "boost": "never done before, exceptional",
+          "synonyms": [
+            "never done before",
+            "exceptional"
+          ]
+        },
+        {
+          "word": "logistical",
+          "pos": "adj",
+          "ipa": "/ləˈdʒɪstɪkl/",
+          "vi": "thuộc hậu cần, vận chuyển",
+          "boost": "relating to transport and operational planning",
+          "synonyms": []
+        },
+        {
+          "word": "crew",
+          "pos": "n",
+          "ipa": "/kruː/",
+          "vi": "phi hành đoàn; thuỷ thủ đoàn; đội",
+          "boost": "team operating a ship or aircraft",
+          "synonyms": [
+            "team operating a ship or aircraft"
+          ]
+        },
+        {
+          "word": "cargo",
+          "pos": "n",
+          "ipa": "/ˈkɑːɡəʊ/",
+          "vi": "hàng hóa chuyên chở",
+          "boost": "goods transported by vehicle or aircraft",
+          "synonyms": [
+            "goods transported by vehicle or aircraft"
+          ]
+        },
+        {
+          "word": "crate",
+          "pos": "n",
+          "ipa": "/kreɪt/",
+          "vi": "thùng gỗ/nhựa lớn để vận chuyển",
+          "boost": "sturdy box for shipping items or animals",
+          "synonyms": [
+            "sturdy box for shipping items or animals"
+          ]
+        },
+        {
+          "word": "payload",
+          "pos": "n",
+          "ipa": "/ˈpeɪləʊd/",
+          "vi": "trọng tải tối đa mang theo",
+          "boost": "maximum weight a vehicle or aircraft can carry",
+          "synonyms": []
+        },
+        {
+          "word": "warden",
+          "pos": "n",
+          "ipa": "/ˈwɔːdn/",
+          "vi": "người kiểm lâm, giám sát viên",
+          "boost": "park guardian, supervisor",
+          "synonyms": [
+            "park guardian",
+            "supervisor"
+          ]
+        },
+        {
+          "word": "juvenile",
+          "pos": "n, adj",
+          "ipa": "/ˈdʒuːvənaɪl/",
+          "vi": "thanh thiếu niên; thuộc vị thành niên; trẻ con",
+          "boost": "young, not yet fully grown",
+          "synonyms": [
+            "young",
+            "not yet fully grown"
+          ]
+        },
+        {
+          "word": "territory",
+          "pos": "n",
+          "ipa": "/ˈterətri/",
+          "vi": "lãnh thổ; vùng đất; địa phận",
+          "boost": "area inhabited or defended by an animal",
+          "synonyms": [
+            "area inhabited or defended by an animal"
+          ]
+        },
+        {
+          "word": "come across",
+          "pos": "phr v",
+          "ipa": "/kʌm əˈkrɒs/",
+          "vi": "tình cờ bắt gặp, tìm thấy",
+          "boost": "meet or find unexpectedly",
+          "synonyms": [
+            "meet or find unexpectedly"
+          ]
+        },
+        {
+          "word": "lumber",
+          "pos": "v",
+          "ipa": "/ˈlʌmbə(r)/",
+          "vi": "di chuyển chậm chạp, nặng nề",
+          "boost": "move slowly and heavily",
+          "synonyms": [
+            "move slowly and heavily"
+          ]
+        },
+        {
+          "word": "ancient",
+          "pos": "adj",
+          "ipa": "/ˈeɪnʃənt/",
+          "vi": "cổ; cổ xưa",
+          "boost": "very old",
+          "synonyms": [
+            "very old"
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "formula": "[Place] often feature(s) [A, B, and C] where [condition].",
+          "example": "Remote volcanic islands often feature uneven lava plains, spiny cacti, and inhospitable terrain where thick vegetation only thrives on mist-covered peaks.",
+          "vi": "Các đảo núi lửa hẻo lánh thường có đồng bằng dung nham gồ ghề, xương rồng đầy gai và địa hình khắc nghiệt nơi thảm thực vật dày chỉ phát triển trên đỉnh núi phủ sương.",
+          "note": "Mô tả bối cảnh địa lý giàu hình ảnh với mệnh đề quan hệ “where”.",
+          "blank": "Remote volcanic islands often feature uneven lava plains, spiny cacti, and ___ terrain.",
+          "answer": "inhospitable"
+        },
+        {
+          "formula": "[Activity] expanded exponentially as [cause], while [parallel factor].",
+          "example": "Exploitation expanded exponentially as ships harvested slow, relatively immobile creatures for food, while settlers cleared habitat and introduced invasive animals that preyed on vulnerable young.",
+          "vi": "Việc khai thác tăng theo cấp số nhân khi tàu thuyền thu bắt các loài chậm chạp, ít di chuyển làm lương thực, trong khi người định cư phát quang môi trường sống và mang theo loài xâm lấn săn con non dễ tổn thương.",
+          "note": "Phó từ “exponentially” diễn tả tốc độ tăng vọt rất chính xác.",
+          "blank": "Exploitation expanded ___ as ships harvested slow, relatively immobile creatures for food.",
+          "answer": "exponentially"
+        },
+        {
+          "formula": "To prevent [bad outcome], [organisations] [action] until [threshold].",
+          "example": "To prevent extinction, dedicated breeding centres raised juvenile animals until they grew sturdy enough to survive independently.",
+          "vi": "Để ngăn nguy cơ tuyệt chủng, các trung tâm nhân giống chuyên trách nuôi dưỡng cá thể non cho tới khi chúng đủ cứng cáp để tự sinh tồn.",
+          "note": "Câu mục đích mở đầu ngắn gọn, trực tiếp.",
+          "blank": "To prevent extinction, dedicated breeding centres raised ___ animals until they grew sturdy enough to survive independently.",
+          "answer": "juvenile"
+        },
+        {
+          "formula": "[Action] created a pressing logistical problem: V-ing [challenge] demanded [cost].",
+          "example": "However, repatriation created a pressing logistical problem: moving hundreds of heavy individuals across rugged valleys demanded weeks of manual effort.",
+          "vi": "Tuy nhiên, việc tái thả về nơi gốc tạo ra bài toán hậu cần cấp bách: vận chuyển hàng trăm cá thể nặng qua thung lũng hiểm trở tốn hàng tuần công sức thủ công.",
+          "note": "Dùng dấu hai chấm giải thích cụ thể vấn đề vừa nêu.",
+          "blank": "However, repatriation created a pressing ___ problem: moving hundreds of heavy individuals across rugged valleys demanded weeks of manual effort.",
+          "answer": "logistical"
+        }
+      ],
+      "questions": [
+        {
+          "type": "tfng",
+          "q": "Thick plant life grows across all flat desert parts of the island equally.",
+          "answer": "FALSE",
+          "explain": "Đoạn A: \"thick vegetation only thrives on mist-covered peaks\"."
+        },
+        {
+          "type": "tfng",
+          "q": "The airlift team carefully respected the maximum payload of the aircraft.",
+          "answer": "TRUE",
+          "explain": "Đoạn D: \"packed animals into custom crates within the aircraft’s maximum payload\"."
+        },
+        {
+          "type": "mcq",
+          "q": "Why were native island species easy targets for visiting ships?",
+          "options": [
+            "They stayed underground in winter",
+            "They were slow and relatively immobile",
+            "They lived only near harbours",
+            "They could not see humans"
+          ],
+          "answer": 1,
+          "explain": "Đoạn B: \"harvested slow, relatively immobile creatures for food\"."
+        },
+        {
+          "type": "mcq",
+          "q": "Who helped prepare and carry out the unprecedented airlift?",
+          "options": [
+            "Local school students only",
+            "Volunteers, park wardens, and a flight crew",
+            "International tourists",
+            "Agricultural bankers"
+          ],
+          "answer": 1,
+          "explain": "Đoạn D: \"Volunteers, park wardens, and an experienced flight crew\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Invasive animals introduced by settlers damaged native ___ and preyed on young.",
+          "answer": "habitat",
+          "accept": [
+            "habitat"
+          ],
+          "explain": "Đoạn B: \"settlers cleared habitat and introduced invasive animals\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Released animals were returned safely to their ancestral ___.",
+          "answer": "territory",
+          "accept": [
+            "territory"
+          ],
+          "explain": "Đoạn D: \"releasing them safely onto ancestral territory\"."
+        }
+      ]
+    },
+    {
+      "id": "t3p2",
+      "test": 3,
+      "num": 2,
+      "title": "Health Sciences & Geography",
+      "subtitle": "Mối liên hệ giữa địa lý và sức khỏe cộng đồng",
+      "level": "C1",
+      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "paragraphs": [
+        "A. Although vaccination programmes have helped eradicate several severe illnesses, health challenges remain closely tied to geography. Warm, damp tropical regions foster mosquito breeding and malaria transmission, whereas high-altitude deserts face far lower rates of vector-borne infection.",
+        "B. Urban environments introduce distinct risks to public well-being. Dense traffic and coal-fired industry trap heavy smog inside expanding cities, contributing to rising respiratory diseases among both children and older residents.",
+        "C. Health geography addresses these patterns by overlaying disease frequency maps onto environmental data to detect meaningful correlation. Understanding where vulnerable communities live allows agencies to target prevention rather than reacting only after outbreaks spread.",
+        "D. A second branch examines healthcare provision itself. In both developed and developing nations, a sharp discrepancy often separates wealthy districts from remote villages. Analysts caution that overlooking geographic barriers leaves certain income brackets unable to access timely medical treatment."
+      ],
+      "vocab": [
+        {
+          "word": "eradicate",
+          "pos": "v",
+          "ipa": "/ɪˈrædɪkeɪt/",
+          "vi": "loại trừ hoàn toàn, xóa sổ",
+          "boost": "eliminate, wipe out completely",
+          "synonyms": [
+            "eliminate",
+            "wipe out completely"
+          ]
+        },
+        {
+          "word": "vaccination",
+          "pos": "n",
+          "ipa": "/ˌvæksɪˈneɪʃn/",
+          "vi": "sự tiêm chủng vắc-xin",
+          "boost": "immunization to prevent disease",
+          "synonyms": [
+            "immunization to prevent disease"
+          ]
+        },
+        {
+          "word": "prevalent",
+          "pos": "adj",
+          "ipa": "/ˈprevələnt/",
+          "vi": "phổ biến, thịnh hành",
+          "boost": "common, widespread",
+          "synonyms": [
+            "common",
+            "widespread"
+          ]
+        },
+        {
+          "word": "infection",
+          "pos": "n",
+          "ipa": "/ɪnˈfekʃn/",
+          "vi": "sự nhiễm trùng; bệnh nhiễm",
+          "boost": "disease caused by germs or viruses",
+          "synonyms": [
+            "disease caused by germs or viruses"
+          ]
+        },
+        {
+          "word": "resistant to",
+          "pos": "adj",
+          "ipa": "/rɪˈzɪstənt tuː/",
+          "vi": "kháng lại, không bị ảnh hưởng bởi",
+          "boost": "unaffected by, able to withstand",
+          "synonyms": [
+            "unaffected by",
+            "able to withstand"
+          ]
+        },
+        {
+          "word": "tropical",
+          "pos": "adj",
+          "ipa": "/ˈtrɒpɪkl/",
+          "vi": "thuộc nhiệt đới",
+          "boost": "hot and humid near the equator",
+          "synonyms": [
+            "hot and humid near the equator"
+          ]
+        },
+        {
+          "word": "foster",
+          "pos": "v",
+          "ipa": "/ˈfɒstə(r)/",
+          "vi": "thúc đẩy, tạo điều kiện cho",
+          "boost": "encourage, promote conditions for",
+          "synonyms": [
+            "encourage",
+            "promote conditions for"
+          ]
+        },
+        {
+          "word": "damp",
+          "pos": "adj",
+          "ipa": "/dæmp/",
+          "vi": "ẩm; ẩm ướt",
+          "boost": "moist, humid",
+          "synonyms": [
+            "moist",
+            "humid"
+          ]
+        },
+        {
+          "word": "desert",
+          "pos": "n, v",
+          "ipa": "/ˈdezət/",
+          "vi": "sa mạc; bỏ rơi",
+          "boost": "very dry land with sparse vegetation",
+          "synonyms": [
+            "very dry land with sparse vegetation"
+          ]
+        },
+        {
+          "word": "mosquito",
+          "pos": "n",
+          "ipa": "/məˈskiːtəʊ/",
+          "vi": "con muỗi",
+          "boost": "biting insect that can spread malaria",
+          "synonyms": [
+            "biting insect that can spread malaria"
+          ]
+        },
+        {
+          "word": "well-being",
+          "pos": "n",
+          "ipa": "/ˌwel ˈbiːɪŋ/",
+          "vi": "sức khỏe thể chất và tinh thần",
+          "boost": "health, comfort, and happiness",
+          "synonyms": [
+            "health",
+            "comfort",
+            "and happiness"
+          ]
+        },
+        {
+          "word": "smog",
+          "pos": "n [U]",
+          "ipa": "/smɒɡ/",
+          "vi": "khói bụi ô nhiễm",
+          "boost": "polluted hazy air",
+          "synonyms": [
+            "polluted hazy air"
+          ]
+        },
+        {
+          "word": "massive",
+          "pos": "adj",
+          "ipa": "/ˈmæsɪv/",
+          "vi": "to lớn; khổng lồ",
+          "boost": "huge, enormous",
+          "synonyms": [
+            "huge",
+            "enormous"
+          ]
+        },
+        {
+          "word": "re-emerge",
+          "pos": "v",
+          "ipa": "/ˌriː ɪˈmɜːdʒ/",
+          "vi": "tái xuất hiện",
+          "boost": "appear again, come back",
+          "synonyms": [
+            "appear again",
+            "come back"
+          ]
+        },
+        {
+          "word": "respiratory diseases",
+          "pos": "colloc",
+          "ipa": "",
+          "vi": "bệnh đường hô hấp",
+          "boost": "illnesses affecting the lungs and breathing",
+          "synonyms": []
+        },
+        {
+          "word": "cure",
+          "pos": "n, v",
+          "ipa": "/kjʊə/",
+          "vi": "phương thuốc; chữa khỏi",
+          "boost": "treatment that removes a disease",
+          "synonyms": [
+            "treatment that removes a disease"
+          ]
+        },
+        {
+          "word": "combination",
+          "pos": "n",
+          "ipa": "/ˌkɒmbɪˈneɪʃn/",
+          "vi": "sự kết hợp; sự phối hợp",
+          "boost": "mixture, blend",
+          "synonyms": [
+            "mixture",
+            "blend"
+          ]
+        },
+        {
+          "word": "aim",
+          "pos": "n, v",
+          "ipa": "/eɪm/",
+          "vi": "mục tiêu; nhắm tới",
+          "boost": "goal, target, purpose",
+          "synonyms": [
+            "goal",
+            "target",
+            "purpose"
+          ]
+        },
+        {
+          "word": "solution",
+          "pos": "n",
+          "ipa": "/səˈluːʃn/",
+          "vi": "giải pháp; dung dịch",
+          "boost": "answer, effective measure",
+          "synonyms": [
+            "answer",
+            "effective measure"
+          ]
+        },
+        {
+          "word": "prone to",
+          "pos": "adj",
+          "ipa": "/prəʊn tuː/",
+          "vi": "dễ bị, dễ mắc phải",
+          "boost": "likely to suffer from something harmful",
+          "synonyms": [
+            "likely to suffer from something harmful"
+          ]
+        },
+        {
+          "word": "prevent",
+          "pos": "v",
+          "ipa": "/prɪˈvent/",
+          "vi": "ngăn chặn, phòng ngừa",
+          "boost": "stop from occurring",
+          "synonyms": [
+            "stop from occurring"
+          ]
+        },
+        {
+          "word": "frequency",
+          "pos": "n",
+          "ipa": "/ˈfriːkwənsi/",
+          "vi": "tần suất; tần số",
+          "boost": "rate of occurrence",
+          "synonyms": [
+            "rate of occurrence"
+          ]
+        },
+        {
+          "word": "overlay",
+          "pos": "v",
+          "ipa": "/ˌəʊvəˈleɪ/",
+          "vi": "phủ lên, lồng ghép lên trên",
+          "boost": "place one layer of data over another",
+          "synonyms": [
+            "place one layer of data over another"
+          ]
+        },
+        {
+          "word": "correlation",
+          "pos": "n",
+          "ipa": "/ˌkɒrəˈleɪʃn/",
+          "vi": "mối tương quan",
+          "boost": "association, link, statistical connection",
+          "synonyms": [
+            "association",
+            "link",
+            "statistical connection"
+          ]
+        },
+        {
+          "word": "spread",
+          "pos": "n, v",
+          "ipa": "/spred/",
+          "vi": "sự lan rộng; lan truyền; phết",
+          "boost": "expand, transmit more widely",
+          "synonyms": [
+            "expand",
+            "transmit more widely"
+          ]
+        },
+        {
+          "word": "interactions",
+          "pos": "n",
+          "ipa": "/ˌɪntərˈækʃn/",
+          "vi": "sự tương tác; sự giao tiếp",
+          "boost": "mutual effects, connections",
+          "synonyms": [
+            "mutual effects",
+            "connections"
+          ]
+        },
+        {
+          "word": "lead to",
+          "pos": "phr v",
+          "ipa": "/liːd tuː/",
+          "vi": "dẫn đến, gây ra",
+          "boost": "cause, bring about",
+          "synonyms": [
+            "cause",
+            "bring about"
+          ]
+        },
+        {
+          "word": "vulnerable",
+          "pos": "adj",
+          "ipa": "/ˈvʌlnərəbl/",
+          "vi": "dễ bị tổn thương, dễ chịu tác động xấu",
+          "boost": "weak, easily affected by harm",
+          "synonyms": [
+            "weak",
+            "easily affected by harm"
+          ]
+        },
+        {
+          "word": "provision",
+          "pos": "n",
+          "ipa": "/prəˈvɪʒn/",
+          "vi": "sự cung cấp; điều khoản; lương thực dự trữ",
+          "boost": "supplying needed services or resources",
+          "synonyms": [
+            "supplying needed services or resources"
+          ]
+        },
+        {
+          "word": "developed",
+          "pos": "adj",
+          "ipa": "/dɪˈveləpt/",
+          "vi": "phát triển; tiên tiến",
+          "boost": "economically advanced nation",
+          "synonyms": [
+            "economically advanced nation"
+          ]
+        },
+        {
+          "word": "developing",
+          "pos": "adj",
+          "ipa": "/dɪˈveləpɪŋ/",
+          "vi": "đang phát triển",
+          "boost": "lower-income growing nation",
+          "synonyms": [
+            "lower-income growing nation"
+          ]
+        },
+        {
+          "word": "discrepancy",
+          "pos": "n",
+          "ipa": "/dɪˈskrepənsi/",
+          "vi": "sự chênh lệch, bất nhất",
+          "boost": "gap, inconsistency, difference",
+          "synonyms": [
+            "gap",
+            "inconsistency",
+            "difference"
+          ]
+        },
+        {
+          "word": "bracket",
+          "pos": "n",
+          "ipa": "/ˈbrækɪt/",
+          "vi": "nhóm, mức (vd: thu nhập)",
+          "boost": "group, category, range",
+          "synonyms": [
+            "group",
+            "category",
+            "range"
+          ]
+        },
+        {
+          "word": "overlook",
+          "pos": "v",
+          "ipa": "/ˌəʊvəˈlʊk/",
+          "vi": "bỏ sót; làm ngơ; nhìn ra",
+          "boost": "ignore, fail to notice",
+          "synonyms": [
+            "ignore",
+            "fail to notice"
+          ]
+        },
+        {
+          "word": "constitute",
+          "pos": "v",
+          "ipa": "/ˈkɒnstɪtjuːt/",
+          "vi": "cấu thành; tạo thành",
+          "boost": "form, represent, make up",
+          "synonyms": [
+            "form",
+            "represent",
+            "make up"
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "formula": "Although [achievement], [issue] remain(s) closely tied to [factor].",
+          "example": "Although vaccination programmes have helped eradicate several severe illnesses, health challenges remain closely tied to geography.",
+          "vi": "Dù các chương trình tiêm chủng đã giúp loại trừ nhiều căn bệnh nghiêm trọng, những thách thức sức khỏe vẫn gắn chặt với yếu tố địa lý.",
+          "note": "Mở bài học thuật nêu rõ sự chuyển ý từ thành tựu sang thách thức còn lại.",
+          "blank": "Although vaccination programmes have helped ___ several severe illnesses, health challenges remain closely tied to geography.",
+          "answer": "eradicate"
+        },
+        {
+          "formula": "[Branch/field] addresses [patterns] by V-ing [method] to detect [relationship].",
+          "example": "Health geography addresses these patterns by overlaying disease frequency maps onto environmental data to detect meaningful correlation.",
+          "vi": "Địa lý y tế giải quyết những mô hình này bằng cách chồng ghép bản đồ tần suất bệnh lên dữ liệu môi trường để phát hiện mối tương quan có ý nghĩa.",
+          "note": "Rất mạnh khi giải thích phương pháp nghiên cứu trong Reading/Writing.",
+          "blank": "Health geography addresses these patterns by overlaying disease frequency maps onto environmental data to detect meaningful ___.",
+          "answer": "correlation"
+        },
+        {
+          "formula": "In both [A] and [B], a sharp discrepancy often separates [X] from [Y].",
+          "example": "In both developed and developing nations, a sharp discrepancy often separates wealthy districts from remote villages.",
+          "vi": "Ở cả quốc gia phát triển lẫn đang phát triển, một sự chênh lệch rõ rệt thường ngăn cách các khu giàu có với những ngôi làng hẻo lánh.",
+          "note": "Từ “discrepancy” là paraphrase đẳng cấp cho “big difference”.",
+          "blank": "In both developed and developing nations, a sharp ___ often separates wealthy districts from remote villages.",
+          "answer": "discrepancy"
+        },
+        {
+          "formula": "Analysts caution that V-ing [mistake] leaves [group] unable to [action].",
+          "example": "Analysts caution that overlooking geographic barriers leaves certain income brackets unable to access timely medical treatment.",
+          "vi": "Các nhà phân tích cảnh báo rằng việc bỏ qua rào cản địa lý khiến một số nhóm thu nhập không thể tiếp cận điều trị y tế kịp thời.",
+          "note": "Cấu trúc “leave + O + adj” gọn và giàu sức diễn đạt.",
+          "blank": "Analysts caution that ___ geographic barriers leaves certain income brackets unable to access timely medical treatment.",
+          "answer": "overlooking"
+        }
+      ],
+      "questions": [
+        {
+          "type": "tfng",
+          "q": "Malaria spreads as easily in high-altitude deserts as in humid tropical zones.",
+          "answer": "FALSE",
+          "explain": "Đoạn A: \"high-altitude deserts face far lower rates of vector-borne infection\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Geographic healthcare gaps exist only in developing countries.",
+          "answer": "FALSE",
+          "explain": "Đoạn D: \"In both developed and developing nations, a sharp discrepancy often separates wealthy districts from remote villages\"."
+        },
+        {
+          "type": "mcq",
+          "q": "What contributes to rising respiratory diseases in large cities?",
+          "options": [
+            "Excessive green parks",
+            "Traffic and coal-fired industry trapping smog",
+            "Frequent coastal rainstorms",
+            "Low population density"
+          ],
+          "answer": 1,
+          "explain": "Đoạn B: \"Dense traffic and coal-fired industry trap heavy smog... contributing to rising respiratory diseases\"."
+        },
+        {
+          "type": "mcq",
+          "q": "Why do health geographers overlay disease maps with environmental data?",
+          "options": [
+            "To sell real estate",
+            "To detect correlations and target prevention early",
+            "To close local clinics",
+            "To track airline luggage"
+          ],
+          "answer": 1,
+          "explain": "Đoạn C: \"detect meaningful correlation... target prevention rather than reacting only after outbreaks spread\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Humid tropical climates ___ conditions for mosquito breeding.",
+          "answer": "foster",
+          "accept": [
+            "foster"
+          ],
+          "explain": "Đoạn A: \"tropical regions foster mosquito breeding\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Researchers study disparities in healthcare ___ across regions.",
+          "answer": "provision",
+          "accept": [
+            "provision"
+          ],
+          "explain": "Đoạn D: \"A second branch examines healthcare provision itself\"."
+        }
+      ]
+    },
+    {
+      "id": "t3p3",
+      "test": 3,
+      "num": 3,
+      "title": "Music, Brain & Emotion",
+      "subtitle": "Cơ chế thần kinh khiến âm nhạc khơi gợi cảm xúc",
+      "level": "C1",
+      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "paragraphs": [
+        "A. Music is an abstract art form devoid of explicit language, yet our bodies betray clear physical signs of emotional arousal when a favourite melody plays. Pupils dilate, heart rates climb, and brain imaging studies reveal strong neural activity linked to pleasure.",
+        "B. To uncover the precise mechanism underpinning this response, scientists combined scanning methods to monitor dopamine during carefully designed experiments. They narrowed down hundreds of volunteers to small groups who brought personal playlists across every musical genre.",
+        "C. Surprisingly, dopamine surges peaked shortly before each listener’s favourite climax rather than only during the moment itself. Researchers concluded that the brain actively tries to anticipate unfolding musical patterns, rewarding listeners as expectations build.",
+        "D. Composers instinctively apply this psychological principle by creating intricate structures filled with suspenseful tension. By delaying a familiar chord before resolving it at the end, musicians turn unfulfilled expectations into lasting emotional power."
+      ],
+      "vocab": [
+        {
+          "word": "devoid",
+          "pos": "adj",
+          "ipa": "/dɪˈvɔɪd/",
+          "vi": "hoàn toàn thiếu (devoid of)",
+          "boost": "completely lacking in",
+          "synonyms": [
+            "completely lacking in"
+          ]
+        },
+        {
+          "word": "betray",
+          "pos": "v",
+          "ipa": "/bɪˈtreɪ/",
+          "vi": "phản bội; để lộ",
+          "boost": "reveal unintentionally, show signs of",
+          "synonyms": [
+            "reveal unintentionally",
+            "show signs of"
+          ]
+        },
+        {
+          "word": "symptom",
+          "pos": "n",
+          "ipa": "/ˈsɪmptəm/",
+          "vi": "triệu chứng; dấu hiệu",
+          "boost": "sign, indicator",
+          "synonyms": [
+            "sign",
+            "indicator"
+          ]
+        },
+        {
+          "word": "arousal",
+          "pos": "n",
+          "ipa": "/əˈraʊzl/",
+          "vi": "sự hưng phấn, kích thích cảm xúc",
+          "boost": "heightened excitement or alertness",
+          "synonyms": [
+            "heightened excitement or alertness"
+          ]
+        },
+        {
+          "word": "dilate",
+          "pos": "v",
+          "ipa": "/daɪˈleɪt/",
+          "vi": "giãn nở, mở rộng (đồng tử)",
+          "boost": "open wider, expand",
+          "synonyms": [
+            "open wider",
+            "expand"
+          ]
+        },
+        {
+          "word": "reveal",
+          "pos": "v",
+          "ipa": "/rɪˈviːl/",
+          "vi": "tiết lộ, bộc lộ",
+          "boost": "uncover, make known",
+          "synonyms": [
+            "uncover",
+            "make known"
+          ]
+        },
+        {
+          "word": "precise",
+          "pos": "adj",
+          "ipa": "/prɪˈsaɪs/",
+          "vi": "chính xác, tỉ mỉ",
+          "boost": "exact, accurate",
+          "synonyms": [
+            "exact",
+            "accurate"
+          ]
+        },
+        {
+          "word": "underpin",
+          "pos": "v",
+          "ipa": "/ˌʌndəˈpɪn/",
+          "vi": "làm nền tảng, củng cố",
+          "boost": "support, form the basis of",
+          "synonyms": [
+            "support",
+            "form the basis of"
+          ]
+        },
+        {
+          "word": "potent",
+          "pos": "adj",
+          "ipa": "/ˈpəʊtnt/",
+          "vi": "mạnh mẽ, có hiệu lực cao; có sức thuyết phục",
+          "boost": "strong, powerful",
+          "synonyms": [
+            "strong",
+            "powerful"
+          ]
+        },
+        {
+          "word": "stimulus",
+          "pos": "n",
+          "ipa": "/ˈstɪmjələs/",
+          "vi": "tác nhân kích thích",
+          "boost": "trigger causing a response",
+          "synonyms": [
+            "trigger causing a response"
+          ]
+        },
+        {
+          "word": "involve",
+          "pos": "v",
+          "ipa": "/ɪnˈvɒlv/",
+          "vi": "bao gồm; liên quan đến; lôi kéo",
+          "boost": "include, require",
+          "synonyms": [
+            "include",
+            "require"
+          ]
+        },
+        {
+          "word": "experiment",
+          "pos": "n, v",
+          "ipa": "/ɪkˈsperɪmənt/",
+          "vi": "thí nghiệm, cuộc thử nghiệm; thử nghiệm",
+          "boost": "scientific test, study",
+          "synonyms": [
+            "scientific test",
+            "study"
+          ]
+        },
+        {
+          "word": "straightforward",
+          "pos": "adj",
+          "ipa": "/ˌstreɪtˈfɔːwəd/",
+          "vi": "dễ hiểu, đơn giản; thẳng thắn",
+          "boost": "simple, easy to understand",
+          "synonyms": [
+            "simple",
+            "easy to understand"
+          ]
+        },
+        {
+          "word": "narrow down",
+          "pos": "phr v",
+          "ipa": "/ˈnærəʊ daʊn/",
+          "vi": "thu hẹp phạm vi lựa chọn",
+          "boost": "reduce options to a smaller set",
+          "synonyms": [
+            "reduce options to a smaller set"
+          ]
+        },
+        {
+          "word": "genre",
+          "pos": "n",
+          "ipa": "/ˈʒɒnrə/",
+          "vi": "thể loại (văn học, nghệ thuật, âm nhạc)",
+          "boost": "category or style of music or art",
+          "synonyms": [
+            "category or style of music or art"
+          ]
+        },
+        {
+          "word": "monitor",
+          "pos": "n, v",
+          "ipa": "/ˈmɒnɪtə(r)/",
+          "vi": "màn hình; theo dõi, giám sát",
+          "boost": "observe, measure closely",
+          "synonyms": [
+            "observe",
+            "measure closely"
+          ]
+        },
+        {
+          "word": "combine",
+          "pos": "v",
+          "ipa": "/kəmˈbaɪn/",
+          "vi": "kết hợp; phối hợp",
+          "boost": "mix, integrate",
+          "synonyms": [
+            "mix",
+            "integrate"
+          ]
+        },
+        {
+          "word": "trigger",
+          "pos": "n",
+          "ipa": "/ˈtrɪɡə/",
+          "vi": "nguyên nhân gây ra; cò súng",
+          "boost": "activate, set off, cause",
+          "synonyms": [
+            "activate",
+            "set off",
+            "cause"
+          ]
+        },
+        {
+          "word": "mood",
+          "pos": "n",
+          "ipa": "/muːd/",
+          "vi": "tâm trạng; tính khí",
+          "boost": "emotional state, feeling",
+          "synonyms": [
+            "emotional state",
+            "feeling"
+          ]
+        },
+        {
+          "word": "anticipate",
+          "pos": "v",
+          "ipa": "/ænˈtɪsɪpeɪt/",
+          "vi": "dự đoán; lường trước",
+          "boost": "expect, look forward to",
+          "synonyms": [
+            "expect",
+            "look forward to"
+          ]
+        },
+        {
+          "word": "purpose",
+          "pos": "n",
+          "ipa": "/ˈpɜːpəs/",
+          "vi": "mục đích, ý định",
+          "boost": "aim, objective",
+          "synonyms": [
+            "aim",
+            "objective"
+          ]
+        },
+        {
+          "word": "climax",
+          "pos": "n",
+          "ipa": "/ˈklaɪmæks/",
+          "vi": "cao trào, đỉnh điểm",
+          "boost": "most intense or exciting moment",
+          "synonyms": [
+            "most intense or exciting moment"
+          ]
+        },
+        {
+          "word": "surge",
+          "pos": "n, v",
+          "ipa": "/sɜːdʒ/",
+          "vi": "sự tăng vọt; dâng lên, tăng mạnh",
+          "boost": "sudden sharp rise or rush",
+          "synonyms": [
+            "sudden sharp rise or rush"
+          ]
+        },
+        {
+          "word": "intricate",
+          "pos": "adj",
+          "ipa": "/ˈɪntrɪkət/",
+          "vi": "phức tạp, tinh xảo",
+          "boost": "complicated, highly detailed",
+          "synonyms": [
+            "complicated",
+            "highly detailed"
+          ]
+        },
+        {
+          "word": "symphony",
+          "pos": "n",
+          "ipa": "/ˈsɪmfəni/",
+          "vi": "bản giao hưởng",
+          "boost": "extended orchestral musical work",
+          "synonyms": [
+            "extended orchestral musical work"
+          ]
+        },
+        {
+          "word": "demonstrate",
+          "pos": "v",
+          "ipa": "/ˈdemənstreɪt/",
+          "vi": "chứng minh; trình bày; biểu tình",
+          "boost": "show, prove",
+          "synonyms": [
+            "show",
+            "prove"
+          ]
+        },
+        {
+          "word": "pattern",
+          "pos": "n",
+          "ipa": "/ˈpætən/",
+          "vi": "mẫu; hoa văn; khuôn mẫu; xu hướng",
+          "boost": "repeated arrangement or sequence",
+          "synonyms": [
+            "repeated arrangement or sequence"
+          ]
+        },
+        {
+          "word": "principle",
+          "pos": "n",
+          "ipa": "/ˈprɪnsəpl/",
+          "vi": "nguyên tắc; nguyên lý",
+          "boost": "theory, fundamental rule",
+          "synonyms": [
+            "theory",
+            "fundamental rule"
+          ]
+        },
+        {
+          "word": "analyze",
+          "pos": "v",
+          "ipa": "/ˈænəlaɪz/",
+          "vi": "phân tích",
+          "boost": "examine thoroughly",
+          "synonyms": [
+            "examine thoroughly"
+          ]
+        },
+        {
+          "word": "flirtation",
+          "pos": "n",
+          "ipa": "/flɜːˈteɪʃn/",
+          "vi": "sự tiếp cận thoáng qua, thử nghiệm",
+          "boost": "brief playful engagement with an idea",
+          "synonyms": [
+            "brief playful engagement with an idea"
+          ]
+        },
+        {
+          "word": "preserve",
+          "pos": "v",
+          "ipa": "/prɪˈzɜːv/",
+          "vi": "bảo tồn; giữ gìn; bảo quản",
+          "boost": "maintain, protect",
+          "synonyms": [
+            "maintain",
+            "protect"
+          ]
+        },
+        {
+          "word": "beg",
+          "pos": "v",
+          "ipa": "/beɡ/",
+          "vi": "van xin; xin",
+          "boost": "strongly crave or ask for",
+          "synonyms": [
+            "strongly crave or ask for"
+          ]
+        },
+        {
+          "word": "chord",
+          "pos": "n",
+          "ipa": "/kɔːd/",
+          "vi": "hợp âm",
+          "boost": "notes played together harmoniously",
+          "synonyms": [
+            "notes played together harmoniously"
+          ]
+        },
+        {
+          "word": "suspenseful",
+          "pos": "adj",
+          "ipa": "/səˈspensfl/",
+          "vi": "hồi hộp, kịch tính",
+          "boost": "excitingly uncertain about what comes next",
+          "synonyms": [
+            "excitingly uncertain about what comes next"
+          ]
+        },
+        {
+          "word": "tension",
+          "pos": "n",
+          "ipa": "/ˈtenʃn/",
+          "vi": "sự căng thẳng; sự căng",
+          "boost": "nervous anticipation, strain",
+          "synonyms": [
+            "nervous anticipation",
+            "strain"
+          ]
+        },
+        {
+          "word": "unfulfilled",
+          "pos": "adj",
+          "ipa": "/ˌʌnfʊlˈfɪld/",
+          "vi": "chưa được đáp ứng/thực hiện",
+          "boost": "unsatisfied, not yet met",
+          "synonyms": [
+            "unsatisfied",
+            "not yet met"
+          ]
+        },
+        {
+          "word": "emotion",
+          "pos": "n",
+          "ipa": "/ɪˈməʊʃn/",
+          "vi": "cảm xúc",
+          "boost": "feeling, inner sensation",
+          "synonyms": [
+            "feeling",
+            "inner sensation"
+          ]
+        },
+        {
+          "word": "unfolding",
+          "pos": "v",
+          "ipa": "/ʌnˈfəʊld/",
+          "vi": "mở ra; diễn ra dần dần",
+          "boost": "gradually happening or revealing itself",
+          "synonyms": [
+            "gradually happening or revealing itself"
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "formula": "[X] is [adj] devoid of [Y], yet [surprising contrast].",
+          "example": "Music is an abstract art form devoid of explicit language, yet our bodies betray clear physical signs of emotional arousal when a favourite melody plays.",
+          "vi": "Âm nhạc là loại hình nghệ thuật trừu tượng không chứa ngôn từ tường minh, nhưng cơ thể chúng ta lại bộc lộ những dấu hiệu sinh lý rõ rệt của sự hưng phấn cảm xúc khi giai điệu yêu thích vang lên.",
+          "note": "Cụm “devoid of” (hoàn toàn thiếu) nâng cấp thay cho “without”.",
+          "blank": "Music is an abstract art form ___ of explicit language, yet our bodies betray clear physical signs of emotional arousal.",
+          "answer": "devoid"
+        },
+        {
+          "formula": "To uncover [mechanism] underpinning [effect], scientists [method].",
+          "example": "To uncover the precise mechanism underpinning this response, scientists combined scanning methods to monitor dopamine during carefully designed experiments.",
+          "vi": "Để khám phá cơ chế chính xác làm nền tảng cho phản ứng này, các nhà khoa học đã kết hợp nhiều phương pháp quét não nhằm theo dõi dopamine trong các thí nghiệm thiết kế kỹ lưỡng.",
+          "note": "“Underpinning” cực kỳ ăn điểm khi bàn về nền tảng của một hiện tượng.",
+          "blank": "To uncover the precise mechanism ___ this response, scientists combined scanning methods.",
+          "answer": "underpinning"
+        },
+        {
+          "formula": "Surprisingly, [metric] peaked [time] before [event] rather than only during [event].",
+          "example": "Surprisingly, dopamine surges peaked shortly before each listener’s favourite climax rather than only during the moment itself.",
+          "vi": "Đáng ngạc nhiên là các đợt tăng vọt dopamine đạt đỉnh ngay trước đoạn cao trào yêu thích của mỗi người nghe chứ không chỉ trong chính khoảnh khắc đó.",
+          "note": "Mẫu so sánh thời điểm sắc nét cho cả Reading và Writing Task 1.",
+          "blank": "Surprisingly, dopamine ___ peaked shortly before each listener’s favourite climax.",
+          "answer": "surges"
+        },
+        {
+          "formula": "By V-ing [technique], [creators] turn [A] into [B].",
+          "example": "By delaying a familiar chord before resolving it at the end, musicians turn unfulfilled expectations into lasting emotional power.",
+          "vi": "Bằng cách trì hoãn một hợp âm quen thuộc trước khi giải quyết nó ở đoạn kết, các nhạc sĩ biến những kỳ vọng chưa được đáp ứng thành sức mạnh cảm xúc bền lâu.",
+          "note": "Cấu trúc “turn A into B” gọn và giàu hình ảnh.",
+          "blank": "By delaying a familiar chord before resolving it at the end, musicians turn ___ expectations into lasting emotional power.",
+          "answer": "unfulfilled"
+        }
+      ],
+      "questions": [
+        {
+          "type": "tfng",
+          "q": "Dopamine levels peaked strictly after a song finished playing.",
+          "answer": "FALSE",
+          "explain": "Đoạn C: \"dopamine surges peaked shortly before each listener’s favourite climax\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Volunteers in the study were only allowed to listen to classical symphony tracks.",
+          "answer": "FALSE",
+          "explain": "Đoạn B: \"brought personal playlists across every musical genre\"."
+        },
+        {
+          "type": "mcq",
+          "q": "What physical reaction shows emotional arousal to favourite music?",
+          "options": [
+            "Pupils dilate and heart rates rise",
+            "Body temperature drops sharply",
+            "Hearing permanently pauses",
+            "Breathing stops for ten seconds"
+          ],
+          "answer": 0,
+          "explain": "Đoạn A: \"Pupils dilate, heart rates climb\"."
+        },
+        {
+          "type": "mcq",
+          "q": "How do composers build emotional tension?",
+          "options": [
+            "By removing rhythm completely",
+            "By delaying a familiar chord before resolving it",
+            "By playing only a single loud note",
+            "By repeating identical loops forever"
+          ],
+          "answer": 1,
+          "explain": "Đoạn D: \"delaying a familiar chord before resolving it at the end\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Brain scans help researchers ___ dopamine activity during experiments.",
+          "answer": "monitor",
+          "accept": [
+            "monitor"
+          ],
+          "explain": "Đoạn B: \"monitor dopamine during carefully designed experiments\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: The brain actively tries to ___ unfolding musical patterns.",
+          "answer": "anticipate",
+          "accept": [
+            "anticipate"
+          ],
+          "explain": "Đoạn C: \"actively tries to anticipate unfolding musical patterns\"."
+        }
+      ]
+    }
+  ]
+}

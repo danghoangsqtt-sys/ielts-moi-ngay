@@ -1,0 +1,1325 @@
+{
+  "test": 1,
+  "title": "Test 1",
+  "passages": [
+    {
+      "id": "t1p1",
+      "test": 1,
+      "num": 1,
+      "title": "Cork & Natural Materials",
+      "subtitle": "Vật liệu tự nhiên từ vỏ cây sồi bần",
+      "level": "B2",
+      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "paragraphs": [
+        "A. Cork, harvested from the outer bark of the Mediterranean oak, remains a remarkable natural material. It is light, buoyant, tough, and elastic, allowing compressed stoppers to return to their original shape after pressure is released. Unlike many synthetic foams, cork cells trap microscopic pockets of air that naturally insulate buildings against both heat and noise.",
+        "B. Because the tree is fire-resistant, its thick outer layer shields living tissue during dry summer seasons. Oak groves flourish in poor, sandy soil where moisture and nutrients are limited, and they help prevent desertification by binding fragile topsoil. Farmers cultivate these forests sustainably without ever felling the tree itself.",
+        "C. Harvesting cork requires both patience and specialised skill. No mechanical tool can strip the bark safely without damaging the trunk, so trained workers peel curved sheets carefully by hand every nine to twelve years. The raw slabs are dried outdoors and boiled in water to clean impurities before factories turn them into thermal panels, acoustic tiles, or wine stoppers.",
+        "D. In recent decades, plastic and metal screw caps have challenged cork’s virtual monopoly in bottling because they are cheaper to manufacture and cannot spoil drinks with mould compounds. Nevertheless, growing interest in sustainable architecture and biodiversity has restored demand for this renewable substitute across global markets."
+      ],
+      "vocab": [
+        {
+          "word": "remarkable",
+          "pos": "adj",
+          "ipa": "/rɪˈmɑːkəbl/",
+          "vi": "đáng chú ý; phi thường",
+          "boost": "extraordinary, outstanding, significant, incredible",
+          "synonyms": [
+            "extraordinary",
+            "outstanding",
+            "significant",
+            "incredible"
+          ]
+        },
+        {
+          "word": "tough",
+          "pos": "adj",
+          "ipa": "/tʌf/",
+          "vi": "khó khăn; cứng rắn; dai",
+          "boost": "strong, durable",
+          "synonyms": [
+            "strong",
+            "durable"
+          ]
+        },
+        {
+          "word": "elastic",
+          "pos": "n, adj",
+          "ipa": "/ɪˈlæstɪk/",
+          "vi": "dây chun; có tính đàn hồi, co giãn, linh hoạt",
+          "boost": "stretchy, flexible",
+          "synonyms": [
+            "stretchy",
+            "flexible"
+          ]
+        },
+        {
+          "word": "buoyant",
+          "pos": "adj",
+          "ipa": "/ˈbɔɪənt/",
+          "vi": "có sức nổi, nhẹ nổi trên nước",
+          "boost": "able to float",
+          "synonyms": [
+            "able to float"
+          ]
+        },
+        {
+          "word": "fire-resistant",
+          "pos": "adj",
+          "ipa": "/ˈfaɪə rɪˌzɪstənt/",
+          "vi": "chịu lửa, chống cháy",
+          "boost": "unaffected by fire",
+          "synonyms": [
+            "unaffected by fire"
+          ]
+        },
+        {
+          "word": "extraordinary",
+          "pos": "adj",
+          "ipa": "/ɪkˈstrɔːdnri/",
+          "vi": "phi thường; lạ thường",
+          "boost": "remarkable, outstanding, significant",
+          "synonyms": [
+            "remarkable",
+            "outstanding",
+            "significant"
+          ]
+        },
+        {
+          "word": "insulate",
+          "pos": "v",
+          "ipa": "/ˈɪnsjuleɪt/",
+          "vi": "cách nhiệt, cách âm, cách điện",
+          "boost": "cover or protect to stop heat, sound, or electricity getting in or out",
+          "synonyms": [
+            "cover or protect to stop heat",
+            "sound",
+            "or electricity getting in or out"
+          ]
+        },
+        {
+          "word": "particular",
+          "pos": "adj",
+          "ipa": "/pəˈtɪkjələ/",
+          "vi": "cụ thể; đặc biệt; kỹ tính",
+          "boost": "unique, specific",
+          "synonyms": [
+            "unique",
+            "specific"
+          ]
+        },
+        {
+          "word": "replicate",
+          "pos": "v",
+          "ipa": "/ˈreplɪkeɪt/",
+          "vi": "lặp lại (kết quả)",
+          "boost": "duplicate, copy",
+          "synonyms": [
+            "duplicate",
+            "copy"
+          ]
+        },
+        {
+          "word": "pressure",
+          "pos": "n",
+          "ipa": "/ˈpreʃə(r)/",
+          "vi": "áp lực; áp suất",
+          "boost": "stress, force",
+          "synonyms": [
+            "stress",
+            "force"
+          ]
+        },
+        {
+          "word": "flourish",
+          "pos": "n, v",
+          "ipa": "/ˈflʌrɪʃ/",
+          "vi": "phát triển mạnh; hưng thịnh; động tác trang trí",
+          "boost": "grow well, thrive",
+          "synonyms": [
+            "grow well",
+            "thrive"
+          ]
+        },
+        {
+          "word": "thrive",
+          "pos": "v",
+          "ipa": "/θraɪv/",
+          "vi": "phát triển mạnh, thịnh vượng",
+          "boost": "flourish, prosper",
+          "synonyms": [
+            "flourish",
+            "prosper"
+          ]
+        },
+        {
+          "word": "soil",
+          "pos": "n, v",
+          "ipa": "/sɔɪl/",
+          "vi": "đất trồng; làm bẩn",
+          "boost": "the top layer of earth in which plants grow",
+          "synonyms": []
+        },
+        {
+          "word": "moisture",
+          "pos": "n",
+          "ipa": "/ˈmɔɪstʃə(r)/",
+          "vi": "độ ẩm; hơi ẩm",
+          "boost": "wetness, dampness",
+          "synonyms": [
+            "wetness",
+            "dampness"
+          ]
+        },
+        {
+          "word": "nutrient",
+          "pos": "n",
+          "ipa": "/ˈnjuːtriənt/",
+          "vi": "chất dinh dưỡng; dưỡng chất",
+          "boost": "substance providing food needed for living things to grow",
+          "synonyms": []
+        },
+        {
+          "word": "patience",
+          "pos": "n",
+          "ipa": "/ˈpeɪʃns/",
+          "vi": "sự kiên nhẫn; lòng nhẫn nại",
+          "boost": "ability to keep waiting calmly for a long time",
+          "synonyms": []
+        },
+        {
+          "word": "strip",
+          "pos": "n, v",
+          "ipa": "/strɪp/",
+          "vi": "dải; mảnh dài; lột bỏ",
+          "boost": "remove a covering layer from a surface",
+          "synonyms": [
+            "remove a covering layer from a surface"
+          ]
+        },
+        {
+          "word": "specialised",
+          "pos": "v",
+          "ipa": "/ˈspeʃəlaɪz/",
+          "vi": "chuyên về, chuyên môn hóa",
+          "boost": "trained or designed for a particular purpose",
+          "synonyms": []
+        },
+        {
+          "word": "mechanical",
+          "pos": "adj",
+          "ipa": "/məˈkænɪkl/",
+          "vi": "thuộc cơ khí; máy móc",
+          "boost": "motorized, operated by machines",
+          "synonyms": [
+            "motorized",
+            "operated by machines"
+          ]
+        },
+        {
+          "word": "boil",
+          "pos": "v",
+          "ipa": "/bɔɪl/",
+          "vi": "đun sôi; luộc",
+          "boost": "heat or wash in boiling water",
+          "synonyms": [
+            "heat or wash in boiling water"
+          ]
+        },
+        {
+          "word": "thermal",
+          "pos": "adj",
+          "ipa": "/ˈθɜːml/",
+          "vi": "thuộc nhiệt",
+          "boost": "relating to or caused by heat",
+          "synonyms": [
+            "relating to or caused by heat"
+          ]
+        },
+        {
+          "word": "acoustic",
+          "pos": "adj",
+          "ipa": "/əˈkuːstɪk/",
+          "vi": "thuộc âm thanh; âm học",
+          "boost": "relating to sound and hearing",
+          "synonyms": [
+            "relating to sound and hearing"
+          ]
+        },
+        {
+          "word": "manufacture",
+          "pos": "n, v",
+          "ipa": "/ˌmænjuˈfæktʃə/",
+          "vi": "sản xuất; sự chế tạo",
+          "boost": "production, making goods",
+          "synonyms": [
+            "production",
+            "making goods"
+          ]
+        },
+        {
+          "word": "monopoly",
+          "pos": "n",
+          "ipa": "/məˈnɒpəli/",
+          "vi": "độc quyền",
+          "boost": "complete control of a market with no competitors",
+          "synonyms": []
+        },
+        {
+          "word": "spoil",
+          "pos": "v",
+          "ipa": "/spɔɪl/",
+          "vi": "làm hỏng; chiều hư",
+          "boost": "ruin, destroy, damage",
+          "synonyms": [
+            "ruin",
+            "destroy",
+            "damage"
+          ]
+        },
+        {
+          "word": "substitute",
+          "pos": "n, v",
+          "ipa": "/ˈsʌbstɪtjuːt/",
+          "vi": "vật thay thế; thay thế",
+          "boost": "replacement used instead of something else",
+          "synonyms": [
+            "replacement used instead of something else"
+          ]
+        },
+        {
+          "word": "sustainable",
+          "pos": "adj",
+          "ipa": "/səˈsteɪnəbl/",
+          "vi": "bền vững",
+          "boost": "able to continue without harming the environment",
+          "synonyms": []
+        },
+        {
+          "word": "biodiversity",
+          "pos": "n",
+          "ipa": "/ˌbaɪəʊdaɪˈvɜːsəti/",
+          "vi": "đa dạng sinh học",
+          "boost": "variety of plants and animals in a place",
+          "synonyms": [
+            "variety of plants and animals in a place"
+          ]
+        },
+        {
+          "word": "prevent",
+          "pos": "v",
+          "ipa": "/prɪˈvent/",
+          "vi": "ngăn chặn, phòng ngừa",
+          "boost": "stop something from happening",
+          "synonyms": [
+            "stop something from happening"
+          ]
+        },
+        {
+          "word": "desertification",
+          "pos": "n",
+          "ipa": "/dɪˌzɜːtɪfɪˈkeɪʃn/",
+          "vi": "sự sa mạc hóa",
+          "boost": "process by which fertile land turns into desert",
+          "synonyms": []
+        }
+      ],
+      "patterns": [
+        {
+          "formula": "Unlike [X], [Y] [verb] + [property] that [effect].",
+          "example": "Unlike many synthetic foams, cork cells trap microscopic pockets of air that naturally insulate buildings against both heat and noise.",
+          "vi": "Khác với nhiều loại bọt tổng hợp, tế bào gỗ bần giữ các túi khí siêu nhỏ giúp cách nhiệt và cách âm tự nhiên cho tòa nhà.",
+          "note": "Rất hữu ích khi đối chiếu hai vật liệu hoặc giải pháp trong Writing Task 1/2.",
+          "blank": "Unlike many synthetic foams, cork cells trap microscopic pockets of air that naturally ___ buildings against both heat and noise.",
+          "answer": "insulate"
+        },
+        {
+          "formula": "S + require(s) both [noun A] and [noun B] because [reason].",
+          "example": "Harvesting cork requires both patience and specialised skill.",
+          "vi": "Việc thu hoạch gỗ bần đòi hỏi cả sự kiên nhẫn lẫn tay nghề chuyên môn.",
+          "note": "Cấu trúc song song gọn gàng, nâng điểm mạch lạc (CC) và ngữ pháp (GRA).",
+          "blank": "Harvesting cork requires both patience and ___ skill.",
+          "answer": "specialised"
+        },
+        {
+          "formula": "In recent decades, [X] have challenged [Y] because [reason].",
+          "example": "In recent decades, plastic and metal screw caps have challenged cork’s virtual monopoly in bottling because they are cheaper to manufacture and cannot spoil drinks with mould compounds.",
+          "vi": "Trong những thập kỷ gần đây, nắp nhựa và nắp kim loại đã thách thức vị thế gần như độc quyền của nút bần vì chúng rẻ hơn khi sản xuất và không làm hỏng đồ uống do hợp chất nấm mốc.",
+          "note": "Mở câu hiện tại hoàn thành diễn tả xu hướng kéo dài tới hiện tại.",
+          "blank": "In recent decades, plastic and metal screw caps have challenged cork’s virtual ___ in bottling because they are cheaper to manufacture and cannot spoil drinks with mould compounds.",
+          "answer": "monopoly"
+        },
+        {
+          "formula": "Nevertheless, growing interest in [X] and [Y] has restored demand for [Z].",
+          "example": "Nevertheless, growing interest in sustainable architecture and biodiversity has restored demand for this renewable substitute across global markets.",
+          "vi": "Tuy nhiên, mối quan tâm ngày càng tăng đối với kiến trúc bền vững và đa dạng sinh học đã khôi phục nhu cầu cho vật liệu thay thế tái tạo này trên thị trường toàn cầu.",
+          "note": "Từ nối “Nevertheless” mạnh hơn “But”, phù hợp kết đoạn Writing Task 2.",
+          "blank": "Nevertheless, growing interest in sustainable architecture and ___ has restored demand for this renewable substitute across global markets.",
+          "answer": "biodiversity"
+        }
+      ],
+      "questions": [
+        {
+          "type": "tfng",
+          "q": "Compressed cork cells can expand back to their previous form once pressure stops.",
+          "answer": "TRUE",
+          "explain": "Đoạn A: \"allowing compressed stoppers to return to their original shape after pressure is released\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Cork trees must be cut down each time workers collect their bark.",
+          "answer": "FALSE",
+          "explain": "Đoạn B: \"without ever felling the tree itself\"."
+        },
+        {
+          "type": "mcq",
+          "q": "Why do trained workers strip cork bark by hand?",
+          "options": [
+            "Machines are banned by law",
+            "Mechanical tools can harm the trunk",
+            "Hand stripping doubles wine flavour",
+            "Factories prefer smaller pieces"
+          ],
+          "answer": 1,
+          "explain": "Đoạn C: \"No mechanical tool can strip the bark safely without damaging the trunk\"."
+        },
+        {
+          "type": "mcq",
+          "q": "What helped revive demand for cork in recent years?",
+          "options": [
+            "Lower taxes on wine imports",
+            "Shortages of aluminium",
+            "Interest in eco-friendly building and biodiversity",
+            "Faster oak growth rates"
+          ],
+          "answer": 2,
+          "explain": "Đoạn D: \"growing interest in sustainable architecture and biodiversity has restored demand\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with NO MORE THAN TWO WORDS: Oak groves help prevent ___ by holding fragile topsoil in place.",
+          "answer": "desertification",
+          "accept": [
+            "desertification"
+          ],
+          "explain": "Đoạn B: \"help prevent desertification by binding fragile topsoil\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Raw cork sheets are ___ in water to remove impurities.",
+          "answer": "boiled",
+          "accept": [
+            "boiled"
+          ],
+          "explain": "Đoạn C: \"dried outdoors and boiled in water to clean impurities\"."
+        }
+      ]
+    },
+    {
+      "id": "t1p2",
+      "test": 1,
+      "num": 2,
+      "title": "Collecting as a Hobby",
+      "subtitle": "Tâm lý học phía sau sở thích sưu tầm",
+      "level": "B2",
+      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "paragraphs": [
+        "A. Collecting objects—from antique watches and porcelain dolls to rare fossils—remains a fascinating pastime across cultures. While outsiders sometimes view large collections as eccentric or unproductive, psychologists note that the habit reflects deep human needs for order, belonging, and personal fulfillment.",
+        "B. For some enthusiasts, the primary motive is financial profit. By studying market standards and exchanging items with knowledgeable peers, collectors attempt to buy undervalued goods and sell them later for greater revenue. Others collect primarily for social connection, gathering at clubs to trade tips and identify authentic pieces.",
+        "C. Psychological rewards are often just as powerful. Hunting for a missing piece gives purpose to routines that might otherwise feel aimless, and securing a rare find produces a quiet sense of triumph. Organizing items neatly by date, colour, or material can also offer calm control during stressful periods of life.",
+        "D. Finally, collecting can express individualism and spark lifelong learning. Curators of railway timetables, wax seals, or vintage maps frequently become self-taught experts in history and design. Even if passion occasionally engrosses a collector for hours, the hobby enriches knowledge and preserves everyday culture."
+      ],
+      "vocab": [
+        {
+          "word": "fascinating",
+          "pos": "adj",
+          "ipa": "/ˈfæsɪneɪtɪŋ/",
+          "vi": "hấp dẫn, lôi cuốn",
+          "boost": "charming, attractive, very interesting",
+          "synonyms": [
+            "charming",
+            "attractive",
+            "very interesting"
+          ]
+        },
+        {
+          "word": "dignify",
+          "pos": "v",
+          "ipa": "/ˈdɪɡnɪfaɪ/",
+          "vi": "tôn vinh; làm cho có giá trị",
+          "boost": "distinguish, give honour or a formal name to",
+          "synonyms": [
+            "distinguish",
+            "give honour or a formal name to"
+          ]
+        },
+        {
+          "word": "productive",
+          "pos": "adj",
+          "ipa": "/prəˈdʌktɪv/",
+          "vi": "năng suất; hiệu quả; màu mỡ",
+          "boost": "practical, useful, valuable",
+          "synonyms": [
+            "practical",
+            "useful",
+            "valuable"
+          ]
+        },
+        {
+          "word": "antique",
+          "pos": "adj, n",
+          "ipa": "/ænˈtiːk/",
+          "vi": "cổ; đồ cổ",
+          "boost": "old and valuable piece of furniture or object",
+          "synonyms": []
+        },
+        {
+          "word": "profit",
+          "pos": "n",
+          "ipa": "/ˈprɒfɪt/",
+          "vi": "lợi nhuận; tiền lãi",
+          "boost": "income, earnings, revenue",
+          "synonyms": [
+            "income",
+            "earnings",
+            "revenue"
+          ]
+        },
+        {
+          "word": "psychological",
+          "pos": "adj",
+          "ipa": "/ˌsaɪkəˈlɒdʒɪkl/",
+          "vi": "thuộc tâm lý",
+          "boost": "mental, relating to the mind",
+          "synonyms": [
+            "mental",
+            "relating to the mind"
+          ]
+        },
+        {
+          "word": "element",
+          "pos": "n",
+          "ipa": "/ˈelɪmənt/",
+          "vi": "yếu tố; nguyên tố",
+          "boost": "factor, component",
+          "synonyms": [
+            "factor",
+            "component"
+          ]
+        },
+        {
+          "word": "triumph",
+          "pos": "n",
+          "ipa": "/ˈtraɪʌmf/",
+          "vi": "chiến thắng; thành công lớn",
+          "boost": "victory, success, sense of satisfaction",
+          "synonyms": [
+            "victory",
+            "success",
+            "sense of satisfaction"
+          ]
+        },
+        {
+          "word": "exchange",
+          "pos": "n, v",
+          "ipa": "/ɪksˈtʃeɪndʒ/",
+          "vi": "sự trao đổi; đổi, trao đổi",
+          "boost": "swap, trade",
+          "synonyms": [
+            "swap",
+            "trade"
+          ]
+        },
+        {
+          "word": "desire",
+          "pos": "n, v",
+          "ipa": "/dɪˈzaɪə/",
+          "vi": "khát khao; mong muốn",
+          "boost": "wish, strong need or want",
+          "synonyms": [
+            "wish",
+            "strong need or want"
+          ]
+        },
+        {
+          "word": "aimless",
+          "pos": "adj",
+          "ipa": "/ˈeɪmləs/",
+          "vi": "vô định; không mục đích",
+          "boost": "meaningless, lacking clear purpose",
+          "synonyms": [
+            "meaningless",
+            "lacking clear purpose"
+          ]
+        },
+        {
+          "word": "empty",
+          "pos": "adj",
+          "ipa": "/ˈempti/",
+          "vi": "trống rỗng; cạn",
+          "boost": "purposeless, hollow",
+          "synonyms": [
+            "purposeless",
+            "hollow"
+          ]
+        },
+        {
+          "word": "fossil",
+          "pos": "n",
+          "ipa": "/ˈfɒsl/",
+          "vi": "hóa thạch",
+          "boost": "preserved remains of an ancient plant or animal in rock",
+          "synonyms": []
+        },
+        {
+          "word": "inferior",
+          "pos": "adj",
+          "ipa": "/ɪnˈfɪəriə(r)/",
+          "vi": "kém hơn, thấp hơn về chất lượng",
+          "boost": "poorer, lower in quality",
+          "synonyms": [
+            "poorer",
+            "lower in quality"
+          ]
+        },
+        {
+          "word": "publish",
+          "pos": "v",
+          "ipa": "/ˈpʌblɪʃ/",
+          "vi": "xuất bản, công bố",
+          "boost": "announce, make public",
+          "synonyms": [
+            "announce",
+            "make public"
+          ]
+        },
+        {
+          "word": "identify",
+          "pos": "v",
+          "ipa": "/aɪˈdentɪfaɪ/",
+          "vi": "nhận diện; xác định; đồng cảm",
+          "boost": "recognize, distinguish, detect",
+          "synonyms": [
+            "recognize",
+            "distinguish",
+            "detect"
+          ]
+        },
+        {
+          "word": "knowledgeable",
+          "pos": "adj",
+          "ipa": "/ˈnɒlɪdʒəbl/",
+          "vi": "hiểu biết; am hiểu",
+          "boost": "well-informed, experienced, educated",
+          "synonyms": [
+            "well-informed",
+            "experienced",
+            "educated"
+          ]
+        },
+        {
+          "word": "railway",
+          "pos": "n",
+          "ipa": "/ˈreɪlweɪ/",
+          "vi": "đường sắt; ngành đường sắt",
+          "boost": "system of tracks and trains",
+          "synonyms": [
+            "system of tracks and trains"
+          ]
+        },
+        {
+          "word": "operation",
+          "pos": "n",
+          "ipa": "/ˌɒpəˈreɪʃn/",
+          "vi": "ca phẫu thuật; sự vận hành, hoạt động",
+          "boost": "process, procedure",
+          "synonyms": [
+            "process",
+            "procedure"
+          ]
+        },
+        {
+          "word": "doll",
+          "pos": "n",
+          "ipa": "/dɒl/",
+          "vi": "búp bê",
+          "boost": "child's toy shaped like a small person",
+          "synonyms": [
+            "child's toy shaped like a small person"
+          ]
+        },
+        {
+          "word": "enlarge",
+          "pos": "v",
+          "ipa": "/ɪnˈlɑːdʒ/",
+          "vi": "mở rộng, phóng to",
+          "boost": "increase, expand, extend",
+          "synonyms": [
+            "increase",
+            "expand",
+            "extend"
+          ]
+        },
+        {
+          "word": "standard",
+          "pos": "adj, n",
+          "ipa": "/ˈstændəd/",
+          "vi": "tiêu chuẩn; thông thường",
+          "boost": "norm, average, typical level",
+          "synonyms": [
+            "norm",
+            "average",
+            "typical level"
+          ]
+        },
+        {
+          "word": "wax",
+          "pos": "n, v",
+          "ipa": "/wæks/",
+          "vi": "sáp; sáp ong; đánh bóng bằng sáp",
+          "boost": "solid fatty substance used for candles or models",
+          "synonyms": []
+        },
+        {
+          "word": "porcelain",
+          "pos": "n",
+          "ipa": "/ˈpɔːsəlɪn/",
+          "vi": "đồ sứ trắng mịn",
+          "boost": "hard shiny white ceramic substance",
+          "synonyms": [
+            "hard shiny white ceramic substance"
+          ]
+        },
+        {
+          "word": "neatly",
+          "pos": "adv",
+          "ipa": "/ˈniːtli/",
+          "vi": "gọn gàng, ngăn nắp",
+          "boost": "tidily, carefully",
+          "synonyms": [
+            "tidily",
+            "carefully"
+          ]
+        },
+        {
+          "word": "conscious",
+          "pos": "adj",
+          "ipa": "/ˈkɒnʃəs/",
+          "vi": "có ý thức; tỉnh táo",
+          "boost": "intentional, deliberate, aware",
+          "synonyms": [
+            "intentional",
+            "deliberate",
+            "aware"
+          ]
+        },
+        {
+          "word": "individualism",
+          "pos": "n",
+          "ipa": "/ˌɪndɪˈvɪdʒuəlɪzəm/",
+          "vi": "chủ nghĩa cá nhân",
+          "boost": "belief in personal freedom and uniqueness",
+          "synonyms": [
+            "belief in personal freedom and uniqueness"
+          ]
+        },
+        {
+          "word": "existence",
+          "pos": "n",
+          "ipa": "/ɪɡˈzɪstəns/",
+          "vi": "sự tồn tại, đời sống",
+          "boost": "reality, state of existing",
+          "synonyms": [
+            "reality",
+            "state of existing"
+          ]
+        },
+        {
+          "word": "mildly",
+          "pos": "adv",
+          "ipa": "/ˈmaɪldli/",
+          "vi": "nhẹ nhàng, một chút",
+          "boost": "slightly, a little",
+          "synonyms": [
+            "slightly",
+            "a little"
+          ]
+        },
+        {
+          "word": "passion",
+          "pos": "n",
+          "ipa": "/ˈpæʃn/",
+          "vi": "niềm đam mê; sự say mê",
+          "boost": "very strong liking or enthusiasm",
+          "synonyms": [
+            "very strong liking or enthusiasm"
+          ]
+        },
+        {
+          "word": "engross",
+          "pos": "v",
+          "ipa": "/ɪnˈɡrəʊs/",
+          "vi": "thu hút hoàn toàn; làm say mê, mải mê",
+          "boost": "fully absorb or hold attention",
+          "synonyms": [
+            "fully absorb or hold attention"
+          ]
+        },
+        {
+          "word": "fulfillment",
+          "pos": "n",
+          "ipa": "/fʊlˈfɪlmənt/",
+          "vi": "cảm giác thỏa mãn, trọn vẹn",
+          "boost": "deep satisfaction",
+          "synonyms": [
+            "deep satisfaction"
+          ]
+        },
+        {
+          "word": "eccentric",
+          "pos": "adj, n",
+          "ipa": "/ɪkˈsentrɪk/",
+          "vi": "lập dị, khác thường; người lập dị",
+          "boost": "unusual, unconventional, strange",
+          "synonyms": [
+            "unusual",
+            "unconventional",
+            "strange"
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "formula": "While [group A] sometimes view [X] as [adj], [group B] note that [clause].",
+          "example": "While outsiders sometimes view large collections as eccentric or unproductive, psychologists note that the habit reflects deep human needs for order, belonging, and personal fulfillment.",
+          "vi": "Trong khi người ngoài đôi lúc xem những bộ sưu tập lớn là lập dị hoặc kém hữu ích, các nhà tâm lý nhận thấy thói quen này phản ánh nhu cầu sâu xa của con người về trật tự, sự gắn kết và cảm giác trọn vẹn cá nhân.",
+          "note": "Mệnh đề nhượng bộ “While...” lý tưởng cho câu mở đoạn Discussion Essay.",
+          "blank": "While outsiders sometimes view large collections as eccentric or ___, psychologists note that the habit reflects deep human needs for order, belonging, and personal fulfillment.",
+          "answer": "unproductive"
+        },
+        {
+          "formula": "By V-ing [method], [subject] attempt(s) to [action].",
+          "example": "By studying market standards and exchanging items with knowledgeable peers, collectors attempt to buy undervalued goods and sell them later for greater revenue.",
+          "vi": "Bằng cách nghiên cứu chuẩn thị trường và trao đổi vật phẩm với những người cùng am hiểu, nhà sưu tầm cố gắng mua món đồ bị định giá thấp để bán lại với doanh thu cao hơn.",
+          "note": "Nhấn mạnh phương thức hành động ở đầu câu.",
+          "blank": "By studying market standards and exchanging items with ___ peers, collectors attempt to buy undervalued goods and sell them later for greater revenue.",
+          "answer": "knowledgeable"
+        },
+        {
+          "formula": "V-ing [gerund phrase] can offer [benefit] during [period/situation].",
+          "example": "Organizing items neatly by date, colour, or material can also offer calm control during stressful periods of life.",
+          "vi": "Việc sắp xếp gọn gàng đồ vật theo ngày tháng, màu sắc hoặc chất liệu cũng có thể mang lại cảm giác làm chủ bình tĩnh trong những giai đoạn căng thẳng.",
+          "note": "Danh động từ làm chủ ngữ giúp câu súc tích và học thuật.",
+          "blank": "Organizing items ___ by date, colour, or material can also offer calm control during stressful periods of life.",
+          "answer": "neatly"
+        },
+        {
+          "formula": "Even if [concession], [main clause with benefit].",
+          "example": "Even if passion occasionally engrosses a collector for hours, the hobby enriches knowledge and preserves everyday culture.",
+          "vi": "Ngay cả khi niềm đam mê đôi lúc cuốn hút người sưu tầm suốt hàng giờ, sở thích này vẫn làm giàu tri thức và gìn giữ văn hóa đời thường.",
+          "note": "Câu kết đoạn cân bằng cả mặt hạn chế nhẹ và lợi ích lớn.",
+          "blank": "Even if passion occasionally ___ a collector for hours, the hobby enriches knowledge and preserves everyday culture.",
+          "answer": "engrosses"
+        }
+      ],
+      "questions": [
+        {
+          "type": "tfng",
+          "q": "Psychologists believe collecting only serves people who wish to earn money.",
+          "answer": "FALSE",
+          "explain": "Đoạn A & C cho thấy sưu tầm đáp ứng nhu cầu trật tự, gắn kết, mục đích sống và thỏa mãn cá nhân."
+        },
+        {
+          "type": "tfng",
+          "q": "All clubs for collectors charge high annual membership fees.",
+          "answer": "NOT GIVEN",
+          "explain": "Bài chỉ nhắc việc họp mặt câu lạc bộ để trao đổi mẹo (đoạn B), không đề cập phí hội viên."
+        },
+        {
+          "type": "mcq",
+          "q": "What can organizing a collection neatly provide?",
+          "options": [
+            "Guaranteed financial profit",
+            "Calm control during stressful times",
+            "Immediate museum sponsorship",
+            "Faster travel opportunities"
+          ],
+          "answer": 1,
+          "explain": "Đoạn C: \"offer calm control during stressful periods of life\"."
+        },
+        {
+          "type": "mcq",
+          "q": "Why do railway timetable collectors often gain expertise?",
+          "options": [
+            "Universities require it",
+            "They study history and design while exploring their hobby",
+            "Publishers pay them salaries",
+            "It is taught in primary schools"
+          ],
+          "answer": 1,
+          "explain": "Đoạn D: \"frequently become self-taught experts in history and design\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Hunting for a missing piece adds purpose to routines that otherwise feel ___.",
+          "answer": "aimless",
+          "accept": [
+            "aimless"
+          ],
+          "explain": "Đoạn C: \"routines that might otherwise feel aimless\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Collecting can express ___ and encourage lifelong learning.",
+          "answer": "individualism",
+          "accept": [
+            "individualism"
+          ],
+          "explain": "Đoạn D: \"collecting can express individualism and spark lifelong learning\"."
+        }
+      ]
+    },
+    {
+      "id": "t1p3",
+      "test": 1,
+      "num": 3,
+      "title": "Purpose of Higher Education & Ethics",
+      "subtitle": "Mục đích của tri thức và đạo đức nghề nghiệp",
+      "level": "C1",
+      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "paragraphs": [
+        "A. Modern universities often adopt a broad motto promising instruction in nearly every practical occupation. While expanding access to higher education helps graduates build technical expertise, philosophers warn that skill training alone cannot answer an ethical question: what ends should that knowledge serve?",
+        "B. Consider a course designed to teach investigation techniques against illegal acts such as fraud or arson. The identical curriculum equips prospective investigators to gather evidence for prosecution, yet in reckless hands those same methods could enable crime. Knowledge therefore functions as a neutral tool rather than a guarantee of moral conduct.",
+        "C. Rules within a profession are not always equivalent to morality. A discipline may codify strict technical standards without encouraging practitioners to appreciate the social impact of their work. Students frequently assume that commercial fields exist solely to maximize profit, overlooking how integrity sustains public trust.",
+        "D. Consequently, scholars propose bringing ethical scrutiny into every academic endeavor. By asking learners to articulate the broader purpose behind their studies, institutions prepare professionals who combine competence with principled judgment rather than treating ethics as irrelevant."
+      ],
+      "vocab": [
+        {
+          "word": "institution",
+          "pos": "n",
+          "ipa": "/ˌɪnstɪˈtjuːʃən/",
+          "vi": "tổ chức; cơ sở (giáo dục, tài chính)",
+          "boost": "large organization with a specific purpose",
+          "synonyms": [
+            "large organization with a specific purpose"
+          ]
+        },
+        {
+          "word": "motto",
+          "pos": "n",
+          "ipa": "/ˈmɒtəʊ/",
+          "vi": "khẩu hiệu; phương châm",
+          "boost": "slogan, guiding saying",
+          "synonyms": [
+            "slogan",
+            "guiding saying"
+          ]
+        },
+        {
+          "word": "arson",
+          "pos": "n",
+          "ipa": "/ˈɑːsn/",
+          "vi": "tội phóng hỏa",
+          "boost": "deliberately setting fire to property",
+          "synonyms": [
+            "deliberately setting fire to property"
+          ]
+        },
+        {
+          "word": "profit",
+          "pos": "n",
+          "ipa": "/ˈprɒfɪt/",
+          "vi": "lợi nhuận; tiền lãi",
+          "boost": "income, earnings, revenue",
+          "synonyms": [
+            "income",
+            "earnings",
+            "revenue"
+          ]
+        },
+        {
+          "word": "prospective",
+          "pos": "adj",
+          "ipa": "/prəˈspektɪv/",
+          "vi": "tương lai, tiềm năng",
+          "boost": "likely, potential, future",
+          "synonyms": [
+            "likely",
+            "potential",
+            "future"
+          ]
+        },
+        {
+          "word": "prosecution",
+          "pos": "n",
+          "ipa": "/ˌprɒsɪˈkjuːʃn/",
+          "vi": "sự truy tố ra tòa",
+          "boost": "legal process of judging someone for a crime in court",
+          "synonyms": []
+        },
+        {
+          "word": "criticize",
+          "pos": "v",
+          "ipa": "/ˈkrɪtɪsaɪz/",
+          "vi": "chỉ trích; phê bình",
+          "boost": "express disapproval or point out faults",
+          "synonyms": [
+            "express disapproval or point out faults"
+          ]
+        },
+        {
+          "word": "occupation",
+          "pos": "n",
+          "ipa": "/ˌɒkjuˈpeɪʃn/",
+          "vi": "nghề nghiệp; sự chiếm đóng",
+          "boost": "job, profession, work",
+          "synonyms": [
+            "job",
+            "profession",
+            "work"
+          ]
+        },
+        {
+          "word": "illegal",
+          "pos": "adj",
+          "ipa": "/ɪˈliːɡl/",
+          "vi": "bất hợp pháp, trái pháp luật",
+          "boost": "against the law",
+          "synonyms": [
+            "against the law"
+          ]
+        },
+        {
+          "word": "appreciate",
+          "pos": "v",
+          "ipa": "/əˈpriːʃieɪt/",
+          "vi": "trân trọng; cảm kích",
+          "boost": "value, recognize the worth of",
+          "synonyms": [
+            "value",
+            "recognize the worth of"
+          ]
+        },
+        {
+          "word": "ethical",
+          "pos": "adj",
+          "ipa": "/ˈeθɪkəl/",
+          "vi": "thuộc đạo đức; đúng chuẩn mực đạo đức",
+          "boost": "moral, principled",
+          "synonyms": [
+            "moral",
+            "principled"
+          ]
+        },
+        {
+          "word": "cue",
+          "pos": "n",
+          "ipa": "/kjuː/",
+          "vi": "tín hiệu, gợi ý",
+          "boost": "signal, prompt",
+          "synonyms": [
+            "signal",
+            "prompt"
+          ]
+        },
+        {
+          "word": "principle",
+          "pos": "n",
+          "ipa": "/ˈprɪnsəpl/",
+          "vi": "nguyên tắc; nguyên lý",
+          "boost": "rule, moral law, standard",
+          "synonyms": [
+            "rule",
+            "moral law",
+            "standard"
+          ]
+        },
+        {
+          "word": "codify",
+          "pos": "v",
+          "ipa": "/ˈkəʊdɪfaɪ/",
+          "vi": "hệ thống hóa thành luật/quy tắc",
+          "boost": "arrange laws, rules, or principles into a system",
+          "synonyms": [
+            "arrange laws",
+            "rules",
+            "or principles into a system"
+          ]
+        },
+        {
+          "word": "assume",
+          "pos": "v",
+          "ipa": "/əˈsjuːm/",
+          "vi": "cho rằng, giả định; đảm nhận",
+          "boost": "suppose, believe without proof",
+          "synonyms": [
+            "suppose",
+            "believe without proof"
+          ]
+        },
+        {
+          "word": "obvious",
+          "pos": "adj",
+          "ipa": "/ˈɒbviəs/",
+          "vi": "rõ ràng, hiển nhiên",
+          "boost": "clear, apparent",
+          "synonyms": [
+            "clear",
+            "apparent"
+          ]
+        },
+        {
+          "word": "sound",
+          "pos": "adj, n, v",
+          "ipa": "/saʊnd/",
+          "vi": "âm thanh; nghe có vẻ; vững chắc",
+          "boost": "seem, appear",
+          "synonyms": [
+            "seem",
+            "appear"
+          ]
+        },
+        {
+          "word": "downright",
+          "pos": "adv",
+          "ipa": "/ˈdaʊnraɪt/",
+          "vi": "hoàn toàn, cực kỳ",
+          "boost": "absolutely, totally, extremely",
+          "synonyms": [
+            "absolutely",
+            "totally",
+            "extremely"
+          ]
+        },
+        {
+          "word": "sign up",
+          "pos": "phr v",
+          "ipa": "/saɪn ʌp/",
+          "vi": "đăng ký tham gia",
+          "boost": "join, enroll",
+          "synonyms": [
+            "join",
+            "enroll"
+          ]
+        },
+        {
+          "word": "irrelevant",
+          "pos": "adj",
+          "ipa": "/ɪˈreləvənt/",
+          "vi": "không liên quan",
+          "boost": "unrelated, inappropriate",
+          "synonyms": [
+            "unrelated",
+            "inappropriate"
+          ]
+        },
+        {
+          "word": "expertise",
+          "pos": "n",
+          "ipa": "/ˌekspɜːˈtiːz/",
+          "vi": "chuyên môn sâu",
+          "boost": "specialized knowledge, proficiency",
+          "synonyms": [
+            "specialized knowledge",
+            "proficiency"
+          ]
+        },
+        {
+          "word": "proposal",
+          "pos": "n",
+          "ipa": "/prəˈpəʊzl/",
+          "vi": "đề xuất; kế hoạch; lời cầu hôn",
+          "boost": "suggestion, plan",
+          "synonyms": [
+            "suggestion",
+            "plan"
+          ]
+        },
+        {
+          "word": "endeavor",
+          "pos": "n",
+          "ipa": "/ɪnˈdevə/",
+          "vi": "nỗ lực; sự cố gắng",
+          "boost": "effort, attempt, enterprise",
+          "synonyms": [
+            "effort",
+            "attempt",
+            "enterprise"
+          ]
+        },
+        {
+          "word": "scrutiny",
+          "pos": "n",
+          "ipa": "/ˈskruːtəni/",
+          "vi": "sự xem xét kỹ lưỡng, giám sát",
+          "boost": "careful and thorough examination",
+          "synonyms": [
+            "careful and thorough examination"
+          ]
+        },
+        {
+          "word": "supremely",
+          "pos": "adv",
+          "ipa": "/suːˈpriːmli/",
+          "vi": "vô cùng, tột bậc",
+          "boost": "extremely, completely, totally",
+          "synonyms": [
+            "extremely",
+            "completely",
+            "totally"
+          ]
+        },
+        {
+          "word": "presumably",
+          "pos": "adv",
+          "ipa": "/prɪˈzjuːməbli/",
+          "vi": "có lẽ, phỏng đoán là",
+          "boost": "seemingly, apparently, probably",
+          "synonyms": [
+            "seemingly",
+            "apparently",
+            "probably"
+          ]
+        },
+        {
+          "word": "prosecute",
+          "pos": "v",
+          "ipa": "/ˈprɒsɪkjuːt/",
+          "vi": "truy tố; khởi tố",
+          "boost": "charge someone with a crime in court",
+          "synonyms": [
+            "charge someone with a crime in court"
+          ]
+        },
+        {
+          "word": "generalize",
+          "pos": "v",
+          "ipa": "/ˈdʒenrəlaɪz/",
+          "vi": "khái quát hóa, nói chung chung, suy rộng ra",
+          "boost": "simplify, take a broad view",
+          "synonyms": [
+            "simplify",
+            "take a broad view"
+          ]
+        },
+        {
+          "word": "articulate",
+          "pos": "v, adj",
+          "ipa": "/ɑːˈtɪkjuleɪt/",
+          "vi": "diễn đạt rõ ràng; ăn nói lưu loát",
+          "boost": "express clearly in words",
+          "synonyms": [
+            "express clearly in words"
+          ]
+        },
+        {
+          "word": "reckless",
+          "pos": "adj",
+          "ipa": "/ˈrekləs/",
+          "vi": "liều lĩnh, bất cẩn",
+          "boost": "careless of possible dangerous results",
+          "synonyms": [
+            "careless of possible dangerous results"
+          ]
+        },
+        {
+          "word": "fraud",
+          "pos": "n",
+          "ipa": "/frɔːd/",
+          "vi": "sự gian lận, lừa đảo; kẻ lừa đảo",
+          "boost": "crime of deceiving people for money or gain",
+          "synonyms": []
+        }
+      ],
+      "patterns": [
+        {
+          "formula": "While V-ing [benefit], [experts] warn that [limitation/risk].",
+          "example": "While expanding access to higher education helps graduates build technical expertise, philosophers warn that skill training alone cannot answer an ethical question: what ends should that knowledge serve?",
+          "vi": "Mặc dù mở rộng cơ hội học đại học giúp sinh viên xây dựng chuyên môn kỹ thuật, các triết gia cảnh báo rằng chỉ đào tạo kỹ năng không thể trả lời câu hỏi đạo đức: tri thức đó nên phục vụ mục đích gì?",
+          "note": "Cấu trúc nêu hai mặt sắc nét kèm dấu hai chấm nhấn ý.",
+          "blank": "While expanding access to higher education helps graduates build technical ___, philosophers warn that skill training alone cannot answer an ethical question.",
+          "answer": "expertise"
+        },
+        {
+          "formula": "[Subject] therefore functions as [X] rather than [Y].",
+          "example": "Knowledge therefore functions as a neutral tool rather than a guarantee of moral conduct.",
+          "vi": "Do đó, tri thức đóng vai trò như một công cụ trung lập chứ không phải sự bảo đảm cho hành vi đạo đức.",
+          "note": "So sánh đối lập “X rather than Y” rất ghi điểm trong Task 2.",
+          "blank": "Knowledge therefore functions as a neutral tool rather than a guarantee of moral ___.",
+          "answer": "conduct"
+        },
+        {
+          "formula": "Students frequently assume that [belief], overlooking how [counter-fact].",
+          "example": "Students frequently assume that commercial fields exist solely to maximize profit, overlooking how integrity sustains public trust.",
+          "vi": "Sinh viên thường cho rằng các lĩnh vực thương mại chỉ tồn tại để tối đa hóa lợi nhuận, mà bỏ qua cách sự chính trực duy trì niềm tin của công chúng.",
+          "note": "Rút gọn mệnh đề với “overlooking how...” giúp câu tự nhiên ở band 7.5+.",
+          "blank": "Students frequently assume that commercial fields exist solely to maximize ___, overlooking how integrity sustains public trust.",
+          "answer": "profit"
+        },
+        {
+          "formula": "By V-ing [action], [institutions] prepare [people] who [quality].",
+          "example": "By asking learners to articulate the broader purpose behind their studies, institutions prepare professionals who combine competence with principled judgment rather than treating ethics as irrelevant.",
+          "vi": "Bằng cách yêu cầu người học diễn đạt rõ mục đích rộng lớn hơn đằng sau việc học, các cơ sở giáo dục đào tạo nên những chuyên gia kết hợp năng lực với phán đoán có nguyên tắc thay vì coi đạo đức là không liên quan.",
+          "note": "Cấu trúc giải pháp hoàn hảo cho kết đoạn Problem–Solution.",
+          "blank": "By asking learners to ___ the broader purpose behind their studies, institutions prepare professionals who combine competence with principled judgment.",
+          "answer": "articulate"
+        }
+      ],
+      "questions": [
+        {
+          "type": "tfng",
+          "q": "Technical expertise automatically guarantees ethical behaviour.",
+          "answer": "FALSE",
+          "explain": "Đoạn B: \"Knowledge therefore functions as a neutral tool rather than a guarantee of moral conduct\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Codifying strict professional rules is described as identical to morality.",
+          "answer": "FALSE",
+          "explain": "Đoạn C: \"Rules within a profession are not always equivalent to morality\"."
+        },
+        {
+          "type": "mcq",
+          "q": "How does the passage describe knowledge taught in investigative courses?",
+          "options": [
+            "It is useless outside courtrooms",
+            "It is a neutral tool usable for good or harm",
+            "It prevents all commercial fraud",
+            "It replaces moral philosophy"
+          ],
+          "answer": 1,
+          "explain": "Đoạn B: vừa giúp điều tra viên thu thập bằng chứng, vừa có thể bị lạm dụng trong tay người liều lĩnh."
+        },
+        {
+          "type": "mcq",
+          "q": "What do scholars propose adding to academic programmes?",
+          "options": [
+            "Longer summer holidays",
+            "Ethical scrutiny in every field",
+            "Mandatory business internships",
+            "Higher tuition fees"
+          ],
+          "answer": 1,
+          "explain": "Đoạn D: \"scholars propose bringing ethical scrutiny into every academic endeavor\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Investigators collect evidence needed for ___ in court.",
+          "answer": "prosecution",
+          "accept": [
+            "prosecution"
+          ],
+          "explain": "Đoạn B: \"gather evidence for prosecution\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Integrity helps sustain public ___.",
+          "answer": "trust",
+          "accept": [
+            "trust"
+          ],
+          "explain": "Đoạn C: \"integrity sustains public trust\"."
+        }
+      ]
+    }
+  ]
+}

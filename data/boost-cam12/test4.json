@@ -1,0 +1,1475 @@
+{
+  "test": 4,
+  "title": "Test 4",
+  "passages": [
+    {
+      "id": "t4p1",
+      "test": 4,
+      "num": 1,
+      "title": "History & Industry of Glassmaking",
+      "subtitle": "Lịch sử sản xuất và tái chế thủy tinh",
+      "level": "B2",
+      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "paragraphs": [
+        "A. Early glass appeared naturally near volcanic eruptions before ancient artisans discovered how to coat stone beads with protective glazes. For centuries, raw materials contained impurities that tinted vessels green or brown until refined recipes produced clearer containers for trade.",
+        "B. Craft guilds guarded manufacturing secrets closely until political collapse spread technical knowledge across wider regions. A major breakthrough later occurred when specialists added lead to counter clouding, creating brilliant lenses suited to astronomical telescopes and scientific instruments.",
+        "C. Rapid industrial growth accelerated after heavy taxes levied on glass production were finally repealed. Automated bottle machines installed in modern factories soon outperformed traditional hand-blown methods, turning a specialist craft into a fiercely competitive global supplier industry.",
+        "D. Today, glass packaging remains critical for beverages, foods, and cosmetics because it is hygienic and infinitely recyclable. Returning used bottles to furnaces rather than landfill saves energy, reduces raw material extraction, and conserves precious natural resources."
+      ],
+      "vocab": [
+        {
+          "word": "eruption",
+          "pos": "n",
+          "ipa": "/ɪˈrʌpʃn/",
+          "vi": "sự phun trào; sự bùng phát",
+          "boost": "volcanic explosion of lava, ash, and smoke",
+          "synonyms": [
+            "volcanic explosion of lava",
+            "ash",
+            "and smoke"
+          ]
+        },
+        {
+          "word": "spear",
+          "pos": "n",
+          "ipa": "/spɪə(r)/",
+          "vi": "ngọn giáo, lao",
+          "boost": "long pointed hunting weapon",
+          "synonyms": [
+            "long pointed hunting weapon"
+          ]
+        },
+        {
+          "word": "evidence",
+          "pos": "n",
+          "ipa": "/ˈevɪdəns/",
+          "vi": "bằng chứng, chứng cứ",
+          "boost": "proof, factual clues",
+          "synonyms": [
+            "proof",
+            "factual clues"
+          ]
+        },
+        {
+          "word": "glaze",
+          "pos": "n",
+          "ipa": "/ɡleɪz/",
+          "vi": "lớp men bóng bảo vệ",
+          "boost": "shiny protective coating on clay or stone",
+          "synonyms": [
+            "shiny protective coating on clay or stone"
+          ]
+        },
+        {
+          "word": "container",
+          "pos": "n",
+          "ipa": "/kənˈteɪnə/",
+          "vi": "hộp đựng; thùng chứa",
+          "boost": "bottle, jar, vessel",
+          "synonyms": [
+            "bottle",
+            "jar",
+            "vessel"
+          ]
+        },
+        {
+          "word": "impurity",
+          "pos": "n",
+          "ipa": "/ɪmˈpjʊərəti/",
+          "vi": "tạp chất",
+          "boost": "unwanted lower-quality substance mixed inside",
+          "synonyms": []
+        },
+        {
+          "word": "raw",
+          "pos": "adj",
+          "ipa": "/rɔː/",
+          "vi": "sống, chưa nấu; thô, chưa xử lý",
+          "boost": "unprocessed, unrefined",
+          "synonyms": [
+            "unprocessed",
+            "unrefined"
+          ]
+        },
+        {
+          "word": "tint",
+          "pos": "v",
+          "ipa": "/tɪnt/",
+          "vi": "nhuộm màu nhẹ",
+          "boost": "add a slight colour to",
+          "synonyms": [
+            "add a slight colour to"
+          ]
+        },
+        {
+          "word": "guard",
+          "pos": "n, v",
+          "ipa": "/ɡɑːd/",
+          "vi": "bảo vệ, lính gác; canh giữ, bảo vệ",
+          "boost": "protect, keep secret or safe",
+          "synonyms": [
+            "protect",
+            "keep secret or safe"
+          ]
+        },
+        {
+          "word": "collapse",
+          "pos": "n, v",
+          "ipa": "/kəˈlæps/",
+          "vi": "sự sụp đổ; đổ sập; suy sụp",
+          "boost": "fall apart, come to an end",
+          "synonyms": [
+            "fall apart",
+            "come to an end"
+          ]
+        },
+        {
+          "word": "reputation",
+          "pos": "n",
+          "ipa": "/ˌrepjuˈteɪʃn/",
+          "vi": "danh tiếng; uy tín",
+          "boost": "public standing, renown",
+          "synonyms": [
+            "public standing",
+            "renown"
+          ]
+        },
+        {
+          "word": "counter",
+          "pos": "v",
+          "ipa": "/ˈkaʊntə(r)/",
+          "vi": "chống lại, khắc phục tác động xấu",
+          "boost": "offset, oppose, solve an unwanted effect",
+          "synonyms": [
+            "offset",
+            "oppose",
+            "solve an unwanted effect"
+          ]
+        },
+        {
+          "word": "astronomical",
+          "pos": "adj",
+          "ipa": "/ˌæstrəˈnɒmɪkl/",
+          "vi": "thuộc thiên văn học; khổng lồ",
+          "boost": "relating to the study of stars and space",
+          "synonyms": [
+            "relating to the study of stars and space"
+          ]
+        },
+        {
+          "word": "repeal",
+          "pos": "v",
+          "ipa": "/rɪˈpiːl/",
+          "vi": "bãi bỏ (đạo luật/thuế)",
+          "boost": "cancel or abolish a law",
+          "synonyms": [
+            "cancel or abolish a law"
+          ]
+        },
+        {
+          "word": "levy",
+          "pos": "v",
+          "ipa": "/ˈlevi/",
+          "vi": "đánh thuế, thu phí bắt buộc",
+          "boost": "impose a tax or fee",
+          "synonyms": [
+            "impose a tax or fee"
+          ]
+        },
+        {
+          "word": "method",
+          "pos": "n",
+          "ipa": "/ˈmeθəd/",
+          "vi": "phương pháp; cách thức",
+          "boost": "technique, way of doing something",
+          "synonyms": [
+            "technique",
+            "way of doing something"
+          ]
+        },
+        {
+          "word": "automated",
+          "pos": "v",
+          "ipa": "/ˈɔːtəmeɪt/",
+          "vi": "tự động hóa",
+          "boost": "mechanized, operated automatically",
+          "synonyms": [
+            "mechanized",
+            "operated automatically"
+          ]
+        },
+        {
+          "word": "install",
+          "pos": "v",
+          "ipa": "/ɪnˈstɔːl/",
+          "vi": "lắp đặt; cài đặt",
+          "boost": "set up, put in place",
+          "synonyms": [
+            "set up",
+            "put in place"
+          ]
+        },
+        {
+          "word": "impressive",
+          "pos": "adj",
+          "ipa": "/ɪmˈpresɪv/",
+          "vi": "ấn tượng; gây ấn tượng mạnh",
+          "boost": "remarkable, extraordinary",
+          "synonyms": [
+            "remarkable",
+            "extraordinary"
+          ]
+        },
+        {
+          "word": "rapid",
+          "pos": "adj",
+          "ipa": "/ˈræpɪd/",
+          "vi": "nhanh; nhanh chóng",
+          "boost": "fast, quick",
+          "synonyms": [
+            "fast",
+            "quick"
+          ]
+        },
+        {
+          "word": "supplier",
+          "pos": "n",
+          "ipa": "/səˈplaɪə/",
+          "vi": "nhà cung cấp",
+          "boost": "provider, vendor",
+          "synonyms": [
+            "provider",
+            "vendor"
+          ]
+        },
+        {
+          "word": "craft",
+          "pos": "n, v",
+          "ipa": "/krɑːft/",
+          "vi": "nghề thủ công; chế tác",
+          "boost": "skilled handmade trade or activity",
+          "synonyms": [
+            "skilled handmade trade or activity"
+          ]
+        },
+        {
+          "word": "fiercely",
+          "pos": "adv",
+          "ipa": "/ˈfɪəsli/",
+          "vi": "một cách dữ dội; mãnh liệt",
+          "boost": "intensely, strongly",
+          "synonyms": [
+            "intensely",
+            "strongly"
+          ]
+        },
+        {
+          "word": "critical",
+          "pos": "adj",
+          "ipa": "/ˈkrɪtɪkl/",
+          "vi": "quan trọng; phê phán; nguy kịch",
+          "boost": "vital, crucial, essential",
+          "synonyms": [
+            "vital",
+            "crucial",
+            "essential"
+          ]
+        },
+        {
+          "word": "beverage",
+          "pos": "n",
+          "ipa": "/ˈbevərɪdʒ/",
+          "vi": "đồ uống",
+          "boost": "drink",
+          "synonyms": [
+            "drink"
+          ]
+        },
+        {
+          "word": "cosmetics",
+          "pos": "n",
+          "ipa": "/kɒzˈmetɪks/",
+          "vi": "mỹ phẩm",
+          "boost": "beauty products such as makeup or perfume",
+          "synonyms": [
+            "beauty products such as makeup or perfume"
+          ]
+        },
+        {
+          "word": "ideal",
+          "pos": "adj",
+          "ipa": "/aɪˈdɪəl/",
+          "vi": "lý tưởng, hoàn hảo",
+          "boost": "perfect, optimal",
+          "synonyms": [
+            "perfect",
+            "optimal"
+          ]
+        },
+        {
+          "word": "green",
+          "pos": "adj, n",
+          "ipa": "/ɡriːn/",
+          "vi": "màu xanh lá cây; xanh tươi",
+          "boost": "environmentally friendly",
+          "synonyms": [
+            "environmentally friendly"
+          ]
+        },
+        {
+          "word": "landfill",
+          "pos": "n",
+          "ipa": "/ˈlændfɪl/",
+          "vi": "bãi chôn lấp rác",
+          "boost": "site where waste is buried underground",
+          "synonyms": [
+            "site where waste is buried underground"
+          ]
+        },
+        {
+          "word": "precious",
+          "pos": "adj",
+          "ipa": "/ˈpreʃəs/",
+          "vi": "quý giá",
+          "boost": "valuable, scarce",
+          "synonyms": [
+            "valuable",
+            "scarce"
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "formula": "[Group] guarded [secret] closely until [event] spread [knowledge] across [area].",
+          "example": "Craft guilds guarded manufacturing secrets closely until political collapse spread technical knowledge across wider regions.",
+          "vi": "Các phường hội thủ công giữ kín bí quyết sản xuất cho tới khi sự sụp đổ chính trị lan truyền tri thức kỹ thuật ra nhiều khu vực rộng lớn hơn.",
+          "note": "Mệnh đề thời gian với “until” kể lại bước ngoặt lịch sử mạch lạc.",
+          "blank": "Craft guilds guarded manufacturing secrets closely until political ___ spread technical knowledge across wider regions.",
+          "answer": "collapse"
+        },
+        {
+          "formula": "Rapid [growth] accelerated after [taxes/rules] levied on [industry] were finally repealed.",
+          "example": "Rapid industrial growth accelerated after heavy taxes levied on glass production were finally repealed.",
+          "vi": "Tăng trưởng công nghiệp nhanh chóng tăng tốc sau khi các khoản thuế nặng đánh lên ngành sản xuất thủy tinh cuối cùng được bãi bỏ.",
+          "note": "Ghi nhớ cặp từ học thuật đi chung: “levy a tax” ↔ “repeal a tax/law”.",
+          "blank": "Rapid industrial growth accelerated after heavy taxes ___ on glass production were finally repealed.",
+          "answer": "levied"
+        },
+        {
+          "formula": "Automated [machines] installed in [place] soon outperformed [old methods], turning [A] into [B].",
+          "example": "Automated bottle machines installed in modern factories soon outperformed traditional hand-blown methods, turning a specialist craft into a fiercely competitive global supplier industry.",
+          "vi": "Các máy thổi chai tự động lắp đặt trong nhà máy hiện đại sớm vượt trội phương pháp thổi thủ công truyền thống, biến một nghề thủ công chuyên biệt thành ngành cung ứng toàn cầu cạnh tranh khốc liệt.",
+          "note": "Rút gọn quá khứ phân từ “installed in...” giúp câu ngắn mà giàu thông tin.",
+          "blank": "___ bottle machines installed in modern factories soon outperformed traditional hand-blown methods.",
+          "answer": "Automated"
+        },
+        {
+          "formula": "V-ing [action A] rather than [B] saves [X], reduces [Y], and conserves [Z].",
+          "example": "Returning used bottles to furnaces rather than landfill saves energy, reduces raw material extraction, and conserves precious natural resources.",
+          "vi": "Đưa chai đã qua sử dụng trở lại lò nung thay vì bãi chôn lấp giúp tiết kiệm năng lượng, giảm khai thác nguyên liệu thô và bảo tồn tài nguyên thiên nhiên quý giá.",
+          "note": "Câu lý tưởng cho chủ đề môi trường & tái chế trong Task 2.",
+          "blank": "Returning used bottles to furnaces rather than ___ saves energy, reduces raw material extraction, and conserves precious natural resources.",
+          "answer": "landfill"
+        }
+      ],
+      "questions": [
+        {
+          "type": "tfng",
+          "q": "Early raw glass materials were completely free of impurities.",
+          "answer": "FALSE",
+          "explain": "Đoạn A: \"raw materials contained impurities that tinted vessels green or brown\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Glass recycling helps lower the need to extract fresh raw materials.",
+          "answer": "TRUE",
+          "explain": "Đoạn D: \"saves energy, reduces raw material extraction, and conserves precious natural resources\"."
+        },
+        {
+          "type": "mcq",
+          "q": "Why did specialists introduce lead into glass recipes?",
+          "options": [
+            "To colour bottles dark green",
+            "To counter clouding and improve optical clarity",
+            "To soften factory taxes",
+            "To replace volcanic stone"
+          ],
+          "answer": 1,
+          "explain": "Đoạn B: \"added lead to counter clouding, creating brilliant lenses suited to astronomical telescopes\"."
+        },
+        {
+          "type": "mcq",
+          "q": "What triggered faster industrial expansion in glassmaking?",
+          "options": [
+            "Banning recycled bottles",
+            "Repealing heavy production taxes",
+            "Closing automated factories",
+            "Stopping global shipping"
+          ],
+          "answer": 1,
+          "explain": "Đoạn C: \"accelerated after heavy taxes levied on glass production were finally repealed\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Ancient artisans coated stone beads with protective ___.",
+          "answer": "glazes",
+          "accept": [
+            "glazes"
+          ],
+          "explain": "Đoạn A: \"coat stone beads with protective glazes\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Glass remains essential for packaging foods, ___, and cosmetics.",
+          "answer": "beverages",
+          "accept": [
+            "beverages"
+          ],
+          "explain": "Đoạn D: \"critical for beverages, foods, and cosmetics\"."
+        }
+      ]
+    },
+    {
+      "id": "t4p2",
+      "test": 4,
+      "num": 2,
+      "title": "Rewilding & Native Predators",
+      "subtitle": "Phục hồi hệ sinh thái tự nhiên và động vật săn mồi bản địa",
+      "level": "C1",
+      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "paragraphs": [
+        "A. Compelling fossil evidence suggests that vanished native predators survived far longer in some regions than historians once presumed. Discovering traces of these elusive animals has sparked fresh enthusiasm for rewilding—restoring damaged ecosystems by allowing natural processes to recover.",
+        "B. Traditional conservation sometimes tried to freeze landscapes inside rigid plans, preventing change at considerable expense. Ecologists argue that ecosystems are not merely static collections of species; they depend on dynamic food chains shaped by top predators and healthy seabeds.",
+        "C. Supporters articulate clear practical proposals to reintroduce woodland predators that control expanding deer numbers without threatening human inhabitants or livestock. Protecting marine zones from commercial trawling can similarly help ocean life rebound and triple depleted fish stocks.",
+        "D. Experience across neighbouring countries shows that wildlife recovery can also prove lucrative through eco-tourism. Visitors gladly pay for the rare chance to glimpse restored forests and charismatic species, turning conservation from a financial burden into a regional opportunity."
+      ],
+      "vocab": [
+        {
+          "word": "vanished",
+          "pos": "v",
+          "ipa": "/ˈvænɪʃ/",
+          "vi": "biến mất",
+          "boost": "disappeared, missing",
+          "synonyms": [
+            "disappeared",
+            "missing"
+          ]
+        },
+        {
+          "word": "mystery",
+          "pos": "n",
+          "ipa": "/ˈmɪstri/",
+          "vi": "điều bí ẩn; truyện trinh thám",
+          "boost": "unknown puzzle, unexplained case",
+          "synonyms": [
+            "unknown puzzle",
+            "unexplained case"
+          ]
+        },
+        {
+          "word": "presume",
+          "pos": "v",
+          "ipa": "/prɪˈzjuːm/",
+          "vi": "cho là, suy đoán",
+          "boost": "assume, suppose",
+          "synonyms": [
+            "assume",
+            "suppose"
+          ]
+        },
+        {
+          "word": "die out",
+          "pos": "colloc",
+          "ipa": "",
+          "vi": "mai một",
+          "boost": "become extinct, disappear",
+          "synonyms": [
+            "become extinct",
+            "disappear"
+          ]
+        },
+        {
+          "word": "inhabitant",
+          "pos": "n",
+          "ipa": "/ɪnˈhæbɪtənt/",
+          "vi": "cư dân",
+          "boost": "resident, dweller",
+          "synonyms": [
+            "resident",
+            "dweller"
+          ]
+        },
+        {
+          "word": "take up",
+          "pos": "phr v",
+          "ipa": "/teɪk ʌp/",
+          "vi": "bắt đầu (một thói quen/lĩnh vực)",
+          "boost": "begin, adopt a practice",
+          "synonyms": [
+            "begin",
+            "adopt a practice"
+          ]
+        },
+        {
+          "word": "compelling",
+          "pos": "adj",
+          "ipa": "/kəmˈpelɪŋ/",
+          "vi": "thuyết phục mạnh mẽ",
+          "boost": "convincing, persuasive, undeniable",
+          "synonyms": [
+            "convincing",
+            "persuasive",
+            "undeniable"
+          ]
+        },
+        {
+          "word": "evidence",
+          "pos": "n",
+          "ipa": "/ˈevɪdəns/",
+          "vi": "bằng chứng, chứng cứ",
+          "boost": "proof, data",
+          "synonyms": [
+            "proof",
+            "data"
+          ]
+        },
+        {
+          "word": "extinction",
+          "pos": "n",
+          "ipa": "/ɪkˈstɪŋkʃn/",
+          "vi": "sự tuyệt chủng",
+          "boost": "complete disappearance of a species",
+          "synonyms": [
+            "complete disappearance of a species"
+          ]
+        },
+        {
+          "word": "roughly",
+          "pos": "adv",
+          "ipa": "/ˈrʌfli/",
+          "vi": "khoảng chừng, đại khái; thô bạo",
+          "boost": "approximately, about",
+          "synonyms": [
+            "approximately",
+            "about"
+          ]
+        },
+        {
+          "word": "glimpse",
+          "pos": "n",
+          "ipa": "/ɡlɪmps/",
+          "vi": "cái nhìn thoáng qua",
+          "boost": "brief sight or trace",
+          "synonyms": [
+            "brief sight or trace"
+          ]
+        },
+        {
+          "word": "seabed",
+          "pos": "n",
+          "ipa": "/ˈsiːbed/",
+          "vi": "đáy biển",
+          "boost": "ocean floor",
+          "synonyms": [
+            "ocean floor"
+          ]
+        },
+        {
+          "word": "predator",
+          "pos": "n",
+          "ipa": "/ˈpredətə/",
+          "vi": "động vật săn mồi",
+          "boost": "hunter at the top of a food chain",
+          "synonyms": [
+            "hunter at the top of a food chain"
+          ]
+        },
+        {
+          "word": "drive",
+          "pos": "n, v",
+          "ipa": "/draɪv/",
+          "vi": "lái xe; chuyến đi xe",
+          "boost": "propel, push forward, cause",
+          "synonyms": [
+            "propel",
+            "push forward",
+            "cause"
+          ]
+        },
+        {
+          "word": "resonate",
+          "pos": "v",
+          "ipa": "/ˈrezəneɪt/",
+          "vi": "gây tiếng vang, đồng cảm; vang dội",
+          "boost": "have lasting impact or echo through",
+          "synonyms": [
+            "have lasting impact or echo through"
+          ]
+        },
+        {
+          "word": "chain",
+          "pos": "n",
+          "ipa": "/tʃeɪn/",
+          "vi": "dây xích; chuỗi",
+          "boost": "connected series",
+          "synonyms": [
+            "connected series"
+          ]
+        },
+        {
+          "word": "struggle",
+          "pos": "n, v",
+          "ipa": "/ˈstrʌɡl/",
+          "vi": "cuộc đấu tranh; vật lộn",
+          "boost": "have great difficulty, fight to survive",
+          "synonyms": [
+            "have great difficulty",
+            "fight to survive"
+          ]
+        },
+        {
+          "word": "conservation",
+          "pos": "n",
+          "ipa": "/ˌkɒnsəˈveɪʃn/",
+          "vi": "sự bảo tồn",
+          "boost": "protection of nature",
+          "synonyms": [
+            "protection of nature"
+          ]
+        },
+        {
+          "word": "assemblage",
+          "pos": "n",
+          "ipa": "/əˈsemblɪdʒ/",
+          "vi": "tập hợp, nhóm (loài/vật) gom lại",
+          "boost": "collection, group gathered together",
+          "synonyms": [
+            "collection",
+            "group gathered together"
+          ]
+        },
+        {
+          "word": "expense",
+          "pos": "n",
+          "ipa": "/ɪkˈspens/",
+          "vi": "chi phí, khoản chi tiêu",
+          "boost": "cost, spending",
+          "synonyms": [
+            "cost",
+            "spending"
+          ]
+        },
+        {
+          "word": "prevent",
+          "pos": "v",
+          "ipa": "/prɪˈvent/",
+          "vi": "ngăn chặn, phòng ngừa",
+          "boost": "stop, avoid",
+          "synonyms": [
+            "stop",
+            "avoid"
+          ]
+        },
+        {
+          "word": "merely",
+          "pos": "adv",
+          "ipa": "/ˈmɪəli/",
+          "vi": "chỉ; đơn thuần",
+          "boost": "only, simply, just",
+          "synonyms": [
+            "only",
+            "simply",
+            "just"
+          ]
+        },
+        {
+          "word": "depend on",
+          "pos": "colloc",
+          "ipa": "",
+          "vi": "phụ thuộc vào",
+          "boost": "rely on",
+          "synonyms": [
+            "rely on"
+          ]
+        },
+        {
+          "word": "commercial",
+          "pos": "adj, n",
+          "ipa": "/kəˈmɜːʃl/",
+          "vi": "thuộc thương mại; quảng cáo (trên TV)",
+          "boost": "for-profit, business-scale",
+          "synonyms": [
+            "for-profit",
+            "business-scale"
+          ]
+        },
+        {
+          "word": "chase",
+          "pos": "n, v",
+          "ipa": "/tʃeɪs/",
+          "vi": "cuộc rượt đuổi; đuổi theo, theo đuổi",
+          "boost": "hunt, pursue",
+          "synonyms": [
+            "hunt",
+            "pursue"
+          ]
+        },
+        {
+          "word": "insistence",
+          "pos": "n",
+          "ipa": "/ɪnˈsɪstəns/",
+          "vi": "sự khăng khăng đòi hỏi",
+          "boost": "firm demand that cannot easily be stopped",
+          "synonyms": [
+            "firm demand that cannot easily be stopped"
+          ]
+        },
+        {
+          "word": "articulate",
+          "pos": "v, adj",
+          "ipa": "/ɑːˈtɪkjuleɪt/",
+          "vi": "diễn đạt rõ ràng; ăn nói lưu loát",
+          "boost": "state clearly, express",
+          "synonyms": [
+            "state clearly",
+            "express"
+          ]
+        },
+        {
+          "word": "enthusiasm",
+          "pos": "n",
+          "ipa": "/ɪnˈθjuːziæzəm/",
+          "vi": "sự nhiệt tình, lòng hăng hái",
+          "boost": "strong interest, excitement",
+          "synonyms": [
+            "strong interest",
+            "excitement"
+          ]
+        },
+        {
+          "word": "threat",
+          "pos": "n",
+          "ipa": "/θret/",
+          "vi": "mối đe dọa; sự đe dọa",
+          "boost": "danger, risk",
+          "synonyms": [
+            "danger",
+            "risk"
+          ]
+        },
+        {
+          "word": "exotic",
+          "pos": "adj",
+          "ipa": "/ɪɡˈzɒtɪk/",
+          "vi": "ngoại lai; kỳ lạ; có nguồn gốc phương xa",
+          "boost": "foreign, unusual, non-native",
+          "synonyms": [
+            "foreign",
+            "unusual",
+            "non-native"
+          ]
+        },
+        {
+          "word": "livestock",
+          "pos": "n",
+          "ipa": "/ˈlaɪvstɒk/",
+          "vi": "gia súc, vật nuôi trang trại",
+          "boost": "farm animals",
+          "synonyms": [
+            "farm animals"
+          ]
+        },
+        {
+          "word": "extraordinary",
+          "pos": "adj",
+          "ipa": "/ɪkˈstrɔːdnri/",
+          "vi": "phi thường; lạ thường",
+          "boost": "unusual, surprising, remarkable",
+          "synonyms": [
+            "unusual",
+            "surprising",
+            "remarkable"
+          ]
+        },
+        {
+          "word": "proposal",
+          "pos": "n",
+          "ipa": "/prəˈpəʊzl/",
+          "vi": "đề xuất; kế hoạch; lời cầu hôn",
+          "boost": "plan, suggestion",
+          "synonyms": [
+            "plan",
+            "suggestion"
+          ]
+        },
+        {
+          "word": "triple",
+          "pos": "v",
+          "ipa": "/ˈtrɪpl/",
+          "vi": "tăng gấp ba",
+          "boost": "increase threefold",
+          "synonyms": [
+            "increase threefold"
+          ]
+        },
+        {
+          "word": "lucrative",
+          "pos": "adj",
+          "ipa": "/ˈluːkrətɪv/",
+          "vi": "sinh lợi; béo bở",
+          "boost": "profitable, financially worthwhile",
+          "synonyms": [
+            "profitable",
+            "financially worthwhile"
+          ]
+        },
+        {
+          "word": "chance",
+          "pos": "n",
+          "ipa": "/tʃɑːns/",
+          "vi": "cơ hội; khả năng; sự tình cờ",
+          "boost": "opportunity",
+          "synonyms": [
+            "opportunity"
+          ]
+        },
+        {
+          "word": "except",
+          "pos": "conj, prep",
+          "ipa": "/ɪkˈsept/",
+          "vi": "trừ ra, ngoại trừ",
+          "boost": "apart from, excluding",
+          "synonyms": [
+            "apart from",
+            "excluding"
+          ]
+        },
+        {
+          "word": "hint",
+          "pos": "n",
+          "ipa": "/hɪnt/",
+          "vi": "gợi ý; dấu hiệu nhỏ",
+          "boost": "clue, early indication",
+          "synonyms": [
+            "clue",
+            "early indication"
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "formula": "Compelling evidence suggests that [claim] than [experts] once presumed.",
+          "example": "Compelling fossil evidence suggests that vanished native predators survived far longer in some regions than historians once presumed.",
+          "vi": "Bằng chứng hóa thạch thuyết phục cho thấy các loài săn mồi bản địa đã biến mất từng tồn tại lâu hơn nhiều tại một số khu vực so với giả định trước đây của các nhà sử học.",
+          "note": "Collocation chuẩn học thuật: “compelling evidence” (bằng chứng thuyết phục).",
+          "blank": "___ fossil evidence suggests that vanished native predators survived far longer in some regions than historians once presumed.",
+          "answer": "Compelling"
+        },
+        {
+          "formula": "[Systems] are not merely [A]; they depend on [B] shaped by [C].",
+          "example": "Ecologists argue that ecosystems are not merely static collections of species; they depend on dynamic food chains shaped by top predators and healthy seabeds.",
+          "vi": "Các nhà sinh thái học lập luận rằng hệ sinh thái không đơn thuần là tập hợp tĩnh của các loài; chúng phụ thuộc vào chuỗi thức ăn năng động do loài săn mồi đỉnh và đáy biển khỏe mạnh định hình.",
+          "note": "Mẫu câu “not merely A; B” nâng chiều sâu phân tích rất rõ rệt.",
+          "blank": "Ecologists argue that ecosystems are not ___ static collections of species; they depend on dynamic food chains.",
+          "answer": "merely"
+        },
+        {
+          "formula": "Protecting [X] from [harm] can similarly help [Y] rebound and [result].",
+          "example": "Protecting marine zones from commercial trawling can similarly help ocean life rebound and triple depleted fish stocks.",
+          "vi": "Bảo vệ các vùng biển khỏi việc kéo lưới thương mại cũng có thể giúp sinh vật biển phục hồi và tăng gấp ba nguồn cá đã suy giảm.",
+          "note": "Liên kết luận điểm giữa đất liền và đại dương bằng “similarly”.",
+          "blank": "Protecting marine zones from ___ trawling can similarly help ocean life rebound and triple depleted fish stocks.",
+          "answer": "commercial"
+        },
+        {
+          "formula": "[Experience] shows that [policy] can also prove [adj] through [channel].",
+          "example": "Experience across neighbouring countries shows that wildlife recovery can also prove lucrative through eco-tourism.",
+          "vi": "Kinh nghiệm ở các nước láng giềng cho thấy việc phục hồi động vật hoang dã cũng có thể mang lại lợi nhuận thông qua du lịch sinh thái.",
+          "note": "Dùng “prove + adj” (tỏ ra, chứng minh là) thay cho “be + adj” lặp lại.",
+          "blank": "Experience across neighbouring countries shows that wildlife recovery can also prove ___ through eco-tourism.",
+          "answer": "lucrative"
+        }
+      ],
+      "questions": [
+        {
+          "type": "tfng",
+          "q": "Ecologists view ecosystems as fixed collections that never change.",
+          "answer": "FALSE",
+          "explain": "Đoạn B: \"ecosystems are not merely static collections of species; they depend on dynamic food chains\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Reintroducing woodland predators is expected to help control deer populations.",
+          "answer": "TRUE",
+          "explain": "Đoạn C: \"control expanding deer numbers without threatening human inhabitants or livestock\"."
+        },
+        {
+          "type": "mcq",
+          "q": "What economic benefit can wildlife recovery generate?",
+          "options": [
+            "Lower urban housing prices",
+            "Lucrative eco-tourism income",
+            "Cheaper fuel imports",
+            "Higher factory output"
+          ],
+          "answer": 1,
+          "explain": "Đoạn D: \"can also prove lucrative through eco-tourism\"."
+        },
+        {
+          "type": "mcq",
+          "q": "How can marine ecosystems benefit from limiting commercial trawling?",
+          "options": [
+            "Seabeds disappear entirely",
+            "Ocean life rebounds and fish stocks grow",
+            "Water temperatures triple",
+            "Cargo ships stop sailing"
+          ],
+          "answer": 1,
+          "explain": "Đoạn C: \"help ocean life rebound and triple depleted fish stocks\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Protecting marine habitats helps ___ depleted fish stocks.",
+          "answer": "triple",
+          "accept": [
+            "triple"
+          ],
+          "explain": "Đoạn C: \"triple depleted fish stocks\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Tourists pay for a rare chance to ___ restored forests and native wildlife.",
+          "answer": "glimpse",
+          "accept": [
+            "glimpse"
+          ],
+          "explain": "Đoạn D: \"rare chance to glimpse restored forests\"."
+        }
+      ]
+    },
+    {
+      "id": "t4p3",
+      "test": 4,
+      "num": 3,
+      "title": "Corporate Governance & Effective Boards",
+      "subtitle": "Quản trị doanh nghiệp và vai trò hội đồng quản trị",
+      "level": "C1",
+      "sourceNote": "Từ vựng tổng hợp từ sách Boost Your Vocabulary (Đinh Thắng – Dương Nguyễn · IELTS Family). Bài đọc đồng hành do IELTS Mỗi Ngày tự biên soạn mới 100%; có khung dán bài đọc cá nhân lưu cục bộ trên máy.",
+      "paragraphs": [
+        "A. Following severe financial meltdowns and prolonged economic downturns, corporate governance has come under intense public scrutiny. Official inquiries revealed that overloaded agendas and short meeting schedules frequently restricted constructive debate inside company boards.",
+        "B. When complex decisions devolve to isolated committees, full boards may lose sight of critical risks. Critics warn that ticking regulatory boxes often happens at the expense of genuine collaboration, leaving non-executive directors unable to comprehend or anticipate sudden crises.",
+        "C. Another criticism targets relentless pressure to hit quarterly earnings. To satisfy the market’s insatiable appetite for immediate returns, executives sometimes sacrifice long-term strategy and sustainability in favour of short-term financial metrics.",
+        "D. Disputes over chief executive remuneration further erode public trust. Reformers therefore argue that stronger transparency, open shareholder dialogue, and renewed corporate morality must encompass every level of modern leadership."
+      ],
+      "vocab": [
+        {
+          "word": "governance",
+          "pos": "n",
+          "ipa": "/ˈɡʌvənəns/",
+          "vi": "sự quản trị (doanh nghiệp/tổ chức)",
+          "boost": "process of directing and managing an organization",
+          "synonyms": []
+        },
+        {
+          "word": "meltdown",
+          "pos": "n",
+          "ipa": "/ˈmeltdaʊn/",
+          "vi": "sự sụp đổ tài chính/kinh tế",
+          "boost": "severe economic or financial collapse",
+          "synonyms": [
+            "severe economic or financial collapse"
+          ]
+        },
+        {
+          "word": "result in",
+          "pos": "phr v",
+          "ipa": "/rɪˈzʌlt ɪn/",
+          "vi": "gây ra, dẫn tới kết quả",
+          "boost": "cause, bring about",
+          "synonyms": [
+            "cause",
+            "bring about"
+          ]
+        },
+        {
+          "word": "prolonged",
+          "pos": "v",
+          "ipa": "/prəˈlɒŋ/",
+          "vi": "kéo dài (thời gian, tuổi thọ)",
+          "boost": "extended, lasting a long time",
+          "synonyms": [
+            "extended",
+            "lasting a long time"
+          ]
+        },
+        {
+          "word": "downturn",
+          "pos": "n",
+          "ipa": "/ˈdaʊntɜːn/",
+          "vi": "sự suy thoái, chững lại kinh tế",
+          "boost": "slump, economic decline",
+          "synonyms": [
+            "slump",
+            "economic decline"
+          ]
+        },
+        {
+          "word": "crisis",
+          "pos": "n",
+          "ipa": "/ˈkraɪsɪs/",
+          "vi": "cuộc khủng hoảng",
+          "boost": "severe emergency or disaster",
+          "synonyms": [
+            "severe emergency or disaster"
+          ]
+        },
+        {
+          "word": "auditor",
+          "pos": "n",
+          "ipa": "/ˈɔːdɪtə(r)/",
+          "vi": "kiểm toán viên",
+          "boost": "specialist who checks financial records",
+          "synonyms": [
+            "specialist who checks financial records"
+          ]
+        },
+        {
+          "word": "pick over",
+          "pos": "phr v",
+          "ipa": "/pɪk ˈəʊvə(r)/",
+          "vi": "soi xét kỹ từng chi tiết",
+          "boost": "inspect carefully in detail",
+          "synonyms": [
+            "inspect carefully in detail"
+          ]
+        },
+        {
+          "word": "inquiry",
+          "pos": "n",
+          "ipa": "/ɪnˈkwaɪəri/",
+          "vi": "sự điều tra; câu hỏi thăm dò",
+          "boost": "official investigation",
+          "synonyms": [
+            "official investigation"
+          ]
+        },
+        {
+          "word": "pressure",
+          "pos": "n",
+          "ipa": "/ˈpreʃə(r)/",
+          "vi": "áp lực; áp suất",
+          "boost": "stress, heavy demand",
+          "synonyms": [
+            "stress",
+            "heavy demand"
+          ]
+        },
+        {
+          "word": "scrutiny",
+          "pos": "n",
+          "ipa": "/ˈskruːtəni/",
+          "vi": "sự xem xét kỹ lưỡng, giám sát",
+          "boost": "close examination",
+          "synonyms": [
+            "close examination"
+          ]
+        },
+        {
+          "word": "fulfill",
+          "pos": "v",
+          "ipa": "/fʊlˈfɪl/",
+          "vi": "hoàn thành, thực hiện; đáp ứng (yêu cầu)",
+          "boost": "meet, satisfy duties",
+          "synonyms": [
+            "meet",
+            "satisfy duties"
+          ]
+        },
+        {
+          "word": "agenda",
+          "pos": "n",
+          "ipa": "/əˈdʒendə/",
+          "vi": "chương trình nghị sự; lịch làm việc",
+          "boost": "list of issues to discuss or address",
+          "synonyms": [
+            "list of issues to discuss or address"
+          ]
+        },
+        {
+          "word": "constructive",
+          "pos": "adj",
+          "ipa": "/kənˈstrʌktɪv/",
+          "vi": "mang tính xây dựng",
+          "boost": "positive, helpful, productive",
+          "synonyms": [
+            "positive",
+            "helpful",
+            "productive"
+          ]
+        },
+        {
+          "word": "restrict",
+          "pos": "v",
+          "ipa": "/rɪˈstrɪkt/",
+          "vi": "hạn chế; giới hạn",
+          "boost": "limit, confine",
+          "synonyms": [
+            "limit",
+            "confine"
+          ]
+        },
+        {
+          "word": "devolve to",
+          "pos": "phr v",
+          "ipa": "/dɪˈvɒlv tuː/",
+          "vi": "chuyển giao quyền/việc cho",
+          "boost": "delegate or transfer authority to",
+          "synonyms": [
+            "delegate or transfer authority to"
+          ]
+        },
+        {
+          "word": "address",
+          "pos": "n, v",
+          "ipa": "/əˈdres/",
+          "vi": "địa chỉ; đề địa chỉ",
+          "boost": "tackle, deal with",
+          "synonyms": [
+            "tackle",
+            "deal with"
+          ]
+        },
+        {
+          "word": "issue",
+          "pos": "n, v",
+          "ipa": "/ˈɪʃuː/",
+          "vi": "vấn đề; số báo; phát hành",
+          "boost": "problem, important matter",
+          "synonyms": [
+            "problem",
+            "important matter"
+          ]
+        },
+        {
+          "word": "collaboration",
+          "pos": "n",
+          "ipa": "/kəˌlæbəˈreɪʃn/",
+          "vi": "sự hợp tác, sự cộng tác",
+          "boost": "teamwork, joint effort",
+          "synonyms": [
+            "teamwork",
+            "joint effort"
+          ]
+        },
+        {
+          "word": "be at the expense of",
+          "pos": "phr",
+          "ipa": "/æt ði ɪkˈspens əv/",
+          "vi": "đánh đổi bằng, làm tổn hại đến",
+          "boost": "achieved while harming something else",
+          "synonyms": [
+            "achieved while harming something else"
+          ]
+        },
+        {
+          "word": "recruitment",
+          "pos": "n",
+          "ipa": "/rɪˈkruːtmənt/",
+          "vi": "sự tuyển dụng",
+          "boost": "hiring, staffing",
+          "synonyms": [
+            "hiring",
+            "staffing"
+          ]
+        },
+        {
+          "word": "executive",
+          "pos": "adj, n",
+          "ipa": "/ɪɡˈzekjətɪv/",
+          "vi": "thuộc điều hành; giám đốc điều hành; ban lãnh đạo",
+          "boost": "senior decision-making manager",
+          "synonyms": [
+            "senior decision-making manager"
+          ]
+        },
+        {
+          "word": "non-executive",
+          "pos": "adj",
+          "ipa": "/ˌnɒn ɪɡˈzekjətɪv/",
+          "vi": "không tham gia điều hành trực tiếp",
+          "boost": "board advisor not involved in daily operations",
+          "synonyms": []
+        },
+        {
+          "word": "latter",
+          "pos": "adj, adv, pron",
+          "ipa": "/ˈlætə(r)/",
+          "vi": "sau; thứ hai (trong hai thứ)",
+          "boost": "the second or last mentioned item",
+          "synonyms": [
+            "the second or last mentioned item"
+          ]
+        },
+        {
+          "word": "comprehend",
+          "pos": "v",
+          "ipa": "/ˌkɒmprɪˈhend/",
+          "vi": "hiểu thấu, lĩnh hội",
+          "boost": "understand fully",
+          "synonyms": [
+            "understand fully"
+          ]
+        },
+        {
+          "word": "criticism",
+          "pos": "n",
+          "ipa": "/ˈkrɪtɪsɪzəm/",
+          "vi": "sự chỉ trích; lời phê bình",
+          "boost": "negative evaluation, pointing out flaws",
+          "synonyms": [
+            "negative evaluation",
+            "pointing out flaws"
+          ]
+        },
+        {
+          "word": "strategy",
+          "pos": "n",
+          "ipa": "/ˈstrætədʒi/",
+          "vi": "chiến lược",
+          "boost": "long-term plan",
+          "synonyms": [
+            "long-term plan"
+          ]
+        },
+        {
+          "word": "sustainability",
+          "pos": "n",
+          "ipa": "/səˌsteɪnəˈbɪləti/",
+          "vi": "tính bền vững",
+          "boost": "ability to continue over the long term",
+          "synonyms": [
+            "ability to continue over the long term"
+          ]
+        },
+        {
+          "word": "regulatory",
+          "pos": "adj",
+          "ipa": "/ˈreɡjələtəri/",
+          "vi": "mang tính điều tiết; thuộc về quy định",
+          "boost": "relating to rules and oversight",
+          "synonyms": [
+            "relating to rules and oversight"
+          ]
+        },
+        {
+          "word": "insatiable",
+          "pos": "adj",
+          "ipa": "/ɪnˈseɪʃəbl/",
+          "vi": "không thể thỏa mãn, vô độ",
+          "boost": "impossible to satisfy, endlessly demanding",
+          "synonyms": [
+            "impossible to satisfy",
+            "endlessly demanding"
+          ]
+        },
+        {
+          "word": "appetite",
+          "pos": "n",
+          "ipa": "/ˈæpɪtaɪt/",
+          "vi": "sự thèm ăn; sự ham muốn",
+          "boost": "strong desire or demand",
+          "synonyms": [
+            "strong desire or demand"
+          ]
+        },
+        {
+          "word": "dialogue",
+          "pos": "n",
+          "ipa": "/ˈdaɪəlɒɡ/",
+          "vi": "cuộc đối thoại, trao đổi",
+          "boost": "meaningful discussion, exchange",
+          "synonyms": [
+            "meaningful discussion",
+            "exchange"
+          ]
+        },
+        {
+          "word": "capital",
+          "pos": "n",
+          "ipa": "/ˈkæpɪtl/",
+          "vi": "thủ đô; vốn; chữ hoa",
+          "boost": "investment funds, financial resources",
+          "synonyms": [
+            "investment funds",
+            "financial resources"
+          ]
+        },
+        {
+          "word": "compensation",
+          "pos": "n",
+          "ipa": "/ˌkɒmpenˈseɪʃn/",
+          "vi": "tiền bồi thường; sự bù đắp",
+          "boost": "executive pay package; payment for loss",
+          "synonyms": [
+            "executive pay package",
+            "payment for loss"
+          ]
+        },
+        {
+          "word": "chief executive",
+          "pos": "colloc",
+          "ipa": "",
+          "vi": "giám đốc điều hành",
+          "boost": "highest-ranking company leader (CEO)",
+          "synonyms": [
+            "highest-ranking company leader (CEO)"
+          ]
+        },
+        {
+          "word": "combat",
+          "pos": "n",
+          "ipa": "/ˈkɒmbæt/",
+          "vi": "cuộc chiến, sự giao tranh",
+          "boost": "battle, intense conflict",
+          "synonyms": [
+            "battle",
+            "intense conflict"
+          ]
+        },
+        {
+          "word": "transparency",
+          "pos": "n",
+          "ipa": "/trænsˈpærənsi/",
+          "vi": "tính minh bạch",
+          "boost": "openness, clarity",
+          "synonyms": [
+            "openness",
+            "clarity"
+          ]
+        },
+        {
+          "word": "remuneration",
+          "pos": "n",
+          "ipa": "/rɪˌmjuːnəˈreɪʃn/",
+          "vi": "thù lao, lương thưởng",
+          "boost": "pay or reward for work done",
+          "synonyms": [
+            "pay or reward for work done"
+          ]
+        },
+        {
+          "word": "morality",
+          "pos": "n",
+          "ipa": "/məˈræləti/",
+          "vi": "đạo đức; phẩm hạnh",
+          "boost": "ethics, sense of right and wrong",
+          "synonyms": [
+            "ethics",
+            "sense of right and wrong"
+          ]
+        },
+        {
+          "word": "encompass",
+          "pos": "v",
+          "ipa": "/ɪnˈkʌmpəs/",
+          "vi": "bao trùm, bao gồm",
+          "boost": "include, cover broadly",
+          "synonyms": [
+            "include",
+            "cover broadly"
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "formula": "Following [event], [topic] has come under intense public scrutiny.",
+          "example": "Following severe financial meltdowns and prolonged economic downturns, corporate governance has come under intense public scrutiny.",
+          "vi": "Sau những cuộc sụp đổ tài chính nghiêm trọng và suy thoái kinh tế kéo dài, quản trị doanh nghiệp đã chịu sự giám sát gắt gao từ công chúng.",
+          "note": "Collocation báo chí – học thuật đắt giá: “come under intense scrutiny”.",
+          "blank": "Following severe financial meltdowns and prolonged economic downturns, corporate governance has come under intense public ___.",
+          "answer": "scrutiny"
+        },
+        {
+          "formula": "Critics warn that [A] often happens at the expense of [B], leaving [group] unable to [verb].",
+          "example": "Critics warn that ticking regulatory boxes often happens at the expense of genuine collaboration, leaving non-executive directors unable to comprehend or anticipate sudden crises.",
+          "vi": "Giới phê bình cảnh báo rằng việc làm cho đủ thủ tục quy định thường đánh đổi bằng sự hợp tác thực chất, khiến các giám đốc không điều hành không thể hiểu thấu hoặc lường trước khủng hoảng bất ngờ.",
+          "note": "Cụm “at the expense of” diễn tả sự đánh đổi rất chính xác.",
+          "blank": "Critics warn that ticking regulatory boxes often happens at the ___ of genuine collaboration.",
+          "answer": "expense"
+        },
+        {
+          "formula": "To satisfy [demand], [group] sometimes sacrifice [long-term goal] in favour of [short-term goal].",
+          "example": "To satisfy the market’s insatiable appetite for immediate returns, executives sometimes sacrifice long-term strategy and sustainability in favour of short-term financial metrics.",
+          "vi": "Để đáp ứng cơn khát lợi nhuận tức thì không đáy của thị trường, các nhà điều hành đôi lúc hy sinh chiến lược dài hạn và tính bền vững để chạy theo chỉ số tài chính ngắn hạn.",
+          "note": "Đối lập “long-term... in favour of short-term...” cực kỳ hợp bài Task 2 kinh tế.",
+          "blank": "To satisfy the market’s ___ appetite for immediate returns, executives sometimes sacrifice long-term strategy.",
+          "answer": "insatiable"
+        },
+        {
+          "formula": "Reformers therefore argue that [A, B, and C] must encompass [scope].",
+          "example": "Reformers therefore argue that stronger transparency, open shareholder dialogue, and renewed corporate morality must encompass every level of modern leadership.",
+          "vi": "Do đó, các nhà cải cách cho rằng sự minh bạch mạnh mẽ hơn, đối thoại cởi mở với cổ đông và đạo đức doanh nghiệp được làm mới phải bao trùm mọi cấp độ lãnh đạo hiện đại.",
+          "note": "Kết bài súc tích với động từ học thuật “encompass”.",
+          "blank": "Reformers argue that stronger transparency, open shareholder dialogue, and renewed corporate morality must ___ every level of modern leadership.",
+          "answer": "encompass"
+        }
+      ],
+      "questions": [
+        {
+          "type": "tfng",
+          "q": "Overloaded meeting schedules helped expand constructive boardroom debate.",
+          "answer": "FALSE",
+          "explain": "Đoạn A: \"overloaded agendas and short meeting schedules frequently restricted constructive debate\"."
+        },
+        {
+          "type": "tfng",
+          "q": "Some executives focus on quarterly targets at the cost of long-term sustainability.",
+          "answer": "TRUE",
+          "explain": "Đoạn C: \"sacrifice long-term strategy and sustainability in favour of short-term financial metrics\"."
+        },
+        {
+          "type": "mcq",
+          "q": "What problem arises when complex matters devolve solely to committees?",
+          "options": [
+            "Staff receive extra holidays",
+            "Full boards may miss critical risks",
+            "Taxes disappear automatically",
+            "Auditors stop checking records"
+          ],
+          "answer": 1,
+          "explain": "Đoạn B: \"full boards may lose sight of critical risks\"."
+        },
+        {
+          "type": "mcq",
+          "q": "What further weakens public trust in large companies?",
+          "options": [
+            "Longer annual reports",
+            "Disputes over chief executive remuneration",
+            "Expanding community dialogue",
+            "Transparent sustainability plans"
+          ],
+          "answer": 1,
+          "explain": "Đoạn D: \"Disputes over chief executive remuneration further erode public trust\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Financial crises brought corporate governance under close public ___.",
+          "answer": "scrutiny",
+          "accept": [
+            "scrutiny"
+          ],
+          "explain": "Đoạn A: \"intense public scrutiny\"."
+        },
+        {
+          "type": "fill",
+          "q": "Complete with ONE WORD: Reformers call for open shareholder ___ and stronger transparency.",
+          "answer": "dialogue",
+          "accept": [
+            "dialogue"
+          ],
+          "explain": "Đoạn D: \"open shareholder dialogue\"."
+        }
+      ]
+    }
+  ]
+}

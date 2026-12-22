@@ -347,6 +347,357 @@
     "Agriculture used 60 billion cubic metres of water in 1990. This figure then rose to a peak of 72 billion in 2010, before falling to 65 billion by 2020. Despite this decrease, farming still accounted for slightly more water than the other two sectors combined (65 billion compared with a combined total of 64 billion).",
     "Industrial water use grew rapidly, more than doubling from 15 billion cubic metres in 1990 to 38 billion in 2020, although the increase slowed after 2010. Household consumption was the lowest of the three sectors in every year, but it also rose continuously, from 10 billion to 26 billion cubic metres over the thirty years."
    ]
+  },
+  {
+   "id": "wb1-consumer-2010",
+   "em": "🛍️",
+   "title": "Chi tiêu hàng tiêu dùng · Pháp & Anh (2010)",
+   "prompt": "The chart below shows the expenditure of two countries on consumer goods in 2010. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "chart": {
+    "kind": "bar",
+    "title": "Expenditure on consumer goods (thousand £, 2010)",
+    "unit": "k£",
+    "labels": [
+     "Cars",
+     "Computers",
+     "Books",
+     "Perfume",
+     "Cameras"
+    ],
+    "series": [
+     {
+      "name": "France",
+      "color": "#4f8fd9",
+      "values": [
+       400,
+       375,
+       300,
+       200,
+       150
+      ]
+     },
+     {
+      "name": "UK",
+      "color": "#1e3a5f",
+      "values": [
+       460,
+       350,
+       410,
+       190,
+       360
+      ]
+     }
+    ]
+   },
+   "ideas": [
+    "Biểu đồ cột tĩnh · chi tiêu 5 mặt hàng (cars, computers, books, perfume, cameras) · Pháp và Anh · năm 2010 (đơn vị: bảng Anh).",
+    "UK chi tiêu tổng thể cao hơn Pháp; cả hai chi nhiều nhất cho Cars; ít nhất ở UK là Perfume (~£190k), ở Pháp là Cameras (£150k); chênh lệch lớn nhất ở Cameras.",
+    "Nhóm UK cao hơn: Cars (~£460k vs £400k), Books (~£410k vs £300k), Cameras (~£360k vs £150k — hơn gấp đôi).",
+    "Nhóm Pháp cao hơn: Computers (~£375k vs £350k), Perfume (£200k vs gần £200k / ~£190k ở UK)."
+   ],
+   "stepFrames": [
+    "The bar chart delineates the expenditure on ___ in ___ during the year ___, measured in ___.",
+    "In the given period, ___ exhibited a higher overall expenditure compared to ___. Both nations allocated the majority of their budgets to ___, with ___ being the least prioritized.",
+    "Concerning ___, ___ outspent ___, allocating approximately ___ compared to ___ spent by ___. Additionally, spending on ___ exceeded ___, more than doubling that of ___.",
+    "On the contrary, ___ recorded higher expenditures for the remaining goods. ___ spent just above ___ on ___, slightly surpassing ___, while perfume accounted for ___ and ___."
+   ],
+   "stepPhrases": [
+    [
+     "delineates the expenditure on",
+     "five consumer goods",
+     "in France and the UK",
+     "measured in pounds sterling"
+    ],
+    [
+     "exhibited a higher overall expenditure",
+     "allocated the majority of their budgets to",
+     "the least prioritized",
+     "a substantial divergence in"
+    ],
+    [
+     "Concerning cars,",
+     "outspent France",
+     "more financial resources to",
+     "exceeded £350,000",
+     "more than doubling that of"
+    ],
+    [
+     "On the contrary,",
+     "recorded higher expenditures",
+     "slightly surpassing",
+     "relatively minimal amounts",
+     "accounting for"
+    ]
+   ],
+   "patterns": [
+    {
+     "formula": "The bar chart delineates [noun] on [categories] in [places] during [year], measured in [unit].",
+     "insert": "The bar chart delineates the expenditure on ___ in ___ during ___, measured in ___.",
+     "example": "The bar chart delineates the expenditure on five consumer goods in France and the UK during the year 2010, measured in pounds sterling.",
+     "vi": "Biểu đồ cột trình bày mức chi tiêu cho năm mặt hàng tiêu dùng ở Pháp và Anh trong năm 2010, tính bằng bảng Anh."
+    },
+    {
+     "formula": "Both nations allocated the majority of their budgets to X, with Y being the least prioritized.",
+     "insert": "Both nations allocated the majority of their budgets to ___, with ___ being the least prioritized.",
+     "example": "Both nations allocated the majority of their budgets to cars, with perfume being the least prioritized in the UK and cameras in France.",
+     "vi": "Cả hai quốc gia đều dành phần lớn ngân sách cho ô tô, trong khi nước hoa ít được ưu tiên nhất ở Anh và máy ảnh ở Pháp."
+    },
+    {
+     "formula": "A outspent B, allocating approximately X compared to Y spent by B.",
+     "insert": "___ outspent ___, allocating approximately ___ compared to the ___ spent by ___.",
+     "example": "Concerning cars, the UK outspent France, allocating approximately £460,000 compared to the £400,000 spent by the French.",
+     "vi": "Xét về ô tô, Anh chi nhiều hơn Pháp, phân bổ xấp xỉ £460.000 so với £400.000 của người Pháp."
+    },
+    {
+     "formula": "S + V, slightly surpassing / more than doubling [figure/that of B].",
+     "insert": "___, slightly surpassing ___.",
+     "example": "The French spent just above £350,000 on computers, slightly surpassing the £350,000 spent by the British.",
+     "vi": "Người Pháp chi hơn £350.000 một chút cho máy tính, nhỉnh hơn đôi chút so với mức £350.000 của người Anh."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "delineate",
+     "ipa": "/dɪˈlɪnieɪt/",
+     "pos": "v",
+     "vi": "mô tả, trình bày rõ (thay cho show/illustrate)",
+     "note": "Thường dùng trong mở bài Task 1: The bar chart delineates..."
+    },
+    {
+     "word": "expenditure",
+     "ipa": "/ɪkˈspendɪtʃə(r)/",
+     "pos": "n",
+     "vi": "chi tiêu, khoản chi",
+     "note": "Học thuật hơn spending; đi với giới từ on"
+    },
+    {
+     "word": "allocate",
+     "ipa": "/ˈæləkeɪt/",
+     "pos": "v",
+     "vi": "phân bổ (tiền, ngân sách)",
+     "note": "Cấu trúc: allocate + money/resources + to/for + N"
+    },
+    {
+     "word": "prioritize",
+     "ipa": "/praɪˈɒrətaɪz/",
+     "pos": "v",
+     "vi": "ưu tiên",
+     "note": "Dùng dạng bị động: the least prioritized"
+    },
+    {
+     "word": "divergence",
+     "ipa": "/daɪˈvɜːdʒəns/",
+     "pos": "n",
+     "vi": "sự khác biệt, chênh lệch rõ rệt",
+     "note": "Cụm hay: a substantial divergence in spending"
+    },
+    {
+     "word": "outspend",
+     "ipa": "/ˌaʊtˈspend/",
+     "pos": "v",
+     "vi": "chi tiêu nhiều hơn (quá khứ: outspent)",
+     "note": "Cấu trúc gọn: the UK outspent France"
+    },
+    {
+     "word": "surpass",
+     "ipa": "/səˈpɑːs/",
+     "pos": "v",
+     "vi": "vượt qua, nhỉnh hơn",
+     "note": "Hay dùng ở phân từ hiện tại: slightly surpassing..."
+    },
+    {
+     "word": "minimal",
+     "ipa": "/ˈmɪnɪməl/",
+     "pos": "adj",
+     "vi": "rất nhỏ, tối thiểu",
+     "note": "Cụm: relatively minimal amounts"
+    }
+   ],
+   "dataNote": "Đã hiệu đính số liệu bài mẫu cho khớp biểu đồ gốc: cột Perfume của UK xấp xỉ £190,000 (just under £200,000), Cars UK ~£460,000, Computers Pháp ~£375,000 và Books UK ~£410,000.",
+   "model": [
+    "The bar chart delineates the expenditure on five consumer goods (cars, computers, books, perfume, and cameras) in France and the UK during the year 2010, measured in pounds sterling.",
+    "In the given period, the UK exhibited a higher overall expenditure on consumer goods compared to France. Both nations allocated the majority of their budgets to cars, with perfume being the least prioritized in the UK and cameras in France. A noteworthy point is the substantial divergence in spending on cameras between the two countries.",
+    "Concerning cars, the UK outspent France, allocating approximately £460,000 compared to the £400,000 spent by the French. Similarly, the British dedicated more financial resources to books, totaling around £410,000, while the French expenditure stood at £300,000. Additionally, the UK's spending on cameras exceeded £350,000, more than doubling that of France, which only reached £150,000.",
+    "On the contrary, France recorded higher expenditures for the remaining goods. The French spent approximately £375,000 on computers, slightly surpassing the £350,000 spent by the British. Interestingly, both countries allocated relatively minimal amounts to perfume, accounting for £200,000 in France and just under £200,000 in the UK."
+   ]
+  },
+  {
+   "id": "wb1-health-2002",
+   "em": "🏥",
+   "title": "Chi tiêu cho y tế tại 5 quốc gia (2002)",
+   "prompt": "The table below shows information about spending on health in five different countries in 2002. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "chart": {
+    "kind": "table",
+    "title": "Health spending (% of GDP) in 5 countries, 2002",
+    "headers": [
+     "Country",
+     "Total",
+     "Public spending",
+     "Private spending"
+    ],
+    "rows": [
+     [
+      "Japan",
+      "7.2%",
+      "5.8%",
+      "1.4%"
+     ],
+     [
+      "Italy",
+      "7.7%",
+      "5.3%",
+      "2.4%"
+     ],
+     [
+      "Germany",
+      "9.3%",
+      "7.0%",
+      "2.3%"
+     ],
+     [
+      "France",
+      "11.4%",
+      "8.6%",
+      "2.8%"
+     ],
+     [
+      "USA",
+      "8.6%",
+      "6.0%",
+      "2.6%"
+     ]
+    ]
+   },
+   "ideas": [
+    "Bảng tĩnh · tỷ lệ % GDP dành cho y tế (tổng, công, tư) · 5 quốc gia (Japan, Italy, Germany, France, USA) · năm 2002.",
+    "France chi tổng cao nhất (11.4%) và công cao nhất (8.6%); ở cả 5 nước, chi công đều vượt trội chi tư; Japan có chi tư thấp nhất (1.4%).",
+    "Thân 1 (Total & Public): France (11.4% / 8.6%) → Germany (9.3% / 7.0%) → USA (8.6% / 6.0%) → Italy (7.7% / 5.3%) → Japan (7.2% / 5.8%); chênh lệch public giữa France và Italy là 3.3%.",
+    "Thân 2 (Private): France (2.8%) và USA (2.6%) dẫn đầu; Japan thấp nhất (1.4%, đúng bằng một nửa France); Italy (2.4%) và Germany (2.3%) gần bằng nhau."
+   ],
+   "stepFrames": [
+    "The provided table compares the percentage of GDP allocated to ___ across ___ nations in ___, categorized into ___.",
+    "Overall, ___ emerged as the country with the highest level of investment in ___, while ___ had the smallest ___. A dominant trend across all five nations was that ___ significantly outweighed ___.",
+    "___ exhibited the most substantial commitment to ___, with a peak total expenditure of ___, bolstered by the highest public sector share at ___. ___ followed as the second-highest spender, allocating ___ in total and ___ from public funds.",
+    "In terms of private investment, ___ and ___ led the group with shares of ___ and ___, respectively. In stark contrast, ___ recorded the lowest private spending at a mere ___, which was half of ___."
+   ],
+   "stepPhrases": [
+    [
+     "The provided table compares",
+     "the percentage of GDP allocated to",
+     "categorized into",
+     "total, public, and private"
+    ],
+    [
+     "emerged as the country with",
+     "A dominant trend across all five nations",
+     "significantly outweighed",
+     "the most minimal contribution"
+    ],
+    [
+     "exhibited the most substantial commitment",
+     "bolstered by",
+     "followed as the second-highest spender",
+     "notable disparity",
+     "represented a significant difference of"
+    ],
+    [
+     "In terms of private investment,",
+     "respectively",
+     "In stark contrast,",
+     "at a mere",
+     "remarkably similar"
+    ]
+   ],
+   "patterns": [
+    {
+     "formula": "S + emerged as the country with the highest level of [noun], while B had the smallest [noun].",
+     "insert": "___ emerged as the country with the highest level of ___, while ___ had the smallest ___.",
+     "example": "Overall, France emerged as the country with the highest level of investment in health, while Japan had the smallest private contribution.",
+     "vi": "Nhìn chung, Pháp nổi lên là quốc gia có mức đầu tư y tế cao nhất, trong khi Nhật Bản có phần đóng góp tư nhân nhỏ nhất."
+    },
+    {
+     "formula": "A dominant trend across all [N] nations was that X significantly outweighed Y.",
+     "insert": "A dominant trend across all five nations was that ___ significantly outweighed ___.",
+     "example": "A dominant trend across all five nations was that public spending significantly outweighed private expenditure.",
+     "vi": "Một xu hướng nổi bật ở cả năm quốc gia là chi tiêu công vượt trội đáng kể so với chi tiêu tư."
+    },
+    {
+     "formula": "In stark contrast, S recorded the lowest figure at a mere X, which was half of Y.",
+     "insert": "In stark contrast, ___ recorded the lowest ___ at a mere ___, which was exactly half of ___.",
+     "example": "In stark contrast, Japan recorded the lowest private spending at a mere 1.4%, which was exactly half of the French figure.",
+     "vi": "Trái lại hoàn toàn, Nhật Bản ghi nhận chi tiêu tư thấp nhất ở mức vỏn vẹn 1,4%, đúng bằng một nửa số liệu của Pháp."
+    },
+    {
+     "formula": "Despite a gap in [X], A and B showed remarkably similar [Y], at m and n respectively.",
+     "insert": "Despite a gap in ___, ___ and ___ showed remarkably similar ___, at ___ and ___ respectively.",
+     "example": "Despite a gap in their total GDP allocation, Italy and Germany showed remarkably similar private spending levels, at 2.4% and 2.3% respectively.",
+     "vi": "Dù có sự chênh lệch về tổng mức phân bổ GDP, Ý và Đức có mức chi tiêu tư khá tương đồng, lần lượt là 2,4% và 2,3%."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "allocate",
+     "ipa": "/ˈæləkeɪt/",
+     "pos": "v",
+     "vi": "phân bổ",
+     "note": "Rút gọn mệnh đề bị động: GDP allocated to health"
+    },
+    {
+     "word": "emerge as",
+     "ipa": "/ɪˈmɜːdʒ æz/",
+     "pos": "v",
+     "vi": "nổi lên là",
+     "note": "Rất tự nhiên trong câu Overview: France emerged as..."
+    },
+    {
+     "word": "outweigh",
+     "ipa": "/ˌaʊtˈweɪ/",
+     "pos": "v",
+     "vi": "vượt trội hơn, lớn hơn hẳn",
+     "note": "So sánh 2 nhóm: public spending outweighed private expenditure"
+    },
+    {
+     "word": "bolster",
+     "ipa": "/ˈbəʊlstə(r)/",
+     "pos": "v",
+     "vi": "củng cố, thúc đẩy",
+     "note": "Dạng rút gọn: bolstered by the highest public share"
+    },
+    {
+     "word": "disparity",
+     "ipa": "/dɪˈspærəti/",
+     "pos": "n",
+     "vi": "sự chênh lệch, bất bình đẳng",
+     "note": "Đồng nghĩa học thuật của difference/gap"
+    },
+    {
+     "word": "in stark contrast",
+     "ipa": "/ɪn stɑːk ˈkɒntrɑːst/",
+     "pos": "phr",
+     "vi": "trái lại hoàn toàn",
+     "note": "Từ nối mở câu đối lập mạnh mẽ hơn 'However'"
+    },
+    {
+     "word": "a mere",
+     "ipa": "/ə mɪə(r)/",
+     "pos": "phr",
+     "vi": "chỉ vỏn vẹn",
+     "note": "Nhấn mạnh con số nhỏ: at a mere 1.4%"
+    },
+    {
+     "word": "respectively",
+     "ipa": "/rɪˈspektɪvli/",
+     "pos": "adv",
+     "vi": "lần lượt theo thứ tự",
+     "note": "Đặt cuối câu khi liệt kê 2 số cho 2 đối tượng"
+    }
+   ],
+   "model": [
+    "The provided table compares the percentage of GDP allocated to health spending across five nations in 2002, categorized into total, public, and private sector contributions.",
+    "Overall, France emerged as the country with the highest level of investment in health, while Japan had the smallest private contribution. A dominant trend across all five nations was that public spending significantly outweighed private expenditure, with France leading in government funding and Japan showing the most minimal private contribution.",
+    "France exhibited the most substantial commitment to health, with a peak total expenditure of 11.4%, bolstered by the highest public sector share at 8.6%. Germany followed as the second-highest spender, allocating 9.3% in total and 7.0% from public funds. While the USA's total spending of 8.6% exceeded that of Italy (7.7%) and Japan (7.2%), there was a notable disparity in public funding between the top and bottom of the list; for instance, the public gap between France (8.6%) and Italy (5.3%) represented a significant difference of 3.3%.",
+    "In terms of private investment, France and the USA led the group with the highest shares at 2.8% and 2.6%, respectively. In stark contrast, Japan recorded the lowest private spending at a mere 1.4%, which was exactly half of the French figure. Interestingly, despite a gap in their total GDP allocation, Italy and Germany showed remarkably similar private spending levels, at 2.4% and 2.3% respectively."
+   ]
   }
  ],
  "task2": [

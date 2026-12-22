@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "book": {
+    "title": "Boost Your Vocabulary · Cambridge IELTS 12",
+    "shortTitle": "Boost CAM 12",
+    "authors": "Đinh Thắng – Dương Nguyễn (IELTS Family)",
+    "description": "Tổng hợp từ vựng học thuật, đồng nghĩa, dịch nghĩa Anh–Việt, mẫu câu học thuật, bài tập từ vựng và bài đọc đồng hành tự soạn cho 4 Test (12 chủ đề). Tích hợp khung dán bài đọc cá nhân lưu 100% cục bộ để tự học kèm sách/PDF gốc."
+  },
+  "tests": [
+    {
+      "test": 1,
+      "title": "Test 1",
+      "file": "./data/boost-cam12/test1.json",
+      "passages": [
+        {
+          "id": "t1p1",
+          "num": 1,
+          "title": "Cork & Natural Materials",
+          "subtitle": "Vật liệu tự nhiên từ vỏ cây sồi bần",
+          "level": "B2",
+          "vocabCount": 30,
+          "patternCount": 4,
+          "questionCount": 6
+        },
+        {
+          "id": "t1p2",
+          "num": 2,
+          "title": "Collecting as a Hobby",
+          "subtitle": "Tâm lý học phía sau sở thích sưu tầm",
+          "level": "B2",
+          "vocabCount": 33,
+          "patternCount": 4,
+          "questionCount": 6
+        },
+        {
+          "id": "t1p3",
+          "num": 3,
+          "title": "Purpose of Higher Education & Ethics",
+          "subtitle": "Mục đích của tri thức và đạo đức nghề nghiệp",
+          "level": "C1",
+          "vocabCount": 31,
+          "patternCount": 4,
+          "questionCount": 6
+        }
+      ]
+    },
+    {
+      "test": 2,
+      "title": "Test 2",
+      "file": "./data/boost-cam12/test2.json",
+      "passages": [
+        {
+          "id": "t2p1",
+          "num": 1,
+          "title": "Agricultural Risks in Developing Economies",
+          "subtitle": "Rủi ro nông nghiệp tại các nước đang phát triển",
+          "level": "C1",
+          "vocabCount": 47,
+          "patternCount": 4,
+          "questionCount": 6
+        },
+        {
+          "id": "t2p2",
+          "num": 2,
+          "title": "Discovering Ancient Cities",
+          "subtitle": "Hành trình thám hiểm và khảo cổ di sản cổ đại",
+          "level": "B2",
+          "vocabCount": 43,
+          "patternCount": 4,
+          "questionCount": 6
+        },
+        {
+          "id": "t2p3",
+          "num": 3,
+          "title": "Cognitive Benefits of Bilingualism",
+          "subtitle": "Lợi ích nhận thức và thần kinh của việc biết hai ngôn ngữ",
+          "level": "C1",
+          "vocabCount": 37,
+          "patternCount": 4,
+          "questionCount": 6
+        }
+      ]
+    },
+    {
+      "test": 3,
+      "title": "Test 3",
+      "file": "./data/boost-cam12/test3.json",
+      "passages": [
+        {
+          "id": "t3p1",
+          "num": 1,
+          "title": "Wildlife Reintroduction & Conservation",
+          "subtitle": "Bảo tồn và đưa loài nguy cấp trở lại tự nhiên",
+          "level": "B2",
+          "vocabCount": 43,
+          "patternCount": 4,
+          "questionCount": 6
+        },
+        {
+          "id": "t3p2",
+          "num": 2,
+          "title": "Health Sciences & Geography",
+          "subtitle": "Mối liên hệ giữa địa lý và sức khỏe cộng đồng",
+          "level": "C1",
+          "vocabCount": 35,
+          "patternCount": 4,
+          "questionCount": 6
+        },
+        {
+          "id": "t3p3",
+          "num": 3,
+          "title": "Music, Brain & Emotion",
+          "subtitle": "Cơ chế thần kinh khiến âm nhạc khơi gợi cảm xúc",
+          "level": "C1",
+          "vocabCount": 38,
+          "patternCount": 4,
+          "questionCount": 6
+        }
+      ]
+    },
+    {
+      "test": 4,
+      "title": "Test 4",
+      "file": "./data/boost-cam12/test4.json",
+      "passages": [
+        {
+          "id": "t4p1",
+          "num": 1,
+          "title": "History & Industry of Glassmaking",
+          "subtitle": "Lịch sử sản xuất và tái chế thủy tinh",
+          "level": "B2",
+          "vocabCount": 30,
+          "patternCount": 4,
+          "questionCount": 6
+        },
+        {
+          "id": "t4p2",
+          "num": 2,
+          "title": "Rewilding & Native Predators",
+          "subtitle": "Phục hồi hệ sinh thái tự nhiên và động vật săn mồi bản địa",
+          "level": "C1",
+          "vocabCount": 38,
+          "patternCount": 4,
+          "questionCount": 6
+        },
+        {
+          "id": "t4p3",
+          "num": 3,
+          "title": "Corporate Governance & Effective Boards",
+          "subtitle": "Quản trị doanh nghiệp và vai trò hội đồng quản trị",
+          "level": "C1",
+          "vocabCount": 40,
+          "patternCount": 4,
+          "questionCount": 6
+        }
+      ]
+    }
+  ]
+}

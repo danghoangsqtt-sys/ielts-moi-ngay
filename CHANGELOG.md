@@ -2,6 +2,19 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.23.0 · 2026-12-22
+
+- 🐛 **Sửa lỗi khởi động `boot()` (`app.js`, gộp từ `v3.22.2`):** chỉ ghi cờ `seeded` và `sampleV2` khi `fetch('./data/sample-lesson.json')` trả `r.ok` và `importLesson(...)` thành công; giữ nguyên dữ liệu người học khi thử lại lúc có mạng. Thêm kiểm thử hồi quy `tests/boot-sample-play.mjs`.
+- ✍️ **Writing Task 1 — 2 đề mẫu từ DOCX (`js/chart.js`, `js/write-build.js`, `data/writing/build.json`, `data/writing/daily.json`):**
+  - Hỗ trợ vẽ **bảng số liệu (`kind: 'table'`)** và tự nới lề trục trái cho biểu đồ cột giá trị lớn (`k£`).
+  - Hiển thị thêm 2 mục thu gọn ngay trên ô viết: **🧩 Mẫu câu & Cấu trúc ăn điểm** (chạm chèn khung, `🔊 Nghe mẫu`) và **📚 Từ vựng trọng tâm của đề** (`🔊 Nghe`, `🔖 Lưu` vào kho ôn, không cộng EXP), kèm `stepFrames`/`stepPhrases` riêng theo từng đề và ghi chú `dataNote`.
+  - Thêm `wb1-consumer-2010` (*Chi tiêu hàng tiêu dùng · Pháp & Anh 2010*, Bar chart, hiệu đính số liệu UK Perfume `~£190,000` / *just under £200,000*), `wb1-health-2002` (*Chi tiêu cho y tế tại 5 quốc gia 2002*, Table), và **Ngày 15–16** trong tab **Luyện viết hằng ngày**.
+- 📘 **Boost Your Vocabulary · CAM 12 (`js/boost-cam12.js`, `data/boost-cam12/`):**
+  - Thêm vào **Luyện tập › 📖 Đọc**: **4 Test · 12 bài đọc đồng hành tự biên soạn · 445 từ vựng học thuật** (giữ nguyên tinh thần sách Đinh Thắng – Dương Nguyễn · IELTS Family, không chép nguyên văn bài đọc Cambridge 12), **48 mẫu câu học thuật** và **72 câu Reading** (`tfng`/`mcq`/`fill`).
+  - 4 tab mỗi bài: **📖 Đọc & Dịch từ** (tô sáng từ Boost chạm dịch Việt + đồng nghĩa + IPA + `🔊` + `🔖 Lưu`, dự phòng từ điển offline/online, thêm cả bài vào kho ôn SRS `pri: 2`, khung **Dán bài đọc cá nhân** lưu 100% cục bộ IndexedDB), **🔤 Bài tập Từ vựng** (10 câu), **🎯 Luyện Reading** (6 câu + Chế độ thi tắt dịch từ), **🧩 Mẫu câu học thuật** (4 câu thực hành).
+  - Siết chống nhận thưởng đôi khi bấm nhanh (kiểm tra `date` trong `updateMeta` và khoá nút ngay) và không làm mất lượt thưởng ngày khi đạt 0 điểm Reading.
+- `ielts-v196`.
+
 ## 3.22.1 · 2026-12-17
 
 - 🔬 Kiểm toán toàn diện (`/vp-audit`) về mã nguồn, tính học thuật IELTS và bố cục đa thiết bị:
