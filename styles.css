@@ -3783,3 +3783,23 @@ details.wf-sec>summary{cursor:pointer;list-style:none}
 @media (min-width:680px){
   .wc-vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* v3.29.0: 12-Format Writing Masterclass, Step Linker Guide & Pie/Process/Map/Mixed Charts */
+.wb-pies{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;align-items:center}
+.wb-pie-one{display:flex;flex-direction:column;align-items:center;gap:4px}
+.wb-proc{display:flex;flex-direction:column;gap:4px}
+.wb-proc-step{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:.84rem;font-weight:600}
+.wb-proc-arr{text-align:center;font-weight:800;color:var(--blue-tx);font-size:.85rem;line-height:1}
+.wb-map-grid{display:grid;grid-template-columns:1fr;gap:8px}
+.wb-map-col{padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:var(--card)}
+.wb-map-col.is-before{border-color:#cbd5e1;background:#f8fafc}
+.wb-map-col.is-after{border-color:#93c5fd;background:#eff6ff}
+.wb-map-yr{font-weight:800;font-size:.9rem;margin-bottom:5px;color:var(--blue-tx)}
+.wb-map-col ul{margin:0;padding-left:16px;font-size:.82rem;line-height:1.48}
+.wb-lgrid{display:grid;grid-template-columns:1fr;gap:6px}
+.wb-lchip{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);text-align:left;font-size:.83rem;color:var(--tx)}
+.wb-lchip.is-btn{cursor:pointer;width:100%}
+.wb-lchip.is-btn:hover,.wb-lchip.is-btn:active{border-color:var(--blue);background:var(--blue-bg)}
+@media (min-width:640px){
+  .wb-map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wb-lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

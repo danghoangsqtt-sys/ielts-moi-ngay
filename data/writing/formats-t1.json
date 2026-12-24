@@ -1,0 +1,2050 @@
+{
+  "schemaVersion": 1,
+  "task": "task1",
+  "formats": [
+    {
+      "id": "line",
+      "practiceId": "wb1-internet",
+      "em": "📈",
+      "title": "Biểu đồ đường (Line Graph)",
+      "en": "Line Graph · Trends Over Time",
+      "signals": "Có trục thời gian (năm/tháng/thập kỷ) và 2–4 đường biểu diễn xu hướng tăng, giảm, dao động hoặc ổn định.",
+      "hotTopics": [
+        "Tiêu thụ năng lượng & điện tái tạo",
+        "Tỉ lệ sử dụng Internet & công nghệ",
+        "Lượng khách du lịch quốc tế",
+        "Tỉ lệ thất nghiệp & dân số đô thị",
+        "Lượng khí thải CO2 theo ngành"
+      ],
+      "structure": [
+        {
+          "part": "1. Mở bài (Introduction)",
+          "words": "25–35 từ (1 câu)",
+          "mission": "Paraphrase lại đề bài: đổi động từ (shows → illustrates/compares), đổi đối tượng (the percentage of → the proportion of) và đổi mốc thời gian (from X to Y → over a X-year period between...)."
+        },
+        {
+          "part": "2. Tổng quan (Overview)",
+          "words": "35–45 từ (2 câu)",
+          "mission": "Nêu 2 đặc điểm lớn nhất: (1) Xu hướng chung của các đường (tăng hay giảm), (2) Đường cao nhất/thấp nhất hoặc điểm vượt mặt. TUYỆT ĐỐI KHÔNG đưa số liệu cụ thể."
+        },
+        {
+          "part": "3. Thân bài 1 (Body 1)",
+          "words": "50–60 từ (3–4 câu)",
+          "mission": "Nhóm các đường cùng xu hướng (vd. các đường tăng) hoặc giai đoạn đầu. Luôn nêu mốc đầu → mốc cuối + đỉnh/đáy + so sánh chênh lệch."
+        },
+        {
+          "part": "4. Thân bài 2 (Body 2)",
+          "words": "50–60 từ (3–4 câu)",
+          "mission": "Mô tả các đường còn lại (giảm/ổn định) hoặc giai đoạn sau, nối bằng từ nối đối lập (In contrast / Conversely / Meanwhile) và so sánh với nhóm 1."
+        }
+      ],
+      "stepGuides": [
+        {
+          "stepName": "Mở bài",
+          "howTo": [
+            "Câu 1 (Phần đầu): Đổi động từ chính của đề bài (gives information about / shows → illustrates / compares) để mở câu trang trọng.",
+            "Câu 1 (Phần sau): Viết lại cụm danh từ chủ đề (what), địa điểm (where) và đổi mốc thời gian (from X to Y → between X and Y / over a 20-year period)."
+          ],
+          "avoid": "Không chép nguyên văn cụm từ đề bài và tuyệt đối không dùng 'below' (vì bài viết của bạn không có hình bên dưới).",
+          "linkers": [
+            {
+              "phrase": "The line graph illustrates ...",
+              "use": "Mở bài học thuật thay cho 'shows / gives information about'",
+              "punct": "Chủ ngữ + V chia số ít"
+            },
+            {
+              "phrase": "over a 20-year period from ... to ...",
+              "use": "Paraphrase khoảng thời gian chuẩn Band 7+",
+              "punct": "Đặt cuối câu Mở bài"
+            },
+            {
+              "phrase": "in terms of ...",
+              "use": "Giới thiệu tiêu chí đo lường khi chủ đề dài",
+              "punct": "Đứng trước cụm danh từ cuối câu"
+            }
+          ]
+        },
+        {
+          "stepName": "Tổng quan",
+          "howTo": [
+            "Câu 1: Mở đầu bằng 'Overall,' rồi nêu xu hướng chung (tăng, giảm hay dao động) của từng nhóm đường.",
+            "Câu 2: Chỉ ra đường luôn dẫn đầu/thấp nhất hoặc sự kiện vượt mặt (overtake) đáng chú ý nhất trên toàn biểu đồ."
+          ],
+          "avoid": "Không ghi con số % hay số liệu cụ thể trong Overview; không đưa lý do suy đoán cá nhân (because of technology...).",
+          "linkers": [
+            {
+              "phrase": "Overall, it is clear that ...",
+              "use": "Báo hiệu đoạn Tổng quan rõ ràng cho giám khảo",
+              "punct": "Dùng dấu phẩy sau 'Overall,'"
+            },
+            {
+              "phrase": "whereas / while",
+              "use": "Tạo câu phức tương phản giữa 2 nhóm xu hướng đối nghịch",
+              "punct": "Đặt dấu phẩy trước whereas/while"
+            },
+            {
+              "phrase": "remained the dominant / leading ...",
+              "use": "Khẳng định đối tượng đứng đầu xuyên suốt giai đoạn",
+              "punct": "Đóng vai trò vị ngữ câu 2 Overview"
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 1",
+          "howTo": [
+            "Câu 1: Mở nhóm đối tượng đầu tiên (Looking first at / Turning to...) và nêu giá trị năm khởi đầu.",
+            "Câu 2: Mô tả diễn biến (tăng/giảm + tốc độ) kèm mốc đỉnh/đáy và giá trị năm kết thúc.",
+            "Câu 3: So sánh trực tiếp với đường thứ hai cùng nhóm bằng cấu trúc while / compared with / followed by."
+          ],
+          "avoid": "Không liệt kê máy móc từng năm một; kiểm tra đúng thì quá khứ đơn nếu các năm đã kết thúc.",
+          "linkers": [
+            {
+              "phrase": "Looking first at ...",
+              "use": "Dẫn dắt mượt mà vào nhóm đường thứ nhất",
+              "punct": "Cụm phân từ đầu đoạn, theo sau bởi dấu phẩy"
+            },
+            {
+              "phrase": "before reaching a peak of ...",
+              "use": "Nối liên tiếp hai giai đoạn của cùng một đường",
+              "punct": "Không cần dấu phẩy nếu mệnh đề ngắn"
+            },
+            {
+              "phrase": "followed closely by ...",
+              "use": "Bổ sung số liệu đường thứ hai ở phía sau",
+              "punct": "Đặt dấu phẩy trước 'followed'"
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 2",
+          "howTo": [
+            "Câu 1: Chuyển sang nhóm đường còn lại bằng từ nối chuyển ý đối lập (In contrast / Turning to / Meanwhile).",
+            "Câu 2: Trình bày số liệu đầu–cuối và điểm giao cắt hoặc giai đoạn chững lại đáng chú ý.",
+            "Câu 3: Chốt phép so sánh bội số hoặc chênh lệch (twice as high as / overtaken by) giữa hai nhóm."
+          ],
+          "avoid": "Tránh lặp đi lặp lại 'increased/decreased' — luân phiên sang danh từ hóa (experienced a decline / saw a drop).",
+          "linkers": [
+            {
+              "phrase": "In contrast, / Conversely,",
+              "use": "Chuyển sang đường có xu hướng trái ngược",
+              "punct": "Đứng đầu câu, theo sau bởi dấu phẩy"
+            },
+            {
+              "phrase": "despite + V-ing / N",
+              "use": "Diễn đạt biến động nhỏ ngược chiều trước khi chốt xu hướng",
+              "punct": "Dùng ở đầu câu có dấu phẩy ngăn mệnh đề"
+            },
+            {
+              "phrase": "by the end of the period",
+              "use": "Chốt số liệu năm cuối mà không lặp lại số năm",
+              "punct": "Đặt đầu câu (có phẩy) hoặc cuối câu"
+            }
+          ]
+        }
+      ],
+      "sentenceBlueprints": [
+        {
+          "name": "Cấu trúc 1 · Chủ ngữ + Động từ + Trạng từ (S + V + Adv)",
+          "formula": "[Đối tượng (N)] + [V xu hướng] + [Adv tốc độ] + from [X] to [Y] between [năm 1] and [năm 2].",
+          "insert": "The proportion of ___ rose steadily from ___ to ___ between ___ and ___.",
+          "example": "The proportion of households with internet access rose steadily from 20% to 88% between 2000 and 2020.",
+          "vi": "Cấu trúc xương sống của Task 1: dùng Động từ + Trạng từ để mô tả biến động rõ ràng, dễ kiểm soát ngữ pháp."
+        },
+        {
+          "name": "Cấu trúc 2 · Danh từ hóa với 'witness / experience / see'",
+          "formula": "[Đối tượng / Địa điểm] + witnessed/experienced + a(n) + [Adj tốc độ] + [N xu hướng] + of [mức chênh] + to [số cuối].",
+          "insert": "___ experienced a dramatic surge of ___ to ___ by ___.",
+          "example": "Solar power generation experienced a dramatic surge of 34 percentage points to 42% by 2020.",
+          "vi": "Nâng điểm Ngữ pháp (GRA) và Từ vựng (LR) lên 7.0+ nhờ biến động từ thành cụm danh từ học thuật."
+        },
+        {
+          "name": "Cấu trúc 3 · Cấu trúc giả 'There was + cụm danh từ'",
+          "formula": "There was a(n) + [Adj] + [N xu hướng] + in [đối tượng] + from [X] to [Y] over the period.",
+          "insert": "There was a sharp decline in ___ from ___ to ___ over the ___.",
+          "example": "There was a sharp decline in coal consumption from 65% to 22% over the two-decade period.",
+          "vi": "Giúp đa dạng chủ ngữ đầu câu, tránh tình trạng câu nào cũng mở bằng 'The percentage of...'."
+        },
+        {
+          "name": "Cấu trúc 4 · Nối hai giai đoạn bằng 'before + V-ing'",
+          "formula": "[Đối tượng] + [V xu hướng 1] + to [số], before + [V-ing xu hướng 2] + to [số cuối].",
+          "insert": "___ climbed to ___ in ___, before plateauing at ___ in ___.",
+          "example": "Wind electricity climbed to 30% in 2015, before plateauing at around 31% in 2020.",
+          "vi": "Gộp 2 chuyển động liên tiếp vào một câu phức mượt mà, giảm câu đơn rời rạc."
+        },
+        {
+          "name": "Cấu trúc 5 · Câu vượt mặt (Overtake)",
+          "formula": "Having started at [X], [A] overtook [B] in [năm] and finished at [Y].",
+          "insert": "Having started at ___, ___ overtook ___ in ___ and ended the period at ___.",
+          "example": "Having started at just 8%, solar energy overtook hydro power in 2014 and ended the period at 42%.",
+          "vi": "Mệnh đề phân từ hoàn thành (Having + V3) ăn điểm cao tiêu chí GRA khi tả điểm giao cắt."
+        }
+      ],
+      "linkerGuide": [
+        {
+          "group": "Mở đầu Tổng quan (Overview)",
+          "phrases": ["Overall,", "It is clear that", "As an overall trend,"],
+          "punct": "Dùng dấu phẩy sau 'Overall,' rồi viết mệnh đề chính.",
+          "example": "Overall, solar generation rose sharply, whereas coal consumption declined."
+        },
+        {
+          "group": "Nối tiếp theo thời gian (Sequencing)",
+          "phrases": ["Initially,", "Thereafter,", "Subsequently,", "By the end of the period,"],
+          "punct": "Đặt đầu câu kèm dấu phẩy; không lạm dụng 'Then' đầu câu.",
+          "example": "Initially, broadband adoption stood at 12%. Thereafter, it climbed steadily to 75%."
+        },
+        {
+          "group": "Tương phản & Đối lập (Contrast)",
+          "phrases": ["In contrast,", "Conversely,", "However,", "whereas"],
+          "punct": "In contrast / Conversely đứng đầu câu + phẩy; whereas nối 2 mệnh đề trong 1 câu.",
+          "example": "In contrast, traditional dial-up usage fell sharply, whereas mobile data surged."
+        },
+        {
+          "group": "So sánh đồng thời (Comparison)",
+          "phrases": ["Similarly,", "Likewise,", "compared with", "followed by"],
+          "punct": "Similarly đứng đầu câu + phẩy; compared with đặt giữa câu trước cụm danh từ.",
+          "example": "Fiber connections reached 64%, compared with only 19% for cable services."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "surge",
+          "ipa": "/sɜːdʒ/",
+          "pos": "N / V",
+          "vi": "tăng vọt mạnh mẽ",
+          "colloc": "experience a dramatic surge",
+          "note": "Dùng thay 'go up very fast' để đạt LR 7.0+."
+        },
+        {
+          "word": "plummet",
+          "ipa": "/ˈplʌm.ɪt/",
+          "pos": "V",
+          "vi": "giảm lao dốc đột ngột",
+          "colloc": "plummet sharply to",
+          "note": "Bản thân 'plummet' đã mang nghĩa mạnh, tránh ghép với 'slightly'."
+        },
+        {
+          "word": "fluctuate",
+          "ipa": "/ˈflʌk.tʃu.eɪt/",
+          "pos": "V",
+          "vi": "dao động lên xuống",
+          "colloc": "fluctuate wildly between X and Y",
+          "note": "Không dùng 'fluctuate steadily'; thay bằng 'fluctuate slightly/moderately'."
+        },
+        {
+          "word": "plateau",
+          "ipa": "/ˈplæt.əʊ/",
+          "pos": "V / N",
+          "vi": "chững lại, đi ngang (sau khi tăng)",
+          "colloc": "plateau at roughly 30%",
+          "note": "Chỉ dùng khi đường đi ngang sau một giai đoạn tăng hoặc giảm."
+        },
+        {
+          "word": "overtake",
+          "ipa": "/ˌəʊ.vəˈteɪk/",
+          "pos": "V",
+          "vi": "vượt qua, vượt mặt",
+          "colloc": "overtake X to become the largest",
+          "note": "Quá khứ là overtook /ˌəʊ.vəˈtʊk/, phân từ hai overtaken."
+        },
+        {
+          "word": "gradual",
+          "ipa": "/ˈɡrædʒ.u.əl/",
+          "pos": "Adj",
+          "vi": "từ từ, đều đặn",
+          "colloc": "a gradual upward trend",
+          "note": "Trạng từ là 'gradually' — dùng cho độ dốc nhẹ kéo dài nhiều năm."
+        },
+        {
+          "word": "soar",
+          "ipa": "/sɔːr/",
+          "pos": "V",
+          "vi": "tăng vút lên cao",
+          "colloc": "soar to a record high of",
+          "note": "Chỉ dùng động từ, không dùng làm danh từ trong Task 1."
+        },
+        {
+          "word": "negligible",
+          "ipa": "/ˈneɡ.lɪ.dʒə.bəl/",
+          "pos": "Adj",
+          "vi": "không đáng kể, rất nhỏ",
+          "colloc": "a negligible decline of 1%",
+          "note": "Thay thế học thuật cho 'very small' khi mô tả biến động nhẹ."
+        }
+      ],
+      "sampleEssay": {
+        "prompt": "The line graph compares the percentage of electricity produced from three renewable sources in a European nation between 2000 and 2020.",
+        "paragraphs": [
+          {
+            "role": "1. Mở bài (Paraphrase)",
+            "text": "The line graph illustrates the proportion of power generated from solar, wind, and hydroelectric sources in a European country over a 20-year period from 2000 to 2020."
+          },
+          {
+            "role": "2. Tổng quan (Overview · 2 ý không số)",
+            "text": "Overall, solar and wind electricity output experienced significant upward trends, whereas hydro power saw a gradual decline. Notably, solar energy started as the smallest contributor but eventually overtook both alternatives to become the dominant source."
+          },
+          {
+            "role": "3. Thân bài 1 (Nhóm tăng mạnh)",
+            "text": "Looking first at the expanding sources, solar power accounted for just 5% of national electricity in 2000 and grew slowly to 12% in 2010, before surging dramatically over the final decade to reach 45% by 2020. Wind energy followed a similar, albeit steadier, upward trajectory, climbing from 12% initially to 22% in 2010 and finishing the period at 30%, making it the second largest contributor."
+          },
+          {
+            "role": "4. Thân bài 2 (Nhóm giảm & so sánh)",
+            "text": "In contrast, hydroelectricity led the market in 2000 at 35% and remained relatively stable at roughly 33% until 2008. Thereafter, however, its share witnessed a steady decline, dropping to 20% at the end of the period—less than half the figure recorded for solar power."
+          }
+        ],
+        "annotations": [
+          "Paraphrase chuẩn xác: 'percentage of electricity produced' → 'proportion of power generated'; 'between 2000 and 2020' → 'over a 20-year period from 2000 to 2020'.",
+          "Overview gồm đúng 2 câu không chứa số liệu, tóm tắt đủ xu hướng chung (upward vs decline) và sự kiện vượt mặt (solar overtook).",
+          "Đa dạng cấu trúc câu: kết hợp V + Adv ('surging dramatically'), phân từ hiện tại ('making it...') và danh từ hóa ('witnessed a steady decline')."
+        ]
+      }
+    },
+    {
+      "id": "bar",
+      "practiceId": "wb1-coffee",
+      "em": "📊",
+      "title": "Biểu đồ cột (Bar Chart)",
+      "en": "Bar Chart · Comparisons & Categories",
+      "signals": "Các cột đứng hoặc ngang so sánh số liệu giữa nhiều quốc gia, nhóm tuổi, giới tính hoặc hạng mục (có thể tại 1 thời điểm hoặc nhiều năm).",
+      "hotTopics": [
+        "Thói quen tiêu dùng theo nhóm tuổi",
+        "So sánh chi tiêu hộ gia đình giữa các nước",
+        "Tỉ lệ học vấn & việc làm theo giới tính",
+        "Phương tiện di chuyển đi làm tại thành phố",
+        "Năng suất nông nghiệp hoặc doanh số bán hàng"
+      ],
+      "structure": [
+        {
+          "part": "1. Mở bài (Introduction)",
+          "words": "25–35 từ (1 câu)",
+          "mission": "Paraphrase loại biểu đồ (bar chart → bar graph/chart), động từ (compares/illustrates), đối tượng so sánh, đơn vị đo và mốc thời gian (hoặc 'in a particular year')."
+        },
+        {
+          "part": "2. Tổng quan (Overview)",
+          "words": "35–45 từ (2 câu)",
+          "mission": "Nếu có 1 năm: nêu hạng mục cao nhất, thấp nhất và khoảng cách nổi bật nhất. Nếu có nhiều năm: nêu xu hướng tăng/giảm chung + nhóm dẫn đầu."
+        },
+        {
+          "part": "3. Thân bài 1 (Body 1)",
+          "words": "50–60 từ (3–4 câu)",
+          "mission": "Gom nhóm các cột cao nhất hoặc nhóm đối tượng A (vd. nam giới / nước phát triển), nêu số liệu chính xác và so sánh thứ hạng (ranked first / second)."
+        },
+        {
+          "part": "4. Thân bài 2 (Body 2)",
+          "words": "50–60 từ (3–4 câu)",
+          "mission": "Mô tả nhóm cột thấp hơn hoặc nhóm đối tượng B, làm nổi bật điểm tương đồng (similarly) hoặc chênh lệch gấp bội (twice/three times higher)."
+        }
+      ],
+      "stepGuides": [
+        {
+          "stepName": "Mở bài",
+          "howTo": [
+            "Câu 1 (Phần đầu): Dùng 'The bar chart compares/illustrates' và đổi cụm danh từ chỉ người/vật (people who buy → consumers purchasing).",
+            "Câu 1 (Phần sau): Chuyển hạng mục trục ngang thành cụm giới từ (across five age groups / in four countries) và giữ chính xác mốc năm."
+          ],
+          "avoid": "Không nhầm lẫn giữa 'percentage' (%) và 'number' (số lượng tuyệt đối); không viết tắt tên quốc gia nếu đề viết đầy đủ.",
+          "linkers": [
+            {
+              "phrase": "The bar chart compares ... across ...",
+              "use": "Mở bài súc tích cho biểu đồ nhiều nhóm đối tượng",
+              "punct": "Chủ ngữ số ít + compares"
+            },
+            {
+              "phrase": "categorized by ...",
+              "use": "Giới thiệu cách phân loại cột (tuổi, giới tính, quốc gia)",
+              "punct": "Đặt sau dấu phẩy hoặc trực tiếp sau danh từ"
+            },
+            {
+              "phrase": "measured in ...",
+              "use": "Làm rõ đơn vị đo (nghìn USD, triệu tấn, %) khi cần",
+              "punct": "Đặt cuối câu sau dấu phẩy"
+            }
+          ]
+        },
+        {
+          "stepName": "Tổng quan",
+          "howTo": [
+            "Câu 1: Mở bằng 'Overall,' nêu hạng mục hoặc nhóm đối tượng chiếm ưu thế vượt trội (most popular / highest figures).",
+            "Câu 2: Chỉ ra hạng mục thấp nhất hoặc khoảng chênh lệch rõ rệt nhất giữa hai nhóm so sánh (gap between...)."
+          ],
+          "avoid": "Với biểu đồ cột chỉ có 1 năm (static chart), tuyệt đối không dùng từ chỉ xu hướng theo thời gian như 'increase / decrease / fluctuate'.",
+          "linkers": [
+            {
+              "phrase": "Overall, it is evident that ...",
+              "use": "Mở đoạn Overview mạch lạc",
+              "punct": "Theo sau bởi mệnh đề khái quát"
+            },
+            {
+              "phrase": "by far the highest / lowest",
+              "use": "Nhấn mạnh cột cao/thấp vượt trội không cần nêu số",
+              "punct": "Đặt trước danh từ hoặc tính từ so sánh nhất"
+            },
+            {
+              "phrase": "Noticeably, ...",
+              "use": "Mở câu 2 chỉ ra điểm ngoại lệ hoặc sự đối lập lớn",
+              "punct": "Đặt đầu câu, có dấu phẩy phía sau"
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 1",
+          "howTo": [
+            "Câu 1: Bắt đầu với cột cao nhất (At the top end / Looking at the leading category...) và nêu số liệu cụ thể.",
+            "Câu 2: Đưa số liệu các cột tiếp theo cùng nhóm và xếp hạng tương đối (second highest / closely behind).",
+            "Câu 3: Dùng phép so sánh hơn hoặc bội số (exceeded X by / roughly double) để kết nối các cột."
+          ],
+          "avoid": "Tránh liệt kê theo thứ tự từ trái sang phải một cách vô hồn; hãy nhóm theo giá trị cao–thấp hoặc theo quy luật chung.",
+          "linkers": [
+            {
+              "phrase": "At the top end of the scale,",
+              "use": "Giới thiệu nhóm cột có giá trị cao nhất",
+              "punct": "Đặt đầu đoạn Body 1 kèm dấu phẩy"
+            },
+            {
+              "phrase": "closely followed by ...",
+              "use": "Nối hạng mục đứng thứ hai ngay sau hạng mục đầu",
+              "punct": "Đặt dấu phẩy trước 'closely'"
+            },
+            {
+              "phrase": "respectively",
+              "use": "Gắn cặp số liệu tương ứng với hai đối tượng trong cùng câu",
+              "punct": "Đặt cuối câu, có dấu phẩy phía trước"
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 2",
+          "howTo": [
+            "Câu 1: Chuyển sang nhóm cột thấp hơn hoặc nhóm tuổi/giới tính còn lại bằng 'By contrast,' hoặc 'Regarding the remaining...'.",
+            "Câu 2: Nêu số liệu chi tiết của cột thấp nhất và các cột trung bình.",
+            "Câu 3: So sánh chênh lệch tổng thể với nhóm ở Body 1 (only a fraction of / slightly higher than)."
+          ],
+          "avoid": "Kiểm tra kỹ cách dùng 'respectively' (phải khớp đúng thứ tự A và B) và không quên đơn vị (% hoặc triệu) sau con số.",
+          "linkers": [
+            {
+              "phrase": "By contrast, / Turning to ...",
+              "use": "Chuyển mạch sang nhóm đối tượng còn lại",
+              "punct": "Đầu câu, theo sau bởi dấu phẩy"
+            },
+            {
+              "phrase": "At the lower end,",
+              "use": "Chỉ nhóm cột có số liệu thấp nhất",
+              "punct": "Đặt đầu câu kèm dấu phẩy"
+            },
+            {
+              "phrase": "roughly half / twice as much as",
+              "use": "So sánh tỉ lệ chênh lệch gây ấn tượng Band 7+",
+              "punct": "Dùng trong cụm vị ngữ so sánh"
+            }
+          ]
+        }
+      ],
+      "sentenceBlueprints": [
+        {
+          "name": "Cấu trúc 1 · So sánh thứ hạng (Rank first / second)",
+          "formula": "[Đối tượng A] + ranked first / led the chart at [số liệu], followed by [B] at [số liệu].",
+          "insert": "___ ranked highest at ___, followed closely by ___ at ___.",
+          "example": "The 26–35 age bracket ranked highest in daily coffee consumption at 72%, followed closely by the 36–45 group at 66%.",
+          "vi": "Rất hiệu quả để mở Body 1 khi biểu đồ cột có nhiều nhóm phân loại."
+        },
+        {
+          "name": "Cấu trúc 2 · Ghép đôi số liệu bằng 'respectively'",
+          "formula": "The figures for [A] and [B] stood at [X] and [Y], respectively.",
+          "insert": "The proportions for ___ and ___ stood at ___ and ___, respectively.",
+          "example": "The proportions of fresh coffee buyers among 46–55 and 56+ age groups stood at 58% and 49%, respectively.",
+          "vi": "Gọn gàng, chính xác, tránh lặp lại cấu trúc câu báo cáo số liệu."
+        },
+        {
+          "name": "Cấu trúc 3 · So sánh gấp bội (Multiples)",
+          "formula": "[A] was roughly/nearly + [twice / three times] + as [high/large] as + [B] ([số A] versus [số B]).",
+          "insert": "___ was nearly twice as high as ___, at ___ compared to ___.",
+          "example": "Instant coffee preference among young adults was nearly twice as high as that of seniors, at 64% compared to 33%.",
+          "vi": "Ghi điểm cao ở tiêu chí Task Achievement vì biết tổng hợp phép so sánh thay vì chỉ liệt kê."
+        },
+        {
+          "name": "Cấu trúc 4 · Mệnh đề đối lập với 'while / whereas'",
+          "formula": "While [A] + [số liệu], [B] + [số liệu thấp/cao hơn].",
+          "insert": "While ___ recorded ___, ___ registered a much lower figure of ___.",
+          "example": "While online coffee orders reached 48% among under-25s, in-store cafe visits among retirees registered just 21%.",
+          "vi": "Tạo câu phức tự nhiên khi đối chiếu 2 cột nằm cạnh nhau."
+        },
+        {
+          "name": "Cấu trúc 5 · Con số chênh lệch (Margin / Gap)",
+          "formula": "The gap between [A] and [B] was widest in [hạng mục], at [chênh lệch].",
+          "insert": "The disparity between ___ and ___ was most pronounced in ___, with a gap of ___.",
+          "example": "The disparity between café purchases and home brewing was most pronounced among teenagers, with a gap of 40 percentage points.",
+          "vi": "Lưu ý: hiệu của hai số % luôn gọi là 'percentage points', không gọi là '%'."
+        }
+      ],
+      "linkerGuide": [
+        {
+          "group": "Xếp hạng & Thứ tự (Ranking)",
+          "phrases": ["ranked first", "in second place", "at the bottom of the list"],
+          "punct": "Không cần dấu phẩy trước 'ranked'; đặt dấu phẩy sau cụm trạng từ đầu câu.",
+          "example": "At the bottom of the list, the under-18 group recorded only 15%."
+        },
+        {
+          "group": "Đối chiếu số liệu (Contrasting Figures)",
+          "phrases": ["whereas", "while", "compared with", "as opposed to"],
+          "punct": "Đặt dấu phẩy trước whereas/while hoặc trước 'compared with' cuối câu.",
+          "example": "Fresh coffee was preferred by 68% of middle-aged buyers, as opposed to 34% for decaf."
+        },
+        {
+          "group": "Điểm tương đồng (Similarity)",
+          "phrases": ["Similarly,", "A comparable pattern was seen in", "roughly equal"],
+          "punct": "Similarly đứng đầu câu kèm dấu phẩy.",
+          "example": "Similarly, both the 26–35 and 36–45 cohorts favored espresso-based drinks."
+        },
+        {
+          "group": "Nhấn mạnh mức độ (Emphasis)",
+          "phrases": ["by far", "marginally", "significantly", "substantially"],
+          "punct": "Đặt trực tiếp trước tính từ so sánh hơn hoặc so sánh nhất.",
+          "example": "Instant coffee remained substantially less popular among older demographics."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "outnumber",
+          "ipa": "/ˌaʊtˈnʌm.bər/",
+          "pos": "V",
+          "vi": "nhiều hơn về số lượng",
+          "colloc": "greatly outnumber X by a ratio of 2:1",
+          "note": "Chỉ dùng cho danh từ đếm được (buyers, students), không dùng cho %."
+        },
+        {
+          "word": "disparity",
+          "ipa": "/dɪˈspær.ə.ti/",
+          "pos": "N",
+          "vi": "sự chênh lệch rõ rệt",
+          "colloc": "a stark disparity between X and Y",
+          "note": "Từ thay thế chuẩn Band 7.5 cho 'difference'."
+        },
+        {
+          "word": "cohort",
+          "ipa": "/ˈkəʊ.hɔːt/",
+          "pos": "N",
+          "vi": "nhóm đối tượng (cùng độ tuổi/đặc điểm)",
+          "colloc": "the youngest age cohort",
+          "note": "Giúp tránh lặp mãi từ 'age group'."
+        },
+        {
+          "word": "marginally",
+          "ipa": "/ˈmɑː.dʒɪ.nəl.i/",
+          "pos": "Adv",
+          "vi": "chênh lệch rất ít, sít sao",
+          "colloc": "marginally higher than",
+          "note": "Dùng khi hai cột gần bằng nhau (vd. 49% và 51%)."
+        },
+        {
+          "word": "predominantly",
+          "ipa": "/prɪˈdɒm.ɪ.nənt.li/",
+          "pos": "Adv",
+          "vi": "chủ yếu, phần lớn",
+          "colloc": "predominantly consumed by",
+          "note": "Dùng tốt trong Overview hoặc mở đầu Body."
+        },
+        {
+          "word": "respectively",
+          "ipa": "/rɪˈspek.tɪv.li/",
+          "pos": "Adv",
+          "vi": "tương ứng theo thứ tự",
+          "colloc": "at 40% and 55%, respectively",
+          "note": "Luôn đứng sau dấu phẩy ở cuối mệnh đề liệt kê 2–3 số."
+        },
+        {
+          "word": "surpass",
+          "ipa": "/səˈpɑːs/",
+          "pos": "V",
+          "vi": "vượt qua về mức độ/số liệu",
+          "colloc": "far surpass the national average",
+          "note": "Dùng linh hoạt cho cả biểu đồ tĩnh (static) lẫn biểu đồ động."
+        },
+        {
+          "word": "counterpart",
+          "ipa": "/ˈkaʊn.tə.pɑːt/",
+          "pos": "N",
+          "vi": "nhóm đối ứng (bên kia phép so sánh)",
+          "colloc": "compared with their female counterparts",
+          "note": "Cực kỳ hữu ích khi so sánh nam vs nữ hoặc quốc gia A vs B."
+        }
+      ],
+      "sampleEssay": {
+        "prompt": "The bar chart compares the percentage of people in five age groups who bought fresh coffee, instant coffee, and visited a café for coffee in a European city in 2020.",
+        "paragraphs": [
+          {
+            "role": "1. Mở bài (Paraphrase)",
+            "text": "The bar chart illustrates the proportions of residents across five age cohorts purchasing fresh coffee, instant coffee, or going to a café for coffee in a European city in 2020."
+          },
+          {
+            "role": "2. Tổng quan (Overview · 2 ý không số)",
+            "text": "Overall, café visits were by far the most popular option among all age brackets except the oldest group. Conversely, buying fresh coffee consistently recorded the lowest participation rates across nearly every demographic."
+          },
+          {
+            "role": "3. Thân bài 1 (Nhóm café & cà phê hòa tan)",
+            "text": "At the top end, going to a café peaked among 26–35-year-olds at 68%, closely followed by the 36–45 and 16–25 cohorts at 62% and 58%, respectively. Meanwhile, instant coffee consumption was highest among seniors aged 56 and over at 54%, nearly matching their café attendance of 50%, whereas only 36% of the youngest group opted for instant coffee."
+          },
+          {
+            "role": "4. Thân bài 2 (Cà phê tươi & đối chiếu chênh lệch)",
+            "text": "By contrast, fresh coffee buyers represented a smaller segment across all brackets, reaching a maximum of 44% in the 36–45 age group and dipping to just 22% among the youngest respondents. Notably, while younger adults strongly favored cafés over instant coffee, these two habits were almost balanced among citizens aged 46 and older."
+          }
+        ],
+        "annotations": [
+          "Nhận diện đúng dạng biểu đồ tĩnh (chỉ năm 2020), không dùng ngôn ngữ xu hướng thời gian (rose/fell) mà dùng ngôn ngữ so sánh (peaked among / highest / closely followed).",
+          "Dùng chuẩn 'cohorts', 'age brackets', 'demographic' để tránh lặp từ 'age groups'.",
+          "Đủ số liệu trọng tâm kèm phép đối chiếu giữa người trẻ và người lớn tuổi ở câu cuối."
+        ]
+      }
+    },
+    {
+      "id": "pie",
+      "practiceId": "wb1-pie-energy",
+      "em": "🥧",
+      "title": "Biểu đồ tròn (Pie Chart)",
+      "en": "Pie Chart · Proportions & Shares",
+      "signals": "Một hoặc nhiều hình tròn chia thành các lát cắt thể hiện tỉ trọng % (tổng luôn bằng 100%) của từng thành phần trong một tổng thể.",
+      "hotTopics": [
+        "Cơ cấu nguồn sản xuất điện năng",
+        "Phân bổ ngân sách chi tiêu chính phủ",
+        "Cơ cấu chi tiêu hộ gia đình theo hạng mục",
+        "Tỉ trọng tiêu thụ nước theo lĩnh vực",
+        "Thị phần các hệ điều hành hoặc thiết bị"
+      ],
+      "structure": [
+        {
+          "part": "1. Mở bài (Introduction)",
+          "words": "25–35 từ (1 câu)",
+          "mission": "Paraphrase đề bài: pie charts → pie charts/diagrams, breakdown of / distribution of / share of + đối tượng + địa điểm + số năm."
+        },
+        {
+          "part": "2. Tổng quan (Overview)",
+          "words": "35–45 từ (2 câu)",
+          "mission": "Nêu lát cắt lớn nhất và nhỏ nhất; nếu có 2–3 năm thì chỉ rõ lát cắt nào tăng thị phần mạnh nhất và lát cắt nào thu hẹp rõ nhất."
+        },
+        {
+          "part": "3. Thân bài 1 (Body 1)",
+          "words": "50–60 từ (3–4 câu)",
+          "mission": "Mô tả 2–3 lát cắt chiếm tỉ trọng lớn nhất (thường cộng lại >60%), quy đổi sang phân số ước lượng (a third, nearly half) để ăn điểm từ vựng."
+        },
+        {
+          "part": "4. Thân bài 2 (Body 2)",
+          "words": "50–60 từ (3–4 câu)",
+          "mission": "Mô tả các lát cắt nhỏ hơn hoặc sự dịch chuyển thị phần sang năm thứ hai, gộp các phần siêu nhỏ (minor categories) nếu cần để bài gọn."
+        }
+      ],
+      "stepGuides": [
+        {
+          "stepName": "Mở bài",
+          "howTo": [
+            "Câu 1 (Phần đầu): Đổi 'The pie charts show' thành 'The two pie charts illustrate the breakdown/distribution of...'.",
+            "Câu 1 (Phần sau): Nêu rõ đơn vị tỉ lệ phần trăm (%) và hai mốc thời gian được so sánh (e.g., in 1995 and 2020)."
+          ],
+          "avoid": "Không nhầm 'amount of' (danh từ không đếm được) với 'proportion/share of' khi nói về tỉ trọng %.",
+          "linkers": [
+            {
+              "phrase": "illustrate the breakdown of ...",
+              "use": "Mở bài chuẩn cho cấu trúc chia thành phần trong Pie chart",
+              "punct": "Chủ ngữ số nhiều + illustrate (không s)"
+            },
+            {
+              "phrase": "divided into X categories",
+              "use": "Giới thiệu ngắn gọn số lượng lát cắt chính",
+              "punct": "Đặt sau dấu phẩy cuối câu mở bài"
+            },
+            {
+              "phrase": "in two separate years, X and Y",
+              "use": "Paraphrase hai mốc năm rời nhau",
+              "punct": "Đặt cuối câu"
+            }
+          ]
+        },
+        {
+          "stepName": "Tổng quan",
+          "howTo": [
+            "Câu 1: Mở bằng 'Overall,' nêu hạng mục chiếm tỉ trọng lớn nhất (accounted for the largest share) ở cả 2 hình tròn hoặc sự thay đổi ngôi vị.",
+            "Câu 2: Nêu xu hướng dịch chuyển đáng chú ý nhất (lát cắt nào mở rộng, lát cắt nào co lại) hoặc lát cắt nhỏ nhất."
+          ],
+          "avoid": "Không nêu con số % cụ thể trong Overview; tránh viết chung chung kiểu 'the charts changed a lot'.",
+          "linkers": [
+            {
+              "phrase": "Overall, it is noticeable that ...",
+              "use": "Mở đầu Overview làm nổi bật bức tranh tổng thể",
+              "punct": "Theo sau bởi mệnh đề chính"
+            },
+            {
+              "phrase": "constituted the largest share",
+              "use": "Mô tả lát cắt lớn nhất không cần nêu số",
+              "punct": "Đóng vai trò vị ngữ"
+            },
+            {
+              "phrase": "at the expense of ...",
+              "use": "Chỉ một phần tăng lên bằng cách lấy bớt thị phần của phần khác",
+              "punct": "Đặt cuối câu, không cần dấu phẩy"
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 1",
+          "howTo": [
+            "Câu 1: Tập trung vào 2 lát cắt lớn nhất (dominant categories) ở năm đầu hoặc hình tròn thứ nhất kèm số %.",
+            "Câu 2: Biến đổi số % tròn đẹp thành phân số (25% → a quarter; 33% → a third; 50% → half) để nâng cấp Lexical Resource.",
+            "Câu 3: Theo dõi ngay sự biến đổi của hai lát cắt này sang năm thứ hai (gộp logic theo đối tượng)."
+          ],
+          "avoid": "Không dùng sai phân số ước lượng (vd. 42% không phải 'almost half' mà là 'just over two-fifths' hoặc 'roughly 40%').",
+          "linkers": [
+            {
+              "phrase": "Accounting for just over a third,",
+              "use": "Mở câu bằng cụm phân từ chứa tỉ lệ phân số",
+              "punct": "Đặt đầu câu, có dấu phẩy trước chủ ngữ chính"
+            },
+            {
+              "phrase": "comprised / made up",
+              "use": "Thay thế cho 'was' khi nêu tỉ lệ đóng góp vào tổng thể",
+              "punct": "Chủ ngữ (tên hạng mục) + comprised + %"
+            },
+            {
+              "phrase": "combined",
+              "use": "Cộng gộp hai lát cắt lớn để nêu tổng tỉ trọng ấn tượng",
+              "punct": "Đặt sau hai danh từ (A and B combined)"
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 2",
+          "howTo": [
+            "Câu 1: Chuyển sang các lát cắt trung bình và nhỏ hơn bằng 'Turning to the remaining sectors,' hoặc 'With regard to...'.",
+            "Câu 2: Nêu tỉ lệ % ban đầu và mức tăng/giảm sang biểu đồ thứ hai.",
+            "Câu 3: Chốt bằng lát cắt nhỏ nhất hoặc nhóm các mục có tỉ lệ tương đương nhau."
+          ],
+          "avoid": "Không bỏ sót bất kỳ lát cắt nào (kể cả 'Other' 3–5%); ít nhất phải nhắc tên hoặc gộp nhóm ở cuối Body 2.",
+          "linkers": [
+            {
+              "phrase": "Turning to the remaining categories,",
+              "use": "Chuyển sang các lát cắt nhỏ một cách mạch lạc",
+              "punct": "Đặt đầu đoạn Body 2 kèm dấu phẩy"
+            },
+            {
+              "phrase": "represented a minor share of ...",
+              "use": "Mô tả lát cắt nhỏ nhất dưới 10%",
+              "punct": "Dùng làm vị ngữ"
+            },
+            {
+              "phrase": "remained virtually unchanged at ...",
+              "use": "Báo cáo lát cắt giữ nguyên hoặc đổi rất ít giữa 2 năm",
+              "punct": "Vị ngữ đi kèm giới từ 'at'"
+            }
+          ]
+        }
+      ],
+      "sentenceBlueprints": [
+        {
+          "name": "Cấu trúc 1 · Dùng động từ chiếm tỉ trọng (Account for / Make up)",
+          "formula": "[Hạng mục] + accounted for / constituted / comprised + [số %] of the total [chủ đề] in [năm].",
+          "insert": "___ accounted for ___ of total ___ in ___.",
+          "example": "Coal accounted for 40% of total electricity generation in 2000.",
+          "vi": "Ba động từ 'account for', 'constitute', 'comprise' là bộ ba vàng dành riêng cho Pie chart."
+        },
+        {
+          "name": "Cấu trúc 2 · Đổi % sang phân số & ước lượng (Fractions)",
+          "formula": "Roughly / Nearly / Just over + [a quarter / a third / half / two-fifths] of [tổng thể] + came from + [hạng mục] ([số %]).",
+          "insert": "Just over ___ of ___ was derived from ___ (___).",
+          "example": "Just over a third of total power was derived from natural gas (35%).",
+          "vi": "Tránh viết 10 lần chữ '%' liên tiếp; chêm phân số giúp bài đọc tự nhiên như người bản xứ."
+        },
+        {
+          "name": "Cấu trúc 3 · Cộng gộp lát cắt (Combined share)",
+          "formula": "Together, [A] and [B] made up / represented + [tổng %] of the total.",
+          "insert": "Together, ___ and ___ represented ___ of the overall ___.",
+          "example": "Together, coal and gas represented three-quarters of the overall energy mix in 2000.",
+          "vi": "Thể hiện kỹ năng tổng hợp số liệu (synthesizing data) — tiêu chí quan trọng của Band 7.0+."
+        },
+        {
+          "name": "Cấu trúc 4 · Dịch chuyển thị phần (Share expansion/shrinkage)",
+          "formula": "The share of [A] + expanded/shrank from [X%] in [năm 1] to [Y%] in [năm 2].",
+          "insert": "The share of ___ expanded from ___ in ___ to ___ in ___.",
+          "example": "The share of nuclear power expanded from 10% in 2000 to 22% in 2020.",
+          "vi": "Dùng 'share' hoặc 'proportion' làm chủ ngữ giúp câu văn ngắn gọn, đúng trọng tâm Pie chart."
+        }
+      ],
+      "linkerGuide": [
+        {
+          "group": "Chuyển đổi % sang Phân số (Approximation)",
+          "phrases": ["just over a quarter (26%)", "nearly a third (32%)", "roughly a fifth (19%)"],
+          "punct": "Đặt con số % chính xác trong ngoặc đơn hoặc sau dấu phẩy để đảm bảo độ chính xác.",
+          "example": "Nearly a third of household expenditure (32%) went to housing."
+        },
+        {
+          "group": "Gom nhóm & Bổ sung (Grouping)",
+          "phrases": ["Combined,", "Taken together,", "Meanwhile,"],
+          "punct": "Đặt đầu câu kèm dấu phẩy.",
+          "example": "Combined, renewables and nuclear generated nearly half of all power by 2020."
+        },
+        {
+          "group": "Thay đổi tỉ trọng (Proportion Shift)",
+          "phrases": ["at the expense of", "doubled its share", "shrank to"],
+          "punct": "Không cần dấu phẩy trước 'at the expense of'.",
+          "example": "Solar energy tripled its share at the expense of fossil fuels."
+        },
+        {
+          "group": "Phần còn lại & Phần nhỏ (Minor Shares)",
+          "phrases": ["The remaining X%", "a negligible proportion", "constituted the rest"],
+          "punct": "Dùng 'The remaining + %' làm chủ ngữ câu cuối Body 2.",
+          "example": "The remaining 8% was split equally between oil and biomass."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "proportion",
+          "ipa": "/prəˈpɔː.ʃən/",
+          "pos": "N",
+          "vi": "tỉ lệ, phần",
+          "colloc": "the largest proportion of the budget",
+          "note": "Từ thay thế chuẩn xác nhất cho 'percentage' (cùng với 'share')."
+        },
+        {
+          "word": "constitute",
+          "ipa": "/ˈkɒn.stɪ.tjuːt/",
+          "pos": "V",
+          "vi": "chiếm, cấu thành",
+          "colloc": "constitute nearly half of",
+          "note": "Không chia ở dạng bị động ('is constituted' là sai trong nghĩa chiếm %)."
+        },
+        {
+          "word": "comprise",
+          "ipa": "/kəmˈpraɪz/",
+          "pos": "V",
+          "vi": "bao gồm / chiếm tỉ lệ",
+          "colloc": "comprise a quarter of total output",
+          "note": "Không dùng 'comprise of' — viết thẳng 'comprise + %'."
+        },
+        {
+          "word": "breakdown",
+          "ipa": "/ˈbreɪk.daʊn/",
+          "pos": "N",
+          "vi": "bảng phân rã cơ cấu thành phần",
+          "colloc": "the percentage breakdown of",
+          "note": "Rất hay khi paraphrase đề bài Pie chart ở Mở bài."
+        },
+        {
+          "word": "segment",
+          "ipa": "/ˈseɡ.mənt/",
+          "pos": "N",
+          "vi": "phân khúc, lát cắt",
+          "colloc": "the smallest segment of the chart",
+          "note": "Giúp đổi từ vựng thay cho 'category' hay 'section'."
+        },
+        {
+          "word": "expenditure",
+          "ipa": "/ɪkˈspen.dɪ.tʃər/",
+          "pos": "N",
+          "vi": "khoản chi tiêu",
+          "colloc": "household expenditure on food",
+          "note": "Thường gặp trong các đề Pie chart về ngân sách và chi tiêu."
+        },
+        {
+          "word": "dwindle",
+          "ipa": "/ˈdwɪn.dəl/",
+          "pos": "V",
+          "vi": "thu hẹp dần, giảm sút",
+          "colloc": "dwindle to just 5%",
+          "note": "Tả lát cắt bị co nhỏ lại giữa 2 mốc năm rất tự nhiên."
+        },
+        {
+          "word": "predominate",
+          "ipa": "/prɪˈdɒm.ɪ.neɪt/",
+          "pos": "V",
+          "vi": "chiếm ưu thế tuyệt đối",
+          "colloc": "fossil fuels predominated in 2000",
+          "note": "Dùng tốt trong Overview khi một nhóm chiếm >50%."
+        }
+      ],
+      "sampleEssay": {
+        "prompt": "The pie charts compare the sources of electricity production in a country in 2000 and 2020.",
+        "paragraphs": [
+          {
+            "role": "1. Mở bài (Paraphrase)",
+            "text": "The two pie charts illustrate the percentage breakdown of power generation across five distinct energy sources in a nation in 2000 and 2020."
+          },
+          {
+            "role": "2. Tổng quan (Overview · 2 ý không số)",
+            "text": "Overall, fossil fuels dominated electricity output in both years, though their combined dominance declined noticeably over time. Meanwhile, renewable and nuclear sources expanded their shares, with solar energy showing the most dramatic growth."
+          },
+          {
+            "role": "3. Thân bài 1 (Nhiên liệu hóa thạch · lát cắt lớn)",
+            "text": "Looking first at fossil fuels, coal accounted for the largest single share of electricity in 2000 at 45%, before dwindling noticeably to just a quarter of total supply two decades later. Similarly, oil fell from a tenth of total production to a negligible 4% by 2020. By contrast, natural gas expanded from 25% to 35%, overtaking coal to become the leading power source."
+          },
+          {
+            "role": "4. Thân bài 2 (Năng lượng sạch · lát cắt tăng trưởng)",
+            "text": "Turning to cleaner alternatives, nuclear power constituted 15% of generation in 2000 and rose moderately to a fifth of total output in 2020. Solar energy experienced the sharpest relative expansion among all sources, more than tripling its contribution from merely 5% to 16% over the 20-year span."
+          }
+        ],
+        "annotations": [
+          "Tổng số % ở cả hai năm được kiểm soát chặt chẽ (2000: 45+10+25+15+5 = 100%; 2020: 25+4+35+20+16 = 100%).",
+          "Sử dụng tự nhiên phân số thay cho số % lặp lại: 'a tenth' (10%), 'a fifth' (20%), 'more than tripling' (5% → 16%).",
+          "Chia nhóm logic (nhiên liệu hóa thạch vs năng lượng sạch) thay vì đọc vòng tròn từng miếng."
+        ]
+      }
+    },
+    {
+      "id": "table",
+      "practiceId": "wb1-health-2002",
+      "em": "📋",
+      "title": "Bảng số liệu (Table)",
+      "en": "Table · Multi-Variable Matrix",
+      "signals": "Bảng gồm nhiều hàng và cột chứa rất nhiều con số (dân số, chi tiêu, tỉ lệ %, chiều dài, năm) đòi hỏi kỹ năng chọn lọc và gom nhóm thông minh.",
+      "hotTopics": [
+        "Chi tiêu tiêu dùng tại 5–6 quốc gia",
+        "Thông số hệ thống tàu điện ngầm các thành phố",
+        "Chỉ số dân số, thu nhập và y tế toàn cầu",
+        "Kết quả khảo sát hài lòng của sinh viên/khách hàng",
+        "So sánh doanh thu hoặc sản lượng theo khu vực"
+      ],
+      "structure": [
+        {
+          "part": "1. Mở bài (Introduction)",
+          "words": "25–35 từ (1 câu)",
+          "mission": "Paraphrase đề bài: table → table/data table, đổi cụm danh từ liệt kê các tiêu chí cột thành cụm khái quát (expenditure across three categories / demographic indicators)."
+        },
+        {
+          "part": "2. Tổng quan (Overview)",
+          "words": "35–45 từ (2 câu)",
+          "mission": "Nêu điểm cao nhất/thấp nhất ở hàng hoặc cột nổi bật nhất, hoặc quy luật chung xuyên suốt các hàng (vd. nước giàu chi nhiều hơn cho Y nhưng ít cho X)."
+        },
+        {
+          "part": "3. Thân bài 1 (Body 1)",
+          "words": "55–65 từ (3–4 câu)",
+          "mission": "Chọn lọc số liệu ở 1–2 cột trọng tâm (hoặc nhóm 2–3 hàng dẫn đầu). CHỌN CỰC ĐẠI/CỰC TIỂU và so sánh, tuyệt đối không chép hết từng ô."
+        },
+        {
+          "part": "4. Thân bài 2 (Body 2)",
+          "words": "55–65 từ (3–4 câu)",
+          "mission": "Mô tả cột/hàng còn lại, nêu các giá trị ngoại lệ (outliers) và chốt bằng phép so sánh tổng quát giữa các quốc gia/nhóm."
+        }
+      ],
+      "stepGuides": [
+        {
+          "stepName": "Mở bài",
+          "howTo": [
+            "Câu 1 (Phần đầu): Dùng 'The table provides/compares data on...' thay cho 'gives information about'.",
+            "Câu 1 (Phần sau): Gom tên các cột dài thành một danh từ bao quát (e.g., consumer spending across three sectors) kèm danh sách quốc gia và năm."
+          ],
+          "avoid": "Không cố dịch từng tên cột dài lê thê vào Mở bài khiến câu bị nặng nề, dễ sai ngữ pháp.",
+          "linkers": [
+            {
+              "phrase": "The table compares data on ...",
+              "use": "Mở bài gọn gàng cho bảng nhiều số liệu",
+              "punct": "Chủ ngữ số ít + compares"
+            },
+            {
+              "phrase": "across three distinct categories",
+              "use": "Gom gọn các cột tiêu chí trong câu mở bài",
+              "punct": "Đặt sau cụm danh từ chính"
+            },
+            {
+              "phrase": "in five selected nations",
+              "use": "Thay thế khi chưa muốn liệt kê dài hoặc có nhiều nước",
+              "punct": "Đặt cuối câu"
+            }
+          ]
+        },
+        {
+          "stepName": "Tổng quan",
+          "howTo": [
+            "Câu 1: Mở bằng 'Overall,' nêu hạng mục (cột) nào có con số áp đảo nhất ở hầu hết các hàng.",
+            "Câu 2: Chỉ ra quốc gia/đối tượng đứng đầu bảng và đứng cuối bảng (hoặc ngoại lệ phá vỡ quy luật chung)."
+          ],
+          "avoid": "Không chép bất kỳ ô số liệu nào vào Overview; không mô tả từng hàng riêng lẻ ở đây.",
+          "linkers": [
+            {
+              "phrase": "Overall, it is apparent from the table that ...",
+              "use": "Mở đoạn Tổng quan đặc trưng cho dạng Table",
+              "punct": "Theo sau bởi mệnh đề khái quát"
+            },
+            {
+              "phrase": "consistently recorded the highest",
+              "use": "Chỉ một cột dẫn đầu ở mọi hoặc gần hết các hàng",
+              "punct": "Vị ngữ đi kèm danh từ chỉ hạng mục"
+            },
+            {
+              "phrase": "by a considerable margin",
+              "use": "Nhấn mạnh khoảng cách rất lớn giữa vị trí nhất và nhì",
+              "punct": "Đặt cuối câu sau cụm so sánh"
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 1",
+          "howTo": [
+            "Câu 1: Xác định tiêu chí phân tích (theo cột lớn nhất hoặc nhóm nước dẫn đầu) và nêu con số cực đại.",
+            "Câu 2: Đưa giá trị đứng thứ hai và giá trị thấp nhất trong cùng cột đó để tạo biên độ (range).",
+            "Câu 3: So sánh tương quan giữa các hàng bằng mệnh đề quan hệ hoặc 'whereas'."
+          ],
+          "avoid": "Lỗi nặng nhất ở Table là 'data dumping' (nhồi nhét tất cả 15–20 ô số vào bài). Chỉ chọn các điểm cao nhất, thấp nhất và tương đồng/khác biệt rõ nhất.",
+          "linkers": [
+            {
+              "phrase": "Regarding the first category,",
+              "use": "Mở đoạn khi chia thân bài theo cột",
+              "punct": "Đặt đầu câu kèm dấu phẩy"
+            },
+            {
+              "phrase": "topped the list at ...",
+              "use": "Chỉ hàng có giá trị cao nhất trong cột",
+              "punct": "Động từ quá khứ + giới từ 'at'"
+            },
+            {
+              "phrase": "ranging from ... to ...",
+              "use": "Gom nhanh biên độ min–max của các hàng trung bình",
+              "punct": "Đặt dấu phẩy trước 'ranging'"
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 2",
+          "howTo": [
+            "Câu 1: Chuyển sang cột/nhóm hàng còn lại bằng 'In terms of...' hoặc 'Turning to the remaining figures,'.",
+            "Câu 2: Nêu rõ ngoại lệ (nếu một nước xếp cuối ở cột 1 nhưng lại dẫn đầu ở cột 2).",
+            "Câu 3: Kết nối với đơn vị đo khác (nếu bảng có nhiều đơn vị như USD và %) và chốt nhận xét chênh lệch."
+          ],
+          "avoid": "Luôn kiểm tra đơn vị ở tiêu đề cột (%, triệu USD, km, nghìn người) để không gắn sai đơn vị vào con số.",
+          "linkers": [
+            {
+              "phrase": "In terms of the remaining figures,",
+              "use": "Mở đoạn Body 2 mượt mà cho các cột còn lại",
+              "punct": "Đầu câu, theo sau bởi dấu phẩy"
+            },
+            {
+              "phrase": "posted virtually identical figures of around ...",
+              "use": "Gộp nhanh 2–3 ô có giá trị gần bằng nhau",
+              "punct": "Vị ngữ câu so sánh"
+            },
+            {
+              "phrase": "standing out as an exception",
+              "use": "Nhấn mạnh một ô số đi ngược quy luật của bảng",
+              "punct": "Cụm phân từ sau dấu phẩy"
+            }
+          ]
+        }
+      ],
+      "sentenceBlueprints": [
+        {
+          "name": "Cấu trúc 1 · Đứng đầu bảng / Đứng cuối bảng",
+          "formula": "[Đối tượng A] + topped the table / ranked lowest in [cột], at [số liệu].",
+          "insert": "___ topped the table for ___, recording ___.",
+          "example": "The United States topped the table for healthcare spending per capita, recording $5,267.",
+          "vi": "Cách nhanh nhất để neo số liệu cực đại của mỗi cột trong Table."
+        },
+        {
+          "name": "Cấu trúc 2 · Gom nhiều hàng bằng biên độ 'ranging from... to...'",
+          "formula": "The figures for [nhóm nước/mục] were relatively similar, ranging from [min] in [A] to [max] in [B].",
+          "insert": "The figures for the remaining nations were close, ranging from ___ in ___ to ___ in ___.",
+          "example": "The figures for the remaining European countries were fairly close, ranging from 8.5% in Spain to 10.9% in Germany.",
+          "vi": "Cứu cánh cho Table nhiều hàng: gom 3–4 ô ở giữa thành một khoảng min–max cực gọn."
+        },
+        {
+          "name": "Cấu trúc 3 · Nhấn mạnh ngoại lệ (Exception)",
+          "formula": "Noticeably, [A] was the sole exception, with [chỉ số] reaching [số liệu].",
+          "insert": "Noticeably, ___ stood out as an exception, with ___ reaching ___.",
+          "example": "Noticeably, Japan stood out as an exception, spending heavily on healthcare while keeping out-of-pocket fees below 15%.",
+          "vi": "Giám khảo rất thích thí sinh biết chỉ ra ô dữ liệu phá vỡ quy luật chung."
+        },
+        {
+          "name": "Cấu trúc 4 · Nối cặp số liệu của cùng một hàng",
+          "formula": "While [A] allocated [X] to [cột 1], its figure for [cột 2] stood at only [Y].",
+          "insert": "While ___ recorded ___ in ___, its figure for ___ was only ___.",
+          "example": "While Norway recorded $3,400 per person in public health funding, its private share was only 14%.",
+          "vi": "Giúp liên kết ngang giữa các cột của cùng một quốc gia/đối tượng."
+        }
+      ],
+      "linkerGuide": [
+        {
+          "group": "Chuyển giữa các cột (Column Transitions)",
+          "phrases": ["Turning to ...", "As for ...", "With respect to ..."],
+          "punct": "Đặt đầu câu kèm dấu phẩy trước khi nêu tên cột mới.",
+          "example": "With respect to GDP share, Germany and France posted similar figures."
+        },
+        {
+          "group": "Gom nhóm giá trị gần bằng nhau (Grouping)",
+          "phrases": ["ranging from X to Y", "virtually identical", "clustered around"],
+          "punct": "Đặt dấu phẩy trước 'ranging from'.",
+          "example": "Public funding proportions were clustered around 70% to 80% in most nations."
+        },
+        {
+          "group": "Nêu cực trị (Extremes)",
+          "phrases": ["topped the table", "at the opposite end", "trailing behind"],
+          "punct": "At the opposite end đứng đầu câu có phẩy.",
+          "example": "At the opposite end, Turkey spent the smallest amount per citizen."
+        },
+        {
+          "group": "Chỉ ngoại lệ (Exceptions)",
+          "phrases": ["Notably,", "stand out as an exception", "bucking this trend"],
+          "punct": "Notably đứng đầu câu + phẩy; bucking this trend đặt sau phẩy.",
+          "example": "Notably, Switzerland relied more heavily on private insurance than its neighbors."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "outlay",
+          "ipa": "/ˈaʊt.leɪ/",
+          "pos": "N",
+          "vi": "khoản chi, chi phí bỏ ra",
+          "colloc": "annual healthcare outlay",
+          "note": "Từ đồng nghĩa đắt giá cho 'spending' và 'expenditure'."
+        },
+        {
+          "word": "per capita",
+          "ipa": "/ˌpɜː ˈkæp.ɪ.tə/",
+          "pos": "Adj / Adv",
+          "vi": "bình quân đầu người",
+          "colloc": "per capita expenditure",
+          "note": "Thay thế chuẩn xác cho 'per person' trong các bảng kinh tế/y tế."
+        },
+        {
+          "word": "discrepancy",
+          "ipa": "/dɪˈskrep.ən.si/",
+          "pos": "N",
+          "vi": "sự khác biệt, chênh lệch",
+          "colloc": "a marked discrepancy between",
+          "note": "Dùng khi so sánh hai con số chênh nhau nhiều trong bảng."
+        },
+        {
+          "word": "cluster",
+          "ipa": "/ˈklʌs.tər/",
+          "pos": "V",
+          "vi": "tập trung quanh mức",
+          "colloc": "figures clustered around 10%",
+          "note": "Giúp gom nhiều ô có giá trị sát nhau vào một câu."
+        },
+        {
+          "word": "lag behind",
+          "ipa": "/læɡ bɪˈhaɪnd/",
+          "pos": "V",
+          "vi": "tụt lại phía sau",
+          "colloc": "lagged far behind other countries",
+          "note": "Tả hàng đứng cuối bảng với khoảng cách xa so với nhóm trên."
+        },
+        {
+          "word": "metric",
+          "ipa": "/ˈmet.rɪk/",
+          "pos": "N",
+          "vi": "chỉ số đo lường",
+          "colloc": "across all three metrics",
+          "note": "Rất tiện để gọi chung các cột trong bảng có nhiều đơn vị khác nhau."
+        },
+        {
+          "word": "negligibly",
+          "ipa": "/ˈneɡ.lɪ.dʒə.bli/",
+          "pos": "Adv",
+          "vi": "một cách không đáng kể",
+          "colloc": "differed only negligibly",
+          "note": "Dùng khi 2 ô trong bảng chỉ lệch nhau 0.1–0.5 đơn vị."
+        },
+        {
+          "word": "exceed",
+          "ipa": "/ɪkˈsiːd/",
+          "pos": "V",
+          "vi": "vượt quá mức",
+          "colloc": "exceed the 50% threshold",
+          "note": "Không dùng 'exceed than' — viết thẳng 'exceed + số liệu'."
+        }
+      ],
+      "sampleEssay": {
+        "prompt": "The table shows health expenditure across five countries in 2002 in terms of percentage of GDP, spending per person, and the public share of total spending.",
+        "paragraphs": [
+          {
+            "role": "1. Mở bài (Paraphrase)",
+            "text": "The table compares five nations in 2002 regarding three healthcare spending metrics: the share of GDP allocated to health, per capita outlay in US dollars, and the proportion funded by the public sector."
+          },
+          {
+            "role": "2. Tổng quan (Overview · 2 ý không số)",
+            "text": "Overall, the United States outspent all other listed nations relative to its economy and population, yet it relied least on government funding. Conversely, Turkey recorded the lowest figures for total outlay while maintaining a predominantly state-funded system."
+          },
+          {
+            "role": "3. Thân bài 1 (Chi tiêu theo GDP & đầu người)",
+            "text": "Looking first at overall spending, the US topped both categories, devoting 14.6% of its GDP—equivalent to $5,267 per resident—to healthcare. Germany and Switzerland posted comparable GDP shares of 10.9% and 11.2%, respectively, though per capita outlay in Switzerland ($3,446) noticeably exceeded Germany's ($2,817). By contrast, France spent 9.7% of GDP ($2,736), while Turkey lagged far behind at 6.5% and just $446 per person."
+          },
+          {
+            "role": "4. Thân bài 2 (Tỉ trọng chi tiêu công)",
+            "text": "Regarding public sector involvement, European nations led by a wide margin. Germany and France funded over three-quarters of healthcare publicly (78.5% and 76%, respectively), closely followed by Turkey at 69.5%. Meanwhile, Switzerland sat lower at 57.9%, whereas the US recorded the smallest public share at only 44.9%."
+          }
+        ],
+        "annotations": [
+          "Gom gọn 3 cột có 3 đơn vị khác nhau (%, USD, %) ngay từ Mở bài bằng cụm 'three healthcare spending metrics'.",
+          "Overview nêu được nghịch lý quan trọng nhất của bảng: Mỹ chi nhiều nhất nhưng tỉ trọng công lại thấp nhất.",
+          "Sắp xếp mạch lạc theo nhóm cột: Body 1 phân tích quy mô chi tiêu (GDP & USD), Body 2 phân tích cơ cấu nguồn vốn (public share)."
+        ]
+      }
+    },
+    {
+      "id": "process",
+      "practiceId": "wb1-process-recycle",
+      "em": "⚙️",
+      "title": "Quy trình (Process Diagram)",
+      "en": "Process · Manufacturing & Natural Cycles",
+      "signals": "Sơ đồ gồm các bước nối tiếp nhau bằng mũi tên (sản xuất công nghiệp, tái chế hoặc vòng đời sinh học tự nhiên).",
+      "hotTopics": [
+        "Quy trình tái chế thủy tinh, nhựa hoặc giấy",
+        "Quy trình sản xuất xi măng, gạch hoặc điện gió",
+        "Chế biến thực phẩm (cà phê, trà, sô-cô-la)",
+        "Hệ thống lọc nước hoặc xử lý rác thải",
+        "Vòng đời tự nhiên (cá hồi, ếch, chu trình nước)"
+      ],
+      "structure": [
+        {
+          "part": "1. Mở bài (Introduction)",
+          "words": "25–35 từ (1 câu)",
+          "mission": "Paraphrase loại hình (diagram/flowchart), động từ (illustrates the stages/steps involved in), tên quy trình (man-made process hay natural cycle) và điểm đầu–cuối."
+        },
+        {
+          "part": "2. Tổng quan (Overview)",
+          "words": "35–45 từ (2 câu)",
+          "mission": "Nêu TỔNG SỐ BƯỚC (e.g., 7 distinct stages), quy trình là tuyến tính hay tuần hoàn (linear/cyclical), và chia thành 2–3 giai đoạn chính từ nguyên liệu thô tới thành phẩm."
+        },
+        {
+          "part": "3. Thân bài 1 (Body 1)",
+          "words": "55–65 từ (3–4 câu)",
+          "mission": "Mô tả nửa đầu quy trình (từ bước 1 đến bước giữa: thu gom, phân loại, nghiền/xử lý sơ bộ). Dùng câu BỊ ĐỘNG hiện tại đơn cho quy trình nhân tạo."
+        },
+        {
+          "part": "4. Thân bài 2 (Body 2)",
+          "words": "55–65 từ (3–4 câu)",
+          "mission": "Mô tả nửa sau quy trình (nung/tạo hình, đóng gói, vận chuyển hoặc lặp lại vòng mới), chú ý thiết bị, nhiệt độ, thời gian ghi trên hình."
+        }
+      ],
+      "stepGuides": [
+        {
+          "stepName": "Mở bài",
+          "howTo": [
+            "Câu 1 (Phần đầu): Đổi 'The diagram shows how X is made' thành 'The diagram illustrates the various stages involved in the production/recycling of...'.",
+            "Câu 1 (Phần sau): Nếu là vòng đời tự nhiên, dùng 'the life cycle of...' hoặc 'the natural process by which...'."
+          ],
+          "avoid": "Không dùng thì quá khứ đơn; quy trình luôn mô tả bằng Hiện tại đơn (Present Simple).",
+          "linkers": [
+            {
+              "phrase": "The diagram illustrates the process by which ...",
+              "use": "Mở bài chuẩn xác cho cả quy trình nhân tạo và tự nhiên",
+              "punct": "Theo sau bởi mệnh đề hoàn chỉnh"
+            },
+            {
+              "phrase": "the stages involved in ...",
+              "use": "Paraphrase tự nhiên cho 'how something is produced'",
+              "punct": "Theo sau bởi V-ing hoặc cụm danh từ"
+            },
+            {
+              "phrase": "from initial ... to final ...",
+              "use": "Chốt phạm vi đầu–cuối của quy trình ở cuối Mở bài",
+              "punct": "Đặt cuối câu"
+            }
+          ]
+        },
+        {
+          "stepName": "Tổng quan",
+          "howTo": [
+            "Câu 1: Mở bằng 'Overall,' đếm tổng số bước chính và xác định tính chất quy trình (linear / cyclical; man-made / natural).",
+            "Câu 2: Gom toàn bộ các bước thành 2 cụm lớn (e.g., commencing with collection and sorting, and culminating in melting and molding)."
+          ],
+          "avoid": "Không bỏ qua bước tổng quan số bước; không đi vào chi tiết máy móc hay nhiệt độ cụ thể trong Overview.",
+          "linkers": [
+            {
+              "phrase": "Overall, this linear/cyclical process comprises X main stages,",
+              "use": "Khung câu Overview hoàn hảo cho dạng Process",
+              "punct": "Đặt dấu phẩy trước khi liệt kê điểm đầu–cuối"
+            },
+            {
+              "phrase": "commencing with ... and culminating in ...",
+              "use": "Nối gọn điểm bắt đầu và điểm kết thúc quy trình",
+              "punct": "Cụm phân từ sau dấu phẩy"
+            },
+            {
+              "phrase": "broadly divided into two main phases",
+              "use": "Chuẩn bị mạch chia cho Body 1 và Body 2",
+              "punct": "Đặt làm vị ngữ câu 2 Overview"
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 1",
+          "howTo": [
+            "Câu 1: Khởi động quy trình bằng 'Initially,' hoặc 'At the first stage,' mô tả nguyên liệu đầu vào.",
+            "Câu 2: Nối liên tiếp bước 2 và 3 bằng từ nối trình tự (Subsequently / Once + S + V bị động), ghi rõ thiết bị hoặc hóa chất nếu có trên hình.",
+            "Câu 3: Kết thúc nửa đầu quy trình tại bước chuyển giao (vd. trước khi đưa vào lò nung hoặc máy ép)."
+          ],
+          "avoid": "Với quy trình nhân tạo phải dùng Bị động (is sorted, are crushed); riêng vòng đời tự nhiên (cá, ếch, mưa) phải dùng Chủ động (the eggs hatch, water evaporates).",
+          "linkers": [
+            {
+              "phrase": "At the initial stage, / Initially,",
+              "use": "Bắt đầu bước số 1 của sơ đồ",
+              "punct": "Đầu câu kèm dấu phẩy"
+            },
+            {
+              "phrase": "Once + S + has/have been + V3,",
+              "use": "Tạo câu phức diễn đạt bước trước hoàn tất mới sang bước sau",
+              "punct": "Đặt dấu phẩy ngăn 2 mệnh đề"
+            },
+            {
+              "phrase": "via / by means of",
+              "use": "Chỉ phương tiện hoặc băng chuyền/đường ống dẫn sang bước kế",
+              "punct": "Đặt trước danh từ chỉ thiết bị"
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 2",
+          "howTo": [
+            "Câu 1: Mở nửa sau bằng 'In the subsequent phase,' hoặc 'Following this,' mô tả công đoạn biến đổi nhiệt/hóa học/tạo hình.",
+            "Câu 2: Đưa chi tiết điều kiện (e.g., heated at 700°C, dried for 24 hours) và tách nhánh (nếu sơ đồ có hai hướng rẽ).",
+            "Câu 3: Chốt bằng khâu đóng gói, phân phối hoặc quay lại bước 1 (nếu là quy trình tuần hoàn)."
+          ],
+          "avoid": "Không bỏ sót bất kỳ nhãn chữ (label) nào in trên hình vẽ; nếu không biết nghĩa sâu, hãy giữ nguyên danh từ kỹ thuật và dùng động từ phổ thông đi kèm.",
+          "linkers": [
+            {
+              "phrase": "Following this, / In the next phase,",
+              "use": "Chuyển mượt sang nửa sau của sơ đồ",
+              "punct": "Đầu câu, theo sau bởi dấu phẩy"
+            },
+            {
+              "phrase": "where + S + is/are + V3",
+              "use": "Mệnh đề quan hệ chỉ địa điểm/máy móc xử lý tiếp theo",
+              "punct": "Đặt dấu phẩy trước 'where'"
+            },
+            {
+              "phrase": "Finally, / In the final step,",
+              "use": "Chốt công đoạn hoàn thiện hoặc chu trình lặp lại",
+              "punct": "Đầu câu kèm dấu phẩy"
+            }
+          ]
+        }
+      ],
+      "sentenceBlueprints": [
+        {
+          "name": "Cấu trúc 1 · Câu bị động hiện tại đơn (Quy trình nhân tạo)",
+          "formula": "[Nguyên liệu] + is/are + [V3/ed] + using/in + [thiết bị] + before being + [V3/ed].",
+          "insert": "___ are ___ in a ___, before being ___ to ___.",
+          "example": "Used bottles are washed in a high-pressure tank, before being crushed into small pieces.",
+          "vi": "Gộp 2 bước liên tiếp vào một câu bị động với 'before being + V3' giúp bài trôi chảy hơn hẳn."
+        },
+        {
+          "name": "Cấu trúc 2 · Mệnh đề điều kiện hoàn thành (Once + Present Perfect)",
+          "formula": "Once [A] has/have been + [V3/ed], + [B] is/are + [V3/ed].",
+          "insert": "Once ___ has been ___, the mixture is ___.",
+          "example": "Once the crushed glass has been sorted by color, it is fed into a melting furnace.",
+          "vi": "Dùng 'Once + has/have been + V3' ghi điểm rất mạnh ở tiêu chí Ngữ pháp (GRA)."
+        },
+        {
+          "name": "Cấu trúc 3 · Mệnh đề quan hệ địa điểm (where + Passive)",
+          "formula": "[Nguyên liệu] + is/are transported to + [thiết bị/nhà máy], where it undergoes + [quá trình].",
+          "insert": "___ is delivered to ___, where it is ___ at ___.",
+          "example": "The molten glass is transferred to a molding machine, where it is shaped into new containers.",
+          "vi": "Tránh điệp từ 'Next, it goes to... Then, it is...' bằng cách gắn nơi chốn với 'where'."
+        },
+        {
+          "name": "Cấu trúc 4 · Mệnh đề mục đích (in order to / so that)",
+          "formula": "[Nguyên liệu] + is/are + [V3/ed] + in order to + [V0 mục đích].",
+          "insert": "___ are ___ in order to remove ___.",
+          "example": "The bottles are separated by hue in order to ensure uniform quality in the final product.",
+          "vi": "Nếu sơ đồ gợi ý mục đích của bước (vd. làm sạch tạp chất, làm nguội), dùng 'in order to' để mở rộng câu."
+        },
+        {
+          "name": "Cấu trúc 5 · Câu chủ động vòng đời tự nhiên (Natural Cycle)",
+          "formula": "After [khoảng thời gian], [sinh vật/yếu tố] + [V hiện tại đơn] + and + [V tiếp theo].",
+          "insert": "After ___, ___ emerges from ___ and migrates to ___.",
+          "example": "After several months, the young salmon emerge from the gravel and migrate downstream toward the ocean.",
+          "vi": "Dành riêng cho sơ đồ tự nhiên: chú ý chia động từ chủ động ở Hiện tại đơn."
+        }
+      ],
+      "linkerGuide": [
+        {
+          "group": "Khởi đầu quy trình (Beginning)",
+          "phrases": ["Initially,", "At the first stage,", "The process begins when"],
+          "punct": "Dùng dấu phẩy sau 'Initially,' và 'At the first stage,'.",
+          "example": "The process begins when used glass bottles are collected from recycling banks."
+        },
+        {
+          "group": "Chuyển bước tiếp theo (Sequencing)",
+          "phrases": ["Subsequently,", "Following this,", "At the next stage,", "From there,"],
+          "punct": "Đặt đầu câu + phẩy; tránh lặp từ 'Then' quá 1 lần trong cả bài.",
+          "example": "Subsequently, the sorted glass is pulverized into fine fragments."
+        },
+        {
+          "group": "Song song & Điều kiện (Parallel & Time)",
+          "phrases": ["Simultaneously,", "Meanwhile,", "Once ...", "Prior to + V-ing"],
+          "punct": "Dùng phẩy sau mệnh đề bắt đầu bằng Once / Prior to.",
+          "example": "Prior to melting, any metal caps or paper labels are stripped away."
+        },
+        {
+          "group": "Kết thúc / Lặp lại (Completion)",
+          "phrases": ["Ultimately,", "In the final phase,", "the cycle repeats itself"],
+          "punct": "Dùng dấu phẩy sau trạng từ đứng đầu câu.",
+          "example": "Ultimately, the newly formed bottles are filled, labeled, and distributed to retailers."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "undergo",
+          "ipa": "/ˌʌn.dəˈɡəʊ/",
+          "pos": "V",
+          "vi": "trải qua (một công đoạn xử lý)",
+          "colloc": "undergo a heating process",
+          "note": "Luôn dùng ở dạng chủ động (the material undergoes...), không chia bị động."
+        },
+        {
+          "word": "sort",
+          "ipa": "/sɔːt/",
+          "pos": "V",
+          "vi": "phân loại",
+          "colloc": "be sorted manually by color",
+          "note": "Gần như xuất hiện trong mọi bài tái chế hoặc chế biến."
+        },
+        {
+          "word": "crush / pulverize",
+          "ipa": "/krʌʃ/ · /ˈpʌl.və.raɪz/",
+          "pos": "V",
+          "vi": "nghiền nát thành mảnh/bột",
+          "colloc": "be crushed into small shards",
+          "note": "Dùng cho thủy tinh, đá vôi, hạt cà phê, quặng."
+        },
+        {
+          "word": "molten",
+          "ipa": "/ˈməʊl.tən/",
+          "pos": "Adj",
+          "vi": "nóng chảy (trạng thái lỏng ở nhiệt độ cao)",
+          "colloc": "molten glass / molten metal",
+          "note": "Chỉ đứng trước danh từ (glass, metal, lava), thay cho 'melted'."
+        },
+        {
+          "word": "conveyor belt",
+          "ipa": "/kənˈveɪ.ər belt/",
+          "pos": "N",
+          "vi": "băng chuyền",
+          "colloc": "be transported along a conveyor belt",
+          "note": "Chi tiết hay thấy trên hình vẽ dây chuyền nhà máy."
+        },
+        {
+          "word": "cyclical",
+          "ipa": "/ˈsɪk.lɪ.kəl/",
+          "pos": "Adj",
+          "vi": "có tính tuần hoàn (khép kín)",
+          "colloc": "a continuous cyclical process",
+          "note": "Dùng trong Overview cho tái chế hoặc vòng đời sinh học."
+        },
+        {
+          "word": "impurity",
+          "ipa": "/ɪmˈpjʊə.rə.ti/",
+          "pos": "N",
+          "vi": "tạp chất",
+          "colloc": "filter out impurities",
+          "note": "Dùng khi mô tả công đoạn rửa, lọc hoặc sàng lọc."
+        },
+        {
+          "word": "dispatch",
+          "ipa": "/dɪˈspætʃ/",
+          "pos": "V",
+          "vi": "gửi đi, phân phối",
+          "colloc": "be dispatched to supermarkets",
+          "note": "Từ thay thế chuẩn Band 7+ cho 'be sent to' ở bước cuối."
+        }
+      ],
+      "sampleEssay": {
+        "prompt": "The diagram below shows how glass bottles are recycled and turned into new ones.",
+        "paragraphs": [
+          {
+            "role": "1. Mở bài (Paraphrase)",
+            "text": "The flowchart illustrates the step-by-step process by which discarded glass bottles are collected, treated, and remanufactured into new containers."
+          },
+          {
+            "role": "2. Tổng quan (Overview · Số bước & tính chất)",
+            "text": "Overall, this closed-loop cyclical process comprises three main phases, beginning with the collection and cleaning of waste glass, continuing with sorting and melting, and culminating in molding and retail distribution."
+          },
+          {
+            "role": "3. Thân bài 1 (Giai đoạn thu gom, rửa & nghiền)",
+            "text": "Initially, used bottles are deposited by consumers at collection banks before being transported by truck to a cleaning facility. At this plant, the containers undergo high-pressure washing in order to remove dirt and labels. Once cleaned, the glass is manually or mechanically sorted into clear, green, and brown batches and crushed into fine fragments inside a recycling factory."
+          },
+          {
+            "role": "4. Thân bài 2 (Giai đoạn nung chảy, tạo hình & tái tuần hoàn)",
+            "text": "In the subsequent phase, the crushed pieces are fed into a furnace, where they are heated at extreme temperatures until molten. This liquid glass is then poured into molds—often mixed with new raw liquid glass—to form fresh bottles. Finally, the finished products are filled, packaged, and dispatched to supermarkets for sale, ready to re-enter the cycle."
+          }
+        ],
+        "annotations": [
+          "Toàn bài sử dụng nhất quán thì Hiện tại đơn và thể Bị động (are deposited, are transported, is sorted, are fed) phù hợp với quy trình nhân tạo.",
+          "Overview chỉ rõ tính chất 'closed-loop cyclical process' và chia thành 3 giai đoạn lớn thay vì liệt kê rời rạc.",
+          "Mỗi bước nối với nhau bằng từ nối và cấu trúc đa dạng: 'before being + V3', 'Once cleaned', 'where they are heated'."
+        ]
+      }
+    },
+    {
+      "id": "map",
+      "practiceId": "wb1-map-town",
+      "em": "🗺️",
+      "title": "Bản đồ biến đổi (Map)",
+      "en": "Map · Spatial Changes Over Time",
+      "signals": "Hai (hoặc ba) bản đồ cùng một khu vực (thị trấn, công viên, khuôn viên trường) ở hai mốc thời gian khác nhau (quá khứ–quá khứ, quá khứ–hiện tại, hoặc hiện tại–tương lai).",
+      "hotTopics": [
+        "Đô thị hóa & mở rộng thị trấn ven biển",
+        "Quy hoạch lại khuôn viên trường học/bệnh viện",
+        "Cải tạo công viên, khu thể thao hoặc cảng biển",
+        "Thay đổi hệ thống giao thông & cầu đường",
+        "Khu vực du lịch nghỉ dưỡng trước và sau phát triển"
+      ],
+      "structure": [
+        {
+          "part": "1. Mở bài (Introduction)",
+          "words": "25–35 từ (1 câu)",
+          "mission": "Paraphrase đề bài: maps → maps/plans, show the changes → illustrate the transformation/development of + tên địa điểm + mốc thời gian."
+        },
+        {
+          "part": "2. Tổng quan (Overview)",
+          "words": "35–45 từ (2 câu)",
+          "mission": "Nêu xu hướng biến đổi lớn nhất của toàn bản đồ (vd. từ làng quê/đất nông nghiệp thành khu đô thị/du lịch hiện đại) và những công trình mới nổi bật nhất (đường sá, nhà ở)."
+        },
+        {
+          "part": "3. Thân bài 1 (Body 1)",
+          "words": "55–65 từ (3–4 câu)",
+          "mission": "Chia bản đồ theo địa lý (vd. phía Bắc vs phía Nam, hoặc khu trung tâm vs vùng ven). Mô tả chi tiết những gì bị phá bỏ, thay thế hoặc mở rộng ở nửa thứ nhất kèm phương hướng (la bàn)."
+        },
+        {
+          "part": "4. Thân bài 2 (Body 2)",
+          "words": "55–65 từ (3–4 câu)",
+          "mission": "Mô tả nửa bản đồ còn lại và hạ tầng giao thông (con đường mới, bùng binh, bãi đỗ xe), đồng thời chỉ rõ những công trình giữ nguyên không đổi (remained intact)."
+        }
+      ],
+      "stepGuides": [
+        {
+          "stepName": "Mở bài",
+          "howTo": [
+            "Câu 1 (Phần đầu): Đổi 'The two maps show how X changed' thành 'The two maps illustrate the layout and redevelopment of [địa điểm]...'.",
+            "Câu 1 (Phần sau): Chú ý thì của mốc thời gian (nếu có 'in the future / planned' thì thêm 'proposed developments')."
+          ],
+          "avoid": "Không nhầm 'map' với 'graph/chart'; không viết 'changes that happened' nếu bản đồ thứ hai là kế hoạch tương lai.",
+          "linkers": [
+            {
+              "phrase": "illustrate the transformation of ...",
+              "use": "Mở bài học thuật chỉ sự thay đổi toàn diện của khu vực",
+              "punct": "Chủ ngữ số nhiều + illustrate"
+            },
+            {
+              "phrase": "over a X-year period between ... and ...",
+              "use": "Nối hai mốc năm của bản đồ quá khứ",
+              "punct": "Đặt cuối câu"
+            },
+            {
+              "phrase": "alongside proposed future developments",
+              "use": "Dùng khi bản đồ thứ 2 nằm ở thì tương lai",
+              "punct": "Đặt sau dấu phẩy cuối Mở bài"
+            }
+          ]
+        },
+        {
+          "stepName": "Tổng quan",
+          "howTo": [
+            "Câu 1: Mở bằng 'Overall,' nêu bản chất sự chuyển đổi tổng thể (vd. industrialized, urbanized, modernized, more accessible).",
+            "Câu 2: Điểm danh 2 thay đổi lớn nhất về mặt không gian (mất mảng xanh/đất nông nghiệp để nhường chỗ cho nhà ở, đường sá hay tiện ích mới)."
+          ],
+          "avoid": "Không liệt kê từng công trình nhỏ (như bưu điện hay bãi đỗ xe nhỏ) trong Overview; giữ tầm nhìn bao quát toàn bản đồ.",
+          "linkers": [
+            {
+              "phrase": "Overall, the area underwent a complete transformation from ... to ...",
+              "use": "Tổng kết sự thay đổi tính chất khu vực",
+              "punct": "Dùng dấu phẩy sau 'Overall,'"
+            },
+            {
+              "phrase": "at the expense of ...",
+              "use": "Chỉ công trình mới mọc lên bằng cách thu hẹp đất trống/rừng cây",
+              "punct": "Không cần dấu phẩy phía trước"
+            },
+            {
+              "phrase": "while maintaining ...",
+              "use": "Nhắc nhẹ khu vực lõi/công trình chính vẫn được giữ nguyên",
+              "punct": "Đặt dấu phẩy trước 'while'"
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 1",
+          "howTo": [
+            "Câu 1: Chọn trục chia không gian rõ ràng (e.g., Looking at the northern half / To the west of the main road) và nhắc mốc tham chiếu (la bàn/sông/đường chính).",
+            "Câu 2: Mô tả các hạng mục bị dỡ bỏ hoặc thay thế (was demolished to make way for / converted into).",
+            "Câu 3: Nêu vị trí chính xác của công trình mới (to the north of / adjacent to / opposite)."
+          ],
+          "avoid": "Tuyệt đối tránh dùng 'above/below/left/right' — phải dùng 8 hướng la bàn (north, south, east, west, northeast...).",
+          "linkers": [
+            {
+              "phrase": "In the northern section of the town,",
+              "use": "Neo vùng không gian ngay đầu Body 1",
+              "punct": "Đặt đầu câu kèm dấu phẩy"
+            },
+            {
+              "phrase": "was demolished to make way for ...",
+              "use": "Diễn đạt công trình cũ bị phá bỏ để xây công trình mới",
+              "punct": "Cấu trúc bị động thì Quá khứ đơn (hoặc HTHT)"
+            },
+            {
+              "phrase": "adjacent to / directly opposite",
+              "use": "Chỉ vị trí tương đối sát cạnh hoặc đối diện",
+              "punct": "Dùng trong cụm giới từ chỉ nơi chốn"
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 2",
+          "howTo": [
+            "Câu 1: Chuyển sang phần bản đồ còn lại (Turning to the southern region / Along the coastline) và mô tả các thay đổi về tiện ích hoặc giao thông.",
+            "Câu 2: Dùng ngôn ngữ biến đổi chức năng hoặc mở rộng (expanded, relocated, paved/pedestrianized).",
+            "Câu 3: Chốt bằng những chi tiết KHÔNG thay đổi (remained intact / untouched) để chứng minh đã quan sát đủ bản đồ."
+          ],
+          "avoid": "Kiểm tra kỹ thì động từ: quá khứ–quá khứ dùng Quá khứ đơn (was built); quá khứ–hiện tại (now/present) dùng Hiện tại hoàn thành (has been built); có tương lai dùng 'is planned/will be built'.",
+          "linkers": [
+            {
+              "phrase": "Turning to the southern half,",
+              "use": "Chuyển sang nửa còn lại của bản đồ",
+              "punct": "Đặt đầu câu kèm dấu phẩy"
+            },
+            {
+              "phrase": "was relocated to ...",
+              "use": "Chỉ một công trình vẫn giữ lại nhưng chuyển sang vị trí mới",
+              "punct": "Cấu trúc bị động"
+            },
+            {
+              "phrase": "remained intact / unchanged",
+              "use": "Mô tả yếu tố giữ nguyên vị trí và hình dạng",
+              "punct": "Chủ ngữ (tên công trình) + remained intact"
+            }
+          ]
+        }
+      ],
+      "sentenceBlueprints": [
+        {
+          "name": "Cấu trúc 1 · Phá bỏ để nhường chỗ (Demolish to make way for)",
+          "formula": "[Công trình cũ] + in the [hướng] + was demolished / cleared to make way for + [công trình mới].",
+          "insert": "The ___ in the ___ was demolished to make way for a new ___.",
+          "example": "The old farmland in the northwest was cleared to make way for a residential housing estate.",
+          "vi": "Cấu trúc kinh điển cho Map; nhớ dùng 'cleared' cho cây cối/ruộng và 'demolished/knocked down' cho nhà cửa."
+        },
+        {
+          "name": "Cấu trúc 2 · Cải tạo / Chuyển đổi công năng (Convert into)",
+          "formula": "[Công trình A] + was converted / transformed into + [Công trình B] + while keeping its original location.",
+          "insert": "The former ___ was converted into ___.",
+          "example": "The former warehouse along the harbor was converted into a modern waterfront restaurant.",
+          "vi": "Dùng khi tòa nhà/khu đất giữ nguyên khung cũ nhưng đổi mục đích sử dụng."
+        },
+        {
+          "name": "Cấu trúc 3 · Di dời và Mở rộng (Relocate & Expand)",
+          "formula": "[Công trình] + was relocated from [vị trí cũ] to [vị trí mới], while [công trình khác] + was significantly expanded.",
+          "insert": "The ___ was relocated to ___, whereas the ___ was expanded.",
+          "example": "The town library was relocated to the eastern corner, whereas the car park was doubled in size.",
+          "vi": "Gộp 2 loại biến đổi phổ biến nhất trên bản đồ vào một câu phức."
+        },
+        {
+          "name": "Cấu trúc 4 · Mạng lưới giao thông & Giữ nguyên (Infrastructure & Intact)",
+          "formula": "A new [đường/cầu] + was constructed running [hướng], leaving [công trình X] completely untouched.",
+          "insert": "A new ___ was constructed along ___, while ___ remained untouched.",
+          "example": "A new roundabout was constructed at the central junction, while the historic church remained untouched.",
+          "vi": "Thể hiện khả năng quan sát toàn diện cả yếu tố đổi mới lẫn yếu tố giữ nguyên."
+        }
+      ],
+      "linkerGuide": [
+        {
+          "group": "Phương hướng la bàn (Compass Directions)",
+          "phrases": ["in the northern part", "to the east of", "in the southwestern corner"],
+          "punct": "Nhớ quy tắc: 'in the north of X' (nằm bên trong X) vs 'to the north of X' (nằm bên ngoài phía bắc X).",
+          "example": "A sports center was built to the east of the school, in the northeastern corner of the town."
+        },
+        {
+          "group": "Vị trí tương đối (Relative Position)",
+          "phrases": ["adjacent to", "directly opposite", "running along", "at the junction of"],
+          "punct": "Đặt dấu phẩy nếu cụm giới từ đứng đầu câu.",
+          "example": "Directly opposite the train station, a new shopping mall was erected."
+        },
+        {
+          "group": "Biến đổi không gian (Spatial Verbs)",
+          "phrases": ["gave way to", "was replaced by", "was pedestrianized"],
+          "punct": "Gave way to dùng ở thể chủ động (cái cũ nhường chỗ cho cái mới).",
+          "example": "The narrow country lane gave way to a dual-lane main road."
+        },
+        {
+          "group": "Yếu tố không đổi (Continuity)",
+          "phrases": ["remained intact", "stayed in its original position", "left unchanged"],
+          "punct": "Dùng kèm 'Meanwhile,' hoặc 'However,' để tạo đối lập nhẹ.",
+          "example": "However, the river flowing through the center of the village remained unchanged."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "demolish",
+          "ipa": "/dɪˈmɒl.ɪʃ/",
+          "pos": "V",
+          "vi": "phá dỡ (tòa nhà, công trình)",
+          "colloc": "be completely demolished",
+          "note": "Chỉ dùng cho công trình nhân tạo (nhà, cầu, kho), không dùng cho cây cối."
+        },
+        {
+          "word": "relocate",
+          "ipa": "/ˌriː.ləʊˈkeɪt/",
+          "pos": "V",
+          "vi": "di dời sang vị trí mới",
+          "colloc": "be relocated to the outskirts",
+          "note": "Dùng khi một địa điểm vẫn còn tên trên bản đồ 2 nhưng nằm chỗ khác."
+        },
+        {
+          "word": "pedestrianize",
+          "ipa": "/pəˈdes.tri.ə.naɪz/",
+          "pos": "V",
+          "vi": "chuyển thành phố/khu đi bộ",
+          "colloc": "the main street was pedestrianized",
+          "note": "Rất hay gặp khi đường xe hơi trên bản đồ 1 thành lối đi bộ ở bản đồ 2."
+        },
+        {
+          "word": "adjacent",
+          "ipa": "/əˈdʒeɪ.sənt/",
+          "pos": "Adj",
+          "vi": "nằm liền kề, sát cạnh",
+          "colloc": "adjacent to the main highway",
+          "note": "Thay thế học thuật cho 'next to', luôn đi với giới từ 'to'."
+        },
+        {
+          "word": "intact",
+          "ipa": "/ɪnˈtækt/",
+          "pos": "Adj",
+          "vi": "nguyên vẹn, không thay đổi",
+          "colloc": "remain completely intact",
+          "note": "Dùng sau động từ nối (remain/stay) để chỉ phần giữ nguyên."
+        },
+        {
+          "word": "urbanization",
+          "ipa": "/ˌɜː.bə.naɪˈzeɪ.ʃən/",
+          "pos": "N",
+          "vi": "sự đô thị hóa",
+          "colloc": "undergo rapid urbanization",
+          "note": "Từ khóa vàng cho câu Overview khi làng quê biến thành khu dân cư."
+        },
+        {
+          "word": "clear",
+          "ipa": "/klɪər/",
+          "pos": "V",
+          "vi": "phát quang, dọn sạch (cây, rừng)",
+          "colloc": "woodland was cleared for housing",
+          "note": "Thay cho 'cut down' khi mô tả rừng cây hoặc đồng ruộng bị dẹp bỏ."
+        },
+        {
+          "word": "erect",
+          "ipa": "/ɪˈrekt/",
+          "pos": "V",
+          "vi": "dựng lên, xây mới",
+          "colloc": "a new apartment block was erected",
+          "note": "Đồng nghĩa trang trọng với 'build' / 'construct'."
+        }
+      ],
+      "sampleEssay": {
+        "prompt": "The two maps show the changes in the coastal town of Stokeford between 1990 and 2020.",
+        "paragraphs": [
+          {
+            "role": "1. Mở bài (Paraphrase)",
+            "text": "The two maps illustrate the layout and redevelopment of the coastal town of Stokeford over a 30-year period from 1990 to 2020."
+          },
+          {
+            "role": "2. Tổng quan (Overview · Chuyển hóa tổng thể)",
+            "text": "Overall, Stokeford underwent substantial urbanization, evolving from a quiet agricultural village into a bustling residential and tourist town. Most notably, farmland and woodland were cleared to accommodate new housing and leisure facilities, while the main road network remained largely intact."
+          },
+          {
+            "role": "3. Thân bài 1 (Nửa phía Bắc & Phía Đông)",
+            "text": "In the northern and eastern sections, expansive farmland adjacent to the River Stoke was cleared to make way for new housing estates. To the east of the main road, the former post office and shops were retained, whereas the old primary school was significantly expanded with two additional classroom blocks. Further south along this road, a large wooded garden was converted into a retirement home."
+          },
+          {
+            "role": "4. Thân bài 2 (Khu ven biển phía Nam & Giao thông)",
+            "text": "Turning to the southern coastline, the traditional fishing harbor was demolished and replaced by a modern marina with a riverside promenade. Directly opposite this area, a new hotel and car park were erected on former meadowland. Meanwhile, the bridge crossing the river in the north remained completely unchanged throughout the period."
+          }
+        ],
+        "annotations": [
+          "Dùng chuẩn thì Quá khứ đơn (underwent, was cleared, were erected) vì cả hai mốc 1990 và 2020 đều nằm trong quá khứ.",
+          "Chia đoạn theo vùng địa lý (Bắc–Đông ở Body 1, Nam–Giao thông ở Body 2) giúp người đọc dễ hình dung lại bản đồ.",
+          "Vận dụng chính xác giới từ phương hướng ('to the east of', 'adjacent to', 'directly opposite') và động từ chuyên biệt cho Map ('cleared', 'demolished', 'retained')."
+        ]
+      }
+    },
+    {
+      "id": "mixed",
+      "practiceId": "wb1-mixed-transport",
+      "em": "🔀",
+      "title": "Biểu đồ kết hợp (Mixed Charts)",
+      "en": "Mixed Charts · Dual Data Synthesis",
+      "signals": "Đề bài gồm hai (hoặc ba) loại biểu đồ khác nhau đứng cùng nhau (vd. Line + Bar, Pie + Table, Bar + Pie) về hai khía cạnh liên quan của cùng một chủ đề.",
+      "hotTopics": [
+        "Lượng hành khách & phương tiện giao thông (Line + Bar)",
+        "Nguyên nhân ô nhiễm/suy thoái đất & khu vực ảnh hưởng (Pie + Table)",
+        "Số lượng sinh viên quốc tế & quốc gia nguồn (Bar + Pie)",
+        "Thu nhập trung bình & chi tiêu theo ngành (Table + Bar)",
+        "Lượng nước tiêu thụ & giá nước các nước (Pie + Bar)"
+      ],
+      "structure": [
+        {
+          "part": "1. Mở bài (Introduction)",
+          "words": "30–40 từ (1–2 câu)",
+          "mission": "Paraphrase CẢ HAI biểu đồ trong một câu phức nối bằng 'while/and' (hoặc 2 câu ngắn), ghi rõ tên từng biểu đồ và chủ đề riêng của mỗi hình."
+        },
+        {
+          "part": "2. Tổng quan (Overview)",
+          "words": "35–50 từ (2 câu)",
+          "mission": "Mỗi biểu đồ nêu 1 ý lớn nhất (vd. Câu 1: xu hướng chính của Line/Bar; Câu 2: phần chiếm tỉ trọng lớn nhất của Pie/Table) và chỉ ra mối liên hệ giữa hai hình nếu có."
+        },
+        {
+          "part": "3. Thân bài 1 (Body 1)",
+          "words": "55–65 từ (3–4 câu)",
+          "mission": "Phân tích trọn vẹn Biểu đồ 1: nêu số liệu đầu–cuối hoặc cực đại/cực tiểu và so sánh nội bộ các đường/cột trong Biểu đồ 1."
+        },
+        {
+          "part": "4. Thân bài 2 (Body 2)",
+          "words": "55–65 từ (3–4 câu)",
+          "mission": "Phân tích trọn vẹn Biểu đồ 2, dùng câu chuyển tự nhiên ('Turning to the second chart / Looking at the pie chart...') và chốt nhận xét liên kết hai biểu đồ nếu phù hợp."
+        }
+      ],
+      "stepGuides": [
+        {
+          "stepName": "Mở bài",
+          "howTo": [
+            "Câu 1 (Mệnh đề 1): Paraphrase Biểu đồ 1 (loại biểu đồ + nội dung + thời gian).",
+            "Câu 1 (Mệnh đề 2): Nối bằng ', while the [biểu đồ 2] compares/breaks down...' để giới thiệu trọn vẹn Biểu đồ 2."
+          ],
+          "avoid": "Không gộp cẩu thả kiểu 'The charts show transport' mà quên nêu rõ từng biểu đồ đo lường chỉ số gì.",
+          "linkers": [
+            {
+              "phrase": "The [chart 1] illustrates ..., while the [chart 2] provides data on ...",
+              "use": "Khung câu ghép đôi Mở bài chuẩn xác nhất cho Mixed Charts",
+              "punct": "Dùng dấu phẩy trước 'while'"
+            },
+            {
+              "phrase": "respectively",
+              "use": "Dùng nếu hai biểu đồ cùng mô tả chung một chủ thể nhưng ở 2 năm/khía cạnh",
+              "punct": "Đặt cuối câu sau dấu phẩy"
+            },
+            {
+              "phrase": "focusing on ...",
+              "use": "Làm rõ phạm vi riêng của biểu đồ thứ hai",
+              "punct": "Đặt sau dấu phẩy cuối câu"
+            }
+          ]
+        },
+        {
+          "stepName": "Tổng quan",
+          "howTo": [
+            "Câu 1: Mở bằng 'Overall,' nêu phát hiện lớn nhất của Biểu đồ 1 (xu hướng chung hoặc cột cao nhất).",
+            "Câu 2: Nêu phát hiện lớn nhất của Biểu đồ 2 (lát cắt lớn nhất hoặc mối tương quan nguyên nhân–kết quả giữa hai biểu đồ)."
+          ],
+          "avoid": "Tuyệt đối không bỏ sót một biểu đồ trong Overview (bỏ mất ý lớn của hình 2 sẽ bị tụt Task Achievement xuống Band 5.0–5.5).",
+          "linkers": [
+            {
+              "phrase": "Overall, it can be seen from the [chart 1] that ...",
+              "use": "Gắn nhãn rõ ràng nhận xét đang nói về biểu đồ nào",
+              "punct": "Dùng dấu phẩy sau 'Overall,'"
+            },
+            {
+              "phrase": "Meanwhile, the [chart 2] reveals that ...",
+              "use": "Chuyển sang ý tổng quan của biểu đồ thứ hai",
+              "punct": "Đầu câu 2 kèm dấu phẩy"
+            },
+            {
+              "phrase": "correspondingly / closely linked to",
+              "use": "Chỉ mối liên hệ logic giữa hai biểu đồ (nếu đề bài có)",
+              "punct": "Đặt trong mệnh đề giải thích mối quan hệ"
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 1",
+          "howTo": [
+            "Câu 1: Báo hiệu rõ đang phân tích Biểu đồ 1 (Focusing first on the line graph / bar chart...) và đưa số liệu nổi bật đầu tiên.",
+            "Câu 2: Áp dụng đúng kỹ thuật của loại Biểu đồ 1 (xu hướng nếu là Line, xếp hạng nếu là Bar).",
+            "Câu 3: Chốt điểm giao cắt hoặc chênh lệch chính của Biểu đồ 1 trước khi chuyển đoạn."
+          ],
+          "avoid": "Không nhảy qua nhảy lại giữa hai biểu đồ trong cùng một đoạn văn vì rất dễ gây rối mạch đọc (Coherence & Cohesion).",
+          "linkers": [
+            {
+              "phrase": "Focusing first on the [line graph / bar chart],",
+              "use": "Mở đầu Body 1 rành mạch chỉ định Biểu đồ 1",
+              "punct": "Đặt đầu đoạn kèm dấu phẩy"
+            },
+            {
+              "phrase": "over the same timeframe",
+              "use": "Nhắc lại khung thời gian gọn gàng",
+              "punct": "Đặt cuối câu"
+            },
+            {
+              "phrase": "reaching a high of ...",
+              "use": "Chốt đỉnh số liệu của Biểu đồ 1",
+              "punct": "Cụm phân từ sau dấu phẩy"
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 2",
+          "howTo": [
+            "Câu 1: Mở Body 2 bằng 'Turning to the [pie chart / table],' để người đọc biết đã sang Biểu đồ 2.",
+            "Câu 2: Báo cáo các số liệu quan trọng nhất của Biểu đồ 2 (cực đại, cực tiểu, gom nhóm).",
+            "Câu 3: Nếu hai biểu đồ bổ trợ cho nhau (vd. tăng hành khách đi tàu đi kèm lý do nhanh/rẻ), chốt 1 câu đối chiếu súc tích."
+          ],
+          "avoid": "Phân bổ độ dài cân đối giữa Body 1 và Body 2 (mỗi đoạn ~60 từ); không viết Body 1 dài 100 từ rồi viết Body 2 cụt ngủn 25 từ.",
+          "linkers": [
+            {
+              "phrase": "Turning to the second diagram / table,",
+              "use": "Dẫn dắt sạch sẽ sang Biểu đồ 2",
+              "punct": "Đầu đoạn kèm dấu phẩy"
+            },
+            {
+              "phrase": "echoing the trend seen in ...",
+              "use": "Liên kết hình 2 với hình 1 nếu số liệu cùng chiều",
+              "punct": "Đặt sau dấu phẩy giữa câu"
+            },
+            {
+              "phrase": "In terms of the breakdown shown,",
+              "use": "Nhấn mạnh cơ cấu số liệu ở Biểu đồ 2",
+              "punct": "Đầu câu kèm dấu phẩy"
+            }
+          ]
+        }
+      ],
+      "sentenceBlueprints": [
+        {
+          "name": "Cấu trúc 1 · Mở bài ghép đôi (Dual-Chart Intro)",
+          "formula": "The [biểu đồ 1] + [illustrates/compares] + [nội dung 1], while the [biểu đồ 2] + [provides information on / breaks down] + [nội dung 2].",
+          "insert": "The ___ illustrates ___, while the ___ breaks down ___.",
+          "example": "The line graph illustrates daily commuter numbers across three transit modes from 2000 to 2020, while the pie chart breaks down passenger satisfaction reasons in 2020.",
+          "vi": "Một câu duy nhất bao trọn cả hai biểu đồ mà vẫn giữ cấu trúc rõ ràng, cân đối."
+        },
+        {
+          "name": "Cấu trúc 2 · Tổng quan 2 vế song song (Dual Overview)",
+          "formula": "Overall, [biểu đồ 1] shows that [xu hướng chính], whereas [biểu đồ 2] reveals that [phần nổi bật nhất].",
+          "insert": "Overall, the ___ shows that ___, whereas the ___ reveals that ___.",
+          "example": "Overall, the line graph shows that rail and cycling gained popularity as car commuting fell, whereas the pie chart reveals that cost savings were the primary motivator.",
+          "vi": "Đảm bảo không bao giờ quên 1 trong 2 biểu đồ khi viết đoạn Overview."
+        },
+        {
+          "name": "Cấu trúc 3 · Khởi đầu Body 1 & Body 2 định danh rõ",
+          "formula": "With regard to the [biểu đồ 1/2], + [chủ ngữ] + [động từ xu hướng / tỉ trọng] + [số liệu].",
+          "insert": "With regard to the ___, ___ accounted for ___.",
+          "example": "With regard to the pie chart, lower travel costs accounted for nearly two-fifths (38%) of commuters' mode choices.",
+          "vi": "Giúp giám khảo định vị ngay đoạn văn đang phân tích biểu đồ nào."
+        },
+        {
+          "name": "Cấu trúc 4 · Liên kết nguyên nhân / kết quả dữ liệu (Cross-Chart Link)",
+          "formula": "This rise in [số liệu hình 1] aligns with the [số liệu hình 2], where [yếu tố X] represented [số %].",
+          "insert": "This shift aligns with the second chart, in which ___ represented ___.",
+          "example": "This shift toward public rail aligns with the survey data, in which speed and affordability together represented 68% of responses.",
+          "vi": "Lưu ý: chỉ liên kết khi dữ liệu gợi ý trực tiếp; tuyệt đối không tự bịa nguyên nhân ngoài đề."
+        }
+      ],
+      "linkerGuide": [
+        {
+          "group": "Giới thiệu từng biểu đồ (Chart Signposting)",
+          "phrases": ["As shown in the line graph,", "Turning to the pie chart,", "According to the table,"],
+          "punct": "Đặt đầu câu kèm dấu phẩy để ranh giới giữa hai biểu đồ luôn rõ.",
+          "example": "According to the table, train commuters saved an average of 20 minutes daily."
+        },
+        {
+          "group": "Kết nối song song (Dual Overview)",
+          "phrases": ["Meanwhile,", "On the other hand,", "In addition,"],
+          "punct": "Đặt đầu câu 2 trong Overview, theo sau bởi dấu phẩy.",
+          "example": "Meanwhile, the bar chart highlights a steady expansion in cycling infrastructure."
+        },
+        {
+          "group": "Đối chiếu chéo (Cross-referencing)",
+          "phrases": ["aligns with", "corresponds to", "mirrors the pattern in"],
+          "punct": "Dùng làm động từ chính nối giữa cụm danh từ hình 1 và hình 2.",
+          "example": "The growth in metro ridership closely mirrors the expansion in ticket subsidies."
+        },
+        {
+          "group": "Chốt đoạn cân bằng (Summary Balance)",
+          "phrases": ["Taken together,", "By comparison,", "In the secondary chart,"],
+          "punct": "Đặt đầu câu kèm dấu phẩy.",
+          "example": "In the secondary chart, reliability and environmental concern comprised 22% and 10%, respectively."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "commuter",
+          "ipa": "/kəˈmjuː.tər/",
+          "pos": "N",
+          "vi": "người đi làm hằng ngày",
+          "colloc": "daily rail commuters",
+          "note": "Từ chuẩn thay cho 'people who travel to work' trong đề giao thông."
+        },
+        {
+          "word": "mode of transport",
+          "ipa": "/məʊd əv ˈtræn.spɔːt/",
+          "pos": "N phrase",
+          "vi": "loại hình / phương thức di chuyển",
+          "colloc": "preferred mode of transport",
+          "note": "Học thuật hơn 'kind of vehicle'."
+        },
+        {
+          "word": "correspond",
+          "ipa": "/ˌkɒr.ɪˈspɒnd/",
+          "pos": "V",
+          "vi": "tương ứng với, khớp với",
+          "colloc": "correspond closely to",
+          "note": "Rất hữu ích khi đối chiếu số liệu giữa 2 biểu đồ."
+        },
+        {
+          "word": "primary driver",
+          "ipa": "/ˈpraɪ.mər.i ˈdraɪ.vər/",
+          "pos": "N phrase",
+          "vi": "yếu tố thúc đẩy chính",
+          "colloc": "the primary driver behind the shift",
+          "note": "Dùng khi một biểu đồ là kết quả và biểu đồ kia là lý do khảo sát."
+        },
+        {
+          "word": "ridership",
+          "ipa": "/ˈraɪ.də.ʃɪp/",
+          "pos": "N",
+          "vi": "lượng hành khách sử dụng (tàu/xe buýt)",
+          "colloc": "urban rail ridership",
+          "note": "Giúp tránh lặp lại 'the number of passengers'."
+        },
+        {
+          "word": "timeframe",
+          "ipa": "/ˈtaɪm.freɪm/",
+          "pos": "N",
+          "vi": "khung thời gian",
+          "colloc": "over the given timeframe",
+          "note": "Dùng thay cho 'period' khi muốn đổi từ ở Body 2."
+        },
+        {
+          "word": "affordability",
+          "ipa": "/əˌfɔː.dəˈbɪl.ə.ti/",
+          "pos": "N",
+          "vi": "tính vừa túi tiền, giá cả phải chăng",
+          "colloc": "cost affordability",
+          "note": "Danh từ hóa từ 'affordable/cheap' giúp văn phong chuẩn Band 7+."
+        },
+        {
+          "word": "distinct",
+          "ipa": "/dɪˈstɪŋkt/",
+          "pos": "Adj",
+          "vi": "riêng biệt, rõ rệt",
+          "colloc": "two distinct datasets",
+          "note": "Dùng khi mở bài hoặc tổng quan cho 2 tập dữ liệu khác loại."
+        }
+      ],
+      "sampleEssay": {
+        "prompt": "The line graph shows the number of daily commuters using three types of transport in a city from 2000 to 2020, while the pie chart shows the reasons given for choosing public transit in 2020.",
+        "paragraphs": [
+          {
+            "role": "1. Mở bài (Paraphrase cả 2 hình)",
+            "text": "The line graph compares daily commuter volumes across three modes of transport in a city between 2000 and 2020, while the pie chart illustrates the main reasons behind passengers' preference for public transit in 2020."
+          },
+          {
+            "role": "2. Tổng quan (Overview · 1 ý mỗi hình)",
+            "text": "Overall, car usage declined steadily over the period as rail and bus ridership expanded. Meanwhile, the pie chart reveals that lower costs and faster journey times were the primary drivers encouraging commuters to choose public transit."
+          },
+          {
+            "role": "3. Thân bài 1 (Phân tích trọn vẹn Biểu đồ đường)",
+            "text": "Focusing first on the line graph, private cars initially dominated at 450,000 daily trips in 2000 before falling gradually to 280,000 by 2020. Conversely, rail commuters surged from 180,000 to 410,000 over the two decades, overtaking cars around 2013 to become the leading mode. Bus travel also grew modestly, rising from 120,000 to 190,000."
+          },
+          {
+            "role": "4. Thân bài 2 (Phân tích trọn vẹn Biểu đồ tròn)",
+            "text": "Turning to the pie chart, financial affordability accounted for the largest share of responses at 40%, closely followed by speed and convenience at 32%. Reliability constituted a further 18% of commuters' motivations, while environmental concerns represented the smallest segment at just 10%."
+          }
+        ],
+        "annotations": [
+          "Tách bạch hoàn toàn hai biểu đồ thành Body 1 (Line graph) và Body 2 (Pie chart), giữ bố cục cực kỳ rõ ràng cho người chấm.",
+          "Overview nhắc đủ ý cốt lõi của cả hai hình mà không bị sa vào số liệu cụ thể.",
+          "Tổng % của biểu đồ tròn (40+32+18+10 = 100%) khớp chặt chẽ và đa dạng từ vựng giao thông ('ridership', 'private cars', 'affordability')."
+        ]
+      }
+    }
+  ]
+}

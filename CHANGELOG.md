@@ -2,6 +2,15 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.29.0 · 2026-12-24
+
+- 📚 **Phase 44 — Lột xác toàn diện phần "Viết từng bước" & Cẩm nang Tổng hợp Trọn bộ 12 Dạng bài IELTS Writing (`7 Task 1 + 5 Task 2`):**
+  - **Cẩm nang 12 Dạng bài đầy đủ (`data/writing/formats-t1.json`, `data/writing/formats-t2.json`):** Bao phủ 100% 7 dạng Task 1 (*Line, Bar, Pie, Table, Process, Map, Mixed*) và 5 dạng Task 2 (*Opinion, Discussion, Advantages/Disadvantages, Problem/Solution, Two-Part*). Mỗi dạng có đủ 6 phần chuyên sâu: (1) Nhận diện đề & Chủ đề thường gặp, (2) Cấu trúc bài viết chuẩn 4 đoạn, (3) Cách viết từng phần từng câu + lỗi cần tránh, (4) Cách thành lập câu Band 7.0+ (công thức + ví dụ + phát âm), (5) Cách áp dụng Từ nối & quy tắc dấu câu, (6) 8 Từ vựng cần học gắn Từ loại (`N/V/Adj/Adv`) + Collocation + Lưu SRS & Bài mẫu hoàn chỉnh Band 7.0–7.5 có phân tích, kèm nút nhảy thẳng sang thực hành đúng dạng đó.
+  - **Mở rộng kho đề `🧱 Từng bước` từ 16 → 22 đề (`data/writing/build.json`, `js/chart.js`):** Bổ sung thêm 4 đề Task 1 (*Pie Chart, Process Diagram 6 bước, Map 1995→2025, Mixed Bar+Table*) + 2 đề Task 2 dạng *Two-Part Question*, đồng thời nâng cấp `chartSVG()` vẽ trực tiếp cả 7 dạng biểu đồ/quy trình/bản đồ không thư viện ngoài.
+  - **Lột xác hướng dẫn trong từng bước viết (`js/write-build.js`):** Mọi đề trong cả 22 đề nay đều có trong từng bước (1→4): hướng dẫn viết từng câu, bảng Từ nối kèm quy tắc dấu câu chạm-là-chèn, Công thức thành lập câu, Từ vựng gắn Từ loại + Lưu SRS, nút **🩺 Soi lỗi đoạn này** kiểm tra Chính tả/Từ loại/Ngữ pháp ngay khi đang viết từng đoạn, và liên kết nhanh mở Cẩm nang & Bài mẫu của đúng dạng đó.
+  - **Kiểm thử & Offline PWA:** Thêm `tests/write-formats.mjs`, cập nhật `tests/write-build-play.mjs` (12 Task 1 + 10 Task 2), đồng bộ `sw.js` (`ielts-v204`).
+- `ielts-v204`.
+
 ## 3.28.0 · 2026-12-24
 
 - ✍️ **Phase 43 — Trung tâm Luyện Viết Chuyên Sâu Task 1 & Task 2 (Band 4.5–5.5 → 7.0+):**

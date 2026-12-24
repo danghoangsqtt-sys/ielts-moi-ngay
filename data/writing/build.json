@@ -698,6 +698,666 @@
     "France exhibited the most substantial commitment to health, with a peak total expenditure of 11.4%, bolstered by the highest public sector share at 8.6%. Germany followed as the second-highest spender, allocating 9.3% in total and 7.0% from public funds. While the USA's total spending of 8.6% exceeded that of Italy (7.7%) and Japan (7.2%), there was a notable disparity in public funding between the top and bottom of the list; for instance, the public gap between France (8.6%) and Italy (5.3%) represented a significant difference of 3.3%.",
     "In terms of private investment, France and the USA led the group with the highest shares at 2.8% and 2.6%, respectively. In stark contrast, Japan recorded the lowest private spending at a mere 1.4%, which was exactly half of the French figure. Interestingly, despite a gap in their total GDP allocation, Italy and Germany showed remarkably similar private spending levels, at 2.4% and 2.3% respectively."
    ]
+  },
+  {
+   "id": "wb1-pie-energy",
+   "type": "pie",
+   "em": "🥧",
+   "title": "Cơ cấu nguồn phát điện (2005 vs 2025)",
+   "prompt": "The two pie charts below show the proportion of electricity generated from four different energy sources in one country in 2005 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "chart": {
+    "kind": "pie",
+    "title": "Cơ cấu nguồn phát điện quốc gia (% · 2005 vs 2025)",
+    "pies": [
+     {
+      "label": "2005",
+      "rows": [
+       [
+        "Than đá",
+        48
+       ],
+       [
+        "Khí đốt",
+        30
+       ],
+       [
+        "Thủy điện",
+        15
+       ],
+       [
+        "Năng lượng mặt trời & gió",
+        7
+       ]
+      ]
+     },
+     {
+      "label": "2025",
+      "rows": [
+       [
+        "Than đá",
+        18
+       ],
+       [
+        "Khí đốt",
+        27
+       ],
+       [
+        "Thủy điện",
+        20
+       ],
+       [
+        "Năng lượng mặt trời & gió",
+        35
+       ]
+      ]
+     }
+    ]
+   },
+   "ideas": [
+    "Mở bài: Hai biểu đồ tròn so sánh tỉ lệ % điện năng sản xuất từ 4 nguồn (than đá, khí đốt, thủy điện, mặt trời & gió) tại một quốc gia vào năm 2005 và 2025.",
+    "Tổng quan: Cơ cấu điện chuyển dịch mạnh từ nhiên liệu hóa thạch sang năng lượng tái tạo; than đá giảm sâu nhất trong khi mặt trời & gió tăng gấp 5 lần để dẫn đầu năm 2025.",
+    "Thân bài 1 (Nhiên liệu hóa thạch): Năm 2005 than đá chiếm gần một nửa (48%) nhưng giảm mạnh xuống 18% năm 2025; khí đốt giảm nhẹ từ 30% xuống 27% nhưng vẫn đứng thứ hai.",
+    "Thân bài 2 (Năng lượng tái tạo): Mặt trời & gió tăng vọt từ mức thấp nhất 7% lên mức cao nhất 35% vào 2025; thủy điện tăng vừa phải từ 15% lên 20%."
+   ],
+   "stepFrames": [
+    "The two pie charts illustrate the breakdown of electricity production by ___ in a single nation in ___ and ___.",
+    "Overall, the country underwent a marked shift from ___ to ___. Notably, ___ experienced the steepest decline, whereas ___ surged fivefold to become the primary source by ___.",
+    "In ___, fossil fuels dominated total output, with ___ accounting for nearly half at ___ before plummeting to ___ in ___. Meanwhile, ___ saw only a modest dip from ___ to ___.",
+    "Turning to renewables, ___ recorded the most dramatic growth, climbing from a minimal ___ in ___ to a leading ___ in ___. Similarly, ___ expanded steadily from ___ to ___."
+   ],
+   "stepPhrases": [
+    [
+     "illustrate the breakdown of",
+     "electricity generation by source",
+     "in a single nation",
+     "in 2005 and 2025",
+     "measured in percentages"
+    ],
+    [
+     "underwent a marked shift",
+     "from fossil fuels to renewables",
+     "the steepest decline",
+     "surged fivefold",
+     "overtook coal as the leading source"
+    ],
+    [
+     "dominated total output",
+     "accounting for nearly half",
+     "before plummeting to",
+     "saw only a modest dip",
+     "remained the second-largest contributor"
+    ],
+    [
+     "Turning to renewable sources,",
+     "recorded the most dramatic growth",
+     "from a minimal 7%",
+     "expanded steadily",
+     "combined share rose to"
+    ]
+   ],
+   "patterns": [
+    {
+     "formula": "The two pie charts illustrate the breakdown of [noun] by [categories] in [years].",
+     "insert": "The two pie charts illustrate the breakdown of ___ by ___ in ___ and ___.",
+     "example": "The two pie charts illustrate the breakdown of electricity generation by four energy sources in 2005 and 2025.",
+     "vi": "Hai biểu đồ tròn minh họa cơ cấu sản xuất điện theo bốn nguồn năng lượng vào năm 2005 và 2025."
+    },
+    {
+     "formula": "Overall, [place] underwent a marked shift from X to Y over the [N]-year period.",
+     "insert": "Overall, ___ underwent a marked shift from ___ to ___ over the ___-year period.",
+     "example": "Overall, the country underwent a marked shift from fossil fuels to renewable energy over the 20-year period.",
+     "vi": "Nhìn chung, quốc gia này đã trải qua sự chuyển dịch rõ rệt từ nhiên liệu hóa thạch sang năng lượng tái tạo trong giai đoạn 20 năm."
+    },
+    {
+     "formula": "X accounted for [A%] in [year 1] before plummeting to [B%] in [year 2].",
+     "insert": "___ accounted for ___ in ___ before plummeting to ___ in ___.",
+     "example": "Coal accounted for 48% of total electricity in 2005 before plummeting to just 18% in 2025.",
+     "vi": "Than đá chiếm 48% tổng sản lượng điện năm 2005 trước khi lao dốc xuống chỉ còn 18% vào năm 2025."
+    },
+    {
+     "formula": "Y surged [N-fold] from [A%] to [B%], overtaking Z as the leading contributor.",
+     "insert": "___ surged ___ from ___ to ___, overtaking ___ as the leading contributor.",
+     "example": "Solar and wind energy surged fivefold from 7% to 35%, overtaking coal as the leading contributor.",
+     "vi": "Năng lượng mặt trời và gió tăng gấp năm lần từ 7% lên 35%, vượt qua than đá để trở thành nguồn đóng góp dẫn đầu."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "breakdown",
+     "ipa": "/ˈbreɪkdaʊn/",
+     "pos": "n",
+     "vi": "cơ cấu chi tiết, sự phân chia tỉ lệ",
+     "note": "Rất đắt giá khi mở bài biểu đồ tròn/bảng: the breakdown of..."
+    },
+    {
+     "word": "fossil fuels",
+     "ipa": "/ˈfɒsl fjuːəlz/",
+     "pos": "n",
+     "vi": "nhiên liệu hóa thạch (than đá, khí đốt)",
+     "note": "Dùng để gộp nhóm Coal + Natural gas trong câu Overview"
+    },
+    {
+     "word": "plummet",
+     "ipa": "/ˈplʌmɪt/",
+     "pos": "v",
+     "vi": "lao dốc, giảm mạnh đột ngột",
+     "note": "Đồng nghĩa mạnh hơn fall sharply: plummeting from 48% to 18%"
+    },
+    {
+     "word": "fivefold",
+     "ipa": "/ˈfaɪvfəʊld/",
+     "pos": "adv",
+     "vi": "gấp năm lần",
+     "note": "Dùng ngay sau động từ tăng: surged fivefold (7% → 35%)"
+    },
+    {
+     "word": "overtake",
+     "ipa": "/ˌəʊvəˈteɪk/",
+     "pos": "v",
+     "vi": "vượt qua, soán ngôi",
+     "note": "Quá khứ: overtook; phân từ: overtaking coal"
+    },
+    {
+     "word": "modest",
+     "ipa": "/ˈmɒdɪst/",
+     "pos": "adj",
+     "vi": "khiêm tốn, vừa phải",
+     "note": "Dùng cho thay đổi nhỏ: a modest dip (30% → 27%)"
+    },
+    {
+     "word": "account for",
+     "ipa": "/əˈkaʊnt fɔː(r)/",
+     "pos": "v",
+     "vi": "chiếm tỉ lệ",
+     "note": "Cụm cốt lõi cho biểu đồ tròn, luôn đi với % hoặc phân số"
+    }
+   ],
+   "model": [
+    "The two pie charts illustrate the breakdown of electricity generation across four different energy sources in a single country in 2005 and 2025.",
+    "Overall, the national power mix underwent a marked shift away from fossil fuels toward renewable energy over the 20-year period. While coal experienced the steepest decline, solar and wind power surged fivefold to overtake coal as the leading contributor by 2025.",
+    "In 2005, fossil fuels dominated electricity output, representing 78% of the total. Coal alone accounted for nearly half of all power generated at 48%, before plummeting by 30 percentage points to just 18% in 2025. Over the same timeframe, natural gas saw only a modest dip from 30% to 27%, enabling it to remain the second-largest energy source.",
+    "Turning to renewable sources, their combined share expanded from 22% to 55%. Solar and wind energy recorded the most dramatic growth, climbing from a minimal 7% in 2005 to a dominant 35% in 2025. Hydroelectric power also grew steadily, increasing from 15% to 20% by the end of the period."
+   ]
+  },
+  {
+   "id": "wb1-process-recycle",
+   "type": "process",
+   "em": "⚙️",
+   "title": "Quy trình tái chế chai nhựa công nghiệp (6 bước)",
+   "prompt": "The diagram below illustrates the six-stage industrial process of recycling used plastic bottles into new bottles and textile fibres. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "chart": {
+    "kind": "process",
+    "title": "Quy trình tái chế chai nhựa thành sợi dệt & chai mới",
+    "steps": [
+     "1. Thu gom tại điểm phân loại",
+     "2. Rửa sạch & tách nắp/nhãn",
+     "3. Nghiền nhỏ thành mảnh nhựa (flakes)",
+     "4. Nấu chảy ở 260°C & lọc tạp chất",
+     "5. Ép viên nhựa tái sinh (pellets)",
+     "6. Đúc chai mới hoặc kéo sợi vải"
+    ]
+   },
+   "ideas": [
+    "Mở bài: Sơ đồ mô tả quy trình công nghiệp gồm 6 bước tái chế chai nhựa đã qua sử dụng thành viên nhựa để đúc chai mới hoặc kéo sợi vải.",
+    "Tổng quan: Quy trình tuyến tính gồm 6 công đoạn chính, bắt đầu từ thu gom và làm sạch cơ học, chuyển sang xử lý nhiệt ở 260°C và kết thúc bằng hai sản phẩm đầu ra khác nhau.",
+    "Thân bài 1 (Bước 1–3 · Chuẩn bị cơ học): Chai được thu gom tại điểm phân loại, rửa sạch và tách bỏ nắp cùng nhãn mác, sau đó nghiền nhỏ thành các mảnh nhựa (flakes).",
+    "Thân bài 2 (Bước 4–6 · Xử lý nhiệt & Tạo phẩm): Mảnh nhựa được nấu chảy ở 260°C và lọc tạp chất, rồi ép thành viên nhựa tái sinh (pellets) để đúc chai mới hoặc kéo thành sợi dệt."
+   ],
+   "stepFrames": [
+    "The diagram depicts the ___ industrial process whereby ___ are recycled into ___.",
+    "Overall, this ___ process consists of ___ main stages, beginning with ___ and culminating in ___.",
+    "At the initial stage, ___ are collected at ___. Subsequently, they are ___ and stripped of ___, before being ___ into small plastic flakes.",
+    "In the next phase, these flakes are melted at ___ and filtered to ___. Following this, the molten plastic is ___ into recycled pellets, which are finally either ___ or ___."
+   ],
+   "stepPhrases": [
+    [
+     "The diagram depicts",
+     "six-stage industrial process",
+     "whereby used plastic bottles",
+     "are converted into",
+     "new bottles and textile fibres"
+    ],
+    [
+     "linear manufacturing process",
+     "consists of six main stages",
+     "beginning with collection",
+     "mechanical and thermal treatment",
+     "culminating in two distinct products"
+    ],
+    [
+     "At the initial stage,",
+     "collected at sorting points",
+     "thoroughly washed",
+     "caps and labels are removed",
+     "shredded into plastic flakes"
+    ],
+    [
+     "melted at a temperature of 260°C",
+     "filtered to eliminate impurities",
+     "compressed into recycled pellets",
+     "moulded into new containers",
+     "spun into fabric fibres"
+    ]
+   ],
+   "patterns": [
+    {
+     "formula": "The diagram depicts the [N]-stage process whereby [input] is converted into [output].",
+     "insert": "The diagram depicts the ___-stage process whereby ___ are converted into ___.",
+     "example": "The diagram depicts the six-stage industrial process whereby used plastic bottles are converted into new bottles and textile fibres.",
+     "vi": "Sơ đồ mô tả quy trình công nghiệp sáu bước trong đó chai nhựa đã qua sử dụng được chuyển hóa thành chai mới và sợi dệt."
+    },
+    {
+     "formula": "Overall, this linear process consists of [N] stages, beginning with X and culminating in Y.",
+     "insert": "Overall, this linear process consists of ___ main stages, beginning with ___ and culminating in ___.",
+     "example": "Overall, this linear process consists of six main stages, beginning with collection and sorting and culminating in two distinct commercial outputs.",
+     "vi": "Nhìn chung, quy trình tuyến tính này gồm sáu bước chính, bắt đầu từ thu gom phân loại và kết thúc bằng hai sản phẩm thương mại riêng biệt."
+    },
+    {
+     "formula": "Once [past participle], [noun] undergoes [noun/process] before being [past participle].",
+     "insert": "Once ___, ___ are ___ before being ___.",
+     "example": "Once thoroughly washed and stripped of caps and labels, the bottles are shredded into small plastic flakes.",
+     "vi": "Sau khi được rửa sạch và tách nắp cùng nhãn, chai nhựa được nghiền nhỏ thành các mảnh nhựa."
+    },
+    {
+     "formula": "Following this, [noun] is [past participle], which is subsequently either [V1] or [V2].",
+     "insert": "Following this, ___ is ___, which is finally either ___ or ___.",
+     "example": "Following this, the purified plastic is pressed into recycled pellets, which are finally either moulded into new bottles or drawn into textile fibres.",
+     "vi": "Tiếp theo, nhựa đã lọc sạch được ép thành viên tái sinh, cuối cùng được đúc thành chai mới hoặc kéo thành sợi vải."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "linear",
+     "ipa": "/ˈlɪniə(r)/",
+     "pos": "adj",
+     "vi": "tuyến tính, theo đường thẳng một chiều",
+     "note": "Dùng trong Overview bài Process khi quy trình không khép kín vòng lặp"
+    },
+    {
+     "word": "culminate in",
+     "ipa": "/ˈkʌlmɪneɪt ɪn/",
+     "pos": "v",
+     "vi": "kết thúc bằng, dẫn tới kết quả cuối",
+     "note": "Cấu trúc rất hay cho câu Overview: beginning with... and culminating in..."
+    },
+    {
+     "word": "strip of",
+     "ipa": "/strɪp əv/",
+     "pos": "v",
+     "vi": "tách bỏ, lột bỏ",
+     "note": "Thường dùng bị động: stripped of caps and labels"
+    },
+    {
+     "word": "shred",
+     "ipa": "/ʃred/",
+     "pos": "v",
+     "vi": "nghiền nhỏ, xé vụn",
+     "note": "Bị động: shredded into plastic flakes"
+    },
+    {
+     "word": "impurity",
+     "ipa": "/ɪmˈpjʊərəti/",
+     "pos": "n",
+     "vi": "tạp chất",
+     "note": "Số nhiều impurities: filtered to eliminate impurities"
+    },
+    {
+     "word": "pellet",
+     "ipa": "/ˈpelɪt/",
+     "pos": "n",
+     "vi": "viên nén, hạt nhựa",
+     "note": "Giữ thuật ngữ chuyên ngành recycled plastic pellets"
+    },
+    {
+     "word": "mould",
+     "ipa": "/məʊld/",
+     "pos": "v",
+     "vi": "đúc khuôn",
+     "note": "Anh-Anh: mould; Anh-Mỹ: mold (moulded into new bottles)"
+    }
+   ],
+   "model": [
+    "The diagram depicts the six-stage industrial process whereby used plastic bottles are recycled into brand-new bottles and textile fibres.",
+    "Overall, this linear manufacturing process consists of six distinct steps, progressing from manual collection and mechanical cleaning to high-temperature melting and culminating in two separate commercial end products.",
+    "At the initial stage, discarded plastic bottles are gathered from households and businesses at designated sorting points. Once collected, the bottles undergo thorough washing to remove surface dirt, during which all caps and labels are separated to prevent contamination. In the third step, the cleaned plastic containers are fed into an industrial grinder and shredded into small, uniform plastic flakes.",
+    "In the subsequent thermal phase, these flakes are melted at 260 degrees Celsius and passed through a fine filtration system to eliminate any remaining impurities. Following purification, the molten plastic is compressed into uniform recycled pellets. In the final stage, these pellets serve as versatile raw material that is either moulded into new plastic bottles or drawn into synthetic fibres for the textile industry."
+   ]
+  },
+  {
+   "id": "wb1-map-town",
+   "type": "map",
+   "em": "🗺️",
+   "title": "Biến đổi thị trấn ven biển Harborview (1995 vs 2025)",
+   "prompt": "The two maps below show the coastal town of Harborview in 1995 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "chart": {
+    "kind": "map",
+    "title": "Thị trấn ven biển Harborview (1995 → 2025)",
+    "before": {
+     "year": "1995",
+     "zones": [
+      "Bắc: Rừng thông & Đồi xanh",
+      "Tây: Làng chài & Cảng gỗ nhỏ",
+      "Trung tâm: Đường đất chính & Chợ nông sản",
+      "Đông: Đất nông nghiệp rộng",
+      "Nam: Bãi biển hoang sơ"
+     ]
+    },
+    "after": {
+     "year": "2025",
+     "zones": [
+      "Bắc: Công viên sinh thái & Đường đi bộ",
+      "Tây: Bến du thuyền hiện đại & Nhà hàng",
+      "Trung tâm: Đại lộ nhựa, Trung tâm thương mại & Bãi đỗ xe",
+      "Đông: Khu dân cư mới & Trường học",
+      "Nam: Khu nghỉ dưỡng ven biển & Lối dạo bộ"
+     ]
+    }
+   },
+   "ideas": [
+    "Mở bài: Hai bản đồ cho thấy những thay đổi của thị trấn ven biển Harborview giữa năm 1995 và 2025.",
+    "Tổng quan: Harborview chuyển mình từ một thị trấn nông-ngư nghiệp yên tĩnh thành đô thị hiện đại định hướng du lịch và thương mại; hạ tầng giao thông, nhà ở và tiện ích giải trí mở rộng mạnh ở mọi khu vực.",
+    "Thân bài 1 (Tây, Trung tâm & Nam): Làng chài và cảng gỗ phía tây thành bến du thuyền và nhà hàng; đường đất và chợ nông sản trung tâm được thay bằng đại lộ nhựa, trung tâm thương mại và bãi đỗ xe; bãi biển hoang sơ phía nam phát triển thành khu nghỉ dưỡng và lối dạo bộ.",
+    "Thân bài 2 (Đông & Bắc): Đất nông nghiệp rộng phía đông nhường chỗ cho khu dân cư mới và trường học; rừng thông và đồi xanh phía bắc được quy hoạch thành công viên sinh thái kèm đường đi bộ."
+   ],
+   "stepFrames": [
+    "The two maps illustrate the major developments that took place in the coastal town of ___ between ___ and ___.",
+    "Overall, ___ transformed from a quiet ___ settlement into a modernized ___. The most noticeable changes include the replacement of ___ with ___ and the expansion of ___.",
+    "In the western, central, and southern areas, the original ___ was redeveloped into ___. Meanwhile, the central ___ gave way to ___, while the unspoiled beach to the south was converted into ___.",
+    "Further east and north, the extensive ___ was cleared to make room for ___. To the north, the ___ were preserved and upgraded into ___."
+   ],
+   "stepPhrases": [
+    [
+     "illustrate the transformation of",
+     "coastal town of Harborview",
+     "over a 30-year period",
+     "between 1995 and 2025",
+     "major structural developments"
+    ],
+    [
+     "transformed from a quiet fishing town",
+     "into a thriving tourist hub",
+     "experienced extensive urbanization",
+     "upgraded infrastructure",
+     "residential and leisure facilities"
+    ],
+    [
+     "was demolished and replaced by",
+     "gave way to a paved boulevard",
+     "redeveloped into a modern marina",
+     "along the southern coastline",
+     "a seaside resort and promenade"
+    ],
+    [
+     "cleared to make room for",
+     "extensive farmland to the east",
+     "new housing estates and schools",
+     "In the northern part,",
+     "converted into an eco-park"
+    ]
+   ],
+   "patterns": [
+    {
+     "formula": "The two maps illustrate the major developments that took place in [place] between [Y1] and [Y2].",
+     "insert": "The two maps illustrate the major developments that took place in ___ between ___ and ___.",
+     "example": "The two maps illustrate the major developments that took place in the coastal town of Harborview between 1995 and 2025.",
+     "vi": "Hai bản đồ minh họa những biến đổi lớn diễn ra tại thị trấn ven biển Harborview từ năm 1995 đến 2025."
+    },
+    {
+     "formula": "Overall, [place] was transformed from [old character] into [new character].",
+     "insert": "Overall, ___ was transformed from ___ into ___.",
+     "example": "Overall, Harborview was transformed from a quiet agricultural and fishing village into a bustling commercial and tourist destination.",
+     "vi": "Nhìn chung, Harborview đã chuyển mình từ một làng nông-ngư nghiệp yên tĩnh thành điểm đến thương mại và du lịch sầm uất."
+    },
+    {
+     "formula": "In the [compass] zone, [old feature] gave way to [new feature].",
+     "insert": "In the ___ of the town, ___ gave way to ___.",
+     "example": "In the centre of the town, the dirt road and farmers' market gave way to a paved boulevard, a shopping mall, and a car park.",
+     "vi": "Ở khu vực trung tâm thị trấn, đường đất và chợ nông sản đã nhường chỗ cho đại lộ nhựa, trung tâm thương mại và bãi đỗ xe."
+    },
+    {
+     "formula": "[Old feature] was cleared to make room for [new feature].",
+     "insert": "___ was cleared to make room for ___.",
+     "example": "To the east, extensive farmland was cleared to make room for a new residential area and local schools.",
+     "vi": "Ở phía đông, vùng đất nông nghiệp rộng lớn đã được giải tỏa để nhường chỗ cho khu dân cư mới và các trường học."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "redevelop",
+     "ipa": "/ˌriːdɪˈveləp/",
+     "pos": "v",
+     "vi": "quy hoạch, xây dựng lại",
+     "note": "Dùng cho cảng/khu cũ nâng cấp: redeveloped into a modern marina"
+    },
+    {
+     "word": "give way to",
+     "ipa": "/ɡɪv weɪ tuː/",
+     "pos": "phr",
+     "vi": "nhường chỗ cho",
+     "note": "Thay đổi cách diễn đạt thay vì lặp lại replaced by"
+    },
+    {
+     "word": "make room for",
+     "ipa": "/meɪk ruːm fɔː(r)/",
+     "pos": "phr",
+     "vi": "dành không gian cho",
+     "note": "Cụm rất tự nhiên cho đất trống/nông nghiệp chuyển thành nhà ở"
+    },
+    {
+     "word": "marina",
+     "ipa": "/məˈriːnə/",
+     "pos": "n",
+     "vi": "bến du thuyền",
+     "note": "Phân biệt với small wooden harbour (cảng gỗ nhỏ năm 1995)"
+    },
+    {
+     "word": "promenade",
+     "ipa": "/ˌprɒməˈnɑːd/",
+     "pos": "n",
+     "vi": "lối dạo bộ ven biển",
+     "note": "Từ chuẩn xác cho 'lối dạo bộ' dọc bãi biển"
+    },
+    {
+     "word": "unspoiled",
+     "ipa": "/ʌnˈspɔɪld/",
+     "pos": "adj",
+     "vi": "hoang sơ, chưa bị khai thác",
+     "note": "Mô tả bãi biển năm 1995 trước khi xây khu nghỉ dưỡng"
+    },
+    {
+     "word": "urbanization",
+     "ipa": "/ˌɜːbənaɪˈzeɪʃn/",
+     "pos": "n",
+     "vi": "sự đô thị hóa",
+     "note": "Danh từ bao quát cho câu Overview bài Map"
+    }
+   ],
+   "model": [
+    "The two maps illustrate the major developments that took place in the coastal town of Harborview between 1995 and 2025.",
+    "Overall, Harborview underwent extensive urbanization over the 30-year period, transforming from a quiet fishing and farming settlement into a modernized residential and tourist centre. Almost every zone was upgraded with commercial, leisure, or housing infrastructure.",
+    "Significant changes occurred in the western, central, and southern zones. On the western coast, the traditional fishing village and small wooden harbour were redeveloped into a modern marina lined with restaurants. In the town centre, the main dirt road and farmers' market gave way to a paved boulevard flanked by a shopping mall and a car park. Meanwhile, the previously unspoiled southern beach was developed into a coastal resort featuring a dedicated seaside promenade.",
+    "Further inland to the east, the extensive farmland that existed in 1995 was completely cleared to make room for a new residential area and schools. In contrast to the dense construction elsewhere, the northern pine forest and green hills were preserved as natural space, though they were converted into a managed eco-park with walking trails."
+   ]
+  },
+  {
+   "id": "wb1-mixed-transport",
+   "type": "mixed",
+   "em": "🔀",
+   "title": "Phương tiện đi làm & Chi tiêu giao thông (Bar + Table)",
+   "prompt": "The bar chart shows the percentage of commuters using four modes of transport in one city, while the table compares the average monthly cost and journey time for each mode. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "chart": {
+    "kind": "mixed",
+    "title": "Tỉ lệ phương tiện đi làm (%) & Chi phí bình quân tháng ($)",
+    "bar": {
+     "labels": [
+      "Ô tô cá nhân",
+      "Tàu điện",
+      "Xe buýt",
+      "Xe đạp"
+     ],
+     "unit": "%",
+     "values": [
+      46,
+      28,
+      16,
+      10
+     ]
+    },
+    "table": {
+     "headers": [
+      "Phương tiện",
+      "Chi phí / tháng ($)",
+      "Thời gian TB (phút)"
+     ],
+     "rows": [
+      [
+       "Ô tô cá nhân",
+       "$380",
+       "42"
+      ],
+      [
+       "Tàu điện",
+       "$110",
+       "28"
+      ],
+      [
+       "Xe buýt",
+       "$65",
+       "48"
+      ],
+      [
+       "Xe đạp",
+       "$15",
+       "30"
+      ]
+     ]
+    }
+   },
+   "ideas": [
+    "Mở bài: Biểu đồ cột cho biết tỉ lệ % người đi làm theo 4 phương tiện tại một thành phố; bảng số liệu so sánh chi phí hàng tháng ($) và thời gian di chuyển trung bình (phút).",
+    "Tổng quan: Ô tô cá nhân phổ biến nhất dù đắt đỏ nhất và chậm hơn tàu điện lẫn xe đạp; tàu điện là lựa chọn nhanh nhất với chi phí vừa phải, còn xe đạp rẻ nhất nhưng ít người dùng nhất.",
+    "Thân bài 1 (Biểu đồ cột · Tỉ lệ sử dụng): Gần một nửa người đi làm chọn ô tô (46%), tiếp theo là tàu điện (28%), xe buýt (16%) và thấp nhất là xe đạp (10%).",
+    "Thân bài 2 (Bảng số liệu · Chi phí & Thời gian): Ô tô tốn $380/tháng (gấp hơn 3 lần tàu điện $110 và gấp 25 lần xe đạp $15) nhưng mất tới 42 phút; tàu điện nhanh nhất (28 phút), xe đạp chỉ mất 30 phút, còn xe buýt rẻ ($65) nhưng chậm nhất (48 phút)."
+   ],
+   "stepFrames": [
+    "The bar chart compares the proportion of commuters using ___ in a city, while the table provides data on ___ for each option.",
+    "Overall, ___ was by far the most popular mode of transport despite being ___ and slower than ___. Conversely, ___ offered the shortest commute at a moderate price, whereas ___ was the least utilized yet most economical.",
+    "Looking at commuter preferences, nearly half of all travellers relied on ___, at ___. ___ ranked second at ___, followed by ___ at ___, while only ___ opted for ___.",
+    "Regarding cost and speed, driving a car incurred the highest expense at ___ per month and took an average of ___. By contrast, ___ was the fastest at ___ for ___, whereas ___ cost just ___ but had the longest travel time of ___."
+   ],
+   "stepPhrases": [
+    [
+     "The bar chart compares",
+     "while the table provides data on",
+     "proportion of commuters",
+     "average monthly expenditure",
+     "typical journey duration"
+    ],
+    [
+     "by far the most popular",
+     "despite being the costliest option",
+     "offered the fastest commute",
+     "the least utilized",
+     "the most economical choice"
+    ],
+    [
+     "nearly half of all commuters",
+     "ranked second at 28%",
+     "followed by buses at 16%",
+     "only one in ten",
+     "opted for cycling"
+    ],
+    [
+     "incurred the highest expense",
+     "more than triple the cost of",
+     "clocked the fastest journey",
+     "the longest travel time",
+     "at a fraction of the price"
+    ]
+   ],
+   "patterns": [
+    {
+     "formula": "The bar chart compares [metric 1], while the table provides data on [metric 2] and [metric 3].",
+     "insert": "The bar chart compares ___, while the table provides data on ___ and ___.",
+     "example": "The bar chart compares the share of commuters using four transport modes, while the table provides data on their average monthly cost and journey time.",
+     "vi": "Biểu đồ cột so sánh tỉ lệ người đi làm dùng bốn phương tiện, trong khi bảng cung cấp dữ liệu về chi phí tháng và thời gian di chuyển trung bình."
+    },
+    {
+     "formula": "Overall, X was the most popular mode despite being [adj 1] and [adj 2] than Y.",
+     "insert": "Overall, ___ was the most popular mode despite being ___ and ___ than ___.",
+     "example": "Overall, private cars were the most popular mode despite being the costliest and slower than both trains and bicycles.",
+     "vi": "Nhìn chung, ô tô cá nhân là phương tiện phổ biến nhất dù đắt đỏ nhất và chậm hơn cả tàu điện lẫn xe đạp."
+    },
+    {
+     "formula": "X incurred the highest monthly expense at [cost], more than [multiplier] that of Y.",
+     "insert": "___ incurred the highest monthly expense at ___, more than ___ that of ___.",
+     "example": "Private cars incurred the highest monthly expense at $380, more than triple that of travelling by train ($110).",
+     "vi": "Ô tô cá nhân tốn chi phí hàng tháng cao nhất ở mức $380, gấp hơn ba lần so với đi tàu điện ($110)."
+    },
+    {
+     "formula": "Whereas A cost only [cost] per month, it recorded the longest journey time at [time].",
+     "insert": "Whereas ___ cost only ___ per month, it recorded the longest journey time at ___.",
+     "example": "Whereas taking the bus cost only $65 per month, it recorded the longest journey time at 48 minutes.",
+     "vi": "Trong khi đi xe buýt chỉ tốn $65 mỗi tháng, phương tiện này lại có thời gian di chuyển dài nhất ở mức 48 phút."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "commuter",
+     "ipa": "/kəˈmjuːtə(r)/",
+     "pos": "n",
+     "vi": "người đi làm hằng ngày",
+     "note": "Dùng linh hoạt thay cho people travelling to work"
+    },
+    {
+     "word": "incur",
+     "ipa": "/ɪnˈkɜː(r)/",
+     "pos": "v",
+     "vi": "chịu, tốn (chi phí)",
+     "note": "Collocation tự nhiên: incur an expense / cost"
+    },
+    {
+     "word": "economical",
+     "ipa": "/ˌiːkəˈnɒmɪkl/",
+     "pos": "adj",
+     "vi": "tiết kiệm, kinh tế",
+     "note": "Không nhầm với economic (thuộc kinh tế); economical = ít tốn tiền"
+    },
+    {
+     "word": "utilize",
+     "ipa": "/ˈjuːtəlaɪz/",
+     "pos": "v",
+     "vi": "sử dụng, tận dụng",
+     "note": "Bị động cho Overview: the least utilized mode"
+    },
+    {
+     "word": "moderate",
+     "ipa": "/ˈmɒdərət/",
+     "pos": "adj",
+     "vi": "vừa phải, trung bình",
+     "note": "Mô tả mức giá $110 của tàu điện: at a moderate price"
+    },
+    {
+     "word": "triple",
+     "ipa": "/ˈtrɪpl/",
+     "pos": "v/adj",
+     "vi": "gấp ba lần",
+     "note": "So sánh nhanh $380 với $110: more than triple"
+    },
+    {
+     "word": "opt for",
+     "ipa": "/ɒpt fɔː(r)/",
+     "pos": "v",
+     "vi": "lựa chọn",
+     "note": "Đồng nghĩa trang trọng của choose: opted for cycling"
+    }
+   ],
+   "model": [
+    "The bar chart compares the percentage of commuters using four modes of transport in a city, while the table provides data on the average monthly cost and journey time associated with each option.",
+    "Overall, private cars were by far the most popular way to commute, despite being the costliest option and slower than both trains and bicycles. Conversely, trains offered the fastest journey at a moderate price, whereas cycling was the least utilized yet most economical mode.",
+    "Looking at commuter preferences, nearly half of all city workers relied on private cars, accounting for 46%. Trains ranked second at 28%, while buses attracted a smaller share of 16%. Only one in ten commuters opted for cycling, making it the least common choice.",
+    "In terms of expenditure and travel speed, driving a car incurred the highest monthly expense at $380—more than triple the cost of commuting by train ($110)—and took an average of 42 minutes. By contrast, trains clocked the shortest journey time at 28 minutes, just ahead of bicycles at 30 minutes, which cost a minimal $15 per month. Although buses were relatively inexpensive at $65 monthly, they recorded the longest commute of 48 minutes."
+   ]
   }
  ],
  "task2": [
@@ -851,6 +1511,270 @@
     "One of the main causes of congestion is the rapid growth of urban populations. As more people move to cities for work and education, the number of vehicles on the roads increases. At the same time, rising incomes allow many families to buy their own cars or motorbikes. Another cause is the lack of good public transport. In many cities, buses are slow, crowded and unreliable, so people prefer to travel by private vehicle even for short journeys.",
     "There are several ways to reduce traffic congestion. The most effective solution is to invest in modern public transport, such as metro lines and rapid bus systems, and to keep ticket prices low so that more people choose to use them. Governments could also charge drivers a fee to enter busy areas during rush hour, which has successfully reduced traffic in cities like Singapore. In addition, companies could allow employees to work from home on some days or to start work at different times, spreading journeys more evenly throughout the day.",
     "In conclusion, traffic congestion is caused by growing populations and poor public transport. A combination of better transport systems, road charges and flexible working could make city streets much less crowded. No single measure will be enough on its own."
+   ]
+  },
+  {
+   "id": "wb2-twopart-remote",
+   "type": "twopart",
+   "em": "💻",
+   "title": "Làm việc từ xa: Vì sao tăng & Tích cực hay Tiêu cực?",
+   "prompt": "In many countries, more and more people are choosing to work from home instead of commuting to an office. Why is this happening, and is this a positive or negative development?",
+   "ideas": [
+    "Mở bài: Viết lại đề xu hướng làm việc tại nhà tăng nhanh. Trả lời thẳng cả hai vế: do công nghệ số & nhu cầu cân bằng cuộc sống; nhìn chung đây là xu hướng tích cực.",
+    "Thân bài 1 (Nguyên nhân): (1) Internet tốc độ cao, họp video và công cụ đám mây giúp làm việc từ xa mượt mà; (2) Người lao động tránh tắc đường tốn kém, còn doanh nghiệp tiết kiệm chi phí thuê văn phòng.",
+    "Thân bài 2 (Đánh giá tích cực > tiêu cực): Lợi ích lớn hơn hẳn: tăng năng suất khi không bị làm phiền, giảm khí thải giao thông, mở rộng cơ hội việc làm; dù có nhược điểm cô đơn hoặc mờ ranh giới công việc nhưng hoàn toàn kiểm soát được.",
+    "Kết bài: Tóm tắt nguyên nhân chính và khẳng định lại đây là bước phát triển tích cực nếu quản lý tốt."
+   ],
+   "stepFrames": [
+    "In recent years, working remotely has become increasingly widespread across many nations. This shift is primarily driven by ___, and overall, I consider it to be a ___ development.",
+    "There are two main reasons behind the growing popularity of home-based work. First and foremost, ___. In addition, ___.",
+    "In my view, the benefits of this trend far outweigh its drawbacks. On a practical level, ___. Admittedly, some remote workers may experience ___, yet these issues can be mitigated through ___.",
+    "In conclusion, remote work has surged due to ___ and ___. Provided that healthy boundaries are maintained, I firmly believe it represents a ___ shift for both employees and society."
+   ],
+   "stepPhrases": [
+    [
+     "working remotely has become",
+     "primarily driven by",
+     "This essay will examine",
+     "on balance, I view this as",
+     "a largely positive development"
+    ],
+    [
+     "First and foremost,",
+     "advances in digital infrastructure",
+     "seamless online collaboration",
+     "eliminate exhausting commutes",
+     "reduce office overhead costs"
+    ],
+    [
+     "far outweigh its drawbacks",
+     "boosts individual productivity",
+     "curbing carbon emissions",
+     "Admittedly, prolonged isolation",
+     "can be effectively mitigated by"
+    ],
+    [
+     "In conclusion,",
+     "the rise of remote working",
+     "flexible working arrangements",
+     "healthy work-life boundaries",
+     "a beneficial long-term shift"
+    ]
+   ],
+   "patterns": [
+    {
+     "formula": "This shift is primarily driven by X and Y, and on balance, I consider it a positive/negative development.",
+     "insert": "This shift is primarily driven by ___ and ___, and overall, I consider it a ___ development.",
+     "example": "This shift is primarily driven by digital connectivity and the desire for flexibility, and overall, I consider it a largely positive development.",
+     "vi": "Sự chuyển dịch này chủ yếu được thúc đẩy bởi kết nối số và nhu cầu linh hoạt, và nhìn chung tôi xem đây là một xu hướng tích cực."
+    },
+    {
+     "formula": "First and foremost, [cause 1] has made it possible for [group] to [verb].",
+     "insert": "First and foremost, ___ has made it possible for ___ to ___.",
+     "example": "First and foremost, rapid progress in cloud computing and video conferencing has made it possible for employees to collaborate seamlessly from home.",
+     "vi": "Trước hết, tiến bộ nhanh chóng của điện toán đám mây và họp trực tuyến đã giúp nhân viên phối hợp mượt mà ngay tại nhà."
+    },
+    {
+     "formula": "Admittedly, [minor drawback], yet this issue can be mitigated by [solution].",
+     "insert": "Admittedly, ___, yet this issue can be effectively mitigated by ___.",
+     "example": "Admittedly, remote staff may face social isolation, yet this issue can be effectively mitigated by scheduling regular hybrid meetings.",
+     "vi": "Phải thừa nhận rằng nhân viên từ xa có thể đối mặt với sự cô lập xã hội, nhưng vấn đề này có thể được giảm nhẹ bằng các buổi họp kết hợp định kỳ."
+    },
+    {
+     "formula": "Provided that [condition], I believe [trend] brings lasting advantages to both A and B.",
+     "insert": "Provided that ___, I believe ___ brings lasting advantages to both ___ and ___.",
+     "example": "Provided that clear boundaries are kept, I believe remote work brings lasting advantages to both workers and the environment.",
+     "vi": "Miễn là duy trì được ranh giới rõ ràng, tôi tin làm việc từ xa mang lại lợi ích lâu dài cho cả người lao động lẫn môi trường."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "telecommuting",
+     "ipa": "/ˌtelikəˈmjuːtɪŋ/",
+     "pos": "n",
+     "vi": "làm việc từ xa qua mạng",
+     "note": "Từ đồng nghĩa học thuật cao của working from home"
+    },
+    {
+     "word": "overhead costs",
+     "ipa": "/ˈəʊvəhed kɒsts/",
+     "pos": "n",
+     "vi": "chi phí vận hành cố định (thuê mặt bằng, điện nước)",
+     "note": "Dùng khi nói doanh nghiệp tiết kiệm chi phí văn phòng"
+    },
+    {
+     "word": "seamless",
+     "ipa": "/ˈsiːmləs/",
+     "pos": "adj",
+     "vi": "liền mạch, trôi chảy không gián đoạn",
+     "note": "Collocation hay: seamless collaboration"
+    },
+    {
+     "word": "work-life balance",
+     "ipa": "/ˌwɜːk laɪf ˈbæləns/",
+     "pos": "n",
+     "vi": "sự cân bằng giữa công việc và cuộc sống",
+     "note": "Cụm cốt lõi cho chủ đề lao động hiện đại"
+    },
+    {
+     "word": "mitigate",
+     "ipa": "/ˈmɪtɪɡeɪt/",
+     "pos": "v",
+     "vi": "giảm nhẹ, làm dịu bớt",
+     "note": "Dùng khi nhượng bộ rồi hóa giải nhược điểm: mitigate the risk of..."
+    },
+    {
+     "word": "isolation",
+     "ipa": "/ˌaɪsəˈleɪʃn/",
+     "pos": "n",
+     "vi": "sự cô lập, tách biệt",
+     "note": "social isolation: nhược điểm phổ biến của làm việc tại nhà"
+    },
+    {
+     "word": "blur",
+     "ipa": "/blɜː(r)/",
+     "pos": "v",
+     "vi": "làm mờ ranh giới",
+     "note": "Cụm hay: blur the boundary between work and personal life"
+    }
+   ],
+   "model": [
+    "In recent years, working from home has evolved from a rare workplace perk into a mainstream practice across many countries. This shift is primarily driven by technological progress and changing priorities among both employers and staff, and overall, I consider it to be a largely positive development.",
+    "There are two compelling reasons why remote work has grown so rapidly. First and foremost, rapid advances in high-speed internet, cloud software, and video conferencing have made it possible for teams to collaborate seamlessly without sharing a physical office. For instance, employees can now co-edit documents and hold face-to-face meetings across continents in real time. In addition, both workers and employers gain strong financial and lifestyle incentives: staff avoid exhausting, expensive daily commutes and enjoy greater work-life balance, while companies can significantly cut office overhead costs such as rent, electricity, and maintenance.",
+    "In my view, the advantages of this trend far outweigh its drawbacks. At the individual level, many professionals report higher concentration and productivity at home because they face fewer noisy office interruptions and can tailor their working hours to peak focus periods. On a broader scale, fewer commuters on the road help ease urban traffic congestion and reduce carbon emissions, while remote hiring allows talented people living in rural areas or caring for young children to access high-skilled jobs. Admittedly, working alone can create feelings of social isolation and blur the boundary between work and personal time; however, these drawbacks can be effectively mitigated through hybrid schedules, regular team check-ins, and clear working-hour policies.",
+    "In conclusion, home-based work has risen due to reliable digital tools and mutual economic benefits. Provided that employees and companies maintain healthy boundaries, this flexible model represents a highly beneficial shift for modern society."
+   ]
+  },
+  {
+   "id": "wb2-twopart-stress",
+   "type": "twopart",
+   "em": "🧠",
+   "title": "Áp lực cuộc sống đô thị: Nguyên nhân & Cách cân bằng?",
+   "prompt": "People living in large cities today often experience higher levels of stress than in the past. What are the main causes of this trend, and how can individuals and governments help people achieve a healthier balance?",
+   "ideas": [
+    "Mở bài: Viết lại đề mức độ căng thẳng ở đô thị lớn ngày càng cao. Trả lời thẳng hai câu hỏi: nguyên nhân do chi phí sống đắt đỏ, nhịp sống gấp và quá tải hạ tầng; giải pháp cần kết hợp tự điều chỉnh cá nhân và chính sách đô thị/lao động.",
+    "Thân bài 1 (Nguyên nhân): (1) Giá nhà và sinh hoạt leo thang tạo áp lực tài chính khiến người dân phải làm việc quá giờ; (2) Kẹt xe, ô nhiễm tiếng ồn và văn hóa kết nối 24/7 làm não bộ không được nghỉ ngơi.",
+    "Thân bài 2 (Giải pháp · Cá nhân & Chính phủ): Cá nhân chủ động đặt giới hạn thiết bị số, duy trì thể dục và ngủ đủ; Chính phủ mở rộng công viên xanh, nâng cấp giao thông công cộng và bảo vệ giới hạn giờ làm.",
+    "Kết bài: Nhấn mạnh căng thẳng đô thị bắt nguồn từ áp lực kinh tế và môi trường sống, đòi hỏi nỗ lực chung từ cả công dân lẫn nhà chức trách."
+   ],
+   "stepFrames": [
+    "Urban residents in major cities are facing unprecedented levels of stress compared with previous generations. This trend stems largely from ___, and addressing it requires coordinated action from ___.",
+    "Several factors explain why modern city life has become so pressurized. Chief among these is ___. Furthermore, ___.",
+    "Achieving a healthier balance depends on both personal habits and public policy. On an individual level, ___. At the same time, governments should ___.",
+    "In conclusion, rising urban stress is driven by ___ and ___. Only through a combination of ___ and ___ can city dwellers enjoy a calmer, more sustainable lifestyle."
+   ],
+   "stepPhrases": [
+    [
+     "unprecedented levels of stress",
+     "stems largely from",
+     "fast-paced urban environments",
+     "coordinated action from",
+     "achieve a healthier balance"
+    ],
+    [
+     "Chief among these is",
+     "escalating living and housing costs",
+     "relentless financial pressure",
+     "sensory overload from noise and traffic",
+     "always-on digital culture"
+    ],
+    [
+     "On an individual level,",
+     "set firm digital boundaries",
+     "prioritize physical exercise",
+     "invest in accessible green spaces",
+     "strengthen labour regulations"
+    ],
+    [
+     "In conclusion,",
+     "rising urban anxiety",
+     "joint responsibility",
+     "supportive public infrastructure",
+     "a more sustainable lifestyle"
+    ]
+   ],
+   "patterns": [
+    {
+     "formula": "This trend stems largely from X, and addressing it requires coordinated action from both A and B.",
+     "insert": "This trend stems largely from ___, and addressing it requires coordinated action from both ___ and ___.",
+     "example": "This trend stems largely from economic strain and overcrowded environments, and addressing it requires coordinated action from both citizens and governments.",
+     "vi": "Xu hướng này chủ yếu bắt nguồn từ áp lực kinh tế và môi trường quá tải, và việc giải quyết đòi hỏi hành động phối hợp từ cả người dân lẫn chính phủ."
+    },
+    {
+     "formula": "Chief among these causes is [noun phrase], which forces [group] to [verb].",
+     "insert": "Chief among these causes is ___, which forces ___ to ___.",
+     "example": "Chief among these causes is the escalating cost of urban housing, which forces many residents to work excessively long hours.",
+     "vi": "Nguyên nhân hàng đầu là chi phí nhà ở đô thị leo thang, buộc nhiều cư dân phải làm việc quá nhiều giờ."
+    },
+    {
+     "formula": "On an individual level, city dwellers can [action 1] while [action 2].",
+     "insert": "On an individual level, city dwellers can ___ while ___.",
+     "example": "On an individual level, city dwellers can establish strict screen-free hours in the evening while prioritizing regular outdoor exercise.",
+     "vi": "Ở cấp độ cá nhân, cư dân đô thị có thể thiết lập khung giờ không màn hình vào buổi tối đồng thời ưu tiên tập thể dục ngoài trời đều đặn."
+    },
+    {
+     "formula": "Only through a combination of X and Y can [group] achieve [outcome].",
+     "insert": "Only through a combination of ___ and ___ can ___ achieve ___.",
+     "example": "Only through a combination of mindful personal routines and thoughtful urban planning can residents achieve genuine mental well-being.",
+     "vi": "Chỉ thông qua sự kết hợp giữa thói quen cá nhân lành mạnh và quy hoạch đô thị chu đáo, cư dân mới đạt được sức khỏe tinh thần bền vững."
+    }
+   ],
+   "vocab": [
+    {
+     "word": "unprecedented",
+     "ipa": "/ʌnˈpresɪdentɪd/",
+     "pos": "adj",
+     "vi": "chưa từng có tiền lệ",
+     "note": "Rất hiệu quả khi so sánh với quá khứ: unprecedented levels of stress"
+    },
+    {
+     "word": "escalating",
+     "ipa": "/ˈeskəleɪtɪŋ/",
+     "pos": "adj",
+     "vi": "leo thang, tăng nhanh",
+     "note": "Dùng cho giá cả/chi phí: escalating housing costs"
+    },
+    {
+     "word": "sensory overload",
+     "ipa": "/ˈsensəri ˈəʊvələʊd/",
+     "pos": "n",
+     "vi": "tình trạng quá tải giác quan (tiếng ồn, ánh sáng, đám đông)",
+     "note": "Thuật ngữ tâm lý-đô thị đắt giá cho bài Stress"
+    },
+    {
+     "word": "city dweller",
+     "ipa": "/ˈsɪti ˈdwelə(r)/",
+     "pos": "n",
+     "vi": "cư dân thành phố",
+     "note": "Đồng nghĩa học thuật của urban resident"
+    },
+    {
+     "word": "burnout",
+     "ipa": "/ˈbɜːnaʊt/",
+     "pos": "n",
+     "vi": "tình trạng kiệt sức tinh thần và thể chất",
+     "note": "Liên kết trực tiếp giữa làm việc quá sức và stress"
+    },
+    {
+     "word": "green space",
+     "ipa": "/ɡriːn speɪs/",
+     "pos": "n",
+     "vi": "không gian xanh (công viên, vườn hoa)",
+     "note": "accessible green spaces: giải pháp quy hoạch đô thị phổ biến"
+    },
+    {
+     "word": "sustainable",
+     "ipa": "/səˈsteɪnəbl/",
+     "pos": "adj",
+     "vi": "bền vững, duy trì lâu dài",
+     "note": "Dùng cho lối sống cân bằng: a sustainable work-life rhythm"
+    }
+   ],
+   "model": [
+    "Urban residents in major cities today are experiencing unprecedented levels of stress compared with previous generations. This troubling trend stems largely from intense financial pressure and overstimulating surroundings, and achieving a healthier balance requires coordinated action from both individuals and governments.",
+    "Several intertwined factors explain why modern city life has become so pressurized. Chief among these is the escalating cost of housing, childcare, and everyday necessities, which forces many residents to work excessively long hours or hold multiple jobs simply to stay afloat. Furthermore, daily exposure to severe traffic congestion, constant noise pollution, and overcrowded public transport creates persistent sensory overload. Compounded by an always-on digital work culture that expects employees to answer messages late into the evening, city dwellers rarely obtain adequate mental recovery, leading to widespread anxiety, sleep deprivation, and chronic burnout.",
+    "Restoring a sustainable balance depends on both personal habits and supportive public policy. On an individual level, workers can protect their mental health by setting firm digital boundaries—such as switching off work notifications after dinner—and dedicating regular time to physical exercise, mindfulness, or offline hobbies with family and friends. At the same time, governments play a vital role in shaping calmer, more liveable cities. Authorities should invest in reliable, affordable public transport to cut exhausting commute times, expand accessible green spaces such as neighbourhood parks and riverside walkways, and enforce fair labour regulations that discourage excessive overtime and protect employees' right to disconnect.",
+    "In conclusion, heightened urban stress is primarily caused by rising living expenses, congested environments, and relentless work demands. Only through a combination of mindful personal routines and thoughtful urban and workplace policies can modern city residents enjoy healthier, more balanced lives."
    ]
   }
  ]

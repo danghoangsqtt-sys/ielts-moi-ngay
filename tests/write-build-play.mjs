@@ -60,10 +60,10 @@ try {
     return until(`document.querySelectorAll('[data-wb]').length >= 14`); };
 
   await load();
-  // 1. Tab "Từng bước": 8 đề Task 1 (gồm 2 đề DOCX v3.23.0) + 8 đề Task 2 chia 4 dạng
+  // 1. Tab "Từng bước": 12 đề Task 1 (đủ 7 dạng) + 10 đề Task 2 (đủ 5 dạng) + Tab Cẩm nang 12 dạng
   await openWrite();
-  const ls = await c.eval(`({ on: document.querySelector('[data-wt].on')?.dataset.wt, t1: document.querySelectorAll('[data-task="task1"]').length, t2: document.querySelectorAll('[data-task="task2"]').length, secs: [...document.querySelectorAll('.section')].length })`);
-  check(ls.on === 'build' && ls.t1 === 8 && ls.t2 === 8 && ls.secs === 5, 'Tab Từng bước: 8 đề Task 1, 8 đề Task 2 (4 dạng)', JSON.stringify(ls));
+  const ls = await c.eval(`({ on: document.querySelector('[data-wt].on')?.dataset.wt, t1: document.querySelectorAll('[data-task="task1"]').length, t2: document.querySelectorAll('[data-task="task2"]').length, secs: [...document.querySelectorAll('.section')].length, modes: document.querySelectorAll('[data-wb-mode]').length })`);
+  check(ls.on === 'build' && ls.t1 === 12 && ls.t2 === 10 && ls.secs === 6 && ls.modes === 2, 'Tab Từng bước: 12 đề Task 1 (7 dạng), 10 đề Task 2 (5 dạng) + Cẩm nang', JSON.stringify(ls));
   await shot('danh-sach');
 
   // 2. Mở đề biểu đồ: có biểu đồ, bước 1, nút Tiếp và Đoạn mẫu đang khoá

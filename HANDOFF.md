@@ -1,5 +1,12 @@
 # IELTS Mỗi Ngày · Bàn giao giữa các AI
 
+## Phiên 24/12/2026 — Đợt 4 (`v3.29.0` · `ielts-v204` · đã đẩy `main` & `codex/ielts-team`)
+
+- **Mục tiêu:** Lột xác toàn diện phần `🧱 Viết từng bước` (vốn sơ sài và thiếu 5 dạng bài) thành hệ thống Cẩm nang Tổng hợp 12 Dạng bài (7 Task 1 + 5 Task 2) kèm Bài mẫu 7.0+ có phân tích, Chủ đề, Từ vựng gắn Từ loại + Lưu SRS, Cách áp dụng Từ nối + Dấu câu, Cách thành lập câu, Cách viết từng phần từng câu và mở rộng kho thực hành từ 16 → 22 đề đủ 12 dạng.
+- **Tệp tạo mới / sửa:** `data/writing/formats-t1.json`, `data/writing/formats-t2.json`, `data/writing/build.json` (+6 đề mới: Pie, Process, Map, Mixed, Two-Part ×2), `js/chart.js` (vẽ Pie/Process/Map/Mixed), `js/write-build.js`, `styles.css`, `sw.js` (`ielts-v204`), `package.json`/`js/balance.js` (`3.29.0`), `tests/write-formats.mjs`, `tests/write-build-play.mjs`, `CHANGELOG.md`, `HANDOFF.md`, `.viepilot/{TRACKER.md,HANDOFF.json}`.
+- **Đội AI thực chạy:** Antigravity (`Gemini Neon High` — Tech Lead + `chart.js` + `write-build.js` + tích hợp), Antigravity Subagents (`Flash` × 3 — song song biên soạn `formats-t1.json`, `formats-t2.json`, và mở rộng `build.json`), **Claude Code (`Sonnet`, chế độ `plan`)** kiểm toán độc lập (`APPROVED`). **Codex CLI** không gọi (giữ nguyên `17%` quota).
+- **Bước kế tiếp:** Kiểm tra triển khai Vercel tự động từ `main` (`v3.29.0` / `ielts-v204`). Tồn đọng tùy chọn sau này: `Phase 41E`, `25B`, `25C`, `26C`.
+
 ## Phiên 24/12/2026 — Đợt 3 (`v3.28.0` · `ielts-v203` · đã đẩy `main` & `codex/ielts-team`)
 
 - **Mục tiêu:** Giải quyết dứt điểm điểm yếu lớn nhất của người học ở **Writing Task 1 & Task 2** (Band 4.5–5.5 → 7.0+): xây dựng Bộ Soi & Chữa lỗi từng câu (Chính tả · Từ loại · Ngữ pháp · Cấu trúc · Nâng Band 5→7.0+), Sổ lỗi Viết cá nhân, Xưởng Lập ý (7 dạng Task 1 + 12 chủ đề Task 2 & Máy PEEL), 24 bài Dịch tư duy Việt→Anh + 16 bài Nâng Band 5→7.0+, và Phòng thi bấm giờ 20p/40p trong 1 Trung tâm Viết 7.0+ thống nhất.

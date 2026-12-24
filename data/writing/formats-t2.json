@@ -1,0 +1,1536 @@
+{
+  "schemaVersion": 1,
+  "task": "task2",
+  "formats": [
+    {
+      "id": "opinion",
+      "practiceId": "wb2-cars",
+      "em": "⚖️",
+      "title": "Đồng ý / Không đồng ý (Opinion — Agree or Disagree)",
+      "en": "Opinion · Agree or Disagree",
+      "signals": "Cuối đề hỏi trực tiếp quan điểm cá nhân: 'To what extent do you agree or disagree?', 'Do you agree or disagree?', hoặc 'What is your opinion?'. Có thể chọn đồng ý hoàn toàn, phản đối hoàn toàn hoặc đồng ý một phần có điều kiện.",
+      "hotTopics": [
+        "Cấm xe cá nhân ở trung tâm thành phố (Urban Transport & Private Cars)",
+        "Đồng phục học sinh bắt buộc (Compulsory School Uniforms)",
+        "Miễn học phí đại học từ ngân sách công (Free University Education)",
+        "Đánh thuế cao lên đồ ăn nhanh và nước ngọt (Sugar Tax & Public Health)",
+        "Thay thế sách giấy bằng thiết bị số trong lớp học (Digital Textbooks)",
+        "Ưu tiên ngân sách cho nghệ thuật hay dịch vụ công thiết yếu (Public Funding)"
+      ],
+      "structure": [
+        {
+          "part": "1. Mở bài (Introduction)",
+          "words": "40–45 từ (2 câu)",
+          "mission": "Paraphrase quan điểm trong đề bài bằng từ vựng/cấu trúc mới, sau đó nêu rõ Thesis Statement (đứng về phía nào và 2 lý do cốt lõi)."
+        },
+        {
+          "part": "2. Thân bài 1 (Body 1)",
+          "words": "95–105 từ (4–5 câu)",
+          "mission": "Triển khai luận điểm chính đầu tiên bảo vệ lập trường theo đủ 4 bước PEEL: nêu ý -> giải thích cơ chế -> ví dụ thực tế -> chốt tác động."
+        },
+        {
+          "part": "3. Thân bài 2 (Body 2)",
+          "words": "95–105 từ (4–5 câu)",
+          "mission": "Triển khai luận điểm thứ hai (hoặc nhượng bộ phản biện nếu chọn lập trường cân bằng/đồng ý một phần) theo chuẩn PEEL để bài sâu và chặt."
+        },
+        {
+          "part": "4. Kết bài (Conclusion)",
+          "words": "35–40 từ (2 câu)",
+          "mission": "Khẳng định lại lập trường bằng ngôn từ khác và tóm tắt hai trụ cột ý đã chứng minh; tuyệt đối không thêm luận điểm mới."
+        }
+      ],
+      "stepGuides": [
+        {
+          "stepName": "Mở bài",
+          "howTo": [
+            "Câu 1: Paraphrase lại chủ đề và ý kiến gây tranh cãi trong đề (tránh mở đầu sáo rỗng kiểu 'Nowadays, everything is changing').",
+            "Câu 2: Đưa Thesis Statement trả lời thẳng câu hỏi 'To what extent...?' và hé lộ ngắn gọn lý do; nếu đồng ý một phần thì nêu rõ điều kiện hoặc giới hạn ngay tại đây."
+          ],
+          "avoid": "Tránh chép nguyên văn cụm từ trong đề, tránh viết 'This essay will discuss both sides' khi đề chỉ hỏi quan điểm cá nhân, và tránh úp mở không chốt lập trường.",
+          "linkers": [
+            {
+              "phrase": "It is often argued that",
+              "use": "Mở câu paraphrase dẫn quan điểm phổ biến trong đề",
+              "punct": "Theo sau là mệnh đề S + V, không dùng dấu phẩy sau that."
+            },
+            {
+              "phrase": "I largely agree that",
+              "use": "Khẳng định lập trường đồng ý phần lớn một cách học thuật",
+              "punct": "Nối với lý do bằng because hoặc whereas nếu có vế đối chiếu."
+            },
+            {
+              "phrase": "While ..., I believe that",
+              "use": "Tạo câu Thesis nhượng bộ Band 7.0+ (cân bằng nhưng rõ bên nghiêng về)",
+              "punct": "Bắt buộc có dấu phẩy giữa mệnh đề While và mệnh đề chính I believe that."
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 1",
+          "howTo": [
+            "Câu 1 [Point]: Câu chủ đề nêu thẳng lợi ích/lý do đầu tiên gắn với lập trường của bạn.",
+            "Câu 2 [Explain]: Giải thích tại sao cơ chế đó lại xảy ra và tác động tích cực hoặc tiêu cực đến ai/cái gì.",
+            "Câu 3 [Example]: Ví dụ cụ thể về một thành phố, nhóm đối tượng hoặc tình huống đời thực chứng minh cho lý giải vừa nêu.",
+            "Câu 4 [Link/Impact]: Hệ quả & chốt luận điểm, nối ngược lại khẳng định giá trị với câu hỏi đề bài."
+          ],
+          "avoid": "Không nhồi 3–4 ý rời rạc vào cùng một đoạn (liệt kê nông) khiến không ý nào được giải thích đến nơi đến chốn; tránh ví dụ bịa số liệu thống kê giả.",
+          "linkers": [
+            {
+              "phrase": "The primary argument in favour of ... is that",
+              "use": "Mở câu Point rõ ràng, trang trọng cho Body 1",
+              "punct": "Không đặt dấu phẩy sau that; theo sau là mệnh đề hoàn chỉnh."
+            },
+            {
+              "phrase": "This is largely because",
+              "use": "Mở câu Explain để đào sâu nguyên nhân thay vì lặp lại câu chủ đề",
+              "punct": "Đứng đầu câu mới, không dùng dấu phẩy sau because."
+            },
+            {
+              "phrase": "For instance,",
+              "use": "Mở câu Example minh họa cụ thể cho luận điểm vừa giải thích",
+              "punct": "Đứng đầu câu và bắt buộc có dấu phẩy ngay sau instance."
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 2",
+          "howTo": [
+            "Câu 1 [Point]: Câu chủ đề mở luận điểm thứ hai hoặc nêu điểm bất hợp lý nếu áp dụng cực đoan.",
+            "Câu 2 [Explain]: Giải thích tại sao thực tế vận hành lại đòi hỏi góc nhìn hoặc ngoại lệ này.",
+            "Câu 3 [Example]: Ví dụ cụ thể minh họa trường hợp thực tiễn chứng minh lập luận không bị phiến diện.",
+            "Câu 4 [Link/Impact]: Hệ quả & chốt luận điểm bằng đề xuất hoặc kết nối trực tiếp về Thesis."
+          ],
+          "avoid": "Không tự mâu thuẫn với Mở bài: nếu Mở bài nói 'partly agree', Body 2 phải giải thích phần còn lại để tạo thế cân bằng hợp lý chứ không bác bỏ sạch Body 1.",
+          "linkers": [
+            {
+              "phrase": "However,",
+              "use": "Chuyển hướng sang luận điểm phản biện hoặc mặt giới hạn ở Body 2",
+              "punct": "Đứng đầu câu có dấu phẩy sau However; nếu nối 2 vế cùng câu phải dùng '; however,'."
+            },
+            {
+              "phrase": "In particular,",
+              "use": "Nhấn mạnh nhóm đối tượng hoặc khía cạnh cụ thể trong câu Explain",
+              "punct": "Đặt dấu phẩy ngay sau In particular khi đứng đầu câu."
+            },
+            {
+              "phrase": "Therefore,",
+              "use": "Chốt câu Link/Impact suy ra kết luận hợp lý của đoạn",
+              "punct": "Đầu câu có dấu phẩy sau Therefore; tránh nối hai mệnh đề chỉ bằng dấu phẩy."
+            }
+          ]
+        },
+        {
+          "stepName": "Kết bài",
+          "howTo": [
+            "Câu 1: Tóm gọn lại stance bằng cấu trúc nhượng bộ hoặc mệnh đề tóm tắt (paraphrase lại Thesis, không copy y nguyên).",
+            "Câu 2: Nhấn mạnh hệ quả thực tiễn hoặc điều kiện để chính sách khả thi."
+          ],
+          "avoid": "Tuyệt đối không đưa thêm ví dụ mới, ý mới hoặc đổi quan điểm vào phút chót; tránh cụm lỗi thời 'In a nutshell' hay 'Every coin has two sides'.",
+          "linkers": [
+            {
+              "phrase": "In conclusion,",
+              "use": "Mở đầu đoạn kết bài chuẩn mực, rõ ràng nhất cho IELTS Task 2",
+              "punct": "Luôn có dấu phẩy sau conclusion."
+            },
+            {
+              "phrase": "Although + S + V,",
+              "use": "Tóm tắt vế nhượng bộ trước khi chốt quan điểm chính",
+              "punct": "Có dấu phẩy ngăn cách giữa mệnh đề Although và mệnh đề chính; không dùng 'but' phía sau."
+            },
+            {
+              "phrase": "Rather than + N/V-ing,",
+              "use": "So sánh giải pháp ưu tiên hơn giải pháp cực đoan",
+              "punct": "Có dấu phẩy sau cụm Rather than khi đặt ở đầu mệnh đề."
+            }
+          ]
+        }
+      ],
+      "sentenceBlueprints": [
+        {
+          "name": "Thesis Statement (Lập trường cân bằng có trọng tâm)",
+          "formula": "While [quan điểm/chính sách X] offers [lợi ích cốt lõi], I believe that [lập trường cụ thể/giới hạn] is far more practical.",
+          "insert": "restricting private vehicles in city centres | undeniable environmental benefits | a targeted approach with sensible exemptions",
+          "example": "While restricting private vehicles in city centres offers undeniable environmental benefits, I believe that a targeted approach with sensible exemptions is far more practical.",
+          "vi": "Dù việc hạn chế xe cá nhân ở trung tâm thành phố mang lại lợi ích môi trường rõ rệt, tôi tin rằng cách tiếp cận có trọng tâm kèm ngoại lệ hợp lý thực tế hơn nhiều."
+        },
+        {
+          "name": "PEEL Topic Sentence (Câu chủ đề trực diện)",
+          "formula": "One compelling reason to support [chủ thể/chính sách] is that it directly [động từ tác động] [đối tượng/vấn đề].",
+          "insert": "curbing downtown car access | alleviates | chronic traffic congestion and air pollution",
+          "example": "One compelling reason to support curbing downtown car access is that it directly alleviates chronic traffic congestion and air pollution.",
+          "vi": "Một lý do thuyết phục để ủng hộ việc hạn chế ô tô vào trung tâm là nó trực tiếp giảm thiểu ùn tắc giao thông kinh niên và ô nhiễm không khí."
+        },
+        {
+          "name": "Concession (Nhượng bộ bảo vệ góc nhìn)",
+          "formula": "Although [mặt tích cực/lý lẽ phía kia] is valid, [hệ quả thực tế] can still arise if [điều kiện cực đoan].",
+          "insert": "the push for pedestrian-only zones | severe accessibility barriers | essential vehicles are completely excluded",
+          "example": "Although the push for pedestrian-only zones is valid, severe accessibility barriers can still arise if essential vehicles are completely excluded.",
+          "vi": "Mặc dù xu hướng tạo phố đi bộ là hợp lý, các rào cản tiếp cận nghiêm trọng vẫn có thể phát sinh nếu xe thiết yếu bị loại bỏ hoàn toàn."
+        },
+        {
+          "name": "Cause–Effect (Mệnh đề quan hệ nối hệ quả)",
+          "formula": "[Hành động/Nguyên nhân], which consequently leads to [hệ quả trung gian] and [tác động dài hạn].",
+          "insert": "Fewer combustion vehicles enter central streets | lower emissions | improved respiratory health among residents",
+          "example": "Fewer combustion vehicles enter central streets, which consequently leads to lower emissions and improved respiratory health among residents.",
+          "vi": "Ít xe động cơ đốt trong đi vào các tuyến phố trung tâm hơn, điều này kéo theo lượng khí thải giảm và sức khỏe hô hấp của cư dân được cải thiện."
+        },
+        {
+          "name": "Nominalisation & Hedging (Danh từ hóa & Diễn đạt chừng mực)",
+          "formula": "A complete prohibition on [danh từ] is likely to place undue strain on [nhóm chịu ảnh hưởng] who tend to rely on [phương tiện/nguồn lực].",
+          "insert": "private car entry | elderly and disabled commuters | door-to-door transport",
+          "example": "A complete prohibition on private car entry is likely to place undue strain on elderly and disabled commuters who tend to rely on door-to-door transport.",
+          "vi": "Lệnh cấm hoàn toàn xe cá nhân nhiều khả năng sẽ gây áp lực không đáng có lên người cao tuổi và người khuyết tật vốn thường phụ thuộc vào việc đi lại tận cửa."
+        }
+      ],
+      "linkerGuide": [
+        {
+          "group": "Mở luận điểm",
+          "phrases": ["First and foremost,", "The primary reason for this is that", "Another crucial consideration is that"],
+          "punct": "Trạng từ nối đầu câu (First and foremost,) bắt buộc có dấu phẩy; cấu trúc mệnh đề (...is that) nối thẳng S + V, không thêm dấu phẩy.",
+          "example": "First and foremost, limiting private cars reduces daily bottlenecks along narrow urban corridors."
+        },
+        {
+          "group": "Giải thích nguyên nhân",
+          "phrases": ["This stems from the fact that", "Since + S + V,", "Owing to + N/V-ing,"],
+          "punct": "Since/Because đặt đầu câu phải có dấu phẩy giữa hai mệnh đề; không dùng cả Since và so trong cùng một câu.",
+          "example": "Since public buses often operate slowly without dedicated lanes, commuters remain reluctant to abandon their vehicles."
+        },
+        {
+          "group": "Đưa ví dụ cụ thể",
+          "phrases": ["For instance,", "For example,", "A clear illustration of this is"],
+          "punct": "For instance / For example khi mở đầu câu phải theo sau bằng dấu phẩy và một câu hoàn chỉnh (tránh viết 'For example, London and Paris.' bị lỗi câu cụt).",
+          "example": "For instance, cities that pedestrianised historic districts saw both cleaner air and higher foot traffic for local cafés."
+        },
+        {
+          "group": "Đối lập & Nhượng bộ",
+          "phrases": ["However,", "Nevertheless,", "Although + S + V,", "Whereas + S + V,"],
+          "punct": "Cấm viết '..., however, ...' (lỗi comma splice)! Phải chấm hết câu rồi viết 'However, ...' hoặc dùng '; however, ...'. Với Although, tuyệt đối không viết thêm 'but'.",
+          "example": "Reducing car numbers brings clear health gains; however, an absolute ban would disrupt vital commercial deliveries."
+        },
+        {
+          "group": "Hệ quả & Kết luận",
+          "phrases": ["Consequently,", "Therefore,", "In conclusion,", ", thereby + V-ing"],
+          "punct": "Consequently / Therefore / In conclusion đứng đầu câu cần dấu phẩy ngay sau; ', thereby + V-ing' đứng sau dấu phẩy cuối mệnh đề để rút gọn hệ quả.",
+          "example": "Governments can impose congestion fees instead, thereby curbing peak-hour traffic without penalising emergency services."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "congestion",
+          "ipa": "/kənˈdʒes.tʃən/",
+          "pos": "N",
+          "vi": "sự ùn tắc (giao thông)",
+          "colloc": "traffic congestion; alleviate congestion; ease congestion",
+          "note": "Danh từ không đếm được — không viết 'congestions' hay 'a congestion'."
+        },
+        {
+          "word": "pedestrianise",
+          "ipa": "/pəˈdes.tri.ə.naɪz/",
+          "pos": "V",
+          "vi": "chuyển thành phố đi bộ",
+          "colloc": "pedestrianise central streets; pedestrianised zones",
+          "note": "Động từ rất đắt giá cho chủ đề đô thị; viết theo Anh-Anh (-ise) hoặc Anh-Mỹ (-ize) nhất quán toàn bài."
+        },
+        {
+          "word": "prohibit",
+          "ipa": "/prəˈhɪb.ɪt/",
+          "pos": "V",
+          "vi": "nghiêm cấm (bằng luật/quy định)",
+          "colloc": "prohibit private cars from entering; strictly prohibited",
+          "note": "Cấu trúc chuẩn: prohibit + sb/sth + from + V-ing (thay cho 'ban' bị lặp từ đề)."
+        },
+        {
+          "word": "exemption",
+          "ipa": "/ɪɡˈzemp.ʃən/",
+          "pos": "N",
+          "vi": "sự miễn trừ, ngoại lệ hợp pháp",
+          "colloc": "grant exemptions to; targeted exemptions; without exemption",
+          "note": "Danh từ chuẩn xác hơn 'exception' khi nói về chính sách, luật giao thông hay thuế."
+        },
+        {
+          "word": "liveable",
+          "ipa": "/ˈlɪv.ə.bəl/",
+          "pos": "Adj",
+          "vi": "đáng sống, dễ chịu để sinh sống",
+          "colloc": "a liveable city; make urban centres more liveable",
+          "note": "Thay thế tự nhiên cho cụm lặp 'good place to live' ở Band 5.0."
+        },
+        {
+          "word": "impractical",
+          "ipa": "/ɪmˈpræk.tɪ.kəl/",
+          "pos": "Adj",
+          "vi": "thiếu tính thực tiễn, khó áp dụng",
+          "colloc": "prove impractical; an impractical policy",
+          "note": "Tránh nhầm với 'unpractical' ít dùng hơn trong văn phong học thuật."
+        },
+        {
+          "word": "disproportionately",
+          "ipa": "/ˌdɪs.prəˈpɔː.ʃən.ət.li/",
+          "pos": "Adv",
+          "vi": "một cách mất cân xứng, nặng nề hơn hẳn",
+          "colloc": "disproportionately affect elderly residents",
+          "note": "Trạng từ cực hay để diễn đạt một nhóm yếu thế bị ảnh hưởng nặng hơn phần còn lại."
+        },
+        {
+          "word": "viable",
+          "ipa": "/ˈvaɪ.ə.bəl/",
+          "pos": "Adj",
+          "vi": "khả thi, có thể vận hành hiệu quả",
+          "colloc": "a viable alternative; remain economically viable",
+          "note": "Kết hợp mượt với 'alternative' hoặc 'solution' ở câu chốt đoạn."
+        }
+      ],
+      "sampleEssay": {
+        "prompt": "Private cars should be banned from city centres. To what extent do you agree or disagree?",
+        "paragraphs": [
+          {
+            "role": "1. Mở bài (Introduction)",
+            "text": "Urban traffic has worsened significantly in recent decades, prompting calls to prohibit private vehicles from city centres. While reducing car access offers clear environmental and safety gains, I believe that a complete ban would be impractical without targeted exemptions for essential users."
+          },
+          {
+            "role": "2. Thân bài 1 (Body 1 · PEEL)",
+            "text": "The primary argument for restricting private cars is that it makes central districts cleaner and more liveable. Fewer combustion vehicles entering downtown streets reduce exhaust emissions and ambient noise, which consequently leads to better respiratory health for residents and daily commuters. In addition, lower traffic volume creates safer corridors for cyclists and pedestrians, encouraging outdoor social and commercial activity. For instance, several European cities that pedestrianised historic squares reported higher footfall in local shops and cafés alongside noticeably cleaner air. Limiting private vehicle entry therefore brings measurable health and economic benefits."
+          },
+          {
+            "role": "3. Thân bài 2 (Body 2 · PEEL)",
+            "text": "Nevertheless, an absolute prohibition would disproportionately affect groups that depend on direct road access. Elderly and disabled citizens often cannot walk long distances or board crowded buses, while commercial outlets and medical clinics rely on delivery vans and emergency vehicles to operate smoothly. Moreover, in many developing cities, public transport networks are not yet reliable enough to serve as a viable alternative for suburban workers. For example, imposing a blanket ban in districts lacking metro coverage would isolate residents and disrupt vital supply chains. A more balanced policy is to levy congestion charges while granting exemptions to vulnerable commuters and essential services."
+          },
+          {
+            "role": "4. Kết bài (Conclusion)",
+            "text": "In conclusion, although removing excess traffic from city centres brings undeniable environmental advantages, total exclusion would create severe practical difficulties. Strict pricing measures paired with sensible exemptions represent a far more effective and equitable long-term solution."
+          }
+        ],
+        "annotations": [
+          "TR (Task Response — 7.5): Trả lời trực diện mức độ đồng ý ('impractical without targeted exemptions') ngay Mở bài, phát triển cân xứng 2 phía và chốt giải pháp nhất quán ở Kết bài.",
+          "CC (Coherence & Cohesion — 7.5): Mỗi đoạn thân bài tuân thủ chặt mạch PEEL (Point -> Explain -> Example -> Link) với chuyển đoạn mạch lạc ('The primary argument...', 'Nevertheless...', 'For instance...', 'therefore').",
+          "LR (Lexical Resource — 7.5): Dùng tự nhiên các collocation chủ đề đô thị như 'combustion vehicles', 'ambient noise', 'pedestrianised historic squares', 'levy congestion charges', 'viable alternative'.",
+          "GRA (Grammatical Range & Accuracy — 7.5): Kết hợp nhuần nhuyễn mệnh đề nhượng bộ ('While...', 'Although...'), mệnh đề quan hệ nối hệ quả ('which consequently leads to...'), và cụm phân từ rút gọn ('prompting calls...', 'encouraging outdoor social and commercial activity')."
+        ]
+      }
+    },
+    {
+      "id": "discussion",
+      "practiceId": "wb2-online",
+      "em": "🗣️",
+      "title": "Bàn hai quan điểm (Discussion — Discuss Both Views & Give Opinion)",
+      "en": "Discussion · Discuss Both Views & Opinion",
+      "signals": "Đề bài đưa ra 2 quan điểm trái chiều ('Some people think X, while others believe Y') kèm yêu cầu 'Discuss both views and give your own opinion' hoặc 'Discuss both sides and state your view'.",
+      "hotTopics": [
+        "Học trực tuyến hay học trực tiếp tại lớp (Online vs Classroom Learning)",
+        "Ngân sách cho thể thao chuyên nghiệp hay thể thao cộng đồng (Sports Funding)",
+        "Trẻ em học kỹ năng cạnh tranh hay hợp tác (Competition vs Cooperation)",
+        "Sống ở đô thị lớn hay vùng nông thôn yên tĩnh (City vs Countryside Living)",
+        "Bảo tồn di tích cổ hay xây dựng hạ tầng hiện đại (Heritage vs Urban Development)",
+        "Giáo dục đại học đào tạo chuyên sâu hay mở rộng nhiều ngành (Broad vs Specialised Study)"
+      ],
+      "structure": [
+        {
+          "part": "1. Mở bài (Introduction)",
+          "words": "40–45 từ (2 câu)",
+          "mission": "Paraphrase cả hai quan điểm đối lập bằng một câu phức (While some..., others...), sau đó nêu ngay quan điểm cá nhân của bạn trong Thesis Statement."
+        },
+        {
+          "part": "2. Thân bài 1 (Body 1)",
+          "words": "95–105 từ (4–5 câu)",
+          "mission": "Bàn khách quan về quan điểm bạn ÍT nghiêng về hơn (hoặc quan điểm thứ nhất) theo đủ 4 bước PEEL, dùng ngôi thứ 3 ('proponents argue', 'advocates point out')."
+        },
+        {
+          "part": "3. Thân bài 2 (Body 2)",
+          "words": "95–105 từ (4–5 câu)",
+          "mission": "Bàn quan điểm còn lại và lồng quan điểm cá nhân của bạn làm trọng tâm theo chuẩn PEEL để người đọc thấy rõ lý do bạn chọn phía này."
+        },
+        {
+          "part": "4. Kết bài (Conclusion)",
+          "words": "35–40 từ (2 câu)",
+          "mission": "Tóm tắt giá trị hợp lý của cả hai luồng ý kiến và tái khẳng định quan điểm riêng một cách dứt khoát."
+        }
+      ],
+      "stepGuides": [
+        {
+          "stepName": "Mở bài",
+          "howTo": [
+            "Câu 1: Paraphrase cả hai vế quan điểm trong đề bằng cấu trúc tương phản (While some contend that..., others maintain that...).",
+            "Câu 2: Trả lời phần 'give your own opinion' ngay lập tức thay vì chỉ viết 'This essay will discuss both views' rồi giấu ý kiến đến tận kết bài."
+          ],
+          "avoid": "Không bỏ sót một trong hai quan điểm khi paraphrase và không chờ đến tận Conclusion mới nêu ý kiến cá nhân (lỗi phổ biến khiến TR bị kẹt ở Band 6.0).",
+          "linkers": [
+            {
+              "phrase": "While some contend that ..., others maintain that",
+              "use": "Paraphrase gọn cả hai quan điểm đối lập trong cùng 1 câu mở bài",
+              "punct": "Đặt dấu phẩy ngăn cách giữa mệnh đề While và mệnh đề chính others maintain that."
+            },
+            {
+              "phrase": "In my view,",
+              "use": "Đưa quan điểm cá nhân rõ ràng vào câu Thesis",
+              "punct": "Đầu câu có dấu phẩy ngay sau view."
+            },
+            {
+              "phrase": "Although both perspectives hold merit,",
+              "use": "Thừa nhận hai phía đều có lý trước khi khẳng định phía bạn chọn",
+              "punct": "Có dấu phẩy sau merit, theo sau là I believe / I argue that..."
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 1",
+          "howTo": [
+            "Câu 1 [Point]: Câu chủ đề giới thiệu lý do chính khiến nhiều người ủng hộ quan điểm A.",
+            "Câu 2 [Explain]: Giải thích tại sao đối tượng liên quan lại hưởng lợi từ cách tiếp cận A.",
+            "Câu 3 [Example]: Ví dụ cụ thể mô tả một tình huống thực tế chứng minh quan điểm A phát huy hiệu quả.",
+            "Câu 4 [Link/Impact]: Hệ quả & chốt luận điểm, ghi nhận tính hợp lý của quan điểm A trước khi chuyển đoạn."
+          ],
+          "avoid": "Không viết 'I think...' trong đoạn bàn về quan điểm của người khác nếu bạn không ủng hộ phía đó; hãy dùng 'Proponents argue', 'Supporters emphasize'.",
+          "linkers": [
+            {
+              "phrase": "On the one hand,",
+              "use": "Mở đầu đoạn phân tích quan điểm thứ nhất",
+              "punct": "Luôn có dấu phẩy ngay sau hand; chỉ dùng khi Body 2 mở bằng On the other hand."
+            },
+            {
+              "phrase": "This flexibility allows + O + to V",
+              "use": "Mở câu Explain chỉ cơ chế tạo lợi ích của quan điểm",
+              "punct": "Không thêm dấu phẩy giữa allows và tân ngữ."
+            },
+            {
+              "phrase": "For example,",
+              "use": "Giới thiệu ví dụ thực tế chứng minh cho lý giải của Body 1",
+              "punct": "Đứng đầu câu và bắt buộc có dấu phẩy sau example."
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 2",
+          "howTo": [
+            "Câu 1 [Point]: Câu chủ đề chuyển sang quan điểm B và thể hiện rõ sự đồng tình của bạn.",
+            "Câu 2 [Explain]: Giải thích tại sao cơ chế của quan điểm B mang lại giá trị cốt lõi mà phía A khó thay thế.",
+            "Câu 3 [Example]: Ví dụ cụ thể minh họa sự khác biệt rõ rệt trong thực tế.",
+            "Câu 4 [Link/Impact]: Hệ quả & chốt luận điểm khẳng định vai trò chủ đạo của phía bạn chọn."
+          ],
+          "avoid": "Không biến Body 2 thành bài viết lại giống hệt Body 1 mà thiếu sự đối chiếu; phải chỉ ra vì sao phía này thuyết phục hơn phía kia.",
+          "linkers": [
+            {
+              "phrase": "On the other hand,",
+              "use": "Mở đầu đoạn quan điểm đối lập (cặp đôi chuẩn với On the one hand)",
+              "punct": "Bắt buộc có dấu phẩy ngay sau hand."
+            },
+            {
+              "phrase": "From my perspective,",
+              "use": "Đánh dấu rõ tiếng nói cá nhân của người viết trong Body 2",
+              "punct": "Có dấu phẩy ngay sau perspective khi đứng đầu câu."
+            },
+            {
+              "phrase": "Consequently,",
+              "use": "Mở câu Link/Impact tổng kết tác động dài hạn",
+              "punct": "Đứng đầu câu kèm dấu phẩy; không dùng sau dấu phẩy giữa hai mệnh đề độc lập."
+            }
+          ]
+        },
+        {
+          "stepName": "Kết bài",
+          "howTo": [
+            "Câu 1: Nhắc lại điểm mạnh của quan điểm thứ nhất nhưng khẳng định phía bạn chọn vẫn trội hơn.",
+            "Câu 2: Gợi ý cách dung hòa hợp lý (ví dụ coi học trực tuyến là công cụ bổ trợ thay vì thay thế hoàn toàn)."
+          ],
+          "avoid": "Không đổi ý kiến sang trung lập 50–50 ở Kết bài nếu Mở bài đã chọn một bên; không thêm số liệu hay ý chứng minh mới.",
+          "linkers": [
+            {
+              "phrase": "In conclusion,",
+              "use": "Báo hiệu đoạn tổng kết bài Discussion",
+              "punct": "Luôn có dấu phẩy sau conclusion."
+            },
+            {
+              "phrase": "While + S + V,",
+              "use": "Nhắc lại vế thứ nhất một cách ngắn gọn trước khi chốt phía bạn ủng hộ",
+              "punct": "Có dấu phẩy giữa hai mệnh đề; không thêm 'however' trong câu này."
+            },
+            {
+              "phrase": "serve as a supplement to",
+              "use": "Diễn đạt kết luận hài hòa, thực tế ở câu chốt",
+              "punct": "Nối trực tiếp sau động từ chính hoặc modal verb (can/should)."
+            }
+          ]
+        }
+      ],
+      "sentenceBlueprints": [
+        {
+          "name": "Thesis Statement (Ghi nhận hai phía & Chọn lập trường)",
+          "formula": "Although both perspectives hold merit, I believe that [quan điểm bạn chọn] remains superior for [đối tượng/mục tiêu].",
+          "insert": "face-to-face instruction | most learners seeking sustained engagement",
+          "example": "Although both perspectives hold merit, I believe that face-to-face instruction remains superior for most learners seeking sustained engagement.",
+          "vi": "Dù cả hai góc nhìn đều có giá trị riêng, tôi tin rằng việc giảng dạy trực tiếp vẫn vượt trội hơn đối với đa số người học cần sự gắn kết lâu dài."
+        },
+        {
+          "name": "PEEL Topic Sentence (Mở đoạn theo quan điểm người khác)",
+          "formula": "On the one hand, proponents of [chủ đề A] emphasise its unmatched [lợi thế 1] and [lợi thế 2].",
+          "insert": "virtual education | flexibility | cost-efficiency",
+          "example": "On the one hand, proponents of virtual education emphasise its unmatched flexibility and cost-efficiency.",
+          "vi": "Một mặt, những người ủng hộ giáo dục trực tuyến nhấn mạnh tính linh hoạt và hiệu quả chi phí vượt trội của nó."
+        },
+        {
+          "name": "Concession (Nhượng bộ khéo trong câu lập luận)",
+          "formula": "While [hình thức A] delivers [điểm mạnh], it rarely replicates [giá trị cốt lõi của B] that [đối tượng] require.",
+          "insert": "self-paced study | convenience | the immediate feedback and peer accountability | learners",
+          "example": "While self-paced study delivers convenience, it rarely replicates the immediate feedback and peer accountability that learners require.",
+          "vi": "Dù tự học theo tiến độ riêng mang lại sự tiện lợi, nó hiếm khi tái tạo được phản hồi tức thì và tinh thần trách nhiệm cùng bạn học mà người học cần."
+        },
+        {
+          "name": "Cause–Effect (Chuyển hóa nguyên nhân thành hệ quả học thuật)",
+          "formula": "[Đặc điểm tích cực] fosters [cơ chế trung gian], which consequently leads to [kết quả đo được].",
+          "insert": "Live classroom interaction | active participation | stronger communication skills and higher course completion rates",
+          "example": "Live classroom interaction fosters active participation, which consequently leads to stronger communication skills and higher course completion rates.",
+          "vi": "Tương tác trực tiếp trên lớp thúc đẩy sự tham gia chủ động, từ đó dẫn tới kỹ năng giao tiếp vững hơn và tỷ lệ hoàn thành khóa học cao hơn."
+        },
+        {
+          "name": "Nominalisation & Hedging (Danh từ hóa & Diễn đạt thận trọng)",
+          "formula": "The absence of [yếu tố X] is likely to diminish [danh từ kết quả], as isolated students tend to [hành vi].",
+          "insert": "in-person supervision | academic motivation | lose focus over extended periods",
+          "example": "The absence of in-person supervision is likely to diminish academic motivation, as isolated students tend to lose focus over extended periods.",
+          "vi": "Sự thiếu vắng giám sát trực tiếp nhiều khả năng làm suy giảm động lực học tập, bởi học viên học một mình thường dễ mất tập trung trong thời gian dài."
+        }
+      ],
+      "linkerGuide": [
+        {
+          "group": "Mở luận điểm",
+          "phrases": ["On the one hand,", "On the other hand,", "Proponents of ... argue that"],
+          "punct": "On the one hand, / On the other hand, luôn đi cùng nhau ở đầu hai đoạn thân bài và bắt buộc có dấu phẩy ngay sau.",
+          "example": "On the other hand, advocates of classroom learning highlight the irreplaceable value of human interaction."
+        },
+        {
+          "group": "Giải thích nguyên nhân",
+          "phrases": ["This is because", "Given that + S + V,", "By + V-ing,"],
+          "punct": "Given that đặt đầu câu cần dấu phẩy giữa hai vế; By + V-ing đặt đầu câu cũng cần dấu phẩy trước chủ ngữ chính.",
+          "example": "Given that recorded videos cannot answer spontaneous questions, confused learners may fall behind quickly."
+        },
+        {
+          "group": "Đưa ví dụ cụ thể",
+          "phrases": ["For instance,", "For example,", "This is evident in"],
+          "punct": "For instance / For example đứng đầu câu có dấu phẩy; nếu chèn giữa câu thì đặt trong cặp dấu phẩy (', for example,').",
+          "example": "For example, an employed parent can complete an accredited evening module without sacrificing daytime income."
+        },
+        {
+          "group": "Đối lập & Nhượng bộ",
+          "phrases": ["Conversely,", "While + S + V,", "In contrast,"],
+          "punct": "Conversely / In contrast đứng đầu câu có dấu phẩy; không dùng dấu phẩy để ghép hai câu độc lập lại với nhau.",
+          "example": "Conversely, face-to-face seminars allow tutors to detect confusion immediately and adapt their explanations."
+        },
+        {
+          "group": "Hệ quả & Kết luận",
+          "phrases": ["As a result,", "Thus,", "In conclusion,", ", meaning that + S + V"],
+          "punct": "As a result, / Thus, / In conclusion, đứng đầu câu luôn theo sau bằng dấu phẩy; ', meaning that...' không cần dấu phẩy sau that.",
+          "example": "As a result, online modules work best when integrated as a supplement rather than a full replacement."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "pedagogical",
+          "ipa": "/ˌped.əˈɡɒdʒ.ɪ.kəl/",
+          "pos": "Adj",
+          "vi": "thuộc về sư phạm, phương pháp giảng dạy",
+          "colloc": "pedagogical benefits; pedagogical approach",
+          "note": "Từ học thuật cao cấp giúp thay cho cách nói đơn giản 'teaching advantages'."
+        },
+        {
+          "word": "self-paced",
+          "ipa": "/ˌselfˈpeɪst/",
+          "pos": "Adj",
+          "vi": "tự điều chỉnh theo tốc độ cá nhân",
+          "colloc": "self-paced learning; self-paced modules",
+          "note": "Tính từ ghép có dấu gạch nối khi đứng trước danh từ."
+        },
+        {
+          "word": "accountability",
+          "ipa": "/əˌkaʊn.təˈbɪl.ə.ti/",
+          "pos": "N",
+          "vi": "tinh thần trách nhiệm, sự cam kết theo đuổi",
+          "colloc": "peer accountability; foster accountability",
+          "note": "Danh từ không đếm được, diễn tả rất trúng điểm yếu thiếu kỷ luật khi học một mình."
+        },
+        {
+          "word": "accredited",
+          "ipa": "/əˈkred.ɪ.tɪd/",
+          "pos": "Adj",
+          "vi": "được kiểm định, công nhận chính thức",
+          "colloc": "an accredited degree; accredited online courses",
+          "note": "Dùng chuẩn xác khi ví dụ về các khóa học đại học trực tuyến."
+        },
+        {
+          "word": "replicate",
+          "ipa": "/ˈrep.lɪ.keɪt/",
+          "pos": "V",
+          "vi": "tái tạo, sao chép lại y hệt",
+          "colloc": "replicate classroom dynamics; difficult to replicate",
+          "note": "Động từ ngoại (transitive verb) — nối trực tiếp tân ngữ, không thêm giới từ."
+        },
+        {
+          "word": "spontaneous",
+          "ipa": "/spɒnˈteɪ.ni.əs/",
+          "pos": "Adj",
+          "vi": "tự phát, tức thời (không kịch bản trước)",
+          "colloc": "spontaneous questions; spontaneous discussion",
+          "note": "Miêu tả câu hỏi hoặc trao đổi nảy sinh ngay tại lớp mà video thu sẵn không làm được."
+        },
+        {
+          "word": "supplement",
+          "ipa": "/ˈsʌp.lɪ.mənt/",
+          "pos": "N",
+          "vi": "phần bổ trợ, công cụ hỗ trợ thêm",
+          "colloc": "serve as a supplement to; an effective supplement",
+          "note": "Luôn đi với giới từ 'to' khi đối chiếu với 'replacement for'."
+        },
+        {
+          "word": "seamlessly",
+          "ipa": "/ˈsiːm.ləs.li/",
+          "pos": "Adv",
+          "vi": "một cách trơn tru, liền mạch",
+          "colloc": "integrate seamlessly; operate seamlessly",
+          "note": "Trạng từ hữu ích khi nói về việc kết hợp công nghệ số vào học tập."
+        }
+      ],
+      "sampleEssay": {
+        "prompt": "Some people believe that online learning is as effective as studying in a classroom, while others think face-to-face teaching is better. Discuss both views and give your own opinion.",
+        "paragraphs": [
+          {
+            "role": "1. Mở bài (Introduction)",
+            "text": "Digital technology has transformed higher education, sparking ongoing debate over whether virtual courses can match traditional lessons. While some contend that online study is equally effective, others maintain that in-person instruction remains superior. In my view, face-to-face teaching delivers stronger outcomes for most learners despite the undeniable convenience of digital platforms."
+          },
+          {
+            "role": "2. Thân bài 1 (Body 1 · PEEL)",
+            "text": "On the one hand, proponents of online education emphasise its flexibility and cost-efficiency. Self-paced platforms allow learners to revisit recorded lectures and eliminate daily commuting expenses, which makes professional upskilling viable alongside full-time employment or demanding family duties. Moreover, digital courses often cost significantly less than campus degrees, widening access for rural residents. For example, an office worker in a regional town can complete an accredited evening module from a foreign university without relocating. As a result, highly motivated adults can acquire valuable qualifications conveniently."
+          },
+          {
+            "role": "3. Thân bài 2 (Body 2 · PEEL)",
+            "text": "On the other hand, I align with the view that physical classrooms provide pedagogical and social advantages that screens rarely replicate. In an in-person setting, teachers notice confused expressions immediately and adjust explanations to address spontaneous questions, while regular peer accountability keeps students engaged. Live group discussions also cultivate communication and teamwork skills, which consequently leads to higher completion rates than isolated video study. For instance, university seminars built around interactive debate consistently retain far more participants than self-directed online courses. Classroom instruction therefore remains essential for deep comprehension and sustained discipline."
+          },
+          {
+            "role": "4. Kết bài (Conclusion)",
+            "text": "In conclusion, although online education widens access through flexible scheduling and lower tuition fees, I believe that face-to-face teaching is more effective overall because of real-time guidance and peer interaction. Digital tools are best used to supplement, rather than replace, classroom lessons."
+          }
+        ],
+        "annotations": [
+          "TR (Task Response — 7.5): Phân tích đầy đủ cả 2 quan điểm với độ sâu cân đối và thể hiện quan điểm cá nhân rõ ràng xuyên suốt Mở bài, Body 2 ('I align with the view...') và Kết bài.",
+          "CC (Coherence & Cohesion — 7.5): Cặp chuyển đoạn chuẩn 'On the one hand' / 'On the other hand' kết hợp quy trình PEEL đủ 4 bước ở cả hai thân bài giúp mạch lập luận liền lạc, dễ theo dõi.",
+          "LR (Lexical Resource — 7.5): Từ vựng chủ đề giáo dục chính xác và tự nhiên: 'self-paced platforms', 'accredited evening module', 'pedagogical and social advantages', 'peer accountability', 'spontaneous questions'.",
+          "GRA (Grammatical Range & Accuracy — 7.5): Kiểm soát tốt câu phức đa mệnh đề ('which makes professional upskilling viable...', 'which consequently leads to...'), mệnh đề nhượng bộ ('While...', 'although...') và song song cấu trúc ('to supplement, rather than replace')."
+        ]
+      }
+    },
+    {
+      "id": "advdis",
+      "practiceId": "wb2-tourism",
+      "em": "➕➖",
+      "title": "Lợi ích & Bất lợi (Advantages & Disadvantages / Outweigh)",
+      "en": "Advantages & Disadvantages · Outweigh",
+      "signals": "Đề bài hỏi mặt lợi – hại hoặc so sánh nặng nhẹ: 'Do the advantages of this development outweigh the disadvantages?', 'What are the advantages and disadvantages?', hoặc 'Do the benefits outweigh the drawbacks?'.",
+      "hotTopics": [
+        "Du lịch quốc tế phát triển bùng nổ (International Mass Tourism)",
+        "Xã hội không dùng tiền mặt (Cashless Society)",
+        "Khoảng cách nghỉ một năm trước đại học (Taking a Gap Year)",
+        "Các siêu thị lớn thay thế cửa hàng nhỏ truyền thống (Supermarkets vs Local Shops)",
+        "Lao động nhập cư hoặc làm việc ở nước ngoài (Working Abroad)",
+        "Tự động hóa và trí tuệ nhân tạo tại nơi làm việc (Automation in the Workplace)"
+      ],
+      "structure": [
+        {
+          "part": "1. Mở bài (Introduction)",
+          "words": "40–45 từ (2 câu)",
+          "mission": "Paraphrase xu hướng trong đề bài, đồng thời trả lời dứt khoát bên nào nặng hơn ('advantages outweigh drawbacks' hoặc ngược lại) kèm định hướng ngắn."
+        },
+        {
+          "part": "2. Thân bài 1 (Body 1)",
+          "words": "95–105 từ (4–5 câu)",
+          "mission": "Đặt bên YẾU HƠN (thường là Disadvantages nếu bạn cho rằng Advantages lớn hơn) theo đủ 4 bước PEEL, giữ giọng văn thừa nhận có giới hạn ('Admittedly...')."
+        },
+        {
+          "part": "3. Thân bài 2 (Body 2)",
+          "words": "95–105 từ (4–5 câu)",
+          "mission": "Đặt bên MẠNH HƠN theo chuẩn PEEL, làm rõ quy mô tác động rộng và bền vững hơn hẳn để chứng minh nó thực sự 'outweigh' Body 1."
+        },
+        {
+          "part": "4. Kết bài (Conclusion)",
+          "words": "35–40 từ (2 câu)",
+          "mission": "Tóm tắt đối sánh hai vế và khẳng định lại bên thắng thế cùng điều kiện quản lý (nếu cần)."
+        }
+      ],
+      "stepGuides": [
+        {
+          "stepName": "Mở bài",
+          "howTo": [
+            "Câu 1: Paraphrase bối cảnh thực tế trong đề (không sao chép cụm 'huge industry' hay 'more and more').",
+            "Câu 2: Trả lời thẳng câu hỏi 'outweigh' — chỉ rõ lợi ích vượt trội bất lợi (hoặc ngược lại) và gợi mở khía cạnh chính như kinh tế, văn hóa hay môi trường."
+          ],
+          "avoid": "Tránh viết câu mơ hồ kiểu 'This trend has both advantages and disadvantages' cho đề có chữ 'outweigh', vì không trả lời câu hỏi so sánh nặng nhẹ.",
+          "linkers": [
+            {
+              "phrase": "In recent decades,",
+              "use": "Mở đầu bối cảnh phát triển của xu hướng (phù hợp chủ đề xã hội/du lịch)",
+              "punct": "Luôn có dấu phẩy sau decades."
+            },
+            {
+              "phrase": "Although this expansion brings ..., its benefits clearly outweigh",
+              "use": "Câu Thesis chuẩn cho dạng Outweigh — vừa nhận diện mặt trái vừa chốt bên thắng",
+              "punct": "Có dấu phẩy giữa mệnh đề Although và vế chính its benefits..."
+            },
+            {
+              "phrase": "provided that + S + V",
+              "use": "Thêm điều kiện thực tế giúp lập luận chặt chẽ, tránh cực đoan",
+              "punct": "Đặt dấu phẩy trước provided that khi nối ở cuối câu."
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 1",
+          "howTo": [
+            "Câu 1 [Point]: Câu chủ đề thừa nhận bất lợi/rủi ro nổi bật nhất của xu hướng.",
+            "Câu 2 [Explain]: Giải thích chuỗi nguyên nhân khiến cộng đồng hoặc hệ thống địa phương chịu áp lực.",
+            "Câu 3 [Example]: Ví dụ cụ thể về một thành phố, ngành nghề hoặc nhóm dân cư bị ảnh hưởng trong thực tế.",
+            "Câu 4 [Link/Impact]: Hệ quả & chốt luận điểm, nhấn mạnh mặt trái xảy ra khi thiếu kiểm soát."
+          ],
+          "avoid": "Không viết Body 1 dài hơn hoặc thuyết phục hơn Body 2 nếu bạn kết luận bên kia lớn hơn; tránh liệt kê quá 2 bất lợi vụn khiến thiếu chiều sâu.",
+          "linkers": [
+            {
+              "phrase": "Admittedly,",
+              "use": "Mở đoạn nhượng bộ rất tự nhiên cho bên yếu hơn",
+              "punct": "Bắt buộc có dấu phẩy ngay sau Admittedly."
+            },
+            {
+              "phrase": "In addition,",
+              "use": "Bổ sung cơ chế hệ lụy liên quan trong phần giải thích",
+              "punct": "Đầu câu có dấu phẩy ngay sau addition."
+            },
+            {
+              "phrase": "For instance,",
+              "use": "Đưa ví dụ địa phương/lĩnh vực minh họa rõ ràng",
+              "punct": "Đầu câu có dấu phẩy ngay sau instance."
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 2",
+          "howTo": [
+            "Câu 1 [Point]: Câu chủ đề bẻ lái sang bên thắng thế bằng từ nối tương phản và khẳng định giá trị lớn hơn hẳn.",
+            "Câu 2 [Explain]: Giải thích tác động lan tỏa về kinh tế, việc làm và bảo tồn nguồn lực.",
+            "Câu 3 [Example]: Ví dụ cụ thể chứng minh nguồn thu đó giải quyết vấn đề thực tế ra sao.",
+            "Câu 4 [Link/Impact]: Hệ quả & chốt luận điểm, kết nối trực tiếp vì sao lợi ích vượt trội bất lợi."
+          ],
+          "avoid": "Tránh chỉ liệt kê lợi ích riêng lẻ mà quên lý giải tại sao chúng nặng ký hơn bất lợi ở Body 1 (như tạo sinh kế bền vững cho hàng triệu người).",
+          "linkers": [
+            {
+              "phrase": "Nevertheless,",
+              "use": "Chuyển mạnh từ mặt hạn chế (Body 1) sang lợi ích áp đảo (Body 2)",
+              "punct": "Đứng đầu câu, bắt buộc có dấu phẩy ngay sau Nevertheless."
+            },
+            {
+              "phrase": "Beyond + N/V-ing,",
+              "use": "Mở rộng từ lợi ích thứ nhất sang lợi ích thứ hai mượt mà",
+              "punct": "Có dấu phẩy sau cụm Beyond..."
+            },
+            {
+              "phrase": "Consequently,",
+              "use": "Khẳng định hệ quả tích cực bền vững ở câu Link/Impact",
+              "punct": "Đầu câu có dấu phẩy sau Consequently."
+            }
+          ]
+        },
+        {
+          "stepName": "Kết bài",
+          "howTo": [
+            "Câu 1: Ghép gọn bất lợi (vế nhượng bộ) và khẳng định lợi ích vẫn lớn hơn nhiều.",
+            "Câu 2: Nêu điều kiện quản lý thực tiễn (như giới hạn lượng khách hay quy hoạch) để duy trì lợi thế dài lâu."
+          ],
+          "avoid": "Không kết luận 'both are equal' khi đầu bài nói 'advantages outweigh', và không đưa số liệu hay ví dụ mới.",
+          "linkers": [
+            {
+              "phrase": "In conclusion,",
+              "use": "Mở câu kết bài trang trọng",
+              "punct": "Luôn có dấu phẩy sau conclusion."
+            },
+            {
+              "phrase": "while + S + V,",
+              "use": "Đặt mặt trái vào vế phụ để làm nổi bật vế chính thắng thế",
+              "punct": "Có dấu phẩy giữa vế while và vế chính."
+            },
+            {
+              "phrase": "With sensible regulations,",
+              "use": "Nêu điều kiện bổ trợ ngắn gọn giúp câu chốt thực tế",
+              "punct": "Có dấu phẩy sau regulations khi đứng đầu câu."
+            }
+          ]
+        }
+      ],
+      "sentenceBlueprints": [
+        {
+          "name": "Thesis Statement (Cân bằng & Chốt bên Outweigh)",
+          "formula": "Although [xu hướng] entails certain [bất lợi], I believe its [lợi ích] outweigh these drawbacks when [điều kiện].",
+          "insert": "mass international travel | environmental and social strains | economic and cultural dividends | managed sustainably",
+          "example": "Although mass international travel entails certain environmental and social strains, I believe its economic and cultural dividends outweigh these drawbacks when managed sustainably.",
+          "vi": "Mặc dù du lịch quốc tế quy mô lớn kéo theo những áp lực về môi trường và xã hội, tôi tin rằng lợi ích kinh tế và văn hóa của nó vượt trội hơn bất lợi khi được quản lý bền vững."
+        },
+        {
+          "name": "PEEL Topic Sentence (Mở đoạn nhượng bộ mặt trái)",
+          "formula": "Admittedly, the rapid expansion of [lĩnh vực] can place severe pressure on [đối tượng 1] and [đối tượng 2].",
+          "insert": "global tourism | local infrastructure | housing affordability",
+          "example": "Admittedly, the rapid expansion of global tourism can place severe pressure on local infrastructure and housing affordability.",
+          "vi": "Phải thừa nhận rằng sự mở rộng nhanh chóng của du lịch toàn cầu có thể gây áp lực nặng nề lên hạ tầng địa phương và khả năng chi trả nhà ở."
+        },
+        {
+          "name": "Concession (Nhượng bộ kết hợp điều kiện)",
+          "formula": "While [vấn đề X] is undeniable, [lợi ích Y] provides long-term stability that [biện pháp] can protect.",
+          "insert": "seasonal overcrowding | tourism revenue | targeted visitor caps",
+          "example": "While seasonal overcrowding is undeniable, tourism revenue provides long-term stability that targeted visitor caps can protect.",
+          "vi": "Dù tình trạng quá tải theo mùa là không thể phủ nhận, nguồn thu du lịch mang lại sự ổn định lâu dài mà quy định giới hạn lượng khách có thể bảo vệ."
+        },
+        {
+          "name": "Cause–Effect (Mệnh đề quan hệ nối tác động)",
+          "formula": "[Hành động/Chính sách] generates [kết quả 1], which consequently leads to [kết quả 2] across [phạm vi].",
+          "insert": "Converting residential apartments into holiday lets | higher rents | the displacement of long-term locals across historic quarters",
+          "example": "Converting residential apartments into holiday lets generates higher rents, which consequently leads to the displacement of long-term locals across historic quarters.",
+          "vi": "Việc chuyển đổi căn hộ dân sinh thành nhà nghỉ du lịch đẩy giá thuê tăng cao, từ đó dẫn đến sự di dời của cư dân lâu năm khỏi các khu phố cổ."
+        },
+        {
+          "name": "Nominalisation & Hedging (Danh từ hóa & Diễn đạt khách quan)",
+          "formula": "The growth of [danh từ] is likely to stimulate [kết quả], as [nhóm người] tend to spend heavily on [lĩnh vực].",
+          "insert": "cross-border travel | regional employment | international visitors | hospitality and artisan crafts",
+          "example": "The growth of cross-border travel is likely to stimulate regional employment, as international visitors tend to spend heavily on hospitality and artisan crafts.",
+          "vi": "Sự tăng trưởng của du lịch xuyên biên giới nhiều khả năng kích thích việc làm khu vực, bởi du khách quốc tế thường chi tiêu mạnh cho dịch vụ lưu trú và thủ công mỹ nghệ."
+        }
+      ],
+      "linkerGuide": [
+        {
+          "group": "Mở luận điểm",
+          "phrases": ["Admittedly,", "Nevertheless,", "Above all,"],
+          "punct": "Các trạng từ đầu câu (Admittedly, / Nevertheless, / Above all,) luôn đi kèm dấu phẩy ngay phía sau trước khi vào chủ ngữ.",
+          "example": "Nevertheless, the economic dividends of international tourism extend far beyond seasonal hotel jobs."
+        },
+        {
+          "group": "Giải thích nguyên nhân",
+          "phrases": ["This occurs largely because", "As + S + V,", "Driven by + N,"],
+          "punct": "Mệnh đề trạng ngữ 'As + S + V,' hoặc cụm phân từ 'Driven by + N,' đặt đầu câu phải có dấu phẩy ngăn cách với mệnh đề chính.",
+          "example": "Driven by surging accommodation demand, landlords frequently convert family flats into short-term rentals."
+        },
+        {
+          "group": "Đưa ví dụ cụ thể",
+          "phrases": ["For example,", "For instance,", "A prime example is"],
+          "punct": "For example / For instance đứng đầu câu có dấu phẩy; 'A prime example is + N/that...' không dùng dấu phẩy sau is.",
+          "example": "For example, entrance fees from protected national parks directly fund wildlife conservation and local schools."
+        },
+        {
+          "group": "Đối lập & Nhượng bộ",
+          "phrases": ["Although + S + V,", "However,", "Even so,"],
+          "punct": "Tránh nối hai vế câu chỉ bằng ', however,'. Hãy tách câu mới với 'However,' hoặc dùng dấu chấm phẩy '; however,'.",
+          "example": "Unregulated tourism strains water supplies; however, eco-taxes can finance modern treatment facilities."
+        },
+        {
+          "group": "Hệ quả & Kết luận",
+          "phrases": ["Consequently,", "As a consequence,", "In conclusion,", ", thereby + V-ing"],
+          "punct": "Consequently / As a consequence / In conclusion đứng đầu câu cần dấu phẩy; ', thereby + V-ing' nối sau dấu phẩy cuối câu.",
+          "example": "Tourism tax revenues fund heritage restoration, thereby preserving cultural landmarks that might otherwise deteriorate."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "overtourism",
+          "ipa": "/ˌəʊ.vəˈtʊə.rɪ.zəm/",
+          "pos": "N",
+          "vi": "tình trạng quá tải du lịch",
+          "colloc": "curb overtourism; suffer from overtourism",
+          "note": "Thuật ngữ hiện đại, cực kỳ chính xác thay cho 'too many tourists'."
+        },
+        {
+          "word": "displacement",
+          "ipa": "/dɪsˈpleɪs.mənt/",
+          "pos": "N",
+          "vi": "sự bật gốc, buộc phải rời đi nơi khác sống",
+          "colloc": "residential displacement; lead to displacement",
+          "note": "Danh từ hóa mạnh mẽ miêu tả hậu quả giá nhà tăng đẩy dân địa phương đi nơi khác."
+        },
+        {
+          "word": "dividend",
+          "ipa": "/ˈdɪv.ɪ.dend/",
+          "pos": "N",
+          "vi": "lợi ích, thành quả thu được",
+          "colloc": "economic dividends; cultural dividends",
+          "note": "Dùng số nhiều 'dividends' để thay cho từ 'benefits' hoặc 'advantages' lặp đi lặp lại."
+        },
+        {
+          "word": "conservation",
+          "ipa": "/ˌkɒn.səˈveɪ.ʃən/",
+          "pos": "N",
+          "vi": "sự bảo tồn (di tích, thiên nhiên)",
+          "colloc": "heritage conservation; wildlife conservation",
+          "note": "Tránh nhầm với 'conversation' (cuộc trò chuyện) — lỗi chính tả hay gặp của người Việt."
+        },
+        {
+          "word": "artisan",
+          "ipa": "/ˌɑː.tɪˈzæn/",
+          "pos": "Adj",
+          "vi": "thuộc nghề thủ công truyền thống",
+          "colloc": "artisan crafts; artisan producers",
+          "note": "Thường dùng trước danh từ hoặc làm danh từ chỉ nghệ nhân."
+        },
+        {
+          "word": "erode",
+          "ipa": "/ɪˈrəʊd/",
+          "pos": "V",
+          "vi": "xói mòn, làm suy giảm dần",
+          "colloc": "erode community cohesion; erode cultural identity",
+          "note": "Động từ hình tượng rất tự nhiên cho văn phong IELTS Band 7.0+."
+        },
+        {
+          "word": "sustainably",
+          "ipa": "/səˈsteɪ.nə.bli/",
+          "pos": "Adv",
+          "vi": "một cách bền vững, lâu dài",
+          "colloc": "manage sustainably; develop sustainably",
+          "note": "Trạng từ đi sau động từ chính để chốt điều kiện quản lý."
+        },
+        {
+          "word": "underfund",
+          "ipa": "/ˌʌn.dəˈfʌnd/",
+          "pos": "V",
+          "vi": "cấp thiếu ngân sách, không đủ kinh phí",
+          "colloc": "chronically underfunded; otherwise underfund",
+          "note": "Thường dùng ở dạng bị động hoặc sau 'might otherwise' để nhấn mạnh vai trò nguồn thu du lịch."
+        }
+      ],
+      "sampleEssay": {
+        "prompt": "International tourism has become a huge industry in many countries. Do the advantages of this development outweigh the disadvantages?",
+        "paragraphs": [
+          {
+            "role": "1. Mở bài (Introduction)",
+            "text": "In recent decades, international travel has expanded into a major economic pillar across many nations around the world. Although rapid growth in this sector creates genuine environmental and social pressures, I believe its long-term advantages clearly outweigh the disadvantages when destinations are managed sustainably."
+          },
+          {
+            "role": "2. Thân bài 1 (Body 1 · PEEL)",
+            "text": "Admittedly, unchecked overtourism can strain local infrastructure and gradually erode community life. Surges in seasonal visitors generate excessive plastic waste and traffic congestion, while soaring demand for short-term holiday rentals pushes up monthly housing costs for ordinary local residents. For instance, several historic European districts have seen traditional neighbourhood grocers replaced by souvenir outlets as long-term families face displacement due to unaffordable rents. Left unregulated, such commercial pressures inevitably diminish both environmental quality and local cultural authenticity."
+          },
+          {
+            "role": "3. Thân bài 2 (Body 2 · PEEL)",
+            "text": "Nevertheless, the economic and conservation dividends of cross-border tourism are far more substantial. Beyond creating millions of livelihoods in hospitality, transport, and artisan crafts, visitor spending supplies governments with steady tax revenues to preserve historic monuments and fragile natural habitats that might otherwise remain underfunded. For example, entrance fees from protected national parks in developing economies directly finance anti-poaching patrols and rural infrastructure, which consequently leads to stronger local support for conservation. Cross-border encounters also challenge stereotypes and foster mutual understanding between host communities and travellers. Provided that authorities enforce sensible visitor caps, these benefits deliver enduring prosperity."
+          },
+          {
+            "role": "4. Kết bài (Conclusion)",
+            "text": "In conclusion, while mass tourism can drive up living costs and crowd popular heritage sites, its capacity to generate livelihoods, fund conservation, and bridge cultures makes it a net positive development overall. Targeted local regulations are sufficient to keep its drawbacks firmly in check."
+          }
+        ],
+        "annotations": [
+          "TR (Task Response — 7.5): Trả lời trực tiếp câu hỏi 'outweigh', đặt bên yếu hơn ở Body 1 ('Admittedly...') và bên thắng thế ở Body 2 ('Nevertheless...'), giữ lập trường nhất quán.",
+          "CC (Coherence & Cohesion — 7.5): Cấu trúc PEEL rõ nét ở cả hai thân bài; phép nối chuyển ý tự nhiên ('Admittedly', 'Nevertheless', 'Beyond...', 'Provided that') không lạm dụng máy móc.",
+          "LR (Lexical Resource — 7.5): Vốn từ học thuật chính xác theo ngữ cảnh: 'overtourism', 'erode community life', 'face displacement', 'conservation dividends', 'anti-poaching patrols', 'net positive development'.",
+          "GRA (Grammatical Range & Accuracy — 7.5): Đa dạng mệnh đề rút gọn ('Left unregulated...', 'Provided that...'), mệnh đề quan hệ phức ('that might otherwise remain underfunded', 'which consequently leads to...'), không lỗi ngữ pháp."
+        ]
+      }
+    },
+    {
+      "id": "problem",
+      "practiceId": "wb2-traffic",
+      "em": "🔧",
+      "title": "Nguyên nhân & Giải pháp (Problem / Cause – Solution)",
+      "en": "Problem / Cause & Solution",
+      "signals": "Đề bài nêu một hiện tượng tiêu cực và hỏi hai vế: 'What are the causes of this problem, and what solutions can you suggest?', 'Why is this happening, and what measures could be taken?', hoặc 'What problems does this cause, and how can they be solved?'.",
+      "hotTopics": [
+        "Ùn tắc giao thông ở các đô thị lớn (Urban Traffic Congestion)",
+        "Tình trạng béo phì ở trẻ em và lối sống ít vận động (Childhood Obesity)",
+        "Ô nhiễm rác thải nhựa và biến đổi khí hậu (Plastic Waste & Pollution)",
+        "Sức khỏe tâm thần và áp lực công việc hiện đại (Urban Stress & Burnout)",
+        "Rác thải thực phẩm ở các nước phát triển (Food Waste)",
+        "Chảy máu chất xám hoặc thất nghiệp ở thanh niên (Youth Unemployment)"
+      ],
+      "structure": [
+        {
+          "part": "1. Mở bài (Introduction)",
+          "words": "40–45 từ (2 câu)",
+          "mission": "Paraphrase vấn đề nghiêm trọng trong đề bài, rồi nêu Thesis Statement khái quát 2 nguyên nhân (hoặc vấn đề) chính cùng hướng giải pháp tương ứng."
+        },
+        {
+          "part": "2. Thân bài 1 (Body 1)",
+          "words": "95–105 từ (4–5 câu)",
+          "mission": "Trình bày 1–2 nguyên nhân (hoặc hệ quả) cốt lõi theo chuẩn PEEL: gọi tên nguyên nhân -> giải thích cơ chế phát sinh -> ví dụ thực tế -> chốt mức độ nghiêm trọng."
+        },
+        {
+          "part": "3. Thân bài 2 (Body 2)",
+          "words": "95–105 từ (4–5 câu)",
+          "mission": "Đề xuất giải pháp tương ứng trực tiếp với Body 1 theo chuẩn PEEL: nêu biện pháp & chủ thể thực hiện -> giải thích cách nó triệt tiêu nguyên nhân -> ví dụ thành phố/nước đã làm -> chốt hiệu quả."
+        },
+        {
+          "part": "4. Kết bài (Conclusion)",
+          "words": "35–40 từ (2 câu)",
+          "mission": "Tóm gọn cặp nguyên nhân – giải pháp và nhấn mạnh sự phối hợp đa bên (chính quyền, doanh nghiệp, công dân)."
+        }
+      ],
+      "stepGuides": [
+        {
+          "stepName": "Mở bài",
+          "howTo": [
+            "Câu 1: Paraphrase hiện trạng vấn đề (ví dụ: 'Daily gridlock in major metropolises has escalated into a pressing concern').",
+            "Câu 2: Tránh viết chung chung kiểu 'This essay will discuss causes and solutions'; hãy nêu thẳng lõi nguyên nhân và hướng giải quyết tương ứng."
+          ],
+          "avoid": "Đọc thật kỹ xem đề hỏi 'Causes + Solutions' hay 'Problems + Solutions': nhầm Causes thành Problems sẽ bị mất nặng điểm Task Response.",
+          "linkers": [
+            {
+              "phrase": "... has escalated into a pressing concern",
+              "use": "Mở câu paraphrase nâng tầm học thuật thay cho 'is a big problem'",
+              "punct": "Không đặt dấu phẩy trước into."
+            },
+            {
+              "phrase": "This trend stems primarily from",
+              "use": "Giới thiệu tóm tắt nguyên nhân ngay trong câu Thesis",
+              "punct": "Theo sau là cụm danh từ N1 and N2, không thêm dấu phẩy."
+            },
+            {
+              "phrase": "yet it can be mitigated through",
+              "use": "Nối hướng giải pháp ngay trong Thesis để bài có khung định hướng rõ",
+              "punct": "Đặt dấu phẩy trước yet khi nối 2 mệnh đề độc lập."
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 1",
+          "howTo": [
+            "Câu 1 [Point]: Câu chủ đề gọi tên 2 nguyên nhân gốc rễ tạo nên vấn đề.",
+            "Câu 2 [Explain]: Giải thích hai yếu tố đó tương tác với nhau thế nào trong đời sống hằng ngày.",
+            "Câu 3 [Example]: Ví dụ cụ thể về bối cảnh các siêu đô thị đang phát triển cho thấy nguyên nhân vận hành ra sao.",
+            "Câu 4 [Link/Impact]: Hệ quả & chốt luận điểm về tình trạng bế tắc kéo dài nếu giữ nguyên hiện trạng."
+          ],
+          "avoid": "Không đưa giải pháp sang Body 1 (viết nguyên nhân 1 + giải pháp 1 chung đoạn dễ bị rối khi chuyển ý); tách riêng Body 1 = Causes, Body 2 = Solutions là an toàn và mạch lạc nhất.",
+          "linkers": [
+            {
+              "phrase": "... stems primarily from",
+              "use": "Mở câu Point nêu nguồn gốc vấn đề chính xác",
+              "punct": "Không tách chủ ngữ và động từ stems bằng dấu phẩy."
+            },
+            {
+              "phrase": "Compoundingly,",
+              "use": "Nối thêm nguyên nhân thứ hai cộng hưởng làm vấn đề trầm trọng hơn",
+              "punct": "Luôn có dấu phẩy ngay sau cụm từ nối ở đầu câu."
+            },
+            {
+              "phrase": "For example,",
+              "use": "Mở câu Example minh họa nguyên nhân tại các thành phố cụ thể",
+              "punct": "Đầu câu và bắt buộc có dấu phẩy sau example."
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 2",
+          "howTo": [
+            "Câu 1 [Point]: Câu chủ đề giới thiệu cặp giải pháp nhắm thẳng vào nguyên nhân ở Body 1 (gồm chủ thể hành động).",
+            "Câu 2 [Explain]: Giải thích cơ chế khiến người dân thay đổi hành vi khi giải pháp được thực thi.",
+            "Câu 3 [Example]: Ví dụ cụ thể một mô hình thực tế đã chứng minh hiệu quả.",
+            "Câu 4 [Link/Impact]: Hệ quả & chốt luận điểm khi kết hợp đồng bộ các biện pháp."
+          ],
+          "avoid": "Tránh đưa giải pháp chung chung, thiếu khả thi kiểu 'Governments should raise awareness' hay 'People should stop using cars' mà không nói công cụ thực hiện.",
+          "linkers": [
+            {
+              "phrase": "Tackling this issue requires",
+              "use": "Mở câu Point giải pháp dứt khoát bằng danh động từ",
+              "punct": "Theo sau là cụm danh từ hoặc V-ing, không dùng dấu phẩy."
+            },
+            {
+              "phrase": "Moreover,",
+              "use": "Bổ sung giải pháp hỗ trợ đi kèm (như thu phí giờ cao điểm)",
+              "punct": "Đầu câu có dấu phẩy sau Moreover; tránh viết '..., moreover, ...'."
+            },
+            {
+              "phrase": "For instance,",
+              "use": "Dẫn mô hình thực tế (như Singapore) chứng minh giải pháp chạy được",
+              "punct": "Đứng đầu câu kèm dấu phẩy ngay sau instance."
+            }
+          ]
+        },
+        {
+          "stepName": "Kết bài",
+          "howTo": [
+            "Câu 1: Tóm tắt lại nguyên nhân cốt lõi và bộ giải pháp vừa đề xuất bằng từ khác.",
+            "Câu 2: Nhấn mạnh rằng chỉ một biện pháp đơn lẻ sẽ không đủ nếu thiếu sự phối hợp giữa nhà nước và doanh nghiệp."
+          ],
+          "avoid": "Không đưa ra giải pháp hoàn toàn mới ở Kết bài mà chưa phân tích trong Body 2.",
+          "linkers": [
+            {
+              "phrase": "In conclusion,",
+              "use": "Mở câu kết bài tóm lược nguyên nhân và giải pháp",
+              "punct": "Luôn có dấu phẩy sau conclusion."
+            },
+            {
+              "phrase": "is driven largely by",
+              "use": "Tóm gọn nguyên nhân bằng cấu trúc bị động học thuật",
+              "punct": "Theo sau là cụm danh từ N1 and N2."
+            },
+            {
+              "phrase": "Only through + N",
+              "use": "Nhấn mạnh tính phối hợp đa bên ở câu chốt (có thể đảo ngữ nhẹ)",
+              "punct": "Nếu dùng đảo ngữ 'Only through X can cities...', không đặt dấu phẩy sau cụm Only through X."
+            }
+          ]
+        }
+      ],
+      "sentenceBlueprints": [
+        {
+          "name": "Thesis Statement (Nêu cặp Nguyên nhân – Giải pháp cụ thể)",
+          "formula": "This problem stems primarily from [nguyên nhân 1] and [nguyên nhân 2], yet it can be mitigated through [giải pháp 1] and [giải pháp 2].",
+          "insert": "rapid urbanisation | inadequate public transit | rail investment | demand-management pricing",
+          "example": "This problem stems primarily from rapid urbanisation and inadequate public transit, yet it can be mitigated through rail investment and demand-management pricing.",
+          "vi": "Vấn đề này bắt nguồn chủ yếu từ đô thị hóa nhanh và giao thông công cộng yếu kém, nhưng có thể được giảm thiểu nhờ đầu tư đường sắt đô thị và cơ chế thu phí điều tiết nhu cầu."
+        },
+        {
+          "name": "PEEL Topic Sentence (Mở đoạn giải pháp có chủ thể)",
+          "formula": "Alleviating [vấn đề] requires [chủ thể] to pair [biện pháp hạ tầng] with [biện pháp chính sách].",
+          "insert": "urban gridlock | municipal authorities | expanded mass transit | targeted congestion charges",
+          "example": "Alleviating urban gridlock requires municipal authorities to pair expanded mass transit with targeted congestion charges.",
+          "vi": "Việc giảm ùn tắc đô thị đòi hỏi chính quyền thành phố phải kết hợp mở rộng giao thông công cộng với thu phí ùn tắc có trọng tâm."
+        },
+        {
+          "name": "Concession (Nhượng bộ thực tế trước khi nêu giải pháp)",
+          "formula": "While expanding [hạ tầng] demands heavy initial investment, delaying action creates [tổn thất kinh tế/xã hội] that far exceed the cost.",
+          "insert": "metro networks | lost productivity and healthcare expenses",
+          "example": "While expanding metro networks demands heavy initial investment, delaying action creates lost productivity and healthcare expenses that far exceed the cost.",
+          "vi": "Dù mở rộng mạng lưới tàu điện đòi hỏi vốn đầu tư ban đầu lớn, việc trì hoãn hành động sẽ gây thất thoát năng suất và chi phí y tế vượt xa khoản đầu tư đó."
+        },
+        {
+          "name": "Cause–Effect (Mệnh đề quan hệ chỉ chuỗi hệ quả)",
+          "formula": "Rising [yếu tố đầu vào] encourages [hành vi], which consequently leads to [tình trạng bế tắc] along [không gian].",
+          "insert": "household incomes | private car ownership | severe bottlenecks along main commuter arteries",
+          "example": "Rising household incomes encourage private car ownership, which consequently leads to severe bottlenecks along main commuter arteries.",
+          "vi": "Thu nhập hộ gia đình tăng thúc đẩy sở hữu ô tô cá nhân, từ đó dẫn đến tình trạng thắt nút cổ chai nghiêm trọng trên các trục đường đi làm chính."
+        },
+        {
+          "name": "Nominalisation & Hedging (Danh từ hóa & Khả năng tác động)",
+          "formula": "The introduction of [biện pháp] is likely to discourage [hành vi], as commuters tend to shift toward [lựa chọn thay thế].",
+          "insert": "peak-hour road pricing | unnecessary solo driving | reliable rail services",
+          "example": "The introduction of peak-hour road pricing is likely to discourage unnecessary solo driving, as commuters tend to shift toward reliable rail services.",
+          "vi": "Việc áp dụng thu phí đường bộ giờ cao điểm nhiều khả năng sẽ hạn chế các chuyến lái xe một mình không cần thiết, vì người đi làm thường chuyển sang dịch vụ tàu điện đáng tin cậy."
+        }
+      ],
+      "linkerGuide": [
+        {
+          "group": "Mở luận điểm",
+          "phrases": ["One root cause of ... is", "Another contributing factor is", "Tackling this issue requires"],
+          "punct": "Cụm chủ ngữ dài (...factor is) nối trực tiếp với danh từ hoặc mệnh đề that, không chèn dấu phẩy trước is.",
+          "example": "One root cause of chronic traffic jams is the rapid concentration of jobs in city centres."
+        },
+        {
+          "group": "Giải thích nguyên nhân",
+          "phrases": ["As + S + V,", "Because of + N,", "This occurs when"],
+          "punct": "Mệnh đề 'As + S + V,' ở đầu câu luôn có dấu phẩy ngăn cách vế chính; không đặt dấu phẩy trước because khi nằm giữa câu (trừ trường hợp đặc biệt).",
+          "example": "As buses remain slow and overcrowded, commuters prefer private vehicles even for short journeys."
+        },
+        {
+          "group": "Đưa ví dụ cụ thể",
+          "phrases": ["For instance,", "For example,", "A well-documented case is"],
+          "punct": "For instance / For example ở đầu câu bắt buộc có dấu phẩy; theo sau là mệnh đề đầy đủ S + V.",
+          "example": "For instance, Singapore pairs electronic road pricing with dense metro coverage to keep downtown traffic flowing."
+        },
+        {
+          "group": "Đối lập & Nhượng bộ",
+          "phrases": ["However,", "Rather than + V-ing,", "Despite + N/V-ing,"],
+          "punct": "Despite + danh từ (KHÔNG dùng 'Despite of' hay 'Despite + S + V') và đặt dấu phẩy sau cụm Despite khi đứng đầu câu.",
+          "example": "Despite high urban density, well-connected cities can prevent gridlock through coordinated transit planning."
+        },
+        {
+          "group": "Hệ quả & Kết luận",
+          "phrases": ["Consequently,", "Therefore,", "In conclusion,", ", thereby + V-ing"],
+          "punct": "Consequently / Therefore / In conclusion đứng đầu câu cần dấu phẩy; ', thereby + V-ing' nối trực tiếp sau dấu phẩy cuối câu.",
+          "example": "Employers can stagger start times, thereby spreading commuter demand evenly across the morning."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "gridlock",
+          "ipa": "/ˈɡrɪd.lɒk/",
+          "pos": "N",
+          "vi": "tình trạng kẹt xe cứng hoàn toàn",
+          "colloc": "daily gridlock; ease urban gridlock",
+          "note": "Danh từ mạnh và chuẩn xác hơn 'traffic jams' trong văn viết học thuật."
+        },
+        {
+          "word": "commuter",
+          "ipa": "/kəˈmjuː.tər/",
+          "pos": "N",
+          "vi": "người đi làm/học hằng ngày giữa nhà và nơi làm",
+          "colloc": "suburban commuters; daily commuters",
+          "note": "Phân biệt với 'traveller' (khách du lịch/đi lại nói chung)."
+        },
+        {
+          "word": "mitigate",
+          "ipa": "/ˈmɪt.ɪ.ɡeɪt/",
+          "pos": "V",
+          "vi": "giảm nhẹ, làm dịu bớt mức độ nghiêm trọng",
+          "colloc": "mitigate congestion; mitigate the impact of",
+          "note": "Thay cho 'solve' khi vấn đề lớn chỉ có thể giảm bớt chứ khó xóa sạch 100%."
+        },
+        {
+          "word": "inadequate",
+          "ipa": "/ɪnˈæd.ɪ.kwət/",
+          "pos": "Adj",
+          "vi": "thiếu thốn, không đáp ứng đủ nhu cầu",
+          "colloc": "inadequate infrastructure; prove inadequate",
+          "note": "Chính xác và trang trọng hơn hẳn 'not good' hay 'poor'."
+        },
+        {
+          "word": "bottleneck",
+          "ipa": "/ˈbɒt.əl.nek/",
+          "pos": "N",
+          "vi": "điểm nghẽn cổ chai (lưu thông chậm lại)",
+          "colloc": "traffic bottlenecks; eliminate bottlenecks",
+          "note": "Có thể dùng cả cho giao thông lẫn quy trình vận hành."
+        },
+        {
+          "word": "subsidise",
+          "ipa": "/ˈsʌb.sɪ.daɪz/",
+          "pos": "V",
+          "vi": "trợ giá, hỗ trợ tài chính từ ngân sách",
+          "colloc": "subsidise public transit; heavily subsidised fares",
+          "note": "Cách diễn đạt chính sách sắc bén thay cho 'make tickets cheap'."
+        },
+        {
+          "word": "stagger",
+          "ipa": "/ˈstæɡ.ər/",
+          "pos": "V",
+          "vi": "bố trí lệch giờ, phân tán khung giờ",
+          "colloc": "stagger working hours; staggered shifts",
+          "note": "Từ đắt giá cho giải pháp lệch giờ làm việc giảm ùn tắc."
+        },
+        {
+          "word": "unreliable",
+          "ipa": "/ˌʌn.rɪˈlaɪ.ə.bəl/",
+          "pos": "Adj",
+          "vi": "thiếu tin cậy, hay trễ/hỏng",
+          "colloc": "unreliable bus services; remain unreliable",
+          "note": "Tính từ nêu lý do tại sao người dân ngại dùng xe buýt công cộng."
+        }
+      ],
+      "sampleEssay": {
+        "prompt": "Traffic congestion is becoming a serious problem in many large cities. What are the causes of this problem, and what solutions can you suggest?",
+        "paragraphs": [
+          {
+            "role": "1. Mở bài (Introduction)",
+            "text": "Daily gridlock in major cities has escalated into a pressing urban challenge, costing commuters hours of lost time and worsening air quality. This problem stems primarily from rapid urbanisation and inadequate public transport, yet it can be mitigated through sustained mass transit investment and smart demand-management policies."
+          },
+          {
+            "role": "2. Thân bài 1 (Body 1 · PEEL)",
+            "text": "The root cause of urban congestion is the widening mismatch between expanding vehicle numbers and limited road capacity. As city populations and household incomes rise, more residents purchase private cars and motorbikes, which consequently leads to severe bottlenecks along arterial roads. Compoundingly, public buses in many metropolises remain slow, crowded, and unreliable, leaving commuters with little practical incentive to abandon personal vehicles. For example, in fast-growing Asian cities where suburban rail lines do not reach outer residential hubs, office workers routinely drive even for short daily trips. Road networks therefore stay locked in persistent peak-hour paralysis."
+          },
+          {
+            "role": "3. Thân bài 2 (Body 2 · PEEL)",
+            "text": "Alleviating this gridlock requires municipal authorities to pair infrastructure upgrades with targeted pricing and workplace reforms. Expanding metro lines and dedicated bus lanes—while subsidising ticket fares—provides a dependable alternative, whereas peak-hour congestion fees discourage unnecessary solo driving into central business districts. For instance, Singapore has kept downtown traffic moving smoothly despite high population density by combining electronic road pricing with dense rail coverage. Moreover, companies can allow remote work and stagger office hours, thereby spreading travel demand evenly across the morning. Together, these coordinated measures steadily ease pressure on overstretched streets."
+          },
+          {
+            "role": "4. Kết bài (Conclusion)",
+            "text": "In conclusion, urban traffic congestion is driven largely by rising private vehicle ownership and weak transit alternatives. Only through sustained investment in public transport, congestion pricing, and flexible work schedules can cities restore smooth mobility."
+          }
+        ],
+        "annotations": [
+          "TR (Task Response — 7.5): Trả lời chính xác hai yêu cầu 'causes' và 'solutions'; mỗi giải pháp ở Body 2 (tàu điện/làn xe buýt + thu phí giờ cao điểm + làm việc linh hoạt) khớp trực tiếp với nguyên nhân ở Body 1.",
+          "CC (Coherence & Cohesion — 7.5): Quy trình PEEL rõ ràng từng câu (Point -> Explain -> Example -> Link), liên kết câu chặt bằng 'Compoundingly', 'For example', 'Moreover', 'therefore'.",
+          "LR (Lexical Resource — 7.5): Từ vựng chủ đề giao thông học thuật: 'daily gridlock', 'arterial roads', 'peak-hour paralysis', 'subsidising ticket fares', 'stagger office hours', 'smooth mobility'.",
+          "GRA (Grammatical Range & Accuracy — 7.5): Dùng tự nhiên câu đảo ngữ ở Kết bài ('Only through... can cities...'), cụm phân từ ('leaving commuters...', 'thereby spreading...'), và mệnh đề quan hệ nối hệ quả."
+        ]
+      }
+    },
+    {
+      "id": "twopart",
+      "practiceId": "wb2-twopart-remote",
+      "em": "❓",
+      "title": "Câu hỏi hai phần (Two-Part / Direct Questions)",
+      "en": "Two-Part · Direct Questions",
+      "signals": "Cuối đề có hai câu hỏi trực tiếp tách biệt nhau: 'Why is this happening? Is this a positive or negative development?', 'What are the reasons? What effects does it have?', hoặc 'Why do people do this? Is it better to X or Y?'. Phải trả lời đủ cả 2 câu hỏi.",
+      "hotTopics": [
+        "Làm việc từ xa tại nhà phổ biến hơn (Remote Work Expansion)",
+        "Giới trẻ dành nhiều giờ mỗi ngày cho điện thoại (Smartphone Overuse)",
+        "Ngày càng nhiều người sống độc thân ở đô thị (Living Alone Trend)",
+        "Người dân trì hoãn kết hôn và sinh con muộn (Delayed Parenthood)",
+        "Người tiêu dùng mua sắm trực tuyến thay cửa hàng truyền thống (E-commerce Shift)",
+        "Giới trẻ thay đổi công việc liên tục (Job-Hopping Culture)"
+      ],
+      "structure": [
+        {
+          "part": "1. Mở bài (Introduction)",
+          "words": "40–45 từ (2 câu)",
+          "mission": "Paraphrase xu hướng trong đề, rồi viết Thesis Statement trả lời tóm tắt CẢ HAI câu hỏi (vừa nêu nguyên nhân chính vừa chốt tích cực hay tiêu cực)."
+        },
+        {
+          "part": "2. Thân bài 1 (Body 1)",
+          "words": "95–105 từ (4–5 câu)",
+          "mission": "Trả lời trọn vẹn Câu hỏi 1 (ví dụ: Tại sao xu hướng này diễn ra?) theo chuẩn PEEL 4 bước, không lan man sang đánh giá tốt/xấu."
+        },
+        {
+          "part": "3. Thân bài 2 (Body 2)",
+          "words": "95–105 từ (4–5 câu)",
+          "mission": "Trả lời trọn vẹn Câu hỏi 2 (ví dụ: Đây là xu hướng tích cực hay tiêu cực?) theo chuẩn PEEL, có thể nhượng bộ một rủi ro nhỏ để chốt lập trường cân nhắc kỹ."
+        },
+        {
+          "part": "4. Kết bài (Conclusion)",
+          "words": "35–40 từ (2 câu)",
+          "mission": "Tóm tắt câu trả lời cho cả hai câu hỏi bằng cách diễn đạt mới, khẳng định quan điểm cuối cùng."
+        }
+      ],
+      "stepGuides": [
+        {
+          "stepName": "Mở bài",
+          "howTo": [
+            "Câu 1: Paraphrase bối cảnh thay đổi nêu ở đề bài (tránh lặp lại cụm 'more and more companies').",
+            "Câu 2: Viết Thesis trả lời trực diện cả 2 câu hỏi — tóm tắt động lực tạo nên xu hướng và chốt rõ bạn đánh giá nó tích cực hay tiêu cực."
+          ],
+          "avoid": "Lỗi nặng nhất ở Two-part là chỉ trả lời một câu hỏi trong Thesis (hoặc trả lời qua loa bằng 'This essay will answer both questions' mà không đưa câu trả lời thật).",
+          "linkers": [
+            {
+              "phrase": "An increasing number of organisations are adopting",
+              "use": "Paraphrase học thuật thay cho 'More and more companies are allowing'",
+              "punct": "Nối thẳng cụm danh từ, không dùng dấu phẩy."
+            },
+            {
+              "phrase": "This shift is driven by",
+              "use": "Trả lời ngắn gọn Câu hỏi 1 ngay trong Thesis",
+              "punct": "Theo sau là danh từ/cụm danh từ N1 and N2."
+            },
+            {
+              "phrase": "and overall I regard it as",
+              "use": "Chốt câu trả lời cho Câu hỏi 2 trong cùng câu Thesis",
+              "punct": "Đặt dấu phẩy trước and khi nối hai mệnh đề độc lập."
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 1",
+          "howTo": [
+            "Câu 1 [Point]: Câu chủ đề trả lời thẳng Câu hỏi 1 bằng 1–2 động lực chính.",
+            "Câu 2 [Explain]: Giải thích cơ chế công nghệ và kinh tế khiến doanh nghiệp cùng nhân viên lựa chọn mô hình đó.",
+            "Câu 3 [Example]: Ví dụ cụ thể về các ngành hoặc doanh nghiệp đã vận hành thành công từ xa.",
+            "Câu 4 [Link/Impact]: Hệ quả & chốt luận điểm, khẳng định lý do xu hướng trở thành chuẩn mực mới."
+          ],
+          "avoid": "Không trộn câu trả lời của Câu hỏi 2 vào Body 1; hãy giữ ranh giới 1 đoạn = 1 câu hỏi thật rõ để giám khảo chấm Cohesion cao.",
+          "linkers": [
+            {
+              "phrase": "Two key factors explain",
+              "use": "Mở câu Point cho câu hỏi 'Why is this happening?' rất gãy gọn",
+              "punct": "Nối thẳng cụm danh từ phía sau, không thêm dấu phẩy."
+            },
+            {
+              "phrase": "Meanwhile,",
+              "use": "Đưa vào yếu tố thứ hai diễn ra song song (chi phí mặt bằng)",
+              "punct": "Đứng đầu câu, luôn có dấu phẩy ngay sau Meanwhile."
+            },
+            {
+              "phrase": "For instance,",
+              "use": "Giới thiệu ví dụ thực tế về ngành nghề áp dụng hiệu quả",
+              "punct": "Đầu câu kèm dấu phẩy ngay sau instance."
+            }
+          ]
+        },
+        {
+          "stepName": "Thân bài 2",
+          "howTo": [
+            "Câu 1 [Point]: Câu chủ đề trả lời thẳng Câu hỏi 2 (tích cực hay tiêu cực) kèm điều kiện bảo vệ.",
+            "Câu 2 [Explain]: Giải thích lợi ích thiết thực đối với nhân viên và môi trường, đồng thời thừa nhận ngắn gọn rủi ro cô lập hoặc quá tải giờ làm.",
+            "Câu 3 [Example]: Ví dụ cụ thể về mô hình kết hợp (hybrid) cân bằng cả hiệu suất lẫn gắn kết.",
+            "Câu 4 [Link/Impact]: Hệ quả & chốt luận điểm khẳng định giá trị ròng tích cực của xu hướng."
+          ],
+          "avoid": "Nếu câu hỏi 2 là 'Is this a positive or negative development?', đừng trả lời nước đôi không rõ nghiêng về bên nào; hãy chọn bên rõ ràng và xử lý mặt còn lại như điểm lưu ý.",
+          "linkers": [
+            {
+              "phrase": "Overall, I view this development as",
+              "use": "Mở câu Point trả lời trực diện Câu hỏi 2",
+              "punct": "Đặt dấu phẩy sau Overall."
+            },
+            {
+              "phrase": "Although + S + V,",
+              "use": "Nhượng bộ khéo mặt hạn chế (cô đơn/mất ranh giới) trong câu Explain",
+              "punct": "Có dấu phẩy giữa vế nhượng bộ và vế chính; không dùng 'but'."
+            },
+            {
+              "phrase": "Therefore,",
+              "use": "Chốt câu Link/Impact khẳng định xu hướng đáng khuyến khích",
+              "punct": "Đứng đầu câu kèm dấu phẩy sau Therefore."
+            }
+          ]
+        },
+        {
+          "stepName": "Kết bài",
+          "howTo": [
+            "Câu 1: Nhắc lại hai câu trả lời — động lực tạo ra xu hướng (Câu hỏi 1) và đánh giá tích cực có kiểm soát (Câu hỏi 2).",
+            "Câu 2: Chốt bằng một khuyến nghị ngắn giúp tối đa hóa lợi ích."
+          ],
+          "avoid": "Không bỏ quên câu trả lời cho Câu hỏi 1 khi viết Kết bài; một kết bài chỉ nói 'In conclusion, this is positive' bị xem là tổng kết thiếu vế.",
+          "linkers": [
+            {
+              "phrase": "In conclusion,",
+              "use": "Mở đầu đoạn kết tổng hợp cả 2 câu hỏi",
+              "punct": "Luôn có dấu phẩy sau conclusion."
+            },
+            {
+              "phrase": "is largely fuelled by",
+              "use": "Tóm tắt lại nguyên nhân Câu hỏi 1 ngắn gọn",
+              "punct": "Theo sau là cụm danh từ N1 and N2."
+            },
+            {
+              "phrase": "Provided that + S + V,",
+              "use": "Đặt điều kiện đảm bảo tính bền vững ở câu cuối",
+              "punct": "Có dấu phẩy ngăn cách vế Provided that và mệnh đề chính."
+            }
+          ]
+        }
+      ],
+      "sentenceBlueprints": [
+        {
+          "name": "Thesis Statement (Trả lời trọn vẹn cả 2 câu hỏi)",
+          "formula": "This shift is largely fuelled by [nguyên nhân 1] and [nguyên nhân 2], and overall I regard it as a [tích cực/tiêu cực] development.",
+          "insert": "cloud collaboration tools | rising office overheads | predominantly positive",
+          "example": "This shift is largely fuelled by cloud collaboration tools and rising office overheads, and overall I regard it as a predominantly positive development.",
+          "vi": "Sự dịch chuyển này chủ yếu được thúc đẩy bởi công cụ cộng tác đám mây và chi phí văn phòng tăng cao, và nhìn chung tôi xem đây là một bước phát triển phần lớn tích cực."
+        },
+        {
+          "name": "PEEL Topic Sentence (Mở đoạn cho Câu hỏi 1)",
+          "formula": "Two primary forces explain why [xu hướng] has become [tính chất phổ biến] across [lĩnh vực].",
+          "insert": "home-based work | firmly established | knowledge-intensive industries",
+          "example": "Two primary forces explain why home-based work has become firmly established across knowledge-intensive industries.",
+          "vi": "Hai động lực chính lý giải tại sao làm việc tại nhà đã trở nên vững chắc trong các ngành thâm dụng tri thức."
+        },
+        {
+          "name": "Concession (Thừa nhận rủi ro trong đánh giá tích cực)",
+          "formula": "Although [rủi ro] can trigger [hệ quả xấu] if unchecked, [lợi ích cốt lõi] far outweighs this concern when [biện pháp].",
+          "insert": "prolonged isolation | burnout | daily time savings and emission cuts | clear boundaries are set",
+          "example": "Although prolonged isolation can trigger burnout if unchecked, daily time savings and emission cuts far outweigh this concern when clear boundaries are set.",
+          "vi": "Dù sự cô lập kéo dài có thể gây kiệt sức nếu thiếu kiểm soát, việc tiết kiệm thời gian đi lại hằng ngày và giảm khí thải vẫn vượt trội hơn mối lo này khi ranh giới rõ ràng được thiết lập."
+        },
+        {
+          "name": "Cause–Effect (Mệnh đề quan hệ chỉ kết quả vận hành)",
+          "formula": "[Công cụ/Chính sách] enables [đối tượng] to [hành động], which consequently leads to [kết quả 1] and [kết quả 2].",
+          "insert": "High-speed broadband | dispersed teams | coordinate projects seamlessly | lower real-estate costs and wider talent access",
+          "example": "High-speed broadband enables dispersed teams to coordinate projects seamlessly, which consequently leads to lower real-estate costs and wider talent access.",
+          "vi": "Internet tốc độ cao giúp các nhóm phân tán điều phối dự án trơn tru, từ đó dẫn đến chi phí mặt bằng thấp hơn và khả năng tiếp cận nguồn nhân lực rộng hơn."
+        },
+        {
+          "name": "Nominalisation & Hedging (Danh từ hóa & Diễn đạt chừng mực)",
+          "formula": "The elimination of [hoạt động] is likely to enhance [danh từ kết quả], as employees tend to experience [trạng thái].",
+          "insert": "exhausting daily commutes | work-life balance | lower stress and higher autonomy",
+          "example": "The elimination of exhausting daily commutes is likely to enhance work-life balance, as employees tend to experience lower stress and higher autonomy.",
+          "vi": "Việc loại bỏ những chuyến đi làm mệt mỏi hằng ngày nhiều khả năng sẽ nâng cao sự cân bằng công việc – cuộc sống, bởi nhân viên thường ít căng thẳng hơn và chủ động hơn."
+        }
+      ],
+      "linkerGuide": [
+        {
+          "group": "Mở luận điểm",
+          "phrases": ["Two key factors explain", "Overall, I view this trend as", "Another major driver is"],
+          "punct": "Overall, ở đầu câu bắt buộc có dấu phẩy; các cấu trúc mệnh đề đầy đủ (Two key factors explain why...) nối liền không thêm dấu phẩy.",
+          "example": "Overall, I view this shift toward remote work as a highly beneficial development for modern societies."
+        },
+        {
+          "group": "Giải thích nguyên nhân",
+          "phrases": ["Because + S + V,", "Owing to + N,", "Specifically,"],
+          "punct": "Specifically, đặt đầu câu có dấu phẩy; Because/Owing to đặt đầu câu cần dấu phẩy ngăn cách vế chính.",
+          "example": "Specifically, cloud software allows employees to edit shared files and run video briefings from any location."
+        },
+        {
+          "group": "Đưa ví dụ cụ thể",
+          "phrases": ["For instance,", "For example,", "A clear case in point is"],
+          "punct": "For instance / For example ở đầu câu luôn có dấu phẩy; tránh đặt chúng ở đầu một cụm từ thiếu động từ.",
+          "example": "For example, hybrid schedules combining three home-working days with two office days preserve both autonomy and team cohesion."
+        },
+        {
+          "group": "Đối lập & Nhượng bộ",
+          "phrases": ["Although + S + V,", "However,", "Even so,"],
+          "punct": "Không viết ', however,' để nối 2 câu độc lập! Chấm câu rồi viết 'However,' hoặc dùng '; however,'.",
+          "example": "Blurred work-life boundaries can cause stress; however, right-to-disconnect policies prevent after-hours overload."
+        },
+        {
+          "group": "Hệ quả & Kết luận",
+          "phrases": ["Consequently,", "Therefore,", "In conclusion,", ", thereby + V-ing"],
+          "punct": "Consequently / Therefore / In conclusion đứng đầu câu luôn cần dấu phẩy; ', thereby + V-ing' rút gọn hệ quả ở cuối câu.",
+          "example": "Firms can downsize costly downtown offices, thereby redirecting funds toward employee training and digital security."
+        }
+      ],
+      "vocab": [
+        {
+          "word": "overhead",
+          "ipa": "/ˈəʊ.və.hed/",
+          "pos": "N",
+          "vi": "chi phí vận hành cố định (thuê mặt bằng, điện nước)",
+          "colloc": "office overheads; slash operating overheads",
+          "note": "Thường dùng ở dạng số nhiều 'overheads' khi nói về chi phí duy trì văn phòng."
+        },
+        {
+          "word": "dispersed",
+          "ipa": "/dɪˈspɜːst/",
+          "pos": "Adj",
+          "vi": "phân tán về mặt địa lý",
+          "colloc": "geographically dispersed teams; a dispersed workforce",
+          "note": "Từ thay thế chuẩn xác và ngắn gọn cho 'working in different places'."
+        },
+        {
+          "word": "autonomy",
+          "ipa": "/ɔːˈtɒn.ə.mi/",
+          "pos": "N",
+          "vi": "quyền tự chủ trong công việc",
+          "colloc": "greater autonomy; personal autonomy",
+          "note": "Danh từ không đếm được, diễn tả điểm cộng lớn nhất của làm việc linh hoạt."
+        },
+        {
+          "word": "burnout",
+          "ipa": "/ˈbɜːn.aʊt/",
+          "pos": "N",
+          "vi": "tình trạng kiệt sức nghề nghiệp",
+          "colloc": "trigger burnout; prevent employee burnout",
+          "note": "Viết liền 1 từ khi làm danh từ (phân biệt với cụm động từ 'burn out')."
+        },
+        {
+          "word": "hybrid",
+          "ipa": "/ˈhaɪ.brɪd/",
+          "pos": "Adj",
+          "vi": "kết hợp (trực tuyến và tại văn phòng)",
+          "colloc": "hybrid work schedules; a hybrid model",
+          "note": "Từ khóa thời sự cực hữu ích trong mọi bài viết về môi trường làm việc hiện đại."
+        },
+        {
+          "word": "cohesion",
+          "ipa": "/kəʊˈhiː.ʒən/",
+          "pos": "N",
+          "vi": "sự gắn kết tập thể",
+          "colloc": "team cohesion; foster social cohesion",
+          "note": "Ghép mượt với động từ 'foster', 'maintain', hoặc 'preserve'."
+        },
+        {
+          "word": "predominantly",
+          "ipa": "/prɪˈdɒm.ɪ.nənt.li/",
+          "pos": "Adv",
+          "vi": "chủ yếu, phần lớn là",
+          "colloc": "predominantly positive; predominantly digital",
+          "note": "Trạng từ cực hay để điều chỉnh mức độ khẳng định ở câu Thesis."
+        },
+        {
+          "word": "blur",
+          "ipa": "/blɜːr/",
+          "pos": "V",
+          "vi": "làm mờ ranh giới",
+          "colloc": "blur work-life boundaries; lines have blurred",
+          "note": "Collocation rất tự nhiên khi bàn về rủi ro làm việc tại nhà."
+        }
+      ],
+      "sampleEssay": {
+        "prompt": "More and more companies are allowing employees to work remotely from home rather than in an office. Why is this happening? Is this a positive or negative development?",
+        "paragraphs": [
+          {
+            "role": "1. Mở bài (Introduction)",
+            "text": "An increasing number of organisations now permit staff to work from home instead of commuting daily to traditional offices. This workplace shift is largely fuelled by digital collaboration tools and rising real-estate overheads, and overall I regard it as a predominantly positive development."
+          },
+          {
+            "role": "2. Thân bài 1 (Body 1 · PEEL)",
+            "text": "Two key factors explain why remote arrangements have become widely adopted across modern industries. Advances in high-speed broadband and cloud software allow geographically dispersed teams to share files and hold video briefings seamlessly, making constant physical presence unnecessary for many knowledge-based roles. Meanwhile, soaring downtown rents push employers to downsize office floor space and widen recruitment beyond one city, which consequently leads to substantial cost savings. For instance, numerous technology firms reduced expensive central headquarters after observing that remote teams consistently met quarterly targets. Flexible work has therefore evolved into a financially sensible operational norm."
+          },
+          {
+            "role": "3. Thân bài 2 (Body 2 · PEEL)",
+            "text": "Overall, I view this trend as highly beneficial, provided that clear boundaries protect staff wellbeing. Eliminating tiring daily commutes saves workers valuable hours each week, enhances personal autonomy, and lowers transport emissions across congested cities. Although prolonged isolation and blurred work-life lines can trigger burnout if managers expect constant online availability, sensible company rules readily prevent such harm. For example, hybrid schedules combining three home-working days with two office days preserve both individual focus and team cohesion. When supported by right-to-disconnect policies, remote working markedly improves quality of life and productivity."
+          },
+          {
+            "role": "4. Kết bài (Conclusion)",
+            "text": "In conclusion, remote work is driven by modern connectivity and corporate cost pressures, and it represents a positive step forward overall. Provided that companies enforce balanced hybrid policies, both employers and workers stand to benefit significantly."
+          }
+        ],
+        "annotations": [
+          "TR (Task Response — 7.5): Trả lời trọn vẹn cả 2 câu hỏi trong Thesis, phân tách rành mạch Body 1 cho nguyên nhân ('Why?') và Body 2 cho đánh giá ('Positive or negative?') rồi tổng kết đủ 2 vế ở Conclusion.",
+          "CC (Coherence & Cohesion — 7.5): Mỗi thân bài triển khai đủ 4 nhịp PEEL (Point -> Explain -> Example -> Link), liên kết câu tự nhiên bằng 'Meanwhile', 'For instance', 'Although', 'therefore'.",
+          "LR (Lexical Resource — 7.5): Collocation chính xác theo chủ đề công việc hiện đại: 'real-estate overheads', 'geographically dispersed teams', 'knowledge-based roles', 'personal autonomy', 'blurred work-life lines', 'team cohesion'.",
+          "GRA (Grammatical Range & Accuracy — 7.5): Kết hợp đa dạng mệnh đề phân từ ('making constant physical presence unnecessary...', 'Eliminating tiring daily commutes...'), câu điều kiện trang trọng ('provided that...'), và mệnh đề quan hệ nối hệ quả."
+        ]
+      }
+    }
+  ]
+}

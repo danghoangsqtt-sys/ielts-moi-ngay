@@ -3,12 +3,56 @@ import { esc } from './utils.js';
 
 export function chartSVG(ch) {
   if (!ch) return '';
+  const PAL = ['#2383e2', '#448361', '#cb912f', '#9065b0', '#d44c47', '#0891b2'];
   if (ch.kind === 'table' && Array.isArray(ch.rows) && ch.rows.length) {
     const head = Array.isArray(ch.headers) && ch.headers.length
       ? `<thead><tr>${ch.headers.map((h) => `<th>${esc(String(h))}</th>`).join('')}</tr></thead>`
       : '';
     const body = ch.rows.map((r) => `<tr>${r.map((c, j) => (j ? `<td>${esc(String(c))}</td>` : `<th>${esc(String(c))}</th>`)).join('')}</tr>`).join('');
     return `<div class="chartbox"><div class="small muted center" style="font-weight:600;margin-bottom:6px">${esc(ch.title || '')}</div>
+      <div class="t1-tbl-wrap"><table class="t1-tbl">${head}<tbody>${body}</tbody></table></div></div>`;
+  }
+  if (ch.kind === 'pie' && Array.isArray(ch.pies) && ch.pies.length) {
+    const names = (ch.pies[0]?.rows || []).map((r) => r[0]);
+    const renderOne = (pie) => {
+      const tot = (pie.rows || []).reduce((s, r) => s + Number(r[1] || 0), 0) || 1;
+      let ang = -Math.PI / 2;
+      const segs = (pie.rows || []).map(([, val], k) => {
+        const v = Number(val || 0);
+        const a0 = ang; const a1 = ang + (v / tot) * Math.PI * 2; ang = a1;
+        const big = a1 - a0 > Math.PI ? 1 : 0;
+        const pt = (a, r = 48) => `${(58 + r * Math.cos(a)).toFixed(1)},${(58 + r * Math.sin(a)).toFixed(1)}`;
+        const mid = (a0 + a1) / 2;
+        const [lx, ly] = pt(mid, 31).split(',');
+        return `<path d="M58,58 L${pt(a0)} A48,48 0 ${big} 1 ${pt(a1)} Z" fill="${PAL[k % PAL.length]}" stroke="#fff" stroke-width="1.5"/>${v >= 6 ? `<text x="${lx}" y="${(+ly + 3.5).toFixed(1)}" font-size="9.5" font-weight="700" text-anchor="middle" fill="#fff">${v}%</text>` : ''}`;
+      }).join('');
+      return `<div class="wb-pie-one"><svg viewBox="0 0 116 116" width="116" height="116" role="img" aria-label="${esc(pie.label || '')}">${segs}</svg>${pie.label ? `<div class="small muted center"><b>${esc(pie.label)}</b></div>` : ''}</div>`;
+    };
+    const legend = names.map((nm, k) => `<span class="cleg"><i style="background:${PAL[k % PAL.length]}"></i>${esc(nm)}</span>`).join('');
+    return `<div class="chartbox"><div class="small muted center" style="font-weight:600;margin-bottom:6px">${esc(ch.title || '')}</div>
+      <div class="wb-pies">${ch.pies.map(renderOne).join('')}</div>
+      <div class="row center" style="justify-content:center;gap:10px;margin-top:6px;flex-wrap:wrap">${legend}</div></div>`;
+  }
+  if (ch.kind === 'process' && Array.isArray(ch.steps) && ch.steps.length) {
+    return `<div class="chartbox"><div class="small muted center" style="font-weight:600;margin-bottom:8px">${esc(ch.title || '')}</div>
+      <div class="wb-proc">${ch.steps.map((st, idx) => `<div class="wb-proc-step"><span class="tag blue">${idx + 1}</span><span>${esc(st.replace(/^\d+\.\s*/, ''))}</span></div>${idx < ch.steps.length - 1 ? '<div class="wb-proc-arr">↓</div>' : ''}`).join('')}</div></div>`;
+  }
+  if (ch.kind === 'map' && ch.before && ch.after) {
+    const col = (side, cls) => `<div class="wb-map-col ${cls}"><div class="wb-map-yr">${esc(side.year || '')}</div><ul>${(side.zones || []).map((z) => `<li>${esc(z)}</li>`).join('')}</ul></div>`;
+    return `<div class="chartbox"><div class="small muted center" style="font-weight:600;margin-bottom:8px">${esc(ch.title || '')}</div>
+      <div class="wb-map-grid">${col(ch.before, 'is-before')}${col(ch.after, 'is-after')}</div></div>`;
+  }
+  if (ch.kind === 'mixed' && ch.bar && ch.table) {
+    const mx = Math.max(10, ...(ch.bar.values || [10]));
+    const u = ch.bar.unit || '%';
+    const bars = (ch.bar.labels || []).map((lb, i) => {
+      const v = Number(ch.bar.values?.[i] || 0);
+      return `<div class="t1-bar"><span class="t1-bn">${esc(lb)}</span><span class="t1-bt"><i style="width:${Math.round((v / mx) * 100)}%;background:${PAL[i % PAL.length]}">${v}${esc(u)}</i></span></div>`;
+    }).join('');
+    const head = `<thead><tr>${(ch.table.headers || []).map((h) => `<th>${esc(String(h))}</th>`).join('')}</tr></thead>`;
+    const body = (ch.table.rows || []).map((r) => `<tr>${r.map((c, j) => (j ? `<td>${esc(String(c))}</td>` : `<th>${esc(String(c))}</th>`)).join('')}</tr>`).join('');
+    return `<div class="chartbox"><div class="small muted center" style="font-weight:600;margin-bottom:6px">${esc(ch.title || '')}</div>
+      <div style="margin-bottom:10px">${bars}</div>
       <div class="t1-tbl-wrap"><table class="t1-tbl">${head}<tbody>${body}</tbody></table></div></div>`;
   }
   if (!Array.isArray(ch.series) || !ch.series.length) return '';

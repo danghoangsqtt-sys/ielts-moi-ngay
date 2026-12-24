@@ -1,11 +1,11 @@
 # IELTS Mỗi Ngày - Tracker
 
 ## Current State
-- **Milestone**: Vá điểm nóng, Band 4–5 → 7.0+, Ngữ pháp xoay vòng + Tiền tố/Hậu tố & Trung tâm Viết 7.0+ · v3.28.x
-- **Current Phase**: Phase H1 + 41A–41D + 42 + 43 (`v3.28.0` · `ielts-v203` · đã đẩy `main`)
-- **Current Task**: Hoàn tất & đã đẩy `main` trọn bộ `v3.25.1`–`v3.28.0` (`ielts-v203`). Tồn đọng tùy chọn: Phase 41E (15 Đọc + 10 Nghe thêm WB), 25B, 25C, 26C.
-- **Last Activity**: 2026-12-24 · Phase 43 (`v3.28.0` · `ielts-v203` · đã đẩy `main`)
-- **Main**: `v3.28.0` (`ielts-v203`, đã đẩy `origin/main` ngày 24/12/2026).
+- **Milestone**: Cẩm nang 12 Dạng bài & Viết từng bước chuyên sâu Task 1–2 · v3.29.x
+- **Current Phase**: Phase 44 (`v3.29.0` · `ielts-v204` · đã đẩy `main`)
+- **Current Task**: Hoàn tất & đã đẩy `main` Phase 44 (`v3.29.0` / `ielts-v204`: Cẩm nang tổng hợp 12 dạng bài 7 T1 + 5 T2 kèm bài mẫu 7.0+ có phân tích, mở rộng `build.json` lên 22 đề đủ 12 dạng, hướng dẫn viết từng câu + từ nối + thành lập câu + từ vựng + soi lỗi từng đoạn ngay trong `write-build.js`). Tồn đọng tùy chọn: Phase 41E, 25B, 25C, 26C.
+- **Last Activity**: 2026-12-24 · Phase 44 (`v3.29.0` · `ielts-v204` · đã đẩy `main`)
+- **Main**: `v3.29.0` (`ielts-v204`, đã đẩy `origin/main` ngày 24/12/2026).
 
 ## Progress Overview
 ```
