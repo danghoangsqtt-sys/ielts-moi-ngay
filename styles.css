@@ -3803,3 +3803,56 @@ details.wf-sec>summary{cursor:pointer;list-style:none}
   .wb-map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wb-lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* ===== Trang trí Noel (v3.30.0) · js/xmas.js · chỉ lớp trang trí, không chặn chạm ===== */
+#xmasSnow{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.9;transition:opacity .4s}
+body.xmas-quiet #xmasSnow,body.xmas-still #xmasSnow{opacity:0}
+.xmas .top{position:sticky}
+.xmas .top::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:6px;pointer-events:none;z-index:1;
+  background:radial-gradient(circle at 6px 3px,var(--red) 0 2.2px,transparent 2.6px) 0 0/36px 6px repeat-x,
+             radial-gradient(circle at 18px 3px,#e0a526 0 2.2px,transparent 2.6px) 0 0/36px 6px repeat-x,
+             radial-gradient(circle at 30px 3px,var(--green) 0 2.2px,transparent 2.6px) 0 0/36px 6px repeat-x;
+  opacity:.85;animation:xmasGlow 3.2s ease-in-out infinite}
+@keyframes xmasGlow{0%,100%{opacity:.85}50%{opacity:.45}}
+body.xmas-quiet .top::after,body.xmas-still .top::after{animation:none;opacity:0}
+body.xmas-still .top::after{opacity:.6}
+/* Mũ Noel nhỏ trên biểu tượng đầu trang Hôm nay */
+.xmas .today-head .page-icon{position:relative;overflow:visible}
+.xmas .today-head .page-icon::before{content:"";position:absolute;left:-5px;top:-11px;width:26px;height:22px;transform:rotate(-14deg);pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22'><path d='M3 18C4 8 11 2 20 3c-3 3-3 8-1 15z' fill='%23d44c47'/><rect x='1' y='16' width='22' height='5' rx='2.5' fill='%23fff' stroke='%23e3e2e0'/><circle cx='21' cy='4' r='3' fill='%23fff' stroke='%23e3e2e0'/></svg>") center/contain no-repeat}
+.xmas-banner{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--red) 22%,transparent);border-radius:8px;background:color-mix(in srgb,var(--red) 6%,var(--bg));font-size:.88rem;color:var(--text)}
+.xmas-banner-tx{flex:1}
+.xmas-banner-x{border:0;background:transparent;font-size:1.2rem;line-height:1;cursor:pointer;color:var(--muted);min-width:32px;min-height:32px;border-radius:6px}
+.xmas-banner-x:hover{background:var(--hover)}
+@media (prefers-reduced-motion:reduce){.xmas .top::after{animation:none}}
+
+/* --- v3.30.1: nút, khung, thanh tab, cây thông + ông già Noel (chỉ trang Hôm nay; màn học giữ nguyên) --- */
+body.xmas .tabs::after{content:"";position:absolute;left:0;right:0;top:-3px;height:3px;pointer-events:none;background:repeating-linear-gradient(135deg,#d44c47 0 6px,#fff 6px 12px)}
+@media (min-width:600px) and (orientation:portrait) and (max-width:839px),(min-width:840px){
+  body.xmas .tabs::after{left:auto;top:0;bottom:0;right:-3px;width:3px;height:auto;background:repeating-linear-gradient(45deg,#d44c47 0 6px,#fff 6px 12px)}
+}
+body.xmas .tabs button.active{color:var(--red)}
+@media (min-width:840px){body.xmas .tabs button[data-tab].active{background:var(--red-bg);color:var(--red)}}
+body.xmas .top-pill{border-color:color-mix(in srgb,var(--red) 32%,var(--line))}
+body.xmas-deco .btn.primary{background:#c8423c;border-color:#c8423c;color:#fff;position:relative;overflow:hidden;
+  background-image:radial-gradient(circle at 9px -1px,#fff 5px,transparent 5.6px);background-size:18px 8px;background-repeat:repeat-x;background-position:0 0}
+body.xmas-deco .btn.primary:hover:not(:disabled){background-color:#c8423c}
+body.xmas-deco .card,body.xmas-deco .hero{background-image:repeating-linear-gradient(135deg,#d44c47 0 6px,#fff 6px 12px);background-size:100% 3px;background-repeat:no-repeat;background-position:top}
+body.xmas-deco .today-head .page-icon{background:var(--red-bg)}
+.xmas-scene{margin:0 0 10px;padding:6px 8px 2px;border:1px solid color-mix(in srgb,var(--green) 28%,transparent);border-radius:10px;background:linear-gradient(#f4f8fb,#fff 70%)}
+.xmas-scene svg{display:block;width:100%;height:auto;max-height:132px}
+.xmas-scene .tw{animation:xmasTw 2.4s ease-in-out infinite}.xmas-scene .tw:nth-child(2n){animation-delay:.7s}.xmas-scene .tw:nth-child(3n){animation-delay:1.3s}
+.xmas-scene .wave{transform-origin:272px 68px;animation:xmasWave 1.6s ease-in-out infinite}
+@keyframes xmasTw{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes xmasWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+body.xmas-still .xmas-scene .tw,body.xmas-still .xmas-scene .wave{animation:none}
+@media (prefers-reduced-motion:reduce){.xmas-scene .tw,.xmas-scene .wave{animation:none}}
+/* Màn bảo vệ bản quyền: mũ Noel trên nhân vật */
+.xmas .dh-curtain-card{position:relative}
+.xmas .dh-curtain-card::before{content:"";position:absolute;left:50%;top:2px;width:62px;height:52px;margin-left:-52px;transform:rotate(-12deg);pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22'><path d='M3 18C4 8 11 2 20 3c-3 3-3 8-1 15z' fill='%23d44c47'/><rect x='1' y='16' width='22' height='5' rx='2.5' fill='%23fff' stroke='%23e3e2e0'/><circle cx='21' cy='4' r='3' fill='%23fff' stroke='%23e3e2e0'/></svg>") center/contain no-repeat}
+
+/* --- v3.30.2: mở rộng sang các màn hub (Trò chơi, Luyện tập, Kho bài, Cài đặt) --- */
+body.xmas-deco .game-tile,body.xmas-deco .arena-card,body.xmas-deco .lib-card,body.xmas-deco .lib-mini,body.xmas-deco .lib-panel,body.xmas-deco .ml-entry{box-shadow:inset 0 3px 0 rgba(212,76,71,.85)}
+body.xmas-deco .game-tile:nth-child(even),body.xmas-deco .lib-mini:nth-child(even),body.xmas-deco .arena-card:nth-child(even),body.xmas-deco .lib-card:nth-child(even){box-shadow:inset 0 3px 0 rgba(68,131,97,.85)}
+@media (min-width:1240px){body.xmas .tabs::before{content:"🎄 IELTS Mỗi Ngày"}}

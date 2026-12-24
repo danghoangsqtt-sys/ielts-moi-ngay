@@ -2,6 +2,21 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.30.2 · 2026-12-24
+
+- 🎁 **Noel lan sang các màn hub:** nút chính đỏ có tuyết phủ và khung trang trí giờ có ở Hôm nay, Trò chơi, Luyện tập, Kho bài, Cài đặt (thẻ có sọc kẹo; ô game, thẻ kho bài, thẻ đấu trường có viền trên đỏ/xanh thông xen kẽ như hộp quà). Ôn tập, bên trong bài học, `zen` và lớp phủ giữ nguyên. Thanh bên máy tính đổi biểu tượng thành 🎄. `ielts-v207`.
+
+## 3.30.1 · 2026-12-24
+
+- 🎅 **Noel đậm hơn, vẫn yên khi học:** thanh tab có sọc kẹo đỏ-trắng, tab đang chọn màu đỏ; nút chính đỏ có tuyết phủ viền trên; khung `.card`/`.hero` có sọc kẹo mảnh (chỉ ở màn yên, màn học giữ nguyên); mũ Noel trên nhân vật ở màn bảo vệ bản quyền; thêm **cây thông Noel + ông già Noel vẫy tay** (SVG, đèn nhấp nháy nhẹ) ở đầu trang Hôm nay. `ielts-v206`.
+
+## 3.30.0 · 2026-12-24
+
+- 🎄 **Trang trí Noel (`js/xmas.js`, `styles.css`, `app.js`):** tuyết rơi thưa (canvas, 22 bông trên điện thoại), dải đèn mảnh dưới thanh tiêu đề, mũ Noel nhỏ trên biểu tượng trang Hôm nay và lời chúc có thể đóng (ẩn đến hết ngày). Tự bật 01/12 → 05/01 theo giờ máy, tự tắt sau đó.
+  - **Không ảnh hưởng việc học:** chỉ hiện hiệu ứng ở trang Hôm nay; vào bài, Ôn tập, Trò chơi, Luyện tập, Kho bài, Cài đặt, chế độ `zen`, Pomodoro, Hình nền, Từ điển, màn chào lần đầu thì tuyết và đèn tự tắt. Lớp phủ nằm dưới nội dung, `pointer-events:none`, dừng khi tab ẩn, tôn trọng `prefers-reduced-motion` và tiết kiệm dữ liệu. Không âm thanh, không cộng EXP/vàng/chỉ số.
+  - **Công tắc:** Cài đặt → Hồ sơ, Học tập & Giọng đọc → `🎄 Trang trí Noel` (`meta.settings.xmas`: `auto` mặc định | `off`), không cần migration.
+  - Thêm `tests/xmas.mjs`; `sw.js` → `ielts-v205`, thêm `js/xmas.js` vào `ASSETS`.
+
 ## 3.29.0 · 2026-12-24
 
 - 📚 **Phase 44 — Lột xác toàn diện phần "Viết từng bước" & Cẩm nang Tổng hợp Trọn bộ 12 Dạng bài IELTS Writing (`7 Task 1 + 5 Task 2`):**

@@ -232,6 +232,13 @@ Cập nhật 17/12/2026. Đặc tả chi tiết ở [SPEC.md](SPEC.md).
 - [ ] 31D phần 2: linh thú trong trận Solo, Bãi Cỏ hoang dã (cần thêm dáng: Starglade chỉ có 3 linh thú).
 - [ ] Nén meshopt cho `assets/sg/*.glb` (cần thêm bộ giải mã meshopt vào `vendor/`).
 
+## v3.30 · 🎄 Trang trí Noel (Phase 45)
+
+- [x] `js/xmas.js`: mùa 01/12 → 05/01, tuyết canvas, lời chúc, chế độ yên tĩnh (`xmas-quiet`) khi rời trang Hôm nay / `zen` / lớp phủ.
+- [x] CSS dải đèn + mũ Noel + banner; công tắc trong Cài đặt (`meta.settings.xmas`).
+- [x] `tests/xmas.mjs`; `ielts-v205`. Chưa đẩy `main`.
+- [ ] Tuỳ chọn: banner mừng năm mới 01/01; tổng quát hoá thành `season.js` (Tết, Trung thu).
+
 ## Rủi ro
 | Rủi ro | Cách giảm |
 |---|---|

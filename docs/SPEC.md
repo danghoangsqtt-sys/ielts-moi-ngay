@@ -598,6 +598,10 @@ File .ics hoặc link Google Calendar (tin cậy). `periodicSync` trên Android 
 - Lưu thẻ: type `colloc`, `front` = biến thể đầu của `en` (bỏ "…" và dấu chấm cuối), `synonyms` = biến thể khác, `collocs` = các bậc khác của cùng ý, `register`, bài `Cách nói hàng ngày · <chủ đề>`; có thể đặt `nb` (Sổ tay).
 - `exprFeed(perDay)` gọi trong `autoFeed`: mỗi ngày một lần (`meta.exprDaily.date`), thêm `settings.exprPerDay` (mặc định 3) cách nói chưa có thẻ, mỗi ý một cách, mỗi văn phong tối đa ⌈n/2⌉, gắn `xday` = hôm nay. `queueInfo()` xếp thẻ mới: `focus` → `xday` hôm nay → `pri` → ngày tạo.
 
+### Trang trí Noel (v3.30.0)
+
+Chỉ là lớp trang trí theo mùa (01/12 → 05/01): tuyết thưa, dải đèn, mũ Noel, lời chúc đóng được. Chỉ hiện ở trang Hôm nay; tự tắt khi làm bài hoặc mở lớp phủ; tôn trọng giảm chuyển động; không âm thanh; không cộng EXP, vàng hay chỉ số. Công tắc `meta.settings.xmas` (`auto` | `off`).
+
 ## 5. Dữ liệu (IndexedDB `cards`, `texts`, `meta`)
 
 | Khoá `meta` | Nội dung |

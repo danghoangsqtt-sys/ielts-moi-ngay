@@ -1,5 +1,12 @@
 # IELTS Mỗi Ngày · Bàn giao giữa các AI
 
+## Phiên 24/12/2026 — Đợt 5 (`v3.30.2` · `ielts-v207` · **chưa đẩy `main`**)
+
+- **Mục tiêu:** Trang trí Noel không ảnh hưởng việc học (phiên brainstorm `docs/brainstorm/session-2026-12-24-noel-decor.md`).
+- **Tệp:** `js/xmas.js` (mới), `styles.css` (khối `Trang trí Noel`), `app.js` (init, sync sau `render()`/`go()`, công tắc `#xmasToggle`), `js/balance.js` (`xmas:'auto'`, `3.30.0`), `sw.js` (`ielts-v205`, `ASSETS`), `package.json`, `tests/xmas.mjs`, `CHANGELOG.md`, `docs/{SPEC,PLAN}.md`.
+- **Đã kiểm:** `node tools/run-tests.mjs` 28/28; thử trên Chrome khung 390×844: tuyết/đèn/mũ/banner hiện ở Hôm nay, `xmas-quiet` ở các tab khác, công tắc Cài đặt bật/tắt đúng.
+- **Bước kế tiếp:** hỏi người học rồi đẩy lên `main` (tự triển khai Vercel). Chưa cập nhật `.viepilot/TRACKER.md`.
+
 ## Phiên 24/12/2026 — Đợt 4 (`v3.29.0` · `ielts-v204` · đã đẩy `main` & `codex/ielts-team`)
 
 - **Mục tiêu:** Lột xác toàn diện phần `🧱 Viết từng bước` (vốn sơ sài và thiếu 5 dạng bài) thành hệ thống Cẩm nang Tổng hợp 12 Dạng bài (7 Task 1 + 5 Task 2) kèm Bài mẫu 7.0+ có phân tích, Chủ đề, Từ vựng gắn Từ loại + Lưu SRS, Cách áp dụng Từ nối + Dấu câu, Cách thành lập câu, Cách viết từng phần từng câu và mở rộng kho thực hành từ 16 → 22 đề đủ 12 dạng.

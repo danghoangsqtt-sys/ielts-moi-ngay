@@ -11,6 +11,7 @@ import {
 import { $, esc, DAY, pad, dstr, sod, parseDay, shuffle, norm, fb, wordsOf, seededShuffle, toast, download, pic, spk, setHapticEnabled, haptic } from './js/utils.js';
 import { all, get, put, putMany, delMany, clearStore, getMeta, setMeta, updateMeta, settings, remindTimesOf, onMetaWrite } from './js/db.js';
 import { migrate, bankKey } from './js/migrate.js';
+import { initXmas, syncXmas, mountXmasBanner, mountXmasScene } from './js/xmas.js';
 import { AUTHOR, aboutHtml, authorCardHtml, printBanner } from './js/about.js';
 import { setSpeechSettings, speak, stopSpeech, prefetchSpeech, speakDialog, speechStatus, SR, recognize, recorder, beep, SR_NOTE } from './js/speech.js';
 import { chartSVG, bandChartSVG } from './js/chart.js';
@@ -156,7 +157,7 @@ function cleanupViewTimers() {
     }
   }
 }
-function go(tab, sub = null, subTitle = '') { cleanupViewTimers(); stopSpeech(); stopInlineMic(); stopSpeakMic(); W3D?.stopWorld3d(); PETW?.stopPetWorld?.(); TD3D?.stopTd3d(); IPA3D?.unmountIpa3d(); BAND45?.resetBand45?.(); WP?.closeWallpaper?.(); POMO?.closePomodoro?.(); DICT?.closeDict?.(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
+function go(tab, sub = null, subTitle = '') { cleanupViewTimers(); stopSpeech(); stopInlineMic(); stopSpeakMic(); W3D?.stopWorld3d(); PETW?.stopPetWorld?.(); TD3D?.stopTd3d(); IPA3D?.unmountIpa3d(); BAND45?.resetBand45?.(); WP?.closeWallpaper?.(); POMO?.closePomodoro?.(); DICT?.closeDict?.(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; syncXmas({ tab, sub }); render(); window.scrollTo(0, 0); }
 document.querySelectorAll('.tabs button[data-tab]').forEach((b) => b.onclick = () => go(b.dataset.tab));
 $('#settingsBtn').onclick = () => go('more');
 $('#sbPomo') && ($('#sbPomo').onclick = () => { haptic(8); openPomodoroMod(); });
@@ -193,6 +194,8 @@ async function render() {
     el.inert = false;
     mo.disconnect();
   }
+  syncXmas({ tab: state.tab, sub: state.sub, mode: S.xmas }); // v3.30.0: trang trí Noel, tự yên tĩnh khi làm bài
+  if (state.tab === 'today' && !state.sub) { mountXmasScene(el); mountXmasBanner(el); }
   updateBadge();
 }
 
@@ -3791,6 +3794,10 @@ async function viewMore(el) {
           <span>🔔 Âm thanh hiệu ứng &amp; chuông</span>
         </label>
         <label class="row" style="color:var(--text);font-size:.92rem;cursor:pointer">
+          <input type="checkbox" id="xmasToggle" ${S.xmas !== 'off' ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--blue)">
+          <span>🎄 Trang trí Noel (tự bật 01/12 → 05/01)</span>
+        </label>
+        <label class="row" style="color:var(--text);font-size:.92rem;cursor:pointer">
           <input type="checkbox" id="hapticToggle" ${S.haptic !== false ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--blue)">
           <span>📳 Rung nhẹ khi thao tác (Haptic)</span>
         </label>
@@ -3864,6 +3871,11 @@ async function viewMore(el) {
       await saveS({ sfx: e.target.checked });
       if (e.target.checked) beep(880, 90);
       toast(e.target.checked ? 'Đã bật âm thanh hiệu ứng' : 'Đã tắt âm thanh hiệu ứng');
+    };
+    $('#xmasToggle').onchange = async (e) => {
+      await saveS({ xmas: e.target.checked ? 'auto' : 'off' });
+      syncXmas({ tab: state.tab, sub: state.sub, mode: S.xmas });
+      toast(e.target.checked ? 'Trang trí Noel: tự bật theo mùa' : 'Đã tắt trang trí Noel');
     };
     $('#hapticToggle').onchange = async (e) => {
       await saveS({ haptic: e.target.checked });
@@ -4101,6 +4113,7 @@ async function boot() {
     const { due } = await queueInfo();
     if (due.length) { state.tab = 'review'; setTimeout(() => toast(`Có ${due.length} thẻ đang chờ, ôn luôn nhé 💪`, 3000), 400); }
   }
+  initXmas({ getMeta, setMeta });
   await render();
   // Phase 26B: máy tính/máy tính bảng có chuột → cho kéo-thả tệp chuyển máy vào bất kỳ đâu trên trang
   if (matchMedia('(pointer: fine)').matches) setTimeout(async () => { try { SYNCUI ||= await import('./js/sync-ui.js'); SYNCUI.installSyncDropZone((f) => openSyncMod(null, { file: f })); } catch { /* bỏ qua */ } }, 2500);
