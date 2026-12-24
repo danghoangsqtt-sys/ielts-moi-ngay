@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 1,
+  "unitId": "u08",
+  "title": "Unit 8 · Nâng cấp Band 7.0+ (Tourist attractions)",
+  "wbSpotlights": [
+    {
+      "id": "u08-wb1",
+      "title": "Phân biệt tourism vs. tourist & Collocations Du lịch (SB tr.82–87 · WB tr.53)",
+      "items": [
+        {
+          "phrase": "mass tourism / international tourists",
+          "pos": "N [U] vs. N [C]",
+          "vi": "'tourism' [U] là ngành du lịch (không -s); 'tourist' [C] là người đi du lịch (luôn có a/the hoặc -s)",
+          "ex": "While mass tourism boosts seasonal revenue, overcrowding from millions of international tourists can strain historic sites."
+        },
+        {
+          "phrase": "travel abroad (KHÔNG 'to abroad')",
+          "pos": "V + Adv",
+          "vi": "'abroad' là trạng từ chỉ nơi chốn nên đi thẳng sau động từ, tuyệt đối không thêm giới từ 'to/in'",
+          "ex": "Budget airlines have made it far easier for middle-income families to travel abroad during school holidays."
+        },
+        {
+          "phrase": "capable of + V-ing",
+          "pos": "Adj + Prep + Gerund",
+          "vi": "có khả năng làm gì — luôn dùng giới từ 'of' (tránh lỗi Band 5 'capable to carry')",
+          "ex": "Modern long-haul aircraft are capable of carrying hundreds of passengers across continents non-stop."
+        },
+        {
+          "phrase": "be accompanied by / go sightseeing",
+          "pos": "Passive & V + N [U]",
+          "vi": "bị động 'be accompanied by' (đi cùng với); hoạt động tham quan luôn là 'go sightseeing' (không 'do a sightseeing')",
+          "ex": "Younger visitors must be accompanied by an adult when they go sightseeing inside fragile heritage monuments."
+        },
+        {
+          "phrase": "clear evidence [U] / modern aircraft [C]",
+          "pos": "Uncountable & Zero-plural",
+          "vi": "'evidence' không đếm được (không -s, không 'an'); 'aircraft' số ít = số nhiều (ten aircraft)",
+          "ex": "There is clear evidence that limiting daily cruise ship landings protects coastal ecosystems better than banning aircraft."
+        }
+      ]
+    },
+    {
+      "id": "u08-wb2",
+      "title": "Trật tự Tính từ (Opinion → Fact) & Chính tả Từ nối Học thuật (SB tr.82, 85)",
+      "items": [
+        {
+          "phrase": "an impressive, ancient monument",
+          "pos": "Opinion Adj + Fact Adj + N",
+          "vi": "tính từ chỉ quan điểm (impressive, breathtaking, fashionable) luôn đứng trước tính từ sự thật (ancient, coastal, urban)",
+          "ex": "Tourists gathered at dawn to photograph an impressive, ancient stone monument overlooking the bay."
+        },
+        {
+          "phrase": "a comfortable, modern coastal resort",
+          "pos": "Opinion + Fact + Fact + N",
+          "vi": "ghép mượt nhiều tính từ miêu tả điểm đến trong Speaking Part 2 & Writing Task 2",
+          "ex": "Staying in a comfortable, modern coastal resort appeals to tired office workers seeking a stress-free break."
+        },
+        {
+          "phrase": "nowadays · although · therefore · unfortunately",
+          "pos": "Linking & Time Adverbs",
+          "vi": "4 từ hay sai chính tả nhất Unit 8 (nhớ: now-a-days, al-though, there-fore, un-fortunate-ly)",
+          "ex": "Nowadays, although package deals offer convenience, they unfortunately isolate visitors from local culture; therefore, community tours matter."
+        },
+        {
+          "phrase": "in conclusion · in my opinion · 21st century",
+          "pos": "Academic Discourse Markers",
+          "vi": "soát chính tả đuôi -sion/-ion và nguyên âm giữa: conclusion, opinion, century, problem, sometimes",
+          "ex": "In conclusion, balancing heritage conservation with tourist income remains a major challenge in the twenty-first century."
+        }
+      ]
+    }
+  ],
+  "sentenceLab": [
+    {
+      "id": "sl1",
+      "theme": "Du lịch trọn gói vs. Trải nghiệm văn hóa bản địa",
+      "posSlots": [
+        { "pos": "N", "word": "package deal / local culture", "vi": "gói trọn gói / văn hóa bản địa" },
+        { "pos": "V", "word": "isolate / immerse", "vi": "cô lập / đắm mình" },
+        { "pos": "Adj", "word": "memorable / overcrowded", "vi": "đáng nhớ / quá tải" },
+        { "pos": "Adv", "word": "exclusively / genuinely", "vi": "hoàn toàn / thực sự" },
+        { "pos": "Prep", "word": "from / within reach of", "vi": "khỏi / trong tầm với của" },
+        { "pos": "Conj", "word": "whereas / although", "vi": "trong khi / mặc dù" }
+      ],
+      "seedWords": ["package deal", "resort", "local culture", "memorable"],
+      "colloc": "stay exclusively inside a resort",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết một câu đơn nêu rõ du khách đặt gói du lịch trọn gói thường ở trong khu nghỉ dưỡng và bỏ lỡ văn hóa địa phương.",
+          "formula": "S (who-clause) + Adv + V + Prep Phrase",
+          "mustInclude": ["package deal", "local culture"],
+          "minWords": 12,
+          "model": "Tourists who book a package deal often stay inside a luxury resort and miss authentic local culture.",
+          "tips": "Nhớ dùng 'who' sau 'Tourists' (không bỏ sót đại từ quan hệ) và dùng 'luxury' như tính từ trước 'resort'."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Mệnh đề quan hệ",
+          "pattern": "whereas|although|where|which",
+          "promptVi": "Dùng 'whereas' và đại từ quan hệ 'where' để đối chiếu: khu nghỉ dưỡng khép kín mang lại tiện nghi có sẵn, trong khi du lịch bụi giúp du khách gắn kết với những ngôi làng nơi truyền thống vẫn sống động.",
+          "formula": "Clause 1 (resort), whereas Clause 2 (backpacking + where...)",
+          "mustInclude": ["resort", "backpacking"],
+          "minWords": 17,
+          "model": "Enclosed resorts offer predictable comfort, whereas backpacking brings travellers into quiet villages where traditional crafts still thrive.",
+          "tips": "Dùng 'where' thay cho 'in which' khi mệnh đề sau đã có đủ chủ ngữ và động từ ('traditional crafts still thrive')."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["tend to", "arguably", "often"],
+          "promptVi": "Viết câu Band 7.5 phân tích tâm lý du khách (dùng Opinion + Fact adj và hedging): dù khu nghỉ dưỡng ven biển hiện đại rất thoải mái, những chuyến tham quan tiếp xúc với người dân bản địa mới tạo nên ký ức khó quên.",
+          "formula": "Although..., S + tend to + find that...",
+          "mustInclude": ["memorable", "local culture"],
+          "minWords": 20,
+          "band5": "Although modern, comfortable resorts are nice, tourists remember meeting local people more.",
+          "band75": "Although a comfortable, modern beach resort shields weary workers from a stressful schedule, travellers tend to find unscripted encounters with local culture far more memorable.",
+          "nuanceNote": "Đổi 'modern, comfortable' thành 'comfortable, modern' (Opinion trước Fact) và dùng cụm 'unscripted encounters' tạo chiều sâu cảm xúc chuẩn Band 7.5."
+        }
+      ]
+    },
+    {
+      "id": "sl2",
+      "theme": "Tác động tiêu cực của du lịch đại chúng & Giải pháp bền vững (SB tr.85)",
+      "posSlots": [
+        { "pos": "N", "word": "mass tourism / monument", "vi": "du lịch đại chúng / di tích" },
+        { "pos": "V", "word": "expand / minimise", "vi": "mở rộng / giảm thiểu" },
+        { "pos": "Adj", "word": "undesirable / capable", "vi": "không mong muốn / có khả năng" },
+        { "pos": "Adv", "word": "rapidly / responsibly", "vi": "nhanh chóng / có trách nhiệm" },
+        { "pos": "Prep", "word": "on / of", "vi": "lên / của" },
+        { "pos": "Conj", "word": "unless / which", "vi": "trừ khi / điều mà" }
+      ],
+      "seedWords": ["mass tourism", "overcrowded", "undesirable impacts", "monument", "capable of"],
+      "colloc": "minimise the undesirable impacts on",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết một câu đơn nêu rõ du lịch đại chúng có thể gây ra những tác động không mong muốn lên các di tích lịch sử quá tải.",
+          "formula": "S + can cause + undesirable impacts on + N",
+          "mustInclude": ["mass tourism", "undesirable impacts"],
+          "minWords": 11,
+          "model": "Uncontrolled mass tourism can cause undesirable impacts on overcrowded historic monuments.",
+          "tips": "'tourism' là danh từ không đếm được [U] nên không thêm -s; 'impacts' luôn đi với giới từ 'on'."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Mệnh đề quan hệ",
+          "pattern": "which|who|unless|although",
+          "promptVi": "Dùng mệnh đề quan hệ không xác định (', which...') để nối hai ý: lượng tàu du lịch và máy bay tăng nhanh, điều này làm tăng khí thải gây nóng lên toàn cầu.",
+          "formula": "S + V, which + V + global warming",
+          "mustInclude": ["expand", "global warming"],
+          "minWords": 16,
+          "model": "Budget aircraft and giant cruise ships have expanded rapidly, which contributes significantly to global warming and coastal damage.",
+          "tips": "Nhớ 'aircraft' không thêm -s ở số nhiều; sau dấu phẩy chỉ dùng ', which' (không dùng ', that')."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["arguably", "when managed responsibly", "can"],
+          "promptVi": "Viết câu Band 7.5 dùng 'capable of + V-ing' để cân bằng hai mặt: du lịch vẫn có khả năng bảo vệ di sản và tạo sinh kế nếu chính quyền và du khách hành xử có trách nhiệm.",
+          "formula": "Nevertheless, travellers who..., are capable of + V-ing...",
+          "mustInclude": ["capable of", "evidence"],
+          "minWords": 20,
+          "band5": "However, there are evidences that good tourists can help local people protect old monuments.",
+          "band75": "Nevertheless, growing evidence suggests that travellers who respect local customs and choose guided tours are capable of funding monument preservation rather than degrading fragile sites.",
+          "nuanceNote": "Sửa 'evidences' -> 'evidence [U]', dùng 'capable of funding' chuẩn giới từ và tạo cặp đối lập mượt 'funding ... rather than degrading'."
+        }
+      ]
+    },
+    {
+      "id": "sl3",
+      "theme": "Hạ tầng giao thông, trải nghiệm điểm đến & cảm xúc du khách",
+      "posSlots": [
+        { "pos": "N", "word": "sightseeing / tour guide", "vi": "tham quan / hướng dẫn viên" },
+        { "pos": "V", "word": "accompany / delay", "vi": "đi cùng / làm chậm trễ" },
+        { "pos": "Adj", "word": "breathtaking / outdated", "vi": "ngoạn mục / lỗi thời" },
+        { "pos": "Adv", "word": "abroad / smoothly", "vi": "ở nước ngoài / suôn sẻ" },
+        { "pos": "Prep", "word": "within reach of / by", "vi": "gần tầm với / bởi" },
+        { "pos": "Conj", "word": "even though / because", "vi": "mặc dù / bởi vì" }
+      ],
+      "seedWords": ["abroad", "sightseeing", "breathtaking", "within reach", "delay"],
+      "colloc": "put ... within easy reach of",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu đơn dùng đúng 'abroad' (không có 'to') và 'within reach' để nói tàu cao tốc giúp thắng cảnh ngoạn mục nằm trong tầm tay du khách.",
+          "formula": "S + V + Adj + N + within reach of + N",
+          "mustInclude": ["abroad", "within reach"],
+          "minWords": 11,
+          "model": "High-speed trains put breathtaking landscapes within easy reach of visitors travelling abroad.",
+          "tips": "'travelling abroad' không dùng 'to abroad'; 'breathtaking' là Opinion adjective."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Mệnh đề quan hệ",
+          "pattern": "even though|who|which|although",
+          "promptVi": "Dùng 'even though' và 'be accompanied by': mặc dù sự chậm trễ ở sân bay gây căng thẳng, việc có hướng dẫn viên bản địa đi cùng giúp chuyến tham quan trở nên thú vị.",
+          "formula": "Even though + delay..., being accompanied by + tour guide...",
+          "mustInclude": ["delay", "accompany"],
+          "minWords": 16,
+          "model": "Even though unexpected flight delays can be stressful, sightseeing groups accompanied by a knowledgeable local tour guide still enjoy a rewarding trip.",
+          "tips": "Phân biệt 'stressful' (việc gây căng thẳng) và 'stressed' (cảm giác của người); rút gọn bị động 'accompanied by'."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["often", "tend to", "gradually"],
+          "promptVi": "Viết câu Band 7.5 đối chiếu bảo tàng lỗi thời với điểm đến hợp thời (dùng 'outdated' và 'fashionable'), giải thích cách kể chuyện sống động chạm tới cảm xúc người xem.",
+          "formula": "Whereas outdated..., destinations that... tend to...",
+          "mustInclude": ["outdated", "fashionable"],
+          "minWords": 20,
+          "band5": "Old museums are outdated and boring, so tourists like fashionable places with modern shows.",
+          "band75": "Whereas static, outdated exhibits often leave visitors feeling detached, fashionable heritage centres that blend interactive storytelling with authentic local voices tend to spark genuine curiosity.",
+          "nuanceNote": "Dùng 'static, outdated' (Opinion trước Fact), 'feeling detached' và 'spark genuine curiosity' tạo độ tinh tế cảm xúc chuẩn Band 7.5."
+        }
+      ]
+    }
+  ],
+  "freeWriting": {
+    "title": "Viết tự do · Du lịch có trách nhiệm & Trải nghiệm chân thực",
+    "prompt": "Write a cohesive paragraph (90–140 words) discussing how tourists can minimise the undesirable impacts of mass tourism while still enjoying a memorable experience abroad. Use at least 5 Unit 8 words naturally.",
+    "minWords": 90,
+    "vocabGoal": { "min": 5, "max": 8 },
+    "recommendedWords": ["mass tourism", "local culture", "overcrowded", "undesirable impacts", "abroad", "memorable", "tour guide", "capable of"],
+    "peelGuide": {
+      "claim": "Point: Nêu quan điểm rõ — du lịch có trách nhiệm vẫn mang lại trải nghiệm đáng nhớ mà không phá hủy điểm đến.",
+      "reason": "Explain: Giải thích vì sao rời khỏi khu nghỉ dưỡng khép kín giúp phân bổ thu nhập cho dân bản địa và giảm quá tải.",
+      "evidence": "Example: Đưa ví dụ cụ thể (thuê hướng dẫn viên bản địa, đi tham quan mùa thấp điểm, ủng hộ ẩm thực địa phương).",
+      "impact": "Link/Emotion: Chốt lại cảm giác kết nối chân thực khiến chuyến đi nước ngoài trở nên đáng nhớ gấp bội."
+    },
+    "modelB7": "Travellers do not need to give up holidays abroad to minimise the undesirable impacts of mass tourism. Rather than booking an isolated package deal at an overcrowded beach resort, visitors can choose small, family-run guesthouses and dine at local restaurants so that tourism income reaches ordinary residents. Hiring an experienced local tour guide is another practical step, as guides are capable of introducing hidden neighbourhoods while protecting fragile monuments from careless behaviour. Furthermore, travelling outside peak summer months eases pressure on local water supplies and public transport. Ultimately, stepping beyond tourist bubbles to respect local culture does not reduce comfort—it turns an ordinary sightseeing trip into a deeply memorable human connection.",
+    "band5Vs7": [
+      {
+        "b5": "Tourists should not stay in big hotels all the time because they should help local people earn money.",
+        "b7": "Rather than booking an isolated package deal at an overcrowded beach resort, visitors can choose small, family-run guesthouses so that tourism income reaches ordinary residents.",
+        "why": "Thay 'big hotels' bằng cụm chính xác 'isolated package deal at an overcrowded beach resort' và nêu rõ cơ chế phân bổ thu nhập."
+      },
+      {
+        "b5": "Local tour guides can show tourists good places and tell them not to break old monuments.",
+        "b7": "Hiring an experienced local tour guide is another practical step, as guides are capable of introducing hidden neighbourhoods while protecting fragile monuments.",
+        "why": "Áp dụng chuẩn cấu trúc 'capable of + V-ing' và động từ học thuật 'protecting fragile monuments'."
+      },
+      {
+        "b5": "When tourists learn about local culture, their trip abroad becomes very fun and good to remember.",
+        "b7": "Stepping beyond tourist bubbles to respect local culture turns an ordinary sightseeing trip into a deeply memorable human connection.",
+        "why": "Hình ảnh 'tourist bubbles' kết hợp 'sightseeing trip' và 'deeply memorable human connection' đạt chuẩn Lexical Resource Band 7.5."
+      }
+    ]
+  },
+  "primaryUpgrade": {
+    "task": "task2",
+    "title": "Nâng cấp Bài mẫu Task 2 Unit 8 lên chuẩn Band 7.5",
+    "band7Model": {
+      "wordCount": 255,
+      "paragraphs": [
+        {
+          "role": "Introduction (Paraphrase + Định hướng rõ 2 câu hỏi)",
+          "text": "Nowadays, a growing proportion of international holidaymakers opt for all-inclusive resorts and rarely step outside them to engage with local culture. This essay will explore why enclosed travel has become so widespread and examine the economic and cultural problems this trend creates for host communities.",
+          "highlights": [
+            {
+              "phrase": "opt for all-inclusive resorts",
+              "note": "LR 7.5: 'opt for' thay thế tự nhiên cho 'choose' và tránh lặp lại đề bài."
+            },
+            {
+              "phrase": "examine the economic and cultural problems",
+              "note": "TR 7.5: Định hướng rành mạch hai trục phân tích cho câu hỏi thứ hai."
+            }
+          ]
+        },
+        {
+          "role": "Body 1 (Nguyên nhân — Tiện lợi & Tâm lý an toàn)",
+          "text": "The popularity of self-contained resorts stems largely from convenience and perceived safety. First, modern work schedules are often stressful, so travellers who purchase a package deal appreciate having flights, meals, and entertainment arranged in advance without extra planning. Second, unfamiliar languages and concerns over unreliable transport can intimidate visitors arriving abroad for the first time. Inside a comfortable, modern complex where staff speak English and facilities lie within easy reach, tourists feel protected from awkward misunderstandings, even though they miss the authentic rhythm of nearby streets.",
+          "highlights": [
+            {
+              "phrase": "stems largely from",
+              "note": "LR & Hedging 7.5: Động từ chỉ nguyên nhân kết hợp trạng từ hedging 'largely'."
+            },
+            {
+              "phrase": "comfortable, modern complex where staff speak English",
+              "note": "GRA 7.5: Đúng trật tự Opinion (comfortable) → Fact (modern) + trạng từ quan hệ 'where'."
+            }
+          ]
+        },
+        {
+          "role": "Body 2 (Hệ quả với cộng đồng địa phương)",
+          "text": "Nevertheless, this insulated style of mass tourism generates undesirable impacts for local populations. Economically, luxury resort chains, which are frequently headquartered overseas, retain most visitor spending, leaving independent cafés, market vendors, and local tour guides struggling for a fair share of revenue. Culturally, when guests remain behind resort gates, meaningful exchange disappears: residents grow resentful of overcrowded infrastructure and rising living costs, while traditional crafts and cuisines lose the financial support needed to survive.",
+          "highlights": [
+            {
+              "phrase": "insulated style of mass tourism generates undesirable impacts",
+              "note": "LR 7.5: 'insulated' nối kết xuất sắc với ý khép kín và cụm chuẩn Unit 8."
+            },
+            {
+              "phrase": "which are frequently headquartered overseas,",
+              "note": "GRA 7.5: Mệnh đề quan hệ không xác định chính xác dấu phẩy + phân từ 'leaving ... struggling'."
+            }
+          ]
+        },
+        {
+          "role": "Conclusion (Tổng hợp 2 vế + Khuyến nghị gắn kết)",
+          "text": "In conclusion, while busy lifestyles and language barriers explain why many tourists stay inside all-inclusive resorts, this habit drains potential income from small businesses and erodes cultural understanding. Encouraging resorts to partner with community artisans and local guides would help make international tourism fairer and more rewarding for both sides.",
+          "highlights": [
+            {
+              "phrase": "drains potential income from small businesses and erodes cultural understanding",
+              "note": "LR & TR 7.5: Chốt lại đầy đủ cả nguyên nhân lẫn hai hệ quả bằng cặp động từ mạnh mẽ."
+            }
+          ]
+        }
+      ]
+    },
+    "upgrades": [
+      {
+        "b5": "Today many tourists go to big resorts and don't see local culture because it is easy and safe.",
+        "b7": "The popularity of self-contained resorts stems largely from convenience and perceived safety.",
+        "criterion": "LR"
+      },
+      {
+        "b5": "Resorts are owned by foreign companies, that take all the money, and local restaurants get nothing.",
+        "b7": "Luxury resort chains, which are frequently headquartered overseas, retain most visitor spending, leaving independent cafés struggling for a fair share of revenue.",
+        "criterion": "GRA"
+      },
+      {
+        "b5": "On the other hand, tourists don't learn local culture. Also, traditional jobs may disappear. Moreover, streets get crowded.",
+        "b7": "Culturally, when guests remain behind resort gates, meaningful exchange disappears: residents grow resentful of overcrowded infrastructure, while traditional crafts lose financial support.",
+        "criterion": "CC"
+      },
+      {
+        "b5": "In conclusion, resorts are comfortable, and I think planes should have cheaper tickets for students.",
+        "b7": "In conclusion, while busy lifestyles and language barriers explain this trend, encouraging resorts to partner with local guides would make tourism fairer for both sides.",
+        "criterion": "TR"
+      }
+    ]
+  },
+  "writingCompanion": {
+    "task": "task1",
+    "subType": "table",
+    "title": "Writing Task 1 (Song hành Unit 8) · Bảng số liệu Du lịch tại 4 Thành phố Di sản (2015 vs. 2024)",
+    "minWords": 150,
+    "timeMins": 20,
+    "prompt": "The table below compares international tourist arrivals, average length of stay, and average spending per visitor in four heritage cities in 2015 and 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "visual": {
+      "chart": null,
+      "table": {
+        "headers": [
+          "Heritage City",
+          "Arrivals 2015 (millions)",
+          "Arrivals 2024 (millions)",
+          "Avg. Stay 2015 → 2024 (nights)",
+          "Avg. Spending 2015 → 2024 (USD)"
+        ],
+        "rows": [
+          ["Kyoto", "2.4", "4.8", "3.2 → 2.6", "$680 → $890"],
+          ["Venice", "4.5", "5.1", "2.1 → 1.4", "$420 → $460"],
+          ["Cusco", "1.1", "2.2", "4.0 → 4.5", "$540 → $760"],
+          ["Hoi An", "0.9", "2.7", "2.5 → 3.4", "$310 → $580"]
+        ]
+      }
+    },
+    "analysis": [
+      {
+        "label": "1. Tổng quan 3 chỉ số (TA 7.0+)",
+        "detail": "Nhìn toàn bảng ngay lập tức thấy 2 xu hướng lớn: (1) Lượng khách quốc tế và chi tiêu đều tăng ở CẢ 4 thành phố từ 2015 đến 2024; (2) Trong khi khách ở lại lâu hơn tại Cusco và Hoi An, thời gian lưu trú ở Kyoto và Venice lại rút ngắn (nhất là Venice xuống còn 1.4 đêm)."
+      },
+      {
+        "label": "2. Phân chia 2 đoạn thân bài mạch lạc",
+        "detail": "Body 1: So sánh lượng khách quốc tế (Arrivals — Venice dẫn đầu nhưng tăng chậm nhất, Hoi An tăng gấp 3 lần). Body 2: So sánh thời gian lưu trú & mức chi tiêu (Length of stay & Spending — đối chiếu xu hướng ở ngắn nhưng chi cao tại Kyoto với ở lâu chi tăng mạnh tại Cusco/Hoi An)."
+      },
+      {
+        "label": "3. Ngôn ngữ miêu tả bảng nhiều chiều",
+        "detail": "Dùng chuẩn: doubled (tăng gấp đôi: Kyoto & Cusco), tripled (tăng gấp ba: Hoi An), rose modestly (tăng nhẹ: Venice), shortened / lengthened (ngắn lại / dài ra), per visitor."
+      }
+    ],
+    "outlineExercises": [
+      {
+        "id": "u08-w1-1",
+        "type": "mcq",
+        "q": "Câu Overview nào phản ánh CHÍNH XÁC và ĐẦY ĐỦ nhất các xu hướng chính của bảng số liệu trên?",
+        "opts": [
+          "Overall, all four heritage cities recorded higher international arrivals and visitor spending in 2024 than in 2015, whereas average stays lengthened in Cusco and Hoi An but shortened in Kyoto and Venice.",
+          "Overall, Venice had 5.1 million tourists in 2024 and Hoi An had 0.9 million in 2015.",
+          "Overall, tourists spent more nights in Venice and Kyoto because arrivals increased everywhere.",
+          "Overall, the table shows four cities with five columns of tourist data."
+        ],
+        "a": 0,
+        "explanation": "Overview chuẩn Task 1 gom xu hướng chung (arrivals + spending cùng tăng) và sự phân hóa rõ rệt ở chỉ số còn lại (stay dài ra vs. ngắn lại) mà không liệt kê số cụ thể."
+      },
+      {
+        "id": "u08-w1-2",
+        "type": "mcq",
+        "q": "Cách mô tả mức tăng của Hoi An (từ 0.9 triệu lên 2.7 triệu) và Kyoto (từ 2.4 lên 4.8 triệu) nào tự nhiên và chính xác nhất?",
+        "opts": [
+          "Arrivals to Hoi An tripled from 0.9 million to 2.7 million, while Kyoto's visitor numbers doubled to 4.8 million.",
+          "Arrivals to Hoi An doubled to 2.7 million, whereas Kyoto increased by 2.4%.",
+          "Hoi An was the biggest city with 2.7 million tourists in 2024.",
+          "Kyoto tripled its tourist arrivals from 2.4 to 4.8 million."
+        ],
+        "a": 0,
+        "explanation": "0.9 × 3 = 2.7 (tripled); 2.4 × 2 = 4.8 (doubled). Tránh nhầm số tuyệt đối (million) với tỷ lệ phần trăm (%)."
+      },
+      {
+        "id": "u08-w1-3",
+        "type": "mcq",
+        "q": "Câu nào đối chiếu mượt mà sự khác biệt giữa Venice và Cusco ở Body 2?",
+        "opts": [
+          "By 2024, visitors to Venice stayed an average of only 1.4 nights and spent $460, whereas Cusco guests remained over three times longer at 4.5 nights and spent $760.",
+          "Venice was 1.4 nights and $460, and Cusco was 4.5 nights and $760.",
+          "Cusco had longer stay than Venice, while Venice is spending less money in 2015.",
+          "Visitors in Venice stayed 1.4 nights, therefore they spent $460."
+        ],
+        "a": 0,
+        "explanation": "So sánh tỷ lệ ('over three times longer'), ghép chặt thời gian lưu trú với mức chi tiêu và dùng thì Quá khứ đơn chuẩn cho mốc 2024."
+      }
+    ],
+    "modelAnswer": {
+      "wordCount": 223,
+      "paragraphs": [
+        {
+          "role": "Introduction (Paraphrase bảng số liệu)",
+          "text": "The table provides data on overseas tourist numbers, average duration of stay, and per-visitor expenditure across four heritage cities—Kyoto, Venice, Cusco, and Hoi An—between 2015 and 2024.",
+          "highlights": [
+            {
+              "phrase": "average duration of stay, and per-visitor expenditure",
+              "note": "LR 7.5: Paraphrase học thuật cho 'average length of stay' và 'spending per visitor'."
+            }
+          ]
+        },
+        {
+          "role": "Overview (Hai xu hướng cốt lõi)",
+          "text": "Overall, both international arrivals and average spending rose in every destination over the nine-year period. However, while tourists stayed longer in Cusco and Hoi An by 2024, average stays contracted in Kyoto and Venice, with Venice remaining the most visited yet shortest-stay city.",
+          "highlights": [
+            {
+              "phrase": "average stays contracted",
+              "note": "LR 7.5: 'contracted' (thu hẹp/rút ngắn) tránh lặp 'decreased' khi nói về số đêm lưu trú."
+            }
+          ]
+        },
+        {
+          "role": "Body 1 (Số lượng khách quốc tế)",
+          "text": "Looking first at visitor volume, Venice attracted the largest crowd in both years, though its growth was modest, edging up from 4.5 million in 2015 to 5.1 million in 2024. By contrast, arrivals to Kyoto and Cusco doubled over the same timeframe, reaching 4.8 million and 2.2 million respectively. Hoi An experienced the fastest proportional surge, as tourist numbers tripled from 0.9 million to 2.7 million.",
+          "highlights": [
+            {
+              "phrase": "fastest proportional surge",
+              "note": "TA & LR 7.5: Chỉ ra mức tăng theo tỷ lệ (gấp 3 lần) khác với quy mô tuyệt đối."
+            }
+          ]
+        },
+        {
+          "role": "Body 2 (Thời gian lưu trú & Chi tiêu)",
+          "text": "Turning to stay length and spending, average visits in Venice fell from 2.1 nights to just 1.4 nights, and expenditure grew slightly from $420 to $460. Similarly, stays in Kyoto shortened from 3.2 to 2.6 nights, yet spending there remained the highest overall, climbing from $680 to $890. Conversely, Cusco and Hoi An extended both stay length and spending: visitors to Cusco stayed 4.5 nights and spent $760 in 2024, while Hoi An nearly doubled visitor spending from $310 to $580 alongside a rise to 3.4 nights.",
+          "highlights": [
+            {
+              "phrase": "extended both stay length and spending",
+              "note": "CC 7.5: Nhóm chung hai thành phố có cùng xu hướng tích cực rồi dẫn số liệu đối xứng."
+            }
+          ]
+        }
+      ]
+    },
+    "checklist": [
+      "Đã nêu tổng quan cho cả 3 chỉ số (Arrivals, Stay length, Spending) mà không bỏ sót chỉ số nào?",
+      "Sử dụng chính xác thì Quá khứ đơn cho cả mốc 2015 và 2024?",
+      "Có dùng phép so sánh đối chiếu (doubled, tripled, over three times longer, conversely) thay vì liệt kê từng hàng?",
+      "Viết đúng đơn vị (millions, nights, USD/$) và không nhầm số lượng tuyệt đối với tỷ lệ %?"
+    ]
+  }
+}

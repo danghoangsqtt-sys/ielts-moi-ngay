@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "title": "Speaking Reference · Chuẩn Band 4–5 → 7.0+",
+  "subtitle": "Cấu trúc 3 phần thi, cụm diễn đạt tự nhiên/cảm xúc Band 7.0+ và 4 tiêu chí chấm IELTS Speaking",
+  "overview": [
+    "Tổng thời gian 11–14 phút, gồm 3 phần nối tiếp (Part 1: 4–5 phút · Part 2: 3–4 phút · Part 3: 4–5 phút).",
+    "Thi vấn đáp trực tiếp 1–1 với giám khảo IELTS và được ghi âm để phục vụ công tác kiểm tra, đánh giá.",
+    "Speaking thường là phần thi cuối cùng (cùng ngày hoặc tách ngày tùy lịch hội đồng thi).",
+    "Giám khảo chấm chung một Band Score (1–9) cho toàn bài dựa trên 4 tiêu chí: FC, LR, GRA và PR, không tách điểm riêng từng Part."
+  ],
+  "parts": [
+    {
+      "part": "Part 1",
+      "title": "Introduction & Interview",
+      "duration": "4–5 phút",
+      "tips": [
+        "Kiểm tra giấy tờ tùy thân ngắn gọn, sau đó trả lời các câu hỏi quen thuộc về bản thân (quê quán, học tập/công việc, sở thích, thói quen, kỷ niệm tuổi thơ, du lịch).",
+        "Nghe kỹ chủ đề và thì của câu hỏi (hiện tại đơn, quá khứ đơn hay dự định tương lai) để chia động từ chính xác.",
+        "Trả lời trực diện và mở rộng khoảng 2–3 câu kèm lý do hoặc ví dụ ngắn thay vì chỉ đáp 'Yes/No'.",
+        "Không học thuộc lòng câu trả lời mẫu; nếu chưa nghe rõ câu hỏi, lịch sự nhờ lặp lại: 'I'm sorry, could you repeat the question, please?'."
+      ],
+      "band7Tip": "Đưa vào sắc thái cảm xúc tự nhiên, thói quen có điều kiện hoặc một chi tiết đối chiếu thời gian (ví dụ: 'I used to..., though nowadays I tend to...') kèm collocation tự nhiên."
+    },
+    {
+      "part": "Part 2",
+      "title": "Long Turn (Cue Card)",
+      "duration": "1 phút chuẩn bị + 1,5–2 phút nói",
+      "tips": [
+        "Nhận Cue Card kèm giấy bút và tận dụng trọn 1 phút chuẩn bị để gạch các từ khóa chính theo đủ các gợi ý (bullet points).",
+        "Mở bài ngắn gọn giới thiệu đối tượng/sự kiện, phát triển mạch lạc các chi tiết và kết thúc bằng cảm nhận hoặc lý do cá nhân.",
+        "Cố gắng duy trì bài nói liên tục đủ 1,5–2 phút cho đến khi giám khảo nói 'Thank you'; câu hỏi ngắn (yes/no) ngay sau đó chỉ cần trả lời gọn 1–2 câu.",
+        "Nếu đột ngột quên một từ vựng cụ thể, không im lặng kéo dài — hãy dùng kỹ thuật mô tả vòng (paraphrasing) để giữ mạch nói."
+      ],
+      "band7Tip": "Đừng trả lời rời rạc từng gạch đầu dòng; hãy kết nối thành một câu chuyện có bối cảnh, điểm nhấn đáng nhớ (turning point/highlight) và một câu chiêm nghiệm tự nhiên ở đoạn kết."
+    },
+    {
+      "part": "Part 3",
+      "title": "Two-way Discussion",
+      "duration": "4–5 phút",
+      "tips": [
+        "Thảo luận các câu hỏi mở rộng có liên quan đến chủ đề Part 2 nhưng mang tính khái quát, xã hội và trừu tượng hơn.",
+        "Trình bày quan điểm cá nhân về xu hướng chung, nguyên nhân, so sánh hai nhóm đối tượng hoặc mặt lợi – hại thay vì kể lại chuyện cá nhân.",
+        "Trả lời đầy đặn hơn Part 1 (khoảng 3–5 câu mỗi lượt), có cấu trúc luận điểm – giải thích – ví dụ rõ ràng.",
+        "Không có đáp án đúng hay sai; giám khảo đánh giá khả năng diễn đạt trôi chảy và độ rộng từ vựng, ngữ pháp khi bàn về chủ đề trừu tượng."
+      ],
+      "band7Tip": "Kết hợp hedging (nêu mức độ chắc chắn có chừng mực như 'to a certain extent', 'it largely depends on') với góc nhìn đa chiều và ví dụ xã hội cụ thể."
+    }
+  ],
+  "usefulLanguage": [
+    {
+      "id": "p1_emotion",
+      "part": "Part 1",
+      "title": "Thể hiện cảm xúc & sắc thái tự nhiên",
+      "em": "💛",
+      "items": [
+        {
+          "phrase": "To be completely honest, I'm quite passionate about ...",
+          "band": "7.0+",
+          "vi": "Thú thật là tôi khá đam mê / rất hứng thú với ...",
+          "example": "To be completely honest, I'm quite passionate about urban photography because it forces me to notice small details."
+        },
+        {
+          "phrase": "I'm not particularly keen on ..., though I do appreciate ...",
+          "band": "7.0+",
+          "vi": "Tôi không quá mê ..., dù vậy tôi vẫn đánh giá cao ...",
+          "example": "I'm not particularly keen on crowded shopping malls, though I do appreciate how convenient they are during rainy days."
+        },
+        {
+          "phrase": "What I love most about it is that it helps me unwind.",
+          "band": "7.0+",
+          "vi": "Điều tôi thích nhất ở hoạt động này là nó giúp tôi thư giãn đầu óc.",
+          "example": "What I love most about evening cycling is that it helps me unwind after hours in front of a screen."
+        },
+        {
+          "phrase": "Back when I was younger, I used to ..., whereas now ...",
+          "band": "7.0+",
+          "vi": "Hồi còn nhỏ tôi từng ..., trong khi bây giờ ...",
+          "example": "Back when I was younger, I used to read comic books every night, whereas now I mostly listen to podcasts."
+        },
+        {
+          "phrase": "It brings back such fond memories of ...",
+          "band": "7.0+",
+          "vi": "Nó gợi lại những kỷ niệm rất đẹp về ...",
+          "example": "Walking past that old bakery always brings back such fond memories of weekend breakfasts with my grandparents."
+        }
+      ]
+    },
+    {
+      "id": "p2_structure",
+      "part": "Part 2",
+      "title": "Mở bài, dẫn chuyện & chuyển ý mượt",
+      "em": "🎙️",
+      "items": [
+        {
+          "phrase": "I'd like to talk about ..., which has stuck in my memory for years.",
+          "band": "7.0+",
+          "vi": "Tôi muốn kể về ..., điều đã in đậm trong trí nhớ của tôi suốt nhiều năm.",
+          "example": "I'd like to talk about a coastal town I visited during university, which has stuck in my memory for years."
+        },
+        {
+          "phrase": "To put things into context, ...",
+          "band": "7.0+",
+          "vi": "Để nói rõ bối cảnh một chút thì ...",
+          "example": "To put things into context, our team had only three days left before the final science fair deadline."
+        },
+        {
+          "phrase": "As for what happened next, ...",
+          "band": "6.5–7.5",
+          "vi": "Còn về diễn biến tiếp theo thì ...",
+          "example": "As for what happened next, the power suddenly went out, so we had to present our slides using a flashlight and sketches."
+        },
+        {
+          "phrase": "Looking back, the real highlight for me was ...",
+          "band": "7.0+",
+          "vi": "Nhìn lại thì điểm nhấn đáng nhớ nhất với tôi chính là ...",
+          "example": "Looking back, the real highlight for me was seeing how calmly everyone worked together under pressure."
+        },
+        {
+          "phrase": "All in all, it was an eye-opening experience because ...",
+          "band": "7.0+",
+          "vi": "Tựu trung lại, đó là một trải nghiệm mở mang tầm mắt vì ...",
+          "example": "All in all, it was an eye-opening experience because it taught me that careful preparation matters more than luck."
+        }
+      ]
+    },
+    {
+      "id": "p2_paraphrase",
+      "part": "Part 2",
+      "title": "Xử lý khi quên từ (Paraphrasing)",
+      "em": "🔄",
+      "items": [
+        {
+          "phrase": "I can't recall the exact English term, but it's a type of ... used for ...",
+          "band": "7.0+",
+          "vi": "Tôi không nhớ chính xác từ tiếng Anh, nhưng đó là một loại ... dùng để ...",
+          "example": "I can't recall the exact English term, but it's a type of kitchen tool used for steaming rice over a clay pot."
+        },
+        {
+          "phrase": "What I'm trying to say is something along the lines of ...",
+          "band": "7.0+",
+          "vi": "Ý tôi muốn diễn đạt là một thứ gần giống với ...",
+          "example": "What I'm trying to say is something along the lines of a community library where neighbours swap used books."
+        },
+        {
+          "phrase": "Let me put it another way — it's basically ...",
+          "band": "6.5–7.5",
+          "vi": "Để tôi diễn đạt theo cách khác — về cơ bản nó là ...",
+          "example": "Let me put it another way — it's basically a quiet rooftop garden designed to cool down the building."
+        },
+        {
+          "phrase": "It's on the tip of my tongue, so let me describe how it works: ...",
+          "band": "7.0+",
+          "vi": "Từ đó nằm ngay đầu lưỡi rồi, để tôi mô tả cách nó hoạt động: ...",
+          "example": "It's on the tip of my tongue, so let me describe how it works: you scan a card at the gate and borrow a bike for half an hour."
+        }
+      ]
+    },
+    {
+      "id": "p3_hedging",
+      "part": "Part 3",
+      "title": "Mở rộng luận điểm, Hedging & So sánh",
+      "em": "🧠",
+      "items": [
+        {
+          "phrase": "I'd say it largely depends on ...",
+          "band": "7.0+",
+          "vi": "Tôi cho rằng điều đó phần lớn phụ thuộc vào ...",
+          "example": "I'd say it largely depends on whether local councils invest in reliable buses before restricting private cars."
+        },
+        {
+          "phrase": "To a certain extent, I agree; however, ...",
+          "band": "7.0+",
+          "vi": "Ở một mức độ nhất định thì tôi đồng ý; tuy nhiên, ...",
+          "example": "To a certain extent, I agree that online classes save commuting time; however, younger learners still need face-to-face guidance."
+        },
+        {
+          "phrase": "One major driving force behind this trend is ...",
+          "band": "7.0+",
+          "vi": "Một động lực chính đằng sau xu hướng này là ...",
+          "example": "One major driving force behind this trend is the rising cost of housing in central business districts."
+        },
+        {
+          "phrase": "Whereas older generations tend to ..., younger people often ...",
+          "band": "7.0+",
+          "vi": "Trong khi thế hệ lớn tuổi có xu hướng ..., người trẻ thường ...",
+          "example": "Whereas older generations tend to value job stability, younger people often prioritise flexible working hours."
+        },
+        {
+          "phrase": "That's an interesting question — off the top of my head, ...",
+          "band": "7.0+",
+          "vi": "Đó là câu hỏi khá thú vị — nghĩ nhanh ngay lúc này thì ...",
+          "example": "That's an interesting question — off the top of my head, public museums and local festivals play the biggest role."
+        }
+      ]
+    },
+    {
+      "id": "p3_nuance",
+      "part": "Part 3",
+      "title": "Đưa góc nhìn đa chiều & Ví dụ sâu",
+      "em": "⚖️",
+      "items": [
+        {
+          "phrase": "On the one hand, ...; on the other hand, ...",
+          "band": "6.5–7.5",
+          "vi": "Một mặt thì ...; mặt khác thì ...",
+          "example": "On the one hand, tourism creates seasonal income for coastal towns; on the other hand, it can strain local water supplies."
+        },
+        {
+          "phrase": "Another angle worth considering is ...",
+          "band": "7.0+",
+          "vi": "Một góc nhìn khác cũng rất đáng cân nhắc là ...",
+          "example": "Another angle worth considering is how algorithm-driven feeds shorten our attention span without us noticing."
+        },
+        {
+          "phrase": "For instance, if we look at ..., it becomes clear that ...",
+          "band": "7.0+",
+          "vi": "Chẳng hạn, nếu nhìn vào ..., ta sẽ thấy rõ rằng ...",
+          "example": "For instance, if we look at cities with dedicated bike lanes, it becomes clear that commuters gladly switch when routes feel safe."
+        },
+        {
+          "phrase": "In the long run, this approach could ...",
+          "band": "7.0+",
+          "vi": "Về lâu dài, cách tiếp cận này có thể ...",
+          "example": "In the long run, teaching financial literacy at secondary school could help young adults avoid unnecessary debt."
+        }
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "code": "FC",
+      "name": "Fluency & Coherence",
+      "vi": "Độ trôi chảy & Mạch lạc",
+      "b5": "Thường ngập ngừng, lặp từ hoặc tự sửa nhiều khi gặp ý trừu tượng; câu trả lời Part 1/3 còn ngắn và dùng lặp một vài từ nối quen như 'and, but, so'.",
+      "b7": "Nói dài mạch lạc không cần nỗ lực quá sức, ít ngập ngừng tìm từ; dùng đa dạng từ nối và cụm chuyển ý tự nhiên để phát triển lý do và ví dụ."
+    },
+    {
+      "code": "LR",
+      "name": "Lexical Resource",
+      "vi": "Vốn từ vựng & Collocation",
+      "b5": "Đủ từ diễn đạt chủ đề quen thuộc nhưng hay dùng từ chung chung, lặp từ, đôi khi dùng sai kết hợp từ hoặc lúng túng khi thiếu từ ở Part 3.",
+      "b7": "Sử dụng linh hoạt vốn từ theo chủ đề, có collocation tự nhiên và cụm diễn đạt sắc thái; biết paraphrase hiệu quả khi không nhớ chính xác một từ."
+    },
+    {
+      "code": "GRA",
+      "name": "Grammatical Range & Accuracy",
+      "vi": "Đa dạng & Chính xác ngữ pháp",
+      "b5": "Chủ yếu dùng câu đơn đúng nhưng còn lỗi thì, số nhiều hoặc mạo từ khi cố gắng mở rộng câu phức tạp.",
+      "b7": "Kết hợp nhuần nhuyễn câu đơn và câu phức (mệnh đề quan hệ, câu điều kiện, so sánh, tương phản); phần lớn câu chính xác, lỗi nhỏ không gây hiểu nhầm."
+    },
+    {
+      "code": "PR",
+      "name": "Pronunciation",
+      "vi": "Phát âm, Trọng âm & Ngữ điệu",
+      "b5": "Người nghe nhìn chung hiểu được nhưng đôi lúc phát âm sai âm cuối, thiếu trọng âm từ hoặc ngữ điệu còn đều đều.",
+      "b7": "Phát âm rõ ràng, tách cụm từ (chunking) hợp lý, biết nhấn trọng âm vào từ mang nghĩa chính và lên xuống ngữ điệu tự nhiên thể hiện cảm xúc."
+    }
+  ],
+  "testDayTips": [
+    "Nghe thật kỹ câu hỏi và yêu cầu của giám khảo để trả lời đúng trọng tâm; đừng ngại xin lặp lại nếu chưa nghe rõ.",
+    "Giữ nét mặt cởi mở, giao tiếp bằng mắt tự nhiên và thể hiện sự hứng thú với câu chuyện mình đang kể.",
+    "Nói đủ rõ và đủ âm lượng để giám khảo nghe trọn vẹn âm cuối và trọng âm — nói quá nhỏ hoặc quá nhanh dễ làm giảm điểm Pronunciation.",
+    "Cung cấp đủ lượng ngôn ngữ ở cả 3 phần: giám khảo chỉ có thể chấm những gì họ thực sự nghe được.",
+    "Vận dụng trí tưởng tượng khi cần: nếu chưa từng trải qua tình huống trên Cue Card hoặc chưa có ý kiến sẵn ở Part 3, hãy mượn trải nghiệm từ sách báo hoặc góc nhìn hợp lý.",
+    "Chuẩn bị từ vựng theo nhóm chủ đề cốt lõi từ trước để vào phòng thi giữ được sự bình tĩnh và tự tin."
+  ]
+}

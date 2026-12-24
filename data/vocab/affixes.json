@@ -1,0 +1,2282 @@
+{
+  "schemaVersion": 1,
+  "title": "Học Từ vựng qua Tiền tố, Hậu tố & Từ loại",
+  "prefixes": [
+    {
+      "id": "pre-un",
+      "affix": "un-",
+      "meaningVi": "phủ định / không / làm ngược lại",
+      "ruleVi": "Gắn trước tính từ, trạng từ hoặc động từ để đảo ngược nghĩa (phổ biến nhất).",
+      "trapVi": "Không dùng un- cho possible (impossible), legal (illegal), responsible (irresponsible).",
+      "words": [
+        {
+          "word": "unemployment",
+          "root": "employ",
+          "prefix": "un-",
+          "suffix": "-ment",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được (N)",
+          "ipa": "/ˌʌn.ɪmˈplɔɪ.mənt/",
+          "meaning": "tình trạng thất nghiệp",
+          "example": "Youth unemployment remains a pressing concern in many developing nations.",
+          "exampleVi": "Tình trạng thất nghiệp ở người trẻ vẫn là mối lo cấp bách tại nhiều quốc gia đang phát triển."
+        },
+        {
+          "word": "unsustainable",
+          "root": "sustain",
+          "prefix": "un-",
+          "suffix": "-able",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌʌn.səˈsteɪ.nə.bəl/",
+          "meaning": "không bền vững, không thể duy trì lâu dài",
+          "example": "Reliance on fossil fuels at current rates is environmentally unsustainable.",
+          "exampleVi": "Việc phụ thuộc vào nhiên liệu hóa thạch ở mức hiện tại là không bền vững về mặt môi trường."
+        },
+        {
+          "word": "unprecedented",
+          "root": "precede",
+          "prefix": "un-",
+          "suffix": "-ed",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ʌnˈpres.ɪ.den.tɪd/",
+          "meaning": "chưa từng có tiền lệ",
+          "example": "Global cities are experiencing unprecedented levels of rural-to-urban migration.",
+          "exampleVi": "Các đô thị toàn cầu đang trải qua làn sóng di cư từ nông thôn ra thành thị chưa từng có tiền lệ."
+        },
+        {
+          "word": "unveil",
+          "root": "veil",
+          "prefix": "un-",
+          "suffix": "",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/ʌnˈveɪl/",
+          "meaning": "công bố, hé lộ (kế hoạch, chính sách mới)",
+          "example": "City authorities recently unveiled a comprehensive plan to cut transport emissions.",
+          "exampleVi": "Chính quyền thành phố gần đây đã công bố kế hoạch toàn diện nhằm cắt giảm khí thải giao thông."
+        }
+      ]
+    },
+    {
+      "id": "pre-in",
+      "affix": "in-",
+      "meaningVi": "không / thiếu / trái ngược",
+      "ruleVi": "Thường gắn trước tính từ và danh từ gốc Latin để tạo nghĩa phủ định (trừ các từ bắt đầu bằng b, m, p, l, r).",
+      "trapVi": "Cẩn thận: 'invaluable' KHÔNG có nghĩa là vô giá trị mà là 'vô cùng quý giá'; 'inflammable' nghĩa là 'dễ cháy'.",
+      "words": [
+        {
+          "word": "inequality",
+          "root": "equal",
+          "prefix": "in-",
+          "suffix": "-ity",
+          "pos": "n",
+          "posVi": "Danh từ (N)",
+          "ipa": "/ˌɪn.ɪˈkwɒl.ə.ti/",
+          "meaning": "sự bất bình đẳng",
+          "example": "Targeted education subsidies can help narrow economic inequality between regions.",
+          "exampleVi": "Trợ cấp giáo dục đúng đối tượng có thể giúp thu hẹp bất bình đẳng kinh tế giữa các vùng."
+        },
+        {
+          "word": "inadequate",
+          "root": "adequate",
+          "prefix": "in-",
+          "suffix": "",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ɪnˈæd.ɪ.kwət/",
+          "meaning": "không đủ, thiếu thốn, bất cập",
+          "example": "Inadequate public transport forces commuters to rely heavily on private cars.",
+          "exampleVi": "Giao thông công cộng chưa đáp ứng đủ buộc người đi làm phải phụ thuộc nhiều vào xe cá nhân."
+        },
+        {
+          "word": "inevitable",
+          "root": "evitable",
+          "prefix": "in-",
+          "suffix": "-able",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ɪnˈev.ɪ.tə.bəl/",
+          "meaning": "không thể tránh khỏi, tất yếu",
+          "example": "Some degree of job displacement seems inevitable as automation expands.",
+          "exampleVi": "Việc mất một số việc làm dường như là điều khó tránh khỏi khi tự động hóa mở rộng."
+        },
+        {
+          "word": "indispensable",
+          "root": "dispense",
+          "prefix": "in-",
+          "suffix": "-able",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌɪn.dɪˈspen.sə.bəl/",
+          "meaning": "không thể thiếu, thiết yếu",
+          "example": "Digital literacy has become an indispensable skill in the modern workplace.",
+          "exampleVi": "Kỹ năng số đã trở thành năng lực không thể thiếu tại nơi làm việc hiện đại."
+        }
+      ]
+    },
+    {
+      "id": "pre-im",
+      "affix": "im-",
+      "meaningVi": "không / trái ngược (biến thể của in-)",
+      "ruleVi": "Dùng thay cho in- trước các gốc từ bắt đầu bằng phụ âm b-, m-, hoặc p- (e.g. balance, mature, possible).",
+      "trapVi": "Một số từ bắt đầu bằng p- lại dùng un- như 'unpopular', 'unpleasant', 'unpredictable' — không dùng im-.",
+      "words": [
+        {
+          "word": "imbalance",
+          "root": "balance",
+          "prefix": "im-",
+          "suffix": "",
+          "pos": "n",
+          "posVi": "Danh từ (N)",
+          "ipa": "/ɪmˈbæl.əns/",
+          "meaning": "sự mất cân bằng",
+          "example": "A severe imbalance between work and leisure often leads to chronic burnout.",
+          "exampleVi": "Sự mất cân bằng nghiêm trọng giữa công việc và nghỉ ngơi thường dẫn đến kiệt sức kéo dài."
+        },
+        {
+          "word": "impractical",
+          "root": "practice",
+          "prefix": "im-",
+          "suffix": "-ical",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ɪmˈpræk.tɪ.kəl/",
+          "meaning": "không thực tế, khó áp dụng",
+          "example": "Banning all private vehicles overnight would be economically impractical.",
+          "exampleVi": "Cấm toàn bộ phương tiện cá nhân chỉ sau một đêm sẽ là điều phi thực tế về kinh tế."
+        },
+        {
+          "word": "immature",
+          "root": "mature",
+          "prefix": "im-",
+          "suffix": "",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌɪm.əˈtʃʊər/",
+          "meaning": "chưa trưởng thành, non nớt",
+          "example": "Adolescents may make impulsive choices due to immature risk-assessment skills.",
+          "exampleVi": "Thanh thiếu niên có thể đưa ra lựa chọn bốc đồng do kỹ năng đánh giá rủi ro chưa hoàn thiện."
+        },
+        {
+          "word": "impartial",
+          "root": "partial",
+          "prefix": "im-",
+          "suffix": "",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ɪmˈpɑː.ʃəl/",
+          "meaning": "công tâm, khách quan, không thiên vị",
+          "example": "Public broadcasters are expected to provide impartial coverage of national elections.",
+          "exampleVi": "Các đài phát thanh truyền hình công lập được kỳ vọng đưa tin khách quan về bầu cử quốc gia."
+        }
+      ]
+    },
+    {
+      "id": "pre-il",
+      "affix": "il-",
+      "meaningVi": "không / trái ngược (biến thể của in-)",
+      "ruleVi": "Chỉ dùng thay cho in- trước các gốc từ bắt đầu bằng chữ cái l- (e.g. legal, literate, logical).",
+      "trapVi": "Không phải từ nào bắt đầu bằng l- cũng dùng il-: 'unlucky', 'unlikely', 'unlimited' dùng un-.",
+      "words": [
+        {
+          "word": "illegal",
+          "root": "legal",
+          "prefix": "il-",
+          "suffix": "",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ɪˈliː.ɡəl/",
+          "meaning": "bất hợp pháp, trái pháp luật",
+          "example": "Illegal logging continues to threaten biodiversity across tropical rainforests.",
+          "exampleVi": "Nạn khai thác gỗ trái phép tiếp tục đe dọa đa dạng sinh học tại các rừng mưa nhiệt đới."
+        },
+        {
+          "word": "illiterate",
+          "root": "literate",
+          "prefix": "il-",
+          "suffix": "",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ɪˈlɪt.ər.ət/",
+          "meaning": "mù chữ, không biết đọc viết",
+          "example": "Adult evening classes have sharply reduced the number of illiterate citizens.",
+          "exampleVi": "Các lớp học buổi tối cho người lớn đã giảm mạnh số công dân mù chữ."
+        },
+        {
+          "word": "illogical",
+          "root": "logic",
+          "prefix": "il-",
+          "suffix": "-ical",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ɪˈlɒdʒ.ɪ.kəl/",
+          "meaning": "phi logic, vô lý",
+          "example": "Cutting preventive healthcare funding to save money in the long run is illogical.",
+          "exampleVi": "Cắt giảm ngân sách y tế dự phòng để tiết kiệm tiền về lâu dài là điều phi lý."
+        },
+        {
+          "word": "illegitimate",
+          "root": "legitimate",
+          "prefix": "il-",
+          "suffix": "",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌɪl.ɪˈdʒɪt.ə.mət/",
+          "meaning": "bất chính, không chính đáng",
+          "example": "Stronger data-protection laws curb the illegitimate use of personal records.",
+          "exampleVi": "Luật bảo vệ dữ liệu chặt chẽ hơn ngăn chặn việc sử dụng trái phép hồ sơ cá nhân."
+        }
+      ]
+    },
+    {
+      "id": "pre-ir",
+      "affix": "ir-",
+      "meaningVi": "không / trái ngược (biến thể của in-)",
+      "ruleVi": "Chỉ dùng thay cho in- trước các gốc từ bắt đầu bằng chữ cái r- (e.g. regular, relevant, rational).",
+      "trapVi": "Ngoại lệ hay gặp trong bài thi: 'unreasonable' và 'unreliable' dùng un-, không dùng ir-.",
+      "words": [
+        {
+          "word": "irresponsible",
+          "root": "respond",
+          "prefix": "ir-",
+          "suffix": "-ible",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌɪr.ɪˈspɒn.sə.bəl/",
+          "meaning": "vô trách nhiệm",
+          "example": "Dumping untreated chemical waste into rivers is an irresponsible corporate practice.",
+          "exampleVi": "Xả chất thải hóa học chưa xử lý ra sông là hành vi thiếu trách nhiệm của doanh nghiệp."
+        },
+        {
+          "word": "irreversible",
+          "root": "reverse",
+          "prefix": "ir-",
+          "suffix": "-ible",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌɪr.ɪˈvɜː.sə.bəl/",
+          "meaning": "không thể đảo ngược, vĩnh viễn",
+          "example": "Unchecked global warming could trigger irreversible damage to coral ecosystems.",
+          "exampleVi": "Sự nóng lên toàn cầu không được kiểm soát có thể gây ra tổn hại không thể đảo ngược cho hệ sinh thái san hô."
+        },
+        {
+          "word": "irrelevant",
+          "root": "relevant",
+          "prefix": "ir-",
+          "suffix": "",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ɪˈrel.ə.vənt/",
+          "meaning": "không liên quan, lạc đề",
+          "example": "Including irrelevant personal anecdotes weakens the academic tone of Task 2 essays.",
+          "exampleVi": "Đưa các câu chuyện cá nhân không liên quan làm yếu đi giọng văn học thuật của bài viết Task 2."
+        },
+        {
+          "word": "irregular",
+          "root": "regular",
+          "prefix": "ir-",
+          "suffix": "",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ɪˈreɡ.jə.lər/",
+          "meaning": "bất thường, không đều đặn",
+          "example": "Irregular rainfall patterns have disrupted traditional agricultural calendars.",
+          "exampleVi": "Các đợt mưa thất thường đã làm xáo trộn lịch canh tác nông nghiệp truyền thống."
+        }
+      ]
+    },
+    {
+      "id": "pre-dis",
+      "affix": "dis-",
+      "meaningVi": "phủ định / làm ngược lại / tách rời",
+      "ruleVi": "Thường gắn với động từ, danh từ hoặc tính từ để diễn đạt sự từ chối, đảo ngược hoặc thiếu vắng.",
+      "trapVi": "Phân biệt 'disinterested' (khách quan, vô tư) với 'uninterested' (không hứng thú, thờ ơ) — lỗi bẫy Reading kinh điển.",
+      "words": [
+        {
+          "word": "disadvantage",
+          "root": "advantage",
+          "prefix": "dis-",
+          "suffix": "",
+          "pos": "n",
+          "posVi": "Danh từ (N)",
+          "ipa": "/ˌdɪs.ədˈvɑːn.tɪdʒ/",
+          "meaning": "bất lợi, điểm yếu, sự thiệt thòi",
+          "example": "Students from remote villages often face a distinct disadvantage in university admissions.",
+          "exampleVi": "Học sinh từ các ngôi làng hẻo lánh thường đối mặt với bất lợi rõ rệt trong tuyển sinh đại học."
+        },
+        {
+          "word": "discourage",
+          "root": "courage",
+          "prefix": "dis-",
+          "suffix": "",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/dɪˈskʌr.ɪdʒ/",
+          "meaning": "làm nản lòng, ngăn cản",
+          "example": "Congestion charges are designed to discourage unnecessary car journeys into city centres.",
+          "exampleVi": "Phí ùn tắc được thiết kế nhằm hạn chế các chuyến đi bằng ô tô không cần thiết vào trung tâm thành phố."
+        },
+        {
+          "word": "disproportionate",
+          "root": "proportion",
+          "prefix": "dis-",
+          "suffix": "-ate",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌdɪs.prəˈpɔː.ʃən.ət/",
+          "meaning": "mất cân xứng, quá mức",
+          "example": "Low-income households bear a disproportionate share of rising energy costs.",
+          "exampleVi": "Các hộ gia đình thu nhập thấp phải gánh chịu phần chi phí năng lượng tăng cao không tương xứng."
+        },
+        {
+          "word": "disrupt",
+          "root": "rupt",
+          "prefix": "dis-",
+          "suffix": "",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/dɪsˈrʌpt/",
+          "meaning": "làm gián đoạn, gây xáo trộn",
+          "example": "Extreme weather events frequently disrupt global supply chains.",
+          "exampleVi": "Các hiện tượng thời tiết cực đoan thường xuyên làm gián đoạn chuỗi cung ứng toàn cầu."
+        }
+      ]
+    },
+    {
+      "id": "pre-mis",
+      "affix": "mis-",
+      "meaningVi": "sai / nhầm lẫn / tồi tệ",
+      "ruleVi": "Gắn trước động từ hoặc danh từ để chỉ hành động thực hiện sai cách hoặc hiểu sai.",
+      "trapVi": "Chú ý chính tả: chỉ có một chữ 's' ở mis- ngay cả khi gốc từ bắt đầu bằng s- (e.g. misspell -> có hai s vì mis + spell, còn mislead chỉ có một s).",
+      "words": [
+        {
+          "word": "misleading",
+          "root": "lead",
+          "prefix": "mis-",
+          "suffix": "-ing",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌmɪsˈliː.dɪŋ/",
+          "meaning": "gây hiểu lầm, sai lệch",
+          "example": "Advertisers should be penalised for publishing misleading health claims.",
+          "exampleVi": "Các nhà quảng cáo nên bị xử phạt khi đăng tải những tuyên bố sức khỏe gây hiểu lầm."
+        },
+        {
+          "word": "misconception",
+          "root": "concept",
+          "prefix": "mis-",
+          "suffix": "-tion",
+          "pos": "n",
+          "posVi": "Danh từ (N)",
+          "ipa": "/ˌmɪs.kənˈsep.ʃən/",
+          "meaning": "quan niệm sai lầm",
+          "example": "A common misconception is that vocational training offers fewer career prospects.",
+          "exampleVi": "Một quan niệm sai lầm phổ biến là đào tạo nghề mang lại ít triển vọng nghề nghiệp hơn."
+        },
+        {
+          "word": "mismanage",
+          "root": "manage",
+          "prefix": "mis-",
+          "suffix": "",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/ˌmɪsˈmæn.ɪdʒ/",
+          "meaning": "quản lý yếu kém, quản lý sai",
+          "example": "Local councils that mismanage public funds quickly lose voter confidence.",
+          "exampleVi": "Chính quyền địa phương quản lý yếu kém ngân sách công sẽ nhanh chóng mất niềm tin cử tri."
+        },
+        {
+          "word": "misuse",
+          "root": "use",
+          "prefix": "mis-",
+          "suffix": "",
+          "pos": "n",
+          "posVi": "Danh từ (N)",
+          "ipa": "/ˌmɪsˈjuːs/",
+          "meaning": "sự lạm dụng, sử dụng sai mục đích",
+          "example": "The misuse of antibiotics in livestock accelerates antimicrobial resistance.",
+          "exampleVi": "Việc lạm dụng kháng sinh trong chăn nuôi đẩy nhanh tình trạng kháng thuốc."
+        }
+      ]
+    },
+    {
+      "id": "pre-re",
+      "affix": "re-",
+      "meaningVi": "làm lại / khôi phục / quay lại",
+      "ruleVi": "Gắn trước động từ và danh từ chuyển hóa từ động từ để diễn tả sự lặp lại hoặc phục hồi.",
+      "trapVi": "Không phải từ nào bắt đầu bằng re- cũng mang nghĩa 'làm lại' (e.g. 'research', 'require', 'remain').",
+      "words": [
+        {
+          "word": "renewable",
+          "root": "new",
+          "prefix": "re-",
+          "suffix": "-able",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/rɪˈnjuː.ə.bəl/",
+          "meaning": "có thể tái tạo",
+          "example": "Transitioning to renewable energy is vital for long-term climate stability.",
+          "exampleVi": "Chuyển đổi sang năng lượng tái tạo đóng vai trò sống còn đối với ổn định khí hậu dài hạn."
+        },
+        {
+          "word": "rehabilitate",
+          "root": "habilitate",
+          "prefix": "re-",
+          "suffix": "-ate",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/ˌriː.həˈbɪl.ɪ.teɪt/",
+          "meaning": "cải tạo, phục hồi chức năng / nhân phẩm",
+          "example": "Prisons should focus on education to rehabilitate offenders before release.",
+          "exampleVi": "Nhà tù nên chú trọng giáo dục để cải tạo phạm nhân trước khi trả tự do."
+        },
+        {
+          "word": "reallocate",
+          "root": "allocate",
+          "prefix": "re-",
+          "suffix": "",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/ˌriːˈæl.ə.keɪt/",
+          "meaning": "phân bổ lại",
+          "example": "Policymakers may need to reallocate defence spending toward primary healthcare.",
+          "exampleVi": "Các nhà hoạch định chính sách có thể cần phân bổ lại chi tiêu quốc phòng sang y tế cơ sở."
+        },
+        {
+          "word": "revitalise",
+          "root": "vital",
+          "prefix": "re-",
+          "suffix": "-ise",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/ˌriːˈvaɪ.təl.aɪz/",
+          "meaning": "hồi sinh, đem lại sức sống mới",
+          "example": "Cultural festivals can revitalise declining rural towns through sustainable tourism.",
+          "exampleVi": "Các lễ hội văn hóa có thể hồi sinh những thị trấn nông thôn suy thoái thông qua du lịch bền vững."
+        }
+      ]
+    },
+    {
+      "id": "pre-pre",
+      "affix": "pre-",
+      "meaningVi": "trước / sẵn sàng từ trước",
+      "ruleVi": "Gắn trước danh từ, tính từ hoặc động từ để chỉ trình tự thời gian diễn ra trước một sự kiện khác.",
+      "trapVi": "Phân biệt 'pre-' (trước: prehistoric = tiền sử) với 'post-' (sau: post-industrial = hậu công nghiệp).",
+      "words": [
+        {
+          "word": "precaution",
+          "root": "caution",
+          "prefix": "pre-",
+          "suffix": "",
+          "pos": "n",
+          "posVi": "Danh từ (N)",
+          "ipa": "/prɪˈkɔː.ʃən/",
+          "meaning": "biện pháp phòng ngừa",
+          "example": "Strict safety precautions are mandatory when testing experimental vaccines.",
+          "exampleVi": "Các biện pháp phòng ngừa an toàn nghiêm ngặt là bắt buộc khi thử nghiệm vắc-xin mới."
+        },
+        {
+          "word": "prerequisite",
+          "root": "require",
+          "prefix": "pre-",
+          "suffix": "-ite",
+          "pos": "n",
+          "posVi": "Danh từ (N)",
+          "ipa": "/ˌpriːˈrek.wɪ.zɪt/",
+          "meaning": "điều kiện tiên quyết",
+          "example": "Clean drinking water is a basic prerequisite for community public health.",
+          "exampleVi": "Nước uống sạch là điều kiện tiên quyết cơ bản cho sức khỏe cộng đồng."
+        },
+        {
+          "word": "predominantly",
+          "root": "dominate",
+          "prefix": "pre-",
+          "suffix": "-ly",
+          "pos": "adv",
+          "posVi": "Trạng từ (Adv)",
+          "ipa": "/prɪˈdɒm.ɪ.nənt.li/",
+          "meaning": "chủ yếu, phần lớn",
+          "example": "Older demographics still rely predominantly on traditional television news.",
+          "exampleVi": "Nhóm dân số lớn tuổi vẫn chủ yếu dựa vào tin tức truyền hình truyền thống."
+        },
+        {
+          "word": "prevalent",
+          "root": "prevail",
+          "prefix": "pre-",
+          "suffix": "-ent",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˈprev.əl.ənt/",
+          "meaning": "phổ biến, thịnh hành",
+          "example": "Sedentary lifestyles have become increasingly prevalent among urban office workers.",
+          "exampleVi": "Lối sống ít vận động ngày càng trở nên phổ biến trong giới nhân viên văn phòng đô thị."
+        }
+      ]
+    },
+    {
+      "id": "pre-over",
+      "affix": "over-",
+      "meaningVi": "quá mức / vượt quá / bao trùm",
+      "ruleVi": "Gắn trước động từ, danh từ hoặc tính từ để nhấn mạnh sự dư thừa hoặc mức độ quá cao (rất hữu ích khi viết IELTS Task 2 về đô thị hóa, tiêu dùng).",
+      "trapVi": "Không phải lúc nào over- cũng tiêu cực: 'overcome' (vượt qua) và 'oversee' (giám sát) mang nghĩa trung tính hoặc tích cực.",
+      "words": [
+        {
+          "word": "overpopulation",
+          "root": "populate",
+          "prefix": "over-",
+          "suffix": "-tion",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được (N)",
+          "ipa": "/ˌəʊ.və.pɒp.jəˈleɪ.ʃən/",
+          "meaning": "tình trạng quá tải dân số",
+          "example": "Rapid overpopulation in megacities places immense strain on housing and sanitation.",
+          "exampleVi": "Tình trạng quá tải dân số nhanh chóng tại các siêu đô thị gây áp lực khổng lồ lên nhà ở và vệ sinh."
+        },
+        {
+          "word": "overconsumption",
+          "root": "consume",
+          "prefix": "over-",
+          "suffix": "-tion",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được (N)",
+          "ipa": "/ˌəʊ.və.kənˈsʌmp.ʃən/",
+          "meaning": "sự tiêu thụ quá mức",
+          "example": "Aggressive marketing campaigns frequently encourage the overconsumption of fast fashion.",
+          "exampleVi": "Các chiến dịch tiếp thị dồn dập thường khuyến khích việc tiêu thụ quá mức thời trang nhanh."
+        },
+        {
+          "word": "overestimate",
+          "root": "estimate",
+          "prefix": "over-",
+          "suffix": "",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/ˌəʊ.vəˈres.tɪ.meɪt/",
+          "meaning": "đánh giá quá cao, ước tính quá mức",
+          "example": "Governments often overestimate the short-term economic benefits of mega-events.",
+          "exampleVi": "Chính phủ thường đánh giá quá cao lợi ích kinh tế ngắn hạn của các sự kiện tầm cỡ lớn."
+        },
+        {
+          "word": "overwhelming",
+          "root": "whelm",
+          "prefix": "over-",
+          "suffix": "-ing",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌəʊ.vəˈwel.mɪŋ/",
+          "meaning": "áp đảo, quá sức chịu đựng",
+          "example": "There is overwhelming scientific consensus regarding human-induced climate change.",
+          "exampleVi": "Có sự đồng thuận khoa học áp đảo về biến đổi khí hậu do con người gây ra."
+        }
+      ]
+    },
+    {
+      "id": "pre-under",
+      "affix": "under-",
+      "meaningVi": "thiếu / dưới mức / ngầm",
+      "ruleVi": "Cặp đối lập của over-: chỉ mức độ chưa đạt chuẩn, thiếu hụt hoặc diễn ra bên dưới bề mặt.",
+      "trapVi": "Chú ý phân biệt 'underpaid' (bị trả lương thấp) với 'unpaid' (không được trả lương).",
+      "words": [
+        {
+          "word": "underdeveloped",
+          "root": "develop",
+          "prefix": "under-",
+          "suffix": "-ed",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌʌn.də.dɪˈvel.əpt/",
+          "meaning": "kém phát triển, chưa phát triển hết",
+          "example": "International aid often targets infrastructure projects in underdeveloped areas.",
+          "exampleVi": "Viện trợ quốc tế thường nhắm vào các dự án hạ tầng tại những khu vực kém phát triển."
+        },
+        {
+          "word": "underfunded",
+          "root": "fund",
+          "prefix": "under-",
+          "suffix": "-ed",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌʌn.dəˈfʌn.dɪd/",
+          "meaning": "thiếu kinh phí, không được cấp đủ vốn",
+          "example": "Chronic shortages of teachers plague many underfunded state schools.",
+          "exampleVi": "Tình trạng thiếu giáo viên kéo dài gây khó khăn cho nhiều trường công lập thiếu kinh phí."
+        },
+        {
+          "word": "underestimate",
+          "root": "estimate",
+          "prefix": "under-",
+          "suffix": "",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/ˌʌn.dərˈes.tɪ.meɪt/",
+          "meaning": "đánh giá thấp, xem nhẹ",
+          "example": "Employers should not underestimate the value of soft skills such as empathy.",
+          "exampleVi": "Nhà tuyển dụng không nên đánh giá thấp giá trị của các kỹ năng mềm như sự thấu cảm."
+        },
+        {
+          "word": "underlying",
+          "root": "lie",
+          "prefix": "under-",
+          "suffix": "-ing",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌʌn.dəˈlaɪ.ɪŋ/",
+          "meaning": "tiềm ẩn, cốt lõi bên dưới",
+          "example": "Long-term crime reduction requires addressing underlying socioeconomic causes.",
+          "exampleVi": "Giảm tội phạm dài hạn đòi hỏi phải giải quyết các nguyên nhân kinh tế - xã hội cốt lõi."
+        }
+      ]
+    },
+    {
+      "id": "pre-inter",
+      "affix": "inter-",
+      "meaningVi": "giữa / lẫn nhau / xuyên qua",
+      "ruleVi": "Gắn trước danh từ, tính từ hoặc động từ để chỉ sự tương tác qua lại giữa hai hay nhiều đối tượng.",
+      "trapVi": "Phân biệt 'inter-' (giữa các nhóm với nhau, e.g. international) với 'intra-' (trong nội bộ một nhóm, e.g. intranational).",
+      "words": [
+        {
+          "word": "interconnected",
+          "root": "connect",
+          "prefix": "inter-",
+          "suffix": "-ed",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌɪn.tə.kəˈnek.tɪd/",
+          "meaning": "liên kết chặt chẽ với nhau",
+          "example": "In an interconnected world, regional financial crises can spread rapidly across borders.",
+          "exampleVi": "Trong một thế giới kết nối chặt chẽ, khủng hoảng tài chính khu vực có thể lan nhanh qua biên giới."
+        },
+        {
+          "word": "interdisciplinary",
+          "root": "discipline",
+          "prefix": "inter-",
+          "suffix": "-ary",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌɪn.təˈdɪs.ə.plɪn.ər.i/",
+          "meaning": "liên ngành",
+          "example": "Solving climate challenges requires interdisciplinary collaboration among scientists and economists.",
+          "exampleVi": "Giải quyết thách thức khí hậu đòi hỏi sự hợp tác liên ngành giữa các nhà khoa học và kinh tế học."
+        },
+        {
+          "word": "intervene",
+          "root": "vene",
+          "prefix": "inter-",
+          "suffix": "",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/ˌɪn.təˈviːn/",
+          "meaning": "can thiệp",
+          "example": "Some economists argue the state should intervene to cap essential food prices.",
+          "exampleVi": "Một số nhà kinh tế cho rằng nhà nước nên can thiệp để áp trần giá lương thực thiết yếu."
+        },
+        {
+          "word": "interaction",
+          "root": "act",
+          "prefix": "inter-",
+          "suffix": "-tion",
+          "pos": "n",
+          "posVi": "Danh từ (N)",
+          "ipa": "/ˌɪn.tərˈæk.ʃən/",
+          "meaning": "sự tương tác",
+          "example": "Excessive screen time may reduce face-to-face interaction within families.",
+          "exampleVi": "Thời gian dùng màn hình quá mức có thể làm giảm tương tác trực tiếp trong gia đình."
+        }
+      ]
+    },
+    {
+      "id": "pre-anti",
+      "affix": "anti-",
+      "meaningVi": "chống lại / phản đối / đối nghịch",
+      "ruleVi": "Gắn trước danh từ hoặc tính từ để diễn tả sự đối lập, ngăn chặn hoặc bảo vệ chống lại tác nhân gây hại.",
+      "trapVi": "Phân biệt 'anti-' (chống lại: antisocial = chống đối xã hội) với 'ante-' (trước: antecedent = tiền đề).",
+      "words": [
+        {
+          "word": "antisocial",
+          "root": "society",
+          "prefix": "anti-",
+          "suffix": "-al",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌæn.tiˈsəʊ.ʃəl/",
+          "meaning": "chống đối xã hội, gây hại cho cộng đồng",
+          "example": "Community sports programmes help steer vulnerable youths away from antisocial behaviour.",
+          "exampleVi": "Các chương trình thể thao cộng đồng giúp hướng thanh thiếu niên dễ tổn thương tránh xa hành vi chống đối xã hội."
+        },
+        {
+          "word": "antibiotic",
+          "root": "bio",
+          "prefix": "anti-",
+          "suffix": "-tic",
+          "pos": "n",
+          "posVi": "Danh từ (N)",
+          "ipa": "/ˌæn.ti.baɪˈɒt.ɪk/",
+          "meaning": "thuốc kháng sinh",
+          "example": "Patients must complete their prescribed antibiotic course to prevent resistant bacteria.",
+          "exampleVi": "Bệnh nhân phải uống hết liệu trình kháng sinh được kê để ngăn vi khuẩn kháng thuốc."
+        },
+        {
+          "word": "antidote",
+          "root": "dote",
+          "prefix": "anti-",
+          "suffix": "",
+          "pos": "n",
+          "posVi": "Danh từ (N)",
+          "ipa": "/ˈæn.ti.dəʊt/",
+          "meaning": "thuốc giải độc, phương thuốc khắc chế",
+          "example": "Critical thinking serves as an effective antidote to online disinformation.",
+          "exampleVi": "Tư duy phản biện đóng vai trò như liều thuốc giải hiệu quả cho thông tin sai lệch trên mạng."
+        },
+        {
+          "word": "antipollution",
+          "root": "pollute",
+          "prefix": "anti-",
+          "suffix": "-tion",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌæn.ti.pəˈluː.ʃən/",
+          "meaning": "chống ô nhiễm",
+          "example": "Strict antipollution regulations have visibly improved river water quality.",
+          "exampleVi": "Các quy định chống ô nhiễm nghiêm ngặt đã cải thiện rõ rệt chất lượng nước sông."
+        }
+      ]
+    },
+    {
+      "id": "pre-non",
+      "affix": "non-",
+      "meaningVi": "không / phi / ngoài",
+      "ruleVi": "Gắn trước danh từ và tính từ để phân loại khách quan (không mang sắc thái đánh giá xấu như un-/dis-).",
+      "trapVi": "So sánh sắc thái: 'non-standard' (không theo chuẩn thông thường, trung tính) khác với 'substandard' (dưới chuẩn, kém chất lượng).",
+      "words": [
+        {
+          "word": "non-renewable",
+          "root": "new",
+          "prefix": "non-",
+          "suffix": "-able",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌnɒn.rɪˈnjuː.ə.bəl/",
+          "meaning": "không thể tái tạo (như than đá, dầu mỏ)",
+          "example": "Depleting non-renewable resources at this pace jeopardises future generations.",
+          "exampleVi": "Khai thác cạn kiệt tài nguyên không tái tạo với tốc độ này đe dọa các thế hệ tương lai."
+        },
+        {
+          "word": "non-profit",
+          "root": "profit",
+          "prefix": "non-",
+          "suffix": "",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌnɒnˈprɒf.ɪt/",
+          "meaning": "phi lợi nhuận",
+          "example": "Several non-profit organisations provide free legal aid to displaced families.",
+          "exampleVi": "Một số tổ chức phi lợi nhuận cung cấp trợ giúp pháp lý miễn phí cho các gia đình mất nhà cửa."
+        },
+        {
+          "word": "non-essential",
+          "root": "essence",
+          "prefix": "non-",
+          "suffix": "-ial",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌnɒn.ɪˈsen.ʃəl/",
+          "meaning": "không thiết yếu",
+          "example": "During economic downturns, consumers cut back sharply on non-essential luxuries.",
+          "exampleVi": "Trong thời kỳ suy thoái kinh tế, người tiêu dùng cắt giảm mạnh các mặt hàng xa xỉ không thiết yếu."
+        },
+        {
+          "word": "non-existent",
+          "root": "exist",
+          "prefix": "non-",
+          "suffix": "-ent",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌnɒn.ɪɡˈzɪs.tənt/",
+          "meaning": "không tồn tại",
+          "example": "Cycling infrastructure remains virtually non-existent in many suburban districts.",
+          "exampleVi": "Hạ tầng dành cho xe đạp gần như không tồn tại ở nhiều quận ngoại ô."
+        }
+      ]
+    }
+  ],
+  "suffixes": [
+    {
+      "id": "suf-tion",
+      "affix": "-tion / -sion",
+      "targetPos": "n",
+      "targetPosLabel": "Danh từ (N)",
+      "meaningVi": "quá trình, hành động hoặc kết quả",
+      "ruleVi": "Biến động từ thành danh từ trừu tượng (rất phổ biến trong IELTS Writing để danh từ hóa).",
+      "trapVi": "Trọng âm luôn rơi ngay trước âm tiết -tion/-sion (e.g. eduˈcation, deˈcision).",
+      "words": [
+        {
+          "word": "urbanisation",
+          "root": "urban",
+          "prefix": "",
+          "suffix": "-tion",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được (N)",
+          "ipa": "/ˌɜː.bə.naɪˈzeɪ.ʃən/",
+          "meaning": "quá trình đô thị hóa",
+          "example": "Rapid urbanisation has transformed once-quiet farming provinces into dense hubs.",
+          "exampleVi": "Quá trình đô thị hóa nhanh chóng đã biến những tỉnh nông nghiệp yên bình thành các trung tâm đông đúc."
+        },
+        {
+          "word": "legislation",
+          "root": "legislate",
+          "prefix": "",
+          "suffix": "-tion",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được (N)",
+          "ipa": "/ˌledʒ.ɪˈsleɪ.ʃən/",
+          "meaning": "luật pháp, hệ thống pháp chế",
+          "example": "Strict environmental legislation is needed to hold polluting factories accountable.",
+          "exampleVi": "Cần có luật môi trường nghiêm ngặt để buộc các nhà máy gây ô nhiễm phải chịu trách nhiệm."
+        },
+        {
+          "word": "consumption",
+          "root": "consume",
+          "prefix": "",
+          "suffix": "-tion",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được (N)",
+          "ipa": "/kənˈsʌmp.ʃən/",
+          "meaning": "sự tiêu thụ, mức tiêu dùng",
+          "example": "Energy consumption per capita tends to climb alongside rising household incomes.",
+          "exampleVi": "Mức tiêu thụ năng lượng bình quân đầu người có xu hướng tăng cùng thu nhập hộ gia đình."
+        },
+        {
+          "word": "expansion",
+          "root": "expand",
+          "prefix": "",
+          "suffix": "-sion",
+          "pos": "n",
+          "posVi": "Danh từ (N)",
+          "ipa": "/ɪkˈspæn.ʃən/",
+          "meaning": "sự mở rộng, bành trướng",
+          "example": "The rapid expansion of low-cost airlines has boosted international tourism.",
+          "exampleVi": "Sự mở rộng nhanh chóng của các hãng hàng không giá rẻ đã thúc đẩy du lịch quốc tế."
+        }
+      ]
+    },
+    {
+      "id": "suf-ment",
+      "affix": "-ment",
+      "targetPos": "n",
+      "targetPosLabel": "Danh từ (N)",
+      "meaningVi": "hành động, kết quả hoặc phương tiện",
+      "ruleVi": "Gắn vào sau động từ để tạo danh từ chỉ quá trình hoặc trạng thái kết quả.",
+      "trapVi": "Cẩn thận chính tả khi bỏ -e ở gốc từ: 'argument' (bỏ e của argue), nhưng 'management' và 'encouragement' giữ nguyên e.",
+      "words": [
+        {
+          "word": "investment",
+          "root": "invest",
+          "prefix": "",
+          "suffix": "-ment",
+          "pos": "n",
+          "posVi": "Danh từ (N)",
+          "ipa": "/ɪnˈvest.mənt/",
+          "meaning": "sự đầu tư, khoản đầu tư",
+          "example": "Sustained investment in public rail networks eases highway congestion.",
+          "exampleVi": "Đầu tư bền bỉ vào mạng lưới đường sắt công cộng giúp giảm ùn tắc đường cao tốc."
+        },
+        {
+          "word": "enforcement",
+          "root": "force",
+          "prefix": "en-",
+          "suffix": "-ment",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được (N)",
+          "ipa": "/ɪnˈfɔːs.mənt/",
+          "meaning": "sự thực thi, cưỡng chế (luật)",
+          "example": "Passing traffic laws achieves little without consistent enforcement by police.",
+          "exampleVi": "Ban hành luật giao thông không mang lại nhiều kết quả nếu thiếu sự thực thi nhất quán từ cảnh sát."
+        },
+        {
+          "word": "displacement",
+          "root": "place",
+          "prefix": "dis-",
+          "suffix": "-ment",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được (N)",
+          "ipa": "/dɪsˈpleɪs.mənt/",
+          "meaning": "sự di dời bắt buộc, sự thay thế",
+          "example": "Rising sea levels threaten the displacement of millions in coastal deltas.",
+          "exampleVi": "Nước biển dâng đe dọa đẩy hàng triệu người ở các vùng đồng bằng ven biển phải di dời."
+        },
+        {
+          "word": "accomplishment",
+          "root": "accomplish",
+          "prefix": "",
+          "suffix": "-ment",
+          "pos": "n",
+          "posVi": "Danh từ đếm được (N)",
+          "ipa": "/əˈkʌm.plɪʃ.mənt/",
+          "meaning": "thành tựu, thành tích",
+          "example": "Eradicating smallpox stands as a landmark accomplishment of global medicine.",
+          "exampleVi": "Xóa sổ bệnh đậu mùa là một thành tựu mang tính bước ngoặt của y học toàn cầu."
+        }
+      ]
+    },
+    {
+      "id": "suf-ness",
+      "affix": "-ness",
+      "targetPos": "n",
+      "targetPosLabel": "Danh từ (N)",
+      "meaningVi": "trạng thái, tính chất",
+      "ruleVi": "Gắn vào sau tính từ để tạo danh từ trừu tượng chỉ phẩm chất hoặc trạng thái (e.g. aware → awareness).",
+      "trapVi": "Nếu tính từ kết thúc bằng phụ âm + y, phải đổi y → i trước khi thêm -ness (e.g. lonely → loneliness).",
+      "words": [
+        {
+          "word": "awareness",
+          "root": "aware",
+          "prefix": "",
+          "suffix": "-ness",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được (N)",
+          "ipa": "/əˈweə.nəs/",
+          "meaning": "nhận thức, sự am hiểu",
+          "example": "School campaigns have raised public awareness of plastic waste reduction.",
+          "exampleVi": "Các chiến dịch học đường đã nâng cao nhận thức cộng đồng về giảm rác thải nhựa."
+        },
+        {
+          "word": "effectiveness",
+          "root": "effect",
+          "prefix": "",
+          "suffix": "-ness",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được (N)",
+          "ipa": "/ɪˈfek.tɪv.nəs/",
+          "meaning": "tính hiệu quả",
+          "example": "Researchers questioned the long-term effectiveness of harsh prison sentences.",
+          "exampleVi": "Các nhà nghiên cứu đặt nghi vấn về tính hiệu quả lâu dài của những bản án tù khắc nghiệt."
+        },
+        {
+          "word": "competitiveness",
+          "root": "compete",
+          "prefix": "",
+          "suffix": "-ness",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được (N)",
+          "ipa": "/kəmˈpet.ɪ.tɪv.nəs/",
+          "meaning": "năng lực cạnh tranh",
+          "example": "Investing in STEM education strengthens a nation's economic competitiveness.",
+          "exampleVi": "Đầu tư vào giáo dục STEM củng cố năng lực cạnh tranh kinh tế của một quốc gia."
+        },
+        {
+          "word": "willingness",
+          "root": "will",
+          "prefix": "",
+          "suffix": "-ness",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được (N)",
+          "ipa": "/ˈwɪl.ɪŋ.nəs/",
+          "meaning": "sự sẵn lòng, thiện chí",
+          "example": "Consumer willingness to pay extra for green products remains surprisingly high.",
+          "exampleVi": "Sự sẵn lòng trả thêm tiền của người tiêu dùng cho sản phẩm xanh vẫn ở mức cao đáng ngạc nhiên."
+        }
+      ]
+    },
+    {
+      "id": "suf-ity",
+      "affix": "-ity / -ty",
+      "targetPos": "n",
+      "targetPosLabel": "Danh từ (N)",
+      "meaningVi": "tình trạng, tính chất, năng lực",
+      "ruleVi": "Gắn vào sau tính từ gốc Latin (thường kết thúc bằng -able, -al, -ive) để tạo danh từ học thuật.",
+      "trapVi": "Chú ý dịch chuyển trọng âm lên âm tiết ngay trước -ity (e.g. ˈequal → eˈquality; ˈstable → staˈbility).",
+      "words": [
+        {
+          "word": "sustainability",
+          "root": "sustain",
+          "prefix": "",
+          "suffix": "-ity",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được (N)",
+          "ipa": "/səˌsteɪ.nəˈbɪl.ə.ti/",
+          "meaning": "tính bền vững",
+          "example": "Urban planners increasingly prioritise environmental sustainability over short-term profit.",
+          "exampleVi": "Các nhà quy hoạch đô thị ngày càng ưu tiên tính bền vững môi trường hơn lợi nhuận ngắn hạn."
+        },
+        {
+          "word": "biodiversity",
+          "root": "diverse",
+          "prefix": "bio-",
+          "suffix": "-ity",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được (N)",
+          "ipa": "/ˌbaɪ.əʊ.daɪˈvɜː.sə.ti/",
+          "meaning": "đa dạng sinh học",
+          "example": "Preserving wetland habitats is crucial for maintaining regional biodiversity.",
+          "exampleVi": "Bảo tồn môi trường đất ngập nước có vai trò then chốt trong duy trì đa dạng sinh học khu vực."
+        },
+        {
+          "word": "productivity",
+          "root": "produce",
+          "prefix": "",
+          "suffix": "-ity",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được (N)",
+          "ipa": "/ˌprɒd.ʌkˈtɪv.ə.ti/",
+          "meaning": "năng suất lao động",
+          "example": "Flexible working hours often boost employee morale and overall productivity.",
+          "exampleVi": "Giờ làm việc linh hoạt thường cải thiện tinh thần nhân viên và năng suất chung."
+        },
+        {
+          "word": "accessibility",
+          "root": "access",
+          "prefix": "",
+          "suffix": "-ity",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được (N)",
+          "ipa": "/əkˌses.əˈbɪl.ə.ti/",
+          "meaning": "khả năng tiếp cận",
+          "example": "Online universities have dramatically improved higher education accessibility.",
+          "exampleVi": "Các đại học trực tuyến đã cải thiện đáng kể khả năng tiếp cận giáo dục bậc cao."
+        }
+      ]
+    },
+    {
+      "id": "suf-ance",
+      "affix": "-ance / -ence",
+      "targetPos": "n",
+      "targetPosLabel": "Danh từ (N)",
+      "meaningVi": "trạng thái, hành động hoặc phẩm chất",
+      "ruleVi": "Tạo danh từ từ động từ hoặc tính từ đuôi -ant / -ent (e.g. abundant → abundance, independent → independence).",
+      "trapVi": "Lỗi chính tả cực phổ biến trong IELTS Writing: nhầm giữa -ance và -ence (e.g. 'existence', 'occurrence', 'maintenance').",
+      "words": [
+        {
+          "word": "reliance",
+          "root": "rely",
+          "prefix": "",
+          "suffix": "-ance",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được (N)",
+          "ipa": "/rɪˈlaɪ.əns/",
+          "meaning": "sự phụ thuộc, sự tin cậy",
+          "example": "Excessive reliance on imported grain leaves nations vulnerable to price shocks.",
+          "exampleVi": "Sự phụ thuộc quá mức vào ngũ cốc nhập khẩu khiến các quốc gia dễ tổn thương trước cú sốc giá."
+        },
+        {
+          "word": "significance",
+          "root": "signify",
+          "prefix": "",
+          "suffix": "-ance",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được (N)",
+          "ipa": "/sɪɡˈnɪf.ɪ.kəns/",
+          "meaning": "tầm quan trọng, ý nghĩa",
+          "example": "Many young citizens overlook the historical significance of traditional monuments.",
+          "exampleVi": "Nhiều công dân trẻ bỏ qua ý nghĩa lịch sử của các di tích truyền thống."
+        },
+        {
+          "word": "consequence",
+          "root": "consequent",
+          "prefix": "con-",
+          "suffix": "-ence",
+          "pos": "n",
+          "posVi": "Danh từ đếm được (N)",
+          "ipa": "/ˈkɒn.sɪ.kwəns/",
+          "meaning": "hậu quả, hệ quả",
+          "example": "Soil erosion is a direct consequence of large-scale deforestation.",
+          "exampleVi": "Xói mòn đất là hệ quả trực tiếp của nạn phá rừng quy mô lớn."
+        },
+        {
+          "word": "resilience",
+          "root": "resile",
+          "prefix": "re-",
+          "suffix": "-ence",
+          "pos": "n",
+          "posVi": "Danh từ không đếm được (N)",
+          "ipa": "/rɪˈzɪl.i.əns/",
+          "meaning": "khả năng phục hồi, sức chống chịu",
+          "example": "Building flood barriers strengthens coastal cities' resilience against storms.",
+          "exampleVi": "Xây dựng đê chắn lũ củng cố sức chống chịu của các thành phố ven biển trước bão."
+        }
+      ]
+    },
+    {
+      "id": "suf-agent",
+      "affix": "-er / -or / -ist",
+      "targetPos": "n",
+      "targetPosLabel": "Danh từ (N)",
+      "meaningVi": "người thực hiện, chuyên gia hoặc thiết bị",
+      "ruleVi": "-er/-or gắn vào động từ chỉ người làm hành động; -ist gắn vào danh từ chỉ chuyên gia học thuật hoặc người theo chủ nghĩa.",
+      "trapVi": "Phân biệt -er (chủ thể thực hiện: employer = người thuê) và -ee (đối tượng chịu tác động: employee = người được thuê).",
+      "words": [
+        {
+          "word": "commuter",
+          "root": "commute",
+          "prefix": "",
+          "suffix": "-er",
+          "pos": "n",
+          "posVi": "Danh từ đếm được (N)",
+          "ipa": "/kəˈmjuː.tər/",
+          "meaning": "người đi làm hằng ngày (từ ngoại ô/nhà đến chỗ làm)",
+          "example": "High-speed rail has cut daily travel times for thousands of suburban commuters.",
+          "exampleVi": "Đường sắt cao tốc đã rút ngắn thời gian đi lại hằng ngày cho hàng nghìn người đi làm vùng ngoại ô."
+        },
+        {
+          "word": "regulator",
+          "root": "regulate",
+          "prefix": "",
+          "suffix": "-or",
+          "pos": "n",
+          "posVi": "Danh từ đếm được (N)",
+          "ipa": "/ˈreɡ.jə.leɪ.tər/",
+          "meaning": "cơ quan quản lý, nhà điều tiết",
+          "example": "Financial regulators tightened rules on cryptocurrency exchanges after recent scandals.",
+          "exampleVi": "Các cơ quan quản lý tài chính siết chặt quy định với sàn tiền mã hóa sau những bê bối gần đây."
+        },
+        {
+          "word": "environmentalist",
+          "root": "environment",
+          "prefix": "",
+          "suffix": "-ist",
+          "pos": "n",
+          "posVi": "Danh từ đếm được (N)",
+          "ipa": "/ɪnˌvaɪ.rənˈmen.təl.ɪst/",
+          "meaning": "nhà hoạt động môi trường",
+          "example": "Environmentalists urged the parliament to halt offshore oil drilling.",
+          "exampleVi": "Các nhà môi trường kêu gọi quốc hội ngừng khoan dầu ngoài khơi."
+        },
+        {
+          "word": "economist",
+          "root": "economy",
+          "prefix": "",
+          "suffix": "-ist",
+          "pos": "n",
+          "posVi": "Danh từ đếm được (N)",
+          "ipa": "/ɪˈkɒn.ə.mɪst/",
+          "meaning": "nhà kinh tế học",
+          "example": "Most economists agree that targeted carbon taxes drive cleaner innovation.",
+          "exampleVi": "Phần lớn các nhà kinh tế đồng thuận rằng thuế carbon đúng mục tiêu thúc đẩy đổi mới sạch hơn."
+        }
+      ]
+    },
+    {
+      "id": "suf-ize",
+      "affix": "-ize / -ise",
+      "targetPos": "v",
+      "targetPosLabel": "Động từ (V)",
+      "meaningVi": "làm cho trở nên / chuyển hóa thành",
+      "ruleVi": "Gắn vào danh từ hoặc tính từ để tạo động từ học thuật (Anh-Mỹ dùng -ize, Anh-Anh dùng -ise — chọn 1 chuẩn nhất quán trong bài thi).",
+      "trapVi": "Không tự ý trộn lẫn -ize và -ise trong cùng một bài Writing IELTS (e.g. dùng 'prioritise' và 'modernise' đồng bộ hoặc 'prioritize' và 'modernize').",
+      "words": [
+        {
+          "word": "prioritise",
+          "root": "prior",
+          "prefix": "",
+          "suffix": "-ise",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/praɪˈɒr.ɪ.taɪz/",
+          "meaning": "ưu tiên hàng đầu",
+          "example": "Developing nations must prioritise basic healthcare over prestige mega-projects.",
+          "exampleVi": "Các quốc gia đang phát triển cần ưu tiên y tế cơ bản hơn các siêu dự án phô trương."
+        },
+        {
+          "word": "subsidise",
+          "root": "subsidy",
+          "prefix": "",
+          "suffix": "-ise",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/ˈsʌb.sɪ.daɪz/",
+          "meaning": "trợ giá, trợ cấp",
+          "example": "Municipal authorities should subsidise electric buses to attract more riders.",
+          "exampleVi": "Chính quyền thành phố nên trợ giá xe buýt điện để thu hút thêm hành khách."
+        },
+        {
+          "word": "modernise",
+          "root": "modern",
+          "prefix": "",
+          "suffix": "-ise",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/ˈmɒd.ən.aɪz/",
+          "meaning": "hiện đại hóa",
+          "example": "Factories need substantial capital to modernise outdated production lines.",
+          "exampleVi": "Các nhà máy cần nguồn vốn lớn để hiện đại hóa dây chuyền sản xuất lạc hậu."
+        },
+        {
+          "word": "jeopardise",
+          "root": "jeopardy",
+          "prefix": "",
+          "suffix": "-ise",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/ˈdʒep.ə.daɪz/",
+          "meaning": "gây nguy hiểm, đe dọa làm hỏng",
+          "example": "Overfishing threatens to jeopardise food security across island communities.",
+          "exampleVi": "Đánh bắt cá quá mức đe dọa an ninh lương thực tại các cộng đồng hải đảo."
+        }
+      ]
+    },
+    {
+      "id": "suf-ify",
+      "affix": "-ify",
+      "targetPos": "v",
+      "targetPosLabel": "Động từ (V)",
+      "meaningVi": "làm cho / biến thành / chứng minh",
+      "ruleVi": "Gắn sau tính từ hoặc danh từ để tạo động từ ngắn gọn, trang trọng rất hợp văn phong IELTS.",
+      "trapVi": "Danh từ đi kèm thường đổi thành -ification (e.g. diversify → diversification, clarify → clarification).",
+      "words": [
+        {
+          "word": "diversify",
+          "root": "diverse",
+          "prefix": "",
+          "suffix": "-ify",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/daɪˈvɜː.sɪ.faɪ/",
+          "meaning": "đa dạng hóa",
+          "example": "Oil-producing states are investing in tourism to diversify their economies.",
+          "exampleVi": "Các quốc gia xuất khẩu dầu mỏ đang đầu tư vào du lịch để đa dạng hóa nền kinh tế."
+        },
+        {
+          "word": "justify",
+          "root": "just",
+          "prefix": "",
+          "suffix": "-ify",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/ˈdʒʌs.tɪ.faɪ/",
+          "meaning": "biện minh, chứng minh là hợp lý",
+          "example": "High ticket prices are hard to justify when train services remain unreliable.",
+          "exampleVi": "Giá vé cao rất khó biện minh khi dịch vụ tàu hỏa vẫn thiếu ổn định."
+        },
+        {
+          "word": "intensify",
+          "root": "intense",
+          "prefix": "",
+          "suffix": "-ify",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/ɪnˈten.sɪ.faɪ/",
+          "meaning": "làm gia tăng cường độ, trở nên gay gắt hơn",
+          "example": "Competition for graduate jobs continues to intensify each academic year.",
+          "exampleVi": "Sự cạnh tranh cho việc làm sau tốt nghiệp tiếp tục gay gắt hơn qua mỗi năm học."
+        },
+        {
+          "word": "rectify",
+          "root": "rect",
+          "prefix": "",
+          "suffix": "-ify",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/ˈrek.tɪ.faɪ/",
+          "meaning": "khắc phục, sửa chữa sai sót",
+          "example": "Prompt policy reforms are necessary to rectify regional funding disparities.",
+          "exampleVi": "Cải cách chính sách kịp thời là cần thiết để khắc phục chênh lệch ngân sách vùng."
+        }
+      ]
+    },
+    {
+      "id": "suf-ate",
+      "affix": "-ate",
+      "targetPos": "v",
+      "targetPosLabel": "Động từ (V)",
+      "meaningVi": "tạo ra / thực hiện / làm cho",
+      "ruleVi": "Hậu tố động từ học thuật cực phổ biến trong IELTS Writing và Reading (phát âm /-eɪt/).",
+      "trapVi": "Cùng mặt chữ -ate có thể là Tính từ/Danh từ phát âm /-ət/ (e.g. 'adequate', 'graduate' (n) vs 'graduate' (v) /-eɪt/).",
+      "words": [
+        {
+          "word": "mitigate",
+          "root": "mitig",
+          "prefix": "",
+          "suffix": "-ate",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/ˈmɪt.ɪ.ɡeɪt/",
+          "meaning": "giảm nhẹ, làm dịu bớt hậu quả",
+          "example": "Planting urban tree canopies helps mitigate the urban heat island effect.",
+          "exampleVi": "Trồng tán cây xanh đô thị giúp giảm nhẹ hiệu ứng đảo nhiệt thành thị."
+        },
+        {
+          "word": "alleviate",
+          "root": "lev",
+          "prefix": "al-",
+          "suffix": "-ate",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/əˈliː.vi.eɪt/",
+          "meaning": "làm giảm bớt (nỗi đau, nghèo đói, ùn tắc)",
+          "example": "Affordable childcare programmes can significantly alleviate poverty among single parents.",
+          "exampleVi": "Các chương trình trông trẻ giá hợp lý có thể giảm đáng kể nghèo đói ở cha mẹ đơn thân."
+        },
+        {
+          "word": "exacerbate",
+          "root": "acerb",
+          "prefix": "ex-",
+          "suffix": "-ate",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/ɪɡˈzæs.ə.beɪt/",
+          "meaning": "làm trầm trọng thêm",
+          "example": "Unregulated short-term holiday rentals can exacerbate local housing shortages.",
+          "exampleVi": "Cho thuê du lịch ngắn hạn không kiểm soát có thể làm trầm trọng thêm tình trạng thiếu nhà ở địa phương."
+        },
+        {
+          "word": "integrate",
+          "root": "integr",
+          "prefix": "",
+          "suffix": "-ate",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/ˈɪn.tɪ.ɡreɪt/",
+          "meaning": "tích hợp, hòa nhập",
+          "example": "Schools should integrate media literacy directly into secondary curricula.",
+          "exampleVi": "Nhà trường nên tích hợp kiến thức truyền thông trực tiếp vào chương trình trung học."
+        }
+      ]
+    },
+    {
+      "id": "suf-en",
+      "affix": "-en",
+      "targetPos": "v",
+      "targetPosLabel": "Động từ (V)",
+      "meaningVi": "làm cho trở nên / tăng hoặc giảm tính chất",
+      "ruleVi": "Gắn vào tính từ hoặc danh từ ngắn gốc Đức-Anh để tạo động từ (hoặc tiền tố en- như encourage).",
+      "trapVi": "Đừng nhầm với quá khứ phân từ V3/Adj đuôi -en (e.g. 'broken', 'written', 'golden').",
+      "words": [
+        {
+          "word": "strengthen",
+          "root": "strength",
+          "prefix": "",
+          "suffix": "-en",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/ˈstreŋ.θən/",
+          "meaning": "củng cố, tăng cường",
+          "example": "Strict auditing standards help strengthen investor confidence in financial markets.",
+          "exampleVi": "Tiêu chuẩn kiểm toán nghiêm ngặt giúp củng cố niềm tin nhà đầu tư vào thị trường tài chính."
+        },
+        {
+          "word": "broaden",
+          "root": "broad",
+          "prefix": "",
+          "suffix": "-en",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/ˈbrɔː.dən/",
+          "meaning": "mở rộng (tầm nhìn, kiến thức, phạm vi)",
+          "example": "Studying abroad allows students to broaden their cultural horizons.",
+          "exampleVi": "Du học cho phép sinh viên mở rộng chân trời văn hóa của bản thân."
+        },
+        {
+          "word": "worsen",
+          "root": "worse",
+          "prefix": "",
+          "suffix": "-en",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/ˈwɜː.sən/",
+          "meaning": "làm tệ hơn, trở nên tồi tệ hơn",
+          "example": "Delaying climate action will only worsen future adaptation costs.",
+          "exampleVi": "Trì hoãn hành động khí hậu sẽ chỉ làm chi phí thích ứng trong tương lai tệ hơn."
+        },
+        {
+          "word": "threaten",
+          "root": "threat",
+          "prefix": "",
+          "suffix": "-en",
+          "pos": "v",
+          "posVi": "Động từ (V)",
+          "ipa": "/ˈθret.ən/",
+          "meaning": "đe dọa",
+          "example": "Rising ocean temperatures threaten delicate marine food webs.",
+          "exampleVi": "Nhiệt độ đại dương tăng cao đe dọa các lưới thức ăn biển mong manh."
+        }
+      ]
+    },
+    {
+      "id": "suf-al",
+      "affix": "-al",
+      "targetPos": "adj",
+      "targetPosLabel": "Tính từ (Adj)",
+      "meaningVi": "thuộc về / liên quan đến",
+      "ruleVi": "Gắn sau danh từ để biến danh từ thành tính từ mô tả phạm vi hoặc tính chất.",
+      "trapVi": "Bẫy từ loại: Một số từ đuôi -al lại là DANH TỪ bắt nguồn từ động từ (e.g. 'approval', 'proposal', 'survival', 'renewal').",
+      "words": [
+        {
+          "word": "environmental",
+          "root": "environment",
+          "prefix": "",
+          "suffix": "-al",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ɪnˌvaɪ.rənˈmen.təl/",
+          "meaning": "thuộc về môi trường",
+          "example": "Consumers are paying closer attention to the environmental footprint of food.",
+          "exampleVi": "Người tiêu dùng đang chú ý hơn đến dấu chân môi trường của thực phẩm."
+        },
+        {
+          "word": "detrimental",
+          "root": "detriment",
+          "prefix": "",
+          "suffix": "-al",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌdet.rɪˈmen.təl/",
+          "meaning": "có hại, gây tổn hại",
+          "example": "Sleep deprivation has a detrimental impact on cognitive performance.",
+          "exampleVi": "Thiếu ngủ gây ra tác động có hại đối với hiệu suất nhận thức."
+        },
+        {
+          "word": "conventional",
+          "root": "convention",
+          "prefix": "",
+          "suffix": "-al",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/kənˈven.ʃən.əl/",
+          "meaning": "thông thường, theo lối truyền thống",
+          "example": "Electric vehicles require far less maintenance than conventional petrol cars.",
+          "exampleVi": "Xe điện đòi hỏi ít bảo dưỡng hơn nhiều so với xe xăng thông thường."
+        },
+        {
+          "word": "crucial",
+          "root": "crux",
+          "prefix": "",
+          "suffix": "-al",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˈkruː.ʃəl/",
+          "meaning": "then chốt, tối quan trọng",
+          "example": "Early childhood literacy plays a crucial role in later academic achievement.",
+          "exampleVi": "Khả năng đọc viết sớm ở trẻ nhỏ đóng vai trò then chốt trong thành tích học tập sau này."
+        }
+      ]
+    },
+    {
+      "id": "suf-ive",
+      "affix": "-ive",
+      "targetPos": "adj",
+      "targetPosLabel": "Tính từ (Adj)",
+      "meaningVi": "có tính chất / có xu hướng",
+      "ruleVi": "Gắn sau động từ hoặc danh từ để tạo tính từ mô tả đặc tính hoặc tác động.",
+      "trapVi": "Cẩn thận một số từ đuôi -ive dùng như danh từ (e.g. 'initiative' = sáng kiến, 'alternative' = phương án thay thế, 'incentive' = động lực khuyến khích).",
+      "words": [
+        {
+          "word": "comprehensive",
+          "root": "comprehend",
+          "prefix": "",
+          "suffix": "-ive",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌkɒm.prɪˈhen.sɪv/",
+          "meaning": "toàn diện, bao quát",
+          "example": "Tackling obesity demands a comprehensive strategy covering diet, sport, and labelling.",
+          "exampleVi": "Giải quyết béo phì đòi hỏi một chiến lược toàn diện bao gồm dinh dưỡng, thể thao và dán nhãn."
+        },
+        {
+          "word": "lucrative",
+          "root": "lucre",
+          "prefix": "",
+          "suffix": "-ive",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˈluː.krə.tɪv/",
+          "meaning": "sinh lời cao, béo bở",
+          "example": "Artificial intelligence has opened lucrative career paths for data engineers.",
+          "exampleVi": "Trí tuệ nhân tạo đã mở ra những con đường sự nghiệp thu nhập cao cho kỹ sư dữ liệu."
+        },
+        {
+          "word": "counterproductive",
+          "root": "produce",
+          "prefix": "counter-",
+          "suffix": "-ive",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˌkaʊn.tə.prəˈdʌk.tɪv/",
+          "meaning": "phản tác dụng",
+          "example": "Imposing excessive homework on young pupils can prove counterproductive.",
+          "exampleVi": "Giao quá nhiều bài tập về nhà cho học sinh nhỏ tuổi có thể gây phản tác dụng."
+        },
+        {
+          "word": "innovative",
+          "root": "innovate",
+          "prefix": "",
+          "suffix": "-ive",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˈɪn.ə.və.tɪv/",
+          "meaning": "mang tính đổi mới, sáng tạo",
+          "example": "Vertical farming offers an innovative solution for land-scarce megacities.",
+          "exampleVi": "Nông nghiệp thẳng đứng mang đến giải pháp sáng tạo cho các siêu đô thị khan hiếm đất."
+        }
+      ]
+    },
+    {
+      "id": "suf-ous",
+      "affix": "-ous",
+      "targetPos": "adj",
+      "targetPosLabel": "Tính từ (Adj)",
+      "meaningVi": "đầy / có đặc điểm của",
+      "ruleVi": "Gắn vào danh từ (đôi khi biến đổi gốc từ nhẹ: fame → famous, vary → various) để tạo tính từ.",
+      "trapVi": "Phân biệt 'continuous' (liên tục không ngừng) và 'continual' (lặp đi lặp lại nhiều lần gây khó chịu).",
+      "words": [
+        {
+          "word": "hazardous",
+          "root": "hazard",
+          "prefix": "",
+          "suffix": "-ous",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˈhæz.ə.dəs/",
+          "meaning": "nguy hại, độc hại",
+          "example": "Electronic waste contains hazardous heavy metals that contaminate groundwater.",
+          "exampleVi": "Rác thải điện tử chứa các kim loại nặng độc hại làm ô nhiễm nguồn nước ngầm."
+        },
+        {
+          "word": "ubiquitous",
+          "root": "ubiquity",
+          "prefix": "",
+          "suffix": "-ous",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/juːˈbɪk.wɪ.təs/",
+          "meaning": "có mặt ở khắp mọi nơi, phổ biến rộng rãi",
+          "example": "Smartphones have become ubiquitous tools in both classrooms and workplaces.",
+          "exampleVi": "Điện thoại thông minh đã trở thành công cụ phổ biến khắp nơi trong lớp học lẫn nơi làm việc."
+        },
+        {
+          "word": "prosperous",
+          "root": "prosper",
+          "prefix": "",
+          "suffix": "-ous",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˈprɒs.pər.əs/",
+          "meaning": "thịnh vượng, giàu có",
+          "example": "Stable institutions and quality education are hallmarks of prosperous societies.",
+          "exampleVi": "Thể chế ổn định và giáo dục chất lượng là dấu ấn của các xã hội thịnh vượng."
+        },
+        {
+          "word": "ambiguous",
+          "root": "ambig",
+          "prefix": "",
+          "suffix": "-ous",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/æmˈbɪɡ.ju.əs/",
+          "meaning": "mơ hồ, tối nghĩa, hiểu nhiều nghĩa",
+          "example": "Ambiguous privacy policies make it hard for users to understand data tracking.",
+          "exampleVi": "Chính sách quyền riêng tư mơ hồ khiến người dùng khó nắm bắt việc theo dõi dữ liệu."
+        }
+      ]
+    },
+    {
+      "id": "suf-ful-less",
+      "affix": "-ful / -less",
+      "targetPos": "adj",
+      "targetPosLabel": "Tính từ (Adj)",
+      "meaningVi": "đầy / có nhiều (-ful) ↔ không có / thiếu (-less)",
+      "ruleVi": "Cặp hậu tố đối lập gắn sau danh từ hoặc động từ để diễn đạt sự hiện diện hay thiếu vắng.",
+      "trapVi": "Chú ý chính tả: chỉ dùng MỘT chữ 'l' ở cuối tính từ (-ful), khác với 'full'. Không phải từ nào cũng có cả cặp (e.g. 'priceless' = vô giá ≠ 'useless' = vô dụng).",
+      "words": [
+        {
+          "word": "meaningful",
+          "root": "mean",
+          "prefix": "",
+          "suffix": "-ful",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˈmiː.nɪŋ.fəl/",
+          "meaning": "có ý nghĩa, thực chất",
+          "example": "Citizen assemblies foster meaningful participation in local decision-making.",
+          "exampleVi": "Các hội đồng công dân thúc đẩy sự tham gia thực chất vào việc ra quyết định ở địa phương."
+        },
+        {
+          "word": "resourceful",
+          "root": "resource",
+          "prefix": "",
+          "suffix": "-ful",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/rɪˈzɔː.sfəl/",
+          "meaning": "tháo vát, giỏi xoay xở",
+          "example": "Project-based learning helps teenagers become more independent and resourceful.",
+          "exampleVi": "Học tập theo dự án giúp thanh thiếu niên trở nên tự lập và tháo vát hơn."
+        },
+        {
+          "word": "relentless",
+          "root": "relent",
+          "prefix": "",
+          "suffix": "-less",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/rɪˈlent.ləs/",
+          "meaning": "không ngừng nghỉ, khắc nghiệt",
+          "example": "The relentless pace of technological change requires lifelong retraining.",
+          "exampleVi": "Nhịp độ thay đổi công nghệ không ngừng đòi hỏi việc đào tạo lại suốt đời."
+        },
+        {
+          "word": "jobless",
+          "root": "job",
+          "prefix": "",
+          "suffix": "-less",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˈdʒɒb.ləs/",
+          "meaning": "thất nghiệp, không có việc làm",
+          "example": "Retraining vouchers help jobless factory workers transition into green industries.",
+          "exampleVi": "Phiếu đào tạo lại giúp công nhân nhà máy thất nghiệp chuyển sang các ngành công nghiệp xanh."
+        }
+      ]
+    },
+    {
+      "id": "suf-able",
+      "affix": "-able / -ible",
+      "targetPos": "adj",
+      "targetPosLabel": "Tính từ (Adj)",
+      "meaningVi": "có thể làm được / xứng đáng với",
+      "ruleVi": "-able thường gắn với gốc từ tiếng Anh trọn vẹn (affordable); -ible thường gắn với gốc Latin không đứng độc lập (feasible, credible).",
+      "trapVi": "Phân biệt nghĩa chủ động vs bị động: 'reliable' (đáng tin cậy) vs 'comparable' (có thể so sánh được). Giữ nguyên -e sau c/g trước -able (noticeable, manageable).",
+      "words": [
+        {
+          "word": "sustainable",
+          "root": "sustain",
+          "prefix": "",
+          "suffix": "-able",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/səˈsteɪ.nə.bəl/",
+          "meaning": "bền vững",
+          "example": "Renewable energy offers a sustainable alternative to coal-fired power plants.",
+          "exampleVi": "Năng lượng tái tạo mang đến lựa chọn thay thế bền vững cho các nhà máy nhiệt điện than."
+        },
+        {
+          "word": "affordable",
+          "root": "afford",
+          "prefix": "",
+          "suffix": "-able",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/əˈfɔː.də.bəl/",
+          "meaning": "hợp túi tiền, đủ khả năng chi trả",
+          "example": "Expanding affordable housing prevents essential workers from being priced out of cities.",
+          "exampleVi": "Mở rộng nhà ở giá hợp lý giúp lực lượng lao động thiết yếu không bị đẩy khỏi thành phố vì giá cao."
+        },
+        {
+          "word": "feasible",
+          "root": "feas",
+          "prefix": "",
+          "suffix": "-ible",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˈfiː.zə.bəl/",
+          "meaning": "khả thi, có thể thực hiện được",
+          "example": "Completely eliminating air travel is neither practical nor economically feasible.",
+          "exampleVi": "Loại bỏ hoàn toàn hàng không vừa không thực tế vừa không khả thi về mặt kinh tế."
+        },
+        {
+          "word": "negligible",
+          "root": "neglect",
+          "prefix": "",
+          "suffix": "-ible",
+          "pos": "adj",
+          "posVi": "Tính từ (Adj)",
+          "ipa": "/ˈneɡ.lɪ.dʒə.bəl/",
+          "meaning": "không đáng kể, có thể bỏ qua",
+          "example": "Individual recycling has a negligible impact unless corporations curb packaging waste.",
+          "exampleVi": "Việc tái chế cá nhân có tác động không đáng kể nếu doanh nghiệp không cắt giảm rác bao bì."
+        }
+      ]
+    },
+    {
+      "id": "suf-ly",
+      "affix": "-ly",
+      "targetPos": "adv",
+      "targetPosLabel": "Trạng từ (Adv)",
+      "meaningVi": "một cách ... / về mặt ... (thường tạo Trạng từ từ Tính từ)",
+      "ruleVi": "Gắn sau tính từ để tạo trạng từ bổ nghĩa cho động từ, tính từ hoặc cả câu (rất hữu ích khi mô tả xu hướng Task 1 như 'dramatically', 'steadily').",
+      "trapVi": "BẪY LỚN: Không phải từ nào kết thúc bằng -ly cũng là Trạng từ! Các từ như 'friendly', 'costly', 'likely', 'timely', 'elderly', 'deadly' là TÍNH TỪ (Adj), không dùng trực tiếp để bổ nghĩa cho động từ.",
+      "words": [
+        {
+          "word": "dramatically",
+          "root": "drama",
+          "prefix": "",
+          "suffix": "-ly",
+          "pos": "adv",
+          "posVi": "Trạng từ (Adv)",
+          "ipa": "/drəˈmæt.ɪ.kəl.i/",
+          "meaning": "một cách đột ngột, đáng kể (mạnh)",
+          "example": "Strict emissions laws have dramatically reduced urban smog over the past decade.",
+          "exampleVi": "Luật khí thải nghiêm ngặt đã làm giảm đáng kể khói bụi đô thị trong thập kỷ qua."
+        },
+        {
+          "word": "disproportionately",
+          "root": "proportion",
+          "prefix": "dis-",
+          "suffix": "-ly",
+          "pos": "adv",
+          "posVi": "Trạng từ (Adv)",
+          "ipa": "/ˌdɪs.prəˈpɔː.ʃən.ət.li/",
+          "meaning": "một cách thiếu cân xứng, quá mức",
+          "example": "Inflation disproportionately affects pensioners living on fixed incomes.",
+          "exampleVi": "Lạm phát tác động thiếu cân xứng lên người nghỉ hưu sống bằng thu nhập cố định."
+        },
+        {
+          "word": "economically",
+          "root": "economy",
+          "prefix": "",
+          "suffix": "-ly",
+          "pos": "adv",
+          "posVi": "Trạng từ (Adv)",
+          "ipa": "/ˌiː.kəˈnɒm.ɪ.kəl.i/",
+          "meaning": "về mặt kinh tế / một cách tiết kiệm",
+          "example": "Solar panels have recently become economically viable even in cloudy regions.",
+          "exampleVi": "Pin mặt trời gần đây đã trở nên khả thi về mặt kinh tế ngay cả ở những vùng nhiều mây."
+        },
+        {
+          "word": "substantially",
+          "root": "substance",
+          "prefix": "",
+          "suffix": "-ly",
+          "pos": "adv",
+          "posVi": "Trạng từ (Adv)",
+          "ipa": "/səbˈstæn.ʃəl.i/",
+          "meaning": "đáng kể, ở mức độ lớn",
+          "example": "Average life expectancy has risen substantially thanks to cleaner sanitation.",
+          "exampleVi": "Tuổi thọ trung bình đã tăng đáng kể nhờ điều kiện vệ sinh sạch sẽ hơn."
+        }
+      ]
+    }
+  ],
+  "families": [
+    {
+      "root": "act",
+      "vi": "hành động / hoạt động",
+      "n": ["act (hành động, đạo luật)", "action (hành động)", "activity (hoạt động)", "interaction (sự tương tác)"],
+      "v": ["act (hành động)", "activate (kích hoạt)", "interact (tương tác)"],
+      "adj": ["active (tích cực, chủ động)", "inactive (thụ động)", "interactive (có tính tương tác)"],
+      "adv": ["actively (một cách tích cực)", "interactively (theo cách tương tác)"],
+      "note": "Trong Task 2: dùng 'take decisive action' (không đếm được khi chỉ hành động chung) thay cho 'make actions'."
+    },
+    {
+      "root": "create",
+      "vi": "sáng tạo / tạo ra",
+      "n": ["creation (sự tạo ra, tác phẩm)", "creativity (sự sáng tạo)", "creator (người sáng tạo)"],
+      "v": ["create (tạo ra)", "recreate (tái tạo)"],
+      "adj": ["creative (sáng tạo)", "uncreative (thiếu sáng tạo)"],
+      "adv": ["creatively (một cách sáng tạo)"],
+      "note": "Phân biệt: 'creativity' (năng lực sáng tạo - uncountable) ≠ 'creation' (quá trình/sản phẩm được tạo ra)."
+    },
+    {
+      "root": "develop",
+      "vi": "phát triển",
+      "n": ["development (sự phát triển)", "developer (nhà phát triển)", "underdevelopment (tình trạng kém phát triển)"],
+      "v": ["develop (phát triển)", "redevelop (tái phát triển)"],
+      "adj": ["developed (đã phát triển)", "developing (đang phát triển)", "underdeveloped (kém phát triển)"],
+      "adv": [],
+      "note": "Phân biệt rõ: 'developed countries' (các nước phát triển) ≠ 'developing nations' (các nước đang phát triển)."
+    },
+    {
+      "root": "economy",
+      "vi": "kinh tế",
+      "n": ["economy (nền kinh tế)", "economist (nhà kinh tế học)", "economics (kinh tế học)"],
+      "v": ["economise (tiết kiệm)"],
+      "adj": ["economic (thuộc về kinh tế)", "economical (tiết kiệm, kinh tế)", "uneconomical (lãng phí)"],
+      "adv": ["economically (về mặt kinh tế / tiết kiệm)"],
+      "note": "Phân biệt: economic growth (tăng trưởng kinh tế) ≠ economical car (xe tiết kiệm nhiên liệu)."
+    },
+    {
+      "root": "educate",
+      "vi": "giáo dục",
+      "n": ["education (nền giáo dục)", "educator (nhà giáo dục)"],
+      "v": ["educate (giáo dục, đào tạo)"],
+      "adj": ["educational (thuộc giáo dục)", "educated (có học thức)", "uneducated (thất học)"],
+      "adv": ["educationally (về mặt giáo dục)"],
+      "note": "Dùng 'educational facilities / institutions' (cơ sở giáo dục), không dùng 'educated facilities'."
+    },
+    {
+      "root": "employ",
+      "vi": "thuê mướn / việc làm",
+      "n": ["employment (việc làm)", "unemployment (nạn thất nghiệp)", "employer (nhà tuyển dụng)", "employee (người lao động)"],
+      "v": ["employ (tuyển dụng, sử dụng)"],
+      "adj": ["employed (có việc)", "unemployed (thất nghiệp)", "employable (có khả năng được tuyển)"],
+      "adv": [],
+      "note": "Cặp bẫy kinh điển: employer (-er: chủ) ≠ employee (-ee: nhân viên). 'employ' cũng có nghĩa là 'áp dụng phương pháp'."
+    },
+    {
+      "root": "environment",
+      "vi": "môi trường",
+      "n": ["environment (môi trường)", "environmentalist (nhà môi trường học)"],
+      "v": [],
+      "adj": ["environmental (thuộc về môi trường)"],
+      "adv": ["environmentally (về mặt môi trường)"],
+      "note": "Collocation Band 7.0+: 'environmentally friendly' (thân thiện môi trường), 'environmental degradation' (suy thoái môi trường)."
+    },
+    {
+      "root": "global",
+      "vi": "toàn cầu",
+      "n": ["globe (địa cầu)", "globalisation (toàn cầu hóa)"],
+      "v": ["globalise (toàn cầu hóa)"],
+      "adj": ["global (mang tính toàn cầu)"],
+      "adv": ["globally (trên phạm vi toàn cầu)"],
+      "note": "Viết Task 2 tránh lặp từ 'world': luân phiên dùng 'globally', 'worldwide', 'international', 'across the globe'."
+    },
+    {
+      "root": "innovate",
+      "vi": "đổi mới / sáng kiến",
+      "n": ["innovation (sự đổi mới, phát minh mới)", "innovator (người tiên phong đổi mới)"],
+      "v": ["innovate (đổi mới, cải tiến)"],
+      "adj": ["innovative (có tính đổi mới, đột phá)"],
+      "adv": ["innovatively (một cách đổi mới)"],
+      "note": "Collocation hay: 'technological innovation' (đổi mới công nghệ), 'foster innovation' (thúc đẩy sáng tạo)."
+    },
+    {
+      "root": "manage",
+      "vi": "quản lý / xoay xở",
+      "n": ["management (sự quản lý, ban quản lý)", "manager (người quản lý)", "mismanagement (quản lý yếu kém)"],
+      "v": ["manage (quản lý, xoay xở được)", "mismanage (quản lý sai)"],
+      "adj": ["manageable (có thể kiểm soát)", "unmanageable (mất kiểm soát)", "managerial (thuộc cấp quản lý)"],
+      "adv": ["manageably (ở mức kiểm soát được)"],
+      "note": "Phân biệt cấu trúc: 'manage to V' (xoay xở làm được việc khó) ≠ 'manage + N' (quản lý tổ chức/tài nguyên)."
+    },
+    {
+      "root": "modern",
+      "vi": "hiện đại",
+      "n": ["modernity (tính hiện đại)", "modernisation (sự hiện đại hóa)"],
+      "v": ["modernise (hiện đại hóa)"],
+      "adj": ["modern (hiện đại)"],
+      "adv": [],
+      "note": "Tránh viết sai chính tả 'modernism' (chủ nghĩa hiện đại nghệ thuật) khi ý định nói 'modernisation' (hiện đại hóa hạ tầng)."
+    },
+    {
+      "root": "nature",
+      "vi": "tự nhiên / bản chất",
+      "n": ["nature (thiên nhiên, bản chất)", "naturalist (nhà tự nhiên học)"],
+      "v": ["naturalise (nhập tịch, thuần hóa)"],
+      "adj": ["natural (tự nhiên)", "unnatural (trái tự nhiên)"],
+      "adv": ["naturally (một cách tự nhiên, hiển nhiên)"],
+      "note": "Không dùng mạo từ 'the' trước 'nature' khi nói về thế giới tự nhiên nói chung (e.g. 'protect nature', không phải 'the nature')."
+    },
+    {
+      "root": "pollute",
+      "vi": "ô nhiễm",
+      "n": ["pollution (sự ô nhiễm)", "pollutant (chất gây ô nhiễm)", "polluter (tác nhân/bên gây ô nhiễm)"],
+      "v": ["pollute (làm ô nhiễm)"],
+      "adj": ["polluted (bị ô nhiễm)", "unpolluted (trong lành)", "polluting (gây ô nhiễm)"],
+      "adv": [],
+      "note": "Phân biệt: 'pollution' (hiện tượng - uncountable) ≠ 'pollutant' (chất thải gây ô nhiễm - countable, dùng số nhiều 'pollutants')."
+    },
+    {
+      "root": "populate",
+      "vi": "dân cư / sinh sống",
+      "n": ["population (dân số)", "overpopulation (quá tải dân số)", "depopulation (suy giảm dân số)"],
+      "v": ["populate (cư trú, làm đông dân)", "repopulate (tái định cư)"],
+      "adj": ["populated (có dân cư)", "populous (đông dân)"],
+      "adv": [],
+      "note": "Collocation chuẩn: 'densely populated' (đông dân cư), 'sparsely populated' (thưa dân), 'populous nation'."
+    },
+    {
+      "root": "produce",
+      "vi": "sản xuất / tạo ra",
+      "n": ["product (sản phẩm)", "production (sự sản xuất)", "producer (nhà sản xuất)", "productivity (năng suất)"],
+      "v": ["produce (sản xuất, tạo ra)", "reproduce (tái tạo, sinh sản)"],
+      "adj": ["productive (năng suất cao)", "unproductive (kém hiệu quả)", "counterproductive (phản tác dụng)"],
+      "adv": ["productively (một cách hiệu quả)"],
+      "note": "Phân biệt: 'produce' (n - nông sản không đếm được) ≠ 'product' (sản phẩm công nghiệp/tiêu dùng đếm được)."
+    },
+    {
+      "root": "protect",
+      "vi": "bảo vệ",
+      "n": ["protection (sự bảo vệ)", "protector (người/vật bảo vệ)", "protectionism (chủ nghĩa bảo hộ)"],
+      "v": ["protect (bảo vệ)"],
+      "adj": ["protective (có tính bảo vệ)", "protected (được bảo vệ)", "unprotected (không được bảo vệ)"],
+      "adv": ["protectively (một cách che chở)"],
+      "note": "Giới từ chuẩn: 'protect A from/against B' (bảo vệ A khỏi B). 'protective gear' = đồ bảo hộ."
+    },
+    {
+      "root": "rely",
+      "vi": "tin cậy / dựa vào",
+      "n": ["reliance (sự phụ thuộc)", "reliability (độ tin cậy)", "unreliability (sự thiếu tin cậy)"],
+      "v": ["rely (dựa vào, tin vào)"],
+      "adj": ["reliable (đáng tin cậy)", "unreliable (không đáng tin)", "reliant (phụ thuộc vào)"],
+      "adv": ["reliably (một cách đáng tin cậy)"],
+      "note": "Phân biệt giới từ: 'rely ON' / 'reliant ON' (phụ thuộc vào) ≠ 'reliable' (không cần giới từ on, nghĩa là đáng tin)."
+    },
+    {
+      "root": "respond",
+      "vi": "phản hồi / trách nhiệm",
+      "n": ["response (sự phản hồi)", "responsibility (trách nhiệm)", "irresponsibility (sự vô trách nhiệm)"],
+      "v": ["respond (phản hồi, đáp lại)"],
+      "adj": ["responsive (phản ứng nhanh)", "responsible (có trách nhiệm)", "irresponsible (vô trách nhiệm)"],
+      "adv": ["responsibly (một cách có trách nhiệm)", "responsively (nhanh nhạy)"],
+      "note": "Cẩn thận: 'be responsible FOR' (chịu trách nhiệm cho việc gì) ≠ 'be responsive TO' (nhanh nhạy đáp ứng nhu cầu)."
+    },
+    {
+      "root": "science",
+      "vi": "khoa học",
+      "n": ["science (khoa học)", "scientist (nhà khoa học)"],
+      "v": [],
+      "adj": ["scientific (thuộc khoa học)", "unscientific (phi khoa học)"],
+      "adv": ["scientifically (về mặt khoa học)"],
+      "note": "Collocation Band 7.0+: 'scientific breakthrough' (đột phá khoa học), 'scientifically proven' (được chứng minh khoa học)."
+    },
+    {
+      "root": "society",
+      "vi": "xã hội",
+      "n": ["society (xã hội)", "sociologist (nhà xã hội học)", "sociology (xã hội học)"],
+      "v": ["socialise (giao tiếp xã hội, hòa nhập)"],
+      "adj": ["social (thuộc xã hội)", "societal (ở quy mô toàn xã hội)", "antisocial (chống đối xã hội)"],
+      "adv": ["socially (về mặt xã hội)"],
+      "note": "Không dùng 'the' trước 'society' khi nói chung (e.g. 'harmful to society', không viết 'the society')."
+    },
+    {
+      "root": "sustain",
+      "vi": "duy trì / bền vững",
+      "n": ["sustainability (tính bền vững)", "sustenance (nguồn nuôi sống)"],
+      "v": ["sustain (duy trì lâu dài, hứng chịu)"],
+      "adj": ["sustainable (bền vững)", "unsustainable (không bền vững)"],
+      "adv": ["sustainably (một cách bền vững)"],
+      "note": "Động từ 'sustain' mang 2 nghĩa IELTS hay gặp: 'sustain economic growth' (duy trì) và 'sustain severe injuries' (chịu đựng)."
+    },
+    {
+      "root": "technology",
+      "vi": "công nghệ",
+      "n": ["technology (công nghệ)", "technologist (chuyên gia công nghệ)"],
+      "v": [],
+      "adj": ["technological (thuộc về công nghệ)"],
+      "adv": ["technologically (về mặt công nghệ)"],
+      "note": "Tính từ chuẩn là 'technological' (e.g. 'technological advancement'), không viết nhầm thành 'technology advancement' trong văn trang trọng."
+    },
+    {
+      "root": "tradition",
+      "vi": "truyền thống",
+      "n": ["tradition (truyền thống)", "traditionalist (người theo chủ nghĩa truyền thống)"],
+      "v": [],
+      "adj": ["traditional (thuộc truyền thống)"],
+      "adv": ["traditionally (theo truyền thống)"],
+      "note": "Collocation: 'preserve cultural traditions' (gìn giữ truyền thống văn hóa), 'traditionally associated with...'."
+    },
+    {
+      "root": "vary",
+      "vi": "thay đổi / đa dạng",
+      "n": ["variety (sự đa dạng)", "variation (sự biến thiên, chênh lệch)", "variable (biến số)"],
+      "v": ["vary (thay đổi, khác nhau)"],
+      "adj": ["various (đa dạng, nhiều loại)", "variable (hay thay đổi)", "varied (phong phú)", "invariable (bất biến)"],
+      "adv": ["variously (theo nhiều cách)", "invariably (luôn luôn, không thay đổi)"],
+      "note": "Trong Task 1: 'regional variations' (sự chênh lệch giữa các vùng) rất hay dùng thay cho 'differences'."
+    }
+  ],
+  "drills": [
+    {
+      "id": "af-d-1",
+      "mode": "affix-build",
+      "category": "affix",
+      "q": "Chọn tiền tố đúng để tạo từ trái nghĩa của 'responsible' (có trách nhiệm):",
+      "options": ["irresponsible", "unresponsible", "inresponsible", "disresponsible"],
+      "a": 0,
+      "explain": "Gốc từ bắt đầu bằng âm r- (responsible) → dùng tiền tố ir- (irresponsible)."
+    },
+    {
+      "id": "af-d-2",
+      "mode": "affix-build",
+      "category": "affix",
+      "q": "Chọn từ đúng để chỉ tình trạng 'không thể thực hiện về mặt thực tế' của từ gốc 'practical':",
+      "options": ["inpractical", "impractical", "unpractical", "dispractical"],
+      "a": 1,
+      "explain": "Gốc từ bắt đầu bằng chữ p- (practical) → biến thể phủ định chuẩn là im- (impractical)."
+    },
+    {
+      "id": "af-d-3",
+      "mode": "affix-build",
+      "category": "affix",
+      "q": "Từ nào mang nghĩa 'không biết đọc viết / mù chữ' tạo từ gốc 'literate'?",
+      "options": ["inliterate", "unliterate", "illiterate", "disliterate"],
+      "a": 2,
+      "explain": "Gốc từ bắt đầu bằng chữ l- (literate) → dùng tiền tố il- (illiterate)."
+    },
+    {
+      "id": "af-d-4",
+      "mode": "affix-build",
+      "category": "affix",
+      "q": "Chọn từ mang nghĩa 'quan niệm sai lầm' (gốc: concept):",
+      "options": ["disconception", "unconception", "preconception", "misconception"],
+      "a": 3,
+      "explain": "Tiền tố mis- diễn tả điều sai lệch/nhầm lẫn → misconception (quan niệm sai lầm). Preconception là định kiến có từ trước."
+    },
+    {
+      "id": "af-d-5",
+      "mode": "affix-build",
+      "category": "affix",
+      "q": "Động từ nào có nghĩa 'tiêu thụ quá mức' được tạo từ 'consume'?",
+      "options": ["underconsume", "overconsume", "interconsume", "reconsume"],
+      "a": 1,
+      "explain": "Tiền tố over- diễn tả mức độ vượt quá giới hạn bình thường → overconsume (danh từ: overconsumption)."
+    },
+    {
+      "id": "af-d-6",
+      "mode": "affix-build",
+      "category": "affix",
+      "q": "Chọn hậu tố đúng biến gốc 'prior' thành động từ mang nghĩa 'ưu tiên':",
+      "options": ["priorify", "priorate", "prioritise", "prioren"],
+      "a": 2,
+      "explain": "Gốc prior- kết hợp hậu tố -ise/-ize tạo động từ học thuật phổ biến: prioritise / prioritize."
+    },
+    {
+      "id": "af-d-7",
+      "mode": "affix-build",
+      "category": "affix",
+      "q": "Danh từ trừu tượng chỉ 'khả năng tiếp cận' (từ tính từ 'accessible') là:",
+      "options": ["accessibility", "accessibleness", "accessment", "accessance"],
+      "a": 0,
+      "explain": "Tính từ đuôi -ible/-able chuyển sang danh từ bằng hậu tố -ity: accessible → accessibility."
+    },
+    {
+      "id": "af-d-8",
+      "mode": "affix-build",
+      "category": "affix",
+      "q": "Từ nào sau đây là ĐỘNG TỪ mang nghĩa 'làm trầm trọng thêm'?",
+      "options": ["detrimental", "hazardous", "significance", "exacerbate"],
+      "a": 3,
+      "explain": "Đuôi -ate trên gốc từ học thuật tạo động từ: exacerbate (làm trầm trọng thêm). Các đáp án khác là Adj hoặc N."
+    },
+    {
+      "id": "af-d-9",
+      "mode": "affix-build",
+      "category": "affix",
+      "q": "Từ nào mang nghĩa 'người được tuyển dụng' (chịu tác động của hành động employ)?",
+      "options": ["employer", "employee", "employment", "employist"],
+      "a": 1,
+      "explain": "Hậu tố -ee chỉ người nhận/chịu tác động (employee), còn -er chỉ chủ thể thực hiện (employer)."
+    },
+    {
+      "id": "af-d-10",
+      "mode": "affix-build",
+      "category": "affix",
+      "q": "Chọn từ đúng mang nghĩa 'liên ngành' (hợp tác giữa nhiều lĩnh vực học thuật):",
+      "options": ["antidisciplinary", "predisciplinary", "interdisciplinary", "nondisciplinary"],
+      "a": 2,
+      "explain": "Tiền tố inter- nghĩa là 'giữa / kết nối qua lại giữa các bên' → interdisciplinary (liên ngành)."
+    },
+    {
+      "id": "af-d-11",
+      "mode": "affix-build",
+      "category": "affix",
+      "q": "Chọn tính từ mang nghĩa 'không đáng kể' (gốc từ gần với neglect):",
+      "options": ["neglectful", "neglectless", "negligent", "negligible"],
+      "a": 3,
+      "explain": "Negligible (-ible) nghĩa là 'nhỏ đến mức có thể bỏ qua/không đáng kể'; negligent là 'cẩu thả, bất cẩn'."
+    },
+    {
+      "id": "af-d-12",
+      "mode": "affix-build",
+      "category": "affix",
+      "q": "Từ nào sau đây mang nghĩa 'làm cho rộng mở hơn' (từ tính từ 'broad')?",
+      "options": ["broaden", "broadify", "broadise", "broadate"],
+      "a": 0,
+      "explain": "Tính từ ngắn gốc Đức-Anh như broad, strength, worse dùng hậu tố -en để tạo động từ: broaden."
+    },
+    {
+      "id": "af-d-13",
+      "mode": "word-form",
+      "category": "affix",
+      "q": "Điền dạng đúng của từ trong ngoặc: 'Renewable energy offers a ___ (sustain) alternative to fossil fuels.'",
+      "a": ["sustainable"],
+      "explain": "Đứng giữa mạo từ 'a' và danh từ 'alternative' cần Tính từ (Adj) → thêm hậu tố -able: sustainable."
+    },
+    {
+      "id": "af-d-14",
+      "mode": "word-form",
+      "category": "affix",
+      "q": "Điền dạng đúng của từ trong ngoặc: 'Rapid ___ (urban) has placed immense pressure on city housing.'",
+      "a": ["urbanisation", "urbanization"],
+      "explain": "Sau tính từ 'Rapid' và làm chủ ngữ cho động từ 'has placed' cần Danh từ (N) → urbanisation / urbanization."
+    },
+    {
+      "id": "af-d-15",
+      "mode": "word-form",
+      "category": "affix",
+      "q": "Điền dạng đúng của từ trong ngoặc: 'Governments must take action to ___ (strength) cybersecurity laws.'",
+      "a": ["strengthen"],
+      "explain": "Sau 'to' (chỉ mục đích) cần Động từ nguyên thể (V) → thêm hậu tố -en vào danh từ strength: strengthen."
+    },
+    {
+      "id": "af-d-16",
+      "mode": "word-form",
+      "category": "affix",
+      "q": "Điền dạng đúng của từ trong ngoặc: 'Excessive screen time can be ___ (detriment) to children's eyesight.'",
+      "a": ["detrimental"],
+      "explain": "Sau động từ 'be' cần Tính từ (Adj) kết hợp giới từ 'to' → thêm hậu tố -al: detrimental (có hại)."
+    },
+    {
+      "id": "af-d-17",
+      "mode": "word-form",
+      "category": "affix",
+      "q": "Điền dạng đúng của từ trong ngoặc: 'Rising living costs ___ (proportion) affect low-income households.' (một cách thiếu cân xứng)",
+      "a": ["disproportionately"],
+      "explain": "Bổ nghĩa cho động từ 'affect' cần Trạng từ (Adv) và mang nghĩa phủ định cân xứng → disproportionately."
+    },
+    {
+      "id": "af-d-18",
+      "mode": "word-form",
+      "category": "affix",
+      "q": "Điền dạng đúng của từ trong ngoặc: 'Oil-exporting countries are investing in tourism to ___ (diverse) their economies.'",
+      "a": ["diversify"],
+      "explain": "Sau 'to' cần Động từ (V) mang nghĩa đa dạng hóa → dùng hậu tố -ify: diversify."
+    },
+    {
+      "id": "af-d-19",
+      "mode": "word-form",
+      "category": "affix",
+      "q": "Điền dạng đúng của từ trong ngoặc: 'Youth ___ (employ) remains a serious challenge in post-industrial towns.' (nạn thất nghiệp)",
+      "a": ["unemployment"],
+      "explain": "Sau danh từ bổ nghĩa 'Youth' và với ngữ cảnh 'serious challenge' cần danh từ phủ định → unemployment."
+    },
+    {
+      "id": "af-d-20",
+      "mode": "word-form",
+      "category": "affix",
+      "q": "Điền dạng đúng của từ trong ngoặc: 'Solar panels have recently become ___ (economy) viable for rural homes.'",
+      "a": ["economically"],
+      "explain": "Đứng trước tính từ 'viable' cần Trạng từ (Adv) bổ nghĩa mức độ/phạm vi → economically."
+    },
+    {
+      "id": "af-d-21",
+      "mode": "word-form",
+      "category": "affix",
+      "q": "Điền dạng đúng của từ trong ngoặc: 'Greenhouse gas emissions have caused ___ (reverse) damage to glaciers.' (không thể đảo ngược)",
+      "a": ["irreversible"],
+      "explain": "Bổ nghĩa cho danh từ 'damage' với nghĩa không thể đảo ngược → tiền tố ir- + hậu tố -ible: irreversible."
+    },
+    {
+      "id": "af-d-22",
+      "mode": "word-form",
+      "category": "affix",
+      "q": "Điền dạng đúng của từ trong ngoặc: 'Strict public campaigns have raised ___ (aware) of water conservation.'",
+      "a": ["awareness"],
+      "explain": "Làm tân ngữ cho ngoại động từ 'raised' cần Danh từ (N) → thêm hậu tố -ness: awareness."
+    },
+    {
+      "id": "af-d-23",
+      "mode": "word-form",
+      "category": "affix",
+      "q": "Điền dạng đúng của từ trong ngoặc: 'The ___ (reliable) of rural bus routes discourages commuters from leaving cars at home.'",
+      "a": ["unreliability", "reliability"],
+      "explain": "Sau mạo từ 'The' và trước 'of' cần Danh từ (N). Theo nghĩa 'discourages commuters', đáp án chuẩn nhất là unreliability (hoặc reliability về mặt ngữ pháp)."
+    },
+    {
+      "id": "af-d-24",
+      "mode": "word-form",
+      "category": "affix",
+      "q": "Điền dạng đúng của từ trong ngoặc: 'A ___ (vary) of renewable technologies are now commercially available.'",
+      "a": ["variety"],
+      "explain": "Cụm cố định 'A variety of + N số nhiều' đòi hỏi Danh từ (N) → variety."
+    },
+    {
+      "id": "af-d-25",
+      "mode": "pos-id",
+      "category": "pos",
+      "q": "Xác định từ loại của từ in đậm: 'Strict regulations have **dramatically** reduced air pollution.'",
+      "options": ["Trạng từ (Adv)", "Tính từ (Adj)", "Danh từ (N)", "Động từ (V)"],
+      "a": 0,
+      "explain": "Đuôi -ly và đứng trước động từ 'reduced' để bổ nghĩa mức độ giảm → Trạng từ (Adv)."
+    },
+    {
+      "id": "af-d-26",
+      "mode": "pos-id",
+      "category": "pos",
+      "q": "Xác định từ loại của từ in đậm: 'Electric cars are becoming **costly** to insure in several countries.'",
+      "options": ["Trạng từ (Adv)", "Tính từ (Adj)", "Danh từ (N)", "Động từ (V)"],
+      "a": 1,
+      "explain": "Bẫy -ly! 'costly' đứng sau liên động từ 'becoming' và có nghĩa 'đắt đỏ' → đây là Tính từ (Adj), không phải Trạng từ."
+    },
+    {
+      "id": "af-d-27",
+      "mode": "pos-id",
+      "category": "pos",
+      "q": "Xác định từ loại của từ in đậm: 'Public **approval** for congestion pricing grew after air quality improved.'",
+      "options": ["Tính từ (Adj)", "Động từ (V)", "Danh từ (N)", "Trạng từ (Adv)"],
+      "a": 2,
+      "explain": "Bẫy đuôi -al! 'approval' đứng sau tính từ 'Public' và làm chủ ngữ chính cho động từ 'grew' → Danh từ (N)."
+    },
+    {
+      "id": "af-d-28",
+      "mode": "pos-id",
+      "category": "pos",
+      "q": "Xác định từ loại của từ in đậm: 'Remote work offers a viable **alternative** to daily highway commuting.'",
+      "options": ["Tính từ (Adj)", "Động từ (V)", "Giới từ (Prep)", "Danh từ (N)"],
+      "a": 3,
+      "explain": "Dù có đuôi -ive, 'alternative' đứng sau mạo từ 'a' và tính từ 'viable' → đóng vai trò Danh từ (N)."
+    },
+    {
+      "id": "af-d-29",
+      "mode": "pos-id",
+      "category": "pos",
+      "q": "Xác định từ loại của từ in đậm: 'Newspapers should **subsidise** investigative journalism rather than clickbait.'",
+      "options": ["Danh từ (N)", "Động từ (V)", "Tính từ (Adj)", "Trạng từ (Adv)"],
+      "a": 1,
+      "explain": "Đứng ngay sau động từ khuyết thiếu 'should' và mang hậu tố -ise → Động từ nguyên thể (V)."
+    },
+    {
+      "id": "af-d-30",
+      "mode": "pos-id",
+      "category": "pos",
+      "q": "Xác định từ loại của từ in đậm: '**Despite** heavy investment, rural broadband speeds remain sluggish.'",
+      "options": ["Liên từ (Conj)", "Trạng từ (Adv)", "Giới từ (Prep)", "Tính từ (Adj)"],
+      "a": 2,
+      "explain": "'Despite' đứng trước cụm danh từ 'heavy investment' để chỉ sự nhượng bộ → Giới từ (Prep), khác với liên từ 'Although'."
+    },
+    {
+      "id": "af-d-31",
+      "mode": "pos-id",
+      "category": "pos",
+      "q": "Xác định từ loại của từ in đậm: 'Coal plants must close **whereas** solar capacity needs rapid expansion.'",
+      "options": ["Liên từ (Conj)", "Giới từ (Prep)", "Trạng từ (Adv)", "Danh từ (N)"],
+      "a": 0,
+      "explain": "'whereas' nối hai mệnh đề hoàn chỉnh để đối chiếu trực tiếp → Liên từ phụ thuộc (Conj)."
+    },
+    {
+      "id": "af-d-32",
+      "mode": "pos-id",
+      "category": "pos",
+      "q": "Xác định từ loại của từ in đậm: 'Technological progress has **exacerbated** privacy concerns globally.'",
+      "options": ["Tính từ (Adj)", "Danh từ (N)", "Trạng từ (Adv)", "Động từ (V)"],
+      "a": 3,
+      "explain": "Đứng sau trợ động từ 'has' ở thì hiện tại hoàn thành và có tân ngữ 'privacy concerns' → Động từ phân từ II (V)."
+    },
+    {
+      "id": "af-d-33",
+      "mode": "pos-id",
+      "category": "pos",
+      "q": "Xác định từ loại của từ in đậm: 'Early childhood nutrition has a **lasting** influence on cognitive health.'",
+      "options": ["Động từ (V)", "Tính từ (Adj)", "Danh từ (N)", "Trạng từ (Adv)"],
+      "a": 1,
+      "explain": "Đứng giữa mạo từ 'a' và danh từ 'influence' để mô tả tính chất 'lâu dài' → Tính từ (Adj)."
+    },
+    {
+      "id": "af-d-34",
+      "mode": "pos-id",
+      "category": "pos",
+      "q": "Xác định từ loại của từ in đậm: 'Community gardens foster **friendly** interactions among elderly residents.'",
+      "options": ["Trạng từ (Adv)", "Danh từ (N)", "Tính từ (Adj)", "Động từ (V)"],
+      "a": 2,
+      "explain": "Bẫy -ly! 'friendly' đứng trước danh từ 'interactions' để bổ nghĩa cho danh từ → Tính từ (Adj)."
+    },
+    {
+      "id": "af-d-35",
+      "mode": "pos-id",
+      "category": "pos",
+      "q": "Xác định từ loại của từ in đậm: 'Subsidies alone cannot **mitigate** the impact of rising housing rents.'",
+      "options": ["Danh từ (N)", "Giới từ (Prep)", "Tính từ (Adj)", "Động từ (V)"],
+      "a": 3,
+      "explain": "Đứng sau động từ khuyết thiếu phủ định 'cannot' và mang hậu tố -ate → Động từ nguyên thể (V)."
+    },
+    {
+      "id": "af-d-36",
+      "mode": "pos-id",
+      "category": "pos",
+      "q": "Xác định từ loại của từ in đậm: 'Tourism brings revenue; **however**, unchecked crowds strain local ecosystems.'",
+      "options": ["Trạng từ (Adv)", "Liên từ (Conj)", "Giới từ (Prep)", "Tính từ (Adj)"],
+      "a": 0,
+      "explain": "'however' là Trạng từ liên kết (Conjunctive Adverb) tách bằng dấu chấm phẩy và dấu phẩy, không phải liên từ nối mệnh đề như 'but'."
+    }
+  ]
+}

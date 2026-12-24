@@ -2383,10 +2383,11 @@ async function mountInner(el, host) {
         const zoneChanged = z.id !== lastZone;
         lastWeather = wk;
         $('#wZone').innerHTML = `${z.name}<small>${z.lv}${wk ? ` · ${weather.info.em}` : ''}</small>`;
-        if (!zoneChanged) { mapT = 0.2; return; }
-        lastZone = z.id;
-        const mz = mapOf(z.id);
-        if (lastZone) feed(`<span class="s">[Bản đồ]</span> Đến ${z.name} (${z.lv})${mz ? ` · Map ${mz.n}: ${esc(mz.culture)}` : ''}${mz && tierIdx < mz.tier ? ` · ⚠️ dành cho Bậc ${mz.tier}+` : ''}`);
+        if (zoneChanged) {
+          lastZone = z.id;
+          const mz = mapOf(z.id);
+          if (lastZone) feed(`<span class="s">[Bản đồ]</span> Đến ${z.name} (${z.lv})${mz ? ` · Map ${mz.n}: ${esc(mz.culture)}` : ''}${mz && tierIdx < mz.tier ? ` · ⚠️ dành cho Bậc ${mz.tier}+` : ''}`);
+        }
       }
       $('#wHp').style.width = `${Math.max(0, (P.hp / P.maxHp) * 100)}%`;
     }
@@ -2411,13 +2412,15 @@ async function mountInner(el, host) {
     try { ac?.close(); } catch { /* bỏ qua */ }
   };
   active = { root, destroy };
-  root.__info = () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, fps: Math.round(1000 / frameAvg), pr, P: { x: +P.x.toFixed(1), z: +P.z.toFixed(1) } });
-  root.__tp = (x, z) => { P.x = x; P.z = z; }; // gỡ lỗi: dịch chuyển nhanh
-  root.__hero = () => hero; // gỡ lỗi
-  root.__mobs = () => mobs.map((m) => ({ id: m.id, zone: m.zoneId, x: +m.x.toFixed(1), z: +m.z.toFixed(1), alive: m.alive, lv: m.spec.lv })); // gỡ lỗi
-  root.__dbg = { col: () => adv.colliders() || world.colliders, S, goTo: (e) => { auto = { kind: 'adv', ent: e }; }, hp: () => [P.hp, P.maxHp], adv, fx, hitFx, fight: (i) => startBattle(mobs[i]), battle: () => battle, answer,
-    rpg: () => rpg, setRpg: async (fn) => { rpg = await saveRpg(fn); hud(); makePet(); updateMarks(); }, openNpc: (id) => openNpc(npcs.find((n) => n.id === id)),
-    travel, realm: () => curRealm, marks: () => npcs.filter((n) => n.markK).map((n) => [n.id, n.markK]), style: () => styleNow(), mobsOf: (z) => mobs.filter((m) => m.zoneId === z).map((m) => mobs.indexOf(m)), sb, mobs, P, openBag: (t) => openBag(t), nearToy, openToys }; // gỡ lỗi: thử hiệu ứng đòn đánh
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    root.__info = () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, fps: Math.round(1000 / frameAvg), pr, P: { x: +P.x.toFixed(1), z: +P.z.toFixed(1) } });
+    root.__tp = (x, z) => { P.x = x; P.z = z; }; // gỡ lỗi: dịch chuyển nhanh
+    root.__hero = () => hero; // gỡ lỗi
+    root.__mobs = () => mobs.map((m) => ({ id: m.id, zone: m.zoneId, x: +m.x.toFixed(1), z: +m.z.toFixed(1), alive: m.alive, lv: m.spec.lv })); // gỡ lỗi
+    root.__dbg = { col: () => adv.colliders() || world.colliders, S, goTo: (e) => { auto = { kind: 'adv', ent: e }; }, hp: () => [P.hp, P.maxHp], adv, fx, hitFx, fight: (i) => startBattle(mobs[i]), battle: () => battle, answer,
+      rpg: () => rpg, setRpg: async (fn) => { rpg = await saveRpg(fn); hud(); makePet(); updateMarks(); }, openNpc: (id) => openNpc(npcs.find((n) => n.id === id)),
+      travel, realm: () => curRealm, marks: () => npcs.filter((n) => n.markK).map((n) => [n.id, n.markK]), style: () => styleNow(), mobsOf: (z) => mobs.filter((m) => m.zoneId === z).map((m) => mobs.indexOf(m)), sb, mobs, P, openBag: (t) => openBag(t), nearToy, openToys }; // gỡ lỗi: thử hiệu ứng đòn đánh
+  }
   drawSprites(performance.now() / 1000);
   $('.w3d-load').classList.add('done');
   gameLoader.done();

@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 1,
+  "unitId": "u03",
+  "title": "Unit 3 · Nâng cấp Band 7.0+ (Getting from A to B)",
+  "wbSpotlights": [
+    {
+      "id": "u03-wb1",
+      "title": "Bẫy kinh điển cause vs. make trong chủ đề giao thông (SB tr.34 & WB tr.21)",
+      "items": [
+        {
+          "phrase": "cause + Noun / Noun Phrase",
+          "pos": "cause + sự vật / hiện tượng",
+          "vi": "Dùng 'cause' (gây ra) trước danh từ chỉ hậu quả như tắc đường, khói bụi, tai nạn, chậm trễ (KHÔNG dùng 'make pollution/congestion' ✗)",
+          "ex": "Heavy rush-hour traffic causes severe smog and costly delays across major city centres."
+        },
+        {
+          "phrase": "make + Object + Adjective",
+          "pos": "make + O + Adj",
+          "vi": "Dùng 'make' khi theo sau là tân ngữ + tính từ chỉ trạng thái/cảm xúc (make commuters angry, make cities unhealthy, make travel faster)",
+          "ex": "Frequent bus cancellations make daily commuters frustrated and unwilling to give up cars."
+        },
+        {
+          "phrase": "make it + Adj + to V",
+          "pos": "Cấu trúc giả chủ ngữ 'it'",
+          "vi": "Cấu trúc chuẩn SB tr.34 & WB tr.21: 'make it impossible/easier/safer to + V' để diễn tả điều kiện thuận lợi hoặc cản trở",
+          "ex": "Severe traffic congestion makes it impossible for emergency vehicles to reach accidents on time."
+        },
+        {
+          "phrase": "cause somebody to do something",
+          "pos": "cause + O + to V",
+          "vi": "Khi có động từ theo sau, dùng 'cause + O + to V' (có 'to'), khác với 'make + O + V nguyên mẫu' (không 'to')",
+          "ex": "Rising fuel prices caused many motorists to switch to commuter rail services."
+        }
+      ]
+    },
+    {
+      "id": "u03-wb2",
+      "title": "Bổ ngữ so sánh (far / slightly / marginally) & chính tả -er/-est (SB tr.36)",
+      "items": [
+        {
+          "phrase": "far faster / considerably higher",
+          "pos": "Adv nhấn mạnh + So sánh hơn",
+          "vi": "Thêm trạng từ mức độ lớn (far, much, considerably, significantly) trước tính từ so sánh hơn để mô tả chênh lệch rõ rệt",
+          "ex": "Driving a private car produces considerably higher CO2 emissions than riding a commuter train."
+        },
+        {
+          "phrase": "slightly slower / marginally cheaper",
+          "pos": "Adv mức độ nhẹ + So sánh hơn",
+          "vi": "Dùng 'slightly' hoặc 'marginally' khi hai số liệu chênh nhau rất ít (ví dụ 34 mph vs. 31 mph hoặc 44 tuổi vs. 43 tuổi)",
+          "ex": "Car passengers were marginally older on average than solo drivers, at 44 versus 43 years."
+        },
+        {
+          "phrase": "the second most common / the fittest",
+          "pos": "So sánh nhất & quy tắc gấp đôi phụ âm",
+          "vi": "Nhớ luôn có 'the' trước 'second most + Adj' (SB tr.36) và gấp đôi phụ âm cuối ở từ 1 âm tiết CVC (fit → fitter, big → bigger, hot → hottest)",
+          "ex": "Public transit was the second most common commuting method, accounting for 37 percent of travellers."
+        },
+        {
+          "phrase": "Tránh 'more easier' & 'the most great'",
+          "pos": "Lỗi ngữ pháp GRA Band 5",
+          "vi": "Tuyệt đối không ghép 'more' với đuôi '-er' ('more easier' ✗) và không ghép 'most' với tính từ ngắn ('the most great' ✗ → 'the greatest')",
+          "ex": "Upgrading underground lines is far easier than widening narrow historic streets."
+        }
+      ]
+    }
+  ],
+  "sentenceLab": [
+    {
+      "id": "sl1",
+      "theme": "Tắc nghẽn đô thị, khói bụi & phân biệt cause / make",
+      "posSlots": [
+        { "pos": "N", "word": "congestion / smog", "vi": "sự tắc nghẽn / khói bụi" },
+        { "pos": "V", "word": "cause / avoid", "vi": "gây ra / tránh" },
+        { "pos": "Adj", "word": "unwilling / unhealthy", "vi": "miễn cưỡng / độc hại" },
+        { "pos": "Adv", "word": "severely / repeatedly", "vi": "nghiêm trọng / lặp đi lặp lại" },
+        { "pos": "Prep", "word": "during / at", "vi": "trong suốt / tại" },
+        { "pos": "Conj", "word": "which / because", "vi": "điều mà / bởi vì" }
+      ],
+      "seedWords": ["congestion", "smog", "rush hour", "cause", "make"],
+      "colloc": "cause severe traffic congestion",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết một câu đơn dùng đúng 'cause + Noun' để nêu tác hại của ô tô cá nhân vào giờ cao điểm.",
+          "formula": "S + cause + congestion / smog + during rush hour",
+          "mustInclude": ["cause", "congestion"],
+          "minWords": 11,
+          "model": "Excessive private car use causes severe traffic congestion and dense smog during rush hour.",
+          "tips": "Nhớ 'congestion' và 'smog' đều là danh từ không đếm được và đi sau động từ 'cause' (không dùng 'make')."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Kết hợp make + O + Adj",
+          "pattern": "which|because|while|although",
+          "promptVi": "Kết hợp cả 'cause + N' và 'make + O + Adj' trong một câu phức: tình trạng hủy chuyến và kẹt xe khiến hành khách mệt mỏi và miễn cưỡng dùng xe buýt.",
+          "formula": "S + cause + N, which + make + commuters + Adj",
+          "mustInclude": ["commuter", "unwilling"],
+          "minWords": 16,
+          "model": "Frequent bus cancellations cause frustrating delays, which makes daily commuters unwilling to abandon their private vehicles.",
+          "tips": "Mệnh đề quan hệ ', which makes...' thay thế cho cả vế trước nên chia động từ số ít 'makes'."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["often", "tend to", "arguably"],
+          "promptVi": "Viết câu Band 7.5 phân tích tâm lý người đi làm: dù không khí ô nhiễm khiến thành phố kém đáng sống, người lái xe vẫn ngại từ bỏ sự tiện lợi tận cửa nếu thiếu phương án thay thế tin cậy.",
+          "formula": "Although + smog + make..., motorists tend to... until + alternative...",
+          "mustInclude": ["smog", "convenience"],
+          "minWords": 20,
+          "band5": "Traffic makes smog and makes cities dirty, but drivers still like car convenience.",
+          "band75": "Although exhaust fumes cause toxic smog that makes urban streets unhealthy, motorists rarely sacrifice door-to-door convenience unless reliable alternatives exist.",
+          "nuanceNote": "Dùng song song 'cause toxic smog' + 'makes urban streets unhealthy' + 'sacrifice door-to-door convenience' chuẩn xác cả ngữ pháp lẫn sắc thái."
+        }
+      ]
+    },
+    {
+      "id": "sl2",
+      "theme": "So sánh tốc độ, khoảng cách & phát thải giữa các phương tiện",
+      "posSlots": [
+        { "pos": "N", "word": "pedestrian / passenger", "vi": "người đi bộ / hành khách" },
+        { "pos": "V", "word": "outperform / cover", "vi": "vượt trội / đi hết quãng đường" },
+        { "pos": "Adj", "word": "economical / far faster", "vi": "tiết kiệm / nhanh hơn nhiều" },
+        { "pos": "Adv", "word": "on average / marginally", "vi": "trung bình / nhỉnh hơn chút" },
+        { "pos": "Prep", "word": "by / per", "vi": "bằng / trên mỗi" },
+        { "pos": "Conj", "word": "whereas / compared with", "vi": "trong khi / so với" }
+      ],
+      "seedWords": ["on average", "passenger", "pedestrian", "destination", "alternative"],
+      "colloc": "reach their destination",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu đơn Task 1 có cụm 'on average' và cấu trúc so sánh hơn có bổ ngữ mức độ ('far' hoặc 'considerably').",
+          "formula": "On average, Group A + V + considerably/far + Adj-er + than + Group B",
+          "mustInclude": ["on average", "passenger"],
+          "minWords": 11,
+          "model": "On average, rail passengers cover considerably longer distances than cyclists on their way to work.",
+          "tips": "Đặt 'On average,' đầu câu kèm dấu phẩy và tránh lỗi 'more longer'."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức so sánh có số liệu",
+          "pattern": "whereas|while|compared with|although",
+          "promptVi": "Dùng 'whereas' để đối chiếu tốc độ/thời gian của người đi bộ hoặc đạp xe với hành khách tàu hỏa/xe buýt.",
+          "formula": "Group 1 + V + X, whereas + Group 2 + V + Y",
+          "mustInclude": ["pedestrian", "destination"],
+          "minWords": 16,
+          "model": "Pedestrians and cyclists reach nearby destinations in around 20 minutes, whereas train users spend 49 minutes commuting.",
+          "tips": "Cấu trúc 'spend + time + V-ing' ('spend 49 minutes commuting') vừa tự nhiên vừa ăn điểm GRA."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & đối chiếu tinh tế",
+          "register": "academic",
+          "hedging": ["slightly", "marginally", "overall"],
+          "promptVi": "Viết câu so sánh Band 7.5 phân tích nghịch lý: đi chung xe nhanh hơn một chút so với lái một mình, nhưng giao thông công cộng và xe đạp mới là phương án thay thế bền vững nhất.",
+          "formula": "While car-sharing is marginally faster than..., N + remains + alternative...",
+          "mustInclude": ["alternative", "marginally"],
+          "minWords": 20,
+          "band5": "Sharing a car is a little faster than driving alone, but cycling is better for air.",
+          "band75": "While car-sharing is marginally faster than driving alone, zero-emission cycling and rail transit remain far more sustainable alternatives for crowded cities.",
+          "nuanceNote": "Thay 'a little faster' bằng 'marginally faster' và ghép 'zero-emission' với 'sustainable alternatives' nâng điểm LR lên Band 7.5."
+        }
+      ]
+    },
+    {
+      "id": "sl3",
+      "theme": "Đầu tư đường sắt, giá vé thấp điểm & giải pháp bền vững",
+      "posSlots": [
+        { "pos": "N", "word": "funding / toll", "vi": "kinh phí / phí cầu đường" },
+        { "pos": "V", "word": "upgrade / convert", "vi": "nâng cấp / chuyển đổi" },
+        { "pos": "Adj", "word": "forward-thinking / innovative", "vi": "tầm nhìn xa / đổi mới" },
+        { "pos": "Adv", "word": "steadily / effectively", "vi": "đều đặn / hiệu quả" },
+        { "pos": "Prep", "word": "at a reduced price / into", "vi": "với giá giảm / thành" },
+        { "pos": "Conj", "word": "so that / in order to", "vi": "để mà / nhằm" }
+      ],
+      "seedWords": ["funding", "increase capacity", "upgrade", "off-peak", "at a reduced price"],
+      "colloc": "aim to increase capacity",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu đơn nêu giải pháp đầu tư kinh phí để nâng cấp hệ thống tàu điện và tăng sức chứa giờ cao điểm.",
+          "formula": "S + need + funding + to upgrade + N + and increase capacity",
+          "mustInclude": ["funding", "increase capacity"],
+          "minWords": 11,
+          "model": "City councils need steady government funding to upgrade old metro lines and increase capacity.",
+          "tips": "'funding' là danh từ không đếm được — không viết 'fundings' hay 'a funding'."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức mục đích / chính sách giá vé",
+          "pattern": "so that|in order to|which|by",
+          "promptVi": "Dùng 'in order to' hoặc 'so that' giải thích chính sách bán vé giờ thấp điểm với giá giảm nhằm khuyến khích hành khách tránh giờ cao điểm.",
+          "formula": "Operators offer + off-peak + at a reduced price + so that + commuters + avoid...",
+          "mustInclude": ["off-peak", "at a reduced price"],
+          "minWords": 16,
+          "model": "Rail operators offer off-peak tickets at a reduced price so that flexible workers avoid overcrowded morning trains.",
+          "tips": "Cụm 'at a reduced price' luôn đi với giới từ 'at'; theo sau 'avoid' dùng danh từ hoặc V-ing."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & tầm nhìn quy hoạch",
+          "register": "academic",
+          "hedging": ["can", "tend to", "arguably"],
+          "promptVi": "Viết câu Band 7.5 ca ngợi các thành phố có tầm nhìn xa kết hợp thu phí cầu đường với chuyển đổi xe buýt dầu sang xe điện.",
+          "formula": "Forward-thinking cities + aim to + convert..., while + tolls...",
+          "mustInclude": ["forward-thinking", "convert"],
+          "minWords": 20,
+          "band5": "Smart cities change old buses to electric buses and charge car tolls to stop jams.",
+          "band75": "Forward-thinking municipalities increasingly aim to convert ageing diesel fleets into electric buses, while road tolls help fund innovative cycling facilities.",
+          "nuanceNote": "Dùng 'Forward-thinking municipalities', 'convert A into B' và 'facilities' (số nhiều) đạt độ mượt học thuật cao."
+        }
+      ]
+    }
+  ],
+  "freeWriting": {
+    "title": "Viết tự do · Giải pháp thực tế cho kẹt xe đô thị",
+    "prompt": "Write a cohesive paragraph (90–140 words) proposing how a congested city can persuade solo car drivers to switch to public transport or cycling. Connect at least 5 Unit 3 words naturally.",
+    "minWords": 90,
+    "vocabGoal": { "min": 5, "max": 8 },
+    "recommendedWords": ["congestion", "commuter", "smog", "alternative", "funding", "off-peak", "at a reduced price", "upgrade"],
+    "peelGuide": {
+      "claim": "Câu chủ đề (Point): Muốn giảm kẹt xe bền vững, thành phố cần kết hợp biện pháp khuyến khích giao thông công cộng và hạn chế xe cá nhân.",
+      "reason": "Giải thích (Explain): Vì sao đơn thuần mở rộng đường không giải quyết được vấn đề? (chỉ khiến người ta mua thêm xe, gây thêm khói bụi).",
+      "evidence": "Ví dụ thực tế (Example): Đầu tư nâng cấp tàu điện (funding/upgrade), bán vé giờ thấp điểm giá ưu đãi và xây làn xe đạp riêng.",
+      "impact": "Kết nối & Sắc thái (Link/Emotion): Chốt lại khi đi tàu/xe buýt nhanh và thoải mái hơn, người đi làm sẽ tự nguyện từ bỏ xe riêng."
+    },
+    "modelB7": "Easing urban traffic congestion requires making public transport a genuinely attractive alternative rather than simply widening roads. When solo motorists dominate city streets during rush hour, they cause severe delays and toxic smog that make neighbourhoods unpleasant for pedestrians. To reverse this trend, forward-thinking governments should allocate long-term funding to upgrade rail networks and increase capacity on busy commuter routes. Offering off-peak fares at a reduced price can also encourage flexible workers to avoid crowded trains. Simultaneously, introducing a modest city-centre toll alongside safe cycle facilities nudges drivers out of private vehicles. Once buses and trains become faster and more reliable than sitting in gridlock, commuters willingly leave their cars behind.",
+    "band5Vs7": [
+      {
+        "b5": "Too many cars in rush hour make traffic jams and bad air for people walking on streets.",
+        "b7": "When solo motorists dominate city streets during rush hour, they cause severe delays and toxic smog that make neighbourhoods unpleasant for pedestrians.",
+        "why": "Sửa lỗi 'make traffic jams' thành 'cause severe delays and toxic smog', kết hợp 'make + O + Adj' ('make neighbourhoods unpleasant')."
+      },
+      {
+        "b5": "The government should give more money to make trains bigger and sell cheap tickets in quiet hours.",
+        "b7": "Forward-thinking governments should allocate long-term funding to upgrade rail networks and offer off-peak fares at a reduced price.",
+        "why": "Thay 'give more money' và 'cheap tickets' bằng collocation học thuật Unit 3: 'allocate long-term funding' và 'off-peak fares at a reduced price'."
+      },
+      {
+        "b5": "If trains are good, people will not use their cars anymore.",
+        "b7": "Once buses and trains become faster and more reliable than sitting in gridlock, commuters willingly leave their cars behind.",
+        "why": "Mệnh đề 'Once...' kèm hình ảnh 'sitting in gridlock' và danh từ 'commuters' tạo câu kết chặt chẽ Band 7.5."
+      }
+    ]
+  },
+  "primaryUpgrade": {
+    "task": "task1",
+    "title": "Nâng cấp Bài mẫu Task 1 Unit 3 lên chuẩn Band 7.5",
+    "band7Model": {
+      "wordCount": 184,
+      "paragraphs": [
+        {
+          "role": "Introduction (Paraphrase chính xác 3 chỉ số)",
+          "text": "The table compares four commuting methods in a major US city according to their share of travellers, average commuter age, and daily carbon dioxide emissions per passenger.",
+          "highlights": [
+            {
+              "phrase": "according to their share of travellers",
+              "note": "LR 7.5: Paraphrase gọn cho 'percentage of travellers', tránh lặp lại từ đề bài."
+            }
+          ]
+        },
+        {
+          "role": "Overview (Khái quát 2 tương phản nổi bật)",
+          "text": "Overall, solo car driving is both the most prevalent mode of transport and by far the heaviest source of emissions. Conversely, cycling and walking represent the smallest share of commuters while remaining completely emission-free.",
+          "highlights": [
+            {
+              "phrase": "the most prevalent mode of transport",
+              "note": "LR & TA 7.5: 'prevalent' (phổ biến) nâng tầm so với 'popular/common', ghép với cấu trúc 'both ... and by far the heaviest...'."
+            },
+            {
+              "phrase": "completely emission-free",
+              "note": "LR 7.5: Tính từ ghép súc tích tóm tắt mức 0.00 kg CO2."
+            }
+          ]
+        },
+        {
+          "role": "Body 1 (Tỷ trọng hành khách & mức phát thải CO2)",
+          "text": "Looking first at modal share and environmental impact, nearly half of all commuters drive alone at 48 percent, generating 0.32 kg of CO2 per person each day. Public transport—buses and trains—ranks second at 37 percent, yet emits less than a third as much carbon at just 0.09 kg. Car-sharing accounts for 11 percent with virtually identical per-passenger emissions (0.08 kg), whereas active travel via cycling or walking attracts merely 4 percent and produces zero emissions.",
+          "highlights": [
+            {
+              "phrase": "less than a third as much carbon",
+              "note": "TA 7.5: Quy đổi 0.09 kg so với 0.32 kg thành tỷ lệ phân số giúp bài phân tích sâu chứ không chép số thô."
+            },
+            {
+              "phrase": "virtually identical per-passenger emissions",
+              "note": "LR 7.5: Diễn tả chính xác sự tương đồng giữa 0.09 kg và 0.08 kg."
+            }
+          ]
+        },
+        {
+          "role": "Body 2 (Độ tuổi trung bình & bổ ngữ so sánh)",
+          "text": "In terms of demographics, age differences across the four categories are relatively narrow. Car passengers have the highest average age at 44, marginally older than solo drivers at 43. By comparison, bus and train commuters average 39 years, while cyclists and pedestrians form the youngest group at 37.",
+          "highlights": [
+            {
+              "phrase": "marginally older than solo drivers",
+              "note": "GRA & LR 7.5: Dùng bổ ngữ 'marginally' cho khoảng cách nhỏ (44 vs. 43 tuổi) cực kỳ chuẩn xác."
+            }
+          ]
+        }
+      ]
+    },
+    "upgrades": [
+      {
+        "b5": "The table shows four ways people go to work in a US city and their age and CO2.",
+        "b7": "The table compares four commuting methods in a major US city according to their share of travellers, average commuter age, and daily carbon dioxide emissions per passenger.",
+        "criterion": "LR"
+      },
+      {
+        "b5": "Car driver is 48% and makes 0.32 kg CO2. Bus and train is 37% and makes 0.09 kg.",
+        "b7": "Nearly half of all commuters drive alone at 48 percent, generating 0.32 kg of CO2 per person each day, whereas public transport ranks second at 37 percent yet emits less than a third as much carbon at 0.09 kg.",
+        "criterion": "GRA"
+      },
+      {
+        "b5": "Car passenger is 44 years old and car driver is 43 years old, which is almost same.",
+        "b7": "Car passengers have the highest average age at 44, marginally older than solo drivers at 43.",
+        "criterion": "CC"
+      },
+      {
+        "b5": "Overall, driving a car is the most popular and has the highest CO2, and walking is 4%.",
+        "b7": "Overall, solo car driving is both the most prevalent mode of transport and by far the heaviest source of emissions, while cycling and walking remain completely emission-free.",
+        "criterion": "TA"
+      }
+    ]
+  },
+  "writingCompanion": {
+    "task": "task2",
+    "subType": "discussion",
+    "title": "Writing Task 2 (Song hành Unit 3) · Đầu tư đường sắt công cộng vs. Mở rộng đường bộ",
+    "minWords": 250,
+    "timeMins": 40,
+    "prompt": "Some people believe that governments should invest heavily in public railway networks to ease urban traffic congestion, while others argue that building wider roads is a more practical solution. Discuss both views and give your own opinion.",
+    "visual": null,
+    "analysis": [
+      {
+        "label": "1. Dạng đề Discussion + Opinion (TR 7.0+)",
+        "detail": "Đề yêu cầu 'Discuss both views and give your own opinion'. Bắt buộc phải phân tích khách quan cả hai quan điểm (tại sao có người ủng hộ mở rộng đường bộ vs. tại sao đường sắt vượt trội hơn) và thể hiện lập trường cá nhân rõ ở Mở bài + Thân bài 2 + Kết bài."
+      },
+      {
+        "label": "2. Khung lập luận PEEL 2 thân bài",
+        "detail": "Body 1 (Lý lẽ mở rộng đường bộ): Đáp ứng sự tiện lợi tận cửa (door-to-door convenience), vận chuyển hàng hóa đường dài linh hoạt, nhưng phản tác dụng ở đô thị vì hiệu ứng 'cầu dẫn' (càng mở đường càng nhiều xe, gây smog). Body 2 (Ủng hộ đường sắt công cộng): Tăng sức chứa lớn (increase capacity), rút ngắn thời gian giờ cao điểm, giảm khí thải bền vững."
+      },
+      {
+        "label": "3. Bộ từ vựng Unit 3 ăn điểm",
+        "detail": "Khai thác chuẩn xác: congestion, funding, increase capacity, commuter, alternative, convenience, smog, cause vs. make, forward-thinking, destination."
+      }
+    ],
+    "outlineExercises": [
+      {
+        "id": "u03-w2-1",
+        "type": "mcq",
+        "q": "Với đề 'Discuss both views and give your own opinion', câu Mở bài nào đạt chuẩn Task Response 7.0+?",
+        "opts": [
+          "While expanding highways offers short-term relief for road freight and private motorists, I firmly believe allocating public funding to rail networks provides a far more sustainable solution to congestion.",
+          "This essay will discuss both building railways and building wider roads in modern cities.",
+          "Traffic jams are very bad today, so governments should fix the problem quickly.",
+          "I strongly agree that wide roads cause pollution and trains are expensive."
+        ],
+        "a": 0,
+        "explanation": "Nêu khái quát được cả hai quan điểm đồng thời khẳng định rõ lập trường nghiêng về đường sắt ngay ở Mở bài giúp TR đạt 7.0+."
+      },
+      {
+        "id": "u03-w2-2",
+        "type": "mcq",
+        "q": "Luận điểm nào phản biện sắc bén nhất quan điểm 'xây đường rộng hơn sẽ hết kẹt xe'?",
+        "opts": [
+          "Wider roads often encourage even more residents to buy private cars, which eventually causes congestion and smog to return at a larger scale.",
+          "Building wide roads takes many months and workers get tired in hot weather.",
+          "Trains are painted in bright colours and children enjoy looking out of train windows.",
+          "Motorists usually drive at 43 years old on average in US cities."
+        ],
+        "a": 0,
+        "explanation": "Chỉ ra hệ quả nghịch lý ('càng mở đường càng hút thêm xe cá nhân') kết hợp đúng 'causes congestion and smog' rất thuyết phục."
+      },
+      {
+        "id": "u03-w2-3",
+        "type": "mcq",
+        "q": "Câu nào sau đây dùng ĐÚNG ngữ pháp Unit 3 (cause/make & từ vựng) trong đoạn Body 2?",
+        "opts": [
+          "Modern metro systems significantly increase passenger capacity during rush hour, making daily travel far more predictable for commuters.",
+          "Trains make less congestion and cause commuters feel happy every morning.",
+          "More fundings should be spent to convert roads into faster cars.",
+          "Public rail is the most fast alternative for reaching city destinations."
+        ],
+        "a": 0,
+        "explanation": "Tránh được cả 3 bẫy kinh điển: không dùng 'make congestion', không dùng 'fundings', và không viết 'most fast'."
+      }
+    ],
+    "modelAnswer": {
+      "wordCount": 254,
+      "paragraphs": [
+        {
+          "role": "Introduction",
+          "text": "As urban populations expand, policymakers face a pressing debate over how to relieve gridlocked streets. While some advocate widening roads to accommodate growing vehicle numbers, I believe directing major government funding towards public railway networks is a far more effective and sustainable strategy.",
+          "highlights": [
+            {
+              "phrase": "directing major government funding towards",
+              "note": "LR Unit 3: Paraphrase 'governments should invest heavily in' dùng từ 'funding' chuẩn học thuật."
+            },
+            {
+              "phrase": "far more effective and sustainable strategy",
+              "note": "TR & GRA 7.5: Bổ ngữ 'far' + so sánh hơn khẳng định rõ lập trường cá nhân."
+            }
+          ]
+        },
+        {
+          "role": "Body 1 (View A · Lý lẽ mở rộng đường bộ & hạn chế)",
+          "text": "Supporters of road expansion argue that wider highways provide immediate flexibility. Unlike fixed rail tracks, road networks serve remote suburbs and allow delivery trucks and private motorists to enjoy door-to-door convenience. However, urban transport history repeatedly shows that adding extra lanes offers only temporary relief. When driving appears easier, people who previously walked or took buses often feel tempted to purchase private cars. Within a few years, rising vehicle volumes cause the very same rush-hour congestion to return, while extra exhaust fumes generate toxic smog that makes city centres unhealthy.",
+          "highlights": [
+            {
+              "phrase": "door-to-door convenience",
+              "note": "LR Unit 3: Giải thích đúng sức hấp dẫn thực tế của đường bộ/xe hơi."
+            },
+            {
+              "phrase": "cause the very same rush-hour congestion",
+              "note": "GRA Unit 3: Dùng chuẩn 'cause + N' và đối chiếu ngay với 'makes city centres unhealthy' (make + O + Adj)."
+            }
+          ]
+        },
+        {
+          "role": "Body 2 (View B / Own opinion · Ưu thế vượt trội của đường sắt — PEEL)",
+          "text": "By contrast, investing in modern metro and commuter rail networks tackles the root cause of overcrowding. A single high-frequency train line can dramatically increase capacity, moving thousands of commuters to central destinations every hour without occupying scarce surface land. For instance, forward-thinking cities that pair reliable underground lines with off-peak tickets at a reduced price consistently persuade drivers to leave their vehicles at home. Furthermore, electrified railways emit considerably less carbon per passenger than individual cars, making urban air noticeably cleaner and easing travel anxiety.",
+          "highlights": [
+            {
+              "phrase": "dramatically increase capacity",
+              "note": "LR Unit 3: Collocation trọng tâm của bài đọc đường sắt Unit 3."
+            },
+            {
+              "phrase": "off-peak tickets at a reduced price",
+              "note": "LR Unit 3: Kết hợp tự nhiên hai cụm từ SB/WB vào ví dụ thực tế."
+            }
+          ]
+        },
+        {
+          "role": "Conclusion",
+          "text": "In conclusion, although selective road upgrades remain necessary for regional freight, widening city streets ultimately fuels further car dependency. Prioritising accessible, high-capacity rail transport is therefore the wisest long-term choice for keeping cities moving and breathable.",
+          "highlights": [
+            {
+              "phrase": "ultimately fuels further car dependency",
+              "note": "LR & TR 7.5: Chốt lại phản biện súc tích và giữ vững lập trường từ Mở bài."
+            }
+          ]
+        }
+      ]
+    },
+    "checklist": [
+      "Thảo luận công bằng cả hai quan điểm (mở rộng đường bộ vs. đường sắt) và chốt rõ quan điểm cá nhân.",
+      "Phân biệt chuẩn xác 'cause + Noun' và 'make + Object + Adjective' trong toàn bài.",
+      "Dùng đúng bổ ngữ so sánh (far, considerably, noticeably) và không sai chính tả so sánh.",
+      "Khai thác ít nhất 6 từ vựng Unit 3 (congestion, funding, commuter, capacity, smog, alternative...)."
+    ]
+  }
+}

@@ -2578,21 +2578,23 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     }
     updateLabels(dt);
     frameNo++;
-    if (frameNo % 2 === 0) renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
   }
   rafId = requestAnimationFrame(loop);
-  setTimeout(() => loadDeckSource(), 1500); // đọc ngầm kho câu hỏi để trận đầu tiên vào ngay
+  const bgTimers = [];
+  bgTimers.push(setTimeout(() => { if (!stopped) loadDeckSource(); }, 1500)); // đọc ngầm kho câu hỏi để trận đầu tiên vào ngay
   // v1.85.0: tin nông trại đầu ngày (con ốm, luống bị sâu)
   {
     const news = [];
     if (dailyNews.sick.length) news.push(`🤒 ${dailyNews.sick.map((x) => x.name).join(', ')} bị ốm · vào Trang Trại chữa nhé`);
     if (dailyNews.pests.length) news.push(`🐛 Sâu xuất hiện ở ${dailyNews.pests.length} luống · ra ruộng bắt sâu`);
-    if (news.length) setTimeout(() => toast(news.join(' · '), 4200), 2200);
+    if (news.length) bgTimers.push(setTimeout(() => { if (!stopped) toast(news.join(' · '), 4200); }, 2200));
   }
 
   activeCleanup = () => {
     stopped = true;
+    bgTimers.forEach(clearTimeout);
+    bgTimers.length = 0;
     stopSpeech();
     gameLoader.done(true);
     weather.dispose();
@@ -2601,6 +2603,17 @@ export async function mountPetWorld(hostEl, ctx = {}) {
     window.removeEventListener('resize', resize);
     window.removeEventListener('keydown', onKeyDown);
     window.removeEventListener('keyup', onKeyUp);
+    try { indoor?.dispose?.(); } catch { /* noop */ }
+    scene.traverse((o) => {
+      o.geometry?.dispose?.();
+      const m = o.material;
+      (Array.isArray(m) ? m : m ? [m] : []).forEach((x) => {
+        x.map?.dispose?.();
+        x.alphaMap?.dispose?.();
+        x.dispose?.();
+      });
+    });
     renderer.dispose();
+    renderer.forceContextLoss?.();
   };
 }

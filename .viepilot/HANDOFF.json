@@ -15,10 +15,10 @@
     "docs/brainstorm/session-2026-12-15-matching-info-ladder.md",
     "docs/brainstorm/session-2026-12-15-reading-path.md"
   ],
-  "current_phase": "band45-universal-lookup-3.25.0",
-  "current_task": "done",
-  "status": "v3.25.0_band45_lookup_pushed",
-  "next_action": "Da hoan tat tra tu cham-la-hien cho toan bo Kho bai -> On Tap Trung Band 4-5 (v3.25.0 / ielts-v199) va day len main.",
+  "current_phase": "phase-43-writing-mastery-hub-3.28.0",
+  "current_task": "released_v3.28.0_to_main",
+  "status": "v3.28.0_pushed_to_main",
+  "next_action": "Da day tron bo v3.25.1-v3.28.0 (ielts-v203) len origin/main; kiem tra deploy Vercel. Buoc tiep theo tuy chon: Phase 41E, 25B, 25C, 26C.",
   "constraints": [
     "Du lieu hoc tap 100% cuc bo tren dien thoai (IndexedDB + Cache Storage); chi dung Vercel Serverless nhe cho /api/pulse, /api/tts va /api/push (khong luu du lieu hoc tren server)",
     "Ket noi Claude qua trao doi bao cao & nhap JSON",
@@ -36,8 +36,8 @@
     "daily_hours",
     "exam_date"
   ],
-  "updated_at": "2026-12-22",
-  "app_version": "3.25.0",
-  "sw_version": "ielts-v199",
-  "main_commit": "27c1345 -> v3.25.0"
+  "updated_at": "2026-12-24",
+  "app_version": "3.28.0",
+  "sw_version": "ielts-v203",
+  "main_commit": "v3.28.0 (ielts-v203)"
 }

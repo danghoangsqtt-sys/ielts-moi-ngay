@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "unitId": "u03",
+  "title": "Unit 3 · Speaking Studio (Getting from A to B)",
+  "pronunciation": {
+    "focus": "Word stress 1 — Trọng âm từ nhiều âm tiết (SB tr.32)",
+    "rulesVi": "Mỗi từ có từ 2 âm tiết trở lên đều có một âm tiết mang trọng âm chính (nói cao, dài và rõ hơn), các âm còn lại đọc nhẹ hoặc lướt thành âm /ə/. Đặt sai trọng âm (nhất là từ 3–4 âm tiết như 'in-de-PEN-dent', 'u-ni-VER-si-ty', 'MO-tor-bike') khiến người nghe dễ nhầm từ.",
+    "drills": [
+      {
+        "text": "My MOtorbike (/ˈməʊ.tə.baɪk/) makes my daily TRANSport (/ˈtræn.spɔːt/) much more indePENdent (/ˌɪn.dɪˈpen.dənt/).",
+        "plain": "My motorbike makes my daily transport much more independent.",
+        "tip": "Nhấn âm 1 ở 'MOtorbike' và 'TRANSport' (danh từ), nhưng nhấn âm 3 ở 'indePENdent'."
+      },
+      {
+        "text": "We took an exPENsive (/ɪkˈspen.sɪv/) train on our HOLiday (/ˈhɒl.ə.deɪ/), yet it was an exCIting (/ɪkˈsaɪ.tɪŋ/) trip.",
+        "plain": "We took an expensive train on our holiday, yet it was an exciting trip.",
+        "tip": "Tiền tố 'ex-' đọc lướt nhẹ /ɪk/, dồn lực vào âm 2 ở 'exPENsive' và 'exCIting'."
+      },
+      {
+        "text": "I have INteresting (/ˈɪn.trəs.tɪŋ/) MEMories (/ˈmem.ər.iz/) from STUDYing (/ˈstʌd.i.ɪŋ/) near the uniVERsity (/ˌjuː.nɪˈvɜː.sə.ti/).",
+        "plain": "I have interesting memories from studying near the university.",
+        "tip": "Chú ý 'INteresting' và 'MEMories' nhấn âm 1 (nuốt nhẹ âm giữa), còn 'uniVERsity' nhấn âm 3."
+      }
+    ]
+  },
+  "expressions7": [
+    {
+      "phrase": "To get straight to the point, ...",
+      "fn": "nuance",
+      "vi": "Nói thẳng vào vấn đề thì ...",
+      "ex": "To get straight to the point, rush-hour gridlock is what drives me crazy about commuting."
+    },
+    {
+      "phrase": "I'm a big fan of ... for short trips.",
+      "fn": "emotion",
+      "vi": "Tôi rất ưa chuộng ... cho những chặng ngắn.",
+      "ex": "I'm a big fan of cycling for short trips because it avoids traffic and clears my head."
+    },
+    {
+      "phrase": "What really struck me was ...",
+      "fn": "emotion",
+      "vi": "Điều thực sự gây ấn tượng mạnh với tôi là ...",
+      "ex": "What really struck me on that train journey was how punctual every stop was."
+    },
+    {
+      "phrase": "It tends to be hit-and-miss.",
+      "fn": "idiom",
+      "vi": "Nó khá hên xui / lúc được lúc không.",
+      "ex": "The local bus schedule tends to be hit-and-miss during rainy rush hours."
+    },
+    {
+      "phrase": "I'd say it's well worth the effort.",
+      "fn": "hedging",
+      "vi": "Tôi cho rằng việc đó rất đáng công sức.",
+      "ex": "Leaving twenty minutes earlier takes discipline, but I'd say it's well worth the effort to avoid congestion."
+    },
+    {
+      "phrase": "The upside is ..., though on the downside ...",
+      "fn": "nuance",
+      "vi": "Điểm cộng là ..., nhưng mặt trái thì ...",
+      "ex": "The upside of driving is privacy, though on the downside parking fees can be steep."
+    }
+  ],
+  "part1": [
+    {
+      "id": "u03_p1_1",
+      "q": "How do you usually travel to work or school?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["commuter", "avoid", "rush hour", "convenience"],
+      "model5": "I usually go to university by motorbike. It takes 20 minutes and is very convenient for me.",
+      "model7": "Most weekdays I take the metro or hop on a bus to reach campus. Even though driving gives more door-to-door convenience, public transit helps me avoid exhausting rush-hour congestion and lets me review notes on the way.",
+      "emotionTip": "Giải thích thêm TẠI SAO chọn phương tiện đó ('helps me avoid...') để trả lời mượt và tự nhiên."
+    },
+    {
+      "id": "u03_p1_2",
+      "q": "What is the public transport system like in your city?",
+      "minSec": 25,
+      "maxSec": 45,
+      "targetWords": ["upgrade", "facilities", "off-peak", "reliable"],
+      "model5": "Public transport in my city has many buses, and there is a new metro. Sometimes buses are late.",
+      "model7": "It's improving steadily, though it can still be hit-and-miss outside main routes. While the city has started to upgrade station facilities and run sleeker electric buses, journeys during off-peak hours are far more pleasant than peak-time crowds.",
+      "emotionTip": "Dùng cặp đối lập 'improving steadily, though...' tạo câu trả lời cân bằng chuẩn Band 7.0+."
+    },
+    {
+      "id": "u03_p1_3",
+      "q": "Do you prefer travelling alone or with other people?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["privacy", "passenger", "destination", "on average"],
+      "model5": "I prefer travelling with friends because we can talk and laugh together on the trip.",
+      "model7": "It really depends on the trip. For daily commuting, I value a bit of privacy so I can listen to podcasts and switch off. On holiday journeys, though, having friends in the passenger seat makes reaching the destination half the fun.",
+      "emotionTip": "Phân tách ngữ cảnh 'daily commuting vs. holiday journeys' giúp câu nói linh hoạt và giàu vốn từ."
+    },
+    {
+      "id": "u03_p1_4",
+      "q": "Is cycling popular in your hometown? Why or why not?",
+      "minSec": 25,
+      "maxSec": 45,
+      "targetWords": ["pedestrian", "alternative", "smog", "unwilling"],
+      "model5": "Cycling is not very popular because the weather is hot and there are many motorbikes on the road.",
+      "model7": "It's gradually gaining fans for weekend exercise, yet most commuters remain unwilling to cycle to work. Without separate lanes protecting riders from cars and motorbikes, plus heavy afternoon heat and smog, few people see it as a safe daily alternative.",
+      "emotionTip": "Nhấn trọng âm rõ ở 'UNwilling' và 'alTERnative' để tăng độ rõ và điểm Pronunciation."
+    }
+  ],
+  "part2": {
+    "id": "u03_p2_1",
+    "topic": "A memorable journey where you learned something new (SB tr.31–32)",
+    "q": "Describe a journey you made in the past where you learned something new.",
+    "bullets": [
+      "what happened on the journey",
+      "what forms of transport you used and why",
+      "how you felt during the trip",
+      "and explain what you learned that was new."
+    ],
+    "prepSec": 60,
+    "minSec": 75,
+    "maxSec": 120,
+    "targetWords": ["destination", "cancel", "alternative", "commuter", "pedestrian", "on average", "privacy", "innovative"],
+    "model7": "Well, I'm going to talk about an unforgettable coastal journey I took two summers ago to a quiet town in central Vietnam. Originally, I booked an express train ticket because I wanted comfort and a bit of privacy to read during the four-hour ride.\n\nUnfortunately, heavy coastal rain caused a sudden landslide on the tracks, so the railway company had to cancel the morning service. At first, I felt genuinely stressed because I didn't want to lose a full day of my short break. Instead of giving up, I searched for an alternative and decided to hop on a local intercity bus paired with a rented bicycle for the final stretch.\n\nThat unexpected detour turned out to be the highlight of the trip. Looking out of the bus window, I chatted with friendly local commuters who recommended hidden coastal cafés far away from tourist crowds. Once I reached the town, cycling along narrow pedestrian-friendly lanes past rice paddies made me feel completely refreshed.\n\nFinally, what I learned from that experience was how valuable flexibility is while travelling. Even when plans get disrupted, staying calm and choosing slower local transport often reveals charming places you would otherwise miss entirely."
+  },
+  "part3": [
+    {
+      "id": "u03_p3_1",
+      "q": "What are the main causes of traffic congestion in large cities today?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "cause",
+      "targetWords": ["congestion", "convenience", "rush hour", "facilities"],
+      "model7": "I'd say it comes down to two connected factors: heavy reliance on private cars and underfunded public transit. Most people naturally prefer the door-to-door convenience of their own vehicle, especially when bus routes are slow or station facilities feel outdated. Combine that with rigid nine-to-five office hours where millions leave home at the exact same time, and severe rush-hour congestion becomes almost inevitable.",
+      "structureTip": "Tóm tắt 2 nguyên nhân gốc (xe cá nhân + hạ tầng công cộng yếu) → Giải thích tâm lý tiện lợi + khung giờ làm việc trùng nhau."
+    },
+    {
+      "id": "u03_p3_2",
+      "q": "Do you think charging tolls for cars entering city centres is a fair way to reduce pollution?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "evaluation",
+      "targetWords": ["toll", "smog", "funding", "at a reduced price"],
+      "model7": "It can be effective, provided governments reinvest that money wisely. Congestion tolls undeniably discourage unnecessary driving and cut toxic smog in crowded downtown zones. However, they only feel fair if authorities first offer reliable alternatives—such as clean buses at a reduced price for low-income commuters—using toll revenue as dedicated funding rather than simply penalising people who have no other way to reach work.",
+      "structureTip": "Ủng hộ có điều kiện ('It can be effective, provided...') → Nêu lợi ích giảm khói bụi → Chốt điều kiện công bằng xã hội."
+    },
+    {
+      "id": "u03_p3_3",
+      "q": "How might urban transport change over the next twenty years?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "prediction",
+      "targetWords": ["innovative", "revolutionary", "convert", "forward-thinking"],
+      "model7": "We're likely to see a shift towards cleaner, more connected mobility rather than flying cars. Forward-thinking cities are already starting to convert petrol fleets into quiet electric buses and expand bike-sharing apps for short final-mile trips. In the longer term, innovative automated shuttles and smarter traffic-light systems could be genuinely revolutionary, cutting wasted waiting time at junctions and giving street space back to pedestrians.",
+      "structureTip": "Dự đoán thực tế ('cleaner, more connected mobility') → Xu hướng chuyển đổi xe điện + app chia sẻ xe → Tầm nhìn tự động hóa."
+    }
+  ]
+}

@@ -8,7 +8,7 @@ import { esc, shuffle, norm, dstr, toast, spk } from './utils.js';
 import { getMeta, updateMeta } from './db.js';
 import { artSVG, roleText } from './grammar-art.js';
 
-export const GC_FILES = [1, 2, 3, 4, 5, 6].map((n) => `./data/grammar/ch${n}.json`);
+export const GC_FILES = [1, 2, 3, 4, 5, 6, 7].map((n) => `./data/grammar/ch${n}.json`);
 const GC_EXP = 2; // EXP Ngữ pháp mỗi câu luyện đúng (lượt đầu trong ngày)
 const GAME_EXP_MAX = 8; // trần EXP mỗi lượt game đầu trong ngày
 export const passOf = (n) => Math.ceil(n * 0.75);
@@ -22,7 +22,7 @@ export async function loadCourse() {
   return COURSE;
 }
 const progOf = async () => { const p = await getMeta('gcourse', {}); return { done: {}, paid: {}, games: {}, gpaid: {}, ...p }; };
-const unlocked = (C, P, i) => i === 0 || !!P.done[C.lessons[i - 1].id];
+const unlocked = (C, P, i) => i === 0 || !!C.lessons[i]?.openEntry || !!P.done[C.lessons[i - 1].id];
 const plain = (s) => String(s).replace(/\[(?:[SVOCPTMX]:)?([^\]]+)\]/g, '$1'); // bỏ đánh dấu màu để máy đọc
 
 export async function courseSummary() {

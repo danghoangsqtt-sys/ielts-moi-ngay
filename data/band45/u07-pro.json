@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 1,
+  "unitId": "u07",
+  "title": "Unit 7 · Nâng cấp Band 7.0+ (Literacy skills)",
+  "wbSpotlights": [
+    {
+      "id": "u07-wb1",
+      "title": "Phân biệt rise vs. raise & Cấu trúc Starting with There (SB tr.65 & tr.79)",
+      "items": [
+        {
+          "phrase": "rise – rose – risen (Nội động từ · KHÔNG tân ngữ)",
+          "pos": "v [I]",
+          "vi": "Số liệu / chi phí TỰ tăng lên (không bao giờ chia bị động 'was risen' hay đặt danh từ phía sau)",
+          "ex": "Between 2009 and 2012, library borrowing among male students rose steadily to 140 books."
+        },
+        {
+          "phrase": "raise – raised – raised (Ngoại động từ · CÓ tân ngữ)",
+          "pos": "v [T]",
+          "vi": "Ai đó NÂNG hoặc TĂNG cái gì lên (luôn có tân ngữ trực tiếp: raise standards, raise fees, raise awareness)",
+          "ex": "Expanding community libraries can raise adult literacy levels without raising tuition costs."
+        },
+        {
+          "phrase": "There was / has been a/an + Adj + Noun + in + S",
+          "pos": "Nominalisation (Starting with There)",
+          "vi": "Chuyển 'S + V + Adv' thành cụm danh từ bắt đầu bằng 'There...' giúp đa dạng cấu trúc câu Task 1",
+          "ex": "There was a dramatic surge in female book loans in 2011, followed by a sharp drop in 2012."
+        },
+        {
+          "phrase": "Prepositions: of [mức tăng] · in [chủ đề] · at [đỉnh]",
+          "pos": "Graph prepositions (SB tr.79 & WB tr.42)",
+          "vi": "Sau ĐỘNG TỪ dùng 'by' (fell by 60) và 'to' (fell to 80); sau DANH TỪ dùng 'of' (a fall of 60) và 'in' (a fall in sales); đạt đỉnh dùng 'peaked at'",
+          "ex": "Ebook downloads saw an increase of 100 percent, peaking at 130 units in September."
+        }
+      ]
+    },
+    {
+      "id": "u07-wb2",
+      "title": "Chính tả Trạng từ (-ic → -ally / -y → -ily) & Thì Task 1 (SB tr.68 & WB tr.42)",
+      "items": [
+        {
+          "phrase": "dramatic → dramatically · automatic → automatically",
+          "pos": "Adjective ending in -ic (+ -ally)",
+          "vi": "Tính từ kết thúc bằng '-ic' khi đổi sang trạng từ LUÔN thêm '-ally' (tránh lỗi 'dramaticly', 'basicly')",
+          "ex": "Online course enrolment rose dramatically once learners could access recorded tutorials from home."
+        },
+        {
+          "phrase": "steady → steadily · easy → easily · angry → angrily",
+          "pos": "Adjective ending in consonant + -y (-ily)",
+          "vi": "Phụ âm + 'y' đổi thành '-ily' (tránh lỗi 'steadyly', 'hastyly'); đuôi '-l' giữ cả hai chữ l (carefully, logically, gradually)",
+          "ex": "If students outline key facts carefully before writing, they make progress much more easily."
+        },
+        {
+          "phrase": "terrible → terribly · extreme → extremely",
+          "pos": "Adjectives ending in -e",
+          "vi": "Đuôi '-le' bỏ 'e' thêm 'y' (terribly, incredibly); các từ giữ 'e' trước '-ly' gồm 'extremely', 'completely'",
+          "ex": "It is extremely hard to concentrate on dense academic assignments in a noisy room."
+        },
+        {
+          "phrase": "Present simple (mở bài) vs. Past simple / Present perfect",
+          "pos": "Task 1 Tense control (SB tr.68)",
+          "vi": "Câu giới thiệu biểu đồ dùng Hiện tại đơn ('The graph shows...'); mốc quá khứ đã khép dùng Quá khứ đơn; từ quá khứ tới hiện tại dùng Hiện tại hoàn thành",
+          "ex": "The chart illustrates unemployment trends; since 2010, literacy rates have risen noticeably."
+        }
+      ]
+    }
+  ],
+  "sentenceLab": [
+    {
+      "id": "sl1",
+      "theme": "Biểu đồ xu hướng Task 1: rise/raise, Starting with There & Giới từ",
+      "posSlots": [
+        { "pos": "N", "word": "enrolment / trend", "vi": "sự ghi danh / xu hướng" },
+        { "pos": "V", "word": "rise / raise", "vi": "tự tăng / nâng lên" },
+        { "pos": "Adj", "word": "steady / dramatic", "vi": "đều đặn / đột ngột" },
+        { "pos": "Adv", "word": "steadily / dramatically", "vi": "một cách đều đặn / mạnh mẽ" },
+        { "pos": "Prep", "word": "in / of / by / at", "vi": "về / mức / bởi / tại" },
+        { "pos": "Conj", "word": "whereas / before", "vi": "trong khi / trước khi" }
+      ],
+      "seedWords": ["enrolment", "trend", "dramatically", "steadily", "decrease", "rise vs. raise"],
+      "colloc": "a dramatic rise in",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu đơn dùng đúng cấu trúc 'There was...' (Nominalisation) và giới từ 'in' / 'between...and' để mô tả sự tăng mạnh lượt đăng ký khóa học trực tuyến.",
+          "formula": "There was a/an + Adj + rise/increase + in + N + between Y1 and Y2",
+          "mustInclude": ["enrolment", "between"],
+          "minWords": 11,
+          "model": "There was a dramatic rise in online course enrolment between 2018 and 2022.",
+          "tips": "Sau 'There was a...' phải dùng TÍNH TỪ ('dramatic rise'), không dùng trạng từ ('dramatically rise' ✗); sau 'rise' dùng giới từ 'in'."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức phân biệt rise vs. raise & giới từ",
+          "pattern": "whereas|while|although|before",
+          "promptVi": "Kết hợp cặp động từ bẫy 'raise' (ngoại động từ) và 'rise' (nội động từ) với giới từ 'by' và 'to' trong một câu phức.",
+          "formula": "Although + S + raised + O + by %, + S2 + rose + from A to B",
+          "mustInclude": ["raised", "rose"],
+          "minWords": 16,
+          "model": "Although the college raised tuition fees by ten percent, student enrolment still rose steadily from 300 to 420.",
+          "tips": "'raised tuition fees' (có tân ngữ fees) vs. 'enrolment rose' (tự tăng, không tân ngữ); mức tăng dùng 'by 10%', mốc đầu–cuối dùng 'from ... to ...'."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ tổng hợp xu hướng & cực trị",
+          "register": "academic",
+          "hedging": ["overall", "notably", "markedly"],
+          "promptVi": "Viết câu Band 7.5 tổng hợp xu hướng nghịch chiều (một chỉ số đạt đỉnh rồi giảm, chỉ số kia tăng đều) với chính xác 100% giới từ ('at', 'by', 'of', 'in').",
+          "formula": "Overall, S1 + peaked at..., whereas S2 + experienced a steady increase of...",
+          "mustInclude": ["decrease", "steadily", "trend"],
+          "minWords": 20,
+          "band5": "Borrowing peaked to 140 in 2011 and decreased to 60 in 2012, while boys went up steady.",
+          "band75": "Overall, girls' book loans peaked at 140 in 2011 before undergoing a sharp decrease of 60 the next year, whereas boys' reading maintained an upward trend and climbed steadily.",
+          "nuanceNote": "Sửa triệt để 'peaked to' -> 'peaked at', 'decreased to 60' -> 'a decrease of 60' (phân biệt mức giảm và mốc), và 'went up steady' -> 'climbed steadily'."
+        }
+      ]
+    },
+    {
+      "id": "sl2",
+      "theme": "Kỹ năng đọc sâu, tập trung & phản hồi học thuật",
+      "posSlots": [
+        { "pos": "N", "word": "feedback / assignment", "vi": "phản hồi / bài tập lớn" },
+        { "pos": "V", "word": "concentrate / qualify", "vi": "tập trung / đủ điều kiện" },
+        { "pos": "Adj", "word": "essential / engaged", "vi": "thiết yếu / say mê" },
+        { "pos": "Adv", "word": "effectively / thoroughly", "vi": "hiệu quả / kỹ lưỡng" },
+        { "pos": "Prep", "word": "on / in / under", "vi": "vào / trong / dưới" },
+        { "pos": "Conj", "word": "unless / when", "vi": "trừ khi / khi" }
+      ],
+      "seedWords": ["assignment", "feedback", "concentrate", "be engaged in", "effectively", "make progress", "under pressure"],
+      "colloc": "make steady progress",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu đơn giải thích phản hồi mang tính xây dựng giúp sinh viên tập trung vào bài luận và tiến bộ đều đặn.",
+          "formula": "Constructive feedback + enables + S + to concentrate on + N + and make progress",
+          "mustInclude": ["feedback", "concentrate"],
+          "minWords": 11,
+          "model": "Constructive feedback from tutors helps students concentrate on key weaknesses and make steady progress.",
+          "tips": "'feedback' và 'progress' đều là danh từ KHÔNG đếm được [U] — tuyệt đối không viết 'feedbacks' hay 'do progress'."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Mệnh đề quan hệ",
+          "pattern": "when|whereas|although|which",
+          "promptVi": "Dùng 'when' hoặc 'whereas' nối hai vế: học sinh say mê chủ đề mình thích sẽ đọc hiểu hiệu quả hơn nhiều so với khi viết bài dưới áp lực thi cử.",
+          "formula": "Learners who are engaged in..., absorb + key facts + effectively, whereas...",
+          "mustInclude": ["engaged in", "effectively", "under pressure"],
+          "minWords": 16,
+          "model": "Students who are genuinely engaged in a topic extract key facts far more effectively than peers reading passively under pressure.",
+          "tips": "Dùng đúng cụm trạng thái 'be engaged IN + danh từ/V-ing' và trạng từ 'effectively' bổ nghĩa cho động từ 'extract'."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["tend to", "often", "can"],
+          "promptVi": "Viết câu Band 7.5 phân tích cảm giác mệt mỏi khi đọc lướt quá nhanh trên màn hình: việc liên tục kiểm tra thông báo làm đứt mạch đọc và khiến sinh viên khó hoàn thành bài luận sâu.",
+          "formula": "Habitual..., tends to disrupt + flow..., making it harder to...",
+          "mustInclude": ["flow", "assignment", "essential"],
+          "minWords": 20,
+          "band5": "Phones stop students from reading smoothly, so they cannot finish big assignments well.",
+          "band75": "Constant digital interruptions tend to disrupt the natural flow of deep reading, making it markedly harder for students to sustain the focus essential for complex written assignments.",
+          "nuanceNote": "Dùng cụm 'disrupt the natural flow of deep reading' (từ vựng Unit 7 'flow'), hedging 'tend to', và tính từ 'essential for' đặt sau danh từ cực mượt."
+        }
+      ]
+    },
+    {
+      "id": "sl3",
+      "theme": "Xóa mù chữ, sách giấy vs. sách điện tử & cơ hội việc làm",
+      "posSlots": [
+        { "pos": "N", "word": "unemployment rate / ebook", "vi": "tỷ lệ thất nghiệp / sách điện tử" },
+        { "pos": "V", "word": "reduce / attend", "vi": "làm giảm / tham dự" },
+        { "pos": "Adj", "word": "illiterate / printed", "vi": "mù chữ / bản in" },
+        { "pos": "Adv", "word": "logically / significantly", "vi": "một cách logic / đáng kể" },
+        { "pos": "Prep", "word": "for / despite", "vi": "cho / mặc dù" },
+        { "pos": "Conj", "word": "although / so that", "vi": "mặc dù / để mà" }
+      ],
+      "seedWords": ["illiterate", "reduce", "unemployment rate", "ebook", "qualify", "attend a lecture", "tutorial"],
+      "colloc": "reduce the unemployment rate",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu đơn nêu tác động xã hội của việc nâng cao kỹ năng đọc viết giúp giảm tỷ lệ thất nghiệp ở người trưởng thành.",
+          "formula": "Expanding + literacy programmes + can reduce + the unemployment rate",
+          "mustInclude": ["reduce", "unemployment rate"],
+          "minWords": 11,
+          "model": "Expanding adult literacy programmes can significantly reduce the local unemployment rate.",
+          "tips": "'reduce' là ngoại động từ (cần tân ngữ phía sau); không nhầm giữa 'decrease' (tự giảm hoặc làm giảm) và 'reduce' (chủ động cắt giảm)."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Mệnh đề quan hệ",
+          "pattern": "although|whereas|even though|so that",
+          "promptVi": "Dùng 'Although' đối chiếu sự tiện lợi của sách điện tử với giá trị của lớp học tương tác trực tiếp (tham dự bài giảng & buổi phụ đạo nhóm nhỏ).",
+          "formula": "Although ebooks..., attending a lecture and + tutorial + remains...",
+          "mustInclude": ["ebook", "tutorial"],
+          "minWords": 16,
+          "model": "Although ebooks allow learners to carry hundreds of texts easily, attending live lectures and weekly tutorials remains irreplaceable for critical discussion.",
+          "tips": "Chú ý 'attend lectures' KHÔNG có giới từ 'to'; phân biệt 'lecture' (giảng bài đông) và 'tutorial' (phụ đạo nhóm nhỏ)."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["often", "tend to", "can"],
+          "promptVi": "Viết câu Band 7.5 thể hiện sự thấu cảm với những người trưởng thành kém kỹ năng đọc viết: việc thiếu khả năng đọc viết căn bản khiến họ gặp rào cản lặng lẽ khi điền đơn từ hoặc thi lấy chứng chỉ nghề.",
+          "formula": "Illiterate adults often face..., struggle to + fill out a form / qualify for...",
+          "mustInclude": ["illiterate", "qualify", "fill out"],
+          "minWords": 20,
+          "band5": "People who cannot read feel shy because they can't write forms or get a good job.",
+          "band75": "Adults who remain functionally illiterate often endure quiet daily exclusion, struggling to fill out official forms, follow safety brochures, or qualify for stable skilled employment.",
+          "nuanceNote": "Cụm 'functionally illiterate' và 'endure quiet daily exclusion' truyền tải chiều sâu đồng cảm xã hội, kết nối tự nhiên 3 cụm từ Unit 7 ('fill out', 'brochures', 'qualify for')."
+        }
+      ]
+    }
+  ],
+  "freeWriting": {
+    "title": "Viết tự do · Sách giấy vs. Sách điện tử trong việc học tập",
+    "prompt": "Write a cohesive paragraph (90–140 words) comparing printed books and ebooks for university study, explaining which format helps students concentrate and retain key facts more effectively. Use at least 5 Unit 7 words.",
+    "minWords": 90,
+    "vocabGoal": { "min": 5, "max": 8 },
+    "recommendedWords": ["ebook", "concentrate", "key facts", "effectively", "flow", "assignment", "essential", "make progress"],
+    "peelGuide": {
+      "claim": "Câu chủ đề (Point): Nêu quan điểm rõ — sách điện tử tiện lợi khi tra cứu nhưng sách giấy vẫn vượt trội cho việc đọc sâu và ghi nhớ.",
+      "reason": "Giải thích (Explain): Màn hình điện tử dễ gây phân tâm bởi thông báo, làm đứt mạch đọc và giảm khả năng tập trung.",
+      "evidence": "Ví dụ thực tế (Example): Khi làm bài tập lớn (assignment), việc gạch chân trực tiếp trên trang giấy giúp học sinh lọc thông tin cốt lõi hiệu quả hơn.",
+      "impact": "Kết nối & Sắc thái (Link/Emotion): Nhấn mạnh sự kết hợp hài hòa hai định dạng giúp người học tiến bộ vững vàng."
+    },
+    "modelB7": "Although ebooks offer unmatched convenience for carrying heavy textbooks, printed books remain superior when students need to concentrate deeply. On digital screens, constant notifications easily interrupt the flow of reading and tempt learners to skim superficially rather than absorb complex ideas. By contrast, holding a physical page helps readers stay actively engaged in the text, underline key facts, and map out arguments logically for a demanding assignment. While ebooks are undeniably useful for quick keyword searches under pressure, relying on printed material for core reading allows students to study far more effectively and make steady long-term progress.",
+    "band5Vs7": [
+      {
+        "b5": "Ebooks are very convenient, but paper books help students focus better without phones.",
+        "b7": "Although ebooks offer unmatched convenience, printed books remain superior when students need to concentrate deeply.",
+        "why": "Nâng 'very convenient' -> 'offer unmatched convenience', thay 'focus' bằng 'concentrate deeply' chuẩn collocation."
+      },
+      {
+        "b5": "Screens have many messages that break reading and make studying hard.",
+        "b7": "On digital screens, constant notifications easily interrupt the flow of reading and tempt learners to skim superficially.",
+        "why": "Sử dụng danh từ Unit 7 ('flow of reading') kết hợp trạng từ 'superficially' sắc nét hơn."
+      },
+      {
+        "b5": "Paper books let students underline main points and do steady progress.",
+        "b7": "Holding a physical page helps readers underline key facts, study far more effectively, and make steady long-term progress.",
+        "why": "Sửa lỗi kinh điển 'do progress' -> 'make progress', đồng thời dùng đúng trạng từ 'effectively' và cụm 'key facts'."
+      }
+    ]
+  },
+  "primaryUpgrade": {
+    "task": "task1",
+    "title": "Nâng cấp Bài mẫu Task 1 Unit 7 (Starmouth School Library) lên chuẩn Band 7.5",
+    "band7Model": {
+      "wordCount": 195,
+      "paragraphs": [
+        {
+          "role": "Introduction (Mở bài học thuật)",
+          "text": "The line graph tracks changes in the number of library books borrowed by male and female pupils at Starmouth School between 2009 and 2012.",
+          "highlights": [
+            {
+              "phrase": "tracks changes in the number of",
+              "note": "LR 7.5: Dùng 'tracks changes' paraphrase tự nhiên cho 'shows', kết hợp đúng 'the number of' [C]."
+            }
+          ]
+        },
+        {
+          "role": "Overview (Tương phản 2 quỹ đạo rõ nét)",
+          "text": "Overall, male borrowing followed a consistent upward trajectory throughout the four-year period, whereas girls' loans rose dramatically to a sharp peak in 2011 before plummeting in the final year. Remarkably, the two groups finished at nearly opposite standings compared with their initial gap.",
+          "highlights": [
+            {
+              "phrase": "followed a consistent upward trajectory",
+              "note": "LR 7.5: Nâng cấp mượt mà cho 'went up steadily' mà vẫn giữ mạch rõ ràng."
+            },
+            {
+              "phrase": "rose dramatically to a sharp peak",
+              "note": "LR & GRA Unit 7: Trạng từ đuôi '-ic + ally' chuẩn chính tả kết hợp mốc cực trị."
+            }
+          ]
+        },
+        {
+          "role": "Body 1 (Quỹ đạo tăng đều của Boys & Nominalisation)",
+          "text": "At the start of the period in 2009, boys borrowed 50 books—exactly double the figure for girls. Over the next two years, there was a steady increase of 25 books per year in male borrowing, lifting totals to 75 in 2010 and 100 in 2011. This growth accelerated slightly in 2012, when boys' loans rose by a further 40 to reach a period high of 140.",
+          "highlights": [
+            {
+              "phrase": "there was a steady increase of 25 books per year in male borrowing",
+              "note": "GRA Unit 7: Vận dụng mẫu câu 'Starting with There' (SB tr.79) kèm giới từ chuẩn 'of' + 'in'."
+            },
+            {
+              "phrase": "rose by a further 40 to reach a period high of 140",
+              "note": "GRA & LR 7.5: Nội động từ 'rose' đi với 'by' (mức tăng) và 'reach a period high of' (mốc đỉnh)."
+            }
+          ]
+        },
+        {
+          "role": "Body 2 (Biến động mạnh của Girls & So sánh giao cắt)",
+          "text": "By contrast, girls began much lower at 25 books in 2009 and experienced only a modest rise to 40 in 2010. Between 2010 and 2011, however, female borrowing surged by 100 books to peak at 140, briefly overtaking boys by 40 loans. That surge proved short-lived: in 2012, there was a sharp fall of 60 books, bringing girls' loans down to 80.",
+          "highlights": [
+            {
+              "phrase": "surged by 100 books to peak at 140, briefly overtaking boys",
+              "note": "TA & GRA 7.5: Chuẩn giới từ 'by' / 'peak at' và cụm phân từ so sánh chéo tại mốc 2011."
+            },
+            {
+              "phrase": "there was a sharp fall of 60 books",
+              "note": "GRA Unit 7: Chuyển đổi linh hoạt sang cấu trúc 'There was a...' + giới từ 'of'."
+            }
+          ]
+        }
+      ]
+    },
+    "upgrades": [
+      {
+        "b5": "In 2009, boys borrowed 50 books, and in 2010 it rose to 75, and 100 in 2011.",
+        "b7": "Over the next two years, there was a steady increase of 25 books per year in male borrowing, lifting totals to 75 in 2010 and 100 in 2011.",
+        "criterion": "GRA"
+      },
+      {
+        "b5": "Girls' books raised dramatically to 140 in 2011, which was higher than boys.",
+        "b7": "Between 2010 and 2011, female borrowing surged by 100 books to peak at 140, briefly overtaking boys by 40 loans.",
+        "criterion": "LR"
+      },
+      {
+        "b5": "Then in 2012, girls fell to 80 books. Boys went up to 140 books.",
+        "b7": "That surge proved short-lived: in 2012, there was a sharp fall of 60 books, bringing girls' loans down to 80, whereas boys reached a period high of 140.",
+        "criterion": "CC"
+      },
+      {
+        "b5": "Overall, boys went up every year, and girls went up and then down.",
+        "b7": "Overall, male borrowing followed a consistent upward trajectory throughout the four-year period, whereas girls' loans rose dramatically to a sharp peak in 2011 before plummeting in the final year.",
+        "criterion": "TA"
+      }
+    ]
+  },
+  "writingCompanion": {
+    "task": "task2",
+    "subType": "cause_solution",
+    "title": "Writing Task 2 (Song hành Unit 7) · Suy giảm Đọc sách In & Giải pháp Nhà trường",
+    "minWords": 250,
+    "timeMins": 40,
+    "prompt": "As digital devices become universal, fewer young people read printed books deeply. Why is this happening, and how can schools foster stronger literacy skills?",
+    "visual": null,
+    "analysis": [
+      {
+        "label": "1. Dạng đề 2 câu hỏi (Cause & Solution — TR 7.0+)",
+        "detail": "Phải trả lời CÂN XỨNG cả hai vế: (1) Vì sao người trẻ ít đọc sâu sách giấy (Body 1: nguyên nhân), và (2) Nhà trường có thể làm gì để nuôi dưỡng kỹ năng đọc viết vững chắc (Body 2: giải pháp). Không chỉ nêu ý kiến chung chung!"
+      },
+      {
+        "label": "2. Khung lập luận PEEL 2 thân bài",
+        "detail": "Body 1 (Causes): Mạng xã hội và video ngắn luyện thói quen đọc lướt, khiến học sinh khó tập trung (concentrate) và bị đứt mạch đọc (flow); thêm vào đó là áp lực bài tập (assignments / under pressure) khiến sách dày trở nên ngại ngần. Body 2 (School Solutions): Tạo giờ đọc tĩnh lặng không màn hình, giao bài thảo luận theo nhóm nhỏ (tutorials) gắn với sở thích để học sinh say mê (engaged in), và dạy kỹ năng tóm tắt ý cốt lõi (key facts / outline) kèm phản hồi chi tiết (feedback)."
+      },
+      {
+        "label": "3. Bộ từ vựng & Ngữ pháp Unit 7 ăn điểm",
+        "detail": "Khai thác tự nhiên: concentrate, flow, be engaged in, ebook, assignment, tutorial, feedback, key facts, outline, make progress, raise literacy standards, dramatically."
+      }
+    ],
+    "outlineExercises": [
+      {
+        "id": "u07-w2-1",
+        "type": "mcq",
+        "q": "Câu Mở bài (Introduction) nào trả lời đầy đủ cả hai phần của đề Cause & Solution với từ vựng chính xác?",
+        "opts": [
+          "The ubiquity of smartphones and tablets has coincided with a marked drop in deep print reading among youth. This trend stems mainly from fragmented attention and academic overload, yet schools can reverse it through dedicated reading time and interactive guidance.",
+          "Digital devices are very popular today, and I think printed books are much better than ebooks for students.",
+          "Why do young people hate reading printed books? In this essay, I will explain many reasons about libraries.",
+          "Schools should ban all mobile phones because children do not know how to read any books anymore."
+        ],
+        "a": 0,
+        "explanation": "Đề 2 câu hỏi yêu cầu tóm tắt ngắn gọn hướng nguyên nhân ('fragmented attention and academic overload') và hướng giải pháp ('dedicated reading time and interactive guidance') ngay cuối Mở bài."
+      },
+      {
+        "id": "u07-w2-2",
+        "type": "mcq",
+        "q": "Câu nào dùng ĐÚNG từ loại, chính tả trạng từ và cặp 'rise vs. raise' trong bài Writing Task 2 này?",
+        "opts": [
+          "Providing constructive feedback in small-group tutorials can steadily raise reading confidence and help struggling learners make progress.",
+          "Providing helpful feedbacks in tutorials can steadily rise students' reading confidence.",
+          "Digital distractions have dramaticly reduced how easy teenagers concentrate on long texts.",
+          "Schools can do steady progress if students attend to more library lectures."
+        ],
+        "a": 0,
+        "explanation": "'feedback' [U] (không -s), 'raise' (ngoại động từ + reading confidence), 'make progress' (không dùng 'do progress'), 'attend' (không dùng 'to'), và trạng từ 'dramatically' (-ic + ally)."
+      },
+      {
+        "id": "u07-w2-3",
+        "type": "mcq",
+        "q": "Giải pháp nào gắn sát nhất với vai trò của NHÀ TRƯỜNG (không lạc sang gia đình hay chính phủ) cho Body 2?",
+        "opts": [
+          "Integrating screen-free reading periods, student-chosen book clubs, and structured outline tasks into the regular curriculum.",
+          "Asking parents to cancel home internet subscriptions and buy expensive bookshelves.",
+          "Passing national laws that tax smartphone manufacturers dramatically.",
+          "Replacing every printed textbook in universities with short social media clips."
+        ],
+        "a": 0,
+        "explanation": "Đề hỏi 'how can schools foster stronger literacy skills?' nên Body 2 phải tập trung vào chính sách giảng dạy và hoạt động trong nhà trường."
+      }
+    ],
+    "modelAnswer": {
+      "wordCount": 252,
+      "paragraphs": [
+        {
+          "role": "Introduction",
+          "text": "The rapid spread of smartphones and tablets has coincided with a noticeable decline in deep reading of printed books among young people. This shift stems largely from digital distraction and heavy academic pressure, yet schools can foster stronger literacy skills through protected reading routines and engaging classroom guidance.",
+          "highlights": [
+            {
+              "phrase": "a noticeable decline in deep reading",
+              "note": "LR 7.5: Danh từ hóa + giới từ 'in' chuẩn Unit 7."
+            },
+            {
+              "phrase": "protected reading routines and engaging classroom guidance",
+              "note": "TR 7.5: Tóm tắt trước 2 nhóm giải pháp thuộc trách nhiệm nhà trường."
+            }
+          ]
+        },
+        {
+          "role": "Body 1 (Causes: Digital habits & Academic pressure)",
+          "text": "Two main factors explain why sustained print reading has fallen dramatically. First, algorithms on social platforms train teenagers to consume bite-sized clips and brief headlines, making it harder to concentrate on dense chapters without interrupting the natural flow of thought. Second, students are frequently under pressure to complete multiple online assignments quickly, so they treat ebooks and search summaries as convenient shortcuts to extract key facts rather than enjoying complete books. Over time, this rushed habit erodes mental stamina for complex arguments and weakens analytical vocabulary across academic subjects.",
+          "highlights": [
+            {
+              "phrase": "fallen dramatically",
+              "note": "LR Unit 7: Trạng từ chính tả chuẩn (-ic + ally) kết hợp tự nhiên trong Task 2."
+            },
+            {
+              "phrase": "interrupting the natural flow of thought",
+              "note": "LR Unit 7: Dùng 'flow' kết nối tâm lý đọc sâu rất thuyết phục."
+            },
+            {
+              "phrase": "extract key facts rather than enjoying complete books",
+              "note": "LR Unit 7: Vận dụng cụm 'key facts' chỉ rõ sự khác biệt giữa đọc lướt và đọc sâu."
+            }
+          ]
+        },
+        {
+          "role": "Body 2 (Solutions: School-based strategies)",
+          "text": "Nevertheless, schools are ideally positioned to rebuild deep literacy habits. Rather than relying solely on passive lectures, teachers can schedule daily screen-free reading sessions and allow pupils to select books that match their genuine interests, ensuring learners remain actively engaged in what they read. Furthermore, pairing independent reading with small-group tutorials helps students outline main themes logically and receive constructive feedback on their written responses. When schools raise expectations gently through supportive discussion instead of rigid, high-stakes testing, even reluctant readers make steady progress.",
+          "highlights": [
+            {
+              "phrase": "ensuring learners remain actively engaged in what they read",
+              "note": "LR Unit 7: Cấu trúc 'engaged in' chuẩn xác."
+            },
+            {
+              "phrase": "outline main themes logically and receive constructive feedback",
+              "note": "LR Unit 7: Ghép mượt 'outline', 'logically' (-l + ly) và 'feedback' [U]."
+            },
+            {
+              "phrase": "raise expectations gently through supportive discussion",
+              "note": "GRA & LR Unit 7: Ngoại động từ 'raise' + collocation 'make steady progress'."
+            }
+          ]
+        },
+        {
+          "role": "Conclusion",
+          "text": "In conclusion, although constant screen exposure and time pressure discourage young people from reading print deeply, schools can reverse this trend by protecting quiet reading time and nurturing purposeful, discussion-led literacy.",
+          "highlights": [
+            {
+              "phrase": "reverse this trend by protecting quiet reading time",
+              "note": "TR & LR 7.5: Kết bài súc tích với collocation 'reverse a trend', khép lại cả nguyên nhân và giải pháp."
+            }
+          ]
+        }
+      ]
+    },
+    "checklist": [
+      "Trả lời cân xứng cả 2 câu hỏi (Body 1: Nguyên nhân · Body 2: Giải pháp cụ thể từ nhà trường)?",
+      "Sử dụng chính xác danh từ không đếm được [U] (feedback, progress, homework/pressure) không thêm '-s'?",
+      "Dùng đúng trạng từ đuôi '-ally' (dramatically) và '-lly' (logically), không nhầm 'rise' với 'raise'?",
+      "Vận dụng tự nhiên ít nhất 6 từ vựng Unit 7 (concentrate, flow, engaged in, key facts, outline, tutorial, feedback)?"
+    ]
+  }
+}

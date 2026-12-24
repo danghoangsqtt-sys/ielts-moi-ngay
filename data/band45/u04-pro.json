@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "unitId": "u04",
+  "title": "Unit 4 · Nâng cấp Band 7.0+ (It was all new once)",
+  "wbSpotlights": [
+    {
+      "id": "u04-wb1",
+      "title": "Nhận diện từ loại (SB tr.37) & Bẫy equipment / cite",
+      "items": [
+        {
+          "phrase": "What type of word is it? (N / V / Adj)",
+          "pos": "Suy luận từ vị trí câu (SB tr.37)",
+          "vi": "Dựa vào mạo từ/tính từ phía trước để nhận ra danh từ (a medical device, excess moisture, a key factor), hoặc chủ ngữ + tân ngữ để nhận ra động từ (cite a study, design a prototype)",
+          "ex": "Engineers investigated how excess moisture inside the printing plant affected paper output."
+        },
+        {
+          "phrase": "equipment [U] vs. device [C]",
+          "pos": "Danh từ không đếm được vs. đếm được",
+          "vi": "TUYỆT ĐỐI không viết 'equipments' ✗ hoặc 'an equipment' ✗ — dùng 'medical equipment' hoặc 'a piece of equipment'; ngược lại 'device' đếm được bình thường (an electronic device, handheld devices)",
+          "ex": "Modern clinics invest in expensive diagnostic equipment alongside portable handheld devices."
+        },
+        {
+          "phrase": "cite (v) vs. site (n) vs. sight (n)",
+          "pos": "3 từ đồng âm /saɪt/",
+          "vi": "'cite' là động từ trích dẫn nghiên cứu/bằng chứng; 'site' là địa điểm/trang web; 'sight' là thị giác/cảnh tượng — rất dễ sai khi viết nhanh",
+          "ex": "Researchers frequently cite medical studies linking prolonged screen viewing to strained sight."
+        },
+        {
+          "phrase": "consist of (KHÔNG chia bị động)",
+          "pos": "Active voice only",
+          "vi": "Dùng 'consists of' ở thể chủ động để liệt kê cấu tạo máy móc/quy trình; tuyệt đối tránh 'is consisted of' ✗",
+          "ex": "A standard cooling unit consists of a compressor, copper coils, and a quiet fan."
+        }
+      ]
+    },
+    {
+      "id": "u04-wb2",
+      "title": "Chữ cái đôi hay viết sai (SB tr.44 & WB tr.29) & Đề mở rộng Giao tiếp hiện đại",
+      "items": [
+        {
+          "phrase": "efficiency / installed / annoyed / attractive / attention",
+          "pos": "Nhóm TỪ CÓ chữ cái đôi",
+          "vi": "Các từ Unit 4 bắt buộc phải viết đủ 2 chữ cái giống nhau: eFFiciency, instaLLed, aNNoyed, aTTRactive, aTTention, aTTempted, aPPearance, coMMunicate, diFFerent, suCCeSSfully",
+          "ex": "Improved battery efficiency and attractive design successfully captured consumers' attention worldwide."
+        },
+        {
+          "phrase": "apart / benefit / harmful / welcome / physical",
+          "pos": "Nhóm KHÔNG gấp đôi chữ cái",
+          "vi": "Lỗi kinh điển WB tr.29: KHÔNG thêm chữ cái đôi vào 'apart' (*appart* ✗), 'benefit' (*benefitt* ✗), 'harmful' (*harmfull* ✗), 'physically' (2 chữ l nhưng 'physical' chỉ 1 l)",
+          "ex": "Although digital tools bring huge benefits, sitting motionless all day can be harmful physically."
+        },
+        {
+          "phrase": "office / sitting / affected / generally / difficult",
+          "pos": "Nhóm lỗi tả thực trong bài luận Task 2",
+          "vi": "Kiểm tra riêng 8 từ hay sai nhất ở SB tr.44: office, sitting, affected, physically, better, generally, difficult, harmful",
+          "ex": "Sitting inside an air-conditioned office for nine hours generally leaves workers physically drained."
+        },
+        {
+          "phrase": "Modern communication vs. face-to-face social life (SB tr.44 Ex.4)",
+          "pos": "Đề Task 2 mở rộng",
+          "vi": "Email và tin nhắn rút ngắn khoảng cách địa lý và tăng tốc độ kết nối, nhưng lạm dụng chúng có thể làm giảm thời gian gặp mặt trực tiếp và chiều sâu giao tiếp",
+          "ex": "Instant messaging keeps distant friends connected, yet it rarely replaces the warmth of face-to-face conversation."
+        }
+      ]
+    }
+  ],
+  "sentenceLab": [
+    {
+      "id": "sl1",
+      "theme": "Cấu tạo phát minh, thiết bị & đảm bảo vận hành trơn tru",
+      "posSlots": [
+        { "pos": "N", "word": "equipment / moisture", "vi": "trang thiết bị / hơi ẩm" },
+        { "pos": "V", "word": "consist of / ensure", "vi": "bao gồm / đảm bảo" },
+        { "pos": "Adj", "word": "attractive / three-dimensional", "vi": "hấp dẫn / ba chiều" },
+        { "pos": "Adv", "word": "smoothly / diagonally", "vi": "trơn tru / theo đường chéo" },
+        { "pos": "Prep", "word": "from / of", "vi": "khỏi / của" },
+        { "pos": "Conj", "word": "so that / while", "vi": "để mà / trong khi" }
+      ],
+      "seedWords": ["consist of", "equipment", "ensure", "smoothly", "moisture"],
+      "colloc": "ensure that the system runs smoothly",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu đơn mô tả một thiết bị làm mát hoặc hệ thống máy móc dùng đúng 'consist of' (không bị động) và danh từ không đếm được 'moisture' hoặc 'equipment'.",
+          "formula": "The + N + consists of + Part A, Part B, and Part C",
+          "mustInclude": ["consist", "moisture"],
+          "minWords": 11,
+          "model": "This modern cooling unit consists of smart sensors and coils that remove excess indoor moisture.",
+          "tips": "'consists of' luôn chia chủ động (tuyệt đối không viết 'is consisted of')."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức mục đích / quy trình",
+          "pattern": "so that|in order to|which|while",
+          "promptVi": "Dùng 'to ensure that...' kết hợp với danh từ không đếm được 'equipment' và trạng từ 'smoothly'.",
+          "formula": "Technicians check + equipment + regularly + to ensure that + S + V + smoothly",
+          "mustInclude": ["equipment", "ensure", "smoothly"],
+          "minWords": 15,
+          "model": "Technicians inspect medical equipment regularly to ensure that hospital scanners operate smoothly without sudden breakdowns.",
+          "tips": "Nhớ 'equipment' không thêm '-s' và đi trực tiếp sau tính từ ('medical equipment')."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & công nghệ thiết kế",
+          "register": "academic",
+          "hedging": ["often", "increasingly", "can"],
+          "promptVi": "Viết câu Band 7.5 nói về ứng dụng mô hình ba chiều (3D) trong thiết kế nội thất giúp tiết kiệm không gian và giảm lỗi thi công.",
+          "formula": "Three-dimensional + software + enables..., ensuring + attractive + without taking up space",
+          "mustInclude": ["three-dimensional", "attractive"],
+          "minWords": 20,
+          "band5": "3D design programs help interior designers make nice rooms and save space easily.",
+          "band75": "Three-dimensional modelling software increasingly enables interior designers to demonstrate attractive room layouts virtually, ensuring practical spatial efficiency before physical installation begins.",
+          "nuanceNote": "Dùng 'demonstrate attractive room layouts virtually' và 'spatial efficiency' (kiểm tra đủ hai chữ f trong efficiency!) đạt chuẩn LR 7.5."
+        }
+      ]
+    },
+    {
+      "id": "sl2",
+      "theme": "Thiết bị điện tử, lối sống ít vận động & sức khỏe",
+      "posSlots": [
+        { "pos": "N", "word": "device / factor", "vi": "thiết bị / yếu tố" },
+        { "pos": "V", "word": "investigate / cite", "vi": "nghiên cứu / trích dẫn" },
+        { "pos": "Adj", "word": "widespread / sedentary", "vi": "phổ biến rộng / ít vận động" },
+        { "pos": "Adv", "word": "physically / worldwide", "vi": "về thể chất / trên toàn cầu" },
+        { "pos": "Prep", "word": "to a large extent / with", "vi": "ở mức độ lớn / với" },
+        { "pos": "Conj", "word": "although / unless", "vi": "mặc dù / trừ phi" }
+      ],
+      "seedWords": ["device", "widespread", "end up with", "factor", "extent"],
+      "colloc": "to a large extent",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu đơn nêu hậu quả sức khỏe khi lạm dụng thiết bị điện tử dùng cụm 'end up with'.",
+          "formula": "People who overuse + devices + may end up with + health problem",
+          "mustInclude": ["device", "end up with"],
+          "minWords": 11,
+          "model": "Office workers glued to electronic devices all evening often end up with chronic neck pain.",
+          "tips": "'end up with' luôn theo sau bằng danh từ/cụm danh từ (chronic neck pain), còn 'end up' + V-ing không cần 'with'."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức trích dẫn / phân tích đa yếu tố",
+          "pattern": "although|while|because|which",
+          "promptVi": "Dùng 'cite' hoặc 'investigate' để chỉ ra ngoài màn hình điện tử, chế độ ăn uống là một yếu tố quan trọng khác ảnh hưởng sức khỏe.",
+          "formula": "Medical reports cite + diet + as another key factor..., although + screen...",
+          "mustInclude": ["cite", "factor"],
+          "minWords": 16,
+          "model": "Health experts frequently cite poor diet as another crucial factor behind obesity, although widespread screen habits play a major role.",
+          "tips": "'cite A as B' là cấu trúc học thuật rất gọn khi viết thân bài phản biện Task 2."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & đánh giá mức độ",
+          "register": "academic",
+          "hedging": ["to a large extent", "tend to", "arguably"],
+          "promptVi": "Viết câu Band 7.5 cân bằng hai mặt: ở mức độ lớn thiết bị giúp giải phóng lao động chân tay nặng nhọc, nhưng lại khiến thời gian rảnh trở nên thụ động hơn.",
+          "formula": "To a large extent, widespread + N + have reduced..., yet...",
+          "mustInclude": ["extent", "widespread"],
+          "minWords": 20,
+          "band5": "Computers and machines helped workers do less hard work, but now free time is unhealthy.",
+          "band75": "To a large extent, widespread automation has spared workers exhausting physical labour, yet passive screen entertainment tends to erode active leisure habits worldwide.",
+          "nuanceNote": "Dùng 'spared workers exhausting physical labour' (giúp người lao động tránh được việc nặng) và 'erode active leisure habits' rất tinh tế."
+        }
+      ]
+    },
+    {
+      "id": "sl3",
+      "theme": "Giao tiếp hiện đại, chi phí & thói quen tiêu dùng công nghệ",
+      "posSlots": [
+        { "pos": "N", "word": "atmosphere / reasonable amount", "vi": "bầu không khí / lượng hợp lý" },
+        { "pos": "V", "word": "persuade / permit", "vi": "thuyết phục / cho phép" },
+        { "pos": "Adj", "word": "money-conscious / efficient", "vi": "tiết kiệm chi tiêu / hiệu quả" },
+        { "pos": "Adv", "word": "worldwide / instantly", "vi": "khắp thế giới / ngay lập tức" },
+        { "pos": "Prep", "word": "across / within", "vi": "khắp / trong vòng" },
+        { "pos": "Conj", "word": "provided that / whereas", "vi": "miễn là / trong khi" }
+      ],
+      "seedWords": ["persuade", "permit", "reasonable amount", "atmosphere", "transfer"],
+      "colloc": "spend a reasonable amount of time",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu đơn nêu lợi ích của công nghệ giao tiếp hiện đại: cho phép người dùng truyền tải thông tin hoặc giữ liên lạc toàn cầu.",
+          "formula": "Modern messaging apps + permit + users + to V / transfer...",
+          "mustInclude": ["permit", "transfer"],
+          "minWords": 10,
+          "model": "Cloud messaging platforms permit remote teams to transfer large files instantly across continents.",
+          "tips": "'permit somebody to do something' là cách diễn đạt trang trọng hơn 'let somebody do'."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức khuyên nhủ / giới hạn hợp lý",
+          "pattern": "provided that|if|while|whereas",
+          "promptVi": "Dùng 'persuade' và 'a reasonable amount of' để nêu giải pháp: cha mẹ nên thuyết phục con chỉ dùng màn hình một lượng thời gian hợp lý mỗi ngày.",
+          "formula": "Parents should persuade + O + to limit..., leaving a reasonable amount of time for...",
+          "mustInclude": ["persuade", "reasonable amount"],
+          "minWords": 16,
+          "model": "Schools and parents should persuade teenagers to spend only a reasonable amount of time on screens so that social skills thrive.",
+          "tips": "Cụm 'spend a reasonable amount of time on...' dùng được cho cả Task 2 lẫn Speaking Part 3."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, cảm xúc & giao tiếp thật",
+          "register": "academic",
+          "hedging": ["often", "can", "rarely"],
+          "promptVi": "Viết câu Band 7.5 so sánh nhắn tin nhanh với không khí ấm áp của cuộc gặp mặt trực tiếp giữa bạn bè.",
+          "formula": "While instant messaging..., digital text can rarely replicate the warm atmosphere of...",
+          "mustInclude": ["atmosphere", "worldwide"],
+          "minWords": 20,
+          "band5": "Texting is fast around the world, but meeting friends in a cafe feels warmer.",
+          "band75": "While instant messaging bridges vast distances worldwide in seconds, typed notifications can rarely replicate the lively atmosphere and genuine empathy of meeting friends in person.",
+          "nuanceNote": "Đối chiếu 'typed notifications' với 'lively atmosphere and genuine empathy' thể hiện chiều sâu cảm xúc rõ rệt."
+        }
+      ]
+    }
+  ],
+  "freeWriting": {
+    "title": "Viết tự do · Cân bằng giữa tiện ích công nghệ và sức khỏe",
+    "prompt": "Write a cohesive paragraph (90–140 words) explaining how people can enjoy modern electronic devices without sacrificing physical health or real-life social connections. Include at least 5 Unit 4 words naturally.",
+    "minWords": 90,
+    "vocabGoal": { "min": 5, "max": 8 },
+    "recommendedWords": ["device", "widespread", "ensure", "reasonable amount", "end up with", "factor", "atmosphere", "persuade"],
+    "peelGuide": {
+      "claim": "Câu chủ đề (Point): Công nghệ hiện đại không tự thân gây hại; vấn đề nằm ở cách con người thiết lập giới hạn sử dụng.",
+      "reason": "Giải thích (Explain): Vì sao việc dùng thiết bị thiếu kiểm soát lại dẫn tới suy giảm vận động và xa cách xã hội?",
+      "evidence": "Ví dụ thực tế (Example): Chỉ dành lượng thời gian màn hình hợp lý, cài nhắc nhở vận động, hẹn gặp bạn bè tại không gian thật.",
+      "impact": "Kết nối & Sắc thái (Link/Emotion): Chốt lại khi công nghệ đóng vai trò công cụ hỗ trợ, sức khỏe và tình cảm con người đều được bảo vệ."
+    },
+    "modelB7": "Widespread ownership of smart devices has transformed daily productivity, yet staying healthy requires deliberate boundaries. When people spend entire evenings scrolling alone, they easily end up with strained eyesight, stiff shoulders, and fewer face-to-face conversations. Still, screen habits are only one factor influencing well-being. Employers and families can persuade individuals to limit leisure screen use to a reasonable amount each day and take brief movement breaks every hour. Setting phones aside during dinner also ensures a warmer, more attentive atmosphere at the table. Ultimately, technology serves humanity best when it supports efficiency without replacing physical activity or genuine human presence.",
+    "band5Vs7": [
+      {
+        "b5": "Many people have smartphones now, and if they look at screens too long, they get sick eyes and no friends.",
+        "b7": "When people spend entire evenings scrolling alone, they easily end up with strained eyesight, stiff shoulders, and fewer face-to-face conversations.",
+        "why": "Thay 'get sick eyes' bằng collocation tự nhiên 'end up with strained eyesight' và liệt kê song song 3 hệ quả gọn ghẽ."
+      },
+      {
+        "b5": "Parents should tell children not to use phones too much and eat dinner happily together.",
+        "b7": "Setting phones aside during dinner ensures a warmer, more attentive atmosphere at the table.",
+        "why": "Dùng chủ ngữ V-ing ('Setting phones aside...') + động từ 'ensures' + danh từ 'atmosphere' nâng mạch văn lên Band 7.5."
+      },
+      {
+        "b5": "Technology is good if we do not use it all the time.",
+        "b7": "Ultimately, technology serves humanity best when it supports efficiency without replacing physical activity or genuine human presence.",
+        "why": "Câu kết học thuật giàu sắc thái, đồng thời kiểm tra chính tả chuẩn 'efficiency' (2 chữ f)."
+      }
+    ]
+  },
+  "primaryUpgrade": {
+    "task": "task2",
+    "title": "Nâng cấp Bài mẫu Task 2 Unit 4 lên chuẩn Band 7.5",
+    "band7Model": {
+      "wordCount": 252,
+      "paragraphs": [
+        {
+          "role": "Introduction (Mở bài trực diện mức độ đồng ý)",
+          "text": "Over the past few decades, electronic devices such as computers, smartphones, and televisions have become widespread across homes and workplaces worldwide. While I acknowledge that these inventions save people from exhausting physical labour, I largely agree that excessive screen habits have reduced daily movement and harmed public health.",
+          "highlights": [
+            {
+              "phrase": "become widespread across homes and workplaces worldwide",
+              "note": "GRA & LR Unit 4: Ghép Present perfect ('have become') với hai từ vựng trọng tâm 'widespread' và 'worldwide'."
+            },
+            {
+              "phrase": "I largely agree that",
+              "note": "TR 7.5: Trả lời sắc nét mức độ đồng ý ngay câu cuối Mở bài."
+            }
+          ]
+        },
+        {
+          "role": "Body 1 (Khía cạnh công việc — Phản biện có kiểm soát)",
+          "text": "On the positive side, modern machinery and digital equipment have eliminated much dangerous manual work. Automated factory tools and household appliances—which consist of motors and smart sensors—spare workers repetitive physical strain and free up hours for rest or creative tasks. Furthermore, medical equipment and health-tracking apps permit doctors and patients to investigate symptoms early, contributing to longer life expectancy in many countries.",
+          "highlights": [
+            {
+              "phrase": "digital equipment",
+              "note": "GRA Unit 4: Dùng chuẩn danh từ không đếm được 'equipment' (không thêm -s)."
+            },
+            {
+              "phrase": "permit doctors and patients to investigate symptoms early",
+              "note": "LR Unit 4: Kết hợp mượt 'permit + O + to V' và 'investigate' (không thêm 'into')."
+            }
+          ]
+        },
+        {
+          "role": "Body 2 (Thời gian rảnh & Sức khỏe — Luận điểm chính PEEL)",
+          "text": "Nevertheless, the negative impact on everyday fitness is far more concerning, particularly during leisure hours. Instead of walking outdoors, cycling, or playing team sports, many adults and teenagers spend a substantial proportion of their free time sitting passively in front of glowing screens. Medical researchers frequently cite prolonged inactivity as a primary driver of weight gain, stiff necks, back problems, and poor sleep quality. Even when individuals recognise these clear health risks, persuasive algorithms make it difficult to switch off, so heavy users often end up with chronic posture issues and declining cardiovascular fitness.",
+          "highlights": [
+            {
+              "phrase": "frequently cite prolonged inactivity",
+              "note": "LR Unit 4: Dùng động từ 'cite' đúng ngữ cảnh học thuật (SB tr.37)."
+            },
+            {
+              "phrase": "end up with chronic posture issues",
+              "note": "LR Unit 4: Phrasal verb 'end up with' diễn tả hệ quả sức khỏe tự nhiên."
+            }
+          ]
+        },
+        {
+          "role": "Conclusion (Nhấn mạnh các yếu tố khác & Chốt quan điểm)",
+          "text": "To a certain extent, other factors such as processed diets also influence health outcomes. Overall, however, because widespread electronic entertainment consistently discourages active routines, I firmly believe its net effect on physical activity and health has been largely detrimental unless people maintain a reasonable amount of screen discipline.",
+          "highlights": [
+            {
+              "phrase": "To a certain extent, other factors",
+              "note": "TR & LR 7.5: Tích hợp khéo yếu tố phản biện phụ (chế độ ăn) trước khi chốt lập trường nhất quán."
+            },
+            {
+              "phrase": "a reasonable amount of screen discipline",
+              "note": "LR Unit 4: Biến hóa cụm 'reasonable amount' vào kết bài tự nhiên."
+            }
+          ]
+        }
+      ]
+    },
+    "upgrades": [
+      {
+        "b5": "Computers and TVs are everywhere now. I agree they make people lazy and sick.",
+        "b7": "While I acknowledge that these inventions save people from exhausting physical labour, I largely agree that excessive screen habits have reduced daily movement and harmed public health.",
+        "criterion": "TR"
+      },
+      {
+        "b5": "New equipments in hospitals and offices help people work easily without heavy things.",
+        "b7": "Modern machinery and digital equipment have eliminated much dangerous manual work, while medical equipment permits doctors to investigate symptoms early.",
+        "criterion": "LR"
+      },
+      {
+        "b5": "People sit on chairs and watch smartphones for many hours, so they get fat and back pain.",
+        "b7": "Many adults spend their free time sitting passively in front of screens, and heavy users often end up with chronic posture issues and declining cardiovascular fitness.",
+        "criterion": "GRA"
+      },
+      {
+        "b5": "Also, bad food is another reason. In conclusion, electronic things are bad for health.",
+        "b7": "To a certain extent, other factors such as processed diets also influence health outcomes. Overall, however, I firmly believe its net effect on physical activity has been largely detrimental.",
+        "criterion": "CC"
+      }
+    ]
+  },
+  "writingCompanion": {
+    "task": "task1",
+    "subType": "table",
+    "title": "Writing Task 1 (Song hành Unit 4) · Tỷ lệ phổ cập 4 thiết bị gia đình (1995–2025)",
+    "minWords": 150,
+    "timeMins": 20,
+    "prompt": "The table below shows the global percentage of households owning four different electronic technologies between 1995 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "visual": {
+      "table": {
+        "headers": ["Technology", "1995", "2005", "2015", "2025"],
+        "rows": [
+          ["Desktop computers", "18%", "44%", "49%", "31%"],
+          ["High-speed broadband", "2%", "27%", "58%", "79%"],
+          ["Smartphones", "0%", "8%", "62%", "88%"],
+          ["Smart home appliances", "0%", "3%", "14%", "46%"]
+        ]
+      }
+    },
+    "analysis": [
+      {
+        "label": "1. Xác định xu hướng đổi ngôi theo thời gian (1995–2025)",
+        "detail": "3 công nghệ (Broadband, Smartphones, Smart home appliances) tăng liên tục suốt 30 năm, trong đó Smartphones bứt phá ngoạn mục nhất (0% → 88%). Riêng Desktop computers tăng đến 2015 (49%) rồi sụt giảm xuống 31% vào năm 2025 khi thiết bị di động thay thế máy bàn."
+      },
+      {
+        "label": "2. Overview 2 ý sắc nét (TA 7.0+)",
+        "detail": "Ý 1: Tỷ lệ sở hữu internet tốc độ cao, smartphone và thiết bị nhà thông minh đều tăng mạnh qua 4 mốc năm, với smartphone đạt mức phổ cập cao nhất năm 2025. Ý 2: Trái lại, máy tính để bàn là công nghệ duy nhất đảo chiều giảm sau năm 2015."
+      },
+      {
+        "label": "3. Chia nhóm Body thông minh",
+        "detail": "Body 1: Tập trung vào 2 công nghệ phổ biến nhất 2025 (Smartphones & High-speed broadband — từ gần 0% năm 1995 bứt tốc sau 2005). Body 2: So sánh xu hướng tăng-giảm của Desktop computers với sự trỗi dậy muộn nhưng nhanh của Smart home appliances."
+      }
+    ],
+    "outlineExercises": [
+      {
+        "id": "u04-w1-1",
+        "type": "mcq",
+        "q": "Câu Overview nào khái quát chính xác nhất cả 4 dòng dữ liệu trong giai đoạn 1995–2025?",
+        "opts": [
+          "Overall, household ownership of broadband, smartphones, and smart appliances rose substantially over the thirty-year span, whereas desktop computer ownership peaked in 2015 before declining.",
+          "Overall, smartphones increased from 0% to 88%, broadband went from 2% to 79%, and smart appliances reached 46%.",
+          "Overall, people stopped buying desktop computers because smartphones became cheaper and lighter.",
+          "Overall, all four electronic equipments increased steadily from 1995 to 2025."
+        ],
+        "a": 0,
+        "explanation": "Overview chuẩn chỉ ra được điểm khác biệt lớn nhất của Desktop computers (tạo đỉnh 2015 rồi giảm) so với 3 công nghệ tăng liên tục, không nhồi số và không viết sai 'equipments'."
+      },
+      {
+        "id": "u04-w1-2",
+        "type": "mcq",
+        "q": "Khi mô tả cột 1995 (Desktop 18%, Broadband 2%, Smartphones 0%, Smart appliances 0%), cách diễn đạt nào đạt Band 7.5?",
+        "opts": [
+          "In 1995, desktop computers led household adoption at 18 percent, while high-speed broadband stood at just 2 percent and neither smartphones nor smart home appliances had entered mainstream use.",
+          "In 1995, desktops were 18%, broadband was 2%, smartphones were 0%, and smart appliances were 0%.",
+          "In 1995, desktop computers were the most famous device worldwide with 18 percentage.",
+          "Smartphones started at zero percent in 1995 and was risen to 88% in 2025."
+        ],
+        "a": 0,
+        "explanation": "Gộp khéo hai mốc 0% bằng cấu trúc 'neither ... nor ... had entered mainstream use' giúp tránh lặp '0%' máy móc và khoe được ngữ pháp Past perfect chuẩn."
+      },
+      {
+        "id": "u04-w1-3",
+        "type": "mcq",
+        "q": "Câu nào sau đây dùng đúng từ vựng Unit 4 và báo cáo chính xác bước nhảy của Smart home appliances (2015–2025)?",
+        "opts": [
+          "Although smart home appliances remained relatively niche until 2015 at 14 percent, their widespread adoption more than tripled over the final decade to reach 46 percent in 2025.",
+          "Smart home appliances increased by 46 percent between 2015 and 2025.",
+          "Smart home appliances had a reasonable amount of 46 percent in 2025.",
+          "Between 2015 and 2025, desktop computers fell down to 31 percent while smart appliances rose up."
+        ],
+        "a": 0,
+        "explanation": "Tính toán chính xác mức tăng gấp hơn 3 lần (14% → 46%), không nhầm 'reached 46%' thành 'increased by 46%' và không viết thừa 'fell down / rose up'."
+      }
+    ],
+    "modelAnswer": {
+      "wordCount": 202,
+      "paragraphs": [
+        {
+          "role": "Introduction",
+          "text": "The table compares the global proportion of households adopting four electronic technologies—desktop computers, high-speed broadband, smartphones, and smart home appliances—at ten-year intervals between 1995 and 2025.",
+          "highlights": [
+            {
+              "phrase": "at ten-year intervals between 1995 and 2025",
+              "note": "LR 7.5: Diễn đạt chính xác 4 mốc 1995, 2005, 2015, 2025 bằng cụm từ học thuật gọn."
+            }
+          ]
+        },
+        {
+          "role": "Overview",
+          "text": "Overall, ownership of broadband internet, smartphones, and smart appliances expanded dramatically throughout the thirty-year period, with smartphones becoming by far the most widespread device by 2025. By contrast, desktop computers were the only technology to peak mid-period and subsequently decline.",
+          "highlights": [
+            {
+              "phrase": "the only technology to peak mid-period",
+              "note": "TA 7.5: Tóm gọn chính xác quỹ đạo đảo chiều của máy tính để bàn."
+            }
+          ]
+        },
+        {
+          "role": "Body 1 (Smartphones & High-speed broadband)",
+          "text": "In 1995, neither smartphones nor smart home appliances existed in mainstream households (0 percent), and broadband stood at barely 2 percent. However, after rising modestly to 8 percent in 2005, smartphone adoption surged to 62 percent in 2015 and reached 88 percent in 2025. High-speed broadband followed a similarly steep upward trajectory, climbing from 27 percent in 2005 to 58 percent in 2015 before hitting 79 percent at the end of the period.",
+          "highlights": [
+            {
+              "phrase": "followed a similarly steep upward trajectory",
+              "note": "LR 7.5: Cụm từ miêu tả xu hướng tăng mạnh mượt mà, tránh lặp lại 'increased sharply'."
+            }
+          ]
+        },
+        {
+          "role": "Body 2 (Desktop computers vs. Smart home appliances)",
+          "text": "Conversely, desktop computers held the clear lead in 1995 at 18 percent and more than doubled to 44 percent by 2005. After peaking slightly higher at 49 percent in 2015, their share dropped noticeably to 31 percent in 2025. Meanwhile, smart home appliances grew slowly at first, reaching 14 percent in 2015, before more than tripling over the final decade to 46 percent.",
+          "highlights": [
+            {
+              "phrase": "more than tripling over the final decade",
+              "note": "TA & GRA 7.5: Cụm phân từ hiện tại quy đổi chính xác tỷ lệ 14% → 46%."
+            }
+          ]
+        }
+      ]
+    },
+    "checklist": [
+      "Có Overview nêu rõ 3 nhóm tăng liên tục vs. Desktop computers đạt đỉnh năm 2015 rồi giảm.",
+      "Nhóm số liệu theo cặp hợp lý thay vì mô tả từng dòng rời rạc.",
+      "Chú ý viết đúng 'smartphones', 'equipment' (không thêm -s), và không nhầm 'rose to' với 'rose by'.",
+      "Sử dụng đa dạng cấu trúc nối thời gian và tương phản (By contrast, Conversely, before + V-ing)."
+    ]
+  }
+}

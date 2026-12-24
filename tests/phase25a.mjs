@@ -84,7 +84,7 @@ test('25A.6 Phiên bản ≥ v1.75.0 · SW precache study-src.js', () => {
   const [ma, mi] = APP_VERSION.split('.').map(Number);
   ok(ma > 1 || (ma === 1 && mi >= 75), `APP_VERSION ${APP_VERSION} phải ≥ 1.75.0`);
   const sw = read('sw.js');
-  ok(/const VERSION = 'ielts-v1\d\d'/.test(sw), 'SW có VERSION');
+  ok(/const VERSION = 'ielts-v[1-9]\d{2,}'/.test(sw), 'SW có VERSION');
   ok(sw.includes("'./js/study-src.js'"), 'SW precache study-src.js');
 });
 

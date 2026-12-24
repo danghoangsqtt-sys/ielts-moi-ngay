@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "unitId": "u05",
+  "title": "Unit 5 · Nâng cấp Band 7.0+ (Animal world)",
+  "wbSpotlights": [
+    {
+      "id": "u05-wb1",
+      "title": "Nhận diện từ loại qua hậu tố — Word endings (SB tr.45 & WB tr.28)",
+      "items": [
+        {
+          "phrase": "-ion / -ist / -er (Danh từ & Người nghiên cứu)",
+          "pos": "Noun endings",
+          "vi": "Đuôi '-ion' chỉ khái niệm/quá trình (extinction, migration); '-ist' & '-er' chỉ chuyên gia/tác nhân (biologist, oceanographer)",
+          "ex": "A marine biologist warned that unchecked coastal construction could push local turtles toward extinction."
+        },
+        {
+          "phrase": "-ate (Động từ học thuật)",
+          "pos": "Verb ending",
+          "vi": "Nhiều động từ học thuật kết thúc bằng '-ate' (estimate, indicate, illustrate, migrate)",
+          "ex": "Satellite tags allow researchers to estimate how far seabirds migrate each autumn."
+        },
+        {
+          "phrase": "-ive / -ous / -al (Tính từ mô tả)",
+          "pos": "Adjective endings",
+          "vi": "Hậu tố tính từ kinh điển: '-ive' (extensive, distinctive), '-ous' (previous, poisonous, continuous), '-al' (international, ecological)",
+          "ex": "Extensive archival records reveal distinctive seasonal patterns across international waters."
+        },
+        {
+          "phrase": "-ly (Trạng từ bổ nghĩa động từ/tính từ)",
+          "pos": "Adverb ending",
+          "vi": "Phân biệt '-ly' (trạng từ: routinely, accidentally, finally) để tránh lỗi dùng nhầm tính từ trong Task 1/2",
+          "ex": "Field scientists routinely compare new tail-fluke photographs against historical records."
+        }
+      ]
+    },
+    {
+      "id": "u05-wb2",
+      "title": "Từ ngắn dễ sai chính tả & Lượng từ [C] / [U] (SB tr.49 & WB tr.30)",
+      "items": [
+        {
+          "phrase": "a large number of species / colonies [C]",
+          "pos": "number / many / few / fewer + Plural [C]",
+          "vi": "Danh từ đếm được số nhiều luôn đi với 'number', 'many', 'few', 'fewer' (không dùng 'amount' hay 'less')",
+          "ex": "Fewer migratory birds returned to the wetland after a large number of nesting trees were cleared."
+        },
+        {
+          "phrase": "a large amount of research / wildlife [U]",
+          "pos": "amount / much / little / less + Singular [U]",
+          "vi": "Danh từ không đếm được (wildlife, research, information, soil, poison) đi với 'amount', 'much', 'little', 'less' và không có '-s'",
+          "ex": "Considerable research indicates that less chemical pesticide in soil helps protect local wildlife."
+        },
+        {
+          "phrase": "their vs. there · than vs. then",
+          "pos": "Homophones & Connectors",
+          "vi": "'their' (của họ/chúng) ≠ 'there' (ở đó); 'than' (so sánh hơn) ≠ 'then' (sau đó, kế tiếp)",
+          "ex": "The herd left their winter valley, and then crossed steeper mountains than they had faced earlier."
+        },
+        {
+          "phrase": "to vs. too · they vs. the",
+          "pos": "Small-word accuracy",
+          "vi": "'to' (giới từ/động từ nguyên mẫu) ≠ 'too' (quá mức / cũng vậy); 'they' (đại từ chủ ngữ) ≠ 'the' (mạo từ)",
+          "ex": "When coastal lagoons grow too warm, young fish migrate to deeper currents where they find cooler water."
+        }
+      ]
+    }
+  ],
+  "sentenceLab": [
+    {
+      "id": "sl1",
+      "theme": "Mất môi trường sống, thuốc trừ sâu & nguồn thức ăn tự nhiên",
+      "posSlots": [
+        { "pos": "N", "word": "habitat / pesticide", "vi": "môi trường sống / thuốc trừ sâu" },
+        { "pos": "V", "word": "threaten / get rid of", "vi": "đe dọa / loại bỏ" },
+        { "pos": "Adj", "word": "harmless / agricultural", "vi": "vô hại / thuộc nông nghiệp" },
+        { "pos": "Adv", "word": "severely / inadvertently", "vi": "nghiêm trọng / vô tình" },
+        { "pos": "Prep", "word": "across / for", "vi": "khắp / đối với" },
+        { "pos": "Conj", "word": "even though / because", "vi": "mặc dù / bởi vì" }
+      ],
+      "seedWords": ["habitat", "pesticide", "species", "source of food", "harmless", "get rid of"],
+      "colloc": "primary source of food",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết một câu đơn giải thích việc phun thuốc trừ sâu trên đất nông nghiệp làm giảm nguồn thức ăn chính của nhiều loài chim và ong.",
+          "formula": "S + V + O (source of food / habitat / species)",
+          "mustInclude": ["pesticide", "source of food"],
+          "minWords": 11,
+          "model": "Heavy pesticide spraying on farmland destroys the primary source of food for wild bees.",
+          "tips": "Chú ý 'farmland' và 'wildlife' là danh từ không đếm được; không viết 'wildlifes' hoặc 'a farmland'."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Mệnh đề quan hệ",
+          "pattern": "even though|although|whereas|which",
+          "promptVi": "Dùng 'even though' hoặc 'which' để nêu sự bất công sinh thái: mặc dù nhiều loài côn trùng hoàn toàn vô hại với cây trồng, hóa chất mạnh vẫn quét sạch môi trường sống của chúng.",
+          "formula": "Even though + Adj (harmless), S + V + habitat...",
+          "mustInclude": ["harmless", "habitat"],
+          "minWords": 16,
+          "model": "Even though most garden insects are completely harmless, intensive chemical use degrades their natural habitat and soil quality.",
+          "tips": "Tính từ 'harmless' đi với giới từ 'to' (harmless to crops/humans); đặt mệnh đề 'Even though...' lên đầu câu để tăng điểm GRA."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["often", "can", "inadvertently"],
+          "promptVi": "Viết câu học thuật Band 7.5 phân tích hệ quả dây chuyền: nỗ lực loại bỏ sâu hại trên đất nông nghiệp thường vô tình đẩy các loài thụ phấn có ích tới bờ vực tuyệt chủng.",
+          "formula": "Efforts to get rid of..., can inadvertently push..., threatening...",
+          "mustInclude": ["get rid of", "species", "near-extinction"],
+          "minWords": 20,
+          "band5": "Farmers use poison to get rid of bad insects, and this kills bees and makes some species die out.",
+          "band75": "Aggressive efforts to get rid of crop pests on agricultural land can inadvertently wipe out harmless insect species, eroding delicate food webs and pushing pollinators closer to near-extinction.",
+          "nuanceNote": "Thay 'bad insects' bằng 'crop pests', thêm trạng từ hedging 'inadvertently' (vô tình) và cụm phân từ 'eroding... and pushing...' tạo lập luận Band 7.5 giàu tính sinh thái."
+        }
+      ]
+    },
+    {
+      "id": "sl2",
+      "theme": "Hành trình di cư khắc nghiệt & thích nghi sinh thái",
+      "posSlots": [
+        { "pos": "N", "word": "pattern / hemisphere", "vi": "quy luật / bán cầu" },
+        { "pos": "V", "word": "migrate / observe", "vi": "di cư / quan sát" },
+        { "pos": "Adj", "word": "risky / hostile", "vi": "mạo hiểm / khắc nghiệt" },
+        { "pos": "Adv", "word": "seasonally / remarkably", "vi": "theo mùa / đáng kinh ngạc" },
+        { "pos": "Prep", "word": "across / between", "vi": "xuyên qua / giữa" },
+        { "pos": "Conj", "word": "while / in order to", "vi": "trong khi / để mà" }
+      ],
+      "seedWords": ["migrate", "hostile environment", "risky", "pattern", "hemisphere", "observe"],
+      "colloc": "survive in a hostile environment",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu đơn mô tả nhiều loài chim biển di cư theo mùa qua hai bán cầu bất chấp điều kiện thời tiết khắc nghiệt.",
+          "formula": "S + migrate + Prep + hemisphere + in search of...",
+          "mustInclude": ["migrate", "hemisphere"],
+          "minWords": 11,
+          "model": "Several seabird species migrate from the Northern Hemisphere to warmer coastal waters each autumn.",
+          "tips": "Nhớ viết hoa 'Northern Hemisphere' / 'Southern Hemisphere' và dùng đúng cặp giới từ 'from ... to ...'."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Mệnh đề quan hệ",
+          "pattern": "while|whereas|although|which",
+          "promptVi": "Dùng 'while' hoặc 'which' để đối chiếu: các nhà sinh học quan sát được sự thay đổi quy luật di cư, dù việc nghiên cứu trong môi trường khắc nghiệt rất rủi ro.",
+          "formula": "While biologists observe..., studying + hostile environment + remains risky",
+          "mustInclude": ["observe", "hostile environment", "risky"],
+          "minWords": 16,
+          "model": "While biologists carefully observe shifting migration patterns by satellite, conducting fieldwork in a hostile environment remains logistically risky.",
+          "tips": "Danh động từ 'conducting fieldwork' làm chủ ngữ giúp câu gọn và học thuật hơn 'when people do work'."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["appear to", "increasingly", "likely"],
+          "promptVi": "Viết câu Band 7.5 diễn tả sự ngưỡng mộ trước bản năng sinh tồn nhưng vẫn giữ sắc thái thận trọng (hedging) khi nói về biến đổi khí hậu làm dịch chuyển tuyến đường di cư.",
+          "formula": "Although..., migratory species appear to shift..., underscoring...",
+          "mustInclude": ["shift", "pattern", "ecology"],
+          "minWords": 20,
+          "band5": "Whales and birds travel in a very risky place, and warm weather makes their pattern change.",
+          "band75": "Although seasonal journeys across open oceans appear remarkably risky, warming waters are forcing marine species to shift ancient migration patterns, underscoring how fragile global ecology truly is.",
+          "nuanceNote": "Dùng 'appear remarkably risky' (hedging + sắc thái thán phục) và cụm 'underscoring how fragile global ecology truly is' để nâng chiều sâu cảm xúc và học thuật."
+        }
+      ]
+    },
+    {
+      "id": "sl3",
+      "theme": "Báo cáo dữ liệu sinh thái chính xác ([C]/[U] & Giới từ thời gian)",
+      "posSlots": [
+        { "pos": "N", "word": "colony / ecology", "vi": "đàn ong / sinh thái" },
+        { "pos": "V", "word": "estimate / indicate", "vi": "ước tính / chỉ ra" },
+        { "pos": "Adj", "word": "steady / noticeable", "vi": "ổn định / đáng chú ý" },
+        { "pos": "Adv", "word": "substantially / steadily", "vi": "đáng kể / đều đặn" },
+        { "pos": "Prep", "word": "between / over", "vi": "giữa / trong suốt" },
+        { "pos": "Conj", "word": "whereas / despite", "vi": "trong khi / mặc dù" }
+      ],
+      "seedWords": ["colony", "estimate", "underestimate", "indicate", "wildlife", "extend"],
+      "colloc": "clearly indicate that",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu đơn Task 1 đúng lượng từ [C] và giới từ 'between ... and ...' để báo cáo số đàn ong giảm mạnh từ 1980 đến 2010.",
+          "formula": "The number of + Plural [C] + V + between Year1 and Year2",
+          "mustInclude": ["colony", "between"],
+          "minWords": 11,
+          "model": "The number of honeybee colonies dropped sharply between 1980 and 2010.",
+          "tips": "'colonies' đếm được nên bắt buộc dùng 'The number of' (KHÔNG 'The amount of'), và cặp giới từ chuẩn là 'between ... and ...'."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Mệnh đề quan hệ",
+          "pattern": "whereas|although|even though|which",
+          "promptVi": "Dùng 'indicate that' và 'whereas' để đối chiếu hai số liệu: khảo sát ước tính đàn ong giảm mạnh, trong khi sản lượng mật lại dao động khác nhịp.",
+          "formula": "Figures indicate that + number of [C]..., whereas + amount of [U]...",
+          "mustInclude": ["indicate", "estimate"],
+          "minWords": 16,
+          "model": "Official figures indicate that the number of managed hives fell steadily, whereas researchers estimate that honey output fluctuated during the same decade.",
+          "tips": "Nhớ cấu trúc 'indicate that + clause' (không có 'about') và chia động từ số ít cho danh từ không đếm được 'output'."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["may underestimate", "tend to", "largely"],
+          "promptVi": "Viết câu Band 7.5 dùng 'underestimate' và phân biệt chuẩn [C]/[U] để nhận xét rằng số liệu thống kê chính thức có thể đánh giá thấp mức độ suy giảm động vật hoang dã.",
+          "formula": "Official counts may underestimate..., as + S + tend to...",
+          "mustInclude": ["underestimate", "wildlife"],
+          "minWords": 20,
+          "band5": "Many researches show that we underestimate how many wildlifes died in the last 30 years.",
+          "band75": "Because remote grasslands are difficult to monitor, official surveys may seriously underestimate the true loss of native wildlife over the past three decades.",
+          "nuanceNote": "Loại bỏ lỗi sai kép ('many researches' & 'wildlifes') và dùng hedging 'may seriously underestimate' + 'over the past three decades' đạt chuẩn Task 1/2 Band 7.5."
+        }
+      ]
+    }
+  ],
+  "freeWriting": {
+    "title": "Viết tự do · Bảo vệ động vật hoang dã & hệ sinh thái địa phương",
+    "prompt": "Write a cohesive paragraph (90–140 words) explaining why protecting local wildlife habitats matters even for ordinary urban and rural communities. Incorporate at least 5 Unit 5 words accurately.",
+    "minWords": 90,
+    "vocabGoal": { "min": 5, "max": 8 },
+    "recommendedWords": ["habitat", "wildlife", "species", "pesticide", "ecology", "source of food", "near-extinction", "farmland"],
+    "peelGuide": {
+      "claim": "Câu chủ đề (Point): Nêu rõ bảo tồn môi trường sống hoang dã không chỉ cứu động vật mà còn bảo vệ trực tiếp đời sống con người.",
+      "reason": "Giải thích (Explain): Chỉ ra mối liên kết sinh thái (ong thụ phấn cây trồng, đất khỏe không hóa chất).",
+      "evidence": "Ví dụ thực tế (Example): Khi giảm thuốc trừ sâu quanh vùng đất nông nghiệp, đàn ong và chim bản địa quay trở lại giữ cân bằng sâu bệnh.",
+      "impact": "Kết nối & Sắc thái (Link/Emotion): Nhấn mạnh sự gắn kết yên bình khi con người sống hài hòa cùng thiên nhiên."
+    },
+    "modelB7": "Safeguarding local wildlife is far more than an act of kindness toward rare animals; it protects the delicate ecology that human communities rely on every day. When expanding farmland and heavy pesticide use destroy natural habitats, pollinators such as wild bees lose their primary source of food and quickly decline. Without these seemingly small species, fruit orchards and vegetable crops would suffer severe losses. Conversely, creating pesticide-free grassland corridors beside farms allows harmless insects and native birds to thrive, naturally keeping crop pests in check. Even modest conservation efforts can pull vulnerable populations back from near-extinction, reminding us that healthy soil, thriving wildlife, and human well-being are deeply intertwined.",
+    "band5Vs7": [
+      {
+        "b5": "Protecting wildlifes is good because animals need trees and clean lands to live.",
+        "b7": "Safeguarding local wildlife protects the delicate ecology that human communities rely on every day.",
+        "why": "Sửa lỗi 'wildlifes' [U], nâng 'good' thành 'safeguarding' và 'delicate ecology' học thuật hơn."
+      },
+      {
+        "b5": "Too many pesticides kill bees, so farmers get less fruits on their farmlands.",
+        "b7": "Heavy pesticide use destroys natural habitats, causing pollinators such as wild bees to lose their primary source of food.",
+        "why": "Dùng đúng lượng từ cho danh từ [U] (heavy pesticide use, farmlands -> farmland) và giải thích rõ cơ chế 'primary source of food'."
+      },
+      {
+        "b5": "If we save animals from dying out, nature becomes better for everyone.",
+        "b7": "Even modest conservation efforts can pull vulnerable populations back from near-extinction, reminding us that nature and human well-being are deeply intertwined.",
+        "why": "Sử dụng cụm 'pull ... back from near-extinction' của Unit 5 và câu kết giàu cảm xúc nhân văn."
+      }
+    ]
+  },
+  "primaryUpgrade": {
+    "task": "task1",
+    "title": "Nâng cấp Bài mẫu Task 1 Unit 5 lên chuẩn Band 7.5",
+    "band7Model": {
+      "wordCount": 186,
+      "paragraphs": [
+        {
+          "role": "Introduction (Paraphrase chính xác [C]/[U])",
+          "text": "The two charts illustrate changes in the number of commercial honeybee colonies and the total amount of honey produced across the United States between 1970 and 2010.",
+          "highlights": [
+            {
+              "phrase": "the number of commercial honeybee colonies and the total amount of honey",
+              "note": "GRA & LR 7.5: Phân biệt hoàn hảo 'number of' [C] và 'amount of' [U] đúng trọng tâm Unit 5."
+            }
+          ]
+        },
+        {
+          "role": "Overview (Khái quát xu hướng & độ lệch nhịp)",
+          "text": "Overall, both indicators experienced substantial long-term declines over the forty-year period, more than halving by the final year. Notably, however, colony populations and honey output did not always move in the same direction from decade to decade.",
+          "highlights": [
+            {
+              "phrase": "more than halving by the final year",
+              "note": "TA 7.5: Nhận xét tỉ lệ tổng quan (4.0M -> 1.8M; 130k -> 70k đều giảm gần/hơn một nửa) cực đắt giá."
+            },
+            {
+              "phrase": "did not always move in the same direction",
+              "note": "CC 7.5: Nêu rõ sự lệch pha giữa hai biểu đồ mà không cần liệt kê số liệu sớm."
+            }
+          ]
+        },
+        {
+          "role": "Body 1 (Xu hướng số lượng đàn ong)",
+          "text": "Looking first at bee colonies, the US recorded 4.0 million hives in 1970 before the figure edged upward to a peak of 4.2 million in 1980. Thereafter, numbers contracted steadily, dropping by one million to 3.2 million in 1990 and falling further to 2.6 million in 2000. By 2010, only 1.8 million colonies remained.",
+          "highlights": [
+            {
+              "phrase": "edged upward to a peak of",
+              "note": "LR 7.5: 'edged upward' diễn tả mức tăng nhẹ (4.0 -> 4.2) chính xác hơn 'went up'."
+            },
+            {
+              "phrase": "numbers contracted steadily, dropping by one million",
+              "note": "GRA 7.5: Kết hợp động từ 'contracted' + cụm phân từ 'dropping by' mượt mà."
+            }
+          ]
+        },
+        {
+          "role": "Body 2 (Sản lượng mật & So sánh nghịch chiều)",
+          "text": "In contrast, honey production opened at its highest level of 130,000 tonnes in 1970, yet declined to 110,000 tonnes in 1980 despite the larger number of hives. During the 1980s, this inverse pattern reversed: output rebounded to 120,000 tonnes in 1990 even as bee populations shrank. Over the remaining twenty years, production fell consistently to 100,000 tonnes in 2000 and hit a low of 70,000 tonnes in 2010.",
+          "highlights": [
+            {
+              "phrase": "despite the larger number of hives",
+              "note": "CC & TA 7.5: Đối chiếu chéo giữa sản lượng giảm và số đàn ong tăng ở năm 1980."
+            },
+            {
+              "phrase": "this inverse pattern reversed: output rebounded",
+              "note": "LR 7.5: Dùng từ vựng Unit 5 ('pattern') kết hợp 'inverse' và 'rebounded' đạt độ tự nhiên cao."
+            }
+          ]
+        }
+      ]
+    },
+    "upgrades": [
+      {
+        "b5": "The charts show honeybee colonies and honey in America from 1970 and 2010.",
+        "b7": "The two charts illustrate changes in the number of commercial honeybee colonies and the total amount of honey produced across the United States between 1970 and 2010.",
+        "criterion": "GRA"
+      },
+      {
+        "b5": "Overall, both went down a lot in 40 years, but 1980 and 1990 were different.",
+        "b7": "Overall, both indicators experienced substantial long-term declines over the forty-year period, more than halving by the final year, though they did not always move in the same direction.",
+        "criterion": "TA"
+      },
+      {
+        "b5": "In 1980, colonies went up a little to 4.2 million, then went down to 3.2, 2.6, and 1.8 million.",
+        "b7": "The figure edged upward to a peak of 4.2 million in 1980, after which numbers contracted steadily to 3.2 million in 1990, 2.6 million in 2000, and just 1.8 million by 2010.",
+        "criterion": "LR"
+      },
+      {
+        "b5": "Honey was 110,000 tonnes in 1980. In 1990, it went up to 120,000 tonnes although bees went down.",
+        "b7": "During the 1980s, this inverse pattern reversed: output rebounded to 120,000 tonnes in 1990 even as bee populations shrank.",
+        "criterion": "CC"
+      }
+    ]
+  },
+  "writingCompanion": {
+    "task": "task2",
+    "subType": "opinion",
+    "title": "Writing Task 2 (Song hành Unit 5) · Bảo tồn Động vật Hoang dã vs. Phát triển Kinh tế",
+    "minWords": 250,
+    "timeMins": 40,
+    "prompt": "Some people argue that governments should prioritise protecting endangered wildlife habitats even if this restricts local agricultural or economic development. To what extent do you agree or disagree?",
+    "visual": null,
+    "analysis": [
+      {
+        "label": "1. Dạng đề & Lập trường (TR 7.0+)",
+        "detail": "Đề 'To what extent do you agree or disagree?'. Có thể đồng ý phần lớn (strongly agree) rằng bảo tồn môi trường sống nguy cấp cần được ưu tiên hàng đầu, đồng thời thừa nhận chính phủ cần hỗ trợ nông dân chuyển đổi sinh kế bền vững để tránh thiệt hại kinh tế địa phương."
+      },
+      {
+        "label": "2. Khung lập luận PEEL 2 thân bài",
+        "detail": "Body 1 (Lý do sinh thái & tính không thể đảo ngược): Một khi mất habitat, nhiều species rơi vào near-extinction và làm sụp đổ hệ sinh thái (ong thụ phấn, đất màu mỡ) — gây thiệt hại kinh tế dài hạn lớn hơn. Body 2 (Giải pháp dung hòa phát triển địa phương): Thay vì mở rộng farmland bừa bãi hay lạm dụng pesticide, chính phủ có thể phát triển du lịch sinh thái và trợ cấp nông nghiệp sạch."
+      },
+      {
+        "label": "3. Bộ từ vựng & Ngữ pháp Unit 5 ăn điểm",
+        "detail": "Dùng chuẩn [C]/[U]: wildlife, habitat, endangered species, agricultural land, farmland, pesticide, ecology, near-extinction, source of food, underestimate."
+      }
+    ],
+    "outlineExercises": [
+      {
+        "id": "u05-w2-1",
+        "type": "mcq",
+        "q": "Câu Thesis Statement nào trả lời trực diện nhất dạng đề 'To what extent do you agree or disagree?' về bảo vệ môi trường sống hoang dã?",
+        "opts": [
+          "I strongly agree that safeguarding endangered habitats must take precedence over short-term land expansion, provided communities receive fair support to adopt sustainable livelihoods.",
+          "This essay will discuss both wildlife conservation and agricultural development in detail.",
+          "Endangered animals are very cute, so governments should ban all farming everywhere immediately.",
+          "Economic development and wildlife are both important topics in the modern world."
+        ],
+        "a": 0,
+        "explanation": "Nêu rõ mức độ đồng ý ('strongly agree... must take precedence') kèm điều kiện cân bằng thực tế ('provided communities receive fair support') giúp đạt TR 7.5+."
+      },
+      {
+        "id": "u05-w2-2",
+        "type": "mcq",
+        "q": "Câu nào dùng ĐÚNG danh từ không đếm được [U] và từ vựng Unit 5 để phản biện việc đánh đổi môi trường lấy đất canh tác?",
+        "opts": [
+          "Converting forests into farmland often underestimates how much wildlife and fertile soil a region loses permanently.",
+          "Converting forests into a farmland underestimates how many wildlifes and soils a region loses.",
+          "Governments should spend many researches on protecting animals' habits.",
+          "Using too much pesticides helps farmers grow more agricultural lands."
+        ],
+        "a": 0,
+        "explanation": "farmland, wildlife, soil đều là [U] (đi với 'much', không 'a' hay '-s'); phân biệt chuẩn 'habitat' ≠ 'habit'."
+      },
+      {
+        "id": "u05-w2-3",
+        "type": "mcq",
+        "q": "Luận điểm nào phù hợp nhất cho Body 2 để chứng minh bảo tồn thiên nhiên KHÔNG nhất thiết triệt tiêu kinh tế địa phương?",
+        "opts": [
+          "Well-managed wildlife reserves can generate steady eco-tourism revenue while reducing reliance on harmful pesticides.",
+          "Every rural resident should move to crowded industrial cities to find factory jobs.",
+          "Governments can easily clone extinct species in laboratories later if the economy grows.",
+          "Farmers never need clean water or insects to grow fruit and vegetables."
+        ],
+        "a": 0,
+        "explanation": "Đưa ra cơ chế dung hòa (eco-tourism + giảm phụ thuộc thuốc trừ sâu) giúp lập luận sâu sắc, thực tế và gắn chặt với chủ đề."
+      }
+    ],
+    "modelAnswer": {
+      "wordCount": 253,
+      "paragraphs": [
+        {
+          "role": "Introduction",
+          "text": "Tension between economic growth and nature conservation has intensified as expanding cities and farms encroach on remaining wild spaces. I largely agree that governments must prioritise protecting endangered wildlife habitats even when doing so limits short-term local expansion, provided rural residents are supported in transitioning toward sustainable livelihoods.",
+          "highlights": [
+            {
+              "phrase": "prioritise protecting endangered wildlife habitats",
+              "note": "TR & LR 7.5: Khẳng định mức độ đồng ý rõ ràng và paraphrase sát ngữ cảnh."
+            },
+            {
+              "phrase": "provided rural residents are supported",
+              "note": "GRA 7.5: Cấu trúc điều kiện nâng cao 'provided (that)...' thay cho 'if'."
+            }
+          ]
+        },
+        {
+          "role": "Body 1 (Ecological urgency & hidden economic cost)",
+          "text": "The strongest argument for prioritising conservation is that ecological damage is often irreversible. Once forests or coastal grasslands are cleared for agricultural land, native species lose their primary source of food and shelter, pushing fragile populations toward near-extinction. Policymakers frequently underestimate how severely such losses undermine local economies over time. Healthy wildlife and rich soil are not luxuries; wild bees pollinate fruit orchards, and natural predators help get rid of crop-eating insects without heavy pesticide spraying. Sacrificing intact ecosystems for brief financial gains therefore threatens long-term food security and rural stability.",
+          "highlights": [
+            {
+              "phrase": "pushing fragile populations toward near-extinction",
+              "note": "LR Unit 5: Vận dụng cụm 'near-extinction' tự nhiên trong mạch nhân–quả."
+            },
+            {
+              "phrase": "Policymakers frequently underestimate how severely",
+              "note": "LR Unit 5: Động từ 'underestimate' tăng sức nặng phản biện."
+            },
+            {
+              "phrase": "get rid of crop-eating insects without heavy pesticide spraying",
+              "note": "LR Unit 5: Kết hợp 'get rid of' và 'pesticide' chính xác tuyệt đối."
+            }
+          ]
+        },
+        {
+          "role": "Body 2 (Balancing local livelihoods & sustainable alternatives)",
+          "text": "At the same time, conservation policies fail if local communities are left without viable income. Rather than allowing unrestricted logging or farmland expansion, governments can invest in regulated eco-tourism around protected reserves, enabling villagers to earn steady livelihoods as wildlife guides, rangers, and homestay hosts. In addition, offering targeted subsidies for organic farming encourages growers to protect surrounding waterways while fetching higher market prices. Under these practical conditions, preserving biodiversity becomes a durable economic asset rather than a local financial burden.",
+          "highlights": [
+            {
+              "phrase": "Rather than allowing unrestricted logging",
+              "note": "CC & GRA 7.5: Mở giải pháp bằng cụm đối lập 'Rather than + V-ing'."
+            },
+            {
+              "phrase": "becomes a durable economic asset rather than a local financial burden",
+              "note": "LR 7.5: Cụm đối xứng sắc nét khép lại đoạn Body 2."
+            }
+          ]
+        },
+        {
+          "role": "Conclusion",
+          "text": "In conclusion, protecting threatened habitats should take precedence over short-sighted development because ecosystems cannot be rebuilt once lost. Through thoughtful compensation and green employment, authorities can safeguard irreplaceable wildlife without neglecting local prosperity.",
+          "highlights": [
+            {
+              "phrase": "should take precedence over short-sighted development",
+              "note": "TR 7.5: Tái khẳng định lập trường mạch lạc, không lặp từ Mở bài."
+            }
+          ]
+        }
+      ]
+    },
+    "checklist": [
+      "Trả lời rõ mức độ đồng ý ('To what extent...') ngay từ Mở bài và giữ nhất quán tới Kết bài?",
+      "Dùng chính xác danh từ không đếm được [U] (wildlife, farmland, agricultural land, soil, research) không thêm '-s'?",
+      "Triển khai đủ mạch PEEL: tác hại sinh thái không thể đảo ngược + giải pháp dung hòa sinh kế địa phương?",
+      "Sử dụng tự nhiên ít nhất 6 từ vựng Unit 5 (habitat, species, pesticide, near-extinction, underestimate, get rid of...)?"
+    ]
+  }
+}

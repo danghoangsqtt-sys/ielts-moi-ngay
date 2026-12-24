@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "title": "Language Reference · Từ loại, Word Formation & Lập câu Band 7.0+",
+  "subtitle": "Hệ thống ghép từ loại (N/V/Adj/Adv/Prep/Conj), chuyển đổi dạng từ, từ nối tương phản, dấu phẩy & động từ bất quy tắc",
+  "posBlueprint": [
+    {
+      "pos": "N",
+      "name": "Danh từ (Noun)",
+      "roleVi": "Đóng vai trò chủ ngữ, tân ngữ hoặc đứng sau giới từ để gọi tên sự vật, khái niệm hay hiện tượng.",
+      "endings": ["-tion/-sion", "-ment", "-ness", "-ity", "-ance/-ence", "-er/-or/-ist"],
+      "slotTip": "Thường đứng sau mạo từ (a/an/the), sau tính từ, trước động từ chính (làm chủ ngữ) hoặc sau động từ/giới từ; số nhiều thường thêm -s/-es.",
+      "example": "Careful urban planning improves air quality in crowded districts."
+    },
+    {
+      "pos": "V",
+      "name": "Động từ (Verb)",
+      "roleVi": "Diễn tả hành động, quá trình hoặc trạng thái của chủ ngữ và quyết định thì/thể của cả mệnh đề.",
+      "endings": ["-ise/-ize", "-ate", "-ify", "-en"],
+      "slotTip": "Đứng sau chủ ngữ hoặc sau trợ động từ (is/are/have/can/will/must), đứng sau 'to' ở dạng nguyên mẫu, hoặc đứng đầu câu ở dạng V-ing làm danh động từ.",
+      "example": "Municipal authorities should prioritise affordable rail links to reduce traffic delays."
+    },
+    {
+      "pos": "Adj",
+      "name": "Tính từ (Adjective)",
+      "roleVi": "Mô tả tính chất, mức độ hoặc đặc điểm của danh từ; cũng dùng để tạo cấu trúc so sánh hơn/nhất.",
+      "endings": ["-al", "-ous", "-ful", "-less", "-able/-ible", "-ive", "-ic"],
+      "slotTip": "Thường đứng ngay trước danh từ để bổ nghĩa hoặc đứng sau động từ nối (be, become, feel, grow, seem, remain).",
+      "example": "Renewable energy projects have become far more cost-effective over the past decade."
+    },
+    {
+      "pos": "Adv",
+      "name": "Trạng từ (Adverb)",
+      "roleVi": "Bổ nghĩa cho động từ (mức độ, tốc độ, cách thức), bổ nghĩa cho tính từ hoặc mở đầu cả câu văn.",
+      "endings": ["-ly", "-ally"],
+      "slotTip": "Đứng cạnh động từ để nêu mức độ (rose steadily), đứng trước tính từ (remarkably stable) hoặc đứng đầu câu trước dấu phẩy (Consequently,).",
+      "example": "Public library membership rose steadily after evening study rooms opened."
+    },
+    {
+      "pos": "Prep",
+      "name": "Giới từ (Preposition)",
+      "roleVi": "Kết nối danh từ, cụm danh từ hoặc V-ing để chỉ vị trí, thời gian, nguyên nhân, tỷ lệ hay sự nhượng bộ.",
+      "endings": ["in/on/at/by/to/for/with/despite/due to"],
+      "slotTip": "Luôn đi kèm Noun Phrase hoặc V-ing ở phía sau (không nối trực tiếp S + V). Nhớ chuẩn nơi chốn: 'at' (điểm/số nhà), 'in' (khu vực/tên đường), 'on' (bề mặt/góc phố/tuyến đường).",
+      "example": "Despite higher ticket prices, ridership at central stations grew by 14 percent."
+    },
+    {
+      "pos": "Conj",
+      "name": "Liên từ & Đại từ quan hệ",
+      "roleVi": "Liên kết hai mệnh đề S + V để tạo câu phức chỉ nguyên nhân, tương phản, điều kiện hoặc bổ sung thông tin.",
+      "endings": ["although/whereas/while/unless/which/where/whose"],
+      "slotTip": "Theo sau liên từ là một mệnh đề đầy đủ (S + V). Dùng ', which + V' để mở rộng nhận xét cho cả vế câu đứng trước.",
+      "example": "Whereas rural clinics faced staff shortages, city hospitals expanded rapidly, which widened regional gaps."
+    }
+  ],
+  "wordFormation": [
+    {
+      "pair": "Verb → Noun",
+      "rules": [
+        { "suffix": "-tion / -sion / -ation", "examples": ["inform → information", "decide → decision", "expand → expansion"] },
+        { "suffix": "-ment", "examples": ["achieve → achievement", "develop → development", "improve → improvement"] },
+        { "suffix": "-er / -or / -ist", "examples": ["research → researcher", "investigate → investigator", "specialise → specialist"] },
+        { "suffix": "-ance / -ence", "examples": ["appear → appearance", "depend → dependence", "perform → performance"] }
+      ]
+    },
+    {
+      "pair": "Adjective → Noun",
+      "rules": [
+        { "suffix": "-ness (đổi -y → -iness)", "examples": ["lazy → laziness", "happy → happiness", "aware → awareness"] },
+        { "suffix": "-ity", "examples": ["able → ability", "active → activity", "flexible → flexibility"] },
+        { "suffix": "-ance / -ence", "examples": ["important → importance", "absent → absence", "convenient → convenience"] }
+      ]
+    },
+    {
+      "pair": "Noun → Adjective",
+      "rules": [
+        { "suffix": "-al", "examples": ["nature → natural", "environment → environmental", "culture → cultural"] },
+        { "suffix": "-ous (bỏ -e cuối nếu có)", "examples": ["fame → famous", "danger → dangerous", "ambition → ambitious"] },
+        { "suffix": "-ful / -less", "examples": ["success → successful", "use → useful / useless", "harm → harmful / harmless"] },
+        { "suffix": "-y (gấp đôi phụ âm CVC)", "examples": ["sun → sunny", "noise → noisy", "wealth → wealthy"] }
+      ]
+    },
+    {
+      "pair": "Verb → Adjective",
+      "rules": [
+        { "suffix": "-able / -ible", "examples": ["agree → agreeable", "afford → affordable", "access → accessible"] },
+        { "suffix": "-ive", "examples": ["attract → attractive", "create → creative", "produce → productive"] },
+        { "suffix": "-ed / -ing", "examples": ["motivate → motivated / motivating", "interest → interested / interesting", "challenge → challenging"] }
+      ]
+    },
+    {
+      "pair": "Adjective → Adverb",
+      "rules": [
+        { "suffix": "-ly (giữ nguyên -e trước -ly)", "examples": ["quick → quickly", "safe → safely", "gradual → gradually"] },
+        { "suffix": "-ally (sau tính từ đuôi -ic)", "examples": ["basic → basically", "economic → economically", "dramatic → dramatically"] },
+        { "suffix": "-ily (tính từ tận cùng phụ âm + -y)", "examples": ["steady → steadily", "easy → easily", "heavy → heavily"] }
+      ]
+    },
+    {
+      "pair": "Prefixes (Tiền tố đổi nghĩa)",
+      "rules": [
+        { "suffix": "un- / dis- / in- (giữ nguyên gốc từ)", "examples": ["necessary → unnecessary", "satisfied → dissatisfied", "efficient → inefficient"] },
+        { "suffix": "ir- (trước từ bắt đầu bằng r-)", "examples": ["relevant → irrelevant", "regular → irregular", "responsible → irresponsible"] },
+        { "suffix": "im- (trước từ bắt đầu bằng m- hoặc p-)", "examples": ["mature → immature", "patient → impatient", "practical → impractical"] },
+        { "suffix": "il- (trước từ bắt đầu bằng l-)", "examples": ["logical → illogical", "literate → illiterate", "legal → illegal"] }
+      ]
+    }
+  ],
+  "sentenceFormulas": [
+    {
+      "level": "L1 · Câu đơn chuẩn",
+      "formula": "Adj + N (Subject) + Adv + V + Collocation + Prep Phrase",
+      "example": "Solar energy output rose steadily across coastal provinces in 2022.",
+      "vi": "Sản lượng điện mặt trời đã tăng đều đặn tại các tỉnh ven biển vào năm 2022."
+    },
+    {
+      "level": "L2 · Câu phức tương phản",
+      "formula": "Although / Whereas + Clause 1, Clause 2",
+      "example": "Whereas rail passenger numbers climbed sharply, domestic air travel declined slightly.",
+      "vi": "Trong khi lượng hành khách đường sắt tăng mạnh, đi lại bằng đường hàng không nội địa lại giảm nhẹ."
+    },
+    {
+      "level": "L2 · Mệnh đề quan hệ",
+      "formula": "S + V + O, which + V (mở rộng cả vế trước)",
+      "example": "Many young graduates delay buying apartments, which keeps demand for rental studios high.",
+      "vi": "Nhiều sinh viên mới ra trường trì hoãn việc mua căn hộ, điều này giữ cho nhu cầu thuê phòng studio ở mức cao."
+    },
+    {
+      "level": "L2 · Danh từ hóa (Nominalisation)",
+      "formula": "The rapid expansion of + N + has led to + N",
+      "example": "The rapid expansion of remote work has led to greater flexibility for working parents.",
+      "vi": "Sự mở rộng nhanh chóng của hình thức làm việc từ xa đã mang lại sự linh hoạt lớn hơn cho các bậc phụ huynh đi làm."
+    },
+    {
+      "level": "L3 · Band 7.0+ Hedging & Sắc thái",
+      "formula": "While it is undeniably true that..., X tends to... (cân bằng + sắc thái)",
+      "example": "While it is undeniably true that private cars offer door-to-door convenience, electric trams tend to move far more commuters per hour.",
+      "vi": "Dù không thể phủ nhận rằng ô tô cá nhân mang lại sự tiện lợi tận cửa, tàu điện mặt đất thường có xu hướng vận chuyển nhiều người đi làm hơn mỗi giờ."
+    }
+  ],
+  "linkersAndCommas": [
+    {
+      "rule": "Although / Even though ở đầu câu vs giữa câu (không dùng kèm 'but')",
+      "good": "Although electric buses cost more upfront, they cut fuel expenses over time.",
+      "bad": "Although electric buses cost more upfront, but they cut fuel expenses.",
+      "note": "Đặt Although/Even though đầu câu phải có dấu phẩy tách 2 mệnh đề; đặt giữa câu thì không cần dấu phẩy và tuyệt đối không thêm 'but'."
+    },
+    {
+      "rule": "While / Whereas để đối chiếu 2 sự thật hoặc số liệu",
+      "good": "Cycling accounted for 28% of short trips, whereas walking made up only 9%.",
+      "bad": "Whereas cycling accounted for 28% of short trips. Walking made up only 9%.",
+      "note": "While và Whereas là liên từ nối 2 mệnh đề trong CÙNG một câu: đứng đầu câu thì có dấu phẩy giữa 2 vế, đứng giữa câu không cần đứng tách câu."
+    },
+    {
+      "rule": "Dấu phẩy sau trạng từ hoặc cụm chuyển ý đầu câu",
+      "good": "As a result, suburban clinics recorded shorter waiting times.",
+      "bad": "As a result suburban clinics recorded shorter waiting times.",
+      "note": "Luôn đặt dấu phẩy sau các cụm mở đầu câu như First, However, As a result, Consequently, Overall, In my opinion, All in all."
+    },
+    {
+      "rule": "Dấu phẩy sau cụm thời gian ở đầu câu",
+      "good": "In 2019, household recycling rates reached 42 percent.",
+      "bad": "In 2019 household recycling rates reached 42 percent.",
+      "note": "Khi đưa mốc hoặc khoảng thời gian lên đầu câu (In 2019, / Between 2015 and 2020,), cần có dấu phẩy ngăn cách với chủ ngữ chính."
+    },
+    {
+      "rule": "Dấu phẩy trong danh sách liệt kê và cụm nhiều tính từ",
+      "good": "The centre offers workshops, reading rooms, quiet booths and gardens.",
+      "bad": "He moved into a bright, new, brick house.",
+      "note": "Dùng dấu phẩy giữa các mục liệt kê trước 'and'; dùng dấu phẩy giữa các tính từ mô tả đồng hạng (sudden, severe storms), không cần phẩy với tính từ ngắn quen thuộc (a new brick house)."
+    },
+    {
+      "rule": "Phân biệt 'Finally / Lastly' với 'At last' trong Process",
+      "good": "Finally, the filtered water is stored in clean underground tanks.",
+      "bad": "At last, the filtered water is stored in clean underground tanks.",
+      "note": "Trong Task 1 Process dùng Finally/Lastly cho bước cuối; 'at last' mang sắc thái chờ đợi sốt ruột ('mãi mới xong'), không phù hợp văn phong mô tả quy trình."
+    },
+    {
+      "rule": "Cấu trúc bị động trong mô tả quy trình (Process Passive)",
+      "good": "Sorted plastic bottles must be washed before they are shredded into flakes.",
+      "bad": "Sorted plastic bottles must washed before they shredded into flakes.",
+      "note": "Bị động luôn cần 'be' (is/are + V3/ed hoặc can/must/should + be + V3/ed) — luôn kiểm tra cột Past Participle (V3) của động từ bất quy tắc."
+    }
+  ],
+  "irregularVerbs": [
+    ["arise", "arose", "arisen", "nảy sinh, phát sinh"],
+    ["be", "was/were", "been", "thì, là, ở"],
+    ["become", "became", "become", "trở thành"],
+    ["begin", "began", "begun", "bắt đầu"],
+    ["break", "broke", "broken", "làm vỡ, phá vỡ"],
+    ["bring", "brought", "brought", "mang lại"],
+    ["build", "built", "built", "xây dựng"],
+    ["buy", "bought", "bought", "mua"],
+    ["catch", "caught", "caught", "bắt, nắm lấy"],
+    ["choose", "chose", "chosen", "lựa chọn"],
+    ["come", "came", "come", "đến"],
+    ["cost", "cost", "cost", "tốn kém, có giá"],
+    ["cut", "cut", "cut", "cắt giảm, cắt"],
+    ["deal", "dealt", "dealt", "giải quyết, xử lý"],
+    ["do", "did", "done", "làm, thực hiện"],
+    ["draw", "drew", "drawn", "vẽ, rút ra"],
+    ["drink", "drank", "drunk", "uống"],
+    ["drive", "drove", "driven", "lái xe, thúc đẩy"],
+    ["eat", "ate", "eaten", "ăn"],
+    ["fall", "fell", "fallen", "giảm xuống, rơi"],
+    ["feed", "fed", "fed", "cho ăn, cung cấp"],
+    ["feel", "felt", "felt", "cảm thấy"],
+    ["find", "found", "found", "tìm thấy, nhận thấy"],
+    ["fly", "flew", "flown", "bay"],
+    ["forget", "forgot", "forgotten", "quên"],
+    ["freeze", "froze", "frozen", "đóng băng"],
+    ["get", "got", "got", "nhận được, trở nên"],
+    ["give", "gave", "given", "đưa cho, mang lại"],
+    ["go", "went", "gone", "đi"],
+    ["grow", "grew", "grown", "tăng trưởng, phát triển"],
+    ["have", "had", "had", "có"],
+    ["hear", "heard", "heard", "nghe thấy"],
+    ["hold", "held", "held", "nắm giữ, tổ chức"],
+    ["keep", "kept", "kept", "giữ, duy trì"],
+    ["know", "knew", "known", "biết"],
+    ["lead", "led", "led", "dẫn dắt, dẫn tới"],
+    ["learn", "learned/learnt", "learned/learnt", "học hỏi"],
+    ["leave", "left", "left", "rời đi, để lại"],
+    ["lend", "lent", "lent", "cho mượn"],
+    ["let", "let", "let", "cho phép, để cho"],
+    ["lie", "lay", "lain", "nằm, tọa lạc"],
+    ["lose", "lost", "lost", "mất, sụt giảm"],
+    ["make", "made", "made", "tạo ra, khiến cho"],
+    ["mean", "meant", "meant", "có nghĩa là"],
+    ["meet", "met", "met", "gặp gỡ, đáp ứng"],
+    ["pay", "paid", "paid", "trả tiền"],
+    ["put", "put", "put", "đặt, để"],
+    ["read", "read", "read", "đọc"],
+    ["rise", "rose", "risen", "tăng lên"],
+    ["run", "ran", "run", "chạy, vận hành"],
+    ["say", "said", "said", "nói"],
+    ["see", "saw", "seen", "nhìn thấy, chứng kiến"],
+    ["sell", "sold", "sold", "bán"],
+    ["send", "sent", "sent", "gửi đi"],
+    ["set", "set", "set", "thiết lập, đặt ra"],
+    ["show", "showed", "showed/shown", "chỉ ra, thể hiện"],
+    ["sit", "sat", "sat", "ngồi"],
+    ["speak", "spoke", "spoken", "nói"],
+    ["stand", "stood", "stood", "đứng, đạt mức"],
+    ["take", "took", "taken", "lấy, mất (thời gian)"],
+    ["teach", "taught", "taught", "giảng dạy"],
+    ["tell", "told", "told", "kể, nói với"],
+    ["think", "thought", "thought", "nghĩ, cho rằng"],
+    ["understand", "understood", "understood", "hiểu"],
+    ["wear", "wore", "worn", "mặc, đội"],
+    ["win", "won", "won", "giành được, chiến thắng"],
+    ["write", "wrote", "written", "viết"]
+  ]
+}

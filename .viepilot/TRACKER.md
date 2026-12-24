@@ -1,11 +1,11 @@
 # IELTS Mỗi Ngày - Tracker
 
 ## Current State
-- **Milestone**: Tra từ toàn diện Band 4–5, Sách điện tử Boost CAM 12 & Đa thiết bị · v3.25.x
-- **Current Phase**: Universal Tap-Lookup Band 4–5 (`v3.25.0` · `ielts-v199` · đã đẩy `main`)
-- **Current Task**: Hoàn tất tính năng tra từ chạm-là-hiện cho 100% nội dung Kho bài → Ôn Tập Trung Band 4–5 (10 Units × 6 mục, Lộ trình chặng từ vựng, Flashcard 4 tầng, Writing Reference, IELTS Practice Test, chế độ thi tắt tra từ, `.vp-pop` Lưu thẻ/Từ điển). Còn tồn: Phase 25B, 25C, 26C.
-- **Last Activity**: 2026-12-22 · v3.25.0 Tra từ toàn bộ Band 4–5 (`ielts-v199`)
-- **Main**: `v3.25.0` (`ielts-v199`, đã đẩy `origin/main` ngày 22/12/2026).
+- **Milestone**: Vá điểm nóng, Band 4–5 → 7.0+, Ngữ pháp xoay vòng + Tiền tố/Hậu tố & Trung tâm Viết 7.0+ · v3.28.x
+- **Current Phase**: Phase H1 + 41A–41D + 42 + 43 (`v3.28.0` · `ielts-v203` · đã đẩy `main`)
+- **Current Task**: Hoàn tất & đã đẩy `main` trọn bộ `v3.25.1`–`v3.28.0` (`ielts-v203`). Tồn đọng tùy chọn: Phase 41E (15 Đọc + 10 Nghe thêm WB), 25B, 25C, 26C.
+- **Last Activity**: 2026-12-24 · Phase 43 (`v3.28.0` · `ielts-v203` · đã đẩy `main`)
+- **Main**: `v3.28.0` (`ielts-v203`, đã đẩy `origin/main` ngày 24/12/2026).
 
 ## Progress Overview
 ```
@@ -58,7 +58,7 @@ Overall (đã lên kế hoạch):               [█████████░]
 
 ### Current Version
 ```
-3.25.0 (service worker ielts-v199; APP_VERSION trong js/balance.js; package.json 3.25.0)
+3.26.0 (service worker ielts-v201; APP_VERSION trong js/balance.js; package.json 3.26.0)
 ```
 
 ### Version History

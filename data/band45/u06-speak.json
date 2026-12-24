@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "unitId": "u06",
+  "title": "Unit 6 · Speaking Studio (Being human)",
+  "pronunciation": {
+    "focus": "Intonation 1 — Ngữ điệu lên (↗) khi chưa nói hết ý & xuống (↘) khi kết thúc câu (SB tr.55)",
+    "rulesVi": "Khi liệt kê hoặc đang ở mệnh đề phụ mở đầu (If..., Unless..., First...), giọng đi LÊN nhẹ (↗) ở từ khóa để báo cho người nghe biết bạn còn nói tiếp. Ở cuối câu chốt ý, giọng đi XUỐNG (↘) để thể hiện sự chắc chắn, hoàn tất.",
+    "drills": [
+      {
+        "text": "Sometimes people forget a DENTIST appointment (↗), a LUNCH date (↗), or a TEAM meeting (↘).",
+        "plain": "Sometimes people forget a dentist appointment, a lunch date, or a team meeting.",
+        "tip": "Lên giọng nhẹ ở hai mục đầu ('appointment ↗', 'lunch date ↗') và hạ giọng chắc ở mục cuối ('team meeting ↘')."
+      },
+      {
+        "text": "If you have to write DATES in a DIARY (↗), you're far less likely to FORGET them (↘).",
+        "plain": "If you have to write dates in a diary, you're far less likely to forget them.",
+        "tip": "Lên giọng ở cuối vế điều kiện ('diary ↗') để nối sang kết quả rồi hạ giọng ở 'forget them ↘'."
+      },
+      {
+        "text": "A BORING lecture (↗) or a LONG train journey (↗) can easily make tired commuters DOZE off (↘).",
+        "plain": "A boring lecture or a long train journey can easily make tired commuters doze off.",
+        "tip": "Giữ nhịp lên ở hai nguyên nhân song song và hạ giọng tự nhiên ở cụm động từ cuối ('doze off ↘')."
+      }
+    ]
+  },
+  "expressions7": [
+    {
+      "phrase": "Most individuals tend to ...",
+      "fn": "hedging",
+      "vi": "Phần lớn mọi người có xu hướng ... (khái quát cho Part 3 thay vì chỉ nói 'I')",
+      "ex": "Most individuals tend to rely on digital calendars rather than paper notebooks."
+    },
+    {
+      "phrase": "I'm a firm believer in ...",
+      "fn": "emotion",
+      "vi": "Tôi thực sự tin tưởng mạnh mẽ vào ...",
+      "ex": "I'm a firm believer in regular daily practice over overnight talent."
+    },
+    {
+      "phrase": "What really keeps me going is ...",
+      "fn": "emotion",
+      "vi": "Điều thực sự giúp tôi giữ động lực là ...",
+      "ex": "What really keeps me going is seeing small, measurable progress each week."
+    },
+    {
+      "phrase": "Unless people stay disciplined, ...",
+      "fn": "nuance",
+      "vi": "Trừ khi mọi người giữ kỷ luật, ... (vận dụng ngữ pháp Unit 6 mượt mà khi nói)",
+      "ex": "Unless people get enough sleep, their short-term memory declines sharply."
+    },
+    {
+      "phrase": "It's easy to muddle things up when ...",
+      "fn": "idiom",
+      "vi": "Rất dễ bị rối trí / nhớ nhầm khi ... (từ vựng bài đọc Unit 6)",
+      "ex": "It's easy to muddle things up when you juggle too many deadlines at once."
+    },
+    {
+      "phrase": "That's not necessarily the case, because ...",
+      "fn": "nuance",
+      "vi": "Không hẳn lúc nào cũng vậy, bởi vì ... (mở ý phản biện tinh tế)",
+      "ex": "That's not necessarily the case, because wealth alone cannot guarantee quality of life."
+    }
+  ],
+  "part1": [
+    {
+      "id": "u06_p1_1",
+      "q": "Are you generally good at remembering daily tasks and appointments?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["familiar", "identify", "practise", "unexpected"],
+      "model5": "I think I am quite good at remembering things, because I write my homework in a notebook.",
+      "model7": "I'd say I'm fairly reliable with familiar routines, though unexpected schedule changes can still catch me off guard. To avoid muddling things up, I jot down deadlines on my phone every morning so I can identify my top priorities early.",
+      "emotionTip": "Lên giọng nhẹ ở 'familiar routines (↗)' trước khi chuyển sang 'though unexpected schedule changes...' để tạo ngữ điệu tự nhiên."
+    },
+    {
+      "id": "u06_p1_2",
+      "q": "How many hours of sleep do you usually get, and how do you feel if you sleep poorly?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["quality of life", "demand", "determined", "succeed"],
+      "model5": "I usually sleep seven hours a night. If I sleep late, I feel very tired at school the next day.",
+      "model7": "I normally aim for around seven hours, though heavy study demands occasionally cut that short. Unless I get proper rest, my concentration drops dramatically, and even familiar tasks feel twice as tiring—which proves how vital sleep is to overall quality of life.",
+      "emotionTip": "Dùng 'Unless I get proper rest (↗)...' đúng ngữ pháp Unit 6 và nhấn nhẹ 'dramatically' để thể hiện cảm giác mệt mỏi."
+    },
+    {
+      "id": "u06_p1_3",
+      "q": "Are you keen on trying new experiences or hobbies, or do you prefer familiar routines?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["keen on", "familiar", "encourage", "background"],
+      "model5": "I like trying new things sometimes, like cooking new dishes, because it is fun.",
+      "model7": "I'm quite keen on testing out small new hobbies, like photography or weekend cooking, especially when friends encourage me to join. At the same time, keeping a familiar weekday routine helps me stay calm and productive.",
+      "emotionTip": "Tạo nhịp cân bằng giữa sở thích khám phá ('quite keen on') và cảm giác an tâm của thói quen ('calm and productive')."
+    },
+    {
+      "id": "u06_p1_4",
+      "q": "What kind of skill would you really like to practise and improve this year?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["presentation", "seminar", "practise", "skilful"],
+      "model5": "I want to improve my English speaking and presentation skills for my university classes.",
+      "model7": "I'm really determined to become more skilful at giving public presentations. Whenever I speak in a university seminar, I still feel slightly nervous at first, so I've been trying to practise aloud for fifteen minutes every evening.",
+      "emotionTip": "Nhấn rõ 'really determined' và hạ giọng chắc chắn ở 'every evening' để truyền tải quyết tâm cá nhân."
+    }
+  ],
+  "part2": {
+    "id": "u06_p2_1",
+    "topic": "A determined person whose achievement you genuinely admire",
+    "q": "Describe a person you admire who worked hard to achieve success.",
+    "bullets": [
+      "who this person is and what their background was",
+      "what skill or goal they wanted to succeed in",
+      "what obstacles or rejections they faced along the way",
+      "and explain why you find their achievement inspiring."
+    ],
+    "prepSec": 60,
+    "minSec": 75,
+    "maxSec": 120,
+    "targetWords": ["determined", "background", "natural ability", "practise", "reject", "skilful", "achievement", "vital element"],
+    "model7": "Someone whose determination truly inspires me is my older cousin, Minh, who now works as a hospital pharmacist in Ho Chi Minh City. He grew up in a modest rural background where neither of his parents had attended university, so he never enjoyed wealthy connections or expensive private tutoring.\n\nFrom secondary school, Minh was determined to graduate in pharmacy and build a meaningful career helping local patients. Although he was bright, he didn't possess any extraordinary natural ability in chemistry; instead, he treated daily practice as his main key to success. Every evening after helping his family, he reviewed notes aloud and solved past exam papers until late at night.\n\nThe road wasn't smooth at all. On his first attempt, his application for a national scholarship was rejected by a narrow margin, which left him deeply disappointed. Rather than giving up, he asked his teachers to identify his weakest topics and spent another year refining his study method.\n\nEventually, he earned top marks, qualified as a skilful pharmacist, and even volunteers at free weekend health seminars. His achievement taught me that persistence—not luck or wealth—is the vital element behind lasting success, and whenever I face setbacks, his story encourages me to keep trying hard."
+  },
+  "part3": [
+    {
+      "id": "u06_p3_1",
+      "q": "Why do people sometimes forget important things, and what methods help them remember?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "cause",
+      "targetWords": ["demand", "quality of life", "unexpected", "identify"],
+      "model7": "Most individuals tend to forget important tasks when daily demands overload their attention or when unexpected interruptions break their focus. Older adults, for instance, may misplace keys or appointments, while busy workers often muddle up meeting times. To counter this, some people rely on traditional wall calendars or paper diaries, whereas others set phone reminders or jot quick notes on their hand. Consistently reviewing plans each morning helps people identify priorities before the rush begins.",
+      "structureTip": "Nói chung cho mọi người ('Most individuals', 'older adults', 'busy workers' đúng SB tr.54) → Liệt kê các cách ghi nhớ đa dạng (lên giọng nhẹ khi liệt kê)."
+    },
+    {
+      "id": "u06_p3_2",
+      "q": "Why do many adults fail to get enough sleep today, and what activities can improve memory?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "cause_solution",
+      "targetWords": ["vital element", "quality of life", "practise", "well-paid job"],
+      "model7": "Many working adults sacrifice sleep due to long commuting hours, pressure to keep a well-paid job, and late-night screen habits that keep the brain alert. Unfortunately, research shows that proper sleep is a vital element in preventing false memories and maintaining mental sharpness. Alongside sleeping seven to eight hours, people can strengthen their memory by reading actively, learning a new language or musical instrument, and doing regular physical exercise, all of which stimulate new brain connections.",
+      "structureTip": "Trả lời đủ 2 vế câu hỏi (nguyên nhân thiếu ngủ → hoạt động cải thiện trí nhớ) và nối mạch bằng kiến thức bài đọc Unit 6."
+    },
+    {
+      "id": "u06_p3_3",
+      "q": "Do televised talent shows give an accurate picture of what it takes to get to the top?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "evaluation",
+      "targetWords": ["get to the top", "natural ability", "image", "determined"],
+      "model7": "That's not necessarily the case. While TV talent competitions occasionally spotlight contestants with genuine natural ability, they are edited primarily for drama and ratings, often focusing heavily on a performer's public image or emotional story. As a result, young viewers may mistakenly assume that anyone can get to the top overnight. In reality, unless artists remain determined and practise steadily long after the broadcast ends, television fame rarely translates into a sustainable career.",
+      "structureTip": "Phản biện nhẹ ('That's not necessarily the case') → Chỉ ra góc nhìn truyền thông (public image) → Chốt bằng điều kiện 'unless' về nỗ lực dài hạn."
+    }
+  ]
+}

@@ -88,9 +88,11 @@ async function run() {
   }
   for (const d of STATIC_DIRS) copyDir(path.join(ROOT, d), path.join(DIST, d));
 
-  // 2) index.html (xóa comment thừa, giữ nguyên meta bản quyền & cấu trúc)
+  // 2) index.html (xóa comment thừa, giữ nguyên comment dấu bản quyền tác giả & meta cấu trúc)
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  const htmlClean = htmlSrc.replace(/<!--[\s\S]*?-->/g, '').replace(/\n{2,}/g, '\n');
+  const htmlClean = htmlSrc
+    .replace(/<!--(?!\s*Dau ban quyen:)[\s\S]*?-->/g, '')
+    .replace(/\n{2,}/g, '\n');
   fs.writeFileSync(path.join(DIST, 'index.html'), htmlClean, 'utf8');
 
   // 3) Minify CSS (0 comment, 0 sourcemap)

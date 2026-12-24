@@ -107,8 +107,10 @@ export function posVi(pos) {
   const t = String(pos || '').toLowerCase().trim().split(/[\s/[(]/)[0];
   if (/^(n|np|noun)$/.test(t)) return 'Danh từ';
   if (/^(v|vp|verb)$/.test(t)) return 'Động từ';
-  if (/^(adj|adjp)$/.test(t)) return 'Tính từ';
-  if (/^(adv|advp)$/.test(t)) return 'Trạng từ';
+  if (/^(adj|adjp|adjective)$/.test(t)) return 'Tính từ';
+  if (/^(adv|advp|adverb)$/.test(t)) return 'Trạng từ';
+  if (/^(prep|preposition)$/.test(t)) return 'Giới từ';
+  if (/^(conj|conjunction)$/.test(t)) return 'Liên từ';
   return '';
 }
 

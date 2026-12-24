@@ -2,7 +2,7 @@
 // - Ký niêm phong toàn vẹn cho các khóa nhạy cảm: wallet, rank, spiritPets, petBag, checkin, inv
 // - Phát hiện sửa tay trong DevTools -> tự khôi phục bản chụp hợp lệ gần nhất (D2) + cảnh báo!
 
-import { getMeta, setMeta } from './db.js';
+import { getMeta, setMeta, updateMeta } from './db.js';
 
 export const PROTECTED_META_KEYS = Object.freeze(['wallet', 'rank', 'spiritPets', 'petBag', 'checkin', 'inv']);
 const SEAL_KEY = '__seals__';
@@ -38,16 +38,17 @@ export function verifySealEntry(key, currentValue, sealEntry) {
   return { valid: expected === sealEntry.sig, expected, actual: sealEntry.sig };
 }
 
-// Ghi niêm phong hợp lệ sau mỗi lần ứng dụng cập nhật dữ liệu chính thức
+// Ghi niêm phong hợp lệ nguyên tử qua updateMeta để không bị race condition khi nhiều khóa bảo vệ ghi đồng thời
 export async function recordSeal(key, value) {
   if (!PROTECTED_META_KEYS.includes(key)) return;
-  const seals = (await getMeta(SEAL_KEY, {})) || {};
-  seals[key] = {
-    sig: computeSeal(key, value),
-    snap: value && typeof value === 'object' ? structuredClone(value) : value,
-    at: Date.now(),
-  };
-  await setMeta(SEAL_KEY, seals);
+  const sig = computeSeal(key, value);
+  const snap = value && typeof value === 'object' ? structuredClone(value) : value;
+  const at = Date.now();
+  await updateMeta(SEAL_KEY, (cur) => {
+    const seals = cur && typeof cur === 'object' ? { ...cur } : {};
+    seals[key] = { sig, snap, at };
+    return seals;
+  }, {});
 }
 
 // Kiểm tra toàn bộ dữ liệu nhạy cảm lúc khởi động: nếu phát hiện sửa tay -> khôi phục bản chụp hợp lệ gần nhất!

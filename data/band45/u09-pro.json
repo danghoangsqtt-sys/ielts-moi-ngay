@@ -1,0 +1,460 @@
+{
+  "schemaVersion": 1,
+  "unitId": "u09",
+  "title": "Unit 9 · Nâng cấp Band 7.0+ (Every drop counts)",
+  "wbSpotlights": [
+    {
+      "id": "u09-wb1",
+      "title": "So sánh 2 sơ đồ quy trình bằng Câu Bị Động & Liên từ Tương phản (SB tr.96 · WB tr.58–59)",
+      "items": [
+        {
+          "phrase": "whereas · by contrast · while (Khung so sánh 2 sơ đồ)",
+          "pos": "Contrast Linkers + Passive",
+          "vi": "đối chiếu trực tiếp nguồn nước, nhân lực/động lực và độ sâu giữa 2 thiết bị (vd: Swing basket 1–2m vs. Rope and bucket 50m)",
+          "ex": "The swing basket is operated manually to collect surface water at a depth of 1–2 metres, whereas the rope-and-bucket system relies on an ox and pulley to draw water from a 50-metre well."
+        },
+        {
+          "phrase": "is dipped / is pulled / is emptied into",
+          "pos": "Present Simple Passive",
+          "vi": "dùng Hiện tại đơn bị động cho mọi thao tác cơ học tác động lên gàu, dây kéo và dòng nước trong sơ đồ",
+          "ex": "Once the bamboo or leather basket is dipped into the stream, it is lifted and emptied directly into an irrigation channel."
+        },
+        {
+          "phrase": "By contrast, ... is attached to ... and raised via ...",
+          "pos": "Comparative Sequencing",
+          "vi": "mở đầu đối chiếu sơ đồ B (Rope and bucket hoặc Wave-air generator) mà không lặp 'Picture A / Picture B'",
+          "ex": "By contrast, in the deeper well method, a bucket is attached to a long rope passing over rollers and a pulley, and is gradually raised as an animal walks down a slope."
+        },
+        {
+          "phrase": "flows / passes through / drains away (KHÔNG chia bị động)",
+          "pos": "Intransitive Active Verbs",
+          "vi": "nước tự chảy, đi qua màng lọc hay thoát đi luôn dùng chủ động — tránh lỗi Band 5 'water is flowed'",
+          "ex": "While water in a hydroelectric dam flows down a penstock to spin a turbine, air inside a wave-air generator is compressed upward to turn the spindle."
+        }
+      ]
+    },
+    {
+      "id": "u09-wb2",
+      "title": "Phân biệt effect / benefit / advantage / disadvantage & Collocations Nước (SB tr.93)",
+      "items": [
+        {
+          "phrase": "have a severe effect ON + N",
+          "pos": "V + Adj + N + Prep",
+          "vi": "'effect' là danh từ đi với giới từ ON (KHÔNG viết 'effect to' hoặc 'give an effect')",
+          "ex": "Prolonged droughts have a devastating effect on rural harvests and local water supplies."
+        },
+        {
+          "phrase": "one distinct advantage OF + N/V-ing",
+          "pos": "N + Prep",
+          "vi": "'advantage/disadvantage OF' nêu ưu/nhược điểm so với phương án khác (tránh 'advantage for/in')",
+          "ex": "One distinct advantage of a solar still over a desalination plant is its low construction cost."
+        },
+        {
+          "phrase": "benefit FROM + N / gain health benefits",
+          "pos": "V + Prep / Colloc",
+          "vi": "động từ 'benefit' luôn đi với 'from'; danh từ dùng 'bring/offer major benefits to'",
+          "ex": "Remote villages across the developing world benefit enormously from clean running water, which improves public hygiene."
+        },
+        {
+          "phrase": "safe for human consumption / under high pressure",
+          "pos": "Academic Prepositional Phrases",
+          "vi": "cụm chuẩn chốt cuối quy trình lọc nước và mô tả bước ép màng khử mặn",
+          "ex": "Seawater is forced through membranes under high pressure until the purified output is safe for human consumption."
+        }
+      ]
+    }
+  ],
+  "sentenceLab": [
+    {
+      "id": "sl1",
+      "theme": "Quy trình lọc nước & khử mặn bằng Câu Bị Động và Từ nối trình tự",
+      "posSlots": [
+        { "pos": "N", "word": "water purification / pressure", "vi": "lọc nước / áp suất" },
+        { "pos": "V", "word": "filter / construct", "vi": "lọc / xây dựng" },
+        { "pos": "Adj", "word": "polluted / marine", "vi": "bị ô nhiễm / thuộc biển" },
+        { "pos": "Adv", "word": "sequentially / safely", "vi": "lần lượt / an toàn" },
+        { "pos": "Prep", "word": "through / under", "vi": "qua / dưới" },
+        { "pos": "Conj", "word": "once / before", "vi": "một khi / trước khi" }
+      ],
+      "seedWords": ["water purification", "filter", "pressure", "human consumption", "pour"],
+      "colloc": "be filtered through ... under high pressure",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết một câu đơn dùng Bị động Hiện tại đơn mô tả bước nước chưa xử lý được rót vào bình và lọc qua các lớp cát, sỏi.",
+          "formula": "S + is poured into + N + and filtered through + N",
+          "mustInclude": ["pour", "filter"],
+          "minWords": 11,
+          "model": "First, polluted water is poured into the barrel and filtered through gravel and fine sand.",
+          "tips": "'water' là danh từ không đếm được [U] nên luôn chia 'is poured' và 'is filtered' (có thể lược 'is' ở động từ thứ hai)."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Mệnh đề quan hệ",
+          "pattern": "once|when|before|which",
+          "promptVi": "Dùng 'Once + Bị động' để nối hai bước khử mặn: một khi nước biển bị ép qua màng lọc dưới áp suất cao, lượng nước ngọt thu được trở nên an toàn cho con người sử dụng.",
+          "formula": "Once + S + is forced ... under high pressure, + S + becomes safe for...",
+          "mustInclude": ["pressure", "human consumption"],
+          "minWords": 16,
+          "model": "Once seawater is forced through specialist membranes under high pressure, the resulting water becomes safe for human consumption.",
+          "tips": "'Once' tạo câu phức thời gian tự nhiên hơn hẳn việc lặp 'Then... Then...'; nhớ cụm 'under high pressure'."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["while", "often", "can"],
+          "promptVi": "Viết câu Band 7.5 cân bằng hai mặt của nhà máy khử mặn (dùng 'while' và 'marine'): dù quy trình lọc nước hiện đại giúp giải tỏa cơn khát cho vùng khô hạn, nước muối thải ra có thể gây hại cho sinh vật biển.",
+          "formula": "While + desalination..., the brine that is discharged + can harm...",
+          "mustInclude": ["water purification", "marine"],
+          "minWords": 20,
+          "band5": "Desalination plants give clean water to dry cities, but the salty waste is bad for fish in the sea.",
+          "band75": "While large-scale desalination plants supply vital water purification for arid coastal cities, the concentrated brine discharged back into the ocean can severely disrupt delicate marine ecosystems.",
+          "nuanceNote": "Dùng 'supply vital water purification' + rút gọn mệnh đề bị động 'the concentrated brine discharged back' giúp câu gọn và học thuật chuẩn Band 7.5."
+        }
+      ]
+    },
+    {
+      "id": "sl2",
+      "theme": "So sánh 2 sơ đồ lấy nước tưới tiêu: Swing basket vs. Rope and bucket (SB tr.96)",
+      "posSlots": [
+        { "pos": "N", "word": "irrigation / water source", "vi": "tưới tiêu / nguồn nước" },
+        { "pos": "V", "word": "collect / cultivate crops", "vi": "thu gom / canh tác" },
+        { "pos": "Adj", "word": "manual / accessible", "vi": "thủ công / dễ tiếp cận" },
+        { "pos": "Adv", "word": "manually / mechanically", "vi": "bằng tay / bằng cơ học" },
+        { "pos": "Prep", "word": "from / via", "vi": "từ / thông qua" },
+        { "pos": "Conj", "word": "whereas / by contrast", "vi": "trong khi / ngược lại" }
+      ],
+      "seedWords": ["irrigation", "water source", "cultivate crops", "accessible", "construct"],
+      "colloc": "is lifted from ... whereas ... is drawn via",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu đơn dùng Hiện tại đơn Bị động mô tả chiếc giỏ đan bằng tre hoặc da được nhúng xuống dòng nước nông để dẫn vào mương tưới tiêu.",
+          "formula": "A basket + is dipped into + water source + and emptied into + irrigation channel",
+          "mustInclude": ["water source", "irrigation"],
+          "minWords": 12,
+          "model": "A woven basket is dipped into a shallow water source and emptied into a nearby irrigation channel.",
+          "tips": "Chú ý bị động kép: 'is dipped ... and (is) emptied' — giữ thì Hiện tại đơn xuyên suốt sơ đồ không ghi năm."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Mệnh đề quan hệ",
+          "pattern": "whereas|while|by contrast",
+          "promptVi": "Dùng 'whereas' để so sánh trực tiếp độ sâu và lực kéo của hai sơ đồ SB tr.96: phương pháp Swing basket chỉ cần hai người kéo ở độ sâu 1–2m, trong khi Rope and bucket dùng sức bò và ròng rọc ở giếng sâu 50m.",
+          "formula": "Method A + is operated ... at 1–2 metres, whereas + Method B + relies on ... from 50 metres.",
+          "mustInclude": ["whereas", "irrigation"],
+          "minWords": 18,
+          "model": "The swing basket is operated by two workers to lift water one to two metres, whereas the rope-and-bucket system uses an ox and pulley to draw irrigation water from a 50-metre well.",
+          "tips": "Đây là câu mẫu chuẩn mực để so sánh 2 sơ đồ quy trình trong Task 1 (kết hợp số liệu độ sâu 1–2m vs. 50m ngay trong câu bị động)."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["although", "primarily", "far more"],
+          "promptVi": "Viết câu tổng hợp so sánh Band 7.5: tuy hệ thống Rope and bucket đòi hỏi xây giếng gạch, ròng rọc và con lăn phức tạp hơn, nó giúp nguồn nước ngầm trở nên dễ tiếp cận để nông dân canh tác mùa màng ở vùng khô hạn.",
+          "formula": "Although + Method B + requires..., it makes underground water accessible so that farmers can...",
+          "mustInclude": ["construct", "accessible", "cultivate crops"],
+          "minWords": 20,
+          "band5": "Rope and bucket needs more things like pulley and deep well, but it helps farmers grow plants in dry places.",
+          "band75": "Although the rope-and-bucket design requires a brick-lined well and pulley rollers to be constructed, by contrast with the simpler swing basket it makes deep groundwater accessible for villagers to cultivate crops.",
+          "nuanceNote": "Kết hợp bị động nguyên thể 'to be constructed', cụm so sánh 'by contrast with' và collocation 'cultivate crops' đạt chuẩn Band 7.5."
+        }
+      ]
+    },
+    {
+      "id": "sl3",
+      "theme": "Khan hiếm nước sạch, vệ sinh & sức khỏe cộng đồng (effect vs. benefit)",
+      "posSlots": [
+        { "pos": "N", "word": "drought / hygiene", "vi": "hạn hán / vệ sinh" },
+        { "pos": "V", "word": "fetch / account for", "vi": "đi lấy mang về / chiếm" },
+        { "pos": "Adj", "word": "rural / polluted", "vi": "nông thôn / bị ô nhiễm" },
+        { "pos": "Adv", "word": "dramatically / daily", "vi": "đáng kể / hằng ngày" },
+        { "pos": "Prep", "word": "on / for", "vi": "lên / cho" },
+        { "pos": "Conj", "word": "while / so that", "vi": "trong khi / để mà" }
+      ],
+      "seedWords": ["drought", "hygiene", "fetch", "running water", "treat someone for a disease"],
+      "colloc": "have a profound effect on",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu đơn nêu rõ hạn hán nghiêm trọng gây tác động xấu đến nguồn nước nông thôn (dùng đúng 'effect ON').",
+          "formula": "Severe droughts + have a ... effect on + rural water supplies",
+          "mustInclude": ["drought", "rural"],
+          "minWords": 10,
+          "model": "Severe seasonal droughts have a devastating effect on rural water supplies.",
+          "tips": "Luôn dùng 'have an effect ON' (tuyệt đối không dùng 'effect to' hay 'effect for')."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Mệnh đề quan hệ",
+          "pattern": "while|whereas|so that|which",
+          "promptVi": "Dùng 'while' để đối chiếu cuộc sống ở thành thị có nước máy sẵn với phụ nữ ở các nước đang phát triển phải đi bộ hàng giờ để lấy nước.",
+          "formula": "While city dwellers turn on a tap..., women in the developing world...",
+          "mustInclude": ["turn on a tap", "fetch"],
+          "minWords": 16,
+          "model": "While urban residents simply turn on a tap for clean running water, many rural women across the developing world walk miles daily to fetch water.",
+          "tips": "Phân biệt 'fetch' (đi lấy rồi mang về) với 'bring'; dùng 'the developing world' đúng cụm."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["arguably", "dramatically", "often"],
+          "promptVi": "Viết câu Band 7.5 liên kết nước sạch, vệ sinh và chi phí y tế (dùng 'hygiene', 'benefit from', 'treat ... for a disease').",
+          "formula": "When communities benefit from..., improved hygiene + reduces...",
+          "mustInclude": ["hygiene", "treat"],
+          "minWords": 20,
+          "band5": "If villages have clean water and good hygiene, hospitals don't have to cure many sick children.",
+          "band75": "When rural communities benefit from clean running water, improved personal hygiene dramatically reduces the burden on local clinics that would otherwise treat children for preventable waterborne diseases.",
+          "nuanceNote": "Dùng đúng 'benefit from', chính tả chuẩn 'hygiene', và 'treat children for preventable waterborne diseases' đầy tính nhân văn."
+        }
+      ]
+    }
+  ],
+  "freeWriting": {
+    "title": "Viết tự do · So sánh 2 sơ đồ lấy nước (Swing basket vs. Rope and bucket · SB tr.96)",
+    "prompt": "Write a cohesive comparative paragraph (90–140 words) comparing the Swing basket and Rope-and-bucket irrigation methods (SB p.96). Use Present Simple Passive verbs and contrast linkers (whereas, by contrast, while) with at least 5 Unit 9 words.",
+    "minWords": 90,
+    "vocabGoal": { "min": 5, "max": 8 },
+    "recommendedWords": ["irrigation", "water source", "construct", "accessible", "cultivate crops", "pour", "drain away", "rural"],
+    "peelGuide": {
+      "claim": "Overview/Topic: Nêu rõ hai phương pháp khác nhau về độ sâu nguồn nước (1–2m vs. 50m) và nguồn lực vận hành (sức người vs. sức bò + ròng rọc).",
+      "reason": "Method A (Swing basket): Mô tả bằng bị động cách hai người nhúng giỏ tre/da vào nguồn nước nông và đổ vào mương tưới.",
+      "evidence": "Method B (Rope and bucket — Contrast): Mở bằng 'By contrast,' / 'Whereas,' để tả giếng gạch sâu 50m, gàu buộc dây qua con lăn và ròng rọc nhờ bò đi xuống dốc kéo lên.",
+      "impact": "Comparison/Result: Chốt lại ưu thế riêng — Swing basket đơn giản ít tốn chi phí xây dựng, còn Rope and bucket giúp nước ngầm sâu trở nên dễ tiếp cận để canh tác."
+    },
+    "modelB7": "Although both traditional methods are designed to supply rural irrigation channels, they differ markedly in water depth and mechanical complexity. In the swing basket system, a simple container made of bamboo or leather is suspended on ropes between two workers. It is dipped into a shallow water source just one to two metres deep, swung upward, and poured directly into canals leading to fields. By contrast, the rope-and-bucket method requires a deep, brick-lined well to be constructed down to fifty metres, fitted with rollers and an overhead pulley. As an ox walks down an earthen slope, the filled bucket is pulled up mechanically and emptied into irrigation channels, making deep groundwater accessible to cultivate crops without constant human lifting.",
+    "band5Vs7": [
+      {
+        "b5": "In picture A, two men put a basket in the water 1–2m deep and throw water to the farm.",
+        "b7": "In the swing basket system, a simple container made of bamboo or leather is dipped into a shallow water source one to two metres deep and poured directly into canals.",
+        "why": "Chuyển sang thể Bị động chuẩn Task 1 ('is dipped ... and poured') và bỏ cách gọi 'In picture A' thiếu học thuật."
+      },
+      {
+        "b5": "In picture B, a cow walks down and pulls a bucket up from a 50m hole with wheels.",
+        "b7": "By contrast, the rope-and-bucket method relies on a 50-metre brick-lined well fitted with rollers and an overhead pulley, where the bucket is pulled up as an ox walks down a slope.",
+        "why": "Dùng liên từ đối chiếu 'By contrast,', từ vựng kỹ thuật 'rollers / pulley' và phối hợp bị động–chủ động mượt mà."
+      },
+      {
+        "b5": "The second way is harder to build, so farmers can get deep water for plants.",
+        "b7": "Although the rope-and-bucket design requires a well to be constructed, it makes deep groundwater accessible to cultivate crops.",
+        "why": "Thay 'get deep water for plants' bằng collocation Unit 9: 'makes deep groundwater accessible to cultivate crops'."
+      }
+    ]
+  },
+  "primaryUpgrade": {
+    "task": "task1",
+    "title": "Nâng cấp Bài mẫu Task 1 Unit 9 lên chuẩn Band 7.5",
+    "band7Model": {
+      "wordCount": 188,
+      "paragraphs": [
+        {
+          "role": "Introduction (Paraphrase chính xác)",
+          "text": "The diagram outlines the structure and operation of a small-scale domestic system designed to harvest and purify rainwater for rural households.",
+          "highlights": [
+            {
+              "phrase": "outlines the structure and operation of",
+              "note": "LR 7.5: Giới thiệu đồng thời cấu tạo thiết bị và quy trình vận hành một cách súc tích."
+            }
+          ]
+        },
+        {
+          "role": "Overview (Khái quát 4 giai đoạn & bản chất)",
+          "text": "Overall, this four-stage gravity-fed process transforms untreated rainfall into water safe for human consumption. Moving from roof collection and three-layer physical filtration to underground storage and UV disinfection, the system relies on low-cost natural materials alongside minimal electrical power.",
+          "highlights": [
+            {
+              "phrase": "gravity-fed process transforms untreated rainfall",
+              "note": "TA & LR 7.5: Tóm gọn bản chất tự chảy của quy trình trước bước bơm cuối."
+            },
+            {
+              "phrase": "safe for human consumption",
+              "note": "LR Unit 9: Đưa cụm học thuật chuẩn ngay trong Overview."
+            }
+          ]
+        },
+        {
+          "role": "Body 1 (Thu gom mái nhà & Lọc đa tầng)",
+          "text": "At the initial stage, rainwater lands on a pitched roof and flows into a gutter fitted with a wire mesh screen, where leaves and coarse debris are trapped. From there, the water is channelled downward through a vertical pipe into a multi-layer filtration chamber. Inside this unit, it passes sequentially through gravel, fine sand, and activated charcoal so that silt, suspended particles, and unpleasant odours are effectively eliminated.",
+          "highlights": [
+            {
+              "phrase": "flows into a gutter fitted with",
+              "note": "GRA 7.5: Phối hợp chuẩn nội động từ chủ động ('flows') và phân từ bị động ('fitted with')."
+            },
+            {
+              "phrase": "passes sequentially through gravel, fine sand, and activated charcoal",
+              "note": "GRA & LR 7.5: 'passes' (chủ động) + 'are effectively eliminated' (bị động) nâng cao hơn 'removed'."
+            }
+          ]
+        },
+        {
+          "role": "Body 2 (Lưu trữ kín & Khử khuẩn ra vòi)",
+          "text": "Once physical filtration is complete, the clarified water drains into a sealed subterranean storage tank, which keeps it cool and shields it from dust, while surplus volume drains away via an overflow pipe. In the final stage, stored water is pumped upward through a UV sterilisation unit to neutralise harmful bacteria, rendering it ready whenever residents turn on a tap.",
+          "highlights": [
+            {
+              "phrase": "sealed subterranean storage tank",
+              "note": "LR 7.5: Paraphrase sắc nét cho 'underground tank'."
+            },
+            {
+              "phrase": "neutralise harmful bacteria, rendering it ready",
+              "note": "GRA 7.5: Cụm phân từ kết quả 'rendering it ready' tạo câu kết mượt mà."
+            }
+          ]
+        }
+      ]
+    },
+    "upgrades": [
+      {
+        "b5": "The diagram shows a simple system that turns dirty rain into clean water for houses.",
+        "b7": "The diagram outlines the structure and operation of a small-scale domestic system designed to harvest and purify rainwater for rural households.",
+        "criterion": "LR"
+      },
+      {
+        "b5": "Water is flowed into a pipe and it is passed through sand and gravel.",
+        "b7": "The water is channelled downward through a vertical pipe and passes sequentially through gravel, fine sand, and activated charcoal.",
+        "criterion": "GRA"
+      },
+      {
+        "b5": "Then water goes to a tank. Then excess water goes out. Finally, a pump pushes it to UV.",
+        "b7": "Once physical filtration is complete, the clarified water drains into a sealed tank, while surplus volume drains away via an overflow pipe.",
+        "criterion": "CC"
+      },
+      {
+        "b5": "Overall, there are four steps from the roof to the tap.",
+        "b7": "Overall, this four-stage gravity-fed process transforms untreated rainfall into water safe for human consumption, relying on natural materials alongside minimal power.",
+        "criterion": "TA"
+      }
+    ]
+  },
+  "writingCompanion": {
+    "task": "task2",
+    "subType": "opinion",
+    "title": "Writing Task 2 (Song hành Unit 9) · Định giá nước sinh hoạt & Bảo tồn nguồn nước ngọt",
+    "minWords": 250,
+    "timeMins": 40,
+    "prompt": "Freshwater shortages are becoming increasingly severe worldwide. Some people believe governments should charge higher prices for heavy water consumption to encourage conservation. To what extent do you agree or disagree?",
+    "visual": null,
+    "analysis": [
+      {
+        "label": "1. Xác định lập trường cân bằng (TR 7.0+)",
+        "detail": "Đề 'To what extent do you agree or disagree?': Lập trường thông minh chuẩn Band 7.5 là Đồng ý phần lớn (largely agree) với biểu giá lũy tiến (tiered pricing) cho mức dùng vượt ngưỡng, NHƯNG nhấn mạnh phải bảo vệ hộ gia đình nghèo để nước sạch vẫn dễ tiếp cận (accessible)."
+      },
+      {
+        "label": "2. Khung luận điểm PEEL 2 thân bài",
+        "detail": "Body 1 (Vì sao tăng giá mức dùng lớn hiệu quả): Chấm dứt thói quen lãng phí ở hộ giàu, sân golf và nhà máy; tạo ngân sách sửa ống rò rỉ và xây hệ thống lọc/tái chế nước. Body 2 (Điều kiện đi kèm & Giới hạn): Giá phẳng tăng đồng loạt sẽ gây hại cho gia đình thu nhập thấp (effect on hygiene); do đó cần chính sách bậc thang + giáo dục cộng đồng."
+      },
+      {
+        "label": "3. Bộ từ vựng & Ngữ pháp Unit 9",
+        "detail": "Vận dụng chuẩn: water supplies, drought, irrigation, accessible to, hygiene, human consumption, account for, benefit from, have an effect on, kết hợp câu bị động và mệnh đề nhượng bộ (Whereas/Although)."
+      }
+    ],
+    "outlineExercises": [
+      {
+        "id": "u09-w2-1",
+        "type": "mcq",
+        "q": "Câu luận điểm (Thesis Statement) nào cho đề 'To what extent do you agree or disagree?' thể hiện tư duy phản biện chuẩn Band 7.0+?",
+        "opts": [
+          "I largely agree that charging higher tariffs for excessive water use encourages conservation, provided basic household volumes remain affordable for low-income families.",
+          "Water is very important for humans and animals, so we must save every drop.",
+          "I agree and disagree because higher prices are good for rich people and bad for poor people.",
+          "This essay will examine water purification and agricultural irrigation in detail."
+        ],
+        "a": 0,
+        "explanation": "Nêu rõ mức độ đồng ý ('largely agree') kèm điều kiện rành mạch ('provided basic volumes remain affordable') giúp Task Response đạt Band 7.5."
+      },
+      {
+        "id": "u09-w2-2",
+        "type": "mcq",
+        "q": "Câu nào kết hợp ĐÚNG ngữ pháp giới từ Unit 9 ('effect on / accessible to / account for')?",
+        "opts": [
+          "Because agriculture and heavy industry account for most freshwater demand, tiered pricing can have a strong effect on waste without making drinking water less accessible to poorer households.",
+          "Agriculture accounts of most water, and higher prices have an effect to poor hygiene.",
+          "Clean water must be accessible for everyone, while industry benefits on cheaper rates.",
+          "One advantage for higher tariffs is that water supplies are flowed better."
+        ],
+        "a": 0,
+        "explanation": "account FOR + danh từ; have an effect ON; accessible TO someone — cả 3 cụm chuẩn xác 100%."
+      },
+      {
+        "id": "u09-w2-3",
+        "type": "mcq",
+        "q": "Đâu là cách phát triển ý phản biện sắc bén cho Body 2 để không bị đánh giá là lập luận một chiều?",
+        "opts": [
+          "Acknowledge that flat price hikes could harm poor families' hygiene, then propose a tiered tariff where basic human consumption stays cheap while luxury overuse is penalised.",
+          "Repeat three times that water is scarce because of global droughts.",
+          "Suggest banning people from showering more than twice a week.",
+          "Add an unrelated paragraph comparing river cruises and desalination plants."
+        ],
+        "a": 0,
+        "explanation": "Đặt lo ngại về công bằng xã hội & vệ sinh (hygiene) đối chiếu với giải pháp biểu giá bậc thang giúp lập luận vừa thực tế vừa chặt chẽ."
+      }
+    ],
+    "modelAnswer": {
+      "wordCount": 254,
+      "paragraphs": [
+        {
+          "role": "Introduction (Bối cảnh + Thesis cân bằng)",
+          "text": "As prolonged droughts and rapid urbanisation strain global water supplies, many policymakers argue that charging higher prices for heavy water consumption is necessary to curb waste and safeguard dwindling aquifers. I largely agree with this approach, provided that basic daily volumes remain affordable and accessible to low-income households.",
+          "highlights": [
+            {
+              "phrase": "strain global water supplies",
+              "note": "LR Unit 9: Kết hợp động từ 'strain' với cụm chuẩn 'water supplies'."
+            },
+            {
+              "phrase": "provided that basic daily volumes remain affordable",
+              "note": "TR & GRA 7.5: Cấu trúc điều kiện 'provided that' làm rõ phạm vi đồng ý."
+            }
+          ]
+        },
+        {
+          "role": "Body 1 (Lợi ích của đánh thuế/tăng giá mức tiêu thụ cao)",
+          "text": "Financial penalties for excessive water use can significantly alter wasteful behaviour. In wealthy urban districts, residents who pay a flat, negligible fee often leave taps running or overwater private lawns without considering the wider environmental cost. Similarly, commercial factories and golf courses, which account for substantial municipal demand, have little incentive to recycle wastewater unless overuse becomes expensive. Furthermore, extra revenue collected from heavy consumers can be invested directly in repairing leaking pipes and constructing rainwater harvesting or water purification facilities.",
+          "highlights": [
+            {
+              "phrase": "account for substantial municipal demand",
+              "note": "LR Unit 9: Dùng 'account for' mượt mà trong ngữ cảnh Task 2."
+            },
+            {
+              "phrase": "can be invested directly in repairing",
+              "note": "GRA Unit 9: Bị động với modal verb ('can be invested') chuẩn xác."
+            }
+          ]
+        },
+        {
+          "role": "Body 2 (Giới hạn công bằng & Giải pháp biểu giá bậc thang)",
+          "text": "Nevertheless, indiscriminate price increases could have a damaging effect on vulnerable communities. Because clean running water is essential for personal hygiene and safe human consumption, raising rates on every drop would force poorer families to cut back on washing or rely on polluted sources. To avoid this unintended harm, governments should adopt tiered pricing: an essential household allowance is supplied cheaply, whereas luxury consumption above that threshold is taxed heavily. Pairing this system with public education and efficient crop irrigation ensures that conservation does not compromise public health.",
+          "highlights": [
+            {
+              "phrase": "have a damaging effect on vulnerable communities",
+              "note": "LR Unit 9: Dùng chuẩn 'effect ON' thay vì lỗi 'effect to'."
+            },
+            {
+              "phrase": "whereas luxury consumption above that threshold is taxed heavily",
+              "note": "GRA 7.5: Đối chiếu bằng 'whereas' + bị động hiện tại đơn."
+            }
+          ]
+        },
+        {
+          "role": "Conclusion (Khẳng định lại lập trường)",
+          "text": "In conclusion, higher charges for excessive water consumption represent an effective tool for protecting scarce freshwater resources and encouraging responsible use across cities and industry, as long as governments shield essential domestic needs through fair, tiered tariffs.",
+          "highlights": [
+            {
+              "phrase": "as long as governments shield essential domestic needs",
+              "note": "TR 7.5: Chốt lại nhất quán quan điểm 'đồng ý có điều kiện' từ Mở bài."
+            }
+          ]
+        }
+      ]
+    },
+    "checklist": [
+      "Nêu rõ mức độ đồng ý ở Mở bài và bảo vệ nhất quán tới Kết bài?",
+      "Mỗi đoạn thân bài triển khai đủ ý giải thích + ví dụ thực tế (hộ giàu, nhà máy, hộ nghèo)?",
+      "Sử dụng chính xác giới từ Unit 9 (account for, accessible to, have an effect on, benefit from)?",
+      "Có dùng ít nhất 2 cấu trúc bị động và liên từ tương phản (whereas, nevertheless, provided that)?"
+    ]
+  }
+}

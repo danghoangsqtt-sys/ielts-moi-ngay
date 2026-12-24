@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "unitId": "u10",
+  "title": "Unit 10 · Speaking Studio (Building design)",
+  "pronunciation": {
+    "focus": "Sentence stress 3 — Nhấn trọng âm để tạo tương phản ý (SB tr.103)",
+    "rulesVi": "Khi muốn đối chiếu hai quan điểm hoặc đặc điểm trái ngược trong Speaking, hãy nhấn mạnh (nói to, rõ và kéo dài nhẹ) cả HAI từ mang nghĩa đối lập nhau (viết HOA dưới đây), kết hợp với các liên từ tương phản như `even though`, `although`, `while` hoặc `whereas`.",
+    "drills": [
+      {
+        "text": "Even though some traDItional houses looked aMAzing back then, most of them seem OLD-fashioned now.",
+        "plain": "Even though some traditional houses looked amazing back then, most of them seem old-fashioned now.",
+        "tip": "Nhấn cặp đối lập thời gian/cảm nhận 'aMAzing' (quá khứ) ↔ 'OLD-fashioned' (hiện tại) để làm bật sự thay đổi."
+      },
+      {
+        "text": "New tower blocks look SLEEK from the OUTside, while their INside layout can feel quite DULL.",
+        "plain": "New tower blocks look sleek from the outside, while their inside layout can feel quite dull.",
+        "tip": "Nhấn mạnh cặp tương phản 'OUTside' ↔ 'INside' và 'SLEEK' ↔ 'DULL' để câu nói có nhịp đối xứng."
+      },
+      {
+        "text": "Our city hospital is quite OLD, whereas our new cultural centre looks MOdern and ATtractive.",
+        "plain": "Our city hospital is quite old, whereas our new cultural centre looks modern and attractive.",
+        "tip": "Đọc dứt khoát cặp 'OLD' ↔ 'MOdern' để giám khảo nghe ra ngay cấu trúc tương phản với 'whereas'."
+      }
+    ]
+  },
+  "expressions7": [
+    {
+      "phrase": "It strikes a great balance between function and aesthetics.",
+      "fn": "nuance",
+      "vi": "Nó tạo được sự cân bằng tuyệt vời giữa công năng và thẩm mỹ.",
+      "ex": "That library strikes a great balance between practical study function and modern aesthetics."
+    },
+    {
+      "phrase": "It blends effortlessly with its external surroundings.",
+      "fn": "emotion",
+      "vi": "Nó hòa quyện nhẹ nhàng với cảnh quan xung quanh bên ngoài.",
+      "ex": "Because of its natural timber roof, the pavilion blends effortlessly with its external surroundings."
+    },
+    {
+      "phrase": "What gives the place real character is ...",
+      "fn": "emotion",
+      "vi": "Điều tạo nên nét riêng thực sự cho nơi đó là ...",
+      "ex": "What gives the old museum real character is its high arched ceiling and warm stone steps."
+    },
+    {
+      "phrase": "It's a bit of an eyesore, to be honest.",
+      "fn": "idiom",
+      "vi": "Thật lòng mà nói, công trình đó hơi chướng mắt / kém thẩm mỹ.",
+      "ex": "Although the cheap concrete tower block solved a housing shortage, it's a bit of an eyesore, to be honest."
+    },
+    {
+      "phrase": "I'm torn between ... and ..., though ...",
+      "fn": "hedging",
+      "vi": "Tôi hơi phân vân giữa ... và ..., tuy nhiên ...",
+      "ex": "I'm torn between preserving every historic house and clearing space for affordable apartments, though adaptive reuse seems wisest."
+    }
+  ],
+  "part1": [
+    {
+      "id": "u10_p1_1",
+      "q": "What types of buildings are there in your hometown or city?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["traditional", "tower block", "timber", "architecture"],
+      "model5": "There are many old houses and tall apartment buildings in my city.",
+      "model7": "My hometown actually has a striking mix of architecture. In the older quarters, you'll still see traditional narrow houses built with brick and timber, whereas newer districts are dominated by sleek glass tower blocks and shopping centres.",
+      "emotionTip": "Áp dụng Sentence stress 3: nhấn rõ cặp đối lập 'traDItional' ↔ 'NEWer' và 'TIMber' ↔ 'GLASS'."
+    },
+    {
+      "id": "u10_p1_2",
+      "q": "Which building in your city do you like the most, and why?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["landmark", "stand out", "appearance", "attractive"],
+      "model5": "I like the central library because it is very big and looks nice near the park.",
+      "model7": "My personal favourite is the municipal library near the river. Rather than trying to stand out with flashy steel walls, its curved timber roof gives it a warm, attractive appearance that welcomes citizens of all ages inside.",
+      "emotionTip": "Nhấn nhẹ ở 'warm, attractive appearance' bằng giọng trầm ấm, thân thiện."
+    },
+    {
+      "id": "u10_p1_3",
+      "q": "What was your high school building like?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["old-fashioned", "decorate", "external surroundings", "enjoyable"],
+      "model5": "My school was an old yellow building with many big trees in the yard.",
+      "model7": "Honestly, it looked a little old-fashioned from the street because it had been constructed decades earlier, yet inside it felt surprisingly bright and enjoyable. Tall shady trees framed the external surroundings, and students often decorated the corridors with seasonal art.",
+      "emotionTip": "Nhấn cặp đối lập 'OLD-fashioned' ↔ 'BRIGHT and enJOYable' để tạo chiều sâu hoài niệm."
+    },
+    {
+      "id": "u10_p1_4",
+      "q": "What facilities did your school or workplace building have?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["flexible", "occupant", "available", "benefit from"],
+      "model5": "It had a library, a computer room, and a small sports yard for students.",
+      "model7": "Aside from standard classrooms, we were lucky to benefit from a spacious science lab and a flexible multi-purpose hall that hosted everything from exams to music nights. There was also a shaded courtyard always available to students during lunch breaks.",
+      "emotionTip": "Dùng chuẩn 'benefit from' và giữ nhịp ngắt mượt trước 'that hosted'."
+    }
+  ],
+  "part2": {
+    "id": "u10_p2_1",
+    "topic": "A building you have enjoyed spending time in",
+    "q": "Describe a building that you have enjoyed spending time in.",
+    "bullets": [
+      "where the building is",
+      "what the building looks like",
+      "how it feels to be inside the building",
+      "and explain why you have enjoyed spending time in this building."
+    ],
+    "prepSec": 60,
+    "minSec": 75,
+    "maxSec": 120,
+    "targetWords": ["architecture", "landmark", "timber", "appearance", "external surroundings", "flexible", "occupant", "enjoyable"],
+    "model7": "I'd love to talk about a newly renovated community bookshop and cultural café in the historic quarter of my city. Although it sits tucked away down a quiet tree-lined lane rather than on a main boulevard, its distinctive architecture makes it a beloved local landmark.\n\nFrom the outside, the building preserves a two-storey colonial brick facade, yet the roof has been redesigned using natural timber and tall glass panels so it blends effortlessly with its leafy external surroundings. Its warm, understated appearance immediately catches your eye without feeling out of place.\n\nStepping inside, the atmosphere feels calm, airy, and wonderfully grounding. Sunlight filters through high windows onto wooden reading tables, and the flexible open-plan ground floor allows occupants to browse art books, attend small acoustic concerts, or work quietly in cosy corners.\n\nI've thoroughly enjoyed spending Sunday afternoons there because it strikes a rare balance between privacy and community warmth. Whenever university deadlines feel overwhelming, sitting by the window with a coffee makes studying genuinely enjoyable rather than a chore."
+  },
+  "part3": [
+    {
+      "id": "u10_p3_1",
+      "q": "Do you think old historic buildings should be knocked down to build modern housing?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "evaluation",
+      "targetWords": ["knock down", "accommodation", "traditional", "appearance"],
+      "model7": "Not wholesale, no. Although rapidly growing cities clearly need more affordable accommodation, knocking down every traditional structure would erase a city's identity and leave every skyline looking identical. A smarter solution is adaptive reuse: engineers can reinforce the old foundations and update the interior plumbing while keeping the historic external appearance intact. Only genuinely unsafe, crumbling blocks with no cultural value should be knocked down.",
+      "structureTip": "Trả lời rõ ràng ('Not wholesale, no') → Công nhận nhu cầu nhà ở → Đề xuất giải pháp cải tạo giữ mặt tiền (adaptive reuse) → Ngoại lệ hợp lý."
+    },
+    {
+      "id": "u10_p3_2",
+      "q": "In what ways are the roles of architects and builders different?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "comparison",
+      "targetWords": ["engineer", "building materials", "construct", "foundations"],
+      "model7": "Even though both professions collaborate closely on every project, their day-to-day focus is quite distinct. Architects mainly work in studios designing the spatial layout, visual appearance, and sunlight flow, whereas builders and structural engineers operate on noisy construction sites turning blueprints into reality—laying solid foundations and assembling heavy building materials like steel and timber. Sadly, architects often earn higher salaries and fame, even though builders do the toughest physical work to construct the building safely.",
+      "structureTip": "Nhấn cặp đối lập 'design in studios' ↔ 'construct on sites' (theo đúng SB tr.103) rồi bổ sung nhận xét công bằng về thu nhập & danh tiếng."
+    },
+    {
+      "id": "u10_p3_3",
+      "q": "Should cities spend public money on impressive landmarks, or prioritise schools and hospitals?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "policy",
+      "targetWords": ["landmark", "citizen", "benefit from", "earthquake-resistant"],
+      "model7": "Essential public services definitely ought to come first. While an iconic landmark can stand out internationally and draw tourism revenue, ordinary citizens benefit far more directly from modern hospitals and safe, earthquake-resistant schools every single day. Having said that, functional buildings do not have to look dreary—with smart, sustainable design, a public library or hospital can itself become an attractive neighbourhood landmark that serves both daily needs and local pride.",
+      "structureTip": "Chốt lập trường ưu tiên dịch vụ công → Nhượng bộ giá trị du lịch của landmark → Gợi ý hướng kết hợp thẩm mỹ ngay trong công trình công cộng."
+    }
+  ]
+}

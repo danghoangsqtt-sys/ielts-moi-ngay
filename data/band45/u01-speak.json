@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "unitId": "u01",
+  "title": "Unit 1 · Speaking Studio (Great places to be)",
+  "pronunciation": {
+    "focus": "Sentence stress 1 — Nhấn trọng âm vào từ mang thông tin mới (SB tr.13)",
+    "rulesVi": "Trong tiếng Anh nói tự nhiên, ta nhấn mạnh (nói to, cao và rõ hơn) vào từ chứa thông tin chính trả lời câu hỏi hoặc thông tin mới, còn từ chức năng (a, the, in, of, to) đọc lướt nhẹ.",
+    "drills": [
+      {
+        "text": "I come from a QUIET subURban street on the OUTskirts of Da Nang.",
+        "plain": "I come from a quiet suburban street on the outskirts of Da Nang.",
+        "tip": "Nhấn 'quiet', 'suburban', 'outskirts' để làm nổi bật không khí nơi sống."
+      },
+      {
+        "text": "What I REAlly appreciate is having EAsy access to GREEN parks.",
+        "plain": "What I really appreciate is having easy access to green parks.",
+        "tip": "Nhấn 'really', 'easy', 'green' để truyền cảm xúc chân thật."
+      },
+      {
+        "text": "It's a VIbrant city, ALthough the RUSH-hour traffic can be EXhausting.",
+        "plain": "It's a vibrant city, although the rush-hour traffic can be exhausting.",
+        "tip": "Nhấn cặp đối lập 'vibrant' ↔ 'exhausting' tạo ngữ điệu chuẩn Band 7+."
+      },
+      {
+        "text": "My HOMEtown has a REPUtation for WELcoming locals and diVERSE street food.",
+        "plain": "My hometown has a reputation for welcoming locals and diverse street food.",
+        "tip": "Nhấn 'hometown', 'reputation', 'welcoming', 'diverse' để câu nghe có sức nặng."
+      }
+    ]
+  },
+  "expressions7": [
+    {
+      "phrase": "What really draws me to ... is ...",
+      "fn": "emotion",
+      "vi": "Điều thực sự cuốn hút tôi ở ... là ...",
+      "ex": "What really draws me to my neighbourhood is the warm sense of community."
+    },
+    {
+      "phrase": "I have mixed feelings about ...",
+      "fn": "nuance",
+      "vi": "Tôi có cảm xúc lẫn lộn về ...",
+      "ex": "I have mixed feelings about rapid urban development because it brings jobs yet erodes quiet spaces."
+    },
+    {
+      "phrase": "I'm not particularly keen on ...",
+      "fn": "hedging",
+      "vi": "Tôi không mấy mặn mà với ... (nâng cấp từ SB tr.13 'not very keen on')",
+      "ex": "I'm not particularly keen on living right beside a busy main road."
+    },
+    {
+      "phrase": "It strikes a nice balance between ... and ...",
+      "fn": "idiom",
+      "vi": "Nó tạo được sự cân bằng dễ chịu giữa ... và ...",
+      "ex": "My hometown strikes a nice balance between modern conveniences and natural scenery."
+    },
+    {
+      "phrase": "One undeniable perk is that ...",
+      "fn": "emotion",
+      "vi": "Một điểm cộng không thể phủ nhận là ...",
+      "ex": "One undeniable perk is that locals have easy access to fresh coastal air."
+    },
+    {
+      "phrase": "On the flip side, ...",
+      "fn": "nuance",
+      "vi": "Ở chiều ngược lại, ...",
+      "ex": "On the flip side, rising housing costs tend to push young families to the suburbs."
+    }
+  ],
+  "part1": [
+    {
+      "id": "u01_p1_1",
+      "q": "Can you tell me what you do? Do you work, or are you a student?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["environment", "lifestyle", "access", "suburban"],
+      "model5": "I am a university student in Hanoi. I study business and live in a small flat near my school.",
+      "model7": "At the moment, I'm a third-year university student majoring in economics. My campus is in a lively urban environment, though I actually commute from a quieter suburban district, which gives me a nice break from the rush.",
+      "emotionTip": "Mở đầu tự nhiên bằng 'At the moment...' và thêm một chi tiết nhỏ về cảm giác cân bằng giữa học tập và nơi ở để tránh trả lời cụt."
+    },
+    {
+      "id": "u01_p1_2",
+      "q": "Where do you come from, and what is it like?",
+      "minSec": 25,
+      "maxSec": 50,
+      "targetWords": ["surround", "landscape", "lifestyle", "reputation"],
+      "model5": "I come from Hue. It is a pretty city with a river and old buildings. People are very friendly.",
+      "model7": "I come from a coastal town in central Vietnam surrounded by green hills and a gentle river. It has a strong reputation for its relaxed lifestyle and rich local culture, so life there feels unhurried compared with bigger industrial cities.",
+      "emotionTip": "Nhấn giọng nhẹ ở 'relaxed lifestyle' và 'unhurried' để truyền tải sự bình yên của quê hương."
+    },
+    {
+      "id": "u01_p1_3",
+      "q": "How would you describe the area where you currently live?",
+      "minSec": 25,
+      "maxSec": 50,
+      "targetWords": ["suburban", "access", "diverse", "crime rate"],
+      "model5": "I live in a tall apartment block in the suburbs. It is quiet and has many shops near my house.",
+      "model7": "I'm currently living in a quiet suburban street on the outskirts of the city. One undeniable perk is that I have easy access to fresh food markets and parks, and because the local crime rate is low, neighbours tend to chat outside in the evenings.",
+      "emotionTip": "Dùng chuẩn giới từ 'in a quiet suburban street' và 'on the outskirts of' từ Unit 1; nói chậm rãi ở cụm 'One undeniable perk'."
+    },
+    {
+      "id": "u01_p1_4",
+      "q": "What do you like about your neighbourhood, and is there anything you dislike?",
+      "minSec": 30,
+      "maxSec": 55,
+      "targetWords": ["local", "feature", "environment", "short of"],
+      "model5": "I like the local food and friendly people. However, I don't like the busy main road because it is noisy.",
+      "model7": "What really draws me to my neighbourhood is the welcoming local community and diverse street food right around the corner. On the flip side, I'm not particularly keen on the heavy rush-hour traffic along the main road, which makes the area feel short of calm during peak hours.",
+      "emotionTip": "Tạo nhịp đối lập rõ giữa 'What really draws me to...' (giọng hào hứng) và 'On the flip side, I'm not particularly keen on...' (giọng chừng mực)."
+    },
+    {
+      "id": "u01_p1_5",
+      "q": "How is your hometown or area changing at the moment?",
+      "minSec": 25,
+      "maxSec": 50,
+      "targetWords": ["industrial", "tall", "influence", "reaction"],
+      "model5": "My town is changing fast. People are building tall apartment blocks and new supermarkets everywhere.",
+      "model7": "It's actually transforming quite rapidly. Several tall apartment blocks and modern cafés are springing up along the riverfront, which gives locals access to new leisure spaces, though I have mixed feelings about losing some of the quiet greenery we grew up with.",
+      "emotionTip": "Kết hợp Hiện tại tiếp diễn ('are springing up') đúng ngữ pháp Unit 1 với câu kết gợi hoài niệm ('the quiet greenery we grew up with')."
+    }
+  ],
+  "part2": {
+    "id": "u01_p2_1",
+    "topic": "A liveable city or place you would love to live in",
+    "q": "Describe a city, town or village where you would really enjoy living in the future.",
+    "bullets": [
+      "where this place is located",
+      "what the environment and local lifestyle are like",
+      "what facilities or features residents have access to",
+      "and explain how living there would make you feel."
+    ],
+    "prepSec": 60,
+    "minSec": 75,
+    "maxSec": 120,
+    "targetWords": ["access", "diverse", "environment", "feature", "landscape", "lifestyle", "reputation", "surround"],
+    "model7": "If I could choose anywhere to settle down in the future, it would definitely be Da Lat, a highland city nestled in central Vietnam. Situated about fifteen hundred metres above sea level, the town is surrounded by pine forests, rolling hills, and misty lakes, creating a remarkably refreshing landscape that feels worlds away from crowded industrial hubs.\n\nWhat really draws me to Da Lat is its gentle, unhurried lifestyle. Unlike major metropolises where inhabitants tend to rush from dawn till dusk, locals there still take time to enjoy morning coffee in cosy wooden cafés. The city also has a well-earned reputation for mild weather, fresh organic produce, and a low crime rate, which makes everyday life feel safe and grounding.\n\nAt the same time, it isn't cut off from modern comforts. Residents have easy access to reliable healthcare, welcoming co-working spaces, and a diverse cultural scene ranging from acoustic music nights to seasonal flower festivals. Perhaps its finest feature is how harmoniously nature and urban life coexist.\n\nLiving there would make me feel deeply restored and creatively inspired. Breathing cool mountain air every morning would ease work stress and remind me to slow down and truly savour each day."
+  },
+  "part3": [
+    {
+      "id": "u01_p3_1",
+      "q": "Why do so many young people prefer living in big cities rather than peaceful villages?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "cause",
+      "targetWords": ["access", "lifestyle", "industrial", "tend to"],
+      "model7": "The primary driver is undoubtedly economic and educational opportunity. In most countries, major industrial and commercial hubs offer far wider access to specialised universities, high-paying jobs, and professional networks than rural villages can provide. Beyond careers, younger generations tend to crave a dynamic, diverse lifestyle with concerts, international cuisine, and vibrant social circles. On the flip side, many only realise later in life how exhausting high rents and constant traffic can be, which is why some eventually return to the suburbs.",
+      "structureTip": "Điểm chính (cơ hội kinh tế/học tập) → Mở rộng nhu cầu trải nghiệm xã hội → Nhượng bộ nhẹ ('On the flip side...')."
+    },
+    {
+      "id": "u01_p3_2",
+      "q": "Do you think a higher average income automatically makes a country's inhabitants happier?",
+      "minSec": 40,
+      "maxSec": 75,
+      "area": "evaluation",
+      "targetWords": ["income", "status", "environment", "outcome"],
+      "model7": "Not necessarily, at least once basic needs like housing, healthcare, and nutrition are met. Research into national well-being often concludes that mid-income societies with strong family ties and a clean natural environment can achieve higher life satisfaction than wealthier nations obsessed with social status. When people constantly work overtime just to afford luxury goods, they end up short of time for relationships and rest. Ultimately, a sustainable outcome depends far more on work-life balance and community trust than on income figures alone.",
+      "structureTip": "Trả lời trực diện ('Not necessarily...') → Giải thích ngưỡng nhu cầu cơ bản vs. áp lực địa vị → Chốt lại bằng yếu tố cân bằng sống."
+    },
+    {
+      "id": "u01_p3_3",
+      "q": "What can city planners do to lower crime rates and improve residents' daily quality of life?",
+      "minSec": 40,
+      "maxSec": 75,
+      "area": "solution",
+      "targetWords": ["crime rate", "environment", "locals", "feature"],
+      "model7": "Rather than relying solely on policing, planners should focus on designing safer, more connected neighbourhoods. Improving street lighting, creating walkable green spaces, and investing in reliable public transport naturally bring more locals outdoors, which tends to deter street crime and build mutual trust. Another vital feature is mixed-income housing so that poorer areas are not isolated from good schools and jobs. When inhabitants feel proud of their surroundings and supported by local facilities, the community becomes both safer and far happier.",
+      "structureTip": "Giải pháp thiết kế không gian công cộng → Giải thích cơ chế giảm tội phạm → Bổ sung quy hoạch nhà ở hòa nhập → Kết quả cộng đồng."
+    }
+  ]
+}

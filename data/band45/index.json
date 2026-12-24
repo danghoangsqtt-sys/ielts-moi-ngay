@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "courseId": "complete-ielts-4-5",
   "title": "Ôn Tập Trung Band 4–5",
-  "subtitle": "Complete IELTS (Bands 4–5) · 10 Units · Đọc · Nghe (Audio gốc) · Từ vựng · Ngữ pháp · Viết & Boss Fight",
+  "subtitle": "Complete IELTS (Bands 4–5 → 7.0+) · 10 Units · Đọc · Nghe · Từ vựng · Ngữ pháp · Xưởng Câu & Viết (Task 1 & 2) · Nói (Part 1–3) & Boss Fight",
   "writingRefFile": "./data/band45/writing-ref.json",
   "practiceTestFile": "./data/band45/practice-test.json",
   "units": [
@@ -26,8 +26,12 @@
         "outlineEx": 4,
         "boss": 10,
         "readingQ": 11,
-        "listeningQ": 25
-      }
+        "listeningQ": 25,
+        "slab": 4,
+        "spk": 9
+      },
+      "proFile": "./data/band45/u01-pro.json",
+      "speakFile": "./data/band45/u01-speak.json"
     },
     {
       "id": "u02",
@@ -51,8 +55,12 @@
         "readingQ": 20,
         "listeningQ": 10,
         "steps": 11,
-        "priFrom": 4
-      }
+        "priFrom": 4,
+        "slab": 3,
+        "spk": 8
+      },
+      "proFile": "./data/band45/u02-pro.json",
+      "speakFile": "./data/band45/u02-speak.json"
     },
     {
       "id": "u03",
@@ -74,8 +82,12 @@
         "outlineEx": 4,
         "boss": 10,
         "readingQ": 11,
-        "listeningQ": 10
-      }
+        "listeningQ": 10,
+        "slab": 3,
+        "spk": 8
+      },
+      "proFile": "./data/band45/u03-pro.json",
+      "speakFile": "./data/band45/u03-speak.json"
     },
     {
       "id": "u04",
@@ -97,8 +109,12 @@
         "outlineEx": 4,
         "boss": 10,
         "readingQ": 12,
-        "listeningQ": 10
-      }
+        "listeningQ": 10,
+        "slab": 3,
+        "spk": 8
+      },
+      "proFile": "./data/band45/u04-pro.json",
+      "speakFile": "./data/band45/u04-speak.json"
     },
     {
       "id": "u05",
@@ -119,8 +135,12 @@
         "outlineEx": 4,
         "boss": 10,
         "readingQ": 15,
-        "listeningQ": 10
-      }
+        "listeningQ": 10,
+        "slab": 3,
+        "spk": 8
+      },
+      "proFile": "./data/band45/u05-pro.json",
+      "speakFile": "./data/band45/u05-speak.json"
     },
     {
       "id": "u06",
@@ -141,8 +161,12 @@
         "outlineEx": 4,
         "boss": 10,
         "readingQ": 11,
-        "listeningQ": 7
-      }
+        "listeningQ": 7,
+        "slab": 3,
+        "spk": 8
+      },
+      "proFile": "./data/band45/u06-pro.json",
+      "speakFile": "./data/band45/u06-speak.json"
     },
     {
       "id": "u07",
@@ -163,8 +187,12 @@
         "outlineEx": 4,
         "boss": 10,
         "readingQ": 13,
-        "listeningQ": 10
-      }
+        "listeningQ": 10,
+        "slab": 3,
+        "spk": 8
+      },
+      "proFile": "./data/band45/u07-pro.json",
+      "speakFile": "./data/band45/u07-speak.json"
     },
     {
       "id": "u08",
@@ -185,8 +213,12 @@
         "outlineEx": 4,
         "boss": 10,
         "readingQ": 12,
-        "listeningQ": 10
-      }
+        "listeningQ": 10,
+        "slab": 3,
+        "spk": 8
+      },
+      "proFile": "./data/band45/u08-pro.json",
+      "speakFile": "./data/band45/u08-speak.json"
     },
     {
       "id": "u09",
@@ -207,8 +239,12 @@
         "outlineEx": 4,
         "boss": 10,
         "readingQ": 12,
-        "listeningQ": 10
-      }
+        "listeningQ": 10,
+        "slab": 3,
+        "spk": 8
+      },
+      "proFile": "./data/band45/u09-pro.json",
+      "speakFile": "./data/band45/u09-speak.json"
     },
     {
       "id": "u10",
@@ -229,8 +265,14 @@
         "outlineEx": 4,
         "boss": 10,
         "readingQ": 14,
-        "listeningQ": 10
-      }
+        "listeningQ": 10,
+        "slab": 3,
+        "spk": 8
+      },
+      "proFile": "./data/band45/u10-pro.json",
+      "speakFile": "./data/band45/u10-speak.json"
     }
-  ]
+  ],
+  "speakingRefFile": "./data/band45/speaking-ref.json",
+  "languageRefFile": "./data/band45/language-ref.json"
 }

@@ -85,7 +85,7 @@ try {
   cdp.on((m, p) => {
     if (m === 'Runtime.consoleAPICalled' && p.type === 'error') errors.push('CONSOLE: ' + p.args.map((a) => a.value ?? a.description).join(' '));
     if (m === 'Runtime.exceptionThrown') errors.push('EXC: ' + (p.exceptionDetails?.exception?.description || p.exceptionDetails?.text));
-    if (m === 'Network.responseReceived' && p.response.status >= 400 && !/\/api\/(pulse|tts|dict)\b/.test(p.response.url)) {
+    if (m === 'Network.responseReceived' && p.response.status >= 400 && !/\/api\/(pulse|tts|dict)\b|api\.dictionaryapi\.dev\/api\/v2\/entries\//.test(p.response.url)) {
       errors.push(`NET ${p.response.status}: ${p.response.url}`);
     }
   });
@@ -223,12 +223,12 @@ try {
   }
   console.log('✓ 6. Toàn bộ 10 Units (U1–U10) đầy đủ 4 tab, SRS U5, Line Graph U7, Process Diagram U9 & 0 tràn ngang');
 
-  // Test 7 (v1.92): Toàn bộ 10/10 Units có đủ 6 mục (Đọc + Nghe audio gốc + sơ đồ/bản đồ) + IELTS Practice Test
+  // Test 7 (v1.92 → v3.26): Toàn bộ 10/10 Units có đủ 7 mục (Từ vựng · Ngữ pháp · Đọc · Nghe · Viết · Nói · Boss) + IELTS Practice Test
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   for (let n = 1; n <= 10; n++) {
     const id = 'u' + String(n).padStart(2, '0');
     const pills = await cdp.eval(`document.querySelectorAll('[data-open-unit="${id}"] .b45-pill').length`);
-    assert(pills === 6, `Hub ${id} phải có đủ 6 mục (hiện ${pills})`);
+    assert(pills === 7, `Hub ${id} phải có đủ 7 mục (hiện ${pills})`);
   }
   await cdp.eval(`document.querySelector('[data-open-unit="u01"]').click()`);
   assert(await waitFor(cdp, `document.querySelector('[data-utab="reading"]') && document.querySelector('[data-utab="listening"]')`, 4000), 'Unit 1 thiếu tab Đọc/Nghe');
@@ -353,8 +353,29 @@ try {
   assert(!ov9, 'Test 9 bị tràn ngang ở 390px');
   console.log('✓ 9. Tra từ toàn bộ Band 4–5 (Practice Test · Writing Ref · Grammar/.vp-pop · Reading + Exam Lock · Listening · Writing Model · Flashcard)');
 
+  // Test 10 (v3.26.0 · Phase 41A–41D): Xưởng Lập Câu, Viết Tự Do PEEL, Song song Task 1/2, Speaking Studio & Reference Hub 4 tab
+  await cdp.eval(`document.querySelector('#fcExit').click()`);
+  assert(await waitFor(cdp, `document.querySelector('[data-utab="writing"]') && document.querySelector('[data-utab="speaking"]')`, 4000), 'Unit 1 phải có cả tab Viết & tab Nói');
+  await cdp.eval(`document.querySelector('[data-utab="writing"]').click()`);
+  assert(await waitFor(cdp, `document.querySelectorAll('[data-wsub]').length === 4`, 4000), 'Tab Viết phải có đủ 4 sub-tab (Xưởng Câu · Viết Tự Do · Task 1 · Task 2)');
+  await cdp.eval(`document.querySelector('[data-wsub="slab"]').click()`);
+  assert(await waitFor(cdp, `document.querySelector('#slInput') && document.querySelector('#slOpenRef')`, 4000), 'Xưởng Lập Câu phải hiển thị #slInput & #slOpenRef');
+  await cdp.eval(`document.querySelector('[data-wsub="free"]').click()`);
+  assert(await waitFor(cdp, `document.querySelector('#fwDraft') && document.querySelector('#fwSubmit')`, 4000), 'Viết Tự Do PEEL phải hiển thị #fwDraft & #fwSubmit');
+  await cdp.eval(`document.querySelector('[data-wsub="companion"]').click()`);
+  assert(await waitFor(cdp, `document.querySelector('#wcDraft') && document.querySelector('#wcSubmit')`, 4000), 'Task song hành (Task 2 của U1) phải hiển thị #wcDraft & #wcSubmit');
+  await cdp.eval(`document.querySelector('[data-utab="speaking"]').click()`);
+  assert(await waitFor(cdp, `document.querySelector('#b45SpkOpenRef') && document.querySelectorAll('[data-spk-sub]').length === 4`, 4000), 'Speaking Studio phải có 4 sub-tab & #b45SpkOpenRef');
+  await cdp.eval(`document.querySelector('#b45SpkOpenRef').click()`);
+  assert(await waitFor(cdp, `document.querySelectorAll('[data-reftab]').length === 4`, 4000), 'Reference Hub phải có đủ 4 tab (Writing · Checklist 7.0+ · Speaking Ref · POS & Lập câu)');
+  await cdp.eval(`document.querySelector('[data-reftab="gram"]').click()`);
+  assert(await waitFor(cdp, `document.body.innerText.includes('POS Blueprint') && document.body.innerText.includes('Word Formation')`, 4000), 'Language Reference phải hiển thị POS Blueprint & Word Formation');
+  const ov10 = await cdp.eval(`document.documentElement.scrollWidth > window.innerWidth + 2`);
+  assert(!ov10, 'Test 10 (Phase 41 Band 7.0+) bị tràn ngang ở 390px');
+  console.log('✓ 10. Phase 41 Band 7.0+ (Xưởng Lập Câu · Viết Tự Do PEEL · Song song Task 1/2 · Speaking Studio · Reference Hub 4 tab · 0 tràn ngang)');
+
   assert(errors.length === 0, 'Có lỗi console/runtime: ' + errors.join(' | '));
-  console.log('\nALL PASS (9/9) · 0 console errors!');
+  console.log('\nALL PASS (10/10) · 0 console errors!');
 } catch (err) {
   console.error(err);
   process.exitCode = 1;

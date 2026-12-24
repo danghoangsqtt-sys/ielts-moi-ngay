@@ -11,7 +11,7 @@ export function db() {
       const d = r.result;
       for (const s of STORES) if (!d.objectStoreNames.contains(s)) d.createObjectStore(s, { keyPath: 'id' });
     };
-    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    r.onsuccess = () => res(r.result); r.onerror = () => { dbp = null; rej(r.error); };
   });
 }
 
@@ -20,7 +20,7 @@ export async function tx(store, mode, fn) {
   return new Promise((res, rej) => {
     const t = d.transaction(store, mode); let out; const r = fn(t.objectStore(store));
     if (r && 'onsuccess' in r) r.onsuccess = () => { out = r.result; };
-    t.oncomplete = () => res(out); t.onerror = () => rej(t.error);
+    t.oncomplete = () => res(out); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('IndexedDB transaction bị huỷ'));
   });
 }
 

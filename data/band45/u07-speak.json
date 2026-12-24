@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "unitId": "u07",
+  "title": "Unit 7 · Speaking Studio (Literacy skills)",
+  "pronunciation": {
+    "focus": "Word stress 2 — Đặt đúng trọng âm ở từ học thuật nhiều âm tiết (SB tr.66)",
+    "rulesVi": "Khi nói các từ học thuật 3–4 âm tiết về giáo dục và đọc viết, đặt sai trọng âm dễ làm người nghe hiểu nhầm. Lưu ý các từ đuôi '-tion' luôn nhấn ngay âm tiết TRƯỚC '-tion' (imagiNAtion, eduCAtion), và phân biệt động từ/danh từ nhiều âm tiết (enROLment, aSSIGNment, ilLIterate, parTIcularly).",
+    "drills": [
+      {
+        "text": "Children like reading with PARents, parTIcularly at BEDtime, because it helps them reLAX.",
+        "plain": "Children like reading with parents, particularly at bedtime, because it helps them relax.",
+        "tip": "Nhấn âm 1 ở 'PARents', âm 2 ở 'parTIcularly' (/pəˈtɪk.jə.lə.li/) và âm 2 ở 'reLAX'."
+      },
+      {
+        "text": "Books nourish children's imagiNAtion and form an imPORtant part of SECondary eduCAtion.",
+        "plain": "Books nourish children's imagination and form an important part of secondary education.",
+        "tip": "Nhấn ngay trước '-tion' ở 'imagiNAtion' & 'eduCAtion'; nhấn âm 2 ở 'imPORtant' và âm 1 ở 'SECondary'."
+      },
+      {
+        "text": "DisCUSsing a written aSSIGNment in a small tuTOrial boosts enROLment and prevents adults from staying ilLIterate.",
+        "plain": "Discussing a written assignment in a small tutorial boosts enrolment and prevents adults from staying illiterate.",
+        "tip": "Nhấn âm 2 ở toàn bộ nhóm từ cốt lõi Unit 7: 'disCUSsing', 'aSSIGNment', 'tuTOrial', 'enROLment', 'ilLIterate'."
+      }
+    ]
+  },
+  "expressions7": [
+    {
+      "phrase": "From my perspective, ... / In my view, ...",
+      "fn": "nuance",
+      "vi": "Theo góc nhìn của tôi, ... (giới thiệu quan điểm rõ ràng cho Part 3 — SB tr.66)",
+      "ex": "In my view, early reading habits are essential for lifelong curiosity."
+    },
+    {
+      "phrase": "One major reason is that ...",
+      "fn": "nuance",
+      "vi": "Một lý do lớn là ... (nối lý do mạch lạc theo cấu trúc SB tr.66)",
+      "ex": "One major reason is that printed books keep children away from distracting notifications."
+    },
+    {
+      "phrase": "I found myself completely absorbed in ...",
+      "fn": "emotion",
+      "vi": "Tôi thấy mình bị cuốn hoàn toàn vào ... (mô tả cảm xúc đọc sách Part 2)",
+      "ex": "I found myself completely absorbed in the chapters about memory and focus."
+    },
+    {
+      "phrase": "When I'm under pressure, I tend to ...",
+      "fn": "hedging",
+      "vi": "Khi chịu áp lực, tôi có xu hướng ...",
+      "ex": "When I'm under pressure before deadlines, I tend to skim articles first to extract key facts."
+    },
+    {
+      "phrase": "It disrupts the natural flow of ...",
+      "fn": "idiom",
+      "vi": "Nó làm gián đoạn dòng chảy tự nhiên của ...",
+      "ex": "Checking messages every few minutes disrupts the natural flow of reading."
+    },
+    {
+      "phrase": "Nothing quite compares to ...",
+      "fn": "emotion",
+      "vi": "Không gì sánh bằng ... (nhấn mạnh sở thích cá nhân chân thật)",
+      "ex": "Nothing quite compares to turning crisp paper pages in a quiet library."
+    }
+  ],
+  "part1": [
+    {
+      "id": "u07_p1_1",
+      "q": "Do you enjoy reading in your free time, or do you mostly read for your studies or work?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["assignment", "be engaged in", "flow", "concentrate"],
+      "model5": "I usually read for my university assignments, and sometimes I read short stories before sleeping.",
+      "model7": "Honestly, most of my weekday reading revolves around university assignments and academic articles. However, I still try to read fiction for twenty minutes before bed because when I'm engaged in a compelling story, the natural flow helps me unwind and concentrate far better the next morning.",
+      "emotionTip": "Mở đầu thật thà ('Honestly...') rồi nhấn nhẹ 'compelling story' để tạo sự tương phản giữa học tập và thư giãn."
+    },
+    {
+      "id": "u07_p1_2",
+      "q": "Do you prefer reading printed books or ebooks on a screen?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["ebook", "key facts", "concentrate", "under pressure"],
+      "model5": "I prefer paper books because ebooks hurt my eyes when I read for a long time.",
+      "model7": "I use both, depending on the situation. Ebooks are brilliant when I'm travelling or working under pressure and need to search for key facts quickly. Still, nothing quite compares to printed books for deep study, since paper makes it much easier to annotate margins and concentrate without screen fatigue.",
+      "emotionTip": "Nói rõ hai ngữ cảnh ('Ebooks are brilliant when...' vs. 'nothing quite compares to...') để câu trả lời tinh tế, không một chiều."
+    },
+    {
+      "id": "u07_p1_3",
+      "q": "Did you often visit libraries when you were younger, or do you use them now?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["tutorial", "fill out a form", "make progress", "attend a lecture"],
+      "model5": "Yes, I went to my school library when I was a child to borrow comic books.",
+      "model7": "Yes, I used to spend hours in our local library as a teenager—I still remember feeling excited when I first filled out a form for my own library card. Nowadays, I mainly visit the university library right after attending lectures or tutorials because the quiet atmosphere helps me make steady progress on essays.",
+      "emotionTip": "Thêm chi tiết kỷ niệm nhỏ ('excited when I first filled out a form') giúp câu trả lời Part 1 ấm áp và chân thật."
+    },
+    {
+      "id": "u07_p1_4",
+      "q": "What kind of reading material do you find easiest or hardest to concentrate on?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["outline", "effectively", "brochure", "concentrate"],
+      "model5": "I like reading travel magazines, but long science articles are very hard for me.",
+      "model7": "Short travel brochures or well-structured feature articles are effortless to follow because their ideas are laid out clearly. By contrast, dense technical reports without a clear outline make it tough to concentrate, unless I jot down a quick summary to process the points effectively.",
+      "emotionTip": "Đặt đúng trọng âm từ 'brochure' (/ˈbrəʊ.ʃər/) và 'effectively', giữ nhịp nói tự nhiên, mạch lạc."
+    }
+  ],
+  "part2": {
+    "id": "u07_p2_1",
+    "topic": "A book or article that helped you in your studies",
+    "q": "Describe a book or article that you enjoyed reading for your studies.",
+    "bullets": [
+      "what the book or article was about",
+      "why you read it",
+      "how long it took you to read",
+      "and explain why you enjoyed reading it."
+    ],
+    "prepSec": 60,
+    "minSec": 75,
+    "maxSec": 120,
+    "targetWords": ["assignment", "outline", "key facts", "be engaged in", "concentrate", "flow", "effectively", "make progress"],
+    "model7": "A piece of reading I genuinely enjoyed for my studies was a practical guidebook on academic reading and essay structure called How to Read Smartly. It focused on how students can skim long texts for a rough outline, identify key facts quickly, and avoid getting stuck on unfamiliar vocabulary.\n\nI originally picked it up last semester because I was preparing a demanding research assignment and felt completely overwhelmed under pressure. My tutor actually recommended it during a weekly tutorial after noticing that I spent too long re-reading the same paragraphs.\n\nBecause the chapters were concise and written in plain language, it only took me about four evenings—roughly three hours in total—to finish the whole book. I read a printed copy in the library so I could underline examples without screen distractions.\n\nWhat made me enjoy it so much was how immediately useful it felt. Unlike dry textbooks, every chapter included short exercises that kept me actively engaged in testing new techniques like chunking. As soon as I applied its advice, the flow of my reading improved dramatically, I could concentrate for longer stretches, and I began to make steady progress across all my subjects effectively."
+  },
+  "part3": [
+    {
+      "id": "u07_p3_1",
+      "q": "How important is it for children to read books, and why do some adults dislike reading?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "cause_evaluation",
+      "targetWords": ["essential", "be engaged in", "under pressure", "concentrate"],
+      "model7": "In my view, regular reading is absolutely essential for children. One major reason is that stories nourish their imagination and expand vocabulary naturally; another is that bedtime reading with parents helps young children calm down and relax. As for why some adults avoid reading, many associate books with boring school exams where they had to read under pressure. After a long workday, tired adults also find it easier to watch short videos than to concentrate on a lengthy chapter.",
+      "structureTip": "Bám sát SB tr.66: mở bằng 'In my view' + nối 2 lý do ('One major reason is that... another is that...') rồi trả lời vế 2 về người lớn."
+    },
+    {
+      "id": "u07_p3_2",
+      "q": "What problems do adults face in daily life if they are illiterate or struggle with reading and writing?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "impact",
+      "targetWords": ["illiterate", "unemployment rate", "fill out a form", "qualify"],
+      "model7": "From my perspective, being illiterate creates enormous practical and emotional barriers. On a practical level, adults who cannot read easily struggle to fill out official forms at banks or hospitals, understand medicine instructions, or qualify for skilled training programmes—which directly pushes up local unemployment rates. Emotionally, they often feel embarrassed to ask strangers for help, making everyday tasks like reading job adverts or safety brochures unexpectedly stressful.",
+      "structureTip": "Chia 2 khía cạnh rõ ràng: Hệ quả thực tế (đơn từ, việc làm, tỷ lệ thất nghiệp) → Hệ quả tâm lý (ngại ngùng, áp lực lặng lẽ)."
+    },
+    {
+      "id": "u07_p3_3",
+      "q": "How can schools and communities encourage people of all ages to read more?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "solution",
+      "targetWords": ["enrol", "enrolment", "feedback", "make progress"],
+      "model7": "To reverse declining reading habits, initiatives need to make books welcoming rather than intimidating. Schools can let students choose engaging titles and discuss ideas in friendly book clubs instead of grading every page. At the community level, free evening literacy classes with simple enrolment procedures and supportive tutor feedback can encourage adults to enrol without fear of judgement. Once learners experience how enjoyable reading feels, they naturally make steady progress.",
+      "structureTip": "Tách 2 cấp độ giải pháp (nhà trường cho giới trẻ → cộng đồng cho người lớn) và nhấn trọng âm chuẩn ở 'enROLment' / 'enROL'."
+    }
+  ]
+}

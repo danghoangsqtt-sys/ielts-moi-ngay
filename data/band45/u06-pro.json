@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 1,
+  "unitId": "u06",
+  "title": "Unit 6 · Nâng cấp Band 7.0+ (Being human)",
+  "wbSpotlights": [
+    {
+      "id": "u06-wb1",
+      "title": "Chính tả Hậu tố kinh điển & Cặp practise / practice (SB tr.58 & WB tr.36)",
+      "items": [
+        {
+          "phrase": "achievement / argument / development",
+          "pos": "Noun suffixes (-ment)",
+          "vi": "'achievement' giữ nguyên 'e' (vì 'ie' + v + e); 'argument' bỏ 'e' sau 'u'; 'development' KHÔNG có 'e' giữa p–m",
+          "ex": "Reaching the top is rarely an overnight achievement; it requires years of steady development."
+        },
+        {
+          "phrase": "careful / skilful / successful / useful",
+          "pos": "Adjective suffix (-ful)",
+          "vi": "Mọi tính từ kết thúc bằng '-ful' CHỈ CÓ 1 CHỮ L ở cuối (tránh lỗi 'carefull', 'sucessfull', 'usefull')",
+          "ex": "Careful planning and skilful time management are far more useful than relying on luck."
+        },
+        {
+          "phrase": "beginning / happened / unnecessary / laziness",
+          "pos": "Consonant doubling & y → i",
+          "vi": "'beginning' & 'planning' gấp đôi 'n'; 'happened' giữ 1 'n'; 'unnecessary' (2 chữ n, 2 chữ s); 'laziness' & 'happiness' đổi y → i",
+          "ex": "At the beginning of a career, unnecessary self-doubt can hold back even talented graduates."
+        },
+        {
+          "phrase": "practise (v) vs. practice (n)",
+          "pos": "British English spelling",
+          "vi": "Chuẩn Anh–Anh (IELTS): động từ viết 'practise' (chữ s), danh từ viết 'practice' (chữ c)",
+          "ex": "Musicians who practise deliberately every morning turn daily practice into lasting mastery."
+        }
+      ]
+    },
+    {
+      "id": "u06-wb2",
+      "title": "Sắc thái Câu điều kiện (if / unless) & Chủ đề TV Talent Shows (SB tr.58 & WB tr.35–36)",
+      "items": [
+        {
+          "phrase": "Unless + S + V (khẳng định), S + will not...",
+          "pos": "First conditional (no double negative)",
+          "vi": "'Unless' = 'If ... not', nên mệnh đề 'unless' luôn chia khẳng định Hiện tại đơn và KHÔNG dùng 'will'",
+          "ex": "Unless TV talent show winners keep refining their craft, their sudden fame will quickly fade."
+        },
+        {
+          "phrase": "If + Present simple, Present simple / modal",
+          "pos": "Zero & First conditional",
+          "vi": "Dùng Zero conditional cho quy luật tâm lý hiển nhiên; dùng 'can/may/might' thay 'will' để tạo sắc thái hedging Band 7+",
+          "ex": "If viewers treat talent contests purely as light entertainment, producers may prioritise drama over genuine skill."
+        },
+        {
+          "phrase": "overnight celebrity vs. long-term public image",
+          "pos": "Collocation (TV talent shows)",
+          "vi": "Tư duy phản biện SB tr.58: phân biệt khả năng phát hiện tài năng nhanh (identifying raw talent) với tính giải trí thương mại",
+          "ex": "While televised talent shows can identify raw vocal ability, protecting a lasting public image demands discipline."
+        },
+        {
+          "phrase": "wealthy background vs. quality of life",
+          "pos": "Contrastive phrasing (WB tr.35)",
+          "vi": "Đối chiếu xuất thân khá giả (wealthy background) hay việc lương cao (well-paid job) với chất lượng cuộc sống thật sự",
+          "ex": "A well-paid job improves material comfort, yet meaningful relationships remain the vital element of quality of life."
+        }
+      ]
+    }
+  ],
+  "sentenceLab": [
+    {
+      "id": "sl1",
+      "theme": "Tài năng bẩm sinh, luyện tập kỷ luật & câu điều kiện (if / unless)",
+      "posSlots": [
+        { "pos": "N", "word": "natural ability / achievement", "vi": "năng khiếu bẩm sinh / thành tựu" },
+        { "pos": "V", "word": "practise / succeed", "vi": "luyện tập / thành công" },
+        { "pos": "Adj", "word": "determined / skilful", "vi": "quyết tâm / khéo léo" },
+        { "pos": "Adv", "word": "consistently / genuinely", "vi": "đều đặn / thực sự" },
+        { "pos": "Prep", "word": "in / without", "vi": "trong / nếu không có" },
+        { "pos": "Conj", "word": "unless / even if", "vi": "trừ khi / ngay cả khi" }
+      ],
+      "seedWords": ["natural ability", "practise", "determined", "succeed", "skilful", "key to success"],
+      "colloc": "succeed in doing sth",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết một câu đơn dùng đúng 'succeed in + V-ing' và 'natural ability' để nói về điều kiện thành công trong nghệ thuật hoặc thể thao.",
+          "formula": "S + succeed in + V-ing + through + N",
+          "mustInclude": ["succeed", "natural ability"],
+          "minWords": 11,
+          "model": "Musicians rarely succeed in getting to the top on natural ability alone.",
+          "tips": "Nhớ 'succeed' là động từ đi với 'in + V-ing' (không viết 'I am succeed') và 'key to success' dùng giới từ 'to'."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Điều kiện 'unless'",
+          "pattern": "unless|if|whereas|although",
+          "promptVi": "Viết câu điều kiện với 'Unless' (không phủ định kép, không 'will' trong mệnh đề unless) chứng minh người có năng khiếu vẫn cần luyện tập đều đặn.",
+          "formula": "Unless + talented + S + practise..., S + will struggle to...",
+          "mustInclude": ["practise", "determined"],
+          "minWords": 16,
+          "model": "Unless gifted performers practise consistently and stay determined, they will struggle to become truly skilful.",
+          "tips": "Kiểm tra chính tả Anh–Anh: động từ 'practise' (s) và tính từ 'skilful' (1 chữ l ở giữa và cuối)."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["may", "tend to", "rarely"],
+          "promptVi": "Viết câu Band 7.5 kết hợp điều kiện và sắc thái cảm xúc về sự kiên trì: ngay cả khi tài năng giúp mở cánh cửa đầu tiên, sự bền bỉ mới biến thành tích thành niềm tự hào lâu dài.",
+          "formula": "While natural ability may..., lasting achievement tends to depend on...",
+          "mustInclude": ["natural ability", "achievement", "key to success"],
+          "minWords": 20,
+          "band5": "If you have talent, you can win first, but working hard is the key to success for a long time.",
+          "band75": "While natural ability may offer an encouraging head start, sustained daily practice remains the true key to success if individuals hope to turn early promise into lasting personal achievement.",
+          "nuanceNote": "Dùng hedging 'may offer', chuyển 'working hard' thành 'sustained daily practice' và giữ chuẩn chính tả 'achievement' + 'practice' (danh từ)."
+        }
+      ]
+    },
+    {
+      "id": "sl2",
+      "theme": "Truyền hình tìm kiếm tài năng (TV talent shows), hình ảnh công chúng & áp lực",
+      "posSlots": [
+        { "pos": "N", "word": "image / demand", "vi": "hình ảnh / nhu cầu" },
+        { "pos": "V", "word": "identify / reject", "vi": "nhận diện / từ chối" },
+        { "pos": "Adj", "word": "talented / unexpected", "vi": "tài năng / bất ngờ" },
+        { "pos": "Adv", "word": "rapidly / superficially", "vi": "nhanh chóng / hời hợt" },
+        { "pos": "Prep", "word": "from / beyond", "vi": "từ / vượt ra ngoài" },
+        { "pos": "Conj", "word": "although / whether", "vi": "mặc dù / liệu rằng" }
+      ],
+      "seedWords": ["talented", "identify", "reject", "image", "unexpected", "encourage"],
+      "colloc": "public image",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu đơn nêu vai trò của các cuộc thi truyền hình trong việc phát hiện thí sinh tài năng từ nhiều xuất thân khác nhau.",
+          "formula": "Televised shows + can identify + talented + from + background",
+          "mustInclude": ["identify", "talented"],
+          "minWords": 11,
+          "model": "Televised talent contests can quickly identify talented singers from modest family backgrounds.",
+          "tips": "Dùng đúng giới từ 'from ... background' và tính từ 'talented' (không viết 'talent singers')."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Mệnh đề quan hệ",
+          "pattern": "although|even though|whereas|which",
+          "promptVi": "Dùng 'Although' để phản biện: mặc dù chương trình giúp thí sinh nổi tiếng bất ngờ, ban tổ chức thường chú trọng hình ảnh công chúng hơn kỹ năng chuyên môn.",
+          "formula": "Although..., producers tend to prioritise + public image + over...",
+          "mustInclude": ["unexpected", "image"],
+          "minWords": 16,
+          "model": "Although talent shows can bring unexpected fame, television producers often value a dramatic public image more than genuine musical skill.",
+          "tips": "Cụm 'dramatic public image' tạo sắc thái phân tích truyền thông chuẩn Task 2 SB tr.58."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["often", "can", "arguably"],
+          "promptVi": "Viết câu Band 7.5 có cảm xúc đồng cảm với thí sinh bị loại: việc bị từ chối công khai trên sóng truyền hình có thể làm tổn thương sự tự tin của người trẻ nếu thiếu sự động viên đúng cách.",
+          "formula": "Being rejected..., can arguably discourage..., unless + encourage...",
+          "mustInclude": ["reject", "encourage"],
+          "minWords": 20,
+          "band5": "When judges reject young singers on TV, they feel very sad and stop singing.",
+          "band75": "Being harshly rejected before millions of viewers can arguably undermine a young contestant's confidence, unless mentors encourage them to view setbacks as temporary feedback rather than final failure.",
+          "nuanceNote": "Dùng bị động danh động từ 'Being harshly rejected', hedging 'arguably undermine', và cấu trúc 'encourage sb to V' kết hợp 'unless' chuẩn Band 7.5."
+        }
+      ]
+    },
+    {
+      "id": "sl3",
+      "theme": "Tiền bạc, nghề nghiệp lương cao & chất lượng cuộc sống (Being human)",
+      "posSlots": [
+        { "pos": "N", "word": "quality of life / charity", "vi": "chất lượng sống / từ thiện" },
+        { "pos": "V", "word": "demand / graduate", "vi": "đòi hỏi / tốt nghiệp" },
+        { "pos": "Adj", "word": "wealthy / generous", "vi": "giàu có / hào phóng" },
+        { "pos": "Adv", "word": "ultimately / genuinely", "vi": "sau cùng / thực sự" },
+        { "pos": "Prep", "word": "from / toward", "vi": "từ / hướng tới" },
+        { "pos": "Conj", "word": "whereas / provided that", "vi": "trong khi / miễn là" }
+      ],
+      "seedWords": ["wealthy", "well-paid job", "quality of life", "vital element", "charity", "generous", "graduate"],
+      "colloc": "vital element of",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu đơn giải thích nhiều sinh viên tốt nghiệp nỗ lực để có một công việc lương cao và cuộc sống ổn định.",
+          "formula": "Many graduates + work hard to secure + a well-paid job",
+          "mustInclude": ["graduate", "well-paid job"],
+          "minWords": 11,
+          "model": "Many university graduates strive to secure a well-paid job soon after completing their degree.",
+          "tips": "Nhớ dấu gạch ngang ở 'a well-paid job' khi đứng trước danh từ, và dùng 'graduate from' nếu kèm tên trường."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Mệnh đề quan hệ",
+          "pattern": "whereas|although|even though|which",
+          "promptVi": "Dùng 'whereas' hoặc 'although' để đối chiếu: thu nhập cao mang lại tiện nghi, nhưng sự cân bằng công việc và các mối quan hệ mới là yếu tố thiết yếu cho chất lượng cuộc sống.",
+          "formula": "Although + wealthy / well-paid job..., S + remain + a vital element of + quality of life",
+          "mustInclude": ["vital element", "quality of life"],
+          "minWords": 16,
+          "model": "Although a well-paid job ensures financial security, supportive relationships remain a vital element of overall quality of life.",
+          "tips": "'quality of life' là cụm danh từ không đếm được [U] — dùng 'overall quality of life' (không thêm 'a')."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["often", "tend to", "arguably"],
+          "promptVi": "Viết câu Band 7.5 diễn tả chiều sâu nhân văn: những người thành đạt hào phóng đóng góp cho từ thiện thường cảm thấy hạnh phúc bền vững hơn người chỉ chạy theo địa vị giàu sang.",
+          "formula": "Wealthy individuals who are generous..., often experience...",
+          "mustInclude": ["wealthy", "generous", "charity"],
+          "minWords": 20,
+          "band5": "Rich people who give money to charity feel happier than people who only want more money.",
+          "band75": "Wealthy individuals who are generous with their time and resources toward local charity initiatives tend to experience deeper fulfilment than those who pursue financial status alone.",
+          "nuanceNote": "Thay 'rich people' bằng 'Wealthy individuals', dùng collocation 'generous with ... toward ...' và hedging 'tend to experience deeper fulfilment'."
+        }
+      ]
+    }
+  ],
+  "freeWriting": {
+    "title": "Viết tự do · Các chương trình tìm kiếm tài năng trên TV: Giá trị hay Giải trí?",
+    "prompt": "Write a cohesive paragraph (90–140 words) giving your view on whether televised talent shows are a reliable way to discover genuine talent or mainly entertainment. Use at least 5 Unit 6 words and one conditional sentence.",
+    "minWords": 90,
+    "vocabGoal": { "min": 5, "max": 8 },
+    "recommendedWords": ["talented", "natural ability", "practise", "identify", "image", "succeed", "vital element", "determined"],
+    "peelGuide": {
+      "claim": "Câu chủ đề (Point): Nêu rõ nhận định cân bằng — TV talent shows giúp phát hiện nhanh người có năng khiếu nhưng vẫn thiên về giải trí.",
+      "reason": "Giải thích (Explain): Vì thời lượng truyền hình ngắn, chương trình thường ưu tiên câu chuyện cảm xúc hoặc hình ảnh công chúng hơn quá trình rèn luyện.",
+      "evidence": "Ví dụ & Điều kiện (Example + If/Unless): Dùng câu điều kiện với 'unless' chỉ ra rằng thí sinh thắng giải vẫn dễ chìm nghỉm nếu không luyện tập nghiêm túc.",
+      "impact": "Kết nối & Sắc thái (Link/Emotion): Chốt lại thành công thật sự cần sự bền bỉ thầm lặng sau ánh đèn sân khấu."
+    },
+    "modelB7": "Televised talent shows serve as an exciting platform to identify raw natural ability, yet they function primarily as commercial entertainment rather than a reliable measure of lasting artistry. Because television ratings depend on drama and charismatic public image, producers frequently highlight emotional backstories over technical mastery. Certainly, winning a national broadcast can launch a gifted singer from an ordinary background overnight. However, unless talented contestants remain determined and continue to practise daily after the cameras turn off, their initial fame fades rapidly. Ultimately, television can spotlight potential, but disciplined effort off-stage remains the vital element needed to truly succeed.",
+    "band5Vs7": [
+      {
+        "b5": "TV talent shows can find talented people, but they are mostly for fun and viewers.",
+        "b7": "Televised talent shows serve as an exciting platform to identify raw natural ability, yet they function primarily as commercial entertainment.",
+        "why": "Paraphrase 'TV' -> 'Televised', 'find' -> 'identify raw natural ability', và 'for fun' -> 'commercial entertainment'."
+      },
+      {
+        "b5": "If singers don't practice after the show, they will not be famous later.",
+        "b7": "Unless talented contestants remain determined and continue to practise daily after the cameras turn off, their initial fame fades rapidly.",
+        "why": "Dùng 'Unless' chuẩn ngữ pháp + động từ Anh–Anh 'practise' + hình ảnh sinh động 'after the cameras turn off'."
+      },
+      {
+        "b5": "Working hard is the most important thing to be successful in music.",
+        "b7": "Ultimately, television can spotlight potential, but disciplined effort off-stage remains the vital element needed to truly succeed.",
+        "why": "Áp dụng cụm 'vital element' của Unit 6 và đối lập 'spotlight potential' với 'disciplined effort off-stage'."
+      }
+    ]
+  },
+  "primaryUpgrade": {
+    "task": "task2",
+    "title": "Nâng cấp Bài mẫu Task 2 Unit 6 (Talent vs. Hard work) lên chuẩn Band 7.5",
+    "band7Model": {
+      "wordCount": 254,
+      "paragraphs": [
+        {
+          "role": "Introduction (Mở bài sắc nét & lập trường rõ)",
+          "text": "Opinions remain divided over whether reaching the pinnacle of sport, music, or business relies chiefly on inborn talent or sustained personal effort. While I acknowledge that natural ability provides a noticeable early advantage, I firmly believe that disciplined hard work is the decisive factor behind enduring success.",
+          "highlights": [
+            {
+              "phrase": "reaching the pinnacle of",
+              "note": "LR 7.5: Nâng cấp học thuật cho 'getting to the top of' mà vẫn giữ đúng nghĩa Unit 6."
+            },
+            {
+              "phrase": "the decisive factor behind enduring success",
+              "note": "TR & LR 7.5: Khẳng định quan điểm dứt khoát và dùng 'enduring success' thay cho 'success for a long time'."
+            }
+          ]
+        },
+        {
+          "role": "Body 1 (Thừa nhận năng khiếu nhưng chỉ ra giới hạn)",
+          "text": "Admittedly, natural aptitude can accelerate initial progress and help individuals stand out early. In music or athletics, for instance, a child born with exceptional coordination or vocal range will master foundational techniques faster than peers who lack those traits. Likewise, televised talent competitions often propel gifted young performers into sudden prominence and lucrative contracts. Nevertheless, innate talent without commitment rarely produces lasting achievement; unless naturally gifted individuals practise methodically and accept constructive criticism, more persistent rivals will eventually overtake them.",
+          "highlights": [
+            {
+              "phrase": "propel gifted young performers into sudden prominence",
+              "note": "LR 7.5: Lồng ghép góc nhìn TV talent shows SB tr.58 với động từ 'propel' cực tự nhiên."
+            },
+            {
+              "phrase": "unless naturally gifted individuals practise methodically",
+              "note": "GRA 7.5: Câu điều kiện Zero conditional với 'unless' + chính tả chuẩn 'practise'."
+            }
+          ]
+        },
+        {
+          "role": "Body 2 (Sức mạnh quyết định của nỗ lực bền bỉ)",
+          "text": "Conversely, determined effort enables ordinary people to overcome modest starting points and achieve remarkable mastery. Consider elite footballers or classical violinists: even the most skilful professionals devote thousands of hours to refining subtle daily habits that separate winners from runners-up. The same principle applies in modern commerce, where numerous self-made entrepreneurs saw early proposals rejected repeatedly yet succeeded because they treated setbacks as practical lessons rather than final defeats. If individuals cultivate resilience, seek honest feedback, and stay focused under constant pressure, they can steadily build genuine expertise regardless of their family background.",
+          "highlights": [
+            {
+              "phrase": "devote thousands of hours to refining subtle daily habits",
+              "note": "LR & GRA 7.5: Cấu trúc chuẩn 'devote time to + V-ing' với sắc thái sâu sắc."
+            },
+            {
+              "phrase": "treated setbacks as practical lessons rather than final defeats",
+              "note": "LR 7.5: Diễn đạt tâm lý kiên trì sắc sảo, giàu cảm hứng."
+            },
+            {
+              "phrase": "If individuals cultivate resilience, seek honest feedback, and stay focused under constant pressure, they can steadily build genuine expertise",
+              "note": "GRA 7.5: Câu điều kiện chuẩn với modal 'can' (hedging)."
+            }
+          ]
+        },
+        {
+          "role": "Conclusion (Kết bài cô đọng)",
+          "text": "In conclusion, although inborn talent may open initial doors, it remains an incomplete asset on its own. Ultimately, consistent hard work and determination are the vital elements that transform potential into genuine, long-term achievement.",
+          "highlights": [
+            {
+              "phrase": "transform potential into genuine, long-term achievement",
+              "note": "TR & LR 7.5: Tóm tắt hai vế hài hòa và chốt lại cụm 'vital elements' + 'achievement'."
+            }
+          ]
+        }
+      ]
+    },
+    "upgrades": [
+      {
+        "b5": "Talent helps people learn fast at first, but if they are lazy they will fail.",
+        "b7": "While natural aptitude can accelerate initial progress, unless gifted individuals practise methodically, more persistent rivals will eventually overtake them.",
+        "criterion": "GRA"
+      },
+      {
+        "b5": "Many rich businesspeople failed many times before, so hard work is more important.",
+        "b7": "Numerous self-made entrepreneurs saw early proposals rejected repeatedly yet succeeded because they treated setbacks as lessons rather than defeats.",
+        "criterion": "LR"
+      },
+      {
+        "b5": "For example, footballers practice every day. Also, businessmen try hard.",
+        "b7": "Consider elite footballers or classical violinists... The same principle applies in commerce, where numerous self-made entrepreneurs...",
+        "criterion": "CC"
+      },
+      {
+        "b5": "I think both talent and hard work are good, and people should try their best.",
+        "b7": "While I acknowledge that natural ability provides a noticeable early advantage, I firmly believe that disciplined hard work is the decisive factor behind enduring success.",
+        "criterion": "TR"
+      }
+    ]
+  },
+  "writingCompanion": {
+    "task": "task1",
+    "subType": "table",
+    "title": "Writing Task 1 (Song hành Unit 6) · Bảng khảo sát Yếu tố Thành công theo Độ tuổi",
+    "minWords": 150,
+    "timeMins": 20,
+    "prompt": "The table below shows the results of a 2024 survey in which adults across three age groups selected the factors they considered most important for career success (respondents could choose more than one factor). Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "visual": {
+      "table": {
+        "headers": [
+          "Factor behind career success",
+          "Aged 18–29 (%)",
+          "Aged 30–49 (%)",
+          "Aged 50+ (%)"
+        ],
+        "rows": [
+          [
+            "Hard work and determination",
+            "62%",
+            "74%",
+            "81%"
+          ],
+          [
+            "Educational qualifications",
+            "68%",
+            "55%",
+            "44%"
+          ],
+          [
+            "Professional connections",
+            "48%",
+            "61%",
+            "39%"
+          ],
+          [
+            "Natural ability / talent",
+            "41%",
+            "29%",
+            "22%"
+          ],
+          [
+            "Wealthy family background",
+            "27%",
+            "18%",
+            "15%"
+          ]
+        ]
+      }
+    },
+    "analysis": [
+      {
+        "label": "1. Xác định thì & cách đọc Bảng (TA 7.0+)",
+        "detail": "Khảo sát năm 2024 đã hoàn tất → Dùng thì Quá khứ đơn (selected, viewed, ranked, stood at). Lưu ý tổng các cột vượt 100% vì người tham gia được chọn nhiều yếu tố — tránh nói '62% tổng số phiếu', hãy nói '62 percent of respondents aged 18–29'."
+      },
+      {
+        "label": "2. Overview 2 điểm nhấn sắc nét",
+        "detail": "(1) 'Hard work and determination' dẫn đầu ở nhóm 30–49 và 50+ (tăng dần theo tuổi: 62% → 81%), trong khi nhóm trẻ 18–29 ưu tiên bằng cấp ('Educational qualifications': 68%) nhất. (2) 'Wealthy family background' và 'Natural ability' ít được đánh giá cao nhất ở mọi lứa tuổi, đặc biệt giảm mạnh ở nhóm lớn tuổi."
+      },
+      {
+        "label": "3. Nhóm thông tin Body 1 & Body 2",
+        "detail": "Body 1: Hai yếu tố hàng đầu (Hard work & Educational qualifications) — nêu rõ sự đảo chiều vị trí giữa nhóm 18–29 và hai nhóm lớn tuổi hơn. Body 2: Ba yếu tố còn lại (Professional connections đạt đỉnh ở nhóm trung niên 30–49 là 61%; Natural ability & Wealthy family background cùng giảm dần theo độ tuổi)."
+      }
+    ],
+    "outlineExercises": [
+      {
+        "id": "u06-w1-1",
+        "type": "mcq",
+        "q": "Câu Overview nào tóm tắt chính xác nhất xu hướng nổi bật của bảng số liệu trên?",
+        "opts": [
+          "Overall, older respondents placed greater value on hard work and determination, whereas young adults prioritised educational qualifications, and family wealth ranked lowest across all age groups.",
+          "Overall, 62% of young adults chose hard work and 68% chose education, while 81% of older people chose hard work.",
+          "Overall, natural ability was considered the single most important factor by every age group in 2024.",
+          "Overall, the three age groups had identical opinions on all five factors behind career success."
+        ],
+        "a": 0,
+        "explanation": "Overview chuẩn Band 7.5 nêu bật sự đối lập giữa nhóm trẻ (ưu tiên bằng cấp) và nhóm lớn tuổi (ưu tiên nỗ lực) cùng cực trị thấp nhất (wealthy family background) mà không liệt kê số % cụ thể."
+      },
+      {
+        "id": "u06-w1-2",
+        "type": "mcq",
+        "q": "Vì sao câu '48 percent of respondents aged 18–29 selected professional connections' chính xác hơn 'Professional connections made up 48 percent of all answers'?",
+        "opts": [
+          "Vì người tham gia được chọn nhiều yếu tố cùng lúc, nên số % tính trên tỷ lệ người ở mỗi nhóm tuổi chứ không phải tỷ trọng chia tổng 100%.",
+          "Vì 'percentage' luôn phải đứng trước con số 48.",
+          "Vì bảng số liệu này nói về năm 2024 nên không được dùng từ 'percent'.",
+          "Vì nhóm 30–49 tuổi có 61% nên các nhóm khác không được tính."
+        ],
+        "a": 0,
+        "explanation": "Hiểu đúng bản chất bảng khảo sát đa lựa chọn giúp tránh lỗi sai logic dữ liệu (TA) rất hay gặp ở Task 1."
+      },
+      {
+        "id": "u06-w1-3",
+        "type": "mcq",
+        "q": "Câu nào miêu tả hợp lý và nâng điểm GRA nhất cho nhóm 30–49 tuổi ở yếu tố 'Professional connections' (61%)?",
+        "opts": [
+          "Unlike the other factors, professional connections peaked among mid-career adults aged 30–49 at 61 percent, noticeably higher than the 39 percent recorded for those over 50.",
+          "Professional connections was 61% in 30–49, and it was 48% in 18–29 and 39% in 50+.",
+          "Mid-career adults were 61 percentage for professional connections.",
+          "People aged 30–49 think connections are 61% better than natural ability."
+        ],
+        "a": 0,
+        "explanation": "Làm nổi bật đặc điểm bất đối xứng ('Unlike the other factors... peaked among mid-career adults') kết hợp so sánh đối chiếu và dùng đúng 'percent'."
+      }
+    ],
+    "modelAnswer": {
+      "wordCount": 188,
+      "paragraphs": [
+        {
+          "role": "Introduction",
+          "text": "The table compares the proportions of adults across three age brackets who identified five specific factors as crucial to career success in a 2024 survey.",
+          "highlights": [
+            {
+              "phrase": "across three age brackets who identified",
+              "note": "LR 7.5: Paraphrase 'three age groups selected' bằng 'age brackets' và động từ Unit 6 'identified'."
+            }
+          ]
+        },
+        {
+          "role": "Overview",
+          "text": "Overall, belief in hard work and determination strengthened steadily with age, overtaking educational qualifications as the top choice among respondents over 30. Conversely, natural talent and a wealthy background were rated least decisive across every demographic.",
+          "highlights": [
+            {
+              "phrase": "strengthened steadily with age, overtaking",
+              "note": "TA & GRA 7.5: Khái quát xu hướng tăng theo tuổi và sự đảo ngôi ở nhóm trên 30 tuổi."
+            }
+          ]
+        },
+        {
+          "role": "Body 1 (Top two factors: Effort & Education)",
+          "text": "Among adults aged 18–29, educational qualifications led at 68 percent, slightly ahead of hard work and determination at 62 percent. By contrast, older cohorts reversed this priority: 74 percent of 30–49-year-olds and 81 percent of those aged 50 and over cited determination, whereas support for formal qualifications fell sharply to 55 percent and 44 percent respectively.",
+          "highlights": [
+            {
+              "phrase": "older cohorts reversed this priority",
+              "note": "LR 7.5: 'older cohorts' thay thế tự nhiên cho 'older age groups' và làm rõ sự đối lập."
+            }
+          ]
+        },
+        {
+          "role": "Body 2 (Remaining three factors & Mid-career peak)",
+          "text": "Professional connections followed a distinct pattern, peaking among mid-career adults aged 30–49 at 61 percent compared with 48 percent of younger participants and just 39 percent of the oldest group. Meanwhile, perceived importance of natural ability declined steadily from 41 percent in the 18–29 group to 22 percent among over-50s. Wealthy family background ranked lowest throughout, falling from 27 percent among young adults to only 15 percent for the oldest respondents.",
+          "highlights": [
+            {
+              "phrase": "followed a distinct pattern, peaking among mid-career adults",
+              "note": "CC & GRA 7.5: Nhấn mạnh sự khác biệt hình chuông của 'Professional connections' (đỉnh ở 30–49)."
+            }
+          ]
+        }
+      ]
+    },
+    "checklist": [
+      "Đạt tối thiểu 150 từ và chia 4 đoạn rõ ràng (Intro → Overview → Body 1 → Body 2)?",
+      "Dùng đúng thì Quá khứ đơn cho khảo sát năm 2024 và dùng chuẩn 'percent' sau con số?",
+      "Overview nêu rõ được sự đối lập giữa nhóm trẻ (ưu tiên bằng cấp) và nhóm lớn tuổi (ưu tiên nỗ lực)?",
+      "Không cộng gộp sai bản chất bảng đa lựa chọn (diễn đạt là '% of respondents in each age group')?"
+    ]
+  }
+}

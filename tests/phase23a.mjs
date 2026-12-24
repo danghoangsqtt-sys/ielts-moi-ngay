@@ -117,15 +117,15 @@ test('23A.3 petDisplayInfo mở khóa kỹ năng theo Lv, EXP khó hơn, Thiện
   const simHunger = { slots: [{ ...createPetInstance('hoa_ho'), hunger: 5, thirst: 100, clean: 100, affection: 60, lastPatAt: now - 60 * 3600e3 }], lastTickAt: now - 60 * 3600e3 };
   applyTimeDecay(simHunger, now);
   ok(simHunger.slots[0].affection < 20, 'Không xoa đầu phải tụt Thiện cảm');
-  ok(simHunger.slots[0].dead === true && simHunger.slots[0].deathCause.includes('đói'), 'Đói kéo dài phải chết');
+  ok(simHunger.slots[0].dead === false && simHunger.slots[0].mood === 0 && petDisplayInfo(simHunger.slots[0]).neglected === true, 'D3 nhẹ nhàng: đói kéo dài không chết, chỉ tụt tâm trạng & neglected');
 
   const simThirst = { slots: [{ ...createPetInstance('thuy_long'), hunger: 100, thirst: 0, clean: 100 }], lastTickAt: now - 26 * 3600e3 };
   applyTimeDecay(simThirst, now);
-  ok(simThirst.slots[0].dead === true && simThirst.slots[0].deathCause.includes('khát'), 'Khát nước kéo dài phải chết');
+  ok(simThirst.slots[0].dead === false && simThirst.slots[0].mood === 0 && petDisplayInfo(simThirst.slots[0]).neglected === true, 'D3 nhẹ nhàng: khát kéo dài không chết, chỉ tụt tâm trạng');
 
   const simDirty = { slots: [{ ...createPetInstance('moc_mieu'), hunger: 100, thirst: 100, clean: 0 }], lastTickAt: now - 26 * 3600e3 };
   applyTimeDecay(simDirty, now);
-  ok(simDirty.slots[0].dead === true && simDirty.slots[0].deathCause.includes('tắm'), 'Không tắm kéo dài phải chết');
+  ok(simDirty.slots[0].dead === false && simDirty.slots[0].mood === 0 && petDisplayInfo(simDirty.slots[0]).neglected === true, 'D3 nhẹ nhàng: bẩn kéo dài không chết, chỉ tụt tâm trạng');
 
   ok(PET_ITEMS.revive_amulet && PET_ITEMS.revive_amulet.effect.revive, 'Phải có vật phẩm Trường Sinh Linh Giá');
 });

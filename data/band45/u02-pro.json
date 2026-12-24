@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "unitId": "u02",
+  "title": "Unit 2 · Nâng cấp Band 7.0+ (People's lives)",
+  "wbSpotlights": [
+    {
+      "id": "u02-wb1",
+      "title": "Quy tắc thêm -ed & bẫy chính tả hay gặp (SB tr.25 & WB tr.17)",
+      "items": [
+        {
+          "phrase": "admitted / occurred / preferred / stopped",
+          "pos": "1 âm tiết hoặc trọng âm cuối (CVC)",
+          "vi": "Gấp đôi phụ âm cuối trước -ed khi động từ 1 âm tiết hoặc 2 âm tiết nhấn âm cuối kết thúc bằng 1 nguyên âm + 1 phụ âm (trừ w, x, y)",
+          "ex": "Major social shifts occurred rapidly when young adults preferred moving to industrial cities."
+        },
+        {
+          "phrase": "developed / happened / remembered / opened",
+          "pos": "Trọng âm KHÔNG rơi vào âm tiết cuối",
+          "vi": "KHÔNG gấp đôi phụ âm cuối vì trọng âm rơi vào âm đầu/giữa (de-VEL-oped, HAP-pened, re-MEM-bered) — lỗi Band 5 rất hay viết 'developped'",
+          "ex": "Children remembered how neighbours helped one another whenever difficulties happened."
+        },
+        {
+          "phrase": "carried / studied / worried vs. stayed / played / destroyed",
+          "pos": "Phụ âm + y → -ied | Nguyên âm + y → -yed",
+          "vi": "Đổi -y thành -ied nếu trước -y là phụ âm (carry → carried); giữ nguyên -y nếu trước -y là nguyên âm (stay → stayed, destroy → destroyed)",
+          "ex": "Older siblings carried heavy water buckets while younger children stayed near the courtyard."
+        },
+        {
+          "phrase": "moved / saved / decided / lived",
+          "pos": "Động từ tận cùng bằng -e",
+          "vi": "Chỉ thêm -d (không nhân đôi chữ -e hoặc giữ -y sai cách); kiểm tra kỹ trong bài kể quá khứ",
+          "ex": "Families saved money by cooking together and lived under the same roof for decades."
+        }
+      ]
+    },
+    {
+      "id": "u02-wb2",
+      "title": "Từ nối also / and / but / however & Đề mở rộng Cộng đồng nhỏ (SB tr.25 & WB tr.17)",
+      "items": [
+        {
+          "phrase": "However, ... / Also, ...",
+          "pos": "Đầu câu + dấu phẩy (,)",
+          "vi": "Theo SB tr.25, 'however' và 'also' có thể đứng đầu câu để chuyển ý hoặc bổ sung luận điểm (luôn kèm dấu phẩy sau 'However,')",
+          "ex": "Tight-knit villages offered warmth. However, limited job prospects pushed youths elsewhere."
+        },
+        {
+          "phrase": "Clause 1, and / but + Clause 2",
+          "pos": "Liên từ đẳng lập nối 2 mệnh đề",
+          "vi": "Dùng 'and' và 'but' để nối 2 mệnh đề trong một câu; tránh lạm dụng mở đầu câu học thuật bằng 'And' hoặc 'But' trong IELTS Writing",
+          "ex": "Parents worked long hours, but grandparents fostered a strong sense of belonging at home."
+        },
+        {
+          "phrase": "Although ... (KHÔNG viết 'Although ... but')",
+          "pos": "Cặp nhượng bộ chuẩn Band 7.0+",
+          "vi": "Không bao giờ dùng song song 'Although + S + V, but + S + V' hay 'Because + S + V, so + S + V'",
+          "ex": "Although small communities lacked modern conveniences, residents rarely felt isolated."
+        },
+        {
+          "phrase": "Living in a small community vs. a large city",
+          "pos": "Đề Task 2 mở rộng (SB tr.25 Ex.7)",
+          "vi": "So sánh cộng đồng nhỏ (gắn kết, an toàn, ít cơ hội nghề nghiệp, dễ nhàm chán) với đô thị lớn (năng động, nhiều việc làm, dễ xa cách hàng xóm)",
+          "ex": "Small villages nurtured lifelong bonds, whereas sprawling cities prioritise career mobility over neighbourly closeness."
+        }
+      ]
+    }
+  ],
+  "sentenceLab": [
+    {
+      "id": "sl1",
+      "theme": "Gia đình nhiều thế hệ & gắn kết tình cảm",
+      "posSlots": [
+        { "pos": "N", "word": "upbringing / sense of belonging", "vi": "sự nuôi dưỡng / cảm giác thuộc về" },
+        { "pos": "V", "word": "foster / spend", "vi": "nuôi dưỡng / dành (thời gian)" },
+        { "pos": "Adj", "word": "emotional / resilient", "vi": "về mặt cảm xúc / kiên cường" },
+        { "pos": "Adv", "word": "undoubtedly / primarily", "vi": "chắc chắn / chủ yếu" },
+        { "pos": "Prep", "word": "despite / coupled with", "vi": "mặc dù / kết hợp với" },
+        { "pos": "Conj", "word": "whereas / as a consequence", "vi": "trong khi / hệ quả là" }
+      ],
+      "seedWords": ["foster", "sense of belonging", "upbringing", "bond", "undoubtedly"],
+      "colloc": "foster a strong sense of belonging",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết một câu đơn chia thì Quá khứ đơn nêu rõ việc lớn lên trong gia đình nhiều thế hệ đã nuôi dưỡng sự gắn kết bền chặt và cảm giác thuộc về cho trẻ em.",
+          "formula": "Past Subject + fostered + Adj + N + Prep Phrase",
+          "mustInclude": ["foster", "sense of belonging"],
+          "minWords": 11,
+          "model": "Growing up in a large family fostered a deep sense of belonging among siblings.",
+          "tips": "Chú ý dùng đúng collocation 'foster a sense of belonging' và chia quá khứ đơn 'fostered'."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Kết quả",
+          "pattern": "whereas|although|despite|coupled with",
+          "promptVi": "Dùng 'although' hoặc 'despite' để nối hai vế: dù thiếu tiện nghi vật chất, sự nuôi dưỡng trong gia đình đông con đã giúp trẻ trở nên kiên cường về mặt cảm xúc.",
+          "formula": "Despite + N/V-ing, S + V + resilient/emotional...",
+          "mustInclude": ["upbringing", "resilient"],
+          "minWords": 16,
+          "model": "Despite having fewer material possessions at home, children from a traditional upbringing often became emotionally resilient adults.",
+          "tips": "Sau 'Despite' luôn là danh từ hoặc V-ing (tuyệt đối không viết 'Despite of' hay 'Despite + S + V')."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["tend to", "often", "undoubtedly"],
+          "promptVi": "Viết câu Band 7.5 phân tích chiều sâu: những bữa cơm gia đình kết hợp với thời gian chất lượng bên ông bà chắc chắn đã tạo điểm tựa tinh thần quý giá cho tuổi thơ.",
+          "formula": "Quality time..., coupled with..., undoubtedly + V + emotional...",
+          "mustInclude": ["quality time", "bond"],
+          "minWords": 20,
+          "band5": "Children spent good time with grandparents and had happy feelings with their big family.",
+          "band75": "Spending quality time with grandparents, coupled with daily shared meals, undoubtedly forged an enduring emotional bond that anchored children through stressful periods.",
+          "nuanceNote": "Dùng 'coupled with' nối hai nguồn hỗ trợ và động từ giàu hình ảnh 'forged an enduring emotional bond' giúp câu tự nhiên đạt Band 7.5."
+        }
+      ]
+    },
+    {
+      "id": "sl2",
+      "theme": "Áp lực tài chính, học tập & thiếu nguồn lực",
+      "posSlots": [
+        { "pos": "N", "word": "drawback / pressure", "vi": "hạn chế / áp lực" },
+        { "pos": "V", "word": "lack / outweigh", "vi": "thiếu / vượt trội hơn" },
+        { "pos": "Adj", "word": "stressful / independent", "vi": "căng thẳng / tự lập" },
+        { "pos": "Adv", "word": "severely / academically", "vi": "nghiêm trọng / về mặt học thuật" },
+        { "pos": "Prep", "word": "regarding / rather than", "vi": "liên quan tới / thay vì" },
+        { "pos": "Conj", "word": "as a result / consequently", "vi": "kết quả là / do đó" }
+      ],
+      "seedWords": ["drawback", "lack", "resource", "pressure", "as a result"],
+      "colloc": "face severe financial pressure",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu đơn nêu một bất lợi của gia đình đông con: cha mẹ thường thiếu nguồn lực tài chính để đầu tư đồng đều cho mọi đứa trẻ.",
+          "formula": "One major drawback + was + that + S + lacked + resource...",
+          "mustInclude": ["drawback", "resource"],
+          "minWords": 11,
+          "model": "One notable drawback was that large households often lacked sufficient financial resources.",
+          "tips": "'lack' khi là động từ đi trực tiếp với tân ngữ ('lacked resources', không thêm 'of')."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Mệnh đề hệ quả",
+          "pattern": "consequently|as a result|while|although",
+          "promptVi": "Dùng '; consequently,' hoặc '; as a result,' để nối nguyên nhân (chi phí nuôi nhiều con cao) với kết quả (anh chị lớn phải tự lập sớm thay vì học tiếp).",
+          "formula": "Clause 1; consequently, S + V + independent + rather than...",
+          "mustInclude": ["independent", "rather than"],
+          "minWords": 16,
+          "model": "Raising six children strained household budgets; consequently, older teenagers became independent early rather than pursuing university degrees.",
+          "tips": "Dùng dấu chấm phẩy trước 'consequently,' và theo sau 'rather than' bằng V-ing đồng dạng."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["could", "often", "tend to"],
+          "promptVi": "Viết câu đánh giá cân bằng về áp lực học tập và tài chính: việc thiếu phòng học yên tĩnh có thể cản trở kết quả học tập, dù tuổi thơ vẫn vô tư.",
+          "formula": "While..., the lack of + N + could severely + V + academically",
+          "mustInclude": ["lack", "academically"],
+          "minWords": 20,
+          "band5": "Many brothers made noise, so children could not study good at home.",
+          "band75": "While shared bedrooms often felt carefree and lively, a persistent lack of quiet study space could severely restrict children's ability to excel academically.",
+          "nuanceNote": "Thay 'made noise' bằng 'a persistent lack of quiet study space' và kết hợp trạng từ 'severely' + 'academically' đạt chuẩn LR 7.5."
+        }
+      ]
+    },
+    {
+      "id": "sl3",
+      "theme": "Tuổi thơ ngoài trời, kỹ năng sống & cộng đồng nhỏ",
+      "posSlots": [
+        { "pos": "N", "word": "pastime / neighborhood", "vi": "trò tiêu khiển / khu phố" },
+        { "pos": "V", "word": "acquire / encourage", "vi": "tiếp thu / khuyến khích" },
+        { "pos": "Adj", "word": "carefree / risky", "vi": "vô tư / mạo hiểm" },
+        { "pos": "Adv", "word": "unsupervised / physically", "vi": "không giám sát / về thể chất" },
+        { "pos": "Prep", "word": "to / in", "vi": "tới / trong" },
+        { "pos": "Conj", "word": "as a consequence / all in all", "vi": "hệ quả là / nhìn chung" }
+      ],
+      "seedWords": ["pastime", "acquire", "encourage", "carefree", "expose"],
+      "colloc": "acquire essential life skills",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu đơn kể lại việc trẻ em ngày xưa thường tham gia các trò tiêu khiển ngoài trời để rèn luyện thể chất.",
+          "formula": "In the past, children + engaged in + outdoor pastimes...",
+          "mustInclude": ["pastime", "physical"],
+          "minWords": 10,
+          "model": "In the past, children spent hours on active outdoor pastimes that boosted physical fitness.",
+          "tips": "Chú ý dùng 'spend + time + V-ing / on + N' và tính từ 'physical' đứng trước danh từ."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Hệ quả",
+          "pattern": "because|which|although|despite",
+          "promptVi": "Nối 2 ý bằng mệnh đề quan hệ hoặc 'although': dù việc chơi tự do không người lớn giám sát đôi khi tiềm ẩn rủi ro chấn thương, nó giúp trẻ tiếp thu kỹ năng giải quyết vấn đề.",
+          "formula": "Although + unsupervised..., it helped youths acquire...",
+          "mustInclude": ["unsupervised", "acquire"],
+          "minWords": 16,
+          "model": "Although unsupervised street games sometimes exposed youngsters to minor injuries, they helped children acquire practical social skills.",
+          "tips": "Cấu trúc 'expose somebody to something' (khiến ai tiếp xúc/đối mặt với điều gì) rất chuẩn học thuật."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["arguably", "often", "largely"],
+          "promptVi": "Viết câu tổng kết so sánh tuổi thơ cộng đồng nhỏ xưa với lối sống hiện đại: dù lợi ích thuận tiện ngày nay rõ ràng, cảm giác gắn kết khu phố xưa vẫn vượt trội hơn về mặt cảm xúc.",
+          "formula": "All in all, despite..., the emotional benefits of... largely outweigh...",
+          "mustInclude": ["convenience", "outweigh"],
+          "minWords": 20,
+          "band5": "Today life has convenience, but past family life had more good emotional things.",
+          "band75": "All in all, despite the undeniable convenience of modern nuclear households, the emotional warmth and mutual support of past communities arguably outweigh their material constraints.",
+          "nuanceNote": "Dùng 'All in all' + 'despite the undeniable convenience' + 'arguably outweigh' cân bằng lập trường khéo léo ở Band 7.5."
+        }
+      ]
+    }
+  ],
+  "freeWriting": {
+    "title": "Viết tự do · Giá trị của tuổi thơ & gắn kết cộng đồng xưa",
+    "prompt": "Write a cohesive paragraph (90–140 words) reflecting on how growing up in an extended family or small community shaped people's character in the past, balancing warmth with practical limitations. Use at least 5 Unit 2 words naturally.",
+    "minWords": 90,
+    "vocabGoal": { "min": 5, "max": 8 },
+    "recommendedWords": ["generation", "foster", "sense of belonging", "resilient", "drawback", "resource", "carefree", "outweigh"],
+    "peelGuide": {
+      "claim": "Câu chủ đề (Point): Khẳng định nét đặc trưng lớn nhất của tuổi thơ trong đại gia đình/cộng đồng nhỏ xưa.",
+      "reason": "Giải thích (Explain): Vì sao việc chung sống nhiều thế hệ lại rèn giũa tính tự lập và khả năng sẻ chia?",
+      "evidence": "Ví dụ thực tế (Example): Kể cụ thể một thói quen quá khứ (bữa cơm chung, anh chị trông em, trò chơi ngoài ngõ).",
+      "impact": "Kết nối & Sắc thái (Link/Emotion): Chốt lại dù thiếu thốn vật chất, ký ức đó vẫn là điểm tựa tinh thần vững chắc."
+    },
+    "modelB7": "Growing up across multiple generations under one roof left a profound mark on earlier youth. Although shared bedrooms and limited financial resources were undeniable drawbacks, daily cooperation fostered a deep sense of belonging that modern conveniences rarely replicate. Older siblings learned to look after younger ones without relying on a paid babysitter, while grandparents passed down practical wisdom during quiet evenings. Outside, carefree neighbourhood games kept children physically active rather than glued to screens. Consequently, young people acquired empathy and became remarkably resilient when facing adult pressure. All in all, those early bonds tended to outweigh material scarcity, leaving lifelong memories of warmth.",
+    "band5Vs7": [
+      {
+        "b5": "Living with grandparents and many brothers was noisy, and parents had no money for expensive toys.",
+        "b7": "Although shared bedrooms and limited financial resources were undeniable drawbacks, daily cooperation fostered a deep sense of belonging.",
+        "why": "Chuyển liệt kê đơn giản thành câu nhượng bộ 'Although...', nâng 'no money' thành 'limited financial resources'."
+      },
+      {
+        "b5": "Children played in the street every day and felt very free and happy.",
+        "b7": "Outside, carefree neighbourhood games kept children physically active rather than glued to screens.",
+        "why": "Dùng tính từ 'carefree', cụm 'physically active' và đối chiếu ngầm 'rather than glued to screens' tạo chiều sâu."
+      },
+      {
+        "b5": "Because of this, they grew up strong and remembered their happy childhood.",
+        "b7": "Consequently, young people acquired empathy and became remarkably resilient when facing adult pressure.",
+        "why": "Thay 'grew up strong' bằng cặp collocation chuẩn Band 7.5 'acquired empathy' và 'remarkably resilient'."
+      }
+    ]
+  },
+  "primaryUpgrade": {
+    "task": "task2",
+    "title": "Nâng cấp Bài mẫu Task 2 Unit 2 lên chuẩn Band 7.5",
+    "band7Model": {
+      "wordCount": 250,
+      "paragraphs": [
+        {
+          "role": "Introduction (Bối cảnh & Lập trường sắc nét)",
+          "text": "In earlier generations, it was customary for extended families with several children and grandparents to share a single household. While this arrangement undoubtedly created financial strain and a lack of personal space, I believe its long-term emotional and developmental benefits significantly outweighed those drawbacks.",
+          "highlights": [
+            {
+              "phrase": "extended families",
+              "note": "LR 7.5: Paraphrase học thuật chuẩn xác cho 'large families with many relatives under one roof'."
+            },
+            {
+              "phrase": "significantly outweighed those drawbacks",
+              "note": "TR 7.5: Chốt lập trường dứt khoát ngay câu cuối Mở bài bằng động từ trọng tâm Unit 2."
+            }
+          ]
+        },
+        {
+          "role": "Body 1 (Disadvantages · Hạn chế thực tế & hệ quả)",
+          "text": "Admittedly, raising a large household placed heavy pressure on parents' limited financial and living resources. Because modest incomes had to stretch across many dependents, children frequently wore hand-me-down clothes and lacked quiet study corners, which could hold some back academically. Furthermore, older siblings were often expected to leave school early or act as unpaid babysitters rather than enjoying a completely carefree youth. In crowded homes, constant background noise and minimal personal privacy also made daily routines stressful whenever minor disagreements occurred among relatives.",
+          "highlights": [
+            {
+              "phrase": "placed heavy pressure on parents' limited financial and living resources",
+              "note": "LR 7.5: Collocation tự nhiên nối 'pressure' và 'resource' trong văn phong học thuật."
+            },
+            {
+              "phrase": "hold some back academically",
+              "note": "LR & GRA 7.5: Phrasal verb 'hold back' + trạng từ 'academically' diễn đạt sắc nét hệ quả học tập."
+            }
+          ]
+        },
+        {
+          "role": "Body 2 (Advantages · Giá trị vượt trội theo mạch PEEL)",
+          "text": "Nevertheless, the social and emotional gains of large-family life were far more enduring. Living alongside siblings and elders naturally fostered a strong sense of belonging, ensuring that children rarely felt isolated even when parents worked long shifts. Through sharing chores and resolving minor conflicts at home, young people acquired patience, empathy, and practical communication skills early on. Coupled with outdoor neighbourhood pastimes, this supportive upbringing encouraged youngsters to become remarkably resilient and independent adults capable of handling adult responsibilities calmly.",
+          "highlights": [
+            {
+              "phrase": "fostered a strong sense of belonging",
+              "note": "LR Unit 2: Ghép chuẩn động từ 'foster' với cụm danh từ 'sense of belonging'."
+            },
+            {
+              "phrase": "Coupled with outdoor neighbourhood pastimes",
+              "note": "CC 7.5: Mở câu mượt bằng cụm giới từ 'Coupled with' thay cho 'Also,' lặp lại."
+            },
+            {
+              "phrase": "remarkably resilient and independent adults",
+              "note": "LR 7.5: Cặp tính từ mô tả phẩm chất trưởng thành ấn tượng."
+            }
+          ]
+        },
+        {
+          "role": "Conclusion (Tổng kết nhất quán)",
+          "text": "All in all, despite tighter household budgets, shared bedrooms, and occasional crowding, growing up in a multi-generational home provided irreplaceable emotional security and vital practical life lessons. For these reasons, I am firmly convinced that its long-term advantages comfortably surpassed its everyday disadvantages.",
+          "highlights": [
+            {
+              "phrase": "comfortably surpassed its everyday disadvantages",
+              "note": "TR & LR 7.5: Paraphrase 'outweighed' ở Mở bài bằng 'comfortably surpassed' để tránh lặp từ."
+            }
+          ]
+        }
+      ]
+    },
+    "upgrades": [
+      {
+        "b5": "In the past, many people lived in big families, and there were good and bad points.",
+        "b7": "While this arrangement undoubtedly created financial strain and a lack of personal space, I believe its long-term emotional benefits significantly outweighed those drawbacks.",
+        "criterion": "TR"
+      },
+      {
+        "b5": "Parents did not have enough money for everyone, so older children had to help and could not study well.",
+        "b7": "Because incomes had to stretch across many dependents, children often lacked quiet study areas, which could hold some back academically.",
+        "criterion": "LR"
+      },
+      {
+        "b5": "Brothers and sisters played together and learned how to share things. Also, they did not feel lonely.",
+        "b7": "Living alongside siblings naturally fostered a strong sense of belonging, ensuring that children rarely felt isolated even when parents worked long shifts.",
+        "criterion": "GRA"
+      },
+      {
+        "b5": "In conclusion, I think big families had more advantages because people loved each other.",
+        "b7": "All in all, despite tighter budgets and occasional crowding, growing up in a multi-generational home provided irreplaceable emotional security.",
+        "criterion": "CC"
+      }
+    ]
+  },
+  "writingCompanion": {
+    "task": "task1",
+    "subType": "table",
+    "title": "Writing Task 1 (Song hành Unit 2) · Quy mô hộ gia đình 1970 vs. 2020",
+    "minWords": 150,
+    "timeMins": 20,
+    "prompt": "The table below compares the average household size and the percentage of multi-generational homes in four countries in 1970 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "visual": {
+      "table": {
+        "headers": ["Country", "Avg. household size (1970)", "Avg. household size (2020)", "Multi-gen homes (1970)", "Multi-gen homes (2020)"],
+        "rows": [
+          ["Brazil", "4.9 people", "2.9 people", "24%", "14%"],
+          ["South Korea", "5.2 people", "2.3 people", "28%", "8%"],
+          ["Japan", "3.7 people", "2.2 people", "19%", "6%"],
+          ["Germany", "2.7 people", "2.0 people", "9%", "3%"]
+        ]
+      }
+    },
+    "analysis": [
+      {
+        "label": "1. Xác định thì Quá khứ đơn (1970 vs. 2020)",
+        "detail": "Cả hai mốc 1970 và 2020 đều nằm trong quá khứ nên toàn bài Overview và Body phải dùng Quá khứ đơn nhất quán (fell, dropped, recorded, declined — tuyệt đối tránh chia bị động 'was fallen' hay 'was risen')."
+      },
+      {
+        "label": "2. Overview 2 ý khái quát (TA 7.0+)",
+        "detail": "Ý 1: Quy mô hộ gia đình và tỷ lệ nhà nhiều thế hệ đều giảm rõ rệt ở cả 4 quốc gia trong giai đoạn 50 năm. Ý 2: Hàn Quốc chứng kiến mức sụt giảm mạnh nhất ở cả hai tiêu chí, trong khi Đức luôn ghi nhận các con số thấp nhất."
+      },
+      {
+        "label": "3. Nhóm số liệu thông minh cho Body 1 & Body 2",
+        "detail": "Body 1 tập trung vào 'Average household size' (so sánh Brazil & South Korea giảm từ ~5 xuống dưới 3 người vs. Japan & Germany). Body 2 tập trung vào 'Multi-generational homes (%)' với nhóm dẫn đầu năm 1970 và mức thu hẹp năm 2020."
+      }
+    ],
+    "outlineExercises": [
+      {
+        "id": "u02-w1-1",
+        "type": "mcq",
+        "q": "Câu Overview nào mô tả chính xác và học thuật nhất xu hướng chung của bảng số liệu 1970–2020?",
+        "opts": [
+          "Overall, both average household size and the share of multi-generational homes fell across all four nations, with South Korea experiencing the steepest decline.",
+          "Overall, Brazil was 4.9 in 1970 and 2.9 in 2020, while Germany was 2.7 and 2.0.",
+          "Overall, people in South Korea became richer, so they stopped living with grandparents.",
+          "Overall, household size was fallen in every country from 1970 to 2020."
+        ],
+        "a": 0,
+        "explanation": "Overview chuẩn không liệt kê chi tiết từng con số, không suy đoán nguyên nhân ngoài bảng ('became richer'), và tuyệt đối không viết sai ngữ pháp 'was fallen'."
+      },
+      {
+        "id": "u02-w1-2",
+        "type": "mcq",
+        "q": "Cách chia đoạn Body nào giúp bài Task 1 mạch lạc và dễ đối chiếu nhất?",
+        "opts": [
+          "Body 1 báo cáo quy mô hộ gia đình trung bình; Body 2 báo cáo tỷ lệ hộ nhiều thế hệ (%).",
+          "Body 1 viết về 4 nước năm 1970; Body 2 viết lại y hệt thứ tự đó cho năm 2020 mà không so sánh.",
+          "Mỗi quốc gia viết thành một đoạn riêng gồm 4 đoạn thân bài.",
+          "Gộp toàn bộ số liệu vào một đoạn dài để tiết kiệm thời gian."
+        ],
+        "a": 0,
+        "explanation": "Tách theo 2 chỉ số (Household size vs. Multi-generational share) giúp so sánh biến thiên 1970→2020 giữa các nước cực kỳ rõ nét."
+      },
+      {
+        "id": "u02-w1-3",
+        "type": "mcq",
+        "q": "Câu nào sau đây dùng đúng động từ bất quy tắc Unit 2 và cấu trúc so sánh số liệu?",
+        "opts": [
+          "South Korea's average household size fell sharply from 5.2 people in 1970 to 2.3 in 2020, whereas Germany saw a milder drop from 2.7 to 2.0.",
+          "South Korea's household size was fallen from 5.2 to 2.3, and Germany was drop to 2.0.",
+          "In 1970, multi-generational homes in Japan rose down to 6 percent by 2020.",
+          "Brazil spent 24 percentage of multi-generational homes in 1970."
+        ],
+        "a": 0,
+        "explanation": "Động từ 'fell' chia chủ động chuẩn xác, đối chiếu khéo léo bằng 'whereas', tránh bẫy 'was fallen' và '24 percentage'."
+      }
+    ],
+    "modelAnswer": {
+      "wordCount": 183,
+      "paragraphs": [
+        {
+          "role": "Introduction",
+          "text": "The table illustrates changes in average household size and the proportion of multi-generational homes across Brazil, South Korea, Japan, and Germany in 1970 and 2020.",
+          "highlights": [
+            {
+              "phrase": "illustrates changes in",
+              "note": "LR 7.0+: Mở bài gọn, chính xác với 2 mốc thời gian quá khứ."
+            }
+          ]
+        },
+        {
+          "role": "Overview",
+          "text": "Overall, both household size and extended-family living fell noticeably in every country over the fifty-year period. South Korea recorded the most dramatic decline in both categories, whereas Germany consistently registered the lowest figures.",
+          "highlights": [
+            {
+              "phrase": "recorded the most dramatic decline",
+              "note": "TA 7.5: Nêu rõ cực trị giảm mạnh nhất (5.2→2.3 và 28%→8%) mà không nhồi số lẻ."
+            }
+          ]
+        },
+        {
+          "role": "Body 1 (Average household size)",
+          "text": "Regarding household size, South Korea and Brazil led in 1970 with averages of 5.2 and 4.9 people per home respectively. By 2020, however, South Korea's figure had more than halved to 2.3, slipping behind Brazil's 2.9. Japan experienced a comparable downward trend from 3.7 to 2.2 members, while Germany saw a gentler reduction from 2.7 to exactly two people.",
+          "highlights": [
+            {
+              "phrase": "more than halved to 2.3",
+              "note": "LR 7.5: Diễn đạt quy mô giảm hơn một nửa (5.2→2.3) tự nhiên hơn 'fell by 2.9'."
+            }
+          ]
+        },
+        {
+          "role": "Body 2 (Multi-generational homes)",
+          "text": "A similar contraction occurred in multi-generational households. In 1970, South Korea topped the list at 28 percent, followed by Brazil at 24 percent and Japan at 19 percent, while Germany stood far lower at 9 percent. Fifty years later, Brazil retained the highest share at 14 percent, whereas South Korea and Japan dropped to 8 percent and 6 percent respectively, leaving Germany at just 3 percent.",
+          "highlights": [
+            {
+              "phrase": "retained the highest share",
+              "note": "LR 7.5: Chỉ ra sự đảo vị trí dẫn đầu từ South Korea (1970) sang Brazil (2020)."
+            }
+          ]
+        }
+      ]
+    },
+    "checklist": [
+      "Dùng nhất quán thì Quá khứ đơn (fell, dropped, recorded) cho mốc 1970 và 2020.",
+      "Có đoạn Overview khái quát 2 điểm: xu hướng giảm chung và quốc gia biến động/thấp nhất.",
+      "Chia rõ Body 1 (quy mô hộ) và Body 2 (tỷ lệ đa thế hệ %), không liệt kê máy móc từng hàng.",
+      "Tránh tuyệt đối lỗi bị động nội động từ ('was fallen') và nhầm 'percent/percentage'."
+    ]
+  }
+}

@@ -26,10 +26,12 @@ import { recordSeal, verifyAndHealProtectedData, checkClockIntegrity } from './j
 import { openWordForm } from './js/word-form.js';
 import { viewExpressions, exprFeed } from './js/expressions.js';
 import { viewNotebook, pickFolder, setFolder, getFolders } from './js/notebook.js';
-import { cardId, rungOf, schedule, ivLabel, strength, meter, markWeak, markRight, toggleHard, weightedPick, queueInfo, updateBadge, importLesson, parseQuick, exportBackup, restoreBackup, findTerm, buildExercise, exerciseHTML } from './js/srs.js';
+import { cardId, rungOf, schedule, ivLabel, strength, meter, markWeak, markRight, toggleHard, weightedPick, queueInfo, updateBadge, importLesson, parseQuick, exportBackup, restoreBackup, findTerm, buildExercise, exerciseHTML, SKIP_WORDS } from './js/srs.js';
 import { icsFile, gcalLink, enableNotifications, testNotification, pinLockVocab, refreshSlotNotification, enableWebPush, disableWebPush, syncWebPushTimes, testWebPush, registerSWUpdate } from './js/reminders.js';
 import { autoFeed as feedVocab, feedInfo as vocabFeedInfo } from './js/vocab-feed.js';
 import { viewCourse as gcCourse, viewLesson as gcLesson, courseSummary as gcSummary } from './js/grammar.js';
+import { createDailyGrammarGame } from './js/grammar-daily.js';
+import { viewAffixLab } from './js/affix-lab.js';
 import { viewPath, pathFeed, pathNext, pathSummary, curIndex, curTopic, addTopic } from './js/path.js';
 import { textPack, packNext, withProgress, dialogLines, packTestBank, PACK_NAME, Q_TYPE } from './js/reading.js';
 import { viewBuild, resetBuild } from './js/write-build.js';
@@ -40,6 +42,7 @@ import { viewListenPath, resetListenPath } from './js/listen-path.js';
 import { viewSpeakPath, resetSpeakPath, stopSpeakMic } from './js/speak-path.js';
 import { viewT1Path, resetT1Path, viewT2Path, resetT2Path } from './js/write-t1path.js';
 import { viewDaily, resetDaily } from './js/write-daily.js';
+import { viewWriteCoach, resetWriteCoach, stopWriteCoachTimer } from './js/write-coach.js';
 import { qualityReportHTML, openGeminiGrader, openGeminiSpeaking } from './js/write-check.js';
 import { vocabTopCardHTML, githubHeatmapHTML, gameQuestBoardHTML, MONTHLY_QUESTS, monthKey } from './js/today-ui.js';
 import { showSplashLoader, startTour } from './js/intro-tour.js';
@@ -139,7 +142,21 @@ async function openSyncMod(prefill = null, extra = {}) {
     await SYNCUI.openSyncHub({ toast, prefill, ...extra });
   } catch (e) { toast('Không mở được Chuyển dữ liệu: ' + (e?.message || e), 3500); }
 }
-function go(tab, sub = null, subTitle = '') { stopSpeech(); stopInlineMic(); stopSpeakMic(); W3D?.stopWorld3d(); PETW?.stopPetWorld?.(); TD3D?.stopTd3d(); IPA3D?.unmountIpa3d(); BAND45?.resetBand45?.(); WP?.closeWallpaper?.(); POMO?.closePomodoro?.(); DICT?.closeDict?.(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
+function cleanupViewTimers() {
+  clearInterval(GAMES?.tfTimer);
+  clearInterval(viewTest?.tick);
+  stopWriteCoachTimer();
+  if (spk2) {
+    clearInterval(spk2.timer);
+    clearInterval(spk2.prepTimer);
+    spk2.prepping = false;
+    if (spk2.busy && spk2.h) {
+      try { spk2.h.stop?.(); } catch { /* noop */ }
+      spk2.busy = false;
+    }
+  }
+}
+function go(tab, sub = null, subTitle = '') { cleanupViewTimers(); stopSpeech(); stopInlineMic(); stopSpeakMic(); W3D?.stopWorld3d(); PETW?.stopPetWorld?.(); TD3D?.stopTd3d(); IPA3D?.unmountIpa3d(); BAND45?.resetBand45?.(); WP?.closeWallpaper?.(); POMO?.closePomodoro?.(); DICT?.closeDict?.(); if (tab !== 'review') { session = null; document.body.classList.remove('zen'); } state.tab = tab; state.sub = sub; state.subTitle = subTitle; render(); window.scrollTo(0, 0); }
 document.querySelectorAll('.tabs button[data-tab]').forEach((b) => b.onclick = () => go(b.dataset.tab));
 $('#settingsBtn').onclick = () => go('more');
 $('#sbPomo') && ($('#sbPomo').onclick = () => { haptic(8); openPomodoroMod(); });
@@ -170,7 +187,12 @@ async function render() {
   // Nội dung cũ giữ tạm cho đỡ nháy nhưng không bấm được (nút trong đó chưa gắn việc); trang mới ghi vào là bấm lại được.
   const old = $('#view'); const el = old.cloneNode(false); el.innerHTML = old.innerHTML; el.inert = true; old.replaceWith(el);
   const mo = new MutationObserver(() => { el.inert = false; mo.disconnect(); }); mo.observe(el, { childList: true });
-  await view(el); el.inert = false; mo.disconnect();
+  try {
+    await view(el);
+  } finally {
+    el.inert = false;
+    mo.disconnect();
+  }
   updateBadge();
 }
 
@@ -883,7 +905,7 @@ async function viewGames(el) {
     </div>
     <div class="game-grid">
       ${G.map(([k, em, t, d, min, cnt]) => row(k, em, t, d, (cnt ? cnt(pool) : pool.length) >= min)).join('')}
-      ${row('gquiz', '📐', 'Luyện ngữ pháp', 'Gõ dạng đúng của động từ, so sánh…', (await all('cards')).some((c) => c.type === 'grammar'))}
+      ${row('gquiz', '📐', 'Luyện ngữ pháp hằng ngày', 'Xoay vòng 6 chủ đề: Tiền tố/Hậu tố, Từ loại, Thì, Câu phức & Săn lỗi', true)}
     </div>
     ${pool.length < 4 ? '<p class="muted small">Cần ít nhất 4 từ để chơi trắc nghiệm và ghép từ.</p>' : ''}
     <div class="section" style="margin-top:18px">🔗 Bài tập liên kết</div>
@@ -940,23 +962,11 @@ function matchGame(pool, pairs, hint) {
 }
 const GAMES = {
   gquiz(pool) {
-    const g = { pool, list: weightedPick(pool, 8), i: 0, score: 0, res: null, val: '' };
-    g.render = (el) => {
-      const c = g.list[g.i]; if (!c) return endGame(el, `Đúng ${g.score}/${g.list.length}`, 'Ngữ pháp vững giúp tăng điểm cả Viết lẫn Nói.', g.score / g.list.length);
-      el.innerHTML = `<div class="progress"><i style="width:${(g.i / g.list.length) * 100}%"></i></div>
-      <div class="card flash" style="cursor:default;min-height:170px"><div class="muted small">${esc(c.note || 'Ngữ pháp')}</div><div class="front" style="font-size:1.3rem">${esc(c.front)}</div>
-      <input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ dạng đúng" value="${esc(g.val)}" ${g.res ? 'disabled' : ''} style="margin-top:12px">
-      ${g.res ? `<p style="font-weight:600;color:var(${g.res === 'ok' ? '--green' : '--red'})">${g.res === 'ok' ? '✓ Chính xác' : '✗ Đáp án: ' + esc(c.back)}</p>${c.explain ? `<div class="explain">${esc(c.explain)}</div>` : ''}` : ''}</div>
-      <button class="btn primary block" id="go">${g.res ? 'Tiếp' : 'Kiểm tra'}</button>`;
-      if (!g.res) { $('#ans').focus(); $('#ans').onkeydown = (e) => { if (e.key === 'Enter') $('#go').click(); }; }
-      $('#go').onclick = async () => {
-        if (g.res) { g.i++; g.res = null; g.val = ''; return g.render(el); }
-        g.val = $('#ans').value; const ok = norm(g.val) === norm(c.back);
-        if (ok) { g.score++; await bump('grammar'); await award('gra', 3); } else markWeak(c);
-        g.res = ok ? 'ok' : 'bad'; g.render(el);
-      };
-    };
-    return g;
+    return createDailyGrammarGame(pool, {
+      bump, award, markWeak, endGame,
+      openAffix: () => go('library', 'affix', 'Tiền tố, Hậu tố & Từ loại'),
+      openGrammarCourse: () => go('library', 'gram', 'Ngữ pháp nền tảng'),
+    });
   },
   flash(pool) {
     const g = { pool, list: weightedPick(pool, 20), i: 0, flipped: false, know: 0, again: [] };
@@ -1998,7 +2008,7 @@ const hasWords = (n) => ({ cards }) => cards.filter((c) => c.type !== 'grammar')
 const QUESTS = [
   { id: 'rev', k: 'reviews', em: '🗂️', t: 'Ôn 20 lượt từ vựng', h: 'Ôn tập · Band 4–5 · Kho bài đều tính', sk: 'voc', d: 'vua', need: 20, v: (L) => L.reviews, go: () => go('review') },
   { id: 'game', k: 'games', em: '🎲', t: 'Chơi 1 game từ vựng', h: 'Trò chơi · Boss Band 4–5', sk: 'voc', d: 'de', need: 1, v: (L) => L.games, go: () => go('games'), req: hasWords(4) },
-  { id: 'gram', k: 'grammar', em: '📐', t: 'Đúng 5 câu ngữ pháp', h: 'Luyện ngữ pháp · Band 4–5', sk: 'gra', d: 'de', need: 5, v: (L) => L.grammar, go: () => startGameAll('gquiz', 'Luyện ngữ pháp'), req: hasGram },
+  { id: 'gram', k: 'grammar', em: '📐', t: 'Đúng 5 câu ngữ pháp', h: 'Xoay vòng 6 chủ đề · Tiền tố/Hậu tố · Từ loại · Band 4–5', sk: 'gra', d: 'de', need: 5, v: (L) => L.grammar, go: () => startGameAll('gquiz', 'Luyện ngữ pháp hằng ngày') },
   { id: 'link', k: 'linked', em: '🔗', t: 'Làm 1 bài tập liên kết', h: 'Điền từ · Band 4–5 · Bài tập Kho bài', sk: 'voc', d: 'vua', need: 1, v: (L) => L.linked, go: () => startGameAll('cloze', 'Điền từ vào đoạn'), req: hasWords(3) },
   { id: 'lis', k: 'listening', em: '🎧', t: 'Nghe 1 bài', sk: 'lis', d: 'vua', need: 1, v: (L) => L.listening, go: () => goPack('listening'), req: hasText('listening') },
   { id: 'rea', k: 'reading', em: '📖', t: 'Đọc 1 bài', sk: 'rea', d: 'vua', need: 1, v: (L) => L.reading, go: () => goPack('reading'), req: hasText('reading') },
@@ -2014,7 +2024,7 @@ const CHALLENGES = [
   { id: 'c_flaw', k: 'bossPerfect', em: '🛡️', t: 'Hạ boss không mất tim nào', sk: 'voc', d: 'tt', need: 1, v: (L) => L.bossPerfect, go: () => startGameAll('boss', 'Đánh boss'), req: hasWords(4) },
   { id: 'c_wri', k: 'words', em: '✍️', t: 'Viết 150 từ', h: 'Luyện viết · Viết Band 4–5', sk: 'wri', d: 'kho', need: 150, v: (L) => L.words, go: () => goPractice('write') },
   { id: 'c_spk', k: 'speak', em: '💬', t: 'Luyện nói 3 lượt', sk: 'spe', d: 'kho', need: 3, v: (L) => L.speak, go: () => goSpeakPack() },
-  { id: 'c_gram', k: 'grammar', em: '📐', t: 'Đúng 15 câu ngữ pháp', h: 'Luyện ngữ pháp · Band 4–5', sk: 'gra', d: 'kho', need: 15, v: (L) => L.grammar, go: () => startGameAll('gquiz', 'Luyện ngữ pháp'), req: hasGram },
+  { id: 'c_gram', k: 'grammar', em: '📐', t: 'Đúng 15 câu ngữ pháp', h: 'Xoay vòng 6 chủ đề · Tiền tố/Hậu tố · Từ loại · Band 4–5', sk: 'gra', d: 'kho', need: 15, v: (L) => L.grammar, go: () => startGameAll('gquiz', 'Luyện ngữ pháp hằng ngày') },
   { id: 'c_ipa', k: 'ipa', em: '🔤', t: 'Đúng 20 câu IPA', sk: 'pro', d: 'kho', need: 20, v: (L) => L.ipa, go: () => goPractice('ipa') },
   { id: 'c_lis', k: 'listening', em: '🎧', t: 'Nghe 2 bài', sk: 'lis', d: 'kho', need: 2, v: (L) => L.listening, go: () => goPack('listening'), req: hasText('listening') },
   { id: 'c_rea', k: 'reading', em: '📖', t: 'Đọc 2 bài', sk: 'rea', d: 'kho', need: 2, v: (L) => L.reading, go: () => goPack('reading'), req: hasText('reading') },
@@ -2957,9 +2967,19 @@ function calcRubric(checks, task = '') {
   return out;
 }
 let wr = null;
-const WR_TABS = [['ladder', '🌱 Viết từ gốc'], ['t1path', '📊 Task 1 từng bậc'], ['t2path', '📝 Task 2 từng bậc'], ['daily', '📆 Hằng ngày'], ['build', '🧱 Từng bước'], ['task1', 'Task 1 (≥150 từ)'], ['task2', 'Task 2 (≥250 từ)'], ['journal', 'Nhật ký']];
+const WR_TABS = [['coach', '🚀 Trung tâm Viết 7.0+'], ['ladder', '🌱 Viết từ gốc'], ['t1path', '📊 Task 1 từng bậc'], ['t2path', '📝 Task 2 từng bậc'], ['daily', '📆 Hằng ngày'], ['build', '🧱 Từng bước'], ['task1', 'Task 1 (≥150 từ)'], ['task2', 'Task 2 (≥250 từ)'], ['journal', 'Nhật ký']];
 async function viewWrite(el) {
-  const tabKey = state.wrTab || 'ladder';
+  const tabKey = state.wrTab || 'coach';
+  if (tabKey === 'coach') { // Trung tâm Luyện Viết Chuyên Sâu 7.0+ (js/write-coach.js)
+    el.innerHTML = `<div class="chips" style="margin-top:-4px">${WR_TABS.map(([k, lb]) => `<button class="chip ${tabKey === k ? 'on' : ''}" data-wt="${k}">${lb}</button>`).join('')}</div><div id="wcx"></div>`;
+    el.querySelectorAll('[data-wt]').forEach((b) => b.onclick = () => { state.wrTab = b.dataset.wt; wr = null; resetWriteCoach(); resetBuild(); resetLadder(); resetDaily(); resetT1Path(); resetT2Path(); viewWrite(el); });
+    return viewWriteCoach($('#wcx'), {
+      goTab: (k) => { state.wrTab = k; resetWriteCoach(); viewWrite(el); },
+      bump,
+      award,
+      isRewardLocked: () => Boolean(PENDING_TEST),
+    });
+  }
   if (tabKey === 'ladder') { // Lộ trình Viết từ gốc 6 Tầng (js/write-ladder.js)
     el.innerHTML = `<div class="chips" style="margin-top:-4px">${WR_TABS.map(([k, lb]) => `<button class="chip ${tabKey === k ? 'on' : ''}" data-wt="${k}">${lb}</button>`).join('')}</div><div id="wlx"></div>`;
     el.querySelectorAll('[data-wt]').forEach((b) => b.onclick = () => { state.wrTab = b.dataset.wt; wr = null; resetBuild(); resetLadder(); resetDaily(); resetT1Path(); resetT2Path(); viewWrite(el); });
@@ -3161,12 +3181,55 @@ async function viewLibrary(el) {
         if (exp > 0) await award(sk || 'voc', exp, 'Ôn Tập Trung Band 4–5');
         return dim === 0 ? 'Hôm nay đã chơi đủ lượt thưởng — đã ghi nhận tiến độ.' : `+${gold} 🪙 · +${exp} EXP`;
       },
-      onWritingSubmit: async ({ unitId, title, task, prompt, text, words }) => {
-        await updateMeta('writings', (w) => [...(w || []), { id: `b45_${Date.now()}`, at: Date.now(), date: dstr(), task, title, prompt, text, words, band45Unit: unitId }].slice(-50), []);
+      onProReward: async ({ qKey, sk, sec = 0 }) => {
+        if (qKey === 'spk') await recordStudy('speak', 1, 'band45');
+        else if (qKey === 'slab') await recordStudy('words', 15, 'band45');
+        const L = (await getMeta('log', {}))[dstr()] || {};
+        const played = L.b45 || 0;
+        const dim = played < GAME_FULL_PER_DAY ? 1 : played < 2 * GAME_FULL_PER_DAY ? 0.5 : 0;
+        await logAdd('b45');
+        const baseGold = qKey === 'spk' ? (sec >= 75 ? 16 : 10) : 10;
+        const baseExp = qKey === 'spk' ? (sec >= 75 ? 18 : 10) : 10;
+        const gold = Math.round(baseGold * dim);
+        const exp = Math.round(baseExp * dim);
+        if (gold > 0) await earn(gold);
+        if (exp > 0) await award(sk || (qKey === 'spk' ? 'spe' : 'wri'), exp, qKey === 'spk' ? 'Band 4–5 Speaking Studio' : 'Band 4–5 Xưởng Lập Câu');
+        return dim === 0 ? 'Hôm nay đã nhận đủ lượt thưởng — đã lưu tiến độ!' : `+${gold} 🪙 · +${exp} EXP`;
+      },
+      onWritingSubmit: async ({ unitId, title, task, prompt, text, words, isFree = false, isCompanion = false }) => {
+        const today = dstr();
+        const slotKey = `${unitId}:${isFree ? 'free' : isCompanion ? 'comp' : 'primary'}`;
+        const normTxt = norm(text);
+        let duplicateText = false;
+        await updateMeta('writings', (w) => {
+          const list = Array.isArray(w) ? w : [];
+          duplicateText = list.some((x) => x.band45Unit === unitId && x.task === task && norm(x.text) === normTxt);
+          if (duplicateText) return list;
+          return [...list, { id: `b45_${Date.now()}`, at: Date.now(), date: today, task, title, prompt, text, words, band45Unit: unitId }].slice(-50);
+        }, []);
+        let firstRewardToday = false;
+        await updateMeta('band45', (m) => {
+          const base = m || {};
+          const wday = base.wriRewardDay || {};
+          firstRewardToday = !duplicateText && wday[slotKey] !== today;
+          if (!firstRewardToday) return base;
+          return { ...base, wriRewardDay: { ...wday, [slotKey]: today } };
+        }, {});
+        if (!firstRewardToday) {
+          return duplicateText
+            ? '✅ Bài viết này đã được lưu trong Nhật ký Viết (không cộng lại EXP).'
+            : '✅ Đã lưu bản sửa mới vào Nhật ký Viết (mỗi mục viết thưởng 1 lần/ngày).';
+        }
         await recordStudy('words', words, 'band45');
-        const exp = Math.min(45, Math.round(words / 4));
-        await award('wri', exp, `${title} (${words} từ)`);
-        return `✅ Đã nộp bài (${words} từ) · +${exp} EXP Viết!`;
+        const L = (await getMeta('log', {}))[today] || {};
+        const played = L.b45 || 0;
+        const dim = played < GAME_FULL_PER_DAY ? 1 : played < 2 * GAME_FULL_PER_DAY ? 0.5 : 0;
+        await logAdd('b45');
+        const exp = Math.round(Math.min(45, Math.round(words / 4)) * dim);
+        if (exp > 0) await award('wri', exp, `${title} (${words} từ)`);
+        return dim === 0
+          ? `✅ Đã lưu bài (${words} từ) · Hôm nay đã đạt trần thưởng ngày.`
+          : `✅ Đã nộp bài (${words} từ) · +${exp} EXP Viết!`;
       },
     });
   }
@@ -3175,6 +3238,15 @@ async function viewLibrary(el) {
   if (state.sub?.startsWith('cur:')) return viewTopic(el, state.sub.slice(4));
   if (state.sub === 'gram') return gcCourse(el, gcCtx);
   if (state.sub?.startsWith('gram:')) return gcLesson(el, state.sub.slice(5), gcCtx);
+  if (state.sub === 'affix') {
+    return viewAffixLab(el, {
+      importLesson,
+      updateBadge,
+      bump,
+      award,
+      openLesson: (id, title) => { state.from = null; go('library', 'gram:' + id, title); },
+    });
+  }
   if (state.sub === 'deck') {
     const cards = (await all('cards')).filter((c) => c.type !== 'grammar');
     return mountDeckBrowser(el, {
@@ -3302,7 +3374,8 @@ async function viewLibrary(el) {
     </div>
     <div class="lib-bento-sub">
       <button type="button" class="lib-mini" id="cur"><span class="lib-m-ic is-amber">🗺️</span><span class="grow" style="min-width:0"><b>Theo chủ đề</b><span class="muted small">25 chủ đề · 10★/bài</span></span><span class="muted">›</span></button>
-      <button type="button" class="lib-mini" id="gram"><span class="lib-m-ic is-purple">📐</span><span class="grow" style="min-width:0"><b>Ngữ pháp</b><span class="muted small">${gs_ ? `${gs_.done}/${gs_.total} bài đã qua` : '38 bài'}</span></span><span class="muted">›</span></button>
+      <button type="button" class="lib-mini" id="gram"><span class="lib-m-ic is-purple">📐</span><span class="grow" style="min-width:0"><b>Ngữ pháp</b><span class="muted small">${gs_ ? `${gs_.done}/${gs_.total} bài đã qua` : '42 bài'}</span></span><span class="muted">›</span></button>
+      <button type="button" class="lib-mini" id="openAffix"><span class="lib-m-ic is-blue">🧬</span><span class="grow" style="min-width:0"><b>Tiền tố · Hậu tố &amp; Từ loại</b><span class="muted small">14 tiền tố · 16 hậu tố · 24 họ từ N/V/Adj/Adv</span></span><span class="muted">›</span></button>
       <button type="button" class="lib-mini" id="openExpr"><span class="lib-m-ic is-amber">🗣️</span><span class="grow" style="min-width:0"><b>Cách nói hàng ngày</b><span class="muted small">Lóng, idiom, thân mật ↔ trang trọng · 🎬 phim</span></span><span class="muted">›</span></button>
       <button type="button" class="lib-mini" id="openNb"><span class="lib-m-ic is-blue">📒</span><span class="grow" style="min-width:0"><b>Sổ tay từ vựng</b><span class="muted small">${nbCount} từ · thư mục của bạn</span></span><span class="muted">›</span></button>
       <button type="button" class="lib-mini" id="openDictLib"><span class="lib-m-ic is-green">🔍</span><span class="grow" style="min-width:0"><b>Từ điển Anh ↔ Việt</b><span class="muted small">16.250+ từ &amp; Online</span></span><span class="muted">›</span></button>
@@ -3337,6 +3410,7 @@ async function viewLibrary(el) {
   $('#pathB').onclick = () => go('library', 'path', 'Lộ trình học');
   $('#cur').onclick = () => { state.from = null; go('library', 'cur', 'Lộ trình chủ đề'); };
   $('#gram').onclick = () => { state.from = null; go('library', 'gram', 'Ngữ pháp nền tảng'); };
+  $('#openAffix').onclick = () => { state.from = null; go('library', 'affix', 'Tiền tố, Hậu tố & Từ loại'); };
   el.querySelectorAll('[data-lmode]').forEach((b) => b.onclick = () => go('library', `lmode:${b.dataset.lmode}:${b.dataset.ll}`, b.dataset.ll));
   el.querySelectorAll('[data-star]').forEach((b) => b.onclick = async () => { await toggleHard(b.dataset.star); viewLibrary(el); });
   const cardById = new Map(cards.map((x) => [x.id, x]));

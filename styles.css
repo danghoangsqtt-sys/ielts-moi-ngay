@@ -3708,3 +3708,78 @@ details.wf-sec>summary{cursor:pointer;list-style:none}
   .bc-read-pane{position:sticky;top:12px}
   .bc-read-scroll{max-height:72vh;overflow:auto;padding-right:4px}
 }
+/* v3.27.0: Morphology (Tiền tố · Gốc · Hậu tố & Từ loại), Daily Grammar Rotation & Affix Lab */
+.vc-morph-pos{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}
+.mp-pos{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:.76rem;font-weight:700;line-height:1.35;white-space:nowrap}
+.mp-c-blue{background:#e6f0ff;color:#1d4ed8}
+.mp-c-red{background:#fee2e2;color:#b91c1c}
+.mp-c-green{background:#dcfce7;color:#15803d}
+.mp-c-purple{background:#f3e8ff;color:#6d28d9}
+.mp-c-amber{background:#fef3c7;color:#b45309}
+.mp-c-gray{background:#f1f5f9;color:#475569}
+.vc-morph-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:4px}
+.mp-chip{display:inline-flex;flex-direction:column;padding:4px 9px;border-radius:8px;border:1px solid var(--line);line-height:1.2}
+.mp-chip small{font-size:.66rem;opacity:.75;font-weight:600}
+.mp-chip b{font-size:.9rem}
+.mp-prefix{background:#fff7ed;border-color:#fdba74;color:#c2410c}
+.mp-root{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8}
+.mp-suffix{background:#f0fdf4;border-color:#86efac;color:#15803d}
+.mp-plus{font-weight:800;color:var(--muted);font-size:.85rem}
+.vc-morph-notes{margin-top:5px;font-size:.78rem;color:var(--muted);line-height:1.45}
+.gd-bar{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px}
+.gd-themes{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:none}
+.gd-themes::-webkit-scrollbar{display:none}
+.gd-themes .chip{flex:none}
+.gd-hl{background:#fef08a;color:#713f12;padding:1px 5px;border-radius:5px;font-weight:800}
+.af-card{margin-bottom:8px;padding:10px 12px}
+.af-sum{display:flex;align-items:flex-start;gap:8px;cursor:pointer;list-style:none}
+.af-sum::-webkit-details-marker{display:none}
+.af-tag{flex:none;font-family:var(--mono,monospace);font-weight:800;font-size:.88rem;padding:4px 9px;border-radius:8px;white-space:nowrap}
+.af-tag.is-pre{background:#fff7ed;color:#c2410c;border:1px solid #fdba74}
+.af-tag.is-suf{background:#f0fdf4;color:#15803d;border:1px solid #86efac}
+.af-body{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.af-wlist{display:flex;flex-direction:column;gap:8px}
+.af-witem{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.af-fam-card{margin-bottom:10px}
+.af-fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.af-flab{font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.02em}
+.af-fchips{display:flex;flex-wrap:wrap;gap:4px}
+.af-fchip{border:0;border-radius:7px;padding:4px 7px;font-size:.78rem;font-weight:600;cursor:pointer;text-align:left;max-width:100%;word-break:break-word}
+@media (min-width:680px){
+  .af-fgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* v3.28.0: Sentence-by-Sentence Writing Doctor & Writing Mastery Hub 7.0+ */
+.wd-doc{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg)}
+.wd-doc.is-clean{background:#f0fdf4;border-color:#86efac}
+.wd-rep{margin-bottom:8px;padding:6px 8px;border-radius:8px;background:#fefce8;border:1px solid #fde047}
+.wd-slist{display:flex;flex-direction:column;gap:8px}
+.wd-sitem{padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+.wd-shead{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.wd-stxt{font-family:var(--serif);font-size:.96rem;line-height:1.58;margin-bottom:7px;word-break:break-word}
+.wd-mark{padding:1px 4px;border-radius:4px;font-weight:700}
+.wd-c-red{background:#fee2e2;color:#991b1b;border-bottom:2px solid #dc2626}
+.wd-c-purple{background:#f3e8ff;color:#5b21b6;border-bottom:2px solid #7c3aed}
+.wd-c-blue{background:#dbeafe;color:#1e40af;border-bottom:2px solid #2563eb}
+.wd-c-amber{background:#fef3c7;color:#92400e;border-bottom:2px solid #d97706}
+.wd-fixes{display:flex;flex-direction:column;gap:6px;border-top:1px dashed var(--line);padding-top:7px}
+.wd-fix{display:flex;align-items:flex-start;gap:7px}
+.wd-bad{color:#b91c1c}
+.wd-good{color:#15803d}
+.wc-steps{display:flex;flex-direction:column;gap:9px}
+.wc-step{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.wc-errlog{display:flex;flex-direction:column;gap:7px}
+.wc-err-row{display:flex;align-items:flex-start;gap:8px;padding:8px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.wc-box{padding:9px 11px;border-radius:9px;margin-bottom:7px;border:1px solid var(--line)}
+.wc-box.blue{background:#eff6ff;border-color:#bfdbfe}
+.wc-box.green{background:#f0fdf4;border-color:#bbf7d0}
+.wc-box.amber{background:#fffbeb;border-color:#fde68a}
+.wc-vgrid{display:grid;grid-template-columns:1fr;gap:6px}
+.wc-vchip{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.84rem}
+.wc-angle{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);margin-bottom:7px}
+.wc-angle summary{cursor:pointer}
+.wc-clock-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.wc-clock{font-family:var(--mono,monospace);font-size:1.55rem;font-weight:800;color:var(--blue-tx);line-height:1.1}
+.wc-clock.is-low{color:#dc2626}
+@media (min-width:680px){
+  .wc-vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

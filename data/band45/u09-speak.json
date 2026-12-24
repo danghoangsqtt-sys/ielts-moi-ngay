@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "unitId": "u09",
+  "title": "Unit 9 · Speaking Studio (Every drop counts)",
+  "pronunciation": {
+    "focus": "Intonation 2 — Ngữ điệu lên ở thông tin mới và xuống khi chốt ý (SB tr.94)",
+    "rulesVi": "Khi nói tiếng Anh tự nhiên, giọng sẽ LÊN nhẹ (`↗`) ở các từ chứa thông tin mới hoặc thú vị để giữ sự chú ý của người nghe, và HẠ giọng (`↘`) ở cuối cụm/cuối câu để báo hiệu bạn đã hoàn tất luận điểm.",
+    "drills": [
+      {
+        "text": "For a START ↗, you need big WAVES to surf ↗, whereas SWIMmers usually prefer calm WAter ↘.",
+        "plain": "For a start, you need big waves to surf, whereas swimmers usually prefer calm water.",
+        "tip": "Lên giọng nhẹ ở 'waves to surf' (mở vế so sánh) rồi hạ dứt khoát ở 'calm water' (chốt ý tương phản)."
+      },
+      {
+        "text": "Even people who CAN swim ↗ are sometimes AFRAID of deep WAter ↘.",
+        "plain": "Even people who can swim are sometimes afraid of deep water.",
+        "tip": "Lên giọng ở mệnh đề nhượng bộ 'can swim' để báo còn vế sau, rồi hạ giọng chắc chắn ở 'deep water'."
+      },
+      {
+        "text": "Another possibility is that the SEA can be polLUted ↗, so people worry about getting ILL ↘.",
+        "plain": "Another possibility is that the sea can be polluted, so people worry about getting ill.",
+        "tip": "Nhấn và nâng tông nhẹ ở 'polluted' (thông tin mới), hạ giọng ở 'getting ill' để kết thúc câu trả lời."
+      }
+    ]
+  },
+  "expressions7": [
+    {
+      "phrase": "It's something we completely take for granted until ...",
+      "fn": "emotion",
+      "vi": "Đó là thứ ta hoàn toàn coi là hiển nhiên cho tới khi ...",
+      "ex": "Clean running water is something we completely take for granted until a drought hits the region."
+    },
+    {
+      "phrase": "For a start, ... whereas ...",
+      "fn": "nuance",
+      "vi": "Trước hết là ..., trong khi ngược lại ... (nâng cấp từ SB tr.94)",
+      "ex": "For a start, surfing requires heavy waves and specialist equipment, whereas swimming only needs a calm pool."
+    },
+    {
+      "phrase": "It really boils down to ...",
+      "fn": "idiom",
+      "vi": "Suy cho cùng thì vấn đề nằm ở ...",
+      "ex": "Whether people enjoy open-water sports really boils down to confidence and water quality."
+    },
+    {
+      "phrase": "I'm fairly cautious when it comes to ...",
+      "fn": "hedging",
+      "vi": "Tôi khá thận trọng khi nói đến việc ...",
+      "ex": "I'm fairly cautious when it comes to deep-sea diving because ocean currents can be unpredictable."
+    },
+    {
+      "phrase": "All in all, it's remarkably restorative.",
+      "fn": "emotion",
+      "vi": "Nói chung, hoạt động đó giúp hồi phục tinh thần đáng kinh ngạc.",
+      "ex": "All in all, spending an hour swimming in the evening is remarkably restorative after studying."
+    }
+  ],
+  "part1": [
+    {
+      "id": "u09_p1_1",
+      "q": "How important is it to drink plenty of water every day?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["human consumption", "hygiene", "benefit", "running water"],
+      "model5": "It is very important because our body needs water to stay healthy and study well.",
+      "model7": "It's absolutely vital, though it's something we often take for granted when clean running water is always nearby. Staying hydrated brings clear benefits for concentration and energy, and having water safe for human consumption also supports everyday hygiene.",
+      "emotionTip": "Lên giọng nhẹ ở 'always nearby' rồi hạ giọng tự nhiên ở 'everyday hygiene' theo Intonation 2."
+    },
+    {
+      "id": "u09_p1_2",
+      "q": "Do you enjoy spending time near the sea, rivers, or lakes?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["marine", "polluted", "advantage", "rural"],
+      "model5": "Yes, I like going to the beach on weekends because the air is fresh and cool.",
+      "model7": "I really do, especially quiet rural coastlines or clean mountain rivers. One huge advantage of being near unpolluted water is how quickly the sound of waves calms my mind, and I love spotting small marine fish along rocky shores.",
+      "emotionTip": "Giọng thư thái, nhấn nhẹ vào 'unpolluted water' và 'calms my mind' để thể hiện cảm xúc thật."
+    },
+    {
+      "id": "u09_p1_3",
+      "q": "Do people in your country usually drink tap water or bottled water?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["turn on a tap", "water purification", "filter", "human consumption"],
+      "model5": "Most people buy bottled water or boil tap water before they drink it.",
+      "model7": "Most households don't drink straight from the tap—when people turn on a tap, they usually pass the water through a home water purification filter or boil it first. Younger city residents also buy bottled water when commuting, though reusable flasks are becoming much more common.",
+      "emotionTip": "Dùng đúng cụm 'turn on a tap' và lên giọng nhẹ ở 'home water purification filter' để làm rõ thông tin chính."
+    },
+    {
+      "id": "u09_p1_4",
+      "q": "What simple steps do you take to save water at home?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["rainwater", "drain away", "water supplies", "benefit"],
+      "model5": "I turn off the tap when I brush my teeth and reuse water for my plants.",
+      "model7": "I try to stick to small daily habits, like shutting off the tap while brushing my teeth and taking shorter showers. At my parents' house, we also collect rainwater on the balcony for watering pot plants instead of letting clean water supplies simply drain away.",
+      "emotionTip": "Nhấn nhẹ ở 'collect rainwater' và hạ giọng dứt khoát ở 'drain away' để chốt ý."
+    }
+  ],
+  "part2": {
+    "id": "u09_p2_1",
+    "topic": "An activity you enjoy that takes place in or near water",
+    "q": "Describe an activity that you enjoy that takes place in or near water.",
+    "bullets": [
+      "how you prepare for the activity",
+      "where it takes place",
+      "what the activity involves",
+      "and explain why you enjoy this activity."
+    ],
+    "prepSec": 60,
+    "minSec": 75,
+    "maxSec": 120,
+    "targetWords": ["rural", "water source", "marine", "advantage", "polluted", "benefit", "hygiene", "accessible"],
+    "model7": "I'd love to describe sea kayaking, an outdoor activity I discovered last summer and have been hooked on ever since. Preparation is fairly straightforward: before heading out, I always check the tide timetable, pack plenty of water safe for human consumption, put on sunscreen, and wear a fitted life jacket so I feel completely secure.\n\nIt usually takes place along a sheltered bay just outside a quiet rural fishing village about forty minutes from my city. Because the area isn't polluted by heavy ship traffic, the water is crystal clear and easily accessible from a gentle sandy beach.\n\nOnce we launch from the shore, the activity involves paddling steadily past limestone cliffs and exploring hidden sea caves where sunlight reflects off the water. Whenever we pause to rest, we can peer straight down to watch tiny marine crabs and colourful fish darting over the rocks.\n\nWhat makes kayaking so special for me is the mental reset it brings. Unlike noisy city gyms, gliding across calm water lets you disconnect from phone screens and stress. One clear advantage is that it builds upper-body strength without feeling like a chore—all in all, it's remarkably restorative."
+  },
+  "part3": [
+    {
+      "id": "u09_p3_1",
+      "q": "How are individual water sports like swimming different from surfing or sailing?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "comparison",
+      "targetWords": ["accessible", "specialist", "advantage", "the pros and cons"],
+      "model7": "They differ mainly in accessibility and equipment. For a start, swimming is far more accessible because almost every town has a public pool, whereas surfing and sailing depend heavily on coastal weather, strong winds, and specialist gear like boards or boats. When you weigh up the pros and cons, swimming offers a major cost advantage and suits daily fitness, while surfing delivers an unmatched adrenaline rush and connection with ocean waves.",
+      "structureTip": "Mở bằng điểm khác biệt cốt lõi ('accessibility and equipment') → Đối chiếu bằng 'For a start ... whereas' → Chốt ưu thế riêng từng môn."
+    },
+    {
+      "id": "u09_p3_2",
+      "q": "Why do some people avoid swimming or water-based activities altogether?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "cause",
+      "targetWords": ["polluted", "water source", "hygiene", "treat someone for a disease"],
+      "model7": "It usually boils down to either safety anxiety or poor water quality. Many adults who never had lessons as children feel genuinely panicked when their feet cannot touch the bottom of a deep pool or lake. Another significant factor is environmental: in crowded cities, coastal beaches or local rivers can become visibly polluted with plastic and untreated waste, so people worry about hygiene and skin or stomach infections that might require doctors to treat them for waterborne diseases.",
+      "structureTip": "Tách rõ 2 nguyên nhân: tâm lý sợ độ sâu (kỹ năng bơi) & lo ngại ô nhiễm/vệ sinh nguồn nước."
+    },
+    {
+      "id": "u09_p3_3",
+      "q": "How does a child's attitude towards water often differ from an adult's?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "comparison",
+      "targetWords": ["drought", "water supplies", "turn on a tap", "benefit"],
+      "model7": "Children tend to view water purely through the lens of play and curiosity, splashing in puddles or pools with very little awareness of danger or scarcity. Adults, by contrast, become much more cautious and practical. Not only do parents constantly watch for safety hazards around deep water, but older generations also understand the financial and environmental value of water supplies—especially if they have lived through seasonal droughts or seen how much effort goes into treating water before it arrives when we turn on a tap.",
+      "structureTip": "Trẻ em (tò mò, vui chơi) ↔ Người lớn (thận trọng an toàn + ý thức tiết kiệm nguồn nước khi hiểu giá trị thực tế)."
+    }
+  ]
+}

@@ -17,6 +17,7 @@ const VI_ASCII_STOP = new Set([
   'hieu', 'biet', 'muon', 'phai', 'nen', 'chac', 'het', 'tung', 'chi', 'ban', 'may', 'day', 'kia',
   'dau', 'van', 'truoc', 'giua', 'duoi', 'tren', 'ngoai', 'cua', 'tu', 'nha', 'nguoi', 'viec', 'nay',
   'hon', 'nhat', 'rat', 'cac', 'vua', 'luc', 'den', 'tai', 'roi', 'moi', 'voi', 'hoac', 'duoc', 'bi',
+  'danh', 'nghia', 'gioi', 'menh', 'thuc', 'chuyen', 'nguon', 'tinh', 'dong',
 ]);
 
 const WORD_RE = /(?<![\p{L}\d])([A-Za-z][A-Za-z'’-]*)(?![\p{L}\d])/gu;

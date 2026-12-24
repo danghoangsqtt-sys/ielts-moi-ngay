@@ -62,9 +62,9 @@ try {
   await until(`document.querySelectorAll('nav button').length >= 5`); await sleep(1200);
   await c.eval(`[...document.querySelectorAll('nav button')].find((b) => b.textContent.includes('Kho bài')).click()`);
   await until(`!!document.querySelector('#gram')`); await click('#gram');
-  check(!!(await until(`document.querySelectorAll('[data-l]').length === 38`)), 'Danh sách 38 bài');
+  check(!!(await until(`document.querySelectorAll('[data-l]').length === 42`)), 'Danh sách 42 bài');
   await shot('danh-sach');
-  const data = { lessons: (await c.eval(`Promise.all(['ch1','ch2','ch3','ch4','ch5','ch6'].map((f) => fetch('./data/grammar/' + f + '.json').then((r) => r.json())))`)).flatMap((ch) => ch.lessons) };
+  const data = { lessons: (await c.eval(`Promise.all(['ch1','ch2','ch3','ch4','ch5','ch6','ch7'].map((f) => fetch('./data/grammar/' + f + '.json').then((r) => r.json())))`)).flatMap((ch) => ch.lessons) };
   const SHOT_L = new Set(['g01', 'g02', 'g04', 'g09', 'g14', 'g16', 'g19', 'g21', 'g27', 'g35', 'g37']); const snap = (L, name) => (SHOT_L.has(L.id) ? shot(name) : null);
 
   for (const [li, L] of data.lessons.entries()) {
@@ -110,10 +110,10 @@ try {
     check(/điểm/.test(gEnd || '') && /Đúng (\d+)\/\1/.test(gEnd || ''), `${L.id}: game chơi hết, đúng tất cả`, (gEnd || '').split('\n').slice(1, 3).join(' · '));
     if (li === 0) await shot(`${L.id}-game-ket-qua`);
     await c.eval(`(async () => { const m = await import('./js/db.js'); return 1; })()`);
-    await c.eval(`document.querySelector('#backBtn').click()`); await until(`document.querySelectorAll('[data-l]').length === 38`);
+    await c.eval(`document.querySelector('#backBtn').click()`); await until(`document.querySelectorAll('[data-l]').length === 42`);
   }
   const gs = await c.eval(`import('./js/db.js').then((m) => m.getMeta('gcourse', {}))`);
-  check(Object.keys(gs.done || {}).length === 38 && Object.keys(gs.games || {}).length === 38, 'Lưu tiến độ và điểm game', JSON.stringify(gs.games));
+  check(Object.keys(gs.done || {}).length === 42 && Object.keys(gs.games || {}).length === 42, 'Lưu tiến độ và điểm game', JSON.stringify(gs.games));
   check(errors.length === 0, 'Không có lỗi JavaScript', errors.slice(0, 3).join(' | '));
 } catch (e) { check(false, 'Chạy thử bị dừng', e.message); }
 finally { try { ws?.close(); } catch { } chrome.kill(); }

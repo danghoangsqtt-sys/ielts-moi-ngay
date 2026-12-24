@@ -2,6 +2,50 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.28.0 · 2026-12-24
+
+- ✍️ **Phase 43 — Trung tâm Luyện Viết Chuyên Sâu Task 1 & Task 2 (Band 4.5–5.5 → 7.0+):**
+  - **Bộ Soi & Chữa Lỗi Từng Câu (`js/write-doctor.js`, tích hợp vào `js/write-check.js`):** Tự động gạch chân từng câu và chỉ cách sửa chuẩn cho 6 nhóm lỗi trọng yếu của người Việt: **Chính tả & danh từ không đếm được** (60+ cặp hay sai), **Sai Từ loại & Word Formation** (`percent/percentage`, `modal + to-V`, `be + V-base`, `very + V`, `economy growth → economic growth`, `make + O + Adj`, so sánh kép), **Ngữ pháp chuyển ngữ Việt→Anh** (`although… but`, `because… so`, S–V số nhiều, `there is/are`, `a/an`, thừa giới từ), **Cấu trúc câu** (`comma splice`, câu quá dài/cụt, lặp từ), **Văn phong Band 5.0 → 7.0+**, và **Lỗi đặc thù Task 1** (chèn ý kiến cá nhân, `go up/down`); đồng thời tích lũy **Sổ lỗi Viết cá nhân** (`meta.writeErrorLog`).
+  - **Trung tâm Luyện Viết 7.0+ 5 tab (`js/write-coach.js`, `data/writing/coach.json`):** Đặt làm cửa vào mặc định của mục **Luyện tập → ✍️ Viết** (giữ nguyên đủ 8 tab Viết hiện có):
+    1. **🧭 Lộ trình & Sổ lỗi:** Bản đồ 4 bước chữa bệnh Viết (kết nối toàn bộ các công cụ Viết trong app) + bảng Top 6 lỗi hay mắc nhất của chính người học.
+    2. **🩺 Soi & Chữa từng câu:** Dán/gõ bài Task 1 hoặc Task 2, có bài mẫu lỗi Band 5.0 để thử soi, chấm 4 tiêu chí + gửi AI Gemini 1 chạm.
+    3. **🧠 Lập ý & Nhóm số liệu:** Task 1 đủ **7 dạng biểu đồ** (công thức Overview 2 ý không số + chiến thuật nhóm Body 1/2 + từ vựng gắn rõ Từ loại N/V/Adj/Adv + khung dàn ý 4 đoạn); Task 2 gồm **12 chủ đề nóng** (2 luồng ý PEEL + 6 từ học thuật kèm Từ loại/Collocation) + **Máy dựng đoạn PEEL 4 câu hỏi** ghép tự động sang Soi lỗi.
+    4. **🔄 Dịch Việt→Anh & Nâng 7.0+:** **24 bài Dịch tư duy Việt → Anh học thuật** (chỉ rõ bẫy dịch word-by-word Band 5.0) & **16 bài Chữa lỗi + Nâng Band 5.0 → 7.0+** (có trần EXP ngày nguyên tử).
+    5. **⏱️ Phòng thi bấm giờ (20p / 40p):** 12 đề chuẩn Task 1 & Task 2, đồng hồ chia 3 chặng (Lập ý → Viết → Soát lỗi), nhắc Top lỗi từ Sổ lỗi cá nhân trước giờ viết, lưu bài & dọn timer sạch khi chuyển màn.
+  - **Kiểm thử & Offline PWA:** Thêm `tests/write-coach.mjs` & `tests/write-coach-play.mjs`, đồng bộ `sw.js` (`ielts-v203`).
+- `ielts-v203`.
+
+## 3.27.0 · 2026-12-24
+
+- 🧬 **Khắc phục lỗi Nhiệm vụ Ngữ pháp lặp lại 1 dạng mỗi ngày & Bổ sung hệ sinh thái Tiền tố · Hậu tố · Xác định Từ loại:**
+  - **Nhiệm vụ Ngữ pháp hằng ngày xoay vòng 6 chủ đề (`js/grammar-daily.js`):** Thay thế hoàn toàn `GAMES.gquiz` cũ (trước đây chỉ lặp lại đúng 8 câu điền động từ/so sánh mẫu từ `sample-lesson.json`) bằng động cơ xoay vòng tự động theo ngày qua **6 chủ đề** (*Tiền tố & Hậu tố · Xác định Từ loại · Thì & Động từ · Câu phức & Từ nối · Săn lỗi sai IELTS · Hỗn hợp*), trộn đủ **5 dạng bài** (`mcq`, `fill`, `spot`, `sort`, `order`) từ ngân hàng >500 câu (`ch1–ch7`, `affixes.json`, `tests.json`, thẻ SRS cá nhân), kèm bộ nhớ chống lặp 120 câu gần nhất (`meta.gramDaily.seen`) và trần thưởng ngày nguyên tử.
+  - **Chương 7 Ngữ pháp nền tảng (`data/grammar/ch7.json` · nâng từ 38 → 42 bài):** 4 bài học mới (`g39`–`g42`, mở trực tiếp từ `g39` qua `openEntry: true` không cần chờ qua 38 bài trước): *Xác định rõ 8 Từ loại & Vị trí trong câu*, *Tiền tố phủ định & đổi nghĩa*, *Hậu tố nhìn đuôi đoán Từ loại + bẫy `-ly`*, và *Biến đổi Từ loại thực chiến IELTS*, mỗi bài kèm SVG trực quan, 10 câu 5 dạng và 16 thẻ game phân loại thần tốc.
+  - **Xưởng Học Từ vựng qua Tiền tố, Hậu tố & Từ loại (`js/affix-lab.js`, `data/vocab/affixes.json`):** Mở trực tiếp từ **Kho bài** (`#openAffix`) hoặc từ màn Nhiệm vụ Ngữ pháp, gồm 3 tab: **14 Tiền tố + 16 Hậu tố chia 4 từ loại N/V/Adj/Adv** (120 từ IELTS tách sẵn Tiền tố · Gốc · Hậu tố + nút `🔖 Lưu SRS`), **24 Họ từ trọng tâm IELTS dạng bảng 4 cột N·V·Adj·Adv**, và **36 câu luyện tập 3 chế độ** (cộng nhiệm vụ Ngữ pháp & EXP có trần ngày).
+  - **Phân tích Cấu tạo từ & Từ loại rõ ràng trên mọi Thẻ từ vựng (`js/morphology.js`, `js/vocab-card.js`):** Tự động tách `Tiền tố + Gốc + Hậu tố`, gắn nhãn rõ cả tiếng Việt lẫn ký hiệu tiếng Anh (`Danh từ (N)`, `Động từ (V)`, `Tính từ (Adj)`, `Trạng từ (Adv)`, `Giới từ (Prep)`, `Liên từ (Conj)`), ghi rõ vị trí trong câu và cảnh báo bẫy `-ly` trên toàn bộ Ôn tập, Kho bài và Band 4–5 Flashcard.
+  - **Kiểm thử & Offline PWA:** Thêm `tests/grammar-morphology.mjs` (unit + toàn vẹn dữ liệu) & `tests/grammar-daily-play.mjs` (Chrome E2E 390×844), cập nhật `tests/grammar-play.mjs` (42 bài), đồng bộ `sw.js` (`ielts-v202`).
+- `ielts-v202`.
+
+## 3.26.0 · 2026-12-24
+
+- 🚀 **Phase 41A–41D — Nâng cấp toàn diện Kho bài Band 4–5 lên chuẩn Band 7.0+ (đối chiếu 269 trang 2 PDF gốc Complete IELTS Student's Book & Workbook):**
+  - **Xưởng Lập Câu 3 tầng (`js/b45-sentence-lab.js`):** Kết hợp 6 từ loại (`N / V / Adj / Adv / Prep / Conj`) + Collocation Unit → Tầng 1 (Câu đơn chuẩn) → Tầng 2 (Câu ghép/phức: mệnh đề quan hệ, nhượng bộ, phân từ, danh từ hóa) → Tầng 3 (Câu Band 7.0+ giàu sắc thái, hedging & cảm xúc kèm đối chiếu Band 5 → 7.5); bổ sung mục điểm nhấn SB/WB (collocations, `percent/percentage`, so sánh 2 sơ đồ Unit 9, lỗi chính tả/word-formation).
+  - **Viết Tự Do (PEEL) & Song song Task 1 + Task 2 cho cả 10 Units (`js/b45-writing-pro.js`):** Mỗi Unit nay luyện đầy đủ cả **Task 1 lẫn Task 2** (giữ đề chính + thêm đề song hành kèm bảng số liệu/dàn bài tương tác/bài mẫu), kèm **Viết tự do theo khung PEEL** (liên kết 5–8 từ vựng chính của Unit) và **hộp nâng cấp bài mẫu chính lên Band 7.5**.
+  - **Speaking Studio cho 10/10 Units (`js/b45-speaking.js`):** Tab mới **`🗣️ Nói`** ngay trong mỗi Unit gồm 4 phần: Trọng tâm **Pronunciation** gốc Student's Book (*Sentence stress 1–3, `-ed`, Word stress 1–2, Chunking 1–2, Intonation 1–2*) + cụm tự nhiên/cảm xúc Band 7.0+, **Part 1**, **Part 2 Cue Card** (đồng hồ chuẩn bị 60s + nói 75–120s), **Part 3 Thảo luận**, nhận giọng nói + ghi âm dự phòng, đếm từ Unit đã nói (`matchWord`), nút **Gemini Live Speaking** và dọn micro tự động (`stopB45Mic`).
+  - **Trung tâm Reference 4 tab (`speaking-ref.json`, `language-ref.json`, nâng cấp `writing-ref.json`):** Bổ sung trọn bộ **Speaking Reference** (4 tiêu chí FC/LR/GRA/PR + Useful Language), **Language Reference** (Bản đồ 6 từ loại POS, 6 bảng Word Formation, 5 công thức lập câu, quy tắc dấu phẩy & 67 động từ bất quy tắc), và **7 hướng dẫn dạng bài + 8 cặp nâng cấp Band 7.5** cho Writing Reference.
+  - **Nâng cấp bộ đánh giá viết cục bộ (`js/write-check.js`):** Tách rõ 4 chỉ số con `TA/TR · CC · LR · GRA`, bổ sung chế độ `mode: 'sentence'`, kiểm tra cấu trúc phức/danh từ hóa/hedging/sắc thái/mạch PEEL và mục tiêu `Band 7.0+` cho Gemini Grader.
+  - **Dữ liệu & Offline PWA:** Thêm 22 tệp JSON lazy-load (`u01..u10-pro.json`, `u01..u10-speak.json`, `speaking-ref.json`, `language-ref.json`) + 3 module JS vào `sw.js` (`ielts-v201`), bảo toàn 100% tiến độ `meta['band45']` cũ, bổ sung bộ test `tests/b45-pro.mjs`.
+- `ielts-v201`.
+
+## 3.25.1 · 2026-12-24
+
+- 🛠️ **Phase H1 — Vá toàn bộ điểm nóng từ kiểm toán đa AI (`/vp-audit`):**
+  - **Sửa lỗi sập (`CRITICAL`):** Export `SKIP_WORDS` từ `js/srs.js` và import vào `app.js` để vá `ReferenceError` khi mở trò chơi `cmatch` (*Ghép collocation*).
+  - **Bảo vệ thưởng & dữ liệu (`HIGH`):** Chuyển `recordSeal()` (`js/anti-cheat.js`) sang `updateMeta()` nguyên tử để chống race condition làm lệch `__seals__` khi `wallet` và `rank` ghi đồng thời; thêm `t.onabort` và tự reset `dbp = null` khi lỗi mở DB trong `js/db.js`.
+  - **Ổn định giao diện, Micro & WebGL (`HIGH`):** Bọc `try/finally` trong `render()` (`app.js`) chống kẹt `inert = true`; thêm `cleanupViewTimers()` trong `go()` dọn đồng hồ/MediaRecorder Speaking, `GAMES.tfTimer`, `viewTest.tick`; sửa chữ ký `cardToolsHTML`/`deepCardSectionsHTML` và thoát HTML `deepCard.img` trong `js/band45.js`; dọn sạch `scene.traverse`/`forceContextLoss`/`indoor.dispose`/timers và bỏ cập nhật `shadowMap` thừa mỗi 2 khung trong `js/pet-world.js`; sửa lỗi bỏ qua thanh máu `#wHp` và giới hạn `root.__dbg` cho `localhost` trong `js/world3d.js`.
+  - **Chế độ Linh Thú D3 (`js/pet-engine.js`):** Đồng bộ về thiết kế nhẹ nhàng D3 (*không bao giờ chết*, chỉ tụt tâm trạng & `neglected` khi bỏ bê quá 24h; tự hồi phục dịu nhẹ cho thú cũ nếu từng gắn `dead`).
+  - **API & Bảo mật Production:** `api/dict.js` chỉ đặt `Cache-Control: s-maxage=86400` khi trả kết quả thành công có dữ liệu (`no-store` khi lỗi/rỗng); gỡ `https://esm.sh` thừa khỏi CSP (`vercel.json`); bảo toàn comment dấu bản quyền tác giả trong `dist/index.html` (`tools/build-protected.mjs`); bổ sung bộ kiểm thử hồi quy `tests/hotfix-h1.mjs`.
+- `ielts-v200`.
+
 ## 3.25.0 · 2026-12-22
 
 - 🔍 **Tra từ chạm-là-hiện cho toàn bộ Kho bài → Ôn Tập Trung Band 4–5 (`/vp-auto`):**

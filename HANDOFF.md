@@ -1,5 +1,28 @@
 # IELTS Mỗi Ngày · Bàn giao giữa các AI
 
+## Phiên 24/12/2026 — Đợt 3 (`v3.28.0` · `ielts-v203` · đã đẩy `main` & `codex/ielts-team`)
+
+- **Mục tiêu:** Giải quyết dứt điểm điểm yếu lớn nhất của người học ở **Writing Task 1 & Task 2** (Band 4.5–5.5 → 7.0+): xây dựng Bộ Soi & Chữa lỗi từng câu (Chính tả · Từ loại · Ngữ pháp · Cấu trúc · Nâng Band 5→7.0+), Sổ lỗi Viết cá nhân, Xưởng Lập ý (7 dạng Task 1 + 12 chủ đề Task 2 & Máy PEEL), 24 bài Dịch tư duy Việt→Anh + 16 bài Nâng Band 5→7.0+, và Phòng thi bấm giờ 20p/40p trong 1 Trung tâm Viết 7.0+ thống nhất.
+- **Tệp tạo mới / sửa:** `js/write-doctor.js`, `js/write-coach.js`, `data/writing/coach.json`, `js/write-check.js`, `app.js`, `styles.css`, `sw.js` (`ielts-v203`), `package.json`/`js/balance.js` (`3.28.0`), `tests/write-coach.mjs`, `tests/write-coach-play.mjs`, `CHANGELOG.md`, `HANDOFF.md`, `.viepilot/{TRACKER.md,HANDOFF.json}`.
+- **Đội AI thực chạy:** Antigravity (`Gemini Neon High` — Tech Lead + `write-doctor.js`/`write-coach.js`/tích hợp), Antigravity Subagent (`Flash` — biên soạn `data/writing/coach.json`), **Claude Code (`claude-sonnet-5-5`, chế độ `plan`)** kiểm toán độc lập (`APPROVED`). **Codex CLI** tiếp tục không gọi (giữ nguyên `17%` quota).
+- **Bước kế tiếp:** Kiểm tra triển khai Vercel tự động từ `main` (`v3.28.0` / `ielts-v203`). Tồn đọng tùy chọn sau này: `Phase 41E` (15 Đọc + 10 Nghe thêm WB), `25B`, `25C`, `26C`.
+
+## Phiên 24/12/2026 — Đợt 2 (`v3.27.0` · `ielts-v202` · cục bộ trên `codex/ielts-team`, chưa đẩy `main`)
+
+- **Mục tiêu:** Khắc phục triệt để lỗi nhiệm vụ Ngữ pháp hằng ngày lặp lại đúng 8 câu điền từ mẫu; bổ sung trọn bộ ngữ pháp xác định Tiền tố/Hậu tố/Từ loại (Chương 7: 4 bài `g39`–`g42`), Xưởng học từ vựng theo Tiền tố · Hậu tố · 24 Họ từ (N/V/Adj/Adv) + 36 câu luyện, và tự động phân tích Tiền tố · Gốc · Hậu tố + Từ loại rõ ràng trên mọi thẻ từ vựng.
+- **Tệp tạo mới / sửa:** `js/morphology.js`, `js/grammar-daily.js`, `js/affix-lab.js`, `data/grammar/ch7.json`, `data/vocab/affixes.json`, `js/vocab-card.js`, `js/grammar.js`, `js/path.js`, `app.js`, `styles.css`, `sw.js` (`ielts-v202`), `package.json`/`js/balance.js` (`3.27.0`), `tests/grammar-morphology.mjs`, `tests/grammar-daily-play.mjs`, `tests/grammar-play.mjs`, `CHANGELOG.md`, `HANDOFF.md`, `.viepilot/{TRACKER.md,HANDOFF.json}`.
+- **Đội AI thực chạy:** Antigravity (`Gemini Neon High` — Tech Lead + `morphology.js`/`grammar-daily.js`/`affix-lab.js`/tích hợp), Antigravity Subagents (`Flash` × 2 — biên soạn `ch7.json` & `affixes.json`), **Claude Code (`claude-sonnet-5-5`, chế độ `plan`)** kiểm toán độc lập. **Codex CLI** không gọi (giữ nguyên `17%` quota).
+- **Bước kế tiếp:** Chờ người dùng kiểm tra cục bộ (`v3.25.1` + `v3.26.0` + `v3.27.0`) trên `codex/ielts-team` trước khi quyết định commit/đẩy `main`.
+
+## Phiên 24/12/2026 (`v3.26.0` · `ielts-v201` · cục bộ trên `codex/ielts-team`, chưa đẩy `main`)
+
+- **Mục tiêu:** (1) Kiểm toán `/vp-audit` đa AI toàn codebase; (2) Vá toàn bộ điểm nóng (`Phase H1 · v3.25.1`); (3) Đối chiếu 269 trang 2 PDF gốc (*Complete IELTS Bands 4–5 Student's Book & Workbook*) và nâng cấp Kho bài Band 4–5 lên chuẩn **Band 7.0+** (`Phase 41A–41D · v3.26.0`).
+- **Tệp tạo mới / sửa chính:**
+  - *Phase H1 (Vá điểm nóng):* `js/srs.js` (export `SKIP_WORDS`), `app.js` (import `SKIP_WORDS`, `cleanupViewTimers()`, `render()` `try/finally`, `onProReward`), `js/anti-cheat.js` (`recordSeal` dùng `updateMeta` nguyên tử), `js/db.js` (`t.onabort` + reset `dbp`), `js/band45.js` (sửa chữ ký `vocab-card` + `esc(img)` + tích hợp 41B/41C/Ref Hub 4 tab), `js/pet-engine.js` (D3 không chết), `js/pet-world.js` (dọn GPU/timers, bỏ `shadowMap` churn), `js/world3d.js` (`#wHp` + khoá `__dbg` localhost), `api/dict.js` (`no-store` khi lỗi/rỗng), `vercel.json` (bỏ `esm.sh`), `tools/build-protected.mjs` (giữ comment bản quyền), `tests/hotfix-h1.mjs`, `tests/phase23a.mjs`, `tests/phase23b.mjs`, `tests/phase25a.mjs`.
+  - *Phase 41A–41D (Band 4–5 → Band 7.0+ Mastery):* `js/write-check.js` (4 tiêu chí TA/TR·CC·LR·GRA + `mode: 'sentence'` + hedging/PEEL), `js/b45-vocab-path.js` (`prep`/`conj`), `js/b45-sentence-lab.js`, `js/b45-writing-pro.js`, `js/b45-speaking.js`, `data/band45/{index,writing-ref,speaking-ref,language-ref,u01..u10-pro,u01..u10-speak}.json`, `sw.js` (`ielts-v201`), `package.json`/`js/balance.js` (`3.26.0`), `tests/b45-pro.mjs`, `docs/brainstorm/session-2026-12-24-band45-mastery-and-hotfix.md`, `CHANGELOG.md`, `README.md`, `.viepilot/{TRACKER.md,ROADMAP.md,HANDOFF.json}`.
+- **Đội AI thực chạy (bảo vệ quota Codex `17%`):** Antigravity (`Gemini Neon High` — Tech Lead), Antigravity Subagents (`Pro` × 2 dựng động cơ UI 41B/41C; `Flash` × 7 kiểm toán 269 trang PDF + biên soạn 25 tệp JSON dữ liệu), **Claude Code (`claude-sonnet-5-5`)** kiểm toán độc lập cổng đỏ H1 & 41A–41D. **Codex CLI (`gpt-6-luna`)** không tiêu tốn quota (giữ an toàn ở `17%` và do sandbox Windows chặn ổ `D:\`). **OpenCode Free** không gọi (Zero-Trust).
+- **Bước kế tiếp:** Chờ người dùng kiểm tra cục bộ `v3.26.0` trên `codex/ielts-team` trước khi quyết định commit/đẩy `main`. Còn tồn: `Phase 41E` (15 Đọc + 10 Nghe thêm từ Workbook), `25B`, `25C`, `26C`.
+
 ## Phiên 22/12/2026
 
 Đã thiết lập quy trình nhóm và chuẩn hóa hiến chương Multi-AI trên nhánh `codex/ielts-team`. Thay đổi gồm `AGENTS.md`, `CLAUDE.md`, `HANDOFF.md`, `scripts/brief.mjs`, `.viepilot/TRACKER.md`, `.viepilot/HANDOFF.json`, `.viepilot/ROADMAP.md` và hiến chương chung `D:\Private\Projects\ai-command-center\docs\AI-TEAM-CHARTER.md`. Không đổi hành vi ứng dụng. Chưa nhận yêu cầu tính năng mới.

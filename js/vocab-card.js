@@ -6,11 +6,13 @@
 import { POS_VI, REGISTER_LABEL } from './balance.js';
 import { esc, norm, toast } from './utils.js';
 import { speak, SR, recognize } from './speech.js';
+import { formatPosBadge, morphologyCardHTML } from './morphology.js';
 
 const reEsc = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 export function posLabelOf(c) {
-  if (c.posVi) return c.posVi;
+  const badge = formatPosBadge(c.pos, c.posVi, c.type);
+  if (badge) return badge;
   if (c.type === 'colloc') return POS_VI.colloc;
   const raw = String(c.pos || '').trim();
   if (!raw) return '';
@@ -206,7 +208,9 @@ export function deepCardSectionsHTML(c, { pool = [], masked = false, compact = f
       </div>`
     : '';
 
-  return `<div class="vc-mic-out" id="vcMicOut" hidden></div>${usageBlock}${exBlock}${colBlock}`;
+  const morphBlock = (!masked && c.type !== 'grammar') ? morphologyCardHTML(c) : '';
+
+  return `<div class="vc-mic-out" id="vcMicOut" hidden></div>${morphBlock}${usageBlock}${exBlock}${colBlock}`;
 }
 
 export function hintTextOf(term, level = 1) {

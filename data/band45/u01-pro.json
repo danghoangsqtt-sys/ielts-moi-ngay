@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 1,
+  "unitId": "u01",
+  "title": "Unit 1 · Nâng cấp Band 7.0+ (Great places to be)",
+  "wbSpotlights": [
+    {
+      "id": "u01-wb1",
+      "title": "Collocations & Giới từ chỉ nơi chốn (SB tr.12 & WB tr.8–9)",
+      "items": [
+        {
+          "phrase": "busy main road",
+          "pos": "Adj + Adj + N",
+          "vi": "con đường chính đông đúc (tính từ chung 'busy' đứng trước tính từ phân loại 'main')",
+          "ex": "Living right beside a busy main road often exposes residents to constant traffic noise."
+        },
+        {
+          "phrase": "quiet suburban street",
+          "pos": "Adj + Adj + N",
+          "vi": "con phố ngoại ô yên tĩnh",
+          "ex": "Young families tend to prefer a quiet suburban street with safe pavements for children."
+        },
+        {
+          "phrase": "tall apartment block",
+          "pos": "Adj + N + N",
+          "vi": "tòa chung cư cao tầng",
+          "ex": "In densely populated districts, most commuters reside in a tall apartment block rather than a house."
+        },
+        {
+          "phrase": "tiny flat",
+          "pos": "Adj + N",
+          "vi": "căn hộ nhỏ xíu",
+          "ex": "High urban rents force many university graduates to share a tiny flat near the centre."
+        },
+        {
+          "phrase": "pretty village",
+          "pos": "Adj + N",
+          "vi": "ngôi làng xinh đẹp",
+          "ex": "She grew up in a pretty village surrounded by terraced hills and rice fields."
+        },
+        {
+          "phrase": "large industrial city",
+          "pos": "Adj + Adj + N",
+          "vi": "thành phố công nghiệp lớn",
+          "ex": "Although a large industrial city creates jobs, factory emissions can degrade local air quality."
+        },
+        {
+          "phrase": "on the outskirts of",
+          "pos": "Prep phrase",
+          "vi": "ở vùng ven / rìa ngoài của thành phố (luôn dùng 'on', không dùng 'in')",
+          "ex": "New affordable housing estates are increasingly being built on the outskirts of the capital."
+        },
+        {
+          "phrase": "in the suburbs / in the mountains",
+          "pos": "Prep phrase",
+          "vi": "ở vùng ngoại ô / trên vùng núi (dùng giới từ 'in', tránh nhầm 'on the suburbs')",
+          "ex": "Commuters living in the suburbs enjoy cleaner air, yet still rely on rail links into the centre."
+        },
+        {
+          "phrase": "by the sea / near the desert",
+          "pos": "Prep phrase",
+          "vi": "ngay sát bờ biển ('by' = kề bên) vs. gần sa mạc ('near' = ở khoảng cách gần)",
+          "ex": "Growing up by the sea gave locals easy access to fresh seafood and relaxing coastal walks."
+        }
+      ]
+    },
+    {
+      "id": "u01-wb2",
+      "title": "Phân biệt percent vs. percentage (SB tr.15)",
+      "items": [
+        {
+          "phrase": "38 percent of visitors",
+          "pos": "Number + percent",
+          "vi": "'percent' (luôn số ít, không thêm -s) đi ngay sau một con số cụ thể",
+          "ex": "Exactly 38 percent of overseas arrivals came from Asian countries in 2008."
+        },
+        {
+          "phrase": "a high percentage of residents",
+          "pos": "a/the + (Adj) + percentage",
+          "vi": "'percentage' là danh từ chỉ tỷ trọng chung, không đi trực tiếp sau con số",
+          "ex": "A high percentage of city dwellers report feeling short of leisure time during the working week."
+        },
+        {
+          "phrase": "the largest percentage, at 37 percent,",
+          "pos": "the + superlative + percentage",
+          "vi": "kết hợp cả hai trong một câu Task 1 chuẩn Band 7.5: dùng 'the ... percentage' rồi chốt số bằng 'percent'",
+          "ex": "The second largest percentage of tourists, at 37 percent, originated from Europe."
+        },
+        {
+          "phrase": "ten percent of the population",
+          "pos": "Number + percent + of + Noun",
+          "vi": "lỗi kinh điển Band 5: viết 'the ten percent' hoặc '10 percentage' — phải bỏ 'the' và dùng 'percent'",
+          "ex": "Just ten percent of respondents selected other features as their main reason for visiting."
+        }
+      ]
+    }
+  ],
+  "sentenceLab": [
+    {
+      "id": "sl1",
+      "theme": "Quyền tiếp cận tiện ích giữa nội đô và vùng ven",
+      "posSlots": [
+        { "pos": "N", "word": "access", "vi": "quyền tiếp cận" },
+        { "pos": "V", "word": "gain / lack", "vi": "có được / thiếu" },
+        { "pos": "Adj", "word": "reliable / suburban", "vi": "đáng tin cậy / ngoại ô" },
+        { "pos": "Adv", "word": "disproportionately / readily", "vi": "không tương xứng / dễ dàng" },
+        { "pos": "Prep", "word": "to / on the outskirts of", "vi": "tới / ở vùng ven" },
+        { "pos": "Conj", "word": "whereas / although", "vi": "trong khi / mặc dù" }
+      ],
+      "seedWords": ["access", "have access to", "suburban", "short of"],
+      "colloc": "have easy access to",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết một câu đơn nêu rõ người dân sống ở vùng ven thành phố thường có quyền tiếp cận dễ dàng với không gian xanh nhưng lại thiếu các bệnh viện chuyên khoa.",
+          "formula": "S + V + Collocation + Prep Phrase",
+          "mustInclude": ["access to"],
+          "minWords": 11,
+          "model": "Families living on the outskirts of the city have easy access to quiet green parks.",
+          "tips": "Chú ý 'access' là danh từ không đếm được và luôn đi với giới từ 'to' (không viết 'access of' hay 'an access')."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Mệnh đề quan hệ",
+          "pattern": "whereas|although|which|while",
+          "promptVi": "Nối hai vế tương phản bằng 'whereas' hoặc 'although': cư dân nội đô dễ dàng tiếp cận dịch vụ y tế hiện đại, trong khi người dân ở vùng ngoại ô xa xôi đôi khi phải di chuyển rất lâu.",
+          "formula": "Whereas + Clause 1, Clause 2",
+          "mustInclude": ["access"],
+          "minWords": 16,
+          "model": "Whereas city-centre inhabitants enjoy immediate access to modern healthcare, people on the outskirts often face long commutes.",
+          "tips": "Đặt dấu phẩy ngăn cách hai mệnh đề tương phản; dùng 'inhabitants' hoặc 'residents' thay cho 'people' để tăng điểm LR."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["tend to", "arguably", "largely"],
+          "promptVi": "Viết câu Band 7.5 có sử dụng hedging ('tend to' / 'arguably') để phân tích hệ quả tâm lý: dù sống trong căn hộ nhỏ ở nội đô rất ngột ngạt, người trẻ vẫn chọn ở lại vì tiếp cận việc làm tốt hơn.",
+          "formula": "Although..., S + tend to + V + Adv...",
+          "mustInclude": ["access", "tend to"],
+          "minWords": 20,
+          "band5": "Young people live in tiny flats in the city because they can use good jobs and hospitals.",
+          "band75": "Although squeezing into a tiny flat beside a busy main road can feel exhausting, young professionals tend to prioritise ready access to career opportunities.",
+          "nuanceNote": "Thay 'can use good jobs' bằng 'prioritise ready access to career opportunities' và thêm sắc thái cảm xúc 'feel exhausting' giúp câu đạt Band 7.5 tự nhiên."
+        }
+      ]
+    },
+    {
+      "id": "sl2",
+      "theme": "Chất lượng sống, cảnh quan & lối sống cộng đồng",
+      "posSlots": [
+        { "pos": "N", "word": "landscape / lifestyle", "vi": "cảnh quan / lối sống" },
+        { "pos": "V", "word": "surround / preserve", "vi": "bao quanh / bảo tồn" },
+        { "pos": "Adj", "word": "diverse / tranquil", "vi": "đa dạng / thanh bình" },
+        { "pos": "Adv", "word": "harmoniously / genuinely", "vi": "hài hòa / thực sự" },
+        { "pos": "Prep", "word": "by / in the mountains", "vi": "bởi / trên vùng núi" },
+        { "pos": "Conj", "word": "which / so that", "vi": "điều mà / để mà" }
+      ],
+      "seedWords": ["landscape", "surround", "lifestyle", "diverse", "environment"],
+      "colloc": "be surrounded by",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Miêu tả một thị trấn yên bình được bao quanh bởi cảnh quan núi non đa dạng và có lối sống thư thái.",
+          "formula": "S + be surrounded by + Adj + N",
+          "mustInclude": ["surround"],
+          "minWords": 10,
+          "model": "This pretty village is surrounded by a diverse mountain landscape and clean air.",
+          "tips": "Thể bị động chuẩn luôn là 'be surrounded by' (không dùng 'surrounded with')."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Mệnh đề quan hệ",
+          "pattern": "which|where|although|whereas",
+          "promptVi": "Dùng mệnh đề quan hệ không xác định (', which...') để liên kết môi trường xanh bao quanh khu dân cư với lối sống năng động và sức khỏe tinh thần của người dân.",
+          "formula": "S + V + O, which + V + lifestyle/environment",
+          "mustInclude": ["landscape", "lifestyle"],
+          "minWords": 16,
+          "model": "The town preserves its natural landscape of lakes and woods, which encourages locals to adopt a healthier outdoor lifestyle.",
+          "tips": "Mệnh đề ', which encourages...' thay thế cho cả vế trước là điểm cộng ngữ pháp GRA Band 7.0+."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["tend to", "often", "can"],
+          "promptVi": "Viết câu học thuật kết nối môi trường tự nhiên đa dạng với cảm giác gắn kết cộng đồng và sự bình yên (dùng ít nhất 3 từ Unit 1).",
+          "formula": "Communities surrounded by..., tend to cultivate...",
+          "mustInclude": ["surround", "diverse", "lifestyle"],
+          "minWords": 20,
+          "band5": "People who have trees and diverse nature around their house have a happy life and good neighbours.",
+          "band75": "Communities surrounded by a diverse natural environment tend to cultivate a slower, more balanced lifestyle that fosters genuine neighbourly trust.",
+          "nuanceNote": "Rút gọn mệnh đề quan hệ 'Communities surrounded by...' + động từ 'cultivate' và 'fosters genuine neighbourly trust' tạo chiều sâu cảm xúc chuẩn Band 7.5."
+        }
+      ]
+    },
+    {
+      "id": "sl3",
+      "theme": "Danh tiếng thành phố, tỷ lệ tội phạm & thái độ người dân",
+      "posSlots": [
+        { "pos": "N", "word": "reputation / crime rate", "vi": "danh tiếng / tỷ lệ tội phạm" },
+        { "pos": "V", "word": "influence / conclude", "vi": "ảnh hưởng / kết luận" },
+        { "pos": "Adj", "word": "welcoming / unfair", "vi": "thân thiện / bất công" },
+        { "pos": "Adv", "word": "heavily / unfairly", "vi": "nặng nề / một cách bất công" },
+        { "pos": "Prep", "word": "for / towards", "vi": "về / đối với" },
+        { "pos": "Conj", "word": "even though / despite", "vi": "mặc dù / bất chấp" }
+      ],
+      "seedWords": ["reputation", "crime rate", "influence", "local", "reaction"],
+      "colloc": "have a reputation for",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu đơn giải thích tỷ lệ tội phạm thấp giúp khu dân cư xây dựng danh tiếng tốt về sự an toàn.",
+          "formula": "A low crime rate + V + reputation for + N",
+          "mustInclude": ["crime rate", "reputation"],
+          "minWords": 10,
+          "model": "A consistently low crime rate gives the neighbourhood a strong reputation for safety.",
+          "tips": "Nhớ dùng 'reputation FOR + N/V-ing', không dùng 'reputation about'."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Mệnh đề quan hệ",
+          "pattern": "even though|although|whereas|while",
+          "promptVi": "Dùng 'even though' hoặc 'although' để phản biện định kiến: mặc dù một thành phố công nghiệp có tiếng xấu về tỷ lệ tội phạm, phần lớn người dân địa phương thực chất rất hiếu khách.",
+          "formula": "Even though + S + reputation..., locals + V...",
+          "mustInclude": ["reputation", "local"],
+          "minWords": 16,
+          "model": "Even though some industrial districts have an unfair reputation for high crime rates, most locals are remarkably welcoming towards visitors.",
+          "tips": "Chú ý 'locals' (danh từ đếm được số nhiều) khác với 'local people' (tính từ + danh từ)."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["tend to", "arguably", "often"],
+          "promptVi": "Viết câu phân tích tác động của truyền thông lên nhận thức về nơi ở (không dùng 'influence on' khi influence là động từ!).",
+          "formula": "Sensational media coverage + can heavily influence + ..., leading...",
+          "mustInclude": ["influence", "reaction"],
+          "minWords": 20,
+          "band5": "Bad news about crime rate can influence on tourists' reaction and make them scared.",
+          "band75": "Sensational news coverage of isolated crime incidents can unfairly influence public perception, triggering a cautious initial reaction that rarely reflects everyday local warmth.",
+          "nuanceNote": "Tránh lỗi kinh điển 'influence on + O'; thay vào đó dùng trực tiếp 'influence public perception' kết hợp cụm phân từ 'triggering a cautious initial reaction'."
+        }
+      ]
+    },
+    {
+      "id": "sl4",
+      "theme": "Báo cáo số liệu khách quan: rank, feature & percent/percentage",
+      "posSlots": [
+        { "pos": "N", "word": "percentage / feature", "vi": "tỷ lệ phần trăm / đặc điểm" },
+        { "pos": "V", "word": "rank / account for", "vi": "xếp hạng / chiếm tỷ trọng" },
+        { "pos": "Adj", "word": "considerable / cultural", "vi": "đáng kể / thuộc văn hóa" },
+        { "pos": "Adv", "word": "closely / noticeably", "vi": "sát sao / rõ rệt" },
+        { "pos": "Prep", "word": "at / among", "vi": "ở mức / trong số" },
+        { "pos": "Conj", "word": "while / whereas", "vi": "trong khi" }
+      ],
+      "seedWords": ["rank", "feature", "culture", "tend to", "outcome"],
+      "colloc": "ranked second at",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu Task 1 chuẩn ngữ pháp dùng 'ranked second' và một con số kèm 'percent' để mô tả đặc điểm được du khách yêu thích thứ hai.",
+          "formula": "Noun Phrase + ranked second + at + Number + percent",
+          "mustInclude": ["rank", "percent"],
+          "minWords": 10,
+          "model": "Welcoming local inhabitants ranked second as the city's best feature at 22 percent.",
+          "tips": "'ranked second' không cần 'the' ở giữa; sau số 22 dùng 'percent' (không phải 'percentage')."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Mệnh đề quan hệ",
+          "pattern": "while|whereas|although|which",
+          "promptVi": "Kết hợp 'the largest percentage' và 'whereas' để so sánh nhóm dẫn đầu (36 percent) với nhóm thấp nhất (10 percent).",
+          "formula": "The largest percentage of + N, at X percent, + V, whereas...",
+          "mustInclude": ["percentage", "percent"],
+          "minWords": 16,
+          "model": "The largest percentage of respondents, at 36 percent, praised the summer arts festival, whereas only 10 percent chose minor features.",
+          "tips": "Đây là cấu trúc vàng của SB tr.15: 'The largest percentage ..., at 36 percent,' vừa tự nhiên vừa tránh lặp từ."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["tend to", "notably", "overall"],
+          "promptVi": "Viết một câu tổng hợp nâng cao dùng 'percentage', 'rank' và 'feature' để đối chiếu hai khía cạnh của dữ liệu (tỷ trọng cao vs. tốc độ tăng trưởng khiêm tốn).",
+          "formula": "Although X ranked first in percentage terms, it recorded...",
+          "mustInclude": ["rank", "percentage"],
+          "minWords": 20,
+          "band5": "Asia was rank number one with 38 percentage, but it only increased by 188 tourists.",
+          "band75": "Although Asia ranked first in terms of overall visitor percentage at 38 percent, it recorded by far the most modest numerical growth of just 188 arrivals.",
+          "nuanceNote": "Sửa triệt để hai lỗi Band 5 ('was rank' -> 'ranked', '38 percentage' -> '38 percent') và dùng cụm 'in terms of overall visitor percentage' chuẩn Band 7.5."
+        }
+      ]
+    }
+  ],
+  "freeWriting": {
+    "title": "Viết tự do · Nơi đáng sống trong mắt bạn",
+    "prompt": "Write a cohesive paragraph (90–140 words) describing what makes a city or hometown truly liveable and emotionally fulfilling for its residents. Connect at least 5 Unit 1 words naturally.",
+    "minWords": 90,
+    "vocabGoal": { "min": 5, "max": 8 },
+    "recommendedWords": ["access", "diverse", "lifestyle", "environment", "surround", "reputation", "crime rate", "tend to"],
+    "peelGuide": {
+      "claim": "Câu chủ đề (Point): Nêu rõ yếu tố cốt lõi làm nên một thành phố đáng sống (tránh chung chung như 'a good city is nice').",
+      "reason": "Giải thích (Explain): Vì sao yếu tố đó ảnh hưởng đến sức khỏe tinh thần và nhịp sống hằng ngày?",
+      "evidence": "Ví dụ thực tế (Example): Liên hệ một thành phố/khu vực quen thuộc (công viên xanh, đường yên tĩnh, cộng đồng thân thiện).",
+      "impact": "Kết nối & Sắc thái (Link/Emotion): Chốt lại cảm giác gắn bó/an yên mà cư dân cảm nhận được."
+    },
+    "modelB7": "A truly liveable city balances modern convenience with a restorative natural environment. While high incomes matter, residents tend to thrive most when they have easy access to green parks, reliable healthcare, and walkable neighbourhoods. Living on a quiet suburban street surrounded by mature trees, for instance, relieves daily stress far better than staring at concrete towers beside a busy main road. Equally vital is a low crime rate, which builds a lasting reputation for safety and encourages locals to connect warmly with neighbours. Ultimately, when a city blends diverse cultural spaces with an unhurried lifestyle, people do not merely work there—they feel a genuine sense of belonging and peace.",
+    "band5Vs7": [
+      {
+        "b5": "A good city has many trees and parks, so people can relax and feel happy every day.",
+        "b7": "A truly liveable city balances modern convenience with a restorative natural environment, giving residents easy access to green space.",
+        "why": "Nâng 'good city' thành 'truly liveable city', thay 'many trees' bằng 'restorative natural environment' và dùng 'access to'."
+      },
+      {
+        "b5": "Because the crime rate is low, tourists and local people feel safe when walking outside.",
+        "b7": "Equally vital is a low crime rate, which builds a lasting reputation for safety and encourages locals to connect warmly.",
+        "why": "Đảo ngữ nhẹ 'Equally vital is...' kết hợp mệnh đề quan hệ ', which...' tăng điểm Coherence và Grammar."
+      },
+      {
+        "b5": "If a city has good culture and relaxed life, people want to stay there for a long time.",
+        "b7": "When a city blends diverse cultural spaces with an unhurried lifestyle, people feel a genuine sense of belonging and peace.",
+        "why": "Cụm 'unhurried lifestyle' và 'genuine sense of belonging' truyền tải cảm xúc chân thực đạt chuẩn Band 7.5."
+      }
+    ]
+  },
+  "primaryUpgrade": {
+    "task": "task1",
+    "title": "Nâng cấp Bài mẫu Task 1 Unit 1 lên chuẩn Band 7.5",
+    "band7Model": {
+      "wordCount": 175,
+      "paragraphs": [
+        {
+          "role": "Introduction (Paraphrase học thuật)",
+          "text": "The pie chart breaks down the geographical origin of international tourists visiting a Himalayan mountain destination in 2008, while the accompanying table details the numerical growth in arrivals from each region compared with 2007.",
+          "highlights": [
+            {
+              "phrase": "breaks down the geographical origin of",
+              "note": "LR 7.5: 'breaks down' (phân tích tỷ trọng) và 'geographical origin' paraphrase xuất sắc cho 'shows the origin'."
+            },
+            {
+              "phrase": "accompanying table details",
+              "note": "LR 7.0+: Cụm nối hai biểu đồ mạch lạc, tránh lặp 'shows'."
+            }
+          ]
+        },
+        {
+          "role": "Overview (Tổng quan sắc nét)",
+          "text": "Overall, Asia and Europe together accounted for three-quarters of all visitors in 2008. Furthermore, tourist numbers expanded across every region over the year, with Europe recording by far the most substantial numerical surge.",
+          "highlights": [
+            {
+              "phrase": "three-quarters of all visitors",
+              "note": "TA 7.5: Quy đổi tổng 38% + 37% = 75% thành phân số 'three-quarters' giúp Overview khái quát mà không liệt kê số lẻ."
+            },
+            {
+              "phrase": "by far the most substantial numerical surge",
+              "note": "LR 7.5: Nhấn mạnh cực trị tăng trưởng (+3,321) với cụm danh từ học thuật sắc nét."
+            }
+          ]
+        },
+        {
+          "role": "Body 1 (Tỷ trọng & so sánh nhóm dẫn đầu)",
+          "text": "Looking first at visitor shares, Asia ranked highest at 38 percent, narrowly outstripping Europe at 37 percent. By contrast, a considerably smaller percentage of tourists arrived from the remaining markets: other regions constituted 11 percent and the Americas represented 10 percent, whereas Australia accounted for the lowest figure at just 4 percent.",
+          "highlights": [
+            {
+              "phrase": "narrowly outstripping Europe",
+              "note": "GRA & LR 7.5: Cụm phân từ hiện tại diễn tả khoảng cách sít sao (38% vs. 37%) cực tự nhiên."
+            },
+            {
+              "phrase": "a considerably smaller percentage of tourists",
+              "note": "LR 7.0+: Dùng chuẩn ngữ pháp 'a + Adv + Adj + percentage of' đối chiếu với '38 percent'."
+            }
+          ]
+        },
+        {
+          "role": "Body 2 (Bứt phá tăng trưởng & đối chiếu)",
+          "text": "Turning to annual changes, total arrivals rose by 5,910 people, equivalent to a 16 percent increase. European visitor numbers climbed markedly by 3,321, followed by the Americas and other regions at 1,043 and 932 respectively. Conversely, despite holding the largest market share, Asia registered the smallest gain of merely 188 tourists, behind Australia's rise of 426.",
+          "highlights": [
+            {
+              "phrase": "equivalent to a 16 percent increase",
+              "note": "GRA 7.5: Gắn tỷ lệ % tăng trưởng chung vào cụm đồng vị mượt mà."
+            },
+            {
+              "phrase": "despite holding the largest market share",
+              "note": "CC & GRA 7.5: Cấu trúc nhượng bộ 'despite + V-ing' làm nổi bật nghịch lý giữa tỷ trọng (38%) và mức tăng (+188)."
+            }
+          ]
+        }
+      ]
+    },
+    "upgrades": [
+      {
+        "b5": "The pie chart shows where international tourists came from in 2008 and the table shows the increase from 2007.",
+        "b7": "The pie chart breaks down the geographical origin of international tourists in 2008, while the accompanying table details the numerical growth compared with 2007.",
+        "criterion": "LR"
+      },
+      {
+        "b5": "Asia was 38%, and Europe was 37%, and Australia was only 4%.",
+        "b7": "Asia ranked highest at 38 percent, narrowly outstripping Europe at 37 percent, whereas Australia accounted for the lowest figure at just 4 percent.",
+        "criterion": "GRA"
+      },
+      {
+        "b5": "Europe increased by 3,321. However, Asia ranked first in 2008, it only increased by 188.",
+        "b7": "Conversely, despite holding the largest market share, Asia registered the smallest gain of merely 188 tourists.",
+        "criterion": "CC"
+      },
+      {
+        "b5": "Overall, Asia and Europe had 38% and 37%, and all regions went up.",
+        "b7": "Overall, Asia and Europe together accounted for three-quarters of all visitors in 2008, with Europe recording by far the most substantial numerical surge.",
+        "criterion": "TA"
+      }
+    ]
+  },
+  "writingCompanion": {
+    "task": "task2",
+    "subType": "opinion",
+    "title": "Writing Task 2 (Song hành Unit 1) · Đô thị hóa & Chất lượng sống",
+    "minWords": 250,
+    "timeMins": 40,
+    "prompt": "More and more people are moving to large industrial cities in search of better economic opportunities, even though urban life can be stressful and overcrowded. Do the advantages of living in a big city outweigh the disadvantages?",
+    "visual": null,
+    "analysis": [
+      {
+        "label": "1. Dạng đề & Lập trường (TR 7.0+)",
+        "detail": "Dạng 'Outweigh' (Lợi ích có vượt trội bất lợi không?). Để đạt Task Response 7.0+, cần nêu rõ lập trường ngay ở Mở bài (ví dụ: lợi ích vượt trội hơn dù vẫn tồn tại áp lực chi phí và môi trường), rồi dành Body 1 cho mặt trái và Body 2 bảo vệ lập trường chính."
+      },
+      {
+        "label": "2. Khung luận điểm PEEL 2 thân bài",
+        "detail": "Body 1 (Bất lợi): Ô nhiễm công nghiệp, căn hộ chật hẹp, nhịp sống vội vã khiến người dân thiếu thời gian (short of time) và tỷ lệ tội phạm ở một số khu vực. Body 2 (Lợi ích vượt trội): Quyền tiếp cận giáo dục, y tế chất lượng cao (have access to), thu nhập tốt và đời sống văn hóa đa dạng (diverse)."
+      },
+      {
+        "label": "3. Bộ từ vựng Unit 1 ăn điểm",
+        "detail": "Khai thác tự nhiên: large industrial cities, have access to, environment, crime rate, short of time, diverse culture, lifestyle, inhabitants, tend to, reputation, conclude."
+      }
+    ],
+    "outlineExercises": [
+      {
+        "id": "u01-w2-1",
+        "type": "mcq",
+        "q": "Với đề 'Do the advantages outweigh the disadvantages?', câu luận điểm (Thesis Statement) nào ở Mở bài đạt chuẩn Task Response 7.0+?",
+        "opts": [
+          "While urban living undeniably brings overcrowding and stress, I believe its unmatched economic and social advantages far outweigh these drawbacks.",
+          "This essay will discuss both the advantages and disadvantages of living in a big city.",
+          "Big cities have many good points and bad points for people today.",
+          "In my opinion, I agree and disagree with moving to industrial cities."
+        ],
+        "a": 0,
+        "explanation": "Đề Outweigh yêu cầu nêu rõ bên nào nặng ký hơn ngay từ Mở bài; viết chung chung 'will discuss both' sẽ kéo TR xuống Band 5.5–6.0."
+      },
+      {
+        "id": "u01-w2-2",
+        "type": "sort",
+        "q": "Phân loại các ý sau vào đúng đoạn Thân bài (Body 1: Bất lợi vs. Body 2: Lợi ích vượt trội):",
+        "bins": ["Body 1 · Bất lợi đô thị", "Body 2 · Lợi ích vượt trội"],
+        "items": [
+          ["High rents force families into tiny flats beside busy main roads.", 0],
+          ["Residents have easy access to specialised hospitals and top universities.", 1],
+          ["Industrial emissions and heavy traffic harm the urban environment.", 0],
+          ["A diverse job market and cultural scene widen career and personal horizons.", 1]
+        ],
+        "explanation": "Body 1 gom các áp lực về nhà ở, giao thông, ô nhiễm môi trường; Body 2 tập trung vào quyền tiếp cận y tế, giáo dục, việc làm và văn hóa đa dạng."
+      },
+      {
+        "id": "u01-w2-3",
+        "type": "mcq",
+        "q": "Câu nào sau đây áp dụng đúng 'hedging' và collocation Unit 1 để tránh khẳng định tuyệt đối (over-generalisation)?",
+        "opts": [
+          "Urban inhabitants tend to enjoy better career prospects, although rising housing costs can strain household budgets.",
+          "All city inhabitants always get rich and never feel lonely.",
+          "Every industrial city has a terrible crime rate and dirty streets.",
+          "Living in the suburbs is 100 percent better for every young worker."
+        ],
+        "a": 0,
+        "explanation": "Dùng 'tend to' và 'can strain' giúp lập luận khách quan, học thuật chuẩn Band 7.0+ thay vì 'all / always / 100 percent'."
+      }
+    ],
+    "modelAnswer": {
+      "wordCount": 253,
+      "paragraphs": [
+        {
+          "role": "Introduction",
+          "text": "Rapid urbanisation has drawn millions of people towards large industrial cities in pursuit of higher incomes and career mobility. Although metropolitan life undeniably brings congestion and psychological strain, I would argue that its long-term advantages significantly outweigh these drawbacks.",
+          "highlights": [
+            {
+              "phrase": "large industrial cities",
+              "note": "LR Unit 1: Paraphrase sát ngữ cảnh đề bài bằng collocation chuẩn của Unit 1."
+            },
+            {
+              "phrase": "significantly outweigh these drawbacks",
+              "note": "TR 7.5: Khẳng định lập trường rõ ràng, nhất quán ngay câu cuối Mở bài."
+            }
+          ]
+        },
+        {
+          "role": "Body 1 (Disadvantages / Counter-argument)",
+          "text": "Admittedly, densely populated cities present serious challenges to everyday well-being. Because housing resources are often scarce, low- and middle-income inhabitants frequently end up in tiny flats beside busy main roads, where noise and industrial pollution degrade the local environment. Moreover, fast-paced urban routines leave commuters constantly short of time for rest, family meals, or proper nutrition. In certain neglected districts, sharp economic inequality can also elevate the local crime rate, eroding residents' sense of security.",
+          "highlights": [
+            {
+              "phrase": "tiny flats beside busy main roads",
+              "note": "LR Unit 1: Ghép mượt hai collocation SB tr.12 vào lập luận thực tế."
+            },
+            {
+              "phrase": "constantly short of time",
+              "note": "LR Unit 1: Dùng cụm tính từ 'be short of' tự nhiên để giải thích áp lực đô thị."
+            },
+            {
+              "phrase": "elevate the local crime rate",
+              "note": "LR 7.5: Động từ 'elevate' kết hợp chính xác với 'crime rate'."
+            }
+          ]
+        },
+        {
+          "role": "Body 2 (Advantages / Main stance — PEEL)",
+          "text": "Nevertheless, the structural benefits of urban living remain far more compelling. First and foremost, city dwellers have immediate access to specialised healthcare, prestigious universities, and reliable public transport—services that rural areas still tend to lack. For instance, a student growing up on the outskirts of a major metropolis can attend international workshops or receive advanced medical treatment within an hour, an outcome rarely possible in isolated villages. In addition, major cities foster a culturally diverse lifestyle that encourages innovation and tolerance. Exposure to varied cuisines, arts festivals, and global employers enables ambitious individuals to broaden their horizons rather than feeling restricted by a narrow local economy.",
+          "highlights": [
+            {
+              "phrase": "have immediate access to",
+              "note": "LR Unit 1: Nâng cấp 'have access to' với tính từ 'immediate' cho mạch PEEL."
+            },
+            {
+              "phrase": "culturally diverse lifestyle",
+              "note": "LR 7.5: Kết hợp 'diverse' và 'lifestyle' diễn tả giá trị văn hóa đô thị."
+            },
+            {
+              "phrase": "broaden their horizons",
+              "note": "LR 7.5: Idiom học thuật tự nhiên cho lợi ích phát triển bản thân."
+            }
+          ]
+        },
+        {
+          "role": "Conclusion",
+          "text": "To conclude, while urban centres require better environmental management and affordable housing to protect residents' mental health, the superior access to education, healthcare, and diverse opportunities makes big-city life decidedly more advantageous overall.",
+          "highlights": [
+            {
+              "phrase": "To conclude",
+              "note": "CC & LR Unit 1: Mở kết bài gọn ghẽ bằng động từ trọng tâm Unit 1."
+            },
+            {
+              "phrase": "decidedly more advantageous overall",
+              "note": "TR 7.5: Chốt lại lập trường ban đầu bằng ngôn ngữ súc tích."
+            }
+          ]
+        }
+      ]
+    },
+    "checklist": [
+      "Lập trường rõ ràng ngay từ Mở bài và nhất quán xuyên suốt (TR 7.0+).",
+      "Mỗi đoạn thân bài triển khai đủ mạch PEEL (Luận điểm → Giải thích → Ví dụ → Hệ quả).",
+      "Sử dụng tự nhiên ít nhất 6 từ vựng/collocation của Unit 1 (access to, crime rate, diverse, lifestyle, industrial...).",
+      "Có đa dạng câu phức (although/whereas, mệnh đề quan hệ, danh từ hoá) và dấu phẩy chuẩn xác."
+    ]
+  }
+}

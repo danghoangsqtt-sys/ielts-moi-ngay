@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "unitId": "u04",
+  "title": "Unit 4 · Speaking Studio (It was all new once)",
+  "pronunciation": {
+    "focus": "Chunking 1 — Ngắt nhịp theo cụm ý tự nhiên (SB tr.41)",
+    "rulesVi": "Khi nói tiếng Anh trôi chảy, ta gom các từ có liên quan thành từng cụm ý ngắn ('chunks') và ngắt nghỉ nhẹ tại dấu '/' thay vì nói đều đều không nghỉ hoặc dừng giữa cụm từ. Chunking đúng chỗ giúp người nghe dễ theo dõi và tăng điểm Fluency & Pronunciation.",
+    "drills": [
+      {
+        "text": "I've had this tablet / for nearly three years, / and it's become / my favourite study device.",
+        "plain": "I've had this tablet for nearly three years, and it's become my favourite study device.",
+        "tip": "Ngắt nhẹ sau 'tablet' và 'years' để tách cụm thì Hiện tại hoàn thành ('I've had... for...') thật rõ."
+      },
+      {
+        "text": "Since it's lightweight / and fits in my backpack, / I carry it everywhere / on campus.",
+        "plain": "Since it's lightweight and fits in my backpack, I carry it everywhere on campus.",
+        "tip": "Giữ nguyên cụm 'fits in my backpack' thành một hơi liền, chỉ nghỉ nhẹ ở dấu phẩy."
+      },
+      {
+        "text": "For example, / whenever I travel by train, / I use it to read articles / and practise listening.",
+        "plain": "For example, whenever I travel by train, I use it to read articles and practise listening.",
+        "tip": "Nghỉ rất ngắn sau 'For example,' và trước động từ nối 'and practise listening' để giọng nói tự nhiên như bản xứ."
+      }
+    ]
+  },
+  "expressions7": [
+    {
+      "phrase": "I practically rely on it for ...",
+      "fn": "emotion",
+      "vi": "Tôi gần như phụ thuộc vào nó để ...",
+      "ex": "I practically rely on my laptop for everything from essay drafting to video calls."
+    },
+    {
+      "phrase": "What sets it apart is ...",
+      "fn": "nuance",
+      "vi": "Điều khiến nó nổi bật khác biệt là ...",
+      "ex": "What sets this e-reader apart is its glare-free screen that never strains my eyes."
+    },
+    {
+      "phrase": "It doesn't take up much space at all.",
+      "fn": "idiom",
+      "vi": "Nó hầu như chẳng tốn chút diện tích nào.",
+      "ex": "Since the tablet is ultra-thin, it doesn't take up much space at all in my bag."
+    },
+    {
+      "phrase": "I have to admit, I occasionally end up ...",
+      "fn": "hedging",
+      "vi": "Tôi phải thừa nhận là thỉnh thoảng tôi rốt cuộc lại ...",
+      "ex": "I have to admit, I occasionally end up scrolling social media longer than planned."
+    },
+    {
+      "phrase": "To a certain extent, it's a double-edged sword.",
+      "fn": "idiom",
+      "vi": "Ở một chừng mực nào đó, nó là con dao hai lưỡi.",
+      "ex": "To a certain extent, instant messaging is a double-edged sword for close friendships."
+    },
+    {
+      "phrase": "As long as I use it in moderation, ...",
+      "fn": "hedging",
+      "vi": "Miễn là tôi sử dụng nó ở mức độ vừa phải, ...",
+      "ex": "As long as I use my phone in moderation, it makes daily routines run smoothly."
+    }
+  ],
+  "part1": [
+    {
+      "id": "u04_p1_1",
+      "q": "What electronic devices do you use most often in your daily life?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["device", "smoothly", "transfer", "reasonable amount"],
+      "model5": "I use my smartphone and laptop every day. I use them to study, text friends, and watch videos.",
+      "model7": "Without a doubt, my smartphone and lightweight laptop are the two electronic devices I rely on most. I use my phone to transfer quick notes and keep daily errands running smoothly, while my laptop handles serious reading—though I try to stick to a reasonable amount of screen time.",
+      "emotionTip": "Ngắt nhịp mượt giữa hai thiết bị và thêm câu kết về tự kiểm soát thời gian màn hình."
+    },
+    {
+      "id": "u04_p1_2",
+      "q": "How long have you had your favourite piece of technology?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["equipment", "attractive", "take up space", "smoothly"],
+      "model5": "I have had my laptop for two years. My parents bought it for me when I started university.",
+      "model7": "I've owned my noise-cancelling headphones for about three years now, ever since I started university. They're compact, have an attractive matte finish, and don't take up space in my bag, yet they've become my favourite piece of study equipment when cafés get noisy.",
+      "emotionTip": "Nhớ dùng thì Hiện tại hoàn thành ('I've owned ... for about three years') đúng trọng tâm Grammar Unit 4 và dùng 'piece of equipment' không thêm -s!"
+    },
+    {
+      "id": "u04_p1_3",
+      "q": "Do you prefer communicating with friends by message or in person?",
+      "minSec": 25,
+      "maxSec": 45,
+      "targetWords": ["atmosphere", "worldwide", "persuade", "permit"],
+      "model5": "I prefer meeting friends in person because it is more fun, even though texting is faster.",
+      "model7": "Messaging apps are brilliant because they permit us to stay in touch with friends worldwide in seconds. Still, whenever schedules allow, nothing beats meeting in person—there's a warm, spontaneous atmosphere over coffee that typed messages simply cannot match.",
+      "emotionTip": "Nhấn nhẹ ở 'warm, spontaneous atmosphere' để thể hiện cảm xúc chân thực về giao tiếp trực tiếp."
+    },
+    {
+      "id": "u04_p1_4",
+      "q": "What kind of new electronic device would you like to buy in the future?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["money-conscious", "three-dimensional", "ensure", "device"],
+      "model5": "In the future, I want to buy a new tablet because it is good for drawing and reading.",
+      "model7": "I'd love to invest in a high-resolution e-reader or a tablet with a stylus for sketching. Being fairly money-conscious as a student, I'm waiting for a model with solid battery life to ensure it lasts several years without needing frequent upgrades.",
+      "emotionTip": "Thêm tính từ 'money-conscious' (từ Unit 4) để lý giải thực tế vì sao bạn chưa mua ngay."
+    }
+  ],
+  "part2": {
+    "id": "u04_p2_1",
+    "topic": "An electronic device you use often (SB tr.40–41)",
+    "q": "Describe an electronic device you use often.",
+    "bullets": [
+      "what the device is and how long you have had it",
+      "how often you have used it",
+      "what you have used it for",
+      "and explain why you use it so often."
+    ],
+    "prepSec": 60,
+    "minSec": 75,
+    "maxSec": 120,
+    "targetWords": ["device", "smoothly", "attractive", "take up space", "transfer", "ensure", "reasonable amount", "end up with"],
+    "model7": "An electronic device I've used almost every single day is my compact e-reader, which I've had for just over two years. My older sister gave it to me before my first university exam period, and it was honestly one of the most thoughtful gifts I've ever received.\n\nUnlike a bulky laptop, it has a slim, attractive design and weighs less than a paperback, so it doesn't take up space in my backpack. Because its screen uses matte e-ink technology rather than harsh blue light, I can read comfortably for a reasonable amount of time without ending up with tired eyes or headaches.\n\nOver the past two years, I've used it both on morning bus rides and before bed. I regularly transfer digital textbooks, IELTS articles, and novels onto it, and its built-in dictionary permits me to tap any unfamiliar word and check the meaning smoothly in seconds.\n\nThe main reason I rely on it so often is that it protects my focus. Since it doesn't have social media notifications constantly popping up, it ensures a calm reading atmosphere wherever I go, helping me read far more consistently than I ever could on a phone."
+  },
+  "part3": [
+    {
+      "id": "u04_p3_1",
+      "q": "Which modern inventions have had the greatest impact on everyday life over the past 30 years?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "evaluation",
+      "targetWords": ["widespread", "worldwide", "transfer", "extent"],
+      "model7": "Without question, the combination of high-speed internet and smartphones has reshaped daily life worldwide more than anything else. Together, they've allowed ordinary people to transfer information, study online, and access medical or banking services from anywhere. To a large extent, those two inventions have also transformed remote work, making global collaboration routine even in smaller towns where widespread broadband now exists.",
+      "structureTip": "Chốt ngay cặp phát minh cốt lõi (internet + smartphone) → Nêu tác động truyền tải thông tin & dịch vụ → Mở rộng sang làm việc từ xa."
+    },
+    {
+      "id": "u04_p3_2",
+      "q": "Do you agree that modern forms of communication have harmed people's real-life social skills?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "opinion",
+      "targetWords": ["atmosphere", "factor", "extent", "persuade"],
+      "model7": "To some extent, yes, especially among younger people who grow up texting behind screens. Instant messaging makes it easy to edit every reply, which can leave someone feeling awkward in spontaneous face-to-face conversations where reading body language and tone matters. That said, digital tools aren't the only factor—long working hours and urban commutes also limit social meet-ups. If we persuade ourselves to put phones away during gatherings, real-life connections stay strong.",
+      "structureTip": "Đồng ý một phần ('To some extent, yes...') → Phân tích cơ chế ngại giao tiếp trực tiếp → Thêm yếu tố khách quan (giờ làm, kẹt xe)."
+    },
+    {
+      "id": "u04_p3_3",
+      "q": "What can individuals and schools do to prevent screen overuse from damaging physical health?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "solution",
+      "targetWords": ["ensure", "reasonable amount", "equipment", "end up with"],
+      "model7": "A balanced approach works much better than banning technology outright. Schools can ensure students stay active by keeping sports equipment accessible and scheduling screen-free breaks between digital lessons. At home, parents and adults can set simple rules—such as keeping bedrooms device-free at night and sticking to a reasonable amount of leisure screen time—so people enjoy tech conveniences without ending up with chronic posture or sleep problems.",
+      "structureTip": "Tránh cực đoan ('better than banning') → Giải pháp từ nhà trường (giờ nghỉ, dụng cụ thể thao) → Thói quen gia đình."
+    }
+  ]
+}

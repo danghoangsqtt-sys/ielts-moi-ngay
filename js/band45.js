@@ -10,6 +10,13 @@ import { cardMetaBadgesHTML, cardToolsHTML, deepCardSectionsHTML, bindDeepCard, 
 import { chunkSteps, stepCount, stepOrder, nextStepIdx, starsStr, newStepSession, renderStep, markVocab, bindVocabMarks, closeVocabPop, matchWord } from './b45-vocab-path.js';
 import { attachTapLookup, openLookup, closeLookup } from './tap-lookup.js';
 import { wrapEnglish, wrapMixed, wrapSmart, wrapDomLookup } from './b45-lookup.js';
+import { renderSentenceLabHTML, bindSentenceLab } from './b45-sentence-lab.js';
+import {
+  renderWritingProSubnavHTML, renderFreeWritingHTML, bindFreeWriting,
+  renderBand7UpgradeBoxHTML, bindBand7UpgradeBox,
+  renderCompanionWritingHTML, bindCompanionWriting,
+} from './b45-writing-pro.js';
+import { renderSpeakingTabHTML, bindSpeakingTab, stopB45Mic } from './b45-speaking.js';
 
 const MODULE_META = [
   { key: 'vocab', icon: '📚', label: 'Từ vựng', sk: 'voc' },
@@ -17,13 +24,14 @@ const MODULE_META = [
   { key: 'reading', icon: '📖', label: 'Đọc', sk: 'rea', optional: true },
   { key: 'listening', icon: '🎧', label: 'Nghe', sk: 'lis', optional: true },
   { key: 'writing', icon: '✍️', label: 'Viết', sk: 'wri' },
+  { key: 'speaking', icon: '🗣️', label: 'Nói', sk: 'spe', optional: true },
   { key: 'boss', icon: '👹', label: 'Boss Fight', sk: 'all' },
 ];
-// v1.91: Đọc & Nghe là module tùy chọn — chỉ hiện ở Unit đã có dữ liệu (file Unit có lesson.reading/listening,
-// index.json có counts.readingQ/listeningQ) để tiến độ các Unit chưa có bài không bị tính thiếu.
-function modsFor(u) {
+// v1.91 → v3.29: Đọc, Nghe & Nói là module tùy chọn theo metadata Unit để tiến độ cũ luôn nhất quán.
+function modsFor(u, unitMeta = null) {
   return MODULE_META.filter((m) => {
     if (!m.optional) return true;
+    if (m.key === 'speaking') return !!(unitMeta?.speakFile || u?.speakFile || unitMeta?.counts?.spk || u?.counts?.spk || u?.lesson?.speaking);
     if (u?.lesson) return !!u.lesson[m.key];
     return !!u?.counts?.[m.key === 'reading' ? 'readingQ' : 'listeningQ'];
   });
@@ -33,10 +41,15 @@ const LEGACY_MAP = { u1: 'u01', u2: 'u02', u3: 'u03', u4: 'u04' };
 
 let INDEX = null;
 let WREF = null;
+let SREF = null;
+let LREF = null;
 let PTEST = null;
 const UNIT_CACHE = new Map();
+const PRO_CACHE = new Map();
+const SPK_CACHE = new Map();
 
 function stopAllAudio(root) {
+  stopB45Mic();
   stopSpeech();
   (root || document).querySelectorAll?.('audio').forEach((a) => {
     try { a.pause(); } catch { /* noop */ }
@@ -70,6 +83,56 @@ async function loadWritingRef() {
     WREF = await r.json();
   }
   return WREF;
+}
+
+async function loadSpeakingRef() {
+  if (!SREF) {
+    const idx = await loadBand45Index();
+    const r = await fetch(idx.speakingRefFile || './data/band45/speaking-ref.json');
+    if (!r.ok) throw new Error('Không tải được Speaking Reference.');
+    SREF = await r.json();
+  }
+  return SREF;
+}
+
+async function loadLanguageRef() {
+  if (!LREF) {
+    const idx = await loadBand45Index();
+    const r = await fetch(idx.languageRefFile || './data/band45/language-ref.json');
+    if (!r.ok) throw new Error('Không tải được Language Reference.');
+    LREF = await r.json();
+  }
+  return LREF;
+}
+
+async function loadBand45Pro(unitMeta) {
+  const file = unitMeta?.proFile || `./data/band45/${unitMeta?.id}-pro.json`;
+  if (!unitMeta?.id) return null;
+  if (PRO_CACHE.has(unitMeta.id)) return PRO_CACHE.get(unitMeta.id);
+  try {
+    const r = await fetch(file);
+    if (!r.ok) return null;
+    const data = await r.json();
+    PRO_CACHE.set(unitMeta.id, data);
+    return data;
+  } catch {
+    return null;
+  }
+}
+
+async function loadBand45Speak(unitMeta) {
+  const file = unitMeta?.speakFile || `./data/band45/${unitMeta?.id}-speak.json`;
+  if (!unitMeta?.id) return null;
+  if (SPK_CACHE.has(unitMeta.id)) return SPK_CACHE.get(unitMeta.id);
+  try {
+    const r = await fetch(file);
+    if (!r.ok) return null;
+    const data = await r.json();
+    SPK_CACHE.set(unitMeta.id, data);
+    return data;
+  } catch {
+    return null;
+  }
 }
 
 export async function loadBand45Unit(unitMeta) {
@@ -140,15 +203,17 @@ export async function getBand45Summary() {
 let ui = {
   view: 'hub',       // 'hub' | 'unit' | 'ref' | 'pt' | 'quiz' | 'fc'
   unitId: null,
-  unitTab: 'vocab',  // 'vocab' | 'grammar' | 'reading' | 'listening' | 'writing' | 'boss'
+  unitTab: 'vocab',  // 'vocab' | 'grammar' | 'reading' | 'listening' | 'writing' | 'speaking' | 'boss'
+  wSub: 'primary',   // 'slab' | 'free' | 'primary' | 'companion'
   ptTab: 'listening',
-  prevView: 'hub',   // để nút đóng Writing Ref quay lại đúng nơi trước đó
-  refTab: 'lang',    // 'lang' | 'check'
+  prevView: 'hub',   // để nút đóng Reference quay lại đúng nơi trước đó
+  refTab: 'lang',    // 'lang' | 'check' | 'speak' | 'gram'
   showModel: false,
   showWords: false,
   examLock: false,
   activeHighlight: null,
   draftSaveT: 0,
+  proState: {},
 };
 let activeRun = null;
 let activeFc = null;
@@ -194,11 +259,13 @@ export function resetBand45() {
   ui.view = 'hub';
   ui.unitId = null;
   ui.unitTab = 'vocab';
+  ui.wSub = 'primary';
   ui.ptTab = 'listening';
   ui.showModel = false;
   ui.showWords = false;
   ui.examLock = false;
   ui.activeHighlight = null;
+  ui.proState = {};
 }
 
 export async function viewBand45(el, ctx) {
@@ -400,32 +467,30 @@ function renderHub(el, idx, prog, ctx) {
   });
 }
 
-/* ---------------- 2. WRITING REFERENCE DRAWER VIEW ---------------- */
+/* ---------------- 2. REFERENCE HUB (WRITING · SPEAKING · LANGUAGE 7.0+) ---------------- */
 async function renderWritingRefView(el, idx, ctx) {
-  let ref;
+  let ref = null;
+  let sref = null;
+  let lref = null;
   try {
-    ref = await loadWritingRef();
+    if (ui.refTab === 'speak') sref = await loadSpeakingRef();
+    else if (ui.refTab === 'gram') lref = await loadLanguageRef();
+    else ref = await loadWritingRef();
   } catch (e) {
     el.innerHTML = `<div class="callout red"><div class="ci">⚠️</div><div class="grow small">${esc(e.message)}</div></div>`;
     return;
   }
 
-  el.innerHTML = `
-  <div class="row" style="margin-bottom:10px;gap:8px">
-    <button class="btn" id="refBack" style="min-height:34px;padding:4px 10px;font-size:.84rem">← Quay lại</button>
-    <span class="grow"></span>
-    <button class="btn" id="refDict" style="min-height:34px;padding:4px 10px;font-size:.82rem">🔍 Tra từ</button>
-    <span class="tag blue">Complete IELTS 4–5</span>
-  </div>
-  <div class="card">
-    <h2 style="margin:0 0 4px">📖 ${esc(ref.title)}</h2>
-    <div class="muted small">${esc(ref.subtitle)} · Chạm từ tiếng Anh bất kỳ để tra từ điển</div>
-    <div class="b45-tabs" style="margin-top:12px">
-      <button class="${ui.refTab === 'lang' ? 'on' : ''}" data-reftab="lang">🔗 Useful Language (${ref.usefulLanguage.length} nhóm)</button>
-      <button class="${ui.refTab === 'check' ? 'on' : ''}" data-reftab="check">✅ Checklist Task 1 & 2</button>
-    </div>
-  </div>
-  ${ui.refTab === 'lang' ? `
+  const headTitle = ui.refTab === 'speak' ? (sref?.title || 'Speaking Reference')
+    : ui.refTab === 'gram' ? (lref?.title || 'Language Reference')
+    : (ref?.title || 'Writing Reference');
+  const headSub = ui.refTab === 'speak' ? (sref?.subtitle || '')
+    : ui.refTab === 'gram' ? (lref?.subtitle || '')
+    : (ref?.subtitle || '');
+
+  let body = '';
+  if (ui.refTab === 'lang' && ref) {
+    body = `
     <div class="b45-ref-list">
       ${ref.usefulLanguage.map((g) => `
       <section class="card" style="margin-bottom:10px">
@@ -442,8 +507,9 @@ async function renderWritingRefView(el, idx, ctx) {
           </div>`).join('')}
         </div>
       </section>`).join('')}
-    </div>
-  ` : `
+    </div>`;
+  } else if (ui.refTab === 'check' && ref) {
+    body = `
     <div class="b45-ref-checks">
       ${['task1', 'task2'].map((tk) => {
         const ck = ref.checklists[tk];
@@ -460,10 +526,149 @@ async function renderWritingRefView(el, idx, ctx) {
           </ul>
         </section>`;
       }).join('')}
-    </div>
-  `}`;
+      ${Array.isArray(ref.band7Upgrades) && ref.band7Upgrades.length ? `
+      <section class="card" style="margin-bottom:12px">
+        <div style="font-weight:700;font-size:.98rem;margin-bottom:8px">🚀 Bảng nâng cấp Band 5.0 → Band 7.5</div>
+        ${ref.band7Upgrades.map((u) => `
+        <div class="b45-rule" style="margin-bottom:8px">
+          <div class="row" style="gap:6px;margin-bottom:4px"><span class="tag green">${esc(u.criterion || u.task || '7.0+')}</span><span class="small muted">${esc(u.why || u.note || '')}</span></div>
+          <div class="b45-rex bad"><span>5.0</span><div>${wrapEnglish(u.b5 || u.band5 || '')}</div></div>
+          <div class="b45-rex good"><span>7.5</span><div>${wrapEnglish(u.b7 || u.band7 || '')}</div></div>
+        </div>`).join('')}
+      </section>` : ''}
+      ${Array.isArray(ref.sampleGuides) && ref.sampleGuides.length ? `
+      <section class="card" style="margin-bottom:12px">
+        <div style="font-weight:700;font-size:.98rem;margin-bottom:8px">🧭 Hướng dẫn 7 dạng đề chuẩn Complete IELTS (SB tr.112–117)</div>
+        ${ref.sampleGuides.map((g) => `
+        <details style="border-top:1px solid var(--line);padding:8px 0">
+          <summary style="cursor:pointer;font-weight:600;font-size:.92rem">${esc(g.task || '')} · ${esc(g.type || g.title || '')}</summary>
+          <div class="small muted" style="margin:6px 0">${wrapSmart(g.strategy || g.focus || '')}</div>
+          ${g.miniModel ? `<div class="b45-prompt" style="margin-top:6px;font-size:.86rem">${wrapEnglish(g.miniModel)}</div>` : ''}
+        </details>`).join('')}
+      </section>` : ''}
+      ${Array.isArray(ref.rubric) && ref.rubric.length ? `
+      <section class="card">
+        <div style="font-weight:700;font-size:.98rem;margin-bottom:8px">🎯 4 Tiêu chí chấm IELTS Writing (Band 5 vs Band 7.0+)</div>
+        ${ref.rubric.map((r) => `
+        <div class="b45-rule" style="margin-bottom:8px">
+          <div class="b45-rlabel">${esc(r.code)} · ${esc(r.name)}</div>
+          <div class="small muted" style="margin-top:3px"><b>Band 5:</b> ${wrapSmart(r.b5)}</div>
+          <div class="small" style="margin-top:3px;color:var(--green)"><b>Band 7.0+:</b> ${wrapSmart(r.b7)}</div>
+        </div>`).join('')}
+      </section>` : ''}
+    </div>`;
+  } else if (ui.refTab === 'speak' && sref) {
+    body = `
+    <section class="card" style="margin-bottom:10px">
+      <div style="font-weight:700;font-size:.96rem;margin-bottom:6px">📋 Cấu trúc 3 phần thi IELTS Speaking</div>
+      <div class="b45-rules">
+        ${(sref.parts || []).map((p) => `
+        <div class="b45-rule">
+          <div class="row" style="gap:6px"><b>${esc(p.part)}: ${esc(p.title)}</b><span class="tag blue">${esc(p.duration)}</span></div>
+          <ul class="b45-cklist" style="margin:6px 0">${(p.tips || []).map((t) => `<li><span>•</span><div>${wrapSmart(t)}</div></li>`).join('')}</ul>
+          ${p.band7Tip ? `<div class="small" style="color:var(--green)"><b>🚀 Mẹo Band 7.0+:</b> ${wrapSmart(p.band7Tip)}</div>` : ''}
+        </div>`).join('')}
+      </div>
+    </section>
+    ${(sref.usefulLanguage || []).map((g) => `
+    <section class="card" style="margin-bottom:10px">
+      <div style="font-weight:700;font-size:.96rem;margin-bottom:8px">${g.em || '💬'} ${wrapSmart(g.title)} <span class="tag purple">${esc(g.part || '')}</span></div>
+      <div class="b45-phr-list">
+        ${(g.items || []).map((it) => `
+        <div class="b45-phr-row">
+          <div class="grow" style="min-width:0">
+            <div class="b45-phr-main">${wrapEnglish(it.phrase)}</div>
+            <div class="small muted">${wrapMixed(it.vi)}</div>
+            <div class="small" style="margin-top:3px"><i>"${wrapEnglish(it.example)}"</i></div>
+          </div>
+          <button class="btn" data-say="${esc(it.example)}" style="min-height:30px;padding:3px 8px;font-size:.76rem;flex:none">🔊</button>
+          <button class="btn" data-copy-phr="${esc(it.phrase.replace(/\s*\.\.\./g, ''))}" style="min-height:30px;padding:3px 9px;font-size:.76rem;flex:none">📋</button>
+        </div>`).join('')}
+      </div>
+    </section>`).join('')}
+    <section class="card">
+      <div style="font-weight:700;font-size:.96rem;margin-bottom:8px">🎯 4 Tiêu chí chấm IELTS Speaking (Band 5 vs Band 7.0+)</div>
+      ${(sref.criteria || []).map((c) => `
+      <div class="b45-rule" style="margin-bottom:8px">
+        <div class="b45-rlabel">${esc(c.code)} · ${esc(c.name)} (${esc(c.vi)})</div>
+        <div class="small muted" style="margin-top:3px"><b>Band 5:</b> ${wrapSmart(c.b5)}</div>
+        <div class="small" style="margin-top:3px;color:var(--green)"><b>Band 7.0+:</b> ${wrapSmart(c.b7)}</div>
+      </div>`).join('')}
+    </section>`;
+  } else if (ui.refTab === 'gram' && lref) {
+    body = `
+    <section class="card" style="margin-bottom:10px">
+      <div style="font-weight:700;font-size:.96rem;margin-bottom:8px">🧱 Bản đồ 6 Từ loại (POS Blueprint — Ghép câu chuẩn Band 7.0+)</div>
+      <div class="b45-rules">
+        ${(lref.posBlueprint || []).map((p) => `
+        <div class="b45-rule">
+          <div class="row" style="gap:6px"><span class="tag blue">${esc(p.pos)}</span><b>${esc(p.name)}</b></div>
+          <div class="small" style="margin-top:4px">${wrapSmart(p.roleVi)}</div>
+          <div class="small muted" style="margin-top:3px">Đuôi/dấu hiệu: <b>${esc((p.endings || []).join(' · '))}</b></div>
+          ${p.slotTip ? `<div class="small" style="margin-top:3px">💡 ${wrapSmart(p.slotTip)}</div>` : ''}
+          ${p.example ? `<div class="b45-rex good" style="margin-top:4px"><span>✓</span><div>${wrapEnglish(p.example)}</div></div>` : ''}
+        </div>`).join('')}
+      </div>
+    </section>
+    <section class="card" style="margin-bottom:10px">
+      <div style="font-weight:700;font-size:.96rem;margin-bottom:8px">📐 5 Công thức Lập câu từ Tầng 1 → Band 7.0+</div>
+      ${(lref.sentenceFormulas || []).map((f) => `
+      <div class="b45-rule" style="margin-bottom:8px">
+        <div class="b45-rlabel">${esc(f.level)}</div>
+        <div class="b45-rform">${esc(f.formula)}</div>
+        <div class="b45-rex good"><span>✓</span><div>${wrapEnglish(f.example)}<div class="small muted">${esc(f.vi)}</div></div></div>
+      </div>`).join('')}
+    </section>
+    <section class="card" style="margin-bottom:10px">
+      <div style="font-weight:700;font-size:.96rem;margin-bottom:8px">🔄 Bảng Chuyển đổi Dạng từ (Word Formation · SB tr.120)</div>
+      ${(lref.wordFormation || []).map((wf) => `
+      <details style="border-top:1px solid var(--line);padding:7px 0">
+        <summary style="cursor:pointer;font-weight:600;font-size:.9rem">${esc(wf.pair)}</summary>
+        <div style="margin-top:6px">${(wf.rules || []).map((r) => `<div class="small" style="margin:4px 0"><span class="tag purple">${esc(r.suffix)}</span> ${wrapEnglish((r.examples || []).join(' · '))}</div>`).join('')}</div>
+      </details>`).join('')}
+    </section>
+    <section class="card" style="margin-bottom:10px">
+      <div style="font-weight:700;font-size:.96rem;margin-bottom:8px">⚖️ Từ nối Tương phản & Quy tắc Dấu phẩy (SB tr.122)</div>
+      ${(lref.linkersAndCommas || []).map((lc) => `
+      <div class="b45-rule" style="margin-bottom:8px">
+        <div class="b45-rlabel">${wrapSmart(lc.rule)}</div>
+        ${lc.good ? `<div class="b45-rex good"><span>✅</span><div>${wrapEnglish(lc.good)}</div></div>` : ''}
+        ${lc.bad ? `<div class="b45-rex bad"><span>❌</span><div><s>${wrapEnglish(lc.bad)}</s></div></div>` : ''}
+        ${lc.note ? `<div class="small muted" style="margin-top:3px">${wrapSmart(lc.note)}</div>` : ''}
+      </div>`).join('')}
+    </section>
+    ${Array.isArray(lref.irregularVerbs) && lref.irregularVerbs.length ? `
+    <section class="card">
+      <details>
+        <summary style="cursor:pointer;font-weight:700;font-size:.95rem">📚 Bảng ${lref.irregularVerbs.length} Động từ Bất quy tắc trọng tâm (SB tr.131)</summary>
+        <div style="overflow-x:auto;margin-top:8px">
+          <table class="sprint-table"><thead><tr><th>V1</th><th>V2 (Past)</th><th>V3 (PP)</th><th>Nghĩa</th></tr></thead>
+          <tbody>${lref.irregularVerbs.map((row) => `<tr><td><b>${wrapEnglish(row[0])}</b></td><td>${wrapEnglish(row[1])}</td><td>${wrapEnglish(row[2])}</td><td>${esc(row[3])}</td></tr>`).join('')}</tbody></table>
+        </div>
+      </details>
+    </section>` : ''}`;
+  }
 
-  mountTapLookup(el, { lesson: 'Band 4–5 · Writing Reference' });
+  el.innerHTML = `
+  <div class="row" style="margin-bottom:10px;gap:8px">
+    <button class="btn" id="refBack" style="min-height:34px;padding:4px 10px;font-size:.84rem">← Quay lại</button>
+    <span class="grow"></span>
+    <button class="btn" id="refDict" style="min-height:34px;padding:4px 10px;font-size:.82rem">🔍 Tra từ</button>
+    <span class="tag blue">Complete IELTS 4–5 → 7.0+</span>
+  </div>
+  <div class="card">
+    <h2 style="margin:0 0 4px">📖 ${esc(headTitle)}</h2>
+    <div class="muted small">${esc(headSub)} · Chạm từ tiếng Anh bất kỳ để tra từ điển</div>
+    <div class="b45-tabs" style="margin-top:12px">
+      <button class="${ui.refTab === 'lang' ? 'on' : ''}" data-reftab="lang">🔗 Từ nối Viết</button>
+      <button class="${ui.refTab === 'check' ? 'on' : ''}" data-reftab="check">✅ Checklist & 7.0+</button>
+      <button class="${ui.refTab === 'speak' ? 'on' : ''}" data-reftab="speak">🗣️ Speaking Ref</button>
+      <button class="${ui.refTab === 'gram' ? 'on' : ''}" data-reftab="gram">🧩 POS & Lập câu</button>
+    </div>
+  </div>
+  ${body}`;
+
+  mountTapLookup(el, { lesson: 'Band 4–5 · Reference Hub' });
   el.querySelector('#refDict')?.addEventListener('click', () => ctx?.openDict?.(''));
   el.querySelector('#refBack').onclick = () => {
     ui.view = ui.prevView || 'hub';
@@ -474,6 +679,9 @@ async function renderWritingRefView(el, idx, ctx) {
       ui.refTab = b.dataset.reftab;
       renderWritingRefView(el, idx, ctx);
     };
+  });
+  el.querySelectorAll('[data-say]').forEach((b) => {
+    b.onclick = () => speak(b.dataset.say);
   });
   el.querySelectorAll('[data-copy-phr]').forEach((b) => {
     b.onclick = async () => {
@@ -503,16 +711,33 @@ async function renderUnitView(el, idx, unitMeta, prog, ctx) {
   const wri = unit.lesson.writing;
   const boss = unit.lesson.boss;
 
+  let proData = null;
+  let spkData = null;
+  if (ui.unitTab === 'writing') proData = await loadBand45Pro(unitMeta);
+  if (ui.unitTab === 'speaking') spkData = await loadBand45Speak(unitMeta);
+  if (ui.unitTab === 'writing' && !proData && ui.wSub !== 'primary') ui.wSub = 'primary';
+
   const tabBtn = (m) => {
-    const ok = !!doneMap[`${unit.id}:${m.key}`]?.pass;
+    const ok = m.key === 'speaking'
+      ? Object.values(prog.spk?.[unit.id] || {}).some((x) => x?.done)
+      : !!doneMap[`${unit.id}:${m.key}`]?.pass;
     return `<button class="${ui.unitTab === m.key ? 'on' : ''} ${ok ? 'done' : ''}" data-utab="${m.key}">${ok ? '✓' : m.icon} ${m.label}</button>`;
   };
 
   let bodyHTML = '';
   if (ui.unitTab === 'vocab') bodyHTML = renderVocabTabHTML(unit, vocab, doneMap[`${unit.id}:vocab`], uKnown, prog);
   else if (ui.unitTab === 'grammar') bodyHTML = renderGrammarTabHTML(unit, gram, doneMap[`${unit.id}:grammar`]);
-  else if (ui.unitTab === 'writing') bodyHTML = renderWritingTabHTML(unit, wri, doneMap[`${unit.id}:writing`], prog.writingDrafts?.[unit.id]);
-  else if (ui.unitTab === 'boss') bodyHTML = renderBossTabHTML(unit, boss, doneMap[`${unit.id}:boss`]);
+  else if (ui.unitTab === 'writing') {
+    const subnav = proData ? renderWritingProSubnavHTML(unit, wri.task, proData, ui.wSub) : '';
+    if (ui.wSub === 'slab' && proData) bodyHTML = subnav + renderSentenceLabHTML(unit, proData, prog, ui.proState);
+    else if (ui.wSub === 'free' && proData) bodyHTML = subnav + renderFreeWritingHTML(unit, proData, prog, ui.proState);
+    else if (ui.wSub === 'companion' && proData?.writingCompanion) bodyHTML = subnav + renderCompanionWritingHTML(unit, proData.writingCompanion, prog, ui.proState);
+    else bodyHTML = subnav + renderWritingTabHTML(unit, wri, doneMap[`${unit.id}:writing`], prog.writingDrafts?.[unit.id], proData?.primaryUpgrade);
+  } else if (ui.unitTab === 'speaking') {
+    bodyHTML = spkData
+      ? renderSpeakingTabHTML(unit, spkData, prog, ui.proState)
+      : '<div class="card muted">Dữ liệu Speaking của Unit này đang được tải...</div>';
+  } else if (ui.unitTab === 'boss') bodyHTML = renderBossTabHTML(unit, boss, doneMap[`${unit.id}:boss`]);
   else if ((ui.unitTab === 'reading' || ui.unitTab === 'listening') && unit.lesson[ui.unitTab]) {
     bodyHTML = renderSkillTabHTML(unit, ui.unitTab, unit.lesson[ui.unitTab], doneMap[`${unit.id}:${ui.unitTab}`]);
   } else { ui.unitTab = 'vocab'; bodyHTML = renderVocabTabHTML(unit, vocab, doneMap[`${unit.id}:vocab`], uKnown, prog); }
@@ -522,7 +747,7 @@ async function renderUnitView(el, idx, unitMeta, prog, ctx) {
     <button class="btn" id="b45BackHub" style="min-height:34px;padding:4px 10px;font-size:.84rem">← 10 Units</button>
     <span class="grow"></span>
     <button class="btn" id="b45UnitDict" style="min-height:34px;padding:4px 10px;font-size:.82rem">🔍 Tra từ</button>
-    <button class="btn" id="b45UnitRef" style="min-height:34px;padding:4px 10px;font-size:.82rem">📖 Writing Ref</button>
+    <button class="btn" id="b45UnitRef" style="min-height:34px;padding:4px 10px;font-size:.82rem">📖 Reference</button>
     ${ctx?.syncUnitToSRS ? `<button class="btn ${srsSynced ? '' : 'primary'}" id="b45SyncUnit" style="min-height:34px;padding:4px 10px;font-size:.82rem">${srsSynced ? '✓ Đã trong SRS' : '📥 Thêm vào SRS'}</button>` : ''}
   </div>
 
@@ -531,11 +756,11 @@ async function renderUnitView(el, idx, unitMeta, prog, ctx) {
       <div class="sprint-uem">${unit.em}</div>
       <div class="grow" style="min-width:0">
         <div style="font-weight:700;font-size:1.02rem">Unit ${unit.num}: ${esc(unit.title)}</div>
-        <div class="muted small">${esc(unit.vi)} · Mục tiêu Band ${esc(unit.targetBand || '4.0–5.0')}</div>
+        <div class="muted small">${esc(unit.vi)} · Mục tiêu Band ${esc(unit.targetBand || '4.0–5.0')} → <b>7.0+</b></div>
       </div>
     </div>
     <div class="b45-tabs" style="margin-top:12px">
-      ${modsFor(unit).map(tabBtn).join('')}
+      ${modsFor(unit, unitMeta).map(tabBtn).join('')}
     </div>
   </div>
 
@@ -554,7 +779,9 @@ async function renderUnitView(el, idx, unitMeta, prog, ctx) {
     window.scrollTo?.(0, 0);
   };
   el.querySelector('#b45UnitRef').onclick = () => {
+    stopAllAudio(el);
     ui.prevView = 'unit';
+    ui.refTab = ui.unitTab === 'speaking' ? 'speak' : ui.unitTab === 'grammar' ? 'gram' : 'lang';
     ui.view = 'ref';
     viewBand45(el, ctx);
     window.scrollTo?.(0, 0);
@@ -580,11 +807,45 @@ async function renderUnitView(el, idx, unitMeta, prog, ctx) {
     };
   });
 
+  const proCtx = {
+    ...ctx,
+    rerender: () => viewBand45(el, ctx),
+    openLangRef: () => { stopAllAudio(el); ui.prevView = 'unit'; ui.refTab = 'gram'; ui.view = 'ref'; viewBand45(el, ctx); window.scrollTo?.(0, 0); },
+    openSpeakRef: () => { stopAllAudio(el); ui.prevView = 'unit'; ui.refTab = 'speak'; ui.view = 'ref'; viewBand45(el, ctx); window.scrollTo?.(0, 0); },
+    openWriteRef: () => { stopAllAudio(el); ui.prevView = 'unit'; ui.refTab = 'lang'; ui.view = 'ref'; viewBand45(el, ctx); window.scrollTo?.(0, 0); },
+    startCompOutline: () => {
+      const wc = proData?.writingCompanion;
+      if (wc?.outlineExercises?.length) {
+        startQuiz(el, unit, 'wcomp', { title: `Dàn bài · ${wc.title}`, sk: 'wri', items: wc.outlineExercises }, ctx);
+      }
+    },
+  };
+
+  if (ui.unitTab === 'writing') {
+    el.querySelectorAll('[data-wsub]').forEach((b) => {
+      b.onclick = () => {
+        stopAllAudio(el);
+        ui.wSub = b.dataset.wsub;
+        ui.activeHighlight = null;
+        viewBand45(el, ctx);
+      };
+    });
+  }
+
   // Bind tab-specific handlers
   if (ui.unitTab === 'vocab') bindVocabTab(el, unit, vocab, prog, ctx);
   else if (ui.unitTab === 'grammar') bindGrammarTab(el, unit, gram, ctx);
-  else if (ui.unitTab === 'writing') bindWritingTab(el, unit, wri, prog, ctx);
-  else if (ui.unitTab === 'boss') bindBossTab(el, unit, boss, ctx);
+  else if (ui.unitTab === 'writing') {
+    if (ui.wSub === 'slab' && proData) bindSentenceLab(el, unit, proData, prog, ui.proState, proCtx);
+    else if (ui.wSub === 'free' && proData) bindFreeWriting(el, unit, proData, prog, ui.proState, proCtx);
+    else if (ui.wSub === 'companion' && proData?.writingCompanion) bindCompanionWriting(el, unit, proData.writingCompanion, prog, ui.proState, proCtx);
+    else {
+      bindWritingTab(el, unit, wri, prog, ctx);
+      if (proData?.primaryUpgrade) bindBand7UpgradeBox(el, unit, ui.proState, proCtx);
+    }
+  } else if (ui.unitTab === 'speaking' && spkData) {
+    bindSpeakingTab(el, unit, spkData, prog, ui.proState, proCtx);
+  } else if (ui.unitTab === 'boss') bindBossTab(el, unit, boss, ctx);
   else if (ui.unitTab === 'reading' || ui.unitTab === 'listening') bindSkillTab(el, unit, ui.unitTab, unit.lesson[ui.unitTab], ctx);
 }
 
@@ -885,7 +1146,7 @@ function highlightParagraphHTML(p, pIdx) {
   return out + wrapEnglish(text.slice(last));
 }
 
-function renderWritingTabHTML(unit, wri, st, draft) {
+function renderWritingTabHTML(unit, wri, st, draft, primaryUpgrade = null) {
   const txt = draft?.text || '';
   const checks = new Set(draft?.checks || []);
   const wc = wordsOf(txt).length;
@@ -952,6 +1213,7 @@ function renderWritingTabHTML(unit, wri, st, draft) {
       </div>` : `<div class="muted small" style="margin-top:6px">👆 Chạm cụm tô vàng để đọc ghi chú nâng Band, hoặc chạm từ tiếng Anh bất kỳ để tra từ điển.</div>`}
     </div>` : ''}
   </section>
+  ${primaryUpgrade ? renderBand7UpgradeBoxHTML(primaryUpgrade, !!ui.proState.showB7, ui.proState.b7Highlight || null) : ''}
 
   <!-- Bước 4: Tự viết + Checklist + Phân tích & Gemini -->
   <section class="card">
@@ -1074,7 +1336,8 @@ function bindWritingTab(el, unit, wri, prog, ctx) {
   el.querySelector('#b45Analyze').onclick = () => {
     const text = ta.value.trim();
     if (wordsOf(text).length < 15) { toast('Hãy viết ít nhất 15 từ để phân tích nhé!'); return; }
-    repEl.innerHTML = qualityReportHTML(text, { mode: 'essay', minWords: wri.minWords || 150, task: wri.task });
+    const matchedWords = vCards.filter((c) => matchWord(text, c)).map((c) => c.word);
+    repEl.innerHTML = qualityReportHTML(text, { mode: 'essay', minWords: wri.minWords || 150, task: wri.task, targetBand: '7.0+', matchedWords });
   };
   el.querySelector('#b45Gemini').onclick = () => {
     const text = ta.value.trim();
@@ -1082,7 +1345,7 @@ function bindWritingTab(el, unit, wri, prog, ctx) {
     openGeminiGrader({
       task: wri.task === 'task1' ? 'Task 1' : 'Task 2',
       type: wri.title,
-      level: 'Band 4.5–5.5',
+      level: 'Band 7.0+',
       prompt: wri.prompt,
       text,
     }, toast);
@@ -1941,12 +2204,12 @@ function renderFlashcard(el, fc) {
     <div class="center">
       <div class="front">${esc(card.word)}</div>
       ${deepCard.ipa ? `<div class="vc-ipa">${esc(deepCard.ipa)}</div>` : ''}
-      ${cardToolsHTML(deepCard, 'en-GB')}
+      ${cardToolsHTML(deepCard, { accent: 'en-GB' })}
     </div>
     ${flipped ? `
-      ${deepCard.img ? `<div class="pic big">${deepCard.img}</div>` : ''}
+      ${deepCard.img ? `<div class="pic big">${esc(deepCard.img)}</div>` : ''}
       <div class="back center" style="font-weight:700;color:var(--blue-tx);margin:10px 0 8px">${esc(card.meaning)}</div>
-      ${deepCardSectionsHTML(deepCard, [], { masked: false })}
+      ${deepCardSectionsHTML(deepCard, { pool: [], masked: false })}
     ` : `<div class="muted small center" style="margin-top:16px">Nghĩ ra câu trả lời trước, rồi chạm hoặc bấm <b>Space</b> để xem</div>`}
   </div>
   ${flipped ? `

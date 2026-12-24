@@ -150,10 +150,10 @@ const DEFAULT_PET_BAG = () => ({
   toy_ball: 1,
 });
 
-// Áp dụng suy giảm tự nhiên theo thời gian thực:
+// Áp dụng suy giảm tự nhiên theo thời gian thực (chế độ nhẹ nhàng D3 — KHÔNG BAO GIỜ CHẾT):
 // - Cấp càng cao càng nhanh đói / khát / bẩn (petDrainMultiplier)
 // - Không xoa đầu thường xuyên -> giảm Thiện cảm (affection)
-// - Bỏ đói (hunger=0), khát nước (thirst=0), HOẶC không tắm (clean=0) kéo dài >= 24h -> CHẾT (cần Trường Sinh Linh Giá!)
+// - Bỏ đói/khát/bẩn kéo dài >= 24h -> tụt tâm trạng về 0 (neglected = true, giảm nhẹ hiệu suất thưởng), KHÔNG chết.
 export function applyTimeDecay(state, now = Date.now()) {
   const prev = state.lastTickAt || now;
   const hrs = Math.min(120, Math.max(0, (now - prev) / HOUR));
@@ -165,7 +165,13 @@ export function applyTimeDecay(state, now = Date.now()) {
     if (typeof pet.starveHours !== 'number') pet.starveHours = 0;
     if (typeof pet.thirstZeroHours !== 'number') pet.thirstZeroHours = 0;
     if (typeof pet.dirtyZeroHours !== 'number') pet.dirtyZeroHours = 0;
-    if (pet.dead) continue;
+    if (pet.dead) {
+      // Hồi phục dịu nhẹ cho thú cũ nếu trước đây từng bị đánh dấu dead
+      pet.dead = false;
+      pet.deathCause = '';
+      pet.mood = Math.max(pet.mood || 0, 20);
+      changed = true;
+    }
 
     const mul = petDrainMultiplier(pet.lv);
     const hRate = 3.8 * mul;
@@ -203,12 +209,10 @@ export function applyTimeDecay(state, now = Date.now()) {
       pet.dirtyZeroHours = Math.round((pet.dirtyZeroHours + Math.max(0, hrs - toZero)) * 10) / 10;
     } else pet.dirtyZeroHours = 0;
 
-    if (pet.starveHours >= 24) {
-      pet.dead = true; pet.mood = 0; pet.deathCause = 'đói quá lâu';
-    } else if (pet.thirstZeroHours >= 24) {
-      pet.dead = true; pet.mood = 0; pet.deathCause = 'khát nước quá lâu';
-    } else if (pet.dirtyZeroHours >= 24) {
-      pet.dead = true; pet.mood = 0; pet.deathCause = 'không tắm quá lâu sinh bệnh';
+    if (pet.starveHours >= 24 || pet.thirstZeroHours >= 24 || pet.dirtyZeroHours >= 24) {
+      pet.dead = false;
+      pet.deathCause = '';
+      pet.mood = 0;
     }
 
     // Sinh tối đa 3 đống chất thải (poop) khi sạch sẽ giảm dưới 75

@@ -6,7 +6,7 @@
 - **Version**: 1.3 → 2.0 (mỗi phase là một bản theo `docs/PLAN.md`)
 - **Goal**: Ổn định app đang chạy, mở rộng nội dung kiểm tra, thêm tiêu chí Nói/Viết, khép vòng lặp tuần với Claude; máy chủ chỉ khi người học đồng ý.
 - **Phases**: 9 (8 hoàn tất, Phase 5 huỷ) + Deep Vocab v2 (`v1.46.0 → v1.49.0`)
-- **Status**: `v3.23.0` (`ielts-v196`, cục bộ trên nhánh `codex/ielts-team`, chưa đẩy `main`) — đã hoàn tất Part A (sửa `boot()`) + Part B (Task 1 DOCX ×2 + `Boost CAM 12` 12 bài / 445 từ / 48 mẫu câu / 72 câu Reading + dán bài cục bộ). `origin/main` `ec827c9` là `v3.22.1`. Còn tồn: Phase `25B`, `25C`, `26C`.
+- **Status**: `v3.26.0` (`ielts-v201`, cục bộ trên nhánh `codex/ielts-team`, chưa đẩy `main`) — đã hoàn tất `Phase H1` (Vá điểm nóng `v3.25.1`) + `Phase 41A–41D` (Nâng cấp toàn bộ 10 Units Band 4–5 → Band 7.0+ đối chiếu 2 PDF gốc: Xưởng Lập Câu 3 tầng POS, Viết Tự Do PEEL, Song song Task 1 & 2, Speaking Studio 10 Units, Reference Hub 4 tab). `origin/main` `baa0b35` là `v3.25.0` (`ielts-v199`). Còn tồn: Phase `41E` (15 Đọc + 10 Nghe thêm WB), `25B`, `25C`, `26C`.
 - **Nguồn**: `docs/PLAN.md`, `docs/SPEC.md`, `docs/brainstorm/session-2026-12-07.md`
 
 > Đã xong trước milestone này (Phase 0): v1.0 → v1.3, xem `docs/PLAN.md` mục "Đã xong".

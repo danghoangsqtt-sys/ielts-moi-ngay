@@ -2,6 +2,7 @@
 // Đo 5 chỉ số kỹ thuật minh bạch: Bố cục đoạn (Paragraphing), Đa dạng câu (GRA),
 // Kết nối tự nhiên & Từ nối (CC), Đa dạng từ vựng & Văn phong học thuật (LR), và Điểm tổng hợp tham khảo.
 import { esc, wordsOf } from './utils.js';
+import { sentenceDoctorHTML } from './write-doctor.js';
 
 const STOP_WORDS = new Set([
   'the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by', 'from', 'as',
@@ -23,8 +24,20 @@ const INFORMAL_PATTERNS = [
 
 const TASK1_OVERVIEW_RE = /\b(overall|in general|in summary|broadly speaking|generally speaking|it is clear that|as can be seen)\b/i;
 const TASK1_OPINION_RE = /\b(i think|i believe|in my opinion|in my view|from my perspective|personally|i agree|i disagree|we should|governments should)\b/gi;
+const RELATIVE_RE = /\b(which|who|whom|whose|where)\b/i;
+const CONCESSIVE_RE = /\b(although|even though|though|whereas|while|despite|in spite of|nevertheless|nonetheless)\b/i;
+const CONDITIONAL_RE = /\b(if|unless|provided that|as long as)\b/i;
+const PARTICIPLE_OPEN_RE = /^(having\s+\w+(?:ed|en)|[A-Z][a-z]+ing\b)[^.!?]{8,},/;
+const PASSIVE_RE = /\b(is|are|was|were|be|been|being)\s+(?:not\s+)?[a-z]+(?:ed|en|built|made|found|known|seen|taken|given|shown|held|kept|sent|spent|written|driven|chosen|grown|drawn)\b/i;
+const NOMINAL_RE = /\b[a-z]{4,}(?:tion|sion|ment|ity|ness|ance|ence)\b/gi;
+const HEDGING_RE = /\b(tend to|tends to|tended to|arguably|largely|predominantly|appears to|seem to|seems to|may|might|could|potentially|likely to|to some extent|in many cases)\b/gi;
+const NUANCE_ADV_RE = /\b(remarkably|strikingly|undeniably|profoundly|significantly|considerably|substantially|notably|dramatically|genuinely|deeply|increasingly|disproportionately|ultimately)\b/gi;
+const SPOKEN_EMOTION_RE = /\b(genuinely|what really|mixed feelings|particularly keen|strikes a|undeniable perk|on the flip side|drawn to|fascinating|fulfilling|exhausting|overwhelming|refreshing|heartwarming)\b/gi;
+const PEEL_REASON_RE = /\b(because|since|as a result of|due to|stem from|stems from|this is largely because|the main reason)\b/i;
+const PEEL_EXAMPLE_RE = /\b(for example|for instance|such as|specifically|in particular|a case in point|to illustrate)\b/i;
+const PEEL_IMPACT_RE = /\b(consequently|as a result|as a consequence|therefore|thus|ultimately|which leads to|resulting in|hence)\b/i;
 
-export function analyzeWriting(rawText, { mode = 'essay', minWords = 150, task = '' } = {}) {
+export function analyzeWriting(rawText, { mode = 'essay', minWords = 150, task = '', targetBand = '7.0+', matchedWords = [], mustInclude = [], register = 'academic', expectedLevel = 0 } = {}) {
   const isTask1 = /task\s*1/i.test(String(task || ''));
   const text = (rawText || '').trim();
   const words = wordsOf(text);
@@ -158,38 +171,161 @@ export function analyzeWriting(rawText, { mode = 'essay', minWords = 150, task =
     }
   }
 
+  // Sentence Lab single-sentence mode (L1 đơn · L2 phức · L3 sắc thái 7.0+)
+  if (mode === 'sentence') {
+    const sStrengths = [];
+    const sFixes = [];
+    let sScore = 0;
+    const lower = text.toLowerCase();
+    const missingReq = (mustInclude || []).filter((p) => !lower.includes(String(p).toLowerCase()));
+    const hasRel = RELATIVE_RE.test(text);
+    const hasConc = CONCESSIVE_RE.test(text);
+    const hasCond = CONDITIONAL_RE.test(text);
+    const hasPart = PARTICIPLE_OPEN_RE.test(text);
+    const hasPass = PASSIVE_RE.test(text);
+    const hasHedge = (text.match(HEDGING_RE) || []).length > 0;
+    const hasNuance = (text.match(NUANCE_ADV_RE) || []).length > 0 || (register === 'spoken' && (text.match(SPOKEN_EMOTION_RE) || []).length > 0);
+    const hasComplex = COMPLEX_MARKERS.test(text) || hasRel || hasConc || hasCond || hasPart;
+
+    if (wordCount >= minWords) { sScore += 30; sStrengths.push(`Đủ độ dài câu (${wordCount}/${minWords} từ).`); }
+    else { sScore += Math.round(30 * Math.min(1, wordCount / Math.max(1, minWords))); sFixes.push(`Câu hơi ngắn (${wordCount}/${minWords} từ) — mở rộng thêm cụm giới từ, trạng từ hoặc vế giải thích.`); }
+
+    if (!missingReq.length) { sScore += 30; sStrengths.push('Dùng đúng từ khóa / collocation trọng tâm của Unit.'); }
+    else { sFixes.push(`Chưa thấy cụm bắt buộc: ${missingReq.map((x) => `"${x}"`).join(', ')}.`); }
+
+    if (expectedLevel >= 2) {
+      if (hasComplex) { sScore += 20; sStrengths.push('Có cấu trúc câu ghép/câu phức tự nhiên (mệnh đề quan hệ, nhượng bộ hoặc phân từ).'); }
+      else { sFixes.push('Tầng 2 yêu cầu câu phức — nối 2 ý bằng although / whereas / while / which / because / V-ing.'); }
+    } else {
+      sScore += /^[A-Z]/.test(text) && /[.!?]$/.test(text) ? 20 : 10;
+      if (!/[.!?]$/.test(text)) sFixes.push('Nhớ kết thúc câu bằng dấu chấm (.) chuẩn ngữ pháp.');
+    }
+
+    if (expectedLevel >= 3) {
+      if (hasHedge || hasNuance) { sScore += 20; sStrengths.push('Có sắc thái học thuật / hedging hoặc trạng từ đánh giá chuẩn Band 7.0+.'); }
+      else { sFixes.push('Tầng 3 Band 7.0+: thêm hedging (tend to, arguably, largely) hoặc trạng từ sắc thái (significantly, undeniably, remarkably) để câu có chiều sâu & cảm xúc.'); }
+    } else {
+      sScore += informalHits.length ? 10 : 20;
+      if (informalHits.length) sFixes.push(`Tránh văn nói trong câu học thuật (${informalHits[0].sample}).`);
+    }
+
+    const sLevel = sScore >= 80 ? 'Đạt chuẩn mục tiêu!' : sScore >= 60 ? 'Khá ổn — tinh chỉnh nhẹ là đạt' : 'Cần bổ sung theo gợi ý';
+    const sColor = sScore >= 80 ? 'green' : sScore >= 60 ? 'blue' : 'yellow';
+    return {
+      score: Math.min(100, sScore), level: sLevel, levelColor: sColor,
+      wordCount, paragraphs: 1, sentCount: Math.max(1, sentCount), avgSentLen,
+      complexCount: hasComplex ? 1 : 0, uniqueLinkers: uniqueLinkers.length,
+      lexPct: Math.round(lexRatio * 100),
+      criteria: { ta: missingReq.length ? 55 : 90, cc: hasComplex ? 85 : 68, lr: (hasHedge || hasNuance) ? 88 : 70, gra: hasComplex || hasPass ? 85 : 70 },
+      signals: { hasRel, hasConc, hasCond, hasPart, hasPass, hasHedge, hasNuance, unitUsed: matchedWords.length },
+      passed: sScore >= 75 && missingReq.length === 0 && wordCount >= minWords,
+      strengths: sStrengths, fixes: sFixes,
+    };
+  }
+
+  // Band 7.0+ extended signals (GRA complexity, LR nominalisation/hedging/unit vocab, PEEL argument depth)
+  const nominalHits = [...new Set((text.match(NOMINAL_RE) || []).map((w) => w.toLowerCase()))];
+  const hedgeHits = [...new Set((text.match(HEDGING_RE) || []).map((w) => w.toLowerCase()))];
+  const nuanceHits = [...new Set((text.match(NUANCE_ADV_RE) || []).map((w) => w.toLowerCase()))];
+  const emotionHits = [...new Set((text.match(SPOKEN_EMOTION_RE) || []).map((w) => w.toLowerCase()))];
+  const hasRel = RELATIVE_RE.test(text);
+  const hasConc = CONCESSIVE_RE.test(text);
+  const hasPart = PARTICIPLE_OPEN_RE.test(text);
+  const hasPass = PASSIVE_RE.test(text);
+  const hasPeelReason = PEEL_REASON_RE.test(text);
+  const hasPeelExample = PEEL_EXAMPLE_RE.test(text);
+  const hasPeelImpact = PEEL_IMPACT_RE.test(text);
+
+  if (nominalHits.length >= 3) strengths.push(`Có danh từ hóa học thuật (${nominalHits.slice(0, 4).join(', ')}) giúp nâng LR & GRA lên Band 7.0+.`);
+  if (hedgeHits.length >= 1 || nuanceHits.length >= 1 || (register === 'spoken' && emotionHits.length >= 1)) {
+    const sample = [...hedgeHits.slice(0, 2), ...nuanceHits.slice(0, 2), ...emotionHits.slice(0, 2)].slice(0, 3).join(', ');
+    strengths.push(`Biết dùng ngôn ngữ sắc thái / hedging (${sample}) — đặc trưng quan trọng của Band 7.0+.`);
+  } else if (wordCount >= 60 && String(targetBand).includes('7')) {
+    fixes.push('Để chạm Band 7.0+, tránh khẳng định tuyệt đối — thêm hedging (tend to, arguably, largely) hoặc trạng từ sắc thái (significantly, undeniably, remarkably).');
+  }
+
+  if (!isTask1 && wordCount >= 70) {
+    const peelMissing = [];
+    if (!hasPeelReason) peelMissing.push('Giải thích lý do (because / since / stems from)');
+    if (!hasPeelExample) peelMissing.push('Ví dụ minh họa cụ thể (for instance / specifically)');
+    if (!hasPeelImpact) peelMissing.push('Hệ quả / Kết nối luận điểm (consequently / resulting in)');
+    if (!peelMissing.length) strengths.push('Mạch phát triển luận điểm PEEL đầy đủ (Luận điểm → Lý do → Ví dụ → Hệ quả).');
+    else fixes.push(`Phát triển sâu luận điểm (PEEL) để đạt TR 7.0+: bổ sung ${peelMissing.join(' · ')}.`);
+  }
+
+  if (matchedWords.length >= 5) {
+    strengths.push(`Vận dụng tự nhiên ${matchedWords.length} từ vựng của chính Unit vào bài viết.`);
+  }
+
+  // 4-criterion heuristic sub-scores (0..100, ước tính kỹ thuật cục bộ)
+  const taSub = Math.max(0, Math.min(100, Math.round(
+    (wordCount >= minWords ? 45 : 45 * Math.min(1, wordCount / Math.max(1, minWords)))
+    + (isTask1 ? (TASK1_OVERVIEW_RE.test(text) ? 35 : 10) + ((text.match(TASK1_OPINION_RE) || []).length ? 0 : 20)
+      : (hasPeelReason ? 20 : 6) + (hasPeelExample ? 20 : 6) + (hasPeelImpact ? 15 : 5)),
+  )));
+  const ccSub = Math.max(0, Math.min(100, Math.round(
+    (mode === 'essay' ? (paragraphs.length >= 4 && wallParas === 0 ? 35 : 20) : (sentCount >= 3 ? 35 : 18))
+    + Math.min(35, uniqueLinkers.length * 10)
+    + (mechRatio > 0.35 && mechStarts >= 2 ? 5 : strongRefs >= 1 || refMatches.length >= 2 ? 30 : 18),
+  )));
+  const lrSub = Math.max(0, Math.min(100, Math.round(
+    Math.min(40, Math.round(lexRatio * 60))
+    + (informalHits.length ? 8 : 22)
+    + Math.min(16, nominalHits.length * 4)
+    + Math.min(12, (hedgeHits.length + nuanceHits.length) * 6)
+    + Math.min(10, matchedWords.length * 2),
+  )));
+  const graRange = [hasRel, hasConc, hasPart, hasPass, CONDITIONAL_RE.test(text)].filter(Boolean).length;
+  const graSub = Math.max(0, Math.min(100, Math.round(
+    (avgSentLen >= 13 && avgSentLen <= 24 ? 35 : 20)
+    + Math.min(35, Math.round((complexRatio / 0.4) * 35))
+    + Math.min(30, graRange * 8),
+  )));
+
   let level = 'Cần nâng cấp thêm';
   let levelColor = 'yellow';
-  if (score >= 82) { level = 'Chất lượng tốt · Chuẩn học thuật (~6.5–7.0+)'; levelColor = 'green'; }
-  else if (score >= 64) { level = 'Khá ổn · Cần tinh chỉnh vài điểm (~5.5–6.0)'; levelColor = 'blue'; }
+  if (score >= 82 && graSub >= 72 && lrSub >= 70) { level = 'Chất lượng cao · Tiềm năng Band 7.0+ (ước tính)'; levelColor = 'green'; }
+  else if (score >= 76) { level = 'Chất lượng tốt · Chuẩn học thuật (~6.5 ước tính)'; levelColor = 'green'; }
+  else if (score >= 60) { level = 'Khá ổn · Cần nâng cấp sâu (~5.5–6.0 ước tính)'; levelColor = 'blue'; }
 
   return {
     score, level, levelColor, wordCount, paragraphs: paragraphs.length, sentCount, avgSentLen,
     complexCount, uniqueLinkers: uniqueLinkers.length, lexPct: Math.round(lexRatio * 100),
+    criteria: { ta: taSub, cc: ccSub, lr: lrSub, gra: graSub },
+    signals: { nominal: nominalHits.length, hedging: hedgeHits.length, nuance: nuanceHits.length, graRange, unitUsed: matchedWords.length },
     strengths, fixes,
   };
 }
 
 export function qualityReportHTML(rawText, opts = {}) {
   const r = analyzeWriting(rawText, opts);
-  if (r.wordCount < 12) {
-    return `<div class="note">✍️ Hãy viết ít nhất <b>12 từ</b> để hệ thống phân tích chất lượng câu, kết nối và từ vựng của bạn.</div>`;
+  const minCheck = opts.mode === 'sentence' ? 4 : 12;
+  if (r.wordCount < minCheck) {
+    return `<div class="note">✍️ Hãy viết ít nhất <b>${minCheck} từ</b> để hệ thống phân tích chất lượng câu, kết nối và từ vựng của bạn.</div>`;
   }
+  const taLab = /task\s*1/i.test(String(opts.task || '')) ? 'TA' : 'TR';
   return `
   <div class="wq-card">
     <div class="row" style="margin-bottom:8px">
-      <b class="grow">🔍 Đánh giá chất lượng bài viết</b>
+      <b class="grow">🔍 Đánh giá kỹ thuật (Chuẩn ${esc(opts.targetBand || '7.0+')})</b>
       <span class="tag ${r.levelColor}">${r.score}/100 · ${esc(r.level)}</span>
     </div>
     <div class="rgrid">
+      <span class="rchip">${taLab} <b>${r.criteria.ta}</b></span>
+      <span class="rchip">CC <b>${r.criteria.cc}</b></span>
+      <span class="rchip">LR <b>${r.criteria.lr}</b></span>
+      <span class="rchip">GRA <b>${r.criteria.gra}</b></span>
+    </div>
+    <div class="rgrid" style="margin-top:6px">
       <span class="rchip">Số từ <b>${r.wordCount}</b></span>
       <span class="rchip">Số đoạn <b>${r.paragraphs}</b></span>
       <span class="rchip">TB câu <b>${r.avgSentLen} từ</b></span>
       <span class="rchip">Đa dạng từ <b>${r.lexPct}%</b></span>
     </div>
     ${r.strengths.length ? `<div class="wq-sec ok"><b>✅ Điểm mạnh:</b><ul>${r.strengths.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}
-    ${r.fixes.length ? `<div class="wq-sec fix"><b>⚠️ Nên sửa để lên điểm cao hơn:</b><ul>${r.fixes.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
-    <div class="muted" style="font-size:.74rem;margin-top:6px"><i>* Phân tích kỹ thuật cục bộ (bố cục, câu phức, kết nối, văn phong). Muốn chấm sâu về lập luận & ngữ nghĩa, bấm "Sao chép gửi Claude".</i></div>
+    ${r.fixes.length ? `<div class="wq-sec fix"><b>⚠️ Nên sửa để chạm Band 7.0+:</b><ul>${r.fixes.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
+    ${opts.hideDoctor ? '' : sentenceDoctorHTML(rawText, { task: opts.task || 'Task 2' })}
+    <div class="muted" style="font-size:.74rem;margin-top:6px"><i>* Ước tính kỹ thuật cục bộ (bố cục, soi từng câu, câu phức, kết nối, sắc thái, PEEL — không thay thế giám khảo IELTS). Muốn chấm sâu ngữ nghĩa & lập luận, bấm "✨ Chấm AI Gemini".</i></div>
   </div>`;
 }
 

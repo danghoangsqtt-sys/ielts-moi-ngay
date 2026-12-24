@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "unitId": "u05",
+  "title": "Unit 5 · Speaking Studio (Animal world)",
+  "pronunciation": {
+    "focus": "Sentence stress 2 — Nhấn từ mang nghĩa chính & sắc thái cảm xúc (SB tr.44)",
+    "rulesVi": "Khi nói về sở thích hoặc sự không chắc chắn, ta nhấn mạnh vào tính từ/động từ truyền cảm xúc (love, hate, keen, horrible, beautiful) và từ khóa thông tin mới (sure, say, activity, called) để giọng nói có chiều sâu và tự nhiên.",
+    "drills": [
+      {
+        "text": "I'm NOT really SURE how to SAY this, but I'm QUITE KEEN on BIRDwatching.",
+        "plain": "I'm not really sure how to say this, but I'm quite keen on birdwatching.",
+        "tip": "Nhấn nhẹ 'not', 'sure', 'say' khi mở đầu ngập ngừng tự nhiên, rồi nhấn rõ 'quite keen' và 'birdwatching'."
+      },
+      {
+        "text": "I've HAD my CAT for nearly a YEAR now, and he's SO BEAUtiful!",
+        "plain": "I've had my cat for nearly a year now, and he's so beautiful!",
+        "tip": "Kéo dài và nhấn cao giọng ở 'so beautiful' để truyền tải tình cảm chân thật với thú cưng."
+      },
+      {
+        "text": "I'm NOT particularly KEEN on INsects in SUMmer—they can be quite ANnoying.",
+        "plain": "I'm not particularly keen on insects in summer—they can be quite annoying.",
+        "tip": "Nhấn 'not', 'keen', 'insects', 'summer' để thể hiện thái độ không thích nhưng vẫn chừng mực, tự nhiên."
+      }
+    ]
+  },
+  "expressions7": [
+    {
+      "phrase": "I'm quite keen on ...",
+      "fn": "emotion",
+      "vi": "Tôi khá thích / hứng thú với ... (SB tr.44 — tự nhiên hơn 'I like')",
+      "ex": "I'm quite keen on watching migratory birds along the coast during autumn."
+    },
+    {
+      "phrase": "I'm not particularly keen on ...",
+      "fn": "hedging",
+      "vi": "Tôi không mấy mặn mà với ... (diễn đạt sự không thích lịch sự, tinh tế)",
+      "ex": "I'm not particularly keen on buzzing insects when I'm camping outdoors."
+    },
+    {
+      "phrase": "I'm not really sure how to put this, but ...",
+      "fn": "nuance",
+      "vi": "Tôi không chắc diễn đạt thế nào cho chuẩn, nhưng ... (nâng cấp từ SB tr.44 'I'm not sure how you say this')",
+      "ex": "I'm not really sure how to put this, but wild deer look both graceful and shy."
+    },
+    {
+      "phrase": "It's hard to say for certain, though ...",
+      "fn": "hedging",
+      "vi": "Khó mà nói chắc chắn được, tuy nhiên ... (giúp câu trả lời cân bằng khi thiếu số liệu)",
+      "ex": "It's hard to say for certain, though wildlife documentaries seem far more popular now."
+    },
+    {
+      "phrase": "What struck me most was ...",
+      "fn": "emotion",
+      "vi": "Điều khiến tôi ấn tượng sâu sắc nhất là ... (mở ý cảm xúc cho Part 2)",
+      "ex": "What struck me most was observing dozens of herons glide silently over the reeds."
+    },
+    {
+      "phrase": "play a vital role in local ecology",
+      "fn": "idiom",
+      "vi": "đóng vai trò thiết yếu trong hệ sinh thái địa phương",
+      "ex": "Even tiny bees play a vital role in local ecology by pollinating fruit trees."
+    }
+  ],
+  "part1": [
+    {
+      "id": "u05_p1_1",
+      "q": "Which are your favourite animals, and why do you like them?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["harmless", "observe", "wildlife", "species"],
+      "model5": "My favourite animals are dogs and cats. I like dogs because they are cute and friendly to people.",
+      "model7": "I'm quite keen on dolphins and sea turtles, actually. Even though they're wild species, they seem remarkably gentle and completely harmless toward humans. Whenever I observe them in nature documentaries, their playful behaviour always lifts my mood.",
+      "emotionTip": "Nhấn giọng hào hứng ở 'quite keen on' và 'remarkably gentle' để thể hiện cảm xúc chân thật ngay câu đầu."
+    },
+    {
+      "id": "u05_p1_2",
+      "q": "Are there any animals or insects that you don't really like?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["pesticide", "poison", "get rid of", "risky"],
+      "model5": "I don't like mosquitoes because they bite me in the summer and make me feel itchy.",
+      "model7": "To be honest, I'm not particularly keen on mosquitoes or wasps during the humid summer months. Even though most garden insects are harmless, wasps can deliver a painful sting, so people tend to get rid of nests near windows without relying on toxic pesticides.",
+      "emotionTip": "Giữ giọng tự nhiên, nhấn nhẹ 'not particularly keen' để tránh nghe quá gay gắt mà vẫn chuẩn sắc thái Band 7."
+    },
+    {
+      "id": "u05_p1_3",
+      "q": "Where are the best places in your country to see wildlife?",
+      "minSec": 25,
+      "maxSec": 45,
+      "targetWords": ["habitat", "migrate", "spot", "grassland"],
+      "model5": "In Vietnam, you can go to national parks or zoos to see monkeys and birds.",
+      "model7": "In Vietnam, coastal wetlands and national parks are definitely the top spots. For example, Xuan Thuy National Park provides a rich natural habitat where thousands of birds migrate every winter, making it fairly easy to spot rare waterbirds from wooden watchtowers.",
+      "emotionTip": "Nhấn tên địa danh và cụm 'rich natural habitat' để tạo hình ảnh sinh động cho giám khảo."
+    },
+    {
+      "id": "u05_p1_4",
+      "q": "How popular is watching wildlife in your country?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["estimate", "pattern", "observe", "wildlife"],
+      "model5": "It is not very popular, because most people are busy working in cities and only go to zoos.",
+      "model7": "It's hard to say for certain, though I'd estimate it's growing steadily among younger city dwellers. While older generations rarely travelled just to observe animals, eco-tours and birdwatching clubs are becoming much more common as people seek a break from urban life.",
+      "emotionTip": "Dùng 'It's hard to say for certain...' đúng kỹ thuật SB tr.44 khi không có số liệu thống kê chính xác."
+    }
+  ],
+  "part2": {
+    "id": "u05_p2_1",
+    "topic": "A place where you saw interesting animals in their natural surroundings",
+    "q": "Describe a place you have visited where you can see interesting animals.",
+    "bullets": [
+      "why you went there",
+      "what the place looked like",
+      "what you did there",
+      "and explain which animals you found particularly interesting."
+    ],
+    "prepSec": 60,
+    "minSec": 75,
+    "maxSec": 120,
+    "targetWords": ["habitat", "wildlife", "species", "observe", "spot", "migrate", "harmless", "ecology"],
+    "model7": "A couple of years ago, I visited Tram Chim National Park in the Mekong Delta during a short university field trip. I went there mainly to escape exam pressure and experience wetland wildlife outside a crowded city.\n\nThe park looked breathtaking. Instead of concrete buildings, vast stretches of flooded grassland and lotus ponds extended all the way to the horizon, creating a peaceful natural habitat for hundreds of bird species. The morning mist hovered quietly above the water, making the whole landscape feel untouched.\n\nWhile there, our small group took a wooden boat along narrow canals with a local guide. We kept our voices low so we could observe waterbirds feeding in the reeds, and I even managed to spot a flock of glossy black birds diving for small fish.\n\nHowever, the animals I found most fascinating were the sarus cranes that migrate there each dry season. Seeing such tall, graceful birds standing calmly in the shallow marsh was unforgettable. Even though they look enormous up close, they are completely harmless and play a vital role in the wetland ecology. Walking away from that trip, I felt deeply refreshed and far more protective of endangered habitats."
+  },
+  "part3": [
+    {
+      "id": "u05_p3_1",
+      "q": "Why are so many wild animal species facing near-extinction today?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "cause",
+      "targetWords": ["habitat", "agricultural land", "pesticide", "near-extinction"],
+      "model7": "The primary driver is undoubtedly rapid habitat loss caused by human expansion. As forests and grasslands are converted into agricultural land or housing, wild animals lose both their shelter and their main source of food. On top of that, heavy pesticide spraying contaminates soil and waterways, wiping out insects and smaller creatures at the bottom of the food chain. Together with illegal hunting and shifting climate patterns, these pressures push vulnerable species dangerously close to near-extinction.",
+      "structureTip": "Nguyên nhân gốc (mất habitat do nông nghiệp/đô thị) → Tác nhân hóa học (pesticide) → Tổng hợp các yếu tố phụ (săn bắt, biến đổi khí hậu)."
+    },
+    {
+      "id": "u05_p3_2",
+      "q": "Do you think zoos still play a useful role in modern society, or are they outdated?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "evaluation",
+      "targetWords": ["wildlife", "hostile environment", "ecology", "observe"],
+      "model7": "I think modern zoos occupy a complicated middle ground. On one hand, poorly funded zoos with tiny concrete cages are certainly outdated and cause unnecessary stress. On the other hand, reputable conservation parks run breeding programmes for endangered species whose wild habitats have become too hostile to survive in. They also allow city children to observe wildlife up close and learn about delicate ecology, which often inspires lifelong support for conservation.",
+      "structureTip": "Mở đầu cân bằng ('complicated middle ground') → Nhượng bộ mặt trái (chuồng nhỏ) → Bảo vệ vai trò tích cực (nhân giống bảo tồn & giáo dục)."
+    },
+    {
+      "id": "u05_p3_3",
+      "q": "What can governments do to protect wildlife without hurting farmers' incomes?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "solution",
+      "targetWords": ["farmland", "pesticide", "get rid of", "underestimate"],
+      "model7": "Rather than imposing strict bans without support, authorities should reward eco-friendly farming. Offering modest subsidies to farmers who reduce chemical pesticides and leave narrow wildflower strips around farmland helps restore bee colonies and natural predators that get rid of crop pests. Governments can also promote wildlife tourism around reserves so rural families share the financial benefits. Policymakers should never underestimate how cooperative communities become when conservation supports their livelihoods.",
+      "structureTip": "Tránh cực đoan ('Rather than...') → Giải pháp thực tế cho nông dân (trợ cấp, dải hoa dại, du lịch sinh thái) → Chốt bằng bài học chính sách."
+    }
+  ]
+}

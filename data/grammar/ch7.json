@@ -1,0 +1,860 @@
+{
+  "chapter": 7,
+  "title": "Cấu tạo từ: Tiền tố, Hậu tố và Từ loại",
+  "lessons": [
+    {
+      "id": "g39",
+      "openEntry": true,
+      "title": "Xác định rõ 8 Từ loại & Vị trí trong câu",
+      "en": "Parts of Speech & Sentence Slots",
+      "level": "A2–B1",
+      "goal": "Nhận diện 8 từ loại tiếng Anh và đặt đúng từ loại vào từng vị trí (slot) trong câu.",
+      "memo": {
+        "em": "🧩",
+        "title": "Câu là bảng lắp ghép có ô cố định",
+        "text": "Mỗi ô trống trong câu chỉ nhận đúng một từ loại: sau a/an/the phải là cụm Danh từ (Det + [Adv] + [Adj] + N); trước V là Adv; sau be/seem/become là Adj; sau giới từ là N hoặc V-ing."
+      },
+      "visual": {
+        "type": "train",
+        "alt": "Các vị trí từ loại trong câu: The very rapid growth significantly improves our city",
+        "cars": [
+          { "t": "The very rapid growth", "r": "S" },
+          { "t": "significantly", "r": "M" },
+          { "t": "improves", "r": "V" },
+          { "t": "our city", "r": "O" }
+        ]
+      },
+      "theory": [
+        {
+          "h": "8 từ loại: 4 từ nội dung & 4 từ chức năng",
+          "p": "4 từ mang nghĩa chính: Danh từ (N: người/vật/ý niệm), Động từ (V: hành động/trạng thái), Tính từ (Adj: miêu tả N), Trạng từ (Adv: bổ nghĩa V/Adj/Adv/câu). 4 từ khung câu: Đại từ (Pron: thay N), Hạn định từ (Det: a, the, my, this, many), Giới từ (Prep: in, by, for, with), Liên từ (Conj: and, but, because).",
+          "f": "N (growth) · V (improve) · Adj (rapid) · Adv (rapidly) · Pron (it) · Det (the) · Prep (in) · Conj (because)",
+          "v": {
+            "type": "bins",
+            "bins": [
+              { "label": "4 Từ nội dung", "em": "🧱", "items": ["N: growth", "V: improve", "Adj: rapid", "Adv: rapidly"] },
+              { "label": "4 Từ chức năng", "em": "🔗", "items": ["Pron: it, they", "Det: a, the, many", "Prep: in, by, for", "Conj: and, because"], "color": "#8a4fd6" }
+            ]
+          }
+        },
+        {
+          "h": "Cụm danh từ chuẩn: Det + [Adv] + [Adj] + N",
+          "p": "Hạn định từ (a, the, this, their, many) mở đầu cụm danh từ, còn Danh từ chính luôn đứng cuối cụm. Tính từ đứng ngay trước N để bổ nghĩa, và Trạng từ có thể đứng trước Adj để tăng hoặc giảm mức độ.",
+          "f": "Det + [Adv] + [Adj] + N  (a remarkably effective policy)",
+          "v": {
+            "type": "train",
+            "cars": [
+              { "t": "A", "r": "X" },
+              { "t": "remarkably", "r": "M" },
+              { "t": "effective", "r": "C" },
+              { "t": "policy", "r": "S" }
+            ]
+          }
+        },
+        {
+          "h": "Vị trí Động từ & Trạng từ: S + [Adv] + V",
+          "p": "Sau Chủ ngữ (N hoặc Pron) là Động từ chính chia thì. Trạng từ bổ nghĩa cho động từ đứng ngay trước V thường, sau trợ động từ/to be, hoặc sau Tân ngữ (không chen giữa V và O).",
+          "f": "S + [Adv] + V  ·  S + aux/be + [Adv] + V/Adj",
+          "v": {
+            "type": "train",
+            "cars": [
+              { "t": "Technology", "r": "S" },
+              { "t": "rapidly", "r": "M" },
+              { "t": "transforms", "r": "V" },
+              { "t": "education", "r": "O" }
+            ]
+          }
+        },
+        {
+          "h": "Hai ô hay sai: Linking Verb + Adj & Prep + N/V-ing",
+          "p": "Sau động từ nối (be, seem, become, remain, look, feel) phải dùng Tính từ (Adj), không dùng Trạng từ. Sau giới từ (in, on, of, for, by, without, despite) phải dùng Danh từ hoặc V-ing, không dùng V nguyên mẫu.",
+          "f": "be / seem / become + Adj ✓  |  Prep + N / V-ing ✓",
+          "v": {
+            "type": "tree",
+            "root": {
+              "q": "Đứng sau be, seem, become?",
+              "yes": { "a": "Dùng Adj", "c": "#8a4fd6" },
+              "no": {
+                "q": "Đứng sau giới từ (in, of, by…)?",
+                "yes": { "a": "N / V-ing", "c": "#2f9e5b" },
+                "no": { "a": "Bổ nghĩa V → Adv", "c": "#d97a1f" }
+              }
+            }
+          }
+        }
+      ],
+      "examples": [
+        {
+          "en": "[S:A remarkably effective policy] [M:gradually] [V:reduced] [O:air pollution].",
+          "vi": "Một chính sách hiệu quả đáng kể đã dần làm giảm ô nhiễm không khí. (Det + Adv + Adj + N)"
+        },
+        {
+          "en": "[S:Public transport] [V:remains] [C:affordable] [P:in most cities].",
+          "vi": "Giao thông công cộng vẫn ở mức phải chăng ở hầu hết thành phố. (Linking verb + Adj)"
+        },
+        {
+          "en": "[X:By] [investing] [P:in clean energy], [S:nations] [V:cut] [O:emissions].",
+          "vi": "Bằng cách đầu tư vào năng lượng sạch, các quốc gia cắt giảm khí thải. (Prep + V-ing)"
+        },
+        {
+          "en": "[S:Urban areas] [V:develop] [M:quickly], [X:although] [S:infrastructure] [V:lags] [P:behind].",
+          "vi": "Khu đô thị phát triển nhanh, mặc dù hạ tầng còn theo sau. (Conj nối hai mệnh đề)"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The problem remains seriously in rural areas.",
+          "right": "The problem remains serious in rural areas.",
+          "why": "Sau động từ nối \"remains\" dùng tính từ \"serious\", không dùng trạng từ."
+        },
+        {
+          "wrong": "People benefit from use public buses.",
+          "right": "People benefit from using public buses.",
+          "why": "Sau giới từ \"from\" phải dùng danh từ hoặc V-ing, không dùng V nguyên mẫu."
+        },
+        {
+          "wrong": "This is a very importance decision.",
+          "right": "This is a very important decision.",
+          "why": "Đứng giữa \"very\" và danh từ \"decision\" phải là tính từ \"important\"."
+        }
+      ],
+      "tip": "Trong IELTS Reading điền từ và Listening, hãy nhìn ngay trước và sau ô trống để chốt Từ loại trước khi nghe/đọc tìm từ: có \"a/the/their\" phía trước mà chưa có danh từ → cần N; đứng giữa \"a\" và N → cần Adj; ngay sau giới từ → cần N hoặc V-ing.",
+      "quiz": [
+        {
+          "type": "sort",
+          "q": "Xếp mỗi từ vào đúng từ loại trong câu sau:",
+          "s": "The rapid growth significantly helped our city because it created jobs.",
+          "bins": ["Danh từ", "Tính / Trạng từ", "Từ chức năng"],
+          "items": [
+            ["growth", 0],
+            ["rapid", 1],
+            ["significantly", 1],
+            ["because", 2],
+            ["our", 2],
+            ["it", 2]
+          ],
+          "explain": "growth là N; rapid (Adj) và significantly (Adv) là tính/trạng từ; because (Conj), our (Det), it (Pron) là từ chức năng."
+        },
+        {
+          "type": "spot",
+          "s": "Air quality in big cities remains dangerously for children.",
+          "w": 6,
+          "fix": ["dangerous", "danger", "endanger"],
+          "a": 0,
+          "explain": "Sau động từ nối \"remains\" phải dùng tính từ \"dangerous\", không dùng trạng từ."
+        },
+        {
+          "type": "spot",
+          "s": "Students improve their English by read academic articles daily.",
+          "w": 5,
+          "fix": ["reading", "to read", "reads"],
+          "a": 0,
+          "explain": "Sau giới từ \"by\" phải dùng V-ing (reading) hoặc danh từ."
+        },
+        {
+          "type": "mcq",
+          "q": "Điền từ loại đúng vào ô: \"The city introduced a ___ effective system.\"",
+          "options": ["remark", "remarkable", "remarkably", "remarked"],
+          "a": 2,
+          "explain": "Cấu trúc Det + Adv + Adj + N: đứng trước tính từ \"effective\" cần trạng từ \"remarkably\"."
+        },
+        {
+          "type": "mcq",
+          "q": "Trong câu \"Although it was costly, many tourists visited it\", từ \"Although\" thuộc từ loại nào?",
+          "options": ["Giới từ (Prep)", "Liên từ (Conj)", "Đại từ (Pron)", "Hạn định từ (Det)"],
+          "a": 1,
+          "explain": "\"Although\" nối hai mệnh đề S + V nên là Liên từ (Conjunction)."
+        },
+        {
+          "type": "fill",
+          "q": "Clean water is ___ for human health. (importance)",
+          "a": ["important"],
+          "explain": "Sau \"is\" (be) cần tính từ \"important\"."
+        },
+        {
+          "type": "fill",
+          "q": "Without ___ early, we may miss the train. (leave)",
+          "a": ["leaving"],
+          "explain": "Sau giới từ \"without\" dùng V-ing: leaving."
+        },
+        {
+          "type": "order",
+          "words": ["a very", "designed", "modern", "the team", "building"],
+          "a": "the team designed a very modern building",
+          "explain": "S (the team) + V (designed) + cụm N (a very modern building: Det + Adv + Adj + N)."
+        },
+        {
+          "type": "order",
+          "words": ["public", "often", "students", "transport", "use"],
+          "a": "students often use public transport",
+          "explain": "S (students) + Adv (often) + V (use) + O (public transport)."
+        },
+        {
+          "type": "sort",
+          "q": "Chọn đúng cấu trúc ô trống cho từng ví dụ:",
+          "bins": ["Det + Adj + N", "Be + Adj", "Prep + V-ing"],
+          "items": [
+            ["a clear plan", 0],
+            ["became popular", 1],
+            ["by saving water", 2],
+            ["this local market", 0],
+            ["seemed confident", 1],
+            ["without waiting", 2]
+          ],
+          "explain": "a clear plan / this local market = Det + Adj + N; became popular / seemed confident = Linking verb + Adj; by saving / without waiting = Prep + V-ing."
+        }
+      ],
+      "game": {
+        "title": "Bắt đúng Từ loại",
+        "how": "Từ tô vàng thuộc nhóm nào? Chạm thật nhanh!",
+        "bins": ["Danh từ (N)", "Động từ (V)", "Tính / Trạng từ", "Giới / Liên / Hạn định"],
+        "items": [
+          ["[growth] in cities", 0],
+          ["a [policy] change", 0],
+          ["[pollution] levels", 0],
+          ["[equipment] costs", 0],
+          ["[improve] air quality", 1],
+          ["[remain] affordable", 1],
+          ["[reduce] waste", 1],
+          ["[create] new jobs", 1],
+          ["a [rapid] shift", 2],
+          ["grow [rapidly]", 2],
+          ["seem [confident]", 2],
+          ["[extremely] useful", 2],
+          ["[although] it rained", 3],
+          ["[despite] the cost", 3],
+          ["[these] solutions", 3],
+          ["[between] two cities", 3]
+        ]
+      }
+    },
+    {
+      "id": "g40",
+      "title": "Tiền tố (Prefixes): Phủ định & Đổi nghĩa",
+      "en": "Prefixes: Negation & Meaning Shifts",
+      "level": "B1",
+      "goal": "Dùng chuẩn tiền tố phủ định (un-, in-/im-/il-/ir-, dis-, non-) và tiền tố đổi nghĩa (mis-, re-, pre-, over-, under-, inter-, anti-, co-, out-).",
+      "memo": {
+        "em": "🧲",
+        "title": "Tiền tố đổi NGHĨA, giữ nguyên TỪ LOẠI",
+        "text": "Gắn tiền tố vào đầu từ chỉ đổi nghĩa (trái nghĩa, làm lại, sai cách, quá mức…), KHÔNG đổi từ loại: happy (Adj) → unhappy (Adj); understand (V) → misunderstand (V). Nhớ mẹo âm vị: p/b/m → im-, l → il-, r → ir-."
+      },
+      "visual": {
+        "type": "bins",
+        "alt": "Hai nhóm tiền tố chính: phủ định và đổi nghĩa/mức độ",
+        "bins": [
+          { "label": "Phủ định", "em": "🚫", "items": ["unhappy", "impossible", "illegal", "disagree", "non-profit"] },
+          { "label": "Đổi nghĩa / Mức độ", "em": "🔄", "items": ["mislead", "rebuild", "overcrowded", "underpaid", "outweigh"], "color": "#2f9e5b" }
+        ]
+      },
+      "theory": [
+        {
+          "h": "Quy tắc âm vị của in- / im- / il- / ir-",
+          "p": "Cả 4 tiền tố đều mang nghĩa \"không\", nhưng tự đổi âm để dễ phát âm theo chữ cái đầu của từ gốc: trước p, b, m dùng im- (impatient, imbalance, immoral); trước l dùng il- (illegal, illiterate); trước r dùng ir- (irregular, irresponsible); còn lại thường dùng in- (incorrect, inactive).",
+          "f": "p/b/m → im-  ·  l → il-  ·  r → ir-  ·  khác → in-",
+          "v": {
+            "type": "tree",
+            "root": {
+              "q": "Từ gốc bắt đầu bằng p, b hoặc m?",
+              "yes": { "a": "im-", "c": "#d6453d" },
+              "no": {
+                "q": "Bắt đầu bằng chữ l?",
+                "yes": { "a": "il-", "c": "#2f9e5b" },
+                "no": {
+                  "q": "Bắt đầu bằng chữ r?",
+                  "yes": { "a": "ir-", "c": "#8a4fd6" },
+                  "no": { "a": "in-", "c": "#2f6fd6" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "h": "Phủ định & Sai lệch: un-, dis-, non-, mis-",
+          "p": "un- dùng rộng rãi nhất cho Adj/V (unfair, unable, unlock); dis- chỉ sự đảo ngược hoặc không đồng ý (disagree, disappear, disadvantage); non- nghĩa là \"phi / không thuộc\" (non-profit, non-renewable); mis- nghĩa là \"nhầm, sai cách\" (misunderstand, mislead, misuse).",
+          "f": "un- (không) · dis- (ngược lại) · non- (phi/không) · mis- (sai/nhầm)",
+          "v": {
+            "type": "bins",
+            "bins": [
+              { "label": "Không / Ngược", "em": "⛔", "items": ["unemployment", "disadvantage", "non-renewable"] },
+              { "label": "Sai cách (mis-)", "em": "⚠️", "items": ["misunderstand", "mislead", "misuse"], "color": "#d6453d" }
+            ]
+          }
+        },
+        {
+          "h": "Thời gian & Mức độ: re-, pre-, over-, under-",
+          "p": "re- = làm lại (rebuild, recycle, rethink); pre- = trước khi (pre-existing, preschool); over- = quá mức (overcrowded, overestimate, overwork); under- = dưới mức / thiếu (underfunded, underestimate, underpaid).",
+          "f": "re- (lại) · pre- (trước) · over- (quá) · under- (thiếu)"
+        },
+        {
+          "h": "Quan hệ & Cạnh tranh: inter-, anti-, co-, out-",
+          "p": "inter- = giữa/liên (international, interact); anti- = chống lại (anti-social, anti-smoking); co- = cùng nhau (cooperate, coexist); out- = vượt hơn (outweigh, outperform, outnumber). Cụm vàng IELTS Writing: \"the benefits outweigh the drawbacks\".",
+          "f": "inter- (giữa) · anti- (chống) · co- (cùng) · out- (vượt)",
+          "v": {
+            "type": "bins",
+            "bins": [
+              { "label": "Liên kết / Cùng", "em": "🤝", "items": ["international", "cooperate", "coexist"] },
+              { "label": "Chống / Vượt", "em": "⚡", "items": ["anti-smoking", "outweigh", "outperform"], "color": "#8a4fd6" }
+            ]
+          }
+        }
+      ],
+      "examples": [
+        {
+          "en": "[S:The benefits of remote work] [V:far outweigh] [O:the drawbacks].",
+          "vi": "Lợi ích của làm việc từ xa vượt xa những bất lợi. (out- = vượt hơn)"
+        },
+        {
+          "en": "[S:Public hospitals] [V:are often] [C:underfunded and overcrowded].",
+          "vi": "Bệnh viện công thường thiếu ngân sách và quá tải. (under- = thiếu, over- = quá)"
+        },
+        {
+          "en": "[S:It] [V:is] [C:irresponsible] [X:to waste non-renewable resources].",
+          "vi": "Thật vô trách nhiệm khi lãng phí tài nguyên không tái tạo. (ir- trước r; non- = không)"
+        },
+        {
+          "en": "[S:Online ads] [M:sometimes] [V:mislead] [O:inexperienced buyers].",
+          "vi": "Quảng cáo trực tuyến đôi khi đánh lừa người mua thiếu kinh nghiệm. (mis- = sai; in- = không)"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "Driving without a licence is inlegal.",
+          "right": "Driving without a licence is illegal.",
+          "why": "Từ gốc bắt đầu bằng chữ \"l\" → phải dùng \"il-\", không dùng \"in-\"."
+        },
+        {
+          "wrong": "It is unpossible to solve this overnight.",
+          "right": "It is impossible to solve this overnight.",
+          "why": "\"possible\" bắt đầu bằng \"p\" → phải dùng \"im-\", không dùng \"un-\"."
+        },
+        {
+          "wrong": "That action was unresponsible for the community.",
+          "right": "That action was irresponsible for the community.",
+          "why": "\"responsible\" bắt đầu bằng \"r\" → phải dùng \"ir-\", không dùng \"un-\"."
+        },
+        {
+          "wrong": "I am not agree with that opinion.",
+          "right": "I disagree with that opinion.",
+          "why": "\"agree\" là động từ thường, dùng \"disagree\" (hoặc \"do not agree\"), không dùng \"am not agree\"."
+        }
+      ],
+      "tip": "Đừng tự ghép tiền tố theo cảm tính trong Writing. Hãy dùng các động từ và tính từ học thuật ăn điểm sẵn có tiền tố: \"outweigh\" (vượt hơn), \"underestimate\" (đánh giá thấp), \"overcrowded\" (quá tải), \"irreplaceable\" (không thể thay thế).",
+      "quiz": [
+        {
+          "type": "sort",
+          "q": "Ghép mỗi từ gốc vào đúng tiền tố phủ định của nó:",
+          "bins": ["im-", "il- / ir-", "in-"],
+          "items": [
+            ["possible", 0],
+            ["balance", 0],
+            ["legal", 1],
+            ["responsible", 1],
+            ["correct", 2],
+            ["active", 2]
+          ],
+          "explain": "p/b/m → im- (impossible, imbalance); l/r → il-/ir- (illegal, irresponsible); còn lại → in- (incorrect, inactive)."
+        },
+        {
+          "type": "spot",
+          "s": "Selling fake medicine is completely inlegal in most countries.",
+          "w": 5,
+          "fix": ["illegal", "unlegal", "irlegal"],
+          "a": 0,
+          "explain": "\"legal\" bắt đầu bằng \"l\" → tiền tố phủ định là \"il-\": illegal."
+        },
+        {
+          "type": "spot",
+          "s": "Many workers are unpatient when waiting for slow public services.",
+          "w": 3,
+          "fix": ["impatient", "inpatient", "dispatient"],
+          "a": 0,
+          "explain": "\"patient\" bắt đầu bằng \"p\" → tiền tố phủ định là \"im-\": impatient."
+        },
+        {
+          "type": "mcq",
+          "q": "Tiền tố nào có nghĩa là \"vượt hơn / nhiều hơn\" trong câu \"Benefits ___ costs\"?",
+          "options": ["underweigh", "outweigh", "misweigh", "preweigh"],
+          "a": 1,
+          "explain": "\"outweigh\" nghĩa là vượt trội hơn về giá trị hoặc tầm quan trọng."
+        },
+        {
+          "type": "mcq",
+          "q": "Từ nào mang nghĩa \"đánh giá thấp tầm quan trọng của vấn đề\"?",
+          "options": ["overestimate", "re-estimate", "underestimate", "co-estimate"],
+          "a": 2,
+          "explain": "\"under-\" = dưới mức → \"underestimate\" = đánh giá thấp."
+        },
+        {
+          "type": "fill",
+          "q": "Students should not ___ the rules on plagiarism. (understand)",
+          "a": ["misunderstand"],
+          "explain": "Tiền tố \"mis-\" mang nghĩa hiểu nhầm / hiểu sai: misunderstand."
+        },
+        {
+          "type": "fill",
+          "q": "Old glass bottles can be collected and ___ easily. (cycle)",
+          "a": ["recycled"],
+          "explain": "Tiền tố \"re-\" = làm lại + thể bị động \"be + V3\": recycled."
+        },
+        {
+          "type": "order",
+          "words": ["overcrowded", "are", "big cities", "often"],
+          "a": "big cities are often overcrowded",
+          "explain": "S (big cities) + are + often + Adj (overcrowded: quá đông đúc)."
+        },
+        {
+          "type": "order",
+          "words": ["must", "different", "cooperate", "countries"],
+          "a": "different countries must cooperate",
+          "explain": "S (different countries) + must + V (cooperate: hợp tác cùng nhau)."
+        },
+        {
+          "type": "sort",
+          "q": "Phân loại nghĩa của tiền tố trong từng từ sau:",
+          "bins": ["Quá / Thiếu", "Làm lại / Trước", "Liên / Cùng / Chống"],
+          "items": [
+            ["overwork", 0],
+            ["underpaid", 0],
+            ["rebuild", 1],
+            ["pre-existing", 1],
+            ["international", 2],
+            ["anti-smoking", 2]
+          ],
+          "explain": "over-/under- chỉ mức độ; re-/pre- chỉ thời gian lặp lại/trước; inter-/anti- chỉ quan hệ/đối kháng."
+        }
+      ],
+      "game": {
+        "title": "Ghép đầu cho chuẩn",
+        "how": "Từ này mang tiền tố nhóm nào? Chạm thật nhanh!",
+        "bins": ["im- / il- / ir-", "un- / dis- / non-", "over- / under-", "re- / mis- / out-"],
+        "items": [
+          ["[im]possible", 0],
+          ["[im]moral", 0],
+          ["[il]literate", 0],
+          ["[ir]regular", 0],
+          ["[un]fair", 1],
+          ["[dis]advantage", 1],
+          ["[non]-profit", 1],
+          ["[dis]appear", 1],
+          ["[over]estimate", 2],
+          ["[over]crowded", 2],
+          ["[under]funded", 2],
+          ["[under]paid", 2],
+          ["[re]think", 3],
+          ["[mis]lead", 3],
+          ["[out]perform", 3],
+          ["[out]number", 3]
+        ]
+      }
+    },
+    {
+      "id": "g41",
+      "title": "Hậu tố (Suffixes): Nhìn đuôi đoán Từ loại",
+      "en": "Suffixes & Word Class Signals",
+      "level": "B1–B2",
+      "goal": "Nhận diện ngay Danh từ, Động từ, Tính từ và Trạng từ dựa vào hậu tố, đồng thời tránh bẫy tính từ đuôi -ly.",
+      "memo": {
+        "em": "🏷️",
+        "title": "Hậu tố là nhãn dán Từ loại",
+        "text": "Nếu tiền tố đổi nghĩa, thì hậu tố ở cuối từ quyết định TỪ LOẠI. Nhìn đuôi -tion/-ment/-ity → N; -ize/-ify/-ate/-en → V; -al/-ive/-ous/-able → Adj; -ly/-ward → Adv. Cảnh giác: N + -ly lại tạo Tính từ (friendly, costly, likely, elderly)!"
+      },
+      "visual": {
+        "type": "bins",
+        "alt": "Ba nhóm hậu tố chính: Danh từ, Động từ, Tính từ",
+        "bins": [
+          { "label": "Danh từ (N)", "em": "🧱", "items": ["-tion / -sion", "-ment / -ness", "-ity / -ance", "-er / -or / -ist"] },
+          { "label": "Động từ (V)", "em": "🏃", "items": ["-ize / -ise", "-ify", "-ate", "-en"], "color": "#d6453d" },
+          { "label": "Tính từ (Adj)", "em": "🎨", "items": ["-al / -ic", "-ive / -ous", "-able / -ible", "-ful / -less"], "color": "#8a4fd6" }
+        ]
+      },
+      "theory": [
+        {
+          "h": "Đuôi Danh từ (Noun suffixes)",
+          "p": "Danh từ chỉ sự vật/khái niệm: -tion/-sion (education, decision), -ment (development), -ness (awareness), -ity (equality, creativity), -ance/-ence (importance, confidence). Danh từ chỉ người/nghề: -er (researcher), -or (investor), -ist (scientist).",
+          "f": "-tion/-sion · -ment · -ness · -ity · -ance/-ence · -er/-or/-ist",
+          "v": {
+            "type": "bins",
+            "bins": [
+              { "label": "Khái niệm / Sự việc", "em": "📦", "items": ["innovation", "investment", "awareness", "diversity"] },
+              { "label": "Người / Nghề", "em": "👩‍🔬", "items": ["researcher", "educator", "economist"], "color": "#2f9e5b" }
+            ]
+          }
+        },
+        {
+          "h": "Đuôi Động từ (Verb suffixes)",
+          "p": "Động từ học thuật thường mang nghĩa \"làm cho / biến thành\": -ize/-ise (modernize, prioritise), -ify (simplify, clarify), -ate (motivate, educate), -en (strengthen, widen, shorten).",
+          "f": "-ize / -ise  ·  -ify  ·  -ate  ·  -en"
+        },
+        {
+          "h": "Đuôi Tính từ (Adjective suffixes)",
+          "p": "Tính từ rất dễ nhận qua các đuôi: -al (environmental, global), -ive (effective, creative), -ous (dangerous, continuous), -ful/-less (helpful, careless), -able/-ible (affordable, accessible), -ic (economic, scientific), -ent/-ant (different, significant).",
+          "f": "-al · -ive · -ous · -ful/-less · -able/-ible · -ic · -ent/-ant",
+          "v": {
+            "type": "bins",
+            "bins": [
+              { "label": "Gốc Danh từ", "em": "🏷️", "items": ["global", "dangerous", "scientific", "harmful"] },
+              { "label": "Gốc Động từ", "em": "⚡", "items": ["effective", "affordable", "accessible", "dependent"], "color": "#8a4fd6" }
+            ]
+          }
+        },
+        {
+          "h": "Đuôi Trạng từ (-ly, -ward) & Bẫy Tính từ -ly",
+          "p": "Phần lớn Trạng từ = Adj + -ly (rapidly, effectively) hoặc đuôi chỉ hướng -ward (upward, forward). BẪY LỚN: Danh từ + -ly lại là TÍNH TỪ! Ví dụ: friendly (thân thiện), costly (đắt đỏ), likely (có khả năng), elderly (cao tuổi), daily (hằng ngày).",
+          "f": "Adj + -ly = Adv (rapid → rapidly)  |  N + -ly = Adj (cost → costly)",
+          "v": {
+            "type": "tree",
+            "root": {
+              "q": "Gốc của từ -ly là Danh từ (friend, cost, day)?",
+              "yes": { "a": "Tính từ (Adj)!", "c": "#8a4fd6" },
+              "no": {
+                "q": "Gốc của từ -ly là Tính từ (rapid, clear)?",
+                "yes": { "a": "Trạng từ (Adv)", "c": "#2f9e5b" },
+                "no": { "a": "Tra lại gốc từ", "c": "#6b6b6b" }
+              }
+            }
+          }
+        }
+      ],
+      "examples": [
+        {
+          "en": "[S:Modernizing public transit] [V:is] [C:an effective and affordable solution].",
+          "vi": "Hiện đại hóa giao thông công cộng là giải pháp hiệu quả và phải chăng. (-ize = V; -ive/-able = Adj; -tion = N)"
+        },
+        {
+          "en": "[S:Schools] [V:should strengthen] [O:environmental awareness] [P:among teenagers].",
+          "vi": "Nhà trường nên củng cố nhận thức môi trường cho thanh thiếu niên. (-en = V; -al = Adj; -ness = N)"
+        },
+        {
+          "en": "[S:Building new tunnels] [V:can be] [C:costly and unlikely to end congestion].",
+          "vi": "Xây hầm mới có thể tốn kém và khó chấm dứt ùn tắc. (costly, unlikely là Tính từ đuôi -ly)"
+        },
+        {
+          "en": "[S:Economists] [V:move] [M:forward] [X:to simplify] [O:tax regulations].",
+          "vi": "Các nhà kinh tế tiến lên phía trước để đơn giản hóa quy định thuế. (-ist = N; -ward = Adv; -ify = V)"
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The local residents welcomed us very friendly.",
+          "right": "The local residents welcomed us in a friendly way.",
+          "why": "\"friendly\" là tính từ, không dùng trực tiếp làm trạng từ sau động từ thường."
+        },
+        {
+          "wrong": "Governments need to creative more green spaces.",
+          "right": "Governments need to create more green spaces.",
+          "why": "\"creative\" (-ive) là tính từ; sau \"need to\" cần động từ \"create\"."
+        },
+        {
+          "wrong": "Traffic jam causes serious pollute in cities.",
+          "right": "Traffic jams cause serious pollution in cities.",
+          "why": "Sau tính từ \"serious\" cần danh từ \"pollution\" (-tion), không dùng động từ \"pollute\"."
+        }
+      ],
+      "tip": "Đừng bao giờ mặc định mọi từ đuôi -ly đều là Trạng từ! Trong IELTS Writing, hãy dùng tự tin các tính từ đuôi -ly như \"elderly citizens\" (người cao tuổi), \"a costly measure\" (biện pháp tốn kém), \"it is likely that…\" (nhiều khả năng là…).",
+      "quiz": [
+        {
+          "type": "sort",
+          "q": "Nhìn hậu tố để phân loại các từ sau:",
+          "bins": ["Danh từ", "Động từ", "Tính từ"],
+          "items": [
+            ["equality", 0],
+            ["achievement", 0],
+            ["simplify", 1],
+            ["strengthen", 1],
+            ["accessible", 2],
+            ["continuous", 2]
+          ],
+          "explain": "-ity/-ment → N; -ify/-en → V; -ible/-ous → Adj."
+        },
+        {
+          "type": "spot",
+          "s": "Building high-speed railways is a very cost project for small nations.",
+          "w": 6,
+          "fix": ["costly", "costlyness", "costing"],
+          "a": 0,
+          "explain": "Đứng giữa \"very\" và danh từ \"project\" cần tính từ \"costly\" (đắt đỏ)."
+        },
+        {
+          "type": "spot",
+          "s": "Clear charts help readers to easy understand complex data.",
+          "w": 5,
+          "fix": ["easily", "ease", "easiness"],
+          "a": 0,
+          "explain": "Bổ nghĩa cho động từ \"understand\" cần trạng từ \"easily\"."
+        },
+        {
+          "type": "mcq",
+          "q": "Từ nào sau đây là TÍNH TỪ dù kết thúc bằng -ly?",
+          "options": ["rapidly", "elderly", "effectively", "continuously"],
+          "a": 1,
+          "explain": "\"elderly\" (cao tuổi) là tính từ (e.g. elderly people); 3 từ còn lại là trạng từ (Adj + -ly)."
+        },
+        {
+          "type": "mcq",
+          "q": "Từ nào là ĐỘNG TỪ dựa vào hậu tố?",
+          "options": ["modernization", "modern", "modernize", "modernly"],
+          "a": 2,
+          "explain": "Đuôi -ize/-ise tạo động từ: modernize (hiện đại hóa)."
+        },
+        {
+          "type": "fill",
+          "q": "Higher taxes may ___ people from buying sugary drinks. (courage → làm nản lòng: dis + ...)",
+          "a": ["discourage"],
+          "explain": "dis- + courage → động từ \"discourage\" (làm nản lòng/ngăn cản)."
+        },
+        {
+          "type": "fill",
+          "q": "A ___ lifestyle reduces the risk of heart disease. (act → năng động)",
+          "a": ["active"],
+          "explain": "act + -ive → tính từ \"active\" đứng trước danh từ \"lifestyle\"."
+        },
+        {
+          "type": "order",
+          "words": ["effective", "education", "reduces", "poverty"],
+          "a": "effective education reduces poverty",
+          "explain": "Adj (effective) + N (education) + V (reduces) + N (poverty)."
+        },
+        {
+          "type": "order",
+          "words": ["elderly", "need", "people", "affordable", "healthcare"],
+          "a": "elderly people need affordable healthcare",
+          "explain": "elderly (Adj) + people (N) + need (V) + affordable (Adj) + healthcare (N)."
+        },
+        {
+          "type": "sort",
+          "q": "Từ đuôi -ly nào là Tính từ, từ nào là Trạng từ?",
+          "bins": ["Tính từ (bẫy -ly)", "Trạng từ (-ly)"],
+          "items": [
+            ["friendly", 0],
+            ["costly", 0],
+            ["likely", 0],
+            ["rapidly", 1],
+            ["significantly", 1],
+            ["clearly", 1]
+          ],
+          "explain": "friendly, costly, likely là Tính từ (N + -ly hoặc đặc biệt); rapidly, significantly, clearly là Trạng từ (Adj + -ly)."
+        }
+      ],
+      "game": {
+        "title": "Bắt đuôi đoán loại",
+        "how": "Từ này thuộc từ loại nào? Coi chừng bẫy -ly!",
+        "bins": ["Danh từ", "Động từ", "Tính từ", "Trạng từ"],
+        "items": [
+          ["decision", 0],
+          ["awareness", 0],
+          ["scientist", 0],
+          ["importance", 0],
+          ["clarify", 1],
+          ["motivate", 1],
+          ["widen", 1],
+          ["prioritise", 1],
+          ["friendly", 2],
+          ["costly", 2],
+          ["elderly", 2],
+          ["helpful", 2],
+          ["rapidly", 3],
+          ["upward", 3],
+          ["effectively", 3],
+          ["significantly", 3]
+        ]
+      }
+    },
+    {
+      "id": "g42",
+      "title": "Biến đổi Từ loại thực chiến IELTS (Word Formation)",
+      "en": "IELTS Word Formation Mastery",
+      "level": "B2–C1",
+      "goal": "Biến đổi chính xác 4 chiều N ↔ V ↔ Adj ↔ Adv cho các họ từ học thuật trọng tâm trong IELTS.",
+      "memo": {
+        "em": "⚗️",
+        "title": "Một gốc từ — bốn vũ khí đọc & viết",
+        "text": "Từ một gốc học thuật (sustain, innovate, economy, vary, rely, develop, environment), hãy luyện xoay đủ 4 chiều N ↔ V ↔ Adj ↔ Adv. Luôn kiểm tra 3 bước: (1) Chốt từ loại theo ô câu, (2) Kiểm tra nghĩa khẳng/phủ định & số ít/nhiều, (3) Soát chính tả khi đổi gốc (y→i, -ally)."
+      },
+      "visual": {
+        "type": "bins",
+        "alt": "Biến đổi 4 chiều N, V, Adj, Adv cho các họ từ IELTS",
+        "bins": [
+          { "label": "N ↔ V", "em": "🔄", "items": ["sustainability ↔ sustain", "innovation ↔ innovate", "reliability ↔ rely"] },
+          { "label": "Adj ↔ Adv", "em": "🎯", "items": ["sustainable ↔ sustainably", "innovative ↔ innovatively", "economic ↔ economically"], "color": "#2f9e5b" }
+        ]
+      },
+      "theory": [
+        {
+          "h": "Họ từ xanh & đổi mới: sustain, develop, innovate",
+          "p": "sustain (V: duy trì) → sustainability (N) → sustainable (Adj) → sustainably (Adv). develop (V) → development (N) → developing (đang phát triển) / developed (đã phát triển). innovate (V) → innovation (N) → innovative (Adj) → innovatively (Adv).",
+          "f": "sustain → sustainability → sustainable → sustainably",
+          "v": {
+            "type": "bins",
+            "bins": [
+              { "label": "Họ từ sustain", "em": "🌱", "items": ["V: sustain", "N: sustainability", "Adj: sustainable", "Adv: sustainably"] },
+              { "label": "Họ từ innovate", "em": "💡", "items": ["V: innovate", "N: innovation", "Adj: innovative", "Adv: innovatively"], "color": "#8a4fd6" }
+            ]
+          }
+        },
+        {
+          "h": "Cặp bẫy IELTS: economic vs. economical",
+          "p": "economy (N: nền kinh tế), economise (V: tiết kiệm), economic (Adj: thuộc về kinh tế — economic growth/policy), economical (Adj: tiết kiệm chi phí/nhiên liệu — an economical car), economically (Adv: về mặt kinh tế / một cách tiết kiệm).",
+          "f": "economic (kinh tế)  ≠  economical (tiết kiệm)",
+          "v": {
+            "type": "tree",
+            "root": {
+              "q": "Nói về nền kinh tế / tăng trưởng tài chính?",
+              "yes": { "a": "economic", "c": "#2f6fd6" },
+              "no": {
+                "q": "Nói về sự tiết kiệm tiền / nhiên liệu?",
+                "yes": { "a": "economical", "c": "#2f9e5b" },
+                "no": { "a": "economy (N)", "c": "#8a4fd6" }
+              }
+            }
+          }
+        },
+        {
+          "h": "Biến đổi chính tả: vary, rely, environment",
+          "p": "vary (V) → variety (N: sự đa dạng) → various (Adj: nhiều, đa dạng) [đổi y → i]. rely (V) → reliable (Adj) → reliability (N) [đổi y → i]. environment (N) → environmental (Adj) → environmentally (Adv: giữ nguyên -al + -ly = -ally).",
+          "f": "vary → variety / various  ·  rely → reliable / reliability  ·  environment → environmentally"
+        },
+        {
+          "h": "Quy trình 3 bước thực chiến IELTS",
+          "p": "Bước 1: Đọc khung câu quanh chỗ trống để chốt từ loại (N/V/Adj/Adv). Bước 2: Kiểm tra nghĩa (khẳng định hay phủ định? developing hay developed? N số ít hay số nhiều?). Bước 3: Soát chính tả (-ally, y→i, gấp đôi/bỏ e). Trong Writing, đổi V → N giúp paraphrase đề thi gọn đẹp.",
+          "f": "1. Chốt Từ loại → 2. Nghĩa & Số → 3. Chính tả"
+        }
+      ],
+      "examples": [
+        {
+          "en": "[S:Long-term economic growth] [V:depends] [P:on] [O:environmental sustainability].",
+          "vi": "Tăng trưởng kinh tế dài hạn phụ thuộc vào tính bền vững môi trường."
+        },
+        {
+          "en": "[S:Electric cars] [V:are becoming] [M:more] [C:economical] [X:to operate].",
+          "vi": "Xe điện đang trở nên tiết kiệm chi phí hơn khi vận hành. (economical = tiết kiệm)"
+        },
+        {
+          "en": "[S:Companies] [V:must innovate] [M:continuously] [X:to offer] [O:various solutions].",
+          "vi": "Các công ty phải đổi mới liên tục để cung cấp nhiều giải pháp đa dạng."
+        },
+        {
+          "en": "[S:Developing countries] [V:need] [O:reliable infrastructure] [X:to grow] [M:sustainably].",
+          "vi": "Các nước đang phát triển cần hạ tầng đáng tin cậy để tăng trưởng bền vững."
+        }
+      ],
+      "mistakes": [
+        {
+          "wrong": "The country faces serious economical problems.",
+          "right": "The country faces serious economic problems.",
+          "why": "Vấn đề thuộc về kinh tế dùng \"economic\"; \"economical\" nghĩa là tiết kiệm, ít tốn kém."
+        },
+        {
+          "wrong": "We should buy environmental friendly products.",
+          "right": "We should buy environmentally friendly products.",
+          "why": "Bổ nghĩa cho tính từ \"friendly\" cần trạng từ \"environmentally\" (đủ 2 chữ l: -ally)."
+        },
+        {
+          "wrong": "The reliable of public transit affects commuters.",
+          "right": "The reliability of public transit affects commuters.",
+          "why": "Giữa \"The\" và \"of\" cần danh từ \"reliability\", không dùng tính từ \"reliable\"."
+        }
+      ],
+      "tip": "Khi viết mở bài Writing Task 2, hãy xoay từ loại để paraphrase đề bài: \"protect the environment\" → \"environmental protection\"; \"people rely heavily on cars\" → \"heavy reliance on private vehicles\". Đây là cách tăng điểm từ vựng (Lexical Resource) an toàn nhất.",
+      "quiz": [
+        {
+          "type": "mcq",
+          "q": "Chọn từ đúng: \"Governments must balance ___ growth with green policies.\"",
+          "options": ["economy", "economic", "economical", "economically"],
+          "a": 1,
+          "explain": "Cụm từ cố định nói về tăng trưởng kinh tế là \"economic growth\"."
+        },
+        {
+          "type": "mcq",
+          "q": "Chọn từ đúng: \"Travelling by bus is far more ___ than driving alone.\"",
+          "options": ["economy", "economic", "economical", "economise"],
+          "a": 2,
+          "explain": "\"economical\" mang nghĩa tiết kiệm tiền bạc / chi phí."
+        },
+        {
+          "type": "fill",
+          "q": "Long-term ___ requires clean energy investment. (sustain)",
+          "a": ["sustainability"],
+          "explain": "Sau tính từ \"Long-term\" và trước động từ \"requires\" cần danh từ \"sustainability\"."
+        },
+        {
+          "type": "fill",
+          "q": "We need ___ friendly ways to produce electricity. (environment)",
+          "a": ["environmentally"],
+          "explain": "Bổ nghĩa cho tính từ \"friendly\" cần trạng từ \"environmentally\" (-ally)."
+        },
+        {
+          "type": "fill",
+          "q": "Cities offer a wide ___ of cultural activities. (vary)",
+          "a": ["variety"],
+          "explain": "Cấu trúc \"a wide variety of + N\": sự đa dạng."
+        },
+        {
+          "type": "spot",
+          "s": "The reliable of rural internet connections remains low.",
+          "w": 1,
+          "fix": ["reliability", "rely", "reliably"],
+          "a": 0,
+          "explain": "Sau \"The\" và trước \"of\" cần danh từ \"reliability\"."
+        },
+        {
+          "type": "spot",
+          "s": "Young firms must innovative quickly to survive global competition.",
+          "w": 3,
+          "fix": ["innovate", "innovation", "innovatively"],
+          "a": 0,
+          "explain": "Sau động từ khuyết thiếu \"must\" cần động từ nguyên mẫu \"innovate\"."
+        },
+        {
+          "type": "order",
+          "words": ["sustainably", "industries", "must", "operate"],
+          "a": "industries must operate sustainably",
+          "explain": "S (industries) + must + V (operate) + Adv (sustainably)."
+        },
+        {
+          "type": "order",
+          "words": ["innovative", "creates", "research", "solutions"],
+          "a": "research creates innovative solutions",
+          "explain": "S (research) + V (creates) + Adj (innovative) + N (solutions)."
+        },
+        {
+          "type": "sort",
+          "q": "Xếp các dạng của họ từ \"develop\" và \"rely\" vào đúng vai trò:",
+          "bins": ["Danh từ (N)", "Tính từ (Adj)", "Động từ (V)"],
+          "items": [
+            ["development", 0],
+            ["reliability", 0],
+            ["developing", 1],
+            ["reliable", 1],
+            ["develop", 2],
+            ["rely", 2]
+          ],
+          "explain": "development / reliability là N; developing / reliable là Adj; develop / rely là V."
+        }
+      ],
+      "game": {
+        "title": "Xoay trục Từ loại",
+        "how": "Từ học thuật này thuộc từ loại nào? Chạm thật nhanh!",
+        "bins": ["Danh từ (N)", "Động từ (V)", "Tính từ (Adj)", "Trạng từ (Adv)"],
+        "items": [
+          ["sustainability", 0],
+          ["innovation", 0],
+          ["reliability", 0],
+          ["variety", 0],
+          ["sustain", 1],
+          ["innovate", 1],
+          ["economise", 1],
+          ["rely", 1],
+          ["sustainable", 2],
+          ["innovative", 2],
+          ["economic", 2],
+          ["various", 2],
+          ["sustainably", 3],
+          ["innovatively", 3],
+          ["economically", 3],
+          ["environmentally", 3]
+        ]
+      }
+    }
+  ]
+}

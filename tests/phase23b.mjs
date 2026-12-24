@@ -75,7 +75,7 @@ test('23B.5 Service Worker precache đủ 3 module PvP & vercel.json cho phép W
     ok(sw.includes(m), `sw.js thiếu ${m}`);
   }
   const vj = fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8');
-  ok(vj.includes('peerjs.com') && vj.includes('esm.sh'), 'vercel.json CSP phải cho phép signaling WebRTC');
+  ok(vj.includes('peerjs.com') && !vj.includes('esm.sh'), 'vercel.json CSP phải cho phép signaling WebRTC (peerjs.com) và không còn esm.sh');
 });
 
 console.log(`\nPhase 23B Tests: ${pass}/${results.length} PASS`);

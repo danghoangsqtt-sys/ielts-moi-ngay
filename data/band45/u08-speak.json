@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "unitId": "u08",
+  "title": "Unit 8 · Speaking Studio (Tourist attractions)",
+  "pronunciation": {
+    "focus": "Chunking 2 — Ngắt nghỉ theo cụm nghĩa tự nhiên (SB tr.83–84)",
+    "rulesVi": "Chunking là cách gom các từ có liên quan về ngữ pháp thành từng cụm ngắn (chunk) và ngắt hơi nhẹ ở ranh giới dấu `/`. Không dừng giữa cụm danh từ (`a very modern / industrial city` ✗ → `a very modern industrial city /` ✓) giúp câu nói trôi chảy và giám khảo dễ nắm ý ngay lập tức.",
+    "drills": [
+      {
+        "text": "It's a very modern industrial city / which is situated / on the river bank.",
+        "plain": "It's a very modern industrial city which is situated on the river bank.",
+        "tip": "Gom trọn cụm danh từ 'a very modern industrial city' thành 1 hơi, rồi mới ngắt nhẹ trước mệnh đề quan hệ 'which is situated'."
+      },
+      {
+        "text": "I'd like to talk about a holiday / that I remember very well / because the local culture was unforgettable.",
+        "plain": "I'd like to talk about a holiday that I remember very well because the local culture was unforgettable.",
+        "tip": "Ngắt trước 'that' và 'because' để phân tách 3 cụm ý rõ ràng thay vì đọc liền một mạch bị hụt hơi."
+      },
+      {
+        "text": "Usually I'm quite cautious / about trying new things, / but the coral reef looked so breathtaking / that I jumped straight in.",
+        "plain": "Usually I'm quite cautious about trying new things, but the coral reef looked so breathtaking that I jumped straight in.",
+        "tip": "Dừng nhẹ sau 'things,' và trước 'that' để nhấn mạnh cảm xúc hào hứng ở vế kết."
+      }
+    ]
+  },
+  "expressions7": [
+    {
+      "phrase": "What struck me most was ...",
+      "fn": "emotion",
+      "vi": "Điều khiến tôi ấn tượng sâu sắc nhất là ...",
+      "ex": "What struck me most was the breathtaking silence of the ancient stone courtyard at sunrise."
+    },
+    {
+      "phrase": "It's well off the beaten track.",
+      "fn": "idiom",
+      "vi": "Nơi đó ít khách du lịch biết tới, còn giữ nguyên nét hoang sơ.",
+      "ex": "I prefer exploring mountain villages that are well off the beaten track rather than overcrowded resorts."
+    },
+    {
+      "phrase": "I'd wholeheartedly recommend ... to anyone who ...",
+      "fn": "emotion",
+      "vi": "Tôi thật lòng giới thiệu ... cho bất kỳ ai thích ...",
+      "ex": "I'd wholeheartedly recommend visiting Hoi An to anyone who enjoys walking through lantern-lit heritage streets."
+    },
+    {
+      "phrase": "It can get a bit overwhelming during peak season.",
+      "fn": "hedging",
+      "vi": "Nơi đó có thể hơi ngột ngạt vào mùa cao điểm.",
+      "ex": "While the old town is charming, it can get a bit overwhelming during peak season because of mass tourism."
+    },
+    {
+      "phrase": "To be completely honest, I have mixed feelings about ...",
+      "fn": "nuance",
+      "vi": "Thật lòng mà nói, tôi có cảm xúc khá lẫn lộn về ...",
+      "ex": "To be completely honest, I have mixed feelings about huge cruise ships docking near tiny fishing islands."
+    }
+  ],
+  "part1": [
+    {
+      "id": "u08_p1_1",
+      "q": "Can you describe your town or village?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["impressive", "within reach", "local culture", "fashionable"],
+      "model5": "I live in Da Nang. It is a big coastal city with a long beach and modern bridges. There are many cafes.",
+      "model7": "I live in a lively coastal city in central Vietnam that blends modern convenience with rich local culture. What I love is that stunning sandy beaches and green mountains are both within easy reach, while the riverfront is dotted with impressive bridges and fashionable cafés.",
+      "emotionTip": "Ngắt cụm mượt sau 'Vietnam' và 'reach' theo kỹ thuật Chunking 2; giọng hào hứng nhẹ khi nhắc tới 'stunning sandy beaches'."
+    },
+    {
+      "id": "u08_p1_2",
+      "q": "How important is tourism in your town or village? Why?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["mass tourism", "resort", "overcrowded", "undesirable impacts"],
+      "model5": "Tourism is very important because many tourists come and spend money in hotels and restaurants.",
+      "model7": "It plays a huge role in our local economy because beach resorts and heritage tours create jobs for thousands of residents. At the same time, rapid mass tourism can make popular beaches feel a bit overcrowded in summer, so balancing income with environmental care is essential.",
+      "emotionTip": "Tạo tương phản nhẹ ở 'At the same time' để câu trả lời Part 1 có chiều sâu Band 7+."
+    },
+    {
+      "id": "u08_p1_3",
+      "q": "What places would you recommend people to visit in your local area?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["breathtaking", "monument", "sightseeing", "tour guide"],
+      "model5": "I would recommend the old town and the mountain park because they are very beautiful and historic.",
+      "model7": "I'd wholeheartedly recommend heading up to the limestone hills just outside the city, where visitors can enjoy breathtaking views over the coastline. If they prefer cultural sightseeing, joining a walking tour with a local tour guide around the historic monuments is truly memorable.",
+      "emotionTip": "Dùng đúng Opinion trước Fact ('breathtaking views', 'historic monuments') và ngắt hơi nhẹ trước 'where'."
+    },
+    {
+      "id": "u08_p1_4",
+      "q": "What festivals or special events take place in your local area?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["memorable", "local culture", "accompany", "stressful"],
+      "model5": "We have a lantern festival every year. Many families walk together and watch music shows.",
+      "model7": "Every autumn we hold a traditional lantern festival along the riverfront, which celebrates local culture with folk music and handmade boats. Even though the streets get busy, seeing families accompanied by grandparents and children carrying glowing lanterns creates a warm, memorable atmosphere far away from stressful routines.",
+      "emotionTip": "Nhấn nhẹ ở 'warm, memorable atmosphere' để truyền cảm giác lễ hội ấm áp."
+    }
+  ],
+  "part2": {
+    "id": "u08_p2_1",
+    "topic": "A holiday you particularly enjoyed",
+    "q": "Describe a holiday you particularly enjoyed.",
+    "bullets": [
+      "where you went",
+      "why you went there",
+      "what you did",
+      "and explain why you enjoyed the holiday so much."
+    ],
+    "prepSec": 60,
+    "minSec": 75,
+    "maxSec": 120,
+    "targetWords": ["abroad", "breathtaking", "sightseeing", "local culture", "tour guide", "memorable", "stressful", "within reach"],
+    "model7": "I'd like to talk about an unforgettable five-day trip I took two years ago to Luang Prabang, a peaceful heritage town in northern Laos. It was actually my first time travelling abroad independently, and I chose it because I needed a break from a stressful semester at university rather than an overcrowded package deal.\n\nInstead of staying in a large resort, I booked a small wooden guesthouse within easy reach of the Mekong River and the morning market. Each day started slowly: I spent the mornings sightseeing around gilded temples and quiet leafy lanes, where monks walked past at dawn. One afternoon, I joined a small group accompanied by an enthusiastic local tour guide who took us to a breathtaking turquoise waterfall hidden in the forest and introduced us to traditional weaving villages.\n\nWhat struck me most was how unhurried and welcoming the local culture felt. Unlike rushed sightseeing trips where you merely tick off monuments, here I had time to chat with café owners and taste freshly cooked river dishes. That balance of natural beauty and genuine warmth made the holiday deeply memorable and left me feeling completely refreshed."
+  },
+  "part3": [
+    {
+      "id": "u08_p3_1",
+      "q": "Why do many tourists prefer booking a package deal instead of travelling independently?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "cause",
+      "targetWords": ["package deal", "stressful", "delay", "resort"],
+      "model7": "For most people, the biggest appeal is convenience and predictability. When workers only get one or two weeks off a year, organising flights, hotel transfers, and sightseeing alone can feel genuinely stressful, especially if they encounter flight delays or language barriers abroad. A package deal bundles everything together so travellers can simply arrive at a comfortable resort and switch off. On the flip side, independent styles like backpacking appeal more to students who value flexibility over luxury.",
+      "structureTip": "Nêu lý do chính (tiện lợi & giảm áp lực) → Giải thích rào cản thực tế (chậm chuyến/ngôn ngữ) → Đối chiếu nhẹ với du lịch tự túc."
+    },
+    {
+      "id": "u08_p3_2",
+      "q": "How can mass tourism damage local culture and fragile environments?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "impact",
+      "targetWords": ["mass tourism", "undesirable impacts", "overcrowded", "global warming"],
+      "model7": "Unregulated mass tourism creates undesirable impacts on both heritage and nature. When millions of visitors pour into historic centres or dock on giant cruise ships, narrow streets become severely overcrowded, driving up rents and pushing local residents out. Environmentally, frequent long-haul aircraft accelerate global warming, while heavy foot traffic slowly wears down ancient monuments and coastal reefs. Worse still, local traditions sometimes turn into artificial shows staged merely for quick photos rather than genuine cultural pride.",
+      "structureTip": "Chia 2 mũi phân tích: tác động xã hội/đời sống cư dân & tác động môi trường/di sản → Chốt bằng hiện tượng thương mại hóa văn hóa."
+    },
+    {
+      "id": "u08_p3_3",
+      "q": "What can governments and tourists themselves do to reduce these negative effects?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "solution",
+      "targetWords": ["capable of", "evidence", "local culture", "monument"],
+      "model7": "It really requires shared responsibility. Authorities are capable of protecting fragile sites by capping daily visitor numbers, investing in cleaner public transport, and enforcing fines against littering near monuments. Equally, there is clear evidence that individual choices matter: tourists can travel during off-peak seasons, hire licensed local tour guides, and support small family eateries instead of multinational chains. When travellers treat destinations as someone's home rather than a theme park, tourism becomes sustainable for everyone.",
+      "structureTip": "Phân vai rõ: chính quyền (giới hạn khách, hạ tầng) + cá nhân du khách (mùa thấp điểm, chi tiêu tại chỗ) → Câu chốt giàu thông điệp."
+    }
+  ]
+}

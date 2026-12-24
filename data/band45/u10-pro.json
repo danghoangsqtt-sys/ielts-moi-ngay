@@ -1,0 +1,469 @@
+{
+  "schemaVersion": 1,
+  "unitId": "u10",
+  "title": "Unit 10 · Nâng cấp Band 7.0+ (Building design)",
+  "wbSpotlights": [
+    {
+      "id": "u10-wb1",
+      "title": "Sắc thái Modal Verbs & Quy tắc Dấu phẩy câu phức (SB tr.105, 107 · WB tr.64–65)",
+      "items": [
+        {
+          "phrase": "mustn't (Cấm tuyệt đối) vs. don't have to (Không cần thiết)",
+          "pos": "Modal Nuance",
+          "vi": "'mustn't' = bị cấm/không được phép; 'don't/doesn't have to' = không bắt buộc (sai bẫy này sẽ đổi ngược nghĩa câu)",
+          "ex": "Public housing doesn't have to look luxurious, yet builders mustn't compromise on deep foundations or fire exits."
+        },
+        {
+          "phrase": "should / might / may / could (Hedging khuyến nghị)",
+          "pos": "Academic Modals",
+          "vi": "dùng 'should' để đề xuất chính sách và 'might / may' để dự đoán rủi ro thận trọng thay vì khẳng định 100%",
+          "ex": "Councils should prioritise durable schools and hospitals, because poorly built tower blocks might deteriorate within decades."
+        },
+        {
+          "phrase": "Even though / Although / Whereas + Clause, + Clause.",
+          "pos": "Comma Rule 1 (No 'but'!)",
+          "vi": "bắt buộc đặt dấu phẩy sau mệnh đề trạng ngữ đầu câu và TUYỆT ĐỐI không viết thêm 'but' ở vế sau",
+          "ex": "Even though iconic skyscrapers elevate a city's global profile, citizens may benefit far more from modern clinics and spacious classrooms."
+        },
+        {
+          "phrase": "Clause 1, but Clause 2  |  However, Clause.",
+          "pos": "Comma Rule 2 & Non-defining",
+          "vi": "đặt dấu phẩy TRƯỚC 'but' khi nối 2 mệnh đề độc lập, và sau 'However,' / 'Therefore,' đầu câu",
+          "ex": "Steel frames cost more upfront, but they withstand strong winds; however, timber still works well in low-rise districts."
+        }
+      ]
+    },
+    {
+      "id": "u10-wb2",
+      "title": "Paraphrase Kiến trúc, Proofreading & Đề tài Landmark vs. Trường/Bệnh viện (SB tr.102, 105)",
+      "items": [
+        {
+          "phrase": "wood → timber · look → appearance · build → construct",
+          "pos": "Unit 10 Academic Upgrades",
+          "vi": "bộ từ thay thế chính thức của SB tr.102 giúp đẩy Lexical Resource từ Band 5.0 lên 7.0+",
+          "ex": "Engineers can construct resilient timber homes whose warm external appearance blends harmoniously with surrounding trees."
+        },
+        {
+          "phrase": "rich places → wealthy areas · nice/fun → attractive/enjoyable",
+          "pos": "Register & Precision Upgrades",
+          "vi": "thay thế từ đời thường (nice, fun, rich places, very important) bằng tính từ chính xác (attractive, enjoyable, wealthy areas, essential)",
+          "ex": "It is essential to create attractive, enjoyable parks in working-class neighbourhoods rather than only in wealthy areas."
+        },
+        {
+          "phrase": "accommodation [U] · governments · believe · their · country · than · too",
+          "pos": "Proofreading Checklist (WB tr.64)",
+          "vi": "8 lỗi chính tả hay mất điểm nhất: a-cc-o-mm-o-dation (không -s), govern-n-ments, bel-ie-ve, their, c-ou-ntry, comparative 'than', 'too' costly",
+          "ex": "Many governments believe their country needs affordable accommodation far more than extravagant landmarks."
+        },
+        {
+          "phrase": "impressive landmarks vs. essential public services (SB tr.105)",
+          "pos": "Task 2 Framing",
+          "vi": "khung lập luận cho đề thay thế SB tr.105: công trình biểu tượng (du lịch, bản sắc) ↔ trường học & bệnh viện (lợi ích thiết thực cho mọi công dân)",
+          "ex": "While landmark museums attract visitors, ordinary citizens benefit from well-funded schools and hospitals every single day."
+        }
+      ]
+    }
+  ],
+  "sentenceLab": [
+    {
+      "id": "sl1",
+      "theme": "Nhà ở nhanh giá rẻ vs. Công trình bền vững nhiều thế hệ",
+      "posSlots": [
+        { "pos": "N", "word": "accommodation / foundations", "vi": "chỗ ở / nền móng" },
+        { "pos": "V", "word": "construct / knock down", "vi": "xây dựng / phá dỡ" },
+        { "pos": "Adj", "word": "affordable / available", "vi": "giá phải chăng / sẵn có" },
+        { "pos": "Adv", "word": "urgently / prematurely", "vi": "khẩn cấp / sớm quá mức" },
+        { "pos": "Prep", "word": "for / within", "vi": "cho / trong vòng" },
+        { "pos": "Conj", "word": "even though / whereas", "vi": "mặc dù / trong khi" }
+      ],
+      "seedWords": ["accommodation", "affordable", "foundations", "building materials", "knock down"],
+      "colloc": "provide affordable accommodation without sacrificing",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu đơn dùng đúng 'accommodation' [U] (không -s) và 'affordable' để nói các thành phố đang cần chỗ ở giá hợp lý cho công dân.",
+          "formula": "Rapidly growing cities + need + affordable accommodation + for + citizens",
+          "mustInclude": ["accommodation", "affordable"],
+          "minWords": 10,
+          "model": "Rapidly growing cities urgently need affordable accommodation for ordinary citizens.",
+          "tips": "'accommodation' có 2 chữ c, 2 chữ m và luôn không đếm được (KHÔNG viết 'accommodations' hay 'an accommodation')."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Mệnh đề quan hệ",
+          "pattern": "even though|whereas|although|which",
+          "promptVi": "Dùng 'Even though' (có dấu phẩy, không có 'but') + modal 'might' để phản biện: mặc dù vật liệu rẻ giúp xây chung cư cao tầng nhanh chóng, chúng có thể phải bị phá dỡ chỉ sau vài thập kỷ.",
+          "formula": "Even though + quick tower blocks..., cheap building materials + might have to be knocked down...",
+          "mustInclude": ["tower block", "knock down"],
+          "minWords": 16,
+          "model": "Even though hastily built tower blocks provide quick shelter, poor building materials might force councils to knock them down within thirty years.",
+          "tips": "Kiểm tra dấu phẩy sau mệnh đề Even though và đảm bảo không có chữ 'but' thừa ở giữa câu."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["doesn't have to", "might", "ultimately"],
+          "promptVi": "Viết câu Band 7.5 dùng chính xác 'doesn't have to' vs. 'mustn't' để cân bằng chi phí và an toàn nền móng.",
+          "formula": "Public housing + doesn't have to..., yet planners + mustn't...",
+          "mustInclude": ["housing", "foundations"],
+          "minWords": 20,
+          "band5": "Public housing mustn't be expensive, but builders must make good foundations so it doesn't break.",
+          "band75": "Public housing certainly does not have to look extravagant to remain affordable, yet engineers must never cut corners on solid foundations that protect occupants for generations.",
+          "nuanceNote": "Sửa lỗi kinh điển 'mustn't be expensive' thành 'does not have to look extravagant' và nhấn mạnh trách nhiệm an toàn với 'must never cut corners'."
+        }
+      ]
+    },
+    {
+      "id": "sl2",
+      "theme": "Kiến trúc chống động đất, vật liệu & hòa hợp cảnh quan",
+      "posSlots": [
+        { "pos": "N", "word": "timber / steel", "vi": "gỗ xây dựng / thép" },
+        { "pos": "V", "word": "protect / decorate", "vi": "bảo vệ / trang trí" },
+        { "pos": "Adj", "word": "earthquake-resistant / flexible", "vi": "chống động đất / linh hoạt" },
+        { "pos": "Adv", "word": "harmoniously / safely", "vi": "hài hòa / an toàn" },
+        { "pos": "Prep", "word": "with / during", "vi": "với / trong lúc" },
+        { "pos": "Conj", "word": "while / so that", "vi": "trong khi / để mà" }
+      ],
+      "seedWords": ["earthquake-resistant", "timber", "steel", "flexible", "external surroundings"],
+      "colloc": "blend harmoniously with external surroundings",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu đơn tả khung gỗ hoặc dầm thép linh hoạt giúp công trình chống động đất bảo vệ người bên trong.",
+          "formula": "Flexible + steel/timber + frames + help + earthquake-resistant buildings + protect + occupants",
+          "mustInclude": ["earthquake-resistant", "occupant"],
+          "minWords": 11,
+          "model": "Flexible steel and timber frames allow earthquake-resistant buildings to protect occupants during tremors.",
+          "tips": "'earthquake-resistant' có dấu gạch ngang khi đứng trước danh từ; dùng 'timber' thay cho 'wood'."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Mệnh đề quan hệ",
+          "pattern": "while|whereas|which|that",
+          "promptVi": "Dùng 'while' để đối chiếu hai khía cạnh của ngôi nhà truyền thống mái lá: dù trông cũ kỹ với một số người, thiết kế mở giúp không khí lưu thông và hòa hợp với cảnh quan bên ngoài.",
+          "formula": "While + traditional thatched houses + may appear old-fashioned..., they blend with external surroundings...",
+          "mustInclude": ["thatched", "external surroundings"],
+          "minWords": 16,
+          "model": "While traditional thatched homes may seem old-fashioned to modern eyes, their open layout cools the interior and blends naturally with external surroundings.",
+          "tips": "Luôn dùng 'surroundings' ở dạng số nhiều có -s; đặt dấu phẩy sau mệnh đề 'While...' đầu câu."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["can", "often", "far more"],
+          "promptVi": "Viết câu Band 7.5 dùng từ nâng cấp 'appearance', 'attractive', 'enjoyable' thay cho 'look/nice/fun', mô tả cảm giác của cư dân trong khu phố thiết kế tinh tế.",
+          "formula": "Thoughtful architecture that balances..., can transform + appearance + into an attractive, enjoyable...",
+          "mustInclude": ["appearance", "attractive"],
+          "minWords": 20,
+          "band5": "Good architecture makes the look of the city nice and creates fun places for people.",
+          "band75": "Thoughtful architecture that pairs durable steel and timber with open courtyards can elevate a district's external appearance while creating an attractive, enjoyable haven for everyday occupants.",
+          "nuanceNote": "Thay trọn bộ Band 5 ('look/nice/fun/people') bằng 'external appearance / attractive, enjoyable haven / everyday occupants' chuẩn Band 7.5."
+        }
+      ]
+    },
+    {
+      "id": "sl3",
+      "theme": "Công trình biểu tượng (Landmarks) vs. Trường học & Bệnh viện (SB tr.105)",
+      "posSlots": [
+        { "pos": "N", "word": "landmark / citizen", "vi": "công trình biểu tượng / công dân" },
+        { "pos": "V", "word": "stand out / benefit from", "vi": "nổi bật / hưởng lợi từ" },
+        { "pos": "Adj", "word": "impressive / essential", "vi": "ấn tượng / thiết yếu" },
+        { "pos": "Adv", "word": "far more / directly", "vi": "hơn hẳn / trực tiếp" },
+        { "pos": "Prep", "word": "from / in", "vi": "từ / tại" },
+        { "pos": "Conj", "word": "whereas / although", "vi": "trong khi / mặc dù" }
+      ],
+      "seedWords": ["landmark", "stand out", "wealthy areas", "citizen", "benefit from"],
+      "colloc": "benefit directly from public investment in",
+      "levels": [
+        {
+          "lv": 1,
+          "label": "Tầng 1 · Câu đơn chuẩn POS & Collocation",
+          "promptVi": "Viết câu đơn nêu rõ người dân bình thường hưởng lợi trực tiếp từ trường học và bệnh viện an toàn hơn là các công trình xa hoa.",
+          "formula": "Ordinary citizens + benefit directly from + N",
+          "mustInclude": ["citizen", "benefit from"],
+          "minWords": 10,
+          "model": "Ordinary citizens benefit directly from modern schools and well-equipped hospitals.",
+          "tips": "'benefit' đi với giới từ 'FROM' (không dùng 'benefit of' khi ở dạng động từ)."
+        },
+        {
+          "lv": 2,
+          "label": "Tầng 2 · Câu phức tương phản / Mệnh đề quan hệ",
+          "pattern": "whereas|although|which|while",
+          "promptVi": "Dùng 'whereas' để so sánh: các tòa nhà biểu tượng giúp khu vực giàu có nổi bật thu hút du khách, trong khi trường học và phòng khám cải thiện đời sống mọi công dân.",
+          "formula": "Iconic landmarks + help wealthy areas stand out..., whereas + schools and hospitals...",
+          "mustInclude": ["landmark", "stand out"],
+          "minWords": 17,
+          "model": "Iconic landmarks help wealthy areas stand out on the global map, whereas reliable hospitals and schools raise living standards for every citizen.",
+          "tips": "Dùng 'wealthy areas' thay cho 'rich places' đúng bảng paraphrase SB tr.102."
+        },
+        {
+          "lv": 3,
+          "label": "Tầng 3 · Câu Band 7.0+ sắc thái, hedging & cảm xúc",
+          "register": "academic",
+          "hedging": ["arguably", "should", "may"],
+          "promptVi": "Viết câu Band 7.5 dùng modal 'should' và 'may' cho đề SB tr.105: chính phủ nên ưu tiên bệnh viện và trường học trước, dù một số công trình kiến trúc nổi bật vẫn mang lại niềm tự hào và doanh thu du lịch.",
+          "formula": "Although iconic architecture + may foster..., governments + should prioritise...",
+          "mustInclude": ["architecture", "citizen"],
+          "minWords": 20,
+          "band5": "Even though big impressive buildings make people proud, governments must spend money on schools and hospitals.",
+          "band75": "Although bold public architecture may foster civic pride and tourism revenue, governments should prioritise essential schools and clinics first so that every citizen enjoys dignity and security.",
+          "nuanceNote": "Thay 'must' quá cứng bằng khuyến nghị cân bằng 'should prioritise', kết hợp hedging 'may foster' và giá trị nhân văn 'dignity and security'."
+        }
+      ]
+    }
+  ],
+  "freeWriting": {
+    "title": "Viết tự do · Công trình biểu tượng vs. Trường học & Bệnh viện (SB tr.105)",
+    "prompt": "Write a cohesive paragraph (90–140 words) arguing whether cities should spend public money on impressive landmark buildings or prioritise essential services like schools and hospitals. Use at least 5 Unit 10 words, accurate modal verbs, and correct comma rules.",
+    "minWords": 90,
+    "vocabGoal": { "min": 5, "max": 8 },
+    "recommendedWords": ["landmark", "architecture", "citizen", "benefit from", "wealthy areas", "affordable", "attractive", "appearance"],
+    "peelGuide": {
+      "claim": "Point: Khẳng định dịch vụ thiết yếu (trường học, bệnh viện) phải được ưu tiên trước khi xây công trình biểu tượng đắt đỏ.",
+      "reason": "Explain: Giải thích vì sao công trình phô trương chủ yếu phục vụ du lịch hoặc khu giàu có, trong khi y tế và giáo dục tác động trực tiếp đến sức khỏe và tương lai mọi công dân.",
+      "evidence": "Example: Đưa ví dụ thực tế — ngân sách xây một tháp biểu tượng đủ để nâng cấp hàng chục trường học chống động đất hoặc phòng khám địa phương.",
+      "impact": "Link/Nuance: Nhượng bộ nhẹ bằng 'Although/doesn't have to' — trường học và bệnh viện vẫn có thể có kiến trúc đẹp mắt, thân thiện mà không cần xa hoa."
+    },
+    "modelB7": "Although an iconic landmark can transform a city's visual appearance and attract global tourists, governments should prioritise funding schools and hospitals before spending billions on prestigious monuments. Impressive architecture often clusters in wealthy areas, whereas ordinary citizens benefit far more directly from accessible classrooms and well-equipped medical wards. For example, the public budget required for a single luxury concert hall could construct dozens of earthquake-resistant schools or expand local clinics in underserved districts. Of course, essential public buildings do not have to look bleak or old-fashioned. With thoughtful planning, architects can use durable timber and natural light to create attractive, enjoyable community spaces that serve both practical needs and civic pride.",
+    "band5Vs7": [
+      {
+        "b5": "Big famous buildings look nice for tourists, but people need hospitals and schools more.",
+        "b7": "Although an iconic landmark can transform a city's visual appearance and attract global tourists, governments should prioritise funding schools and hospitals.",
+        "why": "Nâng 'big famous buildings' -> 'iconic landmark', 'look' -> 'visual appearance' và thêm modal khuyến nghị 'should prioritise'."
+      },
+      {
+        "b5": "Rich places get nice museums, while poor people want good schools for their kids.",
+        "b7": "Impressive architecture often clusters in wealthy areas, whereas ordinary citizens benefit far more directly from accessible classrooms.",
+        "why": "Áp dụng chuẩn cặp paraphrase Unit 10 ('wealthy areas', 'ordinary citizens', 'benefit from') với 'whereas' có dấu phẩy chuẩn."
+      },
+      {
+        "b5": "Schools mustn't be ugly; architects can make them nice with wood.",
+        "b7": "Essential public buildings do not have to look bleak or old-fashioned; architects can use durable timber to create attractive, enjoyable community spaces.",
+        "why": "Sửa bẫy 'mustn't' -> 'do not have to' và nâng cấp 'wood/nice' -> 'timber/attractive, enjoyable'."
+      }
+    ]
+  },
+  "primaryUpgrade": {
+    "task": "task2",
+    "title": "Nâng cấp Bài mẫu Task 2 Unit 10 lên chuẩn Band 7.5",
+    "band7Model": {
+      "wordCount": 251,
+      "paragraphs": [
+        {
+          "role": "Introduction (Paraphrase 2 quan điểm + Thesis rõ ràng)",
+          "text": "Rapid urban growth has sparked debate over whether cities should design buildings to endure for generations or construct quick, low-cost accommodation to meet immediate demand. While rapid construction relieves acute housing shortages for growing populations, I believe prioritising structural durability and long-term safety yields far greater social and economic value overall.",
+          "highlights": [
+            {
+              "phrase": "construct quick, low-cost accommodation",
+              "note": "LR Unit 10: Dùng chuẩn 'construct' + 'accommodation [U]' không thêm -s."
+            },
+            {
+              "phrase": "yields far greater social and economic value overall",
+              "note": "TR & LR 7.5: Khẳng định lập trường dứt khoát và học thuật ngay câu cuối Mở bài."
+            }
+          ]
+        },
+        {
+          "role": "Body 1 (Quan điểm 1: Xây nhanh & chi phí thấp)",
+          "text": "Admittedly, advocates of fast, economical construction address a pressing social reality in expanding cities. When migrants and university students pour into major urban centres every year, governments must ensure affordable housing is readily available so that lower-income citizens are not priced out of the market or forced into overcrowded slums. Through modern modular techniques, simple tower blocks do not have to be luxurious to offer clean, warm, and dignified shelter during an urgent housing crisis, buying planners valuable time to expand city infrastructure.",
+          "highlights": [
+            {
+              "phrase": "do not have to be luxurious",
+              "note": "GRA Unit 10: Phân biệt chuẩn 'do not have to' (không cần thiết) với 'mustn't'."
+            },
+            {
+              "phrase": "readily available",
+              "note": "LR Unit 10: Collocation chuẩn của tính từ 'available'."
+            }
+          ]
+        },
+        {
+          "role": "Body 2 (Quan điểm 2: Xây bền vững + Bảo vệ lập trường)",
+          "text": "Nevertheless, sacrificing longevity for speed often proves counterproductive over time. Even though durable building materials such as structural steel, stone, and treated timber require higher initial spending, they save a country substantial money on repeated maintenance and prevent buildings from being knocked down prematurely, thereby cutting construction waste. Equally vital, deep foundations and earthquake-resistant engineering protect occupants during natural disasters, while flexible, attractive architecture blends naturally with external surroundings and fosters enjoyable neighbourhoods that age gracefully over decades.",
+          "highlights": [
+            {
+              "phrase": "durable building materials such as structural steel, stone, and treated timber require higher initial spending",
+              "note": "GRA 7.5: Câu phức dấu phẩy chuẩn, không dính lỗi 'Even though ... but'."
+            },
+            {
+              "phrase": "earthquake-resistant engineering protect occupants",
+              "note": "LR Unit 10: Cụm từ chuyên sâu chính xác của bài."
+            },
+            {
+              "phrase": "fosters enjoyable neighbourhoods that age gracefully",
+              "note": "LR 7.5: Nâng 'make fun places' -> 'fosters enjoyable neighbourhoods' đầy tự nhiên."
+            }
+          ]
+        },
+        {
+          "role": "Conclusion (Tổng kết cân bằng & khuyến nghị)",
+          "text": "In conclusion, although fast-build housing can alleviate short-term pressure on urban rents, flimsy structures may soon become hazardous and wasteful. Authorities should therefore invest in lasting, adaptable buildings that safeguard both present citizens and future generations across every neighbourhood.",
+          "highlights": [
+            {
+              "phrase": "flimsy structures may soon become hazardous and wasteful",
+              "note": "GRA & LR 7.5: Dùng modal hedging 'may' + tính từ sắc nét đối chiếu với 'lasting, adaptable'."
+            }
+          ]
+        }
+      ]
+    },
+    "upgrades": [
+      {
+        "b5": "Some people want to build cheap accommodations fast, and others want buildings to last long.",
+        "b7": "Cities debate whether to design buildings to endure for generations or construct quick, low-cost accommodation to meet immediate demand.",
+        "criterion": "LR"
+      },
+      {
+        "b5": "Although durable materials cost more money, but they don't need to be knocked down soon.",
+        "b7": "Even though durable building materials require higher initial spending, they prevent buildings from being knocked down prematurely.",
+        "criterion": "GRA"
+      },
+      {
+        "b5": "Cheap houses are good now. They might break later. Also, good houses protect people from earthquakes.",
+        "b7": "Equally vital, deep foundations and earthquake-resistant engineering protect occupants during natural disasters, while flexible, attractive architecture fosters enjoyable neighbourhoods.",
+        "criterion": "CC"
+      },
+      {
+        "b5": "I think both ideas have good points and cities should build houses.",
+        "b7": "While rapid construction relieves acute housing shortages, I believe prioritising structural durability and safety yields far greater long-term value.",
+        "criterion": "TR"
+      }
+    ]
+  },
+  "writingCompanion": {
+    "task": "task1",
+    "subType": "table",
+    "title": "Writing Task 1 (Song hành Unit 10) · Bảng so sánh 4 Vật liệu Xây dựng (Tuổi thọ, Chi phí, Carbon & Chống động đất)",
+    "minWords": 150,
+    "timeMins": 20,
+    "prompt": "The table below compares four common building materials in terms of typical lifespan, construction cost per square metre, carbon footprint, and earthquake resistance. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+    "visual": {
+      "chart": null,
+      "table": {
+        "headers": [
+          "Building Material",
+          "Typical Lifespan (years)",
+          "Cost per m² (USD)",
+          "Carbon Footprint (kg CO₂e / m²)",
+          "Earthquake Resistance"
+        ],
+        "rows": [
+          ["Timber", "55", "$920", "45", "High (flexible)"],
+          ["Steel", "95", "$1,450", "320", "Very high"],
+          ["Reinforced Concrete", "80", "$1,100", "290", "Moderate"],
+          ["Recycled Brick", "70", "$860", "95", "Low"]
+        ]
+      }
+    },
+    "analysis": [
+      {
+        "label": "1. Xác định đánh đổi cốt lõi (Trade-off Overview · TA 7.0+)",
+        "detail": "Bảng tĩnh (không có mốc năm → dùng Hiện tại đơn!). Xu hướng nổi bật nhất là sự đánh đổi: Thép (Steel) đứng đầu về tuổi thọ (95 năm) và chống động đất (Very high) nhưng đắt nhất ($1,450/m²) và phát thải carbon cao nhất (320 kg); ngược lại Gỗ (Timber) và Gạch tái chế (Recycled Brick) rẻ hơn và thân thiện môi trường hơn nhiều."
+      },
+      {
+        "label": "2. Phân chia 2 đoạn thân bài thông minh",
+        "detail": "Body 1: So sánh Tuổi thọ & Khả năng chống động đất (Steel và Reinforced Concrete dẫn đầu độ bền thời gian, còn Timber nổi bật nhờ độ linh hoạt chống địa chấn dù tuổi thọ ngắn nhất 55 năm). Body 2: So sánh Chi phí & Dấu chân carbon (đối chiếu cặp Steel/Concrete đắt & phát thải cao gấp 6–7 lần Timber)."
+      },
+      {
+        "label": "3. Từ vựng kỹ thuật chuẩn Unit 10",
+        "detail": "Tái sử dụng tự nhiên: timber, steel, building materials, earthquake-resistant / earthquake resistance, flexible, durable, cost-effective, upfront cost, carbon emissions."
+      }
+    ],
+    "outlineExercises": [
+      {
+        "id": "u10-w1-1",
+        "type": "mcq",
+        "q": "Thì động từ và câu Overview nào CHUẨN nhất cho bảng so sánh đặc tính 4 vật liệu xây dựng không có năm?",
+        "opts": [
+          "Overall, steel offers the greatest durability and seismic resilience at the highest cost and carbon footprint, whereas timber and recycled brick are substantially cheaper and greener.",
+          "Overall, steel increased to 95 years and timber decreased to $920 in the table.",
+          "Overall, recycled brick was the best material because it cost $860 per square metre.",
+          "Overall, there were four building materials with four columns in the chart."
+        ],
+        "a": 0,
+        "explanation": "Bảng tĩnh mô tả thuộc tính cố định phải dùng thì Hiện tại đơn; Overview gom gọn sự đánh đổi giữa độ bền/chi phí/carbon."
+      },
+      {
+        "id": "u10-w1-2",
+        "type": "mcq",
+        "q": "Cách so sánh mức phát thải carbon giữa Steel (320 kg), Reinforced Concrete (290 kg) và Timber (45 kg) nào chính xác nhất?",
+        "opts": [
+          "Steel produces the largest carbon footprint at 320 kg CO₂e per m², narrowly exceeding reinforced concrete (290 kg) and emitting over seven times as much as timber (45 kg).",
+          "Steel is 320 kg, Concrete is 290 kg, Brick is 95 kg, Timber is 45 kg.",
+          "Timber is seven times bigger than steel in carbon emissions.",
+          "Reinforced concrete had 290 kg carbon footprint in 2024."
+        ],
+        "a": 0,
+        "explanation": "320 / 45 ≈ 7.11 ('over seven times as much as'); 'narrowly exceeding' mô tả khéo khoảng cách gần giữa 320 và 290."
+      },
+      {
+        "id": "u10-w1-3",
+        "type": "mcq",
+        "q": "Câu nào đối chiếu hợp lý nghịch lý giữa Tuổi thọ và Khả năng chống động đất của Timber vs. Recycled Brick?",
+        "opts": [
+          "Although timber has the shortest lifespan at 55 years, its flexible structure provides high earthquake resistance, whereas recycled brick lasts 70 years yet performs poorly in seismic events.",
+          "Timber has 55 years and high earthquake resistance, so recycled brick is 70 years and low.",
+          "Because timber is flexible, it lasts longer than reinforced concrete and steel.",
+          "Recycled brick has low earthquake resistance, therefore it is the most expensive material."
+        ],
+        "a": 0,
+        "explanation": "Đặt đúng dấu phẩy sau mệnh đề Although + dùng 'whereas' làm nổi bật sự đối lập giữa tuổi thọ và độ an toàn địa chấn."
+      }
+    ],
+    "modelAnswer": {
+      "wordCount": 199,
+      "paragraphs": [
+        {
+          "role": "Introduction (Paraphrase bảng so sánh)",
+          "text": "The table compares four widely used building materials—timber, steel, reinforced concrete, and recycled brick—across typical durability, construction cost per square metre, carbon emissions, and seismic performance.",
+          "highlights": [
+            {
+              "phrase": "typical durability, construction cost per square metre, carbon emissions, and seismic performance",
+              "note": "LR 7.5: Paraphrase trọn vẹn cả 4 tiêu chí đầu bảng một cách học thuật."
+            }
+          ]
+        },
+        {
+          "role": "Overview (Đánh đổi giữa độ bền & chi phí/môi trường)",
+          "text": "Overall, steel delivers the longest lifespan and strongest earthquake resistance, yet it is also the most expensive and carbon-intensive option. Conversely, timber and recycled brick are considerably more affordable and environmentally friendly, though they offer shorter service lives.",
+          "highlights": [
+            {
+              "phrase": "carbon-intensive option",
+              "note": "LR 7.5: Tính từ ghép súc tích mô tả mức phát thải cao."
+            }
+          ]
+        },
+        {
+          "role": "Body 1 (Tuổi thọ & Khả năng chống động đất)",
+          "text": "In terms of structural endurance, steel lasts longest at 95 years and achieves very high earthquake resistance, followed by reinforced concrete at 80 years with moderate seismic protection. By contrast, although timber records the shortest lifespan at 55 years, its flexible nature ensures high earthquake resistance. Recycled brick outlasts timber by 15 years at 70 years, yet ranks lowest for seismic safety.",
+          "highlights": [
+            {
+              "phrase": "its flexible nature ensures high earthquake resistance",
+              "note": "TA & LR Unit 10: Giải thích trực tiếp thông số 'High (flexible)' từ bảng."
+            }
+          ]
+        },
+        {
+          "role": "Body 2 (Chi phí xây dựng & Dấu chân carbon)",
+          "text": "Looking at financial and environmental costs, recycled brick is the cheapest material at $860 per square metre, closely followed by timber at $920. Concrete and steel are markedly pricier at $1,100 and $1,450 respectively. A similar gap appears in emissions: steel generates 320 kg CO₂e per square metre and concrete 290 kg, whereas recycled brick emits 95 kg and timber produces the lowest figure at just 45 kg—less than one-seventh of steel's total.",
+          "highlights": [
+            {
+              "phrase": "less than one-seventh of steel's total",
+              "note": "TA & GRA 7.5: Quy đổi tỷ lệ 45 vs. 320 thành phân số giúp bài viết sắc nét."
+            }
+          ]
+        }
+      ]
+    },
+    "checklist": [
+      "Dùng đúng thì Hiện tại đơn xuyên suốt bảng tĩnh không có năm tháng?",
+      "Overview đã nêu rõ sự đánh đổi giữa Steel (bền/chống động đất tốt nhất nhưng đắt & nhiều carbon) với Timber/Brick?",
+      "Có sử dụng so sánh bội số/phân số ('less than one-seventh') và liên từ đối chiếu (whereas, by contrast, although)?",
+      "Giữ đúng đơn vị (years, USD per square metre, kg CO₂e / m²)?"
+    ]
+  }
+}

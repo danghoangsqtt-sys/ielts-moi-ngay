@@ -45,7 +45,7 @@ export default async function handler(req, res) {
     return res.status(403).json({ ok: false, error: 'forbidden_origin', entries: [] });
   }
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method_not_allowed', entries: [] });
-  res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800');
+  res.setHeader('Cache-Control', 'no-store');
 
   const rawQ = String(req.query?.q || '').trim().slice(0, 120);
   const dir = String(req.query?.dir || 'auto');
@@ -150,8 +150,14 @@ export default async function handler(req, res) {
       }
     }
 
+    if (entries.length > 0) {
+      res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800');
+    } else {
+      res.setHeader('Cache-Control', 'no-store');
+    }
     return res.status(200).json({ ok: true, query: rawQ, enQuery, entries });
   } catch (e) {
+    res.setHeader('Cache-Control', 'no-store');
     return res.status(200).json({ ok: false, query: rawQ, entries: [], error: String(e?.message || 'err') });
   }
 }

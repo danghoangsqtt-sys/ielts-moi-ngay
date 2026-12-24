@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "unitId": "u02",
+  "title": "Unit 2 · Speaking Studio (People's lives)",
+  "pronunciation": {
+    "focus": "Phát âm đuôi -ed của động từ quá khứ (/t/, /d/, /ɪd/) (SB tr.21)",
+    "rulesVi": "Đuôi -ed có 3 cách đọc theo âm cuối của động từ gốc: (1) /ɪd/ sau âm /t/ hoặc /d/ (wanted, ended, needed); (2) /t/ sau âm vô thanh /p, k, f, s, ʃ, tʃ/ (asked, hoped, watched, liked); (3) /d/ sau nguyên âm và âm hữu thanh còn lại (played, enjoyed, remembered, improved).",
+    "drills": [
+      {
+        "text": "When I was young, I PLAYED (/d/) outside, WATCHED (/t/) cartoons, and VISITED (/ɪd/) my grandparents.",
+        "plain": "When I was young, I played outside, watched cartoons, and visited my grandparents.",
+        "tip": "Tách rõ 3 âm cuối: played (/d/ rung cổ họng), watched (/t/ bật hơi nhẹ), visited (/ɪd/ thêm 1 âm tiết)."
+      },
+      {
+        "text": "We ASKED (/t/) our parents for help, but we ENDED (/ɪd/) up learning and REMEMBERED (/d/) every lesson.",
+        "plain": "We asked our parents for help, but we ended up learning and remembered every lesson.",
+        "tip": "Đừng đọc 'asked' thành 2 âm tiết (*as-kịd* ✗) — âm /k/ vô thanh nên đọc gọn /ɑːskt/."
+      },
+      {
+        "text": "My teacher EXPLAINED (/d/) clearly, ENCOURAGED (/d/) questions, and WANTED (/ɪd/) us to feel CONFIDENT.",
+        "plain": "My teacher explained clearly, encouraged questions, and wanted us to feel confident.",
+        "tip": "Nhớ 'wanted' và 'started' đọc rõ /ɪd/, còn 'explained' và 'encouraged' kết thúc gọn bằng /d/."
+      }
+    ]
+  },
+  "expressions7": [
+    {
+      "phrase": "Looking back on my childhood, ...",
+      "fn": "emotion",
+      "vi": "Nhìn lại quãng thời gian tuổi thơ của mình, ...",
+      "ex": "Looking back on my childhood, weekend trips with my cousins were the absolute highlight."
+    },
+    {
+      "phrase": "It fostered a real sense of belonging.",
+      "fn": "idiom",
+      "vi": "Điều đó nuôi dưỡng cảm giác gắn kết thực sự.",
+      "ex": "Sharing meals with three generations under one roof fostered a real sense of belonging."
+    },
+    {
+      "phrase": "I'm deeply grateful that ...",
+      "fn": "emotion",
+      "vi": "Tôi vô cùng biết ơn vì ...",
+      "ex": "I'm deeply grateful that my grandfather taught me how to fix things patiently."
+    },
+    {
+      "phrase": "To be honest, it wasn't always plain sailing.",
+      "fn": "nuance",
+      "vi": "Thành thật mà nói, mọi thứ không phải lúc nào cũng êm đẹp.",
+      "ex": "To be honest, growing up in a big family wasn't always plain sailing because space was tight."
+    },
+    {
+      "phrase": "I think, perhaps, what stood out most was ...",
+      "fn": "hedging",
+      "vi": "Tôi nghĩ, có lẽ điều nổi bật nhất là ... (lấy cảm hứng SB tr.20)",
+      "ex": "I think, perhaps, what stood out most was how carefree our summer afternoons felt."
+    },
+    {
+      "phrase": "If I recall correctly, ...",
+      "fn": "hedging",
+      "vi": "Nếu tôi nhớ không nhầm thì ...",
+      "ex": "If I recall correctly, I rode my first bicycle down the lane when I was seven."
+    }
+  ],
+  "part1": [
+    {
+      "id": "u02_p1_1",
+      "q": "Do you come from a large family or a small family?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["generation", "bond", "sense of belonging", "resource"],
+      "model5": "I come from a small family. There are four people: my parents, my sister and me. We live happily together.",
+      "model7": "I actually grew up in a relatively small nuclear family with just my parents and younger brother, though our grandparents lived right next door. Having three generations so close gave us a warm sense of belonging without feeling crowded for space or resources.",
+      "emotionTip": "Mở rộng thêm chi tiết hàng xóm/ông bà sống gần để giữ mạch nói tự nhiên 25–35 giây thay vì dừng ở 'four people'."
+    },
+    {
+      "id": "u02_p1_2",
+      "q": "As a child, who did you spend more time with: your family or your friends?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["spent", "quality time", "carefree", "pastime"],
+      "model5": "When I was a child, I spent more time with my family. At weekends we ate together and watched TV.",
+      "model7": "On weekdays I mostly spent quality time with my family, especially around the dinner table, whereas weekends belonged to my neighbourhood friends. Looking back, those carefree afternoons playing street games were my favourite childhood pastime.",
+      "emotionTip": "Chia rõ mốc 'weekdays vs. weekends' giúp câu trả lời có cấu trúc và tự nhiên hơn hẳn."
+    },
+    {
+      "id": "u02_p1_3",
+      "q": "When you were a child, how did you spend your weekends?",
+      "minSec": 20,
+      "maxSec": 45,
+      "targetWords": ["rode", "explore", "neighborhood", "physical"],
+      "model5": "At weekends, I usually played football with my friends and rode my bike around my house.",
+      "model7": "If I recall correctly, Saturday mornings were for riding my bicycle around the neighbourhood to explore quiet lanes with friends. On Sundays, my parents usually took us to a local park so we could stay physically active away from school pressure.",
+      "emotionTip": "Dùng đúng V2 bất quy tắc ('rode', 'took') và nhấn nhẹ vào 'carefree / explore' để gợi không khí hoài niệm."
+    },
+    {
+      "id": "u02_p1_4",
+      "q": "When you were at school, who did you think was your best teacher? Why?",
+      "minSec": 25,
+      "maxSec": 45,
+      "targetWords": ["likeable", "encourage", "resilient", "gave"],
+      "model5": "My best teacher was Ms Lan, my English teacher. She was very kind and gave us interesting homework.",
+      "model7": "Undoubtedly, my secondary school literature teacher stood out most. She was remarkably warm and likeable, and instead of criticising mistakes, she gave thoughtful feedback that encouraged shy students like me to become far more confident and resilient.",
+      "emotionTip": "Nhấn giọng vào 'warm and likeable' và nêu rõ kết quả ('encouraged shy students...') đúng theo Exam advice SB tr.20."
+    }
+  ],
+  "part2": {
+    "id": "u02_p2_1",
+    "topic": "A family member or mentor from your childhood who taught you an important skill",
+    "q": "Describe a person from your childhood who taught you something important.",
+    "bullets": [
+      "who this person was",
+      "what skill or lesson they taught you",
+      "how they helped you learn it",
+      "and explain why you have never forgotten this experience."
+    ],
+    "prepSec": 60,
+    "minSec": 75,
+    "maxSec": 120,
+    "targetWords": ["spent", "gave", "rode", "know how to", "be able to", "resilient", "likeable", "bond"],
+    "model7": "Looking back on my childhood, the person who left the deepest impression on me was undoubtedly my grandfather, a retired carpenter who lived just down the street. He was a quiet, endlessly likeable man with patient eyes and calloused hands.\n\nWhen I was about eight years old, I didn't know how to ride a two-wheeled bicycle, and after falling twice on the gravel road, I wanted to give up completely. My parents were busy at work, so my grandfather spent an entire rainy Sunday afternoon teaching me in an empty schoolyard nearby.\n\nWhat made his approach unforgettable was how calmly he encouraged me. Rather than shouting instructions, he ran steadily behind the saddle, held the seat just long enough for me to find my balance, and gave gentle advice whenever I wobbled. Within two hours, I was finally able to pedal across the yard on my own without looking back.\n\nI have never forgotten that afternoon because he taught me far more than balance. That simple childhood lesson built a lasting emotional bond between us and reminded me to stay resilient whenever a new skill feels intimidating at first."
+  },
+  "part3": [
+    {
+      "id": "u02_p3_1",
+      "q": "How has family life changed in your country over the past few decades?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "comparison",
+      "targetWords": ["generation", "extended", "convenience", "quality time"],
+      "model7": "The most visible shift is the move away from large multi-generational households towards smaller nuclear families, primarily due to urbanisation and rising living costs. While modern apartments offer greater privacy and daily convenience, busy work schedules often leave parents and children with far less quality time together. On the positive side, however, young parents today tend to communicate more openly with their children than previous generations did.",
+      "structureTip": "Nêu xu hướng chính (đại gia đình → hạt nhân) → Giải thích nguyên nhân (đô thị hóa) → Cân bằng hai mặt (ít thời gian hơn vs. giao tiếp cởi mở hơn)."
+    },
+    {
+      "id": "u02_p3_2",
+      "q": "Do you think children today have a more stressful upbringing than children in the past?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "evaluation",
+      "targetWords": ["upbringing", "stressful", "pressure", "academically"],
+      "model7": "In many ways, yes, though the nature of the stress has changed. Decades ago, children faced material shortages and often helped with household chores, yet their afternoons were comparatively carefree. Today, youngsters enjoy better nutrition and resources, but they face intense pressure to excel academically from an early age. Coupled with constant comparison on social media, this can make modern upbringing feel surprisingly stressful.",
+      "structureTip": "Trả lời trực diện có sắc thái ('In many ways, yes, though...') → So sánh áp lực vật chất xưa vs. áp lực học tập & mạng xã hội nay."
+    },
+    {
+      "id": "u02_p3_3",
+      "q": "What can communities do to help residents build stronger relationships with their neighbours?",
+      "minSec": 35,
+      "maxSec": 70,
+      "area": "solution",
+      "targetWords": ["neighborhood", "foster", "sense of belonging", "engage"],
+      "model7": "I think local councils can make a real difference simply by creating welcoming shared spaces. Safe pedestrian parks, community libraries, and weekend street markets give residents natural reasons to step outside and engage in casual conversations rather than staying isolated indoors. Organising small neighbourhood clean-up days or cultural festivals also helps different generations interact, which gradually fosters a genuine sense of belonging across the entire area.",
+      "structureTip": "Giải pháp hạ tầng (không gian chung) → Giải thích cơ chế gặp gỡ tự nhiên → Kết quả cộng đồng đa thế hệ gắn kết."
+    }
+  ]
+}

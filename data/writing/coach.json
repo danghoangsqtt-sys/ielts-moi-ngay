@@ -1,0 +1,1074 @@
+{
+  "schemaVersion": 1,
+  "title": "Trung tâm Luyện Viết IELTS Task 1 & Task 2 (Band 4.5 → 7.0+)",
+  "task1Playbook": [
+    {
+      "id": "line",
+      "em": "📈",
+      "title": "Biểu đồ đường (Line Graph)",
+      "overviewFormula": "Overall, [đối tượng A & B] saw an upward trend, whereas [đối tượng C] declined; notably, [đối tượng X] recorded the highest figure throughout / by the end of the period.",
+      "groupingStrategy": "Nhóm theo XU HƯỚNG (Body 1: các đường tăng · Body 2: các đường giảm/ổn định) hoặc chia 2 GIAI ĐOẠN thời gian nếu có điểm đảo chiều rõ rệt.",
+      "trapVi": "Không liệt kê từng năm một kiểu máy móc (In 2000... In 2005... In 2010...). Luôn nêu điểm đầu, điểm cuối, đỉnh/đáy và so sánh chênh lệch.",
+      "posVocab": [
+        { "phrase": "a dramatic surge", "pos": "N", "vi": "sự tăng vọt mạnh" },
+        { "phrase": "a modest decline", "pos": "N", "vi": "sự sụt giảm nhẹ" },
+        { "phrase": "fluctuate", "pos": "V", "vi": "dao động lên xuống" },
+        { "phrase": "overtake", "pos": "V", "vi": "vượt qua (về số liệu)" },
+        { "phrase": "plateau", "pos": "V", "vi": "chững lại, đi ngang" },
+        { "phrase": "steady", "pos": "Adj", "vi": "ổn định, đều đặn" },
+        { "phrase": "markedly", "pos": "Adv", "vi": "một cách rõ rệt" }
+      ],
+      "samplePrompt": "The graph below shows the percentage of households using three types of heating energy in a European country between 1995 and 2020.",
+      "sampleOverviewB7": "Overall, solar and gas heating experienced notable upward trends over the 25-year period, whereas reliance on coal fell sharply. By 2020, gas had overtaken coal to become the dominant energy source."
+    },
+    {
+      "id": "bar",
+      "em": "📊",
+      "title": "Biểu đồ cột (Bar Chart)",
+      "overviewFormula": "Overall, [nhóm A] consistently recorded higher figures than [nhóm B] across almost all categories, with [hạng mục X] standing out as the most prominent.",
+      "groupingStrategy": "Nếu không có trục thời gian: nhóm theo ĐỘ LỚN (Body 1: nhóm dẫn đầu & hạng mục cao nhất · Body 2: nhóm thấp hơn & ngoại lệ). Nếu có 2–3 mốc năm: nhóm theo chiều hướng thay đổi hoặc theo từng nhóm đối tượng.",
+      "trapVi": "Không đọc từng cột từ trái sang phải như liệt kê danh sách. Phải ghép các cột tương đồng, dùng cấu trúc so sánh gấp bội (twice as high as) hoặc chênh lệch.",
+      "posVocab": [
+        { "phrase": "a stark contrast", "pos": "N", "vi": "sự tương phản rõ rệt" },
+        { "phrase": "a marginal gap", "pos": "N", "vi": "khoảng cách nhỏ" },
+        { "phrase": "outnumber", "pos": "V", "vi": "nhiều hơn về số lượng" },
+        { "phrase": "rank highest", "pos": "V", "vi": "xếp cao nhất" },
+        { "phrase": "predominant", "pos": "Adj", "vi": "chiếm ưu thế" },
+        { "phrase": "comparable", "pos": "Adj", "vi": "tương đương nhau" },
+        { "phrase": "respectively", "pos": "Adv", "vi": "tương ứng theo thứ tự" }
+      ],
+      "samplePrompt": "The bar chart compares the average weekly hours spent on leisure activities by men and women across five age groups in 2022.",
+      "sampleOverviewB7": "Overall, men enjoyed slightly more leisure time than women in nearly every age bracket, while individuals aged 65 and over had by far the greatest amount of free time in both genders."
+    },
+    {
+      "id": "pie",
+      "em": "🥧",
+      "title": "Biểu đồ tròn (Pie Chart)",
+      "overviewFormula": "Overall, [hạng mục lớn nhất] accounted for the largest share of [chủ đề] across both years/countries, while [hạng mục nhỏ nhất] made up a negligible proportion.",
+      "groupingStrategy": "Body 1: 2–3 lát cắt lớn nhất (chiếm >50–70% tổng). Body 2: các lát cắt nhỏ hơn và những thay đổi đáng kể nếu có 2 biểu đồ so sánh.",
+      "trapVi": "Lạm dụng từ 'percent' sai từ loại và lặp đi lặp lại 'account for'. Cần luân phiên 'account for / make up / constitute / represent' và quy đổi sang phân số (a third, roughly a quarter).",
+      "posVocab": [
+        { "phrase": "the lion's share", "pos": "N", "vi": "phần lớn nhất" },
+        { "phrase": "a negligible proportion", "pos": "N", "vi": "tỷ trọng không đáng kể" },
+        { "phrase": "constitute", "pos": "V", "vi": "chiếm, cấu thành" },
+        { "phrase": "shrink", "pos": "V", "vi": "thu hẹp lại" },
+        { "phrase": "combined", "pos": "Adj", "vi": "cộng gộp lại" },
+        { "phrase": "roughly", "pos": "Adv", "vi": "xấp xỉ, khoảng" },
+        { "phrase": "disproportionately", "pos": "Adv", "vi": "một cách mất cân đối" }
+      ],
+      "samplePrompt": "The pie charts illustrate how electricity was generated from five different sources in Australia in 2000 and 2020.",
+      "sampleOverviewB7": "Overall, coal remained the primary source of electricity in both years despite a noticeable decline in its share, whereas renewable sources—particularly solar and wind—expanded significantly by 2020."
+    },
+    {
+      "id": "table",
+      "em": "📋",
+      "title": "Bảng số liệu (Table)",
+      "overviewFormula": "Overall, [quốc gia/nhóm dẫn đầu] outperformed the others across most indicators, whereas [nhóm thấp nhất] lagged behind; notably, [chỉ số X] showed the widest variation.",
+      "groupingStrategy": "Không đọc hết mọi ô! Chọn 2 cách nhóm: (1) Chia theo HÀNG dẫn đầu vs hàng thấp nhất; hoặc (2) Chia theo CỘT có tính chất chung (Body 1: chỉ số chính · Body 2: chỉ số phụ & ngoại lệ).",
+      "trapVi": "Lỗi chí mạng là cố gắng nhét 100% các con số trong bảng vào bài khiến bài rối và thiếu so sánh. Chỉ chọn cực trị (cao nhất/thấp nhất), tổng/trung bình và điểm bất thường.",
+      "posVocab": [
+        { "phrase": "the widest disparity", "pos": "N", "vi": "sự chênh lệch lớn nhất" },
+        { "phrase": "a notable exception", "pos": "N", "vi": "ngoại lệ đáng chú ý" },
+        { "phrase": "lag behind", "pos": "V", "vi": "tụt lại phía sau" },
+        { "phrase": "mirror", "pos": "V", "vi": "phản ánh tương tự" },
+        { "phrase": "exceed", "pos": "V", "vi": "vượt ngưỡng" },
+        { "phrase": "negligible", "pos": "Adj", "vi": "rất nhỏ, không đáng kể" },
+        { "phrase": "substantially", "pos": "Adv", "vi": "đáng kể, rất nhiều" }
+      ],
+      "samplePrompt": "The table gives information on underground railway systems in six major cities in terms of date opened, route length, and annual passenger numbers.",
+      "sampleOverviewB7": "Overall, older networks generally boast longer routes and carry substantially more passengers per year than newer systems, with Tokyo serving the largest ridership despite not having the longest track."
+    },
+    {
+      "id": "process",
+      "em": "⚙️",
+      "title": "Quy trình (Process Diagram)",
+      "overviewFormula": "Overall, the process consists of [số] main stages, beginning with [bước đầu] and culminating in [bước cuối / sản phẩm hoàn chỉnh].",
+      "groupingStrategy": "Cắt quy trình làm 2 nửa tự nhiên: Body 1 (từ nguyên liệu đầu vào đến giai đoạn xử lý giữa) · Body 2 (từ xử lý hoàn thiện đến đóng gói/phân phối hoặc chu kỳ khép kín).",
+      "trapVi": "Quên chia BỊ ĐỘNG cho quy trình nhân tạo (is crushed, are sorted) hoặc dùng sai bị động cho quy trình tự nhiên (vòng đời động vật dùng chủ động). Tránh lặp 'and then... and then...'.",
+      "posVocab": [
+        { "phrase": "the initial stage", "pos": "N", "vi": "giai đoạn ban đầu" },
+        { "phrase": "the finished product", "pos": "N", "vi": "thành phẩm" },
+        { "phrase": "undergo", "pos": "V", "vi": "trải qua" },
+        { "phrase": "convert into", "pos": "V", "vi": "chuyển hoá thành" },
+        { "phrase": "transport", "pos": "V", "vi": "vận chuyển" },
+        { "phrase": "cyclical", "pos": "Adj", "vi": "mang tính chu kỳ" },
+        { "phrase": "subsequently", "pos": "Adv", "vi": "tiếp theo sau đó" }
+      ],
+      "samplePrompt": "The diagram below shows how used glass bottles are recycled into new ones.",
+      "sampleOverviewB7": "Overall, glass recycling is a linear, three-phase process comprising collection and sorting, industrial processing at a plant, and the distribution of newly moulded bottles to retail outlets."
+    },
+    {
+      "id": "map",
+      "em": "🗺️",
+      "title": "Bản đồ (Map)",
+      "overviewFormula": "Overall, [địa điểm] underwent extensive modernisation/urbanisation over the period, characterised by the replacement of [khu cũ] with [cơ sở mới] and improved transport links.",
+      "groupingStrategy": "Chia theo KHÔNG GIAN (Body 1: phía Bắc/Tây hoặc trung tâm · Body 2: phía Nam/Đông hoặc ngoại vi) hoặc chia theo LOẠI THAY ĐỔI (công trình bị phá bỏ vs công trình giữ nguyên & xây mới).",
+      "trapVi": "Dùng sai thì (bản đồ quá khứ-hiện tại dùng quá khứ đơn + hiện tại hoàn thành; bản đồ tương lai dùng will / is projected to) và thiếu giới từ phương hướng chuẩn (to the north of vs in the north of).",
+      "posVocab": [
+        { "phrase": "extensive redevelopment", "pos": "N", "vi": "sự tái quy hoạch rộng lớn" },
+        { "phrase": "pedestrianisation", "pos": "N", "vi": "sự chuyển thành phố đi bộ" },
+        { "phrase": "demolish", "pos": "V", "vi": "phá dỡ hoàn toàn" },
+        { "phrase": "make way for", "pos": "V", "vi": "nhường chỗ cho" },
+        { "phrase": "relocate", "pos": "V", "vi": "di dời sang vị trí mới" },
+        { "phrase": "adjacent to", "pos": "Adj", "vi": "nằm liền kề với" },
+        { "phrase": "intact", "pos": "Adj", "vi": "giữ nguyên vẹn" }
+      ],
+      "samplePrompt": "The maps illustrate the transformations that took place in the coastal town of Harboursville between 1990 and 2020.",
+      "sampleOverviewB7": "Overall, Harboursville transitioned from a quiet fishing settlement into a commercialised tourist hub, with natural green areas largely cleared to make way for hotels, roads, and recreational amenities."
+    },
+    {
+      "id": "mixed",
+      "em": "🔀",
+      "title": "Biểu đồ kết hợp (Mixed Charts)",
+      "overviewFormula": "Overall, [biểu đồ 1: xu hướng/mức cao nhất], while [biểu đồ 2: phân bổ/nguyên nhân chính]; taken together, the two charts highlight a clear link between [A] and [B].",
+      "groupingStrategy": "Tách rõ 2 đoạn thân bài: Body 1 mô tả trọn vẹn biểu đồ thứ nhất · Body 2 mô tả biểu đồ thứ hai và lồng 1 câu liên kết ý nghĩa giữa 2 biểu đồ nếu liên quan nhân quả.",
+      "trapVi": "Viết Overview chỉ nhắc tới 1 trong 2 biểu đồ (mất điểm Task Achievement nặng) hoặc trộn số liệu hai biểu đồ có đơn vị khác nhau (nghìn người vs %) vào cùng một câu so sánh trực tiếp.",
+      "posVocab": [
+        { "phrase": "a clear correlation", "pos": "N", "vi": "mối tương quan rõ rệt" },
+        { "phrase": "the primary driver", "pos": "N", "vi": "nguyên nhân/động lực chính" },
+        { "phrase": "coincide with", "pos": "V", "vi": "trùng khớp với" },
+        { "phrase": "comprise", "pos": "V", "vi": "bao gồm, chiếm" },
+        { "phrase": "disparate", "pos": "Adj", "vi": "khác biệt nhau" },
+        { "phrase": "correspondingly", "pos": "Adv", "vi": "một cách tương ứng" },
+        { "phrase": "predominantly", "pos": "Adv", "vi": "phần lớn, chủ yếu" }
+      ],
+      "samplePrompt": "The bar chart shows the number of international tourists visiting Country X from 2010 to 2020, and the pie chart illustrates their main purposes of visit in 2020.",
+      "sampleOverviewB7": "Overall, total international arrivals to Country X grew steadily over the decade, while holidaymaking accounted for the overwhelming majority of visits in 2020."
+    }
+  ],
+  "task2Ideas": [
+    {
+      "id": "education",
+      "em": "🎓",
+      "topic": "Giáo dục & Trường học (Education)",
+      "samplePrompt": "Some people believe that universities should focus primarily on practical job skills rather than academic theory. To what extent do you agree or disagree?",
+      "angles": [
+        {
+          "side": "Ủng hộ kỹ năng thực hành (Practical Skills)",
+          "point": "Practical training directly enhances graduate employability and reduces workplace adaptation time.",
+          "explain": "Employers increasingly favour candidates who can apply tools and solve real-world problems immediately without costly retraining.",
+          "example": "For instance, engineering programmes incorporating mandatory internships consistently report higher employment rates within six months of graduation.",
+          "impact": "Consequently, integrating hands-on skills bridges the gap between higher education and labour market demands."
+        },
+        {
+          "side": "Giữ nền tảng lý thuyết học thuật (Academic Theory)",
+          "point": "Strong theoretical foundations cultivate critical thinking and long-term adaptability.",
+          "explain": "While specific software or technical tools quickly become obsolete, core analytical frameworks enable graduates to master emerging technologies independently.",
+          "example": "For example, computer science graduates grounded in algorithms can transition smoothly across new programming languages throughout their careers.",
+          "impact": "Therefore, neglecting theory in favour of narrow vocational skills may limit students' future career mobility."
+        }
+      ],
+      "vocab": [
+        { "word": "employability", "pos": "N", "vi": "khả năng tìm việc", "colloc": "enhance graduate employability" },
+        { "word": "cultivate", "pos": "V", "vi": "nuôi dưỡng, rèn luyện", "colloc": "cultivate critical thinking" },
+        { "word": "obsolete", "pos": "Adj", "vi": "lỗi thời", "colloc": "become rapidly obsolete" },
+        { "word": "consistently", "pos": "Adv", "vi": "nhất quán, liên tục", "colloc": "consistently outperform" },
+        { "word": "curriculum", "pos": "N", "vi": "chương trình học", "colloc": "a well-rounded curriculum" },
+        { "word": "vocational", "pos": "Adj", "vi": "thuộc dạy nghề", "colloc": "vocational training" }
+      ]
+    },
+    {
+      "id": "environment",
+      "em": "🌿",
+      "topic": "Môi trường & Năng lượng (Environment)",
+      "samplePrompt": "Some argue that environmental problems can only be solved by international cooperation, while others believe individual countries and citizens must take primary responsibility. Discuss both views.",
+      "angles": [
+        {
+          "side": "Hợp tác quốc tế là then chốt (Global Cooperation)",
+          "point": "Cross-border pollution and climate change transcend national boundaries and demand coordinated global regulation.",
+          "explain": "Greenhouse gas emissions from one industrialised nation affect global weather patterns, meaning isolated domestic targets fail without shared enforcement.",
+          "example": "For instance, the Montreal Protocol successfully phased out ozone-depleting substances precisely because almost every country committed to binding timelines.",
+          "impact": "Thus, collective international treaties prevent free-riding and accelerate green technology transfer to developing economies."
+        },
+        {
+          "side": "Trách nhiệm từng quốc gia & cá nhân (National & Individual Action)",
+          "point": "Domestic legislation and everyday consumer choices deliver immediate, tangible reductions in environmental degradation.",
+          "explain": "Global summits often stall over political disputes, whereas local governments can swiftly tax carbon emissions and citizens can cut waste.",
+          "example": "For example, cities introducing congestion charges and strict plastic bans have recorded measurable drops in air pollution and landfill volume within years.",
+          "impact": "Accordingly, grassroots behavioural shifts and enforceable national policies form the practical backbone of sustainability."
+        }
+      ],
+      "vocab": [
+        { "word": "degradation", "pos": "N", "vi": "sự suy thoái", "colloc": "environmental degradation" },
+        { "word": "mitigate", "pos": "V", "vi": "giảm nhẹ (tác hại)", "colloc": "mitigate climate risks" },
+        { "word": "enforceable", "pos": "Adj", "vi": "có tính cưỡng chế thực thi", "colloc": "enforceable regulations" },
+        { "word": "tangible", "pos": "Adj", "vi": "hữu hình, rõ rệt", "colloc": "tangible ecological benefits" },
+        { "word": "swiftly", "pos": "Adv", "vi": "nhanh chóng", "colloc": "act swiftly to curb" },
+        { "word": "emissions", "pos": "N", "vi": "khí thải", "colloc": "curb carbon emissions" }
+      ]
+    },
+    {
+      "id": "technology",
+      "em": "🤖",
+      "topic": "Công nghệ & AI (Technology)",
+      "samplePrompt": "Artificial intelligence and automation are replacing many human jobs. Do the advantages of this development outweigh the disadvantages?",
+      "angles": [
+        {
+          "side": "Lợi ích vượt trội (Productivity & Safety)",
+          "point": "Automation boosts economic productivity and relieves humans from hazardous or repetitive labour.",
+          "explain": "Algorithms and industrial robots operate continuously with minimal error, allowing workers to shift toward creative, strategic, and interpersonal roles.",
+          "example": "For example, automated warehouse systems and diagnostic AI tools speed up logistics and detect early-stage diseases more accurately than manual checks alone.",
+          "impact": "As a result, societies can generate higher living standards and improve workplace safety simultaneously."
+        },
+        {
+          "side": "Rủi ro xã hội (Displacement & Inequality)",
+          "point": "Rapid job displacement threatens low-skilled workers and risks widening socioeconomic inequality.",
+          "explain": "Unlike past industrial shifts, AI threatens both manual and routine white-collar jobs faster than education systems can retrain affected adults.",
+          "example": "For instance, widespread adoption of self-checkout kiosks and generative chatbots has already reduced entry-level retail and customer-service vacancies.",
+          "impact": "Without proactive reskilling programmes, technological progress may fuel structural unemployment and social unrest."
+        }
+      ],
+      "vocab": [
+        { "word": "displacement", "pos": "N", "vi": "sự thay thế / mất việc", "colloc": "workforce displacement" },
+        { "word": "streamline", "pos": "V", "vi": "tinh giản, tối ưu hoá", "colloc": "streamline routine workflows" },
+        { "word": "hazardous", "pos": "Adj", "vi": "nguy hiểm", "colloc": "hazardous manual tasks" },
+        { "word": "proactive", "pos": "Adj", "vi": "chủ động đi trước", "colloc": "proactive reskilling policies" },
+        { "word": "simultaneously", "pos": "Adv", "vi": "đồng thời", "colloc": "improve efficiency simultaneously" },
+        { "word": "inequality", "pos": "N", "vi": "bất bình đẳng", "colloc": "widen income inequality" }
+      ]
+    },
+    {
+      "id": "health",
+      "em": "🏥",
+      "topic": "Sức khoẻ & Lối sống (Health)",
+      "samplePrompt": "In many countries, obesity and lifestyle-related diseases are rising despite greater awareness of healthy living. What are the causes and what solutions can be implemented?",
+      "angles": [
+        {
+          "side": "Nguyên nhân gốc rễ (Sedentary Habits & Ultra-Processed Food)",
+          "point": "Sedentary desk jobs and the affordability of ultra-processed food drive calorie surpluses even among health-conscious citizens.",
+          "explain": "Long working hours leave people too exhausted to cook nutritious meals or exercise, while aggressive marketing makes sugary snacks convenient defaults.",
+          "example": "For instance, urban commuters spending ten hours a day seated at screens and in traffic frequently rely on fast food deliveries for dinner.",
+          "impact": "Consequently, awareness alone fails when the surrounding environment makes unhealthy choices cheaper and easier."
+        },
+        {
+          "side": "Giải pháp hệ thống (Fiscal Policy & Urban Design)",
+          "point": "Governments can reshape food environments through sugar taxes alongside investments in walkable public spaces.",
+          "explain": "Raising prices on unhealthy products discourages impulse buying, while subsidising fresh produce and building cycle lanes lowers barriers to fitness.",
+          "example": "For example, the UK's soft drinks levy prompted manufacturers to reformulate recipes, cutting sugar intake without banning consumer choice.",
+          "impact": "Therefore, combining fiscal incentives with active urban planning tackles public health more effectively than lectures alone."
+        }
+      ],
+      "vocab": [
+        { "word": "sedentary", "pos": "Adj", "vi": "ít vận động", "colloc": "a sedentary lifestyle" },
+        { "word": "reformulate", "pos": "V", "vi": "điều chỉnh công thức", "colloc": "reformulate food products" },
+        { "word": "nutritious", "pos": "Adj", "vi": "giàu dinh dưỡng", "colloc": "nutritious whole foods" },
+        { "word": "subsidise", "pos": "V", "vi": "trợ giá", "colloc": "subsidise fresh produce" },
+        { "word": "prevalence", "pos": "N", "vi": "tỷ lệ phổ biến", "colloc": "the rising prevalence of obesity" },
+        { "word": "effectively", "pos": "Adv", "vi": "một cách hiệu quả", "colloc": "tackle the issue effectively" }
+      ]
+    },
+    {
+      "id": "urbanisation",
+      "em": "🏙️",
+      "topic": "Đô thị hoá & Giao thông (Urbanisation)",
+      "samplePrompt": "Large cities are experiencing severe traffic congestion and housing shortages. Should governments encourage people and businesses to relocate to rural areas?",
+      "angles": [
+        {
+          "side": "Ủng hộ giãn dân về vùng nông thôn/đô thị vệ tinh",
+          "point": "Decentralising jobs and population relieves unbearable pressure on urban infrastructure and housing affordability.",
+          "explain": "When companies establish satellite offices in regional towns with tax incentives, young professionals no longer crowd into overpriced city centres.",
+          "example": "For instance, expanding high-speed rail and remote-work hubs has enabled many European workers to live comfortably in smaller towns while remaining economically productive.",
+          "impact": "Consequently, balanced regional development reduces commute times, lowers rents, and revitalises rural economies."
+        },
+        {
+          "side": "Thách thức & giải pháp tại chỗ cho siêu đô thị",
+          "point": "Forcing relocation overlooks the agglomeration benefits of cities and the lack of rural public services.",
+          "explain": "Businesses cluster in metropolises to access specialised talent and supply chains, while rural areas often lack quality hospitals and universities.",
+          "example": "For example, upgrading mass transit networks and building high-density mixed-use housing in cities like Singapore accommodates millions without urban sprawl.",
+          "impact": "Hence, investing in smarter urban transit and affordable city housing is often more viable than relocating populations."
+        }
+      ],
+      "vocab": [
+        { "word": "infrastructure", "pos": "N", "vi": "cơ sở hạ tầng", "colloc": "strain urban infrastructure" },
+        { "word": "decentralise", "pos": "V", "vi": "phi tập trung hoá", "colloc": "decentralise economic activity" },
+        { "word": "revitalise", "pos": "V", "vi": "hồi sinh, làm khởi sắc", "colloc": "revitalise rural communities" },
+        { "word": "viable", "pos": "Adj", "vi": "khả thi", "colloc": "a commercially viable solution" },
+        { "word": "unbearable", "pos": "Adj", "vi": "quá tải, không chịu nổi", "colloc": "unbearable traffic congestion" },
+        { "word": "economically", "pos": "Adv", "vi": "về mặt kinh tế", "colloc": "remain economically productive" }
+      ]
+    },
+    {
+      "id": "work",
+      "em": "💼",
+      "topic": "Việc làm & Cân bằng cuộc sống (Work)",
+      "samplePrompt": "Remote working has become widespread in many industries. Is this a positive or negative development for employees and companies?",
+      "angles": [
+        {
+          "side": "Tích cực (Autonomy & Cost Savings)",
+          "point": "Telecommuting eliminates daily commutes, improves work-life balance, and widens talent pools for employers.",
+          "explain": "Saving one to two hours daily lets employees spend time with family or rest, while firms can recruit specialists regardless of geography.",
+          "example": "For instance, tech companies adopting hybrid schedules frequently report lower office overhead costs and higher staff retention.",
+          "impact": "As a result, flexible work arrangements can elevate both employee wellbeing and corporate cost-efficiency."
+        },
+        {
+          "side": "Tiêu cực (Isolation & Blurred Boundaries)",
+          "point": "Prolonged remote work weakens team cohesion and blurs the boundary between professional and personal life.",
+          "explain": "Without spontaneous face-to-face mentorship, junior staff learn more slowly, and constant digital messaging fuels burnout.",
+          "example": "For example, new graduates working solely from home often struggle to build professional networks or disconnect after official hours.",
+          "impact": "Therefore, fully remote models risk eroding workplace culture and mental health unless carefully managed."
+        }
+      ],
+      "vocab": [
+        { "word": "autonomy", "pos": "N", "vi": "quyền tự chủ", "colloc": "greater scheduling autonomy" },
+        { "word": "retention", "pos": "N", "vi": "sự giữ chân nhân sự", "colloc": "improve staff retention" },
+        { "word": "erode", "pos": "V", "vi": "xói mòn, làm suy yếu", "colloc": "erode team cohesion" },
+        { "word": "spontaneous", "pos": "Adj", "vi": "tự nhiên, bộc phát", "colloc": "spontaneous collaboration" },
+        { "word": "prolonged", "pos": "Adj", "vi": "kéo dài", "colloc": "prolonged social isolation" },
+        { "word": "regardless", "pos": "Adv", "vi": "bất kể", "colloc": "recruit regardless of location" }
+      ]
+    },
+    {
+      "id": "society",
+      "em": "🤝",
+      "topic": "Xã hội & Cộng đồng (Society)",
+      "samplePrompt": "In modern cities, people rarely know their neighbours, leading to a weaker sense of community. Why is this happening and how can community spirit be strengthened?",
+      "angles": [
+        {
+          "side": "Nguyên nhân (Mobility & Digital Entertainment)",
+          "point": "High residential mobility and screen-based leisure reduce casual interactions among neighbours.",
+          "explain": "Young renters relocate frequently for jobs, leaving little incentive to invest in local friendships when social needs are met online.",
+          "example": "For instance, residents in high-rise apartments often commute straight to underground garages and spend evenings streaming media indoors.",
+          "impact": "Consequently, physical neighbourhoods increasingly function merely as dormitories rather than supportive communities."
+        },
+        {
+          "side": "Giải pháp (Shared Spaces & Local Initiatives)",
+          "point": "Designing shared neighbourhood hubs and supporting local events can rebuild trust among residents.",
+          "explain": "Community gardens, libraries, and weekend markets create low-pressure settings where diverse age groups meet naturally.",
+          "example": "For example, municipal grants for neighbourhood street fairs or communal green spaces consistently foster neighbourly cooperation.",
+          "impact": "Thus, intentional civic spaces counteract social fragmentation and combat urban loneliness."
+        }
+      ],
+      "vocab": [
+        { "word": "cohesion", "pos": "N", "vi": "sự gắn kết", "colloc": "strengthen social cohesion" },
+        { "word": "fragmentation", "pos": "N", "vi": "sự phân mảnh, rạn nứt", "colloc": "social fragmentation" },
+        { "word": "foster", "pos": "V", "vi": "thúc đẩy, nuôi dưỡng", "colloc": "foster a sense of belonging" },
+        { "word": "counteract", "pos": "V", "vi": "chống lại, cân bằng lại", "colloc": "counteract urban isolation" },
+        { "word": "communal", "pos": "Adj", "vi": "chung, thuộc cộng đồng", "colloc": "communal gathering spaces" },
+        { "word": "naturally", "pos": "Adv", "vi": "một cách tự nhiên", "colloc": "interact naturally" }
+      ]
+    },
+    {
+      "id": "crime",
+      "em": "⚖️",
+      "topic": "Tội phạm & Pháp luật (Crime)",
+      "samplePrompt": "Some people think prison is the best way to reduce crime, while others believe education and job training are more effective. Discuss both views.",
+      "angles": [
+        {
+          "side": "Vai trò răn đe của nhà tù (Deterrence & Incapacitation)",
+          "point": "Custodial sentences protect the public immediately and deter serious offences through strict consequences.",
+          "explain": "Removing violent offenders from society prevents immediate reoffending and reinforces the rule of law for potential lawbreakers.",
+          "example": "For instance, lengthy prison terms for armed robbery or repeat violent crimes reassure communities that severe harm carries certainty of punishment.",
+          "impact": "Hence, incarceration remains indispensable for safeguarding public safety against dangerous criminals."
+        },
+        {
+          "side": "Cải tạo qua giáo dục & nghề nghiệp (Rehabilitation)",
+          "point": "Education and vocational training address the economic root causes of reoffending upon release.",
+          "explain": "Many non-violent offences stem from poverty and lack of marketable skills; without qualifications, ex-convicts face stigma and return to crime.",
+          "example": "For example, Norway's rehabilitation-focused prisons offering certified trades and counselling record among the lowest recidivism rates globally.",
+          "impact": "Therefore, investing in prisoner education lowers long-term crime rates and reduces taxpayer spending on repeat incarceration."
+        }
+      ],
+      "vocab": [
+        { "word": "deterrence", "pos": "N", "vi": "sự răn đe", "colloc": "act as a strong deterrent" },
+        { "word": "recidivism", "pos": "N", "vi": "tỷ lệ tái phạm", "colloc": "reduce recidivism rates" },
+        { "word": "reintegrate", "pos": "V", "vi": "tái hoà nhập", "colloc": "reintegrate into society" },
+        { "word": "indispensable", "pos": "Adj", "vi": "không thể thiếu", "colloc": "remain indispensable for safety" },
+        { "word": "custodial", "pos": "Adj", "vi": "giam giữ", "colloc": "custodial sentences" },
+        { "word": "globally", "pos": "Adv", "vi": "trên toàn cầu", "colloc": "among the lowest globally" }
+      ]
+    },
+    {
+      "id": "media",
+      "em": "📱",
+      "topic": "Truyền thông & Mạng xã hội (Media)",
+      "samplePrompt": "Social media platforms have become the main source of news for many people. Do the benefits of this trend outweigh the drawbacks?",
+      "angles": [
+        {
+          "side": "Lợi ích (Speed & Diverse Perspectives)",
+          "point": "Social media democratises information by delivering real-time updates and amplifying grassroots voices.",
+          "explain": "Citizens can access breaking events instantly and witness eyewitness footage that traditional broadcasters might overlook or delay.",
+          "example": "For instance, during natural disasters, local residents rapidly share road closures and emergency shelter locations via community feeds.",
+          "impact": "Consequently, instant digital news strengthens civic awareness and widens access to varied viewpoints."
+        },
+        {
+          "side": "Tác hại (Misinformation & Echo Chambers)",
+          "point": "Algorithmic feeds prioritise outrage over accuracy, accelerating misinformation and political polarisation.",
+          "explain": "Because engagement-driven algorithms reward sensational headlines, unverified rumours spread faster than fact-checked journalism.",
+          "example": "For example, fabricated health claims circulating widely during public crises often undermine trust in medical professionals.",
+          "impact": "Thus, without media literacy and strict fact-checking, reliance on social feeds harms informed public debate."
+        }
+      ],
+      "vocab": [
+        { "word": "misinformation", "pos": "N", "vi": "thông tin sai lệch", "colloc": "combat online misinformation" },
+        { "word": "polarisation", "pos": "N", "vi": "sự phân cực", "colloc": "deepen political polarisation" },
+        { "word": "amplify", "pos": "V", "vi": "khuếch đại, lan rộng", "colloc": "amplify marginalised voices" },
+        { "word": "sensational", "pos": "Adj", "vi": "giật gân", "colloc": "sensational clickbait headlines" },
+        { "word": "unverified", "pos": "Adj", "vi": "chưa kiểm chứng", "colloc": "unverified claims" },
+        { "word": "rapidly", "pos": "Adv", "vi": "một cách nhanh chóng", "colloc": "circulate rapidly online" }
+      ]
+    },
+    {
+      "id": "tourism",
+      "em": "✈️",
+      "topic": "Du lịch & Văn hoá (Tourism)",
+      "samplePrompt": "International tourism brings substantial economic benefits, yet it can also damage local environments and cultures. How can destinations maximise the benefits while minimising harm?",
+      "angles": [
+        {
+          "side": "Giá trị kinh tế & bảo tồn (Revenue & Cultural Pride)",
+          "point": "Tourism generates vital foreign revenue, creates local jobs, and funds heritage restoration.",
+          "explain": "Ticket fees and hospitality spending allow developing regions to preserve historic monuments and endangered habitats that might otherwise lack funding.",
+          "example": "For instance, regulated eco-tourism in Costa Rica has transformed rainforest conservation into a profitable livelihood for local guides.",
+          "impact": "Accordingly, well-managed tourism aligns economic growth with cultural and ecological preservation."
+        },
+        {
+          "side": "Kiểm soát quá tải du lịch (Overtourism & Regulation)",
+          "point": "Enforcing visitor caps and sustainable infrastructure prevents overcrowding, inflation, and cultural dilution.",
+          "explain": "Unchecked mass tourism drives up housing rents for locals and turns sacred traditions into superficial commercial performances.",
+          "example": "For example, cities like Venice and Dubrovnik have introduced daily visitor taxes and cruise-ship limits to protect fragile historic centres.",
+          "impact": "Therefore, prioritising high-value, low-volume tourism safeguards destinations for both residents and future travellers."
+        }
+      ],
+      "vocab": [
+        { "word": "preservation", "pos": "N", "vi": "sự bảo tồn", "colloc": "cultural heritage preservation" },
+        { "word": "livelihood", "pos": "N", "vi": "sinh kế", "colloc": "a sustainable livelihood" },
+        { "word": "dilute", "pos": "V", "vi": "làm phai nhạt", "colloc": "dilute authentic traditions" },
+        { "word": "fragile", "pos": "Adj", "vi": "mong manh, dễ tổn thương", "colloc": "fragile coastal ecosystems" },
+        { "word": "superficial", "pos": "Adj", "vi": "hời hợt, bề mặt", "colloc": "superficial commercialisation" },
+        { "word": "profitably", "pos": "Adv", "vi": "sinh lời", "colloc": "operate sustainably and profitably" }
+      ]
+    },
+    {
+      "id": "government",
+      "em": "🏛️",
+      "topic": "Chính phủ & Ngân sách công (Government)",
+      "samplePrompt": "Some people believe governments should spend public money on arts and culture, while others argue that funding should focus exclusively on healthcare and education. Discuss both views.",
+      "angles": [
+        {
+          "side": "Ưu tiên Y tế & Giáo dục (Essential Public Services)",
+          "point": "Healthcare and education directly safeguard citizens' survival, equality of opportunity, and economic productivity.",
+          "explain": "When public hospitals face shortages or rural schools lack qualified teachers, allocating scarce tax revenue to luxury galleries is ethically indefensible.",
+          "example": "For instance, subsidising primary education and preventive clinics yields measurable gains in life expectancy and workforce skills.",
+          "impact": "Consequently, core welfare services must always command the lion's share of state budgets."
+        },
+        {
+          "side": "Vẫn cần đầu tư Nghệ thuật & Văn hoá (Cultural Vitality)",
+          "point": "Modest public support for the arts preserves national identity, enriches wellbeing, and stimulates creative industries.",
+          "explain": "Without subsidies, non-commercial museums, traditional music, and public libraries would close or become affordable only to the wealthy.",
+          "example": "For example, free public museums in London attract millions of domestic students and international tourists, indirectly boosting local hospitality revenue.",
+          "impact": "Thus, arts funding should not be eliminated, provided essential services remain adequately financed."
+        }
+      ],
+      "vocab": [
+        { "word": "allocation", "pos": "N", "vi": "sự phân bổ (ngân sách)", "colloc": "public budget allocation" },
+        { "word": "shortage", "pos": "N", "vi": "sự thiếu hụt", "colloc": "acute staffing shortages" },
+        { "word": "safeguard", "pos": "V", "vi": "bảo vệ", "colloc": "safeguard public wellbeing" },
+        { "word": "indefensible", "pos": "Adj", "vi": "khó biện minh", "colloc": "ethically indefensible" },
+        { "word": "essential", "pos": "Adj", "vi": "thiết yếu", "colloc": "essential public services" },
+        { "word": "adequately", "pos": "Adv", "vi": "một cách đầy đủ", "colloc": "adequately financed" }
+      ]
+    },
+    {
+      "id": "ageing",
+      "em": "👴",
+      "topic": "Già hoá dân số (Ageing Population)",
+      "samplePrompt": "In many developed nations, the proportion of elderly people is steadily increasing. What problems does this cause, and how can governments respond?",
+      "angles": [
+        {
+          "side": "Hệ quả kinh tế-xã hội (Shrinking Workforce & Fiscal Strain)",
+          "point": "A rising dependency ratio shrinks the tax-paying workforce while inflating pension and healthcare expenditure.",
+          "explain": "Fewer young workers must support a larger retired population requiring chronic medical care over longer lifespans.",
+          "example": "For instance, countries such as Japan and Italy face labour shortages in manufacturing and eldercare alongside mounting national pension deficits.",
+          "impact": "Without structural reform, ageing demographics risk slowing economic growth and straining welfare systems."
+        },
+        {
+          "side": "Giải pháp thích ứng (Flexible Retirement & Automation)",
+          "point": "Raising retirement ages gradually, encouraging automation, and supporting family-friendly policies can ease demographic pressure.",
+          "explain": "Healthy seniors who wish to work part-time retain institutional knowledge, while childcare subsidies encourage young couples to have children.",
+          "example": "For example, Nordic nations offering generous parental leave and subsidised nurseries have stabilised workforce participation among both parents.",
+          "impact": "Therefore, combining active ageing policies with workplace automation keeps economies resilient."
+        }
+      ],
+      "vocab": [
+        { "word": "expenditure", "pos": "N", "vi": "chi tiêu (công)", "colloc": "public healthcare expenditure" },
+        { "word": "deficit", "pos": "N", "vi": "thâm hụt", "colloc": "mounting pension deficits" },
+        { "word": "strain", "pos": "V", "vi": "gây áp lực căng thẳng", "colloc": "strain national welfare systems" },
+        { "word": "resilient", "pos": "Adj", "vi": "bền vững, thích ứng tốt", "colloc": "keep economies resilient" },
+        { "word": "chronic", "pos": "Adj", "vi": "mãn tính, kéo dài", "colloc": "chronic medical conditions" },
+        { "word": "gradually", "pos": "Adv", "vi": "dần dần, từng bước", "colloc": "raise the threshold gradually" }
+      ]
+    }
+  ],
+  "viEnDrills": [
+    {
+      "id": "ve-t1-1",
+      "task": "Task 1",
+      "viThought": "Từ năm 2010 đến 2020, lượng điện mặt trời tăng rất mạnh rồi giảm nhẹ.",
+      "vietTrap": "From 2010 to 2020, solar electricity went up very strongly and then went down a little bit.",
+      "hints": ["solar electricity generation (N)", "dramatic surge (N)", "modest decline (N)", "undergo (V)"],
+      "keywords": ["solar", "2010", "2020"],
+      "band7Model": "Between 2010 and 2020, solar electricity generation experienced a dramatic surge before undergoing a modest decline.",
+      "whyVi": "Tránh dịch từng từ 'went up very strongly / went down a little bit'. Dùng danh từ hoá (experienced a dramatic surge / undergoing a modest decline) nâng ngay LR & GRA lên 7.0+."
+    },
+    {
+      "id": "ve-t1-2",
+      "task": "Task 1",
+      "viThought": "Tỷ lệ người dùng xe buýt chiếm 35% vào năm 2015, cao gấp đôi tàu điện.",
+      "vietTrap": "The percent of people using bus took 35% in 2015, higher double than train.",
+      "hints": ["proportion (N)", "account for (V)", "twice as high as (Phr)", "commuter (N)"],
+      "keywords": ["35%", "2015", "twice"],
+      "band7Model": "The proportion of commuters travelling by bus accounted for 35% in 2015, which was twice as high as the figure for trains.",
+      "whyVi": "'The percent of' và 'higher double' là lỗi dịch word-by-word kinh điển. Dùng 'The proportion of' + 'twice as high as the figure for'."
+    },
+    {
+      "id": "ve-t1-3",
+      "task": "Task 1",
+      "viThought": "Nhìn chung, số lượng sinh viên nam nhiều hơn sinh viên nữ ở hầu hết các ngành.",
+      "vietTrap": "Look general, the number of boy students was more than girl students in almost majors.",
+      "hints": ["Overall (Adv)", "male students (N)", "outnumber (V)", "discipline (N)"],
+      "keywords": ["Overall", "male", "female"],
+      "band7Model": "Overall, male students outnumbered their female counterparts across almost all academic disciplines.",
+      "whyVi": "Không dịch 'Look general' hay 'boy/girl students'. Dùng 'Overall', 'outnumber', và 'counterparts' gọn và học thuật hơn hẳn."
+    },
+    {
+      "id": "ve-t1-4",
+      "task": "Task 1",
+      "viThought": "Doanh số bán sách dao động nhẹ từ năm 2000 đến 2008 trước khi chạm đỉnh 80 nghìn cuốn.",
+      "vietTrap": "Book sales went up and down a little from 2000 to 2008 before touching the top of 80 thousand books.",
+      "hints": ["fluctuate mildly (V+Adv)", "reach a peak of (V)", "copies (N)", "prior to (Prep)"],
+      "keywords": ["2000", "2008", "peak"],
+      "band7Model": "Book sales fluctuated mildly between 2000 and 2008 prior to reaching a peak of 80,000 copies.",
+      "whyVi": "Tránh 'went up and down' và 'touching the top'. Dùng 'fluctuated mildly' và 'reaching a peak of'."
+    },
+    {
+      "id": "ve-t1-5",
+      "task": "Task 1",
+      "viThought": "Khu rừng cũ ở phía bắc thị trấn đã bị chặt bỏ để nhường chỗ cho một siêu thị.",
+      "vietTrap": "The old forest in the north of town was cut down to give place for a supermarket.",
+      "hints": ["woodland (N)", "clear (V)", "make way for (V)", "northern part (N)"],
+      "keywords": ["cleared", "make way", "supermarket"],
+      "band7Model": "The woodland in the northern part of the town was cleared to make way for a new supermarket.",
+      "whyVi": "Không dịch 'give place for' từ tiếng Việt. Cụm chuẩn bản đồ Task 1 là 'cleared to make way for'."
+    },
+    {
+      "id": "ve-t1-6",
+      "task": "Task 1",
+      "viThought": "Sau khi được thu hoạch, hạt cà phê được phơi dưới ánh nắng mặt trời trong hai tuần.",
+      "vietTrap": "After harvested, coffee beans are dried under the sun light for two weeks.",
+      "hints": ["harvest (V)", "sun-dry (V)", "for a period of (Phr)", "subsequently (Adv)"],
+      "keywords": ["harvested", "dried", "weeks"],
+      "band7Model": "Once harvested, the coffee beans are subsequently sun-dried for a period of two weeks.",
+      "whyVi": "Sau 'After' nếu rút gọn phải là 'After being harvested' hoặc dùng 'Once harvested'. Dùng bị động chuẩn xác cho quy trình."
+    },
+    {
+      "id": "ve-t1-7",
+      "task": "Task 1",
+      "viThought": "Chi tiêu cho thực phẩm và nhà ở cộng lại chiếm gần ba phần tư tổng ngân sách gia đình.",
+      "vietTrap": "Spending for food and house plus together took nearly 3/4 of total family budget.",
+      "hints": ["combined (Adj)", "constitute (V)", "nearly three-quarters (Phr)", "household budget (N)"],
+      "keywords": ["food", "housing", "quarters"],
+      "band7Model": "Combined spending on food and housing constituted nearly three-quarters of the total household budget.",
+      "whyVi": "Thay 'plus together' bằng tính từ 'Combined' đứng trước danh từ, và đổi '3/4' thành chữ 'three-quarters'."
+    },
+    {
+      "id": "ve-t1-8",
+      "task": "Task 1",
+      "viThought": "Đến năm 2018, lượng tiêu thụ nước ở Anh đã vượt qua Pháp và trở thành cao nhất.",
+      "vietTrap": "Until 2018, water using in UK passed France and became the most high.",
+      "hints": ["By 2018 (Prep)", "water consumption (N)", "overtake (V)", "highest (Adj)"],
+      "keywords": ["2018", "consumption", "overtaken"],
+      "band7Model": "By 2018, water consumption in the UK had overtaken that of France to become the highest.",
+      "whyVi": "Dùng 'By + năm' đi với quá khứ hoàn thành (had overtaken) và đại từ thay thế 'that of France' để tránh lặp 'water consumption'."
+    },
+    {
+      "id": "ve-t1-9",
+      "task": "Task 1",
+      "viThought": "Khoảng cách giữa thu nhập của hai nhóm tuổi đã thu hẹp đáng kể trong giai đoạn sau.",
+      "vietTrap": "The distance between income of two age groups got smaller very much in the later time.",
+      "hints": ["disparity (N)", "narrow considerably (V+Adv)", "latter half (N)", "age brackets (N)"],
+      "keywords": ["gap", "narrowed", "age"],
+      "band7Model": "The income disparity between the two age brackets narrowed considerably during the latter half of the period.",
+      "whyVi": "Không dùng 'distance' cho số liệu tiền bạc; dùng 'gap' hoặc 'disparity' cùng động từ 'narrow considerably'."
+    },
+    {
+      "id": "ve-t1-10",
+      "task": "Task 1",
+      "viThought": "Biểu đồ cho thấy sự khác biệt rõ rệt về thời gian đọc sách của nam và nữ.",
+      "vietTrap": "The chart shows the clear difference about time for reading book of men and women.",
+      "hints": ["illustrate (V)", "stark contrast (N)", "average time spent (N)", "by gender (Phr)"],
+      "keywords": ["illustrates", "contrast", "reading"],
+      "band7Model": "The chart illustrates a stark contrast in the average time men and women spent reading books.",
+      "whyVi": "Tránh 'shows the clear difference about... of...'. Dùng 'illustrates a stark contrast in + danh từ/mệnh đề'."
+    },
+    {
+      "id": "ve-t1-11",
+      "task": "Task 1",
+      "viThought": "Tỷ lệ thất nghiệp giữ nguyên ở mức 5% từ năm 2012 đến 2016.",
+      "vietTrap": "The unemployment rate kept the same at 5% from 2012 to 2016.",
+      "hints": ["remain stable at (V+Adj)", "unemployment rate (N)", "throughout (Prep)", "period (N)"],
+      "keywords": ["unemployment", "5%", "remained"],
+      "band7Model": "The unemployment rate remained stable at 5% throughout the period from 2012 to 2016.",
+      "whyVi": "'Kept the same' mang sắc thái văn nói; dùng 'remained stable / unchanged / static at 5%' chuẩn Task 1 hơn."
+    },
+    {
+      "id": "ve-t1-12",
+      "task": "Task 1",
+      "viThought": "Tỷ lệ sử dụng tàu hỏa của Nhật Bản và Hàn Quốc lần lượt là 42% và 28%.",
+      "vietTrap": "The rate of train using of Japan and Korea in turn is 42% and 28%.",
+      "hints": ["rail usage (N)", "stand at (V)", "respectively (Adv)", "South Korea (N)"],
+      "keywords": ["42%", "28%", "respectively"],
+      "band7Model": "Rail usage rates in Japan and South Korea stood at 42% and 28%, respectively.",
+      "whyVi": "Không dịch 'lần lượt' là 'in turn' khi liệt kê 2 số liệu; từ chuẩn bắt buộc là 'respectively' đặt cuối câu."
+    },
+    {
+      "id": "ve-t2-1",
+      "task": "Task 2",
+      "viThought": "Học đại học giúp sinh viên mở rộng cơ hội việc làm và có mức lương cao hơn.",
+      "vietTrap": "Study university helps students open wide job chances and have more high salary.",
+      "hints": ["higher education (N)", "broaden career prospects (V+N)", "command higher earnings (V+N)", "graduates (N)"],
+      "keywords": ["education", "career", "prospects"],
+      "band7Model": "Pursuing higher education enables graduates to broaden their career prospects and command higher long-term earnings.",
+      "whyVi": "Tránh 'Study university' (sai ngữ pháp chủ ngữ) và 'open wide job chances'. Dùng V-ing 'Pursuing higher education' + 'broaden career prospects'."
+    },
+    {
+      "id": "ve-t2-2",
+      "task": "Task 2",
+      "viThought": "Chính phủ nên đầu tư nhiều tiền hơn vào giao thông công cộng để giảm kẹt xe.",
+      "vietTrap": "Government should spend more money to public transport for reducing traffic jam.",
+      "hints": ["allocate funding to (V+N)", "public transit (N)", "alleviate congestion (V+N)", "authorities (N)"],
+      "keywords": ["funding", "public", "congestion"],
+      "band7Model": "Governments ought to allocate greater funding to public transit systems in order to alleviate urban traffic congestion.",
+      "whyVi": "'Spend money to... for reducing traffic jam' vừa sai giới từ vừa thiếu học thuật. Dùng 'allocate funding to... to alleviate congestion'."
+    },
+    {
+      "id": "ve-t2-3",
+      "task": "Task 2",
+      "viThought": "Việc sử dụng mạng xã hội quá nhiều có thể gây hại cho sức khoẻ tâm thần của giới trẻ.",
+      "vietTrap": "Using social media too much can make harm to mental health of young people.",
+      "hints": ["excessive use (N)", "detrimental to (Adj)", "psychological wellbeing (N)", "adolescents (N)"],
+      "keywords": ["excessive", "social media", "mental"],
+      "band7Model": "Excessive use of social media can be severely detrimental to the psychological wellbeing of young people.",
+      "whyVi": "Không dịch 'make harm to'. Cụm học thuật chuẩn là 'be detrimental to' hoặc 'pose a threat to'."
+    },
+    {
+      "id": "ve-t2-4",
+      "task": "Task 2",
+      "viThought": "Một mặt, công nghệ giúp mọi người giao tiếp dễ dàng hơn dù ở xa nhau.",
+      "vietTrap": "One hand, technology helps people communicate more easy although far together.",
+      "hints": ["On the one hand (Phr)", "facilitate communication (V+N)", "geographical distance (N)", "regardless of (Prep)"],
+      "keywords": ["communication", "distance", "facilitates"],
+      "band7Model": "On the one hand, digital technology greatly facilitates instant communication regardless of geographical distance.",
+      "whyVi": "'One hand' thiếu mạo từ và giới từ ('On the one hand'), còn 'more easy' sai hình thức so sánh. Dùng 'facilitates' + 'regardless of geographical distance'."
+    },
+    {
+      "id": "ve-t2-5",
+      "task": "Task 2",
+      "viThought": "Làm việc từ xa giúp nhân viên tiết kiệm thời gian đi lại và cân bằng cuộc sống.",
+      "vietTrap": "Work far from office helps workers save go-and-back time and balance life.",
+      "hints": ["remote working (N)", "commuting time (N)", "work-life balance (N)", "achieve (V)"],
+      "keywords": ["remote", "commuting", "balance"],
+      "band7Model": "Remote working allows employees to save valuable commuting time and achieve a healthier work-life balance.",
+      "whyVi": "Không dịch 'Work far from office' hay 'go-and-back time'. Từ chuẩn là 'remote working / telecommuting' và 'commuting time'."
+    },
+    {
+      "id": "ve-t2-6",
+      "task": "Task 2",
+      "viThought": "Nếu vấn đề ô nhiễm không khí không được giải quyết sớm, nó sẽ ảnh hưởng nghiêm trọng đến tương lai.",
+      "vietTrap": "If air pollution problem is not solved soon, it will affect seriously to the future.",
+      "hints": ["remain unaddressed (V+Adj)", "air pollution (N)", "severe consequences (N)", "pose (V)"],
+      "keywords": ["pollution", "unaddressed", "consequences"],
+      "band7Model": "If air pollution remains unaddressed, it will pose severe long-term consequences for future generations.",
+      "whyVi": "'Affect to' là lỗi giới từ rất phổ biến của người Việt (affect đi trực tiếp với tân ngữ, không có 'to'). Dùng 'pose severe consequences for' tự nhiên hơn."
+    },
+    {
+      "id": "ve-t2-7",
+      "task": "Task 2",
+      "viThought": "Nhiều người cho rằng thuế cao đối với đồ ăn nhanh sẽ làm giảm tỷ lệ béo phì.",
+      "vietTrap": "Many people think high tax on fast food will make obesity rate go down.",
+      "hints": ["proponents argue (N+V)", "levy taxes on (V+N)", "curb obesity rates (V+N)", "nutritious (Adj)"],
+      "keywords": ["tax", "fast food", "obesity"],
+      "band7Model": "Proponents argue that levying higher taxes on fast food can effectively curb rising obesity rates.",
+      "whyVi": "Thay 'Many people think... make... go down' bằng 'Proponents argue that levying higher taxes on... can curb...'."
+    },
+    {
+      "id": "ve-t2-8",
+      "task": "Task 2",
+      "viThought": "Trẻ em ngày nay dành quá nhiều thời gian trước màn hình thay vì chơi thể thao ngoài trời.",
+      "vietTrap": "Children nowadays spend too many time in front of screen instead of play outdoor sport.",
+      "hints": ["excessive screen time (N)", "engage in (V)", "physical outdoor activities (N)", "rather than (Conj)"],
+      "keywords": ["children", "screen", "outdoor"],
+      "band7Model": "Modern children devote excessive time to screens rather than engaging in physical outdoor activities.",
+      "whyVi": "'Too many time' sai danh từ không đếm được và 'instead of play' sai V-ing. Dùng 'devote excessive time to... rather than engaging in...'."
+    },
+    {
+      "id": "ve-t2-9",
+      "task": "Task 2",
+      "viThought": "Du lịch đại trà có thể mang lại thu nhập nhưng cũng gây hư hại cho di sản văn hoá.",
+      "vietTrap": "Big tourism can bring income but also make damage for cultural heritage.",
+      "hints": ["mass tourism (N)", "generate revenue (V+N)", "inflict damage on (V+N)", "cultural heritage (N)"],
+      "keywords": ["tourism", "revenue", "heritage"],
+      "band7Model": "While mass tourism generates substantial local revenue, it can simultaneously inflict irreversible damage on cultural heritage.",
+      "whyVi": "Không có cụm 'Big tourism' hay 'make damage for'. Dùng 'mass tourism' + 'inflict damage on' và ghép câu nhượng bộ bằng 'While'."
+    },
+    {
+      "id": "ve-t2-10",
+      "task": "Task 2",
+      "viThought": "Giáo dục nghề nghiệp đóng vai trò quan trọng ngang bằng với bằng cấp học thuật.",
+      "vietTrap": "Job education plays an important role equal with academic degree.",
+      "hints": ["vocational training (N)", "equally vital role (Adj+N)", "academic qualifications (N)", "play (V)"],
+      "keywords": ["vocational", "vital", "academic"],
+      "band7Model": "Vocational training plays an equally vital role alongside traditional academic qualifications in sustaining a skilled workforce.",
+      "whyVi": "Không dịch 'Job education'. Thuật ngữ chuẩn là 'Vocational training' và cụm 'plays an equally vital role'."
+    },
+    {
+      "id": "ve-t2-11",
+      "task": "Task 2",
+      "viThought": "Theo quan điểm của tôi, các giải pháp cá nhân cần đi đôi với luật pháp nghiêm ngặt của nhà nước.",
+      "vietTrap": "In my opinion, personal solutions must go two together with strict law of the country.",
+      "hints": ["From my perspective (Phr)", "individual effort (N)", "go hand in hand with (Idiom)", "stringent legislation (N)"],
+      "keywords": ["individual", "hand in hand", "legislation"],
+      "band7Model": "From my perspective, individual efforts must go hand in hand with stringent government legislation.",
+      "whyVi": "Thành ngữ chuẩn cho 'đi đôi với' là 'go hand in hand with', kết hợp danh từ 'stringent legislation' thay cho 'strict law of the country'."
+    },
+    {
+      "id": "ve-t2-12",
+      "task": "Task 2",
+      "viThought": "Khoảng cách giàu nghèo ngày càng rộng có thể dẫn đến bất ổn xã hội.",
+      "vietTrap": "The rich-poor gap getting wider can lead to unstable society.",
+      "hints": ["widening wealth gap (N)", "give rise to (V)", "social unrest (N)", "exacerbate (V)"],
+      "keywords": ["wealth gap", "social", "unrest"],
+      "band7Model": "A widening wealth gap can give rise to deepening social unrest and erode public trust.",
+      "whyVi": "'The rich-poor gap getting wider' thiếu cấu trúc danh từ chuẩn; dùng 'A widening wealth gap' và 'give rise to social unrest'."
+    }
+  ],
+  "upgradeDrills": [
+    {
+      "id": "up-t1-1",
+      "task": "Task 1",
+      "focus": "Chính tả + Từ loại + Văn phong Task 1",
+      "band5Text": "The chart give informations about how many percent of peoples used car in 2010, it was very big.",
+      "errorTags": ["give → gives / illustrates (S–V)", "informations → information (không đếm được)", "percent → percentage (từ loại)", "peoples → people / residents", "comma splice → mệnh đề quan hệ", "very big → the largest proportion"],
+      "taskHint": "Sửa lỗi chia động từ, danh từ không đếm được, đổi 'percent' thành 'percentage', sửa lỗi nối 2 mệnh đề bằng dấu phẩy và nâng cấp 'very big'.",
+      "band7Model": "The chart illustrates the percentage of residents who commuted by private car in 2010, which accounted for the largest proportion.",
+      "upgradeNotes": [
+        "Thay 'give informations' bằng động từ học thuật 'illustrates' + danh từ đúng.",
+        "Phân biệt chuẩn từ loại: 'the percentage of' (danh từ) thay vì 'how many percent'.",
+        "Loại bỏ comma splice và tính từ văn nói 'very big' bằng mệnh đề quan hệ 'which accounted for the largest proportion'."
+      ]
+    },
+    {
+      "id": "up-t1-2",
+      "task": "Task 1",
+      "focus": "Thì động từ + Liệt kê máy móc (Line Graph)",
+      "band5Text": "In 1990, internet users is 5%. In 2000, it is 20%. In 2010, it growed very fast to 65%.",
+      "errorTags": ["is → was (quá khứ 1990/2000)", "growed → grew (bất quy tắc)", "3 câu ngắn rời rạc → gộp 1 câu phức", "very fast → rapidly / sharply"],
+      "taskHint": "Chia đúng thì quá khứ đơn, sửa bất quy tắc 'growed' và gộp 3 câu liệt kê rời rạc thành 1 câu có cấu trúc tăng trưởng mạch lạc.",
+      "band7Model": "Starting at just 5% in 1990, the proportion of internet users climbed to 20% in 2000 before surging sharply to 65% by 2010.",
+      "upgradeNotes": [
+        "Sửa sai thì hiện tại ở mốc quá khứ và lỗi bất quy tắc 'growed' → 'grew / surged'.",
+        "Dùng cụm phân từ 'Starting at...' + 'before + V-ing' để nối 3 mốc năm thành một mạch mượt mà."
+      ]
+    },
+    {
+      "id": "up-t1-3",
+      "task": "Task 1",
+      "focus": "So sánh số liệu (Bar Chart)",
+      "band5Text": "Japan spent 400 dollars on food, it was more higher than Vietnam which only 150 dollars.",
+      "errorTags": ["more higher → significantly higher (so sánh kép)", "comma splice → whereas / compared with", "which only 150 → thiếu động từ (spent only $150)"],
+      "taskHint": "Bỏ so sánh kép 'more higher', sửa mệnh đề thiếu động từ 'which only 150' và dùng liên từ tương phản.",
+      "band7Model": "Japanese households spent $400 on food, a figure significantly higher than the $150 recorded in Vietnam.",
+      "upgradeNotes": [
+        "Loại bỏ lỗi sai ngữ pháp sơ đẳng 'more higher'.",
+        "Dùng đồng vị ngữ 'a figure significantly higher than...' để so sánh gọn và chặt chẽ."
+      ]
+    },
+    {
+      "id": "up-t1-4",
+      "task": "Task 1",
+      "focus": "Từ vựng tỷ trọng & chính tả (Pie Chart)",
+      "band5Text": "Coal was the biggest part with 45 percents, and solar was very small, only 2% in total energy.",
+      "errorTags": ["45 percents → 45% (không thêm s)", "the biggest part → the largest share / dominant source", "very small → a negligible proportion of"],
+      "taskHint": "Bỏ 's' sau percent, thay 'biggest part' và 'very small' bằng cụm từ tỷ trọng học thuật.",
+      "band7Model": "Coal constituted the largest share of energy production at 45%, whereas solar power represented a negligible 2%.",
+      "upgradeNotes": [
+        "'Percent' không bao giờ có 's' số nhiều khi đi sau số.",
+        "Thay 'biggest part / very small' bằng 'constituted the largest share' và 'represented a negligible 2%'."
+      ]
+    },
+    {
+      "id": "up-t1-5",
+      "task": "Task 1",
+      "focus": "Câu bị động & liên từ trình tự (Process)",
+      "band5Text": "First, workers collect plastic bottles, and then a machine wash them, and then they cut them into small piece.",
+      "errorTags": ["a machine wash → are washed (bị động + S-V)", "and then lặp 2 lần → subsequently / following this", "small piece → small pieces / flakes"],
+      "taskHint": "Chuyển sang thể bị động cho quy trình sản xuất, thay 'and then' lặp lại và thêm số nhiều cho 'piece'.",
+      "band7Model": "Initially, discarded plastic bottles are collected and thoroughly washed before being shredded into small flakes.",
+      "upgradeNotes": [
+        "Quy trình nhân tạo ưu tiên bị động ('are collected and washed') để giữ giọng văn khách quan.",
+        "Dùng 'before being + V3' giúp nối hai bước liên tiếp không bị lặp 'and then'."
+      ]
+    },
+    {
+      "id": "up-t1-6",
+      "task": "Task 1",
+      "focus": "Giới từ phương hướng & thì (Map)",
+      "band5Text": "In 2020, the old park in the east of the city is destroyed and they build a car park.",
+      "errorTags": ["is destroyed → was demolished (thì quá khứ năm 2020)", "they build → was replaced by (tránh 'they' mơ hồ)", "destroyed → cleared / demolished (từ vựng bản đồ)"],
+      "taskHint": "Sửa thì quá khứ cho mốc 2020, bỏ đại từ 'they' không rõ ràng và dùng động từ mô tả quy hoạch đô thị.",
+      "band7Model": "By 2020, the old park in the east of the city had been demolished to accommodate a new car park.",
+      "upgradeNotes": [
+        "Thay 'they build' bằng cấu trúc bị động 'had been demolished to accommodate...' tự nhiên cho Map.",
+        "Dùng 'demolished' hoặc 'cleared' thay cho 'destroyed' (quá cảm tính)."
+      ]
+    },
+    {
+      "id": "up-t1-7",
+      "task": "Task 1",
+      "focus": "Tổng hợp dữ liệu bảng (Table)",
+      "band5Text": "Overall, London have the longest railway with 402 km, and Kyoto have the shortest with 11 km, Tokyo have most passengers.",
+      "errorTags": ["London/Kyoto/Tokyo have → has / boasted (S-V số ít)", "comma splice → liên kết chặt bằng whereas / while", "most passengers → the highest annual ridership"],
+      "taskHint": "Sửa lỗi chia động từ số ít cho tên thành phố và nâng cấp thành 1 câu Overview chuẩn Band 7.",
+      "band7Model": "Overall, London boasted the longest underground network at 402 km compared with Kyoto's mere 11 km, whereas Tokyo recorded the highest annual ridership.",
+      "upgradeNotes": [
+        "Tên thành phố/quốc gia là chủ ngữ số ít, cần động từ chia số ít ('boasted', 'recorded').",
+        "Thêm 'mere' trước '11 km' để nhấn mạnh độ tương phản mà không dùng tính từ cảm tính."
+      ]
+    },
+    {
+      "id": "up-t1-8",
+      "task": "Task 1",
+      "focus": "Ước lượng & ngôn ngữ dự báo (Future Trend)",
+      "band5Text": "In 2040, renewable energy will definitely rise to 70%, while oil will drop to 10%.",
+      "errorTags": ["will definitely → is projected / forecast to (ngôn ngữ dự báo)", "while oil will drop → whereas oil usage is expected to decline"],
+      "taskHint": "Tránh khẳng định chắc nịch 'will definitely' với số liệu tương lai; chuyển sang ngôn ngữ dự báo học thuật.",
+      "band7Model": "By 2040, renewable energy consumption is projected to climb to 70%, whereas reliance on oil is forecast to decline to 10%.",
+      "upgradeNotes": [
+        "Số liệu tương lai trên biểu đồ là dự báo, tuyệt đối tránh 'definitely' hay 'certainly'.",
+        "Dùng 'is projected to / is forecast to' ghi điểm Lexical Resource và Task Achievement."
+      ]
+    },
+    {
+      "id": "up-t2-1",
+      "task": "Task 2",
+      "focus": "Danh từ không đếm được + Lập luận chung chung",
+      "band5Text": "Nowadays, many young peoples don't have knowledges about history because they think it is boring.",
+      "errorTags": ["peoples → people / young individuals", "don't → do not (tránh viết tắt)", "knowledges → knowledge (không đếm được)", "boring → irrelevant / unengaging"],
+      "taskHint": "Sửa dạng viết tắt, danh từ không đếm được, và thay 'boring' bằng lý do học thuật cụ thể.",
+      "band7Model": "In contemporary society, many young individuals possess limited historical knowledge because they perceive the subject as largely irrelevant to modern careers.",
+      "upgradeNotes": [
+        "Không bao giờ dùng viết tắt ('don't') trong bài viết Task 2 học thuật.",
+        "'Knowledge' và 'people' (nghĩa mọi người) không thêm 's'; thay 'boring' bằng 'largely irrelevant to modern careers'."
+      ]
+    },
+    {
+      "id": "up-t2-2",
+      "task": "Task 2",
+      "focus": "Mở bài học thuật & Thesis rõ lập trường",
+      "band5Text": "Technology is very important in our life today. Some people think it is good, some think it is bad. I will discuss both in this essay.",
+      "errorTags": ["in our life → in modern society (tránh ngôi 1 số nhiều)", "good / bad → beneficial / detrimental", "I will discuss both → nêu lập trường rõ ràng (Thesis Statement)"],
+      "taskHint": "Paraphrase đề bài tự nhiên hơn, bỏ từ 'good/bad' và viết Thesis Statement thể hiện quan điểm rõ.",
+      "band7Model": "Rapid technological advancement has transformed modern life, sparking debate over whether its impact is predominantly beneficial or harmful. While automation carries social risks, I believe its overall benefits far outweigh these drawbacks.",
+      "upgradeNotes": [
+        "Tránh câu sáo rỗng 'Technology is very important in our life today' và 'I will discuss both'.",
+        "Một câu Thesis đạt Band 7+ cần trả lời trực tiếp câu hỏi đề bài ngay ở phần mở bài."
+      ]
+    },
+    {
+      "id": "up-t2-3",
+      "task": "Task 2",
+      "focus": "Chính tả + Cấu trúc điều kiện (Environment)",
+      "band5Text": "Goverment must make strict law to stop factories pollute river, otherwise enviroment will be destroy.",
+      "errorTags": ["Goverment → Governments (chính tả + số nhiều)", "stop factories pollute → prevent factories from polluting", "enviroment → the environment (chính tả)", "will be destroy → will be severely damaged (bị động)"],
+      "taskHint": "Sửa 2 lỗi chính tả phổ biến ('Goverment', 'enviroment'), sửa cấu trúc 'prevent... from V-ing' và chia đúng bị động.",
+      "band7Model": "Governments must enforce stringent regulations to prevent factories from polluting waterways; otherwise, local ecosystems will suffer irreversible damage.",
+      "upgradeNotes": [
+        "Kiểm tra kỹ chính tả các từ tần suất cao: 'government', 'environment'.",
+        "Dùng đúng cấu trúc động từ 'prevent + O + from + V-ing'."
+      ]
+    },
+    {
+      "id": "up-t2-4",
+      "task": "Task 2",
+      "focus": "Lỗi sai từ loại & ví dụ sáo rỗng (Health)",
+      "band5Text": "Eat fast food is very harm for health. According to a research, 80% of people get sick from burger.",
+      "errorTags": ["Eat → Eating (chủ ngữ V-ing)", "very harm → highly detrimental / harmful", "a research → research (không đếm được)", "80% bịa đặt sáo rỗng → ví dụ logic thực tế"],
+      "taskHint": "Đổi động từ làm chủ ngữ sang V-ing, sửa từ loại 'harm' → 'harmful/detrimental', bỏ 'a' trước 'research' và bỏ số liệu bịa đặt.",
+      "band7Model": "Regularly consuming ultra-processed fast food is highly detrimental to cardiovascular health, as excessive saturated fat and sodium gradually trigger chronic illnesses such as hypertension.",
+      "upgradeNotes": [
+        "Không bịa số liệu kiểu 'According to a research, 80%...' — giám khảo dễ đánh giá thiếu tự nhiên.",
+        "Thay bằng giải thích cơ chế nhân quả thực tế ('saturated fat and sodium trigger hypertension')."
+      ]
+    },
+    {
+      "id": "up-t2-5",
+      "task": "Task 2",
+      "focus": "Tính liên kết & tránh tuyệt đối hoá (Crime)",
+      "band5Text": "All criminals are bad people, so putting them in jail forever is the only way to keep society safe.",
+      "errorTags": ["All / forever / the only way → ngôn ngữ cực đoan tuyệt đối hoá", "bad people → văn nói thiếu khách quan", "keeping → giảm cực đoan bằng modal verbs (may/can)"],
+      "taskHint": "Giảm tuyệt đối hoá ('all', 'forever', 'only way') bằng ngôn ngữ học thuật thận trọng (hedging) và lập luận cân bằng.",
+      "band7Model": "Although custodial sentences are essential for isolating violent offenders, relying solely on harsh imprisonment often fails to address the socioeconomic root causes of crime.",
+      "upgradeNotes": [
+        "Band 7+ dùng hedging ('often fails', 'violent offenders') thay cho nhận định phiến diện ('all criminals', 'forever').",
+        "Mở đầu bằng mệnh đề nhượng bộ 'Although...' giúp bài có chiều sâu phản biện."
+      ]
+    },
+    {
+      "id": "up-t2-6",
+      "task": "Task 2",
+      "focus": "Cụm từ & từ vựng Giáo dục (Education)",
+      "band5Text": "Students should learn soft skills because when they go to work, boss like people who can talk well with team.",
+      "errorTags": ["go to work → enter the workforce", "boss like → employers favour (S-V + register)", "talk well with team → communicate effectively and collaborate"],
+      "taskHint": "Nâng cấp từ vựng văn nói ('go to work', 'boss like', 'talk well') thành văn phong học thuật.",
+      "band7Model": "Students ought to develop interpersonal skills early, as employers increasingly favour candidates who can communicate clearly and collaborate effectively within diverse teams.",
+      "upgradeNotes": [
+        "Thay 'boss like' bằng 'employers increasingly favour', và 'talk well' bằng 'communicate clearly and collaborate effectively'."
+      ]
+    },
+    {
+      "id": "up-t2-7",
+      "task": "Task 2",
+      "focus": "Đoạn thân bài thiếu phát triển ý (Work)",
+      "band5Text": "Work from home has many advantages. People feel happy and save money. They don't need to drive to office.",
+      "errorTags": ["câu quá ngắn và rời rạc", "feel happy → higher job satisfaction", "save money / don't drive → gộp thành chuỗi nhân quả Point–Explain–Impact"],
+      "taskHint": "Gộp 3 câu rời rạc thành một lập luận hoàn chỉnh nêu nguyên nhân và tác động rõ ràng.",
+      "band7Model": "Remote work offers significant financial and lifestyle advantages, primarily by eliminating daily commuting expenses and allowing employees greater flexibility to manage household responsibilities, which boosts overall job satisfaction.",
+      "upgradeNotes": [
+        "Mỗi câu phải đẩy ý tiến lên: bỏ di chuyển → tiết kiệm chi phí & linh hoạt → nâng mức độ hài lòng công việc."
+      ]
+    },
+    {
+      "id": "up-t2-8",
+      "task": "Task 2",
+      "focus": "Kết bài học thuật (Conclusion)",
+      "band5Text": "In conclusion, I think government and people should work together to solve this problem so that our world become better.",
+      "errorTags": ["I think → bỏ thừa / dùng khẳng định tự tin", "government and people → national authorities and citizens", "become better → achieve sustainable progress (S-V + register)"],
+      "taskHint": "Sửa lỗi chia động từ 'world become', bỏ 'I think' dư thừa và chốt lại bằng kết luận súc tích.",
+      "band7Model": "In conclusion, tackling this challenge effectively requires coordinated action between stringent government policies and responsible everyday choices by individual citizens.",
+      "upgradeNotes": [
+        "Không thêm ý mới sáo rỗng ('so that our world becomes better') ở kết bài.",
+        "Tóm tắt trực tiếp 2 vế giải pháp đã phân tích ở thân bài."
+      ]
+    }
+  ],
+  "examPrompts": [
+    {
+      "id": "ex-t1-1",
+      "task": "Task 1",
+      "type": "Line Graph",
+      "minutes": 20,
+      "minWords": 150,
+      "title": "Năng lượng tái tạo 3 quốc gia (2000–2020)",
+      "prompt": "The line graph below compares the percentage of electricity generated from renewable sources in Germany, Spain, and the UK between 2000 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "dataBrief": "Germany: 6% (2000) → 17% (2010) → 45% (2020). Spain: 16% (2000) → 33% (2010) → 44% (2020). UK: 3% (2000) → 7% (2010) → 43% (2020). Điểm nổi bật: cả 3 nước tăng vọt và hội tụ sát nhau ở mức ~43–45% năm 2020; UK tăng nhanh nhất về tốc độ sau 2010."
+    },
+    {
+      "id": "ex-t1-2",
+      "task": "Task 1",
+      "type": "Bar Chart",
+      "minutes": 20,
+      "minWords": 150,
+      "title": "Mức chi tiêu trung bình hàng tuần theo nhóm tuổi",
+      "prompt": "The bar chart illustrates the average weekly expenditure (in USD) on food, housing, and entertainment across three age groups (18–30, 31–55, and 56+) in City X in 2023. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "dataBrief": "18–30: Housing $320, Food $140, Entertainment $110. 31–55: Housing $450, Food $260, Entertainment $80. 56+: Housing $210, Food $220, Entertainment $95. Điểm nổi bật: Nhóm 31–55 chi nhiều nhất cho nhà ở & thực phẩm; nhóm 18–30 dẫn đầu chi cho giải trí."
+    },
+    {
+      "id": "ex-t1-3",
+      "task": "Task 1",
+      "type": "Pie Chart",
+      "minutes": 20,
+      "minWords": 150,
+      "title": "Cơ cấu sử dụng nước theo lĩnh vực (1980 vs 2020)",
+      "prompt": "The two pie charts compare the proportion of freshwater used by four sectors (agriculture, industry, domestic households, and recreation) in Country Y in 1980 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "dataBrief": "1980: Agriculture 68%, Industry 18%, Domestic 10%, Recreation 4%. 2020: Agriculture 52%, Industry 27%, Domestic 16%, Recreation 5%. Điểm nổi bật: Nông nghiệp vẫn chiếm phần lớn nhất nhưng giảm 16 điểm %; Công nghiệp và Hộ gia đình tăng rõ rệt."
+    },
+    {
+      "id": "ex-t1-4",
+      "task": "Task 1",
+      "type": "Table",
+      "minutes": 20,
+      "minWords": 150,
+      "title": "Chỉ số du lịch tại 5 thành phố châu Âu (2022)",
+      "prompt": "The table below shows data on international tourist arrivals (millions), average length of stay (nights), and total tourism revenue (billion EUR) in five European cities in 2022. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "dataBrief": "Paris: 19.2M | 3.4 nights | €21.5B. London: 18.8M | 4.8 nights | €24.0B. Rome: 10.5M | 3.1 nights | €11.2B. Barcelona: 9.8M | 2.9 nights | €10.4B. Prague: 7.2M | 2.5 nights | €5.8B. Điểm nổi bật: Paris đón đông khách nhất, nhưng London có thời gian lưu trú dài nhất và doanh thu cao nhất."
+    },
+    {
+      "id": "ex-t1-5",
+      "task": "Task 1",
+      "type": "Process Diagram",
+      "minutes": 20,
+      "minWords": 150,
+      "title": "Quy trình sản xuất giấy tái chế",
+      "prompt": "The diagram shows the stages involved in the recycling of waste paper into new paper products. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "dataBrief": "7 bước chính: (1) Thu gom & phân loại giấy thải; (2) Ngâm nước nóng & hoá chất tạo bột giấy (pulping); (3) Lọc tạp chất & ghim kim loại; (4) Khử mực (de-inking) bằng bọt khí; (5) Tẩy trắng & cán mỏng; (6) Sấy khô qua trục lăn nhiệt; (7) Cuộn thành cuộn giấy thành phẩm."
+    },
+    {
+      "id": "ex-t1-6",
+      "task": "Task 1",
+      "type": "Map",
+      "minutes": 20,
+      "minWords": 150,
+      "title": "Quy hoạch khuôn viên trường đại học (2005 vs Hiện tại)",
+      "prompt": "The maps illustrate the changes made to the campus of Greenfield University between 2005 and the present day. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "dataBrief": "Phía Bắc: Bãi đỗ xe cũ bị dỡ bỏ → xây Trung tâm Khoa học (Science Hub) & khu đi bộ. Trung tâm: Thư viện giữ nguyên nhưng mở rộng gấp đôi về phía Đông; Bãi cỏ chính thu hẹp. Phía Nam: Ký túc xá cũ phá bỏ → 2 toà ký túc xá cao tầng + trạm xe buýt mới ở cổng Nam."
+    },
+    {
+      "id": "ex-t2-1",
+      "task": "Task 2",
+      "type": "Opinion (Agree / Disagree)",
+      "minutes": 40,
+      "minWords": 250,
+      "title": "Thuế cao với đồ uống có đường",
+      "prompt": "Some health experts suggest that governments should impose heavy taxes on sugary drinks to reduce obesity rates. To what extent do you agree or disagree?",
+      "dataBrief": "Gợi ý hướng bài (Balanced/Partly Agree): Ủng hộ thuế đường (tăng giá làm giảm tiêu thụ bốc đồng + tạo nguồn thu trợ giá rau quả/y tế), nhưng nhấn mạnh thuế đơn lẻ chưa đủ — cần kết hợp giáo dục dinh dưỡng ở trường học và nhãn cảnh báo minh bạch."
+    },
+    {
+      "id": "ex-t2-2",
+      "task": "Task 2",
+      "type": "Discussion (Both Views + Opinion)",
+      "minutes": 40,
+      "minWords": 250,
+      "title": "Học trực tuyến vs Học trực tiếp ở bậc đại học",
+      "prompt": "Some people think that university lectures should be delivered completely online, while others believe in-person classes remain irreplaceable. Discuss both views and give your own opinion.",
+      "dataBrief": "Gợi ý hướng bài: View 1 (Online): linh hoạt thời gian, tiết kiệm chi phí đi lại/ký túc xá, tiếp cận học liệu toàn cầu. View 2 (In-person): tương tác phòng lab/thảo luận trực tiếp, kỷ luật học tập, kết nối bạn bè/giảng viên. Kết luận: mô hình kết hợp (blended learning) tối ưu nhất."
+    },
+    {
+      "id": "ex-t2-3",
+      "task": "Task 2",
+      "type": "Advantages / Disadvantages",
+      "minutes": 40,
+      "minWords": 250,
+      "title": "Lao động trẻ nhảy việc thường xuyên",
+      "prompt": "In many countries, young professionals change jobs much more frequently than previous generations did. Do the advantages of this trend outweigh the disadvantages?",
+      "dataBrief": "Gợi ý hướng bài: Lợi ích (tăng lương nhanh hơn, đa dạng kỹ năng, tránh trì trệ ở môi trường độc hại) vs Bất lợi (thiếu chuyên môn sâu dài hạn, khó xây uy tín nội bộ, doanh nghiệp tốn chi phí tuyển dụng lại). Chọn 1 phía rõ và giải thích vì sao phía đó nặng ký hơn."
+    },
+    {
+      "id": "ex-t2-4",
+      "task": "Task 2",
+      "type": "Problem & Solution",
+      "minutes": 40,
+      "minWords": 250,
+      "title": "Rác thải nhựa dùng một lần ở các thành phố lớn",
+      "prompt": "Plastic packaging and single-use items continue to pollute cities and waterways worldwide. What are the main causes of this problem, and what measures can be taken to solve it?",
+      "dataBrief": "Gợi ý hướng bài: Causes (giá nhựa nguyên sinh rẻ + thói quen tiện lợi của chuỗi giao đồ ăn + thiếu hệ thống phân loại rác tại nguồn). Solutions (luật trách nhiệm nhà sản xuất + tính phí túi/hộp nhựa + chuẩn hoá tái chế đô thị)."
+    },
+    {
+      "id": "ex-t2-5",
+      "task": "Task 2",
+      "type": "Two-Part Question",
+      "minutes": 40,
+      "minWords": 250,
+      "title": "Người trẻ sống một mình tại các siêu đô thị",
+      "prompt": "In many major cities, a growing number of people are choosing to live alone. Why is this happening, and is this a positive or negative trend for society?",
+      "dataBrief": "Gợi ý hướng bài: Trả lời đủ 2 câu hỏi ở 2 đoạn Body riêng: Body 1 (Why: tự chủ tài chính, kết hôn muộn, di cư học tập/làm việc). Body 2 (Positive or Negative: tự do cá nhân nhưng làm trầm trọng thiếu nhà ở, cô đơn và chi phí sống đắt đỏ)."
+    },
+    {
+      "id": "ex-t2-6",
+      "task": "Task 2",
+      "type": "Positive / Negative Development",
+      "minutes": 40,
+      "minWords": 250,
+      "title": "Trí tuệ nhân tạo hỗ trợ học sinh làm bài tập",
+      "prompt": "Many school and university students now rely on artificial intelligence tools to assist with their assignments. Is this a positive or negative development?",
+      "dataBrief": "Gợi ý hướng bài: Nếu dùng có kiểm soát: gia sư 24/7 cá nhân hoá, hỗ trợ sửa ngữ pháp & brainstorm ý tưởng. Rủi ro lớn nếu lạm dụng: sao chép thụ động, teo tư duy phản biện, khó đánh giá năng lực thật. Đề xuất ranh giới sử dụng minh bạch."
+    }
+  ]
+}
