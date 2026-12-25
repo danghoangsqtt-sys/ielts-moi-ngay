@@ -3856,3 +3856,17 @@ body.xmas-still .xmas-scene .tw,body.xmas-still .xmas-scene .wave{animation:none
 body.xmas-deco .game-tile,body.xmas-deco .arena-card,body.xmas-deco .lib-card,body.xmas-deco .lib-mini,body.xmas-deco .lib-panel,body.xmas-deco .ml-entry{box-shadow:inset 0 3px 0 rgba(212,76,71,.85)}
 body.xmas-deco .game-tile:nth-child(even),body.xmas-deco .lib-mini:nth-child(even),body.xmas-deco .arena-card:nth-child(even),body.xmas-deco .lib-card:nth-child(even){box-shadow:inset 0 3px 0 rgba(68,131,97,.85)}
 @media (min-width:1240px){body.xmas .tabs::before{content:"🎄 IELTS Mỗi Ngày"}}
+.wb-practice fieldset { min-width:0; margin:16px 0; padding:12px; border:1px solid #8996a866; border-radius:14px }
+.wb-practice legend { font-weight:700; padding:0 6px }
+.wb-practice fieldset > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr)); gap:12px }
+.wb-practice label { display:grid; align-content:start; gap:5px; min-width:0; overflow-wrap:anywhere }
+.wb-practice .wb-open { grid-column:1/-1 }
+.wb-practice :is(input,textarea,select) { box-sizing:border-box; width:100%; min-width:0; min-height:44px; padding:9px; font:inherit; border:1px solid #8996a8; border-radius:9px }
+.wb-practice [aria-invalid=true] { border:2px solid #c75138 }
+.wb-practice [role=status] { font-weight:600; line-height:1.6 }
+.wb-practice { min-width:0 }
+.wb-practice [hidden] { display:none }
+@media (min-width: 1024px) {
+  .wb-layout { display:grid; grid-template-columns:minmax(0, 3fr) minmax(300px, 2fr); gap:16px }
+  .wb-sheet { position:sticky; top:90px; align-self:start }
+}

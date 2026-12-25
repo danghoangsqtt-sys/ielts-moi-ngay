@@ -58,8 +58,22 @@ try {
   check(!!st, 'Tự thêm chủ đề của lộ trình vào Ôn tập', st ? `${st.pri} thẻ · ${st.lessons.join(', ')}` : '');
   // v1.95–1.99: người học mới có sẵn bộ Cork (pri 2) và "Bài viết của bạn" nên đủ thẻ ưu tiên; Gia đình A2 chờ tới lượt
   check(st && st.lessons.some((l) => /Cork/.test(l)), 'Bộ ưu tiên Cork có sẵn cho người học mới', st ? st.lessons.join(', ') : '');
-  const firstFresh = await c.eval(`import('./js/srs.js').then(async (m) => (await m.queueInfo()).fresh[0]?.pri || 0)`);
-  check(firstFresh >= 1, 'Thẻ ưu tiên được học trước thẻ khác', String(firstFresh));
+  // SPEC v3.22: focus and today's expressions precede the course priority tier.
+  const order = await c.eval(`(async () => {
+    const {queueInfo} = await import('./js/srs.js');
+    const {dstr} = await import('./js/utils.js');
+    const today = dstr();
+    const {cards, fresh} = await queueInfo();
+    const ordinary = c => !c.focus && c.xday !== today;
+    const priorities = cards.filter(c => !c.seen && ordinary(c)).map(c => c.pri || 0).sort((a,b) => b-a);
+    const actual = fresh.filter(ordinary).map(c => c.pri || 0);
+    const tiers = fresh.map(c => c.focus ? 0 : c.xday === today ? 1 : 2);
+    return {actual, expected: priorities.slice(0, actual.length), tiers};
+  })()`);
+  check(order.actual[0] >= 1 && order.actual.every((v,i) => v === order.expected[i]) &&
+    order.tiers.every((v,i) => !i || order.tiers[i-1] <= v),
+    'Thẻ ưu tiên lộ trình đứng sau thẻ đánh dấu và cách nói hôm nay, trước thẻ thường',
+    `${order.actual.length} thẻ · mức đầu ${order.actual[0]} · kỳ vọng ${order.expected[0]}`);
 
   // 2. Kho bài → banner Lộ trình học → danh sách bước
   await tab('Kho bài'); await until(`!!document.querySelector('#pathB')`);
@@ -78,10 +92,20 @@ try {
   // 3. Đã học đủ 40 thẻ mới hôm nay + đã làm bài đầu vào → Bước tiếp theo dẫn tới bài ngữ pháp
   await db(`async (m) => { const cs = await m.all('cards'); await m.putMany('cards', cs.map((x) => ({ ...x, seen: true, due: Date.now() + 5 * 864e5, interval: 5 }))); await m.setMeta('placement', { date: '2026-12-01', bands: {}, overall: 3, focus: [] }); const u = await import('./js/utils.js'); await m.setMeta('newToday', { date: u.dstr(), count: 40 }); return 1; }`);
   await load(); await tab('Hôm nay');
-  const nx = await until(`document.querySelector('#view:not([inert]) [data-next]')?.innerText`);
+  const nx = await until(`(() => {
+    const card = document.querySelector('#view:not([inert]) [data-next]');
+    if (!card?.onclick || !card.querySelector('button') || !card.innerText.includes('Ngữ pháp:')) return false;
+    return card.innerText;
+  })()`);
   check(/Ngữ pháp:/.test(nx || ''), 'Bước tiếp theo là bài ngữ pháp của lộ trình', (nx || '').replace(/\n/g, ' · '));
   await shot('buoc-tiep-theo');
-  await click('[data-next] button'); check(!!(await until(`!!document.querySelector('.gc-slide')`)), 'Mở đúng bài ngữ pháp');
+  const opened = await until(`(() => {
+    const card = document.querySelector('#view:not([inert]) [data-next]');
+    if (!card?.onclick || !card.innerText.includes('Ngữ pháp:')) return false;
+    card.querySelector('button').click();
+    return true;
+  })()`);
+  check(opened && !!(await until(`!!document.querySelector('#view:not([inert]) .gc-slide')`)), 'Mở đúng bài ngữ pháp');
   await click('#backBtn'); check(!!(await until(`document.querySelectorAll('.pstep').length > 20`, 5000)), 'Quay lại từ bài ngữ pháp về Lộ trình học');
   // 4. Qua bài 1 → bước hiện tại đi tiếp; lộ trình thêm chủ đề mới khi thẻ cũ đã học
   await db(`async (m) => { await m.setMeta('gcourse', { done: { g01: { best: 10, day: '2026-12-08' } } }); return 1; }`);

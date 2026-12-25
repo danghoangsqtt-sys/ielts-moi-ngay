@@ -145,9 +145,19 @@ async function runQuiz(el, C, i, ctx) {
     };
   };
   const check = async (ok) => {
+    if (st.res) return;
     st.res = ok ? 'ok' : 'bad';
-    if (ok) { st.score++; if (!paid) { await ctx.bump('grammar'); await ctx.award('gra', GC_EXP); } }
-    draw();
+    // Keep the current question locked until its reward has been recorded.
+    const question = $(el, '.gc-q');
+    el.querySelectorAll('button, #gcAns').forEach(control => { control.disabled = true; });
+    if (ok) {
+      st.score++;
+      if (!paid) {
+        try { await ctx.bump('grammar'); await ctx.award('gra', GC_EXP); }
+        catch { toast('Chưa lưu được tiến độ hoặc EXP của câu này.'); }
+      }
+    }
+    if (question && el.contains(question)) draw();
   };
   const finish = async () => {
     const pass = st.score >= PASS; const first = !P0.done[L.id];

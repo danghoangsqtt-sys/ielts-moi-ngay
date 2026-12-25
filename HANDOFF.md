@@ -1,5 +1,17 @@
 # IELTS Mỗi Ngày · Bàn giao giữa các AI
 
+## 25/12/2026 · Ngữ pháp và lộ trình · cục bộ
+
+- `js/grammar.js` khóa câu khi đang lưu EXP, tránh nhận hai lần và tránh vẽ lại câu cũ khi đổi màn hình.
+- `tests/grammar-play.mjs` đợi phản hồi thực tế và chuyển thẻ. `tests/grammar-daily-play.mjs` kiểm tra bấm đúp. `tests/path-play.mjs` kiểm tra đúng thứ tự focus → xday hôm nay → pri theo SPEC và đợi nút có thể mở bài.
+- Đạt 213/213 bước ngữ pháp, 6/6 ngữ pháp hằng ngày, 12/12 lộ trình, 29/29 bộ không cần trình duyệt và build production. Chưa xử lý play3d và world39.
+
+## 25/12/2026 · Workbook Band 4–5 · ielts-v208 · cục bộ
+
+- Thêm tab Workbook trong `js/band45.js`, `js/b45-workbook.js`, 78 ảnh ở `assets/workbook45`, cập nhật `sw.js` và mốc cache trong `tests/xmas.mjs`.
+- Đối chiếu bằng `scripts/verify-workbook45.py` và `tests/b45-workbook.mjs`. Xem bảng trang và giới hạn tại `docs/workbook45-verification.md`.
+- Đã nhập Track 01–23 từ Audio Complete IELTS.zip vào `assets/audio/band45/workbook`. Phiếu tương tác trong `js/wb45-practice.js` và `js/wb45-u*.js` có 1.204 ô tự chấm, 101 ô đối chiếu. Giao diện trong `styles.css`, kiểm thử thêm ở `tests/band45.mjs`. Bài lưu cục bộ. Cần thẩm định thêm các phương án tương đương và câu mâu thuẫn trang 31.
+
 ## Phiên 24/12/2026 — Đợt 5 (`v3.30.2` · `ielts-v207` · **chưa đẩy `main`**)
 
 - **Mục tiêu:** Trang trí Noel không ảnh hưởng việc học (phiên brainstorm `docs/brainstorm/session-2026-12-24-noel-decor.md`).

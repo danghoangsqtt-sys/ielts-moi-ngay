@@ -154,6 +154,51 @@ try {
   // Test 4: Unit 1 Workspace — Từ vựng (Flashcard 4 tầng) & Ngữ pháp (Lý thuyết + Bài tập)
   await cdp.eval(`document.querySelector('[data-open-unit="u01"]').click()`);
   assert(await waitFor(cdp, `document.querySelector('#b45StartFc')`, 4000), 'Không mở được Unit 1');
+  await cdp.eval(`document.querySelector('[data-utab="workbook"]').click()`);
+  assert(await waitFor(cdp, `document.querySelector('.wb-practice input')`), 'Thiếu phiếu Workbook');
+  const practice = await cdp.eval(`(() => {
+    const root = document.querySelector('#b45Workbook');
+    const find = s => root.querySelector(s);
+    const [one,two] = root.querySelectorAll('.wb-practice input');
+    one.value = 'E, D, A';
+    two.value = '9';
+    for (const field of [one,two]) field.dispatchEvent(new Event('input',{bubbles:true}));
+    find('.wb-practice button').click();
+    const score = find('.wb-practice [role=status]').textContent;
+    const overflow = document.documentElement.scrollWidth > innerWidth + 2;
+    find('[data-next]').click();
+    const open = root.querySelectorAll('.wb-practice textarea').length;
+    find('[data-prev]').click();
+    return {score,overflow,open,saved:find('.wb-practice input').value};
+  })()`);
+  assert(practice.score.includes('Đúng 1/19 · Sai 1 · Trống 17') && !practice.overflow &&
+    practice.open === 2 && practice.saved === 'E, D, A', JSON.stringify(practice));
+  const failedPages = await cdp.eval(`(async () => {
+    const {mountPractice,exercises} = await import('./js/wb45-practice.js');
+    const board = document.createElement('div');
+    board.className = 'wb-practice';
+    document.querySelector('#b45Workbook').append(board);
+    const failed = [];
+    for (const [page, groups] of Object.entries(exercises)) {
+      mountPractice(board, page, []);
+      const fields = [...board.querySelectorAll('input,select,textarea')];
+      const answers = groups.flatMap(g => g[1].split('|'));
+      fields.forEach((field,i) => {
+        const answer = answers[i].split('/')[0].replaceAll('~', ', ');
+        field.value = field.tagName === 'SELECT'
+          ? [...field.options].find(o => o.value.toLowerCase() === answer.toLowerCase())?.value : answer;
+      });
+      board.querySelector('button').click();
+      if (fields.length !== answers.length || board.querySelector('[aria-invalid=true]') ||
+        document.documentElement.scrollWidth > innerWidth + 2) failed.push(page);
+    }
+    board.remove();
+    return failed;
+  })()`);
+  assert(!failedPages.length, 'Workbook trang lỗi ' + failedPages.join(', '));
+  console.log('✓ Workbook 60 trang · lưu nháp, chấm điểm, hiển thị trên điện thoại');
+  await cdp.eval(`document.querySelector('[data-utab="vocab"]').click()`);
+  assert(await waitFor(cdp, `document.querySelector('#b45StartFc')`), 'Không quay lại từ Workbook');
   await cdp.eval(`document.querySelector('#b45StartFc').click()`);
   assert(await waitFor(cdp, `document.querySelector('#fcFlipBtn')`, 3000), 'Không mở được Flashcard 4 tầng');
   await cdp.eval(`document.querySelector('#fcFlipBtn').click()`);

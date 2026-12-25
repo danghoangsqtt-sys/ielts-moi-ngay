@@ -33,11 +33,16 @@ class CDP {
 const ANSWER = `async (q, right) => {
   const w = (ms) => new Promise((r) => setTimeout(r, ms)); const $ = (s) => document.querySelector(s); const $$ = (s) => [...document.querySelectorAll(s)];
   if (q.type === 'mcq') { $('[data-o="' + (right ? q.a : (q.a + 1) % q.options.length) + '"]').click(); }
-  else if (q.type === 'fill') { const i = $('#gcAns'); i.value = right ? q.a[0] : 'zzz'; i.dispatchEvent(new Event('input')); $('#gcNext').click(); }
+  else if (q.type === 'fill') { const i = $('#gcAns'); i.value = right ? (Array.isArray(q.a) ? q.a[0] : q.a) : 'zzz'; i.dispatchEvent(new Event('input')); $('#gcNext').click(); }
   else if (q.type === 'order') { let rest = q.a.toLowerCase(); while (rest.trim()) { const b = $$('[data-pk]').find((b) => rest.trim().startsWith(b.textContent.toLowerCase())); if (!b) break; rest = rest.trim().slice(b.textContent.length); b.click(); await w(20); } $('#gcNext').click(); }
   else if (q.type === 'spot') { $('[data-tk="' + q.w + '"]').click(); await w(60); $('[data-fx="' + (right ? q.a : (q.a + 1) % q.fix.length) + '"]').click(); }
   else if (q.type === 'sort') { q.items.forEach(([t, b], k) => { const btn = $$('[data-sr]').find((x) => x.closest('.gc-srow').querySelector('b').textContent === t && +x.dataset.sb === (right || k ? b : (b + 1) % q.bins.length)); btn.click(); }); await w(40); $('#gcNext').click(); }
-  await w(120); return document.querySelector('.card p')?.textContent || '';
+  const deadline = Date.now() + 10000;
+  while (!$('.gc-q')?.parentElement.querySelector('.explain')) {
+    if (Date.now() > deadline) throw new Error('Không thấy phản hồi cho ' + q.type);
+    await w(25);
+  }
+  return $('.gc-q').parentElement.querySelector('p').textContent;
 }`;
 
 let ws, n = 0;
@@ -75,19 +80,23 @@ try {
     check(svg, `${L.id}: thẻ đầu có hình ghi nhớ`, `${nS} thẻ`);
     await snap(L, `${L.id}-hinh-ghi-nho`);
     for (let k = 1; k < nS; k++) {
-      await click('#gcNextS'); await sleep(250);
-      if (k === nS - 2) await c.eval(`document.querySelector('[data-flip]')?.click()`); await sleep(250); await snap(L, `${L.id}-the-${k + 1}`);
+      await click('#gcNextS');
+      if (k === nS - 2) await c.eval(`document.querySelector('[data-flip]')?.click()`);
+      if (SHOTS) await sleep(250);
+      await snap(L, `${L.id}-the-${k + 1}`);
     }
     check(!!(await c.eval(`!!document.querySelector('#gcGo') && !!document.querySelector('#gcGame')`)), `${L.id}: thẻ cuối có nút Luyện tập và Game`);
-    await click('#gcGo'); await sleep(200);
+    await click('#gcGo');
     let okN = 0;
     for (const [k, q] of L.quiz.entries()) {
+      if (!await until(`!!document.querySelector('.gc-q') && !document.querySelector('.gc-q').parentElement.querySelector('.explain')`))
+        throw new Error(`${L.id}: chưa mở câu ${k+1}`);
       const right = !(li === 0 && k === 1);
       if (q.type === 'spot' || q.type === 'sort') { /* chụp trước khi trả lời */ await snap(L, `${L.id}-cau-${k + 1}-${q.type}`); }
       const res = await c.eval(`(${ANSWER})(${JSON.stringify(q)}, ${right})`);
       if (res.includes('Chính xác') === right) okN++; else console.log('    lệch', L.id, k + 1, q.type, res);
       if ((q.type === 'spot' || q.type === 'sort') && SHOT_L.has(L.id)) await shot(`${L.id}-cau-${k + 1}-${q.type}-ket-qua`);
-      await click('#gcNext'); await sleep(150);
+      await click('#gcNext');
     }
     check(okN === L.quiz.length, `${L.id}: chấm đúng cả ${L.quiz.length} câu`, `${okN}/${L.quiz.length}`);
     const endTxt = await until(`document.querySelector('main').innerText.includes('Đúng ') && document.querySelector('main').innerText`);
@@ -104,7 +113,15 @@ try {
       const it = L.game.items.find(([t]) => t.replace(/\[(?:[SVOCPTMX]:)?([^\]]+)\]/g, '$1') === txt && (!hl || t.includes('[' + hl + ']')));
       if (!it) { console.log('    không thấy thẻ', txt); break; }
       if (g === 3) await snap(L, `${L.id}-game-dang-choi`);
-      await c.eval(`document.querySelector('[data-b="${it[1]}"]').click()`); await sleep(450);
+      await c.eval(`(async () => {
+        const card = document.querySelector('.gc-gcard');
+        document.querySelector('[data-b="${it[1]}"]').click();
+        const deadline = Date.now() + 5000;
+        while (card.isConnected) {
+          if (Date.now() > deadline) throw new Error('Game không chuyển thẻ ${L.id}');
+          await new Promise(resolve => setTimeout(resolve, 25));
+        }
+      })()`);
     }
     const gEnd = await until(`!!document.querySelector('#gAgain') && document.querySelector('.gc-game').innerText`, 5000);
     check(/điểm/.test(gEnd || '') && /Đúng (\d+)\/\1/.test(gEnd || ''), `${L.id}: game chơi hết, đúng tất cả`, (gEnd || '').split('\n').slice(1, 3).join(' · '));

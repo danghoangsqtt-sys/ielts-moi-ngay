@@ -1,6 +1,7 @@
 // Khóa học Ôn Tập Trung Band 4–5 (Complete IELTS Bands 4–5 · 10 Units + Writing Reference · Phase 20A v1.66.0).
 // Kiến trúc Lazy-load theo Unit (data/band45/index.json + writing-ref.json + u01..u10.json).
 // 3 module bắt buộc (Từ vựng 4 tầng + bài tập · Ngữ pháp Lý thuyết + sửa lỗi · Viết 4 bước + bài mẫu highlight + Gemini Grader) + Boss Fight 10 câu.
+import { mountWorkbook } from './b45-workbook.js';
 import { esc, shuffle, norm, wordsOf, toast, dstr } from './utils.js';
 import { getMeta, setMeta, updateMeta } from './db.js';
 import { speak, speakDialog, stopSpeech } from './speech.js';
@@ -725,7 +726,8 @@ async function renderUnitView(el, idx, unitMeta, prog, ctx) {
   };
 
   let bodyHTML = '';
-  if (ui.unitTab === 'vocab') bodyHTML = renderVocabTabHTML(unit, vocab, doneMap[`${unit.id}:vocab`], uKnown, prog);
+  if (ui.unitTab === 'workbook') bodyHTML = '<div class="card" id="b45Workbook"></div>';
+  else if (ui.unitTab === 'vocab') bodyHTML = renderVocabTabHTML(unit, vocab, doneMap[`${unit.id}:vocab`], uKnown, prog);
   else if (ui.unitTab === 'grammar') bodyHTML = renderGrammarTabHTML(unit, gram, doneMap[`${unit.id}:grammar`]);
   else if (ui.unitTab === 'writing') {
     const subnav = proData ? renderWritingProSubnavHTML(unit, wri.task, proData, ui.wSub) : '';
@@ -760,6 +762,7 @@ async function renderUnitView(el, idx, unitMeta, prog, ctx) {
       </div>
     </div>
     <div class="b45-tabs" style="margin-top:12px">
+      ${tabBtn({key: 'workbook', icon: '📘', label: 'Workbook'})}
       ${modsFor(unit, unitMeta).map(tabBtn).join('')}
     </div>
   </div>
@@ -807,6 +810,10 @@ async function renderUnitView(el, idx, unitMeta, prog, ctx) {
     };
   });
 
+  if (ui.unitTab === 'workbook') {
+    mountWorkbook(el.querySelector('#b45Workbook'), unit.num);
+    return;
+  }
   const proCtx = {
     ...ctx,
     rerender: () => viewBand45(el, ctx),

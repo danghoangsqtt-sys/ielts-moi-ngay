@@ -1,5 +1,5 @@
 // Service worker: chạy offline + thông báo Từ vựng Màn hình khóa tương tác (Phase 9 · v1.53.0).
-const VERSION = 'ielts-v207';
+const VERSION = 'ielts-v208';
 // Gói hình game lưu ở kho riêng: đổi mã app (VERSION) không phải tải lại hình. Sửa hình thì tăng số này.
 const ASSET_CACHE = 'ielts-assets-v10';
 // Kho âm thanh Neural HD & nhạc Lofi Pomodoro lưu bền vững qua các bản cập nhật app
@@ -12,6 +12,8 @@ const MODELS = [
   './assets/w3d/world.glb', './assets/w3d/td_props.glb', './assets/w3d/weapons.glb', './assets/w3d/creatures.glb', './assets/w3d/mobanims.glb', './assets/w3d/mobarms.glb', './assets/w3d/skel_minion.glb', './assets/w3d/skel_warrior.glb', './assets/w3d/skel_rogue.glb', './assets/w3d/skel_mage.glb', './assets/w3d/anims.glb', './assets/w3d/knight.glb', './assets/w3d/barbarian.glb', './assets/w3d/mage.glb', './assets/w3d/rogue.glb', './assets/w3d/rogue_hooded.glb', './assets/ipa/vocal_tract.glb',
 ];
 const ASSETS = [
+  './js/b45-workbook.js',
+  './js/wb45-practice.js', './js/wb45-u1.js', './js/wb45-u4.js', './js/wb45-u7.js', './js/wb45-u10.js',
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './js/balance.js', './js/utils.js', './js/db.js', './js/migrate.js',
   './js/speech.js', './js/srs.js', './js/reminders.js', './js/vocab-feed.js', './js/chart.js', './js/weekplan.js', './js/rank-sync.js', './js/guard-ui.js', './js/anti-cheat.js', './js/pet-data.js', './js/pet-engine.js', './js/donate-guard.js', './js/checkin-shop.js', './js/pet-widget.js', './js/pet-pvp-core.js', './js/game-quiz.js', './js/pet-pvp-net.js', './js/pet-pvp-ui.js', './js/pet-world-core.js', './js/pet-wild-species.js', './js/pet-world-interior.js', './js/pet-farm-core.js', './js/pet-world-terrain.js', './js/pet-world-arena.js', './js/pet-world-art.js', './js/pet-world-3d-models.js', './js/pet-world.js', './js/rpg-art.js', './js/rpg-data.js', './js/rpg-store.js', './js/grammar.js', './js/grammar-art.js', './js/grammar-daily.js', './js/morphology.js', './js/affix-lab.js', './js/path.js', './js/reading.js', './js/write-build.js', './js/write-ladder.js', './js/write-t1path.js', './js/write-daily.js', './js/write-check.js', './js/write-doctor.js', './js/write-coach.js', './js/today-ui.js', './js/intro-tour.js', './js/pulse.js', './js/study-src.js', './js/sync-guard.js', './js/device-sync.js', './js/sync-apply.js', './js/sync-ui.js', './js/sync-file.js', './js/vocab-card.js', './js/lesson-loop.js', './js/wallpaper.js', './js/pomodoro.js', './js/pomo-audio.js', './js/dict.js', './js/xmas.js', './js/word-form.js', './js/notebook.js', './js/expressions.js', './data/expressions.json',

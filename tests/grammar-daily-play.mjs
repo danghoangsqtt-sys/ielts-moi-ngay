@@ -138,8 +138,37 @@ try {
   assert(!ov3, 'Kho bài + thẻ cấu tạo từ bị tràn ngang ở 390px');
   console.log('✓ 5. Thẻ từ vựng hiển thị rõ Từ loại & Cấu tạo từ (Tiền tố · Gốc · Hậu tố) · 0 tràn ngang');
 
+  // Hold the write open while a second click arrives, without changing real progress.
+  const doubleClick = await cdp.eval(`(async () => {
+    const {viewLesson, loadCourse} = await import('./js/grammar.js');
+    const first = (await loadCourse()).lessons[0];
+    const el = document.createElement('section');
+    let release, bumps = 0, awards = 0;
+    const pending = new Promise(resolve => { release = resolve; });
+    await viewLesson(el, first.id, {
+      bump: () => { bumps++; return pending; },
+      award: () => { awards++; }
+    }, Number.MAX_SAFE_INTEGER);
+    el.querySelector('#gcGo').click();
+    const limit = Date.now() + 5000;
+    while (!el.querySelector('.gc-q') && Date.now() < limit)
+      await new Promise(resolve => setTimeout(resolve, 25));
+    first.quiz[0].items.forEach(([,bin],i) => {
+      el.querySelector('[data-sr="' + i + '"][data-sb="' + bin + '"]').click();
+    });
+    const submit = el.querySelector('#gcNext');
+    submit.click();
+    submit.click();
+    const locked = submit.disabled;
+    release();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    return {locked, bumps, awards, feedback: !!el.querySelector('.explain')};
+  })()`);
+  assert(doubleClick.locked && doubleClick.bumps === 1 && doubleClick.awards === 1 &&
+    doubleClick.feedback, 'Bấm đúp khi lưu điểm ' + JSON.stringify(doubleClick));
+  console.log('✓ 6. Bấm đúp chỉ tính một lần và vẫn hiển thị giải thích');
   assert(errors.length === 0, 'Có lỗi console/network: ' + errors.join(' | '));
-  console.log('\nGRAMMAR_DAILY_PLAY_PASS: 5/5 bước đạt · 0 lỗi!');
+  console.log('\nGRAMMAR_DAILY_PLAY_PASS: 6/6 bước đạt · 0 lỗi!');
 } catch (err) {
   console.error(err);
   process.exitCode = 1;
