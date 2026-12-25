@@ -49,16 +49,55 @@ function reading(parent, text) {
     english(article, line, !i && line.length < 90 ? 'h4' : 'p');
 }
 
+function splitMaterialRuns(parts) {
+  const isMaterialItem = x => Boolean(x?.passage || x?.figure || (typeof x === 'string' && x.length >= 220));
+  // Group consecutive non-exercise items; a run is "material" if it has a passage, figure, or ≥ 220 chars total.
+  const runs = [];
+  let cur = null;
+  parts.forEach((part, position) => {
+    if (Array.isArray(part)) { cur = null; runs.push({ kind: 'ex', part, position }); return; }
+    if (!cur) { cur = { kind: 'run', items: [] }; runs.push(cur); }
+    cur.items.push({ part, position });
+  });
+  let pageHead = null;
+  const material = [];
+  const tasks = [];
+  for (const [rIdx, r] of runs.entries()) {
+    if (r.kind === 'ex') { tasks.push(r); continue; }
+    const items = r.items.slice();
+    // Keep a leading Unit/Skill banner at the top of the page when followed by more items
+    if (rIdx === 0 && typeof items[0].part === 'string' && items[0].part.length < 120 && !isMaterialItem(items[0].part)) {
+      pageHead = items.shift();
+      if (!items.length) continue;
+    }
+    const chars = items.reduce((s, it) => s + (typeof it.part === 'string' ? it.part.length : 0), 0);
+    const isMat = items.some(it => isMaterialItem(it.part)) || chars >= 220;
+    if (isMat) material.push(...items);
+    else tasks.push(...items.map(it => ({ kind: 'heading', ...it })));
+  }
+  return { pageHead, material, tasks };
+}
+
 export function mountPractice(root, page, keyPages) {
   root.replaceChildren();
+  delete root.dataset.wbView;
   const groups = exercises[page];
   const fields = [];
   const prefix = 'b45.answers.v1.' + page + '.';
   const warning = element('div', root);
   warning.setAttribute('role', 'alert');
   const storageError = () => { warning.textContent = 'Không lưu được trên máy. Sao chép câu trả lời trước khi rời trang.'; };
-  const summary = element('div', root);
+  const topbar = element('div', root);
+  topbar.className = 'wb-topbar';
+  const summary = element('div', topbar);
   summary.setAttribute('role', 'status');
+  const actions = element('div', topbar);
+  actions.className = 'wb-top-actions';
+  const button = element('button', actions, 'Chấm bài');
+  button.className = 'btn primary';
+  const review = element('button', actions, 'Xem câu cần sửa');
+  review.className = 'btn';
+  review.hidden = true;
   let checked = false;
   function progress() {
     const auto = fields.filter(f => f.key !== '?');
@@ -68,21 +107,71 @@ export function mountPractice(root, page, keyPages) {
       : 'Đã điền ' + done + '/' + auto.length) + ' · Trống ' + (auto.length-done) +
       ' · Tự đối chiếu ' + (fields.length-auto.length);
   }
-  for (const [position, part] of lessons[page].entries()) {
-    if (typeof part === 'string') { reading(root, part); continue; }
-    if (part.passage) { reading(root, part.passage.join('\n')); continue; }
+  const { pageHead, material, tasks } = splitMaterialRuns(lessons[page]);
+  const hasSplit = material.length > 0;
+  root.classList.toggle('wb-has-split', hasSplit);
+  if (pageHead) {
+    const head = element('div', root);
+    head.className = 'wb-page-head';
+    reading(head, pageHead.part);
+  }
+  let readHost = root, taskHost = root;
+  if (hasSplit) {
+    root.dataset.wbView = 'both';
+    const hasText = material.some(it => it.part?.passage || (typeof it.part === 'string' && it.part.length >= 160));
+    const readLabel = hasText ? '📖 Bài đọc' : '🖼️ Hình & Tài liệu';
+    const tabs = element('div', root);
+    tabs.className = 'wb-view-tabs';
+    tabs.setAttribute('role', 'tablist');
+    tabs.setAttribute('aria-label', 'Chế độ xem Workbook');
+    const modes = [
+      ['both', '📑 Đọc + Làm bài'],
+      ['read', readLabel],
+      ['tasks', '✏️ Câu hỏi (' + groups.length + ')'],
+    ];
+    const tabEls = modes.map(([mode, label]) => {
+      const tab = element('span', tabs, label);
+      tab.className = 'wb-vtab';
+      tab.setAttribute('role', 'tab');
+      tab.tabIndex = 0;
+      tab.dataset.mode = mode;
+      tab.setAttribute('aria-selected', String(mode === 'both'));
+      const activate = () => {
+        root.dataset.wbView = mode;
+        tabEls.forEach(t => t.setAttribute('aria-selected', String(t.dataset.mode === mode)));
+      };
+      tab.onclick = activate;
+      tab.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } };
+      return tab;
+    });
+    const split = element('div', root);
+    split.className = 'wb-split';
+    readHost = element('section', split);
+    readHost.className = 'wb-pane-read';
+    readHost.setAttribute('aria-label', 'Tài liệu đọc và hình minh họa');
+    const badge = element('div', readHost, readLabel);
+    badge.className = 'wb-pane-badge';
+    taskHost = element('section', split);
+    taskHost.className = 'wb-pane-tasks';
+    taskHost.setAttribute('aria-label', 'Câu hỏi và phiếu làm bài');
+  }
+  for (const { part, position } of material) {
+    if (typeof part === 'string') { reading(readHost, part); continue; }
+    if (part.passage) { reading(readHost, part.passage.join('\n')); continue; }
     if (part.figure) {
-      const fig = element('figure', root);
+      const fig = element('figure', readHost);
       const image = element('img', fig);
       image.src = './assets/workbook45/figures/' + page + '-' + position + '.webp';
       image.alt = part.alt;
       image.loading = 'lazy';
       english(fig, part.alt, 'figcaption');
-      continue;
     }
-    const [index, prompts, instruction] = part;
+  }
+  for (const item of tasks) {
+    if (item.kind === 'heading') { reading(taskHost, item.part); continue; }
+    const [index, prompts, instruction] = item.part;
     const [title, answers, note, labels] = groups[index];
-    const block = element('fieldset', root);
+    const block = element('fieldset', taskHost);
     element('legend', block, title);
     if (instruction) english(block, instruction);
     if (note) element('p', block, note).className = 'small';
@@ -155,15 +244,16 @@ export function mountPractice(root, page, keyPages) {
       };
     });
   }
-  element('p', root, 'Mỗi ô 1 điểm. Giữ đúng chính tả, dấu câu và dạng từ. Câu tự đối chiếu không tính điểm.').className = 'small muted';
-  const button = element('button', root, 'Chấm bài');
-  button.className = 'btn primary';
-  const result = element('p', root);
+  element('p', taskHost, 'Mỗi ô 1 điểm. Giữ đúng chính tả, dấu câu và dạng từ. Câu tự đối chiếu không tính điểm.').className = 'small muted';
+  const result = element('p', taskHost);
   result.setAttribute('role', 'status');
-  const review = element('button', root, 'Xem câu cần sửa đầu tiên');
-  review.className = 'btn';
-  review.hidden = true;
-  review.onclick = () => root.querySelector('[aria-invalid=true]')?.focus();
+  review.onclick = () => {
+    if (root.dataset.wbView === 'read') {
+      root.dataset.wbView = 'both';
+      root.querySelectorAll('.wb-vtab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.mode === 'both')));
+    }
+    root.querySelector('[aria-invalid=true]')?.focus();
+  };
   root.oninput = () => { result.textContent = ''; review.hidden = true; };
   button.onclick = () => {
     checked = true;

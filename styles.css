@@ -3856,20 +3856,43 @@ body.xmas-still .xmas-scene .tw,body.xmas-still .xmas-scene .wave{animation:none
 body.xmas-deco .game-tile,body.xmas-deco .arena-card,body.xmas-deco .lib-card,body.xmas-deco .lib-mini,body.xmas-deco .lib-panel,body.xmas-deco .ml-entry{box-shadow:inset 0 3px 0 rgba(212,76,71,.85)}
 body.xmas-deco .game-tile:nth-child(even),body.xmas-deco .lib-mini:nth-child(even),body.xmas-deco .arena-card:nth-child(even),body.xmas-deco .lib-card:nth-child(even){box-shadow:inset 0 3px 0 rgba(68,131,97,.85)}
 @media (min-width:1240px){body.xmas .tabs::before{content:"🎄 IELTS Mỗi Ngày"}}
-.wb-practice fieldset { min-width:0; margin:16px 0; padding:12px; border:1px solid #8996a866; border-radius:14px }
+.wb-practice fieldset { min-width:0; margin:14px 0; padding:12px; border:1px solid #8996a866; border-radius:14px; background:var(--card,#fff) }
 .wb-practice legend { font-weight:700; padding:0 6px }
 .wb-practice label { font-weight:650; font-size:.92em; color:var(--muted) }
-.wb-question { display:grid; gap:6px; padding:14px 0; border-top:1px solid #8996a844 }
+.wb-question { display:grid; gap:6px; padding:12px 0; border-top:1px solid #8996a844 }
 .wb-question > div { min-width:0 }
 .wb-question p { margin:0 0 .35em }
 .wb-practice :is(input,textarea,select) { box-sizing:border-box; width:100%; min-width:0; min-height:44px; padding:9px; font:inherit; border:1px solid #8996a8; border-radius:9px }
 .wb-practice [aria-invalid=true] { border:2px solid #c75138 }
-.wb-practice [role=status] { font-weight:600; line-height:1.6 }
+.wb-practice [role=status] { font-weight:600; line-height:1.5 }
 .wb-practice, .wb-reference { min-width:0; margin-inline:auto; max-width:72ch; font-size:var(--wb-size,18px); line-height:1.72; overflow-wrap:anywhere }
+.wb-topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; margin:8px 0 10px; border:1px solid var(--line,#e3e2e0); border-radius:12px; background:var(--bg-2,#f7f7f5); font-size:.86em }
+.wb-top-actions { display:flex; flex-wrap:wrap; gap:6px }
+.wb-page-head .wb-reading h4 { margin:.2em 0 .4em }
+.wb-view-tabs { position:sticky; top:60px; z-index:8; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; padding:5px; margin:0 0 12px; border-radius:12px; background:var(--bg-2,#f1f3f5); border:1px solid var(--line,#dde2ea); box-shadow:0 4px 12px rgba(15,23,42,.08) }
+.wb-vtab { text-align:center; padding:7px 6px; border-radius:9px; font-size:.78em; font-weight:650; cursor:pointer; user-select:none; color:var(--muted,#475569); transition:background .15s,color .15s }
+.wb-vtab[aria-selected=true] { background:var(--card,#fff); color:var(--ink,#0f172a); box-shadow:0 1px 4px rgba(15,23,42,.12) }
+.wb-split { display:flex; flex-direction:column; gap:14px }
+.wb-pane-read { min-width:0; background:#f8fafc; border:1px solid #d8e1ec; border-radius:14px; padding:12px 14px }
+.wb-pane-badge { display:inline-block; font-size:.76em; font-weight:700; letter-spacing:.01em; padding:3px 10px; margin-bottom:6px; border-radius:999px; background:#e8f1fb; color:#1d4ed8 }
+.wb-pane-tasks { min-width:0 }
+.wb-pane-tasks > fieldset:first-child { margin-top:0 }
+.wb-practice[data-wb-view=read] .wb-pane-tasks { display:none }
+.wb-practice[data-wb-view=tasks] .wb-pane-read { display:none }
+@media (min-width:960px) {
+  .wb-practice.wb-has-split { max-width:none }
+  .wb-view-tabs { display:none }
+  .wb-practice[data-wb-view] .wb-pane-read,
+  .wb-practice[data-wb-view] .wb-pane-tasks { display:block }
+  .wb-split { display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,1fr); gap:20px; align-items:start }
+  .wb-pane-read { position:sticky; top:68px; max-height:calc(100dvh - 84px); overflow-y:auto; overscroll-behavior:contain; padding:16px 18px }
+}
+.wb-notes { border:1px solid var(--line,#e3e2e0); border-radius:12px; padding:8px 12px; background:var(--bg-2,#fafaf9) }
+.wb-notes summary { cursor:pointer; font-size:.92em }
 .wb-en, .wb-reference { white-space:pre-line; user-select:text; -webkit-user-select:text }
-.wb-reading h4 { font-size:1.22em; margin:1em 0 .5em; line-height:1.3 }
-.wb-reading p { margin:.7em 0 }
-.wb-practice figure { margin:12px auto; max-width:640px }
+.wb-reading h4 { font-size:1.18em; margin:.8em 0 .4em; line-height:1.3 }
+.wb-reading p { margin:.65em 0 }
+.wb-practice figure { margin:10px auto; max-width:640px }
 .wb-practice figure img { width:100%; display:block; border-radius:10px }
 .wb-practice figcaption { font-size:.85em; text-align:center }
 .wb-practice input.wb-gap, .wb-practice select.wb-gap { display:inline-block; width:min(100%,14ch); padding:4px 8px; margin:3px; vertical-align:middle }

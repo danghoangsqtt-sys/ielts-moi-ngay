@@ -51,10 +51,11 @@ export function mountWorkbook(root, num) {
     </details>
     <article class="wb-reference" hidden></article>
     <div class="wb-practice"></div>
-    <label style="display:block;margin-top:12px"><strong></strong>
-      <textarea rows="5" style="width:100%;box-sizing:border-box;font:inherit" placeholder="Ghi số câu và câu trả lời…"></textarea>
-    </label>
-    <small role="status"></small>`;
+    <details class="wb-notes" style="margin-top:14px">
+      <summary><strong>Ghi chú</strong></summary>
+      <textarea rows="4" style="width:100%;box-sizing:border-box;font:inherit;margin-top:8px" placeholder="Ghi chú từ mới hoặc nháp câu trả lời…"></textarea>
+      <small role="status"></small>
+    </details>`;
   const [section, page] = root.querySelectorAll('select');
   const reference = root.querySelector('.wb-reference');
   const practice = root.querySelector('.wb-practice');

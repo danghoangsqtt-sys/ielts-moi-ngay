@@ -2,9 +2,9 @@
 
 ## Current State
 - **Milestone**: Noel & Workbook Band 4–5 điện tử hoàn chỉnh · v3.30.2
-- **Current Phase**: Phase 45 (`v3.30.2` · `ielts-v209` · đang đẩy `main`)
-- **Current Task**: Hoàn tất số hóa toàn bộ 10 Unit / 60 trang Workbook Band 4–5 (`wb45-text1/4/7/10.js`, `wb45-reference.js`, 26 hình cắt riêng ở `assets/workbook45/figures/`, sửa lỗi ô nhiều đáp án `~` trong `wb45-practice.js`, kiểm thử 29/29 pure + 10/10 Chrome `band45.mjs`). Tồn đọng tùy chọn: Phase 25B, 25C, 26C.
-- **Last Activity**: 2026-12-25 · Workbook Band 4–5 điện tử (`v3.30.2` · `ielts-v209`)
+- **Current Phase**: Phase 45 (`v3.30.2` · `ielts-v210` · cục bộ)
+- **Current Task**: Nâng cấp bố cục Workbook đa thiết bị chuẩn IELTS CBT (`wb45-practice.js`, `b45-workbook.js`, `styles.css`: chia 2 cột sticky trên desktop ≥960px, đưa bài đọc lên đầu + thanh chuyển nhanh 3 chế độ trên mobile/tablet, nút Chấm bài ở đầu trang, thu gọn Ghi chú). Tồn đọng tùy chọn: Phase 25B, 25C, 26C.
+- **Last Activity**: 2026-12-25 · Bố cục Workbook đa thiết bị (`v3.30.2` · `ielts-v210`)
 - **Main**: `v3.30.2` (`ielts-v209`, đẩy `origin/main` ngày 25/12/2026).
 
 ## Progress Overview
@@ -58,7 +58,7 @@ Overall (đã lên kế hoạch):               [█████████░]
 
 ### Current Version
 ```
-3.30.2 (service worker ielts-v209; APP_VERSION trong js/balance.js; package.json 3.30.2)
+3.30.2 (service worker ielts-v210; APP_VERSION trong js/balance.js; package.json 3.30.2)
 ```
 
 ### Version History

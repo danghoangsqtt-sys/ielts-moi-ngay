@@ -8,8 +8,8 @@
   - `tools/crop-workbook45-figures.mjs` (mới) + `assets/workbook45/figures/` (26 ảnh WebP, 2.349 KB): cắt toàn bộ hình/biểu đồ từ trang quét bằng Chrome headless, khớp `tools/build-protected.mjs` (bỏ ảnh trang nguyên khi build).
   - `js/wb45-practice.js`: sửa lỗi tạo `<select>` cho câu hỏi chọn nhiều đáp án (`~`, ví dụ `A~C` ở trang 27, 31, 32, 38, 39) và sửa khôi phục giá trị đã lưu từ `values`.
   - `tests/b45-workbook.mjs`: bổ sung kiểm tra đủ 60 trang `lessons`, tọa độ & tệp ảnh `figures/`, khớp nhóm đáp án.
-- **Đã kiểm:** `npm run build:prod` (131 tệp, 2.445 KB), `npm run test:all` (29/29 đạt), `node tests/band45.mjs` trên Chrome 390×844 (10/10 đạt, 60/60 trang Workbook lưu nháp/chấm điểm/0 tràn ngang, 0 lỗi console).
-- **Rủi ro / tồn đọng:** `.viepilot/{TRACKER.md,HANDOFF.json}` vẫn ở mốc `v3.29.0 / ielts-v204` (chưa đồng bộ lên `v3.30.2 / ielts-v209`); câu mâu thuẫn trang 31 từ đợt trước; chưa commit/đẩy `main` (chờ xác nhận người học).
+- **Đã kiểm:** `npm run build:prod` (131 tệp, 2.449 KB), `npm run test:all` (29/29 đạt), `node tests/band45.mjs` trên Chrome 390×844 (10/10 đạt, 60/60 trang Workbook, 0 tràn ngang trên 390/768/1280px, 0 lỗi console).
+- **Bổ sung `ielts-v210`:** Tách tự động `.wb-pane-read` & `.wb-pane-tasks` trên 45/60 trang có bài đọc/hình (Desktop ≥960px chia 2 cột sticky IELTS CBT; Mobile/Tablet <960px đưa bài đọc lên đầu + thanh chuyển nhanh 3 chế độ, nút Chấm bài ở đầu trang, thu gọn Ghi chú). Đã đẩy `main`.
 
 ## 25/12/2026 · Ngữ pháp và lộ trình · cục bộ
 

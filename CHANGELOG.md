@@ -2,6 +2,13 @@
 
 Chi tiết từng bản ở `docs/PLAN.md` (mục "Đã xong"); đặc tả ở `docs/SPEC.md`.
 
+## 3.30.2 (`ielts-v210`) · 2026-12-25
+
+- 📐 **Bố cục Workbook đa thiết bị chuẩn IELTS CBT (`js/wb45-practice.js`, `js/b45-workbook.js`, `styles.css`):**
+  - Tự động tách **Bài đọc / Hình minh họa** (`.wb-pane-read`) khỏi **Câu hỏi & Phiếu làm bài** (`.wb-pane-tasks`) trên toàn bộ 45/60 trang có tài liệu đọc hoặc biểu đồ — khắc phục triệt để lỗi câu hỏi đè lên trên làm bài đọc tụt xuống giữa/đáy trang.
+  - **Desktop & Tablet ngang (`≥ 960px`):** Mở rộng bố cục chia **2 cột song song** (cột trái bài đọc ghim cố định cuộn riêng, cột phải câu hỏi cuộn riêng).
+  - **Điện thoại & Tablet dọc (`< 960px`):** Bài đọc luôn đặt lên đầu với khung giấy tách biệt + thanh chuyển nhanh ghim trên đầu (`📑 Đọc + Làm bài` · `📖 Bài đọc` · `✏️ Câu hỏi`), đưa nút `Chấm bài` lên thanh tiến độ trên cùng và thu gọn ô `Ghi chú`. `ielts-v210`.
+
 ## 3.30.2 (`ielts-v209`) · 2026-12-25
 
 - 📘 **Workbook Band 4–5 điện tử hoàn chỉnh (`js/b45-workbook.js`, `js/wb45-practice.js`, `js/wb45-text1/4/7/10.js`, `js/wb45-reference.js`):**
